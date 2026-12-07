@@ -389,7 +389,7 @@ shape HILLTOP_GOMPA
     cyl 0 9.65 2.2 0.15 0.12 0.6 6 D8A830
 
 shape RIVER_GHAT_STEPS
-    home INDIA:UTTAR PRADESH, INDIA:UTTARAKHAND, INDIA:BIHAR, INDIA:WEST BENGAL, INDIA:MADHYA PRADESH | 0.004 8 50 | town
+    home INDIA:UTTAR PRADESH, INDIA:UTTARAKHAND, INDIA:BIHAR, INDIA:WEST BENGAL, INDIA:MADHYA PRADESH | 0.004 8 50 | town away
     # River steps: broad stone stairs down to the water, straw umbrellas over wooden platforms, a temple spire above.
     box 5 0.02 0 2 0.02 10 5A6A5A water
     box 3 0.2 0 0.4 0.2 10 C8B8A0

@@ -39,7 +39,7 @@ shape VILLAGE_FOOTBALL_PITCH
     quad 0.5 2.4 4 0.5 2.4 10 3.2 2.2 10 3.2 2.2 4 6A6A6A
 
 shape LAKE_BATHING_JETTY
-    home GERMANY, AUSTRIA, SWITZERLAND, POLAND, FINLAND, SWEDEN, DENMARK, CZECHIA, HUNGARY, SLOVENIA, ITALY:LOMBARDY | 0.004 4 40 | country
+    home GERMANY, AUSTRIA, SWITZERLAND, POLAND, FINLAND, SWEDEN, DENMARK, CZECHIA, HUNGARY, SLOVENIA, ITALY:LOMBARDY | 0.004 4 40 | country away
     # A bathing place on the lake: a wooden jetty with a ladder into the water, a raft out in the middle, the lifeguard's chair on the grass.
     box 4 0.02 0 4 0.02 8 3A6A7A water
     box 2 0.5 0 2 0.06 0.8 8A7A60

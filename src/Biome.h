@@ -712,6 +712,8 @@ struct PropRule
     bool      m_climb = false;     ///< climbs the slope behind it (a funicular): its back (-x) uphill, sheared to it
     bool      m_shore = false;     ///< stands where the land meets the water, its front (+x) out over the water
     bool      m_free = false;      ///< turns as it will (the places' other shapes face the road with their fronts, +x)
+    bool      m_away = false;      ///< turned half round, its back to the road (its own water lies on its +x side)
+    bool      m_coast = false;     ///< stands on the sea side as far as the land goes (a lighthouse, a tower)
 };
 
 /** @brief How a bridge is built. */

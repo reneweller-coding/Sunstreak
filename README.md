@@ -536,6 +536,10 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   boxes, columns, cones, rods, balls, domes, roofs, windows, arches, rings, repeated, turned and mirrored. The creatures
   swim round the undersea tunnels; the ferry, the car train, the festivals' stalls and tents and the regional houses
   are shapes too.
+  A shape's `home` line may carry tags: a climate, `coast` or `inland`, `town` or `country`, `water`, `pastel`, `stand`,
+  a season, and for its placing `shore` (front out over the water), `climb` (up the slope behind it), `free` (turns as it
+  will) and `away` (its own water lies on its front side, so it turns its back to the road); a `coast` shape stands on
+  the sea side too, as far as its land goes.
 - `festivals.txt`: the festivals, their dates and places and what they bring (bunting, lanterns, lights, lamps,
   stalls, tents, trees, confetti, fireworks, the aurora).
 - `climate.txt`: the climate of each place: twelve monthly mean temperatures and twelve monthly rain sums (NASA POWER

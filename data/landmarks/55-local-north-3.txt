@@ -86,7 +86,7 @@ shape SIDECAR_MOTORBIKE
     blob 0.8 0.9 -0.1 0.25 0.15 0.4 B8A070 0.5
 
 shape FISH_WHEEL
-    home USA:ALASKA, CANADA:YUKON | 0.004 6 40 | country
+    home USA:ALASKA, CANADA:YUKON | 0.004 6 40 | country away
     # A fish wheel turning in the river current: two big wire baskets and two paddles on a wheel, mounted on a log raft by the bank.
     box 3 0.02 0 3 0.02 6 4A5A5A water
     box 3 0.2 0 1.5 0.15 2 8A7A60

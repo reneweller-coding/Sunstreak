@@ -493,7 +493,7 @@ shape VILLAGE_SWING
     box 0 0.95 0 0.5 0.06 1.4 8A6A48
 
 shape SMOKE_SAUNA
-    home ESTONIA, LATVIA, FINLAND, RUSSIA:NORTHWEST RUSSIA, RUSSIA:CENTRAL RUSSIA, RUSSIA:SIBERIA, RUSSIA:URALS | 0.004 8 60 | country
+    home ESTONIA, LATVIA, FINLAND, RUSSIA:NORTHWEST RUSSIA, RUSSIA:CENTRAL RUSSIA, RUSSIA:SIBERIA, RUSSIA:URALS | 0.004 8 60 | country away
     # A smoke sauna by its pond: a low log hut blackened round the smoke hole, a little jetty into the water.
     box 0 1.2 0 1.8 1.2 2.2 4A3A2A
     gable 0 2.4 0 1.8 2.2 1.2 0.3 3A3A3A 4A3A2A

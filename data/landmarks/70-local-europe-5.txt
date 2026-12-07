@@ -152,7 +152,7 @@ shape ROWING_EIGHT
     blob 0 0.55 7.5 0.15 0.25 0.12 C82A2A
 
 shape BIRD_HIDE
-    home NETHERLANDS, ENGLAND, SCOTLAND, DENMARK, GERMANY:SCHLESWIG-HOLSTEIN, BELGIUM, SWEDEN | 0.003 8 40 | country
+    home NETHERLANDS, ENGLAND, SCOTLAND, DENMARK, GERMANY:SCHLESWIG-HOLSTEIN, BELGIUM, SWEDEN | 0.003 8 40 | country away
     # A bird hide by a marsh: a wooden hut on stilts with a long viewing slot, a boardwalk to it through the reeds, geese on the water.
     box 0 1.8 0 1.5 1.2 3 7A5A3A
     box 1.51 2.2 0 0.01 0.2 2.5 1E1E1E

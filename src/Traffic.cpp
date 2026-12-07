@@ -731,7 +731,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 const bool held = leader && lead > 0.0 && lead < body + 0.5 * leader->m_length + 30.0 &&
                                   leader->m_speed < c.m_cruise - 4.0f;
                 if ( held && outLane >= 0 && outLane < lanes && !lined && !closedAhead( outLane, 220.0 ) &&
-                     meet > 7.0f && toPlayer > 5.0f && toPlayer < 12.0f )
+                     meet > 5.5f && toPlayer > 4.0f && toPlayer < 13.0f )
                 {
                     c.m_lane = outLane;
                     c.m_overtake = 2;

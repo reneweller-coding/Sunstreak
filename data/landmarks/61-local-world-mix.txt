@@ -95,7 +95,7 @@ shape FUNICULAR_CAR
     box -17.18 2.75 0 0.02 0.18 1.3 C83A2A
 
 shape CABLE_FERRY
-    home GERMANY, FRANCE:NOUVELLE-AQUITAINE, CANADA:QUEBEC, CANADA:ALBERTA, CANADA:SASKATCHEWAN, POLAND, NETHERLANDS, LAOS, CROATIA | 0.003 8 50 | country
+    home GERMANY, FRANCE:NOUVELLE-AQUITAINE, CANADA:QUEBEC, CANADA:ALBERTA, CANADA:SASKATCHEWAN, POLAND, NETHERLANDS, LAOS, CROATIA | 0.003 8 50 | country away
     # A little river cable ferry: a flat pontoon carrying two cars across, guided by a steel cable stretched from bank to bank.
     box 2 0.02 0 4 0.02 14 4A5A5A water
     box 2 0.4 0 2.5 0.3 4 6A6A6A

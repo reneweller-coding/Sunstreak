@@ -194,7 +194,7 @@ shape COCONUT_STAND
     dome -0.6 2.2 0 1.3 0.4 F2C21E
 
 shape AMAZON_STILT_HOUSE
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:AMAPA, BRAZIL:RORAIMA, BRAZIL:RONDONIA, PERU:AMAZONAS, COLOMBIA:META, BOLIVIA, SURINAME, GUYANA, BELIZE | 0.008 6 60 | country
+    home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:AMAPA, BRAZIL:RORAIMA, BRAZIL:RONDONIA, PERU:AMAZONAS, COLOMBIA:META, BOLIVIA, SURINAME, GUYANA, BELIZE | 0.008 6 60 | country away
     # A palafita of the Amazon: a painted wooden house on tall stilts above the flood line, a canoe tied below.
     box 0 0.02 0 4 0.02 5 5A5A3A water
     repeat 3 0 0 2.4
@@ -402,7 +402,7 @@ shape ADOBE_CHAPEL_ANDES
     box -4 0.6 0 0.2 0.6 6 F2EEE2
 
 shape CHILOE_PALAFITO
-    home CHILE:LOS LAGOS | 0.01 6 50
+    home CHILE:LOS LAGOS | 0.01 6 50 | away
     # Palafitos of Chiloe: shingled wooden houses in bright colours on stilts over the tidal water.
     box 0 0.02 0 4 0.02 8 4A6A6A water
     box 0 2.5 -4 2 1.3 1.6 E8C21E

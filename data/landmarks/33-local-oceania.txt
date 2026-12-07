@@ -265,7 +265,7 @@ shape SLIT_DRUMS
     box 0.35 1.0 1 0.02 0.6 0.06 1E1A14
 
 shape WAR_CANOE
-    home SOLOMON ISLANDS, PAPUA NEW GUINEA | 0.01 8 50
+    home SOLOMON ISLANDS, PAPUA NEW GUINEA | 0.01 8 50 | coast
     # A tomoko war canoe drawn up on the shore: a long black plank hull inlaid with shell, its prow and stern rising high.
     tbox 0 0 0 0.4 6 0 0.6 0 0.5 6.5 1E1A14
     tube 0 0.6 6.4 0 3.2 7.2 0.15 4 1E1A14

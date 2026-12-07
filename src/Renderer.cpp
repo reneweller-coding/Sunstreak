@@ -49,12 +49,12 @@ RenderTexture2D loadTarget( int w, int h, bool hdr, bool depth )
     rlFramebufferAttach( t.id, t.texture.id, RL_ATTACHMENT_COLOR_CHANNEL0, RL_ATTACHMENT_TEXTURE2D, 0 );
     if ( depth )
     {
-        t.depth.id = rlLoadTextureDepth( w, h, true );
+        t.depth.id = rlLoadTextureDepth( w, h, false );   // a texture: the post pass reads the distances
         t.depth.width = w;
         t.depth.height = h;
         t.depth.format = 19;
         t.depth.mipmaps = 1;
-        rlFramebufferAttach( t.id, t.depth.id, RL_ATTACHMENT_DEPTH, RL_ATTACHMENT_RENDERBUFFER, 0 );
+        rlFramebufferAttach( t.id, t.depth.id, RL_ATTACHMENT_DEPTH, RL_ATTACHMENT_TEXTURE2D, 0 );
     }
     if ( !rlFramebufferComplete( t.id ) ) TraceLog( LOG_WARNING, "render target %dx%d is incomplete", w, h );
     rlDisableFramebuffer();
@@ -872,8 +872,12 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         shadowMatrices.push_back( basisMatrix( Vector3Scale( sh.m_pose.m_left, sh.m_w * 0.98f ), sh.m_pose.m_up,
                                                Vector3Scale( sh.m_pose.m_forward, sh.m_l * 0.92f ), pos ) );
     }
+    // They only darken: the alpha the mirror pass reads stays (else the dry road under every vehicle mirrors it).
+    rlDrawRenderBatchActive();
+    rlSetBlendFactorsSeparate( RL_SRC_ALPHA, RL_ONE_MINUS_SRC_ALPHA, RL_ZERO, RL_ONE, RL_FUNC_ADD, RL_FUNC_ADD );
+    BeginBlendMode( BLEND_CUSTOM_SEPARATE );
     drawMany( models.m_shadow, shadowMatrices );
-    // Ghosts: see-through, after everything solid.
+    // Ghosts: see-through, after everything solid (and likewise leaving the alpha).
     for ( const CarDraw &c : in.m_cars )
     {
         if ( c.m_alpha >= 1.0f ) continue;
@@ -893,6 +897,8 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             DrawMesh( c.m_glass, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }
     setF( s, "objectAlpha", 1.0f );
+    rlDrawRenderBatchActive();
+    EndBlendMode();
     rlEnableDepthMask();
 
     drawParticles( in, cam, origin );
@@ -934,6 +940,21 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
     setV3( s, "fogColor", linearRgb( e.m_fogColor ) );
     setF( s, "fogDensity", e.m_fogDensity );
     rlSetTexture( rlGetTextureIdDefault() );
+    // Everything here leaves the alpha the mirror pass reads as it is (the ground's alpha says how much it mirrors; a
+    // plain blend would make the dry road mirror, rippling, wherever smoke, dust, rain or a glow lies over it).
+    auto keepAlpha = [&]()
+    {
+        rlDrawRenderBatchActive();
+        rlSetBlendFactorsSeparate( RL_SRC_ALPHA, RL_ONE_MINUS_SRC_ALPHA, RL_ZERO, RL_ONE, RL_FUNC_ADD, RL_FUNC_ADD );
+        BeginBlendMode( BLEND_CUSTOM_SEPARATE );
+    };
+    auto addKeepAlpha = [&]()
+    {
+        rlDrawRenderBatchActive();
+        rlSetBlendFactorsSeparate( RL_SRC_ALPHA, RL_ONE, RL_ZERO, RL_ONE, RL_FUNC_ADD, RL_FUNC_ADD );
+        BeginBlendMode( BLEND_CUSTOM_SEPARATE );
+    };
+    keepAlpha();
     // The ground drops away with distance (the world's vertex shader does it there; here it is done for these).
     auto bent = [&]( const Vec3d &p )
     {
@@ -942,14 +963,11 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
         return v;
     };
 
-    // The tyres' marks on the road and their ruts in snow and sand (the alpha the mirror pass reads stays), fading at
-    // the end of their forty seconds.
+    // The tyres' marks on the road and their ruts in snow and sand, fading at the end of their forty seconds.
     if ( in.m_skids && !in.m_skids->empty() )
     {
         setF( s, "intensity", 1.0f );
         setF( s, "roundSprite", 0.0f );
-        rlSetBlendFactorsSeparate( RL_SRC_ALPHA, RL_ONE_MINUS_SRC_ALPHA, RL_ZERO, RL_ONE, RL_FUNC_ADD, RL_FUNC_ADD );
-        BeginBlendMode( BLEND_CUSTOM_SEPARATE );
         rlBegin( RL_QUADS );
         for ( const SkidMark &k : *in.m_skids )
         {
@@ -963,7 +981,6 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
         }
         rlEnd();
         rlDrawRenderBatchActive();
-        EndBlendMode();
     }
 
     // Smoke and dust.
@@ -1021,7 +1038,7 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
     }
 
     // Sparks and flames: bright, additive.
-    BeginBlendMode( BLEND_ADDITIVE );
+    addKeepAlpha();
     setF( s, "intensity", 6.0f );
     setF( s, "roundSprite", 1.0f );
     rlBegin( RL_QUADS );
@@ -1052,9 +1069,6 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
         for ( const GlowDraw &g : in.m_glows ) billboard( bent( g.m_pos ), g.m_size, g.m_color );
         rlEnd();
         rlDrawRenderBatchActive();
-        EndBlendMode();
-        rlSetBlendFactorsSeparate( RL_SRC_ALPHA, RL_ONE, RL_ZERO, RL_ONE, RL_FUNC_ADD, RL_FUNC_ADD );
-        BeginBlendMode( BLEND_CUSTOM_SEPARATE );
         setF( s, "intensity", 1.0f );
         rlBegin( RL_QUADS );
         for ( const LightPool &p : in.m_pools )
@@ -1093,14 +1107,14 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
         rlEnd();
         rlDrawRenderBatchActive();
     }
-    EndBlendMode();
+    keepAlpha();
 
     // Rain, snow or blowing sand, and air streaks at speed; under the sea shafts of light, its snow and bubbles.
     const float rain = e.m_rain, snow = e.m_snow;
     if ( e.m_underwater > 0.3f )
     {
         // Shafts from the surface, a little slanted, brightest above, flickering with the waves.
-        BeginBlendMode( BLEND_ADDITIVE );
+        addKeepAlpha();
         setF( s, "intensity", 1.0f );
         setF( s, "roundSprite", 1.0f );
         rlBegin( RL_QUADS );
@@ -1122,7 +1136,7 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
         }
         rlEnd();
         rlDrawRenderBatchActive();
-        EndBlendMode();
+        keepAlpha();
         // Bubbles and the sea's snow, outside the tube only.
         setF( s, "intensity", 1.2f );
         rlBegin( RL_QUADS );
@@ -1215,6 +1229,7 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
         rlDrawRenderBatchActive();
     }
     rlSetTexture( 0 );
+    EndBlendMode();
     EndShaderMode();
     rlEnableDepthMask();
 }
@@ -1287,6 +1302,12 @@ void Renderer::post( const SceneInput &in )
     setF( c, "aspect", static_cast<float>( m_targetW ) / static_cast<float>( m_targetH ) );
     setF( c, "lensRain", in.m_lensRain );
     setF( c, "heat", e.m_heat );
+    setV2( c, "depthRange", NearPlane, FarPlane );
+    if ( e.m_heat > 0.0f )
+    {
+        Texture2D depthTexture = m_scene.depth;   // the scene's distances, for the haze over the far land only
+        SetShaderValueTexture( c, GetShaderLocation( c, "sceneDepth" ), depthTexture );
+    }
     setF( c, "speed", clampf( m_camVel.x * m_camVel.x + m_camVel.z * m_camVel.z, 0.0f, 6400.0f ) / 6400.0f );
     setF( c, "time", std::fmod( in.m_time, 100.0f ) );
     blit( scene, m_targetW, m_targetH );

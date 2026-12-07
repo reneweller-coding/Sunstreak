@@ -1282,6 +1282,7 @@ struct Home
     bool    m_climb = false;   ///< PropRule::m_climb
     bool    m_shore = false;   ///< PropRule::m_shore
     bool    m_free = false;    ///< PropRule::m_free
+    bool    m_away = false;    ///< PropRule::m_away
 };
 
 /**
@@ -1374,6 +1375,8 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
                     h.m_shore = true;
                 else if ( tag == "free" )
                     h.m_free = true;
+                else if ( tag == "away" )
+                    h.m_away = true;
                 else if ( tag == "spring" || tag == "summer" || tag == "autumn" || tag == "winter" )
                     h.m_seasons = static_cast<uint8_t>( h.m_seasons | ( tag == "spring"   ? 1u
                                                                         : tag == "summer" ? 2u
@@ -1458,6 +1461,8 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
             r.m_climb = h->m_climb;
             r.m_shore = h->m_shore;
             r.m_free = h->m_free;
+            r.m_away = h->m_away;
+            r.m_coast = h->m_coast > 0;
             r.m_variant = static_cast<int16_t>( h->m_variant );
             d.m_props.push_back( r );
             strewn[static_cast<size_t>( h->m_variant - compiledLandmarks() )] = true;

@@ -2955,6 +2955,33 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float h3 = hashFloat( key + 3, static_cast<uint64_t>( j ) );
                 const float h4 = hashFloat( key + 4, static_cast<uint64_t>( j ) );
                 const float waterSide = side < 0 ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight;
+                const float shoreLevel = A.m_terrain.m_seaLevel + A.m_seg->m_trench;
+                // Where the land meets the water on this side (the lateral offset), or -1: the water is not drawn here
+                // (a fork, a runway, a tunnel).
+                auto waterLine = [&]()
+                {
+                    const LandRow &row = landRow( j );
+                    const int      s = side < 0.0f ? 0 : 1;
+                    for ( int k = 0; k + 1 < LandRows; ++k )
+                        if ( row.m_height[s][k] > shoreLevel && row.m_height[s][k + 1] <= shoreLevel )
+                            return lerpf( std::abs( row.m_lateral[s][k] ), std::abs( row.m_lateral[s][k + 1] ),
+                                          ( row.m_height[s][k] - shoreLevel ) /
+                                              std::max( 0.01f, row.m_height[s][k] - row.m_height[s][k + 1] ) );
+                    return -1.0f;
+                };
+                // How far from the road's edge something may stand on a side with water: not far out on the water
+                // (the places keep the sea off their land), but what stands by the sea (a lighthouse, a tower) goes as
+                // far as the land does, less its reach (set below) and 2 m.
+                float landLimit = 12.0f, coastDist = -1.0f;
+                if ( pr.m_coast && !pr.m_shore && !pr.m_onWater && waterSide > 0.5f && shoreLevel >= -8.0f )
+                {
+                    const float edge = waterLine();
+                    if ( edge > 0.0f )
+                    {
+                        coastDist = edge - A.m_edge;
+                        landLimit = coastDist - 2.0f;
+                    }
+                }
                 // Whether something may stand this far from the road here.
                 auto clear = [&]( float d )
                 {
@@ -2962,7 +2989,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     {
                         if ( waterSide < 0.5f || d < 35.0f ) return false;
                     }
-                    else if ( waterSide > 0.5f && d > 12.0f && !pr.m_shore )
+                    else if ( waterSide > 0.5f && d > landLimit && !pr.m_shore )
                     {
                         return false;
                     }
@@ -3000,21 +3027,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 };
                 // What reaches into the water stands where the land meets it, and only where that is not far below
                 // the road (not under a cliff).
-                const float shoreLevel = A.m_terrain.m_seaLevel + A.m_seg->m_trench;
                 if ( pr.m_shore )
                 {
                     if ( waterSide < 0.5f || shoreLevel < -8.0f ) return;
-                    const LandRow &row = landRow( j );
-                    const int      s = side < 0.0f ? 0 : 1;
-                    float          edge = -1.0f;   // none: the water is not drawn here (a fork, a runway, a tunnel)
-                    for ( int k = 0; k + 1 < LandRows; ++k )
-                        if ( row.m_height[s][k] > shoreLevel && row.m_height[s][k + 1] <= shoreLevel )
-                        {
-                            edge = lerpf( std::abs( row.m_lateral[s][k] ), std::abs( row.m_lateral[s][k + 1] ),
-                                          ( row.m_height[s][k] - shoreLevel ) /
-                                              std::max( 0.01f, row.m_height[s][k] - row.m_height[s][k + 1] ) );
-                            break;
-                        }
+                    const float edge = waterLine();
                     if ( edge < 0.0f ) return;
                     dist = std::max( 1.0f, edge - A.m_edge - 1.0f );
                 }
@@ -3068,10 +3084,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
                 // A place's own shapes face the road with their fronts (+x), a little askew, unless they turn as they
                 // will (boats, animals, trees, round things); what reaches into the water turns its front out over it,
-                // what climbs a slope its back uphill.
+                // what climbs a slope its back uphill; what brings its own water on its front side turns its back to
+                // the road, the water behind it.
                 const bool local = kind == KindT::LANDMARK && pr.m_perStage == 0 && pr.m_variant >= 0;
                 if ( local && !pr.m_free )
-                    yaw = A.m_heading + ( ( side < 0 ) != pr.m_shore ? Tau * 0.5f : 0.0f ) +
+                    yaw = A.m_heading + ( ( side < 0 ) != ( pr.m_shore || pr.m_away ) ? Tau * 0.5f : 0.0f ) +
                           ( h3 - 0.5f ) * ( pr.m_climb || pr.m_shore ? 0.1f : 0.35f );
                 const float  scale = lerpf( pr.m_scaleMin, pr.m_scaleMax, h4 );
                 const float  bright = 0.88f + 0.24f * hashFloat( key + 5, static_cast<uint64_t>( j ) );
@@ -3114,6 +3131,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     const std::pair<Vector3, Vector3> &foot = baseOf( full );
                     reach = scale * ( pr.m_shore ? foot.second.x - foot.first.x : foot.first.x + foot.second.x );
+                }
+                else if ( pr.m_away && !pr.m_free )
+                {
+                    // Turned round: the side towards the road is the back of its foot.
+                    const std::pair<Vector3, Vector3> &foot = baseOf( full );
+                    reach = scale * ( foot.second.x - foot.first.x );
+                }
+                if ( coastDist > 0.0f )
+                {
+                    landLimit = coastDist - reach - 2.0f;
+                    if ( dist > landLimit ) return;   // beyond where its land ends
                 }
                 if ( local && reach > dist - 0.5f )
                 {

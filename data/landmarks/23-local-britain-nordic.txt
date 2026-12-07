@@ -401,7 +401,7 @@ shape RUNESTONE
     blob 0.24 1.5 0 0.01 0.2 0.15 C8402A
 
 shape LAKESIDE_SAUNA
-    home FINLAND, SWEDEN | 0.006 8 60 | country
+    home FINLAND, SWEDEN | 0.006 8 60 | country away
     # A Finnish lakeside sauna: a little red log cabin, a chimney pipe, a jetty out into the lake.
     box 0 1.2 0 1.8 1.2 2.4 8A2A22
     gable 0 2.4 0 1.8 2.4 0.9 0.3 3A3A40 8A2A22

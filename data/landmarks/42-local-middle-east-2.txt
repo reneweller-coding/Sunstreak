@@ -145,7 +145,7 @@ shape POMEGRANATE_STALL
     cyl 0.4 0.88 0.3 0.04 0.04 0.12 6 A8202A glass
 
 shape MARSH_MUDHIF
-    home IRAQ | 0.006 6 50 | country
+    home IRAQ | 0.006 6 50 | country away
     # A reed guesthouse of the marshes: a long tunnel of woven reed mats over great arched bundles, standing at the water's edge.
     box 4 0.02 0 2.5 0.02 8 4A6A6A water
     tube 0 0 -6 0 0 6 3 14 C8B070

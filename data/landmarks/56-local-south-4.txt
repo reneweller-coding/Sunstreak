@@ -161,7 +161,7 @@ shape LOG_BEEHIVES
     tube 2.2 4.2 0.8 2.2 4.2 1.9 0.22 8 9A7A58
 
 shape CONGO_RIVER_BARGE
-    home DR CONGO, CONGO, CENTRAL AFRICAN REPUBLIC | 0.004 10 80 | country
+    home DR CONGO, CONGO, CENTRAL AFRICAN REPUBLIC | 0.004 10 80 | country away
     # A crowded river barge on the great river: a long steel hull piled with sacks, bicycles and people, makeshift shelters of tarpaulin on top.
     box 4 0.02 0 4 0.02 14 5A5A40 water
     box 4 0.4 0 2 0.5 10 6A6A6A

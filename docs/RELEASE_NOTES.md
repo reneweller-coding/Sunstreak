@@ -17,6 +17,18 @@
   of a town.
 - **New water:** 109 places now have a river or a lake beside the road instead of the sea (the Thames, the Rhine, Lake
   Como, Lake Baikal, the Nile at Luxor, the Amazon, ...), and Agra has the Yamuna, with the Taj Mahal on the dry side.
+- **Clean lakes in thinly settled lands:** the water figure of a country can no longer lie more than 20 above its
+  air's pollution step, so the lakes of Iceland and Greenland keep their glacial colour instead of turning grey.
+- **No more ripples on a dry road:** the soft shadows under the cars and the dust, smoke, rain and snow no longer make
+  a dry road mirror (and ripple) under the car at the start of a drive.
+- **Houses by the water turn their backs to the road:** saunas, jetties, cabins with a dock, stilt houses, hides,
+  ferries, barges and the like that bring their own lake or river now have the water behind them, not between you and
+  the house. Lighthouses and towers on the coast now also stand on the sea side of the road, as far as the land goes,
+  and the war canoes of the Solomon Islands and Papua New Guinea stand by the sea.
+- **Dust and spray behind the traffic:** the cloud of dust behind a vehicle on gravel and sand, and its spray in the
+  rain, are bigger, denser and clearer.
+- **Overtakes coming the other way:** on dense two-way roads the vehicles coming towards you pull out to overtake
+  a little more often, with you still at least a second and a half away.
 
 ## 1.1.0
 

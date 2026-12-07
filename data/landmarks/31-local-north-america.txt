@@ -218,7 +218,7 @@ shape LIVE_OAK_MOSS
     blob -3 2.9 -3 0.15 0.8 0.15 9A9A88
 
 shape BAYOU_SHACK
-    home USA:LOUISIANA, USA:MISSISSIPPI | 0.006 6 50
+    home USA:LOUISIANA, USA:MISSISSIPPI | 0.006 6 50 | away
     # A fishing camp on the bayou: a tin-roofed shack on stilts over the water, a flat boat and crawfish traps at the dock.
     box 0 0.02 0 4 0.02 6 4A5A3A water
     mirror
@@ -508,7 +508,7 @@ shape ICE_FISHING_SHANTIES
     gable -3 2 4 1 1.2 0.5 0.1 4A4A50 3A8A4A
 
 shape LAKE_CABIN_DOCK
-    home USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:MAINE, USA:NEW YORK, CANADA:ONTARIO, CANADA:QUEBEC, CANADA:MANITOBA | 0.006 8 60 | country
+    home USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:MAINE, USA:NEW YORK, CANADA:ONTARIO, CANADA:QUEBEC, CANADA:MANITOBA | 0.006 8 60 | country away
     # A lake cabin: brown boards, a screened porch, a wooden dock running out into the water, two chairs at its end.
     box 0 1.4 0 3 1.4 4 7A5A3A
     gable 0 2.8 0 3.2 4.2 1.6 0.4 3A5A3A 7A5A3A

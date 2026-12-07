@@ -49,7 +49,9 @@
 #   waters N | ...       how polluted its rivers and lakes are, a water pollution figure 0..100 (by country; a
 #                        place's own "waterpollution" step comes first). It greys and dulls inland water, from 35
 #                        (nothing) to 85 (all of it); the open sea does not take it. A country without a line keeps
-#                        the air's index above
+#                        the air's index above. The treated share of wastewater is no measure of a river's quality
+#                        (Iceland and Greenland have few sewers and clean lakes), so a country's figure is capped at
+#                        its "pollution" step plus 20
 #   plastic N | ...      how much plastic its rivers carry to the sea, 0..100 (by country; a place's own "plastic"
 #                        step comes first): from 35 flotsam floats by the shore of its inland water and at its towns'
 #                        harbours, more of it up to 85; the open sea away from towns has none
@@ -237,22 +239,21 @@ pollution 30 | FRENCH POLYNESIA, PALAU
 pollution 20 | ALASKA, ANDORRA, HAWAII, LIECHTENSTEIN
 pollution 10 | GREENLAND
 
-# Water pollution by country (tools/make_waters.py): 100 minus the share of domestic wastewater safely treated (SDG 6.3.1, the latest of 2020-2024; Our World in Data, CC BY 4.0), rounded to fives.
-waters 100 | ARMENIA, BURKINA FASO, CENTRAL AFRICAN REPUBLIC, CHAD, GREENLAND, ICELAND
-waters 95 | AFGHANISTAN, BENIN, ETHIOPIA, LESOTHO, MALAWI, MALI, MALTA, NIGER, NORTH MACEDONIA, PAPUA NEW GUINEA, UGANDA
-waters 90 | DJIBOUTI, GAMBIA, KENYA, LAOS, MADAGASCAR
-waters 85 | ALBANIA, BANGLADESH, COLOMBIA, DR CONGO, EL SALVADOR, ESWATINI, GHANA, LIBYA, MYANMAR, SENEGAL, SIERRA LEONE, TANZANIA, TOGO, VANUATU
-waters 80 | GUINEA-BISSAU, IVORY COAST, KYRGYZSTAN, MOZAMBIQUE, RUSSIA, SOUTH AFRICA
-waters 75 | ARGENTINA, COSTA RICA, IRAN, MAURITIUS, PARAGUAY, SURINAME
-waters 70 | ECUADOR, INDIA, KAZAKHSTAN, MONTENEGRO, NEPAL, NICARAGUA, ROMANIA, TONGA, UZBEKISTAN, YEMEN
-waters 65 | AZERBAIJAN, CROATIA, CUBA, DOMINICAN REPUBLIC, GUYANA, KIRIBATI, NAURU, SERBIA, THAILAND
-waters 60 | FIJI, IRAQ, MOLDOVA, NIGERIA, PAKISTAN, TRINIDAD AND TOBAGO, VIETNAM
+# Water pollution by country (tools/make_waters.py): 100 minus the share of domestic wastewater safely treated (SDG 6.3.1, the latest of 2020-2024; Our World in Data, CC BY 4.0), rounded to fives, and capped at the air's pollution step plus 20.
+waters 95 | AFGHANISTAN, BENIN, BURKINA FASO, CHAD, ETHIOPIA, MALI, MALTA, NIGER, NORTH MACEDONIA, UGANDA
+waters 90 | CENTRAL AFRICAN REPUBLIC, DJIBOUTI, KENYA, LAOS
+waters 85 | ALBANIA, BANGLADESH, DR CONGO, EL SALVADOR, GAMBIA, GHANA, MADAGASCAR, MALAWI, MYANMAR, SENEGAL, SIERRA LEONE, TOGO
+waters 80 | ARMENIA, COLOMBIA, GUINEA-BISSAU, IVORY COAST, KYRGYZSTAN, MOZAMBIQUE, PAPUA NEW GUINEA, RUSSIA, TANZANIA
+waters 75 | ESWATINI, IRAN, LESOTHO, MAURITIUS, PARAGUAY, SOUTH AFRICA
+waters 70 | ARGENTINA, ECUADOR, INDIA, KAZAKHSTAN, LIBYA, NEPAL, NICARAGUA, ROMANIA, SURINAME, UZBEKISTAN, YEMEN
+waters 65 | AZERBAIJAN, CUBA, DOMINICAN REPUBLIC, GUYANA, KIRIBATI, MONTENEGRO, NAURU, SERBIA, THAILAND, VANUATU
+waters 60 | COSTA RICA, FIJI, IRAQ, MOLDOVA, NIGERIA, PAKISTAN, TONGA, TRINIDAD AND TOBAGO, VIETNAM
 waters 55 | BRAZIL, CAMBODIA, SAMOA, TUVALU
-waters 50 | BHUTAN, GEORGIA, IRELAND, PERU, UKRAINE
+waters 50 | BHUTAN, CROATIA, GEORGIA, IRELAND, PERU, UKRAINE
 waters 45 | MONGOLIA, ZIMBABWE
 waters 40 | BOLIVIA, SAUDI ARABIA
-waters 35 | BOSNIA, CHINA, EGYPT, MEXICO, TURKEY
-waters 30 | CANADA, HUNGARY, ITALY, PALESTINE, PHILIPPINES
+waters 35 | BOSNIA, CHINA, EGYPT, ICELAND, MEXICO, TURKEY
+waters 30 | CANADA, GREENLAND, HUNGARY, ITALY, PALESTINE, PHILIPPINES
 waters 25 | ALGERIA, BULGARIA, CYPRUS, JORDAN, MOROCCO, NORWAY, TUNISIA
 waters 20 | POLAND, SLOVAKIA, SLOVENIA, SPAIN
 waters 15 | BELARUS, BELGIUM, FRANCE, NEW ZEALAND, PORTUGAL
@@ -294,20 +295,20 @@ plastic 5 | CYPRUS, DJIBOUTI, GEORGIA, SAUDI ARABIA
 plastic 0 | ANTIGUA AND BARBUDA, JORDAN, NAMIBIA, OMAN, SAINT KITTS AND NEVIS, SOMALIA
 
 # Estimated (landlocked, or no plastic in that table): the water pollution figure above.
-plastic 100 | ARMENIA, BURKINA FASO, CENTRAL AFRICAN REPUBLIC, CHAD, GREENLAND, ICELAND
-plastic 95 | AFGHANISTAN, ETHIOPIA, LESOTHO, MALAWI, MALI, MALTA, NIGER, NORTH MACEDONIA, UGANDA
-plastic 90 | LAOS
-plastic 85 | ESWATINI, VANUATU
-plastic 80 | KYRGYZSTAN
-plastic 75 | MAURITIUS, PARAGUAY
-plastic 70 | KOSOVO, MONTENEGRO, NEPAL, TONGA, TURKMENISTAN, UZBEKISTAN, ZAMBIA
-plastic 65 | AZERBAIJAN, CUBA, KIRIBATI, NAURU, SERBIA
-plastic 60 | MOLDOVA
+plastic 95 | AFGHANISTAN, BURKINA FASO, CHAD, ETHIOPIA, MALI, MALTA, NIGER, NORTH MACEDONIA, UGANDA
+plastic 90 | CENTRAL AFRICAN REPUBLIC, LAOS
+plastic 85 | MALAWI
+plastic 80 | ARMENIA, KYRGYZSTAN
+plastic 75 | ESWATINI, LESOTHO, MAURITIUS, PARAGUAY
+plastic 70 | KOSOVO, NEPAL, TURKMENISTAN, UZBEKISTAN, ZAMBIA
+plastic 65 | AZERBAIJAN, CUBA, KIRIBATI, MONTENEGRO, NAURU, SERBIA, VANUATU
+plastic 60 | MOLDOVA, TONGA
 plastic 55 | BURUNDI, COMOROS, RWANDA, SAMOA, SOUTH SUDAN, TAJIKISTAN, TUVALU
 plastic 50 | BHUTAN, BOTSWANA, CAPE VERDE, MALDIVES, MARSHALL ISLANDS, VATICAN
 plastic 45 | MONGOLIA, ZIMBABWE
 plastic 40 | BOLIVIA
-plastic 30 | HUNGARY
+plastic 35 | ICELAND
+plastic 30 | GREENLAND, HUNGARY
 plastic 25 | NORWAY
 plastic 20 | FRENCH POLYNESIA, SLOVAKIA
 plastic 15 | BELARUS

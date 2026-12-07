@@ -7,7 +7,10 @@
 # it), COUNTRY:REGION, fleet:NAME (the countries of a fleet in countries.txt) or place:ID. Tags: temperate, tropical,
 # arid, cold (the place's climate, any of them), coast or inland, town (street lamps or cobbles) or country, water (on
 # the sea, boats), pastel (colour A changes per object), stand (a roadside stand: the car crashes into it, and its chance
-# is its region's own density), spring, summer, autumn, winter (only in these seasons of the place). A place takes at
+# is its region's own density), spring, summer, autumn, winter (only in these seasons of the place), away (the shape
+# brings its own water on its +x side: it turns its back to the road, the water behind it), shore (it stands where the
+# land meets the water, its front out over it), climb (it climbs the slope behind it), free (it turns as it will). A
+# coast shape stands by the sea on either side of the road, on the sea side as far as its land goes. A place takes at
 # most 0.05 of the others together; more are scaled down, so more shapes make more variety, not more clutter.
 #
 # Model space: metres, y up, the ground at y = 0; +x faces the road (the driver passes along z). A long front should run

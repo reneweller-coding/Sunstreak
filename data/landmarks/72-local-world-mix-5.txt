@@ -466,7 +466,7 @@ shape WHIRLING_DERVISHES
     blob -2 0.4 -1 0.22 0.35 0.18 2A2A2A
 
 shape PAPYRUS_BOAT
-    home ETHIOPIA, CHAD, SOUTH SUDAN | 0.004 2 20 | country
+    home ETHIOPIA, CHAD, SOUTH SUDAN | 0.004 2 20 | country away
     # Papyrus reed boats pulled up on a lake shore: long bundles of reeds lashed into slim canoes with upturned ends, a fisherman mending his net.
     box 2 0.02 0 2 0.02 5 5A7A6A water
     repeat 3 0 0 1.2

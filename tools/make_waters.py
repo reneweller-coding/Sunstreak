@@ -10,6 +10,10 @@ Two small tables of Our World in Data (CC BY 4.0) are fetched, nothing else:
   tonnes (the highest 100, the lowest 0), rounded to fives. A country with no figure or 0 (the landlocked ones) takes its
   water pollution figure instead.
 
+Wastewater treatment is not river quality: a thinly settled country with few sewers (Iceland, Greenland) has clean
+water. So the water figure of a country may not exceed its Numbeo pollution step of data/roads.txt by more than
+WATER_STEP (20); the capped countries are printed on stderr. The plastic figure taken from the water figure follows it.
+
 Countries without a wastewater figure get an estimate: the mean water figure of the countries that have one and share
 their Numbeo pollution step of data/roads.txt, rounded to fives; they are printed on lines of their own. A country
 with neither keeps no line (the game falls back on the air's index). England, Scotland, Wales and Northern Ireland
@@ -30,6 +34,9 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 BASE = 'https://ourworldindata.org/grapher/%s.csv?v=1&csvType=full&useColumnShortNames=false'
 WASTEWATER = BASE % 'wastewater-safely-treated'
 PLASTIC = BASE % 'plastic-entering-ocean'
+
+# How far a country's water pollution figure may lie above its air pollution step (see the top of this file).
+WATER_STEP = 20
 
 # The game's country -> the table's name, where they are spelt differently.
 ALIASES = {
@@ -123,6 +130,12 @@ def main():
         mates = [v for m, v in measured.items() if steps.get(m) == steps[c]]
         if mates:
             estimated[c] = five(sum(mates) / len(mates))
+    capped = []
+    for table in (measured, estimated):
+        for c in table:
+            if c in steps and table[c] > steps[c] + WATER_STEP:
+                capped.append('%s %d -> %d' % (c, table[c], steps[c] + WATER_STEP))
+                table[c] = int(steps[c] + WATER_STEP)
     water = dict(measured)
     water.update(estimated)
     # Plastic: the rank percentile among all the table's countries with a figure.
@@ -146,6 +159,7 @@ def main():
                  'of the table, times 100, rounded to fives.'))
     print(blocks('plastic', via_water, 'Estimated (landlocked, or no plastic in that table): the water pollution figure '
                  'above.'))
+    sys.stderr.write("capped by the air's step + %d: %s\n" % (WATER_STEP, ', '.join(capped) or '-'))
     sys.stderr.write('measured %d, estimated %d, plastic %d (+%d from the water figure), none: %s\n' % (
         len(measured), len(estimated), len(score), len(via_water),
         ', '.join(c for c in names if c not in water) or '-'))

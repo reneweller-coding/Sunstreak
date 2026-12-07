@@ -687,6 +687,17 @@ int main()
             check( biomeDef( biome( "LAKE_BAIKAL" ) ).m_fresh && biomeDef( biome( "AGRA" ) ).m_fresh &&
                        !biomeDef( goa ).m_fresh && !biomeDef( biome( "BIG_SUR" ) ).m_fresh,
                    "lakes and rivers are marked inland" );
+            // The water figure never lies far above the country's air figure: Iceland and Greenland keep clean lakes.
+            bool tame = true;
+            for ( int i = 0; i < countryTableSize(); ++i )
+            {
+                const RoadCustoms &rc = roadCustoms( countryAt( i ).m_name );
+                if ( rc.m_waterPollution >= 0.0f && rc.m_pollution > 0.0f && rc.m_waterPollution > rc.m_pollution + 20.0f )
+                    tame = false;
+            }
+            check( tame && roadCustoms( "ICELAND" ).m_waterPollution <= 35.0f &&
+                       roadCustoms( "GREENLAND" ).m_waterPollution <= 35.0f,
+                   "the water figure of a country stays within 20 of its air figure" );
             std::printf( "      water: Kerala R-B %d wet, %d dry; polluted saturation %d against %d" "\n", brown( wet ),
                          brown( dry ), sat( c1 ), sat( c0 ) );
         }

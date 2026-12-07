@@ -1414,6 +1414,7 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
                               : m_options.m_find == 15 ? SEG_SUMMIT
                                                        : SEG_BRIDGE;
         const float    steep = m_options.m_find == 16 ? 0.1f : -1.0f;   // a humped bridge
+        bool           foundSpot = false;   // a place without such a spot within reach keeps the start line
         for ( double s = 0.0; s < 60000.0; s += 1000.0 )
         {
             probe.generateTo( s + 1000.0 );
@@ -1425,11 +1426,13 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
                 {
                     startS = std::max( params.m_startLine - 9.0,
                                        static_cast<double>( i ) * SegmentLength - ( want == SEG_JUMP ? 30.0 : 160.0 ) );
+                    foundSpot = true;
                     s = 1e9;
                     break;
                 }
             probe.discardBefore( s - 2000.0 );
         }
+        if ( !foundSpot ) std::fprintf( stderr, "--find: nothing within 60 km of this seed, try another seed\n" );
         m_options.m_find = 0;
     }
     setupTrack( setup.m_seed, startS, params );
@@ -3465,19 +3468,19 @@ void Game::emitParticles( float dt )
             if ( !wetRoad && !dusty ) continue;
             const Pose    cp = roadPose( track, c.m_s, c.m_x, c.m_yaw );
             const Vector3 vel = Vector3Scale( cp.m_forward, c.m_speed );
-            const float   rate = c.m_speed * ( wetRoad ? 0.45f * std::max( env.m_rain, slushy ) : 0.5f );
+            const float   rate = c.m_speed * ( wetRoad ? 0.8f * std::max( env.m_rain, slushy ) : 0.9f );
             for ( int i = emitCount( rate, dt, r ); i > 0; --i )
             {
                 Particle p;
                 p.m_pos = poseLocal( cp, ( i % 2 ? 0.35f : -0.35f ) * c.m_width, 0.2f, -c.m_length * 0.45f );
                 p.m_vel = Vector3Add( Vector3Scale( vel, 0.5f ), Vector3{ r.range( -1.0f, 1.0f ), r.range( 0.5f, 1.6f ),
                                                                          r.range( -1.0f, 1.0f ) } );
-                p.m_maxLife = r.range( 0.6f, 1.1f );
-                p.m_size = dusty ? 0.5f : 0.45f;
-                p.m_grow = dusty ? 3.0f : 4.0f;
-                p.m_color = dusty                 ? Color{ dustTone.r, dustTone.g, dustTone.b, 110 }
-                            : slushy > env.m_rain ? Color{ 168, 162, 150, 100 }
-                                                  : Color{ 196, 202, 212, 60 };
+                p.m_maxLife = dusty ? r.range( 0.9f, 1.6f ) : r.range( 0.7f, 1.2f );
+                p.m_size = dusty ? 1.0f : 0.8f;
+                p.m_grow = dusty ? 4.0f : 5.0f;
+                p.m_color = dusty                 ? Color{ dustTone.r, dustTone.g, dustTone.b, 170 }
+                            : slushy > env.m_rain ? Color{ 168, 162, 150, 150 }
+                                                  : Color{ 196, 202, 212, 110 };
                 p.m_drag = dusty ? 1.2f : 2.0f;
                 p.m_gravity = dusty ? 0.5f : 0.0f;
                 m_particles.emit( p );

@@ -144,7 +144,7 @@ shape TEMPLE_MACAQUES
     box 1.4 0.2 1.2 0.12 0.15 0.08 F2F2F2
 
 shape WATER_MONITOR
-    home MALAYSIA, THAILAND, SRI LANKA, INDONESIA, PHILIPPINES, SINGAPORE, CAMBODIA, VIETNAM | 0.004 2 25 | country
+    home MALAYSIA, THAILAND, SRI LANKA, INDONESIA, PHILIPPINES, SINGAPORE, CAMBODIA, VIETNAM | 0.004 2 25 | country away
     # A water monitor lizard on the canal bank: a long dark scaly body with yellow speckles, a forked tongue flicking.
     box 2 0.02 0 1.5 0.02 4 4A5A4A water
     blob 0 0.2 0 0.25 0.18 0.7 3A3A2A

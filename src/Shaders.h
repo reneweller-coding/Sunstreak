@@ -631,7 +631,21 @@ uniform float aspect;
 uniform float lensRain;
 uniform float speed;
 uniform float heat;
+uniform sampler2D sceneDepth;
+uniform vec2 depthRange;
 out vec4 finalColor;
+// How far (m) the scene is at a point of the picture; the sky, which writes no depth, is the far plane.
+float sceneDistance(vec2 p)
+{
+    float z = texture(sceneDepth, p).r * 2.0 - 1.0;
+    return 2.0 * depthRange.x * depthRange.y / (depthRange.y + depthRange.x - z * (depthRange.y - depthRange.x));
+}
+// 0 near, 1 from 400 m on, 0 again at the sky (the far plane): only the far land shimmers.
+float hazeAt(vec2 p)
+{
+    float d = sceneDistance(p);
+    return smoothstep(150.0, 400.0, d) * (1.0 - smoothstep(0.9 * depthRange.y, 0.98 * depthRange.y, d));
+}
 float hash12(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 vec2 rainOffset(vec2 uv)
 {
@@ -658,10 +672,17 @@ void main()
     if (lensRain > 0.0) uv += rainOffset(uv) * lensRain;
     if (heat > 0.0)
     {
-        // The air shimmering over the hot road, strongest in a band at the horizon.
-        float band = smoothstep(0.36, 0.48, uv.y) * (1.0 - smoothstep(0.52, 0.64, uv.y));
-        uv.x += sin(uv.y * 520.0 + time * 9.0) * 0.0013 * heat * band;
-        uv.y += sin(uv.x * 310.0 + time * 6.0) * 0.0007 * heat * band;
+        // Hot air over the far road and land, low at the horizon: slow, irregular and small, and nothing near by (the
+        // distance of both the pixel and the one it takes its colour from decides).
+        float band = smoothstep(0.34, 0.46, uv.y) * (1.0 - smoothstep(0.52, 0.64, uv.y));
+        if (band > 0.0)
+        {
+            float wave = sin(uv.y * 170.0 + time * 1.7) + 0.6 * sin(uv.y * 390.0 - time * 2.3 + uv.x * 7.0) +
+                         0.4 * sin(uv.y * 90.0 + uv.x * 41.0 + time * 1.1);
+            vec2 moved = vec2(uv.x + wave * 0.0005 * heat, uv.y + wave * 0.00025 * heat);
+            float w = band * min(hazeAt(uv), hazeAt(moved));
+            uv = mix(uv, moved, w);
+        }
     }
     vec2 d = uv - blurCenter;
     float edge = smoothstep(0.12, 0.65, length(d * vec2(1.6, 1.0)));
