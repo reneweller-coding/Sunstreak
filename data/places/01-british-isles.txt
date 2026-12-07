@@ -137,6 +137,7 @@ place LONDON | LONDON | ENGLAND | OVERCAST | LONDON
     p CHURCH 0.006 20 120
     c D8D4CC 5A6070
     sea 0 1 -5
+    fresh
     water 4A5A58
     landmark BIG_BEN 50 90
     landmark TOWER_BRIDGE 60 100

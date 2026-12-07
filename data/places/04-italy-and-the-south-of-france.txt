@@ -7,6 +7,8 @@
 
 place LAKE_COMO | LAKE COMO | ITALY | GOLDEN | LOMBARDY
     sea 1 0 -8
+    fresh
+    silt 0.1
     water 3E7090
     land 5E9A48 569040 5A8A50
     ranges 56687A A8B4C4 10

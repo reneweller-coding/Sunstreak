@@ -38,6 +38,7 @@ place LOANGO | LOANGO | GABON | TROPICAL | OGOOUE-MARITIME
 
 place CONGO_RAPIDS | CONGO RAPIDS | CONGO | HAZE | BRAZZAVILLE
     sea 0 1 -6
+    fresh
     water 7A6A50 0.7
     land 5A8A3E 528038 56783E
     hills 14 6 -4

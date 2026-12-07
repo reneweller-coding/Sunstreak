@@ -865,6 +865,7 @@ struct Surface
     float m_waterGlow = 0.0f;     ///< 0..1 self-lit water (lava)
     float m_groundGloss = 0.0f;   ///< 0..1 shiny ground (salt flats)
     float m_waterGloss = 0.95f;   ///< 0..1 how mirror-like the water is (a sea of clouds is matte)
+    bool  m_waterSet = false;     ///< the water's colour is the data's own (the "water" step), not a default
 };
 
 /** @brief How the land beside the road rises and falls. */
@@ -955,6 +956,11 @@ struct BiomeDef
     const char *m_local = nullptr;    ///< its name in its own script (UTF-8; the signs draw data/script-names.txt)
     float       m_galleries = 0.0f;   ///< chance that a stretch below its mountain wall runs under an avalanche gallery
     float       m_snowWalls = 0.0f;   ///< walls of snow this high line its road in winter and spring (m; 0 none)
+    bool        m_fresh = false;      ///< the water beside its road (the "sea" step) is a river or a lake, not the sea
+    float       m_silt = -1.0f;       ///< 0..1 how silty its rivers are (-1: as its climate and height say)
+    float       m_plastic = -1.0f;    ///< its own plastic score 0..100 (-1: as its country says, else its water pollution)
+    float       m_taint = 1.0f;       ///< 0..1 how much of the water pollution shows in its inland water (0: none)
+    float       m_waterPollution = -1.0f;   ///< its own water pollution 0..100 (-1: as its country says, else the air's)
 };
 
 /**

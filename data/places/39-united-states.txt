@@ -3,6 +3,9 @@
 
 place CRATER_LAKE | CRATER LAKE | USA | ALPINE | OREGON
     sea 1 0 -60
+    fresh
+    silt 0
+    taint 0
     water 1A3A8C 0.98
     hills 40 0 24
     land 6A8A5A 607E50 5A7A50
@@ -73,6 +76,7 @@ place SANTA_FE | SANTA FE | USA | GOLDEN | NEW MEXICO
 place PLATTE_RIVER | CHIMNEY ROCK | USA | GOLDEN | NEBRASKA
     like WHEAT
     sea 0 1 -3
+    fresh
     water 6A8A8A
     landmark CHIMNEY_ROCK 160 260
     landmark CARHENGE 40 70
@@ -124,6 +128,8 @@ place DAIRYLAND | DAIRYLAND | USA | MORNING | WISCONSIN
 
 place MACKINAC | STRAITS OF MACKINAC | USA | MORNING | MICHIGAN
     sea 1 1 -6
+    fresh
+    silt 0.1
     water 2A6A8A
     land 6A9A50 609048 5E8A50
     drive 2 0.4 1.0 6
@@ -168,6 +174,7 @@ place CORN_BELT | CORN BELT | USA | NOON | IOWA
 
 place ST_LOUIS | ST LOUIS | USA | HAZE | MISSOURI
     sea 1 0 -6
+    fresh
     water 7A6A4A 0.85
     land 6A8A58 628050 6A7A62
     drive 3 1.1 0.98 1
@@ -231,6 +238,7 @@ place OZARKS | OZARKS | USA | MIST | ARKANSAS
 
 place MS_DELTA | MISSISSIPPI DELTA | USA | HAZE | MISSISSIPPI
     sea 0 1 -3
+    fresh
     water 6A6A4A 0.85
     land 7A9A50 709048 8A9A60
     fields 0.6 F2F0E8 E8E4DC 8AA050

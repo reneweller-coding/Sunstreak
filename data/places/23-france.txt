@@ -59,6 +59,7 @@ place VERDON | GORGES DU VERDON | FRANCE | NOON | PROVENCE
     land 8E9E5A 84944E A0A070
     verge D8D2C2
     sea 0 1 -90
+    fresh
     water 2ABAA8
     hills 40 30 -60
     drive 2 0.3 0.98 6

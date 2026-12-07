@@ -93,8 +93,9 @@ const CustomsMapT &customs()
                 const bool number = ( key == "quality" || key == "width" || key == "gravel" || key == "concrete" ||
                                       key == "traffic" || key == "pollution" ) &&
                                     value > 0.0f && ( head.size() == 2 || ( key == "concrete" && head.size() == 3 ) );
+                const bool figure = ( key == "waters" || key == "plastic" ) && head.size() == 2;   // 0 is a figure
                 const bool kerbs = key == "kerbs" && head.size() == 3 && head[1].size() == 6 && head[2].size() == 6;
-                if ( !flag && !number && !kerbs && plate < 0 && style < 0 && lamp < 0 && post < 0 )
+                if ( !flag && !number && !figure && !kerbs && plate < 0 && style < 0 && lamp < 0 && post < 0 )
                 {
                     ++g_roadErrors;
                     continue;
@@ -126,6 +127,8 @@ const CustomsMapT &customs()
                     if ( key == "gravel" ) c.m_gravel = value / 100.0f;
                     if ( key == "traffic" ) c.m_traffic = value;
                     if ( key == "pollution" ) c.m_pollution = value;
+                    if ( key == "waters" ) c.m_waterPollution = value;
+                    if ( key == "plastic" ) c.m_plastic = value;
                     if ( style >= 0 ) c.m_styles = static_cast<uint8_t>( c.m_styles | ( 1u << style ) );
                     if ( key == "concrete" )
                     {
@@ -405,6 +408,255 @@ float smogOf( const BiomeDef &place )
     return place.m_underwater ? 0.0f : clampf( ( place.m_pollution - 30.0f ) / 60.0f, 0.0f, 1.0f );
 }
 
+namespace
+{
+
+int g_waterErrors = 0;   ///< lines of data/waters.txt that were wrong
+
+/** @brief A colour measured for a place's water (data/waters.txt). */
+struct MeasuredWater
+{
+    bool  m_known = false;   ///< the file has a line for the place
+    Color m_main{};          ///< its colour
+    Color m_wet{};           ///< and in its wet season
+    bool  m_hasWet = false;  ///< the wet colour is given
+};
+
+/**
+ * @brief The colours measured for the places.
+ * @param[in] place  the place
+ * @return its line, or nullptr
+ */
+const MeasuredWater *measuredWater( BiomeE place )
+{
+    static DataCache<std::vector<MeasuredWater>> cache;
+    const auto                                  &all = cache.get(
+        []
+        {
+            g_waterErrors = 0;
+            std::vector<MeasuredWater> out( static_cast<size_t>( biomeCount() ) );
+            auto                       colour = []( const std::string &hex )
+            {
+                const unsigned long v = std::strtoul( hex.c_str(), nullptr, 16 );
+                return Color{ static_cast<unsigned char>( v >> 16 ), static_cast<unsigned char>( v >> 8 ),
+                              static_cast<unsigned char>( v ), 255 };
+            };
+            for ( const std::string &line : dataLines( dataText( "waters.txt" ) ) )
+            {
+                // PLACE RRGGBB [RRGGBB]
+                const std::vector<std::string> w = splitLine( line, ' ' );
+                const int                      id = w.size() >= 2 && w.size() <= 3 ? biomeId( w[0] ) : -1;
+                if ( id < 0 || w[1].size() != 6 || ( w.size() == 3 && w[2].size() != 6 ) )
+                {
+                    ++g_waterErrors;
+                    continue;
+                }
+                MeasuredWater &m = out[static_cast<size_t>( id )];
+                m.m_known = true;
+                m.m_main = colour( w[1] );
+                m.m_hasWet = w.size() == 3;
+                m.m_wet = m.m_hasWet ? colour( w[2] ) : m.m_main;
+            }
+            return out;
+        } );
+    const size_t i = static_cast<size_t>( place );
+    return i < all.size() && all[i].m_known ? &all[i] : nullptr;
+}
+
+/**
+ * @brief How far into its wet season the water of a place is.
+ * @param[in] d      the place
+ * @param[in] c      its climate (nullptr: none known)
+ * @param[in] phase  the time of year (0: 1 January)
+ * @return -1 (the driest month of a place with a strong wet season) .. 1 (the wettest); 0 where the year is even
+ *         or unknown. In the cold and the heights the rivers swell with the thaw, so the warm months count as wet; the
+ *         rivers peak a few weeks after the rain
+ */
+float wetSwing( const BiomeDef &d, const PlaceClimate *c, float phase )
+{
+    if ( !c ) return 0.0f;
+    float tMin = 1e9f, tMax = -1e9f, pMin = 1e9f, pMax = -1e9f;
+    for ( int m = 0; m < 12; ++m )
+    {
+        tMin = std::min( tMin, c->m_t[m] );
+        tMax = std::max( tMax, c->m_t[m] );
+        pMin = std::min( pMin, c->m_p[m] );
+        pMax = std::max( pMax, c->m_p[m] );
+    }
+    if ( d.m_climate == ClimateE::COLD || d.m_altitude > 1500.0f )
+    {
+        if ( tMax - tMin < 4.0f ) return 0.0f;
+        return 0.8f * clampf( 2.0f * ( climateTemperature( *c, phase - 0.04f ) - tMin ) / ( tMax - tMin ) - 1.0f,
+                              -1.0f, 1.0f );
+    }
+    const float contrast = clampf( 1.4f * ( pMax - pMin ) / ( pMax + pMin + 30.0f ), 0.0f, 1.0f );
+    if ( pMax - pMin < 1.0f ) return 0.0f;
+    return contrast * clampf( 2.0f * ( climatePrecipitation( *c, phase - 0.06f ) - pMin ) / ( pMax - pMin ) - 1.0f,
+                              -1.0f, 1.0f );
+}
+
+/**
+ * @brief How silty a place's rivers are, as the data says or as the climate and the height make them.
+ * @param[in] d  the place
+ * @return 0..1
+ */
+float siltOf( const BiomeDef &d )
+{
+    if ( d.m_silt >= 0.0f ) return d.m_silt;
+    float s = 0.35f;
+    switch ( d.m_climate )
+    {
+    case ClimateE::TROPICAL: s = 0.7f; break;
+    case ClimateE::ARID: s = 0.5f; break;
+    case ClimateE::COLD: s = 0.25f; break;
+    default: break;
+    }
+    return s * ( 1.0f - 0.6f * smoothstepf( 600.0f, 1800.0f, d.m_altitude ) );
+}
+
+/**
+ * @brief The inland water of a place whose data sets no colour, with the silt of the year's mean.
+ * @param[in]  d      the place
+ * @param[out] gloss  how mirror-like it is
+ * @return the colour
+ */
+Color defaultInland( const BiomeDef &d, float &gloss )
+{
+    Color low = { 116, 112, 74, 255 };   // the olive-brown of a lowland river
+    gloss = 0.92f;
+    switch ( d.m_climate )
+    {
+    case ClimateE::TROPICAL: low = Color{ 112, 100, 68, 255 }; break;
+    case ClimateE::ARID:
+        low = Color{ 154, 176, 168, 255 };   // pale, milky
+        gloss = 0.7f;
+        break;
+    case ClimateE::COLD: low = Color{ 90, 70, 48, 255 }; break;   // tea, from the tundra's peat
+    default: break;
+    }
+    // A bog (a marsh's ponds) is tea-brown wherever it is cold or mild.
+    if ( d.m_terrain.m_ponds > 0.2f && d.m_climate != ClimateE::ARID && d.m_climate != ClimateE::TROPICAL )
+        low = lerpColor( low, Color{ 90, 70, 48, 255 }, 0.5f );
+    const bool  ice = d.m_climate == ClimateE::COLD || d.m_altitude > 2200.0f;
+    const Color high = ice ? Color{ 104, 180, 180, 255 } : Color{ 62, 122, 104, 255 };   // glacial milk, or clear green
+    const float t = smoothstepf( 250.0f, 1400.0f, d.m_altitude );
+    if ( ice ) gloss = lerpf( gloss, 0.8f, t );
+    return lerpColor( low, high, t );
+}
+
+}   // namespace
+
+float waterPollutionOf( const BiomeDef &place )
+{
+    const float index = place.m_waterPollution >= 0.0f ? place.m_waterPollution : place.m_pollution;
+    return clampf( ( index - 35.0f ) / 50.0f, 0.0f, 1.0f );
+}
+
+float flotsamOf( const BiomeDef &place )
+{
+    const float score = place.m_plastic >= 0.0f           ? place.m_plastic
+                        : place.m_waterPollution >= 0.0f ? place.m_waterPollution
+                                                         : place.m_pollution;
+    return clampf( ( score - 35.0f ) / 50.0f, 0.0f, 1.0f );
+}
+
+WaterTone waterTone( BiomeE place, bool inland, float phase )
+{
+    const BiomeDef &d = biomeDef( place );
+    if ( const MeasuredWater *m = measuredWater( place ) )
+    {
+        if ( !d.m_underwater && d.m_surface.m_waterGlow <= 0.0f )
+        {
+            const float wet =
+                m->m_hasWet ? clampf( 0.5f + 0.5f * wetSwing( d, placeClimate( place ), phase ) / 0.6f, 0.0f, 1.0f )
+                            : 0.0f;
+            return WaterTone{ lerpColor( m->m_main, m->m_wet, wet ), d.m_surface.m_waterGloss };
+        }
+    }
+    return waterToneOf( d, placeClimate( place ), inland, phase );
+}
+
+WaterTone waterToneOf( const BiomeDef &d, const PlaceClimate *c, bool inland, float phase )
+{
+    WaterTone t{ d.m_surface.m_water, d.m_surface.m_waterGloss };
+    if ( d.m_underwater || d.m_surface.m_waterGlow > 0.0f ) return t;
+    auto        grey = [&]( Color col, float amount )
+    {
+        const float l = 0.3f * col.r + 0.59f * col.g + 0.11f * col.b;
+        const Color target = { static_cast<unsigned char>( std::min( 255.0f, l * 0.92f ) ),
+                               static_cast<unsigned char>( std::min( 255.0f, l * 1.0f + 4.0f ) ),
+                               static_cast<unsigned char>( std::min( 255.0f, l * 0.84f ) ), col.a };
+        return scaleColor( lerpColor( col, target, 0.7f * amount ), 1.0f - 0.12f * amount );
+    };
+    if ( !inland )
+    {
+        // The sea: only a town's harbour takes a little of the country's index.
+        if ( d.m_lampSpacing > 0.0f || d.m_cobbles )
+        {
+            const float p = 0.2f * waterPollutionOf( d );
+            t.m_color = grey( t.m_color, p );
+        }
+        return t;
+    }
+    const float         silt = siltOf( d );
+    const Color         siltColour = { 138, 112, 76, 255 };
+    // The colour at the year's mean silt: the data's own, else the default with the mean silt in it.
+    Color mean = t.m_color;
+    if ( !d.m_surface.m_waterSet )
+    {
+        mean = defaultInland( d, t.m_gloss );
+        mean = lerpColor( mean, siltColour, 0.5f * silt );
+    }
+    // More silt than the mean in the wet months, less in the dry ones.
+    const float delta = 0.7f * silt * wetSwing( d, c, phase );
+    if ( delta > 0.0f )
+    {
+        t.m_color = lerpColor( mean, siltColour, clampf( 0.9f * delta, 0.0f, 0.8f ) );
+        t.m_gloss *= 1.0f - 0.35f * clampf( delta, 0.0f, 1.0f );
+    }
+    else
+    {
+        t.m_color = lerpColor( mean, Color{ 64, 116, 120, 255 }, clampf( -0.8f * delta, 0.0f, 0.6f ) );
+        t.m_gloss = std::min( 0.98f, t.m_gloss * ( 1.0f + 0.1f * clampf( -delta, 0.0f, 1.0f ) ) );
+    }
+    const float p = waterPollutionOf( d ) * d.m_taint;
+    if ( p > 0.0f )
+    {
+        t.m_color = grey( t.m_color, p );
+        t.m_gloss *= 1.0f - 0.4f * p;
+    }
+    return t;
+}
+
+WaterTone waterBesideRoad( BiomeE place, float phase )
+{
+    return waterTone( place, biomeDef( place ).m_fresh, phase );
+}
+
+float riverFlow( BiomeE place, float phase )
+{
+    const BiomeDef &d = biomeDef( place );
+    if ( d.m_climate != ClimateE::ARID || d.m_fresh ) return 1.0f;
+    const PlaceClimate *c = placeClimate( place );
+    if ( !c ) return 1.0f;
+    const float perennial = smoothstepf( 150.0f, 400.0f, c->m_rain );
+    const float wet = smoothstepf( 6.0f, 30.0f, climatePrecipitation( *c, phase - 0.06f ) );
+    return std::max( perennial, wet );
+}
+
+bool bridgeHasRiver( BiomeE place )
+{
+    const BiomeDef &d = biomeDef( place );
+    return !d.m_underwater && d.m_bridge != BridgeE::CAUSEWAY &&
+           !( d.m_terrain.m_waterLeft >= 0.5f && d.m_terrain.m_waterRight >= 0.5f );
+}
+
+int waterErrors()
+{
+    measuredWater( static_cast<BiomeE>( 0 ) );
+    return g_waterErrors;
+}
+
 float smogAt( BiomeE place, float phase, float hour )
 {
     const float base = smogOf( biomeDef( place ) );
@@ -454,6 +706,8 @@ void applyRoadCustoms( std::vector<BiomeDef> &table )
         d.m_lampTone = c.m_lamp;
         d.m_postStyle = c.m_post;
         if ( d.m_pollution < 0.0f ) d.m_pollution = c.m_pollution;
+        if ( d.m_waterPollution < 0.0f ) d.m_waterPollution = c.m_waterPollution;
+        if ( d.m_plastic < 0.0f ) d.m_plastic = c.m_plastic;
         if ( c.m_traffic > 0.0f ) d.m_traffic *= clampf( std::sqrt( c.m_traffic / 130.0f ), 0.75f, 1.5f );
         d.m_wear = d.m_unpaved ? 0.0f : clampf( ( 5.0f - c.m_quality ) / 2.8f, 0.0f, 1.0f );
         if ( d.m_gravel < 0.0f ) d.m_gravel = town || d.m_unpaved || d.m_lanes >= 3 ? 0.0f : c.m_gravel;

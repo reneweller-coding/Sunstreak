@@ -13,6 +13,7 @@ place KARAKORAM | KARAKORAM HIGHWAY | PAKISTAN | MORNING | GILGIT-BALTISTAN
     verge 8A7A66
     hills 50 40 0
     sea 0 1 -16
+    fresh
     water 7A8A80 0.6
     ranges 6A6460 F4F6FA 16
     drive 2 0.3 0.95 3
@@ -65,6 +66,8 @@ place AGRA | AGRA | INDIA | HAZE | UTTAR PRADESH
     local आगरा
     sky 8AA8C8 F0D8B0
     land 8AA050 7E9448 9AA068
+    sea 1 0 -6
+    fresh
     drive 3 1.2 0.95 6
     bends 0.35 0.3 0.15
     lamps 50
@@ -124,6 +127,7 @@ place KERALA | KERALA BACKWATERS | INDIA | TROPICAL | KERALA
     fog 0.0016 C8DCD8
     hills 2 1 1 0.5
     sea 0 1 -2
+    fresh
     water 3A6A5A
     land 5EA048 549440 4E8A44
     drive 2 0.6 0.95 4
@@ -331,6 +335,7 @@ place MEGHALAYA | MEGHALAYA | INDIA | MIST | MEGHALAYA
 place SUNDARBANS | SUNDARBANS | BANGLADESH | HAZE
     local সুন্দরবন
     sea 0.7 0.7 -1.5
+    fresh
     water 6A6A50 0.8
     land 6A9040 60863A 5E8048
     hills 0 0 0 0.4

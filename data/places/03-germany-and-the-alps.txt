@@ -7,6 +7,7 @@
 
 place RHINE_VALLEY | RHINE VALLEY | GERMANY | MORNING | RHINELAND-PALATINATE
     sea 0 1 -6
+    fresh
     water 4A7090
     land 6E9E4A 64904A 7A8E60
     hills 30 30 0
@@ -92,6 +93,8 @@ place SWISS_ALPS | SWISS ALPS | SWITZERLAND | ALPINE
 
 place LAVAUX | LAVAUX | SWITZERLAND | GOLDEN
     sea 1 0 -14
+    fresh
+    silt 0.1
     water 3E6A8A
     land 7AAA4E 70A048 88A462
     ranges 6A7C96 D0D8E8 8
@@ -111,6 +114,8 @@ place LAVAUX | LAVAUX | SWITZERLAND | GOLDEN
 place SALZKAMMERGUT | SALZKAMMERGUT | AUSTRIA | MORNING
     clouds 0.5
     sea 1 0 -6
+    fresh
+    silt 0.1
     water 3E6A7A
     land 5E9E46 56923E 6A8C5A
     ranges 5A6878 C8D2E0 10

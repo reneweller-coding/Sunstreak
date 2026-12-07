@@ -7,6 +7,7 @@
 
 place ZAMBEZI | ZAMBEZI | ZAMBIA | HAZE | SOUTHERN PROVINCE
     sea 0 1 -12
+    fresh
     water 5A7A6A
     land 7A9A4E 6E8E46 8A9A5A
     drive 2 0.3 0.97 4

@@ -52,6 +52,7 @@ place AMSTERDAM | AMSTERDAM | NETHERLANDS | OVERCAST
     cobbles
     clouds 0.7
     sea 0.6 0.6 -2
+    fresh
     water 4A6A6A 0.85
     land 6E8A58 668250 707A68
     road 7A6A64

@@ -49,6 +49,9 @@ place DANAKIL | DANAKIL DESERT | ETHIOPIA | DESERT | AFAR
 
 place LAKE_NAKURU | LAKE NAKURU | KENYA | GOLDEN | NAKURU
     sea 1 0 -3
+    fresh
+    silt 0
+    taint 0
     water 8AA8A0
     land 8AA058 7E9450 A0A068
     drive 2 0.2 0.98 4
@@ -108,6 +111,7 @@ place ZANZIBAR | ZANZIBAR | TANZANIA | TROPICAL | ZANZIBAR
 
 place MURCHISON | MURCHISON FALLS | UGANDA | HAZE
     sea 0 1 -6
+    fresh
     water 5A6A58 0.8
     land 8AA04A 809444 8A9A58
     hills 14 4 -4
@@ -129,6 +133,9 @@ place MURCHISON | MURCHISON FALLS | UGANDA | HAZE
 
 place TANGANYIKA | LAKE TANGANYIKA | BURUNDI | HAZE
     sea 0 1 -6
+    fresh
+    silt 0.1
+    taint 0.4
     water 2A6A8A
     land 5E9A44 56903E 5E8A4A
     hills 36 20 -4
@@ -180,6 +187,9 @@ place ERITREAN_HIGHLANDS | ASMARA ROAD | ERITREA | ALPINE
 place LAKE_ASSAL | LAKE ASSAL | DJIBOUTI | DESERT
     local بحيرة عسل
     sea 1 0 -6
+    fresh
+    silt 0
+    taint 0
     water 3AC8C0
     land F0EEE8 E6E4DC 3A3634
     verge 3A3634

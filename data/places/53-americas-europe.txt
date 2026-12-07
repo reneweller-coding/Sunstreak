@@ -64,6 +64,9 @@ place LAS_LAJAS | LAS LAJAS | COLOMBIA | MIST | NARINO
 
 place CANO_CRISTALES | CANO CRISTALES | COLOMBIA | NOON | META
     sea 0 1 -4
+    fresh
+    silt 0
+    taint 0
     water C83A5A 0.9
     land 9AA060 8E9458 A09A6A
     verge 9A8A70
@@ -121,6 +124,7 @@ place KYIV | KYIV | UKRAINE | MORNING | KYIV
     local КИЇВ
     pollution 65
     sea 0 1 -10
+    fresh
     water 4A6A80
     land 6A9A50 609048 6A8A58
     drive 3 1.2 0.98 22

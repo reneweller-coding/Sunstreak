@@ -20,6 +20,8 @@ place TIERRA_DEL_FUEGO | USHUAIA | ARGENTINA | OVERCAST | TIERRA DEL FUEGO
 
 place RIO_NEGRO | BARILOCHE | ARGENTINA | ALPINE | RIO NEGRO
     sea 1 0 -8
+    fresh
+    silt 0.1
     water 2A5A8A
     land 5E9A48 549040 5E8A50
     ranges 4A5A6A E8ECF2 12
@@ -133,6 +135,7 @@ place LA_PAMPA | LA PAMPA | ARGENTINA | GOLDEN | LA PAMPA
 
 place SANTA_FE_AR | ROSARIO | ARGENTINA | MORNING | SANTA FE
     sea 1 0 -6
+    fresh
     water 7A6A4A 0.85
     land 8AA058 7E9450 8A9A68
     drive 3 1.0 0.98 14

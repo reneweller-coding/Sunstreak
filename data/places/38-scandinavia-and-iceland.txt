@@ -89,6 +89,8 @@ place ORESUND | ORESUND BRIDGE | SWEDEN | MORNING | SKANE
 
 place JOKULSARLON | JOKULSARLON | ICELAND | ARCTIC
     sea 1 1 -2
+    fresh
+    taint 0.2
     water 3A6A8A
     land 3A3A3C 343436 5A5A58
     verge 2E2E30

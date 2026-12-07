@@ -22,6 +22,7 @@ place CHUKOTKA | WHALE BONE ALLEY | RUSSIA | ARCTIC | FAR EAST
 place YAKUTIA | LENA PILLARS | RUSSIA | GOLDEN | FAR EAST
     local ЛЕНСКИЕ СТОЛБЫ
     sea 0 1 -10
+    fresh
     water 3A5A6A
     land 6A8A50 607E48 5A7050
     hills 30 10 -6
@@ -67,6 +68,7 @@ place NOVOSIBIRSK | NOVOSIBIRSK | RUSSIA | WINTER | SIBERIA
     pollution 68
     snow 0.4
     sea 0 1 -8
+    fresh
     water 5A6A7A
     land E0E4EA D4DAE2 C8D0DA
     drive 3 1.2 0.85 22
@@ -97,6 +99,7 @@ place URAL | URAL MOUNTAINS | RUSSIA | MORNING | URALS
 place KAZAN | KAZAN | RUSSIA | MORNING | VOLGA
     local КАЗАНЬ
     sea 0 1 -6
+    fresh
     water 4A6A80
     land 6A9A50 609048 6A8A58
     drive 3 1.0 0.98 22
@@ -113,6 +116,7 @@ place KAZAN | KAZAN | RUSSIA | MORNING | VOLGA
 place VOLGOGRAD | VOLGOGRAD | RUSSIA | NOON | SOUTHERN RUSSIA
     local ВОЛГОГРАД
     sea 0 1 -6
+    fresh
     water 5A7A8A
     land 9AA060 8E9458 A09A6A
     fields 0.4 F0D830 8AB050 C8A050
@@ -128,6 +132,8 @@ place VOLGOGRAD | VOLGOGRAD | RUSSIA | NOON | SOUTHERN RUSSIA
 place KARELIA | KIZHI | RUSSIA | MIST | NORTHWEST RUSSIA
     local КИЖИ
     sea 1 0 -2
+    fresh
+    silt 0.1
     water 3A5A6A
     land 5E8A44 56803E 507A48
     hills 8 2 2 0.4

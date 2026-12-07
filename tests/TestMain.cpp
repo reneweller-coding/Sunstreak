@@ -625,6 +625,82 @@ int main()
                        smogAt( BiomeE::BAVARIA, 0.5f, 12.0f ) <= 1.0f,
                    "the smog follows the month and the hour" );
         }
+        {   // The tone of water: silt by season, pollution, the open sea, the clear upper Ganges, and where a river runs.
+            auto biome = []( const char *id ) { return static_cast<BiomeE>( biomeId( id ) ); };
+            auto brown = []( const WaterTone &t ) { return static_cast<int>( t.m_color.r ) - static_cast<int>( t.m_color.b ); };
+            auto sat = []( const WaterTone &t )
+            {
+                return static_cast<int>( std::max( { t.m_color.r, t.m_color.g, t.m_color.b } ) ) -
+                       static_cast<int>( std::min( { t.m_color.r, t.m_color.g, t.m_color.b } ) );
+            };
+            const BiomeE kerala = biome( "KERALA" ), goa = biome( "GOA" ), ganges = biome( "UTTARAKHAND" );
+            // The wet months of Kerala (August) against its dry ones (February): browner and duller in the wet.
+            const WaterTone wet = waterTone( kerala, true, 0.60f ), dry = waterTone( kerala, true, 0.12f );
+            check( brown( wet ) > brown( dry ) + 4 && wet.m_gloss < dry.m_gloss, "a silty river is browner and duller in the wet season" );
+            // Pollution greys inland water and dulls it; silt alone does not (a clean muddy river keeps its colour).
+            BiomeDef clean = biomeDef( kerala ), dirty = biomeDef( kerala );
+            clean.m_waterPollution = 20.0f;
+            dirty.m_waterPollution = 90.0f;
+            const PlaceClimate *kc = placeClimate( kerala );
+            const WaterTone     c0 = waterToneOf( clean, kc, true, 0.12f ), c1 = waterToneOf( dirty, kc, true, 0.12f );
+            check( sat( c1 ) < sat( c0 ) && c1.m_gloss < c0.m_gloss && c1.m_color.g >= c1.m_color.r,
+                   "pollution greys inland water green and dulls it" );
+            // Water pollution beats the country's, which beats the air's index; the thresholds are the litter's.
+            BiomeDef figures = biomeDef( kerala );
+            figures.m_pollution = 80.0f;
+            figures.m_waterPollution = -1.0f;
+            const float viaAir = waterPollutionOf( figures );
+            figures.m_waterPollution = 35.0f;
+            const float own = waterPollutionOf( figures );
+            figures.m_waterPollution = 85.0f;
+            check( std::abs( viaAir - 0.9f ) < 0.001f && own == 0.0f && waterPollutionOf( figures ) == 1.0f &&
+                       biomeDef( biome( "LAVAUX" ) ).m_waterPollution >= 0.0f,
+                   "inland water follows the water figure, then the air's index" );
+            // The open sea is not browned or greyed by the country's index: Goa's stays turquoise in every month.
+            bool turquoise = true;
+            for ( float phase : { 0.1f, 0.35f, 0.6f, 0.85f } )
+            {
+                const WaterTone sea = waterTone( goa, false, phase );
+                turquoise = turquoise && sea.m_color.b > sea.m_color.r + 40 && sea.m_color.g > sea.m_color.r + 30;
+            }
+            check( turquoise, "the open sea keeps its colour whatever the country's pollution" );
+            // The upper Ganges is hand-set teal and clear: monsoon or not, whatever India's figures.
+            bool teal = true;
+            for ( float phase : { 0.1f, 0.35f, 0.6f, 0.85f } )
+            {
+                const WaterTone up = waterTone( ganges, true, phase );
+                teal = teal && up.m_color.b > up.m_color.r + 40 && up.m_color.g > up.m_color.r + 30;
+            }
+            check( teal, "the upper Ganges stays clear teal all year" );
+            // Where a river runs: not over causeways, not between two seas; a wadi runs only in the wet months.
+            check( bridgeHasRiver( biome( "SWISS_ALPS" ) ) && bridgeHasRiver( biome( "LAVAUX" ) ) &&
+                       !bridgeHasRiver( biome( "OKAVANGO" ) ) && !bridgeHasRiver( biome( "MALDIVES" ) ) &&
+                       !bridgeHasRiver( biome( "KHARTOUM" ) ),
+                   "rivers run under the bridges of the valleys, not over the sea" );
+            const BiomeE canyon = biome( "BLACK_CANYON" );
+            check( riverFlow( canyon, 0.42f ) < 0.2f && riverFlow( canyon, 0.1f ) > 0.5f &&
+                       riverFlow( biome( "SWISS_ALPS" ), 0.42f ) == 1.0f,
+                   "a river in dry land runs only in the wet months" );
+            // A hand-set colour of data/waters.txt is read; the file may be empty.
+            check( waterErrors() == 0, "data/waters.txt is well formed" );
+            // The data's classes: places that name a river or a lake are inland, the sea's are not.
+            check( biomeDef( biome( "LAKE_BAIKAL" ) ).m_fresh && biomeDef( biome( "AGRA" ) ).m_fresh &&
+                       !biomeDef( goa ).m_fresh && !biomeDef( biome( "BIG_SUR" ) ).m_fresh,
+                   "lakes and rivers are marked inland" );
+            std::printf( "      water: Kerala R-B %d wet, %d dry; polluted saturation %d against %d" "\n", brown( wet ),
+                         brown( dry ), sat( c1 ), sat( c0 ) );
+        }
+        {   // The floating litter follows the plastic score; the same thresholds as the roadside litter.
+            BiomeDef d = biomeDef( static_cast<BiomeE>( biomeId( "KERALA" ) ) );
+            d.m_plastic = 35.0f;
+            const float none = flotsamOf( d );
+            d.m_plastic = 85.0f;
+            const float most = flotsamOf( d );
+            d.m_plastic = -1.0f;
+            d.m_waterPollution = 60.0f;
+            check( none == 0.0f && most == 1.0f && std::abs( flotsamOf( d ) - 0.5f ) < 0.001f,
+                   "flotsam follows the plastic score, else the water pollution" );
+        }
         {   // What OpenStreetMap shows: poles of overhead lines beside some country roads, more gravel and concrete where measured.
             int poles = 0, wood = 0, concrete = 0, steel = 0, gravelly = 0, slabs = 0;
             for ( int i = 0; i < biomeCount(); ++i )

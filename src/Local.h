@@ -6,6 +6,7 @@
  */
 #pragma once
 
+#include "Climate.h"
 #include "Track.h"
 
 #include <cstdint>
@@ -47,6 +48,8 @@ struct RoadCustoms
     float   m_traffic = 0.0f;          ///< Numbeo's traffic index (0: not known)
     uint8_t m_styles = 0;              ///< how its traffic drives (Style* bits)
     float   m_pollution = -1.0f;       ///< Numbeo's pollution index 0..100 (-1: not known)
+    float   m_waterPollution = -1.0f;   ///< how polluted its inland water is, 0..100 (-1: not known; the air's index)
+    float   m_plastic = -1.0f;          ///< how much plastic its rivers carry to the sea, 0..100 (-1: not known)
     uint8_t m_lamp = 0;                ///< the light of its street lamps (Lamp* below)
     uint8_t m_post = 0;                ///< its delineator posts (Post* below)
 };
@@ -130,6 +133,87 @@ bool floodAt( const Track &track, long index );
  * @return 0 (clean, an index of 30 or less) .. 1 (an index of 90 or more)
  */
 float smogOf( const BiomeDef &place );
+
+/** @brief The look of water: its colour and how much it mirrors. */
+struct WaterTone
+{
+    Color m_color{};         ///< the colour
+    float m_gloss = 0.95f;   ///< 0..1 how mirror-like it is
+};
+
+/**
+ * @brief How polluted a place's inland water is: its own water pollution index, else its country's (data/roads.txt,
+ *        "waters"), else the air's index.
+ * @param[in] place  the place
+ * @return 0 (clean, an index of 35 or less) .. 1 (an index of 85 or more); the same thresholds as the roadside litter
+ */
+float waterPollutionOf( const BiomeDef &place );
+
+/**
+ * @brief How much flotsam a place's inland water and its towns' harbours carry: its own plastic score, else its
+ *        country's, else its water pollution.
+ * @param[in] place  the place
+ * @return 0 (none, a score of 35 or less) .. 1 (a score of 85 or more); the same thresholds as the roadside litter
+ */
+float flotsamOf( const BiomeDef &place );
+
+/**
+ * @brief The look of a place's water at a time of year.
+ *
+ * Open sea keeps the colour the data gives it (a little greyer at a town's harbour in a polluted country). Inland water
+ * (a river, a lake, a pond) is the place's hand-set colour or, where the data has none, a default by climate and
+ * height (glacial milky turquoise high up, clear green in the hills, olive-brown in the lowlands, pale in dry land, tea
+ * in the cold lowlands and the bogs). Silt browns it and dulls its gloss in the place's wet months (in the months of
+ * the thaw in the cold and high places) and clears it in the dry ones; pollution (the water's index) greys it green
+ * and dulls it. Silt and pollution are separate: a muddy river need not be dirty, a dirty lake need not be brown. A
+ * colour measured for the place (data/waters.txt) replaces all of this. Lava and the like keep their colour.
+ * @param[in] place   the place
+ * @param[in] inland  inland water (else the open sea)
+ * @param[in] phase   the time of year (0: 1 January)
+ * @return the tone
+ */
+WaterTone waterTone( BiomeE place, bool inland, float phase );
+
+/**
+ * @brief The same for a place's definition and climate given (without a measured colour of data/waters.txt).
+ * @param[in] place   the definition
+ * @param[in] climate its climate (nullptr: none known)
+ * @param[in] inland  inland water (else the open sea)
+ * @param[in] phase   the time of year (0: 1 January)
+ * @return the tone
+ */
+WaterTone waterToneOf( const BiomeDef &place, const PlaceClimate *climate, bool inland, float phase );
+
+/**
+ * @brief The water tone of the water beside a place's road (its "sea" step): inland where the data says "fresh".
+ * @param[in] place  the place
+ * @param[in] phase  the time of year (0: 1 January)
+ * @return the tone
+ */
+WaterTone waterBesideRoad( BiomeE place, float phase );
+
+/**
+ * @brief How much water a river under a bridge carries at a time of year: in dry land (an arid climate) it is a wadi
+ *        that runs only in the wet months and lies as dry gravel in between.
+ * @param[in] place  the place
+ * @param[in] phase  the time of year (0: 1 January)
+ * @return 0 (a dry bed) .. 1 (running)
+ */
+float riverFlow( BiomeE place, float phase );
+
+/**
+ * @brief Whether a place's bridges stand over a river: not over a causeway (that crosses the sea already), not in a
+ *        place that lies under the sea or between two seas.
+ * @param[in] place  the place
+ * @return true if a bridge of the place spans a valley with a river
+ */
+bool bridgeHasRiver( BiomeE place );
+
+/**
+ * @brief How many lines of data/waters.txt were wrong.
+ * @return the count
+ */
+int waterErrors();
 
 /**
  * @brief How much smog a place's air holds at a time of year and of day: its index (smogOf) times how thick the air is

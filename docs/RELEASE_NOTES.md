@@ -1,5 +1,23 @@
 # Sunstreak release notes
 
+## Next (not released yet)
+
+- **Rivers under the bridges:** where a bridge spans a valley, a river now runs along the valley floor under it, with
+  banks of gravel or sand: a narrow mountain stream under a covered bridge, a wide river under a suspension bridge.
+  In dry land it is a wadi: water only in the wet months, a bed of gravel in between. Not under causeways or over
+  the sea.
+- **Water has a colour system:** rivers, lakes and ponds are inland water; the sea is the sea. Without a colour of their
+  own, inland waters are glacial turquoise high up, clear green in the hills, olive-brown in the lowlands, pale in dry
+  land and tea-brown in the cold lowlands and the bogs. Rivers turn brown and dull with silt in their wet months (in the
+  thaw in the mountains) and clear in the dry ones: the Ganges at Agra is brown in the monsoon and green-grey in winter,
+  the Rishikesh stretch stays clear and teal.
+- **Dirty water:** where a country's rivers are polluted (the share of wastewater left untreated), inland water turns
+  grey-green and dull, and flotsam floats near the shore of its lakes and rivers and in the harbours of its towns, more
+  where the country's rivers carry much plastic to the sea. The open sea keeps its colour, a little greyer in the harbour
+  of a town.
+- **New water:** 109 places now have a river or a lake beside the road instead of the sea (the Thames, the Rhine, Lake
+  Como, Lake Baikal, the Nile at Luxor, the Amazon, ...), and Agra has the Yamuna, with the Taj Mahal on the dry side.
+
 ## 1.1.0
 
 - **Drifting:** in a bend taken near the limit the nose turns in, the tail swings out, the outer rear tyre smokes and

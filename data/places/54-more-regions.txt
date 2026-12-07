@@ -3,6 +3,8 @@
 place CHUREITO | FUJI FIVE LAKES | JAPAN | MORNING | CHUBU
     local 富士五湖
     sea 1 0 -3
+    fresh
+    silt 0.1
     water 2A5A7A
     land 6AA048 609440 6A8A58
     hills 16 4 4
@@ -63,6 +65,7 @@ place TOTTORI_DUNES | TOTTORI DUNES | JAPAN | NOON | CHUGOKU
 place KURASHIKI | KURASHIKI | JAPAN | MORNING | CHUGOKU
     local 倉敷
     sea 0 1 -2
+    fresh
     water 4A6A60
     land 6A9A48 609040 6A8A58
     drive 2 0.5 0.97 9
@@ -83,6 +86,7 @@ place SHIMANTO | SHIMANTO RIVER | JAPAN | MORNING | SHIKOKU
     local 四万十川
     island SHIKOKU
     sea 0 1 -8
+    fresh
     water 3A8A9A
     land 4E8A3A 46803A 5E8A48
     hills 30 10 -10
@@ -171,6 +175,8 @@ place LAKE_BIWA | LAKE BIWA | JAPAN | MIST | KANSAI
     local 琵琶湖
     fog 0.0026
     sea 1 0 -2
+    fresh
+    silt 0.1
     water 4A6A7A
     land 5E9A48 549040 5E8A50
     drive 2 0.4 0.98 9
@@ -269,6 +275,7 @@ place TOMSK | TOMSK | RUSSIA | WINTER | SIBERIA
 place KHABAROVSK | AMUR | RUSSIA | MORNING | FAR EAST
     local АМУР
     sea 0 1 -8
+    fresh
     water 5A6A70
     land 6A9A50 609048 6A8A58
     drive 3 0.8 0.95 22
@@ -364,6 +371,7 @@ place KUELAP | KUELAP | PERU | MIST | AMAZONAS
 
 place GUATAPE | GUATAPE | COLOMBIA | MORNING | ANTIOQUIA
     sea 1 1 -3
+    fresh
     water 2A6A8A
     land 5E9A48 549040 5E8A50
     hills 20 6 6
@@ -459,6 +467,7 @@ place CHIANG_RAI | CHIANG RAI | THAILAND | MORNING | CHIANG RAI
 
 place HOI_AN | HOI AN | VIETNAM | DUSK | QUANG NAM
     sea 0 1 -2
+    fresh
     water 3A5A5A
     land 5E9A48 549040 5E8A50
     drive 2 0.5 0.95 20

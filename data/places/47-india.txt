@@ -3,6 +3,7 @@
 place KASHMIR | DAL LAKE | INDIA | MORNING | JAMMU AND KASHMIR
     local डल झील
     sea 1 0 -3
+    fresh
     water 5A7A8A
     land 6AA048 609440 6A8A58
     ranges 6A7080 F2F4F8 13
@@ -52,6 +53,9 @@ place DELHI | DELHI | INDIA | HAZE | DELHI
 place UTTARAKHAND | RISHIKESH | INDIA | MORNING | UTTARAKHAND
     local ऋषिकेश
     sea 0 1 -16
+    fresh
+    silt 0.1
+    taint 0
     water 3A8A9A
     land 5E9A48 549040 5E8A50
     ranges 6A7080 F2F4F8 13
@@ -133,6 +137,7 @@ place TELANGANA | HYDERABAD | INDIA | HAZE | TELANGANA
 place CHHATTISGARH | CHITRAKOTE FALLS | INDIA | MORNING | CHHATTISGARH
     local चित्रकोट
     sea 0 1 -10
+    fresh
     water 6A6A4A
     land 5E9A48 549040 5E8A50
     hills 14 4 -8
@@ -235,6 +240,7 @@ place NAGALAND | NAGA HILLS | INDIA | MIST | NAGALAND
 
 place MANIPUR | LOKTAK LAKE | INDIA | MORNING | MANIPUR
     sea 1 0 -2
+    fresh
     water 5A7A6A
     land 6A9A48 609040 6A8A58
     hills 16 4 4
@@ -261,6 +267,7 @@ place MIZORAM | MIZO HILLS | INDIA | MIST | MIZORAM
 place TRIPURA | AGARTALA | INDIA | HAZE | TRIPURA
     local আগরতলা
     sea 1 0 -2
+    fresh
     water 4A7A7A
     land 5E9A48 549040 5E8A50
     drive 2 0.5 0.95 10

@@ -21,6 +21,9 @@ place KAMCHATKA | KAMCHATKA | RUSSIA | MIST | FAR EAST
 place LAKE_BAIKAL | LAKE BAIKAL | RUSSIA | ARCTIC | SIBERIA
     local ОЗЕРО БАЙКАЛ
     sea 1 0 -1.5
+    fresh
+    silt 0.1
+    taint 0.4
     water 8AC8E0 0.98
     land E8ECF2 DCE2EA D8DEE8
     ranges 8A9AAA C8D4E0 8

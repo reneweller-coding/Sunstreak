@@ -61,6 +61,7 @@ place ANDAMAN_COAST | ANDAMAN COAST | THAILAND | TROPICAL | PHANG NGA
 place MEKONG | MEKONG | LAOS | HAZE
     local ແມ່ນ້ຳຂອງ
     sea 1 0 -6
+    fresh
     water 8A7A5A 0.7
     land 6A9E48 609240 7A9A58
     drive 2 0.3 0.95 4
@@ -142,6 +143,7 @@ place BORNEO | BORNEO | MALAYSIA | HAZE | SABAH
     land 3E7A34 387030 2E6430
     hills 30 10 10
     sea 0 1 -6
+    fresh
     water 7A6A4A 0.7
     drive 2 0.3 0.9 4
     bends 0.6 0.5 0.55

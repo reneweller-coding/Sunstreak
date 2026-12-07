@@ -50,6 +50,7 @@ place CONGO_BASIN | CONGO BASIN | DR CONGO | HAZE | TSHOPO
     verge B0603A
     land 3E7A34 387030 2E6432
     sea 0 1 -5
+    fresh
     water 6A5A40 0.8
     drive 2 0.25 0.9 4
     bends 0.55 0.45 0.4

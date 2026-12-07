@@ -94,6 +94,7 @@ place TEHRAN | TEHRAN | IRAN | HAZE | TEHRAN
 place ISFAHAN | ISFAHAN | IRAN | GOLDEN | ISFAHAN
     local اصفهان
     sea 0 1 -5
+    fresh
     water 5A7A80
     land B8A878 AC9C70 B0A07A
     drive 3 0.9 0.98 11
@@ -236,6 +237,7 @@ place LEPTIS_MAGNA | LEPTIS MAGNA | LIBYA | NOON | MURQUB
 place KHARTOUM | KHARTOUM | SUDAN | DESERT | KHARTOUM
     local الخرطوم
     sea 1 1 -4
+    fresh
     water 6A7A6A
     land D8C08A CCB482 C8B088
     drive 3 0.9 0.98 11

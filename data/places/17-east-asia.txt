@@ -40,6 +40,7 @@ place HONG_KONG | HONG KONG | CHINA | HAZE | HONG KONG
 place GUILIN | GUILIN | CHINA | MIST | GUANGXI
     local 桂林
     sea 0 1 -3
+    fresh
     water 4A8A7A
     land 6AA44C 609844 5E8E4E
     fields 0.3 8AC04A 7AAA44 9AB050
@@ -118,6 +119,7 @@ place SHANGHAI | SHANGHAI | CHINA | NIGHT | SHANGHAI
     local 上海
     pollution 68
     sea 0 1 -6
+    fresh
     water 1A2A40
     land 2A3A30 26342C 22302A
     drive 4 1.4 1.0 1
@@ -294,6 +296,7 @@ place FURANO | FURANO FIELDS | JAPAN | MORNING | HOKKAIDO
 place TAROKO | TAROKO GORGE | TAIWAN | MIST
     local 太魯閣
     sea 0 1 -24
+    fresh
     water 5AB0B0
     land 4E8A3A 468034 4A7A44
     verge D8D8D0
@@ -437,6 +440,7 @@ place SEOUL | SEOUL | SOUTH KOREA | DUSK
     local 서울
     pollution 48
     sea 0 0.4 -6
+    fresh
     water 3A5A7A
     land 5E7A58 567250 5A6A5A
     ranges 3A4A50 6A7A88 7

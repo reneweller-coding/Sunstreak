@@ -545,7 +545,18 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   plates; how its roads are built and kept: quality, lane width, shoulders, kerbs, road studs, concrete, gravel; and
   how its traffic drives: how much of it (Numbeo's traffic index) and its ways (scooters, chaos, tractors, road trains);
   and how dirty its air is (Numbeo's pollution index, estimated for the countries it lacks; a city's own in its place's
-  `pollution` step). The litter shapes say where they lie with a `litter` line.
+  `pollution` step). The litter shapes say where they lie with a `litter` line. Its `waters N | COUNTRIES` lines give
+  how polluted the rivers and lakes are (100 minus the share of wastewater safely treated, SDG 6.3.1; a place's own
+  `waterpollution` step comes first; without a figure the air's index counts) and its `plastic N | COUNTRIES` lines how
+  much plastic the rivers carry to the sea (the rank among the countries of Meijer et al. 2021), both by Our World in
+  Data and made by `tools/make_waters.py`; the estimated countries are on lines of their own.
+- `waters.txt`: colours measured for a place's water, `PLACE RRGGBB [RRGGBB]` (the second colour for its wet season);
+  such a line replaces the model of the water's tone (silt by season, pollution) for that place. Nearly empty. Without
+  a line the tone follows from the place's data: `fresh` in a place's file makes the water beside its road (the `sea`
+  step) a river or a lake, `silt 0..1` says how silty its rivers are (by default by climate and height), `taint 0..1`
+  how much of the water pollution shows in its inland water (0 keeps a mountain river or a salt lake as it is),
+  `waterpollution N` and `plastic N` replace the country's figures. A `water RRGGBB` colour is the water's own and
+  only varies with the season and the pollution.
 - `journeys.txt`: the journeys, from a place of the route to another.
 - `world/countries.txt`, `world/provinces.txt`: the outlines for the passport's map, from Natural Earth (public domain),
   made by `tools/make_world_outlines.py` from its `ne_50m_admin_0_countries` and `ne_10m_admin_1_states_provinces`.

@@ -45,6 +45,7 @@ place RIOJA | RIOJA | SPAIN | GOLDEN | LA RIOJA
 
 place DOURO_VALLEY | DOURO VALLEY | PORTUGAL | GOLDEN
     sea 0 1 -20
+    fresh
     water 3E6A70
     hills 30 30 0
     land 8AA050 7E9448 8A8A5A

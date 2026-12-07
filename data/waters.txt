@@ -1,0 +1,6 @@
+# Water colours measured for places (a river's or lake's own colour, for instance from satellite pictures), one line each.
+# A line replaces the model of the water's tone (silt by season, pollution) for that place: a measurement holds both.
+#   PLACE RRGGBB [RRGGBB]
+# PLACE is a place's ID; the first colour is its water in the dry season (or all year), the optional second one its
+# water in the wet season (the tone runs between them with the place's wet months from data/climate.txt).
+# Nearly empty on purpose: a place without a line has its tone modelled (src/Local.cpp, waterTone).

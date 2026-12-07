@@ -68,6 +68,7 @@ place KUWAIT_CITY | KUWAIT CITY | KUWAIT | DESERT
 place MESOPOTAMIA | MESOPOTAMIAN MARSHES | IRAQ | HAZE | DHI QAR
     local الأهوار
     sea 0.7 0.7 -1.5
+    fresh
     water 5A7A6A 0.85
     land B8B080 ACA476 A8A07A
     hills 0 0 0 0.5
@@ -235,6 +236,9 @@ place DARVAZA | DARVAZA | TURKMENISTAN | NIGHT | AHAL
 place BAND_E_AMIR | BAND-E AMIR | AFGHANISTAN | ALPINE | BAMIYAN
     local بند امیر
     sea 1 0 -10
+    fresh
+    silt 0
+    taint 0
     water 1A58C8
     land C8A878 BC9C70 B89A70
     verge F0EEE6

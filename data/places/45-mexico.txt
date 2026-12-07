@@ -179,6 +179,7 @@ place GUANAJUATO | GUANAJUATO | MEXICO | GOLDEN | GUANAJUATO
 place MICHOACAN | PATZCUARO | MEXICO | MIST | MICHOACAN
     fog 0.0024
     sea 1 0 -4
+    fresh
     water 4A6A6A
     land 5E9A48 549040 5E8A50
     hills 24 6 6

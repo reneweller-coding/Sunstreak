@@ -212,6 +212,7 @@ place EXUMA | EXUMA CAYS | BAHAMAS | TROPICAL
 
 place PANAMA_CANAL | PANAMA CANAL | PANAMA | HAZE
     sea 1 0 -6
+    fresh
     water 3A6A6A
     land 4E8A3A 468034 4A7A44
     hills 16 0 8
@@ -227,6 +228,8 @@ place PANAMA_CANAL | PANAMA CANAL | PANAMA | HAZE
 
 place OMETEPE | OMETEPE | NICARAGUA | TROPICAL
     sea 1 0 -3
+    fresh
+    silt 0.1
     water 4A7A8A
     land 6A9A48 609040 5E8A4A
     hills 10 0 6

@@ -3,6 +3,7 @@
 place COLOGNE | COLOGNE | GERMANY | OVERCAST | NORTH RHINE-WESTPHALIA
     pollution 37
     sea 1 0 -5
+    fresh
     water 4A6A7A
     land 6E8A58 668250 707E68
     road 666870
@@ -24,6 +25,7 @@ place COLOGNE | COLOGNE | GERMANY | OVERCAST | NORTH RHINE-WESTPHALIA
 place SAAR_LOOP | SAAR LOOP | GERMANY | MIST | SAARLAND
     fog 0.0024 C8D0D4
     sea 0 1 -30
+    fresh
     water 3A5A5A
     hills 40 20 -20
     land 4E8040 46763A 3E6A40
@@ -37,6 +39,7 @@ place SAAR_LOOP | SAAR LOOP | GERMANY | MIST | SAARLAND
 
 place BREMEN | BREMEN | GERMANY | OVERCAST | BREMEN
     sea 0 1 -4
+    fresh
     water 4A6A7A
     land 6E8A58 668250 707E68
     drive 3 1.1 0.98 1
@@ -68,6 +71,7 @@ place HAMBURG | HAMBURG | GERMANY | RAIN | HAMBURG
     pollution 27
     rain 0.2
     sea 1 0 -4
+    fresh
     water 3A5A6A
     land 6E8A58 668250 707E68
     drive 3 1.2 0.98 1
@@ -135,6 +139,7 @@ place SPREEWALD | SPREEWALD | GERMANY | MIST | BRANDENBURG
 place SAXON_SWITZERLAND | SAXON SWITZERLAND | GERMANY | MIST | SAXONY
     fog 0.0022 C8D0D8
     sea 0 1 -20
+    fresh
     water 4A6A6A
     hills 40 24 -20
     land 4E8040 46763A 3E6A40
@@ -177,6 +182,7 @@ place THURINGIAN_FOREST | THURINGIAN FOREST | GERMANY | MORNING | THURINGIA
 
 place NECKAR_VALLEY | NECKAR VALLEY | GERMANY | GOLDEN | BADEN-WURTTEMBERG
     sea 0 1 -8
+    fresh
     water 4A7080
     hills 30 18 0
     land 6E9E4A 64904A 7A8E60

@@ -123,6 +123,7 @@ Surface ground( Color a, Color b, Color farGround, Color road, Color rumbleA, Co
     s.m_line = line;
     s.m_shoulder = shoulder;
     s.m_water = water;
+    s.m_waterSet = true;
     return s;
 }
 

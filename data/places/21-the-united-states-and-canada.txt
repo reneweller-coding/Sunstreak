@@ -555,6 +555,8 @@ place MOUNT_RUSHMORE | BLACK HILLS | USA | MORNING | SOUTH DAKOTA
 place CHICAGO | CHICAGO | USA | OVERCAST | ILLINOIS
     pollution 50
     sea 1 0 -3
+    fresh
+    silt 0.1
     water 3A6A7A
     land 6A7A62 627258 5A6A5A
     drive 4 1.5 0.98 1
@@ -573,6 +575,7 @@ place CHICAGO | CHICAGO | USA | OVERCAST | ILLINOIS
 
 place NEW_ORLEANS | LAKE PONTCHARTRAIN | USA | HAZE | LOUISIANA
     sea 1 1 -2
+    fresh
     water 5A7A7A 0.9
     land 6A8A48 608040 5E7A4A
     hills 0 0 0
@@ -674,6 +677,7 @@ place DALTON | DALTON HIGHWAY | USA | ARCTIC | ALASKA
 
 place YUKON | KLONDIKE HIGHWAY | CANADA | ARCTIC | YUKON
     sea 0 0.5 -8
+    fresh
     water 3A6A7A
     land 6A8A48 608040 5E7A4A
     ranges 5A6476 E8ECF4 10
@@ -689,6 +693,8 @@ place YUKON | KLONDIKE HIGHWAY | CANADA | ARCTIC | YUKON
 
 place ICEFIELDS | ICEFIELDS PARKWAY | CANADA | ALPINE | ALBERTA
     sea 0 0.6 -4
+    fresh
+    taint 0.2
     water 2AB8C8
     land 5E9046 56863E 5E8050
     ranges 6A7A8A F2F4F8 16
@@ -722,6 +728,7 @@ place SEA_TO_SKY | SEA TO SKY HIGHWAY | CANADA | MIST | BRITISH COLUMBIA
 
 place NIAGARA | NIAGARA FALLS | CANADA | MORNING | ONTARIO
     sea 0 1 -20
+    fresh
     water 4A8A9A
     land 6A9A50 609048 6A8A5A
     drive 3 1.0 0.98 24
@@ -746,6 +753,8 @@ place NIAGARA | NIAGARA FALLS | CANADA | MORNING | ONTARIO
 place TORONTO | TORONTO | CANADA | MORNING | ONTARIO
     pollution 38
     sea 1 0 -3
+    fresh
+    silt 0.1
     water 2A6A8A
     land 6A7A62 627258 5A6A5A
     drive 4 1.5 0.98 1
@@ -772,6 +781,7 @@ place QUEBEC_CITY | QUEBEC CITY | CANADA | WINTER | QUEBEC
     cobbles
     snow 0.4
     sea 0 1 -20
+    fresh
     water 5A6A7A
     land E0E4EA D4DAE2 C8D0DA
     verge C8CCD2

@@ -30,6 +30,9 @@ Data
   Program (https://power.larc.nasa.gov).
 - The smog through the year and the day (data/smog.txt): Open-Meteo Air Quality (https://open-meteo.com, CC BY 4.0),
   which contains modified Copernicus Atmosphere Monitoring Service information 2024.
+- The water of the countries (data/roads.txt): share of domestic wastewater safely treated, SDG indicator 6.3.1 (WHO,
+  UN-Habitat, UNSD, 2020-2024), and plastic entering the ocean through rivers, Meijer et al. (2021), Science Advances
+  7(18), eaaz5803; both as processed by Our World in Data (https://ourworldindata.org, CC BY 4.0).
 - The quality of the roads: World Economic Forum, Global Competitiveness Report 2019.
 - The traffic and the pollution of the countries and cities: Numbeo (https://www.numbeo.com), traffic index and
   pollution index.

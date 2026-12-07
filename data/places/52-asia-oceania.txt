@@ -55,6 +55,7 @@ place YANGON | YANGON | MYANMAR | GOLDEN | YANGON
 place INLE_LAKE | INLE LAKE | MYANMAR | MIST | SHAN
     local အင်းလေးကန်
     sea 1 0 -2
+    fresh
     water 5A7A70
     land 5E9A48 549040 5E8A50
     hills 24 6 6

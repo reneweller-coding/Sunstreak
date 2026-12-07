@@ -167,6 +167,7 @@ place ROSE_VALLEY | ROSE VALLEY | BULGARIA | MORNING
 place DANUBE_DELTA | DANUBE DELTA | ROMANIA | GOLDEN
     hills 1 0 0 0.7
     sea 0 1 -2
+    fresh
     water 5A8070
     land 7A9A50 6E8E48 8A9A60
     drive 2 0.2 0.98 6

@@ -97,6 +97,9 @@ place ALTIPLANO | ALTIPLANO | BOLIVIA | ALPINE | ORURO
 
 place TITICACA | LAKE TITICACA | PERU | ALPINE | PUNO
     sea 0 1 -4
+    fresh
+    silt 0.1
+    taint 0.4
     water 1E5AA8
     land 8AA050 7E9448 9A9A68
     ranges 6A7A8A F2F4F8 10
@@ -184,6 +187,7 @@ place GRAN_SABANA | GRAN SABANA | VENEZUELA | HAZE | BOLIVAR
 place AMAZON_RIVER | AMAZON RIVER | BRAZIL | HAZE | AMAZONAS
     rain 0.15
     sea 1 0 -4
+    fresh
     water 9A8060 0.7
     land 3E7A34 387030 2E6432
     drive 2 0.3 0.9 4
@@ -246,6 +250,8 @@ place RIO | RIO DE JANEIRO | BRAZIL | TROPICAL | RIO DE JANEIRO
 place TORRES_DEL_PAINE | TORRES DEL PAINE | CHILE | ALPINE | MAGALLANES
     clouds 0.5
     sea 0 1 -6
+    fresh
+    taint 0.2
     water 40A8B8
     land A8A06A 9C9462 8A9060
     ranges 4A505A E8ECF2 14
@@ -265,6 +271,8 @@ place TORRES_DEL_PAINE | TORRES DEL PAINE | CHILE | ALPINE | MAGALLANES
 
 place PERITO_MORENO | PERITO MORENO | ARGENTINA | ALPINE | SANTA CRUZ
     sea 0 1 -4
+    fresh
+    taint 0.2
     water 7AA8C8
     land 6A8A48 608040 5E7A4A
     ranges B8C8D8 F0F4FA 10
@@ -488,6 +496,7 @@ place KAIETEUR | KAIETEUR FALLS | GUYANA | MIST
 
 place SURINAME_RIVER | SURINAME RIVER | SURINAME | HAZE
     sea 0 1 -3
+    fresh
     water 6A5A40 0.8
     land 3E7A32 38702C 3E6A3A
     hills 8 4 0
@@ -570,6 +579,7 @@ place HUMAHUACA | QUEBRADA DE HUMAHUACA | ARGENTINA | DESERT | JUJUY
 place IGUAZU | IGUAZU FALLS | ARGENTINA | HAZE | MISIONES
     fog 0.0024 D0DCD8
     sea 0 1 -20
+    fresh
     water 7A7A5A
     land 3E7A32 38702C 3E6A3A
     hills 20 10 -10

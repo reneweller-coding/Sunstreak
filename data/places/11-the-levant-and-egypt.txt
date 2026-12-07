@@ -25,6 +25,9 @@ place DEAD_SEA | DEAD SEA | JORDAN | HAZE
     local البحر الميت
     fog 0.0025 C8C0B0
     sea 0 1 -8
+    fresh
+    silt 0
+    taint 0
     water 6AA8B0
     land C8B898 BCAC8E B0A080
     fields 0.2 F4F2EA E8E4DC D8D0C0
@@ -52,6 +55,7 @@ place GIZA | GIZA PLATEAU | EGYPT | DESERT | GIZA
 place NILE_VALLEY | NILE VALLEY | EGYPT | NOON | MINYA
     local وادي النيل
     sea 0 1 -4
+    fresh
     water 3A6A80
     land 6AA048 5E9440 D8BC90
     fields 0.6 6AAA44 9AB050 D8C890

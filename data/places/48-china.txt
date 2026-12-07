@@ -22,6 +22,7 @@ place GUANGDONG | GUANGZHOU | CHINA | NIGHT | GUANGDONG
     local 广州
     pollution 68
     sea 0 1 -5
+    fresh
     water 1A2A40
     land 2A3A30 26342C 22302A
     drive 4 1.5 1.0 1
@@ -105,6 +106,9 @@ place YUNNAN | STONE FOREST | CHINA | GOLDEN | YUNNAN
 place QINGHAI | QINGHAI LAKE | CHINA | ALPINE | QINGHAI
     local 青海湖
     sea 1 0 -2
+    fresh
+    silt 0
+    taint 0
     water 2A7ACC
     land 8AA058 7E9450 9A9A68
     fields 0.4 F0D830 E8D040 8AB050
@@ -119,6 +123,8 @@ place QINGHAI | QINGHAI LAKE | CHINA | ALPINE | QINGHAI
 place XINJIANG | KARAKUL LAKE | CHINA | ALPINE | XINJIANG
     local 喀拉库勒湖
     sea 1 0 -2
+    fresh
+    taint 0.2
     water 3A8AC0
     land A89A70 9C8E68 9A9A80
     ranges 8A8070 F4F6FA 16
@@ -148,6 +154,7 @@ place CHONGQING | CHONGQING | CHINA | NIGHT | CHONGQING
     local 重庆
     fog 0.0024 2A2A3A
     sea 0 1 -10
+    fresh
     water 1A2A30
     land 2A3A30 26342C 22302A
     hills 30 20 -10
@@ -164,6 +171,7 @@ place CHONGQING | CHONGQING | CHINA | NIGHT | CHONGQING
 place HUBEI | WUHAN | CHINA | HAZE | HUBEI
     local 武汉
     sea 1 0 -6
+    fresh
     water 6A6A50 0.85
     land 6A8A58 628050 6A7A62
     drive 3 1.2 0.98 9
@@ -181,6 +189,7 @@ place ZHEJIANG | WEST LAKE | CHINA | MIST | ZHEJIANG
     local 西湖
     fog 0.0026 D8DCD8
     sea 1 0 -2
+    fresh
     water 4A7A70
     land 5E9A48 549040 5E8A50
     hills 16 4 4
@@ -196,6 +205,7 @@ place ZHEJIANG | WEST LAKE | CHINA | MIST | ZHEJIANG
 place JIANGSU | SUZHOU | CHINA | MORNING | JIANGSU
     local 苏州
     sea 0 1 -2
+    fresh
     water 4A6A6A
     land 6A9A50 609048 6A8A58
     drive 2 0.6 0.98 9

@@ -74,6 +74,8 @@ place GOLDEN_GATE_HIGHLANDS | GOLDEN GATE HIGHLANDS | SOUTH AFRICA | GOLDEN | FR
 place SUMATRA | LAKE TOBA | INDONESIA | MIST | NORTH SUMATRA
     island SUMATRA
     sea 1 0 -8
+    fresh
+    silt 0.1
     water 2A5A7A
     land 4E8A3A 46803A 5E8A48
     hills 30 10 10
@@ -160,6 +162,7 @@ place KALIMANTAN | KALIMANTAN | INDONESIA | HAZE | EAST KALIMANTAN
     island BORNEO
     rain 0.15
     sea 0 1 -5
+    fresh
     water 6A5A40 0.85
     land 3E8A32 38802C 3E7A3A
     road A86A40 A86A40

@@ -8,6 +8,7 @@
 place CHUYSKY | CHUYSKY TRAKT | RUSSIA | ALPINE | SIBERIA
     local ЧУЙСКИЙ ТРАКТ
     sea 0 1 -8
+    fresh
     water 4AB0B0
     land 7A9A50 708E48 7A8A60
     ranges 5A6476 E8ECF4 12

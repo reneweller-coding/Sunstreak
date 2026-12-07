@@ -41,6 +41,10 @@ struct Cross
     Terrain        m_terrain{};       ///< blended land
     const Segment *m_seg = nullptr;   ///< the segment
     SeasonLook     m_season{};        ///< what the season does here
+    WaterTone      m_sea{};           ///< the water beside the road (the "sea" step): sea, or river or lake where fresh
+    WaterTone      m_inland{};        ///< ponds and the rivers under bridges
+    float          m_fresh = 0.0f;    ///< 0..1 the water beside the road is a river or a lake
+    float          m_flotsam = 0.0f;  ///< 0..1 how much flotsam floats on its inland water and in its harbours
 };
 
 /** @brief Kinds of strips across the road. */
@@ -489,6 +493,38 @@ const BiomeDef &bridgeBiome( const Segment &seg )
 }
 
 /**
+ * @brief The biome a bridge segment belongs to, by its number (see bridgeBiome).
+ * @param[in] seg  the segment
+ * @return the biome
+ */
+BiomeE bridgeBiomeId( const Segment &seg )
+{
+    return static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo );
+}
+
+/**
+ * @brief The look of two waters mixed.
+ * @param[in] a  one
+ * @param[in] b  the other
+ * @param[in] t  0 (a) .. 1 (b)
+ * @return the mix
+ */
+WaterTone mixTone( const WaterTone &a, const WaterTone &b, float t )
+{
+    return WaterTone{ lerpColor( a.m_color, b.m_color, t ), lerpf( a.m_gloss, b.m_gloss, t ) };
+}
+
+/**
+ * @brief Whether a biome's water carries flotsam: its inland water and a town's harbour.
+ * @param[in] d  the biome
+ * @return true if it may
+ */
+bool floats( const BiomeDef &d )
+{
+    return d.m_fresh || d.m_lampSpacing > 0.0f || d.m_cobbles;
+}
+
+/**
  * @brief How deep the valley under a bridge of a style is.
  * @param[in] style  how the bridge is built
  * @return metres below the road
@@ -833,6 +869,21 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             SeasonLook{ lerpf( la.m_autumn, lb.m_autumn, seg.m_blend ), lerpf( la.m_winter, lb.m_winter, seg.m_blend ),
                         lerpf( la.m_bare, lb.m_bare, seg.m_blend ), lerpf( la.m_spring, lb.m_spring, seg.m_blend ) };
         x.m_terrain = blendTerrain( a.m_terrain, b.m_terrain, seg.m_blend );
+        // The water's tone at this time of year, of either place before they blend.
+        const BiomeE ida = static_cast<BiomeE>( seg.m_biome ), idb = static_cast<BiomeE>( seg.m_biomeTo );
+        const bool   same = ida == idb;
+        x.m_sea = waterBesideRoad( ida, phase );
+        x.m_inland = waterTone( ida, true, phase );
+        x.m_fresh = a.m_fresh ? 1.0f : 0.0f;
+        x.m_flotsam = floats( a ) ? flotsamOf( a ) : 0.0f;
+        if ( !same || seg.m_blend > 0.0f )
+        {
+            const float f = floats( b ) ? flotsamOf( b ) : 0.0f;
+            x.m_sea = same ? x.m_sea : mixTone( x.m_sea, waterBesideRoad( idb, phase ), seg.m_blend );
+            x.m_inland = same ? x.m_inland : mixTone( x.m_inland, waterTone( idb, true, phase ), seg.m_blend );
+            x.m_fresh = lerpf( x.m_fresh, b.m_fresh ? 1.0f : 0.0f, seg.m_blend );
+            x.m_flotsam = lerpf( x.m_flotsam, f, seg.m_blend );
+        }
         return x;
     };
 
@@ -1178,6 +1229,122 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         return std::min( light, 1.2f );
     };
 
+    // Flotsam on water: a few small pieces, pale and coloured, riding the swell between two lateral offsets of a segment.
+    auto drift = [&]( const Cross &A, const Cross &B, long j, int s, float l0, float l1, float y, float amount )
+    {
+        static const Color pieces[5] = { { 236, 236, 230, 255 }, { 150, 190, 232, 255 }, { 232, 132, 52, 255 },
+                                         { 96, 164, 98, 255 },   { 120, 92, 62, 255 } };
+        const uint64_t     h0 = hash64( seed ^ ( static_cast<uint64_t>( j ) * 0x9E3779B97F4A7C15ull +
+                                             static_cast<uint64_t>( s ) * 31ull + 7ull ) );
+        if ( static_cast<float>( h0 % 1000 ) / 1000.0f > 0.55f * amount ) return;
+        const int n = 1 + static_cast<int>( ( h0 >> 12 ) % 2 );
+        for ( int i = 0; i < n; ++i )
+        {
+            const uint64_t hh = hash64( h0 + static_cast<uint64_t>( i ) * 977ull );
+            const float    t = 0.1f + 0.8f * static_cast<float>( ( hh >> 8 ) % 1000 ) / 1000.0f;
+            const float    l = lerpf( l0, l1, static_cast<float>( ( hh >> 20 ) % 1000 ) / 1000.0f );
+            const float    h = 0.12f + 0.3f * static_cast<float>( ( hh >> 32 ) % 1000 ) / 1000.0f;
+            const Vector3  pos = Vector3Lerp( at( A, l, y + 0.05f ), at( B, l, y + 0.05f ), t );
+            const Vector3  r = Vector3Scale( A.m_right, h ), f = Vector3Scale( A.m_forward, h * 0.7f );
+            ground.quad( Vector3Subtract( Vector3Subtract( pos, r ), f ), Vector3Add( Vector3Subtract( pos, f ), r ),
+                         Vector3Add( Vector3Add( pos, r ), f ), Vector3Add( Vector3Subtract( pos, r ), f ),
+                         pieces[( hh >> 44 ) % 5], Mat{ 0.0f, 0.3f } );
+        }
+    };
+    // The river under a bridge on segment j (the bridge runs from segment b0 to b1): a channel across the valley floor
+    // with a bank of gravel or sand on both sides, running out over the land rows as far as the floor goes. It meanders
+    // a little; in dry land it carries water only in the wet months and lies as a dry bed of gravel in between.
+    auto river = [&]( const Cross &A, const Cross &B, long j, long b0, long b1, BiomeE place, BridgeE style )
+    {
+        const BiomeDef &d = biomeDef( place );
+        float           width = 12.0f, bank = 3.0f, middle = 0.38f + 0.24f * hashFloat( seed + 73, static_cast<uint64_t>( b0 ) );
+        switch ( style )
+        {
+        case BridgeE::COVERED: width = 3.5f, bank = 2.5f; break;       // a mountain stream
+        case BridgeE::ARCH: width = 14.0f, bank = 4.0f; break;
+        case BridgeE::TRUSS: width = 22.0f, bank = 5.0f; break;
+        case BridgeE::VIADUCT: width = 9.0f, bank = 4.0f; break;      // a stream at the foot of a gorge
+        case BridgeE::SUSPENSION: width = 55.0f, bank = 8.0f, middle = 0.5f; break;   // a wide river
+        case BridgeE::CABLE_STAYED: width = 70.0f, bank = 8.0f, middle = 0.5f; break;
+        default: break;
+        }
+        // The higher the place, the narrower its water; each river a little different.
+        const float span = static_cast<float>( b1 - b0 + 1 ) * SegmentLength;
+        width *= lerpf( 1.0f, 0.6f, smoothstepf( 800.0f, 2500.0f, d.m_altitude ) ) *
+                 ( 0.8f + 0.4f * hashFloat( seed + 71, static_cast<uint64_t>( b0 ) ) );
+        width = std::min( width, 0.4f * span );
+        bank = std::min( bank, 0.12f * span );
+        const float flow = riverFlow( place, m_seasons.phaseAt( static_cast<double>( j ) * SegmentLength ) );
+        const float half = 0.5f * width, wet = half * smoothstepf( 0.08f, 0.7f, flow );
+        const float centre = ( static_cast<float>( b0 ) + static_cast<float>( b1 - b0 + 1 ) * middle ) * SegmentLength;
+        const float amp = std::min( 0.25f * width + 3.0f, 10.0f );
+        const float turn = 6.2831853f * hashFloat( seed + 79, static_cast<uint64_t>( b0 ) );
+        const float u0 = static_cast<float>( j ) * SegmentLength;
+        if ( u0 > centre + half + bank + amp || u0 + SegmentLength < centre - half - bank - amp ) return;
+        // The rows across: from the far left to the far right, as far as the valley floor goes on either side.
+        const LandRow &ra = landRow( j ), &rb = landRow( j + 1 );
+        const float    bottom[2] = { std::min( ra.m_height[0][0], rb.m_height[0][0] ),
+                                     std::min( ra.m_height[1][0], rb.m_height[1][0] ) };
+        int            reach[2] = { 2, 2 };
+        for ( int s = 0; s < 2; ++s )
+            while ( reach[s] < LandRows && ( ra.m_height[s][reach[s]] <= bottom[s] + 4.0f ||
+                                              rb.m_height[s][reach[s]] <= bottom[s] + 4.0f ) )
+                ++reach[s];
+        struct Pt
+        {
+            float m_lateral, m_ya, m_yb;
+        };
+        Pt  pts[2 * LandRows];
+        int n = 0;
+        auto lift = [&]( float h, int s ) { return std::min( h, bottom[s] + 4.0f ) + 0.12f; };
+        for ( int k = reach[0] - 1; k >= 0; --k )
+            pts[n++] = Pt{ ra.m_lateral[0][k], lift( ra.m_height[0][k], 0 ), lift( rb.m_height[0][k], 0 ) };
+        for ( int k = 0; k < reach[1]; ++k )
+            pts[n++] = Pt{ ra.m_lateral[1][k], lift( ra.m_height[1][k], 1 ), lift( rb.m_height[1][k], 1 ) };
+        // The gravel and sand of the banks, the bed a shade darker where it is wet.
+        const bool  arid = d.m_climate == ClimateE::ARID;
+        const Color gravel = lerpColor( arid ? Color{ 200, 180, 138, 255 } : Color{ 154, 146, 132, 255 },
+                                        A.m_surface.m_shoulder, 0.25f );
+        const Color bed = scaleColor( gravel, wet > 0.0f ? 0.72f : 0.9f );
+        const Color flowing = A.m_inland.m_color;
+        const Mat   dry = { 0.0f, 0.05f }, wetMat = { A.m_surface.m_waterGlow, A.m_inland.m_gloss };
+        // Where along the road each band's edges lie on a row: the river's centre line wanders with the lateral offset.
+        const float edges[6] = { -half - bank, -half, -wet, wet, half, half + bank };
+        auto        along = [&]( const Pt &p, int e, float &t )
+        {
+            const float u = centre + amp * std::sin( p.m_lateral * 0.04f + turn ) + edges[e];
+            t = clampf( ( u - u0 ) / SegmentLength, 0.0f, 1.0f );
+        };
+        // Three bands: the bank and the bed on the left, the water, the bed and the bank on the right.
+        const int  from[3] = { 0, 2, 3 }, to[3] = { 2, 3, 5 };
+        for ( int r = 0; r + 1 < n; ++r )
+            for ( int band = 0; band < 3; ++band )
+            {
+                float ta[2], tb[2];
+                for ( int q = 0; q < 2; ++q )
+                {
+                    along( pts[r + q], from[band], ta[q] );
+                    along( pts[r + q], to[band], tb[q] );
+                }
+                if ( ta[0] == tb[0] && ta[1] == tb[1] ) continue;
+                auto corner = [&]( int q, float t )
+                {
+                    const Pt &p = pts[r + q];
+                    return Vector3Lerp( at( A, p.m_lateral, p.m_ya ), at( B, p.m_lateral, p.m_yb ), t );
+                };
+                const Vector3 quad[4] = { corner( 0, ta[0] ), corner( 1, ta[1] ), corner( 1, tb[1] ), corner( 0, tb[0] ) };
+                Color         col[4];
+                Mat           mat[4];
+                for ( int v = 0; v < 4; ++v )
+                {
+                    const bool outer = v == 0 || v == 1;
+                    col[v] = band == 1 ? ( wet > 0.0f ? flowing : bed ) : outer == ( band == 0 ) ? gravel : bed;
+                    mat[v] = band == 1 && wet > 0.0f ? wetMat : dry;
+                }
+                ground.quadV( quad, col, mat );
+            }
+    };
+
     for ( long j = i0; j < i0 + ChunkSegments; ++j )
     {
         const Cross   &A = landRow( j ).m_cross;
@@ -1207,13 +1374,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         {
             const bool      ferry = xc.m_type == CrossingE::FERRY;
             const bool      out = sj < xc.m_board + xc.m_length, in = sj >= xc.m_land - xc.m_length;
-            const BiomeDef &shore = biomeDef(
-                track.stageBiome( track.stageAt( sj < ( xc.m_board + xc.m_land ) * 0.5 ? xc.m_board : xc.m_land ) ) );
+            const BiomeE    shoreId = track.stageBiome(
+                track.stageAt( sj < ( xc.m_board + xc.m_land ) * 0.5 ? xc.m_board : xc.m_land ) );
+            const BiomeDef &shore = biomeDef( shoreId );
             const Surface &sh = shore.m_surface;
             if ( ferry )
             {
+                const WaterTone open = waterTone( shoreId, false, m_seasons.phaseAt( sj ) );
                 ground.quad( at( A, -1500.0f, -3.0f ), at( A, 1500.0f, -3.0f ), at( B, 1500.0f, -3.0f ),
-                             at( B, -1500.0f, -3.0f ), sh.m_water, Mat{ sh.m_waterGlow, sh.m_waterGloss } );
+                             at( B, -1500.0f, -3.0f ), open.m_color, Mat{ sh.m_waterGlow, open.m_gloss } );
             }
             else if ( out || in )
             {
@@ -1588,7 +1757,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     const float   y = std::min( { h[0], h[1], h[2], h[3] } ) - 0.15f;
                     const Vector3 p[4] = { at( A, la0, y ), at( A, la1, y ), at( B, lb1, y ), at( B, lb0, y ) };
-                    ground.quad( p[0], p[1], p[2], p[3], sf.m_water, Mat{ sf.m_waterGlow, sf.m_waterGloss } );
+                    ground.quad( p[0], p[1], p[2], p[3], A.m_inland.m_color, Mat{ sf.m_waterGlow, A.m_inland.m_gloss } );
                     continue;
                 }
                 const Vector3 p[4] = { at( A, la0, h[0] ), at( A, la1, h[1] ), at( B, lb1, h[2] ), at( B, lb0, h[3] ) };
@@ -1615,11 +1784,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 return row.m_cross.m_edge + 14.0f;
             };
             const float wa = shore( landRow( j ), ya ), wb = shore( landRow( j + 1 ), yb );
-            const Color shallow = lerpColor( sf.m_water, Color{ 190, 240, 228, 255 }, 0.4f );
-            const Color deep = lerpColor( scaleColor( sf.m_water, 0.62f ), Color{ 16, 40, 96, 255 }, 0.25f );
+            // Sea, or the river or lake the place's data makes of it: no surf, silt-pale shallows, a deep that stays brown.
+            const Color sea = A.m_sea.m_color;
+            const float lake = A.m_fresh;
+            const Color shallow = lerpColor( lerpColor( sea, Color{ 190, 240, 228, 255 }, 0.4f ),
+                                             lerpColor( sea, Color{ 196, 186, 150, 255 }, 0.18f ), lake );
+            const Color deep = lerpColor( lerpColor( scaleColor( sea, 0.62f ), Color{ 16, 40, 96, 255 }, 0.25f ),
+                                          scaleColor( sea, 0.8f ), lake );
             const float outs[4] = { 0.0f, 30.0f, 140.0f, 1200.0f };
-            const Color tones[4] = { shallow, lerpColor( shallow, sf.m_water, 0.6f ), sf.m_water, deep };
-            const Mat   water = { sf.m_waterGlow, sf.m_waterGloss };
+            const Color tones[4] = { shallow, lerpColor( shallow, sea, 0.6f ), sea, deep };
+            const Mat   water = { sf.m_waterGlow, A.m_sea.m_gloss };
             const Mat   waters[4] = { water, water, water, water };
             for ( int k = 0; k < 3; ++k )
             {
@@ -1631,7 +1805,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const Color   col[4] = { tones[k], tones[k + 1], tones[k + 1], tones[k] };
                 ground.quadV( q, col, waters );
             }
-            if ( w > 0.95f && !tunnel )
+            if ( A.m_flotsam > 0.0f && !tunnel )
+                drift( A, B, j, s, side * wa, side * ( wa + 14.0f ), ya, A.m_flotsam );
+            if ( w > 0.95f && !tunnel && lake < 0.5f )
             {
                 // The surf: white on the beach's edge, thinning out over the first metres of water; broken here and there.
                 const float broken = hashFloat( seed + 47 + static_cast<uint64_t>( s ), static_cast<uint64_t>( j ) );
@@ -2005,9 +2181,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
                 break;
             }
-            const float y = -depth + 1.2f;
-            ground.quad( at( A, -160.0f, y ), at( B, -160.0f, y ), at( B, 160.0f, y ), at( A, 160.0f, y ), sf.m_water,
-                         Mat{ sf.m_waterGlow, sf.m_waterGloss } );
+            if ( bridgeHasRiver( bridgeBiomeId( seg ) ) )
+            {
+                river( A, B, j, b0, b1, bridgeBiomeId( seg ), bd.m_bridge );
+            }
+            else
+            {
+                // Over the sea: its water fills the dip.
+                const float y = -depth + 1.2f;
+                ground.quad( at( A, -160.0f, y ), at( B, -160.0f, y ), at( B, 160.0f, y ), at( A, 160.0f, y ),
+                             A.m_sea.m_color, Mat{ sf.m_waterGlow, A.m_sea.m_gloss } );
+            }
         }
 
         // Guard rails, or tall sound walls.

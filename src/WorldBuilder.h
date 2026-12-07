@@ -397,6 +397,62 @@ public:
     {
         m_d.m_surface.m_water = hx( c );
         m_d.m_surface.m_waterGloss = gloss;
+        m_d.m_surface.m_waterSet = true;
+        return *this;
+    }
+
+    /**
+     * @brief Makes the water beside the road (the sea step) a river or a lake: inland water, which silt and pollution
+     *        tint.
+     * @return this
+     */
+    W &fresh()
+    {
+        m_d.m_fresh = true;
+        return *this;
+    }
+
+    /**
+     * @brief Sets how silty its rivers are, instead of as its climate and height say.
+     * @param[in] amount  0 (clear all year) .. 1 (a muddy river)
+     * @return this
+     */
+    W &silt( float amount )
+    {
+        m_d.m_silt = amount;
+        return *this;
+    }
+
+    /**
+     * @brief Sets how much of the water pollution shows in its inland water (a mountain river stays clear).
+     * @param[in] amount  0 (none) .. 1 (all of it)
+     * @return this
+     */
+    W &taint( float amount )
+    {
+        m_d.m_taint = amount;
+        return *this;
+    }
+
+    /**
+     * @brief Sets how much plastic its rivers carry to the sea, instead of as its country says.
+     * @param[in] score  0..100
+     * @return this
+     */
+    W &plastic( float score )
+    {
+        m_d.m_plastic = score;
+        return *this;
+    }
+
+    /**
+     * @brief Sets how dirty its water is, instead of as its country says.
+     * @param[in] index  a water pollution index, 0..100
+     * @return this
+     */
+    W &waterPollution( float index )
+    {
+        m_d.m_waterPollution = index;
         return *this;
     }
 

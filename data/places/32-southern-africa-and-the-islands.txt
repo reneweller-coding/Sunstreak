@@ -27,6 +27,9 @@ place BAZARUTO | BAZARUTO | MOZAMBIQUE | TROPICAL | INHAMBANE
 
 place LAKE_MALAWI | LAKE MALAWI | MALAWI | TROPICAL
     sea 1 0 -3
+    fresh
+    silt 0.1
+    taint 0.4
     water 2A8AB0
     land 8AA050 809448 7A9A58
     verge E0D4B8
