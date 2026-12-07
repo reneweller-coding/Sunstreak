@@ -65,11 +65,13 @@ shape BAMBOO_FESTIVAL_SWING
     tube -1.5 0 1.5 0 7 0 0.1 4 C8B070
     tube 1.5 0 1.5 0 7 0 0.1 4 C8B070
     tube 0 7 0 0 7.4 0 0.12 4 C8B070
-    tube 0.2 6.9 0 0.2 1.2 1.5 0.015 3 C8B890
-    tube -0.2 6.9 0 -0.2 1.2 1.5 0.015 3 C8B890
-    box 0 1.15 1.5 0.3 0.03 0.12 8A6A48
-    blob 0 1.45 1.5 0.12 0.25 0.1 E83A6A
-    blob 0 1.75 1.5 0.08 0.09 0.08 3A2A1E
+    part swing 0 7 0 1 0 0 22 3.4
+    tube 0.2 6.9 0 0.2 1.2 0 0.015 3 C8B890
+    tube -0.2 6.9 0 -0.2 1.2 0 0.015 3 C8B890
+    box 0 1.15 0 0.3 0.03 0.12 8A6A48
+    blob 0 1.45 0 0.12 0.25 0.1 E83A6A
+    blob 0 1.75 0 0.08 0.09 0.08 3A2A1E
+    end
 
 shape BATIK_DRYING
     home INDONESIA:CENTRAL JAVA, INDONESIA:YOGYAKARTA, INDONESIA:EAST JAVA, MALAYSIA | 0.006 2 20 | town

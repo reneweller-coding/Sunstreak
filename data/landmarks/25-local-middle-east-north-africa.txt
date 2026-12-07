@@ -278,10 +278,12 @@ shape SHADUF
     home EGYPT, SUDAN, IRAQ | 0.004 4 30 | country
     # A shaduf at the canal: a pole swinging on a post, a clay weight at one end and a bucket at the other.
     tube 0 0 0 0 2.2 0 0.12 4 8A6A48
+    part nod 0 2.3 0 1 0 0 16 7
     tube 0 1.4 -2 0 3.2 2 0.07 4 8A6A48
     blob 0 1.3 -2.1 0.3 0.3 0.3 7A5A3A
     tube 0 3.2 2 0 1.0 2 0.02 3 6A5A48
     cyl 0 0.6 2 0.2 0.22 0.4 8 8A6A48
+    end
     box 0 0.02 2.5 0.5 0.02 2 4A6A6A water
 
 shape DONKEY_CART

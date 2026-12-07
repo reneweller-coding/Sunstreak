@@ -47,3 +47,18 @@
 #   vring n r [phase]      the same pushed up by r and turned about the x axis (a wheel's gondolas and spokes)
 #   mirror / mirrorx       also its mirror image across z = 0 / x = 0
 # and "at x y z" moves the origin of every line after it (until the next "at").
+#
+# Moving parts: the lines between
+#   part turn  PX PY PZ AX AY AZ RPM [wind]
+#   part nod   PX PY PZ AX AY AZ DEGREES SECONDS [wind]
+#   part swing PX PY PZ AX AY AZ DEGREES SECONDS [wind]
+#   ...primitives, modifiers, "at"...
+#   end
+# form a part of their own that moves about the pivot PX PY PZ (shape coordinates, shifted by the current "at") and the
+# axis AX AY AZ. turn: steadily, RPM turns a minute (negative: the other way). nod: back and forth by DEGREES either way
+# every SECONDS (a pumpjack's beam, a see-saw, a pump's handle). swing: the same like a pendulum, lingering at the ends and
+# a little different each time (swings, signs, lanterns, hammocks, a clock's pendulum). wind: the wind drives it, so it
+# goes faster in a storm (sails, wind pumps, turbines). Each part of each placed shape starts elsewhere in its movement.
+# Only the part moves, and only within about 400 m of the car (the 64 nearest in sight); beyond that it stands at rest as
+# drawn. Its colours are RRGGBB or A, B, C like the rest; a part cannot hold another. A solid disc or a plain cylinder
+# shows no turning: give a wheel spokes, a drum a panel.

@@ -2317,6 +2317,7 @@ void Game::buildViewerMesh()
         keys[1] = paint && paint->m_b.a ? paint->m_b : defaults[1];
         keys[2] = paint && paint->m_c.a ? paint->m_c : defaults[2];
     }
+    m_viewerKeys = defaults ? std::array<Color, 3>{ keys[0], keys[1], keys[2] } : std::array<Color, 3>{};
     const MeshBuilder &src = m_models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( m_viewerIndex ) );
     const Vector3      e = src.extent();
     const float        lift = creature ? 2.0f + e.y : 0.0f;
@@ -2362,6 +2363,16 @@ void Game::viewerScene( SceneInput &in, CameraView &cam )
     in.m_lensRain = 0.0f;
     in.m_showcase = true;
     in.m_pieces = { { &m_viewerGround, Vec3d{}, 0.0f }, { &m_viewerMesh, Vec3d{}, 0.0f } };
+    // Its moving parts.
+    const size_t variant = m_models.variantIndex( PropKindE::LANDMARK, static_cast<uint64_t>( m_viewerIndex ) );
+    for ( size_t i = 0; i < m_models.parts( PropKindE::LANDMARK, variant ).size(); ++i )
+    {
+        Mover mv{ Vector3{}, 0.0f, 1.0f, 0.0f, PropKindE::LANDMARK, static_cast<uint32_t>( variant ),
+                  static_cast<uint32_t>( i ) };
+        mv.m_keyed = m_viewerKeys[0].a != 0;
+        for ( size_t k = 0; k < 3; ++k ) mv.m_keys[k] = m_viewerKeys[k];
+        in.m_movers.push_back( mv );
+    }
     in.m_focus = Vec3d{ 0.0, m_viewerCenterY, 0.0 };
     // Round the model, far enough to see all of it.
     const float   radius = std::max( { m_viewerSize.x, m_viewerSize.y * 0.6f, m_viewerSize.z, 2.0f } );

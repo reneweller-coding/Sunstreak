@@ -68,8 +68,10 @@ shape VILLAGE_PUB
     blob 3.8 2.5 -3.5 0.3 0.25 0.3 C83A6A 0.4
     tube 5.5 0 -4 5.5 3.5 -4 0.08 4 2A2A2A
     tube 5.5 3.4 -4 5.5 3.4 -3.2 0.05 3 2A2A2A
+    part swing 5.5 3.4 -3.4 0 0 1 9 3
     box 5.5 2.9 -3.4 0.03 0.45 0.35 6A2A2A
     blob 5.53 2.9 -3.4 0.01 0.25 0.2 D8B040
+    end
 
 shape CRICKET_PAVILION
     home ENGLAND, BARBADOS, JAMAICA, TRINIDAD AND TOBAGO, ANTIGUA AND BARBUDA, GRENADA, SAINT LUCIA, GUYANA | 0.002 15 90 | country
@@ -164,13 +166,14 @@ shape BROADS_WINDPUMP
     cyl 0 0 0 2.8 1.9 12 12 1E1E1E
     tube -2 13 0 2 13 0 1.6 10 F2F2F2
     box -2.6 13 0 0.1 0.8 0.8 F2F2F2
+    box 2.82 1 0 0.03 1 0.5 F2F2F2
+    part turn 2.4 13 0 1 0 0 4 wind
     at 2.4 13 0
     vring 4 0 45
     tube 0 0 0 0 8 0 0.12 4 F2F2F2
     vring 4 0 45
     quad 0 1.5 0.1 0 7.8 0.1 0 7.8 1.2 0 1.5 1.2 F2F2F2
-    at 0 0 0
-    box 2.82 1 0 0.03 1 0.5 F2F2F2
+    end
 
 shape STILE_AND_FINGERPOST
     home ENGLAND, WALES, SCOTLAND, NORTHERN IRELAND, IRELAND | 0.004 3 15 | country

@@ -173,11 +173,13 @@ shape MALLORCAN_WIND_PUMP
     cyl 0 0 0 1.4 1.0 6 10 C8B898
     box 0 6.2 0 0.6 0.4 0.4 6A6A6A
     box -1.6 6.3 0 1.0 0.5 0.02 F2F2F2
+    part turn 0.8 6.3 0 1 0 0 14 wind
     at 0.8 6.3 0
     vring 12 0
     quad 0 0.3 -0.12 0 2.4 -0.25 0 2.4 0.25 0 0.3 0.12 F2F2F2
     at 0 0 0
     hoop 0.8 6.3 0 2.4 0.04 16 C82A2A
+    end
 
 shape TALAYOT
     home SPAIN:BALEARIC ISLANDS | 0.002 20 110 | country free
@@ -217,6 +219,12 @@ shape ORANGE_TREE_ROW
 shape MURCIAN_NORIA
     home SPAIN:MURCIA, SPAIN:ANDALUSIA, SYRIA | 0.002 8 50 | country
     # A noria: a great wooden water wheel with clay pots round its rim, between two stone piers.
+    mirrorx
+    box 0.8 2 0 0.2 2 0.3 B8B0A0
+    box 2 3 -4 0.3 0.2 3 B8B0A0
+    box 0 0.1 0 1 0.1 5 4A6A7A water
+    # The current turns the wheel.
+    part turn 0 4 0 1 0 0 2.5
     hoop 0.4 4 0 4 0.2 24 6A5040
     hoop -0.4 4 0 4 0.2 24 6A5040
     at 0 4 0
@@ -226,11 +234,7 @@ shape MURCIAN_NORIA
     tube 0.4 0 0 0.4 4 0 0.07 4 6A5040
     vring 16 4
     blob 0 0 0 0.35 0.25 0.25 B8603A
-    at 0 0 0
-    mirrorx
-    box 0.8 2 0 0.2 2 0.3 B8B0A0
-    box 2 3 -4 0.3 0.2 3 B8B0A0
-    box 0 0.1 0 1 0.1 5 4A6A7A water
+    end
 
 shape DEHESA_PIGS
     home SPAIN:EXTREMADURA, SPAIN:ANDALUSIA, PORTUGAL | 0.004 10 80 | country free
@@ -481,13 +485,14 @@ shape PORTUGUESE_WINDMILL
     # A Portuguese windmill: a white round tower, a conical cap, triangular canvas sails on eight spars.
     cyl 0 0 0 2.2 2 5 12 F6F6F2
     spire 0 5 0 2.4 1.6 12 8A6A48
+    box 2.1 1 0 0.12 1 0.45 3A6AC8
+    part turn 2.4 5.4 0 1 0 0 5 wind
     at 2.4 5.4 0
     vring 8 0
     tube 0 0 0 0 5 0 0.05 4 8A6A48
     vring 8 0 22
     tri 0 0.6 0 0 4.8 0 0 4.8 1.1 F2EEE2
-    at 0 0 0
-    box 2.1 1 0 0.12 1 0.45 3A6AC8
+    end
 
 shape RABELO_BOAT
     home PORTUGAL | 0.002 30 110 | water free

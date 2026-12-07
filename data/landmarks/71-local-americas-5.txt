@@ -310,6 +310,13 @@ shape GAUCHO_PUESTO
     repeat 2 0 0 1.4
     box 3.6 1.5 4.8 0.3 0.06 0.3 3A2A1E
     halo -6 0.9 0 3 0.08 12 8A6A48
+    tube -8 0 -5 -8 8.4 -5 0.12 4 8A8A8A
+    box -8 8.6 -5 0.3 0.3 0.3 8A8A8A
+    part turn -7.6 8.6 -5 1 0 0 16 wind
+    at -7.6 8.6 -5
+    vring 12 0
+    quad 0 0.3 -0.1 0 1.8 -0.2 0 1.8 0.2 0 0.3 0.1 C8CAD0
+    end
 
 shape BENAB
     home GUYANA, SURINAME, VENEZUELA | 0.004 3 25 | country
@@ -505,9 +512,11 @@ shape TRAPICHE_OX_MILL
     home CAPE VERDE, COLOMBIA, PERU, ECUADOR, BRAZIL, PARAGUAY | 0.003 3 20 | country
     # A trapiche, the old cane mill: an ox walking round and round to turn the wooden rollers that squeeze the juice, a cauldron boiling beside it.
     cyl 0 0 0 0.5 0.5 1.4 10 8A6A48
+    part turn 0 0 0 0 1 0 2
     tube 0 1.2 0 3 1.2 0 0.08 4 8A6A48
     blob 3 0.9 0 0.3 0.4 0.75 E8E0D0
     blob 3 1.1 0.75 0.12 0.15 0.25 E8E0D0
+    end
     halo 0 0.02 0 3 0.15 16 7A6A4A
     cyl -2 0 2 0.6 0.5 0.8 12 3A3A3A
     blob -2 1.4 2 0.4 0.6 0.4 E8E8E8 glass

@@ -180,6 +180,7 @@ void main()
         base = mix(base, grimeColor, grime * (0.18 + 0.67 * low));
     }
     float gloss = vMat.y;
+    float glitter = 0.0;
     if (gloss > 0.88 && n.y > 0.9 && vMat.x < 0.5)
     {
         // Open water: a swell runs over it, tilting what it mirrors and where the sun glints (its pattern repeats every
@@ -188,6 +189,26 @@ void main()
         float wa = w.x * 0.34907 + time * 1.1, wb = w.y * 0.20944 - time * 0.8, wc = (w.x + w.y) * 0.41888 + time * 1.5;
         n = normalize(n + vec3(0.07 * sin(wa) + 0.04 * sin(wc), 0.0, 0.07 * cos(wb) + 0.04 * cos(wc)));
         base *= 1.0 + 0.05 * sin(wa + wb);
+        // Sun glitter: small facets of the swell flash where they face half-way between the sun and the eye, so the
+        // sparkles lie along the sun's path and ride the swell. Strongest with a low sun; none at night, under cloud (the
+        // sun's colour is dim then) or far away, where the plain highlight does it.
+        float sunUp = smoothstep(0.0, 0.1, sunDir.y);
+        float sunBright = smoothstep(0.3, 0.85, max(sunColor.r, max(sunColor.g, sunColor.b)));
+        float closeBy = 1.0 - smoothstep(40.0, 260.0, length(camPos - vPos));
+        if (sunUp * sunBright * closeBy > 0.0)
+        {
+            vec2 cellP = w * 1.6 + 0.35 * vec2(sin(wa * 0.7), cos(wb * 0.7));
+            vec2 cell = floor(cellP);
+            float rnd = cloudHash(mod(cell, 251.0));
+            vec2 fp = fract(cellP) - 0.5;
+            float facet = (1.0 - smoothstep(0.1, 0.5, length(fp)));
+            float twinkle = 0.5 + 0.5 * sin(time * (1.2 + 2.4 * rnd) + rnd * 40.0);
+            vec3 Hg = normalize(sunDir + normalize(camPos - vPos));
+            vec3 nf = normalize(n + 0.16 * vec3(fp.x, 0.0, fp.y) * (rnd - 0.5) * 4.0);
+            float aligned = pow(max(dot(nf, Hg), 0.0), 400.0);
+            float lowSun = 1.0 - smoothstep(0.05, 0.6, sunDir.y);
+            glitter = aligned * facet * (0.35 + 0.65 * twinkle) * (6.0 + 8.0 * lowSun) * sunUp * sunBright * closeBy;
+        }
     }
     vec3 toCam = camPos - vPos;
     float dist = length(toCam);
@@ -220,7 +241,7 @@ void main()
     float g = clamp(gloss + wetness * 0.55 * roadLike, 0.0, 1.0);
     vec3 H = normalize(sunDir + V);
     float spec = pow(max(dot(n, H), 0.0), mix(12.0, 180.0, g)) * g * 2.0;
-    col += sunColor * spec * shade * sunShadow(n) * clouded;
+    col += sunColor * (spec + glitter) * shade * sunShadow(n) * clouded;
     float fres = pow(1.0 - max(dot(n, V), 0.0), 4.0) * g * (0.2 + 0.8 * shade);
     col = mix(col, skyColor, clamp(fres, 0.0, 0.85));
     col += vec3(1.0, 0.9, 0.75) * hl * g * 0.6;

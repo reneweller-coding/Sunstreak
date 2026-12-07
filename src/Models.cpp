@@ -657,20 +657,102 @@ const MeshBuilder &Models::propFar( PropKindE kind, uint64_t variant ) const
     return v.empty() ? none : v[static_cast<size_t>( variant % v.size() )];
 }
 
+const std::vector<PartModel> &Models::parts( PropKindE kind, uint64_t variant ) const
+{
+    static const std::vector<PartModel> none;
+    const auto                         &v = m_parts[static_cast<size_t>( kind )];
+    const size_t                        i = variantIndex( kind, variant );
+    return i < v.size() ? v[i] : none;
+}
+
+size_t Models::variantIndex( PropKindE kind, uint64_t variant ) const
+{
+    const size_t n = m_props[static_cast<size_t>( kind )].size();
+    return n ? static_cast<size_t>( variant % n ) : 0;
+}
+
+const PartModel *Models::part( PropKindE kind, size_t index, size_t part ) const
+{
+    const auto &v = m_parts[static_cast<size_t>( kind )];
+    return index < v.size() && part < v[index].size() ? &v[index][part] : nullptr;
+}
+
+MeshBuilder &Models::addPart( PropKindE kind, MoveE move, Vector3 pivot, Vector3 axis, float amount, float period,
+                              bool wind )
+{
+    const size_t k = static_cast<size_t>( kind );
+    m_parts[k].resize( m_props[k].size() );
+    PartModel p;
+    p.m_move = move;
+    p.m_pivot = pivot;
+    p.m_axis = Vector3Normalize( axis );
+    p.m_amount = move == MoveE::TURN ? amount * Tau / 60.0f : amount * Tau / 360.0f;
+    p.m_period = std::max( 0.2f, period );
+    p.m_wind = wind;
+    m_parts[k].back().push_back( std::move( p ) );
+    return m_parts[k].back().back().m_mesh;
+}
+
+void Models::unloadParts()
+{
+    for ( auto &kind : m_parts )
+        for ( auto &variant : kind )
+            for ( PartModel &p : variant )
+            {
+                if ( p.m_gpu.vaoId ) UnloadMesh( p.m_gpu );
+                p.m_gpu = Mesh{};
+            }
+}
+
+void Models::uploadParts()
+{
+    unloadParts();
+    for ( auto &kind : m_parts )
+        for ( auto &variant : kind )
+            for ( PartModel &p : variant ) p.m_gpu = p.m_mesh.upload();
+}
+
+float partAngle( const PartModel &part, float time, float phase )
+{
+    if ( part.m_move == MoveE::TURN ) return phase * Tau + time * part.m_amount;
+    const float x = Tau * ( time / part.m_period + phase );
+    if ( part.m_move == MoveE::NOD ) return part.m_amount * std::sin( x );
+    // A swing is pushed now and then: its height comes and goes slowly.
+    return part.m_amount * std::sin( x ) * ( 0.8f + 0.2f * std::sin( x * 0.19f + phase * 17.0f ) );
+}
+
+Matrix partMatrix( const PartModel &part, float angle )
+{
+    const Matrix about = MatrixMultiply( MatrixTranslate( -part.m_pivot.x, -part.m_pivot.y, -part.m_pivot.z ),
+                                         MatrixRotate( part.m_axis, angle ) );
+    return MatrixMultiply( about, MatrixTranslate( part.m_pivot.x, part.m_pivot.y, part.m_pivot.z ) );
+}
+
 void Models::buildFarProps()
 {
     for ( size_t k = 0; k < m_props.size(); ++k )
     {
         m_propsFar[k].clear();
         m_footprint[k] = 0.0f;
-        for ( const MeshBuilder &m : m_props[k] )
+        for ( size_t v = 0; v < m_props[k].size(); ++v )
         {
-            const Vector3 e = m.extent();
-            const float   size = std::max( { e.x, e.y, e.z } );
+            const MeshBuilder &m = m_props[k][v];
+            const Vector3      e = m.extent();
             m_footprint[k] = std::max( m_footprint[k], 2.0f * std::max( e.x, e.z ) );
+            // From afar the moving parts stand at rest, baked in.
+            MeshBuilder whole;
+            const bool  moving = v < m_parts[k].size() && !m_parts[k][v].empty();
+            if ( moving )
+            {
+                whole = m;
+                for ( const PartModel &p : m_parts[k][v] ) whole.append( p.m_mesh, Vector3{ 0, 0, 0 }, 0.0f, 1.0f );
+            }
+            const MeshBuilder &all = moving ? whole : m;
+            const Vector3      ea = all.extent();
+            const float        size = std::max( { ea.x, ea.y, ea.z } );
             // Litter, tufts and posts vanish from afar; the rest loses what is smaller than a fortieth of it.
             m_propsFar[k].push_back( size < 1.5f ? MeshBuilder{}
-                                                 : m.simplified( std::clamp( size * 0.025f, 0.3f, 2.0f ) ) );
+                                                 : all.simplified( std::clamp( size * 0.025f, 0.3f, 2.0f ) ) );
         }
     }
 }
@@ -884,14 +966,15 @@ void Models::buildProps()
         const Color  white = rgb( 236, 238, 242 );
         m.cylinder( Vector3{ 0, 0, 0 }, 1.3f, 0.6f, 42.0f, 8, white );
         m.box( Vector3{ 0, 42.6f, 0.5f }, Vector3{ 0.9f, 0.9f, 2.2f }, white );
-        // Its blades turn: they are a model of their own round the hub (TurbineHub), drawn by the renderer.
-        m_turbineBlades.clear();
+        // Its blades turn: they are a part of their own round the hub (TurbineHub), turning with the wind.
+        MeshBuilder &blades = addPart( PropKindE::WINDMILL, MoveE::TURN, TurbineHub, Vector3{ 0, 0, 1 }, 6.0f, 0.0f, true );
         for ( int i = 0; i < 3; ++i )
         {
             const float   a = Tau * static_cast<float>( i ) / 3.0f + 0.4f;
             const Vector3 dir = { std::cos( a ), std::sin( a ), 0 };
             const Vector3 side = { -dir.y * 0.7f, dir.x * 0.7f, 0 };
-            m_turbineBlades.tri( side, Vector3Negate( side ), Vector3Scale( dir, 19.0f ), white );
+            blades.tri( Vector3Add( TurbineHub, side ), Vector3Subtract( TurbineHub, side ),
+                        Vector3Add( TurbineHub, Vector3Scale( dir, 19.0f ) ), white );
         }
     }
     for ( int v = 0; v < 2; ++v )
@@ -1116,6 +1199,7 @@ void Models::buildProps()
         m.cylinder( Vector3{ 0, 0, 0 }, 3.2f, 2.0f, 9.0f, 8, rgb( 90, 72, 54 ) );
         m.cylinder( Vector3{ 0, 9.0f, 0 }, 2.4f, 0.0f, 2.6f, 8, rgb( 50, 50, 54 ) );
         const Vector3 hub = { 0, 9.6f, -2.4f };
+        MeshBuilder  &sails = addPart( PropKindE::DUTCH_MILL, MoveE::TURN, hub, Vector3{ 0, 0, 1 }, 5.0f, 0.0f, true );
         for ( int i = 0; i < 4; ++i )
         {
             const float   a = Tau * static_cast<float>( i ) / 4.0f + 0.5f;
@@ -1123,8 +1207,8 @@ void Models::buildProps()
             const Vector3 s = { -d.y * 0.75f, d.x * 0.75f, 0 };
             const Vector3 p0 = Vector3Add( hub, Vector3Scale( d, 1.2f ) ),
                           p1 = Vector3Add( hub, Vector3Scale( d, 9.0f ) );
-            m.quad( p0, Vector3Add( p0, s ), Vector3Add( p1, s ), p1, rgb( 232, 222, 200 ) );
-            m.tube( hub, p1, 0.08f, 4, rgb( 70, 60, 50 ) );
+            sails.quad( p0, Vector3Add( p0, s ), Vector3Add( p1, s ), p1, rgb( 232, 222, 200 ) );
+            sails.tube( hub, p1, 0.08f, 4, rgb( 70, 60, 50 ) );
         }
     }
     {   // Ruined tower.
@@ -2101,8 +2185,7 @@ void Models::buildVehicles()
         }
     }
 
-    if ( m_turbineRotor.vaoId ) UnloadMesh( m_turbineRotor );
-    m_turbineRotor = m_turbineBlades.upload();
+    uploadParts();
     // Traffic: hatchback, saloon, van and lorry in everyday paints.
     const Color paints[8] = { rgb( 150, 150, 156 ), rgb( 40, 44, 52 ),  rgb( 120, 30, 34 ),  rgb( 34, 70, 120 ),
                               rgb( 220, 220, 224 ), rgb( 60, 100, 70 ), rgb( 180, 140, 60 ), rgb( 96, 60, 110 ) };
@@ -2816,8 +2899,7 @@ void Models::unload()
     m_liveryBody = Mesh{};
     if ( m_liveryWheel.vaoId ) UnloadMesh( m_liveryWheel );
     m_liveryWheel = Mesh{};
-    if ( m_turbineRotor.vaoId ) UnloadMesh( m_turbineRotor );
-    m_turbineRotor = Mesh{};
+    unloadParts();
     for ( auto &v : m_traffic ) UnloadMesh( v.m_mesh );
     m_traffic.clear();
     UnloadMesh( m_cone );

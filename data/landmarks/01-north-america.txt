@@ -153,7 +153,14 @@ shape PADDLE_STEAMER
     box 0 10 6 3 1 4 F2F0EA
     mirrorx
     cyl 2.5 9 -8 0.7 0.7 12 8 2A2A2A
-    tube -5 5 -33 5 5 -33 5 16 C0302C
+    part turn 0 5 -33 1 0 0 8
+    tube -5 5 -33 5 5 -33 0.45 8 6A2A22
+    hoop -4.6 5 -33 4.8 0.25 16 C0302C
+    hoop 4.6 5 -33 4.8 0.25 16 C0302C
+    at 0 5 -33
+    vring 8 0
+    box 0 2.4 0 4.6 2.4 0.2 C0302C
+    end
     windows 6.5 3 -20 0 1 40 3 0.6 2
     windows 5.5 6.2 -14 0 1 32 3 0.6 2
 
@@ -163,6 +170,9 @@ shape FERRIS_WHEEL
     tube 3 0 16 3 44 0 0.9 6 E8E8EC
     mirror
     tube -3 0 16 -3 44 0 0.9 6 E8E8EC
+    box 0 0.4 0 8 0.4 20 9A9A9C
+    # The wheel turns slowly on its axle.
+    part turn 0 44 0 1 0 0 1.5
     tube -3 44 0 3 44 0 1.2 8 D0D0D8
     hoop 3 44 0 38 0.7 36 E8E8EC
     hoop -3 44 0 38 0.7 36 E8E8EC
@@ -173,8 +183,7 @@ shape FERRIS_WHEEL
     tube -3 0 0 -3 38 0 0.25 4 D8D8DC
     vring 24 38
     box 0 0 0 1.6 1.6 1.4 A
-    at 0 0 0
-    box 0 0.4 0 8 0.4 20 9A9A9C
+    end
 
 shape RADIO_DISHES
     # Big white dishes looking at the sky.

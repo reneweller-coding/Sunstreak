@@ -2,6 +2,18 @@
 
 ## Next (not released yet)
 
+- **Things that move:** parts of shapes now move. The wind turbines' blades were the first; now the sails of the Dutch,
+  round, post and Portuguese windmills and the wind pumps turn (faster in a storm, all with the same wind), a pumpjack's
+  beam nods, and 45 shapes of the data files have a moving part: big wheels and carousels at the funfairs, water mills,
+  norias, the waterwheels of China, fish wheels, paddle steamers' stern wheels, airboat propellers, the prayer wheels, frost
+  fans, a siren's head, swings (the village swing, playgrounds, porch swings, the beach swings of the Maldives), hammocks,
+  a pub sign, red lanterns, carp streamers, shadufs, hand pumps, a cuckoo clock's hands and pendulum, a dervishes' spin and
+  more. They move within about 400 m of the car (the 64 nearest); further away they stand still, and so do the shadows
+  of the far ones. A shape file gets them with `part ... end` (see `data/landmarks/00-language.txt`).
+- **Sun glitter on the water:** the sea, rivers and ponds sparkle along the sun's path, the sparkles riding the swell;
+  stronger with a low sun, none at night or under heavy cloud.
+- **Glacial water is a milky turquoise:** it was nearly white in the bright light of the heights.
+- **Heat haze:** the shimmer of hot air no longer distorts things close by.
 - **Rivers under the bridges:** where a bridge spans a valley, a river now runs along the valley floor under it, with
   banks of gravel or sand: a narrow mountain stream under a covered bridge, a wide river under a suspension bridge.
   In dry land it is a wadi: water only in the wet months, a bed of gravel in between. Not under causeways or over

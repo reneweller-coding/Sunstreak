@@ -21,6 +21,7 @@
 #include <raylib.h>
 
 #include <deque>
+#include <unordered_map>
 #include <vector>
 
 namespace sunstreak
@@ -142,6 +143,7 @@ struct SceneInput
     float                       m_cloudShadow = 0.0f;   ///< 0..1 how dark the clouds' shadows fall on the land
     bool m_showcase = false;                     ///< lone models instead of the world (the landmark viewer, a crossing)
     std::vector<ScenePiece> m_pieces;            ///< those models
+    std::vector<Mover>      m_movers;            ///< the moving parts of those (positions are world positions)
     Vec3d                   m_focus;             ///< where the shadows centre then
 };
 
@@ -202,6 +204,17 @@ private:
     void drawShadows( const SceneInput &in, const CameraView &cam, const Vec3d &origin );
 
     /**
+     * @brief Draws the moving parts of the props near the camera (wind turbines' blades, a pumpjack's beam, wheels).
+     * @param[in] in       the frame
+     * @param[in] cam      the camera
+     * @param[in] origin   the floating origin
+     * @param[in] mat      the material to draw with
+     * @param[in] shadows  true for the shadow map: the chunks whose shadows the near meshes cast, nearer, no culling
+     */
+    void drawMovers( const SceneInput &in, const CameraView &cam, const Vec3d &origin, const Material &mat,
+                     bool shadows );
+
+    /**
      * @brief Draws the sky into the scene target.
      * @param[in] in   the frame
      * @param[in] cam  the camera
@@ -255,6 +268,8 @@ private:
     Program  m_depth;                 ///< shadow pass
     Program  m_mirror;                ///< reflections on the wet road and in puddles
     GpuTimer m_gpu;                   ///< GPU time per pass
+    std::unordered_map<uint64_t, Mesh> m_keyedParts;   ///< moving parts painted with a prop's key colours, made as drawn
+    float    m_windTime = 0.0f;       ///< seconds of wind: runs faster in a storm (what the wind drives turns by it)
     Material m_material{};            ///< carries the world shader
     int      m_instanceAttrib = -1;   ///< the world shader's instanceTransform attribute
     Material m_depthMaterial{};       ///< carries the depth shader

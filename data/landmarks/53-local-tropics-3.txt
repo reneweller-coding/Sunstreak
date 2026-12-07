@@ -51,9 +51,11 @@ shape SALT_PANS
     repeat 3 0 0 3.2
     spire -3.6 0 -3.2 0.6 0.7 8 F2F2F2
     tube 1 0 6 1 4 6 0.06 4 9A9A9A
+    part turn 1.15 4 6 1 0 0 14 wind
     at 1.15 4 6
     vring 6 0
     tube 0 0 0 0 1.2 0 0.03 3 E8E8E8
+    end
     at 0 0 0
 
 shape OASIS_POOL

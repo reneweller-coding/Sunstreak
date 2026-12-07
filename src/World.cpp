@@ -727,7 +727,7 @@ void World::upload( BakedChunk &baked )
     c.m_glass = baked.m_glass.upload();
     c.m_decals = baked.m_decals.upload();
     c.m_chimneys = std::move( baked.m_chimneys );
-    c.m_rotors = std::move( baked.m_rotors );
+    c.m_movers = std::move( baked.m_movers );
     c.m_colliders = std::move( baked.m_colliders );
     m_chunks.push_back( std::move( c ) );
     m_buildMaxMs = std::max( m_buildMaxMs, baked.m_ms );
@@ -3277,13 +3277,29 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     scenery.append( near, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
                 if ( far.triangleCount() )
                     sceneryFar.append( far, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
-                if ( kind == KindT::WINDMILL )
+                const std::vector<PartModel> &moving = models.parts( kind, variant );
+                if ( !moving.empty() )
                 {
-                    // A wind turbine: its blades turn at the hub.
-                    const Vector3 F = headingForward( yaw );
-                    c.m_rotors.push_back( { Vector3{ pos.x + F.x * TurbineHub.z * scale, pos.y + TurbineHub.y * scale,
-                                                     pos.z + F.z * TurbineHub.z * scale },
-                                            yaw, scale, h * Tau } );
+                    // Its moving parts: near the road they are drawn on their own (the model has them at rest only in
+                    // the far one), beyond LodLateral they stand at rest in the far model the near mesh took, and a
+                    // far model of a stage's prop is the full one, which lacks them.
+                    if ( &near == &full )
+                        for ( size_t part = 0; part < moving.size(); ++part )
+                        {
+                            // (Each part of a shape starts elsewhere in its movement: a row of wheels is not in step.)
+                            Mover mv{ pos, yaw, scale, std::fmod( h + 0.381966f * static_cast<float>( part ), 1.0f ), kind,
+                                      static_cast<uint32_t>( models.variantIndex( kind, variant ) ),
+                                      static_cast<uint32_t>( part ) };
+                            if ( defaults && moving[part].m_keyed )
+                            {
+                                mv.m_keyed = true;
+                                for ( int k = 0; k < 3; ++k ) mv.m_keys[k] = keys[k];
+                            }
+                            c.m_movers.push_back( mv );
+                        }
+                    if ( &far == &full )
+                        for ( const PartModel &p : moving )
+                            sceneryFar.append( p.m_mesh, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
                 }
                 if ( kind == KindT::BILLBOARD && d < LodLateral )
                 {

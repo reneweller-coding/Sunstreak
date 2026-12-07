@@ -538,7 +538,8 @@ Color defaultInland( const BiomeDef &d, float &gloss )
     if ( d.m_terrain.m_ponds > 0.2f && d.m_climate != ClimateE::ARID && d.m_climate != ClimateE::TROPICAL )
         low = lerpColor( low, Color{ 90, 70, 48, 255 }, 0.5f );
     const bool  ice = d.m_climate == ClimateE::COLD || d.m_altitude > 2200.0f;
-    const Color high = ice ? Color{ 104, 180, 180, 255 } : Color{ 62, 122, 104, 255 };   // glacial milk, or clear green
+    // Glacial milk (a milky turquoise, dark enough to read as water in the bright light of the heights), or clear green.
+    const Color high = ice ? Color{ 42, 136, 150, 255 } : Color{ 62, 122, 104, 255 };
     const float t = smoothstepf( 250.0f, 1400.0f, d.m_altitude );
     if ( ice ) gloss = lerpf( gloss, 0.8f, t );
     return lerpColor( low, high, t );

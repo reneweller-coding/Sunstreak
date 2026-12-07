@@ -302,12 +302,48 @@ shape MANI_WALL
 shape PRAYER_WHEELS
     home INDIA:LADAKH, INDIA:SIKKIM, NEPAL, BHUTAN, CHINA:TIBET | 0.004 3 25
     # A row of prayer wheels under a little roof: red and gold drums turned by every passer-by.
-    repeat 8 0 0 0.7
-    cyl 0 0.6 -2.45 0.25 0.25 0.6 10 C83A2A
-    repeat 8 0 0 0.7
-    halo 0 0.9 -2.45 0.26 0.03 10 D8B030
     box -0.4 0.5 0 0.1 0.5 2.8 F2F2EE
     quad -0.5 1.8 -2.9 -0.5 1.8 2.9 0.6 1.5 2.9 0.6 1.5 -2.9 C8A030
+    part turn 0 0.6 -2.45 0 1 0 4
+    cyl 0 0.6 -2.45 0.25 0.25 0.6 10 C83A2A
+    halo 0 0.9 -2.45 0.26 0.03 10 D8B030
+    box 0.24 0.6 -2.45 0.03 0.22 0.07 F2D060 shiny
+    end
+    part turn 0 0.6 -1.75 0 1 0 9
+    cyl 0 0.6 -1.75 0.25 0.25 0.6 10 C83A2A
+    halo 0 0.9 -1.75 0.26 0.03 10 D8B030
+    box 0.24 0.6 -1.75 0.03 0.22 0.07 F2D060 shiny
+    end
+    part turn 0 0.6 -1.05 0 1 0 7
+    cyl 0 0.6 -1.05 0.25 0.25 0.6 10 C83A2A
+    halo 0 0.9 -1.05 0.26 0.03 10 D8B030
+    box 0.24 0.6 -1.05 0.03 0.22 0.07 F2D060 shiny
+    end
+    part turn 0 0.6 -0.35 0 1 0 5
+    cyl 0 0.6 -0.35 0.25 0.25 0.6 10 C83A2A
+    halo 0 0.9 -0.35 0.26 0.03 10 D8B030
+    box 0.24 0.6 -0.35 0.03 0.22 0.07 F2D060 shiny
+    end
+    part turn 0 0.6 0.35 0 1 0 10
+    cyl 0 0.6 0.35 0.25 0.25 0.6 10 C83A2A
+    halo 0 0.9 0.35 0.26 0.03 10 D8B030
+    box 0.24 0.6 0.35 0.03 0.22 0.07 F2D060 shiny
+    end
+    part turn 0 0.6 1.05 0 1 0 8
+    cyl 0 0.6 1.05 0.25 0.25 0.6 10 C83A2A
+    halo 0 0.9 1.05 0.26 0.03 10 D8B030
+    box 0.24 0.6 1.05 0.03 0.22 0.07 F2D060 shiny
+    end
+    part turn 0 0.6 1.75 0 1 0 6
+    cyl 0 0.6 1.75 0.25 0.25 0.6 10 C83A2A
+    halo 0 0.9 1.75 0.26 0.03 10 D8B030
+    box 0.24 0.6 1.75 0.03 0.22 0.07 F2D060 shiny
+    end
+    part turn 0 0.6 2.45 0 1 0 4
+    cyl 0 0.6 2.45 0.25 0.25 0.6 10 C83A2A
+    halo 0 0.9 2.45 0.26 0.03 10 D8B030
+    box 0.24 0.6 2.45 0.03 0.22 0.07 F2D060 shiny
+    end
 
 shape SHIKARA_BOAT
     home INDIA:JAMMU AND KASHMIR | 0.006 8 50

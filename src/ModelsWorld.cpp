@@ -308,8 +308,10 @@ void dome( MeshBuilder &m, Vector3 base, float r, float h, Color col, Mat mat )
 
 }   // namespace
 
-int buildDataShape( MeshBuilder &m, const DataShape &shape )
+int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartModel> *parts )
 {
+    MeshBuilder *into = &base;   // where the primitives go: the shape, or the part being described
+    bool         inPart = false;
     int      errors = 0;
     Vector3  origin = { 0, 0, 0 };
     int      repeat = 1, ring = 0, ringAxis = 0;   // ringAxis 1: about y (ring), 2: about x (vring)
@@ -337,11 +339,47 @@ int buildDataShape( MeshBuilder &m, const DataShape &shape )
             bool        ok = false;
             const Color c = i < w.size() ? shapeColor( w[i], ok ) : rgb( 255, 0, 255 );
             if ( !ok ) ++errors;
+            if ( inPart && parts && i < w.size() && ( w[i][0] == 'A' || w[i][0] == 'B' || w[i][0] == 'C' ) &&
+                 ( w[i].size() == 1 || w[i][1] == ':' ) )
+                parts->back().m_keyed = true;
             return c;
         };
         if ( op == "at" && need( 4 ) )
         {
             origin = { f( 1 ), f( 2 ), f( 3 ) };
+            continue;
+        }
+        if ( op == "part" && need( 9 ) )
+        {   // part turn|nod|swing PX PY PZ AX AY AZ AMOUNT [PERIOD] [wind]: what follows (up to end) moves about the pivot
+            PartModel p;
+            if ( w[1] == "turn" )
+                p.m_move = MoveE::TURN;
+            else if ( w[1] == "nod" )
+                p.m_move = MoveE::NOD;
+            else if ( w[1] == "swing" )
+                p.m_move = MoveE::SWING;
+            else
+                ++errors;
+            p.m_pivot = Vector3Add( Vector3{ f( 2 ), f( 3 ), f( 4 ) }, origin );
+            const Vector3 axis = { f( 5 ), f( 6 ), f( 7 ) };
+            p.m_axis = Vector3Length( axis ) > 1e-4f ? Vector3Normalize( axis ) : Vector3{ 0, 1, 0 };
+            p.m_amount = p.m_move == MoveE::TURN ? f( 8 ) * Tau / 60.0f : f( 8 ) * Tau / 360.0f;
+            p.m_period = std::max( 0.2f, p.m_move == MoveE::TURN ? 1.0f : f( 9 ) );
+            for ( const std::string &word : w ) p.m_wind = p.m_wind || word == "wind";
+            if ( inPart ) ++errors;
+            inPart = true;
+            if ( parts )
+            {
+                parts->push_back( std::move( p ) );
+                into = &parts->back().m_mesh;
+            }
+            continue;
+        }
+        if ( op == "end" )
+        {
+            if ( !inPart ) ++errors;
+            inPart = false;
+            into = &base;
             continue;
         }
         if ( op == "repeat" && need( 5 ) )
@@ -363,7 +401,7 @@ int buildDataShape( MeshBuilder &m, const DataShape &shape )
             ( op == "mirror" ? mirrorZ : mirrorX ) = true;
             continue;
         }
-        if ( op == "at" || op == "repeat" || op == "ring" || op == "vring" ) continue;
+        if ( op == "at" || op == "repeat" || op == "ring" || op == "vring" || op == "part" ) continue;
 
         // The copies this line makes: repeated, turned round a ring (its points pushed out by the radius, then turned
         // about the origin), mirrored.
@@ -414,44 +452,44 @@ int buildDataShape( MeshBuilder &m, const DataShape &shape )
             };
             ++seed;
             if ( op == "box" && need( 8 ) )
-                m.box( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ), mat );
+                into->box( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ), mat );
             else if ( op == "tbox" && need( 12 ) )
-                m.taperedBox( p( 1 ), Vector2{ f( 4 ), f( 5 ) }, p( 6 ), Vector2{ f( 9 ), f( 10 ) }, col( 11 ), mat );
+                into->taperedBox( p( 1 ), Vector2{ f( 4 ), f( 5 ) }, p( 6 ), Vector2{ f( 9 ), f( 10 ) }, col( 11 ), mat );
             else if ( op == "cyl" && need( 9 ) )
-                m.cylinder( p( 1 ), f( 4 ), f( 5 ), f( 6 ), std::max( 3, static_cast<int>( f( 7 ) ) ), col( 8 ), mat );
+                into->cylinder( p( 1 ), f( 4 ), f( 5 ), f( 6 ), std::max( 3, static_cast<int>( f( 7 ) ) ), col( 8 ), mat );
             else if ( op == "spire" && need( 8 ) )
-                m.cylinder( p( 1 ), f( 4 ), 0.0f, f( 5 ), std::max( 3, static_cast<int>( f( 6 ) ) ), col( 7 ), mat );
+                into->cylinder( p( 1 ), f( 4 ), 0.0f, f( 5 ), std::max( 3, static_cast<int>( f( 6 ) ) ), col( 7 ), mat );
             else if ( op == "tube" && need( 10 ) )
-                m.tube( p( 1 ), p( 4 ), f( 7 ), std::max( 3, static_cast<int>( f( 8 ) ) ), col( 9 ), mat, true );
+                into->tube( p( 1 ), p( 4 ), f( 7 ), std::max( 3, static_cast<int>( f( 8 ) ) ), col( 9 ), mat, true );
             else if ( op == "blob" && need( 8 ) )
-                m.blob( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ), static_cast<unsigned>( seed ),
+                into->blob( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ), static_cast<unsigned>( seed ),
                         w.size() > 8 ? f( 8 ) : 0.0f, mat );
             else if ( op == "dome" && need( 6 ) )
-                dome( m, p( 1 ), f( 4 ), w.size() > 6 ? f( 5 ) : f( 4 ), col( w.size() > 6 ? 6 : 5 ), mat );
+                dome( *into, p( 1 ), f( 4 ), w.size() > 6 ? f( 5 ) : f( 4 ), col( w.size() > 6 ? 6 : 5 ), mat );
             else if ( op == "quad" && need( 14 ) )
-                m.quad( p( 1 ), p( 4 ), p( 7 ), p( 10 ), col( 13 ), mat );
+                into->quad( p( 1 ), p( 4 ), p( 7 ), p( 10 ), col( 13 ), mat );
             else if ( op == "tri" && need( 11 ) )
-                m.tri( p( 1 ), p( 4 ), p( 7 ), col( 10 ), mat );
+                into->tri( p( 1 ), p( 4 ), p( 7 ), col( 10 ), mat );
             else if ( op == "gable" && need( 10 ) )
-                gable( m, p( 1 ), f( 4 ), f( 5 ), f( 6 ), f( 7 ), col( 8 ), col( 9 ) );
+                gable( *into, p( 1 ), f( 4 ), f( 5 ), f( 6 ), f( 7 ), col( 8 ), col( 9 ) );
             else if ( op == "hip" && need( 9 ) )
-                hip( m, p( 1 ), f( 4 ), f( 5 ), f( 6 ), f( 7 ), col( 8 ) );
+                hip( *into, p( 1 ), f( 4 ), f( 5 ), f( 6 ), f( 7 ), col( 8 ) );
             else if ( op == "fronds" && need( 8 ) )
-                fronds( m, p( 1 ), static_cast<int>( f( 4 ) ), f( 5 ), f( 6 ), col( 7 ),
+                fronds( *into, p( 1 ), static_cast<int>( f( 4 ) ), f( 5 ), f( 6 ), col( 7 ),
                         0.3f * static_cast<float>( seed % 7 ) );
             else if ( op == "merlons" && need( 9 ) )
-                merlons( m, p( 1 ), p( 4 ), f( 7 ), col( 8 ) );
+                merlons( *into, p( 1 ), p( 4 ), f( 7 ), col( 8 ) );
             else if ( op == "windows" && need( 8 ) )
             {   // windows x y z ax az width height [lit] [storey]: a facade's windows, facing away from the axis's left
                 Vector3 across = Vector3Normalize( Vector3{ f( 4 ), 0, f( 5 ) } );
                 Vector3 out = { across.z, 0, -across.x };
                 if ( mirror & 1 ) across.z = -across.z, out.z = -out.z;
                 if ( mirror & 2 ) across.x = -across.x, out.x = -out.x;
-                panes( m, p( 1 ), across, out, f( 6 ), f( 7 ), seed, w.size() > 8 ? f( 8 ) : 0.4f,
+                panes( *into, p( 1 ), across, out, f( 6 ), f( 7 ), seed, w.size() > 8 ? f( 8 ) : 0.4f,
                        w.size() > 9 ? f( 9 ) : 3.0f, 1.0f );
             }
             else if ( op == "boxwindows" && need( 7 ) )
-                boxPanes( m, p( 1 ), f( 4 ), f( 5 ), f( 6 ), seed, w.size() > 7 ? f( 7 ) : 0.4f,
+                boxPanes( *into, p( 1 ), f( 4 ), f( 5 ), f( 6 ), seed, w.size() > 7 ? f( 7 ) : 0.4f,
                           w.size() > 8 ? f( 8 ) : 3.0f );
             else if ( op == "arch" && need( 9 ) )
             {   // arch x y z span rise radius segments COLOUR: legs along z, its face to the road
@@ -466,7 +504,7 @@ int buildDataShape( MeshBuilder &m, const DataShape &shape )
                         const float t = static_cast<float>( j ) / static_cast<float>( segs ), u = 2.0f * t - 1.0f;
                         return Vector3{ c.x, c.y + rise * ( 1.0f - u * u ), c.z + span * 0.5f * u };
                     };
-                    m.tube( at( i ), at( i + 1 ),
+                    into->tube( at( i ), at( i + 1 ),
                             r * ( 1.0f - 0.35f * ( 1.0f - std::abs( 2.0f * ( i + 0.5f ) / segs - 1.0f ) ) ), 6, k, mat,
                             true );
                 }
@@ -493,8 +531,8 @@ int buildDataShape( MeshBuilder &m, const DataShape &shape )
                                   q1 = Vector3Add( Vector3Subtract( s1, side ), e0 );
                     const Vector3 q2 = Vector3Add( Vector3Add( s1, side ), e0 ),
                                   q3 = Vector3Subtract( Vector3Add( s0, side ), e0 );
-                    m.quad( q0, q1, q2, q3, k, mat.m_emissive > 0.0f ? mat : Mat{ 0.25f, 0.0f } );
-                    m.quad( q3, q2, q1, q0, k, mat.m_emissive > 0.0f ? mat : Mat{ 0.25f, 0.0f } );
+                    into->quad( q0, q1, q2, q3, k, mat.m_emissive > 0.0f ? mat : Mat{ 0.25f, 0.0f } );
+                    into->quad( q3, q2, q1, q0, k, mat.m_emissive > 0.0f ? mat : Mat{ 0.25f, 0.0f } );
                 }
             }
             else if ( ( op == "hoop" || op == "halo" ) && need( 8 ) )
@@ -509,7 +547,7 @@ int buildDataShape( MeshBuilder &m, const DataShape &shape )
                     return op == "hoop" ? Vector3{ c.x, c.y + r * std::sin( t ), c.z + r * std::cos( t ) }
                                         : Vector3{ c.x + r * std::cos( t ), c.y, c.z + r * std::sin( t ) };
                 };
-                for ( int i = 0; i < segs; ++i ) m.tube( at( i ), at( i + 1 ), th, 5, k, mat, false );
+                for ( int i = 0; i < segs; ++i ) into->tube( at( i ), at( i + 1 ), th, 5, k, mat, false );
             }
             else if ( op != "box" && op != "tbox" && op != "cyl" && op != "spire" && op != "tube" && op != "blob" &&
                       op != "dome" && op != "quad" && op != "tri" && op != "gable" && op != "hip" && op != "fronds" &&
@@ -534,16 +572,20 @@ void Models::buildDataLandmarks()
     for ( const DataShape &shape : dataShapes() )
     {
         m_props[k].emplace_back();
-        const int errors = buildDataShape( m_props[k].back(), shape );
+        m_parts[k].resize( m_props[k].size() );
+        const int errors = buildDataShape( m_props[k].back(), shape, &m_parts[k].back() );
         if ( errors ) TraceLog( LOG_WARNING, "SUNSTREAK: landmark %s: %d broken lines", shape.m_name.c_str(), errors );
     }
 }
 
 void Models::reloadDataShapes()
 {
+    unloadParts();
     m_props[static_cast<size_t>( PropKindE::LANDMARK )].resize( static_cast<size_t>( compiledLandmarks() ) );
+    m_parts[static_cast<size_t>( PropKindE::LANDMARK )].resize( static_cast<size_t>( compiledLandmarks() ) );
     buildDataLandmarks();
     buildFarProps();
+    uploadParts();
     for ( size_t i = m_creatureFirst; i < m_traffic.size(); ++i ) UnloadMesh( m_traffic[i].m_mesh );
     m_traffic.resize( m_creatureFirst );
     buildCreatures();
@@ -1495,18 +1537,19 @@ void Models::buildWorldProps()
         m.box( Vector3{ 2.5f, 1.0f, 0 }, Vector3{ 0.05f, 1.0f, 0.5f }, rgb( 40, 80, 140 ) );
         const Vector3 hub = { 0, 7.6f, -2.8f };
         const int     n = v ? 8 : 4;
+        MeshBuilder  &sails = addPart( PropKindE::ROUND_MILL, MoveE::TURN, hub, Vector3{ 0, 0, 1 }, 5.0f, 0.0f, true );
         for ( int i = 0; i < n; ++i )
         {
             const float   a = Tau * i / n + 0.3f;
             const Vector3 d = { std::cos( a ), std::sin( a ), 0 }, s = { -d.y, d.x, 0 };
             const Vector3 tip = Vector3Add( hub, Vector3Scale( d, 7.0f ) );
-            m.tube( hub, tip, 0.08f, 4, rgb( 90, 70, 50 ) );
+            sails.tube( hub, tip, 0.08f, 4, rgb( 90, 70, 50 ) );
             if ( v )
-                m.tri( Vector3Add( hub, Vector3Scale( d, 1.0f ) ), tip,
+                sails.tri( Vector3Add( hub, Vector3Scale( d, 1.0f ) ), tip,
                        Vector3Add( Vector3Add( hub, Vector3Scale( d, 5.5f ) ), Vector3Scale( s, 1.6f ) ),
                        rgb( 244, 244, 240 ) );
             else
-                m.quad( Vector3Add( hub, Vector3Scale( d, 1.5f ) ), Vector3Add( hub, Vector3Scale( d, 7.0f ) ),
+                sails.quad( Vector3Add( hub, Vector3Scale( d, 1.5f ) ), Vector3Add( hub, Vector3Scale( d, 7.0f ) ),
                         Vector3Add( Vector3Add( hub, Vector3Scale( d, 7.0f ) ), Vector3Scale( s, 1.2f ) ),
                         Vector3Add( Vector3Add( hub, Vector3Scale( d, 1.5f ) ), Vector3Scale( s, 1.2f ) ),
                         rgb( 150, 130, 100 ) );
@@ -1607,10 +1650,13 @@ void Models::buildWorldProps()
         m.tube( Vector3{ -1.0f, 0.6f, -0.6f }, Vector3{ 0, 4.6f, 0.4f }, 0.12f, 5, body );
         m.tube( Vector3{ 1.0f, 0.6f, -0.6f }, Vector3{ 0, 4.6f, 0.4f }, 0.12f, 5, body );
         m.tube( Vector3{ 0, 0.6f, 1.8f }, Vector3{ 0, 4.6f, 0.4f }, 0.12f, 5, body );
-        m.box( Vector3{ 0, 5.0f, 0.6f }, Vector3{ 0.25f, 0.3f, 3.6f }, body );
-        m.box( Vector3{ 0, 4.4f, 4.4f }, Vector3{ 0.3f, 1.2f, 0.5f }, head );
-        m.box( Vector3{ 0, 2.4f, -3.0f }, Vector3{ 0.9f, 1.0f, 0.4f }, rgb( 180, 60, 40 ) );
-        m.tube( Vector3{ 0, 3.2f, 4.7f }, Vector3{ 0, 0.6f, 4.7f }, 0.04f, 4, steel );
+        // The beam, its horse head and the counterweight rock about the top of the frame.
+        MeshBuilder &beam = addPart( PropKindE::PUMPJACK, MoveE::NOD, Vector3{ 0, 4.6f, 0.4f }, Vector3{ 1, 0, 0 },
+                                     11.0f, 4.0f, false );
+        beam.box( Vector3{ 0, 5.0f, 0.6f }, Vector3{ 0.25f, 0.3f, 3.6f }, body );
+        beam.box( Vector3{ 0, 4.4f, 4.4f }, Vector3{ 0.3f, 1.2f, 0.5f }, head );
+        beam.box( Vector3{ 0, 2.4f, -3.0f }, Vector3{ 0.9f, 1.0f, 0.4f }, rgb( 180, 60, 40 ) );
+        m.tube( Vector3{ 0, 4.4f, 4.7f }, Vector3{ 0, 0.6f, 4.7f }, 0.04f, 4, steel );
     }
     {   // Farm wind pump.
         MeshBuilder &m = add( PropKindE::WIND_PUMP, 1.0f, FacingE::FREE );
@@ -1624,11 +1670,12 @@ void Models::buildWorldProps()
             m.tube( Vector3{ w, y, -w }, Vector3{ -w, y, w }, 0.04f, 3, steel );
         }
         const Vector3 hub = { 0, 10.6f, -0.6f };
+        MeshBuilder  &wheel = addPart( PropKindE::WIND_PUMP, MoveE::TURN, hub, Vector3{ 0, 0, 1 }, 14.0f, 0.0f, true );
         for ( int i = 0; i < 16; ++i )
         {
             const float   a = Tau * i / 16.0f;
             const Vector3 d = { std::cos( a ), std::sin( a ), 0 }, s = { -d.y * 0.25f, d.x * 0.25f, 0 };
-            m.quad( Vector3Add( hub, Vector3Scale( d, 0.6f ) ), Vector3Add( hub, Vector3Scale( d, 2.4f ) ),
+            wheel.quad( Vector3Add( hub, Vector3Scale( d, 0.6f ) ), Vector3Add( hub, Vector3Scale( d, 2.4f ) ),
                     Vector3Add( Vector3Add( hub, Vector3Scale( d, 2.4f ) ), s ),
                     Vector3Add( Vector3Add( hub, Vector3Scale( d, 0.6f ) ), s ), rgb( 196, 198, 200 ) );
         }

@@ -104,14 +104,23 @@ shape UNDHOLI_SWINGS
     tube 0 0 -2.2 0 2.4 -2.2 0.08 4 8A6A48
     repeat 3 0 0 3
     tube 0 2.4 -3.8 0 2.4 -2.2 0.06 4 8A6A48
-    repeat 3 0 0 3
-    box 0 0.6 -3 0.5 0.05 0.6 C8A060
-    repeat 3 0 0 3
-    tube 0 2.4 -3.5 0 0.65 -3.5 0.015 3 C8B890
-    repeat 3 0 0 3
-    tube 0 2.4 -2.5 0 0.65 -2.5 0.015 3 C8B890
     tube -3 0 0 -2.6 8 0 0.18 5 8A7A60
     fronds -2.6 8 0 10 2.6 0.6 3E7A2A
+    part swing 0 2.4 -3.0 0 0 1 20 3.2
+    box 0 0.6 -3.0 0.5 0.05 0.6 C8A060
+    tube 0 2.4 -3.5 0 0.65 -3.5 0.015 3 C8B890
+    tube 0 2.4 -2.5 0 0.65 -2.5 0.015 3 C8B890
+    end
+    part swing 0 2.4 0.0 0 0 1 20 3.2
+    box 0 0.6 0.0 0.5 0.05 0.6 C8A060
+    tube 0 2.4 -0.5 0 0.65 -0.5 0.015 3 C8B890
+    tube 0 2.4 0.5 0 0.65 0.5 0.015 3 C8B890
+    end
+    part swing 0 2.4 3.0 0 0 1 20 3.2
+    box 0 0.6 3.0 0.5 0.05 0.6 C8A060
+    tube 0 2.4 2.5 0 0.65 2.5 0.015 3 C8B890
+    tube 0 2.4 3.5 0 0.65 3.5 0.015 3 C8B890
+    end
 
 shape CORAL_STONE_MOSQUE
     home MALDIVES, COMOROS | 0.003 4 25 | town

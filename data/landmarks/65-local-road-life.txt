@@ -206,7 +206,9 @@ shape BUSH_AIRSTRIP
     # A bush airstrip: a long strip of beaten earth, an orange windsock, a little high-winged plane waiting by its tin hangar.
     box -10 0.02 0 6 0.02 60 B8A070
     tube -3 0 30 -3 4 30 0.05 4 C8C8C8
+    part swing -3 4 30 0 1 0 38 5
     tube -3 4 30 -3 3.85 31.3 0.18 8 F2801E
+    end
     tube -10 1.3 -6 -10 1.3 -0.5 0.45 8 F2F2F2
     box -10 2.0 -4.5 4.5 0.05 0.7 F2F2F2
     box -10 1.6 -0.8 1.5 0.04 0.4 F2F2F2

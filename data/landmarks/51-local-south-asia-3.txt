@@ -68,6 +68,10 @@ shape PERSIAN_WHEEL
     # An old well wheel: a bullock walking in a circle turning the gear, a chain of buckets lifting water from the well into the channel.
     halo 0 0.05 0 2.5 0.15 16 9A8A70
     cyl 0 0 0 0.25 0.25 1.5 8 6A4A30
+    cyl -3.5 0 0 1 1 0.6 12 A8986A
+    box -3.5 0.05 3 0.25 0.05 2 6A9AB8 water
+    # The bullock walks round, and the arm with it.
+    part turn 0 0 0 0 1 0 2.2
     tube 0 1.4 0 2.4 1.2 0 0.08 4 6A4A30
     blob 2.4 1.0 0 0.3 0.4 0.75 E8E4DC
     blob 2.4 1.1 0.9 0.17 0.2 0.3 E8E4DC
@@ -75,13 +79,13 @@ shape PERSIAN_WHEEL
     tube 2.25 0.6 0.4 2.25 0 0.4 0.07 4 E8E4DC
     tube 2.55 0.6 -0.4 2.55 0 -0.4 0.07 4 E8E4DC
     tube 2.25 0.6 -0.4 2.25 0 -0.4 0.07 4 E8E4DC
-    cyl -3.5 0 0 1 1 0.6 12 A8986A
+    end
+    part turn -3.5 1.2 0 1 0 0 3
     hoop -3.5 1.2 0 1.2 0.08 14 6A4A30
     at -3.5 1.2 0
     vring 10 1.2
     box 0 0 0 0.12 0.12 0.12 9A9A9A
-    at 0 0 0
-    box -3.5 0.05 3 0.25 0.05 2 6A9AB8 water
+    end
 
 shape DAL_HOUSEBOAT
     home INDIA:JAMMU AND KASHMIR | 0.008 6 50 | country

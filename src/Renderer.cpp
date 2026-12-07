@@ -248,6 +248,8 @@ void Renderer::unloadTargets()
 void Renderer::unload()
 {
     unloadTargets();
+    for ( auto &[key, mesh] : m_keyedParts ) UnloadMesh( mesh );
+    m_keyedParts.clear();
     for ( Program *p :
           { &m_world, &m_sky, &m_particle, &m_bright, &m_blur, &m_composite, &m_fxaa, &m_depth, &m_mirror } )
         UnloadShader( p->m_shader );
@@ -387,6 +389,10 @@ void Renderer::render( const SceneInput &in, const CameraView &cam, float render
     }
 
     const Vec3d origin = cam.m_pos;
+    // The wind: one strength for all that it drives (the same weather as the swaying trees), counted in its own time
+    // so a gust speeds the turning up without jumping it.
+    m_windTime += std::min( 0.1f, GetFrameTime() ) *
+                  ( 1.0f + 0.8f * in.m_env.m_rain + 0.4f * in.m_env.m_lightning + 0.3f * in.m_env.m_snow );
     drawShadows( in, cam, origin );
     m_gpu.mark( GpuTimer::SHADOWS );
 
@@ -472,6 +478,7 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
             const Mesh &scenery = c0 > playerS + 60.0 ? c.m_sceneryFar : c.m_scenery;
             if ( scenery.vertexCount ) DrawMesh( scenery, m_depthMaterial, MatrixTranslate( o.x, o.y, o.z ) );
         }
+    drawMovers( in, cam, origin, m_depthMaterial, true );
     for ( const ScenePiece &p : in.m_pieces )
         if ( p.m_mesh && p.m_mesh->vertexCount ) DrawMesh( *p.m_mesh, m_depthMaterial, pieceMatrix( p ) );
     if ( in.m_traffic )
@@ -496,6 +503,83 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     rlEnableBackfaceCulling();
     EndMode3D();
     EndTextureMode();
+}
+
+void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Vec3d &origin, const Material &mat,
+                            bool shadows )
+{
+    if ( !in.m_models ) return;
+    const Models &models = *in.m_models;
+    constexpr int   MaxMovers = 64;        // drawn a frame, the nearest first
+    constexpr float MoverRange = 420.0f;   // m: a near chunk reaches 400 m ahead, and its far mesh is not drawn
+    struct Item
+    {
+        const Mover *m_mover;   // the mover
+        Vector3      m_at;      // where its prop stands, from the camera
+        float        m_d2;      // squared distance
+    };
+    std::vector<Item> items;
+    const double      playerS = in.m_player ? in.m_player->m_s : ( shadows ? 0.0 : cam.m_pos.m_z );
+    if ( in.m_world )
+        for ( const Chunk &c : in.m_world->chunks() )
+        {
+            if ( c.m_movers.empty() ) continue;
+            const double c0 = static_cast<double>( c.m_index ) * ChunkLength;
+            if ( shadows )
+            {   // as drawShadows() picks the meshes: the near one up to 60 m ahead
+                if ( c0 > playerS + 60.0 || c0 + ChunkLength < playerS - 60.0 ) continue;
+            }
+            else if ( !upClose( c, playerS ) ||
+                      ( in.m_player && c0 + ChunkLength < in.m_player->m_s - in.m_behind ) )
+                continue;
+            const Vector3 o = relativeTo( c.m_origin, origin );
+            for ( const Mover &m : c.m_movers )
+            {
+                const Vector3 at = Vector3Add( o, m.m_pos );
+                const float   d2 = Vector3DotProduct( at, at );
+                if ( d2 > ( shadows ? 200.0f * 200.0f : MoverRange * MoverRange ) ) continue;
+                // Well behind the camera: not seen.
+                if ( !shadows && Vector3DotProduct( at, cam.m_forward ) < -40.0f * m.m_scale ) continue;
+                items.push_back( { &m, at, d2 } );
+            }
+        }
+    for ( const Mover &m : in.m_movers )
+        items.push_back( { &m, relativeTo( Vec3d{ m.m_pos.x, m.m_pos.y, m.m_pos.z }, origin ), 0.0f } );
+    const size_t n = std::min<size_t>( items.size(), MaxMovers );
+    std::partial_sort( items.begin(), items.begin() + static_cast<long>( n ), items.end(),
+                       []( const Item &a, const Item &b ) { return a.m_d2 < b.m_d2; } );
+    for ( size_t i = 0; i < n; ++i )
+    {
+        const Mover     &m = *items[i].m_mover;
+        const PartModel *part = models.part( m.m_kind, m.m_variant, m.m_part );
+        if ( !part || !part->m_gpu.vertexCount ) continue;
+        const Mesh *gpu = &part->m_gpu;
+        if ( part->m_keyed && m.m_keyed && !shadows )
+        {   // Painted for its place: one mesh per paint, made when first seen.
+            uint64_t key = hash64( static_cast<uint64_t>( m.m_kind ) * 7919 + m.m_variant * 131 + m.m_part );
+            for ( const Color &k : m.m_keys )
+                key = hash64( key * 31 + static_cast<uint64_t>( k.r ) * 65536 + static_cast<uint64_t>( k.g ) * 256 + k.b );
+            auto found = m_keyedParts.find( key );
+            if ( found == m_keyedParts.end() )
+            {
+                if ( m_keyedParts.size() > 200 )
+                {
+                    for ( auto &[k, mesh] : m_keyedParts ) UnloadMesh( mesh );
+                    m_keyedParts.clear();
+                }
+                MeshBuilder painted;
+                painted.append( part->m_mesh, Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1.0f, m.m_keys );
+                found = m_keyedParts.emplace( key, painted.upload() ).first;
+            }
+            gpu = &found->second;
+        }
+        const float angle = partAngle( *part, part->m_wind ? m_windTime : in.m_time, m.m_phase );
+        Matrix      mat4 = MatrixMultiply( partMatrix( *part, angle ), MatrixScale( m.m_scale, m.m_scale, m.m_scale ) );
+        const Vector3 F = headingForward( m.m_yaw );
+        mat4 = MatrixMultiply( mat4, MatrixRotateY( std::atan2( F.x, F.z ) ) );
+        const Vector3 at = items[i].m_at;
+        DrawMesh( *gpu, mat, MatrixMultiply( mat4, MatrixTranslate( at.x, at.y, at.z ) ) );
+    }
 }
 
 void Renderer::drawSky( const SceneInput &in, const CameraView &cam )
@@ -657,23 +741,8 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                 upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) ? c.m_scenery : c.m_sceneryFar;
             if ( scenery.vertexCount ) DrawMesh( scenery, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }
-    // The wind turbines' blades, turning with the wind.
-    if ( in.m_world && models.m_turbineRotor.vertexCount )
-        for ( const Chunk &c : in.m_world->chunks() )
-        {
-            if ( !shown( c ) || c.m_rotors.empty() ) continue;
-            const Vector3 o = relativeTo( c.m_origin, origin );
-            const float   wind = 0.7f + 0.5f * in.m_env.m_rain + 0.4f * in.m_env.m_lightning;
-            for ( const Rotor &r : c.m_rotors )
-            {
-                const Vector3 F = headingForward( r.m_yaw );
-                Matrix m = MatrixMultiply( MatrixScale( r.m_scale, r.m_scale, r.m_scale ),
-                                           MatrixRotateZ( r.m_phase + in.m_time * wind ) );
-                m = MatrixMultiply( m, MatrixRotateY( std::atan2( F.x, F.z ) ) );
-                DrawMesh( models.m_turbineRotor, m_material,
-                          MatrixMultiply( m, MatrixTranslate( o.x + r.m_hub.x, o.y + r.m_hub.y, o.z + r.m_hub.z ) ) );
-            }
-        }
+    // The moving parts of what stands near the road.
+    drawMovers( in, cam, origin, m_material, false );
     // The soft patches on the ground under what stands on it, up close: they only darken, and leave the alpha the
     // mirror pass reads as it is.
     if ( in.m_world )

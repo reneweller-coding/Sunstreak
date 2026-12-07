@@ -44,13 +44,18 @@ struct Collider
     bool   m_soft = false;     ///< driven straight into, it gives way and only slows the car (a hedge, a garden fence)
 };
 
-/** @brief A wind turbine's rotor, turning (the renderer draws its blades). */
-struct Rotor
+/** @brief A moving part of a prop that stands in the chunk (the renderer draws it, near, with its own matrix). */
+struct Mover
 {
-    Vector3 m_hub{};         ///< where it turns, relative to the chunk's origin
-    float   m_yaw = 0.0f;    ///< the way the turbine faces
-    float   m_scale = 1.0f;  ///< its size
-    float   m_phase = 0.0f;  ///< where in its turn it starts
+    Vector3   m_pos{};                         ///< where the prop's origin stands, relative to the chunk's origin
+    float     m_yaw = 0.0f;                    ///< the way the prop faces
+    float     m_scale = 1.0f;                  ///< its size
+    float     m_phase = 0.0f;                  ///< where in its movement it starts, 0..1 (neighbours differ)
+    PropKindE m_kind = PropKindE::LANDMARK;    ///< which prop
+    uint32_t  m_variant = 0;                   ///< which variant of it (Models::variantIndex())
+    uint32_t  m_part = 0;                      ///< which of its parts
+    bool      m_keyed = false;                 ///< m_keys paint it (the prop has key colours)
+    Color     m_keys[3] = {};                  ///< the key colours A, B, C the prop was painted with
 };
 
 /** @brief One baked piece of the world. */
@@ -65,7 +70,7 @@ struct Chunk
     Mesh                  m_glass{};        ///< see-through panes (undersea tunnels), drawn after everything solid
     Mesh                  m_decals{};       ///< soft dark patches on the ground under what stands on it (up close only)
     std::vector<Vector3>  m_chimneys;       ///< where the village houses' smoke rises (relative to the origin)
-    std::vector<Rotor>    m_rotors;         ///< the wind turbines' rotors
+    std::vector<Mover>    m_movers;         ///< the moving parts of the props near the road
     std::vector<Collider> m_colliders;      ///< solid props near the road
 };
 
@@ -81,7 +86,7 @@ struct BakedChunk
     MeshBuilder           m_glass;        ///< see-through panes
     MeshBuilder           m_decals;       ///< soft dark patches on the ground
     std::vector<Vector3>  m_chimneys;     ///< where the village houses' smoke rises
-    std::vector<Rotor>    m_rotors;       ///< the wind turbines' rotors
+    std::vector<Mover>    m_movers;       ///< the moving parts of the props near the road
     std::vector<Collider> m_colliders;    ///< solid props near the road
     float                 m_ms = 0.0f;    ///< how long the baking took
 };

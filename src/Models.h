@@ -132,6 +132,45 @@ enum class FacingE : uint8_t
 
 constexpr Vector3 TurbineHub = { 0.0f, 42.6f, -1.8f };   ///< where a wind turbine's blades turn (in its model)
 
+/** @brief How a moving part of a shape moves. */
+enum class MoveE : uint8_t
+{
+    TURN,    ///< steadily round its axis
+    NOD,     ///< back and forth by an angle, evenly
+    SWING,   ///< back and forth like a pendulum, lingering at the ends and a little different each time
+};
+
+/** @brief A part of a shape that moves about a pivot: the mesh is in the shape's own coordinates, at rest. */
+struct PartModel
+{
+    MeshBuilder m_mesh;                         ///< its triangles, at rest
+    Mesh        m_gpu{};                        ///< the same on the GPU
+    MoveE       m_move = MoveE::TURN;           ///< how it moves
+    Vector3     m_pivot{};                      ///< the point it moves about
+    Vector3     m_axis = { 0.0f, 0.0f, 1.0f };  ///< the axis it moves about (unit)
+    float       m_amount = 1.0f;                ///< TURN: radians per second; NOD, SWING: the angle either way (rad)
+    float       m_period = 4.0f;                ///< NOD, SWING: seconds for a full movement there and back
+    bool        m_wind = false;                 ///< the wind drives it (it turns faster in a storm)
+    bool        m_keyed = false;                ///< it uses the key colours A, B, C (it is painted for each place)
+};
+
+/**
+ * @brief The angle a part stands at.
+ * @param[in] part   the part
+ * @param[in] time   seconds (the wind's own time for a part the wind drives)
+ * @param[in] phase  where in its movement it starts, 0..1 (a turn)
+ * @return the angle about its axis (rad)
+ */
+float partAngle( const PartModel &part, float time, float phase );
+
+/**
+ * @brief The matrix that carries a part's mesh from rest to where it stands, in the shape's own coordinates.
+ * @param[in] part   the part
+ * @param[in] angle  partAngle()
+ * @return the matrix
+ */
+Matrix partMatrix( const PartModel &part, float angle );
+
 /** @brief A vehicle to park along a town's streets. */
 struct ParkedModel
 {
@@ -194,9 +233,10 @@ struct DataShape;
  * @brief Builds a landmark of data/landmarks from its lines (ModelsWorld.cpp; the language is described there).
  * @param[out] m      where the triangles go
  * @param[in]  shape  the shape
+ * @param[out] parts  where its moving parts (part ... end) go; nullptr: they stand at rest in m
  * @return how many lines it got wrong
  */
-int buildDataShape( MeshBuilder &m, const DataShape &shape );
+int buildDataShape( MeshBuilder &m, const DataShape &shape, std::vector<PartModel> *parts = nullptr );
 
 /** @brief All models: the cars, the traffic, the props and landmarks, the signs, built once on the CPU. */
 class Models
@@ -230,6 +270,45 @@ public:
      * @return its far model (empty for props too small to see from afar)
      */
     const MeshBuilder &propFar( PropKindE kind, uint64_t variant ) const;
+
+    /**
+     * @brief A prop's moving parts (its prop() model has none of them; propFar() has them at rest).
+     * @param[in] kind     which prop
+     * @param[in] variant  the same number as for prop()
+     * @return the parts (none for most props)
+     */
+    const std::vector<PartModel> &parts( PropKindE kind, uint64_t variant ) const;
+
+    /**
+     * @brief Which of a kind's variants a number picks.
+     * @param[in] kind     which prop
+     * @param[in] variant  any number
+     * @return its index
+     */
+    size_t variantIndex( PropKindE kind, uint64_t variant ) const;
+
+    /**
+     * @brief One moving part by its numbers.
+     * @param[in] kind     which prop
+     * @param[in] index    variantIndex()
+     * @param[in] part     which of its parts
+     * @return the part, nullptr if there is none (the data files were reloaded since)
+     */
+    const PartModel *part( PropKindE kind, size_t index, size_t part ) const;
+
+    /**
+     * @brief Adds a moving part to the prop variant that was added last (while the models are built).
+     * @param[in] kind    which prop
+     * @param[in] move    how it moves
+     * @param[in] pivot   the point it moves about
+     * @param[in] axis    the axis
+     * @param[in] amount  TURN: turns per minute; NOD, SWING: degrees either way
+     * @param[in] period  NOD, SWING: seconds there and back
+     * @param[in] wind    the wind drives it
+     * @return its mesh, to build the part into
+     */
+    MeshBuilder &addPart( PropKindE kind, MoveE move, Vector3 pivot, Vector3 axis, float amount, float period,
+                          bool wind );
 
     /**
      * @brief How wide a kind's models stand on the ground (to lay out plots).
@@ -287,8 +366,6 @@ public:
                               m_playerCars{};        ///< the player's cars in plain paint (rivals, ghosts)
     Mesh                      m_livery{};            ///< the player's own car, dressed in the garage
     Livery                    m_liveryOf{};          ///< what m_livery shows
-    MeshBuilder               m_turbineBlades;       ///< a wind turbine's three blades round their hub, turning about z
-    Mesh                      m_turbineRotor{};      ///< the same on the GPU
     Mesh                      m_liveryBody{};        ///< the same without its wheels (they turn and steer, drawn apart)
     Mesh                      m_liveryWheel{};       ///< one of its wheels, its axle along x, its hub on +x
     std::array<Vector3, 2>    m_liveryWheelAt{};     ///< its left front and left rear wheels' centres (+x is left)
@@ -328,6 +405,12 @@ private:
     /** @brief Derives the far models and the footprints of all props. */
     void buildFarProps();
 
+    /** @brief Uploads the moving parts (frees the old ones first). */
+    void uploadParts();
+
+    /** @brief Frees the moving parts' GPU meshes. */
+    void unloadParts();
+
 public:
     /** @brief Builds the shapes of the data files and the flags again, after reloadData(). */
     void reloadDataShapes();
@@ -341,6 +424,8 @@ private:
 
     std::array<std::vector<MeshBuilder>, static_cast<size_t>( PropKindE::COUNT )> m_props;      ///< variants per kind
     std::array<std::vector<MeshBuilder>, static_cast<size_t>( PropKindE::COUNT )> m_propsFar;   ///< the same from afar
+    std::array<std::vector<std::vector<PartModel>>, static_cast<size_t>( PropKindE::COUNT )>
+        m_parts;   ///< per kind and variant: the moving parts (shorter than the variants: none for the last ones)
     std::array<float, static_cast<size_t>( PropKindE::COUNT )>                m_footprint{};   ///< widths on the ground
     std::array<float, static_cast<size_t>( PropKindE::COUNT )>                m_radius{};      ///< collision radii
     std::array<std::array<Color, 3>, static_cast<size_t>( PropKindE::COUNT )> m_keys{};        ///< default key colours

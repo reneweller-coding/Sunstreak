@@ -200,7 +200,12 @@ shape COIR_SPINNERS
     home INDIA:KERALA, SRI LANKA | 0.004 1 12 | country
     # Coir rope makers along a backwater path: women walking backwards from a spinning wheel as the coconut fibre twists into long ropes.
     box 0 0.6 -6 0.3 0.6 0.3 8A6A48
+    part turn 0.31 0.9 -6 1 0 0 30
     hoop 0.31 0.9 -6 0.5 0.04 10 8A6A48
+    at 0.31 0.9 -6
+    vring 3 0
+    tube 0 0 0 0 0.5 0 0.03 3 8A6A48
+    end
     repeat 3 0 0.15 0
     tube 0 0.8 -6 0 0.8 6 0.015 3 B8905A
     repeat 3 0 0 3

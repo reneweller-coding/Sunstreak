@@ -201,9 +201,11 @@ shape MINI_GOLF
     box -6 0.1 -2 0.6 0.08 2 3A9A4A
     cyl -2 0 2 0.8 0.6 2.4 8 C82A2A
     spire -2 2.4 2 0.8 0.8 8 3A3A3A
+    part turn -1.15 2.2 2 1 0 0 14
     at -1.15 2.2 2
     vring 4 0 45
     tube 0 0 0 0 1.4 0 0.06 3 F2F2F2
+    end
     at 0 0 0
     blob -6 1.2 4 0.6 0.8 1.6 4A9A4A
     tube -6 1.8 5.2 -6 3.2 6 0.25 5 4A9A4A

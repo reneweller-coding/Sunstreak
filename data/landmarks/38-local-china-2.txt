@@ -128,23 +128,26 @@ shape WOODEN_WATERWHEELS
     home CHINA:YUNNAN, CHINA:GANSU, CHINA:GUANGXI, CHINA:SICHUAN | 0.004 6 40 | country
     # Wooden waterwheels turning in the stream: great spoked wheels of dark timber, little buckets round their rims lifting the water.
     box 0 0.02 0 1.2 0.02 8 4A6A7A water
-    hoop 0 4 -2.5 4 0.15 20 6A5040
     tube 0.6 0 -2.5 0.6 4 -2.5 0.12 4 6A5040
     tube -0.6 0 -2.5 -0.6 4 -2.5 0.12 4 6A5040
     tube -0.7 4 -2.5 0.7 4 -2.5 0.12 6 6A5040
+    tube 0.5 0 4 0.5 3 4 0.1 4 6A5040
+    part turn 0 4 -2.5 1 0 0 3.5
+    hoop 0 4 -2.5 4 0.15 20 6A5040
     at 0 4 -2.5
     vring 12 0
     tube 0 0 0 0 4 0 0.07 4 6A5040
     vring 12 4
     box 0 0 0 0.25 0.2 0.25 7A6050
+    end
+    part turn 0 3 4 1 0 0 5
     at 0 3 4
     hoop 0 0 0 3 0.12 16 6A5040
     vring 10 0 18
     tube 0 0 0 0 3 0 0.06 4 6A5040
     vring 10 3 18
     box 0 0 0 0.22 0.18 0.22 7A6050
-    at 0 0 0
-    tube 0.5 0 4 0.5 3 4 0.1 4 6A5040
+    end
 
 shape GRAPE_TRELLIS_LANE
     home CHINA:XINJIANG, GEORGIA, ARMENIA, AZERBAIJAN, UZBEKISTAN, TAJIKISTAN | 0.008 3 25 | country

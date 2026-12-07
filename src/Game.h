@@ -902,6 +902,7 @@ private:
     int                       m_viewerPlace = -1;       ///< the place whose sky and ground it shows (-1: none uses it)
     std::vector<const char *> m_viewerPlaces;           ///< the places that show it
     Vector3                   m_viewerSize{};           ///< its half sizes
+    std::array<Color, 3>      m_viewerKeys{};           ///< its key colours A, B, C there (all zero: none)
     float                     m_viewerCenterY = 0.0f;   ///< the height the camera looks at
     float                     m_viewerYaw = 0.6f;       ///< the camera round it
     float                     m_viewerPitch = 0.22f;    ///< and above it

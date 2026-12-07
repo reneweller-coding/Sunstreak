@@ -52,8 +52,10 @@ shape BOREHOLE_PUMP
     # A village borehole: a hand pump on a concrete apron with a long handle, a queue of yellow jerrycans waiting their turn.
     cyl 0 0 0 1.4 1.4 0.15 12 B8B0A0
     cyl 0 0.15 0 0.12 0.12 1.0 8 2A6AC8
+    part nod 0 1.1 0 0 0 1 16 2.2
     tube 0 1.1 0 0.9 1.4 0 0.04 3 2A6AC8
     tube 0.08 0.9 0 0.35 0.8 0 0.04 3 2A6AC8
+    end
     repeat 7 0.5 0 0
     box 0.6 0.38 1.6 0.18 0.23 0.12 F2C21E
     repeat 7 0.5 0 0
