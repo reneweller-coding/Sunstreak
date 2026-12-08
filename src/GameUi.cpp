@@ -1029,6 +1029,7 @@ void Game::draw()
     in.m_paint = m_paintIndex;
     in.m_traffic = &m_traffic;
     in.m_pedestrians = m_state == StateE::REPLAY ? nullptr : &m_pedestrians;
+    in.m_critters = m_state == StateE::REPLAY ? nullptr : &m_critters;
     in.m_particles = &m_particles;
     in.m_env = sceneEnvironment( m_car.m_s + 30.0 );
     m_lastEnv = in.m_env;

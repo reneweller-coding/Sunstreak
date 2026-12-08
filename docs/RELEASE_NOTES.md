@@ -2,6 +2,21 @@
 
 ## Next (not released yet)
 
+- **Birds that fly up and dogs that run along:** small flocks of three to eight pigeons (towns), crows and sparrows (open
+  country) or gulls (at the sea) sit on the road, the shoulder and the verge ahead; when the car comes within 35 to 60
+  metres (sooner the faster it goes) they take off with beating wings, scatter to the sides and upward and are gone after a
+  few seconds, always up and away before the car arrives, even at 300 km/h. At most four flocks and 24 birds exist at once;
+  none at night, fewer in the rain. In the villages where dogs roam free (South and Southeast Asia, Latin America, Africa,
+  Eastern Europe, Arabia, Turkey, Greece, Romania, Bulgaria, Serbia) a dog that lies or stands by the road gets up when the
+  car passes within about 25 metres at under 120 km/h, runs along beyond the shoulder for three to six seconds at up to
+  35 km/h on moving legs, then stops and looks after the car; never onto the road or the shoulder, at most two run at once.
+- **Crops grow where they can:** the data/life.txt lines take `wet` (not in an arid climate), `above=N` and `below=N` (the
+  place's altitude): no tea pickers in the plains of the Punjab or the Mekong delta, no paddies or cane in the desert or high
+  in the mountains, no vines above 1300 m. Fewer scenes per kilometre: the chances of the games, the water scenes and the
+  crops are lowered so that the chances that fit one place add up to at most 0.45 (a shore in Kerala had 26 scenes in 1.1 km).
+- **Sellers stand where a person would:** the place behind a stand's counter (or beside the stand, away from the road, where
+  it has no open side) is found from the shape's geometry, so no seller stands inside the stand any more.
+
 - **Street and village life:** the roadside shows what people DO in each country. In a town people sit at the cafe tables
   in front of the shops (a French or Italian street, a Latin American plaza), on low plastic stools round a street food
   cart in Vietnam, Thailand or China, with tea glasses at the tea houses of Turkey, Arabia and Uzbekistan; they sit on

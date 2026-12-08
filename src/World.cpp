@@ -23,6 +23,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <iterator>
+#include <mutex>
 #include <unordered_map>
 
 namespace sunstreak
@@ -598,6 +599,40 @@ void obox( MeshBuilder &m, Vector3 c, Vector3 right, Vector3 forward, float hx, 
     m.quad( v[4], v[5], v[1], v[0], scaleColor( col, 0.7f ) );
 }
 
+/** @brief Where the seller of a stand shape stands, in the shape's own frame. */
+struct SellerSpot
+{
+    float m_x = 0.0f;    ///< across (+x towards the road)
+    float m_z = 0.0f;    ///< along
+    bool  m_ok = false;  ///< the shape has a place for a seller
+};
+
+/**
+ * @brief Where the seller of a stand shape stands: behind its counter, else beside it away from the road (found once per
+ *        shape, from its geometry).
+ * @param[in] name   the shape's name
+ * @param[in] shape  its triangles
+ * @return the spot
+ */
+SellerSpot sellerSpotOf( const std::string &name, const MeshBuilder &shape )
+{
+    static std::mutex                            lock;
+    static std::unordered_map<std::string, SellerSpot> spots;
+    static int                                   generation = -1;
+    const std::lock_guard<std::mutex>            guard( lock );
+    if ( generation != dataGeneration() )
+    {
+        spots.clear();
+        generation = dataGeneration();
+    }
+    const auto it = spots.find( name );
+    if ( it != spots.end() ) return it->second;
+    SellerSpot spot;
+    bool       behind = false;
+    spot.m_ok = lifeSellerSpot( shape, spot.m_x, spot.m_z, behind );
+    return spots.emplace( name, spot ).first->second;
+}
+
 }   // namespace
 
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
@@ -738,6 +773,7 @@ void World::upload( BakedChunk &baked )
     c.m_colliders = std::move( baked.m_colliders );
     c.m_walkways = std::move( baked.m_walkways );
     c.m_zebras = std::move( baked.m_zebras );
+    c.m_dogs = std::move( baked.m_dogs );
     m_chunks.push_back( std::move( c ) );
     m_buildMaxMs = std::max( m_buildMaxMs, baked.m_ms );
     m_buildTotalMs += baked.m_ms;
@@ -1395,6 +1431,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         ctx.m_season = lifeSeasonOf( seasonAt( id, m_seasons.phaseAt( static_cast<double>( j ) * SegmentLength ) ) );
         ctx.m_winter = ctx.m_season == LifeWinter;
         ctx.m_fresh = rule.m_fresh;
+        ctx.m_climate = rule.m_climate;
+        ctx.m_altitude = rule.m_altitude;
         ruleOut = &rule;
         return ctx;
     };
@@ -1491,8 +1529,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     };
     const BiomeDef *ruleOfLife = nullptr;   // (lifeContext's second answer, unused by the callers that follow)
     LifeOut         lifeOut;
+    std::vector<LifeDog> lifeDogs;
     lifeOut.m_things = &scenery;
     lifeOut.m_people = &lifeMesh;
+    lifeOut.m_dogs = &lifeDogs;
     for ( long j = i0; j < i0 + ChunkSegments; ++j )
     {
         const Cross   &A = landRow( j ).m_cross;
@@ -3518,10 +3558,20 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         const LifeContext ctx = lifeContext( j, side, ruleOfLife );
                         if ( hashFloat( key + 77, static_cast<uint64_t>( j ) ) < lifeShare( LifeKindE::SELLERS, ctx ) )
                         {
-                            const float   x = mid.x - 0.1f * base.x, z = mid.z + ( hashFloat( key + 78, static_cast<uint64_t>( j ) ) - 0.5f ) * base.z * 0.8f;
-                            const Vector3 at0 = { pos.x + L.x * x + F.x * z, pos.y, pos.z + L.z * x + F.z * z };
-                            lifeSeller( lifeOut, ctx, hash64( key + 79 + static_cast<uint64_t>( j ) ), at0,
-                                        std::atan2( -L.x, L.z ) );
+                            // Where a person would stand: behind the counter, else beside the stand away from the road.
+                            const SellerSpot spot = sellerSpotOf( dataShapes()[static_cast<size_t>( shape )].m_name, full );
+                            if ( spot.m_ok )
+                            {
+                                const float   x = spot.m_x * scale, z = spot.m_z * scale;
+                                const Vector3 at0 = { pos.x + L.x * x + F.x * z, pos.y, pos.z + L.z * x + F.z * z };
+                                lifeSeller( lifeOut, ctx, hash64( key + 79 + static_cast<uint64_t>( j ) ), at0,
+                                            std::atan2( -L.x, L.z ) );
+                                if ( tryOut )
+                                    std::printf( "SELLER %s at %.0f m side %.0f, spot %.2f %.2f\n",
+                                                 dataShapes()[static_cast<size_t>( shape )].m_name.c_str(),
+                                                 static_cast<double>( j ) * SegmentLength, static_cast<double>( side ),
+                                                 static_cast<double>( spot.m_x ), static_cast<double>( spot.m_z ) );
+                            }
                         }
                     }
                     else if ( onPlot && !plots.m_city && !tall && kind != KindT::LANDMARK && ext.y > 4.0f &&
@@ -4141,7 +4191,22 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
                 if ( hi - lo > 1.7f ) continue;
             }
+            lifeDogs.clear();
             if ( !lifeBuild( sc, site, lifeOut ) ) continue;
+            for ( const LifeDog &ld : lifeDogs )
+            {
+                // A free dog: where it lies, as road coordinates for the runtime (it is not in the scenery).
+                const Vector3 g = site.m_ground( ld.m_u, ld.m_v );
+                DogSpot       d;
+                d.m_s = static_cast<double>( ja ) * SegmentLength + static_cast<double>( ua + ld.m_u );
+                d.m_x = lateral0 + fs * ld.m_v;
+                d.m_lift = static_cast<float>( c.m_origin.m_y + static_cast<double>( g.y ) - track.pointAt( d.m_s, d.m_x, 0.0f ).m_y );
+                d.m_yaw = ld.m_theta * fs;
+                d.m_edge = A0.m_edge;
+                d.m_coat = ld.m_coat;
+                d.m_lying = ld.m_lying;
+                c.m_dogs.push_back( d );
+            }
             ++built;
             if ( tryOut )
                 std::printf( "LIFE %s side %d at %.0f m, %d people\n", lifeKindName( sc.m_kind ), p.m_side,

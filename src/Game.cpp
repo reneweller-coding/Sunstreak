@@ -939,6 +939,7 @@ void Game::finishCrossing()
     m_traffic.reset( m_seed ^ static_cast<uint64_t>( s ), s );
     m_traffic.m_density = density;
     m_pedestrians.reset( m_seed ^ static_cast<uint64_t>( s ), s );
+    m_critters.reset( m_seed ^ static_cast<uint64_t>( s ), s );
     m_police.reset();
     m_passenger.reset();
     m_hero.reset();
@@ -1212,6 +1213,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_traffic.reset( seed, startS );
     m_traffic.m_density = params.m_traffic < 0 ? 1.0f : static_cast<float>( params.m_traffic ) / 4.5f;
     m_pedestrians.reset( seed, startS );
+    m_critters.reset( seed, startS );
     m_police.reset();
     m_passenger.reset();
     m_hero.reset();
@@ -2248,6 +2250,17 @@ void Game::step( float h, const CarInput &in )
         m_pedestrians.update( h, track, m_car,
                               static_cast<PedestriansE>( m_options.m_pedestrians >= 0 ? m_options.m_pedestrians : m_settings.m_pedestrians ),
                               pw, m_pedEv );
+        {
+            // Birds that fly up and dogs that run along: none at night, fewer in the rain.
+            CritterWorld cw;
+            cw.m_dark = pw.m_dark;
+            cw.m_rain = pw.m_rain;
+            cw.m_storm = pw.m_storm;
+            cw.m_sand = pw.m_sand;
+            cw.m_dogs = ( m_options.m_pedestrians >= 0 ? m_options.m_pedestrians : m_settings.m_pedestrians ) != 0;
+            m_critters.sync( m_world.chunks() );
+            m_critters.update( h, track, m_car, cw );
+        }
         if ( m_pedEv.m_hits > 0 )
         {
             // Run over: a dull thud, the combo and points gone, and the police after the car. No award, no counter.

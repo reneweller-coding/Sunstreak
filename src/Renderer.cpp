@@ -253,6 +253,8 @@ void Renderer::unload()
     m_keyedParts.clear();
     for ( auto &[key, mesh] : m_figures ) UnloadMesh( mesh );
     m_figures.clear();
+    for ( auto &[key, mesh] : m_dogMeshes ) UnloadMesh( mesh );
+    m_dogMeshes.clear();
     for ( Program *p :
           { &m_world, &m_sky, &m_particle, &m_bright, &m_blur, &m_composite, &m_fxaa, &m_depth, &m_mirror } )
         UnloadShader( p->m_shader );
@@ -526,6 +528,14 @@ const Mesh &Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
     else
         buildFigure( look, mb );
     return m_figures.emplace( key, far ? mb.simplified( 0.14f ).upload() : mb.upload() ).first->second;
+}
+
+const Mesh &Renderer::dogMesh( int coat, int part )
+{
+    const uint64_t key = static_cast<uint64_t>( coat & 3 ) * 4 + static_cast<uint64_t>( part );
+    const auto     found = m_dogMeshes.find( key );
+    if ( found != m_dogMeshes.end() ) return found->second;
+    return m_dogMeshes.emplace( key, dogPart( lifeDogCoat( coat ), part ).upload() ).first->second;
 }
 
 void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Vec3d &origin, const Material &mat,
@@ -917,6 +927,37 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         }
         setF( s, "pedStride", 0.0f );
     }
+    if ( in.m_critters )
+    {
+        // The free dogs: lying, or standing in two halves whose legs swing about their own hips while it runs.
+        setF( s, "objectShade", 1.0f );
+        for ( const Dog &d : in.m_critters->m_dogs )
+        {
+            const double dist = d.m_s - playerS;
+            if ( dist > 260.0 || dist < -static_cast<double>( in.m_behind ) ) continue;
+            Pose p = roadPose( track, d.m_s, d.m_x, d.m_yaw );
+            p.m_pos.m_x += static_cast<double>( p.m_up.x * d.m_spot.m_lift );
+            p.m_pos.m_y += static_cast<double>( p.m_up.y * d.m_spot.m_lift );
+            p.m_pos.m_z += static_cast<double>( p.m_up.z * d.m_spot.m_lift );
+            shadows.push_back( { p, 0.3f, 0.7f } );
+            if ( !d.m_stands )
+            {
+                DrawMesh( dogMesh( d.m_spot.m_coat, 0 ), m_material,
+                          basisMatrix( p.m_left, p.m_up, p.m_forward, relativeTo( p.m_pos, origin ) ) );
+                continue;
+            }
+            setF( s, "pedStride", d.m_stride );
+            for ( int part = 1; part <= 2; ++part )
+            {
+                const Vec3d at{ p.m_pos.m_x + static_cast<double>( p.m_forward.x * ( part == 1 ? 0.26f : -0.24f ) ),
+                                p.m_pos.m_y + static_cast<double>( p.m_forward.y * ( part == 1 ? 0.26f : -0.24f ) ),
+                                p.m_pos.m_z + static_cast<double>( p.m_forward.z * ( part == 1 ? 0.26f : -0.24f ) ) };
+                DrawMesh( dogMesh( d.m_spot.m_coat, part ), m_material,
+                          basisMatrix( p.m_left, p.m_up, p.m_forward, relativeTo( at, origin ) ) );
+            }
+            setF( s, "pedStride", 0.0f );
+        }
+    }
     for ( const PoliceDraw &c : in.m_police )
     {
         if ( c.m_s - playerS > ViewDistance || c.m_model < 0 ||
@@ -1167,6 +1208,59 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
                     const Vector3 c0 = Vector3Scale( ahead, chord * 0.5f ), c1 = Vector3Scale( ahead, chord * 0.2f );
                     quad( Vector3Subtract( body, c0 ), Vector3Subtract( tip, c1 ), Vector3Add( tip, c1 ),
                           Vector3Add( body, c0 ), f.m_color );
+                }
+            }
+        }
+        rlEnd();
+        rlDrawRenderBatchActive();
+    }
+
+    // Birds that sit on the road and fly up when the car comes: a diamond of a body, a head and a bob when it sits, the
+    // wings beating when it flies.
+    if ( in.m_critters && !in.m_critters->m_flocks.empty() )
+    {
+        setF( s, "intensity", 1.0f );
+        setF( s, "roundSprite", 0.0f );
+        rlBegin( RL_QUADS );
+        for ( const Flock &f : in.m_critters->m_flocks )
+        {
+            const BirdLook look = birdLook( f.m_kind );
+            for ( const Bird &b : f.m_birds )
+            {
+                const Vector3 body = bent( b.m_pos );
+                if ( body.x * body.x + body.z * body.z > 360000.0f ) continue;   // beyond 600 m
+                const Vector3 lift = { 0.0f, 1.0f, 0.0f };
+                Vector3       dir = b.m_up ? b.m_dir : Vector3Normalize( Vector3{ b.m_dir.x, 0.0f, b.m_dir.z } );
+                Vector3       across = Vector3CrossProduct( dir, lift );
+                if ( Vector3LengthSqr( across ) < 1e-4f ) across = Vector3{ 1.0f, 0.0f, 0.0f };
+                across = Vector3Normalize( across );
+                const float half = 0.5f * look.m_length, wide = 0.22f * look.m_length;
+                if ( !b.m_up )
+                {
+                    // Sitting: the body a little above the ground, the head on a short neck, bobbing now and then.
+                    const float bob = std::max( 0.0f, std::sin( in.m_time * 4.0f + b.m_flight.m_phase ) );
+                    const Vector3 c = Vector3Add( body, Vector3Scale( lift, 0.45f * look.m_length ) );
+                    const Vector3 front = Vector3Add( c, Vector3Scale( dir, half ) ), back = Vector3Subtract( c, Vector3Scale( dir, half * 1.2f ) );
+                    quad( back, Vector3Add( c, Vector3Scale( across, wide ) ), front, Vector3Subtract( c, Vector3Scale( across, wide ) ),
+                          look.m_color );
+                    const Vector3 head = Vector3Add( Vector3Add( front, Vector3Scale( lift, 0.28f * look.m_length - 0.1f * look.m_length * bob ) ),
+                                                      Vector3Scale( dir, 0.1f * look.m_length ) );
+                    const float   hw = 0.1f * look.m_length;
+                    quad( Vector3Add( front, Vector3Scale( across, hw ) ), Vector3Add( head, Vector3Scale( across, hw ) ),
+                          Vector3Subtract( head, Vector3Scale( across, hw ) ), Vector3Subtract( front, Vector3Scale( across, hw ) ),
+                          look.m_color );
+                    continue;
+                }
+                quad( Vector3Subtract( body, Vector3Scale( dir, half ) ), Vector3Add( body, Vector3Scale( across, wide ) ),
+                      Vector3Add( body, Vector3Scale( dir, half ) ), Vector3Subtract( body, Vector3Scale( across, wide ) ), look.m_color );
+                const float chord = 0.7f * look.m_length;
+                for ( float w : { -1.0f, 1.0f } )
+                {
+                    Vector3 tip = Vector3Add( body, Vector3Scale( across, w * look.m_wing * std::cos( b.m_flap ) ) );
+                    tip = Vector3Add( tip, Vector3Scale( lift, look.m_wing * std::sin( b.m_flap ) ) );
+                    const Vector3 c0 = Vector3Scale( dir, chord * 0.5f ), c1 = Vector3Scale( dir, chord * 0.2f );
+                    quad( Vector3Subtract( body, c0 ), Vector3Subtract( tip, c1 ), Vector3Add( tip, c1 ), Vector3Add( body, c0 ),
+                          look.m_color );
                 }
             }
         }

@@ -153,7 +153,10 @@ at the water people fish, wash clothes with the laundry laid out to dry, swim, p
 fields they bend over paddies and tea, pick grapes in autumn, make hay in summer, mind sheep, camels, llamas and yaks,
 cut sugar cane and pick cotton; hens scratch in the yards, dogs lie by the road, storks nest on the roofs of Poland and
 Spain, a seller stands behind many a roadside stand, and along the verge cyclists ride in the Netherlands and China,
-cycle rickshaws in Bangladesh and hand carts in Pakistan. They are baked into the world's chunks, so they cost no
+cycle rickshaws in Bangladesh and hand carts in Pakistan. Flocks of pigeons, crows, sparrows and gulls sit on the road
+and the verge ahead and fly up, scattering, when the car comes near, and in the villages of South and Southeast Asia,
+Latin America, Africa, Eastern Europe, Arabia, Turkey and Greece a dog gets up as the car passes and runs along beyond the
+shoulder for a few seconds. The scenes are baked into the world's chunks, so they cost no
 more than the houses; fewer are out at night and in the rain, none in a storm, and with PEDESTRIANS OFF nobody.
 
 Gamepads rumble on hits, crashes, landings, boosts and gear changes and buzz on kerbs and gravel (Settings >
@@ -579,8 +582,12 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw, hurling and ice hockey on
   a patch beside a village; anglers, washing, swimmers, a boat pushed out and cattle in the shallows at a shore; paddies, tea
   picking, the grape harvest, hay making, shepherds and herders, sugar cane and cotton in the fields; chickens and dogs
-  in a village; and three that are not scenes of their own: the share of roadside stands that have a seller, of village
-  houses that carry a stork's nest, and of the people on the verge who cycle, pedal a rickshaw or pull a cart. WHERE
+  in a village; and four that are not scenes of their own: the share of roadside stands that have a seller, of village
+  houses that carry a stork's nest, of the village dogs that roam free (they get up and run along beside the road when
+  the car passes close and slowly) and of the people on the verge who cycle, pedal a rickshaw or pull a cart. The
+  options are `fresh` and `sea` (the kind of water), `animal=NAME` and `option=NAME`, `wet` (not where the climate is
+  arid), `above=N` and `below=N` (only where the place's roads lie above or below N metres: tea grows in the hills,
+  paddies and cane in the lowlands); a test holds the chances that fit one place to 0.45 in all. WHERE
   lists `fleet:NAME`, `country:NAME`, `region:COUNTRY/REGION`, `place:NAME`, `all` and `-country:NAME`; SEASON is
   `any`, `warm`, `cold` or a list; the chance is that of a cell of 60 m of road and side. The format is described at
   its top. An environment variable tries it out: `SUNSTREAK_LIFE=football` (or several kinds with commas) bakes those

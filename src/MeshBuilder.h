@@ -275,6 +275,17 @@ public:
     bool baseBox( float below, Vector3 &lo, Vector3 &hi ) const;
 
     /**
+     * @brief Whether any triangle between two heights comes within a radius of a point of the ground plane (seen from above).
+     * @param[in] x       the point's x
+     * @param[in] z       and z
+     * @param[in] radius  how close counts (m)
+     * @param[in] y0      the lowest height looked at
+     * @param[in] y1      the highest
+     * @return true if a triangle there reaches that near
+     */
+    bool blocked( float x, float z, float radius, float y0, float y1 ) const;
+
+    /**
      * @brief The mean position of the vertices of some colours (to find a part of a model, such as a light bar).
      * @param[in]  match  whether a vertex's colour is wanted
      * @param[out] at     their mean position

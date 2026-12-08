@@ -7,6 +7,7 @@
 #include "Achievements.h"
 #include "Car.h"
 #include "Climate.h"
+#include "Critters.h"
 #include "Data.h"
 #include "Game.h"
 #include "Hero.h"
@@ -28,6 +29,7 @@
 #include <cmath>
 #include <cstring>
 #include <filesystem>
+#include <set>
 
 namespace
 {
@@ -1863,6 +1865,262 @@ int main()
                             std::abs( lo.x ) < 1.0f && mb.triangleCount() > 150 && mb.triangleCount() < 4000;
                 }
             check( sound, "every rider builds: wheels on the ground, a person's height, a bicycle's length" );
+        }
+        {   // Crops only where they grow: wet, high or low; the reader rejects a bad number.
+            auto ctxOf = [&]( const BiomeDef &d, uint8_t season )
+            {
+                LifeContext c;
+                c.m_country = d.m_country;
+                c.m_region = d.m_region;
+                c.m_place = d.m_name;
+                c.m_fleet = countryInfo( d.m_country ).m_fleet;
+                c.m_season = season;
+                c.m_fresh = d.m_fresh;
+                c.m_climate = d.m_climate;
+                c.m_altitude = d.m_altitude;
+                return c;
+            };
+            auto hasKind = [&]( LifeKindE kind, const LifeContext &c )
+            {
+                for ( const LifeScene &sc : lifeScenes() )
+                    if ( sc.m_kind == kind && lifeBelongs( sc, c ) ) return true;
+                return false;
+            };
+            int  places = 0, arid = 0, high = 0;
+            bool right = true, tea = true, sums = true;
+            float worst = 0.0f;
+            std::string worstAt;
+            int         owned = 0;
+            std::set<std::string> over;
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+                if ( !d.m_country ) continue;
+                ++places;
+                for ( uint8_t season : { LifeSpring, LifeSummer, LifeAutumn, LifeWinter } )
+                {
+                    const LifeContext c = ctxOf( d, season );
+                    const bool        isArid = d.m_climate == ClimateE::ARID;
+                    right = right && !( isArid && ( hasKind( LifeKindE::PADDY, c ) || hasKind( LifeKindE::CANE_CUTTING, c ) ||
+                                                   hasKind( LifeKindE::TEA_PICKING, c ) ) ) &&
+                            !( d.m_altitude > 2300.0f && hasKind( LifeKindE::PADDY, c ) ) &&
+                            !( d.m_altitude > 1200.0f && hasKind( LifeKindE::CANE_CUTTING, c ) ) &&
+                            !( d.m_altitude > 1500.0f && hasKind( LifeKindE::COTTON_PICKING, c ) ) &&
+                            !( d.m_altitude > 1300.0f && hasKind( LifeKindE::GRAPE_HARVEST, c ) );
+                    // The chances that fit one place of one kind add up to little.
+                    for ( LifePlaceE kind : { LifePlaceE::TOWN, LifePlaceE::VILLAGE, LifePlaceE::FIELD, LifePlaceE::WATER } )
+                        for ( bool fresh : { false, true } )
+                        {
+                            LifeContext cc = c;
+                            cc.m_fresh = fresh;
+                            float sum = 0.0f;
+                            bool  own = false;   // a place with a line of its own (the tea gardens) is tuned by hand
+                            for ( const LifeScene &sc : lifeScenes() )
+                                if ( sc.m_kind < LifeKindE::SELLERS && sc.m_place == kind && lifeBelongs( sc, cc ) )
+                                {
+                                    sum += sc.m_chance;
+                                    for ( const std::string &pn : sc.m_places ) own = own || ( d.m_name && pn == d.m_name );
+                                }
+                            if ( own )
+                            {
+                                ++owned;
+                                continue;
+                            }
+                            if ( sum > worst )
+                            {
+                                worst = sum;
+                                worstAt = std::string( d.m_name ? d.m_name : "?" ) + " / kind " + std::to_string( static_cast<int>( kind ) ) +
+                                          " / season " + std::to_string( static_cast<int>( season ) ) + ( fresh ? " fresh" : " sea" );
+                            }
+                            sums = sums && sum <= 0.45f + 1e-4f;
+                            if ( sum > 0.45f + 1e-4f ) over.insert( std::string( d.m_country ) + " kind " + std::to_string( static_cast<int>( kind ) ) + " season " + std::to_string( static_cast<int>( season ) ) + " " + std::to_string( sum ) );
+                        }
+                }
+                if ( std::strcmp( d.m_country, "INDIA" ) == 0 )
+                {
+                    arid += d.m_climate == ClimateE::ARID ? 1 : 0;
+                    high += d.m_altitude > 2300.0f ? 1 : 0;
+                }
+            }
+            auto named = [&]( const char *name )
+            {
+                for ( int b = 0; b < biomeCount(); ++b )
+                    if ( biomeDef( static_cast<BiomeE>( b ) ).m_name && std::strcmp( biomeDef( static_cast<BiomeE>( b ) ).m_name, name ) == 0 )
+                        return ctxOf( biomeDef( static_cast<BiomeE>( b ) ), LifeSummer );
+                return LifeContext{};
+            };
+            tea = !hasKind( LifeKindE::TEA_PICKING, named( "PUNJAB" ) ) && !hasKind( LifeKindE::TEA_PICKING, named( "MEKONG DELTA" ) ) &&
+                  hasKind( LifeKindE::TEA_PICKING, named( "DARJEELING" ) );
+            std::printf( "      %d places; %d arid and %d high Indian ones; the largest sum of chances %.2f (%s), %d left out with a line of their own\n", places, arid, high,
+                         static_cast<double>( worst ), worstAt.c_str(), owned );
+            check( right && tea && arid > 0 && high > 0, "no tea in the plains of the Punjab or the Mekong delta, none of the lowland crops in arid or high places" );
+            for ( const std::string &o : over ) std::printf( "      over: %s\n", o.c_str() );
+            check( sums, "the chances that fit one place, kind of place and season add up to at most 0.45" );
+            LifeScene opt;
+            check( lifeParseOption( "wet", opt ) && opt.m_wet && lifeParseOption( "above=500", opt ) && opt.m_above == 500.0f &&
+                       lifeParseOption( "below=2300", opt ) && opt.m_below == 2300.0f && !lifeParseOption( "above=high", opt ) &&
+                       !lifeParseOption( "below=", opt ) && !lifeParseOption( "below=12x", opt ) && !lifeParseOption( "damp", opt ),
+                   "the reader takes wet, above=N and below=N and rejects a bad number" );
+        }
+        {   // Birds that fly up: they take off before the car arrives, rise and leave the road.
+            bool early = true, rises = true, leaves = true, range = true;
+            for ( float v : { 3.0f, 20.0f, 50.0f, 83.4f } )
+            {
+                const float r = birdTakeOffRange( v );
+                range = range && r >= 35.0f && r <= 60.0f && birdsTakeOff( static_cast<double>( r ) - 1.0, v ) &&
+                        !birdsTakeOff( static_cast<double>( r ) + 1.0, v );
+                // The flock is seen to take off one frame (at 30 per second) late: the car is that much nearer.
+                const double gap = static_cast<double>( r ) - static_cast<double>( v ) / 30.0;
+                for ( uint64_t k = 0; k < 400; ++k )
+                {
+                    const BirdFlight f = birdFlight( k * 7 + 1, static_cast<float>( k % 13 ) - 6.0f );
+                    early = early && birdPath( f, static_cast<float>( gap / static_cast<double>( v ) ) ).m_height >= BirdHeight;
+                }
+            }
+            for ( uint64_t k = 0; k < 400; ++k )
+            {
+                const float    x0 = static_cast<float>( k % 15 ) - 7.0f;
+                const BirdFlight f = birdFlight( k * 13 + 5, x0 );
+                float          last = -1.0f;
+                for ( float t = 0.0f; t <= 5.0f; t += 0.1f )
+                {
+                    const float h = birdPath( f, t ).m_height;
+                    rises = rises && h >= last - 1e-5f;
+                    last = h;
+                }
+                const BirdPlace p = birdPath( f, 2.0f );
+                leaves = leaves && std::abs( x0 + p.m_across ) > 7.0f && p.m_height > 5.0f && last > 10.0f;
+            }
+            check( range && early, "birds take off 35 to 60 m ahead, sooner at speed, and are 2.5 m up before the car arrives at 300 km/h" );
+            check( rises && leaves, "a bird's path rises and leaves the road's width within two seconds" );
+            // A flock's life on a road: it appears ahead, takes off as the car comes, is gone after a few seconds; the caps hold.
+            TrackParams tp;
+            tp.m_biome = 0;
+            Track t( 41, tp );
+            t.generateTo( 9000.0 );
+            Critters cr;
+            cr.reset( 7, 1000.0 );
+            PlayerCar car;
+            car.reset( carSpec( 0 ), 1000.0, 0.0f, t );
+            CritterWorld day, night;
+            night.m_dark = 1.0f;
+            const float dt = 1.0f / 30.0f;
+            int         flocksMax = 0, birdsMax = 0, flew = 0, tooLate = 0;
+            for ( int i = 0; i < 3 * 30 * 60; ++i )
+            {
+                car.m_s += static_cast<double>( 40.0f * dt );
+                car.m_speed = 40.0f;
+                cr.update( dt, t, car, day );
+                int birds = 0;
+                for ( const Flock &f : cr.m_flocks )
+                {
+                    birds += static_cast<int>( f.m_birds.size() );
+                    if ( f.m_flying && f.m_t < 0.05f ) ++flew;
+                    if ( !f.m_flying && f.m_s - car.m_s < 30.0 ) ++tooLate;
+                }
+                flocksMax = std::max( flocksMax, static_cast<int>( cr.m_flocks.size() ) );
+                birdsMax = std::max( birdsMax, birds );
+            }
+            Critters dark;
+            dark.reset( 7, 1000.0 );
+            car.m_s = 1000.0;
+            for ( int i = 0; i < 600; ++i )
+            {
+                car.m_s += static_cast<double>( 40.0f * dt );
+                dark.update( dt, t, car, night );
+            }
+            std::printf( "      %d flocks came, %d took off; at most %d flocks and %d birds at once; none by night: %d\n",
+                         cr.m_spawned, flew, flocksMax, birdsMax, dark.m_spawned );
+            check( cr.m_spawned > 8 && flew > 8 && tooLate == 0 && flocksMax <= CritterFlocks && birdsMax <= CritterBirds && dark.m_spawned == 0,
+                   "flocks appear ahead, take off before the car is near, keep to the caps and do not sit at night" );
+        }
+        {   // Dogs that run along: they get up when the car passes close and slowly, stay beyond the shoulder, stop.
+            DogSpot spot;
+            spot.m_s = 500.0;
+            spot.m_x = 9.0f;
+            spot.m_edge = 8.0f;
+            bool outside = true, stops = true, fast = true, stayed = true, ran = true;
+            for ( float speedMs : { 8.0f, 20.0f, 50.0f } )
+                for ( float carX : { -3.0f, 0.0f, 3.0f } )
+                {
+                    Critters cr;
+                    cr.reset( 3, 0.0 );
+                    cr.add( 1, { spot } );
+                    PlayerCar car;
+                    car.m_x = carX;
+                    car.m_speed = speedMs;
+                    CritterWorld w;
+                    double       runFor = 0.0, farthest = 0.0;
+                    for ( int i = 0; i < 20 * 30; ++i )
+                    {
+                        car.m_s = 400.0 + static_cast<double>( speedMs ) * static_cast<double>( i ) / 30.0;
+                        Dog &d = cr.m_dogs[0];
+                        dogStep( d, 1.0f / 30.0f, car.m_s, car.m_x, speedMs, true );
+                        outside = outside && std::abs( d.m_x ) >= spot.m_edge;
+                        if ( d.m_state == DogStateE::RUN )
+                        {
+                            runFor += 1.0 / 30.0;
+                            fast = fast && d.m_speed <= DogRunSpeed + 1e-3f;
+                        }
+                        farthest = std::max( farthest, d.m_s - spot.m_s );
+                    }
+                    const Dog &d = cr.m_dogs[0];
+                    if ( speedMs < DogWakeSpeed )
+                    {
+                        ran = ran && runFor >= 3.0 && runFor <= 6.2 && farthest > 5.0;
+                        stops = stops && d.m_state != DogStateE::RUN && d.m_done;
+                    }
+                    else
+                    {
+                        stayed = stayed && runFor == 0.0;
+                    }
+                }
+            check( outside && fast, "a running dog never comes inside the shoulder's outer edge and runs at 35 km/h at most" );
+            check( ran && stops && stayed, "a dog runs three to six seconds when the car passes close at under 120 km/h, then stops; not for a faster car" );
+            // At most two run at once.
+            Critters cr;
+            cr.reset( 3, 0.0 );
+            std::vector<DogSpot> five;
+            for ( int i = 0; i < 5; ++i )
+            {
+                DogSpot s2 = spot;
+                s2.m_s = 500.0 + 3.0 * i;
+                five.push_back( s2 );
+            }
+            cr.add( 1, five );
+            Track dummy( 5, TrackParams{} );
+            dummy.generateTo( 800.0 );
+            PlayerCar car;
+            car.m_s = 495.0;
+            car.m_x = 0.0f;
+            car.m_speed = 10.0f;
+            int most = 0;
+            for ( int i = 0; i < 90; ++i )
+            {
+                cr.update( 1.0f / 30.0f, dummy, car, CritterWorld{} );
+                int n = 0;
+                for ( const Dog &d : cr.m_dogs ) n += d.m_state == DogStateE::RUN ? 1 : 0;
+                most = std::max( most, n );
+            }
+            check( most == CritterRunners, "at most two dogs run at once" );
+        }
+        {   // Sellers stand where a person would: out of the solid parts of the stand, behind its counter or beside it.
+            int  stands = 0, behind = 0, inside = 0;
+            for ( const DataShape &sh : dataShapes() )
+            {
+                if ( !lifeIsStand( sh.m_name ) ) continue;
+                MeshBuilder m;
+                buildDataShape( m, sh );
+                float x = 0.0f, z = 0.0f;
+                bool  back = false;
+                if ( !lifeSellerSpot( m, x, z, back ) ) continue;
+                ++stands;
+                behind += back ? 1 : 0;
+                inside += m.blocked( x, z, 0.25f, 0.15f, 1.6f ) ? 1 : 0;
+            }
+            std::printf( "      %d stand shapes: %d with the seller behind a counter, the rest beside; %d inside something solid\n",
+                         stands, behind, inside );
+            check( stands > 50 && inside == 0, "no seller stands inside a solid part of a stand" );
         }
         check( lifeIsStand( "STAND_HONESTY_DE" ) && lifeIsStand( "CHAI_STALL" ) && lifeIsStand( "TIANGUIS_MARKET" ) && !lifeIsStand( "TEA_PLUCKERS" ),
                "which shapes are stands" );

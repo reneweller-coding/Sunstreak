@@ -76,6 +76,7 @@ const KindInfo Kinds[] = {
     { "sellers", { 0.0f, 0.0f, 0.0f, 0.0f, false } },
     { "storks", { 0.0f, 0.0f, 0.0f, 0.0f, false } },
     { "riders", { 0.0f, 0.0f, 0.0f, 0.0f, false } },
+    { "strays", { 0.0f, 0.0f, 0.0f, 0.0f, false } },
 };
 static_assert( std::size( Kinds ) == static_cast<size_t>( LifeKindE::COUNT ), "a name and a room for every kind" );
 
@@ -212,18 +213,7 @@ const std::vector<LifeScene> &scenes()
                     continue;
                 }
                 for ( size_t k = 5; k < f.size(); ++k )
-                {
-                    if ( f[k] == "fresh" )
-                        s.m_water = 1;
-                    else if ( f[k] == "sea" )
-                        s.m_water = 2;
-                    else if ( f[k].rfind( "animal=", 0 ) == 0 )
-                        s.m_option = f[k].substr( 7 );
-                    else if ( f[k].rfind( "option=", 0 ) == 0 )
-                        s.m_option = f[k].substr( 7 );
-                    else
-                        ++g_lifeErrors;
-                }
+                    if ( !lifeParseOption( f[k], s ) ) ++g_lifeErrors;
                 out.push_back( std::move( s ) );
             }
             return out;
@@ -231,6 +221,29 @@ const std::vector<LifeScene> &scenes()
 }
 
 }   // namespace
+
+bool lifeParseOption( const std::string &word, LifeScene &scene )
+{
+    if ( word == "fresh" )
+        scene.m_water = 1;
+    else if ( word == "sea" )
+        scene.m_water = 2;
+    else if ( word == "wet" )
+        scene.m_wet = true;
+    else if ( word.rfind( "above=", 0 ) == 0 || word.rfind( "below=", 0 ) == 0 )
+    {
+        char       *end = nullptr;
+        const char *num = word.c_str() + 6;
+        const float v = std::strtof( num, &end );
+        if ( end == num || *end != 0 || !std::isfinite( v ) ) return false;
+        ( word[0] == 'a' ? scene.m_above : scene.m_below ) = v;
+    }
+    else if ( word.rfind( "animal=", 0 ) == 0 || word.rfind( "option=", 0 ) == 0 )
+        scene.m_option = word.substr( 7 );
+    else
+        return false;
+    return true;
+}
 
 int lifeErrors()
 {
@@ -260,6 +273,8 @@ bool lifeBelongs( const LifeScene &scene, const LifeContext &ctx )
     if ( !( scene.m_seasons & ctx.m_season ) ) return false;
     if ( scene.m_water == 1 && !ctx.m_fresh ) return false;
     if ( scene.m_water == 2 && ctx.m_fresh ) return false;
+    if ( scene.m_wet && ctx.m_climate == ClimateE::ARID ) return false;
+    if ( ctx.m_altitude < scene.m_above || ctx.m_altitude > scene.m_below ) return false;
     // The most particular words first: a place, a region, a country, a region of the world.
     if ( ctx.m_place )
         for ( const std::string &p : scene.m_places )
@@ -2379,11 +2394,20 @@ void chickens( Stage &s )
  */
 void dogs( Stage &s )
 {
-    static const Color coats[] = { { 176, 140, 94, 255 }, { 60, 52, 46, 255 }, { 226, 220, 208, 255 }, { 120, 84, 56, 255 } };
-    const int          n = 1 + ( s.rnd() > 0.55f ? 1 : 0 );
+    const int n = 1 + ( s.rnd() > 0.55f ? 1 : 0 );
+    // Where the dogs roam free, the scene only says where they lie: the runtime dogs (Critters.h) are drawn there.
+    const bool free = s.m_out.m_dogs && s.rnd() < lifeShare( LifeKindE::STRAYS, s.m_site.m_ctx );
     for ( int i = 0; i < n; ++i )
-        s.put( dogProto( pick( coats, static_cast<uint64_t>( s.rnd() * 4.0f ) ), s.rnd() < 0.7f ), s.range( -2.0f, 2.0f ) + 2.5f * static_cast<float>( i ),
-               s.range( 0.8f, 3.5f ), s.range( -Pi, Pi ) );
+    {
+        const uint8_t coat = static_cast<uint8_t>( s.rnd() * 4.0f ) & 3;
+        const bool    lying = s.rnd() < 0.7f;
+        const float   u = s.range( -2.0f, 2.0f ) + 2.5f * static_cast<float>( i ), v = s.range( 0.8f, 3.5f ),
+                      theta = s.range( -Pi, Pi );
+        if ( free )
+            s.m_out.m_dogs->push_back( { u, v, theta, coat, lying } );
+        else
+            s.put( dogProto( lifeDogCoat( coat ), lying ), u, v, theta );
+    }
 }
 
 }   // namespace
@@ -2475,6 +2499,70 @@ bool lifeIsStand( const std::string &name )
         return name.size() > n && name.compare( name.size() - n, n, tail ) == 0;
     };
     return name.rfind( "STAND_", 0 ) == 0 || ends( "_STAND" ) || ends( "_STALL" ) || ends( "_MARKET" );
+}
+
+MeshBuilder lifeDog( Color coat, bool lying )
+{
+    return dogProto( coat, lying );
+}
+
+Color lifeDogCoat( int coat )
+{
+    static const Color coats[] = { { 176, 140, 94, 255 }, { 60, 52, 46, 255 }, { 226, 220, 208, 255 }, { 120, 84, 56, 255 } };
+    return coats[coat & 3];
+}
+
+bool lifeSellerSpot( const MeshBuilder &shape, float &x, float &z, bool &behind )
+{
+    constexpr float Body = 0.25f;                       // a person's radius (m)
+    constexpr float FeetY = 0.15f, HeadY = 1.6f;        // what is solid between the feet and the head is in the way
+    constexpr float CounterLo = 0.7f, CounterHi = 1.3f; // a counter's height
+    Vector3         lo{}, hi{};
+    if ( !shape.bounds( lo, hi ) ) return false;
+    // The counter: the solid at table height, and where along the shape it reaches.
+    float zLo = 1e9f, zHi = -1e9f;
+    for ( float u = lo.x; u <= hi.x; u += 0.1f )
+        for ( float w = lo.z; w <= hi.z; w += 0.1f )
+            if ( shape.blocked( u, w, 0.05f, CounterLo, CounterHi ) )
+            {
+                zLo = std::min( zLo, w );
+                zHi = std::max( zHi, w );
+            }
+    const bool  counter = zHi >= zLo;
+    const float zc = counter ? 0.5f * ( zLo + zHi ) : 0.5f * ( lo.z + hi.z );
+    auto        free = [&]( float u, float w ) { return !shape.blocked( u, w, Body, FeetY, HeadY ); };
+    if ( counter )
+    {
+        // Behind the counter: the nearest free spot to its middle that has a broad counter right in front of it (a post
+        // is not one), found from the road side backwards.
+        const float reach = std::max( 0.0f, 0.5f * ( zHi - zLo ) );
+        for ( float dz = 0.0f; dz <= reach + 0.001f; dz += 0.15f )
+            for ( float sign : { 1.0f, -1.0f } )
+            {
+                if ( dz == 0.0f && sign < 0.0f ) continue;
+                const float w = zc + sign * dz;
+                for ( float u = hi.x + 0.3f; u >= lo.x - 1.0f; u -= 0.05f )
+                {
+                    if ( !free( u, w ) ) continue;
+                    bool ahead = false;
+                    for ( float d = 0.25f; d <= 1.0f && !ahead; d += 0.15f )
+                        ahead = shape.blocked( u + d, w - 0.3f, 0.05f, CounterLo, CounterHi ) &&
+                                shape.blocked( u + d, w, 0.05f, CounterLo, CounterHi ) &&
+                                shape.blocked( u + d, w + 0.3f, 0.05f, CounterLo, CounterHi );
+                    if ( !ahead ) continue;
+                    x = u;
+                    z = w;
+                    behind = u >= lo.x - 0.05f;
+                    return true;
+                }
+            }
+    }
+    // Beside it, away from the road: behind the back of the shape.
+    x = lo.x - 0.55f;
+    z = zc;
+    for ( int k = 0; k < 4 && !free( x, z ); ++k ) x -= 0.3f;
+    behind = false;
+    return true;
 }
 
 uint8_t lifeRider( const LifeContext &ctx, float &share )

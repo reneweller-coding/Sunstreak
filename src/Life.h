@@ -64,6 +64,7 @@ enum class LifeKindE : uint8_t
     SELLERS,         ///< a seller behind a roadside stand (the chance that a stand has one)
     STORKS,          ///< storks' nests on roofs (the chance that a house has one)
     RIDERS,          ///< who rides along the verge, on what (option bicycle, rickshaw or cart; the share of those who ride)
+    STRAYS,          ///< the share of the village dogs that roam free: they get up and run along when the car passes
     COUNT            ///< the number of kinds
 };
 
@@ -98,6 +99,9 @@ struct LifeScene
     std::vector<std::string> m_notCountries;                ///< the countries it does not belong to
     uint8_t                  m_seasons = LifeAnyTime;       ///< the seasons it is seen in (Life*)
     uint8_t                  m_water = 0;                   ///< 0 any water, 1 fresh water only, 2 the sea only
+    bool                     m_wet = false;                 ///< not where the climate is arid (option wet)
+    float                    m_above = -1e9f;               ///< only above this altitude, metres (option above=N)
+    float                    m_below = 1e9f;                ///< only below this altitude, metres (option below=N)
     float                    m_chance = 0.1f;               ///< the chance that a cell of the road holds it
     std::string              m_option;                      ///< a word for the kind (the animals of a herd)
 };
@@ -113,6 +117,8 @@ struct LifeContext
     bool        m_fresh = false;            ///< the water beside the road is a river or a lake
     bool        m_winter = false;           ///< snow lies
     bool        m_left = false;             ///< the country drives on the left
+    ClimateE    m_climate = ClimateE::TEMPERATE;   ///< the place's climate (BiomeDef::m_climate)
+    float       m_altitude = 0.0f;          ///< how high its roads lie above the sea (m)
 };
 
 /** @brief How much room a kind of scene needs. */
@@ -138,6 +144,16 @@ struct LifeSite
     const Models  *m_models = nullptr;                    ///< for the animals' models (nullptr: none)
 };
 
+/** @brief A free dog of a village, standing or lying where the scene put it (it is not built into the scenery). */
+struct LifeDog
+{
+    float   m_u = 0.0f;       ///< metres along the road from the scene's anchor
+    float   m_v = 0.0f;       ///< metres away from the road from the anchor
+    float   m_theta = 0.0f;   ///< the way it faces (0 along the road, a quarter turn away from it)
+    uint8_t m_coat = 0;       ///< which of its coats (0..3)
+    bool    m_lying = false;  ///< lying down, not standing
+};
+
 /** @brief What a scene is built into. */
 struct LifeOut
 {
@@ -145,7 +161,16 @@ struct LifeOut
     MeshBuilder *m_people = nullptr;     ///< the people (drawn when the street is busy)
     int          m_peopleCount = 0;         ///< how many people were built (counted against m_cap)
     int          m_cap = LifeMaxPeople;  ///< the most people there may be
+    std::vector<LifeDog> *m_dogs = nullptr;  ///< where the free dogs of the village scenes go (nullptr: they are built in)
 };
+
+/**
+ * @brief Reads one option of a line of data/life.txt: fresh, sea, wet, above=N, below=N, animal=NAME, option=NAME.
+ * @param[in]     word   the option
+ * @param[in,out] scene  the scene it belongs to
+ * @return false if it is none of these or its number is not one
+ */
+bool lifeParseOption( const std::string &word, LifeScene &scene );
 
 /**
  * @brief How many lines of data/life.txt were wrong.
@@ -280,6 +305,32 @@ uint8_t lifeRider( const LifeContext &ctx, float &share );
  * @param[in]  ride  RideBicycle, RideRickshaw or RideCart
  */
 void buildRider( MeshBuilder &out, const Look &look, uint8_t ride );
+
+/**
+ * @brief The colour of a dog's coat.
+ * @param[in] coat  which (0..3, LifeDog::m_coat)
+ * @return the colour
+ */
+Color lifeDogCoat( int coat );
+
+/**
+ * @brief A whole dog, facing +z (the free dogs of Critters.h lie in this model).
+ * @param[in] coat   the coat's colour
+ * @param[in] lying  lying down, the head on its paws
+ * @return the model
+ */
+MeshBuilder lifeDog( Color coat, bool lying );
+
+/**
+ * @brief Where a person stands who sells at a stand: behind its counter if the shape is open there, else beside it on the
+ *        side away from the road. The shape's own frame is used: the road lies on its +x side.
+ * @param[in]  shape  the stand's triangles
+ * @param[out] x      where the seller stands (across, +x towards the road)
+ * @param[out] z      and along
+ * @param[out] behind true if the seller stands behind a counter that stands in the shape, false if beside it
+ * @return false if the shape has no solid part that a seller could stand at
+ */
+bool lifeSellerSpot( const MeshBuilder &shape, float &x, float &z, bool &behind );
 
 /**
  * @brief Whether a shape is a roadside stand or market stall with room for a seller (by its name).

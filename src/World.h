@@ -90,6 +90,18 @@ struct Zebra
     float  m_edge = 0.0f;  ///< the lateral offset of the kerbs (the road lies between -m_edge and m_edge)
 };
 
+/** @brief A free dog of a village, lying or standing beyond the shoulder (Critters.h makes it get up and run along). */
+struct DogSpot
+{
+    double  m_s = 0.0;       ///< along the road
+    float   m_x = 0.0f;      ///< lateral offset (signed)
+    float   m_lift = 0.0f;   ///< its height over the road's plane there
+    float   m_yaw = 0.0f;    ///< the way it faces against the road (rad, positive right)
+    float   m_edge = 0.0f;   ///< the lateral offset of the shoulder's outer edge there (unsigned): it never comes inside
+    uint8_t m_coat = 0;      ///< which coat (lifeDogCoat)
+    bool    m_lying = false; ///< lying down
+};
+
 /** @brief One baked piece of the world. */
 struct Chunk
 {
@@ -107,6 +119,7 @@ struct Chunk
     std::vector<Collider> m_colliders;      ///< solid props near the road
     std::vector<Walkway>  m_walkways;       ///< where people may walk (the pedestrians read them)
     std::vector<Zebra>    m_zebras;         ///< the zebra crossings
+    std::vector<DogSpot>  m_dogs;           ///< the free dogs of its villages
 };
 
 /** @brief A chunk's triangles before they reach the GPU. */
@@ -126,6 +139,7 @@ struct BakedChunk
     std::vector<Collider> m_colliders;    ///< solid props near the road
     std::vector<Walkway>  m_walkways;     ///< where people may walk
     std::vector<Zebra>    m_zebras;       ///< the zebra crossings
+    std::vector<DogSpot>  m_dogs;         ///< the free dogs of its villages
     float                 m_ms = 0.0f;    ///< how long the baking took
 };
 

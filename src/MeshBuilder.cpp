@@ -8,6 +8,7 @@
 #include "MathUtil.h"
 #include "Rng.h"
 
+#include <algorithm>
 #include <cstring>
 
 namespace sunstreak
@@ -376,6 +377,32 @@ bool MeshBuilder::baseBox( float below, Vector3 &lo, Vector3 &hi ) const
         any = true;
     }
     return any;
+}
+
+bool MeshBuilder::blocked( float x, float z, float radius, float y0, float y1 ) const
+{
+    for ( size_t t = 0; t < triangleCount(); ++t )
+    {
+        const float *p = &m_pos[t * 9];
+        if ( std::max( { p[1], p[4], p[7] } ) < y0 || std::min( { p[1], p[4], p[7] } ) > y1 ) continue;
+        // The distance from the point to the triangle's shadow on the ground: inside it, or near one of its edges.
+        const float px[3] = { p[0], p[3], p[6] }, pz[3] = { p[2], p[5], p[8] };
+        bool        neg = false, pos = false;
+        float       nearest = 1e9f;
+        for ( int k = 0; k < 3; ++k )
+        {
+            const int   n = ( k + 1 ) % 3;
+            const float ex = px[n] - px[k], ez = pz[n] - pz[k];
+            const float cross = ex * ( z - pz[k] ) - ez * ( x - px[k] );
+            ( cross < 0.0f ? neg : pos ) = true;
+            const float len2 = ex * ex + ez * ez;
+            const float u = len2 > 1e-9f ? clampf( ( ( x - px[k] ) * ex + ( z - pz[k] ) * ez ) / len2, 0.0f, 1.0f ) : 0.0f;
+            const float dx = x - ( px[k] + ex * u ), dz = z - ( pz[k] + ez * u );
+            nearest = std::min( nearest, dx * dx + dz * dz );
+        }
+        if ( neg != pos || nearest < radius * radius ) return true;
+    }
+    return false;
 }
 
 bool MeshBuilder::centreOf( bool ( *match )( Color ), Vector3 &at ) const
