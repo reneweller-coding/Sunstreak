@@ -542,6 +542,21 @@ void MeshBuilder::applyBob( float amount )
     for ( size_t v = 0; v < m_uv2.size() / 2; ++v ) m_uv2[v * 2 + 1] = -amount;
 }
 
+void MeshBuilder::swayFrom( size_t first, float y0, float y1, float amount )
+{
+    const float span = std::abs( y1 - y0 ) < 0.01f ? ( y1 < y0 ? -0.01f : 0.01f ) : y1 - y0;
+    for ( size_t v = first; v < m_uv2.size() / 2; ++v )
+    {
+        const float t = clampf( ( m_pos[v * 3 + 1] - y0 ) / span, 0.0f, 1.0f );
+        m_uv2[v * 2 + 1] = std::max( 0.0f, amount * t * t );
+    }
+}
+
+void MeshBuilder::bobFrom( size_t first, float amount )
+{
+    for ( size_t v = first; v < m_uv2.size() / 2; ++v ) m_uv2[v * 2 + 1] = -std::min( 49.0f, std::max( 0.01f, amount ) );
+}
+
 void MeshBuilder::applySway( float amount )
 {
     float top = 0.1f;

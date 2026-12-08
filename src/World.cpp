@@ -775,6 +775,7 @@ void World::upload( BakedChunk &baked )
     c.m_walkways = std::move( baked.m_walkways );
     c.m_zebras = std::move( baked.m_zebras );
     c.m_dogs = std::move( baked.m_dogs );
+    c.m_games = std::move( baked.m_games );
     m_chunks.push_back( std::move( c ) );
     m_buildMaxMs = std::max( m_buildMaxMs, baked.m_ms );
     m_buildTotalMs += baked.m_ms;
@@ -1594,6 +1595,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     lifeOut.m_things = &scenery;
     lifeOut.m_people = &lifeMesh;
     lifeOut.m_dogs = &lifeDogs;
+    std::vector<PlayPatch> lifeGames;
+    lifeOut.m_games = &lifeGames;
     for ( long j = i0; j < i0 + ChunkSegments; ++j )
     {
         const Cross   &A = landRow( j ).m_cross;
@@ -4552,7 +4555,50 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 if ( hi - lo > 1.7f ) continue;
             }
             lifeDogs.clear();
+            lifeGames.clear();
             if ( !lifeBuild( sc, site, lifeOut ) ) continue;
+            for ( PlayPatch pp : lifeGames )
+            {
+                // A patch where a game is played: the field and the players in the road's own coordinates.
+                const double base = static_cast<double>( ja ) * SegmentLength + static_cast<double>( ua );
+                auto         toS = [&]( double u ) { return base + u; };
+                auto         toX = [&]( float v ) { return lateral0 + fs * v; };
+                auto         liftAt = [&]( float u, float v )
+                {
+                    const Vector3 g = site.m_ground( u, v );
+                    return static_cast<float>( c.m_origin.m_y + static_cast<double>( g.y ) - track.pointAt( toS( static_cast<double>( u ) ), toX( v ), 0.0f ).m_y );
+                };
+                const float u0 = static_cast<float>( pp.m_field.m_s0 ), u1 = static_cast<float>( pp.m_field.m_s1 ),
+                            v0 = pp.m_field.m_x0, v1 = pp.m_field.m_x1;
+                const float x0 = toX( v0 ), x1 = toX( v1 );
+                pp.m_field = PlayField{ toS( static_cast<double>( u0 ) ), toS( static_cast<double>( u1 ) ), std::min( x0, x1 ), std::max( x0, x1 ) };
+                // Lifts at (s0, x0), (s1, x0), (s0, x1), (s1, x1) of the sorted field.
+                const float vLow = fs > 0.0f ? v0 : v1, vHigh = fs > 0.0f ? v1 : v0;
+                pp.m_lift[0] = liftAt( u0, vLow );
+                pp.m_lift[1] = liftAt( u1, vLow );
+                pp.m_lift[2] = liftAt( u0, vHigh );
+                pp.m_lift[3] = liftAt( u1, vHigh );
+                pp.m_edge = A0.m_edge;
+                auto toRoad = [&]( double &s, float &x, float &yaw )
+                {
+                    s = toS( s );
+                    x = toX( x );
+                    yaw *= fs;
+                };
+                for ( PlayerSpec &ps : pp.m_players )
+                {
+                    toRoad( ps.m_s, ps.m_x, ps.m_yaw );
+                    if ( ps.m_zoned )
+                    {
+                        const float zx0 = toX( ps.m_zone.m_x0 ), zx1 = toX( ps.m_zone.m_x1 );
+                        ps.m_zone = PlayField{ toS( ps.m_zone.m_s0 ), toS( ps.m_zone.m_s1 ), std::min( zx0, zx1 ), std::max( zx0, zx1 ) };
+                    }
+                }
+                float ay = 0.0f, by = 0.0f;
+                toRoad( pp.m_ball.m_aS, pp.m_ball.m_aX, ay );
+                toRoad( pp.m_ball.m_bS, pp.m_ball.m_bX, by );
+                c.m_games.push_back( std::move( pp ) );
+            }
             for ( const LifeDog &ld : lifeDogs )
             {
                 // A free dog: where it lies, as road coordinates for the runtime (it is not in the scenery).

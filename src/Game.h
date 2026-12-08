@@ -35,6 +35,7 @@
 #include "Train.h"
 #include "Passenger.h"
 #include "Critters.h"
+#include "Games.h"
 #include "Pedestrians.h"
 #include "Police.h"
 #include "Traffic.h"
@@ -826,6 +827,7 @@ private:
     Traffic                m_traffic;              ///< the others
     Pedestrians            m_pedestrians;          ///< the people on foot
     Critters               m_critters;             ///< the birds that fly up and the dogs that run along
+    Players                m_players;              ///< the players of the games beside the villages
     PedestrianEvents       m_pedEv;                ///< what happened between the car and them this step
     Police                 m_police;               ///< the patrol car of the world tour
     Passenger              m_passenger;            ///< the hitchhiker of the moment

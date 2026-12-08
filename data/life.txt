@@ -6,10 +6,15 @@
 #
 #   KIND | WHERE | PLACE | SEASON | CHANCE [| OPTION ...]
 #
+# The players of football, cricket, baseball, basketball, hurling, takraw and ice hockey run about their patch at run time
+# (src/Games.h): only the goalkeepers, the batter, the bowler and the umpire stand baked. washing_line hangs laundry on a line
+# between poles, a house and a pole or two balconies (in the colours of the country's dress: data/people.txt), flag_pole
+# stands the country's flag on a pole in a garden and bunting strings pennants between two poles (option=papel: cut paper).
+#
 # KIND is one of: cafe street_food tea_house bench bus_stop (a town, in front of a shop or on its pavement),
 # football cricket baseball basketball kites petanque tai_chi table_tennis takraw hurling ice_hockey chickens dogs (a
 # village), anglers washing swimmers boat_launch cattle_bath (a shore), paddy tea_picking grape_harvest hay_making shepherd
-# cane_cutting cotton_picking (open country), and four that are not scenes of their own: sellers (the chance that a
+# cane_cutting cotton_picking (open country), washing_line flag_pole bunting (a village), and four that are not scenes of their own: sellers (the chance that a
 # roadside stand has someone behind it), storks (the chance that a village house has a stork's nest on its roof), strays (the
 # share of the village dogs that roam free: such a dog gets up when the car passes within about 25 m at under 120 km/h, runs
 # along beyond the shoulder for a few seconds and stops to look after the car; never onto the road or the shoulder) and
@@ -78,6 +83,16 @@ ice_hockey | region:USA/MINNESOTA, region:USA/MICHIGAN, region:USA/WISCONSIN, re
 chickens | fleet:SOUTHEAST_ASIA, fleet:AFRICA, fleet:LATIN, fleet:SOUTH_ASIA, fleet:ISLANDS | village | any | 0.12
 chickens | fleet:EASTERN, fleet:ARABIA, fleet:EUROPE | village | warm | 0.04
 dogs | all | village | any | 0.06
+washing_line | country:ITALY, country:PORTUGAL, country:SPAIN, country:GREECE, country:MALTA, country:CROATIA | village | spring, summer, autumn | 0.10
+washing_line | country:TURKEY, country:ROMANIA, country:BULGARIA, country:SERBIA, country:ALBANIA, country:MONTENEGRO, country:BOSNIA, country:NORTH MACEDONIA, country:KOSOVO, country:SLOVENIA, fleet:EASTERN | village | spring, summer, autumn | 0.05
+washing_line | fleet:LATIN, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA, fleet:AFRICA, fleet:ISLANDS, country:CHINA | village | warm | 0.08
+washing_line | fleet:ARABIA | village | warm | 0.03
+flag_pole | country:USA, country:CANADA, country:DENMARK, country:NORWAY, country:SWEDEN, country:FINLAND, country:SWITZERLAND | village | any | 0.05
+flag_pole | country:TURKEY, country:GREECE, country:THAILAND | village | any | 0.04
+bunting | fleet:BRITISH, country:FRANCE | village | summer | 0.03
+bunting | fleet:LATIN, -country:MEXICO | village | any | 0.04
+bunting | country:MEXICO | village | any | 0.06 | option=papel
+washing_line | fleet:EUROPE, fleet:NORTH_AMERICA, fleet:BRITISH, fleet:OCEANIA, fleet:EAST_ASIA | village | summer | 0.015
 strays | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA, fleet:LATIN, fleet:AFRICA, fleet:EASTERN, fleet:ARABIA, country:TURKEY, country:GREECE, country:ROMANIA, country:BULGARIA, country:SERBIA | village | any | 1.0
 storks | country:POLAND, country:LATVIA, country:LITHUANIA, country:ESTONIA, country:SPAIN, country:PORTUGAL | village | spring, summer | 0.16
 storks | country:HUNGARY, country:SLOVAKIA, country:CROATIA, country:BULGARIA, country:UKRAINE, country:BELARUS, country:MOLDOVA | village | spring, summer | 0.12

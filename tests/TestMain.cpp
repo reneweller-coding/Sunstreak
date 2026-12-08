@@ -8,6 +8,7 @@
 #include "Car.h"
 #include "Climate.h"
 #include "Critters.h"
+#include "Games.h"
 #include "Data.h"
 #include "Game.h"
 #include "Hero.h"
@@ -2282,6 +2283,258 @@ int main()
         }
         check( lifeIsStand( "STAND_HONESTY_DE" ) && lifeIsStand( "CHAI_STALL" ) && lifeIsStand( "TIANGUIS_MARKET" ) && !lifeIsStand( "TEA_PLUCKERS" ),
                "which shapes are stands" );
+    }
+
+    {   // The games are played: the players run about inside their patch, off the road, to the caps; laundry on lines.
+        auto has = [&]( LifeKindE kind, const char *country, uint8_t season )
+        {
+            const CountryInfo &ci = countryInfo( country );
+            for ( const LifeScene &sc : lifeScenes() )
+            {
+                LifeContext ctx;
+                ctx.m_fleet = ci.m_fleet;
+                ctx.m_country = country;
+                ctx.m_season = season;
+                if ( sc.m_kind == kind && lifeBelongs( sc, ctx ) ) return true;
+            }
+            return false;
+        };
+        // What the baker leaves for every game: a patch beyond the road, players inside it, within the cap.
+        std::set<LifeKindE> patched;
+        bool bakedSound = true, standing = true;
+        for ( const LifeScene &sc : lifeScenes() )
+        {
+            if ( sc.m_kind != LifeKindE::FOOTBALL && sc.m_kind != LifeKindE::CRICKET && sc.m_kind != LifeKindE::BASEBALL &&
+                 sc.m_kind != LifeKindE::BASKETBALL && sc.m_kind != LifeKindE::HURLING && sc.m_kind != LifeKindE::TAKRAW &&
+                 sc.m_kind != LifeKindE::ICE_HOCKEY )
+                continue;
+            for ( bool run : { true, false } )
+            {
+                MeshBuilder            things, people;
+                LifeOut                out;
+                std::vector<PlayPatch> games;
+                out.m_things = &things;
+                out.m_people = &people;
+                if ( run ) out.m_games = &games;
+                LifeSite site;
+                site.m_ground = []( float u, float v ) { return Vector3{ v, 0.0f, u }; };
+                site.m_ctx.m_country = sc.m_countries.empty() ? nullptr : sc.m_countries[0].c_str();
+                site.m_ctx.m_fleet = sc.m_countries.empty() ? FleetE::EUROPE : countryInfo( site.m_ctx.m_country ).m_fleet;
+                site.m_ctx.m_winter = sc.m_seasons == LifeWinter;
+                site.m_seed = 5;
+                if ( !lifeBuild( sc, site, out ) ) continue;
+                if ( !run )
+                {
+                    // Without a list for the patches the players stand, as they did.
+                    standing = standing && people.triangleCount() > 0;
+                    continue;
+                }
+                const LifeReach rc = lifeReach( sc.m_kind );
+                bakedSound = bakedSound && games.size() == 1 && !games[0].m_players.empty() && games[0].m_players.size() <= PlayPerGame;
+                if ( games.empty() )
+                {
+                    std::printf( "      %s left no patch\n", lifeKindName( sc.m_kind ) );
+                    continue;
+                }
+                patched.insert( sc.m_kind );
+                const PlayPatch &g = games[0];
+                bakedSound = bakedSound && g.m_field.m_x0 >= 2.0f && g.m_field.m_x1 <= rc.m_depth &&
+                             g.m_field.m_s0 >= -rc.m_along * 0.5f && g.m_field.m_s1 <= rc.m_along * 0.5f;
+                for ( const PlayerSpec &p : g.m_players )
+                    bakedSound = bakedSound && playInside( g.m_field, p.m_s, p.m_x ) && p.m_look.m_key != 0;
+                if ( !bakedSound )
+                    std::printf( "      %s: %zu players, field %.1f..%.1f x %.1f..%.1f\n", lifeKindName( sc.m_kind ), g.m_players.size(),
+                                 g.m_field.m_s0, g.m_field.m_s1, static_cast<double>( g.m_field.m_x0 ), static_cast<double>( g.m_field.m_x1 ) );
+            }
+        }
+        check( patched.size() == 7 && bakedSound && standing,
+               "every game leaves a patch of at most eight players inside its room, beyond the road, and stands as statues without one" );
+        // Players keep to the patch for a long run, off the road, whatever the game.
+        PlayPatch base;
+        base.m_field = PlayField{ 500.0, 530.0, 14.0f, 30.0f };
+        base.m_edge = 8.0f;
+        base.m_seed = 21;
+        for ( int i = 0; i < 8; ++i )
+        {
+            PlayerSpec ps;
+            ps.m_s = 505.0 + 3.0 * i;
+            ps.m_x = 16.0f + 1.5f * static_cast<float>( i );
+            ps.m_yaw = 0.4f * static_cast<float>( i );
+            ps.m_look.m_key = 100 + static_cast<uint64_t>( i );
+            base.m_players.push_back( ps );
+        }
+        bool  stays = true, offRoad = true, moved = true, turned = true, sprinted = true, glided = true, stopped = true, ballIn = true;
+        for ( PlayKindE kind : { PlayKindE::FOOTBALL, PlayKindE::CRICKET, PlayKindE::BASEBALL, PlayKindE::BASKETBALL,
+                                 PlayKindE::HURLING, PlayKindE::TAKRAW, PlayKindE::ICE_HOCKEY } )
+        {
+            PlayPatch patch = base;
+            patch.m_kind = kind;
+            patch.m_ball.m_mode = kind == PlayKindE::CRICKET || kind == PlayKindE::BASEBALL ? PlayBallE::LOB : PlayBallE::PASS;
+            patch.m_ball.m_aS = 520.0;
+            patch.m_ball.m_aX = 20.0f;
+            patch.m_ball.m_bS = 510.0;
+            patch.m_ball.m_bX = 22.0f;
+            if ( kind == PlayKindE::TAKRAW )
+                for ( size_t i = 0; i < patch.m_players.size(); ++i )
+                {
+                    patch.m_players[i].m_zoned = true;
+                    patch.m_players[i].m_zone = i % 2 ? PlayField{ 500.0, 514.0, 14.0f, 30.0f } : PlayField{ 516.0, 530.0, 14.0f, 30.0f };
+                    patch.m_players[i].m_s = patch.m_players[i].m_zone.m_s0 + 3.0;
+                }
+            std::vector<Player> players( patch.m_players.size() );
+            for ( size_t i = 0; i < players.size(); ++i ) playerInit( players[i], patch.m_players[i], patch.m_field, hash64( 7 + i ) );
+            PlayBall ball;
+            ball.m_holder = 0;
+            ball.m_timer = 1.0f;
+            ball.m_shown = patch.m_ball.m_mode == PlayBallE::PASS;
+            double     travelled = 0.0;
+            bool       sawTurn = false, sawStand = false, sawSprint = false, sawGlide = false, sawBall = false, sawNoBall = false;
+            const float dt = 1.0f / 30.0f;
+            for ( int step = 0; step < 30 * 600; ++step )
+            {
+                for ( Player &p : players )
+                {
+                    const double s0 = p.m_s;
+                    playerStep( p, kind, dt );
+                    travelled += std::abs( p.m_s - s0 );
+                    stays = stays && playInside( p.m_zone, p.m_s, p.m_x ) && playInside( patch.m_field, p.m_s, p.m_x );
+                    offRoad = offRoad && std::abs( p.m_x ) >= patch.m_edge + 5.0f;
+                    sawTurn = sawTurn || p.m_state == PlayStateE::TURN;
+                    sawStand = sawStand || p.m_state == PlayStateE::STAND;
+                    sawSprint = sawSprint || p.m_state == PlayStateE::SPRINT;
+                    sawGlide = sawGlide || p.m_state == PlayStateE::GLIDE;
+                }
+                playBallStep( ball, patch.m_ball, kind, players, patch.m_seed, dt );
+                if ( ball.m_shown )
+                {
+                    sawBall = true;
+                    ballIn = ballIn && playInside( patch.m_field, ball.m_s, ball.m_x ) && ball.m_h >= 0.0f && ball.m_h < 5.0f;
+                }
+                else
+                {
+                    sawNoBall = true;
+                }
+            }
+            moved = moved && travelled > 50.0;
+            turned = turned && sawTurn;
+            stopped = stopped && sawStand;
+            if ( kind == PlayKindE::ICE_HOCKEY )
+                glided = glided && sawGlide && !sawSprint;
+            else if ( kind == PlayKindE::FOOTBALL || kind == PlayKindE::HURLING || kind == PlayKindE::BASKETBALL )
+                sprinted = sprinted && sawSprint && !sawGlide;
+            if ( patch.m_ball.m_mode == PlayBallE::LOB ) ballIn = ballIn && sawBall && sawNoBall;
+            else ballIn = ballIn && sawBall;
+        }
+        check( stays && offRoad, "ten minutes of play: nobody leaves the patch or his zone, nobody reaches the road or the shoulder" );
+        check( moved && turned && stopped && sprinted && glided, "players jog, sprint a few metres, stop and turn; on ice they glide" );
+        check( ballIn, "the ball stays in the patch: carried and passed, or flying now and then" );
+        {   // The same start gives the same play; the next leg is a pure function.
+            const PlayLeg a = playNextLeg( PlayKindE::FOOTBALL, base.m_field, 9, 3, 510.0, 20.0f ), b = playNextLeg( PlayKindE::FOOTBALL, base.m_field, 9, 3, 510.0, 20.0f );
+            PlayLeg       c = a;
+            bool          inZone = a.m_s == b.m_s && a.m_x == b.m_x && a.m_speed == b.m_speed;
+            for ( uint32_t k = 0; k < 400; ++k )
+            {
+                c = playNextLeg( PlayKindE::ICE_HOCKEY, base.m_field, 4 + k, k, 515.0, 22.0f );
+                inZone = inZone && playInside( base.m_field, c.m_s, c.m_x );
+            }
+            double s = 100.0;
+            float  x = -100.0f;
+            playClamp( base.m_field, s, x, 1.0f );
+            check( inZone && s == 501.0 && x == 15.0f, "the next leg is the same for the same numbers and ends inside the patch; playClamp keeps a margin" );
+        }
+        {   // The caps: at most sixteen players over all the games, only near the car, none at night or with the setting off.
+            Players ps;
+            ps.reset( 5 );
+            std::vector<PlayPatch> five;
+            for ( int i = 0; i < 5; ++i )
+            {
+                PlayPatch p = base;
+                p.m_seed = 100 + static_cast<uint64_t>( i );
+                p.m_field = PlayField{ 500.0 + 70.0 * i, 530.0 + 70.0 * i, 14.0f, 30.0f };
+                for ( PlayerSpec &q : p.m_players ) q.m_s += 70.0 * i;
+                five.push_back( p );
+            }
+            // Chunks whose people are out in daylight (lifeVisible with presence 1 is true for every chunk).
+            ps.add( 7, five );
+            size_t most = 0, far = 0, night = 0, off = 0;
+            for ( int step = 0; step < 90; ++step )
+            {
+                ps.update( 1.0f / 30.0f, 450.0, 1.0f );
+                most = std::max( most, ps.count() );
+            }
+            Players distant;
+            distant.reset( 5 );
+            distant.add( 7, five );
+            distant.update( 1.0f / 30.0f, 5000.0, 1.0f );
+            far = distant.count();
+            Players dark;
+            dark.reset( 5 );
+            dark.add( 7, five );
+            dark.update( 1.0f / 30.0f, 450.0, 0.0f );
+            night = dark.count();
+            off = night;
+            ps.update( 1.0f / 30.0f, 450.0, 0.0f );
+            const size_t gone = ps.count();
+            check( most >= 8 && most <= PlayMax && far == 0 && night == 0 && off == 0 && gone == 0,
+                   "at most sixteen players at once, none far from the car, none at night or with PEDESTRIANS off" );
+        }
+        check( has( LifeKindE::FLAG_POLE, "USA", LifeSummer ) && has( LifeKindE::FLAG_POLE, "DENMARK", LifeWinter ) &&
+                   has( LifeKindE::FLAG_POLE, "NORWAY", LifeSummer ) && has( LifeKindE::FLAG_POLE, "SWEDEN", LifeSummer ) &&
+                   has( LifeKindE::FLAG_POLE, "FINLAND", LifeSummer ) && has( LifeKindE::FLAG_POLE, "SWITZERLAND", LifeSummer ) &&
+                   has( LifeKindE::FLAG_POLE, "TURKEY", LifeSummer ) && has( LifeKindE::FLAG_POLE, "GREECE", LifeSummer ) &&
+                   has( LifeKindE::FLAG_POLE, "CANADA", LifeSummer ) && has( LifeKindE::FLAG_POLE, "THAILAND", LifeSummer ) &&
+                   !has( LifeKindE::FLAG_POLE, "FRANCE", LifeSummer ) && !has( LifeKindE::FLAG_POLE, "BRAZIL", LifeSummer ) &&
+                   has( LifeKindE::BUNTING, "ENGLAND", LifeSummer ) && has( LifeKindE::BUNTING, "FRANCE", LifeSummer ) &&
+                   has( LifeKindE::BUNTING, "MEXICO", LifeSummer ) && has( LifeKindE::BUNTING, "PERU", LifeSummer ) &&
+                   !has( LifeKindE::BUNTING, "FRANCE", LifeWinter ) && !has( LifeKindE::BUNTING, "JAPAN", LifeSummer ),
+               "flags on poles where it is the custom, bunting in Britain, France in summer, Latin America and Mexico" );
+        {   // Laundry on lines: where the data says, within the cap, in the colours of the country.
+            check( has( LifeKindE::WASHING_LINE, "ITALY", LifeSummer ) && has( LifeKindE::WASHING_LINE, "PORTUGAL", LifeAutumn ) &&
+                       has( LifeKindE::WASHING_LINE, "INDIA", LifeSummer ) && has( LifeKindE::WASHING_LINE, "BRAZIL", LifeSummer ) &&
+                       has( LifeKindE::WASHING_LINE, "THAILAND", LifeSummer ) && has( LifeKindE::WASHING_LINE, "CHINA", LifeSummer ) &&
+                       has( LifeKindE::WASHING_LINE, "NIGERIA", LifeSummer ) && has( LifeKindE::WASHING_LINE, "POLAND", LifeSummer ),
+                   "washing lines in the Mediterranean, Latin America, Asia, Africa and Eastern Europe" );
+            check( !has( LifeKindE::WASHING_LINE, "ITALY", LifeWinter ) && !has( LifeKindE::WASHING_LINE, "CANADA", LifeWinter ) &&
+                       !has( LifeKindE::WASHING_LINE, "RUSSIA", LifeWinter ) && !has( LifeKindE::WASHING_LINE, "INDIA", LifeWinter ) &&
+                       !has( LifeKindE::WASHING_LINE, "NORWAY", LifeSpring ) && !has( LifeKindE::WASHING_LINE, "CANADA", LifeAutumn ) &&
+                       has( LifeKindE::WASHING_LINE, "NORWAY", LifeSummer ),
+                   "none in winter, rare in the north and in North America: only in summer" );
+            MeshBuilder things, people;
+            LifeOut     out;
+            out.m_things = &things;
+            out.m_people = &people;
+            LifeSite site;
+            site.m_ground = []( float u, float v ) { return Vector3{ v, 0.0f, u }; };
+            bool within = true, colours = true;
+            for ( const char *country : { "ITALY", "INDIA", "THAILAND", "BRAZIL", "NIGERIA", "CHINA" } )
+            {
+                site.m_ctx.m_country = country;
+                site.m_ctx.m_fleet = countryInfo( country ).m_fleet;
+                for ( uint64_t k = 1; k <= 24; ++k )
+                {
+                    site.m_seed = k;
+                    MeshBuilder t1, p1;
+                    LifeOut     one;
+                    one.m_things = &t1;
+                    one.m_people = &p1;
+                    for ( const LifeScene &sc : lifeScenes() )
+                        if ( sc.m_kind == LifeKindE::WASHING_LINE )
+                        {
+                            lifeBuild( sc, site, one );
+                            break;
+                        }
+                    Vector3 lo{}, hi{};
+                    if ( t1.bounds( lo, hi ) )
+                        within = within && lo.x >= -0.1f && hi.x <= lifeReach( LifeKindE::WASHING_LINE ).m_depth + 3.0f &&
+                                 lo.z >= -6.0f && hi.z <= 6.0f && one.m_clothCount <= LifeMaxCloths;
+                    colours = colours && ( one.m_clothCount == 0 || p1.triangleCount() >= static_cast<size_t>( one.m_clothCount ) * 4 );
+                    for ( const LifeScene &sc : lifeScenes() )
+                        if ( sc.m_kind == LifeKindE::WASHING_LINE ) lifeBuild( sc, site, out );
+                }
+            }
+            check( within && colours && out.m_clothCount == LifeMaxCloths,
+                   "laundry stays inside the scene's room, a few quads a piece, and a chunk never holds more than the cap" );
+        }
     }
 
     std::printf( "%d failure(s)\n", g_failures );

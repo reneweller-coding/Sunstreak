@@ -13,6 +13,7 @@
 #include "Biome.h"
 #include "Car.h"
 #include "Critters.h"
+#include "Games.h"
 #include "Models.h"
 #include "Pedestrians.h"
 #include "Particles.h"
@@ -119,6 +120,7 @@ struct SceneInput
     const Traffic          *m_traffic = nullptr;     ///< traffic and cones
     const Pedestrians      *m_pedestrians = nullptr; ///< the people on foot
     const Critters         *m_critters = nullptr;    ///< the birds that fly up and the dogs that run along
+    const Players          *m_players = nullptr;     ///< the players of the games beside the villages
     const Particles        *m_particles = nullptr;   ///< smoke, dust, sparks
     Environment             m_env{};                 ///< light and air at the camera
     Surface                 m_surface{};             ///< colours at the camera (neon grid)
@@ -218,6 +220,13 @@ private:
     const Mesh &figureMesh( const Look &look, bool far, uint8_t ride = 0 );
 
     /**
+     * @brief The mesh of a game's ball (centred on itself), built when first wanted.
+     * @param[in] spec  the ball
+     * @return the mesh
+     */
+    const Mesh &ballMesh( const PlayBallSpec &spec );
+
+    /**
      * @brief The mesh of a part of a free dog, built when first wanted.
      * @param[in] coat  the coat (0..3)
      * @param[in] part  0 lying, 1 the front, 2 the rear (dogPart)
@@ -291,6 +300,7 @@ private:
     Program  m_mirror;                ///< reflections on the wet road and in puddles
     GpuTimer m_gpu;                   ///< GPU time per pass
     std::unordered_map<uint64_t, Mesh> m_figures;      ///< the figures of the people on foot, one per look, made as drawn
+    std::unordered_map<uint64_t, Mesh> m_ballMeshes;   ///< the balls of the games, one per colour and size, made as drawn
     std::unordered_map<uint64_t, Mesh> m_dogMeshes;    ///< the parts of the free dogs, one per coat and part, made as drawn
     std::unordered_map<uint64_t, Mesh> m_keyedParts;   ///< moving parts painted with a prop's key colours, made as drawn
     float    m_windTime = 0.0f;       ///< seconds of wind: runs faster in a storm (what the wind drives turns by it)

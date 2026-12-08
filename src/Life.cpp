@@ -73,6 +73,9 @@ const KindInfo Kinds[] = {
     { "cotton_picking", { 30.0f, 20.0f, 5.0f, 0.0f, false } },
     { "chickens", { 10.0f, 8.0f, 4.0f, 0.0f, false } },
     { "dogs", { 8.0f, 5.0f, 3.0f, 0.0f, false } },
+    { "washing_line", { 8.0f, 21.0f, 4.0f, 0.0f, false } },
+    { "flag_pole", { 10.0f, 12.0f, 4.0f, 0.0f, false } },
+    { "bunting", { 10.0f, 12.0f, 4.0f, 0.0f, false } },
     { "sellers", { 0.0f, 0.0f, 0.0f, 0.0f, false } },
     { "storks", { 0.0f, 0.0f, 0.0f, 0.0f, false } },
     { "riders", { 0.0f, 0.0f, 0.0f, 0.0f, false } },
@@ -822,6 +825,8 @@ struct Stage
     LifeOut        &m_out;     ///< where the scene goes
     uint64_t        m_seed;    ///< what varies
     uint64_t        m_n = 0;   ///< how many random numbers were taken
+    PlayPatch       m_game;    ///< the game being laid out (its players run about at run time: Games.h)
+    bool            m_playing = false;   ///< a game is being laid out: its players are recorded, not built into the mesh
 
     /**
      * @brief A random number 0..1 (the n-th of the scene).
@@ -963,12 +968,56 @@ struct Stage
      * @param[in] v      away from it
      * @param[in] theta  the way they face
      * @param[in] w      what they are like and do
+     * @param[in] play   he is one who runs about at run time (a game's player): only his look and where he starts are kept,
+     *                   if the scene lays out a game's patch
      * @return false if the chunk has all the people it may have
      */
-    bool person( float u, float v, float theta, const Who &w );
+    bool person( float u, float v, float theta, const Who &w, bool play = false );
+
+    /**
+     * @brief Begins a game's patch: from now on the people put in with play = true are recorded for the run time
+     *        (where the chunk's baker gives no room for games, they stand as statues as before).
+     * @param[in] kind  the game
+     * @param[in] u0    the patch's first corner along the road
+     * @param[in] v0    and away from it
+     * @param[in] u1    the opposite corner
+     * @param[in] v1    and away from the road
+     */
+    void beginGame( PlayKindE kind, float u0, float v0, float u1, float v1 )
+    {
+        m_playing = m_out.m_games != nullptr;
+        m_game = PlayPatch{};
+        m_game.m_kind = kind;
+        m_game.m_seed = m_seed;
+        m_game.m_field = PlayField{ static_cast<double>( u0 ), static_cast<double>( u1 ), v0, v1 };
+    }
+
+    /**
+     * @brief Keeps the last recorded player to a part of the patch (takraw: his side of the net).
+     * @param[in] u0  the part's first corner along the road
+     * @param[in] v0  and away from it
+     * @param[in] u1  the opposite corner
+     * @param[in] v1  and away from the road
+     */
+    void zoneLast( float u0, float v0, float u1, float v1 )
+    {
+        if ( !m_playing || m_game.m_players.empty() ) return;
+        PlayerSpec &p = m_game.m_players.back();
+        p.m_zoned = true;
+        p.m_zone = PlayField{ static_cast<double>( u0 ), static_cast<double>( u1 ), v0, v1 };
+    }
+
+    /**
+     * @brief Ends the game's patch: it goes to the chunk's list of games.
+     */
+    void endGame()
+    {
+        if ( m_playing && !m_game.m_players.empty() ) m_out.m_games->push_back( m_game );
+        m_playing = false;
+    }
 };
 
-bool Stage::person( float u, float v, float theta, const Who &w )
+bool Stage::person( float u, float v, float theta, const Who &w, bool play )
 {
     if ( m_out.m_peopleCount >= m_out.m_cap ) return false;
     const uint64_t id = hash64( m_seed * 31 + ++m_n );
@@ -1005,6 +1054,20 @@ bool Stage::person( float u, float v, float theta, const Who &w )
     // squeezes a skirt or a robe where the hips sit low.
     const float k = rnd();
     const float scale = w.m_age == 2 ? range( 0.66f, 0.8f ) : w.m_age == 1 ? range( 0.88f, 0.96f ) : range( 0.95f, 1.04f );
+    if ( play && m_playing && m_game.m_players.size() < PlayPerGame )
+    {
+        // He will run about: only his look and where he starts are kept.
+        PlayerSpec spec;
+        spec.m_look = look;
+        spec.m_look.m_key = lookKey( look );
+        spec.m_scale = scale;
+        spec.m_s = static_cast<double>( u );
+        spec.m_x = v;
+        spec.m_yaw = theta;
+        m_game.m_players.push_back( spec );
+        ++m_out.m_peopleCount;
+        return true;
+    }
     const FigurePose fp = poseOf( w.m_pose, k );
     auto             move = [&fp]( Vector3 p, int limb, float ) { return poseVertex( fp, p, limb ); };
     Vector3          at = pt( u, v, w.m_lift );
@@ -1555,6 +1618,38 @@ Who sitter( PoseE pose, HoldE hold )
 }
 
 /**
+ * @brief A ball for the players to play with (when the game's players run about) or a ball that lies there (when not).
+ * @param[in] s       the stage
+ * @param[in] mode    how it moves at run time
+ * @param[in] color   its colour
+ * @param[in] radius  its radius (m)
+ * @param[in] flat    a puck
+ * @param[in] u       where it lies, if the players do not run about
+ * @param[in] v       and away from the road
+ * @param[in] lift    metres over the ground there
+ * @return the ball's spec in the game's patch (a LOB ball's ends to be set by the caller), or nullptr if it lies
+ */
+PlayBallSpec *gameBall( Stage &s, PlayBallE mode, Color color, float radius, bool flat, float u, float v, float lift )
+{
+    if ( !s.m_playing )
+    {
+        MeshBuilder m;
+        if ( flat )
+            m.cylinder( Vector3{ 0.0f, 0.0f, 0.0f }, radius, radius, 0.025f, 6, color );
+        else
+            m.blob( Vector3{ 0.0f, radius, 0.0f }, Vector3{ radius, radius, radius }, color, 1, 0.0f );
+        s.putPeople( m, u, v, 0.0f, 1.0f, lift );
+        return nullptr;
+    }
+    PlayBallSpec &b = s.m_game.m_ball;
+    b.m_mode = mode;
+    b.m_color = color;
+    b.m_radius = radius;
+    b.m_flat = flat;
+    return &b;
+}
+
+/**
  * @brief The team colours of a game: two paints that differ.
  * @param[in]  s  the stage
  * @param[out] a  the first team's shirt
@@ -1718,7 +1813,19 @@ void football( Stage &s )
     s.put( goalProto(), 16.0f, 11.0f, Pi );
     Color a, b;
     teams( s, a, b );
-    const int   n = 8 + static_cast<int>( s.rnd() * 4.0f );
+    s.beginGame( PlayKindE::FOOTBALL, -15.0f, 3.5f, 15.0f, 19.0f );
+    // The keepers stand in their goals; the rest run about.
+    for ( int g = 0; g < 2; ++g )
+    {
+        Who k;
+        k.m_kit = true;
+        k.m_top = g ? rgb( 236, 190, 40 ) : rgb( 60, 160, 70 );
+        k.m_bottom = rgb( 30, 30, 40 );
+        k.m_age = 1;
+        k.m_pose = PoseE::STAND;
+        s.person( g ? 15.3f : -15.3f, 11.0f, g ? Pi : 0.0f, k );
+    }
+    const int   n = 6 + static_cast<int>( s.rnd() * 3.0f );
     const float bu = s.range( -6.0f, 6.0f ), bv = s.range( 8.0f, 14.0f );
     for ( int i = 0; i < n; ++i )
     {
@@ -1731,9 +1838,9 @@ void football( Stage &s )
         const float face = std::atan2( bv - v, bu - u );
         const float r = s.rnd();
         w.m_pose = i == 0 ? PoseE::KICK : r < 0.5f ? PoseE::WALK : r < 0.8f ? PoseE::STAND : PoseE::ARM_UP;
-        s.person( u, v, face, w );
+        s.person( u, v, face, w, true );
     }
-    s.putPeople( ballProto( rgb( 240, 240, 236 ), 0.11f ), bu, bv, 0.0f );
+    gameBall( s, PlayBallE::PASS, rgb( 240, 240, 236 ), 0.11f, false, bu, bv, 0.0f );
     // Some who watch from the side nearest the road.
     for ( int i = 0; i < 3; ++i )
     {
@@ -1742,6 +1849,7 @@ void football( Stage &s )
         w.m_age = i == 2 ? 0 : 2;
         s.person( -4.0f + 3.5f * static_cast<float>( i ), 1.0f, Pi * 0.5f, w );
     }
+    s.endGame();
 }
 
 /**
@@ -1754,6 +1862,7 @@ void cricket( Stage &s )
     s.patch( -11.0f, 10.0f, 11.0f, 13.0f, lerpColor( tone, rgb( 196, 176, 128 ), 0.7f ), 0.05f );
     s.put( stumpsProto(), -10.0f, 11.5f, 0.0f );
     s.put( stumpsProto(), 10.0f, 11.5f, Pi );
+    s.beginGame( PlayKindE::CRICKET, -14.5f, 3.5f, 14.5f, 24.0f );
     Who white;
     white.m_kit = true;
     white.m_top = rgb( 238, 238, 232 );
@@ -1783,9 +1892,20 @@ void cricket( Stage &s )
         f.m_top = i % 2 ? rgb( 238, 238, 232 ) : rgb( 120, 150, 210 );
         const float a = Tau * ( static_cast<float>( i ) + s.rnd() * 0.5f ) / 6.0f;
         const float u = std::cos( a ) * s.range( 8.0f, 14.0f ), v = 11.5f + std::sin( a ) * s.range( 6.0f, 10.0f );
-        s.person( u, clampf( v, 3.0f, 24.0f ), std::atan2( 11.5f - v, -u ), f );
+        s.person( u, clampf( v, 3.5f, 24.0f ), std::atan2( 11.5f - v, -u ), f, true );
     }
-    s.putPeople( ballProto( rgb( 190, 40, 40 ), 0.035f ), 3.0f, 11.5f, 0.0f, 1.0f, 0.9f );
+    if ( PlayBallSpec *ball = gameBall( s, PlayBallE::LOB, rgb( 190, 40, 40 ), 0.035f, false, 3.0f, 11.5f, 0.9f ) )
+    {
+        // The bowler's ball: from his hand to the batter's end, now and then.
+        ball->m_aS = 4.0;
+        ball->m_aX = 11.5f;
+        ball->m_bS = -9.0;
+        ball->m_bX = 11.4f;
+        ball->m_h0 = 2.0f;
+        ball->m_h1 = 0.5f;
+        ball->m_arc = 0.45f;
+        ball->m_time = 0.9f;
+    }
     for ( int i = 0; i < 2; ++i )
     {
         Who w;
@@ -1793,6 +1913,7 @@ void cricket( Stage &s )
         w.m_age = 2;
         s.person( 2.0f * static_cast<float>( i ) - 1.0f, 3.0f, Pi * 0.5f, w );
     }
+    s.endGame();
 }
 
 /**
@@ -1819,6 +1940,7 @@ void baseball( Stage &s )
     s.put( fence, -13.0f, 12.0f, 0.0f );
     Color a, b;
     teams( s, a, b );
+    s.beginGame( PlayKindE::BASEBALL, -3.0f, 3.5f, 13.5f, 21.0f );
     Who batter;
     batter.m_kit = true;
     batter.m_top = a;
@@ -1853,9 +1975,21 @@ void baseball( Stage &s )
     {
         Who f = catcher;
         f.m_pose = i % 2 ? PoseE::WATCH : PoseE::STAND;
-        s.person( fu[i], fv[i], std::atan2( 12.0f - fv[i], -8.0f - fu[i] ), f );
+        s.person( fu[i], fv[i], std::atan2( 12.0f - fv[i], -8.0f - fu[i] ), f, true );
     }
-    s.putPeople( ballProto( white, 0.05f ), -4.0f, 12.0f, 0.0f, 1.0f, 1.3f );
+    if ( PlayBallSpec *ball = gameBall( s, PlayBallE::LOB, white, 0.05f, false, -4.0f, 12.0f, 1.3f ) )
+    {
+        // The pitch: from the pitcher's hand to the catcher's glove, now and then.
+        ball->m_aS = -1.8;
+        ball->m_aX = 12.0f;
+        ball->m_bS = -9.9;
+        ball->m_bX = 11.9f;
+        ball->m_h0 = 1.6f;
+        ball->m_h1 = 0.8f;
+        ball->m_arc = 0.25f;
+        ball->m_time = 0.6f;
+    }
+    s.endGame();
 }
 
 /**
@@ -1873,6 +2007,7 @@ void basketball( Stage &s )
     s.put( hoopProto(), -6.2f, 6.5f, 0.0f );
     Color a, b;
     teams( s, a, b );
+    s.beginGame( PlayKindE::BASKETBALL, -6.2f, 2.8f, 6.2f, 10.2f );
     for ( int i = 0; i < 6; ++i )
     {
         Who w;
@@ -1881,11 +2016,12 @@ void basketball( Stage &s )
         w.m_bottom = scaleColor( i % 2 ? a : b, 0.7f );
         w.m_age = s.rnd() < 0.5f ? 1 : 0;
         w.m_pose = i == 0 ? PoseE::ARM_UP : i % 3 == 1 ? PoseE::WALK : PoseE::STAND;
-        w.m_lift = i == 0 ? 0.35f : 0.0f;
+        w.m_lift = i == 0 && !s.m_playing ? 0.35f : 0.0f;
         const float u = i == 0 ? 5.0f : s.range( -5.5f, 5.5f ), v = i == 0 ? 6.0f : s.range( 3.5f, 9.5f );
-        s.person( u, v, i == 0 ? Pi : std::atan2( 6.5f - v, 6.2f - u ), w );
+        s.person( u, v, i == 0 ? Pi : std::atan2( 6.5f - v, 6.2f - u ), w, true );
     }
-    s.putPeople( ballProto( rgb( 214, 100, 36 ), 0.12f ), 4.6f, 6.0f, 0.0f, 1.0f, 2.5f );
+    gameBall( s, PlayBallE::PASS, rgb( 214, 100, 36 ), 0.12f, false, 4.6f, 6.0f, 2.5f );
+    s.endGame();
 }
 
 /**
@@ -1905,8 +2041,11 @@ void kites( Stage &s )
         if ( !s.person( u, v, Pi * 0.5f, w ) ) return;
         const float   ku = u + s.range( -3.0f, 3.0f ), kv = v + s.range( 5.0f, 8.0f ), kh = s.range( 9.0f, 17.0f );
         const Vector3 hand = s.pt( u, v, 1.6f ), kite = s.pt( ku, kv, kh );
+        const size_t  first = s.m_out.m_people->vertexCount();
         s.m_out.m_people->tube( hand, kite, 0.006f, 3, rgb( 230, 230, 224 ) );
         s.putPeople( kiteProto( paintOf( s ), paintOf( s ) ), ku, kv, std::atan2( v - kv, u - ku ), 1.0f, kh );
+        // The kite sways on its string in the wind, the more the higher the string.
+        s.m_out.m_people->swayFrom( first, hand.y, kite.y + 0.7f, 1.6f );
     }
 }
 
@@ -1985,6 +2124,7 @@ void takraw( Stage &s )
 {
     s.patch( -6.0f, 2.0f, 6.0f, 9.0f, lerpColor( s.m_site.m_tone, rgb( 214, 196, 150 ), 0.7f ), 0.05f );
     s.put( netProto( 6.5f, 1.5f ), 0.0f, 5.5f, 0.0f );
+    s.beginGame( PlayKindE::TAKRAW, -5.6f, 2.5f, 5.6f, 8.5f );
     for ( int side = 0; side < 2; ++side )
         for ( int i = 0; i < 3; ++i )
         {
@@ -1995,10 +2135,16 @@ void takraw( Stage &s )
             w.m_age = 1;
             const bool air = side == 0 && i == 1;
             w.m_pose = air ? PoseE::KICK : i == 0 ? PoseE::WATCH : PoseE::STAND;
-            w.m_lift = air ? 0.7f : 0.0f;
-            s.person( side ? 3.6f : -3.6f, 3.6f + 1.9f * static_cast<float>( i ), side ? Pi : 0.0f, w );
+            w.m_lift = air && !s.m_playing ? 0.7f : 0.0f;
+            s.person( side ? 3.6f : -3.6f, 3.6f + 1.9f * static_cast<float>( i ), side ? Pi : 0.0f, w, true );
+            // Each side keeps to its own half, the net between.
+            if ( side )
+                s.zoneLast( 0.9f, 2.5f, 5.6f, 8.5f );
+            else
+                s.zoneLast( -5.6f, 2.5f, -0.9f, 8.5f );
         }
-    s.putPeople( ballProto( rgb( 214, 160, 70 ), 0.07f ), -3.0f, 5.5f, 0.0f, 1.0f, 1.1f );
+    gameBall( s, PlayBallE::PASS, rgb( 214, 160, 70 ), 0.07f, false, -3.0f, 5.5f, 1.1f );
+    s.endGame();
 }
 
 /**
@@ -2019,7 +2165,19 @@ void hurling( Stage &s )
     static const Color jerseysB[] = { { 40, 70, 160, 255 }, { 240, 240, 240, 255 }, { 240, 240, 240, 255 }, { 240, 240, 240, 255 } };
     const uint64_t     k = static_cast<uint64_t>( s.rnd() * 4.0f );
     const float        bu = s.range( -8.0f, 8.0f ), bv = s.range( 9.0f, 17.0f );
-    for ( int i = 0; i < 10; ++i )
+    s.beginGame( PlayKindE::HURLING, -17.0f, 3.5f, 17.0f, 22.5f );
+    // A goalkeeper at each post; the others run about.
+    for ( int g = 0; g < 2; ++g )
+    {
+        Who w;
+        w.m_kit = true;
+        w.m_top = g ? jerseysA[k % 4] : jerseysB[k % 4];
+        w.m_bottom = g ? rgb( 30, 30, 40 ) : rgb( 236, 236, 230 );
+        w.m_hold = HoldE::HURLEY;
+        w.m_pose = PoseE::STAND;
+        s.person( g ? 17.3f : -17.3f, 13.0f, g ? Pi : 0.0f, w );
+    }
+    for ( int i = 0; i < 8; ++i )
     {
         Who w;
         w.m_kit = true;
@@ -2030,9 +2188,10 @@ void hurling( Stage &s )
         const float u = i == 0 ? bu - 0.9f : s.range( -16.0f, 16.0f ), v = i == 0 ? bv : s.range( 4.0f, 22.0f );
         const float r = s.rnd();
         w.m_pose = i == 0 ? PoseE::KICK : r < 0.5f ? PoseE::WALK : r < 0.8f ? PoseE::STAND : PoseE::THROW;
-        s.person( u, v, std::atan2( bv - v, bu - u ), w );
+        s.person( u, v, std::atan2( bv - v, bu - u ), w, true );
     }
-    s.putPeople( ballProto( rgb( 238, 236, 226 ), 0.04f ), bu, bv, 0.0f );
+    gameBall( s, PlayBallE::PASS, rgb( 238, 236, 226 ), 0.04f, false, bu, bv, 0.0f );
+    s.endGame();
 }
 
 /**
@@ -2054,6 +2213,7 @@ void iceHockey( Stage &s )
     Color a, b;
     teams( s, a, b );
     const float pu = s.range( -4.0f, 4.0f ), pv = s.range( 7.0f, 13.0f );
+    s.beginGame( PlayKindE::ICE_HOCKEY, -10.3f, 4.2f, 10.3f, 15.8f );
     for ( int i = 0; i < 6; ++i )
     {
         Who w;
@@ -2067,17 +2227,16 @@ void iceHockey( Stage &s )
         w.m_pose = PoseE::SKATE;
         w.m_hold = HoldE::HURLEY;
         const float u = i == 0 ? pu - 0.8f : s.range( -9.0f, 9.0f ), v = i == 0 ? pv : s.range( 5.0f, 15.0f );
-        s.person( u, v, std::atan2( pv - v, pu - u ), w );
+        s.person( u, v, std::atan2( pv - v, pu - u ), w, true );
     }
-    MeshBuilder puck;
-    puck.cylinder( Vector3{ 0.0f, 0.0f, 0.0f }, 0.04f, 0.04f, 0.025f, 6, rgb( 20, 20, 24 ) );
-    s.putPeople( puck, pu, pv, 0.0f, 1.0f, 0.06f );
+    gameBall( s, PlayBallE::PASS, rgb( 20, 20, 24 ), 0.05f, true, pu, pv, 0.06f );
     for ( int i = 0; i < 2; ++i )
     {
         Who w;
         w.m_pose = PoseE::WATCH;
         s.person( -3.0f + 5.0f * static_cast<float>( i ), 1.4f, Pi * 0.5f, w );
     }
+    s.endGame();
 }
 
 /**
@@ -2138,7 +2297,8 @@ void washing( Stage &s )
  */
 void swimmers( Stage &s )
 {
-    const int n = 3 + static_cast<int>( s.rnd() * 3.0f );
+    const int    n = 3 + static_cast<int>( s.rnd() * 3.0f );
+    const size_t first = s.m_out.m_people->vertexCount();
     for ( int i = 0; i < n; ++i )
     {
         Who w;
@@ -2147,6 +2307,8 @@ void swimmers( Stage &s )
         w.m_wade = w.m_pose == PoseE::SWIM ? 1.15f : 0.85f;
         s.person( s.range( -5.0f, 5.0f ), 3.8f + s.range( 0.8f, 3.5f ), s.range( -Pi, Pi ), w );
     }
+    // They rise and fall with the swell.
+    s.m_out.m_people->bobFrom( first, 0.5f );
     MeshBuilder heap;
     heap.blob( Vector3{ 0.0f, 0.1f, 0.0f }, Vector3{ 0.3f, 0.12f, 0.25f }, rgb( 200, 90, 60 ), 2, 0.3f );
     heap.blob( Vector3{ 0.15f, 0.2f, 0.05f }, Vector3{ 0.2f, 0.1f, 0.2f }, rgb( 60, 100, 170 ), 3, 0.3f );
@@ -2159,7 +2321,10 @@ void swimmers( Stage &s )
  */
 void boatLaunch( Stage &s )
 {
+    const size_t boatFirst = s.m_out.m_things->vertexCount();
     s.put( boatProto( paintOf( s ) ), 0.0f, 3.9f, Pi * 0.5f );
+    s.m_out.m_things->bobFrom( boatFirst, 0.6f );   // the boat rides the swell as it floats free
+    const size_t pushers = s.m_out.m_people->vertexCount();
     for ( int i = 0; i < 3; ++i )
     {
         Who w;
@@ -2167,6 +2332,7 @@ void boatLaunch( Stage &s )
         w.m_male = true;
         s.person( -0.9f + 0.9f * static_cast<float>( i ), 1.3f, Pi * 0.5f, w );
     }
+    s.m_out.m_people->bobFrom( pushers, 0.3f );
     Who w;
     w.m_pose = PoseE::WATCH;
     s.person( 1.9f, 4.4f, Pi * 0.5f, w );
@@ -2186,13 +2352,353 @@ void cattleBath( Stage &s, const LifeScene &sc )
         const MeshBuilder *a = buffalo ? buffalo : animalOf( s.m_site.m_models, PropKindE::COW, static_cast<uint64_t>( s.rnd() * 1000.0f ) );
         if ( !a ) break;
         const float u = s.range( -5.5f, 5.5f ), v = 3.6f + s.range( 0.6f, 4.5f ), face = s.range( -Pi, Pi ), size = s.range( 0.9f, 1.05f );
+        const size_t first = s.m_out.m_things->vertexCount();
         s.m_out.m_things->append( *a, s.ptWater( u, v, 0.5f ), s.yaw( face ), size );
+        s.m_out.m_things->bobFrom( first, 0.3f );   // the beast sways a little in the water
     }
     Who boy;
     boy.m_age = 1;
     boy.m_pose = PoseE::STAND;
     boy.m_hold = HoldE::STAFF;
     s.person( 5.0f, 2.2f, Pi * 0.5f, boy );
+}
+
+/**
+ * @brief A piece of cloth hanging in a vertical plane, seen from both sides.
+ * @param[in,out] m   where it goes
+ * @param[in]     tl  the top left corner
+ * @param[in]     tr  the top right
+ * @param[in]     br  the bottom right
+ * @param[in]     bl  the bottom left
+ * @param[in]     c   the colour
+ */
+void clothQuad( MeshBuilder &m, Vector3 tl, Vector3 tr, Vector3 br, Vector3 bl, Color c )
+{
+    m.quad( tl, tr, br, bl, c );
+    m.quad( bl, br, tr, tl, c );
+}
+
+/** @brief What is hung on a line. */
+enum class ClothE : uint8_t
+{
+    SHIRT,      ///< a shirt with sleeves
+    TROUSERS,   ///< trousers, two legs
+    SHEET,      ///< a sheet or a towel
+    SARI,       ///< a long sari with a border
+    SARONG,     ///< a sarong or a wrap in two tones
+};
+
+/**
+ * @brief Hangs one piece of laundry on a line, the wind moving its hem.
+ * @param[in,out] s     the stage
+ * @param[in]     kind  what it is
+ * @param[in]     at    where it hangs from the line (the line's height there)
+ * @param[in]     dir   the line's direction (unit, horizontal)
+ * @param[in]     c     its colour
+ * @param[in]     d     its second colour
+ * @param[in]     size  how large (about 1)
+ * @return how wide it is (m)
+ */
+float hangCloth( Stage &s, ClothE kind, Vector3 at, Vector3 dir, Color c, Color d, float size )
+{
+    MeshBuilder &m = *s.m_out.m_people;
+    const size_t first = m.vertexCount();
+    // A point on the cloth: x along the line from its middle, y down from the line.
+    auto p = [&]( float x, float y ) { return Vector3{ at.x + dir.x * x * size, at.y - y * size, at.z + dir.z * x * size }; };
+    float width = 0.5f, height = 0.6f;
+    switch ( kind )
+    {
+    case ClothE::SHIRT:
+        width = 0.96f;
+        height = 0.62f;
+        clothQuad( m, p( -0.22f, 0.0f ), p( 0.22f, 0.0f ), p( 0.22f, 0.6f ), p( -0.22f, 0.6f ), c );
+        clothQuad( m, p( -0.22f, 0.0f ), p( -0.48f, 0.14f ), p( -0.42f, 0.3f ), p( -0.22f, 0.2f ), c );
+        clothQuad( m, p( 0.22f, 0.0f ), p( 0.48f, 0.14f ), p( 0.42f, 0.3f ), p( 0.22f, 0.2f ), c );
+        break;
+    case ClothE::TROUSERS:
+        width = 0.45f;
+        height = 0.9f;
+        clothQuad( m, p( -0.22f, 0.0f ), p( 0.22f, 0.0f ), p( 0.22f, 0.16f ), p( -0.22f, 0.16f ), c );
+        clothQuad( m, p( -0.22f, 0.16f ), p( -0.02f, 0.16f ), p( -0.03f, 0.9f ), p( -0.2f, 0.9f ), c );
+        clothQuad( m, p( 0.02f, 0.16f ), p( 0.22f, 0.16f ), p( 0.2f, 0.9f ), p( 0.03f, 0.9f ), c );
+        break;
+    case ClothE::SHEET:
+        width = 1.5f;
+        height = 1.1f;
+        clothQuad( m, p( -0.75f, 0.0f ), p( 0.75f, 0.0f ), p( 0.75f, 1.0f ), p( -0.75f, 1.0f ), c );
+        clothQuad( m, p( -0.75f, 1.0f ), p( 0.75f, 1.0f ), p( 0.75f, 1.12f ), p( -0.75f, 1.12f ), d );
+        break;
+    case ClothE::SARI:
+        width = 1.15f;
+        height = 1.8f;
+        clothQuad( m, p( -0.57f, 0.0f ), p( 0.57f, 0.0f ), p( 0.57f, 1.62f ), p( -0.57f, 1.62f ), c );
+        clothQuad( m, p( -0.57f, 1.62f ), p( 0.57f, 1.62f ), p( 0.57f, 1.8f ), p( -0.57f, 1.8f ), d );
+        break;
+    case ClothE::SARONG:
+        width = 0.9f;
+        height = 1.1f;
+        clothQuad( m, p( -0.45f, 0.0f ), p( 0.45f, 0.0f ), p( 0.45f, 0.5f ), p( -0.45f, 0.5f ), c );
+        clothQuad( m, p( -0.45f, 0.5f ), p( 0.45f, 0.5f ), p( 0.45f, 1.1f ), p( -0.45f, 1.1f ), d );
+        break;
+    }
+    // The wind moves the hem most; the top hangs from the line.
+    m.swayFrom( first, at.y, at.y - height * size, 0.9f );
+    ++s.m_out.m_clothCount;
+    return width * size;
+}
+
+/**
+ * @brief A line between two points, sagging, with a thin rope's tubes.
+ * @param[in,out] m    where it goes
+ * @param[in]     a    one end
+ * @param[in]     b    the other
+ * @param[in]     sag  how far the middle hangs below the ends (m)
+ */
+void ropeLine( MeshBuilder &m, Vector3 a, Vector3 b, float sag )
+{
+    Vector3 prev = a;
+    for ( int i = 1; i <= 6; ++i )
+    {
+        const float t = static_cast<float>( i ) / 6.0f;
+        Vector3     q = Vector3Lerp( a, b, t );
+        q.y -= sag * 4.0f * t * ( 1.0f - t );
+        m.tube( prev, q, 0.007f, 3, rgb( 206, 202, 190 ) );
+        prev = q;
+    }
+}
+
+/**
+ * @brief Hangs a country's laundry along a line: shirts, trousers, sheets, and where it is the dress, saris or sarongs, in
+ *        the colours the people there wear.
+ * @param[in,out] s     the stage
+ * @param[in]     a     one end of the line
+ * @param[in]     b     the other end
+ * @param[in]     sag   how far the line sags in the middle
+ * @param[in]     most  the most pieces
+ */
+void hangLine( Stage &s, Vector3 a, Vector3 b, float sag, int most )
+{
+    ropeLine( *s.m_out.m_things, a, b, sag );
+    const Vector3 along = Vector3Subtract( b, a );
+    const float   len = std::sqrt( along.x * along.x + along.z * along.z );
+    if ( len < 1.0f ) return;
+    const Vector3 dir{ along.x / len, 0.0f, along.z / len };
+    const FleetE  fleet = s.m_site.m_ctx.m_fleet;
+    const bool    saris = fleet == FleetE::SOUTH_ASIA;
+    const bool    wraps = fleet == FleetE::SOUTHEAST_ASIA || fleet == FleetE::ISLANDS || fleet == FleetE::AFRICA ||
+                       fleet == FleetE::OCEANIA;
+    LookContext lc;
+    lc.m_fleet = fleet;
+    lc.m_country = s.m_site.m_ctx.m_country;
+    lc.m_region = s.m_site.m_ctx.m_region;
+    lc.m_rural = true;
+    float x = 0.15f + 0.25f * s.rnd();
+    for ( int i = 0; i < most && s.m_out.m_clothCount < s.m_out.m_clothCap; ++i )
+    {
+        const float r = s.rnd();
+        ClothE      kind = r < 0.34f ? ClothE::SHIRT : r < 0.58f ? ClothE::TROUSERS : ClothE::SHEET;
+        if ( saris && r > 0.62f && r < 0.9f ) kind = ClothE::SARI;
+        if ( wraps && r > 0.62f && r < 0.9f ) kind = ClothE::SARONG;
+        // The colours people wear there: a woman's dress for the long cloths, anyone's shirt and trousers for the rest.
+        Look look = pickLook( lc, hash64( s.m_seed * 53 + ++s.m_n ) );
+        if ( ( kind == ClothE::SARI || kind == ClothE::SARONG ) && !look.m_female )
+            look = pickLook( lc, hash64( s.m_seed * 59 + ++s.m_n ) );
+        Color c = look.m_topColor, d = look.m_accent;
+        if ( kind == ClothE::TROUSERS ) c = look.m_bottomColor;
+        if ( kind == ClothE::SHEET )
+        {
+            c = lerpColor( look.m_topColor, rgb( 240, 238, 230 ), 0.65f );
+            d = look.m_topColor;
+        }
+        if ( kind == ClothE::SARONG ) d = scaleColor( c, 0.55f );
+        const float size = s.range( 0.9f, 1.08f );
+        float       width = 0.0f;
+        switch ( kind )
+        {
+        case ClothE::SHIRT: width = 0.96f; break;
+        case ClothE::TROUSERS: width = 0.45f; break;
+        case ClothE::SHEET: width = 1.5f; break;
+        case ClothE::SARI: width = 1.15f; break;
+        case ClothE::SARONG: width = 0.9f; break;
+        }
+        if ( x + width * size > len - 0.1f )
+        {
+            // No room for this one: a narrow one if there is room for that.
+            kind = ClothE::TROUSERS;
+            c = look.m_bottomColor;
+            width = 0.45f;
+            if ( x + width * size > len - 0.1f ) break;
+        }
+        const float  t = ( x + 0.5f * width * size ) / len;
+        Vector3      at = Vector3Lerp( a, b, t );
+        at.y -= sag * 4.0f * t * ( 1.0f - t );
+        hangCloth( s, kind, at, dir, c, d, size );
+        x += width * size + s.range( 0.08f, 0.35f );
+    }
+}
+
+/**
+ * @brief A house of a plain box with a flat roof and, on the face towards +z, a balcony and a window.
+ * @param[in] wall      the wall's colour
+ * @param[in] half      half its width across (x)
+ * @param[in] halfLong  half its length (z)
+ * @param[in] height    the wall's height
+ * @return the model, its middle on the ground
+ */
+MeshBuilder lineHouseProto( Color wall, float half, float halfLong, float height )
+{
+    MeshBuilder m;
+    m.box( Vector3{ 0.0f, height * 0.5f, 0.0f }, Vector3{ half, height * 0.5f, halfLong }, wall );
+    m.box( Vector3{ 0.0f, height + 0.1f, 0.0f }, Vector3{ half + 0.25f, 0.1f, halfLong + 0.25f },
+           scaleColor( wall, 0.62f ) );
+    for ( float x : { -0.55f * half, 0.55f * half } )
+    {
+        // A window and, over each, a balcony with its rail on the face towards +z.
+        m.box( Vector3{ x, 1.5f, halfLong + 0.01f }, Vector3{ 0.38f, 0.5f, 0.02f }, rgb( 60, 72, 86 ) );
+        m.box( Vector3{ x, 2.9f, halfLong + 0.01f }, Vector3{ 0.38f, 0.5f, 0.02f }, rgb( 60, 72, 86 ) );
+        m.box( Vector3{ x, 2.35f, halfLong + 0.4f }, Vector3{ 0.7f, 0.05f, 0.4f }, scaleColor( wall, 0.8f ) );
+        const Color iron = rgb( 50, 54, 58 );
+        for ( float dx : { -0.65f, 0.65f } )
+            m.tube( Vector3{ x + dx, 2.4f, halfLong + 0.75f }, Vector3{ x + dx, 3.3f, halfLong + 0.75f }, 0.025f, 4, iron );
+        m.tube( Vector3{ x - 0.65f, 3.3f, halfLong + 0.75f }, Vector3{ x + 0.65f, 3.3f, halfLong + 0.75f }, 0.025f, 4, iron );
+    }
+    return m;
+}
+
+/**
+ * @brief Laundry on a line: between two poles in a yard, from a hut's wall to a pole, or across a lane from balcony
+ *        to balcony between two houses.
+ * @param[in] s  the stage
+ */
+void washingLine( Stage &s )
+{
+    static const Color walls[] = { { 236, 230, 214, 255 }, { 214, 176, 120, 255 }, { 196, 128, 96, 255 },
+                                   { 150, 176, 196, 255 }, { 220, 170, 160, 255 } };
+    const Color wall = pick( walls, static_cast<uint64_t>( s.rnd() * 5.0f ) );
+    const int   variant = static_cast<int>( s.rnd() * 3.0f ) % 3;
+    const Color wood = rgb( 120, 92, 64 );
+    auto        pole = [&]( float u, float v, float height )
+    {
+        s.m_out.m_things->tube( s.pt( u, v, 0.0f ), s.pt( u, v, height ), 0.045f, 5, wood );
+        return s.pt( u, v, height - 0.05f );
+    };
+    // The lines run slanted or across the road, so that the cloth shows its face to a car coming along it.
+    if ( variant == 0 )
+    {
+        // A yard: two poles, a line, and often a second.
+        const float   span = s.range( 5.0f, 6.5f ), u0 = s.range( -3.0f, -1.0f ), v0 = s.range( 4.0f, 5.0f );
+        const float   du = span * 0.55f, dv = span * 0.83f;
+        const Vector3 a = pole( u0, v0, 2.35f ), b = pole( u0 + du, v0 + dv, 2.35f );
+        hangLine( s, a, b, 0.22f, 6 );
+        if ( s.rnd() < 0.6f )
+        {
+            const Vector3 c = pole( u0 + 2.0f, v0, 2.35f ), d = pole( u0 + 2.0f + du, v0 + dv, 2.35f );
+            hangLine( s, c, d, 0.2f, 6 );
+        }
+    }
+    else if ( variant == 1 )
+    {
+        // A house with a pole: the house's back is to the road, the line runs from its balcony out to the pole.
+        const float hl = s.range( 1.8f, 2.4f ), hu = -1.0f, hv = 5.5f;
+        s.put( lineHouseProto( wall, 1.7f, hl, 4.0f ), hu, hv, Pi * 0.5f );
+        const float   span = s.range( 4.5f, 5.5f ), lu = hu - 0.55f * 1.7f, lv = hv + hl + 0.75f;
+        const Vector3 a = s.pt( lu, lv, 3.3f ), b = pole( lu + span * 0.5f, lv + span * 0.87f, 3.5f );
+        hangLine( s, a, b, 0.25f, 6 );
+    }
+    else
+    {
+        // A lane between two houses that stand close, running along the road: lines across it from balcony to balcony.
+        const float lane = s.range( 4.4f, 5.4f ), hl = 3.0f, hv = 6.0f, height = 5.0f;
+        s.put( lineHouseProto( wall, 2.2f, hl, height ), 0.0f, hv, Pi * 0.5f );
+        const Color other = pick( walls, static_cast<uint64_t>( s.rnd() * 5.0f ) );
+        s.put( lineHouseProto( other, 2.2f, hl, height ), 0.0f, hv + 2.0f * hl + lane, -Pi * 0.5f );
+        // Each house has two balconies, 0.75 m out of its wall, at 0.55 of its half width either side of its middle.
+        for ( float du : { -1.21f, 1.21f } )
+            hangLine( s, s.pt( du, hv + hl + 0.75f, 3.3f ), s.pt( du, hv + hl + lane - 0.75f, 3.3f ), 0.25f, 5 );
+    }
+}
+
+/**
+ * @brief A pole of wood standing on the ground.
+ * @param[in] s       the stage
+ * @param[in] u       along the road
+ * @param[in] v       away from it
+ * @param[in] height  its height (m)
+ * @return the top
+ */
+Vector3 stagePole( Stage &s, float u, float v, float height )
+{
+    s.m_out.m_things->tube( s.pt( u, v, 0.0f ), s.pt( u, v, height ), 0.05f, 5, rgb( 120, 92, 64 ) );
+    return s.pt( u, v, height - 0.05f );
+}
+
+/**
+ * @brief The national flag on a pole in the garden of a house, the cloth waving in the wind (the flags of the border
+ *        posts, Models.h).
+ * @param[in] s  the stage
+ */
+void flagPole( Stage &s )
+{
+    const Models *models = s.m_site.m_models;
+    const int     flag = s.m_site.m_ctx.m_country ? countryIndex( s.m_site.m_ctx.m_country ) : -1;
+    if ( !models || flag < 0 || static_cast<size_t>( flag ) >= models->m_flags.size() ) return;
+    static const Color walls[] = { { 236, 230, 214, 255 }, { 214, 176, 120, 255 }, { 196, 128, 96, 255 },
+                                   { 150, 176, 196, 255 }, { 220, 170, 160, 255 } };
+    // A house with its face to the road and the pole in its garden; the cloth shows its face to the road.
+    const Color wall = pick( walls, static_cast<uint64_t>( s.rnd() * 5.0f ) );
+    s.put( lineHouseProto( wall, 2.4f, 2.0f, 4.2f ), s.range( 1.0f, 3.0f ), 8.5f, -Pi * 0.5f );
+    s.put( models->m_flags[static_cast<size_t>( flag )], s.range( -2.0f, 0.0f ), s.range( 3.0f, 4.0f ), Pi * 0.5f,
+           0.8f );
+    s.line( -3.0f, 2.0f, 5.0f, 2.0f, 0.1f, rgb( 160, 150, 130 ), 0.05f );
+}
+
+/**
+ * @brief Bunting: pennants (in Mexico cut paper) on a string between two poles, the string slanted to the road, the
+ *        pennants waving in the wind.
+ * @param[in] s   the stage
+ * @param[in] sc  the scene (its option papel: cut paper)
+ */
+void bunting( Stage &s, const LifeScene &sc )
+{
+    const bool        papel = sc.m_option == "papel";
+    const std::string country = s.m_site.m_ctx.m_country ? s.m_site.m_ctx.m_country : "";
+    const bool        french = country == "FRANCE", british = s.m_site.m_ctx.m_fleet == FleetE::BRITISH;
+    const float       span = s.range( 7.0f, 9.0f ), u0 = s.range( -4.0f, -2.5f ), v0 = s.range( 3.5f, 4.5f );
+    const Vector3     a = stagePole( s, u0, v0, 3.8f ), b = stagePole( s, u0 + span * 0.6f, v0 + span * 0.8f, 3.8f );
+    const float       sag = 0.4f;
+    ropeLine( *s.m_out.m_things, a, b, sag );
+    const Vector3 along = Vector3Subtract( b, a );
+    const float   len = std::sqrt( along.x * along.x + along.z * along.z );
+    const Vector3 dir{ along.x / len, 0.0f, along.z / len };
+    static const Color flagTri[] = { { 0, 85, 164, 255 }, { 245, 245, 245, 255 }, { 239, 65, 53, 255 } };
+    static const Color flagUnion[] = { { 200, 16, 46, 255 }, { 245, 245, 245, 255 }, { 1, 33, 105, 255 } };
+    static const Color papelPaints[] = { { 236, 40, 130, 255 }, { 255, 140, 20, 255 }, { 20, 180, 190, 255 },
+                                         { 70, 190, 70, 255 },  { 250, 220, 40, 255 }, { 150, 70, 200, 255 } };
+    MeshBuilder &m = *s.m_out.m_things;
+    const int    n = static_cast<int>( len / 0.5f );
+    for ( int i = 0; i < n; ++i )
+    {
+        const float t = ( static_cast<float>( i ) + 0.5f ) / static_cast<float>( n );
+        Vector3     at = Vector3Lerp( a, b, t );
+        at.y -= sag * 4.0f * t * ( 1.0f - t );
+        const Color c =
+            papel ? papelPaints[i % 6] : french ? flagTri[i % 3] : british ? flagUnion[i % 3] : Paints[( i * 3 ) % 8];
+        const float hw = papel ? 0.16f : 0.17f, h = papel ? 0.3f : 0.4f;
+        auto        p = [&]( float x, float y ) { return Vector3{ at.x + dir.x * x, at.y - y, at.z + dir.z * x }; };
+        const size_t first = m.vertexCount();
+        if ( papel )
+        {
+            clothQuad( m, p( -hw, 0.0f ), p( hw, 0.0f ), p( hw, h ), p( -hw, h ), c );
+            // The cut-out in the middle: a small diamond of the sky shows through (the paper's other tone).
+            clothQuad( m, p( 0.0f, 0.08f ), p( 0.07f, 0.15f ), p( 0.0f, 0.22f ), p( -0.07f, 0.15f ), scaleColor( c, 1.35f ) );
+        }
+        else
+        {
+            m.tri( p( -hw, 0.0f ), p( hw, 0.0f ), p( 0.0f, h ), c );
+            m.tri( p( 0.0f, h ), p( hw, 0.0f ), p( -hw, 0.0f ), c );
+        }
+        m.swayFrom( first, at.y, at.y - h, 1.0f );
+    }
 }
 
 /**
@@ -2421,7 +2927,7 @@ bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out )
 {
     if ( !out.m_things || !out.m_people || !site.m_ground ) return false;
     Stage s{ site, out, hash64( site.m_seed + static_cast<uint64_t>( scene.m_kind ) * 977 ) };
-    const int    before = out.m_peopleCount;
+    const int    before = out.m_peopleCount, clothBefore = out.m_clothCount;
     const size_t thingsBefore = out.m_things->triangleCount();
     switch ( scene.m_kind )
     {
@@ -2455,12 +2961,15 @@ bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out )
     case LifeKindE::COTTON_PICKING: cottonPicking( s ); break;
     case LifeKindE::CHICKENS: chickens( s ); break;
     case LifeKindE::DOGS: dogs( s ); break;
+    case LifeKindE::WASHING_LINE: washingLine( s ); break;
+    case LifeKindE::FLAG_POLE: flagPole( s ); break;
+    case LifeKindE::BUNTING: bunting( s, scene ); break;
     case LifeKindE::SELLERS:
     case LifeKindE::STORKS:
     case LifeKindE::RIDERS:
     case LifeKindE::COUNT: return false;
     }
-    return out.m_peopleCount > before || out.m_things->triangleCount() > thingsBefore;
+    return out.m_peopleCount > before || out.m_things->triangleCount() > thingsBefore || out.m_clothCount > clothBefore;
 }
 
 void lifeSeller( LifeOut &out, const LifeContext &ctx, uint64_t seed, Vector3 pos, float yaw )

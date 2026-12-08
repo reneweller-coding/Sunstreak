@@ -1031,6 +1031,7 @@ void Game::draw()
     const int people = m_options.m_pedestrians >= 0 ? m_options.m_pedestrians : m_settings.m_pedestrians;
     in.m_pedestrians = m_state == StateE::REPLAY || people == 0 ? nullptr : &m_pedestrians;
     in.m_critters = m_state == StateE::REPLAY ? nullptr : &m_critters;
+    in.m_players = m_state == StateE::REPLAY ? nullptr : &m_players;
     in.m_particles = &m_particles;
     in.m_env = sceneEnvironment( m_car.m_s + 30.0 );
     m_lastEnv = in.m_env;

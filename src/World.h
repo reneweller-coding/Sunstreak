@@ -12,6 +12,7 @@
  */
 #pragma once
 
+#include "Games.h"
 #include "Models.h"
 #include "Season.h"
 #include "Track.h"
@@ -120,6 +121,7 @@ struct Chunk
     std::vector<Walkway>  m_walkways;       ///< where people may walk (the pedestrians read them)
     std::vector<Zebra>    m_zebras;         ///< the zebra crossings
     std::vector<DogSpot>  m_dogs;           ///< the free dogs of its villages
+    std::vector<PlayPatch> m_games;         ///< the patches where games are played (Games.h)
 };
 
 /** @brief A chunk's triangles before they reach the GPU. */
@@ -140,6 +142,7 @@ struct BakedChunk
     std::vector<Walkway>  m_walkways;     ///< where people may walk
     std::vector<Zebra>    m_zebras;       ///< the zebra crossings
     std::vector<DogSpot>  m_dogs;         ///< the free dogs of its villages
+    std::vector<PlayPatch> m_games;       ///< the patches where games are played
     float                 m_ms = 0.0f;    ///< how long the baking took
 };
 

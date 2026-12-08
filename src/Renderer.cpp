@@ -255,6 +255,8 @@ void Renderer::unload()
     m_figures.clear();
     for ( auto &[key, mesh] : m_dogMeshes ) UnloadMesh( mesh );
     m_dogMeshes.clear();
+    for ( auto &[key, mesh] : m_ballMeshes ) UnloadMesh( mesh );
+    m_ballMeshes.clear();
     for ( Program *p :
           { &m_world, &m_sky, &m_particle, &m_bright, &m_blur, &m_composite, &m_fxaa, &m_depth, &m_mirror } )
         UnloadShader( p->m_shader );
@@ -528,6 +530,19 @@ const Mesh &Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
     else
         buildFigure( look, mb );
     return m_figures.emplace( key, far ? mb.simplified( 0.14f ).upload() : mb.upload() ).first->second;
+}
+
+const Mesh &Renderer::ballMesh( const PlayBallSpec &spec )
+{
+    const uint64_t key = hash64( static_cast<uint64_t>( spec.m_color.r ) << 24 | static_cast<uint64_t>( spec.m_color.g ) << 16 |
+                                 static_cast<uint64_t>( spec.m_color.b ) << 8 | ( spec.m_flat ? 1u : 0u ) |
+                                 static_cast<uint64_t>( spec.m_radius * 1000.0f ) << 32 );
+    const auto     found = m_ballMeshes.find( key );
+    if ( found != m_ballMeshes.end() ) return found->second;
+    MeshBuilder mb;
+    mb.blob( Vector3{ 0.0f, 0.0f, 0.0f }, Vector3{ spec.m_radius, spec.m_radius * ( spec.m_flat ? 0.5f : 1.0f ), spec.m_radius },
+             spec.m_color, 1, 0.0f );
+    return m_ballMeshes.emplace( key, mb.upload() ).first->second;
 }
 
 const Mesh &Renderer::dogMesh( int coat, int part )
@@ -926,6 +941,39 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             DrawMesh( figureMesh( w.m_look, far, w.m_ride ), m_material, m );
         }
         setF( s, "pedStride", 0.0f );
+    }
+    if ( in.m_players )
+    {
+        // The players of the games beside the villages: the same walking figures, limbs swung by the shader; the balls.
+        setF( s, "objectShade", 1.0f );
+        for ( const PlayGame &g : in.m_players->m_games )
+        {
+            for ( const Player &pl : g.m_players )
+            {
+                const double dist = pl.m_s - playerS;
+                if ( dist > ViewDistance || dist < -static_cast<double>( in.m_behind ) ) continue;
+                const bool far = std::abs( dist ) > PedestrianFar;
+                Pose       p = roadPose( track, pl.m_s, pl.m_x, pl.m_yaw );
+                const float lift = playLift( g.m_patch, pl.m_s, pl.m_x );
+                p.m_pos.m_x += static_cast<double>( p.m_up.x * lift );
+                p.m_pos.m_y += static_cast<double>( p.m_up.y * lift );
+                p.m_pos.m_z += static_cast<double>( p.m_up.z * lift );
+                const Matrix m = basisMatrix( Vector3Scale( p.m_left, pl.m_scale ), Vector3Scale( p.m_up, pl.m_scale ),
+                                              Vector3Scale( p.m_forward, pl.m_scale ), relativeTo( p.m_pos, origin ) );
+                shadows.push_back( { p, 0.55f * pl.m_scale, 0.5f * pl.m_scale } );
+                setF( s, "pedStride", far ? 0.0f : pl.m_stride );
+                DrawMesh( figureMesh( pl.m_look, far, 0 ), m_material, m );
+            }
+            setF( s, "pedStride", 0.0f );
+            const PlayBall &b = g.m_ball;
+            if ( !b.m_shown || b.m_s - playerS > 400.0 || b.m_s - playerS < -static_cast<double>( in.m_behind ) ) continue;
+            Pose        p = roadPose( track, b.m_s, b.m_x, 0.0f );
+            const float lift = playLift( g.m_patch, b.m_s, b.m_x ) + b.m_h;
+            p.m_pos.m_x += static_cast<double>( p.m_up.x * lift );
+            p.m_pos.m_y += static_cast<double>( p.m_up.y * lift );
+            p.m_pos.m_z += static_cast<double>( p.m_up.z * lift );
+            DrawMesh( ballMesh( g.m_patch.m_ball ), m_material, basisMatrix( p.m_left, p.m_up, p.m_forward, relativeTo( p.m_pos, origin ) ) );
+        }
     }
     if ( in.m_critters )
     {

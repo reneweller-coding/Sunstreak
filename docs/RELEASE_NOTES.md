@@ -2,6 +2,18 @@
 
 ## Next (not released yet)
 
+- **The scenes move; cloth in the wind:** the games beside the villages are played. Within about 250 metres of the car the
+  players of football, cricket, baseball, basketball, hurling, sepak takraw and ice hockey run about their patch on
+  walking figures with swinging legs and arms: they jog, sprint a few metres, stop and turn, and stay on the pitch (on the
+  ice they glide); a ball moves between the players, or flies now and then (a bowled ball, a pitch). The goalkeepers, the
+  batter, the bowler, the umpire, the goals, the wickets, the hoops and the net stay where they stand. At most 16 players
+  at once, none at night, in a storm or with PEDESTRIANS off. The swimmers rise and fall with the swell, so do the boat
+  pushed out and the buffalo and cattle in the water, and the children's kites sway on their strings. New: laundry on
+  washing lines (between poles in a yard, from a house to a pole, balcony to balcony across a lane; shirts, trousers,
+  sheets, saris and sarongs in the colours of the country) round the Mediterranean, in Latin America, Africa, Asia and
+  Eastern Europe, rare in the north and in North America, none in winter; the national flag on a pole in the garden
+  (the USA, Canada, Denmark, Norway, Sweden, Finland, Switzerland, Turkey, Greece, Thailand); and strings of pennants
+  in Britain, France in summer, Latin America and cut paper in Mexico. The cloth waves in the wind.
 - **Birds that fly up and dogs that run along:** small flocks of three to eight pigeons (towns), crows and sparrows (open
   country) or gulls (at the sea) sit on the road, the shoulder and the verge ahead; when the car comes within 35 to 60
   metres (sooner the faster it goes) they take off with beating wings, scatter to the sides and upward and are gone after a

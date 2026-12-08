@@ -329,6 +329,24 @@ public:
     void applyBob( float amount );
 
     /**
+     * @brief Lets the wind move the vertices from one on, more the farther they lie from a first height towards a
+     *        second (the string and the tail of a kite, the hem of a shirt on a line); call before the model is placed
+     *        or after (the heights are those of the vertices now).
+     * @param[in] first   the first vertex that moves
+     * @param[in] y0      the height where the sway is nothing (the hand, the line)
+     * @param[in] y1      the height where it is whole (the kite, the hem); may lie under y0
+     * @param[in] amount  sway at y1
+     */
+    void swayFrom( size_t first, float y0, float y1, float amount );
+
+    /**
+     * @brief Lets the vertices from one on ride the water's swell (people in the water, a boat being pushed out).
+     * @param[in] first   the first vertex
+     * @param[in] amount  how much, 1 for a boat on open water
+     */
+    void bobFrom( size_t first, float amount );
+
+    /**
      * @brief The same model as seen from afar (LOD): triangles whose longest edge is shorter than minEdge are left out,
      *        unless they glow (the lit windows of a city stay lit).
      * @param[in] minEdge  the shortest edge kept (m)

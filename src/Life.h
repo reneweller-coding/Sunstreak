@@ -15,6 +15,7 @@
 #pragma once
 
 #include "Biome.h"
+#include "Games.h"
 #include "MeshBuilder.h"
 #include "People.h"
 
@@ -61,6 +62,9 @@ enum class LifeKindE : uint8_t
     COTTON_PICKING,  ///< pickers with long sacks in a field of cotton
     CHICKENS,        ///< hens and a rooster pecking about a yard
     DOGS,            ///< dogs resting by the road
+    WASHING_LINE,    ///< laundry on a line: between poles in a yard, a hut and a pole, or balcony to balcony across a lane
+    FLAG_POLE,       ///< the national flag on a pole in the garden of a house, swaying
+    BUNTING,         ///< a string of pennants (option papel: cut paper) between two poles, swaying
     SELLERS,         ///< a seller behind a roadside stand (the chance that a stand has one)
     STORKS,          ///< storks' nests on roofs (the chance that a house has one)
     RIDERS,          ///< who rides along the verge, on what (option bicycle, rickshaw or cart; the share of those who ride)
@@ -85,6 +89,7 @@ constexpr uint8_t LifeAnyTime = 15;  ///< any season
 
 constexpr int   LifeMaxPeople = 48;     ///< people in one chunk's scenes at most
 constexpr int   LifeMaxScenes = 3;      ///< scenes in one chunk at most
+constexpr int   LifeMaxCloths = 40;     ///< pieces of laundry on the lines of one chunk at most
 constexpr float LifeCellLength = 60.0f; ///< metres of road a patch scene has to itself on its side
 
 /** @brief One scene of data/life.txt: what, where it belongs, when, how often. */
@@ -161,6 +166,11 @@ struct LifeOut
     MeshBuilder *m_people = nullptr;     ///< the people (drawn when the street is busy)
     int          m_peopleCount = 0;         ///< how many people were built (counted against m_cap)
     int          m_cap = LifeMaxPeople;  ///< the most people there may be
+    int          m_clothCount = 0;          ///< how many pieces of laundry were hung (counted against m_clothCap)
+    int          m_clothCap = LifeMaxCloths;   ///< the most there may be
+    /// Where the patches of the games go, in the scene's own coordinates (m_s along the road from the anchor, m_x away
+    /// from it, m_yaw the way the scene faces); nullptr: the players are built in, standing.
+    std::vector<PlayPatch> *m_games = nullptr;
     std::vector<LifeDog> *m_dogs = nullptr;  ///< where the free dogs of the village scenes go (nullptr: they are built in)
 };
 

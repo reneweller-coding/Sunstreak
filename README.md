@@ -593,7 +593,7 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw, hurling and ice hockey on
   a patch beside a village; anglers, washing, swimmers, a boat pushed out and cattle in the shallows at a shore; paddies, tea
   picking, the grape harvest, hay making, shepherds and herders, sugar cane and cotton in the fields; chickens and dogs
-  in a village; and four that are not scenes of their own: the share of roadside stands that have a seller, of village
+  in a village, washing lines, a flag on a pole in the garden and strings of bunting; and four that are not scenes of their own: the share of roadside stands that have a seller, of village
   houses that carry a stork's nest, of the village dogs that roam free (they get up and run along beside the road when
   the car passes close and slowly) and of the people on the verge who cycle, pedal a rickshaw or pull a cart. The
   options are `fresh` and `sea` (the kind of water), `animal=NAME` and `option=NAME`, `wet` (not where the climate is
