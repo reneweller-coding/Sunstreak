@@ -48,6 +48,7 @@ place DANAKIL | DANAKIL DESERT | ETHIOPIA | DESERT | AFAR
     v 0
 
 place LAKE_NAKURU | LAKE NAKURU | KENYA | GOLDEN | NAKURU
+    fields 0.3 C8B068 88A458 B09860
     sea 1 0 -3
     fresh
     silt 0
@@ -110,6 +111,7 @@ place ZANZIBAR | ZANZIBAR | TANZANIA | TROPICAL | ZANZIBAR
     floating
 
 place MURCHISON | MURCHISON FALLS | UGANDA | HAZE
+    fields 0.3 98B060 C0B068 88A458
     sea 0 1 -6
     fresh
     water 5A6A58 0.8

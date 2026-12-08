@@ -92,6 +92,7 @@ place SWISS_ALPS | SWISS ALPS | SWITZERLAND | ALPINE
     c E8D84A
 
 place LAVAUX | LAVAUX | SWITZERLAND | GOLDEN
+    fields 0.5 8CB058 A8B060 90A050
     sea 1 0 -14
     fresh
     silt 0.1

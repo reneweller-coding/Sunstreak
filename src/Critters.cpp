@@ -82,7 +82,7 @@ BirdPlace birdPath( const BirdFlight &f, float t )
 
 bool dogWakes( double along, float across, float speed )
 {
-    return speed < DogWakeSpeed && std::hypot( along, static_cast<double>( across ) ) < static_cast<double>( DogWakeRange );
+    return speed > DogWakeMin && speed < DogWakeSpeed && std::hypot( along, static_cast<double>( across ) ) < static_cast<double>( DogWakeRange );
 }
 
 void dogStep( Dog &d, float dt, double carS, float carX, float speed, bool may )

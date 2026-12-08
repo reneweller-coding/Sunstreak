@@ -1,0 +1,118 @@
+# The plants of the verge and the water. Beside the road, in the strip beyond the shoulder (to about 10 m from the road's
+# edge), the baker (src/World.cpp, src/Verge.cpp) bakes grass tufts, wild flowers, mounds of heather or lavender, ferns and
+# reeds: a few triangles each, swaying in the wind, more near the road than far from it, at most 300 to a chunk of 80 m.
+# None under snow, in towns, on a village's plots, on the shoulder, the pavements, the patches of the street and village
+# life or in the fields' crops; nothing of it is solid. At fresh water (a lake or a river bank, a river under a bridge,
+# a pond) the plants of the water stand along the bank and float on it: reeds, cattails, water lilies, lotus, papyrus.
+#
+#   NAME | WHERE | MONTHS | LOOK | SHARE [| OPTION ...]
+#
+# NAME is what a traveller calls it (free text). WHERE is written as in data/life.txt: fleet:NAME, country:NAME,
+# region:COUNTRY/REGION, place:NAME, all, -country:NAME; a line belongs everywhere any of its words fits. MONTHS is all, a
+# month (1 is January), a range (5-7; 11-2 goes round the year's end) or a list (3,4,10): the calendar's months, the same
+# in both hemispheres, so a line for the southern hemisphere names its own months. LOOK is a name of the table in
+# src/Verge.cpp: grass_green grass_lush grass_dry grass_brown grass_gold tuft_dry cotton_grass flowers_red flowers_blue
+# flowers_white flowers_yellow flowers_orange flowers_pink flowers_purple lupin_blue lupin_pink heather lavender_wild broom
+# scrub fern broadleaf (and, for fresh water) reeds cattails lilies lilies_pink lotus papyrus. SHARE is 0..1 how thickly
+# it grows (the shares of the lines that fit a place and month add up: one is a full verge, a desert has 0.4); the plants
+# of the lines of a place are picked by their shares. OPTIONs: wet (not in an arid climate), above=N and below=N (metres
+# above the sea), and the climate words dry (arid only), humid (tropical only), mild (temperate only), cool (cold only).
+
+# --- Everywhere: the grass of the season
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 3-5 | grass_lush | 0.55 | mild
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 6-8 | grass_green | 0.50 | mild
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 9-11 | grass_brown | 0.45 | mild
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 12,1,2 | grass_brown | 0.30 | mild
+grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 9-11 | grass_lush | 0.55 | mild
+grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 12,1,2 | grass_green | 0.50 | mild
+grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 3-5 | grass_brown | 0.45 | mild
+grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 6-8 | grass_brown | 0.30 | mild
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 6-9 | grass_green | 0.40 | cool
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 10-5 | grass_brown | 0.25 | cool
+grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 12-3 | grass_green | 0.40 | cool
+grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 4-11 | grass_brown | 0.25 | cool
+grass | all | all | grass_lush | 0.50 | humid
+dry tufts | all | all | tuft_dry | 0.35 | dry
+scrub | all | all | scrub | 0.12 | dry
+dry grass | all | all | grass_dry | 0.12 | dry
+
+# --- Europe and the north: the meadow flowers of early summer
+
+poppies | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN | 5-6 | flowers_red | 0.20 | mild
+cornflowers | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN | 5-7 | flowers_blue | 0.15 | mild
+daisies | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN, fleet:NORTH_AMERICA | 4-7 | flowers_white | 0.15 | mild
+buttercups | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN, fleet:NORTH_AMERICA | 4-6 | flowers_yellow | 0.15 | mild
+goldenrod | fleet:NORTH_AMERICA, country:ENGLAND, country:GERMANY, country:POLAND | 8-10 | flowers_yellow | 0.15 | mild
+clover | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN, fleet:NORTH_AMERICA, country:JAPAN, country:SOUTH KOREA, country:CHINA | 6-8 | flowers_pink | 0.10 | mild
+thistles | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN | 7-9 | flowers_purple | 0.08 | mild
+alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE D HUEZ | 6-8 | flowers_yellow | 0.15
+alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE D HUEZ | 6-8 | flowers_purple | 0.10
+alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE D HUEZ | 6-8 | flowers_white | 0.10
+
+# --- Lupins: Iceland, Scandinavia, New Zealand; bluebonnets in Texas; California poppies
+
+lupins | country:ICELAND | 6-8 | lupin_blue | 0.45
+lupins | country:ICELAND | 6-8 | lupin_pink | 0.10
+lupins | country:NORWAY, country:SWEDEN, country:FINLAND, country:DENMARK, country:GREENLAND | 6-7 | lupin_blue | 0.25
+lupins | country:NORWAY, country:SWEDEN, country:FINLAND | 6-7 | lupin_pink | 0.10
+lupins | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND | 5-7 | lupin_blue | 0.06
+lupins | country:NEW ZEALAND | 11-1 | lupin_blue | 0.35
+lupins | country:NEW ZEALAND | 11-1 | lupin_pink | 0.15
+bluebonnets | region:USA/TEXAS | 3-4 | lupin_blue | 0.40
+paintbrush | region:USA/TEXAS | 3-5 | flowers_red | 0.15
+California poppies | region:USA/CALIFORNIA | 2-5 | flowers_orange | 0.35
+lupins | region:USA/CALIFORNIA | 3-5 | lupin_blue | 0.10
+wildflowers | region:USA/ARIZONA, region:USA/NEVADA, region:USA/UTAH, region:USA/NEW MEXICO | 3-5 | flowers_orange | 0.12 | dry
+fireweed | region:USA/ALASKA, region:CANADA/YUKON, region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, region:USA/OREGON, region:USA/MONTANA | 7-8 | flowers_pink | 0.20
+wildflowers | place:NAMAQUALAND | 8-9 | flowers_orange | 0.60
+wildflowers | place:NAMAQUALAND | 8-9 | flowers_white | 0.20
+wattle | country:AUSTRALIA | 8-10 | broom | 0.15
+
+# --- Heather in the late summer, wild lavender and broom of the Mediterranean
+
+heather | country:SCOTLAND, country:IRELAND, country:NORTHERN IRELAND, country:WALES | 8-9 | heather | 0.50
+heather | country:ENGLAND, place:LUNEBURG HEATH, country:NORWAY, country:DENMARK | 8-9 | heather | 0.35
+heather | place:LUNEBURG HEATH | 8-9 | heather | 0.30
+wild lavender | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:CROATIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:CYPRUS, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:ISRAEL, country:LEBANON, country:SYRIA, country:JORDAN, country:PALESTINE, country:TURKEY, region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | 5-7 | lavender_wild | 0.22
+broom | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:CROATIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:CYPRUS, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:ISRAEL, country:LEBANON, country:SYRIA, country:JORDAN, country:PALESTINE, country:TURKEY, region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | 4-6 | broom | 0.25
+rock rose | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:CROATIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:CYPRUS, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:ISRAEL, country:LEBANON, country:SYRIA, country:JORDAN, country:PALESTINE, country:TURKEY, region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | 4-6 | flowers_pink | 0.10
+scrub | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:CROATIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:CYPRUS, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:ISRAEL, country:LEBANON, country:SYRIA, country:JORDAN, country:PALESTINE, country:TURKEY, region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | all | scrub | 0.10
+
+# --- The dry grass of the savanna, the steppe and the semi-desert
+
+golden grass | country:KENYA, country:TANZANIA, country:UGANDA, country:ETHIOPIA, country:ZAMBIA, country:SOUTH SUDAN, country:SUDAN, country:RWANDA, country:BURUNDI, country:SOMALIA | 6-10 | grass_gold | 0.55
+golden grass | country:ZIMBABWE, country:BOTSWANA, country:NAMIBIA, country:MOZAMBIQUE, country:ANGOLA, country:MALAWI, country:SOUTH AFRICA, country:ESWATINI, country:LESOTHO | 5-10 | grass_gold | 0.55
+golden grass | country:MALI, country:NIGER, country:BURKINA FASO, country:SENEGAL, country:CHAD, country:NIGERIA, country:GHANA, country:BENIN, country:TOGO, country:CAMEROON, country:CENTRAL AFRICAN REPUBLIC, country:GAMBIA, country:GUINEA, country:IVORY COAST | 11-4 | grass_gold | 0.50
+golden grass | region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/QUEENSLAND | 5-10 | grass_gold | 0.50
+golden grass | country:INDIA, country:MYANMAR, country:LAOS, country:CAMBODIA, country:THAILAND | 2-5 | grass_gold | 0.35 | dry
+green grass | country:KENYA, country:TANZANIA, country:UGANDA, country:ETHIOPIA, country:ZAMBIA, country:ZIMBABWE, country:BOTSWANA, country:MOZAMBIQUE, country:ANGOLA, country:MALAWI | 11-4 | grass_lush | 0.50
+steppe grass | country:KAZAKHSTAN, country:MONGOLIA, country:UZBEKISTAN, country:TURKMENISTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:AFGHANISTAN, country:IRAN, country:IRAQ, country:MOLDOVA, country:UKRAINE, country:RUSSIA | 6-9 | grass_dry | 0.35
+steppe tufts | country:KAZAKHSTAN, country:MONGOLIA, country:UZBEKISTAN, country:TURKMENISTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:AFGHANISTAN, country:IRAN, country:IRAQ | all | tuft_dry | 0.35
+steppe tufts | region:CHINA/INNER MONGOLIA, region:CHINA/XINJIANG, region:CHINA/NINGXIA, region:CHINA/GANSU, region:CHINA/QINGHAI, region:CHINA/TIBET | all | tuft_dry | 0.35
+sage | region:USA/MONTANA, region:USA/WYOMING, region:USA/NEVADA, region:USA/UTAH, region:USA/IDAHO, region:USA/COLORADO | all | scrub | 0.25
+pampas grass | country:ARGENTINA, country:URUGUAY | 1-5 | grass_gold | 0.40
+patagonian tufts | place:PATAGONIA, place:PERITO MORENO, place:USHUAIA | all | tuft_dry | 0.40
+
+# --- Ferns and broad leaves in the rain forest, tundra and ferns in the cool and wet
+
+ferns | fleet:SOUTHEAST_ASIA, country:BRAZIL, country:COLOMBIA, country:ECUADOR, country:PERU, country:VENEZUELA, country:GUYANA, country:SURINAME, country:COSTA RICA, country:PANAMA, country:PAPUA NEW GUINEA, country:INDONESIA, country:MALAYSIA, country:CONGO, country:DR CONGO, country:GABON, country:CAMEROON, country:LIBERIA, country:SIERRA LEONE, country:MADAGASCAR, country:SRI LANKA, country:FIJI, country:SOLOMON ISLANDS, country:VANUATU, country:HAWAII, country:BELIZE, country:HONDURAS, country:GUATEMALA, country:NICARAGUA, country:BANGLADESH, region:INDIA/KERALA, region:INDIA/ASSAM, region:INDIA/MEGHALAYA, region:INDIA/ARUNACHAL PRADESH, region:AUSTRALIA/QUEENSLAND, region:MEXICO/CHIAPAS, region:MEXICO/TABASCO, region:MEXICO/QUINTANA ROO | all | fern | 0.30 | humid | wet
+broad leaves | fleet:SOUTHEAST_ASIA, country:BRAZIL, country:COLOMBIA, country:ECUADOR, country:PERU, country:VENEZUELA, country:GUYANA, country:SURINAME, country:COSTA RICA, country:PANAMA, country:PAPUA NEW GUINEA, country:INDONESIA, country:MALAYSIA, country:CONGO, country:DR CONGO, country:GABON, country:CAMEROON, country:LIBERIA, country:SIERRA LEONE, country:MADAGASCAR, country:SRI LANKA, country:FIJI, country:SOLOMON ISLANDS, country:VANUATU, country:HAWAII, country:BELIZE, country:HONDURAS, country:GUATEMALA, country:NICARAGUA, country:BANGLADESH, region:INDIA/KERALA, region:INDIA/ASSAM, region:INDIA/MEGHALAYA, region:INDIA/ARUNACHAL PRADESH, region:AUSTRALIA/QUEENSLAND, region:MEXICO/CHIAPAS, region:MEXICO/TABASCO, region:MEXICO/QUINTANA ROO | all | broadleaf | 0.30 | humid | wet
+ferns | country:NEW ZEALAND, country:SCOTLAND, country:IRELAND, country:NORTHERN IRELAND, country:WALES, country:JAPAN, country:TAIWAN, country:SOUTH KOREA | 5-10 | fern | 0.20 | mild
+ferns | region:USA/WASHINGTON, region:USA/OREGON, region:CANADA/BRITISH COLUMBIA, region:USA/NORTH CAROLINA, region:USA/TENNESSEE, region:USA/WEST VIRGINIA, region:ENGLAND/SOUTH WEST, country:NORWAY, country:SPAIN | 5-10 | fern | 0.15 | mild | wet
+bracken | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:GERMANY, country:FRANCE | 7-10 | fern | 0.12 | mild | wet
+cotton grass | country:ICELAND, country:NORWAY, country:SWEDEN, country:FINLAND, country:RUSSIA, country:GREENLAND, country:ALASKA, country:CANADA, country:SCOTLAND, country:MONGOLIA | 6-8 | cotton_grass | 0.35 | cool
+cotton grass | region:USA/ALASKA, region:CANADA/YUKON, region:CANADA/NUNAVUT, region:CANADA/NEWFOUNDLAND AND LABRADOR | 6-8 | cotton_grass | 0.40
+
+# --- At fresh water: reeds, cattails, water lilies, lotus, papyrus (lakes, rivers, ponds, the rivers under bridges)
+
+reeds | all | all | reeds | 0.55
+cattails | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:LATIN, fleet:EAST_ASIA | 5-11 | cattails | 0.35 | mild
+cattails | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:EAST_ASIA | 6-9 | cattails | 0.30 | cool
+water lilies | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:LATIN | 5-9 | lilies | 0.35 | mild
+water lilies | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:OCEANIA | 6-8 | lilies_pink | 0.15 | mild
+water lilies | fleet:AFRICA, fleet:LATIN, fleet:ISLANDS, fleet:OCEANIA | all | lilies | 0.30 | humid
+lotus | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | all | lotus | 0.40
+lotus | fleet:EAST_ASIA | 6-9 | lotus | 0.40
+lotus | country:AUSTRALIA | 11-3 | lotus | 0.15 | humid
+papyrus | country:EGYPT | all | papyrus | 0.50
+papyrus | country:KENYA, country:UGANDA, country:TANZANIA, country:ETHIOPIA, country:RWANDA, country:BURUNDI, country:SUDAN, country:SOUTH SUDAN, country:ZAMBIA, country:DR CONGO, country:MALAWI | all | papyrus | 0.45

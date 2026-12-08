@@ -1,0 +1,118 @@
+# The crops of the fields. Where a place has fields (the data's "fields" step: the stripes of colour on the land
+# beside the road), the fields nearest the road (to about 40 m beyond the shoulder) carry the crop of the country and the
+# month as low blocks or rows with a top and a side of their own (a field is a few quads, not thousands of plants), with a
+# row of single plants along the road side where that shows what it is (maize, sunflowers). A field's crop is picked by
+# the shares of the lines that fit the place and month; what the shares leave out of one stays as flat colour. Stubble
+# carries round or square bales, conical haystacks on poles or rice straw stacks. Where a scene of data/life.txt
+# brings its own crop (paddies, tea, cane, cotton, hay, grapes) the field keeps off its patch. None of it is solid.
+#
+#   CROP | WHERE | MONTHS | LOOK | SHARE [| OPTION ...]
+#
+# CROP is what a traveller calls it (free text). WHERE, MONTHS and the OPTIONs are written as in data/verge.txt (fleet:,
+# country:, region:COUNTRY/REGION, place:, all, -country:; months 1 to 12 as a list or a range, 11-2 round the year's end;
+# wet, above=N, below=N, dry, humid, mild, cool). The months are the calendar's, the same in both hemispheres: a line for
+# the southern hemisphere names its own. LOOK is a name of the table in src/Verge.cpp: ploughed wheat_green wheat barley
+# stubble stubble_round stubble_square stubble_haystacks stubble_straw maize_young maize maize_dry sunflowers
+# sunflowers_dry rapeseed lavender tulips vines vines_autumn vines_bare olives agave oil_palms bananas millet sorghum soya
+# soya_ripe potatoes meadow. SHARE is 0..1 the share of the fields.
+
+# --- The wheat belt of Europe, North America and the East: green in spring, golden in summer, stubble and bales after
+winter wheat | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:IRAN, country:KAZAKHSTAN, country:JAPAN, country:SOUTH KOREA, country:CHINA | 3-5 | wheat_green | 0.35
+wheat | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:IRAN, country:KAZAKHSTAN, country:JAPAN, country:SOUTH KOREA, country:CHINA | 6-7 | wheat | 0.30
+barley | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:IRAN, country:KAZAKHSTAN, country:JAPAN, country:SOUTH KOREA, country:CHINA | 6-7 | barley | 0.20
+late wheat | fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:GERMANY, country:POLAND, country:DENMARK, country:SWEDEN, country:NORWAY, country:FINLAND | 8 | wheat | 0.20
+stubble with round bales | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA, fleet:EASTERN | 7-9 | stubble_round | 0.22
+stubble with square bales | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA | 7-9 | stubble_square | 0.12
+stubble | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:IRAN, country:KAZAKHSTAN, country:JAPAN, country:SOUTH KOREA, country:CHINA | 7-10 | stubble | 0.20
+haystacks | country:ROMANIA, country:BULGARIA, country:SERBIA, country:BOSNIA, country:MONTENEGRO, country:NORTH MACEDONIA, country:ALBANIA, country:KOSOVO, country:MOLDOVA, country:SLOVENIA, country:CROATIA, country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:UKRAINE, country:SLOVAKIA, country:HUNGARY, country:POLAND | 7-10 | stubble_haystacks | 0.30
+haystacks | region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, region:ITALY/FRIULI VENEZIA GIULIA | 7-10 | stubble_haystacks | 0.20
+ploughed land | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:IRAN, country:KAZAKHSTAN, country:JAPAN, country:SOUTH KOREA, country:CHINA | 10-3 | ploughed | 0.40
+ploughed land | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:IRAN, country:KAZAKHSTAN, country:JAPAN, country:SOUTH KOREA, country:CHINA | 4 | ploughed | 0.20
+pasture | fleet:BRITISH, country:NETHERLANDS, country:DENMARK, country:BELGIUM, country:SWITZERLAND, country:AUSTRIA, country:LUXEMBOURG | 4-10 | meadow | 0.35 | mild
+
+# --- Maize, sunflowers, rapeseed, soya, potatoes
+young maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 5-6 | maize_young | 0.15
+maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 7-9 | maize | 0.25
+ripe maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 10 | maize_dry | 0.20
+sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN | 7-8 | sunflowers | 0.30
+sunflowers | country:UKRAINE | 7-8 | sunflowers | 0.25
+ripe sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN | 9 | sunflowers_dry | 0.30
+ripe sunflowers | country:UKRAINE | 9 | sunflowers_dry | 0.25
+sunflowers | country:ARGENTINA, country:URUGUAY | 1-2 | sunflowers | 0.30
+ripe sunflowers | country:ARGENTINA, country:URUGUAY | 3 | sunflowers_dry | 0.30
+rapeseed | country:GERMANY, country:ENGLAND, country:SCOTLAND, country:WALES, country:FRANCE, country:POLAND, country:CZECHIA, country:DENMARK, country:UKRAINE, country:ROMANIA, country:LITHUANIA, country:LATVIA, country:ESTONIA, country:SWEDEN, country:BELGIUM, country:NETHERLANDS, country:SLOVAKIA, country:HUNGARY, country:BULGARIA | 4-5 | rapeseed | 0.30
+canola | country:CANADA | 7-8 | rapeseed | 0.40
+rapeseed | country:CHINA | 3-4 | rapeseed | 0.30
+rapeseed | region:CHINA/QINGHAI | 7-8 | rapeseed | 0.50
+rapeseed | country:AUSTRALIA | 8-10 | rapeseed | 0.25
+rapeseed | place:JEJU | 3-4 | rapeseed | 0.60
+soya | country:USA, country:CANADA | 6-8 | soya | 0.20
+ripe soya | country:USA, country:CANADA | 9-10 | soya_ripe | 0.25
+soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY | 12-3 | soya | 0.45
+ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY | 3-5 | soya_ripe | 0.40
+soya | country:CHINA | 6-9 | soya | 0.15
+potatoes | country:IRELAND, country:NORTHERN IRELAND, country:ENGLAND, country:SCOTLAND, country:GERMANY, country:POLAND, country:BELARUS, country:RUSSIA, country:NETHERLANDS, country:BELGIUM, country:DENMARK, country:LITHUANIA, country:LATVIA, country:ESTONIA | 6-9 | potatoes | 0.20
+potatoes | region:CANADA/PRINCE EDWARD ISLAND, region:USA/IDAHO, region:USA/MAINE | 6-9 | potatoes | 0.35
+potatoes | country:PERU, country:BOLIVIA, country:ECUADOR, country:COLOMBIA | 11-4 | potatoes | 0.30 | above=2000
+
+# --- The south of Europe and the Middle East: vines, olives, and the wheat that ripens early
+vines | region:FRANCE/BOURGOGNE-FRANCHE-COMTE, region:FRANCE/GRAND EST, region:FRANCE/NOUVELLE-AQUITAINE, region:FRANCE/OCCITANIE, region:FRANCE/PROVENCE, region:FRANCE/CENTRE-VAL DE LOIRE, region:FRANCE/AUVERGNE-RHONE-ALPES, region:ITALY/TUSCANY, region:ITALY/PIEDMONT, region:ITALY/VENETO, region:ITALY/EMILIA-ROMAGNA, region:ITALY/SICILY, region:ITALY/MARCHE, region:ITALY/UMBRIA, region:ITALY/ABRUZZO, region:ITALY/APULIA, region:SPAIN/LA RIOJA, region:SPAIN/CATALONIA, region:SPAIN/CASTILE-LA MANCHA, region:SPAIN/CASTILE AND LEON, region:SPAIN/VALENCIA, region:SPAIN/NAVARRE, region:SPAIN/ARAGON, region:GERMANY/RHINELAND-PALATINATE, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/BAVARIA, country:PORTUGAL, country:AUSTRIA, country:HUNGARY, country:GREECE, country:ROMANIA, country:BULGARIA, country:MOLDOVA, country:GEORGIA, country:ARMENIA, country:SLOVENIA, country:CROATIA, country:SWITZERLAND, region:USA/CALIFORNIA, region:USA/WASHINGTON, region:USA/OREGON | 5-8 | vines | 0.30
+vines in autumn colours | region:FRANCE/BOURGOGNE-FRANCHE-COMTE, region:FRANCE/GRAND EST, region:FRANCE/NOUVELLE-AQUITAINE, region:FRANCE/OCCITANIE, region:FRANCE/PROVENCE, region:FRANCE/CENTRE-VAL DE LOIRE, region:FRANCE/AUVERGNE-RHONE-ALPES, region:ITALY/TUSCANY, region:ITALY/PIEDMONT, region:ITALY/VENETO, region:ITALY/EMILIA-ROMAGNA, region:ITALY/SICILY, region:ITALY/MARCHE, region:ITALY/UMBRIA, region:ITALY/ABRUZZO, region:ITALY/APULIA, region:SPAIN/LA RIOJA, region:SPAIN/CATALONIA, region:SPAIN/CASTILE-LA MANCHA, region:SPAIN/CASTILE AND LEON, region:SPAIN/VALENCIA, region:SPAIN/NAVARRE, region:SPAIN/ARAGON, region:GERMANY/RHINELAND-PALATINATE, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/BAVARIA, country:PORTUGAL, country:AUSTRIA, country:HUNGARY, country:GREECE, country:ROMANIA, country:BULGARIA, country:MOLDOVA, country:GEORGIA, country:ARMENIA, country:SLOVENIA, country:CROATIA, country:SWITZERLAND, region:USA/CALIFORNIA, region:USA/WASHINGTON, region:USA/OREGON | 9-10 | vines_autumn | 0.30
+bare vines | region:FRANCE/BOURGOGNE-FRANCHE-COMTE, region:FRANCE/GRAND EST, region:FRANCE/NOUVELLE-AQUITAINE, region:FRANCE/OCCITANIE, region:FRANCE/PROVENCE, region:FRANCE/CENTRE-VAL DE LOIRE, region:FRANCE/AUVERGNE-RHONE-ALPES, region:ITALY/TUSCANY, region:ITALY/PIEDMONT, region:ITALY/VENETO, region:ITALY/EMILIA-ROMAGNA, region:ITALY/SICILY, region:ITALY/MARCHE, region:ITALY/UMBRIA, region:ITALY/ABRUZZO, region:ITALY/APULIA, region:SPAIN/LA RIOJA, region:SPAIN/CATALONIA, region:SPAIN/CASTILE-LA MANCHA, region:SPAIN/CASTILE AND LEON, region:SPAIN/VALENCIA, region:SPAIN/NAVARRE, region:SPAIN/ARAGON, region:GERMANY/RHINELAND-PALATINATE, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/BAVARIA, country:PORTUGAL, country:AUSTRIA, country:HUNGARY, country:GREECE, country:ROMANIA, country:BULGARIA, country:MOLDOVA, country:GEORGIA, country:ARMENIA, country:SLOVENIA, country:CROATIA, country:SWITZERLAND, region:USA/CALIFORNIA, region:USA/WASHINGTON, region:USA/OREGON | 11-4 | vines_bare | 0.30
+vines | country:SOUTH AFRICA, region:ARGENTINA/MENDOZA, region:ARGENTINA/SAN JUAN, region:ARGENTINA/SALTA, country:CHILE, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/VICTORIA, place:BAROSSA VALLEY, place:MENDOZA, country:NEW ZEALAND | 11-2 | vines | 0.30
+vines in autumn colours | country:SOUTH AFRICA, region:ARGENTINA/MENDOZA, region:ARGENTINA/SAN JUAN, region:ARGENTINA/SALTA, country:CHILE, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/VICTORIA, place:BAROSSA VALLEY, place:MENDOZA, country:NEW ZEALAND | 3-4 | vines_autumn | 0.30
+bare vines | country:SOUTH AFRICA, region:ARGENTINA/MENDOZA, region:ARGENTINA/SAN JUAN, region:ARGENTINA/SALTA, country:CHILE, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/VICTORIA, place:BAROSSA VALLEY, place:MENDOZA, country:NEW ZEALAND | 5-10 | vines_bare | 0.30
+lavender | region:FRANCE/PROVENCE | 6-8 | lavender | 0.45
+lavender | place:FURANO FIELDS | 7-8 | lavender | 0.45
+lavender | region:SPAIN/CASTILE-LA MANCHA | 7-8 | lavender | 0.10
+lavender | country:BULGARIA | 6-7 | lavender | 0.15
+tulips | country:NETHERLANDS | 4-5 | tulips | 0.60
+olive groves | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:TURKEY, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CROATIA, country:CYPRUS, country:ISRAEL, country:PALESTINE, country:JORDAN, country:LEBANON, country:SYRIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:LIBYA | all | olives | 0.30
+wheat | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CYPRUS, country:ISRAEL, country:SYRIA, country:LEBANON, country:JORDAN, country:PALESTINE, country:LIBYA, country:MALTA, country:ALBANIA, country:CROATIA, country:MONTENEGRO | 5-6 | wheat | 0.30
+green wheat | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CYPRUS, country:ISRAEL, country:SYRIA, country:LEBANON, country:JORDAN, country:PALESTINE, country:LIBYA, country:MALTA, country:ALBANIA, country:CROATIA, country:MONTENEGRO | 1-4 | wheat_green | 0.35
+stubble | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CYPRUS, country:ISRAEL, country:SYRIA, country:LEBANON, country:JORDAN, country:PALESTINE, country:LIBYA, country:MALTA, country:ALBANIA, country:CROATIA, country:MONTENEGRO | 7-9 | stubble_round | 0.25
+ploughed land | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CYPRUS, country:ISRAEL, country:SYRIA, country:LEBANON, country:JORDAN, country:PALESTINE, country:LIBYA, country:MALTA, country:ALBANIA, country:CROATIA, country:MONTENEGRO | 10-12 | ploughed | 0.40
+
+# --- The Nile, the Sahel, East Africa
+wheat | country:EGYPT | 4-5 | wheat | 0.30
+green wheat | country:EGYPT | 11-3 | wheat_green | 0.40
+maize | country:EGYPT | 6-9 | maize | 0.30
+ploughed land | country:EGYPT | 10 | ploughed | 0.30
+millet | country:MALI, country:NIGER, country:BURKINA FASO, country:SENEGAL, country:CHAD, country:NIGERIA, country:SUDAN, country:MAURITANIA, country:GAMBIA, country:GUINEA, country:ETHIOPIA | 8-10 | millet | 0.40
+sorghum | country:ETHIOPIA, country:SUDAN, country:MALI, country:NIGER, country:NIGERIA, country:KENYA, country:TANZANIA, country:BURKINA FASO, country:CHAD, country:SOUTH SUDAN, country:UGANDA | 9-11 | sorghum | 0.25
+stubble | country:MALI, country:NIGER, country:BURKINA FASO, country:SENEGAL, country:CHAD, country:NIGERIA, country:SUDAN, country:ETHIOPIA, country:KENYA, country:TANZANIA, country:UGANDA | 11-12 | stubble | 0.30
+ploughed land | country:MALI, country:NIGER, country:BURKINA FASO, country:SENEGAL, country:CHAD, country:NIGERIA, country:SUDAN, country:ETHIOPIA, country:KENYA, country:TANZANIA, country:UGANDA | 1-6 | ploughed | 0.30
+maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, country:BURUNDI, country:MALAWI, country:ZAMBIA, country:ZIMBABWE, country:ESWATINI, country:MOZAMBIQUE, country:ETHIOPIA, country:SOUTH AFRICA, country:LESOTHO, country:NAMIBIA | 1-4 | maize | 0.35
+ripe maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, country:BURUNDI, country:MALAWI, country:ZAMBIA, country:ZIMBABWE, country:ESWATINI, country:MOZAMBIQUE, country:ETHIOPIA, country:SOUTH AFRICA, country:LESOTHO, country:NAMIBIA | 5-6 | maize_dry | 0.30
+young maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, country:BURUNDI, country:MALAWI, country:ZAMBIA, country:ZIMBABWE, country:ESWATINI, country:MOZAMBIQUE, country:ETHIOPIA, country:SOUTH AFRICA, country:LESOTHO, country:NAMIBIA | 11-12 | maize_young | 0.30
+
+# --- The tropics: oil palms, bananas, agave
+oil palms | country:MALAYSIA, country:INDONESIA, country:THAILAND, country:PAPUA NEW GUINEA, country:NIGERIA, country:GHANA, country:IVORY COAST, country:COLOMBIA, country:ECUADOR, country:COSTA RICA, country:CAMEROON, country:DR CONGO, country:CONGO, country:GABON, country:HONDURAS, country:GUATEMALA, country:SIERRA LEONE, country:LIBERIA, country:BENIN | all | oil_palms | 0.35 | humid | wet
+bananas | country:ECUADOR, country:COSTA RICA, country:COLOMBIA, country:PHILIPPINES, country:UGANDA, country:RWANDA, country:BURUNDI, country:TANZANIA, country:BRAZIL, country:DOMINICAN REPUBLIC, country:JAMAICA, country:HONDURAS, country:GUATEMALA, country:PANAMA, country:CAMEROON, country:MAURITIUS, country:FIJI, country:SAINT LUCIA, country:SAINT VINCENT, country:DOMINICA, country:HAITI, country:CUBA, country:NICARAGUA, country:MADAGASCAR, country:SRI LANKA, country:VIETNAM, country:LAOS, country:THAILAND, country:INDONESIA | all | bananas | 0.30 | humid | wet
+bananas | region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/KARNATAKA, region:INDIA/MAHARASHTRA | all | bananas | 0.25 | wet
+blue agave | region:MEXICO/JALISCO, place:AGAVE FIELDS | all | agave | 0.70
+blue agave | country:MEXICO | all | agave | 0.10 | dry
+
+# --- South and East Asia: the winter wheat of the Punjab, maize, millet; the south's own crops are the scenes of data/life.txt
+winter wheat | region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, region:INDIA/RAJASTHAN, region:INDIA/MADHYA PRADESH, country:PAKISTAN, country:AFGHANISTAN, country:NEPAL | 11-2 | wheat_green | 0.40
+wheat | region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, region:INDIA/RAJASTHAN, region:INDIA/MADHYA PRADESH, country:PAKISTAN, country:AFGHANISTAN, country:NEPAL | 3-4 | wheat | 0.40
+stubble with straw | region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, country:PAKISTAN, country:BANGLADESH, country:CHINA, country:VIETNAM, country:THAILAND, country:JAPAN, country:SOUTH KOREA, country:MYANMAR, country:CAMBODIA, country:INDONESIA, country:PHILIPPINES | 5-6 | stubble_straw | 0.25
+stubble with straw | region:CHINA/ANHUI, region:CHINA/JIANGXI, region:CHINA/JIANGSU, region:CHINA/ZHEJIANG, region:CHINA/HUNAN, region:CHINA/HUBEI, region:CHINA/GUANGXI, region:CHINA/SICHUAN, country:JAPAN, country:SOUTH KOREA, country:VIETNAM, country:THAILAND | 10-12 | stubble_straw | 0.25
+millet | region:INDIA/RAJASTHAN, region:INDIA/GUJARAT, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, region:INDIA/TAMIL NADU, region:INDIA/ANDHRA PRADESH, region:INDIA/TELANGANA | 8-10 | millet | 0.30
+maize | region:INDIA/BIHAR, region:INDIA/KARNATAKA, region:INDIA/ANDHRA PRADESH, country:THAILAND, country:INDONESIA, country:VIETNAM, country:LAOS | 7-9 | maize | 0.20
+ploughed land | country:INDIA, country:PAKISTAN, country:BANGLADESH, country:NEPAL, country:SRI LANKA, country:THAILAND, country:VIETNAM, country:LAOS, country:CAMBODIA, country:MYANMAR, country:INDONESIA, country:PHILIPPINES, country:MALAYSIA, country:JAPAN, country:SOUTH KOREA, country:CHINA | all | ploughed | 0.20
+
+# --- The southern hemisphere
+winter wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 6-10 | wheat_green | 0.35
+wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 11-12 | wheat | 0.35
+barley | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 11-12 | barley | 0.20
+stubble with round bales | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 12-3 | stubble_round | 0.30
+stubble | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 1-4 | stubble | 0.25
+ploughed land | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, country:BRAZIL, country:PARAGUAY, country:NEW ZEALAND | 4-5 | ploughed | 0.40
+maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, country:BOLIVIA, country:PERU, country:COLOMBIA, country:ECUADOR | 1-3 | maize | 0.30
+ripe maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, country:BOLIVIA, country:PERU, country:COLOMBIA, country:ECUADOR | 4-5 | maize_dry | 0.25
+young maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY | 11-12 | maize_young | 0.20
+
+# --- Everywhere: what a field is when nothing else of its country fits
+ploughed land | all | all | ploughed | 0.20
+fallow | all | 5-9 | meadow | 0.20 | mild

@@ -81,6 +81,7 @@ void WalkwayMap::clear()
     m_ways.clear();
     m_zebras.clear();
     m_chunks.clear();
+    m_synced = false;
 }
 
 void WalkwayMap::add( long index, const std::vector<Walkway> &walkways, const std::vector<Zebra> &zebras )
@@ -92,6 +93,16 @@ void WalkwayMap::add( long index, const std::vector<Walkway> &walkways, const st
 
 void WalkwayMap::sync( const std::deque<Chunk> &chunks )
 {
+    if ( !chunks.empty() && m_synced && chunks.front().m_index == m_firstIndex && chunks.back().m_index == m_lastIndex &&
+         chunks.size() == m_count )
+        return;
+    m_synced = !chunks.empty();
+    if ( m_synced )
+    {
+        m_firstIndex = chunks.front().m_index;
+        m_lastIndex = chunks.back().m_index;
+        m_count = chunks.size();
+    }
     std::set<long> have;
     for ( const Chunk &c : chunks )
     {
@@ -165,6 +176,12 @@ bool Pedestrians::carThreat( const PlayerCar &car, double s ) const
     return car.m_speed > 3.0f && d < std::max( 180.0, 4.5 * static_cast<double>( car.m_speed ) );
 }
 
+bool Pedestrians::crossBlocked( const PlayerCar &car, double s ) const
+{
+    const double d = s - car.m_s;
+    return d > -6.0 && d < 15.0;
+}
+
 Walker *Pedestrians::add( const Track &track, double s, int side, float frac, WalkerStateE state, uint64_t seed,
                           const PedestrianWorld &world, uint8_t ride )
 {
@@ -216,17 +233,24 @@ Walker *Pedestrians::add( const Track &track, double s, int side, float frac, Wa
     return &m_walkers.back();
 }
 
-void Pedestrians::spawn( const Track &track, double from, double to, const PedestrianWorld &world )
+double Pedestrians::spawn( const Track &track, double from, double to, const PedestrianWorld &world )
 {
-    if ( world.m_storm || world.m_sand ) return;
+    if ( world.m_storm || world.m_sand ) return from;
     // A tenth are about at night, fewer in the rain.
     const float mult = ( 1.0f - 0.9f * clampf( world.m_dark, 0.0f, 1.0f ) ) * ( 1.0f - 0.45f * clampf( world.m_rain, 0.0f, 1.0f ) );
     const long  j0 = static_cast<long>( std::floor( from / SegmentLength ) ),
                 j1 = static_cast<long>( std::floor( to / SegmentLength ) );
-    for ( long j = j0; j < j1; ++j )
+    double reached = to;
+    for ( long j = j0; j < j1 && reached == to; ++j )
+    {
+        if ( m_walkers.size() >= PedestrianMax )
+        {
+            // The cap: the cells from here on have not had their people.
+            reached = std::max( from, static_cast<double>( j ) * SegmentLength );
+            break;
+        }
         for ( int side : { -1, 1 } )
         {
-            if ( m_walkers.size() >= PedestrianMax ) return;
             const Walkway *wk = m_ways.find( j, side );
             if ( !wk ) continue;
             const uint64_t key = hash64( m_seed * 0x9E3779B97F4A7C15ull + static_cast<uint64_t>( j ) * 2 + ( side > 0 ? 1 : 0 ) );
@@ -253,7 +277,7 @@ void Pedestrians::spawn( const Track &track, double from, double to, const Pedes
                 const uint8_t ride = lifeRider( lc, share );
                 size_t        riders = 0;
                 for ( const Walker &w : m_walkers ) riders += w.m_ride != RideNone ? 1 : 0;
-                if ( ride != RideNone && hashFloat( key, 10 ) < share && riders < PedestrianRiders )
+                if ( ride != RideNone && hashFloat( key, 10 ) < share && riders < PedestrianRiders && m_walkers.size() < PedestrianMax )
                     add( track, s0 + static_cast<double>( hashFloat( key, 1 ) ) * SegmentLength, side, hashFloat( key, 2 ), WalkerStateE::WALK,
                          key + 17, world, ride );
             }
@@ -266,14 +290,17 @@ void Pedestrians::spawn( const Track &track, double from, double to, const Pedes
                          WalkerStateE::STAND, key + static_cast<uint64_t>( k ) * 7919 + 1, world );
             }
         }
+    }
     // Some wait at the kerb of a zebra crossing.
     for ( const Zebra &z : m_ways.zebras() )
     {
-        if ( z.m_s < from || z.m_s >= to ) continue;
+        if ( z.m_s < from || z.m_s >= reached ) continue;
         const uint64_t key = hash64( m_seed ^ static_cast<uint64_t>( std::llround( z.m_s ) ) );
         for ( int side : { -1, 1 } )
         {
             if ( hashFloat( key, static_cast<uint64_t>( side + 2 ) ) >= 0.75f * mult ) continue;
+            // Only where the pavement across exists, else they could not cross.
+            if ( !m_ways.find( static_cast<long>( std::floor( z.m_s / SegmentLength ) ), -side ) ) continue;
             const int n = hashFloat( key, static_cast<uint64_t>( side + 5 ) ) < 0.35f ? 2 : 1;
             for ( int k = 0; k < n && m_walkers.size() < PedestrianMax; ++k )
             {
@@ -283,6 +310,7 @@ void Pedestrians::spawn( const Track &track, double from, double to, const Pedes
             }
         }
     }
+    return reached;
 }
 
 void Pedestrians::knock( Walker &p, const Track &track, const PlayerCar &car )
@@ -331,6 +359,9 @@ void Pedestrians::step( Walker &p, float dt, const Track &track, const PlayerCar
             // Sliding to a stop.
             const float k = std::max( 0.0f, 1.0f - 3.5f * dt );
             p.m_vel = Vector3{ p.m_vel.x * k, 0.0f, p.m_vel.z * k };
+            // It slides up to eight metres: the ground under it, not the height of the knock.
+            p.m_pose.m_pos.m_y = roadPose( track, p.m_s + static_cast<double>( Vector3DotProduct( p.m_vel, p.m_pose.m_forward ) * dt ),
+                                           p.m_x, 0.0f ).m_pos.m_y + static_cast<double>( p.m_lift ) + 0.15;
         }
         p.m_pose.m_pos.m_x += static_cast<double>( p.m_vel.x * dt );
         if ( p.m_state == WalkerStateE::TUMBLE ) p.m_pose.m_pos.m_y += static_cast<double>( p.m_vel.y * dt );
@@ -433,7 +464,7 @@ void Pedestrians::step( Walker &p, float dt, const Track &track, const PlayerCar
             p.m_state = WalkerStateE::WALK;
             p.m_yawTo = p.m_dir > 0 ? 0.0f : PI;
         }
-        else if ( p.m_timer < 23.5f && !carThreat( car, p.m_s ) )
+        else if ( p.m_timer < 23.5f && !carThreat( car, p.m_s ) && !crossBlocked( car, p.m_s ) )
         {
             p.m_state = WalkerStateE::CROSS;
             p.m_xTo = -static_cast<float>( p.m_side ) * ( p.m_edge + CrossingBase );
@@ -480,7 +511,10 @@ void Pedestrians::step( Walker &p, float dt, const Track &track, const PlayerCar
         p.m_lift += 0.22f * std::sin( PI * clampf( p.m_jump / 0.35f, 0.0f, 1.0f ) );
     }
     // Turning round takes a moment.
-    p.m_yaw += clampf( wrapPi( p.m_yawTo - p.m_yaw ), -7.0f * dt, 7.0f * dt );
+    float turn = wrapPi( p.m_yawTo - p.m_yaw );
+    // A rider (and the cart behind) turns round away from the road, so that nothing sweeps over the tarmac.
+    if ( p.m_ride != RideNone && std::abs( turn ) > 2.0f ) turn = static_cast<float>( p.m_side ) * std::abs( turn );
+    p.m_yaw = wrapPi( p.m_yaw + clampf( turn, -7.0f * dt, 7.0f * dt ) );
     if ( v > 0.0f )
     {
         p.m_phase += v * dt * CrossingRate;
@@ -512,8 +546,8 @@ void Pedestrians::update( float dt, const Track &track, const PlayerCar &car, Pe
     m_lastS = car.m_s;
     const double to = std::floor( ( car.m_s + PedestrianAhead ) / SegmentLength ) * SegmentLength;
     const double from = std::max( m_filledTo, std::floor( ( car.m_s - PedestrianBehind ) / SegmentLength ) * SegmentLength );
-    if ( to > from ) spawn( track, from, to, world );
-    m_filledTo = std::max( m_filledTo, to );
+    if ( to > from ) m_filledTo = std::max( m_filledTo, spawn( track, from, to, world ) );
+    else m_filledTo = std::max( m_filledTo, to );
 
     for ( Walker &p : m_walkers ) step( p, dt, track, car, mode, ev );
     // Out of the storm, and out of range.
@@ -522,7 +556,7 @@ void Pedestrians::update( float dt, const Track &track, const PlayerCar &car, Pe
                    [&]( const Walker &p )
                    {
                        const double d = p.m_s - car.m_s;
-                       return d < -PedestrianBehind - 10.0 || d > PedestrianAhead + 80.0 || ( shelter && std::abs( d ) > 80.0 );
+                       return d < -PedestrianBehind - 10.0 || d > PedestrianAhead + 80.0 || ( shelter && std::abs( d ) > 25.0 );
                    } );
 }
 

@@ -23,6 +23,7 @@
 #include "Spectacle.h"
 #include "Track.h"
 #include "Train.h"
+#include "Verge.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -1667,6 +1668,41 @@ int main()
                        for ( const Walker &w : zebra.m_walkers ) crossed += w.m_state == WalkerStateE::CROSS ? 1 : 0;
                    } );
             check( crossed > 0, "people cross at a zebra crossing while the car stands" );
+            {   // A car standing 10 m before the zebra: nobody sets out across it.
+                Pedestrians near;
+                near.reset( 9, 1480.0 );
+                near.m_ways.add( 0, ways, zebras );
+                int started = 0;
+                drive( near, PedestriansE::ON, day, 1490.0, 0.0f, 1200,
+                       [&]( const PedestrianEvents & )
+                       {
+                           for ( const Walker &w : near.m_walkers )
+                               started += w.m_state == WalkerStateE::CROSS && std::abs( w.m_s - 1500.0 ) < 3.0 ? 1 : 0;
+                       } );
+                check( started == 0, "nobody starts to cross with the car standing 10 m before the zebra" );
+            }
+            {   // The spawn refills after a storm and after the cap.
+                Pedestrians again;
+                again.reset( 5, 1000.0 );
+                again.m_ways.add( 0, ways, zebras );
+                PedestrianEvents ev;
+                car.m_s = 1000.0;
+                car.m_speed = 0.0f;
+                again.update( dt, t, car, PedestriansE::ON, storm, ev );
+                const int inStorm = again.m_spawned;
+                again.update( dt, t, car, PedestriansE::ON, day, ev );
+                check( inStorm == 0 && again.m_spawned > 5, "the street fills in after a storm has passed" );
+                Pedestrians capped;
+                capped.reset( 5, 1000.0 );
+                capped.m_ways.add( 0, ways, zebras );
+                for ( int i = 0; i < static_cast<int>( PedestrianMax ); ++i ) capped.add( t, 1000.0 + 3.0 * i, 1, 0.5f, WalkerStateE::STAND, 90 + i, day );
+                const double reached = capped.spawn( t, 1000.0, 1300.0, day );
+                capped.m_walkers.clear();
+                const int before = capped.m_spawned;
+                const double rest = capped.spawn( t, reached, 1300.0, day );
+                check( reached < 1300.0 && rest == 1300.0 && capped.m_spawned > before,
+                       "the cells that met the cap get their people when there is room again" );
+            }
             // A car on the pavement: they jump aside (ON), or are knocked over (CAN BE HIT).
             int jumps = 0, knocked = 0, alive = 0;
             for ( PedestriansE mode : { PedestriansE::ON, PedestriansE::CAN_BE_HIT } )
@@ -1679,7 +1715,7 @@ int main()
                 check( w != nullptr, "a person can be put on a pavement" );
                 car.m_x = x;
                 int hit = 0, jump = 0;
-                drive( one, mode, storm, 1385.0, 15.0f, 90,
+                drive( one, mode, storm, 1385.0, 15.0f, 60,
                        [&]( const PedestrianEvents &ev )
                        {
                            hit += ev.m_hits;
@@ -1698,6 +1734,126 @@ int main()
             std::printf( "      car on the pavement: %d jump(s) with ON, %d knocked over with CAN BE HIT\n", jumps, knocked );
             check( jumps > 0 && alive == 1 && knocked == 1, "a hit happens only with CAN BE HIT" );
         }
+    }
+    {   // The roadside's plants and crops: data/verge.txt and data/crops.txt, where each grows, the caps.
+        check( cropErrors() == 0 && vergeErrors() == 0 && cropLines().size() > 60 && vergeLines().size() > 60,
+               "data/crops.txt and data/verge.txt read without errors" );
+        auto ctxOf = [&]( const char *country, const char *region, ClimateE climate, float altitude = 0.0f )
+        {
+            const CountryInfo &ci = countryInfo( country );
+            LifeContext        ctx;
+            ctx.m_country = country;
+            ctx.m_region = region;
+            ctx.m_fleet = ci.m_fleet;
+            ctx.m_climate = climate;
+            ctx.m_altitude = altitude;
+            return ctx;
+        };
+        // What grows (by the name of its look) at a place in a month; the lines' shares.
+        auto grows = [&]( const std::vector<PlantLine> &lines, const LifeContext &ctx, int month, bool water, const char *look )
+        {
+            const PlantChoice ch = plantsFor( lines, ctx, month, water );
+            for ( const PlantLine *l : ch.m_lines )
+                if ( std::string( l->m_crop ? cropLooks()[static_cast<size_t>( l->m_look )].m_name
+                                            : plantLooks()[static_cast<size_t>( l->m_look )].m_name ) == look )
+                    return true;
+            return false;
+        };
+        // Every place with fields gets a crop or bare earth in every month.
+        int  places = 0, empty = 0;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !d.m_country || d.m_underwater || !( d.m_surface.m_fields > 0.0f ) ) continue;
+            ++places;
+            LifeContext ctx = ctxOf( d.m_country, d.m_region, d.m_climate, d.m_altitude );
+            ctx.m_place = d.m_name;
+            for ( int m = 0; m < 12; ++m )
+                if ( plantsFor( cropLines(), ctx, m, false ).m_total <= 0.0f ) ++empty;
+        }
+        std::printf( "      %d places have fields; %d place-months without a crop\n", places, empty );
+        check( places > 60 && empty == 0, "every place with fields gets a crop or bare earth in every month" );
+        const LifeContext spain = ctxOf( "SPAIN", "", ClimateE::TEMPERATE ), provence = ctxOf( "FRANCE", "PROVENCE", ClimateE::TEMPERATE ),
+                          dutch = ctxOf( "NETHERLANDS", "", ClimateE::TEMPERATE ), malay = ctxOf( "MALAYSIA", "", ClimateE::TROPICAL ),
+                          malayDry = ctxOf( "MALAYSIA", "", ClimateE::ARID ), norway = ctxOf( "NORWAY", "", ClimateE::COLD ),
+                          ukraine = ctxOf( "UKRAINE", "", ClimateE::TEMPERATE ), jalisco = ctxOf( "MEXICO", "JALISCO", ClimateE::ARID ),
+                          germany = ctxOf( "GERMANY", "BAVARIA", ClimateE::TEMPERATE ), france = ctxOf( "FRANCE", "BRITTANY", ClimateE::TEMPERATE );
+        bool never = true, ever = true;
+        for ( int m = 0; m < 12; ++m )
+        {
+            never = never && !grows( cropLines(), spain, m, false, "tulips" ) && !grows( cropLines(), norway, m, false, "sunflowers" ) &&
+                    !grows( cropLines(), malayDry, m, false, "oil_palms" ) && !grows( cropLines(), france, m, false, "agave" ) &&
+                    !grows( cropLines(), germany, m, false, "olives" ) && !grows( cropLines(), spain, m, false, "agave" );
+            if ( m <= 4 || m >= 8 ) never = never && !grows( cropLines(), provence, m, false, "lavender" );
+            if ( m >= 11 || m <= 1 ) never = never && !grows( cropLines(), france, m, false, "wheat" ) && !grows( cropLines(), france, m, false, "maize" );
+        }
+        ever = grows( cropLines(), provence, 6, false, "lavender" ) && grows( cropLines(), dutch, 3, false, "tulips" ) &&
+               grows( cropLines(), ukraine, 6, false, "sunflowers" ) && grows( cropLines(), malay, 5, false, "oil_palms" ) &&
+               grows( cropLines(), jalisco, 5, false, "agave" ) && grows( cropLines(), germany, 3, false, "rapeseed" ) &&
+               grows( cropLines(), france, 5, false, "wheat" ) && grows( cropLines(), france, 8, false, "stubble_round" ) &&
+               grows( cropLines(), france, 8, false, "maize" ) && grows( cropLines(), france, 0, false, "ploughed" ) &&
+               grows( cropLines(), spain, 1, false, "olives" );
+        check( never, "no crop where it does not belong: no tulips in Spain, no lavender in winter, no oil palms in the arid" );
+        check( ever, "lavender in Provence in July, tulips in April, sunflowers in Ukraine, agave in Jalisco, rapeseed in Germany in spring" );
+        const LifeContext iceland = ctxOf( "ICELAND", "", ClimateE::COLD ), scotland = ctxOf( "SCOTLAND", "", ClimateE::TEMPERATE ),
+                          texas = ctxOf( "USA", "TEXAS", ClimateE::ARID ), egypt = ctxOf( "EGYPT", "", ClimateE::ARID ),
+                          india = ctxOf( "INDIA", "KERALA", ClimateE::TROPICAL ), kenya = ctxOf( "KENYA", "", ClimateE::TROPICAL ),
+                          brazil = ctxOf( "BRAZIL", "", ClimateE::TROPICAL );
+        check( grows( vergeLines(), iceland, 6, false, "lupin_blue" ) && grows( vergeLines(), scotland, 7, false, "heather" ) &&
+                   grows( vergeLines(), texas, 3, false, "lupin_blue" ) && grows( vergeLines(), kenya, 7, false, "grass_gold" ) &&
+                   grows( vergeLines(), brazil, 5, false, "fern" ) && grows( vergeLines(), iceland, 6, false, "cotton_grass" ) &&
+                   grows( vergeLines(), france, 4, false, "flowers_red" ) && grows( vergeLines(), egypt, 5, true, "papyrus" ) &&
+                   grows( vergeLines(), india, 5, true, "lotus" ) && grows( vergeLines(), france, 6, true, "lilies" ) &&
+                   grows( vergeLines(), germany, 6, true, "cattails" ),
+               "lupins in Iceland, heather in Scotland, bluebonnets in Texas, golden grass in Kenya, ferns in Brazil, papyrus, lotus, lilies" );
+        check( !grows( vergeLines(), spain, 7, false, "heather" ) && !grows( vergeLines(), norway, 7, true, "papyrus" ) &&
+                   !grows( vergeLines(), scotland, 1, false, "flowers_red" ) && !grows( vergeLines(), iceland, 6, true, "lotus" ),
+               "no heather in Spain, no papyrus in Norway, no poppies in January" );
+        // The shapes are a few triangles each, and the scatter keeps to its rules.
+        size_t most = 0;
+        for ( size_t l = 0; l < plantLooks().size(); ++l )
+        {
+            MeshBuilder m;
+            plantAppend( m, static_cast<int>( l ), Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1 );
+            most = std::max( most, m.triangleCount() );
+        }
+        check( most > 0 && most <= 24, "every plant is a few triangles" );
+        bool keepsOff = true, near = true;
+        int  placed = 0, perChunk = 0;
+        {
+            VergeCell cell;
+            cell.m_seed = 7;
+            cell.m_choice = plantsFor( vergeLines(), france, 5, false );
+            cell.m_free = []( float u, float d ) { return !( u < 2.5f && d < 4.0f ); };   // a patch of a scene
+            std::vector<std::pair<float, float>> asked;
+            cell.m_ground = [&]( float u, float d )
+            {
+                asked.emplace_back( u, d );
+                return Vector3{ u, 0.0f, d };
+            };
+            int left = VergeMaxPlants;
+            for ( long j = 0; j < 32 && left > 0; ++j )
+            {
+                MeshBuilder m;
+                cell.m_segment = j;
+                const int n = vergeScatter( cell, m, left );
+                left -= n;
+                placed += n;
+            }
+            perChunk = placed;
+            for ( const auto &[u, d] : asked )
+            {
+                keepsOff = keepsOff && !( u < 2.5f && d < 4.0f ) && d >= VergeNear - 1e-4f;
+                near = near && d <= VergeReach + 1e-4f;
+            }
+            MeshBuilder none;
+            VergeCell   zero = cell;
+            zero.m_choice = PlantChoice{};
+            check( vergeScatter( zero, none, 10 ) == 0 && vergeScatter( cell, none, 0 ) == 0, "no plants where nothing grows or no room is left" );
+        }
+        std::printf( "      %d plants in 32 cells of a spring verge in France (cap %d)\n", placed, VergeMaxPlants );
+        check( placed > 40 && perChunk <= VergeMaxPlants && keepsOff && near,
+               "plants keep off the shoulder, the patches of the life scenes and stay within the verge, and the cap holds" );
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
         check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );
@@ -2077,6 +2233,8 @@ int main()
                 }
             check( outside && fast, "a running dog never comes inside the shoulder's outer edge and runs at 35 km/h at most" );
             check( ran && stops && stayed, "a dog runs three to six seconds when the car passes close at under 120 km/h, then stops; not for a faster car" );
+            check( !dogWakes( 5.0, 3.0f, 0.0f ) && !dogWakes( 5.0, 3.0f, 3.0f ) && dogWakes( 5.0, 3.0f, 8.0f ),
+                   "a standing car does not wake a dog" );
             // At most two run at once.
             Critters cr;
             cr.reset( 3, 0.0 );

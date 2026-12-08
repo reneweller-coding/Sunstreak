@@ -1,0 +1,606 @@
+/**
+ * @file Verge.cpp
+ * @brief Reading data/verge.txt and data/crops.txt, the plants' and crops' shapes, and the scatter of the verge.
+ * @author Rene Weller
+ */
+#include "Verge.h"
+
+#include "Data.h"
+#include "MathUtil.h"
+#include "Rng.h"
+
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <ctime>
+
+namespace sunstreak
+{
+
+namespace
+{
+
+int g_vergeErrors = 0;   ///< lines of data/verge.txt that did not parse
+int g_cropErrors = 0;    ///< lines of data/crops.txt that did not parse
+
+/** @brief The plant looks of the verge and the water (leaf, bloom, height, sway). */
+const std::vector<PlantLook> PlantTable = {
+    { "grass_green", PlantShapeE::TUFT, { 86, 140, 58, 255 }, { 124, 176, 76, 255 }, 0.45f, 0.5f },
+    { "grass_lush", PlantShapeE::TUFT, { 70, 152, 60, 255 }, { 132, 192, 82, 255 }, 0.55f, 0.5f },
+    { "grass_dry", PlantShapeE::TUFT, { 170, 150, 82, 255 }, { 206, 186, 112, 255 }, 0.45f, 0.5f },
+    { "grass_brown", PlantShapeE::TUFT, { 138, 106, 64, 255 }, { 174, 140, 86, 255 }, 0.4f, 0.5f },
+    { "grass_gold", PlantShapeE::TUFT, { 196, 160, 72, 255 }, { 232, 200, 108, 255 }, 0.95f, 0.7f },
+    { "tuft_dry", PlantShapeE::TUFT, { 150, 128, 88, 255 }, { 186, 162, 114, 255 }, 0.28f, 0.35f },
+    { "cotton_grass", PlantShapeE::TUFT, { 108, 128, 82, 255 }, { 248, 248, 240, 255 }, 0.35f, 0.5f },
+    { "flowers_red", PlantShapeE::FLOWERS, { 84, 138, 56, 255 }, { 218, 38, 30, 255 }, 0.5f, 0.6f },
+    { "flowers_blue", PlantShapeE::FLOWERS, { 84, 134, 60, 255 }, { 70, 100, 216, 255 }, 0.5f, 0.6f },
+    { "flowers_white", PlantShapeE::FLOWERS, { 84, 138, 56, 255 }, { 242, 242, 234, 255 }, 0.45f, 0.6f },
+    { "flowers_yellow", PlantShapeE::FLOWERS, { 84, 138, 56, 255 }, { 246, 210, 40, 255 }, 0.45f, 0.6f },
+    { "flowers_orange", PlantShapeE::FLOWERS, { 90, 140, 62, 255 }, { 252, 140, 24, 255 }, 0.4f, 0.6f },
+    { "flowers_pink", PlantShapeE::FLOWERS, { 84, 138, 56, 255 }, { 228, 112, 162, 255 }, 0.5f, 0.6f },
+    { "flowers_purple", PlantShapeE::FLOWERS, { 84, 134, 60, 255 }, { 142, 90, 192, 255 }, 0.5f, 0.6f },
+    { "lupin_blue", PlantShapeE::SPIKE, { 74, 120, 66, 255 }, { 90, 92, 204, 255 }, 0.8f, 0.5f },
+    { "lupin_pink", PlantShapeE::SPIKE, { 74, 120, 66, 255 }, { 204, 98, 172, 255 }, 0.8f, 0.5f },
+    { "heather", PlantShapeE::MOUND, { 92, 72, 100, 255 }, { 156, 86, 152, 255 }, 0.4f, 0.12f },
+    { "lavender_wild", PlantShapeE::MOUND, { 112, 122, 150, 255 }, { 132, 112, 192, 255 }, 0.45f, 0.15f },
+    { "broom", PlantShapeE::MOUND, { 84, 122, 52, 255 }, { 246, 216, 32, 255 }, 0.95f, 0.15f },
+    { "scrub", PlantShapeE::MOUND, { 128, 126, 94, 255 }, { 164, 160, 122, 255 }, 0.5f, 0.1f },
+    { "fern", PlantShapeE::FERN, { 54, 120, 56, 255 }, { 90, 162, 72, 255 }, 0.75f, 0.3f },
+    { "broadleaf", PlantShapeE::LEAVES, { 34, 108, 48, 255 }, { 72, 152, 62, 255 }, 1.0f, 0.35f },
+    { "reeds", PlantShapeE::REEDS, { 116, 142, 70, 255 }, { 170, 174, 94, 255 }, 1.7f, 0.6f },
+    { "cattails", PlantShapeE::CATTAILS, { 96, 132, 62, 255 }, { 98, 60, 38, 255 }, 1.5f, 0.6f },
+    { "lilies", PlantShapeE::PAD, { 54, 122, 70, 255 }, { 250, 242, 236, 255 }, 0.05f, 0.0f },
+    { "lilies_pink", PlantShapeE::PAD, { 54, 122, 70, 255 }, { 240, 150, 190, 255 }, 0.05f, 0.0f },
+    { "lotus", PlantShapeE::LOTUS, { 72, 142, 84, 255 }, { 244, 150, 192, 255 }, 1.3f, 0.3f },
+    { "papyrus", PlantShapeE::UMBEL, { 94, 142, 64, 255 }, { 126, 166, 82, 255 }, 2.7f, 0.6f },
+};
+
+/**
+ * @brief The crop looks: top, flank, second colour, height, row pitch, the plants of the road side, what else stands there,
+ *        tulip rows.
+ */
+const std::vector<CropLook> CropTable = {
+    { "ploughed", { 112, 82, 58, 255 }, { 84, 60, 42, 255 }, { 132, 100, 70, 255 }, 0.14f, 1.3f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "wheat_green", { 108, 164, 66, 255 }, { 84, 134, 52, 255 }, { 120, 90, 60, 255 }, 0.4f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "wheat", { 218, 178, 80, 255 }, { 190, 148, 58, 255 }, { 120, 90, 60, 255 }, 0.85f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "barley", { 228, 194, 98, 255 }, { 198, 164, 72, 255 }, { 120, 90, 60, 255 }, 0.8f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "stubble", { 198, 170, 102, 255 }, { 168, 140, 82, 255 }, { 150, 120, 72, 255 }, 0.12f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "stubble_round", { 198, 170, 102, 255 }, { 168, 140, 82, 255 }, { 150, 120, 72, 255 }, 0.12f, 0.0f, CropEdgeE::NONE, CropExtraE::ROUND_BALES, false },
+    { "stubble_square", { 198, 170, 102, 255 }, { 168, 140, 82, 255 }, { 150, 120, 72, 255 }, 0.12f, 0.0f, CropEdgeE::NONE, CropExtraE::SQUARE_BALES, false },
+    { "stubble_haystacks", { 190, 164, 96, 255 }, { 164, 136, 80, 255 }, { 150, 120, 72, 255 }, 0.12f, 0.0f, CropEdgeE::NONE, CropExtraE::HAYSTACKS, false },
+    { "stubble_straw", { 196, 176, 108, 255 }, { 170, 146, 86, 255 }, { 150, 120, 72, 255 }, 0.14f, 0.0f, CropEdgeE::NONE, CropExtraE::STRAW_STACKS, false },
+    { "maize_young", { 104, 160, 62, 255 }, { 84, 130, 50, 255 }, { 120, 90, 60, 255 }, 0.55f, 1.6f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "maize", { 88, 138, 50, 255 }, { 66, 108, 42, 255 }, { 226, 196, 90, 255 }, 2.2f, 0.0f, CropEdgeE::STALKS, CropExtraE::NONE, false },
+    { "maize_dry", { 192, 164, 88, 255 }, { 160, 132, 70, 255 }, { 150, 118, 70, 255 }, 2.0f, 0.0f, CropEdgeE::STALKS, CropExtraE::NONE, false },
+    { "sunflowers", { 84, 128, 48, 255 }, { 64, 104, 40, 255 }, { 248, 200, 26, 255 }, 1.7f, 0.0f, CropEdgeE::SUNFLOWERS, CropExtraE::NONE, false },
+    { "sunflowers_dry", { 128, 110, 58, 255 }, { 100, 84, 46, 255 }, { 92, 66, 40, 255 }, 1.6f, 0.0f, CropEdgeE::SUNFLOWERS, CropExtraE::NONE, false },
+    { "rapeseed", { 248, 216, 36, 255 }, { 120, 156, 56, 255 }, { 120, 90, 60, 255 }, 0.95f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "lavender", { 132, 104, 180, 255 }, { 100, 116, 84, 255 }, { 138, 120, 80, 255 }, 0.7f, 1.7f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "tulips", { 214, 40, 52, 255 }, { 84, 140, 60, 255 }, { 246, 214, 44, 255 }, 0.4f, 1.3f, CropEdgeE::NONE, CropExtraE::NONE, true },
+    { "vines", { 98, 142, 58, 255 }, { 72, 108, 44, 255 }, { 124, 98, 66, 255 }, 1.35f, 2.2f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "vines_autumn", { 200, 110, 40, 255 }, { 160, 64, 40, 255 }, { 124, 98, 66, 255 }, 1.35f, 2.2f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "vines_bare", { 118, 96, 72, 255 }, { 96, 78, 58, 255 }, { 124, 98, 66, 255 }, 1.1f, 2.2f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "olives", { 132, 140, 98, 255 }, { 110, 100, 72, 255 }, { 150, 130, 86, 255 }, 0.1f, 0.0f, CropEdgeE::NONE, CropExtraE::OLIVES, false },
+    { "agave", { 100, 150, 156, 255 }, { 72, 116, 124, 255 }, { 164, 100, 74, 255 }, 0.85f, 2.4f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "oil_palms", { 96, 140, 60, 255 }, { 80, 110, 50, 255 }, { 120, 90, 60, 255 }, 0.1f, 0.0f, CropEdgeE::NONE, CropExtraE::OIL_PALMS, false },
+    { "bananas", { 108, 156, 64, 255 }, { 84, 124, 54, 255 }, { 120, 90, 60, 255 }, 0.1f, 0.0f, CropEdgeE::NONE, CropExtraE::BANANAS, false },
+    { "millet", { 208, 180, 102, 255 }, { 176, 148, 80, 255 }, { 226, 196, 110, 255 }, 1.7f, 0.0f, CropEdgeE::STALKS, CropExtraE::NONE, false },
+    { "sorghum", { 176, 92, 52, 255 }, { 146, 74, 44, 255 }, { 150, 66, 40, 255 }, 1.9f, 0.0f, CropEdgeE::STALKS, CropExtraE::NONE, false },
+    { "soya", { 112, 156, 62, 255 }, { 88, 128, 50, 255 }, { 120, 90, 60, 255 }, 0.65f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "soya_ripe", { 196, 164, 74, 255 }, { 164, 132, 60, 255 }, { 120, 90, 60, 255 }, 0.65f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "potatoes", { 84, 126, 58, 255 }, { 62, 98, 46, 255 }, { 100, 76, 54, 255 }, 0.4f, 1.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+    { "meadow", { 96, 156, 66, 255 }, { 76, 128, 54, 255 }, { 120, 90, 60, 255 }, 0.3f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
+};
+
+/**
+ * @brief The tint a flat colour gets for the wind's variation: a shade from a hash.
+ * @param[in] c  the colour
+ * @param[in] k  its multiplier
+ * @return the colour
+ */
+Color shade( Color c, float k )
+{
+    return scaleColor( c, k );
+}
+
+/**
+ * @brief Adds one blade: a thin triangle from two points of the foot to a tip leaning away.
+ * @param[in,out] m      the mesh
+ * @param[in]     foot   the foot's middle
+ * @param[in]     ang    the way it leans (rad)
+ * @param[in]     width  the foot's width (m)
+ * @param[in]     tall   the height of the tip (m)
+ * @param[in]     lean   how far the tip leans (m)
+ * @param[in]     a      the colour at the foot
+ * @param[in]     b      the colour at the tip
+ */
+void blade( MeshBuilder &m, Vector3 foot, float ang, float width, float tall, float lean, Color a, Color b )
+{
+    const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
+    const Vector3 side = { -dir.z * width * 0.5f, 0.0f, dir.x * width * 0.5f };
+    m.tri3( Vector3Subtract( foot, side ), Vector3Add( foot, side ),
+            Vector3{ foot.x + dir.x * lean, foot.y + tall, foot.z + dir.z * lean }, a, a, b );
+}
+
+/**
+ * @brief Adds a small pyramid: a ring of corners and an apex above its middle (no floor).
+ * @param[in,out] m      the mesh
+ * @param[in]     centre the middle of the ring
+ * @param[in]     radius the ring's radius
+ * @param[in]     tall   the apex's height above the ring
+ * @param[in]     sides  the number of corners
+ * @param[in]     a      the colour of the ring
+ * @param[in]     b      the colour of the apex
+ * @param[in]     turn   the first corner's angle
+ */
+void pyramid( MeshBuilder &m, Vector3 centre, float radius, float tall, int sides, Color a, Color b, float turn )
+{
+    const Vector3 apex = { centre.x, centre.y + tall, centre.z };
+    for ( int i = 0; i < sides; ++i )
+    {
+        const float a0 = turn + Tau * static_cast<float>( i ) / static_cast<float>( sides );
+        const float a1 = turn + Tau * static_cast<float>( i + 1 ) / static_cast<float>( sides );
+        m.tri3( Vector3{ centre.x + std::cos( a0 ) * radius, centre.y, centre.z + std::sin( a0 ) * radius },
+                Vector3{ centre.x + std::cos( a1 ) * radius, centre.y, centre.z + std::sin( a1 ) * radius }, apex, a, a, b );
+    }
+}
+
+/**
+ * @brief Adds a flat disc: a fan of triangles.
+ * @param[in,out] m      the mesh
+ * @param[in]     centre the middle
+ * @param[in]     radius the radius
+ * @param[in]     sides  the number of corners
+ * @param[in]     col    the colour
+ * @param[in]     turn   the first corner's angle
+ */
+void disc( MeshBuilder &m, Vector3 centre, float radius, int sides, Color col, float turn )
+{
+    pyramid( m, centre, radius, 0.0f, sides, col, col, turn );
+}
+
+/**
+ * @brief Builds one variant of a plant look at the origin.
+ * @param[in,out] m     the mesh (empty)
+ * @param[in]     look  the look
+ * @param[in]     seed  the variant
+ */
+void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
+{
+    auto  j = [&]( uint64_t i ) { return hashFloat( seed * 977 + 13, i ); };
+    const float h = look.m_height;
+    const Color a = look.m_leaf, b = look.m_bloom;
+    switch ( look.m_shape )
+    {
+    case PlantShapeE::TUFT:
+        for ( int i = 0; i < 5; ++i )
+        {
+            const float ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 5.0f;
+            blade( m, Vector3{ std::cos( ang ) * 0.03f, 0.0f, std::sin( ang ) * 0.03f }, ang, 0.09f * h + 0.03f,
+                   h * ( 0.65f + 0.45f * j( 10 + i ) ), h * ( 0.2f + 0.4f * j( 20 + i ) ), shade( a, 0.8f ), b );
+        }
+        break;
+    case PlantShapeE::FLOWERS:
+        for ( int i = 0; i < 3; ++i )
+        {
+            const float ang = Tau * ( static_cast<float>( i ) + 0.6f * j( i ) ) / 3.0f;
+            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.06f, h * ( 0.55f + 0.2f * j( 10 + i ) ), h * 0.25f, shade( a, 0.8f ), a );
+        }
+        for ( int i = 0; i < 2; ++i )
+        {
+            const float ang = Tau * ( 0.5f * static_cast<float>( i ) + 0.3f * j( 30 + i ) ) + 0.4f;
+            const float up = h * ( 0.8f + 0.25f * j( 40 + i ) ), out = h * 0.3f;
+            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.035f, up, out, a, a );
+            pyramid( m, Vector3{ std::cos( ang ) * out, up - 0.03f, std::sin( ang ) * out }, 0.065f, 0.07f, 4, b, shade( b, 1.12f ),
+                     j( 50 + i ) * Tau );
+        }
+        break;
+    case PlantShapeE::SPIKE:
+        for ( int i = 0; i < 3; ++i )
+        {
+            const float ang = Tau * ( static_cast<float>( i ) + 0.5f * j( i ) ) / 3.0f;
+            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.12f, h * 0.3f, h * 0.3f, shade( a, 0.8f ), a );
+        }
+        pyramid( m, Vector3{ 0.0f, h * 0.22f, 0.0f }, 0.1f, h * 0.8f, 5, shade( b, 0.9f ), shade( b, 1.15f ), j( 9 ) * Tau );
+        break;
+    case PlantShapeE::MOUND:
+        pyramid( m, Vector3{ 0.0f, 0.0f, 0.0f }, h * 0.8f, h, 6, shade( a, 0.9f ), b, j( 1 ) * Tau );
+        pyramid( m, Vector3{ h * 0.45f * ( j( 2 ) - 0.5f ), 0.0f, h * 0.45f * ( j( 3 ) - 0.5f ) }, h * 0.5f, h * 0.8f, 4,
+                 a, shade( b, 1.1f ), j( 4 ) * Tau );
+        break;
+    case PlantShapeE::FERN:
+        for ( int i = 0; i < 7; ++i )
+        {
+            const float ang = Tau * ( static_cast<float>( i ) + 0.5f * j( i ) ) / 7.0f;
+            const float reach = h * ( 0.8f + 0.3f * j( 10 + i ) );
+            const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
+            const Vector3 side = { -dir.z * 0.07f, 0.0f, dir.x * 0.07f };
+            m.tri3( Vector3Subtract( Vector3{ 0.0f, 0.02f, 0.0f }, side ), Vector3Add( Vector3{ 0.0f, 0.02f, 0.0f }, side ),
+                    Vector3{ dir.x * reach, h * ( 0.35f + 0.3f * j( 20 + i ) ), dir.z * reach }, shade( a, 0.85f ), shade( a, 0.85f ), b );
+        }
+        break;
+    case PlantShapeE::LEAVES:
+        for ( int i = 0; i < 3; ++i )
+        {
+            const float ang = Tau * ( static_cast<float>( i ) + 0.4f * j( i ) ) / 3.0f;
+            const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
+            const Vector3 side = { -dir.z * h * 0.3f, 0.0f, dir.x * h * 0.3f };
+            const Vector3 mid = { dir.x * h * 0.45f, h * 0.7f, dir.z * h * 0.45f };
+            const Vector3 tip = { dir.x * h * 0.95f, h * 0.45f, dir.z * h * 0.95f };
+            const Vector3 foot = { 0.0f, 0.05f, 0.0f };
+            m.tri3( foot, Vector3Add( mid, side ), tip, shade( a, 0.8f ), a, b );
+            m.tri3( foot, Vector3Subtract( mid, side ), tip, shade( a, 0.8f ), a, b );
+        }
+        break;
+    case PlantShapeE::REEDS:
+    case PlantShapeE::CATTAILS:
+        for ( int i = 0; i < 6; ++i )
+        {
+            const float ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 6.0f;
+            const float up = h * ( 0.7f + 0.4f * j( 10 + i ) ), lean = h * 0.12f * j( 20 + i );
+            const Vector3 foot = { std::cos( ang ) * 0.08f, 0.0f, std::sin( ang ) * 0.08f };
+            if ( look.m_shape == PlantShapeE::REEDS )
+                blade( m, foot, ang, 0.07f, up, lean, shade( a, 0.8f ), b );
+            else
+            {
+                blade( m, foot, ang, 0.06f, up * ( i < 3 ? 1.0f : 0.8f ), lean, shade( a, 0.8f ), a );
+                if ( i < 3 )
+                    pyramid( m, Vector3{ foot.x + std::cos( ang ) * lean, up * 0.78f, foot.z + std::sin( ang ) * lean }, 0.04f,
+                             0.3f, 4, shade( b, 0.8f ), b, 0.0f );
+            }
+        }
+        break;
+    case PlantShapeE::PAD:
+        disc( m, Vector3{ 0.0f, 0.03f, 0.0f }, 0.32f, 6, a, j( 1 ) * Tau );
+        disc( m, Vector3{ 0.55f * ( j( 2 ) - 0.5f ) + 0.45f, 0.03f, 0.5f * ( j( 3 ) - 0.5f ) }, 0.22f, 5, shade( a, 1.1f ), j( 4 ) * Tau );
+        pyramid( m, Vector3{ 0.05f, 0.04f, 0.04f }, 0.07f, 0.08f, 5, b, shade( b, 1.05f ), 0.0f );
+        break;
+    case PlantShapeE::LOTUS:
+        disc( m, Vector3{ 0.0f, h * 0.55f, 0.0f }, 0.5f, 6, a, j( 1 ) * Tau );
+        blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 0.04f, h * 0.55f, 0.0f, shade( a, 0.7f ), a );
+        blade( m, Vector3{ 0.5f, 0.0f, 0.3f }, 1.0f, 0.04f, h, 0.0f, shade( a, 0.7f ), a );
+        pyramid( m, Vector3{ 0.5f, h, 0.3f }, 0.14f, 0.2f, 6, shade( b, 0.95f ), shade( b, 1.1f ), 0.0f );
+        break;
+    case PlantShapeE::UMBEL:
+        for ( int i = 0; i < 2; ++i )
+        {
+            const float ang = Tau * ( static_cast<float>( i ) * 0.5f + 0.3f * j( i ) );
+            const Vector3 foot = { std::cos( ang ) * 0.12f, 0.0f, std::sin( ang ) * 0.12f };
+            const float up = h * ( 0.75f + 0.3f * j( 10 + i ) );
+            blade( m, foot, ang, 0.05f, up, 0.1f, shade( a, 0.75f ), a );
+            const Vector3 top = { foot.x + std::cos( ang ) * 0.1f, up, foot.z + std::sin( ang ) * 0.1f };
+            for ( int r = 0; r < 5; ++r )
+            {
+                const float ra = Tau * static_cast<float>( r ) / 5.0f + j( 20 + i );
+                const Vector3 tip = { top.x + std::cos( ra ) * 0.5f, top.y - 0.25f, top.z + std::sin( ra ) * 0.5f };
+                const Vector3 side = { -std::sin( ra ) * 0.03f, 0.0f, std::cos( ra ) * 0.03f };
+                m.tri3( Vector3Subtract( top, side ), Vector3Add( top, side ), tip, a, a, b );
+            }
+        }
+        break;
+    case PlantShapeE::COUNT: break;
+    }
+    if ( look.m_sway > 0.0f ) m.applySway( look.m_sway );
+}
+
+/**
+ * @brief The prototypes of every plant look, three variants each, built once.
+ * @return them (look * 3 + variant)
+ */
+const std::vector<MeshBuilder> &plantProtos()
+{
+    static const std::vector<MeshBuilder> protos = []
+    {
+        std::vector<MeshBuilder> out( PlantTable.size() * 3 );
+        for ( size_t l = 0; l < PlantTable.size(); ++l )
+            for ( uint64_t v = 0; v < 3; ++v ) buildPlant( out[l * 3 + v], PlantTable[l], v + 1 );
+        return out;
+    }();
+    return protos;
+}
+
+/**
+ * @brief Reads the months of a line: "all", "5-8", "11-2" (round the year's end), "3,4,10".
+ * @param[in]  text    the field
+ * @param[out] months  the bits, January first
+ * @return false if a word is wrong
+ */
+bool parseMonths( const std::string &text, uint16_t &months )
+{
+    months = 0;
+    for ( const std::string &w : splitLine( text, ',' ) )
+    {
+        if ( w == "all" )
+        {
+            months = 0xFFF;
+            continue;
+        }
+        char       *end = nullptr;
+        const long  a = std::strtol( w.c_str(), &end, 10 );
+        long        b = a;
+        if ( end == w.c_str() || a < 1 || a > 12 ) return false;
+        if ( *end == '-' )
+        {
+            const char *rest = end + 1;
+            b = std::strtol( rest, &end, 10 );
+            if ( end == rest || b < 1 || b > 12 ) return false;
+        }
+        if ( *end != 0 ) return false;
+        for ( long m = a - 1;; m = ( m + 1 ) % 12 )
+        {
+            months = static_cast<uint16_t>( months | ( 1u << m ) );
+            if ( m == b - 1 ) break;
+        }
+    }
+    return months != 0;
+}
+
+/**
+ * @brief Reads a plant data file: NAME | WHERE | MONTHS | LOOK | SHARE [| OPTION ...].
+ * @param[in]  file    the file's name below data/
+ * @param[in]  crops   true for data/crops.txt (looks from the crop table), false for the plant table
+ * @param[out] errors  the lines that were wrong
+ * @return the lines
+ */
+std::vector<PlantLine> readPlants( const char *file, bool crops, int &errors )
+{
+    errors = 0;
+    std::vector<PlantLine> out;
+    for ( const std::string &line : dataLines( dataText( file ) ) )
+    {
+        const std::vector<std::string> f = splitLine( line, '|' );
+        PlantLine                      p;
+        if ( f.size() < 5 || !lifeParseWhere( f[1], p.m_where ) || !parseMonths( f[2], p.m_months ) )
+        {
+            ++errors;
+            continue;
+        }
+        p.m_name = f[0];
+        p.m_crop = crops;
+        if ( crops )
+        {
+            for ( size_t i = 0; i < CropTable.size(); ++i )
+                if ( f[3] == CropTable[i].m_name ) p.m_look = static_cast<int>( i );
+        }
+        else
+        {
+            for ( size_t i = 0; i < PlantTable.size(); ++i )
+                if ( f[3] == PlantTable[i].m_name ) p.m_look = static_cast<int>( i );
+        }
+        p.m_share = std::strtof( f[4].c_str(), nullptr );
+        if ( p.m_look < 0 || !( p.m_share > 0.0f && p.m_share <= 1.0f ) )
+        {
+            ++errors;
+            continue;
+        }
+        for ( size_t k = 5; k < f.size(); ++k )
+        {
+            if ( f[k] == "dry" )
+                p.m_climates = static_cast<uint8_t>( p.m_climates | ( 1u << static_cast<unsigned>( ClimateE::ARID ) ) );
+            else if ( f[k] == "humid" )
+                p.m_climates = static_cast<uint8_t>( p.m_climates | ( 1u << static_cast<unsigned>( ClimateE::TROPICAL ) ) );
+            else if ( f[k] == "cool" )
+                p.m_climates = static_cast<uint8_t>( p.m_climates | ( 1u << static_cast<unsigned>( ClimateE::COLD ) ) );
+            else if ( f[k] == "mild" )
+                p.m_climates = static_cast<uint8_t>( p.m_climates | ( 1u << static_cast<unsigned>( ClimateE::TEMPERATE ) ) );
+            else if ( !lifeParseOption( f[k], p.m_where ) )
+                ++errors;
+        }
+        out.push_back( std::move( p ) );
+    }
+    return out;
+}
+
+}   // namespace
+
+const std::vector<PlantLook> &plantLooks()
+{
+    return PlantTable;
+}
+
+const std::vector<CropLook> &cropLooks()
+{
+    return CropTable;
+}
+
+const std::vector<PlantLine> &vergeLines()
+{
+    static DataCache<std::vector<PlantLine>> cache;
+    return cache.get( [] { return readPlants( "verge.txt", false, g_vergeErrors ); } );
+}
+
+const std::vector<PlantLine> &cropLines()
+{
+    static DataCache<std::vector<PlantLine>> cache;
+    return cache.get( [] { return readPlants( "crops.txt", true, g_cropErrors ); } );
+}
+
+int vergeErrors()
+{
+    return ( vergeLines(), g_vergeErrors );
+}
+
+int cropErrors()
+{
+    return ( cropLines(), g_cropErrors );
+}
+
+int monthOf( float date )
+{
+    if ( date < 0.0f )
+    {
+        const std::time_t now = std::time( nullptr );
+        std::tm           t{};
+#ifdef _WIN32
+        localtime_s( &t, &now );
+#else
+        localtime_r( &now, &t );
+#endif
+        date = static_cast<float>( t.tm_yday ) / 365.0f;
+    }
+    return std::clamp( static_cast<int>( std::floor( date * 12.0f ) ), 0, 11 );
+}
+
+bool plantBelongs( const PlantLine &line, const LifeContext &ctx, int month )
+{
+    if ( !( line.m_months & ( 1u << month ) ) ) return false;
+    if ( line.m_climates && !( line.m_climates & ( 1u << static_cast<unsigned>( ctx.m_climate ) ) ) ) return false;
+    LifeContext c = ctx;
+    c.m_season = LifeAnyTime;   // the lines name months, not seasons
+    return lifeBelongs( line.m_where, c );
+}
+
+bool plantInWater( int look )
+{
+    if ( look < 0 || look >= static_cast<int>( PlantTable.size() ) ) return false;
+    const PlantShapeE s = PlantTable[static_cast<size_t>( look )].m_shape;
+    return s == PlantShapeE::REEDS || s == PlantShapeE::CATTAILS || s == PlantShapeE::PAD || s == PlantShapeE::LOTUS ||
+           s == PlantShapeE::UMBEL;
+}
+
+PlantChoice plantsFor( const std::vector<PlantLine> &lines, const LifeContext &ctx, int month, bool water )
+{
+    PlantChoice out;
+    for ( const PlantLine &l : lines )
+    {
+        if ( water != ( !l.m_crop && plantInWater( l.m_look ) ) ) continue;
+        if ( !plantBelongs( l, ctx, month ) ) continue;
+        // The more particular its words, the likelier it is picked among the others.
+        float weight = 1.0f;
+        if ( ctx.m_country )
+            for ( const std::string &c : l.m_where.m_countries ) weight = c == ctx.m_country ? std::max( weight, 2.0f ) : weight;
+        if ( ctx.m_country && ctx.m_region )
+            for ( const std::string &r : l.m_where.m_regions )
+                weight = r == std::string( ctx.m_country ) + ":" + ctx.m_region ? std::max( weight, 3.0f ) : weight;
+        if ( ctx.m_place )
+            for ( const std::string &p : l.m_where.m_places ) weight = p == ctx.m_place ? std::max( weight, 4.0f ) : weight;
+        out.m_lines.push_back( &l );
+        out.m_weights.push_back( l.m_share * weight );
+        out.m_total += l.m_share;
+    }
+    return out;
+}
+
+const PlantLine *pickPlant( const PlantChoice &choice, float roll )
+{
+    // The lines share the span of their shares' sum by their weights; a span under one leaves the rest of the roll to none.
+    float sum = 0.0f;
+    for ( float w : choice.m_weights ) sum += w;
+    if ( sum <= 0.0f ) return nullptr;
+    float       acc = 0.0f;
+    const float at = roll * std::max( 1.0f, choice.m_total );
+    for ( size_t i = 0; i < choice.m_lines.size(); ++i )
+    {
+        acc += choice.m_total * choice.m_weights[i] / sum;
+        if ( at < acc ) return choice.m_lines[i];
+    }
+    return nullptr;
+}
+
+void plantAppend( MeshBuilder &out, int look, Vector3 pos, float yaw, float scale, uint64_t seed )
+{
+    if ( look < 0 || look >= static_cast<int>( PlantTable.size() ) ) return;
+    out.append( plantProtos()[static_cast<size_t>( look ) * 3 + seed % 3], pos, yaw, scale );
+}
+
+void cropPlantAppend( MeshBuilder &out, const CropLook &crop, Vector3 pos, float yaw, uint64_t seed )
+{
+    MeshBuilder m;
+    const float h = crop.m_height;
+    auto        j = [&]( uint64_t i ) { return hashFloat( seed * 31 + 5, i ); };
+    if ( crop.m_edge == CropEdgeE::SUNFLOWERS )
+    {
+        blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 0.07f, h, 0.0f, shade( crop.m_top, 0.8f ), crop.m_top );
+        blade( m, Vector3{ 0.0f, h * 0.35f, 0.0f }, 1.2f, 0.18f, h * 0.15f, 0.3f, crop.m_top, crop.m_top );
+        // The head faces +x (the road, after the caller's turn): petals round a dark middle.
+        const Vector3 c = { 0.05f, h, 0.0f };
+        for ( int i = 0; i < 7; ++i )
+        {
+            const float a0 = Tau * static_cast<float>( i ) / 7.0f, a1 = Tau * static_cast<float>( i + 1 ) / 7.0f;
+            m.tri( Vector3{ c.x, c.y + std::cos( a0 ) * 0.3f, c.z + std::sin( a0 ) * 0.3f },
+                   Vector3{ c.x, c.y + std::cos( a1 ) * 0.3f, c.z + std::sin( a1 ) * 0.3f }, Vector3{ c.x + 0.02f, c.y, c.z },
+                   crop.m_alt );
+        }
+        for ( int i = 0; i < 5; ++i )
+        {
+            const float a0 = Tau * static_cast<float>( i ) / 5.0f, a1 = Tau * static_cast<float>( i + 1 ) / 5.0f;
+            m.tri( Vector3{ c.x + 0.04f, c.y + std::cos( a0 ) * 0.14f, c.z + std::sin( a0 ) * 0.14f },
+                   Vector3{ c.x + 0.04f, c.y + std::cos( a1 ) * 0.14f, c.z + std::sin( a1 ) * 0.14f },
+                   Vector3{ c.x + 0.045f, c.y, c.z }, Color{ 74, 52, 30, 255 } );
+        }
+    }
+    else
+    {
+        // A stalk with long blades drooping from it and a tassel or a head.
+        blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 0.08f, h, 0.0f, shade( crop.m_top, 0.8f ), crop.m_top );
+        for ( int i = 0; i < 3; ++i )
+            blade( m, Vector3{ 0.0f, h * ( 0.35f + 0.18f * static_cast<float>( i ) ), 0.0f }, Tau * ( 0.33f * static_cast<float>( i ) + 0.2f * j( i ) ),
+                   0.14f, h * 0.05f, h * 0.38f, crop.m_top, shade( crop.m_side, 0.9f ) );
+        pyramid( m, Vector3{ 0.0f, h * 0.98f, 0.0f }, 0.06f, 0.28f, 4, crop.m_alt, shade( crop.m_alt, 1.1f ), 0.0f );
+    }
+    m.applySway( 0.45f );
+    out.append( m, pos, yaw, 0.85f + 0.3f * j( 9 ) );
+}
+
+void baleAppend( MeshBuilder &out, CropExtraE extra, Vector3 pos, float yaw, uint64_t seed )
+{
+    MeshBuilder m;
+    auto        j = [&]( uint64_t i ) { return hashFloat( seed * 53 + 7, i ); };
+    const Color straw = { 214, 182, 96, 255 }, dark = { 170, 138, 70, 255 };
+    switch ( extra )
+    {
+    case CropExtraE::ROUND_BALES:
+    {
+        const bool wrapped = j( 1 ) < 0.25f;
+        const Color body = wrapped ? Color{ 214, 218, 224, 255 } : straw;
+        m.tube( Vector3{ -0.6f, 0.7f, 0.0f }, Vector3{ 0.6f, 0.7f, 0.0f }, 0.7f, 7, body, Mat{}, true );
+        if ( j( 2 ) < 0.5f ) m.tube( Vector3{ 1.9f, 0.7f, 0.2f }, Vector3{ 3.1f, 0.7f, 0.2f }, 0.7f, 7, body, Mat{}, true );
+        break;
+    }
+    case CropExtraE::SQUARE_BALES:
+        for ( int i = 0; i < 3; ++i )
+            m.box( Vector3{ -0.5f + 0.5f * static_cast<float>( i ), 0.22f, 0.0f }, Vector3{ 0.45f, 0.22f, 0.4f }, i % 2 ? straw : dark );
+        for ( int i = 0; i < 2; ++i )
+            m.box( Vector3{ -0.25f + 0.5f * static_cast<float>( i ), 0.66f, 0.0f }, Vector3{ 0.45f, 0.22f, 0.4f }, i % 2 ? dark : straw );
+        m.box( Vector3{ 0.0f, 1.1f, 0.0f }, Vector3{ 0.45f, 0.22f, 0.4f }, straw );
+        break;
+    case CropExtraE::HAYSTACKS:
+        m.cylinder( Vector3{ 0.0f, 0.0f, 0.0f }, 0.07f, 0.06f, 3.4f, 4, Color{ 94, 70, 48, 255 } );
+        pyramid( m, Vector3{ 0.0f, 0.55f, 0.0f }, 1.25f, 2.3f, 7, dark, straw, j( 3 ) * Tau );
+        pyramid( m, Vector3{ 0.0f, 0.55f, 0.0f }, 1.25f, -0.2f, 7, dark, dark, 0.0f );
+        break;
+    case CropExtraE::STRAW_STACKS:
+        pyramid( m, Vector3{ 0.0f, 0.0f, 0.0f }, 1.2f, 1.6f, 8, Color{ 196, 170, 100, 255 }, Color{ 224, 204, 140, 255 }, j( 4 ) * Tau );
+        pyramid( m, Vector3{ 0.0f, 1.4f, 0.0f }, 0.28f, 0.7f, 5, straw, Color{ 232, 212, 150, 255 }, 0.0f );
+        break;
+    default: return;
+    }
+    out.append( m, pos, yaw, 0.9f + 0.2f * j( 5 ) );
+}
+
+int vergeScatter( const VergeCell &cell, MeshBuilder &out, int budget )
+{
+    if ( cell.m_choice.m_total <= 0.0f || cell.m_choice.m_lines.empty() || budget <= 0 || !cell.m_ground ) return 0;
+    const float density = std::min( 1.0f, cell.m_choice.m_total );
+    const int   tries = VergePerSegment;
+    int         placed = 0;
+    for ( int i = 0; i < tries && placed < budget; ++i )
+    {
+        const uint64_t k = static_cast<uint64_t>( cell.m_segment ) * 64 + static_cast<uint64_t>( i );
+        if ( hashFloat( cell.m_seed + 1, k ) >= density ) continue;
+        const float u = hashFloat( cell.m_seed + 2, k ) * cell.m_length;
+        // More of them near the road: the distance follows a power curve; the far ones thin out.
+        const float d = VergeNear + ( VergeReach - VergeNear ) * std::pow( hashFloat( cell.m_seed + 3, k ), 1.6f );
+        if ( d > cell.m_reach || hashFloat( cell.m_seed + 4, k ) < 0.55f * ( d - VergeNear ) / ( VergeReach - VergeNear ) ) continue;
+        if ( cell.m_free && !cell.m_free( u, d ) ) continue;
+        const PlantLine *line = pickPlant( cell.m_choice, hashFloat( cell.m_seed + 5, k ) * std::min( 1.0f, cell.m_choice.m_total ) );
+        if ( !line ) continue;
+        const float    scale = 0.9f + 0.6f * hashFloat( cell.m_seed + 6, k );
+        const uint64_t variant = hash64( cell.m_seed + k );
+        plantAppend( out, line->m_look, cell.m_ground( u, d ), hashFloat( cell.m_seed + 7, k ) * Tau, scale, variant );
+        ++placed;
+    }
+    return placed;
+}
+
+}   // namespace sunstreak

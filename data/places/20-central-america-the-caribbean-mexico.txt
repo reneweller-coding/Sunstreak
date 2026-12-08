@@ -6,6 +6,7 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place CLOUD_FOREST | CLOUD FOREST | COSTA RICA | MIST
+    fields 0.25 80B050 98B860 78A048
     fog 0.004
     rain 0.2
     land 3E8A3A 388034 3A7A40

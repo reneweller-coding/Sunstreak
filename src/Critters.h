@@ -50,6 +50,7 @@ constexpr int    CritterBirds = 24;       ///< birds at once
 constexpr int    CritterRunners = 2;      ///< dogs running at once
 constexpr float  BirdHeight = 2.5f;       ///< metres the birds are up when the car reaches them, at least
 constexpr float  DogWakeRange = 25.0f;    ///< metres within which a car wakes a dog
+constexpr float  DogWakeMin = 4.0f;      ///< m/s below which a car (a standing one) does not wake a dog
 constexpr float  DogWakeSpeed = 33.3f;    ///< m/s above which the car is too fast to wake a dog (120 km/h)
 constexpr float  DogRunSpeed = 9.7f;      ///< m/s a dog runs at most (35 km/h)
 
@@ -165,7 +166,7 @@ struct Dog
  * @param[in] along  metres along the road between them
  * @param[in] across metres across it
  * @param[in] speed  the car's speed (m/s)
- * @return true if it passes within 25 m at under 120 km/h
+ * @return true if it passes within 25 m at over 4 m/s and under 120 km/h
  */
 bool dogWakes( double along, float across, float speed );
 

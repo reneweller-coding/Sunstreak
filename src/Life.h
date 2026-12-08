@@ -165,6 +165,15 @@ struct LifeOut
 };
 
 /**
+ * @brief Reads the "where" field of a data line: "fleet:A,B, country:X, region:X/Y, place:NAME, -country:X, all" (also
+ *        the lines of data/verge.txt and data/crops.txt).
+ * @param[in]  text   the field
+ * @param[out] scene  where it belongs (filled in)
+ * @return false if a word is wrong
+ */
+bool lifeParseWhere( const std::string &text, LifeScene &scene );
+
+/**
  * @brief Reads one option of a line of data/life.txt: fresh, sea, wet, above=N, below=N, animal=NAME, option=NAME.
  * @param[in]     word   the option
  * @param[in,out] scene  the scene it belongs to

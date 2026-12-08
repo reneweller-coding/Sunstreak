@@ -222,6 +222,11 @@ const std::vector<LifeScene> &scenes()
 
 }   // namespace
 
+bool lifeParseWhere( const std::string &text, LifeScene &scene )
+{
+    return parseWhere( text, scene );
+}
+
 bool lifeParseOption( const std::string &word, LifeScene &scene )
 {
     if ( word == "fresh" )
@@ -2416,7 +2421,8 @@ bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out )
 {
     if ( !out.m_things || !out.m_people || !site.m_ground ) return false;
     Stage s{ site, out, hash64( site.m_seed + static_cast<uint64_t>( scene.m_kind ) * 977 ) };
-    const int before = out.m_peopleCount;
+    const int    before = out.m_peopleCount;
+    const size_t thingsBefore = out.m_things->triangleCount();
     switch ( scene.m_kind )
     {
     case LifeKindE::CAFE: cafe( s ); break;
@@ -2454,7 +2460,7 @@ bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out )
     case LifeKindE::RIDERS:
     case LifeKindE::COUNT: return false;
     }
-    return out.m_peopleCount > before || out.m_things->triangleCount() > 0;
+    return out.m_peopleCount > before || out.m_things->triangleCount() > thingsBefore;
 }
 
 void lifeSeller( LifeOut &out, const LifeContext &ctx, uint64_t seed, Vector3 pos, float yaw )

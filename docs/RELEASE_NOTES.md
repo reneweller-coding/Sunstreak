@@ -14,6 +14,30 @@
   place's altitude): no tea pickers in the plains of the Punjab or the Mekong delta, no paddies or cane in the desert or high
   in the mountains, no vines above 1300 m. Fewer scenes per kilometre: the chances of the games, the water scenes and the
   crops are lowered so that the chances that fit one place add up to at most 0.45 (a shore in Kerala had 26 scenes in 1.1 km).
+- **Verges, fields and fresh water:** the strip beside the road grows what a traveller would expect, by climate, season and
+  region (data/verge.txt): poppies and cornflowers in a European early summer, lupins in Iceland, Scandinavia and New
+  Zealand, bluebonnets in a Texan spring, California poppies, heather in Scotland and Ireland in late summer, wild lavender
+  and broom round the Mediterranean, tall golden grass in the savanna's dry season, dry tufts in the steppe and the
+  semi-desert, ferns and broad leaves in the rain forest, cotton grass in the tundra, brown grass in autumn, nothing under
+  snow. Where a place has fields, the ones nearest the road carry the crop of the country and the month (data/crops.txt) as
+  low blocks and rows with a row of single plants at the road side: golden wheat and barley in summer and green wheat in
+  spring, maize tall in late summer, sunflowers in France, Spain, Hungary and Ukraine, yellow rapeseed in Germany, Britain,
+  France, Canada and China, lavender rows in Provence, tulip stripes in the Netherlands, vines (green, red in autumn, bare in
+  winter) in the wine lands, olive groves round the Mediterranean, blue agave in Jalisco, oil palms and bananas in the wet
+  tropics, millet and sorghum in the Sahel, soya in Brazil, potato ridges in Ireland and the Andes, ploughed earth in
+  winter. After the harvest the stubble carries round or small square bales (Europe, North America, Australia), conical
+  haystacks on poles (Romania, the Balkans, the Alps) and rice straw stacks (Asia). At lakes, rivers, the rivers under
+  bridges and the ponds of the marshes reeds and cattails stand along the bank, water lilies float in temperate ponds, lotus
+  in South, Southeast and East Asia, and papyrus along the Nile and in East Africa. Plants sway in the wind; all of it is
+  baked into the chunks (at most 300 plants and 36 trees to a chunk), keeps off the shoulder, the pavements, the driveways,
+  the houses and the patches of the street and village life, and none of it is solid. Fourteen more places (the Verdon,
+  the Wild Atlantic Way, the Sahel, Hobbiton, the Sacred Valley, the Douro and others) now have fields.
+- **Fixes of the pedestrians and the street life:** nobody sets out across a zebra crossing while the car is within 15 m
+  before it, standing or not; the people spawn again after a storm or when the cap of 60 had been reached; a person who is
+  knocked down lies on the ground under him; people waiting at a crossing always have a pavement across; riders turn round
+  away from the road; people shelter in a storm within 25 m of the car; with the setting off no walker is drawn in a pause;
+  a dog no longer gets up for a standing car; life scenes in towns lie wholly inside their chunk and count only when they
+  built something.
 - **Sellers stand where a person would:** the place behind a stand's counter (or beside the stand, away from the road, where
   it has no open side) is found from the shape's geometry, so no seller stands inside the stand any more.
 

@@ -96,6 +96,10 @@ private:
     std::unordered_map<long, Walkway> m_ways;       ///< by 2 * segment + (side > 0)
     std::vector<Zebra>                m_zebras;     ///< the crossings
     std::set<long>                    m_chunks;     ///< the chunks taken
+    bool                              m_synced = false;   ///< a sync has seen chunks
+    long                              m_firstIndex = 0;   ///< the first chunk of the last sync
+    long                              m_lastIndex = 0;    ///< the last chunk of the last sync
+    size_t                            m_count = 0;        ///< how many chunks the last sync saw
 };
 
 /** @brief What the weather and the day do to the people in the street. */
@@ -191,6 +195,16 @@ public:
                  PedestrianEvents &ev );
 
     /**
+     * @brief Spawns the people of the cells (segments) of a stretch.
+     * @param[in] track  the road
+     * @param[in] from   from here (distance)
+     * @param[in] to     to here
+     * @param[in] world  the day and the weather
+     * @return the distance up to which the cells have had their people (less than to in a storm or at the cap)
+     */
+    double spawn( const Track &track, double from, double to, const PedestrianWorld &world );
+
+    /**
      * @brief Puts one person somewhere (the spawner's way in; a test places people by hand).
      * @param[in] track  the road
      * @param[in] s      where along the road
@@ -228,20 +242,19 @@ private:
     bool carThreat( const PlayerCar &car, double s ) const;
 
     /**
+     * @brief Whether the car is so near a zebra crossing that nobody sets out across it, whatever its speed.
+     * @param[in] car  the car
+     * @param[in] s    where the crossing is
+     * @return true from 15 m before the crossing to 6 m beyond it
+     */
+    bool crossBlocked( const PlayerCar &car, double s ) const;
+
+    /**
      * @brief Puts a walker on his walkway (lateral offset and height from where he is).
      * @param[in,out] p  the walker
      * @return false if there is no walkway there
      */
     bool onWay( Walker &p ) const;
-
-    /**
-     * @brief Spawns the people of the cells (segments) of a stretch.
-     * @param[in] track  the road
-     * @param[in] from   from here (distance)
-     * @param[in] to     to here
-     * @param[in] world  the day and the weather
-     */
-    void spawn( const Track &track, double from, double to, const PedestrianWorld &world );
 
     /**
      * @brief Moves one walker.

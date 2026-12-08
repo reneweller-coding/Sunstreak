@@ -13,6 +13,7 @@
 #include "Life.h"
 #include "Local.h"
 #include "Pedestrians.h"
+#include "Verge.h"
 
 #include "Noise.h"
 #include "Train.h"
@@ -883,7 +884,7 @@ void World::collidersNear( double s, double range, std::vector<const Collider *>
 void World::buildChunk( Track &track, BakedChunk &c ) const
 {
     const long i0 = c.m_index * ChunkSegments;
-    track.generateTo( static_cast<double>( i0 + ChunkSegments + GroundPad + 2 ) * SegmentLength );
+    track.generateTo( static_cast<double>( i0 + ChunkSegments + GroundPad + 12 ) * SegmentLength );
     c.m_origin = track.segment( i0 ).m_pos;
     const uint64_t seed = track.seed();
     const Models  &models = *m_models;
@@ -1203,6 +1204,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     MeshBuilder glass;
     MeshBuilder decals;
     MeshBuilder lifeMesh;   // the people of the street and village scenes (Life.h)
+    int         plantBudget = VergeMaxPlants;   // the plants (tufts, flowers, reeds, single crop plants) this chunk may still bake
+    int         groveBudget = VergeMaxGrove;    // and the trees of groves (Verge.h)
+    /** @brief Where one side of one segment may carry the roadside's plants (recorded while the props are placed). */
+    struct VergeSpot
+    {
+        bool m_land = false;   // tufts, flowers and the fields' crops
+        bool m_lake = false;   // the plants of a lake or river bank
+        bool m_pond = false;   // the plants of the ponds of a marsh
+    };
+    std::vector<VergeSpot> vergeSpots( static_cast<size_t>( ChunkSegments * 2 ) );
 
     // Soft dark patches where something stands on the ground: a ring round a footprint (darkest at its walls), or a disc
     // under a tree's crown. Up close only (the chunk's decals).
@@ -1298,6 +1309,23 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                          pieces[( hh >> 44 ) % 5], Mat{ 0.0f, 0.3f } );
         }
     };
+    // Where and when the plants of a place and distance are asked for (Verge.h): the country, region and climate of the
+    // place, how high its road lies.
+    auto plantContext = [&]( BiomeE id, bool fresh )
+    {
+        const BiomeDef    &rule = biomeDef( id );
+        const CountryInfo &ci = countryInfo( rule.m_country );
+        LifeContext        ctx;
+        ctx.m_country = rule.m_country;
+        ctx.m_region = rule.m_region;
+        ctx.m_place = rule.m_name;
+        ctx.m_fleet = ci.m_fleet;
+        ctx.m_left = ci.m_left;
+        ctx.m_fresh = fresh;
+        ctx.m_climate = rule.m_climate;
+        ctx.m_altitude = rule.m_altitude;
+        return ctx;
+    };
     // The river under a bridge on segment j (the bridge runs from segment b0 to b1): a channel across the valley floor
     // with a bank of gravel or sand on both sides, running out over the land rows as far as the floor goes. It meanders
     // a little; in dry land it carries water only in the wet months and lies as a dry bed of gravel in between.
@@ -1390,6 +1418,38 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
                 ground.quadV( quad, col, mat );
             }
+        // Reeds and cattails stand along both banks as far as the valley floor goes (Verge.h).
+        if ( d.m_country && !arid && wet > 0.0f && plantBudget > 0 )
+        {
+            const double sRiver = static_cast<double>( j ) * SegmentLength;
+            const PlantChoice reeds =
+                plantsFor( vergeLines(), plantContext( place, true ), monthOf( m_seasons.dateAt( sRiver ) ), true );
+            for ( int s = 0; s < 2 && !reeds.m_lines.empty(); ++s )
+            {
+                const float sign = s == 0 ? -1.0f : 1.0f, maxLat = std::abs( ra.m_lateral[s][reach[s] - 1] );
+                for ( float off = 1.2f; plantBudget > 0; off += 2.2f )
+                {
+                    const float l = sign * ( ra.m_cross.m_edge + off );
+                    if ( std::abs( l ) > maxLat ) break;
+                    for ( float edgeOff : { -half, half } )
+                    {
+                        const uint64_t k = static_cast<uint64_t>( j ) * 977 + static_cast<uint64_t>( off * 10.0f ) * 7 + ( edgeOff < 0.0f ? 1 : 2 ) +
+                                           static_cast<uint64_t>( s ) * 131;
+                        const float    tt = ( centre + amp * std::sin( l * 0.04f + turn ) + edgeOff - u0 ) / SegmentLength;
+                        if ( tt < 0.0f || tt >= 1.0f || hashFloat( seed + 91, k ) > reeds.m_total * 0.9f ) continue;
+                        const PlantLine *line = pickPlant( reeds, hashFloat( seed + 92, k ) );
+                        if ( !line || !( plantLooks()[static_cast<size_t>( line->m_look )].m_shape == PlantShapeE::REEDS ||
+                                         plantLooks()[static_cast<size_t>( line->m_look )].m_shape == PlantShapeE::CATTAILS ) )
+                            continue;
+                        Vector3 p = Vector3Lerp( at( A, l, 0.0f ), at( B, l, 0.0f ), tt );
+                        p.y = groundY( j, tt, l ) + 0.05f;
+                        plantAppend( scenery, line->m_look, p, hashFloat( seed + 93, k ) * Tau, 0.8f + 0.6f * hashFloat( seed + 94, k ),
+                                     hash64( k ) );
+                        --plantBudget;
+                    }
+                }
+            }
+        }
     };
 
     // The shop fronts the plots got: where they stand along the road, on which side, how wide (for the pedestrians).
@@ -1436,7 +1496,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         ruleOut = &rule;
         return ctx;
     };
-    static const char *tryOut = std::getenv( "SUNSTREAK_LIFE" );   // (see lifeCellPlan)
+    static const char *tryOutEnv = std::getenv( "SUNSTREAK_LIFE" );   // (see lifeCellPlan)
+    const char         *tryOut = tryOutEnv && *tryOutEnv ? tryOutEnv : nullptr;   // (an empty one is none)
     auto               lifeCellPlan = [&]( long cell, int side )
     {
         LifePlan p;
@@ -3940,6 +4001,18 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                        ( hashFloat( key + 15, static_cast<uint64_t>( plot ) ) - 0.5f ) * 3.0f;
                     place( rule.m_props[plots.m_rule[static_cast<size_t>( i )]], key, dist, row );
                 }
+
+            // Where the roadside's own plants and crops may grow (Verge.h; they are baked after the props, which they keep
+            // clear of): not where the road runs through a tunnel, over a bridge, beside a viaduct, a runway or a fork, in
+            // a town, on a village's plots, under snow; at fresh water and at ponds their own plants.
+            {
+                VergeSpot &vs = vergeSpots[static_cast<size_t>( ( j - i0 ) * 2 + ( side > 0.0f ? 1 : 0 ) )];
+                const bool common = rule.m_country && !rule.m_underwater && !tunnel && !bridge && !viaduct && !hasRunway &&
+                                    !forkLand && seg.m_gallery == 0 && reachHere <= 0.0f;
+                vs.m_land = common && !wet && !railed && !street && !built && A.m_season.m_winter < 0.5f && landRow( j ).m_snowCover < 0.3f;
+                vs.m_lake = common && wet && A.m_fresh > 0.5f;
+                vs.m_pond = common && !wet && !street && !built && A.m_terrain.m_ponds > 0.0f;
+            }
         }
 
         // Overhead sign gantries.
@@ -4113,6 +4186,278 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         }
     }
 
+    // The roadside's plants and crops (Verge.h), after the props so that they keep clear of them: the crop of the country on the
+    // fields nearest the road, tufts and flowers beyond the shoulder, plants at fresh water and ponds. None of it stands
+    // where a building or a tree is, on a driveway or on the patches of the street and village life; none of it is solid.
+    {
+        MeshBuilder verge, vergeFar;
+        // Whether a building or a tree crown stands over a spot, or a driveway, a crossing or another slab lies on it.
+        auto occupied = [&]( Vector3 p, float r )
+        { return scenery.blocked( p.x, p.z, r, p.y + 2.2f, p.y + 16.0f ) || props.blocked( p.x, p.z, r, p.y - 0.3f, p.y + 0.3f ); };
+        for ( long j = i0; j < i0 + ChunkSegments; ++j )
+            for ( float side : { -1.0f, 1.0f } )
+            {
+                const VergeSpot &spot = vergeSpots[static_cast<size_t>( ( j - i0 ) * 2 + ( side > 0.0f ? 1 : 0 ) )];
+                if ( !spot.m_land && !spot.m_lake && !spot.m_pond ) continue;
+                const Cross   &A = landRow( j ).m_cross;
+                const Cross   &B = landRow( j + 1 ).m_cross;
+                const Segment &seg = *A.m_seg;
+                const double   sj = static_cast<double>( j ) * SegmentLength;
+                const bool     wet = spot.m_lake;
+                (void)seg;
+            // The roadside's own plants and crops (Verge.h): tufts and flowers in the strip beyond the shoulder, the
+            // crop of the country on the fields near the road, plants and lilies at fresh water. Nothing of it where the
+            // road runs through a tunnel, over a bridge, beside a viaduct, a runway or a fork, in a town, on a village's
+            // plots, under snow or on the patches of the street and village life; none of it is solid.
+            if ( spot.m_land )
+            {
+                const int    si = side < 0.0f ? 0 : 1;
+                const int    month = monthOf( m_seasons.dateAt( sj ) );
+                const LandRow &ra = landRow( j ), &rb = landRow( j + 1 );
+                const float  fsd = side;
+                const bool   reserved = !lifePlans.empty();
+                auto         reservedAt = [&]( float along, float dist ) { return reserved && lifeReserved( si == 0 ? -1 : 1, sj + static_cast<double>( along ), dist ); };
+                // Which field colour (0..2) the ground has on a band at a segment, as the land's loop below lays it; -1: none.
+                auto fieldOf = [&]( int k, long jj )
+                {
+                    const Surface &fs = landRow( jj ).m_cross.m_surface;
+                    if ( !( fs.m_fields > 0.0f && k >= 1 && k <= 6 ) ) return -1;
+                    const uint64_t cell = static_cast<uint64_t>( k + ( side > 0 ) * 11 );
+                    if ( hashFloat( seed + 333 + cell, static_cast<uint64_t>( jj / 10 ) ) >= fs.m_fields ) return -1;
+                    const float pick = hashFloat( seed + 444 + cell, static_cast<uint64_t>( jj / 10 ) );
+                    return pick < 0.4f ? 0 : pick < 0.75f ? 1 : 2;
+                };
+                const float alt = static_cast<float>( c.m_origin.m_y ) + groundY( j, 0.5f, fsd * ( A.m_edge + 4.0f ) );
+                const bool  bare = ( ra.m_treeLine < 1e8f && alt > ra.m_treeLine + 100.0f ) ||
+                                  ( ra.m_snowLine < 1e8f && alt > ra.m_snowLine - 150.0f );
+                const float steep = std::abs( ra.m_height[si][1] - ra.m_height[si][0] ) / ( LandOffsets[1] - LandOffsets[0] );
+                // The crops of the fields nearest the road, to about 40 m (bands 1 to 3 of the land).
+                if ( !wet && !bare )
+                {
+                    const BiomeDef *rr = nullptr;
+                    for ( int k = 1; k <= 3; ++k )
+                    {
+                        if ( fieldOf( k, j ) < 0 || pondAt( j, si, k ) ) continue;
+                        const long      jb = ( j / 10 ) * 10 + 5;
+                        const LifeContext cc = lifeContext( jb, side, rr );
+                        if ( !rr || !rr->m_country ) continue;
+                        const PlantChoice choice = plantsFor( cropLines(), cc, monthOf( m_seasons.dateAt( static_cast<double>( jb ) * SegmentLength ) ), false );
+                        const PlantLine  *line = pickPlant( choice, hashFloat( seed + 555 + static_cast<uint64_t>( k + si * 11 ), static_cast<uint64_t>( jb ) ) );
+                        if ( !line ) continue;
+                        const CropLook &look = cropLooks()[static_cast<size_t>( line->m_look )];
+                        const float     la0 = ra.m_lateral[si][k], la1 = ra.m_lateral[si][k + 1], lb0 = rb.m_lateral[si][k], lb1 = rb.m_lateral[si][k + 1];
+                        const float     h0 = ra.m_height[si][k], h1 = ra.m_height[si][k + 1], g0 = rb.m_height[si][k + 1], g1 = rb.m_height[si][k];
+                        // The life scenes of this stretch keep their own crop.
+                        if ( reservedAt( 1.0f, LandOffsets[k] + 1.0f ) || reservedAt( 4.0f, LandOffsets[k + 1] - 1.0f ) ||
+                             reservedAt( 2.5f, 0.5f * ( LandOffsets[k] + LandOffsets[k + 1] ) ) )
+                            continue;
+                        const float snowy = 0.85f * A.m_season.m_winter;
+                        const float patch = 0.94f + 0.12f * hashFloat( seed + 666 + static_cast<uint64_t>( k ), static_cast<uint64_t>( j / 2 ) );
+                        auto        tone = [&]( Color col ) { return lerpColor( scaleColor( col, patch ), Snow, snowy ); };
+                        // A point a share f of the way across the band, on the ground at segment end e (0 or 1).
+                        auto across = [&]( int e, float f, float up )
+                        {
+                            const Cross &X = e == 0 ? A : B;
+                            const float  l = e == 0 ? lerpf( la0, la1, f ) : lerpf( lb0, lb1, f );
+                            const float  h = e == 0 ? lerpf( h0, h1, f ) : lerpf( g1, g0, f );
+                            return at( X, l, h + up );
+                        };
+                        auto both = [&]( Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, Color col )
+                        {
+                            verge.quad( p0, p1, p2, p3, col );
+                            vergeFar.quad( p0, p1, p2, p3, col );
+                        };
+                        // Not where a building or a tree stands over the band, nor on a driveway.
+                        bool taken = false;
+                        for ( float f : { 0.2f, 0.5f, 0.8f } )
+                            taken = taken || occupied( Vector3Lerp( across( 0, f, 0.0f ), across( 1, f, 0.0f ), 0.5f ), 2.2f );
+                        if ( taken ) continue;
+                        const float nominal = LandOffsets[k + 1] - LandOffsets[k];
+                        const int   rows = look.m_pitch > 0.0f && k <= 2 ? std::clamp( static_cast<int>( nominal / look.m_pitch ), 1, 5 ) : 0;
+                        if ( rows == 0 )
+                        {
+                            // A solid block: its top, its flank towards the road and, at the field's ends, its faces.
+                            const Color top = tone( look.m_top ), flank = tone( look.m_side );
+                            both( across( 0, 0.0f, look.m_height ), across( 0, 1.0f, look.m_height ), across( 1, 1.0f, look.m_height ),
+                                  across( 1, 0.0f, look.m_height ), ( j / 2 ) % 2 ? scaleColor( top, 0.9f ) : top );
+                            both( across( 0, 0.0f, 0.0f ), across( 1, 0.0f, 0.0f ), across( 1, 0.0f, look.m_height ),
+                                  across( 0, 0.0f, look.m_height ), flank );
+                            if ( j % 10 == 0 || j % 10 == 9 )
+                            {
+                                const int e = j % 10 == 0 ? 0 : 1;
+                                both( across( e, 0.0f, 0.0f ), across( e, 1.0f, 0.0f ), across( e, 1.0f, look.m_height ),
+                                      across( e, 0.0f, look.m_height ), scaleColor( flank, 0.92f ) );
+                            }
+                        }
+                        else
+                        {
+                            // Rows along the road: crop and gap in turn, each row a top and its flank towards the road.
+                            for ( int r = 0; r < rows; ++r )
+                            {
+                                const float f0 = ( static_cast<float>( r ) + 0.22f ) / static_cast<float>( rows ),
+                                            f1 = ( static_cast<float>( r ) + 0.78f ) / static_cast<float>( rows );
+                                Color top = look.m_top;
+                                if ( look.m_tulips )
+                                {
+                                    static const Color tulip[4] = { { 214, 40, 52, 255 }, { 246, 214, 44, 255 }, { 236, 120, 170, 255 }, { 242, 238, 228, 255 } };
+                                    top = tulip[( static_cast<uint64_t>( r ) + static_cast<uint64_t>( 4.0f * hashFloat( seed + 777, static_cast<uint64_t>( jb ) ) ) ) % 4];
+                                }
+                                top = tone( top );
+                                both( across( 0, f0, look.m_height ), across( 0, f1, look.m_height ), across( 1, f1, look.m_height ),
+                                      across( 1, f0, look.m_height ), top );
+                                both( across( 0, f0, 0.0f ), across( 1, f0, 0.0f ), across( 1, f0, look.m_height ),
+                                      across( 0, f0, look.m_height ), tone( look.m_side ) );
+                            }
+                        }
+                        // The road side of a tall crop shows single plants.
+                        if ( look.m_edge != CropEdgeE::NONE && k == 1 )
+                            for ( int i = 0; i < 3 && plantBudget > 0; ++i )
+                            {
+                                const uint64_t key = static_cast<uint64_t>( j ) * 16 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 7919;
+                                const float    ua = 0.9f + 1.6f * static_cast<float>( i ) + 0.5f * hashFloat( seed + 880, key );
+                                const float    l = lerpf( la0, lb0, ua / SegmentLength ) + fsd * ( 0.5f + 0.4f * hashFloat( seed + 881, key ) );
+                                cropPlantAppend( verge, look, onGround( j, 0.0f, l, ua, -0.02f ),
+                                                 A.m_heading + ( side < 0 ? Tau * 0.5f : 0.0f ) + 0.3f * ( hashFloat( seed + 882, key ) - 0.5f ), key );
+                                --plantBudget;
+                            }
+                        // Groves of trees stand in a grid some ten metres apart.
+                        if ( ( look.m_extra == CropExtraE::OLIVES || look.m_extra == CropExtraE::OIL_PALMS || look.m_extra == CropExtraE::BANANAS ) &&
+                             k <= 2 && j % 2 == 0 )
+                        {
+                            const PropKindE kind = look.m_extra == CropExtraE::OLIVES ? PropKindE::OLIVE
+                                                   : look.m_extra == CropExtraE::OIL_PALMS ? PropKindE::PALM
+                                                                                          : PropKindE::BANANA;
+                            const int slots = std::max( 1, static_cast<int>( nominal / 9.0f ) );
+                            SeasonLook orchard = A.m_season;
+                            for ( int i = 0; i < slots && groveBudget > 0; ++i )
+                            {
+                                const uint64_t key = static_cast<uint64_t>( j ) * 8 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 6007;
+                                const float    f = ( static_cast<float>( i ) + 0.3f + 0.4f * hashFloat( seed + 890, key ) ) / static_cast<float>( slots );
+                                const float    l = lerpf( la0, la1, f );
+                                verge.append( models.prop( kind, hash64( key ) ), onGround( j, 0.0f, l, 1.0f + 3.0f * hashFloat( seed + 891, key ), -0.05f ),
+                                                hashFloat( seed + 892, key ) * Tau, 0.85f + 0.3f * hashFloat( seed + 893, key ), 1.0f,
+                                                models.keys( kind ), &orchard, hashFloat( seed + 894, key ) );
+                                --groveBudget;
+                            }
+                        }
+                        // Bales, haystacks and straw stacks on the stubble.
+                        if ( look.m_extra >= CropExtraE::ROUND_BALES && plantBudget > 0 &&
+                             hashFloat( seed + 900 + static_cast<uint64_t>( k ), static_cast<uint64_t>( j ) + static_cast<uint64_t>( si ) * 100003 ) <
+                                 ( look.m_extra == CropExtraE::ROUND_BALES ? 0.14f : 0.1f ) )
+                        {
+                            const uint64_t key = static_cast<uint64_t>( j ) * 4 + static_cast<uint64_t>( k ) + static_cast<uint64_t>( si ) * 5003;
+                            const float    l = lerpf( la0, la1, 0.3f + 0.4f * hashFloat( seed + 901, key ) );
+                            baleAppend( verge, look.m_extra, onGround( j, 0.0f, l, 0.5f + 4.0f * hashFloat( seed + 902, key ), 0.0f ),
+                                        A.m_heading + 0.4f * ( hashFloat( seed + 903, key ) - 0.5f ), key );
+                            --plantBudget;
+                        }
+                    }
+                }
+                // Tufts and flowers beyond the shoulder, not on rock or snow, not on a steep face, not in a field's crop.
+                if ( !wet && !bare && steep < 0.9f && plantBudget > 0 )
+                {
+                    const LifeContext vc = lifeContext( j, side, ruleOfLife );
+                    if ( ruleOfLife && ruleOfLife->m_country )
+                    {
+                        VergeCell cell;
+                        cell.m_seed = hash64( seed ^ ( side < 0 ? 0x5151ull : 0x5252ull ) );
+                        cell.m_segment = j;
+                        cell.m_length = SegmentLength;
+                        cell.m_choice = plantsFor( vergeLines(), vc, month, false );
+                        const bool crop = fieldOf( 1, j ) >= 0;
+                        cell.m_reach = crop ? LandOffsets[1] - 0.6f : VergeReach;
+                        cell.m_ground = [&]( float along, float dist )
+                        {
+                            const float t = along / SegmentLength;
+                            const float l = fsd * ( lerpf( A.m_edge, B.m_edge, t ) + dist );
+                            return onGround( j, 0.0f, l, along, -0.03f );
+                        };
+                        cell.m_free = [&]( float along, float dist )
+                        {
+                            if ( dist >= LandOffsets[1] && pondAt( j, si, 1 ) ) return false;
+                            return !reservedAt( along, dist ) && !occupied( cell.m_ground( along, dist ), 0.8f );
+                        };
+                        plantBudget -= vergeScatter( cell, verge, plantBudget );
+                    }
+                }
+            }
+            // Fresh water: reeds, cattails and papyrus along the bank, lilies and lotus on the water.
+            if ( spot.m_lake && plantBudget > 0 )
+            {
+                const int       si = side < 0.0f ? 0 : 1;
+                const LandRow  &ra = landRow( j );
+                const float     level = A.m_terrain.m_seaLevel + A.m_seg->m_trench;
+                float           shoreAt = -1.0f;
+                for ( int k = 0; k + 1 < LandRows && shoreAt < 0.0f; ++k )
+                    if ( ra.m_height[si][k] > level && ra.m_height[si][k + 1] <= level )
+                        shoreAt = lerpf( std::abs( ra.m_lateral[si][k] ), std::abs( ra.m_lateral[si][k + 1] ),
+                                         ( ra.m_height[si][k] - level ) / std::max( 0.01f, ra.m_height[si][k] - ra.m_height[si][k + 1] ) );
+                const BiomeDef *rr = nullptr;
+                const LifeContext wc = lifeContext( j, side, rr );
+                const PlantChoice water = plantsFor( vergeLines(), [&]
+                                                     {
+                                                         LifeContext x = wc;
+                                                         x.m_fresh = true;
+                                                         return x;
+                                                     }(),
+                                                     monthOf( m_seasons.dateAt( sj ) ), true );
+                if ( shoreAt > A.m_edge + 2.0f && level >= -8.0f && !water.m_lines.empty() )
+                {
+                    const int n = 1 + static_cast<int>( 3.0f * std::min( 1.0f, water.m_total ) );
+                    for ( int i = 0; i < n && plantBudget > 0; ++i )
+                    {
+                        const uint64_t key = static_cast<uint64_t>( j ) * 16 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 9973;
+                        const PlantLine *line = pickPlant( water, hashFloat( seed + 950, key ) );
+                        if ( !line ) continue;
+                        const PlantShapeE shape = plantLooks()[static_cast<size_t>( line->m_look )].m_shape;
+                        const bool        afloat = shape == PlantShapeE::PAD || shape == PlantShapeE::LOTUS;
+                        const float       ua = hashFloat( seed + 951, key ) * SegmentLength, t = ua / SegmentLength;
+                        const float       out = afloat ? shoreAt + 1.0f + 6.0f * hashFloat( seed + 952, key ) : shoreAt - 1.4f + 2.2f * hashFloat( seed + 952, key );
+                        const float       l = side * out;
+                        Vector3           p = Vector3Lerp( at( A, l, 0.0f ), at( B, l, 0.0f ), t );
+                        const float       waterY = at( A, l, level ).y;
+                        p.y = afloat ? waterY + 0.04f : std::max( groundY( j, t, l ), waterY ) - 0.05f;
+                        plantAppend( verge, line->m_look, p, hashFloat( seed + 953, key ) * Tau, 0.8f + 0.6f * hashFloat( seed + 954, key ), hash64( key ) );
+                        --plantBudget;
+                    }
+                }
+            }
+            // The ponds of a marsh carry lilies, lotus and reeds.
+            if ( spot.m_pond && plantBudget > 0 )
+            {
+                const int si = side < 0.0f ? 0 : 1;
+                for ( int k = 1; k <= 4 && plantBudget > 0; ++k )
+                {
+                    if ( !pondAt( j, si, k ) ) continue;
+                    const BiomeDef   *rr = nullptr;
+                    LifeContext       pc = lifeContext( j, side, rr );
+                    pc.m_fresh = true;
+                    const PlantChoice water = plantsFor( vergeLines(), pc, monthOf( m_seasons.dateAt( sj ) ), true );
+                    if ( water.m_lines.empty() ) continue;
+                    const LandRow &ra = landRow( j ), &rb = landRow( j + 1 );
+                    const float    la0 = std::abs( ra.m_lateral[si][k] ), la1 = std::abs( ra.m_lateral[si][k + 1] );
+                    const float    y = std::min( { ra.m_height[si][k], ra.m_height[si][k + 1], rb.m_height[si][k], rb.m_height[si][k + 1] } ) - 0.15f;
+                    for ( int i = 0; i < 2 && plantBudget > 0; ++i )
+                    {
+                        const uint64_t key = static_cast<uint64_t>( j ) * 64 + static_cast<uint64_t>( k * 4 + i ) + static_cast<uint64_t>( si ) * 99991;
+                        const PlantLine *line = pickPlant( water, hashFloat( seed + 960, key ) );
+                        if ( !line ) continue;
+                        const PlantShapeE shape = plantLooks()[static_cast<size_t>( line->m_look )].m_shape;
+                        const bool        afloat = shape == PlantShapeE::PAD || shape == PlantShapeE::LOTUS;
+                        const float       t = hashFloat( seed + 961, key ), f = afloat ? 0.2f + 0.6f * hashFloat( seed + 962, key ) : ( i == 0 ? 0.04f : 0.96f );
+                        const float       l = side * lerpf( la0, la1, f );
+                        Vector3           p = Vector3Lerp( at( A, l, y ), at( B, l, y ), t );
+                        p.y += afloat ? 0.05f : -0.05f;
+                        plantAppend( verge, line->m_look, p, hashFloat( seed + 963, key ) * Tau, 0.8f + 0.5f * hashFloat( seed + 964, key ), hash64( key ) );
+                        --plantBudget;
+                    }
+                }
+            }
+            }
+        scenery.append( verge, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+        sceneryFar.append( vergeFar, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+    }
+
     // Street and village life: the scenes whose middle lies in this chunk, baked where the land allows them.
     {
         int built = 0;
@@ -4143,6 +4488,21 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( !best ) continue;
                     ja = static_cast<long>( std::floor( best->m_s / SegmentLength ) );
                     ua = static_cast<float>( best->m_s - static_cast<double>( ja ) * SegmentLength );
+                }
+                {
+                    // The whole scene lies inside this chunk (the pavement's narrowing reaches no other): moved along.
+                    const double lo = static_cast<double>( i0 ) * SegmentLength + 0.5 * static_cast<double>( rc.m_along ),
+                                 hi = static_cast<double>( i0 + ChunkSegments ) * SegmentLength - 0.5 * static_cast<double>( rc.m_along );
+                    if ( lo > hi )
+                    {
+                        ok = false;
+                    }
+                    else
+                    {
+                        const double at0 = std::clamp( static_cast<double>( ja ) * SegmentLength + static_cast<double>( ua ), lo, hi );
+                        ja = static_cast<long>( std::floor( at0 / SegmentLength ) );
+                        ua = static_cast<float>( at0 - static_cast<double>( ja ) * SegmentLength );
+                    }
                 }
                 for ( long q = ja - half; q <= ja + half; ++q ) ok = ok && landRow( q ).m_pave[si] >= rc.m_depth + 0.5f;
                 off = landRow( ja ).m_pave[si] - rc.m_depth;
@@ -4214,7 +4574,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             if ( sc.m_place == LifePlaceE::TOWN )
             {
                 // The people who walk there keep to the pavement's inner part.
-                const double mid = ( static_cast<double>( ja ) + 0.5 ) * SegmentLength;
+                const double mid = static_cast<double>( ja ) * SegmentLength + static_cast<double>( ua );
                 for ( Walkway &w : c.m_walkways )
                     if ( w.m_kind == WalkwayE::PAVEMENT && w.m_side == p.m_side &&
                          std::abs( ( static_cast<double>( w.m_seg ) + 0.5 ) * SegmentLength - mid ) < static_cast<double>( rc.m_along * 0.5f ) )

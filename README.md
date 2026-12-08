@@ -577,6 +577,17 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `people.txt`: what people wear: the everyday clothes of the twelve regions of the world, the traditional dress of some
   fifty countries and of some of their regions (with the share of the people who wear it), skin and hair tones, the
   headwear and loads; the format is described at its top. The pedestrians are dressed from it.
+- `verge.txt`: the plants of the verge and the water: grass tufts, wild flowers, heather, ferns, reeds, lilies, lotus,
+  papyrus. NAME | WHERE | MONTHS | LOOK | SHARE (| OPTION). WHERE is written as in `life.txt`, MONTHS is `all`, a month
+  (1 is January), a range (`5-7`, `11-2`) or a list; the options are `wet`, `above=N`, `below=N` and the climates `dry`,
+  `humid`, `mild`, `cool`. LOOK is a name of the table in `src/Verge.cpp`; SHARE is how thickly it grows (the shares of the
+  lines that fit a place and month add up; one is a full verge). They stand in the strip to about 10 m beyond the shoulder,
+  at most 300 to a chunk, and sway in the wind.
+- `crops.txt`: the crops of the fields near the road (to about 40 m), in the same format as `verge.txt`: CROP | WHERE |
+  MONTHS | LOOK | SHARE. The looks are blocks or rows with a top and a flank of their own (wheat, barley, stubble with
+  bales, maize, sunflowers, rapeseed, lavender, tulips, vines, olives, agave, oil palms, bananas, millet, soya, potatoes,
+  ploughed earth); a place's fields get the crop whose line fits the place and the month, the particular lines (place,
+  region, country) outweighing the general ones. Where a scene of `life.txt` brings its own crop the field keeps off it.
 - `life.txt`: street and village life, one line per scene: what people DO in each country. KIND | WHERE | PLACE | SEASON |
   CHANCE (| OPTION). The kinds are cafe tables, street food on low stools, tea houses, benches and bus stops in a town;
   football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw, hurling and ice hockey on

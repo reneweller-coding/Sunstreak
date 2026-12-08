@@ -6,6 +6,7 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place SAHEL | SAHEL | MALI | HAZE | TIMBUKTU
+    fields 0.4 D8C080 C0A868 B89A60
     sky 8AA8C8 E0C8A0
     fog 0.0018 E0C8A0
     land C8A070 BC9468 B0A070
@@ -25,6 +26,7 @@ place SAHEL | SAHEL | MALI | HAZE | TIMBUKTU
     v 1
 
 place GOLD_COAST | GOLD COAST | GHANA | TROPICAL
+    fields 0.3 78A048 98B058 88A050
     sea 1 0 -5
     water 2A7AA0
     land 6E9A42 649040 A06A44
