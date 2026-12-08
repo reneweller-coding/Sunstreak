@@ -1,0 +1,128 @@
+# Street and village life. The scenes people are seen in beside the road: what they DO in each country (src/Life.cpp). The
+# baker (src/World.cpp) gives each 60 m of road and each side a roll; a scene that belongs there by its place, its country
+# and the season, and whose chance the roll falls in, is baked: what stands (tables, goals, crops, animals) into the
+# chunk's scenery, the people into a mesh of their own that the renderer draws by day and not at all in a storm, a tenth
+# of them at night, fewer in the rain (and none with the setting PEDESTRIANS off).
+#
+#   KIND | WHERE | PLACE | SEASON | CHANCE [| OPTION ...]
+#
+# KIND is one of: cafe street_food tea_house bench bus_stop (a town, in front of a shop or on its pavement),
+# football cricket baseball basketball kites petanque tai_chi table_tennis takraw hurling ice_hockey chickens dogs (a
+# village), anglers washing swimmers boat_launch cattle_bath (a shore), paddy tea_picking grape_harvest hay_making shepherd
+# cane_cutting cotton_picking (open country), and three that are not scenes of their own: sellers (the chance that a
+# roadside stand has someone behind it), storks (the chance that a village house has a stork's nest on its roof) and riders
+# (the share of the people on the verges of the country roads who cycle, pedal a rickshaw or pull a hand cart: option=bicycle,
+# rickshaw or cart; the first line that fits a place decides, so the particular ones come first; they ride along beyond the
+# edge line at their own pace, with the setting PEDESTRIANS, and never on the tarmac).
+# WHERE lists, separated by commas: fleet:NAME (the twelve regions of the world of data/countries.txt), country:NAME,
+# region:COUNTRY/REGION, place:NAME (a place's name as the road shows it), all, and -country:NAME to leave a country out. A
+# more particular word does not replace a general one: a line belongs everywhere any of its words fits.
+# PLACE is town, village, field or water (a shore: the sea, a lake or a river bank). SEASON is any, warm (not winter), cold
+# (where snow lies) or a list of spring, summer, autumn, winter; in the tropics, where the year has no seasons, it is
+# summer. CHANCE is the chance that a cell of 60 m holds the scene (scenes of one place add up: keep their sum below
+# about 0.4). OPTION: fresh (only at rivers and lakes), sea (only at the sea), animal=NAME (the beasts of a herd: sheep goat
+# cow camel llama yak horse buffalo), option=NAME (conical or straw hats in the paddies).
+# Scenes keep off the road: a village's or a field's patch starts at least 4 m beyond the edge of the shoulder (5 m in
+# fields), a town's tables stand on the outer part of the pavement and take their width off it for the walkers, and a
+# shore's people stand back from the water; nothing of them is solid.
+
+# --- A town's street ---
+cafe | fleet:EUROPE, fleet:LATIN | town | warm | 0.20
+cafe | fleet:EUROPE, fleet:LATIN | town | cold | 0.05
+cafe | fleet:BRITISH, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:EASTERN | town | warm | 0.10
+cafe | country:TURKEY | town | any | 0.04
+street_food | fleet:SOUTHEAST_ASIA, country:CHINA, country:TAIWAN, country:SOUTH KOREA | town | any | 0.20
+street_food | country:JAPAN, fleet:ISLANDS | town | any | 0.06
+tea_house | fleet:ARABIA, country:TURKEY, country:AZERBAIJAN, country:GEORGIA, country:ARMENIA | town | any | 0.16
+tea_house | country:UZBEKISTAN, country:KAZAKHSTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:TURKMENISTAN, country:AFGHANISTAN | town | any | 0.18
+tea_house | fleet:SOUTH_ASIA | town | any | 0.12
+tea_house | country:CHINA | town | any | 0.06
+bench | all | town | warm | 0.10
+bench | all | town | cold | 0.03
+bus_stop | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA, fleet:EAST_ASIA, fleet:OCEANIA, fleet:EASTERN, fleet:LATIN | town | any | 0.08
+bus_stop | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA, fleet:ARABIA | town | any | 0.04
+bus_stop | fleet:AFRICA | town | any | 0.02
+sellers | all | town | any | 0.85
+
+# --- The country's game, on a patch beside a village ---
+football | all, -country:USA, -country:CANADA | village | warm | 0.07
+football | country:USA, country:CANADA | village | warm | 0.03
+football | all | village | cold | 0.015
+cricket | fleet:SOUTH_ASIA | village | warm | 0.12
+cricket | country:ENGLAND, country:WALES, country:SCOTLAND, country:AUSTRALIA, country:NEW ZEALAND | village | warm | 0.08
+cricket | country:JAMAICA, country:BARBADOS, country:TRINIDAD AND TOBAGO, country:GUYANA, country:ANTIGUA AND BARBUDA | village | any | 0.08
+cricket | country:SAINT KITTS AND NEVIS, country:SAINT LUCIA, country:SAINT VINCENT, country:GRENADA, country:DOMINICA | village | any | 0.08
+cricket | country:SOUTH AFRICA, country:ZIMBABWE, country:BOTSWANA, country:NAMIBIA, country:ZAMBIA | village | warm | 0.06
+baseball | country:USA, country:JAPAN, country:SOUTH KOREA, country:TAIWAN, country:CUBA, country:DOMINICAN REPUBLIC | village | warm | 0.09
+baseball | country:VENEZUELA, country:PANAMA, country:NICARAGUA, country:MEXICO, country:CANADA | village | warm | 0.06
+basketball | country:USA, country:PHILIPPINES | village | warm | 0.08
+basketball | country:LITHUANIA, country:LATVIA, country:ESTONIA, country:SERBIA, country:CROATIA, country:BOSNIA, country:SLOVENIA | village | warm | 0.08
+basketball | country:MONTENEGRO, country:NORTH MACEDONIA, country:KOSOVO, country:ALBANIA, country:GREECE, country:CHINA | village | warm | 0.06
+kites | country:AFGHANISTAN, country:INDIA, country:PAKISTAN, country:BANGLADESH, country:NEPAL | village | warm | 0.08
+kites | country:CHINA, country:INDONESIA | village | warm | 0.06
+kites | country:AFGHANISTAN, country:INDIA, country:PAKISTAN, country:CHINA, country:INDONESIA | field | warm | 0.03
+petanque | country:FRANCE, country:MONACO | village | warm | 0.14
+tai_chi | country:CHINA, country:TAIWAN | village | warm | 0.12
+table_tennis | country:CHINA | village | warm | 0.08
+takraw | country:THAILAND, country:MALAYSIA, country:LAOS, country:SINGAPORE, country:BRUNEI, country:MYANMAR, country:INDONESIA | village | any | 0.10
+hurling | country:IRELAND, country:NORTHERN IRELAND | village | any | 0.14
+ice_hockey | country:CANADA, country:RUSSIA, country:SWEDEN, country:FINLAND, country:NORWAY, country:BELARUS, country:LATVIA | village | cold | 0.22
+ice_hockey | country:CANADA, country:RUSSIA, country:SWEDEN, country:FINLAND, country:NORWAY | field | cold | 0.08
+ice_hockey | region:USA/MINNESOTA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/NEW YORK, region:USA/NEW HAMPSHIRE, region:USA/NORTH DAKOTA | village | cold | 0.2
+
+# --- Small animals in a village ---
+chickens | fleet:SOUTHEAST_ASIA, fleet:AFRICA, fleet:LATIN, fleet:SOUTH_ASIA, fleet:ISLANDS | village | any | 0.12
+chickens | fleet:EASTERN, fleet:ARABIA, fleet:EUROPE | village | warm | 0.04
+dogs | all | village | any | 0.06
+storks | country:POLAND, country:LATVIA, country:LITHUANIA, country:ESTONIA, country:SPAIN, country:PORTUGAL | village | spring, summer | 0.16
+storks | country:HUNGARY, country:SLOVAKIA, country:CROATIA, country:BULGARIA, country:UKRAINE, country:BELARUS, country:MOLDOVA | village | spring, summer | 0.12
+storks | country:GERMANY, country:FRANCE, country:ROMANIA, country:TURKEY, country:MOROCCO | village | spring, summer | 0.05
+
+# --- At the water ---
+anglers | all | water | any | 0.22
+anglers | country:ICELAND, country:GREENLAND | water | cold | 0.02
+washing | fleet:SOUTH_ASIA, fleet:AFRICA, fleet:LATIN, fleet:SOUTHEAST_ASIA | water | any | 0.22 | fresh
+washing | fleet:SOUTH_ASIA, fleet:AFRICA, fleet:SOUTHEAST_ASIA, country:EGYPT | water | any | 0.05 | sea
+swimmers | all, -country:ICELAND, -country:GREENLAND | water | summer | 0.18
+boat_launch | all | water | warm | 0.10
+cattle_bath | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | water | any | 0.22 | fresh | animal=buffalo
+cattle_bath | fleet:AFRICA, fleet:LATIN, country:ETHIOPIA | water | any | 0.08 | fresh | animal=cow
+
+# --- Fields, by crop, country and season ---
+paddy | fleet:SOUTHEAST_ASIA, country:CHINA, country:TAIWAN | field | warm | 0.22 | option=conical
+paddy | country:JAPAN, country:SOUTH KOREA, country:NORTH KOREA | field | spring, summer | 0.2 | option=straw
+paddy | country:INDIA, country:BANGLADESH, country:SRI LANKA, country:NEPAL, country:MADAGASCAR | field | warm | 0.18
+tea_picking | country:SRI LANKA, country:KENYA | field | any | 0.16
+tea_picking | place:ASSAM TEA GARDENS, place:DARJEELING | field | any | 0.4
+tea_picking | country:INDIA, country:CHINA, country:JAPAN, country:INDONESIA, country:VIETNAM, country:TANZANIA, country:UGANDA, country:MALAWI | field | warm | 0.04
+grape_harvest | country:FRANCE, country:ITALY, country:SPAIN, country:PORTUGAL, country:GERMANY, country:AUSTRIA, country:HUNGARY | field | autumn | 0.16
+grape_harvest | country:GREECE, country:ROMANIA, country:SWITZERLAND, country:BULGARIA, country:GEORGIA, country:SLOVENIA, country:CROATIA, country:MOLDOVA, country:TURKEY | field | autumn | 0.1
+grape_harvest | country:ARGENTINA, country:CHILE, country:SOUTH AFRICA, country:AUSTRALIA, country:NEW ZEALAND | field | autumn | 0.14
+grape_harvest | region:USA/CALIFORNIA, region:USA/WASHINGTON, region:USA/OREGON | field | autumn | 0.12
+hay_making | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN | field | summer | 0.12
+hay_making | country:CANADA, country:NEW ZEALAND | field | summer | 0.06
+shepherd | fleet:BRITISH, country:NEW ZEALAND, country:AUSTRALIA | field | any | 0.10 | animal=sheep
+shepherd | fleet:EUROPE | field | warm | 0.05 | animal=sheep
+shepherd | country:MONGOLIA, country:KAZAKHSTAN, country:KYRGYZSTAN, country:IRAN, country:TURKEY, country:AFGHANISTAN, country:MOROCCO, country:ALGERIA | field | any | 0.10 | animal=sheep
+shepherd | fleet:AFRICA, country:OMAN, country:YEMEN, country:JORDAN | field | any | 0.06 | animal=goat
+shepherd | country:SWITZERLAND, country:AUSTRIA, country:INDIA, country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:COLOMBIA | field | warm | 0.07 | animal=cow
+shepherd | country:EGYPT, country:SAUDI ARABIA, country:UAE, country:OMAN, country:TUNISIA, country:MAURITANIA, country:NIGER, country:SUDAN, country:LIBYA, country:QATAR | field | any | 0.08 | animal=camel
+shepherd | country:PERU, country:BOLIVIA, country:ECUADOR, country:CHILE | field | any | 0.10 | animal=llama
+shepherd | country:NEPAL, country:BHUTAN, country:MONGOLIA | field | any | 0.08 | animal=yak
+shepherd | country:MONGOLIA, country:KAZAKHSTAN, country:KYRGYZSTAN | field | warm | 0.05 | animal=horse
+cane_cutting | country:CUBA, country:BRAZIL, country:DOMINICAN REPUBLIC, country:INDIA, country:THAILAND, country:PHILIPPINES, country:JAMAICA | field | any | 0.10
+cane_cutting | country:MAURITIUS, country:SOUTH AFRICA, country:COLOMBIA, country:GUATEMALA, country:FIJI, region:AUSTRALIA/QUEENSLAND, region:USA/FLORIDA | field | any | 0.10
+cotton_picking | country:INDIA, country:PAKISTAN, country:UZBEKISTAN, country:TURKMENISTAN, country:EGYPT, country:CHINA, country:TURKEY | field | autumn | 0.10
+cotton_picking | region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/OKLAHOMA, region:USA/ARIZONA, region:USA/NORTH CAROLINA, region:USA/SOUTH CAROLINA | field | autumn | 0.12
+cotton_picking | country:AUSTRALIA, country:BRAZIL, country:MALI, country:BURKINA FASO | field | autumn | 0.06
+
+# --- Who rides along the verge ---
+riders | country:NETHERLANDS, country:DENMARK | field | any | 1.0 | option=bicycle
+riders | country:GERMANY, country:BELGIUM, country:SWEDEN, country:FINLAND, country:SWITZERLAND, country:AUSTRIA | field | any | 0.5 | option=bicycle
+riders | country:CHINA, country:VIETNAM, country:TAIWAN | field | any | 0.8 | option=bicycle
+riders | country:JAPAN, country:SOUTH KOREA, country:CUBA | field | any | 0.5 | option=bicycle
+riders | country:BANGLADESH | field | any | 0.7 | option=rickshaw
+riders | country:INDIA, country:INDONESIA | field | any | 0.4 | option=rickshaw
+riders | country:PAKISTAN, country:NEPAL, country:CAMBODIA, country:MYANMAR, country:LAOS, country:MOROCCO | field | any | 0.3 | option=cart
+riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.3 | option=bicycle
+riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle

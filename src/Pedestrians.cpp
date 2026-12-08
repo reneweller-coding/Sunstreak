@@ -6,6 +6,7 @@
 #include "Pedestrians.h"
 
 #include "Biome.h"
+#include "Life.h"
 #include "MathUtil.h"
 
 #include <algorithm>
@@ -165,7 +166,7 @@ bool Pedestrians::carThreat( const PlayerCar &car, double s ) const
 }
 
 Walker *Pedestrians::add( const Track &track, double s, int side, float frac, WalkerStateE state, uint64_t seed,
-                          const PedestrianWorld &world )
+                          const PedestrianWorld &world, uint8_t ride )
 {
     const long     j = static_cast<long>( std::floor( s / SegmentLength ) );
     const Walkway *wk = m_ways.find( j, side );
@@ -191,6 +192,14 @@ Walker *Pedestrians::add( const Track &track, double s, int side, float frac, Wa
     p.m_dir = r( 3 ) < 0.5f ? 1 : -1;
     p.m_speed = 1.0f + 0.6f * r( 4 );
     p.m_phase = 6.28f * r( 5 );
+    if ( ride != RideNone )
+    {
+        // On a bicycle or a rickshaw, or between the shafts of a cart: at their own pace, nothing in their hands.
+        p.m_ride = ride;
+        p.m_look.m_carry = CarryE::NONE;
+        p.m_look.m_umbrella = false;
+        p.m_speed = ride == RideBicycle ? 3.6f + 2.4f * r( 4 ) : ride == RideRickshaw ? 2.2f + 1.2f * r( 4 ) : 1.1f + 0.5f * r( 4 );
+    }
     p.m_timer = 8.0f + 25.0f * r( 6 );
     p.m_id = m_nextId++;
     if ( !onWay( p ) ) return nullptr;
@@ -230,6 +239,24 @@ void Pedestrians::spawn( const Track &track, double from, double to, const Pedes
                 add( track, s0 + static_cast<double>( hashFloat( key, 1 ) ) * SegmentLength, side,
                      wk->m_kind == WalkwayE::VERGE ? hashFloat( key, 2 ) : 0.12f + 0.78f * hashFloat( key, 2 ),
                      WalkerStateE::WALK, key, world );
+            if ( wk->m_kind == WalkwayE::VERGE && hashFloat( key, 9 ) < 0.025f * mult )
+            {
+                // Where people cycle or pull a cart along the verge: beyond the edge line, never on the tarmac.
+                const Segment  &seg = track.segment( j );
+                const BiomeDef &place = biomeDef( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ) );
+                LifeContext     lc;
+                lc.m_country = place.m_country;
+                lc.m_region = place.m_region;
+                lc.m_place = place.m_name;
+                lc.m_fleet = countryInfo( place.m_country ).m_fleet;
+                float         share = 0.0f;
+                const uint8_t ride = lifeRider( lc, share );
+                size_t        riders = 0;
+                for ( const Walker &w : m_walkers ) riders += w.m_ride != RideNone ? 1 : 0;
+                if ( ride != RideNone && hashFloat( key, 10 ) < share && riders < PedestrianRiders )
+                    add( track, s0 + static_cast<double>( hashFloat( key, 1 ) ) * SegmentLength, side, hashFloat( key, 2 ), WalkerStateE::WALK,
+                         key + 17, world, ride );
+            }
             if ( wk->m_kind == WalkwayE::PAVEMENT && ( wk->m_flags & WalkShop ) && hashFloat( key, 5 ) < 0.3f * mult )
             {
                 // Two or three of them stand at the shop front.

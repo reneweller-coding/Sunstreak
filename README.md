@@ -144,6 +144,18 @@ onto a pavement or a verge makes them jump aside. With CAN BE HIT a car that rea
 thud, the combo gone and 2000 points off (never below zero), and with POLICE on a patrol car gives chase. Nothing
 rewards it. The autopilot and the assists brake for people on the road.
 
+The roadside has its own life (`data/life.txt`): people sit at the cafe tables of a French or Italian street, on the low
+stools of a street food cart in Vietnam, at the tea houses of Turkey and Uzbekistan, and wait at the bus stops; beside the
+villages children play the country's game, football nearly everywhere, cricket in India, England and the Caribbean,
+baseball in the USA, Japan and Cuba, basketball in the Philippines and the Balkans, kites in Afghanistan, petanque in
+France, tai chi in China, sepak takraw in Thailand, hurling in Ireland, ice hockey on a frozen pond in Canada and Russia;
+at the water people fish, wash clothes with the laundry laid out to dry, swim, push a boat out and bathe buffalo; in the
+fields they bend over paddies and tea, pick grapes in autumn, make hay in summer, mind sheep, camels, llamas and yaks,
+cut sugar cane and pick cotton; hens scratch in the yards, dogs lie by the road, storks nest on the roofs of Poland and
+Spain, a seller stands behind many a roadside stand, and along the verge cyclists ride in the Netherlands and China,
+cycle rickshaws in Bangladesh and hand carts in Pakistan. They are baked into the world's chunks, so they cost no
+more than the houses; fewer are out at night and in the rain, none in a storm, and with PEDESTRIANS OFF nobody.
+
 Gamepads rumble on hits, crashes, landings, boosts and gear changes and buzz on kerbs and gravel (Settings >
 VIBRATION; on the Deck through Steam Input).
 
@@ -562,6 +574,18 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `people.txt`: what people wear: the everyday clothes of the twelve regions of the world, the traditional dress of some
   fifty countries and of some of their regions (with the share of the people who wear it), skin and hair tones, the
   headwear and loads; the format is described at its top. The pedestrians are dressed from it.
+- `life.txt`: street and village life, one line per scene: what people DO in each country. KIND | WHERE | PLACE | SEASON |
+  CHANCE (| OPTION). The kinds are cafe tables, street food on low stools, tea houses, benches and bus stops in a town;
+  football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw, hurling and ice hockey on
+  a patch beside a village; anglers, washing, swimmers, a boat pushed out and cattle in the shallows at a shore; paddies, tea
+  picking, the grape harvest, hay making, shepherds and herders, sugar cane and cotton in the fields; chickens and dogs
+  in a village; and three that are not scenes of their own: the share of roadside stands that have a seller, of village
+  houses that carry a stork's nest, and of the people on the verge who cycle, pedal a rickshaw or pull a cart. WHERE
+  lists `fleet:NAME`, `country:NAME`, `region:COUNTRY/REGION`, `place:NAME`, `all` and `-country:NAME`; SEASON is
+  `any`, `warm`, `cold` or a list; the chance is that of a cell of 60 m of road and side. The format is described at
+  its top. An environment variable tries it out: `SUNSTREAK_LIFE=football` (or several kinds with commas) bakes those
+  kinds in turn in every cell where they can stand, `SUNSTREAK_LIFE=off` bakes none, `SUNSTREAK_LIFE=list` prints where
+  the data's own scenes stand.
 - `roads.txt`: each country's road customs: miles per hour, speed limit boards, toll plazas, speed cameras, number
   plates; how its roads are built and kept: quality, lane width, shoulders, kerbs, road studs, concrete, gravel; and
   how its traffic drives: how much of it (Numbeo's traffic index) and its ways (scooters, chaos, tractors, road trains);

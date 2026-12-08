@@ -1,0 +1,291 @@
+/**
+ * @file Life.h
+ * @brief Street and village life: what people DO in each country, seen from the road. People sit at the cafe tables of
+ *        a town and on the low stools of its street food, wait at a bus stop, play the country's game on a patch beside
+ *        a village (football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw,
+ *        hurling, ice hockey), fish and wash clothes and swim and push a boat out at the water, bend over paddies, tea,
+ *        vines, hay, cane and cotton, mind flocks and herds, and keep chickens, dogs and storks.
+ *
+ * Scenes are baked into the chunks (World.cpp): what stands (tables, goals, nets, crops, animals) into the scenery, the
+ * people into a mesh of their own that the renderer draws only when the street is busy (by day, not in the rain), so
+ * nothing of it costs a draw while it stands still. Where each scene belongs, and how often, is data/life.txt.
+ *
+ * @author Rene Weller
+ */
+#pragma once
+
+#include "Biome.h"
+#include "MeshBuilder.h"
+#include "People.h"
+
+#include <cstdint>
+#include <functional>
+#include <string>
+#include <vector>
+
+namespace sunstreak
+{
+
+class Models;
+
+/** @brief What a scene is. */
+enum class LifeKindE : uint8_t
+{
+    CAFE,            ///< people at the cafe tables in front of a shop
+    STREET_FOOD,     ///< people on low stools round a street food cart
+    TEA_HOUSE,       ///< men and women with tea glasses at a tea house
+    BENCH,           ///< people sitting on a bench
+    BUS_STOP,        ///< people waiting at a bus shelter
+    FOOTBALL,        ///< children and youths at football between two goals
+    CRICKET,         ///< a pitch with stumps, a bowler, a batter and fielders
+    BASEBALL,        ///< a diamond with a batter, a catcher, a pitcher and fielders
+    BASKETBALL,      ///< a court with a hoop
+    KITES,           ///< children flying kites
+    PETANQUE,        ///< men throwing boules
+    TAI_CHI,         ///< people exercising in a row on a square
+    TABLE_TENNIS,    ///< concrete tables with players
+    TAKRAW,          ///< sepak takraw over a net
+    HURLING,         ///< hurling or Gaelic football between goalposts
+    ICE_HOCKEY,      ///< ice hockey on a frozen pond
+    ANGLERS,         ///< anglers on the bank
+    WASHING,         ///< people washing clothes at the water, laundry laid out to dry
+    SWIMMERS,        ///< children swimming
+    BOAT_LAUNCH,     ///< people pushing a boat into the water
+    CATTLE_BATH,     ///< cattle or buffalo in the shallows, a herd boy on the bank
+    PADDY,           ///< people bent in a flooded rice paddy
+    TEA_PICKING,     ///< pickers with baskets between rows of tea
+    GRAPE_HARVEST,   ///< pickers between rows of vines, crates of grapes
+    HAY_MAKING,      ///< haymakers with pitchforks, the hay in swaths and cocks
+    SHEPHERD,        ///< a shepherd or a herder with a flock or a herd
+    CANE_CUTTING,    ///< cutters in a field of sugar cane
+    COTTON_PICKING,  ///< pickers with long sacks in a field of cotton
+    CHICKENS,        ///< hens and a rooster pecking about a yard
+    DOGS,            ///< dogs resting by the road
+    SELLERS,         ///< a seller behind a roadside stand (the chance that a stand has one)
+    STORKS,          ///< storks' nests on roofs (the chance that a house has one)
+    RIDERS,          ///< who rides along the verge, on what (option bicycle, rickshaw or cart; the share of those who ride)
+    COUNT            ///< the number of kinds
+};
+
+/** @brief Where a scene stands. */
+enum class LifePlaceE : uint8_t
+{
+    TOWN,      ///< on the pavement of a town's street
+    VILLAGE,   ///< on a patch beside a village
+    FIELD,     ///< in open country
+    WATER,     ///< at a shore
+};
+
+constexpr uint8_t LifeSpring = 1;    ///< LifeScene::m_seasons: spring
+constexpr uint8_t LifeSummer = 2;    ///< summer
+constexpr uint8_t LifeAutumn = 4;    ///< autumn
+constexpr uint8_t LifeWinter = 8;    ///< winter
+constexpr uint8_t LifeAnyTime = 15;  ///< any season
+
+constexpr int   LifeMaxPeople = 48;     ///< people in one chunk's scenes at most
+constexpr int   LifeMaxScenes = 3;      ///< scenes in one chunk at most
+constexpr float LifeCellLength = 60.0f; ///< metres of road a patch scene has to itself on its side
+
+/** @brief One scene of data/life.txt: what, where it belongs, when, how often. */
+struct LifeScene
+{
+    LifeKindE                m_kind = LifeKindE::BENCH;     ///< what it is
+    LifePlaceE               m_place = LifePlaceE::TOWN;    ///< where it stands
+    uint32_t                 m_fleets = 0;                  ///< the regions of the world it belongs to (a bit per FleetE)
+    std::vector<std::string> m_countries;                   ///< the countries it belongs to
+    std::vector<std::string> m_regions;                     ///< "COUNTRY:REGION" it belongs to
+    std::vector<std::string> m_places;                      ///< the places (their names) it belongs to
+    std::vector<std::string> m_notCountries;                ///< the countries it does not belong to
+    uint8_t                  m_seasons = LifeAnyTime;       ///< the seasons it is seen in (Life*)
+    uint8_t                  m_water = 0;                   ///< 0 any water, 1 fresh water only, 2 the sea only
+    float                    m_chance = 0.1f;               ///< the chance that a cell of the road holds it
+    std::string              m_option;                      ///< a word for the kind (the animals of a herd)
+};
+
+/** @brief Where and when a scene is asked for. */
+struct LifeContext
+{
+    FleetE      m_fleet = FleetE::EUROPE;   ///< the region of the world
+    const char *m_country = nullptr;        ///< the country
+    const char *m_region = nullptr;         ///< its state or province
+    const char *m_place = nullptr;          ///< the place's name
+    uint8_t     m_season = LifeSummer;      ///< the season (one Life* bit)
+    bool        m_fresh = false;            ///< the water beside the road is a river or a lake
+    bool        m_winter = false;           ///< snow lies
+    bool        m_left = false;             ///< the country drives on the left
+};
+
+/** @brief How much room a kind of scene needs. */
+struct LifeReach
+{
+    float m_along = 8.0f;    ///< metres along the road, centred on the anchor
+    float m_depth = 2.0f;    ///< metres away from the road, from the anchor
+    float m_near = 3.0f;     ///< metres from the road's edge to the anchor
+    float m_shore = 0.0f;    ///< water scenes: where the waterline lies from the anchor (0: not at the water)
+    bool  m_shop = false;    ///< it stands in front of a shop
+};
+
+/** @brief What a scene is built on: the ground, the road's direction, the country. */
+struct LifeSite
+{
+    std::function<Vector3( float, float )> m_ground;      ///< a point (u metres along the road, v metres away from it, from the anchor) on the ground
+    Vector3        m_forward{ 0.0f, 0.0f, 1.0f };         ///< along the road (unit, horizontal)
+    Vector3        m_outward{ 1.0f, 0.0f, 0.0f };         ///< away from the road (unit, horizontal)
+    LifeContext    m_ctx;                                 ///< where and when
+    uint64_t       m_seed = 1;                            ///< what varies
+    float          m_waterY = -1e9f;                      ///< water scenes: the water's height (chunk coordinates)
+    Color          m_tone{ 120, 140, 80, 255 };           ///< the ground's colour there
+    const Models  *m_models = nullptr;                    ///< for the animals' models (nullptr: none)
+};
+
+/** @brief What a scene is built into. */
+struct LifeOut
+{
+    MeshBuilder *m_things = nullptr;     ///< what stands (tables, goals, crops, animals)
+    MeshBuilder *m_people = nullptr;     ///< the people (drawn when the street is busy)
+    int          m_peopleCount = 0;         ///< how many people were built (counted against m_cap)
+    int          m_cap = LifeMaxPeople;  ///< the most people there may be
+};
+
+/**
+ * @brief How many lines of data/life.txt were wrong.
+ * @return the number
+ */
+int lifeErrors();
+
+/**
+ * @brief The scenes of data/life.txt.
+ * @return them, in the file's order
+ */
+const std::vector<LifeScene> &lifeScenes();
+
+/**
+ * @brief The name of a kind as the data file writes it.
+ * @param[in] kind  the kind
+ * @return its name ("football")
+ */
+const char *lifeKindName( LifeKindE kind );
+
+/**
+ * @brief How much room a kind needs.
+ * @param[in] kind  the kind
+ * @return its reach
+ */
+LifeReach lifeReach( LifeKindE kind );
+
+/**
+ * @brief Whether a scene belongs somewhere and then: its country, region or place, the season, the water.
+ * @param[in] scene  the scene
+ * @param[in] ctx    where and when
+ * @return true if it may stand there
+ */
+bool lifeBelongs( const LifeScene &scene, const LifeContext &ctx );
+
+/**
+ * @brief The scene a cell of road holds, if any: the scenes of the kind of place that belong there, each by its chance.
+ * @param[in] place  the kind of place
+ * @param[in] ctx    where and when
+ * @param[in] roll   a number 0..1
+ * @return the scene, or nullptr for none
+ */
+const LifeScene *lifePick( LifePlaceE place, const LifeContext &ctx, float roll );
+
+/**
+ * @brief The season bit of a season's look.
+ * @param[in] look  the season
+ * @return Life* (winter where snow lies, autumn where the leaves turn or fall, spring, else summer)
+ */
+uint8_t lifeSeasonOf( const SeasonLook &look );
+
+/** @brief What the day and the weather do to the people outside. */
+struct LifeWeather
+{
+    float m_dark = 0.0f;    ///< 0 day .. 1 night
+    float m_rain = 0.0f;    ///< 0..1 rain
+    float m_snow = 0.0f;    ///< 0..1 snowfall
+    bool  m_storm = false;  ///< a thunderstorm, a monsoon
+    bool  m_sand = false;   ///< a sandstorm
+    bool  m_off = false;    ///< the setting PEDESTRIANS is OFF
+};
+
+/**
+ * @brief How many of the people of the scenes are out.
+ * @param[in] w  the day and the weather
+ * @return 0..1 (a day without rain: 1; a tenth at night; none in a storm)
+ */
+float lifePresence( const LifeWeather &w );
+
+/**
+ * @brief Whether the people of a chunk's scenes are out: each chunk by its own number against the presence.
+ * @param[in] chunk     the chunk's index
+ * @param[in] presence  lifePresence()
+ * @return true if they are
+ */
+bool lifeVisible( long chunk, float presence );
+
+/**
+ * @brief Builds one scene.
+ * @param[in]     scene  the scene
+ * @param[in]     site   the ground, the road and the country
+ * @param[in,out] out    where it goes
+ * @return false if nothing was built (no room for people left)
+ */
+bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out );
+
+/**
+ * @brief A person selling at a roadside stand, standing behind it facing the road.
+ * @param[in,out] out   where the person goes
+ * @param[in]     ctx   where and when
+ * @param[in]     seed  what varies
+ * @param[in]     pos   where they stand (chunk coordinates, on the ground)
+ * @param[in]     yaw   the way they face
+ */
+void lifeSeller( LifeOut &out, const LifeContext &ctx, uint64_t seed, Vector3 pos, float yaw );
+
+/**
+ * @brief A stork's nest on a roof with a stork standing on it.
+ * @param[in,out] things  where the nest goes
+ * @param[in]     seed    what varies
+ * @param[in]     pos     the roof's ridge (chunk coordinates)
+ * @param[in]     yaw     the way the stork faces
+ */
+void lifeStorkNest( MeshBuilder &things, uint64_t seed, Vector3 pos, float yaw );
+
+/**
+ * @brief The chance of a kind that is not a scene of its own: a seller at a stand, a stork's nest on a house.
+ * @param[in] kind  LifeKindE::SELLERS or LifeKindE::STORKS
+ * @param[in] ctx   where and when
+ * @return the chance 0..1 (0 where the kind does not belong)
+ */
+float lifeShare( LifeKindE kind, const LifeContext &ctx );
+
+constexpr uint8_t RideNone = 0;        ///< on foot
+constexpr uint8_t RideBicycle = 1;     ///< on a bicycle
+constexpr uint8_t RideRickshaw = 2;    ///< pedalling a cycle rickshaw
+constexpr uint8_t RideCart = 3;        ///< pulling a hand cart
+
+/**
+ * @brief What people ride along the verge of the country roads of a place.
+ * @param[in]  ctx    where and when
+ * @param[out] share  how many of the people there ride: 0..1 (a country of cyclists: 1)
+ * @return RideBicycle, RideRickshaw or RideCart; RideNone where nobody rides
+ */
+uint8_t lifeRider( const LifeContext &ctx, float &share );
+
+/**
+ * @brief Builds a person on their ride: a cyclist on a bicycle, the driver of a cycle rickshaw, a person pulling a
+ *        hand cart. The figure faces +z, its wheels on y = 0.
+ * @param[out] out   the triangles (appended)
+ * @param[in]  look  the person's look
+ * @param[in]  ride  RideBicycle, RideRickshaw or RideCart
+ */
+void buildRider( MeshBuilder &out, const Look &look, uint8_t ride );
+
+/**
+ * @brief Whether a shape is a roadside stand or market stall with room for a seller (by its name).
+ * @param[in] name  the shape's name
+ * @return true for STAND_..., ..._STAND, ..._STALL, ..._MARKET
+ */
+bool lifeIsStand( const std::string &name );
+
+}   // namespace sunstreak

@@ -6,6 +6,7 @@
 #include "Game.h"
 
 #include "Achievements.h"
+#include "Life.h"
 #include "UiCommon.h"
 #include "VectorFont.h"
 
@@ -1172,6 +1173,17 @@ void Game::draw()
             flock.m_phase = static_cast<float>( key % 628 ) / 100.0f;
             in.m_flocks.push_back( flock );
         }
+    }
+    {
+        // The people of the street and village scenes: out by day, fewer at night and in the rain, none in a storm.
+        LifeWeather lw;
+        lw.m_dark = 1.0f - smoothstepf( -6.0f, 4.0f, in.m_env.m_sunElevation );
+        lw.m_rain = in.m_env.m_rain;
+        lw.m_snow = in.m_env.m_snow;
+        lw.m_storm = in.m_env.m_lightning > 0.2f || in.m_env.m_rain > 0.9f;
+        lw.m_sand = in.m_env.m_dust > 0.35f;
+        lw.m_off = ( m_options.m_pedestrians >= 0 ? m_options.m_pedestrians : m_settings.m_pedestrians ) == 0;
+        in.m_lifePresence = lifePresence( lw );
     }
     in.m_lensRain = m_settings.m_camera >= 2 && !m_demo ? in.m_env.m_rain : in.m_env.m_rain * 0.5f;
     in.m_slush = smoothstepf( 0.05f, 0.4f, in.m_env.m_snow );

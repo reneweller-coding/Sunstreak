@@ -101,6 +101,7 @@ struct Chunk
     Mesh                  m_sceneryFar{};   ///< the same as seen from afar (LOD)
     Mesh                  m_glass{};        ///< see-through panes (undersea tunnels), drawn after everything solid
     Mesh                  m_decals{};       ///< soft dark patches on the ground under what stands on it (up close only)
+    Mesh                  m_life{};         ///< the people of the street and village scenes (drawn when the street is busy)
     std::vector<Vector3>  m_chimneys;       ///< where the village houses' smoke rises (relative to the origin)
     std::vector<Mover>    m_movers;         ///< the moving parts of the props near the road
     std::vector<Collider> m_colliders;      ///< solid props near the road
@@ -119,6 +120,7 @@ struct BakedChunk
     MeshBuilder           m_sceneryFar;   ///< the same from afar
     MeshBuilder           m_glass;        ///< see-through panes
     MeshBuilder           m_decals;       ///< soft dark patches on the ground
+    MeshBuilder           m_life;         ///< the people of the street and village scenes
     std::vector<Vector3>  m_chimneys;     ///< where the village houses' smoke rises
     std::vector<Mover>    m_movers;       ///< the moving parts of the props near the road
     std::vector<Collider> m_colliders;    ///< solid props near the road

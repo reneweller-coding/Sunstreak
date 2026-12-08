@@ -6,6 +6,7 @@
 #include "Renderer.h"
 
 #include "Festival.h"
+#include "Life.h"
 
 #include "Shaders.h"
 
@@ -479,6 +480,8 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
             // Up close in full; what stands further ahead throws the shadow of its lighter model.
             const Mesh &scenery = c0 > playerS + 60.0 ? c.m_sceneryFar : c.m_scenery;
             if ( scenery.vertexCount ) DrawMesh( scenery, m_depthMaterial, MatrixTranslate( o.x, o.y, o.z ) );
+            if ( c.m_life.vertexCount && c0 <= playerS + 60.0 && lifeVisible( c.m_index, in.m_lifePresence ) )
+                DrawMesh( c.m_life, m_depthMaterial, MatrixTranslate( o.x, o.y, o.z ) );
         }
     drawMovers( in, cam, origin, m_depthMaterial, true );
     for ( const ScenePiece &p : in.m_pieces )
@@ -507,9 +510,9 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     EndTextureMode();
 }
 
-const Mesh &Renderer::figureMesh( const Look &look, bool far )
+const Mesh &Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
 {
-    const uint64_t key = hash64( look.m_key + ( far ? 1 : 0 ) );
+    const uint64_t key = hash64( look.m_key + ( far ? 1 : 0 ) + static_cast<uint64_t>( ride ) * 0x10000ull );
     const auto     found = m_figures.find( key );
     if ( found != m_figures.end() ) return found->second;
     if ( m_figures.size() > 400 )
@@ -518,7 +521,10 @@ const Mesh &Renderer::figureMesh( const Look &look, bool far )
         m_figures.clear();
     }
     MeshBuilder mb;
-    buildFigure( look, mb );
+    if ( ride )
+        buildRider( mb, look, ride );
+    else
+        buildFigure( look, mb );
     return m_figures.emplace( key, far ? mb.simplified( 0.14f ).upload() : mb.upload() ).first->second;
 }
 
@@ -758,6 +764,10 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             const Mesh &scenery =
                 upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) ? c.m_scenery : c.m_sceneryFar;
             if ( scenery.vertexCount ) DrawMesh( scenery, m_material, MatrixTranslate( o.x, o.y, o.z ) );
+            // The people of the street and village scenes, up close, when the street is busy.
+            if ( c.m_life.vertexCount && upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) &&
+                 lifeVisible( c.m_index, in.m_lifePresence ) )
+                DrawMesh( c.m_life, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }
     // The moving parts of what stands near the road.
     drawMovers( in, cam, origin, m_material, false );
@@ -903,7 +913,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                 shadows.push_back( { p, 0.55f * w.m_scaleX, 0.5f * w.m_scaleX } );
             }
             setF( s, "pedStride", far ? 0.0f : w.m_stride );
-            DrawMesh( figureMesh( w.m_look, far ), m_material, m );
+            DrawMesh( figureMesh( w.m_look, far, w.m_ride ), m_material, m );
         }
         setF( s, "pedStride", 0.0f );
     }

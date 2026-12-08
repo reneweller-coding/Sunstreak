@@ -10,6 +10,7 @@
 #include "Data.h"
 #include "Game.h"
 #include "Hero.h"
+#include "Life.h"
 #include "Passenger.h"
 #include "Pedestrians.h"
 #include "People.h"
@@ -23,6 +24,7 @@
 #include "Train.h"
 
 #include <cstdio>
+#include <cstdlib>
 #include <cmath>
 #include <cstring>
 #include <filesystem>
@@ -1694,6 +1696,176 @@ int main()
             std::printf( "      car on the pavement: %d jump(s) with ON, %d knocked over with CAN BE HIT\n", jumps, knocked );
             check( jumps > 0 && alive == 1 && knocked == 1, "a hit happens only with CAN BE HIT" );
         }
+    }
+    {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
+        check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );
+        // Every region of the world has scenes: counted by the countries of the region, over the seasons.
+        std::vector<int> perFleet( static_cast<size_t>( FleetE::COUNT ), 0 );
+        for ( int i = 0; i < countryTableSize(); ++i )
+        {
+            const CountryInfo &ci = countryAt( i );
+            for ( const LifeScene &sc : lifeScenes() )
+                for ( uint8_t season : { LifeSpring, LifeSummer, LifeAutumn, LifeWinter } )
+                {
+                    LifeContext ctx;
+                    ctx.m_fleet = ci.m_fleet;
+                    ctx.m_country = ci.m_name;
+                    ctx.m_season = season;
+                    ctx.m_fresh = true;
+                    if ( lifeBelongs( sc, ctx ) ) ++perFleet[static_cast<size_t>( ci.m_fleet )];
+                }
+        }
+        bool fleets = true;
+        for ( int n : perFleet ) fleets = fleets && n > 40;
+        check( fleets, "every region of the world gets scenes" );
+        auto has = [&]( LifeKindE kind, const char *country, uint8_t season )
+        {
+            const CountryInfo &ci = countryInfo( country );
+            for ( const LifeScene &sc : lifeScenes() )
+            {
+                LifeContext ctx;
+                ctx.m_fleet = ci.m_fleet;
+                ctx.m_country = country;
+                ctx.m_season = season;
+                ctx.m_fresh = sc.m_water != 2;
+                if ( sc.m_kind == kind && lifeBelongs( sc, ctx ) ) return true;
+            }
+            return false;
+        };
+        bool never = true;
+        for ( uint8_t season : { LifeSpring, LifeSummer, LifeAutumn, LifeWinter } )
+            never = never && !has( LifeKindE::CRICKET, "BRAZIL", season ) && !has( LifeKindE::CRICKET, "GERMANY", season ) &&
+                    !has( LifeKindE::BASEBALL, "GERMANY", season ) && !has( LifeKindE::PETANQUE, "SPAIN", season ) &&
+                    !has( LifeKindE::HURLING, "FRANCE", season ) && !has( LifeKindE::TAI_CHI, "JAPAN", season ) &&
+                    !has( LifeKindE::TAKRAW, "BRAZIL", season ) && !has( LifeKindE::PADDY, "NORWAY", season );
+        check( never, "a scene never comes where it does not belong: no cricket in Brazil, no hurling in France" );
+        check( has( LifeKindE::CRICKET, "INDIA", LifeSummer ) && has( LifeKindE::BASEBALL, "JAPAN", LifeSummer ) &&
+                   has( LifeKindE::PETANQUE, "FRANCE", LifeSummer ) && has( LifeKindE::HURLING, "IRELAND", LifeSummer ) &&
+                   has( LifeKindE::TAKRAW, "THAILAND", LifeSummer ) && has( LifeKindE::KITES, "AFGHANISTAN", LifeSummer ) &&
+                   has( LifeKindE::TAI_CHI, "CHINA", LifeSummer ) && has( LifeKindE::CAFE, "ITALY", LifeSummer ) &&
+                   has( LifeKindE::STREET_FOOD, "VIETNAM", LifeSummer ) && has( LifeKindE::TEA_HOUSE, "TURKEY", LifeSummer ),
+               "cricket in India, baseball in Japan, petanque in France, hurling in Ireland, takraw in Thailand, tea houses in Turkey" );
+        bool seasons = true;
+        for ( uint8_t season : { LifeSpring, LifeSummer, LifeAutumn } )
+            seasons = seasons && !has( LifeKindE::ICE_HOCKEY, "CANADA", season ) && !has( LifeKindE::ICE_HOCKEY, "RUSSIA", season ) &&
+                      ( season == LifeAutumn || !has( LifeKindE::GRAPE_HARVEST, "FRANCE", season ) );
+        check( seasons && has( LifeKindE::ICE_HOCKEY, "CANADA", LifeWinter ) && has( LifeKindE::GRAPE_HARVEST, "FRANCE", LifeAutumn ) &&
+                   !has( LifeKindE::SWIMMERS, "FRANCE", LifeWinter ) && has( LifeKindE::SWIMMERS, "FRANCE", LifeSummer ) &&
+                   !has( LifeKindE::HAY_MAKING, "GERMANY", LifeWinter ) && has( LifeKindE::HAY_MAKING, "GERMANY", LifeSummer ),
+               "no ice hockey in summer, the grape harvest in autumn, swimmers in summer, hay in summer" );
+        {   // Where a scene is built: off the road, within its reach, never more people than the cap.
+            bool        sound = true, nothingBehind = true;
+            size_t      mostTriangles = 0;
+            int         built = 0;
+            float       sittingTop = 0.0f, standingTop = 0.0f, bentTop = 9.0f;
+            for ( const LifeScene &sc : lifeScenes() )
+            {
+                if ( sc.m_kind >= LifeKindE::SELLERS ) continue;
+                const LifeReach rc = lifeReach( sc.m_kind );
+                MeshBuilder     things, people;
+                LifeOut         out;
+                out.m_things = &things;
+                out.m_people = &people;
+                LifeSite site;
+                // Flat ground: x is away from the road (v), z along it (u).
+                site.m_ground = []( float u, float v ) { return Vector3{ v, 0.0f, u }; };
+                site.m_forward = Vector3{ 0.0f, 0.0f, 1.0f };
+                site.m_outward = Vector3{ 1.0f, 0.0f, 0.0f };
+                site.m_ctx.m_country = sc.m_countries.empty() ? nullptr : sc.m_countries[0].c_str();
+                site.m_ctx.m_fleet = sc.m_countries.empty() ? FleetE::EUROPE : countryInfo( site.m_ctx.m_country ).m_fleet;
+                site.m_ctx.m_winter = sc.m_seasons == LifeWinter;
+                site.m_waterY = sc.m_place == LifePlaceE::WATER ? 0.4f : -1e9f;
+                site.m_seed = 99;
+                if ( !lifeBuild( sc, site, out ) ) continue;
+                ++built;
+                Vector3 lo{}, hi{}, plo{}, phi{};
+                auto inside = [&]( Vector3 a, Vector3 z )
+                {
+                    const bool in = a.x >= -0.06f && z.x <= rc.m_depth + 3.0f + ( sc.m_kind == LifeKindE::KITES ? 12.0f : 0.0f ) &&
+                                    a.z >= -rc.m_along * 0.5f - 3.0f && z.z <= rc.m_along * 0.5f + 3.0f;
+                    if ( !in )
+                        std::printf( "      %s reaches out of its room: away %.1f..%.1f (of %.1f), along %.1f..%.1f (of %.1f)\n",
+                                     lifeKindName( sc.m_kind ), static_cast<double>( a.x ), static_cast<double>( z.x ),
+                                     static_cast<double>( rc.m_depth ), static_cast<double>( a.z ), static_cast<double>( z.z ),
+                                     static_cast<double>( rc.m_along ) );
+                    return in;
+                };
+                if ( things.bounds( lo, hi ) ) sound = inside( lo, hi ) && sound;
+                if ( people.bounds( plo, phi ) )
+                {
+                    sound = inside( plo, phi ) && sound;
+                    if ( std::getenv( "SUNSTREAK_TEST_POSES" ) )
+                        std::printf( "      %-14s feet at %.2f, heads at %.2f\n", lifeKindName( sc.m_kind ), static_cast<double>( plo.y ), static_cast<double>( phi.y ) );
+                    if ( sc.m_kind == LifeKindE::BENCH ) sittingTop = std::max( sittingTop, phi.y );
+                    if ( sc.m_kind == LifeKindE::FOOTBALL ) standingTop = std::max( standingTop, phi.y );
+                    if ( sc.m_kind == LifeKindE::PADDY ) bentTop = std::min( bentTop, phi.y );
+                }
+                nothingBehind = nothingBehind && ( sc.m_place == LifePlaceE::TOWN || rc.m_near >= 3.0f ) && out.m_peopleCount <= out.m_cap;
+                mostTriangles = std::max( mostTriangles, things.triangleCount() + people.triangleCount() );
+            }
+            std::printf( "      %d scenes built; the largest %zu triangles; a person on a bench is %.2f m high, standing %.2f, bent in a paddy %.2f\n",
+                         built, mostTriangles, static_cast<double>( sittingTop ), static_cast<double>( standingTop ), static_cast<double>( bentTop ) );
+            check( built > 60 && sound, "every scene stays inside its reach, away from the road" );
+            check( nothingBehind, "scenes start beyond the edge of the road" );
+            check( mostTriangles < 40000 && sittingTop > 1.0f && sittingTop < 1.6f && standingTop > 1.5f && bentTop < 1.65f,
+                   "people sit, stand and bend: a figure on a bench lower than a standing one" );
+        }
+        {   // The caps: a chunk holds at most LifeMaxPeople people however many scenes come.
+            MeshBuilder things, people;
+            LifeOut     out;
+            out.m_things = &things;
+            out.m_people = &people;
+            LifeSite site;
+            site.m_ground = []( float u, float v ) { return Vector3{ v, 0.0f, u }; };
+            site.m_ctx.m_country = "ENGLAND";
+            site.m_ctx.m_fleet = FleetE::BRITISH;
+            for ( uint64_t k = 0; k < 30; ++k )
+            {
+                site.m_seed = k + 1;
+                for ( const LifeScene &sc : lifeScenes() )
+                    if ( sc.m_kind == LifeKindE::FOOTBALL || sc.m_kind == LifeKindE::CRICKET || sc.m_kind == LifeKindE::HURLING )
+                        lifeBuild( sc, site, out );
+            }
+            check( out.m_peopleCount == LifeMaxPeople && people.triangleCount() < 400000, "a chunk never holds more people than the cap" );
+            LifeWeather day, night, storm, rain, off;
+            night.m_dark = 1.0f;
+            storm.m_storm = true;
+            rain.m_rain = 0.6f;
+            off.m_off = true;
+            int visible = 0;
+            for ( long c = 0; c < 1000; ++c ) visible += lifeVisible( c, lifePresence( night ) ) ? 1 : 0;
+            check( lifePresence( day ) == 1.0f && lifePresence( night ) < 0.15f && lifePresence( rain ) < 0.7f &&
+                       lifePresence( storm ) == 0.0f && lifePresence( off ) == 0.0f && visible > 60 && visible < 160,
+                   "fewer people at night and in the rain, none in a storm or with the setting off" );
+        }
+        {   // Riders along the verge: who rides what, and that the figures are sound.
+            auto ride = [&]( const char *country, float &share )
+            {
+                LifeContext ctx;
+                ctx.m_country = country;
+                ctx.m_fleet = countryInfo( country ).m_fleet;
+                return lifeRider( ctx, share );
+            };
+            float nl = 0.0f, bd = 0.0f, pk = 0.0f, br = 0.0f, ng = 0.0f;
+            check( ride( "NETHERLANDS", nl ) == RideBicycle && nl > 0.9f && ride( "BANGLADESH", bd ) == RideRickshaw &&
+                       ride( "PAKISTAN", pk ) == RideCart && ride( "NIGERIA", ng ) == RideBicycle && ride( "CHINA", br ) == RideBicycle,
+                   "bicycles in the Netherlands and China, cycle rickshaws in Bangladesh, hand carts in Pakistan" );
+            bool sound = true;
+            for ( uint8_t r : { RideBicycle, RideRickshaw, RideCart } )
+                for ( uint64_t i = 0; i < 12; ++i )
+                {
+                    LookContext lc;
+                    lc.m_fleet = static_cast<FleetE>( i % static_cast<uint64_t>( FleetE::COUNT ) );
+                    MeshBuilder mb;
+                    buildRider( mb, pickLook( lc, hash64( i + 5 ) ), r );
+                    Vector3 lo{}, hi{};
+                    sound = sound && mb.bounds( lo, hi ) && lo.y > -0.05f && hi.y > 1.5f && hi.y < 2.2f && lo.z > -3.0f && hi.z < 1.2f &&
+                            std::abs( lo.x ) < 1.0f && mb.triangleCount() > 150 && mb.triangleCount() < 4000;
+                }
+            check( sound, "every rider builds: wheels on the ground, a person's height, a bicycle's length" );
+        }
+        check( lifeIsStand( "STAND_HONESTY_DE" ) && lifeIsStand( "CHAI_STALL" ) && lifeIsStand( "TIANGUIS_MARKET" ) && !lifeIsStand( "TEA_PLUCKERS" ),
+               "which shapes are stands" );
     }
 
     std::printf( "%d failure(s)\n", g_failures );

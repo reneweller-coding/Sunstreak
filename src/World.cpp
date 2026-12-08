@@ -9,6 +9,8 @@
 #include "Spectacle.h"
 
 #include "Festival.h"
+#include "Data.h"
+#include "Life.h"
 #include "Local.h"
 #include "Pedestrians.h"
 
@@ -17,6 +19,8 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <iterator>
 #include <unordered_map>
@@ -685,6 +689,7 @@ void World::clear()
         UnloadMesh( c.m_sceneryFar );
         UnloadMesh( c.m_glass );
         UnloadMesh( c.m_decals );
+        UnloadMesh( c.m_life );
     }
     m_chunks.clear();
 }
@@ -727,6 +732,7 @@ void World::upload( BakedChunk &baked )
     c.m_sceneryFar = baked.m_sceneryFar.upload();
     c.m_glass = baked.m_glass.upload();
     c.m_decals = baked.m_decals.upload();
+    c.m_life = baked.m_life.upload();
     c.m_chimneys = std::move( baked.m_chimneys );
     c.m_movers = std::move( baked.m_movers );
     c.m_colliders = std::move( baked.m_colliders );
@@ -761,6 +767,7 @@ void World::update( Track &track, double s, int maxBuilds )
         UnloadMesh( m_chunks.front().m_sceneryFar );
         UnloadMesh( m_chunks.front().m_glass );
         UnloadMesh( m_chunks.front().m_decals );
+        UnloadMesh( m_chunks.front().m_life );
         m_chunks.pop_front();
     }
     long next = m_chunks.empty() ? firstWanted : m_chunks.back().m_index + 1;
@@ -1159,6 +1166,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     MeshBuilder scenery, sceneryFar;
     MeshBuilder glass;
     MeshBuilder decals;
+    MeshBuilder lifeMesh;   // the people of the street and village scenes (Life.h)
 
     // Soft dark patches where something stands on the ground: a ring round a footprint (darkest at its walls), or a disc
     // under a tree's crown. Up close only (the chunk's decals).
@@ -1356,6 +1364,135 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         float  m_half;   ///< half its width
     };
     std::vector<ShopFront> shopFronts;
+
+    // Street and village life (Life.h): the scenes of this chunk and of its neighbours that reach into it. A cell of the
+    // road on one side holds at most one, picked by the place, the country and the season; what a village's or a field's
+    // scene needs of the land is kept free of buildings and scattered props.
+    constexpr long LifeCellSegs = static_cast<long>( LifeCellLength / SegmentLength );
+    struct LifePlan
+    {
+        const LifeScene *m_scene = nullptr;                     // what stands there (nullptr: nothing)
+        int              m_side = 1;                            // -1 left, 1 right
+        long             m_anchor = 0;                          // the segment of its middle
+        LifePlaceE       m_place = LifePlaceE::VILLAGE;         // where it stands
+        LifeContext      m_ctx;                                 // where and when
+        uint64_t         m_seed = 0;                            // what varies
+    };
+    auto lifeContext = [&]( long j, float side, const BiomeDef *&ruleOut )
+    {
+        const Segment  &seg = track.segment( j );
+        const uint64_t  sk = side < 0.0f ? 0x1111ull : 0x2222ull;
+        const BiomeE    id =
+            static_cast<BiomeE>( hashFloat( seed ^ sk, static_cast<uint64_t>( j ) ) < seg.m_blend ? seg.m_biomeTo : seg.m_biome );
+        const BiomeDef &rule = biomeDef( id );
+        LifeContext     ctx;
+        const CountryInfo &ci = countryInfo( rule.m_country );
+        ctx.m_country = rule.m_country;
+        ctx.m_region = rule.m_region;
+        ctx.m_place = rule.m_name;
+        ctx.m_fleet = ci.m_fleet;
+        ctx.m_left = ci.m_left;
+        ctx.m_season = lifeSeasonOf( seasonAt( id, m_seasons.phaseAt( static_cast<double>( j ) * SegmentLength ) ) );
+        ctx.m_winter = ctx.m_season == LifeWinter;
+        ctx.m_fresh = rule.m_fresh;
+        ruleOut = &rule;
+        return ctx;
+    };
+    static const char *tryOut = std::getenv( "SUNSTREAK_LIFE" );   // (see lifeCellPlan)
+    auto               lifeCellPlan = [&]( long cell, int side )
+    {
+        LifePlan p;
+        p.m_side = side;
+        p.m_anchor = cell * LifeCellSegs + LifeCellSegs / 2;
+        const long j = p.m_anchor;
+        if ( j < 4 ) return p;
+        const float     fs = static_cast<float>( side );
+        const BiomeDef *rule = nullptr;
+        p.m_ctx = lifeContext( j, fs, rule );
+        if ( !rule->m_country || rule->m_underwater ) return p;
+        // The road there: nothing on a bridge, in a tunnel or a gallery, at a fork, a crossing, a runway, a rail, a
+        // checkpoint, or where the land beyond belongs to the next leg of a pass.
+        for ( long q = j - 4; q <= j + 4; ++q )
+        {
+            const Segment &sq = track.segment( q );
+            if ( ( sq.m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK | SEG_CHECKPOINT | SEG_START | SEG_FINISH ) ) ||
+                 sq.m_gallery != 0 || sq.m_runway != 0.0f || ( side < 0 ? sq.m_reachL : sq.m_reachR ) > 0.0f )
+                return p;
+        }
+        const double sj0 = static_cast<double>( j ) * SegmentLength;
+        if ( track.crossingAt( sj0 ).m_type != CrossingE::NONE ) return p;
+        TrainStretch rails;
+        // (Not beside a fast train's viaduct.)
+        if ( stageTrain( track, track.stageAt( sj0 ), rails ) && rails.m_side == static_cast<float>( side ) &&
+             sj0 >= rails.m_from - RailBefore - PortalLength - 60.0 && sj0 < rails.m_to + RailAfter + PortalLength + 60.0 )
+            return p;
+        const Plots plots = plotsOf( *rule, models );
+        const bool  built = plots.m_count > 0 && ( plots.m_city || inVillage( seed, j ) );
+        const Cross &A = landRow( j ).m_cross;
+        const float water = side < 0 ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight;
+        p.m_place = plots.m_city ? LifePlaceE::TOWN
+                    : water > 0.5f ? LifePlaceE::WATER
+                    : built        ? LifePlaceE::VILLAGE
+                                   : LifePlaceE::FIELD;
+        p.m_seed = hash64( seed * 131 + static_cast<uint64_t>( cell ) * 2 + ( side > 0 ? 1 : 0 ) );
+        const float roll = hashFloat( seed ^ 0x71FE00ull ^ ( side < 0 ? 0x6Cull : 0x6Dull ), static_cast<uint64_t>( cell ) );
+        p.m_scene = lifePick( p.m_place, p.m_ctx, roll );
+        // The environment variable SUNSTREAK_LIFE tries the scenes out: "off" bakes none; a kind's name (football), or
+        // several with commas, bakes those kinds in turn in the cells where they can stand, wherever the data would not
+        // have them; "list" leaves the data's own scenes and only prints where they stand.
+        if ( tryOut && std::strcmp( tryOut, "list" ) != 0 )
+        {
+            p.m_scene = nullptr;
+            std::vector<std::string> kinds;
+            for ( const char *w = tryOut; *w; )
+            {
+                const char *comma = std::strchr( w, ',' );
+                kinds.emplace_back( w, comma ? static_cast<size_t>( comma - w ) : std::strlen( w ) );
+                w = comma ? comma + 1 : w + std::strlen( w );
+            }
+            if ( kinds[0] != "off" && roll < 0.6f )
+            {
+                const std::string &want = kinds[static_cast<size_t>( cell * 2 + ( side > 0 ? 1 : 0 ) ) % kinds.size()];
+                const bool         patchCell = p.m_place == LifePlaceE::VILLAGE || p.m_place == LifePlaceE::FIELD;
+                for ( const LifeScene &sc : lifeScenes() )
+                    if ( want == lifeKindName( sc.m_kind ) &&
+                         ( sc.m_place == p.m_place ||
+                           ( patchCell && ( sc.m_place == LifePlaceE::VILLAGE || sc.m_place == LifePlaceE::FIELD ) ) ) &&
+                         ( sc.m_water == 0 || ( sc.m_water == 1 ) == p.m_ctx.m_fresh ) )
+                    {
+                        p.m_scene = &sc;
+                        break;
+                    }
+            }
+        }
+        return p;
+    };
+    std::vector<LifePlan> lifePlans;
+    for ( long cell = std::max( 0L, ( i0 - 8 ) / LifeCellSegs - 1 ); cell <= ( i0 + ChunkSegments + 8 ) / LifeCellSegs + 1; ++cell )
+        for ( int side : { -1, 1 } )
+        {
+            const LifePlan p = lifeCellPlan( cell, side );
+            if ( p.m_scene ) lifePlans.push_back( p );
+        }
+    // Whether a village's or a field's scene keeps a spot beside the road for itself (along the road at s, dist from the
+    // road's edge).
+    auto lifeReserved = [&]( int side, double s, float dist )
+    {
+        for ( const LifePlan &p : lifePlans )
+        {
+            if ( p.m_side != side || ( p.m_place != LifePlaceE::VILLAGE && p.m_place != LifePlaceE::FIELD ) ) continue;
+            const LifeReach rc = lifeReach( p.m_scene->m_kind );
+            const double    mid = ( static_cast<double>( p.m_anchor ) + 0.5 ) * SegmentLength;
+            if ( std::abs( s - mid ) < static_cast<double>( rc.m_along * 0.5f + 5.0f ) && dist > rc.m_near - 6.0f &&
+                 dist < rc.m_near + rc.m_depth + 6.0f )
+                return true;
+        }
+        return false;
+    };
+    const BiomeDef *ruleOfLife = nullptr;   // (lifeContext's second answer, unused by the callers that follow)
+    LifeOut         lifeOut;
+    lifeOut.m_things = &scenery;
+    lifeOut.m_people = &lifeMesh;
     for ( long j = i0; j < i0 + ChunkSegments; ++j )
     {
         const Cross   &A = landRow( j ).m_cross;
@@ -3018,6 +3155,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const bool onPlot = plotRow >= 0;
                 if ( pr.m_seasons && !( pr.m_seasons & seasonBit( A.m_season ) ) ) return;   // a stand out of season
                 const float h2 = hashFloat( key + 2, static_cast<uint64_t>( j ) );
+                if ( pr.m_perStage == 0 && !lifePlans.empty() &&
+                     lifeReserved( side < 0.0f ? -1 : 1, sj + static_cast<double>( h2 * SegmentLength ), dist ) )
+                    return;   // a scene of village or field life has the spot
                 const float h3 = hashFloat( key + 3, static_cast<uint64_t>( j ) );
                 const float h4 = hashFloat( key + 4, static_cast<uint64_t>( j ) );
                 const float waterSide = side < 0 ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight;
@@ -3366,6 +3506,35 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( &far == &full )
                         for ( const PartModel &p : moving )
                             sceneryFar.append( p.m_mesh, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
+                }
+                if ( building && d < LodLateral && lifeOut.m_peopleCount < lifeOut.m_cap )
+                {
+                    // A seller behind a roadside stand; a stork's nest on a village house's roof in spring and summer.
+                    const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
+                    const long    shape = static_cast<long>( variant ) - compiledLandmarks();
+                    if ( kind == KindT::LANDMARK && shape >= 0 && shape < static_cast<long>( dataShapes().size() ) &&
+                         lifeIsStand( dataShapes()[static_cast<size_t>( shape )].m_name ) && base.x <= 3.5f && base.z <= 6.0f )
+                    {
+                        const LifeContext ctx = lifeContext( j, side, ruleOfLife );
+                        if ( hashFloat( key + 77, static_cast<uint64_t>( j ) ) < lifeShare( LifeKindE::SELLERS, ctx ) )
+                        {
+                            const float   x = mid.x - 0.1f * base.x, z = mid.z + ( hashFloat( key + 78, static_cast<uint64_t>( j ) ) - 0.5f ) * base.z * 0.8f;
+                            const Vector3 at0 = { pos.x + L.x * x + F.x * z, pos.y, pos.z + L.z * x + F.z * z };
+                            lifeSeller( lifeOut, ctx, hash64( key + 79 + static_cast<uint64_t>( j ) ), at0,
+                                        std::atan2( -L.x, L.z ) );
+                        }
+                    }
+                    else if ( onPlot && !plots.m_city && !tall && kind != KindT::LANDMARK && ext.y > 4.0f &&
+                              ext.y < 14.0f )
+                    {
+                        const LifeContext ctx = lifeContext( j, side, ruleOfLife );
+                        if ( hashFloat( key + 80, static_cast<uint64_t>( j ) ) < lifeShare( LifeKindE::STORKS, ctx ) )
+                            lifeStorkNest( scenery,
+                                           hash64( key + 81 + static_cast<uint64_t>( j ) ),
+                                           Vector3{ pos.x + L.x * mid.x + F.x * mid.z, pos.y + ext.y * 0.9f,
+                                                    pos.z + L.z * mid.x + F.z * mid.z },
+                                           yaw + Tau * 0.25f * std::floor( h3 * 4.0f ) );
+                    }
                 }
                 if ( kind == KindT::BILLBOARD && d < LodLateral )
                 {
@@ -3894,6 +4063,101 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         }
     }
 
+    // Street and village life: the scenes whose middle lies in this chunk, baked where the land allows them.
+    {
+        int built = 0;
+        for ( const LifePlan &p : lifePlans )
+        {
+            if ( p.m_anchor < i0 || p.m_anchor >= i0 + ChunkSegments || built >= LifeMaxScenes ) continue;
+            const LifeScene &sc = *p.m_scene;
+            const LifeReach  rc = lifeReach( sc.m_kind );
+            const float      fs = static_cast<float>( p.m_side );
+            const int        si = p.m_side < 0 ? 0 : 1;
+            long             ja = p.m_anchor;
+            float            ua = SegmentLength * 0.5f;   // metres along from segment ja's start
+            float            off = rc.m_near;             // from the road's edge to the anchor
+            float            waterY = -1e9f;
+            const long       half = static_cast<long>( std::ceil( rc.m_along * 0.5f / SegmentLength ) );
+            bool             ok = true;
+            if ( sc.m_place == LifePlaceE::TOWN )
+            {
+                if ( rc.m_shop )
+                {
+                    // In front of the shop nearest the cell's middle on that side.
+                    const double mid = ( static_cast<double>( p.m_anchor ) + 0.5 ) * SegmentLength;
+                    const ShopFront *best = nullptr;
+                    for ( const ShopFront &sf : shopFronts )
+                        if ( sf.m_side == p.m_side && std::abs( sf.m_s - mid ) < 30.0 &&
+                             ( !best || std::abs( sf.m_s - mid ) < std::abs( best->m_s - mid ) ) )
+                            best = &sf;
+                    if ( !best ) continue;
+                    ja = static_cast<long>( std::floor( best->m_s / SegmentLength ) );
+                    ua = static_cast<float>( best->m_s - static_cast<double>( ja ) * SegmentLength );
+                }
+                for ( long q = ja - half; q <= ja + half; ++q ) ok = ok && landRow( q ).m_pave[si] >= rc.m_depth + 0.5f;
+                off = landRow( ja ).m_pave[si] - rc.m_depth;
+            }
+            const Cross &A0 = landRow( ja ).m_cross;
+            if ( ok && sc.m_place == LifePlaceE::WATER )
+            {
+                // The shore: where the land meets the water; the anchor lies so far back from it that the scene's
+                // waterline falls there.
+                const LandRow &row = landRow( ja );
+                const float    level = A0.m_terrain.m_seaLevel + A0.m_seg->m_trench;
+                float          shoreAt = -1.0f;
+                for ( int k = 0; k + 1 < LandRows && shoreAt < 0.0f; ++k )
+                    if ( row.m_height[si][k] > level && row.m_height[si][k + 1] <= level )
+                        shoreAt = lerpf( std::abs( row.m_lateral[si][k] ), std::abs( row.m_lateral[si][k + 1] ),
+                                         ( row.m_height[si][k] - level ) / std::max( 0.01f, row.m_height[si][k] - row.m_height[si][k + 1] ) );
+                ok = shoreAt > 0.0f && level >= -8.0f && shoreAt - A0.m_edge - rc.m_shore >= rc.m_near;
+                if ( ok )
+                {
+                    off = shoreAt - A0.m_edge - rc.m_shore;
+                    waterY = at( A0, fs * shoreAt, level ).y;
+                }
+            }
+            if ( !ok ) continue;
+            const float lateral0 = fs * ( A0.m_edge + off );
+            LifeSite    site;
+            site.m_ground = [&, ja, ua, lateral0, fs]( float u, float v )
+            { return onGround( ja, 0.0f, lateral0 + fs * v, ua + u, 0.0f ); };
+            site.m_forward = headingForward( A0.m_heading );
+            site.m_outward = Vector3Scale( A0.m_right, fs );
+            site.m_ctx = p.m_ctx;
+            site.m_seed = p.m_seed;
+            site.m_waterY = waterY;
+            site.m_tone = A0.m_surface.m_groundA;
+            site.m_models = &models;
+            if ( sc.m_place == LifePlaceE::VILLAGE || sc.m_place == LifePlaceE::FIELD )
+            {
+                // A patch that is not level enough stays as it is.
+                float lo = 1e9f, hi = -1e9f;
+                for ( float u : { -0.5f, 0.0f, 0.5f } )
+                    for ( float v : { 0.0f, 0.5f, 1.0f } )
+                    {
+                        const float y = site.m_ground( u * rc.m_along, v * rc.m_depth ).y;
+                        lo = std::min( lo, y );
+                        hi = std::max( hi, y );
+                    }
+                if ( hi - lo > 1.7f ) continue;
+            }
+            if ( !lifeBuild( sc, site, lifeOut ) ) continue;
+            ++built;
+            if ( tryOut )
+                std::printf( "LIFE %s side %d at %.0f m, %d people\n", lifeKindName( sc.m_kind ), p.m_side,
+                             ( static_cast<double>( ja ) + 0.5 ) * SegmentLength, lifeOut.m_peopleCount );
+            if ( sc.m_place == LifePlaceE::TOWN )
+            {
+                // The people who walk there keep to the pavement's inner part.
+                const double mid = ( static_cast<double>( ja ) + 0.5 ) * SegmentLength;
+                for ( Walkway &w : c.m_walkways )
+                    if ( w.m_kind == WalkwayE::PAVEMENT && w.m_side == p.m_side &&
+                         std::abs( ( static_cast<double>( w.m_seg ) + 0.5 ) * SegmentLength - mid ) < static_cast<double>( rc.m_along * 0.5f ) )
+                        w.m_width = std::max( 0.6f, w.m_width - rc.m_depth );
+            }
+        }
+    }
+
     // People stand at the shops: the pavements in front of one.
     for ( Walkway &w : c.m_walkways )
         for ( const ShopFront &sf : shopFronts )
@@ -3907,6 +4171,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     c.m_sceneryFar = std::move( sceneryFar );
     c.m_glass = std::move( glass );
     c.m_decals = std::move( decals );
+    c.m_life = std::move( lifeMesh );
 }
 
 }   // namespace sunstreak

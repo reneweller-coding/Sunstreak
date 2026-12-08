@@ -2,6 +2,30 @@
 
 ## Next (not released yet)
 
+- **Street and village life:** the roadside shows what people DO in each country. In a town people sit at the cafe tables
+  in front of the shops (a French or Italian street, a Latin American plaza), on low plastic stools round a street food
+  cart in Vietnam, Thailand or China, with tea glasses at the tea houses of Turkey, Arabia and Uzbekistan; they sit on
+  benches and wait at bus shelters, and many a roadside stand has a seller behind it in the dress of the country. Beside a
+  village children and youths play the country's game on a patch with its goals, wickets, hoop or net: football almost
+  everywhere, cricket in India, Pakistan, England, the Caribbean and southern Africa, baseball in the USA, Japan, Korea
+  and Cuba, basketball in the Philippines, the Baltics and the Balkans, kites in Afghanistan, India and China, petanque
+  in France, tai chi and table tennis in China, sepak takraw in Thailand and Malaysia, hurling in Ireland, and ice hockey on
+  a frozen pond in Canada, Russia and Scandinavia when snow lies. At the shores anglers sit with their rods, women wash
+  clothes at the edge with the laundry spread out on the bank (South Asia, Africa, Latin America, Southeast Asia), children
+  swim in the shallows in summer, fishermen push a boat out, and buffalo and cattle stand in the water with a herd boy on
+  the bank. In the fields people bend over the paddies of Vietnam, China, Japan and India, pick tea between the rows in Sri
+  Lanka, Kenya and Assam, harvest grapes in autumn in France, Italy, Spain, Argentina and South Africa, make hay in
+  summer in Europe, cut sugar cane in Cuba and Brazil, pick cotton in Texas and Uzbekistan, and stand with their flocks and
+  herds: sheep, goats, cows, camels, llamas, yaks and horses by the country. Hens scratch about the yards, dogs lie by the
+  road, and storks nest on the roofs of Poland, the Baltics, Spain and Portugal in spring and summer. Along the verge of
+  the country roads cyclists ride in the Netherlands, Denmark, China and Vietnam, cycle rickshaws in Bangladesh and India,
+  and people pull hand carts in Pakistan and Nepal, at their own pace and never on the tarmac. The people are figures in
+  poses (sitting on chairs, stools and the ground, bent over, kneeling, crouching, kicking, throwing, swinging a bat, holding
+  a rod, a tool, a tray, a cup) in the dress of their country. All of it is baked into the chunks, so it costs next to nothing
+  (the frame time of a town and of a village road rose by 0.02 and 0.004 ms); fewer people are out at night and in the rain,
+  none in a storm or with the setting PEDESTRIANS off. Nothing of it is solid: it all stands beyond the verge, on the
+  pavement or in the fields, and where people used to walk on the pavement the tables take their share. Where it belongs
+  and how often is the new `data/life.txt`.
 - **People on foot:** the towns are no longer empty. Pedestrians walk the pavements both ways, stand in twos and threes
   at the shop fronts, wait at the kerb of a zebra crossing and cross while your car is far off or standing (and
   hurry to the kerb if it comes up); at a cross street they walk on across it or turn back. On the country roads of

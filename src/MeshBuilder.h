@@ -15,6 +15,7 @@
 #include <raylib.h>
 
 #include <cstddef>
+#include <functional>
 #include <vector>
 
 namespace sunstreak
@@ -186,6 +187,28 @@ public:
      */
     void append( const MeshBuilder &src, Vector3 pos, float yaw, float scale, float bright = 1.0f,
                  const Color *keys = nullptr, const SeasonLook *season = nullptr, float pick = 0.0f );
+
+    /**
+     * @brief Appends a walking figure's triangles with every vertex moved first: the body (limb -1) and each of the
+     *        limbs MeshBuilder::tagLimb marked can be bent, sat down or leant over, then the figure is placed like append().
+     *        The limbs' swing codes are dropped: the figure stands still.
+     * @param[in] src    the figure (buildFigure())
+     * @param[in] move   moves a vertex of the figure: its place, its limb (-1: body, 0..5 as tagLimb) and the limb's pivot
+     *                   height; returns where it goes
+     * @param[in] pos    where the figure's origin goes
+     * @param[in] yaw    rotation about y (rad, the figure's +z towards headingForward(yaw))
+     * @param[in] scale  uniform scale
+     */
+    void appendPosed( const MeshBuilder &src, const std::function<Vector3( Vector3, int, float )> &move, Vector3 pos,
+                      float yaw, float scale );
+
+    /**
+     * @brief The box round all vertices.
+     * @param[out] lo  the least x, y and z
+     * @param[out] hi  the greatest
+     * @return false if there are no vertices
+     */
+    bool bounds( Vector3 &lo, Vector3 &hi ) const;
 
     /**
      * @brief Appends another builder's triangles through a full basis.

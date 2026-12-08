@@ -39,6 +39,7 @@ enum class PedestriansE : uint8_t
 constexpr double PedestrianAhead = 260.0;    ///< metres ahead of the car that walkers exist
 constexpr double PedestrianBehind = 60.0;    ///< and behind it
 constexpr size_t PedestrianMax = 60;         ///< walkers at once
+constexpr size_t PedestrianRiders = 10;      ///< of them at most this many cycling or pulling a cart
 constexpr double PedestrianFar = 120.0;      ///< beyond this the figure is the simple mesh and does not swing
 
 /**
@@ -156,6 +157,7 @@ struct Walker
     float        m_edge = 0.0f;                    ///< the kerb of the road they cross
     float        m_liftKerb = 0.0f;                ///< the height of the pavement they left
     long         m_zebra = -1;                     ///< the last zebra crossing they thought of (its distance, rounded)
+    uint8_t      m_ride = 0;                       ///< what they ride or pull (RideNone, RideBicycle, RideRickshaw, RideCart)
     uint32_t     m_id = 0;                         ///< their number
     Pose         m_pose;                           ///< knocked over: where they are, how the road lies there
     Vector3      m_vel{};                          ///< knocked over: how fast they fly
@@ -197,10 +199,11 @@ public:
      * @param[in] state  what they do
      * @param[in] seed   their number
      * @param[in] world  the day and the weather
+     * @param[in] ride   what they ride or pull (RideNone: nothing)
      * @return the new walker, or nullptr if there is no walkway there
      */
     Walker *add( const Track &track, double s, int side, float frac, WalkerStateE state, uint64_t seed,
-                 const PedestrianWorld &world );
+                 const PedestrianWorld &world, uint8_t ride = 0 );
 
     /**
      * @brief How far ahead the nearest person on the road is (for the autopilot and the assists).

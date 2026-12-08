@@ -143,6 +143,7 @@ struct SceneInput
     Color                       m_grimeColor{};      ///< the dirt's colour (dust, mud, slush)
     float                       m_windowGlow = 0.0f; ///< 0..1 how much the houses' windows are lit (dusk and night)
     float                       m_cloudShadow = 0.0f;   ///< 0..1 how dark the clouds' shadows fall on the land
+    float                       m_lifePresence = 1.0f;  ///< 0..1 how many of the street and village scenes' people are out (lifePresence())
     bool m_showcase = false;                     ///< lone models instead of the world (the landmark viewer, a crossing)
     std::vector<ScenePiece> m_pieces;            ///< those models
     std::vector<Mover>      m_movers;            ///< the moving parts of those (positions are world positions)
@@ -209,9 +210,10 @@ private:
      * @brief The mesh of a person's figure, built when first wanted.
      * @param[in] look  the look
      * @param[in] far   the simpler one for the distance
+     * @param[in] ride  what they ride or pull (RideNone: they walk)
      * @return the mesh
      */
-    const Mesh &figureMesh( const Look &look, bool far );
+    const Mesh &figureMesh( const Look &look, bool far, uint8_t ride = 0 );
 
     /**
      * @brief Draws the moving parts of the props near the camera (wind turbines' blades, a pumpjack's beam, wheels).

@@ -249,6 +249,60 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
     }
 }
 
+void MeshBuilder::appendPosed( const MeshBuilder &src, const std::function<Vector3( Vector3, int, float )> &move,
+                               Vector3 pos, float yaw, float scale )
+{
+    const Vector3 fwd = headingForward( yaw );
+    const Vector3 left = Vector3Negate( headingRight( yaw ) );
+    const size_t  n = src.m_pos.size() / 3;
+    for ( size_t t = 0; t + 2 < n; t += 3 )
+    {
+        Vector3 w[3];
+        for ( size_t k = 0; k < 3; ++k )
+        {
+            const size_t i = t + k;
+            int          limb = -1;
+            float        pivot = 0.0f;
+            const float  code = src.m_uv2[i * 2 + 1];
+            if ( code <= -52.0f && code > -99.0f )
+            {
+                const float v = -code - 52.0f;
+                limb = static_cast<int>( std::floor( v / 7.0f + 0.001f ) );
+                pivot = ( v - 7.0f * static_cast<float>( limb ) ) / 3.0f;
+            }
+            const Vector3 q = move( Vector3{ src.m_pos[i * 3], src.m_pos[i * 3 + 1], src.m_pos[i * 3 + 2] }, limb, pivot );
+            w[k] = Vector3{ pos.x + ( left.x * q.x + fwd.x * q.z ) * scale, pos.y + q.y * scale,
+                            pos.z + ( left.z * q.x + fwd.z * q.z ) * scale };
+        }
+        Vector3     nrm = Vector3CrossProduct( Vector3Subtract( w[1], w[0] ), Vector3Subtract( w[2], w[0] ) );
+        const float len = Vector3Length( nrm );
+        if ( len < 1e-9f ) continue;
+        nrm = Vector3Scale( nrm, 1.0f / len );
+        for ( size_t k = 0; k < 3; ++k )
+        {
+            const size_t i = t + k;
+            m_pos.insert( m_pos.end(), { w[k].x, w[k].y, w[k].z } );
+            m_nrm.insert( m_nrm.end(), { nrm.x, nrm.y, nrm.z } );
+            m_col.insert( m_col.end(), src.m_col.begin() + static_cast<long>( i * 4 ),
+                          src.m_col.begin() + static_cast<long>( i * 4 + 4 ) );
+            m_uv.insert( m_uv.end(), { src.m_uv[i * 2], src.m_uv[i * 2 + 1] } );
+            m_uv2.insert( m_uv2.end(), { src.m_uv2[i * 2] * m_shade, 0.0f } );
+        }
+    }
+}
+
+bool MeshBuilder::bounds( Vector3 &lo, Vector3 &hi ) const
+{
+    if ( m_pos.empty() ) return false;
+    lo = hi = Vector3{ m_pos[0], m_pos[1], m_pos[2] };
+    for ( size_t i = 3; i + 2 < m_pos.size(); i += 3 )
+    {
+        lo = Vector3{ std::min( lo.x, m_pos[i] ), std::min( lo.y, m_pos[i + 1] ), std::min( lo.z, m_pos[i + 2] ) };
+        hi = Vector3{ std::max( hi.x, m_pos[i] ), std::max( hi.y, m_pos[i + 1] ), std::max( hi.z, m_pos[i + 2] ) };
+    }
+    return true;
+}
+
 void MeshBuilder::appendBasis( const MeshBuilder &src, Vector3 left, Vector3 up, Vector3 forward, Vector3 pos )
 {
     const size_t n = src.m_pos.size() / 3;
