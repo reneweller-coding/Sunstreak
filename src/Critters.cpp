@@ -96,7 +96,7 @@ void dogStep( Dog &d, float dt, double carS, float carX, float speed, bool may )
         {
             // Up and away: beyond the shoulder, the way the car goes, for three to six seconds.
             const float h = rnd( static_cast<uint64_t>( std::abs( d.m_spot.m_s ) * 8.0 ) + 11, 3 );
-            if ( TryOut ) std::printf( "DOG UP at %.0f m, the car at %.1f m, %.0f km/h\n", d.m_s, carS, static_cast<double>( speed ) * 3.6 );
+            if ( TryOut ) std::printf( "DOG UP at %.0f m, the car at %.1f m, %.0f km/h\n", d.m_s, carS, static_cast<double>( speed ) * 3.6 );
             d.m_state = DogStateE::RUN;
             d.m_timer = 0.0f;
             d.m_runFor = 3.0f + 3.0f * h;
@@ -281,7 +281,7 @@ void Critters::spawn( const Track &track, long cell, const CritterWorld &world )
         b.m_dir = Vector3Normalize( Vector3Add( Vector3Scale( f.m_forward, std::cos( a ) ), Vector3Scale( f.m_right, std::sin( a ) ) ) );
         flock.m_birds.push_back( b );
     }
-    if ( TryOut ) std::printf( "BIRDS %d at %.0f m\n", count, s );
+    if ( TryOut ) std::printf( "BIRDS %d at %.0f m\n", count, s );
     m_flocks.push_back( std::move( flock ) );
     ++m_spawned;
 }
@@ -304,7 +304,7 @@ void Critters::update( float dt, const Track &track, const PlayerCar &car, const
         {
             f.m_flying = true;
             f.m_t = 0.0f;
-            if ( TryOut ) std::printf( "BIRDS UP at %.0f m, the car at %.1f m, %.0f km/h\n", f.m_s, car.m_s, static_cast<double>( car.m_speed ) * 3.6 );
+            if ( TryOut ) std::printf( "BIRDS UP at %.0f m, the car at %.1f m, %.0f km/h\n", f.m_s, car.m_s, static_cast<double>( car.m_speed ) * 3.6 );
         }
         if ( !f.m_flying ) continue;
         f.m_t += dt;
