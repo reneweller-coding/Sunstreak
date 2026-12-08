@@ -1,78 +1,26 @@
 # Sunstreak release notes
 
-## Next (not released yet)
+## 1.2.0
 
-- **Muddy water stays muddy:** a silty or dirty river seen from the road no longer turns into a pale mirror of the
-  bright sky: it keeps its own colour, and the brown of silt is stronger. The Ganges at Varanasi is ochre-brown in the
-  monsoon and grey-green in winter; clear lakes and the sea mirror the sky as before.
-- **Varanasi on the Ganges:** a new place on the world tour between Madhya Pradesh and Mumbai (782 places now), with its
-  name in Devanagari on the signs, its climate, smog and height of the plain from the same sources as the others. The road
-  runs along a wide river that is muddy brown in the monsoon and grey-green in winter. Beside it stand the ghats: broad
-  flights of sandstone steps down into the water with landings, small shrines, the big bamboo parasols of the priests and
-  rowing boats at their foot; above them the river front of palaces in faded colours on walls that rise from the water, with
-  domed pavilions on their roofs, a stone shikhara spire and saffron flags; moored rowing boats on the river; stands that
-  sell marigold garlands and small oil lamps. Pilgrims bathe at the steps (a new scene kind, `bathing`: some sit on the
-  steps, others stand in the river to their waist with their hands raised, marigolds and lamps float by), sadhus in saffron
-  walk among the people of Uttar Pradesh, cows stand in the lanes and cycle rickshaws ride along the verge. From dusk on, small
-  oil lamps burn on the steps and on the water. No cremation ghats: the place stays light and respectful. The lines of
-  `data/life.txt` can now leave a place out (`-place:NAME`), so that a place with scenes of its own is not crowded by the
-  general ones.
-- **Frame hitches:** `--bench` now also counts the frames longer than 16.7 ms and longer than 33.3 ms and says when (seconds
-  into the drive) and where (metres driven) the longest frame came. The figures of the people on foot and of the players of
-  the games were each built on the main thread in the frame in which they first came into view, a dozen of them together when a
-  game or a crowd appeared: now at most 1.5 ms of a frame is spent on it and the rest follow in the next frames (people at
-  a distance appear a frame or two later), which should remove the single frames of 37 to 40 ms seen on the Steam Deck.
-- **The scenes move; cloth in the wind:** the games beside the villages are played. Within about 250 metres of the car the
-  players of football, cricket, baseball, basketball, hurling, sepak takraw and ice hockey run about their patch on
-  walking figures with swinging legs and arms: they jog, sprint a few metres, stop and turn, and stay on the pitch (on the
-  ice they glide); a ball moves between the players, or flies now and then (a bowled ball, a pitch). The goalkeepers, the
-  batter, the bowler, the umpire, the goals, the wickets, the hoops and the net stay where they stand. At most 16 players
-  at once, none at night, in a storm or with PEDESTRIANS off. The swimmers rise and fall with the swell, so do the boat
-  pushed out and the buffalo and cattle in the water, and the children's kites sway on their strings. New: laundry on
-  washing lines (between poles in a yard, from a house to a pole, balcony to balcony across a lane; shirts, trousers,
-  sheets, saris and sarongs in the colours of the country) round the Mediterranean, in Latin America, Africa, Asia and
-  Eastern Europe, rare in the north and in North America, none in winter; the national flag on a pole in the garden
-  (the USA, Canada, Denmark, Norway, Sweden, Finland, Switzerland, Turkey, Greece, Thailand); and strings of pennants
-  in Britain, France in summer, Latin America and cut paper in Mexico. The cloth waves in the wind.
-- **Birds that fly up and dogs that run along:** small flocks of three to eight pigeons (towns), crows and sparrows (open
-  country) or gulls (at the sea) sit on the road, the shoulder and the verge ahead; when the car comes within 35 to 60
-  metres (sooner the faster it goes) they take off with beating wings, scatter to the sides and upward and are gone after a
-  few seconds, always up and away before the car arrives, even at 300 km/h. At most four flocks and 24 birds exist at once;
-  none at night, fewer in the rain. In the villages where dogs roam free (South and Southeast Asia, Latin America, Africa,
-  Eastern Europe, Arabia, Turkey, Greece, Romania, Bulgaria, Serbia) a dog that lies or stands by the road gets up when the
-  car passes within about 25 metres at under 120 km/h, runs along beyond the shoulder for three to six seconds at up to
-  35 km/h on moving legs, then stops and looks after the car; never onto the road or the shoulder, at most two run at once.
-- **Crops grow where they can:** the data/life.txt lines take `wet` (not in an arid climate), `above=N` and `below=N` (the
-  place's altitude): no tea pickers in the plains of the Punjab or the Mekong delta, no paddies or cane in the desert or high
-  in the mountains, no vines above 1300 m. Fewer scenes per kilometre: the chances of the games, the water scenes and the
-  crops are lowered so that the chances that fit one place add up to at most 0.45 (a shore in Kerala had 26 scenes in 1.1 km).
-- **Verges, fields and fresh water:** the strip beside the road grows what a traveller would expect, by climate, season and
-  region (data/verge.txt): poppies and cornflowers in a European early summer, lupins in Iceland, Scandinavia and New
-  Zealand, bluebonnets in a Texan spring, California poppies, heather in Scotland and Ireland in late summer, wild lavender
-  and broom round the Mediterranean, tall golden grass in the savanna's dry season, dry tufts in the steppe and the
-  semi-desert, ferns and broad leaves in the rain forest, cotton grass in the tundra, brown grass in autumn, nothing under
-  snow. Where a place has fields, the ones nearest the road carry the crop of the country and the month (data/crops.txt) as
-  low blocks and rows with a row of single plants at the road side: golden wheat and barley in summer and green wheat in
-  spring, maize tall in late summer, sunflowers in France, Spain, Hungary and Ukraine, yellow rapeseed in Germany, Britain,
-  France, Canada and China, lavender rows in Provence, tulip stripes in the Netherlands, vines (green, red in autumn, bare in
-  winter) in the wine lands, olive groves round the Mediterranean, blue agave in Jalisco, oil palms and bananas in the wet
-  tropics, millet and sorghum in the Sahel, soya in Brazil, potato ridges in Ireland and the Andes, ploughed earth in
-  winter. After the harvest the stubble carries round or small square bales (Europe, North America, Australia), conical
-  haystacks on poles (Romania, the Balkans, the Alps) and rice straw stacks (Asia). At lakes, rivers, the rivers under
-  bridges and the ponds of the marshes reeds and cattails stand along the bank, water lilies float in temperate ponds, lotus
-  in South, Southeast and East Asia, and papyrus along the Nile and in East Africa. Plants sway in the wind; all of it is
-  baked into the chunks (at most 300 plants and 36 trees to a chunk), keeps off the shoulder, the pavements, the driveways,
-  the houses and the patches of the street and village life, and none of it is solid. Fourteen more places (the Verdon,
-  the Wild Atlantic Way, the Sahel, Hobbiton, the Sacred Valley, the Douro and others) now have fields.
-- **Fixes of the pedestrians and the street life:** nobody sets out across a zebra crossing while the car is within 15 m
-  before it, standing or not; the people spawn again after a storm or when the cap of 60 had been reached; a person who is
-  knocked down lies on the ground under him; people waiting at a crossing always have a pavement across; riders turn round
-  away from the road; people shelter in a storm within 25 m of the car; with the setting off no walker is drawn in a pause;
-  a dog no longer gets up for a standing car; life scenes in towns lie wholly inside their chunk and count only when they
-  built something.
-- **Sellers stand where a person would:** the place behind a stand's counter (or beside the stand, away from the road, where
-  it has no open side) is found from the shape's geometry, so no seller stands inside the stand any more.
-
+- **People on foot:** the towns are no longer empty. Pedestrians walk the pavements both ways, stand in twos and threes
+  at the shop fronts, wait at the kerb of a zebra crossing and cross while your car is far off or standing (and
+  hurry to the kerb if it comes up); at a cross street they walk on across it or turn back. On the country roads of
+  Africa, South Asia, Southeast Asia, Latin America and Arabia people walk along the verge, some with a basket, a bundle
+  or a jar on the head, and rarely so elsewhere. They are low-poly figures that swing their legs and arms as they
+  walk, with a blob shadow, built once per look; they wear the dress of their country, from the new `data/people.txt`
+  (everyday clothes for all twelve regions of the world, traditional dress for some fifty countries and some of their
+  regions: dirndl and lederhosen in Bavaria and Austria, kimono in Japan, hanbok in Korea, saris, kurtas and turbans in
+  India, shalwar kameez in Pakistan, ao dai and conical hats in Vietnam, monks' robes in Thailand and its neighbours,
+  longyi in Myanmar, sarong in Indonesia, kilts in Scotland, berets in France and the Basque Country, djellaba in
+  Morocco, thobe and abaya in Arabia, boubou and wax prints in West Africa, the shuka of the Maasai, ponchos, bowler hats
+  and chullos in the Andes, huipil in Guatemala and southern Mexico, gaucho dress in the Southern Cone, cowboy hats in
+  the American West, ushankas in a Russian winter, and more). About a tenth are out at night, fewer in the rain (they
+  carry umbrellas), nobody in a storm or a sandstorm.
+- **Setting PEDESTRIANS** (OFF, ON or CAN BE HIT; ON at first; `--pedestrians N` for a run): with ON nobody is ever hit, a
+  car that leaves the road onto a pavement or a verge makes them jump aside. With CAN BE HIT a car that reaches a person
+  knocks them over: they tumble through the air like cones and lie still, a dull thud, the combo is lost, 2000 points off
+  (never below zero), a red pop-up, and with POLICE on a patrol car gives chase. Nothing rewards it. The autopilot and the
+  assists brake for people on the road.
 - **Street and village life:** the roadside shows what people DO in each country. In a town people sit at the cafe tables
   in front of the shops (a French or Italian street, a Latin American plaza), on low plastic stools round a street food
   cart in Vietnam, Thailand or China, with tea glasses at the tea houses of Turkey, Arabia and Uzbekistan; they sit on
@@ -97,37 +45,56 @@
   none in a storm or with the setting PEDESTRIANS off. Nothing of it is solid: it all stands beyond the verge, on the
   pavement or in the fields, and where people used to walk on the pavement the tables take their share. Where it belongs
   and how often is the new `data/life.txt`.
-- **People on foot:** the towns are no longer empty. Pedestrians walk the pavements both ways, stand in twos and threes
-  at the shop fronts, wait at the kerb of a zebra crossing and cross while your car is far off or standing (and
-  hurry to the kerb if it comes up); at a cross street they walk on across it or turn back. On the country roads of
-  Africa, South Asia, Southeast Asia, Latin America and Arabia people walk along the verge, some with a basket, a bundle
-  or a jar on the head, and rarely so elsewhere. They are low-poly figures that swing their legs and arms as they
-  walk, with a blob shadow, built once per look; they wear the dress of their country, from the new `data/people.txt`
-  (everyday clothes for all twelve regions of the world, traditional dress for some fifty countries and some of their
-  regions: dirndl and lederhosen in Bavaria and Austria, kimono in Japan, hanbok in Korea, saris, kurtas and turbans in
-  India, shalwar kameez in Pakistan, ao dai and conical hats in Vietnam, monks' robes in Thailand and its neighbours,
-  longyi in Myanmar, sarong in Indonesia, kilts in Scotland, berets in France and the Basque Country, djellaba in
-  Morocco, thobe and abaya in Arabia, boubou and wax prints in West Africa, the shuka of the Maasai, ponchos, bowler hats
-  and chullos in the Andes, huipil in Guatemala and southern Mexico, gaucho dress in the Southern Cone, cowboy hats in
-  the American West, ushankas in a Russian winter, and more). About a tenth are out at night, fewer in the rain (they
-  carry umbrellas), nobody in a storm or a sandstorm.
-- **Setting PEDESTRIANS** (OFF, ON or CAN BE HIT; ON at first; `--pedestrians N` for a run): with ON nobody is ever hit, a
-  car that leaves the road onto a pavement or a verge makes them jump aside. With CAN BE HIT a car that reaches a person
-  knocks them over: they tumble through the air like cones and lie still, a dull thud, the combo is lost, 2000 points off
-  (never below zero), a red pop-up, and with POLICE on a patrol car gives chase. Nothing rewards it. The autopilot and the
-  assists brake for people on the road.
-- **Things that move:** parts of shapes now move. The wind turbines' blades were the first; now the sails of the Dutch,
-  round, post and Portuguese windmills and the wind pumps turn (faster in a storm, all with the same wind), a pumpjack's
-  beam nods, and 45 shapes of the data files have a moving part: big wheels and carousels at the funfairs, water mills,
-  norias, the waterwheels of China, fish wheels, paddle steamers' stern wheels, airboat propellers, the prayer wheels, frost
-  fans, a siren's head, swings (the village swing, playgrounds, porch swings, the beach swings of the Maldives), hammocks,
-  a pub sign, red lanterns, carp streamers, shadufs, hand pumps, a cuckoo clock's hands and pendulum, a dervishes' spin and
-  more. They move within about 400 m of the car (the 64 nearest); further away they stand still, and so do the shadows
-  of the far ones. A shape file gets them with `part ... end` (see `data/landmarks/00-language.txt`).
-- **Sun glitter on the water:** the sea, rivers and ponds sparkle along the sun's path, the sparkles riding the swell;
-  stronger with a low sun, none at night or under heavy cloud.
-- **Glacial water is a milky turquoise:** it was nearly white in the bright light of the heights.
-- **Heat haze:** the shimmer of hot air no longer distorts things close by.
+- **The scenes move; cloth in the wind:** the games beside the villages are played. Within about 250 metres of the car the
+  players of football, cricket, baseball, basketball, hurling, sepak takraw and ice hockey run about their patch on
+  walking figures with swinging legs and arms: they jog, sprint a few metres, stop and turn, and stay on the pitch (on the
+  ice they glide); a ball moves between the players, or flies now and then (a bowled ball, a pitch). The goalkeepers, the
+  batter, the bowler, the umpire, the goals, the wickets, the hoops and the net stay where they stand. At most 16 players
+  at once, none at night, in a storm or with PEDESTRIANS off. The swimmers rise and fall with the swell, so do the boat
+  pushed out and the buffalo and cattle in the water, and the children's kites sway on their strings. New: laundry on
+  washing lines (between poles in a yard, from a house to a pole, balcony to balcony across a lane; shirts, trousers,
+  sheets, saris and sarongs in the colours of the country) round the Mediterranean, in Latin America, Africa, Asia and
+  Eastern Europe, rare in the north and in North America, none in winter; the national flag on a pole in the garden
+  (the USA, Canada, Denmark, Norway, Sweden, Finland, Switzerland, Turkey, Greece, Thailand); and strings of pennants
+  in Britain, France in summer, Latin America and cut paper in Mexico. The cloth waves in the wind.
+- **Birds that fly up and dogs that run along:** small flocks of three to eight pigeons (towns), crows and sparrows (open
+  country) or gulls (at the sea) sit on the road, the shoulder and the verge ahead; when the car comes within 35 to 60
+  metres (sooner the faster it goes) they take off with beating wings, scatter to the sides and upward and are gone after a
+  few seconds, always up and away before the car arrives, even at 300 km/h. At most four flocks and 24 birds exist at once;
+  none at night, fewer in the rain. In the villages where dogs roam free (South and Southeast Asia, Latin America, Africa,
+  Eastern Europe, Arabia, Turkey, Greece, Romania, Bulgaria, Serbia) a dog that lies or stands by the road gets up when the
+  car passes within about 25 metres at under 120 km/h, runs along beyond the shoulder for three to six seconds at up to
+  35 km/h on moving legs, then stops and looks after the car; never onto the road or the shoulder, at most two run at once.
+- **Verges, fields and fresh water:** the strip beside the road grows what a traveller would expect, by climate, season and
+  region (data/verge.txt): poppies and cornflowers in a European early summer, lupins in Iceland, Scandinavia and New
+  Zealand, bluebonnets in a Texan spring, California poppies, heather in Scotland and Ireland in late summer, wild lavender
+  and broom round the Mediterranean, tall golden grass in the savanna's dry season, dry tufts in the steppe and the
+  semi-desert, ferns and broad leaves in the rain forest, cotton grass in the tundra, brown grass in autumn, nothing under
+  snow. Where a place has fields, the ones nearest the road carry the crop of the country and the month (data/crops.txt) as
+  low blocks and rows with a row of single plants at the road side: golden wheat and barley in summer and green wheat in
+  spring, maize tall in late summer, sunflowers in France, Spain, Hungary and Ukraine, yellow rapeseed in Germany, Britain,
+  France, Canada and China, lavender rows in Provence, tulip stripes in the Netherlands, vines (green, red in autumn, bare in
+  winter) in the wine lands, olive groves round the Mediterranean, blue agave in Jalisco, oil palms and bananas in the wet
+  tropics, millet and sorghum in the Sahel, soya in Brazil, potato ridges in Ireland and the Andes, ploughed earth in
+  winter. After the harvest the stubble carries round or small square bales (Europe, North America, Australia), conical
+  haystacks on poles (Romania, the Balkans, the Alps) and rice straw stacks (Asia). At lakes, rivers, the rivers under
+  bridges and the ponds of the marshes reeds and cattails stand along the bank, water lilies float in temperate ponds, lotus
+  in South, Southeast and East Asia, and papyrus along the Nile and in East Africa. Plants sway in the wind; all of it is
+  baked into the chunks (at most 300 plants and 36 trees to a chunk), keeps off the shoulder, the pavements, the driveways,
+  the houses and the patches of the street and village life, and none of it is solid. Fourteen more places (the Verdon,
+  the Wild Atlantic Way, the Sahel, Hobbiton, the Sacred Valley, the Douro and others) now have fields.
+- **Varanasi on the Ganges:** a new place on the world tour between Madhya Pradesh and Mumbai (782 places now), with its
+  name in Devanagari on the signs, its climate, smog and height of the plain from the same sources as the others. The road
+  runs along a wide river that is muddy brown in the monsoon and grey-green in winter. Beside it stand the ghats: broad
+  flights of sandstone steps down into the water with landings, small shrines, the big bamboo parasols of the priests and
+  rowing boats at their foot; above them the river front of palaces in faded colours on walls that rise from the water, with
+  domed pavilions on their roofs, a stone shikhara spire and saffron flags; moored rowing boats on the river; stands that
+  sell marigold garlands and small oil lamps. Pilgrims bathe at the steps (a new scene kind, `bathing`: some sit on the
+  steps, others stand in the river to their waist with their hands raised, marigolds and lamps float by), sadhus in saffron
+  walk among the people of Uttar Pradesh, cows stand in the lanes and cycle rickshaws ride along the verge. From dusk on, small
+  oil lamps burn on the steps and on the water. No cremation ghats: the place stays light and respectful. The lines of
+  `data/life.txt` can now leave a place out (`-place:NAME`), so that a place with scenes of its own is not crowded by the
+  general ones.
 - **Rivers under the bridges:** where a bridge spans a valley, a river now runs along the valley floor under it, with
   banks of gravel or sand: a narrow mountain stream under a covered bridge, a wide river under a suspension bridge.
   In dry land it is a wadi: water only in the wet months, a bed of gravel in between. Not under causeways or over
@@ -141,12 +108,22 @@
   grey-green and dull, and flotsam floats near the shore of its lakes and rivers and in the harbours of its towns, more
   where the country's rivers carry much plastic to the sea. The open sea keeps its colour, a little greyer in the harbour
   of a town.
+- **Muddy water stays muddy:** a silty or dirty river seen from the road no longer turns into a pale mirror of the
+  bright sky: it keeps its own colour, and the brown of silt is stronger. The Ganges at Varanasi is ochre-brown in the
+  monsoon and grey-green in winter; clear lakes and the sea mirror the sky as before.
 - **New water:** 109 places now have a river or a lake beside the road instead of the sea (the Thames, the Rhine, Lake
   Como, Lake Baikal, the Nile at Luxor, the Amazon, ...), and Agra has the Yamuna, with the Taj Mahal on the dry side.
-- **Clean lakes in thinly settled lands:** the water figure of a country can no longer lie more than 20 above its
-  air's pollution step, so the lakes of Iceland and Greenland keep their glacial colour instead of turning grey.
-- **No more ripples on a dry road:** the soft shadows under the cars and the dust, smoke, rain and snow no longer make
-  a dry road mirror (and ripple) under the car at the start of a drive.
+- **Sun glitter on the water:** the sea, rivers and ponds sparkle along the sun's path, the sparkles riding the swell;
+  stronger with a low sun, none at night or under heavy cloud.
+- **Glacial water is a milky turquoise**, also in the bright light of the heights.
+- **Things that move:** parts of shapes now move. The wind turbines' blades were the first; now the sails of the Dutch,
+  round, post and Portuguese windmills and the wind pumps turn (faster in a storm, all with the same wind), a pumpjack's
+  beam nods, and 45 shapes of the data files have a moving part: big wheels and carousels at the funfairs, water mills,
+  norias, the waterwheels of China, fish wheels, paddle steamers' stern wheels, airboat propellers, the prayer wheels, frost
+  fans, a siren's head, swings (the village swing, playgrounds, porch swings, the beach swings of the Maldives), hammocks,
+  a pub sign, red lanterns, carp streamers, shadufs, hand pumps, a cuckoo clock's hands and pendulum, a dervishes' spin and
+  more. They move within about 400 m of the car (the 64 nearest); further away they stand still, and so do the shadows
+  of the far ones. A shape file gets them with `part ... end` (see `data/landmarks/00-language.txt`).
 - **Houses by the water turn their backs to the road:** saunas, jetties, cabins with a dock, stilt houses, hides,
   ferries, barges and the like that bring their own lake or river now have the water behind them, not between you and
   the house. Lighthouses and towers on the coast now also stand on the sea side of the road, as far as the land goes,
@@ -155,6 +132,12 @@
   rain, are bigger, denser and clearer.
 - **Overtakes coming the other way:** on dense two-way roads the vehicles coming towards you pull out to overtake
   a little more often, with you still at least a second and a half away.
+- **Heat haze:** the shimmer of hot air no longer distorts things close by.
+- **No more ripples on a dry road:** the soft shadows under the cars and the dust, smoke, rain and snow no longer make
+  a dry road mirror (and ripple) under the car at the start of a drive.
+- **Benchmark:** `--bench` now also counts the frames longer than 16.7 ms and longer than 33.3 ms and says when (seconds
+  into the drive) and where (metres driven) the longest frame came. The figures of people who come into view are built a
+  few per frame instead of all at once.
 
 ## 1.1.0
 
