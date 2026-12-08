@@ -1,5 +1,14 @@
 # Sunstreak release notes
 
+## 1.2.1
+
+- **Dust that no longer hides the traffic:** on gravel, dirt and sand the cloud behind every vehicle had grown wider
+  than the road and all but opaque, so that one could not see on which side of the road a vehicle drove. The trail
+  behind a vehicle is now narrow, low and thin: it stays in the vehicle's lane and below its roof, and the vehicle
+  shows through it. The same holds for its spray in the rain and its slush in the snow. The cloud behind your own car
+  spreads and rises more slowly: it no longer stands as a column behind the car, and at a low speed it no longer hangs
+  between the car and the camera.
+
 ## 1.2.0
 
 - **People on foot:** the towns are no longer empty. Pedestrians walk the pavements both ways, stand in twos and threes

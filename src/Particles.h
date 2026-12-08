@@ -29,6 +29,42 @@ struct Particle
     bool    m_streak = false;   ///< drawn stretched along its velocity
 };
 
+/** @brief What a vehicle in traffic throws up behind it. */
+enum class TrailE
+{
+    DUST,    ///< on gravel, dirt and sand
+    SPRAY,   ///< in the rain
+    SLUSH    ///< in the snow
+};
+
+/** @brief How far a sprite of a traffic trail may reach from the wheel that threw it up while it still shows (m). */
+constexpr float TrailReach = 1.0f;
+
+/**
+ * @brief How far a sprite reaches from where it was born while it still shows: its radius when half its life is over
+ *        (after that it has faded to less than half, and its soft rim is all but gone).
+ * @param[in] p  the sprite as it is emitted
+ * @return metres
+ */
+inline float spriteReach( const Particle &p )
+{
+    return p.m_size + p.m_grow * 0.5f * p.m_maxLife;
+}
+
+/**
+ * @brief A sprite of the trail behind a vehicle in traffic (its place is the caller's).
+ *
+ * The trail stays in the vehicle's lane and below its roof (spriteReach() of at most TrailReach, hardly any lift), and
+ * it is thin enough to see the vehicle through it: who comes up behind a vehicle or meets it has to see on which side
+ * of the road it drives. A cloud wider than the road hides that.
+ * @param[in]     kind    what the vehicle throws up
+ * @param[in]     tone    the dust's colour (spray and slush have their own)
+ * @param[in]     carVel  the vehicle's velocity (m/s)
+ * @param[in,out] r       generator
+ * @return the sprite
+ */
+Particle trafficTrail( TrailE kind, Color tone, Vector3 carVel, Rng &r );
+
 /** @brief The particle pool. */
 class Particles
 {

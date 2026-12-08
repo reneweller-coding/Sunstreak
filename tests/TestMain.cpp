@@ -633,6 +633,23 @@ int main()
             std::printf( "      dust: %.2f in the desert, %.2f in the wet hills\n", dusty, damp );
             check( dusty > 1.5f && damp < 0.7f, "a dry climate raises more dust" );
         }
+        {   // The trail behind a vehicle in traffic: in its lane, below its roof, and thin enough to see the vehicle.
+            Rng   r( 7 );
+            float reach = 0.0f, lift = 0.0f;
+            int   alpha = 0;
+            for ( TrailE kind : { TrailE::DUST, TrailE::SPRAY, TrailE::SLUSH } )
+                for ( int i = 0; i < 300; ++i )
+                {
+                    const Particle p = trafficTrail( kind, Color{ 150, 110, 80, 255 }, Vector3{ 0.0f, 0.0f, 25.0f }, r );
+                    reach = std::max( reach, spriteReach( p ) );
+                    lift = std::max( lift, p.m_vel.y * 0.5f * p.m_maxLife );
+                    alpha = std::max( alpha, static_cast<int>( p.m_color.a ) );
+                }
+            std::printf( "      traffic trail: reach %.2f m, lift %.2f m, alpha %d\n", reach, lift, alpha );
+            // The rear wheels of a car stand 0.63 m off its middle, half a lane is 1.85 m wide.
+            check( reach <= TrailReach && 0.63f + reach <= 0.5f * LaneWidth && lift < 0.6f && alpha <= 100,
+                   "the trail behind a vehicle in traffic stays in its lane, low and thin" );
+        }
         {   // The air of Delhi: thick in a winter night, thin on a monsoon afternoon; no change without a date or an hour.
             const BiomeE     delhi = static_cast<BiomeE>( biomeId( "DELHI" ) );
             const PlaceSmog *air = placeSmog( delhi );

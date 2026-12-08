@@ -3447,7 +3447,9 @@ void Game::emitParticles( float dt )
     const float dirt = std::max( m_car.m_offroad, m_car.m_unpaved && !m_car.m_airborne ? 0.75f : 0.0f );
     if ( dirt > 0.3f && m_car.m_speed > 5.0f )
     {
-        // Off the road, or on gravel and sand: a cloud of the ground's colour (the road's own on a dirt track).
+        // Off the road, or on gravel and sand: a cloud of the ground's colour (the road's own on a dirt track). It
+        // stays low and spreads slowly: at a low speed it hangs between the car and the camera, and a cloud that rises
+        // to the camera's height hides the road ahead and who comes along it.
         const bool  snowy = env.m_snow > 0.5f;
         const Color ground = m_car.m_offroad > 0.3f ? surf.m_groundA : surf.m_road;
         const Color dust = snowy ? Color{ 240, 244, 250, 150 } : lerpColor( ground, Color{ 200, 180, 150, 255 }, 0.4f );
@@ -3459,13 +3461,13 @@ void Game::emitParticles( float dt )
             Particle p;
             p.m_pos = poseLocal( pose, r.range( -0.9f, 0.9f ), 0.2f, rearZ - 0.3f );
             p.m_vel = Vector3Add( Vector3Scale( carVel, 0.4f ),
-                                  Vector3{ r.range( -2.0f, 2.0f ), r.range( 1.0f, 3.0f ), r.range( -2.0f, 2.0f ) } );
+                                  Vector3{ r.range( -1.2f, 1.2f ), r.range( 0.5f, 1.8f ), r.range( -1.2f, 1.2f ) } );
             p.m_maxLife = r.range( 0.9f, 1.6f );
-            p.m_size = 0.5f * std::sqrt( dusty );
-            p.m_grow = 3.0f;
+            p.m_size = 0.45f * std::sqrt( dusty );
+            p.m_grow = 1.8f;
             p.m_color = Color{ dust.r, dust.g, dust.b,
                                static_cast<unsigned char>(
-                                   snowy ? 170 : std::clamp( 120.0f * std::sqrt( dusty ), 80.0f, 160.0f ) ) };
+                                   snowy ? 150 : std::clamp( 110.0f * std::sqrt( dusty ), 80.0f, 140.0f ) ) };
             p.m_drag = 1.2f;
             p.m_gravity = 0.5f;
             m_particles.emit( p );
@@ -3530,8 +3532,8 @@ void Game::emitParticles( float dt )
         }
     }
     {
-        // The traffic near by throws up what the car does: spray in the rain, slush in the snow, a cloud of dust on
-        // gravel and sand.
+        // The traffic near by throws up what the car does: spray in the rain, slush in the snow, dust on gravel and
+        // sand. Each a narrow, low trail from its rear wheels (trafficTrail()), so that the vehicle shows in its lane.
         const bool  wetRoad = env.m_rain > 0.4f || slushy > 0.3f;
         const Color dustTone = lerpColor( surf.m_road, Color{ 200, 180, 150, 255 }, 0.4f );
         for ( const TrafficCar &c : m_traffic.m_cars )
@@ -3545,21 +3547,12 @@ void Game::emitParticles( float dt )
             if ( !wetRoad && !dusty ) continue;
             const Pose    cp = roadPose( track, c.m_s, c.m_x, c.m_yaw );
             const Vector3 vel = Vector3Scale( cp.m_forward, c.m_speed );
-            const float   rate = c.m_speed * ( wetRoad ? 0.8f * std::max( env.m_rain, slushy ) : 0.9f );
+            const float   rate = c.m_speed * ( wetRoad ? 0.6f * std::max( env.m_rain, slushy ) : 0.7f );
+            const TrailE  kind = dusty ? TrailE::DUST : slushy > env.m_rain ? TrailE::SLUSH : TrailE::SPRAY;
             for ( int i = emitCount( rate, dt, r ); i > 0; --i )
             {
-                Particle p;
+                Particle p = trafficTrail( kind, dustTone, vel, r );
                 p.m_pos = poseLocal( cp, ( i % 2 ? 0.35f : -0.35f ) * c.m_width, 0.2f, -c.m_length * 0.45f );
-                p.m_vel = Vector3Add( Vector3Scale( vel, 0.5f ), Vector3{ r.range( -1.0f, 1.0f ), r.range( 0.5f, 1.6f ),
-                                                                         r.range( -1.0f, 1.0f ) } );
-                p.m_maxLife = dusty ? r.range( 0.9f, 1.6f ) : r.range( 0.7f, 1.2f );
-                p.m_size = dusty ? 1.0f : 0.8f;
-                p.m_grow = dusty ? 4.0f : 5.0f;
-                p.m_color = dusty                 ? Color{ dustTone.r, dustTone.g, dustTone.b, 170 }
-                            : slushy > env.m_rain ? Color{ 168, 162, 150, 150 }
-                                                  : Color{ 196, 202, 212, 110 };
-                p.m_drag = dusty ? 1.2f : 2.0f;
-                p.m_gravity = dusty ? 0.5f : 0.0f;
                 m_particles.emit( p );
             }
         }
