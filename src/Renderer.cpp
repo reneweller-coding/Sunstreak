@@ -514,11 +514,13 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     EndTextureMode();
 }
 
-const Mesh &Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
+const Mesh *Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
 {
     const uint64_t key = hash64( look.m_key + ( far ? 1 : 0 ) + static_cast<uint64_t>( ride ) * 0x10000ull );
     const auto     found = m_figures.find( key );
-    if ( found != m_figures.end() ) return found->second;
+    if ( found != m_figures.end() ) return &found->second;
+    if ( m_figureMs >= FigureBudgetMs ) return nullptr;
+    const double began = GetTime();
     if ( m_figures.size() > 400 )
     {
         for ( auto &[k, mesh] : m_figures ) UnloadMesh( mesh );
@@ -529,7 +531,9 @@ const Mesh &Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
         buildRider( mb, look, ride );
     else
         buildFigure( look, mb );
-    return m_figures.emplace( key, far ? mb.simplified( 0.14f ).upload() : mb.upload() ).first->second;
+    const Mesh *made = &m_figures.emplace( key, far ? mb.simplified( 0.14f ).upload() : mb.upload() ).first->second;
+    m_figureMs += ( GetTime() - began ) * 1000.0;
+    return made;
 }
 
 const Mesh &Renderer::ballMesh( const PlayBallSpec &spec )
@@ -680,6 +684,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     const Models      &models = *in.m_models;
     const Track       &track = *in.m_track;
     const Shader      &s = m_world.m_shader;
+    m_figureMs = 0.0;
 
     Camera3D c3{};
     c3.position = Vector3{ 0, 0, 0 };
@@ -911,7 +916,9 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             const double dist = w.m_s - playerS;
             if ( dist > ViewDistance || dist < -static_cast<double>( in.m_behind ) ) continue;
             const bool far = std::abs( dist ) > PedestrianFar;
-            Matrix     m;
+            const Mesh *figure = figureMesh( w.m_look, far, w.m_ride );
+            if ( !figure ) continue;   // its figure is built in a later frame
+            Matrix m;
             if ( w.m_state == WalkerStateE::TUMBLE || w.m_state == WalkerStateE::LIE )
             {
                 // Knocked over: turning about the middle of the body, then lying still.
@@ -938,7 +945,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                 shadows.push_back( { p, 0.55f * w.m_scaleX, 0.5f * w.m_scaleX } );
             }
             setF( s, "pedStride", far ? 0.0f : w.m_stride );
-            DrawMesh( figureMesh( w.m_look, far, w.m_ride ), m_material, m );
+            DrawMesh( *figure, m_material, m );
         }
         setF( s, "pedStride", 0.0f );
     }
@@ -953,7 +960,9 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                 const double dist = pl.m_s - playerS;
                 if ( dist > ViewDistance || dist < -static_cast<double>( in.m_behind ) ) continue;
                 const bool far = std::abs( dist ) > PedestrianFar;
-                Pose       p = roadPose( track, pl.m_s, pl.m_x, pl.m_yaw );
+                const Mesh *figure = figureMesh( pl.m_look, far, 0 );
+                if ( !figure ) continue;   // its figure is built in a later frame
+                Pose p = roadPose( track, pl.m_s, pl.m_x, pl.m_yaw );
                 const float lift = playLift( g.m_patch, pl.m_s, pl.m_x );
                 p.m_pos.m_x += static_cast<double>( p.m_up.x * lift );
                 p.m_pos.m_y += static_cast<double>( p.m_up.y * lift );
@@ -962,7 +971,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                                               Vector3Scale( p.m_forward, pl.m_scale ), relativeTo( p.m_pos, origin ) );
                 shadows.push_back( { p, 0.55f * pl.m_scale, 0.5f * pl.m_scale } );
                 setF( s, "pedStride", far ? 0.0f : pl.m_stride );
-                DrawMesh( figureMesh( pl.m_look, far, 0 ), m_material, m );
+                DrawMesh( *figure, m_material, m );
             }
             setF( s, "pedStride", 0.0f );
             const PlayBall &b = g.m_ball;

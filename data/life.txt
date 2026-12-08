@@ -13,7 +13,8 @@
 #
 # KIND is one of: cafe street_food tea_house bench bus_stop (a town, in front of a shop or on its pavement),
 # football cricket baseball basketball kites petanque tai_chi table_tennis takraw hurling ice_hockey chickens dogs (a
-# village), anglers washing swimmers boat_launch cattle_bath (a shore), paddy tea_picking grape_harvest hay_making shepherd
+# village), anglers washing swimmers boat_launch cattle_bath bathing (a shore: bathing is the pilgrims at the steps of a ghat,
+# some sitting on the steps, others standing in the river with raised hands, offerings floating by), paddy tea_picking grape_harvest hay_making shepherd
 # cane_cutting cotton_picking (open country), washing_line flag_pole bunting (a village), and four that are not scenes of their own: sellers (the chance that a
 # roadside stand has someone behind it), storks (the chance that a village house has a stork's nest on its roof), strays (the
 # share of the village dogs that roam free: such a dog gets up when the car passes within about 25 m at under 120 km/h, runs
@@ -22,7 +23,8 @@
 # option=bicycle, rickshaw or cart; the first line that fits a place decides, so the particular ones come first; they ride
 # along beyond the edge line at their own pace, with the setting PEDESTRIANS, and never on the tarmac).
 # WHERE lists, separated by commas: fleet:NAME (the twelve regions of the world of data/countries.txt), country:NAME,
-# region:COUNTRY/REGION, place:NAME (a place's name as the road shows it), all, and -country:NAME to leave a country out. A
+# region:COUNTRY/REGION, place:NAME (a place's name as the road shows it), all, and -country:NAME or -place:NAME to leave a
+# country or a place out (a place with scenes of its own leaves out the general ones that would crowd them). A
 # more particular word does not replace a general one: a line belongs everywhere any of its words fits.
 # PLACE is town, village, field or water (a shore: the sea, a lake or a river bank). SEASON is any, warm (not winter), cold
 # (where snow lies) or a list of spring, summer, autumn, winter; in the tropics, where the year has no seasons, it is
@@ -99,13 +101,14 @@ storks | country:HUNGARY, country:SLOVAKIA, country:CROATIA, country:BULGARIA, c
 storks | country:GERMANY, country:FRANCE, country:ROMANIA, country:TURKEY, country:MOROCCO | village | spring, summer | 0.05
 
 # --- At the water ---
-anglers | all | water | any | 0.10
+anglers | all, -place:VARANASI | water | any | 0.10
 anglers | country:ICELAND, country:GREENLAND | water | cold | 0.02
 washing | fleet:SOUTH_ASIA, fleet:AFRICA, fleet:LATIN, fleet:SOUTHEAST_ASIA | water | any | 0.10 | fresh
 washing | fleet:SOUTH_ASIA, fleet:AFRICA, fleet:SOUTHEAST_ASIA, country:EGYPT | water | any | 0.03 | sea
-swimmers | all, -country:ICELAND, -country:GREENLAND | water | summer | 0.07
-boat_launch | all | water | warm | 0.04
+swimmers | all, -country:ICELAND, -country:GREENLAND, -place:VARANASI | water | summer | 0.07
+boat_launch | all, -place:VARANASI | water | warm | 0.04
 cattle_bath | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | water | any | 0.08 | fresh | animal=buffalo
+bathing | place:VARANASI | water | any | 0.24 | fresh
 cattle_bath | fleet:AFRICA, fleet:LATIN, country:ETHIOPIA | water | any | 0.04 | fresh | animal=cow
 
 # --- Fields, by crop, country and season ---

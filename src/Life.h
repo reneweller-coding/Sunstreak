@@ -53,6 +53,7 @@ enum class LifeKindE : uint8_t
     SWIMMERS,        ///< children swimming
     BOAT_LAUNCH,     ///< people pushing a boat into the water
     CATTLE_BATH,     ///< cattle or buffalo in the shallows, a herd boy on the bank
+    BATHING,         ///< pilgrims bathing at the steps of a ghat: standing in the river, sitting on the steps
     PADDY,           ///< people bent in a flooded rice paddy
     TEA_PICKING,     ///< pickers with baskets between rows of tea
     GRAPE_HARVEST,   ///< pickers between rows of vines, crates of grapes
@@ -102,6 +103,7 @@ struct LifeScene
     std::vector<std::string> m_regions;                     ///< "COUNTRY:REGION" it belongs to
     std::vector<std::string> m_places;                      ///< the places (their names) it belongs to
     std::vector<std::string> m_notCountries;                ///< the countries it does not belong to
+    std::vector<std::string> m_notPlaces;                   ///< the places (their names) it does not belong to
     uint8_t                  m_seasons = LifeAnyTime;       ///< the seasons it is seen in (Life*)
     uint8_t                  m_water = 0;                   ///< 0 any water, 1 fresh water only, 2 the sea only
     bool                     m_wet = false;                 ///< not where the climate is arid (option wet)

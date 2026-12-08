@@ -67,4 +67,37 @@ private:
     int      m_count = 0;              ///< frames summed
 };
 
+constexpr float SlowFrameMs = 1000.0f / 60.0f;       ///< a frame longer than this missed a 60 Hz screen (FrameCounter)
+constexpr float VerySlowFrameMs = 1000.0f / 30.0f;   ///< a frame longer than this missed a 30 Hz screen
+
+/** @brief Counts the frames of a drive that took too long and remembers the worst one (the bench report). */
+struct FrameCounter
+{
+    int    m_frames = 0;       ///< frames counted
+    int    m_slow = 0;         ///< frames longer than SlowFrameMs
+    int    m_verySlow = 0;     ///< frames longer than VerySlowFrameMs
+    float  m_worstMs = 0.0f;   ///< the longest frame (milliseconds)
+    double m_worstAt = 0.0;    ///< seconds since the drive began when the longest frame ended
+    double m_worstMetres = 0.0;   ///< metres driven by then
+
+    /**
+     * @brief Counts a frame.
+     * @param[in] ms      how long it took (milliseconds)
+     * @param[in] at      seconds since the drive began
+     * @param[in] metres  metres driven since the drive began
+     */
+    void add( float ms, double at, double metres )
+    {
+        ++m_frames;
+        if ( ms > SlowFrameMs ) ++m_slow;
+        if ( ms > VerySlowFrameMs ) ++m_verySlow;
+        if ( ms > m_worstMs )
+        {
+            m_worstMs = ms;
+            m_worstAt = at;
+            m_worstMetres = metres;
+        }
+    }
+};
+
 }   // namespace sunstreak

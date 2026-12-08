@@ -64,6 +64,7 @@ const KindInfo Kinds[] = {
     { "swimmers", { 12.0f, 8.0f, 3.0f, 3.0f, false } },
     { "boat_launch", { 10.0f, 8.0f, 3.0f, 4.0f, false } },
     { "cattle_bath", { 14.0f, 10.0f, 3.0f, 3.0f, false } },
+    { "bathing", { 16.0f, 12.0f, 3.0f, 4.0f, false } },
     { "paddy", { 30.0f, 22.0f, 5.0f, 0.0f, false } },
     { "tea_picking", { 30.0f, 20.0f, 5.0f, 0.0f, false } },
     { "grape_harvest", { 30.0f, 20.0f, 5.0f, 0.0f, false } },
@@ -146,10 +147,10 @@ bool parseWhere( const std::string &text, LifeScene &scene )
             ok = ok && slash != std::string::npos && countryIndex( rest.substr( 0, slash ).c_str() ) >= 0;
             scene.m_regions.push_back( slash == std::string::npos ? rest : rest.substr( 0, slash ) + ":" + rest.substr( slash + 1 ) );
         }
-        else if ( kind == "place" )
+        else if ( kind == "place" || kind == "-place" )
         {
             ok = ok && knownPlace( rest );
-            scene.m_places.push_back( rest );
+            ( kind == "place" ? scene.m_places : scene.m_notPlaces ).push_back( rest );
         }
         else
         {
@@ -278,6 +279,9 @@ bool lifeBelongs( const LifeScene &scene, const LifeContext &ctx )
     if ( ctx.m_country )
         for ( const std::string &c : scene.m_notCountries )
             if ( c == ctx.m_country ) return false;
+    if ( ctx.m_place )
+        for ( const std::string &p : scene.m_notPlaces )
+            if ( p == ctx.m_place ) return false;
     if ( !( scene.m_seasons & ctx.m_season ) ) return false;
     if ( scene.m_water == 1 && !ctx.m_fresh ) return false;
     if ( scene.m_water == 2 && ctx.m_fresh ) return false;
@@ -2364,6 +2368,68 @@ void cattleBath( Stage &s, const LifeScene &sc )
 }
 
 /**
+ * @brief Pilgrims bathing at a ghat: a low flight of stone steps down to the river, people sitting on the steps, others
+ *        standing in the water to their waist with their hands raised, marigolds and small lamps floating by.
+ * @param[in] s  the stage
+ */
+void bathing( Stage &s )
+{
+    const float tops[4] = { 0.5f, 0.38f, 0.26f, 0.14f };   // how far each step stands over the ground under it
+    const float edges[4] = { 0.7f, 1.6f, 2.5f, 3.4f };     // where each step begins, away from the road
+    for ( int k = 0; k < 4; ++k )
+    {
+        MeshBuilder slab;
+        slab.box( Vector3{ 0.0f, ( tops[k] - 0.6f ) * 0.5f, 0.45f }, Vector3{ 7.0f, ( tops[k] + 0.6f ) * 0.5f, 0.45f },
+                  k % 2 ? rgb( 192, 176, 152 ) : rgb( 202, 186, 162 ) );
+        s.put( slab, 0.0f, edges[k], Pi * 0.5f );
+    }
+    // On the steps: some sit facing the river.
+    const int sitting = 2 + static_cast<int>( s.rnd() * 3.0f );
+    for ( int i = 0; i < sitting; ++i )
+    {
+        const int k = static_cast<int>( s.rnd() * 3.0f );
+        Who       w;
+        w.m_pose = PoseE::SIT_GROUND;
+        w.m_age = s.rnd() < 0.15f ? 2 : 0;
+        w.m_lift = tops[k];
+        const float u = -6.0f + 12.0f * ( static_cast<float>( i ) + s.rnd() * 0.8f ) / static_cast<float>( sitting );
+        s.person( u, edges[k] + 0.45f, Pi * 0.5f + s.range( -0.3f, 0.3f ), w );
+    }
+    // In the river: up to the waist, hands raised to the sun or still.
+    const int bathers = 3 + static_cast<int>( s.rnd() * 3.0f );
+    const size_t first = s.m_out.m_people->vertexCount();
+    for ( int i = 0; i < bathers; ++i )
+    {
+        Who w;
+        w.m_pose = s.rnd() < 0.5f ? PoseE::ARM_UP : PoseE::STAND;
+        w.m_wade = 0.7f;
+        s.person( -5.5f + 11.0f * ( static_cast<float>( i ) + s.rnd() * 0.7f ) / static_cast<float>( bathers ),
+                  4.7f + s.range( 0.0f, 2.6f ), Pi * 0.5f + s.range( -0.8f, 0.8f ), w );
+    }
+    s.m_out.m_people->bobFrom( first, 0.25f );   // they stand in the swell
+    // Offerings on the water: a leaf cup with marigolds and a small lamp that burns from dusk on.
+    MeshBuilder cup;
+    cup.cylinder( Vector3{ 0.0f, 0.0f, 0.0f }, 0.09f, 0.11f, 0.05f, 6, rgb( 110, 150, 70 ) );
+    cup.blob( Vector3{ 0.0f, 0.06f, 0.0f }, Vector3{ 0.08f, 0.04f, 0.08f }, rgb( 240, 150, 30 ), 3, 0.3f );
+    cup.blob( Vector3{ 0.0f, 0.1f, 0.0f }, Vector3{ 0.035f, 0.03f, 0.035f }, rgb( 255, 190, 90 ), 5, 0.0f,
+              Mat{ 0.85f, 0.0f } );
+    const int    cups = 3 + static_cast<int>( s.rnd() * 4.0f );
+    const size_t cupFirst = s.m_out.m_things->vertexCount();
+    for ( int i = 0; i < cups; ++i )
+    {
+        const float u = s.range( -6.0f, 6.0f ), v = 4.4f + s.range( 0.0f, 3.5f );
+        s.m_out.m_things->append( cup, s.ptWater( u, v, 0.0f ), s.yaw( 0.0f ), 1.0f );
+    }
+    s.m_out.m_things->bobFrom( cupFirst, 0.12f );
+    // The clothes on the top step, and sometimes the big parasol of a priest.
+    MeshBuilder heap;
+    heap.blob( Vector3{ 0.0f, 0.1f, 0.0f }, Vector3{ 0.3f, 0.12f, 0.25f }, rgb( 236, 226, 208 ), 2, 0.3f );
+    heap.blob( Vector3{ 0.15f, 0.2f, 0.05f }, Vector3{ 0.2f, 0.1f, 0.2f }, rgb( 230, 130, 40 ), 3, 0.3f );
+    s.put( heap, s.range( -5.5f, 5.5f ), edges[0] + 0.45f, 0.0f, 1.0f, tops[0] );
+    if ( s.rnd() < 0.6f ) s.put( parasolProto( rgb( 214, 176, 108 ) ), s.range( -6.0f, 6.0f ), 0.1f, 0.0f );
+}
+
+/**
  * @brief A piece of cloth hanging in a vertical plane, seen from both sides.
  * @param[in,out] m   where it goes
  * @param[in]     tl  the top left corner
@@ -2952,6 +3018,7 @@ bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out )
     case LifeKindE::SWIMMERS: swimmers( s ); break;
     case LifeKindE::BOAT_LAUNCH: boatLaunch( s ); break;
     case LifeKindE::CATTLE_BATH: cattleBath( s, scene ); break;
+    case LifeKindE::BATHING: bathing( s ); break;
     case LifeKindE::PADDY: paddy( s, scene ); break;
     case LifeKindE::TEA_PICKING: teaPicking( s ); break;
     case LifeKindE::GRAPE_HARVEST: grapeHarvest( s ); break;

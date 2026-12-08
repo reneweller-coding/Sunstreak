@@ -251,6 +251,11 @@ void Game::writeBench() const
         << " shadows " << ( m_settings.m_shadows ? 1 : 0 ) << " camera " << m_settings.m_camera << "\n";
     out << format( "frames %d  avg %.3f ms  median %.3f  p95 %.3f  p99 %.3f  max %.3f  fps %.0f\n",
                    static_cast<int>( n ), sum / n, pct( 0.5 ), pct( 0.95 ), pct( 0.99 ), f.back(), 1000.0 * n / sum );
+    out << format( "slow frames %d over %.1f ms, %d over %.1f ms; worst %.1f ms at %.1f s into the drive, "
+                   "%.0f m driven\n",
+                   m_bench.m_slow.m_slow, static_cast<double>( SlowFrameMs ), m_bench.m_slow.m_verySlow,
+                   static_cast<double>( VerySlowFrameMs ), static_cast<double>( m_bench.m_slow.m_worstMs ),
+                   m_bench.m_slow.m_worstAt, m_bench.m_slow.m_worstMetres );
     out << format( "cpu update %.3f  draw %.3f (3d %.3f, 2d %.3f)  swap %.3f ms\n", m_bench.m_update / n,
                    m_bench.m_draw / n, m_bench.m_render / n, m_bench.m_overlay / n, m_bench.m_swap / n );
     out << format( "gpu shadows %.3f  scene %.3f  mirror %.3f  bloom %.3f  post %.3f  hud %.3f  sum %.3f ms\n",
@@ -1965,6 +1970,7 @@ void Game::frame( float dt )
         if ( !m_bench.m_on ) m_renderer.gpu().resetTotals();
         m_bench.m_on = true;
         m_bench.m_frames.push_back( dt * 1000.0f );
+        m_bench.m_slow.add( dt * 1000.0f, static_cast<double>( m_stateTime ), m_car.m_s - m_startS );
         m_bench.m_update += ( drawStart - m_frameStart ) * 1000.0;
         m_bench.m_draw += m_cpuDrawMs;
         m_bench.m_render += m_cpuRenderMs;

@@ -257,6 +257,9 @@ void main()
     float spec = pow(max(dot(n, H), 0.0), mix(12.0, 180.0, g)) * g * 2.0;
     col += sunColor * (spec + glitter) * shade * sunShadow(n) * clouded;
     float fres = pow(1.0 - max(dot(n, V), 0.0), 4.0) * g * (0.2 + 0.8 * shade);
+    // Muddy water (flat, and a gloss of 0.37 to 0.5 from the baker: silt or dirt in it) shows its own colour: mirroring
+    // the bright sky at the low angle a driver sees it from would wash its brown out to a pale grey.
+    if (n.y > 0.9 && gloss > 0.36 && gloss < 0.5) fres *= 0.12 + 0.88 * (gloss - 0.37) / 0.13;
     col = mix(col, skyColor, clamp(fres, 0.0, 0.85));
     col += vec3(1.0, 0.9, 0.75) * hl * g * 0.6;
     col += base * emissive * 3.5;

@@ -1,0 +1,211 @@
+# Varanasi on the Ganges: the ghats (broad flights of stone steps down into the water), the river front of palaces above
+# them, rowing boats, and the stands of the flower and lamp sellers. The first shape of the file stands where the land meets
+# the river (its front out over the water), the second too; the rest are scattered by place:VARANASI. No cremation ghats and
+# no pyres: the place stays light and respectful. The small lamps (lit) burn from dusk on.
+
+shape GANGA_GHAT
+    home place:VARANASI | 0.012 6 40 | shore
+    # A ghat: a broad flight of stone steps down into the river with landings, little shrines, the big bamboo parasols of
+    # the priests, rowing boats at the foot of the steps and, from dusk, rows of small oil lamps on the steps and the water.
+    box 2.50 -0.290 0 0.5 0.710 14 C8B8A0
+    box 1.50 -0.080 0 0.5 0.920 14 C0B098
+    box 0.50 0.130 0 0.5 1.130 14 C8B8A0
+    box -0.50 0.340 0 0.5 1.340 14 C0B098
+    box -1.50 0.550 0 0.5 1.550 14 C8B8A0
+    box -2.50 0.760 0 0.5 1.760 14 C0B098
+    box -3.50 0.970 0 0.5 1.970 14 C8B8A0
+    box -4.50 1.180 0 0.5 2.180 14 C0B098
+    box -5.50 1.390 0 0.5 2.390 14 C8B8A0
+    box -6.50 1.600 0 0.5 2.600 14 C0B098
+    box -7.50 1.810 0 0.5 2.810 14 C8B8A0
+    box -8.50 2.020 0 0.5 3.020 14 C0B098
+    box -3.75 1.45 -6 2.25 2.45 3 CDBFA6
+    box -7 1.75 5.5 2 3.25 2.5 CDBFA6
+    box 4.2 0 -5.5 1.2 1 3 B8A890
+    box -4 4.75 -6 0.75 0.85 0.75 EEE6D4
+    box -3.2 4.35 -6 0.05 0.5 0.3 5A4630
+    cyl -4 5.6 -6 0.95 0.2 0.7 8 D8884A
+    spire -4 6.3 -6 0.65 1.5 8 D8884A
+    tube -4 7.8 -6 -4 8.7 -6 0.03 3 D8A830
+    tri -4 8.6 -6 -4 8.6 -5.2 -4 8.25 -5.6 E8801E
+    tri -4 8.6 -6 -4 8.25 -5.6 -4 8.6 -5.2 E8801E
+    box -7 5.15 5.5 1.0 0.15 1.0 D8B888
+    tube -7.8 5.3 4.7 -7.8 6.9 4.7 0.09 6 D8B888
+    tube -7.8 5.3 6.3 -7.8 6.9 6.3 0.09 6 D8B888
+    tube -6.2 5.3 4.7 -6.2 6.9 4.7 0.09 6 D8B888
+    tube -6.2 5.3 6.3 -6.2 6.9 6.3 0.09 6 D8B888
+    box -7 7.0 5.5 1.0 0.1 1.0 D8B888
+    dome -7 7.1 5.5 0.9 0.8 E8E0D0
+    tube -7 7.9 5.5 -7 8.5 5.5 0.03 3 D8A830
+    box -7 5.45 5.5 0.2 0.25 0.2 6A5A4A
+    box -7 5.75 5.5 0.06 0.04 0.06 FFC060 lit
+    box 1.50 0.91 -11.00 0.7 0.07 0.7 8A6A48
+    tube 1.50 0.84 -11.00 1.50 3.84 -11.00 0.05 4 7A5A3A
+    cyl 1.50 3.39 -11.00 2.0 0.12 0.85 12 D8B870
+    tube 1.50 4.19 -11.00 1.50 4.54 -11.00 0.04 3 7A5A3A
+    box -0.50 1.75 5.00 0.7 0.07 0.7 8A6A48
+    tube -0.50 1.68 5.00 -0.50 4.68 5.00 0.05 4 7A5A3A
+    cyl -0.50 4.23 5.00 2.0 0.12 0.85 12 E8801E
+    tube -0.50 5.03 5.00 -0.50 5.38 5.00 0.04 3 7A5A3A
+    box 0.50 1.33 10.50 0.7 0.07 0.7 8A6A48
+    tube 0.50 1.26 10.50 0.50 4.26 10.50 0.05 4 7A5A3A
+    cyl 0.50 3.81 10.50 2.0 0.12 0.85 12 EEE6D4
+    tube 0.50 4.61 10.50 0.50 4.96 10.50 0.04 3 7A5A3A
+    box -6.50 4.27 -12.00 0.7 0.07 0.7 8A6A48
+    tube -6.50 4.20 -12.00 -6.50 7.20 -12.00 0.05 4 7A5A3A
+    cyl -6.50 6.75 -12.00 2.0 0.12 0.85 12 D8B870
+    tube -6.50 7.55 -12.00 -6.50 7.90 -12.00 0.04 3 7A5A3A
+    box -3.50 3.01 1.00 0.7 0.07 0.7 8A6A48
+    tube -3.50 2.94 1.00 -3.50 5.94 1.00 0.05 4 7A5A3A
+    cyl -3.50 5.49 1.00 2.0 0.12 0.85 12 D8B870
+    tube -3.50 6.29 1.00 -3.50 6.64 1.00 0.04 3 7A5A3A
+    box -5.80 5.07 3.60 0.7 0.07 0.7 8A6A48
+    tube -5.80 5.00 3.60 -5.80 8.00 3.60 0.05 4 7A5A3A
+    cyl -5.80 7.55 3.60 2.0 0.12 0.85 12 E8801E
+    tube -5.80 8.35 3.60 -5.80 8.70 3.60 0.04 3 7A5A3A
+    box -3.00 3.97 -3.40 0.7 0.07 0.7 8A6A48
+    tube -3.00 3.90 -3.40 -3.00 6.90 -3.40 0.05 4 7A5A3A
+    cyl -3.00 6.45 -3.40 2.0 0.12 0.85 12 EEE6D4
+    tube -3.00 7.25 -3.40 -3.00 7.60 -3.40 0.04 3 7A5A3A
+    at 6.8 0 -10.0
+    tbox 0 -0.25 0 0.45 2.40 0 0.45 0 0.85 2.90 2A6AA8
+    tube 0 0.1 2.85 0 0.75 3.30 0.08 4 2A6AA8
+    box 0 0.35 0.5 0.8 0.03 0.1 8A6A48
+    box 0 0.35 -0.9 0.8 0.03 0.1 8A6A48
+    tube 0.7 0.45 0.4 2.0 0.15 1.3 0.025 3 7A5A3A
+    tube -0.7 0.45 0.4 -1.7 0.15 1.3 0.025 3 7A5A3A
+    at 6.8 0 -1.5
+    tbox 0 -0.25 0 0.45 2.20 0 0.45 0 0.85 2.70 D8B030
+    tube 0 0.1 2.65 0 0.75 3.10 0.08 4 D8B030
+    box 0 0.35 0.5 0.8 0.03 0.1 8A6A48
+    box 0 0.35 -0.9 0.8 0.03 0.1 8A6A48
+    tube 0.7 0.45 0.4 2.0 0.15 1.3 0.025 3 7A5A3A
+    tube -0.7 0.45 0.4 -1.7 0.15 1.3 0.025 3 7A5A3A
+    at 6.8 0 8.0
+    tbox 0 -0.25 0 0.45 2.50 0 0.45 0 0.85 3.00 C84A3A
+    tube 0 0.1 2.95 0 0.75 3.40 0.08 4 C84A3A
+    box 0 0.35 0.5 0.8 0.03 0.1 8A6A48
+    box 0 0.35 -0.9 0.8 0.03 0.1 8A6A48
+    tube 0.7 0.45 0.4 2.0 0.15 1.3 0.025 3 7A5A3A
+    tube -0.7 0.45 0.4 -1.7 0.15 1.3 0.025 3 7A5A3A
+    at 0 0 0
+    repeat 13 0 0 2
+    box 0.80 1.300 -12 0.07 0.04 0.07 FFC060 lit
+    repeat 13 0 0 2
+    box -2.20 2.560 -12 0.07 0.04 0.07 FFC060 lit
+    repeat 13 0 0 2
+    box -5.20 3.820 -12 0.07 0.04 0.07 FFC060 lit
+    repeat 9 0.5 0 2.9
+    cyl 3.8 0.02 -12 0.1 0.13 0.06 6 FFC060 lit
+    repeat 8 0.6 0 3.1
+    cyl 4.6 0.02 -11 0.1 0.13 0.06 6 FFB040 lit
+
+shape GHAT_PALACE
+    home place:VARANASI | 0.007 6 40 | shore pastel
+    # The river front: a palace rising from the water on a wall of sandstone with steps and arched windows in its foot, an
+    # upper floor in faded colours with balconies, little domed pavilions on the roof, a stone shikhara and saffron flags.
+    box 1.2 0.15 0 1.3 0.55 9 C8B8A0
+    box 0.4 0.55 0 0.5 0.95 9 C0B098
+    box -4 3.0 0 4 4.5 12 D0B890
+    windows 0.02 1.8 -11 0 1 22 3.2 0.1 4
+    box -4 7.6 0 4.1 0.12 12.1 C8A878
+    box -4.6 10.1 0 3.0 2.4 11 A
+    windows -1.58 8.0 -10.5 0 1 21 4.2 0.4 3.5
+    box -4.6 12.6 0 3.2 0.12 11.2 D8B888
+    merlons -1.5 12.8 -11 -1.5 12.8 11 0.4 D8B888
+    box -1.1 9.2 -8.0 0.55 0.1 0.9 D8B888
+    box -0.65 9.8 -8.0 0.05 0.5 0.8 C8A878
+    box -1.2 11.0 -8.0 0.5 0.45 0.8 E0C890
+    dome -1.2 11.5 -8.0 0.7 0.7 E8E0D0
+    box -1.1 9.2 -2.5 0.55 0.1 0.9 D8B888
+    box -0.65 9.8 -2.5 0.05 0.5 0.8 C8A878
+    box -1.2 11.0 -2.5 0.5 0.45 0.8 E0C890
+    dome -1.2 11.5 -2.5 0.7 0.7 E8E0D0
+    box -1.1 9.2 3.0 0.55 0.1 0.9 D8B888
+    box -0.65 9.8 3.0 0.05 0.5 0.8 C8A878
+    box -1.2 11.0 3.0 0.5 0.45 0.8 E0C890
+    dome -1.2 11.5 3.0 0.7 0.7 E8E0D0
+    box -1.1 9.2 8.0 0.55 0.1 0.9 D8B888
+    box -0.65 9.8 8.0 0.05 0.5 0.8 C8A878
+    box -1.2 11.0 8.0 0.5 0.45 0.8 E0C890
+    dome -1.2 11.5 8.0 0.7 0.7 E8E0D0
+    tube -2.4 12.7 -10.7 -2.4 14.3 -10.7 0.09 6 D8B888
+    tube -2.4 12.7 -9.3 -2.4 14.3 -9.3 0.09 6 D8B888
+    box -2.4 14.4 -10.0 0.95 0.1 1.0 D8B888
+    dome -2.4 14.5 -10.0 0.9 0.8 E8E0D0
+    tube -2.4 15.3 -10.0 -2.4 15.9 -10.0 0.03 3 D8A830
+    tube -2.4 12.7 9.3 -2.4 14.3 9.3 0.09 6 D8B888
+    tube -2.4 12.7 10.7 -2.4 14.3 10.7 0.09 6 D8B888
+    box -2.4 14.4 10.0 0.95 0.1 1.0 D8B888
+    dome -2.4 14.5 10.0 0.9 0.8 E8E0D0
+    tube -2.4 15.3 10.0 -2.4 15.9 10.0 0.03 3 D8A830
+    tbox -4.6 12.6 0 2.0 2.0 -4.6 17.0 0 1.5 1.5 D8C098
+    tbox -4.6 17.0 0 1.5 1.5 -4.6 20.6 0 0.9 0.9 D0B488
+    spire -4.6 20.6 0 0.9 2.2 10 D8884A
+    tube -4.6 22.8 0 -4.6 25.2 0 0.04 3 D8A830
+    tri -4.6 25.1 0 -4.6 25.1 1.6 -4.6 24.3 0.8 E8801E
+    tri -4.6 25.1 0 -4.6 24.3 0.8 -4.6 25.1 1.6 E8801E
+    tube -2.4 15.8 -10.0 -2.4 17.2 -10.0 0.03 3 7A5A3A
+    tri -2.4 17.2 -10.0 -2.4 17.2 -9.0 -2.4 16.6 -9.5 E8801E
+    tri -2.4 17.2 -10.0 -2.4 16.6 -9.5 -2.4 17.2 -9.0 E8801E
+    tube -2.4 15.8 10.0 -2.4 17.2 10.0 0.03 3 7A5A3A
+    tri -2.4 17.2 10.0 -2.4 17.2 11.0 -2.4 16.6 10.5 E8801E
+    tri -2.4 17.2 10.0 -2.4 16.6 10.5 -2.4 17.2 11.0 E8801E
+    repeat 8 0 0 2.4
+    box 1.5 0.74 -8.4 0.07 0.04 0.07 FFC060 lit
+    repeat 8 0 0 2.4
+    box 0.7 1.54 -8.4 0.07 0.04 0.07 FFC060 lit
+
+shape GANGA_ROWBOATS
+    home place:VARANASI | 0.004 40 90 | water free
+    # Rowing boats of the Ganges, two moored together: a broad wooden hull painted blue and yellow, a rising prow, thwarts,
+    # the oars shipped; a little lamp at the bow burns from dusk on.
+    at -1.15 0 -0.4
+    tbox 0 -0.25 0 0.55 2.6 0 0.5 0 0.95 3.2 2A6AA8
+    box 0.97 0.3 0 0.02 0.07 3.2 D8B030
+    tube 0 0.1 3.1 0 0.9 3.8 0.09 4 2A6AA8
+    tube 0 0.1 -3.1 0 0.6 -3.6 0.08 4 2A6AA8
+    box 0 0.4 1.2 0.9 0.03 0.12 8A6A48
+    box 0 0.4 -0.3 0.9 0.03 0.12 8A6A48
+    box 0 0.4 -1.6 0.9 0.03 0.12 8A6A48
+    tube 0.8 0.5 0.6 2.2 0.2 1.5 0.025 3 7A5A3A
+    tube -0.8 0.5 0.6 -2.2 0.2 1.5 0.025 3 7A5A3A
+    box 0 0.75 3.5 0.06 0.05 0.06 FFC060 lit
+    at 1.15 0 0.6
+    tbox 0 -0.25 0 0.55 2.6 0 0.5 0 0.95 3.2 D8B030
+    box 0.97 0.3 0 0.02 0.07 3.2 C84A3A
+    tube 0 0.1 3.1 0 0.9 3.8 0.09 4 D8B030
+    tube 0 0.1 -3.1 0 0.6 -3.6 0.08 4 D8B030
+    box 0 0.4 1.2 0.9 0.03 0.12 8A6A48
+    box 0 0.4 -0.3 0.9 0.03 0.12 8A6A48
+    box 0 0.4 -1.6 0.9 0.03 0.12 8A6A48
+    tube 0.8 0.5 0.6 2.2 0.2 1.5 0.025 3 7A5A3A
+    tube -0.8 0.5 0.6 -2.2 0.2 1.5 0.025 3 7A5A3A
+    box 0 0.75 3.5 0.06 0.05 0.06 FFC060 lit
+    at 0 0 0
+
+shape STAND_GHAT_OFFERINGS
+    home place:VARANASI | 0.0035 2 6 | stand
+    # A seller of offerings for the ghat: a low counter under a saffron cloth, heaps of marigolds, strings of garlands, trays
+    # of leaf cups with small oil lamps (they burn from dusk on), baskets of rose petals.
+    box 0 0.55 0 0.5 0.55 1.2 6A5A48
+    box 0 1.12 0 0.55 0.03 1.25 8A6A48
+    tube -0.5 0 -1.3 -0.5 2.4 -1.3 0.04 4 6A5A48
+    tube -0.5 0 1.3 -0.5 2.4 1.3 0.04 4 6A5A48
+    tube 0.7 0 -1.3 0.7 2.0 -1.3 0.04 4 6A5A48
+    tube 0.7 0 1.3 0.7 2.0 1.3 0.04 4 6A5A48
+    quad 0.9 2.0 -1.5 0.9 2.0 1.5 -0.7 2.5 1.5 -0.7 2.5 -1.5 E8801E
+    quad -0.7 2.46 -1.5 -0.7 2.46 1.5 0.9 1.96 1.5 0.9 1.96 -1.5 E8801E
+    blob 0.1 1.28 -0.7 0.3 0.18 0.3 F2902A 0.4
+    blob 0.1 1.26 -0.1 0.28 0.16 0.28 F2C21E 0.4
+    blob 0.1 1.26 0.5 0.26 0.15 0.26 E8A0B8 0.4
+    repeat 4 0 0 0.25
+    cyl 0.3 1.15 0.85 0.07 0.08 0.04 6 6A9A4A
+    repeat 4 0 0 0.25
+    box 0.3 1.2 0.85 0.025 0.02 0.025 FFC060 lit
+    repeat 5 0 0 0.45
+    tube 0.75 1.95 -1.0 0.75 1.2 -1.0 0.05 4 F2902A
+    repeat 5 0 0 0.45
+    tube 0.75 1.95 -0.8 0.75 1.4 -0.8 0.045 4 F2C21E
+    cyl -0.2 0 -1.0 0.3 0.25 0.35 8 B08A55
+    blob -0.2 0.4 -1.0 0.28 0.1 0.28 E07090 0.4

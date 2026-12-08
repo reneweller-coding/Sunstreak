@@ -577,6 +577,9 @@ WaterTone waterTone( BiomeE place, bool inland, float phase )
     return waterToneOf( d, placeClimate( place ), inland, phase );
 }
 
+/** @brief The least gloss of dull inland water: just above the band (0.1 to 0.35) the world shader takes for a road. */
+constexpr float WaterGlossFloor = 0.37f;
+
 WaterTone waterToneOf( const BiomeDef &d, const PlaceClimate *c, bool inland, float phase )
 {
     WaterTone t{ d.m_surface.m_water, d.m_surface.m_waterGloss };
@@ -600,7 +603,7 @@ WaterTone waterToneOf( const BiomeDef &d, const PlaceClimate *c, bool inland, fl
         return t;
     }
     const float         silt = siltOf( d );
-    const Color         siltColour = { 138, 112, 76, 255 };
+    const Color         siltColour = { 130, 102, 64, 255 };
     // The colour at the year's mean silt: the data's own, else the default with the mean silt in it.
     Color mean = t.m_color;
     if ( !d.m_surface.m_waterSet )
@@ -613,7 +616,7 @@ WaterTone waterToneOf( const BiomeDef &d, const PlaceClimate *c, bool inland, fl
     if ( delta > 0.0f )
     {
         t.m_color = lerpColor( mean, siltColour, clampf( 0.9f * delta, 0.0f, 0.8f ) );
-        t.m_gloss *= 1.0f - 0.35f * clampf( delta, 0.0f, 1.0f );
+        t.m_gloss *= 1.0f - 0.55f * clampf( 2.0f * delta, 0.0f, 1.0f );
     }
     else
     {
@@ -626,6 +629,9 @@ WaterTone waterToneOf( const BiomeDef &d, const PlaceClimate *c, bool inland, fl
         t.m_color = grey( t.m_color, p );
         t.m_gloss *= 1.0f - 0.4f * p;
     }
+    // Dull water stays water: the shader takes a gloss of 0.1 to 0.35 for a road, which mirrors the sky when it is wet,
+    // and a muddy river in the monsoon would turn into a pale mirror.
+    if ( d.m_surface.m_waterGloss >= WaterGlossFloor ) t.m_gloss = std::max( t.m_gloss, WaterGlossFloor );
     return t;
 }
 

@@ -873,6 +873,7 @@ private:
         int                m_closeCalls = 0;    ///< of them missed close and fast
         int                m_headOn = 0;        ///< crashes into what came the other way
         std::vector<std::string> m_log;         ///< each crash: where, how, and the traffic around
+        FrameCounter       m_slow;              ///< the slow frames and the worst one
     } m_bench;                                  ///< the benchmark's sums
 
     /**

@@ -194,6 +194,13 @@ outfit country:INDIA | traditional | 22 | f | sari | - | bag:0.1 jar:0.05 | top=
 outfit country:INDIA | traditional | 18 | m | tunic trousers | kufi:0.12 turban:0.1 | bag:0.08 | top=E8E4D8,5A8AA8,C8D8E8,E8C8A0,6A9A7A bottom=ECE8DC,F2F0E8,E4E0D0
 outfit country:INDIA | traditional | 6 | m | shirt wrap | turban:0.15 | - | top=E8E4D8,C8B890,5A8AA8 bottom=E8E4D8,F2F0E8 head=E8A030,C83A2A,E8E4D8,2A5A8A
 outfit country:INDIA | traditional | 8 | m | tunic trousers | turban:1.0 | - | top=E8E4D8,E8C8A0,8A3A3A,2A5A8A bottom=ECE8DC,F2F0E8,E4E0D0 head=E8A030,C83A2A,2A5A8A,E8E4D8,3A7A5A
+# Uttar Pradesh (Agra, Varanasi) wears what India wears and adds the sadhus of the river: saffron wraps, a staff, some
+# with shaved heads or a turban. A region that names its dress replaces its country's, so the country's lines are repeated.
+outfit region:INDIA/UTTAR PRADESH | traditional | 22 | f | sari | - | bag:0.1 jar:0.05 | top=C84A6A,2A5A8A,E8C8A0,3A7A5A,8A3A5A,E8A030 bottom=D8402A,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,2A5A8A,E8A030 accent=E8C040,E0D8C0,C8A030
+outfit region:INDIA/UTTAR PRADESH | traditional | 18 | m | tunic trousers | kufi:0.12 turban:0.1 | bag:0.08 | top=E8E4D8,5A8AA8,C8D8E8,E8C8A0,6A9A7A bottom=ECE8DC,F2F0E8,E4E0D0
+outfit region:INDIA/UTTAR PRADESH | traditional | 6 | m | shirt wrap | turban:0.15 | - | top=E8E4D8,C8B890,5A8AA8 bottom=E8E4D8,F2F0E8 head=E8A030,C83A2A,E8E4D8,2A5A8A
+outfit region:INDIA/UTTAR PRADESH | traditional | 8 | m | tunic trousers | turban:1.0 | - | top=E8E4D8,E8C8A0,8A3A3A,2A5A8A bottom=ECE8DC,F2F0E8,E4E0D0 head=E8A030,C83A2A,2A5A8A,E8E4D8,3A7A5A
+outfit region:INDIA/UTTAR PRADESH | traditional | 7 | m | shuka | shaved:0.25 turban:0.2 | stick:0.6 | top=E8801E,D8701E,E89A30,C8601E accent=E8A030,C8601E head=E8801E,E8B040
 outfit country:PAKISTAN | traditional | 38 | m | tunic trousers | kufi:0.4 flatcap:0.2 | bag:0.06 | top=E8E4D8,C8D8E8,A89870,6A9A7A,5A6A8A,2A2A30 bottom=E8E4D8,C8D8E8,A89870,6A9A7A,5A6A8A head=E8E4D8,2A2A30,C8B890,6A4A3A
 outfit country:PAKISTAN | traditional | 40 | f | tunic trousers shawl | headscarf:0.5 | bag:0.1 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,5A8AC8 bottom=E8E4D8,2A5A7A,5A3A5A,C8A8A0 accent=E8E4D8,C84A6A,F0D040 head=E8E4D8,C84A6A,2A5A8A
 outfit country:AFGHANISTAN | traditional | 45 | m | tunic trousers | turban:0.35 flatcap:0.3 | bundle:0.04 | top=E8E4D8,C8B890,6A7A5A,5A6A8A,2A2A30 bottom=E8E4D8,C8B890,6A7A5A,5A6A8A head=E8E4D8,2A2A30,6A4A3A,C8B890

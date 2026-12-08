@@ -154,6 +154,9 @@ struct SceneInput
     Vec3d                   m_focus;             ///< where the shadows centre then
 };
 
+/** @brief The milliseconds a frame may spend building the figures of people newly in view (Renderer::figureMesh). */
+constexpr double FigureBudgetMs = 1.5;
+
 /** @brief The renderer. */
 class Renderer
 {
@@ -211,13 +214,15 @@ private:
     void drawShadows( const SceneInput &in, const CameraView &cam, const Vec3d &origin );
 
     /**
-     * @brief The mesh of a person's figure, built when first wanted.
+     * @brief The mesh of a person's figure, built when first wanted: at most FigureBudgetMs of building a frame (a
+     *        walker or a player whose figure is not there yet is left out of this frame and appears in a later one, so
+     *        that a dozen new looks coming into view together do not make one long frame).
      * @param[in] look  the look
      * @param[in] far   the simpler one for the distance
      * @param[in] ride  what they ride or pull (RideNone: they walk)
-     * @return the mesh
+     * @return the mesh, or nullptr if it was not built this frame
      */
-    const Mesh &figureMesh( const Look &look, bool far, uint8_t ride = 0 );
+    const Mesh *figureMesh( const Look &look, bool far, uint8_t ride = 0 );
 
     /**
      * @brief The mesh of a game's ball (centred on itself), built when first wanted.
@@ -300,6 +305,7 @@ private:
     Program  m_mirror;                ///< reflections on the wet road and in puddles
     GpuTimer m_gpu;                   ///< GPU time per pass
     std::unordered_map<uint64_t, Mesh> m_figures;      ///< the figures of the people on foot, one per look, made as drawn
+    double   m_figureMs = 0.0;        ///< milliseconds this frame has spent building figures (figureMesh)
     std::unordered_map<uint64_t, Mesh> m_ballMeshes;   ///< the balls of the games, one per colour and size, made as drawn
     std::unordered_map<uint64_t, Mesh> m_dogMeshes;    ///< the parts of the free dogs, one per coat and part, made as drawn
     std::unordered_map<uint64_t, Mesh> m_keyedParts;   ///< moving parts painted with a prop's key colours, made as drawn

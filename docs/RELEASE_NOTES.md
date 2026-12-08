@@ -2,6 +2,23 @@
 
 ## Next (not released yet)
 
+- **Varanasi on the Ganges:** a new place on the world tour between Madhya Pradesh and Mumbai (782 places now), with its
+  name in Devanagari on the signs, its climate, smog and height of the plain from the same sources as the others. The road
+  runs along a wide river that is muddy brown in the monsoon and grey-green in winter. Beside it stand the ghats: broad
+  flights of sandstone steps down into the water with landings, small shrines, the big bamboo parasols of the priests and
+  rowing boats at their foot; above them the river front of palaces in faded colours on walls that rise from the water, with
+  domed pavilions on their roofs, a stone shikhara spire and saffron flags; moored rowing boats on the river; stands that
+  sell marigold garlands and small oil lamps. Pilgrims bathe at the steps (a new scene kind, `bathing`: some sit on the
+  steps, others stand in the river to their waist with their hands raised, marigolds and lamps float by), sadhus in saffron
+  walk among the people of Uttar Pradesh, cows stand in the lanes and cycle rickshaws ride along the verge. From dusk on, small
+  oil lamps burn on the steps and on the water. No cremation ghats: the place stays light and respectful. The lines of
+  `data/life.txt` can now leave a place out (`-place:NAME`), so that a place with scenes of its own is not crowded by the
+  general ones.
+- **Frame hitches:** `--bench` now also counts the frames longer than 16.7 ms and longer than 33.3 ms and says when (seconds
+  into the drive) and where (metres driven) the longest frame came. The figures of the people on foot and of the players of
+  the games were each built on the main thread in the frame in which they first came into view, a dozen of them together when a
+  game or a crowd appeared: now at most 1.5 ms of a frame is spent on it and the rest follow in the next frames (people at
+  a distance appear a frame or two later), which should remove the single frames of 37 to 40 ms seen on the Steam Deck.
 - **The scenes move; cloth in the wind:** the games beside the villages are played. Within about 250 metres of the car the
   players of football, cricket, baseball, basketball, hurling, sepak takraw and ice hockey run about their patch on
   walking figures with swinging legs and arms: they jog, sprint a few metres, stop and turn, and stay on the pitch (on the

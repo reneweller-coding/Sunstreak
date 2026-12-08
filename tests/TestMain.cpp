@@ -560,6 +560,19 @@ int main()
                        std::abs( deck.m_curve ) < 1e-6f,
                    "ferries and car trains" );
         }
+        {   // The bench's slow-frame counters count a synthetic series right and keep the worst frame.
+            FrameCounter counter;
+            const float  series[] = { 5.0f, 7.9f, 16.6f, 17.0f, 33.0f, 33.4f, 38.5f, 6.0f, 16.5f };
+            double       at = 0.0;
+            for ( float ms : series )
+            {
+                at += static_cast<double>( ms ) / 1000.0;
+                counter.add( ms, at, at * 30.0 );
+            }
+            check( counter.m_frames == 9 && counter.m_slow == 4 && counter.m_verySlow == 2 && counter.m_worstMs == 38.5f &&
+                       std::abs( counter.m_worstAt - 0.1514 ) < 1e-6 && std::abs( counter.m_worstMetres - 4.542 ) < 1e-6,
+                   "the bench counts the frames over 16.7 and 33.3 ms and notes when and where the worst was" );
+        }
         std::printf( "      %d biomes, %d data errors\n", biomeCount(), dataErrors() );
         check( dataErrors() == 0 && biomeCount() >= static_cast<int>( BiomeE::COUNT ) &&
                    biomeId( "TUSCANY" ) == static_cast<int>( BiomeE::TUSCANY ) && biomeKey( BiomeE::PARIS ) == "PARIS",
@@ -680,6 +693,29 @@ int main()
                 teal = teal && up.m_color.b > up.m_color.r + 40 && up.m_color.g > up.m_color.r + 30;
             }
             check( teal, "the upper Ganges stays clear teal all year" );
+            {   // Varanasi on the lower Ganges: a place of its own with its line in every data file; the river is brown in
+                // the monsoon, greener and clearer in winter.
+                const BiomeE        vns = biome( "VARANASI" );
+                const BiomeDef     &vd = biomeDef( vns );
+                const int           pos = routeIndex( vns );
+                const std::vector<BiomeE> &tour = worldRoute();
+                const ScriptName   *script = scriptName( vns );
+                const WaterTone     monsoon = waterTone( vns, true, dateFromText( "07-25" ) ),
+                                    winter = waterTone( vns, true, dateFromText( "01-20" ) );
+                check( biomeId( "VARANASI" ) >= 0 && vd.m_fresh && !vd.m_underwater && std::string( vd.m_country ) == "INDIA",
+                       "Varanasi exists and its water is fresh" );
+                check( placeClimate( vns ) && vd.m_altitude > 50.0f && vd.m_altitude < 100.0f &&
+                           smogAt( vns, dateFromText( "01-15" ), 12.0f ) > smogAt( vns, dateFromText( "08-15" ), 12.0f ),
+                       "Varanasi has a climate, an altitude of the plain and a smog of its own (thick in winter)" );
+                check( pos > 0 && pos + 1 < static_cast<int>( tour.size() ) &&
+                           tour[static_cast<size_t>( pos - 1 )] == biome( "MADHYA_PRADESH" ) &&
+                           tour[static_cast<size_t>( pos + 1 )] == biome( "MUMBAI" ),
+                       "Varanasi lies on the tour between Madhya Pradesh and Mumbai" );
+                check( script && script->m_lines.size() > 20 && script->m_width > 1.0f,
+                       "Varanasi has its name in Devanagari for the signs" );
+                check( brown( monsoon ) > brown( winter ) + 10 && brown( monsoon ) > 25,
+                       "the Ganges at Varanasi is brown in the monsoon and clearer in winter" );
+            }
             // Where a river runs: not over causeways, not between two seas; a wadi runs only in the wet months.
             check( bridgeHasRiver( biome( "SWISS_ALPS" ) ) && bridgeHasRiver( biome( "LAVAUX" ) ) &&
                        !bridgeHasRiver( biome( "OKAVANGO" ) ) && !bridgeHasRiver( biome( "MALDIVES" ) ) &&
@@ -2113,6 +2149,32 @@ int main()
             check( right && tea && arid > 0 && high > 0, "no tea in the plains of the Punjab or the Mekong delta, none of the lowland crops in arid or high places" );
             for ( const std::string &o : over ) std::printf( "      over: %s\n", o.c_str() );
             check( sums, "the chances that fit one place, kind of place and season add up to at most 0.45" );
+            {   // Varanasi has scenes of its own (the bathers at the ghats), so the test above leaves it out: its sums here.
+                const BiomeE vns = static_cast<BiomeE>( biomeId( "VARANASI" ) );
+                float        worstVns = 0.0f;
+                bool         bathes = false, others = false;
+                for ( uint8_t season : { LifeSpring, LifeSummer, LifeAutumn, LifeWinter } )
+                    for ( LifePlaceE kind : { LifePlaceE::TOWN, LifePlaceE::VILLAGE, LifePlaceE::FIELD, LifePlaceE::WATER } )
+                    {
+                        const LifeContext c = ctxOf( biomeDef( vns ), season );
+                        float             sum = 0.0f;
+                        for ( const LifeScene &sc : lifeScenes() )
+                            if ( sc.m_kind < LifeKindE::SELLERS && sc.m_place == kind && lifeBelongs( sc, c ) )
+                            {
+                                sum += sc.m_chance;
+                                bathes = bathes || sc.m_kind == LifeKindE::BATHING;
+                                others = others || ( kind == LifePlaceE::WATER && sc.m_kind == LifeKindE::ANGLERS );
+                            }
+                        worstVns = std::max( worstVns, sum );
+                    }
+                std::printf( "      Varanasi: the largest sum of chances %.2f\n", static_cast<double>( worstVns ) );
+                check( worstVns <= 0.45f + 1e-4f && bathes && !others,
+                       "Varanasi has bathers at its ghats and its chances add up to at most 0.45" );
+                LifeScene left;
+                check( lifeParseWhere( "all, -place:VARANASI", left ) && left.m_notPlaces.size() == 1 &&
+                           !lifeParseWhere( "-place:NOWHERE", left ),
+                       "a scene can leave a place out" );
+            }
             LifeScene opt;
             check( lifeParseOption( "wet", opt ) && opt.m_wet && lifeParseOption( "above=500", opt ) && opt.m_above == 500.0f &&
                        lifeParseOption( "below=2300", opt ) && opt.m_below == 2300.0f && !lifeParseOption( "above=high", opt ) &&

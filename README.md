@@ -10,7 +10,7 @@
 
 An arcade racer in the spirit of *Lotus III: The Ultimate Challenge*, round the whole world: a low camera, a road that
 bends, climbs and throws you over crests, traffic to slice through and a clock that only checkpoints refill. The road
-is generated as you drive, five metres at a time, and it carries you through 781 places in all 202 countries and
+is generated as you drive, five metres at a time, and it carries you through 782 places in all 202 countries and
 territories, every member of the United Nations among them, the big countries state by state and province by
 province, through the seasons and their festivals. At the borders the road forks and you choose where to go next;
 between continents and to the islands you drive along the sea floor in a glass tunnel, or onto a ferry or the car
@@ -59,7 +59,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 ## Highlights
 
-- **The whole world.** 781 places, from the white cliffs of Dover to the moai, each with its own landscape,
+- **The whole world.** 782 places, from the white cliffs of Dover to the moai, each with its own landscape,
   landmarks, houses, roadside stands and wildlife, its weather from thirty years of real climate (NASA POWER), its
   sun where it really stands, and its smog through the year.
 - **Every country drives its own way:** the side of the road, the markings, the signs (place names in their own
@@ -521,7 +521,8 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --mute                        no sound (test runs)
     --stats                       start with the F3 performance overlay (CPU and GPU milliseconds per part of the frame)
     --bench F                     measure from six seconds into the drive, no vsync and no frame limit; with
-                                  --quit-after, writes frame times, CPU parts and GPU passes to F, and how the
+                                  --quit-after, writes frame times (with the number of frames over 16.7 and over 33.3 ms
+                                  and when and where the worst one was), CPU parts and GPU passes to F, and how the
                                   drive went (crashes, scrapes, time off the road, drifting, slipstream)
     --audio-test F.wav            render a scripted drive, each station and the adaptive layer offline,
                                   levels in F*.wav.txt
@@ -591,7 +592,7 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `life.txt`: street and village life, one line per scene: what people DO in each country. KIND | WHERE | PLACE | SEASON |
   CHANCE (| OPTION). The kinds are cafe tables, street food on low stools, tea houses, benches and bus stops in a town;
   football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw, hurling and ice hockey on
-  a patch beside a village; anglers, washing, swimmers, a boat pushed out and cattle in the shallows at a shore; paddies, tea
+  a patch beside a village; anglers, washing, swimmers, a boat pushed out, cattle in the shallows and pilgrims bathing at the steps of a ghat at a shore; paddies, tea
   picking, the grape harvest, hay making, shepherds and herders, sugar cane and cotton in the fields; chickens and dogs
   in a village, washing lines, a flag on a pole in the garden and strings of bunting; and four that are not scenes of their own: the share of roadside stands that have a seller, of village
   houses that carry a stork's nest, of the village dogs that roam free (they get up and run along beside the road when
@@ -599,7 +600,7 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   options are `fresh` and `sea` (the kind of water), `animal=NAME` and `option=NAME`, `wet` (not where the climate is
   arid), `above=N` and `below=N` (only where the place's roads lie above or below N metres: tea grows in the hills,
   paddies and cane in the lowlands); a test holds the chances that fit one place to 0.45 in all. WHERE
-  lists `fleet:NAME`, `country:NAME`, `region:COUNTRY/REGION`, `place:NAME`, `all` and `-country:NAME`; SEASON is
+  lists `fleet:NAME`, `country:NAME`, `region:COUNTRY/REGION`, `place:NAME`, `all`, `-country:NAME` and `-place:NAME`; SEASON is
   `any`, `warm`, `cold` or a list; the chance is that of a cell of 60 m of road and side. The format is described at
   its top. An environment variable tries it out: `SUNSTREAK_LIFE=football` (or several kinds with commas) bakes those
   kinds in turn in every cell where they can stand, `SUNSTREAK_LIFE=off` bakes none, `SUNSTREAK_LIFE=list` prints where
