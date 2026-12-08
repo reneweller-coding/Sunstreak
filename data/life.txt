@@ -108,7 +108,7 @@ washing | fleet:SOUTH_ASIA, fleet:AFRICA, fleet:SOUTHEAST_ASIA, country:EGYPT | 
 swimmers | all, -country:ICELAND, -country:GREENLAND, -place:VARANASI | water | summer | 0.07
 boat_launch | all, -place:VARANASI | water | warm | 0.04
 cattle_bath | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | water | any | 0.08 | fresh | animal=buffalo
-bathing | place:VARANASI | water | any | 0.24 | fresh
+bathing | place:VARANASI | water | any | 0.27 | fresh
 cattle_bath | fleet:AFRICA, fleet:LATIN, country:ETHIOPIA | water | any | 0.04 | fresh | animal=cow
 
 # --- Fields, by crop, country and season ---

@@ -2,6 +2,9 @@
 
 ## Next (not released yet)
 
+- **Muddy water stays muddy:** a silty or dirty river seen from the road no longer turns into a pale mirror of the
+  bright sky: it keeps its own colour, and the brown of silt is stronger. The Ganges at Varanasi is ochre-brown in the
+  monsoon and grey-green in winter; clear lakes and the sea mirror the sky as before.
 - **Varanasi on the Ganges:** a new place on the world tour between Madhya Pradesh and Mumbai (782 places now), with its
   name in Devanagari on the signs, its climate, smog and height of the plain from the same sources as the others. The road
   runs along a wide river that is muddy brown in the monsoon and grey-green in winter. Beside it stand the ghats: broad
