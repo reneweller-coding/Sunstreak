@@ -27,6 +27,26 @@ void Police::reset()
     *this = Police{};
 }
 
+bool Police::dispatch( const Track &track, double s, float x, float speed, const Models &models )
+{
+    if ( m_state == PoliceStateE::CHASE ) return false;
+    const int       stage = track.stageAt( s );
+    const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
+    const int       model = policeModel( models, place );
+    if ( model < 0 ) return false;
+    m_state = PoliceStateE::CHASE;
+    m_doneStage = std::max( m_doneStage, stage );
+    m_s = s - 90.0;
+    m_x = x;
+    m_speed = std::max( speed, 15.0f );
+    m_yaw = 0.0f;
+    m_model = model;
+    m_chaseTime = 0.0f;
+    m_beside = 0.0f;
+    m_siren = place.m_country && countryInfo( place.m_country ).m_fleet == FleetE::EUROPE ? 1 : 0;
+    return true;
+}
+
 void Police::update( float dt, const Track &track, double s, float x, float speed, float top, const Traffic &traffic,
                      const Models &models, bool enabled, PoliceEvents &ev )
 {

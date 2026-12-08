@@ -2,6 +2,25 @@
 
 ## Next (not released yet)
 
+- **People on foot:** the towns are no longer empty. Pedestrians walk the pavements both ways, stand in twos and threes
+  at the shop fronts, wait at the kerb of a zebra crossing and cross while your car is far off or standing (and
+  hurry to the kerb if it comes up); at a cross street they walk on across it or turn back. On the country roads of
+  Africa, South Asia, Southeast Asia, Latin America and Arabia people walk along the verge, some with a basket, a bundle
+  or a jar on the head, and rarely so elsewhere. They are low-poly figures that swing their legs and arms as they
+  walk, with a blob shadow, built once per look; they wear the dress of their country, from the new `data/people.txt`
+  (everyday clothes for all twelve regions of the world, traditional dress for some fifty countries and some of their
+  regions: dirndl and lederhosen in Bavaria and Austria, kimono in Japan, hanbok in Korea, saris, kurtas and turbans in
+  India, shalwar kameez in Pakistan, ao dai and conical hats in Vietnam, monks' robes in Thailand and its neighbours,
+  longyi in Myanmar, sarong in Indonesia, kilts in Scotland, berets in France and the Basque Country, djellaba in
+  Morocco, thobe and abaya in Arabia, boubou and wax prints in West Africa, the shuka of the Maasai, ponchos, bowler hats
+  and chullos in the Andes, huipil in Guatemala and southern Mexico, gaucho dress in the Southern Cone, cowboy hats in
+  the American West, ushankas in a Russian winter, and more). About a tenth are out at night, fewer in the rain (they
+  carry umbrellas), nobody in a storm or a sandstorm.
+- **Setting PEDESTRIANS** (OFF, ON or CAN BE HIT; ON at first; `--pedestrians N` for a run): with ON nobody is ever hit, a
+  car that leaves the road onto a pavement or a verge makes them jump aside. With CAN BE HIT a car that reaches a person
+  knocks them over: they tumble through the air like cones and lie still, a dull thud, the combo is lost, 2000 points off
+  (never below zero), a red pop-up, and with POLICE on a patrol car gives chase. Nothing rewards it. The autopilot and the
+  assists brake for people on the road.
 - **Things that move:** parts of shapes now move. The wind turbines' blades were the first; now the sails of the Dutch,
   round, post and Portuguese windmills and the wind pumps turn (faster in a storm, all with the same wind), a pumpjack's
   beam nods, and 45 shapes of the data files have a moving part: big wheels and carousels at the funfairs, water mills,

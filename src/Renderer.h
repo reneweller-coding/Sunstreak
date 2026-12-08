@@ -13,6 +13,7 @@
 #include "Biome.h"
 #include "Car.h"
 #include "Models.h"
+#include "Pedestrians.h"
 #include "Particles.h"
 #include "Profiler.h"
 #include "Traffic.h"
@@ -115,6 +116,7 @@ struct SceneInput
     int                     m_car = 0;               ///< the player's car
     int                     m_paint = 0;             ///< and its paint
     const Traffic          *m_traffic = nullptr;     ///< traffic and cones
+    const Pedestrians      *m_pedestrians = nullptr; ///< the people on foot
     const Particles        *m_particles = nullptr;   ///< smoke, dust, sparks
     Environment             m_env{};                 ///< light and air at the camera
     Surface                 m_surface{};             ///< colours at the camera (neon grid)
@@ -204,6 +206,14 @@ private:
     void drawShadows( const SceneInput &in, const CameraView &cam, const Vec3d &origin );
 
     /**
+     * @brief The mesh of a person's figure, built when first wanted.
+     * @param[in] look  the look
+     * @param[in] far   the simpler one for the distance
+     * @return the mesh
+     */
+    const Mesh &figureMesh( const Look &look, bool far );
+
+    /**
      * @brief Draws the moving parts of the props near the camera (wind turbines' blades, a pumpjack's beam, wheels).
      * @param[in] in       the frame
      * @param[in] cam      the camera
@@ -268,6 +278,7 @@ private:
     Program  m_depth;                 ///< shadow pass
     Program  m_mirror;                ///< reflections on the wet road and in puddles
     GpuTimer m_gpu;                   ///< GPU time per pass
+    std::unordered_map<uint64_t, Mesh> m_figures;      ///< the figures of the people on foot, one per look, made as drawn
     std::unordered_map<uint64_t, Mesh> m_keyedParts;   ///< moving parts painted with a prop's key colours, made as drawn
     float    m_windTime = 0.0f;       ///< seconds of wind: runs faster in a storm (what the wind drives turns by it)
     Material m_material{};            ///< carries the world shader

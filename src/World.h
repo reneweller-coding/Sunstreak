@@ -58,6 +58,38 @@ struct Mover
     Color     m_keys[3] = {};                  ///< the key colours A, B, C the prop was painted with
 };
 
+/** @brief What a walkway is. */
+enum class WalkwayE : uint8_t
+{
+    VERGE,          ///< the shoulder of a country road, beyond the edge line
+    PAVEMENT,       ///< a town's pavement beside the parking lane
+    CROSS_STREET,   ///< where a cross street meets a town's street: the way on across it
+};
+
+constexpr uint8_t WalkShop = 1;   ///< Walkway::m_flags: a shop front stands behind it
+
+/** @brief Where people may walk beside one segment of the road: two points, a width, what lies behind it. */
+struct Walkway
+{
+    long      m_seg = 0;                    ///< the segment (it covers its 5 m)
+    int8_t    m_side = 1;                   ///< -1 left, 1 right
+    WalkwayE  m_kind = WalkwayE::VERGE;     ///< what it is
+    uint8_t   m_flags = 0;                  ///< WalkShop
+    uint8_t   m_busy = 0;                   ///< 0..255 how busy it is (a town: its traffic; a verge: how much people walk there)
+    float     m_x0 = 0.0f;                  ///< the lateral offset of its inner edge at the segment's start (signed)
+    float     m_x1 = 0.0f;                  ///< and at its end
+    float     m_width = 0.0f;               ///< metres, outwards from the inner edge
+    float     m_lift0 = 0.0f;               ///< its height over the road's plane at the inner edge's offset, at the start
+    float     m_lift1 = 0.0f;               ///< and at the end
+};
+
+/** @brief A zebra crossing over the road, with a pavement on either side. */
+struct Zebra
+{
+    double m_s = 0.0;      ///< its middle along the road
+    float  m_edge = 0.0f;  ///< the lateral offset of the kerbs (the road lies between -m_edge and m_edge)
+};
+
 /** @brief One baked piece of the world. */
 struct Chunk
 {
@@ -72,6 +104,8 @@ struct Chunk
     std::vector<Vector3>  m_chimneys;       ///< where the village houses' smoke rises (relative to the origin)
     std::vector<Mover>    m_movers;         ///< the moving parts of the props near the road
     std::vector<Collider> m_colliders;      ///< solid props near the road
+    std::vector<Walkway>  m_walkways;       ///< where people may walk (the pedestrians read them)
+    std::vector<Zebra>    m_zebras;         ///< the zebra crossings
 };
 
 /** @brief A chunk's triangles before they reach the GPU. */
@@ -88,6 +122,8 @@ struct BakedChunk
     std::vector<Vector3>  m_chimneys;     ///< where the village houses' smoke rises
     std::vector<Mover>    m_movers;       ///< the moving parts of the props near the road
     std::vector<Collider> m_colliders;    ///< solid props near the road
+    std::vector<Walkway>  m_walkways;     ///< where people may walk
+    std::vector<Zebra>    m_zebras;       ///< the zebra crossings
     float                 m_ms = 0.0f;    ///< how long the baking took
 };
 

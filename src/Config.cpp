@@ -134,6 +134,8 @@ bool loadSettings( Settings &settings )
                 settings.m_drift = std::clamp( std::stoi( val ), 0, 2 );
             else if ( key == "oncoming" )
                 settings.m_oncoming = std::clamp( std::stoi( val ), 0, 3 );
+            else if ( key == "pedestrians" )
+                settings.m_pedestrians = std::clamp( std::stoi( val ), 0, 2 );
             else if ( key == "colour_blind" )
                 settings.m_colourBlind = val == "1";
             else if ( key == "text_size" )
@@ -203,6 +205,7 @@ bool saveSettings( const Settings &settings )
     out << "brake_assist=" << ( settings.m_brakeAssist ? 1 : 0 ) << "\n";
     out << "drift=" << settings.m_drift << "\n";
     out << "oncoming=" << settings.m_oncoming << "\n";
+    out << "pedestrians=" << settings.m_pedestrians << "\n";
     out << "colour_blind=" << ( settings.m_colourBlind ? 1 : 0 ) << "\n";
     out << "text_size=" << settings.m_textSize << "\n";
     out << "profile=" << settings.m_profile << "\n";
@@ -344,6 +347,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_bench = next();
         else if ( a == "--oncoming" )
             o.m_oncoming = std::clamp( std::atoi( next().c_str() ), 0, 3 );
+        else if ( a == "--pedestrians" )
+            o.m_pedestrians = std::clamp( std::atoi( next().c_str() ), 0, 2 );
         else if ( a == "--distance" )
             o.m_startDistance = static_cast<float>( std::atof( next().c_str() ) );
         else if ( a == "--size" )

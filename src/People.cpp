@@ -1,0 +1,865 @@
+/**
+ * @file People.cpp
+ * @brief Reading data/people.txt, picking a person's look, and building the figure of a look.
+ * @author Rene Weller
+ */
+#include "People.h"
+
+#include "Data.h"
+#include "MathUtil.h"
+#include "Rng.h"
+
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <map>
+#include <string>
+
+namespace sunstreak
+{
+
+namespace
+{
+
+int g_peopleErrors = 0;   ///< lines of data/people.txt that did not parse
+
+/** @brief The outfits, skin and hair tones of one scope (a region of the world, a country, a part of a country). */
+struct PeopleScope
+{
+    std::vector<int>   m_outfits;   ///< indices into PeopleData::m_outfits
+    std::vector<Color> m_skin;      ///< skin tones
+    std::vector<Color> m_hair;      ///< hair colours
+};
+
+/** @brief Everything data/people.txt says. */
+struct PeopleData
+{
+    std::vector<Outfit>               m_outfits;   ///< every outfit
+    std::map<std::string, PeopleScope> m_scopes;    ///< by "fleet:NAME", "country:NAME" or "region:COUNTRY/REGION"
+};
+
+/** @brief The names of the fleets in the data file, in the order of FleetE. */
+const char *const FleetNames[] = { "EUROPE",     "NORTH_AMERICA",  "BRITISH",   "LATIN",
+                                   "SOUTH_ASIA", "SOUTHEAST_ASIA", "EAST_ASIA", "OCEANIA",
+                                   "AFRICA",     "ARABIA",         "EASTERN",   "ISLANDS" };
+
+/**
+ * @brief A colour from six hex digits.
+ * @param[in]  text  "RRGGBB"
+ * @param[out] out   the colour
+ * @return false if it is none
+ */
+bool parseColor( const std::string &text, Color &out )
+{
+    if ( text.size() != 6 ) return false;
+    for ( char ch : text )
+        if ( !std::isxdigit( static_cast<unsigned char>( ch ) ) ) return false;
+    const unsigned long v = std::strtoul( text.c_str(), nullptr, 16 );
+    out = Color{ static_cast<unsigned char>( v >> 16 ), static_cast<unsigned char>( v >> 8 ),
+                 static_cast<unsigned char>( v ), 255 };
+    return true;
+}
+
+/**
+ * @brief A list of colours, "RRGGBB,RRGGBB".
+ * @param[in]  text  the list
+ * @param[out] out   the colours (appended)
+ * @return false if one is wrong
+ */
+bool parseColors( const std::string &text, std::vector<Color> &out )
+{
+    bool ok = true;
+    for ( const std::string &w : splitLine( text, ',' ) )
+    {
+        Color c;
+        if ( parseColor( w, c ) )
+            out.push_back( c );
+        else
+            ok = false;
+    }
+    return ok && !out.empty();
+}
+
+/**
+ * @brief The scopes a scope word names: "fleet:A,B", "country:A,B" or "region:COUNTRY/A,B".
+ * @param[in]  word  the word
+ * @param[out] keys  the scopes' keys
+ * @return false if it is wrong (an unknown fleet or country)
+ */
+bool parseScope( const std::string &word, std::vector<std::string> &keys )
+{
+    const size_t colon = word.find( ':' );
+    if ( colon == std::string::npos ) return false;
+    const std::string kind = word.substr( 0, colon ), rest = word.substr( colon + 1 );
+    if ( kind == "fleet" || kind == "country" )
+    {
+        for ( const std::string &w : splitLine( rest, ',' ) )
+        {
+            bool known = false;
+            if ( kind == "fleet" )
+                for ( const char *f : FleetNames ) known = known || w == f;
+            else
+                known = countryIndex( w.c_str() ) >= 0;
+            if ( !known ) return false;
+            keys.push_back( kind + ":" + w );
+        }
+        return !keys.empty();
+    }
+    if ( kind == "region" )
+    {
+        const size_t slash = rest.find( '/' );
+        if ( slash == std::string::npos || countryIndex( rest.substr( 0, slash ).c_str() ) < 0 ) return false;
+        for ( const std::string &w : splitLine( rest.substr( slash + 1 ), ',' ) )
+            keys.push_back( "region:" + rest.substr( 0, slash ) + "/" + w );
+        return !keys.empty();
+    }
+    return false;
+}
+
+/**
+ * @brief Parses a garment word of an outfit into the outfit.
+ * @param[in]     w  the word
+ * @param[in,out] o  the outfit
+ * @return false if it is none
+ */
+bool parseGarment( const std::string &w, Outfit &o )
+{
+    struct Top { const char *m_name; TopE m_v; };
+    struct Bottom { const char *m_name; BottomE m_v; };
+    struct Full { const char *m_name; FullE m_v; };
+    struct Extra { const char *m_name; uint8_t m_v; };
+    static const Top    tops[] = { { "tshirt", TopE::TSHIRT },   { "shirt", TopE::SHIRT },
+                                   { "jacket", TopE::JACKET },   { "coat", TopE::COAT },
+                                   { "tunic", TopE::TUNIC },     { "sleeveless", TopE::SLEEVELESS },
+                                   { "poncho", TopE::PONCHO } };
+    static const Bottom bottoms[] = { { "trousers", BottomE::TROUSERS },   { "shorts", BottomE::SHORTS },
+                                      { "skirt", BottomE::SKIRT },         { "midiskirt", BottomE::MIDISKIRT },
+                                      { "longskirt", BottomE::LONGSKIRT }, { "wrap", BottomE::WRAP },
+                                      { "kilt", BottomE::KILT } };
+    static const Full   fulls[] = { { "robe", FullE::ROBE },         { "widerobe", FullE::WIDEROBE },
+                                    { "kimono", FullE::KIMONO },     { "monk", FullE::MONK },
+                                    { "dress", FullE::DRESS },       { "longdress", FullE::LONGDRESS },
+                                    { "hanbok", FullE::HANBOK },     { "dirndl", FullE::DIRNDL },
+                                    { "sari", FullE::SARI },         { "shuka", FullE::SHUKA } };
+    static const Extra  extras[] = { { "apron", ExtraApron }, { "sash", ExtraSash },   { "braces", ExtraBraces },
+                                     { "shawl", ExtraShawl }, { "vest", ExtraVest },   { "scarf", ExtraScarf } };
+    for ( const Top &t : tops )
+        if ( w == t.m_name ) return o.m_top = t.m_v, true;
+    for ( const Bottom &b : bottoms )
+        if ( w == b.m_name ) return o.m_bottom = b.m_v, true;
+    for ( const Full &f : fulls )
+        if ( w == f.m_name ) return o.m_full = f.m_v, true;
+    for ( const Extra &e : extras )
+        if ( w == e.m_name ) return o.m_extras = static_cast<uint8_t>( o.m_extras | e.m_v ), true;
+    return false;
+}
+
+/**
+ * @brief Headwear words with their chances, "cap:0.2 hat:0.1" (or "-").
+ * @param[in]  text  the field
+ * @param[out] out   the headwear
+ * @return false if one is wrong
+ */
+bool parseHeads( const std::string &text, std::vector<HeadChance> &out )
+{
+    static const char *const names[] = { "none",   "cap",    "hat",    "cowboy",    "bowler", "beret",
+                                         "conical", "straw", "turban", "headscarf", "ushanka", "chullo",
+                                         "fez",     "kufi",  "keffiyeh", "beanie",  "flatcap", "shaved" };
+    if ( text == "-" ) return true;
+    for ( const std::string &w : splitLine( text, ' ' ) )
+    {
+        const size_t colon = w.find( ':' );
+        const std::string name = w.substr( 0, colon );
+        const float       chance = colon == std::string::npos ? 1.0f : static_cast<float>( std::atof( w.c_str() + colon + 1 ) );
+        bool              found = false;
+        for ( size_t k = 0; k < std::size( names ); ++k )
+            if ( name == names[k] )
+            {
+                out.push_back( { static_cast<HeadE>( k ), chance } );
+                found = true;
+            }
+        if ( !found || chance < 0.0f || chance > 1.0f ) return false;
+    }
+    return true;
+}
+
+/**
+ * @brief Loads with their chances, "bag:0.2 basket:0.1" (or "-").
+ * @param[in]  text  the field
+ * @param[out] out   the loads
+ * @return false if one is wrong
+ */
+bool parseCarries( const std::string &text, std::vector<CarryChance> &out )
+{
+    static const char *const names[] = { "none", "bag", "backpack", "shopping", "basket", "bundle", "jar", "stick",
+                                         "jerrycan" };
+    if ( text == "-" ) return true;
+    for ( const std::string &w : splitLine( text, ' ' ) )
+    {
+        const size_t colon = w.find( ':' );
+        const std::string name = w.substr( 0, colon );
+        const float       chance = colon == std::string::npos ? 1.0f : static_cast<float>( std::atof( w.c_str() + colon + 1 ) );
+        bool              found = false;
+        for ( size_t k = 0; k < std::size( names ); ++k )
+            if ( name == names[k] )
+            {
+                out.push_back( { static_cast<CarryE>( k ), chance } );
+                found = true;
+            }
+        if ( !found || chance < 0.0f || chance > 1.0f ) return false;
+    }
+    return true;
+}
+
+/**
+ * @brief The data file, read once and again after the data was reloaded.
+ * @return the data
+ */
+const PeopleData &people()
+{
+    static DataCache<PeopleData> cache;
+    return cache.get(
+        []
+        {
+            g_peopleErrors = 0;
+            PeopleData out;
+            for ( const std::string &line : dataLines( dataText( "people.txt" ) ) )
+            {
+                const std::vector<std::string> parts = splitLine( line, '|' );
+                // The first field: a keyword and a scope (whose names may hold spaces).
+                std::vector<std::string> head;
+                if ( !parts.empty() && parts[0].find( ' ' ) != std::string::npos )
+                {
+                    const size_t sp = parts[0].find( ' ' );
+                    head.push_back( parts[0].substr( 0, sp ) );
+                    head.push_back( splitLine( parts[0].substr( sp + 1 ), '|' ).empty() ? std::string() : splitLine( parts[0].substr( sp + 1 ), '|' )[0] );
+                }
+                if ( head.size() != 2 )
+                {
+                    ++g_peopleErrors;
+                    continue;
+                }
+                std::vector<std::string> keys;
+                if ( !parseScope( head[1], keys ) )
+                {
+                    ++g_peopleErrors;
+                    continue;
+                }
+                if ( head[0] == "skin" || head[0] == "hair" )
+                {
+                    std::vector<Color> colors;
+                    std::string        joined;
+                    if ( parts.size() == 2 )
+                        for ( const std::string &w : splitLine( parts[1], ' ' ) ) joined += ( joined.empty() ? "" : "," ) + w;
+                    if ( parts.size() != 2 || !parseColors( joined, colors ) )
+                    {
+                        ++g_peopleErrors;
+                        continue;
+                    }
+                    for ( const std::string &k : keys )
+                        ( head[0] == "skin" ? out.m_scopes[k].m_skin : out.m_scopes[k].m_hair ) = colors;
+                    continue;
+                }
+                // outfit SCOPE | KIND | SHARE | WHO | GARMENTS | HEAD | CARRY | COLOURS | WHEN
+                if ( head[0] != "outfit" || parts.size() < 8 || parts.size() > 9 )
+                {
+                    ++g_peopleErrors;
+                    continue;
+                }
+                Outfit o;
+                bool   ok = true;
+                if ( parts[1] == "everyday" )
+                    o.m_traditional = false;
+                else if ( parts[1] == "traditional" )
+                    o.m_traditional = true;
+                else
+                    ok = false;
+                o.m_share = static_cast<float>( std::atof( parts[2].c_str() ) );
+                ok = ok && o.m_share > 0.0f && o.m_share <= 100.0f;
+                if ( parts[3] == "m" )
+                    o.m_who = 1;
+                else if ( parts[3] == "f" )
+                    o.m_who = 2;
+                else if ( parts[3] != "any" )
+                    ok = false;
+                for ( const std::string &w : splitLine( parts[4], ' ' ) ) ok = parseGarment( w, o ) && ok;
+                ok = ok && ( o.m_full != FullE::NONE || o.m_top != TopE::NONE );
+                ok = parseHeads( parts[5], o.m_heads ) && ok;
+                ok = parseCarries( parts[6], o.m_carries ) && ok;
+                for ( const std::string &w : splitLine( parts[7], ' ' ) )
+                {
+                    const size_t      eq = w.find( '=' );
+                    const std::string key = w.substr( 0, eq );
+                    std::vector<Color> *to = key == "top"      ? &o.m_topColors
+                                             : key == "bottom" ? &o.m_bottomColors
+                                             : key == "accent" ? &o.m_accentColors
+                                             : key == "head"   ? &o.m_headColors
+                                                               : nullptr;
+                    if ( w != "-" && ( !to || eq == std::string::npos || !parseColors( w.substr( eq + 1 ), *to ) ) )
+                        ok = false;
+                }
+                if ( parts.size() == 9 )
+                {
+                    if ( parts[8] == "winter" )
+                        o.m_when = 1;
+                    else if ( parts[8] == "warm" )
+                        o.m_when = 2;
+                    else if ( parts[8] == "rain" )
+                        o.m_when = 3;
+                    else if ( parts[8] != "-" )
+                        ok = false;
+                }
+                if ( !ok )
+                {
+                    ++g_peopleErrors;
+                    continue;
+                }
+                out.m_outfits.push_back( o );
+                for ( const std::string &k : keys ) out.m_scopes[k].m_outfits.push_back( static_cast<int>( out.m_outfits.size() ) - 1 );
+            }
+            return out;
+        } );
+}
+
+/**
+ * @brief Whether an outfit suits a person and the moment.
+ * @param[in] o       the outfit
+ * @param[in] female  the person
+ * @param[in] ctx     where and when
+ * @return true if it does
+ */
+bool suits( const Outfit &o, bool female, const LookContext &ctx )
+{
+    if ( o.m_who == 1 && female ) return false;
+    if ( o.m_who == 2 && !female ) return false;
+    if ( o.m_when == 1 && !ctx.m_winter ) return false;
+    if ( o.m_when == 2 && ctx.m_winter ) return false;
+    if ( o.m_when == 3 && !ctx.m_rain ) return false;
+    return true;
+}
+
+/**
+ * @brief One of a list by a number 0..1.
+ * @param[in] list      the colours
+ * @param[in] u         the number
+ * @param[in] fallback  the colour if the list is empty
+ * @return the colour
+ */
+Color pickColor( const std::vector<Color> &list, float u, Color fallback )
+{
+    if ( list.empty() ) return fallback;
+    return list[std::min( list.size() - 1, static_cast<size_t>( u * static_cast<float>( list.size() ) ) )];
+}
+
+}   // namespace
+
+int peopleErrors()
+{
+    return ( people(), g_peopleErrors );
+}
+
+int peopleOutfitCount()
+{
+    return static_cast<int>( people().m_outfits.size() );
+}
+
+int peopleEveryday( FleetE fleet )
+{
+    const PeopleData &d = people();
+    const auto        it = d.m_scopes.find( std::string( "fleet:" ) + FleetNames[static_cast<size_t>( fleet )] );
+    if ( it == d.m_scopes.end() ) return 0;
+    int n = 0;
+    for ( int i : it->second.m_outfits ) n += d.m_outfits[static_cast<size_t>( i )].m_traditional ? 0 : 1;
+    return n;
+}
+
+const Outfit &peopleOutfit( int index )
+{
+    return people().m_outfits[static_cast<size_t>( index )];
+}
+
+Look pickLook( const LookContext &ctx, uint64_t seed )
+{
+    const PeopleData &d = people();
+    // The scopes from the most particular to the region of the world.
+    const PeopleScope *scopes[3] = { nullptr, nullptr, nullptr };
+    if ( ctx.m_country && ctx.m_region )
+    {
+        const auto it = d.m_scopes.find( std::string( "region:" ) + ctx.m_country + "/" + ctx.m_region );
+        if ( it != d.m_scopes.end() ) scopes[0] = &it->second;
+    }
+    if ( ctx.m_country )
+    {
+        const auto it = d.m_scopes.find( std::string( "country:" ) + ctx.m_country );
+        if ( it != d.m_scopes.end() ) scopes[1] = &it->second;
+    }
+    {
+        const auto it = d.m_scopes.find( std::string( "fleet:" ) + FleetNames[static_cast<size_t>( ctx.m_fleet )] );
+        if ( it != d.m_scopes.end() ) scopes[2] = &it->second;
+    }
+    const uint64_t person = seed >> 3, variant = seed & 7;
+    auto           roll = [&]( uint64_t k ) { return hashFloat( person * 0x9E3779B1ull + 17, k ); };
+
+    Look look;
+    look.m_female = roll( 1 ) < 0.5f;
+    // The outfit: traditional dress by the share of the first scope that has any, else the everyday clothes.
+    int chosen = -1;
+    for ( int attempt = 0; attempt < 2 && chosen < 0; ++attempt )
+    {
+        for ( const PeopleScope *sc : scopes )
+        {
+            if ( !sc ) continue;
+            float total = 0.0f;
+            for ( int i : sc->m_outfits )
+            {
+                const Outfit &o = d.m_outfits[static_cast<size_t>( i )];
+                if ( o.m_traditional && suits( o, look.m_female, ctx ) ) total += o.m_share;
+            }
+            if ( total <= 0.0f ) continue;
+            float u = roll( 2 ) * 100.0f;
+            for ( int i : sc->m_outfits )
+            {
+                const Outfit &o = d.m_outfits[static_cast<size_t>( i )];
+                if ( !o.m_traditional || !suits( o, look.m_female, ctx ) ) continue;
+                if ( u < o.m_share )
+                {
+                    chosen = i;
+                    break;
+                }
+                u -= o.m_share;
+            }
+            break;
+        }
+        if ( chosen >= 0 ) break;
+        for ( const PeopleScope *sc : scopes )
+        {
+            if ( !sc ) continue;
+            float total = 0.0f;
+            for ( int i : sc->m_outfits )
+            {
+                const Outfit &o = d.m_outfits[static_cast<size_t>( i )];
+                if ( !o.m_traditional && suits( o, look.m_female, ctx ) ) total += o.m_share;
+            }
+            if ( total <= 0.0f ) continue;
+            float u = roll( 3 ) * total;
+            for ( int i : sc->m_outfits )
+            {
+                const Outfit &o = d.m_outfits[static_cast<size_t>( i )];
+                if ( o.m_traditional || !suits( o, look.m_female, ctx ) ) continue;
+                chosen = i;
+                if ( u < o.m_share ) break;
+                u -= o.m_share;
+            }
+            break;
+        }
+        // Nothing for this sex: the other one (a data file of only men's or only women's dress).
+        if ( chosen < 0 ) look.m_female = !look.m_female;
+    }
+    look.m_outfit = chosen;
+    Outfit fallback;
+    fallback.m_top = TopE::TSHIRT;
+    fallback.m_bottom = BottomE::TROUSERS;
+    const Outfit &o = chosen >= 0 ? d.m_outfits[static_cast<size_t>( chosen )] : fallback;
+    look.m_traditional = o.m_traditional;
+    look.m_top = o.m_top;
+    look.m_bottom = o.m_full == FullE::NONE && o.m_bottom == BottomE::NONE ? BottomE::TROUSERS : o.m_bottom;
+    look.m_full = o.m_full;
+    look.m_extras = o.m_extras;
+
+    // What the variant decides: tones, colours, headwear and load.
+    const uint64_t vh = hash64( static_cast<uint64_t>( chosen + 2 ) * 977 + variant * 31 + ( look.m_female ? 7 : 0 ) +
+                                ( ctx.m_winter ? 4001 : 0 ) + ( ctx.m_rain ? 9001 : 0 ) + ( ctx.m_rural ? 1301 : 0 ) );
+    auto           vroll = [&]( uint64_t k ) { return hashFloat( vh, k ); };
+    const PeopleScope *skins = scopes[0] && !scopes[0]->m_skin.empty()   ? scopes[0]
+                               : scopes[1] && !scopes[1]->m_skin.empty() ? scopes[1]
+                                                                         : scopes[2];
+    const PeopleScope *hairs = scopes[0] && !scopes[0]->m_hair.empty()   ? scopes[0]
+                               : scopes[1] && !scopes[1]->m_hair.empty() ? scopes[1]
+                                                                         : scopes[2];
+    look.m_skin = pickColor( skins ? skins->m_skin : std::vector<Color>(), vroll( 1 ), Color{ 214, 170, 140, 255 } );
+    look.m_hair = pickColor( hairs ? hairs->m_hair : std::vector<Color>(), vroll( 2 ), Color{ 52, 38, 28, 255 } );
+    if ( vroll( 3 ) < 0.12f ) look.m_hair = Color{ 176, 176, 178, 255 };
+    look.m_topColor = pickColor( o.m_topColors, vroll( 4 ), Color{ 110, 120, 140, 255 } );
+    look.m_bottomColor = pickColor( o.m_bottomColors, vroll( 5 ), Color{ 52, 60, 84, 255 } );
+    look.m_accent = pickColor( o.m_accentColors, vroll( 6 ), scaleColor( look.m_topColor, 0.7f ) );
+    look.m_headColor = pickColor( o.m_headColors, vroll( 7 ), scaleColor( look.m_topColor, 0.8f ) );
+    look.m_shoe = vroll( 8 ) < 0.5f ? Color{ 36, 32, 30, 255 } : Color{ 84, 62, 44, 255 };
+    look.m_longHair = look.m_female && vroll( 9 ) < 0.6f;
+    {
+        float u = vroll( 10 );
+        for ( const HeadChance &h : o.m_heads )
+        {
+            if ( u < h.m_chance )
+            {
+                look.m_head = h.m_head;
+                break;
+            }
+            u -= h.m_chance;
+        }
+    }
+    {
+        float u = vroll( 11 );
+        const float boost = ctx.m_rural ? 2.0f : 1.0f;
+        for ( const CarryChance &c : o.m_carries )
+        {
+            if ( u < c.m_chance * boost )
+            {
+                look.m_carry = c.m_carry;
+                break;
+            }
+            u -= c.m_chance * boost;
+        }
+    }
+    // The cold: sleeves, long legs, something on the head.
+    if ( ctx.m_winter && !o.m_traditional )
+    {
+        if ( look.m_top == TopE::TSHIRT || look.m_top == TopE::SLEEVELESS ) look.m_top = TopE::JACKET;
+        if ( look.m_bottom == BottomE::SHORTS ) look.m_bottom = BottomE::TROUSERS;
+        if ( ( look.m_top == TopE::SHIRT || look.m_top == TopE::JACKET ) && vroll( 12 ) < 0.5f ) look.m_top = TopE::COAT;
+        look.m_extras = static_cast<uint8_t>( look.m_extras | ExtraScarf );
+        if ( look.m_head == HeadE::NONE && vroll( 13 ) < 0.7f )
+            look.m_head = ctx.m_fleet == FleetE::EASTERN ? HeadE::USHANKA : HeadE::BEANIE;
+    }
+    if ( look.m_full == FullE::MONK ) look.m_head = HeadE::SHAVED;
+    // A load on the head leaves the hands free, an umbrella takes one.
+    if ( ctx.m_rain && roll( 5 ) < 0.65f )
+    {
+        look.m_umbrella = true;
+        if ( look.m_carry == CarryE::BASKET || look.m_carry == CarryE::BUNDLE || look.m_carry == CarryE::JAR ||
+             look.m_carry == CarryE::STICK || look.m_carry == CarryE::SHOPPING || look.m_carry == CarryE::JERRYCAN )
+            look.m_carry = CarryE::NONE;
+    }
+
+    look.m_key = hash64( static_cast<uint64_t>( look.m_top ) | static_cast<uint64_t>( look.m_bottom ) << 4 |
+                         static_cast<uint64_t>( look.m_full ) << 8 | static_cast<uint64_t>( look.m_extras ) << 12 |
+                         static_cast<uint64_t>( look.m_head ) << 20 | static_cast<uint64_t>( look.m_carry ) << 26 |
+                         static_cast<uint64_t>( look.m_umbrella ) << 30 | static_cast<uint64_t>( look.m_female ) << 31 |
+                         static_cast<uint64_t>( look.m_longHair ) << 32 );
+    for ( const Color &c : { look.m_skin, look.m_hair, look.m_topColor, look.m_bottomColor, look.m_accent,
+                             look.m_headColor, look.m_shoe } )
+        look.m_key = hash64( look.m_key ^ ( static_cast<uint64_t>( c.r ) << 16 | static_cast<uint64_t>( c.g ) << 8 | c.b ) );
+    return look;
+}
+
+void buildFigure( const Look &L, MeshBuilder &m )
+{
+    const bool  f = L.m_female;
+    const float shoulder = f ? 0.165f : 0.19f, hip = f ? 0.175f : 0.16f, depth = f ? 0.095f : 0.10f;
+    constexpr float HipY = 0.90f, ShoulderY = 1.41f, TopY = 1.46f;
+    const Color skin = L.m_skin, skinDark = scaleColor( L.m_skin, 0.88f );
+    const Color top = L.m_topColor, bot = L.m_bottomColor, acc = L.m_accent, white = { 232, 230, 222, 255 };
+    auto        V = []( float x, float y, float z ) { return Vector3{ x, y, z }; };
+    auto        box = [&]( float x, float y, float z, float hx, float hy, float hz, Color c )
+    { m.box( V( x, y, z ), V( hx, hy, hz ), c ); };
+    auto taper = [&]( Vector3 b, float hbx, float hbz, Vector3 t, float htx, float htz, Color c )
+    { m.taperedBox( b, Vector2{ hbx, hbz }, t, Vector2{ htx, htz }, c ); };
+    auto cyl = [&]( float x, float y, float z, float rb, float rt, float h, int n, Color c )
+    { m.cylinder( V( x, y, z ), rb, rt, h, n, c ); };
+    auto blob = [&]( float x, float y, float z, float rx, float ry, float rz, Color c, unsigned seed )
+    { m.blob( V( x, y, z ), V( rx, ry, rz ), c, seed, 0.1f ); };
+
+    // What the garments cover: the hem of the skirt-like lower garment, how far it flares, the sleeves.
+    float hem = 0.0f, hemR = 0.0f;
+    Color lower = bot, upper = top, sleeveColor = top;
+    int   sleeve = 2;   // 0 bare, 1 short, 2 long, 3 wide
+    bool  longHem = false;
+    switch ( L.m_full )
+    {
+    case FullE::ROBE: hem = 0.06f, hemR = 0.27f, lower = top; break;
+    case FullE::WIDEROBE: hem = 0.06f, hemR = 0.32f, lower = top, sleeve = 3; break;
+    case FullE::KIMONO: hem = 0.05f, hemR = 0.21f, lower = top, sleeve = 3; break;
+    case FullE::MONK: hem = 0.10f, hemR = 0.26f, lower = top, sleeve = 0; break;
+    case FullE::DRESS: hem = 0.48f, hemR = 0.30f, lower = top, sleeve = 1; break;
+    case FullE::LONGDRESS: hem = 0.10f, hemR = 0.33f, lower = top, sleeve = 1; break;
+    case FullE::HANBOK: hem = 0.06f, hemR = 0.37f, lower = bot; break;
+    case FullE::DIRNDL: hem = 0.36f, hemR = 0.30f, lower = bot, sleeve = 1, sleeveColor = white; break;
+    case FullE::SARI: hem = 0.06f, hemR = 0.21f, lower = bot, sleeve = 1; break;
+    case FullE::SHUKA: hem = 0.42f, hemR = 0.27f, lower = top, sleeve = 0; break;
+    case FullE::NONE:
+        switch ( L.m_top )
+        {
+        case TopE::TSHIRT: sleeve = 1; break;
+        case TopE::SLEEVELESS: sleeve = 0; break;
+        case TopE::PONCHO: sleeve = 0; break;
+        default: break;
+        }
+        switch ( L.m_bottom )
+        {
+        case BottomE::SKIRT: hem = 0.52f, hemR = 0.27f; break;
+        case BottomE::MIDISKIRT: hem = 0.34f, hemR = 0.28f; break;
+        case BottomE::LONGSKIRT: hem = 0.08f, hemR = 0.32f; break;
+        case BottomE::WRAP: hem = 0.07f, hemR = 0.19f; break;
+        case BottomE::KILT: hem = 0.50f, hemR = 0.24f; break;
+        default: break;
+        }
+        break;
+    }
+    longHem = hem > 0.0f && hem < 0.25f;
+
+    // The legs: coloured by what covers them, shoes at the foot, swinging about the hip.
+    Color legUp = skin, legLow = skin;
+    if ( longHem )
+        legUp = legLow = lower;
+    else if ( hem > 0.0f && L.m_bottom == BottomE::KILT && L.m_full == FullE::NONE )
+        legLow = scaleColor( acc, 0.85f );
+    else if ( hem > 0.0f )
+        legUp = legLow = skin;
+    else if ( L.m_bottom == BottomE::SHORTS )
+        legUp = bot, legLow = skin;
+    else
+        legUp = legLow = bot;
+    for ( int side = 0; side < 2; ++side )
+    {
+        const float sx = side == 0 ? -1.0f : 1.0f, x = sx * 0.085f;
+        const size_t first = m.vertexCount();
+        taper( V( x, 0.42f, 0.0f ), 0.052f, 0.056f, V( x, HipY + 0.02f, 0.0f ), 0.075f, 0.082f, legUp );
+        taper( V( x, 0.08f, 0.0f ), 0.046f, 0.05f, V( x, 0.44f, 0.0f ), 0.054f, 0.058f, legLow );
+        box( x, 0.045f, 0.03f, 0.052f, 0.045f, 0.11f, L.m_shoe );
+        m.tagLimb( first, longHem ? 4 + side : side, HipY );
+    }
+
+    // The torso and what hangs from it.
+    const bool wideTop = L.m_top == TopE::JACKET || L.m_top == TopE::COAT || L.m_extras & ExtraVest;
+    const float fat = wideTop ? 0.018f : 0.0f;
+    if ( L.m_full == FullE::HANBOK )
+    {
+        taper( V( 0, 1.10f, 0 ), hip * 0.9f, depth, V( 0, TopY, 0 ), shoulder, depth * 0.95f, upper );
+        cyl( 0, hem, 0, hemR, 0.13f, 1.20f - hem, 10, lower );
+        box( 0, 1.18f, depth + 0.012f, 0.025f, 0.12f, 0.006f, acc );
+    }
+    else if ( L.m_full == FullE::DIRNDL )
+    {
+        taper( V( 0, HipY, 0 ), hip, depth, V( 0, TopY, 0 ), shoulder, depth * 0.95f, white );
+        taper( V( 0, 1.0f, 0 ), hip * 0.95f + 0.01f, depth + 0.01f, V( 0, 1.30f, 0 ), shoulder * 0.8f, depth + 0.012f, upper );
+        cyl( 0, hem, 0, hemR, hip * 0.95f, 1.0f - hem, 10, lower );
+        box( 0, 0.70f, depth + 0.13f, hip * 0.9f, 0.31f, 0.012f, acc );   // the apron
+    }
+    else
+    {
+        taper( V( 0, HipY - 0.02f, 0 ), hip * 1.02f + fat, depth * 1.05f + fat, V( 0, TopY, 0 ), shoulder + fat,
+               depth * 0.95f + fat, upper );
+        if ( L.m_full == FullE::SARI )
+        {
+            // The blouse is short: the middle shows between it and the wrap.
+            taper( V( 0, 1.06f, 0 ), hip * 0.97f, depth * 0.98f, V( 0, 1.32f, 0 ), shoulder * 0.97f, depth * 0.98f, skin );
+            taper( V( 0, 1.30f, 0 ), shoulder * 0.99f, depth * 1.0f, V( 0, TopY, 0 ), shoulder + 0.003f, depth * 0.96f, upper );
+        }
+    }
+    if ( hem > 0.0f && L.m_full != FullE::HANBOK && L.m_full != FullE::DIRNDL )
+    {
+        const float cut = L.m_full == FullE::SHUKA ? 1.34f : 0.98f;
+        cyl( 0, hem, 0, hemR, hip * 1.0f, cut - hem, 10, lower );
+    }
+    // A coat or a tunic over trousers hangs to the knee or the thigh.
+    if ( L.m_full == FullE::NONE && ( L.m_top == TopE::COAT || L.m_top == TopE::TUNIC ) &&
+         ( L.m_bottom == BottomE::TROUSERS || L.m_bottom == BottomE::SHORTS || L.m_bottom == BottomE::WRAP ) )
+    {
+        const float h = L.m_top == TopE::COAT ? 0.50f : 0.62f;
+        cyl( 0, h, 0, L.m_top == TopE::COAT ? 0.23f : 0.2f, hip * 1.0f, 0.98f - h, 10, top );
+    }
+    if ( L.m_full == FullE::NONE && L.m_top == TopE::PONCHO )
+    {
+        cyl( 0, 0.74f, 0, 0.36f, 0.15f, 0.74f, 8, top );
+        box( 0, 1.40f, 0, 0.05f, 0.04f, 0.05f, skin );
+        // A band of the other colour round its hem.
+        cyl( 0, 0.74f, 0, 0.36f, 0.355f, 0.05f, 8, acc );
+    }
+    if ( L.m_bottom == BottomE::KILT && L.m_full == FullE::NONE )
+    {
+        for ( float h : { 0.58f, 0.68f, 0.78f } ) cyl( 0, h, 0, 0.215f + ( 0.78f - h ) * 0.1f, 0.2f, 0.035f, 10, scaleColor( acc, 0.7f ) );
+        box( 0, 0.74f, hemR * 0.6f, 0.05f, 0.07f, 0.02f, Color{ 60, 50, 40, 255 } );   // the sporran
+    }
+    if ( L.m_bottom == BottomE::WRAP && L.m_full == FullE::NONE )
+        box( 0.04f, 0.98f, hip + 0.02f, 0.05f, 0.05f, 0.02f, scaleColor( bot, 0.8f ) );   // the knot
+    if ( L.m_full == FullE::KIMONO || ( L.m_extras & ExtraSash ) )
+    {
+        const float h = L.m_full == FullE::KIMONO ? 0.2f : 0.07f;
+        cyl( 0, 0.97f, 0, hip + 0.035f, hip + 0.035f, h, 10, acc );
+        if ( L.m_full == FullE::KIMONO ) box( 0, 1.06f, -hip - 0.05f, 0.1f, 0.1f, 0.035f, acc );   // the bow
+    }
+    if ( L.m_extras & ExtraApron )
+        box( 0, 0.66f, depth + 0.07f, hip * 0.9f, 0.3f, 0.012f, acc );
+    if ( L.m_extras & ExtraBraces )
+        for ( float sx : { -1.0f, 1.0f } )
+        {
+            box( sx * 0.075f, 1.20f, depth + 0.012f, 0.018f, 0.27f, 0.006f, acc );
+            box( sx * 0.075f, 1.20f, -depth - 0.012f, 0.018f, 0.27f, 0.006f, acc );
+        }
+    if ( L.m_extras & ExtraVest )
+        taper( V( 0, 1.0f, 0 ), hip * 1.02f + 0.03f, depth * 1.05f + 0.03f, V( 0, 1.42f, 0 ), shoulder + 0.03f,
+               depth * 0.95f + 0.03f, acc );
+    if ( L.m_extras & ExtraShawl )
+        cyl( 0, 1.22f, 0, shoulder + 0.07f, shoulder - 0.03f, 0.24f, 8, acc );
+    if ( L.m_extras & ExtraScarf ) cyl( 0, 1.43f, 0, 0.1f, 0.095f, 0.08f, 8, acc );
+    if ( L.m_full == FullE::SARI )
+    {
+        // The end of the cloth over the left shoulder, across the chest and down the back.
+        m.tube( V( -0.14f, 1.47f, 0.0f ), V( 0.10f, 1.00f, depth + 0.045f ), 0.04f, 4, bot );
+        box( -0.12f, 1.12f, -depth - 0.02f, 0.075f, 0.36f, 0.012f, bot );
+    }
+    if ( L.m_full == FullE::SHUKA )
+    {
+        // A second cloth knotted on one shoulder, a bead collar.
+        blob( 0.15f, 1.42f, 0.0f, 0.07f, 0.06f, 0.07f, acc, 5 );
+        cyl( 0, 1.40f, 0, 0.14f, 0.12f, 0.03f, 8, Color{ 200, 80, 60, 255 } );
+        for ( float h : { 0.55f, 0.88f, 1.2f } ) cyl( 0, h, 0, 0.275f - ( h - 0.55f ) * 0.04f, 0.27f, 0.03f, 10, acc );
+    }
+    if ( L.m_full == FullE::MONK )
+    {
+        // The cloth over the left shoulder; the right one is bare.
+        box( -0.14f, 1.40f, 0.0f, 0.1f, 0.05f, depth + 0.03f, top );
+    }
+    if ( L.m_full == FullE::KIMONO ) box( 0, 1.40f, depth + 0.005f, 0.05f, 0.05f, 0.012f, white );   // the collar
+    if ( L.m_full == FullE::WIDEROBE || L.m_full == FullE::ROBE )
+        box( 0, 1.43f, depth + 0.006f, 0.05f, 0.05f, 0.01f, acc );   // the neckline's trim
+    if ( L.m_full == FullE::DIRNDL || L.m_top == TopE::TUNIC || L.m_full == FullE::HANBOK )
+        box( 0, TopY - 0.015f, depth * 0.96f, 0.05f, 0.025f, 0.008f, scaleColor( acc, 0.9f ) );
+
+    // The arms: sleeves and hands, swinging about the shoulder; the hand that holds something does not swing.
+    const bool holds = L.m_umbrella || L.m_carry == CarryE::SHOPPING || L.m_carry == CarryE::JERRYCAN ||
+                       L.m_carry == CarryE::STICK;
+    for ( int side = 0; side < 2; ++side )
+    {
+        const float sx = side == 0 ? -1.0f : 1.0f, x = sx * ( shoulder + 0.05f );
+        const size_t first = m.vertexCount();
+        const bool   bent = side == 1 && ( L.m_umbrella || L.m_carry == CarryE::STICK );
+        if ( bent )
+        {
+            // Out in front, the hand at the height of the chest.
+            const Vector3 hand = V( x - 0.03f, 1.08f, 0.2f );
+            m.tube( V( x, 1.38f, 0.0f ), hand, 0.045f, 5, sleeve == 0 ? skin : sleeveColor );
+            blob( hand.x, hand.y, hand.z, 0.04f, 0.04f, 0.04f, skin, 3 );
+        }
+        else
+        {
+            switch ( sleeve )
+            {
+            case 0: taper( V( x, 0.84f, 0 ), 0.038f, 0.038f, V( x, 1.40f, 0 ), 0.05f, 0.05f, skin ); break;
+            case 1:
+                taper( V( x, 1.14f, 0 ), 0.045f, 0.045f, V( x, 1.41f, 0 ), 0.056f, 0.056f, sleeveColor );
+                taper( V( x, 0.84f, 0 ), 0.037f, 0.037f, V( x, 1.15f, 0 ), 0.044f, 0.044f, skin );
+                break;
+            case 3:
+                taper( V( x * 1.1f, 0.74f, 0 ), 0.075f, 0.065f, V( x, 1.40f, 0 ), 0.058f, 0.056f, sleeveColor );
+                break;
+            default: taper( V( x, 0.86f, 0 ), 0.04f, 0.04f, V( x, 1.41f, 0 ), 0.055f, 0.055f, sleeveColor ); break;
+            }
+            if ( sleeve != 3 ) blob( x, 0.80f, 0.0f, 0.04f, 0.045f, 0.04f, skin, 4 );
+        }
+        if ( !( side == 1 && holds ) || bent ) m.tagLimb( first, side == 0 ? 2 : 3, ShoulderY );
+    }
+
+    // The head: neck, face, hair, headwear.
+    box( 0, 1.50f, 0, 0.04f, 0.05f, 0.04f, skin );
+    blob( 0, 1.63f, 0, 0.1f, 0.12f, 0.105f, skin, 6 );
+    box( 0, 1.615f, 0.105f, 0.014f, 0.02f, 0.02f, skinDark );
+    const HeadE hd = L.m_head;
+    const bool  covered = hd == HeadE::HEADSCARF || hd == HeadE::TURBAN || hd == HeadE::KEFFIYEH ||
+                         hd == HeadE::USHANKA || hd == HeadE::CHULLO || hd == HeadE::SHAVED || hd == HeadE::KUFI;
+    if ( !covered )
+    {
+        blob( 0, 1.70f, -0.012f, 0.108f, 0.075f, 0.112f, L.m_hair, 7 );
+        if ( L.m_longHair ) box( 0, 1.55f, -0.085f, 0.09f, 0.15f, 0.03f, L.m_hair );
+    }
+    const Color hc = L.m_headColor;
+    switch ( hd )
+    {
+    case HeadE::CAP:
+        cyl( 0, 1.715f, 0, 0.115f, 0.1f, 0.06f, 8, hc );
+        box( 0, 1.725f, 0.125f, 0.08f, 0.008f, 0.06f, scaleColor( hc, 0.85f ) );
+        break;
+    case HeadE::HAT:
+        cyl( 0, 1.72f, 0, 0.2f, 0.2f, 0.014f, 10, hc );
+        cyl( 0, 1.725f, 0, 0.11f, 0.095f, 0.1f, 8, hc );
+        break;
+    case HeadE::COWBOY:
+        cyl( 0, 1.72f, 0, 0.25f, 0.25f, 0.014f, 10, hc );
+        cyl( 0, 1.725f, 0, 0.105f, 0.09f, 0.115f, 8, hc );
+        cyl( 0, 1.73f, 0, 0.108f, 0.108f, 0.02f, 8, scaleColor( hc, 0.6f ) );
+        break;
+    case HeadE::BOWLER:
+        blob( 0, 1.755f, 0, 0.116f, 0.085f, 0.12f, hc, 8 );
+        cyl( 0, 1.725f, 0, 0.165f, 0.165f, 0.012f, 10, hc );
+        break;
+    case HeadE::BERET: blob( 0.03f, 1.77f, 0, 0.15f, 0.035f, 0.14f, hc, 9 ); break;
+    case HeadE::CONICAL: cyl( 0, 1.70f, 0, 0.28f, 0.0f, 0.15f, 12, hc ); break;
+    case HeadE::STRAW:
+        cyl( 0, 1.72f, 0, 0.27f, 0.27f, 0.012f, 12, hc );
+        cyl( 0, 1.724f, 0, 0.1f, 0.09f, 0.08f, 8, hc );
+        cyl( 0, 1.73f, 0, 0.102f, 0.102f, 0.018f, 8, acc );
+        break;
+    case HeadE::TURBAN:
+        blob( 0, 1.745f, 0, 0.125f, 0.085f, 0.13f, hc, 10 );
+        blob( 0, 1.69f, 0, 0.12f, 0.03f, 0.125f, scaleColor( hc, 0.85f ), 11 );
+        break;
+    case HeadE::HEADSCARF:
+        blob( 0, 1.68f, -0.012f, 0.115f, 0.105f, 0.118f, hc, 12 );
+        box( 0, 1.58f, -0.118f, 0.06f, 0.09f, 0.015f, hc );
+        break;
+    case HeadE::USHANKA:
+    case HeadE::CHULLO:
+        cyl( 0, 1.70f, 0, 0.122f, 0.105f, 0.1f, 8, hc );
+        for ( float sx : { -1.0f, 1.0f } ) box( sx * 0.118f, 1.63f, 0.0f, 0.018f, 0.07f, 0.065f, hd == HeadE::CHULLO ? acc : hc );
+        if ( hd == HeadE::CHULLO ) cyl( 0, 1.735f, 0, 0.115f, 0.112f, 0.025f, 8, acc );
+        break;
+    case HeadE::FEZ:
+        cyl( 0, 1.72f, 0, 0.085f, 0.07f, 0.1f, 8, hc );
+        box( 0.04f, 1.8f, 0.0f, 0.008f, 0.04f, 0.008f, Color{ 30, 30, 30, 255 } );
+        break;
+    case HeadE::KUFI: blob( 0, 1.715f, 0, 0.108f, 0.05f, 0.108f, hc, 13 ); break;
+    case HeadE::KEFFIYEH:
+        blob( 0, 1.69f, -0.012f, 0.116f, 0.1f, 0.12f, hc, 14 );
+        cyl( 0, 1.735f, 0, 0.118f, 0.118f, 0.022f, 8, Color{ 30, 30, 32, 255 } );
+        for ( float sx : { -1.0f, 1.0f } ) box( sx * 0.118f, 1.58f, 0.0f, 0.016f, 0.1f, 0.06f, hc );
+        break;
+    case HeadE::BEANIE: blob( 0, 1.72f, 0, 0.112f, 0.075f, 0.115f, hc, 15 ); break;
+    case HeadE::FLATCAP:
+        blob( 0, 1.74f, 0.015f, 0.12f, 0.04f, 0.125f, hc, 16 );
+        box( 0, 1.72f, 0.125f, 0.08f, 0.008f, 0.04f, scaleColor( hc, 0.85f ) );
+        break;
+    default: break;
+    }
+
+    // What is carried.
+    switch ( L.m_carry )
+    {
+    case CarryE::BAG:
+        box( 0.235f, 0.95f, 0.0f, 0.045f, 0.1f, 0.12f, scaleColor( acc, 0.9f ) );
+        m.tube( V( -0.14f, 1.46f, 0.0f ), V( 0.235f, 1.04f, 0.0f ), 0.016f, 4, scaleColor( acc, 0.7f ) );
+        break;
+    case CarryE::BACKPACK:
+        box( 0, 1.17f, -depth - 0.08f, 0.14f, 0.22f, 0.075f, scaleColor( acc, 0.9f ) );
+        break;
+    case CarryE::SHOPPING:
+        box( 0.3f, 0.66f, 0.03f, 0.06f, 0.1f, 0.05f, acc );
+        m.tube( V( 0.3f, 0.76f, 0.03f ), V( 0.28f, 0.82f, 0.03f ), 0.01f, 4, scaleColor( acc, 0.7f ) );
+        break;
+    case CarryE::JERRYCAN: box( 0.3f, 0.66f, 0.03f, 0.085f, 0.14f, 0.05f, Color{ 214, 184, 44, 255 } ); break;
+    case CarryE::BASKET:
+        cyl( 0, 1.73f, 0, 0.12f, 0.2f, 0.16f, 8, Color{ 156, 112, 62, 255 } );
+        blob( 0, 1.9f, 0, 0.17f, 0.07f, 0.17f, acc, 17 );
+        break;
+    case CarryE::BUNDLE:
+        blob( 0, 1.84f, 0, 0.22f, 0.15f, 0.18f, L.m_accent, 18 );
+        cyl( 0, 1.76f, 0, 0.1f, 0.1f, 0.04f, 8, Color{ 120, 90, 60, 255 } );
+        break;
+    case CarryE::JAR:
+        cyl( 0, 1.73f, 0, 0.07f, 0.1f, 0.05f, 8, Color{ 176, 100, 62, 255 } );
+        blob( 0, 1.86f, 0, 0.14f, 0.15f, 0.14f, Color{ 176, 100, 62, 255 }, 19 );
+        cyl( 0, 1.98f, 0, 0.06f, 0.07f, 0.06f, 8, Color{ 162, 90, 56, 255 } );
+        break;
+    case CarryE::STICK:
+        m.tube( V( 0.26f, 0.0f, 0.2f ), V( 0.26f, 1.5f, 0.2f ), 0.02f, 5, Color{ 110, 80, 52, 255 } );
+        break;
+    default: break;
+    }
+    if ( L.m_umbrella )
+    {
+        m.tube( V( 0.22f, 1.05f, 0.2f ), V( 0.22f, 2.0f, 0.2f ), 0.012f, 4, Color{ 40, 40, 44, 255 } );
+        static const Color umbrellas[] = { { 200, 50, 50, 255 }, { 40, 70, 150, 255 },  { 40, 40, 44, 255 },
+                                           { 220, 190, 50, 255 }, { 50, 130, 80, 255 }, { 210, 120, 40, 255 } };
+        cyl( 0.22f, 1.9f, 0.2f, 0.52f, 0.02f, 0.2f, 8, umbrellas[( top.r + top.g + top.b ) % 6] );
+    }
+}
+
+}   // namespace sunstreak

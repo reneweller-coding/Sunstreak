@@ -448,6 +448,13 @@ int MeshBuilder::tagWheels()
     return found;
 }
 
+void MeshBuilder::tagLimb( size_t first, int limb, float pivot )
+{
+    // Between a boat's bob (above -50) and a wheel (at or below -100): -52 less seven a limb, less three a metre.
+    const float code = -( 52.0f + 7.0f * static_cast<float>( limb ) + 3.0f * clampf( pivot, 0.0f, 1.6f ) );
+    for ( size_t v = first; v < m_uv2.size() / 2; ++v ) m_uv2[v * 2 + 1] = code;
+}
+
 void MeshBuilder::applyBob( float amount )
 {
     // A negative sway is the shader's sign for something afloat.

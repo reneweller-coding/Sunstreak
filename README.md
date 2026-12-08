@@ -132,6 +132,18 @@ What comes the other way flashes and honks at a car in its lane and keeps to its
 and fast is a CLOSE CALL (+1000, times the combo), meeting it a head-on crash. On DENSE it overtakes too, out in your
 half. The line down the middle is solid round tight bends and over crests.
 
+PEDESTRIANS (Settings: OFF, ON, CAN BE HIT; on at first) fills the towns and some country roads with people on foot,
+dressed as people are in their country (`data/people.txt`): dirndl and lederhosen in Bavaria, kimono in Japan, saris
+and kurtas in India, the shuka of the Maasai, ponchos and bowler hats in the Andes, kilts in Scotland, thobes and
+abayas in Arabia, ushankas in a Russian winter, and many more. They walk the pavements both ways, stand in twos and
+threes at the shop fronts, wait at the kerb of a zebra crossing and cross while your car is far off or standing, and
+hurry to the kerb when it comes. On the country roads of Africa, South Asia, Southeast Asia, Latin America and Arabia
+they walk along the verge, some with loads on their heads, and rarely elsewhere. About a tenth are out at night, fewer
+in the rain (with umbrellas), nobody in a storm or a sandstorm. With ON nobody is ever hit: a car that leaves the road
+onto a pavement or a verge makes them jump aside. With CAN BE HIT a car that reaches a person knocks them over: a dull
+thud, the combo gone and 2000 points off (never below zero), and with POLICE on a patrol car gives chase. Nothing
+rewards it. The autopilot and the assists brake for people on the road.
+
 Gamepads rumble on hits, crashes, landings, boosts and gear changes and buzz on kerbs and gravel (Settings >
 VIBRATION; on the Deck through Steam Input).
 
@@ -488,6 +500,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --look-back                   the camera looks back all the time (screenshots)
     --distance M                  start M metres down the road
     --oncoming N                  ONCOMING TRAFFIC for this run: 0 off, 1 light, 2 normal, 3 dense
+    --pedestrians N               PEDESTRIANS for this run: 0 off, 1 on, 2 can be hit
     --size WxH                    window size for this start
     --quit-after S --screenshot F quit after S seconds, saving a screenshot
     --mute                        no sound (test runs)
@@ -546,6 +559,9 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `climate.txt`: the climate of each place: twelve monthly mean temperatures and twelve monthly rain sums (NASA POWER
   30-year climatology, made by `world_data.py` in the WorldData tools); places without a line keep the seasons of their
   latitude.
+- `people.txt`: what people wear: the everyday clothes of the twelve regions of the world, the traditional dress of some
+  fifty countries and of some of their regions (with the share of the people who wear it), skin and hair tones, the
+  headwear and loads; the format is described at its top. The pedestrians are dressed from it.
 - `roads.txt`: each country's road customs: miles per hour, speed limit boards, toll plazas, speed cameras, number
   plates; how its roads are built and kept: quality, lane width, shoulders, kerbs, road studs, concrete, gravel; and
   how its traffic drives: how much of it (Numbeo's traffic index) and its ways (scooters, chaos, tractors, road trains);

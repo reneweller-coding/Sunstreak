@@ -8,6 +8,7 @@
 #include "Achievements.h"
 #include "Climate.h"
 #include "Phrases.h"
+#include "Season.h"
 #include "UiCommon.h"
 #include "VectorFont.h"
 
@@ -937,6 +938,7 @@ void Game::finishCrossing()
     const float density = m_traffic.m_density;
     m_traffic.reset( m_seed ^ static_cast<uint64_t>( s ), s );
     m_traffic.m_density = density;
+    m_pedestrians.reset( m_seed ^ static_cast<uint64_t>( s ), s );
     m_police.reset();
     m_passenger.reset();
     m_hero.reset();
@@ -1209,6 +1211,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
                  *m_track );
     m_traffic.reset( seed, startS );
     m_traffic.m_density = params.m_traffic < 0 ? 1.0f : static_cast<float>( params.m_traffic ) / 4.5f;
+    m_pedestrians.reset( seed, startS );
     m_police.reset();
     m_passenger.reset();
     m_hero.reset();
@@ -2232,6 +2235,41 @@ void Game::step( float h, const CarInput &in )
     m_traffic.m_oncoming = m_options.m_oncoming >= 0 ? m_options.m_oncoming : m_settings.m_oncoming;
     m_traffic.update( h, track, m_car, m_models, m_ev );
     {
+        // The people on foot: the street of this moment, the car among them.
+        const Environment &env = m_lastEnv;
+        PedestrianWorld    pw;
+        pw.m_dark = 1.0f - smoothstepf( -6.0f, 4.0f, env.m_sunElevation );
+        pw.m_rain = env.m_rain;
+        pw.m_snow = env.m_snow;
+        pw.m_storm = env.m_lightning > 0.2f || env.m_rain > 0.9f;
+        pw.m_sand = env.m_dust > 0.35f;
+        pw.m_winter = seasonAt( track.stageBiome( track.stageAt( m_car.m_s ) ), m_world.m_seasons.phaseAt( m_car.m_s ) ).m_winter;
+        m_pedestrians.m_ways.sync( m_world.chunks() );
+        m_pedestrians.update( h, track, m_car,
+                              static_cast<PedestriansE>( m_options.m_pedestrians >= 0 ? m_options.m_pedestrians : m_settings.m_pedestrians ),
+                              pw, m_pedEv );
+        if ( m_pedEv.m_hits > 0 )
+        {
+            // Run over: a dull thud, the combo and points gone, and the police after the car. No award, no counter.
+            m_car.m_speed *= 0.97f;
+            m_car.m_shake = std::max( m_car.m_shake, 0.25f );
+            m_audio.play( SfxE::BUMP, 0.5f + 0.4f * m_pedEv.m_thud );
+            if ( m_state == StateE::RACE && !m_demo )
+            {
+                m_combo = 1;
+                m_comboTimer = 0.0f;
+                m_score = std::max( 0.0, m_score - 2000.0 );
+                popup( "PEDESTRIAN HIT", "-2000  COMBO LOST", Red, 1.0f, 2.6f );
+                if ( m_settings.m_police && !m_setup.m_race && !m_timeUp &&
+                     m_police.dispatch( track, m_car.m_s, m_car.m_x, m_car.m_speed, m_models ) )
+                {
+                    popup( "POLICE", "PULL OVER!", Red, 1.0f, 2.4f );
+                    m_audio.play( SfxE::WARNING );
+                }
+            }
+        }
+    }
+    {
         // The police: a patrol car of the country now and then; too fast past it, a chase until caught or away.
         PoliceEvents pe;
         const bool enabled = m_settings.m_police && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp;
@@ -2933,6 +2971,13 @@ CarInput Game::autopilot( bool assist ) const
         if ( gap < 0.0 || gap > 25.0 + m_car.m_speed * 1.2 || c.m_swim ) continue;
         if ( dx < ( c.m_width + m_car.m_spec.m_width ) * 0.6f || tx < 1.5f )
             follow = std::min( follow, c.m_speed + static_cast<float>( gap ) * 0.35f - 3.0f );
+    }
+    {
+        // People crossing the road ahead: the hands on the wheel may not go round them either.
+        const double gap = m_pedestrians.onRoadAhead( m_car.m_s, m_car.m_x, 30.0 + 1.8 * m_car.m_speed ) -
+                           static_cast<double>( m_car.m_spec.m_length ) * 0.5;
+        if ( gap < 1.0e8 )
+            follow = std::min( follow, std::sqrt( 20.0f * std::max( 0.0f, static_cast<float>( gap ) - 8.0f ) ) );
     }
     for ( const Rival &r : m_race.m_rivals )
     {

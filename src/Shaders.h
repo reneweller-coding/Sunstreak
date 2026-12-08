@@ -32,6 +32,7 @@ uniform float wind;
 uniform vec2 swayOffset;
 uniform float objectShade;
 uniform float wheelRoll;
+uniform float pedStride;
 out vec3 vPos;
 out vec3 vNormal;
 out vec4 vColor;
@@ -54,6 +55,19 @@ void main()
         float cs = cos(a), sn = sin(a);
         vec2 d = lp.yz - axle;
         lp.yz = axle + vec2(d.x * cs - d.y * sn, d.x * sn + d.y * cs);
+        ln.yz = vec2(ln.y * cs - ln.z * sn, ln.y * sn + ln.z * cs);
+    }
+    else if (sway < -50.0 && sway > -100.0 && pedStride != 0.0)
+    {
+        // A walker's limb (MeshBuilder::tagLimb): a leg swings about the hip, an arm about the shoulder, the other way.
+        float u = -sway - 52.0;
+        float limb = floor(u / 7.0);
+        float pivot = (u - limb * 7.0) / 3.0;
+        float k = limb < 0.5 ? 1.0 : limb < 1.5 ? -1.0 : limb < 2.5 ? -0.8 : limb < 3.5 ? 0.8 : limb < 4.5 ? 0.4 : -0.4;
+        float a = pedStride * k;
+        float cs = cos(a), sn = sin(a);
+        vec2 d = lp.yz - vec2(pivot, 0.0);
+        lp.yz = vec2(pivot, 0.0) + vec2(d.x * cs - d.y * sn, d.x * sn + d.y * cs);
         ln.yz = vec2(ln.y * cs - ln.z * sn, ln.y * sn + ln.z * cs);
     }
     vec4 wp = model * vec4(lp, 1.0);

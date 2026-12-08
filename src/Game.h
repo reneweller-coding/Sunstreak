@@ -34,6 +34,7 @@
 #include "Spectacle.h"
 #include "Train.h"
 #include "Passenger.h"
+#include "Pedestrians.h"
 #include "Police.h"
 #include "Traffic.h"
 #include "World.h"
@@ -67,6 +68,7 @@ enum class SettingE
     BRAKE_ASSIST,   ///< help with the brakes
     DRIFT,          ///< drifting: off, only its look, or its look and feel
     ONCOMING,       ///< traffic coming the other way on roads of two directions: off, light, normal, dense
+    PEDESTRIANS,    ///< people on foot: off, on, can be hit
     COLOUR_BLIND,   ///< a palette for colour blindness
     TEXT_SIZE,      ///< larger text
     GEARS,          ///< automatic or manual
@@ -821,6 +823,8 @@ private:
     std::unique_ptr<Track> m_track;                ///< the road
     PlayerCar              m_car;                  ///< the player
     Traffic                m_traffic;              ///< the others
+    Pedestrians            m_pedestrians;          ///< the people on foot
+    PedestrianEvents       m_pedEv;                ///< what happened between the car and them this step
     Police                 m_police;               ///< the patrol car of the world tour
     Passenger              m_passenger;            ///< the hitchhiker of the moment
     LocalHero              m_hero;                 ///< the local hero of the moment

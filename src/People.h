@@ -1,0 +1,221 @@
+/**
+ * @file People.h
+ * @brief What people wear: the everyday clothes and the traditional dress of every region, country and part of a
+ *        country (data/people.txt), the look of one person drawn from them, and the low-poly figure built from a look.
+ *
+ * A look is everything the figure's mesh depends on; looks that are equal build the same mesh, so a renderer can keep
+ * one mesh per look. The figure faces +z, stands on y = 0 and is 1.72 m tall at scale 1; the limbs are tagged for the
+ * vertex shader (MeshBuilder::tagLimb), which swings them as the figure walks.
+ *
+ * @author Rene Weller
+ */
+#pragma once
+
+#include "Biome.h"
+#include "MeshBuilder.h"
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace sunstreak
+{
+
+/** @brief What is worn on the upper body. */
+enum class TopE : uint8_t
+{
+    NONE,         ///< nothing of its own (a full garment covers it)
+    TSHIRT,       ///< short sleeves
+    SHIRT,        ///< long sleeves, hip length
+    JACKET,       ///< long sleeves, a little wider
+    COAT,         ///< long sleeves, down to the knee
+    TUNIC,        ///< long sleeves, down to the thigh (a kurta, a smock)
+    SLEEVELESS,   ///< no sleeves
+    PONCHO,       ///< a cape with a hole for the head
+};
+
+/** @brief What is worn on the lower body. */
+enum class BottomE : uint8_t
+{
+    NONE,        ///< nothing of its own
+    TROUSERS,    ///< long legs
+    SHORTS,      ///< to the knee
+    SKIRT,       ///< to the knee, flared
+    MIDISKIRT,   ///< to the calf
+    LONGSKIRT,   ///< to the ankle
+    WRAP,        ///< a tube of cloth from the waist to the ankle (a sarong, a longyi)
+    KILT,        ///< to the knee, pleated and checked
+};
+
+/** @brief A garment that covers body and legs both. */
+enum class FullE : uint8_t
+{
+    NONE,        ///< none
+    ROBE,        ///< a long robe to the ankle (a thobe, a djellaba)
+    WIDEROBE,    ///< the same cut wide, with wide sleeves (a boubou, an agbada)
+    KIMONO,      ///< a kimono tied with a broad sash
+    MONK,        ///< a monk's robe, one shoulder bare, the head shaved
+    DRESS,       ///< a dress to the knee
+    LONGDRESS,   ///< a dress to the ankle
+    HANBOK,      ///< a short jacket over a full skirt from the chest
+    DIRNDL,      ///< a bodice, a blouse, a skirt and an apron
+    SARI,        ///< a wrapped cloth with a blouse, its end over the shoulder
+    SHUKA,       ///< a cloth wrapped round and tied at the shoulder
+};
+
+/** @brief What is worn on the head. */
+enum class HeadE : uint8_t
+{
+    NONE,        ///< bare head
+    CAP,         ///< a peaked cap
+    HAT,         ///< a hat with a brim
+    COWBOY,      ///< a cowboy hat
+    BOWLER,      ///< a bowler hat
+    BERET,       ///< a beret
+    CONICAL,     ///< a conical hat of straw or palm
+    STRAW,       ///< a wide straw hat
+    TURBAN,      ///< a turban
+    HEADSCARF,   ///< a cloth over the hair
+    USHANKA,     ///< a fur hat with flaps
+    CHULLO,      ///< a knitted hat with flaps
+    FEZ,         ///< a fez
+    KUFI,        ///< a skullcap
+    KEFFIYEH,    ///< a head cloth with its cord
+    BEANIE,      ///< a woollen cap
+    FLATCAP,     ///< a flat cap
+    SHAVED,      ///< a shaved head
+};
+
+/** @brief What is carried. */
+enum class CarryE : uint8_t
+{
+    NONE,       ///< nothing
+    BAG,        ///< a bag over the shoulder
+    BACKPACK,   ///< a backpack
+    SHOPPING,   ///< a shopping bag in one hand
+    BASKET,     ///< a basket on the head
+    BUNDLE,     ///< a bundle of cloth or wood on the head
+    JAR,        ///< a jar on the head
+    STICK,      ///< a staff in one hand
+    JERRYCAN,   ///< a can in one hand
+};
+
+constexpr uint8_t ExtraApron = 1;    ///< an apron
+constexpr uint8_t ExtraSash = 2;     ///< a sash round the waist
+constexpr uint8_t ExtraBraces = 4;   ///< braces over the shoulders
+constexpr uint8_t ExtraShawl = 8;    ///< a shawl over the shoulders
+constexpr uint8_t ExtraVest = 16;    ///< a waistcoat over the shirt
+constexpr uint8_t ExtraScarf = 32;   ///< a scarf round the neck
+
+/** @brief A garment of the data file with the chance that it is worn. */
+struct HeadChance
+{
+    HeadE m_head = HeadE::NONE;   ///< the headwear
+    float m_chance = 0.0f;        ///< the chance 0..1
+};
+
+/** @brief A load with the chance that it is carried. */
+struct CarryChance
+{
+    CarryE m_carry = CarryE::NONE;   ///< the load
+    float  m_chance = 0.0f;          ///< the chance 0..1
+};
+
+/** @brief One outfit of data/people.txt. */
+struct Outfit
+{
+    bool                     m_traditional = false;   ///< traditional dress (else everyday clothes)
+    float                    m_share = 1.0f;          ///< everyday: a weight; traditional: per cent of the people
+    uint8_t                  m_who = 0;               ///< 0 anyone, 1 men, 2 women
+    TopE                     m_top = TopE::NONE;      ///< the upper body
+    BottomE                  m_bottom = BottomE::NONE;   ///< the lower body
+    FullE                    m_full = FullE::NONE;       ///< or a garment for both
+    uint8_t                  m_extras = 0;               ///< Extra* bits
+    std::vector<HeadChance>  m_heads;                    ///< headwear and its chances
+    std::vector<CarryChance> m_carries;                  ///< loads and their chances
+    std::vector<Color>       m_topColors;                ///< what the top or the full garment may be
+    std::vector<Color>       m_bottomColors;             ///< the lower garment
+    std::vector<Color>       m_accentColors;             ///< the sash, the apron, the trim
+    std::vector<Color>       m_headColors;               ///< the headwear
+    uint8_t                  m_when = 0;                 ///< 0 always, 1 in winter, 2 not in winter, 3 in rain
+};
+
+/** @brief Where and when a person is: what decides what they wear. */
+struct LookContext
+{
+    FleetE      m_fleet = FleetE::EUROPE;   ///< the region of the world
+    const char *m_country = nullptr;        ///< the country (BiomeDef::m_country)
+    const char *m_region = nullptr;         ///< the state or province (BiomeDef::m_region)
+    bool        m_winter = false;           ///< cold: snow lies or falls
+    bool        m_rain = false;             ///< it rains: an umbrella is up
+    bool        m_rural = false;            ///< on a country road (loads are carried more often)
+};
+
+/** @brief One person's look: everything their figure's mesh depends on. */
+struct Look
+{
+    uint64_t m_key = 0;                      ///< equal for equal looks
+    bool     m_female = false;               ///< a woman's build
+    bool     m_longHair = false;             ///< long hair
+    TopE     m_top = TopE::NONE;             ///< the upper body
+    BottomE  m_bottom = BottomE::TROUSERS;   ///< the lower body
+    FullE    m_full = FullE::NONE;           ///< a garment for both
+    uint8_t  m_extras = 0;                   ///< Extra* bits
+    HeadE    m_head = HeadE::NONE;           ///< headwear
+    CarryE   m_carry = CarryE::NONE;         ///< the load
+    bool     m_umbrella = false;             ///< an umbrella is up
+    Color    m_skin{};                       ///< the skin
+    Color    m_hair{};                       ///< the hair
+    Color    m_topColor{};                   ///< the upper body or the full garment
+    Color    m_bottomColor{};                ///< the lower body
+    Color    m_accent{};                     ///< the trim
+    Color    m_headColor{};                  ///< the headwear
+    Color    m_shoe{};                       ///< the shoes
+    bool     m_traditional = false;          ///< dressed in the traditional way
+    int      m_outfit = -1;                  ///< the outfit of the data (-1: none)
+};
+
+/**
+ * @brief How many lines of data/people.txt were wrong (a line that does not parse, a country or a region that is none).
+ * @return the number
+ */
+int peopleErrors();
+
+/**
+ * @brief How many outfits the data file holds.
+ * @return the number
+ */
+int peopleOutfitCount();
+
+/**
+ * @brief How many everyday outfits a region of the world has of its own.
+ * @param[in] fleet  the region
+ * @return the number
+ */
+int peopleEveryday( FleetE fleet );
+
+/**
+ * @brief The outfit of the data by its number.
+ * @param[in] index  0..peopleOutfitCount()-1
+ * @return the outfit
+ */
+const Outfit &peopleOutfit( int index );
+
+/**
+ * @brief Picks a person's look: their sex, an outfit (traditional with the data's share, else everyday), their colours,
+ *        what they wear on the head and carry. Equal seeds in equal places give equal looks, and only a few variants
+ *        (the seed's lowest three bits) per outfit exist, so the meshes can be shared.
+ * @param[in] ctx   where and when
+ * @param[in] seed  the person's number
+ * @return the look
+ */
+Look pickLook( const LookContext &ctx, uint64_t seed );
+
+/**
+ * @brief Builds a person's figure.
+ * @param[in]  look  the look
+ * @param[out] mesh  the triangles (appended): the figure faces +z and stands on y = 0, 1.72 m tall
+ */
+void buildFigure( const Look &look, MeshBuilder &mesh );
+
+}   // namespace sunstreak

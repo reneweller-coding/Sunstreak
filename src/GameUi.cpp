@@ -143,7 +143,7 @@ const char *Game::settingLabel( SettingE item ) const
     static const char *labels[] = { "PROFILE",        "DISPLAY",    "3D RESOLUTION", "SHADOWS",      "VSYNC",
                                     "FRAME LIMIT",    "DIFFICULTY", "SCENERY",       "TIME OF DAY",  "WEATHER",
                                     "SEASONS",        "POLICE",     "STEER ASSIST",  "BRAKE ASSIST", "DRIFT",
-                                    "ONCOMING TRAFFIC", "COLOUR BLIND",
+                                    "ONCOMING TRAFFIC", "PEDESTRIANS", "COLOUR BLIND",
                                     "TEXT SIZE",      "GEARS",      "SPEEDOMETER",   "CAMERA",       "SPEED BLUR",
                                     "VIBRATION",      "MUSIC",      "EFFECTS",       "RADIO",        "RESET SETTINGS",
                                     "ERASE PROGRESS", "BACK" };
@@ -204,6 +204,11 @@ std::string Game::settingValue( SettingE item ) const
     {
         static const char *amounts[] = { "OFF", "LIGHT", "NORMAL", "DENSE" };
         return amounts[std::clamp( m_settings.m_oncoming, 0, 3 )];
+    }
+    case SettingE::PEDESTRIANS:
+    {
+        static const char *modes[] = { "OFF", "ON", "CAN BE HIT" };
+        return modes[std::clamp( m_settings.m_pedestrians, 0, 2 )];
     }
     case SettingE::COLOUR_BLIND: return m_settings.m_colourBlind ? "ON" : "OFF";
     case SettingE::TEXT_SIZE:
@@ -307,6 +312,7 @@ void Game::changeSetting( SettingE item, int dir )
     case SettingE::BRAKE_ASSIST: m_settings.m_brakeAssist = !m_settings.m_brakeAssist; break;
     case SettingE::DRIFT: m_settings.m_drift = ( m_settings.m_drift + 3 + dir ) % 3; break;
     case SettingE::ONCOMING: m_settings.m_oncoming = ( m_settings.m_oncoming + 4 + dir ) % 4; break;
+    case SettingE::PEDESTRIANS: m_settings.m_pedestrians = ( m_settings.m_pedestrians + 3 + dir ) % 3; break;
     case SettingE::COLOUR_BLIND:
         m_settings.m_colourBlind = !m_settings.m_colourBlind;
         setColourBlind( m_settings.m_colourBlind );
@@ -1021,6 +1027,7 @@ void Game::draw()
     in.m_car = m_carIndex;
     in.m_paint = m_paintIndex;
     in.m_traffic = &m_traffic;
+    in.m_pedestrians = m_state == StateE::REPLAY ? nullptr : &m_pedestrians;
     in.m_particles = &m_particles;
     in.m_env = sceneEnvironment( m_car.m_s + 30.0 );
     m_lastEnv = in.m_env;
@@ -2351,6 +2358,7 @@ void Game::viewerScene( SceneInput &in, CameraView &cam )
     in.m_world = nullptr;
     in.m_player = nullptr;
     in.m_traffic = nullptr;
+    in.m_pedestrians = nullptr;
     in.m_particles = nullptr;
     in.m_cars.clear();
     in.m_police.clear();
@@ -2516,6 +2524,7 @@ void Game::crossingScene( SceneInput &in, CameraView &cam )
     in.m_world = nullptr;
     in.m_player = nullptr;
     in.m_traffic = nullptr;
+    in.m_pedestrians = nullptr;
     in.m_particles = nullptr;
     in.m_cars.clear();
     in.m_police.clear();

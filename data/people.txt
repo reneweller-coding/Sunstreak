@@ -1,0 +1,313 @@
+# What people wear. The pedestrians of the towns and the country roads (src/Pedestrians.cpp) are dressed from this file:
+# the everyday clothes of every region of the world, the traditional dress of its countries and of some of their
+# regions, and the skin and hair tones of the people who live there.
+#
+#   outfit SCOPE | KIND | SHARE | WHO | GARMENTS | HEAD | CARRY | COLOURS [| WHEN]
+#   skin SCOPE | RRGGBB RRGGBB ...
+#   hair SCOPE | RRGGBB RRGGBB ...
+#
+# SCOPE says where it holds: fleet:NAME (the twelve regions of the world of data/countries.txt: EUROPE, NORTH_AMERICA,
+# BRITISH, LATIN, SOUTH_ASIA, SOUTHEAST_ASIA, EAST_ASIA, OCEANIA, AFRICA, ARABIA, EASTERN, ISLANDS), country:NAME (the
+# countries of data/countries.txt) or region:COUNTRY/REGION (a state or province the places name, such as
+# region:GERMANY/BAVARIA). Several names after one colon, separated by commas, make several scopes with the same line.
+# A person is dressed from the most particular scope that has something that suits them: the region, else the country,
+# else the region of the world. Skin and hair tones come the same way.
+#
+# KIND is everyday or traditional. SHARE: for everyday clothes a weight against the other everyday lines of the scope;
+# for traditional dress the per cent of the people (of the men or of the women if WHO says so) who wear it. The rest
+# wear everyday clothes. A scope's traditional dress is looked up before its everyday clothes; the first scope that
+# has any decides, so a region that names its dress replaces what its country says of it.
+# WHO is any, m (men) or f (women).
+#
+# GARMENTS are words, in any order: one of tshirt shirt jacket coat tunic sleeveless poncho for the upper body, one of
+# trousers shorts skirt midiskirt longskirt wrap kilt for the lower body (or, instead of both, one of robe widerobe
+# kimono monk dress longdress hanbok dirndl sari shuka), and any of apron sash braces shawl vest scarf. robe is a long
+# narrow robe (a thobe, a djellaba, an ao dai), widerobe the same cut wide with wide sleeves (a boubou, an agbada),
+# wrap a tube of cloth from the waist to the ankle (a sarong, a longyi, a lungi, a kitenge), shuka a cloth wrapped round
+# and knotted at the shoulder, poncho a cape or a blanket, coat a long jacket to the knee, tunic a long shirt to the thigh.
+#
+# HEAD lists what is worn on the head with its chance, "cap:0.2 hat:0.1" (or - for a bare head): cap hat cowboy bowler
+# beret conical straw turban headscarf ushanka chullo fez kufi keffiyeh beanie flatcap shaved. CARRY lists loads the
+# same way: bag backpack shopping basket bundle jar stick jerrycan (basket, bundle and jar ride on the head; loads are
+# carried twice as often by people on country roads).
+#
+# COLOURS: top=, bottom=, accent=, head= each a comma list of RRGGBB colours to choose from (accent: the sash, the apron,
+# the trim, the second cloth; for dirndl the bodice is top=, the skirt bottom=, the apron accent=). WHEN, optional:
+# winter (only when it is cold: snow lies or falls), warm (only when it is not) or rain. In the cold everyday clothes
+# get sleeves and long legs, a scarf and a hat by themselves.
+#
+# Dress is described the way the people themselves wear it, plainly: the traditional lines are for the days and the
+# places where it is worn, not a costume the whole country wears.
+
+# EUROPE
+skin fleet:EUROPE | F2CFAE EAC09C E0B08A D2A07C C8936E A8744F
+hair fleet:EUROPE | 1E1A18 2E2218 4A3420 5E4026 8A6A3A C8A860 A8582E
+outfit fleet:EUROPE | everyday | 24 | any | tshirt trousers | cap:0.07 | bag:0.1 backpack:0.1 shopping:0.08 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EUROPE | everyday | 16 | any | shirt trousers | flatcap:0.06 | bag:0.1 shopping:0.1 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EUROPE | everyday | 16 | any | jacket trousers | flatcap:0.05 hat:0.03 | bag:0.1 backpack:0.06 | top=3A4A5A,5A3A3A,2A2A30,6A6A5A,8A3A3A bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EUROPE | everyday | 12 | f | shirt skirt | - | bag:0.2 shopping:0.1 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,7A5A4A,5A3A5A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EUROPE | everyday | 12 | f | dress | - | bag:0.2 | top=C85A5A,5A7AB0,E8D8C8,6A9A6A,A87AB8,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EUROPE | everyday | 8 | any | tshirt shorts | cap:0.12 | backpack:0.15 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,8A8A7A,6A5A44 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A | warm
+outfit fleet:EUROPE | everyday | 6 | any | coat trousers | flatcap:0.08 | bag:0.1 | top=3A3A40,5A4A3A,2A3A4A bottom=2A2A30,3A3A44,1E1E24 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+
+# NORTH AMERICA
+skin fleet:NORTH_AMERICA | F2CFAE EAC09C D2A07C C8936E A8744F 8A5A3C 6A4028
+hair fleet:NORTH_AMERICA | 1E1A18 2E2218 4A3420 5E4026 8A6A3A C8A860 A8582E
+outfit fleet:NORTH_AMERICA | everyday | 26 | any | tshirt trousers | cap:0.2 | backpack:0.15 bag:0.08 shopping:0.08 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,5A6A8A,8A8A7A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:NORTH_AMERICA | everyday | 16 | any | tshirt shorts | cap:0.25 | backpack:0.12 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,8A8A7A,6A5A44,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A | warm
+outfit fleet:NORTH_AMERICA | everyday | 16 | any | jacket trousers | cap:0.15 beanie:0.04 | backpack:0.12 bag:0.08 | top=3A4A5A,6A3A3A,2A2A30,4A6A4A,8A8A8A bottom=3A4A6A,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:NORTH_AMERICA | everyday | 14 | f | tshirt skirt | cap:0.08 | bag:0.2 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=3A4A6A,2A2A30,8A6A5A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:NORTH_AMERICA | everyday | 10 | f | dress | - | bag:0.2 | top=C85A5A,5A7AB0,E8D8C8,6A9A6A,A87AB8 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:NORTH_AMERICA | everyday | 10 | any | shirt trousers | cap:0.1 | bag:0.1 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+
+# BRITISH (England, Wales, Scotland, Ireland, Malta)
+skin fleet:BRITISH | F2CFAE EAC09C E0B08A D2A07C C8936E
+hair fleet:BRITISH | 1E1A18 2E2218 4A3420 5E4026 8A6A3A C8A860 A8582E
+outfit fleet:BRITISH | everyday | 22 | any | tshirt trousers | cap:0.05 | bag:0.1 backpack:0.08 shopping:0.08 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:BRITISH | everyday | 18 | any | jacket trousers | flatcap:0.1 | bag:0.1 | top=3A4A5A,5A4A3A,2A2A30,4A5A4A bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:BRITISH | everyday | 14 | any | coat trousers | flatcap:0.08 | bag:0.1 shopping:0.1 | top=2A2A30,4A3A2A,3A4A5A,6A6A5A bottom=2A2A30,3A3A44,1E1E24 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:BRITISH | everyday | 14 | f | shirt skirt | - | bag:0.2 shopping:0.1 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,5A3A4A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:BRITISH | everyday | 12 | f | dress | - | bag:0.2 | top=C85A5A,5A7AB0,E8D8C8,6A9A6A,A87AB8 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:BRITISH | everyday | 8 | any | tshirt shorts | cap:0.1 | backpack:0.1 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,8A8A7A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A | warm
+
+# LATIN AMERICA
+skin fleet:LATIN | E8B890 D8A878 C68E6A B87E58 A06A44 8A5A3C 6A4028
+hair fleet:LATIN | 16120F 1E1A18 2A2018 4A3420
+outfit fleet:LATIN | everyday | 26 | any | tshirt trousers | cap:0.14 hat:0.05 | bag:0.1 backpack:0.1 shopping:0.1 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,E8E4D8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:LATIN | everyday | 18 | any | shirt trousers | hat:0.12 cap:0.06 | bag:0.1 shopping:0.1 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:LATIN | everyday | 14 | f | shirt skirt | - | bag:0.15 shopping:0.15 basket:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=3A4A6A,6A3A4A,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:LATIN | everyday | 12 | f | dress | - | bag:0.15 shopping:0.1 | top=D8402A,E8A030,2A8AC8,3AA860,F2B8C0,E8E4D8 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:LATIN | everyday | 10 | any | tshirt shorts | cap:0.15 | - | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=3A4A6A,8A8A7A,6A5A44 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A | warm
+outfit fleet:LATIN | everyday | 6 | any | jacket trousers | - | bag:0.1 | top=3A4A5A,6A3A3A,2A2A30 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+
+# SOUTH ASIA
+skin fleet:SOUTH_ASIA | D2A070 C48E60 B07A50 9A6840 8A5A3C 6A4228
+hair fleet:SOUTH_ASIA | 16120F 1E1A18 2A2018
+outfit fleet:SOUTH_ASIA | everyday | 20 | m | shirt trousers | cap:0.05 | bag:0.1 shopping:0.1 | top=E8E4D8,5A8AA8,C8B890,8A9A8A,A8A8C8 bottom=3A4A6A,2A2A30,6A5A44 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:SOUTH_ASIA | everyday | 14 | m | tunic trousers | kufi:0.2 turban:0.06 | bag:0.08 | top=E8E4D8,5A8AA8,C8D8E8,A89870,6A9A7A bottom=ECE8DC,F2F0E8,E4E0D0 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:SOUTH_ASIA | everyday | 8 | m | tshirt trousers | cap:0.1 | - | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:SOUTH_ASIA | everyday | 18 | f | sari | - | bag:0.1 basket:0.04 jar:0.04 | top=E8C8A0,C84A6A,2A5A8A,E8E0D0,8A3A5A bottom=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,A83A5A,2A8A6A accent=E8C040,E0D8C0,C8A030
+outfit fleet:SOUTH_ASIA | everyday | 16 | f | tunic trousers shawl | - | bag:0.12 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,5A8AC8,8A4AA0 bottom=E8E4D8,2A5A7A,5A3A5A,C8A8A0 accent=E8E4D8,C84A6A,F0D040
+outfit fleet:SOUTH_ASIA | everyday | 4 | m | shirt wrap | - | - | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=5A7A9A,8A4A3A,3A6A5A,7A7A5A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+
+# SOUTHEAST ASIA
+skin fleet:SOUTHEAST_ASIA | E0B888 D2A878 C49464 B07A50 9A6840
+hair fleet:SOUTHEAST_ASIA | 16120F 1E1A18 2A2018
+outfit fleet:SOUTHEAST_ASIA | everyday | 28 | any | tshirt trousers | cap:0.12 conical:0.04 | bag:0.1 shopping:0.1 basket:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,E8E4D8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:SOUTHEAST_ASIA | everyday | 16 | any | shirt trousers | cap:0.08 conical:0.06 | bag:0.1 basket:0.05 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:SOUTHEAST_ASIA | everyday | 14 | f | shirt skirt | conical:0.05 | bag:0.12 basket:0.06 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=3A4A6A,6A3A4A,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:SOUTHEAST_ASIA | everyday | 12 | f | dress | - | bag:0.12 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,E8E4D8 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:SOUTHEAST_ASIA | everyday | 12 | any | tshirt shorts | cap:0.15 conical:0.05 | bag:0.08 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=3A4A6A,8A8A7A,6A5A44 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A | warm
+
+# EAST ASIA
+skin fleet:EAST_ASIA | F0D8B8 E8C8A0 E0BC94 D2A878
+hair fleet:EAST_ASIA | 16120F 1E1A18 2A2018
+outfit fleet:EAST_ASIA | everyday | 22 | any | tshirt trousers | cap:0.08 | bag:0.1 backpack:0.1 shopping:0.08 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EAST_ASIA | everyday | 20 | any | jacket trousers | flatcap:0.04 | bag:0.12 backpack:0.06 | top=2A2A30,3A3A44,5A4A3A,3A4A5A,8A8A8A bottom=2A2A30,3A3A44,1E1E24 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EAST_ASIA | everyday | 14 | f | shirt skirt | - | bag:0.2 shopping:0.08 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,E8E4D8 bottom=3A4A6A,2A2A30,6A4A4A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EAST_ASIA | everyday | 12 | f | dress | - | bag:0.2 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,E8E4D8 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EAST_ASIA | everyday | 8 | any | tshirt shorts | cap:0.12 | backpack:0.12 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,8A8A7A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A | warm
+
+# OCEANIA
+skin fleet:OCEANIA | F2CFAE EAC09C E0B08A D2A07C C8936E A8744F 8A5A3C 6A4028
+hair fleet:OCEANIA | 1E1A18 2E2218 4A3420 5E4026 8A6A3A C8A860 A8582E
+outfit fleet:OCEANIA | everyday | 28 | any | tshirt shorts | cap:0.2 straw:0.06 | backpack:0.1 bag:0.08 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,8A8A7A,6A5A44,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A | warm
+outfit fleet:OCEANIA | everyday | 22 | any | tshirt trousers | cap:0.15 | backpack:0.1 bag:0.08 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:OCEANIA | everyday | 14 | any | shirt trousers | hat:0.18 cowboy:0.08 | bag:0.1 | top=5A8AA8,C8B890,E8E4D8,8A9A6A bottom=6A5A44,3A4A6A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:OCEANIA | everyday | 14 | f | dress | straw:0.08 | bag:0.15 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,E8E4D8 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:OCEANIA | everyday | 8 | any | jacket trousers | beanie:0.05 | bag:0.1 | top=3A4A5A,6A3A3A,2A2A30 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+
+# AFRICA
+skin fleet:AFRICA | 8A5A3C 7A4A2E 6A4028 5A3420 4A2A1A
+hair fleet:AFRICA | 16120F 1E1A18
+outfit fleet:AFRICA | everyday | 24 | any | tshirt trousers | cap:0.12 | bag:0.08 basket:0.06 bundle:0.06 jerrycan:0.04 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,E8E4D8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:AFRICA | everyday | 16 | m | shirt trousers | cap:0.08 hat:0.04 | bag:0.08 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:AFRICA | everyday | 14 | f | shirt wrap | headscarf:0.35 | basket:0.1 bundle:0.1 jar:0.06 bag:0.08 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=C83A2A,2A5AA8,3A8A5A,D8A030,8A4AC8,E8A030 accent=D8A030,E8E4D8,C83A2A head=C83A2A,2A5AA8,D8A030,3A8A5A
+outfit fleet:AFRICA | everyday | 12 | f | dress | headscarf:0.15 | bag:0.1 basket:0.06 bundle:0.06 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 accent=D8A030,E8E4D8 head=C83A2A,2A5AA8,D8A030
+outfit fleet:AFRICA | everyday | 10 | any | tshirt shorts | cap:0.1 | jerrycan:0.06 bundle:0.05 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,8A8A7A,6A5A44 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A | warm
+outfit fleet:AFRICA | everyday | 6 | f | tshirt skirt | headscarf:0.2 | basket:0.08 bundle:0.06 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=3A4A6A,6A3A4A,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+
+# ARABIA
+skin fleet:ARABIA | E0B488 D2A070 C48E60 B07A50 9A6840
+hair fleet:ARABIA | 16120F 1E1A18 2A2018
+outfit fleet:ARABIA | everyday | 24 | m | shirt trousers | cap:0.05 | bag:0.1 shopping:0.08 | top=E8E4D8,5A8AA8,C8B890,8A9A8A bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:ARABIA | everyday | 14 | m | tshirt trousers | cap:0.08 | bag:0.08 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:ARABIA | everyday | 12 | m | robe | keffiyeh:0.35 kufi:0.2 | - | top=ECE8DC,F2F0E8 accent=8A3A3A,3A3A3A head=ECE8DC,C83A2A
+outfit fleet:ARABIA | everyday | 14 | f | coat trousers | headscarf:0.6 | bag:0.2 | top=2A2A30,5A4A3A,3A4A5A,6A3A4A,8A8A7A bottom=2A2A30,3A3A44,1E1E24 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=2A2A30,E8E4D8,6A3A4A,3A4A5A
+outfit fleet:ARABIA | everyday | 10 | f | longdress | headscarf:0.85 | bag:0.15 | top=2A2A30,3A3A44 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=2A2A30,3A3A44
+outfit fleet:ARABIA | everyday | 8 | f | shirt skirt | headscarf:0.3 | bag:0.2 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,E8E4D8 bottom=3A4A6A,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=E8E4D8,F2B8C0,B8D8F0
+
+# EASTERN EUROPE AND CENTRAL ASIA
+skin fleet:EASTERN | F2CFAE EAC09C E0B08A D2A07C C8936E
+hair fleet:EASTERN | 1E1A18 2E2218 4A3420 5E4026 8A6A3A C8A860 A8582E
+outfit fleet:EASTERN | everyday | 22 | any | jacket trousers | flatcap:0.08 cap:0.06 | bag:0.1 shopping:0.1 | top=3A4A5A,5A4A3A,2A2A30,4A5A4A,6A6A5A bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EASTERN | everyday | 20 | any | tshirt trousers | cap:0.08 | bag:0.1 backpack:0.06 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EASTERN | everyday | 14 | f | shirt skirt | headscarf:0.1 | bag:0.2 shopping:0.15 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,5A3A4A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=C85A5A,5A7AB0,E8D8C8
+outfit fleet:EASTERN | everyday | 12 | f | dress | headscarf:0.1 | bag:0.2 | top=C85A5A,5A7AB0,E8D8C8,6A9A6A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=C85A5A,5A7AB0,E8D8C8
+outfit fleet:EASTERN | everyday | 10 | any | coat trousers | flatcap:0.1 | bag:0.1 shopping:0.1 | top=3A3A40,5A4A3A,2A3A4A,4A4A4A bottom=2A2A30,3A3A44,1E1E24 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:EASTERN | everyday | 40 | any | coat trousers | ushanka:0.75 beanie:0.1 | bag:0.1 shopping:0.1 | top=3A3A40,5A4A3A,2A3A4A,4A4A4A,6A3A3A bottom=2A2A30,3A3A44,1E1E24 accent=8A8A8A,A8A8A8,C8C8C8 head=6A6A6A,8A7A6A,4A3A2A,3A3A3A | winter
+outfit fleet:EASTERN | everyday | 20 | f | coat skirt | headscarf:0.25 ushanka:0.4 | bag:0.1 shopping:0.15 | top=6A3A3A,2A3A4A,5A4A3A,4A4A4A bottom=2A2A30,3A3A44 accent=C8C8C8,A8A8A8 head=C85A5A,6A8AB0,8A8A8A | winter
+
+# ISLANDS (the Caribbean, the Pacific, Guyana and Suriname)
+skin fleet:ISLANDS | E0B488 C68E6A B07A50 9A6840 8A5A3C 6A4028
+hair fleet:ISLANDS | 16120F 1E1A18 2A2018
+outfit fleet:ISLANDS | everyday | 26 | any | tshirt shorts | cap:0.15 straw:0.08 | bag:0.08 bundle:0.03 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,E8E4D8 bottom=3A4A6A,8A8A7A,6A5A44,2A8AC8 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:ISLANDS | everyday | 20 | any | tshirt trousers | cap:0.1 | bag:0.08 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:ISLANDS | everyday | 16 | f | dress | straw:0.1 | bag:0.12 basket:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,E8E4D8 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:ISLANDS | everyday | 12 | m | shirt trousers | straw:0.12 | bag:0.08 | top=E8E4D8,5A8AA8,C8B890 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+outfit fleet:ISLANDS | everyday | 10 | f | shirt skirt | straw:0.08 | bag:0.12 basket:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 bottom=3A4A6A,6A3A4A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A
+
+# GERMANY AND AUSTRIA: dirndl and lederhosen (Bavaria and Tyrol), the Black Forest
+outfit region:GERMANY/BAVARIA | traditional | 9 | f | dirndl | - | bag:0.1 | top=2A5A3A,6A2A3A,2A4A7A,3A3A5A,7A3A3A bottom=3A5A8A,6A2A3A,2A5A3A,7A5A8A,4A4A4A accent=E8E4D8,C8A8D8,E8C8C0,3A3A5A
+outfit region:GERMANY/BAVARIA | traditional | 8 | m | shirt shorts braces | hat:0.55 | backpack:0.06 | top=E8E4D8,C8D8E8,E8C8C8 bottom=8A6A4A,6A5A3A,5A4A3A accent=4A6A3A,8A3A3A head=4A5A3A,3A4A3A
+outfit country:AUSTRIA | traditional | 6 | f | dirndl | - | bag:0.1 | top=2A5A3A,6A2A3A,2A4A7A,3A3A5A bottom=3A5A8A,6A2A3A,2A5A3A,7A5A8A accent=E8E4D8,C8A8D8,E8C8C0
+outfit country:AUSTRIA | traditional | 6 | m | shirt shorts braces | hat:0.5 | backpack:0.06 | top=E8E4D8,C8D8E8 bottom=8A6A4A,6A5A3A accent=4A6A3A,8A3A3A head=4A5A3A,3A4A3A
+outfit region:GERMANY/BADEN-WURTTEMBERG | traditional | 3 | f | dirndl | - | - | top=2A2A30,3A2A3A bottom=3A3A5A,6A2A3A accent=E8E4D8,C8A8D8
+
+# FRANCE, SPAIN AND PORTUGAL: the beret, the Basque lands
+outfit country:FRANCE | traditional | 12 | m | jacket trousers | beret:0.7 flatcap:0.15 | shopping:0.1 bag:0.06 | top=3A4A5A,5A4A3A,2A3A4A,4A5A4A bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A head=2A2A30,3A3A44,6A2A2A,2A3A5A
+outfit region:SPAIN/BASQUE COUNTRY | traditional | 14 | m | shirt trousers sash | beret:0.9 | - | top=E8E4D8,F2F0E8 bottom=E8E4D8,F2F0E8 accent=C83A2A,A82A2A head=2A2A30,6A2A2A,2A3A5A
+outfit region:SPAIN/BASQUE COUNTRY | traditional | 6 | f | shirt midiskirt apron | - | - | top=E8E4D8,2A2A30 bottom=2A2A30,3A2A3A,6A2A2A accent=C83A2A,E8E4D8
+outfit country:SPAIN | traditional | 6 | m | shirt trousers | beret:0.35 flatcap:0.2 | - | top=E8E4D8,C8B890,5A6A8A bottom=2A2A30,3A4A6A,6A5A44 head=2A2A30,3A3A44,6A2A2A
+outfit country:PORTUGAL | traditional | 6 | m | shirt trousers | flatcap:0.5 | - | top=E8E4D8,C8B890,5A6A8A bottom=2A2A30,3A4A6A,6A5A44 head=2A2A30,6A5A44
+outfit country:PORTUGAL | traditional | 5 | f | shirt midiskirt shawl | headscarf:0.5 | basket:0.2 | top=E8E4D8,2A2A30,5A3A4A bottom=2A2A30,3A2A3A,5A3A4A accent=2A2A30,6A3A4A head=2A2A30,E8E4D8
+
+# THE BRITISH ISLES: the kilt of Scotland
+outfit country:SCOTLAND | traditional | 6 | m | jacket kilt | flatcap:0.4 beret:0.15 | - | top=2A2A30,3A3A44,3A4A3A,4A3A2A bottom=3A5A4A,6A2A3A,2A3A6A accent=2A5A3A,A82A2A,2A3A8A,C8A030
+outfit country:SCOTLAND | traditional | 3 | f | shirt kilt | - | - | top=E8E4D8,5A8AA8,6A3A4A bottom=3A5A4A,6A2A3A,2A3A6A accent=2A5A3A,A82A2A,2A3A8A
+outfit country:IRELAND | traditional | 4 | m | jacket trousers | flatcap:0.65 | - | top=5A5A4A,6A4A3A,3A4A3A bottom=3A4A3A,4A3A2A,2A2A30 head=5A5A4A,4A3A2A,3A3A3A
+
+# JAPAN, KOREA, MONGOLIA, CHINA
+skin country:JAPAN | F0D8B8 E8C8A0 E0BC94
+outfit country:JAPAN | traditional | 4 | f | kimono | - | bag:0.25 | top=C84A5A,2A5A8A,E8E4D8,8A3A6A,3A7A5A,E8A030 accent=C8A030,2A2A30,E8E4D8,C84A5A
+outfit country:JAPAN | traditional | 3 | m | kimono | - | - | top=2A2A40,3A4A5A,4A3A3A,2A3A2A accent=2A2A30,6A6A6A,E8E4D8
+outfit country:JAPAN | traditional | 3 | any | kimono | - | bag:0.2 | top=E8E4D8,B8D8F0,2A5A8A,F2B8C0 accent=C84A5A,2A2A30,2A5A8A | warm
+outfit country:SOUTH KOREA | traditional | 3 | f | hanbok | - | - | top=F2B8C0,E8E4D8,F0E0A8,B8D8F0 bottom=C84A5A,2A5A8A,3A7A5A,8A4A8A,E8A030 accent=C84A5A,2A5A8A
+outfit country:SOUTH KOREA | traditional | 2 | m | jacket trousers | - | - | top=E8E4D8,B8D8F0,C8D8B8 bottom=E8E4D8,C8B890,8A9AB0 accent=2A2A30,3A3A5A
+outfit country:NORTH KOREA | traditional | 12 | f | hanbok | - | - | top=F2B8C0,E8E4D8,B8D8F0 bottom=C84A5A,2A5A8A,3A7A5A,E8E4D8 accent=C84A5A,2A5A8A
+outfit country:MONGOLIA | traditional | 20 | any | robe sash | hat:0.35 flatcap:0.15 | - | top=2A5A8A,8A3A2A,2A6A4A,C8802A,6A3A6A accent=C8A030,2A2A30,E8C040 head=2A5A8A,8A3A2A,4A3A2A
+outfit country:CHINA | traditional | 3 | any | tunic trousers | - | - | top=2A3A5A,2A2A30,6A2A2A,3A5A4A bottom=2A2A30,3A3A44
+outfit country:CHINA | traditional | 5 | any | jacket trousers | conical:0.5 straw:0.2 | basket:0.2 bundle:0.15 | top=2A3A5A,3A5A5A,4A4A3A bottom=2A2A30,3A3A44 head=C8B070,A89050
+
+# SOUTH ASIA: the sari, the kurta, the shalwar kameez, the lungi, the gho
+outfit country:INDIA | traditional | 22 | f | sari | - | bag:0.1 jar:0.05 | top=C84A6A,2A5A8A,E8C8A0,3A7A5A,8A3A5A,E8A030 bottom=D8402A,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,2A5A8A,E8A030 accent=E8C040,E0D8C0,C8A030
+outfit country:INDIA | traditional | 18 | m | tunic trousers | kufi:0.12 turban:0.1 | bag:0.08 | top=E8E4D8,5A8AA8,C8D8E8,E8C8A0,6A9A7A bottom=ECE8DC,F2F0E8,E4E0D0
+outfit country:INDIA | traditional | 6 | m | shirt wrap | turban:0.15 | - | top=E8E4D8,C8B890,5A8AA8 bottom=E8E4D8,F2F0E8 head=E8A030,C83A2A,E8E4D8,2A5A8A
+outfit country:INDIA | traditional | 8 | m | tunic trousers | turban:1.0 | - | top=E8E4D8,E8C8A0,8A3A3A,2A5A8A bottom=ECE8DC,F2F0E8,E4E0D0 head=E8A030,C83A2A,2A5A8A,E8E4D8,3A7A5A
+outfit country:PAKISTAN | traditional | 38 | m | tunic trousers | kufi:0.4 flatcap:0.2 | bag:0.06 | top=E8E4D8,C8D8E8,A89870,6A9A7A,5A6A8A,2A2A30 bottom=E8E4D8,C8D8E8,A89870,6A9A7A,5A6A8A head=E8E4D8,2A2A30,C8B890,6A4A3A
+outfit country:PAKISTAN | traditional | 40 | f | tunic trousers shawl | headscarf:0.5 | bag:0.1 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8,5A8AC8 bottom=E8E4D8,2A5A7A,5A3A5A,C8A8A0 accent=E8E4D8,C84A6A,F0D040 head=E8E4D8,C84A6A,2A5A8A
+outfit country:AFGHANISTAN | traditional | 45 | m | tunic trousers | turban:0.35 flatcap:0.3 | bundle:0.04 | top=E8E4D8,C8B890,6A7A5A,5A6A8A,2A2A30 bottom=E8E4D8,C8B890,6A7A5A,5A6A8A head=E8E4D8,2A2A30,6A4A3A,C8B890
+outfit country:AFGHANISTAN | traditional | 40 | f | longdress | headscarf:1.0 | bag:0.05 | top=2A5A8A,2A2A30,3A4A3A,6A3A4A head=2A5A8A,2A2A30,6A3A4A
+outfit country:BANGLADESH | traditional | 40 | f | sari | - | bag:0.08 jar:0.04 | top=C84A6A,2A5A8A,E8C8A0,3A7A5A,8A3A5A bottom=D8402A,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 accent=E8C040,E0D8C0
+outfit country:BANGLADESH | traditional | 24 | m | shirt wrap | kufi:0.25 | - | top=E8E4D8,5A8AA8,C8B890,6A9A7A bottom=5A7A9A,8A4A3A,3A6A5A,2A2A30,E8E4D8 head=E8E4D8
+outfit country:NEPAL | traditional | 12 | m | shirt trousers | flatcap:1.0 | bag:0.06 | top=E8E4D8,5A8AA8,C8B890 bottom=E8E4D8,C8B890,3A3A44 head=C8602A,6A4A8A,2A3A5A,8A6A3A
+outfit country:NEPAL | traditional | 25 | f | sari | - | basket:0.1 bundle:0.08 | top=C83A2A,A82A3A,2A3A8A bottom=C83A2A,A82A3A,2A5A8A,3A7A5A accent=E8C040,C8A030
+outfit country:SRI LANKA | traditional | 18 | f | sari | - | bag:0.1 | top=E8E4D8,C84A6A,2A5A8A,3A7A5A bottom=E8E4D8,F2B8C0,B8D8F0,E8C040 accent=E8C040,E0D8C0
+outfit country:SRI LANKA | traditional | 14 | m | shirt wrap | - | - | top=E8E4D8,5A8AA8,C8B890 bottom=5A7A9A,8A4A3A,3A6A5A,E8E4D8
+outfit country:SRI LANKA | traditional | 3 | m | monk | - | - | top=D8802A,C8601A,E8A030 accent=C8601A
+outfit country:BHUTAN | traditional | 70 | m | coat shorts sash | - | - | top=2A3A6A,6A2A2A,3A5A3A,6A5A2A,2A2A30 bottom=E8E4D8,2A2A30 accent=E8E4D8,C8B890,8A3A2A
+outfit country:BHUTAN | traditional | 70 | f | shirt wrap shawl | - | - | top=E8E4D8,F2B8C0,B8D8F0 bottom=C84A3A,2A5A8A,6A2A6A,3A7A5A,E8A030 accent=C83A2A,F0D040,2A5A8A
+
+# SOUTHEAST ASIA: monks, the longyi, the sarong, the ao dai, the conical hat
+outfit country:THAILAND | traditional | 3 | m | monk | - | - | top=D8802A,C8601A,E8A030 accent=C8601A
+outfit country:CAMBODIA | traditional | 3 | m | monk | - | - | top=D8802A,C8601A,E8A030 accent=C8601A
+outfit country:LAOS | traditional | 4 | m | monk | - | - | top=D8802A,C8601A,E8A030 accent=C8601A
+outfit country:MYANMAR | traditional | 5 | m | monk | - | - | top=8A2A2A,A83A2A,C8601A accent=6A2A2A
+outfit country:CAMBODIA | traditional | 20 | any | shirt trousers scarf | conical:0.12 straw:0.1 | basket:0.05 | top=C83A2A,2A5AA8,E8E4D8,3A8A5A,D8A030,6A4A8A,303038,8A3A4A,5A8AA8 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A accent=C83A3A,2A5A8A,E8E4D8 head=C8B070,A89050
+outfit country:LAOS | traditional | 20 | f | shirt wrap | - | basket:0.08 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,E8E4D8 bottom=2A3A5A,6A2A3A,3A5A4A,5A3A6A accent=C8A030,E8C040,E8E4D8
+outfit country:MYANMAR | traditional | 50 | m | shirt wrap | - | - | top=E8E4D8,5A8AA8,C8B890,6A9A7A bottom=5A7A9A,8A4A3A,3A6A5A,2A2A30,6A5A8A
+outfit country:MYANMAR | traditional | 50 | f | shirt wrap | - | basket:0.05 bag:0.08 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,E8E4D8 bottom=6A2A5A,2A5A7A,3A7A5A,8A3A3A,C8802A,6A5A8A accent=E8C040,E8E4D8
+outfit country:VIETNAM | traditional | 8 | f | robe | conical:0.7 | - | top=E8E4D8,F2B8C0,F0E0A8,B8D8F0,C8E8C0 accent=E8E4D8 head=D8C890,C8B070
+outfit country:VIETNAM | traditional | 16 | any | shirt trousers | conical:0.6 | basket:0.15 bundle:0.1 | top=6A4A3A,3A4A4A,4A3A2A,6A6A4A,2A3A3A bottom=2A2A30,3A3A3A,4A3A2A head=D8C890,C8B070
+outfit country:THAILAND | traditional | 8 | any | shirt trousers | conical:0.2 straw:0.15 | basket:0.08 | top=2A3A5A,5A3A2A,6A6A4A bottom=2A2A30,3A3A44 head=D8C890,C8B070
+outfit country:INDONESIA | traditional | 14 | m | shirt wrap | kufi:0.5 | - | top=E8E4D8,5A8AA8,C8B890,6A9A7A bottom=6A4A2A,2A3A5A,5A3A2A,3A3A5A,6A5A3A head=1E1E24,2A2A30
+outfit country:INDONESIA | traditional | 18 | f | shirt wrap | headscarf:0.5 | basket:0.08 bag:0.1 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,E8E4D8,C8A860 bottom=6A4A2A,2A3A5A,5A3A2A,6A2A3A accent=E8E4D8,C8A030 head=E8E4D8,F2B8C0,B8D8F0,C8A860
+outfit country:MALAYSIA | traditional | 20 | f | tunic longskirt | headscarf:0.75 | bag:0.15 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,C8D8E8,B8E8D8 bottom=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,C8D8E8,B8E8D8 head=E8E4D8,F2B8C0,2A5A8A,2A2A30
+outfit country:MALAYSIA | traditional | 8 | m | tunic trousers | kufi:0.7 | - | top=E8E4D8,C8D8E8,A89870,6A9A7A,5A6A8A bottom=E8E4D8,C8D8E8,A89870,6A9A7A,5A6A8A head=1E1E24,2A2A30
+outfit country:PHILIPPINES | traditional | 4 | m | shirt trousers | - | - | top=ECE8DC,F2F0E8,E8D8B8 bottom=2A2A30,3A3A44
+
+# THE ARAB WORLD: the thobe, the djellaba, the abaya, the dishdasha, the galabeya
+skin country:SUDAN,MAURITANIA | 8A5A3C 7A4A2E 6A4028 5A3420
+outfit country:SAUDI ARABIA,UAE,QATAR,KUWAIT,BAHRAIN | traditional | 72 | m | robe | keffiyeh:0.75 kufi:0.1 | - | top=ECE8DC,F2F0E8,E4E0D0 accent=8A3A3A,3A3A3A head=ECE8DC,C83A2A,F2F0E8
+outfit country:SAUDI ARABIA,UAE,QATAR,KUWAIT,BAHRAIN | traditional | 72 | f | longdress | headscarf:0.95 | bag:0.2 | top=1E1E24,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=1E1E24,2A2A30
+outfit country:OMAN | traditional | 72 | m | robe | kufi:0.85 turban:0.1 | - | top=ECE8DC,F2F0E8,C8D8E8,D8C8A8 accent=8A3A3A,3A3A3A head=E8E4D8,C8A860,6A9A8A,8A3A5A
+outfit country:OMAN | traditional | 60 | f | longdress | headscarf:0.9 | bag:0.15 | top=1E1E24,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=1E1E24,2A2A30
+outfit country:YEMEN | traditional | 55 | m | robe sash | turban:0.5 keffiyeh:0.2 | - | top=ECE8DC,C8B890,8A9A8A,6A7A9A accent=8A5A2A,6A4A2A head=E8E4D8,C83A3A,2A2A30
+outfit country:MOROCCO,ALGERIA,TUNISIA,LIBYA | traditional | 30 | any | robe | kufi:0.1 fez:0.08 headscarf:0.15 | shopping:0.1 bag:0.1 | top=C8B890,8A6A4A,E8E4D8,6A4A3A,A89A8A,5A4A3A accent=C8A030,6A4A3A head=E8E4D8,C8B890,6A4A3A
+outfit region:MOROCCO/DRAA-TAFILALET | traditional | 40 | any | widerobe | turban:0.6 | - | top=2A4A8A,3A5A9A,2A3A6A accent=C8A030 head=2A4A8A,3A5A9A
+outfit country:EGYPT | traditional | 28 | m | robe | kufi:0.2 turban:0.15 | - | top=ECE8DC,8A9AB0,C8B890,6A7A6A,5A5A6A accent=8A5A3A head=ECE8DC,F2F0E8
+outfit country:EGYPT | traditional | 30 | f | longdress | headscarf:0.9 | bag:0.15 basket:0.05 | top=2A2A30,5A3A4A,3A4A5A,6A5A4A,8A3A5A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=E8E4D8,2A2A30,6A3A4A,3A5A6A
+outfit country:SUDAN | traditional | 45 | m | robe | turban:0.6 | - | top=ECE8DC,F2F0E8 accent=8A5A3A head=ECE8DC,F2F0E8
+outfit country:SUDAN | traditional | 35 | f | sari | - | bag:0.1 | top=E8E4D8,C84A6A,2A5A8A,3A7A5A bottom=D8402A,2A8AC8,3AA860,C83A8A,F0D040,8A4AC8 accent=E8C040
+outfit country:IRAN | traditional | 70 | f | coat trousers | headscarf:0.95 | bag:0.2 | top=2A2A30,5A4A3A,3A4A5A,6A3A4A,3A5A4A bottom=2A2A30,3A3A44,1E1E24 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=2A2A30,E8E4D8,6A3A4A,3A4A5A
+outfit country:IRAN | traditional | 8 | f | longdress | headscarf:1.0 | bag:0.1 | top=1E1E24,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=1E1E24,2A2A30
+outfit country:PALESTINE | traditional | 20 | m | shirt trousers | keffiyeh:0.35 | - | top=E8E4D8,5A8AA8,C8B890 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A head=E8E4D8,2A2A30
+outfit country:ISRAEL | traditional | 12 | m | shirt trousers | kufi:0.5 | - | top=E8E4D8,5A8AA8,C8B890 bottom=3A4A6A,2A2A30,6A5A44,8A8A7A,4A3A2A head=1E1E24,E8E4D8,3A3A5A
+
+# AFRICA: the boubou and the wax print, the shuka, the kanga, the habesha kemis, the lamba
+outfit country:SENEGAL,MALI,NIGER,BURKINA FASO,GAMBIA,GUINEA,GUINEA-BISSAU,SIERRA LEONE,LIBERIA,TOGO,BENIN,IVORY COAST,CHAD,CAMEROON | traditional | 26 | m | widerobe | kufi:0.35 turban:0.1 | - | top=2A5A8A,ECE8DC,6A3A2A,3A6A4A,C8B890,6A2A6A accent=C8A030,E8E4D8 head=E8E4D8,2A5A8A
+outfit country:SENEGAL,MALI,NIGER,BURKINA FASO,GAMBIA,GUINEA,GUINEA-BISSAU,SIERRA LEONE,LIBERIA,TOGO,BENIN,IVORY COAST,CHAD,CAMEROON | traditional | 32 | f | shirt wrap | headscarf:0.8 | basket:0.1 bundle:0.1 jar:0.05 bag:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,8A4AC8 bottom=C83A2A,2A5AA8,3A8A5A,D8A030,8A4AC8,E8A030,2A8A8A accent=D8A030,E8E4D8,C83A2A head=C83A2A,2A5AA8,D8A030,3A8A5A,8A4AC8
+outfit country:NIGERIA | traditional | 24 | m | widerobe | kufi:0.55 | - | top=ECE8DC,2A5A8A,6A3A2A,C8B890,3A6A4A,8A3A6A accent=C8A030,E8E4D8 head=E8E4D8,2A5A8A,6A2A2A
+outfit country:NIGERIA | traditional | 30 | f | shirt wrap | headscarf:0.65 turban:0.2 | bag:0.1 basket:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,8A4AC8 bottom=C83A2A,2A5AA8,3A8A5A,D8A030,8A4AC8,2A8A8A accent=D8A030,E8E4D8 head=C83A2A,2A5AA8,D8A030,3A8A5A,8A4AC8,E8E4D8
+outfit country:GHANA | traditional | 18 | f | shirt wrap | headscarf:0.4 | basket:0.1 bundle:0.08 bag:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A bottom=C83A2A,2A5AA8,3A8A5A,D8A030,8A4AC8 accent=D8A030,E8E4D8 head=C83A2A,D8A030,3A8A5A
+outfit country:GHANA | traditional | 12 | m | shirt wrap shawl | - | - | top=E8E4D8,F0D040 bottom=C8302A,2A6A3A,D8A030,2A2A30 accent=C8302A,2A6A3A,D8A030,2A2A30
+outfit country:KENYA | traditional | 5 | any | shuka | - | stick:0.4 | top=C8302A,B02820,D83A2A accent=2A3A8A,C8302A,2A2A30
+outfit region:KENYA/NAROK | traditional | 65 | any | shuka | - | stick:0.5 | top=C8302A,B02820,D83A2A accent=2A3A8A,C8302A,2A2A30
+outfit region:KENYA/LAMU | traditional | 40 | m | robe | kufi:0.8 | - | top=ECE8DC,F2F0E8 accent=8A5A3A head=ECE8DC,F2F0E8
+outfit region:KENYA/LAMU | traditional | 45 | f | longdress | headscarf:0.9 | bag:0.1 | top=1E1E24,2A2A30 accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=1E1E24,2A2A30
+outfit country:KENYA,TANZANIA,UGANDA,RWANDA,BURUNDI | traditional | 22 | f | shirt wrap | headscarf:0.5 | basket:0.1 bundle:0.1 jerrycan:0.06 bag:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040 bottom=C83A2A,2A5AA8,3A8A5A,D8A030,8A4AC8,E8A030 accent=D8A030,E8E4D8,C83A2A head=C83A2A,2A5AA8,D8A030,3A8A5A,8A4AC8
+outfit country:TANZANIA | traditional | 5 | any | shuka | - | stick:0.4 | top=C8302A,B02820,D83A2A,2A3A8A accent=2A3A8A,C8302A,2A2A30
+outfit region:TANZANIA/ARUSHA,MARA,KILIMANJARO | traditional | 40 | any | shuka | - | stick:0.5 | top=C8302A,B02820,D83A2A accent=2A3A8A,C8302A,2A2A30
+outfit region:TANZANIA/ZANZIBAR | traditional | 40 | m | robe | kufi:0.8 | - | top=ECE8DC,F2F0E8 accent=8A5A3A head=ECE8DC,F2F0E8
+outfit region:TANZANIA/ZANZIBAR | traditional | 45 | f | longdress | headscarf:0.9 | bag:0.1 | top=1E1E24,2A2A30,2A3A6A accent=8A4A2A,2A3A5A,A83A3A,4A4A4A head=1E1E24,2A2A30,3A4A7A
+outfit country:UGANDA | traditional | 14 | f | longdress sash | - | bag:0.1 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A accent=D8A030,E8E4D8,2A2A30
+outfit country:ETHIOPIA | traditional | 22 | f | longdress shawl | headscarf:0.3 | bag:0.1 | top=ECE8DC,F2F0E8 accent=C8302A,2A6A3A,D8A030,2A3A8A head=ECE8DC,F2F0E8
+outfit country:ETHIOPIA | traditional | 12 | m | shirt trousers shawl | - | stick:0.12 | top=ECE8DC,F2F0E8 bottom=ECE8DC,F2F0E8 accent=ECE8DC,F2F0E8,E4E0D0
+outfit country:SOMALIA | traditional | 28 | f | longdress | headscarf:0.9 | bag:0.1 basket:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A accent=D8A030,E8E4D8 head=D8402A,2A8AC8,3AA860,C83A8A
+outfit country:SOMALIA | traditional | 25 | m | shirt wrap | kufi:0.35 | - | top=E8E4D8,5A8AA8,C8B890 bottom=5A7A9A,8A4A3A,3A6A5A,2A2A30,E8E4D8 head=E8E4D8
+outfit country:MADAGASCAR | traditional | 20 | any | shirt trousers shawl | straw:0.3 | basket:0.1 bundle:0.08 | top=E8E4D8,5A8AA8,C8B890 bottom=3A4A6A,6A5A44 accent=C83A2A,2A3A8A,E8C040,3A7A5A,E8E4D8 head=D8C890,C8B070
+outfit country:MOZAMBIQUE,MALAWI,ZAMBIA,ZIMBABWE,ANGOLA,DR CONGO,CONGO,GABON,CENTRAL AFRICAN REPUBLIC,EQUATORIAL GUINEA,SAO TOME AND PRINCIPE | traditional | 28 | f | shirt wrap | headscarf:0.5 | basket:0.1 bundle:0.12 jar:0.06 bag:0.05 | top=D8402A,E8A030,2A8AC8,3AA860,C83A8A,F0D040 bottom=C83A2A,2A5AA8,3A8A5A,D8A030,8A4AC8,E8A030,2A8A8A accent=D8A030,E8E4D8,C83A2A head=C83A2A,2A5AA8,D8A030,3A8A5A,8A4AC8
+outfit country:NAMIBIA | traditional | 3 | f | longdress | turban:1.0 | - | top=C8302A,2A3A8A,3A7A3A,6A2A6A accent=E8E4D8,C8A030 head=C8302A,2A3A8A,3A7A3A
+outfit region:NAMIBIA/OSHIKOTO,KUNENE | traditional | 35 | f | longdress | turban:1.0 | - | top=C8302A,2A3A8A,3A7A3A,6A2A6A accent=E8E4D8,C8A030 head=C8302A,2A3A8A,3A7A3A,6A2A6A
+outfit country:LESOTHO | traditional | 50 | any | poncho trousers | conical:0.85 | stick:0.2 | top=2A3A7A,6A2A2A,5A4A2A,2A5A4A bottom=3A3A44,5A4A3A accent=D8A030,C8302A,E8E4D8 head=C8B070,A89050
+outfit country:SOUTH AFRICA | traditional | 4 | any | poncho trousers | - | - | top=2A3A7A,6A2A2A,5A4A2A,2A5A4A bottom=3A3A44,5A4A3A accent=D8A030,C8302A,E8E4D8
+skin country:SOUTH AFRICA | F2CFAE D2A07C B07A50 8A5A3C 6A4028 5A3420
+
+# THE ANDES, MEXICO AND CENTRAL AMERICA, THE SOUTHERN CONE
+outfit country:PERU | traditional | 8 | any | poncho trousers | chullo:0.6 hat:0.2 | bag:0.1 | top=C8302A,2A3A7A,8A4A2A,3A6A4A,D8A030 bottom=2A2A30,3A3A44,5A4A3A accent=C8302A,D8A030,2A3A8A,E8E4D8 head=C8302A,2A3A8A,D8A030,E8E4D8,3A6A4A
+outfit region:PERU/CUSCO,PUNO,AREQUIPA | traditional | 38 | m | poncho trousers | chullo:0.7 hat:0.2 | bundle:0.12 | top=C8302A,2A3A7A,8A4A2A,3A6A4A,D8A030 bottom=2A2A30,3A3A44,5A4A3A accent=C8302A,D8A030,2A3A8A,E8E4D8 head=C8302A,2A3A8A,D8A030,E8E4D8,3A6A4A
+outfit region:PERU/CUSCO,PUNO,AREQUIPA | traditional | 44 | f | shirt midiskirt shawl | bowler:0.45 hat:0.3 | bundle:0.15 basket:0.1 | top=C83A8A,2A8AC8,E8A030,3AA860,D8402A bottom=2A3A7A,6A2A4A,3A6A4A,C8302A,8A4AC8 accent=C8302A,C83A8A,D8A030,2A8AC8 head=2A2A30,5A4A3A,3A3A44
+outfit country:BOLIVIA | traditional | 22 | m | poncho trousers | chullo:0.6 hat:0.2 | bundle:0.1 | top=C8302A,2A3A7A,8A4A2A,3A6A4A,D8A030 bottom=2A2A30,3A3A44,5A4A3A accent=C8302A,D8A030,2A3A8A head=C8302A,2A3A8A,D8A030,E8E4D8
+outfit country:BOLIVIA | traditional | 45 | f | shirt midiskirt shawl | bowler:0.8 | bundle:0.2 basket:0.08 | top=C83A8A,2A8AC8,E8A030,3AA860,D8402A bottom=2A3A7A,6A2A4A,3A6A4A,C8302A,8A4AC8 accent=C8302A,C83A8A,D8A030,2A8AC8 head=2A2A30,5A4A3A,3A3A44
+outfit country:ECUADOR | traditional | 12 | any | poncho trousers | hat:0.7 | bundle:0.06 | top=2A3A7A,6A2A2A,3A5A4A,8A5A2A bottom=E8E4D8,2A2A30 accent=C8302A,D8A030 head=E8E4D8,C8B890,2A2A30
+outfit country:COLOMBIA | traditional | 5 | m | poncho trousers | hat:0.9 | - | top=2A2A30,5A3A2A,3A3A5A,6A2A2A bottom=3A3A44,E8E4D8 accent=D8A030,C8302A head=E8E4D8,C8B890
+outfit country:GUATEMALA | traditional | 34 | f | tunic wrap | - | basket:0.2 bundle:0.1 jar:0.06 | top=C8302A,2A3A7A,E8A030,C83A8A,3AA860,E8E4D8 bottom=2A2A5A,6A2A2A,3A3A6A,2A4A5A,6A2A4A accent=C8302A,E8A030,3AA860,2A8AC8,E8E4D8
+outfit country:GUATEMALA | traditional | 10 | m | shirt trousers | hat:0.4 | bundle:0.1 | top=E8E4D8,C8B890,5A8AA8 bottom=E8E4D8,C8B890,3A3A44 accent=C8302A head=D8C890,C8B070,6A4A3A
+outfit region:MEXICO/CHIAPAS,OAXACA,YUCATAN,GUERRERO,PUEBLA | traditional | 26 | f | tunic wrap | - | basket:0.15 bundle:0.1 shopping:0.1 | top=E8E4D8,C8302A,2A3A7A,E8A030,C83A8A,3AA860 bottom=2A2A5A,6A2A2A,3A3A6A,E8E4D8 accent=C8302A,E8A030,3AA860,2A8AC8,C83A8A
+outfit region:MEXICO/YUCATAN | traditional | 28 | f | dress | - | - | top=ECE8DC,F2F0E8 accent=C8302A,C83A8A,2A5A8A,E8A030
+outfit country:MEXICO | traditional | 6 | f | shirt skirt shawl | - | shopping:0.2 basket:0.1 | top=E8E4D8,C8302A,2A3A7A,C83A8A bottom=2A3A7A,6A2A2A,3A3A6A accent=2A3A7A,C8302A,6A4A8A,3A5A8A
+outfit country:MEXICO | traditional | 8 | m | shirt trousers | hat:0.8 straw:0.2 | bundle:0.04 | top=E8E4D8,C8B890,5A8AA8 bottom=E8E4D8,3A3A44,6A5A44 head=D8C890,C8B070,E8E4D8
+outfit country:ARGENTINA,URUGUAY,PARAGUAY | traditional | 6 | m | shirt trousers sash scarf | beret:0.9 | - | top=E8E4D8,C8B890,5A6A8A,6A3A3A bottom=6A5A44,3A3A44,5A4A3A,7A7A6A accent=C8302A,2A2A30,8A3A2A head=2A2A30,3A3A44,6A2A2A,2A3A5A
+outfit country:CHILE | traditional | 4 | m | shirt trousers poncho | straw:0.8 | - | top=E8E4D8,C8B890,5A6A8A bottom=3A3A44,5A4A3A accent=C8302A,2A3A8A,D8A030 head=D8C890,C8B070
+outfit country:BRAZIL | traditional | 3 | f | shirt longskirt shawl | headscarf:0.9 | basket:0.4 | top=ECE8DC,F2F0E8 bottom=ECE8DC,F2F0E8 accent=C8302A,2A8AC8,D8A030 head=ECE8DC
+
+# NORTH AMERICA: the cowboy hat of the West, the aloha shirt of Hawaii
+outfit region:USA/TEXAS,WYOMING,MONTANA,OKLAHOMA,NEW MEXICO,SOUTH DAKOTA,NORTH DAKOTA,NEBRASKA,ARIZONA,IDAHO,COLORADO,UTAH,NEVADA | traditional | 38 | m | shirt trousers | cowboy:0.8 cap:0.1 | - | top=E8E4D8,5A8AA8,C8B890,8A3A3A,3A5A6A,2A3A5A bottom=3A4A6A,2A3A5A,3A3A44 head=C8B070,8A6A3A,4A3A2A,E8E4D8,2A2A30
+outfit region:USA/TEXAS,WYOMING,MONTANA,OKLAHOMA,NEW MEXICO,SOUTH DAKOTA,NORTH DAKOTA,NEBRASKA,ARIZONA,IDAHO,COLORADO,UTAH,NEVADA | traditional | 24 | f | shirt trousers | cowboy:0.55 | bag:0.15 | top=E8E4D8,5A8AA8,C8B890,C85A5A,6A9A8A bottom=3A4A6A,2A3A5A,3A3A44 head=C8B070,8A6A3A,4A3A2A,E8E4D8
+outfit region:USA/HAWAII | traditional | 40 | m | shirt shorts | straw:0.1 | - | top=C83A2A,2A8AC8,E8A030,3AA860,F0D040 bottom=E8E4D8,3A4A6A,8A8A7A head=D8C890
+outfit region:USA/HAWAII | traditional | 40 | f | dress | - | - | top=C83A8A,2A8AC8,E8A030,3AA860,F0D040,E8E4D8 accent=E8E4D8,F2B8C0
+outfit country:HAWAII | traditional | 40 | m | shirt shorts | straw:0.1 | - | top=C83A2A,2A8AC8,E8A030,3AA860,F0D040 bottom=E8E4D8,3A4A6A,8A8A7A head=D8C890
+outfit country:HAWAII | traditional | 40 | f | dress | - | - | top=C83A8A,2A8AC8,E8A030,3AA860,F0D040,E8E4D8 accent=E8E4D8,F2B8C0
+
+# RUSSIA AND CENTRAL ASIA
+outfit country:RUSSIA | traditional | 40 | any | coat trousers | ushanka:0.8 | bag:0.08 | top=3A3A40,5A4A3A,2A3A4A,4A4A4A,6A3A3A bottom=2A2A30,3A3A44,1E1E24 accent=8A8A8A,A8A8A8 head=6A6A6A,8A7A6A,4A3A2A,3A3A3A | winter
+outfit country:RUSSIA | traditional | 20 | f | coat skirt | headscarf:0.3 ushanka:0.4 | bag:0.1 | top=6A3A3A,2A3A4A,5A4A3A,4A4A4A bottom=2A2A30,3A3A44 accent=C8C8C8,A8A8A8 head=C85A5A,6A8AB0,8A8A8A | winter
+outfit country:UZBEKISTAN,TAJIKISTAN,TURKMENISTAN,KYRGYZSTAN,KAZAKHSTAN | traditional | 14 | m | coat trousers sash | kufi:0.5 flatcap:0.2 | - | top=2A5A6A,5A3A2A,3A3A5A,6A2A2A,3A5A3A bottom=2A2A30,3A3A44 accent=C8302A,E8E4D8,2A3A8A head=E8E4D8,2A2A30,3A3A5A
+outfit country:UZBEKISTAN,TAJIKISTAN,TURKMENISTAN,KYRGYZSTAN,KAZAKHSTAN | traditional | 18 | f | longdress | headscarf:0.7 | bag:0.1 | top=C8302A,2A3A8A,E8A030,3AA860,C83A8A,6A2A8A accent=E8E4D8,C8A030 head=C8302A,2A3A8A,E8A030,E8E4D8
+outfit country:TURKEY | traditional | 12 | f | shirt longskirt | headscarf:0.6 | bag:0.15 shopping:0.1 | top=F2B8C0,B8D8F0,F0E0A8,C8E8C0,E8C8F0,E8E4D8 bottom=2A2A30,3A4A5A,5A3A4A head=C85A5A,6A8AB0,E8E4D8,2A2A30
+outfit country:TURKEY | traditional | 8 | m | jacket trousers | flatcap:0.5 | - | top=3A4A5A,5A4A3A,2A2A30 bottom=2A2A30,3A3A44 head=5A5A4A,4A3A2A,3A3A3A
+
+# THE PACIFIC: the sulu, the lavalava, the ta'ovala
+outfit country:FIJI,SAMOA,TUVALU,KIRIBATI,MARSHALL ISLANDS,MICRONESIA,PALAU,VANUATU,SOLOMON ISLANDS,PAPUA NEW GUINEA,NAURU,FRENCH POLYNESIA | traditional | 30 | m | shirt wrap | straw:0.1 | - | top=E8E4D8,5A8AA8,C83A2A,2A6A8A bottom=2A3A5A,6A2A2A,2A5A3A,5A5A6A head=D8C890
+outfit country:FIJI,SAMOA,TUVALU,KIRIBATI,MARSHALL ISLANDS,MICRONESIA,PALAU,VANUATU,SOLOMON ISLANDS,PAPUA NEW GUINEA,NAURU,FRENCH POLYNESIA | traditional | 28 | f | longdress | straw:0.1 | basket:0.06 | top=C83A2A,2A8AC8,E8A030,3AA860,C83A8A,F0D040 accent=E8E4D8 head=D8C890
+outfit country:TONGA | traditional | 55 | any | shirt wrap sash | - | - | top=E8E4D8,2A2A30,6A2A2A,2A3A5A bottom=2A2A30,2A3A5A,6A2A2A accent=C8A860,A88A4A,8A6A3A

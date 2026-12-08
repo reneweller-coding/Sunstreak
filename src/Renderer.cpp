@@ -250,6 +250,8 @@ void Renderer::unload()
     unloadTargets();
     for ( auto &[key, mesh] : m_keyedParts ) UnloadMesh( mesh );
     m_keyedParts.clear();
+    for ( auto &[key, mesh] : m_figures ) UnloadMesh( mesh );
+    m_figures.clear();
     for ( Program *p :
           { &m_world, &m_sky, &m_particle, &m_bright, &m_blur, &m_composite, &m_fxaa, &m_depth, &m_mirror } )
         UnloadShader( p->m_shader );
@@ -505,6 +507,21 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     EndTextureMode();
 }
 
+const Mesh &Renderer::figureMesh( const Look &look, bool far )
+{
+    const uint64_t key = hash64( look.m_key + ( far ? 1 : 0 ) );
+    const auto     found = m_figures.find( key );
+    if ( found != m_figures.end() ) return found->second;
+    if ( m_figures.size() > 400 )
+    {
+        for ( auto &[k, mesh] : m_figures ) UnloadMesh( mesh );
+        m_figures.clear();
+    }
+    MeshBuilder mb;
+    buildFigure( look, mb );
+    return m_figures.emplace( key, far ? mb.simplified( 0.14f ).upload() : mb.upload() ).first->second;
+}
+
 void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Vec3d &origin, const Material &mat,
                             bool shadows )
 {
@@ -669,6 +686,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     // as its noise does).
     setF( s, "windowGlow", in.m_windowGlow );
     setF( s, "wheelRoll", 0.0f );
+    setF( s, "pedStride", 0.0f );
     setF( s, "grime", 0.0f );
     setF( s, "cloudShadow", in.m_cloudShadow );
     setV2( s, "cloudOffset", static_cast<float>( std::fmod( origin.m_x + static_cast<double>( in.m_time ) * 7.0, 4096.0 ) ),
@@ -848,6 +866,46 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         drawMany( models.m_cone, obstacles[0] );
         drawMany( models.m_arrowBoard[0], obstacles[1] );
         drawMany( models.m_arrowBoard[1], obstacles[2] );
+    }
+    if ( in.m_pedestrians )
+    {
+        // The people on foot: one draw each, the limbs swung by the shader (near ones only); a blob shadow under them.
+        setF( s, "objectShade", 1.0f );
+        for ( const Walker &w : in.m_pedestrians->m_walkers )
+        {
+            const double dist = w.m_s - playerS;
+            if ( dist > ViewDistance || dist < -static_cast<double>( in.m_behind ) ) continue;
+            const bool far = std::abs( dist ) > PedestrianFar;
+            Matrix     m;
+            if ( w.m_state == WalkerStateE::TUMBLE || w.m_state == WalkerStateE::LIE )
+            {
+                // Knocked over: turning about the middle of the body, then lying still.
+                const Pose &q = w.m_pose;
+                m = MatrixMultiply( MatrixMultiply( MatrixMultiply( MatrixScale( w.m_scaleX, w.m_scaleY, w.m_scaleX ),
+                                                                    MatrixTranslate( 0.0f, -0.9f * w.m_scaleY, 0.0f ) ),
+                                                    MatrixRotateX( w.m_angle ) ),
+                                    basisMatrix( q.m_left, q.m_up, q.m_forward, relativeTo( q.m_pos, origin ) ) );
+                if ( w.m_state == WalkerStateE::LIE )
+                    shadows.push_back( { Pose{ Vec3d{ q.m_pos.m_x - static_cast<double>( q.m_up.x * 0.1f ),
+                                                      q.m_pos.m_y - static_cast<double>( q.m_up.y * 0.1f ),
+                                                      q.m_pos.m_z - static_cast<double>( q.m_up.z * 0.1f ) },
+                                               q.m_left, q.m_up, q.m_forward },
+                                         0.5f, 1.5f } );
+            }
+            else
+            {
+                Pose p = roadPose( track, w.m_s, w.m_x, w.m_yaw );
+                p.m_pos.m_x += static_cast<double>( p.m_up.x * w.m_lift );
+                p.m_pos.m_y += static_cast<double>( p.m_up.y * w.m_lift );
+                p.m_pos.m_z += static_cast<double>( p.m_up.z * w.m_lift );
+                m = basisMatrix( Vector3Scale( p.m_left, w.m_scaleX ), Vector3Scale( p.m_up, w.m_scaleY ),
+                                 Vector3Scale( p.m_forward, w.m_scaleX ), relativeTo( p.m_pos, origin ) );
+                shadows.push_back( { p, 0.55f * w.m_scaleX, 0.5f * w.m_scaleX } );
+            }
+            setF( s, "pedStride", far ? 0.0f : w.m_stride );
+            DrawMesh( figureMesh( w.m_look, far ), m_material, m );
+        }
+        setF( s, "pedStride", 0.0f );
     }
     for ( const PoliceDraw &c : in.m_police )
     {

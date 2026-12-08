@@ -280,6 +280,15 @@ public:
     int tagWheels();
 
     /**
+     * @brief Marks the vertices from one on as a limb of a walking figure: the shader swings them about the hip or the
+     *        shoulder by the uniform pedStride (the codes -52 to -92 of the vertex's second sway value).
+     * @param[in] first  the first vertex of the limb
+     * @param[in] limb   0 left leg, 1 right leg, 2 left arm, 3 right arm, 4 and 5 a leg that swings less (a long skirt)
+     * @param[in] pivot  the height of the hip or the shoulder (m, 0..1.6)
+     */
+    void tagLimb( size_t first, int limb, float pivot );
+
+    /**
      * @brief Lets the model ride the water's swell, rising, falling and rocking a little (call on a finished boat).
      * @param[in] amount  how much, 1 for a boat on open water
      */

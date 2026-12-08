@@ -10,6 +10,7 @@
 
 #include "Festival.h"
 #include "Local.h"
+#include "Pedestrians.h"
 
 #include "Noise.h"
 #include "Train.h"
@@ -729,6 +730,8 @@ void World::upload( BakedChunk &baked )
     c.m_chimneys = std::move( baked.m_chimneys );
     c.m_movers = std::move( baked.m_movers );
     c.m_colliders = std::move( baked.m_colliders );
+    c.m_walkways = std::move( baked.m_walkways );
+    c.m_zebras = std::move( baked.m_zebras );
     m_chunks.push_back( std::move( c ) );
     m_buildMaxMs = std::max( m_buildMaxMs, baked.m_ms );
     m_buildTotalMs += baked.m_ms;
@@ -1345,6 +1348,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
     };
 
+    // The shop fronts the plots got: where they stand along the road, on which side, how wide (for the pedestrians).
+    struct ShopFront
+    {
+        double m_s;      ///< along the road
+        int    m_side;   ///< -1 left, 1 right
+        float  m_half;   ///< half its width
+    };
+    std::vector<ShopFront> shopFronts;
     for ( long j = i0; j < i0 + ChunkSegments; ++j )
     {
         const Cross   &A = landRow( j ).m_cross;
@@ -2529,6 +2540,44 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const bool         railed = seg.m_flags & ( side < 0 ? SEG_RAIL_L : SEG_RAIL_R );
             const CountryInfo &signs = countryInfo( rule.m_country );
 
+            // Where people may walk: a town's pavement, else the verge of a country road where people walk along it.
+            {
+                const int si = side < 0.0f ? 0 : 1;
+                Walkway   w;
+                w.m_seg = j;
+                w.m_side = side < 0.0f ? -1 : 1;
+                const float paveW = landRow( j ).m_pave[si];
+                if ( paveW > 0.0f )
+                {
+                    const float lA = side * ( A.m_edge + paveW * 0.5f ), lB = side * ( B.m_edge + paveW * 0.5f );
+                    w.m_kind = WalkwayE::PAVEMENT;
+                    w.m_x0 = side * A.m_edge;
+                    w.m_x1 = side * B.m_edge;
+                    w.m_width = paveW;
+                    w.m_lift0 = slabY( landRow( j ), lA ) - at( A, lA, 0.0f ).y;
+                    w.m_lift1 = slabY( landRow( j + 1 ), lB ) - at( B, lB, 0.0f ).y;
+                    w.m_busy = static_cast<uint8_t>( clampf( rule.m_traffic / 1.6f, 0.0f, 1.0f ) * 255.0f );
+                    c.m_walkways.push_back( w );
+                }
+                else if ( rule.m_country && !railed && !tunnel && !bridge && seg.m_gallery == 0 &&
+                          !( seg.m_flags & SEG_FORK ) && seg.m_lanes <= 3 && seg.m_runway == 0.0f &&
+                          ( side < 0.0f ? seg.m_reachL : seg.m_reachR ) <= 0.0f &&
+                          ( side < 0.0f ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight ) < 0.5f &&
+                          roadWalkers( signs.m_fleet ) > 0.0f &&
+                          pavementAt( track, models, seed, j, side ).m_width <= 0.0f )
+                {
+                    const float l0 = side * ( A.m_hw + 1.5f ), l1 = side * ( B.m_hw + 1.5f );
+                    w.m_kind = WalkwayE::VERGE;
+                    w.m_x0 = l0;
+                    w.m_x1 = l1;
+                    w.m_width = 1.2f;
+                    w.m_lift0 = onGround( j, 0.0f, l0, 0.0f, 0.0f ).y - at( A, l0, 0.0f ).y;
+                    w.m_lift1 = onGround( j, 1.0f, l1, 0.0f, 0.0f ).y - at( B, l1, 0.0f ).y;
+                    w.m_busy = static_cast<uint8_t>( roadWalkers( signs.m_fleet ) * 255.0f );
+                    if ( std::abs( w.m_lift0 ) < 0.9f && std::abs( w.m_lift1 ) < 0.9f ) c.m_walkways.push_back( w );
+                }
+            }
+
             // The place's name at the start of its stage, a border post where the country changes.
             const long stage = track.stageAt( static_cast<double>( j ) * SegmentLength ),
                        local = j - track.stageSegment( static_cast<int>( stage ) );
@@ -2751,6 +2800,23 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float l0 = side * A.m_edge, l1 = side * ( A.m_edge + pave.m_width + 60.0f );
                 groundStrip( props, j, 0.0f, 2.5f, l0, l1, 6.0f, scaleColor( sf.m_road, 1.02f ), Mat{ 0.0f, 0.16f } );
                 const bool driver = ( side > 0.0f ) != signs.m_left;
+                {
+                    // The way on across the cross street, and where people cross the road.
+                    Walkway w;
+                    w.m_seg = j;
+                    w.m_side = side < 0.0f ? -1 : 1;
+                    w.m_kind = WalkwayE::CROSS_STREET;
+                    w.m_x0 = side * A.m_edge;
+                    w.m_x1 = side * B.m_edge;
+                    w.m_width = pave.m_width;
+                    const float lm = side * ( A.m_edge + pave.m_width * 0.5f );
+                    w.m_lift0 = w.m_lift1 = std::max( 0.0f, onGround( j, 0.5f, lm, 0.0f, 0.07f ).y -
+                                                                0.5f * ( at( A, lm, 0.0f ).y + at( B, lm, 0.0f ).y ) );
+                    w.m_busy = static_cast<uint8_t>( clampf( rule.m_traffic / 1.6f, 0.0f, 1.0f ) * 255.0f );
+                    c.m_walkways.push_back( w );
+                    if ( driver && pavementAt( track, models, seed, j, -side ).m_width > 0.0f )
+                        c.m_zebras.push_back( { sj - 1.25, A.m_edge } );
+                }
                 if ( driver )
                 {
                     // The crossing just before the cross street, as the country paints it: two lines across the road
@@ -3435,6 +3501,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const Vector3 wall = Vector3Add( Vector3Add( pos, Vector3Scale( L, mid.x ) ), Vector3Scale( F, mid.z ) );
                     if ( width > 2.0f )
                     {
+                        shopFronts.push_back( { ps, side < 0.0f ? -1 : 1, width } );
                         // Shops side by side, each some six metres wide: a dark frame, a lit window in it, and above it
                         // a sign in a colour of its part of the world; now and then a plain front between them. In East
                         // Asia many a shop hangs a tall sign out from the front as well, lit on both faces.
@@ -3826,6 +3893,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
         }
     }
+
+    // People stand at the shops: the pavements in front of one.
+    for ( Walkway &w : c.m_walkways )
+        for ( const ShopFront &sf : shopFronts )
+            if ( w.m_kind == WalkwayE::PAVEMENT && w.m_side == sf.m_side &&
+                 std::abs( ( static_cast<double>( w.m_seg ) + 0.5 ) * SegmentLength - sf.m_s ) < static_cast<double>( sf.m_half ) )
+                w.m_flags = static_cast<uint8_t>( w.m_flags | WalkShop );
 
     c.m_ground = std::move( ground );
     c.m_props = std::move( props );

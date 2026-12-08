@@ -11,6 +11,8 @@
 #include "Game.h"
 #include "Hero.h"
 #include "Passenger.h"
+#include "Pedestrians.h"
+#include "People.h"
 #include "Phrases.h"
 #include "Police.h"
 #include "Race.h"
@@ -1510,6 +1512,188 @@ int main()
             }
         std::printf( "      %d places in their own script, %d traced\n", locals, traced );
         check( locals > 200 && traced == locals && scriptNameErrors() == 0, "place names in their own script" );
+    }
+
+    {   // People on foot: the dress of the world, the figures, the street, the car among them.
+        check( peopleErrors() == 0 && peopleOutfitCount() > 100, "data/people.txt reads without errors" );
+        bool everyday = true;
+        for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f ) everyday = everyday && peopleEveryday( static_cast<FleetE>( f ) ) > 0;
+        check( everyday, "every region of the world has everyday clothes" );
+        // Who wears what, where: counted over 600 people.
+        auto wearing = [&]( FleetE fleet, const char *country, const char *region, bool winter, auto pred )
+        {
+            LookContext ctx;
+            ctx.m_fleet = fleet;
+            ctx.m_country = country;
+            ctx.m_region = region;
+            ctx.m_winter = winter;
+            int n = 0;
+            for ( uint64_t i = 0; i < 600; ++i ) n += pred( pickLook( ctx, hash64( i + 1000 ) ) ) ? 1 : 0;
+            return n;
+        };
+        const int dirndl = wearing( FleetE::EUROPE, "GERMANY", "BAVARIA", false, []( const Look &l ) { return l.m_full == FullE::DIRNDL; } );
+        const int dirndlElsewhere =
+            wearing( FleetE::EUROPE, "GERMANY", nullptr, false, []( const Look &l ) { return l.m_full == FullE::DIRNDL; } );
+        const int hose = wearing( FleetE::EUROPE, "GERMANY", "BAVARIA", false,
+                                  []( const Look &l ) { return l.m_bottom == BottomE::SHORTS && ( l.m_extras & ExtraBraces ); } );
+        const int kimono = wearing( FleetE::EAST_ASIA, "JAPAN", nullptr, false, []( const Look &l ) { return l.m_full == FullE::KIMONO; } );
+        const int sari = wearing( FleetE::SOUTH_ASIA, "INDIA", nullptr, false, []( const Look &l ) { return l.m_full == FullE::SARI; } );
+        const int shuka = wearing( FleetE::AFRICA, "KENYA", "NAROK", false, []( const Look &l ) { return l.m_full == FullE::SHUKA; } );
+        const int shukaKenya = wearing( FleetE::AFRICA, "KENYA", nullptr, false, []( const Look &l ) { return l.m_full == FullE::SHUKA; } );
+        const int ushanka = wearing( FleetE::EASTERN, "RUSSIA", nullptr, true, []( const Look &l ) { return l.m_head == HeadE::USHANKA; } );
+        const int monks = wearing( FleetE::SOUTHEAST_ASIA, "THAILAND", nullptr, false, []( const Look &l ) { return l.m_full == FullE::MONK; } );
+        const int cowboys = wearing( FleetE::NORTH_AMERICA, "USA", "TEXAS", false, []( const Look &l ) { return l.m_head == HeadE::COWBOY; } );
+        const int cowboysNY = wearing( FleetE::NORTH_AMERICA, "USA", "NEW YORK", false, []( const Look &l ) { return l.m_head == HeadE::COWBOY; } );
+        std::printf( "      of 600: dirndl %d (%d elsewhere in Germany), lederhosen %d, kimono %d, sari %d, shuka %d (%d in Kenya), ushanka %d, monks %d, cowboy hats %d (%d in New York)\n",
+                     dirndl, dirndlElsewhere, hose, kimono, sari, shuka, shukaKenya, ushanka, monks, cowboys, cowboysNY );
+        check( dirndl > 15 && dirndlElsewhere == 0 && hose > 10 && kimono > 12 && sari > 60 && shuka > 150 && shukaKenya < 40 &&
+                   ushanka > 100 && monks > 3 && cowboys > 120 && cowboysNY == 0,
+               "dress by country and region: Bavaria, Japan, India, the Maasai, a Russian winter, Thailand, Texas" );
+        {   // The figures: every look builds, in a person's size.
+            bool   sound = true;
+            size_t most = 0;
+            for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f )
+                for ( uint64_t i = 0; i < 40; ++i )
+                {
+                    LookContext ctx;
+                    ctx.m_fleet = static_cast<FleetE>( f );
+                    ctx.m_rain = i % 4 == 0;
+                    ctx.m_winter = i % 5 == 0;
+                    MeshBuilder mb;
+                    buildFigure( pickLook( ctx, hash64( i * 77 + static_cast<uint64_t>( f ) ) ), mb );
+                    const Vector3 e = mb.extent();
+                    most = std::max( most, mb.triangleCount() );
+                    sound = sound && mb.triangleCount() > 60 && e.x < 0.95f && e.z < 0.95f && e.y < 2.3f && e.y > 1.5f;
+                }
+            std::printf( "      the largest figure: %zu triangles\n", most );
+            check( sound && most < 2500, "every figure builds in a person's size" );
+        }
+        {   // The street: pavements on both sides of a stretch, a zebra crossing, the car passing at 20 m/s.
+            TrackParams p;
+            p.m_biome = 0;
+            Track t( 31, p );
+            t.generateTo( 6000.0 );
+            std::vector<Walkway> ways;
+            std::vector<Zebra>   zebras;
+            auto                 edgeOf = [&]( long j ) { return t.segment( j ).m_halfWidth + RumbleWidth + ShoulderWidth; };
+            for ( long j = 150; j < 450; ++j )
+                for ( int side : { -1, 1 } )
+                {
+                    Walkway w;
+                    w.m_seg = j;
+                    w.m_side = static_cast<int8_t>( side );
+                    w.m_kind = WalkwayE::PAVEMENT;
+                    w.m_x0 = w.m_x1 = static_cast<float>( side ) * edgeOf( j );
+                    w.m_width = 3.0f;
+                    w.m_lift0 = w.m_lift1 = 0.15f;
+                    w.m_busy = 200;
+                    w.m_flags = j % 7 == 0 ? WalkShop : 0;
+                    ways.push_back( w );
+                }
+            for ( double s : { 1500.0, 1800.0 } ) zebras.push_back( { s, edgeOf( static_cast<long>( s / SegmentLength ) ) } );
+            PlayerCar car;
+            car.reset( carSpec( 0 ), 1000.0, 0.0f, t );
+            const float dt = 1.0f / 30.0f;
+            auto        drive = [&]( Pedestrians &ped, PedestriansE mode, const PedestrianWorld &pw, double from, float speed, int steps,
+                                     auto visit )
+            {
+                PedestrianEvents ev;
+                car.m_s = from;
+                car.m_speed = speed;
+                for ( int i = 0; i < steps; ++i )
+                {
+                    car.m_s += static_cast<double>( speed * dt );
+                    ped.update( dt, t, car, mode, pw, ev );
+                    visit( ev );
+                }
+            };
+            PedestrianWorld day, night, storm;
+            night.m_dark = 1.0f;
+            storm.m_storm = true;
+            int    offWalkway = 0, onRoad = 0, hits = 0, crossings = 0, shown = 0;
+            size_t most = 0;
+            Pedestrians ped;
+            ped.reset( 5, 1000.0 );
+            ped.m_ways.add( 0, ways, zebras );
+            drive( ped, PedestriansE::ON, day, 1000.0, 20.0f, 1800,
+                   [&]( const PedestrianEvents &ev )
+                   {
+                       hits += ev.m_hits;
+                       most = std::max( most, ped.m_walkers.size() );
+                       for ( const Walker &w : ped.m_walkers )
+                       {
+                           const long  j = static_cast<long>( w.m_s / SegmentLength );
+                           const float edge = edgeOf( j );
+                           if ( w.m_state == WalkerStateE::CROSS )
+                           {
+                               ++crossings;
+                               if ( std::abs( w.m_x ) < edge - 0.3f && w.m_s - car.m_s > 0.0 && w.m_s - car.m_s < 60.0 ) ++onRoad;
+                           }
+                           else if ( w.m_state != WalkerStateE::TUMBLE && w.m_state != WalkerStateE::LIE )
+                           {
+                               const float out = std::abs( w.m_x ) - edge;
+                               if ( out < -0.02f || out > 3.02f || ( w.m_x < 0.0f ) != ( w.m_side < 0 ) ) ++offWalkway;
+                           }
+                           ++shown;
+                       }
+                   } );
+            std::printf( "      the street by day: %d people spawned, at most %zu at once, %d crossing sightings\n", ped.m_spawned,
+                         most, crossings );
+            check( ped.m_spawned > 40 && most <= PedestrianMax && offWalkway == 0 && hits == 0 && shown > 500,
+                   "walkers stay on their pavements and are never hit with the setting ON" );
+            check( onRoad == 0, "nobody is on the road ahead of the car near enough to be a danger" );
+            Pedestrians nightPed, stormPed;
+            nightPed.reset( 5, 1000.0 );
+            nightPed.m_ways.add( 0, ways, zebras );
+            stormPed.reset( 5, 1000.0 );
+            stormPed.m_ways.add( 0, ways, zebras );
+            drive( nightPed, PedestriansE::ON, night, 1000.0, 20.0f, 1800, []( const PedestrianEvents & ) {} );
+            drive( stormPed, PedestriansE::ON, storm, 1000.0, 20.0f, 1800, []( const PedestrianEvents & ) {} );
+            std::printf( "      at night %d against %d by day, in a storm %d\n", nightPed.m_spawned, ped.m_spawned, stormPed.m_spawned );
+            check( nightPed.m_spawned > 0 && nightPed.m_spawned * 5 < ped.m_spawned && stormPed.m_spawned == 0,
+                   "about a tenth of the people are out at night, nobody in a storm" );
+            // The zebra crossing: with the car standing a way off, people cross.
+            Pedestrians zebra;
+            zebra.reset( 9, 1300.0 );
+            zebra.m_ways.add( 0, ways, zebras );
+            int crossed = 0;
+            drive( zebra, PedestriansE::ON, day, 1300.0, 0.0f, 1500,
+                   [&]( const PedestrianEvents & )
+                   {
+                       for ( const Walker &w : zebra.m_walkers ) crossed += w.m_state == WalkerStateE::CROSS ? 1 : 0;
+                   } );
+            check( crossed > 0, "people cross at a zebra crossing while the car stands" );
+            // A car on the pavement: they jump aside (ON), or are knocked over (CAN BE HIT).
+            int jumps = 0, knocked = 0, alive = 0;
+            for ( PedestriansE mode : { PedestriansE::ON, PedestriansE::CAN_BE_HIT } )
+            {
+                Pedestrians one;
+                one.reset( 3, 1380.0 );
+                one.m_ways.add( 0, ways, zebras );
+                const float x = edgeOf( 280 ) + 1.5f;
+                Walker     *w = one.add( t, 1400.0, 1, 0.5f, WalkerStateE::STAND, 77, storm );
+                check( w != nullptr, "a person can be put on a pavement" );
+                car.m_x = x;
+                int hit = 0, jump = 0;
+                drive( one, mode, storm, 1385.0, 15.0f, 90,
+                       [&]( const PedestrianEvents &ev )
+                       {
+                           hit += ev.m_hits;
+                           jump += ev.m_jumps;
+                       } );
+                if ( mode == PedestriansE::ON )
+                {
+                    jumps = jump;
+                    alive = hit == 0 && !one.m_walkers.empty() && one.m_walkers[0].m_state == WalkerStateE::STAND ? 1 : 0;
+                }
+                else
+                {
+                    knocked = hit;
+                }
+            }
+            std::printf( "      car on the pavement: %d jump(s) with ON, %d knocked over with CAN BE HIT\n", jumps, knocked );
+            check( jumps > 0 && alive == 1 && knocked == 1, "a hit happens only with CAN BE HIT" );
+        }
     }
 
     std::printf( "%d failure(s)\n", g_failures );

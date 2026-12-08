@@ -64,6 +64,17 @@ public:
                  const Models &models, bool enabled, PoliceEvents &ev );
 
     /**
+     * @brief A patrol car sets off after the car at once, from behind (a person was run over).
+     * @param[in] track   the road
+     * @param[in] s       the player's distance
+     * @param[in] x       the player's lateral offset
+     * @param[in] speed   the player's speed (m/s)
+     * @param[in] models  the meshes (which patrol car the country drives)
+     * @return true if one set off (none when one is after the car already, or the place has none)
+     */
+    bool dispatch( const Track &track, double s, float x, float speed, const Models &models );
+
+    /**
      * @brief How far the car is ahead of the patrol car.
      * @param[in] s  the player's distance
      * @return metres (negative: the patrol car is ahead)
