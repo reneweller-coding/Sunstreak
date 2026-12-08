@@ -199,6 +199,14 @@ Where a region sells by the road, its stands stand there, built its way, as many
 
 [shot stands] Vending machines by a road in Hokkaido.
 
+Things move. The sails of the windmills and wind pumps turn, faster in a storm, a pumpjack's beam nods, and the big wheels and carousels of the funfairs, water mills, norias, prayer wheels, swings, hammocks, lanterns and carp streamers all have a moving part. They move within about 400 metres of the car; further off they stand still.
+
+## Water and rivers
+
+Where the road runs by a river or a lake instead of the sea, the water has the colour of the place: glacial turquoise high up, clear green in the hills, olive-brown in the lowlands, pale in dry land, tea-brown in the cold lowlands and the bogs. Rivers turn brown with silt in their wet months (in the thaw in the mountains) and clear in the dry ones: the Ganges at Agra is brown in the monsoon and green-grey in winter. Where a country's rivers are badly polluted the water turns grey-green and dull, and flotsam floats near the shore and in the harbours of its towns; the open sea keeps its colour. The sun glitters on the water along its path, more with a low sun, not at night or under heavy cloud.
+
+Where a bridge spans a valley, a river runs under it: a narrow stream under a covered bridge, a wide river under a suspension bridge, and in dry land a wadi with water only in the wet months and a bed of gravel in between. Reeds and cattails stand along the bank, water lilies float on temperate ponds, lotus in Asia and papyrus along the Nile and in East Africa.
+
 ## Bridges, tunnels and galleries
 
 Bridges are built the way the region builds them: concrete beams, tall viaducts over Alpine gorges, stone arches, steel trusses, suspension bridges over the Bosphorus and in New York, cable-stayed spans, covered wooden bridges, causeways over the sea. Tunnels go through the hills; on Alpine roads, avalanche galleries roof the road against the mountain, open to the valley.
@@ -242,6 +250,22 @@ In half the stages of countries with a fast train (the Shinkansen, the TGV, the 
 Now and then the sky has something to show: an airliner coming in to land low across the road near the big airports and over the Caribbean islands, its runway beside the road; fighter jets in the deserts of the American west and the Emirates; hot-air balloons over Cappadocia, Bagan, Luxor and the Serengeti; a container ship on the Panama Canal; an airship over southern Germany.
 
 [shot plane] An airliner coming in over the sea of Antigua, its runway beside the road.
+
+## A living roadside
+
+The roadside shows what people do in each country. In a town they sit at the cafe tables in front of the shops (a French or Italian street, a Latin American plaza), on low stools round a street food cart in Vietnam, Thailand or China, with tea glasses at the tea houses of Turkey, Arabia and Uzbekistan; they wait at bus shelters, and many a roadside stand has a seller behind it in the dress of the country. Beside a village children and youths play the country's game on a patch of their own: football almost everywhere, cricket in India, Pakistan, England and the Caribbean, baseball in the USA, Japan and Korea, kites in Afghanistan and India, petanque in France, tai chi and table tennis in China, hurling in Ireland, and ice hockey on a frozen pond in Canada, Russia and Scandinavia.
+
+[shot cricket] A cricket match beside a village in the Punjab.
+
+At the water anglers sit with their rods, women wash clothes at the edge, children swim in summer and buffalo stand in the water with a herd boy on the bank. In the fields people bend over the paddies of Vietnam, China and India, pick tea in Sri Lanka and Kenya, harvest grapes in autumn, make hay in Europe, cut sugar cane in Cuba and Brazil and pick cotton in Texas; others stand with their sheep, goats, cows, camels, llamas or yaks. Hens scratch about the yards and storks nest on the roofs of Poland, Spain and Portugal in spring and summer. On the verge of country roads cyclists ride in the Netherlands, Denmark, China and Vietnam, and rickshaws in Bangladesh and India, at their own pace and never on the tarmac. Fewer people are out at night and in the rain, none in a storm or with PEDESTRIANS off.
+
+[shot paddy] A paddy in the Mekong delta, with reeds along the bank.
+
+Animals notice the car. Small flocks of pigeons, crows, sparrows or gulls sit on the road and the verge, and take off with beating wings before the car arrives, never at night and fewer in the rain. In the villages where dogs roam free a dog by the road gets up when you pass, runs along beyond the shoulder for a few seconds and stops to look after you, never onto the road.
+
+The verge grows what a traveller would expect, by climate and season: poppies and cornflowers in a European early summer, lupins in Iceland and Scandinavia, bluebonnets in a Texan spring, heather in Scotland, lavender and broom round the Mediterranean, tall golden grass in the savanna's dry season, ferns in the rain forest, brown grass in autumn, nothing under snow. The fields nearest the road carry the crop of the country and the month: wheat and barley, maize, sunflowers, rapeseed, lavender in Provence, tulips in the Netherlands, vines, olives, agave, oil palms, bananas, millet, soya, potatoes, or ploughed earth in winter. After the harvest the stubble carries bales, conical haystacks on poles in Romania, the Balkans and the Alps, or rice straw stacks in Asia. Plants sway in the wind; none of it is solid, and none stands on the road, the shoulder or the pavement.
+
+[shot fields] Sunflowers, wheat, haystacks and a cyclist on a Ukrainian road in late August.
 
 # Weather, light and seasons
 
@@ -326,7 +350,7 @@ The settings and the records live in `%APPDATA%\Sunstreak\settings.ini` on Windo
 
 ## The data files
 
-The world lives in the folder `data` as plain text, built into the program: every place with its light, land, road and what stands beside it; the countries with their road customs; the route of the tour; the seas; the landmarks and creatures in a small shape language; the festivals, the climate, the roadside. Set the environment variable `SUNSTREAK_DATA` to a copy of the folder to try changes without building; F5 reads the files again while the game runs, F6 opens the landmark viewer, every landmark and creature alone under its place's sky.
+The world lives in the folder `data` as plain text, built into the program: every place with its light, land, road and what stands beside it; the countries with their road customs; the route of the tour; the seas; the landmarks and creatures in a small shape language; the festivals, the climate, the roadside. `data/people.txt` dresses the pedestrians by country and region, `data/life.txt` says where the street and village life belongs and how often, `data/verge.txt` what grows beside the road by climate and season, and `data/crops.txt` the fields by country and month. Set the environment variable `SUNSTREAK_DATA` to a copy of the folder to try changes without building; F5 reads the files again while the game runs, F6 opens the landmark viewer, every landmark and creature alone under its place's sky.
 
 ## The command line
 

@@ -35,3 +35,6 @@ records     | --screen records --quit-after 4
 lab         | --screen lab --quit-after 4
 settings    | --screen settings --quit-after 4
 rallies     | --screen rallies --quit-after 4
+cricket     | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome PUNJAB --distance 130 --quit-after 8
+paddy       | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome MEKONG_DELTA --distance 130 --quit-after 8
+fields      | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome SUNFLOWER_STEPPE --date 08-28 --distance 780 --quit-after 8

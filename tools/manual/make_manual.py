@@ -76,7 +76,7 @@ SETTINGS = [
     ('SCENERY', 'the world tour, the RANDOM TOUR to every country in random leaps, or ALL MIXED: every stage another biome'),
     ('TIME OF DAY', 'each place\'s own light, the TOUR CLOCK, or DAWN, DAY, DUSK, NIGHT'),
     ('WEATHER', 'weather fronts passing, or each place\'s own weather'),
-    ('SEASONS', 'AS TODAY, AS YOU TRAVEL (a year every 400 km) or OFF'), ('POLICE', 'patrol cars that give chase'),
+    ('SEASONS', 'AS TODAY, AS YOU TRAVEL (a year every 400 km) or OFF'), ('POLICE', 'patrol cars that give chase'), ('PEDESTRIANS', 'OFF, ON or CAN BE HIT: people on the pavements and verges'),
     ('STEER ASSIST', 'OFF, LIGHT or STRONG'), ('BRAKE ASSIST', 'brakes for bends and obstacles taken too fast'),
     ('DRIFT', 'OFF, LOOK ONLY (the look and the points) or FULL (its feel too)'),
     ('COLOUR BLIND', 'the screen\'s red and green become vermilion and sky blue'), ('TEXT SIZE', '100, 115 or 130 %'),
