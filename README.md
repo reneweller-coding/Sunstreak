@@ -631,7 +631,7 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   `tree` (the street trees in pits at the kerb) and `furniture` (groups of shapes on the pavement).
 - `shops.txt`: the shops: the trades and the goods they put out, the words for them in each language, and how the shops of
   a country look (signs, colours, awnings, doors, shutters). `shop-words.txt` holds the words as filled letters; it is
-  written by `tools/make_signs.py`, run it after adding a word.
+  written by `tools/make_signs.py --shops`, run it after adding a word.
 - `sounds.txt`: what can be heard in passing: SOUND | WHERE | PLACE | TIME | PER KM | LOUDNESS | REACH. The sounds are
   synthesised in `src/PlaceSynth.cpp` and `src/PlacePhrases.cpp`; `--sound-test` writes one to a file.
 - `verge.txt`: the plants of the verge and the water: grass tufts, wild flowers, heather, ferns, reeds, lilies, lotus,
