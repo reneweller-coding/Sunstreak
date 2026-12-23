@@ -72,6 +72,9 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Two ways round the world.** The world tour follows the map from neighbour to neighbour; the random tour leaps to
   another part of the world after every stage, each country once a round. Between landmasses: a glass tunnel on the
   sea floor, a ferry, the car train.
+- **Traffic with mass.** Each country's everyday mix of cars and paints, and in many countries vehicles of their own
+  among them: taxis, minibuses, tuk-tuks, lorries, two-wheelers with a second rider or a load. In a crash scooters fall
+  and their riders come off, cars spin and stop with their hazard lights on, and the traffic brakes or goes round.
 - **Life on the road.** Hitchhikers and courier jobs, local heroes who challenge you in their own language, patrol
   cars that give chase, fast trains to race along their viaducts, airliners landing across the road, festivals from
   Holi to the Christmas markets, monsoon floods and snow walls.
@@ -97,7 +100,7 @@ the game takes itself: `tools/manual/make_shots.ps1` retakes them into `docs/man
 `tools/manual/make_manual.py` writes both files from `tools/manual/chapters.txt`, the place data and the sources.
 
 C++20 on [raylib 5.5](https://github.com/raysan5/raylib) (fetched by CMake). Everything you see and hear is made in
-code: the low-poly models, the sky, the stroke font, the engines (four, eight and twelve cylinders), and the
+code: the models, the sky, the stroke font, the engines (four, eight and twelve cylinders), and the
 soundtrack.
 
 ## Playing
@@ -142,7 +145,14 @@ they walk along the verge, some with loads on their heads, and rarely elsewhere.
 in the rain (with umbrellas), nobody in a storm or a sandstorm. With ON nobody is ever hit: a car that leaves the road
 onto a pavement or a verge makes them jump aside. With CAN BE HIT a car that reaches a person knocks them over: a dull
 thud, the combo gone and 2000 points off (never below zero), and with POLICE on a patrol car gives chase. Nothing
-rewards it. The autopilot and the assists brake for people on the road.
+rewards it. A child, or somebody with a pushchair, is never knocked over: they always get out of the way. The
+autopilot and the assists brake for people on the road.
+
+The vehicles are bodies with mass (`src/Crash.cpp`). A two-wheeler that is knocked topples, slides and stays lying; its
+riders get up, walk to the edge of the road and shake a fist, and nobody is ever hurt for good. A car is shoved or spins
+and comes to rest with its hazard lights on, and drives on after a while if little is broken; a lorry or a bus hardly
+moves. Mirrors, hubcaps, strips of bumper and loads lie on the road for a few seconds, the vehicles of both directions
+brake, change lanes or go round, and what slides goes farther on a wet or snowy road.
 
 The roadside has its own life (`data/life.txt`): people sit at the cafe tables of a French or Italian street, on the low
 stools of a street food cart in Vietnam, at the tea houses of Turkey and Uzbekistan, and wait at the bus stops; beside the
@@ -358,7 +368,9 @@ school buses, pickups and big rigs in North America, black cabs and red double-d
 chicken buses in Latin America, auto rickshaws, scooters and decorated trucks in South Asia, tuk-tuks and jeepneys in
 Southeast Asia, kei trucks in Japan, road trains in the outback, matatus and land cruisers in Africa and Arabia, boxy
 saloons and marshrutkas in the east, tractors on European country roads, all with the country's number plates (the
-EU's blue band, Britain's yellow, America's coloured top, Japan's small green). Out in the country the animals of the
+EU's blue band, Britain's yellow, America's coloured top, Japan's small green). Which everyday cars make up the rest,
+and in which paints, is set for each region of the world and for 42 countries of their own (`data/traffic.txt`); the
+parked cars follow the same mix. Out in the country the animals of the
 place cross the road, announced as they come: cattle and sheep (which like to stop in the middle), kangaroos, moose,
 camels, elephants, zebras, llamas, bison, reindeer and yaks. After each place sign the speed limit stands, in miles per
 hour in the United States and Britain and on a white board in North America; toll plazas cross the roads of France,
@@ -496,12 +508,18 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
                                   data again, saving the run, an ambulance or fire engine close by, three vehicles
                                   coming the other way close by, or further off with the last overtaking the others
                                   (ONCOMING TRAFFIC on, DENSE), after T seconds
+    --action crash_scooters|crash_car|crash_truck|crash_oncoming|crash_rest[_replay] T
+                                  testing: stage that crash after T seconds; with _replay, the replay five seconds later
     --resume                      continue the saved endless run
     --code XXXXX-XXXXX-XXXXX      drive a Track Lab code
     --screen lab|records|code|garage|passport|stamps|regions|country|postcards|album|awards|rallies|viewer|settings   open that screen
     --shape NAME                  the landmark the viewer opens on (with --screen country: the country)
     --shape-tour N                with --screen viewer: photograph N models from there on, one picture each, saved
                                   as the --screenshot prefix followed by the model's name
+    --model-sheet NAME            testing: a sheet of models up close instead of the game: cars, bodies, bikes,
+                                  drives1.., traffic1|2, police, scooters, trucks, people1..3, heads, seated, hitch,
+                                  scenes1.., regions1..4, roadside1.., boats1.., trains, animals1.., ornaments
+    --own-traffic                 testing: every vehicle is one of the place's own, where it has any
     --camera 0..4                 chase, far, bumper or cockpit camera; 4 from above (screenshots)
     --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway
                                  start just before the first tunnel, bridge, landmark (or the second), fork, undersea
@@ -531,10 +549,11 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
 ## Code
 
 `src/Track` generates the road, `World` bakes it into chunks with land and props, `Car` and `Traffic` are the arcade
-physics in road coordinates, `Race` the championship and its rivals, `Records` the codes, the top ten and the ghosts,
-`Renderer` and `Shaders.h` draw (HDR, bloom, speed blur, sun shadows, lens flare, FXAA), `Audio` and `Music`
-synthesise, `Haptics` rumbles, `Game` holds the rules and the camera and `GameUi` the screens. `tests/TestMain.cpp`
-checks the generator, the car, the track codes and the championship (`ctest --preset msvc`).
+physics in road coordinates, `Crash` the collisions, `Drives` and `Everyday` which vehicles drive where, `CarBody`,
+`Vehicles`, `People` and `Animals` build those models, `Race` the championship and its rivals, `Records` the codes, the
+top ten and the ghosts, `Renderer` and `Shaders.h` draw (HDR, bloom, speed blur, sun shadows, lens flare, FXAA), `Audio`
+and `Music` synthesise, `Haptics` rumbles, `Game` holds the rules and the camera and `GameUi` the screens.
+`tests/TestMain.cpp` checks the generator, the car, the track codes and the championship (`ctest --preset msvc`).
 
 ## Data files
 
@@ -555,6 +574,10 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   New places go into new files after the last one, so the numbers of the old ones (and the track codes that use them)
   stay; the records keep places by their IDs.
 - `countries.txt`: each country's side of the road, vehicles, markings, signs, radio station, flag and landmass.
+- `traffic.txt`: the everyday cars of each region and country: the paints, and per `fleet:` or `country:` how often each
+  body and paint comes, the share of lorries and that of the region's own models; the format is described at its top.
+- `animals.txt`: the animals, one `species` block each (spine, legs, tail, horns, colours, coat pattern), some as
+  copies of others; the word `animal` of the shape language places them.
 - `route.txt`: the order of the world tour and where each place is; the forks are found from it (where the country or
   the state changes and a neighbour lies a little further on).
 - `seas.txt`: the seas and points in them; a crossing goes under the sea nearest the middle between the nearest places
@@ -563,9 +586,12 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `altitudes.txt`: how high each place's roads lie above the sea, written by `tools/make_altitudes.py` (the third
   lowest of nine points round the place in the ASTER GDEM, through the OpenTopoData API); a line may be corrected.
 - `landmarks/*.txt` and `creatures/*.txt`: shapes in a small language (`00-language.txt` describes it): boxes, tapered
-  boxes, columns, cones, rods, balls, domes, roofs, windows, arches, rings, repeated, turned and mirrored. The creatures
-  swim round the undersea tunnels; the ferry, the car train, the festivals' stalls and tents and the regional houses
-  are shapes too. A block `part turn|nod|swing PX PY PZ AX AY AZ ... end` makes the primitives in it move about a pivot
+  boxes, columns, cones, rods, balls, domes, roofs, windows, arches, rings, repeated, turned and mirrored, and whole
+  people, animals, car and bus bodies, wheels and hulls (`person`, `animal`, `car`, `busbody`, `wheel`, `hull` and
+  more). A vehicle shape with `drives` lines joins the moving traffic of the places its `home` lines name, with a share
+  in per cent, in town, country or both (`93-driving.txt`; together at most 35 per cent of a place's traffic). The
+  creatures swim round the undersea tunnels; the ferry, the car train, the festivals' stalls and tents and the regional
+  houses are shapes too. A block `part turn|nod|swing PX PY PZ AX AY AZ ... end` makes the primitives in it move about a pivot
   and an axis (sails and wheels turn, a beam nods, a swing swings): near the road they move, far away they stand still.
   A shape's `home` line may carry tags: a climate, `coast` or `inland`, `town` or `country`, `water`, `pastel`, `stand`,
   a season, and for its placing `shore` (front out over the water), `climb` (up the slope behind it), `free` (turns as it
