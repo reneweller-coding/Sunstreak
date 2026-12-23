@@ -343,6 +343,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
         }
         else if ( a == "--quit-after" )
             o.m_quitAfter = static_cast<float>( std::atof( next().c_str() ) );
+        else if ( a == "--show-window" )
+            o.m_showWindow = true;
         else if ( a == "--screenshot" )
             o.m_screenshot = next();
         else if ( a == "--bench" )
