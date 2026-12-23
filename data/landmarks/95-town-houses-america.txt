@@ -40,6 +40,8 @@ shape NY_TENEMENT
     spire 1.2 23.4 -2.4 1.65 1.1 10 5A4634
     box -2 18.9 2.6 1.4 0.9 1.2 A:0.8
     windows -6 4 5 0 -1 10 13.6
+    windows 4 4 5 -1 0 8 14.0 0.2
+    windows -4 4 -5 1 0 8 14.0 0.2
 
 shape NY_BROWNSTONE
     # Two brownstones side by side, one a shade darker: tall parlour windows, stone hoods over every window, a bay of three sides beside them and a deep
@@ -111,6 +113,8 @@ shape SF_VICTORIAN_GABLE
     box 6.3 16.5 0 0.06 0.5 0.06 F6F2E8
     box -2 15.3 1.5 0.35 1.3 0.3 8A4434
     windows -6 4 2.5 0 -1 5 8
+    windows 4 4 2.5 -1 0 8 8.4 0.2
+    windows -4 4 -2.5 1 0 8 8.4 0.2
 
 shape SF_VICTORIAN_FLAT
     # An Italianate neighbour: two bays one above the other, a high false front with a bracketed cornice.
@@ -133,6 +137,8 @@ shape SF_VICTORIAN_FLAT
     box -1 14.4 0 3.5 0.4 2.3 B
     box -2 15.2 1.6 0.35 1.0 0.3 8A4434
     windows -6 4 2.5 0 -1 5 10
+    windows 4 4 2.5 -1 0 8 10.0 0.2
+    windows -4 4 -2.5 1 0 8 10.0 0.2
 
 shape SF_VICTORIAN_TURRET
     # A Queen Anne house: a round-cornered tower bay up to the eaves with a tall pointed cap, a porch-like hood.
@@ -155,6 +161,8 @@ shape SF_VICTORIAN_TURRET
     box -2 12.2 -1.2 4 0.2 1.3 B:0.85
     box -3 14.3 -1.6 0.35 1.9 0.3 8A4434
     windows -6 4 2.5 0 -1 5 8
+    windows 4 4 2.5 -1 0 8 8.0 0.2
+    windows -4 4 -2.5 1 0 8 8.0 0.2
 
 # --- Mexico ------------------------------------------------------------------
 
@@ -276,11 +284,14 @@ shape CARTAGENA_WINDOWS
     box 5.9 9.0 0 0.12 0.4 5 A
     mirror
     box 6.0 9.55 4.7 0.18 0.2 0.3 F4EEDC
-    dome 5.9 9.4 0 0.9 0.6 A
+    tbox 5.9 9.4 0 0.14 0.9  5.9 9.76 0 0.14 0.68 A
+    tbox 5.9 9.76 0 0.14 0.68  5.9 10.00 0 0.14 0.23 A
     box -3 9.4 -2 2 0.5 2 B
     blob 6.6 6.9 0 0.3 0.8 0.45 3E7A34 0.4
     blob 6.7 7.7 0.2 0.35 0.35 0.9 E8602C 0.4
     windows -6 3.5 5 0 -1 10 4.8
+    windows 4 4 5 -1 0 8 5.0 0.2
+    windows -4 4 -5 1 0 8 5.0 0.2
 
 shape SALVADOR_SOBRADO
     # A Portuguese colonial town house of Brazil: white frames round tall arched windows, thin iron balconies, a tiled
@@ -301,6 +312,8 @@ shape SALVADOR_SOBRADO
     tri -6 12 -2.5 0 14.9 -2.5 6 12 -2.5 A:0.9
     tri -6 12 2.5 6 12 2.5 0 14.9 2.5 A:0.9
     windows -6 4 2.5 0 -1 5 8
+    windows 4 4 2.5 -1 0 8 8.0 0.2
+    windows -4 4 -2.5 1 0 8 8.0 0.2
 
 shape OURO_PRETO_SOBRADO
     # A house of Ouro Preto: whitewash, the frames and doors in the owner's colour, curved lintels, stone quoins, a red
@@ -340,6 +353,8 @@ shape PHILLY_ROW
     repeat 2 0.5 0 0
     cyl -1.75 13.5 -2.2 0.12 0.1 0.35 5 8A4A34
     windows -6 4 2.5 0 -1 5 8
+    windows 4 4 2.5 -1 0 8 8.0 0.2
+    windows -4 4 -2.5 1 0 8 8.0 0.2
 
 shape DC_ROWHOUSE
     # A Washington row house: coloured brick, a square-cut bay rising to a turret with a pointed slate cap, an arched
@@ -358,6 +373,8 @@ shape DC_ROWHOUSE
     tri 6.05 12.7 2.4 6.05 12.7 0.6 6.05 13.6 1.5 A
     box -2 12.8 1.8 0.4 0.9 0.3 A:0.8
     windows -6 4 2.5 0 -1 5 8
+    windows 4 4 2.5 -1 0 8 8.0 0.2
+    windows -4 4 -2.5 1 0 8 8.0 0.2
 
 # --- Charleston and Savannah -------------------------------------------------
 
@@ -402,6 +419,8 @@ shape SAVANNAH_BRICK
     mirror
     box -2 12.4 4.2 1.2 1.1 0.35 A:0.8
     windows -6 4 5 0 -1 10 7.6
+    windows 4 4 5 -1 0 8 7.6 0.2
+    windows -4 4 -5 1 0 8 7.6 0.2
 
 # --- Chicago and St Louis ----------------------------------------------------
 
@@ -428,6 +447,8 @@ shape CHICAGO_THREE_FLAT
     box 6.0 15.35 -0.75 0.22 0.08 1.15 D8CFC0
     box -2 14.9 1.4 0.35 0.9 0.35 A:0.8
     windows -6 4 2.5 0 -1 5 10
+    windows 4 4 2.5 -1 0 8 10.0 0.2
+    windows -4 4 -2.5 1 0 8 10.0 0.2
 
 # --- Los Angeles, Hollywood and Miami Beach ----------------------------------
 
@@ -545,6 +566,8 @@ shape QUEBEC_STONE
     mirror
     box 0 16.65 4.7 1.2 0.08 0.3 D8D4C8
     casements -5 1 5 0 -1 10 7.6 3 2 0.8 1.2 B lit 0.3
+    windows 4 4 5 -1 0 8 5.2 0.2
+    windows -4 4 -5 1 0 8 5.2 0.2
 
 shape TORONTO_BAY_GABLE
     # A Toronto bay-and-gable: red brick, a three-sided bay up both floors into a steep gable with painted barge
@@ -571,6 +594,8 @@ shape TORONTO_BAY_GABLE
     tri -6 9.6 2.5 6 9.6 2.5 0 12.0 2.5 A:0.85
     box -2 11.8 1.9 0.35 1.1 0.3 A:0.8
     windows -6 4 2.5 0 -1 5 5.6
+    windows 4 4 2.5 -1 0 8 5.6 0.2
+    windows -4 4 -2.5 1 0 8 5.6 0.2
 
 shape NEWFOUNDLAND_ROW
     # A jellybean row house of St John's: bright painted clapboard, white trim and corner boards, a flat roof or a
@@ -589,6 +614,8 @@ shape NEWFOUNDLAND_ROW
     box 4.4 11.92 0 0.8 0.08 0.85 FCFCF8
     box -1 13.1 -2.0 0.4 0.7 0.3 8A4434
     casements -5 1 2.5 0 -1 5 8 2 2 0.8 1.2 FCFCF8 lit 0.3
+    windows 4 4 2.5 -1 0 8 6.0 0.2
+    windows -4 4 -2.5 1 0 8 6.0 0.2
 
 shape AMERICAN_FRAME_HOUSE
     # A wooden house of the American small town and shore: clapboard, a gable to the road, a porch roof on posts
@@ -638,6 +665,8 @@ shape BAIRES_CORNER
     spire 5.4 22.3 -3.25 1.5 2.2 8 4A525E
     spire 5.4 24.2 -3.25 0.2 1.6 3 B89848
     windows -6 4 5 0 -1 10 16
+    windows 4 4 5 -1 0 8 16.0 0.2
+    windows -4 4 -5 1 0 8 16.0 0.2
 
 shape BAIRES_FLATS
     # Its neighbour of fewer floors: tall French doors with louvred shutters, a long balcony, a balustraded roof.
@@ -654,6 +683,8 @@ shape BAIRES_FLATS
     box -2 17.2 -2 1.6 1.2 1.6 A:0.9
     cyl -2 18.4 2.5 0.8 0.8 1.3 8 9A948A
     windows -6 4 5 0 -1 10 12
+    windows 4 4 5 -1 0 8 12.0 0.2
+    windows -4 4 -5 1 0 8 12.0 0.2
 
 # --- Valparaiso, the Andes and Brazil's cities -------------------------------
 
@@ -676,6 +707,8 @@ shape VALPARAISO_HOUSE
     quad 6.25 10.8 -2.5 -6 10.8 -2.5 -6 13.7 0 6.25 13.7 0 7A7E82
     tri -6 10.8 -2.5 -6 10.8 2.5 -6 13.7 0 A:0.8
     windows -6 4 2.5 0 -1 5 6.8
+    windows 4 4 2.5 -1 0 8 6.8 0.2
+    windows -4 4 -2.5 1 0 8 6.8 0.2
 
 shape VALPARAISO_FLAT
     # Its neighbour with a flat roof and a wooden balcony, painted in another bright colour.
@@ -690,6 +723,8 @@ shape VALPARAISO_FLAT
     box -1 11.45 -0.8 2.0 0.07 1.6 8A8E92
     box 3 10.4 1.4 0.03 0.8 0.03 606060
     windows -6 4 2.5 0 -1 5 5.4
+    windows 4 4 2.5 -1 0 8 5.6 0.2
+    windows -4 4 -2.5 1 0 8 5.6 0.2
 
 shape ANDEAN_BRICK
     # A house of La Paz or Lima's edge: bare red brick between concrete floor slabs, big windows in bright frames,
@@ -723,7 +758,8 @@ shape BRAZIL_HOUSE
     box 5.9 8.9 0 0.14 0.9 5 A
     box 5.95 9.85 0 0.2 0.08 5 FAF6EA
     box 5.9 10.35 0 0.14 0.45 1.8 A
-    dome 5.9 10.8 0 1.2 0.7 A
+    tbox 5.9 10.8 0 0.14 1.2  5.9 11.22 0 0.14 0.90 A
+    tbox 5.9 11.22 0 0.14 0.90  5.9 11.50 0 0.14 0.30 A
     mirror
     box 5.95 10.35 4.7 0.18 0.45 0.25 FAF6EA
     repeat 3 0 0 3.2
