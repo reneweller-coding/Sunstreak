@@ -1,6 +1,7 @@
 # High-rises of the regions of the world (data/architecture.txt says where they stand; the rules of the language are in
 # 00-language.txt). Outline and crown first, then the pattern of the facade as few long quads and bands, then the foot.
 # A: walls, B: roofs and accents, C: the windows' light. Below 4.2 m the front (+x) is plain: shops are baked there.
+# Written by tools/towers/make_towers.py: change a tower there, not here.
 
 shape TWR_NY_STEPPED
     # A stone tower of the 1920s: three setbacks, piers, a copper pyramid, a water tank.
