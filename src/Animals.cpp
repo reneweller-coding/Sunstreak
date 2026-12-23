@@ -15,7 +15,9 @@
 #include <array>
 #include <cmath>
 #include <cstdlib>
+#include <iterator>
 #include <map>
+#include <mutex>
 #include <tuple>
 
 namespace sunstreak
@@ -173,7 +175,20 @@ struct Zoo
     std::map<std::string, size_t> m_at;     ///< by name
     /** @brief The close and the far mesh of animals already built (standing at the origin), by what they depend on. */
     mutable std::map<std::string, std::array<MeshBuilder, 2>> m_made;
+    /** @brief The level that did for a species, budget, first level, pose and coat: most need no second go. */
+    mutable std::map<std::tuple<std::string, int, size_t, int, uint64_t>, size_t> m_level;
 };
+
+/**
+ * @brief Guards what is built on the way (Zoo::m_made, Zoo::m_level): the world's worker, the main thread and the late
+ *        vehicles all build animals.
+ * @return the lock
+ */
+std::mutex &zooLock()
+{
+    static std::mutex lock;
+    return lock;
+}
 
 /**
  * @brief Reads a colour RRGGBB.
@@ -182,7 +197,8 @@ struct Zoo
  */
 Color hexColor( const std::string &w )
 {
-    if ( w.size() != 6 ) return Color{ 0, 0, 0, 0 };
+    if ( w.size() != 6 || w.find_first_not_of( "0123456789abcdefABCDEF" ) != std::string::npos )
+        return Color{ 0, 0, 0, 0 };
     const unsigned long v = std::strtoul( w.c_str(), nullptr, 16 );
     return Color{ static_cast<unsigned char>( v >> 16 & 255 ), static_cast<unsigned char>( v >> 8 & 255 ),
                   static_cast<unsigned char>( v & 255 ), 255 };
@@ -246,6 +262,12 @@ Zoo readZoo()
         const std::vector<std::string> w = splitLine( line, ' ' );
         const std::string             &op = w.front();
         auto f = [&]( size_t i ) { return i < w.size() ? std::strtof( w[i].c_str(), nullptr ) : 0.0f; };
+        auto slot = [&]( size_t i, int none )
+        {   // a colour slot by name; a word that is none is a broken line
+            const int found = i < w.size() ? slotOf( w[i], -1 ) : -1;
+            if ( found < 0 && i < w.size() ) ++errors;
+            return found < 0 ? none : found;
+        };
         if ( op == "species" && w.size() >= 2 )
         {
             finish();   // before the new one copies it
@@ -307,7 +329,7 @@ Zoo readZoo()
         else if ( ( op == "tail" || op == "chain" || op == "horn" || op == "trunk" ) && w.size() >= 10 )
         {   // tail SLOT TIP x y z r x y z r ...
             Chain c;
-            c.m_slot = slotOf( w[1], COAT );
+            c.m_slot = slot( 1, COAT );
             c.m_tip = slotOf( w[2], -1 );
             c.m_head = op == "horn" || op == "trunk";
             c.m_joints = joints( 3 );
@@ -325,30 +347,40 @@ Zoo readZoo()
         {
             first( op == "fin" ? OF_FIN : OF_HEADFIN );
             s->m_fins.push_back( { Vector3{ f( 2 ), f( 3 ), f( 4 ) }, Vector3{ f( 5 ), f( 6 ), f( 7 ) },
-                                   Vector3{ f( 8 ), f( 9 ), f( 10 ) }, slotOf( w[1], COAT ), op == "headfin" } );
+                                   Vector3{ f( 8 ), f( 9 ), f( 10 ) }, slot( 1, COAT ), op == "headfin" } );
         }
         else if ( op == "nofin" )
             s->m_fins.clear();
         else if ( ( op == "ear" || op == "roundear" ) && w.size() >= 9 )
         {   // ear SLOT S TH length width up out back
-            Spot e{ f( 2 ), f( 3 ), f( 4 ), f( 5 ), f( 6 ), f( 7 ), f( 8 ), slotOf( w[1], COAT ), op == "roundear" };
+            Spot e{ f( 2 ), f( 3 ), f( 4 ), f( 5 ), f( 6 ), f( 7 ), f( 8 ), slot( 1, COAT ), op == "roundear" };
             s->m_ears = { e };
         }
         else if ( op == "noear" )
             s->m_ears.clear();
         else if ( op == "eye" && w.size() >= 4 )
-            s->m_eyes = { Spot{ f( 1 ), f( 2 ), f( 3 ), 0, 0, 0, 0, w.size() > 4 ? slotOf( w[4], EYE ) : EYE, false } };
+            s->m_eyes = { Spot{ f( 1 ), f( 2 ), f( 3 ), 0, 0, 0, 0, slot( 4, EYE ), false } };
         else if ( op == "col" && w.size() >= 3 )
-            s->m_col[static_cast<size_t>( slotOf( w[1], COAT ) )] = hexColor( w[2] );
+        {
+            const int   part = slotOf( w[1], -1 );
+            const Color c = hexColor( w[2] );
+            if ( part < 0 || c.a == 0 )
+                ++errors;
+            else
+                s->m_col[static_cast<size_t>( part )] = c;
+        }
         else if ( op == "paint" && w.size() >= 6 )
-            s->m_zones.push_back( { slotOf( w[1], MARK ), f( 2 ), f( 3 ), f( 4 ), f( 5 ) } );
+            s->m_zones.push_back( { slot( 1, MARK ), f( 2 ), f( 3 ), f( 4 ), f( 5 ) } );
         else if ( op == "plain" )
             s->m_zones.clear(), s->m_pattern = PatternE::NONE, s->m_sock = 0.0f;
         else if ( op == "pattern" && w.size() >= 2 )
         {
             static const char *const names[] = { "none", "patches", "stripes", "spots", "net", "speckles" };
-            for ( size_t i = 0; i < std::size( names ); ++i )
-                if ( w[1] == names[i] ) s->m_pattern = static_cast<PatternE>( i );
+            const auto found = std::find( std::begin( names ), std::end( names ), w[1] );
+            if ( found == std::end( names ) )
+                ++errors;
+            else
+                s->m_pattern = static_cast<PatternE>( found - std::begin( names ) );
             if ( w.size() > 2 ) s->m_grain = f( 2 );
         }
         else if ( op == "wool" )
@@ -359,7 +391,7 @@ Zoo readZoo()
             if ( w.size() > 2 ) s->m_manew = f( 2 );
         }
         else if ( op == "sock" && w.size() >= 2 )
-            s->m_sock = f( 1 ), s->m_sockSlot = w.size() > 2 ? slotOf( w[2], LEGS ) : LEGS;
+            s->m_sock = f( 1 ), s->m_sockSlot = slot( 2, LEGS );
         else if ( op == "wings" && w.size() >= 5 )
             s->m_wingFront = f( 1 ), s->m_wingBack = f( 2 ), s->m_wingTip = f( 3 ), s->m_span = f( 4 ), s->m_bird = true;
         else if ( op == "nowings" )
@@ -372,6 +404,8 @@ Zoo readZoo()
             s->m_small = true;
         else if ( op == "big" )
             s->m_small = false;
+        else if ( op == "size" && ( f( 1 ) <= 0.0f || ( w.size() > 2 && f( 2 ) <= 0.0f ) ) )
+            ++errors;
         else if ( op == "size" && w.size() > 3 && w[3] == "all" )
             late = { f( 1 ), f( 2 ) };   // the lines still to come are in the same measures
         else if ( op == "size" )
@@ -1896,18 +1930,24 @@ void Maker::build( MeshBuilder &m, int part )
  */
 void within( const Species &sp, const AnimalSpec &spec, size_t from, int budget, MeshBuilder &out )
 {
-    // The level that did for the last one like it is tried first: most need no second go.
-    static std::map<std::tuple<std::string, int, size_t>, size_t> last;
     // (a far mesh's budget follows its close one's, so it is not part of what is remembered)
-    const std::tuple<std::string, int, size_t> key{ sp.m_name, from >= 9 ? 0 : budget, from };
-    const auto                                      found = last.find( key );
-    for ( size_t l = found != last.end() ? found->second : from; l < std::size( Levels ); )
+    const std::tuple<std::string, int, size_t, int, uint64_t> key{ sp.m_name, from >= 9 ? 0 : budget, from,
+                                                                  static_cast<int>( spec.m_pose ),
+                                                                  static_cast<uint64_t>( spec.m_key ) };
+    const Zoo &z = zoo();
+    size_t     start = from;
+    {
+        const std::lock_guard<std::mutex> hold( zooLock() );
+        if ( const auto found = z.m_level.find( key ); found != z.m_level.end() ) start = found->second;
+    }
+    for ( size_t l = start; l < std::size( Levels ); )
     {
         out.clear();
         Maker( sp, spec, Levels[l] ).build( out, 0 );
         if ( static_cast<int>( out.triangleCount() ) <= budget )
         {
-            last[key] = l;
+            const std::lock_guard<std::mutex> hold( zooLock() );
+            z.m_level[key] = l;
             return;
         }
         // On to the level that should do, judged by how finely each one goes round and along the body.
@@ -2014,17 +2054,26 @@ bool buildAnimal( MeshBuilder &out, const AnimalSpec &spec, AnimalDetailE detail
                            static_cast<int>( std::lround( one.m_turn * 10.0f ) ) };
     add( facts, sizeof( facts ) );
     add( &one.m_mat, sizeof( Mat ) );
-    std::array<MeshBuilder, 2> &made = zoo().m_made[key];
-    MeshBuilder                &near = made[0], &far = made[1];
-    if ( near.triangleCount() == 0 )
+    const Zoo                        &z = zoo();
+    const std::array<MeshBuilder, 2> *made = nullptr;   // once in the map it stays as it is
     {
+        const std::lock_guard<std::mutex> hold( zooLock() );
+        if ( const auto found = z.m_made.find( key ); found != z.m_made.end() ) made = &found->second;
+    }
+    if ( !made )
+    {   // Built without the lock: two threads may both build it, the first one's stays.
+        std::array<MeshBuilder, 2> fresh;
+        MeshBuilder               &near = fresh[0], &far = fresh[1];
         within( *sp, one, from, budget, near );
         const int near45 = static_cast<int>( near.triangleCount() ) * 45 / 100;
         // The far mesh does not grow with the close one: it has a ceiling of its own.
         const bool small = sp->m_small || sp->m_bird;
         const int  most = one.m_budget > 0 ? 162 : small ? ( one.m_herd ? 72 : 90 ) : one.m_herd ? 97 : 207;
         within( *sp, one, 9, std::max( std::min( 40, budget / 2 ), std::min( near45, most ) ), far );
+        const std::lock_guard<std::mutex> hold( zooLock() );
+        made = &z.m_made.try_emplace( key, std::move( fresh ) ).first->second;
     }
+    const MeshBuilder &near = ( *made )[0], &far = ( *made )[1];
     // Feet that reach a little below the ground stand on it.
     float   lift = 0.0f;
     Vector3 lo{}, hi{};

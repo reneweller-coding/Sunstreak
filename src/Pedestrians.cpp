@@ -563,6 +563,17 @@ void Pedestrians::step( Walker &p, float dt, const Track &track, const PlayerCar
         v = p.m_speed * ( p.m_hurry ? 2.0f : 1.0f );
         const float dir = p.m_xTo > p.m_x ? 1.0f : -1.0f;
         p.m_x += dir * v * dt;
+        // Who is not to be hit leaps out of the way of a car that is upon them, on to that side's kerb.
+        const double gap = p.m_s - car.m_s;
+        const float  beside = p.m_x - car.m_x, room = car.m_spec.m_width * 0.5f + 0.6f;
+        if ( ( mode != PedestriansE::CAN_BE_HIT || sparedWalker( p ) ) && car.m_speed > 1.0f && gap > -2.5 &&
+             gap < 3.0 + 0.4 * static_cast<double>( car.m_speed ) && std::abs( beside ) < room )
+        {
+            const float away = beside >= 0.0f ? 1.0f : -1.0f;
+            p.m_x += away * 6.0f * dt;
+            p.m_xTo = away * ( p.m_edge + CrossingBase );
+            p.m_hurry = true;
+        }
         p.m_yawTo = dir > 0.0f ? 0.5f * PI : -0.5f * PI;
         p.m_lift = std::abs( p.m_x ) < p.m_edge ? 0.0f : p.m_liftKerb;
         if ( ( dir > 0.0f && p.m_x >= p.m_xTo ) || ( dir < 0.0f && p.m_x <= p.m_xTo ) )

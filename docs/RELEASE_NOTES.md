@@ -1,5 +1,37 @@
 # Sunstreak release notes
 
+## Unreleased
+
+- **Round instead of angular:** your car, the traffic, the police and the vehicles at the roadside have smooth bodies
+  now, with wheel arches, glass, lamps and mirrors and with real wheels; every lorry, bus and van has windows and lamps,
+  and the trains and boats have rounded noses and hulls. The people have shaped bodies, hands with fingers, faces, and
+  hair and beards that differ from region to region; the figures in the roadside scenes are built the same way. No two
+  who are dressed alike look alike, unless they wear a uniform. On the pavements there are now school children, workers,
+  tourists, joggers, farmers and office people, some with a pushchair, a dog or a parasol; a child or somebody with a
+  pushchair always gets out of the way, whatever PEDESTRIANS is set to.
+- **Believable accidents:** every vehicle has a mass. A scooter or a motorcycle topples, hops or is thrown aside, slides
+  with sparks and a grinding noise and stays lying; its riders come off, get up, walk to the edge of the road and shake a
+  fist after you (nobody is ever hurt for good). A car is shoved or spins, comes to rest with its hazard lights on and,
+  if little is broken, drives on after a while; a lorry or a bus hardly moves. Mirrors, hubcaps, strips of bumper and
+  the load off a rack lie on the road for a few seconds. What comes up behind, from either side of the road, brakes,
+  changes lanes or goes round. Rivals, local heroes, thieves and patrol cars are subject to the same rules, the replay
+  shows the accident, and what slides goes farther on a wet or snowy road. The smoke of your own tyres is thinner and
+  shorter, so that it hides nothing.
+- **Each country's own vehicles:** 120 vehicles of the data files now drive in the moving traffic, and 165 of the 202
+  countries and territories have some of their own: taxis, shared minibuses, buses, tuk-tuks and other three-wheelers,
+  lorries, mopeds and motorcycles, by town and country.
+- **An everyday mix of their own:** which cars fill the road, and in which paints, follows the country too: 13 bodies
+  (from hatchback, saloon and pickup to the Japanese small box car and the flatbed lorry) in 25 paints, set for all
+  twelve regions of the world and for 42 countries of their own, in the new `data/traffic.txt`. The cars parked along the
+  streets follow the same mix.
+- **Two-wheelers with company:** some carry a second rider, others crates, a delivery box, a basket or bunches of
+  flowers, and touring motorcycles come in small groups.
+- **80 new roadside scenes** for places that had few: 30 for the islands, Africa and Arabia, and two each for 25
+  countries, with boats, stalls, dances, games, landmarks and animals.
+- **Animals:** every animal is one continuous body now, with legs, tail, horns, coat patterns and stripes, on the road,
+  in the herds and yards, in the air and in the sea, and there are more kinds of them (the new `data/animals.txt`, 240
+  entries, colour variants and young among them).
+
 ## 1.2.1
 
 - **Dust that no longer hides the traffic:** on gravel, dirt and sand the cloud behind every vehicle had grown wider

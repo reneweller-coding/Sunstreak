@@ -127,6 +127,9 @@ Matrix poseMatrix( const Pose &p, const Vec3d &origin )
 /** @brief The first of the figure numbers (figureMesh) of riders off their two-wheelers. */
 constexpr uint8_t FigureThrown = 16;
 
+/** @brief How many poses such a rider has (RiderPoseE). */
+constexpr int FigurePoses = static_cast<int>( RiderPoseE::SHAKE ) + 1;
+
 /**
  * @brief The model matrix of a traffic vehicle: its pose, and for a two-wheeler its lean or its fall.
  * @param[in] c       the vehicle
@@ -273,7 +276,7 @@ void Renderer::unload()
     unloadTargets();
     for ( auto &[key, mesh] : m_keyedParts ) UnloadMesh( mesh );
     m_keyedParts.clear();
-    for ( auto &[key, mesh] : m_figures ) UnloadMesh( mesh );
+    for ( auto &[key, figure] : m_figures ) UnloadMesh( figure.m_mesh );
     m_figures.clear();
     for ( auto &[key, mesh] : m_dogMeshes ) UnloadMesh( mesh );
     m_dogMeshes.clear();
@@ -543,17 +546,35 @@ const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
     const FigureDetailE detail = std::abs( dist ) > PedestrianFar ? FigureDetailE::FAR
                                  : std::abs( dist ) > FigureNear  ? FigureDetailE::BAKED
                                                                   : FigureDetailE::NEAR;
+    auto ready = [&]( FigureDetailE how, int as ) -> const Mesh *
+    {
+        const auto found = m_figures.find( hash64( look.m_key + static_cast<uint64_t>( how ) * 0x1000000ull +
+                                                   static_cast<uint64_t>( as ) * 0x10000ull ) );
+        if ( found == m_figures.end() ) return nullptr;
+        found->second.m_used = m_figureFrame;
+        return &found->second.m_mesh;
+    };
+    if ( const Mesh *mesh = ready( detail, ride ) ) return mesh;
+    if ( m_figureMs >= FigureBudgetMs )
+    {   // No time left this frame: as they were a moment ago, more or less fine, or in the pose before.
+        for ( FigureDetailE how : { FigureDetailE::BAKED, FigureDetailE::FAR, FigureDetailE::NEAR } )
+            if ( const Mesh *mesh = ready( how, ride ) ) return mesh;
+        if ( ride >= FigureThrown )
+            for ( int as = FigureThrown + ( ride - FigureThrown ) % 2; as < FigureThrown + 2 * FigurePoses; as += 2 )
+                if ( const Mesh *mesh = ready( detail, as ) ) return mesh;
+        return nullptr;
+    }
     const uint64_t key = hash64( look.m_key + static_cast<uint64_t>( detail ) * 0x1000000ull +
                                  static_cast<uint64_t>( ride ) * 0x10000ull );
-    const auto     found = m_figures.find( key );
-    if ( found != m_figures.end() ) return &found->second;
-    if ( m_figureMs >= FigureBudgetMs ) return nullptr;
-    const double began = GetTime();
+    const double   began = GetTime();
     if ( m_figures.size() > 400 )
-    {
-        for ( auto &[k, mesh] : m_figures ) UnloadMesh( mesh );
-        m_figures.clear();
-    }
+        std::erase_if( m_figures,
+                       [&]( auto &entry )
+                       {   // those not drawn for a while; the ones in view stay
+                           if ( m_figureFrame - entry.second.m_used < 120 ) return false;
+                           UnloadMesh( entry.second.m_mesh );
+                           return true;
+                       } );
     MeshBuilder mb;
     if ( ride >= FigureThrown )
     {
@@ -565,7 +586,7 @@ const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
         buildRider( mb, look, ride, detail );
     else
         buildFigure( look, mb, detail );
-    const Mesh *made = &m_figures.emplace( key, mb.upload() ).first->second;
+    const Mesh *made = &m_figures.emplace( key, Figure{ mb.upload(), m_figureFrame } ).first->second.m_mesh;
     m_figureMs += ( GetTime() - began ) * 1000.0;
     return made;
 }
@@ -719,6 +740,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     const Track       &track = *in.m_track;
     const Shader      &s = m_world.m_shader;
     m_figureMs = 0.0;
+    ++m_figureFrame;
 
     Camera3D c3{};
     c3.position = Vector3{ 0, 0, 0 };

@@ -68,6 +68,25 @@ int signaturePick( const Models &models, const DrivePlace &place, Rng &rng, bool
     return -1;
 }
 
+bool trailNext( TrailMark &last, double s, float x, float yaw, float piece, TrailMark &from )
+{
+    const double ds = s - last.m_s;
+    const float  dx = x - last.m_x;
+    const float  dist = std::sqrt( static_cast<float>( ds * ds ) + dx * dx );
+    if ( !last.m_on || dist > TrailBreak )
+    {   // It begins here (or the vehicle was moved).
+        last = { s, x, yaw, true };
+        return false;
+    }
+    if ( dist < piece ) return false;
+    const float k = piece / dist;
+    from = last;
+    last.m_s += ds * static_cast<double>( k );
+    last.m_x += dx * k;
+    last.m_yaw += std::remainder( yaw - last.m_yaw, Tau ) * k;
+    return true;
+}
+
 void Traffic::reset( uint64_t seed, double startS )
 {
     m_cars.clear();
@@ -259,6 +278,7 @@ void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
     const Segment &seg = track.segment( static_cast<long>( c.m_s / SegmentLength ) );
     const float    dir = c.m_oncoming ? -1.0f : 1.0f;
     const float    heading = c.m_oncoming ? Tau * 0.5f : 0.0f;
+    c.m_siren = 0;   // what was hit is off its call: no lights, no siren, and nobody makes way for it
     if ( c.m_down )
     {
         // It turns over at a steady rate, hops, and what would sink into the road while upside down is held up.
@@ -1433,6 +1453,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             const float   mine = laneCenter( c.m_lane, lanes, seg.m_halfWidth ) + c.m_xOff;
             const Hazard *near = nullptr;
             double        nearGap = 1e9;
+            bool          blocked = false;   // something lies in the lane it steers for
             auto          ahead = [&]( const Hazard &h )
             { return ( h.m_s - c.m_s ) * dir - static_cast<double>( h.m_halfL + c.m_length * 0.5f ); };
             auto seen = [&]( const Hazard &h )
@@ -1444,8 +1465,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             for ( const Hazard &h : hazards )
             {
                 const float clear = h.m_halfW + c.m_width * 0.5f + 0.35f;
-                if ( seen( h ) && ahead( h ) < nearGap &&
-                     ( std::abs( h.m_x - mine ) < clear || std::abs( h.m_x - c.m_x ) < clear - 0.25f ) )
+                const bool  inLane = std::abs( h.m_x - mine ) < clear;
+                blocked = blocked || ( inLane && seen( h ) );
+                if ( seen( h ) && ahead( h ) < nearGap && ( inLane || std::abs( h.m_x - c.m_x ) < clear - 0.25f ) )
                 {
                     near = &h;
                     nearGap = ahead( h );
@@ -1458,7 +1480,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 for ( int d : { -1, 1 } )
                 {
                     const int l = c.m_lane + d;
-                    if ( other || l < 0 || l >= lanes || !ownLane( l ) || closedAhead( l, 80.0 ) || !roomIn( l ) )
+                    // Only out of a lane that is itself blocked: on the way to a free one it keeps to that.
+                    if ( !blocked || other || l < 0 || l >= lanes || !ownLane( l ) || closedAhead( l, 80.0 ) ||
+                         !roomIn( l ) )
                         continue;
                     const float x = laneCenter( l, lanes, seg.m_halfWidth ) + c.m_xOff;
                     auto        taken = [&]( const Hazard &h )
@@ -1467,7 +1491,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     c.m_lane = l;
                     other = true;
                 }
-                if ( !other )
+                if ( blocked && !other )
                 {
                     // Round it within its half (a wheel over the middle at most).
                     const float low = laneCenter( lo, lanes, seg.m_halfWidth ) - laneW * 0.5f;
@@ -1479,13 +1503,23 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                         if ( round < 1e8f || x < low + c.m_width * 0.5f - 0.8f || x > high - c.m_width * 0.5f + 0.8f ||
                              std::abs( x ) > seg.m_halfWidth - c.m_width * 0.5f + 0.5f )
                             continue;
+                        // Not into what lies beside it.
+                        auto beside = [&]( const Hazard &h )
+                        {
+                            return std::abs( h.m_s - near->m_s ) <
+                                       static_cast<double>( h.m_halfL + near->m_halfL + c.m_length ) &&
+                                   std::abs( h.m_x - x ) < h.m_halfW + c.m_width * 0.5f;
+                        };
+                        if ( std::any_of( hazards.begin(), hazards.end(), beside ) ) continue;
                         round = x;
                     }
                 }
                 if ( std::abs( near->m_x - c.m_x ) < clear - 0.25f && nearGap > -1.0 )
                 {
                     const float room = std::max( 0.0f, static_cast<float>( nearGap ) - 2.0f );
-                    want = std::min( want, std::sqrt( 10.0f * room ) + ( other || round < 1e8f ? 3.0f : 0.0f ) );
+                    // It creeps on only where there is a way: else it comes to a stop behind.
+                    const bool way = !blocked || other || round < 1e8f;
+                    want = std::min( want, std::sqrt( 10.0f * room ) + ( way ? 3.0f : 0.0f ) );
                     braking = 6.0f;
                 }
             }
