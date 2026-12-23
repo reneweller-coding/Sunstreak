@@ -6,6 +6,7 @@
  */
 #include "Achievements.h"
 #include "Animals.h"
+#include "Audio.h"
 #include "Architecture.h"
 #include "Car.h"
 #include "Climate.h"
@@ -22,6 +23,7 @@
 #include "Pedestrians.h"
 #include "People.h"
 #include "Phrases.h"
+#include "PlaceSounds.h"
 #include "Police.h"
 #include "Race.h"
 #include "Records.h"
@@ -3233,6 +3235,103 @@ int main()
             return false;
         };
         check( styled( "PARIS" ) && styled( "BANGKOK" ), "Paris and Bangkok are built in their own way" );
+    }
+    {   // The sounds of the places: the table reads, every country hears what belongs to it, the same road the same sounds.
+        check( soundErrors() == 0 && soundLines().size() > 40, "data/sounds.txt reads without errors" );
+        bool all = true, bounds = true;
+        for ( int k = 0; k < SoundCount; ++k )
+        {
+            const SoundE s = static_cast<SoundE>( k );
+            all = all && soundByName( soundName( s ) ) == s &&
+                  std::any_of( soundLines().begin(), soundLines().end(),
+                               [s]( const SoundLine &l ) { return l.m_sound == s; } );
+        }
+        check( all, "every sound of the places has its name and a line that puts it somewhere" );
+        const auto heard = []( const char *place, SoundE sound )
+        {
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+                if ( !d.m_name || std::string( d.m_name ) != place ) continue;
+                const SoundPlace p = soundPlaceOf( d );
+                return std::any_of( soundLines().begin(), soundLines().end(),
+                                    [&]( const SoundLine &l ) { return l.m_sound == sound && soundFits( l, p ); } );
+            }
+            return false;
+        };
+        check( heard( "MARRAKECH", SoundE::CALL ) && heard( "ISTANBUL", SoundE::CALL ) && !heard( "ROME", SoundE::CALL ) &&
+                   !heard( "BALI", SoundE::CALL ) && !heard( "SAHARA DUNES", SoundE::CALL ),
+               "a call from a minaret in Marrakech and Istanbul, none in Rome, on Bali or among the dunes" );
+        check( heard( "KYOTO", SoundE::TEMPLE_BELL ) && !heard( "PARIS", SoundE::TEMPLE_BELL ) &&
+                   heard( "ROME", SoundE::CHURCH_BELLS ) && !heard( "KYOTO", SoundE::CHURCH_BELLS ) &&
+                   heard( "BALI", SoundE::GAMELAN ) && heard( "SAHARA DUNES", SoundE::DESERT_WIND ),
+               "temple bells in Kyoto, church bells in Rome, gamelan on Bali, wind over the Sahara" );
+        const SoundPlace town = []
+        {
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+                if ( d.m_name && std::string( d.m_name ) == "MARRAKECH" ) return soundPlaceOf( d );
+            }
+            return SoundPlace{};
+        }();
+        const auto placeAt = [&]( double ) -> const SoundPlace & { return town; };
+        std::vector<SoundSource> one, two, part;
+        soundSources( 77, 0.0, 30000.0, placeAt, one );
+        soundSources( 77, 0.0, 30000.0, placeAt, two );
+        soundSources( 77, 10000.0, 12000.0, placeAt, part );
+        bool same = !one.empty() && one.size() == two.size();
+        for ( size_t i = 0; same && i < one.size(); ++i )
+            same = one[i].m_id == two[i].m_id && one[i].m_s == two[i].m_s && one[i].m_off == two[i].m_off;
+        for ( const SoundSource &a : part )
+            same = same && std::any_of( one.begin(), one.end(), [&]( const SoundSource &b ) { return a.m_id == b.m_id; } );
+        for ( const SoundSource &a : one )
+            bounds = bounds && a.m_off >= SoundNearest && a.m_off <= SoundFarthest && a.m_loud > 0.0f && a.m_loud <= 1.0f &&
+                     a.m_reach <= SoundReachMost && a.m_id != 0;
+        check( same, "equal seed, equal places, however much of the road is asked for" );
+        // Driving through: never more than three, never one of them twice, the levels within 0..1.
+        SoundStage stage;
+        int        most = 0;
+        SoundEar   ear;
+        ear.m_speed = 50.0f;
+        ear.m_time = SoundDay | SoundPrayer;
+        for ( double s = 0.0; s < 30000.0; s += 5.0 )
+        {
+            ear.m_s = s;
+            const SoundFeeds &f = stage.update( one, ear );
+            int               n = 0;
+            for ( int i = 0; i < SoundSlots; ++i )
+            {
+                if ( !f[i].m_id ) continue;
+                ++n;
+                bounds = bounds && f[i].m_gain >= 0.0f && f[i].m_gain <= 1.0f && std::abs( f[i].m_pan ) <= 1.0f &&
+                         f[i].m_pitch > 0.9f && f[i].m_pitch < 1.1f;
+                for ( int j = 0; j < i; ++j ) bounds = bounds && f[j].m_sound != f[i].m_sound;
+            }
+            most = std::max( most, n );
+        }
+        check( bounds && most >= 1 && most <= SoundSlots, "at most three sources at a time, their levels within bounds" );
+        std::printf( "      %zu lines of sounds, %zu sources in 30 km of Marrakech, at most %d at once\n", soundLines().size(),
+                     one.size(), most );
+    }
+    {   // Every sound of the places synthesised offline: audible, never above -6 dBFS, silent again at the end.
+        bool  loud = true, quiet = true, ends = true;
+        float least = 1.0f, most = 0.0f;
+        for ( int k = 0; k < SoundCount; ++k )
+        {
+            const std::vector<float> buf = Audio::renderPlaces( { static_cast<SoundE>( k ) }, 8.0f );
+            float                    peak = 0.0f;
+            for ( const float v : buf ) peak = std::max( peak, std::isfinite( v ) ? std::abs( v ) : 10.0f );
+            least = std::min( least, peak );
+            most = std::max( most, peak );
+            loud = loud && peak > 0.02f;
+            quiet = quiet && peak <= 0.5f;
+            ends = ends && std::abs( buf[0] ) < 0.001f && std::abs( buf[buf.size() - 2] ) < 0.002f;
+        }
+        check( loud && quiet, "every sound of the places is heard and stays below -6 dBFS" );
+        check( ends, "they start and end in silence" );
+        std::printf( "      peaks of the places' sounds %.1f to %.1f dBFS\n", 20.0f * std::log10( least ),
+                     20.0f * std::log10( most ) );
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
         check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );

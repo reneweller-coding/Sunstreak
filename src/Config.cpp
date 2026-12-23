@@ -291,6 +291,11 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_mute = true;
         else if ( a == "--audio-test" )
             o.m_audioTest = next();
+        else if ( a == "--sound-test" )
+        {
+            o.m_soundTest = next();
+            if ( o.m_soundTest != "list" ) o.m_soundTestFile = next();
+        }
         else if ( a == "--find" )
         {
             const std::string what = next();

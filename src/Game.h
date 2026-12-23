@@ -399,6 +399,9 @@ private:
     /** @brief Feeds the engine sound. */
     void updateAudio();
 
+    /** @brief Hears the sources beside the road (data/sounds.txt). */
+    void updatePlaceSounds();
+
     /**
      * @brief Counts kilometres, discovered biomes and what they unlock.
      * @param[in] ds  metres driven this frame
@@ -1053,7 +1056,12 @@ private:
     };
     std::vector<Pending> m_pending;               ///< the sounds waiting for their moment
     float                m_hornCool = 0.0f;       ///< seconds until the horn may sound again
-    float                m_bellIn = 20.0f;        ///< seconds until a village's church may ring again
+    SoundStage           m_soundStage;            ///< which sources beside the road are heard
+    std::vector<SoundSource> m_soundSources;      ///< those of the road around the car
+    std::map<const BiomeDef *, SoundPlace> m_soundPlaces;   ///< what the places are like to the sounds
+    long                 m_soundCell = -1;        ///< the stretch they were worked out for
+    uint64_t             m_soundSeed = 0;         ///< and the track
+    int                  m_soundData = -1;        ///< and the data files
     float                m_brakeHeat = 0.0f;      ///< 0..1 how hot the brakes are (they glow from long hard braking)
     float                m_headFlash = 0.0f;      ///< seconds of the headlights' flash left
     float                m_flashCool = 0.0f;      ///< seconds until they may flash again
