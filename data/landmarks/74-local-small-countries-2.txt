@@ -19,6 +19,7 @@ shape TAIS_LOOM_STALL
 shape MICROLET
     home EAST TIMOR | 0.005 1 8 | town
     # A microlet, the little minibus of Dili: a small van painted in loud colours with a name across the windscreen and music thumping inside.
+    vehicle
     box 0 1.0 0 0.8 0.7 2 C83AA8
     box 0 1.35 0 0.81 0.25 1.8 2A3A4A glass
     box 0 1.85 1.95 0.7 0.1 0.01 F2E81E
@@ -113,6 +114,7 @@ shape DUGOUT_CANOE_CARVING
 shape CARIBBEAN_MINIBUS
     home DOMINICA, SAINT LUCIA, SAINT VINCENT, GRENADA, ANTIGUA AND BARBUDA, SAINT KITTS AND NEVIS, BARBADOS, BAHAMAS, TRINIDAD AND TOBAGO | 0.005 1 8 | town
     # A private minibus of the islands with a name painted across the windscreen and flashy decals, tinted windows and music playing loud.
+    vehicle
     box 0 1.15 0 0.9 0.85 2.4 F2F2F2
     box 0 1.5 0 0.91 0.3 2.2 1E2A3A glass
     box 0 1.95 2.38 0.75 0.1 0.03 E83A3A
@@ -194,6 +196,7 @@ shape MODEL_VILLAGE_ROWS
 shape WOOD_GAS_TRUCK
     home NORTH KOREA | 0.004 1 10 | country
     # An old truck running on wood gas: a tall smoking gas generator stove mounted beside the cab, logs piled on the back.
+    vehicle
     box 0 1.2 2.2 1 0.7 0.9 3A5A3A
     box 0 1.7 1.6 0.95 0.5 0.6 3A5A3A
     box 0 0.9 -1.2 1.1 0.15 2.2 4A4A3A

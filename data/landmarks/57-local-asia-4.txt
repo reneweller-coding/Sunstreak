@@ -57,6 +57,7 @@ shape MICHI_NO_EKI
 shape ANGKOT
     home INDONESIA | 0.008 1 12 | town
     # An angkot: a small public minivan painted a bright route colour, its sliding door open, the route name on a board in the windscreen.
+    vehicle
     box 0 1.1 0 0.85 0.7 2.1 2A6AC8
     box 0.86 1.4 -0.2 0.01 0.3 1.6 2A3A4A glass
     tbox 0 0.5 2.1 0.85 0.4 0 1.6 2.25 0.8 0.2 2A6AC8

@@ -78,6 +78,7 @@ shape DALLAH_MONUMENT
 shape DESERT_PICKUP
     home SAUDI ARABIA, UAE, OMAN, QATAR, KUWAIT, JORDAN, YEMEN, SUDAN, LIBYA, MAURITANIA | 0.006 2 25 | arid
     # A white pickup in the desert: a big square truck with a water tank and a goat tethered in the bed, dust on its flanks.
+    vehicle
     box 0 0.95 1.5 0.95 0.45 1.4 F2F2EE
     box 0 1.65 0.6 0.9 0.35 0.8 F2F2EE
     box 0 1.7 1.41 0.8 0.25 0.01 2A3A4A glass
@@ -346,6 +347,7 @@ shape HAZELNUT_DRYING
 shape DOLMUS
     home TURKEY | 0.006 2 20 | town
     # A dolmus minibus: a white and yellow share taxi van with its destination board in the windscreen, waiting to fill up.
+    vehicle
     box 0 1.2 0 1.0 0.8 2.6 F2F2EE
     box 0 0.65 0 1.01 0.25 2.6 E8C02A
     box 1.01 1.5 -0.2 0.01 0.3 2.2 2A3A4A glass

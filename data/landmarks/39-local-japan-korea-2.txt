@@ -3,6 +3,7 @@
 shape KEI_TRUCK
     home JAPAN | 0.008 2 20
     # A kei truck: a tiny white pickup with a flat cab-over front, its little dropside bed loaded with vegetable crates.
+    vehicle
     box 0 1.05 1.2 0.7 0.65 0.5 F2F2F2
     box 0 1.3 1.71 0.6 0.3 0.01 2A3A4A glass
     box 0.71 1.3 1.2 0.01 0.25 0.35 2A3A4A glass
@@ -325,6 +326,7 @@ shape NIGHT_MARKET_ROW
 shape SCOOTER_ROW
     home TAIWAN, VIETNAM, INDONESIA, THAILAND, MALAYSIA, PHILIPPINES, CAMBODIA, LAOS | 0.008 1 10 | town
     # A row of scooters parked tight at the kerb, mirrors and baskets jostling, a helmet left on every seat.
+    vehicle
     repeat 10 0 0 0.6
     tube 0.6 0.25 -3.03 0.6 0.25 -2.97 0.25 8 1E1E1E
     repeat 10 0 0 0.6

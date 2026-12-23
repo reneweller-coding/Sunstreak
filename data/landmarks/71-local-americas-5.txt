@@ -161,6 +161,7 @@ shape BOILED_PEANUTS
 shape POUTINE_TRUCK
     home CANADA:QUEBEC, CANADA:ONTARIO, CANADA:NEW BRUNSWICK | 0.003 3 10 | country
     # A chip truck by the highway: an old van turned snack bar with a serving hatch, fries, cheese curds and gravy, picnic tables beside it.
+    vehicle
     box 0 1.4 0 1.1 1.2 3 F2F2EE
     box 1.11 1.6 0 0.01 0.45 1.6 2A2018
     box 1.4 1.15 0 0.3 0.03 1.6 C8C8C8

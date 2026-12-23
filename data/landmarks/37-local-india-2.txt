@@ -3,6 +3,7 @@
 shape AUTO_RICKSHAW
     home INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL, INDONESIA:JAKARTA, EGYPT, NIGERIA, ETHIOPIA, KENYA, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR, PERU, SUDAN | 0.008 1 12 | town
     # An auto rickshaw: a three-wheeled scooter cab, green below with a yellow canopy, the driver up front.
+    vehicle
     tbox 0 0.35 0 0.65 1.0 0 1.1 0 0.62 0.9 3A8A3A
     blob 0 1.45 -0.1 0.68 0.6 1.0 F2C21E
     box 0 1.45 0.88 0.5 0.3 0.02 2A3A4A glass
@@ -14,6 +15,7 @@ shape AUTO_RICKSHAW
 shape PAINTED_GOODS_TRUCK
     home INDIA, PAKISTAN, NEPAL, AFGHANISTAN, BANGLADESH | 0.006 3 25
     # A painted goods truck: a snub-nosed cab in bright colours with a carved crown over the windscreen, the load under a blue tarpaulin, words painted across the tailboard.
+    vehicle
     box 0 1.6 3.2 1.15 1.0 0.9 F2A21E
     box 0 2.1 4.11 1.0 0.35 0.01 2A3A4A glass
     tbox 0 2.6 3.6 1.1 0.5 0 3.3 3.9 0.9 0.4 C82A2A
@@ -269,6 +271,7 @@ shape TUBEWELL
 shape TRACTOR_TROLLEY
     home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:RAJASTHAN, INDIA:MADHYA PRADESH, INDIA:BIHAR, INDIA:MAHARASHTRA, PAKISTAN | 0.006 3 30
     # A tractor with its trolley: a red tractor with big rear wheels pulling a high-sided blue trailer heaped with sugar cane.
+    vehicle
     box 0 1.1 4 0.45 0.4 0.8 C82A2A
     box 0 1.3 2.9 0.35 0.2 0.35 1E1E1E
     mirrorx
@@ -425,6 +428,7 @@ shape KOLKATA_TRAM
 shape MUMBAI_DOUBLE_DECKER
     home INDIA:MAHARASHTRA | 0.006 2 15 | town
     # A red double-decker bus: two decks of windows, a cream band between them, the destination board lit at the front.
+    vehicle
     box 0 2.4 0 1.25 2.0 5 C82A2A
     box 1.26 1.6 -0.3 0.01 0.4 4.5 2A3A4A glass
     box 1.26 3.4 0 0.01 0.4 4.8 2A3A4A glass

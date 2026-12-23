@@ -313,6 +313,7 @@ shape SILAGE_BALES
 shape GREEN_FARM_TRACTOR
     home GERMANY, AUSTRIA | 0.003 8 60 | country
     # A green tractor parked by its field: big rear wheels with red rims, a glass cab.
+    vehicle
     box 0.8 1.1 0 1.2 0.45 0.5 3E7A3A
     box -0.8 1.6 0 0.8 0.9 0.6 3E7A3A
     box -0.8 2.75 0 0.75 0.55 0.6 B8CCD8 glass
@@ -330,17 +331,9 @@ shape GREEN_FARM_TRACTOR
 shape TRABANT_PARKED
     home GERMANY:SAXONY, GERMANY:THURINGIA, GERMANY:BRANDENBURG, GERMANY:SAXONY-ANHALT, GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:BERLIN | 0.002 4 25 | pastel
     # A little East German car parked at the kerb, its roof white.
-    box 0 0.55 0 0.75 0.3 1.75 A
-    box 0 1.05 -0.15 0.68 0.2 0.9 B8CCD8 glass
-    box 0 1.27 -0.15 0.7 0.03 0.92 F2F2EE
-    box 0 0.88 1.2 0.72 0.05 0.5 A
+    carbody hatch A F2F2EE
     mirror
-    mirrorx
-    tube 0.62 0.3 1.1 0.8 0.3 1.1 0.3 10 1E1E1E
-    mirrorx
-    blob 0.5 0.65 1.76 0.12 0.1 0.03 F2F2DA
-    mirror
-    box 0 0.35 1.78 0.72 0.05 0.04 C8C8C8
+    box 0 0.42 1.96 0.72 0.05 0.04 C8C8C8
 
 shape STORK_NEST_POLE
     home GERMANY:BRANDENBURG, GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:SAXONY-ANHALT, POLAND, LITHUANIA, LATVIA, BELARUS, UKRAINE, SPAIN:EXTREMADURA, SPAIN:CASTILE AND LEON, PORTUGAL, TURKEY | 0.002 8 60 | country free

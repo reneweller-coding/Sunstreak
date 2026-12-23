@@ -199,6 +199,7 @@ struct VehicleModel
     float     m_mass = 0.0f;      ///< kg (0: from its size, crashMass())
     bool      m_twoWheeler = false;   ///< a scooter with its rider, who come apart in a crash
     Mesh      m_bare{};               ///< a two-wheeler without its rider
+    Mesh      m_bareFar{};   ///< the same from afar
     Color     m_shirt{};              ///< its rider's shirt
     Color     m_helmet{};             ///< and helmet
 };
@@ -234,6 +235,13 @@ void buildForkSign( MeshBuilder &out, std::string_view left, std::string_view ri
 void buildSpeedSign( MeshBuilder &out, int limit, bool board );
 
 struct DataShape;
+
+/**
+ * @brief Whether a data shape is a vehicle (it has a `vehicle`, `carbody` or `cabfront` line).
+ * @param[in] shape  the shape
+ * @return it is
+ */
+bool vehicleShape( const DataShape &shape );
 
 /**
  * @brief Builds a landmark of data/landmarks from its lines (ModelsWorld.cpp; the language is described there).

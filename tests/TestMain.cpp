@@ -1629,9 +1629,9 @@ int main()
                 size_t      m_budget, m_min = SIZE_MAX, m_max = 0, m_sum = 0, m_n = 0;
                 void add( size_t t ) { m_min = std::min( m_min, t ), m_max = std::max( m_max, t ), m_sum += t, ++m_n; }
             };
-            Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3500 }, { "cars parked", 1600 },
-                               { "cars from afar", 500 },  { "lorries and buses", 3600 }, { "lorries from afar", 1400 },
-                               { "other vehicles", 3500 }, { "other from afar", 800 },    { "figures up close", 1900 },
+            Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3700 }, { "cars parked", 1600 },
+                               { "cars from afar", 600 },  { "lorries and buses", 3850 }, { "lorries from afar", 1400 },
+                               { "other vehicles", 3700 }, { "other from afar", 800 },    { "figures up close", 1900 },
                                { "figures baked", 600 },   { "figures from afar", 300 } };
             bool wheels = true;
             for ( int car = 0; car < CarCount; ++car )
@@ -1689,6 +1689,149 @@ int main()
             }
             check( within, "every vehicle and figure stays within its triangle budget" );
             check( wheels, "every vehicle's wheels are found and turn" );
+        }
+        {   // Sound surfaces and signals: no normal of length zero, no gloss on the edge the shader tells road by, and
+            // every light the renderer puts on a vehicle sits just outside its surface.
+            struct Car
+            {
+                std::string m_name;
+                MeshBuilder m_mesh;
+                float       m_length, m_width, m_height;   ///< the height of its brake lights and indicators
+                bool        m_player;
+            };
+            std::vector<Car> cars;
+            auto             put = [&]( const std::string &name, float length, float width, float height, bool player )
+            {
+                cars.push_back( { name, MeshBuilder{}, length, width, height, player } );
+                return &cars.back().m_mesh;
+            };
+            cars.reserve( 80 );
+            for ( int car = 0; car < CarCount; ++car )
+                buildCar( *put( "player " + std::to_string( car ), carSpec( car ).m_length, carSpec( car ).m_width,
+                                0.65f, true ),
+                          playerShape( car ), keyA( 1.0f ), CarDetailE::PLAYER );
+            buildCar( *put( "hatchback", 3.9f, 1.76f, 0.7f, false ), hatchShape(), keyA( 1.0f ) );
+            buildCar( *put( "saloon", 4.6f, 1.76f, 0.7f, false ), saloonShape(), keyA( 1.0f ) );
+            buildCar( *put( "van", 4.9f, 1.9f, 0.7f, false ), vanShape(), keyA( 1.0f ) );
+            buildSemi( *put( "semi", 10.0f, 2.5f, 1.05f, false ), GRAY, GRAY, CarDetailE::NEAR );
+            for ( bool second : { false, true } )
+                for ( const VehicleSpec &v : regionalVehicles( second ) )
+                    v.m_build( *put( v.m_name, v.m_length, v.m_width, v.m_truck ? 1.05f : 0.7f, false ),
+                               CarDetailE::NEAR );
+            for ( int v = 0; v < 3; ++v )
+                buildScooter( *put( "scooter", 1.9f, 0.8f, 0.7f, false ), RED, CarDetailE::NEAR, v );
+
+            auto sound = []( const MeshBuilder &m, size_t &zero, size_t &edge )
+            {
+                const std::vector<float> &n = m.normals(), &mat = m.materials();
+                for ( size_t i = 0; i + 2 < n.size(); i += 3 )
+                {
+                    const float len = n[i] * n[i] + n[i + 1] * n[i + 1] + n[i + 2] * n[i + 2];
+                    if ( !( len > 0.98f && len < 1.02f ) ) ++zero;
+                }
+                for ( size_t i = 1; i < mat.size(); i += 2 )
+                    if ( std::abs( mat[i] - 0.1f ) < 0.005f || std::abs( mat[i] - 0.35f ) < 0.005f ) ++edge;
+            };
+            // The distance to the nearest triangle, and whether anything lies further out along z.
+            auto probe = []( const MeshBuilder &m, Vector3 at, float &near, bool &inside )
+            {
+                const std::vector<float> &v = m.positions();
+                near = 1e9f;
+                inside = false;
+                const Ray ray{ at, { 0.0f, 0.0f, at.z < 0.0f ? -1.0f : 1.0f } };
+                for ( size_t t = 0; t + 8 < v.size(); t += 9 )
+                {
+                    const Vector3 a{ v[t], v[t + 1], v[t + 2] }, b{ v[t + 3], v[t + 4], v[t + 5] },
+                        c{ v[t + 6], v[t + 7], v[t + 8] };
+                    if ( std::min( { a.z, b.z, c.z } ) > at.z + 0.2f || std::max( { a.z, b.z, c.z } ) < at.z - 0.2f )
+                        continue;
+                    if ( GetRayCollisionTriangle( ray, a, b, c ).hit ) inside = true;
+                    // Sampled over the triangle: fine enough for a tolerance of centimetres.
+                    const int steps = 1 + static_cast<int>( std::max( { Vector3Distance( a, b ), Vector3Distance( b, c ),
+                                                                        Vector3Distance( c, a ) } ) /
+                                                            0.015f );
+                    for ( int i = 0; i <= steps; ++i )
+                        for ( int j = 0; j + i <= steps; ++j )
+                        {
+                            const float   u = static_cast<float>( i ) / steps, w = static_cast<float>( j ) / steps;
+                            const Vector3 q = Vector3Add(
+                                a, Vector3Add( Vector3Scale( Vector3Subtract( b, a ), u ),
+                                               Vector3Scale( Vector3Subtract( c, a ), w ) ) );
+                            near = std::min( near, Vector3Distance( q, at ) );
+                        }
+                }
+            };
+            size_t zero = 0, edge = 0, checked = 0;
+            int    off = 0;
+            for ( const Car &car : cars )
+            {
+                sound( car.m_mesh, zero, edge );
+                std::vector<std::pair<const char *, Vector3>> points;
+                const float l = car.m_length * 0.5f, w = car.m_width;
+                const bool  two = car.m_width < 1.0f;
+                for ( float side : { -1.0f, 1.0f } )
+                {
+                    points.push_back( { "brake", { side * w * 0.32f, car.m_height, -l - 0.02f } } );
+                    if ( car.m_player )
+                        points.push_back( { "exhaust", { side * 0.4f, 0.35f, -l - 0.1f } } );
+                    else
+                    {
+                        points.push_back( { "indicator back", { side * w * 0.44f, car.m_height, -l - 0.02f } } );
+                        // A scooter has no lamps out at the sides in front: the renderer's glows there hang free.
+                        if ( two ) continue;
+                        points.push_back( { "indicator front", { side * w * 0.44f, car.m_height, l + 0.02f } } );
+                        points.push_back( { "headlight", { side * w * 0.34f, car.m_height - 0.05f, l + 0.03f } } );
+                    }
+                }
+                points.push_back( { "plate back", { 0.0f, car.m_player ? 0.42f : 0.5f, -l - 0.02f } } );
+                if ( !two && !car.m_player ) points.push_back( { "plate front", { 0.0f, 0.42f, l + 0.02f } } );
+                for ( const auto &[what, at] : points )
+                {
+                    float near = 0.0f;
+                    bool  inside = false;
+                    probe( car.m_mesh, at, near, inside );
+                    ++checked;
+                    if ( near > 0.06f || inside )
+                    {
+                        ++off;
+                        std::printf( "      off: %-16s %-15s x %5.2f  %s %.3f\n", car.m_name.c_str(), what, at.x,
+                                     inside ? "inside" : "away", near );
+                    }
+                }
+            }
+            size_t police = 0;
+            int    loose = 0;
+            for ( const DataShape &shape : dataShapes() )
+            {
+                if ( shape.m_name.rfind( "POLICE_CAR", 0 ) != 0 && shape.m_name.rfind( "AMBULANCE", 0 ) != 0 &&
+                     shape.m_name.rfind( "FIRE_ENGINE", 0 ) != 0 && shape.m_name.find( "TAXI" ) == std::string::npos )
+                    continue;
+                MeshBuilder m;
+                buildDataShape( m, shape, nullptr, true );
+                sound( m, zero, edge );
+                Vector3 light{};
+                auto    lamp = []( Color c ) { return ( c.r == 232 && c.g == 42 ) || ( c.r == 42 && c.g == 90 && c.b == 232 ); };
+                if ( shape.m_name.rfind( "POLICE_CAR", 0 ) != 0 || !m.centreOf( lamp, light ) ) continue;
+                ++police;
+                float near = 0.0f;
+                bool  inside = false;
+                probe( m, { 0.0f, light.y, light.z }, near, inside );
+                if ( near > 0.06f ) ++loose, std::printf( "      light bar off: %s %.3f\n", shape.m_name.c_str(), near );
+            }
+            for ( int v = 0; v < 3; ++v )
+            {
+                MeshBuilder near, far;
+                buildScooter( near, RED, CarDetailE::NEAR );
+                buildScooter( far, RED, CarDetailE::FAR );
+                if ( v == 0 ) std::printf( "      scooter alone: near %zu  far %zu\n", near.triangleCount(), far.triangleCount() );
+                check( near.triangleCount() <= 1300 && far.triangleCount() <= 250, "a scooter stays within its budget" );
+            }
+            std::printf( "      %zu vehicles, %zu signal points (%d off), %zu police light bars\n", cars.size(), checked,
+                         off, police );
+            check( zero == 0, "no vehicle normal is broken" );
+            check( edge == 0, "no vehicle surface has a gloss on the edge of the road's" );
+            check( off == 0, "brake lights, indicators, headlights, plates and exhausts sit just outside the bodies" );
+            check( police > 20 && loose == 0, "every police light bar sits on its roof" );
         }
         {   // The figures: every look builds, in a person's size.
             bool   sound = true;

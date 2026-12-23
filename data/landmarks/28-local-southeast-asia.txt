@@ -453,6 +453,7 @@ shape PHILIPPINE_BAROQUE_CHURCH
 shape PHILIPPINE_TRICYCLE
     home PHILIPPINES | 0.008 3 20
     # A tricycle: a motorbike with a covered sidecar, painted with the name of its route.
+    vehicle
     box 0 0.55 0.5 0.2 0.2 0.6 2A2A2A
     hoop 0 0.3 1.0 0.3 0.04 12 1E1E1E
     hoop 0 0.3 0 0.3 0.04 12 1E1E1E

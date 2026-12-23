@@ -29,6 +29,13 @@
 #   hip x y z hx hz rise overhang ROOF                 a hip roof
 #   windows x y z ax az width height [lit] [storey]    rows of windows on a face, from its corner x y z along (ax, 0, az)
 #                                                      for width (not centred: a face from z -5 to 5 starts at z -5)
+#   vehicle                                            the shape is a vehicle: round boxes and wheels wherever it is built
+#   carbody hatch|saloon|estate|van|beetle C [ROOF]    a whole car at the origin with glass, lamps and wheels; after
+#                                                      it, thin boxes on its flanks (|x| 0.84..0.93), bonnet or
+#                                                      roof are laid onto the body and what stood on a roof at 1.40
+#                                                      stands on the new one
+#   cabfront x y z hx hy hz COLOUR [windows]           the raked cab of a lorry or a bus in the place of a box; wheels
+#                                                      after it stand in arches
 #   boxwindows x y z hx hz height [lit] [storey]       windows round a box standing on x y z
 #   arch x y z span rise r segments COLOUR             a parabolic arch of rods, its legs along z (rise < 0: a cable's sag)
 #   fronds x y z count length droop COLOUR             a palm's crown

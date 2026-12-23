@@ -296,6 +296,24 @@ public:
     Mesh upload() const;
 
     /**
+     * @brief The vertices' places.
+     * @return xyz per vertex, three vertices a triangle
+     */
+    const std::vector<float> &positions() const { return m_pos; }
+
+    /**
+     * @brief The vertices' normals.
+     * @return xyz per vertex
+     */
+    const std::vector<float> &normals() const { return m_nrm; }
+
+    /**
+     * @brief The vertices' materials.
+     * @return emissive and gloss per vertex
+     */
+    const std::vector<float> &materials() const { return m_uv; }
+
+    /**
      * @brief Number of triangles so far.
      * @return the count
      */

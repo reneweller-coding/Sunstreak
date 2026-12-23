@@ -3,6 +3,7 @@
 shape TROLLEYBUS
     home RUSSIA, UKRAINE, BELARUS, MOLDOVA, KAZAKHSTAN, KYRGYZSTAN, ARMENIA, GEORGIA, ROMANIA, BULGARIA, CZECHIA, SLOVAKIA, LATVIA, LITHUANIA, ESTONIA, SERBIA, BOSNIA, SWITZERLAND, POLAND | 0.006 1 12 | town
     # A trolleybus at the stop: a boxy electric bus with its two long poles reaching up to the double overhead wires.
+    vehicle
     box 0 1.5 0 1.25 1.1 5.5 E8D8A0
     box 0 0.7 0 1.26 0.3 5.5 C82A2A
     box 1.26 1.8 -0.3 0.01 0.45 5 2A3A4A glass

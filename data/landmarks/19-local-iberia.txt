@@ -312,16 +312,9 @@ shape ERMITA
 shape LITTLE_SPANISH_SALOON
     home SPAIN | 0.002 4 25 | pastel
     # A little rounded Spanish saloon of the sixties, parked at the kerb.
-    box 0 0.55 0 0.7 0.28 1.6 A
-    tbox 0 0.83 -0.2 0.66 1.0 0 1.25 -0.25 0.58 0.75 A
-    box 0 1.03 -0.22 0.665 0.17 0.85 2A3A4A glass
+    carbody hatch A
     mirror
-    mirrorx
-    tube 0.6 0.27 1.0 0.76 0.27 1.0 0.27 10 1E1E1E
-    mirrorx
-    blob 0.45 0.7 1.6 0.1 0.1 0.03 F2F2DA
-    mirror
-    box 0 0.38 1.62 0.68 0.04 0.03 C8C8C8
+    box 0 0.42 1.96 0.68 0.04 0.03 C8C8C8
 
 shape CHURRO_STAND
     home SPAIN | 0.002 4 20 | town

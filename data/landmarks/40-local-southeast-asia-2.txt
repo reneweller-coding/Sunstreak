@@ -3,6 +3,7 @@
 shape JEEPNEY
     home PHILIPPINES | 0.008 2 20 | town pastel
     # A jeepney: a stretched army jeep turned bus, chrome horses on the bonnet, painted all over, its name across the top of the windscreen.
+    vehicle
     box 0 1.0 3.0 0.8 0.35 0.9 D8D8D8 shiny
     box 0 0.9 3.91 0.6 0.3 0.01 C8C8C8 shiny
     blob 0 1.5 3.4 0.05 0.15 0.15 D8D8D8 shiny
@@ -23,6 +24,7 @@ shape JEEPNEY
 shape THAI_TUK_TUK
     home THAILAND, LAOS, CAMBODIA | 0.008 1 12 | town
     # A tuk-tuk: a three-wheeled taxi with a bench under a bright canopy with a yellow fringe, chrome rails, the driver perched in front.
+    vehicle
     tube -0.05 0.25 1.2 0.05 0.25 1.2 0.25 10 1E1E1E
     box 0 0.6 0.9 0.3 0.25 0.35 2A6AC8
     box 0 1.3 1.05 0.35 0.3 0.02 2A3A4A glass
@@ -41,6 +43,7 @@ shape THAI_TUK_TUK
 shape SONGTHAEW
     home THAILAND, LAOS | 0.006 2 20 | town
     # A songthaew: a red pickup with a roof over its bed and two benches facing each other, a shared taxi waiting for passengers.
+    vehicle
     box 0 1.15 1.8 0.9 0.55 0.9 C82A2A
     box 0 0.85 3.0 0.85 0.25 0.5 C82A2A
     box 0 1.4 2.71 0.8 0.25 0.01 2A3A4A glass
