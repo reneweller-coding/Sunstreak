@@ -575,3 +575,653 @@ shape JEDDAH_TWIN
     merlons 5.0 13.75 0.4 5.0 13.75 4.8 0.2 A
     casements -6 4.6 5 0 -1 10 6.2 4 2 0.9 1.3 8A6A4A
 
+
+# ---- Korea ------------------------------------------------------------------------------------------------------------
+
+shape SEOUL_VILLA
+    # A red brick "villa": pale stone bands at every floor, white window frames with grilles, a stair window in the
+    # middle, green roof terraces, a yellow water tank.
+    box -0.5 8.1 0 5.5 8.1 5 A
+    repeat 4 0 3.0 0
+    box 5.05 4.35 0 0.08 0.12 5 D8D4CA
+    casements 5 4.5 -5 0 1 4.2 11.8 2 4 1.4 1.3 E8E8E4 sill D8D4CA bar lit 0.45
+    casements 5 4.5 0.8 0 1 4.2 11.8 2 4 1.4 1.3 E8E8E4 sill D8D4CA bar lit 0.45
+    box 5.08 10.3 0 0.08 6.0 0.65 D8D4CA
+    casements 5.17 4.9 -0.55 0 1 1.1 11 1 4 0.8 1.4 70787C lit 0.6
+    repeat 3 0 3.0 0
+    railing 5.3 5.0 -4.3 0 1 3.0 0.5 2A2C30 9
+    repeat 3 0 3.0 0
+    box 5.3 5.7 3.1 0.3 0.28 0.45 E0E0DA
+    box 5.1 16.5 0 0.2 0.3 5 D8D4CA
+    repeat 3 0 0 3.3
+    box 5.15 17.1 -3.3 0.08 0.3 1.6 A:0.85
+    box -1.5 17.0 -2.4 1.8 0.8 2.0 A
+    box -1.5 17.9 -2.4 2.0 0.08 2.2 3E8A66
+    cyl -1.5 16.2 2.6 1.0 1.0 1.7 8 E8B820
+    casements -6 4.5 5 0 -1 10 11.8 4 4 1.1 1.1 E8E8E4
+
+shape SEOUL_SHOPS
+    # A narrow commercial building: a band of glass on every floor between broad bands crowded with coloured signs,
+    # a lit panel standing out at one end and a church-red sign box on the roof.
+    box -0.5 10.0 0 5.5 10.0 2.5 A
+    repeat 5 0 3.2 0
+    casements 5 4.55 -2.45 0 1 4.9 1.7 3 1 1.45 1.55 C0C4C8 lit 0.7
+    box 5.12 6.8 -0.9 0.1 0.52 1.5 2860B0 lit
+    box 5.12 6.8 1.55 0.12 0.45 0.8 F0C828 lit
+    box 5.12 10.0 0.7 0.1 0.55 1.7 D03830 lit
+    box 5.12 10.0 -1.75 0.12 0.4 0.65 F4F4F0 lit
+    box 5.12 13.2 -0.4 0.1 0.5 2.0 F4F0E4 lit
+    box 5.12 16.4 -1.2 0.1 0.55 1.2 289060 lit
+    box 5.12 16.4 1.3 0.12 0.42 1.0 E86820 lit
+    box 5.25 13.2 -0.4 0.02 0.2 1.6 C03038 lit
+    box 5.25 10.0 0.7 0.02 0.2 1.3 F8F8F0 lit
+    box 5.25 6.8 -0.9 0.02 0.2 1.15 F8F8F0 lit
+    box 5.6 12.0 2.3 0.55 5.6 0.15 F0ECE0 lit
+    repeat 5 0 -2.1 0
+    box 5.6 16.4 2.3 0.42 0.65 0.17 2860B0 lit
+    box 5.05 20.4 0 0.12 0.4 2.5 A:0.75
+    box -0.5 21.3 -0.4 1.2 1.3 1.6 D83828 lit
+    cyl -3.5 20 1.0 0.8 0.8 1.5 8 E8B820
+    casements -6 4.6 2.5 0 -1 5 15 2 5 1.0 1.2 C0C4C8
+
+# ---- China ------------------------------------------------------------------------------------------------------------
+
+shape BEIJING_HUTONG
+    # A courtyard house of a hutong: grey brick, one floor, a red gate under its own little roof, a heavy roof of grey
+    # pipe tiles with a ridge turned up at the ends.
+    box -1 2.3 0 6 2.3 5 A
+    box 5.02 1.45 -1.6 0.03 1.45 0.85 B0261C
+    box 5.05 2.75 -1.6 0.03 0.2 1.05 5A1A12
+    repeat 2 0 0 0.5
+    box 5.07 1.5 -1.85 0.02 0.08 0.08 D8A838 shiny
+    casements 5 1.0 0.6 0 1 4.2 1.7 3 1 0.9 1.2 8E2A1E bar lit 0.4
+    box 5.04 4.4 0 0.05 0.15 5 A:0.7
+    tbox 5.25 4.55 0 0.75 5 3.8 5.35 0 0.1 5 5C6064
+    gable -1 4.6 0 6.0 4.8 2.4 0.2 5C6064 A
+    repeat 20 0 0 0.5
+    box 5.97 4.6 -4.75 0.05 0.11 0.14 45484C
+    box -1 7.05 0 0.22 0.2 4.6 46494E
+    mirror
+    tbox -1 7.1 4.7 0.2 0.3 -1 7.75 4.9 0.12 0.08 46494E
+    tbox 5.4 5.25 -1.6 0.55 1.25 5.1 5.95 -1.6 0.08 1.0 54585C
+    box 5.45 5.2 -1.6 0.58 0.08 1.32 3A3E42
+    repeat 2 0 0 1.9
+    cyl 5.55 4.45 -2.55 0.24 0.24 0.42 8 D82818
+    casements -7 1.2 5 0 -1 10 1.6 3 1 1.0 0.9 8E2A1E
+
+shape BEIJING_HUTONG_WALL
+    # The blind side of a courtyard: a long grey wall with high small lattice windows and roofs of two heights behind.
+    box -1 2.4 0 6 2.4 5 A
+    repeat 3 0 0 3.2
+    box 5.02 1.0 -3.2 0.03 0.9 1.2 A:0.85
+    casements 5 2.9 -4.8 0 1 9.6 1.0 4 1 0.75 0.65 5C6064 bar lit 0.35
+    box 5.08 4.75 0 0.12 0.12 5 A:1.2
+    box 5.02 5.1 0 0.1 0.3 5 A
+    tbox 5.25 5.4 0 0.55 5 4.2 6.0 0 0.1 5 5C6064
+    repeat 20 0 0 0.5
+    box 5.77 5.45 -4.75 0.05 0.1 0.14 45484C
+    at 0 0 -1.8
+    gable -2.5 4.8 0 4.0 3.0 2.8 0.2 54585C A
+    box -2.5 7.6 0 0.2 0.2 3.2 46494E
+    at 0 0 2.9
+    gable 0.5 4.8 0 3.0 1.9 1.8 0.2 63676B A
+    box 0.5 6.6 0 0.18 0.16 2.1 46494E
+
+shape QILOU_GUANGZHOU
+    # A Guangzhou qilou: square piers up the front, tall wooden windows with coloured glass, a moulded cornice and a
+    # parapet with a pediment and urns.
+    box -0.5 7.6 0 5.5 7.6 2.5 A
+    box 5.3 4.4 0 0.3 0.16 2.5 A:1.15
+    repeat 3 0 0 2.34
+    box 5.14 9.0 -2.34 0.14 4.6 0.15 A:1.1
+    repeat 3 0 3.1 0
+    casements 5 4.75 -2.15 0 1 4.3 2.4 2 1 1.3 2.0 6A3A2A head A:1.2 bar lit 0.45
+    repeat 3 0 3.1 0
+    casements 5 7.0 -2.15 0 1 4.3 0.45 6 1 0.35 0.35 3A8A6A lit 0.6
+    box 5.3 13.75 0 0.3 0.15 2.5 A:1.15
+    box 5.0 14.45 0 0.12 0.55 2.5 A
+    repeat 3 0 0 2.34
+    box 5.05 14.6 -2.34 0.2 0.75 0.14 A:1.15
+    repeat 3 0 0 2.34
+    spire 5.05 15.35 -2.34 0.16 0.4 6 A:1.15
+    cyl 4.95 14.6 0 1.0 1.0 0.3 10 A:1.05
+    box 5.06 15.1 0 0.1 0.22 0.85 A:1.15
+    tbox 4.95 15.3 0 0.15 0.55 4.95 16.0 0 0.08 0.08 A:1.15
+    box 5.3 15.0 0 0.04 0.3 0.3 8A3A2E
+    box -2 15.6 0.3 1.4 0.6 1.5 A:0.8
+    casements -6 4.6 2.5 0 -1 5 9 2 3 1.0 1.3 6A3A2A
+
+shape QILOU_SHUTTER
+    # Its plainer neighbour: green louvred shutters between flat bands, iron balconies and washing poles.
+    box -0.5 6.1 0 5.5 6.1 2.5 A
+    box 5.3 4.4 0 0.3 0.16 2.5 D8D4C8
+    repeat 3 0 3.1 0
+    casements 5 4.6 -2.35 0 1 4.7 2.6 2 1 0.95 2.0 E0DCD0 shutters 3A6A50 lit 0.4
+    repeat 2 0 3.1 0
+    box 5.3 7.6 0 0.3 0.09 2.4 D8D4C8
+    repeat 2 0 3.1 0
+    railing 5.58 7.7 -2.4 0 1 4.8 0.85 34383A 15
+    repeat 2 0 0 4.82
+    box 5.12 8.5 -2.41 0.12 4.0 0.09 A:0.85
+    tube 5.6 8.55 -1.4 6.8 8.75 -1.4 0.035 4 8A8A70
+    box 6.35 8.2 -1.4 0.35 0.45 0.03 C86060
+    tube 5.6 11.65 1.3 6.8 11.85 1.3 0.035 4 8A8A70
+    box 6.3 11.3 1.3 0.4 0.45 0.03 E0E0DC
+    box 5.3 13.6 0 0.3 0.12 2.5 D8D4C8
+    repeat 7 0 0 0.75
+    box 4.95 14.1 -2.25 0.12 0.4 0.14 D8D4C8
+    box 4.95 14.6 0 0.18 0.1 2.5 D8D4C8
+    gable -0.8 13.6 0 4.8 2.3 1.6 0.2 6A6E72 A
+    casements -6 4.6 2.5 0 -1 5 6 2 2 1.0 1.3 6A3A2A
+
+shape QILOU_MACAU
+    # A Macau shophouse in Portuguese pastel: white stucco trim, round-headed windows with green shutters, iron
+    # balconies, a balustraded parapet and a lit sign standing out.
+    box -0.5 6.0 0 5.5 6.0 2.5 A
+    box 5.3 4.4 0 0.3 0.16 2.5 F8F6F0
+    repeat 2 0 0 4.7
+    box 5.1 8.2 -2.35 0.1 3.7 0.15 F8F6F0
+    repeat 2 0 3.3 0
+    casements 5 4.9 -2.1 0 1 4.2 2.1 2 1 0.9 1.9 F8F6F0 shutters 2E6A4A lit 0.4 bar
+    repeat 2 0 0 2.1
+    cyl 5.0 6.85 -1.05 0.55 0.55 0.1 8 F8F6F0
+    repeat 2 0 0 2.1
+    cyl 5.0 10.15 -1.05 0.55 0.55 0.1 8 F8F6F0
+    box 5.4 7.8 0 0.4 0.09 2.2 F8F6F0
+    railing 5.78 7.9 -2.2 0 1 4.4 0.9 26282A 18
+    box 5.25 11.6 0 0.25 0.18 2.5 F8F6F0
+    repeat 9 0 0 0.56
+    cyl 5.05 11.8 -2.24 0.09 0.09 0.65 5 F8F6F0
+    box 5.05 12.55 0 0.14 0.09 2.5 F8F6F0
+    box 5.85 9.0 2.25 0.65 1.5 0.12 D82838 lit
+    repeat 3 0 -0.85 0
+    box 5.85 9.85 2.25 0.4 0.28 0.14 F8E060 lit
+    gable -0.9 11.8 0 4.9 2.3 1.6 0.2 A85038 A
+    casements -6 4.6 2.5 0 -1 5 5.8 2 2 0.9 1.3 F8F6F0
+
+shape SHANGHAI_LILONG
+    # A lane house of Shanghai: red brick with pale stone frames, round arches over the top windows, a balcony, red
+    # tiled gables with tiger-window dormers.
+    box -0.5 5.6 0 5.5 5.6 5 A
+    box 5.1 4.4 0 0.1 0.16 5 C8BCA8
+    casements 5 4.9 -5 0 1 10 2.4 4 1 1.2 1.9 D8D0C0 head C8BCA8 sill C8BCA8 bar lit 0.45
+    casements 5 8.0 -5 0 1 10 2.2 4 1 1.2 1.7 D8D0C0 sill C8BCA8 bar lit 0.45
+    repeat 4 0 0 2.5
+    cyl 4.98 9.95 -3.75 0.75 0.75 0.1 10 C8BCA8
+    repeat 5 0 0 2.45
+    box 5.1 7.6 -4.9 0.1 3.2 0.1 A:0.8
+    box 5.4 7.65 -1.25 0.4 0.09 1.1 C8BCA8
+    railing 5.78 7.75 -2.3 0 1 2.1 0.9 2A2A2C 9
+    box 5.25 10.95 0 0.25 0.18 5 C8BCA8
+    gable -0.8 11.1 0 5.9 4.7 2.8 0.3 9A4A36 A
+    mirror
+    box 3.6 12.55 2.4 1.0 0.65 0.75 D8D0C0
+    mirror
+    casements 4.6 12.05 1.9 0 1 1.0 1.0 1 1 0.75 0.75 6A3A2A lit 0.5
+    casements 4.6 12.05 -2.9 0 1 1.0 1.0 1 1 0.75 0.75 6A3A2A lit 0.5
+    mirror
+    tbox 3.55 13.2 2.4 1.25 1.0 3.3 13.95 2.4 0.9 0.05 9A4A36
+    box -1 14.0 -4.4 0.35 0.9 0.35 A:0.9
+    casements -6 4.6 5 0 -1 10 6 4 2 1.0 1.3 D8D0C0
+
+# ---- Bangkok ----------------------------------------------------------------------------------------------------------
+
+shape BANGKOK_PEDIMENT
+    # The older shophouse of the Chinese quarter: two floors, green wooden shutters, a stepped pediment with a
+    # sunburst over a tin awning and signs standing out.
+    box -0.5 5.4 0 5.5 5.4 2.5 A
+    tbox 5.55 4.3 0 0.65 2.5 5.1 4.75 0 0.12 2.5 7A8A90
+    casements 5 5.2 -2.4 0 1 4.8 2.2 3 1 0.75 1.9 E4DCC8 shutters 4A7A6A lit 0.4
+    casements 5 8.0 -2.4 0 1 4.8 1.7 3 1 0.75 1.3 E4DCC8 shutters 4A7A6A lit 0.4
+    box 5.2 7.8 0 0.2 0.1 2.5 E4DCC8
+    repeat 2 0 0 4.82
+    box 5.1 7.6 -2.41 0.1 3.0 0.09 E4DCC8
+    box 5.25 10.35 0 0.25 0.16 2.5 E4DCC8
+    box 5.0 11.0 0 0.14 0.5 2.5 A
+    box 5.0 11.75 0 0.14 0.3 1.5 A
+    box 5.0 12.3 0 0.14 0.3 0.7 A
+    box 5.16 11.2 0 0.03 0.3 0.55 E4DCC8
+    repeat 3 0 0 2.42
+    box 5.05 11.75 -2.42 0.18 0.3 0.08 E4DCC8
+    box 5.85 7.0 2.2 0.7 1.3 0.12 C83028 lit
+    repeat 3 0 -0.75 0
+    box 5.85 7.75 2.2 0.45 0.24 0.14 F4D860 lit
+    box 5.45 6.0 -1.9 0.3 0.28 0.4 E4E4DE
+    gable -1 10.6 0 4.8 2.3 1.6 0.2 7A8A90 A
+    casements -6 4.6 2.5 0 -1 5 5 2 2 0.9 1.2 E4DCC8
+
+shape BANGKOK_ROOFTOP
+    # The newer block of the same width: sun fins, folding grilles, a roof room under a tin roof and plants.
+    box -0.5 8.0 0 5.5 8.0 2.5 A
+    repeat 3 0 3.3 0
+    box 5.55 4.35 0 0.55 0.1 2.45 A:0.85
+    repeat 2 0 0 4.8
+    box 5.55 9.6 -2.4 0.55 5.4 0.08 A:0.75
+    repeat 3 0 3.3 0
+    casements 5 4.6 -2.25 0 1 4.5 2.6 3 1 1.2 2.2 7A7E84 bar lit 0.45
+    repeat 3 0 3.3 0
+    railing 6.05 4.45 -2.3 0 1 4.6 1.1 70747A 18
+    repeat 3 0 0 1.5
+    blob 5.75 8.1 -1.5 0.3 0.4 0.4 4A8440 0.5
+    box 5.6 11.3 1.2 0.3 0.28 0.4 E4E4DE
+    box 5.55 15.05 0 0.55 0.1 2.5 A:0.85
+    railing 6.05 15.15 -2.45 0 1 4.9 0.95 70747A 14
+    box -2 17.1 0 3.0 1.2 2.3 A:0.95
+    casements 1.0 16.2 -2.0 0 1 4 1.8 2 1 1.2 1.4 7A7E84
+    tbox -1.8 18.3 0 3.6 2.5 -1.8 19.1 0 0.6 2.5 A84C38
+    cyl 3.0 16 1.2 0.7 0.7 1.4 8 A8B0B8 shiny
+    casements -6 4.6 2.5 0 -1 5 9 2 3 1.0 1.2 7A7E84
+
+# ---- Jakarta, Yangon, Manila ------------------------------------------------------------------------------------------
+
+shape JAKARTA_RUKO
+    # A ruko: the shop-house of an Indonesian street: flat coloured fins framing tinted bands of glass, a big sign
+    # board, a low red tiled roof with a water tank.
+    box -0.5 6.4 0 5.5 6.4 2.5 A
+    box 5.75 4.35 0 0.75 0.1 2.5 E8E4DC
+    box 5.15 5.5 0 0.12 0.75 2.3 B
+    box 5.29 5.75 0 0.02 0.22 1.8 F4F0E4 lit
+    box 5.29 5.2 0 0.02 0.14 1.2 F4D050 lit
+    repeat 2 0 3.0 0
+    casements 5 6.6 -2.1 0 1 4.2 2.2 3 1 1.3 1.9 5A6A72 bar lit 0.5
+    repeat 2 0 0 4.7
+    box 5.45 9.4 -2.35 0.45 3.2 0.14 B:0.95
+    repeat 2 0 3.0 0
+    box 5.4 8.9 0 0.4 0.09 2.2 E8E4DC
+    box 5.5 12.65 0 0.5 0.14 2.5 E8E4DC
+    box 4.4 5.4 2.1 0.2 0.3 0.4 E4E4DE
+    box 5.4 9.6 1.4 0.3 0.28 0.4 E4E4DE
+    gable -0.8 12.8 0 5.6 2.3 2.2 0.2 A84830 A
+    box -0.8 15.1 0 0.18 0.14 2.5 7A3020
+    cyl 1.6 13.6 1.2 0.75 0.75 1.5 8 E87820
+    casements -6 4.6 2.5 0 -1 5 6 2 2 1.0 1.2 5A6A72
+
+shape YANGON_COLONIAL
+    # A downtown block of Yangon: faded colonial paint streaked dark by the rains, tall shuttered doors, iron
+    # balconies, air conditioners, ropes down to the street and a pedimented parapet with a tree sprouting from it.
+    box -0.5 8.1 0 5.5 8.1 5 A
+    repeat 4 0 3.0 0
+    box 5.4 4.35 0 0.4 0.1 5 A:0.68
+    repeat 3 0 3.0 0
+    casements 5 4.55 -5 0 1 10 2.4 5 1 0.9 2.2 B8B0A0 shutters 4A6A62 lit 0.4
+    casements 5 13.6 -5 0 1 10 2.2 5 1 1.1 1.7 B8B0A0 head A:1.2 lit 0.4
+    repeat 3 0 3.0 0
+    railing 5.76 4.45 -4.95 0 1 9.9 0.95 3A3834 30
+    repeat 3 0 3.4 0
+    box 5.03 7.0 -3.9 0.02 0.55 0.9 A:0.55
+    box 5.03 10.5 2.7 0.02 1.2 0.45 A:0.6
+    box 5.03 14.8 -1.3 0.02 1.1 0.3 A:0.55
+    box 5.35 6.3 3.9 0.3 0.28 0.4 D0D0C8
+    box 5.35 12.3 -2.0 0.3 0.28 0.4 D0D0C8
+    tube 5.8 10.5 1.9 5.75 4.3 1.9 0.015 3 2A2A28
+    box 5.3 16.3 0 0.3 0.18 5 A:1.15
+    box 5.0 17.0 0 0.14 0.55 5 A
+    repeat 5 0 0 2.4
+    box 5.08 17.1 -4.8 0.18 0.65 0.18 A:1.15
+    tbox 5.0 17.5 0 0.14 2.2 5.0 18.7 0 0.1 0.3 A
+    box 5.17 17.9 0 0.03 0.25 0.4 A:0.6
+    blob 5.1 17.8 4.0 0.5 0.6 0.7 4E7A38 0.7
+    box -2 17.0 -2 2.0 0.8 2.0 6A7A80
+    casements -6 4.6 5 0 -1 10 11.5 4 4 1.0 1.5 B8B0A0
+
+shape MANILA_BAHAY
+    # A bahay na bato: a stone ground floor and over it a timber upper floor jutting out, its whole front sliding
+    # shell-paned windows in dark frames, a deep hip roof.
+    box -0.5 2.2 0 5.5 2.2 5 D8D0BC
+    box -0.2 6.1 0 5.9 1.9 5 A
+    box 5.75 4.35 0 0.1 0.16 5 4A3020
+    casements 5.7 4.9 -4.9 0 1 9.8 2.1 6 1 1.3 1.85 4A3020 bar lit 0.55
+    casements 5.7 7.05 -4.9 0 1 9.8 0.6 10 1 0.7 0.4 4A3020 lit 0.4
+    repeat 8 0 0 1.4
+    box 5.76 4.65 -4.9 0.04 0.22 0.06 4A3020
+    box 5.8 7.85 0 0.14 0.14 5 4A3020
+    tbox -0.2 8.0 0 6.9 5 -0.8 10.9 0 0.2 2.4 B
+    box 6.6 8.05 0 0.12 0.08 5 B:0.7
+    casements -6.1 4.6 5 0 -1 10 2.4 4 1 1.2 1.7 4A3020
+
+# ---- Delhi, the Punjab and Pakistan -----------------------------------------------------------------------------------
+
+shape DELHI_TERRACE
+    # A Delhi house: plaster in strong colours, balconies boxed out with grilles, a stair tower, black water tanks,
+    # washing on the terrace and cables across the front.
+    box -0.5 6.8 0 5.5 6.8 5 A
+    repeat 3 0 3.1 0
+    box 5.55 4.35 -1.7 0.55 0.12 2.9 D8D0C0
+    repeat 3 0 3.1 0
+    box 6.02 4.9 -1.7 0.06 0.45 2.9 A:1.15
+    repeat 3 0 3.1 0
+    railing 6.1 5.35 -4.55 0 1 5.7 0.45 3A3A3E 14
+    repeat 3 0 3.1 0
+    casements 5 4.55 -4.4 0 1 5.4 2.6 2 1 1.5 2.0 E8E4D8 bar lit 0.45
+    repeat 3 0 3.1 0
+    casements 5 5.2 1.8 0 1 3.0 1.7 2 1 0.9 1.2 E8E4D8 bar lit 0.45
+    box 5.3 8.4 3.3 0.3 0.28 0.42 E0E0DA
+    tube 5.7 10.9 -5 5.9 10.1 5 0.02 3 202020
+    tube 5.5 7.0 -5 6.2 7.6 5 0.02 3 202020
+    box 5.15 14.15 -1.7 0.15 0.55 3.3 A
+    box 2.5 15.0 3.0 2.2 1.4 1.9 A:0.9
+    casements 4.7 14.0 2.3 0 1 1.4 2.0 1 1 0.8 1.7 6A5040
+    cyl 3.0 16.4 3.0 0.85 0.85 1.4 9 1E2022
+    box 3.4 14.0 -0.6 0.45 0.4 0.45 8A8680
+    cyl 3.4 14.4 -0.6 0.85 0.85 1.4 9 1E2022
+    repeat 2 0 0 3.4
+    box 3.8 14.6 -4.2 0.05 1.0 0.05 6A6A6A
+    box 3.8 14.85 -3.3 0.03 0.6 0.5 D84860
+    box 3.8 14.8 -2.2 0.03 0.65 0.45 F0A020
+    box 3.8 14.9 -1.3 0.03 0.55 0.35 2E9A8A
+    casements -6 4.6 5 0 -1 10 9 4 3 0.9 1.2 E8E4D8
+
+shape DELHI_JAALI
+    # Its neighbour of brick and plaster: a balcony with a pierced screen, a stone shade over every window and an
+    # unfinished top floor with its posts and rods.
+    box -0.5 5.3 0 5.5 5.3 5 A
+    repeat 2 0 3.1 0
+    box 5.4 4.35 0 0.4 0.1 5 E0D8C8
+    repeat 2 0 3.1 0
+    casements 5 4.9 -5 0 1 10 2.2 4 1 1.1 1.7 E8E4D8 bar lit 0.45
+    repeat 2 0 3.1 0
+    box 5.4 7.0 0 0.4 0.07 5 E0D8C8
+    repeat 16 0 0 0.64
+    box 5.75 4.9 -4.8 0.05 0.45 0.14 E0D8C8
+    box 5.75 5.4 0 0.09 0.07 5 E0D8C8
+    box 5.2 10.75 0 0.2 0.15 5 E0D8C8
+    casements 5 11.3 -5 0 1 5.5 1.9 2 1 1.0 1.4 6A5040 lit 0.3
+    box -0.5 12.0 -2.2 5.4 1.2 2.7 9A5440
+    box -0.5 13.3 -2.2 5.5 0.12 2.8 B8B4AC
+    repeat 3 0 0 2.3
+    box 5.1 11.9 0.3 0.14 1.0 0.14 B8B4AC
+    repeat 3 0 0 2.3
+    box 5.1 13.3 0.3 0.015 0.5 0.015 6A4030
+    cyl -2 13.45 -3.2 0.85 0.85 1.4 9 1E2022
+    cyl -3 11.0 3.0 0.85 0.85 1.4 9 1E2022
+    casements -6 4.6 5 0 -1 10 6 4 2 0.9 1.2 E8E4D8
+
+shape LAHORE_HOUSE
+    # A house of the old city of Lahore: narrow brick with a carved wooden bay window on brackets, pointed window
+    # heads, green shutters and a roof parapet of pierced brick.
+    box -0.5 7.2 0 5.5 7.2 5 A
+    box 5.08 4.4 0 0.08 0.16 5 A:1.2
+    tbox 5.05 4.6 -1.6 0.08 1.1 5.55 5.4 -1.6 0.6 1.85 6A3E24
+    box 5.55 7.1 -1.6 0.55 1.7 1.8 6A3E24
+    casements 6.1 5.6 -3.35 0 1 3.5 2.6 4 1 0.55 2.0 A06A3A bar lit 0.4
+    box 5.7 8.95 -1.6 0.7 0.12 2.0 4A2A18
+    tbox 5.65 9.05 -1.6 0.65 1.95 5.1 9.8 -1.6 0.1 1.5 8A5230
+    casements 5 5.0 0.8 0 1 4.0 2.6 2 1 0.9 1.7 D8C8A8 shutters 3A6A4A lit 0.35
+    casements 5 10.3 -5 0 1 10 2.6 4 1 0.95 1.7 D8C8A8 shutters 3A6A4A lit 0.35
+    repeat 4 0 0 2.5
+    tri 5.05 12.55 -4.37 5.05 12.55 -3.13 5.05 13.15 -3.75 D8C8A8
+    box 5.2 13.55 0 0.2 0.14 5 A:1.2
+    box 5.0 14.05 0 0.1 0.4 5 A
+    repeat 12 0 0 0.82
+    box 5.12 14.05 -4.5 0.02 0.24 0.18 A:0.5
+    box 5.05 14.55 0 0.16 0.1 5 A:1.2
+    cyl -2 14.4 2.6 0.85 0.85 1.4 9 1E2022
+    casements -6 4.6 5 0 -1 10 9 4 3 0.9 1.2 D8C8A8
+
+# ---- Varanasi, Madurai, Puducherry ------------------------------------------------------------------------------------
+
+shape VARANASI_TALL
+    # A tall narrow house of Varanasi: washed colours, arched windows with green shutters, little balconies on
+    # brackets, terraces stepping back at the top with a small domed pavilion.
+    box -0.5 8.2 0 5.5 8.2 2.5 A
+    repeat 3 0 3.2 0
+    casements 5 4.7 -2.3 0 1 4.6 2.4 2 1 0.85 1.7 F0E4D0 shutters 3A7A62 head F0E4D0 lit 0.4
+    repeat 2 0 3.2 0
+    box 5.45 7.55 0 0.45 0.1 2.2 F0E4D0
+    repeat 2 0 3.2 0
+    railing 5.88 7.65 -2.2 0 1 4.4 0.85 7A2E22 15
+    repeat 3 0 0 2.1
+    tbox 5.05 7.1 -2.1 0.05 0.1 5.35 7.45 -2.1 0.35 0.14 F0E4D0
+    casements 5 13.9 -2.3 0 1 4.6 2.2 3 1 0.8 1.5 F0E4D0 lit 0.4
+    repeat 3 0 0 1.53
+    cyl 5.0 15.75 -1.53 0.4 0.4 0.08 8 F0E4D0
+    box 5.25 16.5 0 0.25 0.14 2.5 F0E4D0
+    box 5.0 17.05 0 0.12 0.4 2.5 A:0.9
+    repeat 2 0 0 1.6
+    box 1.6 17.6 -1.8 0.1 1.2 0.1 F0E4D0
+    repeat 2 0 0 1.6
+    box 0.0 17.6 -1.8 0.1 1.2 0.1 F0E4D0
+    box 0.8 18.85 -1.0 1.1 0.09 1.1 F0E4D0
+    cyl 0.8 18.95 -1.0 0.9 0.7 0.5 8 C86850
+    cyl 0.8 19.45 -1.0 0.7 0.05 0.55 8 C86850
+    box -3 17.4 1.0 2.0 1.0 1.4 A:0.85
+    casements -6 4.6 2.5 0 -1 5 11 2 4 0.8 1.2 F0E4D0
+
+shape VARANASI_OCHRE
+    # A lower neighbour: a painted plaster front with a long covered balcony on posts, a red band and washing.
+    box -0.5 6.2 0 5.5 6.2 2.5 A
+    box 5.55 4.35 0 0.55 0.12 2.5 8A3A28
+    railing 6.08 4.47 -2.45 0 1 4.9 0.9 3A6A9A 16
+    repeat 3 0 0 2.4
+    box 6.0 5.85 -2.4 0.07 1.4 0.07 3A6A9A
+    casements 5 4.6 -2.3 0 1 4.6 2.4 3 1 0.85 1.9 3A6A9A lit 0.4
+    box 5.55 7.35 0 0.55 0.1 2.5 8A3A28
+    casements 5 8.2 -2.3 0 1 4.6 2.4 2 1 1.1 1.6 F4E8C8 shutters 3A6A9A lit 0.4
+    repeat 2 0 0 2.3
+    tri 5.07 10.4 -1.85 5.07 10.4 -0.45 5.07 11.2 -1.15 8A3A28
+    box 5.2 12.3 0 0.2 0.16 2.5 8A3A28
+    box 5.0 12.85 0 0.1 0.4 2.5 A
+    box 6.1 5.0 -1.2 0.03 0.45 0.55 E8A020
+    box 6.1 5.05 0.9 0.03 0.4 0.4 C83868
+    cyl -1.5 12.4 0.6 0.8 0.8 1.3 9 1E2022
+    casements -6 4.6 2.5 0 -1 5 7 2 3 0.8 1.2 F4E8C8
+
+shape MADURAI_STRIPES
+    # A bright house of the temple town: bands of colour, a sunshade slab at each floor, pilasters, a stair room and
+    # a parapet with painted posts.
+    box -0.5 6.4 0 5.5 6.4 2.5 A
+    repeat 3 0 3.1 0
+    box 5.05 4.45 0 0.06 0.2 2.5 C8283C
+    repeat 3 0 3.1 0
+    box 5.04 4.82 0 0.05 0.14 2.5 F4F0E4
+    repeat 3 0 3.1 0
+    casements 5 5.0 -2.25 0 1 4.5 1.9 2 1 1.4 1.5 F4F0E4 bar lit 0.45
+    repeat 3 0 3.1 0
+    box 5.55 6.95 0 0.55 0.08 2.5 B
+    repeat 3 0 0 2.4
+    box 5.12 8.9 -2.4 0.12 4.3 0.1 B
+    box 5.55 7.75 -1.15 0.55 0.09 1.2 F4F0E4
+    railing 6.08 7.85 -2.35 0 1 2.4 0.85 2A6A8A 10
+    box 5.3 13.3 0 0.3 0.16 2.5 F4F0E4
+    repeat 6 0 0 0.92
+    box 5.05 13.9 -2.3 0.14 0.45 0.12 C8283C
+    box 5.05 14.4 0 0.18 0.1 2.5 F4F0E4
+    box -1.5 14.4 0.9 2.0 1.2 1.5 B
+    cyl -1.5 15.6 0.9 0.8 0.8 1.3 9 1E2022
+    casements -6 4.6 2.5 0 -1 5 8 2 3 0.9 1.2 F4F0E4
+
+shape PUDUCHERRY_HOUSE
+    # A house of the French quarter: mustard or grey-blue walls with white pilasters, tall round-headed windows with
+    # louvred shutters, a heavy white cornice and a balustrade, bougainvillea spilling over.
+    box -0.5 5.0 0 5.5 5.0 5 A
+    box 5.2 4.4 0 0.2 0.16 5 F8F6F0
+    repeat 5 0 0 2.45
+    box 5.1 6.9 -4.9 0.1 2.3 0.1 F8F6F0
+    casements 5 4.8 -4.8 0 1 9.6 3.0 4 1 1.0 2.3 F8F6F0 shutters 8A9A8A bar lit 0.4
+    repeat 4 0 0 2.4
+    cyl 4.98 7.45 -3.6 0.6 0.6 0.1 8 F8F6F0
+    box 5.3 9.35 0 0.3 0.2 5 F8F6F0
+    repeat 17 0 0 0.58
+    cyl 5.05 9.55 -4.64 0.09 0.09 0.65 5 F8F6F0
+    box 5.05 10.3 0 0.15 0.1 5 F8F6F0
+    repeat 3 0 0 4.85
+    box 5.05 10.1 -4.85 0.18 0.55 0.15 F8F6F0
+    blob 5.35 9.6 3.6 0.5 0.7 1.2 C83288 0.7
+    blob 5.3 8.6 4.4 0.3 0.8 0.55 D64898 0.7
+    blob 5.4 10.3 2.6 0.45 0.4 0.8 4E7A3A 0.6
+    hip -1.5 10.0 0 3.5 4.2 1.8 0.2 A85038
+    casements -6 4.6 5 0 -1 10 3.8 4 1 1.0 1.8 F8F6F0
+
+# ---- The Himalaya and Central Asia ------------------------------------------------------------------------------------
+
+shape HIMALAYA_HOUSE
+    # A house of Ladakh and Spiti: whitewashed earth walls leaning in, windows in black trapezoid surrounds under
+    # wooden lintels, a flat roof with a red-brown brush band, firewood on top and prayer flags.
+    tbox -0.5 0 0 5.5 5 -0.8 7.4 0 5.2 5 A
+    casements 5 4.7 -4.4 0 1 8.8 1.9 3 1 1.2 1.4 6A3A22 bar lit 0.4
+    repeat 3 0 0 2.93
+    tbox 4.92 4.7 -2.93 0.06 0.85 4.82 6.35 -2.93 0.06 0.68 1E1A18
+    casements 5.01 4.85 -3.6 0 1 1.34 1.5 2 1 0.5 1.25 8A4A2A lit 0.45
+    casements 5.01 4.85 -0.67 0 1 1.34 1.5 2 1 0.5 1.25 8A4A2A lit 0.45
+    casements 5.01 4.85 2.26 0 1 1.34 1.5 2 1 0.5 1.25 8A4A2A lit 0.45
+    repeat 3 0 0 2.93
+    box 5.08 6.55 -2.93 0.25 0.12 0.95 A06838
+    box -0.8 7.65 0 5.3 0.27 5 6E2A1E
+    box -0.8 8.02 0 5.45 0.1 5 8A6A48
+    repeat 12 0 0 0.84
+    box 4.55 8.25 -4.62 0.18 0.14 0.34 A8865A
+    mirror
+    box 4.2 9.3 4.7 0.05 1.2 0.05 6A4A30
+    tube 4.2 10.4 -4.7 4.2 9.5 0 0.015 3 D8D8D0
+    tube 4.2 9.5 0 4.2 10.4 4.7 0.015 3 D8D8D0
+    quad 4.2 10.0 -3.9 4.2 9.5 -3.9 4.2 9.4 -3.35 4.2 9.9 -3.35 2A62B8
+    quad 4.2 9.75 -3.0 4.2 9.25 -3.0 4.2 9.15 -2.45 4.2 9.65 -2.45 F0F0E8
+    quad 4.2 9.55 -2.1 4.2 9.05 -2.1 4.2 8.95 -1.55 4.2 9.45 -1.55 D03828
+    quad 4.2 9.35 -1.2 4.2 8.85 -1.2 4.2 8.8 -0.65 4.2 9.3 -0.65 2E8A4A
+    quad 4.2 9.3 0.6 4.2 8.8 0.6 4.2 8.85 1.15 4.2 9.35 1.15 F0C828
+    quad 4.2 9.45 1.5 4.2 8.95 1.5 4.2 9.05 2.05 4.2 9.55 2.05 2A62B8
+    quad 4.2 9.65 2.4 4.2 9.15 2.4 4.2 9.25 2.95 4.2 9.75 2.95 F0F0E8
+    quad 4.2 9.85 3.3 4.2 9.35 3.3 4.2 9.5 3.85 4.2 10.0 3.85 D03828
+    casements -6.1 3.4 5 0 -1 10 2 3 1 0.9 1.2 1E1A18
+
+shape BHUTAN_HOUSE
+    # A Bhutanese farmhouse: white rammed earth below, a timber top floor painted in bands with trefoil windows side
+    # by side, and a wide shallow roof floating on posts above the loft.
+    box -0.5 3.6 0 5.5 3.6 5 A
+    casements 5 3.9 -3.8 0 1 7.6 1.5 3 1 0.9 1.2 5A2E1E head C89838 lit 0.35
+    box -0.3 7.3 0 5.7 0.12 5 8A2E20
+    box -0.3 7.55 0 5.75 0.13 5 D8A838
+    box -0.3 8.8 0 5.6 1.15 5 6A3A24
+    casements 5.3 7.9 -4.3 0 1 8.6 1.8 5 1 1.15 1.45 D8A838 bar lit 0.45
+    repeat 5 0 0 1.72
+    box 5.42 9.55 -3.44 0.06 0.14 0.72 2E5A8A
+    repeat 14 0 0 0.64
+    box 5.45 10.05 -4.16 0.08 0.08 0.14 E8E0C8
+    box -0.3 10.25 0 5.75 0.12 5 8A2E20
+    repeat 3 0 0 3.8
+    box 4.4 10.85 -3.8 0.12 0.55 0.12 6A3A24
+    repeat 3 0 0 3.8
+    box -4 10.85 -3.8 0.12 0.55 0.12 6A3A24
+    box -0.4 11.45 0 6.6 0.08 5 B
+    tbox -0.4 11.52 0 6.6 5 -0.4 13.0 0 0.1 4.0 B
+    box -0.4 13.05 0 0.12 0.1 4.0 B:0.7
+    repeat 2 0 0 6
+    box 1 13.6 -3 0.04 1.2 0.04 6A6A62
+    repeat 2 0 0 6
+    box 1 14.1 -2.75 0.02 0.65 0.22 F0F0E8
+    casements -6 3.9 4.4 0 -1 8.8 1.6 3 1 0.9 1.2 5A2E1E
+
+shape CLAY_HOUSE
+    # A house of Bamiyan and the oases: straw-clay walls, small deep windows, the ends of the roof beams, a rounded
+    # parapet, a blue carved door frame upstairs and apricots drying.
+    box -0.5 3.3 0 5.5 3.3 5 A
+    box -0.5 8.0 -1.4 5.5 1.4 3.6 A:0.95
+    casements 5 4.6 -4.6 0 1 6.4 1.5 3 1 0.7 1.0 6A4A30 head A:0.7 lit 0.3
+    casements 5 4.4 2.2 0 1 2.2 2.0 1 1 1.1 1.7 2E86A0 bar lit 0.4
+    repeat 12 0 0 0.84
+    box 5.15 6.35 -4.6 0.2 0.08 0.08 6A4A30
+    box 5.0 6.75 0 0.15 0.22 5 A:1.12
+    casements 5 7.4 -4.5 0 1 5.8 1.4 2 1 0.8 0.95 2E86A0 head A:0.7 lit 0.3
+    box 5.0 9.55 -1.4 0.16 0.2 3.6 A:1.12
+    repeat 5 0 0 1.7
+    box 5.0 9.9 -4.7 0.14 0.2 0.28 A:1.12
+    repeat 4 0 0 0.6
+    box 3.8 6.95 2.8 0.6 0.03 0.22 E88820
+    box 2 7.5 4.2 0.05 0.9 0.05 6A4A30
+    box -1 9.7 -2.6 0.6 0.3 1.0 B89860
+    casements -6 3.6 5 0 -1 10 2 3 1 0.6 0.8 6A4A30
+
+shape ASTANA_ROW
+    # A new low block of Astana: pale stone, tall windows between gilded pilasters, a band of blue steppe ornament and
+    # a shallow cornice.
+    box -0.5 8.2 0 5.5 8.2 5 A
+    box 5.25 4.4 0 0.25 0.18 5 E8E4DC
+    repeat 5 0 0 2.45
+    box 5.14 9.4 -4.9 0.14 4.8 0.1 C8A458 shiny
+    casements 5 4.9 -4.8 0 1 9.6 8.8 4 3 1.4 2.2 E4E6E8 bar lit 0.55
+    box 5.12 14.45 0 0.1 0.55 5 2A86B0
+    repeat 9 0 0 1.1
+    tri 5.24 14.0 -4.85 5.24 14.0 -3.95 5.24 14.75 -4.4 E8C868
+    box 5.35 15.2 0 0.35 0.18 5 E8E4DC
+    box 5.0 15.9 0 0.14 0.55 5 A
+    casements 5.16 15.55 -4.6 0 1 9.2 0.8 8 1 0.5 0.55 E8E4DC lit 0.3
+    box 5.3 16.55 0 0.3 0.1 5 2A86B0
+    cyl -0.5 16.4 0 2.0 2.0 0.9 10 E8E4DC
+    cyl -0.5 17.3 0 2.0 1.3 0.9 10 2A86B0 shiny
+    cyl -0.5 18.2 0 1.3 0.1 0.8 10 2A86B0 shiny
+    box -0.5 19.6 0 0.05 0.7 0.05 C8A458 shiny
+    casements -6 4.6 5 0 -1 10 10 4 3 1.3 1.8 E4E6E8
+
+# ---- Australia, New Zealand and the Pacific ---------------------------------------------------------------------------
+
+shape SYDNEY_TERRACE
+    # A Victorian terrace house of Sydney and Melbourne: a two-storey veranda with cast iron lace, a tin roof over it,
+    # the party walls standing up with their finials and a chimney.
+    box -1.7 4.9 0 4.3 4.9 2.5 A
+    box 3.6 4.3 0 1.1 0.1 2.5 D8D4C8
+    repeat 2 0 0 4.86
+    box 4.6 5.8 -2.43 0.05 1.4 0.05 F4F2EC
+    railing 4.66 4.4 -2.4 0 1 4.8 1.05 F4F2EC 22
+    box 4.66 5.0 0 0.02 0.05 2.4 F4F2EC
+    repeat 12 0 0 0.4
+    tri 4.66 7.15 -2.4 4.66 7.15 -2.0 4.66 6.7 -2.2 F4F2EC
+    box 4.66 7.2 0 0.03 0.07 2.45 F4F2EC
+    tbox 3.65 7.3 0 1.2 2.42 3.0 7.95 0 0.4 2.42 B
+    casements 2.6 4.55 -2.3 0 1 4.6 2.5 2 1 1.1 2.2 F4F2EC shutters 2E4A3A lit 0.45 bar
+    casements 2.6 7.9 -2.0 0 1 4.0 1.5 2 1 0.9 1.2 F4F2EC lit 0.35
+    box 2.75 9.9 0 0.18 0.18 2.5 F4F2EC
+    box 2.6 10.45 0 0.12 0.4 2.5 A
+    box 2.74 10.45 0 0.03 0.22 0.7 F4F2EC
+    cyl 2.6 10.85 0 0.55 0.1 0.45 8 F4F2EC
+    mirror
+    box 1.6 7.6 2.36 2.2 2.9 0.13 A:0.88
+    mirror
+    box 3.95 8.9 2.36 0.2 1.9 0.13 F4F2EC
+    mirror
+    spire 3.95 10.8 2.36 0.14 0.45 5 F4F2EC
+    gable -2.4 9.6 0 4.6 2.3 1.9 0.2 B A
+    box -1.8 12.2 -1.8 0.45 1.2 0.45 A:0.85
+    repeat 2 0 0 0.45
+    cyl -1.8 13.4 -2.03 0.13 0.11 0.5 6 B8623E
+    casements -6 4.6 2.5 0 -1 5 4.6 2 2 0.9 1.3 F4F2EC
+
+shape AUCKLAND_VILLA
+    # A New Zealand villa turned shop: white or pastel weatherboards, a bay under its own gable with a carved
+    # bargeboard, a veranda roof of curved tin and a red corrugated roof.
+    box -1 3.6 0 5 3.6 5 A
+    repeat 6 0 0.42 0
+    box 4.02 4.6 0 0.02 0.03 5 A:0.85
+    tbox 4.75 4.3 2.0 0.85 3.0 4.1 5.0 2.0 0.1 3.0 B
+    box 4.4 5.9 -2.7 0.4 1.55 1.9 A
+    casements 4.8 4.7 -4.4 0 1 3.4 2.2 3 1 0.7 1.7 F8F8F4 bar lit 0.45
+    casements 4 5.3 -0.4 0 1 5.0 1.6 3 1 0.8 1.3 F8F8F4 bar lit 0.45
+    tri 4.82 7.45 -4.75 4.82 7.45 -0.65 4.82 9.5 -2.7 A
+    tube 4.95 7.4 -4.85 4.95 9.65 -2.7 0.12 4 F8F8F4
+    tube 4.95 9.65 -2.7 4.95 7.4 -0.55 0.12 4 F8F8F4
+    casements 4.85 7.7 -3.3 0 1 1.2 0.9 1 1 0.6 0.7 F8F8F4 lit 0.4
+    box 4.95 10.1 -2.7 0.04 0.45 0.04 F8F8F4
+    quad 5.0 7.4 -4.95 2.0 9.7 -2.7 -1.5 9.7 -2.7 -1.5 7.4 -4.95 B:0.85
+    quad 5.0 7.4 -0.45 -1.5 7.4 -0.45 -1.5 9.7 -2.7 2.0 9.7 -2.7 B:0.85
+    hip -1.2 7.2 0 5.0 4.7 3.0 0.3 B
+    box -2.2 10.0 2.2 0.35 0.9 0.35 9A4A3A
+    casements -6 4.0 5 0 -1 10 2.8 4 1 1.0 1.7 F8F8F4
+
+shape PACIFIC_HOUSE
+    # A house of the islands: light painted walls on a concrete base, louvred windows, a deep porch and a tin hip
+    # roof with a rain tank beside it.
+    box -1.3 2.9 0 4.2 2.9 4.0 A
+    casements 2.9 1.0 -3.6 0 1 7.2 2.0 3 1 1.3 1.4 F4F4EC bar lit 0.4
+    repeat 4 0 0.35 0
+    box 3.0 1.55 -2.4 0.02 0.04 0.6 7A9AA0
+    repeat 4 0 0.35 0
+    box 3.0 1.55 2.4 0.02 0.04 0.6 7A9AA0
+    box 4.05 0.15 0 1.15 0.15 5 B8B4A8
+    repeat 4 0 0 2.6
+    box 5.05 2.3 -3.9 0.09 2.15 0.09 F4F4EC
+    railing 5.14 0.3 -3.9 0 1 3.0 0.9 F4F4EC 8
+    railing 5.14 0.3 0.9 0 1 3.0 0.9 F4F4EC 8
+    tbox 4.1 4.45 0 1.45 4.4 3.0 5.2 0 0.2 4.4 B:0.85
+    hip -1.3 5.8 0 4.3 4.1 2.7 0.6 B
+    cyl -3.2 0 -4.6 0.35 0.35 0.3 8 8A8A80
+    cyl -1.0 0 4.55 0.42 0.42 2.3 9 9AA6AA shiny
+    casements -5.55 1.2 4 0 -1 8 1.8 3 1 1.0 1.2 F4F4EC
