@@ -3438,6 +3438,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     dist = std::max( 1.0f, edge - A.m_edge - 1.0f );
                 }
                 if ( !clear( dist ) ) return;
+                // Where the town plants trees at its kerbs, none of the scattered ones stands on the pavement.
+                if ( isTree( pr.m_kind ) && plots.m_city && dist < landRow( j ).m_pave[side < 0.0f ? 0 : 1] + 1.0f &&
+                     !streetStyle( rule ).m_trees.empty() )
+                    return;
                 using KindT = PropKindE;
                 const KindT kind = pr.m_kind;
                 bool        tall = false;
