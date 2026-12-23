@@ -1,0 +1,211 @@
+# Shapes that only drive, second part (see 93-driving.txt): what the countries show that had nothing of their own on the
+# road. Generic designs, no makes and no lettering.
+
+shape DRIVE_VAN_BUS
+    home ALBANIA, KOSOVO, NORTH MACEDONIA, MONTENEGRO, ALGERIA, SYRIA, VANUATU
+    drives 12 city pace 0.9
+    drives 8 country pace 0.9
+    drives 8 city pace 0.9 in MONTENEGRO, SYRIA
+    drives 6 city pace 0.9 in ALBANIA
+    # A white shared minibus with its destination card in the windscreen and bags on the roof.
+    vehicle
+    coach 0.96 5.2 2.35 0.5 0.36 F2F2EE F2F2EE D8D8D4 slope
+    box 0.4 1.34 2.34 0.22 0.09 0.01 F2F2F2 lit
+    box 0.1 2.45 -1.2 0.4 0.11 0.45 3A4A7A
+
+shape DRIVE_LOUAGE
+    home TUNISIA
+    drives 13 city pace 0.9 paint C82A2A,2A5AA8
+    drives 12 country pace 0.9
+    # A louage: the white shared minibus with its stripe, red for the long roads and blue for the near ones.
+    vehicle
+    coach 0.96 5.0 2.3 0.5 0.36 F2F2EE F2F2EE F2F2EE slope
+    mirrorx
+    box 0.976 0.82 -0.2 0.006 0.08 2.2 A
+    box 0 2.34 1.2 0.24 0.08 0.1 A
+
+shape DRIVE_BALKAN_HATCH
+    home SERBIA, BOSNIA, MONTENEGRO, NORTH MACEDONIA, KOSOVO
+    drives 9 city paint C82A2A,E8E0C8,3A6AA8,5A8A5A pace 0.9
+    drives 7 country pace 0.9
+    drives 10 city pace 0.9 in BOSNIA
+    # The small square hatchback of the Balkans, decades old and still running.
+    vehicle
+    busbody 0 0.62 0 0.76 0.24 1.75 A
+    box 0 0.36 0 0.6 0.05 1.45 2A2A2E
+    tbox 0 0.86 -0.45 0.74 1.2 0 1.42 -0.55 0.66 0.95 A
+    quad -0.68 0.92 0.725 0.68 0.92 0.725 0.62 1.36 0.455 -0.62 1.36 0.455 2A3A4A glass
+    quad 0.68 0.94 -1.645 -0.68 0.94 -1.645 -0.62 1.34 -1.545 0.62 1.34 -1.545 2A3A4A glass
+    mirrorx
+    quad 0.745 0.95 0.55 0.745 0.95 -1.45 0.685 1.34 -1.38 0.685 1.34 0.34 2A3A4A glass
+    mirrorx
+    box 0.715 1.15 -0.45 0.02 0.2 0.05 A
+    mirrorx
+    box 0.765 0.7 0 0.015 0.025 1.6 1E1E1E
+    box 0 0.5 1.76 0.72 0.07 0.04 2A2A2E
+    box 0 0.5 -1.76 0.72 0.07 0.04 2A2A2E
+    box 0 0.68 1.745 0.3 0.07 0.02 1E1E1E
+    headlamps 0 0.68 1.76 0.54
+    taillamps 0 0.68 -1.76 0.6
+    mirrorx
+    box 0.82 0.98 0.6 0.05 0.05 0.04 1E1E1E
+    mirrorx
+    tyre 0.68 0.29 1.15 0.29 0.2
+    mirrorx
+    tyre 0.68 0.29 -1.15 0.29 0.2
+
+shape DRIVE_RED_TAXI
+    home COSTA RICA
+    drives 15 city
+    drives 6 country
+    # The red taxi of Costa Rica with its yellow triangle on the doors.
+    vehicle
+    carbody saloon C8201E
+    mirrorx
+    tri 0.935 0.62 -0.15 0.935 0.62 0.45 0.935 0.98 0.15 F2D21E
+    box 0 1.48 -0.2 0.24 0.08 0.1 F2D21E
+
+shape DRIVE_ORANGE_TAXI
+    home IVORY COAST
+    drives 16 city
+    drives 5 country
+    # Abidjan's orange taxi.
+    vehicle
+    carbody hatch E8701A
+    box 0 1.48 -0.3 0.24 0.09 0.1 F2F2EE
+    box 0 1.42 -1.1 0.55 0.02 0.3 3A3A3A
+
+shape DRIVE_BAGHDAD_TAXI
+    home IRAQ
+    drives 16 city
+    drives 8 country
+    # A Baghdad taxi: white with orange wings.
+    vehicle
+    carbody saloon F2F2EE
+    mirrorx
+    box 0.9 0.74 1.42 0.006 0.2 0.5 E8701A
+    mirrorx
+    box 0.9 0.74 -1.45 0.006 0.2 0.45 E8701A
+    box 0 1.48 -0.2 0.22 0.08 0.1 E8701A
+
+shape DRIVE_SERVICE_SALOON
+    home LEBANON, ALBANIA
+    drives 14 city paint E8E0C8,F2F2EE,8A9098 pace 0.9
+    drives 6 country pace 0.9
+    drives 7 city pace 0.9 in ALBANIA
+    # An old saloon that takes its fares one seat at a time: the sign on the roof, the red plates.
+    vehicle
+    carbody saloon A
+    box 0 1.48 -0.2 0.26 0.08 0.1 F2F2F2 lit
+    mirrorx
+    box 0.9 0.62 0.0 0.006 0.03 1.5 C8C8C8
+    box 0 0.62 -2.14 0.24 0.07 0.01 C82A2A
+    box 0 0.52 2.14 0.24 0.07 0.01 C82A2A
+
+shape DRIVE_DUBLIN_BUS
+    home IRELAND
+    drives 10 city truck pace 0.8
+    drives 2 country truck pace 0.8
+    # Dublin's double-decker, yellow with a blue skirt.
+    vehicle
+    coach 1.2 10.2 4.2 0 0.5 F2C21E F2C21E 1E3A8A
+    mirrorx
+    box 1.216 2.42 -0.2 0.006 0.14 4.9 F2C21E
+    mirrorx
+    box 1.216 0.85 -0.2 0.006 0.16 4.9 1E3A8A
+    box 0 2.42 5.11 1.0 0.14 0.012 F2C21E
+    box 0 3.86 5.11 0.6 0.09 0.012 F2E8A0 glow
+
+shape DRIVE_BLUE_BUS
+    home FINLAND, SWEDEN, BRUNEI
+    drives 9 city truck pace 0.85
+    drives 3 country truck pace 0.85
+    drives 6 city truck pace 0.85 in SWEDEN
+    # A long blue town bus.
+    vehicle
+    coach 1.22 11.2 3.1 0 0.5 1E5AB4 E8E8E8 1E5AB4 slope
+    box 0 2.9 -1.5 0.8 0.08 2.0 C8C8C8
+    box 0 2.82 5.61 0.6 0.09 0.012 F2B83A glow
+
+shape DRIVE_RED_BUS
+    home NORWAY, SWEDEN
+    drives 9 city truck pace 0.85
+    drives 3 country truck pace 0.85
+    drives 4 city truck pace 0.85 in SWEDEN
+    # A long red town bus with a white roof.
+    vehicle
+    coach 1.22 11.2 3.1 0 0.5 C8202A F2F2F2 C8202A slope
+    mirrorx
+    box 1.236 0.86 0 0.006 0.04 5.0 F2F2F2
+    box 0 2.82 5.61 0.6 0.09 0.012 F2B83A glow
+
+shape DRIVE_CREAM_RED_BUS
+    home POLAND
+    drives 10 city truck pace 0.85
+    drives 2 country truck pace 0.85
+    # Warsaw's bus: red below, yellow above.
+    vehicle
+    coach 1.22 11.2 3.1 0 0.5 C8202A F2C21E F2C21E
+    mirrorx
+    box 1.236 0.95 0 0.006 0.28 5.2 C8202A
+    box 0 2.82 5.61 0.6 0.09 0.012 F2B83A glow
+
+shape DRIVE_SUPER_JEEP
+    home ICELAND
+    drives 10 city pace 0.95 paint C8202A,E8E8E4,1E4A8A
+    drives 16 country pace 0.95
+    # A super jeep: a four-wheel drive lifted high on enormous tyres, for the rivers and the ice.
+    vehicle
+    busbody 0 1.02 -0.2 0.9 0.28 2.2 A
+    busbody 0 1.34 1.5 0.82 0.14 0.6 A
+    tbox 0 1.3 -0.7 0.86 1.55 0 2.14 -0.82 0.8 1.35 A
+    quad -0.78 1.42 0.82 0.78 1.42 0.82 0.73 2.02 0.6 -0.73 2.02 0.6 2A3A4A glass
+    quad 0.78 1.45 -2.25 -0.78 1.45 -2.25 -0.74 2.0 -2.198 0.74 2.0 -2.198 2A3A4A glass
+    mirrorx
+    quad 0.862 1.46 0.6 0.862 1.46 -2.1 0.818 2.0 -2.05 0.818 2.0 0.4 2A3A4A glass
+    mirrorx
+    box 0.84 1.73 -0.35 0.02 0.3 0.06 A
+    mirrorx
+    box 0.84 1.73 -1.35 0.02 0.3 0.06 A
+    box 0 2.24 -0.9 0.66 0.04 1.1 2A2A2E
+    box 0 2.34 0.2 0.5 0.06 0.05 F2F2DA glow
+    box 0 0.7 0 0.6 0.12 2.1 2A2A2E
+    box 0 0.82 2.02 0.86 0.12 0.08 2A2A2E
+    box 0 0.82 -2.42 0.86 0.12 0.08 2A2A2E
+    mirrorx
+    box 0.98 1.16 1.45 0.16 0.05 0.66 1E1E1E
+    mirrorx
+    box 0.98 1.16 -1.45 0.16 0.05 0.66 1E1E1E
+    headlamps 0 1.12 2.11 0.6
+    taillamps 0 1.04 -2.42 0.68
+    mirrorx
+    tyre 0.98 0.55 1.45 0.55 0.42
+    mirrorx
+    tyre 0.98 0.55 -1.45 0.55 0.42
+
+shape DRIVE_SCHOOL_BUS
+    home CANADA, USA
+    drives 8 city truck pace 0.8
+    drives 5 country truck pace 0.8
+    drives 3 city truck pace 0.8 in USA
+    drives 2 country truck pace 0.8 in USA
+    # The yellow school bus with its long nose, black rails and stop sign.
+    vehicle
+    coach 1.16 10.4 3.0 1.3 0.5 F2B01E F2B01E F2B01E old
+    mirrorx
+    box 1.176 0.82 -0.6 0.006 0.05 4.0 1E1E1E
+    mirrorx
+    box 1.176 1.14 -0.6 0.006 0.04 4.0 1E1E1E
+    box -1.22 1.5 2.2 0.02 0.22 0.22 C82A2A
+    mirrorx
+    box 0.75 2.8 3.91 0.12 0.08 0.02 E83A2A glow
+
+shape DRIVE_ISLAND_SCOOTER
+    home TUVALU, NAURU
+    drives 12 city two-wheeler pace 0.5 paint C82A2A,2A5AA8,2A2A2A
+    drives 8 country two-wheeler pace 0.5
+    # Two on a small motorbike along the lagoon road, without helmets.
+    vehicle
+    person 0 0 0.02 90 ride man seat 0.65 top tshirt 2A8AC8 bottom shorts 3A3A4A skin 6A4A30 hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
+    person 0 0 -0.42 90 ride woman seat 0.72 top shirt E86A8A bottom skirt 2A8A6A skin 6A4A30 hand 0.14 1.02 -0.06 hand -0.14 1.02 -0.06
+    scooter 0 0 0 0 A

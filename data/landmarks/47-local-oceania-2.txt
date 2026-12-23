@@ -3,7 +3,9 @@
 shape OUTBACK_UTE
     drives 2 city
     drives 8 country
+    drives 8 city in NEW ZEALAND
     home AUSTRALIA | 0.006 2 25 | country
+    home NEW ZEALAND
     # An outback ute: a dusty white pickup with a big bull bar and spotlights, a rolled swag and jerrycans in the tray, a dog riding on the back.
     vehicle
     blob 0.5 1.3 2.5 0.12 0.12 0.06 F2F2E8

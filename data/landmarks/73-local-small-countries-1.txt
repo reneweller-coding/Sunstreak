@@ -144,6 +144,7 @@ shape LAVA_STONE_HOUSE
 shape ALUGUER_PICKUP
     drives 16 pace 0.85
     home CAPE VERDE, EAST TIMOR | 0.004 1 8 | country
+    home MICRONESIA, MARSHALL ISLANDS, PALAU, NAURU, KIRIBATI
     # A shared pickup taxi: a white pickup with benches and a frame of rails on its bed, passengers and sacks riding in the back.
     vehicle
     car 0 0 0 0 pickup F2F2F2

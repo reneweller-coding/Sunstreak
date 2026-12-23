@@ -7,7 +7,10 @@ shape AUTO_RICKSHAW
     drives 2 country pace 0.6 in EGYPT, NIGERIA, KENYA, PERU, SUDAN, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR
     drives 10 city pace 0.6 in ETHIOPIA
     drives 5 city pace 0.6 in INDONESIA:JAKARTA
+    drives 10 city pace 0.6 in SOMALIA
+    drives 8 city pace 0.6 in AFGHANISTAN
     home INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL, INDONESIA:JAKARTA, EGYPT, NIGERIA, ETHIOPIA, KENYA, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR, PERU, SUDAN | 0.008 1 12 | town
+    home SOMALIA, AFGHANISTAN
     # An auto rickshaw: a three-wheeled scooter cab, green below with a yellow canopy, the driver up front.
     vehicle
 person 0 0.45 0.45 90 sit man seat 0.3 top shirt E8E0D0 bottom trousers 4A4A4A hand 0.15 1.15 0.85 hand -0.15 1.15 0.85
@@ -16,7 +19,10 @@ person 0 0.45 0.45 90 sit man seat 0.3 top shirt E8E0D0 bottom trousers 4A4A4A h
 shape PAINTED_GOODS_TRUCK
     drives 4 city truck pace 0.75 paint F2A21E,E8502A,2A9A8A
     drives 9 country truck pace 0.75 paint F2A21E,E8502A,2A9A8A
+    drives 9 city truck pace 0.75 in BHUTAN
+    drives 11 country truck pace 0.75 in BHUTAN
     home INDIA, PAKISTAN, NEPAL, AFGHANISTAN, BANGLADESH | 0.006 3 25
+    home BHUTAN
     # A painted goods truck: a snub-nosed cab in bright colours with a carved crown over the windscreen, the load under a blue tarpaulin, words painted across the tailboard.
     vehicle
     car 0 0 0 0 decotruck F2A21E

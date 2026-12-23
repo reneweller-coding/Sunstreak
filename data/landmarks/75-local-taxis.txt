@@ -16,6 +16,7 @@ shape NYC_YELLOW_CAB
 shape LONDON_BLACK_CAB
     drives 7 city
     drives 1 country
+    drives 10 city in NORTHERN IRELAND
     home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND | 0.005 0.5 8 | town
     # A black cab: the tall rounded taxi with its big glasshouse and the yellow TAXI light glowing over the windscreen.
     carbody saloon 1E1E22
@@ -64,6 +65,7 @@ shape ITALIAN_TAXI
     drives 7 city
     drives 2 country
     home ITALY, SAN MARINO | 0.005 0.5 8 | town
+    home VATICAN
     # An Italian taxi: a white car with the TAXI sign on its roof and the city's crest on the door.
     carbody saloon F2F2F2
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
@@ -248,6 +250,7 @@ shape YELLOW_HATCH_TAXI
     drives 14 city
     drives 3 country
     home COLOMBIA, ECUADOR, PANAMA, VENEZUELA, BOLIVIA, PERU | 0.005 0.5 8 | town
+    home HUNGARY, TUNISIA, SAO TOME AND PRINCIPE, SYRIA, GUINEA, PARAGUAY
     # A small yellow hatchback taxi, the kind that fills the streets of the Andean cities.
     carbody hatch F2D21E
     box 0 1.42 -0.3 0.2 0.08 0.12 F2F2F2
