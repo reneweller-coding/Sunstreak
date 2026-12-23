@@ -102,28 +102,17 @@ shape GANGA_GHAT
     tube -4.6 3.75 24.00 -4.6 7.6 24.00 0.05 4 7A5A3A
     tri -4.6 7.5 24.00 -4.6 7.5 25.40 -4.6 6.8 24.70 E8801E
     tri -4.6 7.5 24.00 -4.6 6.8 24.70 -4.6 7.5 25.40 E8801E
-    tbox -6.50 3.75 -1.50 0.22 0.26 -6.50 5.00 -1.50 0.16 0.2 E8801E
-    cyl -6.50 5.00 -1.50 0.11 0.1 0.22 5 C08A60
-    tbox -6.90 3.75 2.00 0.22 0.26 -6.90 5.00 2.00 0.16 0.2 EEE6D4
-    cyl -6.90 5.00 2.00 0.11 0.1 0.22 5 C08A60
-    tbox -7.20 3.75 -13.00 0.22 0.26 -7.20 5.00 -13.00 0.16 0.2 C84A3A
-    cyl -7.20 5.00 -13.00 0.11 0.1 0.22 5 C08A60
-    tbox -6.00 3.75 14.00 0.22 0.26 -6.00 5.00 14.00 0.16 0.2 2A6AA8
-    cyl -6.00 5.00 14.00 0.11 0.1 0.22 5 C08A60
-    tbox -5.20 3.75 -22.00 0.22 0.26 -5.20 5.00 -22.00 0.16 0.2 EEE6D4
-    cyl -5.20 5.00 -22.00 0.11 0.1 0.22 5 C08A60
-    tbox -1.20 2.05 0.00 0.22 0.26 -1.20 3.30 0.00 0.16 0.2 D8B030
-    cyl -1.20 3.30 0.00 0.11 0.1 0.22 5 C08A60
-    tbox 0.00 1.05 -0.40 0.22 0.26 0.00 2.30 -0.40 0.16 0.2 EEE6D4
-    cyl 0.00 2.30 -0.40 0.11 0.1 0.22 5 C08A60
-    tbox -0.60 1.45 1.80 0.22 0.26 -0.60 2.25 1.80 0.16 0.2 E8801E
-    cyl -0.60 2.25 1.80 0.11 0.1 0.22 5 C08A60
-    tbox -2.40 2.65 -2.00 0.22 0.26 -2.40 3.45 -2.00 0.16 0.2 EEE6D4
-    cyl -2.40 3.45 -2.00 0.11 0.1 0.22 5 C08A60
-    tbox 5.00 0.90 -6.50 0.22 0.26 5.00 2.15 -6.50 0.16 0.2 C84A3A
-    cyl 5.00 2.15 -6.50 0.11 0.1 0.22 5 C08A60
-    tbox 4.00 0.90 9.50 0.22 0.26 4.00 2.15 9.50 0.16 0.2 2A6AA8
-    cyl 4.00 2.15 9.50 0.11 0.1 0.22 5 C08A60
+person -6.5 3.45 -1.5 0 stand man full monk E8801E skin C08A60
+person -6.9 3.45 2 0 stand man top tshirt EEE6D4 bottom wrap EEE6D4 skin C08A60
+person -7.2 3.45 -13 0 stand woman full sari C84A3A long skin C08A60
+person -6 3.45 14 0 stand woman full sari 2A6AA8 long skin C08A60
+person -5.2 3.45 -22 0 stand man top tshirt EEE6D4 bottom wrap EEE6D4 skin C08A60
+person -1.2 1.75 0 0 stand woman full sari D8B030 long skin C08A60
+person 0 0.75 -0.4 0 stand man top tshirt EEE6D4 bottom wrap EEE6D4 skin C08A60
+person -0.6 1.43 1.8 0 cross man full monk E8801E skin C08A60
+person -2.4 2.63 -2 0 cross man top tshirt EEE6D4 bottom wrap EEE6D4 skin C08A60
+person 5 0.6 -6.5 0 stand woman full sari C84A3A long skin C08A60
+person 4 0.6 9.5 0 stand woman full sari 2A6AA8 long skin C08A60
     at 4.20 0 2.50
     tbox 0 -0.25 0 0.45 2.40 0 0.45 0 0.85 2.90 2A6AA8
     box 0.8 0.3 0 0.02 0.07 3.0 D8B030

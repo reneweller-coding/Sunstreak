@@ -103,10 +103,7 @@ shape ACARAJE_STALL
     blob 0 0.97 -0.35 0.25 0.07 0.3 C8802A
     tube 0.6 0 0 0.6 2.2 0 0.03 4 E8E8E8
     spire 0.6 2.0 0 1.4 0.45 8 F2F2F2
-    tbox -0.9 0 0 0.45 0.45 -0.9 1.0 0 0.2 0.2 F2F2EE
-    box -0.9 1.25 0 0.18 0.25 0.15 F2F2EE
-    blob -0.9 1.65 0 0.1 0.12 0.1 5A3A28
-    blob -0.9 1.8 0 0.13 0.1 0.13 F2F2EE
+person -0.9 0 0 0 stand woman full longdress F2F2EE hat scarf F2F2EE hand -0.45 1.0 0.1
 
 shape SUGAR_CANE_FIELD
     home BRAZIL:SAO PAULO, BRAZIL:PERNAMBUCO, BRAZIL:ALAGOAS, BRAZIL:GOIAS, BRAZIL:MINAS GERAIS, CUBA, JAMAICA, DOMINICAN REPUBLIC, GUATEMALA, COLOMBIA, MAURITIUS, FIJI, INDIA:UTTAR PRADESH, INDIA:MAHARASHTRA, INDIA:KARNATAKA, INDIA:TAMIL NADU, PAKISTAN, PHILIPPINES, THAILAND, EGYPT, SOUTH AFRICA:KWAZULU-NATAL, ESWATINI, MALAWI | 0.008 6 60 | country
@@ -200,12 +197,7 @@ shape VAQUEIRO_RIDER
     blob 0 2.1 1.3 0.12 0.14 0.3 8A5A3A
     tube 0 1.5 -0.85 0 0.8 -1.0 0.06 3 3A2A1E
     mirrorx
-    tube 0.2 1.75 0 0.36 1.05 0.15 0.08 4 8A6A40
-    box 0 2.15 0 0.22 0.4 0.16 8A6A40
-    mirrorx
-    tube 0.24 2.45 0 0.28 2.0 0.25 0.06 4 8A6A40
-    blob 0 2.7 0.02 0.11 0.13 0.11 A8784A
-    blob 0 2.85 0 0.32 0.12 0.12 7A5030
+person 0 0 0 90 ride man seat 1.72 top jacket 8A6A40 bottom trousers 8A6A40 hat hat 7A5030 shoe 4A3020 hand 0.08 2.1 0.5 hand -0.08 2.1 0.5
 
 shape RIVER_BALSA
     home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:AMAPA, BRAZIL:RONDONIA, BRAZIL:TOCANTINS, PERU:AMAZONAS, BOLIVIA, PARAGUAY, ARGENTINA:CORRIENTES | 0.003 30 110 | water free
@@ -274,14 +266,8 @@ shape GAUCHO_RIDER
     tube 0 1.6 0.7 0 2.2 1.05 0.14 5 C8C0B0
     blob 0 2.15 1.3 0.13 0.15 0.32 C8C0B0
     tube 0 1.5 -0.85 0 0.8 -1.0 0.06 3 3A2A1E
-    blob 0.25 1.0 0 0.08 0.25 0.08 4A2A1E
-    blob -0.25 1.0 0 0.08 0.25 0.08 4A2A1E
+person 0 0 0 90 ride man seat 1.74 top poncho B82A22 bottom trousers 3A3A3A sash 1E1E1E hat beret 1E1E1E shoe 4A2A1E hand 0.08 2.1 0.5 hand -0.08 2.1 0.5
     mirrorx
-    tube 0.2 1.75 0 0.34 1.15 0.1 0.09 4 3A3A3A
-    tbox 0 1.8 0 0.4 0.25 0 2.45 0 0.2 0.15 B82A22
-    box 0 2.2 0.18 0.25 0.25 0.05 1E1E1E
-    blob 0 2.7 0.02 0.11 0.13 0.11 C8906A
-    cyl 0 2.78 0 0.15 0.15 0.06 10 1E1E1E
 
 shape YERBA_MATE_ROWS
     home ARGENTINA:MISIONES, ARGENTINA:CORRIENTES, PARAGUAY, BRAZIL:PARANA, BRAZIL:SANTA CATARINA, BRAZIL:RIO GRANDE DO SUL | 0.008 6 60 | country
@@ -378,8 +364,7 @@ shape MOTOTAXI
     mirrorx
     tube 0.6 0.9 -0.05 0.6 1.85 -0.05 0.02 3 E8E8E8
     quad -0.7 1.85 -1.0 0.7 1.85 -1.0 0.7 1.9 0.15 -0.7 1.9 0.15 2A6AC8
-    blob 0 1.15 0.35 0.18 0.25 0.15 6A5040
-    blob 0 1.5 0.35 0.1 0.12 0.1 8A6A48
+person 0 0 0.3 90 ride man seat 0.83 top shirt 6A5040 bottom trousers 3A3A4A helmet C82A2A hand 0.25 1.05 0.9 hand -0.25 1.05 0.9
 
 shape QUINOA_FIELD
     home BOLIVIA, PERU:PUNO, PERU:CUSCO, PERU:AREQUIPA, ECUADOR:COTOPAXI, CHILE:ANTOFAGASTA | 0.008 6 60 | country
@@ -405,11 +390,7 @@ shape ALTIPLANO_MARKET_STALL
     blob 0.3 0.15 0.6 0.4 0.15 0.4 E8E0D0 0.6
     tube -0.6 0 0 -0.6 2.2 0 0.03 4 E8E8E8
     spire -0.6 1.9 0 1.6 0.4 8 2A6AC8
-    tbox -1 0 0 0.55 0.55 -1 0.8 0 0.3 0.3 8A2A6A
-    box -1 1.1 0 0.22 0.3 0.18 2A6A4A
-    blob -1 1.55 0 0.1 0.12 0.1 8A6048
-    cyl -1 1.62 0 0.11 0.1 0.18 8 3A3A3A
-    cyl -1 1.62 0 0.18 0.18 0.02 10 3A3A3A
+person -1 0 0 0 ground woman full longdress 8A2A6A shawl 2A6A4A hat bowler 3A3A3A
 
 shape VICUNAS
     home PERU:PUNO, PERU:AREQUIPA, PERU:CUSCO, BOLIVIA, CHILE:ANTOFAGASTA, ARGENTINA:JUJUY, ARGENTINA:SALTA, ARGENTINA:CATAMARCA | 0.006 8 60 | country free
@@ -595,8 +576,7 @@ shape ZIPLINE_PLATFORM
     tube 1.6 0 0.6 1.6 10 0.6 0.04 3 8A6A48
     tube 0 11.8 0 -2 11.8 25 0.02 3 3A3A3A
     tube -0.8 11.85 10 -0.8 11 10 0.015 3 3A3A3A
-    blob -0.8 10.6 10 0.2 0.35 0.2 E8502A
-    blob -0.8 11.05 10 0.1 0.1 0.1 F2C21E
+person -0.8 10.25 10 0 stand man top tshirt E8502A bottom shorts 3A3A4A helmet F2C21E hand -0.8 11.9 10.1
 
 shape PUPUSA_STAND
     home EL SALVADOR, HONDURAS, GUATEMALA | 0.006 2 15 | town
@@ -636,10 +616,8 @@ shape DOMINO_TABLE
     box 0 0.8 -0.3 0.04 0.02 0.05 F2F2F2
     cyl 0.9 0 0 0.2 0.2 0.45 8 C82A2A
     cyl -0.9 0 0 0.2 0.2 0.45 8 2A6AC8
-    blob 0.9 0.8 0 0.18 0.3 0.15 F2F2F2
-    blob 0.9 1.25 0 0.1 0.12 0.1 6A4A30
-    blob -0.9 0.8 0 0.18 0.3 0.15 E8C02A
-    blob -0.9 1.25 0 0.1 0.12 0.1 8A6048
+person 0.9 0 0 180 sit man seat 0.45 top shirt F2F2F2 bottom trousers 3A3A4A hand 0.35 0.82 0.1
+person -0.9 0 0 0 sit man seat 0.45 elder top shirt E8C02A bottom trousers 5A4A3A hand -0.35 0.82 -0.1
     tube -2 0 1 -2 3 1 0.25 6 6A5A48
     blob -1.5 4.5 0.5 3 1.5 3 4A7A3A 0.4
 

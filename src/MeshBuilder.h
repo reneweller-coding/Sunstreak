@@ -18,6 +18,8 @@
 
 #include <cstddef>
 #include <functional>
+#include <memory>
+#include <utility>
 #include <vector>
 
 namespace sunstreak
@@ -450,6 +452,14 @@ public:
      */
     MeshBuilder simplified( float minEdge ) const;
 
+    /**
+     * @brief Appends a figure with a lighter one that takes its place in simplified(): a figure thinned out by edge
+     *        lengths would be nothing but loose triangles.
+     * @param[in] near  the figure as it is drawn (already placed)
+     * @param[in] far   the same from afar
+     */
+    void stood( const MeshBuilder &near, const MeshBuilder &far );
+
 private:
     std::vector<float>         m_pos;            ///< xyz per vertex
     std::vector<float>         m_nrm;            ///< normal per vertex
@@ -457,6 +467,8 @@ private:
     std::vector<float>         m_uv;             ///< emissive, gloss per vertex
     std::vector<float>         m_uv2;            ///< shade, sway per vertex
     float                      m_shade = 1.0f;   ///< shade for new vertices
+    std::vector<std::pair<size_t, size_t>> m_stood;   ///< vertex ranges (first, end) of the figures of stood()
+    std::shared_ptr<const MeshBuilder>     m_afar;    ///< what takes their places from afar
 };
 
 }   // namespace sunstreak

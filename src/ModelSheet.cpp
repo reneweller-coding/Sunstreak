@@ -16,6 +16,8 @@
 #include <algorithm>
 #include <cmath>
 #include <functional>
+#include <set>
+#include <string>
 #include <vector>
 
 namespace sunstreak
@@ -78,6 +80,41 @@ void service( MeshBuilder &mb, const std::string &prefix, int skip )
             buildDataShape( mb, s, nullptr, true );
             return;
         }
+}
+
+/**
+ * @brief A data shape's people with what stands within arm's length of them; of each repeated line only the first copy.
+ * @param[in] s  the shape
+ * @return the shape cut down to that, moved so that its first person stands at the origin
+ */
+DataShape aroundPerson( const DataShape &s )
+{
+    std::vector<Vector2> at;   // where its people are (x, z), those near the first
+    for ( const std::string &line : s.m_lines )
+    {
+        const std::vector<std::string> w = splitLine( line, ' ' );
+        if ( w.front() != "person" || w.size() < 4 ) continue;
+        const Vector2 p = { std::strtof( w[1].c_str(), nullptr ), std::strtof( w[3].c_str(), nullptr ) };
+        if ( at.empty() || Vector2Distance( p, at.front() ) < 2.5f ) at.push_back( p );
+    }
+    DataShape cut = s;
+    if ( at.empty() ) return cut;
+    cut.m_lines = { "at " + std::to_string( -at.front().x ) + " 0 " + std::to_string( -at.front().y ) };
+    for ( const std::string &line : s.m_lines )
+    {
+        const std::vector<std::string> w = splitLine( line, ' ' );
+        if ( w.size() < 5 || w.front() == "part" || w.front() == "at" || w.front() == "repeat" || w.front() == "ring" )
+            continue;
+        const float x = std::strtof( w[1].c_str(), nullptr ), y = std::strtof( w[2].c_str(), nullptr ),
+                    z = std::strtof( w[3].c_str(), nullptr );
+        bool near = false;
+        for ( const Vector2 &p : at ) near = near || Vector2Distance( Vector2{ x, z }, p ) < 1.2f;
+        bool big = false;   // roofs, walls and the like would hide the people
+        if ( w.front() == "box" && w.size() >= 7 )
+            for ( size_t i = 4; i < 7; ++i ) big = big || std::strtof( w[i].c_str(), nullptr ) > 1.1f;
+        if ( w.front() == "person" ? near : near && !big && y < 2.0f ) cut.m_lines.push_back( line );
+    }
+    return cut;
 }
 
 /**
@@ -314,6 +351,29 @@ ModelSheet buildModelSheet( const std::string &name )
                                0.45f } );
         }
         return layout( items, 7, 1.0f, 1.6f );
+    }
+    if ( name.rfind( "scenes", 0 ) == 0 )
+    {   // scenes1, scenes2 ...: the people of the data shapes, thirty shapes a sheet.
+        const int             skip = ( std::atoi( name.c_str() + 6 ) - 1 ) * 30;
+        std::set<std::string> seen;   // the person lines already shown: the same stand in six languages is shown once
+        int                   n = 0;
+        for ( const DataShape &s : dataShapes() )
+        {
+            std::string people;
+            for ( const std::string &line : s.m_lines )
+                if ( line.rfind( "person ", 0 ) == 0 ) people += line;
+            if ( people.empty() || !seen.insert( people ).second ) continue;
+            if ( n >= skip && n < skip + 30 )
+                items.push_back( { [s]( MeshBuilder &mb )
+                                   {
+                                       MeshBuilder one;
+                                       buildDataShape( one, aroundPerson( s ) );
+                                       mb.append( one, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                                   },
+                                   1.2f } );
+            ++n;
+        }
+        return layout( items, 6, 3.2f, 3.6f );
     }
     return layout( items, 1, 4.0f, 4.0f );
 }

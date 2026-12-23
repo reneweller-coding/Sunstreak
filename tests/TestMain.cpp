@@ -3133,6 +3133,166 @@ int main()
         }
     }
 
+    {   // Every person of the data shapes is a figure of the `person` word: nothing that looks like a head of skin, or
+        // like a head on a body, is built from blobs outside it, but for the animals and the ornaments listed here.
+        const std::pair<const char *, const char *> notPeople[] = {
+            { "OCTOPUS", "its eye knobs" },
+            { "ROOFED_CRUCIFIX", "a carved figure on a cross" },
+            { "ALLOTMENT_PLOT", "a garden gnome" },
+            { "TOWN_MUSICIANS", "bronze animals" },
+            { "SAXON_POST_PILLAR", "a stone ornament" },
+            { "BELL_COW", "a cow" },
+            { "GOATS_ON_ROCKS", "goats" },
+            { "HITCHING_POSTS", "carved posts" },
+            { "ARGAN_GOATS", "goats" },
+            { "BABOON_TROOP", "baboons" },
+            { "MACUTI_HOUSE", "coconuts" },
+            { "ZEBU_CART", "oxen" },
+            { "LANGUR_MONKEYS", "monkeys" },
+            { "ROADSIDE_BUDDHA", "a seated statue of its own form" },
+            { "JIZO_STATUES", "small stone figures" },
+            { "TANUKI_STATUES", "raccoon dog statues" },
+            { "GUARDIAN_LIONS", "stone lions" },
+            { "ALPACA_HERD", "alpacas" },
+            { "HOLSTEIN_COW", "a cow" },
+            { "PRAIRIE_DOG_TOWN", "prairie dogs" },
+            { "BLACK_BEAR", "a bear" },
+            { "MAGELLANIC_PENGUINS", "penguins" },
+            { "ANDEAN_CONDOR", "birds" },
+            { "MARINE_IGUANAS", "lizards" },
+            { "BLUE_FOOTED_BOOBIES", "birds" },
+            { "HOWLER_MONKEYS", "monkeys" },
+            { "MARAS", "animals" },
+            { "SNOW_MONKEYS", "monkeys" },
+            { "EAGLE_HUNTER", "the eagle" },
+            { "PROBOSCIS_MONKEYS", "monkeys" },
+            { "BROWN_BEAR", "a bear" },
+            { "SAIGA_ANTELOPES", "antelopes" },
+            { "VULTURE_TREE", "vultures" },
+            { "MARABOU_STORKS", "storks" },
+            { "GELADA_BABOONS", "baboons" },
+            { "MARMOTS", "marmots" },
+            { "OUTBACK_UTE", "the dog on the load" },
+            { "KOOKABURRA_ON_POST", "a bird" },
+            { "KIWIFRUIT_PERGOLA", "fruit" },
+            { "STRAY_DOGS", "dogs" },
+            { "GOAT_HERD", "goats" },
+            { "DONKEYS", "donkeys" },
+            { "SCARECROW", "a scarecrow" },
+            { "CHAINSAW_BEARS", "carved bears" },
+            { "STREET_CATS", "cats" },
+            { "CAPUCHIN_MONKEYS", "monkeys" },
+            { "TEMPLE_MACAQUES", "monkeys" },
+            { "CUTE_BARRICADES", "painted frogs" },
+            { "BARBARY_MACAQUES", "monkeys" },
+            { "GOLDEN_MONKEYS", "monkeys" },
+            { "LYNX", "a lynx" },
+            { "SHETLAND_PONIES", "ponies" },
+            { "BALD_EAGLE", "an eagle" },
+            { "COYOTE", "a coyote" },
+            { "QUOKKA", "a quokka" },
+            { "AFRICAN_PENGUINS", "penguins" },
+            { "STAND_PUMPKINS", "pumpkins" },
+            { "STAND_MELONS_FR", "melons" },
+        };
+        std::set<std::string> allowed;
+        for ( const auto &e : notPeople ) allowed.insert( e.first );
+        int                   figures = 0, shapesWith = 0, errors = 0;
+        std::set<std::string> found, byHand;
+        for ( const DataShape &sh : dataShapes() )
+        {
+            std::vector<Vector3> heads, bodies;
+            bool                 skinHead = false, person = false;
+            for ( const std::string &line : sh.m_lines )
+            {
+                const std::vector<std::string> w = splitLine( line, ' ' );
+                person = person || w.front() == "person";
+                const std::string &last = w.back();
+                if ( w.front() != "blob" || w.size() < 8 || last == "lit" || last == "glow" || last == "glass" ||
+                     last == "shiny" || last == "water" )
+                    continue;
+                float v[6];
+                for ( size_t i = 0; i < 6; ++i ) v[i] = std::strtof( w[i + 1].c_str(), nullptr );
+                const float least = std::min( { v[3], v[4], v[5] } ), most = std::max( { v[3], v[4], v[5] } );
+                if ( least >= 0.06f && most <= 0.2f && most < 1.6f * least && v[1] > 0.4f )
+                {
+                    heads.push_back( Vector3{ v[0], v[1], v[2] } );
+                    const unsigned long c = w[7].size() == 6 ? std::strtoul( w[7].c_str(), nullptr, 16 ) : 0;
+                    const int r = static_cast<int>( c >> 16 ), g = static_cast<int>( c >> 8 & 255 ), b = static_cast<int>( c & 255 );
+                    skinHead = skinHead || ( r > g && g >= b && r >= 80 && r - b >= 20 && r - b <= 135 && 100 * g >= 55 * r );
+                }
+                if ( v[3] >= 0.09f && v[3] <= 0.26f && v[4] >= 0.25f && v[4] <= 0.55f && v[5] >= 0.09f && v[5] <= 0.26f )
+                    bodies.push_back( Vector3{ v[0], v[1], v[2] } );
+            }
+            bool stacked = false;
+            for ( const Vector3 &h : heads )
+                for ( const Vector3 &b : bodies )
+                    stacked = stacked || ( std::abs( h.x - b.x ) < 0.15f && std::abs( h.z - b.z ) < 0.15f && h.y - b.y >= 0.3f &&
+                                           h.y - b.y <= 0.65f );
+            if ( skinHead || stacked )
+            {
+                if ( allowed.count( sh.m_name ) )
+                    found.insert( sh.m_name );
+                else
+                    byHand.insert( sh.m_name );
+            }
+            if ( !person ) continue;
+            ++shapesWith;
+            MeshBuilder            m;
+            std::vector<PartModel> parts;
+            errors += buildDataShape( m, sh, &parts );
+        }
+        for ( const std::string &n : byHand ) std::printf( "      a person built by hand? %s\n", n.c_str() );
+        std::printf( "      %d data shapes with people\n", shapesWith );
+        check( byHand.empty(), "every person of the data shapes is a figure, not blobs and boxes" );
+        check( shapesWith > 200 && errors == 0, "the person lines of the data shapes read" );
+        for ( const std::string &n : allowed )
+            if ( !found.count( n ) ) std::printf( "      not needed: %s\n", n.c_str() );
+        check( found.size() == allowed.size(), "no exception of that list is left over" );
+        figures = 0;
+        for ( int a = 0; a < static_cast<int>( ActE::COUNT ); ++a )
+        {   // Each act: a figure that stands on the ground or on its seat, and reaches what it is told to.
+            PersonSpec p;
+            p.m_act = static_cast<ActE>( a );
+            MeshBuilder m;
+            buildPerson( m, p, FigureDetailE::BAKED );
+            Vector3 lo{}, hi{};
+            const bool any = m.bounds( lo, hi );
+            const bool ground = p.m_act == ActE::RIDE || p.m_act == ActE::SWIM || ( any && lo.y > -0.12f && lo.y < 0.12f );
+            if ( !ground ) std::printf( "      %s: from %.2f to %.2f\n", ActNames[a], static_cast<double>( lo.y ), static_cast<double>( hi.y ) );
+            figures += any && ground && m.simplified( 0.5f ).triangleCount() > 60 ? 1 : 0;
+        }
+        check( figures == static_cast<int>( ActE::COUNT ), "every act stands on the ground and is still a figure from afar" );
+        PersonSpec p;
+        p.m_act = ActE::HOLD;
+        p.m_yaw = 1.2f;
+        p.m_pos = Vector3{ 2.0f, 0.5f, -1.0f };
+        const Vector3 ahead = headingForward( p.m_yaw ), at = { p.m_pos.x + ahead.x * 0.4f, 1.55f, p.m_pos.z + ahead.z * 0.4f };
+        p.m_hands = { at };
+        Vector3 hands[2];
+        personHands( p, hands );
+        check( std::min( Vector3Distance( hands[0], at ), Vector3Distance( hands[1], at ) ) < 0.15f, "a hand reaches what it is told to" );
+    }
+    if ( const char *dump = std::getenv( "SUNSTREAK_DUMP" ) )
+    {
+        std::FILE *out = std::fopen( dump, "w" );
+        for ( const DataShape &sh : dataShapes() )
+        {
+            MeshBuilder            m;
+            std::vector<PartModel> parts;
+            buildDataShape( m, sh, &parts );
+            for ( const PartModel &p : parts ) m.append( p.m_mesh, Vector3{ 0, 0, 0 }, 0.0f, 1.0f );
+            const Vector3 e = m.extent();
+            const float   size = std::max( { e.x, e.y, e.z } );
+            MeshBuilder   far;
+            if ( vehicleShape( sh ) )
+                buildDataShape( far, sh );
+            else if ( size >= 1.5f )
+                far = m.simplified( std::clamp( size * 0.025f, 0.3f, 2.0f ) );
+            std::fprintf( out, "%s %zu %zu\n", sh.m_name.c_str(), m.triangleCount(), far.triangleCount() );
+        }
+        std::fclose( out );
+    }
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }

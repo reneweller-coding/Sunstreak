@@ -13,6 +13,7 @@
 #include "CarBody.h"
 
 #include "Data.h"
+#include "Life.h"
 
 #include "MathUtil.h"
 #include "Rng.h"
@@ -488,6 +489,117 @@ void dome( MeshBuilder &m, Vector3 base, float r, float h, Color col, Mat mat )
     }
 }
 
+/**
+ * @brief Reads the words of a `person` line after its place, its direction and its act.
+ * @param[in]     w     the line's words
+ * @param[in]     from  the first word to read
+ * @param[in,out] s     the person
+ * @param[out]    hands the words where a place for a hand starts
+ * @return false if a word is none of these
+ */
+bool personWords( const std::vector<std::string> &w, size_t from, PersonSpec &s, std::vector<size_t> &hands )
+{
+    static const char *const tops[] = { "tshirt", "shirt", "jacket", "coat", "tunic", "sleeveless", "poncho" };
+    static const char *const bottoms[] = { "trousers", "shorts", "skirt", "midiskirt", "longskirt", "wrap", "kilt" };
+    static const char *const fulls[] = { "robe",      "widerobe", "kimono", "monk", "dress",
+                                         "longdress", "hanbok",   "dirndl", "sari", "shuka" };
+    static const char *const hats[] = { "cap",     "hat",   "cowboy",  "bowler",    "beret",    "conical",
+                                        "straw",   "turban", "scarf",  "ushanka",   "chullo",   "fez",
+                                        "kufi",    "keffiyeh", "beanie", "flatcap", "shaved" };
+    static const char *const loads[] = { "bag", "backpack", "shopping", "basket", "bundle", "jar", "stick", "jerrycan" };
+    static const std::pair<const char *, uint8_t> extras[] = { { "apron", ExtraApron }, { "sash", ExtraSash },
+                                                               { "braces", ExtraBraces }, { "shawl", ExtraShawl },
+                                                               { "vest", ExtraVest },   { "neckscarf", ExtraScarf } };
+    bool   good = true;
+    size_t i = from;
+    auto   colour = [&]( Color &c )
+    {
+        bool ok = false;
+        if ( i < w.size() ) c = shapeColor( w[i++], ok );
+        good = good && ok;
+    };
+    auto number = [&]() { return i < w.size() ? std::strtof( w[i++].c_str(), nullptr ) : 0.0f; };
+    // The kind that follows, as its place in a list counted from 1.
+    auto kind = [&]( const char *const *names, size_t count )
+    {
+        const std::string word = i < w.size() ? w[i++] : std::string();
+        for ( size_t k = 0; k < count; ++k )
+            if ( word == names[k] ) return static_cast<int>( k ) + 1;
+        good = false;
+        return 0;
+    };
+    while ( i < w.size() )
+    {
+        const std::string word = w[i++];
+        bool              extra = false;
+        for ( const auto &e : extras )
+            if ( word == e.first )
+            {
+                s.m_extras = static_cast<uint8_t>( s.m_extras | e.second );
+                colour( s.m_accent );
+                extra = true;
+            }
+        if ( extra ) continue;
+        if ( word == "man" )
+            s.m_female = false;
+        else if ( word == "woman" )
+            s.m_female = true;
+        else if ( word == "child" )
+            s.m_child = true, s.m_scale *= 0.72f;
+        else if ( word == "elder" )
+            s.m_old = true;
+        else if ( word == "long" )
+            s.m_longHair = true;
+        else if ( word == "skin" )
+            colour( s.m_skin );
+        else if ( word == "hair" )
+            colour( s.m_hair );
+        else if ( word == "shoe" )
+            colour( s.m_shoe );
+        else if ( word == "helmet" )
+            colour( s.m_helmet );
+        else if ( word == "statue" )
+            colour( s.m_statue );
+        else if ( word == "top" )
+        {
+            s.m_top = static_cast<TopE>( kind( tops, std::size( tops ) ) );
+            colour( s.m_topColor );
+        }
+        else if ( word == "bottom" )
+        {
+            s.m_bottom = static_cast<BottomE>( kind( bottoms, std::size( bottoms ) ) );
+            colour( s.m_bottomColor );
+        }
+        else if ( word == "full" )
+        {
+            s.m_full = static_cast<FullE>( kind( fulls, std::size( fulls ) ) );
+            colour( s.m_topColor );
+            s.m_bottomColor = s.m_topColor;
+        }
+        else if ( word == "hat" )
+        {
+            s.m_head = static_cast<HeadE>( kind( hats, std::size( hats ) ) );
+            colour( s.m_headColor );
+        }
+        else if ( word == "carry" )
+            s.m_carry = static_cast<CarryE>( kind( loads, std::size( loads ) ) );
+        else if ( word == "seat" )
+            s.m_seat = number();
+        else if ( word == "lean" )
+            s.m_lean = number() * Tau / 360.0f;
+        else if ( word == "scale" )
+            s.m_scale *= number();
+        else if ( word == "hand" && i + 3 <= w.size() && hands.size() < 2 )
+        {
+            hands.push_back( i );
+            i += 3;
+        }
+        else
+            good = false;
+    }
+    return good;
+}
+
 }   // namespace
 
 bool vehicleShape( const DataShape &shape )
@@ -516,6 +628,21 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     float    flank = 0.0f;   // after `cabfront`: the half width of the widest box
     Vector3  cab = { 0, 0, 0 };   // the cab: its half width, rear and front z
     for ( char ch : shape.m_name ) seed = hash64( seed * 131 + static_cast<unsigned char>( ch ) );
+    // Where its people are from: one of the places of its "home" line, always the same one.
+    std::string homeCountry, homeRegion;
+    if ( !shape.m_homes.empty() )
+    {
+        const std::vector<std::string> fields = splitLine( shape.m_homes.front(), '|' );
+        const std::vector<std::string> places = fields.empty() ? fields : splitLine( fields.front(), ',' );
+        if ( !places.empty() )
+        {
+            const std::string &place = places[seed % places.size()];
+            const size_t       colon = place.find( ':' );
+            homeCountry = place.substr( 0, colon );
+            if ( colon != std::string::npos ) homeRegion = place.substr( colon + 1 );
+        }
+    }
+    const bool vehicle = vehicleShape( shape );
     for ( const std::string &line : shape.m_lines )
     {
         std::vector<std::string> w = splitLine( line, ' ' );
@@ -541,6 +668,22 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             return c;
         };
         if ( op == "vehicle" ) continue;   // only says what the shape is (vehicleShape())
+        PersonSpec          who;
+        std::vector<size_t> hands;
+        float               whoYaw = 0.0f;
+        if ( op == "person" )
+        {
+            if ( !need( 6 ) ) continue;
+            whoYaw = f( 4 );
+            size_t act = 0;
+            while ( act < std::size( ActNames ) && w[5] != ActNames[act] ) ++act;
+            if ( act == std::size( ActNames ) || !personWords( w, 6, who, hands ) )
+            {
+                ++errors;
+                continue;
+            }
+            who.m_act = static_cast<ActE>( act );
+        }
         if ( op == "at" && need( 4 ) )
         {
             origin = { f( 1 ), f( 2 ), f( 3 ) };
@@ -679,7 +822,26 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 return v;
             };
             ++seed;
-            if ( op == "box" && need( 8 ) )
+            if ( op == "person" )
+            {
+                PersonSpec one = who;
+                float      yaw = whoYaw + ( axis == 1 ? copy.m_angle * 360.0f / Tau : 0.0f );
+                if ( mirror & 1 ) yaw = -yaw;
+                if ( mirror & 2 ) yaw = 180.0f - yaw;
+                one.m_yaw = ( yaw - 90.0f ) * Tau / 360.0f;   // 0: towards the road (+x), 90: +z
+                one.m_pos = p( 1 );
+                for ( size_t at : hands ) one.m_hands.push_back( p( at ) );
+                one.m_key = hash64( seed );
+                one.m_country = homeCountry.empty() ? nullptr : homeCountry.c_str();
+                one.m_region = homeRegion.empty() ? nullptr : homeRegion.c_str();
+                // Beside the player's car they are seen from close by; a vehicle's lighter model is the far one.
+                const FigureDetailE how = shape.m_name.rfind( "HITCHHIKER", 0 ) == 0 || shape.m_name.rfind( "COURIER", 0 ) == 0
+                                              ? FigureDetailE::NEAR
+                                          : !parts && !rounded && vehicle ? FigureDetailE::FAR
+                                                                          : FigureDetailE::BAKED;
+                buildPerson( *into, one, how );
+            }
+            else if ( op == "box" && need( 8 ) )
             {
                 const Vector3 half = { f( 4 ), f( 5 ), f( 6 ) };
                 const float   least = std::min( { half.x, half.y, half.z } );
@@ -849,7 +1011,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             else if ( op != "box" && op != "tbox" && op != "cyl" && op != "spire" && op != "tube" && op != "blob" &&
                       op != "dome" && op != "quad" && op != "tri" && op != "gable" && op != "hip" && op != "fronds" &&
                       op != "merlons" && op != "windows" && op != "boxwindows" && op != "arch" && op != "hoop" &&
-                      op != "halo" && op != "text" && op != "cabfront" )
+                      op != "halo" && op != "text" && op != "cabfront" && op != "person" )
                 ++errors;
         }
     }

@@ -355,6 +355,92 @@ enum class RiderPoseE : uint8_t
 void buildThrownRider( MeshBuilder &out, const Look &look, RiderPoseE pose, bool helmeted, Color helmet,
                        FigureDetailE detail = FigureDetailE::NEAR );
 
+/** @brief What a person of a data shape does (the word after `person x y z YAW`). */
+enum class ActE : uint8_t
+{
+    STAND,      ///< upright
+    WATCH,      ///< upright, the arms folded in front
+    WALK,       ///< a stride
+    SIT,        ///< on a seat
+    GROUND,     ///< on the ground, the legs out in front
+    CROSS,      ///< on the ground, the legs folded
+    SQUAT,      ///< squatting
+    CROUCH,     ///< half down, the knees bent
+    KNEEL,      ///< kneeling
+    BEND,       ///< bent right over, the arms down
+    STOOP,      ///< leaning forward a little
+    RIDE,       ///< astride a horse, a camel or a motorbike
+    ARMUP,      ///< an arm raised
+    THUMB,      ///< an arm out, the thumb up
+    WAVE,       ///< a raised hand
+    FLUTE,      ///< both hands to the mouth
+    GUITAR,     ///< a guitar across the front
+    DRUM,       ///< the hands on a drum at the waist
+    HOLD,       ///< both hands held out in front
+    HEAD,       ///< both hands up to a load on the head
+    SHOULDER,   ///< a hand up to a load on the shoulder
+    THROW,      ///< the arm back, a leg forward
+    KICK,       ///< a leg swung forward
+    SWING,      ///< a bat, a mallet or an axe in both hands
+    PUSH,       ///< leaning into a push
+    SKATE,      ///< leaning forward, the knees bent
+    SWIM,       ///< in the water
+    COUNT       ///< the number of them
+};
+
+/** @brief The names of the acts, in the order of ActE. */
+extern const char *const ActNames[static_cast<size_t>( ActE::COUNT )];
+
+/** @brief A person as a data shape describes them. A colour with no alpha is not said. */
+struct PersonSpec
+{
+    const char *m_country = nullptr;   ///< where the shape is at home: skin and hair come from there
+    const char *m_region = nullptr;    ///< its state or province
+    uint64_t    m_key = 1;             ///< what tells this person from the next
+    ActE        m_act = ActE::STAND;   ///< what they do
+    Vector3     m_pos{};               ///< where the feet are (the ground under a seat)
+    float       m_yaw = 0.0f;          ///< rad: the way they face (headingForward())
+    float       m_scale = 1.0f;        ///< their size
+    float       m_seat = -1.0f;        ///< SIT and RIDE: the seat's height above m_pos (< 0: a chair's, a horse's)
+    float       m_lean = 0.0f;         ///< rad added to the body's lean
+    bool        m_female = false;      ///< a woman
+    bool        m_child = false;       ///< a child
+    bool        m_old = false;         ///< old
+    bool        m_longHair = false;    ///< long hair
+    Color       m_skin{ 0, 0, 0, 0 };     ///< the skin
+    Color       m_hair{ 0, 0, 0, 0 };     ///< the hair
+    Color       m_topColor{ 0, 0, 0, 0 };   ///< the upper body or the whole garment
+    Color       m_bottomColor{ 0, 0, 0, 0 };   ///< the lower body
+    Color       m_accent{ 0, 0, 0, 0 };     ///< apron, sash, vest, shawl or scarf
+    Color       m_headColor{ 0, 0, 0, 0 };  ///< the headwear
+    Color       m_shoe{ 0, 0, 0, 0 };       ///< the shoes
+    Color       m_helmet{ 0, 0, 0, 0 };     ///< a helmet, if said
+    Color       m_statue{ 0, 0, 0, 0 };     ///< all in one colour (bronze, stone)
+    TopE        m_top = TopE::SHIRT;          ///< the upper body
+    BottomE     m_bottom = BottomE::TROUSERS; ///< the lower body
+    FullE       m_full = FullE::NONE;         ///< or a garment for both
+    HeadE       m_head = HeadE::NONE;         ///< headwear
+    CarryE      m_carry = CarryE::NONE;       ///< a load
+    uint8_t     m_extras = 0;                 ///< Extra* bits
+    std::vector<Vector3> m_hands;             ///< up to two places the hands reach for
+};
+
+/**
+ * @brief Where the hands of a person end up (the figure's own act and the places they reach for).
+ * @param[in] spec  the person
+ * @param[out] hands  the two hands, in the frame of m_pos
+ */
+void personHands( const PersonSpec &spec, Vector3 hands[2] );
+
+/**
+ * @brief Builds a person of a data shape: the figure of buildFigure() in the clothes said, posed and placed. Built
+ *        BAKED, a lighter figure takes its place from afar (MeshBuilder::stood()).
+ * @param[in,out] out     the triangles (appended)
+ * @param[in]     spec    who and how
+ * @param[in]     detail  how finely
+ */
+void buildPerson( MeshBuilder &out, const PersonSpec &spec, FigureDetailE detail );
+
 /**
  * @brief The colour of a dog's coat.
  * @param[in] coat  which (0..3, LifeDog::m_coat)

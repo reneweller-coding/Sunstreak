@@ -146,9 +146,7 @@ shape CONCRETE_PING_PONG
     box 0 0.38 -2 0.15 0.38 1 7A8A8A
     repeat 2 0 0 4
     box 0 0.92 -2 0.76 0.12 0.02 5A5A5A
-    blob 0 0.95 -3.9 0.15 0.3 0.12 C82A2A
-    blob 0 1.35 -3.9 0.09 0.1 0.09 C8A080
-    blob 0 0.95 -0.1 0.15 0.3 0.12 2A6AC8
-    blob 0 1.35 -0.1 0.09 0.1 0.09 C8A080
+person 0 0 -3.9 90 crouch man top tshirt C82A2A bottom trousers 3A3A4A hand -0.2 1.0 -3.45
+person 0 0 -0.1 -90 crouch woman top tshirt 2A6AC8 bottom trousers 2A2A2A hand 0.2 1.0 -0.55
     tube -3 0 0 -3 4 0 0.3 6 8A7A68
     blob -3 6 0 2.5 1.8 2.5 4A7A3A 0.4

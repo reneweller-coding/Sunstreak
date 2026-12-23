@@ -9,10 +9,8 @@ shape KAVA_CIRCLE
     hip 0 2 0 2.4 2.4 1.4 0.3 B8A060
     cyl 0 0 0 0.45 0.35 0.3 12 8A5A30
     cyl 0 0.3 0 0.4 0.4 0.01 12 9A8A6A
-    ring 6 1.3
-    blob 0 0.35 0 0.25 0.35 0.22 E8E0D0
-    ring 6 1.3
-    blob 0 0.82 0 0.1 0.11 0.1 4A3020
+ring 6 1.3
+person 0 0 0 180 cross man top tshirt E8E0D0 bottom wrap 4A3A2A skin 4A3020
 
 shape MAORI_MARAE
     home NEW ZEALAND | 0.003 9 40 | country
@@ -100,12 +98,8 @@ shape LAWN_BOWLS
     home AUSTRALIA, NEW ZEALAND, ENGLAND, SCOTLAND, WALES, SOUTH AFRICA | 0.003 3 25 | country
     # A bowling green: a perfectly flat square of short grass, players in white rolling dark bowls towards the jack, a clubhouse with a veranda.
     box -6 0.03 0 5 0.03 6 4AAA4A
-    repeat 4 0 0 3
-    blob -2 0.75 -4.5 0.16 0.42 0.13 F2F2F2
-    repeat 4 0 0 3
-    blob -2 1.22 -4.5 0.1 0.11 0.1 E0B090
-    repeat 4 0 0 3
-    cyl -2 1.28 -4.5 0.13 0.13 0.04 10 F2F2F2
+repeat 4 0 0 3
+person -2 0 -4.5 180 stand elder top shirt F2F2F2 bottom trousers F2F2F2 hat hat F2F2F2 shoe E8E0D0
     repeat 6 0.8 0 0.6
     blob -9 0.08 -1.5 0.07 0.06 0.07 2A2A3A
     blob -4 0.04 0.5 0.03 0.03 0.03 F2F2F2
@@ -123,8 +117,7 @@ shape SAUSAGE_SIZZLE
     repeat 6 0 0 0.22
     tube -0.25 0.93 -0.55 0.25 0.93 -0.55 0.03 4 B8602A
     box 0.8 0.75 0 0.3 0.04 0.7 E8E0D0
-    blob -0.8 0.75 0 0.17 0.42 0.14 C82A2A
-    blob -0.8 1.25 0 0.1 0.11 0.1 E0B090
+person -0.8 0 0 0 hold man top tshirt C82A2A bottom shorts 3A3A4A apron E8E0D0 hand -0.25 1.0 -0.2
 
 shape PIE_CART
     home NEW ZEALAND | 0.003 1 8 | town
@@ -328,8 +321,7 @@ shape AIRCON_BUS_SHELTER
     box 0 2.65 0 1.05 0.06 2.6 C8C8C8
     box -0.3 2.9 -1 0.6 0.25 0.8 E8E8E8
     box 1.01 1.1 1.2 0.01 1.1 0.6 A8C8D8 glass
-    blob -0.2 0.7 0 0.17 0.42 0.14 F2F2F2
-    blob -0.2 1.2 0 0.11 0.12 0.11 F2F2F2
+person -0.2 0 0 0 sit man seat 0.45 full robe F2F2F2 hat keffiyeh F2F2F2
     tube 1.4 0 3 1.4 2.6 3 0.04 3 9A9A9A
     box 1.4 2.5 3 0.02 0.2 0.25 2A6AC8
 
@@ -376,8 +368,7 @@ shape SHOESHINE_STAND
     box 0 0.95 0 0.3 0.15 0.3 2A2A2A
     box -0.25 1.3 0 0.05 0.35 0.3 2A2A2A
     box 0.5 0.2 0 0.15 0.2 0.15 6A4A2A
-    blob 0.9 0.4 0 0.17 0.3 0.14 3A5A8A
-    blob 0.9 0.82 0 0.1 0.11 0.1 C8A080
+person 0.62 0 0 180 sit man seat 0.25 top shirt 3A5A8A bottom trousers 3A3A3A hat flatcap 4A4A4A hand 0.25 0.8 0.1
     tube 0 0 0.6 0 2.2 0.6 0.03 3 9A9A9A
     dome 0 2.2 0.6 0.9 0.3 2A8A5A
 
@@ -389,8 +380,7 @@ shape LOTTERY_SELLER
     box 0.05 0.7 0 0.04 0.15 0.5 E8E0D0
     repeat 3 0 0.35 0
     box 0.1 0.7 0 0.005 0.12 0.45 C8D8E0 glass
-    blob -0.5 0.45 0.3 0.18 0.3 0.15 E8A0B8
-    blob -0.5 0.88 0.3 0.1 0.11 0.1 C8A080
+person -0.5 0 0.3 0 sit woman elder seat 0.25 top shirt E8A0B8 bottom trousers 3A3A4A hand -0.05 0.75 0.15
     cyl -0.5 0 0.3 0.13 0.13 0.25 8 2A6AC8
 
 shape LAAVU_SHELTER
@@ -424,8 +414,7 @@ shape ICE_BLOCK_TRICYCLE
     hoop -0.6 0.3 0.6 0.3 0.03 10 3A3A3A
     hoop 0 0.3 -0.7 0.3 0.03 10 3A3A3A
     tube 0 0.3 -0.7 0 1.0 -0.4 0.03 3 3A3A3A
-    blob 0.9 0.75 0.4 0.17 0.4 0.14 E8E0D0
-    blob 0.9 1.25 0.4 0.1 0.11 0.1 C8A080
+person 0.9 0 0.4 180 stoop man top tshirt E8E0D0 bottom shorts 3A3A4A hat conical E8D8A0 hand 0.45 0.98 0.3
 
 shape CHILE_ROASTER_DRUM
     home USA:NEW MEXICO, USA:COLORADO, USA:ARIZONA, USA:TEXAS | 0.003 0.5 6 | country
@@ -448,45 +437,32 @@ shape SORBETES_CART
     hoop 0.42 0.3 -0.4 0.3 0.03 10 3A3A3A
     hoop -0.42 0.3 -0.4 0.3 0.03 10 3A3A3A
     tube 0 0.9 0.75 0 1.1 1.3 0.03 3 8A6A48
-    blob 0 0.75 1.5 0.17 0.4 0.14 F2F2F2
-    blob 0 1.25 1.5 0.1 0.11 0.1 C8A080
+person 0 0 1.5 -90 push man top shirt F2F2F2 bottom trousers 4A4A5A hand 0 1.1 1.3
 
 shape WHIRLING_DERVISHES
     home TURKEY, SUDAN | 0.002 2 15 | town free
     # Whirling dervishes turning on a square: tall felt hats and white skirts flared out like bells, arms raised, musicians sitting to one side.
     repeat 3 0 0 0.8
-    blob -2 0.4 -1 0.22 0.35 0.18 2A2A2A
+person -2 0 -1 0 kneel man full robe 2A2A2A hat fez 8A6A48
     part turn 0 0 -2.25 0 1 0 28
     cyl 0 0 -2.25 0.55 0.15 0.9 14 F2F2F2
-    blob 0 1.2 -2.25 0.12 0.3 0.1 F2F2F2
-    blob 0 1.6 -2.25 0.09 0.1 0.09 E0B090
+person 0 0 -2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 -2.5 hand 0.05 0.95 -2.0
     cyl 0 1.68 -2.25 0.09 0.07 0.3 8 8A6A48
-    tube 0.05 1.3 -2.75 0.05 1.8 -2.50 0.03 3 F2F2F2
-    tube 0.05 1.3 -1.75 0.05 0.95 -2.00 0.03 3 F2F2F2
     end
     part turn 0 0 -0.75 0 1 0 32
     cyl 0 0 -0.75 0.55 0.15 0.9 14 F2F2F2
-    blob 0 1.2 -0.75 0.12 0.3 0.1 F2F2F2
-    blob 0 1.6 -0.75 0.09 0.1 0.09 E0B090
+person 0 0 -0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 -1.0 hand 0.05 0.95 -0.5
     cyl 0 1.68 -0.75 0.09 0.07 0.3 8 8A6A48
-    tube 0.05 1.3 -1.25 0.05 1.8 -1.00 0.03 3 F2F2F2
-    tube 0.05 1.3 -0.25 0.05 0.95 -0.50 0.03 3 F2F2F2
     end
     part turn 0 0 0.75 0 1 0 36
     cyl 0 0 0.75 0.55 0.15 0.9 14 F2F2F2
-    blob 0 1.2 0.75 0.12 0.3 0.1 F2F2F2
-    blob 0 1.6 0.75 0.09 0.1 0.09 E0B090
+person 0 0 0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 0.5 hand 0.05 0.95 1.0
     cyl 0 1.68 0.75 0.09 0.07 0.3 8 8A6A48
-    tube 0.05 1.3 0.25 0.05 1.8 0.50 0.03 3 F2F2F2
-    tube 0.05 1.3 1.25 0.05 0.95 1.00 0.03 3 F2F2F2
     end
     part turn 0 0 2.25 0 1 0 40
     cyl 0 0 2.25 0.55 0.15 0.9 14 F2F2F2
-    blob 0 1.2 2.25 0.12 0.3 0.1 F2F2F2
-    blob 0 1.6 2.25 0.09 0.1 0.09 E0B090
+person 0 0 2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 2.0 hand 0.05 0.95 2.5
     cyl 0 1.68 2.25 0.09 0.07 0.3 8 8A6A48
-    tube 0.05 1.3 1.75 0.05 1.8 2.00 0.03 3 F2F2F2
-    tube 0.05 1.3 2.75 0.05 0.95 2.50 0.03 3 F2F2F2
     end
 
 shape PAPYRUS_BOAT
@@ -497,8 +473,7 @@ shape PAPYRUS_BOAT
     tube -0.5 0.2 -2 -0.5 0.2 1.5 0.25 6 B8A060
     repeat 3 0 0 1.2
     tube -0.5 0.2 1.5 -0.5 0.6 2.2 0.15 5 B8A060
-    blob -2 0.4 0 0.25 0.35 0.2 E8E0D0
-    blob -2 0.85 0 0.1 0.11 0.1 3A2A1E
+person -2 0 0 0 squat man top tshirt E8E0D0 bottom shorts 3A3A3A skin 3A2A1E
     blob -2.5 0.1 0.5 0.8 0.08 0.6 6A6A50 0.5
 
 shape TINGATINGA_STALL
@@ -511,8 +486,7 @@ shape TINGATINGA_STALL
     box -0.64 1.4 -3.2 0.01 0.35 0.35 2A8AC8
     repeat 5 0 0 1.3
     box -0.65 0.5 -2.6 0.02 0.35 0.45 E83A3A
-    blob 0.4 0.75 2.5 0.17 0.4 0.14 3AA83A
-    blob 0.4 1.25 2.5 0.1 0.11 0.1 3A2A1E
+person 0.4 0 2.5 0 stand man top shirt 3AA83A bottom trousers 3A3A3A skin 3A2A1E
 
 shape ZANZIBAR_CARVED_DOOR
     home TANZANIA, KENYA, OMAN | 0.004 0.5 6 | town
@@ -537,8 +511,7 @@ shape CANDONGUEIRO
     mirror
     mirrorx
     tube 0.8 0.38 1.6 0.97 0.38 1.6 0.38 10 1E1E1E
-    blob 1.2 1.2 0.5 0.15 0.4 0.13 E8C02A
-    blob 1.25 1.68 0.5 0.1 0.11 0.1 3A2A1E
+person 1.15 0.3 0.5 0 wave man top tshirt E8C02A bottom trousers 2A3A6A skin 3A2A1E
 
 shape WIRE_ART_SELLERS
     home SOUTH AFRICA, ZIMBABWE, NAMIBIA, BOTSWANA, ZAMBIA | 0.003 0.5 6 | country
@@ -551,16 +524,13 @@ shape WIRE_ART_SELLERS
     tube -0.5 1.4 -1.4 -0.5 1.8 -1.2 0.03 3 C8A040
     repeat 3 0 0 1.5
     blob -0.5 1.0 -1.5 0.12 0.25 0.2 E8C02A
-    blob 1 0.75 2 0.17 0.4 0.14 2A6AC8
-    blob 1 1.25 2 0.1 0.11 0.1 3A2A1E
+person 1 0 2 0 stand man top tshirt 2A6AC8 bottom trousers 4A4A3A skin 3A2A1E
 
 shape CANDOMBE_DRUMMERS
     home URUGUAY | 0.002 1 10 | town
     # Candombe drummers parading down the street: a row of men with tall barrel drums slung from their shoulders, flags waving over them.
-    repeat 5 0 0 1.2
-    blob 0.3 0.8 -2.4 0.17 0.42 0.14 F2F2F2
-    repeat 5 0 0 1.2
-    blob 0.3 1.3 -2.4 0.1 0.11 0.1 4A3020
+repeat 5 0 0 1.2
+person 0.3 0 -2.4 0 drum man top shirt F2F2F2 bottom trousers F2F2F2 skin 4A3020 hat hat C82A2A hand 0.55 1.25 -2.3 hand 0.55 1.25 -2.5
     repeat 5 0 0 1.2
     cyl 0.55 0.5 -2.4 0.16 0.18 0.75 10 C8803A
     repeat 5 0 0 1.2

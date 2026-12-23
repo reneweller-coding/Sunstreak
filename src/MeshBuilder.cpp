@@ -428,6 +428,14 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
     const Vector3 fwd = headingForward( yaw );
     const Vector3 left = Vector3Negate( headingRight( yaw ) );
     const size_t  n = src.m_pos.size() / 3;
+    for ( const auto &r : src.m_stood ) m_stood.emplace_back( vertexCount() + r.first, vertexCount() + r.second );
+    if ( src.m_afar )
+    {   // The lighter figures go where the others went.
+        auto afar = std::make_shared<MeshBuilder>( m_afar ? *m_afar : MeshBuilder{} );
+        afar->m_shade = m_shade;
+        afar->append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
+        m_afar = std::move( afar );
+    }
     m_pos.reserve( m_pos.size() + n * 3 );
     for ( size_t i = 0; i < n; ++i )
     {
@@ -608,6 +616,8 @@ void MeshBuilder::clear()
     m_col.clear();
     m_uv.clear();
     m_uv2.clear();
+    m_stood.clear();
+    m_afar.reset();
 }
 
 Vector3 MeshBuilder::extent() const
@@ -678,12 +688,25 @@ bool MeshBuilder::centreOf( bool ( *match )( Color ), Vector3 &at ) const
     return true;
 }
 
+void MeshBuilder::stood( const MeshBuilder &near, const MeshBuilder &far )
+{
+    const size_t first = vertexCount();
+    append( near, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+    m_stood.emplace_back( first, vertexCount() );
+    auto afar = std::make_shared<MeshBuilder>( m_afar ? *m_afar : MeshBuilder{} );
+    afar->append( far, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+    m_afar = std::move( afar );
+}
+
 MeshBuilder MeshBuilder::simplified( float minEdge ) const
 {
     MeshBuilder out;
     const float min2 = minEdge * minEdge;
+    size_t      figure = 0;
     for ( size_t t = 0; t < triangleCount(); ++t )
     {
+        while ( figure < m_stood.size() && t * 3 >= m_stood[figure].second ) ++figure;
+        if ( figure < m_stood.size() && t * 3 >= m_stood[figure].first ) continue;   // replaced below
         const float *p = &m_pos[t * 9];
         auto         d2 = [&]( int a, int b )
         {
@@ -701,6 +724,7 @@ MeshBuilder MeshBuilder::simplified( float minEdge ) const
         out.m_uv2.insert( out.m_uv2.end(), m_uv2.begin() + static_cast<long>( t * 6 ),
                           m_uv2.begin() + static_cast<long>( t * 6 + 6 ) );
     }
+    if ( m_afar ) out.append( *m_afar, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
     return out;
 }
 

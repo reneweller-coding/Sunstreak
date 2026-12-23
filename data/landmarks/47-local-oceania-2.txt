@@ -246,11 +246,11 @@ shape PMV_TRUCK
     mirror
     mirrorx
     tube 1.05 1.1 1.6 1.05 2.4 1.6 0.04 3 3A3A3A
-    repeat 4 0 0 1.1
-    blob 0.7 1.5 -3 0.15 0.3 0.15 F2C21E
-    repeat 4 0 0 1.1
-    blob -0.7 1.5 -2.5 0.15 0.3 0.15 C82A2A
-    blob 1.15 1.3 -2 0.12 0.3 0.12 E8D040
+repeat 4 0 0 1.1
+person 0.7 0.65 -3 180 sit man seat 0.45 top tshirt F2C21E bottom shorts 3A3A4A skin 5A3A28
+repeat 4 0 0 1.1
+person -0.7 0.65 -2.5 0 sit woman seat 0.45 top tshirt C82A2A bottom skirt 2A4A8A skin 5A3A28
+person 1.1 0.55 -2 0 sit man seat 0.55 top tshirt E8D040 bottom shorts 2A2A2A skin 5A3A28
     mirrorx
     tube 0.85 0.45 2.3 1.1 0.45 2.3 0.45 10 1E1E1E
     mirrorx

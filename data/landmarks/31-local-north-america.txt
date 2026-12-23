@@ -38,16 +38,7 @@ shape ROADSIDE_DINOSAUR
 shape GIANT_COWBOY
     home USA:TEXAS, USA:OKLAHOMA, USA:WYOMING, USA:MONTANA, USA:NEW MEXICO, USA:ARIZONA | 0.002 6 40
     # A giant fibreglass cowboy outside a western store: hat, neckerchief, jeans and boots, one hand raised in greeting.
-    mirror
-    box 0 1.6 0.4 0.35 1.6 0.3 2A4A7A
-    box 0 4.2 0 0.5 1.1 0.9 C83A2A
-    blob 0 5.8 0 0.45 0.5 0.45 E0B090
-    cyl 0 6.2 0 0.9 0.9 0.08 12 8A6A48
-    cyl 0 6.25 0 0.45 0.4 0.6 10 8A6A48
-    tube 0 5 1 0 6.6 1.6 0.2 6 C83A2A
-    tube 0 5 -1 0 3.2 -1.3 0.2 6 C83A2A
-    mirror
-    box 0.1 0.25 0.4 0.45 0.25 0.3 6A3A1E
+person 0 0 0 0 wave man top shirt C83A2A bottom trousers 2A4A7A skin E0B090 hat cowboy 8A6A48 neckscarf F2C21E shoe 6A3A1E scale 3.8
 
 shape TAILFIN_CARS_BURIED
     home USA:TEXAS, USA:OKLAHOMA, USA:NEW MEXICO | 0.002 15 70 | country

@@ -44,6 +44,20 @@
 #   halo x y z r thickness segments COLOUR             a circle lying flat (a railing round a tower)
 #   text x y z cap COLOUR WORDS                        painted capitals on a face towards the road, centred on x y z
 #
+# People are never built from boxes and balls:
+#   person x y z YAW ACT [words]                       a figure like the ones of the streets. x y z are the feet (under a
+#                                                      seat: the ground). YAW in degrees: 0 faces the road (+x), 90 +z,
+#                                                      180 away from the road, -90 -z
+# ACT: stand watch walk sit ground cross squat crouch kneel bend stoop ride armup thumb wave flute guitar drum hold head
+# shoulder throw kick swing push skate swim. Words, each optional: man woman child elder; long (hair); skin C; hair C;
+# top tshirt|shirt|jacket|coat|tunic|sleeveless|poncho C; bottom trousers|shorts|skirt|midiskirt|longskirt|wrap|kilt C;
+# full robe|widerobe|kimono|monk|dress|longdress|hanbok|dirndl|sari|shuka C (in the place of top and bottom);
+# hat cap|hat|cowboy|bowler|beret|conical|straw|turban|scarf|ushanka|chullo|fez|kufi|keffiyeh|beanie|flatcap|shaved C;
+# helmet C; apron|sash|braces|shawl|vest|neckscarf C; shoe C; carry bag|backpack|shopping|basket|bundle|jar|stick|
+# jerrycan; seat H (sit, ride: the seat's height above y; else a chair's 0.45, a horse's 1.3); lean DEG (more); scale S;
+# statue C (all of one colour: bronze, stone); hand x y z (a place a hand reaches for, up to two). Skin and hair, when
+# not said, are those of the people of the shape's home, the same in every run.
+#
 # COLOUR is RRGGBB, or A, B, C for the key colours (C is the windows' light); ":0.8" darkens either.
 # A primitive may end with a material: glow, lit, glass, shiny or water.
 #

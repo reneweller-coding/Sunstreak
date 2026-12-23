@@ -351,6 +351,7 @@ shape BECAK
     blob 0 1.4 0.5 0.55 0.35 0.4 2A6AC8
     tube 0 0.6 0.3 0 1.0 -0.8 0.03 3 2A2A2A
     hoop 0 0.3 -1.0 0.3 0.025 12 2A2A2A
+person 0 0 -0.9 90 ride man seat 0.85 top shirt E8E0D0 bottom shorts 4A4A4A hat conical D8C080 hand 0.2 1.05 -0.45 hand -0.2 1.05 -0.45
     box 0 1.05 -0.85 0.08 0.03 0.12 1E1E1E
 
 shape SASAK_RICE_BARN

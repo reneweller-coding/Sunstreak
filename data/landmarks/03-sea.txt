@@ -229,16 +229,10 @@ shape CHRIST_OF_THE_ABYSS
 
 shape STATUE_GARDEN
     # Figures cast in concrete on the sea floor, coral growing on them.
-    ring 9 9
-    box 0 0.9 0 0.3 0.9 0.35 9A9A8A
-    ring 9 9
-    blob 0 2.0 0 0.22 0.26 0.22 9A9A8A
-    ring 9 9
-    box 0 1.5 0 0.35 0.45 0.5 8A8A7A
-    ring 5 4 20
-    box 0 0.8 0 0.3 0.8 0.35 8A8A7A
-    ring 5 4 20
-    blob 0 1.85 0 0.22 0.26 0.22 8A8A7A
+ring 9 9
+person 0 0 0 0 stand man full robe 9A9A8A statue 9A9A8A scale 1.2
+ring 5 4 20
+person 0 0 0 180 watch woman full longdress 8A8A7A statue 8A8A7A scale 1.15
     blob 0 0.3 0 3 0.4 3 9A9A8A 0.3
 
 shape SUNKEN_TEMPLE

@@ -53,8 +53,7 @@ shape BLUEBERRY_BARRENS
     blob -3 0.3 5 3 0.15 3 B84A2A 0.5
     blob -2 0.6 0 0.8 0.6 0.9 9A9690 0.4
     blob -7 0.5 -6 0.6 0.5 0.7 8A8680 0.4
-    blob -5 0.75 3 0.15 0.3 0.15 2A6AC8
-    blob -5 1.1 3 0.09 0.1 0.09 E0B090
+person -5 0.25 3 0 crouch woman top jacket 2A6AC8 bottom trousers 3A3A4A
 
 shape PECAN_ORCHARD
     home USA:GEORGIA, USA:TEXAS, USA:NEW MEXICO, USA:OKLAHOMA, USA:ARIZONA, USA:LOUISIANA, MEXICO:CHIHUAHUA, MEXICO:COAHUILA | 0.006 6 60 | country
@@ -131,8 +130,7 @@ shape BILUM_STALL
     blob 0.05 1.1 -1.75 0.04 0.25 0.2 F2C21E
     repeat 3 0 0 0.7
     blob 0.05 1.7 -1.4 0.04 0.25 0.2 2A8A4A
-    blob 1 0.3 0.5 0.25 0.3 0.25 6A3A2A
-    blob 1 0.75 0.5 0.1 0.11 0.1 4A3020
+person 1 0 0.5 0 ground woman full dress 6A3A2A skin 4A3020
 
 shape WOODEN_BUS_SAMOA
     home SAMOA, TONGA, FIJI | 0.006 2 20 | town

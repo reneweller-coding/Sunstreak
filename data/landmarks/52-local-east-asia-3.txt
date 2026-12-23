@@ -17,26 +17,10 @@ shape INCENSE_BURNER
 shape TAI_CHI_GROUP
     home CHINA, TAIWAN | 0.004 2 25 | town free
     # Early morning tai chi in the park: a group of elders in loose white and red clothes, all moving slowly in the same pose.
-    repeat 3 0 0 1.5
-    tube -0.5 0.75 -2.5 -0.6 0 -2.6 0.05 3 F2F2F2
-    repeat 3 0 0 1.5
-    tube -0.5 0.75 -2.5 -0.35 0 -2.2 0.05 3 F2F2F2
-    repeat 3 0 0 1.5
-    box -0.5 1.1 -2.5 0.15 0.3 0.12 F2F2F2
-    repeat 3 0 0 1.5
-    blob -0.5 1.55 -2.5 0.09 0.1 0.09 C8A080
-    repeat 3 0 0 1.5
-    tube -0.5 1.3 -2.38 -0.2 1.4 -2.0 0.035 3 F2F2F2
-    repeat 3 0 0 1.5
-    tube -0.5 1.3 -2.62 -0.7 1.2 -2.9 0.035 3 F2F2F2
-    repeat 2 0 0 1.5
-    tube -1.8 0.75 -1.75 -1.9 0 -1.85 0.05 3 C82A2A
-    repeat 2 0 0 1.5
-    tube -1.8 0.75 -1.75 -1.65 0 -1.45 0.05 3 C82A2A
-    repeat 2 0 0 1.5
-    box -1.8 1.1 -1.75 0.15 0.3 0.12 C82A2A
-    repeat 2 0 0 1.5
-    blob -1.8 1.55 -1.75 0.09 0.1 0.09 C8A080
+repeat 3 0 0 1.5
+person -0.5 0 -2.5 90 swing elder full robe F2F2F2 lean -6
+repeat 2 0 0 1.5
+person -1.8 0 -1.75 90 hold elder woman top jacket C82A2A bottom trousers C82A2A
 
 shape BLUE_CARGO_TRUCK
     home CHINA | 0.006 2 25
@@ -59,8 +43,7 @@ shape BLACK_AWNING_BOAT
     box 2 0.02 0 2 0.02 8 3A4A4A water
     tbox 2 -0.1 0 0.3 3 2 0.35 0 0.6 3.5 4A3A28
     tube 2 0.3 -1.5 2 0.3 1.5 0.65 10 1E1E1E
-    blob 2 0.6 -2.8 0.15 0.3 0.12 3A3A6A
-    blob 2 1.0 -2.8 0.09 0.1 0.09 C8A080
+person 2 0.1 -2.8 90 sit man seat 0.3 top shirt 3A3A6A bottom trousers 2A2A3A hat conical C8B070 hand 2.55 0.55 -2.2
     tube 2.4 0.4 -2.6 3 0 -1 0.03 3 8A6A48
 
 shape TEMPLE_BELL_TOWER

@@ -28,9 +28,7 @@ shape CYCLO
     hoop 0.5 0.3 0.6 0.3 0.03 10 3A3A3A
     hoop 0 0.33 -0.7 0.33 0.03 10 3A3A3A
     tube 0 0.5 0.2 0 1.0 -0.6 0.04 3 3A3A3A
-    blob 0 1.25 -0.55 0.15 0.25 0.12 F2F2F2
-    blob 0 1.6 -0.55 0.09 0.1 0.09 C8A080
-    spire 0 1.65 -0.55 0.28 0.18 10 E8D8A0
+person 0 0 -0.62 90 ride man seat 0.85 top shirt F2F2F2 bottom shorts 3A3A4A hat conical E8D8A0 hand 0.2 1.05 -0.15 hand -0.2 1.05 -0.15
 
 shape TONGA_CART
     home INDIA:UTTAR PRADESH, INDIA:RAJASTHAN, INDIA:PUNJAB, PAKISTAN | 0.004 1 15 | town
@@ -197,8 +195,7 @@ shape SKATE_PARK
     box 1 0.3 0 0.6 0.3 2 A8A8A0
     tube 2.5 0.6 -3 2.5 0.6 3 0.04 3 C8C8C8
     box -4.1 1.8 0 0.1 0.6 4 E8502A
-    blob 1 1.6 1 0.15 0.3 0.12 2A6AC8
-    blob 1 2.0 1 0.09 0.1 0.09 C8986A
+person 1 1.22 1 0 skate man top tshirt 2A6AC8 bottom shorts 3A3A3A hat beanie 3A3A3A
     box 1 1.2 1 0.1 0.02 0.4 1E1E1E
 
 shape SAILING_DINGHIES

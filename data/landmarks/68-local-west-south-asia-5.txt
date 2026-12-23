@@ -32,8 +32,7 @@ shape SAJ_STALL
     box 0 0.92 -0.4 0.3 0.02 0.2 C8A060
     repeat 5 0 0.03 0
     box 0.1 0.95 -0.4 0.2 0.012 0.15 E8D8B0
-    blob -0.6 0.75 0 0.17 0.42 0.14 2A2A4A
-    blob -0.6 1.25 0 0.11 0.12 0.11 F2F2F2
+person -0.6 0 0 0 squat woman full longdress 2A2A4A hat scarf F2F2F2 hand -0.2 0.7 0.1 hand -0.2 0.7 -0.1
 
 shape DILMUN_MOUNDS
     home BAHRAIN | 0.006 6 60 | country
@@ -54,8 +53,7 @@ shape SHAWARMA_STAND
     cyl 0 1.05 -0.4 0.25 0.18 0.85 10 9A5A2A
     box -0.35 1.5 -0.4 0.05 0.45 0.3 E8501E glow
     box 0 1.02 0.5 0.45 0.02 0.4 E8D8B0
-    blob -0.8 1.0 0.2 0.17 0.42 0.14 F2F2F2
-    blob -0.8 1.5 0.2 0.1 0.11 0.1 C8A080
+person -0.8 0 0.2 -20 hold man top shirt F2F2F2 bottom trousers 2A2A2A apron F2F2F2 hat kufi F2F2F2 hand -0.2 1.45 -0.3
     box 0 2.6 0 0.6 0.04 1.1 C82A2A
 
 shape FALAFEL_STAND
@@ -68,8 +66,7 @@ shape FALAFEL_STAND
     repeat 4 0 0 0.25
     cyl 0.2 1.0 0.2 0.1 0.1 0.08 10 3A9A3A
     quad -0.6 2.2 -1.1 -0.6 2.2 1.1 0.9 1.9 1.1 0.9 1.9 -1.1 2A6A3A
-    blob -0.8 1.0 0 0.17 0.42 0.14 E8E0D0
-    blob -0.8 1.5 0 0.1 0.11 0.1 C8A080
+person -0.8 0 0 0 hold man top shirt E8E0D0 bottom trousers 3A3A3A apron 2A6A3A hand -0.1 1.1 -0.4
 
 shape TODDY_SHOP
     home INDIA:KERALA, SRI LANKA | 0.004 4 22 | country
@@ -93,8 +90,7 @@ shape NEPAL_PATI
     box -1.3 1.5 0 0.1 1.2 2.5 A8503A
     hip 0 2.7 0 1.6 2.8 1.2 0.3 8A3A2A
     cyl 0.3 0.6 1 0.3 0.4 0.6 8 B8A060
-    blob 0.6 1.0 0.3 0.16 0.35 0.14 E8E0D0
-    blob 0.6 1.42 0.3 0.1 0.11 0.1 6A4A30
+person 0.6 0.6 0.3 0 squat man top tunic E8E0D0 bottom trousers 8A8A80 hat cap 8A2A3A
 
 shape MOMO_STALL
     home NEPAL, BHUTAN, INDIA:SIKKIM, INDIA:LADAKH, INDIA:HIMACHAL PRADESH, CHINA:TIBET | 0.004 0.5 6 | town
@@ -108,8 +104,7 @@ shape MOMO_STALL
     cyl 0.2 0.9 0.15 0.1 0.1 0.02 10 F2F2F2
     repeat 3 0 0 0.25
     blob 0.2 0.94 0.15 0.06 0.03 0.06 E8D8B0
-    blob -0.6 0.75 0 0.17 0.42 0.14 8A2A2A
-    blob -0.6 1.25 0 0.1 0.11 0.1 C8A080
+person -0.6 0 0 0 hold woman top shirt 8A2A2A bottom longskirt 3A2A3A apron 3A6A4A hand -0.15 1.05 -0.25 hand -0.1 1.05 0.2
 
 shape PANI_PURI_CART
     home INDIA, PAKISTAN, BANGLADESH, NEPAL | 0.004 0.5 4 | town
@@ -121,10 +116,9 @@ shape PANI_PURI_CART
     cyl 0.1 0.6 0.35 0.13 0.13 0.25 10 C8C8C8 shiny
     tube 0.5 0.3 -0.7 0.6 0.3 -0.7 0.3 8 1E1E1E
     tube -0.5 0.3 -0.7 -0.6 0.3 -0.7 0.3 8 1E1E1E
-    blob -0.7 0.75 0 0.17 0.42 0.14 F2F2EE
-    blob -0.7 1.25 0 0.1 0.11 0.1 6A4A30
-    repeat 3 0 0 0.6
-    blob 1.0 0.75 -0.6 0.16 0.4 0.13 E83A6A
+person -0.7 0 0 0 hold man top shirt F2F2EE bottom trousers 4A4A4A hand -0.3 1.0 -0.1
+repeat 3 0 0 0.6
+person 1.0 0 -0.6 180 stand woman full sari E83A6A
 
 shape DURGA_PANDAL
     home INDIA:WEST BENGAL, INDIA:ASSAM, INDIA:ODISHA, INDIA:TRIPURA, BANGLADESH | 0.002 6 30 | town
@@ -176,12 +170,10 @@ shape WELL_WITH_POTS
     tube 1.2 0.8 0 1.2 2.2 0 0.08 4 8A6A48
     tube -1.2 2.2 0 1.2 2.2 0 0.06 4 8A6A48
     tube 0 2.2 0 0 1.0 0 0.01 3 C8B890
-    repeat 3 0 0 1.4
-    blob 1.8 0.75 -1.4 0.17 0.42 0.14 E83A6A
-    repeat 3 0 0 1.4
-    blob 1.8 1.27 -1.4 0.1 0.11 0.1 4A3020
-    repeat 3 0 0 1.4
-    blob 1.8 1.5 -1.4 0.16 0.14 0.16 C8A040 shiny
+repeat 3 0 0 1.4
+person 1.8 0 -1.4 180 head woman full longdress E83A6A skin 4A3020
+repeat 3 0 0 1.4
+blob 1.8 1.82 -1.4 0.16 0.14 0.16 C8A040 shiny
 
 shape STONE_CARVING_YARD
     home INDIA:TAMIL NADU, INDIA:KARNATAKA, INDIA:RAJASTHAN, VIETNAM, INDONESIA:CENTRAL JAVA | 0.003 2 15 | country
@@ -208,10 +200,8 @@ shape COIR_SPINNERS
     end
     repeat 3 0 0.15 0
     tube 0 0.8 -6 0 0.8 6 0.015 3 B8905A
-    repeat 3 0 0 3
-    blob 0.4 0.75 -1 0.17 0.42 0.14 E8A02A
-    repeat 3 0 0 3
-    blob 0.4 1.25 -1 0.1 0.11 0.1 4A3020
+repeat 3 0 0 3
+person 0.4 0 -1 180 hold woman full dress E8A02A skin 4A3020
     blob -1.5 0.3 0 0.6 0.3 2 A8784A 0.4
 
 shape SHIPBREAKING_BEACH
@@ -233,10 +223,8 @@ shape CINNAMON_PEELERS
     mirrorx
     tube 1.4 0 1.8 1.4 2 1.8 0.06 4 8A6A48
     hip 0 2 0 1.6 2 1 0.3 B8A060
-    repeat 2 0 0 1.6
-    blob 0.4 0.35 -0.8 0.25 0.35 0.2 F2F2EE
-    repeat 2 0 0 1.6
-    blob 0.4 0.82 -0.8 0.1 0.11 0.1 4A3020
+repeat 2 0 0 1.6
+person 0.4 0 -0.8 0 cross man top tshirt F2F2EE bottom wrap F2F2EE skin 4A3020
     blob -0.3 0.15 0 0.6 0.15 0.4 9A6A40
     repeat 6 0 0.15 0
     tube -1.2 0.6 -1.2 -1.2 0.6 1.2 0.025 3 B8703A
@@ -256,10 +244,8 @@ shape PEPPER_VINES
 shape KITE_FLYERS
     home AFGHANISTAN, PAKISTAN, INDIA:GUJARAT, INDIA:RAJASTHAN, GUATEMALA, CHINA:SHANDONG | 0.003 1 15 | country
     # Kite flyers on a rooftop and a field: boys with reels of string, a sky full of small paper kites in bright colours.
-    repeat 3 0 0 2
-    blob 0 0.75 -2 0.16 0.4 0.13 E8E0D0
-    repeat 3 0 0 2
-    blob 0 1.25 -2 0.1 0.11 0.1 4A3020
+repeat 3 0 0 2
+person 0 0 -2 -90 hold child man top tshirt E8E0D0 bottom shorts 3A4A6A skin 4A3020 scale 1.2 hand -0.03 1.2 -2.02
     tube 0 1.2 -2 -3 12 -6 0.006 3 F2F2F2
     tube 0 1.2 0 -1 15 2 0.006 3 F2F2F2
     tube 0 1.2 2 2 10 6 0.006 3 F2F2F2
@@ -303,14 +289,14 @@ shape CHESS_PLAYERS
     cyl 0 0 -2.4 0.12 0.12 0.75 6 9A9A9A
     repeat 3 0 0 2.4
     box 0 0.8 -2.4 0.25 0.01 0.25 E8D8B0
-    repeat 3 0 0 2.4
-    blob 0.7 0.5 -2.4 0.2 0.35 0.17 4A4A5A
-    repeat 3 0 0 2.4
-    blob 0.7 0.95 -2.4 0.1 0.11 0.1 E0B090
-    repeat 3 0 0 2.4
-    blob -0.7 0.5 -2.4 0.2 0.35 0.17 5A4A3A
-    repeat 3 0 0 2.4
-    blob -0.7 0.95 -2.4 0.1 0.11 0.1 E0B090
+repeat 3 0 0 2.4
+person 0.7 0 -2.4 180 sit man elder seat 0.45 top jacket 4A4A5A bottom trousers 3A3A3A hand 0.2 0.85 -2.3
+repeat 3 0 0 2.4
+cyl 0.7 0 -2.4 0.16 0.16 0.45 8 6A5A48
+repeat 3 0 0 2.4
+person -0.7 0 -2.4 0 sit man elder seat 0.45 top shirt 5A4A3A bottom trousers 3A3A3A hat flatcap 4A4A4A hand -0.2 0.85 -2.5
+repeat 3 0 0 2.4
+cyl -0.7 0 -2.4 0.16 0.16 0.45 8 6A5A48
     tube -2 0 0 -2 4 0 0.35 6 B8B0A0
     blob -2 6 0 2.8 1.8 2.8 5A8A3A 0.4
 
@@ -339,8 +325,7 @@ shape JALEBI_STALL
     halo 0.1 1.03 -0.65 0.06 0.02 8 E8901E
     box 0 0.92 0.5 0.4 0.02 0.4 C8C8C8 shiny
     blob 0 0.97 0.5 0.32 0.05 0.32 E8901E 0.4
-    blob -0.8 1.0 0 0.17 0.42 0.14 F2F2F2
-    blob -0.8 1.5 0 0.1 0.11 0.1 6A4A30
+person -0.8 0 0 0 stoop man top shirt F2F2F2 bottom trousers 4A4A4A hand -0.05 1.15 -0.35
     box 0 2.4 0 0.6 0.04 1.1 E8C02A
 
 shape PLOV_CAULDRON
@@ -350,9 +335,7 @@ shape PLOV_CAULDRON
     cyl 0 1.0 0 0.85 0.95 0.15 16 1E1E1E
     dome 0 1.1 0 0.75 0.35 E8A040
     tube 0 1.2 0 0.6 2.0 0.4 0.03 3 8A6A48
-    blob -1.2 1.0 0 0.18 0.42 0.15 F2F2F2
-    blob -1.2 1.5 0 0.1 0.11 0.1 C8A080
-    cyl -1.2 1.58 0 0.11 0.11 0.08 8 1E3A2A
+person -1.2 0 0 0 stand man top shirt F2F2F2 bottom trousers 2A2A2A apron F2F2F2 hat kufi 1E3A2A hand -0.55 1.2 0.15
     box 0.5 0.2 0.5 0.15 0.08 0.15 E8501E glow
 
 shape GAUR

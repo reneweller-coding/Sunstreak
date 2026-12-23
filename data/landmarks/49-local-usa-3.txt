@@ -295,10 +295,8 @@ shape LEMONADE_STAND
     cyl 0 0.9 -0.3 0.12 0.12 0.3 8 F2E040 glass
     repeat 3 0 0 0.2
     cyl 0 0.9 0.1 0.04 0.04 0.1 6 F2F2F2
-    blob -0.6 0.6 -0.3 0.12 0.2 0.1 E85A8A
-    blob -0.6 0.9 -0.3 0.08 0.09 0.08 E0B090
-    blob -0.6 0.6 0.4 0.12 0.2 0.1 2A8A4A
-    blob -0.6 0.9 0.4 0.08 0.09 0.08 8A6048
+person -0.6 0 -0.3 0 hold child woman top tshirt E85A8A bottom shorts 3A5A9A
+person -0.6 0 0.4 0 wave child man top tshirt 2A8A4A bottom shorts 5A4A3A
 
 shape SMALL_POST_OFFICE
     home USA | 0.004 3 30 | town

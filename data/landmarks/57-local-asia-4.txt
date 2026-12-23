@@ -102,12 +102,8 @@ shape CHARPOY_CHAIRS
     box 0 0.45 -2 0.5 0.04 0.9 C8B080
     repeat 3 0 0 2
     box 0 0.25 -2 0.48 0.2 0.88 6A4A30
-    repeat 2 0 0 2
-    blob 0 0.75 -2 0.2 0.25 0.2 F2F2F2
-    repeat 2 0 0 2
-    blob 0 1.1 -2 0.12 0.12 0.12 E8D8C0
-    repeat 2 0 0 2
-    blob 0 1.2 -2 0.14 0.08 0.14 E8902A
+repeat 2 0 0 2
+person 0 0.47 -2 0 cross man elder seat 0 top tunic F2F2F2 bottom wrap F2F2F2 hat turban E8902A
 
 shape GOA_BEACH_SHACK
     home INDIA:GOA, INDIA:KERALA, SRI LANKA | 0.006 6 40 | coast

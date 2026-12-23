@@ -3224,6 +3224,266 @@ void bicycleOf( MeshBuilder &m, Color frame, bool rack )
 
 }   // namespace
 
+const char *const ActNames[static_cast<size_t>( ActE::COUNT )] = {
+    "stand", "watch",  "walk",     "sit",   "ground", "cross", "squat",  "crouch", "kneel",
+    "bend",  "stoop",  "ride",     "armup", "thumb",  "wave",  "flute",  "guitar", "drum",
+    "hold",  "head",   "shoulder", "throw", "kick",   "swing", "push",   "skate",  "swim",
+};
+
+namespace
+{
+
+/**
+ * @brief The pose of a person of a data shape, without the places their hands reach for.
+ * @param[in] spec  the person
+ * @return the angles
+ */
+FigurePose actPose( const PersonSpec &spec )
+{
+    const float k = hashFloat( spec.m_key, 11 );
+    FigurePose  p;
+    auto        arms = [&]( float a0, float a1, float e0, float e1 )
+    {
+        p.m_arm[0] = a0 * Deg, p.m_arm[1] = a1 * Deg;
+        p.m_elbow[0] = e0 * Deg, p.m_elbow[1] = e1 * Deg;
+    };
+    // The legs for hips at a height: the thigh level or as steep as it must be, the foot on the ground.
+    auto legs = [&]( float hip )
+    {
+        const float thigh = std::acos( clampf( ( hip - 0.43f ) / 0.47f, -0.45f, 1.0f ) );
+        const float shin = std::acos( clampf( ( hip - 0.47f * std::cos( thigh ) ) / 0.43f, -1.0f, 1.0f ) );
+        p.m_thigh[0] = p.m_thigh[1] = thigh;
+        p.m_knee[0] = p.m_knee[1] = thigh + shin;
+        p.m_drop = HipY - hip;
+    };
+    switch ( spec.m_act )
+    {
+    case ActE::STAND: return poseOf( PoseE::STAND, k );
+    case ActE::WATCH: return poseOf( PoseE::WATCH, k );
+    case ActE::WALK: return poseOf( PoseE::WALK, k );
+    case ActE::SIT:
+        legs( ( spec.m_seat < 0.0f ? 0.45f : spec.m_seat / spec.m_scale ) + 0.08f );
+        p.m_lean = ( 4.0f + 6.0f * k ) * Deg;
+        arms( 30, 30, 55, 55 );
+        return p;
+    case ActE::RIDE:
+        p.m_drop = HipY - ( ( spec.m_seat < 0.0f ? 1.3f : spec.m_seat / spec.m_scale ) + 0.08f );
+        p.m_thigh[0] = p.m_thigh[1] = 62.0f * Deg;
+        p.m_knee[0] = p.m_knee[1] = 68.0f * Deg;
+        p.m_spread[0] = p.m_spread[1] = 24.0f * Deg;
+        p.m_lean = 8.0f * Deg;
+        arms( 38, 38, 45, 45 );
+        return p;
+    case ActE::GROUND: return poseOf( PoseE::SIT_GROUND, k );
+    case ActE::CROSS:
+        p = poseOf( PoseE::SIT_GROUND, k );
+        p.m_thigh[0] = p.m_thigh[1] = 92.0f * Deg;
+        p.m_knee[0] = p.m_knee[1] = 182.0f * Deg;
+        p.m_spread[0] = p.m_spread[1] = 46.0f * Deg;
+        p.m_drop = 0.76f;
+        p.m_lean = 8.0f * Deg;
+        arms( 22, 22, 50, 50 );
+        return p;
+    case ActE::SQUAT: return poseOf( PoseE::CROUCH, k );
+    case ActE::CROUCH: return poseOf( PoseE::PETANQUE, k );
+    case ActE::KNEEL:
+        p = poseOf( PoseE::KNEEL, k );
+        p.m_knee[0] = p.m_knee[1] = 112.0f * Deg;   // (the shins up a little, or the toes are under the ground)
+        return p;
+    case ActE::BEND: return poseOf( PoseE::BEND, k );
+    case ActE::STOOP: return poseOf( PoseE::BEND_SLIGHT, k );
+    case ActE::ARMUP: return poseOf( PoseE::ARM_UP, k );
+    case ActE::THROW: return poseOf( PoseE::THROW, k );
+    case ActE::KICK: return poseOf( PoseE::KICK, k );
+    case ActE::SWING: return poseOf( PoseE::SWING, k );
+    case ActE::PUSH: return poseOf( PoseE::PUSH, k );
+    case ActE::SKATE: return poseOf( PoseE::SKATE, k );
+    case ActE::SWIM: return poseOf( PoseE::SWIM, k );
+    default: break;
+    }
+    p = poseOf( PoseE::STAND, k );
+    switch ( spec.m_act )
+    {
+    case ActE::THUMB:
+        p.m_out[0] = 74.0f * Deg;
+        p.m_arm[0] = 18.0f * Deg;
+        p.m_elbow[0] = 14.0f * Deg;
+        break;
+    case ActE::WAVE:
+        p.m_out[0] = 96.0f * Deg;
+        p.m_arm[0] = 40.0f * Deg;
+        p.m_elbow[0] = 100.0f * Deg;
+        break;
+    case ActE::FLUTE: arms( 62, 62, 116, 116 ); break;
+    case ActE::GUITAR:
+        arms( 18, 34, 92, 74 );
+        p.m_out[0] = 24.0f * Deg;
+        break;
+    case ActE::DRUM: arms( 22, 22, 74, 74 ); break;
+    case ActE::HOLD: arms( 34, 34, 62, 62 ); break;
+    case ActE::HEAD:
+        arms( 148, 148, 34, 34 );
+        p.m_out[0] = p.m_out[1] = 14.0f * Deg;
+        break;
+    case ActE::SHOULDER:
+        p.m_arm[0] = 56.0f * Deg;
+        p.m_elbow[0] = 128.0f * Deg;
+        break;
+    default: break;
+    }
+    return p;
+}
+
+/**
+ * @brief A place of the data shape in the person's own coordinates.
+ * @param[in] spec  the person
+ * @param[in] at    the place
+ * @return it as the figure sees it
+ */
+Vector3 ownFrame( const PersonSpec &spec, Vector3 at )
+{
+    const Vector3 d = Vector3Scale( Vector3Subtract( at, spec.m_pos ), 1.0f / spec.m_scale );
+    const Vector3 fwd = headingForward( spec.m_yaw ), left = Vector3Negate( headingRight( spec.m_yaw ) );
+    return Vector3{ d.x * left.x + d.z * left.z, d.y, d.x * fwd.x + d.z * fwd.z };
+}
+
+/**
+ * @brief Turns the arms of a pose until the hands are as near as they get to the places they reach for.
+ * @param[in]     spec  the person
+ * @param[in,out] p     the pose
+ */
+void reach( const PersonSpec &spec, FigurePose &p )
+{
+    if ( spec.m_hands.empty() ) return;
+    Vector3 aim[2] = { ownFrame( spec, spec.m_hands.front() ), ownFrame( spec, spec.m_hands.back() ) };
+    int     first = 0, last = 1;
+    if ( spec.m_hands.size() == 1 )
+        first = last = aim[0].x > 0.02f ? 1 : 0;
+    else if ( aim[0].x > aim[1].x )
+        std::swap( aim[0], aim[1] );
+    for ( int side = first; side <= last; ++side )
+    {
+        const Vector3 to = aim[side];
+        auto          off = [&]( float arm, float elbow, float out )
+        {
+            p.m_arm[side] = arm * Deg, p.m_elbow[side] = elbow * Deg, p.m_out[side] = out * Deg;
+            return Vector3Distance( handOf( p, side ), to ) + 0.0004f * std::abs( out ) + 0.0001f * std::abs( arm );
+        };
+        float best = 1e9f, at[3] = { 0, 0, 0 };
+        for ( float a = -50.0f; a <= 170.0f; a += 20.0f )
+            for ( float e = 0.0f; e <= 140.0f; e += 20.0f )
+                for ( float o = -20.0f; o <= 80.0f; o += 20.0f )
+                    if ( const float d = off( a, e, o ); d < best ) best = d, at[0] = a, at[1] = e, at[2] = o;
+        for ( float step = 8.0f; step >= 2.0f; step *= 0.5f )
+            for ( int axis = 0; axis < 3; ++axis )
+                for ( float way : { -1.0f, 1.0f } )
+                {
+                    float t[3] = { at[0], at[1], at[2] };
+                    t[axis] += way * step;
+                    if ( t[1] < 0.0f || t[1] > 150.0f ) continue;
+                    if ( const float d = off( t[0], t[1], t[2] ); d < best ) best = d, at[axis] = t[axis];
+                }
+        off( at[0], at[1], at[2] );
+    }
+}
+
+/**
+ * @brief The look of a person of a data shape: skin and hair as the country's people have them, the rest as said.
+ * @param[in] spec  the person
+ * @return the look
+ */
+Look lookOf( const PersonSpec &spec )
+{
+    LookContext ctx;
+    ctx.m_country = spec.m_country;
+    ctx.m_region = spec.m_region;
+    if ( spec.m_country && countryIndex( spec.m_country ) >= 0 ) ctx.m_fleet = countryInfo( spec.m_country ).m_fleet;
+    Look       l = pickLook( ctx, spec.m_key );
+    const auto say = []( Color said, Color else_ ) { return said.a ? said : else_; };
+    l.m_female = spec.m_female;
+    l.m_child = spec.m_child;
+    l.m_old = spec.m_old;
+    l.m_longHair = spec.m_longHair || ( spec.m_female && hashFloat( spec.m_key, 3 ) < 0.6f );
+    l.m_skin = say( spec.m_skin, l.m_skin );
+    l.m_hair = say( spec.m_hair, spec.m_old ? Color{ 176, 176, 178, 255 } : l.m_hair );
+    l.m_top = spec.m_full == FullE::NONE ? spec.m_top : TopE::NONE;
+    l.m_bottom = spec.m_full == FullE::NONE ? spec.m_bottom : BottomE::NONE;
+    l.m_full = spec.m_full;
+    l.m_extras = spec.m_extras;
+    l.m_head = spec.m_head;
+    l.m_carry = spec.m_carry;
+    l.m_umbrella = false;
+    l.m_topColor = say( spec.m_topColor, l.m_topColor );
+    l.m_bottomColor = say( spec.m_bottomColor, l.m_bottomColor );
+    l.m_accent = say( spec.m_accent, scaleColor( l.m_topColor, 0.72f ) );
+    l.m_headColor = say( spec.m_headColor, scaleColor( l.m_topColor, 0.8f ) );
+    l.m_shoe = say( spec.m_shoe, Color{ 46, 38, 32, 255 } );
+    l.m_outfit = -1;
+    l.m_traditional = false;
+    if ( spec.m_statue.a )
+        l.m_skin = l.m_hair = l.m_topColor = l.m_bottomColor = l.m_accent = l.m_headColor = l.m_shoe = spec.m_statue;
+    return l;
+}
+
+}   // namespace
+
+void personHands( const PersonSpec &spec, Vector3 hands[2] )
+{
+    FigurePose p = actPose( spec );
+    reach( spec, p );
+    const Vector3 fwd = headingForward( spec.m_yaw ), left = Vector3Negate( headingRight( spec.m_yaw ) );
+    for ( int side = 0; side < 2; ++side )
+    {
+        const Vector3 h = Vector3Scale( handOf( p, side ), spec.m_scale );
+        hands[side] = Vector3{ spec.m_pos.x + left.x * h.x + fwd.x * h.z, spec.m_pos.y + h.y,
+                               spec.m_pos.z + left.z * h.x + fwd.z * h.z };
+    }
+}
+
+void buildPerson( MeshBuilder &out, const PersonSpec &spec, FigureDetailE detail )
+{
+    const Look look = lookOf( spec );
+    FigurePose f = actPose( spec );
+    f.m_lean += spec.m_lean;
+    reach( spec, f );
+    auto posed = [&]( FigureDetailE how )
+    {
+        auto move = [&]( Vector3 v, int limb, float )
+        {
+            Vector3 q = poseVertex( f, v, limb );
+            if ( look.m_old && limb < 0 && v.y > ShoulderY ) q.z += 0.02f;
+            return q;
+        };
+        MeshBuilder body;
+        body.appendPosed( figureOf( look, how ), move, spec.m_pos, spec.m_yaw, spec.m_scale );
+        // What the figure has none of: a helmet round the head, a thumb held up.
+        MeshBuilder more;
+        if ( spec.m_helmet.a )
+        {
+            const int fine = how == FigureDetailE::NEAR ? 1 : 0;
+            more.ball( Vector3{ 0.0f, 1.668f, -0.008f }, Vector3{ 0.127f, 0.122f, 0.137f }, spec.m_helmet, fine );
+            if ( how != FigureDetailE::FAR )
+                more.ball( Vector3{ 0.0f, 1.648f, 0.088f }, Vector3{ 0.102f, 0.048f, 0.05f }, Color{ 36, 44, 56, 255 }, fine,
+                           Mat{ 0.0f, 0.8f } );
+        }
+        if ( more.triangleCount() )
+            body.appendPosed( more, [&]( Vector3 v, int, float ) { return poseVertex( f, v, -1 ); }, spec.m_pos,
+                              spec.m_yaw, spec.m_scale );
+        if ( spec.m_act == ActE::THUMB && how != FigureDetailE::FAR )
+        {
+            MeshBuilder thumb;
+            thumb.box( Vector3Add( handOf( f, 0 ), Vector3{ 0.0f, 0.065f, 0.0f } ), Vector3{ 0.014f, 0.035f, 0.014f },
+                       look.m_skin );
+            body.appendPosed( thumb, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
+        }
+        return body;
+    };
+    if ( detail == FigureDetailE::BAKED )
+        out.stood( posed( detail ), posed( FigureDetailE::FAR ) );
+    else
+        out.append( posed( detail ), Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+}
+
 void buildThrownRider( MeshBuilder &out, const Look &look, RiderPoseE pose, bool helmeted, Color helmet,
                        FigureDetailE detail )
 {
