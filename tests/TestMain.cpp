@@ -8,6 +8,8 @@
 #include "Animals.h"
 #include "Audio.h"
 #include "Architecture.h"
+#include "Streetscape.h"
+#include "StreetBake.h"
 #include "Car.h"
 #include "Climate.h"
 #include "Crash.h"
@@ -3332,6 +3334,66 @@ int main()
         check( ends, "they start and end in silence" );
         std::printf( "      peaks of the places' sounds %.1f to %.1f dBFS\n", 20.0f * std::log10( least ),
                      20.0f * std::log10( most ) );
+    }
+    {   // The look of the streets (data/streetscape.txt): the lines read, lamps, furniture and trees keep their budgets.
+        check( streetscapeErrors() == 0, "data/streetscape.txt reads without errors" );
+        std::vector<LampLine> lamps;
+        std::vector<int>      furniture;
+        streetShapes( lamps, furniture );
+        auto built = []( int variant )
+        {
+            MeshBuilder m;
+            const long  shape = variant - compiledLandmarks();
+            if ( shape >= 0 ) buildDataShape( m, dataShapes()[static_cast<size_t>( shape )] );
+            return m;
+        };
+        bool   lampsFit = true, furnitureFits = true, treesFit = true;
+        size_t heaviestLamp = 0, heaviestPiece = 0;
+        for ( const LampLine &lamp : lamps )
+        {
+            const MeshBuilder m = built( lamp.m_shape );
+            heaviestLamp = std::max( heaviestLamp, m.triangleCount() );
+            // The light on the road lies where the lamp's glowing parts are.
+            float  x = 0.0f;
+            size_t n = 0;
+            for ( size_t v = 0; v < m.vertexCount(); ++v )
+                // (a twin lamp's second head behind the post does not light the road)
+                if ( m.materials()[v * 2] > 0.5f && m.colors()[v * 4 + 2] == 1 && m.positions()[v * 3] > -0.3f )
+                    x += m.positions()[v * 3], ++n;
+            const bool fits = m.triangleCount() <= 260 && n > 0 && std::abs( x / static_cast<float>( n ) - lamp.m_reach ) < 0.8f;
+            if ( !fits )
+                std::printf( "      lamp %s: %zu triangles, light at %.2f, reach %.2f\n", landmarkName( lamp.m_shape ).c_str(),
+                             m.triangleCount(), n ? static_cast<double>( x / static_cast<float>( n ) ) : -1.0,
+                             static_cast<double>( lamp.m_reach ) );
+            lampsFit = lampsFit && fits;
+        }
+        for ( int shape : furniture )
+        {
+            const MeshBuilder m = built( shape );
+            heaviestPiece = std::max( heaviestPiece, m.triangleCount() );
+            if ( m.triangleCount() > 440 )
+            {
+                std::printf( "      furniture %s: %zu triangles\n", landmarkName( shape ).c_str(), m.triangleCount() );
+                furnitureFits = false;
+            }
+        }
+        for ( int t = 0; t < static_cast<int>( TreeE::COUNT ); ++t )
+        {
+            if ( static_cast<TreeE>( t ) == TreeE::PALM ) continue;
+            const MeshBuilder &near = streetTree( static_cast<TreeE>( t ), 2, false );
+            const MeshBuilder &far = streetTree( static_cast<TreeE>( t ), 2, true );
+            Vector3            lo, hi;
+            // Over the road nothing hangs low: a crown reaches no further than the shoulder.
+            const bool fits = near.triangleCount() >= 180 && near.triangleCount() <= 380 && far.triangleCount() <= 80 &&
+                              near.bounds( lo, hi ) && hi.x < 3.8f && lo.x > -3.8f;
+            if ( !fits ) std::printf( "      tree %d: %zu / %zu triangles\n", t, near.triangleCount(), far.triangleCount() );
+            treesFit = treesFit && fits;
+        }
+        std::printf( "      %zu lamps (heaviest %zu triangles), %zu pieces of furniture named (heaviest %zu)\n", lamps.size(),
+                     heaviestLamp, furniture.size(), heaviestPiece );
+        check( lampsFit && !lamps.empty(), "street lamps keep to their triangles and light where they hang" );
+        check( furnitureFits && !furniture.empty(), "pavement furniture keeps to its triangles" );
+        check( treesFit, "street trees keep to their triangles and off the road" );
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
         check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );
