@@ -1,0 +1,112 @@
+# The look of the streets by place: street lamps, overhead cables, street trees and pavement furniture.
+#
+#   KIND | WHERE | WHAT [| reach=X]
+#
+# WHERE is written as in data/life.txt (fleet:NAME, country:NAME, region:COUNTRY/REGION, place:NAME, all, -country:NAME,
+# -place:NAME, separated by commas. For each KIND the most particular line
+# counts (a place before a region, a country, a part of the world), of equals the first. Kinds:
+#
+#   lamp       one shape of data/landmarks/97-street-lamps.txt, or HUNG (lanterns on wires across the road, built in
+#              code), or PLAIN (the plain lamp of the road). reach=X: how far the light is from the post towards the road
+#              (m, 0 to 4, default 2.9). Lamps stand where a place has lamps ("lamps N" in data/places).
+#   wires      overhead cables in towns: tangle (thick bundles, coils), tidy (neat lines, many transformers), loose
+#              (a modest bundle), tram (contact wires over the road), none.
+#   tree       street trees in pits at the kerb, NAME or NAME*WEIGHT: PLANE LINDEN CHERRY GINKGO PALM BANYAN NEEM
+#              JACARANDA ORANGE CYPRESS MAPLE, or none.
+#   furniture  what stands on the pavement: groups NAME[+NAME[+NAME]][*WEIGHT] of shapes of data/landmarks, the shapes
+#              of a group side by side, or none.
+#
+# Trees, cables and furniture only in towns (where the plots of the place are a city's).
+
+# ---- Lamps ------------------------------------------------------------------------------------------------------------
+lamp | all | PLAIN
+lamp | fleet:EUROPE | LAMP_CROWN_NL | reach=0
+lamp | fleet:EASTERN | LAMP_EAST_TWIN | reach=2.8
+lamp | fleet:BRITISH | LAMP_BRITISH | reach=0
+lamp | fleet:NORTH_AMERICA | LAMP_COBRA_WOOD
+lamp | fleet:LATIN | LAMP_GLOBES | reach=0
+lamp | fleet:SOUTH_ASIA | LAMP_TUBE_INDIA | reach=2.4
+lamp | fleet:SOUTHEAST_ASIA | LAMP_GILDED | reach=0
+lamp | fleet:EAST_ASIA | LAMP_LOTUS | reach=0
+lamp | fleet:AFRICA | LAMP_SOLAR | reach=1.35
+lamp | fleet:ARABIA | LAMP_GULF_DOUBLE | reach=2.8
+lamp | country:FRANCE, country:AUSTRIA, country:BELGIUM | LAMP_CANDELABRA | reach=0
+lamp | country:ITALY, country:SPAIN, country:PORTUGAL, country:GREECE, country:MALTA, country:CROATIA, country:MOROCCO | LAMP_WALL_LANTERN | reach=0.6
+lamp | country:NETHERLANDS | LAMP_CROWN_NL | reach=0
+lamp | country:SWEDEN, country:NORWAY, country:DENMARK, country:FINLAND, place:BERLIN, place:HAMBURG | HUNG
+lamp | country:JAPAN | LAMP_SHOTENGAI
+lamp | country:CHINA, country:TAIWAN | LAMP_RED_LANTERN | reach=0.7
+lamp | country:THAILAND, country:CAMBODIA, country:LAOS, country:MYANMAR | LAMP_GILDED | reach=0
+lamp | country:PHILIPPINES, country:VIETNAM, country:INDONESIA, country:MALAYSIA | LAMP_GLOBES | reach=0
+lamp | place:NEW YORK | LAMP_CROOK_NY | reach=1.6
+lamp | place:PARIS | LAMP_CANDELABRA | reach=0
+lamp | place:BEIJING, place:SHANGHAI, place:CHONGQING | LAMP_LOTUS | reach=0
+
+# ---- Cables -----------------------------------------------------------------------------------------------------------
+wires | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | tangle
+wires | fleet:AFRICA | loose
+wires | country:BRAZIL, country:PERU, country:BOLIVIA, country:ECUADOR, country:GUATEMALA, country:HONDURAS, country:NICARAGUA, country:PARAGUAY, country:HAITI, country:DOMINICAN REPUBLIC, country:COLOMBIA, country:VENEZUELA, country:MEXICO | loose
+wires | country:JAPAN, country:TAIWAN, country:SOUTH KOREA | tidy
+wires | country:SINGAPORE, place:DUBAI, place:DOHA | none
+wires | place:BANGKOK, place:MUMBAI, place:DELHI, place:KATHMANDU VALLEY, place:LAGOS, place:VARANASI | tangle
+wires | place:SAN FRANCISCO, place:TORONTO, place:PHILADELPHIA, place:MEXICO CITY | loose tram
+wires | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:HELSINKI, place:COLOGNE, place:MOSCOW, place:KYIV, place:ISTANBUL, place:ALEXANDRIA | tram
+wires | place:HONG KONG | tidy tram
+
+# ---- Street trees -----------------------------------------------------------------------------------------------------
+tree | fleet:EUROPE | LINDEN*3 PLANE MAPLE
+tree | fleet:EASTERN | LINDEN*3 MAPLE
+tree | fleet:BRITISH | PLANE*2 LINDEN CHERRY
+tree | fleet:NORTH_AMERICA | MAPLE*2 PLANE GINKGO
+tree | fleet:LATIN | JACARANDA*2 PALM PLANE
+tree | fleet:SOUTH_ASIA | NEEM*3 BANYAN
+tree | fleet:SOUTHEAST_ASIA | BANYAN*2 PALM NEEM
+tree | fleet:EAST_ASIA | GINKGO*2 PLANE CHERRY
+tree | fleet:ARABIA | PALM*4 NEEM
+tree | fleet:AFRICA | NEEM*2 PALM JACARANDA
+tree | fleet:OCEANIA | PLANE JACARANDA PALM
+tree | fleet:ISLANDS | PALM*3 BANYAN
+tree | country:FRANCE, place:MADRID, place:LONDON | PLANE*5 LINDEN
+tree | country:ITALY, country:GREECE | PLANE CYPRESS ORANGE*2
+tree | place:ANDALUSIA, place:VALENCIA, country:MOROCCO, country:PORTUGAL | ORANGE*4 PALM
+tree | country:JAPAN | CHERRY*2 GINKGO
+tree | place:TOKYO | GINKGO*3 CHERRY
+tree | place:KYOTO | CHERRY*4 MAPLE
+tree | place:MOSCOW | LINDEN*4 MAPLE
+tree | place:NEW YORK | PLANE*2 GINKGO MAPLE
+tree | place:LOS ANGELES, place:MIAMI BEACH, place:DUBAI, place:DOHA | PALM
+tree | place:BUENOS AIRES, country:SOUTH AFRICA | JACARANDA*4 PLANE
+tree | place:BANGKOK | BANYAN NEEM PALM
+tree | place:MUMBAI | BANYAN NEEM*2 PALM
+
+# ---- Pavement furniture -----------------------------------------------------------------------------------------------
+furniture | all | BENCH_WOOD BIN_IRON ELECTRIC_CABINET PLANTER_FLOWERS
+furniture | fleet:EUROPE | BENCH_WOOD*2 BIN_IRON BIKE_HOOPS PLANTER_FLOWERS BOLLARDS_IRON CAFE_TABLE_SET ADVERTISING_COLUMN*0.5 BUS_SHELTER_GLASS*0.7 PARKING_METER
+furniture | fleet:EASTERN | BENCH_WOOD*2 BIN_IRON*2 BUS_STOP_POLE+BIN_IRON ELECTRIC_CABINET PLANTER_FLOWERS
+furniture | fleet:BRITISH | PILLAR_BOX RED_PHONE_BOX BIN_IRON*2 BENCH_WOOD BOLLARDS_IRON*2 BUS_SHELTER_GLASS*0.7 ELECTRIC_CABINET
+furniture | fleet:NORTH_AMERICA | US_FIRE_HYDRANT*2 US_BLUE_MAILBOX NEWS_BOXES BIN_MESH*2 PARKING_METER*2 BENCH_WOOD BUS_STOP_POLE+BIN_MESH
+furniture | fleet:LATIN | BENCH_IRON*2 BIN_GREEN_HOOP BOLLARDS_STEEL PLANTER_FLOWERS STREET_CLOCK*0.5 SHOE_SHINE_CHAIR BUS_SHELTER_GLASS*0.5
+furniture | fleet:SOUTH_ASIA | WATER_JARS*2 CLAY_POT_STACK FLOWER_GARLAND_TABLE SHOE_SHINE_CHAIR BIN_POLE ELECTRIC_CABINET BENCH_STONE
+furniture | fleet:SOUTHEAST_ASIA | SPIRIT_HOUSE PARKED_SCOOTERS*3 FLOWER_GARLAND_TABLE BIN_POLE PLANTER_FLOWERS DRINKS_MACHINE*0.5
+furniture | fleet:EAST_ASIA | DRINKS_MACHINE BIKE_HOOPS BINS_SORTED BENCH_STONE PLANTER_FLOWERS ELECTRIC_CABINET
+furniture | fleet:OCEANIA | BENCH_WOOD BIN_IRON BIKE_HOOPS PLANTER_FLOWERS BUS_SHELTER_GLASS*0.7 AUSTRALIAN_POST_BOX
+furniture | fleet:ARABIA | BENCH_STONE PLANTER_FLOWERS*2 BIN_IRON BOLLARDS_STONE WATER_JARS WATER_FOUNTAIN_POST
+furniture | fleet:AFRICA | CLAY_POT_STACK WATER_JARS BENCH_WOOD FLOWER_GARLAND_TABLE BIN_POLE SHOE_SHINE_CHAIR
+furniture | fleet:ISLANDS | BENCH_WOOD BIN_POLE PLANTER_FLOWERS BUS_STOP_POLE
+furniture | country:FRANCE | BENCH_IRON*2 BIN_GREEN_HOOP*2 BOLLARDS_IRON*2 MORRIS_COLUMN*0.6 WALLACE_FOUNTAIN*0.5 CAFE_TABLE_SET*2 FRENCH_POST_BOX BIKE_HOOPS
+furniture | country:GERMANY, country:AUSTRIA, country:SWITZERLAND | GERMAN_POST_BOX YELLOW_PHONE_BOX*0.5 ADVERTISING_COLUMN BIKE_HOOPS*2 BIN_IRON BENCH_WOOD SAND_BOX_RED*0.4 BUS_SHELTER_GLASS*0.7
+furniture | country:ITALY | VESPA_SCOOTER*2 VESPA_SCOOTER+VESPA_SCOOTER+VESPA_SCOOTER*2 ITALIAN_POST_BOX CAFE_TABLE_SET*2 WATER_FOUNTAIN_POST BOLLARDS_STONE PLANTER_FLOWERS
+furniture | country:SPAIN | BENCH_IRON BIN_GREEN_HOOP SPANISH_POST_BOX BOLLARDS_IRON CAFE_TABLE_SET*2 PLANTER_FLOWERS
+furniture | country:PORTUGAL | PORTUGUESE_POST_BOX BENCH_IRON BOLLARDS_STONE CAFE_TABLE_SET PLANTER_FLOWERS BIN_GREEN_HOOP
+furniture | country:NETHERLANDS | BIKE_HOOPS*4 DUTCH_POST_BOX BENCH_WOOD PLANTER_FLOWERS BOLLARDS_IRON*2
+furniture | country:SWEDEN, country:NORWAY, country:DENMARK, country:FINLAND | BIKE_HOOPS*2 BENCH_WOOD BIN_IRON SAND_BOX_RED SWEDISH_POST_BOX BUS_SHELTER_GLASS
+furniture | country:RUSSIA | RUSSIAN_POST_BOX BENCH_WOOD*2 BIN_IRON*2 SAND_BOX_RED BUS_SHELTER_GLASS*0.7 STREET_CLOCK*0.5 ELECTRIC_CABINET
+furniture | country:TURKEY | TURKISH_POST_BOX BENCH_WOOD BIN_IRON SHOE_SHINE_CHAIR PLANTER_FLOWERS
+furniture | country:IRELAND | IRISH_POST_BOX BIN_IRON BENCH_WOOD BOLLARDS_IRON
+furniture | country:CANADA | CANADIAN_POST_BOX US_FIRE_HYDRANT BIN_MESH BENCH_WOOD PARKING_METER BUS_SHELTER_GLASS
+furniture | country:BRAZIL | BRAZILIAN_POST_BOX BENCH_IRON BIN_POLE*2 BOLLARDS_STEEL PLANTER_FLOWERS
+furniture | country:INDIA | INDIAN_POST_BOX WATER_JARS CLAY_POT_STACK*2 FLOWER_GARLAND_TABLE*2 SHOE_SHINE_CHAIR BIN_POLE BENCH_STONE
+furniture | country:CHINA | CHINESE_POST_BOX BIKE_HOOPS*2 BINS_SORTED*2 BENCH_STONE PLANTER_FLOWERS DRINKS_MACHINE*0.5
+furniture | country:JAPAN | DRINKS_MACHINE*3 DRINKS_MACHINE+DRINKS_MACHINE*2 JAPANESE_POST_BOX BIKE_HOOPS BINS_SORTED ELECTRIC_CABINET PLANTER_FLOWERS
+furniture | country:VIETNAM, country:TAIWAN | PARKED_SCOOTERS*5 BIN_POLE FLOWER_GARLAND_TABLE CAFE_TABLE_SET PLANTER_FLOWERS
+furniture | country:THAILAND | SPIRIT_HOUSE*2 PARKED_SCOOTERS*2 WATER_JARS FLOWER_GARLAND_TABLE*2 BIN_POLE

@@ -8,6 +8,8 @@
 #include "Architecture.h"
 #include "ScriptNames.h"
 #include "Spectacle.h"
+#include "StreetBake.h"
+#include "Streetscape.h"
 
 #include "Festival.h"
 #include "Data.h"
@@ -1310,7 +1312,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 side = -1.0f;
             else
                 continue;
-            const float headL = side * ( seg.m_halfWidth + RumbleWidth + 1.0f - 2.9f );
+            // Where the place's lamp has its light (Streetscape.h); a hung one over the middle, at one side's turn.
+            const StreetStyle &street = streetStyle( d );
+            if ( street.m_hung && side < 0.0f ) continue;
+            const float headL =
+                street.m_hung ? 0.0f : side * ( seg.m_halfWidth + RumbleWidth + 1.0f - street.m_reach );
             const float ds = ( static_cast<float>( j - m ) + t ) * SegmentLength;
             const float dl = l - headL;
             light += std::exp( -( ds * ds / 55.0f + dl * dl / 40.0f ) );
@@ -2952,10 +2958,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const long k = std::max( 2L, static_cast<long>( rule.m_lampSpacing / SegmentLength + 0.5f ) );
                 if ( j % k == ( side > 0 ? 0 : k / 2 ) )
                 {
-                    const float l = side * ( A.m_hw + RumbleWidth + 1.0f );
-                    props.append( models.m_lamp[std::min<size_t>( rule.m_lampTone, 2 )], onGround( j, 0.0f, l, 0.0f, 0.0f ),
-                                  A.m_heading + ( side > 0 ? -0.5f : 0.5f ) * Tau * 0.5f, 1.0f );
-                    c.m_colliders.push_back( { static_cast<double>( j ) * SegmentLength, l, 0.35f } );
+                    StreetSite at0;
+                    at0.m_j = j, at0.m_side = side, at0.m_hw = A.m_hw, at0.m_heading = A.m_heading, at0.m_rule = &rule;
+                    at0.m_ground = [&]( float t, float l, float lift ) { return onGround( j, t, l, 0.0f, lift ); };
+                    bakeStreetLamp( at0, models, rule.m_lampTone, props, c.m_colliders );
                 }
             }
             // The poles of the overhead lines beside the country road (data/roadside.txt), every 60 m on the right.
@@ -3097,6 +3103,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
                 contactRing( j, 0.5f, l, yawP, Vector3{}, width * 0.5f, length * 0.5f, 0.6f, 110, OnTheGround );
                 c.m_colliders.push_back( { sj + 2.5, l, std::max( 0.3f, width * 0.4f ), true } );
+            }
+            {
+                // The town's street trees, cables and furniture (data/streetscape.txt).
+                StreetSite spot;
+                spot.m_j = j, spot.m_side = side, spot.m_seed = seed, spot.m_hw = A.m_hw, spot.m_edge = A.m_edge;
+                spot.m_heading = A.m_heading, spot.m_street = street, spot.m_rule = &rule, spot.m_season = A.m_season;
+                spot.m_pave = street ? landRow( j ).m_pave[side < 0.0f ? 0 : 1] : 0.0f;
+                spot.m_reserved = !lifePlans.empty() && lifeReserved( side < 0.0f ? -1 : 1, sj + 2.5, 0.8f );
+                spot.m_ground = [&]( float t, float l, float lift ) { return onGround( j, t, l, 0.0f, lift ); };
+                spot.m_lampAt = lampAt;
+                spot.m_streetAt = [&]( long jj ) { return pavementAt( track, models, seed, jj, side ).m_width > 0.0f; };
+                spot.m_crossingAt = [&]( long jj ) { return pavementAt( track, models, seed, jj, side ).m_crossing; };
+                bakeStreet( spot, models, scenery, sceneryFar, c.m_colliders );
             }
             if ( street && pave.m_crossing )
             {
