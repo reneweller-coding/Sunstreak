@@ -304,6 +304,12 @@ public:
     const std::vector<float> &positions() const { return m_pos; }
 
     /**
+     * @brief The vertex colours.
+     * @return rgba per vertex
+     */
+    const std::vector<unsigned char> &colors() const { return m_col; }
+
+    /**
      * @brief The vertices' normals.
      * @return xyz per vertex
      */

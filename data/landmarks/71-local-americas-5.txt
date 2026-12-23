@@ -43,7 +43,7 @@ shape MARIACHI_BAND
     home MEXICO | 0.002 1 8 | town
     # A mariachi band on a plaza corner: musicians in black charro suits with silver buttons and wide sombreros, guitars, violins and trumpets.
 repeat 5 0 0 0.9
-person 0.3 0 -1.8 0 guitar man top jacket 1E1E1E bottom trousers 1E1E1E skin C8A080 hat straw 1E1E1E
+person 0.3 0 -1.8 0 guitar man top jacket 1E1E1E bottom trousers 1E1E1E skin C8A080 hat straw 1E1E1E uniform
 repeat 5 0 0 0.9
 cyl 0.3 1.73 -1.8 0.1 0.08 0.12 8 1E1E1E
 repeat 5 0 0 0.9

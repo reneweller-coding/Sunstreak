@@ -22,6 +22,49 @@ constexpr float CrossingBase = 0.45f;      ///< m beyond a zebra's kerb where pe
 constexpr float CrossingRate = 4.5f;       ///< radians of stride per metre walked
 
 /**
+ * @brief Whether someone is never knocked down: a child, or one who pushes a pushchair. They get out of the way.
+ * @param[in] p  the walker
+ * @return true for them
+ */
+bool sparedWalker( const Walker &p )
+{
+    return p.m_look.m_child || p.m_look.m_carry == CarryE::PRAM;
+}
+
+/**
+ * @brief Who comes along a walkway, besides anybody: which kind of person, by the place and the hour.
+ * @param[in] fleet     the region of the world
+ * @param[in] pavement  a town's pavement (else a country road's verge)
+ * @param[in] busy      how busy it is (0..1)
+ * @param[in] dark      how dark it is (0..1)
+ * @param[in] u         0..1
+ * @return the kind (ORDINARY: anybody)
+ */
+KindE kindAlong( FleetE fleet, bool pavement, float busy, float dark, float u )
+{
+    const bool western = fleet == FleetE::EUROPE || fleet == FleetE::NORTH_AMERICA || fleet == FleetE::BRITISH || fleet == FleetE::OCEANIA;
+    const bool day = dark < 0.4f;
+    auto       take = [&]( float share ) { return ( u -= share ) < 0.0f; };
+    if ( pavement )
+    {
+        if ( day && take( 0.09f ) ) return KindE::SCHOOL;
+        if ( take( 0.04f ) ) return KindE::WORKER;
+        if ( day && take( 0.05f ) ) return KindE::TOURIST;
+        if ( western && take( 0.05f ) ) return KindE::JOGGER;
+        if ( take( 0.02f ) ) return KindE::NURSE;
+        if ( day && take( 0.04f ) ) return KindE::MONK;
+        if ( day && busy > 0.4f && take( 0.22f * busy ) ) return KindE::OFFICE;
+    }
+    else
+    {
+        if ( day && take( 0.15f ) ) return KindE::FARMER;
+        if ( day && take( 0.05f ) ) return KindE::WORKER;
+        if ( day && take( 0.03f ) ) return KindE::MONK;
+    }
+    return KindE::ORDINARY;
+}
+
+/**
  * @brief An angle brought into -pi..pi.
  * @param[in] a  the angle
  * @return the same angle
@@ -197,17 +240,40 @@ Walker *Pedestrians::add( const Track &track, double s, int side, float frac, Wa
     ctx.m_winter = world.m_winter > 0.4f || world.m_snow > 0.2f;
     ctx.m_rain = world.m_rain > 0.25f;
     ctx.m_rural = wk->m_kind == WalkwayE::VERGE;
-    auto r = [&]( uint64_t k ) { return hashFloat( seed, k + 400 ); };
+    ctx.m_sunny = !ctx.m_rain && !ctx.m_winter && world.m_dark < 0.3f;
+    auto       r = [&]( uint64_t k ) { return hashFloat( seed, k + 400 ); };
+    const bool pavement = wk->m_kind == WalkwayE::PAVEMENT;
+    // Only those who stroll or stand about are of a kind of their own; riders and those at a zebra are anybody.
+    if ( ride == RideNone && state != WalkerStateE::WAIT && wk->m_kind != WalkwayE::CROSS_STREET )
+        ctx.m_kind = kindAlong( ctx.m_fleet, pavement, static_cast<float>( wk->m_busy ) / 255.0f, world.m_dark, r( 8 ) );
     Walker p;
     p.m_look = pickLook( ctx, hash64( seed + 0x51ED ) );
     p.m_scaleY = ( p.m_look.m_female ? 0.94f : 1.0f ) * ( 0.95f + 0.1f * r( 1 ) );
     p.m_scaleX = 0.92f + 0.2f * r( 2 );
+    if ( p.m_look.m_child )
+    {
+        p.m_scaleY *= 0.72f;
+        p.m_scaleX *= 0.76f;
+    }
+    // Some push a pushchair, some walk a dog.
+    if ( pavement && ride == RideNone && state == WalkerStateE::WALK && p.m_look.m_kind == KindE::ORDINARY && !p.m_look.m_old &&
+         !p.m_look.m_traditional && !p.m_look.m_umbrella && !ctx.m_rain )
+    {
+        const bool  west = ctx.m_fleet != FleetE::AFRICA && ctx.m_fleet != FleetE::SOUTH_ASIA && ctx.m_fleet != FleetE::ARABIA;
+        const float u = r( 9 );
+        const float pram = west ? 0.05f : 0.015f, dog = west ? 0.07f : 0.01f;
+        if ( u < pram + dog )
+        {
+            p.m_look.m_carry = u < pram ? CarryE::PRAM : CarryE::DOG;
+            p.m_look.m_key = hash64( p.m_look.m_key + static_cast<uint64_t>( p.m_look.m_carry ) );
+        }
+    }
     p.m_state = state;
     p.m_s = s;
     p.m_side = static_cast<int8_t>( side );
     p.m_frac = frac;
     p.m_dir = r( 3 ) < 0.5f ? 1 : -1;
-    p.m_speed = 1.0f + 0.6f * r( 4 );
+    p.m_speed = p.m_look.m_kind == KindE::JOGGER ? 2.8f + 0.8f * r( 4 ) : p.m_look.m_old ? 0.7f + 0.3f * r( 4 ) : 1.0f + 0.6f * r( 4 );
     p.m_phase = 6.28f * r( 5 );
     if ( ride != RideNone )
     {
@@ -332,6 +398,12 @@ void Pedestrians::knock( Walker &p, const Track &track, const PlayerCar &car )
     p.m_angleTo = ( m_rng.chance( 0.5f ) ? 1.0f : -1.0f ) * ( 0.5f * PI + ( m_rng.chance( 0.5f ) ? 2.0f * PI : 0.0f ) );
     p.m_yaw = 0.0f;
     p.m_stride = 0.0f;
+    // What they pushed or led is gone from their hands.
+    if ( p.m_look.m_carry == CarryE::DOG || p.m_look.m_carry == CarryE::TOOL )
+    {
+        p.m_look.m_carry = CarryE::NONE;
+        p.m_look.m_key = hash64( p.m_look.m_key + 1 );
+    }
     p.m_state = WalkerStateE::TUMBLE;
 }
 
@@ -373,7 +445,7 @@ void Pedestrians::step( Walker &p, float dt, const Track &track, const PlayerCar
     // The car meets them.
     const double ahead = p.m_s - car.m_s;
     const float  dx = p.m_x - car.m_x, halfW = car.m_spec.m_width * 0.5f;
-    if ( mode == PedestriansE::CAN_BE_HIT )
+    if ( mode == PedestriansE::CAN_BE_HIT && !sparedWalker( p ) )
     {
         if ( car.m_speed > 1.0f && !car.m_airborne && std::abs( ahead ) < static_cast<double>( car.m_spec.m_length ) * 0.5 + 0.3 &&
              std::abs( dx ) < halfW + 0.25f )
@@ -390,7 +462,7 @@ void Pedestrians::step( Walker &p, float dt, const Track &track, const PlayerCar
     {
         // A car on the pavement or the verge: they jump aside, away from it, if there is room.
         const float out = ( dx >= 0.0f ? 1.0f : -1.0f ) * static_cast<float>( p.m_side );
-        if ( ( out > 0.0f && p.m_frac < jumpLimit( p ) - 0.05f ) || ( out < 0.0f && p.m_frac > 0.05f ) )
+        if ( sparedWalker( p ) || ( out > 0.0f && p.m_frac < jumpLimit( p ) - 0.05f ) || ( out < 0.0f && p.m_frac > 0.05f ) )
         {
             p.m_jump = 0.35f;
             p.m_jumpDir = out;
@@ -413,6 +485,13 @@ void Pedestrians::step( Walker &p, float dt, const Track &track, const PlayerCar
             p.m_dir = static_cast<int8_t>( -p.m_dir );
             onWay( p );
         }
+        else if ( p.m_kind == WalkwayE::CROSS_STREET && p.m_look.m_child )
+        {
+            // A child does not set foot on a street: back.
+            p.m_s = before;
+            p.m_dir = static_cast<int8_t>( -p.m_dir );
+            onWay( p );
+        }
         else if ( p.m_kind == WalkwayE::CROSS_STREET )
         {
             // A cross street: on across it if the pavement goes on, else back.
@@ -426,7 +505,7 @@ void Pedestrians::step( Walker &p, float dt, const Track &track, const PlayerCar
             }
         }
         p.m_yawTo = p.m_dir > 0 ? 0.0f : PI;
-        if ( p.m_kind == WalkwayE::PAVEMENT )
+        if ( p.m_kind == WalkwayE::PAVEMENT && !p.m_look.m_child )
         {
             // Some of them stop at the kerb of a zebra crossing they pass.
             const Zebra *z = m_ways.zebraNear( p.m_s, 0.8 );

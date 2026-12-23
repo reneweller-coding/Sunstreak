@@ -145,8 +145,8 @@ shape BEACH_VOLLEYBALL
     tube 0 0 -4.5 0 2.5 -4.5 0.05 4 E8E8E8
     tube 0 0 4.5 0 2.5 4.5 0.05 4 E8E8E8
     box 0 2.15 0 0.01 0.4 4.5 F2F2F2
-person 1.5 0.35 -1.5 -90 armup woman skin E8B090 top sleeveless E85A3A bottom shorts 2A3A6A shoe E8B090
-person -1.5 0.8 1 90 armup woman skin C8986A top sleeveless 2A8AC8 bottom shorts 2A2A2A shoe C8986A
+person 1.5 0.35 -1.5 -90 armup woman skin E8B090 top sleeveless E85A3A bottom shorts 2A3A6A shoe E8B090 uniform
+person -1.5 0.8 1 90 armup woman skin C8986A top sleeveless 2A8AC8 bottom shorts 2A2A2A shoe C8986A uniform
     blob 0.3 2.9 0 0.11 0.11 0.11 F2E040
 
 shape WIND_BENT_TREES

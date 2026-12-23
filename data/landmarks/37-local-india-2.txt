@@ -492,7 +492,7 @@ shape TRAFFIC_POLICE_PODIUM
     halo 0 0.3 0 0.81 0.08 10 C82A2A
     tube 0 0.6 0 0 2.7 0 0.04 3 8A8A8A
     spire 0 2.4 0 1.2 0.4 8 C82A2A
-person 0 0.6 0 0 wave man top shirt C8A870 bottom trousers C8A870 sash 3A2A1E hat cap C8A870
+person 0 0.6 0 0 wave man top shirt C8A870 bottom trousers C8A870 sash 3A2A1E hat cap C8A870 uniform
 
 shape STREET_CRICKET
     home INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL | 0.006 3 30 | town

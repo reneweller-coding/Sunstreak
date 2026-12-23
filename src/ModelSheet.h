@@ -25,7 +25,7 @@ struct ModelSheet
 
 /**
  * @brief Builds a sheet.
- * @param[in] name  cars, traffic1, traffic2, police, scooters, trucks, people1 to people3, or scenes1 on (the people of the data shapes)
+ * @param[in] name  cars, traffic1, traffic2, police, scooters, trucks, people1 to people3, heads, seated, hitch, or scenes1 on (the people of the data shapes)
  * @return the sheet (only its ground if the name is unknown)
  */
 ModelSheet buildModelSheet( const std::string &name );

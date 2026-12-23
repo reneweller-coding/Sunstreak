@@ -63,12 +63,12 @@ shape MORRIS_DANCERS
     home ENGLAND | 0.003 1 10 | country
     # Morris dancers outside a village pub: men in white with ribbons and bells on their shins, waving handkerchiefs, an accordion player beside them.
 repeat 3 0 0 1.4
-person 0.4 0 -1.4 180 wave man top shirt F2F2F2 bottom trousers F2F2F2 sash C82A2A hat hat 1E1E1E
+person 0.4 0 -1.4 180 wave man top shirt F2F2F2 bottom trousers F2F2F2 sash C82A2A hat hat 1E1E1E uniform
 repeat 3 0 0 1.4
 blob 0.6 1.75 -1.2 0.06 0.06 0.02 F2F2F2
 repeat 3 0 0 1.4
-person -0.6 0 -1.4 0 wave man top shirt F2F2F2 bottom trousers F2F2F2 sash C82A2A
-person -1.6 0 2.5 0 hold man top jacket 2A3A2A bottom trousers 2A2A2A vest C82A2A hand -1.45 1.1 2.4 hand -1.45 1.05 2.6
+person -0.6 0 -1.4 0 wave man top shirt F2F2F2 bottom trousers F2F2F2 sash C82A2A uniform
+person -1.6 0 2.5 0 hold man top jacket 2A3A2A bottom trousers 2A2A2A vest C82A2A hand -1.45 1.1 2.4 hand -1.45 1.05 2.6 uniform
 box -1.45 1.0 2.5 0.12 0.15 0.18 C82A2A
 
 shape LIFEBOAT_STATION
@@ -135,8 +135,8 @@ shape ROWING_EIGHT
     # A rowing eight on the river: a long thin shell with eight rowers in a line pulling their oars together, the cox at the stern.
     tube 0 0.15 -9 0 0.15 9 0.3 8 F2F2F2
 repeat 8 0 0 1.6
-person 0 0 -6 90 sit man seat 0.3 top sleeveless 2A3A8A bottom shorts 1E1E3A hand 0.2 0.7 -5.55 hand -0.2 0.7 -5.55
-person 0 0.05 7.5 -90 sit woman seat 0.3 top jacket C82A2A bottom trousers 2A2A2A hat cap F2F2F2
+person 0 0 -6 90 sit man seat 0.3 top sleeveless 2A3A8A bottom shorts 1E1E3A hand 0.2 0.7 -5.55 hand -0.2 0.7 -5.55 uniform
+person 0 0.05 7.5 -90 sit woman seat 0.3 top jacket C82A2A bottom trousers 2A2A2A hat cap F2F2F2 uniform
     repeat 4 0 0 3.2
     tube 0 0.5 -6 3 0.1 -6.4 0.025 3 F2F2F2
     repeat 4 0 0 3.2

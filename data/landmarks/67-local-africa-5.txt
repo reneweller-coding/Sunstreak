@@ -266,7 +266,7 @@ shape BURUNDI_DRUMMERS
     ring 7 3.5
     halo 0 0.6 0 0.4 0.04 10 C82A2A
 ring 7 4.3
-person 0 0 0 180 drum man full dress F2F2F2 sash C82A2A skin 3A2A1E hand -0.55 1.18 0.1 hand -0.55 1.18 -0.1
+person 0 0 0 180 drum man full dress F2F2F2 sash C82A2A skin 3A2A1E hand -0.55 1.18 0.1 hand -0.55 1.18 -0.1 uniform
 
 shape CATTLE_CAMP_SMOKE
     home SOUTH SUDAN, UGANDA | 0.004 6 50 | country free

@@ -274,7 +274,7 @@ shape POLICE_CAR_LATIN
     box 0.25 1.74 -1.1 0.23 0.05 0.11 E82A2A glow
     box -0.25 1.74 -1.1 0.23 0.05 0.11 2A5AE8 glow
 repeat 2 0 0 0.8
-person 0.4 0.86 -1.7 90 sit man seat 0.2 top jacket 2A3A6A bottom trousers 2A3A6A hat cap 2A3A6A
+person 0.4 0.86 -1.7 90 sit man seat 0.2 top jacket 2A3A6A bottom trousers 2A3A6A hat cap 2A3A6A uniform
 
 shape POLICE_CAR_NORWAY
     home NORWAY | 0.003 1 10 | country
@@ -564,7 +564,7 @@ shape POLICE_CAR_KENYA
     box 0.25 1.74 -1.1 0.23 0.05 0.11 E82A2A glow
     box -0.25 1.74 -1.1 0.23 0.05 0.11 2A5AE8 glow
 repeat 2 0 0 0.8
-person 0.4 0.86 -1.7 90 sit man seat 0.2 top shirt 2A3A6A bottom trousers 2A3A6A skin 4A3020 hat cap 2A3A6A
+person 0.4 0.86 -1.7 90 sit man seat 0.2 top shirt 2A3A6A bottom trousers 2A3A6A skin 4A3020 hat cap 2A3A6A uniform
 
 shape POLICE_CAR_MAURITIUS
     home MAURITIUS, SEYCHELLES | 0.003 1 10 | country

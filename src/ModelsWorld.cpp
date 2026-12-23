@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <map>
 #include <string>
 #include <utility>
 
@@ -505,8 +506,10 @@ bool personWords( const std::vector<std::string> &w, size_t from, PersonSpec &s,
                                          "longdress", "hanbok",   "dirndl", "sari", "shuka" };
     static const char *const hats[] = { "cap",     "hat",   "cowboy",  "bowler",    "beret",    "conical",
                                         "straw",   "turban", "scarf",  "ushanka",   "chullo",   "fez",
-                                        "kufi",    "keffiyeh", "beanie", "flatcap", "shaved" };
-    static const char *const loads[] = { "bag", "backpack", "shopping", "basket", "bundle", "jar", "stick", "jerrycan" };
+                                        "kufi",    "keffiyeh", "beanie", "flatcap", "shaved",
+                                        "hardhat" };
+    static const char *const loads[] = { "bag", "backpack", "shopping", "basket", "bundle", "jar", "stick", "jerrycan",
+                                         "camera", "tool", "pram", "dog" };
     static const std::pair<const char *, uint8_t> extras[] = { { "apron", ExtraApron }, { "sash", ExtraSash },
                                                                { "braces", ExtraBraces }, { "shawl", ExtraShawl },
                                                                { "vest", ExtraVest },   { "neckscarf", ExtraScarf } };
@@ -550,6 +553,8 @@ bool personWords( const std::vector<std::string> &w, size_t from, PersonSpec &s,
             s.m_old = true;
         else if ( word == "long" )
             s.m_longHair = true;
+        else if ( word == "uniform" )
+            s.m_uniform = true;
         else if ( word == "skin" )
             colour( s.m_skin );
         else if ( word == "hair" )
@@ -624,6 +629,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     float    ringRadius = 0.0f, ringPhase = 0.0f;
     bool     mirrorZ = false, mirrorX = false;
     uint64_t seed = 0;
+    std::map<std::string, int> clones;   // how many persons each wording has dressed
     DataCar  car;            // after `carbody`
     float    flank = 0.0f;   // after `cabfront`: the half width of the widest box
     Vector3  cab = { 0, 0, 0 };   // the cab: its half width, rear and front z
@@ -831,7 +837,15 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 one.m_yaw = ( yaw - 90.0f ) * Tau / 360.0f;   // 0: towards the road (+x), 90: +z
                 one.m_pos = p( 1 );
                 for ( size_t at : hands ) one.m_hands.push_back( p( at ) );
-                one.m_key = hash64( seed );
+                // Those the same words dress are told apart by their number.
+                std::string alike;
+                for ( size_t i = 5; i < w.size(); ++i )
+                    if ( w[i] == "hand" )
+                        i += 3;
+                    else
+                        alike += w[i] + " ";
+                one.m_copy = clones[alike]++;
+                one.m_key = hash64( seed + 0x9E37ull * static_cast<uint64_t>( one.m_copy ) );
                 one.m_country = homeCountry.empty() ? nullptr : homeCountry.c_str();
                 one.m_region = homeRegion.empty() ? nullptr : homeRegion.c_str();
                 // Beside the player's car they are seen from close by; a vehicle's lighter model is the far one.

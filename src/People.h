@@ -84,6 +84,7 @@ enum class HeadE : uint8_t
     BEANIE,      ///< a woollen cap
     FLATCAP,     ///< a flat cap
     SHAVED,      ///< a shaved head
+    HARDHAT,     ///< a builder's helmet
 };
 
 /** @brief What is carried. */
@@ -98,6 +99,82 @@ enum class CarryE : uint8_t
     JAR,        ///< a jar on the head
     STICK,      ///< a staff in one hand
     JERRYCAN,   ///< a can in one hand
+    CAMERA,     ///< a camera hung round the neck
+    TOOL,       ///< a hoe over the shoulder
+    PRAM,       ///< a pushchair pushed with both hands
+    DOG,        ///< a dog on a lead
+};
+
+/** @brief How the hair is worn (DEFAULT: one of the plain cuts, the look's key choosing). */
+enum class HairE : uint8_t
+{
+    DEFAULT,    ///< a plain cut
+    AFRO,       ///< a round crown of tight curls
+    BRAIDS,     ///< many thin braids down the back
+    DREADS,     ///< locks
+    CURLS,      ///< curls
+    TOPKNOT,    ///< a knot on the crown
+    BALD,       ///< bald, a rim of hair
+    BOB,        ///< to the jaw
+    STRAIGHT,   ///< long and straight
+    PLAITS,     ///< two plaits to the chest
+    BUN,        ///< a bun
+};
+
+/** @brief A man's beard. */
+enum class BeardE : uint8_t
+{
+    NONE,        ///< shaven
+    FULL,        ///< a full beard
+    SHORT,       ///< a short one
+    GOATEE,      ///< round the mouth and chin
+    MOUSTACHE,   ///< a moustache
+};
+
+/** @brief Spectacles. */
+enum class GlassesE : uint8_t
+{
+    NONE,         ///< none
+    GLASSES,      ///< clear glasses
+    SUNGLASSES,   ///< dark ones
+};
+
+/** @brief What kind of person is meant (an outfit's KIND): ORDINARY is everyday and traditional dress. */
+enum class KindE : uint8_t
+{
+    ORDINARY,   ///< anybody
+    SCHOOL,     ///< a child in school uniform
+    WORKER,     ///< a road or building worker
+    TOURIST,    ///< a visitor with a camera
+    JOGGER,     ///< out running
+    NURSE,      ///< a nurse
+    MONK,       ///< a monk
+    FARMER,     ///< a farmer with a tool
+    OFFICE,     ///< dressed for the office
+    COUNT       ///< the number of them
+};
+
+/** @brief The styles a `style` line of data/people.txt gives chances for. */
+enum class StyleE : uint8_t
+{
+    BEARD,        ///< a full beard
+    SHORTBEARD,   ///< a short one
+    GOATEE,       ///< a goatee
+    MOUSTACHE,    ///< a moustache
+    GLASSES,      ///< glasses
+    SUNGLASSES,   ///< sunglasses
+    AFRO,         ///< HairE::AFRO
+    BRAIDS,       ///< HairE::BRAIDS
+    DREADS,       ///< HairE::DREADS
+    CURLS,        ///< HairE::CURLS
+    TOPKNOT,      ///< HairE::TOPKNOT
+    BALD,         ///< HairE::BALD
+    BOB,          ///< HairE::BOB
+    STRAIGHT,     ///< HairE::STRAIGHT
+    PLAITS,       ///< HairE::PLAITS
+    BUN,          ///< HairE::BUN
+    PARASOL,      ///< an umbrella against the sun
+    COUNT         ///< the number of them
 };
 
 constexpr uint8_t ExtraApron = 1;    ///< an apron
@@ -138,6 +215,7 @@ struct Outfit
     std::vector<Color>       m_accentColors;             ///< the sash, the apron, the trim
     std::vector<Color>       m_headColors;               ///< the headwear
     uint8_t                  m_when = 0;                 ///< 0 always, 1 in winter, 2 not in winter, 3 in rain
+    KindE                    m_kind = KindE::ORDINARY;   ///< whom it dresses
 };
 
 /** @brief Where and when a person is: what decides what they wear. */
@@ -149,6 +227,8 @@ struct LookContext
     bool        m_winter = false;           ///< cold: snow lies or falls
     bool        m_rain = false;             ///< it rains: an umbrella is up
     bool        m_rural = false;            ///< on a country road (loads are carried more often)
+    bool        m_sunny = false;            ///< the sun is out (parasols)
+    KindE       m_kind = KindE::ORDINARY;   ///< who is wanted (where no outfit of that kind is, anybody)
 };
 
 /** @brief One person's look: everything their figure's mesh depends on. */
@@ -175,6 +255,10 @@ struct Look
     Color    m_shoe{};                       ///< the shoes
     bool     m_traditional = false;          ///< dressed in the traditional way
     int      m_outfit = -1;                  ///< the outfit of the data (-1: none)
+    HairE    m_style = HairE::DEFAULT;       ///< how the hair is worn
+    BeardE   m_beard = BeardE::NONE;         ///< the beard
+    GlassesE m_glasses = GlassesE::NONE;     ///< spectacles
+    KindE    m_kind = KindE::ORDINARY;       ///< the kind of the outfit
 };
 
 /**
@@ -212,6 +296,31 @@ const Outfit &peopleOutfit( int index );
  * @return the look
  */
 Look pickLook( const LookContext &ctx, uint64_t seed );
+
+/**
+ * @brief Picks hair style, beard and glasses by the `style` lines of the place, for the sex and age the look has
+ *        (pickLook() does; call again after changing those).
+ * @param[in]     ctx   where
+ * @param[in]     seed  the person's number
+ * @param[in,out] look  the look
+ */
+void pickStyle( const LookContext &ctx, uint64_t seed, Look &look );
+
+/**
+ * @brief The chance a `style` line gives for a place and sex.
+ * @param[in] ctx     where
+ * @param[in] female  whose
+ * @param[in] style   which
+ * @return 0..1
+ */
+float styleChance( const LookContext &ctx, bool female, StyleE style );
+
+/**
+ * @brief How many lines of a text in the form of data/people.txt do not read.
+ * @param[in] text  the text
+ * @return the number
+ */
+int peopleLineErrors( const std::string &text );
 
 /** @brief How finely a figure is built. */
 enum class FigureDetailE

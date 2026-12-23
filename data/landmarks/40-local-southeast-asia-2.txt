@@ -199,7 +199,7 @@ shape SAFFRON_MONKS
     home THAILAND, LAOS, MYANMAR, CAMBODIA, SRI LANKA | 0.004 2 15 | town
     # Monks on the morning alms round: a line of barefoot figures in saffron robes, each carrying a covered bowl.
 repeat 5 0 0 1.1
-person 0 0 -2.2 90 hold man full monk E8902A skin B8885A hat shaved 8A6A50 shoe B8885A hand 0.12 1.02 -2.02 hand 0.24 1.02 -2.02
+person 0 0 -2.2 90 hold man full monk E8902A skin B8885A hat shaved 8A6A50 shoe B8885A hand 0.12 1.02 -2.02 hand 0.24 1.02 -2.02 uniform
     repeat 5 0 0 1.1
     blob 0.18 1.0 -2.1 0.1 0.08 0.1 2A2A2A
 

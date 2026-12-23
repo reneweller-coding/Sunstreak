@@ -1577,6 +1577,90 @@ int main()
 
     {   // People on foot: the dress of the world, the figures, the street, the car among them.
         check( peopleErrors() == 0 && peopleOutfitCount() > 100, "data/people.txt reads without errors" );
+        check( peopleLineErrors( "style fleet:EUROPE | m | beard:0.5 glasses:0.2\n"
+                                 "outfit fleet:EUROPE | worker | 1 | m | shirt trousers vest | hardhat:1 | tool:1 | top=808080\n" ) == 0 &&
+                   peopleLineErrors( "style fleet:EUROPE | x | beard:0.5\n" ) == 1 &&
+                   peopleLineErrors( "style fleet:EUROPE | m | mullet:0.5\n" ) == 1 &&
+                   peopleLineErrors( "style fleet:EUROPE | m | beard:0.8 goatee:0.4\n" ) == 1 &&
+                   peopleLineErrors( "style fleet:EUROPE | f | bob:1.5\n" ) == 1 &&
+                   peopleLineErrors( "outfit fleet:EUROPE | astronaut | 1 | m | shirt trousers | - | - | top=808080\n" ) == 1,
+               "the new lines of data/people.txt, and their mistakes" );
+        {   // The others of a group are not copies, unless they wear a uniform.
+            auto wears = []( int copy, bool uniform, Color what )
+            {
+                PersonSpec p;
+                p.m_key = static_cast<uint64_t>( 41 + copy );
+                p.m_copy = copy;
+                p.m_uniform = uniform;
+                p.m_topColor = Color{ 232, 208, 32, 255 };
+                MeshBuilder m;
+                buildPerson( m, p, FigureDetailE::NEAR );
+                size_t n = 0;
+                for ( size_t i = 0; i + 3 < m.colors().size(); i += 4 )
+                    n += m.colors()[i] == what.r && m.colors()[i + 1] == what.g && m.colors()[i + 2] == what.b ? 1 : 0;
+                return n;
+            };
+            const Color shirt = { 232, 208, 32, 255 };
+            check( wears( 0, false, shirt ) > 20 && wears( 1, false, shirt ) == 0 && wears( 2, false, shirt ) == 0 &&
+                       wears( 1, true, shirt ) > 20 && wears( 2, true, shirt ) > 20,
+                   "copies wear their own colours, a uniform stays" );
+        }
+        {   // Sitting and squatting, a skirt lies over the thighs: no bare thigh stands out of it.
+            bool over = true;
+            for ( ActE act : { ActE::SIT, ActE::GROUND, ActE::SQUAT, ActE::RIDE } )
+            {
+                PersonSpec p;
+                p.m_act = act;
+                p.m_female = true;
+                p.m_bottom = BottomE::MIDISKIRT;
+                p.m_bottomColor = Color{ 10, 20, 250, 255 };
+                p.m_skin = Color{ 201, 150, 101, 255 };
+                MeshBuilder m;
+                buildPerson( m, p, FigureDetailE::NEAR );
+                auto is = [&]( size_t v, Color c )
+                { return m.colors()[v * 4] == c.r && m.colors()[v * 4 + 1] == c.g && m.colors()[v * 4 + 2] == c.b; };
+                // How far forward the cloth reaches, and the highest cloth and skin over the middle of the lap.
+                float front = 0.0f, hips = 0.0f, cloth = -1.0f, skin = -1.0f;
+                for ( size_t v = 0; v < m.vertexCount(); ++v )
+                {
+                    if ( !is( v, p.m_bottomColor ) ) continue;
+                    front = std::max( front, m.positions()[v * 3 + 2] );
+                    hips = std::max( hips, m.positions()[v * 3 + 1] );
+                }
+                for ( size_t v = 0; v < m.vertexCount(); ++v )
+                {
+                    const float x = m.positions()[v * 3], y = m.positions()[v * 3 + 1], z = m.positions()[v * 3 + 2];
+                    if ( std::abs( x ) > 0.13f || z < 0.14f || z > 0.3f || y > hips + 0.05f ) continue;
+                    if ( is( v, p.m_bottomColor ) ) cloth = std::max( cloth, y );
+                    if ( is( v, p.m_skin ) ) skin = std::max( skin, y );
+                }
+                std::printf( "      skirt %s: reaches %.2f m forward, over the lap %.2f, skin %.2f\n",
+                             ActNames[static_cast<size_t>( act )], front, cloth, skin );
+                over = over && front > 0.28f && cloth > skin;
+            }
+            check( over, "a sitting person's skirt follows the thighs" );
+        }
+        {   // The new loads and looks stay light.
+            size_t worst = 0, sum = 0, n = 0;
+            for ( CarryE load : { CarryE::CAMERA, CarryE::TOOL, CarryE::PRAM, CarryE::DOG } )
+                for ( HairE style : { HairE::AFRO, HairE::BRAIDS, HairE::DREADS, HairE::PLAITS } )
+                {
+                    LookContext ctx;
+                    Look        look = pickLook( ctx, hash64( 99 + n ) );
+                    look.m_carry = load;
+                    look.m_style = style;
+                    look.m_beard = BeardE::FULL;
+                    look.m_glasses = GlassesE::GLASSES;
+                    look.m_head = HeadE::HARDHAT;
+                    MeshBuilder nr, baked;
+                    buildFigure( look, nr, FigureDetailE::NEAR );
+                    buildFigure( look, baked, FigureDetailE::BAKED );
+                    worst = std::max( worst, nr.triangleCount() );
+                    sum += baked.triangleCount(), ++n;
+                }
+            std::printf( "      with the heaviest loads and hair: up close max %zu, baked mean %zu\n", worst, sum / n );
+            check( worst <= 2300 && sum / n <= 700, "the new loads and hair stay within bounds" );
+        }
         bool everyday = true;
         for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f ) everyday = everyday && peopleEveryday( static_cast<FleetE>( f ) ) > 0;
         check( everyday, "every region of the world has everyday clothes" );
@@ -1680,6 +1764,7 @@ int main()
                         groups[8 + d].add( mb.triangleCount() );
                     }
                 }
+            check( groups[9].m_sum / std::max<size_t>( 1, groups[9].m_n ) <= 430, "figures built into the scenery average at most 430 triangles" );
             bool within = true;
             for ( const Group &g : groups )
             {

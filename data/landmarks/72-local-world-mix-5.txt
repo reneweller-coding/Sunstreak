@@ -99,7 +99,7 @@ shape LAWN_BOWLS
     # A bowling green: a perfectly flat square of short grass, players in white rolling dark bowls towards the jack, a clubhouse with a veranda.
     box -6 0.03 0 5 0.03 6 4AAA4A
 repeat 4 0 0 3
-person -2 0 -4.5 180 stand elder top shirt F2F2F2 bottom trousers F2F2F2 hat hat F2F2F2 shoe E8E0D0
+person -2 0 -4.5 180 stand elder top shirt F2F2F2 bottom trousers F2F2F2 hat hat F2F2F2 shoe E8E0D0 uniform
     repeat 6 0.8 0 0.6
     blob -9 0.08 -1.5 0.07 0.06 0.07 2A2A3A
     blob -4 0.04 0.5 0.03 0.03 0.03 F2F2F2
@@ -443,25 +443,25 @@ shape WHIRLING_DERVISHES
     home TURKEY, SUDAN | 0.002 2 15 | town free
     # Whirling dervishes turning on a square: tall felt hats and white skirts flared out like bells, arms raised, musicians sitting to one side.
     repeat 3 0 0 0.8
-person -2 0 -1 0 kneel man full robe 2A2A2A hat fez 8A6A48
+person -2 0 -1 0 kneel man full robe 2A2A2A hat fez 8A6A48 uniform
     part turn 0 0 -2.25 0 1 0 28
     cyl 0 0 -2.25 0.55 0.15 0.9 14 F2F2F2
-person 0 0 -2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 -2.5 hand 0.05 0.95 -2.0
+person 0 0 -2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 -2.5 hand 0.05 0.95 -2.0 uniform
     cyl 0 1.68 -2.25 0.09 0.07 0.3 8 8A6A48
     end
     part turn 0 0 -0.75 0 1 0 32
     cyl 0 0 -0.75 0.55 0.15 0.9 14 F2F2F2
-person 0 0 -0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 -1.0 hand 0.05 0.95 -0.5
+person 0 0 -0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 -1.0 hand 0.05 0.95 -0.5 uniform
     cyl 0 1.68 -0.75 0.09 0.07 0.3 8 8A6A48
     end
     part turn 0 0 0.75 0 1 0 36
     cyl 0 0 0.75 0.55 0.15 0.9 14 F2F2F2
-person 0 0 0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 0.5 hand 0.05 0.95 1.0
+person 0 0 0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 0.5 hand 0.05 0.95 1.0 uniform
     cyl 0 1.68 0.75 0.09 0.07 0.3 8 8A6A48
     end
     part turn 0 0 2.25 0 1 0 40
     cyl 0 0 2.25 0.55 0.15 0.9 14 F2F2F2
-person 0 0 2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 2.0 hand 0.05 0.95 2.5
+person 0 0 2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 2.0 hand 0.05 0.95 2.5 uniform
     cyl 0 1.68 2.25 0.09 0.07 0.3 8 8A6A48
     end
 
@@ -530,7 +530,7 @@ shape CANDOMBE_DRUMMERS
     home URUGUAY | 0.002 1 10 | town
     # Candombe drummers parading down the street: a row of men with tall barrel drums slung from their shoulders, flags waving over them.
 repeat 5 0 0 1.2
-person 0.3 0 -2.4 0 drum man top shirt F2F2F2 bottom trousers F2F2F2 skin 4A3020 hat hat C82A2A hand 0.55 1.25 -2.3 hand 0.55 1.25 -2.5
+person 0.3 0 -2.4 0 drum man top shirt F2F2F2 bottom trousers F2F2F2 skin 4A3020 hat hat C82A2A hand 0.55 1.25 -2.3 hand 0.55 1.25 -2.5 uniform
     repeat 5 0 0 1.2
     cyl 0.55 0.5 -2.4 0.16 0.18 0.75 10 C8803A
     repeat 5 0 0 1.2
