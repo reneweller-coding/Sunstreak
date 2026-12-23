@@ -52,6 +52,8 @@ shape LONDON_TERRACE
     repeat 5 0.6 0 0
     cyl -0.7 18.8 2.25 0.14 0.11 0.55 6 B8623E
     windows -6 4 2.5 0 -1 5 11
+    windows 4 4 2.5 -1 0 8 11.0 0.2
+    windows -4 4 -2.5 1 0 8 11.0 0.2
 
 shape LONDON_STUCCO
     # The white stucco terrace of the finer squares: a deep balcony on the first floor, tall French windows with
@@ -76,6 +78,8 @@ shape LONDON_STUCCO
     repeat 4 0.6 0 0
     cyl -1.9 19.3 2.25 0.14 0.11 0.5 6 B8623E
     windows -6 4 2.5 0 -1 5 11
+    windows 4 4 2.5 -1 0 8 12.0 0.2
+    windows -4 4 -2.5 1 0 8 12.0 0.2
 
 shape GEORGIAN_BRICK
     # A Georgian front of the country towns of the British Isles: red brick, white sashes under flat brick arches, a
@@ -100,6 +104,8 @@ shape GEORGIAN_BRICK
     repeat 2 0 0 4.4
     quad 5.1 11.55 -1.55 5.1 11.55 -2.85 3.6 12.1 -2.85 3.6 12.1 -1.55 B:0.7
     windows -6 3.5 5 0 -1 10 6
+    windows 4 4 5 -1 0 8 5.8 0.2
+    windows -4 4 -5 1 0 8 5.8 0.2
 
 # --- The Netherlands and Flanders --------------------------------------------
 
@@ -127,6 +133,8 @@ shape AMSTERDAM_STEP
     tri -6 13.2 -2.5 -6 13.2 2.5 -6 16.0 0 A:0.8
     box -2 15.9 1.2 0.35 0.9 0.35 A:0.7
     windows -6 4 2.5 0 -1 5 9
+    windows 4 4 2.5 -1 0 8 9.2 0.2
+    windows -4 4 -2.5 1 0 8 9.2 0.2
 
 shape AMSTERDAM_NECK
     # A neck gable: a narrow raised neck between two white stone scrolls, a little pediment on top.
@@ -148,6 +156,8 @@ shape AMSTERDAM_NECK
     tri -6 14.4 -2.5 -6 14.4 2.5 -6 17.2 0 A:0.8
     box -2.5 17.1 -1.2 0.35 0.9 0.35 A:0.7
     windows -6 4 2.5 0 -1 5 10
+    windows 4 4 2.5 -1 0 8 10.4 0.2
+    windows -4 4 -2.5 1 0 8 10.4 0.2
 
 shape AMSTERDAM_BELL
     # A bell gable: its sides swing in like a bell's and end in a rounded stone crown.
@@ -170,6 +180,8 @@ shape AMSTERDAM_BELL
     tri -6 12.0 -2.5 -6 12.0 2.5 -6 15.0 0 A:0.8
     box -1 15.0 -1.2 0.35 0.9 0.35 A:0.7
     windows -6 4 2.5 0 -1 5 8
+    windows 4 4 2.5 -1 0 8 8.0 0.2
+    windows -4 4 -2.5 1 0 8 8.0 0.2
 
 # --- Berlin ------------------------------------------------------------------
 
@@ -203,6 +215,8 @@ shape BERLIN_ALTBAU
     mirror
     box -1.5 23 3.8 0.9 0.8 0.3 A:0.7
     windows -6 4 5 0 -1 10 14.5
+    windows 4 4 5 -1 0 8 14.8 0.2
+    windows -4 4 -5 1 0 8 14.8 0.2
 
 shape BERLIN_BALCONIES
     # Another of the period: two stacks of deep balconies with solid plaster parapets, flower boxes, a rounded gable
@@ -224,7 +238,8 @@ shape BERLIN_BALCONIES
     box 6.14 7.85 0 0.16 0.14 5 A:1.15
     box 6.35 18.15 0 0.42 0.28 5 A:1.15
     box 5.9 19.2 0 0.14 0.85 1.8 A
-    dome 5.9 20.0 0 1.5 1.1 A
+    tbox 5.9 20.0 0 0.14 1.5  5.9 20.66 0 0.14 1.12 A
+    tbox 5.9 20.66 0 0.14 1.12  5.9 21.10 0 0.14 0.38 A
     box 6.03 19.2 0 0.02 0.4 0.55 C lit
     tbox 0 18.2 0 5.8 5 -0.5 21.6 0 2.6 5 B
     mirror
@@ -234,6 +249,8 @@ shape BERLIN_BALCONIES
     mirror
     box -1.5 22 4 0.9 0.9 0.3 A:0.7
     windows -6 4 5 0 -1 10 14
+    windows 4 4 5 -1 0 8 14.0 0.2
+    windows -4 4 -5 1 0 8 14.0 0.2
 
 # --- Rome and Bologna --------------------------------------------------------
 
@@ -260,6 +277,8 @@ shape ROME_PALAZZO
     cyl -2 17 3.4 0.02 0.02 2.6 3 40403C
     tube -2 19.4 2.9 -2 19.4 3.9 0.02 3 40403C
     windows -6 4 5 0 -1 10 12
+    windows 4 4 5 -1 0 8 12.0 0.2
+    windows -4 4 -5 1 0 8 12.0 0.2
 
 shape ROME_TERRACE
     # A lower neighbour: ochre plaster, shutters half open, a roof terrace with a parapet, a pergola and pots of
@@ -283,6 +302,8 @@ shape ROME_TERRACE
     box -3 14.2 -2.6 1.8 1.4 2 A:0.9
     hip -3 15.6 -2.6 1.8 2 0.9 0.35 B
     windows -6 4 5 0 -1 10 8.5
+    windows 4 4 5 -1 0 8 8.8 0.2
+    windows -4 4 -5 1 0 8 8.8 0.2
 
 shape BOLOGNA_PORTICO
     # A house of Bologna: the upper floors step out over the pavement on a row of round arches, deep red plaster,
@@ -343,6 +364,8 @@ shape EIXAMPLE_HOUSE
     box -2 21.3 2 1.4 0.9 1.4 A:0.9
     box -3 21.0 -2.5 1 0.6 1 C8B090
     windows -6 4 5 0 -1 10 16
+    windows 4 4 5 -1 0 8 16.4 0.2
+    windows -4 4 -5 1 0 8 16.4 0.2
 
 shape EIXAMPLE_TRIBUNE
     # Its neighbour: a stack of rounded galleries up one corner of the front, balconies one by one beside it, a tiled
@@ -369,6 +392,8 @@ shape EIXAMPLE_TRIBUNE
     box 5.9 20.75 -1.2 0.18 0.28 0.3 A:1.1
     box -2 20.2 2 1.4 0.9 1.4 A:0.9
     windows -6 4 5 0 -1 10 15
+    windows 4 4 5 -1 0 8 15.4 0.2
+    windows -4 4 -5 1 0 8 15.4 0.2
 
 # --- Saint Petersburg and Kazan ----------------------------------------------
 
@@ -396,6 +421,8 @@ shape PETERSBURG_CLASSIC
     repeat 3 0 0 5.4
     box 1 17.1 -5.4 0.35 0.7 0.35 F6F4EC
     windows -6 4 7.5 0 -1 15 10.5
+    windows 4 4 7.5 -1 0 8 10.8 0.2
+    windows -4 4 -7.5 1 0 8 10.8 0.2
 
 shape PETERSBURG_LONG
     # A plainer neighbour: banded lower storey, window pediments on the main floor, a row of white half-columns over
@@ -419,6 +446,8 @@ shape PETERSBURG_LONG
     repeat 3 0 0 5.4
     box 0 17.8 -5.4 0.35 0.7 0.35 F6F4EC
     windows -6 4 7.5 0 -1 15 11
+    windows 4 4 7.5 -1 0 8 11.6 0.2
+    windows -4 4 -7.5 1 0 8 11.6 0.2
 
 # --- Paris again, and the Cote d'Azur ----------------------------------------
 
@@ -517,6 +546,8 @@ shape FLEMISH_GABLE
     tri -6 10.8 -2.5 -6 10.8 2.5 -6 14.8 0 A:0.8
     box -2 14.6 -1.2 0.35 1.0 0.35 A:0.7
     windows -6 4 2.5 0 -1 5 7
+    windows 4 4 2.5 -1 0 8 6.8 0.2
+    windows -4 4 -2.5 1 0 8 6.8 0.2
 
 shape HAMBURG_KONTOR
     # A house of red brick as Hamburg and Bremen build them: tall piers running up the front, white windows between,
@@ -538,6 +569,8 @@ shape HAMBURG_KONTOR
     tbox 0 18 0 5.7 5 0 22.2 0 0.8 5 5C8C7A
     box -2 22 3.4 0.4 1.0 0.4 A:0.8
     windows -6 4 5 0 -1 10 13.6
+    windows 4 4 5 -1 0 8 14.0 0.2
+    windows -4 4 -5 1 0 8 14.0 0.2
 
 shape BREMEN_GABLE
     # A narrow old merchant's house of the Hanse: dark red brick, white frames, a tall pointed gable with three white
@@ -557,6 +590,8 @@ shape BREMEN_GABLE
     quad 6.0 12.4 -2.5 -6 12.4 -2.5 -6 17.4 0 6.0 17.4 0 B
     tri -6 12.4 -2.5 -6 12.4 2.5 -6 17.4 0 A:0.8
     windows -6 4 2.5 0 -1 5 8
+    windows 4 4 2.5 -1 0 8 8.4 0.2
+    windows -4 4 -2.5 1 0 8 8.4 0.2
 
 shape COLOGNE_GABLE
     # A narrow house of Cologne's old town: bright plaster, white windows with green shutters, a curved gable and a
@@ -566,7 +601,8 @@ shape COLOGNE_GABLE
     box 6.12 11.2 0 0.14 0.12 2.5 FAF8F0
     tbox 5.9 11.3 0 0.12 2.45  5.9 12.3 0 0.12 1.5 A
     tbox 5.9 12.3 0 0.12 1.5  5.9 13.8 0 0.12 1.2 A
-    dome 5.9 13.8 0 1.2 0.8 A
+    tbox 5.9 13.8 0 0.14 1.2  5.9 14.28 0 0.14 0.90 A
+    tbox 5.9 14.28 0 0.14 0.90  5.9 14.60 0 0.14 0.30 A
     mirror
     quad 6.06 11.3 2.45 6.06 12.3 1.5 6.06 12.5 1.5 6.06 11.55 2.45 FAF8F0
     mirror
@@ -577,6 +613,8 @@ shape COLOGNE_GABLE
     tri -6 11.2 -2.5 -6 11.2 2.5 -6 14.2 0 A:0.8
     box -2 14 1.2 0.3 0.8 0.3 7A4434
     windows -6 4 2.5 0 -1 5 7.4
+    windows 4 4 2.5 -1 0 8 7.2 0.2
+    windows -4 4 -2.5 1 0 8 7.2 0.2
 
 shape COLOGNE_POINTED
     # Its neighbour: a plain steep gable to the street with dark timber under the eaves and a little window in it.
@@ -592,6 +630,8 @@ shape COLOGNE_POINTED
     tri -6 10 -2.5 -6 10 2.5 -6 14.7 0 A:0.8
     box -2 14.2 -1.2 0.3 0.8 0.3 7A4434
     windows -6 4 2.5 0 -1 5 6
+    windows 4 4 2.5 -1 0 8 6.0 0.2
+    windows -4 4 -2.5 1 0 8 6.0 0.2
 
 # --- Stockholm and Helsinki --------------------------------------------------
 
@@ -614,6 +654,8 @@ shape STOCKHOLM_HOUSE
     repeat 2 0 0 5.6
     box -1 20.2 -2.8 0.55 0.8 0.3 2A2A2C
     windows -6 4 5 0 -1 10 12.4
+    windows 4 4 5 -1 0 8 12.4 0.2
+    windows -4 4 -5 1 0 8 12.4 0.2
 
 shape HELSINKI_HOUSE
     # A house of Helsinki: granite below, pale plaster above, a tall bay with its own pointed roof in the national
@@ -631,6 +673,8 @@ shape HELSINKI_HOUSE
     casements 6.02 4.3 -5 0 1 6.2 1.9 4 1 0.7 1.2 E8E4D8 lit 0.3
     box -1 20.4 -3.2 0.5 0.9 0.35 7A4A38
     windows -6 4 5 0 -1 10 13
+    windows 4 4 5 -1 0 8 13.2 0.2
+    windows -4 4 -5 1 0 8 13.2 0.2
 
 # --- Venice, the Ligurian and Amalfi coasts ----------------------------------
 
@@ -665,6 +709,8 @@ shape VENICE_PALAZZO
     mirror
     cyl 2.5 19.1 3.4 0.8 0.8 0.15 8 B
     windows -6 4 5 0 -1 10 11
+    windows 4 4 5 -1 0 8 11.2 0.2
+    windows -4 4 -5 1 0 8 11.2 0.2
 
 shape LIGURIA_TALL
     # A tall narrow house of the Ligurian coast: pastel plaster, green shutters, painted white window frames, washing
@@ -684,6 +730,8 @@ shape LIGURIA_TALL
     box 6.4 10.1 2.2 0.4 0.04 0.04 404040
     box -2 18.3 1.2 0.3 0.7 0.3 A:0.85
     windows -6 4 2.5 0 -1 5 12
+    windows 4 4 2.5 -1 0 8 12.4 0.2
+    windows -4 4 -2.5 1 0 8 12.4 0.2
 
 shape LIGURIA_TERRACE
     # Its neighbour, lower: a flat roof terrace with a parapet, a small balcony with flower pots, louvred shutters.
@@ -700,6 +748,8 @@ shape LIGURIA_TERRACE
     box -2 14.6 -0.9 1.6 1.2 1.4 A:0.9
     hip -2 15.8 -0.9 1.6 1.4 0.6 0.25 B
     windows -6 4 2.5 0 -1 5 9
+    windows 4 4 2.5 -1 0 8 9.4 0.2
+    windows -4 4 -2.5 1 0 8 9.4 0.2
 
 # --- Spain and Portugal ------------------------------------------------------
 
@@ -734,6 +784,8 @@ shape MADRID_HOUSE
     mirror
     box 5.12 18.3 2.6 0.02 0.36 0.38 C lit
     windows -6 4 5 0 -1 10 13
+    windows 4 4 5 -1 0 8 13.2 0.2
+    windows -4 4 -5 1 0 8 13.2 0.2
 
 shape ANDALUSIAN_HOUSE
     # A white house of Andalusia: windows behind black iron grilles, pots of geraniums on the wall, a band of tiles
@@ -768,6 +820,10 @@ shape LISBON_AZULEJO
     quad 6.02 4.5 -0.9 6.02 5.0 -1.35 6.02 5.5 -0.9 6.02 5.0 -0.45 3A5C98
     repeat 10 0 1.2 0
     quad 6.02 4.3 -0.25 6.02 4.55 -0.5 6.02 4.8 -0.25 6.02 4.55 0 3A5C98
+    repeat 9 0 1.2 0
+    quad 6.02 4.5 2.14 6.02 5.0 1.86 6.02 5.5 2.14 6.02 5.0 2.42 3A5C98
+    repeat 9 0 1.2 0
+    quad 6.02 4.5 -2.02 6.02 5.0 -2.30 6.02 5.5 -2.02 6.02 5.0 -1.74 3A5C98
     box 6.08 4.4 -2.38 0.09 11.5 0.12 E4DCC8
     box 6.35 8.1 0 0.38 0.08 2.3 E4DCC8
     railing 6.7 8.15 -2.3 0 1 4.6 0.95 22352E 16
@@ -780,6 +836,8 @@ shape LISBON_AZULEJO
     box 4.92 17.3 0 0.02 0.42 0.5 C lit
     hip 4 17.9 0 0.9 0.75 0.55 0.15 B
     windows -6 4 2.5 0 -1 5 11
+    windows 4 4 2.5 -1 0 8 12.0 0.2
+    windows -4 4 -2.5 1 0 8 12.0 0.2
 
 shape LISBON_PLAIN
     # Its neighbour of painted plaster: white frames, two thin balconies, a stone cornice and a roof of red tiles with
@@ -797,6 +855,8 @@ shape LISBON_PLAIN
     tri -6 14 2.5 6 14 2.5 0 16.8 2.5 A:0.9
     box -2 16 1.5 0.3 0.9 0.3 FAF6EA
     windows -6 4 2.5 0 -1 5 9
+    windows 4 4 2.5 -1 0 8 10.0 0.2
+    windows -4 4 -2.5 1 0 8 10.0 0.2
 
 # --- Greece ------------------------------------------------------------------
 
@@ -834,7 +894,9 @@ shape CYCLADIC_HOUSE
     casements 3.5 2.9 -4.5 0 1 7 1.9 2 1 0.8 1.1 2E64B0 lit 0.3
     box 0 5.35 -1 3.55 0.18 3.55 F8F6F0
     box -0.8 6.3 -2.4 2.2 0.8 1.9 F8F6F0
-    dome -0.8 7.1 -2.4 1.75 1.3 A
+    cyl -0.8 7.1 -2.4 1.75 1.49 0.59 10 A
+    cyl -0.8 7.68 -2.4 1.49 0.88 0.45 10 A
+    cyl -0.8 8.14 -2.4 0.88 0.08 0.26 10 A
     tube -2.2 5.6 0.9 2.6 5.6 0.9 1.35 10 F8F6F0
     cyl 2.3 3.6 3.4 0.3 0.3 0.6 8 F8F6F0
     box 0.5 3.75 3.6 3.05 0.14 1.45 F4F1E8
@@ -868,6 +930,8 @@ shape BALKAN_STONE
     mirror
     hip -1.2 12.67 2.8 0.35 0.35 0.35 0.05 B
     casements -5 1 5 0 -1 10 7.4 3 2 0.7 1.0 E8E4D8 lit 0.3
+    windows 4 4 5 -1 0 8 5.2 0.2
+    windows -4 4 -5 1 0 8 5.2 0.2
 
 shape OHRID_HOUSE
     # A house of Ohrid: a white upper floor of wood and plaster jutting out over the lower one on slanting brackets,
@@ -929,6 +993,8 @@ shape ISTANBUL_CONCRETE
     dome 3.6 18.4 1.2 0.6 0.2 D8D8D4
     box 3.6 17.9 1.2 0.04 0.5 0.04 606060
     windows -6 4 2.5 0 -1 5 13
+    windows 4 4 2.5 -1 0 8 13.2 0.2
+    windows -4 4 -2.5 1 0 8 13.2 0.2
 
 # --- Villages of the continent -----------------------------------------------
 
@@ -997,6 +1063,8 @@ shape VALLETTA_HOUSE
     box -5.8 16.3 0 0.2 0.55 5 A
     box -2 16.7 2 1.4 1.1 1.4 A:0.92
     windows -6 4 5 0 -1 10 11
+    windows 4 4 5 -1 0 8 11.6 0.2
+    windows -4 4 -5 1 0 8 11.6 0.2
 
 # --- Moscow ------------------------------------------------------------------
 
@@ -1031,3 +1099,5 @@ shape MOSCOW_STALIN
     tbox 2 38.4 0 1.6 1.4 2 40.4 0 0.8 0.7 A:0.9
     spire 2 40.4 0 0.6 5.5 8 B89848
     windows -6 4 7.5 0 -1 15 23
+    windows 4 4 7.5 -1 0 8 24.0 0.2
+    windows -4 4 -7.5 1 0 8 24.0 0.2
