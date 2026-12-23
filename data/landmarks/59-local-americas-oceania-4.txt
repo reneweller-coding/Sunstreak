@@ -34,14 +34,9 @@ shape ASPEN_GROVE
 shape RING_NECKED_PHEASANTS
     home USA:SOUTH DAKOTA, USA:NORTH DAKOTA, USA:IOWA, USA:NEBRASKA, ENGLAND, HUNGARY, CHINA:SHAANXI, CHINA:HEBEI, CZECHIA, DENMARK, NEW ZEALAND:CANTERBURY | 0.006 2 30 | country free
     # Pheasants at the field edge: a cock with a copper body, green head, red face patch and long barred tail, two brown hens beside him.
-    blob 0 0.3 0 0.13 0.13 0.25 B8602A
-    blob 0 0.5 0.2 0.06 0.08 0.07 2A6A4A
-    blob 0.03 0.52 0.25 0.02 0.03 0.03 C82A2A
-    tube 0 0.32 -0.2 0 0.4 -0.8 0.03 3 9A6A3A
+    animal pheasant 0 0 0 90 stand scale 1.3
     repeat 2 0.6 0 0.8
-    blob 0.8 0.25 0.5 0.11 0.11 0.2 9A7A50
-    repeat 2 0.6 0 0.8
-    tube 0.8 0.28 0.3 0.8 0.33 0.0 0.025 3 9A7A50
+    animal pheasant 0.8 0 0.5 90 graze scale 1.3 coat 9A7A50
     repeat 6 0 0 1
     blob -1.5 0.6 -2.5 0.3 0.6 0.4 C8B060 0.5
 
@@ -83,23 +78,9 @@ shape WILD_MUSTANGS
     home USA:NEVADA, USA:WYOMING, USA:UTAH, USA:OREGON, USA:MONTANA, AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:VICTORIA, AUSTRALIA:NORTHERN TERRITORY, AUSTRALIA:QUEENSLAND | 0.004 8 60 | country free
     # A band of wild horses on the sagebrush flats: bay, grey and pinto horses with long manes, a stallion standing guard.
     repeat 4 1.5 0 1.8
-    blob -2 1.3 -3 0.3 0.4 0.85 7A4A2A
-    repeat 4 1.5 0 1.8
-    tube -2 1.55 -2.3 -2 2.05 -2 0.13 5 7A4A2A
-    repeat 4 1.5 0 1.8
-    blob -2 2.0 -1.75 0.12 0.14 0.3 7A4A2A
-    repeat 4 1.5 0 1.8
-    tube -1.83 1.05 -2.4 -1.83 0 -2.4 0.06 4 7A4A2A
-    repeat 4 1.5 0 1.8
-    tube -2.17 1.05 -2.4 -2.17 0 -2.4 0.06 4 7A4A2A
-    repeat 4 1.5 0 1.8
-    tube -1.83 1.05 -3.6 -1.83 0 -3.6 0.06 4 7A4A2A
-    repeat 4 1.5 0 1.8
-    tube -2.17 1.05 -3.6 -2.17 0 -3.6 0.06 4 7A4A2A
-    repeat 4 1.5 0 1.8
-    tube -2 1.5 -3.85 -2 0.6 -4.1 0.06 3 2A1E18
-    blob -0.5 1.32 -1.2 0.32 0.36 0.6 F2EEE8
-    blob 1 1.32 0.6 0.25 0.3 0.5 3A2A1E
+    animal horse -2 0 -3 90 run scale 1.08 coat 7A4A2A
+    animal horse -0.5 0 -1.2 90 stand scale 0.81 coat F2EEE8
+    animal pony 1 0 0.6 90 stand scale 0.8 coat 3A2A1E
 
 shape FLYING_FOXES
     home AUSTRALIA:QUEENSLAND, AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:VICTORIA, INDIA, SRI LANKA, MADAGASCAR, INDONESIA, FIJI, TONGA, SAMOA | 0.004 4 40 | country free
@@ -152,20 +133,4 @@ shape DINGOES
     home AUSTRALIA | 0.004 4 40 | country free
     # A pair of dingoes trotting across the red earth: lean ginger dogs with white socks and bushy white-tipped tails.
     repeat 2 1.2 0 1.6
-    blob -0.6 0.55 -0.8 0.14 0.17 0.42 C8803A
-    repeat 2 1.2 0 1.6
-    blob -0.6 0.68 -0.3 0.09 0.1 0.16 C8803A
-    repeat 2 1.2 0 1.6
-    tube -0.55 0.75 -0.33 -0.55 0.85 -0.33 0.025 3 C8803A
-    repeat 2 1.2 0 1.6
-    tube -0.65 0.75 -0.33 -0.65 0.85 -0.33 0.025 3 C8803A
-    repeat 2 1.2 0 1.6
-    tube -0.52 0.4 -0.5 -0.52 0 -0.5 0.035 3 F2EEE2
-    repeat 2 1.2 0 1.6
-    tube -0.68 0.4 -0.5 -0.68 0 -0.5 0.035 3 F2EEE2
-    repeat 2 1.2 0 1.6
-    tube -0.52 0.4 -1.1 -0.52 0 -1.1 0.035 3 F2EEE2
-    repeat 2 1.2 0 1.6
-    tube -0.68 0.4 -1.1 -0.68 0 -1.1 0.035 3 F2EEE2
-    repeat 2 1.2 0 1.6
-    tube -0.6 0.6 -1.2 -0.6 0.5 -1.6 0.05 4 C8803A
+    animal dingo -0.6 0 -0.8 90 run scale 1.14

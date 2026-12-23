@@ -5,6 +5,7 @@
  * @author Rene Weller
  */
 #include "Achievements.h"
+#include "Animals.h"
 #include "Car.h"
 #include "Climate.h"
 #include "Crash.h"
@@ -30,6 +31,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <cctype>
 #include <cmath>
 #include <cstring>
 #include <filesystem>
@@ -3136,62 +3138,17 @@ int main()
     {   // Every person of the data shapes is a figure of the `person` word: nothing that looks like a head of skin, or
         // like a head on a body, is built from blobs outside it, but for the animals and the ornaments listed here.
         const std::pair<const char *, const char *> notPeople[] = {
-            { "OCTOPUS", "its eye knobs" },
             { "ROOFED_CRUCIFIX", "a carved figure on a cross" },
             { "ALLOTMENT_PLOT", "a garden gnome" },
-            { "TOWN_MUSICIANS", "bronze animals" },
             { "SAXON_POST_PILLAR", "a stone ornament" },
-            { "BELL_COW", "a cow" },
-            { "GOATS_ON_ROCKS", "goats" },
             { "HITCHING_POSTS", "carved posts" },
-            { "ARGAN_GOATS", "goats" },
-            { "BABOON_TROOP", "baboons" },
             { "MACUTI_HOUSE", "coconuts" },
-            { "ZEBU_CART", "oxen" },
-            { "LANGUR_MONKEYS", "monkeys" },
             { "ROADSIDE_BUDDHA", "a seated statue of its own form" },
             { "JIZO_STATUES", "small stone figures" },
-            { "TANUKI_STATUES", "raccoon dog statues" },
             { "GUARDIAN_LIONS", "stone lions" },
-            { "ALPACA_HERD", "alpacas" },
-            { "HOLSTEIN_COW", "a cow" },
-            { "PRAIRIE_DOG_TOWN", "prairie dogs" },
-            { "BLACK_BEAR", "a bear" },
-            { "MAGELLANIC_PENGUINS", "penguins" },
-            { "ANDEAN_CONDOR", "birds" },
-            { "MARINE_IGUANAS", "lizards" },
-            { "BLUE_FOOTED_BOOBIES", "birds" },
-            { "HOWLER_MONKEYS", "monkeys" },
-            { "MARAS", "animals" },
-            { "SNOW_MONKEYS", "monkeys" },
-            { "EAGLE_HUNTER", "the eagle" },
-            { "PROBOSCIS_MONKEYS", "monkeys" },
-            { "BROWN_BEAR", "a bear" },
-            { "SAIGA_ANTELOPES", "antelopes" },
-            { "VULTURE_TREE", "vultures" },
-            { "MARABOU_STORKS", "storks" },
-            { "GELADA_BABOONS", "baboons" },
-            { "MARMOTS", "marmots" },
-            { "OUTBACK_UTE", "the dog on the load" },
-            { "KOOKABURRA_ON_POST", "a bird" },
             { "KIWIFRUIT_PERGOLA", "fruit" },
-            { "STRAY_DOGS", "dogs" },
-            { "GOAT_HERD", "goats" },
-            { "DONKEYS", "donkeys" },
             { "SCARECROW", "a scarecrow" },
-            { "CHAINSAW_BEARS", "carved bears" },
-            { "STREET_CATS", "cats" },
-            { "CAPUCHIN_MONKEYS", "monkeys" },
-            { "TEMPLE_MACAQUES", "monkeys" },
             { "CUTE_BARRICADES", "painted frogs" },
-            { "BARBARY_MACAQUES", "monkeys" },
-            { "GOLDEN_MONKEYS", "monkeys" },
-            { "LYNX", "a lynx" },
-            { "SHETLAND_PONIES", "ponies" },
-            { "BALD_EAGLE", "an eagle" },
-            { "COYOTE", "a coyote" },
-            { "QUOKKA", "a quokka" },
-            { "AFRICAN_PENGUINS", "penguins" },
             { "STAND_PUMPKINS", "pumpkins" },
             { "STAND_MELONS_FR", "melons" },
         };
@@ -3272,6 +3229,154 @@ int main()
         Vector3 hands[2];
         personHands( p, hands );
         check( std::min( Vector3Distance( hands[0], at ), Vector3Distance( hands[1], at ) ) < 0.15f, "a hand reaches what it is told to" );
+    }
+    {   // ---- The animals (Animals.h) ----------------------------------------------------------------------------
+        const std::vector<std::string> kinds = animalKinds();
+        std::string                    over, floating, inside;
+        for ( const std::string &kind : kinds )
+            for ( int herd = 0; herd < 2; ++herd )
+            {
+                AnimalSpec one;
+                one.m_kind = kind;
+                one.m_herd = herd == 1;
+                MeshBuilder near, far;
+                buildAnimal( near, one, AnimalDetailE::NEAR );
+                buildAnimal( far, one, AnimalDetailE::FAR );
+                const int budget = animalBudget( one );
+                if ( near.triangleCount() == 0 || static_cast<int>( near.triangleCount() ) > budget || far.triangleCount() == 0 ||
+                     far.triangleCount() > std::max<size_t>( 110, near.triangleCount() * 45 / 100 ) )
+                    over += " " + kind + "(" + std::to_string( near.triangleCount() ) + "/" + std::to_string( far.triangleCount() ) + "/" +
+                            std::to_string( budget ) + ")";
+                // A closed skin with its faces outwards encloses a positive volume.
+                const std::vector<float> &p = near.positions();
+                double                    volume = 0.0;
+                for ( size_t i = 0; i + 8 < p.size(); i += 9 )
+                    volume += Vector3DotProduct( Vector3{ p[i], p[i + 1], p[i + 2] },
+                                                 Vector3CrossProduct( Vector3{ p[i + 3], p[i + 4], p[i + 5] },
+                                                                      Vector3{ p[i + 6], p[i + 7], p[i + 8] } ) );
+                if ( volume <= 0.0 ) inside += " " + kind;
+            }
+        if ( !over.empty() ) std::printf( "      over the budget:%s\n", over.c_str() );
+        if ( !inside.empty() ) std::printf( "      inside out:%s\n", inside.c_str() );
+        check( kinds.size() > 150 && over.empty(), "every species builds in both details within its budget" );
+        check( inside.empty(), "the skins of the animals face outwards" );
+
+        // Feet on the ground: all that walk or stand on land.
+        const std::set<std::string> swimmers = { "fish",     "yellowfish", "bluefish",     "clownfish",  "cod",       "sardine",
+                                                 "tuna",     "barracuda",  "wrasse",       "coelacanth", "mola",      "shark",
+                                                 "greatwhite", "hammerhead", "whaleshark", "tunashark",  "whale",     "blackwhale",
+                                                 "orca",     "beluga",     "narwhal",      "dolphin",    "riverdolphin", "manta",
+                                                 "seal",     "sealion",    "sealashore",   "walrus",     "dugong",    "squid",
+                                                 "octopus",  "crab",       "spidercrab",   "seapenguin" };
+        for ( const std::string &kind : kinds )
+        {
+            if ( swimmers.count( kind ) ) continue;
+            AnimalSpec one;
+            one.m_kind = kind;
+            MeshBuilder near;
+            buildAnimal( near, one, AnimalDetailE::NEAR );
+            Vector3 lo{}, hi{};
+            if ( near.bounds( lo, hi ) && std::abs( lo.y ) > 0.03f ) floating += " " + kind + "(" + std::to_string( lo.y ) + ")";
+        }
+        if ( !floating.empty() ) std::printf( "      not on the ground:%s\n", floating.c_str() );
+        check( floating.empty(), "standing animals have their feet on the ground" );
+
+        // The animals built in code stay as long and as broad as they were (traffic hits them as boxes).
+        struct Old
+        {
+            const char *m_kind;   ///< the species
+            float       m_back;   ///< as ModelsWorld.cpp places it
+            float       m_long;   ///< the length of the old mesh
+            float       m_wide;   ///< and its width
+        };
+        const Old was[] = { { "cow", 1.65f, 3.0f, 0.84f },      { "sheep", 1.05f, 1.6f, 0.72f },
+                            { "horse", 1.7f, 3.1f, 0.64f },     { "camel", 2.25f, 3.2f, 0.72f },
+                            { "elephant", 3.1f, 5.0f, 2.6f },   { "giraffe", 2.9f, 3.2f, 0.64f },
+                            { "zebra", 1.6f, 3.0f, 0.68f },     { "llama", 1.3f, 2.0f, 0.64f },
+                            { "bison", 1.95f, 3.3f, 1.1f },     { "moose", 2.2f, 3.3f, 1.8f },
+                            { "reindeer", 1.35f, 2.3f, 0.9f },  { "yak", 1.65f, 2.9f, 1.1f } };
+        std::string resized;
+        for ( const Old &o : was )
+        {
+            AnimalSpec one;
+            one.m_kind = o.m_kind;
+            one.m_pose = AnimalPoseE::WALK;
+            one.m_backHeight = o.m_back;
+            MeshBuilder near;
+            buildAnimal( near, one, AnimalDetailE::NEAR );
+            Vector3 lo{}, hi{};
+            near.bounds( lo, hi );
+            const float length = hi.z - lo.z, width = hi.x - lo.x;
+            if ( std::abs( length / o.m_long - 1.0f ) > 0.25f || width > o.m_wide * 1.5f || width < o.m_wide * 0.6f )
+            {
+                std::printf( "      %s: %.2f long (was %.2f), %.2f wide (was %.2f)\n", o.m_kind, length, o.m_long, width, o.m_wide );
+                resized += o.m_kind;
+            }
+        }
+        check( resized.empty(), "the animals on the road keep their length and width" );
+
+        // Completeness: nothing that names an animal is still two or more blobs without the word "animal".
+        const char *const words[] = {
+            "wildebeest", "springbok", "orangutan", "jaguar",  "caiman",   "wombat",   "sloth",    "longhorn", "muskie",   "camel",
+            "horse",      "cow",       "cattle",    "ox",      "oxen",     "bull",     "goat",     "sheep",    "dog",      "cat",
+            "pig",        "elephant",  "deer",      "bird",    "parrot",   "monkey",   "bear",     "fish",     "duck",     "goose",
+            "geese",      "hen",       "chicken",   "rooster", "llama",    "yak",      "buffalo",  "donkey",   "mule",     "whale",
+            "seal",       "reindeer",  "eagle",     "owl",     "swan",     "stork",    "crane",    "penguin",  "snake",    "lizard",
+            "turtle",     "frog",      "lion",      "tiger",   "wolf",     "wolves",   "fox",      "hare",     "rabbit",   "bison",
+            "moose",      "kangaroo",  "panda",     "koala",   "ibex",     "pelican",  "gull",     "heron",    "flamingo", "ostrich",
+            "emu",        "otter",     "beaver",    "squirrel", "tapir",   "pony",     "zebu",     "alpaca",   "giraffe",  "zebra",
+            "rhino",      "hippo",     "antelope",  "lynx",    "boar",     "raccoon",  "iguana",   "crab",     "lobster",  "bat",
+            "vulture",    "falcon",    "peacock",   "animal",  "herd",     "flock",    "dolphin",  "crocodile", "alligator", "lamb" };
+        // What stays as it is, each for its reason.
+        const std::pair<const char *, const char *> kept[] = {
+            { "ARTS_SCIENCES", "a museum like a whale" },       { "BLACK_BULL_BILLBOARD", "a flat silhouette" },
+            { "BARCELOS_ROOSTER", "the painted folk figure" },  { "T_PILLAR", "a carved stone" },
+            { "DRYSTONE_WALL_GRID", "walls and bushes" },       { "DALA_HORSE", "the painted wooden toy" },
+            { "FANTASY_COFFINS", "coffins" },                   { "PAINTED_MUD_HOUSE", "a painted wall" },
+            { "LOBSTER_SHACK", "buoys" },                       { "HEX_SIGN_BARN", "painted signs" },
+            { "TOTEM_POLE", "carved figures" },                 { "PARRILLA_GRILL", "meat on the fire" },
+            { "WILLYS_JEEP", "a jeep's load" },                 { "CONCH_SHELL_PILE", "shells" },
+            { "CORRUGATED_SHEEP", "made of corrugated iron" },  { "GIANT_MUSKIE", "a fibreglass fish" },
+            { "LAMB_ON_THE_CROSS", "meat on the fire" },        { "WHALE_FLUKE", "a tail in the air" },
+            { "GIANT_MANEKI_NEKO", "the beckoning cat figure" },{ "JEEPNEY", "chrome ornaments" },
+            { "SARDINE_GRILL", "fish on the grill" },           { "SPIT_ROAST_LAMB", "meat on the spit" },
+            { "FISH_SMOKEHOUSE", "smoke" },                     { "BIG_LOBSTER", "a giant ornament" },
+            { "SILO_ART", "a mural" },                          { "PINATA_STALL", "paper figures" },
+            { "FLYING_FOXES", "bats hanging head down" },       { "FISH_MARKET_TABLES", "fish on a table" },
+            { "ROCK_ART_OVERHANG", "paintings" },               { "CUTE_BARRICADES", "plastic frog barriers" },
+            { "SORGHUM_FIELD", "a scarecrow boy's field" },     { "GIANT_HANUMAN", "a god's statue" },
+            { "GIANT_SHIVA", "a god's statue" },                { "STONE_CARVING_YARD", "half carved blocks" },
+            { "LION_DANCE", "a costume" },                      { "ASADO_CROSS", "meat on the fire" },
+            { "METAL_ART_STALL", "flat metal work" },           { "KINDERGARTEN_BUS", "a bus with a face" },
+            { "TRAIN_SHINKANSEN", "a train" },                  { "STAND_SMOKED_FISH", "smoked fish" },
+            { "STAND_SPIT_ROAST", "meat on the spit" },         { "STAND_PACIFIC", "fish on a string" } };
+        std::string left;
+        for ( const DataShape &sh : dataShapes() )
+        {
+            std::string text = sh.m_name;
+            int         blobs = 0, animals = 0;
+            for ( const std::string &line : sh.m_lines )
+            {
+                const std::vector<std::string> w = splitLine( line, ' ' );
+                if ( w.empty() ) continue;
+                if ( w[0][0] == '#' ) text += " " + line;
+                if ( w[0] == "blob" ) ++blobs;
+                if ( w[0] == "animal" ) ++animals;
+            }
+            if ( blobs < 2 || animals > 0 ) continue;
+            for ( char &c : text ) c = std::isalpha( static_cast<unsigned char>( c ) ) ? static_cast<char>( std::tolower( static_cast<unsigned char>( c ) ) ) : ' ';
+            text = " " + text + " ";
+            bool names = false;
+            for ( const char *w : words )
+                for ( const char *ending : { " ", "s ", "es " } )
+                    names = names || text.find( std::string( " " ) + w + ending ) != std::string::npos;
+            if ( !names ) continue;
+            bool excused = false;
+            for ( const auto &[name, why] : kept ) excused = excused || sh.m_name == name;
+            if ( !excused ) left += " " + sh.m_name;
+        }
+        if ( !left.empty() ) std::printf( "      still blobs:%s\n", left.c_str() );
+        check( left.empty(), "no animal is left as a heap of blobs" );
     }
     if ( const char *dump = std::getenv( "SUNSTREAK_DUMP" ) )
     {

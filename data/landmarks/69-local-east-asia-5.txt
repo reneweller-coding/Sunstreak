@@ -7,9 +7,7 @@ shape GOLDEN_MONKEYS
     tube 0 3 0 1.6 4 0 0.12 4 5A4A3A
     spire 0 2 0 2 5 8 3A5A3A
     repeat 3 0.45 0.05 0
-    blob 0.5 3.5 0.3 0.2 0.25 0.18 E8A040
-    repeat 3 0.45 0.05 0
-    blob 0.55 3.85 0.38 0.08 0.08 0.06 8AB0D8
+    animal goldenmonkey 0.5 3.25 0.3 90 sit scale 0.75 coat E8A040
 
 shape RAISIN_DRYING_HOUSE
     home CHINA:XINJIANG | 0.005 3 25 | country
@@ -184,9 +182,7 @@ shape ROOSTER_TEEPEES
     repeat 6 0 0 1.5
     quad 0 0.8 -4.0 -0.8 0.8 -4.0 -0.8 0 -4.5 0 0 -4.5 B8A060
     repeat 6 0 0 1.5
-    blob 0.5 0.3 -4 0.12 0.15 0.18 C8501E
-    repeat 6 0 0 1.5
-    blob 0.5 0.47 -3.85 0.06 0.08 0.06 C82A2A
+    animal rooster 0.5 0 -4 90 stand coat C8501E
 
 shape CAO_DAI_TEMPLE
     home VIETNAM | 0.002 8 50 | country

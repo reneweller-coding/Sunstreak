@@ -108,16 +108,9 @@ shape GOATS_ON_ROCKS
     # A few goats on a heap of rocks, brown, black and white.
     blob 0 0.6 0 2 1.0 2 9A9488 0.4
     blob 1.4 0.8 1.6 1.2 0.6 1.0 8A8478 0.4
-    blob 0.3 1.95 0.2 0.15 0.18 0.32 6A4A30
-    blob 0.3 2.15 0.55 0.08 0.1 0.12 6A4A30
-    tube 0.3 2.2 0.55 0.33 2.42 0.45 0.02 3 4A4A40
-    mirror
-    mirrorx
-    tube 0.4 1.85 0.2 0.4 1.6 0.2 0.03 3 6A4A30
-    blob -0.9 1.6 -0.6 0.15 0.18 0.32 1E1E1E
-    blob -0.9 1.8 -0.25 0.08 0.1 0.12 1E1E1E
-    blob 2 1.45 1.5 0.15 0.18 0.32 F2F2EE
-    blob 2 1.65 1.85 0.08 0.1 0.12 F2F2EE
+    animal goat 0.3 1.55 0.2 90 stand scale 0.75 coat 6A4A30
+    animal goat -0.9 1.2 -0.6 90 stand scale 0.75 coat 1E1E1E
+    animal goat 2 1.05 1.5 90 stand scale 0.75 coat F2F2EE
 
 shape ROOFTOP_SOLAR_HEATERS
     home GREECE, CYPRUS, TURKEY, ISRAEL, PALESTINE, JORDAN, LEBANON, CHINA | 0.004 6 50 | town

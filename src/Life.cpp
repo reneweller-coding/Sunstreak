@@ -5,6 +5,7 @@
  */
 #include "Life.h"
 
+#include "Animals.h"
 #include "Data.h"
 #include "MathUtil.h"
 #include "Models.h"
@@ -1400,14 +1401,12 @@ MeshBuilder boatProto( Color hull )
  */
 MeshBuilder henProto( Color c, bool peck )
 {
+    AnimalSpec hen;
+    hen.m_kind = "hen";
+    hen.m_pose = peck ? AnimalPoseE::GRAZE : AnimalPoseE::STAND;
+    hen.m_coat = c;
     MeshBuilder m;
-    m.blob( Vector3{ 0.0f, 0.2f, 0.0f }, Vector3{ 0.09f, 0.1f, 0.14f }, c, 3, 0.05f );
-    const float hy = peck ? 0.16f : 0.34f, hz = peck ? 0.2f : 0.13f;
-    m.blob( Vector3{ 0.0f, hy, hz }, Vector3{ 0.045f, 0.045f, 0.05f }, c, 4, 0.0f );
-    m.tri( Vector3{ -0.02f, hy, hz + 0.04f }, Vector3{ 0.02f, hy, hz + 0.04f }, Vector3{ 0.0f, hy - 0.02f, hz + 0.09f }, rgb( 230, 170, 40 ) );
-    m.box( Vector3{ 0.0f, hy + 0.05f, hz }, Vector3{ 0.008f, 0.025f, 0.03f }, rgb( 200, 40, 40 ) );
-    m.tri( Vector3{ -0.05f, 0.2f, -0.12f }, Vector3{ 0.05f, 0.2f, -0.12f }, Vector3{ 0.0f, 0.34f, -0.24f }, scaleColor( c, 0.6f ) );
-    for ( float sx : { -0.03f, 0.03f } ) m.tube( Vector3{ sx, 0.0f, 0.0f }, Vector3{ sx, 0.12f, 0.0f }, 0.008f, 3, rgb( 220, 160, 50 ) );
+    buildAnimal( m, hen );
     return m;
 }
 
@@ -1419,20 +1418,13 @@ MeshBuilder henProto( Color c, bool peck )
  */
 MeshBuilder dogProto( Color c, bool lying )
 {
+    AnimalSpec dog;
+    dog.m_kind = "dog";
+    dog.m_pose = lying ? AnimalPoseE::LIE : AnimalPoseE::STAND;
+    dog.m_coat = c;
+    dog.m_scale = 0.9f;
     MeshBuilder m;
-    const float h = lying ? 0.17f : 0.36f;
-    m.box( Vector3{ 0.0f, h, 0.0f }, Vector3{ 0.13f, lying ? 0.12f : 0.14f, 0.32f }, c );
-    m.box( Vector3{ 0.0f, h + ( lying ? 0.0f : 0.2f ), 0.4f }, Vector3{ 0.09f, 0.09f, 0.11f }, c );
-    m.box( Vector3{ 0.0f, h + ( lying ? -0.03f : 0.17f ), 0.53f }, Vector3{ 0.05f, 0.04f, 0.07f }, scaleColor( c, 0.85f ) );
-    for ( float sx : { -0.07f, 0.07f } )
-        m.tri( Vector3{ sx, h + ( lying ? 0.1f : 0.3f ), 0.38f }, Vector3{ sx * 1.6f, h + ( lying ? 0.0f : 0.2f ), 0.36f },
-               Vector3{ sx * 1.2f, h + ( lying ? 0.02f : 0.22f ), 0.44f }, scaleColor( c, 0.6f ) );
-    m.tube( Vector3{ 0.0f, h + 0.05f, -0.3f }, Vector3{ 0.0f, h + ( lying ? 0.0f : 0.2f ), -0.5f }, 0.025f, 4, c );
-    if ( lying )
-        for ( float sx : { -0.08f, 0.08f } ) m.box( Vector3{ sx, 0.05f, 0.5f }, Vector3{ 0.035f, 0.04f, 0.1f }, c );
-    else
-        for ( float sx : { -0.08f, 0.08f } )
-            for ( float sz : { -0.24f, 0.26f } ) m.tube( Vector3{ sx, 0.0f, sz }, Vector3{ sx, 0.3f, sz }, 0.03f, 4, scaleColor( c, 0.85f ) );
+    buildAnimal( m, dog );
     return m;
 }
 
@@ -1446,13 +1438,11 @@ MeshBuilder nestProto( uint64_t seed )
     MeshBuilder m;
     m.cylinder( Vector3{ 0.0f, -0.05f, 0.0f }, 0.75f, 0.6f, 0.45f, 8, rgb( 112, 84, 56 ) );
     m.cylinder( Vector3{ 0.0f, 0.38f, 0.0f }, 0.62f, 0.5f, 0.1f, 8, rgb( 138, 108, 70 ) );
-    const Color white = { 240, 240, 236, 255 }, red = { 214, 70, 50, 255 };
-    m.blob( Vector3{ 0.0f, 0.95f, 0.0f }, Vector3{ 0.18f, 0.2f, 0.34f }, white, static_cast<unsigned>( seed ), 0.05f );
-    m.box( Vector3{ 0.0f, 0.95f, -0.22f }, Vector3{ 0.17f, 0.12f, 0.16f }, Color{ 30, 30, 34, 255 } );
-    m.tube( Vector3{ 0.0f, 1.0f, 0.25f }, Vector3{ 0.0f, 1.35f, 0.35f }, 0.04f, 4, white );
-    m.blob( Vector3{ 0.0f, 1.4f, 0.37f }, Vector3{ 0.06f, 0.06f, 0.07f }, white, 3, 0.0f );
-    m.tube( Vector3{ 0.0f, 1.4f, 0.4f }, Vector3{ 0.0f, 1.36f, 0.78f }, 0.022f, 4, red );
-    for ( float sx : { -0.07f, 0.07f } ) m.tube( Vector3{ sx, 0.4f, 0.0f }, Vector3{ sx, 0.8f, 0.0f }, 0.014f, 3, red );
+    AnimalSpec stork;
+    stork.m_kind = "stork";
+    stork.m_pos = Vector3{ 0.0f, 0.43f, 0.0f };
+    stork.m_key = seed;
+    buildAnimal( m, stork );
     return m;
 }
 
@@ -2909,10 +2899,22 @@ void shepherd( Stage &s, const LifeScene &sc )
     else if ( sc.m_option == "horse" )
         kind = PropKindE::HORSE, count = 4;
     else if ( sc.m_option == "goat" )
-        count = 9, size = 0.8f;
+        count = 9;
+    MeshBuilder goats[3];   // goats are no prop: standing, grazing and walking ones of their own
+    if ( sc.m_option == "goat" )
+        for ( int k = 0; k < 3; ++k )
+        {
+            AnimalSpec goat;
+            goat.m_kind = "goat";
+            goat.m_pose = k == 0 ? AnimalPoseE::STAND : k == 1 ? AnimalPoseE::GRAZE : AnimalPoseE::WALK;
+            goat.m_herd = true;
+            goat.m_key = static_cast<uint64_t>( k + 1 );
+            buildAnimal( goats[k], goat );
+        }
     for ( int i = 0; i < count; ++i )
     {
-        const MeshBuilder *a = animalOf( s.m_site.m_models, kind, static_cast<uint64_t>( s.rnd() * 1000.0f ) );
+        const MeshBuilder *a = sc.m_option == "goat" ? &goats[i % 3]
+                                                     : animalOf( s.m_site.m_models, kind, static_cast<uint64_t>( s.rnd() * 1000.0f ) );
         if ( !a ) break;
         const float ang = s.range( 0.0f, Tau ), r = s.range( 0.5f, 6.5f );
         const float u = std::cos( ang ) * r, v = 10.0f + std::sin( ang ) * r * 0.8f, face = s.range( -Pi, Pi ), sz = size * s.range( 0.9f, 1.08f );

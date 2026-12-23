@@ -58,6 +58,16 @@
 # statue C (all of one colour: bronze, stone); hand x y z (a place a hand reaches for, up to two). Skin and hair, when
 # not said, are those of the people of the shape's home, the same in every run.
 #
+# Animals are never built from boxes and balls either (stylised ornaments of sheet metal, paper or plastic may be):
+#   animal KIND x y z YAW POSE [words]                 one smooth body of data/animals.txt (the species and their words
+#                                                      are listed there). x y z and YAW as for person. POSE: stand graze
+#                                                      walk run lie sit drink rear perch (feet on a branch) fly (y: the
+#                                                      middle of the body) swim (y: the water; fish, whales: the middle)
+# Words, each optional: scale S; back H (scaled until the back is H high: under a rider or in harness, instead of scale);
+# turn DEG (the head, positive to its left); coat C [C2] (C2: patches, stripes, spots); horns C; statue C (all of one
+# material: bronze, stone, painted wood). Three animals or more in one shape are a herd: lighter, each a little different.
+# tris N (the most triangles of its close mesh: the fish of a shoal). A primitive's material may end the line (shiny).
+#
 # COLOUR is RRGGBB, or A, B, C for the key colours (C is the windows' light); ":0.8" darkens either.
 # A primitive may end with a material: glow, lit, glass, shiny or water.
 #

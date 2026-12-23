@@ -241,12 +241,9 @@ shape DEHESA_PIGS
     # A holm oak of the dehesa, wide and dark, black Iberian pigs rooting for acorns beneath it.
     tube 0 0 0 0 2 0 0.3 6 5A4A3A
     blob 0 3.4 0 3.5 1.6 3.5 3E5A2E 0.3
-    blob 2 0.45 1.5 0.3 0.3 0.55 3A2A2A
-    blob 2 0.42 2.1 0.15 0.15 0.18 3A2A2A
-    blob -1.5 0.45 -1 0.3 0.3 0.55 2E2424
-    blob -1.5 0.42 -0.4 0.15 0.15 0.18 2E2424
-    blob 0.5 0.45 -2.5 0.55 0.3 0.3 3A2A2A
-    blob 1.1 0.42 -2.5 0.18 0.15 0.15 3A2A2A
+    animal iberianpig 2 0.15 1.5 90 graze coat 3A2A2A
+    animal iberianpig -1.5 0.15 -1 90 graze coat 2E2424
+    animal iberianpig 0.5 0.15 -2.5 0 graze coat 3A2A2A
 
 shape MUDEJAR_TOWER
     home SPAIN:ARAGON | 0.002 15 100

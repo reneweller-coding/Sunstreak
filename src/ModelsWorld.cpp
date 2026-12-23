@@ -10,6 +10,7 @@
  */
 #include "Models.h"
 
+#include "Animals.h"
 #include "CarBody.h"
 
 #include "Data.h"
@@ -194,54 +195,6 @@ void merlons( MeshBuilder &m, Vector3 a, Vector3 b, float w, Color col )
         const Vector3 p = Vector3Lerp( a, b, static_cast<float>( i ) / static_cast<float>( n ) );
         m.box( Vector3{ p.x, p.y + 0.45f, p.z }, Vector3{ w * 0.9f + 0.05f, 0.45f, w * 0.9f + 0.05f }, col );
     }
-}
-
-/** @brief The shape of a four-legged animal (+z forward). */
-struct Beast
-{
-    float    m_length = 2.0f;                  ///< body length
-    float    m_height = 0.5f;                  ///< body half height
-    float    m_width = 0.4f;                   ///< body half width
-    float    m_legs = 0.8f;                    ///< leg length below the body
-    float    m_legR = 0.09f;                   ///< leg radius
-    float    m_neck = 0.5f;                    ///< neck length
-    float    m_neckUp = 0.6f;                  ///< neck angle above horizontal (rad)
-    float    m_head = 0.5f;                    ///< head length
-    float    m_headR = 0.18f;                  ///< head half height
-    float    m_tail = 0.6f;                    ///< tail length
-    float    m_lumpy = 0.12f;                  ///< body roughness (wool)
-    Color    m_body = rgb( 120, 90, 60 );      ///< body
-    Color    m_legsCol = rgb( 90, 70, 50 );    ///< legs
-    Color    m_headCol = rgb( 110, 84, 56 );   ///< head and neck
-    unsigned m_seed = 1;                       ///< shape seed
-};
-
-/**
- * @brief Builds a four-legged animal.
- * @param[out] m  where the triangles go
- * @param[in]  b  its shape
- * @return the body's centre (for humps, spots, antlers)
- */
-Vector3 beast( MeshBuilder &m, const Beast &b )
-{
-    const float   y = b.m_legs + b.m_height * 0.85f;
-    const Vector3 body = { 0, y, 0 };
-    m.blob( body, Vector3{ b.m_width, b.m_height, b.m_length * 0.5f }, b.m_body, b.m_seed, b.m_lumpy );
-    for ( float sx : { -1.0f, 1.0f } )
-        for ( float sz : { -1.0f, 1.0f } )
-        {
-            const Vector3 top = { sx * b.m_width * 0.55f, y - b.m_height * 0.4f, sz * b.m_length * 0.34f };
-            m.tube( top, Vector3{ top.x, 0.0f, top.z + sz * 0.04f }, b.m_legR, 5, b.m_legsCol );
-        }
-    const Vector3 n0 = { 0, y + b.m_height * 0.35f, b.m_length * 0.42f };
-    const Vector3 n1 = { 0, n0.y + std::sin( b.m_neckUp ) * b.m_neck, n0.z + std::cos( b.m_neckUp ) * b.m_neck };
-    m.tube( n0, n1, b.m_headR * 0.85f, 6, b.m_headCol );
-    m.blob( Vector3{ 0, n1.y, n1.z + b.m_head * 0.35f }, Vector3{ b.m_headR * 0.8f, b.m_headR, b.m_head * 0.5f },
-            b.m_headCol, b.m_seed + 7, 0.1f );
-    if ( b.m_tail > 0.0f )
-        m.tube( Vector3{ 0, y + b.m_height * 0.3f, -b.m_length * 0.48f },
-                Vector3{ 0, y + b.m_height * 0.3f - b.m_tail, -b.m_length * 0.56f }, 0.04f, 4, b.m_legsCol );
-    return body;
 }
 
 /**
@@ -643,6 +596,9 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
         }
     }
     const bool vehicle = vehicleShape( shape );
+    // Three animals or more are a herd: lighter, and each a little different.
+    int animals = 0;
+    for ( const std::string &line : shape.m_lines ) animals += line.rfind( "animal ", 0 ) == 0 ? 1 : 0;
     for ( const std::string &line : shape.m_lines )
     {
         std::vector<std::string> w = splitLine( line, ' ' );
@@ -683,6 +639,30 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 continue;
             }
             who.m_act = static_cast<ActE>( act );
+        }
+        AnimalSpec beast;
+        float      beastYaw = 0.0f;
+        if ( op == "animal" )
+        {
+            if ( !need( 7 ) ) continue;
+            beast.m_kind = w[1];
+            beastYaw = f( 5 );
+            size_t pose = 0;
+            while ( pose < std::size( AnimalPoseNames ) && w[6] != AnimalPoseNames[pose] ) ++pose;
+            auto colour = []( const std::string &word, Color &c )
+            {
+                bool        ok = false;
+                const Color read = shapeColor( word, ok );
+                if ( ok ) c = read;
+                return ok;
+            };
+            if ( pose == std::size( AnimalPoseNames ) || !animalKnown( beast.m_kind ) || !animalWords( w, 7, beast, colour ) )
+            {
+                ++errors;
+                continue;
+            }
+            beast.m_pose = static_cast<AnimalPoseE>( pose );
+            beast.m_mat = mat;
         }
         if ( op == "at" && need( 4 ) )
         {
@@ -840,6 +820,20 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                                           : !parts && !rounded && vehicle ? FigureDetailE::FAR
                                                                           : FigureDetailE::BAKED;
                 buildPerson( *into, one, how );
+            }
+            else if ( op == "animal" )
+            {
+                AnimalSpec one = beast;
+                float      yaw = beastYaw + ( axis == 1 ? copy.m_angle * 360.0f / Tau : 0.0f );
+                if ( mirror & 1 ) yaw = -yaw;
+                if ( mirror & 2 ) yaw = 180.0f - yaw;
+                if ( mirror == 1 || mirror == 2 ) one.m_turn = -one.m_turn;
+                one.m_yaw = ( yaw - 90.0f ) * Tau / 360.0f;   // 0: towards the road (+x), 90: +z
+                one.m_pos = p( 2 );
+                one.m_key = hash64( seed );
+                // A rider or a harness wants its back where it was said: such a one is not varied.
+                one.m_herd = one.m_backHeight <= 0.0f && ( animals >= 3 || copies.size() >= 3 );
+                buildAnimal( *into, one, !parts && !rounded && vehicle ? AnimalDetailE::FAR : AnimalDetailE::BAKED );
             }
             else if ( op == "box" && need( 8 ) )
             {
@@ -1011,7 +1005,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             else if ( op != "box" && op != "tbox" && op != "cyl" && op != "spire" && op != "tube" && op != "blob" &&
                       op != "dome" && op != "quad" && op != "tri" && op != "gable" && op != "hip" && op != "fronds" &&
                       op != "merlons" && op != "windows" && op != "boxwindows" && op != "arch" && op != "hoop" &&
-                      op != "halo" && op != "text" && op != "cabfront" && op != "person" )
+                      op != "halo" && op != "text" && op != "cabfront" && op != "person" && op != "animal" )
                 ++errors;
         }
     }
@@ -2490,227 +2484,58 @@ void Models::buildWorldProps()
     }
 
     // ---- Animals ----------------------------------------------------------------------------------------------------
-    for ( int v = 0; v < 3; ++v )
-    {   // Cow: black and white, brown, or a shaggy highlander.
-        MeshBuilder &m = add( PropKindE::COW, 0.0f );
-        Beast        b;
-        b.m_length = 2.2f, b.m_height = 0.55f, b.m_width = 0.42f, b.m_legs = 0.75f, b.m_legR = 0.08f, b.m_neck = 0.4f,
-        b.m_neckUp = 0.1f;
-        b.m_head = 0.55f, b.m_headR = 0.2f, b.m_tail = 0.7f, b.m_seed = 1401 + v;
-        b.m_body = v == 0 ? rgb( 240, 238, 232 ) : v == 1 ? rgb( 140, 90, 54 ) : rgb( 170, 100, 50 );
-        b.m_headCol = v == 0 ? rgb( 40, 38, 36 ) : b.m_body;
-        b.m_legsCol = v == 0 ? rgb( 230, 226, 220 ) : scaleColor( b.m_body, 0.8f );
-        if ( v == 2 ) b.m_lumpy = 0.35f;
-        const Vector3 c = beast( m, b );
-        if ( v == 0 )
-            for ( int i = 0; i < 4; ++i )
-                m.blob( Vector3{ ( i % 2 ? 0.3f : -0.3f ), c.y + 0.15f, -0.6f + 0.45f * i },
-                        Vector3{ 0.18f, 0.35f, 0.3f }, rgb( 36, 34, 32 ), 1411 + i, 0.3f );
-        for ( float x : { -1.0f, 1.0f } )
-            m.tube( Vector3{ x * 0.12f, c.y + 0.75f, 1.6f },
-                    Vector3{ x * ( v == 2 ? 0.55f : 0.3f ), c.y + 0.95f, 1.55f }, 0.04f, 3, rgb( 230, 220, 200 ) );
-    }
-    for ( int v = 0; v < 2; ++v )
-    {   // Sheep.
-        MeshBuilder &m = add( PropKindE::SHEEP, 0.0f );
-        Beast        b;
-        b.m_length = 1.2f, b.m_height = 0.42f, b.m_width = 0.36f, b.m_legs = 0.42f, b.m_legR = 0.05f, b.m_neck = 0.25f,
-        b.m_neckUp = 0.5f;
-        b.m_head = 0.32f, b.m_headR = 0.13f, b.m_tail = 0.0f, b.m_lumpy = 0.45f, b.m_seed = 1421 + v;
-        b.m_body = v ? rgb( 226, 222, 210 ) : rgb( 240, 238, 230 ), b.m_headCol = rgb( 40, 38, 36 ),
-        b.m_legsCol = rgb( 50, 46, 42 );
-        beast( m, b );
-    }
-    for ( int v = 0; v < 3; ++v )
-    {   // Horse: bay, white (the Camargue), black.
-        MeshBuilder &m = add( PropKindE::HORSE, 0.0f );
-        Beast        b;
-        b.m_length = 2.0f, b.m_height = 0.45f, b.m_width = 0.32f, b.m_legs = 1.0f, b.m_legR = 0.07f, b.m_neck = 0.9f,
-        b.m_neckUp = 0.95f;
-        b.m_head = 0.6f, b.m_headR = 0.16f, b.m_tail = 0.8f, b.m_seed = 1431 + v;
-        b.m_body = v == 0 ? rgb( 120, 70, 40 ) : v == 1 ? rgb( 236, 234, 228 ) : rgb( 40, 34, 32 );
-        b.m_headCol = b.m_body, b.m_legsCol = v == 1 ? rgb( 210, 206, 200 ) : rgb( 40, 30, 26 );
-        const Vector3 c = beast( m, b );
-        m.box( Vector3{ 0, c.y + 0.9f, 1.25f }, Vector3{ 0.05f, 0.3f, 0.35f },
-               v == 1 ? rgb( 230, 230, 226 ) : rgb( 30, 26, 24 ) );
-    }
-    for ( int v = 0; v < 2; ++v )
-    {   // Camel: one hump (dromedary) or two (Bactrian).
-        MeshBuilder &m = add( PropKindE::CAMEL, 0.0f );
-        Beast        b;
-        b.m_length = 2.0f, b.m_height = 0.45f, b.m_width = 0.36f, b.m_legs = 1.3f, b.m_legR = 0.07f, b.m_neck = 1.0f,
-        b.m_neckUp = 0.7f;
-        b.m_head = 0.6f, b.m_headR = 0.15f, b.m_tail = 0.5f, b.m_seed = 1441 + v;
-        b.m_body = v ? rgb( 150, 110, 70 ) : rgb( 200, 160, 110 ), b.m_headCol = b.m_body,
-        b.m_legsCol = scaleColor( b.m_body, 0.9f );
-        if ( v ) b.m_lumpy = 0.3f;
-        const Vector3 c = beast( m, b );
-        for ( int i = 0; i < 1 + v; ++i )
-            m.blob( Vector3{ 0, c.y + 0.5f, v ? -0.35f + 0.7f * i : 0.0f }, Vector3{ 0.3f, 0.45f, 0.4f }, b.m_body,
-                    1451 + i, 0.2f );
-    }
-    {   // Elephant.
-        MeshBuilder &m = add( PropKindE::ELEPHANT, 1.5f );
-        Beast        b;
-        b.m_length = 3.4f, b.m_height = 1.1f, b.m_width = 0.95f, b.m_legs = 1.3f, b.m_legR = 0.3f, b.m_neck = 0.3f,
-        b.m_neckUp = 0.2f;
-        b.m_head = 0.9f, b.m_headR = 0.6f, b.m_tail = 0.9f, b.m_seed = 1461;
-        b.m_body = rgb( 130, 126, 122 ), b.m_headCol = b.m_body, b.m_legsCol = rgb( 120, 116, 112 );
-        const Vector3 c = beast( m, b );
-        const Vector3 head = { 0, c.y + 0.6f, 2.2f };
-        m.tube( Vector3{ 0, head.y - 0.2f, head.z + 0.5f }, Vector3{ 0, head.y - 1.2f, head.z + 0.9f }, 0.2f, 6,
-                b.m_body );
-        m.tube( Vector3{ 0, head.y - 1.2f, head.z + 0.9f }, Vector3{ 0, 0.4f, head.z + 0.8f }, 0.14f, 6, b.m_body );
-        for ( float x : { -1.0f, 1.0f } )
-        {
-            m.quad( Vector3{ x * 0.55f, head.y + 0.6f, head.z - 0.2f },
-                    Vector3{ x * 0.55f, head.y + 0.6f, head.z + 0.2f },
-                    Vector3{ x * 1.4f, head.y - 0.8f, head.z - 0.1f },
-                    Vector3{ x * 1.2f, head.y + 0.2f, head.z - 0.8f }, scaleColor( b.m_body, 0.9f ) );
-            m.tube( Vector3{ x * 0.3f, head.y - 0.4f, head.z + 0.6f },
-                    Vector3{ x * 0.35f, head.y - 0.6f, head.z + 1.4f }, 0.06f, 4, rgb( 240, 236, 220 ) );
-        }
-    }
-    {   // Giraffe.
-        MeshBuilder &m = add( PropKindE::GIRAFFE, 0.0f );
-        Beast        b;
-        b.m_length = 1.8f, b.m_height = 0.45f, b.m_width = 0.32f, b.m_legs = 1.8f, b.m_legR = 0.07f, b.m_neck = 2.2f,
-        b.m_neckUp = 1.15f;
-        b.m_head = 0.55f, b.m_headR = 0.14f, b.m_tail = 0.8f, b.m_seed = 1471;
-        b.m_body = rgb( 214, 170, 100 ), b.m_headCol = b.m_body, b.m_legsCol = rgb( 220, 190, 140 );
-        const Vector3 c = beast( m, b );
-        for ( int i = 0; i < 8; ++i )
-        {
-            const float sx = i % 2 ? 0.28f : -0.28f;
-            m.blob( Vector3{ sx, c.y + 0.1f * ( i % 3 ) - 0.1f, -0.7f + 0.2f * i }, Vector3{ 0.06f, 0.15f, 0.12f },
-                    rgb( 130, 76, 40 ), 1481 + i, 0.3f );
-        }
-        for ( int i = 0; i < 5; ++i )
-            m.blob( Vector3{ 0.15f * ( i % 2 ? 1.0f : -1.0f ), c.y + 0.6f + 0.38f * i, 0.95f + 0.16f * i },
-                    Vector3{ 0.05f, 0.1f, 0.08f }, rgb( 130, 76, 40 ), 1491 + i, 0.3f );
-    }
-    {   // Zebra.
-        MeshBuilder &m = add( PropKindE::ZEBRA, 0.0f );
-        Beast        b;
-        b.m_length = 1.9f, b.m_height = 0.45f, b.m_width = 0.32f, b.m_legs = 0.9f, b.m_legR = 0.07f, b.m_neck = 0.75f,
-        b.m_neckUp = 0.85f;
-        b.m_head = 0.55f, b.m_headR = 0.15f, b.m_tail = 0.6f, b.m_seed = 1501;
-        b.m_body = rgb( 240, 238, 232 ), b.m_headCol = b.m_body, b.m_legsCol = rgb( 220, 218, 212 );
-        const Vector3 c = beast( m, b );
-        for ( int i = 0; i < 7; ++i )
-        {
-            const float z = -0.75f + 0.25f * i, k = std::sqrt( std::max( 0.0f, 1.0f - ( z / 0.95f ) * ( z / 0.95f ) ) );
-            m.box( Vector3{ 0, c.y, z }, Vector3{ 0.33f * k + 0.01f, 0.46f * k + 0.01f, 0.05f }, rgb( 30, 28, 28 ) );
-        }
-    }
-    {   // Kangaroo, upright on its big hind legs.
-        MeshBuilder &m = add( PropKindE::KANGAROO, 0.0f );
-        const Color  fur = rgb( 176, 120, 80 );
-        m.blob( Vector3{ 0, 1.05f, 0 }, Vector3{ 0.32f, 0.55f, 0.36f }, fur, 1511, 0.1f );
-        m.blob( Vector3{ 0, 0.55f, -0.15f }, Vector3{ 0.3f, 0.32f, 0.45f }, fur, 1512, 0.1f );
-        for ( float x : { -1.0f, 1.0f } )
-        {
-            m.box( Vector3{ x * 0.18f, 0.05f, 0.15f }, Vector3{ 0.07f, 0.05f, 0.3f }, scaleColor( fur, 0.8f ) );
-            m.tube( Vector3{ x * 0.15f, 1.15f, 0.25f }, Vector3{ x * 0.15f, 0.9f, 0.4f }, 0.04f, 4, fur );
-            m.tri( Vector3{ x * 0.08f, 1.85f, 0.15f }, Vector3{ x * 0.12f, 2.15f, 0.1f },
-                   Vector3{ x * 0.14f, 1.85f, 0.05f }, fur );
-        }
-        m.blob( Vector3{ 0, 1.75f, 0.2f }, Vector3{ 0.14f, 0.14f, 0.24f }, fur, 1513, 0.1f );
-        m.tube( Vector3{ 0, 0.5f, -0.5f }, Vector3{ 0, 0.05f, -1.3f }, 0.08f, 5, fur );
-    }
-    for ( int v = 0; v < 2; ++v )
-    {   // Llama.
-        MeshBuilder &m = add( PropKindE::LLAMA, 0.0f );
-        Beast        b;
-        b.m_length = 1.5f, b.m_height = 0.4f, b.m_width = 0.3f, b.m_legs = 0.85f, b.m_legR = 0.06f, b.m_neck = 0.9f,
-        b.m_neckUp = 1.35f;
-        b.m_head = 0.38f, b.m_headR = 0.12f, b.m_tail = 0.2f, b.m_lumpy = 0.35f, b.m_seed = 1521 + v;
-        b.m_body = v ? rgb( 236, 232, 222 ) : rgb( 150, 100, 64 ), b.m_headCol = b.m_body,
-        b.m_legsCol = scaleColor( b.m_body, 0.85f );
-        const Vector3 c = beast( m, b );
-        for ( float x : { -1.0f, 1.0f } )
-            m.tri( Vector3{ x * 0.05f, c.y + 1.45f, 0.82f }, Vector3{ x * 0.08f, c.y + 1.7f, 0.78f },
-                   Vector3{ x * 0.1f, c.y + 1.45f, 0.75f }, b.m_body );
-        m.box( Vector3{ 0, c.y + 0.42f, 0 }, Vector3{ 0.32f, 0.04f, 0.3f }, rgb( 200, 40, 60 ) );
-    }
-    {   // Bison.
-        MeshBuilder &m = add( PropKindE::BISON, 0.0f );
-        Beast        b;
-        b.m_length = 2.6f, b.m_height = 0.7f, b.m_width = 0.55f, b.m_legs = 0.75f, b.m_legR = 0.11f, b.m_neck = 0.3f,
-        b.m_neckUp = -0.3f;
-        b.m_head = 0.6f, b.m_headR = 0.3f, b.m_tail = 0.5f, b.m_lumpy = 0.3f, b.m_seed = 1531;
-        b.m_body = rgb( 96, 66, 44 ), b.m_headCol = rgb( 60, 40, 28 ), b.m_legsCol = rgb( 60, 42, 30 );
-        const Vector3 c = beast( m, b );
-        m.blob( Vector3{ 0, c.y + 0.5f, 0.6f }, Vector3{ 0.55f, 0.6f, 0.6f }, rgb( 80, 54, 36 ), 1532, 0.4f );
-    }
-    for ( int v = 0; v < 2; ++v )
-    {   // Moose with palmate antlers, reindeer with branched ones.
-        const PropKindE kind = v ? PropKindE::REINDEER : PropKindE::MOOSE;
-        MeshBuilder    &m = add( kind, 0.0f );
-        Beast           b;
-        const float     k = v ? 0.7f : 1.0f;
-        b.m_length = 2.4f * k, b.m_height = 0.6f * k, b.m_width = 0.42f * k, b.m_legs = 1.3f * k, b.m_legR = 0.08f * k,
-        b.m_neck = 0.5f * k;
-        b.m_neckUp = 0.6f, b.m_head = 0.7f * k, b.m_headR = 0.2f * k, b.m_tail = 0.2f, b.m_seed = 1541 + v;
-        b.m_body = v ? rgb( 130, 116, 100 ) : rgb( 70, 50, 36 ), b.m_headCol = b.m_body,
-        b.m_legsCol = v ? rgb( 210, 204, 196 ) : rgb( 90, 74, 60 );
-        const Vector3 c = beast( m, b );
-        const Vector3 h = { 0, c.y + b.m_height * 0.35f + std::sin( 0.6f ) * b.m_neck + b.m_headR,
-                            b.m_length * 0.42f + std::cos( 0.6f ) * b.m_neck };
-        for ( float x : { -1.0f, 1.0f } )
-        {
-            if ( v == 0 )
-                m.quad( Vector3{ x * 0.15f, h.y + 0.1f, h.z }, Vector3{ x * 0.9f, h.y + 0.5f, h.z - 0.3f },
-                        Vector3{ x * 1.0f, h.y + 0.6f, h.z + 0.3f }, Vector3{ x * 0.2f, h.y + 0.15f, h.z + 0.2f },
-                        rgb( 200, 186, 160 ) );
-            else
-            {
-                m.tube( Vector3{ x * 0.1f, h.y, h.z }, Vector3{ x * 0.35f, h.y + 0.8f, h.z - 0.3f }, 0.03f, 3,
-                        rgb( 200, 186, 160 ) );
-                m.tube( Vector3{ x * 0.3f, h.y + 0.5f, h.z - 0.2f }, Vector3{ x * 0.45f, h.y + 0.7f, h.z + 0.2f },
-                        0.025f, 3, rgb( 200, 186, 160 ) );
-            }
-        }
-    }
-    {   // Yak.
-        MeshBuilder &m = add( PropKindE::YAK, 0.0f );
-        Beast        b;
-        b.m_length = 2.2f, b.m_height = 0.6f, b.m_width = 0.5f, b.m_legs = 0.6f, b.m_legR = 0.1f, b.m_neck = 0.3f,
-        b.m_neckUp = 0.0f;
-        b.m_head = 0.5f, b.m_headR = 0.24f, b.m_tail = 0.6f, b.m_lumpy = 0.4f, b.m_seed = 1551;
-        b.m_body = rgb( 40, 36, 34 ), b.m_headCol = rgb( 50, 44, 40 ), b.m_legsCol = rgb( 40, 36, 34 );
-        const Vector3 c = beast( m, b );
-        m.taperedBox( Vector3{ 0, 0.25f, 0 }, Vector2{ 0.55f, 1.0f }, Vector3{ 0, c.y, 0 }, Vector2{ 0.45f, 0.95f },
-                      rgb( 34, 30, 28 ), {}, false );
-        for ( float x : { -1.0f, 1.0f } )
-            m.tube( Vector3{ x * 0.15f, c.y + 0.4f, 1.4f }, Vector3{ x * 0.5f, c.y + 0.7f, 1.3f }, 0.05f, 4,
-                    rgb( 230, 220, 200 ) );
-    }
-    {   // Panda, sitting.
-        MeshBuilder &m = add( PropKindE::PANDA, 0.0f );
-        const Color  w = rgb( 240, 238, 232 ), k = rgb( 30, 28, 28 );
-        m.blob( Vector3{ 0, 0.6f, 0 }, Vector3{ 0.55f, 0.65f, 0.5f }, w, 1561, 0.15f );
-        m.box( Vector3{ 0, 0.95f, 0 }, Vector3{ 0.56f, 0.18f, 0.5f }, k );
-        for ( float x : { -1.0f, 1.0f } )
-        {
-            m.blob( Vector3{ x * 0.3f, 0.2f, 0.4f }, Vector3{ 0.18f, 0.18f, 0.3f }, k, 1562, 0.2f );
-            m.tube( Vector3{ x * 0.4f, 1.0f, 0.2f }, Vector3{ x * 0.3f, 0.7f, 0.5f }, 0.12f, 5, k );
-            m.blob( Vector3{ x * 0.22f, 1.75f, 0.0f }, Vector3{ 0.1f, 0.1f, 0.06f }, k, 1563, 0.0f );
-            m.blob( Vector3{ x * 0.12f, 1.48f, 0.3f }, Vector3{ 0.08f, 0.06f, 0.04f }, k, 1564, 0.0f );
-        }
-        m.blob( Vector3{ 0, 1.48f, 0.08f }, Vector3{ 0.32f, 0.28f, 0.28f }, w, 1565, 0.1f );
-        m.cylinder( Vector3{ 0.3f, 0.9f, 0.5f }, 0.04f, 0.04f, 0.9f, 4, rgb( 110, 160, 70 ) );
-    }
-    {   // Flamingo.
-        MeshBuilder &m = add( PropKindE::FLAMINGO, 0.0f );
-        const Color  pink = rgb( 240, 130, 140 );
-        m.blob( Vector3{ 0, 1.0f, 0 }, Vector3{ 0.18f, 0.16f, 0.3f }, pink, 1571, 0.1f );
-        m.tube( Vector3{ 0.04f, 0.9f, 0 }, Vector3{ 0.04f, 0, 0.02f }, 0.015f, 3, pink );
-        m.tube( Vector3{ -0.04f, 0.9f, 0 }, Vector3{ -0.06f, 0.5f, -0.1f }, 0.015f, 3, pink );
-        m.tube( Vector3{ 0, 1.1f, 0.25f }, Vector3{ 0, 1.45f, 0.35f }, 0.03f, 4, pink );
-        m.tube( Vector3{ 0, 1.45f, 0.35f }, Vector3{ 0, 1.6f, 0.25f }, 0.03f, 4, pink );
-        m.blob( Vector3{ 0, 1.62f, 0.3f }, Vector3{ 0.05f, 0.05f, 0.07f }, pink, 1572, 0.0f );
-        m.tube( Vector3{ 0, 1.6f, 0.36f }, Vector3{ 0, 1.52f, 0.44f }, 0.02f, 3, rgb( 30, 30, 30 ) );
+    // The species of data/animals.txt. A kind's first variant is the one that crosses the road as traffic: standing
+    // or walking, and as long and broad as the box it is hit with (Models.cpp).
+    struct Wild
+    {
+        PropKindE   m_kind;    ///< which prop
+        const char *m_name;    ///< the species
+        AnimalPoseE m_pose;    ///< what it does
+        float       m_back;    ///< the height of its back
+        Color       m_coat;    ///< its coat (no alpha: the species' own)
+        float       m_radius;  ///< the prop's own
+    };
+    const Color own{ 0, 0, 0, 0 };
+    const Wild  wild[] = {
+        { PropKindE::COW, "cow", AnimalPoseE::WALK, 1.65f, own, 0.0f },
+        { PropKindE::COW, "browncow", AnimalPoseE::STAND, 1.65f, own, 0.0f },
+        { PropKindE::COW, "highland", AnimalPoseE::STAND, 1.55f, own, 0.0f },
+        { PropKindE::COW, "cow", AnimalPoseE::GRAZE, 1.65f, own, 0.0f },
+        { PropKindE::COW, "browncow", AnimalPoseE::LIE, 1.65f, own, 0.0f },
+        { PropKindE::SHEEP, "sheep", AnimalPoseE::WALK, 1.05f, own, 0.0f },
+        { PropKindE::SHEEP, "sheep", AnimalPoseE::STAND, 1.05f, rgb( 226, 222, 210 ), 0.0f },
+        { PropKindE::SHEEP, "sheep", AnimalPoseE::GRAZE, 1.02f, own, 0.0f },
+        { PropKindE::SHEEP, "lamb", AnimalPoseE::STAND, 0.6f, own, 0.0f },
+        { PropKindE::HORSE, "horse", AnimalPoseE::WALK, 1.7f, own, 0.0f },
+        { PropKindE::HORSE, "horse", AnimalPoseE::STAND, 1.7f, rgb( 236, 234, 228 ), 0.0f },
+        { PropKindE::HORSE, "horse", AnimalPoseE::STAND, 1.7f, rgb( 48, 40, 36 ), 0.0f },
+        { PropKindE::HORSE, "horse", AnimalPoseE::GRAZE, 1.7f, own, 0.0f },
+        { PropKindE::CAMEL, "camel", AnimalPoseE::WALK, 2.25f, own, 0.0f },
+        { PropKindE::CAMEL, "bactrian", AnimalPoseE::STAND, 2.2f, own, 0.0f },
+        { PropKindE::ELEPHANT, "elephant", AnimalPoseE::WALK, 3.1f, own, 1.5f },
+        { PropKindE::GIRAFFE, "giraffe", AnimalPoseE::WALK, 2.9f, own, 0.0f },
+        { PropKindE::ZEBRA, "zebra", AnimalPoseE::WALK, 1.6f, own, 0.0f },
+        { PropKindE::KANGAROO, "kangaroo", AnimalPoseE::STAND, 0.0f, own, 0.0f },
+        { PropKindE::LLAMA, "llama", AnimalPoseE::WALK, 1.3f, own, 0.0f },
+        { PropKindE::LLAMA, "whitellama", AnimalPoseE::STAND, 1.3f, own, 0.0f },
+        { PropKindE::BISON, "bison", AnimalPoseE::WALK, 1.95f, own, 0.0f },
+        { PropKindE::MOOSE, "moose", AnimalPoseE::WALK, 2.2f, own, 0.0f },
+        { PropKindE::REINDEER, "reindeer", AnimalPoseE::WALK, 1.35f, own, 0.0f },
+        { PropKindE::YAK, "yak", AnimalPoseE::WALK, 1.65f, own, 0.0f },
+        { PropKindE::PANDA, "panda", AnimalPoseE::SIT, 0.0f, own, 0.0f },
+        { PropKindE::FLAMINGO, "flamingo", AnimalPoseE::STAND, 0.0f, own, 0.0f },
+    };
+    uint64_t which = 1401;
+    for ( const Wild &w : wild )
+    {
+        AnimalSpec one;
+        one.m_kind = w.m_name;
+        one.m_pose = w.m_pose;
+        one.m_backHeight = w.m_back;
+        one.m_coat = w.m_coat;
+        one.m_key = which++;
+        one.m_budget = 360;   // they stand in the fields by the herd
+        buildAnimal( add( w.m_kind, w.m_radius ), one );
     }
 
     // ---- Landmarks: one variant per monument (rules pick theirs with .v(n)) -------------------------------------------

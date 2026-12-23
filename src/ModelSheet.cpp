@@ -5,6 +5,7 @@
  */
 #include "ModelSheet.h"
 
+#include "Animals.h"
 #include "Data.h"
 #include "Life.h"
 #include "MathUtil.h"
@@ -154,6 +155,42 @@ Item person( const Look &look, FigureDetailE detail = FigureDetailE::NEAR, float
 {
     return { [look, detail]( MeshBuilder &mb ) { buildFigure( look, mb, detail ); }, yaw };
 }
+
+/**
+ * @brief An animal on a sheet, scaled to fill its place.
+ * @param[in] kind  its species
+ * @param[in] pose  what it does
+ * @return the item
+ */
+Item animal( const std::string &kind, AnimalPoseE pose )
+{
+    return { [kind, pose]( MeshBuilder &mb )
+             {
+                 AnimalSpec s;
+                 s.m_kind = kind;
+                 s.m_pose = pose;
+                 MeshBuilder one;
+                 buildAnimal( one, s, AnimalDetailE::NEAR );
+                 Vector3 lo{}, hi{};
+                 if ( !one.bounds( lo, hi ) ) return;
+                 const float k = 3.1f / std::max( { hi.z - lo.z, hi.y - lo.y, ( hi.x - lo.x ) * 0.9f, 0.01f } );
+                 const float up = pose == AnimalPoseE::FLY || lo.y < -0.05f * ( hi.y - lo.y ) ? -lo.y * k : 0.0f;
+                 mb.append( one, Vector3{ 0.0f, up, -0.5f * ( lo.z + hi.z ) * k }, 0.0f, k );
+             },
+             1.15f };
+}
+
+/** @brief What the sheets animals1 on show, "species:pose", twenty a sheet after the first. */
+const char *const SheetAnimals =
+    "horse cow sheep dog elephant hen "
+    "horse:graze zebra donkey:walk bull zebu:lie bison buffalo yak highland camel bactrian llama alpaca:graze "
+    "giraffe deer stag:graze moose reindeer goat ram lion:lie tiger:run leopard cheetah:sit wolf husky:sit "
+    "collie fox cat:sit tabby:lie hyena bear polarbear:walk panda:sit monkey:sit baboon gorilla kangaroo pig "
+    "boar warthog:run hippo rhino beaver marmot:sit meerkat squirrel penguin lemur:sit otter rabbit okapi "
+    "pronghorn ibex duck:swim goose swan:swim stork crane:graze flamingo heron pelican ostrich emu vulture "
+    "eagle owl toucan peacock turkey eagle:fly stork:fly crocodile iguana turtle cobra seal sealion "
+    "walrus fish shark whale orca dolphin manta squid octopus clownfish hammerhead narwhal mola "
+    "seapenguin:swim wildebeest longhorn jaguar:lie anteater sloth:sit raccoon:sit tapir spidercrab";
 
 }   // namespace
 
@@ -351,6 +388,25 @@ ModelSheet buildModelSheet( const std::string &name )
                                0.45f } );
         }
         return layout( items, 7, 1.0f, 1.6f );
+    }
+    if ( name.rfind( "animals", 0 ) == 0 )
+    {   // animals1: six to judge closely; animals2 on: twenty a sheet.
+        const int sheet = std::max( 1, std::atoi( name.c_str() + 7 ) );
+        const int from = sheet == 1 ? 0 : 6 + ( sheet - 2 ) * 20, count = sheet == 1 ? 6 : 20;
+        int       n = 0;
+        for ( const std::string &word : splitLine( SheetAnimals, ' ' ) )
+        {
+            if ( n >= from && n < from + count )
+            {
+                const std::vector<std::string> w = splitLine( word, ':' );
+                size_t                         pose = 0;
+                if ( w.size() > 1 )
+                    while ( pose + 1 < std::size( AnimalPoseNames ) && w[1] != AnimalPoseNames[pose] ) ++pose;
+                items.push_back( animal( w[0], static_cast<AnimalPoseE>( pose ) ) );
+            }
+            ++n;
+        }
+        return layout( items, sheet == 1 ? 3 : 5, 4.0f, 5.2f );
     }
     if ( name.rfind( "scenes", 0 ) == 0 )
     {   // scenes1, scenes2 ...: the people of the data shapes, thirty shapes a sheet.

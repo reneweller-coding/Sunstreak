@@ -70,15 +70,7 @@ shape BROWN_BEAR
     home RUSSIA:FAR EAST, RUSSIA:SIBERIA, RUSSIA:NORTHWEST RUSSIA, RUSSIA:URALS, USA:ALASKA, USA:MONTANA, USA:WYOMING, CANADA:BRITISH COLUMBIA, CANADA:ALBERTA, CANADA:YUKON, ROMANIA, SLOVAKIA, FINLAND, SWEDEN, NORWAY, JAPAN:HOKKAIDO, SLOVENIA | 0.003 8 50 | country free away
     # A brown bear at the river's edge: huge and humped at the shoulder, shaggy brown, a salmon in its jaws.
     box 2 0.02 0 2 0.02 4 4A5A5A water
-    blob 0 1.1 0 0.6 0.65 1.1 6A4A2A
-    blob 0 1.6 0.5 0.45 0.35 0.4 6A4A2A
-    blob 0 1.35 1.25 0.32 0.3 0.35 6A4A2A
-    blob 0 1.25 1.6 0.15 0.14 0.18 8A6A48
-    mirrorx
-    blob 0.2 1.65 1.15 0.09 0.09 0.06 6A4A2A
-    mirror
-    mirrorx
-    tube 0.35 0.8 0.65 0.35 0 0.7 0.18 6 5A3A1E
+    animal bear 0 0 0 90 stand scale 1.3 coat 6A4A2A
     blob 0.25 1.2 1.75 0.08 0.08 0.3 C8786A
 
 shape RIVER_CRUISER
@@ -209,36 +201,12 @@ shape SAIGA_ANTELOPES
     home KAZAKHSTAN, RUSSIA:SOUTHERN RUSSIA, MONGOLIA, UZBEKISTAN | 0.006 8 60 | country free
     # A herd of saiga crossing the steppe: sandy antelopes with strange swollen noses, the males with pale amber horns.
     repeat 4 1.0 0 1.3
-    blob -1.5 0.7 -2 0.18 0.2 0.4 C8A878
-    repeat 4 1.0 0 1.3
-    blob -1.5 0.75 -1.6 0.09 0.1 0.14 C8A878
-    repeat 4 1.0 0 1.3
-    blob -1.5 0.72 -1.47 0.08 0.08 0.07 B8986A
-    repeat 4 1.0 0 1.3
-    tube -1.45 0.85 -1.6 -1.45 1.1 -1.65 0.02 3 E8D8A8
-    repeat 4 1.0 0 1.3
-    tube -1.4 0.5 -1.75 -1.4 0 -1.75 0.03 3 C8A878
-    repeat 4 1.0 0 1.3
-    tube -1.6 0.5 -1.75 -1.6 0 -1.75 0.03 3 C8A878
-    repeat 4 1.0 0 1.3
-    tube -1.4 0.5 -2.25 -1.4 0 -2.25 0.03 3 C8A878
-    repeat 4 1.0 0 1.3
-    tube -1.6 0.5 -2.25 -1.6 0 -2.25 0.03 3 C8A878
+    animal saiga -1.5 0 -2 90 walk scale 0.82 coat C8A878
 
 shape MARCO_POLO_SHEEP
     home TAJIKISTAN, KYRGYZSTAN, AFGHANISTAN, CHINA:XINJIANG | 0.003 8 60 | country free
     # Wild argali rams on the high Pamir: grey-brown with white rumps, their horns curling out in huge open spirals.
-    blob 0 0.95 0 0.25 0.3 0.6 9A8A70
-    blob 0 1.0 -0.55 0.2 0.2 0.1 F2EEE2
-    mirror
-    mirrorx
-    tube 0.13 0.75 0.4 0.13 0 0.4 0.05 4 9A8A70
-    tube 0 1.1 0.45 0 1.4 0.65 0.11 5 9A8A70
-    blob 0 1.4 0.8 0.11 0.13 0.2 9A8A70
-    mirrorx
-    hoop 0.2 1.4 0.65 0.22 0.06 10 D8C8A0
-    mirrorx
-    tube 0.2 1.25 0.87 0.32 1.2 1.1 0.04 3 D8C8A0
+    animal bighorn 0 0 0 90 stand scale 1.27 coat 9A8A70
 
 shape NESTING_DOLL_STALL
     home RUSSIA:CENTRAL RUSSIA, RUSSIA:NORTHWEST RUSSIA, RUSSIA:VOLGA | 0.004 2 15 | town

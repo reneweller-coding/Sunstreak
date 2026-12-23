@@ -467,6 +467,12 @@ private:
     std::vector<float>         m_uv;             ///< emissive, gloss per vertex
     std::vector<float>         m_uv2;            ///< shade, sway per vertex
     float                      m_shade = 1.0f;   ///< shade for new vertices
+    /**
+     * @brief The far figures' builder, this one's alone, to add to.
+     * @return it
+     */
+    MeshBuilder &ownAfar();
+
     std::vector<std::pair<size_t, size_t>> m_stood;   ///< vertex ranges (first, end) of the figures of stood()
     std::shared_ptr<const MeshBuilder>     m_afar;    ///< what takes their places from afar
 };

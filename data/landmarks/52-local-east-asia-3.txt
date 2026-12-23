@@ -66,16 +66,9 @@ shape STREET_CATS
     # Street cats on the steps: a tabby washing itself, a ginger one asleep in the sun, a black and white one watching the traffic.
     box -1 0.15 0 0.8 0.15 2 B8B0A0
     box -1.4 0.45 0 0.4 0.15 2 B8B0A0
-    blob -0.7 0.42 -1 0.1 0.12 0.18 8A7A68
-    blob -0.7 0.6 -0.88 0.07 0.07 0.07 8A7A68
-    tube -0.68 0.64 -0.84 -0.68 0.71 -0.84 0.02 3 8A7A68
-    tube -0.68 0.64 -0.92 -0.68 0.71 -0.92 0.02 3 8A7A68
-    blob -1.3 0.68 0.2 0.18 0.08 0.14 E8902A
-    blob -1.3 0.7 0.4 0.07 0.06 0.07 E8902A
-    blob 0.3 0.12 1.2 0.08 0.12 0.12 1E1E1E
-    blob 0.32 0.3 1.25 0.065 0.065 0.065 1E1E1E
-    blob 0.36 0.27 1.27 0.04 0.03 0.03 F2F2F2
-    tube 0.3 0.05 1.05 0.3 0.05 0.8 0.02 3 1E1E1E
+    animal cat -0.7 0.3 -1 90 sit scale 0.75 coat 8A7A68
+    animal gingercat -1.3 0.6 0.2 90 lie scale 0.92
+    animal blackcat 0.3 0 1.2 90 sit scale 0.75
 
 shape DEKOTORA_TRUCK
     home JAPAN | 0.002 3 25

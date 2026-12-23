@@ -20,9 +20,7 @@ shape GUARDIAN_LIONS
     mirror
     box 0 0.5 1.6 0.6 0.5 0.6 B8B0A0
     mirror
-    blob 0 1.4 1.6 0.4 0.5 0.35 C8C0B0
-    mirror
-    blob 0.15 2.05 1.6 0.3 0.3 0.3 C8C0B0 0.2
+    animal lion 0 1 1.6 90 sit statue C8C0B0
     mirror
     blob 0.35 1.1 1.4 0.12 0.12 0.12 B8B0A0
 
@@ -131,8 +129,8 @@ shape CORMORANT_RAFT
     tube 0 0.15 -3.2 0 0.15 3.2 0.3 8 B8A060
     tube 0 0.3 2.5 0 1.6 2.6 0.03 3 6A5A48
     blob 0 1.7 2.6 0.15 0.2 0.15 E8C060 lit
-    blob 0.2 0.6 -1 0.12 0.2 0.25 1E1E1E
-    blob -0.2 0.6 0.8 0.12 0.2 0.25 1E1E1E
+    animal cormorant 0.2 0.4 -1 0 perch scale 1.3
+    animal cormorant -0.2 0.4 0.8 180 perch scale 1.3
 
 shape TIBETAN_HOUSE
     home CHINA:TIBET, CHINA:QINGHAI, CHINA:SICHUAN, INDIA:LADAKH | 0.008 6 60 | country

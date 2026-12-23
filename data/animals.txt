@@ -1,0 +1,2878 @@
+# The animals (src/Animals.cpp builds them; the word "animal" of the shape language places them, 00-language.txt).
+# "species NAME" begins a block, "species NAME like OTHER" one that starts as a copy of an earlier one.
+# Metres, standing, facing +z, +x its left, the ground at y = 0 (fish and whales: the middle of the body at 0).
+#
+#   st ZT YT ZB YB W    a station of the spine, from the rump to the nose: the back's point (z y), the belly's point
+#                       (z y) and half the width. The first st of a block replaces a copied body. An upright body (a
+#                       penguin) simply runs upwards, its back towards -z.
+#   neck N, head N      the first station of the neck and of the head (0 is the rump); they bend for grazing
+#   front X Y Z R ...   the joints of the left foreleg from the shoulder to the sole, each with its radius; hind: the hind
+#                       leg. The right legs mirror them. nofront, nohind take them away.
+#   tail SLOT TIP X Y Z R ...    a smooth rod through joints (TIP: the colour of its last piece, - for none): a tail
+#   chain ... the same, mirrored if its x is not 0 (the arms of an octopus, the legs of a crab);
+#   horn ... and trunk ...       the same, moving with the head (horns, tusks, beaks, combs); nochain, notail, nohorn
+#   fin SLOT AX AY AZ BX BY BZ TX TY TZ    a thin fin from the root A-B to the tip T (mirrored if x is not 0);
+#                       headfin moves with the head; nofin
+#   ear SLOT S TH LEN WIDTH UP OUT BACK    at station S, TH degrees round from the top; roundear; noear
+#   eye S TH R          an eye
+#   col SLOT RRGGBB     the colours: coat mark belly legs face hoof horn mane beak eye skin wing (unsaid: the coat's)
+#   paint SLOT S0 S1 TH0 TH1    a zone of another colour: stations S0..S1, degrees from the top TH0..TH1 (180: belly)
+#   sock Y [SLOT]       the legs below Y are of another colour
+#   pattern patches|stripes|spots|net|speckles SIZE     painted over the coat in the colour "mark"; plain takes all off
+#   wool R              a rough, woolly coat            mane HEIGHT [HALFWIDTH]    hair along the neck
+#   wings S0 S1 TIP SPAN    a bird's wings: folded along the body from S0 back to S1 with TIP behind, spread SPAN each
+#   bird, small, big, water    few triangles; a swimmer whose origin is its middle
+#   size K [WIDEN]      larger or smaller all over (and broader): what came before it; "size K WIDEN all": the lines
+#                       after it too (they are in the measures of the species it starts from)
+
+# ---- Hoofed --------------------------------------------------------------------------------------------------------
+species horse
+st -0.93 1.36 -0.90 1.14 0.09
+st -0.78 1.55 -0.76 0.98 0.28
+st -0.46 1.53 -0.44 0.93 0.29
+st -0.08 1.45 -0.05 0.83 0.32
+st  0.30 1.58  0.34 0.84 0.29
+st  0.56 1.58  0.83 1.02 0.24
+st  0.80 1.87  1.03 1.46 0.135
+st  1.00 2.11  1.13 1.77 0.10
+st  1.12 2.22  1.14 1.90 0.12
+st  1.34 2.08  1.22 1.83 0.11
+st  1.55 1.82  1.39 1.68 0.078
+st  1.63 1.71  1.51 1.62 0.058
+neck 5
+head 8
+front 0.17 1.16 0.50 0.15  0.19 0.86 0.48 0.095  0.18 0.51 0.49 0.058  0.18 0.16 0.49 0.046  0.18 0.07 0.53 0.055  0.18 0.0 0.54 0.074
+hind  0.17 1.22 -0.62 0.22  0.20 0.93 -0.50 0.14  0.19 0.60 -0.80 0.064  0.18 0.17 -0.74 0.047  0.18 0.07 -0.70 0.055  0.18 0.0 -0.69 0.074
+tail mane - 0 1.45 -0.88 0.07  0 1.36 -1.06 0.12  0 0.98 -1.13 0.11  0 0.58 -1.08 0.035
+ear coat 8.15 30 0.19 0.09 1.0 0.25 0.15
+eye 8.9 66 0.022
+mane 0.13 0.028
+col coat 7A4628
+col mane 2A1C14
+sock 0.55 mane
+paint mane 10.4 11 0 180
+big
+
+species pony like horse
+size 0.74 1.15
+mane 0.17 0.045
+tail mane - 0 1.08 -0.65 0.06  0 0.98 -0.80 0.13  0 0.65 -0.84 0.12  0 0.30 -0.80 0.04
+
+species donkey like horse
+size 0.76 1.02
+ear coat 8.15 32 0.29 0.09 1.0 0.35 0.1
+col coat 8A8078
+col mane 3A322C
+col belly D8D0C4
+col face D8D0C4
+paint belly 0 5 135 180
+paint face 9.8 11 0 180
+mane 0.08 0.022
+sock 0.10 mane
+tail coat mane 0 1.10 -0.68 0.035  0 0.82 -0.79 0.025  0 0.60 -0.78 0.025  0 0.42 -0.76 0.06
+
+species mule like donkey
+size 1.15
+col coat 6A5040
+col belly A89078
+col face C0AC94
+
+species zebra like horse
+size 0.88 1.02
+col coat EEEAE0
+col mark 221E1C
+col mane 2A2422
+pattern stripes 0.36
+sock 0.04 hoof
+paint mark 10.2 11 0 180
+mane 0.12 0.026
+tail coat mane 0 1.28 -0.80 0.035  0 1.05 -0.93 0.025  0 0.78 -0.93 0.025  0 0.56 -0.91 0.075
+
+species okapi like horse
+size 0.9
+col coat 4A2A22
+col mark E8E0D0
+col mane 2A1810
+col face C8B8A8
+mane 0.04 0.02
+ear coat 8.15 38 0.26 0.14 0.9 0.6 0.1
+paint face 9.4 10.4 40 180
+sock 0.42 mark
+tail coat mane 0 1.28 -0.82 0.035  0 1.0 -0.90 0.025  0 0.75 -0.90 0.05
+
+species cow
+st -0.98 1.38 -0.95 1.14 0.12
+st -0.84 1.50 -0.80 0.86 0.34
+st -0.50 1.47 -0.46 0.62 0.38
+st -0.05 1.42  0.00 0.56 0.43
+st  0.38 1.47  0.44 0.62 0.37
+st  0.66 1.52  0.86 0.82 0.28
+st  0.92 1.53  1.05 1.02 0.16
+st  1.10 1.53  1.16 1.13 0.14
+st  1.26 1.55  1.20 1.16 0.17
+st  1.48 1.44  1.34 1.10 0.14
+st  1.66 1.27  1.52 1.04 0.11
+st  1.72 1.20  1.62 1.06 0.085
+neck 5
+head 8
+front 0.24 0.98 0.55 0.17  0.25 0.70 0.54 0.10  0.24 0.42 0.55 0.064  0.24 0.15 0.55 0.052  0.24 0.07 0.57 0.062  0.24 0.0 0.58 0.078
+hind  0.24 1.05 -0.66 0.24  0.27 0.78 -0.54 0.15  0.25 0.50 -0.82 0.072  0.24 0.15 -0.75 0.052  0.24 0.07 -0.72 0.062  0.24 0.0 -0.71 0.078
+tail coat mane 0 1.42 -0.95 0.05  0 1.15 -1.07 0.028  0 0.75 -1.08 0.022  0 0.45 -1.06 0.06
+ear coat 8.3 68 0.20 0.11 0.15 1.0 0.1
+horn horn - 0.11 1.55 1.27 0.035  0.26 1.62 1.27 0.026  0.30 1.76 1.31 0.006
+eye 9.0 64 0.024
+col coat F0ECE4
+col mark 26221F
+col face E0A8A0
+col mane 26221F
+pattern patches 0.62
+paint face 10.3 11 0 180
+paint mark 8.0 9.4 30 180
+big
+
+species redcow like cow
+plain
+col coat 8C4E2E
+col face C8A088
+col mane 5A3420
+paint face 10.3 11 0 180
+
+species browncow like cow
+plain
+col coat 9A6A44
+col belly C8A880
+col face E0D0B8
+col mane 4A3020
+paint face 10.1 11 0 180
+paint belly 0 4 140 180
+
+species bull like cow
+size 1.06 1.12 all
+plain
+col coat 2A2422
+col face 4A3C36
+col mane 1A1614
+st -0.98 1.38 -0.95 1.14 0.12
+st -0.84 1.52 -0.80 0.90 0.35
+st -0.50 1.45 -0.46 0.72 0.36
+st -0.05 1.46  0.00 0.62 0.42
+st  0.36 1.66  0.44 0.60 0.44
+st  0.66 1.74  0.86 0.74 0.36
+st  0.92 1.70  1.05 0.94 0.23
+st  1.10 1.62  1.16 1.08 0.19
+st  1.26 1.56  1.20 1.14 0.19
+st  1.48 1.44  1.34 1.08 0.15
+st  1.66 1.26  1.52 1.02 0.12
+st  1.72 1.19  1.62 1.04 0.095
+horn horn - 0.14 1.55 1.27 0.05  0.36 1.58 1.30 0.035  0.44 1.72 1.40 0.006
+
+species zebu like cow
+plain
+size 0.95 0.94
+col coat E8E4DA
+col face 9A928A
+col mane 5A544C
+col horn 4A4238
+st -0.93 1.31 -0.90 1.08 0.11
+st -0.80 1.42 -0.76 0.82 0.31
+st -0.48 1.40 -0.44 0.66 0.33
+st -0.05 1.36  0.00 0.62 0.36
+st  0.30 1.50  0.42 0.62 0.34
+st  0.55 1.76  0.82 0.66 0.25
+st  0.86 1.45  1.02 0.72 0.13
+st  1.04 1.45  1.12 0.96 0.12
+st  1.20 1.47  1.14 1.10 0.15
+st  1.42 1.37  1.28 1.04 0.12
+st  1.58 1.21  1.45 0.99 0.10
+st  1.64 1.14  1.55 1.01 0.075
+ear coat 8.3 72 0.30 0.13 -0.35 1.0 0.15
+horn horn - 0.09 1.47 1.19 0.035  0.19 1.63 1.17 0.025  0.22 1.85 1.16 0.006
+paint face 10.3 11 0 180
+
+species ox like zebu
+
+species yak like cow
+plain
+size 0.92 1.1
+col coat 2A2422
+col face 7A6A60
+col mane 1A1614
+wool 0.07
+st -0.93 1.27 -0.90 0.98 0.13
+st -0.80 1.39 -0.76 0.66 0.34
+st -0.48 1.36 -0.44 0.46 0.40
+st -0.05 1.35  0.00 0.42 0.44
+st  0.34 1.56  0.42 0.44 0.41
+st  0.62 1.68  0.82 0.56 0.32
+st  0.90 1.48  1.02 0.72 0.18
+st  1.06 1.40  1.12 0.92 0.15
+st  1.22 1.42  1.14 1.04 0.17
+st  1.44 1.32  1.30 1.00 0.14
+st  1.60 1.17  1.47 0.96 0.11
+st  1.66 1.10  1.56 0.98 0.08
+horn horn - 0.11 1.42 1.22 0.045  0.38 1.48 1.24 0.032  0.48 1.72 1.20 0.007
+tail coat - 0 1.30 -0.92 0.06  0 1.0 -1.08 0.14  0 0.55 -1.08 0.12  0 0.30 -1.04 0.03
+paint face 10.2 11 0 180
+
+species highland like cow
+plain
+size 0.9 1.08 all
+col coat B5652C
+col face 9A6A54
+col mane C07030
+wool 0.055
+mane 0.10 0.11
+horn horn - 0.12 1.55 1.27 0.04  0.50 1.55 1.28 0.028  0.70 1.78 1.32 0.006
+paint face 10.3 11 0 180
+
+species bison like cow
+plain
+size 1.12 1.05 all
+col coat 5E4430
+col mark 3A281C
+col face 2A1C14
+col mane 2E2016
+col horn 4A4238
+wool 0.045
+st -0.95 1.16 -0.92 0.92 0.11
+st -0.82 1.30 -0.78 0.78 0.28
+st -0.50 1.30 -0.46 0.70 0.30
+st -0.10 1.46 -0.02 0.60 0.38
+st  0.30 1.86  0.40 0.56 0.47
+st  0.60 1.98  0.80 0.54 0.46
+st  0.92 1.66  1.04 0.52 0.29
+st  1.10 1.42  1.16 0.56 0.22
+st  1.30 1.42  1.18 0.66 0.25
+st  1.52 1.22  1.34 0.66 0.19
+st  1.66 1.00  1.50 0.68 0.13
+st  1.70 0.90  1.60 0.72 0.09
+horn horn - 0.17 1.34 1.27 0.045  0.36 1.38 1.28 0.032  0.38 1.57 1.30 0.006
+tail coat mane 0 1.15 -0.92 0.045  0 0.95 -1.02 0.03  0 0.68 -1.02 0.06
+paint mark 5.2 11 0 180
+paint mark 0 4 150 180
+sock 0.55 mark
+
+species buffalo like cow
+plain
+size 1.02 1.12
+col coat 33302E
+col face 1E1C1C
+col mane 1A1818
+col horn 8A8070
+horn horn - 0.13 1.57 1.24 0.075  0.45 1.55 1.14 0.055  0.66 1.64 0.98 0.030  0.66 1.76 0.90 0.006
+ear coat 8.4 85 0.24 0.14 -0.1 1.0 0.1
+paint face 10.3 11 0 180
+
+species gaur like bull
+col coat 2E221C
+col face 8A7A6A
+col horn D8CCA0
+sock 0.50 face
+paint face 10.2 11 0 180
+
+species sheep
+st -0.56 0.70 -0.55 0.58 0.07
+st -0.45 0.86 -0.43 0.44 0.24
+st -0.20 0.88 -0.18 0.36 0.29
+st  0.08 0.87  0.10 0.34 0.30
+st  0.30 0.86  0.35 0.40 0.25
+st  0.42 0.88  0.53 0.52 0.17
+st  0.52 0.98  0.63 0.68 0.10
+st  0.60 1.04  0.68 0.76 0.085
+st  0.68 1.08  0.70 0.78 0.095
+st  0.80 0.99  0.75 0.77 0.08
+st  0.90 0.87  0.82 0.75 0.052
+st  0.93 0.83  0.87 0.76 0.035
+neck 5
+head 8
+front 0.15 0.56 0.28 0.075  0.14 0.34 0.29 0.042  0.14 0.20 0.30 0.034  0.14 0.08 0.30 0.028  0.14 0.0 0.32 0.042
+hind  0.14 0.60 -0.33 0.11  0.15 0.40 -0.28 0.065  0.14 0.26 -0.44 0.036  0.14 0.09 -0.40 0.028  0.14 0.0 -0.37 0.042
+tail coat - 0 0.76 -0.52 0.06  0 0.60 -0.60 0.05
+ear face 8.1 62 0.13 0.075 -0.05 1.0 0.1
+eye 8.8 62 0.018
+col coat ECE8DA
+col face 2C2826
+col legs 3A3430
+paint face 7.6 11 0 180
+paint legs 7.0 7.6 60 180
+sock 0.36 legs
+wool 0.032
+
+species brownsheep like sheep
+col coat 8A6A50
+
+species whitesheep like sheep
+col face E8DCCC
+col legs D8CCBC
+
+species lamb like whitesheep
+size 0.62
+wool 0.016
+
+species ram like sheep
+col face B8A890
+col legs 8A7A68
+horn horn - 0.07 1.08 0.68 0.040  0.17 1.11 0.57 0.034  0.20 0.95 0.52 0.028  0.17 0.86 0.63 0.022  0.20 0.90 0.72 0.008
+
+species bighorn like ram
+size 1.12
+plain
+col coat 8A6A4A
+col face B09878
+col belly E8E0D0
+col horn A8946C
+wool 0
+paint belly 0 1 30 180
+paint face 9.6 11 0 180
+paint belly 0 4 145 180
+horn horn - 0.07 1.09 0.68 0.070  0.19 1.14 0.55 0.060  0.24 0.93 0.50 0.048  0.20 0.82 0.64 0.034  0.25 0.88 0.76 0.010
+
+species goat like sheep
+plain
+wool 0.008
+col coat D8D0C0
+col face C8BCA8
+col legs A89C88
+col horn 8A7A60
+st -0.54 0.72 -0.52 0.62 0.05
+st -0.44 0.83 -0.42 0.50 0.16
+st -0.20 0.80 -0.18 0.44 0.19
+st  0.08 0.79  0.10 0.40 0.21
+st  0.29 0.83  0.34 0.42 0.17
+st  0.40 0.87  0.51 0.53 0.12
+st  0.51 1.01  0.60 0.73 0.07
+st  0.59 1.10  0.66 0.84 0.062
+st  0.67 1.14  0.69 0.87 0.075
+st  0.79 1.05  0.75 0.85 0.062
+st  0.89 0.94  0.82 0.83 0.042
+st  0.92 0.90  0.87 0.84 0.028
+horn horn - 0.045 1.13 0.68 0.028  0.085 1.29 0.60 0.020  0.12 1.35 0.45 0.005
+horn coat - 0 0.82 0.79 0.022  0 0.68 0.80 0.028  0 0.60 0.79 0.004
+ear coat 8.1 65 0.15 0.065 0.15 1.0 0.15
+tail coat - 0 0.78 -0.50 0.035  0 0.92 -0.58 0.012
+sock 0.0
+
+species ibex like goat
+size 1.1
+col coat 8A7258
+col face 6A5440
+col legs 5A4838
+col belly D8CCB8
+paint belly 0 4 150 180
+horn horn - 0.05 1.14 0.68 0.042  0.09 1.45 0.58 0.034  0.15 1.60 0.30 0.024  0.20 1.48 0.06 0.006
+
+species mountaingoat like goat
+col coat F0EEE6
+col face E8E4DA
+col legs E0DCD0
+col horn 2A2622
+wool 0.035
+size 1.08 1.12
+
+species deer
+st -0.66 0.98 -0.64 0.82 0.06
+st -0.54 1.07 -0.52 0.70 0.17
+st -0.25 1.05 -0.22 0.68 0.175
+st  0.06 1.02  0.09 0.60 0.20
+st  0.33 1.07  0.38 0.60 0.18
+st  0.46 1.10  0.61 0.74 0.13
+st  0.59 1.28  0.71 1.02 0.075
+st  0.68 1.44  0.76 1.20 0.062
+st  0.76 1.52  0.79 1.26 0.085
+st  0.90 1.42  0.86 1.24 0.07
+st  1.03 1.30  0.96 1.19 0.042
+st  1.07 1.26  1.02 1.18 0.030
+neck 5
+head 8
+front 0.11 0.78 0.33 0.085  0.11 0.55 0.33 0.045  0.11 0.34 0.34 0.028  0.11 0.10 0.34 0.022  0.11 0.0 0.36 0.034
+hind  0.11 0.82 -0.42 0.13  0.12 0.62 -0.35 0.075  0.11 0.42 -0.55 0.033  0.11 0.11 -0.49 0.022  0.11 0.0 -0.47 0.034
+tail coat belly 0 0.98 -0.63 0.05  0 0.92 -0.72 0.05  0 0.84 -0.74 0.015
+ear coat 8.1 40 0.18 0.085 0.9 0.6 0.15
+eye 8.8 64 0.022
+col coat A8703F
+col belly E8DCC4
+col face 2A1E18
+col horn C8B48C
+paint belly 0 1.2 40 180
+paint belly 1.2 5 145 180
+paint belly 9.6 10.4 0 180
+paint face 10.4 11 0 180
+big
+
+species stag like deer
+size 1.2 1.05
+col coat 8E5A34
+horn horn - 0.05 1.52 0.77 0.028  0.13 1.74 0.66 0.022  0.27 1.93 0.62 0.017  0.32 2.12 0.70 0.005
+horn horn - 0.13 1.74 0.66 0.018  0.17 1.86 0.83 0.004
+horn horn - 0.27 1.93 0.62 0.014  0.40 2.04 0.74 0.004
+
+species sika like deer
+col coat A8603A
+col mark F0E8DC
+pattern spots 0.17
+
+species sikastag like sika
+size 1.08
+horn horn - 0.05 1.52 0.77 0.022  0.13 1.74 0.66 0.018  0.22 1.92 0.66 0.004
+horn horn - 0.13 1.74 0.66 0.015  0.17 1.84 0.82 0.004
+
+species roedeer like deer
+size 0.8
+col coat B06A38
+
+species elk like stag
+size 1.12
+col coat B08858
+col mark 4A3020
+col mane 4A3020
+paint mark 4.6 8 0 180
+sock 0.55 mark
+mane 0.0
+
+species reindeer like deer
+size 1.05 1.1
+col coat 8A7868
+col belly E8E4DC
+col legs D8D0C4
+paint belly 4.8 6.6 80 180
+sock 0.18 legs
+horn horn - 0.05 1.52 0.77 0.026  0.17 1.76 0.56 0.020  0.24 2.05 0.64 0.016  0.22 2.18 0.88 0.005
+horn horn - 0.17 1.76 0.56 0.016  0.34 1.86 0.54 0.004
+horn horn - 0.07 1.56 0.80 0.016  0.09 1.62 1.02 0.014  0.12 1.74 1.14 0.004
+
+species moose like deer
+size 1.55 1.1 all
+col coat 4E382A
+col belly 6A5444
+col legs 9A8874
+col face 2A1C14
+st -0.66 0.96 -0.64 0.78 0.07
+st -0.54 1.06 -0.52 0.66 0.18
+st -0.25 1.03 -0.22 0.64 0.19
+st  0.06 1.10  0.09 0.55 0.23
+st  0.33 1.30  0.38 0.56 0.22
+st  0.46 1.26  0.61 0.68 0.16
+st  0.62 1.27  0.72 0.86 0.11
+st  0.73 1.31  0.80 0.96 0.09
+st  0.82 1.35  0.83 1.02 0.11
+st  0.98 1.24  0.90 0.98 0.095
+st  1.13 1.11  1.00 0.90 0.085
+st  1.19 1.02  1.08 0.89 0.06
+front 0.12 0.74 0.32 0.085  0.12 0.54 0.32 0.045  0.12 0.33 0.33 0.030  0.12 0.10 0.33 0.024  0.12 0.0 0.35 0.038
+paint belly 0 1.2 40 180
+paint belly 9.6 10.4 180 180
+paint face 10.3 11 0 180
+ear coat 8.1 45 0.19 0.09 0.8 0.8 0.1
+horn horn - 0.08 1.32 0.84 0.050  0.24 1.41 0.80 0.042
+headfin horn 0.18 1.40 0.92  0.18 1.40 0.66  0.56 1.62 0.92
+headfin horn 0.18 1.40 0.70  0.30 1.45 0.62  0.60 1.60 0.60
+headfin horn 0.22 1.42 0.66  0.56 1.62 0.92  0.60 1.60 0.60
+horn horn - 0.54 1.58 0.90 0.018  0.62 1.74 0.96 0.004
+horn horn - 0.56 1.59 0.74 0.018  0.70 1.74 0.74 0.004
+sock 0.45 legs
+tail coat - 0 0.95 -0.64 0.04  0 0.86 -0.68 0.02
+
+species impala like deer
+size 0.9 0.9 all
+col coat B4713C
+col mane 3A2418
+horn horn - 0.04 1.52 0.77 0.020  0.14 1.72 0.66 0.017  0.20 1.92 0.62 0.012  0.14 2.08 0.68 0.004
+tail coat belly 0 0.98 -0.63 0.035  0 0.80 -0.70 0.035  0 0.68 -0.70 0.012
+
+species pronghorn like impala
+col coat C08A50
+col face 2A2420
+paint belly 6 7 60 180
+paint belly 0 1.5 30 180
+horn horn - 0.045 1.52 0.77 0.026  0.07 1.68 0.76 0.018  0.09 1.74 0.66 0.005
+
+species saiga like impala
+col coat C8AA7A
+horn horn - 0.045 1.52 0.77 0.022  0.08 1.70 0.72 0.014  0.07 1.84 0.72 0.004
+st -0.66 0.98 -0.64 0.82 0.06
+st -0.54 1.07 -0.52 0.68 0.19
+st -0.25 1.05 -0.22 0.66 0.19
+st  0.06 1.02  0.09 0.60 0.21
+st  0.33 1.07  0.38 0.62 0.19
+st  0.46 1.10  0.61 0.76 0.13
+st  0.59 1.26  0.71 1.00 0.08
+st  0.68 1.40  0.76 1.16 0.07
+st  0.76 1.50  0.79 1.22 0.09
+st  0.92 1.42  0.86 1.18 0.085
+st  1.06 1.28  0.96 1.06 0.075
+st  1.10 1.18  1.04 1.06 0.055
+
+species oryx like deer
+size 1.08
+col coat EEE8DC
+col face 3A2A20
+col legs 5A3A26
+col mane 4A3424
+col horn 3A3028
+paint face 8.8 9.8 25 100
+sock 0.5 legs
+horn horn - 0.045 1.52 0.77 0.022  0.09 1.82 0.55 0.016  0.13 2.12 0.30 0.010  0.16 2.32 0.10 0.003
+tail coat legs 0 0.98 -0.63 0.035  0 0.66 -0.72 0.022  0 0.42 -0.72 0.045
+
+species nilgai like deer
+size 1.22 1.05
+col coat 6A7282
+col belly C8C4BC
+col legs 4A4A52
+col mane 2A2A32
+horn horn - 0.05 1.52 0.77 0.022  0.07 1.66 0.74 0.004
+mane 0.05 0.016
+
+species llama
+st -0.60 1.02 -0.58 0.86 0.08
+st -0.48 1.13 -0.46 0.72 0.22
+st -0.22 1.12 -0.20 0.66 0.24
+st  0.06 1.10  0.08 0.64 0.25
+st  0.30 1.14  0.36 0.66 0.21
+st  0.42 1.18  0.58 0.84 0.14
+st  0.48 1.46  0.66 1.34 0.085
+st  0.54 1.72  0.69 1.60 0.072
+st  0.60 1.88  0.70 1.66 0.095
+st  0.76 1.83  0.74 1.65 0.078
+st  0.88 1.76  0.84 1.64 0.050
+st  0.91 1.73  0.89 1.65 0.034
+neck 5
+head 8
+front 0.13 0.82 0.30 0.09  0.13 0.55 0.30 0.055  0.13 0.34 0.31 0.038  0.13 0.10 0.31 0.032  0.13 0.0 0.34 0.05
+hind  0.13 0.86 -0.36 0.14  0.14 0.62 -0.30 0.09  0.13 0.42 -0.48 0.044  0.13 0.11 -0.43 0.032  0.13 0.0 -0.40 0.05
+tail coat - 0 1.04 -0.56 0.07  0 1.02 -0.68 0.07  0 0.82 -0.72 0.03
+ear coat 8.1 28 0.17 0.065 1.0 0.3 0.1
+eye 8.8 64 0.022
+col coat C89060
+col belly F0E8DC
+col face 8A6A50
+col mane 8A5A38
+paint face 9.6 11 0 180
+paint belly 0 6 145 180
+wool 0.022
+big
+
+species guanaco like llama
+
+species whitellama like llama
+col coat EEE8DC
+col belly F4F0E8
+col face C8B8A8
+
+species alpaca like llama
+size 0.82 1.15
+wool 0.045
+
+species vicuna like llama
+size 0.86 0.85
+wool 0.006
+col coat C8884A
+
+species camel
+st -0.84 1.62 -0.82 1.38 0.09
+st -0.68 1.86 -0.66 1.14 0.28
+st -0.38 1.90 -0.36 1.10 0.34
+st -0.02 2.42  0.02 1.00 0.34
+st  0.34 2.00  0.40 0.98 0.33
+st  0.58 1.86  0.82 1.06 0.24
+st  0.96 1.68  1.02 1.26 0.14
+st  1.28 1.96  1.34 1.70 0.11
+st  1.38 2.24  1.50 2.00 0.12
+st  1.60 2.20  1.60 1.98 0.11
+st  1.80 2.10  1.74 1.94 0.08
+st  1.87 2.04  1.82 1.94 0.055
+neck 5
+head 8
+front 0.20 1.34 0.50 0.16  0.20 1.00 0.48 0.085  0.20 0.66 0.50 0.078  0.20 0.20 0.50 0.050  0.20 0.08 0.52 0.066  0.20 0.0 0.56 0.11
+hind  0.19 1.40 -0.55 0.22  0.21 1.05 -0.45 0.13  0.20 0.70 -0.72 0.075  0.20 0.18 -0.65 0.046  0.20 0.08 -0.62 0.064  0.20 0.0 -0.58 0.11
+tail coat mane 0 1.74 -0.82 0.05  0 1.35 -0.96 0.028  0 1.05 -0.94 0.055
+ear coat 8.1 45 0.12 0.08 0.9 0.7 0.1
+eye 8.9 62 0.026
+col coat C49862
+col mane 7A5634
+col face A88058
+paint face 10.2 11 0 180
+paint mane 6 7.4 160 180
+big
+
+species bactrian like camel
+col coat 96724A
+col mane 4A3420
+col face 7A5A3C
+wool 0.022
+st -0.84 1.62 -0.82 1.38 0.09
+st -0.66 1.92 -0.64 1.10 0.30
+st -0.38 2.46 -0.36 1.04 0.32
+st -0.04 1.84  0.00 0.98 0.37
+st  0.32 2.48  0.40 0.96 0.32
+st  0.58 1.82  0.82 1.02 0.25
+st  0.96 1.62  1.02 1.18 0.16
+st  1.28 1.94  1.34 1.60 0.13
+st  1.38 2.24  1.50 1.96 0.13
+st  1.60 2.20  1.60 1.96 0.12
+st  1.80 2.10  1.74 1.92 0.085
+st  1.87 2.04  1.82 1.93 0.06
+
+species giraffe
+st -0.78 1.90 -0.76 1.72 0.08
+st -0.64 2.12 -0.62 1.52 0.25
+st -0.34 2.22 -0.32 1.46 0.30
+st  0.02 2.42  0.06 1.44 0.33
+st  0.36 2.68  0.46 1.50 0.31
+st  0.56 2.86  0.82 1.84 0.23
+st  0.98 3.52  1.24 2.98 0.13
+st  1.38 4.20  1.56 3.96 0.10
+st  1.52 4.44  1.62 4.06 0.12
+st  1.76 4.34  1.70 4.04 0.11
+st  1.98 4.16  1.88 3.99 0.075
+st  2.05 4.10  1.99 3.99 0.05
+neck 5
+head 8
+front 0.17 1.84 0.46 0.15  0.18 1.38 0.46 0.085  0.18 0.86 0.47 0.062  0.18 0.22 0.47 0.050  0.18 0.09 0.50 0.062  0.18 0.0 0.52 0.085
+hind  0.16 1.90 -0.48 0.21  0.19 1.45 -0.40 0.13  0.18 0.92 -0.62 0.066  0.18 0.22 -0.56 0.048  0.18 0.09 -0.53 0.062  0.18 0.0 -0.51 0.085
+tail coat mane 0 2.02 -0.76 0.045  0 1.5 -0.90 0.025  0 1.05 -0.90 0.07
+ear coat 8.2 55 0.20 0.09 0.5 1.0 0.1
+horn coat mane 0.06 4.40 1.52 0.028  0.08 4.60 1.46 0.022  0.085 4.66 1.45 0.034
+eye 8.9 64 0.030
+mane 0.09 0.022
+col coat E4C488
+col mark 96582A
+col mane 5A3418
+col face C8A474
+pattern net 0.30
+sock 0.75 coat
+paint coat 9.4 11 0 180
+paint face 10.2 11 0 180
+big
+
+species elephant
+st -1.45 1.90 -1.42 1.55 0.25
+st -1.25 2.45 -1.20 1.20 0.68
+st -0.70 2.62 -0.66 1.14 0.86
+st -0.05 2.56  0.00 1.02 0.92
+st  0.55 2.78  0.62 1.14 0.80
+st  0.98 2.72  1.12 1.30 0.62
+st  1.28 2.90  1.34 1.50 0.46
+st  1.60 3.02  1.58 1.66 0.50
+st  1.98 2.82  1.84 1.66 0.42
+st  2.18 2.40  1.94 1.74 0.27
+st  2.24 2.10  2.00 1.82 0.18
+neck 5
+head 7
+front 0.52 1.70 0.78 0.34  0.52 1.10 0.80 0.25  0.52 0.55 0.80 0.215  0.52 0.14 0.80 0.215  0.52 0.0 0.80 0.25
+hind  0.50 1.75 -0.90 0.40  0.54 1.12 -0.82 0.28  0.52 0.62 -0.94 0.215  0.52 0.14 -0.90 0.21  0.52 0.0 -0.90 0.245
+trunk coat - 0 2.20 2.08 0.22  0 1.68 2.32 0.16  0 1.10 2.40 0.12  0 0.58 2.36 0.092  0 0.30 2.46 0.072  0 0.32 2.64 0.055
+horn horn - 0.24 1.86 1.96 0.075  0.30 1.45 2.30 0.058  0.34 1.33 2.66 0.038  0.35 1.42 2.90 0.008
+headfin coat 0.74 2.40 1.30  0.46 2.92 1.45  0.74 3.07 1.32
+headfin coat 0.74 2.40 1.30  0.74 3.07 1.32  1.02 2.98 1.21
+headfin coat 0.74 2.40 1.30  1.02 2.98 1.21  1.19 2.70 1.12
+headfin coat 0.74 2.40 1.30  1.19 2.70 1.12  1.21 2.34 1.11
+headfin coat 0.74 2.40 1.30  1.21 2.34 1.11  1.10 2.00 1.15
+headfin coat 0.74 2.40 1.30  1.10 2.00 1.15  0.90 1.76 1.22
+headfin coat 0.74 2.40 1.30  0.90 1.76 1.22  0.66 1.72 1.33
+headfin coat 0.74 2.40 1.30  0.66 1.72 1.33  0.46 1.90 1.45
+headfin coat 0.74 2.40 1.30  0.46 1.90 1.45  0.46 2.92 1.45
+tail coat mane 0 2.20 -1.40 0.09  0 1.60 -1.62 0.05  0 1.10 -1.62 0.035  0 0.85 -1.60 0.08
+eye 8.2 68 0.05
+col coat 8A8582
+col mane 3A3634
+col horn EEE8D4
+big
+
+species rhino
+st -1.10 1.20 -1.08 0.92 0.16
+st -0.92 1.55 -0.88 0.68 0.46
+st -0.45 1.50 -0.42 0.58 0.52
+st  0.05 1.46  0.08 0.52 0.56
+st  0.48 1.66  0.55 0.56 0.50
+st  0.78 1.62  0.95 0.62 0.38
+st  1.00 1.42  1.15 0.72 0.27
+st  1.20 1.36  1.28 0.74 0.23
+st  1.42 1.26  1.38 0.70 0.21
+st  1.68 1.06  1.56 0.64 0.17
+st  1.86 0.88  1.74 0.62 0.13
+st  1.91 0.80  1.84 0.66 0.10
+neck 5
+head 7
+front 0.32 0.90 0.66 0.23  0.33 0.56 0.66 0.16  0.33 0.28 0.66 0.13  0.33 0.0 0.67 0.15
+hind  0.31 0.95 -0.70 0.29  0.35 0.62 -0.62 0.17  0.33 0.34 -0.80 0.13  0.33 0.0 -0.76 0.15
+horn horn - 0 1.04 1.70 0.10  0 1.32 1.82 0.055  0 1.55 1.80 0.006
+horn horn - 0 1.24 1.48 0.07  0 1.45 1.50 0.006
+ear coat 7.4 36 0.22 0.11 0.9 0.6 0.2
+eye 8.6 72 0.028
+tail coat mane 0 1.35 -1.08 0.06  0 0.85 -1.22 0.03  0 0.65 -1.20 0.05
+col coat 8C8884
+col mane 3A3634
+col horn BEB49C
+col hoof 5A544E
+big
+
+species hippo
+st -1.08 0.92 -1.06 0.66 0.20
+st -0.90 1.32 -0.86 0.42 0.58
+st -0.40 1.42 -0.36 0.34 0.68
+st  0.10 1.38  0.14 0.32 0.68
+st  0.52 1.36  0.60 0.42 0.56
+st  0.80 1.34  0.95 0.56 0.40
+st  1.00 1.38  1.06 0.62 0.32
+st  1.18 1.38  1.20 0.64 0.30
+st  1.38 1.16  1.34 0.62 0.24
+st  1.66 1.06  1.60 0.56 0.33
+st  1.80 0.96  1.74 0.60 0.28
+neck 5
+head 7
+front 0.38 0.66 0.62 0.23  0.40 0.36 0.64 0.16  0.40 0.12 0.66 0.13  0.40 0.0 0.68 0.15
+hind  0.36 0.70 -0.68 0.29  0.40 0.40 -0.62 0.17  0.40 0.14 -0.72 0.13  0.40 0.0 -0.70 0.15
+roundear coat 7.0 38 0.14 0.13 1.0 0.5 0
+eye 7.7 42 0.038
+tail coat - 0 1.05 -1.05 0.07  0 0.72 -1.16 0.02
+col coat 7E6870
+col belly B89090
+paint belly 0 6 140 180
+paint belly 9 10 80 180
+big
+
+species pig
+st -0.60 0.66 -0.59 0.52 0.10
+st -0.48 0.78 -0.46 0.34 0.24
+st -0.18 0.82 -0.16 0.28 0.27
+st  0.14 0.81  0.16 0.28 0.27
+st  0.36 0.78  0.40 0.32 0.23
+st  0.50 0.76  0.57 0.36 0.17
+st  0.62 0.74  0.66 0.40 0.14
+st  0.74 0.72  0.74 0.42 0.135
+st  0.86 0.63  0.82 0.41 0.095
+st  0.99 0.54  0.93 0.39 0.058
+st  1.02 0.52  0.99 0.39 0.055
+neck 5
+head 7
+front 0.15 0.42 0.32 0.095  0.15 0.24 0.33 0.050  0.15 0.08 0.33 0.035  0.15 0.0 0.35 0.044
+hind  0.15 0.46 -0.36 0.125  0.16 0.30 -0.31 0.072  0.15 0.16 -0.44 0.040  0.15 0.0 -0.39 0.044
+tail coat - 0 0.66 -0.58 0.028  0 0.74 -0.66 0.018  0 0.66 -0.70 0.012  0 0.62 -0.65 0.006
+ear coat 7.0 38 0.17 0.12 0.7 0.5 -0.45
+eye 8.0 52 0.017
+col coat E0A898
+col face C88078
+paint face 9.6 10 0 180
+big
+
+species iberianpig like pig
+col coat 3A2E2C
+col face 6A4A48
+
+species boar like pig
+size 1.05
+col coat 4A3A2C
+col mane 2A2018
+col face 2A2020
+col horn E8E0CC
+mane 0.09 0.04
+horn horn - 0.07 0.46 0.88 0.020  0.12 0.55 0.92 0.004
+ear coat 7.0 34 0.14 0.09 1.0 0.4 0.1
+wool 0.014
+
+species piglet like boar
+size 0.42
+col coat B08858
+col mark 4A3424
+pattern stripes 0.11
+mane 0
+nohorn
+
+species warthog like boar
+size 0.95 0.9
+col coat 8A7A6C
+col mane 4A3428
+mane 0.14 0.02
+wool 0
+horn horn - 0.08 0.48 0.86 0.030  0.20 0.54 0.92 0.022  0.22 0.66 0.90 0.004
+tail coat mane 0 0.66 -0.58 0.024  0 0.92 -0.66 0.016  0 1.08 -0.66 0.035
+
+species capybara like pig
+size 0.82 1.02
+col coat 9A6A40
+col face 5A3C28
+wool 0.012
+st -0.52 0.62 -0.51 0.44 0.12
+st -0.40 0.76 -0.38 0.28 0.23
+st -0.12 0.77 -0.10 0.25 0.26
+st  0.16 0.73  0.18 0.27 0.24
+st  0.36 0.72  0.40 0.30 0.20
+st  0.48 0.76  0.54 0.34 0.15
+st  0.58 0.82  0.62 0.44 0.13
+st  0.70 0.83  0.70 0.48 0.13
+st  0.84 0.80  0.82 0.49 0.12
+st  0.96 0.74  0.94 0.50 0.10
+st  0.99 0.71  0.98 0.53 0.07
+roundear face 7.0 34 0.08 0.07 1.0 0.4 0.1
+eye 7.8 44 0.020
+paint face 9.3 10 0 180
+notail
+
+# ---- Paws -----------------------------------------------------------------------------------------------------------
+species dog
+st -0.40 0.55 -0.39 0.45 0.05
+st -0.32 0.62 -0.30 0.37 0.115
+st -0.16 0.59 -0.15 0.36 0.10
+st  0.03 0.58  0.04 0.30 0.135
+st  0.20 0.62  0.22 0.28 0.135
+st  0.29 0.63  0.40 0.39 0.11
+st  0.36 0.74  0.47 0.55 0.078
+st  0.43 0.83  0.52 0.65 0.085
+st  0.53 0.83  0.56 0.65 0.082
+st  0.61 0.76  0.61 0.66 0.052
+st  0.72 0.745 0.71 0.675 0.032
+neck 5
+head 7
+front 0.095 0.46 0.23 0.068  0.10 0.31 0.21 0.044  0.095 0.14 0.245 0.030  0.095 0.05 0.26 0.030  0.095 0.022 0.31 0.030
+hind  0.09 0.50 -0.28 0.10  0.11 0.34 -0.18 0.068  0.10 0.17 -0.37 0.032  0.10 0.045 -0.33 0.030  0.10 0.022 -0.27 0.030
+tail coat - 0 0.58 -0.39 0.042  0 0.60 -0.54 0.032  0 0.72 -0.66 0.010
+ear mark 7.4 45 0.12 0.075 0.8 0.6 0.25
+eye 8.3 50 0.016
+col coat B08C5E
+col mark 6A4A30
+col face 2A2220
+col hoof 4A3C34
+paint face 9.8 10 0 180
+big
+
+species pup like dog
+size 0.55
+
+species collie like dog
+col coat 24201E
+col mark F0ECE4
+col belly F0ECE4
+col face 1A1616
+wool 0.014
+paint belly 4 7 70 180
+paint belly 3 4 135 180
+paint belly 8.2 9.8 0 45
+paint face 9.8 10 0 180
+sock 0.14 belly
+ear coat 7.4 45 0.11 0.07 0.8 0.7 0.15
+tail coat mark 0 0.58 -0.39 0.05  0 0.46 -0.54 0.05  0 0.40 -0.68 0.02
+
+species husky like dog
+col coat 6A6E76
+col mark 3A3C42
+col belly F0F0EC
+col face 1E1C1E
+wool 0.014
+paint belly 3 7 90 180
+paint belly 8 10 70 180
+paint face 9.8 10 0 180
+sock 0.3 belly
+ear coat 7.4 36 0.12 0.075 1.0 0.4 0.1
+tail coat belly 0 0.58 -0.39 0.06  0 0.76 -0.52 0.055  0 0.86 -0.40 0.02
+
+species dingo like dog
+col coat C8803C
+col mark C8803C
+col belly EADCC0
+paint belly 4 7 110 180
+sock 0.1 belly
+ear coat 7.4 36 0.13 0.08 1.0 0.4 0.1
+tail coat belly 0 0.58 -0.39 0.045  0 0.48 -0.56 0.048  0 0.40 -0.70 0.012
+
+species wolf like husky
+size 1.18
+col coat 8A847A
+col mark 4A463E
+col belly D8D0C0
+sock 0.22 belly
+tail coat mark 0 0.68 -0.46 0.07  0 0.54 -0.66 0.075  0 0.42 -0.82 0.02
+
+species coyote like dingo
+col coat A89070
+col belly E4D8C0
+
+species wilddog like dingo
+size 1.05
+col coat 9A6A38
+col mark 241C18
+col belly E8E0D0
+pattern patches 0.2
+ear mark 7.4 45 0.18 0.14 0.9 0.7 0.1
+tail mark belly 0 0.58 -0.39 0.04  0 0.48 -0.56 0.048  0 0.40 -0.70 0.02
+
+species fox like dingo
+size 0.72 0.92 all
+col coat C85A20
+col mark 2A1C16
+col belly F0E8DC
+col legs 2A1C16
+sock 0.20 legs
+ear mark 7.4 36 0.16 0.09 1.0 0.45 0.1
+tail coat belly 0 0.58 -0.39 0.05  0 0.50 -0.58 0.11  0 0.44 -0.80 0.09  0 0.42 -0.94 0.015
+
+species tanuki like dog
+size 0.7 1.3 all
+col coat 8A7258
+col mark 2A201A
+col belly E8DCC0
+paint mark 8 9 40 100
+paint belly 3 6 120 180
+wool 0.02
+tail coat mark 0 0.50 -0.38 0.07  0 0.34 -0.56 0.11  0 0.26 -0.68 0.03
+ear mark 7.4 45 0.09 0.09 0.9 0.6 0.1
+
+species cat
+st -0.21 0.27 -0.20 0.19 0.035
+st -0.17 0.31 -0.16 0.15 0.075
+st -0.06 0.30 -0.05 0.15 0.072
+st  0.05 0.29  0.06 0.13 0.082
+st  0.14 0.30  0.15 0.13 0.075
+st  0.18 0.33  0.22 0.19 0.055
+st  0.21 0.40  0.25 0.27 0.058
+st  0.26 0.43  0.28 0.28 0.072
+st  0.33 0.40  0.32 0.29 0.060
+st  0.355 0.355 0.35 0.305 0.030
+neck 5
+head 6
+front 0.052 0.22 0.13 0.036  0.052 0.13 0.13 0.024  0.052 0.05 0.14 0.019  0.052 0.015 0.155 0.022  0.052 0.012 0.185 0.018
+hind  0.05 0.24 -0.14 0.058  0.062 0.16 -0.08 0.038  0.056 0.09 -0.19 0.018  0.056 0.03 -0.165 0.018  0.056 0.014 -0.135 0.019
+tail coat - 0 0.29 -0.20 0.028  0 0.32 -0.32 0.024  0 0.45 -0.38 0.020  0 0.55 -0.33 0.012
+ear coat 6.9 34 0.08 0.06 1.0 0.4 0
+eye 8.1 44 0.013
+col coat 8A7258
+col mark 4A3A2C
+col belly E8E0D4
+col face C89088
+paint belly 3 7 140 180
+paint face 8.8 9 0 180
+small
+
+species tabby like cat
+col coat 9A8468
+col mark 4A3828
+pattern stripes 0.075
+
+species gingercat like cat
+col coat D88838
+col mark A85A1E
+pattern stripes 0.085
+
+species blackcat like cat
+col coat 26222A
+col belly 26222A
+
+species whitecat like cat
+col coat EEEAE4
+col belly EEEAE4
+
+species lioness
+st -0.82 0.98 -0.80 0.80 0.08
+st -0.68 1.08 -0.64 0.64 0.22
+st -0.36 1.02 -0.32 0.62 0.20
+st  0.02 1.01  0.06 0.55 0.24
+st  0.36 1.11  0.42 0.50 0.27
+st  0.56 1.12  0.74 0.66 0.22
+st  0.70 1.23  0.90 0.86 0.15
+st  0.82 1.35  0.98 0.98 0.16
+st  1.02 1.34  1.06 0.98 0.16
+st  1.16 1.23  1.16 1.00 0.11
+st  1.25 1.18  1.23 1.03 0.075
+neck 5
+head 7
+front 0.18 0.82 0.44 0.14  0.19 0.55 0.40 0.085  0.19 0.24 0.46 0.062  0.19 0.09 0.49 0.064  0.19 0.045 0.59 0.062
+hind  0.17 0.86 -0.56 0.19  0.20 0.60 -0.40 0.12  0.19 0.32 -0.72 0.062  0.19 0.09 -0.65 0.058  0.19 0.045 -0.55 0.062
+tail coat mark 0 0.98 -0.80 0.055  0 0.66 -1.06 0.038  0 0.40 -1.24 0.034  0 0.40 -1.42 0.055
+roundear mark 7.3 40 0.13 0.12 1.0 0.5 0.1
+eye 8.4 46 0.028
+col coat CC9C5C
+col mark 8A6034
+col belly EEDCB4
+col face 3A2820
+col hoof 8A7050
+paint belly 2 7 140 180
+paint belly 9 10 90 180
+paint face 9.8 10 0 70
+big
+
+species lion like lioness
+size 1.08 1.05 all
+col mane 8A4A1E
+st -0.82 0.98 -0.80 0.80 0.08
+st -0.68 1.08 -0.64 0.64 0.22
+st -0.36 1.02 -0.32 0.62 0.20
+st  0.02 1.02  0.06 0.55 0.25
+st  0.34 1.18  0.42 0.48 0.32
+st  0.55 1.32  0.78 0.52 0.35
+st  0.70 1.52  0.94 0.66 0.31
+st  0.82 1.60  1.02 0.82 0.27
+st  0.96 1.48  1.08 0.96 0.20
+st  1.16 1.27  1.17 1.00 0.115
+st  1.25 1.22  1.23 1.03 0.08
+paint mane 4.3 7.9 0 180
+paint mane 7.9 8.6 55 180
+
+species cub like lioness
+size 0.45
+
+species tiger like lioness
+size 1.08
+col coat DC7A22
+col mark 1E1612
+col belly F4ECDC
+col face 5A2A24
+pattern stripes 0.30
+paint belly 2 7 135 180
+paint belly 8.6 10 80 180
+paint face 9.8 10 0 70
+tail coat mark 0 0.98 -0.80 0.06  0 0.66 -1.08 0.045  0 0.50 -1.32 0.04  0 0.62 -1.50 0.035
+
+species leopard like lioness
+size 0.75
+col coat D8A24E
+col mark 2A1C10
+pattern spots 0.14
+
+species snowleopard like leopard
+col coat C8C8C4
+col mark 3A3A3C
+col belly F0F0EC
+wool 0.014
+pattern spots 0.17
+tail coat mark 0 0.74 -0.58 0.07  0 0.45 -0.82 0.085  0 0.28 -1.06 0.085  0 0.40 -1.26 0.05
+
+species cheetah like leopard
+size 0.95 0.82
+col coat DCAC58
+pattern spots 0.11
+
+species hyena like lioness
+size 0.78
+col coat A89070
+col mark 4A3A2C
+col mane 5A4A38
+col face 2A201C
+pattern spots 0.17
+st -0.78 0.74 -0.76 0.60 0.08
+st -0.66 0.86 -0.62 0.52 0.19
+st -0.36 0.92 -0.32 0.52 0.20
+st  0.02 1.04  0.06 0.50 0.24
+st  0.36 1.23  0.42 0.50 0.27
+st  0.54 1.25  0.74 0.66 0.21
+st  0.70 1.33  0.90 0.90 0.14
+st  0.82 1.42  0.98 1.02 0.16
+st  1.02 1.40  1.06 1.02 0.16
+st  1.16 1.28  1.16 1.03 0.11
+st  1.24 1.22  1.23 1.05 0.08
+front 0.18 0.90 0.44 0.14  0.19 0.60 0.40 0.085  0.19 0.24 0.46 0.062  0.19 0.09 0.49 0.064  0.19 0.045 0.59 0.062
+hind  0.17 0.66 -0.56 0.17  0.20 0.46 -0.46 0.11  0.19 0.26 -0.68 0.058  0.19 0.09 -0.64 0.055  0.19 0.045 -0.55 0.060
+roundear mark 7.3 40 0.18 0.15 1.0 0.5 0.1
+mane 0.10 0.03
+tail coat mark 0 0.74 -0.76 0.05  0 0.55 -0.90 0.05  0 0.40 -0.92 0.03
+paint face 9 10 0 180
+
+species bear
+st -0.86 0.86 -0.84 0.62 0.14
+st -0.70 1.12 -0.66 0.44 0.39
+st -0.34 1.10 -0.30 0.40 0.41
+st  0.06 1.14  0.10 0.38 0.42
+st  0.42 1.34  0.48 0.40 0.42
+st  0.64 1.20  0.82 0.50 0.32
+st  0.86 1.14  0.98 0.62 0.23
+st  0.98 1.20  1.08 0.68 0.24
+st  1.18 1.13  1.20 0.70 0.21
+st  1.34 0.96  1.32 0.74 0.11
+st  1.47 0.93  1.45 0.77 0.075
+neck 5
+head 7
+front 0.27 0.72 0.48 0.21  0.29 0.44 0.48 0.135  0.29 0.18 0.50 0.105  0.29 0.07 0.53 0.11  0.29 0.05 0.66 0.09
+hind  0.25 0.74 -0.54 0.27  0.31 0.46 -0.42 0.165  0.29 0.18 -0.60 0.11  0.29 0.07 -0.55 0.11  0.29 0.05 -0.38 0.09
+tail coat - 0 0.86 -0.84 0.08  0 0.76 -0.92 0.04
+roundear coat 7.4 44 0.16 0.15 1.0 0.5 0.1
+eye 8.4 46 0.028
+col coat 6A462C
+col face B08A64
+col mane 1A1410
+col hoof 2A201A
+paint face 8.8 10 0 180
+paint mane 9.7 10 0 75
+wool 0.022
+big
+
+species blackbear like bear
+size 0.9
+col coat 1E1A1C
+col face 9A6E4A
+
+species polarbear like bear
+size 1.1
+col coat F0EEE2
+col face E8E4D6
+col hoof D8D4C4
+st -0.86 0.86 -0.84 0.62 0.14
+st -0.70 1.14 -0.66 0.46 0.39
+st -0.34 1.10 -0.30 0.42 0.40
+st  0.06 1.10  0.10 0.42 0.40
+st  0.42 1.22  0.48 0.42 0.39
+st  0.68 1.14  0.84 0.54 0.29
+st  0.96 1.16  1.08 0.68 0.19
+st  1.14 1.24  1.22 0.78 0.18
+st  1.34 1.20  1.34 0.82 0.16
+st  1.50 1.06  1.48 0.86 0.09
+st  1.62 1.03  1.60 0.89 0.065
+paint mane 9.6 10 0 180
+col mane 221E1C
+roundear coat 7.4 44 0.12 0.11 1.0 0.5 0.1
+
+species panda like bear
+size 0.9
+col coat F0EEE8
+col mark 1C1A1A
+col face F0EEE8
+col legs 1C1A1A
+paint mark 4.2 5.6 0 180
+paint mark 8.0 8.7 35 80
+paint mark 9.7 10 0 180
+sock 2.0 legs
+roundear mark 7.4 40 0.18 0.18 1.0 0.5 0.1
+tail coat - 0 0.86 -0.84 0.07  0 0.80 -0.92 0.04
+
+species monkey
+st -0.17 0.33 -0.16 0.24 0.04
+st -0.13 0.40 -0.11 0.22 0.085
+st -0.03 0.42 -0.01 0.23 0.085
+st  0.07 0.45  0.10 0.23 0.095
+st  0.15 0.50  0.19 0.26 0.095
+st  0.18 0.54  0.23 0.34 0.065
+st  0.19 0.60  0.26 0.45 0.055
+st  0.20 0.68  0.28 0.46 0.085
+st  0.29 0.68  0.32 0.47 0.082
+st  0.355 0.60 0.355 0.49 0.055
+st  0.37 0.56  0.37 0.51 0.030
+neck 5
+head 6
+front 0.085 0.40 0.15 0.048  0.12 0.23 0.12 0.032  0.11 0.07 0.19 0.024  0.11 0.022 0.22 0.026  0.11 0.016 0.28 0.018
+hind  0.075 0.32 -0.11 0.065  0.12 0.22 0.02 0.042  0.10 0.08 -0.14 0.026  0.10 0.022 -0.10 0.026  0.10 0.016 -0.02 0.018
+tail coat - 0 0.34 -0.16 0.034  0 0.30 -0.36 0.026  0 0.16 -0.46 0.022  0 0.10 -0.60 0.014
+roundear face 7.4 80 0.08 0.075 0.3 1.0 0
+eye 8.4 28 0.017
+col coat 8A7A60
+col face E0A890
+col belly C8BCA4
+col hoof 4A3A30
+paint face 8.0 10 25 180
+paint belly 2 6 140 180
+big
+
+species macaque like monkey
+size 1.15
+col coat 9A8A6A
+col face D89080
+
+species snowmonkey like macaque
+col coat 9A948A
+col face E08478
+wool 0.02
+
+species vervet like monkey
+col coat 8A9070
+col face 241E1C
+col belly E8E4D4
+
+species capuchin like monkey
+size 0.85
+col coat 2A201C
+col face E8D8BC
+col belly E8D8BC
+paint belly 4 6 80 180
+
+species howler like monkey
+size 1.3
+col coat 4A2216
+col face 2A1C18
+col belly 5A2C1A
+wool 0.015
+
+species goldenmonkey like monkey
+size 1.25
+col coat D88A28
+col face 9AC0D8
+col belly F0D8A0
+wool 0.02
+
+species proboscis like monkey
+size 1.35
+col coat C46A2E
+col face E0A078
+col belly E8D4B0
+horn face - 0 0.60 0.34 0.028  0 0.54 0.40 0.030  0 0.47 0.40 0.022
+
+species baboon like monkey
+size 1.55 1.05 all
+col coat 8A7450
+col face 4A3830
+st -0.17 0.33 -0.16 0.24 0.04
+st -0.13 0.40 -0.11 0.22 0.085
+st -0.03 0.42 -0.01 0.23 0.088
+st  0.07 0.48  0.10 0.23 0.105
+st  0.15 0.55  0.19 0.25 0.11
+st  0.18 0.59  0.24 0.34 0.085
+st  0.19 0.65  0.27 0.45 0.07
+st  0.21 0.69  0.29 0.47 0.085
+st  0.31 0.67  0.34 0.47 0.072
+st  0.42 0.58  0.42 0.48 0.045
+st  0.46 0.55  0.46 0.49 0.030
+tail coat - 0 0.34 -0.16 0.034  0 0.46 -0.26 0.026  0 0.36 -0.36 0.018  0 0.18 -0.38 0.012
+
+species gelada like baboon
+col coat 6A4A30
+col mane A87848
+col skin D04A3A
+wool 0.02
+paint mane 4 7 0 130
+paint skin 4 5.6 140 180
+
+species mandrill like baboon
+col coat 7A7048
+col face 3A8AD0
+col mark D83828
+col belly C8B890
+paint mark 8.4 10 0 35
+paint belly 1 4 145 180
+tail coat - 0 0.34 -0.16 0.03  0 0.36 -0.22 0.015
+
+species barbary like macaque
+col coat A8905E
+notail
+
+species gorilla like monkey
+size 1.9 1.25
+col coat 242226
+col face 141214
+col mark 8A8A90
+col belly 242226
+notail
+wool 0.014
+st -0.17 0.30 -0.16 0.20 0.05
+st -0.13 0.40 -0.11 0.18 0.10
+st -0.03 0.45 -0.01 0.18 0.12
+st  0.06 0.56  0.11 0.21 0.145
+st  0.12 0.66  0.20 0.27 0.16
+st  0.15 0.71  0.25 0.37 0.12
+st  0.17 0.77  0.28 0.47 0.09
+st  0.19 0.86  0.30 0.50 0.095
+st  0.28 0.83  0.34 0.50 0.085
+st  0.345 0.69 0.355 0.52 0.065
+st  0.36 0.62  0.37 0.54 0.040
+front 0.15 0.56 0.14 0.095  0.19 0.32 0.13 0.065  0.17 0.09 0.22 0.042  0.17 0.03 0.25 0.045  0.17 0.022 0.30 0.028
+hind  0.09 0.32 -0.11 0.085  0.14 0.22 0.02 0.055  0.12 0.08 -0.12 0.036  0.12 0.025 -0.08 0.034  0.12 0.018 0.02 0.022
+paint mark 1.0 3.4 0 75
+
+species lemur like monkey
+size 0.82
+col coat 9A968E
+col face F0ECE4
+col mark 1E1A18
+col belly E8E4DC
+paint face 7.6 10 0 180
+paint mark 8 8.8 35 80
+paint mark 9.6 10 0 180
+st -0.17 0.33 -0.16 0.24 0.04
+st -0.13 0.40 -0.11 0.22 0.08
+st -0.03 0.42 -0.01 0.23 0.08
+st  0.07 0.45  0.10 0.23 0.085
+st  0.15 0.50  0.19 0.26 0.085
+st  0.18 0.54  0.23 0.34 0.06
+st  0.20 0.60  0.26 0.45 0.05
+st  0.22 0.66  0.29 0.47 0.072
+st  0.30 0.64  0.33 0.48 0.062
+st  0.40 0.57  0.39 0.50 0.032
+st  0.43 0.545 0.42 0.515 0.016
+tail mark - 0 0.34 -0.16 0.045  0 0.52 -0.34 0.05  0 0.80 -0.40 0.05  0 0.96 -0.28 0.035
+ear face 7.2 45 0.08 0.06 1.0 0.5 0
+
+species squirrel
+st -0.09 0.11 -0.08 0.05 0.020
+st -0.07 0.16 -0.05 0.035 0.052
+st -0.01 0.17  0.01 0.035 0.052
+st  0.05 0.17  0.06 0.055 0.044
+st  0.08 0.20  0.10 0.11 0.030
+st  0.09 0.25  0.12 0.15 0.038
+st  0.14 0.25  0.15 0.16 0.033
+st  0.18 0.21  0.175 0.175 0.012
+neck 3
+head 5
+front 0.028 0.10 0.055 0.022  0.032 0.055 0.055 0.012  0.032 0.010 0.07 0.009  0.032 0.006 0.095 0.008
+hind  0.035 0.09 -0.04 0.034  0.045 0.055 0.01 0.022  0.04 0.015 -0.05 0.011  0.04 0.006 0.02 0.009
+tail coat - 0 0.10 -0.08 0.020  0 0.17 -0.17 0.050  0 0.30 -0.15 0.055  0 0.36 -0.06 0.030  0 0.35 0.0 0.006
+ear coat 5.2 34 0.06 0.028 1.0 0.3 0
+eye 6.0 55 0.009
+col coat B85420
+col belly F0E4D0
+col mane B85420
+paint belly 2 6 140 180
+small
+
+species marmot like squirrel
+size 2.3 1.25
+col coat 8A6C48
+col belly C8A878
+tail coat mane 0 0.09 -0.08 0.022  0 0.07 -0.14 0.022  0 0.06 -0.19 0.010
+roundear coat 5.3 40 0.030 0.030 1.0 0.6 0
+col mane 4A3424
+
+species prairiedog like marmot
+size 0.8
+col coat C49A64
+
+species meerkat like squirrel
+size 1.0
+col coat C49C6C
+col belly E0C8A0
+col face 2A2018
+col mark 2A2018
+paint face 6.6 7 0 180
+paint mark 5.5 6.4 40 80
+st  0.00 0.03  0.03 0.02 0.022
+st -0.04 0.08  0.04 0.07 0.050
+st -0.04 0.17  0.05 0.16 0.048
+st -0.03 0.25  0.045 0.25 0.044
+st -0.025 0.31 0.035 0.31 0.032
+st -0.03 0.36  0.035 0.34 0.044
+st  0.02 0.385 0.08 0.34 0.033
+st  0.10 0.36  0.10 0.34 0.010
+neck 3
+head 4
+front 0.038 0.25 0.03 0.020  0.050 0.18 0.035 0.012  0.035 0.15 0.085 0.010  0.030 0.14 0.10 0.009
+hind  0.030 0.08 -0.01 0.032  0.040 0.05 0.03 0.020  0.038 0.012 -0.01 0.012  0.038 0.008 0.06 0.010
+tail coat mark 0 0.06 -0.03 0.014  0 0.015 -0.10 0.012  0 0.012 -0.24 0.007
+roundear mark 5.2 80 0.028 0.028 0.3 1.0 0.2
+eye 5.9 50 0.008
+
+species rabbit like squirrel
+size 1.35 1.1
+col coat A8907A
+ear coat 5.2 25 0.14 0.035 1.0 0.25 0.3
+tail belly - 0 0.09 -0.08 0.020  0 0.11 -0.12 0.026
+
+species mara like deer
+size 0.45 1.1 all
+col coat 8A7A62
+col belly E0D4BC
+ear coat 8.1 40 0.22 0.11 1.0 0.5 0.15
+tail coat - 0 0.98 -0.63 0.04  0 0.92 -0.68 0.02
+small
+
+species beaver
+st -0.34 0.13 -0.33 0.05 0.06
+st -0.27 0.28 -0.25 0.04 0.15
+st -0.08 0.31 -0.06 0.04 0.17
+st  0.10 0.28  0.12 0.05 0.14
+st  0.20 0.25  0.23 0.08 0.10
+st  0.27 0.27  0.29 0.09 0.095
+st  0.36 0.25  0.37 0.11 0.082
+st  0.44 0.19  0.43 0.13 0.040
+neck 4
+head 5
+front 0.09 0.12 0.15 0.055  0.10 0.05 0.17 0.032  0.10 0.018 0.22 0.028
+hind  0.12 0.14 -0.20 0.085  0.14 0.06 -0.16 0.05  0.14 0.02 -0.12 0.035  0.14 0.012 -0.04 0.022
+tail mane - 0 0.07 -0.32 0.05  0 0.045 -0.44 0.09  0 0.035 -0.58 0.085  0 0.03 -0.66 0.02
+roundear coat 5.3 45 0.045 0.045 1.0 0.7 0
+eye 6.1 56 0.012
+col coat 6A4228
+col mane 3A2C22
+small
+
+species otter like beaver
+size 1.0 0.7
+col coat 5A3A28
+col belly C8AC88
+paint belly 3 7 100 180
+tail coat - 0 0.14 -0.32 0.07  0 0.08 -0.52 0.05  0 0.05 -0.72 0.015
+
+# ---- Upright ----------------------------------------------------------------------------------------------------------
+species kangaroo
+st -0.34 0.52 -0.14 0.40 0.08
+st -0.40 0.76  0.02 0.50 0.19
+st -0.30 1.00  0.14 0.76 0.21
+st -0.14 1.22  0.18 1.04 0.17
+st -0.02 1.40  0.20 1.28 0.12
+st  0.02 1.54  0.21 1.46 0.075
+st  0.04 1.68  0.22 1.52 0.085
+st  0.18 1.72  0.26 1.54 0.088
+st  0.32 1.66  0.34 1.55 0.058
+st  0.42 1.62  0.42 1.56 0.032
+neck 4
+head 6
+front 0.13 1.24 0.12 0.055  0.17 1.00 0.12 0.035  0.13 0.90 0.30 0.025  0.11 0.86 0.36 0.022
+hind  0.15 0.72 -0.16 0.17  0.21 0.46 0.14 0.095  0.19 0.10 -0.22 0.045  0.19 0.045 -0.08 0.045  0.19 0.03 0.28 0.035
+tail coat - 0 0.60 -0.30 0.13  0 0.30 -0.56 0.09  0 0.09 -0.86 0.06  0 0.05 -1.22 0.028
+ear coat 7.0 32 0.22 0.09 1.0 0.3 0.15
+eye 7.6 60 0.022
+col coat B07A50
+col belly E4D0B4
+col face 3A2A20
+paint belly 0 6 145 180
+paint face 8.7 9 0 180
+big
+
+species wallaby like kangaroo
+size 0.62
+col coat 8A6A50
+
+species quokka like kangaroo
+size 0.36 1.45
+col coat 8A6440
+roundear coat 7.0 45 0.11 0.11 1.0 0.6 0
+small
+
+species koala
+st -0.06 0.06  0.06 0.04 0.08
+st -0.19 0.19  0.10 0.12 0.18
+st -0.18 0.35  0.12 0.28 0.17
+st -0.12 0.48  0.10 0.42 0.13
+st -0.15 0.60  0.10 0.50 0.15
+st -0.08 0.71  0.13 0.52 0.15
+st  0.07 0.69  0.16 0.53 0.11
+st  0.17 0.63  0.17 0.56 0.04
+neck 3
+head 4
+front 0.13 0.40 0.03 0.07  0.19 0.27 0.08 0.052  0.13 0.26 0.22 0.038  0.11 0.28 0.25 0.030
+hind  0.12 0.16 -0.02 0.09  0.21 0.15 0.12 0.065  0.18 0.04 0.10 0.042  0.18 0.03 0.19 0.030
+roundear face 5.0 66 0.17 0.17 0.55 1.0 0.1
+horn mane - 0 0.64 0.165 0.030  0 0.585 0.19 0.036  0 0.545 0.165 0.016
+eye 6.0 46 0.015
+col coat 9A968E
+col face E8E4DC
+col belly E0DCD2
+col mane 2A2624
+paint belly 0 3 130 180
+wool 0.018
+notail
+big
+
+species penguin
+st -0.07 0.07  0.04 0.06 0.05
+st -0.14 0.18  0.12 0.14 0.14
+st -0.14 0.34  0.14 0.30 0.15
+st -0.12 0.50  0.11 0.47 0.12
+st -0.08 0.60  0.07 0.58 0.072
+st -0.07 0.68  0.06 0.63 0.072
+st -0.02 0.73  0.11 0.66 0.070
+st  0.08 0.70  0.11 0.66 0.035
+neck 3
+head 5
+hind 0.06 0.10 0.0 0.04  0.07 0.04 0.02 0.022  0.07 0.012 0.07 0.022  0.07 0.008 0.14 0.012
+fin coat 0.14 0.49 0.01  0.14 0.36 -0.05  0.25 0.19 -0.05
+horn beak - 0 0.70 0.095 0.024  0 0.68 0.19 0.004
+tail coat - 0 0.09 -0.08 0.04  0 0.03 -0.16 0.008
+eye 6.0 62 0.014
+col coat 1C1C24
+col belly F4F4EE
+col beak E08830
+col hoof E0A080
+col legs D89878
+col mark F4F4EE
+paint belly 0 4 105 180
+paint mark 5.6 6.3 45 75
+small
+bird
+
+species kingpenguin like penguin
+size 1.35
+col skin F0A030
+paint skin 3.6 4.4 75 140
+
+# ---- Birds -------------------------------------------------------------------------------------------------------------
+species hen
+st -0.17 0.36 -0.15 0.30 0.020
+st -0.11 0.37 -0.09 0.20 0.080
+st  0.00 0.34  0.00 0.14 0.115
+st  0.09 0.34  0.11 0.16 0.100
+st  0.12 0.37  0.18 0.25 0.055
+st  0.13 0.45  0.19 0.38 0.032
+st  0.135 0.51 0.19 0.42 0.042
+st  0.19 0.51  0.215 0.43 0.034
+st  0.225 0.475 0.225 0.445 0.010
+neck 4
+head 6
+hind 0.045 0.20 0.0 0.028  0.048 0.10 -0.015 0.011  0.048 0.014 0.02 0.010  0.048 0.009 0.085 0.006
+wings 3.3 0.9 0.04 0.42
+tail coat - 0 0.31 -0.13 0.055  0 0.41 -0.22 0.045  0 0.46 -0.26 0.016
+horn beak - 0 0.47 0.222 0.016  0 0.455 0.272 0.002
+horn skin - 0 0.500 0.145 0.008  0 0.525 0.170 0.016  0 0.500 0.205 0.008
+horn skin - 0 0.44 0.215 0.012  0 0.40 0.205 0.010
+eye 6.8 60 0.008
+col coat A8652E
+col skin C82820
+col legs DCA838
+col beak E0A830
+col wing 8A4E24
+col mark 6A3A1A
+bird
+
+species whitehen like hen
+col coat F0EAD8
+col wing E4DCC4
+col mark D0C4A8
+
+species blackhen like hen
+col coat 3A2E2A
+col wing 2A201E
+col mark 1E1614
+
+species rooster like hen
+size 1.18
+col coat B4501E
+col belly 2A2024
+col wing 7A2E14
+col mark 1E3A34
+col mane 1E3A34
+paint belly 0 3.4 125 180
+horn skin - 0 0.52 0.14 0.008  0 0.60 0.17 0.022  0 0.54 0.22 0.008
+horn skin - 0 0.45 0.215 0.018  0 0.37 0.20 0.015
+tail mane - 0 0.34 -0.14 0.045  0 0.55 -0.24 0.04  0 0.57 -0.36 0.025  0 0.44 -0.42 0.004
+chain mane - 0.02 0.33 -0.15 0.03  0.05 0.48 -0.28 0.025  0.07 0.36 -0.40 0.003
+
+species turkey like hen
+size 1.55 1.15
+col coat 4A3024
+col wing 6A4A34
+col mark D8CCB0
+col skin C83A30
+col face 8AA0C0
+paint face 5 8 0 180
+tail coat mark 0 0.36 -0.15 0.05  0 0.52 -0.22 0.015
+fin coat 0 0.34 -0.13  0 0.22 -0.14  0.26 0.52 -0.20
+fin mark 0 0.36 -0.135  0.13 0.56 -0.20  0.26 0.52 -0.20
+fin coat 0 0.34 -0.13  0 0.58 -0.20  0.13 0.56 -0.20
+
+species pheasant like hen
+col coat B4602A
+col wing 8A4A28
+col mark 1E5A3A
+col skin C82820
+paint mark 5 8 0 180
+tail coat mark 0 0.33 -0.14 0.035  0 0.34 -0.36 0.016  0 0.30 -0.72 0.004
+
+species peacock like hen
+size 1.5 0.9
+col coat 1A4AA8
+col wing 8A7A5A
+col mark 2A7A50
+col mane 2A7A50
+col skin 2A6AC0
+tail mane - 0 0.33 -0.14 0.07  0 0.24 -0.50 0.12  0 0.10 -0.92 0.10  0 0.05 -1.22 0.02
+horn skin - 0 0.51 0.155 0.003  0.0 0.62 0.13 0.003  0 0.64 0.12 0.010
+
+species guineafowl like hen
+col coat 4A4C58
+col mark E8E8EC
+col wing 4A4C58
+col face 7AA8D0
+col legs 6A5A50
+pattern speckles 0.055
+paint face 6 8 0 180
+tail coat - 0 0.32 -0.14 0.04  0 0.22 -0.22 0.010
+
+species pukeko like hen
+col coat 2A3A8A
+col wing 1C1C28
+col mark 1C1C28
+col skin D03028
+col beak D03028
+col legs D05030
+hind 0.045 0.20 0.0 0.028  0.048 0.12 -0.02 0.011  0.048 0.016 0.02 0.010  0.048 0.010 0.11 0.006
+
+species takahe like pukeko
+size 1.2 1.15
+col coat 2A5AA0
+col wing 3A7A50
+
+species pigeon like hen
+size 0.62 1.0 all
+col coat 7A8090
+col wing 9498A4
+col mark 3A3E48
+col skin 7A8090
+col legs C86A60
+nohorn
+horn beak - 0 0.47 0.222 0.014  0 0.45 0.265 0.002
+
+species duck
+st -0.24 0.24 -0.22 0.20 0.020
+st -0.17 0.27 -0.14 0.11 0.085
+st -0.03 0.28 -0.02 0.07 0.125
+st  0.10 0.27  0.12 0.08 0.115
+st  0.15 0.28  0.22 0.14 0.070
+st  0.15 0.36  0.23 0.28 0.040
+st  0.16 0.42  0.23 0.33 0.050
+st  0.23 0.42  0.26 0.33 0.042
+st  0.28 0.385 0.28 0.35 0.014
+neck 4
+head 6
+hind 0.055 0.14 0.0 0.028  0.058 0.07 -0.01 0.014  0.058 0.012 0.02 0.014  0.058 0.008 0.08 0.016
+wings 3.4 0.9 0.04 0.45
+tail coat - 0 0.23 -0.21 0.035  0 0.29 -0.29 0.006
+horn beak - 0 0.375 0.27 0.022  0 0.36 0.345 0.014
+eye 6.8 60 0.008
+col coat 8A6A48
+col wing 6A4E34
+col mark 3A5A9A
+col beak E0A030
+col legs E08830
+col hoof E08830
+bird
+
+species drake like duck
+col coat A8A49A
+col wing 8A8278
+col face 1E6A42
+col belly 5A3020
+col beak E8C030
+paint face 5.4 8 0 180
+paint belly 3 4.4 60 180
+
+species whiteduck like duck
+col coat F2F0E8
+col wing E6E4DA
+col mark E6E4DA
+
+species goose like duck
+size 1.55 1.0 all
+col coat F2F0E8
+col wing E4E2DA
+col mark C8C6BE
+col beak E88820
+col legs E88030
+st -0.24 0.24 -0.22 0.20 0.020
+st -0.17 0.28 -0.14 0.11 0.085
+st -0.03 0.29 -0.02 0.07 0.125
+st  0.10 0.28  0.12 0.08 0.115
+st  0.15 0.30  0.22 0.15 0.065
+st  0.16 0.45  0.21 0.40 0.030
+st  0.17 0.56  0.23 0.49 0.040
+st  0.24 0.55  0.27 0.49 0.033
+st  0.29 0.52  0.29 0.49 0.012
+horn beak - 0 0.51 0.28 0.022  0 0.50 0.35 0.010
+eye 6.8 60 0.008
+
+species canadagoose like goose
+col coat 8A6A4A
+col wing 6A5238
+col mark 3A3028
+col belly E8E0D0
+col face 1C1A1A
+col beak 1C1A1A
+col legs 2A2828
+col hoof 2A2828
+paint belly 0 4 130 180
+paint face 4.4 8 0 180
+paint belly 6.2 7 95 150
+
+species swan like goose
+size 1.35 1.0 all
+col coat FBFAF4
+col wing F6F4EC
+col mark ECEAE2
+col face 1C1A1A
+col beak E86820
+col legs 2A2828
+col hoof 2A2828
+st -0.28 0.28 -0.25 0.23 0.020
+st -0.19 0.30 -0.16 0.11 0.095
+st -0.03 0.31 -0.02 0.07 0.140
+st  0.10 0.29  0.12 0.08 0.125
+st  0.16 0.32  0.24 0.16 0.065
+st  0.14 0.52  0.20 0.50 0.030
+st  0.17 0.68  0.23 0.61 0.036
+st  0.25 0.67  0.27 0.61 0.030
+st  0.30 0.64  0.30 0.61 0.014
+horn beak - 0 0.625 0.29 0.022  0 0.585 0.37 0.008
+wings 3.6 0.9 0.06 0.62
+paint face 7.6 8 0 180
+
+species stork
+st -0.24 0.72 -0.22 0.68 0.018
+st -0.17 0.79 -0.14 0.63 0.075
+st -0.02 0.84  0.00 0.61 0.110
+st  0.11 0.85  0.14 0.64 0.095
+st  0.17 0.88  0.23 0.72 0.055
+st  0.19 1.00  0.25 0.94 0.028
+st  0.22 1.12  0.28 1.06 0.028
+st  0.24 1.20  0.30 1.12 0.044
+st  0.31 1.19  0.33 1.12 0.034
+st  0.36 1.16  0.36 1.13 0.012
+neck 4
+head 7
+hind 0.055 0.70 0.0 0.038  0.06 0.46 0.04 0.018  0.065 0.27 -0.05 0.020  0.06 0.02 0.02 0.013  0.06 0.010 0.13 0.008
+wings 3.6 0.8 0.14 0.85
+tail coat - 0 0.71 -0.22 0.035  0 0.66 -0.34 0.006
+horn beak - 0 1.155 0.35 0.022  0 1.08 0.60 0.004
+eye 7.8 60 0.011
+col coat F4F2EA
+col mark 1E1E24
+col wing F4F2EA
+col beak D83C28
+col legs D84C30
+col hoof D84C30
+paint mark 0 1.2 0 120
+bird
+
+species blackwingstork like stork
+col wing 24242C
+
+species jabiru like stork
+size 1.15
+col face 1C1A1E
+col skin C83830
+col beak 1C1A1E
+col legs 2A2830
+col hoof 2A2830
+paint face 6.2 10 0 180
+paint skin 5.0 6.2 0 180
+paint coat 0 1.2 0 180
+
+species marabou like stork
+size 1.12 1.1 all
+col coat ECE8DC
+col wing 3A4048
+col mark 3A4048
+col face D89888
+col beak B8A078
+col legs 8A8880
+col hoof 8A8880
+paint face 4.6 10 0 180
+horn beak - 0 1.155 0.35 0.040  0 1.06 0.64 0.006
+horn face - 0 0.92 0.26 0.028  0 0.78 0.28 0.040  0 0.72 0.27 0.010
+
+species shoebill like stork
+size 1.1 1.25 all
+col coat 7A8894
+col wing 68767F
+col mark 4A545C
+col beak C8B488
+col legs 5A6068
+col hoof 5A6068
+paint coat 0 1.2 0 180
+horn beak - 0 1.175 0.34 0.055  0 1.11 0.47 0.060  0 1.035 0.56 0.022
+
+species crane like stork
+col coat 9A9CA4
+col wing 8A8E98
+col mark 2A2A30
+col skin D03830
+col beak 8A8468
+col legs 2A2830
+col hoof 2A2830
+col face 2A2A30
+paint coat 0 1.2 0 180
+paint face 5 9.6 55 180
+paint skin 7 8.2 0 40
+tail mark - 0 0.77 -0.20 0.07  0 0.58 -0.38 0.075  0 0.42 -0.42 0.012
+horn beak - 0 1.155 0.35 0.018  0 1.10 0.52 0.003
+
+species redcrowncrane like crane
+col coat F6F4EE
+col wing F6F4EE
+
+species saruscrane like crane
+size 1.15
+col skin D83028
+paint skin 5.6 10 0 180
+
+species crowncrane like crane
+col coat 7A808C
+col wing E8E4D8
+col mane E8C040
+col face F0ECE4
+col mark 1E1C22
+horn mane - 0 1.20 0.27 0.012  0 1.33 0.22 0.045  0 1.38 0.20 0.008
+
+species heron like stork
+size 0.92 0.82
+col coat 8A94A4
+col wing 78849A
+col mark 262830
+col face E8E8E4
+col beak D8A830
+col legs A89850
+col hoof A89850
+paint coat 0 1.2 0 180
+paint face 4.5 10 0 180
+paint mark 7 8.6 30 70
+
+species egret like heron
+size 0.82
+col coat FAFAF4
+col wing F2F2EC
+col mark FAFAF4
+col face FAFAF4
+col legs 2A2A2A
+col hoof E8C040
+
+species ibis like stork
+size 0.68 1.0 all
+col coat D82C1E
+col wing C8241A
+col mark 2A1C1C
+col beak B86850
+col legs C85040
+col hoof C85040
+paint coat 0 1.2 0 180
+horn beak - 0 1.155 0.35 0.020  0 1.09 0.48 0.012  0 0.97 0.54 0.004
+
+species secretarybird like stork
+col coat B8BCC0
+col wing A8ACB4
+col mark 1E1C20
+col face E87830
+col beak 7A8088
+col legs C8A890
+sock 0.0
+paint mark 0 1.6 0 180
+paint face 7 8.6 30 100
+horn beak - 0 1.155 0.34 0.022  0 1.11 0.43 0.004
+chain mark - 0.0 1.20 0.22 0.008  0.04 1.22 0.08 0.010  0.06 1.16 0.02 0.002
+
+species flamingo
+st -0.22 0.82 -0.20 0.77 0.016
+st -0.15 0.89 -0.13 0.71 0.075
+st -0.01 0.93  0.00 0.68 0.105
+st  0.10 0.92  0.13 0.71 0.085
+st  0.14 0.93  0.21 0.79 0.040
+st  0.21 1.03  0.28 0.98 0.026
+st  0.21 1.20  0.27 1.18 0.024
+st  0.17 1.36  0.23 1.31 0.026
+st  0.21 1.46  0.27 1.36 0.042
+st  0.29 1.44  0.30 1.36 0.030
+st  0.33 1.40  0.32 1.37 0.020
+neck 4
+head 8
+hind 0.045 0.76 0.0 0.030  0.048 0.52 0.04 0.014  0.052 0.32 -0.05 0.017  0.05 0.018 0.01 0.011  0.05 0.009 0.10 0.008
+wings 3.5 0.8 0.08 0.66
+tail coat - 0 0.80 -0.20 0.03  0 0.75 -0.29 0.005
+horn beak eye 0 1.395 0.31 0.024  0 1.35 0.39 0.022  0 1.27 0.39 0.006
+eye 8.8 55 0.010
+col coat F48A92
+col wing EE6E7C
+col mark 2A2428
+col beak F4C8C0
+col legs E87884
+col hoof E87884
+bird
+
+species plasticflamingo like flamingo
+col coat F4508A
+col wing EC4080
+col legs 8A8A92
+col hoof 8A8A92
+
+species pelican
+st -0.34 0.52 -0.31 0.46 0.020
+st -0.25 0.57 -0.22 0.34 0.110
+st -0.05 0.60 -0.02 0.24 0.170
+st  0.14 0.58  0.17 0.28 0.150
+st  0.24 0.60  0.31 0.40 0.085
+st  0.19 0.76  0.27 0.72 0.045
+st  0.21 0.88  0.29 0.80 0.048
+st  0.29 0.90  0.32 0.82 0.055
+st  0.36 0.87  0.36 0.83 0.030
+neck 4
+head 6
+hind 0.08 0.30 0.0 0.045  0.085 0.14 -0.02 0.024  0.085 0.015 0.03 0.022  0.085 0.010 0.13 0.020
+wings 3.5 0.8 0.10 0.95
+tail coat - 0 0.53 -0.30 0.05  0 0.52 -0.42 0.008
+horn beak - 0 0.865 0.35 0.030  0 0.74 0.58 0.022  0 0.64 0.74 0.010
+horn skin - 0 0.825 0.35 0.028  0 0.67 0.45 0.055  0 0.64 0.62 0.030  0 0.63 0.72 0.006
+eye 7.6 62 0.012
+col coat F0EEE6
+col wing E4E0D6
+col mark 2A2A32
+col beak E8A848
+col skin F0C058
+col legs D89040
+col hoof D89040
+big
+bird
+
+species brownpelican like pelican
+col coat 7A6450
+col wing 6A6660
+col mark 3A3028
+col face E8DCA8
+col beak A89878
+col skin 6A5A50
+col legs 4A4440
+col hoof 4A4440
+paint face 6 9 0 180
+
+species ostrich
+st -0.55 1.26 -0.50 1.14 0.040
+st -0.44 1.44 -0.38 0.94 0.240
+st -0.10 1.50 -0.06 0.88 0.330
+st  0.24 1.40  0.28 0.92 0.270
+st  0.40 1.38  0.50 1.08 0.140
+st  0.44 1.62  0.56 1.56 0.058
+st  0.46 1.94  0.56 1.90 0.040
+st  0.50 2.16  0.58 2.08 0.052
+st  0.62 2.17  0.66 2.08 0.052
+st  0.70 2.13  0.70 2.09 0.030
+neck 4
+head 7
+hind 0.14 1.12 0.0 0.14  0.16 0.76 0.14 0.065  0.15 0.48 -0.12 0.045  0.15 0.05 0.02 0.036  0.15 0.028 0.22 0.022
+wings 3.3 0.8 0.08 1.0
+tail wing mark 0 1.34 -0.50 0.11  0 1.42 -0.68 0.12  0 1.26 -0.82 0.02
+horn beak - 0 2.12 0.68 0.028  0 2.09 0.82 0.008
+eye 7.9 66 0.022
+col coat 24201E
+col wing 1E1A1A
+col mark F4F0E4
+col face D8A090
+col legs DCA890
+col beak C89078
+col hoof 8A6A58
+paint face 4.3 9 0 180
+paint mark 2.4 3.2 80 110
+wool 0.03
+big
+bird
+
+species emu like ostrich
+size 0.88 1.0 all
+col coat 6A5A48
+col wing 5A4A3A
+col mark 7A6A54
+col face 4A5A72
+col legs 8A8074
+col beak 3A342E
+col hoof 3A342E
+wool 0.045
+tail coat mark 0 1.30 -0.50 0.12  0 1.08 -0.70 0.10  0 0.92 -0.72 0.02
+
+species rhea like emu
+size 0.9
+col coat 9A8E7C
+col wing 8A7E6C
+col face 9A8A78
+
+species cassowary like ostrich
+size 0.92 1.05
+col coat 17151A
+col wing 17151A
+col mark 17151A
+col face 2A6AC8
+col skin D83830
+col horn 9A8A6A
+col legs 8A8478
+paint face 4.3 9 0 180
+paint skin 4.3 5.6 100 180
+headfin horn 0 2.15 0.66  0 2.15 0.52  0 2.36 0.54
+tail coat - 0 1.30 -0.50 0.12  0 1.02 -0.66 0.02
+
+species roadrunner like hen
+size 0.9 0.8 all
+col coat 7A6448
+col mark E8E0CC
+col wing 4A3C2C
+col legs 8A8070
+pattern stripes 0.06
+tail wing mark 0 0.33 -0.14 0.035  0 0.42 -0.38 0.022  0 0.50 -0.52 0.008
+horn beak - 0 0.47 0.222 0.018  0 0.46 0.32 0.002
+horn mane - 0 0.52 0.19 0.018  0 0.58 0.14 0.003
+
+species eagle
+st -0.22 0.17 -0.20 0.13 0.020
+st -0.17 0.23 -0.11 0.07 0.080
+st -0.09 0.35  0.04 0.07 0.125
+st -0.02 0.47  0.13 0.20 0.125
+st  0.03 0.54  0.14 0.38 0.080
+st  0.04 0.60  0.14 0.47 0.062
+st  0.05 0.66  0.14 0.53 0.070
+st  0.12 0.66  0.165 0.55 0.050
+st  0.17 0.63  0.17 0.57 0.020
+neck 4
+head 6
+hind 0.07 0.20 0.0 0.055  0.072 0.09 0.02 0.022  0.072 0.022 0.04 0.018  0.072 0.014 0.12 0.010
+wings 3.7 0.6 0.16 0.95
+tail coat - 0 0.15 -0.19 0.055  0 0.02 -0.34 0.05  0 -0.04 -0.40 0.006
+horn beak - 0 0.625 0.165 0.028  0 0.615 0.225 0.020  0 0.555 0.235 0.004
+eye 6.8 56 0.012
+col coat 4A3422
+col wing 3A2818
+col mark 241810
+col beak E8B830
+col legs E8B830
+col hoof 2A2420
+bird
+
+species baldeagle like eagle
+col face F4F2EC
+paint face 4.4 8 0 180
+paint face 0 0.8 0 180
+
+species falcon like eagle
+size 0.6
+col coat 6A6A72
+col wing 4A4A56
+col belly E0D8C8
+col face 2A2830
+paint belly 2 5 100 180
+paint face 6 8 0 70
+
+species vulture like eagle
+col coat 4A3A2E
+col wing 3A2C22
+col face D8A898
+col mane E0D8C8
+col beak C8B89A
+col legs A89A8A
+paint face 5 8 0 180
+paint mane 3.8 5 0 180
+
+species condor like eagle
+size 1.35
+col coat 1E1C20
+col wing 242228
+col mark E8E4DC
+col face C86A60
+col mane F4F2EC
+col beak E0D4B8
+col legs 8A8078
+paint face 5 8 0 180
+paint mane 4.0 5 0 180
+wings 3.7 0.6 0.18 1.3
+
+species owl like eagle
+size 0.65 1.15
+col coat 8A6A48
+col wing 6A4E34
+col face E0D0B0
+col beak C8A048
+st -0.20 0.14 -0.18 0.10 0.020
+st -0.16 0.22 -0.10 0.06 0.085
+st -0.10 0.36  0.06 0.07 0.130
+st -0.08 0.48  0.13 0.20 0.135
+st -0.08 0.55  0.12 0.38 0.110
+st -0.08 0.62  0.11 0.45 0.110
+st -0.05 0.71  0.12 0.51 0.120
+st  0.04 0.71  0.14 0.52 0.100
+st  0.09 0.66  0.11 0.55 0.050
+horn beak - 0 0.605 0.135 0.020  0 0.565 0.145 0.003
+paint face 6 8 45 180
+eye 7.0 46 0.024
+
+species kite like falcon
+size 1.25
+
+species parrot
+st -0.12 0.09 -0.10 0.07 0.016
+st -0.08 0.13 -0.05 0.03 0.042
+st -0.04 0.20  0.04 0.04 0.062
+st -0.02 0.27  0.07 0.12 0.060
+st -0.01 0.31  0.07 0.21 0.045
+st -0.01 0.36  0.075 0.26 0.052
+st  0.04 0.385 0.09 0.27 0.048
+st  0.08 0.36  0.09 0.29 0.020
+neck 3
+head 4
+hind 0.035 0.09 0.01 0.025  0.037 0.04 0.02 0.011  0.037 0.012 0.03 0.010  0.037 0.008 0.07 0.006
+wings 3.2 0.6 0.09 0.45
+tail wing mark 0 0.10 -0.10 0.034  0 -0.07 -0.20 0.026  0 -0.28 -0.28 0.004
+horn beak - 0 0.335 0.09 0.026  0 0.32 0.13 0.018  0 0.265 0.125 0.003
+eye 5.6 55 0.010
+col coat D8322A
+col wing 2A5AC0
+col mark E8C030
+col face F0ECE4
+col beak 2A2628
+col legs 5A5456
+paint face 5.6 7 55 125
+bird
+
+species bluemacaw like parrot
+col coat 2A6AD0
+col wing 1E4AA0
+col mark 1E4AA0
+col belly E8B830
+paint belly 1 5 110 180
+
+species greenmacaw like parrot
+col coat 3A9A40
+col wing 2A6AB0
+col mark C83A2A
+
+species kea like parrot
+col coat 6A7A34
+col wing 55632C
+col mark D87030
+col face 6A7A34
+col beak 4A4440
+
+species cockatoo like parrot
+col coat FAF8F0
+col wing F0EEE4
+col mark F0EEE4
+col mane F4D830
+col face FAF8F0
+col beak 3A3A40
+horn mane - 0 0.38 0.05 0.014  0 0.47 0.02 0.016  0 0.50 -0.05 0.003
+
+species toucan like parrot
+col coat 1C1A1E
+col wing 141418
+col mark 141418
+col face F4D838
+col belly F4D838
+col beak E88020
+paint face 4.4 7 45 180
+paint belly 3 4.4 110 180
+horn beak eye 0 0.34 0.09 0.040  0 0.33 0.18 0.034  0 0.30 0.26 0.020  0 0.265 0.29 0.004
+
+species kookaburra like parrot
+size 1.05 1.1
+col coat E8E0CC
+col wing 5A4430
+col mark 6A5030
+col face E8E0CC
+col beak 3A3028
+paint mark 5.4 7 40 100
+tail mark wing 0 0.10 -0.10 0.036  0 0.05 -0.21 0.030  0 0.0 -0.26 0.006
+horn beak - 0 0.335 0.09 0.024  0 0.32 0.20 0.004
+
+species gull
+st -0.22 0.22 -0.20 0.19 0.012
+st -0.15 0.25 -0.12 0.14 0.055
+st -0.03 0.27 -0.02 0.11 0.085
+st  0.08 0.27  0.10 0.12 0.080
+st  0.12 0.29  0.17 0.18 0.050
+st  0.13 0.34  0.18 0.26 0.036
+st  0.15 0.38  0.19 0.29 0.042
+st  0.21 0.38  0.23 0.30 0.034
+st  0.25 0.35  0.25 0.32 0.010
+neck 4
+head 6
+hind 0.035 0.14 0.0 0.022  0.037 0.07 -0.005 0.009  0.037 0.010 0.02 0.009  0.037 0.007 0.08 0.010
+wings 3.6 0.8 0.16 0.66
+tail coat - 0 0.22 -0.19 0.03  0 0.22 -0.30 0.006
+horn beak - 0 0.345 0.24 0.014  0 0.325 0.31 0.003
+eye 6.8 60 0.007
+col coat F6F6F2
+col wing AAB4C0
+col mark 26262C
+col beak E8B830
+col legs E8A070
+col hoof E8A070
+bird
+
+species booby like gull
+size 1.25
+col wing 6A4E3A
+col beak 7A8A9A
+col legs 30A0D8
+col hoof 30A0D8
+col mark 4A3426
+
+species cormorant like gull
+size 1.3 0.9 all
+col coat 1E2226
+col wing 14181C
+col mark 14181C
+col beak C8B070
+col legs 2A2A2A
+col hoof 2A2A2A
+st -0.22 0.20 -0.20 0.17 0.012
+st -0.15 0.25 -0.12 0.13 0.055
+st -0.03 0.29 -0.02 0.11 0.075
+st  0.08 0.31  0.11 0.14 0.065
+st  0.11 0.36  0.17 0.22 0.035
+st  0.11 0.46  0.16 0.43 0.022
+st  0.14 0.53  0.18 0.47 0.032
+st  0.20 0.53  0.22 0.48 0.026
+st  0.24 0.51  0.24 0.49 0.008
+horn beak - 0 0.505 0.23 0.012  0 0.49 0.33 0.003
+
+species frigatebird like cormorant
+col skin C83028
+paint skin 3.6 5 110 180
+wings 3.6 0.8 0.24 1.0
+
+species puffin like gull
+size 0.85 1.15
+col coat F4F4F0
+col wing 1E1E24
+col mark 1E1E24
+col face F0EEE8
+col beak E86028
+col legs E87028
+col hoof E87028
+st -0.20 0.14 -0.18 0.11 0.012
+st -0.15 0.21 -0.11 0.07 0.060
+st -0.09 0.30  0.02 0.07 0.095
+st -0.04 0.38  0.11 0.16 0.095
+st -0.02 0.41  0.11 0.29 0.070
+st -0.02 0.45  0.11 0.34 0.062
+st  0.01 0.51  0.12 0.37 0.064
+st  0.08 0.51  0.14 0.39 0.050
+st  0.13 0.47  0.14 0.42 0.020
+paint wing 0 6 0 80
+paint face 5 8 45 150
+paint wing 5.8 8 0 40
+horn beak mark 0 0.445 0.12 0.038  0 0.43 0.19 0.022  0 0.41 0.22 0.004
+wings 3.4 0.8 0.06 0.4
+
+# ---- Reptiles -----------------------------------------------------------------------------------------------------------
+species crocodile
+st -2.20 0.16 -2.19 0.12 0.012
+st -1.75 0.22 -1.72 0.10 0.045
+st -1.25 0.31 -1.20 0.09 0.11
+st -0.70 0.40 -0.66 0.09 0.22
+st -0.20 0.44 -0.18 0.08 0.30
+st  0.30 0.43  0.32 0.09 0.27
+st  0.62 0.38  0.66 0.12 0.19
+st  0.86 0.40  0.88 0.13 0.19
+st  1.08 0.36  1.08 0.15 0.15
+st  1.32 0.28  1.32 0.16 0.085
+st  1.62 0.25  1.62 0.16 0.065
+st  1.70 0.24  1.70 0.17 0.050
+neck 6
+head 7
+front 0.22 0.22 0.36 0.10  0.46 0.20 0.34 0.065  0.50 0.045 0.46 0.048  0.52 0.025 0.60 0.040
+hind  0.22 0.22 -0.45 0.13  0.50 0.22 -0.38 0.085  0.52 0.05 -0.56 0.055  0.55 0.025 -0.38 0.045
+roundear coat 7.3 38 0.09 0.09 1.0 0.3 0
+eye 7.5 38 0.030
+horn mane - 0 0.44 -0.6 0.05  0 0.47 -0.2 0.05  0 0.46 0.3 0.03
+tail mane - 0 0.33 -1.20 0.035  0 0.27 -1.60 0.032  0 0.20 -2.10 0.008
+col coat 56603A
+col belly C8BC8A
+col mane 3A4426
+col eye D8C020
+paint belly 0 11 125 180
+big
+
+species alligator like crocodile
+col coat 2E342A
+col mane 1E241C
+col belly A8A078
+
+species gharial like crocodile
+col coat 6A6E4A
+st -2.20 0.16 -2.19 0.12 0.012
+st -1.75 0.22 -1.72 0.10 0.045
+st -1.25 0.31 -1.20 0.09 0.11
+st -0.70 0.40 -0.66 0.09 0.22
+st -0.20 0.44 -0.18 0.08 0.28
+st  0.30 0.43  0.32 0.09 0.25
+st  0.62 0.38  0.66 0.12 0.17
+st  0.86 0.40  0.88 0.13 0.16
+st  1.06 0.34  1.06 0.16 0.09
+st  1.36 0.26  1.36 0.19 0.040
+st  1.78 0.25  1.78 0.20 0.035
+st  1.86 0.26  1.86 0.19 0.050
+
+species monitor like crocodile
+size 0.55 0.85
+col coat 3A3E34
+col mark B8AC70
+col belly C8BC90
+pattern speckles 0.12
+st -2.20 0.10 -2.19 0.08 0.010
+st -1.75 0.14 -1.72 0.08 0.035
+st -1.25 0.24 -1.20 0.08 0.08
+st -0.70 0.38 -0.66 0.10 0.19
+st -0.20 0.43 -0.18 0.10 0.27
+st  0.30 0.45  0.32 0.14 0.23
+st  0.62 0.50  0.70 0.24 0.13
+st  0.88 0.60  0.92 0.38 0.11
+st  1.10 0.60  1.10 0.42 0.11
+st  1.32 0.53  1.32 0.44 0.065
+st  1.45 0.50  1.45 0.45 0.030
+horn skin - 0 0.47 1.42 0.012  0 0.45 1.62 0.008  0 0.44 1.78 0.003
+nochain
+tail coat - 0 0.33 -1.2 0.03  0 0.24 -1.6 0.02
+col skin D87880
+
+species iguana like monitor
+size 0.62
+col coat 6A8A48
+col mark 4A6434
+col mane 8AA060
+pattern stripes 0.22
+mane 0.12 0.012
+nohorn
+
+species marineiguana like iguana
+col coat 3A403E
+col mark 6A5A50
+col mane 2A2E2E
+
+species frilledlizard like monitor
+size 0.5
+col coat 8A6A48
+col mark D8782C
+headfin mark 0.10 0.56 0.98  0.10 0.36 0.98  0.52 0.62 0.90
+headfin mark 0.0 0.62 0.98  0.10 0.56 0.98  0.34 0.90 0.90
+headfin mark 0.0 0.30 0.98  0.10 0.36 0.98  0.38 0.20 0.90
+
+species turtle
+st -0.62 0.20 -0.61 0.16 0.04
+st -0.50 0.34 -0.48 0.10 0.34
+st -0.18 0.45 -0.16 0.07 0.50
+st  0.20 0.45  0.22 0.07 0.49
+st  0.46 0.34  0.48 0.10 0.30
+st  0.60 0.27  0.62 0.12 0.11
+st  0.74 0.33  0.72 0.14 0.13
+st  0.88 0.30  0.86 0.16 0.11
+st  0.96 0.24  0.95 0.18 0.05
+neck 5
+head 6
+front 0.32 0.16 0.34 0.11  0.70 0.08 0.40 0.085  1.02 0.035 0.18 0.035
+hind  0.28 0.14 -0.42 0.09  0.48 0.07 -0.58 0.07  0.60 0.035 -0.78 0.03
+eye 7.0 50 0.022
+tail coat - 0 0.17 -0.60 0.04  0 0.12 -0.76 0.01
+col coat 5A6A38
+col mark 7A8A50
+col belly D8C890
+col face 8A9A6A
+pattern net 0.30
+paint face 5.2 8 0 180
+paint belly 0 5 110 180
+big
+
+species tortoise like turtle
+size 0.8
+col coat 6A5A3A
+col mark 8A7A4A
+col face 8A7A5A
+front 0.34 0.20 0.34 0.11  0.44 0.10 0.44 0.085  0.46 0.0 0.48 0.085
+hind  0.32 0.18 -0.34 0.11  0.40 0.09 -0.40 0.09  0.42 0.0 -0.42 0.09
+
+species cobra
+st -0.04 0.02  0.04 0.02 0.05
+st -0.06 0.30  0.05 0.30 0.06
+st -0.07 0.60  0.05 0.60 0.085
+st -0.06 0.84  0.05 0.82 0.17
+st -0.05 1.02  0.05 0.98 0.15
+st -0.02 1.14  0.08 1.04 0.055
+st  0.08 1.19  0.12 1.07 0.065
+st  0.19 1.13  0.19 1.09 0.025
+neck 4
+head 5
+eye 6.2 55 0.014
+col coat 4A4438
+col belly C8BC90
+paint belly 0 6 115 180
+big
+
+# ---- In the water -------------------------------------------------------------------------------------------------------
+species fish
+water
+st -0.34  0.035 -0.34 -0.035 0.010
+st -0.24  0.055 -0.24 -0.055 0.026
+st -0.08  0.13  -0.08 -0.12 0.060
+st  0.10  0.15   0.10 -0.14 0.068
+st  0.26  0.10   0.26 -0.10 0.052
+st  0.38  0.035  0.38 -0.040 0.024
+fin mark 0 0.02 -0.32  0 0.0 -0.24  0 0.19 -0.50
+fin mark 0 -0.02 -0.32  0 0.0 -0.24  0 -0.19 -0.50
+fin mark 0 0.14 0.10  0 0.11 -0.10  0 0.23 -0.08
+fin mark 0.06 -0.05 0.14  0.05 -0.07 0.05  0.15 -0.13 0.0
+eye 4.4 70 0.020
+col coat C0CAD4
+col mark 98A4B0
+col belly EEF2F4
+paint belly 0 5 125 180
+paint mark 0 5 0 45
+small
+
+species yellowfish like fish
+size 0.7 0.8
+col coat F4CC1C
+col mark E8B410
+col belly F8E260
+st -0.34  0.035 -0.34 -0.035 0.010
+st -0.24  0.06  -0.24 -0.06  0.020
+st -0.08  0.25  -0.08 -0.23  0.040
+st  0.10  0.27   0.10 -0.24  0.046
+st  0.26  0.13   0.26 -0.14  0.035
+st  0.40  0.03   0.40 -0.040 0.014
+
+species bluefish like yellowfish
+col coat 3060D8
+col mark F0D030
+col belly 4A80E8
+
+species clownfish like fish
+size 0.42 1.3
+col coat F06818
+col mark E05808
+col belly F06818
+paint belly 3.0 3.6 0 180
+paint belly 0.8 1.4 0 180
+col belly F8F8F4
+
+species cod like fish
+size 2.0 1.2
+col coat 8A8A64
+col mark 6A6A48
+col belly D0CCB0
+pattern speckles 0.12
+horn belly - 0 -0.06 0.34 0.012  0 -0.12 0.33 0.003
+
+species sardine like fish
+size 0.62 0.7
+
+species tuna like fish
+size 2.7 1.5
+col coat 2E3E62
+col mark 1E2A48
+col belly D0D8E0
+fin mark 0 0.02 -0.32  0 0.0 -0.26  0 0.25 -0.44
+fin mark 0 -0.02 -0.32  0 0.0 -0.26  0 -0.25 -0.44
+paint belly 0 5 85 180
+
+species barracuda like fish
+size 2.8 0.75
+col coat AAB4C0
+col mark 7A8694
+st -0.44  0.025 -0.44 -0.025 0.010
+st -0.30  0.045 -0.30 -0.045 0.022
+st -0.08  0.075 -0.08 -0.070 0.040
+st  0.14  0.078  0.14 -0.075 0.042
+st  0.34  0.060  0.34 -0.060 0.034
+st  0.56  0.005  0.56 -0.022 0.008
+fin mark 0 0.01 -0.42  0 0.0 -0.34  0 0.11 -0.57
+fin mark 0 -0.01 -0.42  0 0.0 -0.34  0 -0.11 -0.57
+
+species wrasse like fish
+size 2.3 1.4
+col coat 2A7E7A
+col mark 1E6260
+col belly 6AB0A0
+st -0.34  0.06  -0.34 -0.06  0.014
+st -0.24  0.10  -0.24 -0.09  0.035
+st -0.08  0.19  -0.08 -0.17  0.070
+st  0.10  0.22   0.10 -0.19  0.085
+st  0.24  0.27   0.26 -0.13  0.080
+st  0.34  0.14   0.36 -0.07  0.055
+st  0.40  0.00   0.40 -0.06  0.030
+pattern stripes 0.10
+
+species coelacanth like fish
+size 2.4 1.5
+col coat 2A4A78
+col mark E0E8F0
+col belly 3A5A86
+pattern speckles 0.20
+fin coat 0 0.05 -0.30  0 -0.05 -0.30  0 0.0 -0.52
+fin coat 0 0.12 -0.06  0 0.10 -0.16  0 0.24 -0.20
+fin coat 0 -0.11 -0.06  0 -0.09 -0.16  0 -0.23 -0.20
+
+species mola like fish
+size 2.2 1.0
+col coat 9AA0A0
+col mark 80888A
+col belly C8CCCC
+nofin
+st -0.34  0.28  -0.34 -0.28  0.030
+st -0.26  0.38  -0.26 -0.38  0.070
+st -0.06  0.42  -0.06 -0.42  0.11
+st  0.14  0.36   0.14 -0.36  0.11
+st  0.30  0.20   0.30 -0.20  0.075
+st  0.38  0.04   0.38 -0.05  0.025
+fin mark 0 0.38 -0.08  0 0.34 -0.28  0 0.86 -0.34
+fin mark 0 -0.38 -0.08  0 -0.34 -0.28  0 -0.86 -0.34
+fin mark 0.09 0.0 0.12  0.09 -0.08 0.04  0.20 0.0 0.0
+eye 3.9 78 0.028
+
+species shark
+water
+st -1.70  0.06 -1.70 -0.06 0.030
+st -1.35  0.12 -1.35 -0.11 0.085
+st -0.70  0.28 -0.70 -0.25 0.24
+st  0.05  0.44  0.05 -0.38 0.38
+st  0.75  0.36  0.75 -0.34 0.34
+st  1.30  0.21  1.30 -0.20 0.22
+st  1.78  0.02  1.78 -0.07 0.045
+fin coat 0 0.08 -1.68  0 0.0 -1.45  0 1.02 -2.30
+fin coat 0 -0.08 -1.68  0 0.0 -1.45  0 -0.55 -2.10
+fin coat 0 0.40 0.42  0 0.36 -0.30  0 1.10 -0.30
+fin coat 0 0.20 -1.00  0 0.16 -1.28  0 0.42 -1.38
+fin coat 0.28 -0.18 0.72  0.30 -0.22 0.18  1.28 -0.60 -0.06
+eye 5.3 74 0.042
+col coat 74808C
+col belly E0E4E8
+paint belly 0 7 108 180
+big
+
+species greatwhite like shark
+size 1.45 1.1
+col coat 66727C
+
+species hammerhead like shark
+col coat 8A949C
+fin coat 0.10 0.02 1.74  0.10 0.02 1.34  0.88 0.0 1.50
+fin coat 0.10 0.02 1.74  0.88 0.0 1.50  0.86 0.0 1.76
+eye 5.9 80 0.02
+
+species whaleshark like shark
+size 3.0 1.25
+col coat 4A5C6E
+col mark E8ECF0
+pattern speckles 0.55
+st -1.70  0.06 -1.70 -0.06 0.030
+st -1.35  0.12 -1.35 -0.11 0.085
+st -0.70  0.28 -0.70 -0.25 0.25
+st  0.05  0.44  0.05 -0.38 0.40
+st  0.75  0.36  0.75 -0.34 0.42
+st  1.35  0.20  1.35 -0.22 0.38
+st  1.70  0.08  1.70 -0.14 0.30
+
+species tunashark like shark
+
+species whale
+water
+st -6.60  0.14 -6.60 -0.14 0.14
+st -5.40  0.38 -5.40 -0.38 0.34
+st -3.20  1.00 -3.20 -0.95 0.92
+st -0.30  1.75 -0.30 -1.65 1.80
+st  2.40  1.60  2.40 -1.80 1.85
+st  4.70  1.05  4.70 -1.55 1.40
+st  6.50  0.30  6.50 -0.80 0.55
+fin coat 0.10 0.02 -6.55  0.12 0.0 -5.90  3.20 0.10 -8.20
+fin coat 0.10 0.02 -6.55  3.20 0.10 -8.20  0.10 0.05 -7.55
+fin belly 1.55 -0.65 3.00  1.55 -0.80 2.05  5.70 -2.30 0.40
+fin coat 0 1.45 -2.40  0 1.30 -3.30  0 2.10 -3.45
+eye 5.0 100 0.14
+col coat 2C343E
+col belly C4CACE
+paint belly 0 7 115 180
+big
+
+species blackwhale like whale
+
+species orca like whale
+size 0.52 1.0
+col coat 17171C
+col belly F4F4F4
+paint belly 3.4 7 110 180
+paint belly 4.5 5.3 62 92
+paint coat 2.2 3 0 180
+fin coat 0 1.60 0.20  0 1.55 -1.60  0 3.90 -1.40
+
+species beluga like whale
+size 0.30 1.05
+col coat F2F4F4
+col belly F2F4F4
+st -6.60  0.14 -6.60 -0.14 0.14
+st -5.40  0.38 -5.40 -0.38 0.34
+st -3.20  1.00 -3.20 -0.95 0.92
+st -0.30  1.60 -0.30 -1.65 1.75
+st  2.40  1.30  2.40 -1.70 1.60
+st  3.90  0.90  3.90 -1.20 1.00
+st  5.00  1.30  5.00 -1.15 1.10
+st  6.00  0.45  6.20 -0.80 0.60
+nofin
+fin coat 0.10 0.02 -6.55  0.12 0.0 -5.90  3.20 0.10 -8.20
+fin coat 0.10 0.02 -6.55  3.20 0.10 -8.20  0.10 0.05 -7.55
+fin coat 1.45 -0.65 3.00  1.45 -0.80 2.05  2.90 -1.70 1.40
+
+species narwhal like beluga
+col coat 8A9094
+col mark 4A5054
+col belly D0D4D4
+pattern speckles 1.2
+horn horn - 0 -0.20 6.0 0.20  0 0.10 9.0 0.11  0 0.35 12.6 0.02
+col horn F2EEE0
+
+species dolphin
+water
+st -1.10  0.045 -1.10 -0.045 0.030
+st -0.86  0.085 -0.86 -0.085 0.060
+st -0.42  0.22  -0.42 -0.19  0.17
+st  0.10  0.34   0.10 -0.29  0.27
+st  0.55  0.28   0.55 -0.27  0.23
+st  0.84  0.19   0.84 -0.19  0.16
+st  1.05  0.01   1.03 -0.11  0.07
+st  1.36 -0.05   1.36 -0.10  0.035
+fin coat 0.02 0.0 -1.08  0.03 0.0 -0.94  0.55 0.02 -1.42
+fin coat 0 0.31 0.12  0 0.29 -0.36  0 0.72 -0.42
+fin coat 0.20 -0.15 0.58  0.22 -0.18 0.30  0.70 -0.46 0.10
+eye 5.4 82 0.028
+col coat 8A96A2
+col belly E0E4E8
+paint belly 0 8 112 180
+big
+
+species riverdolphin like dolphin
+col coat E09098
+col belly F4C8CC
+
+species manta
+water
+st -0.95  0.05 -0.95 -0.04 0.06
+st -0.55  0.12 -0.55 -0.09 0.28
+st  0.20  0.20  0.20 -0.15 0.50
+st  0.90  0.15  0.90 -0.11 0.42
+st  1.35  0.07  1.35 -0.06 0.30
+fin coat 0.35 0.06 1.20  0.35 0.04 -0.40  3.00 0.0 -0.40
+fin coat 0.35 0.04 -0.40  0.20 0.03 -0.95  1.60 0.02 -0.62
+headfin coat 0.26 0.0 1.38  0.38 0.0 1.16  0.52 -0.16 1.95
+tail coat - 0 0.0 -0.9 0.06  0 0.02 -2.2 0.03  0 0.06 -3.4 0.012
+eye 4.0 72 0.04
+col coat 1E2432
+col belly E8ECEE
+paint belly 0 5 95 180
+big
+
+species seal
+water
+st -0.95  0.05 -0.95 -0.02 0.05
+st -0.70  0.14 -0.70 -0.10 0.14
+st -0.20  0.32 -0.20 -0.28 0.31
+st  0.35  0.36  0.35 -0.30 0.34
+st  0.68  0.30  0.72 -0.22 0.24
+st  0.84  0.34  0.90 -0.04 0.17
+st  1.04  0.34  1.08  0.00 0.17
+st  1.22  0.24  1.22  0.04 0.09
+neck 4
+head 5
+fin mark 0.04 0.0 -0.92  0.10 0.0 -0.78  0.36 -0.02 -1.30
+fin mark 0.27 -0.18 0.45  0.30 -0.22 0.16  0.72 -0.34 0.06
+eye 6.1 56 0.032
+col coat 767C80
+col mark 565C60
+col belly B8BCBC
+pattern spots 0.20
+paint belly 0 7 130 180
+big
+
+species sealion like seal
+col coat 8A623C
+col mark 5A3E26
+col belly A87C50
+pattern none
+st -0.95  0.05 -0.95 -0.02 0.05
+st -0.70  0.14 -0.70 -0.10 0.14
+st -0.20  0.30 -0.20 -0.28 0.28
+st  0.35  0.38  0.35 -0.30 0.32
+st  0.62  0.50  0.80 -0.10 0.22
+st  0.66  0.74  0.94  0.20 0.14
+st  0.88  0.80  1.02  0.52 0.13
+st  1.14  0.66  1.14  0.56 0.06
+ear coat 5.6 70 0.07 0.035 0.3 0.6 0.8
+eye 6.1 52 0.026
+
+species sealashore like sealion
+col coat 8A8A86
+col mark 5A5A58
+col belly C0BCB0
+pattern spots 0.18
+noear
+
+species walrus like sealion
+size 1.55 1.45
+col coat 9A6A52
+col mark 7A523E
+col belly B08066
+col horn F4F0E0
+noear
+wool 0.008
+horn horn - 0.07 0.55 1.10 0.038  0.085 0.20 1.16 0.026  0.085 -0.05 1.14 0.006
+
+species dugong like seal
+size 1.5 1.25
+col coat 8C847A
+col mark 6A645C
+col belly B4ACA0
+pattern none
+st -0.95  0.04 -0.95 -0.03 0.06
+st -0.70  0.13 -0.70 -0.11 0.11
+st -0.20  0.30 -0.20 -0.28 0.30
+st  0.35  0.36  0.35 -0.32 0.33
+st  0.68  0.27  0.70 -0.26 0.25
+st  0.86  0.22  0.90 -0.22 0.20
+st  1.04  0.14  1.08 -0.26 0.19
+st  1.14  0.02  1.14 -0.26 0.14
+nofin
+fin mark 0.04 0.0 -0.92  0.06 0.0 -0.76  0.52 0.0 -1.26
+fin mark 0.27 -0.18 0.45  0.30 -0.22 0.16  0.66 -0.40 0.10
+
+species squid
+water
+st -0.90  0.02 -0.90 -0.02 0.008
+st -0.66  0.12 -0.66 -0.12 0.11
+st -0.20  0.19 -0.20 -0.19 0.18
+st  0.25  0.16  0.25 -0.16 0.16
+st  0.40  0.10  0.40 -0.10 0.09
+st  0.55  0.13  0.55 -0.13 0.12
+st  0.68  0.08  0.68 -0.08 0.08
+fin mark 0.05 0.0 -0.86  0.12 0.0 -0.40  0.44 0.0 -0.62
+chain coat - 0.05 0.05 0.64 0.035  0.09 0.08 0.95 0.022  0.06 0.04 1.30 0.006
+chain coat - 0.05 -0.05 0.64 0.035  0.09 -0.09 0.95 0.022  0.11 -0.04 1.28 0.006
+chain mark - 0.02 0.0 0.66 0.022  0.04 -0.02 1.20 0.014  0.07 0.0 1.70 0.022
+eye 5.0 80 0.05
+col coat DA9488
+col mark C07468
+big
+
+species octopus
+water
+st  0.00 -0.06  0.00 -0.12 0.08
+st -0.30  0.10  0.20  0.00 0.28
+st -0.48  0.45  0.30  0.22 0.38
+st -0.55  0.78  0.20  0.55 0.36
+st -0.45  0.95  0.04  0.82 0.22
+st -0.30  1.02 -0.14  0.98 0.06
+chain coat mark 0.10 0.0 0.18 0.085  0.40 -0.30 0.55 0.06  0.72 -0.44 0.70 0.032  0.88 -0.26 0.95 0.008
+chain coat mark 0.16 -0.02 0.04 0.085  0.68 -0.34 0.12 0.06  1.05 -0.50 0.0 0.032  1.32 -0.30 0.15 0.008
+chain coat mark 0.14 -0.02 -0.10 0.085  0.56 -0.44 -0.36 0.06  0.80 -0.78 -0.62 0.032  0.74 -0.98 -0.95 0.008
+chain coat mark 0.06 -0.04 -0.16 0.085  0.14 -0.50 -0.52 0.06  0.34 -0.82 -0.92 0.032  0.26 -0.96 -1.28 0.008
+col coat B44E2C
+col mark D8886A
+eye 1.7 62 0.07
+big
+
+species crab
+water
+st -0.46  0.55 -0.46  0.45 0.10
+st -0.36  0.74 -0.34  0.36 0.40
+st  0.00  0.82  0.00  0.34 0.56
+st  0.30  0.72  0.30  0.38 0.44
+st  0.46  0.58  0.46  0.44 0.18
+chain coat - 0.42 0.52 0.20 0.085  1.00 0.92 0.45 0.065  1.45 0.72 0.62 0.050  1.80 0.0 0.88 0.020
+chain coat - 0.46 0.52 -0.02 0.085  1.12 0.95 -0.04 0.065  1.60 0.74 -0.04 0.050  1.95 0.0 -0.06 0.020
+chain coat - 0.40 0.52 -0.24 0.085  1.00 0.90 -0.50 0.065  1.42 0.70 -0.70 0.050  1.78 0.0 -0.98 0.020
+chain mark - 0.22 0.45 0.40 0.085  0.50 0.40 0.80 0.11  0.40 0.42 1.02 0.085  0.26 0.42 1.14 0.012
+eye 4.0 40 0.05
+col coat B8321E
+col mark C84430
+col belly E0A080
+pattern speckles 0.16
+paint belly 0 4 110 180
+big
+
+species spidercrab like crab
+col coat D87840
+col mark E89058
+st -0.34  0.66 -0.34  0.56 0.06
+st -0.24  0.82 -0.22  0.48 0.24
+st  0.00  0.88  0.00  0.46 0.36
+st  0.24  0.80  0.24  0.50 0.26
+st  0.40  0.68  0.40  0.58 0.08
+nochain
+chain coat - 0.28 0.62 0.20 0.055  1.20 1.50 0.70 0.040  1.90 1.10 1.10 0.032  2.65 0.0 1.45 0.012
+chain coat - 0.32 0.62 -0.04 0.055  1.35 1.65 -0.10 0.040  2.15 1.20 -0.18 0.032  2.90 0.0 -0.30 0.012
+chain coat - 0.28 0.62 -0.24 0.055  1.15 1.45 -0.80 0.040  1.80 1.05 -1.20 0.032  2.45 0.0 -1.75 0.012
+chain mark - 0.18 0.55 0.34 0.055  0.55 0.55 1.10 0.050  0.35 0.30 1.55 0.055  0.20 0.28 1.70 0.008
+
+# ---- Later additions -----------------------------------------------------------------------------------------------
+species langur like vervet
+size 1.25
+col coat B8B4AC
+col face 1E1E1E
+
+species wildebeest like cow
+size 0.85 0.85
+col coat 5A5458
+col mane 1E1A18
+col face 1E1A18
+plain
+mane 0.14 0.03
+
+species muskox like bison
+size 0.75 1.1
+col coat 3A2A20
+wool 0.05
+
+species ankole like cow
+size 0.95 1.0 all
+col coat 8A4A2A
+plain
+horn horn - 0.11 1.55 1.27 0.055  0.55 1.72 1.22 0.045  0.82 2.12 1.18 0.030  0.78 2.50 1.20 0.006
+
+species longhorn like ankole
+col coat A8704A
+
+species springbok like impala
+size 0.85
+col coat B87A40
+
+species orangutan like gorilla
+size 0.8
+col coat B85A24
+col face 5A3A2A
+
+species jaguar like leopard
+size 1.05 1.15
+
+species caiman like alligator
+size 0.65
+
+species wombat like marmot
+size 1.6 1.2
+col coat 7A6A58
+
+species sloth like koala
+size 1.1
+col coat 8A7A60
+col face D8C8A8
+
+species anteater like bear
+size 0.55 0.7
+col coat 6A6258
+
+
+species armadillo like marmot
+size 0.95
+col coat 9A8A78
+
+species hedgehog like marmot
+size 0.6 1.3
+col coat 6A5A40
+col face B8A080
+wool 0.035
+
+species raccoon like fox
+size 0.8 1.3
+col coat 8A8680
+col face 3A3632
+
+species lynx like cheetah
+size 0.85 1.1
+col coat B8906A
+plain
+
+species tapir like pig
+size 1.25
+col coat 3A3430
+
+species redpanda like fox
+size 0.75 1.25
+col coat B8481E
+col belly 3A2018
+
+species spoonbill like egret
+col coat F28AA8
+col wing F28AA8
+
+# A penguin under water: it lies flat and flies with its flippers.
+species seapenguin like fish
+small
+col coat 1A1A20
+col mark 1A1A20
+col belly F2F2F2
+col beak E8902A
+nofin
+fin coat 0.06 0 0.10  0.05 0 -0.02  0.34 -0.06 -0.12
+fin coat 0.03 -0.01 -0.32  0.02 -0.02 -0.26  0.08 -0.03 -0.50
+st -0.38  0.02 -0.38 -0.02 0.015
+st -0.24  0.09 -0.24 -0.09 0.085
+st -0.06  0.13 -0.06 -0.13 0.125
+st  0.12  0.12  0.12 -0.12 0.115
+st  0.24  0.08  0.24 -0.08 0.070
+st  0.32  0.07  0.32 -0.07 0.065
+st  0.40  0.04  0.40 -0.04 0.035
+st  0.50  0.005 0.50 -0.01 0.008
+paint belly 0 6 100 180
+
+species platypus like otter
+size 0.5 1.15 all
+col coat 5A3A2A
+col face 3A3A3A
+horn beak - 0 0.10 0.42 0.05  0 0.09 0.56 0.045

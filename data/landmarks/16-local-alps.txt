@@ -129,31 +129,14 @@ shape FIAKER_CARRIAGE
     mirrorx
     tube 0.8 1.0 -0.2 0.8 1.2 2.8 0.03 3 1A1A1A
     mirrorx
-    blob 0.45 1.4 2.3 0.3 0.4 0.8 3A2A1E
-    mirrorx
-    blob 0.45 1.95 3.15 0.15 0.35 0.22 3A2A1E
-    mirrorx
-    tube 0.45 1.1 1.8 0.45 0 1.8 0.07 4 3A2A1E
-    mirrorx
-    tube 0.45 1.1 2.8 0.45 0 2.8 0.07 4 3A2A1E
+    animal horse 0.45 0 2.3 90 walk back 1.7 coat 3A2A1E
 
 shape BELL_COW
     home SWITZERLAND, AUSTRIA, LIECHTENSTEIN, GERMANY:BAVARIA | 0.004 8 70 | country free
     # A brown alpine cow with a great bell on a leather strap.
-    blob 0 1.25 0 0.45 0.5 1.0 7A5A44
-    mirror
-    mirrorx
-    tube 0.25 0.9 0.6 0.25 0 0.6 0.09 5 6A4A34
-    blob 0 1.45 1.15 0.22 0.3 0.4 6A4A34
-    blob 0 1.35 1.45 0.18 0.22 0.25 7A5A44
-    blob 0 1.2 1.62 0.15 0.12 0.1 C8B8A8
-    mirrorx
-    tube 0.12 1.6 1.4 0.3 1.75 1.35 0.03 3 E8E2D0
-    mirrorx
-    blob 0.25 1.55 1.35 0.1 0.05 0.06 7A5A44
+    animal browncow 0 0 0 90 stand scale 1.15 coat 7A5A44
     cyl 0 0.75 1.25 0.12 0.18 0.3 8 C8A040 shiny
     tube 0 1.05 1.25 0 1.25 1.15 0.04 3 3A2A1E
-    tube 0 1.4 -0.95 0 0.7 -1.05 0.03 3 6A4A34
 
 shape AVALANCHE_BARRIERS
     home SWITZERLAND, AUSTRIA, LIECHTENSTEIN | 0.002 40 120 | country climb

@@ -150,14 +150,8 @@ shape PROBOSCIS_MONKEYS
     tube 0 4.5 0 2.4 6 0.8 0.15 5 6A5A48
     tube 0 4.8 0 -2 6.4 -1.2 0.15 5 6A5A48
     blob 0 8.5 0 3.5 2 3.5 3A6A2A 0.3
-    blob 2 5.8 0.8 0.25 0.35 0.22 C8784A
-    blob 2.05 6.25 0.85 0.13 0.13 0.13 C8784A
-    blob 2.18 6.2 0.85 0.06 0.1 0.05 E8A07A
-    tube 2 5.5 0.8 2.1 5.0 0.9 0.05 4 F2E8D8
-    tube 2 5.5 0.8 1.9 4.3 0.8 0.04 3 C8A078
-    blob -1.6 6.2 -1.0 0.22 0.3 0.2 C8784A
-    blob -1.55 6.6 -0.95 0.12 0.12 0.12 C8784A
-    tube -1.6 5.95 -1.0 -1.7 5.3 -1.1 0.04 3 C8A078
+    animal proboscis 2 5.45 0.8 90 sit scale 0.77 coat C8784A
+    animal proboscis -1.6 5.9 -1 90 sit scale 0.75 coat C8784A
 
 shape HORNBILLS
     home MALAYSIA, INDONESIA, THAILAND, MYANMAR, INDIA:KERALA, INDIA:ASSAM, INDIA:NAGALAND, PHILIPPINES, BRUNEI | 0.004 4 30 | country free

@@ -30,41 +30,23 @@ shape PUKEKO
     home NEW ZEALAND | 0.003 0.5 8 | country free
     # Pukeko in a wet paddock: purple-blue swamp hens with red beaks and long red legs, flicking their white tails.
     repeat 3 0.6 0 0.9
-    blob -1 0.35 -1 0.12 0.14 0.2 2A3A8A
-    repeat 3 0.6 0 0.9
-    blob -1 0.52 -0.85 0.06 0.07 0.07 2A3A8A
-    repeat 3 0.6 0 0.9
-    tube -1 0.52 -0.8 -1 0.48 -0.7 0.025 3 D82A1E
-    repeat 3 0.6 0 0.9
-    tube -1 0.25 -1 -1 0 -1 0.015 3 D82A1E
+    animal pukeko -1 0 -1 90 stand scale 1.3
 
 shape TAKAHE
     home NEW ZEALAND:SOUTHLAND, NEW ZEALAND:OTAGO | 0.002 1 10 | country free
     # A takahe in the tussock: a big flightless bird, blue and green, with a heavy red beak, grazing slowly.
-    blob 0 0.4 0 0.22 0.22 0.3 2A6A6A
-    blob 0 0.55 0.28 0.1 0.1 0.1 2A4A8A
-    tube 0 0.55 0.35 0 0.48 0.48 0.05 4 D82A1E
-    tube 0.06 0.2 0 0.06 0 0 0.02 3 D82A1E
-    tube -0.06 0.2 0 -0.06 0 0 0.02 3 D82A1E
+    animal takahe 0 0 0 90 graze scale 1.3
 
 shape CASSOWARY
     home AUSTRALIA:QUEENSLAND, PAPUA NEW GUINEA, INDONESIA:WEST PAPUA | 0.002 2 15 | tropical free
     # A cassowary crossing out of the rainforest: a tall black bird with a bony helmet, a bright blue neck and red wattles.
-    blob 0 1.1 0 0.35 0.4 0.5 1E1E1E
-    tube 0 1.3 0.35 0 1.75 0.5 0.06 4 2A7AC8
-    blob 0 1.85 0.55 0.07 0.09 0.1 2A7AC8
-    spire 0 1.9 0.5 0.05 0.18 6 B8A060
-    blob 0 1.45 0.48 0.04 0.08 0.04 D82A1E
-    tube 0.12 0.75 0 0.12 0 0.05 0.05 3 6A6A40
-    tube -0.12 0.75 0 -0.12 0 -0.05 0.05 3 6A6A40
+    animal cassowary 0 0 0 90 walk scale 1.09
 
 shape PLATYPUS
     home AUSTRALIA:TASMANIA, AUSTRALIA:VICTORIA, AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:QUEENSLAND | 0.002 2 15 | country free
     # A platypus at the edge of a creek: a flat brown body, a broad duck bill and a paddle tail, ripples round it in the dark water.
     box 0 0.02 0 1.5 0.02 2.5 3A5A5A water
-    blob 0 0.06 0 0.12 0.06 0.22 5A3A2A
-    blob 0 0.05 0.28 0.07 0.02 0.08 3A3A3A
-    blob 0 0.05 -0.28 0.09 0.02 0.1 5A3A2A
+    animal platypus 0 0.05 0 90 swim scale 1.3 coat 5A3A2A
     halo 0 0.05 0 0.4 0.01 12 7A9AA8
 
 shape ECHIDNA
@@ -78,21 +60,12 @@ shape QUOKKA
     home AUSTRALIA:WESTERN AUSTRALIA | 0.003 0.5 6 | country free
     # Quokkas by the path: small round brown wallabies sitting up on their haunches with their famous grins.
     repeat 3 0.5 0 0.7
-    blob -0.5 0.2 -0.7 0.12 0.18 0.11 8A6A48
-    repeat 3 0.5 0 0.7
-    blob -0.5 0.42 -0.67 0.08 0.08 0.08 8A6A48
-    repeat 3 0.5 0 0.7
-    blob -0.5 0.48 -0.67 0.03 0.04 0.03 6A4A30
+    animal quokka -0.5 0 -0.7 90 sit scale 0.75 coat 8A6A48
 
 shape FRILLED_LIZARD
     home AUSTRALIA:NORTHERN TERRITORY, AUSTRALIA:QUEENSLAND, AUSTRALIA:WESTERN AUSTRALIA, PAPUA NEW GUINEA | 0.002 0.5 6 | arid free
     # A frilled lizard on its hind legs in the road dust, its great orange neck frill spread wide and its mouth gaping.
-    blob 0 0.25 0 0.06 0.15 0.08 8A6A48
-    blob 0 0.42 0.04 0.15 0.15 0.02 E8701E
-    blob 0 0.42 0.05 0.04 0.04 0.06 8A6A48
-    tube 0 0.12 -0.05 0 0.02 -0.5 0.03 3 8A6A48
-    tube 0.04 0.12 0 0.05 0 0.06 0.015 3 8A6A48
-    tube -0.04 0.12 0 -0.05 0 0.06 0.015 3 8A6A48
+    animal frilledlizard 0 0 0 90 rear scale 1.28 coat 8A6A48
 
 shape LAWN_BOWLS
     home AUSTRALIA, NEW ZEALAND, ENGLAND, SCOTLAND, WALES, SOUTH AFRICA | 0.003 3 25 | country
@@ -195,7 +168,7 @@ shape CATTLE_YARDS
     repeat 4 -3 0 0
     tube -3 1.5 -9 -3 1.5 6 0.05 3 9A9080
     repeat 4 1.5 0 2
-    blob -8 0.9 -5 0.3 0.4 0.7 8A4A3A
+    animal redcow -8 0 -5 90 stand scale 0.85 coat 8A4A3A
     quad 0.5 0 7 2 0 7 2 1.3 10 0.5 1.3 10 9A9080
     blob -6 1.5 0 4 1.5 6 D8C8A8 glass
 
@@ -212,7 +185,7 @@ shape GREENLAND_HOUSES
     gable -6 4 9 2 3 1.4 0.2 3A3A3A 3A9A5A
     blob -1 0.5 0 6 0.6 12 6A6A64 0.6
     repeat 6 0.6 0 0.6
-    blob 3 0.25 -3 0.1 0.15 0.22 D8D0C0
+    animal husky 3 0 -3 90 lie scale 0.75 coat D8D0C0
 
 shape QAJAQ_RACK
     home GREENLAND, CANADA:NUNAVUT | 0.004 2 20 | coast
@@ -230,12 +203,7 @@ shape SHOEBILL
     home UGANDA, ZAMBIA, SOUTH SUDAN, TANZANIA, RWANDA, DR CONGO | 0.002 3 25 | country free
     # A shoebill standing motionless in a papyrus swamp: a tall slate-grey bird with an enormous clog of a bill.
     box 0 0.02 0 2 0.02 2 5A6A5A water
-    blob 0 1.0 0 0.22 0.3 0.25 7A8A8A
-    tube 0 1.25 0.1 0 1.45 0.15 0.08 4 7A8A8A
-    blob 0 1.55 0.18 0.12 0.12 0.14 7A8A8A
-    blob 0 1.5 0.38 0.08 0.07 0.16 B8A880
-    tube 0.06 0.75 0 0.06 0 0 0.025 3 4A4A44
-    tube -0.06 0.75 0 -0.06 0 0 0.025 3 4A4A44
+    animal shoebill 0 0 0 90 stand scale 1.3
     repeat 6 0 0 0.6
     tube -1.5 0 -1.5 -1.5 2.5 -1.5 0.03 3 5A8A3A
 
@@ -243,41 +211,21 @@ shape GREY_CROWNED_CRANES
     home UGANDA, KENYA, RWANDA, TANZANIA, ZAMBIA, SOUTH AFRICA, BOTSWANA, ZIMBABWE | 0.002 2 20 | country free
     # A pair of grey crowned cranes dancing in a wet meadow: grey bodies, white wings, a golden bristly crown on each black head.
     repeat 2 0 0 1.4
-    blob 0 0.95 -0.7 0.15 0.2 0.3 8A8A88
-    repeat 2 0 0 1.4
-    tube 0 1.1 -0.55 0 1.45 -0.48 0.035 4 1E1E1E
-    repeat 2 0 0 1.4
-    blob 0 1.5 -0.45 0.05 0.06 0.06 1E1E1E
-    repeat 2 0 0 1.4
-    blob 0 1.62 -0.47 0.08 0.06 0.08 E8C040
-    repeat 2 0 0 1.4
-    blob 0.12 1.0 -0.75 0.03 0.12 0.2 F2F2F2
-    repeat 2 0 0 1.4
-    tube 0 0.8 -0.7 0 0 -0.7 0.02 3 3A3A3A
+    animal crowncrane 0 0 -0.7 90 stand scale 1.3
 
 shape SPOONBILLS
     home USA:FLORIDA, USA:TEXAS, USA:LOUISIANA, BRAZIL:MATO GROSSO DO SUL, BRAZIL:MATO GROSSO, CUBA, MEXICO:YUCATAN, BELIZE, ARGENTINA:CORRIENTES | 0.002 3 25 | country free
     # Roseate spoonbills wading in a lagoon: bright pink birds sweeping their flat spoon-shaped bills from side to side.
     box 0 0.02 0 3 0.02 4 4A7A7A water
     repeat 4 0.8 0 1.6
-    blob -1.5 0.65 -2.5 0.15 0.16 0.28 F28AA8
-    repeat 4 0.8 0 1.6
-    tube -1.5 0.7 -2.25 -1.5 0.45 -2.05 0.03 4 F28AA8
-    repeat 4 0.8 0 1.6
-    tube -1.5 0.45 -2.05 -1.5 0.12 -1.95 0.03 3 9A9A80
-    repeat 4 0.8 0 1.6
-    tube -1.5 0.5 -2.5 -1.5 0 -2.5 0.015 3 C83A3A
+    animal spoonbill -1.5 0 -2.5 90 stand scale 1.22 coat F28AA8
 
 shape AFRICAN_PENGUINS
     home SOUTH AFRICA:WESTERN CAPE, NAMIBIA | 0.003 3 25 | coast free
     # African penguins on a beach of granite boulders: little black-and-white birds with a black band across the chest, waddling in a group.
     blob -3 0.8 0 1.5 0.8 1.8 9A928A 0.5
     repeat 6 0.5 0 0.7
-    blob -1 0.3 -2 0.12 0.25 0.12 1E1E1E
-    repeat 6 0.5 0 0.7
-    blob -0.92 0.3 -2 0.06 0.2 0.1 F2F2F2
-    repeat 6 0.5 0 0.7
-    blob -1 0.6 -2 0.08 0.09 0.08 1E1E1E
+    animal penguin -1 0 -2 90 stand scale 1.3
 
 shape ALBATROSS
     home NEW ZEALAND:OTAGO, CHILE, ARGENTINA:SANTA CRUZ, ARGENTINA:TIERRA DEL FUEGO | 0.002 4 40 | coast free
@@ -293,15 +241,7 @@ shape AFRICAN_WILD_DOGS
     home BOTSWANA, ZIMBABWE, ZAMBIA, TANZANIA, SOUTH AFRICA, KENYA, MOZAMBIQUE | 0.001 3 25 | country free
     # A pack of painted wolves resting in the shade: lean dogs blotched in black, tan and white, with big round ears.
     repeat 6 0.6 0 0.9
-    blob -1.5 0.4 -2 0.12 0.15 0.35 8A6A3A
-    repeat 6 0.6 0 0.9
-    blob -1.45 0.45 -1.9 0.1 0.08 0.15 1E1E1E
-    repeat 6 0.6 0 0.9
-    blob -1.5 0.5 -1.62 0.08 0.09 0.1 3A2A1E
-    repeat 6 0.6 0 0.9
-    blob -1.5 0.65 -1.6 0.07 0.06 0.02 2A2A2A
-    repeat 6 0.6 0 0.9
-    tube -1.5 0.4 -2.3 -1.5 0.3 -2.55 0.03 3 F2F2F2
+    animal wilddog -1.5 0 -2 90 lie
 
 shape ART_DECO_GAS_STATION
     home ERITREA, CUBA | 0.002 4 25 | town

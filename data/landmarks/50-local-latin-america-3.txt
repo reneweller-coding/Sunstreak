@@ -103,23 +103,11 @@ shape MULE_TRAIN
     home COLOMBIA, PERU, BOLIVIA, ECUADOR, MEXICO:CHIAPAS, MEXICO:OAXACA | 0.004 3 30 | country
     # A mule train on the mountain track: a string of mules carrying sacks of coffee, the muleteer in a straw hat walking alongside.
     repeat 4 0 0 1.9
-    blob 0 1.0 -3 0.2 0.28 0.55 6A4A30
-    repeat 4 0 0 1.9
-    tube 0 1.1 -2.55 0 1.45 -2.3 0.08 4 6A4A30
-    repeat 4 0 0 1.9
-    blob 0 1.45 -2.15 0.07 0.09 0.2 6A4A30
+    animal mule 0 0 -3 90 walk back 1.28 coat 6A4A30
     repeat 4 0 0 1.9
     box 0.3 1.1 -3 0.12 0.2 0.3 C8B890
     repeat 4 0 0 1.9
     box -0.3 1.1 -3 0.12 0.2 0.3 C8B890
-    repeat 4 0 0 1.9
-    tube 0.1 0.75 -2.6 0.1 0 -2.6 0.035 3 6A4A30
-    repeat 4 0 0 1.9
-    tube -0.1 0.75 -2.6 -0.1 0 -2.6 0.035 3 6A4A30
-    repeat 4 0 0 1.9
-    tube 0.1 0.75 -3.4 0.1 0 -3.4 0.035 3 6A4A30
-    repeat 4 0 0 1.9
-    tube -0.1 0.75 -3.4 -0.1 0 -3.4 0.035 3 6A4A30
 person 0.9 0 4 90 walk man top shirt F2F2F2 bottom trousers 6A5A48 hat straw E8D8A0 carry stick
 
 shape BUNTING_FLAGS

@@ -431,10 +431,9 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
     for ( const auto &r : src.m_stood ) m_stood.emplace_back( vertexCount() + r.first, vertexCount() + r.second );
     if ( src.m_afar )
     {   // The lighter figures go where the others went.
-        auto afar = std::make_shared<MeshBuilder>( m_afar ? *m_afar : MeshBuilder{} );
-        afar->m_shade = m_shade;
-        afar->append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
-        m_afar = std::move( afar );
+        MeshBuilder &afar = ownAfar();
+        afar.m_shade = m_shade;
+        afar.append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
     }
     m_pos.reserve( m_pos.size() + n * 3 );
     for ( size_t i = 0; i < n; ++i )
@@ -693,9 +692,14 @@ void MeshBuilder::stood( const MeshBuilder &near, const MeshBuilder &far )
     const size_t first = vertexCount();
     append( near, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
     m_stood.emplace_back( first, vertexCount() );
-    auto afar = std::make_shared<MeshBuilder>( m_afar ? *m_afar : MeshBuilder{} );
-    afar->append( far, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
-    m_afar = std::move( afar );
+    ownAfar().append( far, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+}
+
+MeshBuilder &MeshBuilder::ownAfar()
+{
+    // Shared with a copy of this builder: take one of its own first. Else it grows in place (a herd adds many).
+    if ( !m_afar || m_afar.use_count() > 1 ) m_afar = std::make_shared<MeshBuilder>( m_afar ? *m_afar : MeshBuilder{} );
+    return const_cast<MeshBuilder &>( *m_afar );
 }
 
 MeshBuilder MeshBuilder::simplified( float minEdge ) const

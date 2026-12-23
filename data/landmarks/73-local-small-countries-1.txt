@@ -69,7 +69,7 @@ shape SANTOMEAN_STILT_HOUSE
     box 1.61 2.1 0.6 0.01 0.8 0.4 6A4A2A
     tube 2.6 0 0.6 1.7 1.2 0.6 0.25 4 8A6A48
     repeat 3 0.3 0 0.4
-    blob -0.5 0.2 -1 0.08 0.1 0.1 C8501E
+    animal hen -0.5 0 -1 90 graze coat C8501E
 
 shape BIJAGOS_HUT
     home GUINEA-BISSAU | 0.006 3 25 | country
@@ -213,12 +213,7 @@ shape VERVET_MONKEYS
     # Vervet monkeys on a stone wall by the road: grey-green monkeys with black faces and long tails, one with a stolen mango.
     box 0 0.4 0 0.25 0.4 3 9A9284
     repeat 4 0 0 1.4
-    blob 0 1.0 -2 0.13 0.18 0.15 8A8A6A
-    repeat 4 0 0 1.4
-    blob 0.05 1.25 -2 0.08 0.08 0.08 1E1E1E
-    repeat 4 0 0 1.4
-    tube 0 0.85 -2.15 0.1 0.2 -2.35 0.025 3 8A8A6A
-    blob 0.15 1.05 -1.9 0.05 0.06 0.05 E8A02A
+    animal vervet 0 0.8 -2 90 sit scale 0.75 coat 8A8A6A
 
 shape BANTABA_PLATFORM
     home GAMBIA, SENEGAL, MALI, GUINEA, GUINEA-BISSAU | 0.004 2 20 | country

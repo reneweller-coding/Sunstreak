@@ -190,15 +190,7 @@ shape BULLOCK_CART_MYANMAR
     hoop 0.82 0.7 0 0.7 0.12 14 6A4A2A
     tube 0 0.9 1.4 0 0.9 3 0.05 4 8A6A48
     mirrorx
-    blob 0.45 1.1 3.4 0.3 0.4 0.7 E8E2D8
-    mirrorx
-    blob 0.45 1.5 3.6 0.18 0.2 0.2 D8D2C8
-    mirrorx
-    blob 0.45 1.2 4.15 0.14 0.22 0.25 E8E2D8
-    mirrorx
-    tube 0.35 0.75 3.1 0.35 0 3.1 0.06 4 E8E2D8
-    mirrorx
-    tube 0.35 0.75 3.7 0.35 0 3.7 0.06 4 E8E2D8
+    animal zebu 0.45 0 3.4 90 walk scale 0.85 coat E8E2D8
 
 shape MALAY_KAMPUNG_HOUSE
     home MALAYSIA, BRUNEI, INDONESIA:NORTH SUMATRA | 0.008 6 60 | pastel
@@ -246,10 +238,7 @@ shape ORANGUTAN
     tube 0 0 0 0 7 0 0.3 6 5A4A3A
     tube 0 5 0 2 6 0 0.12 4 5A4A3A
     blob 0 7.5 0 2 1.5 2 3E6A2E 0.3
-    blob 1.6 4.8 0 0.3 0.45 0.3 C8602A 0.3
-    blob 1.6 5.4 0 0.2 0.2 0.2 B8582A
-    tube 1.6 5.2 0.2 1.8 6.0 0 0.08 4 C8602A
-    tube 1.6 4.5 -0.2 1.4 3.6 -0.3 0.08 4 C8602A
+    animal orangutan 1.6 4.3 0 90 sit scale 1.3 coat C8602A
 
 shape RAFFLESIA
     home MALAYSIA:SABAH, INDONESIA:NORTH SUMATRA | 0.003 3 20 | country free
@@ -391,13 +380,7 @@ shape HONAI_HUT
 shape KOMODO_DRAGON
     home INDONESIA:EAST NUSA TENGGARA | 0.008 6 50 | country free
     # A Komodo dragon: a huge grey-brown lizard, its forked tongue out, sprawled on the dry ground.
-    blob 0 0.35 0 0.45 0.3 1.1 6A6250
-    blob 0 0.3 1.2 0.25 0.2 0.45 6A6250
-    tube 0 0.3 -1 0 0.15 -2.6 0.15 6 6A6250
-    mirror
-    mirrorx
-    tube 0.35 0.3 0.6 0.7 0 0.8 0.08 4 6A6250
-    tube 0 0.25 1.6 0 0.2 1.95 0.02 3 E8B820
+    animal monitor 0 0 0 -90 stand scale 1.3 coat 6A6250
 
 shape INDONESIAN_MOSQUE
     home INDONESIA, MALAYSIA, BRUNEI | 0.004 8 70
