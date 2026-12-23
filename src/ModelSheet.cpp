@@ -15,6 +15,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <functional>
 #include <vector>
 
@@ -185,6 +186,43 @@ ModelSheet buildModelSheet( const std::string &name )
                                    v == 2 ? PI * 0.5f : 0.8f } );
             }
         return layout( items, 3, 2.3f, 2.5f );
+    }
+    // Data shapes beside the road, shrunk to their places: roadside1..N (vehicles of the new words), boats1..N, trains.
+    if ( name.rfind( "roadside", 0 ) == 0 || name.rfind( "boats", 0 ) == 0 || name == "trains" )
+    {
+        const bool trains = name == "trains", boats = name.rfind( "boats", 0 ) == 0;
+        const int  page = trains ? 0 : std::max( 0, std::atoi( name.c_str() + ( boats ? 5 : 8 ) ) - 1 );
+        const int  per = trains ? 48 : 30;
+        int        seen = 0;
+        for ( const DataShape &shape : dataShapes() )
+        {
+            auto has = [&]( const char *word )
+            {
+                for ( const std::string &line : shape.m_lines )
+                    if ( line.rfind( word, 0 ) == 0 ) return true;
+                return false;
+            };
+            const bool train = shape.m_name.rfind( "TRAIN", 0 ) == 0 || shape.m_name.find( "_TRAIN" ) != std::string::npos ||
+                               shape.m_name.find( "TRAM" ) != std::string::npos;
+            const bool boat = has( "hull " );
+            const bool road = has( "car " ) || has( "busbody " ) || has( "bonnet " ) || has( "scooter " ) ||
+                              has( "motorbike " ) || has( "bicycle " ) || has( "wheel " );
+            if ( trains ? !train : boats ? !boat : train || boat || !road ) continue;
+            if ( seen++ < page * per || static_cast<int>( items.size() ) >= per ) continue;
+            items.push_back( { [&shape]( MeshBuilder &mb )
+                               {
+                                   MeshBuilder one;
+                                   buildDataShape( one, shape, nullptr, true );
+                                   float ext = 1.0f;
+                                   const std::vector<float> &at = one.positions();
+                                   for ( size_t i = 0; i + 2 < at.size(); i += 3 )
+                                       ext = std::max( { ext, std::abs( at[i] ) * 2.0f, std::abs( at[i + 2] ) * 2.0f,
+                                                         at[i + 1] * 2.0f } );
+                                   mb.append( one, Vector3{ 0, 0, 0 }, 0.0f, std::min( 1.6f, 7.4f / ext ) );
+                               },
+                               trains ? 1.1f : 0.85f } );
+        }
+        return layout( items, trains ? 6 : 6, 7.8f, trains ? 6.0f : 7.6f );
     }
     if ( name == "traffic2" )
     {

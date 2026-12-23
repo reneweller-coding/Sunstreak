@@ -119,13 +119,13 @@ shape CHAIRLIFT_LINE
 shape FIAKER_CARRIAGE
     home AUSTRIA | 0.003 4 20 | town
     # A Viennese fiacre: a black open carriage with red wheels, the coachman's box, two horses in harness.
-    box 0 1.3 -1 0.75 0.45 1.1 1A1A1E
+    busbody 0 1.3 -1 0.75 0.45 1.1 1A1A1E
     dome 0 1.75 -1.8 0.7 0.6 1A1A1E
     box 0 1.75 0.35 0.5 0.1 0.3 1A1A1E
     mirrorx
-    hoop 0.85 0.7 -1.8 0.7 0.05 16 C83A2A
+    wheel 0.85 0.7 -1.8 0.7 C83A2A
     mirrorx
-    hoop 0.85 0.5 0.2 0.5 0.05 14 C83A2A
+    wheel 0.85 0.5 0.2 0.5 C83A2A
     mirrorx
     tube 0.8 1.0 -0.2 0.8 1.2 2.8 0.03 3 1A1A1A
     mirrorx
@@ -238,7 +238,7 @@ shape COG_RAILWAY_CAR
     mirrorx
     box 0.5 0.4 0 0.04 0.05 9 8A8A8A shiny
     box 0 0.42 0 0.06 0.08 9 5A5A5A
-    box 0 2.0 0 1.35 1.1 6 C8302A
+    busbody 0 2.0 0 1.35 1.1 6 C8302A
     box 0 2.4 0 1.37 0.45 5.8 2A3A4A glass
     box 0 1.3 0 1.37 0.12 6.02 F2E8C8
     box 0 3.15 0 1.3 0.08 6 8A8A8A

@@ -354,7 +354,7 @@ shape PAINTED_LADIES
 shape CABLE_CAR_SF
     home USA:CALIFORNIA | 0.004 4 20 | town
     # A San Francisco cable car: a little wooden car painted red and cream, open benches at the ends, brass bell on its roof.
-    box 0 1.4 0 1.1 0.9 3.8 C82A2A
+    busbody 0 1.4 0 1.1 0.9 3.8 C82A2A
     box 0 1.6 0 1.12 0.5 2.4 F2E8C8
     box 0 1.7 0 1.13 0.35 2.2 2A3A4A glass
     box 0 2.4 0 1.15 0.1 4 8A6A48
@@ -589,7 +589,7 @@ shape RV_MOTORHOME
     home USA, CANADA | 0.004 4 40
     # A big motorhome parked at a campground: white with swooshes of colour, an awning out, camp chairs and a grill.
     vehicle
-    box 0 1.7 0 1.25 1.4 5 F2F2EE
+    busbody 0 1.7 0 1.25 1.4 5 F2F2EE
     box 1.26 1.6 0 0.01 0.25 4.8 8A4A2A
     box 0 2.4 5.01 1.1 0.45 0.01 2A3A4A glass
     quad 1.25 2.8 -2 1.25 2.8 2 3 2.5 2 3 2.5 -2 3A6AC8
@@ -691,7 +691,7 @@ shape BALD_CYPRESS_SWAMP
 shape SHRIMP_TRAWLER
     home USA:LOUISIANA, USA:TEXAS, USA:MISSISSIPPI, USA:ALABAMA, USA:FLORIDA, USA:GEORGIA, USA:SOUTH CAROLINA, GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:LOWER SAXONY, NETHERLANDS, BELGIUM, DENMARK | 0.004 30 110 | water free
     # A Gulf shrimp boat: a white wooden hull, the wheelhouse forward, two tall outrigger booms with their nets hanging.
-    tbox 0 -0.4 0 1 5 0 1 0 2 6.5 F2F2EE
+    hull 0 -0.4 0 1 5 0 1 0 2 6.5 F2F2EE
     box 0 1.05 0 2.01 0.08 6.5 C82A2A
     box 0 2.2 3 1.4 1.1 1.6 F2F2EE
     box 1.42 2.6 3 0.01 0.35 1.3 2A3A4A glass
@@ -778,7 +778,7 @@ shape PRAIRIE_SCHOONER
     box 0 1.05 0 0.82 0.45 2.22 6A4A2A
     mirror
     mirrorx
-    hoop 0.95 0.75 1.5 0.75 0.05 12 4A3A2A
+    wheel 0.95 0.75 1.5 0.75 4A3A2A
     tube 0 0.8 2.2 0 0.5 4 0.05 4 6A4A2A
 
 shape HOODOOS
@@ -945,22 +945,17 @@ shape SEA_LIONS_DOCK
 shape LOWRIDER
     home USA:CALIFORNIA, USA:NEW MEXICO, USA:TEXAS, USA:ARIZONA, MEXICO:BAJA CALIFORNIA, MEXICO:CHIHUAHUA | 0.003 4 25 | town pastel
     # A lowrider parked on the boulevard: a long old sedan in candy-flake paint, chrome wire wheels, sitting low.
-    tbox 0 0.3 0 0.95 2.9 0 0.75 0.2 0.9 2.85 A
-    box 0 1.05 -0.3 0.8 0.3 1.2 A
-    box 0 1.05 -0.3 0.81 0.25 1.0 2A3A4A glass
-    box 0 0.55 0 0.97 0.03 2.9 E8E8E8 shiny
-    mirror
-    mirrorx
-    tube 0.8 0.3 2.0 0.95 0.3 2.0 0.3 12 C8C8C8 shiny
+    vehicle
+    car 0 0 0 0 classic A
+    box 0 0.5 0 0.99 0.02 2.3 E8E8E8 shiny
 
 shape BIG_RIG
     home USA, CANADA | 0.004 6 40 | pastel
     # A big rig parked at the truck stop: a long-nosed tractor with chrome stacks and a long silver trailer.
     vehicle
-    box 0 1.3 5 1.25 0.8 1.4 A
-    box 0 2.2 3.2 1.25 1.6 0.8 A
-    box 0 2.6 4.01 1.1 0.5 0.02 2A3A4A glass
-    box 0 2.0 1.4 1.25 1.0 1.0 A
+    bonnet 0 1.3 5 1.25 0.8 1.4 A
+    cabfront 0 2.2 3.2 1.25 1.6 0.8 A
+    busbody 0 2.0 1.4 1.25 1.0 1.0 A
     mirrorx
     tube 1.3 1.4 2.6 1.3 4.6 2.6 0.1 6 D8D8D8 shiny
     box 0 2.4 -6.5 1.3 1.4 7 C8CCD0

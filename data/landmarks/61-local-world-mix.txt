@@ -4,8 +4,7 @@ shape TROLLEYBUS
     home RUSSIA, UKRAINE, BELARUS, MOLDOVA, KAZAKHSTAN, KYRGYZSTAN, ARMENIA, GEORGIA, ROMANIA, BULGARIA, CZECHIA, SLOVAKIA, LATVIA, LITHUANIA, ESTONIA, SERBIA, BOSNIA, SWITZERLAND, POLAND | 0.006 1 12 | town
     # A trolleybus at the stop: a boxy electric bus with its two long poles reaching up to the double overhead wires.
     vehicle
-    box 0 1.5 0 1.25 1.1 5.5 E8D8A0
-    box 0 0.7 0 1.26 0.3 5.5 C82A2A
+    busbody 0 1.5 0 1.25 1.1 5.5 E8D8A0
     box 1.26 1.8 -0.3 0.01 0.45 5 2A3A4A glass
     box 0 1.8 5.51 1.1 0.5 0.01 2A3A4A glass
     box 0 2.65 -2 0.6 0.05 1.5 6A6A6A
@@ -17,6 +16,7 @@ shape TROLLEYBUS
     tube 1.0 0.45 3.8 1.27 0.45 3.8 0.45 10 1E1E1E
     mirrorx
     tube 1.0 0.45 -3.5 1.27 0.45 -3.5 0.45 10 1E1E1E
+    box 1.252 0.7 0 0.008 0.3 5.35 C82A2A
 
 shape CYCLO
     home VIETNAM, CAMBODIA | 0.006 1 12 | town
@@ -25,8 +25,8 @@ shape CYCLO
     box 0 0.85 0.25 0.45 0.25 0.06 C82A2A
     blob 0 1.15 0.35 0.48 0.35 0.3 2A2A2A
     mirrorx
-    hoop 0.5 0.3 0.6 0.3 0.03 10 3A3A3A
-    hoop 0 0.33 -0.7 0.33 0.03 10 3A3A3A
+    wheel 0.5 0.3 0.6 0.3 3A3A3A
+    wheel 0 0.33 -0.7 0.33 3A3A3A
     tube 0 0.5 0.2 0 1.0 -0.6 0.04 3 3A3A3A
     blob 0 1.25 -0.55 0.15 0.25 0.12 F2F2F2
     blob 0 1.6 -0.55 0.09 0.1 0.09 C8A080
@@ -47,7 +47,7 @@ shape TONGA_CART
     tube 0.35 1.0 1.6 0.35 1.0 0 0.03 3 8A6A48
     box 0 0.95 -0.3 0.6 0.06 0.7 8A6A48
     mirrorx
-    hoop 0.65 0.75 -0.3 0.75 0.04 12 6A4A30
+    wheel 0.65 0.75 -0.3 0.75 6A4A30
     quad -0.6 2.0 -1 -0.6 2.0 0.4 0.6 2.0 0.4 0.6 2.0 -1 F2F2EE
     mirror
     mirrorx
@@ -170,7 +170,7 @@ shape NOODLE_CART
     repeat 3 0 0.08 0
     cyl 0 1.2 0.4 0.15 0.12 0.06 8 F2F2F2
     mirrorx
-    hoop 0.52 0.3 0.6 0.3 0.03 10 3A3A3A
+    wheel 0.52 0.3 0.6 0.3 3A3A3A
     repeat 4 0 0 0.8
     box 1.2 0.2 -1.2 0.15 0.2 0.15 2A6AC8
 

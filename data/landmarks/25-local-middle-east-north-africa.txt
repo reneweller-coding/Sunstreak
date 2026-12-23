@@ -135,7 +135,7 @@ shape MUSHROOM_WATER_TOWERS
 shape DHOW
     home UAE, QATAR, KUWAIT, BAHRAIN, OMAN, YEMEN, SAUDI ARABIA, IRAN, TANZANIA, KENYA, SOMALIA, COMOROS, MADAGASCAR, MOZAMBIQUE | 0.005 30 120 | water free
     # A dhow: a wooden trading boat with a high carved stern and one tall raked mast with its lateen yard.
-    tbox 0 -0.8 0 1.5 7 0 0.9 0 2.4 8.5 8A5A30
+    hull 0 -0.8 0 1.5 7 0 0.9 0 2.4 8.5 8A5A30
     tbox 0 0.9 -7 2.2 1.5 0 2.4 -7.3 2.2 1.2 8A5A30
     box 0 0.95 0 2.3 0.05 8 A88050
     tube 0 0.9 1 0 10 0.5 0.15 4 6A4A2A
@@ -282,8 +282,6 @@ shape DONKEY_CART
     home EGYPT, SUDAN, MOROCCO, ETHIOPIA, MALI, NIGER, CHAD, MAURITANIA, HAITI, HAITI | 0.005 4 30 | country
     # A donkey cart: a flat wooden bed on two car tyres, the grey donkey between the shafts, sacks and crates aboard.
     box 0 0.8 0 0.75 0.06 1.2 8A6A48
-    mirrorx
-    tube 0.8 0.35 0 0.95 0.35 0 0.35 10 1E1E1E
     box 0 1.0 -0.4 0.4 0.2 0.3 C8B878
     box 0 1.0 0.3 0.3 0.2 0.3 6A8A3A
     mirrorx
@@ -297,6 +295,8 @@ shape DONKEY_CART
     blob 0 1.5 3.3 0.1 0.12 0.22 8A8680
     mirrorx
     tube 0.06 1.6 3.2 0.1 1.95 3.15 0.03 3 8A8680
+    wheel -0.88 0.35 0 0.35 2A2A2A
+    wheel 0.88 0.35 0 0.35 2A2A2A
 
 shape GHADAMES_HOUSE
     home LIBYA, ALGERIA:ILLIZI | 0.006 6 50

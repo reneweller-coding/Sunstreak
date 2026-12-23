@@ -1769,16 +1769,25 @@ int main()
                 std::vector<std::pair<const char *, Vector3>> points;
                 const float l = car.m_length * 0.5f, w = car.m_width;
                 const bool  two = car.m_width < 1.0f;
+                if ( two )
+                    for ( float side : { -1.0f, 1.0f } )
+                    {   // A scooter's lamps are where its model says (a little off them, so as not to start inside).
+                        points.push_back( { "scooter tail", Vector3Add( ScooterTailLamp, { 0, 0, -0.01f } ) } );
+                        points.push_back( { "scooter turn back", { side * ScooterTurnRear.x, ScooterTurnRear.y,
+                                                                   ScooterTurnRear.z - 0.04f } } );
+                        points.push_back( { "scooter turn front", { side * ScooterTurnFront.x, ScooterTurnFront.y,
+                                                                    ScooterTurnFront.z + 0.04f } } );
+                        points.push_back( { "scooter head", Vector3Add( ScooterHeadLamp, { 0, 0, 0.025f } ) } );
+                    }
                 for ( float side : { -1.0f, 1.0f } )
                 {
+                    if ( two ) break;
                     points.push_back( { "brake", { side * w * 0.32f, car.m_height, -l - 0.02f } } );
                     if ( car.m_player )
                         points.push_back( { "exhaust", { side * 0.4f, 0.35f, -l - 0.1f } } );
                     else
                     {
                         points.push_back( { "indicator back", { side * w * 0.44f, car.m_height, -l - 0.02f } } );
-                        // A scooter has no lamps out at the sides in front: the renderer's glows there hang free.
-                        if ( two ) continue;
                         points.push_back( { "indicator front", { side * w * 0.44f, car.m_height, l + 0.02f } } );
                         points.push_back( { "headlight", { side * w * 0.34f, car.m_height - 0.05f, l + 0.03f } } );
                     }
@@ -1832,6 +1841,74 @@ int main()
             check( edge == 0, "no vehicle surface has a gloss on the edge of the road's" );
             check( off == 0, "brake lights, indicators, headlights, plates and exhausts sit just outside the bodies" );
             check( police > 20 && loose == 0, "every police light bar sits on its roof" );
+        }
+        {   // Completeness: every data shape that looks like a vehicle (wheels standing on the ground across it, or a
+            // long pane of glass on a low body) is built with one of the words for real bodies. What stays boxes is
+            // listed here, each with why.
+            const std::pair<const char *, const char *> exceptions[] = {
+                { "PADDLE_STEAMER", "a boat: its round things are the paddle wheels" },
+                { "FERRIS_WHEEL", "a fairground ride" },
+                { "WHALE_SKELETON", "bones" },
+                { "CURITIBA_GREENHOUSE", "a glass house" },
+                { "SEA_STATION", "a building in the sea" },
+                { "WATER_MILL", "a water wheel" },
+                { "MURCIAN_NORIA", "a water wheel" },
+                { "WOODEN_WATERWHEELS", "water wheels" },
+                { "PERSIAN_WHEEL", "a well's water wheel" },
+                { "FISH_WHEEL", "a fishing wheel in a river" },
+                { "SHERRY_BODEGA", "a building with casks" },
+                { "SAKE_BREWERY", "a building" },
+                { "MOON_GATE_WALL", "a round gate in a wall" },
+                { "MEZCAL_PALENQUE", "a distillery with its millstone" },
+                { "YAP_STONE_MONEY", "stone discs" },
+                { "RAI_STONES", "stone discs" },
+                { "GHOST_TOWN_SALOON", "a building" },
+                { "CROP_DUSTER", "an aircraft" },
+                { "BUSH_AIRSTRIP", "an aircraft on a strip" },
+                { "LOG_DECK", "stacked logs" },
+                { "MARSH_MUDHIF", "a reed house" },
+                { "ROUNDABOUT_ART", "a sculpture of cable drums" },
+                { "FUNFAIR", "fairground rides" },
+                { "LITTER_OLD_TYRES", "old tyres lying about" },
+            };
+            size_t real = 0, loose = 0, excused = 0;
+            for ( const DataShape &shape : dataShapes() )
+            {
+                bool wheels = false, pane = false, body = false, word = false;
+                for ( const std::string &line : shape.m_lines )
+                {
+                    const std::vector<std::string> w = splitLine( line, ' ' );
+                    if ( w.empty() ) continue;
+                    auto f = [&]( size_t i ) { return i < w.size() ? std::strtof( w[i].c_str(), nullptr ) : 0.0f; };
+                    for ( const char *known : { "car", "carbody", "cabfront", "busbody", "bonnet", "scooter", "motorbike",
+                                                "bicycle", "wheel", "tyre", "hull", "trainnose" } )
+                        word = word || w[0] == known;
+                    // A rod across the shape, lying on the ground on its own radius: a wheel.
+                    if ( w[0] == "tube" && w.size() > 8 )
+                        wheels = wheels || ( std::abs( f( 1 ) - f( 4 ) ) > 0.02f && std::abs( f( 2 ) - f( 5 ) ) < 0.02f &&
+                                             std::abs( f( 3 ) - f( 6 ) ) < 0.02f && f( 7 ) >= 0.2f && f( 7 ) <= 1.3f &&
+                                             f( 2 ) <= f( 7 ) * 1.35f );
+                    if ( w[0] == "hoop" && w.size() > 7 ) wheels = wheels || ( f( 4 ) >= 0.22f && f( 2 ) <= f( 4 ) * 1.35f );
+                    if ( w[0] == "box" && w.size() > 7 && std::abs( f( 1 ) ) < 0.1f )
+                    {
+                        const bool wide = f( 4 ) >= 0.6f && f( 4 ) <= 1.35f && f( 6 ) >= 0.6f && f( 6 ) <= 6.0f;
+                        if ( w.back() == "glass" )
+                            pane = pane || ( wide && f( 2 ) > 0.8f && f( 2 ) < 2.3f );
+                        else
+                            body = body || ( wide && f( 2 ) - f( 5 ) > 0.15f && f( 2 ) - f( 5 ) < 0.7f );
+                    }
+                }
+                if ( word ) ++real;
+                if ( word || !( wheels || ( pane && body ) ) ) continue;
+                bool why = false;
+                for ( const auto &[name, reason] : exceptions ) why = why || ( shape.m_name == name && *reason );
+                if ( why )
+                    ++excused;
+                else
+                    ++loose, std::printf( "      stacked boxes: %s\n", shape.m_name.c_str() );
+            }
+            std::printf( "      %zu data shapes with real bodies, %zu excused, %zu loose\n", real, excused, loose );
+            check( loose == 0, "no vehicle of the data files is left as stacked boxes" );
         }
         {   // The figures: every look builds, in a person's size.
             bool   sound = true;

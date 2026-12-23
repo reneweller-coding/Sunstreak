@@ -42,9 +42,7 @@ shape BLUE_CARGO_TRUCK
     home CHINA | 0.006 2 25
     # A blue cargo truck: the classic flat-nosed blue cab with a high-sided wooden bed, its load tied down under green tarpaulin.
     vehicle
-    box 0 1.5 2.6 1.2 0.9 0.8 2A5AA8
-    box 0 1.85 3.41 1.1 0.35 0.01 2A3A4A glass
-    box 0 0.9 3.42 1.1 0.15 0.01 C8C8C8
+    cabfront 0 1.5 2.6 1.2 0.9 0.8 2A5AA8
     box 0 0.8 -1.2 1.2 0.15 3 6A6A6A
     box 0 1.4 -1.2 1.2 0.5 3 2A5AA8
     blob 0 2.1 -1.2 1.15 0.5 2.9 3A6A3A 0.3
@@ -57,7 +55,7 @@ shape BLACK_AWNING_BOAT
     home CHINA:ZHEJIANG, CHINA:JIANGSU, CHINA:SHANGHAI | 0.004 6 40 | country
     # A black-awning boat on the water town canal: a narrow wooden boat under curved black matting, the boatman rowing with his feet.
     box 2 0.02 0 2 0.02 8 3A4A4A water
-    tbox 2 -0.1 0 0.3 3 2 0.35 0 0.6 3.5 4A3A28
+    hull 2 -0.1 0 0.3 3 2 0.35 0 0.6 3.5 4A3A28
     tube 2 0.3 -1.5 2 0.3 1.5 0.65 10 1E1E1E
     blob 2 0.6 -2.8 0.15 0.3 0.12 3A3A6A
     blob 2 1.0 -2.8 0.09 0.1 0.09 C8A080
@@ -98,11 +96,10 @@ shape DEKOTORA_TRUCK
     home JAPAN | 0.002 3 25
     # A decorated Japanese truck: every surface chromed and painted, rows of coloured marker lights, a towering ornate bumper and panels of art on the box.
     vehicle
-    box 0 1.6 3 1.2 1 0.9 E8E8F0 shiny
-    box 0 2.0 3.91 1.05 0.35 0.01 2A3A4A glass
+    cabfront 0 1.6 3 1.2 1 0.9 E8E8F0 shiny
     box 0 0.7 4.0 1.3 0.35 0.15 D8D8D8 shiny
     box 0 2.9 3.4 1.25 0.25 0.6 C8A040 shiny
-    box 0 2.0 -1.5 1.25 1.4 3.6 D8D8E0 shiny
+    busbody 0 2.0 -1.5 1.25 1.4 3.6 D8D8E0 shiny
     box 1.26 2.0 -1.5 0.01 1.1 3.3 2A3A8A
     blob 1.27 2.0 -1.5 0.01 0.8 1.5 E85A2A
     repeat 12 0 0 0.6
@@ -121,8 +118,8 @@ shape ONE_CAR_TRAIN
     box 0.55 0.05 0 0.03 0.05 14 8A8A8A shiny
     repeat 28 0 0 1
     box 0 0.02 -13.5 0.9 0.02 0.1 5A4A38
-    box 0 1.9 0 1.4 1.3 9 F2F2EE
-    box 0 1.1 0 1.41 0.35 9 2A8A6A
+    busbody 0 1.9 0 1.4 1.3 9 F2F2EE
+    busbody 0 1.1 0 1.41 0.35 9 2A8A6A
     box 1.41 2.3 0 0.01 0.4 8.5 2A3A4A glass
     box 0 2.3 9.01 1.1 0.45 0.01 2A3A4A glass
     box 0 3.25 0 1.2 0.08 8.8 9A9A9A
@@ -145,9 +142,8 @@ shape MUSIC_GARBAGE_TRUCK
     home TAIWAN | 0.004 1 15 | town
     # A rubbish truck playing its tune through the lane: a yellow compactor truck, the neighbours waiting at the kerb with their bags.
     vehicle
-    box 0 1.3 2.4 1.1 0.8 0.8 F2C21E
-    box 0 1.6 3.21 1.0 0.3 0.01 2A3A4A glass
-    box 0 1.5 -1.0 1.15 1.1 2.6 F2C21E
+    cabfront 0 1.3 2.4 1.1 0.8 0.8 F2C21E
+    busbody 0 1.5 -1.0 1.15 1.1 2.6 F2C21E
     box 0 1.5 -3.65 1.1 1.0 0.05 C8A020
     mirrorx
     tube 0.9 0.45 2.3 1.12 0.45 2.3 0.45 10 1E1E1E
@@ -172,10 +168,10 @@ shape HK_MINIBUS
     home CHINA:HONG KONG | 0.008 1 12 | town
     # A Hong Kong public light bus: a small cream minibus with a green or red roof, its destination card in the windscreen, speeding along.
     vehicle
-    box 0 1.1 0 0.95 0.75 2.8 F2EEDA
+    busbody 0 1.1 0 0.95 0.75 2.8 F2EEDA
     box 0 1.9 -0.1 0.93 0.08 2.7 2A8A4A
     box 0.96 1.4 -0.2 0.01 0.3 2.3 2A3A4A glass
-    tbox 0 0.5 2.8 0.95 0.5 0 1.7 2.95 0.9 0.3 F2EEDA
+    bonnet 0 1.1 2.875 0.95 0.6 0.5 F2EEDA
     box 0 1.55 3.0 0.8 0.25 0.01 2A3A4A glass
     box 0 1.35 3.02 0.3 0.08 0.01 F2F2F2
     mirrorx

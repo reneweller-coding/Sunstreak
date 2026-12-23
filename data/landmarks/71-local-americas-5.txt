@@ -36,8 +36,8 @@ shape ELOTES_CART
     cyl 0.25 1.0 0.3 0.05 0.05 0.1 8 C83A2A
     tube 0 1.0 0.6 0 2.2 0.6 0.02 3 6A6A6A
     dome 0 2.2 0.6 0.8 0.3 E8C02A
-    hoop 0.47 0.3 -0.5 0.28 0.03 10 3A3A3A
-    hoop -0.47 0.3 -0.5 0.28 0.03 10 3A3A3A
+    wheel 0.47 0.3 -0.5 0.28 3A3A3A
+    wheel -0.47 0.3 -0.5 0.28 3A3A3A
 
 shape MARIACHI_BAND
     home MEXICO | 0.002 1 8 | town
@@ -106,7 +106,7 @@ shape ASADO_CROSS
 shape AMAZON_RIVER_BOAT
     home BRAZIL:AMAZONAS, BRAZIL:PARA, PERU, COLOMBIA, BOLIVIA, VENEZUELA | 0.003 35 120 | water free
     # An Amazon river boat: a white double-decker wooden riverboat crowded with hammocks slung along its open decks, blue trim and a flag at the stern.
-    box 0 0.8 0 2.5 0.8 9 F2F2EE
+    hull 0 0 0 1.875 9.36 0 1.6 0 2.5 10.35 F2F2EE
     box 0 1.65 0 2.55 0.05 9.1 2A6AC8
     box 0 2.8 -0.5 2.3 1.1 8 F2F2EE
     box 0 2.8 -0.5 2.31 0.7 7.6 2A3A4A
@@ -125,9 +125,9 @@ shape TAMALE_POT
     cyl 0 0.6 0 0.3 0.3 0.7 12 C8C8C8 shiny
     blob 0 1.6 0 0.25 0.35 0.25 E8E8E8 glass
     box 0 0.55 0 0.4 0.05 0.5 6A6A6A
-    hoop 0.45 0.3 -0.3 0.3 0.03 10 3A3A3A
-    hoop -0.45 0.3 -0.3 0.3 0.03 10 3A3A3A
-    hoop 0 0.3 0.9 0.3 0.03 10 3A3A3A
+    wheel 0.45 0.3 -0.3 0.3 3A3A3A
+    wheel -0.45 0.3 -0.3 0.3 3A3A3A
+    wheel 0 0.3 0.9 0.3 3A3A3A
     tube 0 0.3 0.9 0 1.0 0.7 0.03 3 3A3A3A
     box 0 0.8 -0.4 0.2 0.2 0.15 2A6AC8
 
@@ -154,15 +154,15 @@ shape BOILED_PEANUTS
     box -2.5 0.75 0 0.9 0.35 2.4 8A2A2A
     box -2.5 1.35 0.7 0.85 0.3 0.8 8A2A2A
     mirror
-    tube -3.45 0.38 1.5 -3.2 0.38 1.5 0.38 10 1E1E1E
+    wheel -3.325 0.38 1.5 0.38 1E1E1E
     mirror
-    tube -1.8 0.38 1.5 -1.55 0.38 1.5 0.38 10 1E1E1E
+    wheel -1.675 0.38 1.5 0.38 1E1E1E
 
 shape POUTINE_TRUCK
     home CANADA:QUEBEC, CANADA:ONTARIO, CANADA:NEW BRUNSWICK | 0.003 3 10 | country
     # A chip truck by the highway: an old van turned snack bar with a serving hatch, fries, cheese curds and gravy, picnic tables beside it.
     vehicle
-    box 0 1.4 0 1.1 1.2 3 F2F2EE
+    busbody 0 1.4 0 1.1 1.2 3 F2F2EE
     box 1.11 1.6 0 0.01 0.45 1.6 2A2018
     box 1.4 1.15 0 0.3 0.03 1.6 C8C8C8
     box 1.12 2.35 0 0.01 0.2 2.6 C82A2A

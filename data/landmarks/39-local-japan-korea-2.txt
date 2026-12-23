@@ -4,20 +4,11 @@ shape KEI_TRUCK
     home JAPAN | 0.008 2 20
     # A kei truck: a tiny white pickup with a flat cab-over front, its little dropside bed loaded with vegetable crates.
     vehicle
-    box 0 1.05 1.2 0.7 0.65 0.5 F2F2F2
-    box 0 1.3 1.71 0.6 0.3 0.01 2A3A4A glass
-    box 0.71 1.3 1.2 0.01 0.25 0.35 2A3A4A glass
-    box 0 0.6 -0.6 0.7 0.05 1.2 F2F2F2
-    mirrorx
-    box 0.7 0.75 -0.6 0.02 0.15 1.2 F2F2F2
-    box 0 0.75 -1.8 0.7 0.15 0.02 F2F2F2
-    mirror
-    mirrorx
-    tube 0.55 0.28 1.0 0.72 0.28 1.0 0.28 10 1E1E1E
     repeat 3 0 0 0.6
     box 0.3 0.8 -1.2 0.25 0.15 0.25 4A8AC8
     repeat 2 0 0 0.8
     blob -0.3 0.85 -1.1 0.22 0.2 0.22 8AB860
+    car 0 0 0 0 keitruck F2F2F2
 
 shape KARESANSUI
     home JAPAN:KANSAI, JAPAN:KANTO, JAPAN:CHUBU, JAPAN:CHUGOKU | 0.004 4 30 | town
@@ -147,7 +138,7 @@ shape YATAI_CART
     repeat 4 0 0 0.7
     cyl 1.5 0 -1.05 0.15 0.15 0.5 8 C82A2A
     mirrorx
-    hoop 0.62 0.35 0.9 0.35 0.05 10 6A4A30
+    wheel 0.62 0.35 0.9 0.35 6A4A30
 
 shape SNOW_MONKEYS
     home JAPAN:CHUBU, JAPAN:TOHOKU | 0.004 6 40 | country free
@@ -327,24 +318,10 @@ shape SCOOTER_ROW
     home TAIWAN, VIETNAM, INDONESIA, THAILAND, MALAYSIA, PHILIPPINES, CAMBODIA, LAOS | 0.008 1 10 | town
     # A row of scooters parked tight at the kerb, mirrors and baskets jostling, a helmet left on every seat.
     vehicle
-    repeat 10 0 0 0.6
-    tube 0.6 0.25 -3.03 0.6 0.25 -2.97 0.25 8 1E1E1E
-    repeat 10 0 0 0.6
-    tube -0.6 0.25 -3.03 -0.6 0.25 -2.97 0.25 8 1E1E1E
-    repeat 5 0 0 1.2
-    box 0 0.45 -3 0.6 0.18 0.15 C82A2A
-    repeat 5 0 0 1.2
-    box 0 0.45 -2.4 0.6 0.18 0.15 2A6AC8
-    repeat 10 0 0 0.6
-    box -0.2 0.68 -3 0.35 0.06 0.13 1E1E1E
-    repeat 10 0 0 0.6
-    tube 0.55 0.3 -3 0.45 1.0 -3 0.08 4 C8C8C8
-    repeat 10 0 0 0.6
-    tube 0.45 1.05 -3.2 0.45 1.05 -2.8 0.02 3 3A3A3A
-    repeat 5 0 0 1.2
-    blob -0.2 0.85 -3 0.13 0.11 0.13 F2F2F2
-    repeat 5 0 0 1.2
-    blob -0.2 0.85 -2.4 0.13 0.11 0.13 F2C21E
+    repeat 3 0 0 2.4
+    scooter 0 0 -3 90 C82A2A
+    repeat 3 0 0 2.4
+    scooter 0 0 -1.8 90 2A6AC8
 
 shape EAGLE_HUNTER
     home MONGOLIA, KAZAKHSTAN, KYRGYZSTAN | 0.002 4 30 | country free

@@ -274,14 +274,14 @@ shape WHALE_SKELETON
 
 shape DHOW_WRECK
     # An Arab dhow, broken on the sand.
-    tbox 0 0 0 2 8 0 3.5 0 4 11 7A5A3A
+    hull 0 0 0 2 8 0 3.5 0 4 11 7A5A3A
     tube 0 3 2 1 12 4 0.25 5 6A4A2A
     tube 1 12 4 -4 6 -6 0.12 4 6A4A2A
     blob 2 0.3 -4 1.5 0.3 2 6A5A40 0.4
 
 shape JUNK_WRECK
     # A Chinese junk lying on her side, battened sails rotting.
-    tbox 0 0 0 3 10 1 5 0 6 12 5A3A2A
+    hull 0 0 0 3 10 1 5 0 6 12 5A3A2A
     tube 1 5 3 6 13 3 0.3 5 4A2A1A
     quad 6.2 6 1 6.2 6 5 9 12 5 9 12 1 8A4A2A
     blob -2 0.3 -6 2 0.4 2 6A5A40 0.4

@@ -314,19 +314,7 @@ shape GREEN_FARM_TRACTOR
     home GERMANY, AUSTRIA | 0.003 8 60 | country
     # A green tractor parked by its field: big rear wheels with red rims, a glass cab.
     vehicle
-    box 0.8 1.1 0 1.2 0.45 0.5 3E7A3A
-    box -0.8 1.6 0 0.8 0.9 0.6 3E7A3A
-    box -0.8 2.75 0 0.75 0.55 0.6 B8CCD8 glass
-    box -0.8 3.33 0 0.85 0.05 0.7 3E7A3A
-    mirror
-    tube -1 0.85 0.65 -1 0.85 1.05 0.85 14 1E1E1E
-    mirror
-    tube -1 0.85 1.05 -1 0.85 1.07 0.45 10 C83A2A
-    mirror
-    tube 1.4 0.55 0.5 1.4 0.55 0.8 0.55 12 1E1E1E
-    mirror
-    tube 1.4 0.55 0.8 1.4 0.55 0.82 0.3 10 C83A2A
-    tube 0.4 1.5 0.35 0.4 3.1 0.35 0.05 4 2A2A2A
+    car 0 0 0 0 tractor 3E7A3A
 
 shape TRABANT_PARKED
     home GERMANY:SAXONY, GERMANY:THURINGIA, GERMANY:BRANDENBURG, GERMANY:SAXONY-ANHALT, GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:BERLIN | 0.002 4 25 | pastel
