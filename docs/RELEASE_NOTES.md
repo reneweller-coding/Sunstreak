@@ -45,8 +45,8 @@
   jacarandas, orange trees); and on the pavements the letter boxes and phone boxes of each country, advertising
   columns, benches, bollards, bins, drinks machines, shoe-shine chairs, water jars, parked scooters and more.
 - **Shops with real words:** nearly a thousand words in 52 languages, in their own script, name 51 trades: a
-  boulangerie in France, a barber in Thai, a tea house in Turkish. The signs are painted, enamelled, gilded, lit or neon as the
-  country has them, with awnings, shutters, doors, lit shelves, and goods in front of the window.
+  boulangerie in France, a barber in Thai, a tea house in Turkish. The signs are painted, enamelled, gilded, lit or
+  neon as the country has them, with awnings, shutters, doors, lit shelves, and goods in front of the window.
 - **Sounds of the places:** 49 sounds are heard in passing, different from country to country and by the time of day:
   church, temple and cow bells, gongs, a distant call to prayer, street musicians, markets, trains and ferries, animals,
   wind and surf. All of them are synthesised and follow the effects volume.
