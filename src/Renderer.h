@@ -220,7 +220,8 @@ private:
      * @param[in] look  the look
      * @param[in] dist  how far they are along the road (m): it decides how finely they are built
      * @param[in] ride  what they ride or pull (RideNone: they walk)
-     * @return the mesh, or nullptr if it was not built this frame
+     * @return the mesh (for the moment another detail or pose of the same person, if there is no time to build it), or
+     *         nullptr if nothing of them was built yet
      */
     const Mesh *figureMesh( const Look &look, double dist, uint8_t ride = 0 );
 
@@ -312,7 +313,14 @@ private:
     Program  m_depth;                 ///< shadow pass
     Program  m_mirror;                ///< reflections on the wet road and in puddles
     GpuTimer m_gpu;                   ///< GPU time per pass
-    std::unordered_map<uint64_t, Mesh> m_figures;      ///< the figures of the people on foot, one per look, made as drawn
+    /** @brief A person's figure on the GPU. */
+    struct Figure
+    {
+        Mesh     m_mesh{};     ///< the mesh
+        uint32_t m_used = 0;   ///< the frame it was last drawn in (m_figureFrame)
+    };
+    std::unordered_map<uint64_t, Figure> m_figures;    ///< the figures of the people on foot, one per look, made as drawn
+    uint32_t m_figureFrame = 0;       ///< counts the frames, to tell which figures are out of use
     double   m_figureMs = 0.0;        ///< milliseconds this frame has spent building figures (figureMesh)
     std::unordered_map<uint64_t, Mesh> m_ballMeshes;   ///< the balls of the games, one per colour and size, made as drawn
     std::unordered_map<uint64_t, Mesh> m_dogMeshes;    ///< the parts of the free dogs, one per coat and part, made as drawn

@@ -1202,9 +1202,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     MeshBuilder ground;
     MeshBuilder props;
     MeshBuilder scenery, sceneryFar;
+    scenery.nearOnly();   // the far one takes the props' far models
+    sceneryFar.nearOnly();
     MeshBuilder glass;
     MeshBuilder decals;
     MeshBuilder lifeMesh;   // the people of the street and village scenes (Life.h)
+    lifeMesh.nearOnly();
     int         plantBudget = VergeMaxPlants;   // the plants (tufts, flowers, reeds, single crop plants) this chunk may still bake
     int         groveBudget = VergeMaxGrove;    // and the trees of groves (Verge.h)
     /** @brief Where one side of one segment may carry the roadside's plants (recorded while the props are placed). */
