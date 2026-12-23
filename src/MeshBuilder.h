@@ -473,6 +473,9 @@ public:
      */
     void stood( const MeshBuilder &near, const MeshBuilder &far );
 
+    /** @brief From now on append() leaves the far figures behind: for a mesh that is only drawn, never simplified(). */
+    void nearOnly() { m_nearOnly = true; }
+
 private:
     std::vector<float>         m_pos;            ///< xyz per vertex
     std::vector<float>         m_nrm;            ///< normal per vertex
@@ -480,6 +483,7 @@ private:
     std::vector<float>         m_uv;             ///< emissive, gloss per vertex
     std::vector<float>         m_uv2;            ///< shade, sway per vertex
     float                      m_shade = 1.0f;   ///< shade for new vertices
+    bool                       m_nearOnly = false;   ///< append() takes no far figures along
     /**
      * @brief The far figures' builder, this one's alone, to add to.
      * @return it

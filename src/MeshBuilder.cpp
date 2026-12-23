@@ -427,6 +427,26 @@ void MeshBuilder::blob( Vector3 center, Vector3 radius, Color col, unsigned seed
     }
 }
 
+namespace
+{
+
+/**
+ * @brief What a vertex's sway becomes when its model is scaled: a sway or a bob grows with it, a walker's limb
+ *        (MeshBuilder::tagLimb) keeps its code and moves its pivot, a wheel's code (tagWheels, set at the final size) stays.
+ * @param[in] sway   the second value of the second texture coordinate
+ * @param[in] scale  the model's scale
+ * @return the value for the scaled model
+ */
+float scaledSway( float sway, float scale )
+{
+    if ( scale == 1.0f || sway <= -99.0f ) return sway;
+    if ( sway > -50.0f ) return sway * scale;
+    const float v = -sway - 52.0f, limb = std::floor( v / 7.0f + 0.001f );
+    return -( 52.0f + 7.0f * limb + clampf( ( v - 7.0f * limb ) * scale, 0.0f, 4.8f ) );
+}
+
+}   // namespace
+
 void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float scale, float bright, const Color *keys,
                           const SeasonLook *season, float pick )
 {
@@ -438,8 +458,9 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
     const Vector3 fwd = headingForward( yaw );
     const Vector3 left = Vector3Negate( headingRight( yaw ) );
     const size_t  n = src.m_pos.size() / 3;
-    for ( const auto &r : src.m_stood ) m_stood.emplace_back( vertexCount() + r.first, vertexCount() + r.second );
-    if ( src.m_afar )
+    if ( !m_nearOnly )
+        for ( const auto &r : src.m_stood ) m_stood.emplace_back( vertexCount() + r.first, vertexCount() + r.second );
+    if ( src.m_afar && !m_nearOnly )
     {   // The lighter figures go where the others went.
         MeshBuilder &afar = ownAfar();
         afar.m_shade = m_shade;
@@ -498,7 +519,7 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
         for ( float v : rgb ) m_col.push_back( static_cast<unsigned char>( clampf( v * bright, 0.0f, 255.0f ) ) );
         m_col.push_back( s[3] );
         m_uv.insert( m_uv.end(), { src.m_uv[i * 2], src.m_uv[i * 2 + 1] } );
-        m_uv2.insert( m_uv2.end(), { src.m_uv2[i * 2] * m_shade, src.m_uv2[i * 2 + 1] * scale } );
+        m_uv2.insert( m_uv2.end(), { src.m_uv2[i * 2] * m_shade, scaledSway( src.m_uv2[i * 2 + 1], scale ) } );
     }
 }
 

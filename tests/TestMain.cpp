@@ -1194,9 +1194,10 @@ int main()
                 const bool   fits = nr.m_width >= 0.6f && nr.m_width <= 2.65f && nr.m_length >= 1.6f && nr.m_length <= 20.0f;
                 // Cars and two-wheelers as cars and two-wheelers, lorries and buses as the regions' own (above).
                 const bool big = !sig.m_twoWheeler && ( sig.m_truck || nr.m_length > 5.6f );
-                // (passengers on an open bed come on top of a far car's: about 190 each)
+                // (passengers or an animal on an open bed come on top of a far car's: about 200 each)
                 const bool aboard = std::any_of( shape.m_lines.begin(), shape.m_lines.end(),
-                                                 []( const std::string &l ) { return l.find( "person" ) != std::string::npos; } );
+                                                 []( const std::string &l )
+                                                 { return l.find( "person" ) != std::string::npos || l.rfind( "animal ", 0 ) == 0; } );
                 const bool cheap = tn <= ( sig.m_twoWheeler ? 1600u : big ? 3850u : 3700u ) &&
                                    tf <= ( big ? 1400u : aboard && !sig.m_twoWheeler ? 1100u : 600u );
                 if ( !onRoad || !fits || !( tail && head ) || !cheap )
@@ -2697,6 +2698,34 @@ int main()
                        } );
                 check( started == 0, "nobody starts to cross with the car standing 10 m before the zebra" );
             }
+            {   // Somebody with a pushchair in the middle of the road, the car upon them at 110 km/h: they leap aside.
+                int touched = 0;
+                for ( float x : { -1.5f, -0.2f, 0.0f, 0.8f, 2.0f } )
+                {
+                    Pedestrians pram;
+                    pram.reset( 9, 1480.0 );
+                    pram.m_ways.add( 0, ways, zebras );
+                    Walker w;
+                    w.m_s = 1500.0;
+                    w.m_x = x;
+                    w.m_edge = edgeOf( static_cast<long>( 1500.0 / SegmentLength ) );
+                    w.m_xTo = w.m_edge + 0.45f;
+                    w.m_speed = 1.3f;
+                    w.m_state = WalkerStateE::CROSS;
+                    w.m_id = 777777;
+                    w.m_look.m_carry = CarryE::PRAM;
+                    pram.m_walkers.push_back( w );
+                    drive( pram, PedestriansE::CAN_BE_HIT, day, 1485.0, 30.0f, 30,
+                           [&]( const PedestrianEvents & )
+                           {
+                               for ( const Walker &q : pram.m_walkers )
+                                   if ( q.m_look.m_carry == CarryE::PRAM && std::abs( q.m_s - car.m_s ) < 2.0 &&
+                                        std::abs( q.m_x - car.m_x ) < car.m_spec.m_width * 0.5f )
+                                       ++touched;
+                           } );
+                }
+                check( touched == 0, "somebody with a pushchair leaps out of the way on a crossing" );
+            }
             {   // The spawn refills after a storm and after the cap.
                 Pedestrians again;
                 again.reset( 5, 1000.0 );
@@ -4170,6 +4199,30 @@ int main()
             }
         }
         check( resized.empty(), "the animals on the road keep their length and width" );
+
+        // A dog's half at another size keeps its limbs' marks and moves their pivots (else the shader lets it fly).
+        auto limbs = []( float scale )
+        {
+            AnimalSpec dog;
+            dog.m_kind = "dog";
+            dog.m_scale = scale;
+            std::map<int, float> out;
+            MeshBuilder          posed;
+            posed.appendPosed(
+                animalHalf( dog, true, 0.0f ),
+                [&]( Vector3 q, int limb, float pivot )
+                {
+                    if ( limb >= 0 ) out[limb] = pivot;
+                    return q;
+                },
+                Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+            return out;
+        };
+        const std::map<int, float> whole = limbs( 1.0f ), small = limbs( 0.9f );
+        bool                       swings = whole.size() == 2 && small.size() == 2;
+        for ( const auto &[limb, pivot] : whole )
+            swings = swings && small.count( limb ) && std::abs( small.at( limb ) - 0.9f * pivot ) < 0.002f;
+        check( swings, "a scaled dog's legs still swing about its hips" );
 
         // Completeness: nothing that names an animal is still two or more blobs without the word "animal".
         const char *const words[] = {
