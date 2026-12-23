@@ -3269,7 +3269,7 @@ int main()
                 }
                 if ( torn ) std::printf( "      %s has a torn key colour\n", shape->m_name.c_str() );
                 painted = painted && !torn;
-                const size_t tris = mesh.triangleCount(), most = all1.y > 34.0f ? 1600 : 900;
+                const size_t tris = mesh.triangleCount(), most = all1.y > 34.0f ? 1600 : 960;
                 heaviest = std::max( heaviest, tris );
                 if ( tris > most )
                 {

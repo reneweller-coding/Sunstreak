@@ -53,8 +53,11 @@ constexpr Mat Glass{ 0.0f, 0.95f };   ///< glass
 constexpr Mat Shiny{ 0.0f, 0.6f };    ///< metal, glazed tiles
 constexpr Mat Water{ 0.0f, 0.9f };    ///< wet
 
+constexpr int MostFramed = 24;   ///< windows on a face up to which each has a frame of its own
+
 /**
- * @brief Windows on one face: every one keyed (keyC), the unlit ones darker.
+ * @brief Windows on one face: every one keyed (keyC), the unlit ones darker. A house's few have a pale frame and a bar
+ *        down the middle; a block's many are bare panes.
  * @param[out] m        where the triangles go
  * @param[in]  origin   the face's lower left corner
  * @param[in]  across   unit vector along the face
@@ -73,6 +76,8 @@ void panes( MeshBuilder &m, Vector3 origin, Vector3 across, Vector3 out, float w
     const int     rows = std::max( 1, static_cast<int>( ( height - first - 0.4f ) / floor ) + 1 );
     const float   step = width / static_cast<float>( cols );
     const Vector3 lift = Vector3Add( origin, Vector3Scale( out, 0.05f ) );
+    const bool    framed = cols * rows <= MostFramed && floor <= 4.5f;
+    const Color   frame = rgb( 222, 218, 208 );
     for ( int r = 0; r < rows; ++r )
     {
         const float y0 = first + static_cast<float>( r ) * floor, y1 = y0 + std::min( 1.4f, floor * 0.5f );
@@ -84,7 +89,20 @@ void panes( MeshBuilder &m, Vector3 origin, Vector3 across, Vector3 out, float w
                         x1 = step * ( static_cast<float>( c ) + 0.72f );
             auto        p = [&]( float x, float y )
             { return Vector3Add( lift, Vector3Add( Vector3Scale( across, x ), Vector3{ 0, y, 0 } ) ); };
-            m.quad( p( x0, y0 ), p( x1, y0 ), p( x1, y1 ), p( x0, y1 ), keyC( on ? 1.0f : 0.25f ), on ? Lit : Glass );
+            const Color glass = keyC( on ? 1.0f : 0.25f );
+            const Mat   shine = on ? Lit : Glass;
+            if ( !framed )
+            {
+                m.quad( p( x0, y0 ), p( x1, y0 ), p( x1, y1 ), p( x0, y1 ), glass, shine );
+                continue;
+            }
+            // The frame lies between the wall and the two panes and shows round and between them.
+            const Vector3 back = Vector3Scale( out, -0.025f );
+            const float   mid = ( x0 + x1 ) * 0.5f, a0 = x0 - 0.1f, a1 = x1 + 0.1f, b0 = y0 - 0.14f, b1 = y1 + 0.1f;
+            m.quad( Vector3Add( p( a0, b0 ), back ), Vector3Add( p( a1, b0 ), back ), Vector3Add( p( a1, b1 ), back ),
+                    Vector3Add( p( a0, b1 ), back ), frame );
+            m.quad( p( x0, y0 ), p( mid - 0.035f, y0 ), p( mid - 0.035f, y1 ), p( x0, y1 ), glass, shine );
+            m.quad( p( mid + 0.035f, y0 ), p( x1, y0 ), p( x1, y1 ), p( mid + 0.035f, y1 ), glass, shine );
         }
     }
 }
