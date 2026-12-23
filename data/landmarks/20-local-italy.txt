@@ -252,9 +252,12 @@ shape THREE_WHEEL_TRUCK
     # A three-wheeled little truck: a tiny cab, a load bed of crates, one wheel up front.
     vehicle
     cabfront 0 0.95 0.9 0.55 0.5 0.45 A
+    headlamps 0 0.73 1.546 0.374
     box 0 0.65 -0.6 0.6 0.08 0.95 6A6A6A
     mirror
     busbody 0 0.85 -0.6 0.62 0.15 0.97 A
+    mirror
+    taillamps 0 0.92 -1.586 0.434
     repeat 3 0 0 0.6
     box 0 0.95 -1.2 0.25 0.2 0.2 C89A40
     tube -0.1 0.28 1.15 0.1 0.28 1.15 0.26 10 1E1E1E
@@ -383,12 +386,13 @@ shape MALTESE_BUS
     # An old Maltese bus, rounded and yellow with an orange stripe, a chrome grille up front.
     vehicle
     busbody 0 1.5 0 1.2 1.1 4.5 F2C21E
+    taillamps 0 0.62 -4.516 0.84
     bonnet 0 1 4.6 1 0.4 0.25 F2C21E
     mirrorx
-    box 1.21 1.0 0 0.01 0.15 4.4 E86A1A
+    box 1.21 1.0 0 0.0255 0.15 4.4 E86A1A
     mirrorx
-    box 1.21 2.0 0 0.01 0.4 4.0 2A3A4A glass
-    box 0 2.0 4.51 1.0 0.45 0.01 2A3A4A glass
+    box 1.21 2.0 0 0.0255 0.4 4.0 2A3A4A glass
+    box 0 2.0 4.51 1.0 0.45 0.0255 2A3A4A glass
     box 0 0.9 4.86 0.6 0.3 0.02 C8C8C8 shiny
     box 0 2.65 0 1.1 0.08 4.4 F2F2EE
     mirror

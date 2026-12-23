@@ -56,7 +56,7 @@ shape CAR_TRAIN
     mirrorx
     box 1.85 3.5 244.2 1.25 0.6 0.4 1A2230
     mirrorx
-    box 3.62 3.2 229 0.02 0.3 13 D02A2A
+    box 3.62 3.2 229 0.0355 0.3 13 D02A2A
     mirrorx
     blob 1.85 1.0 245.2 0.3 0.3 0.12 FFF4C0 glow
     box 0 -1.3 122 4.6 0.12 124 6A6058

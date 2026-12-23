@@ -157,8 +157,11 @@ shape POUTINE_TRUCK
     # A chip truck by the highway: an old van turned snack bar with a serving hatch, fries, cheese curds and gravy, picnic tables beside it.
     vehicle
     busbody 0 1.4 0 1.1 1.2 3 F2F2EE
-    box 1.11 1.6 0 0.01 0.45 1.6 2A2018
-    box 1.4 1.15 0 0.3 0.03 1.6 C8C8C8
+    windscreen 0 1.925 3.016 0.98 0.405 0.045
+    headlamps 0 0.48 3.016 0.748
+    taillamps 0 0.45 -3.016 0.77
+    box 1.11 1.6 0 0.0255 0.45 1.6155 2A2018
+    box 1.4 1.15 0 0.331 0.03 1.6 C8C8C8
     box 1.12 2.35 0 0.01 0.2 2.6 C82A2A
     mirror
     mirrorx

@@ -5,7 +5,9 @@ shape ROAD_GRADER
     # A motor grader levelling a gravel road: a long yellow machine with its cab at the back, the blade slung under its neck, a windrow of gravel beside it.
     vehicle
     busbody 0 1.2 -2.6 1.1 0.7 1.2 E8B020
+    taillamps 0 0.72 -3.816 0.77
     busbody 0 2.1 -1.0 0.9 0.8 0.8 E8B020
+    headlamps 0 1.58 -0.184 0.612
     box 0 2.15 -1.0 0.91 0.55 0.7 2A3A4A glass
     box 0 2.95 -1.0 1.0 0.06 0.9 E8B020
     tube 0 1.4 -0.2 0 1.2 4.2 0.22 6 E8B020
@@ -45,7 +47,7 @@ person 1.2 0 0.9 180 squat woman full dress E8A02A skin 3A2A1E hat scarf E8A02A
 shape TAR_KETTLE_CREW
     home INDIA, BANGLADESH, NEPAL, PAKISTAN, SRI LANKA | 0.004 1 10 | country
     # A road crew laying tar: a black drum of bitumen smoking over a fire, women carrying pans of gravel on their heads, a little yellow roller.
-    box 0 0.35 0 0.5 0.35 0.45 3A3430
+    box 0 0.35 0 0.4845 0.35 0.45 3A3430
     tube 0 0.95 -0.6 0 0.95 0.6 0.4 10 1E1E1E
     box 0.3 0.25 0 0.2 0.12 0.2 E8501E glow
     blob 0 2.2 0 0.4 0.8 0.4 B8B8B8 glass
@@ -53,7 +55,10 @@ shape TAR_KETTLE_CREW
 repeat 3 0 0 1.2
 person 1.2 0 -2.0 180 hold woman full dress E83A6A skin 4A3020 carry basket
     busbody -1.2 1.0 2.8 0.6 0.5 0.9 E8C02A
+    headlamps -1.2 0.78 3.956 0.408
+    taillamps -1.2 0.72 1.644 0.42
     busbody -1.2 1.75 2.6 0.45 0.3 0.4 E8C02A
+    windscreen -1.2 1.805 3.016 0.342 0.11 0.045
     tube -1.85 0.55 2.0 -0.55 0.55 2.0 0.55 10 6A6A6A
     tube -1.75 0.6 3.6 -0.65 0.6 3.6 0.6 10 6A6A6A
 
@@ -208,9 +213,11 @@ shape MATATU
     # A matatu, the painted minibus: black with wild graffiti art down its side, a slogan over the windscreen, a roof rack and loud music.
     vehicle
     busbody 0 1.2 0 1.0 0.9 2.6 1E1E2A
-    box 1.01 0.8 -0.6 0.01 0.4 1.6 E83AC8
+    headlamps 0 0.58 2.616 0.68
+    taillamps 0 0.52 -2.616 0.7
+    box 1.01 0.8 -0.6 0.0575 0.4 1.6 E83AC8
     box 1.02 0.85 0.4 0.01 0.3 0.9 3AE8E8
-    box 1.03 0.7 1.5 0.01 0.25 0.8 F2E81E
+    box 1.03 0.7 1.5 0.0455 0.25 0.8 F2E81E
     box 0 1.65 0 1.01 0.28 2.3 2A3A4A glass
     box 0 2.15 -0.5 0.8 0.06 1.6 8A8A8A
     box 0 1.95 2.61 0.9 0.08 0.01 E83A2A
@@ -223,6 +230,9 @@ shape KOMBI_VAN
     # An old two-tone rear-engined van, blue below and white above, its round nose to the road, used as a school bus or a market stall.
     vehicle
     busbody 0 0.75 0 0.85 0.45 2.1 2A6AC8
+    windscreen 0 0.902 2.116 0.73 0.11 0.045
+    headlamps 0 0.58 2.116 0.578
+    taillamps 0 0.52 -2.116 0.595
     box 0 1.5 -0.1 0.85 0.32 2.0 F2F2EE
     box 0 1.5 -0.1 0.86 0.22 1.8 2A3A4A glass
     blob 0 1.0 2.2 0.25 0.25 0.05 F2F2EE
@@ -235,6 +245,7 @@ shape MARSHRUTKA
     # A yellow marshrutka at its stop, the shared minibus with a short bonnet and the route number on a card behind the windscreen.
     vehicle
     busbody 0 1.25 -0.3 0.95 0.95 2.0 F2D21E
+    taillamps 0 0.52 -2.316 0.665
     bonnet 0 0.75 2.1 0.9 0.45 0.5 F2D21E
     box 0 1.55 -0.3 0.96 0.3 1.8 2A3A4A glass
     box 0 1.45 1.75 0.85 0.35 0.05 2A3A4A glass
@@ -261,6 +272,8 @@ shape MILK_FLOAT
     # An electric milk float on its early round: a small cab, a green canopy and crates of glass bottles with silver tops.
     vehicle
     busbody 0 0.65 0.8 0.75 0.3 1.6 F2F2EE
+    windscreen 0 0.705 2.416 0.63 0.11 0.045
+    headlamps 0 0.63 2.476 0.51
     busbody 0 1.3 -0.9 0.75 0.6 0.5 F2F2EE
     box 0 1.4 -0.9 0.76 0.35 0.45 2A3A4A glass
     box 0 1.95 0.3 0.8 0.05 2.2 2A6A3A

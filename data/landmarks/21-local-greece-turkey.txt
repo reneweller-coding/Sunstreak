@@ -311,7 +311,7 @@ shape GULET
     home TURKEY, GREECE | 0.004 40 120 | water free
     # A gulet: a wooden two-masted yacht, its varnished hull, a canopy over the stern deck.
     hull 0 -0.8 0 1.6 9 0 0.7 0 2.4 11 8A5A30
-    box 0 0.75 0 2.3 0.05 10.5 C8A070
+    box 0 0.75 0 2.3 0.0655 10.5 C8A070
     box 0 1.4 -2 1.4 0.6 3 E8E2D8
     box 0 2.5 -7 2.2 0.04 3 F2F2EE
     tube 0 0.7 3 0 14 3 0.12 4 6A4A2A

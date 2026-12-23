@@ -48,6 +48,10 @@
 #   bonnet x y z hx hy hz C                            a rounded nose with headlamps, facing +z
 #   hull x y0 z hx0 hz0 x1 y1 z1 hx1 hz1 C             a boat's hull: pointed bow at +z, sheer line, transom
 #   trainnose x y z hx hy len BODY GLASS BAND          a lofted train nose with windscreen and band, facing +z
+#   windscreen x y z hw hh RAKE                        a pane facing +z, its sill RAKE further out than its top
+#   headlamps x y z spread                             two head lamps at x -/+ spread, facing +z
+#   taillamps x y z spread                             two tail lamps at x -/+ spread, facing -z
+#       every lorry, bus and van needs all three: busbody draws none of them
 #   cabfront x y z hx hy hz COLOUR [windows]           the raked cab of a lorry or a bus in the place of a box; wheels
 #                                                      after it stand in arches
 #   boxwindows x y z hx hz height [lit] [storey]       windows round a box standing on x y z

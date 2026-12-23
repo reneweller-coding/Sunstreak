@@ -86,6 +86,8 @@ shape DUNE_BUGGY
     # A beach buggy for the dunes: an open fibreglass tub on fat tyres, a roll bar over the seats.
     vehicle
     busbody 0 0.75 -0.1 0.8 0.15 1.6 A
+    headlamps 0 0.75 1.516 0.544
+    taillamps 0 0.82 -1.716 0.56
     box 0 0.95 1.3 0.7 0.2 0.4 A
     box 0 0.95 -0.3 0.6 0.15 0.35 2A2A2A
     mirrorx
@@ -217,10 +219,12 @@ shape FILETEADO_BUS
     # A city bus painted the old way: cream above, red below, gold scrolls and coloured pinstripes along its flanks.
     vehicle
     busbody 0 1.5 0 1.25 1.1 5.5 E8E0C8
-    box 1.26 1.2 0 0.01 0.06 5.4 F2C21E
-    box 1.26 0.55 0 0.01 0.05 5.4 2A8A4A
-    box 1.26 1.9 -0.3 0.01 0.4 4.8 2A3A4A glass
-    box 0 1.9 5.51 1.1 0.5 0.01 2A3A4A glass
+    headlamps 0 0.68 5.516 0.85
+    taillamps 0 0.62 -5.516 0.875
+    box 1.26 1.2 0 0.0255 0.06 5.4 F2C21E
+    box 1.26 0.55 0 0.0455 0.05 5.4 2A8A4A
+    box 1.26 1.9 -0.3 0.0255 0.4 4.8 2A3A4A glass
+    box 0 1.9 5.51 1.1 0.5 0.0255 2A3A4A glass
     box 0 2.5 5.52 0.8 0.12 0.01 1E1E1E
     hoop 1.27 0.8 -3 0.25 0.04 10 F2C21E
     hoop 1.27 0.8 3 0.25 0.04 10 F2C21E
@@ -610,6 +614,8 @@ shape COCO_TAXI
     blob 0 1.0 -0.2 0.8 0.85 0.95 F2C21E
     blob 0.55 0.9 -0.2 0.3 0.45 0.55 2A2A2A
     busbody 0 0.6 0.9 0.3 0.25 0.35 F2C21E
+    headlamps 0 0.6 1.266 0.2
+    taillamps 0 0.57 0.354 0.2
     wheel 0 0.28 1.2 0.28 2A2A2A
     wheel -0.75 0.28 -0.6 0.28 2A2A2A
     wheel 0.75 0.28 -0.6 0.28 2A2A2A

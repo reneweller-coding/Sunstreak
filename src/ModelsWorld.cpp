@@ -435,7 +435,7 @@ void cabFront( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, int window
             if ( top1 > a ) mb.quad( { x( ya ), ya, a }, { x( ya ), ya, low }, { x( yz ), yz, top1 }, { x( yz ), yz, a }, glass, pane );
         }
     // Grille, lamps, bumper.
-    mb.box( { mid.x, yb + 0.33f, z1 + 0.006f }, { half.x * 0.45f, 0.13f, 0.008f }, dark, Mat{ 0.0f, 0.75f } );
+    mb.box( { mid.x, yb + 0.33f, z1 + 0.02f }, { half.x * 0.45f, 0.13f, 0.008f }, dark, Mat{ 0.0f, 0.75f } );
     for ( float side : { -1.0f, 1.0f } )
         mb.roundBox( { mid.x + side * half.x * 0.72f, yb + 0.34f, z1 + 0.01f }, { 0.13f, 0.085f, 0.025f }, 0.022f,
                      Color{ 255, 246, 224, 255 }, Mat{ 0.7f, 0.3f } );
@@ -551,9 +551,9 @@ void wheelArch( MeshBuilder &mb, Vector3 at, float side, float r )
             const float a = PI * static_cast<float>( j ) / static_cast<float>( n );
             return Vector3{ at.x + side * out, at.y + std::sin( a ) * rad, at.z + std::cos( a ) * rad };
         };
-        mb.tri( { at.x + side * 0.004f, at.y, at.z }, p( i, r + 0.04f, 0.004f ), p( i + 1, r + 0.04f, 0.004f ), well, dull );
-        mb.quad( p( i, r + 0.04f, 0.034f ), p( i + 1, r + 0.04f, 0.034f ), p( i + 1, r + 0.12f, 0.008f ),
-                 p( i, r + 0.12f, 0.008f ), lip, dull );
+        mb.tri( { at.x + side * 0.030f, at.y, at.z }, p( i, r + 0.04f, 0.030f ), p( i + 1, r + 0.04f, 0.030f ), well, dull );
+        mb.quad( p( i, r + 0.04f, 0.052f ), p( i + 1, r + 0.04f, 0.052f ), p( i + 1, r + 0.12f, 0.031f ),
+                 p( i, r + 0.12f, 0.031f ), lip, dull );
     }
 }
 
@@ -970,14 +970,14 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                     {
                         const Vector3 c[4] = { { 0, at.y - half.y, at.z - half.z }, { 0, at.y - half.y, at.z + half.z },
                                                { 0, at.y + half.y, at.z + half.z }, { 0, at.y + half.y, at.z - half.z } };
-                        car.drape( *into, c, 0, side, 0.01f + std::max( 0.0f, out - 0.88f ) * 2.0f, col( 7 ), mat );
+                        car.drape( *into, c, 0, side, 0.016f + std::max( 0.0f, out - 0.88f ) * 2.0f, col( 7 ), mat );
                         continue;
                     }
                     if ( half.y <= 0.012f && at.y >= 0.85f && at.y <= 1.5f )
                     {
                         const Vector3 c[4] = { { at.x - half.x, 0, at.z - half.z }, { at.x + half.x, 0, at.z - half.z },
                                                { at.x + half.x, 0, at.z + half.z }, { at.x - half.x, 0, at.z + half.z } };
-                        car.drape( *into, c, 1, 1.0f, 0.012f + std::max( 0.0f, at.y - 0.95f ) * 0.02f, col( 7 ), mat );
+                        car.drape( *into, c, 1, 1.0f, 0.018f + std::max( 0.0f, at.y - 0.95f ) * 0.02f, col( 7 ), mat );
                         continue;
                     }
                     if ( at.y - half.y >= 1.36f )
@@ -1032,7 +1032,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const Vector3 c[4] = { p( 1 ), p( 4 ), p( 7 ), p( 10 ) };
                 const float   out = std::abs( c[0].x );
                 if ( !car.m_pos.empty() && out >= 0.84f && out <= 0.93f && std::abs( c[2].x - c[0].x ) < 0.02f )
-                    car.drape( *into, c, 0, c[0].x < 0.0f ? -1.0f : 1.0f, 0.014f, col( 13 ), mat );
+                    car.drape( *into, c, 0, c[0].x < 0.0f ? -1.0f : 1.0f, 0.02f, col( 13 ), mat );
                 else
                     into->quad( c[0], c[1], c[2], c[3], col( 13 ), mat );
             }
@@ -1073,6 +1073,26 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             else if ( op == "wheel" && need( 6 ) )
                 buildSpokedWheel( *into, p( 1 ), f( 4 ), col( 5 ),
                                   scenery ? CarDetailE::PARKED : rounded ? CarDetailE::NEAR : CarDetailE::FAR );
+            else if ( op == "windscreen" && need( 7 ) )
+            {   // windscreen x y z hw hh RAKE: a pane facing forward, its sill RAKE further out than its top
+                const Vector3 at = p( 1 );
+                const float   hw = f( 4 ), hh = f( 5 ), rake = f( 6 );
+                into->quad( { at.x - hw, at.y - hh, at.z + rake }, { at.x + hw, at.y - hh, at.z + rake },
+                            { at.x + hw * 0.94f, at.y + hh, at.z }, { at.x - hw * 0.94f, at.y + hh, at.z },
+                            Color{ 42, 58, 74, 255 }, Mat{ 0.0f, 0.95f } );
+            }
+            else if ( ( op == "headlamps" || op == "taillamps" ) && need( 5 ) )
+            {   // headlamps x y z spread: two lamps facing forward, taillamps the same facing back
+                const Vector3 at = p( 1 );
+                const bool    head = op == "headlamps";
+                const Color   lamp = head ? Color{ 255, 246, 224, 255 } : Color{ 255, 24, 24, 255 };
+                for ( float side : { -1.0f, 1.0f } )
+                {
+                    const float x0 = at.x + side * f( 4 ) - 0.1f, x1 = x0 + 0.2f, y0 = at.y - 0.06f, y1 = at.y + 0.06f;
+                    into->quad( { head ? x0 : x1, y0, at.z }, { head ? x1 : x0, y0, at.z }, { head ? x1 : x0, y1, at.z },
+                                { head ? x0 : x1, y1, at.z }, lamp, Mat{ 0.7f, 0.3f } );
+                }
+            }
             else if ( ( op == "busbody" || op == "bonnet" ) && need( 8 ) )
             {   // busbody x y z hw hh hd COLOUR [ROOF]: a rounded body; bonnet x y z hw hh hd COLOUR: a rounded nose
                 const CarDetailE detail = scenery ? CarDetailE::PARKED : rounded ? CarDetailE::NEAR : CarDetailE::FAR;
@@ -1177,7 +1197,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                       op != "merlons" && op != "windows" && op != "boxwindows" && op != "arch" && op != "hoop" &&
                       op != "halo" && op != "text" && op != "cabfront" && op != "person" && op != "car" &&
                       op != "scooter" && op != "motorbike" && op != "bicycle" && op != "wheel" && op != "busbody" &&
-                      op != "bonnet" && op != "hull" && op != "trainnose" && op != "tyre" )
+                      op != "bonnet" && op != "hull" && op != "trainnose" && op != "tyre" && op != "windscreen" &&
+                      op != "headlamps" && op != "taillamps" )
                 ++errors;
         }
     }

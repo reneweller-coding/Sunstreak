@@ -87,7 +87,13 @@ shape STRADDLE_TRACTOR
     # A vineyard straddle tractor: a tall narrow machine standing on long legs over a row of vines, its cab perched high above.
     repeat 5 1.5 0 0
     busbody -3 0.6 0 0.25 0.6 6 4A7A3A
+    repeat 5 1.5 0 0
+    headlamps -3 0.28 6.016 0.2
+    repeat 5 1.5 0 0
+    taillamps -3 0.45 -6.016 0.2
     busbody 0 2.4 0 0.5 0.5 1 2A6AC8
+    headlamps 0 2.18 1.016 0.34
+    taillamps 0 1.3 -1.016 0.35
     box 0 3.1 0 0.45 0.25 0.6 2A3A4A glass
     mirrorx
     tube 0.6 2.0 0.8 0.6 0.5 0.8 0.08 4 2A6AC8

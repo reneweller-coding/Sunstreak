@@ -62,17 +62,19 @@ shape COMBINE_HARVESTER
     # A combine harvester at work in the wheat: a big green machine with its wide reel cutting a swathe, the grain pipe folded at its side.
     vehicle
     box 0 0.35 0 6 0.35 8 D8B860
+    taillamps 0 1.2 -2.216 1.02
     busbody 0 2.2 0 1.5 1.3 2.2 3A8A3A
     busbody 0 3.6 1.5 0.9 0.6 0.8 3A8A3A
-    box 0 3.7 2.31 0.8 0.45 0.01 2A3A4A glass
+    headlamps 0 3.28 2.376 0.612
+    box 0 3.7 2.31 0.8 0.45 0.0255 2A3A4A glass
     box 0 1.0 3.6 3 0.4 0.6 C8C020
     tube -3 1.3 4.1 3 1.3 4.1 0.4 8 C8C020
     tube 1.4 3 -0.5 1.4 3.4 -2.6 0.15 6 3A8A3A
     mirrorx
-    tube 1.3 0.9 1.5 1.7 0.9 1.5 0.9 12 1E1E1E
+    tyre 1.5 0.9 1.5 0.9 0.4
     mirrorx
-    tube 1.2 0.55 -1.8 1.5 0.55 -1.8 0.55 10 1E1E1E
-    box 0 0.36 -5 6 0.01 3 C8A850
+    tyre 1.35 0.55 -1.8 0.55 0.3
+    box 0 0.36 -5 6.0155 0.01 3 C8A850
 
 shape VILLAGE_FIRE_STATION
     home GERMANY, AUSTRIA, SWITZERLAND, CZECHIA, POLAND, SLOVENIA | 0.004 4 40 | town

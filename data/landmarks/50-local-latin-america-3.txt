@@ -174,7 +174,7 @@ shape HORNERO_NESTS
 shape FLOATING_FUEL_STATION
     home BRAZIL:AMAZONAS, BRAZIL:PARA, PERU:AMAZONAS, COLOMBIA | 0.003 30 110 | water
     # A floating fuel station on the river: a barge with a little roofed office and pumps, painted in the company's colours, a canoe tied alongside.
-    box 0 0.3 0 3 0.5 6 6A6A6A
+    box 0 0.3 0 3 0.4845 6 6A6A6A
     box 0 1.6 -1 2 0.8 2.5 F2F2F2
     quad -2.4 2.6 -4 -2.4 2.6 4 2.4 2.4 4 2.4 2.4 -4 E8C02A
     repeat 2 0 0 2.4

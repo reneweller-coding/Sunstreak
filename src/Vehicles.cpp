@@ -219,7 +219,7 @@ void fenders( MeshBuilder &m, float half, float r, float z, Color col, CarDetail
             const float a = PI * ( 0.06f + 0.88f * static_cast<float>( i ) / n );
             return Vector3{ side * x, r + std::sin( a ) * rad, z - std::cos( a ) * rad };
         };
-        const float in = half - 0.34f, out = half + 0.045f;
+        const float in = half - 0.34f, out = half + 0.06f;
         for ( int i = 0; i < n; ++i )
         {
             m.quad( p( i, r + 0.13f, in ), p( i + 1, r + 0.13f, in ), p( i + 1, r + 0.11f, out ),
@@ -566,7 +566,7 @@ void keiTruck( MeshBuilder &mb, CarDetailE d )
     fenders( mb, 0.72f, 0.28f, 1.2f, Dark, d );
     fenders( mb, 0.72f, 0.28f, -1.2f, Dark, d );
     tyres( mb, 0.74f, 0.28f, { 1.2f, -1.2f }, d, Hub, 0.2f );
-    lights( mb, 0.7f, 0.6f, 1.745f, -1.76f, d );
+    lights( mb, 0.7f, 0.6f, 1.745f, -1.785f, d );
 }
 
 /**
@@ -629,8 +629,9 @@ void shellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Color roo
              { yt - e, z0, z1, half.x, c },
              { yt - e * 0.4f, z0 + in * 0.5f, z1 - in * 0.5f, half.x - in * 0.6f, c } },
            col, d );
+    // The roof starts inside the body, so that the two caps between them do not share a plane.
     slabs( mb,
-           { { yt - e * 0.4f, z0 + in * 0.5f, z1 - in * 0.5f, half.x - in * 0.6f, c },
+           { { yt - e * 0.4f - 0.012f, z0 + in * 0.5f + 0.015f, z1 - in * 0.5f - 0.015f, half.x - in * 0.6f - 0.015f, c },
              { yt, z0 + e, z1 - e, half.x - e * 1.2f, c } },
            roof, d );
 }

@@ -232,7 +232,8 @@ shape PMV_TRUCK
     # A public motor vehicle: a battered truck with a canvas-topped tray full of passengers sitting on its benches, bags and bunches of bananas tied on.
     vehicle
     cabfront 0 1.2 2.4 1.0 0.7 0.8 E8E0C8
-    box 0 0.85 -1 1.1 0.25 2.6 4A6A3A
+    box 0 0.85 -1 1.1 0.25 2.5845 4A6A3A
+    taillamps 0 0.82 -3.616 0.77
     quad -1.1 2.4 -3.6 -1.1 2.4 1.6 1.1 2.4 1.6 1.1 2.4 -3.6 4A6A3A
     mirror
     mirrorx
