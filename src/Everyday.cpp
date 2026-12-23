@@ -184,10 +184,10 @@ void openBed( MeshBuilder &mb, bool lorry, CarDetailE d )
     const float back = lorry ? z1 - 1.45f : z1 - 3.05f;   // where the cab ends and the bed begins
     const float cabFront = lorry ? z1 - 0.02f : z1 - 1.45f, top = lorry ? 1.95f : 1.98f;
 
-    // A shell's rounded box up close, a plain one from afar.
+    // A shell's rounded box up close, a plain one from afar and where many stand parked.
     auto shell = [&]( Vector3 at, Vector3 size, Color col )
     {
-        if ( far )
+        if ( d != CarDetailE::NEAR )
             mb.box( at, size, col, Mat{ 0.0f, 0.55f } );
         else
             buildShellBody( mb, at, size, col, col, d );
@@ -225,7 +225,7 @@ void openBed( MeshBuilder &mb, bool lorry, CarDetailE d )
     {
         mb.box( { side * half * 0.68f, floor + 0.32f, z1 + 0.008f }, { 0.11f, 0.08f, 0.012f }, Head, Mat{ 0.7f, 0.3f } );
         mb.box( { side * ( half - 0.1f ), deck + 0.04f, z0 - 0.004f }, { 0.07f, 0.13f, 0.012f }, Tail, Mat{ 0.5f, 0.3f } );
-        if ( !far )
+        if ( d == CarDetailE::NEAR )
         {
             mb.box( { side * ( half + 0.08f ), 1.25f, cabFront - 0.14f }, { 0.09f, 0.012f, 0.012f }, Dark );
             mb.box( { side * ( half + 0.17f ), 1.2f, cabFront - 0.14f }, { 0.035f, 0.12f, 0.055f }, Dark );
@@ -234,7 +234,7 @@ void openBed( MeshBuilder &mb, bool lorry, CarDetailE d )
     const float front = lorry ? z1 - 0.62f : z1 - 0.95f, rear = z0 + ( lorry ? 0.85f : 1.15f );
     for ( float z : { front, rear } )
         for ( float side : { -1.0f, 1.0f } )
-            placeWheel( mb, { side * ( half - 0.1f ), wheel, z }, wheel, Rim, far ? 0 : 1, 0.26f );
+            placeWheel( mb, { side * ( half - 0.1f ), wheel, z }, wheel, Rim, d == CarDetailE::NEAR ? 1 : 0, 0.26f );
 }
 
 /**
@@ -424,6 +424,12 @@ std::pair<BodyE, int> pickEveryday( const EverydayMix &mix, Rng &rng )
         at -= p.second;
     }
     return { static_cast<BodyE>( body ), paint };
+}
+
+std::pair<BodyE, int> parkedCar( const EverydayMix &mix, uint64_t hash )
+{
+    Rng rng( hash );
+    return pickEveryday( mix, rng );
 }
 
 void buildEveryday( MeshBuilder &mb, BodyE body, CarDetailE detail )

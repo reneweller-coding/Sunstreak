@@ -10,6 +10,7 @@
 
 #include "Festival.h"
 #include "Data.h"
+#include "Everyday.h"
 #include "Life.h"
 #include "Local.h"
 #include "Pedestrians.h"
@@ -3017,7 +3018,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     else if ( pm.m_fleets & fleetBit )
                         ++locals;
                 }
-                const bool regional = locals > 0 && rule.m_country && ( ( pick >> 20 ) & 1 );
+                // Where data/traffic.txt speaks, the everyday cars are the region's, and so is its own models' share.
+                const EverydayData &traffic = everydayData();
+                const EverydayMix  *mix = rule.m_country && !models.m_parkedSizes.empty()
+                                              ? everydayMix( traffic, rule.m_country, signs.m_fleet )
+                                              : nullptr;
+                const bool regional = locals > 0 && rule.m_country &&
+                                      ( mix ? static_cast<float>( ( pick >> 20 ) % 100 ) < mix->m_local
+                                            : ( ( pick >> 20 ) & 1 ) != 0 );
                 size_t     nth = ( pick >> 4 ) % std::max<size_t>( 1, regional ? locals : everyday ), k = 0;
                 for ( size_t i = 0; i < models.m_parked.size(); ++i )
                 {
@@ -3027,14 +3035,39 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( nth-- == 0 ) break;
                 }
                 const ParkedModel &car = models.m_parked[k];
-                const float        l = side * ( A.m_hw + RumbleWidth + 0.45f + car.m_width * 0.5f );
-                const float        yawP = A.m_heading + ( ( side > 0.0f ) != leftHand ? 0.0f : Tau * 0.5f );
-                const Vector3      spot = Vector3Lerp( at( A, l, 0.0f ), at( B, l, 0.0f ), 0.5f );
-                scenery.append( car.m_full, spot, yawP, 1.0f );
-                sceneryFar.append( car.m_far, spot, yawP, 1.0f );
-                contactRing( j, 0.5f, l, yawP, Vector3{}, car.m_width * 0.5f, car.m_length * 0.5f, 0.6f, 110,
-                             OnTheGround );
-                c.m_colliders.push_back( { sj + 2.5, l, std::max( 0.3f, car.m_width * 0.4f ), true } );
+                float              width = car.m_width, length = car.m_length;
+                int                body = -1, paint = 0;
+                if ( mix && !regional )
+                {
+                    const auto [drawn, colour] = parkedCar( *mix, hash64( pick ) );
+                    body = static_cast<int>( drawn ), paint = colour;
+                    // A long one only with room: nothing parked on the segments either side.
+                    const bool crowded =
+                        hashFloat( seed + 61 + sideKey, static_cast<uint64_t>( j - 1 ) ) < 0.3f ||
+                        hashFloat( seed + 61 + sideKey, static_cast<uint64_t>( j + 1 ) ) < 0.3f;
+                    if ( crowded && models.m_parkedSizes[static_cast<size_t>( body )].y > 5.0f )
+                        body = static_cast<int>( BodyE::SUV );
+                    width = models.m_parkedSizes[static_cast<size_t>( body )].x;
+                    length = models.m_parkedSizes[static_cast<size_t>( body )].y;
+                }
+                const float   l = side * ( A.m_hw + RumbleWidth + 0.45f + width * 0.5f );
+                const float   yawP = A.m_heading + ( ( side > 0.0f ) != leftHand ? 0.0f : Tau * 0.5f );
+                const Vector3 spot = Vector3Lerp( at( A, l, 0.0f ), at( B, l, 0.0f ), 0.5f );
+                if ( body >= 0 )
+                {
+                    const EverydayPaint &col = traffic.m_paints[static_cast<size_t>( paint )];
+                    const Color          keys[3] = { col.m_body, col.m_roof, col.m_body };
+                    scenery.append( models.m_parkedBodies[static_cast<size_t>( body ) * 2], spot, yawP, 1.0f, 1.0f, keys );
+                    sceneryFar.append( models.m_parkedBodies[static_cast<size_t>( body ) * 2 + 1], spot, yawP, 1.0f, 1.0f,
+                                       keys );
+                }
+                else
+                {
+                    scenery.append( car.m_full, spot, yawP, 1.0f );
+                    sceneryFar.append( car.m_far, spot, yawP, 1.0f );
+                }
+                contactRing( j, 0.5f, l, yawP, Vector3{}, width * 0.5f, length * 0.5f, 0.6f, 110, OnTheGround );
+                c.m_colliders.push_back( { sj + 2.5, l, std::max( 0.3f, width * 0.4f ), true } );
             }
             if ( street && pave.m_crossing )
             {

@@ -1071,8 +1071,6 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                                           : scenery                 ? CarDetailE::PARKED
                                           : rounded                 ? CarDetailE::NEAR
                                                                     : CarDetailE::FAR;
-                // Driving two-wheelers are lighter: their riders take much of the triangles.
-                const CarDetailE two = driven && detail == CarDetailE::NEAR ? CarDetailE::PARKED : detail;
                 float            yaw = f( 4 ) * Tau / 360.0f;
                 if ( mirror & 1 ) yaw = PI - yaw;
                 if ( mirror & 2 ) yaw = -yaw;
@@ -1084,9 +1082,9 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                         ++errors;
                 }
                 else if ( op == "scooter" )
-                    buildScooter( model, col( 5 ), two, w.size() > 6 ? static_cast<int>( f( 6 ) ) : -1 );
+                    buildScooter( model, col( 5 ), detail, w.size() > 6 ? static_cast<int>( f( 6 ) ) : -1 );
                 else
-                    buildRoadsideModel( model, op, col( 5 ), Color{ 0, 0, 0, 0 }, two );
+                    buildRoadsideModel( model, op, col( 5 ), Color{ 0, 0, 0, 0 }, detail );
                 into->append( model, p( 1 ), yaw, 1.0f );
             }
             else if ( op == "tyre" && need( 6 ) )

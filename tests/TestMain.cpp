@@ -1197,7 +1197,12 @@ int main()
                 // (passengers on an open bed come on top of a far car's: about 190 each)
                 const bool aboard = std::any_of( shape.m_lines.begin(), shape.m_lines.end(),
                                                  []( const std::string &l ) { return l.find( "person" ) != std::string::npos; } );
-                const bool cheap = tn <= ( sig.m_twoWheeler ? 1600u : big ? 3850u : 3700u ) &&
+                // A two-wheeler is as round as one built in code; more for two on it or a load.
+                int  persons = 0;
+                bool laden = false;
+                for ( const std::string &l : shape.m_lines )
+                    persons += l.rfind( "person ", 0 ) == 0 ? 1 : 0, laden = laden || l.rfind( "load ", 0 ) == 0;
+                const bool cheap = tn <= ( sig.m_twoWheeler ? ( persons > 1 || laden ? 2600u : 2200u ) : big ? 3850u : 3700u ) &&
                                    tf <= ( big ? 1400u : aboard && !sig.m_twoWheeler ? 1100u : 600u );
                 if ( !onRoad || !fits || !( tail && head ) || !cheap )
                     std::printf( "      %-24s near %5zu far %4zu  %.2f x %.2f  wheels %d low %.2f  lamps %d%d\n",
@@ -1365,6 +1370,28 @@ int main()
                        2.0f * wide >= 0.6f && 2.0f * wide <= 2.65f && wheels == 4 && lo.y > -0.04f && lo.y < 0.06f;
             }
             check( fits, "every everyday body stands on four wheels, in size and triangles" );
+        }
+        {   // Parked cars show the region, and the same spot the same car.
+            const EverydayData &data = everydayData();
+            auto street = [&]( const char *country, FleetE fleet )
+            {
+                std::vector<std::pair<BodyE, int>> out;
+                const EverydayMix *mix = everydayMix( data, country, fleet );
+                for ( uint64_t j = 0; j < 200 && mix; ++j ) out.push_back( parkedCar( *mix, hash64( j ) ) );
+                return out;
+            };
+            const auto japan = street( "JAPAN", FleetE::EAST_ASIA ), usa = street( "USA", FleetE::NORTH_AMERICA ),
+                       cuba = street( "CUBA", FleetE::LATIN );
+            check( japan.size() == 200 && japan != usa && japan != cuba && usa != cuba &&
+                       japan == street( "JAPAN", FleetE::EAST_ASIA ) && cuba == street( "CUBA", FleetE::LATIN ),
+                   "parked cars differ by country and come out the same twice" );
+
+            DataShape scooter;
+            scooter.m_lines = { "scooter 0 0 0 0 C82A2A" };
+            MeshBuilder driven, built;
+            buildDataShape( driven, scooter, nullptr, true, true );
+            buildScooter( built, Color{ 200, 42, 42, 255 }, CarDetailE::NEAR );
+            check( driven.triangleCount() == built.triangleCount(), "a driving two-wheeler is as round as one built in code" );
         }
         {   // Two on a two-wheeler with a load: both come off in a crash, the load tumbles and lies still.
             Models models;
@@ -2021,6 +2048,13 @@ int main()
                 buildCar( far, shape, keyA( 1.0f ), CarDetailE::FAR );
                 groups[1].add( nr.triangleCount() ), groups[2].add( parked.triangleCount() ), groups[3].add( far.triangleCount() );
                 wheels = wheels && nr.tagWheels() == 4 && far.tagWheels() == 4;
+            }
+            for ( int b = 0; b < static_cast<int>( BodyE::COUNT ); ++b )
+            {   // the regions' parked cars
+                MeshBuilder parked;
+                buildEveryday( parked, static_cast<BodyE>( b ), CarDetailE::PARKED );
+                groups[2].add( parked.triangleCount() );
+                std::printf( "      parked %-10s %4zu\n", bodyName( static_cast<BodyE>( b ) ), parked.triangleCount() );
             }
             for ( bool second : { false, true } )
                 for ( const VehicleSpec &v : regionalVehicles( second ) )

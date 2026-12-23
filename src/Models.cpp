@@ -1807,12 +1807,33 @@ void Models::buildVehicles()
     const CarShape everyday[3] = { hatchShape(), saloonShape(), vanShape() };
     MeshBuilder    templates[3][3];   // up close, parked, from afar
     MeshBuilder    standing[3];       // from afar with wheels that stay still: baked into the world
-    inParallel( 9,
+    m_parkedBodies.assign( static_cast<size_t>( BodyE::COUNT ) * 2, {} );   // the regions' parked cars, along with these
+    inParallel( 9 + m_parkedBodies.size(),
                 [&]( size_t i )
                 {
+                    if ( i >= 9 )
+                    {
+                        const size_t k = i - 9;
+                        buildEveryday( m_parkedBodies[k], static_cast<BodyE>( k / 2 ),
+                                       k % 2 ? CarDetailE::FAR : CarDetailE::PARKED );
+                        return;
+                    }
                     const CarDetailE d = i % 3 == 0 ? CarDetailE::NEAR : i % 3 == 1 ? CarDetailE::PARKED : CarDetailE::FAR;
                     buildCar( templates[i / 3][i % 3], everyday[i / 3], key, d );
                 } );
+    m_parkedSizes.assign( static_cast<size_t>( BodyE::COUNT ), Vector2{ 0.0f, 0.0f } );
+    for ( size_t b = 0; b < m_parkedSizes.size(); ++b )
+    {
+        float       x = 0.0f, lo = 0.0f, hi = 0.0f;
+        const auto &v = m_parkedBodies[b * 2].positions();
+        for ( size_t i = 0; i + 2 < v.size(); i += 3 )
+        {
+            if ( v[i + 1] < 0.9f ) x = std::max( x, std::abs( v[i] ) );
+            lo = std::min( lo, v[i + 2] );
+            hi = std::max( hi, v[i + 2] );
+        }
+        m_parkedSizes[b] = { 2.0f * x, hi - lo };
+    }
     for ( int kind = 0; kind < 3; ++kind )
     {
         standing[kind] = templates[kind][2];

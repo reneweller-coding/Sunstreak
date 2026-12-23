@@ -12,6 +12,7 @@
 #include <raylib.h>
 
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -109,10 +110,18 @@ std::vector<std::pair<BodyE, int>> everydayCombos( const EverydayData &data );
 std::pair<BodyE, int> pickEveryday( const EverydayMix &mix, Rng &rng );
 
 /**
+ * @brief The everyday car parked at a spot: the same for the same hash.
+ * @param[in] mix   the mix of the place
+ * @param[in] hash  the spot's hash
+ * @return body and paint
+ */
+std::pair<BodyE, int> parkedCar( const EverydayMix &mix, uint64_t hash );
+
+/**
  * @brief Builds a body in the key colours: keyA() the body, keyB() the roof.
  * @param[out] mb      where the triangles go (facing +z, centred, wheels on y = 0)
  * @param[in]  body    which
- * @param[in]  detail  how finely (NEAR or FAR)
+ * @param[in]  detail  how finely (NEAR, PARKED or FAR)
  */
 void buildEveryday( MeshBuilder &mb, BodyE body, CarDetailE detail );
 

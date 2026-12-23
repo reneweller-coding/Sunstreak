@@ -448,6 +448,8 @@ public:
     std::array<Vector3, 2>    m_liveryWheelAt{};     ///< its left front and left rear wheels' centres (+x is left)
     std::vector<VehicleModel> m_traffic;             ///< traffic, paints included
     std::vector<ParkedModel>  m_parked;   ///< what parks along a town's streets: everyday cars, and what each region drives
+    std::vector<MeshBuilder> m_parkedBodies;   ///< the everyday bodies in key colours, per BodyE parked and from afar
+    std::vector<Vector2>     m_parkedSizes;    ///< their width and length, per BodyE
     std::vector<std::vector<int>>
         m_signatureModel;   ///< per signatureShapes(): its traffic models, one a paint
     std::vector<int>          m_creatureModel;       ///< per data shape: its traffic model if it swims (-1: none)
