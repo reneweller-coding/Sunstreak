@@ -3111,6 +3111,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 spot.m_heading = A.m_heading, spot.m_street = street, spot.m_rule = &rule, spot.m_season = A.m_season;
                 spot.m_pave = street ? landRow( j ).m_pave[side < 0.0f ? 0 : 1] : 0.0f;
                 spot.m_reserved = !lifePlans.empty() && lifeReserved( side < 0.0f ? -1 : 1, sj + 2.5, 0.8f );
+                // A town's scene stands against the houses; a deep one (a cafe, a stall) reaches to the kerb.
+                for ( const LifePlan &p : lifePlans )
+                {
+                    if ( p.m_side != ( side < 0.0f ? -1 : 1 ) || p.m_place != LifePlaceE::TOWN ) continue;
+                    const LifeReach rc = lifeReach( p.m_scene->m_kind );
+                    const double    mid = ( static_cast<double>( p.m_anchor ) + 0.5 ) * SegmentLength;
+                    spot.m_reserved = spot.m_reserved || ( std::abs( sj + 2.5 - mid ) < rc.m_along * 0.5f + 4.0f &&
+                                                           spot.m_pave - rc.m_depth < 1.6f );
+                }
                 spot.m_ground = [&]( float t, float l, float lift ) { return onGround( j, t, l, 0.0f, lift ); };
                 spot.m_lampAt = lampAt;
                 spot.m_streetAt = [&]( long jj ) { return pavementAt( track, models, seed, jj, side ).m_width > 0.0f; };
