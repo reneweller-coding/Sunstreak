@@ -641,9 +641,15 @@ void Game::replayStep( float dt )
         c.m_roll = o.m_roll;
         c.m_state = o.m_state;
         c.m_down = o.m_down;
-        c.m_speed = o.m_slide;
         c.m_damage = o.m_damage;
         m_traffic.m_cars.push_back( c );
+    }
+    for ( const ReplayFrame::Slide &s : a.m_slides )
+    {
+        TrafficCar &c = m_traffic.m_cars[s.m_other];
+        c.m_speed = s.m_speed;
+        c.m_vx = s.m_vx;
+        c.m_trail = s.m_trail;
     }
     m_traffic.m_riders = a.m_riders;
     m_traffic.m_debris = a.m_debris;
@@ -1193,6 +1199,7 @@ void Game::reloadGameData()
     resetDataErrors();
     const int errors = dataErrors();
     m_models.reloadDataShapes();
+    m_replay.clear();   // its frames name the models by number
     m_records = Records();
     m_records.load( configDirectory() + "/records.txt" );
     earnAchievements( m_records );   // what was earned before there were achievements, without a fuss
@@ -1526,6 +1533,7 @@ void Game::beginCountdown()
     m_driftRun = 0.0f;
     m_driftCalm = 0.0f;
     m_skids.clear();
+    m_trails.clear();
     m_skidOn[0] = m_skidOn[1] = false;
     m_dirt = 0.0f;
     m_headFlash = 0.0f;
@@ -2152,6 +2160,7 @@ void Game::simulate( float dt, bool autopilotOn )
 
     // The replay keeps the last minute, twenty frames a second.
     m_replayCrashes.insert( m_replayCrashes.end(), m_ev.m_crashes.begin(), m_ev.m_crashes.end() );
+    m_replayCrashes.insert( m_replayCrashes.end(), m_raceEv.m_crashes.begin(), m_raceEv.m_crashes.end() );
     if ( !m_demo && m_state == StateE::RACE && m_raceTime >= m_replayNext )
     {
         m_replayNext = m_raceTime + 0.05f;
@@ -2168,11 +2177,17 @@ void Game::simulate( float dt, bool autopilotOn )
         f.m_throttle = m_car.m_throttle;
         f.m_airborne = m_car.m_airborne;
         f.m_boost = m_car.m_boosting;
-        for ( const TrafficCar &c : m_traffic.m_cars )
+        for ( TrafficCar &c : m_traffic.m_cars )
             if ( std::abs( c.m_s - m_car.m_s ) < 400.0 )
-                f.m_traffic.push_back(
-                    { c.m_s, c.m_x, c.m_yaw, c.m_model, c.m_lift, c.m_roll, c.m_state, c.m_down, c.m_oncoming,
-                      c.m_down ? c.m_speed : 0.0f, c.m_damage } );
+            {
+                if ( c.m_state != WreckE::DRIVES )
+                {
+                    if ( c.m_trail == 0 ) c.m_trail = ++m_trailCount;
+                    f.m_slides.push_back( { f.m_traffic.size(), c.m_speed, c.m_vx, c.m_trail } );
+                }
+                f.m_traffic.push_back( { c.m_s, c.m_x, c.m_yaw, c.m_model, c.m_lift, c.m_roll, c.m_state, c.m_down,
+                                         c.m_oncoming, c.m_damage } );
+            }
         f.m_riders = m_traffic.m_riders;
         f.m_debris = m_traffic.m_debris;
         f.m_crashes.swap( m_replayCrashes );
@@ -3631,36 +3646,42 @@ void Game::emitParticles( float dt )
         // sand. Each a narrow, low trail from its rear wheels (trafficTrail()), so that the vehicle shows in its lane.
         const bool  wetRoad = env.m_rain > 0.4f || slushy > 0.3f;
         const Color dustTone = lerpColor( surf.m_road, Color{ 200, 180, 150, 255 }, 0.4f );
-        for ( const TrafficCar &c : m_traffic.m_cars )
+        for ( TrafficCar &c : m_traffic.m_cars )
         {
             // A two-wheeler scraping on its side: sparks and scratches; a car skidding: tyre marks and a little smoke; a
             // thin wisp from the bonnet of what will not drive on.
             const float sliding = std::sqrt( c.m_speed * c.m_speed + c.m_vx * c.m_vx );
             const bool  scrapes = c.m_down && c.m_lift < 0.03f && std::abs( std::cos( c.m_roll ) ) < 0.6f && sliding > 1.5f;
             const bool  skids = !c.m_down && c.m_state == WreckE::LOOSE && sliding > 2.0f;
+            if ( !scrapes && !skids && c.m_trail != 0 ) m_trails.erase( c.m_trail );   // the mark ends
             if ( ( scrapes || skids ) && dt > 0.0f && std::abs( c.m_s - m_car.m_s ) < 250.0 )
             {
-                const float  dir = c.m_oncoming ? -1.0f : 1.0f;
-                const double fromS = c.m_s - static_cast<double>( c.along() * dt );
-                const float  fromX = c.m_x - c.m_vx * dt;
-                const Pose   now = roadPose( track, c.m_s, c.m_x, c.m_yaw );
-                const Pose   then = roadPose( track, fromS, fromX, c.m_yaw - ( c.m_state == WreckE::LOOSE ? c.m_spin * dt : 0.0f ) );
-                auto         mark = [&]( float x, float z, float half, Color tone )
+                if ( c.m_trail == 0 ) c.m_trail = ++m_trailCount;
+                TrailMark &last = m_trails[c.m_trail];
+                TrailMark  from;
+                const Pose now = roadPose( track, c.m_s, c.m_x, c.m_yaw );
+                while ( trailNext( last, c.m_s, c.m_x, c.m_yaw, TrailPiece, from ) )
                 {
-                    const Vec3d   a = poseLocal( then, x, 0.024f, z ), b = poseLocal( now, x, 0.024f, z );
-                    const Vector3 d = relativeTo( b, a );
-                    if ( d.x * d.x + d.z * d.z < 0.0025f || d.x * d.x + d.z * d.z > 9.0f || dir == 0.0f ) return;
-                    m_skids.push_back( { a, b, Vector3Scale( Vector3Normalize( Vector3CrossProduct( d, now.m_up ) ), half ),
-                                         m_time, tone } );
-                };
-                if ( scrapes )
-                {
-                    mark( 0.3f, 0.3f, 0.022f, Color{ 200, 196, 186, 150 } );
-                    mark( -0.15f, -0.4f, 0.016f, Color{ 36, 36, 38, 130 } );
+                    const Pose then = roadPose( track, from.m_s, from.m_x, from.m_yaw );
+                    const Pose to = roadPose( track, last.m_s, last.m_x, last.m_yaw );
+                    auto       mark = [&]( float x, float z, float half, Color tone )
+                    {
+                        const Vec3d   a = poseLocal( then, x, 0.024f, z ), b = poseLocal( to, x, 0.024f, z );
+                        const Vector3 d = relativeTo( b, a );
+                        if ( d.x * d.x + d.z * d.z < 1e-6f ) return;
+                        const Vector3 across = Vector3Normalize( Vector3CrossProduct( d, to.m_up ) );
+                        m_skids.push_back( { a, b, Vector3Scale( across, half ), m_time, tone } );
+                    };
+                    if ( scrapes )
+                    {
+                        mark( 0.3f, 0.3f, 0.022f, Color{ 200, 196, 186, 150 } );
+                        mark( -0.15f, -0.4f, 0.016f, Color{ 36, 36, 38, 130 } );
+                    }
+                    else
+                        for ( float x : { -0.4f, 0.4f } )
+                            for ( float z : { -0.32f, 0.32f } )
+                                mark( x * c.m_width, z * c.m_length, 0.09f, Color{ 14, 14, 16, 130 } );
                 }
-                else
-                    for ( float x : { -0.4f, 0.4f } )
-                        for ( float z : { -0.32f, 0.32f } ) mark( x * c.m_width, z * c.m_length, 0.09f, Color{ 14, 14, 16, 130 } );
                 if ( skids && sliding > 6.0f )
                     for ( int i = emitCount( 10.0f, dt, r ); i > 0; --i )
                     {

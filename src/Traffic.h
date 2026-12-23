@@ -98,6 +98,31 @@ constexpr float  RiderRise = 0.8f;   ///< seconds a rider takes to get up
 constexpr size_t DebrisMax = 24;     ///< pieces on the road at once
 constexpr float  DebrisLife = 5.0f;  ///< seconds until a piece is gone
 
+/** @brief Where the marks of a sliding vehicle last ended. */
+struct TrailMark
+{
+    double m_s = 0.0;     ///< distance along the road
+    float  m_x = 0.0f;    ///< lateral offset
+    float  m_yaw = 0.0f;  ///< how the vehicle was turned there
+    bool   m_on = false;  ///< a mark is being left
+};
+
+constexpr float TrailPiece = 0.4f;   ///< the length of one piece of a mark (m)
+constexpr float TrailBreak = 3.0f;   ///< a vehicle farther than this from its mark's end has been moved (m)
+
+/**
+ * @brief The next piece of a sliding vehicle's mark. The pieces are of one length whatever the frame rate: call it
+ *        until it returns false.
+ * @param[in,out] last   where the mark ends; moved on by one piece
+ * @param[in]     s      where the vehicle is, along the road
+ * @param[in]     x      and across it
+ * @param[in]     yaw    how it is turned
+ * @param[in]     piece  the length of a piece (m)
+ * @param[out]    from   where the piece begins (it ends at last)
+ * @return true if there is a piece to draw
+ */
+bool trailNext( TrailMark &last, double s, float x, float yaw, float piece, TrailMark &from );
+
 /** @brief One traffic vehicle. */
 struct TrafficCar
 {
@@ -155,6 +180,7 @@ struct TrafficCar
     float  m_rest = 0.0f;              ///< seconds it still stands before it drives on
     float  m_stun = 0.0f;              ///< seconds it brakes after a knock
     bool   m_blind = false;            ///< testing: it neither sees the player nor makes way
+    uint32_t m_trail = 0;              ///< the number its marks on the road go by (0: none yet)
 
     /**
      * @brief Its speed along the road.

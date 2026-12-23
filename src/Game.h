@@ -198,8 +198,15 @@ struct ReplayFrame
         WreckE m_state = WreckE::DRIVES;   ///< what a hit has made of it
         bool   m_down = false;             ///< a two-wheeler without its rider
         bool   m_oncoming = false;         ///< comes the other way
-        float  m_slide = 0.0f;             ///< how fast a fallen two-wheeler slides (its sparks)
         float  m_damage = 0.0f;            ///< how badly it was hit (its smoke)
+    };
+    /** @brief What a vehicle that was hit needs besides, for its marks, sparks and smoke. */
+    struct Slide
+    {
+        size_t   m_other;   ///< which of m_traffic
+        float    m_speed;   ///< its speed along its way
+        float    m_vx;      ///< and across the road
+        uint32_t m_trail;   ///< TrafficCar::m_trail
     };
     float              m_t = 0;              ///< race time
     double             m_s = 0;              ///< the player's distance
@@ -214,6 +221,7 @@ struct ReplayFrame
     bool               m_airborne = false;   ///< over a crest
     bool               m_boost = false;      ///< boosting
     std::vector<Other> m_traffic;            ///< the traffic around
+    std::vector<Slide> m_slides;             ///< of those, the ones that do not drive
     std::vector<Other> m_rivals;             ///< the rivals
     std::vector<Rider>  m_riders;            ///< riders off their two-wheelers
     std::vector<Debris> m_debris;            ///< pieces off a crash
@@ -1032,6 +1040,8 @@ private:
     std::deque<SkidMark> m_skids;                 ///< the tyres' marks, oldest first
     Vec3d                m_skidLast[2];           ///< where each rear tyre's mark last ended
     bool                 m_skidOn[2] = {};        ///< whether it is leaving one
+    std::map<uint32_t, TrailMark> m_trails;       ///< where the marks of what slides last ended (TrafficCar::m_trail)
+    uint32_t             m_trailCount = 0;        ///< the last number given to one of them
     /** @brief A sound to play a moment from now (a horn's second note, an answer, a bell's next stroke). */
     struct Pending
     {

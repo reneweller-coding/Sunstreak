@@ -3794,6 +3794,102 @@ int main()
         }
     }
 
+    {   // Round a wreck on three lanes: one change out of the blocked lane and past without a touch; with every lane
+        // blocked a stop behind. What was hit is off its call.
+        int three = -1;
+        for ( int i = 0; i < biomeCount() && three < 0; ++i )
+            if ( biomeDef( static_cast<BiomeE>( i ) ).m_lanes == 3 ) three = i;
+        TrackParams p;
+        p.m_biome = three;
+        Track road( 5, p );
+        road.generateTo( 6000.0 );
+        double from = 500.0;
+        for ( double s = from; s < from + 500.0 && s < 5000.0; s += SegmentLength )
+        {
+            const Segment &g = road.segment( static_cast<long>( s / SegmentLength ) );
+            if ( g.m_lanes != 3 || g.m_blockedLanes || ( g.m_flags & SEG_FORK ) ) from = s + SegmentLength;
+        }
+        check( three >= 0 && from < 4000.0, "a straight three-lane road for the wreck" );
+        Models models;   // no meshes: sizes and masses only
+        models.m_traffic.resize( 1 );
+        models.m_traffic[0].m_length = 4.6f;
+        models.m_traffic[0].m_width = 1.76f;
+        for ( int scene = 0; scene < 3; ++scene )   // the wreck in one edge lane, in the other, in all three
+        {
+            const Segment &seg = road.segment( static_cast<long>( from / SegmentLength ) );
+            const int      lane = scene == 1 ? 2 : 0;
+            Traffic        traffic;
+            traffic.reset( 3, from );
+            traffic.m_density = 0.0f;
+            PlayerCar me;
+            me.reset( carSpec( 0 ), from, 40.0f, road );
+            me.m_x = 40.0f;
+            TrafficCar wreck;
+            wreck.m_length = 4.6f;
+            wreck.m_width = 1.76f;
+            wreck.m_s = from + 160.0;
+            wreck.m_state = WreckE::RESTS;
+            wreck.m_damage = 1.0f;
+            wreck.m_siren = 1;
+            for ( int l = 0; l < 3; ++l )
+                if ( l == lane || scene == 2 )
+                {
+                    wreck.m_lane = l;
+                    wreck.m_x = laneCenter( l, 3, seg.m_halfWidth );
+                    traffic.m_cars.push_back( wreck );
+                }
+            TrafficCar car = wreck;
+            car.m_state = WreckE::DRIVES;
+            car.m_damage = 0.0f;
+            car.m_siren = 0;
+            car.m_s = from + 60.0;
+            car.m_lane = lane;
+            car.m_x = laneCenter( lane, 3, seg.m_halfWidth );
+            car.m_speed = car.m_cruise = 80.0f / 3.6f;
+            traffic.m_cars.push_back( car );
+            const size_t count = traffic.m_cars.size();
+            int          changes = 0, was = lane;
+            bool         touched = false;
+            for ( int k = 0; k < 120 * 10 && traffic.m_cars.size() == count; ++k )
+            {
+                TrafficEvents ev;
+                traffic.update( 1.0f / 120.0f, road, me, models, ev );
+                touched = touched || !ev.m_crashes.empty();
+                changes += traffic.m_cars.back().m_lane != was ? 1 : 0;
+                was = traffic.m_cars.back().m_lane;
+            }
+            const TrafficCar &after = traffic.m_cars.back();
+            std::printf( "      wreck %d: %d lane changes, the car %.1f m past it at %.1f m/s\n", scene, changes,
+                         after.m_s - wreck.m_s, after.m_speed );
+            if ( scene < 2 )
+                check( changes == 1 && !touched && after.m_s > wreck.m_s + 20.0,
+                       "a car changes lanes once and passes a wreck without touching it" );
+            else
+                check( changes == 0 && !touched && after.m_speed < 0.5f && after.m_s < wreck.m_s - 4.6,
+                       "with every lane blocked it stops behind" );
+            check( traffic.m_cars.front().m_siren == 0, "what was hit has no siren" );
+        }
+    }
+
+    {   // A sliding vehicle's mark has as many pieces at any frame rate.
+        int pieces[3] = {};
+        for ( int rate = 0; rate < 3; ++rate )
+        {
+            const int fps = rate == 0 ? 30 : rate == 1 ? 60 : 240;
+            TrailMark last, begin;
+            for ( int k = 0; k <= 3 * fps; ++k )
+            {
+                const float time = static_cast<float>( k ) / static_cast<float>( fps );
+                const float way = 20.0f * time - 3.0f * time * time;   // slowing from 20 m/s
+                while ( trailNext( last, static_cast<double>( way ), 0.1f * way, 0.0f, TrailPiece, begin ) )
+                    ++pieces[rate];
+            }
+        }
+        std::printf( "      mark pieces at 30, 60, 240 frames: %d %d %d\n", pieces[0], pieces[1], pieces[2] );
+        check( pieces[0] > 70 && pieces[0] == pieces[1] && pieces[1] == pieces[2],
+               "marks do not depend on the frame rate" );
+    }
+
     {   // How far what was hit slides: two-wheelers and their riders come to rest soon, a car within a short way.
         TrackParams p;
         p.m_biome = biomeId( "ROUTE_66" );
