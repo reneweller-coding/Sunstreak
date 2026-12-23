@@ -60,6 +60,7 @@ shape BIOGAS_PLANT
 shape COMBINE_HARVESTER
     home GERMANY, FRANCE, POLAND, ENGLAND, CZECHIA, HUNGARY, UKRAINE, ROMANIA, DENMARK, USA:IOWA, USA:NEBRASKA, USA:NORTH DAKOTA, CANADA:SASKATCHEWAN, ARGENTINA:BUENOS AIRES, RUSSIA:SOUTHERN RUSSIA, KAZAKHSTAN, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:SOUTH AUSTRALIA | 0.004 6 60 | country
     # A combine harvester at work in the wheat: a big green machine with its wide reel cutting a swathe, the grain pipe folded at its side.
+    vehicle
     box 0 0.35 0 6 0.35 8 D8B860
     box 0 2.2 0 1.5 1.3 2.2 3A8A3A
     box 0 3.6 1.5 0.9 0.6 0.8 3A8A3A

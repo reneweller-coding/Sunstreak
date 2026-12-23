@@ -27,7 +27,7 @@ constexpr Color TailCol{ 255, 24, 24, 255 };     ///< tail lights
 constexpr Mat   Paint{ 0.0f, 0.55f };            ///< car paint
 constexpr Mat   Glass{ 0.0f, 0.95f };            ///< windows
 constexpr Mat   Chrome{ 0.0f, 0.75f };           ///< rims, rails
-constexpr Mat   Dull{ 0.0f, 0.1f };              ///< rubber and plastic
+constexpr Mat   Dull{ 0.0f, 0.05f };             ///< rubber and plastic (below the gloss the shader takes for road)
 constexpr float CapDepth = 0.045f;               ///< how far the rounded nose and tail reach beyond the last section
 
 /** @brief A curve through points that never overshoots them (monotone cubic, Fritsch and Carlson). */
@@ -245,6 +245,16 @@ void endPatch( MeshBuilder &mb, const Body &body, int end, Vector2 c, Vector2 ha
 }
 
 /**
+ * @brief Whether the greenhouse reaches to the tail (a hatchback, a van), so that both run into each other there.
+ * @param[in] shape  the outline
+ * @return it does
+ */
+bool flushTail( const CarShape &shape )
+{
+    return !shape.m_dome && shape.m_cabin.size() >= 4 && shape.m_cabin[0].m_z - shape.m_body.front().m_z < 0.25f;
+}
+
+/**
  * @brief The body: resampled, swept, its arches cut in, its nose and tail rounded.
  * @param[out] mb     where the triangles go
  * @param[in]  shape  the outline
@@ -263,6 +273,7 @@ Body buildBody( MeshBuilder &mb, const CarShape &shape, Color paint, const Dress
     body.m_z0 = z.front();
     body.m_z1 = z.back();
     const float lo = body.m_z0 + CapDepth, hi = body.m_z1 - CapDepth, ra = shape.m_wheelR + shape.m_archGap;
+    const bool  flush = flushTail( shape );
     // Where the sections lie: close together at the ends and round the wheels, filled up between.
     std::vector<float> want{ lo, hi };
     if ( cut.m_far )
@@ -272,13 +283,15 @@ Body buildBody( MeshBuilder &mb, const CarShape &shape, Color paint, const Dress
     }
     else
     {
-        for ( float d : { 0.05f, 0.13f, 0.27f } ) want.insert( want.end(), { lo + d, hi - d } );
+        const bool parked = cut.m_wheel <= 1;
+        for ( float d : { 0.05f, 0.13f, 0.27f } )
+            if ( !parked ) want.insert( want.end(), { lo + d, hi - d } );
         for ( float w : { shape.m_wheelFront, shape.m_wheelRear } )
         {
             const int steps = cut.m_wheel >= 3 ? 8 : cut.m_wheel == 2 ? 5 : 3;
             for ( int i = 0; i <= steps; ++i )
                 want.push_back( w - ra * std::cos( PI * static_cast<float>( i ) / static_cast<float>( steps ) ) );
-            want.insert( want.end(), { w - ra - 0.025f, w + ra + 0.025f } );
+            if ( !parked ) want.insert( want.end(), { w - ra - 0.025f, w + ra + 0.025f } );
         }
     }
     // The arches' own places come last in the list but must win: take them first.
@@ -309,9 +322,16 @@ Body buildBody( MeshBuilder &mb, const CarShape &shape, Color paint, const Dress
         const float u = clampf( d / 0.3f, 0.0f, 1.0f );
         const float e = std::sqrt( std::max( 0.0f, 1.0f - ( 1.0f - u ) * ( 1.0f - u ) ) );
         const float cy = ( b + t ) * 0.5f;
-        w *= 0.84f + 0.16f * e;
-        t = cy + ( t - cy ) * ( 0.78f + 0.22f * e );
+        // Where the tailgate stands on the body, the tail keeps its width and height: one surface with it.
+        const bool stays = flush && at < 0.0f;
+        // The nose is drawn in less than the tail: the indicators stand at its corners.
+        const float full = at < 0.0f ? 0.0f : 0.5f;
+        w *= stays ? 0.97f + 0.03f * e : lerpf( 0.9f, 1.0f, full * 0.6f + ( 1.0f - full * 0.6f ) * e );
+        if ( !stays ) t = cy + ( t - cy ) * lerpf( 0.8f, 1.0f, full + ( 1.0f - full ) * e );
         b = cy + ( b - cy ) * ( 0.8f + 0.2f * e );
+        // Below such a greenhouse the shoulders are squared out to meet it.
+        const float square =
+            flush ? 1.0f - clampf( ( at - shape.m_cabin[3].m_z + 0.1f ) / 0.3f, 0.0f, 1.0f ) : 0.0f;
         // The arch over a wheel here, and the fender over it.
         float arch = -1.0f, fender = -1.0f;
         for ( float wheel : { shape.m_wheelFront, shape.m_wheelRear } )
@@ -319,12 +339,18 @@ Body buildBody( MeshBuilder &mb, const CarShape &shape, Color paint, const Dress
             const float dz = std::abs( at - wheel );
             if ( dz <= ra + 0.001f ) arch = shape.m_wheelR + std::sqrt( std::max( 0.0f, ra * ra - dz * dz ) );
             const float past = std::max( 0.0f, dz - 0.14f );
-            fender = std::max( fender, shape.m_wheelR + ra + 0.045f - 1.4f * past * past );
+            if ( !shape.m_dome ) fender = std::max( fender, shape.m_wheelR + ra + 0.045f - 1.4f * past * past );
         }
         std::vector<Vector3> row;
         for ( int k = 0; k < half; ++k )
         {
-            Vector3 p = { tx[k] * w, b + ty[k] * ( t - b ), at };
+            float x = tx[k];
+            if ( square > 0.0f && k + 1 < half && k >= ( cut.m_far ? 3 : 6 ) )
+            {
+                static const float out[4] = { 0.998f, 0.993f, 0.985f, 0.965f };
+                x = lerpf( x, cut.m_far ? 0.98f : out[std::min( k - 6, 3 )], square );
+            }
+            Vector3 p = { x * w, b + ty[k] * ( t - b ), at };
             if ( k > 0 && k + 1 < half )
             {
                 if ( arch > 0.0f && p.y < arch )
@@ -344,18 +370,24 @@ Body buildBody( MeshBuilder &mb, const CarShape &shape, Color paint, const Dress
         grid.m_p.push_back( std::move( row ) );
     }
 
+    // The columns the surface is built of: a parked car leaves out every other one.
+    std::vector<int> cols;
+    for ( int k = 0; k < half; ++k )
+        if ( cut.m_far || cut.m_wheel > 1 || k <= 1 || k == 3 || k == 5 || k == 7 || k == 8 || k + 1 == half )
+            cols.push_back( k );
     const size_t first = mb.vertexCount();
     for ( float side : { -1.0f, 1.0f } )
         for ( size_t i = 0; i + 1 < grid.m_p.size(); ++i )
-            for ( int k = 0; k + 1 < half; ++k )
+            for ( size_t j = 0; j + 1 < cols.size(); ++j )
             {
+                const int k = cols[j], next = cols[j + 1];
                 auto p = [&]( size_t r, int c )
                 { return Vector3{ grid.m_p[r][c].x * side, grid.m_p[r][c].y, grid.m_p[r][c].z }; };
                 const bool  under = k == 0;
                 const bool  dark = cut.m_far ? false : k == 1 || k == 2 || ( shape.m_rally && k == 3 );
                 const bool  two = dress.m_decal == 4 && k < ( cut.m_far ? 2 : 5 );
                 const Color c = under ? Under : dark ? Trim : two ? dress.m_decalColor : paint;
-                mb.quad( p( i, k ), p( i, k + 1 ), p( i + 1, k + 1 ), p( i + 1, k ), c, under || dark ? Dull : Paint );
+                mb.quad( p( i, k ), p( i, next ), p( i + 1, next ), p( i + 1, k ), c, under || dark ? Dull : Paint );
             }
     // Nose and tail: the last section drawn in, ring by ring.
     for ( int end = 0; end < 2; ++end )
@@ -372,44 +404,36 @@ Body buildBody( MeshBuilder &mb, const CarShape &shape, Color paint, const Dress
         const float depth[3] = { CapDepth, 0.015f, 0.0f };
         const float dir = end ? 1.0f : -1.0f, zEnd = end ? body.m_z1 : body.m_z0;
         for ( float side : { -1.0f, 1.0f } )
-            for ( int k = 0; k + 1 < half; ++k )
+            for ( size_t j = 0; j + 1 < cols.size(); ++j )
             {
+                const int k = cols[j], next = cols[j + 1];
                 auto p = [&]( int ring, int c )
                 {
                     return Vector3{ r[c].x * scale[ring] * side, cy + ( r[c].y - cy ) * scale[ring],
                                     zEnd - dir * depth[ring] };
                 };
-                const bool  low = ( r[k].y + r[k + 1].y ) * 0.5f < cy - body.m_hh[end] * 0.55f;
+                const bool  low = ( r[k].y + r[next].y ) * 0.5f < cy - body.m_hh[end] * 0.55f;
                 const Color c = low ? Trim : paint;
                 const Mat   m = low ? Dull : Paint;
                 if ( cut.m_far )
                 {
-                    mb.tri( p( 0, k ), p( 0, k + 1 ), Vector3{ 0, cy, zEnd }, c, m );
+                    mb.tri( p( 0, k ), p( 0, next ), Vector3{ 0, cy, zEnd }, c, m );
                     continue;
                 }
                 if ( cut.m_wheel <= 1 )
                 {
-                    mb.quad( p( 0, k ), p( 0, k + 1 ), p( 1, k + 1 ), p( 1, k ), c, m );
-                    mb.tri( p( 1, k ), p( 1, k + 1 ), Vector3{ 0, cy, zEnd - dir * 0.008f }, c, m );
+                    mb.quad( p( 0, k ), p( 0, next ), p( 1, next ), p( 1, k ), c, m );
+                    mb.tri( p( 1, k ), p( 1, next ), Vector3{ 0, cy, zEnd - dir * 0.008f }, c, m );
                     continue;
                 }
                 for ( int ring = 0; ring < 2; ++ring )
-                    mb.quad( p( ring, k ), p( ring, k + 1 ), p( ring + 1, k + 1 ), p( ring + 1, k ), c, m );
-                mb.tri( p( 2, k ), p( 2, k + 1 ), Vector3{ 0, cy, zEnd }, c, m );
+                    mb.quad( p( ring, k ), p( ring, next ), p( ring + 1, next ), p( ring + 1, k ), c, m );
+                mb.tri( p( 2, k ), p( 2, next ), Vector3{ 0, cy, zEnd }, c, m );
             }
     }
     mb.smoothNormals( first, 42.0f );
     return body;
 }
-
-/** @brief A cross-section of the greenhouse as it is sampled. */
-struct Slice
-{
-    CabinStation m_c;           ///< its sizes
-    bool         m_glassSide;   ///< the step after it is glazed at the side
-    bool         m_glassTop;    ///< and over the top
-    float        m_bow;         ///< how far its middle reaches forward (a curved windscreen)
-};
 
 /**
  * @brief Two cabin sections mixed.
@@ -424,8 +448,55 @@ CabinStation mixCabin( const CabinStation &a, const CabinStation &b, float t )
              lerpf( a.m_hwT, b.m_hwT, t ), lerpf( a.m_yT, b.m_yT, t ) };
 }
 
+/** @brief A cross-section of the greenhouse as it is sampled. */
+struct Slice
+{
+    CabinStation m_c;           ///< its sizes
+    bool         m_glassSide;   ///< the step after it is glazed at the side
+    bool         m_glassTop;    ///< and over the top
+    float        m_bow;         ///< how far its middle reaches forward (a curved windscreen)
+};
+
 /**
- * @brief The greenhouse: windows, body-coloured pillars a little proud of them, a domed roof, a curved windscreen.
+ * @brief The sections of a domed greenhouse: the roof one round arc from the tail to the windscreen.
+ * @param[in] base  its base height
+ * @param[in] far   the coarse ones
+ * @return the sections, rear to front
+ */
+std::vector<Slice> domeSlices( float base, bool far )
+{
+    // z, height 0..1, glass at the side and over the top in the step that follows, the windscreen's bow
+    struct Row
+    {
+        float m_z, m_h;
+        bool  m_side, m_top;
+        float m_bow;
+    };
+    static const Row fine[] = { { -1.66f, 0.0f, false, false, 0.0f },  { -1.48f, 0.40f, false, true, 0.0f },
+                                { -1.18f, 0.72f, false, false, 0.0f }, { -0.95f, 0.87f, true, false, 0.0f },
+                                { -0.48f, 0.98f, false, false, 0.0f }, { -0.38f, 0.99f, true, false, 0.0f },
+                                { -0.12f, 1.0f, true, false, 0.0f },   { 0.22f, 0.92f, true, true, 0.04f },
+                                { 0.46f, 0.76f, false, true, 0.05f },  { 0.66f, 0.45f, false, true, 0.06f },
+                                { 0.82f, 0.0f, false, false, 0.06f } };
+    static const Row coarse[] = { { -1.66f, 0.0f, false, true, 0.0f }, { -1.18f, 0.72f, false, false, 0.0f },
+                                  { -0.7f, 0.94f, true, false, 0.0f }, { -0.12f, 1.0f, true, true, 0.04f },
+                                  { 0.46f, 0.76f, false, true, 0.05f }, { 0.82f, 0.0f, false, false, 0.06f } };
+    std::vector<Slice> out;
+    auto               add = [&]( const Row &r )
+    {
+        const float round = std::sqrt( clampf( r.m_h, 0.0f, 1.0f ) );
+        out.push_back( { { r.m_z, 0.62f, base, 0.62f - 0.19f * round, base + 0.6f * r.m_h }, r.m_side, r.m_top,
+                         r.m_bow } );
+    };
+    if ( far )
+        for ( const Row &r : coarse ) add( r );
+    else
+        for ( const Row &r : fine ) add( r );
+    return out;
+}
+
+/**
+ * @brief The greenhouse: windows and body-coloured pillars in one surface, a domed roof, a curved windscreen.
  * @param[out] mb     where the triangles go
  * @param[in]  shape  the outline
  * @param[in]  paint  the greenhouse's colour
@@ -436,10 +507,24 @@ Grid buildCabin( MeshBuilder &mb, const CarShape &shape, Color paint, const Cut 
 {
     Grid grid;
     if ( shape.m_cabin.size() < 4 ) return grid;
-    const CabinStation &a = shape.m_cabin[0], &b = shape.m_cabin[1], &c = shape.m_cabin[2], &d = shape.m_cabin[3];
+    CabinStation a = shape.m_cabin[0], b = shape.m_cabin[1];
+    const CabinStation &c = shape.m_cabin[2], &d = shape.m_cabin[3];
+    if ( flushTail( shape ) )
+    {   // The rear wall stands on the rim of the body's rounded end.
+        std::vector<float> z, top;
+        for ( const Station &s : shape.m_body ) z.push_back( s.m_z ), top.push_back( s.m_yt );
+        const float rim = shape.m_body.front().m_z + CapDepth;
+        a.m_z = rim;
+        a.m_yB = a.m_yT = Curve( z, top ).at( rim );
+        a.m_hwB = a.m_hwT = std::min( a.m_hwB, shape.m_body.front().m_hw * 0.96f );
+        b.m_z = std::max( b.m_z, rim + 0.04f );
+        b.m_yB = std::min( b.m_yB, a.m_yB );
+    }
     const bool          all = shape.m_sideGlass;
     std::vector<Slice>  slices;
-    if ( cut.m_far )
+    if ( shape.m_dome )
+        slices = domeSlices( a.m_yB, cut.m_far || cut.m_wheel < 2 );
+    else if ( cut.m_far || cut.m_wheel <= 1 )
         slices = {
             { a, false, true, 0.0f }, { b, all, false, 0.0f }, { c, true, true, 0.04f }, { d, false, false, 0.06f }
         };
@@ -455,8 +540,9 @@ Grid buildCabin( MeshBuilder &mb, const CarShape &shape, Color paint, const Cut 
                    { ab, false, true, 0.0f },
                    { corner( ab, b, ba ), all, false, 0.0f },
                    { ba, all, false, 0.0f },
-                   { mixCabin( b, c, 0.46f ), false, false, 0.0f },
-                   { mixCabin( b, c, 0.53f ), all, false, 0.0f },
+                   // The pillar: in the middle, or far back with two doors (a small window, then the long one).
+                   { mixCabin( b, c, shape.m_twoDoor ? 0.2f : 0.46f ), false, false, 0.0f },
+                   { mixCabin( b, c, shape.m_twoDoor ? 0.28f : 0.53f ), all, false, 0.0f },
                    { bc, true, false, 0.0f },
                    { corner( bc, c, cd ), true, true, 0.035f },
                    { cd, true, true, 0.055f },
@@ -500,10 +586,8 @@ Grid buildCabin( MeshBuilder &mb, const CarShape &shape, Color paint, const Cut 
                 const bool  top = cut.m_far ? k >= 2 : k >= 4;
                 const bool  glass = ( flank && slices[i].m_glassSide ) || ( top && slices[i].m_glassTop );
                 const Color col = glass ? GlassCol : belt && all ? Trim : paint;
-                // Pillars and roof rails stand a little proud of the glass beside them.
-                const float proud = !glass && !top && !belt && !cut.m_far ? 0.007f : 0.0f;
-                auto        p = [&]( size_t r, int n )
-                { return Vector3{ ( grid.m_p[r][n].x + proud ) * side, grid.m_p[r][n].y, grid.m_p[r][n].z }; };
+                auto p = [&]( size_t r, int n )
+                { return Vector3{ grid.m_p[r][n].x * side, grid.m_p[r][n].y, grid.m_p[r][n].z }; };
                 mb.quad( p( i, k ), p( i, k + 1 ), p( i + 1, k + 1 ), p( i + 1, k ), col, glass ? Glass : Paint );
             }
     mb.smoothNormals( first, 45.0f );
@@ -555,7 +639,73 @@ void flankDisc( MeshBuilder &mb, const Body &body, Vector2 c, float side, float 
 }
 
 /**
- * @brief Head and tail lights with their surrounds, the grille, the diffuser and the exhausts.
+ * @brief A lamp or a grille on the nose or the tail: rings from its middle outward, each lying on the surface, so
+ *        that nothing of a large one sinks into it.
+ * @param[out] mb     where the triangles go
+ * @param[in]  body   the body
+ * @param[in]  end    0 the tail, 1 the nose
+ * @param[in]  c      its centre (x, y)
+ * @param[in]  half   half its size
+ * @param[in]  round  1 an ellipse, less squarer
+ * @param[in]  inner  where its first ring starts, 0 a disc .. near 1 a thin surround
+ * @param[in]  lift   how far off the surface
+ * @param[in]  col    its colour
+ * @param[in]  mat    its material
+ * @param[in]  n      points round it
+ */
+void capPatch( MeshBuilder &mb, const Body &body, int end, Vector2 c, Vector2 half, float round, float inner,
+               float lift, Color col, Mat mat, int n )
+{
+    const float dir = end ? 1.0f : -1.0f;
+    auto        p = [&]( int i, float s )
+    {
+        const float a = Tau * ( static_cast<float>( i % n ) + 0.5f ) / static_cast<float>( n );
+        const float cs = std::cos( a ), sn = std::sin( a );
+        const float x = c.x + s * half.x * std::copysign( std::pow( std::abs( cs ), round ), cs ),
+                    y = c.y + s * half.y * std::copysign( std::pow( std::abs( sn ), round ), sn );
+        return Vector3{ x, y, body.capZ( end, x, y ) + dir * lift };
+    };
+    const float mid = inner > 0.0f ? inner : 0.6f;
+    for ( int i = 0; i < n; ++i )
+    {
+        if ( inner <= 0.0f )
+        {
+            const Vector3 o = { c.x, c.y, body.capZ( end, c.x, c.y ) + dir * lift };
+            mb.tri( o, p( i, mid ), p( i + 1, mid ), col, mat );
+        }
+        mb.quad( p( i, mid ), p( i, 1.0f ), p( i + 1, 1.0f ), p( i + 1, mid ), col, mat );
+    }
+}
+
+/**
+ * @brief A strip across the nose or the tail: the bumper's line.
+ * @param[out] mb    where the triangles go
+ * @param[in]  body  the body
+ * @param[in]  end   0 the tail, 1 the nose
+ * @param[in]  half  half its length
+ * @param[in]  y     its middle
+ * @param[in]  hh    half its height
+ * @param[in]  lift  how far off the surface
+ * @param[in]  col   its colour
+ * @param[in]  mat   its material
+ */
+void capStrip( MeshBuilder &mb, const Body &body, int end, float half, float y, float hh, float lift, Color col,
+               Mat mat )
+{
+    const float dir = end ? 1.0f : -1.0f;
+    auto        p = [&]( float x, float at )
+    { return Vector3{ x, at, body.capZ( end, x, at ) + dir * lift }; };
+    constexpr int Steps = 8;
+    for ( int i = 0; i < Steps; ++i )
+    {
+        const float a = half * ( 2.0f * static_cast<float>( i ) / Steps - 1.0f ),
+                    b = half * ( 2.0f * static_cast<float>( i + 1 ) / Steps - 1.0f );
+        mb.quad( p( a, y - hh ), p( b, y - hh ), p( b, y + hh ), p( a, y + hh ), col, mat );
+    }
+}
+
+/**
+ * @brief Head and tail lights with their surrounds, the grille, the bumpers' lines, the diffuser and the exhausts.
  * @param[out] mb     where the triangles go
  * @param[in]  body   the body
  * @param[in]  shape  the outline
@@ -563,57 +713,159 @@ void flankDisc( MeshBuilder &mb, const Body &body, Vector2 c, float side, float 
  */
 void buildLamps( MeshBuilder &mb, const Body &body, const CarShape &shape, const Cut &cut )
 {
-    const int   n = cut.m_far ? 4 : cut.m_wheel >= 3 ? 14 : cut.m_wheel == 2 ? 10 : 6;
-    const float square = shape.m_roundLamps ? 1.0f : 0.45f;
+    const int n = cut.m_far ? 4 : cut.m_wheel >= 3 ? 14 : cut.m_wheel == 2 ? 9 : 6;
+    float     headX = 0.0f;
+    float     headW = 0.0f;
     for ( int end = 0; end < 2; ++end )
     {
         const float hw = body.m_hw[end], hh = body.m_hh[end], cy = body.m_cy[end];
         const bool  front = end == 1;
         const Color col = front ? HeadCol : TailCol;
         const Mat   mat = front ? Mat{ 0.7f, 0.3f } : Mat{ 0.5f, 0.3f };
-        Vector2     half = front ? Vector2{ 0.17f * hw, 0.24f * hh } : Vector2{ 0.18f * hw, 0.22f * hh };
-        float       x = front ? 0.6f * hw : 0.64f * hw;
-        const float y = front ? cy + 0.16f * hh : cy + 0.26f * hh;
-        if ( shape.m_roundLamps ) half = Vector2{ 0.3f * hh + 0.02f, 0.3f * hh + 0.02f };
-        if ( !shape.m_sideGlass ) half = front ? Vector2{ 0.16f * hw, 0.2f * hh } : Vector2{ 0.09f * hw, 0.5f * hh };
-        if ( !shape.m_sideGlass && !front ) x = 0.76f * hw;
-        for ( float side : { -1.0f, 1.0f } )
+        const LampE style = front ? shape.m_head : shape.m_tail;
+        Vector2     half{ 0.27f * hw, std::max( 0.065f, 0.4f * hh ) };
+        float       x = 0.66f * hw, y = cy + ( front ? 0.22f : 0.26f ) * hh, square = 0.4f;
+        switch ( style )
         {
-            if ( cut.m_wheel >= 2 )
-                endPatch( mb, body, end, Vector2{ side * x, y }, Vector2{ half.x + 0.022f, half.y + 0.018f }, square,
-                          0.008f, Trim, Chrome, n );
-            endPatch( mb, body, end, Vector2{ side * x, y }, half, square, cut.m_far ? 0.02f : 0.016f, col, mat, n );
+        case LampE::WIDE: break;
+        case LampE::SLIM: half = { 0.32f * hw, std::max( 0.04f, 0.22f * hh ) }, square = 0.7f; break;
+        case LampE::ROUND:
+            half.x = half.y = std::max( 0.085f, std::min( 0.22f * hw, 0.5f * hh ) ), square = 1.0f;
+            break;
+        case LampE::TALL:
+            half = { 0.13f * hw, std::max( 0.09f, 0.55f * hh ) }, x = 0.8f * hw, y = cy + 0.15f * hh;
+            break;
+        case LampE::TWIN:
+            half.x = half.y = std::max( 0.06f, std::min( 0.13f * hw, 0.36f * hh ) ), square = 1.0f;
+            break;
         }
-        if ( cut.m_far ) continue;
+        if ( front ) headX = x, headW = half.x;
+        for ( float side : { -1.0f, 1.0f } )
+            for ( int k = 0; k < ( style == LampE::TWIN ? 2 : 1 ); ++k )
+            {
+                const float   at = style == LampE::TWIN ? x + ( k ? -1.1f : 1.1f ) * half.x : x;
+                const Vector2 c{ side * at, y };
+                if ( cut.m_wheel >= 2 )
+                    capPatch( mb, body, end, c, { half.x + 0.02f, half.y + 0.016f }, square, 0.8f, 0.012f, Trim,
+                              Chrome, n );
+                if ( cut.m_wheel <= 1 )
+                    endPatch( mb, body, end, c, half, square, 0.02f, col, mat, n );
+                else
+                    capPatch( mb, body, end, c, half, square, 0.0f, 0.02f, col, mat, n );
+            }
+        if ( cut.m_wheel <= 1 ) continue;
+        // The bumper's line under the lamps.
+        capStrip( mb, body, end, 0.94f * hw, cy - 0.27f * hh, 0.016f, 0.014f, Trim, Chrome );
         if ( front )
         {
-            // The grille and the air inlet under it.
-            endPatch( mb, body, 1, Vector2{ 0.0f, cy + 0.12f * hh },
-                      Vector2{ 0.3f * hw, shape.m_grille * 0.28f * hh + 0.01f }, shape.m_roundLamps ? 0.8f : 0.3f,
-                      0.01f, Under, Chrome, n );
-            endPatch( mb, body, 1, Vector2{ 0.0f, cy - 0.5f * hh }, Vector2{ 0.6f * hw, 0.2f * hh }, 0.3f, 0.012f,
-                      Under, Dull, n );
+            const float room = headX - headW - 0.035f;
+            const float wide = std::min( room, 0.42f * hw );
+            if ( shape.m_grille > 0.0f && wide > 0.06f )
+            {
+                const float tall = std::max( 0.03f, ( 0.16f + 0.26f * shape.m_grille ) * hh );
+                const float gy = cy + 0.16f * hh;
+                capPatch( mb, body, 1, { 0.0f, gy }, { wide, tall }, 0.35f, 0.0f, 0.016f, Under, Dull, n );
+                if ( cut.m_wheel >= 2 )
+                    for ( float bar : { -0.35f, 0.35f } )
+                        capStrip( mb, body, 1, wide * 0.9f, gy + bar * tall, 0.006f, 0.024f,
+                                  Color{ 170, 172, 178, 255 }, Chrome );
+            }
+            // The air inlet low down.
+            capPatch( mb, body, 1, { 0.0f, cy - 0.6f * hh }, { 0.58f * hw, 0.22f * hh }, 0.3f, 0.0f, 0.014f, Under,
+                      Dull, n );
         }
         else if ( cut.m_wheel >= 2 )
         {
             if ( shape.m_rearBar )
-                endPatch( mb, body, 0, Vector2{ 0.0f, y }, Vector2{ 0.5f * hw, 0.06f * hh }, 0.25f, 0.012f, TailCol,
-                          Mat{ 0.4f, 0.3f }, n );
+                capStrip( mb, body, 0, 0.5f * hw, y, 0.022f, 0.022f, TailCol, Mat{ 0.4f, 0.3f } );
             // A dark diffuser with its fins, and two exhaust tips.
-            endPatch( mb, body, 0, Vector2{ 0.0f, cy - 0.56f * hh }, Vector2{ 0.66f * hw, 0.27f * hh }, 0.3f, 0.012f,
-                      Under, Dull, n );
+            capPatch( mb, body, 0, { 0.0f, cy - 0.6f * hh }, { 0.66f * hw, 0.27f * hh }, 0.3f, 0.0f, 0.012f, Under,
+                      Dull, n );
             for ( float side : { -1.0f, 1.0f } )
             {
-                const float   ex = side * 0.42f * hw, ey = cy - 0.56f * hh;
-                const Vector3 in = { ex, ey, body.m_z0 + 0.12f }, out = { ex, ey, body.m_z0 - 0.035f };
+                const float   ex = side * 0.4f, ey = clampf( cy - 0.56f * hh, 0.35f, 0.4f );
+                const Vector3 in = { ex, ey, body.m_z0 + 0.12f }, out = { ex, ey, body.m_z0 - 0.055f };
                 mb.limb( in, out, 0.05f, 0.055f, cut.m_wheel >= 3 ? 12 : 8, Color{ 150, 152, 158, 255 }, Chrome, 0 );
-                mb.limb( Vector3{ ex, ey, body.m_z0 - 0.035f }, Vector3{ ex, ey, body.m_z0 - 0.037f }, 0.038f, 0.038f,
-                         8, Under, Dull, 0 );
-                mb.box( Vector3{ side * 0.16f * hw, cy - 0.66f * hh, body.m_z0 + 0.01f },
+                mb.limb( out, Vector3{ ex, ey, out.z - 0.002f }, 0.038f, 0.038f, 8, Under, Dull, 0 );
+                mb.box( Vector3{ side * 0.16f * hw, cy - 0.68f * hh, body.m_z0 + 0.01f },
                         Vector3{ 0.008f, 0.12f * hh, 0.03f }, Trim );
             }
         }
     }
+}
+
+/**
+ * @brief The wings of a domed little car, standing out over its wheels, its running boards, and the pods of its
+ *        lamps and its bumpers.
+ * @param[out] mb     where the triangles go
+ * @param[in]  shape  the outline
+ * @param[in]  paint  their colour
+ * @param[in]  cut    the detail
+ */
+void buildWings( MeshBuilder &mb, const CarShape &shape, Color paint, const Cut &cut )
+{
+    const float ri = shape.m_wheelR + 0.045f, ro = shape.m_wheelR + 0.17f;
+    const bool  coarse = cut.m_far || cut.m_wheel < 2;
+    const int   steps = cut.m_far ? 3 : coarse ? 5 : 8;
+    // The cross-section of a wing: across the car, and out from the axle.
+    const Vector2 full[6] = { { 0.54f, ri }, { 0.57f, ro - 0.04f }, { 0.66f, ro },
+                              { 0.74f, ro - 0.012f }, { 0.80f, ro - 0.06f }, { 0.81f, ri } };
+    const Vector2 few[4] = { { 0.54f, ri }, { 0.62f, ro }, { 0.76f, ro - 0.02f }, { 0.81f, ri } };
+    const Vector2 *cross = coarse ? few : full;
+    const int      m = coarse ? 4 : 6;
+    for ( float wheel : { shape.m_wheelFront, shape.m_wheelRear } )
+        for ( float side : { -1.0f, 1.0f } )
+        {
+            const size_t first = mb.vertexCount();
+            auto         p = [&]( int i, int k )
+            {
+                const float a = PI * ( -0.04f + 1.08f * static_cast<float>( i ) / static_cast<float>( steps ) );
+                return Vector3{ side * cross[k].x, shape.m_wheelR + std::sin( a ) * cross[k].y,
+                                wheel + std::cos( a ) * cross[k].y };
+            };
+            for ( int i = 0; i < steps; ++i )
+            {
+                for ( int k = 0; k + 1 < m; ++k ) mb.quad( p( i, k ), p( i, k + 1 ), p( i + 1, k + 1 ), p( i + 1, k ), paint, Paint );
+                mb.quad( p( i, m - 1 ), p( i, 0 ), p( i + 1, 0 ), p( i + 1, m - 1 ), Under, Dull );
+            }
+            for ( int i : { 0, steps } )
+                for ( int k = 1; k + 1 < m; ++k ) mb.tri( p( i, 0 ), p( i, k ), p( i, k + 1 ), paint, Paint );
+            mb.smoothNormals( first, 50.0f );
+        }
+    const float mid = ( shape.m_wheelFront + shape.m_wheelRear ) * 0.5f,
+                len = ( shape.m_wheelFront - shape.m_wheelRear ) * 0.5f - ro + 0.06f;
+    const float z0 = shape.m_body.front().m_z, z1 = shape.m_body.back().m_z;
+    if ( cut.m_far )
+    {   // From afar only the lamps.
+        for ( float side : { -1.0f, 1.0f } )
+        {
+            mb.box( { side * 0.56f, 0.66f, z1 - 0.2f }, { 0.08f, 0.08f, 0.2f }, HeadCol, Mat{ 0.7f, 0.3f } );
+            mb.box( { side * 0.55f, 0.69f, z0 + 0.2f }, { 0.06f, 0.08f, 0.2f }, TailCol, Mat{ 0.5f, 0.3f } );
+        }
+        return;
+    }
+    for ( float side : { -1.0f, 1.0f } )
+    {
+        const Vector3 board{ 0.13f, 0.035f, len };
+        if ( coarse )
+            mb.box( { side * 0.68f, 0.32f, mid }, board, paint, Paint );
+        else
+            mb.roundBox( { side * 0.68f, 0.32f, mid }, board, 0.025f, paint, Paint );
+        // The lamps in their pods, front and back.
+        for ( int end = 0; end < 2; ++end )
+        {
+            const float   dir = end ? 1.0f : -1.0f, tip = end ? z1 - 0.03f : z0 + 0.03f, y = end ? 0.66f : 0.69f;
+            const Vector3 lens{ side * ( end ? 0.57f : 0.55f ), y, tip };
+            mb.limb( { side * 0.64f, y + 0.02f, tip - dir * 0.42f }, { lens.x, y, tip - dir * 0.02f }, 0.07f,
+                     end ? 0.11f : 0.08f, coarse ? 4 : 8, paint, Paint, 0 );
+            mb.ball( { lens.x, y, tip - dir * 0.01f }, { end ? 0.095f : 0.07f, end ? 0.095f : 0.09f, 0.04f },
+                     end ? HeadCol : TailCol, 0,
+                     end ? Mat{ 0.7f, 0.3f } : Mat{ 0.5f, 0.3f } );
+        }
+    }
+    if ( !cut.m_far )
+        for ( float z : { z0 + 0.035f, z1 - 0.035f } )
+            mb.limb( { -0.47f, 0.44f, z }, { 0.47f, 0.44f, z }, 0.035f, 0.035f, coarse ? 4 : 8, Color{ 170, 172, 178, 255 }, Chrome, 1 );
 }
 
 }   // namespace
@@ -625,10 +877,10 @@ Color paintShade( Color paint, float k )
     return scaleColor( paint, k );
 }
 
-void buildWheel( MeshBuilder &mb, float r, Color rims, int level, float width, int spokes )
+void buildWheel( MeshBuilder &mb, float r, Color rims, int level, float width, int spokes, int round )
 {
     const Color tyre{ 20, 20, 22, 255 };   // tagWheels() finds the wheels by it
-    const int   sides = level <= 0 ? 8 : level == 1 ? 12 : level == 2 ? 20 : 24;
+    const int   sides = round > 0 ? round : level <= 0 ? 8 : level == 1 ? 12 : level == 2 ? 20 : 24;
     const float w = width * 0.5f;
     auto        ring = [&]( float x, float rad, int i )
     {
@@ -707,10 +959,10 @@ void buildWheel( MeshBuilder &mb, float r, Color rims, int level, float width, i
     disc( w + 0.022f, r * 0.15f, 1.0f, rims, Chrome );
 }
 
-void placeWheel( MeshBuilder &mb, Vector3 at, float r, Color rims, int level, float width, int spokes )
+void placeWheel( MeshBuilder &mb, Vector3 at, float r, Color rims, int level, float width, int spokes, int round )
 {
     MeshBuilder wheel;
-    buildWheel( wheel, r, rims, level, width, spokes );
+    buildWheel( wheel, r, rims, level, width, spokes, round );
     const float side = at.x < 0.0f ? -1.0f : 1.0f;
     mb.appendBasis( wheel, Vector3{ side, 0, 0 }, Vector3{ 0, 1, 0 }, Vector3{ 0, 0, side }, at );
 }
@@ -726,7 +978,10 @@ void buildCar( MeshBuilder &mb, const CarShape &shape, Color paint, CarDetailE d
     const float    top = static_cast<float>( HalfNear - 1 );
     const bool     far = cut.m_far;
     const Station &mid = shape.m_body[shape.m_body.size() / 2];
-    buildLamps( mb, body, shape, cut );
+    if ( shape.m_dome )
+        buildWings( mb, shape, paint, cut );
+    else
+        buildLamps( mb, body, shape, cut );
     // The decals, cut from the surfaces themselves.
     if ( !far && dress.m_decal == 1 )
         for ( float side : { -1.0f, 1.0f } )
@@ -780,7 +1035,8 @@ void buildCar( MeshBuilder &mb, const CarShape &shape, Color paint, CarDetailE d
     {
         const CabinStation &d = shape.m_cabin[3];
         const float         doorFront = d.m_z - 0.14f;
-        const float doorRear = lerpf( shape.m_cabin[1].m_z, shape.m_cabin[2].m_z, shape.m_sideGlass ? 0.14f : 0.72f );
+        const float doorRear = lerpf( shape.m_cabin[1].m_z, shape.m_cabin[2].m_z,
+                                      shape.m_sideGlass ? ( shape.m_twoDoor ? 0.22f : 0.14f ) : 0.72f );
         for ( float side : { -1.0f, 1.0f } )
         {
             const Color seam = paintShade( paint, 0.45f );
@@ -800,7 +1056,7 @@ void buildCar( MeshBuilder &mb, const CarShape &shape, Color paint, CarDetailE d
                          shape.m_wheelRear + shape.m_wheelR + 0.62f, 3.4f, 5.1f, 0.012f, Under, Dull );
     }
     // The arches' lips.
-    if ( cut.m_wheel >= 2 )
+    if ( cut.m_wheel >= 2 && !shape.m_dome )
         for ( float wheel : { shape.m_wheelFront, shape.m_wheelRear } )
         {
             const float ra = shape.m_wheelR + shape.m_archGap;
@@ -834,9 +1090,12 @@ void buildCar( MeshBuilder &mb, const CarShape &shape, Color paint, CarDetailE d
     if ( wheels )
         for ( float z : { shape.m_wheelFront, shape.m_wheelRear } )
             for ( float side : { -1.0f, 1.0f } )
-                placeWheel( mb, Vector3{ side * ( hw - 0.155f ), shape.m_wheelR, z }, shape.m_wheelR, dress.m_rims,
+                placeWheel( mb,
+                            Vector3{ side * ( shape.m_track > 0.0f ? shape.m_track : hw - 0.155f ), shape.m_wheelR, z }, shape.m_wheelR, dress.m_rims,
                             detail == CarDetailE::PARKED ? 0 : cut.m_wheel, 0.27f, shape.m_spokes );
     const Station &tail = shape.m_body.front();
+    if ( shape.m_rally && !far )   // the board the rear plate is screwed to, below the high tail
+        mb.box( Vector3{ 0.0f, 0.42f, tail.m_z + 0.075f }, Vector3{ 0.2f, 0.07f, 0.075f }, Trim );
     if ( shape.m_rally )
     {   // Mud flaps behind the wheels, a pod of lamps on the bonnet, a scoop on the roof.
         for ( float side : { -1.0f, 1.0f } )
@@ -909,6 +1168,7 @@ CarShape playerShape( int index )
         s.m_wing = 0.16f;
         s.m_intake = true;
         s.m_grille = 0.25f;
+        s.m_head = s.m_tail = LampE::SLIM;
         break;
     case 1:   // Small rounded coupe: round lamps, a smiling inlet.
         s.m_body = { { -1.9f, 0.82f, 0.28f, 0.84f }, { -1.4f, 0.86f, 0.22f, 0.86f }, { 0.0f, 0.86f, 0.22f, 0.80f },
@@ -920,7 +1180,8 @@ CarShape playerShape( int index )
         s.m_wheelFront = 1.25f;
         s.m_wheelRear = -1.2f;
         s.m_wheelR = 0.31f;
-        s.m_roundLamps = true;
+        s.m_head = s.m_tail = LampE::ROUND;
+        s.m_twoDoor = true;
         s.m_grille = 0.8f;
         break;
     case 3:   // Rally hatchback: high off the ground, a wing, flaps and lamps.
@@ -937,6 +1198,7 @@ CarShape playerShape( int index )
         s.m_rally = true;
         s.m_spokes = 6;
         s.m_grille = 0.9f;
+        s.m_head = LampE::TWIN;
         break;
     default:   // Low concept car with a canopy and a big wing: a light bar across the tail.
         s.m_body = { { -2.35f, 0.96f, 0.26f, 0.80f }, { -1.6f, 1.0f, 0.20f, 0.84f }, { -0.4f, 1.0f, 0.18f, 0.74f },
@@ -951,11 +1213,13 @@ CarShape playerShape( int index )
         s.m_archGap = 0.045f;
         s.m_wing = 0.3f;
         s.m_rearBar = true;
+        s.m_head = s.m_tail = LampE::SLIM;
         s.m_intake = true;
         s.m_spokes = 7;
         s.m_grille = 0.0f;
         break;
     }
+    s.m_body.front().m_z -= 0.05f;   // the tail where the car's length says it is
     return s;
 }
 
@@ -966,7 +1230,7 @@ CarShape hatchShape()
                  { -1.7f, 0.86f, 0.25f, 1.0f },
                  { 1.2f, 0.86f, 0.25f, 0.92f },
                  { 1.85f, 0.80f, 0.30f, 0.78f },
-                 { 1.95f, 0.74f, 0.36f, 0.70f } };
+                 { 1.95f, 0.92f, 0.36f, 0.82f } };
     s.m_cabin = { { -1.85f, 0.78f, 1.0f, 0.78f, 1.0f },
                   { -1.55f, 0.80f, 0.98f, 0.70f, 1.45f },
                   { 0.35f, 0.80f, 0.94f, 0.70f, 1.48f },
@@ -975,6 +1239,7 @@ CarShape hatchShape()
     s.m_wheelRear = -1.25f;
     s.m_wheelR = 0.31f;
     s.m_grille = 0.5f;
+    s.m_tail = LampE::TALL;
     return s;
 }
 
@@ -985,7 +1250,7 @@ CarShape saloonShape()
                  { -1.9f, 0.89f, 0.27f, 0.96f },
                  { 1.4f, 0.89f, 0.27f, 0.92f },
                  { 2.15f, 0.84f, 0.32f, 0.80f },
-                 { 2.3f, 0.76f, 0.38f, 0.70f } };
+                 { 2.3f, 0.86f, 0.38f, 0.75f } };
     s.m_cabin = { { -1.6f, 0.80f, 0.96f, 0.80f, 0.96f },
                   { -0.95f, 0.82f, 0.95f, 0.70f, 1.40f },
                   { 0.35f, 0.82f, 0.93f, 0.70f, 1.42f },
@@ -1000,7 +1265,7 @@ CarShape saloonShape()
 CarShape vanShape()
 {
     CarShape s;
-    s.m_body = { { -2.45f, 0.95f, 0.35f, 1.05f }, { 2.0f, 0.95f, 0.35f, 1.05f }, { 2.45f, 0.90f, 0.40f, 0.95f } };
+    s.m_body = { { -2.45f, 0.95f, 0.35f, 1.05f }, { 2.0f, 0.95f, 0.35f, 1.05f }, { 2.45f, 0.945f, 0.36f, 0.95f } };
     s.m_cabin = { { -2.44f, 0.94f, 1.05f, 0.94f, 1.05f },
                   { -2.4f, 0.94f, 1.05f, 0.90f, 2.05f },
                   { 1.2f, 0.94f, 1.05f, 0.90f, 2.05f },
@@ -1010,26 +1275,40 @@ CarShape vanShape()
     s.m_wheelR = 0.36f;
     s.m_sideGlass = false;
     s.m_grille = 0.7f;
+    s.m_tail = LampE::TALL;
     return s;
 }
 
 CarShape beetleShape()
 {
     CarShape s;
-    s.m_body = { { -1.95f, 0.78f, 0.32f, 0.86f },
-                 { -1.6f, 0.8f, 0.28f, 1.0f },
-                 { 0.9f, 0.8f, 0.28f, 0.98f },
-                 { 1.6f, 0.76f, 0.32f, 0.8f },
-                 { 1.95f, 0.6f, 0.4f, 0.66f } };
-    s.m_cabin = { { -1.6f, 0.7f, 0.98f, 0.7f, 0.98f },
-                  { -1.1f, 0.72f, 1.0f, 0.55f, 1.42f },
-                  { 0.2f, 0.72f, 0.98f, 0.55f, 1.42f },
-                  { 0.75f, 0.72f, 0.96f, 0.72f, 0.96f } };
+    s.m_body = { { -2.0f, 0.46f, 0.46f, 0.72f },
+                 { -1.6f, 0.62f, 0.32f, 0.96f },
+                 { 0.9f, 0.64f, 0.30f, 0.94f },
+                 { 1.6f, 0.56f, 0.34f, 0.78f },
+                 { 2.0f, 0.42f, 0.46f, 0.64f } };
+    // The four places the trim goes by; the roof's arc itself is domeSlices().
+    s.m_cabin = { { -1.66f, 0.62f, 0.93f, 0.62f, 0.93f },
+                  { -0.95f, 0.62f, 0.93f, 0.46f, 1.45f },
+                  { -0.12f, 0.62f, 0.93f, 0.43f, 1.53f },
+                  { 0.82f, 0.62f, 0.93f, 0.62f, 0.93f } };
     s.m_wheelFront = 1.3f;
     s.m_wheelRear = -1.2f;
     s.m_wheelR = 0.33f;
-    s.m_roundLamps = true;
+    s.m_track = 0.66f;
+    s.m_dome = true;
     s.m_grille = 0.0f;
+    return s;
+}
+
+CarShape estateShape()
+{
+    CarShape s = saloonShape();
+    s.m_cabin = { { -2.2f, 0.80f, 0.96f, 0.80f, 0.96f },
+                  { -2.0f, 0.82f, 0.95f, 0.72f, 1.42f },
+                  { 0.35f, 0.82f, 0.93f, 0.70f, 1.42f },
+                  { 1.05f, 0.80f, 0.94f, 0.80f, 0.94f } };
+    s.m_tail = LampE::TALL;
     return s;
 }
 

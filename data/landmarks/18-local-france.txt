@@ -450,6 +450,7 @@ shape GARDIAN_CABIN
 shape TIN_SNAIL_CAR
     home FRANCE | 0.002 4 25 | pastel
     # A little old French car: round wings, a roll-top canvas roof, big round lamps.
+    vehicle
     box 0 0.65 0 0.72 0.3 1.8 A
     tbox 0 0.95 -0.3 0.7 1.0 0 1.45 -0.4 0.6 0.8 A
     box 0 1.46 -0.4 0.62 0.02 0.75 4A4A4A

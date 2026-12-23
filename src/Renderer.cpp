@@ -518,7 +518,7 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
                 Pose p = roadPose( track, t.m_s, t.m_x, t.m_yaw );
                 p.m_pos.m_y += static_cast<double>( t.m_lift );
                 const VehicleModel &vm = in.m_models->m_traffic[t.m_model];
-                DrawMesh( t.m_down ? vm.m_bare : vehicleMesh( vm, true ), m_depthMaterial, leanMatrix( t, p, origin ) );
+                DrawMesh( t.m_down ? vm.m_bareFar : vehicleMesh( vm, true ), m_depthMaterial, leanMatrix( t, p, origin ) );
             }
     for ( const PoliceDraw &c : in.m_police )
         if ( std::abs( c.m_s - playerS ) < ShadowExtent )
@@ -885,7 +885,9 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             const double rolled = std::fmod( c.m_s, 4096.0 );
             setF( s, "wheelRoll", static_cast<float>( c.m_oncoming ? 4096.0 - rolled : rolled ) + 0.001f );
             const VehicleModel &model = models.m_traffic[c.m_model];
-            DrawMesh( c.m_down ? model.m_bare : vehicleMesh( model, std::abs( c.m_s - playerS ) > CarFar ), m_material,
+            DrawMesh( c.m_down ? ( std::abs( c.m_s - playerS ) > CarFar ? model.m_bareFar : model.m_bare )
+                               : vehicleMesh( model, std::abs( c.m_s - playerS ) > CarFar ),
+                      m_material,
                       leanMatrix( c, p, origin ) );
             setF( s, "wheelRoll", 0.0f );
             if ( c.m_siren )

@@ -52,14 +52,9 @@ shape AUTOROUTE_TOLL
 shape YELLOW_POST_VAN
     home FRANCE, SPAIN, GERMANY, SWITZERLAND, BELGIUM, LUXEMBOURG, NETHERLANDS, SWEDEN | 0.004 2 20 | town
     # A yellow post van parked at the kerb with its sliding door open, the postwoman walking off with a bag of letters.
-    box 0 1.1 0 0.9 0.8 2.0 F2C21E
-    box 0 0.8 2.4 0.85 0.45 0.5 F2C21E
-    box 0 1.5 2.15 0.8 0.35 0.2 2A3A4A glass
+    carbody van F2C21E
     box 0.91 0.9 -0.3 0.01 0.6 0.4 2A2A2A
     box 0.92 1.4 1.0 0.01 0.2 0.5 2A4A8A
-    mirror
-    mirrorx
-    tube 0.75 0.35 1.6 0.92 0.35 1.6 0.35 10 1E1E1E
     blob 1.8 0.9 -1.0 0.16 0.3 0.13 F2C21E
     blob 1.8 1.32 -1.0 0.1 0.11 0.1 E0B090
     box 1.95 0.95 -1.0 0.06 0.18 0.2 2A4A8A

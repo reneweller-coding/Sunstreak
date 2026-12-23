@@ -531,6 +531,7 @@ shape INCA_STONE_WALL
 shape CHIVA_BUS
     home COLOMBIA, ECUADOR | 0.008 4 30 | country
     # A chiva: a rural bus with a wooden body painted in stripes of every colour, open sides, luggage piled on the roof.
+    vehicle
     box 0 1.4 0 1.2 1.0 4 F2C21E
     repeat 4 0 0.4 0
     box 1.21 0.8 0 0.01 0.1 4 C82A2A
@@ -571,6 +572,7 @@ shape CARTAGENA_BALCONY_HOUSE
 shape WILLYS_JEEP
     home COLOMBIA:QUINDIO, COLOMBIA:ANTIOQUIA | 0.008 4 25 | pastel
     # An old army jeep painted bright, the work horse of the coffee country, loaded high with sacks and bunches of bananas.
+    vehicle
     box 0 0.8 0 0.75 0.3 1.6 A
     box 0 1.3 0.6 0.72 0.05 0.04 2A3A4A glass
     mirror
@@ -699,6 +701,7 @@ shape GINGERBREAD_HOUSE
 shape TAP_TAP_BUS
     home HAITI | 0.012 4 30
     # A tap-tap: a pickup turned into a bus, its wooden cabin painted with saints, mottos and flowers in every colour.
+    vehicle
     box 0 0.9 2 0.9 0.5 0.9 2A6AC8
     box 0 1.5 1.5 0.85 0.3 0.4 2A3A4A glass
     box 0 1.6 -1.2 1.0 0.9 2.0 E83A3A
@@ -712,6 +715,7 @@ shape TAP_TAP_BUS
 shape CUBAN_CLASSIC_CAR
     home CUBA, URUGUAY | 0.012 3 25 | pastel
     # An old American car of the fifties still running in Cuba: big rounded body, chrome grille and bumpers, a white roof.
+    vehicle
     box 0 0.7 0 0.95 0.35 2.6 A
     box 0 1.2 -0.4 0.88 0.3 1.2 F2F2F2
     box 0 1.2 -0.4 0.89 0.22 1.1 2A3A4A glass

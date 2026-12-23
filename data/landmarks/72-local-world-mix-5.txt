@@ -530,6 +530,7 @@ shape ZANZIBAR_CARVED_DOOR
 shape CANDONGUEIRO
     home ANGOLA | 0.004 1 8 | town
     # A candongueiro, the blue and white minibus taxi, the conductor hanging out of the sliding door calling the destination.
+    vehicle
     box 0 1.2 0 0.95 0.9 2.4 2A6AC8
     box 0 1.65 0 0.96 0.35 2.2 F2F2F2
     box 0 1.65 0 0.97 0.25 2.0 2A3A4A glass
@@ -570,6 +571,7 @@ shape CANDOMBE_DRUMMERS
 shape DIABLO_ROJO_BUS
     home PANAMA | 0.003 1 8 | town
     # A diablo rojo: an old school bus painted all over with portraits, flames and slogans in wild colours, chrome exhausts and coloured lights.
+    vehicle
     box 0 1.5 0 1.2 1.2 5.5 E8C02A
     box 1.21 1.0 -2 0.01 0.6 2.5 E83A3A
     box 1.21 1.1 2.5 0.01 0.5 2 2A6AC8
@@ -585,6 +587,7 @@ shape DIABLO_ROJO_BUS
 shape YAKI_IMO_TRUCK
     home JAPAN | 0.003 0.5 5 | town
     # A sweet potato truck: a little kei truck with a wood-fired stone oven on its bed, a red lantern and a chimney, calling out its song.
+    vehicle
     box 0 0.75 -1.2 0.7 0.5 0.6 F2F2F2
     box 0 1.15 -1.2 0.71 0.25 0.5 2A3A4A glass
     box 0 0.55 0.5 0.7 0.15 1.1 F2F2F2

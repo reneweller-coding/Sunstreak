@@ -214,6 +214,7 @@ shape MOON_GATE_WALL
 shape ELECTRIC_TRICYCLE
     home CHINA | 0.008 3 20 | country
     # An electric cargo tricycle: a little cab or just a seat up front, a blue load bed behind piled with cabbages.
+    vehicle
     box 0 0.6 0.8 0.3 0.3 0.4 2A6AC8
     hoop 0 0.3 1.2 0.28 0.04 12 1E1E1E
     box 0 0.65 -0.6 0.6 0.08 0.9 2A6AC8

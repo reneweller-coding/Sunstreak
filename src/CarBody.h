@@ -48,6 +48,16 @@ struct CabinStation
     float m_yT;    ///< top height
 };
 
+/** @brief The shape of a car's lamps. */
+enum class LampE
+{
+    WIDE,    ///< a broad rounded rectangle
+    SLIM,    ///< a long thin wedge
+    ROUND,   ///< a round lamp
+    TALL,    ///< upright, at the corners
+    TWIN,    ///< two small round lamps side by side
+};
+
 /** @brief What a car looks like. */
 struct CarShape
 {
@@ -60,7 +70,11 @@ struct CarShape
     bool                      m_sideGlass = true;    ///< windows along the whole cabin (false: only by the front seats)
     float                     m_wing = 0.0f;         ///< rear wing height above the deck (0: none)
     bool                      m_rally = false;       ///< mud flaps, a light pod, a roof scoop, dark arches
-    bool                      m_roundLamps = false;   ///< round head and tail lights
+    LampE                     m_head = LampE::WIDE;   ///< the headlights
+    LampE                     m_tail = LampE::WIDE;   ///< the tail lights
+    bool                      m_twoDoor = false;      ///< two doors: a long side window and a small one behind it
+    bool                      m_dome = false;         ///< a domed roof, separate wings over the wheels and lamp pods
+    float                     m_track = 0.0f;         ///< how far out the wheels stand (0: just inside the body)
     bool                      m_rearBar = false;      ///< a light bar across the whole tail
     bool                      m_intake = false;       ///< an air intake in each flank before the rear wheel
     int                       m_spokes = 5;           ///< spokes of a rim
@@ -108,6 +122,12 @@ CarShape vanShape();
 CarShape beetleShape();
 
 /**
+ * @brief The outline of an estate: the saloon's body with its roof drawn out to the tail.
+ * @return its shape
+ */
+CarShape estateShape();
+
+/**
  * @brief A shade of a paint that stays a key colour if the paint is one (keyA()), so that one mesh serves every paint.
  * @param[in] paint  the paint
  * @param[in] k      the shade, 0..1
@@ -123,8 +143,10 @@ Color paintShade( Color paint, float k );
  * @param[in]  level   0 far, 1 plain (lorries, tractors), 2 up close, 3 the player's
  * @param[in]  width   the tyre's width
  * @param[in]  spokes  how many spokes
+ * @param[in]  round   sides round it (0: by the level)
  */
-void buildWheel( MeshBuilder &mb, float r, Color rims, int level = 2, float width = 0.27f, int spokes = 5 );
+void buildWheel( MeshBuilder &mb, float r, Color rims, int level = 2, float width = 0.27f, int spokes = 5,
+                 int round = 0 );
 
 /**
  * @brief A wheel put on a vehicle, its hub outward.
@@ -135,8 +157,10 @@ void buildWheel( MeshBuilder &mb, float r, Color rims, int level = 2, float widt
  * @param[in]  level   as buildWheel()
  * @param[in]  width   the tyre's width
  * @param[in]  spokes  how many spokes
+ * @param[in]  round   sides round it (0: by the level)
  */
-void placeWheel( MeshBuilder &mb, Vector3 at, float r, Color rims, int level = 2, float width = 0.27f, int spokes = 5 );
+void placeWheel( MeshBuilder &mb, Vector3 at, float r, Color rims, int level = 2, float width = 0.27f, int spokes = 5,
+                 int round = 0 );
 
 /**
  * @brief Builds a car: its body, its greenhouse, wheels, lamps and trim.

@@ -3,6 +3,7 @@
 shape OVERLOADED_SCOOTER
     home VIETNAM, CAMBODIA, LAOS, INDONESIA, MYANMAR | 0.006 0 10 | town
     # A scooter carrying an impossible load: towers of baskets, a stack of plastic chairs and a rack of balloons, all strapped behind the rider.
+    vehicle
     tube -0.03 0.25 0.6 0.03 0.25 0.6 0.25 8 1E1E1E
     tube -0.03 0.25 -0.6 0.03 0.25 -0.6 0.25 8 1E1E1E
     box 0 0.45 0 0.15 0.15 0.5 C82A2A

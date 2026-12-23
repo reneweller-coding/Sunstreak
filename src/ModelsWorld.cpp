@@ -286,6 +286,186 @@ bool shapeMat( const std::string &word, Mat &mat )
     return false;
 }
 
+namespace
+{
+
+/** @brief A car body built by `carbody`, kept to lay the lines after it onto its surface. */
+struct DataCar
+{
+    std::vector<float> m_pos;   ///< its triangles, xyz per vertex (empty: the shape has no car)
+
+    static constexpr int   Bins = 32;        ///< slices along the car the triangles are sorted into
+    static constexpr float BinStep = 0.2f;   ///< how long one is
+    std::vector<size_t>    m_bin[Bins];      ///< the triangles (their first float) that reach into each slice
+
+    /**
+     * @brief The slice a place along the car lies in.
+     * @param[in] z  where
+     * @return its number
+     */
+    static int bin( float z ) { return std::clamp( static_cast<int>( z / BinStep ) + Bins / 2, 0, Bins - 1 ); }
+
+    /**
+     * @brief Takes a car's triangles.
+     * @param[in] pos  xyz per vertex
+     */
+    void take( const std::vector<float> &pos )
+    {
+        m_pos = pos;
+        for ( std::vector<size_t> &b : m_bin ) b.clear();
+        for ( size_t t = 0; t + 8 < m_pos.size(); t += 9 )
+        {
+            const float a = m_pos[t + 2], b = m_pos[t + 5], c = m_pos[t + 8];
+            for ( int i = bin( std::min( { a, b, c } ) ); i <= bin( std::max( { a, b, c } ) ); ++i ) m_bin[i].push_back( t );
+        }
+    }
+
+    /**
+     * @brief The distance along a ray that runs straight along an axis to the first triangle.
+     * @param[in] from  where it starts
+     * @param[in] axis  0 across (x), 1 up (y)
+     * @param[in] dir   +1 or -1
+     * @return the distance, below 0 if it hits nothing
+     */
+    float hit( Vector3 from, int axis, float dir ) const
+    {
+        const float o[3] = { from.x, from.y, from.z };
+        const int   u = axis == 0 ? 1 : 0, v = 2;
+        float       best = -1.0f;
+        Ray         ray{ from, { axis == 0 ? dir : 0.0f, axis == 1 ? dir : 0.0f, 0.0f } };
+        for ( size_t t : m_bin[bin( from.z )] )
+        {
+            const float *p = &m_pos[t];
+            if ( std::min( { p[u], p[u + 3], p[u + 6] } ) > o[u] || std::max( { p[u], p[u + 3], p[u + 6] } ) < o[u] ||
+                 std::min( { p[v], p[v + 3], p[v + 6] } ) > o[v] || std::max( { p[v], p[v + 3], p[v + 6] } ) < o[v] )
+                continue;
+            const RayCollision c = GetRayCollisionTriangle( ray, { p[0], p[1], p[2] }, { p[3], p[4], p[5] },
+                                                            { p[6], p[7], p[8] } );
+            if ( c.hit && ( best < 0.0f || c.distance < best ) ) best = c.distance;
+        }
+        return best;
+    }
+
+    /**
+     * @brief Lays a four-cornered patch onto the car, seen from a side or from above.
+     * @param[out] mb    where the triangles go
+     * @param[in]  c     the corners in turn: on a side only their y and z count, on top their x and z
+     * @param[in]  axis  0 a flank, 1 bonnet or roof
+     * @param[in]  side  the flank (+1 or -1); on top +1
+     * @param[in]  lift  how far off the surface
+     * @param[in]  col   its colour
+     * @param[in]  mat   its material
+     */
+    void drape( MeshBuilder &mb, const Vector3 c[4], int axis, float side, float lift, Color col, Mat mat ) const
+    {
+        const int nu = std::clamp( static_cast<int>( std::ceil( Vector3Distance( c[0], c[1] ) / 0.12f ) ), 1, 24 );
+        const int nv = std::clamp( static_cast<int>( std::ceil( Vector3Distance( c[1], c[2] ) / 0.12f ) ), 1, 24 );
+        std::vector<Vector3> at;
+        std::vector<char>    good;
+        for ( int j = 0; j <= nv; ++j )
+            for ( int i = 0; i <= nu; ++i )
+            {
+                const float fu = static_cast<float>( i ) / nu, fv = static_cast<float>( j ) / nv;
+                Vector3     p = Vector3Lerp( Vector3Lerp( c[0], c[1], fu ), Vector3Lerp( c[3], c[2], fu ), fv );
+                Vector3     from = p;
+                ( axis == 0 ? from.x : from.y ) = side * 4.0f;
+                const float d = hit( from, axis, -side );
+                const float where = side * ( 4.0f - d ) + side * lift;
+                ( axis == 0 ? p.x : p.y ) = where;
+                at.push_back( p );
+                // Through a wheel arch or past the end there is nothing to lie on.
+                good.push_back( d >= 0.0f && ( axis == 0 ? std::abs( where ) > 0.6f : where > 0.55f ) );
+            }
+        for ( int j = 0; j < nv; ++j )
+            for ( int i = 0; i < nu; ++i )
+            {
+                const int k = j * ( nu + 1 ) + i, l = k + nu + 1;
+                if ( good[k] && good[k + 1] && good[l] && good[l + 1] )
+                    mb.quad( at[k], at[k + 1], at[l + 1], at[l], col, mat );
+            }
+    }
+};
+
+/**
+ * @brief The front of a lorry's cab: raked windscreen, side windows, grille, lamps and bumper.
+ * @param[out] mb       where the triangles go
+ * @param[in]  mid      the middle of the box it fills
+ * @param[in]  half     half that box's size
+ * @param[in]  col      its colour
+ * @param[in]  windows  side windows per flank (1: the door's alone)
+ */
+void cabFront( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, int windows )
+{
+    const Color glass{ 42, 58, 74, 255 }, dark{ 34, 34, 38, 255 };
+    const Mat   paint{ 0.0f, 0.55f }, pane{ 0.0f, 0.95f }, dull{ 0.0f, 0.05f };
+    const float z0 = mid.z - half.z, z1 = mid.z + half.z, yb = mid.y - half.y, top = mid.y + half.y;
+    const float rake = std::min( 0.34f, half.z ), belt = top - std::min( 0.8f, half.y * 1.0f );
+    const float roof = std::max( 0.05f, half.x - 0.07f );
+    // The outline seen from the side, and how wide the cab is at each of its corners.
+    const Vector3 line[6] = { { half.x, yb, z0 },           { half.x, yb, z1 },
+                              { half.x, belt, z1 },         { roof, top - 0.09f, z1 - rake },
+                              { roof - 0.05f, top, z1 - rake - 0.14f }, { roof - 0.05f, top, z0 } };
+    auto p = [&]( int i, float side ) { return Vector3{ mid.x + side * line[i].x, line[i].y, line[i].z }; };
+    const size_t first = mb.vertexCount();
+    for ( int i = 0; i < 6; ++i ) mb.quad( p( i, -1 ), p( i, 1 ), p( ( i + 1 ) % 6, 1 ), p( ( i + 1 ) % 6, -1 ), col, paint );
+    for ( float side : { -1.0f, 1.0f } )
+        for ( int i = 1; i + 1 < 6; ++i ) mb.tri( p( 0, side ), p( i, side ), p( i + 1, side ), col, paint );
+    mb.smoothNormals( first, 38.0f );
+    // The windscreen on the raked face.
+    const float w0 = half.x - 0.09f, w1 = roof - 0.07f, ya = belt + 0.05f, yz = top - 0.15f;
+    auto        zAt = [&]( float y ) { return z1 - rake * ( y - belt ) / std::max( 0.1f, top - 0.09f - belt ) + 0.018f; };
+    mb.quad( { mid.x - w0, ya, zAt( ya ) }, { mid.x + w0, ya, zAt( ya ) }, { mid.x + w1, yz, zAt( yz ) },
+             { mid.x - w1, yz, zAt( yz ) }, glass, pane );
+    // The side windows, the foremost following the windscreen's slope.
+    const int   n = std::max( 1, windows );
+    const float front = z1 - 0.1f, back = n > 1 ? z0 + 0.18f : std::max( z0 + 0.1f, z1 - rake - 0.55f );
+    const float step = ( front - back ) / static_cast<float>( n );
+    for ( int i = 0; i < n; ++i )
+        for ( float side : { -1.0f, 1.0f } )
+        {
+            const float a = back + step * ( static_cast<float>( i ) + 0.07f ),
+                        b = back + step * ( static_cast<float>( i ) + 0.93f );
+            auto x = [&]( float y )
+            { return mid.x + side * ( lerpf( half.x, roof, clampf( ( y - belt ) / std::max( 0.1f, top - 0.09f - belt ), 0.0f, 1.0f ) ) + 0.012f ); };
+            const float top1 = std::min( b, zAt( yz ) - 0.06f );
+            const float low = std::min( b, zAt( ya ) - 0.08f );
+            if ( top1 > a ) mb.quad( { x( ya ), ya, a }, { x( ya ), ya, low }, { x( yz ), yz, top1 }, { x( yz ), yz, a }, glass, pane );
+        }
+    // Grille, lamps, bumper.
+    mb.box( { mid.x, yb + 0.33f, z1 + 0.006f }, { half.x * 0.45f, 0.13f, 0.008f }, dark, Mat{ 0.0f, 0.75f } );
+    for ( float side : { -1.0f, 1.0f } )
+        mb.roundBox( { mid.x + side * half.x * 0.72f, yb + 0.34f, z1 + 0.01f }, { 0.13f, 0.085f, 0.025f }, 0.022f,
+                     Color{ 255, 246, 224, 255 }, Mat{ 0.7f, 0.3f } );
+    mb.roundBox( { mid.x, yb + 0.07f, z1 + 0.02f }, { half.x * 1.01f, 0.09f, 0.06f }, 0.035f, dark, dull );
+}
+
+/**
+ * @brief The dark arch a wheel stands in, on a flat flank.
+ * @param[out] mb    where the triangles go
+ * @param[in]  at    the flank at the wheel's axle
+ * @param[in]  side  -1 left, +1 right
+ * @param[in]  r     the wheel's radius
+ */
+void wheelArch( MeshBuilder &mb, Vector3 at, float side, float r )
+{
+    const Color well{ 24, 24, 28, 255 }, lip{ 46, 46, 52, 255 };
+    const Mat   dull{ 0.0f, 0.05f };
+    const int   n = 12;
+    for ( int i = 0; i < n; ++i )
+    {
+        auto p = [&]( int j, float rad, float out )
+        {
+            const float a = PI * static_cast<float>( j ) / static_cast<float>( n );
+            return Vector3{ at.x + side * out, at.y + std::sin( a ) * rad, at.z + std::cos( a ) * rad };
+        };
+        mb.tri( { at.x + side * 0.004f, at.y, at.z }, p( i, r + 0.04f, 0.004f ), p( i + 1, r + 0.04f, 0.004f ), well, dull );
+        mb.quad( p( i, r + 0.04f, 0.034f ), p( i + 1, r + 0.04f, 0.034f ), p( i + 1, r + 0.12f, 0.008f ),
+                 p( i, r + 0.12f, 0.008f ), lip, dull );
+    }
+}
+
+}   // namespace
+
 /**
  * @brief A dome: a half sphere of stacked rings.
  * @param[out] m      where the triangles go
@@ -310,8 +490,19 @@ void dome( MeshBuilder &m, Vector3 base, float r, float h, Color col, Mat mat )
 
 }   // namespace
 
+bool vehicleShape( const DataShape &shape )
+{
+    for ( const std::string &line : shape.m_lines )
+        if ( line.rfind( "carbody ", 0 ) == 0 || line.rfind( "cabfront ", 0 ) == 0 || line.rfind( "vehicle", 0 ) == 0 )
+            return true;
+    return false;
+}
+
 int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartModel> *parts, bool rounded )
 {
+    // A vehicle standing in the scenery (it is built with its parts) is a vehicle still: round boxes and wheels.
+    const bool scenery = parts != nullptr && !rounded;
+    rounded = rounded || ( scenery && vehicleShape( shape ) );
     MeshBuilder *into = &base;   // where the primitives go: the shape, or the part being described
     bool         inPart = false;
     int      errors = 0;
@@ -321,6 +512,9 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     float    ringRadius = 0.0f, ringPhase = 0.0f;
     bool     mirrorZ = false, mirrorX = false;
     uint64_t seed = 0;
+    DataCar  car;            // after `carbody`
+    float    flank = 0.0f;   // after `cabfront`: the half width of the widest box
+    Vector3  cab = { 0, 0, 0 };   // the cab: its half width, rear and front z
     for ( char ch : shape.m_name ) seed = hash64( seed * 131 + static_cast<unsigned char>( ch ) );
     for ( const std::string &line : shape.m_lines )
     {
@@ -346,6 +540,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 parts->back().m_keyed = true;
             return c;
         };
+        if ( op == "vehicle" ) continue;   // only says what the shape is (vehicleShape())
         if ( op == "at" && need( 4 ) )
         {
             origin = { f( 1 ), f( 2 ), f( 3 ) };
@@ -375,6 +570,37 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 parts->push_back( std::move( p ) );
                 into = &parts->back().m_mesh;
             }
+            continue;
+        }
+        if ( op == "carbody" && need( 3 ) )
+        {   // carbody hatch|saloon|estate|van|beetle COLOUR [ROOF]: a car in the place of body, greenhouse, lamps, wheels
+            const CarShape form = w[1] == "hatch"    ? hatchShape()
+                                  : w[1] == "estate" ? estateShape()
+                                  : w[1] == "van"    ? vanShape()
+                                  : w[1] == "beetle" ? beetleShape()
+                                                     : saloonShape();
+            if ( w[1] != "hatch" && w[1] != "saloon" && w[1] != "estate" && w[1] != "van" && w[1] != "beetle" ) ++errors;
+            bool  ok = false;
+            Dress dress;
+            const Color paint = shapeColor( w[2], ok );
+            if ( !ok ) ++errors;
+            if ( w.size() > 3 )
+            {
+                dress.m_cabin = shapeColor( w[3], ok );
+                if ( !ok ) ++errors;
+            }
+            const CarDetailE detail = scenery ? CarDetailE::PARKED : rounded ? CarDetailE::NEAR : CarDetailE::FAR;
+            MeshBuilder      body;
+            buildCar( body, form, paint, detail, dress, false );
+            car.take( body.positions() );
+            into->append( body, origin, 0.0f, 1.0f );
+            const float track = form.m_track > 0.0f ? form.m_track
+                                                    : form.m_body[form.m_body.size() / 2].m_hw - 0.155f;
+            for ( float z : { form.m_wheelFront, form.m_wheelRear } )
+                for ( float side : { -1.0f, 1.0f } )
+                    placeWheel( *into, Vector3Add( origin, { side * track, form.m_wheelR, z } ), form.m_wheelR,
+                                Color{ 170, 172, 178, 255 }, rounded && !scenery ? 2 : 0, 0.27f, form.m_spokes,
+                                scenery ? 10 : 0 );
             continue;
         }
         if ( op == "end" )
@@ -457,11 +683,37 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             {
                 const Vector3 half = { f( 4 ), f( 5 ), f( 6 ) };
                 const float   least = std::min( { half.x, half.y, half.z } );
+                Vector3       at = p( 1 );
+                if ( !car.m_pos.empty() )
+                {
+                    // What lay on the old box car's sides, bonnet or roof is laid onto the body.
+                    const float out = std::abs( at.x ), side = at.x < 0.0f ? -1.0f : 1.0f;
+                    if ( half.x <= 0.012f && out >= 0.84f && out <= 0.93f )
+                    {
+                        const Vector3 c[4] = { { 0, at.y - half.y, at.z - half.z }, { 0, at.y - half.y, at.z + half.z },
+                                               { 0, at.y + half.y, at.z + half.z }, { 0, at.y + half.y, at.z - half.z } };
+                        car.drape( *into, c, 0, side, 0.01f + std::max( 0.0f, out - 0.88f ) * 2.0f, col( 7 ), mat );
+                        continue;
+                    }
+                    if ( half.y <= 0.012f && at.y >= 0.85f && at.y <= 1.5f )
+                    {
+                        const Vector3 c[4] = { { at.x - half.x, 0, at.z - half.z }, { at.x + half.x, 0, at.z - half.z },
+                                               { at.x + half.x, 0, at.z + half.z }, { at.x - half.x, 0, at.z + half.z } };
+                        car.drape( *into, c, 1, 1.0f, 0.012f + std::max( 0.0f, at.y - 0.95f ) * 0.02f, col( 7 ), mat );
+                        continue;
+                    }
+                    if ( at.y - half.y >= 1.36f )
+                    {   // On the roof: as high above the new one as it was above the old (at 1.40).
+                        const float d = car.hit( { 0.2f, 5.0f, at.z }, 1, -1.0f );
+                        if ( d >= 0.0f ) at.y += 5.0f - d - 1.40f;
+                    }
+                }
+                flank = std::max( flank, least >= 0.3f ? std::abs( at.x ) + half.x : 0.0f );
                 // A vehicle's thick boxes get round edges; its thin stripes and panes stay as they are.
                 if ( rounded && least >= 0.035f )
-                    into->roundBox( p( 1 ), half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat );
+                    into->roundBox( at, half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat );
                 else
-                    into->box( p( 1 ), half, col( 7 ), mat );
+                    into->box( at, half, col( 7 ), mat );
             }
             else if ( op == "tbox" && need( 12 ) )
                 into->taperedBox( p( 1 ), Vector2{ f( 4 ), f( 5 ) }, p( 6 ), Vector2{ f( 9 ), f( 10 ) }, col( 11 ), mat );
@@ -475,8 +727,18 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const Color   c = col( 9 );
                 // A dark rod lying across the vehicle is a wheel: tyre, rim and hub.
                 if ( c.r < 48 && std::abs( a.y - b.y ) < 0.01f && std::abs( a.z - b.z ) < 0.01f )
-                    placeWheel( *into, Vector3Lerp( a, b, 0.5f ), f( 7 ), Color{ 170, 172, 178, 255 }, 1,
-                                std::max( 0.12f, std::abs( b.x - a.x ) ) );
+                {
+                    Vector3     mid = Vector3Lerp( a, b, 0.5f );
+                    const float wide = std::max( 0.12f, std::abs( b.x - a.x ) ), side = mid.x < 0.0f ? -1.0f : 1.0f;
+                    if ( flank > 0.0f )
+                    {   // Under a lorry's cab the wheel stands a little proud of the flank, in its arch.
+                        const float at = cab.x > 0.0f && mid.z > cab.y && mid.z < cab.z ? cab.x : flank;
+                        mid.x = side * ( at + 0.04f - wide * 0.5f );
+                        wheelArch( *into, { side * at, mid.y, mid.z }, side, f( 7 ) );
+                    }
+                    placeWheel( *into, mid, f( 7 ), Color{ 170, 172, 178, 255 }, scenery ? 0 : 1, wide, 5,
+                                scenery ? 10 : 0 );
+                }
                 else
                     into->limb( a, b, f( 7 ), f( 7 ), 16, c, mat, 0 );
             }
@@ -488,7 +750,21 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             else if ( op == "dome" && need( 6 ) )
                 dome( *into, p( 1 ), f( 4 ), w.size() > 6 ? f( 5 ) : f( 4 ), col( w.size() > 6 ? 6 : 5 ), mat );
             else if ( op == "quad" && need( 14 ) )
-                into->quad( p( 1 ), p( 4 ), p( 7 ), p( 10 ), col( 13 ), mat );
+            {
+                const Vector3 c[4] = { p( 1 ), p( 4 ), p( 7 ), p( 10 ) };
+                const float   out = std::abs( c[0].x );
+                if ( !car.m_pos.empty() && out >= 0.84f && out <= 0.93f && std::abs( c[2].x - c[0].x ) < 0.02f )
+                    car.drape( *into, c, 0, c[0].x < 0.0f ? -1.0f : 1.0f, 0.014f, col( 13 ), mat );
+                else
+                    into->quad( c[0], c[1], c[2], c[3], col( 13 ), mat );
+            }
+            else if ( op == "cabfront" && need( 8 ) )
+            {   // cabfront x y z hw hh hd COLOUR [windows]: a lorry's or a bus's cab in the place of a box
+                const Vector3 half = { f( 4 ), f( 5 ), f( 6 ) };
+                flank = std::max( flank, std::abs( p( 1 ).x ) + half.x );
+                cab = { half.x, p( 1 ).z - half.z, p( 1 ).z + half.z };
+                cabFront( *into, p( 1 ), half, col( 7 ), w.size() > 8 ? static_cast<int>( f( 8 ) ) : 1 );
+            }
             else if ( op == "tri" && need( 11 ) )
                 into->tri( p( 1 ), p( 4 ), p( 7 ), col( 10 ), mat );
             else if ( op == "gable" && need( 10 ) )
@@ -573,7 +849,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             else if ( op != "box" && op != "tbox" && op != "cyl" && op != "spire" && op != "tube" && op != "blob" &&
                       op != "dome" && op != "quad" && op != "tri" && op != "gable" && op != "hip" && op != "fronds" &&
                       op != "merlons" && op != "windows" && op != "boxwindows" && op != "arch" && op != "hoop" &&
-                      op != "halo" && op != "text" )
+                      op != "halo" && op != "text" && op != "cabfront" )
                 ++errors;
         }
     }

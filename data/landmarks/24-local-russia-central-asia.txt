@@ -54,6 +54,7 @@ shape CITY_ENTRANCE_STELE
 shape BOXY_4X4
     home RUSSIA, KAZAKHSTAN, MONGOLIA, KYRGYZSTAN, TAJIKISTAN, UZBEKISTAN, GEORGIA, ARMENIA, AZERBAIJAN, UKRAINE | 0.004 4 25 | pastel
     # A little boxy Soviet four-by-four, a spare wheel on its back, parked on the verge.
+    vehicle
     box 0 0.75 0 0.82 0.35 1.85 A
     box 0 1.3 -0.3 0.8 0.3 1.2 A
     box 0 1.32 -0.25 0.81 0.22 1.1 2A3A4A glass
@@ -69,6 +70,7 @@ shape BOXY_4X4
 shape SOVIET_TRUCK
     home RUSSIA, KAZAKHSTAN, MONGOLIA, UZBEKISTAN, KYRGYZSTAN, TAJIKISTAN, TURKMENISTAN, AFGHANISTAN | 0.003 6 40
     # An old Soviet lorry in army green: a long bonnet, round wings, a canvas over the load bed.
+    vehicle
     box 0 1.2 2.3 0.8 0.5 0.9 4A5A3A
     box 0 1.9 1.1 1.0 0.7 0.7 4A5A3A
     box 0 2.0 1.82 0.9 0.3 0.02 2A3A4A glass
@@ -431,6 +433,7 @@ shape HORSE_HERD
 shape LOAF_VAN
     home RUSSIA, MONGOLIA, KAZAKHSTAN, KYRGYZSTAN, UKRAINE, BELARUS | 0.004 4 25 | pastel
     # A loaf van: a stubby Soviet off-road minibus with a rounded nose, a favourite of expeditions.
+    vehicle
     box 0 1.3 0 0.95 0.75 2.1 A
     tbox 0 0.55 2.1 0.95 0.25 0 2.0 2.1 0.9 0.15 A
     box 0 1.65 0 0.96 0.3 1.9 2A3A4A glass

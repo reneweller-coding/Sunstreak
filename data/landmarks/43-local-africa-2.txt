@@ -3,6 +3,7 @@
 shape BODA_BODA_RANK
     home UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, TOGO, BENIN, CAMEROON, DR CONGO, MALAWI, ZAMBIA, DOMINICAN REPUBLIC, HAITI, COLOMBIA, PERU, INDONESIA, VIETNAM | 0.008 1 12 | town
     # A motorbike taxi rank under a tree: riders waiting astride their bikes, one in a bright reflective vest, a spare helmet on the seat.
+    vehicle
     tube -3 0 0 -3 3.5 0 0.3 6 6A5A48
     blob -3 5 0 3 1.8 3 3A6A2A 0.4
     repeat 5 0 0 1.2
@@ -23,6 +24,7 @@ shape BODA_BODA_RANK
 shape DANFO_BUS
     home NIGERIA:LAGOS, NIGERIA | 0.008 1 15 | town
     # A danfo: a battered yellow minibus with black stripes, sliding door open, the conductor hanging out of it calling the stops.
+    vehicle
     box 0 1.2 0 1.0 0.8 2.6 F2C21E
     box 1.01 0.9 0 0.01 0.06 2.6 1E1E1E
     box 1.01 1.5 0.3 0.01 0.3 1.8 2A3A4A glass
@@ -189,6 +191,7 @@ shape HYENAS
 shape SAFARI_VEHICLE
     home KENYA, TANZANIA, BOTSWANA, ZAMBIA, ZIMBABWE, SOUTH AFRICA, NAMIBIA, UGANDA, RWANDA | 0.004 6 40 | country
     # A safari vehicle stopped to watch the game: an open-sided khaki four-wheel drive with tiered seats and a canvas roof.
+    vehicle
     box 0 0.9 1.2 0.95 0.4 1.6 B8A878
     box 0 1.5 2.1 0.9 0.35 0.02 2A3A4A glass
     box 0 0.8 -1.2 0.95 0.3 1.6 B8A878
@@ -234,6 +237,7 @@ shape SAFARI_TENT_CAMP
 shape MINIBUS_TAXI_RANK
     home SOUTH AFRICA, LESOTHO, ESWATINI, BOTSWANA, NAMIBIA, ZIMBABWE, MOZAMBIQUE, ZAMBIA, MALAWI, EGYPT | 0.006 2 25 | town
     # A minibus taxi rank: white minibuses parked nose to tail, a queue marshal waving, a vendor with a cool box under an umbrella.
+    vehicle
     repeat 4 0 0 5.6
     box 0 1.2 -8.4 0.95 0.8 2.5 F2F2F2
     repeat 4 0 0 5.6
@@ -267,6 +271,7 @@ shape MEERKATS
 shape TAXI_BROUSSE
     home MADAGASCAR, SENEGAL, MALI, BURKINA FASO, NIGER, GUINEA, CAMEROON, CHAD, MAURITANIA, BENIN, TOGO | 0.006 2 25
     # A bush taxi loaded for the long road: an old minibus with luggage, bicycles, sacks and a goat piled on the roof rack.
+    vehicle
     box 0 1.2 0 1.0 0.8 2.6 C8C0A8
     box 1.01 1.5 0.2 0.01 0.3 2.0 2A3A4A glass
     tbox 0 0.5 2.6 1 0.6 0 1.8 2.75 0.95 0.3 C8C0A8
@@ -313,6 +318,7 @@ shape CALABASH_STALL
 shape CAR_RAPIDE
     home SENEGAL | 0.008 1 15 | town
     # A car rapide of Dakar: an old blue and yellow minibus painted with flowers and slogans, the boy riding on the back step.
+    vehicle
     box 0 1.2 0 1.0 0.8 2.6 2A6AC8
     box 0 1.85 0 1.01 0.15 2.6 F2C21E
     box 1.01 0.75 0 0.01 0.3 2.6 F2C21E

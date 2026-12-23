@@ -165,6 +165,27 @@ ModelSheet buildModelSheet( const std::string &name )
         law( "POLICE_CAR", 0 );
         return layout( items, 4, 5.8f, 5.6f );
     }
+    if ( name == "police" )
+    {
+        for ( const char *n : { "POLICE_CAR_USA", "POLICE_CAR_GERMANY", "POLICE_CAR_UK", "POLICE_CAR_JAPAN",
+                                "POLICE_CAR_FRANCE", "POLICE_CAR_BRAZIL", "NYC_YELLOW_CAB", "LONDON_BLACK_CAB",
+                                "AMBULANCE_USA", "FIRE_ENGINE_USA", "SCHOOL_BUS", "TRABANT_PARKED" } )
+            law( n, 0 );
+        return layout( items, 4, 7.5f, 8.5f );
+    }
+    if ( name == "scooters" )
+    {
+        const Color paints[3] = { { 220, 40, 40, 255 }, { 240, 240, 236, 255 }, { 50, 120, 200, 255 } };
+        for ( int row = 0; row < 3; ++row )
+            for ( int v = 0; v < 3; ++v )
+            {   // Near with its rider, far with its rider, near without.
+                const CarDetailE d = row == 1 ? CarDetailE::FAR : CarDetailE::NEAR;
+                items.push_back( { [v, row, d, c = paints[v]]( MeshBuilder &mb )
+                                   { buildScooter( mb, c, d, row == 2 ? -1 : v ); },
+                                   v == 2 ? PI * 0.5f : 0.8f } );
+            }
+        return layout( items, 3, 2.3f, 2.5f );
+    }
     if ( name == "traffic2" )
     {
         add( "tuk-tuk" );

@@ -6,6 +6,8 @@
 #include "Vehicles.h"
 
 #include "MathUtil.h"
+#include "People.h"
+#include "Rng.h"
 
 #include <algorithm>
 #include <cmath>
@@ -422,7 +424,7 @@ void tukTuk( MeshBuilder &mb, Color c, Color hood, CarDetailE d )
            { { 1.8f, -1.22f, 0.86f, 0.7f, 0.32f },
              { 1.9f, -1.24f, 0.9f, 0.74f, 0.36f },
              { 2.01f, -1.05f, 0.72f, 0.56f, 0.4f } },
-           hood, d, Mat{ 0.0f, 0.2f } );
+           hood, d, Mat{ 0.0f, 0.05f } );
     for ( float side : { -1.0f, 1.0f } )
         for ( float z : { 0.82f, -1.12f } )
             mb.limb( Vector3{ side * 0.6f, 1.3f, z }, Vector3{ side * 0.6f, 1.84f, z - 0.05f }, 0.028f, 0.028f,
@@ -608,6 +610,7 @@ void buildSemi( MeshBuilder &mb, Color cab, Color trailer, CarDetailE d )
         block( mb, d, Vector3{ side * 0.82f, 1.02f, 4.9f }, Vector3{ 0.22f, 0.12f, 0.025f }, 0.02f, HeadCol,
                Mat{ 1.0f, 0.0f } );
     }
+    if ( d == CarDetailE::NEAR ) fitSignals( mb, 10.0f, 2.5f, 1.05f );
 }
 
 std::vector<VehicleSpec> regionalVehicles( bool second )
@@ -615,7 +618,15 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
     std::vector<VehicleSpec> out;
     auto add = [&]( const char *name, std::function<void( MeshBuilder &, CarDetailE )> build, float length, float width,
                     uint32_t fleets, uint8_t where, float pace, bool truck )
-    { out.push_back( { name, std::move( build ), length, width, fleets, where, pace, truck } ); };
+    {
+        const float height = truck ? 1.05f : 0.7f;
+        auto        lit = [inner = std::move( build ), length, width, height]( MeshBuilder &mb, CarDetailE d )
+        {
+            inner( mb, d );
+            if ( d == CarDetailE::NEAR ) fitSignals( mb, length, width, height );
+        };
+        out.push_back( { name, lit, length, width, fleets, where, pace, truck } );
+    };
     if ( !second )
     {
         add(
@@ -633,18 +644,18 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
         for ( int v = 0; v < 2; ++v )
             add(
                 v ? "chicken bus" : "school bus", [v]( MeshBuilder &mb, CarDetailE d ) { schoolBus( mb, v != 0, d ); },
-                10.6f, 2.4f, v ? bit( FleetE::LATIN ) : bit( FleetE::NORTH_AMERICA ), v ? 2 : 0, 0.8f, true );
+                10.85f, 2.4f, v ? bit( FleetE::LATIN ) : bit( FleetE::NORTH_AMERICA ), v ? 2 : 0, 0.8f, true );
         const Color pickups[4] = { rgb( 180, 30, 30 ), rgb( 236, 236, 232 ), rgb( 150, 154, 160 ), rgb( 36, 40, 48 ) };
         for ( Color c : pickups )
             add(
-                "pickup", [c]( MeshBuilder &mb, CarDetailE d ) { pickup( mb, c, d ); }, 5.0f, 1.95f,
+                "pickup", [c]( MeshBuilder &mb, CarDetailE d ) { pickup( mb, c, d ); }, 5.08f, 1.95f,
                 bit( FleetE::NORTH_AMERICA ) | bit( FleetE::LATIN ) | bit( FleetE::AFRICA ) | bit( FleetE::ARABIA ) |
                     bit( FleetE::OCEANIA ) | bit( FleetE::ISLANDS ),
                 2, 1.0f, false );
         for ( int v = 0; v < 2; ++v )
             add(
                 v ? "road train" : "long-nose rig", [v]( MeshBuilder &mb, CarDetailE d ) { bigRig( mb, v != 0, d ); },
-                v ? 36.9f : 19.8f, 2.5f, v ? bit( FleetE::OCEANIA ) : bit( FleetE::NORTH_AMERICA ), 2, v ? 0.85f : 0.9f,
+                v ? 36.9f : 20.25f, 2.5f, v ? bit( FleetE::OCEANIA ) : bit( FleetE::NORTH_AMERICA ), 2, v ? 0.85f : 0.9f,
                 true );
         add(
             "black cab",
@@ -703,10 +714,10 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
         return out;
     }
     add(
-        "jeepney", []( MeshBuilder &mb, CarDetailE d ) { jeepney( mb, d ); }, 6.6f, 2.0f, bit( FleetE::SOUTHEAST_ASIA ),
+        "jeepney", []( MeshBuilder &mb, CarDetailE d ) { jeepney( mb, d ); }, 7.06f, 2.0f, bit( FleetE::SOUTHEAST_ASIA ),
         0, 0.85f, false );
     add(
-        "kei truck", []( MeshBuilder &mb, CarDetailE d ) { keiTruck( mb, d ); }, 3.4f, 1.48f, bit( FleetE::EAST_ASIA ),
+        "kei truck", []( MeshBuilder &mb, CarDetailE d ) { keiTruck( mb, d ); }, 3.62f, 1.48f, bit( FleetE::EAST_ASIA ),
         0, 0.85f, false );
     add(
         "land cruiser",
@@ -729,15 +740,15 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
                 CarShape box = saloonShape();
                 for ( Station &s : box.m_body ) s.m_hw *= 0.94f;
                 box.m_body.front().m_yt = box.m_body.back().m_yt = 0.86f;
-                box.m_roundLamps = true;
+                box.m_head = box.m_tail = LampE::ROUND;
                 buildCar( mb, box, c, d );
             },
-            4.2f, 1.62f, bit( FleetE::EASTERN ), 0, 0.85f, false );
+            4.6f, 1.62f, bit( FleetE::EASTERN ), 0, 0.85f, false );
     for ( int v = 0; v < 2; ++v )
         add(
             "tractor",
             [v]( MeshBuilder &mb, CarDetailE d ) { tractor( mb, v ? rgb( 200, 30, 30 ) : rgb( 40, 120, 50 ), d ); },
-            3.6f, 2.0f, bit( FleetE::EUROPE ) | bit( FleetE::EASTERN ), 2, 0.38f, false );
+            3.7f, 2.0f, bit( FleetE::EUROPE ) | bit( FleetE::EASTERN ), 2, 0.38f, false );
     for ( int v = 0; v < 2; ++v )
         add(
             "camper van",
@@ -746,13 +757,303 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
                 Dress dress;
                 dress.m_cabin = rgb( 244, 242, 234 );
                 CarShape camper = vanShape();
-                camper.m_roundLamps = true;
+                camper.m_head = LampE::ROUND;
                 camper.m_grille = 0.2f;
                 buildCar( mb, camper, v ? rgb( 230, 120, 40 ) : rgb( 70, 150, 190 ), d, dress );
                 block( mb, d, Vector3{ 0, 2.17f, -0.6f }, Vector3{ 0.8f, 0.11f, 1.4f }, 0.1f, rgb( 244, 242, 234 ) );
             },
             4.9f, 1.9f, bit( FleetE::EUROPE ) | bit( FleetE::OCEANIA ), 2, 0.9f, false );
     return out;
+}
+
+namespace
+{
+
+/**
+ * @brief Puts a standing figure into the saddle: thighs forward, feet on the board, hands at the grips.
+ * @param[in] p     a vertex of the standing figure
+ * @param[in] limb  -1 body, 0 and 1 the legs, 2 and 3 the arms, 4 and 5 the legs under a long skirt
+ * @return where it goes
+ */
+Vector3 astride( Vector3 p, int limb )
+{
+    // The heights of the figure's joints (People.cpp), and the seated pose.
+    constexpr float HipY = 0.90f, KneeY = 0.43f, ShoulderY = 1.41f, ElbowY = 1.12f;
+    constexpr float Drop = 0.05f, Back = 0.22f, Lean = 10.0f * DEG2RAD, Thigh = 80.0f * DEG2RAD,
+                    Knee = 72.0f * DEG2RAD, Arm = 66.0f * DEG2RAD, Elbow = 14.0f * DEG2RAD;
+    auto turn = []( Vector3 q, float y0, float a )
+    {
+        const float y = q.y - y0, c = std::cos( a ), sn = std::sin( a );
+        return Vector3{ q.x, y0 + y * c - q.z * sn, y * sn + q.z * c };
+    };
+    if ( limb == 0 || limb == 1 || limb == 4 || limb == 5 )
+    {
+        if ( p.y < KneeY ) p = turn( p, KneeY, Knee );
+        p = turn( p, HipY, -Thigh );
+    }
+    else if ( limb == 2 || limb == 3 )
+    {
+        if ( p.y < ElbowY ) p = turn( p, ElbowY, -Elbow );
+        p = turn( turn( p, ShoulderY, -Arm ), HipY, Lean );
+    }
+    else if ( p.y > HipY )
+        p = turn( p, HipY, Lean );
+    p.y -= Drop;
+    p.z -= Back;
+    return p;
+}
+
+}   // namespace
+
+void fitSignals( MeshBuilder &mb, float length, float width, float height )
+{
+    const float l = length * 0.5f;
+    struct Point
+    {
+        Vector3 m_at;     ///< where the renderer puts its glow
+        Color   m_col;    ///< what the lamp there looks like unlit
+        float   m_half;   ///< half its width
+    };
+    std::vector<Point> points;
+    for ( float side : { -1.0f, 1.0f } )
+    {
+        const Color red{ 190, 30, 26, 255 }, amber{ 214, 128, 30, 255 }, white{ 232, 230, 220, 255 };
+        points.push_back( { { side * width * 0.32f, height, -l - 0.02f }, red, 0.07f } );
+        points.push_back( { { side * width * 0.44f, height, -l - 0.02f }, amber, 0.045f } );
+        points.push_back( { { side * width * 0.44f, height, l + 0.02f }, amber, 0.045f } );
+        points.push_back( { { side * width * 0.34f, height - 0.05f, l + 0.03f }, white, 0.075f } );
+    }
+    const Color board{ 40, 40, 46, 255 };
+    points.push_back( { { 0.0f, 0.5f, -l - 0.02f }, board, 0.19f } );
+    points.push_back( { { 0.0f, 0.42f, l + 0.02f }, board, 0.19f } );
+    // How far in from a point, towards the middle, the vehicle's surface lies (below 0: nowhere).
+    const size_t body = mb.positions().size();
+    auto         depth = [&]( Vector3 from )
+    {
+        const std::vector<float> &v = mb.positions();
+        const Ray                 ray{ from, { 0.0f, 0.0f, from.z < 0.0f ? 1.0f : -1.0f } };
+        float                     best = -1.0f;
+        for ( size_t t = 0; t + 8 < body; t += 9 )
+        {
+            const RayCollision c = GetRayCollisionTriangle( ray, { v[t], v[t + 1], v[t + 2] },
+                                                            { v[t + 3], v[t + 4], v[t + 5] },
+                                                            { v[t + 6], v[t + 7], v[t + 8] } );
+            if ( c.hit && ( best < 0.0f || c.distance < best ) ) best = c.distance;
+        }
+        return best;
+    };
+    for ( const Point &p : points )
+    {
+        const float out = p.m_at.z < 0.0f ? -1.0f : 1.0f;
+        float       d = depth( p.m_at ), x = p.m_at.x;
+        if ( d >= 0.0f && d <= 0.05f ) continue;
+        // Nothing just behind: a lamp on a housing that reaches back to the surface, on an arm where even that is not
+        // there (a tractor's, a long nose's).
+        if ( d < 0.0f )
+            for ( float in : { 0.75f, 0.5f, 0.25f, 0.0f } )
+            {
+                x = p.m_at.x * in;
+                d = depth( { x, p.m_at.y, p.m_at.z } );
+                if ( d >= 0.0f ) break;
+            }
+        float up = 0.0f;
+        if ( d < 0.0f )   // hung on a strut from whatever is above
+            for ( float above : { 0.2f, 0.4f, 0.7f, 1.0f, 1.5f } )
+            {
+                d = depth( { x, p.m_at.y + above, p.m_at.z } );
+                up = above;
+                if ( d >= 0.0f ) break;
+            }
+        if ( d < 0.0f ) continue;
+        if ( up > 0.0f )
+        {
+            const float z = p.m_at.z - out * ( d + 0.02f );
+            mb.box( { x, p.m_at.y + up * 0.5f, z }, { 0.025f, up * 0.5f, 0.025f }, board );
+        }
+        const float face = p.m_at.z - out * 0.015f, back = p.m_at.z - out * ( d + 0.02f );
+        if ( x != p.m_at.x )
+            mb.box( { ( x + p.m_at.x ) * 0.5f, p.m_at.y, back + out * 0.04f },
+                    { std::abs( p.m_at.x - x ) * 0.5f, 0.022f, 0.025f }, board );
+        const float deep = x != p.m_at.x ? 0.09f : std::abs( face - back );
+        mb.box( { p.m_at.x, p.m_at.y, face - out * deep * 0.5f }, { p.m_half, 0.05f, deep * 0.5f }, board );
+        mb.box( { p.m_at.x, p.m_at.y, p.m_at.z - out * 0.012f }, { p.m_half * 0.85f, 0.038f, 0.004f }, p.m_col,
+                Mat{ 0.0f, 0.75f } );
+    }
+}
+
+ScooterRider scooterRider( int which )
+{
+    switch ( which )
+    {
+    case 0: return { rgb( 240, 240, 236 ), rgb( 30, 30, 34 ), true };
+    case 1: return { rgb( 60, 90, 140 ), rgb( 230, 230, 230 ), false };
+    default: return { rgb( 200, 80, 40 ), rgb( 40, 90, 60 ), true };
+    }
+}
+
+void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
+{
+    const bool  far = detail == CarDetailE::FAR;
+    const Color dark = rgb( 40, 40, 44 ), seatCol = rgb( 34, 30, 30 ), silver = rgb( 170, 172, 178 );
+    const Mat   gloss{ 0.0f, 0.55f }, matt{ 0.0f, 0.05f }, chrome{ 0.0f, 0.75f };
+    for ( float z : { 0.68f, -0.66f } )
+        placeWheel( mb, Vector3{ 0.0f, 0.25f, z }, 0.25f, silver, far ? 0 : 1, 0.11f, 5, far ? 8 : 14 );
+    auto soft = [&]( Vector3 at, Vector3 half, float bevel, Color col, Mat mat )
+    {
+        if ( far )
+            mb.box( at, half, col, mat );
+        else
+            mb.roundBox( at, half, bevel, col, mat );
+    };
+    // A shell of cross-sections along z: z, half width, bottom, top.
+    auto shell = [&]( std::initializer_list<Station> parts, Color col, Mat mat )
+    {
+        const int                         n = far ? 6 : 10;
+        std::vector<std::vector<Vector3>> rings;
+        for ( const Station &q : parts )
+        {
+            std::vector<Vector3> ring;
+            for ( int i = 0; i < n; ++i )
+            {
+                const float a = Tau * ( static_cast<float>( i ) + 0.5f ) / static_cast<float>( n );
+                const float cs = std::cos( a ), sn = std::sin( a );
+                ring.push_back( Vector3{ q.m_hw * std::copysign( std::pow( std::abs( cs ), 0.65f ), cs ),
+                                         ( q.m_yb + q.m_yt ) * 0.5f +
+                                             ( q.m_yt - q.m_yb ) * 0.5f * std::copysign( std::pow( std::abs( sn ), 0.65f ), sn ),
+                                         q.m_z } );
+            }
+            rings.push_back( std::move( ring ) );
+        }
+        mb.loft( rings, col, mat, 55.0f );
+    };
+    // The leg shield, curved: its edges swept back, painted in front and dark behind.
+    {
+        const Vector3 up[4] = { { 0.17f, 0.27f, 0.46f }, { 0.22f, 0.50f, 0.56f }, { 0.20f, 0.78f, 0.55f },
+                                { 0.11f, 1.03f, 0.50f } };   // half width, height, z
+        const int     rows = far ? 3 : 4, cols = far ? 2 : 5;
+        for ( int face = 0; face < 2; ++face )
+        {
+            const size_t first = mb.vertexCount();
+            auto         p = [&]( int r, int k )
+            {
+                const Vector3 &q = up[far && r == 2 ? 3 : r];
+                const float    u = 2.0f * static_cast<float>( k ) / static_cast<float>( cols ) - 1.0f;
+                return Vector3{ u * q.x, q.y, q.z - 0.13f * u * u - ( face ? 0.035f : 0.0f ) };
+            };
+            for ( int r = 0; r + 1 < rows; ++r )
+                for ( int k = 0; k < cols; ++k )
+                    mb.quad( p( r, k ), p( r, k + 1 ), p( r + 1, k + 1 ), p( r + 1, k ), face ? dark : paint,
+                             face ? matt : gloss );
+            mb.smoothNormals( first, 60.0f );
+        }
+    }
+    // The footboard between the shield and the seat.
+    soft( { 0.0f, 0.29f, 0.14f }, { 0.17f, 0.035f, 0.34f }, 0.025f, paint, gloss );
+    if ( !far ) mb.box( { 0.0f, 0.33f, 0.12f }, { 0.13f, 0.006f, 0.28f }, dark, matt );
+    // The rounded body under the seat and over the rear wheel, and the seat on it.
+    if ( far )
+        shell( { { -0.93f, 0.09f, 0.58f, 0.74f }, { -0.45f, 0.21f, 0.36f, 0.76f }, { -0.06f, 0.15f, 0.28f, 0.66f } },
+               paint, gloss );
+    else
+        shell( { { -0.94f, 0.07f, 0.62f, 0.73f },
+                 { -0.82f, 0.15f, 0.52f, 0.77f },
+                 { -0.55f, 0.21f, 0.40f, 0.77f },
+                 { -0.30f, 0.21f, 0.30f, 0.75f },
+                 { -0.12f, 0.19f, 0.28f, 0.72f },
+                 { -0.03f, 0.13f, 0.30f, 0.60f } },
+               paint, gloss );
+    if ( far )
+        mb.box( { 0.0f, 0.79f, -0.36f }, { 0.11f, 0.045f, 0.32f }, seatCol, matt );
+    else
+        shell( { { -0.68f, 0.08f, 0.75f, 0.82f }, { -0.45f, 0.13f, 0.74f, 0.85f }, { -0.22f, 0.11f, 0.73f, 0.82f },
+                 { -0.04f, 0.06f, 0.71f, 0.79f } },
+               seatCol, matt );
+    // The front mudguard over its wheel.
+    {
+        const size_t first = mb.vertexCount();
+        const int    n = far ? 2 : 6;
+        for ( int i = 0; i < n; ++i )
+        {
+            auto p = [&]( int j, float x, float rad )
+            {
+                const float a = ( 28.0f + 124.0f * static_cast<float>( j ) / static_cast<float>( n ) ) * DEG2RAD;
+                return Vector3{ x, 0.25f + std::sin( a ) * rad, 0.68f + std::cos( a ) * rad };
+            };
+            mb.quad( p( i, -0.085f, 0.275f ), p( i, 0.0f, 0.31f ), p( i + 1, 0.0f, 0.31f ), p( i + 1, -0.085f, 0.275f ),
+                     paint, gloss );
+            mb.quad( p( i, 0.0f, 0.31f ), p( i, 0.085f, 0.275f ), p( i + 1, 0.085f, 0.275f ), p( i + 1, 0.0f, 0.31f ),
+                     paint, gloss );
+        }
+        mb.smoothNormals( first, 60.0f );
+    }
+    // Fork, steering column, the headset with its round headlight, the handlebar.
+    if ( !far )
+    {
+        for ( float side : { -1.0f, 1.0f } )
+            mb.limb( { side * 0.08f, 0.25f, 0.68f }, { side * 0.06f, 0.62f, 0.56f }, 0.022f, 0.028f, 6, silver, chrome, 0 );
+        mb.limb( { 0.0f, 0.55f, 0.55f }, { 0.0f, 1.08f, 0.46f }, 0.05f, 0.045f, 8, paint, gloss, 0 );
+        mb.ball( { 0.0f, 1.09f, 0.47f }, { 0.12f, 0.085f, 0.11f }, paint, 1, gloss );
+        mb.limb( { -0.30f, 1.09f, 0.43f }, { 0.30f, 1.09f, 0.43f }, 0.018f, 0.018f, 6, dark, matt, 0 );
+        for ( float side : { -1.0f, 1.0f } )
+        {
+            mb.limb( { side * 0.23f, 1.09f, 0.43f }, { side * 0.33f, 1.09f, 0.43f }, 0.028f, 0.028f, 6, seatCol, matt, 0 );
+            mb.limb( { side * 0.2f, 1.1f, 0.44f }, { side * 0.33f, 1.27f, 0.45f }, 0.009f, 0.009f, 4, dark, matt, 0 );
+            mb.ball( { side * 0.345f, 1.29f, 0.45f }, { 0.055f, 0.038f, 0.018f }, paint, 0, gloss );
+            mb.box( { side * 0.345f, 1.29f, 0.43f }, { 0.04f, 0.026f, 0.003f }, silver, chrome );
+        }
+        // The exhaust and the rear spring.
+        mb.limb( { 0.15f, 0.27f, -0.3f }, { 0.17f, 0.3f, -0.86f }, 0.035f, 0.05f, 8, silver, chrome, 0 );
+    }
+    else
+    {
+        mb.box( { 0.0f, 0.8f, 0.5f }, { 0.04f, 0.28f, 0.04f }, paint, gloss );
+        mb.box( { 0.0f, 1.09f, 0.45f }, { 0.31f, 0.025f, 0.03f }, dark, matt );
+    }
+    // Headlight, the tail's lamp bar with the brake lamps at its ends and the indicators outside them.
+    if ( far )
+        mb.box( { 0.0f, 1.08f, 0.56f }, { 0.07f, 0.055f, 0.02f }, rgb( 255, 246, 224 ), Mat{ 0.7f, 0.3f } );
+    else
+        mb.ball( { 0.0f, 1.085f, 0.565f }, { 0.075f, 0.062f, 0.03f }, rgb( 255, 246, 224 ), 1, Mat{ 0.7f, 0.3f } );
+    if ( !far )
+    {
+        for ( float side : { -1.0f, 1.0f } )   // the grab rail round the tail, out to the lamps
+        {
+            mb.limb( { side * 0.11f, 0.70f, -0.86f }, { side * 0.33f, 0.70f, -0.935f }, 0.018f, 0.018f, 4, dark, matt, 0 );
+        }
+        soft( { 0.0f, 0.69f, -0.945f }, { 0.07f, 0.04f, 0.02f }, 0.015f, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
+    }
+    for ( float side : { -1.0f, 1.0f } )
+    {
+        mb.box( { side * 0.255f, 0.70f, -0.952f }, { 0.03f, 0.032f, 0.016f }, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
+        if ( !far ) mb.box( { side * 0.33f, 0.70f, -0.95f }, { 0.028f, 0.028f, 0.018f }, rgb( 255, 160, 30 ), Mat{ 0.2f, 0.5f } );
+    }
+    // The board its number plate is screwed to, on a bracket under the tail.
+    if ( !far ) mb.box( { 0.0f, 0.5f, -0.955f }, { 0.09f, 0.055f, 0.006f }, dark, matt );
+    if ( !far ) mb.limb( { 0.0f, 0.5f, -0.95f }, { 0.0f, 0.62f, -0.88f }, 0.012f, 0.012f, 4, dark, matt, 0 );
+    if ( rider < 0 ) return;
+    const ScooterRider who = scooterRider( rider );
+    LookContext        ctx;
+    ctx.m_fleet = FleetE::SOUTHEAST_ASIA;
+    Look look = pickLook( ctx, hash64( static_cast<uint64_t>( rider ) * 131 + 7 ) );
+    look.m_female = who.m_female;
+    look.m_longHair = who.m_female;
+    look.m_top = rider == 1 ? TopE::JACKET : TopE::SHIRT;
+    look.m_bottom = BottomE::TROUSERS;
+    look.m_full = FullE::NONE;
+    look.m_extras = 0;
+    look.m_head = HeadE::NONE;
+    look.m_carry = CarryE::NONE;
+    look.m_umbrella = false;
+    look.m_topColor = who.m_shirt;
+    MeshBuilder figure;
+    buildFigure( look, figure, far ? FigureDetailE::FAR : FigureDetailE::NEAR );
+    mb.appendPosed( figure, []( Vector3 p, int limb, float ) { return astride( p, limb ); }, Vector3{ 0, 0, 0 }, 0.0f,
+                    1.0f );
+    // The helmet where the head went, and its visor.
+    const Vector3 head = astride( Vector3{ 0.0f, 1.675f, 0.0f }, -1 );
+    mb.ball( { head.x, head.y + 0.015f, head.z - 0.005f }, { 0.14f, 0.14f, 0.155f }, who.m_helmet, far ? 0 : 1, gloss );
+    if ( !far )
+        mb.ball( { head.x, head.y, head.z + 0.1f }, { 0.11f, 0.055f, 0.07f }, rgb( 24, 30, 42 ), 1, Mat{ 0.0f, 0.95f } );
 }
 
 }   // namespace sunstreak

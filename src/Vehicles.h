@@ -47,4 +47,38 @@ std::vector<VehicleSpec> regionalVehicles( bool second );
  */
 void buildSemi( MeshBuilder &mb, Color cab, Color trailer, CarDetailE detail );
 
+/**
+ * @brief Gives a vehicle a lamp or a plate's board wherever the renderer puts a glow or a plate and the body does not
+ *        reach: brake lights, indicators, headlights, number plates.
+ * @param[in,out] mb      the vehicle, facing +z
+ * @param[in]     length  its length
+ * @param[in]     width   its width
+ * @param[in]     height  the height of its brake lights and indicators (0.7, a lorry's 1.05)
+ */
+void fitSignals( MeshBuilder &mb, float length, float width, float height );
+
+/** @brief Who rides the scooters: the shirt and the helmet each wears (a thrown rider is dressed by them). */
+struct ScooterRider
+{
+    Color m_shirt{};          ///< the shirt
+    Color m_helmet{};         ///< the helmet
+    bool  m_female = false;   ///< a woman
+};
+
+/**
+ * @brief The riders of the three scooters.
+ * @param[in] which  0..2
+ * @return the rider
+ */
+ScooterRider scooterRider( int which );
+
+/**
+ * @brief A scooter: curved leg shield, footboard, seat, rounded tail, handlebar with mirrors, round headlight.
+ * @param[out] mb      where the triangles go (facing +z, its wheels on y = 0)
+ * @param[in]  paint   body colour
+ * @param[in]  detail  how finely (NEAR or FAR)
+ * @param[in]  rider   0..2 who rides it, below 0 nobody
+ */
+void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider = -1 );
+
 }   // namespace sunstreak

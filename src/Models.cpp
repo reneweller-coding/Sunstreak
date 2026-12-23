@@ -378,6 +378,16 @@ void Models::buildFarProps()
             const Vector3      ea = all.extent();
             const float        size = std::max( { ea.x, ea.y, ea.z } );
             // Litter, tufts and posts vanish from afar; the rest loses what is smaller than a fortieth of it.
+            // A vehicle of the data has its own far model: thinned out, a car body would be full of holes.
+            const long shape = static_cast<long>( v ) -
+                               static_cast<long>( m_props[k].size() ) + static_cast<long>( dataShapes().size() );
+            if ( k == static_cast<size_t>( PropKindE::LANDMARK ) && shape >= 0 &&
+                 vehicleShape( dataShapes()[static_cast<size_t>( shape )] ) )
+            {
+                m_propsFar[k].emplace_back();
+                buildDataShape( m_propsFar[k].back(), dataShapes()[static_cast<size_t>( shape )] );
+                continue;
+            }
             m_propsFar[k].push_back( size < 1.5f ? MeshBuilder{}
                                                  : all.simplified( std::clamp( size * 0.025f, 0.3f, 2.0f ) ) );
         }
@@ -1849,40 +1859,24 @@ void Models::buildVehicles()
     addRegional( false );
     const Color scooters[3] = { rgb( 220, 40, 40 ), rgb( 240, 240, 236 ), rgb( 50, 120, 200 ) };
     for ( int v = 0; v < 3; ++v )
-    {   // Scooter with its rider.
-        MeshBuilder mb, bare;
-        for ( float z : { 0.62f, -0.6f } )
-            mb.tube( Vector3{ -0.06f, 0.28f, z }, Vector3{ 0.06f, 0.28f, z }, 0.28f, 8, rgb( 20, 20, 22 ), Mat{},
-                     true );
-        mb.box( Vector3{ 0, 0.55f, -0.2f }, Vector3{ 0.2f, 0.2f, 0.55f }, scooters[v], Mat{ 0.0f, 0.5f } );
-        mb.box( Vector3{ 0, 0.85f, 0.55f }, Vector3{ 0.18f, 0.35f, 0.08f }, scooters[v], Mat{ 0.0f, 0.5f } );
-        mb.tube( Vector3{ -0.3f, 1.2f, 0.55f }, Vector3{ 0.3f, 1.2f, 0.55f }, 0.025f, 4, rgb( 40, 40, 44 ) );
-        const Color shirt = v == 0 ? rgb( 240, 240, 236 ) : v == 1 ? rgb( 60, 90, 140 ) : rgb( 200, 80, 40 );
-        const Color helmet = v == 1 ? rgb( 230, 230, 230 ) : rgb( 30, 30, 34 );
-        bare = mb;   // the scooter so far; its lamps follow below
-        mb.box( Vector3{ 0, 1.15f, -0.25f }, Vector3{ 0.2f, 0.32f, 0.12f }, shirt );
-        mb.blob( Vector3{ 0, 1.65f, -0.2f }, Vector3{ 0.14f, 0.15f, 0.15f }, helmet, 41 + v, 0.0f );
-        for ( float side : { -1.0f, 1.0f } )
-        {
-            mb.tube( Vector3{ side * 0.12f, 0.85f, -0.25f }, Vector3{ side * 0.15f, 0.6f, 0.15f }, 0.06f, 4,
-                     rgb( 50, 60, 80 ) );
-            mb.tube( Vector3{ side * 0.18f, 1.35f, -0.2f }, Vector3{ side * 0.28f, 1.2f, 0.5f }, 0.05f, 4, shirt );
-        }
-        for ( MeshBuilder *m : { &mb, &bare } )
-        {
-            m->quad( Vector3{ 0.08f, 0.85f, 0.64f }, Vector3{ -0.08f, 0.85f, 0.64f }, Vector3{ -0.08f, 0.95f, 0.64f },
-                     Vector3{ 0.08f, 0.95f, 0.64f }, rgb( 255, 246, 224 ), Mat{ 0.7f, 0.3f } );
-            m->quad( Vector3{ -0.08f, 0.6f, -0.76f }, Vector3{ 0.08f, 0.6f, -0.76f }, Vector3{ 0.08f, 0.68f, -0.76f },
-                     Vector3{ -0.08f, 0.68f, -0.76f }, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
-        }
+    {   // Scooter with its rider, and without for when the rider has been thrown off.
+        MeshBuilder mb, far, bare, bareFar;
+        buildScooter( mb, scooters[v], CarDetailE::NEAR, v );
+        buildScooter( far, scooters[v], CarDetailE::FAR, v );
+        buildScooter( bare, scooters[v], CarDetailE::NEAR );
+        buildScooter( bareFar, scooters[v], CarDetailE::FAR );
         addVehicle( mb, 1.9f, 0.8f,
                     bit( FleetE::SOUTHEAST_ASIA ) | bit( FleetE::EAST_ASIA ) | bit( FleetE::SOUTH_ASIA ), 0, 0.7f,
-                    false );
+                    false, &far );
         VehicleModel &two = m_traffic.back();
         two.m_twoWheeler = true;
+        bare.tagWheels();
+        bareFar.tagWheels();
         two.m_bare = bare.upload();
-        two.m_shirt = shirt;
-        two.m_helmet = helmet;
+        two.m_bareFar = bareFar.upload();
+        const ScooterRider who = scooterRider( v );
+        two.m_shirt = who.m_shirt;
+        two.m_helmet = who.m_helmet;
     }
     addRegional( true );
 
@@ -2235,6 +2229,7 @@ void Models::unload()
         UnloadMesh( v.m_mesh );
         if ( v.m_far.vaoId ) UnloadMesh( v.m_far );
         if ( v.m_bare.vaoId ) UnloadMesh( v.m_bare );
+        if ( v.m_bareFar.vaoId ) UnloadMesh( v.m_bareFar );
     }
     for ( Mesh &m : m_debris )
         if ( m.vaoId ) UnloadMesh( m );

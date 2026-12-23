@@ -145,6 +145,7 @@ shape ROCK_ART_OVERHANG
 shape CAR_TRANSPORTER
     home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:BRITISH, fleet:EAST_ASIA, fleet:EASTERN | 0.004 2 30
     # A car transporter parked at the services: a lorry with a two-deck trailer loaded with shiny new cars in different colours.
+    vehicle
     box 0 1.6 5.5 1.2 1.1 1.2 F2F2F2
     box 0 2.0 6.71 1.05 0.4 0.01 2A3A4A glass
     box 0 0.9 -2 1.25 0.12 8 6A6A6A
@@ -163,6 +164,7 @@ shape CAR_TRANSPORTER
 shape CEMENT_MIXER
     home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:LATIN, fleet:EAST_ASIA, fleet:ARABIA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA, fleet:AFRICA, fleet:OCEANIA, fleet:EASTERN | 0.003 2 30 | town
     # A cement mixer truck at the building site: the big striped drum slowly turning on the back, the chute folded down at the rear.
+    vehicle
     box 0 1.5 3 1.2 1.0 1 F2F2F2
     box 0 1.9 4.01 1.05 0.4 0.01 2A3A4A glass
     box 0 0.9 -1 1.1 0.15 3.5 4A4A4A
@@ -177,6 +179,7 @@ shape CEMENT_MIXER
 shape TOW_TRUCK
     home USA, CANADA, AUSTRALIA, GERMANY, ENGLAND, FRANCE, NETHERLANDS, MEXICO | 0.003 2 25
     # A tow truck with its catch: a pickup with a boom and flashing amber light bar, towing a crumpled car with its front wheels lifted.
+    vehicle
     box 0 1.0 2 1.0 0.45 1.4 E8E8E8
     box 0 1.7 1.2 0.95 0.4 0.7 E8E8E8
     box 0 1.75 1.91 0.85 0.3 0.01 2A3A4A glass
@@ -196,6 +199,7 @@ shape TOW_TRUCK
 shape BOAT_ON_TRAILER
     home USA, CANADA, AUSTRALIA, NEW ZEALAND, SWEDEN, NORWAY, FINLAND, DENMARK | 0.004 2 25 | country
     # A fishing boat on its trailer behind a pickup in the driveway: a white aluminium boat with an outboard motor, covered with a tarp.
+    vehicle
     box 0 0.85 3 0.95 0.4 1.5 2A4A6A
     box 0 1.5 2.5 0.9 0.35 0.9 2A4A6A
     box 0 0.75 1.2 0.95 0.35 0.4 2A4A6A
@@ -213,6 +217,7 @@ shape BOAT_ON_TRAILER
 shape FARM_QUAD_BIKE
     home NEW ZEALAND, AUSTRALIA, IRELAND, WALES, SCOTLAND, ENGLAND:NORTH WEST, ENGLAND:SOUTH WEST | 0.004 3 40 | country
     # A farmer on a quad bike in the paddock: red four-wheeler with racks front and back, a sheepdog riding on the rear rack.
+    vehicle
     box 0 0.65 0 0.5 0.2 0.8 C82A2A
     box 0 0.95 -0.1 0.3 0.12 0.4 1E1E1E
     mirror
