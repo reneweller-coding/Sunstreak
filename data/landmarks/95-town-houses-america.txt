@@ -323,3 +323,454 @@ shape OURO_PRETO_SOBRADO
     tri -6 8.6 5 6 8.6 5 0 12 5 F2EEE2
     box -2 11.6 2.5 0.3 0.8 0.3 F2EEE2
     windows -6 3.5 5 0 -1 10 4.6
+
+# --- Philadelphia and Washington ---------------------------------------------
+
+shape PHILLY_ROW
+    # A Philadelphia row house: flat brick front, white sashes with shutters, white marble lintels, a plain white
+    # cornice; all alike down the block.
+    box 0 6 0 6 6 2.5 A
+    casements 6 4.4 -2.5 0 1 5 6.4 2 2 1.0 1.9 FAFAF4 lit 0.3 bar head E8E6DE sill E8E6DE shutters 2A3A32
+    box 6.1 4.3 0 0.09 0.1 2.5 E8E6DE
+    box 6.15 11.3 0 0.18 0.3 2.5 FAFAF4
+    box 6.3 11.75 0 0.35 0.15 2.5 FAFAF4
+    repeat 6 0 0 0.9
+    box 6.28 11.35 -2.25 0.1 0.2 0.08 E8E6DE
+    box -1.5 12.6 -2.2 0.7 0.9 0.3 A:0.8
+    repeat 2 0.5 0 0
+    cyl -1.75 13.5 -2.2 0.12 0.1 0.35 5 8A4A34
+    windows -6 4 2.5 0 -1 5 8
+
+shape DC_ROWHOUSE
+    # A Washington row house: coloured brick, a square-cut bay rising to a turret with a pointed slate cap, an arched
+    # window hood.
+    box 0 6 0 6 6 2.5 A
+    quad 6 4.3 -2.3 6.7 4.3 -1.8 6.7 11.6 -1.8 6 11.6 -2.3 A:0.9
+    quad 6.7 4.3 -1.8 6.7 4.3 0.1 6.7 11.6 0.1 6.7 11.6 -1.8 A
+    quad 6.7 4.3 0.1 6 4.3 0.6 6 11.6 0.6 6.7 11.6 0.1 A:0.9
+    casements 6.7 4.5 -1.8 0 1 1.9 6.6 2 2 0.66 2.1 F2EEE2 lit 0.3 bar
+    casements 6 4.5 0.8 0 1 1.5 6.6 1 2 0.95 2.1 F2EEE2 lit 0.3 bar head D8CDB6 sill D8CDB6
+    box 6.4 7.8 -0.85 0.4 0.14 1.3 D8CDB6
+    box 6.4 11.75 -0.85 0.5 0.18 1.5 D8CDB6
+    spire 5.8 11.9 -0.85 1.55 3.6 8 4A5058
+    box 6.2 11.9 1.5 0.25 0.3 1.0 D8CDB6
+    box 5.9 12.45 1.5 0.14 0.3 1.0 A
+    tri 6.05 12.7 2.4 6.05 12.7 0.6 6.05 13.6 1.5 A
+    box -2 12.8 1.8 0.4 0.9 0.3 A:0.8
+    windows -6 4 2.5 0 -1 5 8
+
+# --- Charleston and Savannah -------------------------------------------------
+
+shape CHARLESTON_PIAZZA
+    # A Charleston house: porches one above the other along the front with white columns and rails, a pale pastel
+    # wall, black shutters, a standing-seam roof with a dormer.
+    box -0.7 5.8 0 4.8 5.8 5 A
+    casements 4.1 4.6 -4.8 0 1 9.6 6.4 4 2 0.9 2.3 FAFAF4 lit 0.3 bar shutters 1E2A24
+    repeat 3 0 3.4 0
+    box 5.25 4.35 0 1.2 0.12 5 F4F2EA
+    repeat 2 0 3.4 0
+    railing 6.4 4.47 -4.9 0 1 9.8 0.9 F4F2EA 24
+    repeat 5 0 0 2.42
+    cyl 6.25 4.47 -4.84 0.14 0.11 3.0 6 FAFAF4
+    repeat 5 0 0 2.42
+    cyl 6.25 7.87 -4.84 0.14 0.11 3.0 6 FAFAF4
+    tbox -0.4 11.3 0 6.9 5 -0.7 14.2 0 0.3 3.4 B
+    box 2.6 12.6 0 0.8 0.7 0.8 A
+    box 3.42 12.6 0 0.02 0.5 0.5 C lit
+    hip 2.6 13.3 0 0.8 0.8 0.7 0.2 B
+    box -2.5 14 -3 0.35 1.2 0.35 A:0.75
+    casements -5.5 4 4.8 0 -1 9.6 7 3 2 0.9 1.8 FAFAF4 lit 0.3 shutters 1E2A24
+
+shape SAVANNAH_BRICK
+    # A Savannah townhouse: old brick or stucco, an iron-lace veranda across the first floor under its own roof, tall
+    # windows, a parapet with a cornice.
+    box 0 5.8 0 6 5.8 5 A
+    casements 6 4.4 -5 0 1 10 6.4 4 2 1.05 2.4 FAFAF4 lit 0.3 bar head E8E2D2 sill E8E2D2
+    box 6.55 4.34 0 0.58 0.1 4.9 3A3C40
+    railing 7.1 4.44 -4.9 0 1 9.8 0.95 17181A 30
+    repeat 5 0 0 2.4
+    box 7.05 5.85 -4.8 0.035 1.4 0.035 17181A
+    repeat 4 0 0 2.4
+    tri 7.05 7.2 -4.8 7.05 6.6 -4.8 7.05 7.2 -4.1 17181A
+    repeat 4 0 0 2.4
+    tri 7.05 7.2 -2.4 7.05 7.2 -3.1 7.05 6.6 -2.4 17181A
+    box 7.05 7.25 0 0.04 0.06 4.9 17181A
+    quad 6 7.85 -4.95 6 7.85 4.95 7.2 7.3 4.95 7.2 7.3 -4.95 5C6A66
+    box 6.2 11.25 0 0.25 0.16 5 E8E2D2
+    box 5.9 11.85 0 0.14 0.45 5 A
+    box 5.95 12.35 0 0.2 0.08 5 E8E2D2
+    mirror
+    box -2 12.4 4.2 1.2 1.1 0.35 A:0.8
+    windows -6 4 5 0 -1 10 7.6
+
+# --- Chicago and St Louis ----------------------------------------------------
+
+shape CHICAGO_THREE_FLAT
+    # A three-flat of Chicago and St Louis: deep red brick, a rounded stone-banded bay the height of the front, stone
+    # sills and lintels, a parapet with a stone crest.
+    box 0 7 0 6 7 2.5 A
+    quad 6 4.2 -2.3 6.8 4.2 -1.7 6.8 13.4 -1.7 6 13.4 -2.3 A:0.9
+    quad 6.8 4.2 -1.7 6.8 4.2 0.2 6.8 13.4 0.2 6.8 13.4 -1.7 A
+    quad 6.8 4.2 0.2 6 4.2 0.8 6 13.4 0.8 6.8 13.4 0.2 A:0.9
+    casements 6.8 4.6 -1.7 0 1 1.9 8.8 1 3 1.45 1.8 D8CFC0 lit 0.3 bar
+    casements 6 4.6 -2.3 0.8 0.6 1.0 8.8 1 3 0.55 1.8 D8CFC0 lit 0.2
+    casements 6.8 4.6 0.2 -0.8 0.6 1.0 8.8 1 3 0.55 1.8 D8CFC0 lit 0.2
+    casements 6 4.6 1.0 0 1 1.3 8.8 1 3 0.8 1.8 D8CFC0 lit 0.3 head D8CFC0 sill D8CFC0
+    repeat 3 0 2.93 0
+    box 6.45 4.75 -0.75 0.42 0.12 1.35 D8CFC0
+    repeat 3 0 2.93 0
+    box 6.45 7.0 -0.75 0.42 0.1 1.35 D8CFC0
+    box 6.45 13.55 -0.75 0.5 0.18 1.6 D8CFC0
+    box 6.15 14.05 0 0.18 0.14 2.5 D8CFC0
+    box 5.9 14.45 0 0.14 0.3 2.5 A
+    tri 6.05 14.7 -0.6 6.05 14.7 -1.0 6.05 15.3 -0.8 D8CFC0
+    box 5.95 15.0 -0.75 0.18 0.28 1.0 A
+    box 6.0 15.35 -0.75 0.22 0.08 1.15 D8CFC0
+    box -2 14.9 1.4 0.35 0.9 0.35 A:0.8
+    windows -6 4 2.5 0 -1 5 10
+
+# --- Los Angeles, Hollywood and Miami Beach ----------------------------------
+
+shape LA_STUCCO
+    # A Spanish revival house of Los Angeles: cream or pink stucco, a round-arched big window, red tile eaves, a
+    # little tower with a tiled cap, a fan palm.
+    box -0.5 2.4 0 3.5 2.4 4.5 A
+    box 0.3 3.4 -3.0 2.7 3.4 1.6 A
+    hip 0.3 6.8 -3.0 2.7 1.6 1.3 0.35 B
+    quad 3.55 4.4 4.7 3.55 4.4 -1.4 2.2 5.4 -1.4 2.2 5.4 4.7 B
+    quad 2.2 5.4 -1.4 -4.3 4.8 -1.4 -4.3 4.8 4.7 2.2 5.4 4.7 B:0.85
+    tri -4 4.8 4.5 3 4.8 4.5 2.2 5.4 4.5 A
+    box 3.02 1.9 1.4 0.03 1.2 1.3 C lit
+    hoop 3.02 3.0 1.4 1.3 0.07 10 7A4A34
+    casements 3.0 0.9 2.9 0 1 1.4 1.8 1 1 0.8 1.3 5A3A28 lit 0.3
+    casements 3.0 4.2 -4.4 0 1 2.8 1.8 2 1 0.7 1.2 5A3A28 lit 0.3 bar sill B0603C
+    casements 3.0 0.9 -4.4 0 1 2.8 2.2 2 1 0.8 1.4 5A3A28 lit 0.3
+    tube 2.6 0 5.6 3.0 8.2 5.9 0.14 5 8A6A4A
+    fronds 3.0 8.2 5.9 9 1.8 0.9 3E7A34
+    casements -4 0.8 4.5 0 -1 9 3.4 3 1 0.9 1.3 5A3A28 lit 0.3
+
+shape LA_RANCH
+    # A flat-roofed modern house of the hills: broad glass, a thin floating roof, a wing above the garage, warm
+    # stucco.
+    box -0.6 2.1 0 3.4 2.1 4.6 A
+    box -1.2 5.4 -1.6 3.2 1.2 3.0 F2EEE6
+    box 0 4.32 0.4 4.4 0.14 4.9 E8E4DA
+    box -0.8 6.75 -1.6 4.2 0.13 3.3 E8E4DA
+    casements 2.8 0.6 -1.2 0 1 5.6 3.2 3 1 1.65 2.5 3A3C40 lit 0.5
+    casements 2.0 4.6 -4.4 0 1 5.6 1.7 4 1 1.2 1.4 3A3C40 lit 0.4
+    box 2.82 1.3 -3.0 0.04 1.25 1.35 9A8A74
+    repeat 7 0 0 0.3
+    box 3.5 2.1 -4.6 0.06 2.1 0.05 7A5A3C
+    spire 3.0 0 5.3 0.4 5.0 6 2E5030
+    casements -4 0.6 4.6 0 -1 9.2 2.6 3 1 1.2 1.4 3A3C40 lit 0.3
+
+shape MIAMI_DECO
+    # An Art Deco front of Miami Beach: white and pastel stucco, eyebrows over every window row, a tall fin up the
+    # middle with a stepped crown, porthole windows.
+    box 0 5.6 0 4.5 5.6 5 F6F2EA
+    casements 4.5 4.5 -5 0 1 3.8 6.0 3 2 0.9 1.3 A lit 0.4
+    casements 4.5 4.5 1.2 0 1 3.8 6.0 3 2 0.9 1.3 A lit 0.4
+    mirror
+    repeat 2 0 3 0
+    box 4.95 6.85 3.1 0.48 0.1 1.9 A
+    mirror
+    box 5.0 10.4 3.1 0.52 0.12 1.9 A
+    mirror
+    box 4.53 4.35 3.1 0.04 0.12 1.9 A
+    box 4.8 8.4 0 0.35 4.2 0.75 A
+    box 4.95 8.8 0 0.2 4.5 0.3 F6F2EA
+    box 4.8 13.6 0 0.25 0.5 0.5 A
+    box 4.8 14.7 0 0.14 0.65 0.16 F6F2EA
+    repeat 3 0 2.0 0
+    hoop 5.18 6.3 0.0 0.26 0.07 8 6A8A98
+    box 4.55 11.25 0 0.08 0.2 5 A
+    box 4.4 11.75 3.1 0.1 0.35 1.9 F6F2EA
+    box 4.4 12.2 3.1 0.12 0.1 1.2 A
+    box 4.4 11.75 -3.1 0.1 0.35 1.9 F6F2EA
+    box 4.4 12.2 -3.1 0.12 0.1 1.2 A
+    box -1.5 11.8 0 2 0.6 2 F6F2EA:0.92
+    casements -4.5 0.8 5 0 -1 10 10 3 3 0.9 1.2 A lit 0.3
+
+shape MIAMI_HOUSE
+    # A small Miami Beach house: pastel, flat roof with a stepped middle parapet, corner windows under a broad
+    # eyebrow, a palm.
+    box 0 2.3 0 3.6 2.3 4.6 A
+    casements 3.6 0.9 -4.6 0 1 3.4 1.8 2 1 1.4 1.2 F6F2EA lit 0.4
+    casements 3.6 0.9 1.2 0 1 3.4 1.8 2 1 1.4 1.2 F6F2EA lit 0.4
+    box 3.9 2.95 0 0.45 0.09 4.75 F6F2EA
+    mirror
+    box 4.3 1.45 4.65 0.04 1.45 0.04 F6F2EA
+    box 3.64 2.0 0 0.06 2.0 0.9 F6F2EA
+    box 3.72 1.3 0 0.02 1.2 0.45 2A8A8A
+    box 3.55 5.0 0 0.12 0.4 4.6 F6F2EA
+    box 3.55 5.75 0 0.12 0.4 1.8 F6F2EA
+    box 3.55 6.4 0 0.12 0.28 0.8 F6F2EA
+    repeat 3 0 0.28 0
+    box 3.72 4.85 0 0.04 0.06 4.6 2A8A8A
+    hoop 3.72 5.6 0 0.33 0.08 8 2A8A8A
+    tube 2.8 0 5.6 3.3 6.5 6.0 0.13 5 8A6A4A
+    fronds 3.3 6.5 6.0 9 1.7 0.9 3E7A34
+    casements -3.6 0.8 4.6 0 -1 9.2 2.6 3 1 1.1 1.2 F6F2EA lit 0.3
+
+# --- Quebec City, Toronto, Newfoundland and the American shore ---------------
+
+shape QUEBEC_STONE
+    # A house of old Quebec: grey field stone, red or blue frames, a very steep tin roof with two rows of dormers and
+    # broad fire-wall chimneys at the ends.
+    box 0 4.6 0 5 4.6 5 A
+    casements 5 4.4 -4.7 0 1 9.4 4.5 4 2 0.95 1.55 B lit 0.35 bar
+    repeat 4 0 1.2 0
+    box 5.02 4.7 -2.4 0.02 0.14 0.6 A:0.86
+    repeat 4 0 1.2 0
+    box 5.02 5.1 2.5 0.02 0.14 0.5 A:1.1
+    box 5.12 9.25 0 0.18 0.1 5 D8D4C8
+    quad 5.5 9.3 4.7 5.5 9.3 -4.7 0 15.2 -4.7 0 15.2 4.7 B
+    quad 0 15.2 -4.7 -5.5 9.3 -4.7 -5.5 9.3 4.7 0 15.2 4.7 B:0.85
+    repeat 3 0 0 3.0
+    box 3.9 10.8 -3 0.7 0.65 0.6 F2EEE2
+    repeat 3 0 0 3.0
+    box 4.62 10.8 -3 0.02 0.48 0.4 C lit
+    repeat 3 0 0 3.0
+    hip 3.9 11.45 -3 0.7 0.6 0.55 0.2 B
+    repeat 2 0 0 3.4
+    box 2.1 12.9 -1.7 0.5 0.4 0.4 F2EEE2
+    repeat 2 0 0 3.4
+    box 2.62 12.9 -1.7 0.02 0.28 0.25 C lit
+    mirror
+    tri -5 9.2 4.85 5 9.2 4.85 0 15.4 4.85 A:0.9
+    mirror
+    tri -5 9.2 4.99 5 9.2 4.99 0 15.4 4.99 A:0.9
+    mirror
+    box 0 15.6 4.7 1.1 1.0 0.28 A
+    mirror
+    box 0 16.65 4.7 1.2 0.08 0.3 D8D4C8
+    casements -5 1 5 0 -1 10 7.6 3 2 0.8 1.2 B lit 0.3
+
+shape TORONTO_BAY_GABLE
+    # A Toronto bay-and-gable: red brick, a three-sided bay up both floors into a steep gable with painted barge
+    # boards, a porch roof beside it.
+    box 0 4.8 0 6 4.8 2.5 A
+    quad 6 4.2 -2.3 6.75 4.2 -1.75 6.75 9.6 -1.75 6 9.6 -2.3 A:0.9
+    quad 6.75 4.2 -1.75 6.75 4.2 0.15 6.75 9.6 0.15 6.75 9.6 -1.75 A
+    quad 6.75 4.2 0.15 6 4.2 0.7 6 9.6 0.7 6.75 9.6 0.15 A:0.9
+    casements 6.75 4.5 -1.75 0 1 1.9 4.8 2 2 0.7 1.6 F4F0E4 lit 0.3 bar head D8CFC0
+    casements 6 4.5 -2.3 0.806 0.591 0.9 4.8 1 2 0.45 1.6 F4F0E4 lit 0.2
+    casements 6.75 4.5 0.15 -0.806 0.591 0.9 4.8 1 2 0.45 1.6 F4F0E4 lit 0.2
+    box 6.45 9.7 -0.8 0.5 0.14 1.7 F4F0E4
+    tri 6.6 9.8 0.9 6.6 9.8 -2.5 6.6 13.2 -0.8 A
+    quad 6.85 9.7 0.95 6.85 13.2 -0.8 6.85 13.6 -0.8 6.85 10.1 0.95 F4F0E4
+    quad 6.85 9.7 -2.5 6.85 10.1 -2.5 6.85 13.6 -0.8 6.85 13.2 -0.8 F4F0E4
+    box 6.62 10.9 -0.8 0.02 0.5 0.35 C lit
+    quad 0 9.7 0.9 6.8 9.7 0.9 6.8 13.3 -0.8 0 13.3 -0.8 B
+    quad 6.8 9.7 -2.5 0 9.7 -2.5 0 13.3 -0.8 6.8 13.3 -0.8 B
+    casements 6 4.6 0.9 0 1 1.5 2.4 1 1 0.9 1.7 F4F0E4 lit 0.3 head D8CFC0
+    quad 6.0 7.9 2.5 6.0 7.9 0.75 6.8 7.4 0.75 6.8 7.4 2.5 B:0.8
+    quad 6 9.6 2.5 6 9.6 -2.5 0 12.0 -2.5 0 12.0 2.5 B:0.9
+    quad 0 12.0 -2.5 -6 9.6 -2.5 -6 9.6 2.5 0 12.0 2.5 B:0.85
+    tri -6 9.6 -2.5 0 12.0 -2.5 6 9.6 -2.5 A:0.85
+    tri -6 9.6 2.5 6 9.6 2.5 0 12.0 2.5 A:0.85
+    box -2 11.8 1.9 0.35 1.1 0.3 A:0.8
+    windows -6 4 2.5 0 -1 5 5.6
+
+shape NEWFOUNDLAND_ROW
+    # A jellybean row house of St John's: bright painted clapboard, white trim and corner boards, a flat roof or a
+    # low mansard with a dormer.
+    box 0 5 0 5 5 2.5 A
+    repeat 12 0 0.45 0
+    box 5.01 4.5 0 0.015 0.025 2.5 A:0.82
+    casements 5 4.4 -2.5 0 1 5 5.0 2 2 1.0 1.65 FCFCF8 lit 0.35 bar head FCFCF8 sill FCFCF8
+    mirror
+    box 5.05 5.0 2.4 0.06 5.0 0.1 FCFCF8
+    box 5.2 10.05 0 0.3 0.18 2.5 FCFCF8
+    tbox 0 10.2 0 5.1 2.5 0 12.4 0 3.6 2.5 3E4248
+    box 0 12.45 0 3.7 0.08 2.5 5A5E64
+    box 4.3 11.2 0 0.7 0.65 0.7 A
+    box 5.02 11.2 0 0.02 0.45 0.45 C lit
+    box 4.4 11.92 0 0.8 0.08 0.85 FCFCF8
+    box -1 13.1 -2.0 0.4 0.7 0.3 8A4434
+    casements -5 1 2.5 0 -1 5 8 2 2 0.8 1.2 FCFCF8 lit 0.3
+
+shape AMERICAN_FRAME_HOUSE
+    # A wooden house of the American small town and shore: clapboard, a gable to the road, a porch roof on posts
+    # above door height, a brick chimney.
+    box -0.5 2.9 0 3.5 2.9 4 A
+    repeat 9 0 0.6 0
+    box 3.01 0.4 0 0.015 0.03 4 A:0.82
+    casements 3 3.5 -4 0 1 8 2.0 3 1 0.9 1.3 FCFCF8 lit 0.3 bar
+    casements 3 0.8 -4 0 1 8 2.0 3 1 0.9 1.5 FCFCF8 lit 0.3
+    quad 3 3.45 -4.2 3 3.45 4.2 4.5 2.95 4.2 4.5 2.95 -4.2 B
+    repeat 4 0 0 2.7
+    box 4.4 1.5 -4.05 0.06 1.5 0.08 FCFCF8
+    quad 3.3 5.6 4.4 3.3 5.6 -4.4 -0.5 8.6 -4.4 -0.5 8.6 4.4 B
+    quad -0.5 8.6 -4.4 -4.3 5.6 -4.4 -4.3 5.6 4.4 -0.5 8.6 4.4 B:0.85
+    tri -4 5.8 -4 -0.5 8.6 -4 3 5.8 -4 A
+    tri -4 5.8 4 3 5.8 4 -0.5 8.6 4 A
+    box -1.5 8.3 -1.8 0.3 0.9 0.3 9A4A38
+    casements -4 0.8 4 0 -1 8 4.8 2 2 0.9 1.2 FCFCF8 lit 0.3
+
+# --- Buenos Aires ------------------------------------------------------------
+
+shape BAIRES_CORNER
+    # A French-looking house of Buenos Aires: pale stone plaster, balconies with iron rails, striped awnings, a tall
+    # slate mansard and a round cupola at one end.
+    box 0 10 0 6 10 5 A
+    casements 6 4.5 -1.8 0 1 6.8 15 3 5 1.0 2.2 F2EEE2 lit 0.3 head A:1.12
+    repeat 5 0 3 0
+    box 6.35 4.45 1.2 0.38 0.08 3.8 A:1.1
+    repeat 5 0 3 0
+    railing 6.7 4.5 -1.7 0 1 6.6 0.95 1C1E22 16
+    quad 6.0 9.95 -2.2 6.0 9.95 -0.4 6.85 9.2 -0.4 6.85 9.2 -2.2 2E6A52
+    quad 6.0 12.95 2.6 6.0 12.95 4.6 6.85 12.2 4.6 6.85 12.2 2.6 B84A3A
+    quad 6.0 9.95 2.6 6.0 9.95 4.6 6.85 9.2 4.6 6.85 9.2 2.6 B84A3A
+    cyl 5.4 4.2 -3.25 1.5 1.5 16 8 A
+    repeat 5 0 3 0
+    box 6.92 5.6 -3.25 0.03 1.0 0.4 C lit
+    repeat 5 0 3 0
+    cyl 5.4 4.4 -3.25 1.75 1.75 0.14 8 A:1.1
+    box 6.3 19.8 1.2 0.35 0.22 3.8 A:1.12
+    tbox 0 20 1.2 6 3.8 0 23.2 1.2 4.4 3.8 4A525E
+    repeat 2 0 0 3.6
+    box 5.2 21.3 -0.6 0.55 0.65 0.55 A
+    repeat 2 0 0 3.6
+    box 5.77 21.3 -0.6 0.02 0.45 0.35 C lit
+    cyl 5.4 20.2 -3.25 1.7 1.7 0.3 8 A:1.1
+    cyl 5.4 20.5 -3.25 1.3 1.3 1.8 8 A
+    spire 5.4 22.3 -3.25 1.5 2.2 8 4A525E
+    spire 5.4 24.2 -3.25 0.2 1.6 3 B89848
+    windows -6 4 5 0 -1 10 16
+
+shape BAIRES_FLATS
+    # Its neighbour of fewer floors: tall French doors with louvred shutters, a long balcony, a balustraded roof.
+    box 0 8 0 6 8 5 A
+    casements 6 4.5 -5 0 1 10 11.4 4 3 1.1 2.7 F2EEE2 lit 0.3 bar shutters 6A7A6A
+    repeat 3 0 3.8 0
+    box 6.35 4.45 0 0.38 0.08 4.8 A:1.1
+    repeat 3 0 3.8 0
+    railing 6.7 4.5 -4.8 0 1 9.6 0.95 1C1E22 24
+    box 6.3 15.95 0 0.35 0.2 5 A:1.12
+    repeat 16 0 0 0.64
+    box 5.95 16.55 -4.8 0.08 0.4 0.09 A:1.08
+    box 5.95 17.05 0 0.16 0.1 5 A:1.1
+    box -2 17.2 -2 1.6 1.2 1.6 A:0.9
+    cyl -2 18.4 2.5 0.8 0.8 1.3 8 9A948A
+    windows -6 4 5 0 -1 10 12
+
+# --- Valparaiso, the Andes and Brazil's cities -------------------------------
+
+shape VALPARAISO_HOUSE
+    # A Valparaiso house: corrugated iron painted bright, standing ribs, a bay window, white frames, a steep tin
+    # gable to the street.
+    box 0 5.4 0 6 5.4 2.5 A
+    repeat 13 0 0 0.4
+    box 6.02 7.5 -2.4 0.025 3.3 0.05 A:0.8
+    casements 6 4.4 -2.4 0 1 1.7 6.0 1 2 1.0 1.9 F8F6EE lit 0.3 bar head F8F6EE
+    box 6.45 7.6 0.8 0.45 1.9 1.3 B
+    tbox 6.05 5.2 0.8 0.05 1.0  6.45 5.7 0.8 0.45 1.3 F8F6EE
+    casements 6.9 6.1 -0.45 0 1 2.5 3.0 3 1 0.65 2.1 F8F6EE lit 0.4 bar
+    box 6.45 9.6 0.8 0.55 0.1 1.45 F8F6EE
+    tri 6.0 10.8 2.5 6.0 10.8 -2.5 6.0 13.6 0 A
+    quad 6.3 10.7 2.5 6.3 13.6 0 6.3 13.95 0 6.3 11.05 2.5 F8F6EE
+    quad 6.3 10.7 -2.5 6.3 11.05 -2.5 6.3 13.95 0 6.3 13.6 0 F8F6EE
+    casements 6.02 10.9 -0.7 0 1 1.4 1.6 1 1 0.9 1.1 F8F6EE lit 0.5 bar
+    quad -6 10.8 2.5 6.25 10.8 2.5 6.25 13.7 0 -6 13.7 0 8A8E92
+    quad 6.25 10.8 -2.5 -6 10.8 -2.5 -6 13.7 0 6.25 13.7 0 7A7E82
+    tri -6 10.8 -2.5 -6 10.8 2.5 -6 13.7 0 A:0.8
+    windows -6 4 2.5 0 -1 5 6.8
+
+shape VALPARAISO_FLAT
+    # Its neighbour with a flat roof and a wooden balcony, painted in another bright colour.
+    box 0 4.8 0 6 4.8 2.5 A
+    repeat 13 0 0 0.4
+    box 6.02 6.9 -2.4 0.025 2.7 0.05 A:0.8
+    casements 6 4.4 -2.5 0 1 5 4.8 2 2 1.2 1.7 F8F6EE lit 0.35 bar
+    box 6.4 6.65 0 0.45 0.08 2.45 F8F6EE
+    railing 6.82 6.7 -2.4 0 1 4.8 0.95 F8F6EE 12
+    box 6.25 9.75 0 0.3 0.18 2.5 F8F6EE
+    box -1 10.5 -0.8 1.8 0.9 1.4 A:0.7
+    box -1 11.45 -0.8 2.0 0.07 1.6 8A8E92
+    box 3 10.4 1.4 0.03 0.8 0.03 606060
+    windows -6 4 2.5 0 -1 5 5.4
+
+shape ANDEAN_BRICK
+    # A house of La Paz or Lima's edge: bare red brick between concrete floor slabs, big windows in bright frames,
+    # reinforcing rods and a half-built top floor, a blue water tank.
+    box 0 4.4 0 4 4.4 4.5 A
+    repeat 3 0 2.9 0
+    box 4.02 2.9 0 0.04 0.14 4.5 B8B4AC
+    repeat 2 0 0 8.8
+    box 4.02 4.4 -4.4 0.04 4.4 0.14 B8B4AC
+    casements 4 3.3 -4.4 0 1 8.8 2.3 3 1 2.0 1.7 2A6A8A lit 0.35 bar
+    casements 4 6.2 -4.4 0 1 8.8 2.3 2 1 2.4 1.7 C8E0D8 lit 0.35 bar
+    casements 4 0.4 -4.4 0 1 8.8 2.2 3 1 1.6 1.4 2A6A8A lit 0.3
+    box 0 10.0 -2.4 4 1.2 2.1 A
+    casements 4 9.0 -4.4 0 1 4 1.9 1 1 1.6 1.2 404448 lit 0.1
+    box 0 11.3 -2.4 4.05 0.12 2.15 B8B4AC
+    repeat 4 2.5 0 0
+    box -3.7 9.5 4.3 0.14 0.7 0.14 B8B4AC
+    repeat 4 2.5 0 0
+    box -3.7 10.6 4.3 0.02 0.45 0.02 6A4030
+    repeat 3 0 0 3.4
+    box 3.8 11.9 -4.3 0.02 0.5 0.02 6A4030
+    cyl -1 8.8 2.4 0.8 0.8 1.3 8 2A5AA0
+    casements -4 0.8 4.5 0 -1 9 7 2 3 1.2 1.2 404448 lit 0.3
+
+shape BRAZIL_HOUSE
+    # A house of a Brazilian street: painted render with a raised false front that hides the roof, tall shuttered
+    # windows in white frames, a moulded crest.
+    box 0 4.4 0 6 4.4 5 A
+    casements 6 4.3 -5 0 1 10 3.2 4 1 1.15 2.5 FAF6EA lit 0.3 bar head FAF6EA shutters 3A7A6A
+    box 6.15 7.9 0 0.2 0.14 5 FAF6EA
+    box 5.9 8.9 0 0.14 0.9 5 A
+    box 5.95 9.85 0 0.2 0.08 5 FAF6EA
+    box 5.9 10.35 0 0.14 0.45 1.8 A
+    dome 5.9 10.8 0 1.2 0.7 A
+    mirror
+    box 5.95 10.35 4.7 0.18 0.45 0.25 FAF6EA
+    repeat 3 0 0 3.2
+    hoop 6.08 8.9 -3.2 0.35 0.07 8 FAF6EA
+    quad 5.7 8.8 4.9 5.7 8.8 -4.9 0 11.0 -4.9 0 11.0 4.9 B
+    quad 0 11.0 -4.9 -6 8.8 -4.9 -6 8.8 4.9 0 11.0 4.9 B:0.85
+    tri -6 8.8 -5 0 11.0 -5 6 8.8 -5 A:0.9
+    tri -6 8.8 5 6 8.8 5 0 11.0 5 A:0.9
+    windows -6 3.5 5 0 -1 10 4.8
+
+# --- The islands -------------------------------------------------------------
+
+shape CARIBBEAN_CHATTEL
+    # A small wooden house of the Caribbean: bright boards, louvred shutters propped open, a steep tin gable over a
+    # veranda with fretwork.
+    box -0.5 2.3 0 2.8 2.3 3.6 A
+    repeat 7 0 0.6 0
+    box 2.31 0.5 0 0.015 0.03 3.6 A:0.82
+    casements 2.3 1.0 -3.6 0 1 7.2 2.0 3 1 0.9 1.4 FCFCF8 lit 0.3 shutters FCFCF8
+    quad 2.3 3.55 -3.9 2.3 3.55 3.9 4.1 2.95 3.9 4.1 2.95 -3.9 B:0.8
+    repeat 4 0 0 2.44
+    box 3.95 1.5 -3.66 0.07 1.5 0.07 FCFCF8
+    repeat 9 0 0 0.9
+    tri 4.05 2.95 -3.6 4.05 2.5 -3.6 4.05 2.95 -3.3 FCFCF8
+    gable -0.5 4.6 0 2.8 3.6 2.4 0.4 B A
+    hoop 2.33 5.5 0 0.3 0.07 8 FCFCF8
+    casements -3.3 1.0 3.6 0 -1 7.2 2.0 2 1 0.8 1.2 FCFCF8 lit 0.3
+
+# --- Stucco shop houses of the western towns ---------------------------------
+
+shape LA_STOREFRONT
+    # A two-storey Spanish revival block of a Californian or Nevada main street: stucco, arched upper windows, a red
+    # tiled pent roof, a raised middle parapet and a small wooden balcony.
+    box 0 4.2 0 6 4.2 5 A
+    casements 6 4.5 -5 0 1 10 2.4 4 1 1.2 1.7 5A3A28 lit 0.4 bar
+    repeat 4 0 0 2.5
+    tri 6.06 6.35 -3.1 6.06 6.35 -4.4 6.06 7.0 -3.75 F2EAD8
+    quad 6.0 8.4 5 6.0 8.4 -5 6.8 7.6 -5 6.8 7.6 5 B
+    box 5.9 8.75 0 0.14 0.35 5 A
+    box 5.9 9.55 0 0.14 0.5 1.8 A
+    tbox 5.9 9.9 0 0.14 1.4 5.9 10.5 0 0.14 0.4 A
+    hoop 6.08 9.4 0 0.35 0.08 6 F2EAD8
+    mirror
+    box 5.6 9.3 4.15 0.5 0.55 0.7 A
+    mirror
+    hip 5.6 9.85 4.15 0.55 0.7 0.5 0.15 B
+    box 6.4 4.35 0 0.45 0.08 1.6 6A4A30
+    railing 6.82 4.4 -1.6 0 1 3.2 0.9 6A4A30 9
+    box -2 9 -2 1.2 0.6 1.2 A:0.8
+    windows -6 3 5 0 -1 10 5
