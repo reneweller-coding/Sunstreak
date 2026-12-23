@@ -659,7 +659,9 @@ Vector3 poseVertex( const FigurePose &f, Vector3 p, int limb )
         const float   k = f.m_drop > 0.0f ? ( hip - 0.02f ) / ( HipY - 0.06f ) : 1.0f;
         const Vector3 hung = { p.x, hip + ( p.y - HipY ) * k, p.z - f.m_back };
         const bool    seated = std::min( f.m_thigh[0], f.m_thigh[1] ) > 0.6f || std::min( f.m_knee[0], f.m_knee[1] ) > 1.2f;
-        if ( !seated ) return hung;
+        // Cross-legged the cloth stays at the hips; a flat cloth lies over the knees (buildPerson).
+        if ( !seated || ( std::min( f.m_spread[0], f.m_spread[1] ) > 0.6f && std::min( f.m_knee[0], f.m_knee[1] ) > 2.5f ) )
+            return hung;
         // Sitting, squatting, kneeling or riding the cloth follows the legs: over the lap, then down in front of the
         // shins. Each vertex goes with the two legs' points at its height, the nearer one the more.
         const float   w = clampf( p.x / 0.15f + 0.5f, 0.0f, 1.0f );
@@ -3532,6 +3534,39 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
         if ( more.triangleCount() )
             body.appendPosed( more, [&]( Vector3 v, int, float ) { return poseVertex( f, v, -1 ); }, spec.m_pos,
                               spec.m_yaw, spec.m_scale );
+        // Cross-legged in a skirt or a robe: the lap cloth, from the waist out over both knees.
+        const bool skirted = look.m_full != FullE::NONE || look.m_bottom == BottomE::SKIRT || look.m_bottom == BottomE::MIDISKIRT ||
+                             look.m_bottom == BottomE::LONGSKIRT || look.m_bottom == BottomE::WRAP || look.m_bottom == BottomE::KILT;
+        if ( spec.m_act == ActE::CROSS && skirted )
+        {
+            const bool    own = look.m_full == FullE::NONE || look.m_full == FullE::HANBOK || look.m_full == FullE::DIRNDL ||
+                             look.m_full == FullE::SARI;
+            const Color   c = own ? look.m_bottomColor : look.m_topColor;
+            const bool    longOne = look.m_full == FullE::NONE
+                                        ? look.m_bottom == BottomE::LONGSKIRT || look.m_bottom == BottomE::WRAP
+                                        : look.m_full != FullE::DRESS && look.m_full != FullE::SHUKA && look.m_full != FullE::DIRNDL;
+            const Vector3 l = poseVertex( f, Vector3{ -0.083f * build, KneeY, 0.0f }, 0 ),
+                          r = poseVertex( f, Vector3{ 0.083f * build, KneeY, 0.0f }, 1 );
+            const float   waist = HipY - f.m_drop + 0.11f, front = std::max( l.z, r.z ) + 0.09f, up = 0.09f;
+            const Vector3 ring[6] = { { -0.15f * build, waist, -f.m_back + 0.11f },
+                                      { 0.15f * build, waist, -f.m_back + 0.11f },
+                                      { r.x + 0.08f, r.y + up, r.z - 0.02f },
+                                      { 0.14f, r.y + 0.04f, front },
+                                      { -0.14f, l.y + 0.04f, front },
+                                      { l.x - 0.08f, l.y + up, l.z - 0.02f } };
+            const Vector3 mid = { 0.0f, std::max( l.y, r.y ) + up, 0.5f * ( front - f.m_back ) };
+            MeshBuilder   lap;
+            for ( int i = 0; i < 6; ++i )
+            {
+                const Vector3 a = ring[i], b = ring[( i + 1 ) % 6];
+                lap.tri( mid, b, a, c );
+                // Its edge hangs: a little, or to the ground where the garment is long enough to cover the shins.
+                const Vector3 ad = { a.x, longOne ? 0.012f : std::max( 0.012f, a.y - 0.08f ), a.z },
+                              bd = { b.x, longOne ? 0.012f : std::max( 0.012f, b.y - 0.08f ), b.z };
+                lap.quad( a, b, bd, ad, scaleColor( c, 0.85f ) );
+            }
+            body.appendPosed( lap, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
+        }
         if ( spec.m_act == ActE::THUMB && how != FigureDetailE::FAR )
         {
             MeshBuilder thumb;

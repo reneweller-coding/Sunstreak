@@ -1084,7 +1084,10 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     const bool both = L.m_carry == CarryE::PRAM;   // both hands on its handle
     auto hand = [&]( float x, float y, float z, float sx )
     {
-        m.ball( V( x, y, z ), V( 0.032f, 0.062f, 0.044f ), skin, 0 );
+        if ( lvl == 0 )
+            m.ball( V( x, y, z ), V( 0.032f, 0.062f, 0.044f ), skin, 0 );
+        else
+            m.box( V( x, y, z ), V( 0.028f, 0.056f, 0.038f ), skin );   // from afar a block does
         if ( lvl == 0 )
             m.limb( V( x - sx * 0.01f, y + 0.022f, z + 0.026f ), V( x - sx * 0.018f, y - 0.024f, z + 0.052f ), 0.015f, 0.011f, 5,
                     skin );
@@ -1161,7 +1164,7 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
 
     // The head: neck, a face with its jaw, nose, ears and eyes, hair with a hairline, headwear.
     const float jaw = f ? 0.92f : 1.0f;
-    const Ring  head[7] = { { 1.522f, 0.028f * jaw, 0.033f, 0.038f }, { 1.548f, 0.064f * jaw, 0.072f, 0.016f },
+    const Ring  head[7] = { { 1.528f, 0.040f * jaw, 0.048f, 0.030f }, { 1.552f, 0.071f * jaw, 0.078f, 0.014f },
                             { 1.595f, 0.086f * jaw, 0.092f, 0.006f }, { 1.645f, 0.094f, 0.101f, 0.0f },
                             { 1.695f, 0.091f, 0.101f, -0.004f },      { 1.735f, 0.072f, 0.082f, -0.008f },
                             { 1.755f, 0.03f, 0.036f, -0.01f } };
@@ -1171,10 +1174,6 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     const size_t  headFirst = m.vertexCount();
     const float   headK = L.m_child ? 1.24f : 1.06f;
     const Vector3 neck = V( 0, 1.53f, 0 ), stoop = V( 0, L.m_old ? -0.012f : 0.0f, L.m_old ? 0.022f : 0.0f );
-    if ( lvl == 2 )
-        ball( 0, 1.64f, 0, 0.092f, 0.115f, 0.1f, skin );
-    else
-        lathe( std::vector<Ring>( std::begin( head ), std::end( head ) ), 0.0f, skin, 12 );
     if ( lvl == 0 )
     {
         const size_t  nose = m.vertexCount();
@@ -1189,7 +1188,6 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         const Color eye = { 38, 28, 24, 255 }, brow = scaleColor( L.m_hair, 0.6f ), lips = scaleColor( skin, 0.68f );
         for ( float sx : { -1.0f, 1.0f } )
         {
-            m.ball( V( sx * 0.094f, 1.622f, -0.004f ), V( 0.012f, 0.026f, 0.018f ), skinDark, 0 );
             m.quad( V( sx * 0.022f, 1.638f, 0.1025f ), V( sx * 0.047f, 1.638f, 0.097f ), V( sx * 0.047f, 1.659f, 0.097f ),
                     V( sx * 0.022f, 1.659f, 0.1025f ), eye );
             m.quad( V( sx * 0.016f, 1.668f, 0.1035f ), V( sx * 0.052f, 1.670f, 0.095f ), V( sx * 0.052f, 1.677f, 0.095f ),
@@ -1201,21 +1199,35 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     }
     else if ( lvl == 1 )
         for ( float sx : { -1.0f, 1.0f } )
-            m.tri( V( sx * 0.020f, 1.638f, 0.104f ), V( sx * 0.048f, 1.638f, 0.099f ), V( sx * 0.034f, 1.662f, 0.103f ),
-                   Color{ 38, 28, 24, 255 } );
+            m.quad( V( sx * 0.028f, 1.637f, 0.100f ), V( sx * 0.042f, 1.637f, 0.095f ), V( sx * 0.042f, 1.660f, 0.095f ),
+                    V( sx * 0.028f, 1.660f, 0.100f ), Color{ 38, 28, 24, 255 } );
     // A cap over the head (hair, a scarf, a woollen hat): from the crown down to a line that is high over the face,
     // lower at the ears and lowest at the nape, standing off the head by grow.
+    // Where the head is covered, by hair or by what is worn: the skull is built last, and there in that colour, so
+    // that none of its skin can come through.
+    struct Cover
+    {
+        float m_front, m_flank, m_back, m_part;   ///< the line down to which it covers
+        Color m_color;                            ///< its colour
+    };
+    std::vector<Cover> covers;
+    // The height of a cover's line at an angle from straight ahead.
+    auto lineAt = []( const Cover &k, float a )
+    {
+        const float ahead = std::cos( a );
+        return ahead > 0.0f ? lerpf( k.m_flank, k.m_front + k.m_part * std::sin( a ), std::pow( ahead, 0.6f ) )
+                            : lerpf( k.m_flank, k.m_back, -ahead );
+    };
     auto shell = [&]( float front, float flank, float back, float grow, Color c, float lift = 0.0f, float part = 0.0f )
     {
+        covers.push_back( { front, flank, back, part, c } );
         const int    around = lvl == 0 ? 14 : lvl == 1 ? 9 : 5, down = lvl == 0 ? 4 : lvl == 1 ? 3 : 1;
         const size_t first = m.vertexCount();
         auto         at = [&]( int i, int j )
         {
             const float a = Tau * static_cast<float>( i % around ) / static_cast<float>( around );   // 0 ahead
-            const float ahead = std::cos( a );
             // A parting: the hairline lies higher on one side of the forehead than on the other.
-            const float low = ahead > 0.0f ? lerpf( flank, front + part * std::sin( a ), std::pow( ahead, 0.6f ) )
-                                           : lerpf( flank, back, -ahead );
+            const float low = lineAt( { front, flank, back, part, c }, a );
             const float crown = 1.758f + grow + lift;
             const float t = static_cast<float>( j ) / static_cast<float>( down );
             const float y = lerpf( crown, low, std::pow( t, 1.3f ) );   // closer rings at the top: a round crown
@@ -1373,7 +1385,7 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         auto        moustache = [&]( float wide )
         {
             for ( float sx : { -1.0f, 1.0f } )
-                cloth( V( 0, 1.590f, 0.104f ), V( sx * wide, 1.574f, 0.092f ), V( sx * wide * 0.8f, 1.588f, 0.097f ), V( 0, 1.599f, 0.106f ), bc );
+                cloth( V( 0, 1.590f, 0.104f ), V( sx * wide, 1.582f, 0.092f ), V( sx * wide * 0.8f, 1.594f, 0.097f ), V( 0, 1.599f, 0.106f ), bc );
         };
         if ( L.m_beard == BeardE::FULL || shortOne )
         {
@@ -1495,6 +1507,98 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         box( 0, 1.722f, 0.132f, 0.07f, 0.008f, 0.032f, scaleColor( hc, 0.85f ) );
         break;
     default: break;
+    }
+    // Hats without a cap of their own cover the crown down to their brim.
+    float brimAt = 0.0f;
+    switch ( hd )
+    {
+    case HeadE::HAT:
+    case HeadE::STRAW:
+    case HeadE::BOWLER:
+    case HeadE::COWBOY: brimAt = 1.72f; break;
+    case HeadE::HARDHAT:
+    case HeadE::CONICAL: brimAt = 1.71f; break;
+    case HeadE::TURBAN: brimAt = 1.69f; break;
+    case HeadE::FEZ:
+    case HeadE::FLATCAP: brimAt = 1.73f; break;
+    case HeadE::BERET: brimAt = 1.74f; break;
+    default: break;
+    }
+    if ( brimAt > 0.0f ) covers.push_back( { brimAt, brimAt, brimAt, 0.0f, hc } );
+    // The skull: a round head with a soft chin.
+    {
+        std::vector<Ring> rows;
+        if ( lvl == 0 )
+        {
+            rows.assign( std::begin( head ), std::end( head ) );
+        }
+        else if ( lvl == 1 )
+            rows = { head[0], { 1.565f, 0.078f * jaw, 0.085f, 0.010f }, head[3], { 1.718f, 0.082f, 0.092f, -0.006f } };
+        else
+            rows = { { 1.548f, 0.07f * jaw, 0.075f, 0.012f }, head[4] };
+        const int     n = lvl == 0 ? 12 : lvl == 1 ? 8 : 5;
+        const Vector3 peak = V( 0.0f, lvl == 2 ? 1.755f : 1.764f, -0.01f ), chin = V( 0.0f, rows.front().m_y - 0.012f, rows.front().m_z );
+        const float   bottom = rows.front().m_y, apex = rows.back().m_y;
+        auto          angle = [&]( int i ) { return Tau * static_cast<float>( i % n ) / static_cast<float>( n ); };
+        auto          at = [&]( int i, float y )
+        {
+            size_t k = 0;
+            while ( k + 2 < rows.size() && y > rows[k + 1].m_y ) ++k;
+            const float u = clampf( ( y - rows[k].m_y ) / ( rows[k + 1].m_y - rows[k].m_y ), 0.0f, 1.0f );
+            return V( std::sin( angle( i ) ) * lerpf( rows[k].m_rx, rows[k + 1].m_rx, u ), y,
+                      lerpf( rows[k].m_z, rows[k + 1].m_z, u ) + std::cos( angle( i ) ) * lerpf( rows[k].m_rz, rows[k + 1].m_rz, u ) );
+        };
+        // Per column: skin up to `lo`, the cover's colour up to `hi`, skin again above (the crown of a bald head).
+        std::vector<float> lo( static_cast<size_t>( n ), apex ), hi( static_cast<size_t>( n ), apex );
+        std::vector<Color> col( static_cast<size_t>( n ), skin );
+        for ( int i = 0; i < n; ++i )
+        {
+            const size_t u = static_cast<size_t>( i );
+            const float  a = angle( i );
+            for ( const Cover &k : covers )
+            {
+                const float y = clampf( lineAt( k, a ) - 0.008f, bottom, apex );
+                if ( y < lo[u] ) lo[u] = y, col[u] = k.m_color;
+            }
+            // Bald: the rim behind has the hair's colour; in front the same heights, in skin, so that it ends cleanly.
+            if ( !covered && style == HairE::BALD && lo[u] > 1.60f )
+            {
+                lo[u] = 1.60f, hi[u] = 1.69f;
+                if ( std::cos( a ) < 0.35f ) col[u] = L.m_hair;
+            }
+        }
+        const size_t first = m.vertexCount();
+        for ( int i = 0; i < n; ++i )
+        {
+            const size_t u = static_cast<size_t>( i ), v = static_cast<size_t>( ( i + 1 ) % n );
+            const bool   plain = col[u].r == skin.r && col[u].g == skin.g && col[u].b == skin.b;
+            const Color  c = !covered && style == HairE::BALD && hi[u] < apex ? ( plain || ( col[v].r == skin.r && col[v].g == skin.g && col[v].b == skin.b ) ? skin : col[u] )
+                             : plain ? col[v]
+                                     : col[u];
+            const float  from[3][2] = { { bottom, bottom }, { lo[u], lo[v] }, { hi[u], hi[v] } };
+            const float  to[3][2] = { { lo[u], lo[v] }, { hi[u], hi[v] }, { apex, apex } };
+            for ( int band3 = 0; band3 < 3; ++band3 )
+                for ( size_t j = 0; j + 1 < rows.size(); ++j )
+                {
+                    const float y00 = clampf( rows[j].m_y, from[band3][0], std::max( from[band3][0], to[band3][0] ) ),
+                                y01 = clampf( rows[j + 1].m_y, from[band3][0], std::max( from[band3][0], to[band3][0] ) ),
+                                y10 = clampf( rows[j].m_y, from[band3][1], std::max( from[band3][1], to[band3][1] ) ),
+                                y11 = clampf( rows[j + 1].m_y, from[band3][1], std::max( from[band3][1], to[band3][1] ) );
+                    if ( y01 - y00 < 1e-4f && y11 - y10 < 1e-4f ) continue;
+                    m.quad( at( i, y01 ), at( i + 1, y11 ), at( i + 1, y10 ), at( i, y00 ), band3 == 1 ? c : skin );
+                }
+            m.tri( peak, at( i + 1, apex ), at( i, apex ), hi[u] >= apex && lo[u] < apex - 1e-4f ? c : skin );
+            m.tri( chin, at( i, bottom ), at( i + 1, bottom ), skin );
+        }
+        m.smoothNormals( first, 75.0f );
+    }
+    // The ears, where no hair and no flap hangs over them.
+    if ( lvl == 0 )
+    {
+        float low = 2.0f;
+        for ( const Cover &k : covers ) low = std::min( low, k.m_flank );
+        if ( low > 1.625f )
+            for ( float sx : { -1.0f, 1.0f } ) m.ball( V( sx * 0.094f, 1.622f, -0.004f ), V( 0.012f, 0.026f, 0.018f ), skinDark, 0 );
     }
     m.scaleSince( headFirst, neck, headK, stoop );
 

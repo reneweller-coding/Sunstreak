@@ -1638,6 +1638,39 @@ int main()
                              ActNames[static_cast<size_t>( act )], front, cloth, skin );
                 over = over && front > 0.28f && cloth > skin;
             }
+            {   // Cross-legged: from above, nothing of the skin lies over the cloth between the knees.
+                PersonSpec p;
+                p.m_act = ActE::CROSS;
+                p.m_female = true;
+                p.m_bottom = BottomE::MIDISKIRT;
+                p.m_bottomColor = Color{ 10, 20, 250, 255 };
+                p.m_skin = Color{ 201, 150, 101, 255 };
+                MeshBuilder m;
+                buildPerson( m, p, FigureDetailE::NEAR );
+                // Points over the lap: the highest triangle above each must be the cloth.
+                int bare = 0, covered = 0;
+                for ( float x = -0.2f; x <= 0.201f; x += 0.04f )
+                    for ( float z = 0.16f; z <= 0.301f; z += 0.035f )
+                    {
+                        float high = -1.0f;
+                        bool  cloth = false;
+                        for ( size_t t = 0; t + 2 < m.vertexCount(); t += 3 )
+                        {
+                            const float *a = &m.positions()[t * 3], *b = a + 3, *c = a + 6;
+                            const float  d = ( b[2] - c[2] ) * ( a[0] - c[0] ) + ( c[0] - b[0] ) * ( a[2] - c[2] );
+                            if ( std::abs( d ) < 1e-9f ) continue;
+                            const float u = ( ( b[2] - c[2] ) * ( x - c[0] ) + ( c[0] - b[0] ) * ( z - c[2] ) ) / d,
+                                        v = ( ( c[2] - a[2] ) * ( x - c[0] ) + ( a[0] - c[0] ) * ( z - c[2] ) ) / d;
+                            if ( u < 0.0f || v < 0.0f || u + v > 1.0f ) continue;
+                            const float y = u * a[1] + v * b[1] + ( 1.0f - u - v ) * c[1];
+                            if ( y > high && y < 0.45f ) high = y, cloth = m.colors()[t * 4 + 2] > m.colors()[t * 4] + 60;
+                        }
+                        if ( high < 0.0f ) continue;
+                        ( cloth ? covered : bare ) += 1;
+                    }
+                std::printf( "      skirt cross: cloth on top at %d points, something else at %d\n", covered, bare );
+                over = over && covered > 30 && bare == 0;
+            }
             check( over, "a sitting person's skirt follows the thighs" );
         }
         {   // The new loads and looks stay light.
@@ -1716,7 +1749,7 @@ int main()
             Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3700 }, { "cars parked", 1600 },
                                { "cars from afar", 600 },  { "lorries and buses", 3850 }, { "lorries from afar", 1400 },
                                { "other vehicles", 3700 }, { "other from afar", 800 },    { "figures up close", 1900 },
-                               { "figures baked", 600 },   { "figures from afar", 300 } };
+                               { "figures baked", 620 },   { "figures from afar", 300 } };
             bool wheels = true;
             for ( int car = 0; car < CarCount; ++car )
             {
@@ -1764,7 +1797,7 @@ int main()
                         groups[8 + d].add( mb.triangleCount() );
                     }
                 }
-            check( groups[9].m_sum / std::max<size_t>( 1, groups[9].m_n ) <= 430, "figures built into the scenery average at most 430 triangles" );
+            check( groups[9].m_sum / std::max<size_t>( 1, groups[9].m_n ) <= 480, "figures built into the scenery average at most 480 triangles" );
             bool within = true;
             for ( const Group &g : groups )
             {
