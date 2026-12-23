@@ -60,6 +60,7 @@ struct Rider
     float       m_vs = 0.0f;                       ///< speed along the road
     float       m_vx = 0.0f;                       ///< speed across it
     float       m_vh = 0.0f;                       ///< speed upwards
+    float       m_air = 0.95f;            ///< the height of their flight, before the turning body is held clear
     float       m_yaw = 0.0f;                      ///< facing against the road (rad, positive right)
     float       m_angle = 0.0f;                    ///< tipped over (rad)
     float       m_lieAngle = 1.57f;                ///< how they come to lie (rad)
@@ -89,6 +90,8 @@ struct Debris
 };
 
 constexpr float  RiderRest = 0.13f;  ///< the height of a lying rider's middle (RiderThick of Life.h)
+constexpr float  RiderPushSpeed = 6.0f;   ///< below this the car moves riders out of its way, above it they hop
+constexpr float  RiderPush = 3.0f;        ///< how fast a rider is moved clear of the car (m/s)
 constexpr float  RiderRise = 0.8f;   ///< seconds a rider takes to get up
 
 constexpr size_t DebrisMax = 24;     ///< pieces on the road at once
@@ -142,6 +145,9 @@ struct TrafficCar
     float  m_shove = 0.0f;             ///< sideways speed from a shove, which its tyres soon stop
     float  m_spin = 0.0f;              ///< loose: its yaw rate (rad/s)
     float  m_roll = 0.0f;              ///< a two-wheeler's lean or fall (rad)
+    float  m_hop = 0.0f;               ///< a falling two-wheeler's height in its hop (m)
+    float  m_vh = 0.0f;                ///< and how fast it rises (m/s)
+    int    m_bounce = 0;               ///< the hops it has left after this one
     float  m_fallTo = 0.0f;            ///< how far over a fallen two-wheeler lies (rad)
     bool   m_down = false;             ///< a two-wheeler on its side, its rider off
     float  m_damage = 0.0f;            ///< 0..1 and more: how badly it was hit
@@ -273,13 +279,14 @@ public:
      * @brief Puts something to drive into about 60 m in front of the player, slow and straight ahead in the player's
      *        lane (testing).
      * @param[in] kind    0 five scooters, 1 a saloon, 2 a lorry, 3 a saloon coming the other way, 4 a saloon that has
-     *                    crashed and stands there already, 35 m ahead
+     *                    crashed and stands there already, 55 m ahead
      * @param[in] player  the player's car
      * @param[in] track   the road
      * @param[in] models  vehicle sizes
      */
     void crashNow( int kind, const PlayerCar &player, const Track &track, const Models &models );
 
+    float m_slideGrip = 1.0f;   ///< what slides goes farther below 1: 0.75 on a wet road, 0.5 on snow and ice
     std::vector<Rider>      m_riders;           ///< riders off their two-wheelers
     std::vector<Debris>     m_debris;           ///< pieces that flew off
     std::vector<TrafficCar> m_cars;             ///< the vehicles

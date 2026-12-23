@@ -636,7 +636,7 @@ void Game::replayStep( float dt )
         c.m_length = m_models.m_traffic[static_cast<size_t>( o.m_model )].m_length;
         c.m_width = m_models.m_traffic[static_cast<size_t>( o.m_model )].m_width;
         c.m_lift = o.m_lift;
-        c.m_swim = o.m_lift > 0.0f;
+        c.m_swim = o.m_lift > 0.0f && !o.m_down;
         c.m_oncoming = o.m_oncoming;   // its wheels roll that way
         c.m_roll = o.m_roll;
         c.m_state = o.m_state;
@@ -1227,6 +1227,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
                  *m_track );
     m_traffic.reset( seed, startS );
     m_crashTest = false;
+    m_hazardPhase = 0.0f;
     m_replayCrashes.clear();
     m_traffic.m_density = params.m_traffic < 0 ? 1.0f : static_cast<float>( params.m_traffic ) / 4.5f;
     m_pedestrians.reset( seed, startS );
@@ -1857,6 +1858,7 @@ void Game::frame( float dt )
                     {
                         m_traffic.crashNow( k, m_car, *m_track, m_models );
                         m_crashTest = true;
+                        m_hazardPhase = -m_time * 1.5f;
                     }
             }
             m_options.m_action.clear();
@@ -2283,6 +2285,10 @@ void Game::step( float h, const CarInput &in )
         m_landImpact = std::max( m_landImpact, m_car.m_landImpact );
     }
     m_traffic.m_oncoming = m_options.m_oncoming >= 0 ? m_options.m_oncoming : m_settings.m_oncoming;
+    // Wet, snow or ice under the wheels: what has crashed slides farther.
+    m_traffic.m_slideGrip = m_lastEnv.m_snow > 0.3f                                  ? 0.5f
+                            : m_lastEnv.m_rain > 0.4f || m_car.m_weatherGrip < 0.93f ? 0.75f
+                                                                                     : 1.0f;
     m_traffic.update( h, track, m_car, m_models, m_ev );
     {
         // The people on foot: the street of this moment, the car among them.
@@ -3622,9 +3628,49 @@ void Game::emitParticles( float dt )
         const Color dustTone = lerpColor( surf.m_road, Color{ 200, 180, 150, 255 }, 0.4f );
         for ( const TrafficCar &c : m_traffic.m_cars )
         {
-            // Sparks under a two-wheeler sliding on its side; a thin wisp from the bonnet of what will not drive on.
-            if ( c.m_down && std::abs( c.m_speed ) + std::abs( c.m_vx ) > 2.0f )
-                for ( int i = emitCount( 40.0f, dt, r ); i > 0; --i )
+            // A two-wheeler scraping on its side: sparks and scratches; a car skidding: tyre marks and a little smoke; a
+            // thin wisp from the bonnet of what will not drive on.
+            const float sliding = std::sqrt( c.m_speed * c.m_speed + c.m_vx * c.m_vx );
+            const bool  scrapes = c.m_down && c.m_lift < 0.03f && std::abs( std::cos( c.m_roll ) ) < 0.6f && sliding > 1.5f;
+            const bool  skids = !c.m_down && c.m_state == WreckE::LOOSE && sliding > 2.0f;
+            if ( ( scrapes || skids ) && dt > 0.0f && std::abs( c.m_s - m_car.m_s ) < 250.0 )
+            {
+                const float  dir = c.m_oncoming ? -1.0f : 1.0f;
+                const double fromS = c.m_s - static_cast<double>( c.along() * dt );
+                const float  fromX = c.m_x - c.m_vx * dt;
+                const Pose   now = roadPose( track, c.m_s, c.m_x, c.m_yaw );
+                const Pose   then = roadPose( track, fromS, fromX, c.m_yaw - ( c.m_state == WreckE::LOOSE ? c.m_spin * dt : 0.0f ) );
+                auto         mark = [&]( float x, float z, float half, Color tone )
+                {
+                    const Vec3d   a = poseLocal( then, x, 0.024f, z ), b = poseLocal( now, x, 0.024f, z );
+                    const Vector3 d = relativeTo( b, a );
+                    if ( d.x * d.x + d.z * d.z < 0.0025f || d.x * d.x + d.z * d.z > 9.0f || dir == 0.0f ) return;
+                    m_skids.push_back( { a, b, Vector3Scale( Vector3Normalize( Vector3CrossProduct( d, now.m_up ) ), half ),
+                                         m_time, tone } );
+                };
+                if ( scrapes )
+                {
+                    mark( 0.3f, 0.3f, 0.022f, Color{ 200, 196, 186, 150 } );
+                    mark( -0.15f, -0.4f, 0.016f, Color{ 36, 36, 38, 130 } );
+                }
+                else
+                    for ( float x : { -0.4f, 0.4f } )
+                        for ( float z : { -0.32f, 0.32f } ) mark( x * c.m_width, z * c.m_length, 0.09f, Color{ 14, 14, 16, 130 } );
+                if ( skids && sliding > 6.0f )
+                    for ( int i = emitCount( 10.0f, dt, r ); i > 0; --i )
+                    {
+                        Particle p;
+                        p.m_pos = poseLocal( now, r.sign() * c.m_width * 0.4f, 0.15f, -c.m_length * 0.3f );
+                        p.m_vel = Vector3{ r.range( -0.3f, 0.3f ), r.range( 0.2f, 0.6f ), r.range( -0.3f, 0.3f ) };
+                        p.m_maxLife = r.range( 0.5f, 0.8f );
+                        p.m_size = 0.2f;
+                        p.m_grow = 0.8f;
+                        p.m_color = Color{ 208, 208, 212, 60 };
+                        m_particles.emit( p );
+                    }
+            }
+            if ( scrapes )
+                for ( int i = emitCount( std::min( 50.0f, 5.0f * sliding ), dt, r ); i > 0; --i )
                 {
                     Particle p;
                     p.m_pos = track.pointAt( c.m_s, c.m_x + r.range( -0.3f, 0.3f ), 0.06f );
@@ -3966,6 +4012,15 @@ void Game::updateAudio()
         a.m_sirenPitch =
             doppler( m_police.m_s < m_car.m_s ? m_police.m_speed - m_car.m_speed : m_car.m_speed - m_police.m_speed );
     }
+    // Metal on the road: as long as a two-wheeler near by scrapes along.
+    if ( m_state == StateE::RACE || m_state == StateE::REPLAY )
+        for ( const TrafficCar &c : m_traffic.m_cars )
+        {
+            const float sliding = std::sqrt( c.m_speed * c.m_speed + c.m_vx * c.m_vx );
+            if ( !c.m_down || c.m_lift >= 0.03f || sliding < 0.5f ) continue;
+            const float near = clampf( 1.0f - static_cast<float>( std::abs( c.m_s - m_car.m_s ) ) / 60.0f, 0.0f, 1.0f );
+            a.m_scrape = std::max( a.m_scrape, near * clampf( sliding / 8.0f, 0.0f, 1.0f ) );
+        }
     m_audio.setAmbience( a );
 
     // The soundtrack's mood: tension when time runs short or the finish nears, drive with the speed.

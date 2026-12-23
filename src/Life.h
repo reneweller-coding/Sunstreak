@@ -338,6 +338,7 @@ enum class RiderPoseE : uint8_t
     LIMP,     ///< loose limbs, in the air and on the road
     CROUCH,   ///< getting up: down on the haunches, a hand on the ground
     STOOP,    ///< getting up: nearly upright, the knees still bent
+    SIT,      ///< on a chair (the model sheet)
     FIST,     ///< an arm raised
     SHAKE,    ///< the same with the forearm bent: the fist shaken
 };
@@ -349,8 +350,10 @@ enum class RiderPoseE : uint8_t
  * @param[in]  pose      how they are
  * @param[in]  helmeted  with a helmet on
  * @param[in]  helmet    its colour
+ * @param[in]  detail    how finely (near the camera NEAR, as buildFigure())
  */
-void buildThrownRider( MeshBuilder &out, const Look &look, RiderPoseE pose, bool helmeted, Color helmet );
+void buildThrownRider( MeshBuilder &out, const Look &look, RiderPoseE pose, bool helmeted, Color helmet,
+                       FigureDetailE detail = FigureDetailE::NEAR );
 
 /**
  * @brief The colour of a dog's coat.

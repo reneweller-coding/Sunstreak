@@ -157,6 +157,8 @@ struct Look
     uint64_t m_key = 0;                      ///< equal for equal looks
     bool     m_female = false;               ///< a woman's build
     bool     m_longHair = false;             ///< long hair
+    bool     m_child = false;                ///< a child: a larger head (the figure is scaled down by who places it)
+    bool     m_old = false;                  ///< grey and a little bent
     TopE     m_top = TopE::NONE;             ///< the upper body
     BottomE  m_bottom = BottomE::TROUSERS;   ///< the lower body
     FullE    m_full = FullE::NONE;           ///< a garment for both

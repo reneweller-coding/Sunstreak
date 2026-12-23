@@ -308,6 +308,15 @@ public:
     size_t vertexCount() const { return m_pos.size() / 3; }
 
     /**
+     * @brief Makes the vertices from one on larger or smaller about a point, and moves them (a head on its neck).
+     * @param[in] first  the first vertex concerned
+     * @param[in] pivot  the point that stays before the move
+     * @param[in] k      the factor, the same along every axis
+     * @param[in] shift  the move afterwards
+     */
+    void scaleSince( size_t first, Vector3 pivot, float k, Vector3 shift );
+
+    /**
      * @brief Darkens the vertices from one on that lie low: the foot of a wall, where the ground holds the light back.
      * @param[in] first  the first vertex concerned
      * @param[in] y      vertices at or below this height are darkened

@@ -558,7 +558,7 @@ const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
     {
         // A rider off a two-wheeler: the pose and whether with a helmet are in the number (its colour in the look's).
         const int code = ride - FigureThrown;
-        buildThrownRider( mb, look, static_cast<RiderPoseE>( code / 2 ), code % 2 != 0, look.m_headColor );
+        buildThrownRider( mb, look, static_cast<RiderPoseE>( code / 2 ), code % 2 != 0, look.m_headColor, detail );
     }
     else if ( ride )
         buildRider( mb, look, ride, detail );

@@ -2886,6 +2886,110 @@ int main()
         check( touches == 0 && caught, "the patrol car does not ram the car it chases" );
     }
 
+    {   // A rider lying where the car stands is moved out from under it, sideways, also with the car creeping.
+        TrackParams p;
+        p.m_biome = biomeId( "ROUTE_66" );
+        Track road( 5, p );
+        road.generateTo( 6000.0 );
+        Models models;
+        models.m_traffic.resize( 1 );
+        for ( float speed : { 0.0f, 0.6f } )
+        {
+            Traffic traffic;
+            traffic.reset( 3, 500.0 );
+            traffic.m_density = 0.0f;
+            PlayerCar me;
+            me.reset( carSpec( 0 ), 500.0, 0.0f, road );
+            me.m_speed = speed;
+            Rider r;
+            r.m_state = RiderStateE::LIES;
+            r.m_timer = 30.0f;
+            r.m_s = me.m_s + 0.4;
+            r.m_x = 0.2f;
+            r.m_h = RiderRest;
+            traffic.m_riders.push_back( r );
+            TrafficEvents ev;
+            for ( int k = 0; k < 90; ++k ) traffic.update( 1.0f / 60.0f, road, me, models, ev );
+            check( traffic.m_riders.size() == 1 && traffic.m_riders[0].m_x - me.m_x >= me.m_spec.m_width * 0.5f + 0.75f,
+                   "nobody lies under the car that stands or creeps" );
+        }
+    }
+
+    {   // How far what was hit slides: two-wheelers and their riders come to rest soon, a car within a short way.
+        TrackParams p;
+        p.m_biome = biomeId( "ROUTE_66" );
+        Track road( 5, p );
+        road.generateTo( 6000.0 );
+        Models models;
+        models.m_traffic.resize( 3 );
+        models.m_traffic[0].m_length = 1.9f, models.m_traffic[0].m_width = 0.8f, models.m_traffic[0].m_twoWheeler = true;
+        models.m_traffic[1].m_length = 4.6f, models.m_traffic[1].m_width = 1.76f;
+        models.m_traffic[2].m_length = 10.0f, models.m_traffic[2].m_width = 2.5f, models.m_traffic[2].m_truck = true;
+        for ( int kind : { 0, 1 } )
+        {
+            float farthest = 0.0f, longest = 0.0f, riderFar = 0.0f;
+            int   rested = 0, hits = 0;
+            float speed = 0.0f;
+            for ( uint64_t seed = 1; seed <= 6; ++seed )
+            {
+                Traffic traffic;
+                traffic.reset( seed, 500.0 );
+                traffic.m_density = 0.0f;
+                PlayerCar me;
+                me.reset( carSpec( 0 ), 500.0, 0.0f, road );
+                me.m_speed = 37.0f;
+                traffic.crashNow( kind, me, road, models );
+                me.m_x += 0.5f;
+                const float theirs = traffic.m_cars.empty() ? 0.0f : traffic.m_cars[0].m_speed;
+                std::vector<double> fell( traffic.m_cars.size(), -1.0 ), thrown;
+                std::vector<int>    since( traffic.m_cars.size(), 0 ), done( traffic.m_cars.size(), 0 );
+                for ( int k = 0; k < 60 * 10; ++k )
+                {
+                    TrafficEvents ev;
+                    traffic.update( 1.0f / 60.0f, road, me, models, ev );
+                    me.m_s += static_cast<double>( me.m_speed ) / 60.0;
+                    // Once the swarm is through (or the car has been hit) the player leaves the road.
+                    if ( k > 150 || ( kind == 1 && ev.m_hit > 0.0f ) )
+                    {
+                        if ( k > 0 && me.m_speed > 0.0f ) speed += ( me.m_speed - theirs ) / ( 37.0f - theirs ) / 6.0f;
+                        me.m_speed = 0.0f;
+                        me.m_x = 40.0f;
+                    }
+                    for ( size_t i = 0; i < traffic.m_cars.size() && i < fell.size(); ++i )
+                    {
+                        const TrafficCar &c = traffic.m_cars[i];
+                        if ( fell[i] < 0.0 && c.m_state == WreckE::LOOSE ) fell[i] = c.m_s, since[i] = k, ++hits;
+                        if ( fell[i] >= 0.0 && !done[i] && c.m_state == WreckE::RESTS )
+                        {
+                            done[i] = 1, ++rested;
+                            farthest = std::max( farthest, static_cast<float>( std::abs( c.m_s - fell[i] ) ) );
+                            longest = std::max( longest, static_cast<float>( k - since[i] ) / 60.0f );
+                        }
+                    }
+                    thrown.resize( traffic.m_riders.size(), -1.0 );
+                    for ( size_t i = 0; i < traffic.m_riders.size(); ++i )
+                    {
+                        const Rider &r = traffic.m_riders[i];
+                        if ( thrown[i] < 0.0 ) thrown[i] = r.m_s;
+                        if ( r.m_state == RiderStateE::LIES )
+                            riderFar = std::max( riderFar, static_cast<float>( std::abs( r.m_s - thrown[i] ) ) );
+                    }
+                }
+            }
+            std::printf( "      slides %d: %d of %d at rest, farthest %.1f m, longest %.2f s, riders %.1f m, car kept %.0f %%\n",
+                         kind, rested, hits, farthest, longest, riderFar, speed * 100.0f );
+            if ( kind == 0 )
+            {
+                check( hits > 0 && rested == hits && farthest <= 18.0f && longest <= 2.2f,
+                       "a fallen two-wheeler lies still within 18 m and 2.2 s" );
+                check( riderFar > 0.0f && riderFar <= 8.0f, "a thrown rider stops within 8 m" );
+                check( speed > 0.5f, "the car keeps more than half of the difference after five two-wheelers" );
+            }
+            else
+                check( hits == 6 && rested == 6 && farthest <= 35.0f, "a rear-ended car comes to rest within 35 m" );
+        }
+    }
+
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }

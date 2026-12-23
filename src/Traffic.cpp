@@ -108,8 +108,11 @@ void Traffic::struck( TrafficCar &c, const CrashBody &after, float dvs, float dv
               ( !vm.m_twoWheeler && change >= LooseChange ) )
     {
         c.m_state = WreckE::LOOSE;
-        c.m_speed = after.m_vs * dir;
-        c.m_vx = after.m_vx;
+        const float cap = c.m_down ? FallenSpeed : TakenSpeed;
+        const float took = std::sqrt( after.m_vs * after.m_vs + after.m_vx * after.m_vx );
+        const float keep = took > cap ? cap / took : 1.0f;
+        c.m_speed = after.m_vs * keep * dir;
+        c.m_vx = after.m_vx * keep;
         c.m_spin = clampf( after.m_spin, -7.0f, 7.0f );
         c.m_shove = 0.0f;
         c.m_signal = 0;
@@ -133,9 +136,19 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     c.m_state = WreckE::LOOSE;
     c.m_down = true;
     c.m_damage = 1.0f;
-    c.m_fallTo = way * 1.4f;
-    c.m_speed = clampf( after.m_vs, -20.0f, 20.0f ) * ( c.m_oncoming ? -1.0f : 1.0f );
-    c.m_vx = after.m_vx + way * m_rngCrash.range( 0.5f, 1.5f );
+    // Not every one falls alike: one only goes down and scrapes, one turns over its side with two hops, one is thrown
+    // off to the side. All of them leave the car's way sideways, more or less quickly.
+    const int how = m_rngCrash.rangeInt( 0, 2 );
+    c.m_fallTo = how == 1 ? way * ( Tau + 1.4f ) : way * 1.4f;
+    c.m_vh = how == 0 ? 0.0f : how == 1 ? m_rngCrash.range( 1.9f, 2.6f ) : m_rngCrash.range( 1.7f, 2.1f );
+    c.m_bounce = how == 1 ? 1 : 0;
+    c.m_hop = 0.0f;
+    const float across = how == 2 ? m_rngCrash.range( 5.0f, 7.0f )
+                         : how == 1 ? m_rngCrash.range( 3.5f, 5.0f )
+                                    : m_rngCrash.range( 2.5f, 4.0f );
+    const float room = std::sqrt( FallenSpeed * FallenSpeed - across * across );
+    c.m_speed = clampf( after.m_vs, -room, room ) * ( c.m_oncoming ? -1.0f : 1.0f );
+    c.m_vx = way * across;
     c.m_spin = clampf( after.m_spin + way * m_rngCrash.range( 1.0f, 3.5f ), -6.0f, 6.0f );
     c.m_shove = 0.0f;
     c.m_signal = 0;
@@ -164,12 +177,13 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     r.m_vs = before + dvs * 0.9f;
     r.m_vx = dvx * 0.9f + way * m_rngCrash.range( 0.6f, 1.8f );
     const float speed = std::sqrt( r.m_vs * r.m_vs + r.m_vx * r.m_vx );
-    if ( speed > 12.0f )
+    if ( speed > RiderSpeed )
     {
-        r.m_vs *= 12.0f / speed;
-        r.m_vx *= 12.0f / speed;
+        r.m_vs *= RiderSpeed / speed;
+        r.m_vx *= RiderSpeed / speed;
     }
-    r.m_vh = m_rngCrash.range( 1.4f, 2.2f );
+    r.m_vh = m_rngCrash.range( 1.2f, 1.8f );
+    r.m_air = r.m_h;
     r.m_lieAngle = -Tau * 0.25f;   // on their back
     m_riders.push_back( r );
 }
@@ -179,7 +193,23 @@ void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
     const Segment &seg = track.segment( static_cast<long>( c.m_s / SegmentLength ) );
     const float    dir = c.m_oncoming ? -1.0f : 1.0f;
     const float    heading = c.m_oncoming ? Tau * 0.5f : 0.0f;
-    if ( c.m_down ) c.m_roll = approach( c.m_roll, c.m_fallTo, 9.0f, dt );
+    if ( c.m_down )
+    {
+        // It turns over at a steady rate, hops, and what would sink into the road while upside down is held up.
+        c.m_roll += clampf( c.m_fallTo - c.m_roll, -11.0f * dt, 11.0f * dt );
+        if ( c.m_hop > 0.0f || c.m_vh > 0.0f )
+        {
+            c.m_vh -= 9.81f * dt;
+            c.m_hop += c.m_vh * dt;
+            if ( c.m_hop <= 0.0f )
+            {
+                c.m_hop = 0.0f;
+                c.m_vh = c.m_bounce > 0 ? -c.m_vh * 0.75f : 0.0f;
+                if ( c.m_bounce > 0 ) --c.m_bounce;
+            }
+        }
+        c.m_lift = c.m_hop + std::max( 0.0f, -std::cos( c.m_roll ) );
+    }
     if ( c.m_state == WreckE::LOOSE )
     {
         CrashBody b;
@@ -189,7 +219,16 @@ void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
         b.m_vs = c.m_speed * dir;
         b.m_vx = c.m_vx;
         b.m_spin = c.m_spin;
-        const bool rests = crashSlide( b, c.m_down ? BikeFriction : SlideFriction, dt );
+        const float was = std::sqrt( b.m_vs * b.m_vs + b.m_vx * b.m_vx );
+        const float friction = !c.m_down ? SlideFriction : was > BikeFastSpeed ? BikeSlideFast : BikeSlideSlow;
+        bool        rests = crashSlide( b, friction * m_slideGrip, dt );
+        if ( c.m_down )
+        {
+            // Its turning dies with its sliding: no spinning on the spot, no drifting on.
+            const float is = std::sqrt( b.m_vs * b.m_vs + b.m_vx * b.m_vx );
+            b.m_spin = was > 0.05f ? c.m_spin * is / was : 0.0f;
+            rests = is < 0.05f && c.m_hop <= 0.0f && c.m_vh <= 0.0f && std::abs( c.m_fallTo - c.m_roll ) < 0.01f;
+        }
         c.m_s = b.m_s;
         c.m_x = b.m_x;
         c.m_yaw = b.m_yaw;
@@ -297,7 +336,26 @@ void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player 
         const Segment &seg = track.segment( static_cast<long>( r.m_s / SegmentLength ) );
         const double   ds = r.m_s - player.m_s;
         const float    dx = r.m_x - player.m_x;
-        if ( player.m_speed > 1.0f && !player.m_airborne && r.m_state != RiderStateE::FLIES &&
+        // Where the car stands or only rolls, whoever is on the road there is moved clear of it, sideways: nobody lies
+        // under it. (The car may stand across the road after a spin.)
+        const bool slow = std::abs( player.m_speed ) < RiderPushSpeed;
+        if ( slow && !player.m_airborne && r.m_state != RiderStateE::FLIES )
+        {
+            const float c = std::abs( std::cos( player.m_yawVisual ) ), s = std::abs( std::sin( player.m_yawVisual ) );
+            const float halfL = 0.5f * ( c * player.m_spec.m_length + s * player.m_spec.m_width );
+            const float halfW = 0.5f * ( s * player.m_spec.m_length + c * player.m_spec.m_width );
+            // A lying body reaches farther than a standing one.
+            const bool  flat = !r.upright();
+            const float need = halfW + ( flat ? 0.8f : 0.35f );
+            if ( std::abs( ds ) < static_cast<double>( halfL + ( flat ? 0.95f : 0.3f ) ) && std::abs( dx ) < need )
+            {
+                float way = dx >= 0.0f ? 1.0f : -1.0f;
+                if ( std::abs( player.m_x + way * need ) > seg.m_halfWidth + 2.0f ) way = -way;
+                const float to = player.m_x + way * need;
+                r.m_x += clampf( to - r.m_x, -RiderPush * dt, RiderPush * dt );
+            }
+        }
+        if ( !slow && !player.m_airborne && r.m_state != RiderStateE::FLIES &&
              r.m_state != RiderStateE::SLIDES &&
              std::abs( ds ) < static_cast<double>( player.m_spec.m_length ) * 0.5 + 0.8 &&
              std::abs( dx ) < player.m_spec.m_width * 0.5f + 0.35f )
@@ -307,6 +365,7 @@ void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player 
             r.m_vx = ( dx >= 0.0f ? 1.0f : -1.0f ) * 4.0f;
             r.m_vs = std::min( 5.0f, player.m_speed * 0.3f );
             r.m_vh = 2.0f;
+            r.m_air = r.m_h;
             r.m_stride = 0.0f;
         }
         switch ( r.m_state )
@@ -314,30 +373,37 @@ void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player 
         case RiderStateE::FLIES:
         case RiderStateE::SLIDES:
         {
+            const float speed = std::sqrt( r.m_vs * r.m_vs + r.m_vx * r.m_vx );
+            // Head over heels while fast, then down flat: onto their back at the next turn that brings them there.
+            const float flat = r.m_lieAngle + Tau * std::round( ( r.m_angle - r.m_lieAngle ) / Tau );
+            if ( speed > 3.5f )
+                r.m_angle -= 1.1f * speed * dt;
+            else
+                r.m_angle = approach( r.m_angle, flat, 10.0f, dt );
             if ( r.m_state == RiderStateE::FLIES )
             {
                 r.m_vh -= 9.81f * dt;
-                r.m_h += r.m_vh * dt;
-                r.m_angle = approach( r.m_angle, r.m_lieAngle, 6.0f, dt );
-                if ( r.m_h <= RiderRest && r.m_vh < 0.0f )
+                r.m_air += r.m_vh * dt;
+                if ( r.m_air <= RiderRest && r.m_vh < 0.0f )
                 {
-                    r.m_h = RiderRest;
-                    r.m_angle = r.m_lieAngle;
+                    r.m_air = RiderRest;
                     r.m_state = RiderStateE::SLIDES;
                 }
             }
             else
             {
-                const float speed = std::sqrt( r.m_vs * r.m_vs + r.m_vx * r.m_vx );
-                const float k = speed > 1e-3f ? std::max( 0.0f, speed - 7.0f * dt ) / speed : 0.0f;
+                const float k = speed > 1e-3f ? std::max( 0.0f, speed - RiderSlide * m_slideGrip * dt ) / speed : 0.0f;
                 r.m_vs *= k;
                 r.m_vx *= k;
-                if ( speed * k < 0.2f )
+                if ( speed * k < 0.2f && std::abs( r.m_angle - flat ) < 0.1f )
                 {
                     r.m_state = RiderStateE::LIES;
+                    r.m_angle = r.m_lieAngle;
                     r.m_timer = m_rngCrash.range( 1.5f, 2.2f );
                 }
             }
+            // A body turning over is held clear of the road.
+            r.m_h = std::max( r.m_air, RiderRest + 0.75f * std::abs( std::cos( r.m_angle ) ) );
             r.m_s += static_cast<double>( r.m_vs * dt );
             r.m_x = clampf( r.m_x + r.m_vx * dt, -seg.m_halfWidth - 2.0f, seg.m_halfWidth + 2.0f );
             break;
@@ -441,7 +507,8 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
         c.m_yaw = kind == 3 ? Tau * 0.5f : 0.0f;
         if ( kind == 4 )
         {
-            c.m_s = player.m_s + 35.0;
+            c.m_s = player.m_s + 55.0;
+            c.m_plate = 0;   // the blinking in step with the test
             c.m_yaw = 0.35f;
             c.m_speed = 0.0f;
             c.m_state = WreckE::RESTS;
@@ -1405,6 +1472,26 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         const bool   lowEnough = !player.m_airborne || player.m_y - track.surfaceHeight( player.m_s, player.m_x ) < 1.2;
         PlayerHit hit;
         CrashBody other = body( c, models );
+        if ( c.m_down )
+        {
+            // A two-wheeler that lies there is no puck to push along: a short bump knocks it aside.
+            CrashContact touch;
+            if ( lowEnough && c.m_hitTimer <= 0.0f && std::abs( ds ) < halfL + 4.0f &&
+                 crashContact( playerBody( player ), other, touch, dt ) )
+            {
+                const float side = dx <= 0.0f ? 1.0f : -1.0f;
+                const float dir = c.m_oncoming ? -1.0f : 1.0f;
+                c.m_state = WreckE::LOOSE;
+                c.m_speed = dir * std::max( c.along(), std::min( 6.0f, player.m_speed * 0.25f ) );
+                c.m_vx = side * 4.0f;
+                c.m_spin = side * 2.0f;
+                c.m_hitTimer = 1.0f;
+                player.m_speed -= std::min( 1.0f, player.m_speed * 0.03f );
+                ev.m_hit = std::max( ev.m_hit, 0.25f );
+                note( CrashEvent{ c.m_s, c.m_x, 3.0f, CrashKindE::SCOOTER }, other.m_vs, ev );
+            }
+            continue;
+        }
         if ( lowEnough && std::abs( ds ) < halfL + 4.0f && crashPlayer( player, other, dt, hit ) )
         {
             const bool wasDown = c.m_down;

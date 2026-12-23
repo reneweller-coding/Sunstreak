@@ -76,6 +76,7 @@ struct Synth
     std::atomic<float>    m_draft{ 0 };           ///< 0..1 in a slipstream
     std::atomic<float>    m_offroad{ 0 };         ///< 0..1 off the road
     std::atomic<float>    m_rumble{ 0 };          ///< 0..1 on the kerbs
+    std::atomic<float>    m_aScrape{ 0 };         ///< 0..1 metal on the road
     std::atomic<bool>     m_active{ false };      ///< the engine runs (a drive is on)
     std::atomic<bool>     m_boost{ false };       ///< boosting
     std::atomic<bool>     m_limiter{ false };     ///< at the rev limiter
@@ -144,6 +145,9 @@ struct Synth
     Svf   m_engWind;                  ///< the wind noise
     Svf   m_engSquealF;               ///< the squeal's band
     Svf   m_engGravel;                ///< the gravel's band
+    Svf   m_engScrapeF;               ///< the band of metal scraping
+    float m_engScrape = 0;            ///< how loud it scrapes
+    float m_engGrit = 1;              ///< the scrape's catching and slipping
     Svf   m_engRumbleF;               ///< the kerb rumble's low-pass
     Svf   m_engHiss;                  ///< the boost's hiss
     Noise m_engN;                     ///< noise
@@ -732,6 +736,7 @@ struct Synth
             m_engWind.set( 250.0f + m_engSpeed * 18.0f, 0.6f );
             m_engSquealF.set( 1800.0f, 6.0f );
             m_engGravel.set( 900.0f, 0.6f );
+            m_engScrapeF.set( 2900.0f, 2.2f );
             m_engRumbleF.set( 350.0f, 0.8f );
             m_engHiss.set( 5200.0f, 0.7f );
         }
@@ -800,6 +805,10 @@ struct Synth
                std::min( 1.0f, m_engSpeed / 15.0f );
         const float impulse = m_engN.unit() < m_engSpeed * 0.0008f ? m_engN.next() * 2.0f : 0.0f;
         env += m_engGravel.band( impulse + m_engN.next() * 0.15f ) * m_engOff * 0.6f;
+        // A fallen two-wheeler grinding along: bright noise that catches and slips.
+        m_engScrape += ( m_aScrape.load( std::memory_order_relaxed ) - m_engScrape ) * 0.003f;
+        if ( m_engN.unit() < 0.0016f ) m_engGrit = 0.3f + 0.7f * m_engN.unit();
+        env += m_engScrapeF.band( m_engN.next() ) * m_engScrape * m_engGrit * 0.4f;
         return engine + env;
     }
 
@@ -1123,6 +1132,7 @@ void Audio::setAmbience( const Ambience &a )
     g_synth->m_aSirenPan.store( a.m_sirenPan, std::memory_order_relaxed );
     g_synth->m_aSirenKind.store( a.m_sirenKind, std::memory_order_relaxed );
     g_synth->m_aSirenPitch.store( a.m_sirenPitch, std::memory_order_relaxed );
+    g_synth->m_aScrape.store( a.m_scrape, std::memory_order_relaxed );
 }
 
 void Audio::play( SfxE type, float strength, float pan, float pitch )

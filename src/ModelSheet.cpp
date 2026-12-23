@@ -265,6 +265,35 @@ ModelSheet buildModelSheet( const std::string &name )
         }
         return layout( items, 10, 1.15f, 2.2f );
     }
+    if ( name == "people3" )
+    {
+        // The poses: sitting, getting up, an arm raised, lying limp, on a bicycle; the second row in helmets.
+        for ( int row = 0; row < 2; ++row )
+        {
+            for ( RiderPoseE pose : { RiderPoseE::SIT, RiderPoseE::CROUCH, RiderPoseE::STOOP, RiderPoseE::FIST,
+                                      RiderPoseE::STAND } )
+            {
+                const Look l = lookOf( 90 + row * 7 + static_cast<int>( pose ), row ? FleetE::SOUTH_ASIA : FleetE::EUROPE );
+                items.push_back( { [l, pose, row]( MeshBuilder &mb )
+                                   { buildThrownRider( mb, l, pose, row == 1, Color{ 200, 50, 44, 255 } ); },
+                                   1.0f } );
+            }
+            const Look l = lookOf( 130 + row, FleetE::EUROPE );
+            items.push_back( { [l]( MeshBuilder &mb ) { buildRider( mb, l, RideBicycle ); }, 1.3f } );
+            Look child = lookOf( 140 + row, FleetE::EUROPE );
+            child.m_child = true;
+            items.push_back( { [child]( MeshBuilder &mb )
+                               {
+                                   MeshBuilder one;
+                                   buildFigure( child, one );
+                                   // (Posed, as the game's scaled children are: append() would keep the swing codes.)
+                                   mb.appendPosed( one, []( Vector3 p, int, float ) { return p; }, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f,
+                                                   0.72f );
+                               },
+                               0.45f } );
+        }
+        return layout( items, 7, 1.0f, 1.6f );
+    }
     return layout( items, 1, 4.0f, 4.0f );
 }
 

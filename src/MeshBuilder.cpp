@@ -69,6 +69,16 @@ void MeshBuilder::triN( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb,
     }
 }
 
+void MeshBuilder::scaleSince( size_t first, Vector3 pivot, float k, Vector3 shift )
+{
+    for ( size_t v = first; v < vertexCount(); ++v )
+    {
+        m_pos[v * 3] = pivot.x + ( m_pos[v * 3] - pivot.x ) * k + shift.x;
+        m_pos[v * 3 + 1] = pivot.y + ( m_pos[v * 3 + 1] - pivot.y ) * k + shift.y;
+        m_pos[v * 3 + 2] = pivot.z + ( m_pos[v * 3 + 2] - pivot.z ) * k + shift.z;
+    }
+}
+
 void MeshBuilder::smoothNormals( size_t first, float creaseDegrees )
 {
     const size_t n = m_pos.size() / 3;

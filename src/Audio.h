@@ -101,6 +101,7 @@ struct Ambience
     float m_sirenPan = 0.0f;     ///< -1 left .. 1 right: where it is
     int   m_sirenKind = 0;       ///< 0 the long wail, 1 the two tones of Europe
     float m_sirenPitch = 1.0f;   ///< its Doppler shift: above 1 coming nearer, below going away
+    float m_scrape = 0.0f;       ///< 0..1 metal scraping along the road (a fallen two-wheeler)
 };
 
 /** @brief The sound system. */

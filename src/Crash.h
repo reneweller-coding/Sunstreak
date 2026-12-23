@@ -20,8 +20,14 @@ namespace sunstreak
 
 constexpr float CrashRestitution = 0.15f;   ///< how much of the closing speed comes back
 constexpr float CrashFriction = 0.4f;       ///< friction between two bodies that touch
-constexpr float SlideFriction = 6.5f;       ///< a sliding vehicle's deceleration on its tyres (m/s^2)
-constexpr float BikeFriction = 5.0f;        ///< a two-wheeler's on its side (m/s^2)
+constexpr float SlideFriction = 9.0f;       ///< a sliding vehicle's deceleration on its tyres, dry asphalt (m/s^2)
+constexpr float BikeSlideFast = 14.0f;      ///< a fallen two-wheeler's while it is fast: it catches and tumbles
+constexpr float BikeSlideSlow = 9.0f;       ///< and while it only scrapes along
+constexpr float BikeFastSpeed = 9.0f;       ///< the speed between the two (m/s)
+constexpr float FallenSpeed = 17.0f;        ///< the most a two-wheeler keeps of a blow: the rest went into bent metal
+constexpr float TakenSpeed = 23.0f;         ///< and the most a car that was hit hard keeps (m/s)
+constexpr float RiderSlide = 10.0f;         ///< a thrown rider's deceleration on the road (m/s^2)
+constexpr float RiderSpeed = 7.5f;          ///< the most a rider is thrown with (m/s)
 constexpr float PlayerMass = 1250.0f;       ///< the player's car (kg)
 constexpr float ScooterMass = 180.0f;       ///< a scooter with its rider (kg)
 constexpr float CrashChange = 11.0f;        ///< a change of the player's speed from which on it is a crash (m/s)

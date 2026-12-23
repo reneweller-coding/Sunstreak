@@ -1124,15 +1124,23 @@ void Game::draw()
                                             Color{ 255, 30, 18, 120 }, 0.15f, height } );
             // An indicator: amber at the front and the back corner of its side, on and off.
             const bool hazard = c.hazard();
-            if ( ( c.m_signal != 0 || hazard ) &&
-                 std::fmod( m_time * 1.5f + static_cast<float>( c.m_plate ) * 0.37f, 1.0f ) < 0.5f )
+            const float blink = m_time * 1.5f + static_cast<float>( c.m_plate ) * 0.37f + ( hazard ? m_hazardPhase : 0.0f );
+            if ( ( c.m_signal != 0 || hazard ) && blink - std::floor( blink ) < 0.5f )
                 for ( float side : { -1.0f, 1.0f } )
                 {
                     // Indicating: one side; the hazard lights: both.
                     if ( !hazard && side != ( c.m_oncoming ? 1.0f : -1.0f ) * static_cast<float>( c.m_signal ) ) continue;
+                    // The hazard lights have to be seen by day and from far: they stand well proud of the corners (a
+                    // glow half inside the body is mostly hidden by it) and grow with the distance.
+                    const float size = hazard ? std::min( 0.55f, 0.24f + 0.0028f * static_cast<float>( std::abs( away ) ) ) : 0.2f;
+                    const float out = hazard ? 0.5f : 0.44f, past = hazard ? 0.12f : 0.02f;
                     for ( float end : { -1.0f, 1.0f } )
-                        in.m_glows.push_back( { on( p, side * c.m_width * 0.44f, height, end * ( c.m_length * 0.5f + 0.02f ) ),
-                                                Color{ 255, 170, 30, 230 }, 0.2f } );
+                        in.m_glows.push_back( { on( p, side * c.m_width * out, height + ( hazard ? 0.08f : 0.0f ),
+                                                    end * ( c.m_length * 0.5f + past ) ),
+                                                Color{ 255, static_cast<unsigned char>( hazard ? 150 : 170 ),
+                                                       static_cast<unsigned char>( hazard ? 0 : 30 ),
+                                                       static_cast<unsigned char>( hazard ? 255 : 230 ) },
+                                                size } );
                 }
             // Its headlights towards the car: at night, and flashed by day at whoever drives in its lane. A light far
             // off still shows as a point.

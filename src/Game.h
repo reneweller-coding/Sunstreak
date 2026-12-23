@@ -853,6 +853,7 @@ private:
     PedestrianEvents       m_pedEv;                ///< what happened between the car and them this step
     std::vector<CrashEvent> m_replayCrashes;   ///< the collisions not yet in a frame of the replay
     float                  m_replayTestAt = 0.0f;   ///< testing: the race time at which the replay starts (0: none)
+    float                  m_hazardPhase = 0.0f;   ///< testing: shifts the hazard lights' blinking to begin lit
     bool                   m_crashTest = false;   ///< testing a collision (--action crash_...): the autopilot stops after it
     Police                 m_police;               ///< the patrol car of the world tour
     Passenger              m_passenger;            ///< the hitchhiker of the moment
