@@ -7,6 +7,7 @@
 
 #include "Architecture.h"
 #include "ScriptNames.h"
+#include "Shops.h"
 #include "Spectacle.h"
 #include "StreetBake.h"
 #include "Streetscape.h"
@@ -256,61 +257,6 @@ bool standsOnFootprint( PropKindE k )
     case KindT::CONTAINERS: return true;
     default: return false;
     }
-}
-
-/**
- * @brief A shop sign's colour as its part of the world paints them: muted in Europe, loud in the Americas, neon in East
- *        Asia, every colour at once in South Asia and Africa, green, white and blue in Arabia.
- * @param[in]  region  the country's fleet (its part of the world)
- * @param[in]  pick    which of the region's colours
- * @param[out] glow    how brightly its signs are lit, 0..1
- * @return the colour
- */
-Color shopSign( FleetE region, uint64_t pick, float &glow )
-{
-    static const Color muted[6] = { { 36, 84, 60, 255 },    { 120, 30, 40, 255 }, { 28, 44, 90, 255 },
-                                    { 232, 224, 200, 255 }, { 190, 150, 60, 255 }, { 60, 60, 64, 255 } };
-    static const Color loud[6] = { { 230, 40, 40, 255 },   { 250, 200, 40, 255 }, { 40, 130, 235, 255 },
-                                   { 40, 196, 96, 255 },   { 245, 245, 240, 255 }, { 250, 124, 30, 255 } };
-    static const Color neon[6] = { { 240, 40, 40, 255 },   { 250, 210, 40, 255 }, { 250, 250, 245, 255 },
-                                   { 40, 200, 120, 255 },  { 255, 90, 160, 255 }, { 60, 160, 255, 255 } };
-    static const Color bazaar[6] = { { 250, 120, 20, 255 }, { 230, 30, 90, 255 },  { 30, 160, 200, 255 },
-                                     { 250, 210, 40, 255 }, { 60, 180, 70, 255 },  { 140, 60, 200, 255 } };
-    static const Color oasis[6] = { { 20, 130, 80, 255 },  { 245, 245, 235, 255 }, { 30, 110, 190, 255 },
-                                    { 200, 160, 60, 255 }, { 20, 130, 80, 255 },   { 245, 245, 235, 255 } };
-    static const Color plain[6] = { { 200, 40, 40, 255 },  { 40, 90, 170, 255 },   { 240, 240, 235, 255 },
-                                    { 60, 140, 80, 255 },  { 230, 180, 50, 255 },  { 90, 90, 96, 255 } };
-    const Color *set = loud;
-    glow = 0.9f;
-    switch ( region )
-    {
-    case FleetE::EUROPE:
-    case FleetE::BRITISH:
-    case FleetE::OCEANIA:
-        set = muted;
-        glow = 0.45f;
-        break;
-    case FleetE::EAST_ASIA:
-        set = neon;
-        glow = 1.0f;
-        break;
-    case FleetE::SOUTH_ASIA:
-    case FleetE::SOUTHEAST_ASIA:
-    case FleetE::AFRICA:
-        set = bazaar;
-        glow = 0.8f;
-        break;
-    case FleetE::ARABIA:
-        set = oasis;
-        glow = 0.8f;
-        break;
-    case FleetE::EASTERN:
-        set = plain;
-        glow = 0.6f;
-        break;
-    default: break;
-    }
-    return set[pick % 6];
 }
 
 /**
@@ -1490,13 +1436,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     };
 
     // The shop fronts the plots got: where they stand along the road, on which side, how wide (for the pedestrians).
-    struct ShopFront
+    struct ShopSpan
     {
         double m_s;      ///< along the road
         int    m_side;   ///< -1 left, 1 right
         float  m_half;   ///< half its width
     };
-    std::vector<ShopFront> shopFronts;
+    std::vector<ShopSpan> shopFronts;
+    // The single shops of those fronts, for their goods (which wait until the life scenes are placed).
+    std::vector<std::pair<ShopSpan, ShopFront>> shopBays;
 
     // Street and village life (Life.h): the scenes of this chunk and of its neighbours that reach into it. A cell of the
     // road on one side holds at most one, picked by the place, the country and the season; what a village's or a field's
@@ -3900,60 +3848,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( width > 2.0f )
                     {
                         shopFronts.push_back( { ps, side < 0.0f ? -1 : 1, width } );
-                        // Shops side by side, each some six metres wide: a dark frame, a lit window in it, and above it
-                        // a sign in a colour of its part of the world; now and then a plain front between them. In East
-                        // Asia many a shop hangs a tall sign out from the front as well, lit on both faces.
-                        const int     bays = std::max( 1, static_cast<int>( 2.0f * width / 6.5f ) );
-                        const float   bay = 2.0f * width / static_cast<float>( bays );
-                        const Vector3 up = { 0.0f, 1.0f, 0.0f };
-                        auto          pane = [&]( MeshBuilder &m, Vector3 centre, float hw, float hh, Color col, Mat mat )
-                        {
-                            const Vector3 a = Vector3Scale( t, hw ), b = Vector3Scale( up, hh );
-                            m.quad( Vector3Subtract( Vector3Subtract( centre, a ), b ),
-                                    Vector3Subtract( Vector3Add( centre, a ), b ),
-                                    Vector3Add( Vector3Add( centre, a ), b ),
-                                    Vector3Add( Vector3Subtract( centre, a ), b ), col, mat );
-                        };
+                        // Shops side by side, each some six metres wide, now and then a plain front between them (Shops.h).
+                        const int   bays = std::max( 1, static_cast<int>( 2.0f * width / 6.5f ) );
+                        const float bay = 2.0f * width / static_cast<float>( bays );
                         for ( int b = 0; b < bays; ++b )
                         {
                             const uint64_t shop = hash64( key + 25 + static_cast<uint64_t>( inRow ? j : plot ) * 16 + static_cast<uint64_t>( b ) );
                             if ( shop % 5 == 0 ) continue;
-                            float         lit = 0.9f;
-                            const Color   sign = shopSign( rule.m_country ? signs.m_fleet : FleetE::COUNT, shop >> 8, lit );
-                            const bool    hung = rule.m_country && signs.m_fleet == FleetE::EAST_ASIA && ( ( shop >> 28 ) & 1 );
-                            const float   hw = bay * 0.5f - 0.35f;
-                            const float   sw = hw * ( 0.55f + 0.4f * static_cast<float>( ( shop >> 16 ) % 100 ) / 100.0f );
-                            const Vector3 face =
-                                Vector3Add( Vector3Add( wall, Vector3Scale( n, depth + 0.03f ) ),
-                                            Vector3Scale( t, -width + bay * ( static_cast<float>( b ) + 0.5f ) ) );
-                            const Vector3 glass = Vector3Add( face, Vector3Scale( n, 0.02f ) );
-                            const Vector3 board = Vector3Add( face, Vector3Scale( n, 0.08f ) );
-                            const Vector3 front = Vector3Add( board, Vector3Scale( n, 0.09f ) );
-                            for ( MeshBuilder *m : { &scenery, &sceneryFar } )
-                            {
-                                pane( *m, Vector3{ face.x, pos.y + 1.55f, face.z }, hw, 1.5f, Color{ 44, 42, 42, 255 }, Mat{} );
-                                pane( *m, Vector3{ glass.x, pos.y + 1.65f, glass.z }, hw - 0.18f, 1.2f,
-                                      Color{ 206, 186, 142, 255 }, Mat{ 0.4f, 0.7f } );
-                                obox( *m, Vector3{ board.x, pos.y + 3.5f, board.z }, t, n, sw, 0.36f, 0.08f,
-                                      scaleColor( sign, 0.35f ) );
-                                pane( *m, Vector3{ front.x, pos.y + 3.5f, front.z }, sw * 0.94f, 0.28f, sign,
-                                      Mat{ lit, 0.2f } );
-                                if ( hung )
-                                {
-                                    const Vector3 out = Vector3Add( face, Vector3Scale( n, 0.75f ) );
-                                    const Vector3 mid2 = { out.x, pos.y + 6.4f, out.z };
-                                    obox( *m, mid2, t, n, 0.06f, 1.7f, 0.5f, scaleColor( sign, 0.3f ) );
-                                    for ( float s2 : { -1.0f, 1.0f } )
-                                    {
-                                        const Vector3 at2 = Vector3Add( mid2, Vector3Scale( t, s2 * 0.07f ) );
-                                        const Vector3 a2 = Vector3Scale( n, 0.44f ), b2 = Vector3Scale( up, 1.6f );
-                                        m->quad( Vector3Subtract( Vector3Subtract( at2, a2 ), b2 ),
-                                                 Vector3Subtract( Vector3Add( at2, a2 ), b2 ),
-                                                 Vector3Add( Vector3Add( at2, a2 ), b2 ),
-                                                 Vector3Add( Vector3Subtract( at2, a2 ), b2 ), sign, Mat{ 1.0f, 0.2f } );
-                                    }
-                                }
-                            }
+                            const float   along = -width + bay * ( static_cast<float>( b ) + 0.5f );
+                            const Vector3 face = Vector3Add( Vector3Add( wall, Vector3Scale( n, depth ) ), Vector3Scale( t, along ) );
+                            const ShopFront front{ Vector3{ face.x, pos.y, face.z }, n, bay, 3.05f, shop, &rule };
+                            buildShop( front, scenery, sceneryFar );
+                            const float ahead = Vector3DotProduct( Vector3Scale( t, along ), A.m_forward );
+                            shopBays.push_back( { ShopSpan{ ps + ahead, side < 0.0f ? -1 : 1, bay * 0.5f }, front } );
                         }
                     }
                 }
@@ -4621,8 +4528,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     // In front of the shop nearest the cell's middle on that side.
                     const double mid = ( static_cast<double>( p.m_anchor ) + 0.5 ) * SegmentLength;
-                    const ShopFront *best = nullptr;
-                    for ( const ShopFront &sf : shopFronts )
+                    const ShopSpan *best = nullptr;
+                    for ( const ShopSpan &sf : shopFronts )
                         if ( sf.m_side == p.m_side && std::abs( sf.m_s - mid ) < 30.0 &&
                              ( !best || std::abs( sf.m_s - mid ) < std::abs( best->m_s - mid ) ) )
                             best = &sf;
@@ -4759,6 +4666,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 // The people who walk there keep to the pavement's inner part.
                 const double mid = static_cast<double>( ja ) * SegmentLength + static_cast<double>( ua );
+                // Where the scene stands, the shops put nothing out.
+                std::erase_if( shopBays,
+                               [&]( const std::pair<ShopSpan, ShopFront> &b )
+                               {
+                                   return b.first.m_side == p.m_side &&
+                                          std::abs( b.first.m_s - mid ) < static_cast<double>( rc.m_along * 0.5f + b.first.m_half );
+                               } );
                 for ( Walkway &w : c.m_walkways )
                     if ( w.m_kind == WalkwayE::PAVEMENT && w.m_side == p.m_side &&
                          std::abs( ( static_cast<double>( w.m_seg ) + 0.5 ) * SegmentLength - mid ) < static_cast<double>( rc.m_along * 0.5f ) )
@@ -4767,9 +4681,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         }
     }
 
+    // The goods in front of the shops' windows, where no scene of street life took the pavement.
+    for ( const auto &[span, front] : shopBays ) buildShopGoods( front, scenery );
+
     // People stand at the shops: the pavements in front of one.
     for ( Walkway &w : c.m_walkways )
-        for ( const ShopFront &sf : shopFronts )
+        for ( const ShopSpan &sf : shopFronts )
             if ( w.m_kind == WalkwayE::PAVEMENT && w.m_side == sf.m_side &&
                  std::abs( ( static_cast<double>( w.m_seg ) + 0.5 ) * SegmentLength - sf.m_s ) < static_cast<double>( sf.m_half ) )
                 w.m_flags = static_cast<uint8_t>( w.m_flags | WalkShop );

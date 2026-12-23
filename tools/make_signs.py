@@ -10,7 +10,10 @@ and writes data/script-names.txt:
 The Noto fonts are under the SIL Open Font License 1.1 (docs/OFL-Noto.txt), and so are the strokes traced from them.
 The fonts are looked for where Android Studio, its SDK and MiKTeX install them (or in the folders given).
 
-Usage: py -3 tools/make_signs.py [FONT_DIR ...]
+The words of the shop signs (data/shops.txt) are traced the same way into data/shop-words.txt, as filled letters
+(tools/shop_words.py; "--shops" traces only those).
+
+Usage: py -3 tools/make_signs.py [--shops] [FONT_DIR ...]
 """
 import glob
 import os
@@ -18,6 +21,8 @@ import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, features
+
+from shop_words import write_shop_words
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EM = 160            # pixels per em while tracing
@@ -226,8 +231,11 @@ def places(data):
 def main():
     if not features.check('raqm'):
         sys.exit('Pillow lacks raqm (HarfBuzz): Arabic and the Indic scripts would not be shaped')
-    dirs = sys.argv[1:] + FONT_DIRS
+    dirs = [a for a in sys.argv[1:] if a != '--shops'] + FONT_DIRS
     data = os.path.join(ROOT, 'data')
+    write_shop_words(data, find_font, cjk_index, dirs, simplify)
+    if '--shops' in sys.argv:
+        return
     rows = ['# Place names in their own script, traced from the Noto fonts (SIL Open Font License 1.1, docs/OFL-Noto.txt)',
             '# by tools/make_signs.py from the places\' local lines; do not edit.',
             '# ID|width|x,y x,y;x,y ...   in 64ths of an em, x from the left of the ink, y up from the baseline']
