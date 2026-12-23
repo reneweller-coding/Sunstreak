@@ -73,7 +73,7 @@ struct Score
         n.m_attack = 0.003f;
         n.m_release = std::min( 0.6f, dur * 0.4f );
         n.m_bright = fast;
-        n.m_breath = 0.5f;
+        n.m_breath = 0.18f;
         m_phrase.add( n );
     }
 
@@ -956,7 +956,7 @@ void nature( SoundE sound, Score &s )
         t.m_vibDepth = 0.035f;
         t.m_low = 2400.0f;
         p.add( t );
-        PlaceNote r = cry( 2.4f, 2.2f, 46.0f, 58.0f, 40.0f, 200.0f, 420.0f, 0.9f );
+        PlaceNote r = cry( 2.4f, 2.2f, 46.0f, 58.0f, 40.0f, 200.0f, 420.0f, 0.45f );
         r.m_q = 2.0f;
         r.m_amRate = 13.0f;
         r.m_amDepth = 0.3f;

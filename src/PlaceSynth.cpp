@@ -48,12 +48,14 @@ inline float wave( float phase )
 }
 
 /** @brief How each sound is brought to a common level (so that the loudness of data/sounds.txt means the same). */
-constexpr float Trim[SoundCount] = {
-    0.50f, 0.60f, 0.50f, 0.55f, 0.50f, 0.45f, 0.50f, 0.90f, 0.80f, 0.90f,   // bells .. playground
-    0.80f, 0.50f, 0.50f, 0.50f, 0.70f, 0.70f, 0.70f, 0.70f, 0.70f, 0.60f,   // football .. mbira
-    0.60f, 0.40f, 0.70f, 0.70f, 0.60f, 0.60f, 0.60f, 0.50f, 0.50f, 0.50f,   // steelpan .. train_whistle
-    0.50f, 0.50f, 0.45f, 0.50f, 0.60f, 0.60f, 0.50f, 0.60f, 0.60f, 0.60f,   // ship_horn .. hyenas
-    0.60f, 0.70f, 0.60f, 0.60f, 0.60f, 0.60f, 0.50f, 0.60f, 0.90f };        // wolves .. desert_wind
+constexpr float Trim[SoundCount] = {   // measured with --sound-test: about -24 dBFS RMS, peaks at most -8
+    1.60f, 1.52f, 1.29f, 1.27f, 0.93f, 1.47f, 1.51f,   // church_bells .. gongs_chimes
+    0.50f, 1.25f, 0.85f, 1.25f, 1.06f, 1.38f, 0.57f,   // call .. mariachi
+    2.46f, 1.64f, 0.58f, 3.72f, 2.51f, 1.37f, 1.54f,   // oud .. steelpan
+    0.41f, 3.51f, 0.62f, 0.93f, 0.76f, 1.08f, 1.82f,   // bagpipe .. tram_bell
+    0.91f, 0.69f, 0.71f, 1.90f, 1.37f, 0.39f, 0.74f,   // train_horn .. seagulls
+    0.79f, 1.29f, 1.51f, 0.79f, 0.97f, 0.52f, 0.58f,   // tropical_birds .. loons
+    1.58f, 1.27f, 0.94f, 0.90f, 1.55f, 1.37f, 0.80f };   // frogs .. desert_wind
 
 /**
  * @brief How much of a sound comes back from far walls and woods.
@@ -136,13 +138,14 @@ void PlaceSynth::start( Slot &s, const PlaceNote &n )
         float lp = 0.0f, mean = 0.0f;
         for ( int i = 0; i < len; ++i )
         {
-            lp += ( v->m_noise.next() - lp ) * ( 0.15f + 0.8f * n.m_bright );
+            lp += ( v->m_noise.next() - lp ) * ( 0.08f + 0.5f * n.m_bright );
             v->m_string[static_cast<size_t>( i )] = lp;
             mean += lp;
         }
         for ( int i = 0; i < len; ++i ) v->m_string[static_cast<size_t>( i )] -= mean / static_cast<float>( len );
         v->m_write = len;
         v->m_last = 0.0f;
+        v->m_f1.set( 1800.0f + 4200.0f * n.m_bright, 0.7f );   // the body takes the edge off the pluck
     }
     else
     {
@@ -214,7 +217,7 @@ float PlaceSynth::play( Voice &v, float shift )
             ( soft + ( out - soft ) * n.m_bright * 0.6f ) * keep;
         v.m_last = out;
         ++v.m_write;
-        y = out;
+        y = v.m_f1.low( out );
         break;
     }
     case InstrumentE::TONE:
@@ -310,7 +313,8 @@ void PlaceSynth::render( float &l, float &r, float gain )
             if ( ( m_ticks & 31 ) == 0 ) s.m_wallLp.set( 16000.0f * std::pow( 700.0f / 16000.0f, s.m_wall ), 0.6f );
             y = s.m_wallLp.low( y );
         }
-        y = s.m_dc.high( y ) * s.m_level * gain;
+        // (The speck of offset keeps the filter's state from sinking into denormal numbers in the pauses.)
+        y = s.m_dc.high( y + 1e-18f ) * s.m_level * gain;
         l += y * ( 1.0f - 0.75f * s.m_side );
         r += y * ( 1.0f + 0.75f * s.m_side );
         const float back = echoOf( s.m_playing );
