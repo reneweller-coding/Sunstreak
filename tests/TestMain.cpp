@@ -26,6 +26,7 @@
 #include "Race.h"
 #include "Records.h"
 #include "ScriptNames.h"
+#include "Shops.h"
 #include "Spectacle.h"
 #include "Track.h"
 #include "Vehicles.h"
@@ -3172,6 +3173,43 @@ int main()
         check( placed > 40 && perChunk <= VergeMaxPlants && keepsOff && near,
                "plants keep off the shoulder, the patches of the life scenes and stay within the verge, and the cap holds" );
     }
+    {   // Shops: the words have their letters, every part of the world has shops in its own language, both copies keep to
+        // their budgets and nothing sticks out further than the pavement allows.
+        check( shopErrors() == 0 && shopWordCount() > 600, "data/shops.txt and shop-words.txt read without errors" );
+        size_t heaviest = 0, farthest = 0, total = 0, built = 0;
+        float  deepest = 0.0f;
+        std::set<std::string> languages;
+        bool   everywhere = true;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !place.m_country ) continue;
+            for ( uint64_t i = 0; i < 40; ++i )
+            {
+                ShopFront shop;
+                shop.m_seed = i * 977 + static_cast<uint64_t>( b );
+                shop.m_place = &place;
+                const ShopChoice choice = shopChoice( shop );
+                everywhere = everywhere && !choice.m_word.empty();
+                languages.insert( choice.m_lang );
+                MeshBuilder near, far;
+                buildShop( shop, near, far );
+                buildShopGoods( shop, near );
+                heaviest = std::max( heaviest, near.triangleCount() );
+                farthest = std::max( farthest, far.triangleCount() );
+                total += near.triangleCount();
+                ++built;
+                for ( size_t v = 0; v < near.positions().size(); v += 3 )
+                    if ( near.positions()[v + 1] < 2.0f ) deepest = std::max( deepest, near.positions()[v] );
+            }
+        }
+        std::printf( "      %zu shop words in %zu languages; near %zu triangles at most, %zu on average, far %zu; goods %.2f m out\n",
+                     shopWordCount(), languages.size(), heaviest, total / built, farthest, static_cast<double>( deepest ) );
+        check( everywhere && languages.size() > 35, "every country's shops have a word in its language" );
+        check( heaviest <= ShopNearBudget && total / built <= 450 && farthest <= ShopFarBudget, "shops keep to their triangle budgets" );
+        check( deepest < 1.45f, "goods and posts leave the pavement free" );
+    }
+
     {   // How the towns are built: the lines read, the houses of closed rows fit their lots, their fronts leave the shops room.
         check( architectureErrors() == 0 && !buildingStyles().empty(), "data/architecture.txt reads without errors" );
         bool   fits = true, flat = true, light = true;
