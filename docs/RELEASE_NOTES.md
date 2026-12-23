@@ -31,6 +31,25 @@
 - **Animals:** every animal is one continuous body now, with legs, tail, horns, coat patterns and stripes, on the road,
   in the herds and yards, in the air and in the sea, and there are more kinds of them (the new `data/animals.txt`, 240
   entries, colour variants and young among them).
+- **Towns built their own way:** more than 150 kinds of town houses stand in closed rows along the pavements now, each
+  where it belongs: Haussmann fronts with iron balconies in Paris, painted wooden houses with bay windows in San
+  Francisco, brick terraces in London, tenements with fire escapes in New York, stucco with shutters in Rome, shophouses
+  in Bangkok and Singapore, narrow tiled houses in Tokyo, chawls in Mumbai, roshan windows in Jeddah, verandas in Lagos
+  and many more, in the colours of the country. The ground between them is paved.
+- **Skylines of their own:** 53 kinds of high-rises: stepped stone towers in New York, cross-shaped blocks in Hong Kong,
+  narrow buildings hung with signs in Tokyo, sail and twisted towers on the Gulf, tiered spires and panel blocks with
+  mosaics in Moscow, curved balconies in Sao Paulo. Their windows light up at night.
+- **Every street its own:** 15 kinds of street lamps, from the candelabra of Paris to the gilded posts of Bangkok, and
+  lanterns hung across the road; bundles of cables in South and Southeast Asia, neat lines with transformers in Japan,
+  contact wires where trams run; street trees by country (planes, lindens, cherries, ginkgos, palms, banyans,
+  jacarandas, orange trees); and on the pavements the letter boxes and phone boxes of each country, advertising
+  columns, benches, bollards, bins, drinks machines, shoe-shine chairs, water jars, parked scooters and more.
+- **Shops with real words:** nearly a thousand words in 52 languages, in their own script, name 51 trades: a
+  boulangerie in France, a barber in Thai, a tea house in Turkish. The signs are painted, enamelled, gilded, lit or neon as the
+  country has them, with awnings, shutters, doors, lit shelves, and goods in front of the window.
+- **Sounds of the places:** 49 sounds are heard in passing, different from country to country and by the time of day:
+  church, temple and cow bells, gongs, a distant call to prayer, street musicians, markets, trains and ferries, animals,
+  wind and surf. All of them are synthesised and follow the effects volume.
 - **No more leaps after a touch:** after hitting or brushing something at high speed the car could now and then shoot into
   the air; it stays on the ground now.
 - **Repaired:** the replay shows the skid marks, smoke and sparks of the others too; a wrecked ambulance no longer keeps the

@@ -169,6 +169,17 @@ Latin America, Africa, Eastern Europe, Arabia, Turkey and Greece a dog gets up a
 shoulder for a few seconds. The scenes are baked into the world's chunks, so they cost no
 more than the houses; fewer are out at night and in the rain, none in a storm, and with PEDESTRIANS OFF nobody.
 
+The towns are built as each country builds (`data/architecture.txt`): closed rows of town houses along the pavement,
+Haussmann fronts in Paris, painted wooden houses in San Francisco, terraces in London, shophouses in Bangkok and
+Singapore, narrow tiled houses in Tokyo, chawls in Mumbai, and behind them high-rises of their own, stepped stone towers
+in New York, cross-shaped ones in Hong Kong, sails on the Gulf. The streets have the lamps, the cables, the trees and
+the pavement furniture of the country (`data/streetscape.txt`), and the shops on the ground floors carry a word of the
+country's language in its script, with awnings, doors and goods in front of the window (`data/shops.txt`).
+
+Places can be heard in passing (`data/sounds.txt`): bells, gongs and a distant call to prayer, street musicians, markets,
+vehicles and animals, different from country to country and by the time of day. All of it is synthesised and follows the
+effects volume.
+
 Gamepads rumble on hits, crashes, landings, boosts and gear changes and buzz on kerbs and gravel (Settings >
 VIBRATION; on the Deck through Steam Input).
 
@@ -520,6 +531,8 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
                                   drives1.., traffic1|2, police, scooters, trucks, people1..3, heads, seated, hitch,
                                   scenes1.., regions1..4, towns1.., roadside1.., boats1.., trains, animals1..,
                                   ornaments
+    --sound-test NAME FILE.wav    testing: write a sound of the places to a file and end; the names mix (several at
+                                  once) and list (print the names, no file) are special
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any
     --camera 0..4                 chase, far, bumper or cockpit camera; 4 from above (screenshots)
     --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway
@@ -611,7 +624,16 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   `SUPERTALL`), by country, region or place; WHERE is written as in `life.txt`, the most particular line counts. `lot=N`
   builds closed rows of houses along the pavement, each N * 5 m wide, `front=SHARE` gives a town of towers low houses in
   its first row, `walls=` and `roofs=` list the colours. The format is described at its top; `--model-sheet towns1` ...
-  shows the buildings up close.
+  shows the buildings up close. The high-rises (`landmarks/96-towers.txt`) are written by `tools/towers/make_towers.py`:
+  change them there.
+- `streetscape.txt`: the look of the streets: KIND | WHERE | WHAT. The kinds are `lamp` (a shape of
+  `landmarks/97-street-lamps.txt`, with `reach=` for the place of its light), `wires` (tangle, tidy, loose, tram, none),
+  `tree` (the street trees in pits at the kerb) and `furniture` (groups of shapes on the pavement).
+- `shops.txt`: the shops: the trades and the goods they put out, the words for them in each language, and how the shops of
+  a country look (signs, colours, awnings, doors, shutters). `shop-words.txt` holds the words as filled letters; it is
+  written by `tools/make_signs.py`, run it after adding a word.
+- `sounds.txt`: what can be heard in passing: SOUND | WHERE | PLACE | TIME | PER KM | LOUDNESS | REACH. The sounds are
+  synthesised in `src/PlaceSynth.cpp` and `src/PlacePhrases.cpp`; `--sound-test` writes one to a file.
 - `verge.txt`: the plants of the verge and the water: grass tufts, wild flowers, heather, ferns, reeds, lilies, lotus,
   papyrus. NAME | WHERE | MONTHS | LOOK | SHARE (| OPTION). WHERE is written as in `life.txt`, MONTHS is `all`, a month
   (1 is January), a range (`5-7`, `11-2`) or a list; the options are `wet`, `above=N`, `below=N` and the climates `dry`,
