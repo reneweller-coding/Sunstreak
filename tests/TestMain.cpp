@@ -1518,56 +1518,61 @@ int main()
             check( loads, "what a two-wheeler carried flies off" );
             check( rest, "the bare machines carry nothing high up and come to rest on the road" );
         }
-        {   // Running into something stops or turns the car, it does not lift it off the road.
+        {   // Running into something stops or turns the car, it does not lift it off the road. The hit moves the car a
+            // little, which is no climb: neither in the next step nor when that is a tiny one, as when a frame leaves
+            // next to nothing over. The hits are light ones at a high speed: only a fast car leaves the ground.
             Models models;
             models.m_traffic.resize( 1 );
-            // Every third step is a tiny one, as when a frame leaves next to nothing over.
             float highest = 0.0f;
             int   met = 0;
-            for ( const char *where : { "LAGOS", "MUMBAI", "ROME", "SAPA" } )
-                for ( const Vector2 size : { Vector2{ 2.7f, 1.3f }, Vector2{ 4.4f, 1.8f }, Vector2{ 11.0f, 2.5f } } )
-                {
-                    models.m_traffic[0].m_length = size.x;
-                    models.m_traffic[0].m_width = size.y;
-                    models.m_traffic[0].m_truck = size.x > 8.0f;
-                    TrackParams p;
-                    p.m_biome = biomeId( where );
-                    float lift[2] = {};
-                    for ( int hit = 0; hit < 2; ++hit )
+            for ( const char *where : { "LAGOS", "MUMBAI", "SAPA", "SWISS_ALPS" } )
+            {
+                TrackParams p;
+                p.m_biome = biomeId( where );
+                Track road( 3, p );
+                road.generateTo( 3500.0 );
+                for ( const Vector2 size : { Vector2{ 1.9f, 0.8f }, Vector2{ 2.7f, 1.3f }, Vector2{ 4.4f, 1.8f } } )
+                    for ( int run = 0; run < 6; ++run )
                     {
-                        Track road( 3, p );
-                        road.generateTo( 2000.0 );
-                        PlayerCar me;
-                        me.reset( carSpec( 0 ), 100.0, 0.0f, road );
-                        me.m_speed = 33.0f;
-                        Traffic traffic;
-                        traffic.reset( 7, me.m_s );
-                        traffic.m_density = 0.0f;
-                        if ( hit ) traffic.crashNow( size.x > 8.0f ? 2 : 1, me, road, models );
-                        for ( int k = 0; k < 120 * 6; ++k )
+                        models.m_traffic[0].m_length = size.x;
+                        models.m_traffic[0].m_width = size.y;
+                        models.m_traffic[0].m_twoWheeler = size.x < 2.0f;
+                        const double from = 100.0 + 400.0 * run;
+                        float        lift[2] = {};
+                        for ( int hit = 0; hit < 2; ++hit )
                         {
-                            TrafficEvents ev;
-                            CarInput      in;
-                            in.m_throttle = 0.6f;
-                            const float to = traffic.m_cars.empty() ? 0.0f : traffic.m_cars.front().m_x;
-                            in.m_steer = clampf( ( to - me.m_x ) * 0.5f, -1.0f, 1.0f );
-                            const float was = me.m_speed;
-                            const float dt = k % 3 == 2 ? 2.0e-5f : 1.0f / 120.0f;
-                            me.update( in, road, dt, false );
-                            traffic.update( dt, road, me, models, ev );
-                            met += me.m_speed < was - 4.0f ? 1 : 0;
-                            const double over = me.m_y - road.surfaceHeight( me.m_s, me.m_x );
-                            lift[hit] = std::max( lift[hit], static_cast<float>( over ) );
+                            PlayerCar me;
+                            me.reset( carSpec( 0 ), from, 0.0f, road );
+                            me.m_speed = 48.0f;
+                            Traffic traffic;
+                            traffic.reset( 7, me.m_s );
+                            traffic.m_density = 0.0f;
+                            if ( hit ) traffic.crashNow( size.x < 2.0f ? 0 : 1, me, road, models );
+                            for ( int k = 0; k < 120 * 4; ++k )
+                            {
+                                TrafficEvents ev;
+                                CarInput      in;
+                                in.m_throttle = 0.8f;
+                                const float to = traffic.m_cars.empty() ? 0.0f : traffic.m_cars.front().m_x;
+                                in.m_steer = clampf( ( to - me.m_x ) * 0.5f, -1.0f, 1.0f );
+                                const float was = me.m_speed;
+                                const float dt = run % 2 && k % 2 ? 2.0e-5f : 1.0f / 120.0f;
+                                me.update( in, road, dt, false );
+                                traffic.update( dt, road, me, models, ev );
+                                met += me.m_speed < was - 1.0f ? 1 : 0;
+                                lift[hit] = std::max( lift[hit], static_cast<float>(
+                                                                     me.m_y - road.surfaceHeight( me.m_s, me.m_x ) ) );
+                            }
                         }
+                        if ( lift[1] > lift[0] + 0.12f )
+                            std::printf( "      %s at %.0f m, against %.1f m%s: %.2f m off the road (without %.2f)\n", where,
+                                         from, static_cast<double>( size.x ), run % 2 ? ", tiny steps" : "",
+                                         static_cast<double>( lift[1] ), static_cast<double>( lift[0] ) );
+                        highest = std::max( highest, lift[1] - lift[0] );
                     }
-                    if ( lift[1] > lift[0] + 0.12f )
-                        std::printf( "      %s, against %.1f m: %.2f m off the road (without %.2f)\n", where,
-                                     static_cast<double>( size.x ), static_cast<double>( lift[1] ),
-                                     static_cast<double>( lift[0] ) );
-                    highest = std::max( highest, lift[1] - lift[0] );
-                }
+            }
             std::printf( "      %d collisions, at most %.2f m off the road\n", met, static_cast<double>( highest ) );
-            check( met >= 12 && highest < 0.12f, "a crash does not throw the car into the air" );
+            check( met >= 40 && highest < 0.12f, "a crash does not throw the car into the air" );
             // A step of next to no time (what may be left over of a frame) does not count as a take-off.
             TrackParams flat;
             flat.m_biome = biomeId( "LAGOS" );

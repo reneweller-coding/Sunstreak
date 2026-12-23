@@ -31,6 +31,8 @@
 - **Animals:** every animal is one continuous body now, with legs, tail, horns, coat patterns and stripes, on the road,
   in the herds and yards, in the air and in the sea, and there are more kinds of them (the new `data/animals.txt`, 240
   entries, colour variants and young among them).
+- **No more leaps after a touch:** after hitting or brushing something at high speed the car could now and then shoot into
+  the air; it stays on the ground now.
 - **Repaired:** the replay shows the skid marks, smoke and sparks of the others too; a wrecked ambulance no longer keeps the
   traffic making way for it; marks on the road no longer depend on the frame rate.
 
