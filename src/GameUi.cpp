@@ -1116,9 +1116,18 @@ void Game::draw()
             const bool  truck = static_cast<size_t>( c.m_model ) < m_models.m_traffic.size() &&
                                m_models.m_traffic[static_cast<size_t>( c.m_model )].m_truck;
             const float height = truck ? 1.05f : 0.7f;
-            if ( c.m_braking ) lights( p, c.m_width, c.m_length, height );
+            // A scooter has its lamps where its model says: one behind, one in front, the indicators close to them.
+            const VehicleModel *two = static_cast<size_t>( c.m_model ) < m_models.m_traffic.size() &&
+                                              m_models.m_traffic[static_cast<size_t>( c.m_model )].m_twoWheeler
+                                          ? &m_models.m_traffic[static_cast<size_t>( c.m_model )]
+                                          : nullptr;
+            if ( c.m_braking && !two ) lights( p, c.m_width, c.m_length, height );
+            if ( two && ( c.m_braking || ( lit && !c.m_oncoming && away > -10.0 ) ) )
+                in.m_glows.push_back( { on( p, two->m_tailLamp.x, two->m_tailLamp.y, two->m_tailLamp.z - 0.02f ),
+                                        Color{ 255, 32, 20, static_cast<unsigned char>( c.m_braking ? 200 : 120 ) },
+                                        c.m_braking ? 0.18f : 0.12f, two->m_tailLamp.y } );
             // At night (and in a tunnel) the tail lights of what goes the car's way glow dimmer.
-            if ( lit && !c.m_braking && !c.m_oncoming && away > -10.0 )
+            if ( !two && lit && !c.m_braking && !c.m_oncoming && away > -10.0 )
                 for ( float side : { -1.0f, 1.0f } )
                     in.m_glows.push_back( { on( p, side * c.m_width * 0.32f, height, -c.m_length * 0.5f - 0.02f ),
                                             Color{ 255, 30, 18, 120 }, 0.15f, height } );
@@ -1135,16 +1144,24 @@ void Game::draw()
                     const float size = hazard ? std::min( 0.55f, 0.24f + 0.0028f * static_cast<float>( std::abs( away ) ) ) : 0.2f;
                     const float out = hazard ? 0.5f : 0.44f, past = hazard ? 0.12f : 0.02f;
                     for ( float end : { -1.0f, 1.0f } )
-                        in.m_glows.push_back( { on( p, side * c.m_width * out, height + ( hazard ? 0.08f : 0.0f ),
-                                                    end * ( c.m_length * 0.5f + past ) ),
+                    {
+                        Vector3 at{ c.m_width * out, height + ( hazard ? 0.08f : 0.0f ), end * ( c.m_length * 0.5f + past ) };
+                        if ( two ) at = end < 0.0f ? two->m_turnRear : two->m_turnFront;
+                        in.m_glows.push_back( { on( p, side * at.x, at.y, at.z ),
                                                 Color{ 255, static_cast<unsigned char>( hazard ? 150 : 170 ),
                                                        static_cast<unsigned char>( hazard ? 0 : 30 ),
                                                        static_cast<unsigned char>( hazard ? 255 : 230 ) },
-                                                size } );
+                                                two && !hazard ? size * 0.7f : size } );
+                    }
                 }
             // Its headlights towards the car: at night, and flashed by day at whoever drives in its lane. A light far
             // off still shows as a point.
-            if ( c.m_oncoming && away > 0.0 && ( lit || flashing ) )
+            const float glare = ( flashing ? 0.3f : 0.2f ) + 0.003f * static_cast<float>( away );
+            if ( two && c.m_oncoming && away > 0.0 && ( lit || flashing ) )
+                in.m_glows.push_back( { on( p, two->m_headLamp.x, two->m_headLamp.y, two->m_headLamp.z + 0.02f ),
+                                        Color{ 255, 244, 214, static_cast<unsigned char>( flashing ? 255 : 200 ) }, glare,
+                                        two->m_headLamp.y } );
+            if ( !two && c.m_oncoming && away > 0.0 && ( lit || flashing ) )
                 for ( float side : { -1.0f, 1.0f } )
                     in.m_glows.push_back(
                         { on( p, side * c.m_width * 0.34f, height - 0.05f, c.m_length * 0.5f + 0.03f ),

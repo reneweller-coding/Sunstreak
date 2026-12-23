@@ -131,13 +131,7 @@ shape KOLKATA_AMBASSADOR
     home INDIA:WEST BENGAL, INDIA:BIHAR, BANGLADESH | 0.005 0.5 8 | town
     # A yellow taxi of the old school: a rounded Ambassador with a bulbous bonnet and a roof rack.
     vehicle
-    blob 0 0.7 0.2 0.85 0.4 2.2 F2C21E
-    blob 0 1.15 -0.3 0.75 0.35 1.1 F2C21E
-    box 0 1.1 -0.3 0.76 0.18 0.95 2A3A4A glass
-    box 0 1.5 -0.3 0.6 0.04 0.7 6A6A6A
-    mirror
-    mirrorx
-    tube 0.72 0.33 1.35 0.90 0.33 1.35 0.33 10 1E1E1E
+    car 0 0 0 0 classic F2C21E
 
 shape BANGKOK_TAXI
     home THAILAND | 0.005 0.5 8 | town
@@ -187,15 +181,7 @@ shape CUBA_ALMENDRON
     home CUBA | 0.005 0.5 8 | town
     # An almendron, the shared taxi in an old American car: a long two-tone pastel saloon with chrome bumpers and tail fins.
     vehicle
-    box 0 0.7 0 0.95 0.35 2.8 E8A0B8
-    box 0 1.25 -0.3 0.85 0.25 1.3 F2F2F2
-    box 0 1.25 -0.3 0.86 0.18 1.15 2A3A4A glass
-    box 0 0.45 2.81 0.95 0.08 0.02 C8C8C8 shiny
-    mirrorx
-    tri 0.9 1.05 -2.8 0.9 1.4 -2.8 0.9 1.05 -2.0 E8A0B8
-    mirror
-    mirrorx
-    tube 0.78 0.35 1.8 0.96 0.35 1.8 0.35 10 1E1E1E
+    car 0 0 0 0 classic E8A0B8 F2F2F2
 
 shape BUENOS_AIRES_TAXI
     home ARGENTINA, CHILE, URUGUAY | 0.005 0.5 8 | town

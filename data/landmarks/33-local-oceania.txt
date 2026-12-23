@@ -267,7 +267,7 @@ shape SLIT_DRUMS
 shape WAR_CANOE
     home SOLOMON ISLANDS, PAPUA NEW GUINEA | 0.01 8 50 | coast
     # A tomoko war canoe drawn up on the shore: a long black plank hull inlaid with shell, its prow and stern rising high.
-    tbox 0 0 0 0.4 6 0 0.6 0 0.5 6.5 1E1A14
+    hull 0 0 0 0.4 6 0 0.6 0 0.5 6.5 1E1A14
     tube 0 0.6 6.4 0 3.2 7.2 0.15 4 1E1A14
     tube 0 0.6 -6.4 0 2.8 -7 0.15 4 1E1A14
     repeat 10 0 0 1.2
@@ -288,7 +288,7 @@ shape HAUS_TAMBARAN
 shape OUTRIGGER_CANOE
     home FRENCH POLYNESIA, SAMOA, TONGA, FIJI, KIRIBATI, TUVALU, MARSHALL ISLANDS, MICRONESIA, PALAU, NAURU | 0.008 30 110 | water free
     # A va'a: a slim outrigger canoe, its float on two curved booms, a paddle laid across.
-    tbox 0 -0.2 0 0.3 4 0 0.3 0 0.35 4.2 F2F2F2
+    hull 0 -0.2 0 0.3 4 0 0.3 0 0.35 4.2 F2F2F2
     box 0.36 0.2 0 0.01 0.06 4 C83A2A
     tube 0 0.35 1.5 -1.8 0.3 1.5 0.05 4 8A6A48
     tube 0 0.35 -1.5 -1.8 0.3 -1.5 0.05 4 8A6A48

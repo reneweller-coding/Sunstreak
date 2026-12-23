@@ -45,12 +45,12 @@ shape CAR_TRAIN
     mirrorx
     box 3.76 1.2 12 0.02 0.12 11.7 2A4A9A
     repeat 9 0 0 24
-    box 0 -0.6 12 3.6 0.55 11 3A3C40
+    busbody 0 -0.6 12 3.6 0.55 11 3A3C40
     repeat 18 0 0 12
     mirrorx
-    box 1.85 -1.0 4 1.4 0.35 1.6 2A2C30
+    busbody 1.85 -1.0 4 1.4 0.35 1.6 2A2C30
     mirrorx
-    box 1.85 2.6 229 1.75 2.6 13 E4E6EA
+    busbody 1.85 2.6 229 1.75 2.6 13 E4E6EA
     mirrorx
     blob 1.85 2.4 242 1.75 2.4 3.4 E4E6EA
     mirrorx

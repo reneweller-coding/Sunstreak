@@ -89,19 +89,19 @@ shape GROUNDNUT_PYRAMID
     box 0 1.8 0 3.1 0.02 3.1 C8B890
     box 0 3.0 0 2.1 0.02 2.1 C8B890
     box 0 4.2 0 1.1 0.02 1.1 C8B890
-    box 6 1.5 0 1.1 1.0 3 2A5A8A
-    box 6 1.6 3.6 1.0 0.8 0.6 2A5A8A
+    busbody 6 1.5 0 1.1 1.0 3 2A5A8A
+    cabfront 6 1.6 3.6 1.0 0.8 0.6 2A5A8A
     mirror
     tube 5.2 0.5 2.4 6.8 0.5 2.4 0.5 10 1E1E1E
 
 shape POUSSE_POUSSE
     home MADAGASCAR | 0.005 1 6 | town
     # A pousse-pousse, the hand-pulled rickshaw of the highland towns: a bright painted cab on two wheels, its puller between the shafts.
-    box 0 1.0 -0.4 0.55 0.35 0.55 E83A6A
+    busbody 0 1.0 -0.4 0.55 0.35 0.55 E83A6A
     box 0 1.65 -0.75 0.55 0.3 0.15 E8C02A
     quad -0.55 1.9 -0.9 0.55 1.9 -0.9 0.55 1.75 0.3 -0.55 1.75 0.3 2A6AC8
-    hoop 0.62 0.65 -0.4 0.65 0.04 12 3A3A3A
-    hoop -0.62 0.65 -0.4 0.65 0.04 12 3A3A3A
+    wheel 0.62 0.65 -0.4 0.65 3A3A3A
+    wheel -0.62 0.65 -0.4 0.65 3A3A3A
     tube 0.4 0.75 0.1 0.4 0.8 1.6 0.03 3 8A6A48
     tube -0.4 0.75 0.1 -0.4 0.8 1.6 0.03 3 8A6A48
 person 0 0 1.5 90 walk man top tshirt F2F2EE bottom shorts 3A4A4A skin 3A2A1E hat straw C8A060 hand 0.3 0.95 1.7 hand -0.3 0.95 1.7

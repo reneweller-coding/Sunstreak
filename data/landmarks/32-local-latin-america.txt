@@ -141,7 +141,7 @@ shape TRAJINERA
     home MEXICO:MEXICO CITY | 0.01 6 40
     # A trajinera of Xochimilco: a flat boat painted in bright colours, an arch over its front with a woman's name in flowers.
     box 0 0.02 0 2.5 0.02 7 3A5A4A water
-    box 0 0.4 0 1.1 0.25 4.5 C82A6A
+    hull 0 0.15 0 0.825 4.68 0 0.65 0 1.1 5.175 C82A6A
     box 0 0.67 0 1.0 0.02 4.4 F2C21E
     repeat 4 0 0 2.6
     box 0 1.3 -3.9 1.0 0.6 0.4 3A8AC8
@@ -184,14 +184,14 @@ shape COCONUT_STAND
     home BRAZIL, CUBA, DOMINICAN REPUBLIC, JAMAICA, COLOMBIA, VENEZUELA, COSTA RICA, PANAMA, BELIZE, HAITI, BARBADOS, TRINIDAD AND TOBAGO, GRENADA, SAINT LUCIA, SAINT VINCENT, ANTIGUA AND BARBUDA, SAINT KITTS AND NEVIS, DOMINICA, BAHAMAS, INDIA:KERALA, INDIA:TAMIL NADU, INDIA:GOA, SRI LANKA, BANGLADESH, CHINA:HAINAN | 0.006 3 20 | coast
     # A coconut stand on the beach road: green coconuts heaped on a cart, a machete, a big umbrella.
     box 0 0.7 0 0.5 0.1 1 8A6A48
-    mirrorx
-    tube 0.5 0.3 0 0.6 0.3 0 0.3 10 1E1E1E
     repeat 5 0 0 0.4
     blob 0 0.95 -0.8 0.18 0.2 0.18 6A9A3A
     repeat 4 0 0 0.4
     blob 0 1.25 -0.6 0.18 0.2 0.18 7AAA44
     tube -0.6 0 0 -0.6 2.4 0 0.03 4 D0D0D0
     dome -0.6 2.2 0 1.3 0.4 F2C21E
+    wheel -0.56 0.3 0 0.3 2A2A2A
+    wheel 0.56 0.3 0 0.3 2A2A2A
 
 shape AMAZON_STILT_HOUSE
     home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:AMAPA, BRAZIL:RORAIMA, BRAZIL:RONDONIA, PERU:AMAZONAS, COLOMBIA:META, BOLIVIA, SURINAME, GUYANA, BELIZE | 0.008 6 60 | country away
@@ -204,7 +204,7 @@ shape AMAZON_STILT_HOUSE
     box 0 3.4 0 2.2 0.9 2.8 3A8AA8
     windows 2.22 2.5 -2.5 0 1 5 1.8 0.4 1.6
     gable 0 4.3 0 2.4 3 1.2 0.4 9AA0A8 3A8AA8
-    tbox 3.5 0 2 0.3 2 3.5 0.25 2 0.4 2.2 6A3A1E
+    hull 3.5 0 2 0.3 2 3.5 0.25 2 0.4 2.2 6A3A1E
 
 shape AMAZON_RIVERBOAT
     home BRAZIL:AMAZONAS, BRAZIL:PARA, PERU:AMAZONAS | 0.006 8 50
@@ -532,14 +532,14 @@ shape CHIVA_BUS
     home COLOMBIA, ECUADOR | 0.008 4 30 | country
     # A chiva: a rural bus with a wooden body painted in stripes of every colour, open sides, luggage piled on the roof.
     vehicle
-    box 0 1.4 0 1.2 1.0 4 F2C21E
+    busbody 0 1.4 0 1.2 1.0 4 F2C21E
     repeat 4 0 0.4 0
     box 1.21 0.8 0 0.01 0.1 4 C82A2A
     repeat 5 0 0 1.6
     box 1.21 1.8 -3.2 0.01 0.4 0.6 1E1E1E
     box 0 2.5 0 1.25 0.1 4.1 2A6AC8
     blob 0 2.8 -1 0.9 0.3 2 8A6A48 0.5
-    box 0 1.2 4.4 1.0 0.5 0.6 2A6AC8
+    bonnet 0 1.2 4.4 1.0 0.5 0.6 2A6AC8
     mirror
     mirrorx
     tube 1.0 0.45 3.5 1.25 0.45 3.5 0.45 10 1E1E1E
@@ -573,15 +573,9 @@ shape WILLYS_JEEP
     home COLOMBIA:QUINDIO, COLOMBIA:ANTIOQUIA | 0.008 4 25 | pastel
     # An old army jeep painted bright, the work horse of the coffee country, loaded high with sacks and bunches of bananas.
     vehicle
-    box 0 0.8 0 0.75 0.3 1.6 A
-    box 0 1.3 0.6 0.72 0.05 0.04 2A3A4A glass
-    mirror
-    mirrorx
-    tube 0.7 0.38 1.0 0.85 0.38 1.0 0.38 10 1E1E1E
     blob 0 1.4 -0.6 0.6 0.4 0.8 C8B080 0.5
     blob 0.3 1.9 -0.4 0.3 0.35 0.3 6A9A3A 0.4
-    mirrorx
-    blob 0.45 0.9 1.6 0.1 0.1 0.03 F2F2DA
+    car 0 0 0 0 jeepopen A
 
 shape STRAW_HAT_STALL
     home ECUADOR | 0.01 3 20
@@ -638,7 +632,7 @@ shape OXCART_PAINTED
     box 0 1.2 0 0.7 0.4 1.2 C82A2A
     blob 0.71 1.2 0 0.02 0.3 0.9 F2C21E
     mirrorx
-    hoop 0.82 0.8 0 0.75 0.1 16 E8702A
+    wheel 0.82 0.8 0 0.75 E8702A
     mirrorx
     blob 0.83 0.8 0 0.02 0.65 0.65 F2C21E
     mirrorx
@@ -702,9 +696,8 @@ shape TAP_TAP_BUS
     home HAITI | 0.012 4 30
     # A tap-tap: a pickup turned into a bus, its wooden cabin painted with saints, mottos and flowers in every colour.
     vehicle
-    box 0 0.9 2 0.9 0.5 0.9 2A6AC8
-    box 0 1.5 1.5 0.85 0.3 0.4 2A3A4A glass
-    box 0 1.6 -1.2 1.0 0.9 2.0 E83A3A
+    cabfront 0 0.9 2 0.9 0.5 0.9 2A6AC8
+    busbody 0 1.6 -1.2 1.0 0.9 2.0 E83A3A
     box 1.01 1.8 -1.2 0.01 0.5 1.7 F2C21E
     blob 1.02 1.8 -1.2 0.01 0.4 0.6 2A8A4A
     box 0 2.55 -1.2 1.05 0.05 2.05 F2C21E
@@ -716,17 +709,7 @@ shape CUBAN_CLASSIC_CAR
     home CUBA, URUGUAY | 0.012 3 25 | pastel
     # An old American car of the fifties still running in Cuba: big rounded body, chrome grille and bumpers, a white roof.
     vehicle
-    box 0 0.7 0 0.95 0.35 2.6 A
-    box 0 1.2 -0.4 0.88 0.3 1.2 F2F2F2
-    box 0 1.2 -0.4 0.89 0.22 1.1 2A3A4A glass
-    blob 0 0.9 1.9 0.9 0.25 0.8 A
-    box 0 0.55 2.62 0.9 0.15 0.04 C8C8C8 shiny
-    box 0 0.4 -2.62 0.9 0.1 0.04 C8C8C8 shiny
-    mirror
-    mirrorx
-    tube 0.85 0.35 1.6 1.0 0.35 1.6 0.35 10 1E1E1E
-    mirrorx
-    blob 0.6 0.85 2.62 0.12 0.12 0.04 F2F2DA
+    car 0 0 0 0 classic A F2F2F2
 
 shape CUBAN_COLONIAL_HOUSE
     home CUBA | 0.012 4 40 | town pastel

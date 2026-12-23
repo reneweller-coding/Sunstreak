@@ -290,7 +290,7 @@ shape OYSTER_RAFTS
 shape SQUID_BOAT
     home JAPAN:HOKKAIDO, JAPAN:TOHOKU, JAPAN:CHUBU, JAPAN:KYUSHU, SOUTH KOREA | 0.004 30 110 | water free
     # A squid fishing boat: white with a blue stripe, a cabin forward, rows of big light bulbs strung over its deck.
-    tbox 0 -0.8 0 1.2 6 0 0.8 0 1.8 7 F2F2F2
+    hull 0 -0.8 0 1.2 6 0 0.8 0 1.8 7 F2F2F2
     mirrorx
     box 1.81 0.5 0 0.01 0.1 6.8 2A6AC8
     box 0 1.6 3 1.1 0.8 1.5 F2F2F2

@@ -10,7 +10,7 @@ shape AMBULANCE_USA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 0.95 0.0 0.005 0.1 2.6 E8701E
+    box 1.002 0.95 -0.6 0.005 0.1 2 E8701E
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 2A5AC8
     mirrorx
@@ -32,9 +32,9 @@ shape AMBULANCE_CANADA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.08 2.6 C82A2A
+    box 1.002 1.0 -0.6 0.005 0.08 2 C82A2A
     mirrorx
-    box 1.002 0.85 0.0 0.005 0.04 2.6 2A4AB8
+    box 1.002 0.85 -0.6 0.005 0.04 2 2A4AB8
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 2A5AC8
     mirrorx
@@ -82,7 +82,7 @@ shape AMBULANCE_GERMANY
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.1 2.6 F2522A
+    box 1.002 1.0 -0.6 0.005 0.1 2 F2522A
     mirrorx
     box 1.002 2.1 -0.6 0.005 0.06 2.0 F2522A
     box 0 0.95 2.52 0.9 0.2 0.005 F2522A
@@ -101,7 +101,7 @@ shape AMBULANCE_AUSTRIA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 0.95 0.0 0.005 0.12 2.6 C82A2A
+    box 1.002 0.95 -0.6 0.005 0.12 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.10 C82A2A
     mirrorx
@@ -149,9 +149,9 @@ shape AMBULANCE_FRANCE
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.1 2.6 2A4AB8
+    box 1.002 1.05 -0.6 0.005 0.1 2 2A4AB8
     mirrorx
-    box 1.002 0.88 0.0 0.005 0.05 2.6 F2801E
+    box 1.002 0.88 -0.6 0.005 0.05 2 F2801E
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 2A5AC8
     mirrorx
@@ -231,9 +231,9 @@ shape AMBULANCE_ITALY
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.08 2.6 F2801E
+    box 1.002 1.05 -0.6 0.005 0.08 2 F2801E
     mirrorx
-    box 1.002 0.88 0.0 0.005 0.04 2.6 F2801E
+    box 1.002 0.88 -0.6 0.005 0.04 2 F2801E
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 F2801E
     mirrorx
@@ -287,7 +287,7 @@ shape AMBULANCE_PORTUGAL
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.1 2.6 C82A2A
+    box 1.002 1.0 -0.6 0.005 0.1 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 2A5AC8
     mirrorx
@@ -335,7 +335,7 @@ shape AMBULANCE_BALKANS
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.1 2.6 C82A2A
+    box 1.002 1.0 -0.6 0.005 0.1 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 2A5AC8
     mirrorx
@@ -357,7 +357,7 @@ shape AMBULANCE_RUSSIA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 0.95 0.0 0.005 0.14 2.6 C82A2A
+    box 1.002 0.95 -0.6 0.005 0.14 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.10 C82A2A
     mirrorx
@@ -379,7 +379,7 @@ shape AMBULANCE_TURKEY
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.08 2.6 C82A2A
+    box 1.002 1.0 -0.6 0.005 0.08 2 C82A2A
     mirrorx
     blob 1.004 1.75 -0.6 0.01 0.3 0.3 C82A2A
     mirrorx
@@ -399,7 +399,7 @@ shape AMBULANCE_ISRAEL
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.1 2.6 C82A2A
+    box 1.002 1.0 -0.6 0.005 0.1 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.10 C82A2A
     mirrorx
@@ -421,9 +421,9 @@ shape AMBULANCE_GULF
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.08 2.6 2A8A3A
+    box 1.002 1.05 -0.6 0.005 0.08 2 2A8A3A
     mirrorx
-    box 1.002 0.9 0.0 0.005 0.05 2.6 C82A2A
+    box 1.002 0.9 -0.6 0.005 0.05 2 C82A2A
     mirrorx
     blob 1.004 1.75 -0.6 0.01 0.3 0.3 C82A2A
     mirrorx
@@ -443,7 +443,7 @@ shape AMBULANCE_ARABIA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 0.95 0.0 0.005 0.12 2.6 C82A2A
+    box 1.002 0.95 -0.6 0.005 0.12 2 C82A2A
     mirrorx
     blob 1.004 1.75 -0.6 0.01 0.3 0.3 C82A2A
     mirrorx
@@ -463,9 +463,9 @@ shape AMBULANCE_JAPAN
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 0.95 0.0 0.005 0.05 2.6 C82A2A
+    box 1.002 0.95 -0.6 0.005 0.05 2 C82A2A
     mirrorx
-    box 1.002 1.15 0.0 0.005 0.02 2.6 C82A2A
+    box 1.002 1.15 -0.6 0.005 0.02 2 C82A2A
     box 0 2.33 1.2 0.7 0.04 0.12 1E1E1E
     box 0.35 2.39 1.2 0.33 0.05 0.11 E82A2A glow
     box -0.35 2.39 1.2 0.33 0.05 0.11 E82A2A glow
@@ -481,9 +481,9 @@ shape AMBULANCE_KOREA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.06 2.6 F2801E
+    box 1.002 1.05 -0.6 0.005 0.06 2 F2801E
     mirrorx
-    box 1.002 0.9 0.0 0.005 0.04 2.6 C82A2A
+    box 1.002 0.9 -0.6 0.005 0.04 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 C82A2A
     mirrorx
@@ -505,9 +505,9 @@ shape AMBULANCE_CHINA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.06 2.6 2A4AB8
+    box 1.002 1.05 -0.6 0.005 0.06 2 2A4AB8
     mirrorx
-    box 1.002 0.9 0.0 0.005 0.04 2.6 C82A2A
+    box 1.002 0.9 -0.6 0.005 0.04 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.10 C82A2A
     mirrorx
@@ -529,9 +529,9 @@ shape AMBULANCE_INDIA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.07 2.6 C82A2A
+    box 1.002 1.0 -0.6 0.005 0.07 2 C82A2A
     mirrorx
-    box 1.002 0.86 0.0 0.005 0.04 2.6 F2C21E
+    box 1.002 0.86 -0.6 0.005 0.04 2 F2C21E
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.10 C82A2A
     mirrorx
@@ -553,7 +553,7 @@ shape AMBULANCE_SOUTHEAST_ASIA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.1 2.6 E8601E
+    box 1.002 1.0 -0.6 0.005 0.1 2 E8601E
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 2A5AC8
     mirrorx
@@ -633,7 +633,7 @@ shape AMBULANCE_AFRICA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 0.95 0.0 0.005 0.1 2.6 C82A2A
+    box 1.002 0.95 -0.6 0.005 0.1 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.10 C82A2A
     mirrorx
@@ -655,9 +655,9 @@ shape AMBULANCE_MEXICO
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.08 2.6 C82A2A
+    box 1.002 1.05 -0.6 0.005 0.08 2 C82A2A
     mirrorx
-    box 1.002 0.88 0.0 0.005 0.03 2.6 C82A2A
+    box 1.002 0.88 -0.6 0.005 0.03 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.10 C82A2A
     mirrorx
@@ -679,9 +679,9 @@ shape AMBULANCE_ANDES
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.07 2.6 C82A2A
+    box 1.002 1.05 -0.6 0.005 0.07 2 C82A2A
     mirrorx
-    box 1.002 0.9 0.0 0.005 0.04 2.6 2A4AB8
+    box 1.002 0.9 -0.6 0.005 0.04 2 2A4AB8
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 2A5AC8
     mirrorx
@@ -703,9 +703,9 @@ shape AMBULANCE_BRAZIL
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.08 2.6 C82A2A
+    box 1.002 1.05 -0.6 0.005 0.08 2 C82A2A
     mirrorx
-    box 1.002 0.9 0.0 0.005 0.04 2.6 F2801E
+    box 1.002 0.9 -0.6 0.005 0.04 2 F2801E
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 C82A2A
     mirrorx
@@ -727,9 +727,9 @@ shape AMBULANCE_PLATA
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.05 0.0 0.005 0.07 2.6 F2801E
+    box 1.002 1.05 -0.6 0.005 0.07 2 F2801E
     mirrorx
-    box 1.002 0.9 0.0 0.005 0.04 2.6 2A4AB8
+    box 1.002 0.9 -0.6 0.005 0.04 2 2A4AB8
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.09 2A5AC8
     mirrorx
@@ -755,7 +755,7 @@ shape FIRE_ENGINE_USA
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     box 0 2.36 2.55 1.15 0.02 0.95 F2F2F2
     mirrorx
-    box 1.202 0.85 -0.2 0.005 0.05 3.4 F2F2F2
+    box 1.202 0.85 -1 0.005 0.05 2.6 F2F2F2
     mirrorx
     box 1.202 1.45 -1.2 0.005 0.55 2.0 D8D8D8
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
@@ -805,7 +805,7 @@ shape FIRE_ENGINE_GERMANY
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.85 -0.2 0.005 0.06 3.4 F2F2F2
+    box 1.202 0.85 -1 0.005 0.06 2.6 F2F2F2
     box 0 0.95 3.5 1.0 0.08 0.03 F2F2F2
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -825,7 +825,7 @@ shape FIRE_ENGINE_FRANCE
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.9 -0.2 0.005 0.1 3.4 C8C8C8
+    box 1.202 0.9 -1 0.005 0.1 2.6 C8C8C8
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -873,9 +873,9 @@ shape FIRE_ENGINE_ITALY
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 1.1 -0.2 0.005 0.05 3.4 F2F2F2
+    box 1.202 1.1 -1 0.005 0.05 2.6 F2F2F2
     mirrorx
-    box 1.202 0.85 -0.2 0.005 0.03 3.4 F2F2F2
+    box 1.202 0.85 -1 0.005 0.03 2.6 F2F2F2
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -894,7 +894,7 @@ shape FIRE_ENGINE_IBERIA
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.9 -0.2 0.005 0.08 3.4 F2D21E
+    box 1.202 0.9 -1 0.005 0.08 2.6 F2D21E
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -913,7 +913,7 @@ shape FIRE_ENGINE_EAST
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.9 -0.2 0.005 0.08 3.4 F2F2F2
+    box 1.202 0.9 -1 0.005 0.08 2.6 F2F2F2
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -932,7 +932,7 @@ shape FIRE_ENGINE_RUSSIA
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.95 -0.2 0.005 0.15 3.4 F2F2F2
+    box 1.202 0.95 -1 0.005 0.15 2.6 F2F2F2
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
@@ -951,7 +951,7 @@ shape FIRE_ENGINE_JAPAN
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.9 -0.2 0.005 0.04 3.4 F2F2F2
+    box 1.202 0.9 -1 0.005 0.04 2.6 F2F2F2
     tube 0 2.75 1.0 0 2.75 0.4 0.5 12 C8C8C8
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
@@ -971,7 +971,7 @@ shape FIRE_ENGINE_KOREA
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.9 -0.2 0.005 0.07 3.4 F2D21E
+    box 1.202 0.9 -1 0.005 0.07 2.6 F2D21E
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -990,7 +990,7 @@ shape FIRE_ENGINE_CHINA
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.95 -0.2 0.005 0.12 3.4 F2F2F2
+    box 1.202 0.95 -1 0.005 0.12 2.6 F2F2F2
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -1009,9 +1009,9 @@ shape FIRE_ENGINE_ASIA
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 1.0 -0.2 0.005 0.05 3.4 F2F2F2
+    box 1.202 1.0 -1 0.005 0.05 2.6 F2F2F2
     mirrorx
-    box 1.202 0.85 -0.2 0.005 0.04 3.4 F2D21E
+    box 1.202 0.85 -1 0.005 0.04 2.6 F2D21E
     blob 0.7 1.1 3.55 0.1 0.12 0.1 D8A830
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
@@ -1060,7 +1060,7 @@ shape FIRE_ENGINE_ARABIA
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.9 -0.2 0.005 0.1 3.4 F2D21E
+    box 1.202 0.9 -1 0.005 0.1 2.6 F2D21E
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -1079,7 +1079,7 @@ shape FIRE_ENGINE_AFRICA
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.95 -0.2 0.005 0.08 3.4 F2F2F2
+    box 1.202 0.95 -1 0.005 0.08 2.6 F2F2F2
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow
@@ -1098,9 +1098,9 @@ shape FIRE_ENGINE_LATIN
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 1.0 -0.2 0.005 0.05 3.4 F2F2F2
+    box 1.202 1.0 -1 0.005 0.05 2.6 F2F2F2
     mirrorx
-    box 1.202 0.85 -0.2 0.005 0.05 3.4 F2D21E
+    box 1.202 0.85 -1 0.005 0.05 2.6 F2D21E
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
@@ -1115,7 +1115,7 @@ shape AMBULANCE
     box 0 1.75 -2.61 0.5 0.35 0.01 2A3A4A glass
     box 0 0.62 -2.61 0.85 0.06 0.01 C82A2A glow
     mirrorx
-    box 1.002 1.0 0.0 0.005 0.1 2.6 C82A2A
+    box 1.002 1.0 -0.6 0.005 0.1 2 C82A2A
     mirrorx
     box 1.004 1.75 -0.6 0.005 0.3 0.10 C82A2A
     mirrorx
@@ -1139,7 +1139,7 @@ shape FIRE_ENGINE
     box 0 2.61 -3.0 0.32 0.03 0.03 8A8A8A
     box 0 0.62 -3.61 1.0 0.07 0.01 C82A2A glow
     mirrorx
-    box 1.202 0.9 -0.2 0.005 0.08 3.4 F2F2F2
+    box 1.202 0.9 -1 0.005 0.08 2.6 F2F2F2
     box 0 2.42 2.6 1.0 0.04 0.12 1E1E1E
     box 0.5 2.48 2.6 0.48 0.05 0.11 E82A2A glow
     box -0.5 2.48 2.6 0.48 0.05 0.11 2A5AE8 glow

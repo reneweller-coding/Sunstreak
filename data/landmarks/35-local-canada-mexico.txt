@@ -334,9 +334,8 @@ shape SNOW_PLOW_TRUCK
     home CANADA, USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:MAINE, USA:NEW HAMPSHIRE, USA:NEW YORK, USA:NORTH DAKOTA, USA:ALASKA, USA:COLORADO, USA:WYOMING, USA:MONTANA | 0.003 4 30
     # A snowplough truck parked at the town garage: orange cab, a big angled blade in front, a salt hopper behind.
     vehicle
-    box 0 1.9 2.2 1.2 0.9 1.0 E8701E
-    box 0 2.3 3.21 1.05 0.4 0.01 2A3A4A glass
-    box 0 1.4 3.9 1.1 0.5 0.8 E8701E
+    cabfront 0 1.9 2.2 1.2 0.9 1.0 E8701E
+    bonnet 0 1.4 3.9 1.1 0.5 0.8 E8701E
     box 0 1.0 0 1.0 0.15 5 2A2A2A
     tbox 0 1.2 -2 0.6 2.2 0 3.0 -2 1.25 2.6 8A8A88
     quad -1.4 0.1 5.6 1.6 0.1 4.6 1.6 1.3 4.8 -1.4 1.3 5.8 F2C21E
@@ -473,7 +472,7 @@ shape FRUIT_CUP_CART
     box 0 1.3 0.6 0.4 0.08 0.2 F2D040
     mirror
     mirrorx
-    hoop 0.52 0.3 0.7 0.3 0.04 10 3A3A3A
+    wheel 0.52 0.3 0.7 0.3 3A3A3A
     tube 0 1.5 0 0 2.6 0 0.03 4 E8E8E8
     spire 0 2.3 0 1.3 0.5 8 E83A2A
 
@@ -559,8 +558,8 @@ shape TRICYCLE_TAXI
     box 0 0.65 0.7 0.6 0.1 0.35 2A6AC8
     box 0 0.95 0.45 0.6 0.25 0.08 2A6AC8
     mirrorx
-    hoop 0.65 0.32 0.7 0.32 0.03 10 2A2A2A
-    hoop 0 0.32 -0.9 0.32 0.03 10 2A2A2A
+    wheel 0.65 0.32 0.7 0.32 2A2A2A
+    wheel 0 0.32 -0.9 0.32 2A2A2A
     tube 0 0.6 0.35 0 0.9 -0.7 0.04 4 3A3A3A
     mirrorx
     tube 0.6 0.7 1.0 0.6 1.9 1.0 0.02 3 E8E8E8
@@ -571,8 +570,7 @@ shape CITY_MICROBUS
     home MEXICO:MEXICO CITY, MEXICO:MEXICO STATE, MEXICO:PUEBLA, MEXICO:JALISCO, MEXICO:NUEVO LEON | 0.004 3 20 | town
     # A city microbus: a boxy green and white minibus, the route painted across its windscreen.
     vehicle
-    box 0 1.3 0 1.0 0.85 3 F2F2EE
-    box 0 0.75 0 1.01 0.25 3 3A9A4A
+    busbody 0 1.3 0 1.0 0.85 3 F2F2EE
     box 1.01 1.55 -0.2 0.01 0.35 2.5 2A3A4A glass
     box 0 1.55 3.01 0.9 0.4 0.01 2A3A4A glass
     box 0 2.05 3.02 0.6 0.08 0.01 F2D040
@@ -580,6 +578,7 @@ shape CITY_MICROBUS
     tube 0.85 0.4 2.0 1.02 0.4 2.0 0.4 10 1E1E1E
     mirrorx
     tube 0.85 0.4 -2.0 1.02 0.4 -2.0 0.4 10 1E1E1E
+    box 1.008 0.75 0 0.008 0.25 2.85 3A9A4A
 
 shape JACARANDA_TREES
     home MEXICO:MEXICO CITY, MEXICO:JALISCO, MEXICO:PUEBLA, MEXICO:MORELOS, SOUTH AFRICA, ZIMBABWE, AUSTRALIA, ARGENTINA, PORTUGAL | 0.006 6 50
@@ -615,7 +614,7 @@ shape BOUGAINVILLEA_WALL
 shape PANGA_BOAT
     home MEXICO:BAJA CALIFORNIA, MEXICO:BAJA CALIFORNIA SUR, MEXICO:SONORA, MEXICO:SINALOA, MEXICO:NAYARIT, MEXICO:GUERRERO, MEXICO:OAXACA, MEXICO:YUCATAN, MEXICO:QUINTANA ROO, BELIZE, HONDURAS, NICARAGUA, COSTA RICA, PANAMA | 0.004 25 100 | water free
     # A panga: a long open fibreglass fishing boat with a high bow, an outboard on the stern, a blue stripe on white.
-    tbox 0 -0.3 0 0.5 3 0 0.6 0.4 0.95 3.8 F2F2EE
+    hull 0 -0.3 0 0.5 3 0 0.6 0.4 0.95 3.8 F2F2EE
     tbox 0 0.4 3.8 0.95 0.01 0 0.9 4.6 0.3 0.01 F2F2EE
     box 0 0.45 0 0.96 0.06 3.8 2A6AC8
     box 0 0.8 -3.9 0.18 0.4 0.15 2A2A2A
@@ -700,8 +699,7 @@ shape WATER_JUG_TRUCK
     home MEXICO, GUATEMALA, EL SALVADOR, HONDURAS, NICARAGUA | 0.004 2 20 | town
     # A water delivery truck: a small flatbed piled high with big blue water jugs, the driver's cab painted white.
     vehicle
-    box 0 1.2 2.2 1.0 0.7 0.8 F2F2EE
-    box 0 1.5 3.01 0.9 0.3 0.01 2A3A4A glass
+    cabfront 0 1.2 2.2 1.0 0.7 0.8 F2F2EE
     box 0 0.65 -0.8 1.0 0.1 2.2 6A6A6A
     repeat 4 0 0 1
     cyl 0.45 0.75 -2.3 0.25 0.25 0.5 8 3A8AC8 glass

@@ -18,9 +18,12 @@
 #include "Train.h"
 #include "VectorFont.h"
 
+#include <atomic>
 #include <cstdlib>
+#include <functional>
 #include <initializer_list>
 #include <string>
+#include <thread>
 #include <utility>
 
 namespace sunstreak
@@ -155,6 +158,26 @@ void block( MeshBuilder &mb, float hx, float hz, float h, Color wall, uint64_t s
     windows( mb, Vector3{ hx, 0, hz }, Vector3{ -1, 0, 0 }, Vector3{ 0, 0, 1 }, hx * 2, h, seed + 1, litRate );
     windows( mb, Vector3{ hx, 0, -hz }, Vector3{ 0, 0, 1 }, Vector3{ 1, 0, 0 }, hz * 2, h, seed + 2, litRate );
     windows( mb, Vector3{ -hx, 0, hz }, Vector3{ 0, 0, -1 }, Vector3{ -1, 0, 0 }, hz * 2, h, seed + 3, litRate );
+}
+
+/**
+ * @brief Runs jobs on as many threads as the machine has (at most eight), this one among them: the geometry of the
+ *        vehicles at the start. Uploading stays with the caller.
+ * @param[in] count  how many jobs
+ * @param[in] job    called once for each of 0..count-1, in any order: it writes only its own results
+ */
+void inParallel( size_t count, const std::function<void( size_t )> &job )
+{
+    std::atomic<size_t> next{ 0 };
+    auto                run = [&]
+    {
+        for ( size_t i = next++; i < count; i = next++ ) job( i );
+    };
+    const size_t             threads = std::clamp<size_t>( std::thread::hardware_concurrency(), 1, 8 );
+    std::vector<std::thread> helpers;
+    for ( size_t k = 1; k < threads && k < count; ++k ) helpers.emplace_back( run );
+    run();
+    for ( std::thread &t : helpers ) t.join();
 }
 
 }   // namespace
@@ -1754,12 +1777,16 @@ void Models::buildVehicles()
         out.append( src, Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1.0f, keys );
         return out;
     };
+    std::vector<MeshBuilder> own( static_cast<size_t>( CarCount ) * 2 );   // up close and from afar, car by car
+    inParallel( own.size(),
+                [&]( size_t i )
+                {
+                    buildCar( own[i], playerShape( static_cast<int>( i / 2 ) ), key,
+                              i % 2 ? CarDetailE::FAR : CarDetailE::NEAR );
+                } );
     for ( int car = 0; car < CarCount; ++car )
     {
-        const CarShape shape = playerShape( car );
-        MeshBuilder    near, far;
-        buildCar( near, shape, key );
-        buildCar( far, shape, key, CarDetailE::FAR );
+        MeshBuilder &near = own[static_cast<size_t>( car ) * 2], &far = own[static_cast<size_t>( car ) * 2 + 1];
         near.tagWheels();
         far.tagWheels();
         for ( int p = 0; p < PaintCount; ++p )
@@ -1776,11 +1803,14 @@ void Models::buildVehicles()
     const CarShape everyday[3] = { hatchShape(), saloonShape(), vanShape() };
     MeshBuilder    templates[3][3];   // up close, parked, from afar
     MeshBuilder    standing[3];       // from afar with wheels that stay still: baked into the world
+    inParallel( 9,
+                [&]( size_t i )
+                {
+                    const CarDetailE d = i % 3 == 0 ? CarDetailE::NEAR : i % 3 == 1 ? CarDetailE::PARKED : CarDetailE::FAR;
+                    buildCar( templates[i / 3][i % 3], everyday[i / 3], key, d );
+                } );
     for ( int kind = 0; kind < 3; ++kind )
     {
-        buildCar( templates[kind][0], everyday[kind], key );
-        buildCar( templates[kind][1], everyday[kind], key, CarDetailE::PARKED );
-        buildCar( templates[kind][2], everyday[kind], key, CarDetailE::FAR );
         standing[kind] = templates[kind][2];
         templates[kind][0].tagWheels();
         templates[kind][2].tagWheels();
@@ -1845,15 +1875,24 @@ void Models::buildVehicles()
     };
     auto addRegional = [&]( bool second )
     {
-        for ( const VehicleSpec &v : regionalVehicles( second ) )
+        const std::vector<VehicleSpec> specs = regionalVehicles( second );
+        std::vector<MeshBuilder>       made( specs.size() * 3 );   // up close, from afar, parked
+        auto                           parksAs = []( const VehicleSpec &v )
+        { return !v.m_truck && v.m_pace >= 0.5f && v.m_length <= 5.6f && v.m_width >= 1.2f && v.m_fleets != 0; };
+        inParallel( made.size(),
+                    [&]( size_t i )
+                    {
+                        const VehicleSpec &v = specs[i / 3];
+                        if ( i % 3 < 2 || parksAs( v ) )
+                            v.m_build( made[i], i % 3 == 0   ? CarDetailE::NEAR
+                                                : i % 3 == 1 ? CarDetailE::FAR
+                                                             : CarDetailE::PARKED );
+                    } );
+        for ( size_t i = 0; i < specs.size(); ++i )
         {
-            MeshBuilder mb, far, parked;
-            v.m_build( mb, CarDetailE::NEAR );
-            v.m_build( far, CarDetailE::FAR );
-            const bool parks = !v.m_truck && v.m_pace >= 0.5f && v.m_length <= 5.6f && v.m_width >= 1.2f && v.m_fleets != 0;
-            if ( parks ) v.m_build( parked, CarDetailE::PARKED );
-            addVehicle( mb, v.m_length, v.m_width, v.m_fleets, v.m_where, v.m_pace, v.m_truck, &far,
-                        parks ? &parked : nullptr );
+            const VehicleSpec &v = specs[i];
+            addVehicle( made[i * 3], v.m_length, v.m_width, v.m_fleets, v.m_where, v.m_pace, v.m_truck, &made[i * 3 + 1],
+                        parksAs( v ) ? &made[i * 3 + 2] : nullptr );
         }
     };
     addRegional( false );
@@ -1870,6 +1909,10 @@ void Models::buildVehicles()
                     false, &far );
         VehicleModel &two = m_traffic.back();
         two.m_twoWheeler = true;
+        two.m_tailLamp = ScooterTailLamp;
+        two.m_turnRear = ScooterTurnRear;
+        two.m_turnFront = ScooterTurnFront;
+        two.m_headLamp = ScooterHeadLamp;
         bare.tagWheels();
         bareFar.tagWheels();
         two.m_bare = bare.upload();
@@ -2017,14 +2060,39 @@ void Models::buildFlags()
 
 void Models::buildCreatures()
 {
+    // The data shapes wanted here, built at once on several threads; the police's twice, rounded and plain.
+    const std::vector<DataShape> &all = dataShapes();
+    std::vector<MeshBuilder>      plainOf( all.size() ), roundOf( all.size() );
+    auto                          police = []( const std::string &name )
+    {
+        return name.rfind( "POLICE_CAR", 0 ) == 0 || name.rfind( "AMBULANCE", 0 ) == 0 ||
+               name.rfind( "FIRE_ENGINE", 0 ) == 0;
+    };
+    std::vector<std::pair<size_t, bool>> jobs;   // a shape, and whether rounded
+    for ( size_t i = 0; i < all.size(); ++i )
+    {
+        const std::string &n = all[i].m_name;
+        if ( police( n ) ) jobs.emplace_back( i, true );
+        if ( all[i].m_creature || police( n ) || n.rfind( "TRAIN_", 0 ) == 0 || n.rfind( "SKY_", 0 ) == 0 ||
+             n.rfind( "COURIER_", 0 ) == 0 || n.rfind( "HITCHHIKER", 0 ) == 0 )
+            jobs.emplace_back( i, false );
+    }
+    inParallel( jobs.size(),
+                [&]( size_t k )
+                {
+                    const auto &[i, rounded] = jobs[k];
+                    buildDataShape( rounded ? roundOf[i] : plainOf[i], all[i], nullptr, rounded );
+                } );
+    auto built = [&]( const DataShape &d ) -> MeshBuilder &
+    { return plainOf[static_cast<size_t>( &d - all.data() )]; };
+
     // ---- What swims round the undersea tunnels: the creatures of data/creatures ----------------------------------
     m_creatureFirst = m_traffic.size();
     m_creatureModel.assign( dataShapes().size(), -1 );
     for ( size_t i = 0; i < dataShapes().size(); ++i )
     {
         if ( !dataShapes()[i].m_creature ) continue;
-        MeshBuilder shape, mb;
-        buildDataShape( shape, dataShapes()[i] );
+        MeshBuilder &shape = plainOf[i], mb;
         mb.append( shape, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f,
                    CreatureScale );   // a little larger than life: seen through glass
         mb.smoothNormals( 0, 50.0f );
@@ -2044,12 +2112,8 @@ void Models::buildCreatures()
     for ( size_t i = 0; i < dataShapes().size(); ++i )
     {
         const std::string &name = dataShapes()[i].m_name;
-        if ( name.rfind( "POLICE_CAR", 0 ) != 0 && name.rfind( "AMBULANCE", 0 ) != 0 &&
-             name.rfind( "FIRE_ENGINE", 0 ) != 0 )
-            continue;
-        MeshBuilder shape, plain;
-        buildDataShape( shape, dataShapes()[i], nullptr, true );
-        buildDataShape( plain, dataShapes()[i] );
+        if ( !police( name ) ) continue;
+        MeshBuilder &shape = roundOf[i], &plain = plainOf[i];
         const Vector3 e = shape.extent();
         VehicleModel  vm;
         vm.m_length = std::max( 1.0f, e.z * 2.0f );
@@ -2080,9 +2144,7 @@ void Models::buildCreatures()
             for ( const DataShape &d : dataShapes() )
                 if ( d.m_name == name )
                 {
-                    MeshBuilder shape;
-                    buildDataShape( shape, d );
-                    m_trains[t][static_cast<size_t>( part )] = shape.upload();
+                    m_trains[t][static_cast<size_t>( part )] = built( d ).upload();
                     break;
                 }
         }
@@ -2094,9 +2156,7 @@ void Models::buildCreatures()
         for ( const DataShape &d : dataShapes() )
             if ( d.m_name == skyModelName( k ) )
             {
-                MeshBuilder shape;
-                buildDataShape( shape, d );
-                m_sky[static_cast<size_t>( k )] = shape.upload();
+                m_sky[static_cast<size_t>( k )] = built( d ).upload();
                 break;
             }
     // ---- The couriers ----------------------------------------------------------------------------------------------
@@ -2108,9 +2168,7 @@ void Models::buildCreatures()
         for ( const DataShape &d : dataShapes() )
             if ( d.m_name == couriers[k] )
             {
-                MeshBuilder shape;
-                buildDataShape( shape, d );
-                m_couriers[k] = shape.upload();
+                m_couriers[k] = built( d ).upload();
                 break;
             }
     }
@@ -2121,9 +2179,7 @@ void Models::buildCreatures()
     for ( const DataShape &d : dataShapes() )
     {
         if ( d.m_name.rfind( "HITCHHIKER", 0 ) != 0 ) continue;
-        MeshBuilder shape;
-        buildDataShape( shape, d );
-        m_hitchhikers.push_back( shape.upload() );
+        m_hitchhikers.push_back( built( d ).upload() );
     }
     {
         // A puddle the rain leaves: a dark, ragged mirror on the road.

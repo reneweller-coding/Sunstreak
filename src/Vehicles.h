@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <string>
 #include <vector>
 
 namespace sunstreak
@@ -57,6 +58,11 @@ void buildSemi( MeshBuilder &mb, Color cab, Color trailer, CarDetailE detail );
  */
 void fitSignals( MeshBuilder &mb, float length, float width, float height );
 
+constexpr Vector3 ScooterTailLamp{ 0.0f, 0.69f, -0.955f };   ///< where a scooter's tail and brake lamp is
+constexpr Vector3 ScooterTurnRear{ 0.17f, 0.67f, -0.89f };   ///< its right rear indicator (the left one mirrors it)
+constexpr Vector3 ScooterTurnFront{ 0.17f, 1.03f, 0.53f };   ///< its right front indicator
+constexpr Vector3 ScooterHeadLamp{ 0.0f, 1.085f, 0.58f };    ///< its headlight
+
 /** @brief Who rides the scooters: the shirt and the helmet each wears (a thrown rider is dressed by them). */
 struct ScooterRider
 {
@@ -80,5 +86,49 @@ ScooterRider scooterRider( int which );
  * @param[in]  rider   0..2 who rides it, below 0 nobody
  */
 void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider = -1 );
+
+/**
+ * @brief A vehicle that stands beside the road: a car of a kind (hatch, saloon, estate, van, minibus, beetle, classic,
+ *        sports, pickup, jeep, jeepopen, bubble, tinsnail, tuktuk, jeepney, keitruck, tractor, chickenbus,
+ *        decotruck, semi), a motorbike or a bicycle. It faces +z with its wheels on y = 0.
+ * @param[out] mb      where the triangles go
+ * @param[in]  kind    which
+ * @param[in]  a       its paint (jeepney, kei truck, chicken bus and decorated truck keep their own)
+ * @param[in]  b       a second colour (a greenhouse, a hood, a trailer); alpha 0 for none
+ * @param[in]  detail  how finely
+ * @return false if there is no such kind
+ */
+bool buildRoadsideModel( MeshBuilder &mb, const std::string &kind, Color a, Color b, CarDetailE detail );
+
+/**
+ * @brief The rounded body of a bus, a van, a wagon or a coach: fills a box, upright flanks, rounded corners and roof.
+ * @param[out] mb      where the triangles go
+ * @param[in]  mid     the box's middle
+ * @param[in]  half    half its size
+ * @param[in]  col     its colour
+ * @param[in]  roof    the roof's colour
+ * @param[in]  detail  how finely
+ */
+void buildShellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Color roof, CarDetailE detail );
+
+/**
+ * @brief A rounded bonnet with its lamps in a box, its nose towards +z.
+ * @param[out] mb      where the triangles go
+ * @param[in]  mid     the box's middle
+ * @param[in]  half    half its size
+ * @param[in]  col     its colour
+ * @param[in]  detail  how finely
+ */
+void buildBonnet( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, CarDetailE detail );
+
+/**
+ * @brief A thin wheel with spokes, of a cart; its axle along x.
+ * @param[out] mb      where the triangles go
+ * @param[in]  at      its centre
+ * @param[in]  r       its radius
+ * @param[in]  col     the tyre's colour
+ * @param[in]  detail  how finely
+ */
+void buildSpokedWheel( MeshBuilder &mb, Vector3 at, float r, Color col, CarDetailE detail );
 
 }   // namespace sunstreak

@@ -84,8 +84,8 @@ shape BROWN_BEAR
 shape RIVER_CRUISER
     home RUSSIA:CENTRAL RUSSIA, RUSSIA:VOLGA, RUSSIA:NORTHWEST RUSSIA, RUSSIA:SOUTHERN RUSSIA, GERMANY:RHINELAND-PALATINATE, GERMANY:BAVARIA, AUSTRIA, HUNGARY, CHINA:CHONGQING, CHINA:HUBEI, EGYPT | 0.003 30 120 | water free
     # A river cruise ship: long and white with three decks of windows, a blue band at the waterline and a little funnel amidships.
-    box 0 0.8 0 3 1 25 F2F2F2
-    box 0 0.0 0 3.02 0.25 25 2A4A8A
+    hull 0 -0.2 0 2.25 26 0 1.8 0 3 28.75 F2F2F2
+    hull 0 -0.25 0 2.265 26 0 0.25 0 3.02 28.75 2A4A8A
     box 0 2.5 -1 2.8 0.7 22 F2F2F2
     box 0 3.6 -3 2.6 0.4 16 F2F2F2
     box 3.01 1.1 0 0.01 0.25 24 2A3A4A glass
@@ -114,11 +114,9 @@ shape SMALL_SOVIET_BUS
     home RUSSIA, UKRAINE, BELARUS, KAZAKHSTAN, MOLDOVA, KYRGYZSTAN, ARMENIA, GEORGIA | 0.004 2 20
     # A small round-nosed bus of the old type: cream and yellow, two-piece windscreen, waiting at the village stop.
     vehicle
-    box 0 1.5 0 1.15 1.0 3.5 F2E8B0
+    busbody 0 1.5 0 1.15 1.0 3.5 F2E8B0
     box 0 0.8 0 1.16 0.3 3.5 E8B020
     box 1.16 1.8 -0.3 0.01 0.4 3.0 2A3A4A glass
-    blob 0 1.6 3.4 1.1 0.9 0.4 F2E8B0
-    box 0 1.85 3.72 0.9 0.35 0.02 2A3A4A glass
     box 0 2.55 0 1.0 0.05 3.3 E8E0C8
     mirrorx
     tube 0.95 0.42 2.4 1.17 0.42 2.4 0.42 10 1E1E1E

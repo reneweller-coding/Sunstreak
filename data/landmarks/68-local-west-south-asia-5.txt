@@ -114,11 +114,11 @@ shape PANI_PURI_CART
     blob 0 0.75 -0.3 0.35 0.15 0.4 E8C070
     repeat 2 0 0 0.3
     cyl 0.1 0.6 0.35 0.13 0.13 0.25 10 C8C8C8 shiny
-    tube 0.5 0.3 -0.7 0.6 0.3 -0.7 0.3 8 1E1E1E
-    tube -0.5 0.3 -0.7 -0.6 0.3 -0.7 0.3 8 1E1E1E
 person -0.7 0 0 0 hold man top shirt F2F2EE bottom trousers 4A4A4A hand -0.3 1.0 -0.1
 repeat 3 0 0 0.6
 person 1.0 0 -0.6 180 stand woman full sari E83A6A
+    wheel -0.55 0.3 -0.7 0.3 2A2A2A
+    wheel 0.55 0.3 -0.7 0.3 2A2A2A
 
 shape DURGA_PANDAL
     home INDIA:WEST BENGAL, INDIA:ASSAM, INDIA:ODISHA, INDIA:TRIPURA, BANGLADESH | 0.002 6 30 | town

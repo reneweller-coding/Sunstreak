@@ -10,8 +10,8 @@ shape CHESTNUT_ROASTER
     blob 0.05 1.3 -0.25 0.04 0.03 0.04 6A3A1E
     tube 0 1.3 0.3 0 2.2 0.3 0.06 6 3A3A3A
     blob 0 2.6 0.3 0.25 0.4 0.25 C8C8C8 glass
-    hoop 0.42 0.3 -0.5 0.3 0.03 10 3A3A3A
-    hoop -0.42 0.3 -0.5 0.3 0.03 10 3A3A3A
+    wheel 0.42 0.3 -0.5 0.3 3A3A3A
+    wheel -0.42 0.3 -0.5 0.3 3A3A3A
 
 shape FRITKOT
     home BELGIUM | 0.004 0.5 6 | town
@@ -333,7 +333,7 @@ person 1.5 0 2.5 180 watch man elder top sleeveless E0B090 bottom shorts C82A2A 
 shape GELATO_CART
     home ITALY, SAN MARINO, MALTA | 0.003 0.5 6 | town
     # A gelato cart on a promenade: a little painted cart with a canopy, round lids over the tubs of ice cream and cones stacked in a holder.
-    box 0 0.6 0 0.45 0.35 0.8 F2E8D0
+    busbody 0 0.6 0 0.45 0.35 0.8 F2E8D0
     box 0.46 0.6 0 0.01 0.25 0.6 E8A0B8
     repeat 4 0 0 0.35
     dome 0 0.95 -0.5 0.13 0.06 C8C8C8 shiny
@@ -341,8 +341,8 @@ shape GELATO_CART
     mirrorx
     tube 0.4 0.95 0.75 0.4 2.0 0.75 0.025 3 C8C8C8
     quad -0.6 2.0 -1.0 -0.6 2.0 1.0 0.6 2.0 1.0 0.6 2.0 -1.0 E8A0B8
-    tube 0.45 0.25 -0.7 0.55 0.25 -0.7 0.25 10 3A3A3A
-    tube -0.45 0.25 -0.7 -0.55 0.25 -0.7 0.25 10 3A3A3A
+    wheel -0.5 0.25 -0.7 0.25 3A3A3A
+    wheel 0.5 0.25 -0.7 0.25 3A3A3A
 
 shape ROMANESQUE_BELFRY
     home ANDORRA, SPAIN:CATALONIA, FRANCE:OCCITANIE, ITALY:LOMBARDY, ITALY:PIEDMONT | 0.003 8 50 | country

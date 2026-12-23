@@ -215,15 +215,15 @@ shape ELECTRIC_TRICYCLE
     home CHINA | 0.008 3 20 | country
     # An electric cargo tricycle: a little cab or just a seat up front, a blue load bed behind piled with cabbages.
     vehicle
-    box 0 0.6 0.8 0.3 0.3 0.4 2A6AC8
-    hoop 0 0.3 1.2 0.28 0.04 12 1E1E1E
+    busbody 0 0.6 0.8 0.3 0.3 0.4 2A6AC8
     box 0 0.65 -0.6 0.6 0.08 0.9 2A6AC8
     mirror
     box 0 0.85 -0.6 0.62 0.2 0.02 2A6AC8
-    mirrorx
-    hoop 0.6 0.3 -0.8 0.28 0.04 12 1E1E1E
     blob 0 1.0 -0.6 0.45 0.25 0.7 7ABA5A 0.5
     tube 0 0.9 0.9 0 1.2 1.0 0.03 3 1E1E1E
+    wheel 0 0.3 1.2 0.28 1E1E1E
+    wheel -0.6 0.3 -0.8 0.28 1E1E1E
+    wheel 0.6 0.3 -0.8 0.28 1E1E1E
 
 shape RURAL_TILED_HOUSE
     home CHINA | 0.01 6 60 | country
@@ -251,7 +251,7 @@ shape HONG_KONG_NEON
 shape HK_DOUBLE_DECK_TRAM
     home CHINA:HONG KONG | 0.01 4 20 | town
     # A Hong Kong tram: a narrow double-deck tram painted green, its trolley pole up to the wire.
-    box 0 1.7 0 1.0 1.4 3.8 2A7A4A
+    busbody 0 1.7 0 1.0 1.4 3.8 2A7A4A
     box 0 1.3 0 1.01 0.3 3.6 2A3A4A glass
     box 0 2.5 0 1.01 0.35 3.6 2A3A4A glass
     box 0 3.15 0 0.95 0.08 3.7 E8E8E2
@@ -284,7 +284,7 @@ shape CANAL_TOWN_BRIDGE
     gable -5 4 -5 2.2 2.6 1.2 0.3 3A3A3A F2F2EE
     box -5 2 5 2 2 2.5 F2F2EE
     gable -5 4 5 2.2 2.6 1.2 0.3 3A3A3A F2F2EE
-    tbox 0 0 -5 0.5 2 0 0.3 -5 0.7 2.2 3A2A1A
+    hull 0 0 -5 0.5 2 0 0.3 -5 0.7 2.2 3A2A1A
 
 shape GREAT_WALL_TOWER
     home CHINA:BEIJING, CHINA:HEBEI, CHINA:GANSU, CHINA:NINGXIA, CHINA:SHANXI, CHINA:INNER MONGOLIA, CHINA:TIANJIN, CHINA:LIAONING | 0.003 50 120 | country
@@ -300,7 +300,7 @@ shape GREAT_WALL_TOWER
 shape LI_BOAT_HOUSE
     home CHINA:HAINAN | 0.01 6 50 | country
     # A Li boat house of Hainan: a long low hut under a thatched roof shaped like an upturned boat.
-    box 0 0.6 0 2 0.6 5 9A8A60
+    hull 0 0 0 1.5 5.2 0 1.2 0 2 5.75 9A8A60
     tube 0 0.9 -5.4 0 0.9 5.4 2.1 12 8A7A48
     box 2 0.6 0 0.05 0.6 0.4 3A2A1A
 

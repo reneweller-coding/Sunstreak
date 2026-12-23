@@ -232,6 +232,33 @@ void fenders( MeshBuilder &m, float half, float r, float z, Color col, CarDetail
 }
 
 /**
+ * @brief A thin wheel with spokes, of a cart or a bicycle; its axle along x.
+ * @param[out] mb   where the triangles go
+ * @param[in]  at   its centre
+ * @param[in]  r    its radius
+ * @param[in]  col  the tyre's colour
+ * @param[in]  d    how finely
+ */
+void spokedWheel( MeshBuilder &mb, Vector3 at, float r, Color col, CarDetailE d )
+{
+    const bool  lean = d == CarDetailE::FAR || d == CarDetailE::PARKED;   // standing in the scenery: many of them
+    const int   n = d == CarDetailE::FAR ? 6 : lean ? 8 : 12, sides = lean ? 3 : 4;
+    const float t = std::max( 0.022f, r * 0.07f );
+    auto        p = [&]( int i, float rad )
+    {
+        const float a = Tau * static_cast<float>( i ) / static_cast<float>( n );
+        return Vector3{ at.x, at.y + std::sin( a ) * rad, at.z + std::cos( a ) * rad };
+    };
+    for ( int i = 0; i < n; ++i )
+    {
+        mb.limb( p( i, r - t ), p( i + 1, r - t ), t, t, sides, col, {}, 0 );
+        if ( d != CarDetailE::FAR && i % 2 == 0 )
+            mb.limb( at, p( i, r - t ), 0.012f, 0.012f, 3, Hub, Chrome, 0 );
+    }
+    if ( !lean ) mb.ball( at, { 0.05f, 0.05f, 0.05f }, Hub, 0, Chrome );
+}
+
+/**
  * @brief A school bus or a painted chicken bus.
  * @param[out] mb       where the triangles go
  * @param[in]  chicken  the painted one
@@ -303,15 +330,15 @@ void pickup( MeshBuilder &mb, Color c, CarDetailE d )
     pane( mb, 0.74f, 1.34f, 1.11f, 1.8f, 0.78f );
     pane( mb, 0.72f, 1.36f, -0.515f, 1.8f, -0.485f, -1.0f );
     sideWindows( mb, 0.9f, 1.34f, 1.78f, -0.35f, 0.62f, 1 );
-    block( mb, d, Vector3{ 0, 0.6f, -1.4f }, Vector3{ 0.93f, 0.13f, 0.9f }, 0.05f, scaleColor( c, 0.6f ), Paint );
+    block( mb, d, Vector3{ 0, 0.6f, -1.4f }, Vector3{ 0.93f, 0.13f, 0.9f }, 0.05f, paintShade( c, 0.6f ), Paint );
     for ( float side : { -1.0f, 1.0f } )
         block( mb, d, Vector3{ side * 0.91f, 0.95f, -1.42f }, Vector3{ 0.06f, 0.32f, 0.9f }, 0.045f, c, Paint );
     block( mb, d, Vector3{ 0, 0.95f, -2.28f }, Vector3{ 0.96f, 0.32f, 0.05f }, 0.04f, c, Paint );
     block( mb, d, Vector3{ 0, 0.6f, 2.5f }, Vector3{ 0.93f, 0.12f, 0.07f }, 0.05f, Dark );
     block( mb, d, Vector3{ 0, 0.55f, -2.33f }, Vector3{ 0.9f, 0.08f, 0.06f }, 0.04f, Dark );
     block( mb, d, Vector3{ 0, 0.93f, 2.48f }, Vector3{ 0.45f, 0.11f, 0.02f }, 0.015f, Dark, Chrome );
-    fenders( mb, 0.98f, 0.4f, 1.6f, scaleColor( c, 0.75f ), d );
-    fenders( mb, 0.98f, 0.4f, -1.4f, scaleColor( c, 0.75f ), d );
+    fenders( mb, 0.98f, 0.4f, 1.6f, paintShade( c, 0.75f ), d );
+    fenders( mb, 0.98f, 0.4f, -1.4f, paintShade( c, 0.75f ), d );
     tyres( mb, 0.98f, 0.4f, { 1.6f, -1.4f }, d );
     lights( mb, 0.95f, 0.85f, 2.49f, -2.32f, d );
 }
@@ -582,7 +609,294 @@ void tractor( MeshBuilder &mb, Color body, CarDetailE d )
     lights( mb, 0.6f, 1.15f, 1.8f, -1.06f, d );
 }
 
+/**
+ * @brief A rounded body in a box: upright flanks, rounded corners in plan, a curved edge to its roof.
+ * @param[out] mb    where the triangles go
+ * @param[in]  mid   the box's middle
+ * @param[in]  half  half its size
+ * @param[in]  col   its colour
+ * @param[in]  roof  the roof's colour
+ * @param[in]  d     how finely
+ */
+void shellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Color roof, CarDetailE d )
+{
+    const float yb = mid.y - half.y, yt = mid.y + half.y, z0 = mid.z - half.z, z1 = mid.z + half.z;
+    const float c = std::min( { 0.2f, half.x * 0.4f, half.z * 0.3f } ), e = std::min( 0.24f, half.y * 0.35f );
+    const float in = e * 0.45f;
+    slabs( mb,
+           { { yb, z0 + 0.05f, z1 - 0.05f, half.x - 0.05f, c },
+             { yb + 0.09f, z0, z1, half.x, c },
+             { yt - e, z0, z1, half.x, c },
+             { yt - e * 0.4f, z0 + in * 0.5f, z1 - in * 0.5f, half.x - in * 0.6f, c } },
+           col, d );
+    slabs( mb,
+           { { yt - e * 0.4f, z0 + in * 0.5f, z1 - in * 0.5f, half.x - in * 0.6f, c },
+             { yt, z0 + e, z1 - e, half.x - e * 1.2f, c } },
+           roof, d );
+}
+
+/**
+ * @brief A saloon of the fifties: the greenhouse raised and rounded.
+ * @return its shape
+ */
+CarShape classicShape()
+{
+    CarShape s = saloonShape();
+    for ( CabinStation &c : s.m_cabin )
+    {
+        c.m_yT += 0.09f;
+        c.m_hwT *= 0.93f;
+    }
+    for ( Station &q : s.m_body ) q.m_yt += 0.04f;
+    s.m_body.front().m_yt -= 0.1f;
+    s.m_body.back().m_yt -= 0.06f;
+    s.m_head = LampE::ROUND;
+    s.m_tail = LampE::TALL;
+    s.m_grille = 0.9f;
+    return s;
+}
+
+/**
+ * @brief An upright four-wheel drive, closed or open.
+ * @param[out] mb    where the triangles go
+ * @param[in]  c     its paint
+ * @param[in]  open  without a roof, the windscreen standing alone
+ * @param[in]  d     how finely
+ */
+void jeep( MeshBuilder &mb, Color c, bool open, CarDetailE d )
+{
+    const bool far = d == CarDetailE::FAR;
+    slabs( mb,
+           { { 0.45f, -1.7f, 1.78f, 0.72f, 0.14f },
+             { 0.62f, -1.75f, 1.85f, 0.8f, 0.18f },
+             { 1.05f, -1.75f, 1.82f, 0.8f, 0.18f },
+             { 1.14f, -1.7f, 1.68f, 0.72f, 0.2f } },
+           c, d );
+    if ( open )
+    {
+        mb.box( { 0.0f, 1.42f, 0.55f }, { 0.68f, 0.24f, 0.02f }, Window, Glass );
+        for ( float side : { -1.0f, 1.0f } )
+        {
+            mb.limb( { side * 0.7f, 1.1f, 0.55f }, { side * 0.7f, 1.68f, 0.52f }, 0.03f, 0.03f, 6, c, Paint, 0 );
+            block( mb, d, { side * 0.36f, 1.22f, -0.45f }, { 0.22f, 0.22f, 0.1f }, 0.07f, Dark, {} );
+        }
+        mb.limb( { -0.7f, 1.68f, 0.52f }, { 0.7f, 1.68f, 0.52f }, 0.03f, 0.03f, 6, c, Paint, 0 );
+    }
+    else
+    {
+        slabs( mb,
+               { { 1.1f, -1.66f, 0.62f, 0.77f, 0.14f },
+                 { 1.66f, -1.64f, 0.45f, 0.72f, 0.16f },
+                 { 1.78f, -1.52f, 0.3f, 0.6f, 0.24f } },
+               c, d );
+        pane( mb, 0.63f, 1.2f, 0.62f, 1.62f, 0.48f );
+        pane( mb, 0.6f, 1.22f, -1.66f, 1.6f, -1.645f, -1.0f );
+        sideWindows( mb, 0.74f, 1.2f, 1.6f, -1.5f, 0.42f, 2 );
+    }
+    block( mb, d, { 0.0f, 0.55f, 1.9f }, { 0.78f, 0.09f, 0.07f }, 0.04f, Dark );
+    block( mb, d, { 0.0f, 0.55f, -1.8f }, { 0.78f, 0.09f, 0.06f }, 0.04f, Dark );
+    block( mb, d, { 0.0f, 0.86f, 1.83f }, { 0.34f, 0.13f, 0.02f }, 0.015f, Dark, Chrome );
+    mb.limb( { 0.0f, 1.0f, -1.76f }, { 0.0f, 1.0f, -1.92f }, 0.33f, 0.31f, far ? 8 : 12, rgb( 34, 34, 36 ), {}, 0 );
+    fenders( mb, 0.84f, 0.36f, 1.2f, paintShade( c, 0.8f ), d );
+    fenders( mb, 0.84f, 0.36f, -1.15f, paintShade( c, 0.8f ), d );
+    tyres( mb, 0.84f, 0.36f, { 1.2f, -1.15f }, d );
+    lights( mb, 0.82f, 0.82f, 1.84f, -1.75f, d );
+}
+
+/**
+ * @brief A tiny round car of the fifties, or the little French one with its roll-top roof.
+ * @param[out] mb     where the triangles go
+ * @param[in]  c      its paint
+ * @param[in]  snail  the French one: longer, with round wings and lamps on stalks
+ * @param[in]  d      how finely
+ */
+void bubbleCar( MeshBuilder &mb, Color c, bool snail, CarDetailE d )
+{
+    const Color canvas = rgb( 74, 72, 70 );
+    if ( snail )
+    {
+        slabs( mb,
+               { { 0.38f, -1.55f, 0.8f, 0.56f, 0.25f },
+                 { 0.62f, -1.75f, 0.85f, 0.7f, 0.35f },
+                 { 0.98f, -1.7f, 0.82f, 0.68f, 0.35f } },
+               c, d );
+        slabs( mb,
+               { { 0.55f, 0.7f, 1.72f, 0.44f, 0.3f },
+                 { 0.9f, 0.7f, 1.62f, 0.42f, 0.3f },
+                 { 1.04f, 0.7f, 1.35f, 0.3f, 0.2f } },
+               c, d );
+        slabs( mb,
+               { { 0.96f, -1.55f, 0.62f, 0.66f, 0.2f },
+                 { 1.38f, -1.25f, 0.38f, 0.61f, 0.25f },
+                 { 1.52f, -0.95f, 0.15f, 0.5f, 0.3f } },
+               c, d );
+        mb.box( { 0.0f, 1.54f, -0.42f }, { 0.42f, 0.015f, 0.5f }, canvas, Mat{ 0.0f, 0.05f } );
+        pane( mb, 0.56f, 1.05f, 0.6f, 1.38f, 0.4f );
+        sideWindows( mb, 0.63f, 1.05f, 1.34f, -1.15f, 0.35f, 2 );
+        for ( float z : { 1.25f, -1.15f } )
+            fenders( mb, 0.8f, 0.32f, z, c, d );
+        tyres( mb, 0.76f, 0.32f, { 1.25f, -1.15f }, d, Hub, 0.14f );
+        for ( float side : { -1.0f, 1.0f } )
+            mb.ball( { side * 0.5f, 0.98f, 1.55f }, { 0.11f, 0.11f, 0.09f }, HeadCol, 1, Mat{ 0.7f, 0.3f } );
+    }
+    else
+    {
+        slabs( mb,
+               { { 0.28f, -1.0f, 1.05f, 0.5f, 0.35f },
+                 { 0.46f, -1.25f, 1.34f, 0.66f, 0.55f },
+                 { 0.86f, -1.22f, 1.28f, 0.66f, 0.55f },
+                 { 1.02f, -1.12f, 1.05f, 0.62f, 0.5f } },
+               c, d );
+        slabs( mb,
+               { { 1.0f, -1.0f, 0.82f, 0.6f, 0.45f },
+                 { 1.34f, -0.82f, 0.5f, 0.5f, 0.4f },
+                 { 1.46f, -0.6f, 0.25f, 0.32f, 0.3f } },
+               c, d );
+        mb.box( { 0.0f, 1.47f, -0.18f }, { 0.26f, 0.012f, 0.34f }, canvas, Mat{ 0.0f, 0.05f } );
+        pane( mb, 0.44f, 1.04f, 0.83f, 1.32f, 0.53f );
+        sideWindows( mb, 0.56f, 1.06f, 1.28f, -0.66f, 0.42f, 1 );
+        tyres( mb, 0.68f, 0.25f, { 0.82f, -0.78f }, d, Hub, 0.14f );
+        for ( float side : { -1.0f, 1.0f } )
+            mb.ball( { side * 0.36f, 0.66f, 1.33f }, { 0.09f, 0.09f, 0.05f }, HeadCol, 1, Mat{ 0.7f, 0.3f } );
+    }
+    for ( float side : { -1.0f, 1.0f } )
+        block( mb, d, { side * 0.45f, 0.6f, snail ? -1.76f : -1.25f }, { 0.07f, 0.09f, 0.02f }, 0.015f, TailCol,
+               Mat{ 0.5f, 0.3f } );
+}
+
+/**
+ * @brief A motorcycle with nobody on it.
+ * @param[out] mb  where the triangles go
+ * @param[in]  c   its paint
+ * @param[in]  d   how finely
+ */
+void motorbike( MeshBuilder &mb, Color c, CarDetailE d )
+{
+    const bool  far = d == CarDetailE::FAR, parked = d == CarDetailE::PARKED;
+    const int   n = far ? 4 : parked ? 5 : 8;
+    const Color silver = rgb( 170, 172, 178 ), seat = rgb( 34, 30, 30 );
+    for ( float z : { 0.68f, -0.62f } )
+        placeWheel( mb, { 0.0f, 0.31f, z }, 0.31f, silver, far || parked ? 0 : 1, 0.11f, 5, far || parked ? 8 : 12 );
+    mb.ball( { 0.0f, 0.74f, 0.14f }, { 0.16f, 0.14f, 0.3f }, c, far || parked ? 0 : 1, Paint );
+    mb.limb( { 0.0f, 0.74f, -0.08f }, { 0.0f, 0.77f, -0.55f }, 0.09f, 0.08f, n, seat, {}, 1 );
+    mb.limb( { 0.0f, 0.72f, -0.55f }, { 0.0f, 0.78f, -0.82f }, 0.09f, 0.03f, n, c, Paint, 1 );
+    block( mb, d, { 0.0f, 0.42f, 0.1f }, { 0.13f, 0.14f, 0.2f }, 0.06f, rgb( 90, 92, 98 ), Chrome );
+    for ( float side : { -1.0f, 1.0f } )
+        mb.limb( { side * 0.09f, 0.31f, 0.68f }, { side * 0.07f, 0.95f, 0.46f }, 0.024f, 0.024f, far ? 4 : 6, silver,
+                 Chrome, 0 );
+    mb.limb( { -0.34f, 1.03f, 0.42f }, { 0.34f, 1.03f, 0.42f }, 0.02f, 0.02f, far ? 4 : 6, Dark, {}, 0 );
+    mb.ball( { 0.0f, 0.94f, 0.54f }, { 0.1f, 0.09f, 0.09f }, HeadCol, far ? 0 : 1, Mat{ 0.6f, 0.3f } );
+    mb.limb( { 0.14f, 0.34f, 0.05f }, { 0.16f, 0.4f, -0.78f }, 0.04f, 0.055f, n, silver, Chrome, 0 );
+    for ( float z : { 0.68f, -0.62f } )
+        mb.limb( { 0.0f, 0.66f, z - 0.16f }, { 0.0f, 0.66f, z + 0.14f }, 0.05f, 0.05f, far ? 4 : 6, c, Paint, 0 );
+    mb.box( { 0.0f, 0.68f, -0.83f }, { 0.05f, 0.035f, 0.015f }, TailCol, Mat{ 0.5f, 0.3f } );
+}
+
+/**
+ * @brief A bicycle: two thin wheels with spokes and a frame of tubes.
+ * @param[out] mb  where the triangles go
+ * @param[in]  c   the frame's colour
+ * @param[in]  d   how finely
+ */
+void bicycle( MeshBuilder &mb, Color c, CarDetailE d )
+{
+    const bool far = d == CarDetailE::FAR;
+    const int  n = far || d == CarDetailE::PARKED ? 3 : 4;
+    for ( float z : { 0.56f, -0.52f } ) spokedWheel( mb, { 0.0f, 0.34f, z }, 0.34f, rgb( 60, 60, 64 ), d );
+    const Vector3 rear{ 0, 0.34f, -0.52f }, crank{ 0, 0.3f, -0.05f }, saddle{ 0, 0.86f, -0.2f }, head{ 0, 0.84f, 0.38f },
+        front{ 0, 0.34f, 0.56f };
+    const Vector3 tubes[6][2] = { { rear, crank }, { crank, saddle }, { rear, saddle }, { saddle, head },
+                                  { crank, head },  { head, front } };
+    for ( const auto &t : tubes ) mb.limb( t[0], t[1], 0.02f, 0.02f, n, c, Paint, 0 );
+    mb.limb( head, { 0, 1.02f, 0.34f }, 0.018f, 0.018f, n, c, Paint, 0 );
+    mb.limb( { -0.24f, 1.02f, 0.33f }, { 0.24f, 1.02f, 0.33f }, 0.018f, 0.018f, n, Dark, {}, 0 );
+    mb.box( { 0.0f, 0.9f, -0.22f }, { 0.05f, 0.025f, 0.12f }, Dark );
+}
+
 }   // namespace
+
+bool buildRoadsideModel( MeshBuilder &mb, const std::string &kind, Color a, Color b, CarDetailE d )
+{
+    const CarDetailE cd = d;
+    // The long ones stand far back in the scenery, several together: their far form there is enough.
+    const CarDetailE big = d == CarDetailE::PARKED ? CarDetailE::FAR : d;
+    Dress            dress;
+    if ( b.a ) dress.m_cabin = b;
+    auto car = [&]( const CarShape &shape ) { buildCar( mb, shape, a, cd, dress ); };
+    if ( kind == "hatch" )
+        car( hatchShape() );
+    else if ( kind == "saloon" )
+        car( saloonShape() );
+    else if ( kind == "estate" )
+        car( estateShape() );
+    else if ( kind == "van" || kind == "minibus" )
+        car( vanShape() );
+    else if ( kind == "beetle" )
+        car( beetleShape() );
+    else if ( kind == "classic" )
+        car( classicShape() );
+    else if ( kind == "sports" )
+        car( playerShape( 1 ) );
+    else if ( kind == "pickup" )
+        pickup( mb, a, d );
+    else if ( kind == "jeep" || kind == "jeepopen" )
+        jeep( mb, a, kind == "jeepopen", d );
+    else if ( kind == "bubble" || kind == "tinsnail" )
+        bubbleCar( mb, a, kind == "tinsnail", d );
+    else if ( kind == "tuktuk" )
+        tukTuk( mb, a, b.a ? b : rgb( 40, 140, 70 ), d );
+    else if ( kind == "jeepney" )
+        jeepney( mb, d );
+    else if ( kind == "keitruck" )
+        keiTruck( mb, d );
+    else if ( kind == "tractor" )
+        tractor( mb, a, d );
+    else if ( kind == "chickenbus" )
+        schoolBus( mb, true, big );
+    else if ( kind == "decotruck" )
+        decoratedTruck( mb, big );
+    else if ( kind == "semi" )
+        buildSemi( mb, a, b.a ? b : rgb( 216, 216, 220 ), big );
+    else if ( kind == "motorbike" )
+        motorbike( mb, a, d );
+    else if ( kind == "bicycle" )
+        bicycle( mb, a, d );
+    else
+        return false;
+    return true;
+}
+
+void buildShellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Color roof, CarDetailE detail )
+{
+    MeshBuilder body;
+    shellBody( body, { 0.0f, mid.y, mid.z }, half, col, roof, detail );
+    mb.append( body, { mid.x, 0.0f, 0.0f }, 0.0f, 1.0f );
+}
+
+void buildBonnet( MeshBuilder &out, Vector3 where, Vector3 half, Color col, CarDetailE detail )
+{
+    MeshBuilder   mb;
+    const Vector3 mid{ 0.0f, where.y, where.z };
+    const float yb = mid.y - half.y, yt = mid.y + half.y, z0 = mid.z - half.z, z1 = mid.z + half.z;
+    const float c = std::min( { 0.3f, half.x * 0.5f, half.z * 0.6f } ), e = std::min( 0.3f, half.y * 0.7f );
+    slabs( mb,
+           { { yb, z0, z1 - 0.06f, half.x - 0.05f, c },
+             { yb + 0.08f, z0, z1, half.x, c },
+             { yt - e, z0, z1, half.x * 0.98f, c },
+             { yt - e * 0.3f, z0, z1 - e * 0.4f, half.x * 0.88f, c },
+             { yt, z0, z1 - std::min( e, half.z ), half.x * 0.68f, c * 0.6f } },
+           col, detail );
+    if ( detail != CarDetailE::FAR )
+        for ( float side : { -1.0f, 1.0f } )
+            mb.ball( { side * half.x * 0.68f, yb + half.y * 0.9f, z1 - 0.02f }, { 0.11f, 0.1f, 0.06f }, HeadCol, 0,
+                     Mat{ 0.7f, 0.3f } );
+    out.append( mb, { where.x, 0.0f, 0.0f }, 0.0f, 1.0f );
+}
+
+void buildSpokedWheel( MeshBuilder &mb, Vector3 at, float r, Color col, CarDetailE detail )
+{
+    spokedWheel( mb, at, r, col, detail );
+}
 
 void buildSemi( MeshBuilder &mb, Color cab, Color trailer, CarDetailE d )
 {
@@ -894,13 +1208,15 @@ ScooterRider scooterRider( int which )
 void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
 {
     const bool  far = detail == CarDetailE::FAR;
+    const bool  parked = detail == CarDetailE::PARKED;
     const Color dark = rgb( 40, 40, 44 ), seatCol = rgb( 34, 30, 30 ), silver = rgb( 170, 172, 178 );
     const Mat   gloss{ 0.0f, 0.55f }, matt{ 0.0f, 0.05f }, chrome{ 0.0f, 0.75f };
     for ( float z : { 0.68f, -0.66f } )
-        placeWheel( mb, Vector3{ 0.0f, 0.25f, z }, 0.25f, silver, far ? 0 : 1, 0.11f, 5, far ? 8 : 14 );
+        placeWheel( mb, Vector3{ 0.0f, 0.25f, z }, 0.25f, silver, far || parked ? 0 : 1, 0.11f, 5,
+                    far || parked ? 8 : 14 );
     auto soft = [&]( Vector3 at, Vector3 half, float bevel, Color col, Mat mat )
     {
-        if ( far )
+        if ( far || parked )
             mb.box( at, half, col, mat );
         else
             mb.roundBox( at, half, bevel, col, mat );
@@ -908,7 +1224,7 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
     // A shell of cross-sections along z: z, half width, bottom, top.
     auto shell = [&]( std::initializer_list<Station> parts, Color col, Mat mat )
     {
-        const int                         n = far ? 6 : 10;
+        const int                         n = far || parked ? 6 : 10;
         std::vector<std::vector<Vector3>> rings;
         for ( const Station &q : parts )
         {
@@ -971,7 +1287,7 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
     // The front mudguard over its wheel.
     {
         const size_t first = mb.vertexCount();
-        const int    n = far ? 2 : 6;
+        const int    n = far ? 2 : parked ? 3 : 6;
         for ( int i = 0; i < n; ++i )
         {
             auto p = [&]( int j, float x, float rad )
@@ -987,7 +1303,7 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
         mb.smoothNormals( first, 60.0f );
     }
     // Fork, steering column, the headset with its round headlight, the handlebar.
-    if ( !far )
+    if ( !far && !parked )
     {
         for ( float side : { -1.0f, 1.0f } )
             mb.limb( { side * 0.08f, 0.25f, 0.68f }, { side * 0.06f, 0.62f, 0.56f }, 0.022f, 0.028f, 6, silver, chrome, 0 );
@@ -1005,31 +1321,41 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
         mb.limb( { 0.15f, 0.27f, -0.3f }, { 0.17f, 0.3f, -0.86f }, 0.035f, 0.05f, 8, silver, chrome, 0 );
     }
     else
-    {
+    {   // A column and a bar are enough where it stands far off or among many.
         mb.box( { 0.0f, 0.8f, 0.5f }, { 0.04f, 0.28f, 0.04f }, paint, gloss );
         mb.box( { 0.0f, 1.09f, 0.45f }, { 0.31f, 0.025f, 0.03f }, dark, matt );
     }
     // Headlight, the tail's lamp bar with the brake lamps at its ends and the indicators outside them.
-    if ( far )
+    if ( far || parked )
         mb.box( { 0.0f, 1.08f, 0.56f }, { 0.07f, 0.055f, 0.02f }, rgb( 255, 246, 224 ), Mat{ 0.7f, 0.3f } );
     else
         mb.ball( { 0.0f, 1.085f, 0.565f }, { 0.075f, 0.062f, 0.03f }, rgb( 255, 246, 224 ), 1, Mat{ 0.7f, 0.3f } );
-    if ( !far )
+    // One tail lamp and the indicators, close to the body.
     {
-        for ( float side : { -1.0f, 1.0f } )   // the grab rail round the tail, out to the lamps
-        {
-            mb.limb( { side * 0.11f, 0.70f, -0.86f }, { side * 0.33f, 0.70f, -0.935f }, 0.018f, 0.018f, 4, dark, matt, 0 );
-        }
-        soft( { 0.0f, 0.69f, -0.945f }, { 0.07f, 0.04f, 0.02f }, 0.015f, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
-    }
-    for ( float side : { -1.0f, 1.0f } )
-    {
-        mb.box( { side * 0.255f, 0.70f, -0.952f }, { 0.03f, 0.032f, 0.016f }, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
-        if ( !far ) mb.box( { side * 0.33f, 0.70f, -0.95f }, { 0.028f, 0.028f, 0.018f }, rgb( 255, 160, 30 ), Mat{ 0.2f, 0.5f } );
+        const Vector3 t = ScooterTailLamp;
+        mb.box( { t.x, t.y, t.z + 0.012f }, { 0.055f, 0.035f, 0.012f }, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
+        for ( float side : { -1.0f, 1.0f } )
+            for ( const Vector3 &at : { ScooterTurnRear, ScooterTurnFront } )
+            {
+                const Color amber = rgb( 255, 160, 30 );
+                if ( far || parked )
+                {   // Seen from afar a little flat tile is enough, facing outwards.
+                    const float z = at.z < 0.0f ? at.z : at.z + 0.01f, out = at.z < 0.0f ? -1.0f : 1.0f;
+                    mb.quad( { side * at.x - 0.025f * out, at.y - 0.022f, z }, { side * at.x + 0.025f * out, at.y - 0.022f, z },
+                             { side * at.x + 0.025f * out, at.y + 0.022f, z }, { side * at.x - 0.025f * out, at.y + 0.022f, z },
+                             amber, Mat{ 0.2f, 0.5f } );
+                }
+                else
+                {
+                    mb.limb( { side * 0.07f, at.y, at.z + ( at.z < 0.0f ? 0.05f : -0.05f ) }, { side * at.x, at.y, at.z },
+                             0.01f, 0.01f, 3, dark, matt, 0 );
+                    mb.box( { side * at.x, at.y, at.z }, { 0.028f, 0.02f, 0.022f }, amber, Mat{ 0.2f, 0.5f } );
+                }
+            }
     }
     // The board its number plate is screwed to, on a bracket under the tail.
-    if ( !far ) mb.box( { 0.0f, 0.5f, -0.955f }, { 0.09f, 0.055f, 0.006f }, dark, matt );
-    if ( !far ) mb.limb( { 0.0f, 0.5f, -0.95f }, { 0.0f, 0.62f, -0.88f }, 0.012f, 0.012f, 4, dark, matt, 0 );
+    if ( !far && !parked ) mb.box( { 0.0f, 0.5f, -0.955f }, { 0.09f, 0.055f, 0.006f }, dark, matt );
+    if ( !far && !parked ) mb.limb( { 0.0f, 0.5f, -0.95f }, { 0.0f, 0.62f, -0.88f }, 0.012f, 0.012f, 4, dark, matt, 0 );
     if ( rider < 0 ) return;
     const ScooterRider who = scooterRider( rider );
     LookContext        ctx;

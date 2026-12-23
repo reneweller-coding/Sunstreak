@@ -34,6 +34,20 @@
 #                                                      it, thin boxes on its flanks (|x| 0.84..0.93), bonnet or
 #                                                      roof are laid onto the body and what stood on a roof at 1.40
 #                                                      stands on the new one
+#   carbody KIND C [B]                                 a ready vehicle at the origin, nothing laid onto it: minibus,
+#                                                      classic, sports, pickup, jeep, jeepopen, bubble, tinsnail,
+#                                                      tuktuk, jeepney, keitruck, tractor, chickenbus, decotruck,
+#                                                      semi, motorbike, bicycle
+#   car x y z yaw KIND C [B]                           the same, and hatch saloon estate van beetle too, at its own
+#                                                      place, turned by yaw degrees; B: greenhouse, hood or trailer
+#   scooter x y z yaw C [RIDER]                        a scooter; RIDER 0..2 puts someone on it
+#   motorbike x y z yaw C / bicycle x y z yaw C        a motorbike, a bicycle
+#   tyre x y z r width                                 a rubber tyre on its rim, standing along z
+#   wheel x y z r C                                    a spoked wheel standing along z
+#   busbody x y z hx hy hz C [ROOF]                    a rounded body (bus, van, trailer, coach, cart box)
+#   bonnet x y z hx hy hz C                            a rounded nose with headlamps, facing +z
+#   hull x y0 z hx0 hz0 x1 y1 z1 hx1 hz1 C             a boat's hull: pointed bow at +z, sheer line, transom
+#   trainnose x y z hx hy len BODY GLASS BAND          a lofted train nose with windscreen and band, facing +z
 #   cabfront x y z hx hy hz COLOUR [windows]           the raked cab of a lorry or a bus in the place of a box; wheels
 #                                                      after it stand in arches
 #   boxwindows x y z hx hz height [lit] [storey]       windows round a box standing on x y z

@@ -173,9 +173,9 @@ shape HORSE_CART
     box 0 1.0 0 0.75 0.3 1.4 8A6A48
     blob 0 1.6 -0.1 0.8 0.6 1.4 C8B068 0.4
     mirrorx
-    hoop 0.8 0.5 1 0.5 0.05 12 4A3A2A
+    wheel 0.8 0.5 1 0.5 4A3A2A
     mirrorx
-    hoop 0.8 0.5 -1 0.5 0.05 12 4A3A2A
+    wheel 0.8 0.5 -1 0.5 4A3A2A
     mirrorx
     tube 0.4 1.0 1.4 0.4 1.1 2.4 0.04 3 8A6A48
     blob 0 1.2 2.6 0.3 0.4 0.8 5A3A22
@@ -423,7 +423,7 @@ shape KVASS_BARREL
     # A kvass barrel: a yellow tank on two wheels, a tap, a seller's stool and a sign.
     tube 0 1.2 -1.2 0 1.2 1.2 0.75 12 F2C21E
     mirrorx
-    hoop 0.6 0.4 0 0.4 0.05 10 1E1E1E
+    wheel 0.6 0.4 0 0.4 1E1E1E
     tube 0 0.6 1.3 0 0.4 2.4 0.05 3 2A2A2A
     box 0.8 0.8 0 0.06 0.08 0.06 C8C8C8
     box 0.76 1.5 0 0.02 0.2 0.6 C8302A
