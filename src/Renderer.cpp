@@ -5,6 +5,7 @@
  */
 #include "Renderer.h"
 
+#include "Animals.h"
 #include "Festival.h"
 #include "Life.h"
 
@@ -1320,7 +1321,7 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
     rlEnd();
     rlDrawRenderBatchActive();
 
-    // Birds over the land: each two wings from its body to their tips, beating (the big ones soar).
+    // Birds over the land: each a small body and two bent wings, beating (the big ones soar).
     if ( !in.m_flocks.empty() )
     {
         setF( s, "intensity", 1.0f );
@@ -1341,22 +1342,14 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
                 body.y += 3.0f * std::sin( in.m_time * 0.4f + fi * 1.3f ) + fi * 0.7f;
                 const float beat = f.m_wings > 1.0f ? 1.6f : 9.0f;
                 const float flap = std::sin( in.m_time * beat + fi * 2.1f ) * 0.45f * f.m_wings;
-                for ( float w : { -1.0f, 1.0f } )
-                {
-                    Vector3 tip = Vector3Add( body, Vector3Scale( radial, w * f.m_wings ) );
-                    tip.y += flap;
-                    const Vector3 c0 = Vector3Scale( ahead, chord * 0.5f ), c1 = Vector3Scale( ahead, chord * 0.2f );
-                    quad( Vector3Subtract( body, c0 ), Vector3Subtract( tip, c1 ), Vector3Add( tip, c1 ),
-                          Vector3Add( body, c0 ), f.m_color );
-                }
+                skyBird( body, ahead, radial, chord, f.m_wings, flap, f.m_color, quad );
             }
         }
         rlEnd();
         rlDrawRenderBatchActive();
     }
 
-    // Birds that sit on the road and fly up when the car comes: a diamond of a body, a head and a bob when it sits, the
-    // wings beating when it flies.
+    // Birds that sit on the road and fly up when the car comes: pecking while they sit, the wings beating when they fly.
     if ( in.m_critters && !in.m_critters->m_flocks.empty() )
     {
         setF( s, "intensity", 1.0f );
@@ -1374,34 +1367,15 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
                 Vector3       across = Vector3CrossProduct( dir, lift );
                 if ( Vector3LengthSqr( across ) < 1e-4f ) across = Vector3{ 1.0f, 0.0f, 0.0f };
                 across = Vector3Normalize( across );
-                const float half = 0.5f * look.m_length, wide = 0.22f * look.m_length;
                 if ( !b.m_up )
                 {
-                    // Sitting: the body a little above the ground, the head on a short neck, bobbing now and then.
-                    const float bob = std::max( 0.0f, std::sin( in.m_time * 4.0f + b.m_flight.m_phase ) );
+                    // Sitting: the body a little above the ground, the head dipping to peck now and then.
+                    const float   bob = std::max( 0.0f, std::sin( in.m_time * 4.0f + b.m_flight.m_phase ) );
                     const Vector3 c = Vector3Add( body, Vector3Scale( lift, 0.45f * look.m_length ) );
-                    const Vector3 front = Vector3Add( c, Vector3Scale( dir, half ) ), back = Vector3Subtract( c, Vector3Scale( dir, half * 1.2f ) );
-                    quad( back, Vector3Add( c, Vector3Scale( across, wide ) ), front, Vector3Subtract( c, Vector3Scale( across, wide ) ),
-                          look.m_color );
-                    const Vector3 head = Vector3Add( Vector3Add( front, Vector3Scale( lift, 0.28f * look.m_length - 0.1f * look.m_length * bob ) ),
-                                                      Vector3Scale( dir, 0.1f * look.m_length ) );
-                    const float   hw = 0.1f * look.m_length;
-                    quad( Vector3Add( front, Vector3Scale( across, hw ) ), Vector3Add( head, Vector3Scale( across, hw ) ),
-                          Vector3Subtract( head, Vector3Scale( across, hw ) ), Vector3Subtract( front, Vector3Scale( across, hw ) ),
-                          look.m_color );
+                    birdShape( c, dir, across, look.m_length, look.m_wing, 0.0f, true, bob, look.m_color, quad );
                     continue;
                 }
-                quad( Vector3Subtract( body, Vector3Scale( dir, half ) ), Vector3Add( body, Vector3Scale( across, wide ) ),
-                      Vector3Add( body, Vector3Scale( dir, half ) ), Vector3Subtract( body, Vector3Scale( across, wide ) ), look.m_color );
-                const float chord = 0.7f * look.m_length;
-                for ( float w : { -1.0f, 1.0f } )
-                {
-                    Vector3 tip = Vector3Add( body, Vector3Scale( across, w * look.m_wing * std::cos( b.m_flap ) ) );
-                    tip = Vector3Add( tip, Vector3Scale( lift, look.m_wing * std::sin( b.m_flap ) ) );
-                    const Vector3 c0 = Vector3Scale( dir, chord * 0.5f ), c1 = Vector3Scale( dir, chord * 0.2f );
-                    quad( Vector3Subtract( body, c0 ), Vector3Subtract( tip, c1 ), Vector3Add( tip, c1 ), Vector3Add( body, c0 ),
-                          look.m_color );
-                }
+                birdShape( body, dir, across, look.m_length, look.m_wing, b.m_flap, false, 0.0f, look.m_color, quad );
             }
         }
         rlEnd();

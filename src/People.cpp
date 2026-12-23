@@ -6,10 +6,12 @@
 #include "People.h"
 
 #include "Data.h"
+#include "Life.h"
 #include "MathUtil.h"
 #include "Rng.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <iterator>
 #include <cstdlib>
@@ -31,6 +33,9 @@ struct PeopleScope
     std::vector<int>   m_outfits;   ///< indices into PeopleData::m_outfits
     std::vector<Color> m_skin;      ///< skin tones
     std::vector<Color> m_hair;      ///< hair colours
+    /** @brief The chances of the styles, of men and of women (StyleE). */
+    std::array<std::array<float, static_cast<size_t>( StyleE::COUNT )>, 2> m_style{};
+    std::array<bool, 2> m_styled{};   ///< a style line was given for them
 };
 
 /** @brief Everything data/people.txt says. */
@@ -166,7 +171,8 @@ bool parseHeads( const std::string &text, std::vector<HeadChance> &out )
 {
     static const char *const names[] = { "none",   "cap",    "hat",    "cowboy",    "bowler", "beret",
                                          "conical", "straw", "turban", "headscarf", "ushanka", "chullo",
-                                         "fez",     "kufi",  "keffiyeh", "beanie",  "flatcap", "shaved" };
+                                         "fez",     "kufi",  "keffiyeh", "beanie",  "flatcap", "shaved",
+                                         "hardhat" };
     if ( text == "-" ) return true;
     for ( const std::string &w : splitLine( text, ' ' ) )
     {
@@ -193,8 +199,8 @@ bool parseHeads( const std::string &text, std::vector<HeadChance> &out )
  */
 bool parseCarries( const std::string &text, std::vector<CarryChance> &out )
 {
-    static const char *const names[] = { "none", "bag", "backpack", "shopping", "basket", "bundle", "jar", "stick",
-                                         "jerrycan" };
+    static const char *const names[] = { "none",  "bag",      "backpack", "shopping", "basket", "bundle", "jar",
+                                         "stick", "jerrycan", "camera",   "tool",     "pram",   "dog" };
     if ( text == "-" ) return true;
     for ( const std::string &w : splitLine( text, ' ' ) )
     {
@@ -214,18 +220,42 @@ bool parseCarries( const std::string &text, std::vector<CarryChance> &out )
 }
 
 /**
- * @brief The data file, read once and again after the data was reloaded.
- * @return the data
+ * @brief Reads a `style` line's chances, "beard:0.2 glasses:0.1".
+ * @param[in]  text  the field
+ * @param[out] out   the chances by StyleE
+ * @return false if a word or a number is wrong, or the hair styles or the beards add up to more than one
  */
-const PeopleData &people()
+bool parseStyles( const std::string &text, std::array<float, static_cast<size_t>( StyleE::COUNT )> &out )
 {
-    static DataCache<PeopleData> cache;
-    return cache.get(
-        []
-        {
-            g_peopleErrors = 0;
-            PeopleData out;
-            for ( const std::string &line : dataLines( dataText( "people.txt" ) ) )
+    static const char *const names[] = { "beard",  "shortbeard", "goatee", "moustache", "glasses", "sunglasses",
+                                         "afro",   "braids",     "dreads", "curls",     "topknot", "bald",
+                                         "bob",    "straight",   "plaits", "bun",       "parasol" };
+    out.fill( 0.0f );
+    for ( const std::string &w : splitLine( text, ' ' ) )
+    {
+        const size_t colon = w.find( ':' );
+        if ( colon == std::string::npos ) return false;
+        const float chance = static_cast<float>( std::atof( w.c_str() + colon + 1 ) );
+        size_t      k = 0;
+        while ( k < std::size( names ) && w.substr( 0, colon ) != names[k] ) ++k;
+        if ( k == std::size( names ) || !( chance > 0.0f && chance <= 1.0f ) ) return false;
+        out[k] = chance;
+    }
+    float beards = 0.0f, hairs = 0.0f;
+    for ( size_t k = 0; k <= static_cast<size_t>( StyleE::MOUSTACHE ); ++k ) beards += out[k];
+    for ( size_t k = static_cast<size_t>( StyleE::AFRO ); k <= static_cast<size_t>( StyleE::BUN ); ++k ) hairs += out[k];
+    return beards <= 1.001f && hairs <= 1.001f;
+}
+
+/**
+ * @brief Reads the lines of a text in the form of data/people.txt.
+ * @param[in]  text    the text
+ * @param[out] out     what they say
+ * @param[out] errors  how many did not read
+ */
+void parsePeople( const std::string &text, PeopleData &out, int &errors )
+{
+            for ( const std::string &line : dataLines( text ) )
             {
                 const std::vector<std::string> parts = splitLine( line, '|' );
                 // The first field: a keyword and a scope (whose names may hold spaces).
@@ -238,13 +268,32 @@ const PeopleData &people()
                 }
                 if ( head.size() != 2 )
                 {
-                    ++g_peopleErrors;
+                    ++errors;
                     continue;
                 }
                 std::vector<std::string> keys;
                 if ( !parseScope( head[1], keys ) )
                 {
-                    ++g_peopleErrors;
+                    ++errors;
+                    continue;
+                }
+                // style SCOPE | WHO | word:chance ...
+                if ( head[0] == "style" )
+                {
+                    std::array<float, static_cast<size_t>( StyleE::COUNT )> chances;
+                    if ( parts.size() != 3 || ( parts[1] != "m" && parts[1] != "f" && parts[1] != "any" ) ||
+                         !parseStyles( parts[2], chances ) )
+                    {
+                        ++errors;
+                        continue;
+                    }
+                    for ( const std::string &k : keys )
+                        for ( int s = 0; s < 2; ++s )
+                            if ( parts[1] == "any" || ( parts[1] == "f" ) == ( s == 1 ) )
+                            {
+                                out.m_scopes[k].m_style[static_cast<size_t>( s )] = chances;
+                                out.m_scopes[k].m_styled[static_cast<size_t>( s )] = true;
+                            }
                     continue;
                 }
                 if ( head[0] == "skin" || head[0] == "hair" )
@@ -255,7 +304,7 @@ const PeopleData &people()
                         for ( const std::string &w : splitLine( parts[1], ' ' ) ) joined += ( joined.empty() ? "" : "," ) + w;
                     if ( parts.size() != 2 || !parseColors( joined, colors ) )
                     {
-                        ++g_peopleErrors;
+                        ++errors;
                         continue;
                     }
                     for ( const std::string &k : keys )
@@ -265,17 +314,22 @@ const PeopleData &people()
                 // outfit SCOPE | KIND | SHARE | WHO | GARMENTS | HEAD | CARRY | COLOURS | WHEN
                 if ( head[0] != "outfit" || parts.size() < 8 || parts.size() > 9 )
                 {
-                    ++g_peopleErrors;
+                    ++errors;
                     continue;
                 }
                 Outfit o;
                 bool   ok = true;
-                if ( parts[1] == "everyday" )
-                    o.m_traditional = false;
-                else if ( parts[1] == "traditional" )
+                static const char *const kinds[] = { "everyday", "school", "worker", "tourist", "jogger",
+                                                     "nurse",    "monk",   "farmer", "office" };
+                if ( parts[1] == "traditional" )
                     o.m_traditional = true;
                 else
-                    ok = false;
+                {
+                    size_t k = 0;
+                    while ( k < std::size( kinds ) && parts[1] != kinds[k] ) ++k;
+                    ok = k < std::size( kinds );
+                    if ( ok ) o.m_kind = static_cast<KindE>( k );
+                }
                 o.m_share = static_cast<float>( std::atof( parts[2].c_str() ) );
                 ok = ok && o.m_share > 0.0f && o.m_share <= 100.0f;
                 if ( parts[3] == "m" )
@@ -313,14 +367,47 @@ const PeopleData &people()
                 }
                 if ( !ok )
                 {
-                    ++g_peopleErrors;
+                    ++errors;
                     continue;
                 }
                 out.m_outfits.push_back( o );
                 for ( const std::string &k : keys ) out.m_scopes[k].m_outfits.push_back( static_cast<int>( out.m_outfits.size() ) - 1 );
             }
+}
+
+/**
+ * @brief The data file, read once and again after the data was reloaded.
+ * @return the data
+ */
+const PeopleData &people()
+{
+    static DataCache<PeopleData> cache;
+    return cache.get(
+        []
+        {
+            g_peopleErrors = 0;
+            PeopleData out;
+            parsePeople( dataText( "people.txt" ), out, g_peopleErrors );
             return out;
         } );
+}
+
+/**
+ * @brief The scopes of a place, from the most particular to the region of the world.
+ * @param[in]  d       the data
+ * @param[in]  ctx     where
+ * @param[out] scopes  the part of the country, the country, the region of the world (nullptr where nothing is said)
+ */
+void scopesOf( const PeopleData &d, const LookContext &ctx, const PeopleScope *scopes[3] )
+{
+    auto find = [&]( const std::string &key ) -> const PeopleScope *
+    {
+        const auto it = d.m_scopes.find( key );
+        return it == d.m_scopes.end() ? nullptr : &it->second;
+    };
+    scopes[0] = ctx.m_country && ctx.m_region ? find( std::string( "region:" ) + ctx.m_country + "/" + ctx.m_region ) : nullptr;
+    scopes[1] = ctx.m_country ? find( std::string( "country:" ) + ctx.m_country ) : nullptr;
+    scopes[2] = find( std::string( "fleet:" ) + FleetNames[static_cast<size_t>( ctx.m_fleet )] );
 }
 
 /**
@@ -371,7 +458,11 @@ int peopleEveryday( FleetE fleet )
     const auto        it = d.m_scopes.find( std::string( "fleet:" ) + FleetNames[static_cast<size_t>( fleet )] );
     if ( it == d.m_scopes.end() ) return 0;
     int n = 0;
-    for ( int i : it->second.m_outfits ) n += d.m_outfits[static_cast<size_t>( i )].m_traditional ? 0 : 1;
+    for ( int i : it->second.m_outfits )
+    {
+        const Outfit &o = d.m_outfits[static_cast<size_t>( i )];
+        n += o.m_traditional || o.m_kind != KindE::ORDINARY ? 0 : 1;
+    }
     return n;
 }
 
@@ -380,32 +471,105 @@ const Outfit &peopleOutfit( int index )
     return people().m_outfits[static_cast<size_t>( index )];
 }
 
+int peopleLineErrors( const std::string &text )
+{
+    PeopleData out;
+    int        errors = 0;
+    parsePeople( text, out, errors );
+    return errors;
+}
+
+float styleChance( const LookContext &ctx, bool female, StyleE style )
+{
+    const PeopleScope *scopes[3];
+    scopesOf( people(), ctx, scopes );
+    const size_t s = female ? 1 : 0;
+    for ( const PeopleScope *sc : scopes )
+        if ( sc && sc->m_styled[s] ) return sc->m_style[s][static_cast<size_t>( style )];
+    return 0.0f;
+}
+
+void pickStyle( const LookContext &ctx, uint64_t seed, Look &look )
+{
+    look.m_style = HairE::DEFAULT;
+    look.m_beard = BeardE::NONE;
+    look.m_glasses = GlassesE::NONE;
+    auto chance = [&]( StyleE s ) { return styleChance( ctx, look.m_female, s ); };
+    float u = hashFloat( seed, 201 );
+    for ( int k = static_cast<int>( StyleE::AFRO ); k <= static_cast<int>( StyleE::BUN ); ++k )
+    {
+        const float c = chance( static_cast<StyleE>( k ) );
+        if ( u < c )
+        {
+            look.m_style = static_cast<HairE>( k - static_cast<int>( StyleE::AFRO ) + 1 );
+            break;
+        }
+        u -= c;
+    }
+    // A child is not bald and has no beard.
+    if ( look.m_child && look.m_style == HairE::BALD ) look.m_style = HairE::DEFAULT;
+    if ( !look.m_female && !look.m_child )
+    {
+        float v = hashFloat( seed, 202 );
+        for ( int k = 0; k <= static_cast<int>( StyleE::MOUSTACHE ); ++k )
+        {
+            const float c = chance( static_cast<StyleE>( k ) );
+            if ( v < c )
+            {
+                look.m_beard = static_cast<BeardE>( k + 1 );
+                break;
+            }
+            v -= c;
+        }
+    }
+    const float g = hashFloat( seed, 203 ), age = look.m_old ? 2.5f : look.m_child ? 0.4f : 1.0f;
+    if ( g < chance( StyleE::GLASSES ) * age )
+        look.m_glasses = GlassesE::GLASSES;
+    else if ( !look.m_child && hashFloat( seed, 204 ) < chance( StyleE::SUNGLASSES ) && !ctx.m_rain && !ctx.m_winter )
+        look.m_glasses = GlassesE::SUNGLASSES;
+}
+
 Look pickLook( const LookContext &ctx, uint64_t seed )
 {
     const PeopleData &d = people();
     // The scopes from the most particular to the region of the world.
-    const PeopleScope *scopes[3] = { nullptr, nullptr, nullptr };
-    if ( ctx.m_country && ctx.m_region )
-    {
-        const auto it = d.m_scopes.find( std::string( "region:" ) + ctx.m_country + "/" + ctx.m_region );
-        if ( it != d.m_scopes.end() ) scopes[0] = &it->second;
-    }
-    if ( ctx.m_country )
-    {
-        const auto it = d.m_scopes.find( std::string( "country:" ) + ctx.m_country );
-        if ( it != d.m_scopes.end() ) scopes[1] = &it->second;
-    }
-    {
-        const auto it = d.m_scopes.find( std::string( "fleet:" ) + FleetNames[static_cast<size_t>( ctx.m_fleet )] );
-        if ( it != d.m_scopes.end() ) scopes[2] = &it->second;
-    }
+    const PeopleScope *scopes[3];
+    scopesOf( d, ctx, scopes );
     const uint64_t person = seed >> 3, variant = seed & 7;
     auto           roll = [&]( uint64_t k ) { return hashFloat( person * 0x9E3779B1ull + 17, k ); };
 
     Look look;
     look.m_female = roll( 1 ) < 0.5f;
-    // The outfit: traditional dress by the share of the first scope that has any, else the everyday clothes.
+    // The outfit: that of the kind wanted, else traditional dress by the share of the first scope that has any, else
+    // the everyday clothes.
     int chosen = -1;
+    for ( int attempt = 0; attempt < 2 && chosen < 0 && ctx.m_kind != KindE::ORDINARY; ++attempt )
+    {
+        for ( const PeopleScope *sc : scopes )
+        {
+            if ( !sc ) continue;
+            auto fits = [&]( int i )
+            {
+                const Outfit &o = d.m_outfits[static_cast<size_t>( i )];
+                return o.m_kind == ctx.m_kind && suits( o, look.m_female, ctx );
+            };
+            float total = 0.0f;
+            for ( int i : sc->m_outfits )
+                if ( fits( i ) ) total += d.m_outfits[static_cast<size_t>( i )].m_share;
+            if ( total <= 0.0f ) continue;
+            float u = roll( 4 ) * total;
+            for ( int i : sc->m_outfits )
+            {
+                if ( !fits( i ) ) continue;
+                chosen = i;
+                u -= d.m_outfits[static_cast<size_t>( i )].m_share;
+                if ( u < 0.0f ) break;
+            }
+            break;
+        }
+        if ( chosen < 0 ) look.m_female = !look.m_female;
+    }
+    if ( chosen < 0 ) look.m_female = roll( 1 ) < 0.5f;
     for ( int attempt = 0; attempt < 2 && chosen < 0; ++attempt )
     {
         for ( const PeopleScope *sc : scopes )
@@ -440,14 +604,14 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
             for ( int i : sc->m_outfits )
             {
                 const Outfit &o = d.m_outfits[static_cast<size_t>( i )];
-                if ( !o.m_traditional && suits( o, look.m_female, ctx ) ) total += o.m_share;
+                if ( !o.m_traditional && o.m_kind == KindE::ORDINARY && suits( o, look.m_female, ctx ) ) total += o.m_share;
             }
             if ( total <= 0.0f ) continue;
             float u = roll( 3 ) * total;
             for ( int i : sc->m_outfits )
             {
                 const Outfit &o = d.m_outfits[static_cast<size_t>( i )];
-                if ( o.m_traditional || !suits( o, look.m_female, ctx ) ) continue;
+                if ( o.m_traditional || o.m_kind != KindE::ORDINARY || !suits( o, look.m_female, ctx ) ) continue;
                 chosen = i;
                 if ( u < o.m_share ) break;
                 u -= o.m_share;
@@ -467,6 +631,8 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
     look.m_bottom = o.m_full == FullE::NONE && o.m_bottom == BottomE::NONE ? BottomE::TROUSERS : o.m_bottom;
     look.m_full = o.m_full;
     look.m_extras = o.m_extras;
+    look.m_kind = o.m_kind;
+    look.m_child = o.m_kind == KindE::SCHOOL;
 
     // What the variant decides: tones, colours, headwear and load.
     const uint64_t vh = hash64( static_cast<uint64_t>( chosen + 2 ) * 977 + variant * 31 + ( look.m_female ? 7 : 0 ) +
@@ -480,7 +646,7 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
                                                                          : scopes[2];
     look.m_skin = pickColor( skins ? skins->m_skin : std::vector<Color>(), vroll( 1 ), Color{ 214, 170, 140, 255 } );
     look.m_hair = pickColor( hairs ? hairs->m_hair : std::vector<Color>(), vroll( 2 ), Color{ 52, 38, 28, 255 } );
-    look.m_old = vroll( 3 ) < 0.12f;
+    look.m_old = vroll( 3 ) < 0.12f && ( o.m_kind == KindE::ORDINARY || o.m_kind == KindE::MONK || o.m_kind == KindE::FARMER );
     if ( look.m_old ) look.m_hair = Color{ 176, 176, 178, 255 };
     look.m_topColor = pickColor( o.m_topColors, vroll( 4 ), Color{ 110, 120, 140, 255 } );
     look.m_bottomColor = pickColor( o.m_bottomColors, vroll( 5 ), Color{ 52, 60, 84, 255 } );
@@ -524,6 +690,9 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
             look.m_head = ctx.m_fleet == FleetE::EASTERN ? HeadE::USHANKA : HeadE::BEANIE;
     }
     if ( look.m_full == FullE::MONK ) look.m_head = HeadE::SHAVED;
+    pickStyle( ctx, hash64( vh + 91 ), look );
+    // Some of the old walk with a stick.
+    if ( look.m_old && look.m_carry == CarryE::NONE && vroll( 14 ) < 0.35f ) look.m_carry = CarryE::STICK;
     // A load on the head leaves the hands free, an umbrella takes one.
     if ( ctx.m_rain && roll( 5 ) < 0.65f )
     {
@@ -532,12 +701,18 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
              look.m_carry == CarryE::STICK || look.m_carry == CarryE::SHOPPING || look.m_carry == CarryE::JERRYCAN )
             look.m_carry = CarryE::NONE;
     }
+    // Against the sun: where the style lines say so.
+    if ( ctx.m_sunny && !ctx.m_rain && !ctx.m_winter && look.m_carry == CarryE::NONE && !look.m_child &&
+         hashFloat( person * 77 + 5, 6 ) < styleChance( ctx, look.m_female, StyleE::PARASOL ) )
+        look.m_umbrella = true;
 
     look.m_key = hash64( static_cast<uint64_t>( look.m_top ) | static_cast<uint64_t>( look.m_bottom ) << 4 |
                          static_cast<uint64_t>( look.m_full ) << 8 | static_cast<uint64_t>( look.m_extras ) << 12 |
                          static_cast<uint64_t>( look.m_head ) << 20 | static_cast<uint64_t>( look.m_carry ) << 26 |
                          static_cast<uint64_t>( look.m_umbrella ) << 30 | static_cast<uint64_t>( look.m_female ) << 31 |
-                         static_cast<uint64_t>( look.m_longHair ) << 32 );
+                         static_cast<uint64_t>( look.m_longHair ) << 32 | static_cast<uint64_t>( look.m_child ) << 33 |
+                         static_cast<uint64_t>( look.m_style ) << 34 | static_cast<uint64_t>( look.m_beard ) << 38 |
+                         static_cast<uint64_t>( look.m_glasses ) << 41 );
     for ( const Color &c : { look.m_skin, look.m_hair, look.m_topColor, look.m_bottomColor, look.m_accent,
                              look.m_headColor, look.m_shoe } )
         look.m_key = hash64( look.m_key ^ ( static_cast<uint64_t>( c.r ) << 16 | static_cast<uint64_t>( c.g ) << 8 | c.b ) );
@@ -562,10 +737,10 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         float m_x = 0.0f;   ///< and how far to the side
     };
     // A round shape through such rings, coarser the farther it is seen from; square < 1 flattens its front and flanks.
-    auto lathe = [&]( std::vector<Ring> rs, float x, Color c, int sides, bool caps = true, float square = 1.0f )
+    auto lathe = [&]( std::vector<Ring> rs, float x, Color c, int sides, bool caps = true, float square = 1.0f, bool all = false )
     {
         const int n = lvl == 0 ? sides : lvl == 1 ? std::max( 4, ( sides + 1 ) / 2 ) : std::max( 3, sides / 3 );
-        if ( lvl > 0 && rs.size() > 3 )
+        if ( lvl > 0 && rs.size() > 3 && !all )
         {
             std::vector<Ring> fewer{ rs.front() };
             if ( lvl == 1 )
@@ -733,13 +908,18 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     };
     auto skirt = [&]( float y0, float r0, float y1, float r1, Color c )
     {
+        // Rings at the knee and the hips too: there the cloth bends when its wearer sits (Life.cpp, poseVertex).
+        std::vector<float> at{ y0, y1 };
+        for ( float y : { 0.24f, KneeY, 0.66f, HipY - 0.1f } )
+            if ( y > y0 + 0.04f && y < y1 - 0.04f ) at.push_back( y );
+        std::sort( at.begin(), at.end() );
         std::vector<Ring> rs;
-        for ( float t : { 0.0f, 0.3f, 0.65f, 1.0f } )
+        for ( float y : at )
         {
-            const float y = lerpf( y0, y1, t ), r = skirtR( y, y0, r0, y1, r1 );
+            const float t = clampf( ( y - y0 ) / std::max( 0.01f, y1 - y0 ), 0.0f, 1.0f ), r = skirtR( y, y0, r0, y1, r1 );
             rs.push_back( { y, r, r * lerpf( 0.88f, 0.72f, t ), 0.0f } );
         }
-        lathe( rs, 0.0f, c, 14, false );
+        lathe( rs, 0.0f, c, 14, false, 1.0f, lvl < 2 );
     };
     // A band of cloth round (part of) a skirt's front: an apron, a sash, a stripe. Angles from straight ahead.
     auto wrapBand = [&]( float y0, float r0, float y1, float r1, float zk, float from, float to, Color c )
@@ -900,10 +1080,14 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     // The arms: shoulder, upper arm, elbow, forearm and a hand with its thumb, swinging about the shoulder; the hand
     // that holds something does not swing.
     const bool holds = L.m_umbrella || L.m_carry == CarryE::SHOPPING || L.m_carry == CarryE::JERRYCAN ||
-                       L.m_carry == CarryE::STICK;
+                       L.m_carry == CarryE::STICK || L.m_carry == CarryE::TOOL || L.m_carry == CarryE::DOG;
+    const bool both = L.m_carry == CarryE::PRAM;   // both hands on its handle
     auto hand = [&]( float x, float y, float z, float sx )
     {
-        m.ball( V( x, y, z ), V( 0.032f, 0.062f, 0.044f ), skin, 0 );
+        if ( lvl == 0 )
+            m.ball( V( x, y, z ), V( 0.032f, 0.062f, 0.044f ), skin, 0 );
+        else
+            m.box( V( x, y, z ), V( 0.028f, 0.056f, 0.038f ), skin );   // from afar a block does
         if ( lvl == 0 )
             m.limb( V( x - sx * 0.01f, y + 0.022f, z + 0.026f ), V( x - sx * 0.018f, y - 0.024f, z + 0.052f ), 0.015f, 0.011f, 5,
                     skin );
@@ -917,7 +1101,7 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     {
         const float  sx = side == 0 ? -1.0f : 1.0f, x = sx * armX;
         const size_t first = m.vertexCount();
-        const bool   bent = side == 1 && ( L.m_umbrella || L.m_carry == CarryE::STICK );
+        const bool   bent = both || ( side == 1 && ( L.m_umbrella || L.m_carry == CarryE::STICK || L.m_carry == CarryE::TOOL ) );
         const Color  cover = sleeve == 0 ? skin : sleeveColor;
         const float  up = sleeve == 0 ? 0.0f : 0.005f;
         // A ring of the arm: its height, how far out of the shoulder's axis, its radius, how far forward.
@@ -975,12 +1159,12 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
             hand( sx * handX, 0.80f, handZ, sx );
         }
         if ( bent && sleeve == 3 ) hand( sx * handX, 0.775f, handZ, sx );
-        if ( !( side == 1 && holds ) || bent ) m.tagLimb( first, side == 0 ? 2 : 3, ShoulderY );
+        if ( !both && ( !( side == 1 && holds ) || bent ) ) m.tagLimb( first, side == 0 ? 2 : 3, ShoulderY );
     }
 
     // The head: neck, a face with its jaw, nose, ears and eyes, hair with a hairline, headwear.
     const float jaw = f ? 0.92f : 1.0f;
-    const Ring  head[7] = { { 1.522f, 0.028f * jaw, 0.033f, 0.038f }, { 1.548f, 0.064f * jaw, 0.072f, 0.016f },
+    const Ring  head[7] = { { 1.528f, 0.040f * jaw, 0.048f, 0.030f }, { 1.552f, 0.071f * jaw, 0.078f, 0.014f },
                             { 1.595f, 0.086f * jaw, 0.092f, 0.006f }, { 1.645f, 0.094f, 0.101f, 0.0f },
                             { 1.695f, 0.091f, 0.101f, -0.004f },      { 1.735f, 0.072f, 0.082f, -0.008f },
                             { 1.755f, 0.03f, 0.036f, -0.01f } };
@@ -990,10 +1174,6 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     const size_t  headFirst = m.vertexCount();
     const float   headK = L.m_child ? 1.24f : 1.06f;
     const Vector3 neck = V( 0, 1.53f, 0 ), stoop = V( 0, L.m_old ? -0.012f : 0.0f, L.m_old ? 0.022f : 0.0f );
-    if ( lvl == 2 )
-        ball( 0, 1.64f, 0, 0.092f, 0.115f, 0.1f, skin );
-    else
-        lathe( std::vector<Ring>( std::begin( head ), std::end( head ) ), 0.0f, skin, 12 );
     if ( lvl == 0 )
     {
         const size_t  nose = m.vertexCount();
@@ -1008,7 +1188,6 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         const Color eye = { 38, 28, 24, 255 }, brow = scaleColor( L.m_hair, 0.6f ), lips = scaleColor( skin, 0.68f );
         for ( float sx : { -1.0f, 1.0f } )
         {
-            m.ball( V( sx * 0.094f, 1.622f, -0.004f ), V( 0.012f, 0.026f, 0.018f ), skinDark, 0 );
             m.quad( V( sx * 0.022f, 1.638f, 0.1025f ), V( sx * 0.047f, 1.638f, 0.097f ), V( sx * 0.047f, 1.659f, 0.097f ),
                     V( sx * 0.022f, 1.659f, 0.1025f ), eye );
             m.quad( V( sx * 0.016f, 1.668f, 0.1035f ), V( sx * 0.052f, 1.670f, 0.095f ), V( sx * 0.052f, 1.677f, 0.095f ),
@@ -1020,24 +1199,38 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     }
     else if ( lvl == 1 )
         for ( float sx : { -1.0f, 1.0f } )
-            m.tri( V( sx * 0.020f, 1.638f, 0.104f ), V( sx * 0.048f, 1.638f, 0.099f ), V( sx * 0.034f, 1.662f, 0.103f ),
-                   Color{ 38, 28, 24, 255 } );
+            m.quad( V( sx * 0.028f, 1.637f, 0.100f ), V( sx * 0.042f, 1.637f, 0.095f ), V( sx * 0.042f, 1.660f, 0.095f ),
+                    V( sx * 0.028f, 1.660f, 0.100f ), Color{ 38, 28, 24, 255 } );
     // A cap over the head (hair, a scarf, a woollen hat): from the crown down to a line that is high over the face,
     // lower at the ears and lowest at the nape, standing off the head by grow.
+    // Where the head is covered, by hair or by what is worn: the skull is built last, and there in that colour, so
+    // that none of its skin can come through.
+    struct Cover
+    {
+        float m_front, m_flank, m_back, m_part;   ///< the line down to which it covers
+        Color m_color;                            ///< its colour
+    };
+    std::vector<Cover> covers;
+    // The height of a cover's line at an angle from straight ahead.
+    auto lineAt = []( const Cover &k, float a )
+    {
+        const float ahead = std::cos( a );
+        return ahead > 0.0f ? lerpf( k.m_flank, k.m_front + k.m_part * std::sin( a ), std::pow( ahead, 0.6f ) )
+                            : lerpf( k.m_flank, k.m_back, -ahead );
+    };
     auto shell = [&]( float front, float flank, float back, float grow, Color c, float lift = 0.0f, float part = 0.0f )
     {
-        const int    around = lvl == 0 ? 14 : lvl == 1 ? 6 : 5, down = lvl == 0 ? 4 : lvl == 1 ? 2 : 1;
+        covers.push_back( { front, flank, back, part, c } );
+        const int    around = lvl == 0 ? 14 : lvl == 1 ? 9 : 5, down = lvl == 0 ? 4 : lvl == 1 ? 3 : 1;
         const size_t first = m.vertexCount();
         auto         at = [&]( int i, int j )
         {
             const float a = Tau * static_cast<float>( i % around ) / static_cast<float>( around );   // 0 ahead
-            const float ahead = std::cos( a );
             // A parting: the hairline lies higher on one side of the forehead than on the other.
-            const float low = ahead > 0.0f ? lerpf( flank, front + part * std::sin( a ), std::pow( ahead, 0.6f ) )
-                                           : lerpf( flank, back, -ahead );
+            const float low = lineAt( { front, flank, back, part, c }, a );
             const float crown = 1.758f + grow + lift;
             const float t = static_cast<float>( j ) / static_cast<float>( down );
-            const float y = lerpf( crown, low, t );
+            const float y = lerpf( crown, low, std::pow( t, 1.3f ) );   // closer rings at the top: a round crown
             int         k = 0;
             while ( k < 5 && y > head[k + 1].m_y ) ++k;
             const float u = clampf( ( y - head[k].m_y ) / ( head[k + 1].m_y - head[k].m_y ), 0.0f, 1.0f );
@@ -1059,10 +1252,84 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     const HeadE hd = L.m_head;
     const bool  covered = hd == HeadE::HEADSCARF || hd == HeadE::TURBAN || hd == HeadE::KEFFIYEH ||
                          hd == HeadE::USHANKA || hd == HeadE::CHULLO || hd == HeadE::SHAVED || hd == HeadE::KUFI;
-    if ( !covered )
+    // The head's outline at a height, and a band of hair round a part of it (angles from straight ahead).
+    auto headAt = [&]( float y )
+    {
+        int k = 0;
+        while ( k < 5 && y > head[k + 1].m_y ) ++k;
+        const float u = clampf( ( y - head[k].m_y ) / ( head[k + 1].m_y - head[k].m_y ), 0.0f, 1.0f );
+        return Ring{ y, lerpf( head[k].m_rx, head[k + 1].m_rx, u ), lerpf( head[k].m_rz, head[k + 1].m_rz, u ),
+                     lerpf( head[k].m_z, head[k + 1].m_z, u ) };
+    };
+    auto band = [&]( float y0, float y1, float from, float to, float grow, Color c )
+    {
+        const int n = lvl > 0 ? 4 : to - from > 2.0f ? 8 : 3, rows = lvl == 0 && to - from > 2.0f ? 2 : 1;
+        auto      p = [&]( int i, int j )
+        {
+            const float a = lerpf( from, to, static_cast<float>( i ) / static_cast<float>( n ) );
+            const Ring  r = headAt( lerpf( y0, y1, static_cast<float>( j ) / static_cast<float>( rows ) ) );
+            return V( std::sin( a ) * ( r.m_rx + grow ), r.m_y, r.m_z + std::cos( a ) * ( r.m_rz + grow ) );
+        };
+        const size_t first = m.vertexCount();
+        for ( int i = 0; i < n; ++i )
+            for ( int j = 0; j < rows; ++j ) cloth( p( i, j ), p( i + 1, j ), p( i + 1, j + 1 ), p( i, j + 1 ), c );
+        m.smoothNormals( first, 60.0f );
+    };
+    // A lock or a braid from one point to another.
+    auto lock = [&]( Vector3 a, Vector3 b, float r ) { m.limb( a, b, r, r * 0.7f, 3, L.m_hair, {}, 0 ); };
+    const HairE style = L.m_style;
+    const bool  bareHead = hd == HeadE::NONE;
+    if ( !covered && style == HairE::BALD )
+    {
+        band( 1.60f, 1.69f, PI * 0.4f, PI * 1.6f, 0.007f, L.m_hair );
+    }
+    else if ( !covered && ( style == HairE::AFRO || style == HairE::CURLS || style == HairE::BRAIDS || style == HairE::DREADS ||
+                            style == HairE::TOPKNOT || style == HairE::PLAITS || style == HairE::BUN ) )
+    {
+        const float grow = style == HairE::CURLS && bareHead ? 0.026f : bareHead ? 0.014f : 0.009f;
+        shell( 1.712f, 1.64f, 1.585f, grow, L.m_hair, bareHead ? 0.012f : 0.0f );
+        if ( style == HairE::AFRO && bareHead )
+        {
+            if ( lvl < 2 )
+                m.ball( V( 0, 1.715f, -0.032f ), V( 0.138f, 0.112f, 0.128f ), L.m_hair, 1 );
+            else
+                ball( 0, 1.71f, -0.03f, 0.13f, 0.11f, 0.12f, L.m_hair );
+        }
+        if ( style == HairE::CURLS && bareHead && lvl == 0 )
+            for ( int i = 0; i < 9; ++i )
+            {
+                const float a = Tau * static_cast<float>( i ) / 9.0f;
+                m.ball( V( std::sin( a ) * 0.082f, 1.732f + 0.01f * static_cast<float>( i % 2 ), std::cos( a ) * 0.075f - 0.02f ),
+                        V( 0.036f, 0.032f, 0.036f ), L.m_hair, 0 );
+            }
+        if ( style == HairE::BRAIDS && lvl < 2 )
+            for ( int i = 0, n = lvl == 0 ? 7 : 4; i < n; ++i )
+            {
+                const float a = PI * ( 0.55f + 0.9f * static_cast<float>( i ) / static_cast<float>( n - 1 ) );
+                lock( V( std::sin( a ) * 0.092f, 1.66f, std::cos( a ) * 0.096f ), V( std::sin( a ) * 0.11f, 1.40f, std::cos( a ) * 0.115f ),
+                      0.016f );
+            }
+        if ( style == HairE::DREADS && lvl < 2 )
+            for ( int i = 0, n = lvl == 0 ? 9 : 5; i < n; ++i )
+            {
+                const float a = PI * ( 0.38f + 1.24f * static_cast<float>( i ) / static_cast<float>( n - 1 ) );
+                lock( V( std::sin( a ) * 0.094f, 1.70f, std::cos( a ) * 0.098f ),
+                      V( std::sin( a ) * 0.114f, 1.47f + 0.05f * static_cast<float>( i % 2 ), std::cos( a ) * 0.117f ), 0.024f );
+            }
+        if ( style == HairE::PLAITS && lvl < 2 )
+            for ( float sx : { -1.0f, 1.0f } )
+            {
+                lock( V( sx * 0.092f, 1.60f, -0.02f ), V( sx * 0.11f, 1.45f, 0.055f ), 0.03f );
+                lock( V( sx * 0.11f, 1.45f, 0.055f ), V( sx * 0.10f, 1.28f, depth + 0.07f ), 0.024f );
+            }
+        if ( style == HairE::TOPKNOT && bareHead && lvl < 2 ) ball( 0, 1.80f, -0.015f, 0.046f, 0.042f, 0.046f, L.m_hair );
+        if ( style == HairE::BUN && ( lvl < 2 || bareHead ) ) ball( 0, bareHead ? 1.70f : 1.60f, -0.12f, 0.055f, 0.05f, 0.048f, L.m_hair );
+    }
+    else if ( !covered )
     {
         // Three cuts for each, the look's key choosing; under a hat no volume that would poke through it.
-        const int   cutNo = static_cast<int>( ( L.m_key >> 9 ) % 3 );
+        const int   cutNo = style == HairE::BOB ? 0 : static_cast<int>( ( L.m_key >> 9 ) % 3 );
+        const bool  longHair = style == HairE::STRAIGHT || ( L.m_longHair && style != HairE::BOB );
         const bool  bare = hd == HeadE::NONE;
         const float grow = bare ? ( f ? 0.02f : 0.014f ) : 0.009f, lift = bare ? 0.012f : 0.0f;
         // Hair falling down the back, to a height.
@@ -1076,20 +1343,20 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         {
             if ( lvl < 2 ) ball( 0, bare ? 1.71f : 1.60f, -0.115f, 0.055f, 0.05f, 0.048f, L.m_hair );
         };
-        if ( L.m_longHair && cutNo == 1 )
+        if ( longHair && cutNo == 1 && style != HairE::STRAIGHT )
         {
             // A ponytail.
             shell( 1.716f, 1.645f, 1.59f, grow - 0.004f, L.m_hair, lift * 0.5f );
             lathe( { { 1.40f, 0.012f, 0.012f, -0.15f }, { 1.52f, 0.038f, 0.036f, -0.145f }, { 1.66f, 0.024f, 0.028f, -0.11f } }, 0.0f,
                    L.m_hair, 7 );
         }
-        else if ( L.m_longHair )
+        else if ( longHair )
         {
             // Long and loose, with a parting or a fringe.
             shell( cutNo == 0 ? 1.71f : 1.688f, 1.615f, 1.55f, grow, L.m_hair, lift, cutNo == 0 ? 0.022f : 0.0f );
             fall( cutNo == 0 ? 1.34f : 1.40f, cutNo == 0 ? 1.12f : 1.0f );
         }
-        else if ( f && cutNo == 0 )
+        else if ( style == HairE::BOB || ( f && cutNo == 0 ) )
             shell( 1.69f, 1.555f, 1.54f, grow + 0.008f, L.m_hair, lift * 0.5f );   // a bob, to the jaw, with a fringe
         else if ( f && cutNo == 1 )
         {
@@ -1105,10 +1372,60 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         else
             shell( 1.728f, 1.655f, 1.61f, grow - 0.005f, L.m_hair, lift * 2.4f );   // short, standing up in front
         // The hair before the ears.
-        if ( lvl == 0 && !( f && !L.m_longHair && cutNo == 0 ) )
+        if ( lvl == 0 && !( f && !longHair && cutNo == 0 ) )
             for ( float sx : { -1.0f, 1.0f } )
                 cloth( V( sx * 0.097f, 1.665f, 0.052f ), V( sx * 0.099f, 1.665f, 0.018f ), V( sx * 0.098f, 1.60f, 0.022f ),
                        V( sx * 0.094f, 1.60f, 0.04f ), L.m_hair );
+    }
+    // The beard, in the hair's colour; a short one shows the skin through.
+    if ( L.m_beard != BeardE::NONE && !L.m_child && lvl < 2 )
+    {
+        const bool  shortOne = L.m_beard == BeardE::SHORT;
+        const Color bc = shortOne ? lerpColor( skin, L.m_hair, 0.62f ) : L.m_hair;
+        auto        moustache = [&]( float wide )
+        {
+            for ( float sx : { -1.0f, 1.0f } )
+                cloth( V( 0, 1.590f, 0.104f ), V( sx * wide, 1.582f, 0.092f ), V( sx * wide * 0.8f, 1.594f, 0.097f ), V( 0, 1.599f, 0.106f ), bc );
+        };
+        if ( L.m_beard == BeardE::FULL || shortOne )
+        {
+            band( 1.524f, 1.562f, -1.9f, 1.9f, shortOne ? 0.004f : 0.012f, bc );
+            for ( float sx : { -1.0f, 1.0f } ) band( 1.562f, 1.63f, sx * 1.0f, sx * 1.75f, shortOne ? 0.003f : 0.008f, bc );
+            moustache( 0.036f );
+            if ( !shortOne ) m.ball( V( 0, 1.522f, 0.062f ), V( 0.046f, 0.034f, 0.038f ), bc, 0 );
+        }
+        else if ( L.m_beard == BeardE::GOATEE )
+        {
+            m.ball( V( 0, 1.535f, 0.078f ), V( 0.027f, 0.028f, 0.022f ), bc, 0 );
+            moustache( 0.03f );
+        }
+        else
+            moustache( 0.042f );
+    }
+    // Glasses: the frames round the eyes, or dark panes.
+    if ( L.m_glasses != GlassesE::NONE && lvl < 2 )
+    {
+        const bool  dark = L.m_glasses == GlassesE::SUNGLASSES;
+        const Color frame = { 34, 30, 32, 255 };
+        const float z = 0.112f;
+        for ( float sx : { -1.0f, 1.0f } )
+        {
+            if ( dark )
+                cloth( V( sx * 0.012f, 1.634f, z ), V( sx * 0.058f, 1.634f, z - 0.008f ), V( sx * 0.058f, 1.664f, z - 0.008f ),
+                       V( sx * 0.012f, 1.664f, z ), frame );
+            else
+                for ( float y : { 1.632f, 1.666f } )
+                    cloth( V( sx * 0.012f, y, z ), V( sx * 0.058f, y, z - 0.008f ), V( sx * 0.058f, y + 0.005f, z - 0.008f ),
+                           V( sx * 0.012f, y + 0.005f, z ), frame );
+            if ( lvl == 0 )
+            {
+                if ( !dark )
+                    cloth( V( sx * 0.056f, 1.632f, z - 0.008f ), V( sx * 0.061f, 1.632f, z - 0.009f ),
+                           V( sx * 0.061f, 1.67f, z - 0.009f ), V( sx * 0.056f, 1.67f, z - 0.008f ), frame );
+                m.tube( V( sx * 0.058f, 1.66f, z - 0.008f ), V( sx * 0.101f, 1.65f, 0.004f ), 0.003f, 3, frame );
+            }
+        }
+        box( 0, 1.657f, z, 0.012f, 0.003f, 0.002f, frame );
     }
     const Color hc = L.m_headColor;
     // A brim round the head, and a crown on it.
@@ -1132,6 +1449,12 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         lathe( { { 1.718f, 0.25f, 0.23f, 0 }, { 1.732f, 0.262f, 0.2f, 0 } }, 0.0f, hc, 16 );
         crown( 1.72f, 0.106f, 0.12f, hc );
         lathe( { { 1.732f, 0.108f, 0.112f, -0.004f }, { 1.756f, 0.106f, 0.11f, -0.004f } }, 0.0f, scaleColor( hc, 0.6f ), 14, false );
+        break;
+    case HeadE::HARDHAT:
+        lathe( { { 1.70f, 0.12f, 0.128f, -0.004f }, { 1.755f, 0.105f, 0.112f, -0.006f }, { 1.79f, 0.066f, 0.07f, -0.008f },
+                 { 1.80f, 0.01f, 0.01f, -0.008f } },
+               0.0f, hc, 14 );
+        brim( 1.702f, 0.14f, hc );
         break;
     case HeadE::BOWLER:
         ball( 0, 1.745f, -0.004f, 0.112f, 0.085f, 0.116f, hc );
@@ -1185,6 +1508,98 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
         break;
     default: break;
     }
+    // Hats without a cap of their own cover the crown down to their brim.
+    float brimAt = 0.0f;
+    switch ( hd )
+    {
+    case HeadE::HAT:
+    case HeadE::STRAW:
+    case HeadE::BOWLER:
+    case HeadE::COWBOY: brimAt = 1.72f; break;
+    case HeadE::HARDHAT:
+    case HeadE::CONICAL: brimAt = 1.71f; break;
+    case HeadE::TURBAN: brimAt = 1.69f; break;
+    case HeadE::FEZ:
+    case HeadE::FLATCAP: brimAt = 1.73f; break;
+    case HeadE::BERET: brimAt = 1.74f; break;
+    default: break;
+    }
+    if ( brimAt > 0.0f ) covers.push_back( { brimAt, brimAt, brimAt, 0.0f, hc } );
+    // The skull: a round head with a soft chin.
+    {
+        std::vector<Ring> rows;
+        if ( lvl == 0 )
+        {
+            rows.assign( std::begin( head ), std::end( head ) );
+        }
+        else if ( lvl == 1 )
+            rows = { head[0], { 1.565f, 0.078f * jaw, 0.085f, 0.010f }, head[3], { 1.718f, 0.082f, 0.092f, -0.006f } };
+        else
+            rows = { { 1.548f, 0.07f * jaw, 0.075f, 0.012f }, head[4] };
+        const int     n = lvl == 0 ? 12 : lvl == 1 ? 8 : 5;
+        const Vector3 peak = V( 0.0f, lvl == 2 ? 1.755f : 1.764f, -0.01f ), chin = V( 0.0f, rows.front().m_y - 0.012f, rows.front().m_z );
+        const float   bottom = rows.front().m_y, apex = rows.back().m_y;
+        auto          angle = [&]( int i ) { return Tau * static_cast<float>( i % n ) / static_cast<float>( n ); };
+        auto          at = [&]( int i, float y )
+        {
+            size_t k = 0;
+            while ( k + 2 < rows.size() && y > rows[k + 1].m_y ) ++k;
+            const float u = clampf( ( y - rows[k].m_y ) / ( rows[k + 1].m_y - rows[k].m_y ), 0.0f, 1.0f );
+            return V( std::sin( angle( i ) ) * lerpf( rows[k].m_rx, rows[k + 1].m_rx, u ), y,
+                      lerpf( rows[k].m_z, rows[k + 1].m_z, u ) + std::cos( angle( i ) ) * lerpf( rows[k].m_rz, rows[k + 1].m_rz, u ) );
+        };
+        // Per column: skin up to `lo`, the cover's colour up to `hi`, skin again above (the crown of a bald head).
+        std::vector<float> lo( static_cast<size_t>( n ), apex ), hi( static_cast<size_t>( n ), apex );
+        std::vector<Color> col( static_cast<size_t>( n ), skin );
+        for ( int i = 0; i < n; ++i )
+        {
+            const size_t u = static_cast<size_t>( i );
+            const float  a = angle( i );
+            for ( const Cover &k : covers )
+            {
+                const float y = clampf( lineAt( k, a ) - 0.008f, bottom, apex );
+                if ( y < lo[u] ) lo[u] = y, col[u] = k.m_color;
+            }
+            // Bald: the rim behind has the hair's colour; in front the same heights, in skin, so that it ends cleanly.
+            if ( !covered && style == HairE::BALD && lo[u] > 1.60f )
+            {
+                lo[u] = 1.60f, hi[u] = 1.69f;
+                if ( std::cos( a ) < 0.35f ) col[u] = L.m_hair;
+            }
+        }
+        const size_t first = m.vertexCount();
+        for ( int i = 0; i < n; ++i )
+        {
+            const size_t u = static_cast<size_t>( i ), v = static_cast<size_t>( ( i + 1 ) % n );
+            const bool   plain = col[u].r == skin.r && col[u].g == skin.g && col[u].b == skin.b;
+            const Color  c = !covered && style == HairE::BALD && hi[u] < apex ? ( plain || ( col[v].r == skin.r && col[v].g == skin.g && col[v].b == skin.b ) ? skin : col[u] )
+                             : plain ? col[v]
+                                     : col[u];
+            const float  from[3][2] = { { bottom, bottom }, { lo[u], lo[v] }, { hi[u], hi[v] } };
+            const float  to[3][2] = { { lo[u], lo[v] }, { hi[u], hi[v] }, { apex, apex } };
+            for ( int band3 = 0; band3 < 3; ++band3 )
+                for ( size_t j = 0; j + 1 < rows.size(); ++j )
+                {
+                    const float y00 = clampf( rows[j].m_y, from[band3][0], std::max( from[band3][0], to[band3][0] ) ),
+                                y01 = clampf( rows[j + 1].m_y, from[band3][0], std::max( from[band3][0], to[band3][0] ) ),
+                                y10 = clampf( rows[j].m_y, from[band3][1], std::max( from[band3][1], to[band3][1] ) ),
+                                y11 = clampf( rows[j + 1].m_y, from[band3][1], std::max( from[band3][1], to[band3][1] ) );
+                    if ( y01 - y00 < 1e-4f && y11 - y10 < 1e-4f ) continue;
+                    m.quad( at( i, y01 ), at( i + 1, y11 ), at( i + 1, y10 ), at( i, y00 ), band3 == 1 ? c : skin );
+                }
+            m.tri( peak, at( i + 1, apex ), at( i, apex ), hi[u] >= apex && lo[u] < apex - 1e-4f ? c : skin );
+            m.tri( chin, at( i, bottom ), at( i + 1, bottom ), skin );
+        }
+        m.smoothNormals( first, 75.0f );
+    }
+    // The ears, where no hair and no flap hangs over them.
+    if ( lvl == 0 )
+    {
+        float low = 2.0f;
+        for ( const Cover &k : covers ) low = std::min( low, k.m_flank );
+        if ( low > 1.625f )
+            for ( float sx : { -1.0f, 1.0f } ) m.ball( V( sx * 0.094f, 1.622f, -0.004f ), V( 0.012f, 0.026f, 0.018f ), skinDark, 0 );
+    }
     m.scaleSince( headFirst, neck, headK, stoop );
 
     // What is carried (what rides on the head moves with it).
@@ -1217,6 +1632,46 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
                  { 2.04f, 0.075f, 0.075f, 0 } },
                0.0f, Color{ 176, 100, 62, 255 }, 12 );
         break;
+    case CarryE::CAMERA:
+        box( 0, 1.17f, depth + 0.062f, 0.052f, 0.036f, 0.024f, Color{ 34, 34, 36, 255 } );
+        ball( 0, 1.17f, depth + 0.09f, 0.022f, 0.022f, 0.02f, Color{ 90, 100, 120, 255 } );
+        for ( float sx : { -1.0f, 1.0f } )
+            m.tube( V( sx * 0.045f, 1.2f, depth + 0.062f ), V( sx * 0.075f, 1.45f, 0.06f ), 0.006f, 3, Color{ 34, 34, 36, 255 } );
+        break;
+    case CarryE::TOOL:
+        m.tube( V( armX + 0.03f, 0.95f, 0.26f ), V( armX + 0.02f, 1.75f, -0.34f ), 0.018f, lvl == 0 ? 6 : 4, Color{ 130, 98, 62, 255 } );
+        box( armX + 0.02f, 1.74f, -0.38f, 0.085f, 0.055f, 0.012f, Color{ 110, 112, 118, 255 } );
+        break;
+    case CarryE::PRAM:
+    {
+        const Color frame = { 60, 60, 66, 255 };
+        box( 0, 0.70f, 0.66f, 0.19f, 0.11f, 0.27f, acc );
+        ball( 0, 0.86f, 0.55f, 0.19f, 0.13f, 0.14f, scaleColor( acc, 0.8f ) );
+        m.tube( V( -0.19f, 1.08f, 0.24f ), V( 0.19f, 1.08f, 0.24f ), 0.013f, 4, frame );
+        for ( float sx : { -0.19f, 0.19f } )
+        {
+            m.tube( V( sx, 1.08f, 0.24f ), V( sx, 0.14f, 0.80f ), 0.012f, 3, frame );
+            m.tube( V( sx, 0.68f, 0.48f ), V( sx, 0.14f, 0.40f ), 0.012f, 3, frame );
+            for ( float z : { 0.40f, 0.80f } )
+                m.cylinder( V( sx, 0.04f, z ), 0.075f, 0.075f, 0.14f, lvl == 0 ? 8 : 5, Color{ 30, 30, 32, 255 } );
+        }
+        break;
+    }
+    case CarryE::DOG:
+    {
+        const Color coat = lifeDogCoat( static_cast<int>( ( L.m_key >> 13 ) & 3 ) );
+        const float x = handX + 0.36f;
+        if ( lvl < 2 )
+        {
+            MeshBuilder dog = lifeDog( coat, false );
+            if ( lvl == 1 ) dog = dog.simplified( 0.07f );
+            m.append( dog, V( x, 0.0f, 0.18f ), 0.0f, 1.0f );
+        }
+        else
+            box( x, 0.34f, 0.18f, 0.09f, 0.14f, 0.3f, coat );
+        m.tube( V( handX, 0.80f, handZ ), V( x, 0.52f, 0.36f ), 0.006f, 3, Color{ 150, 40, 40, 255 } );
+        break;
+    }
     case CarryE::STICK: m.tube( V( armX + 0.03f, 0.0f, 0.2f ), V( armX + 0.03f, 1.5f, 0.2f ), 0.018f, lvl == 0 ? 7 : 4, Color{ 110, 80, 52, 255 } ); break;
     default: break;
     }

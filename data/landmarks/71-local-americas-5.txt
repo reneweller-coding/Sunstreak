@@ -16,13 +16,7 @@ shape CORN_MAZE
 shape ROADRUNNER
     home USA:ARIZONA, USA:NEW MEXICO, USA:TEXAS, USA:NEVADA, USA:CALIFORNIA, MEXICO:SONORA, MEXICO:CHIHUAHUA | 0.002 0.5 5 | arid free
     # A roadrunner dashing along the verge: a long-legged streaky brown bird with a crest and a long tail held up behind.
-    blob 0 0.32 0 0.08 0.09 0.18 8A7050
-    blob 0 0.42 0.17 0.05 0.06 0.06 8A7050
-    tube 0 0.45 0.15 0 0.52 0.12 0.02 3 3A3A3A
-    tube 0 0.43 0.22 0 0.42 0.33 0.012 3 3A3A3A
-    tube 0 0.35 -0.15 0 0.5 -0.45 0.035 3 6A5A40
-    tube 0.03 0.25 0 0.03 0 0.08 0.012 3 6A6A6A
-    tube -0.03 0.25 0 -0.03 0 -0.08 0.012 3 6A6A6A
+    animal roadrunner 0 0 0 90 run scale 1.23 coat 8A7050
 
 shape ELOTES_CART
     home MEXICO, GUATEMALA, EL SALVADOR, HONDURAS | 0.004 0.5 6 | town
@@ -36,14 +30,14 @@ shape ELOTES_CART
     cyl 0.25 1.0 0.3 0.05 0.05 0.1 8 C83A2A
     tube 0 1.0 0.6 0 2.2 0.6 0.02 3 6A6A6A
     dome 0 2.2 0.6 0.8 0.3 E8C02A
-    hoop 0.47 0.3 -0.5 0.28 0.03 10 3A3A3A
-    hoop -0.47 0.3 -0.5 0.28 0.03 10 3A3A3A
+    wheel 0.47 0.3 -0.5 0.28 3A3A3A
+    wheel -0.47 0.3 -0.5 0.28 3A3A3A
 
 shape MARIACHI_BAND
     home MEXICO | 0.002 1 8 | town
     # A mariachi band on a plaza corner: musicians in black charro suits with silver buttons and wide sombreros, guitars, violins and trumpets.
 repeat 5 0 0 0.9
-person 0.3 0 -1.8 0 guitar man top jacket 1E1E1E bottom trousers 1E1E1E skin C8A080 hat straw 1E1E1E
+person 0.3 0 -1.8 0 guitar man top jacket 1E1E1E bottom trousers 1E1E1E skin C8A080 hat straw 1E1E1E uniform
 repeat 5 0 0 0.9
 cyl 0.3 1.73 -1.8 0.1 0.08 0.12 8 1E1E1E
 repeat 5 0 0 0.9
@@ -100,7 +94,7 @@ person -1.6 0 1.6 -40 watch man top shirt 2A2A3A bottom trousers 5A4A3A sash C82
 shape AMAZON_RIVER_BOAT
     home BRAZIL:AMAZONAS, BRAZIL:PARA, PERU, COLOMBIA, BOLIVIA, VENEZUELA | 0.003 35 120 | water free
     # An Amazon river boat: a white double-decker wooden riverboat crowded with hammocks slung along its open decks, blue trim and a flag at the stern.
-    box 0 0.8 0 2.5 0.8 9 F2F2EE
+    hull 0 0 0 1.875 9.36 0 1.6 0 2.5 10.35 F2F2EE
     box 0 1.65 0 2.55 0.05 9.1 2A6AC8
     box 0 2.8 -0.5 2.3 1.1 8 F2F2EE
     box 0 2.8 -0.5 2.31 0.7 7.6 2A3A4A
@@ -119,9 +113,9 @@ shape TAMALE_POT
     cyl 0 0.6 0 0.3 0.3 0.7 12 C8C8C8 shiny
     blob 0 1.6 0 0.25 0.35 0.25 E8E8E8 glass
     box 0 0.55 0 0.4 0.05 0.5 6A6A6A
-    hoop 0.45 0.3 -0.3 0.3 0.03 10 3A3A3A
-    hoop -0.45 0.3 -0.3 0.3 0.03 10 3A3A3A
-    hoop 0 0.3 0.9 0.3 0.03 10 3A3A3A
+    wheel 0.45 0.3 -0.3 0.3 3A3A3A
+    wheel -0.45 0.3 -0.3 0.3 3A3A3A
+    wheel 0 0.3 0.9 0.3 3A3A3A
     tube 0 0.3 0.9 0 1.0 0.7 0.03 3 3A3A3A
     box 0 0.8 -0.4 0.2 0.2 0.15 2A6AC8
 
@@ -148,17 +142,20 @@ shape BOILED_PEANUTS
     box -2.5 0.75 0 0.9 0.35 2.4 8A2A2A
     box -2.5 1.35 0.7 0.85 0.3 0.8 8A2A2A
     mirror
-    tube -3.45 0.38 1.5 -3.2 0.38 1.5 0.38 10 1E1E1E
+    wheel -3.325 0.38 1.5 0.38 1E1E1E
     mirror
-    tube -1.8 0.38 1.5 -1.55 0.38 1.5 0.38 10 1E1E1E
+    wheel -1.675 0.38 1.5 0.38 1E1E1E
 
 shape POUTINE_TRUCK
     home CANADA:QUEBEC, CANADA:ONTARIO, CANADA:NEW BRUNSWICK | 0.003 3 10 | country
     # A chip truck by the highway: an old van turned snack bar with a serving hatch, fries, cheese curds and gravy, picnic tables beside it.
     vehicle
-    box 0 1.4 0 1.1 1.2 3 F2F2EE
-    box 1.11 1.6 0 0.01 0.45 1.6 2A2018
-    box 1.4 1.15 0 0.3 0.03 1.6 C8C8C8
+    busbody 0 1.4 0 1.1 1.2 3 F2F2EE
+    windscreen 0 1.925 3.016 0.98 0.405 0.045
+    headlamps 0 0.48 3.016 0.748
+    taillamps 0 0.45 -3.016 0.77
+    box 1.11 1.6 0 0.0255 0.45 1.6155 2A2018
+    box 1.4 1.15 0 0.331 0.03 1.6 C8C8C8
     box 1.12 2.35 0 0.01 0.2 2.6 C82A2A
     mirror
     mirrorx
@@ -210,11 +207,7 @@ shape FLAMINGO_LAWN
     box -3 1.4 0 2.5 1.4 3.5 A8E0D8
     hip -3 2.8 0 2.7 3.7 1 0.3 E8E0D0
     repeat 3 0.5 0 0.8
-    tube 0 0 -1 0 0.5 -1 0.012 3 1E1E1E
-    repeat 3 0.5 0 0.8
-    blob 0 0.62 -1 0.06 0.08 0.12 F27AA8
-    repeat 3 0.5 0 0.8
-    tube 0 0.66 -0.9 0 0.85 -0.88 0.015 3 F27AA8
+    animal plasticflamingo 0 0 -1 90 stand scale 0.75 coat F27AA8
     repeat 12 0 0 0.6
     box 1.2 0.4 -3.3 0.02 0.4 0.04 F2F2F2
     tube 0.5 0 2.5 0.8 6 2.5 0.15 5 7A6A58
@@ -299,7 +292,7 @@ shape GAUCHO_PUESTO
     tube 2.8 0 7 2.8 1.1 7 0.06 3 8A6A48
     tube 2.8 1.0 4 2.8 1.0 7 0.04 3 8A6A48
     repeat 2 0 0 1.4
-    blob 3.6 1.2 4.8 0.28 0.35 0.65 6A3A1E
+    animal horse 3.6 0 4.8 90 stand back 1.52 coat 6A3A1E
     repeat 2 0 0 1.4
     box 3.6 1.5 4.8 0.3 0.06 0.3 3A2A1E
     halo -6 0.9 0 3 0.08 12 8A6A48
@@ -383,12 +376,9 @@ shape FRIGATEBIRDS
     home BELIZE, MEXICO:YUCATAN, ECUADOR, PANAMA, BAHAMAS, ANTIGUA AND BARBUDA, KIRIBATI, SEYCHELLES, COSTA RICA | 0.002 4 40 | coast free
     # Frigatebirds over a mangrove: black birds with long angled wings and forked tails hanging in the wind, a male puffing out his red throat on a branch.
     blob -3 1.5 0 2.5 1.5 4 2A5A3A 0.4
-    blob -2.6 3.2 0 0.15 0.18 0.35 1E1E1E
-    blob -2.4 3.1 0.15 0.18 0.2 0.18 E82A2A
+    animal frigatebird -2.6 3.02 0 0 fly scale 1.3
     repeat 5 2 1.5 -2
-    box -2 8 4 1.1 0.03 0.15 1E1E1E
-    repeat 5 2 1.5 -2
-    tri -2 8 3.9 -2 8 3.4 -1.95 8 3.2 1E1E1E
+    animal frigatebird -2 7.97 4 90 fly scale 1.3
 
 shape ANTICUCHO_GRILL
     home PERU, BOLIVIA, CHILE | 0.004 0.5 6 | town
@@ -431,9 +421,7 @@ shape SEA_TURTLES
     # Sea turtles hauling up the beach at dawn: big shells dragging tracks through the sand towards the dunes, one digging her nest.
     blob 0 0.02 0 3 0.02 6 E8D8B0
     repeat 3 1.5 0 3
-    blob -2 0.2 -3 0.45 0.2 0.6 6A5A3A
-    repeat 3 1.5 0 3
-    blob -2 0.15 -2.3 0.12 0.1 0.15 7A7A60
+    animal turtle -2 0.02 -3 90 lie coat 6A5A3A
     repeat 3 1.5 0 3
     box -2 0.03 -1 0.4 0.01 1.4 C8B890
 
@@ -451,19 +439,14 @@ shape SEA_OTTERS
     # Sea otters floating on their backs in the kelp, paws together, one cracking a shell on its chest.
     blob 0 0.02 0 4 0.02 6 3A5A3A
     repeat 5 0.8 0 1.6
-    blob -2 0.1 -3 0.18 0.1 0.45 6A4A30
-    repeat 5 0.8 0 1.6
-    blob -2 0.15 -2.55 0.1 0.1 0.1 B8A080
+    animal otter -2 0.08 -3 90 swim scale 1.3 coat 6A4A30
 
 shape BALD_EAGLE
     home USA:ALASKA, CANADA:BRITISH COLUMBIA, USA:WASHINGTON, USA:MINNESOTA, USA:WISCONSIN, USA:MAINE, CANADA:NOVA SCOTIA, USA:MONTANA, USA:IDAHO | 0.002 3 25 | country free
     # A bald eagle perched on a dead snag: dark brown body, snow-white head and tail, a hooked yellow beak watching the river.
     tube 0 0 0 0 7 0 0.3 5 9A9080
     tube 0 6 0 1 6.5 0 0.08 3 9A9080
-    blob 0.8 6.95 0 0.18 0.3 0.15 4A3020
-    blob 0.82 7.32 0.05 0.12 0.12 0.12 F2F2F2
-    tube 0.82 7.32 0.15 0.82 7.28 0.25 0.035 3 E8C02A
-    tube 0.8 6.75 -0.12 0.8 6.5 -0.25 0.06 3 F2F2F2
+    animal baldeagle 0.8 6.62 0 90 perch scale 1.3
 
 shape OSPREY_NEST_PLATFORM
     home USA, CANADA, SCOTLAND, GERMANY, SWEDEN, FINLAND | 0.002 2 25 | country free
@@ -477,25 +460,13 @@ shape OSPREY_NEST_PLATFORM
 shape COYOTE
     home USA, MEXICO, CANADA:ALBERTA, CANADA:SASKATCHEWAN | 0.002 1 15 | arid free
     # A coyote trotting along the edge of the desert road: a lean tawny-grey dog with big ears and a bushy black-tipped tail.
-    blob 0 0.5 0 0.13 0.16 0.38 A8906A
-    blob 0 0.62 0.38 0.1 0.1 0.15 A8906A
-    tube 0.05 0.7 0.36 0.05 0.85 0.34 0.03 3 A8906A
-    tube -0.05 0.7 0.36 -0.05 0.85 0.34 0.03 3 A8906A
-    tube 0 0.45 -0.35 0 0.3 -0.7 0.07 5 A8906A
-    mirror
-    mirrorx
-    tube 0.07 0.35 0.25 0.07 0 0.25 0.03 3 A8906A
+    animal coyote 0 0 0 90 walk coat A8906A
 
 shape RACCOON
     home USA, CANADA | 0.002 0.5 8 | country free
     # A raccoon on the lid of a trash can at the end of a driveway: a grey bandit with a black mask and a ringed tail.
     cyl 0 0 0 0.3 0.28 0.9 12 6A6A6A
-    blob 0 1.08 0 0.18 0.18 0.25 8A8680
-    blob 0 1.18 0.25 0.1 0.1 0.1 8A8680
-    box 0.0 1.2 0.32 0.09 0.03 0.03 1E1E1E
-    tube 0 1.0 -0.2 0 0.85 -0.5 0.05 4 8A8680
-    repeat 3 0 -0.08 -0.08
-    halo 0 0.95 -0.3 0.05 0.02 6 2A2A2A
+    animal raccoon 0 0.9 0 90 sit scale 0.79 coat 8A8680
 
 shape TRAPICHE_OX_MILL
     home CAPE VERDE, COLOMBIA, PERU, ECUADOR, BRAZIL, PARAGUAY | 0.003 3 20 | country
@@ -503,8 +474,7 @@ shape TRAPICHE_OX_MILL
     cyl 0 0 0 0.5 0.5 1.4 10 8A6A48
     part turn 0 0 0 0 1 0 2
     tube 0 1.2 0 3 1.2 0 0.08 4 8A6A48
-    blob 3 0.9 0 0.3 0.4 0.75 E8E0D0
-    blob 3 1.1 0.75 0.12 0.15 0.25 E8E0D0
+    animal ox 3 0 0 90 walk coat E8E0D0
     end
     halo 0 0.02 0 3 0.15 16 7A6A4A
     cyl -2 0 2 0.6 0.5 0.8 12 3A3A3A

@@ -407,6 +407,8 @@ struct PersonSpec
     bool        m_child = false;       ///< a child
     bool        m_old = false;         ///< old
     bool        m_longHair = false;    ///< long hair
+    bool        m_uniform = false;     ///< one of a group dressed alike (monks, a band, a team)
+    int         m_copy = 0;            ///< how many dressed by the same words came before them in the shape
     Color       m_skin{ 0, 0, 0, 0 };     ///< the skin
     Color       m_hair{ 0, 0, 0, 0 };     ///< the hair
     Color       m_topColor{ 0, 0, 0, 0 };   ///< the upper body or the whole garment

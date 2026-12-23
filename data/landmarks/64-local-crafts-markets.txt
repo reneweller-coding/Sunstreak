@@ -19,7 +19,7 @@ shape FUL_CART
     # A ful cart at dawn: a hand cart with a great round-bellied copper pot of simmering beans, bread and pickles laid out, customers standing to eat.
     box 0 0.8 0 0.5 0.08 1 2A8A6A
     mirrorx
-    hoop 0.55 0.4 -0.4 0.4 0.04 10 3A3A3A
+    wheel 0.55 0.4 -0.4 0.4 3A3A3A
     blob 0 1.2 0.3 0.3 0.4 0.3 B8803A shiny
     cyl 0 1.55 0.3 0.1 0.12 0.2 8 B8803A shiny
     box 0 0.9 -0.5 0.35 0.05 0.3 C8A060

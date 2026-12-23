@@ -4,64 +4,25 @@ shape JEEPNEY
     home PHILIPPINES | 0.008 2 20 | town pastel
     # A jeepney: a stretched army jeep turned bus, chrome horses on the bonnet, painted all over, its name across the top of the windscreen.
     vehicle
-    box 0 1.0 3.0 0.8 0.35 0.9 D8D8D8 shiny
-    box 0 0.9 3.91 0.6 0.3 0.01 C8C8C8 shiny
-    blob 0 1.5 3.4 0.05 0.15 0.15 D8D8D8 shiny
-    blob 0 1.5 3.0 0.05 0.13 0.13 D8D8D8 shiny
-    box 0 1.6 2.1 0.8 0.3 0.02 2A3A4A glass
-    box 0 1.5 -1 0.95 0.8 3.1 A
-    box 0 2.35 -0.8 1.05 0.05 3.4 D8D8D8 shiny
-    box 0.96 1.4 -1 0.01 0.12 3 F2C21E
-    box 0.96 1.1 -1 0.01 0.08 3 C82A2A
-    box 0.96 1.85 -1 0.01 0.25 2.8 2A2A2A
-    box 0 2.2 2.1 0.7 0.12 0.01 F2F2F2
-    tube 0.9 2.4 2.0 0.9 3.0 2.0 0.01 3 C8C8C8
-    mirrorx
-    tube 0.75 0.42 2.9 0.97 0.42 2.9 0.42 10 1E1E1E
-    mirrorx
-    tube 0.75 0.42 -2.6 0.97 0.42 -2.6 0.42 10 1E1E1E
+    car 0 0 0 0 jeepney A
 
 shape THAI_TUK_TUK
     home THAILAND, LAOS, CAMBODIA | 0.008 1 12 | town
     # A tuk-tuk: a three-wheeled taxi with a bench under a bright canopy with a yellow fringe, chrome rails, the driver perched in front.
     vehicle
-    tube -0.05 0.25 1.2 0.05 0.25 1.2 0.25 10 1E1E1E
-    box 0 0.6 0.9 0.3 0.25 0.35 2A6AC8
-    box 0 1.3 1.05 0.35 0.3 0.02 2A3A4A glass
 person 0 0.3 0.75 90 sit man seat 0.4 top shirt E8E0D0 bottom trousers 3A3A3A hand 0.15 1.1 1.1 hand -0.15 1.1 1.1
-    box 0 0.4 -0.3 0.75 0.06 0.8 2A6AC8
-    box 0 0.7 -0.5 0.7 0.12 0.5 C82A2A
-    box 0 1.0 -0.95 0.7 0.3 0.05 C82A2A
-    box 0 1.85 0 0.8 0.06 1.2 2A6AC8
-    box 0.81 1.75 0 0.01 0.1 1.2 F2C21E
-    mirror
-    mirrorx
-    tube 0.75 0.4 0.8 0.75 1.85 0.8 0.02 3 C8C8C8
-    mirrorx
-    tube 0.65 0.25 -0.5 0.75 0.25 -0.5 0.25 10 1E1E1E
+    car 0 0 0 0 tuktuk 2A6AC8 C82A2A
 
 shape SONGTHAEW
     home THAILAND, LAOS | 0.006 2 20 | town
     # A songthaew: a red pickup with a roof over its bed and two benches facing each other, a shared taxi waiting for passengers.
     vehicle
-    box 0 1.15 1.8 0.9 0.55 0.9 C82A2A
-    box 0 0.85 3.0 0.85 0.25 0.5 C82A2A
-    box 0 1.4 2.71 0.8 0.25 0.01 2A3A4A glass
-    box 0 0.6 -1.1 0.9 0.05 1.8 3A3A3A
+    car 0 0 0 0 pickup C82A2A
+    box 0 2.2 -1.2 0.98 0.06 1.2 C82A2A
     mirrorx
-    box 0.9 0.85 -1.1 0.04 0.25 1.8 C82A2A
+    tube 0.9 1.2 -0.4 0.9 2.2 -0.4 0.03 3 C8C8C8
     mirrorx
-    box 0.6 0.95 -1.1 0.25 0.05 1.7 3A3A3A
-    box 0 2.2 -1.1 0.95 0.06 1.9 C82A2A
-    mirrorx
-    tube 0.9 1.1 0.7 0.9 2.2 0.7 0.03 3 C8C8C8
-    mirrorx
-    tube 0.9 1.1 -2.9 0.9 2.2 -2.9 0.03 3 C8C8C8
-    box 0 0.35 -3.0 0.5 0.04 0.2 8A8A8A
-    mirrorx
-    tube 0.75 0.4 2.6 0.92 0.4 2.6 0.4 10 1E1E1E
-    mirrorx
-    tube 0.75 0.4 -2.0 0.92 0.4 -2.0 0.4 10 1E1E1E
+    tube 0.9 1.2 -2.2 0.9 2.2 -2.2 0.03 3 C8C8C8
 
 shape NON_LA_FARMERS
     home VIETNAM, CAMBODIA, LAOS | 0.008 6 40 | country
@@ -77,15 +38,15 @@ person 0.5 0 -1.6 90 bend top shirt 3A5A8A bottom trousers 3A3A3A hat conical E8
 shape FLOATING_MARKET
     home THAILAND, VIETNAM:CAN THO, INDONESIA:EAST KALIMANTAN | 0.006 20 90 | water free
     # A floating market: narrow wooden boats laden with fruit and vegetables, their paddlers in wide hats, one boat cooking noodles.
-    tbox 0 -0.15 -4 0.4 2.5 0 0.3 -4 0.6 3 5A3A22
+    hull 0 -0.15 -4 0.4 2.5 0 0.3 -4 0.6 3 5A3A22
     blob 0 0.45 -4.5 0.4 0.2 0.8 F2C21E 0.6
     blob 0 0.45 -3.2 0.35 0.2 0.5 6AAA3A 0.6
 person 0 0.1 -6.2 90 cross woman top shirt 3A5A8A bottom trousers 2A2A3A hat conical E8D8A0 hand 0.3 0.5 -5.8 hand -0.3 0.5 -5.8
 person 1.5 0.1 -2.2 90 cross woman top shirt 8A3A5A bottom trousers 2A2A3A hat conical E8D8A0 hand 1.8 0.5 -1.8 hand 1.2 0.5 -1.8
 person -1 0.1 2.2 90 cross woman top shirt 3A6A4A bottom trousers 2A2A3A hat conical E8D8A0 hand -0.7 0.5 2.6 hand -1.3 0.5 2.6
-    tbox 1.5 -0.15 0 0.4 2.5 1.5 0.3 0 0.6 3 4A3A28
+    hull 1.5 -0.15 0 0.4 2.5 1.5 0.3 0 0.6 3 4A3A28
     blob 1.5 0.45 0.5 0.4 0.2 0.9 E8501E 0.6
-    tbox -1 -0.15 4 0.4 2.5 -1 0.3 4 0.6 3 5A3A22
+    hull -1 -0.15 4 0.4 2.5 -1 0.3 4 0.6 3 5A3A22
     cyl -1 0.3 4.5 0.25 0.25 0.3 8 8A8A8A shiny
     blob -1 0.9 4.5 0.25 0.3 0.25 E8EEF0 glass
 
@@ -150,14 +111,8 @@ shape PROBOSCIS_MONKEYS
     tube 0 4.5 0 2.4 6 0.8 0.15 5 6A5A48
     tube 0 4.8 0 -2 6.4 -1.2 0.15 5 6A5A48
     blob 0 8.5 0 3.5 2 3.5 3A6A2A 0.3
-    blob 2 5.8 0.8 0.25 0.35 0.22 C8784A
-    blob 2.05 6.25 0.85 0.13 0.13 0.13 C8784A
-    blob 2.18 6.2 0.85 0.06 0.1 0.05 E8A07A
-    tube 2 5.5 0.8 2.1 5.0 0.9 0.05 4 F2E8D8
-    tube 2 5.5 0.8 1.9 4.3 0.8 0.04 3 C8A078
-    blob -1.6 6.2 -1.0 0.22 0.3 0.2 C8784A
-    blob -1.55 6.6 -0.95 0.12 0.12 0.12 C8784A
-    tube -1.6 5.95 -1.0 -1.7 5.3 -1.1 0.04 3 C8A078
+    animal proboscis 2 5.45 0.8 90 sit scale 0.77 coat C8784A
+    animal proboscis -1.6 5.9 -1 90 sit scale 0.75 coat C8784A
 
 shape HORNBILLS
     home MALAYSIA, INDONESIA, THAILAND, MYANMAR, INDIA:KERALA, INDIA:ASSAM, INDIA:NAGALAND, PHILIPPINES, BRUNEI | 0.004 4 30 | country free
@@ -199,7 +154,7 @@ shape SAFFRON_MONKS
     home THAILAND, LAOS, MYANMAR, CAMBODIA, SRI LANKA | 0.004 2 15 | town
     # Monks on the morning alms round: a line of barefoot figures in saffron robes, each carrying a covered bowl.
 repeat 5 0 0 1.1
-person 0 0 -2.2 90 hold man full monk E8902A skin B8885A hat shaved 8A6A50 shoe B8885A hand 0.12 1.02 -2.02 hand 0.24 1.02 -2.02
+person 0 0 -2.2 90 hold man full monk E8902A skin B8885A hat shaved 8A6A50 shoe B8885A hand 0.12 1.02 -2.02 hand 0.24 1.02 -2.02 uniform
     repeat 5 0 0 1.1
     blob 0.18 1.0 -2.1 0.1 0.08 0.1 2A2A2A
 
@@ -263,7 +218,7 @@ shape SATAY_CART
 person -0.85 0 0 0 stoop man top tshirt E8E8E8 bottom trousers 3A3A4A apron 2A8A6A hand 0.45 1.2 -0.3
     box 0 0.8 0 0.5 0.3 1.0 2A8A6A
     mirrorx
-    hoop 0.55 0.35 -0.6 0.35 0.04 10 3A3A3A
+    wheel 0.55 0.35 -0.6 0.35 3A3A3A
     box 0.6 1.0 0 0.15 0.15 0.8 3A3A3A
     box 0.6 1.16 0 0.12 0.01 0.75 E8501E glow
     repeat 10 0 0 0.15

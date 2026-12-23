@@ -4,40 +4,19 @@ shape AUTO_RICKSHAW
     home INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL, INDONESIA:JAKARTA, EGYPT, NIGERIA, ETHIOPIA, KENYA, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR, PERU, SUDAN | 0.008 1 12 | town
     # An auto rickshaw: a three-wheeled scooter cab, green below with a yellow canopy, the driver up front.
     vehicle
-    tbox 0 0.35 0 0.65 1.0 0 1.1 0 0.62 0.9 3A8A3A
-    blob 0 1.45 -0.1 0.68 0.6 1.0 F2C21E
-    box 0 1.45 0.88 0.5 0.3 0.02 2A3A4A glass
-    tube -0.05 0.25 1.0 0.05 0.25 1.0 0.25 10 1E1E1E
-    mirrorx
-    tube 0.6 0.25 -0.6 0.7 0.25 -0.6 0.25 10 1E1E1E
 person 0 0.45 0.45 90 sit man seat 0.3 top shirt E8E0D0 bottom trousers 4A4A4A hand 0.15 1.15 0.85 hand -0.15 1.15 0.85
+    car 0 0 0 0 tuktuk 3A8A3A F2C21E
 
 shape PAINTED_GOODS_TRUCK
     home INDIA, PAKISTAN, NEPAL, AFGHANISTAN, BANGLADESH | 0.006 3 25
     # A painted goods truck: a snub-nosed cab in bright colours with a carved crown over the windscreen, the load under a blue tarpaulin, words painted across the tailboard.
     vehicle
-    box 0 1.6 3.2 1.15 1.0 0.9 F2A21E
-    box 0 2.1 4.11 1.0 0.35 0.01 2A3A4A glass
-    tbox 0 2.6 3.6 1.1 0.5 0 3.3 3.9 0.9 0.4 C82A2A
-    box 0 0.7 4.15 1.15 0.15 0.05 2A2A2A
-    box 0 1.6 -1.2 1.25 0.9 3.4 E8C02A
-    box 1.26 1.6 -1.2 0.01 0.6 3.2 2A6AC8
-    repeat 4 0 0 1.6
-    blob 1.27 1.6 -3.6 0.02 0.25 0.25 E8502A
-    blob 0 2.6 -1.2 1.2 0.6 3.3 3A6AC8 0.3
-    box 0 1.6 -4.61 1.2 0.8 0.01 F2C21E
-    box 0 1.3 -4.62 0.9 0.12 0.01 1E1E1E
-    mirrorx
-    tube 1.0 0.5 3.0 1.25 0.5 3.0 0.5 10 1E1E1E
-    mirrorx
-    tube 1.0 0.5 -2.8 1.25 0.5 -2.8 0.5 10 1E1E1E
-    mirrorx
-    tube 1.0 0.5 -3.9 1.25 0.5 -3.9 0.5 10 1E1E1E
+    car 0 0 0 0 decotruck F2A21E
 
 shape KETTUVALLAM
     home INDIA:KERALA | 0.008 30 110 | water free
     # A Kerala houseboat: a long dark wooden rice barge under a vaulted roof of woven palm thatch, an open front deck with chairs.
-    tbox 0 -0.3 0 0.8 7 0 0.6 0 1.6 8 4A3A28
+    hull 0 -0.3 0 0.8 7 0 0.6 0 1.6 8 4A3A28
     tube 0 0.9 -6.5 0 0.9 5 1.8 10 C8A060
     box 0 0.65 6.2 1.2 0.05 1.2 8A6A48
     repeat 2 0 0 0.9
@@ -80,49 +59,25 @@ shape AYYANAR_HORSES
     repeat 3 0 0 3.5
     box 0 0.2 -3.5 1.6 0.2 0.8 B85A3A
     repeat 3 0 0 3.5
-    blob 0 2.2 -3.5 1.3 0.6 0.5 F2EEE2
+    animal horse 0 0.4 -3.5 90 stand scale 2 statue F2EEE2
     repeat 3 0 0 3.5
     blob 0 2.75 -3.5 0.5 0.15 0.52 C82A2A
-    repeat 3 0 0 3.5
-    tube 1 2.5 -3.5 1.5 3.6 -3.5 0.3 6 F2EEE2
-    repeat 3 0 0 3.5
-    blob 1.8 3.7 -3.5 0.5 0.3 0.25 F2EEE2
-    repeat 3 0 0 3.5
-    tube 0.8 1.8 -3.2 0.8 0.4 -3.2 0.15 6 F2EEE2
-    repeat 3 0 0 3.5
-    tube 0.8 1.8 -3.8 0.8 0.4 -3.8 0.15 6 F2EEE2
-    repeat 3 0 0 3.5
-    tube -0.8 1.8 -3.2 -0.8 0.4 -3.2 0.15 6 F2EEE2
-    repeat 3 0 0 3.5
-    tube -0.8 1.8 -3.8 -0.8 0.4 -3.8 0.15 6 F2EEE2
 
 shape PAINTED_HORN_BULLOCK_CART
     home INDIA, PAKISTAN, BANGLADESH, NEPAL, SRI LANKA | 0.004 3 25 | country
     # A bullock cart: two white zebu bulls with painted horns under a wooden yoke, big wooden wheels, a load of hay piled high.
     repeat 2 0.9 0 0
-    blob -0.45 1.0 1.8 0.3 0.4 0.8 E8E4DC
-    repeat 2 0.9 0 0
-    blob -0.45 1.45 2.3 0.2 0.2 0.25 E8E4DC
-    repeat 2 0.9 0 0
-    blob -0.45 1.1 2.75 0.17 0.2 0.3 E8E4DC
+    animal zebu -0.45 0 1.8 90 walk scale 0.8 coat E8E4DC
     repeat 2 0.9 0 0
     tube -0.5 1.3 2.65 -0.6 1.7 2.55 0.04 3 C82A2A
     repeat 2 0.9 0 0
     tube -0.4 1.3 2.65 -0.3 1.7 2.55 0.04 3 2A6AC8
-    repeat 2 0.9 0 0
-    tube -0.3 0.7 2.3 -0.3 0 2.3 0.07 4 E8E4DC
-    repeat 2 0.9 0 0
-    tube -0.6 0.7 2.3 -0.6 0 2.3 0.07 4 E8E4DC
-    repeat 2 0.9 0 0
-    tube -0.3 0.7 1.3 -0.3 0 1.3 0.07 4 E8E4DC
-    repeat 2 0.9 0 0
-    tube -0.6 0.7 1.3 -0.6 0 1.3 0.07 4 E8E4DC
     box 0 1.45 2.5 0.95 0.06 0.06 8A6A48
     tube 0 1.3 2.5 0 1.0 -0.4 0.05 4 8A6A48
     box 0 1.0 -1.5 0.9 0.08 1.2 8A6A48
     blob 0 1.7 -1.5 1.0 0.65 1.3 C8B060 0.4
     mirrorx
-    hoop 1.0 0.8 -1.5 0.8 0.07 12 6A4A30
+    wheel 1.0 0.8 -1.5 0.8 6A4A30
 
 shape BLACKBUCK
     home INDIA:RAJASTHAN, INDIA:GUJARAT, INDIA:HARYANA, INDIA:PUNJAB, INDIA:MADHYA PRADESH, INDIA:MAHARASHTRA, INDIA:ANDHRA PRADESH, INDIA:KARNATAKA, PAKISTAN | 0.006 6 60 | country free
@@ -156,34 +111,13 @@ shape BLACKBUCK
 shape NILGAI
     home INDIA:RAJASTHAN, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:MADHYA PRADESH, INDIA:GUJARAT, INDIA:BIHAR, INDIA:PUNJAB, NEPAL | 0.004 6 50 | country free
     # A nilgai bull in the fields: a big blue-grey antelope, high at the shoulder, with a dark beard tuft and short horns.
-    blob 0 1.2 0 0.3 0.38 0.75 6A7080
-    tube 0 1.4 0.55 0 1.75 0.8 0.11 5 6A7080
-    blob 0 1.75 0.95 0.1 0.12 0.22 6A7080
-    tube 0.04 1.85 0.9 0.05 2.05 0.85 0.025 3 1E1E1E
-    tube -0.04 1.85 0.9 -0.05 2.05 0.85 0.025 3 1E1E1E
-    blob 0 1.35 0.75 0.04 0.12 0.04 1E1E1E
-    mirror
-    mirrorx
-    tube 0.17 0.95 0.5 0.17 0 0.5 0.06 4 E8E4DC
-    blob 1.5 1.1 2 0.25 0.32 0.65 B8885A
-    tube 1.5 1.25 2.5 1.5 1.6 2.75 0.09 5 B8885A
-    blob 1.5 1.6 2.9 0.09 0.1 0.2 B8885A
-    tube 1.65 0.85 2.45 1.65 0 2.45 0.05 4 B8885A
-    tube 1.35 0.85 2.45 1.35 0 2.45 0.05 4 B8885A
-    tube 1.65 0.85 1.55 1.65 0 1.55 0.05 4 B8885A
-    tube 1.35 0.85 1.55 1.35 0 1.55 0.05 4 B8885A
+    animal nilgai 0 0 0 90 stand scale 1.18 coat 6A7080
+    animal nilgai 1.5 0 2 90 graze coat B8885A
 
 shape TEMPLE_ELEPHANT
     home INDIA:KERALA, INDIA:KARNATAKA, INDIA:TAMIL NADU | 0.002 4 30 | free
     # A temple elephant in festival dress: a golden caparison over its forehead, riders on its back holding up a red parasol.
-    blob 0 2.0 0 0.9 1.0 1.6 5A5450
-    blob 0 2.3 1.6 0.6 0.7 0.6 5A5450
-    tube 0 2 2.1 0 0.6 2.4 0.15 6 5A5450
-    mirrorx
-    blob 0.55 2.4 1.4 0.1 0.5 0.4 5A5450
-    mirror
-    mirrorx
-    cyl 0.5 0 0.9 0.28 0.28 1.4 8 5A5450
+    animal elephant 0 0 0 90 stand back 3.0 coat 5A5450
     blob 0 2.45 2.05 0.45 0.65 0.12 D8A830 shiny
     blob 0 3.05 -0.2 0.95 0.08 1.0 C82A2A
 person 0 0 -0.2 90 ride man seat 3.05 top shirt F2F2F2 bottom wrap E8902A hat turban C82A2A hand 0 3.6 0.6
@@ -195,37 +129,14 @@ shape TIGER_IN_GRASS
     # A tiger stepping out of the tall grass: orange with black stripes, a white muzzle, its long tail curled up at the tip.
     repeat 8 0 0 0.8
     blob -1.4 1.0 -3 0.3 1.0 0.4 B8A860 0.5
-    blob 0 0.75 0 0.3 0.32 0.85 E8802A
-    box 0 0.78 -0.6 0.22 0.2 0.03 1E1E1E
-    box 0 0.8 -0.3 0.29 0.27 0.03 1E1E1E
-    box 0 0.8 0 0.31 0.3 0.03 1E1E1E
-    box 0 0.8 0.3 0.29 0.27 0.03 1E1E1E
-    blob 0 0.9 0.95 0.22 0.22 0.22 E8802A
-    blob 0 0.82 1.12 0.12 0.1 0.1 F2F2EE
-    mirrorx
-    blob 0.13 1.1 0.92 0.05 0.06 0.04 1E1E1E
-    mirror
-    mirrorx
-    tube 0.17 0.5 0.55 0.17 0 0.6 0.08 4 E8802A
-    tube 0 0.8 -0.8 0 0.45 -1.4 0.05 4 E8802A
-    tube 0 0.45 -1.4 0 0.7 -1.75 0.05 4 1E1E1E
+    animal tiger 0 0 0 90 walk scale 0.88
 
 shape SARUS_CRANES
     home INDIA:UTTAR PRADESH, INDIA:GUJARAT, INDIA:RAJASTHAN, INDIA:HARYANA, INDIA:BIHAR, INDIA:MADHYA PRADESH, NEPAL, CAMBODIA, VIETNAM, MYANMAR | 0.004 6 40 | country free
     # A pair of sarus cranes in a wet field: the tallest flying birds, grey with long legs and bare red heads.
     box 0 0.02 0 2.5 0.02 3 4A6A5A water
     repeat 2 0.8 0 1.4
-    blob -0.4 1.2 -0.7 0.18 0.22 0.4 9AA0A8
-    repeat 2 0.8 0 1.4
-    tube -0.33 1.0 -0.7 -0.33 0 -0.7 0.025 3 C88A7A
-    repeat 2 0.8 0 1.4
-    tube -0.47 1.0 -0.7 -0.47 0 -0.7 0.025 3 C88A7A
-    repeat 2 0.8 0 1.4
-    tube -0.4 1.3 -0.4 -0.4 1.8 -0.3 0.04 4 9AA0A8
-    repeat 2 0.8 0 1.4
-    blob -0.4 1.82 -0.22 0.06 0.07 0.1 C83A2A
-    repeat 2 0.8 0 1.4
-    tube -0.4 1.8 -0.14 -0.4 1.75 0.05 0.02 3 4A4A40
+    animal saruscrane -0.4 0 -0.7 90 stand scale 1.3
 
 shape STRAW_STACKS
     home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:BIHAR, INDIA:RAJASTHAN, PAKISTAN, NEPAL, BANGLADESH | 0.008 6 50 | country free
@@ -271,21 +182,16 @@ shape TRACTOR_TROLLEY
     home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:RAJASTHAN, INDIA:MADHYA PRADESH, INDIA:BIHAR, INDIA:MAHARASHTRA, PAKISTAN | 0.006 3 30
     # A tractor with its trolley: a red tractor with big rear wheels pulling a high-sided blue trailer heaped with sugar cane.
     vehicle
-    box 0 1.1 4 0.45 0.4 0.8 C82A2A
-    box 0 1.3 2.9 0.35 0.2 0.35 1E1E1E
-    mirrorx
-    tube 0.45 0.4 4.4 0.65 0.4 4.4 0.4 10 1E1E1E
-    mirrorx
-    tube 0.65 0.75 2.8 1.0 0.75 2.8 0.75 12 1E1E1E
-    mirrorx
     quad 0.6 1.6 2.0 0.6 1.6 3.6 1.05 1.6 3.6 1.05 1.6 2.0 C82A2A
     tube 0 1.4 3.3 0 1.9 3.5 0.03 3 3A3A3A
 person 0 0 2.9 90 sit man seat 1.3 top shirt F2F2F2 bottom trousers 3A3A4A hat turban E8902A hand 0.08 1.85 3.45 hand -0.08 1.85 3.45
     tube 0 0.6 2.3 0 0.6 0.4 0.06 4 3A3A3A
-    box 0 1.3 -1.5 1.2 0.6 2 6A8AC8
+    busbody 0 1.3 -1.5 1.2 0.6 2 6A8AC8
+    taillamps 0 0.92 -3.516 0.84
     blob 0 2.2 -1.5 1.1 0.5 2 8AA050 0.4
     mirrorx
     tube 1.0 0.5 -1.5 1.25 0.5 -1.5 0.5 10 1E1E1E
+    car 0 0 3.4 0 tractor C82A2A
 
 shape PEEPAL_PLATFORM
     home INDIA, NEPAL, SRI LANKA, BANGLADESH | 0.006 4 30 | free
@@ -308,7 +214,7 @@ shape TEMPLE_CAR
     box 0 3.4 0 1.9 0.4 2.4 6A4A30
     mirror
     mirrorx
-    tube 2.3 1.0 2 2.6 1.0 2 1.0 12 4A3A28
+    wheel 2.45 1 2 1 4A3A28
     tbox 0 3.8 0 1.8 2.2 0 9 0 0.4 0.5 C82A2A
     tbox 0 5 0 1.55 1.9 0 5.6 0 1.45 1.75 F2F2EE
     tbox 0 7 0 1.0 1.2 0 7.6 0 0.9 1.1 F2F2EE
@@ -335,7 +241,7 @@ shape MOUNTAIN_TOY_TRAIN
     box 0.4 0.03 0 0.03 0.03 10 8A8A8A
     repeat 20 0 0 1
     box 0 0.01 -9.5 0.6 0.02 0.1 5A4A38
-    box 0 1.0 6 0.7 0.5 1.4 2A4A8A
+    busbody 0 1.0 6 0.7 0.5 1.4 2A4A8A
     box 0 1.4 4.3 0.75 0.75 0.5 2A4A8A
     box 0 2.2 4.3 0.8 0.05 0.6 1E1E1E
     cyl 0 1.5 7 0.15 0.18 0.6 8 1E1E1E
@@ -343,10 +249,10 @@ shape MOUNTAIN_TOY_TRAIN
     tube 0.45 0.3 6.5 0.55 0.3 6.5 0.3 8 2A2A2A
     mirrorx
     tube 0.45 0.3 5.3 0.55 0.3 5.3 0.3 8 2A2A2A
-    box 0 1.2 1.5 0.75 0.8 1.8 2A4A8A
-    box 0 1.2 -2.5 0.75 0.8 1.8 2A4A8A
-    box 0.76 1.4 1.5 0.01 0.3 1.5 2A3A4A glass
-    box 0.76 1.4 -2.5 0.01 0.3 1.5 2A3A4A glass
+    busbody 0 1.2 1.5 0.75 0.8 1.8 2A4A8A
+    busbody 0 1.2 -2.5 0.75 0.8 1.8 2A4A8A
+    box 0.76 1.4 1.5 0.0255 0.3 1.5 2A3A4A glass
+    box 0.76 1.4 -2.5 0.0255 0.3 1.5 2A3A4A glass
     box 0 2.05 1.5 0.8 0.05 1.9 E8E0C8
     box 0 2.05 -2.5 0.8 0.05 1.9 E8E0C8
     mirrorx
@@ -413,10 +319,12 @@ shape RIVER_GHAT_STEPS
 shape KOLKATA_TRAM
     home INDIA:WEST BENGAL | 0.006 2 15 | town
     # A Kolkata tram: an old single-deck car in cream and blue, its trolley pole up to the wire, the rails set in the street.
-    box 0 1.6 0 1.1 1.1 5 E8E0C8
+    busbody 0 1.6 0 1.1 1.1 4.9845 E8E0C8
+    headlamps 0 0.78 5.016 0.748
+    taillamps 0 0.72 -5.016 0.77
     box 0 0.8 0 1.11 0.3 5 2A6AC8
-    box 1.11 1.8 0 0.01 0.4 4.6 2A3A4A glass
-    box 0 1.8 5.01 0.9 0.45 0.01 2A3A4A glass
+    box 1.11 1.8 0 0.0255 0.4 4.6 2A3A4A glass
+    box 0 1.8 5.01 0.9 0.45 0.041 2A3A4A glass
     box 0 2.75 0 1.0 0.05 4.8 6A6A6A
     tube 0 2.8 -2 0 4.3 1 0.03 3 3A3A3A
     tube 0 4.3 -10 0 4.3 10 0.01 3 3A3A3A
@@ -427,12 +335,14 @@ shape MUMBAI_DOUBLE_DECKER
     home INDIA:MAHARASHTRA | 0.006 2 15 | town
     # A red double-decker bus: two decks of windows, a cream band between them, the destination board lit at the front.
     vehicle
-    box 0 2.4 0 1.25 2.0 5 C82A2A
-    box 1.26 1.6 -0.3 0.01 0.4 4.5 2A3A4A glass
-    box 1.26 3.4 0 0.01 0.4 4.8 2A3A4A glass
-    box 1.26 2.55 0 0.01 0.08 5 F2E8C8
-    box 0 1.8 5.01 1.1 0.5 0.01 2A3A4A glass
-    box 0 3.4 5.01 1.1 0.4 0.01 2A3A4A glass
+    busbody 0 2.4 0 1.25 2.0 5 C82A2A
+    headlamps 0 0.68 5.016 0.85
+    taillamps 0 0.62 -5.016 0.875
+    box 1.26 1.6 -0.3 0.0255 0.4 4.5 2A3A4A glass
+    box 1.26 3.4 0 0.0255 0.4 4.8 2A3A4A glass
+    box 1.26 2.55 0 0.0255 0.08 5 F2E8C8
+    box 0 1.8 5.01 1.1 0.5 0.0255 2A3A4A glass
+    box 0 3.4 5.01 1.1 0.4 0.0255 2A3A4A glass
     box 0 4.1 5.02 0.8 0.15 0.01 F2E8A0 glow
     mirrorx
     tube 1.0 0.5 3.6 1.26 0.5 3.6 0.5 10 1E1E1E
@@ -492,7 +402,7 @@ shape TRAFFIC_POLICE_PODIUM
     halo 0 0.3 0 0.81 0.08 10 C82A2A
     tube 0 0.6 0 0 2.7 0 0.04 3 8A8A8A
     spire 0 2.4 0 1.2 0.4 8 C82A2A
-person 0 0.6 0 0 wave man top shirt C8A870 bottom trousers C8A870 sash 3A2A1E hat cap C8A870
+person 0 0.6 0 0 wave man top shirt C8A870 bottom trousers C8A870 sash 3A2A1E hat cap C8A870 uniform
 
 shape STREET_CRICKET
     home INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL | 0.006 3 30 | town
@@ -552,7 +462,7 @@ shape CANE_JUICE_CART
     # A sugar cane juice cart: a hand cart with an iron press and its big flywheel, glasses in a row, a bundle of cane leaning beside.
     box 0 0.9 0 0.6 0.08 1.1 6A8AC8
     mirrorx
-    hoop 0.65 0.4 -0.5 0.4 0.04 10 3A3A3A
+    wheel 0.65 0.4 -0.5 0.4 3A3A3A
     box 0 1.3 0.4 0.3 0.3 0.25 3A3A3A
     part turn 0.35 1.6 0.4 1 0 0 45
     hoop 0.35 1.6 0.4 0.5 0.06 12 3A3A3A
@@ -588,12 +498,4 @@ shape PADDY_WITH_EGRETS
     repeat 9 0 0 1.2
     box 0 0.2 -4.8 4.6 0.18 0.12 6AAA3A
     repeat 3 1.2 0 -1.5
-    blob 1 0.6 1.5 0.08 0.12 0.15 F2F2F2
-    repeat 3 1.2 0 -1.5
-    tube 1 0.65 1.6 1 0.9 1.7 0.025 3 F2F2F2
-    repeat 3 1.2 0 -1.5
-    blob 1 0.92 1.75 0.03 0.03 0.06 F2F2F2
-    repeat 3 1.2 0 -1.5
-    tube 1 0.92 1.8 1 0.9 1.92 0.012 3 E8C02A
-    repeat 3 1.2 0 -1.5
-    tube 1 0.5 1.5 1 0 1.5 0.015 3 2A2A2A
+    animal egret 1 0 1.5 90 stand scale 1.08 coat F2F2F2

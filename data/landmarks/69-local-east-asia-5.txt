@@ -7,9 +7,7 @@ shape GOLDEN_MONKEYS
     tube 0 3 0 1.6 4 0 0.12 4 5A4A3A
     spire 0 2 0 2 5 8 3A5A3A
     repeat 3 0.45 0.05 0
-    blob 0.5 3.5 0.3 0.2 0.25 0.18 E8A040
-    repeat 3 0.45 0.05 0
-    blob 0.55 3.85 0.38 0.08 0.08 0.06 8AB0D8
+    animal goldenmonkey 0.5 3.25 0.3 90 sit scale 0.75 coat E8A040
 
 shape RAISIN_DRYING_HOUSE
     home CHINA:XINJIANG | 0.005 3 25 | country
@@ -107,8 +105,8 @@ shape LION_DANCE
     blob 0 1.95 -0.6 0.3 0.12 0.3 E8C02A
     blob 0 1.3 0.4 0.4 0.3 0.8 E8C02A
     blob 0 1.1 1.0 0.25 0.25 0.3 C82A2A
-person 0 0 -0.5 90 stoop man top tshirt E8C02A bottom trousers E8C02A lean 20
-person 0 0 0.8 90 stoop man top tshirt E8C02A bottom trousers E8C02A lean 45
+person 0 0 -0.5 90 stoop man top tshirt E8C02A bottom trousers E8C02A lean 20 uniform
+person 0 0 0.8 90 stoop man top tshirt E8C02A bottom trousers E8C02A lean 45 uniform
     cyl -1.5 0 -1 0.4 0.4 0.6 12 C82A2A
     hoop -0.8 1.4 1.5 0.3 0.03 12 C8A040
 
@@ -184,9 +182,7 @@ shape ROOSTER_TEEPEES
     repeat 6 0 0 1.5
     quad 0 0.8 -4.0 -0.8 0.8 -4.0 -0.8 0 -4.5 0 0 -4.5 B8A060
     repeat 6 0 0 1.5
-    blob 0.5 0.3 -4 0.12 0.15 0.18 C8501E
-    repeat 6 0 0 1.5
-    blob 0.5 0.47 -3.85 0.06 0.08 0.06 C82A2A
+    animal rooster 0.5 0 -4 90 stand coat C8501E
 
 shape CAO_DAI_TEMPLE
     home VIETNAM | 0.002 8 50 | country
@@ -249,9 +245,9 @@ shape MONKS_ALMS_ROUND
     home THAILAND, LAOS, MYANMAR, CAMBODIA | 0.003 0.5 4 | town
     # The morning alms round: a line of monks in saffron robes walking barefoot with their bowls, people kneeling to give them rice.
 repeat 5 0 0 1
-person 0.3 0 -2 0 hold man full monk E8901E hat shaved 8A6A50 hand 0.45 0.95 -1.98 hand 0.45 0.95 -1.82
+person 0.3 0 -2 0 hold man full monk E8901E hat shaved 8A6A50 hand 0.45 0.95 -1.98 hand 0.45 0.95 -1.82 uniform
 repeat 2 0 0 2
-person 1.0 0 -1 180 kneel woman full longdress E8E0D0 hair 2A2A2A long
+person 1.0 0 -1 180 kneel woman full longdress E8E0D0 hair 2A2A2A long uniform
     repeat 5 0 0 1
     cyl 0.45 0.85 -1.9 0.1 0.08 0.12 8 1E1E1E
 
@@ -347,8 +343,8 @@ shape SEPAK_TAKRAW
     tube -3 0 -2.5 -3 1.55 -2.5 0.03 3 3A3A3A
     tube -3 0 2.5 -3 1.55 2.5 0.03 3 3A3A3A
     box -3 1.35 0 0.01 0.2 2.5 F2F2F2
-person -3 0 -2 90 kick man top tshirt F2F2F2 bottom shorts C82A2A skin 4A3020
-person -3 0.55 2.2 -90 kick man top tshirt F2F2F2 bottom shorts 2A4A8A skin 4A3020 lean -40
+person -3 0 -2 90 kick man top tshirt F2F2F2 bottom shorts C82A2A skin 4A3020 uniform
+person -3 0.55 2.2 -90 kick man top tshirt F2F2F2 bottom shorts 2A4A8A skin 4A3020 lean -40 uniform
     blob -3 2.6 0 0.1 0.1 0.1 C8A040
 
 shape THAI_TEAK_HOUSE
@@ -419,6 +415,6 @@ shape TANGHULU_CART
     tube 0 1.6 0 0.3 1.9 0 0.01 3 C82A2A
     ring 10 0.35 0.3
     blob 0 1.9 0 0.04 0.12 0.04 E82A2A shiny
-    hoop 0.4 0.35 -0.6 0.35 0.03 12 3A3A3A
-    hoop 0.4 0.35 0.6 0.35 0.03 12 3A3A3A
+    wheel 0.4 0.35 -0.6 0.35 3A3A3A
+    wheel 0.4 0.35 0.6 0.35 3A3A3A
     tube 0.4 0.35 -0.6 0.4 0.9 0.4 0.03 3 3A3A3A

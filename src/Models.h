@@ -200,6 +200,10 @@ struct VehicleModel
     bool      m_twoWheeler = false;   ///< a scooter with its rider, who come apart in a crash
     Mesh      m_bare{};               ///< a two-wheeler without its rider
     Mesh      m_bareFar{};   ///< the same from afar
+    Vector3   m_tailLamp{};   ///< a two-wheeler's one tail and brake lamp
+    Vector3   m_turnRear{};   ///< its right rear indicator (the left one mirrors it)
+    Vector3   m_turnFront{};   ///< its right front indicator
+    Vector3   m_headLamp{};   ///< its headlight
     Color     m_shirt{};              ///< its rider's shirt
     Color     m_helmet{};             ///< and helmet
 };

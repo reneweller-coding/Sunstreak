@@ -85,7 +85,9 @@ shape DUNE_BUGGY
     home BRAZIL:RIO GRANDE DO NORTE, BRAZIL:CEARA, BRAZIL:MARANHAO, BRAZIL:BAHIA, BRAZIL:PARAIBA | 0.004 4 30 | coast pastel
     # A beach buggy for the dunes: an open fibreglass tub on fat tyres, a roll bar over the seats.
     vehicle
-    tbox 0 0.6 0 0.8 1.6 0 0.9 -0.2 0.75 1.3 A
+    busbody 0 0.75 -0.1 0.8 0.15 1.6 A
+    headlamps 0 0.75 1.516 0.544
+    taillamps 0 0.82 -1.716 0.56
     box 0 0.95 1.3 0.7 0.2 0.4 A
     box 0 0.95 -0.3 0.6 0.15 0.35 2A2A2A
     mirrorx
@@ -114,8 +116,8 @@ shape SUGAR_CANE_FIELD
     blob -3 3.3 -3.6 4 0.4 0.45 7AAA40 0.5
     box 3 0.8 2 0.8 0.5 1.6 8A6A48
     blob 3 1.4 2 0.75 0.35 1.7 9A8A50 0.4
-    hoop 3.85 0.45 2 0.45 0.05 10 3A3A3A
-    hoop 2.15 0.45 2 0.45 0.05 10 3A3A3A
+    wheel 3.85 0.45 2 0.45 3A3A3A
+    wheel 2.15 0.45 2 0.45 3A3A3A
 
 shape GIANT_WATER_LILIES
     home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:AMAPA, BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, GUYANA, BOLIVIA, PARAGUAY | 0.006 6 40 | country free
@@ -138,65 +140,31 @@ shape TOUCANS
     tube -0.5 2.8 -1.8 -0.5 2.8 1.8 0.06 4 6A5040
     blob -0.5 4.6 0 1.6 1 1.6 3A6A2A 0.4
     repeat 3 0 0 1.1
-    blob -0.5 3.05 -1.1 0.1 0.18 0.1 1E1E1E
-    repeat 3 0 0 1.1
-    blob -0.42 3.13 -1.1 0.05 0.08 0.07 F2E040
-    repeat 3 0 0 1.1
-    blob -0.5 3.22 -1.1 0.08 0.08 0.08 1E1E1E
-    repeat 3 0 0 1.1
-    tube -0.44 3.22 -1.1 -0.05 3.15 -1.1 0.055 4 F2902A
+    animal toucan -0.5 2.86 -1.1 90 perch scale 1.3
 
 shape JAGUAR_ON_BANK
     home BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, BRAZIL:AMAZONAS, BRAZIL:PARA, BOLIVIA, PARAGUAY, PERU:AMAZONAS, COLOMBIA, VENEZUELA, BELIZE, GUATEMALA | 0.003 8 50 | country free
     # A jaguar resting on a fallen log at the river bank: golden coat with dark rosettes, its paws stretched out.
     box 3 0.02 0 2 0.02 5 3A5A4A water
     tube -1 0.3 -2.5 -1 0.3 2.5 0.35 8 6A5040
-    blob -1 0.85 0 0.28 0.25 0.75 D8A040
-    blob -1 0.92 0.85 0.18 0.16 0.2 D8A040
-    tube -0.85 0.72 0.6 -0.85 0.66 1.05 0.06 4 D8A040
-    tube -1.15 0.72 0.6 -1.15 0.66 1.05 0.06 4 D8A040
-    tube -1 0.85 -0.7 -0.8 0.45 -1.3 0.05 4 D8A040
-    blob -0.76 0.95 -0.3 0.06 0.06 0.06 2A2018
-    blob -0.75 0.9 0.2 0.06 0.06 0.06 2A2018
-    blob -0.82 1.03 -0.05 0.06 0.06 0.06 2A2018
-    blob -0.8 0.8 0.45 0.05 0.05 0.05 2A2018
-    blob -0.78 0.82 -0.55 0.05 0.05 0.05 2A2018
+    animal jaguar -1 0.65 0 90 lie scale 1.3
 
 shape GIANT_ANTEATER
     home BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, BRAZIL:GOIAS, BRAZIL:TOCANTINS, BRAZIL:MINAS GERAIS, BRAZIL:FEDERAL DISTRICT, PARAGUAY, BOLIVIA, ARGENTINA:CHACO, ARGENTINA:FORMOSA | 0.003 6 40 | country free
     # A giant anteater crossing the savanna: a long tube of a snout, a black and white stripe over the shoulder, a great bushy tail.
-    blob 0 0.75 0 0.3 0.35 0.7 6A5A4A
-    blob 0 0.95 0.3 0.31 0.1 0.3 1E1E1E
-    tube 0 0.75 0.6 0 0.5 1.4 0.07 5 6A5A4A
-    blob 0 0.9 -1.0 0.1 0.45 0.55 4A3A30
-    mirror
-    mirrorx
-    tube 0.18 0.5 0.45 0.18 0 0.45 0.07 4 C8C0B0
+    animal anteater 0 0 0 90 walk scale 1.3 coat 6A5A4A
 
 shape CAIMANS_ON_BANK
     home BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, BRAZIL:AMAZONAS, BRAZIL:PARA, BOLIVIA, PARAGUAY, VENEZUELA, COLOMBIA, GUYANA, SURINAME, ARGENTINA:CORRIENTES, KENYA, TANZANIA, ZAMBIA, ZIMBABWE, BOTSWANA, UGANDA, EGYPT:ASWAN, SOUTH SUDAN, MALAWI, MOZAMBIQUE, AUSTRALIA:NORTHERN TERRITORY, AUSTRALIA:QUEENSLAND | 0.006 6 40 | country free away
     # Caimans basking on a sandbar: three of them side by side with their jaws a little open, the water at their tails.
     box 2.5 0.02 0 2 0.02 4 3A5A4A water
     repeat 3 0.6 0 1.5
-    blob -1 0.18 -2 0.25 0.15 0.6 4A4A38
-    repeat 3 0.6 0 1.5
-    tube -1 0.15 -1.4 -1 0.1 -0.85 0.1 5 4A4A38
-    repeat 3 0.6 0 1.5
-    tube -1 0.15 -2.6 -1 0.08 -3.6 0.12 5 4A4A38
-    repeat 3 0.6 0 1.5
-    blob -0.88 0.3 -1.6 0.04 0.04 0.04 C8B040
+    animal caiman -1 0 -2 90 lie scale 0.75 coat 4A4A38
 
 shape VAQUEIRO_RIDER
     home BRAZIL:BAHIA, BRAZIL:PERNAMBUCO, BRAZIL:CEARA, BRAZIL:PIAUI, BRAZIL:PARAIBA, BRAZIL:RIO GRANDE DO NORTE | 0.002 4 30 | country free
     # A cowboy of the backlands on a lean horse, all in brown leather against the thorn scrub, the hat a half moon.
-    blob 0 1.35 0 0.3 0.4 0.9 8A5A3A
-    mirror
-    mirrorx
-    tube 0.17 1.1 0.6 0.17 0 0.6 0.06 4 8A5A3A
-    tube 0 1.6 0.7 0 2.15 1.05 0.13 5 8A5A3A
-    blob 0 2.1 1.3 0.12 0.14 0.3 8A5A3A
-    tube 0 1.5 -0.85 0 0.8 -1.0 0.06 3 3A2A1E
-    mirrorx
+    animal horse 0 0 0 90 stand back 1.68 coat 8A5A3A
 person 0 0 0 90 ride man seat 1.72 top jacket 8A6A40 bottom trousers 8A6A40 hat hat 7A5030 shoe 4A3020 hand 0.08 2.1 0.5 hand -0.08 2.1 0.5
 
 shape RIVER_BALSA
@@ -216,12 +184,13 @@ shape FILETEADO_BUS
     home ARGENTINA:BUENOS AIRES CITY, ARGENTINA:BUENOS AIRES, ARGENTINA:CORDOBA, ARGENTINA:SANTA FE | 0.004 3 20 | town
     # A city bus painted the old way: cream above, red below, gold scrolls and coloured pinstripes along its flanks.
     vehicle
-    box 0 1.5 0 1.25 1.1 5.5 E8E0C8
-    box 0 0.8 0 1.26 0.35 5.5 C82A2A
-    box 1.26 1.2 0 0.01 0.06 5.4 F2C21E
-    box 1.26 0.55 0 0.01 0.05 5.4 2A8A4A
-    box 1.26 1.9 -0.3 0.01 0.4 4.8 2A3A4A glass
-    box 0 1.9 5.51 1.1 0.5 0.01 2A3A4A glass
+    busbody 0 1.5 0 1.25 1.1 5.5 E8E0C8
+    headlamps 0 0.68 5.516 0.85
+    taillamps 0 0.62 -5.516 0.875
+    box 1.26 1.2 0 0.0255 0.06 5.4 F2C21E
+    box 1.26 0.55 0 0.0455 0.05 5.4 2A8A4A
+    box 1.26 1.9 -0.3 0.0255 0.4 4.8 2A3A4A glass
+    box 0 1.9 5.51 1.1 0.5 0.0255 2A3A4A glass
     box 0 2.5 5.52 0.8 0.12 0.01 1E1E1E
     hoop 1.27 0.8 -3 0.25 0.04 10 F2C21E
     hoop 1.27 0.8 3 0.25 0.04 10 F2C21E
@@ -230,6 +199,7 @@ shape FILETEADO_BUS
     tube 1.0 0.45 3.8 1.27 0.45 3.8 0.45 10 1E1E1E
     mirrorx
     tube 1.0 0.45 -3.4 1.27 0.45 -3.4 0.45 10 1E1E1E
+    box 1.252 0.8 0 0.008 0.35 5.35 C82A2A
 
 shape PAMPAS_GENERAL_STORE
     home ARGENTINA:BUENOS AIRES, ARGENTINA:LA PAMPA, ARGENTINA:CORDOBA, ARGENTINA:SANTA FE, ARGENTINA:ENTRE RIOS, ARGENTINA:SAN LUIS, URUGUAY | 0.004 6 40 | country
@@ -259,15 +229,8 @@ shape OMBU_TREE
 shape GAUCHO_RIDER
     home ARGENTINA:BUENOS AIRES, ARGENTINA:LA PAMPA, ARGENTINA:CORRIENTES, ARGENTINA:ENTRE RIOS, ARGENTINA:SALTA, URUGUAY, BRAZIL:RIO GRANDE DO SUL | 0.002 4 30 | country free
     # A gaucho on a criollo horse: beret, a red and black poncho over his shoulders, wide trousers and boots, the reins in one hand.
-    blob 0 1.35 0 0.32 0.42 0.9 C8C0B0
-    mirror
-    mirrorx
-    tube 0.18 1.1 0.6 0.18 0 0.6 0.07 4 C8C0B0
-    tube 0 1.6 0.7 0 2.2 1.05 0.14 5 C8C0B0
-    blob 0 2.15 1.3 0.13 0.15 0.32 C8C0B0
-    tube 0 1.5 -0.85 0 0.8 -1.0 0.06 3 3A2A1E
+    animal horse 0 0 0 90 stand back 1.72 coat C8C0B0
 person 0 0 0 90 ride man seat 1.74 top poncho B82A22 bottom trousers 3A3A3A sash 1E1E1E hat beret 1E1E1E shoe 4A2A1E hand 0.08 2.1 0.5 hand -0.08 2.1 0.5
-    mirrorx
 
 shape YERBA_MATE_ROWS
     home ARGENTINA:MISIONES, ARGENTINA:CORRIENTES, PARAGUAY, BRAZIL:PARANA, BRAZIL:SANTA CATARINA, BRAZIL:RIO GRANDE DO SUL | 0.008 6 60 | country
@@ -284,15 +247,7 @@ shape MAGELLANIC_PENGUINS
     home ARGENTINA:CHUBUT, ARGENTINA:SANTA CRUZ, ARGENTINA:TIERRA DEL FUEGO, CHILE:MAGALLANES, CHILE:LOS LAGOS, SOUTH AFRICA:WESTERN CAPE, NAMIBIA | 0.006 4 30 | coast free
     # Magellanic penguins at their burrows under the scrub: black backs, white fronts with a black band, stubby wings.
     repeat 4 0.7 0 1.1
-    blob -1 0.35 -2 0.15 0.3 0.15 1E1E1E
-    repeat 4 0.7 0 1.1
-    blob -0.9 0.33 -2 0.08 0.25 0.12 F2F2F2
-    repeat 4 0.7 0 1.1
-    blob -0.86 0.4 -2 0.05 0.03 0.12 1E1E1E
-    repeat 4 0.7 0 1.1
-    blob -1 0.68 -2 0.1 0.1 0.1 1E1E1E
-    repeat 4 0.7 0 1.1
-    tube -0.92 0.68 -2 -0.82 0.66 -2 0.02 3 3A3A3A
+    animal penguin -1 0 -2 90 stand scale 1.3
     blob -2.5 0.4 0 1.2 0.5 1.4 6A6A48 0.5
     blob -2 0.35 3.5 1 0.45 1.2 6A6A48 0.5
     blob -1.8 0.1 1.8 0.3 0.15 0.3 3A2E26
@@ -301,16 +256,9 @@ shape ANDEAN_CONDOR
     home PERU:CUSCO, PERU:AREQUIPA, PERU:PUNO, BOLIVIA, CHILE, ARGENTINA:MENDOZA, ARGENTINA:NEUQUEN, ARGENTINA:SALTA, ARGENTINA:JUJUY, ECUADOR:COTOPAXI, COLOMBIA:NARINO | 0.003 8 60 | country free
     # Andean condors: one perched on a crag with its white ruff, another soaring high above the valley on wide wings.
     blob 0 1.5 0 2 1.5 2 7A7068 0.5
-    blob 0 3.4 0 0.35 0.45 0.3 1E1E1E
+    animal condor 0 3 0 90 perch scale 1.3
     halo 0 3.85 0 0.16 0.07 8 F2F2F2
-    blob 0 4.05 0.1 0.1 0.12 0.12 C88A7A
-    blob 0.25 3.4 0.1 0.08 0.3 0.25 3A3A3A
-    blob -0.25 3.4 0.1 0.08 0.3 0.25 3A3A3A
-    blob 2 22 5 0.25 0.15 0.6 1E1E1E
-    quad 2.2 22 4.6 5.3 22.3 4.3 5.3 22.3 5.0 2.2 22 5.3 1E1E1E
-    quad 1.8 22 4.6 -1.3 22.3 4.3 -1.3 22.3 5.0 1.8 22 5.3 1E1E1E
-    quad 2.2 22 5.3 5.3 22.3 5.0 5.3 22.3 4.3 2.2 22 4.6 1E1E1E
-    quad 1.8 22 5.3 -1.3 22.3 5.0 -1.3 22.3 4.3 1.8 22 4.6 1E1E1E
+    animal condor 2 21.85 5 90 fly scale 2
 
 shape PALO_BORRACHO
     home ARGENTINA:SALTA, ARGENTINA:TUCUMAN, ARGENTINA:CHACO, ARGENTINA:FORMOSA, ARGENTINA:SANTIAGO DEL ESTERO, ARGENTINA:CORDOBA, ARGENTINA:BUENOS AIRES CITY, PARAGUAY:BOQUERON, PARAGUAY, BOLIVIA | 0.004 6 50 | country free
@@ -353,18 +301,15 @@ shape MOTOTAXI
     home PERU, BOLIVIA, ECUADOR, COLOMBIA | 0.006 2 15 | town
     # A motorcycle taxi: a motorbike front married to a covered bench for two, a coloured canopy and flapping side curtains.
     vehicle
-    hoop 0 0.3 1.2 0.3 0.04 10 2A2A2A
-    tube 0 0.3 1.2 0 1.0 0.9 0.04 4 3A3A3A
-    tube -0.35 1.05 0.9 0.35 1.05 0.9 0.03 3 3A3A3A
-    box 0 0.65 0.5 0.18 0.2 0.45 C82A2A
-    mirrorx
-    hoop 0.62 0.3 -0.5 0.3 0.04 10 2A2A2A
-    box 0 0.75 -0.45 0.6 0.15 0.45 C82A2A
+    busbody 0 0.75 -0.45 0.6 0.15 0.45 C82A2A
     box 0 1.05 -0.85 0.6 0.25 0.06 3A3A3A
     mirrorx
     tube 0.6 0.9 -0.05 0.6 1.85 -0.05 0.02 3 E8E8E8
     quad -0.7 1.85 -1.0 0.7 1.85 -1.0 0.7 1.9 0.15 -0.7 1.9 0.15 2A6AC8
 person 0 0 0.3 90 ride man seat 0.83 top shirt 6A5040 bottom trousers 3A3A4A helmet C82A2A hand 0.25 1.05 0.9 hand -0.25 1.05 0.9
+    motorbike 0 0 0.75 0 C82A2A
+    wheel -0.62 0.3 -0.5 0.3 2A2A2A
+    wheel 0.62 0.3 -0.5 0.3 2A2A2A
 
 shape QUINOA_FIELD
     home BOLIVIA, PERU:PUNO, PERU:CUSCO, PERU:AREQUIPA, ECUADOR:COTOPAXI, CHILE:ANTOFAGASTA | 0.008 6 60 | country
@@ -396,21 +341,7 @@ shape VICUNAS
     home PERU:PUNO, PERU:AREQUIPA, PERU:CUSCO, BOLIVIA, CHILE:ANTOFAGASTA, ARGENTINA:JUJUY, ARGENTINA:SALTA, ARGENTINA:CATAMARCA | 0.006 8 60 | country free
     # Wild vicunas on the puna: slender and long-necked, golden tan with pale bellies, grazing the tussock grass.
     repeat 3 1.2 0 1.6
-    blob -1 1.0 -2 0.18 0.22 0.45 C8925A
-    repeat 3 1.2 0 1.6
-    blob -1 0.9 -2 0.17 0.12 0.4 F2EEE2
-    repeat 3 1.2 0 1.6
-    tube -1 1.1 -1.65 -1 1.65 -1.5 0.07 5 C8925A
-    repeat 3 1.2 0 1.6
-    blob -1 1.68 -1.4 0.07 0.08 0.15 C8925A
-    repeat 3 1.2 0 1.6
-    tube -0.92 0.85 -1.7 -0.92 0 -1.7 0.035 4 C8925A
-    repeat 3 1.2 0 1.6
-    tube -1.08 0.85 -1.7 -1.08 0 -1.7 0.035 4 C8925A
-    repeat 3 1.2 0 1.6
-    tube -0.92 0.85 -2.3 -0.92 0 -2.3 0.035 4 C8925A
-    repeat 3 1.2 0 1.6
-    tube -1.08 0.85 -2.3 -1.08 0 -2.3 0.035 4 C8925A
+    animal vicuna -1 0 -2 90 graze scale 1.2 coat C8925A
 
 shape CHULLPA_TOWERS
     home PERU:PUNO, BOLIVIA | 0.003 10 70 | country free
@@ -441,11 +372,7 @@ shape MARINE_IGUANAS
     # Marine iguanas piled on black lava by the surf: dark crested lizards warming up, a red crab scuttling past.
     blob 0 0.3 0 3 0.6 3 2A2826 0.5
     repeat 5 0.4 0.05 0.8
-    blob -1 0.75 -1.6 0.12 0.1 0.4 6A5A50
-    repeat 5 0.4 0.05 0.8
-    blob -1 0.8 -1.15 0.08 0.08 0.12 7A6A58
-    repeat 5 0.4 0.05 0.8
-    tube -1 0.72 -2 -0.8 0.6 -2.6 0.05 4 6A5A50
+    animal marineiguana -1 0.62 -1.6 90 lie scale 0.75
     blob 1.5 0.65 1 0.12 0.05 0.1 E8402A
     blob 1.8 0.6 -1.5 0.12 0.05 0.1 E8402A
 
@@ -454,17 +381,7 @@ shape BLUE_FOOTED_BOOBIES
     # Blue-footed boobies on the rocks: brown and white seabirds lifting their bright blue feet in their courtship dance.
     blob 0 0.3 0 2.5 0.5 2.5 7A7068 0.5
     repeat 3 0.4 0 1.2
-    blob -0.5 1.0 -1.2 0.15 0.25 0.15 F2EEE0
-    repeat 3 0.4 0 1.2
-    blob -0.6 1.05 -1.2 0.13 0.2 0.16 8A6A4A
-    repeat 3 0.4 0 1.2
-    blob -0.48 1.35 -1.2 0.08 0.09 0.08 E8E0D0
-    repeat 3 0.4 0 1.2
-    tube -0.44 1.35 -1.2 -0.25 1.3 -1.2 0.03 3 7A8A9A
-    repeat 3 0.4 0 1.2
-    blob -0.42 0.8 -1.1 0.09 0.03 0.07 3AA8E8
-    repeat 3 0.4 0 1.2
-    blob -0.42 0.8 -1.3 0.09 0.03 0.07 3AA8E8
+    animal booby -0.5 0.75 -1.2 0 stand scale 0.75
 
 shape BANANA_PLANTATION
     home ECUADOR, COLOMBIA, COSTA RICA, PANAMA, HONDURAS, GUATEMALA, NICARAGUA, BELIZE, DOMINICAN REPUBLIC, JAMAICA, PHILIPPINES, INDIA:KERALA, INDIA:TAMIL NADU, INDIA:MAHARASHTRA, UGANDA, RWANDA, TANZANIA, KENYA, BURUNDI, DR CONGO, CAMEROON, IVORY COAST, GHANA | 0.008 6 60 | country
@@ -507,22 +424,7 @@ shape PAINTED_SCHOOL_BUS
     home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, PANAMA | 0.006 3 25 | town
     # A painted bus of the highlands: an old school bus in dazzling stripes, chrome on the nose, bags and bundles lashed on the roof rack.
     vehicle
-    box 0 1.7 0 1.2 1.2 5 2A6AC8
-    box 0 1.3 6 1.15 0.6 1 2A6AC8
-    box 1.21 1.1 0 0.01 0.15 5 F2C21E
-    box 1.21 0.8 0 0.01 0.1 5 C82A2A
-    box 1.21 2.85 0 0.01 0.06 5 2A9A4A
-    box 1.21 2.3 -0.3 0.01 0.4 4.4 2A3A4A glass
-    box 0 2.35 5.01 1.1 0.4 0.01 2A3A4A glass
-    box 0 1.2 7.01 1.0 0.3 0.01 D8D8D8 shiny
-    box 0 3.0 -1 1.0 0.05 3.5 3A3A3A
-    blob 0.4 3.3 -2 0.4 0.3 0.6 C83A2A 0.4
-    blob -0.4 3.3 0 0.45 0.3 0.7 3A6A3A 0.4
-    blob 0.2 3.25 1.5 0.35 0.25 0.5 E8C02A 0.4
-    mirrorx
-    tube 1.0 0.5 5.6 1.25 0.5 5.6 0.5 10 1E1E1E
-    mirrorx
-    tube 1.0 0.5 -3.0 1.25 0.5 -3.0 0.5 10 1E1E1E
+    car 0 0 0 0 chickenbus 2A6AC8
 
 shape COFFEE_DRYING_PATIO
     home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, COLOMBIA, BRAZIL:MINAS GERAIS, ETHIOPIA, KENYA, RWANDA, INDIA:KARNATAKA, INDIA:KERALA, VIETNAM, INDONESIA | 0.006 4 40 | country
@@ -545,13 +447,9 @@ shape HOWLER_MONKEYS
     tube 0 5.5 0 0.5 7 -2.5 0.18 5 6A5A48
     tube 0 6 0 0 8 0 0.3 6 6A5A48
     blob 0 9.5 0 3.5 2 3.5 3A6A2A 0.3
-    blob 2 6.5 0.8 0.25 0.3 0.2 2A1E18
-    blob 2.1 6.85 0.85 0.12 0.12 0.12 2A1E18
-    tube 2 6.3 0.8 2.1 5.6 0.6 0.04 3 2A1E18
-    blob -1.6 6.8 -1.2 0.25 0.3 0.2 2A1E18
-    blob -1.7 7.15 -1.25 0.12 0.12 0.12 2A1E18
-    tube -1.6 6.6 -1.2 -1.5 5.9 -1.4 0.04 3 2A1E18
-    blob 0.4 6.9 -2.2 0.22 0.25 0.2 3A2A1E
+    animal howler 2 6.25 0.8 90 sit scale 0.75 coat 2A1E18
+    animal howler -1.6 6.55 -1.2 -90 sit scale 0.75 coat 2A1E18
+    animal howler 0.4 6.7 -2.2 0 sit scale 0.75 coat 3A2A1E
 
 shape CEIBA_TREE
     home GUATEMALA, BELIZE, HONDURAS, MEXICO:YUCATAN, MEXICO:QUINTANA ROO, MEXICO:CHIAPAS, MEXICO:TABASCO, MEXICO:CAMPECHE, EL SALVADOR, NICARAGUA, COSTA RICA, PANAMA | 0.003 10 80 | country free
@@ -627,10 +525,12 @@ shape COCO_TAXI
     vehicle
     blob 0 1.0 -0.2 0.8 0.85 0.95 F2C21E
     blob 0.55 0.9 -0.2 0.3 0.45 0.55 2A2A2A
-    box 0 0.6 0.9 0.3 0.25 0.35 F2C21E
-    hoop 0 0.28 1.2 0.28 0.04 10 2A2A2A
-    mirrorx
-    hoop 0.75 0.28 -0.6 0.28 0.04 10 2A2A2A
+    busbody 0 0.6 0.9 0.3 0.25 0.35 F2C21E
+    headlamps 0 0.6 1.266 0.2
+    taillamps 0 0.57 0.354 0.2
+    wheel 0 0.28 1.2 0.28 2A2A2A
+    wheel -0.75 0.28 -0.6 0.28 2A2A2A
+    wheel 0.75 0.28 -0.6 0.28 2A2A2A
 
 shape PALM_TOBACCO_BARN
     home CUBA, DOMINICAN REPUBLIC | 0.006 6 50 | country
@@ -703,35 +603,13 @@ shape ARMADILLO
     home ARGENTINA, PARAGUAY, URUGUAY, BRAZIL:MATO GROSSO DO SUL, BRAZIL:GOIAS, BRAZIL:RIO GRANDE DO SUL, BOLIVIA, USA:TEXAS, USA:OKLAHOMA, USA:LOUISIANA | 0.004 3 25 | country free
     # Armadillos trotting along the verge: little armoured backs, pointed snouts, upright ears and thin tails.
     repeat 2 0.6 0 1.2
-    blob 0 0.18 0 0.16 0.14 0.3 9A8A78
-    repeat 2 0.6 0 1.2
-    tube 0 0.12 0.28 0 0.08 0.42 0.05 4 9A8A78
-    repeat 2 0.6 0 1.2
-    tube 0 0.16 0.33 0 0.26 0.33 0.02 3 9A8A78
-    repeat 2 0.6 0 1.2
-    tube 0 0.12 -0.28 0 0.03 -0.55 0.03 3 9A8A78
+    animal armadillo 0 0 0 90 walk scale 0.86 coat 9A8A78
 
 shape MARAS
     home ARGENTINA:CHUBUT, ARGENTINA:SANTA CRUZ, ARGENTINA:RIO NEGRO, ARGENTINA:NEUQUEN, ARGENTINA:LA PAMPA, ARGENTINA:MENDOZA | 0.004 3 30 | country
     # Patagonian maras: long-legged rodents like small deer, grey-brown with a white rump, sitting up by their burrow.
     repeat 2 0.7 0 1.4
-    blob 0 0.35 0 0.15 0.18 0.28 9A8A70
-    repeat 2 0.7 0 1.4
-    blob 0 0.35 -0.25 0.12 0.12 0.06 F2F2F2
-    repeat 2 0.7 0 1.4
-    tube 0.08 0.2 0.15 0.08 0 0.18 0.03 3 9A8A70
-    repeat 2 0.7 0 1.4
-    tube -0.08 0.2 0.15 -0.08 0 0.18 0.03 3 9A8A70
-    repeat 2 0.7 0 1.4
-    tube 0.08 0.25 -0.15 0.08 0 -0.1 0.035 3 9A8A70
-    repeat 2 0.7 0 1.4
-    tube -0.08 0.25 -0.15 -0.08 0 -0.1 0.035 3 9A8A70
-    repeat 2 0.7 0 1.4
-    blob 0 0.55 0.28 0.08 0.08 0.12 9A8A70
-    repeat 2 0.7 0 1.4
-    tube 0.03 0.6 0.25 0.04 0.75 0.22 0.025 3 9A8A70
-    repeat 2 0.7 0 1.4
-    tube -0.03 0.6 0.25 -0.04 0.75 0.22 0.025 3 9A8A70
+    animal mara 0 0 0 90 sit scale 0.86 coat 9A8A70
 
 shape WHALE_FLUKE
     home ARGENTINA:CHUBUT, ARGENTINA:SANTA CRUZ, CHILE:LOS LAGOS, CHILE:MAGALLANES, BRAZIL:BAHIA, ECUADOR, COSTA RICA | 0.003 40 120 | water free

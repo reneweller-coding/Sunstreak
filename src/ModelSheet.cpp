@@ -5,6 +5,7 @@
  */
 #include "ModelSheet.h"
 
+#include "Animals.h"
 #include "Data.h"
 #include "Life.h"
 #include "MathUtil.h"
@@ -15,6 +16,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <functional>
 #include <set>
 #include <string>
@@ -155,6 +157,122 @@ Item person( const Look &look, FigureDetailE detail = FigureDetailE::NEAR, float
     return { [look, detail]( MeshBuilder &mb ) { buildFigure( look, mb, detail ); }, yaw };
 }
 
+/**
+ * @brief An animal on a sheet, scaled to fill its place.
+ * @param[in] kind  its species
+ * @param[in] pose  what it does
+ * @return the item
+ */
+Item animal( const std::string &kind, AnimalPoseE pose )
+{
+    return { [kind, pose]( MeshBuilder &mb )
+             {
+                 AnimalSpec s;
+                 s.m_kind = kind;
+                 s.m_pose = pose;
+                 MeshBuilder one;
+                 buildAnimal( one, s, AnimalDetailE::NEAR );
+                 Vector3 lo{}, hi{};
+                 if ( !one.bounds( lo, hi ) ) return;
+                 const float k = 3.1f / std::max( { hi.z - lo.z, hi.y - lo.y, ( hi.x - lo.x ) * 0.9f, 0.01f } );
+                 const float up = pose == AnimalPoseE::FLY || lo.y < -0.05f * ( hi.y - lo.y ) ? -lo.y * k : 0.0f;
+                 mb.append( one, Vector3{ 0.0f, up, -0.5f * ( lo.z + hi.z ) * k }, 0.0f, k );
+             },
+             1.15f };
+}
+
+/** @brief What the sheets animals1 on show, "species:pose", twenty a sheet after the first. */
+const char *const SheetAnimals =
+    "horse cow sheep dog elephant hen "
+    "horse:graze zebra donkey:walk bull zebu:lie bison buffalo yak highland camel bactrian llama alpaca:graze "
+    "giraffe deer stag:graze moose reindeer goat ram lion:lie tiger:run leopard cheetah:sit wolf husky:sit "
+    "collie fox cat:sit tabby:lie hyena bear polarbear:walk panda:sit monkey:sit baboon gorilla kangaroo pig "
+    "boar warthog:run hippo rhino beaver marmot:sit meerkat squirrel penguin lemur:sit otter rabbit okapi "
+    "pronghorn ibex duck:swim goose swan:swim stork crane:graze flamingo heron pelican ostrich emu vulture "
+    "eagle owl toucan peacock turkey eagle:fly stork:fly crocodile iguana turtle cobra seal sealion "
+    "walrus fish shark whale orca dolphin manta squid octopus clownfish hammerhead narwhal mola "
+    "seapenguin:swim wildebeest longhorn jaguar:lie anteater sloth:sit raccoon:sit tapir spidercrab";
+
+/**
+ * @brief A data shape on a sheet, shrunk or grown to its place.
+ * @param[in] name  the shape's name
+ * @return the item
+ */
+Item shapeItem( const std::string &name )
+{
+    return { [name]( MeshBuilder &mb )
+             {
+                 for ( const DataShape &shape : dataShapes() )
+                 {
+                     if ( shape.m_name != name ) continue;
+                     MeshBuilder one;
+                     buildDataShape( one, shape, nullptr, true );
+                     Vector3 lo{}, hi{};
+                     if ( !one.bounds( lo, hi ) ) return;
+                     const float k = 4.2f / std::max( { hi.x - lo.x, hi.z - lo.z, ( hi.y - lo.y ) * 1.2f, 0.01f } );
+                     mb.append( one, Vector3{ 0.0f, std::max( 0.0f, -lo.y * k ), 0.0f }, 0.0f, k );
+                     return;
+                 }
+             },
+             0.85f };
+}
+
+/**
+ * @brief The animals that are put together elsewhere: a running dog of its two halves, hens and the birds of the sky.
+ * @return the items
+ */
+std::vector<Item> ornaments()
+{
+    std::vector<Item> items;
+    for ( const char *name : { "TOWN_MUSICIANS", "ROOSTER_TEEPEES", "PAINTED_HORN_BULLOCK_CART", "GAUCHO_RIDER",
+                               "CAMEL_CARAVAN", "OXCART_PAINTED", "STORK_NEST_POLE", "GOAT_HERD" } )
+        items.push_back( shapeItem( name ) );
+    items.push_back( { []( MeshBuilder &mb )
+                       {
+                           AnimalSpec dog;
+                           dog.m_kind = "dog";
+                           dog.m_pose = AnimalPoseE::RUN;
+                           dog.m_scale = 0.9f;
+                           MeshBuilder both;
+                           both.append( animalHalf( dog, true, 0.26f ), Vector3{ 0.0f, 0.0f, 0.26f }, 0.0f, 1.0f );
+                           both.append( animalHalf( dog, false, -0.24f ), Vector3{ 0.0f, 0.0f, -0.24f }, 0.0f, 1.0f );
+                           mb.append( both, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 2.6f );
+                       },
+                       1.3f } );
+    items.push_back( { []( MeshBuilder &mb )
+                       {
+                           MeshBuilder hens;
+                           for ( int i = 0; i < 3; ++i )
+                           {
+                               AnimalSpec hen;
+                               hen.m_kind = i == 2 ? "rooster" : "hen";
+                               hen.m_pose = i == 1 ? AnimalPoseE::GRAZE : AnimalPoseE::STAND;
+                               hen.m_pos = { static_cast<float>( i - 1 ) * 0.55f, 0.0f, i == 1 ? 0.3f : 0.0f };
+                               hen.m_yaw = 1.2f;
+                               buildAnimal( hens, hen, AnimalDetailE::NEAR );
+                           }
+                           mb.append( hens, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 2.8f );
+                       },
+                       0.3f } );
+    items.push_back( { []( MeshBuilder &mb )
+                       {
+                           const BirdQuadT quad = [&]( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col )
+                           {
+                               mb.quad( a, b, c, d, col );
+                               mb.quad( a, d, c, b, col );
+                           };
+                           birdShape( { -0.9f, 1.4f, 0.0f }, { 0, 0, 1 }, { 1, 0, 0 }, 1.1f, 1.0f, 0.5f, false, 0.0f,
+                                      Color{ 120, 110, 100, 255 }, quad );
+                           skyBird( { 1.2f, 2.2f, 0.0f }, { 0, 0, 1 }, { 1, 0, 0 }, 0.6f, 1.2f, 0.4f, Color{ 60, 56, 52, 255 },
+                                    quad );
+                           birdShape( { 0.3f, 0.4f, 0.8f }, { 0, 0, 1 }, { 1, 0, 0 }, 1.0f, 1.0f, 0.0f, true, 0.0f,
+                                      Color{ 110, 120, 140, 255 }, quad );
+                       },
+                       0.6f } );
+    for ( const char *name : { "SHARK", "KING_CRAB", "MANTA" } ) items.push_back( shapeItem( name ) );
+    return items;
+}
+
 }   // namespace
 
 ModelSheet buildModelSheet( const std::string &name )
@@ -222,6 +340,43 @@ ModelSheet buildModelSheet( const std::string &name )
                                    v == 2 ? PI * 0.5f : 0.8f } );
             }
         return layout( items, 3, 2.3f, 2.5f );
+    }
+    // Data shapes beside the road, shrunk to their places: roadside1..N (vehicles of the new words), boats1..N, trains.
+    if ( name.rfind( "roadside", 0 ) == 0 || name.rfind( "boats", 0 ) == 0 || name == "trains" )
+    {
+        const bool trains = name == "trains", boats = name.rfind( "boats", 0 ) == 0;
+        const int  page = trains ? 0 : std::max( 0, std::atoi( name.c_str() + ( boats ? 5 : 8 ) ) - 1 );
+        const int  per = trains ? 48 : 30;
+        int        seen = 0;
+        for ( const DataShape &shape : dataShapes() )
+        {
+            auto has = [&]( const char *word )
+            {
+                for ( const std::string &line : shape.m_lines )
+                    if ( line.rfind( word, 0 ) == 0 ) return true;
+                return false;
+            };
+            const bool train = shape.m_name.rfind( "TRAIN", 0 ) == 0 || shape.m_name.find( "_TRAIN" ) != std::string::npos ||
+                               shape.m_name.find( "TRAM" ) != std::string::npos;
+            const bool boat = has( "hull " );
+            const bool road = has( "car " ) || has( "busbody " ) || has( "bonnet " ) || has( "scooter " ) ||
+                              has( "motorbike " ) || has( "bicycle " ) || has( "wheel " );
+            if ( trains ? !train : boats ? !boat : train || boat || !road ) continue;
+            if ( seen++ < page * per || static_cast<int>( items.size() ) >= per ) continue;
+            items.push_back( { [&shape]( MeshBuilder &mb )
+                               {
+                                   MeshBuilder one;
+                                   buildDataShape( one, shape, nullptr, true );
+                                   float ext = 1.0f;
+                                   const std::vector<float> &at = one.positions();
+                                   for ( size_t i = 0; i + 2 < at.size(); i += 3 )
+                                       ext = std::max( { ext, std::abs( at[i] ) * 2.0f, std::abs( at[i + 2] ) * 2.0f,
+                                                         at[i + 1] * 2.0f } );
+                                   mb.append( one, Vector3{ 0, 0, 0 }, 0.0f, std::min( 1.6f, 7.4f / ext ) );
+                               },
+                               trains ? 1.1f : 0.85f } );
+        }
+        return layout( items, trains ? 6 : 6, 7.8f, trains ? 6.0f : 7.6f );
     }
     if ( name == "traffic2" )
     {
@@ -377,6 +532,99 @@ ModelSheet buildModelSheet( const std::string &name )
             ++n;
         }
         return layout( items, 5, 5.0f, 6.0f );
+    }
+    if ( name.rfind( "animals", 0 ) == 0 )
+    {   // animals1: six to judge closely; animals2 on: twenty a sheet.
+        const int sheet = std::max( 1, std::atoi( name.c_str() + 7 ) );
+        const int from = sheet == 1 ? 0 : 6 + ( sheet - 2 ) * 20, count = sheet == 1 ? 6 : 20;
+        int       n = 0;
+        for ( const std::string &word : splitLine( SheetAnimals, ' ' ) )
+        {
+            if ( n >= from && n < from + count )
+            {
+                const std::vector<std::string> w = splitLine( word, ':' );
+                size_t                         pose = 0;
+                if ( w.size() > 1 )
+                    while ( pose + 1 < std::size( AnimalPoseNames ) && w[1] != AnimalPoseNames[pose] ) ++pose;
+                items.push_back( animal( w[0], static_cast<AnimalPoseE>( pose ) ) );
+            }
+            ++n;
+        }
+        return layout( items, sheet == 1 ? 3 : 5, 4.0f, 5.2f );
+    }
+    if ( name == "ornaments" ) return layout( ornaments(), 5, 5.0f, 5.6f );
+    if ( name == "heads" )
+    {   // Heads and shoulders, up close: men with their beards, women with their hair, and both as built from afar.
+        const HairE    men[8] = { HairE::DEFAULT, HairE::BALD,    HairE::AFRO,  HairE::CURLS,
+                                  HairE::DREADS,  HairE::TOPKNOT, HairE::DEFAULT, HairE::DEFAULT };
+        const BeardE   beards[8] = { BeardE::FULL, BeardE::SHORT, BeardE::GOATEE,    BeardE::MOUSTACHE,
+                                     BeardE::NONE, BeardE::SHORT, BeardE::MOUSTACHE, BeardE::FULL };
+        const HairE    women[8] = { HairE::AFRO,  HairE::BRAIDS, HairE::BOB,    HairE::STRAIGHT,
+                                    HairE::PLAITS, HairE::BUN,   HairE::CURLS,  HairE::DEFAULT };
+        const HeadE    hats[8] = { HeadE::NONE,   HeadE::CAP,     HeadE::HAT,      HeadE::TURBAN,
+                                   HeadE::BEANIE, HeadE::HARDHAT, HeadE::HEADSCARF, HeadE::NONE };
+        const FleetE   homes[8] = { FleetE::EUROPE,     FleetE::SOUTH_ASIA,     FleetE::AFRICA, FleetE::EAST_ASIA,
+                                    FleetE::ISLANDS,    FleetE::SOUTHEAST_ASIA, FleetE::LATIN,  FleetE::ARABIA };
+        for ( int row = 0; row < 3; ++row )
+            for ( int i = 0; i < 8; ++i )
+            {
+                Look l = lookOf( 100 + row * 8 + i, homes[( i + row ) % 8] );
+                l.m_female = row == 1;
+                l.m_full = FullE::NONE;
+                l.m_top = TopE::SHIRT;
+                l.m_bottom = BottomE::TROUSERS;
+                l.m_umbrella = false;
+                l.m_carry = CarryE::NONE;
+                l.m_child = false;
+                l.m_old = i == 7;
+                if ( l.m_old ) l.m_hair = Color{ 190, 188, 184, 255 };
+                l.m_head = row == 2 ? hats[i] : HeadE::NONE;
+                l.m_style = row == 1 ? women[i] : men[i];
+                l.m_longHair = l.m_female;
+                l.m_beard = row == 1 ? BeardE::NONE : beards[i];
+                l.m_glasses = i == 1 || i == 6 ? GlassesE::GLASSES : i == 3 ? GlassesE::SUNGLASSES : GlassesE::NONE;
+                const FigureDetailE d = row == 2 ? FigureDetailE::BAKED : FigureDetailE::NEAR;
+                items.push_back( { [l, d]( MeshBuilder &mb )
+                                   {
+                                       MeshBuilder one;
+                                       buildFigure( l, one, d );
+                                       // Cut off below the shoulders.
+                                       mb.appendPosed( one, []( Vector3 p, int, float )
+                                                       { return p.y > 1.36f ? Vector3{ p.x, p.y - 1.36f, p.z }
+                                                                            : Vector3{ p.x * 0.2f, 0.0f, p.z * 0.2f }; },
+                                                       Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                                   },
+                                   i % 2 ? 0.7f : 0.2f } );
+            }
+        return layout( items, 8, 0.5f, 0.58f );
+    }
+    if ( name == "seated" )
+    {   // Skirts and robes sitting, squatting, kneeling and riding.
+        const ActE    acts[6] = { ActE::SIT, ActE::CROSS, ActE::GROUND, ActE::SQUAT, ActE::KNEEL, ActE::RIDE };
+        const FullE   fulls[3] = { FullE::SARI, FullE::ROBE, FullE::NONE };
+        for ( int row = 0; row < 3; ++row )
+            for ( int i = 0; i < 6; ++i )
+            {
+                PersonSpec s;
+                s.m_key = static_cast<uint64_t>( row * 6 + i + 3 );
+                s.m_act = acts[i];
+                s.m_full = fulls[row];
+                s.m_female = row != 1;
+                s.m_longHair = s.m_female;
+                s.m_bottom = BottomE::MIDISKIRT;
+                s.m_topColor = row == 0 ? Color{ 196, 74, 90, 255 } : row == 1 ? Color{ 236, 232, 220, 255 } : Color{ 232, 160, 48, 255 };
+                s.m_bottomColor = row == 0 ? s.m_topColor : Color{ 60, 90, 150, 255 };
+                items.push_back( { [s]( MeshBuilder &mb ) { buildPerson( mb, s, FigureDetailE::NEAR ); }, i % 2 ? 1.2f : 0.7f } );
+            }
+        return layout( items, 6, 1.3f, 1.8f );
+    }
+    if ( name == "hitch" )
+    {   // The hitchhikers, from the front and from the side of the road.
+        for ( float yaw : { 1.5f, 0.6f } )
+            for ( const DataShape &s : dataShapes() )
+                if ( s.m_name.rfind( "HITCHHIKER", 0 ) == 0 )
+                    items.push_back( { [s]( MeshBuilder &mb ) { buildDataShape( mb, aroundPerson( s ) ); }, yaw } );
+        return layout( items, 6, 1.7f, 2.3f );
     }
     if ( name.rfind( "scenes", 0 ) == 0 )
     {   // scenes1, scenes2 ...: the people of the data shapes, thirty shapes a sheet.

@@ -5,6 +5,7 @@
  */
 #include "Critters.h"
 
+#include "Animals.h"
 #include "Biome.h"
 #include "Life.h"
 #include "MathUtil.h"
@@ -141,33 +142,12 @@ void dogStep( Dog &d, float dt, double carS, float carX, float speed, bool may )
 MeshBuilder dogPart( Color coat, int part )
 {
     if ( part == 0 ) return lifeDog( coat, true );
-    MeshBuilder m;
-    const float y = 0.36f;
-    if ( part == 1 )
-    {
-        // The front, its origin at the front legs: chest, head, muzzle, ears, the two front legs.
-        m.box( Vector3{ 0.0f, y, -0.1f }, Vector3{ 0.13f, 0.14f, 0.16f }, coat );
-        m.box( Vector3{ 0.0f, y + 0.2f, 0.14f }, Vector3{ 0.09f, 0.09f, 0.11f }, coat );
-        m.box( Vector3{ 0.0f, y + 0.17f, 0.27f }, Vector3{ 0.05f, 0.04f, 0.07f }, scaleColor( coat, 0.85f ) );
-        for ( float sx : { -0.07f, 0.07f } )
-            m.tri( Vector3{ sx, y + 0.3f, 0.12f }, Vector3{ sx * 1.6f, y + 0.2f, 0.1f }, Vector3{ sx * 1.2f, y + 0.22f, 0.18f },
-                   scaleColor( coat, 0.6f ) );
-    }
-    else
-    {
-        // The rear, its origin at the hind legs: the haunches and the tail.
-        m.box( Vector3{ 0.0f, y, 0.08f }, Vector3{ 0.13f, 0.14f, 0.16f }, coat );
-        m.tube( Vector3{ 0.0f, y + 0.05f, -0.06f }, Vector3{ 0.0f, y + 0.2f, -0.26f }, 0.025f, 4, coat );
-    }
-    for ( int side = 0; side < 2; ++side )
-    {
-        const float  sx = side == 0 ? -0.08f : 0.08f;
-        const size_t first = m.vertexCount();
-        m.tube( Vector3{ sx, 0.0f, 0.0f }, Vector3{ sx, 0.3f, 0.0f }, 0.03f, 4, scaleColor( coat, 0.85f ) );
-        // Diagonal legs swing together (a trot).
-        m.tagLimb( first, part == 1 ? side : 1 - side, 0.3f );
-    }
-    return m;
+    AnimalSpec dog;
+    dog.m_kind = "dog";
+    dog.m_coat = coat;
+    dog.m_scale = 0.9f;
+    // The front half with chest, head and forelegs, or the haunches with the tail; the places the renderer draws them.
+    return animalHalf( dog, part == 1, part == 1 ? 0.26f : -0.24f );
 }
 
 void Critters::reset( uint64_t seed, double startS )

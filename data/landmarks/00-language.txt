@@ -34,6 +34,24 @@
 #                                                      it, thin boxes on its flanks (|x| 0.84..0.93), bonnet or
 #                                                      roof are laid onto the body and what stood on a roof at 1.40
 #                                                      stands on the new one
+#   carbody KIND C [B]                                 a ready vehicle at the origin, nothing laid onto it: minibus,
+#                                                      classic, sports, pickup, jeep, jeepopen, bubble, tinsnail,
+#                                                      tuktuk, jeepney, keitruck, tractor, chickenbus, decotruck,
+#                                                      semi, motorbike, bicycle
+#   car x y z yaw KIND C [B]                           the same, and hatch saloon estate van beetle too, at its own
+#                                                      place, turned by yaw degrees; B: greenhouse, hood or trailer
+#   scooter x y z yaw C [RIDER]                        a scooter; RIDER 0..2 puts someone on it
+#   motorbike x y z yaw C / bicycle x y z yaw C        a motorbike, a bicycle
+#   tyre x y z r width                                 a rubber tyre on its rim, standing along z
+#   wheel x y z r C                                    a spoked wheel standing along z
+#   busbody x y z hx hy hz C [ROOF]                    a rounded body (bus, van, trailer, coach, cart box)
+#   bonnet x y z hx hy hz C                            a rounded nose with headlamps, facing +z
+#   hull x y0 z hx0 hz0 x1 y1 z1 hx1 hz1 C             a boat's hull: pointed bow at +z, sheer line, transom
+#   trainnose x y z hx hy len BODY GLASS BAND          a lofted train nose with windscreen and band, facing +z
+#   windscreen x y z hw hh RAKE                        a pane facing +z, its sill RAKE further out than its top
+#   headlamps x y z spread                             two head lamps at x -/+ spread, facing +z
+#   taillamps x y z spread                             two tail lamps at x -/+ spread, facing -z
+#       every lorry, bus and van needs all three: busbody draws none of them
 #   cabfront x y z hx hy hz COLOUR [windows]           the raked cab of a lorry or a bus in the place of a box; wheels
 #                                                      after it stand in arches
 #   boxwindows x y z hx hz height [lit] [storey]       windows round a box standing on x y z
@@ -56,7 +74,19 @@
 # helmet C; apron|sash|braces|shawl|vest|neckscarf C; shoe C; carry bag|backpack|shopping|basket|bundle|jar|stick|
 # jerrycan; seat H (sit, ride: the seat's height above y; else a chair's 0.45, a horse's 1.3); lean DEG (more); scale S;
 # statue C (all of one colour: bronze, stone); hand x y z (a place a hand reaches for, up to two). Skin and hair, when
-# not said, are those of the people of the shape's home, the same in every run.
+# not said, are those of the people of the shape's home, the same in every run. Every person has a face, a height and a
+# build of their own; and the others that the same words dress (a repeat, a ring, equal lines) wear other colours,
+# unless the line says uniform (monks, guards, bands, teams, dancers). Also: hat hardhat; carry camera|tool|pram|dog.
+#
+# Animals are never built from boxes and balls either (stylised ornaments of sheet metal, paper or plastic may be):
+#   animal KIND x y z YAW POSE [words]                 one smooth body of data/animals.txt (the species and their words
+#                                                      are listed there). x y z and YAW as for person. POSE: stand graze
+#                                                      walk run lie sit drink rear perch (feet on a branch) fly (y: the
+#                                                      middle of the body) swim (y: the water; fish, whales: the middle)
+# Words, each optional: scale S; back H (scaled until the back is H high: under a rider or in harness, instead of scale);
+# turn DEG (the head, positive to its left); coat C [C2] (C2: patches, stripes, spots); horns C; statue C (all of one
+# material: bronze, stone, painted wood). Three animals or more in one shape are a herd: lighter, each a little different.
+# tris N (the most triangles of its close mesh: the fish of a shoal). A primitive's material may end the line (shiny).
 #
 # COLOUR is RRGGBB, or A, B, C for the key colours (C is the windows' light); ":0.8" darkens either.
 # A primitive may end with a material: glow, lit, glass, shiny or water.

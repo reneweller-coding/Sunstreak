@@ -34,13 +34,7 @@ shape BIG_PINEAPPLE
 shape BIG_MERINO
     home AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:SOUTH AUSTRALIA, AUSTRALIA:VICTORIA | 0.002 6 40
     # A big thing: a giant merino ram of concrete, woolly and wrinkled, its curled horns, a shop under its belly.
-    blob 0 6 0 3 3 5.5 E8E2D0 0.3
-    mirror
-    mirrorx
-    tube 1.6 4 3 1.6 0 3 0.8 8 D8D0C0
-    blob 0 7.5 5.5 1.6 1.8 1.8 E8E2D0 0.3
-    mirrorx
-    hoop 1.4 7.6 5.5 0.9 0.35 10 C8B898
+    animal ram 0 0 0 90 stand scale 1.3 coat E8E2D0
     box 0 1.6 0 2 1.6 2 F2EEE2
 
 shape OUTBACK_ROADHOUSE
@@ -76,35 +70,18 @@ shape KOALA_GUM_TREE
     tube 0 4.5 0 1.5 7 0.5 0.15 5 E0D8C8
     tube 0 4.5 0 -1.2 7.5 -0.3 0.15 5 E0D8C8
     blob 0 8 0 2.4 1.4 2.4 7A9A7A 0.3
-    blob 0.35 4.4 0 0.3 0.35 0.3 9A9A98
-    blob 0.45 4.85 0 0.22 0.2 0.22 9A9A98
-    mirror
-    blob 0.45 5.05 0.2 0.04 0.1 0.12 C8C8C8
-    blob 0.65 4.8 0 0.04 0.06 0.05 2A2A2A
+    animal koala 0.35 4.1 0 0 sit scale 1.08
 
 shape EMU_PAIR
     home AUSTRALIA | 0.006 8 70 | country free
     # Two emus striding across the scrub: shaggy grey-brown feathers, long necks, long strong legs.
-    blob 0 1.2 0 0.35 0.4 0.55 6A5A48
-    tube 0 1.4 0.45 0 2.0 0.6 0.06 4 4A4A50
-    blob 0 2.05 0.65 0.07 0.07 0.12 4A4A50
-    tube 0.12 0.9 0 0.12 0 0.25 0.04 3 7A6A58
-    tube -0.12 0.9 0 -0.12 0 -0.2 0.04 3 7A6A58
-    blob 1.8 1.15 -1.5 0.33 0.38 0.5 7A6A58
-    tube 1.8 1.35 -1.1 1.8 1.9 -0.95 0.06 4 4A4A50
-    tube 1.92 0.85 -1.5 1.92 0 -1.3 0.04 3 7A6A58
-    tube 1.68 0.85 -1.5 1.68 0 -1.7 0.04 3 7A6A58
+    animal emu 0 0 0 90 walk scale 1.21 coat 6A5A48
+    animal emu 1.8 0 -1.5 90 graze scale 1.16 coat 7A6A58
 
 shape WOMBAT
     home AUSTRALIA:TASMANIA, AUSTRALIA:VICTORIA, AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:SOUTH AUSTRALIA | 0.004 4 40 | country free
     # A wombat trundling along the verge at dusk: a stout brown barrel on short legs, a broad blunt head.
-    blob 0 0.35 0 0.3 0.3 0.5 6A5A48
-    blob 0 0.35 0.5 0.22 0.22 0.22 6A5A48
-    mirror
-    blob 0.15 0.55 0.6 0.05 0.06 0.04 5A4A38
-    mirror
-    mirrorx
-    tube 0.18 0.2 0.3 0.18 0 0.3 0.06 4 5A4A38
+    animal wombat 0 0 0 90 walk coat 6A5A48
 
 shape SURF_LIFESAVING_TOWER
     home AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:QUEENSLAND, AUSTRALIA:VICTORIA, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:SOUTH AUSTRALIA, NEW ZEALAND | 0.006 6 40 | coast
@@ -267,7 +244,7 @@ shape SLIT_DRUMS
 shape WAR_CANOE
     home SOLOMON ISLANDS, PAPUA NEW GUINEA | 0.01 8 50 | coast
     # A tomoko war canoe drawn up on the shore: a long black plank hull inlaid with shell, its prow and stern rising high.
-    tbox 0 0 0 0.4 6 0 0.6 0 0.5 6.5 1E1A14
+    hull 0 0 0 0.4 6 0 0.6 0 0.5 6.5 1E1A14
     tube 0 0.6 6.4 0 3.2 7.2 0.15 4 1E1A14
     tube 0 0.6 -6.4 0 2.8 -7 0.15 4 1E1A14
     repeat 10 0 0 1.2
@@ -288,7 +265,7 @@ shape HAUS_TAMBARAN
 shape OUTRIGGER_CANOE
     home FRENCH POLYNESIA, SAMOA, TONGA, FIJI, KIRIBATI, TUVALU, MARSHALL ISLANDS, MICRONESIA, PALAU, NAURU | 0.008 30 110 | water free
     # A va'a: a slim outrigger canoe, its float on two curved booms, a paddle laid across.
-    tbox 0 -0.2 0 0.3 4 0 0.3 0 0.35 4.2 F2F2F2
+    hull 0 -0.2 0 0.3 4 0 0.3 0 0.35 4.2 F2F2F2
     box 0.36 0.2 0 0.01 0.06 4 C83A2A
     tube 0 0.35 1.5 -1.8 0.3 1.5 0.05 4 8A6A48
     tube 0 0.35 -1.5 -1.8 0.3 -1.5 0.05 4 8A6A48

@@ -304,6 +304,12 @@ public:
     const std::vector<float> &positions() const { return m_pos; }
 
     /**
+     * @brief The vertex colours.
+     * @return rgba per vertex
+     */
+    const std::vector<unsigned char> &colors() const { return m_col; }
+
+    /**
      * @brief The vertices' normals.
      * @return xyz per vertex
      */
@@ -343,6 +349,13 @@ public:
      * @param[in] k      their colour multiplier
      */
     void shadeBelow( size_t first, float y, float k );
+
+    /**
+     * @brief Gives the vertices from one on new colours.
+     * @param[in] first  the first vertex concerned
+     * @param[in] paint  turns each colour into the new one
+     */
+    void repaint( size_t first, const std::function<Color( Color )> &paint );
 
     /**
      * @brief Tilts the vertices from one on along a direction, keeping them upright (a fence following a slope).
@@ -467,6 +480,12 @@ private:
     std::vector<float>         m_uv;             ///< emissive, gloss per vertex
     std::vector<float>         m_uv2;            ///< shade, sway per vertex
     float                      m_shade = 1.0f;   ///< shade for new vertices
+    /**
+     * @brief The far figures' builder, this one's alone, to add to.
+     * @return it
+     */
+    MeshBuilder &ownAfar();
+
     std::vector<std::pair<size_t, size_t>> m_stood;   ///< vertex ranges (first, end) of the figures of stood()
     std::shared_ptr<const MeshBuilder>     m_afar;    ///< what takes their places from afar
 };

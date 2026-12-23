@@ -79,6 +79,16 @@ void MeshBuilder::scaleSince( size_t first, Vector3 pivot, float k, Vector3 shif
     }
 }
 
+void MeshBuilder::repaint( size_t first, const std::function<Color( Color )> &paint )
+{
+    for ( size_t v = first; v < vertexCount(); ++v )
+    {
+        unsigned char *c = &m_col[v * 4];
+        const Color    k = paint( Color{ c[0], c[1], c[2], c[3] } );
+        c[0] = k.r, c[1] = k.g, c[2] = k.b, c[3] = k.a;
+    }
+}
+
 void MeshBuilder::smoothNormals( size_t first, float creaseDegrees )
 {
     const size_t n = m_pos.size() / 3;
@@ -431,10 +441,9 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
     for ( const auto &r : src.m_stood ) m_stood.emplace_back( vertexCount() + r.first, vertexCount() + r.second );
     if ( src.m_afar )
     {   // The lighter figures go where the others went.
-        auto afar = std::make_shared<MeshBuilder>( m_afar ? *m_afar : MeshBuilder{} );
-        afar->m_shade = m_shade;
-        afar->append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
-        m_afar = std::move( afar );
+        MeshBuilder &afar = ownAfar();
+        afar.m_shade = m_shade;
+        afar.append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
     }
     m_pos.reserve( m_pos.size() + n * 3 );
     for ( size_t i = 0; i < n; ++i )
@@ -693,9 +702,14 @@ void MeshBuilder::stood( const MeshBuilder &near, const MeshBuilder &far )
     const size_t first = vertexCount();
     append( near, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
     m_stood.emplace_back( first, vertexCount() );
-    auto afar = std::make_shared<MeshBuilder>( m_afar ? *m_afar : MeshBuilder{} );
-    afar->append( far, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
-    m_afar = std::move( afar );
+    ownAfar().append( far, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+}
+
+MeshBuilder &MeshBuilder::ownAfar()
+{
+    // Shared with a copy of this builder: take one of its own first. Else it grows in place (a herd adds many).
+    if ( !m_afar || m_afar.use_count() > 1 ) m_afar = std::make_shared<MeshBuilder>( m_afar ? *m_afar : MeshBuilder{} );
+    return const_cast<MeshBuilder &>( *m_afar );
 }
 
 MeshBuilder MeshBuilder::simplified( float minEdge ) const
