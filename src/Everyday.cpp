@@ -22,8 +22,6 @@ constexpr const char *BodyNames[] = { "hatch",   "saloon", "estate",    "suv",  
                                       "coupe",   "oldsaloon", "pickup", "fullsize", "flatbed", "van" };   ///< BodyE
 
 const Color Dark{ 34, 34, 38, 255 };      ///< bumpers, beds, undersides
-const Color Window{ 30, 40, 56, 255 };    ///< glass
-const Color Head{ 255, 246, 224, 255 };   ///< headlights
 const Color Tail{ 255, 24, 24, 255 };     ///< tail lights
 const Color Rim{ 170, 172, 178, 255 };    ///< rims
 
@@ -170,70 +168,61 @@ CarShape shapeOf( BodyE body )
 }
 
 /**
- * @brief A big pickup or a small lorry with an open bed: a cab, the bed with its sides, four wheels, lamps at both ends.
+ * @brief The cab of the small lorry, over its front wheels.
+ * @return the outline
+ */
+CarShape cabShape()
+{
+    CarShape s = outline( { { 0.86f, 0.76f, 0.38f, 1.0f },
+                            { 1.0f, 0.78f, 0.34f, 1.03f },
+                            { 2.05f, 0.78f, 0.34f, 1.02f },
+                            { 2.3f, 0.75f, 0.38f, 0.92f } },
+                          { { 0.88f, 0.76f, 1.02f, 0.76f, 1.02f },
+                            { 0.93f, 0.76f, 1.02f, 0.72f, 1.93f },
+                            { 1.72f, 0.76f, 1.01f, 0.70f, 1.93f },
+                            { 2.2f, 0.75f, 0.98f, 0.75f, 0.98f } },
+                          1.68f, 0.31f );
+    s.m_wheelRear = -20.0f;   // they stand under the bed: no arch in the cab
+    s.m_tail = LampE::TALL;
+    s.m_grille = 0.3f;
+    return s;
+}
+
+/**
+ * @brief A small lorry with an open bed: a cab, the bed with its sides, four wheels, lamps at both ends.
  * @param[out] mb     where the triangles go
- * @param[in]  lorry  the small lorry, its cab over the front wheels
  * @param[in]  d      how finely
  */
-void openBed( MeshBuilder &mb, bool lorry, CarDetailE d )
+void openBed( MeshBuilder &mb, CarDetailE d )
 {
-    const Color paint = keyA(), roof = keyB();
-    const float half = lorry ? 0.78f : 0.99f, length = lorry ? 4.6f : 5.7f, wheel = lorry ? 0.31f : 0.42f;
-    const float z0 = -length * 0.5f, z1 = length * 0.5f, floor = wheel + 0.02f, deck = lorry ? 0.78f : 0.86f;
-    const float back = lorry ? z1 - 1.45f : z1 - 3.05f;   // where the cab ends and the bed begins
-    const float cabFront = lorry ? z1 - 0.02f : z1 - 1.45f, top = lorry ? 1.95f : 1.98f;
-
-    // A shell's rounded box up close, a plain one from afar and where many stand parked.
-    auto shell = [&]( Vector3 at, Vector3 size, Color col )
+    const Color    paint = keyA();
+    const CarShape shape = cabShape();
+    Dress          dress;
+    dress.m_cabin = keyB();
+    buildCar( mb, shape, paint, d, dress, false );
+    auto board = [&]( Vector3 at, Vector3 half, Color col )
     {
-        if ( d != CarDetailE::NEAR )
-            mb.box( at, size, col, Mat{ 0.0f, 0.55f } );
+        if ( d == CarDetailE::FAR )
+            mb.box( at, half, col, Mat{ 0.0f, 0.55f } );
         else
-            buildShellBody( mb, at, size, col, col, d );
+            mb.roundBox( at, half, 0.028f, col, Mat{ 0.0f, 0.55f } );
     };
-    // The frame, the cab's lower half and (the pickup's) nose.
-    mb.box( { 0.0f, floor, 0.0f }, { half - 0.22f, 0.1f, length * 0.5f - 0.12f }, Dark );
-    shell( { 0.0f, ( floor + 1.14f ) * 0.5f, ( back + cabFront ) * 0.5f },
-           { half, ( 1.14f - floor ) * 0.5f, ( cabFront - back ) * 0.5f }, paint );
-    if ( !lorry )
-        shell( { 0.0f, ( floor + 1.14f ) * 0.5f, ( cabFront + z1 ) * 0.5f - 0.04f },
-               { half - 0.01f, ( 1.14f - floor ) * 0.5f - 0.015f, ( z1 - cabFront ) * 0.5f + 0.04f }, paint );
-    // Glass all round between corner posts, the roof on top.
-    const float gy = 1.14f + ( top - 1.14f ) * 0.45f, gh = ( top - 1.14f ) * 0.45f;
-    const float mid = ( back + cabFront ) * 0.5f, deep = ( cabFront - back ) * 0.5f;
-    mb.box( { 0.0f, gy, mid - 0.04f }, { half - 0.09f, gh + 0.02f, deep - 0.1f }, Window, Mat{ 0.0f, 0.9f } );
-    for ( float side : { -1.0f, 1.0f } )
-        for ( float z : { back + 0.12f, cabFront - 0.16f } )
-            mb.box( { side * ( half - 0.1f ), gy, z }, { 0.045f, gh + 0.01f, 0.06f }, roof, Mat{ 0.0f, 0.55f } );
-    shell( { 0.0f, top - 0.07f, mid - 0.04f }, { half - 0.06f, 0.09f, deep - 0.05f }, roof );
-    // The bed: its floor, sides and tailgate.
-    const float bed = ( z0 + back ) * 0.5f, bedDeep = ( back - z0 ) * 0.5f, wall = lorry ? 0.17f : 0.22f;
-    mb.box( { 0.0f, deck - 0.05f, bed }, { half - 0.02f, 0.06f, bedDeep - 0.01f }, Dark );
-    for ( float side : { -1.0f, 1.0f } )
-        mb.box( { side * ( half - 0.045f ), deck + wall, bed }, { 0.04f, wall, bedDeep - 0.02f }, paint, Mat{ 0.0f, 0.55f } );
-    mb.box( { 0.0f, deck + wall - 0.01f, z0 + 0.045f }, { half - 0.09f, wall, 0.04f }, paint, Mat{ 0.0f, 0.55f } );
-    if ( !lorry )   // the pickup's flanks reach down to the frame
-        for ( float side : { -1.0f, 1.0f } )
-            mb.box( { side * ( half - 0.06f ), ( floor + deck ) * 0.5f, bed }, { 0.05f, ( deck - floor ) * 0.5f, bedDeep - 0.03f },
-                    paint, Mat{ 0.0f, 0.55f } );
-    // Bumpers, the grille, lamps.
-    mb.box( { 0.0f, floor + 0.06f, z1 + 0.02f }, { half * 0.95f, 0.08f, 0.05f }, Dark );
-    mb.box( { 0.0f, floor + 0.06f, z0 }, { half * 0.95f, 0.07f, 0.04f }, Dark );
-    mb.box( { 0.0f, floor + 0.3f, z1 + 0.004f }, { half * 0.42f, 0.11f, 0.008f }, Dark, Mat{ 0.0f, 0.75f } );
+    // The lorry's frame and bed: its floor, the sides, the board behind the cab and the tailgate.
+    const float half = 0.78f, z0 = -2.3f, z1 = 0.84f, mid = ( z0 + z1 ) * 0.5f, deep = ( z1 - z0 ) * 0.5f;
+    mb.box( { 0.0f, 0.5f, mid + 0.1f }, { 0.36f, 0.09f, deep + 0.05f }, Dark );
+    mb.box( { 0.0f, 0.73f, mid }, { half - 0.02f, 0.06f, deep - 0.01f }, Dark );
     for ( float side : { -1.0f, 1.0f } )
     {
-        mb.box( { side * half * 0.68f, floor + 0.32f, z1 + 0.008f }, { 0.11f, 0.08f, 0.012f }, Head, Mat{ 0.7f, 0.3f } );
-        mb.box( { side * ( half - 0.1f ), deck + 0.04f, z0 - 0.004f }, { 0.07f, 0.13f, 0.012f }, Tail, Mat{ 0.5f, 0.3f } );
-        if ( d == CarDetailE::NEAR )
-        {
-            mb.box( { side * ( half + 0.08f ), 1.25f, cabFront - 0.14f }, { 0.09f, 0.012f, 0.012f }, Dark );
-            mb.box( { side * ( half + 0.17f ), 1.2f, cabFront - 0.14f }, { 0.035f, 0.12f, 0.055f }, Dark );
-        }
+        board( { side * ( half - 0.035f ), 0.92f, mid }, { 0.035f, 0.18f, deep }, paint );
+        mb.box( { side * ( half - 0.14f ), 0.62f, z0 - 0.004f }, { 0.09f, 0.05f, 0.014f }, Tail, Mat{ 0.5f, 0.3f } );
+        placeWheel( mb, { side * ( half - 0.13f ), shape.m_wheelR, -1.45f }, shape.m_wheelR, Rim,
+                    d == CarDetailE::FAR ? 0 : 1, 0.26f, 5, d == CarDetailE::FAR ? 0 : 14 );
+        placeWheel( mb, { side * ( half - 0.13f ), shape.m_wheelR, shape.m_wheelFront }, shape.m_wheelR, Rim,
+                    d == CarDetailE::FAR ? 0 : 1, 0.26f, 5, d == CarDetailE::FAR ? 0 : 14 );
     }
-    const float front = lorry ? z1 - 0.62f : z1 - 0.95f, rear = z0 + ( lorry ? 0.85f : 1.15f );
-    for ( float z : { front, rear } )
-        for ( float side : { -1.0f, 1.0f } )
-            placeWheel( mb, { side * ( half - 0.1f ), wheel, z }, wheel, Rim, d == CarDetailE::NEAR ? 1 : 0, 0.26f );
+    board( { 0.0f, 0.92f, z0 + 0.035f }, { half - 0.05f, 0.18f, 0.035f }, paint );
+    board( { 0.0f, 0.97f, z1 }, { half - 0.05f, 0.23f, 0.03f }, paint );
+    mb.box( { 0.0f, 0.42f, z0 + 0.02f }, { half * 0.9f, 0.05f, 0.04f }, Dark );
 }
 
 /**
@@ -433,11 +422,8 @@ std::pair<BodyE, int> parkedCar( const EverydayMix &mix, uint64_t hash )
 
 void buildEveryday( MeshBuilder &mb, BodyE body, CarDetailE detail )
 {
-    if ( body == BodyE::PICKUP || body == BodyE::FLATBED )
-    {
-        openBed( mb, body == BodyE::FLATBED, detail );
-        return;
-    }
+    if ( body == BodyE::PICKUP ) return buildPickup( mb, keyA(), keyB(), 5.7f, detail );
+    if ( body == BodyE::FLATBED ) return openBed( mb, detail );
     Dress dress;
     dress.m_cabin = keyB();
     buildCar( mb, shapeOf( body ), keyA(), detail, dress );

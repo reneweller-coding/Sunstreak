@@ -169,6 +169,7 @@ struct Cut
     int   m_wheel;   ///< buildWheel()'s level
     bool  m_trim;    ///< mirrors, seams, handles
     bool  m_far;     ///< the coarse section
+    bool  m_thin;    ///< every other column of the section only (a parked car)
 };
 
 /**
@@ -180,10 +181,10 @@ Cut cutOf( CarDetailE d )
 {
     switch ( d )
     {
-    case CarDetailE::PLAYER: return { 0.24f, 3, true, false };
-    case CarDetailE::NEAR: return { 0.7f, 2, true, false };
-    case CarDetailE::PARKED: return { 1.2f, 1, false, false };
-    default: return { 2.5f, 0, false, true };
+    case CarDetailE::PLAYER: return { 0.24f, 3, true, false, false };
+    case CarDetailE::NEAR: return { 0.7f, 2, true, false, false };
+    case CarDetailE::PARKED: return { 0.9f, 2, true, false, true };
+    default: return { 2.5f, 0, false, true, false };
     }
 }
 
@@ -373,7 +374,7 @@ Body buildBody( MeshBuilder &mb, const CarShape &shape, Color paint, const Dress
     // The columns the surface is built of: a parked car leaves out every other one.
     std::vector<int> cols;
     for ( int k = 0; k < half; ++k )
-        if ( cut.m_far || cut.m_wheel > 1 || k <= 1 || k == 3 || k == 5 || k == 7 || k == 8 || k + 1 == half )
+        if ( cut.m_far || !cut.m_thin || k <= 1 || k == 3 || k == 5 || k == 7 || k == 8 || k + 1 == half )
             cols.push_back( k );
     const size_t first = mb.vertexCount();
     for ( float side : { -1.0f, 1.0f } )
@@ -1059,6 +1060,7 @@ void buildCar( MeshBuilder &mb, const CarShape &shape, Color paint, CarDetailE d
     if ( cut.m_wheel >= 2 && !shape.m_dome )
         for ( float wheel : { shape.m_wheelFront, shape.m_wheelRear } )
         {
+            if ( wheel < z0 || wheel > z1 ) continue;   // not under this body (a lorry's rear axle)
             const float ra = shape.m_wheelR + shape.m_archGap;
             const int   steps = cut.m_wheel >= 3 ? 16 : 8;
             for ( float side : { -1.0f, 1.0f } )
@@ -1092,7 +1094,8 @@ void buildCar( MeshBuilder &mb, const CarShape &shape, Color paint, CarDetailE d
             for ( float side : { -1.0f, 1.0f } )
                 placeWheel( mb,
                             Vector3{ side * ( shape.m_track > 0.0f ? shape.m_track : hw - 0.155f ), shape.m_wheelR, z }, shape.m_wheelR, dress.m_rims,
-                            detail == CarDetailE::PARKED ? 0 : cut.m_wheel, 0.27f, shape.m_spokes );
+                            detail == CarDetailE::PARKED ? 1 : cut.m_wheel, 0.27f, shape.m_spokes,
+                            detail == CarDetailE::PARKED ? 14 : 0 );
     const Station &tail = shape.m_body.front();
     if ( shape.m_rally && !far )   // the board the rear plate is screwed to, below the high tail
         mb.box( Vector3{ 0.0f, 0.42f, tail.m_z + 0.075f }, Vector3{ 0.2f, 0.07f, 0.075f }, Trim );

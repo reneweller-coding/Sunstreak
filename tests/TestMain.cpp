@@ -1203,7 +1203,7 @@ int main()
                 bool laden = false;
                 for ( const std::string &l : shape.m_lines )
                     persons += l.rfind( "person ", 0 ) == 0 ? 1 : 0, laden = laden || l.rfind( "load ", 0 ) == 0;
-                const bool cheap = tn <= ( sig.m_twoWheeler ? ( persons > 1 || laden ? 2600u : 2200u ) : big ? 3850u : 3700u ) &&
+                const bool cheap = tn <= ( sig.m_twoWheeler ? ( persons > 1 || laden ? 2600u : 2200u ) : big ? 3850u : aboard ? 4000u : 3700u ) &&
                                    tf <= ( big ? 1400u : aboard && !sig.m_twoWheeler ? 1100u : 600u );
                 if ( !onRoad || !fits || !( tail && head ) || !cheap )
                     std::printf( "      %-24s near %5zu far %4zu  %.2f x %.2f  wheels %d low %.2f  lamps %d%d\n",
@@ -2264,9 +2264,9 @@ int main()
                 size_t      m_budget, m_min = SIZE_MAX, m_max = 0, m_sum = 0, m_n = 0;
                 void add( size_t t ) { m_min = std::min( m_min, t ), m_max = std::max( m_max, t ), m_sum += t, ++m_n; }
             };
-            Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3700 }, { "cars parked", 1600 },
+            Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3700 }, { "cars parked", 2800 },
                                { "cars from afar", 600 },  { "lorries and buses", 3850 }, { "lorries from afar", 1400 },
-                               { "other vehicles", 3700 }, { "other from afar", 800 },    { "figures up close", 1900 },
+                               { "other vehicles", 3750 }, { "other from afar", 800 },    { "figures up close", 1900 },
                                { "figures baked", 620 },   { "figures from afar", 300 } };
             bool wheels = true;
             for ( int car = 0; car < CarCount; ++car )

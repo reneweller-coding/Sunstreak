@@ -126,6 +126,16 @@ void buildLoad( MeshBuilder &mb, LoadE load, Vector3 at );
 bool buildRoadsideModel( MeshBuilder &mb, const std::string &kind, Color a, Color b, CarDetailE detail );
 
 /**
+ * @brief A pickup with a crew cab and an open bed.
+ * @param[out] mb      where the triangles go
+ * @param[in]  paint   its paint
+ * @param[in]  roof    the cab's
+ * @param[in]  length  its length (m)
+ * @param[in]  detail  how finely
+ */
+void buildPickup( MeshBuilder &mb, Color paint, Color roof, float length, CarDetailE detail );
+
+/**
  * @brief The rounded body of a bus, a van, a wagon or a coach: fills a box, upright flanks, rounded corners and roof.
  * @param[out] mb      where the triangles go
  * @param[in]  mid     the box's middle

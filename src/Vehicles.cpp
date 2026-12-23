@@ -92,7 +92,7 @@ struct Slab
  */
 void slabs( MeshBuilder &mb, const std::vector<Slab> &s, Color col, CarDetailE detail, Mat mat = Paint )
 {
-    const int                         seg = detail == CarDetailE::FAR ? 1 : detail == CarDetailE::PARKED ? 2 : 3;
+    const int                         seg = detail == CarDetailE::FAR ? 1 : 3;
     std::vector<std::vector<Vector3>> rings;
     for ( const Slab &q : s )
     {
@@ -242,7 +242,7 @@ void fenders( MeshBuilder &m, float half, float r, float z, Color col, CarDetail
 void spokedWheel( MeshBuilder &mb, Vector3 at, float r, Color col, CarDetailE d )
 {
     const bool  lean = d == CarDetailE::FAR || d == CarDetailE::PARKED;   // standing in the scenery: many of them
-    const int   n = d == CarDetailE::FAR ? 6 : lean ? 8 : 12, sides = lean ? 3 : 4;
+    const int   n = d == CarDetailE::FAR ? 6 : 12, sides = lean ? 3 : 4;
     const float t = std::max( 0.022f, r * 0.07f );
     auto        p = [&]( int i, float rad )
     {
@@ -307,41 +307,12 @@ void schoolBus( MeshBuilder &mb, bool chicken, CarDetailE d )
 }
 
 /**
- * @brief A pickup.
+ * @brief A region's pickup.
  * @param[out] mb  where the triangles go
  * @param[in]  c   its paint
  * @param[in]  d   how finely
  */
-void pickup( MeshBuilder &mb, Color c, CarDetailE d )
-{
-    // The front body with the bonnet, the cab on it, the open bed behind.
-    slabs( mb,
-           { { 0.45f, -0.55f, 2.42f, 0.88f, 0.2f },
-             { 0.65f, -0.55f, 2.5f, 0.96f, 0.26f },
-             { 1.08f, -0.55f, 2.48f, 0.96f, 0.26f },
-             { 1.23f, -0.55f, 2.3f, 0.88f, 0.3f } },
-           c, d );
-    slabs( mb,
-           { { 1.18f, -0.52f, 1.2f, 0.93f, 0.14f },
-             { 1.3f, -0.52f, 1.14f, 0.92f, 0.16f },
-             { 1.86f, -0.48f, 0.72f, 0.84f, 0.2f },
-             { 1.97f, -0.36f, 0.56f, 0.7f, 0.22f } },
-           c, d );
-    pane( mb, 0.74f, 1.34f, 1.11f, 1.8f, 0.78f );
-    pane( mb, 0.72f, 1.36f, -0.515f, 1.8f, -0.485f, -1.0f );
-    sideWindows( mb, 0.9f, 1.34f, 1.78f, -0.35f, 0.62f, 1 );
-    block( mb, d, Vector3{ 0, 0.6f, -1.4f }, Vector3{ 0.93f, 0.13f, 0.9f }, 0.05f, paintShade( c, 0.6f ), Paint );
-    for ( float side : { -1.0f, 1.0f } )
-        block( mb, d, Vector3{ side * 0.91f, 0.95f, -1.42f }, Vector3{ 0.06f, 0.32f, 0.9f }, 0.045f, c, Paint );
-    block( mb, d, Vector3{ 0, 0.95f, -2.28f }, Vector3{ 0.96f, 0.32f, 0.05f }, 0.04f, c, Paint );
-    block( mb, d, Vector3{ 0, 0.6f, 2.5f }, Vector3{ 0.93f, 0.12f, 0.07f }, 0.05f, Dark );
-    block( mb, d, Vector3{ 0, 0.55f, -2.33f }, Vector3{ 0.9f, 0.08f, 0.06f }, 0.04f, Dark );
-    block( mb, d, Vector3{ 0, 0.93f, 2.48f }, Vector3{ 0.45f, 0.11f, 0.02f }, 0.015f, Dark, Chrome );
-    fenders( mb, 0.98f, 0.4f, 1.6f, paintShade( c, 0.75f ), d );
-    fenders( mb, 0.98f, 0.4f, -1.4f, paintShade( c, 0.75f ), d );
-    tyres( mb, 0.98f, 0.4f, { 1.6f, -1.4f }, d );
-    lights( mb, 0.95f, 0.85f, 2.49f, -2.32f, d );
-}
+void pickup( MeshBuilder &mb, Color c, CarDetailE d ) { buildPickup( mb, c, c, 5.08f, d ); }
 
 /**
  * @brief A long-nosed rig with one trailer, or a road train with three.
@@ -777,7 +748,7 @@ void motorbike( MeshBuilder &mb, Color c, CarDetailE d )
     const int   n = far ? 4 : parked ? 5 : 8;
     const Color silver = rgb( 170, 172, 178 ), seat = rgb( 34, 30, 30 );
     for ( float z : { 0.68f, -0.62f } )
-        placeWheel( mb, { 0.0f, 0.31f, z }, 0.31f, silver, far || parked ? 0 : 1, 0.11f, 5, far || parked ? 8 : 12 );
+        placeWheel( mb, { 0.0f, 0.31f, z }, 0.31f, silver, far ? 0 : 1, 0.11f, 5, far ? 8 : 12 );
     mb.ball( { 0.0f, 0.74f, 0.14f }, { 0.16f, 0.14f, 0.3f }, c, far || parked ? 0 : 1, Paint );
     mb.limb( { 0.0f, 0.74f, -0.08f }, { 0.0f, 0.77f, -0.55f }, 0.09f, 0.08f, n, seat, {}, 1 );
     mb.limb( { 0.0f, 0.72f, -0.55f }, { 0.0f, 0.78f, -0.82f }, 0.09f, 0.03f, n, c, Paint, 1 );
@@ -838,8 +809,8 @@ bool buildRoadsideModel( MeshBuilder &mb, const std::string &kind, Color a, Colo
         car( classicShape() );
     else if ( kind == "sports" )
         car( playerShape( 1 ) );
-    else if ( kind == "pickup" )
-        pickup( mb, a, d );
+    else if ( kind == "pickup" )   // much is built onto these: canopies, benches, loads
+        pickup( mb, a, d == CarDetailE::NEAR ? CarDetailE::PARKED : d );
     else if ( kind == "jeep" || kind == "jeepopen" )
         jeep( mb, a, kind == "jeepopen", d );
     else if ( kind == "bubble" || kind == "tinsnail" )
@@ -865,6 +836,36 @@ bool buildRoadsideModel( MeshBuilder &mb, const std::string &kind, Color a, Colo
     else
         return false;
     return true;
+}
+
+void buildPickup( MeshBuilder &mb, Color paint, Color roof, float length, CarDetailE detail )
+{
+    const float k = length / 5.7f;
+    CarShape    shape;
+    shape.m_body = { { -2.85f * k, 0.94f, 0.54f, 1.05f },
+                     { -2.65f * k, 0.98f, 0.46f, 1.09f },
+                     { 1.3f * k, 0.98f, 0.46f, 1.12f },
+                     { 2.55f * k, 0.95f, 0.48f, 1.07f },
+                     { 2.85f * k, 0.94f, 0.56f, 0.99f } };
+    shape.m_cabin = { { -0.32f * k, 0.93f, 1.1f, 0.93f, 1.1f },
+                      { -0.2f * k, 0.93f, 1.1f, 0.82f, 1.9f },
+                      { 0.72f * k, 0.93f, 1.1f, 0.80f, 1.9f },
+                      { 1.42f * k, 0.92f, 1.1f, 0.90f, 1.1f } };
+    shape.m_wheelFront = 1.9f * k;
+    shape.m_wheelRear = -1.7f * k;
+    shape.m_wheelR = 0.42f;
+    shape.m_tail = LampE::TALL;
+    shape.m_grille = 1.0f;
+    Dress dress;
+    dress.m_cabin = roof;
+    buildCar( mb, shape, paint, detail, dress );
+    // The bed: a dark floor on the body behind the cab, rounded sides and a tailgate round it.
+    const float z0 = -2.76f * k, z1 = -0.36f * k, mid = ( z0 + z1 ) * 0.5f, deep = ( z1 - z0 ) * 0.5f;
+    mb.box( { 0.0f, 1.09f, mid }, { 0.84f, 0.045f, deep - 0.02f }, Dark );
+    for ( float side : { -1.0f, 1.0f } )
+        block( mb, detail, { side * 0.875f, 1.12f, mid }, { 0.05f, 0.14f, deep }, 0.028f, paint, Paint );
+    block( mb, detail, { 0.0f, 1.12f, z0 + 0.03f }, { 0.86f, 0.14f, 0.04f }, 0.028f, paint, Paint );
+    block( mb, detail, { 0.0f, 1.12f, z1 }, { 0.86f, 0.14f, 0.03f }, 0.028f, paint, Paint );
 }
 
 void buildShellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Color roof, CarDetailE detail )
@@ -1381,8 +1382,8 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
     const Color dark = rgb( 40, 40, 44 ), seatCol = rgb( 34, 30, 30 ), silver = rgb( 170, 172, 178 );
     const Mat   gloss{ 0.0f, 0.55f }, matt{ 0.0f, 0.05f }, chrome{ 0.0f, 0.75f };
     for ( float z : { 0.68f, -0.66f } )
-        placeWheel( mb, Vector3{ 0.0f, 0.25f, z }, 0.25f, silver, far || parked ? 0 : 1, 0.11f, 5,
-                    far || parked ? 8 : 14 );
+        placeWheel( mb, Vector3{ 0.0f, 0.25f, z }, 0.25f, silver, far ? 0 : 1, 0.11f, 5,
+                    far ? 8 : parked ? 12 : 14 );
     auto soft = [&]( Vector3 at, Vector3 half, float bevel, Color col, Mat mat )
     {
         if ( far || parked )
