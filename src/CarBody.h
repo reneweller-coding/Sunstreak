@@ -128,7 +128,7 @@ CarShape beetleShape();
 CarShape estateShape();
 
 /**
- * @brief A shade of a paint that stays a key colour if the paint is one (keyA()), so that one mesh serves every paint.
+ * @brief A shade of a paint that stays a key colour if the paint is one (keyA(), keyB(), keyC()), so that one mesh serves every paint.
  * @param[in] paint  the paint
  * @param[in] k      the shade, 0..1
  * @return the colour

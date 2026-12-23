@@ -174,9 +174,9 @@ void fronds( MeshBuilder &m, Vector3 top, int n, float len, float droop, Color c
         const Vector3 mid = { top.x + d.x * len * 0.5f, top.y + len * 0.18f, top.z + d.z * len * 0.5f };
         const Vector3 tip = { top.x + d.x * len, top.y - droop, top.z + d.z * len };
         m.tri( top, Vector3Add( mid, s ), mid, col );
-        m.tri( top, mid, Vector3Subtract( mid, s ), scaleColor( col, 0.85f ) );
+        m.tri( top, mid, Vector3Subtract( mid, s ), paintShade( col, 0.85f ) );
         m.tri( Vector3Add( mid, s ), tip, mid, col );
-        m.tri( mid, tip, Vector3Subtract( mid, s ), scaleColor( col, 0.85f ) );
+        m.tri( mid, tip, Vector3Subtract( mid, s ), paintShade( col, 0.85f ) );
     }
 }
 
@@ -531,7 +531,7 @@ void dome( MeshBuilder &m, Vector3 base, float r, float h, Color col, Mat mat )
                     a1 = 0.25f * Tau * static_cast<float>( i + 1 ) / rings;
         const float y0 = std::sin( a0 ) * h, y1 = std::sin( a1 ) * h;
         m.cylinder( Vector3{ base.x, base.y + y0, base.z }, std::cos( a0 ) * r, std::cos( a1 ) * r, y1 - y0, 16,
-                    i % 2 ? scaleColor( col, 0.97f ) : col, mat );
+                    i % 2 ? paintShade( col, 0.97f ) : col, mat );
     }
 }
 

@@ -873,8 +873,10 @@ void buildWings( MeshBuilder &mb, const CarShape &shape, Color paint, const Cut 
 
 Color paintShade( Color paint, float k )
 {
-    if ( paint.g == 1 && paint.r == paint.b && paint.r > 1 )
-        return keyA( clampf( ( static_cast<float>( paint.r ) - 2.0f ) / 248.0f * k, 0.01f, 1.0f ) );
+    auto shade = [k]( unsigned char v ) { return clampf( ( static_cast<float>( v ) - 2.0f ) / 248.0f * k, 0.01f, 1.0f ); };
+    if ( paint.g == 1 && paint.r == paint.b && paint.r > 1 ) return keyA( shade( paint.r ) );
+    if ( paint.r == 1 && paint.g == paint.b && paint.g > 1 ) return keyB( shade( paint.g ) );
+    if ( paint.b == 1 && paint.r == paint.g && paint.r > 1 ) return keyC( shade( paint.r ) );
     return scaleColor( paint, k );
 }
 

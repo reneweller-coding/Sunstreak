@@ -3216,7 +3216,7 @@ int main()
 
     {   // How the towns are built: the lines read, the houses of closed rows fit their lots, their fronts leave the shops room.
         check( architectureErrors() == 0 && !buildingStyles().empty(), "data/architecture.txt reads without errors" );
-        bool   fits = true, flat = true, light = true;
+        bool   fits = true, flat = true, light = true, painted = true;
         size_t heaviest = 0;
         for ( const BuildingStyle *style : buildingStyles() )
             for ( const auto &which : style->m_shapes )
@@ -3253,6 +3253,16 @@ int main()
                     std::printf( "      %s stands %.2f m out of its front below 4.2 m\n", shape->m_name.c_str(), out );
                     flat = false;
                 }
+                // A key colour that was darkened as if it were a plain one: magenta, cyan or yellow in the street.
+                bool torn = false;
+                for ( size_t v = 0; v + 3 < mesh.colors().size(); v += 4 )
+                {
+                    const unsigned char *c = mesh.colors().data() + v;
+                    torn = torn || ( c[1] == 0 && c[0] == c[2] && c[0] > 1 ) || ( c[0] == 0 && c[1] == c[2] && c[1] > 1 ) ||
+                           ( c[2] == 0 && c[0] == c[1] && c[0] > 1 );
+                }
+                if ( torn ) std::printf( "      %s has a torn key colour\n", shape->m_name.c_str() );
+                painted = painted && !torn;
                 const size_t tris = mesh.triangleCount(), most = all1.y > 34.0f ? 1600 : 900;
                 heaviest = std::max( heaviest, tris );
                 if ( tris > most )
@@ -3265,6 +3275,7 @@ int main()
         check( fits, "the houses of closed rows fill their lots exactly" );
         check( flat, "the fronts of town buildings leave the shops their place" );
         check( light, "town buildings keep to their budget of triangles" );
+        check( painted, "town buildings take the colours of their street all over" );
         const auto styled = []( const char *place )
         {
             for ( int b = 0; b < biomeCount(); ++b )
