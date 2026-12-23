@@ -17,9 +17,9 @@
   changes lanes or goes round. Rivals, local heroes, thieves and patrol cars are subject to the same rules, the replay
   shows the accident, and what slides goes farther on a wet or snowy road. The smoke of your own tyres is thinner and
   shorter, so that it hides nothing.
-- **Each country's own vehicles:** 120 vehicles of the data files now drive in the moving traffic, and 165 of the 202
-  countries and territories have some of their own: taxis, shared minibuses, buses, tuk-tuks and other three-wheelers,
-  lorries, mopeds and motorcycles, by town and country.
+- **Each country's own vehicles:** 134 vehicles of the data files now drive in the moving traffic, and all but a very few
+  of the 202 countries and territories have some of their own: taxis, shared minibuses, buses, tuk-tuks and other
+  three-wheelers, lorries, mopeds and motorcycles, by town and country.
 - **An everyday mix of their own:** which cars fill the road, and in which paints, follows the country too: 13 bodies
   (from hatchback, saloon and pickup to the Japanese small box car and the flatbed lorry) in 25 paints, set for all
   twelve regions of the world and for 42 countries of their own, in the new `data/traffic.txt`. The cars parked along the
@@ -31,6 +31,10 @@
 - **Animals:** every animal is one continuous body now, with legs, tail, horns, coat patterns and stripes, on the road,
   in the herds and yards, in the air and in the sea, and there are more kinds of them (the new `data/animals.txt`, 240
   entries, colour variants and young among them).
+- **No more leaps for no reason:** now and then the car flew into the air on a level road (a rounding error in the shortest
+  steps of the physics); it stays on the ground now unless the road falls away under it.
+- **Repaired:** the replay shows the skid marks, smoke and sparks of the others too; a wrecked ambulance no longer keeps the
+  traffic making way for it; marks on the road no longer depend on the frame rate.
 
 ## 1.2.1
 

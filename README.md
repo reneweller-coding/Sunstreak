@@ -508,7 +508,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
                                   data again, saving the run, an ambulance or fire engine close by, three vehicles
                                   coming the other way close by, or further off with the last overtaking the others
                                   (ONCOMING TRAFFIC on, DENSE), after T seconds
-    --action crash_scooters|crash_car|crash_truck|crash_oncoming|crash_rest[_replay] T
+    --action crash_scooters|crash_car|crash_truck|crash_oncoming|crash_rest|crash_own|crash_own_big[_replay] T
                                   testing: stage that crash after T seconds; with _replay, the replay five seconds later
     --resume                      continue the saved endless run
     --code XXXXX-XXXXX-XXXXX      drive a Track Lab code
