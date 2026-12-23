@@ -25,3 +25,1009 @@ shape PARIS_HAUSSMANN
     cyl -2.3 23.3 4.6 0.13 0.1 0.5 5 B8623E
     repeat 5 0.65 0 0
     cyl -2.3 23.3 -4.6 0.13 0.1 0.5 5 B8623E
+
+# --- London ------------------------------------------------------------------
+
+shape LONDON_TERRACE
+    # A terraced house of London: white stucco round the first floor, stock brick above, sash windows, a black iron
+    # balcony, a parapet, and on each party wall a broad chimney stack with its row of clay pots.
+    box 0 7.5 0 6 7.5 2.5 A
+    box 6.03 5.9 0 0.04 1.7 2.5 F2EFE6
+    casements 6.07 4.4 -2.5 0 1 5 3.0 2 1 1.15 2.4 FAFAF4 lit 0.35 bar
+    casements 6 7.8 -2.5 0 1 5 5.8 2 2 1.05 1.9 FAFAF4 lit 0.3 bar head D8CDB6 sill F2EFE6
+    box 6.3 4.35 0 0.32 0.09 2.45 E8E4D8
+    railing 6.6 4.4 -2.4 0 1 4.8 0.95 15171A 17
+    box 6.14 7.62 0 0.16 0.14 2.5 F2EFE6
+    box 6.16 13.85 0 0.2 0.16 2.5 F2EFE6
+    box 5.9 14.65 0 0.14 0.65 2.5 A:0.92
+    box 5.95 15.35 0 0.2 0.08 2.5 F2EFE6
+    quad 5.7 15 2.5 5.7 15 -2.5 2 17.2 -2.5 2 17.2 2.5 565C66
+    quad 2 17.2 -2.5 -6 16 -2.5 -6 16 2.5 2 17.2 2.5 50565E
+    box -3 15.5 0 3 0.5 2.5 A:0.85
+    mirror
+    box 0.5 16.8 2.25 1.5 1.9 0.25 A:0.8
+    mirror
+    box 0.5 18.75 2.25 1.6 0.08 0.25 D8CDB6
+    mirror
+    repeat 5 0.6 0 0
+    cyl -0.7 18.8 2.25 0.14 0.11 0.55 6 B8623E
+    windows -6 4 2.5 0 -1 5 11
+
+shape LONDON_STUCCO
+    # The white stucco terrace of the finer squares: a deep balcony on the first floor, tall French windows with
+    # pediments, a heavy cornice, an attic storey and dormers.
+    box 0 8 0 6 8 2.5 EEEBE0
+    casements 6 4.45 -2.5 0 1 5 3.6 2 1 1.15 2.9 FFFFFF lit 0.35 bar
+    casements 6 8.3 -2.5 0 1 5 4.6 2 1 1.1 2.3 FFFFFF lit 0.3 bar head D9D5C8 sill D9D5C8
+    repeat 2 0 0 2.5
+    tri 6.1 11.95 -0.45 6.1 11.95 -2.05 6.1 12.45 -1.25 D9D5C8
+    box 6.5 4.3 0 0.52 0.12 2.5 D9D5C8
+    railing 6.98 4.4 -2.5 0 1 5 1.0 15171A 18
+    box 6.2 12.95 0 0.22 0.1 2.5 E0DCD0
+    casements 6 13.2 -2.5 0 1 5 1.9 2 1 1.0 1.35 FFFFFF lit 0.3 bar
+    box 6.4 15.35 0 0.45 0.24 2.5 DCD8CA
+    box 5.9 16 0 0.14 0.45 2.5 EEEBE0
+    tbox 0 15.6 0 5.8 2.5 -0.5 18.2 0 3.6 2.5 4E545E
+    box 4.9 16.9 0 0.6 0.6 0.55 EEEBE0
+    box 5.52 16.9 0 0.02 0.42 0.38 C lit
+    mirror
+    box -1 18.3 2.25 1.4 1.0 0.25 E4E0D4
+    mirror
+    repeat 4 0.6 0 0
+    cyl -1.9 19.3 2.25 0.14 0.11 0.5 6 B8623E
+    windows -6 4 2.5 0 -1 5 11
+
+shape GEORGIAN_BRICK
+    # A Georgian front of the country towns of the British Isles: red brick, white sashes under flat brick arches, a
+    # stone band, a slate roof with chimneys at the ends.
+    box 0 4.9 0 6 4.9 5 A
+    casements 6 4.3 -5 0 1 10 5.2 4 2 1.05 1.7 FAFAF4 lit 0.3 bar head A:1.3 sill E8E2D2
+    box 6.06 4.3 0 0.07 0.1 5 E8E2D2
+    box 6.15 9.75 0 0.2 0.14 5 E8E2D2
+    quad 6.4 9.9 5 6.4 9.9 -5 0 13.4 -5 0 13.4 5 B
+    quad 0 13.4 -5 -6 9.9 -5 -6 9.9 5 0 13.4 5 B:0.85
+    tri -6 9.8 -5 0 13.4 -5 6 9.8 -5 A:0.9
+    tri -6 9.8 5 6 9.8 5 0 13.4 5 A:0.9
+    mirror
+    box 0 13.0 4.7 0.9 1.6 0.3 A:0.85
+    mirror
+    repeat 3 0.55 0 0
+    cyl -0.55 14.6 4.7 0.14 0.11 0.5 6 B8623E
+    repeat 2 0 0 4.4
+    box 4.3 11.0 -2.2 0.7 0.55 0.55 F2EEE2
+    repeat 2 0 0 4.4
+    box 5.02 11.0 -2.2 0.02 0.4 0.4 C lit
+    repeat 2 0 0 4.4
+    quad 5.1 11.55 -1.55 5.1 11.55 -2.85 3.6 12.1 -2.85 3.6 12.1 -1.55 B:0.7
+    windows -6 3.5 5 0 -1 10 6
+
+# --- The Netherlands and Flanders --------------------------------------------
+
+shape AMSTERDAM_STEP
+    # A narrow canal house with a step gable: tall white-framed windows, a hoist beam under the top, white caps on the
+    # steps.
+    box 0 6.6 0 6 6.6 2.5 A
+    casements 6 4.3 -2.5 0 1 5 8.7 3 3 0.95 2.2 F4F1E8 lit 0.35 bar sill E8E2D2
+    box 5.85 13.55 0 0.16 0.45 2.45 A
+    box 5.85 14.45 0 0.16 0.45 1.8 A
+    box 5.85 15.35 0 0.16 0.45 1.15 A
+    box 5.85 16.25 0 0.16 0.45 0.55 A
+    mirror
+    box 5.9 14.05 2.14 0.24 0.07 0.36 E8E2D2
+    mirror
+    box 5.9 14.95 1.48 0.24 0.07 0.36 E8E2D2
+    mirror
+    box 5.9 15.85 0.86 0.24 0.07 0.33 E8E2D2
+    box 5.9 16.78 0 0.24 0.08 0.6 E8E2D2
+    casements 6.02 13.3 -0.7 0 1 1.4 1.9 1 1 0.9 1.4 F4F1E8 lit 0.4 bar
+    box 6.5 15.75 0 0.52 0.09 0.09 2A2420
+    box 6.92 15.58 0 0.04 0.16 0.04 2A2420
+    quad -6 13.2 2.45 5.7 13.2 2.45 5.7 16.0 0 -6 16.0 0 B
+    quad 5.7 13.2 -2.45 -6 13.2 -2.45 -6 16.0 0 5.7 16.0 0 B
+    tri -6 13.2 -2.5 -6 13.2 2.5 -6 16.0 0 A:0.8
+    box -2 15.9 1.2 0.35 0.9 0.35 A:0.7
+    windows -6 4 2.5 0 -1 5 9
+
+shape AMSTERDAM_NECK
+    # A neck gable: a narrow raised neck between two white stone scrolls, a little pediment on top.
+    box 0 7.2 0 6 7.2 2.5 A
+    casements 6 4.3 -2.5 0 1 5 9.8 3 3 0.95 2.5 F4F1E8 lit 0.35 bar head E8E2D2
+    box 6.14 14.45 0 0.18 0.14 2.5 E8E2D2
+    box 5.9 16.1 0 0.14 1.55 1.15 A
+    mirror
+    tri 5.95 14.6 1.15 5.95 14.6 2.45 5.95 16.7 1.15 E8E2D2
+    mirror
+    box 6.05 14.75 2.2 0.05 0.22 0.25 E8E2D2
+    box 5.95 17.75 0 0.2 0.1 1.35 E8E2D2
+    tri 6.05 17.85 1.2 6.05 17.85 -1.2 6.05 18.7 0 E8E2D2
+    casements 6.05 14.8 -0.8 0 1 1.6 2.3 1 1 1.0 1.8 F4F1E8 lit 0.4 bar
+    box 6.5 17.35 0 0.52 0.09 0.09 2A2420
+    box 6.92 17.18 0 0.04 0.16 0.04 2A2420
+    quad -6 14.4 2.45 5.7 14.4 2.45 5.7 17.2 0 -6 17.2 0 B
+    quad 5.7 14.4 -2.45 -6 14.4 -2.45 -6 17.2 0 5.7 17.2 0 B
+    tri -6 14.4 -2.5 -6 14.4 2.5 -6 17.2 0 A:0.8
+    box -2.5 17.1 -1.2 0.35 0.9 0.35 A:0.7
+    windows -6 4 2.5 0 -1 5 10
+
+shape AMSTERDAM_BELL
+    # A bell gable: its sides swing in like a bell's and end in a rounded stone crown.
+    box 0 6 0 6 6 2.5 A
+    casements 6 4.3 -2.5 0 1 5 7.6 3 3 0.95 1.95 F4F1E8 lit 0.35 bar sill E8E2D2
+    tbox 5.9 12.0 0 0.14 2.5  5.9 13.0 0 0.14 1.45 A
+    tbox 5.9 13.0 0 0.14 1.45  5.9 15.0 0 0.14 1.05 A
+    tbox 5.9 15.0 0 0.2 1.3  5.9 15.3 0 0.2 1.3 E8E2D2
+    tbox 5.9 15.3 0 0.16 1.15  5.9 15.9 0 0.16 0.7 E8E2D2
+    tbox 5.9 15.9 0 0.16 0.7  5.9 16.15 0 0.16 0.2 E8E2D2
+    mirror
+    quad 6.08 12.0 2.5 6.08 13.0 1.45 6.08 13.25 1.45 6.08 12.25 2.5 E8E2D2
+    mirror
+    quad 6.08 13.0 1.45 6.08 15.0 1.05 6.08 15.0 1.25 6.08 13.25 1.45 E8E2D2
+    casements 6.05 12.3 -0.75 0 1 1.5 2.3 1 1 0.95 1.7 F4F1E8 lit 0.4 bar
+    box 6.5 14.6 0 0.52 0.09 0.09 2A2420
+    box 6.92 14.43 0 0.04 0.16 0.04 2A2420
+    quad -6 12.0 2.45 5.7 12.0 2.45 5.7 15.0 0 -6 15.0 0 B
+    quad 5.7 12.0 -2.45 -6 12.0 -2.45 -6 15.0 0 5.7 15.0 0 B
+    tri -6 12.0 -2.5 -6 12.0 2.5 -6 15.0 0 A:0.8
+    box -1 15.0 -1.2 0.35 0.9 0.35 A:0.7
+    windows -6 4 2.5 0 -1 5 8
+
+# --- Berlin ------------------------------------------------------------------
+
+shape BERLIN_ALTBAU
+    # A Berlin Altbau: high stucco storeys, a bay (Erker) running up the middle with balconies beside it, cornices, a
+    # steep tiled roof with a gabled dormer over the bay.
+    box 0 9.4 0 6 9.4 5 A
+    casements 6 4.5 -5 0 1 3.2 14.0 2 4 0.95 2.3 F6F4EC lit 0.3 bar head A:1.12
+    casements 6 4.5 1.8 0 1 3.2 14.0 2 4 0.95 2.3 F6F4EC lit 0.3 bar head A:1.12
+    box 6.4 11.6 0 0.42 6.9 1.55 A:1.06
+    tbox 6.15 4.2 0 0.15 1.0  6.4 4.7 0 0.42 1.55 A:0.9
+    casements 6.82 4.7 -1.55 0 1 3.1 13.8 2 4 1.0 2.3 F6F4EC lit 0.35 bar
+    repeat 4 0 3.5 0
+    box 6.45 4.55 0 0.45 0.1 1.6 A:1.15
+    mirror
+    repeat 3 0 3.5 0
+    box 6.45 8.05 3.2 0.48 0.08 1.3 A:1.1
+    mirror
+    repeat 3 0 3.5 0
+    railing 6.9 8.1 1.95 0 1 2.5 0.95 26282C 9
+    box 6.12 7.85 0 0.14 0.12 5 A:1.15
+    box 6.3 18.75 0 0.35 0.25 5 A:1.15
+    tbox 0 18.9 0 6.1 5 -0.5 23 0 2.2 5 B
+    box 5.6 19.9 0 0.7 0.95 1.5 A:1.06
+    tri 6.32 20.85 1.7 6.32 20.85 -1.7 6.32 22.4 0 A:1.1
+    casements 6.3 19.1 -1.2 0 1 2.4 1.6 2 1 0.75 1.1 F6F4EC lit 0.4
+    mirror
+    box 4.7 20.1 3.3 0.7 0.5 0.5 A:0.9
+    mirror
+    box 5.42 20.1 3.3 0.02 0.36 0.36 C lit
+    mirror
+    box -1.5 23 3.8 0.9 0.8 0.3 A:0.7
+    windows -6 4 5 0 -1 10 14.5
+
+shape BERLIN_BALCONIES
+    # Another of the period: two stacks of deep balconies with solid plaster parapets, flower boxes, a rounded gable
+    # in the middle.
+    box 0 9 0 6 9 5 A
+    casements 6 4.5 -5 0 1 10 13.6 5 4 1.0 2.25 F6F4EC lit 0.3 bar head A:1.12
+    mirror
+    repeat 3 0 3.4 0
+    box 6.5 7.9 3.0 0.5 0.1 1.2 A:0.9
+    mirror
+    repeat 3 0 3.4 0
+    box 6.95 8.5 3.0 0.06 0.5 1.2 A:1.12
+    mirror
+    repeat 3 0 3.4 0
+    box 6.5 8.5 4.15 0.45 0.5 0.06 A:1.05
+    mirror
+    repeat 3 0 3.4 0
+    box 6.5 8.5 1.85 0.45 0.5 0.06 A:1.05
+    box 6.14 7.85 0 0.16 0.14 5 A:1.15
+    box 6.35 18.15 0 0.42 0.28 5 A:1.15
+    box 5.9 19.2 0 0.14 0.85 1.8 A
+    dome 5.9 20.0 0 1.5 1.1 A
+    box 6.03 19.2 0 0.02 0.4 0.55 C lit
+    tbox 0 18.2 0 5.8 5 -0.5 21.6 0 2.6 5 B
+    mirror
+    box 5.0 19.2 3.4 0.6 0.55 0.55 A:0.9
+    mirror
+    box 5.62 19.2 3.4 0.02 0.4 0.4 C lit
+    mirror
+    box -1.5 22 4 0.9 0.9 0.3 A:0.7
+    windows -6 4 5 0 -1 10 14
+
+# --- Rome and Bologna --------------------------------------------------------
+
+shape ROME_PALAZZO
+    # A house of Rome: terracotta plaster, green louvred shutters, stone window surrounds, broad tiled eaves and on the
+    # roof an altana, an open loggia under its own little roof.
+    box 0 8 0 6 8 5 A
+    casements 6 4.4 -5 0 1 10 11.1 3 3 1.15 2.1 E8DCC2 lit 0.3 bar shutters 3E6448 head E8DCC2 sill E8DCC2
+    box 6.1 8.0 0 0.12 0.1 5 E8DCC2
+    box 6.05 8 -4.8 0.06 8 0.2 E8DCC2
+    box 6.05 8 4.8 0.06 8 0.2 E8DCC2
+    box 6.2 15.8 0 0.25 0.14 5 E8DCC2
+    box 6.45 16.1 0 0.55 0.1 5 6A4A34
+    tbox 0.4 16.2 0 6.6 5 0 17.6 0 3.2 5 B
+    box -0.5 18.2 -2 2.2 0.9 2.2 A:0.95
+    repeat 3 0 0 2.0
+    box 1.6 20.0 -4.0 0.16 0.9 0.16 E8DCC2
+    repeat 3 0 0 2.0
+    box -2.6 20.0 -4.0 0.16 0.9 0.16 E8DCC2
+    box -0.5 19.2 -2 2.3 0.12 2.3 E8DCC2
+    hip -0.5 20.9 -2 2.2 2.2 1.1 0.35 B
+    box 1.0 18.2 2.6 0.3 1.2 0.3 A:0.85
+    box 1.0 19.5 2.6 0.45 0.1 0.45 B
+    cyl -2 17 3.4 0.02 0.02 2.6 3 40403C
+    tube -2 19.4 2.9 -2 19.4 3.9 0.02 3 40403C
+    windows -6 4 5 0 -1 10 12
+
+shape ROME_TERRACE
+    # A lower neighbour: ochre plaster, shutters half open, a roof terrace with a parapet, a pergola and pots of
+    # green.
+    box 0 6.4 0 6 6.4 5 A
+    casements 6 4.4 -5 0 1 10 7.6 4 2 1.0 2.0 E8DCC2 lit 0.3 bar shutters 4A5A3A sill E8DCC2
+    box 6.15 12.2 0 0.2 0.14 5 E8DCC2
+    box 5.85 13.1 0 0.18 0.55 5 A
+    box 5.9 13.68 0 0.26 0.07 5 E8DCC2
+    mirror
+    box 3 14.2 2.6 0.08 1.4 0.08 6A4A34
+    mirror
+    box 0 14.2 2.6 0.08 1.4 0.08 6A4A34
+    repeat 5 0.75 0 0
+    box 0 15.6 0 0.07 0.05 2.8 6A4A34
+    blob 1.5 15.75 -1.2 1.6 0.3 1.4 4A7A34 0.5
+    repeat 3 0 0 2.9
+    cyl 5.4 13.7 -2.9 0.22 0.3 0.45 6 B8623E
+    repeat 3 0 0 2.9
+    blob 5.4 14.45 -2.9 0.45 0.4 0.45 3E7034 0.4
+    box -3 14.2 -2.6 1.8 1.4 2 A:0.9
+    hip -3 15.6 -2.6 1.8 2 0.9 0.35 B
+    windows -6 4 5 0 -1 10 8.5
+
+shape BOLOGNA_PORTICO
+    # A house of Bologna: the upper floors step out over the pavement on a row of round arches, deep red plaster,
+    # shutters, a tiled roof with wide wooden eaves.
+    box -0.1 8 0 6 8 5 A
+    box 6.45 10.4 0 0.55 5.6 5 A
+    box 6.5 4.35 0 0.55 0.1 5 D8C8A8
+    repeat 3 0 0 3.333
+    quad 7.02 5.15 -4.58 7.02 4.45 -4.88 7.02 4.75 -4.88 7.02 5.45 -4.58 E4D6B8
+    repeat 3 0 0 3.333
+    quad 7.02 5.55 -3.88 7.02 5.15 -4.58 7.02 5.45 -4.58 7.02 5.85 -3.88 E4D6B8
+    repeat 3 0 0 3.333
+    quad 7.02 5.55 -2.78 7.02 5.55 -3.88 7.02 5.85 -3.88 7.02 5.85 -2.78 E4D6B8
+    repeat 3 0 0 3.333
+    quad 7.02 5.15 -2.08 7.02 5.55 -2.78 7.02 5.85 -2.78 7.02 5.45 -2.08 E4D6B8
+    repeat 3 0 0 3.333
+    quad 7.02 4.45 -1.78 7.02 5.15 -2.08 7.02 5.45 -2.08 7.02 4.75 -1.78 E4D6B8
+    repeat 3 0 0 3.333
+    quad 7.01 4.45 -2.5 7.01 4.45 -4.17 7.01 5.4 -4.17 7.01 5.4 -2.5 3A2A22
+    repeat 4 0 0 3.253
+    box 7.05 4.95 -4.88 0.08 0.55 0.14 E4D6B8
+    box 7.05 5.95 0 0.12 0.12 5 D8C8A8
+    casements 7 6.4 -5 0 1 10 8.8 4 3 1.0 1.8 D8C8A8 lit 0.3 bar shutters 4A6A50 sill D8C8A8
+    box 7.1 15.8 0 0.2 0.16 5 D8C8A8
+    repeat 9 0 0 1.15
+    box 7.35 16.1 -4.6 0.45 0.09 0.09 4A3020
+    quad 7.85 16.2 5 7.85 16.2 -5 0.5 18.8 -5 0.5 18.8 5 B
+    quad 0.5 18.8 -5 -6.1 16 -5 -6.1 16 5 0.5 18.8 5 B:0.85
+    tri -6 16 -5 0.5 18.8 -5 7 16 -5 A:0.9
+    tri -6 16 5 7 16 5 0.5 18.8 5 A:0.9
+    box 0 18.9 2.5 0.3 0.9 0.3 A:0.85
+    windows -6.1 4 5 0 -1 10 12
+
+# --- Barcelona ---------------------------------------------------------------
+
+shape EIXAMPLE_HOUSE
+    # A house of Barcelona's Eixample: sandstone, an iron balcony the whole width at every floor, tall doors with
+    # wooden blinds, a gallery of glass on the principal floor and a curved crest above the cornice.
+    box 0 10.2 0 6 10.2 5 A
+    casements 6 4.55 -5 0 1 10 15 4 5 1.05 2.5 EFE6D0 lit 0.3 shutters 6A5236
+    repeat 4 0 3 0
+    box 6.45 7.5 0 0.45 0.09 4.8 A:1.1
+    repeat 4 0 3 0
+    railing 6.88 7.55 -4.8 0 1 9.6 0.95 1C1C1E 18
+    box 6.55 6.0 0 0.55 1.45 1.7 EFE6D0
+    casements 7.1 4.65 -1.7 0 1 3.4 2.7 3 1 0.85 2.1 7A5A3A lit 0.5 bar
+    tbox 6.15 4.2 0 0.15 1.2  6.55 4.55 0 0.55 1.7 A:0.85
+    box 6.3 19.6 0 0.35 0.22 5 A:1.15
+    repeat 5 0 0 2.3
+    box 6.25 19.2 -4.6 0.22 0.2 0.12 A:0.85
+    box 5.9 20.55 0 0.14 0.55 5 A:1.05
+    tbox 5.9 21.1 0 0.14 2.4  5.9 21.9 0 0.14 1.5 A:1.05
+    tbox 5.9 21.9 0 0.14 1.5  5.9 22.4 0 0.14 0.4 A:1.05
+    mirror
+    tbox 5.9 21.1 3.7 0.14 0.8  5.9 21.8 3.7 0.14 0.2 A:1.05
+    mirror
+    box 5.9 21.45 1.95 0.2 0.5 0.2 A:0.95
+    box -2 21.3 2 1.4 0.9 1.4 A:0.9
+    box -3 21.0 -2.5 1 0.6 1 C8B090
+    windows -6 4 5 0 -1 10 16
+
+shape EIXAMPLE_TRIBUNE
+    # Its neighbour: a stack of rounded galleries up one corner of the front, balconies one by one beside it, a tiled
+    # turret on top.
+    box 0 9.7 0 6 9.7 5 A
+    casements 6 4.55 -1.6 0 1 6.6 14.5 3 4 1.05 2.5 EFE6D0 lit 0.3 shutters 3E5A4A
+    repeat 4 0 3.62 0
+    cyl 5.9 4.45 -3.2 1.25 1.25 0.35 8 EFE6D0
+    repeat 4 0 3.62 0
+    cyl 5.9 4.8 -3.2 1.1 1.1 3.27 8 A:1.08
+    repeat 4 0 3.62 0
+    casements 7.02 5.1 -3.85 0 1 1.3 2.5 2 1 0.48 2.1 7A5A3A lit 0.5
+    cyl 5.9 18.9 -3.2 1.3 1.3 0.3 8 EFE6D0
+    cyl 5.9 19.2 -3.2 1.0 1.0 1.5 8 A
+    spire 5.9 20.7 -3.2 1.25 1.8 8 4A8A7A
+    box 5.9 22.6 -3.2 0.05 0.4 0.05 404040
+    repeat 4 0 3.62 0
+    box 6.4 4.5 1.7 0.42 0.09 3.1 A:1.1
+    repeat 4 0 3.62 0
+    railing 6.8 4.55 -1.4 0 1 6.2 0.95 1C1C1E 13
+    box 6.3 19.1 1.6 0.35 0.2 3.4 A:1.15
+    box 5.9 19.9 1.6 0.14 0.6 3.4 A
+    repeat 4 0 0 1.9
+    box 5.9 20.75 -1.2 0.18 0.28 0.3 A:1.1
+    box -2 20.2 2 1.4 0.9 1.4 A:0.9
+    windows -6 4 5 0 -1 10 15
+
+# --- Saint Petersburg and Kazan ----------------------------------------------
+
+shape PETERSBURG_CLASSIC
+    # A long classicist front of Saint Petersburg: pastel plaster, white pilasters two storeys high, a portico's
+    # pediment in the middle, a deep white cornice and a green sheet roof.
+    box 0 7.4 0 6 7.4 7.5 A
+    casements 6 4.5 -7.5 0 1 15 7.2 7 2 1.0 2.3 F6F4EC lit 0.3 bar head F6F4EC
+    casements 6 11.9 -7.5 0 1 15 2.4 7 1 0.95 1.4 F6F4EC lit 0.3
+    box 6.12 4.35 0 0.14 0.14 7.5 F6F4EC
+    repeat 4 0 0 2.143
+    box 6.2 8.0 -3.21 0.2 3.55 0.24 F6F4EC
+    repeat 4 0 0 2.143
+    box 6.25 11.5 -3.21 0.27 0.16 0.34 F6F4EC
+    mirror
+    box 6.15 8.0 7.2 0.16 3.55 0.3 F6F4EC
+    box 6.25 11.85 0 0.28 0.2 7.5 F6F4EC
+    box 6.3 14.75 0 0.34 0.28 7.5 F6F4EC
+    tri 6.45 15.0 3.9 6.45 15.0 -3.9 6.45 17.3 0 A
+    tube 6.55 15.05 3.9 6.55 17.35 0 0.16 4 F6F4EC
+    tube 6.55 15.05 -3.9 6.55 17.35 0 0.16 4 F6F4EC
+    tube 6.55 15.02 -3.9 6.55 15.02 3.9 0.14 4 F6F4EC
+    hoop 6.55 15.9 0 0.45 0.1 8 F6F4EC
+    tbox 0 15.0 0 6.2 7.5 0 17.2 0 1.5 7.5 B
+    repeat 3 0 0 5.4
+    box 1 17.1 -5.4 0.35 0.7 0.35 F6F4EC
+    windows -6 4 7.5 0 -1 15 10.5
+
+shape PETERSBURG_LONG
+    # A plainer neighbour: banded lower storey, window pediments on the main floor, a row of white half-columns over
+    # the middle and an attic step.
+    box 0 7.8 0 6 7.8 7.5 A
+    repeat 3 0 0.9 0
+    box 6.03 4.6 0 0.04 0.09 7.5 F6F4EC
+    casements 6 7.2 -7.5 0 1 15 8.2 7 2 1.0 2.3 F6F4EC lit 0.3 bar sill F6F4EC
+    casements 6 4.4 -7.5 0 1 15 2.6 7 1 1.0 1.7 F6F4EC lit 0.3
+    box 6.2 7.15 0 0.22 0.18 7.5 F6F4EC
+    repeat 7 0 0 2.143
+    tri 6.1 10.65 -5.6 6.1 10.65 -7.26 6.1 11.15 -6.43 F6F4EC
+    repeat 4 0 0 2.143
+    cyl 6.15 7.4 -3.21 0.22 0.2 7.6 6 F6F4EC
+    box 6.35 15.45 0 0.4 0.3 7.5 F6F4EC
+    box 5.9 16.35 0 0.16 0.65 3.6 A
+    box 6.0 17.08 0 0.26 0.1 3.8 F6F4EC
+    mirror
+    box 5.9 16.0 5.6 0.14 0.3 1.9 F6F4EC
+    tbox 0 15.7 0 5.8 7.5 0 17.9 0 1.2 7.5 B
+    repeat 3 0 0 5.4
+    box 0 17.8 -5.4 0.35 0.7 0.35 F6F4EC
+    windows -6 4 7.5 0 -1 15 11
+
+# --- Paris again, and the Cote d'Azur ----------------------------------------
+
+shape PARIS_MANSARD
+    # A lower Paris neighbour: cream stone, shutters, one balcony at the top under a tall slate mansard with round
+    # windows.
+    box 0 8 0 6 8 5 A
+    casements 6 4.5 -5 0 1 10 9.6 5 3 0.9 2.15 F2EFE6 lit 0.3 bar head A:0.9 shutters D8D4C8
+    box 6.3 14.3 0 0.4 0.1 5 A:0.94
+    railing 6.68 14.4 -5 0 1 10 0.95 23252A 22
+    box 6.2 16.1 0 0.28 0.16 5 A:0.92
+    tbox 0 16.2 0 6 5 0 20.0 0 4.6 5 565E6A
+    tbox 0 20.0 0 4.6 5 0 20.8 0 1.6 5 6A727C
+    repeat 4 0 0 2.5
+    cyl 5.2 17.9 -3.75 0.55 0.55 0.5 8 A
+    repeat 4 0 0 2.5
+    box 5.76 18.2 -3.75 0.03 0.3 0.3 C lit
+    mirror
+    box -1 21.2 4.65 1.6 1.1 0.32 A:0.86
+    mirror
+    repeat 5 0.65 0 0
+    cyl -2.3 22.3 4.65 0.13 0.1 0.5 5 B8623E
+
+shape PARIS_CAFE_CORNER
+    # A Paris house with a rounded corner tower: balconies curving round it, a zinc cupola with a finial on top and a
+    # red awning's valance above the cafe.
+    box 0 9 0 6 9 5 A
+    cyl 5.2 4.2 -2.7 1.95 1.95 13.8 10 A
+    casements 6 4.6 -1.0 0 1 6 13.2 3 4 1.0 2.1 F2EFE6 lit 0.3 head A:0.9
+    repeat 4 0 3.3 0
+    box 7.18 5.3 -2.7 0.02 1.0 0.5 C lit
+    repeat 4 0 3.3 0
+    box 6.62 5.3 -4.05 0.02 1.0 0.3 C lit
+    repeat 4 0 3.3 0
+    box 6.62 5.3 -1.35 0.02 1.0 0.3 C lit
+    cyl 5.2 7.65 -2.7 2.3 2.3 0.18 10 A:0.93
+    cyl 5.2 14.25 -2.7 2.3 2.3 0.18 10 A:0.93
+    box 6.3 7.75 2 0.4 0.1 3 A:0.94
+    railing 6.68 7.85 -1 0 1 6 0.95 23252A 13
+    box 6.3 14.35 2 0.4 0.1 3 A:0.94
+    railing 6.68 14.45 -1 0 1 6 0.95 23252A 13
+    box 6.05 4.3 2 0.08 0.12 3 8A2A2A
+    box 6.2 18.05 2 0.3 0.16 3 A:0.92
+    cyl 5.2 18.0 -2.7 2.2 2.2 0.3 10 A:0.92
+    dome 5.2 18.3 -2.7 2.05 2.9 6E7A86
+    cyl 5.2 21.1 -2.7 0.3 0.3 0.8 6 A
+    spire 5.2 21.9 -2.7 0.35 1.2 6 4E5660
+    tbox 0 18 1.9 6 3.1 0 20.8 1.9 4.6 3.1 7E8890
+    tbox 0 20.8 1.9 4.6 3.1 0 21.8 1.9 1.4 3.1 8A949C
+    repeat 2 0 0 2.6
+    box 5.4 19.4 0.8 0.45 0.85 0.55 A:0.96
+    repeat 2 0 0 2.6
+    box 5.87 19.35 0.8 0.02 0.6 0.36 C lit
+    box -1 22.2 4.6 1.6 1.1 0.35 A:0.86
+    repeat 5 0.65 0 0
+    cyl -2.3 23.3 4.6 0.13 0.1 0.5 5 B8623E
+    windows -6 4 5 0 -1 10 13
+
+shape RIVIERA_VILLA
+    # A villa of the Cote d'Azur: ochre plaster, pale blue shutters, a low hipped roof of round tiles over wide eaves,
+    # a stone terrace with a balustrade, a cypress at the corner.
+    box 0 3.4 0 4 3.4 4 A
+    casements 4 0.8 -4 0 1 8 2.2 2 1 1.0 1.6 F4F0E4 lit 0.3 shutters 7CA4BC
+    casements 4 3.8 -4 0 1 8 2.4 3 1 0.9 1.6 F4F0E4 lit 0.3 bar shutters 7CA4BC
+    box 4.03 3.6 0 0.04 0.12 4 F4F0E4
+    box 0 6.9 0 4.5 0.1 4.5 F4F0E4:0.9
+    hip 0 7.0 0 4 4 1.9 0.6 B
+    box -1.5 8.4 -1.5 0.3 0.8 0.3 A:0.9
+    cyl 3.2 0 4.6 0.45 0.55 1.2 6 6A4A34
+    spire 3.2 0.8 4.6 0.7 6.5 8 2E4A2A
+    casements -4 1 4 0 -1 8 5.4 2 2 0.9 1.4 F4F0E4 lit 0.3 shutters 7CA4BC
+    blob 4.01 3.6 -3.8 0.04 1.6 0.7 B8306A 0.4
+
+# --- Flanders and the Hanse --------------------------------------------------
+
+shape FLEMISH_GABLE
+    # A gabled house of Flanders: warm brick with stone bands, cross windows, a steep step gable with a small turret
+    # of stone at its top.
+    box 0 5.4 0 6 5.4 2.5 A
+    casements 6 4.3 -2.5 0 1 5 6.4 3 2 1.0 2.4 E8E0CC lit 0.35 bar head E8E0CC
+    repeat 3 0 3.2 0
+    box 6.05 4.3 0 0.06 0.09 2.5 E8E0CC
+    box 5.85 11.15 0 0.16 0.45 2.15 A
+    box 5.85 12.05 0 0.16 0.45 1.75 A
+    box 5.85 12.95 0 0.16 0.45 1.35 A
+    box 5.85 13.85 0 0.16 0.45 0.95 A
+    box 5.85 14.75 0 0.16 0.45 0.55 A
+    mirror
+    repeat 5 0 0.9 -0.4
+    box 5.9 11.66 1.96 0.24 0.07 0.24 E8E0CC
+    tri 6.0 15.2 0.55 6.0 15.2 -0.55 6.0 16.6 0 E8E0CC
+    casements 6.02 11.2 -0.8 0 1 1.6 2.2 1 1 1.0 1.6 E8E0CC lit 0.4 bar
+    hoop 6.04 13.8 0 0.32 0.09 8 E8E0CC
+    quad -6 10.8 2.45 5.7 10.8 2.45 5.7 14.8 0 -6 14.8 0 B
+    quad 5.7 10.8 -2.45 -6 10.8 -2.45 -6 14.8 0 5.7 14.8 0 B
+    tri -6 10.8 -2.5 -6 10.8 2.5 -6 14.8 0 A:0.8
+    box -2 14.6 -1.2 0.35 1.0 0.35 A:0.7
+    windows -6 4 2.5 0 -1 5 7
+
+shape HAMBURG_KONTOR
+    # A house of red brick as Hamburg and Bremen build them: tall piers running up the front, white windows between,
+    # a row of small stepped gables and a green copper roof.
+    box 0 9 0 6 9 5 A
+    casements 6 4.4 -5 0 1 10 12.8 5 4 1.15 2.2 F4F2EA lit 0.35 bar
+    repeat 6 0 0 1.95
+    box 6.14 11.2 -4.87 0.16 6.9 0.12 A:0.84
+    box 6.1 4.3 0 0.1 0.12 5 D8D0BC
+    box 6.2 17.9 0 0.22 0.16 5 D8D0BC
+    repeat 3 0 0 3.25
+    box 5.9 18.7 -3.25 0.14 0.65 1.25 A
+    repeat 3 0 0 3.25
+    box 5.9 19.85 -3.25 0.14 0.5 0.75 A
+    repeat 3 0 0 3.25
+    box 5.95 20.45 -3.25 0.2 0.1 0.85 D8D0BC
+    repeat 3 0 0 3.25
+    box 6.05 18.8 -3.25 0.02 0.5 0.35 C lit
+    tbox 0 18 0 5.7 5 0 22.2 0 0.8 5 5C8C7A
+    box -2 22 3.4 0.4 1.0 0.4 A:0.8
+    windows -6 4 5 0 -1 10 13.6
+
+shape BREMEN_GABLE
+    # A narrow old merchant's house of the Hanse: dark red brick, white frames, a tall pointed gable with three white
+    # slits and a hoist.
+    box 0 6.2 0 6 6.2 2.5 A
+    casements 6 4.3 -2.5 0 1 5 7.8 3 3 0.95 1.9 F4F2EA lit 0.35 bar head D8D0BC
+    box 6.1 12.4 0 0.12 0.12 2.5 D8D0BC
+    tri 6.0 12.4 2.5 6.0 12.4 -2.5 6.0 17.4 0 A
+    quad 6.2 12.4 2.5 6.2 17.4 0 6.2 17.8 0 6.2 12.8 2.5 D8D0BC
+    quad 6.2 12.4 -2.5 6.2 12.8 -2.5 6.2 17.8 0 6.2 17.4 0 D8D0BC
+    box 6.05 13.8 0 0.02 0.8 0.22 F4F2EA
+    mirror
+    box 6.05 13.4 0.9 0.02 0.55 0.18 F4F2EA
+    box 6.5 15.6 0 0.5 0.08 0.08 2A2420
+    spire 6.0 17.7 0 0.12 0.9 4 D8D0BC
+    quad -6 12.4 2.5 6.0 12.4 2.5 6.0 17.4 0 -6 17.4 0 B
+    quad 6.0 12.4 -2.5 -6 12.4 -2.5 -6 17.4 0 6.0 17.4 0 B
+    tri -6 12.4 -2.5 -6 12.4 2.5 -6 17.4 0 A:0.8
+    windows -6 4 2.5 0 -1 5 8
+
+shape COLOGNE_GABLE
+    # A narrow house of Cologne's old town: bright plaster, white windows with green shutters, a curved gable and a
+    # slate roof.
+    box 0 5.6 0 6 5.6 2.5 A
+    casements 6 4.3 -2.5 0 1 5 6.6 2 3 0.95 1.55 FAF8F0 lit 0.4 bar shutters 2E5E46
+    box 6.12 11.2 0 0.14 0.12 2.5 FAF8F0
+    tbox 5.9 11.3 0 0.12 2.45  5.9 12.3 0 0.12 1.5 A
+    tbox 5.9 12.3 0 0.12 1.5  5.9 13.8 0 0.12 1.2 A
+    dome 5.9 13.8 0 1.2 0.8 A
+    mirror
+    quad 6.06 11.3 2.45 6.06 12.3 1.5 6.06 12.5 1.5 6.06 11.55 2.45 FAF8F0
+    mirror
+    quad 6.06 12.3 1.5 6.06 13.8 1.2 6.06 13.8 1.4 6.06 12.5 1.5 FAF8F0
+    casements 6.04 11.7 -0.65 0 1 1.3 1.8 1 1 0.8 1.2 FAF8F0 lit 0.5 bar
+    quad -6 11.2 2.45 5.7 11.2 2.45 5.7 14.2 0 -6 14.2 0 4A4E58
+    quad 5.7 11.2 -2.45 -6 11.2 -2.45 -6 14.2 0 5.7 14.2 0 4A4E58
+    tri -6 11.2 -2.5 -6 11.2 2.5 -6 14.2 0 A:0.8
+    box -2 14 1.2 0.3 0.8 0.3 7A4434
+    windows -6 4 2.5 0 -1 5 7.4
+
+shape COLOGNE_POINTED
+    # Its neighbour: a plain steep gable to the street with dark timber under the eaves and a little window in it.
+    box 0 5 0 6 5 2.5 A
+    casements 6 4.3 -2.5 0 1 5 5.6 3 2 0.9 1.7 FAF8F0 lit 0.4 bar sill 8A8478
+    box 6.08 10.0 0 0.09 0.12 2.5 FAF8F0
+    tri 6.0 10.0 2.5 6.0 10.0 -2.5 6.0 14.6 0 A:1.06
+    quad 6.3 9.8 2.5 6.3 14.6 0 6.3 14.95 0 6.3 10.2 2.5 4A3428
+    quad 6.3 9.8 -2.5 6.3 10.2 -2.5 6.3 14.95 0 6.3 14.6 0 4A3428
+    casements 6.02 10.4 -0.9 0 1 1.8 2.1 2 1 0.6 1.3 FAF8F0 lit 0.5
+    quad -6 10 2.5 6.2 10 2.5 6.2 14.7 0 -6 14.7 0 4A4E58
+    quad 6.2 10 -2.5 -6 10 -2.5 -6 14.7 0 6.2 14.7 0 4A4E58
+    tri -6 10 -2.5 -6 10 2.5 -6 14.7 0 A:0.8
+    box -2 14.2 -1.2 0.3 0.8 0.3 7A4434
+    windows -6 4 2.5 0 -1 5 6
+
+# --- Stockholm and Helsinki --------------------------------------------------
+
+shape STOCKHOLM_HOUSE
+    # A house of Stockholm: ochre or falu-red plaster, many tall plain windows with pale surrounds, a sheet-metal roof
+    # that breaks into a steeper lower slope, small dormers and a stepped middle gable.
+    box 0 8.2 0 6 8.2 5 A
+    casements 6 4.4 -5 0 1 10 11.6 5 4 0.95 2.0 EDE6D2 lit 0.35 bar
+    box 6.06 4.3 0 0.07 0.1 5 EDE6D2
+    box 6.2 16.4 0 0.25 0.14 5 EDE6D2
+    tbox 0 16.4 0 6.2 5 0 19.0 0 4.6 5 B
+    tbox 0 19.0 0 4.6 5 0 20.2 0 0.5 5 B:0.9
+    box 5.7 17.4 0 0.35 1.0 1.6 A
+    tri 6.05 18.4 1.6 6.05 18.4 -1.6 6.05 19.8 0 A
+    box 6.07 17.4 0 0.02 0.55 0.45 C lit
+    mirror
+    box 5.2 17.4 3.5 0.55 0.45 0.45 B:0.7
+    mirror
+    box 5.77 17.4 3.5 0.02 0.32 0.3 C lit
+    repeat 2 0 0 5.6
+    box -1 20.2 -2.8 0.55 0.8 0.3 2A2A2C
+    windows -6 4 5 0 -1 10 12.4
+
+shape HELSINKI_HOUSE
+    # A house of Helsinki: granite below, pale plaster above, a tall bay with its own pointed roof in the national
+    # romantic manner, deep-set windows.
+    box 0 8.6 0 6 8.6 5 A
+    box 6.02 5.1 0 0.04 0.9 5 8C8884
+    casements 6 6.4 -5 0 1 6.2 10.4 3 3 1.0 2.1 E8E4D8 lit 0.35 bar
+    box 6.45 11.6 2.8 0.48 5.6 1.5 A:0.94
+    tbox 6.1 5.4 2.8 0.1 1.0  6.45 6.0 2.8 0.48 1.5 8C8884
+    casements 6.93 6.4 1.3 0 1 3.0 10.4 2 3 0.85 2.1 E8E4D8 lit 0.4 bar
+    tbox 6.0 17.2 2.8 1.1 1.75  5.6 21.6 2.8 0.05 0.05 B
+    box 6.15 17.1 -1.7 0.2 0.14 3.0 8C8884
+    tbox 0 17.2 -1.5 6 3.5 0 20.4 -1.5 1.5 3.5 B
+    tbox 0 17.2 3.5 4.5 1.5 0 19.6 3.5 1.0 1.5 B
+    casements 6.02 4.3 -5 0 1 6.2 1.9 4 1 0.7 1.2 E8E4D8 lit 0.3
+    box -1 20.4 -3.2 0.5 0.9 0.35 7A4A38
+    windows -6 4 5 0 -1 10 13
+
+# --- Venice, the Ligurian and Amalfi coasts ----------------------------------
+
+shape VENICE_PALAZZO
+    # A Venetian palazzo: faded plaster, pointed arches in white marble over the windows, a loggia of four in the
+    # middle with its balcony, funnel chimneys on a low tiled roof.
+    box 0 7.6 0 6 7.6 5 A
+    repeat 4 0 0 1.05
+    box 6.06 6.3 -1.575 0.03 1.45 0.38 C lit
+    repeat 4 0 0 1.05
+    tri 6.09 7.75 -1.15 6.09 7.75 -2.0 6.09 8.55 -1.575 C
+    repeat 5 0 0 1.05
+    box 6.14 6.4 -2.1 0.14 1.55 0.09 EDE8DC
+    repeat 4 0 0 1.05
+    tube 6.16 7.75 -2.05 6.16 8.75 -1.575 0.09 3 EDE8DC
+    repeat 4 0 0 1.05
+    tube 6.16 8.75 -1.575 6.16 7.75 -1.1 0.09 3 EDE8DC
+    box 6.4 4.75 0 0.42 0.1 2.4 EDE8DC
+    railing 6.8 4.85 -2.4 0 1 4.8 0.85 EDE8DC 20
+    mirror
+    casements 6 4.7 -4.7 0 1 2.0 8.4 1 2 0.9 2.0 EDE8DC lit 0.3 head EDE8DC sill EDE8DC
+    mirror
+    repeat 2 0 4.2 0
+    tri 6.1 8.1 -4.2 6.1 8.1 -3.2 6.1 8.7 -3.7 EDE8DC
+    casements 6 10.2 -5 0 1 10 4.4 5 1 0.8 2.0 EDE8DC lit 0.35 head EDE8DC shutters 3A5A4A
+    box 6.2 15.2 0 0.25 0.14 5 EDE8DC
+    hip 0 15.3 0 6 4.6 1.8 0.4 B
+    mirror
+    cyl 2.5 15.6 3.4 0.3 0.3 2.6 6 A:0.85
+    mirror
+    cyl 2.5 18.2 3.4 0.3 0.75 0.9 8 A
+    mirror
+    cyl 2.5 19.1 3.4 0.8 0.8 0.15 8 B
+    windows -6 4 5 0 -1 10 11
+
+shape LIGURIA_TALL
+    # A tall narrow house of the Ligurian coast: pastel plaster, green shutters, painted white window frames, washing
+    # over the street, a tiled roof.
+    box 0 8.2 0 6 8.2 2.5 A
+    casements 6 4.3 -2.5 0 1 5 11.6 2 4 0.8 1.7 F4EEDC lit 0.3 shutters 2E6A52 head F4EEDC
+    box 6.2 16.4 0 0.25 0.1 2.5 F4EEDC
+    quad 6.6 16.45 2.5 6.6 16.45 -2.5 0 18.6 -2.5 0 18.6 2.5 B
+    quad 0 18.6 -2.5 -6 16.45 -2.5 -6 16.45 2.5 0 18.6 2.5 B:0.85
+    tri -6 16.4 -2.5 0 18.6 -2.5 6 16.4 -2.5 A:0.9
+    tri -6 16.4 2.5 6 16.4 2.5 0 18.6 2.5 A:0.9
+    tube 6.75 10.1 -2.1 6.75 10.1 2.1 0.015 3 404040
+    quad 6.75 10.05 -1.6 6.75 10.05 -0.8 6.75 9.0 -0.8 6.75 9.0 -1.6 F0F0EC
+    quad 6.75 10.05 -0.4 6.75 10.05 0.2 6.75 9.4 0.2 6.75 9.4 -0.4 C85048
+    quad 6.75 10.05 0.8 6.75 10.05 1.7 6.75 9.2 1.7 6.75 9.2 0.8 5080B0
+    mirror
+    box 6.4 10.1 2.2 0.4 0.04 0.04 404040
+    box -2 18.3 1.2 0.3 0.7 0.3 A:0.85
+    windows -6 4 2.5 0 -1 5 12
+
+shape LIGURIA_TERRACE
+    # Its neighbour, lower: a flat roof terrace with a parapet, a small balcony with flower pots, louvred shutters.
+    box 0 6.7 0 6 6.7 2.5 A
+    casements 6 4.4 -2.5 0 1 5 8.6 2 3 0.8 1.7 F4EEDC lit 0.3 shutters 6A4030 sill F4EEDC
+    box 6.35 7.25 0 0.38 0.08 1.9 C8C0B0
+    railing 6.7 7.3 -1.9 0 1 3.8 0.9 2A2C28 12
+    repeat 3 0 0 1.5
+    cyl 6.5 7.33 -1.5 0.14 0.2 0.3 5 B8623E
+    repeat 3 0 0 1.5
+    blob 6.5 7.8 -1.5 0.25 0.3 0.3 C8303C 0.4
+    box 6.12 13.4 0 0.15 0.1 2.5 F4EEDC
+    box 5.88 13.95 0 0.14 0.45 2.5 A
+    box -2 14.6 -0.9 1.6 1.2 1.4 A:0.9
+    hip -2 15.8 -0.9 1.6 1.4 0.6 0.25 B
+    windows -6 4 2.5 0 -1 5 9
+
+# --- Spain and Portugal ------------------------------------------------------
+
+shape MADRID_HOUSE
+    # A house of old Madrid: red or ochre plaster with white stone round each tall French door, an iron balconet at
+    # every one, a tiled roof with garret windows.
+    box 0 8.6 0 6 8.6 5 A
+    casements 6 4.5 -5 0 1 10 12 4 4 1.05 2.3 F2ECDC lit 0.3 bar head F2ECDC
+    repeat 4 0 3 0
+    box 6.3 4.7 -3.75 0.32 0.07 0.8 F2ECDC
+    repeat 4 0 3 0
+    box 6.3 4.7 -1.25 0.32 0.07 0.8 F2ECDC
+    repeat 4 0 3 0
+    box 6.3 4.7 1.25 0.32 0.07 0.8 F2ECDC
+    repeat 4 0 3 0
+    box 6.3 4.7 3.75 0.32 0.07 0.8 F2ECDC
+    repeat 4 0 3 0
+    railing 6.6 4.75 -4.5 0 1 1.5 0.95 1E1E20 6
+    repeat 4 0 3 0
+    railing 6.6 4.75 -2.0 0 1 1.5 0.95 1E1E20 6
+    repeat 4 0 3 0
+    railing 6.6 4.75 0.5 0 1 1.5 0.95 1E1E20 6
+    repeat 4 0 3 0
+    railing 6.6 4.75 3.0 0 1 1.5 0.95 1E1E20 6
+    box 6.25 16.95 0 0.3 0.2 5 F2ECDC
+    quad 6.7 17.15 5 6.7 17.15 -5 0 19.8 -5 0 19.8 5 B
+    quad 0 19.8 -5 -6 17.2 -5 -6 17.2 5 0 19.8 5 B:0.85
+    tri -6 17.2 -5 0 19.8 -5 6 17.2 -5 A:0.9
+    tri -6 17.2 5 6 17.2 5 0 19.8 5 A:0.9
+    mirror
+    box 4.4 18.3 2.6 0.7 0.5 0.55 F2ECDC
+    mirror
+    box 5.12 18.3 2.6 0.02 0.36 0.38 C lit
+    windows -6 4 5 0 -1 10 13
+
+shape ANDALUSIAN_HOUSE
+    # A white house of Andalusia: windows behind black iron grilles, pots of geraniums on the wall, a band of tiles
+    # round the top and a flat roof with a tiled edge; a blue skirting at the foot.
+    box 0 3.6 0 4 3.6 4.5 F6F4EE
+    box 4.03 0.45 0 0.04 0.45 4.5 2E62A8
+    casements 4 1.2 -4.5 0 1 9 1.9 3 1 0.9 1.3 A lit 0.3
+    casements 4 4.2 -4.5 0 1 9 2.0 3 1 0.9 1.4 A lit 0.3 bar
+    repeat 3 0 0 3
+    railing 4.08 4.35 -3.65 0 1 1.3 1.7 17181A 6
+    repeat 4 0 0 2.2
+    cyl 4.07 5.0 -3.3 0.07 0.11 0.2 5 2E62A8
+    repeat 4 0 0 2.2
+    blob 4.07 5.35 -3.3 0.08 0.2 0.24 D02838 0.4
+    box 4.05 6.6 0 0.06 0.14 4.5 A
+    quad 4.6 7.0 4.5 4.6 7.0 -4.5 3.4 7.6 -4.5 3.4 7.6 4.5 B
+    box -0.3 7.35 0 3.7 0.15 4.5 F6F4EE:0.95
+    box -1.8 8.3 -2.4 1.6 0.95 1.6 F6F4EE
+    box -1.8 9.3 -2.4 1.75 0.08 1.75 B
+    box 2.0 8.0 3.2 0.3 0.6 0.3 F6F4EE
+    hip 2.0 8.6 3.2 0.35 0.35 0.3 0.1 B
+    casements -4 1 4.5 0 -1 9 5.4 2 2 0.8 1.0 A lit 0.3
+
+shape LISBON_AZULEJO
+    # A Lisbon front covered in glazed tiles: a chequer of blue diamonds, stone window frames, iron balconies on the
+    # middle floor, a red tiled roof with a dormer.
+    box 0 8 0 6 8 2.5 A
+    casements 6 4.4 -2.5 0 1 5 10.8 2 3 1.1 2.5 E4DCC8 lit 0.3 bar head E4DCC8
+    repeat 9 0 1.2 0
+    quad 6.02 4.5 0.45 6.02 5.0 0 6.02 5.5 0.45 6.02 5.0 0.9 3A5C98
+    repeat 9 0 1.2 0
+    quad 6.02 4.5 -0.9 6.02 5.0 -1.35 6.02 5.5 -0.9 6.02 5.0 -0.45 3A5C98
+    repeat 10 0 1.2 0
+    quad 6.02 4.3 -0.25 6.02 4.55 -0.5 6.02 4.8 -0.25 6.02 4.55 0 3A5C98
+    box 6.08 4.4 -2.38 0.09 11.5 0.12 E4DCC8
+    box 6.35 8.1 0 0.38 0.08 2.3 E4DCC8
+    railing 6.7 8.15 -2.3 0 1 4.6 0.95 22352E 16
+    box 6.2 15.9 0 0.25 0.14 2.5 E4DCC8
+    quad 6.55 16.05 2.5 6.55 16.05 -2.5 0 18.6 -2.5 0 18.6 2.5 B
+    quad 0 18.6 -2.5 -6 16.05 -2.5 -6 16.05 2.5 0 18.6 2.5 B:0.85
+    tri -6 16 -2.5 0 18.6 -2.5 6 16 -2.5 A:0.9
+    tri -6 16 2.5 6 16 2.5 0 18.6 2.5 A:0.9
+    box 4 17.3 0 0.9 0.6 0.75 E4DCC8
+    box 4.92 17.3 0 0.02 0.42 0.5 C lit
+    hip 4 17.9 0 0.9 0.75 0.55 0.15 B
+    windows -6 4 2.5 0 -1 5 11
+
+shape LISBON_PLAIN
+    # Its neighbour of painted plaster: white frames, two thin balconies, a stone cornice and a roof of red tiles with
+    # its eaves turned up.
+    box 0 7 0 6 7 2.5 A
+    casements 6 4.4 -2.5 0 1 5 9.3 3 3 0.85 2.2 FAF6EA lit 0.3 bar head FAF6EA
+    repeat 2 0 3.1 0
+    box 6.3 4.55 0 0.32 0.07 2.3 FAF6EA
+    repeat 2 0 3.1 0
+    railing 6.6 4.6 -2.3 0 1 4.6 0.95 22352E 15
+    box 6.2 13.9 0 0.25 0.16 2.5 FAF6EA
+    quad 6.6 14.05 2.5 6.6 14.05 -2.5 0 16.8 -2.5 0 16.8 2.5 B
+    quad 0 16.8 -2.5 -6 14.05 -2.5 -6 14.05 2.5 0 16.8 2.5 B:0.85
+    tri -6 14 -2.5 0 16.8 -2.5 6 14 -2.5 A:0.9
+    tri -6 14 2.5 6 14 2.5 0 16.8 2.5 A:0.9
+    box -2 16 1.5 0.3 0.9 0.3 FAF6EA
+    windows -6 4 2.5 0 -1 5 9
+
+# --- Greece ------------------------------------------------------------------
+
+shape ATHENS_POLYKATOIKIA
+    # The Athenian polykatoikia: concrete, balconies running the whole front at every floor with glass doors behind,
+    # awnings let down on some, a set-back top floor, solar water heaters and aerials.
+    box 0 8.2 0 4.5 8.2 5 A
+    casements 4.5 4.3 -5 0 1 10 12 4 4 1.7 2.2 C8C6C0 lit 0.3
+    repeat 5 0 3 0
+    box 5.25 4.3 0 0.75 0.09 5 F0EEE6
+    repeat 4 0 3 0
+    box 5.96 4.85 0 0.04 0.4 5 E8E6DE
+    repeat 4 0 3 0
+    railing 5.98 5.25 -5 0 1 10 0.25 6A6C6E 12
+    quad 4.55 7.0 -4.8 4.55 7.0 -1.4 5.9 6.1 -1.4 5.9 6.1 -4.8 D87838
+    quad 4.55 10.0 0.6 4.55 10.0 4.6 5.9 9.1 4.6 5.9 9.1 0.6 3A8A5A
+    quad 4.55 13.0 -2.6 4.55 13.0 1.4 5.9 12.1 1.4 5.9 12.1 -2.6 D8C088
+    box -0.8 17.3 0 3.4 1.3 4.6 A:0.96
+    casements 2.6 16.2 -4.6 0 1 9.2 2.2 3 1 1.5 1.9 C8C6C0 lit 0.4
+    box -0.5 18.7 0 4 0.08 4.8 F0EEE6
+    repeat 2 0 0 3.4
+    tube 0.5 19.2 -2.6 0.5 19.2 -1.0 0.33 6 D8D8D4
+    repeat 2 0 0 3.4
+    quad 1.0 19.35 -2.6 1.0 19.35 -1.0 2.1 18.8 -1.0 2.1 18.8 -2.6 24344A
+    box -2.5 20.0 2.5 0.02 1.2 0.02 505050
+    box -2.5 20.9 2.5 0.02 0.02 0.6 505050
+    casements -4.5 1 5 0 -1 10 14.4 3 5 1.0 1.4 C8C6C0 lit 0.3
+
+shape CYCLADIC_HOUSE
+    # A white cube house of the islands: rounded corners, blue door and shutters, a barrel vault and a little dome,
+    # an outside stair.
+    box 0 2.6 -1 3.5 2.6 3.5 F8F6F0
+    box 0.5 1.8 3.6 3 1.8 1.4 F4F1E8
+    casements 3.5 0.6 -4.5 0 1 7 1.9 3 1 0.8 1.1 2E64B0 lit 0.3
+    casements 3.5 2.9 -4.5 0 1 7 1.9 2 1 0.8 1.1 2E64B0 lit 0.3
+    box 0 5.35 -1 3.55 0.18 3.55 F8F6F0
+    box -0.8 6.3 -2.4 2.2 0.8 1.9 F8F6F0
+    dome -0.8 7.1 -2.4 1.75 1.3 A
+    tube -2.2 5.6 0.9 2.6 5.6 0.9 1.35 10 F8F6F0
+    cyl 2.3 3.6 3.4 0.3 0.3 0.6 8 F8F6F0
+    box 0.5 3.75 3.6 3.05 0.14 1.45 F4F1E8
+    repeat 6 -0.55 0.5 0
+    box 1.8 0.3 4.95 0.3 0.3 0.45 ECE8DE
+    blob 3.45 4.2 -4.3 0.12 0.9 0.6 C8287A 0.4
+    casements -3.5 0.8 2.5 0 -1 7 4.0 2 2 0.7 0.8 2E64B0 lit 0.3
+
+# --- The Balkans and Istanbul ------------------------------------------------
+
+shape BALKAN_STONE
+    # A stone house of Mostar or Kotor: pale limestone, small windows with green shutters, a heavy roof of stone
+    # slabs or tiles, tall chimneys with little hats.
+    box 0 4.6 0 5 4.6 5 A
+    casements 5 4.4 -5 0 1 10 4.4 4 2 0.75 1.35 E8E4D8 lit 0.3 shutters 3A5C44 head C8C0AC
+    repeat 3 0 1.55 0
+    box 5.02 5.55 -4.4 0.03 0.12 0.55 A:0.86
+    repeat 3 0 2.1 0
+    box 5.02 4.9 4.2 0.03 0.14 0.75 A:1.12
+    repeat 3 0 1.8 0
+    box 5.02 6.7 0.2 0.03 0.12 0.45 A:0.88
+    box 5.15 9.2 0 0.18 0.1 5 C8C0AC
+    quad 5.6 9.3 5 5.6 9.3 -5 0 11.6 -5 0 11.6 5 B
+    quad 0 11.6 -5 -5.2 9.3 -5 -5.2 9.3 5 0 11.6 5 B:0.85
+    tri -5 9.2 -5 0 11.6 -5 5 9.2 -5 A:0.92
+    tri -5 9.2 5 5 9.2 5 0 11.6 5 A:0.92
+    mirror
+    box -1.2 11.5 2.8 0.28 1.0 0.28 A:0.9
+    mirror
+    box -1.2 12.6 2.8 0.45 0.07 0.45 C8C0AC
+    mirror
+    hip -1.2 12.67 2.8 0.35 0.35 0.35 0.05 B
+    casements -5 1 5 0 -1 10 7.4 3 2 0.7 1.0 E8E4D8 lit 0.3
+
+shape OHRID_HOUSE
+    # A house of Ohrid: a white upper floor of wood and plaster jutting out over the lower one on slanting brackets,
+    # rows of tall windows, dark timber bands, wide eaves.
+    box -0.3 2.2 0 5 2.2 5 A
+    box 0.4 6.4 0 5.6 2.2 5 F4F0E4
+    repeat 5 0 0 2.4
+    tube 6.0 7.5 -4.8 6.55 8.6 -4.8 0.09 4 4A3020
+    box 6.02 4.3 0 0.05 0.14 5 4A3020
+    casements 6 4.7 -5 0 1 10 2.8 6 1 0.9 2.0 4A3020 lit 0.35 bar
+    box 6.02 7.6 0 0.05 0.1 5 4A3020
+    mirror
+    box 6.02 6.4 4.9 0.05 2.2 0.1 4A3020
+    box 0.6 9.9 0 6.0 1.3 5 F4F0E4
+    casements 6.6 8.8 -4 0 1 8 2.2 5 1 0.85 1.6 4A3020 lit 0.35 bar
+    box 6.62 8.7 0 0.06 0.12 5 4A3020
+    box 0.6 11.3 0 6.9 0.08 5 5A3C28
+    quad 7.5 11.38 5 7.5 11.38 -5 0.5 13.6 -5 0.5 13.6 5 B
+    quad 0.5 13.6 -5 -6.3 11.38 -5 -6.3 11.38 5 0.5 13.6 5 B:0.85
+    tri -5.4 11.3 -5 0.5 13.6 -5 6.6 11.3 -5 F4F0E4
+    tri -5.4 11.3 5 6.6 11.3 5 0.5 13.6 5 F4F0E4
+    casements -5.3 1 5 0 -1 10 8 3 2 0.8 1.2 4A3020 lit 0.3
+
+shape ISTANBUL_WOOD
+    # A wooden house of old Istanbul: painted boards, a bay (cumba) of the upper floors jutting over the street on
+    # carved brackets, tall narrow windows in white frames, a shallow tiled roof with deep eaves.
+    box -0.2 6.2 0 5.8 6.2 2.5 A
+    box 6.1 9.2 0 0.55 3.0 1.9 A
+    tbox 5.7 5.3 0 0.15 1.5  6.1 6.2 0 0.55 1.9 A:0.75
+    casements 6.65 6.5 -1.85 0 1 3.7 5.4 3 2 0.7 1.8 F2EEE2 lit 0.35 bar
+    casements 5.8 6.5 -2.5 0 1 0.6 5.4 1 2 0.3 1.8 F2EEE2 lit 0.2
+    casements 5.6 4.3 -2.4 0 1 4.8 1.0 3 1 0.7 0.7 F2EEE2 lit 0.3
+    box 6.67 9.15 0 0.04 0.09 1.92 F2EEE2
+    box 6.67 12.15 0 0.08 0.12 1.95 F2EEE2
+    repeat 5 0 0.75 0
+    box 5.62 8.9 2.2 0.02 0.03 0.3 A:0.7
+    repeat 5 0 0.75 0
+    box 5.62 8.9 -2.2 0.02 0.03 0.3 A:0.7
+    box -0.2 12.45 0 6.5 0.07 2.5 5A3C2C
+    quad 6.8 12.52 2.5 6.8 12.52 -2.5 0 14.2 -2.5 0 14.2 2.5 B
+    quad 0 14.2 -2.5 -6.4 12.52 -2.5 -6.4 12.52 2.5 0 14.2 2.5 B:0.85
+    tri -6 12.45 -2.5 0 14.2 -2.5 6 12.45 -2.5 A:0.85
+    tri -6 12.45 2.5 6 12.45 2.5 0 14.2 2.5 A:0.85
+    box -2.5 13.8 1.4 0.3 0.8 0.3 9A6A50
+    windows -6 4 2.5 0 -1 5 8
+
+shape ISTANBUL_CONCRETE
+    # Its neighbour of the last decades: a concrete apartment house with a closed oriel up the middle, a flat roof
+    # with a satellite dish and a red water of tanks.
+    box 0 8.6 0 6 8.6 2.5 A
+    box 6.4 10.8 0 0.42 6.3 1.7 A:1.06
+    tbox 6.0 4.2 0 0.06 1.4  6.4 4.5 0 0.42 1.7 A:0.8
+    casements 6.82 4.7 -1.65 0 1 3.3 12.2 2 4 1.2 1.6 5A5E64 lit 0.35
+    casements 6 4.7 -2.5 0 1 0.8 12.2 1 4 0.45 1.5 5A5E64 lit 0.3
+    casements 6 4.7 1.7 0 1 0.8 12.2 1 4 0.45 1.5 5A5E64 lit 0.3
+    box 6.2 17.3 0 0.4 0.18 2.5 A:0.9
+    box -2 18.2 0.8 1.2 0.9 1.2 A:0.85
+    cyl 1 17.6 -1.2 0.65 0.65 1.2 8 B8423A
+    dome 3.6 18.4 1.2 0.6 0.2 D8D8D4
+    box 3.6 17.9 1.2 0.04 0.5 0.04 606060
+    windows -6 4 2.5 0 -1 5 13
+
+# --- Villages of the continent -----------------------------------------------
+
+shape EURO_VILLAGE_HOUSE
+    # A village house of the European mainland: plaster, a steep tiled roof to the road, shutters, a chimney.
+    box 0 2.9 0 4 2.9 4.5 A
+    casements 4 0.7 -4.5 0 1 9 2.0 3 1 0.9 1.3 F4F0E4 lit 0.3 shutters 4A5E48
+    casements 4 3.3 -4.5 0 1 9 1.9 3 1 0.9 1.2 F4F0E4 lit 0.3 bar shutters 4A5E48
+    gable 0 5.8 0 4 4.5 3.2 0.45 B A
+    box -0.6 8.8 -2.2 0.35 0.9 0.35 8A4A3A
+    casements -4 0.8 4.5 0 -1 9 4.8 2 2 0.8 1.1 F4F0E4 lit 0.3
+
+shape BRITISH_COTTAGE
+    # A cottage of the British Isles: stone or whitewash, a slate roof with a chimney at either end, a porch hood and
+    # two bay windows.
+    box 0 2.7 0 3.8 2.7 4.8 A
+    casements 3.8 3.0 -4.8 0 1 9.6 1.9 3 1 1.0 1.1 F4F2EA lit 0.3 bar sill 9A948A
+    mirror
+    box 3.83 1.5 2.9 0.04 0.7 1.0 F4F2EA
+    mirror
+    box 3.875 1.5 2.9 0.012 0.55 0.85 C lit
+    box 3.86 1.1 0 0.07 1.1 0.55 2E4A6A
+    gable 0 5.4 0 3.8 4.8 2.4 0.3 B A
+    mirror
+    box 0 7.6 4.45 0.55 0.9 0.35 A:0.8
+    mirror
+    cyl -0.25 8.5 4.45 0.13 0.1 0.4 5 B8623E
+    casements -3.8 0.8 4.8 0 -1 9.6 4.2 2 2 0.8 1.0 F4F2EA lit 0.3
+
+shape IZBA
+    # A log house of the Russian countryside: weathered or painted boards, carved white window frames with shutters,
+    # a steep roof with a carved gable board.
+    box 0 2.4 0 3.8 2.4 3.6 A
+    repeat 5 0 0.9 0
+    box 3.81 0.5 0 0.02 0.04 3.6 A:0.7
+    casements 3.8 1.4 -3.6 0 1 7.2 2.0 3 1 0.85 1.2 F4F4EC lit 0.35 bar shutters 3A6A9A head F4F4EC
+    gable 0 4.8 0 3.8 3.6 3.0 0.5 B A:0.9
+    quad 4.35 4.45 4.05 4.35 7.8 0 4.35 8.1 0 4.35 4.75 4.05 F4F4EC
+    quad 4.35 4.45 -4.05 4.35 4.75 -4.05 4.35 8.1 0 4.35 7.8 0 F4F4EC
+    box 3.83 5.7 0 0.03 0.45 0.4 C lit
+    box -1 7.8 -1.6 0.3 0.8 0.3 8A4A3A
+    casements -3.8 1.4 3.6 0 -1 7.2 2.0 2 1 0.8 1.1 F4F4EC lit 0.3
+
+# --- Valletta ----------------------------------------------------------------
+
+shape VALLETTA_HOUSE
+    # A house of Valletta: honey limestone and the closed wooden balconies (gallariji) painted green, red or blue,
+    # one above the other, a flat roof with a stone parapet.
+    box 0 7.8 0 6 7.8 5 A
+    casements 6 4.5 -5 0 1 3.2 10 1 3 1.0 2.0 E8DCC0 lit 0.3 head A:1.1 sill A:1.1
+    casements 6 4.5 1.8 0 1 3.2 10 1 3 1.0 2.0 E8DCC0 lit 0.3 head A:1.1 sill A:1.1
+    repeat 3 0 3.35 0
+    box 6.5 6.0 0 0.5 1.2 1.6 B
+    repeat 3 0 3.35 0
+    casements 7.0 5.7 -1.5 0 1 3.0 1.45 4 1 0.55 1.25 B lit 0.4
+    repeat 3 0 3.35 0
+    box 6.55 7.3 0 0.62 0.1 1.72 B:0.75
+    repeat 3 0 3.35 0
+    box 6.55 4.75 0 0.6 0.08 1.68 A:0.9
+    repeat 3 0 3.35 0
+    box 6.25 4.55 -1.3 0.25 0.14 0.14 A:0.85
+    repeat 3 0 3.35 0
+    box 6.25 4.55 1.3 0.25 0.14 0.14 A:0.85
+    box 6.2 15.6 0 0.25 0.2 5 A:1.12
+    box 5.85 16.3 0 0.2 0.55 5 A
+    box -5.8 16.3 0 0.2 0.55 5 A
+    box -2 16.7 2 1.4 1.1 1.4 A:0.92
+    windows -6 4 5 0 -1 10 11
+
+# --- Moscow ------------------------------------------------------------------
+
+shape MOSCOW_STALIN
+    # A great stone house of Moscow's avenues: a rusticated base, pale stone and ochre, rows of windows between
+    # pilasters, heavy cornices, a stepped middle tower with a spire.
+    box 0 14 0 6 14 7.5 A
+    box 6.03 5.6 0 0.04 1.4 7.5 A:0.82
+    casements 6 7.4 -7.5 0 1 15 18 7 6 1.05 1.9 ECE6D6 lit 0.35
+    casements 6 26.2 -7.5 0 1 15 1.8 7 1 0.9 1.2 ECE6D6 lit 0.35
+    box 6.35 7.2 0 0.4 0.22 7.5 E8E0CC
+    box 6.45 25.6 0 0.5 0.35 7.5 E8E0CC
+    box 6.35 28.2 0 0.4 0.25 7.5 E8E0CC
+    repeat 4 0 0 4.286
+    box 6.2 16.4 -6.43 0.2 9.0 0.25 E8E0CC
+    repeat 4 0 0 4.286
+    box 6.3 25.1 -6.43 0.32 0.25 0.38 E8E0CC
+    repeat 2 0 0 8
+    box 6.5 13.8 -4 0.5 0.12 1.3 E8E0CC
+    repeat 2 0 0 8
+    box 6.9 14.3 -4 0.07 0.45 1.3 E8E0CC
+    mirror
+    box 5.6 29.2 6.6 0.45 0.8 0.6 E8E0CC
+    mirror
+    spire 5.6 30 6.6 0.5 1.6 6 B8A078
+    box 1.5 31 0 4.3 3 3.6 A
+    casements 5.8 28.9 -3 0 1 6 4.4 3 1 1.1 2.6 ECE6D6 lit 0.4
+    box 1.5 34.2 0 4.6 0.25 3.9 E8E0CC
+    box 2 36.2 0 2.6 1.8 2.2 A
+    casements 4.6 34.8 -2 0 1 4 2.8 2 1 0.9 2.0 ECE6D6 lit 0.4
+    box 2 38.2 0 2.9 0.2 2.5 E8E0CC
+    tbox 2 38.4 0 1.6 1.4 2 40.4 0 0.8 0.7 A:0.9
+    spire 2 40.4 0 0.6 5.5 8 B89848
+    windows -6 4 7.5 0 -1 15 23
