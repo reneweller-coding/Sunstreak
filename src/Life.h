@@ -324,8 +324,9 @@ uint8_t lifeRider( const LifeContext &ctx, float &share );
  * @param[out] out   the triangles (appended)
  * @param[in]  look  the person's look
  * @param[in]  ride  RideBicycle, RideRickshaw or RideCart
+ * @param[in]  detail  how finely the rider is built
  */
-void buildRider( MeshBuilder &out, const Look &look, uint8_t ride );
+void buildRider( MeshBuilder &out, const Look &look, uint8_t ride, FigureDetailE detail = FigureDetailE::NEAR );
 
 /**
  * @brief The colour of a dog's coat.

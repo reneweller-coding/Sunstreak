@@ -1,0 +1,33 @@
+/**
+ * @file ModelSheet.h
+ * @brief Development aid: rows of the cars or of people, drawn up close (--model-sheet NAME).
+ * @author Rene Weller
+ */
+#pragma once
+
+#include "MeshBuilder.h"
+
+#include <raylib.h>
+
+#include <string>
+
+namespace sunstreak
+{
+
+/** @brief One picture of models standing on plain ground. */
+struct ModelSheet
+{
+    MeshBuilder m_mesh;           ///< the ground and everything on it
+    Vector3     m_eye{};          ///< where it is looked at from
+    Vector3     m_target{};       ///< and at what
+    float       m_fovY = 28.0f;   ///< the vertical field of view (degrees)
+};
+
+/**
+ * @brief Builds a sheet.
+ * @param[in] name  cars, traffic1, traffic2, trucks, people1 or people2
+ * @return the sheet (only its ground if the name is unknown)
+ */
+ModelSheet buildModelSheet( const std::string &name );
+
+}   // namespace sunstreak

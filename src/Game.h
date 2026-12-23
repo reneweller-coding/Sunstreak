@@ -753,6 +753,13 @@ private:
      */
     void viewerScene( SceneInput &in, CameraView &cam );
 
+    /**
+     * @brief Draws the model sheet asked for on the command line in place of the game (--model-sheet).
+     * @param[in,out] in    the scene
+     * @param[out]    view  the camera
+     */
+    void sheetScene( SceneInput &in, CameraView &view );
+
     /** @brief Draws the viewer's labels. */
     void drawViewer();
 
@@ -907,6 +914,10 @@ private:
     int                       m_viewerIndex = 0;   ///< the landmark viewer's model (a LANDMARK variant)
     int                       m_viewerBuilt = -1;       ///< the model its meshes show (-1: none)
     Mesh                      m_viewerMesh{};           ///< that model
+    Mesh                      m_sheetMesh{};            ///< the model sheet (--model-sheet)
+    Vector3                   m_sheetEye{};             ///< where it is looked at from
+    Vector3                   m_sheetTarget{};          ///< and at what
+    float                     m_sheetFov = 28.0f;       ///< its field of view (degrees)
     Mesh                      m_viewerGround{};         ///< the ground under it
     int                       m_viewerPlace = -1;       ///< the place whose sky and ground it shows (-1: none uses it)
     std::vector<const char *> m_viewerPlaces;           ///< the places that show it

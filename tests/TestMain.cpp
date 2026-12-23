@@ -23,6 +23,7 @@
 #include "ScriptNames.h"
 #include "Spectacle.h"
 #include "Track.h"
+#include "Vehicles.h"
 #include "Train.h"
 #include "Verge.h"
 
@@ -1608,9 +1609,89 @@ int main()
         check( dirndl > 15 && dirndlElsewhere == 0 && hose > 10 && kimono > 12 && sari > 60 && shuka > 150 && shukaKenya < 40 &&
                    ushanka > 100 && monks > 3 && cowboys > 120 && cowboysNY == 0,
                "dress by country and region: Bavaria, Japan, India, the Maasai, a Russian winter, Thailand, Texas" );
+        {   // The rounded shapes: smoothed corners stay on their faces' side, and the models stay within their budgets.
+            MeshBuilder cube;
+            cube.box( Vector3{ 0, 0, 0 }, Vector3{ 1, 1, 1 }, Color{ 255, 255, 255, 255 } );
+            const size_t count = cube.triangleCount();
+            cube.smoothNormals( 0, 95.0f );
+            MeshBuilder round;
+            round.roundBox( Vector3{ 0, 0, 0 }, Vector3{ 1, 1, 1 }, 0.2f, Color{ 255, 255, 255, 255 }, {}, 2 );
+            round.ball( Vector3{ 3, 0, 0 }, Vector3{ 1, 2, 1 }, Color{ 255, 255, 255, 255 }, 1 );
+            round.limb( Vector3{ 6, 0, 0 }, Vector3{ 6, 2, 0 }, 0.5f, 0.3f, 8, Color{ 255, 255, 255, 255 } );
+            const Vector3 e = round.extent();
+            check( cube.triangleCount() == count && std::abs( e.y - 2.3f ) < 0.01f && e.x < 6.51f,
+                   "rounding adds no triangle, and the rounded shapes keep their sizes" );
+
+            struct Group
+            {
+                const char *m_name;
+                size_t      m_budget, m_min = SIZE_MAX, m_max = 0, m_sum = 0, m_n = 0;
+                void add( size_t t ) { m_min = std::min( m_min, t ), m_max = std::max( m_max, t ), m_sum += t, ++m_n; }
+            };
+            Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3500 }, { "cars parked", 1600 },
+                               { "cars from afar", 500 },  { "lorries and buses", 3600 }, { "lorries from afar", 1400 },
+                               { "other vehicles", 3500 }, { "other from afar", 800 },    { "figures up close", 1900 },
+                               { "figures baked", 600 },   { "figures from afar", 300 } };
+            bool wheels = true;
+            for ( int car = 0; car < CarCount; ++car )
+            {
+                MeshBuilder p, nr, far;
+                buildCar( p, playerShape( car ), keyA( 1.0f ), CarDetailE::PLAYER );
+                buildCar( nr, playerShape( car ), keyA( 1.0f ) );
+                buildCar( far, playerShape( car ), keyA( 1.0f ), CarDetailE::FAR );
+                groups[0].add( p.triangleCount() ), groups[1].add( nr.triangleCount() ), groups[3].add( far.triangleCount() );
+                wheels = wheels && p.tagWheels() == 4 && nr.tagWheels() == 4 && far.tagWheels() == 4;
+            }
+            for ( const CarShape &shape : { hatchShape(), saloonShape(), vanShape(), beetleShape() } )
+            {
+                MeshBuilder nr, parked, far;
+                buildCar( nr, shape, keyA( 1.0f ) );
+                buildCar( parked, shape, keyA( 1.0f ), CarDetailE::PARKED );
+                buildCar( far, shape, keyA( 1.0f ), CarDetailE::FAR );
+                groups[1].add( nr.triangleCount() ), groups[2].add( parked.triangleCount() ), groups[3].add( far.triangleCount() );
+                wheels = wheels && nr.tagWheels() == 4 && far.tagWheels() == 4;
+            }
+            for ( bool second : { false, true } )
+                for ( const VehicleSpec &v : regionalVehicles( second ) )
+                {
+                    MeshBuilder nr, far;
+                    v.m_build( nr, CarDetailE::NEAR );
+                    v.m_build( far, CarDetailE::FAR );
+                    const bool big = v.m_truck || v.m_length > 5.6f;
+                    groups[big ? 4 : 6].add( nr.triangleCount() ), groups[big ? 5 : 7].add( far.triangleCount() );
+                    const int found = nr.tagWheels();
+                    std::printf( "      %-16s near %5zu  far %5zu  wheels %d\n", v.m_name, nr.triangleCount(), far.triangleCount(),
+                                 found );
+                    wheels = wheels && found >= 3;
+                }
+            for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f )
+                for ( uint64_t i = 0; i < 40; ++i )
+                {
+                    LookContext ctx;
+                    ctx.m_fleet = static_cast<FleetE>( f );
+                    ctx.m_rain = i % 4 == 0;
+                    ctx.m_winter = i % 5 == 0;
+                    const Look look = pickLook( ctx, hash64( i * 77 + static_cast<uint64_t>( f ) ) );
+                    for ( int d = 0; d < 3; ++d )
+                    {
+                        MeshBuilder mb;
+                        buildFigure( look, mb, static_cast<FigureDetailE>( d ) );
+                        groups[8 + d].add( mb.triangleCount() );
+                    }
+                }
+            bool within = true;
+            for ( const Group &g : groups )
+            {
+                std::printf( "      %-18s triangles min %5zu  mean %5zu  max %5zu  (budget %zu)\n", g.m_name, g.m_min,
+                             g.m_sum / std::max<size_t>( 1, g.m_n ), g.m_max, g.m_budget );
+                within = within && g.m_max <= g.m_budget;
+            }
+            check( within, "every vehicle and figure stays within its triangle budget" );
+            check( wheels, "every vehicle's wheels are found and turn" );
+        }
         {   // The figures: every look builds, in a person's size.
             bool   sound = true;
-            size_t most = 0;
+            size_t most = 0, sum = 0;
             for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f )
                 for ( uint64_t i = 0; i < 40; ++i )
                 {
@@ -1622,10 +1703,11 @@ int main()
                     buildFigure( pickLook( ctx, hash64( i * 77 + static_cast<uint64_t>( f ) ) ), mb );
                     const Vector3 e = mb.extent();
                     most = std::max( most, mb.triangleCount() );
+                    sum += mb.triangleCount();
                     sound = sound && mb.triangleCount() > 60 && e.x < 0.95f && e.z < 0.95f && e.y < 2.3f && e.y > 1.5f;
                 }
-            std::printf( "      the largest figure: %zu triangles\n", most );
-            check( sound && most < 2500, "every figure builds in a person's size" );
+            std::printf( "      the largest figure: %zu triangles, mean %zu\n", most, sum / ( 12 * 40 ) );
+            check( sound && most <= 1900, "every figure builds in a person's size" );
         }
         {   // The street: pavements on both sides of a stretch, a zebra crossing, the car passing at 20 m/s.
             TrackParams p;

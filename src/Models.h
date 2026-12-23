@@ -185,6 +185,7 @@ struct ParkedModel
 struct VehicleModel
 {
     Mesh      m_mesh{};                      ///< on the GPU
+    Mesh      m_far{};                       ///< the same from afar and in the shadow map (none: m_mesh serves)
     float     m_length = 4;                  ///< metres
     float     m_width = 1.8f;                ///< metres
     bool      m_truck = false;               ///< slow and long
@@ -231,12 +232,14 @@ struct DataShape;
 
 /**
  * @brief Builds a landmark of data/landmarks from its lines (ModelsWorld.cpp; the language is described there).
- * @param[out] m      where the triangles go
- * @param[in]  shape  the shape
- * @param[out] parts  where its moving parts (part ... end) go; nullptr: they stand at rest in m
+ * @param[out] m        where the triangles go
+ * @param[in]  shape    the shape
+ * @param[out] parts    where its moving parts (part ... end) go; nullptr: they stand at rest in m
+ * @param[in]  rounded  a vehicle: its boxes' edges and its wheels rounded off
  * @return how many lines it got wrong
  */
-int buildDataShape( MeshBuilder &m, const DataShape &shape, std::vector<PartModel> *parts = nullptr );
+int buildDataShape( MeshBuilder &m, const DataShape &shape, std::vector<PartModel> *parts = nullptr,
+                    bool rounded = false );
 
 /** @brief All models: the cars, the traffic, the props and landmarks, the signs, built once on the CPU. */
 class Models
@@ -364,8 +367,11 @@ public:
 
     std::array<std::array<Mesh, PaintCount>, CarCount>
                               m_playerCars{};        ///< the player's cars in plain paint (rivals, ghosts)
+    std::array<std::array<Mesh, PaintCount>, CarCount>
+                              m_playerCarsFar{};     ///< the same from afar and in the shadow map
     Mesh                      m_livery{};            ///< the player's own car, dressed in the garage
     Livery                    m_liveryOf{};          ///< what m_livery shows
+    Mesh                      m_liveryFar{};         ///< the same from afar: it casts the car's shadow
     Mesh                      m_liveryBody{};        ///< the same without its wheels (they turn and steer, drawn apart)
     Mesh                      m_liveryWheel{};       ///< one of its wheels, its axle along x, its hub on +x
     std::array<Vector3, 2>    m_liveryWheelAt{};     ///< its left front and left rear wheels' centres (+x is left)

@@ -1,8 +1,10 @@
 /**
  * @file MeshBuilder.h
- * @brief Collects flat-shaded, vertex-coloured triangles on the CPU and uploads them as one raylib mesh.
+ * @brief Collects vertex-coloured triangles on the CPU and uploads them as one raylib mesh.
  *
- * Every triangle gets its own three vertices and its face normal: the faceted low-poly look. The texture coordinates
+ * Every triangle gets its own three vertices. A plain triangle has its face normal: the faceted low-poly look of the
+ * land. Cars and people are smoothed instead (smoothNormals(), ball(), roundBox(), limb(), loft()). The winding of a
+ * triangle is free, but a vertex's normal lies on the side its triangle's winding faces. The texture coordinates
  * carry material values instead of a texture: u = emissive (0..1, glows and pierces the fog), v = gloss (0..1).
  * The second set carries u = shade (0 in a tunnel's dark, 1 in the open) and v = sway (how far the wind moves the
  * vertex: tree tops, reeds).
@@ -173,6 +175,73 @@ public:
      * @param[in] mat      its material
      */
     void blob( Vector3 center, Vector3 radius, Color col, unsigned seed, float lumpy, Mat mat = {} );
+
+    /**
+     * @brief Adds a triangle with a normal per corner (rounded surfaces).
+     * @param[in] a    first corner
+     * @param[in] b    second corner
+     * @param[in] c    third corner
+     * @param[in] na   the surface's normal at a (either way round)
+     * @param[in] nb   at b
+     * @param[in] nc   at c
+     * @param[in] col  its colour
+     * @param[in] mat  its material
+     */
+    void triN( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color col, Mat mat = {} );
+
+    /**
+     * @brief Rounds off the triangles from a vertex on: corners at the same place (to about half a millimetre) get the
+     *        mean of their faces' normals, weighted by the corner's angle, over the faces within the crease angle. No
+     *        vertex is added.
+     * @param[in] first          the first vertex concerned (vertexCount() before the triangles were added)
+     * @param[in] creaseDegrees  faces that differ by more keep a hard edge between them
+     */
+    void smoothNormals( size_t first, float creaseDegrees );
+
+    /**
+     * @brief Adds a smooth surface through rings of points, closed at both ends.
+     * @param[in] rings   the rings, each closed and all with the same number of points
+     * @param[in] col     its colour
+     * @param[in] mat     its material
+     * @param[in] crease  the angle (degrees) above which an edge stays hard
+     * @param[in] caps    close the first and the last ring
+     */
+    void loft( const std::vector<std::vector<Vector3>> &rings, Color col, Mat mat = {}, float crease = 60.0f,
+               bool caps = true );
+
+    /**
+     * @brief Adds a smooth ball or ellipsoid (an icosahedron divided).
+     * @param[in] center        its centre
+     * @param[in] radius        its radius along x, y and z
+     * @param[in] col           its colour
+     * @param[in] subdivisions  0 to 2: 20, 80 or 320 triangles
+     * @param[in] mat           its material
+     */
+    void ball( Vector3 center, Vector3 radius, Color col, int subdivisions = 1, Mat mat = {} );
+
+    /**
+     * @brief Adds an axis-aligned box with rounded edges.
+     * @param[in] center    its centre
+     * @param[in] half      half its size per axis
+     * @param[in] bevel     the radius of its edges (at most the smallest half)
+     * @param[in] col       its colour
+     * @param[in] mat       its material
+     * @param[in] segments  steps round an edge, 1 or 2
+     */
+    void roundBox( Vector3 center, Vector3 half, float bevel, Color col, Mat mat = {}, int segments = 1 );
+
+    /**
+     * @brief Adds a tapered round rod between two points: an arm, a leg, a pole.
+     * @param[in] a         one end
+     * @param[in] b         the other
+     * @param[in] ra        radius at a
+     * @param[in] rb        radius at b
+     * @param[in] sides     number of sides
+     * @param[in] col       its colour
+     * @param[in] mat       its material
+     * @param[in] capRings  rings that round each end off (0: flat ends)
+     */
+    void limb( Vector3 a, Vector3 b, float ra, float rb, int sides, Color col, Mat mat = {}, int capRings = 1 );
 
     /**
      * @brief Appends another builder's triangles, rotated about y, scaled and moved.

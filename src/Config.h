@@ -110,6 +110,7 @@ struct LaunchOptions
     std::string m_code;                   ///< start this track code at once
     bool        m_championship = false;   ///< start a championship at once
     std::string m_screen;                 ///< open a menu screen at once: lab, records, code (screenshots)
+    std::string m_modelSheet;             ///< testing: show a sheet of models (--model-sheet, ModelSheet.h)
     std::string m_shape;                  ///< the landmark the viewer opens on (--screen viewer)
     bool        m_stats = false;          ///< testing: start with the F3 performance overlay shown
     int         m_shapeTour =

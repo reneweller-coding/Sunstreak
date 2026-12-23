@@ -9,7 +9,10 @@
 #include "Rng.h"
 
 #include <algorithm>
+#include <cmath>
+#include <cstdint>
 #include <cstring>
+#include <unordered_map>
 
 namespace sunstreak
 {
@@ -45,6 +48,228 @@ void MeshBuilder::tri3( Vector3 a, Vector3 b, Vector3 c, Color ca, Color cb, Col
         m_col.insert( m_col.end(), { k[i].r, k[i].g, k[i].b, k[i].a } );
         m_uv.insert( m_uv.end(), { mat.m_emissive, mat.m_gloss } );
         m_uv2.insert( m_uv2.end(), { m_shade, 0.0f } );
+    }
+}
+
+void MeshBuilder::triN( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color col, Mat mat )
+{
+    const Vector3 face = Vector3CrossProduct( Vector3Subtract( b, a ), Vector3Subtract( c, a ) );
+    if ( Vector3Length( face ) < 1e-9f ) return;
+    const Vector3 p[3] = { a, b, c };
+    Vector3       n[3] = { na, nb, nc };
+    for ( int i = 0; i < 3; ++i )
+    {
+        n[i] = Vector3Normalize( n[i] );
+        if ( Vector3DotProduct( n[i], face ) < 0.0f ) n[i] = Vector3Negate( n[i] );
+        m_pos.insert( m_pos.end(), { p[i].x, p[i].y, p[i].z } );
+        m_nrm.insert( m_nrm.end(), { n[i].x, n[i].y, n[i].z } );
+        m_col.insert( m_col.end(), { col.r, col.g, col.b, col.a } );
+        m_uv.insert( m_uv.end(), { mat.m_emissive, mat.m_gloss } );
+        m_uv2.insert( m_uv2.end(), { m_shade, 0.0f } );
+    }
+}
+
+void MeshBuilder::smoothNormals( size_t first, float creaseDegrees )
+{
+    const size_t n = m_pos.size() / 3;
+    if ( first >= n ) return;
+    const float limit = std::cos( creaseDegrees * DEG2RAD ) - 1e-4f;
+    // Each triangle's face normal and the angle at each of its corners.
+    std::vector<Vector3> face( ( n - first ) / 3 );
+    std::vector<float>   angle( n - first, 0.0f );
+    auto                 at = [&]( size_t v ) { return Vector3{ m_pos[v * 3], m_pos[v * 3 + 1], m_pos[v * 3 + 2] }; };
+    // Corners are found again by the cell of half a millimetre they lie in.
+    auto key = [&]( size_t v )
+    {
+        uint64_t h = 0;
+        for ( int k = 0; k < 3; ++k )
+            h = h * 1000003ull + static_cast<uint64_t>( static_cast<int64_t>( std::llround( m_pos[v * 3 + k] * 2000.0f ) ) );
+        return h;
+    };
+    std::unordered_map<uint64_t, int> head;
+    std::vector<int>                  next( n - first, -1 );
+    head.reserve( n - first );
+    for ( size_t t = 0; t + first + 2 < n; t += 3 )
+    {
+        const Vector3 p[3] = { at( first + t ), at( first + t + 1 ), at( first + t + 2 ) };
+        face[t / 3] = Vector3Normalize( Vector3CrossProduct( Vector3Subtract( p[1], p[0] ), Vector3Subtract( p[2], p[0] ) ) );
+        for ( int i = 0; i < 3; ++i )
+        {
+            const Vector3 u = Vector3Normalize( Vector3Subtract( p[( i + 1 ) % 3], p[i] ) );
+            const Vector3 w = Vector3Normalize( Vector3Subtract( p[( i + 2 ) % 3], p[i] ) );
+            angle[t + i] = std::acos( std::clamp( Vector3DotProduct( u, w ), -1.0f, 1.0f ) );
+            const auto slot = head.try_emplace( key( first + t + i ), -1 ).first;
+            next[t + i] = slot->second;
+            slot->second = static_cast<int>( t + i );
+        }
+    }
+    for ( size_t v = 0; v + first < n; ++v )
+    {
+        const Vector3 own = face[v / 3];
+        Vector3       sum = { 0, 0, 0 };
+        for ( int u = head[key( first + v )]; u >= 0; u = next[static_cast<size_t>( u )] )
+        {
+            Vector3 f = face[static_cast<size_t>( u ) / 3];
+            float   d = Vector3DotProduct( own, f );
+            // A neighbour wound the other way round faces the other way: turned about before it counts.
+            if ( d < 0.0f ) f = Vector3Negate( f ), d = -d;
+            if ( d >= limit ) sum = Vector3Add( sum, Vector3Scale( f, angle[static_cast<size_t>( u )] ) );
+        }
+        if ( Vector3Length( sum ) < 1e-6f ) sum = own;
+        sum = Vector3Normalize( sum );
+        if ( Vector3DotProduct( sum, own ) < 0.0f ) sum = Vector3Negate( sum );
+        m_nrm[( first + v ) * 3] = sum.x;
+        m_nrm[( first + v ) * 3 + 1] = sum.y;
+        m_nrm[( first + v ) * 3 + 2] = sum.z;
+    }
+}
+
+void MeshBuilder::loft( const std::vector<std::vector<Vector3>> &rings, Color col, Mat mat, float crease, bool caps )
+{
+    if ( rings.size() < 2 || rings[0].size() < 3 ) return;
+    const size_t first = vertexCount(), n = rings[0].size();
+    for ( size_t r = 0; r + 1 < rings.size(); ++r )
+        for ( size_t i = 0; i < n; ++i )
+            quad( rings[r][i], rings[r][( i + 1 ) % n], rings[r + 1][( i + 1 ) % n], rings[r + 1][i], col, mat );
+    if ( caps )
+        for ( const std::vector<Vector3> *ring : { &rings.front(), &rings.back() } )
+        {
+            Vector3 mid = { 0, 0, 0 };
+            for ( const Vector3 &p : *ring ) mid = Vector3Add( mid, p );
+            mid = Vector3Scale( mid, 1.0f / static_cast<float>( n ) );
+            for ( size_t i = 0; i < n; ++i ) tri( mid, ( *ring )[i], ( *ring )[( i + 1 ) % n], col, mat );
+        }
+    smoothNormals( first, crease );
+}
+
+void MeshBuilder::ball( Vector3 center, Vector3 radius, Color col, int subdivisions, Mat mat )
+{
+    const float          t = 1.6180339887f;
+    static const int     f[20][3] = { { 0, 11, 5 }, { 0, 5, 1 },  { 0, 1, 7 },   { 0, 7, 10 }, { 0, 10, 11 },
+                                      { 1, 5, 9 },  { 5, 11, 4 }, { 11, 10, 2 }, { 10, 7, 6 }, { 7, 1, 8 },
+                                      { 3, 9, 4 },  { 3, 4, 2 },  { 3, 2, 6 },   { 3, 6, 8 },  { 3, 8, 9 },
+                                      { 4, 9, 5 },  { 2, 4, 11 }, { 6, 2, 10 },  { 8, 6, 7 },  { 9, 8, 1 } };
+    const Vector3        v[12] = { { -1, t, 0 },  { 1, t, 0 },  { -1, -t, 0 }, { 1, -t, 0 }, { 0, -1, t },  { 0, 1, t },
+                                   { 0, -1, -t }, { 0, 1, -t }, { t, 0, -1 },  { t, 0, 1 },  { -t, 0, -1 }, { -t, 0, 1 } };
+    // A corner on the unit ball, placed on the ellipsoid with its normal there.
+    auto put = [&]( Vector3 d )
+    {
+        return Vector3{ center.x + d.x * radius.x, center.y + d.y * radius.y, center.z + d.z * radius.z };
+    };
+    auto nrm = [&]( Vector3 d )
+    {
+        return Vector3{ d.x / std::max( 1e-4f, radius.x ), d.y / std::max( 1e-4f, radius.y ), d.z / std::max( 1e-4f, radius.z ) };
+    };
+    auto divide = [&]( auto &&self, Vector3 a, Vector3 b, Vector3 c, int depth ) -> void
+    {
+        if ( depth <= 0 )
+        {
+            triN( put( a ), put( b ), put( c ), nrm( a ), nrm( b ), nrm( c ), col, mat );
+            return;
+        }
+        const Vector3 ab = Vector3Normalize( Vector3Add( a, b ) ), bc = Vector3Normalize( Vector3Add( b, c ) ),
+                      ca = Vector3Normalize( Vector3Add( c, a ) );
+        self( self, a, ab, ca, depth - 1 );
+        self( self, ab, b, bc, depth - 1 );
+        self( self, ca, bc, c, depth - 1 );
+        self( self, ab, bc, ca, depth - 1 );
+    };
+    for ( const auto &face : f )
+        divide( divide, Vector3Normalize( v[face[0]] ), Vector3Normalize( v[face[1]] ), Vector3Normalize( v[face[2]] ),
+                std::clamp( subdivisions, 0, 2 ) );
+}
+
+void MeshBuilder::roundBox( Vector3 center, Vector3 half, float bevel, Color col, Mat mat, int segments )
+{
+    const int   seg = std::clamp( segments, 1, 3 );
+    const float r = std::max( 0.001f, std::min( { bevel, half.x, half.y, half.z } ) );
+    const int   points = 4 * ( seg + 1 ), levels = 2 * ( seg + 1 );
+    // The levels from the top down: each a rounded rectangle, its corners growing to the sides' and shrinking again.
+    auto corner = [&]( int level, int i, Vector3 &n )
+    {
+        const bool  lower = level > seg;
+        const int   j = lower ? levels - 1 - level : level;
+        const float phi = PI * 0.5f * static_cast<float>( j ) / static_cast<float>( seg );
+        const int   k = i / ( seg + 1 ), s = i % ( seg + 1 );
+        const float th = PI * 0.5f * ( static_cast<float>( k ) + static_cast<float>( s ) / static_cast<float>( seg ) );
+        const float cx = ( k == 0 || k == 3 ? 1.0f : -1.0f ) * ( half.x - r ), cz = ( k < 2 ? 1.0f : -1.0f ) * ( half.z - r );
+        const float up = lower ? -1.0f : 1.0f;
+        n = Vector3{ std::sin( phi ) * std::cos( th ), up * std::cos( phi ), std::sin( phi ) * std::sin( th ) };
+        return Vector3{ center.x + cx + r * n.x, center.y + up * ( half.y - r ) + r * n.y, center.z + cz + r * n.z };
+    };
+    for ( int level = 0; level + 1 < levels; ++level )
+        for ( int i = 0; i < points; ++i )
+        {
+            const int j = ( i + 1 ) % points;
+            Vector3   na, nb, nc, nd;
+            const Vector3 a = corner( level, i, na ), b = corner( level, j, nb ), c = corner( level + 1, j, nc ),
+                          d = corner( level + 1, i, nd );
+            triN( a, b, c, na, nb, nc, col, mat );
+            triN( a, c, d, na, nc, nd, col, mat );
+        }
+    for ( int level : { 0, levels - 1 } )
+    {
+        Vector3       n;
+        const Vector3 a = corner( level, 0, n ), b = corner( level, seg + 1, n ), c = corner( level, 2 * ( seg + 1 ), n ),
+                      d = corner( level, 3 * ( seg + 1 ), n );
+        triN( a, b, c, n, n, n, col, mat );
+        triN( a, c, d, n, n, n, col, mat );
+    }
+}
+
+void MeshBuilder::limb( Vector3 a, Vector3 b, float ra, float rb, int sides, Color col, Mat mat, int capRings )
+{
+    const float len = Vector3Length( Vector3Subtract( b, a ) );
+    if ( len < 1e-6f || sides < 3 ) return;
+    const Vector3 axis = Vector3Scale( Vector3Subtract( b, a ), 1.0f / len );
+    const Vector3 ref = std::abs( axis.y ) < 0.9f ? Vector3{ 0, 1, 0 } : Vector3{ 1, 0, 0 };
+    const Vector3 u = Vector3Normalize( Vector3CrossProduct( axis, ref ) ), v = Vector3CrossProduct( axis, u );
+    auto          radial = [&]( int i )
+    {
+        const float t = Tau * static_cast<float>( i % sides ) / static_cast<float>( sides );
+        return Vector3Add( Vector3Scale( u, std::cos( t ) ), Vector3Scale( v, std::sin( t ) ) );
+    };
+    // Rings from a's tip to b's: where each lies along the axis, its radius and the lean of its normal.
+    struct Ring
+    {
+        float m_along, m_r, m_cos, m_sin;
+    };
+    std::vector<Ring> rings;
+    const float       lean = std::clamp( ( ra - rb ) / len, -0.9f, 0.9f );
+    for ( int j = capRings + 1; j >= 1 && capRings > 0; --j )
+    {
+        const float psi = PI * 0.5f * static_cast<float>( j ) / static_cast<float>( capRings + 1 );
+        if ( j <= capRings || j == capRings + 1 )
+            rings.push_back( { -ra * std::sin( psi ), ra * std::cos( psi ), std::cos( psi ), -std::sin( psi ) } );
+    }
+    const float c = std::sqrt( 1.0f - lean * lean );
+    rings.push_back( { 0.0f, ra, c, lean } );
+    rings.push_back( { len, rb, c, lean } );
+    for ( int j = 1; j <= capRings + 1 && capRings > 0; ++j )
+    {
+        const float psi = PI * 0.5f * static_cast<float>( j ) / static_cast<float>( capRings + 1 );
+        rings.push_back( { len + rb * std::sin( psi ), rb * std::cos( psi ), std::cos( psi ), std::sin( psi ) } );
+    }
+    auto point = [&]( const Ring &q, int i, Vector3 &n )
+    {
+        const Vector3 d = radial( i );
+        n = Vector3Add( Vector3Scale( d, q.m_cos ), Vector3Scale( axis, q.m_sin ) );
+        return Vector3Add( a, Vector3Add( Vector3Scale( axis, q.m_along ), Vector3Scale( d, q.m_r ) ) );
+    };
+    for ( size_t k = 0; k + 1 < rings.size(); ++k )
+        for ( int i = 0; i < sides; ++i )
+        {
+            Vector3       n0, n1, n2, n3;
+            const Vector3 p0 = point( rings[k], i, n0 ), p1 = point( rings[k], i + 1, n1 ),
+                          p2 = point( rings[k + 1], i + 1, n2 ), p3 = point( rings[k + 1], i, n3 );
+            triN( p0, p1, p2, n0, n1, n2, col, mat );
+            triN( p0, p2, p3, n0, n2, n3, col, mat );
+        }
+    if ( capRings > 0 ) return;
+    for ( int i = 0; i < sides; ++i )
+    {
+        tri( a, Vector3Add( a, Vector3Scale( radial( i + 1 ), ra ) ), Vector3Add( a, Vector3Scale( radial( i ), ra ) ), col, mat );
+        tri( b, Vector3Add( b, Vector3Scale( radial( i ), rb ) ), Vector3Add( b, Vector3Scale( radial( i + 1 ), rb ) ), col, mat );
     }
 }
 
@@ -279,11 +504,25 @@ void MeshBuilder::appendPosed( const MeshBuilder &src, const std::function<Vecto
         const float len = Vector3Length( nrm );
         if ( len < 1e-9f ) continue;
         nrm = Vector3Scale( nrm, 1.0f / len );
+        // Each corner's normal turns as its triangle does: its parts along the old edge, face and side are taken over
+        // to the new ones.
+        const float *q = &src.m_pos[t * 3];
+        const Vector3 o0 = { q[0], q[1], q[2] }, o1 = { q[3], q[4], q[5] }, o2 = { q[6], q[7], q[8] };
+        const Vector3 oldEdge = Vector3Normalize( Vector3Subtract( o1, o0 ) );
+        const Vector3 oldFace = Vector3Normalize( Vector3CrossProduct( Vector3Subtract( o1, o0 ), Vector3Subtract( o2, o0 ) ) );
+        const Vector3 oldSide = Vector3CrossProduct( oldFace, oldEdge );
+        const Vector3 newEdge = Vector3Normalize( Vector3Subtract( w[1], w[0] ) );
+        const Vector3 newSide = Vector3CrossProduct( nrm, newEdge );
         for ( size_t k = 0; k < 3; ++k )
         {
-            const size_t i = t + k;
+            const size_t  i = t + k;
+            const Vector3 was = { src.m_nrm[i * 3], src.m_nrm[i * 3 + 1], src.m_nrm[i * 3 + 2] };
+            const Vector3 now =
+                Vector3Add( Vector3Add( Vector3Scale( newEdge, Vector3DotProduct( was, oldEdge ) ),
+                                        Vector3Scale( nrm, Vector3DotProduct( was, oldFace ) ) ),
+                            Vector3Scale( newSide, Vector3DotProduct( was, oldSide ) ) );
             m_pos.insert( m_pos.end(), { w[k].x, w[k].y, w[k].z } );
-            m_nrm.insert( m_nrm.end(), { nrm.x, nrm.y, nrm.z } );
+            m_nrm.insert( m_nrm.end(), { now.x, now.y, now.z } );
             m_col.insert( m_col.end(), src.m_col.begin() + static_cast<long>( i * 4 ),
                           src.m_col.begin() + static_cast<long>( i * 4 + 4 ) );
             m_uv.insert( m_uv.end(), { src.m_uv[i * 2], src.m_uv[i * 2 + 1] } );
@@ -307,15 +546,23 @@ bool MeshBuilder::bounds( Vector3 &lo, Vector3 &hi ) const
 void MeshBuilder::appendBasis( const MeshBuilder &src, Vector3 left, Vector3 up, Vector3 forward, Vector3 pos )
 {
     const size_t n = src.m_pos.size() / 3;
-    for ( size_t i = 0; i < n; ++i )
+    // Normals go through the basis's cofactors (right under stretching too). A mirroring basis would turn every
+    // triangle's winding against them, so two corners change places then.
+    const Vector3 cx = Vector3CrossProduct( up, forward ), cy = Vector3CrossProduct( forward, left ),
+                  cz = Vector3CrossProduct( left, up );
+    const float   sign = Vector3DotProduct( left, cx ) < 0.0f ? -1.0f : 1.0f;
+    for ( size_t at = 0; at < n; ++at )
     {
-        const float x = src.m_pos[i * 3], y = src.m_pos[i * 3 + 1], z = src.m_pos[i * 3 + 2];
+        const size_t i = sign > 0.0f || at % 3 == 0 ? at : at % 3 == 1 ? at + 1 : at - 1;
+        const float  x = src.m_pos[i * 3], y = src.m_pos[i * 3 + 1], z = src.m_pos[i * 3 + 2];
         m_pos.insert( m_pos.end(),
                       { pos.x + left.x * x + up.x * y + forward.x * z, pos.y + left.y * x + up.y * y + forward.y * z,
                         pos.z + left.z * x + up.z * y + forward.z * z } );
         const float nx = src.m_nrm[i * 3], ny = src.m_nrm[i * 3 + 1], nz = src.m_nrm[i * 3 + 2];
-        m_nrm.insert( m_nrm.end(), { left.x * nx + up.x * ny + forward.x * nz, left.y * nx + up.y * ny + forward.y * nz,
-                                     left.z * nx + up.z * ny + forward.z * nz } );
+        const Vector3 turned = Vector3Normalize(
+            Vector3Scale( Vector3{ cx.x * nx + cy.x * ny + cz.x * nz, cx.y * nx + cy.y * ny + cz.y * nz,
+                                   cx.z * nx + cy.z * ny + cz.z * nz }, sign ) );
+        m_nrm.insert( m_nrm.end(), { turned.x, turned.y, turned.z } );
         m_col.insert( m_col.end(), src.m_col.begin() + static_cast<long>( i * 4 ),
                       src.m_col.begin() + static_cast<long>( i * 4 + 4 ) );
         m_uv.insert( m_uv.end(), { src.m_uv[i * 2], src.m_uv[i * 2 + 1] } );

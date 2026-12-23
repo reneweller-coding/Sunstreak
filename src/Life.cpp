@@ -807,18 +807,19 @@ uint64_t lookKey( const Look &l )
 
 /**
  * @brief The figure of a look, built once per thread.
- * @param[in] look  the look
+ * @param[in] look    the look
+ * @param[in] detail  how finely
  * @return its triangles (standing)
  */
-const MeshBuilder &figureOf( const Look &look )
+const MeshBuilder &figureOf( const Look &look, FigureDetailE detail = FigureDetailE::BAKED )
 {
     thread_local std::unordered_map<uint64_t, MeshBuilder> cache;
-    const uint64_t                                         key = lookKey( look );
+    const uint64_t                                         key = hash64( lookKey( look ) + static_cast<uint64_t>( detail ) );
     const auto                                             found = cache.find( key );
     if ( found != cache.end() ) return found->second;
     if ( cache.size() > 120 ) cache.clear();
     MeshBuilder mb;
-    buildFigure( look, mb );
+    buildFigure( look, mb, detail );
     return cache.emplace( key, std::move( mb ) ).first->second;
 }
 
@@ -3211,7 +3212,7 @@ void bicycleOf( MeshBuilder &m, Color frame, bool rack )
 
 }   // namespace
 
-void buildRider( MeshBuilder &out, const Look &look, uint8_t ride )
+void buildRider( MeshBuilder &out, const Look &look, uint8_t ride, FigureDetailE detail )
 {
     Look l = look;
     l.m_carry = CarryE::NONE;
@@ -3226,13 +3227,15 @@ void buildRider( MeshBuilder &out, const Look &look, uint8_t ride )
         f.m_arm[0] = f.m_arm[1] = -20.0f * Deg;
         f.m_lean = 14.0f * Deg;
         auto move = [&f]( Vector3 p, int limb, float ) { return poseVertex( f, p, limb ); };
-        out.appendPosed( figureOf( l ), move, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+        out.appendPosed( figureOf( l, detail ), move, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
         const Color wood = { 134, 100, 64, 255 };
         out.tube( Vector3{ -0.3f, 0.75f, 0.1f }, Vector3{ -0.45f, 0.62f, -1.5f }, 0.025f, 4, wood );
         out.tube( Vector3{ 0.3f, 0.75f, 0.1f }, Vector3{ 0.45f, 0.62f, -1.5f }, 0.025f, 4, wood );
-        out.box( Vector3{ 0.0f, 0.7f, -1.9f }, Vector3{ 0.5f, 0.07f, 0.8f }, wood );
-        for ( float sx : { -1.0f, 1.0f } ) out.box( Vector3{ sx * 0.5f, 0.95f, -1.9f }, Vector3{ 0.03f, 0.2f, 0.8f }, scaleColor( wood, 0.85f ) );
-        out.box( Vector3{ 0.0f, 1.0f, -1.9f }, Vector3{ 0.4f, 0.28f, 0.6f }, h & 8 ? rgb( 214, 196, 150 ) : rgb( 120, 150, 70 ) );
+        out.roundBox( Vector3{ 0.0f, 0.7f, -1.9f }, Vector3{ 0.5f, 0.07f, 0.8f }, 0.04f, wood );
+        for ( float sx : { -1.0f, 1.0f } )
+            out.roundBox( Vector3{ sx * 0.5f, 0.95f, -1.9f }, Vector3{ 0.03f, 0.2f, 0.8f }, 0.025f, scaleColor( wood, 0.85f ) );
+        out.roundBox( Vector3{ 0.0f, 1.0f, -1.9f }, Vector3{ 0.4f, 0.28f, 0.6f }, 0.24f, h & 8 ? rgb( 214, 196, 150 ) : rgb( 120, 150, 70 ),
+                      {}, 2 );
         for ( float sx : { -0.62f, 0.62f } ) wheelOf( out, Vector3{ sx, 0.4f, -1.9f }, 0.4f, rgb( 44, 40, 36 ) );
         return;
     }
@@ -3248,7 +3251,7 @@ void buildRider( MeshBuilder &out, const Look &look, uint8_t ride )
     auto move = [&f]( Vector3 p, int limb, float ) { return poseVertex( f, p, limb ); };
     Vector3 shift{ 0.0f, 0.0f, -0.12f };
     MeshBuilder rider;
-    rider.appendPosed( figureOf( l ), move, shift, 0.0f, 1.0f );
+    rider.appendPosed( figureOf( l, detail ), move, shift, 0.0f, 1.0f );
     out.append( rider, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
     bicycleOf( out, frame, ride == RideRickshaw ? false : ( h >> 5 ) % 3 == 0 );
     if ( ride == RideRickshaw )

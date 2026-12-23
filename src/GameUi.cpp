@@ -5,6 +5,8 @@
  */
 #include "Game.h"
 
+#include "ModelSheet.h"
+
 #include "Achievements.h"
 #include "Life.h"
 #include "UiCommon.h"
@@ -1301,6 +1303,7 @@ void Game::draw()
     CameraView view = m_cam;
     if ( m_state == StateE::VIEWER ) viewerScene( in, view );
     if ( m_state == StateE::CROSSING ) crossingScene( in, view );
+    if ( !m_options.m_modelSheet.empty() ) sheetScene( in, view );
     const double renderStart = GetTime();
     m_renderer.render( in, view, m_settings.m_renderScale );
     m_cpuRenderMs += ( static_cast<float>( ( GetTime() - renderStart ) * 1000.0 ) - m_cpuRenderMs ) * 0.05f;
@@ -1320,6 +1323,24 @@ void Game::draw()
 
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = unit();
+    if ( !m_options.m_modelSheet.empty() )
+    {   // The sheet alone, nothing over it.
+        if ( lastFrame )
+        {
+            if ( !m_options.m_screenshot.empty() )
+            {
+                rlDrawRenderBatchActive();
+                const int w = GetRenderWidth(), h = GetRenderHeight();
+                Image     img = { rlReadScreenPixels( w, h ), w, h, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 };
+                ExportImage( img, m_options.m_screenshot.c_str() );
+                UnloadImage( img );
+            }
+            m_quit = true;
+        }
+        EndDrawing();
+        m_renderer.gpu().endFrame();
+        return;
+    }
     switch ( m_state )
     {
     case StateE::TITLE: drawTitle(); break;
@@ -2362,6 +2383,41 @@ void Game::buildViewerMesh()
                      place.m_surface.m_groundFar );
     }
     m_viewerGround = ground.upload();
+}
+
+void Game::sheetScene( SceneInput &in, CameraView &cam )
+{
+    if ( !m_sheetMesh.vaoId )
+    {
+        const ModelSheet sheet = buildModelSheet( m_options.m_modelSheet );
+        m_sheetMesh = sheet.m_mesh.upload();
+        m_sheetEye = sheet.m_eye;
+        m_sheetTarget = sheet.m_target;
+        m_sheetFov = sheet.m_fovY;
+    }
+    const BiomeDef &place = biomeDef( static_cast<BiomeE>( 0 ) );
+    in.m_world = nullptr;
+    in.m_player = nullptr;
+    in.m_traffic = nullptr;
+    in.m_pedestrians = nullptr;
+    in.m_particles = nullptr;
+    in.m_cars.clear();
+    in.m_police.clear();
+    in.m_movers.clear();
+    in.m_env = place.m_env;
+    in.m_env.m_underwater = 0.0f;
+    in.m_surface = place.m_surface;
+    in.m_speedBlur = 0.0f;
+    in.m_aberration = 0.0f;
+    in.m_windStreaks = 0.0f;
+    in.m_lensRain = 0.0f;
+    in.m_showcase = true;
+    in.m_pieces = { { &m_sheetMesh, Vec3d{}, 0.0f } };
+    in.m_focus = Vec3d{ m_sheetTarget.x, m_sheetTarget.y, m_sheetTarget.z };
+    cam.m_pos = Vec3d{ m_sheetEye.x, m_sheetEye.y, m_sheetEye.z };
+    cam.m_forward = Vector3Normalize( Vector3Subtract( m_sheetTarget, m_sheetEye ) );
+    cam.m_up = Vector3{ 0.0f, 1.0f, 0.0f };
+    cam.m_fovY = m_sheetFov;
 }
 
 void Game::viewerScene( SceneInput &in, CameraView &cam )

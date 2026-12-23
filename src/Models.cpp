@@ -5,6 +5,8 @@
  */
 #include "Models.h"
 
+#include "Vehicles.h"
+
 #include "ScriptNames.h"
 
 #include "Data.h"
@@ -75,385 +77,6 @@ const Color RimColors[RimCount] = { rgb( 170, 172, 178 ), rgb( 26, 26, 28 ),  rg
 const char *DecalNames[DecalCount] = {
     "NONE", "TWIN STRIPES", "SIDE STRIPE", "ROUNDEL", "TWO TONE", "CHEQUERS", "GLOBE"
 };
-
-/** @brief A cross-section of a car body. */
-struct Station
-{
-    float m_z;    ///< position along the car
-    float m_hw;   ///< half width
-    float m_yb;   ///< bottom
-    float m_yt;   ///< top (shoulder line)
-};
-
-/** @brief A cross-section of the greenhouse. */
-struct CabinStation
-{
-    float m_z;     ///< position along the car
-    float m_hwB;   ///< half width at the base
-    float m_yB;    ///< base height
-    float m_hwT;   ///< half width at the top
-    float m_yT;    ///< top height
-};
-
-/** @brief What a car looks like. */
-struct CarShape
-{
-    std::vector<Station>      m_body;            ///< rear to front
-    std::vector<CabinStation> m_cabin;           ///< rear to front
-    float                     m_wheelFront;      ///< front axle z
-    float                     m_wheelRear;       ///< rear axle z
-    float                     m_wheelR;          ///< wheel radius
-    bool                      m_sideGlass;       ///< windows on the cabin's sides
-    float                     m_wing;            ///< rear wing height above the deck (0: none)
-    bool                      m_rally = false;   ///< mud flaps, a light pod and a roof scoop
-};
-
-/** @brief What goes on a car besides its paint. */
-struct Dress
-{
-    Color m_rims = rgb( 170, 172, 178 );   ///< rim colour
-    int   m_decal = 0;                     ///< decal (DecalNames)
-    Color m_decalColor{};                  ///< decal colour
-};
-
-/**
- * @brief A flat disc standing on a car's flank (roundels, the globe).
- * @param[out] mb    where the triangles go
- * @param[in]  c     its centre
- * @param[in]  side  -1 left, +1 right (the disc faces outward)
- * @param[in]  r     radius
- * @param[in]  col   colour
- */
-void flankDisc( MeshBuilder &mb, Vector3 c, float side, float r, Color col )
-{
-    const int n = 14;
-    for ( int i = 0; i < n; ++i )
-    {
-        const float   a0 = Tau * static_cast<float>( i ) / n, a1 = Tau * static_cast<float>( i + 1 ) / n;
-        const Vector3 p0 = { c.x, c.y + std::sin( a0 ) * r, c.z + std::cos( a0 ) * r };
-        const Vector3 p1 = { c.x, c.y + std::sin( a1 ) * r, c.z + std::cos( a1 ) * r };
-        if ( side > 0 )
-            mb.tri( c, p0, p1, col, Mat{ 0.0f, 0.4f } );
-        else
-            mb.tri( c, p1, p0, col, Mat{ 0.0f, 0.4f } );
-    }
-}
-
-/**
- * @brief One wheel with its hub, centred on its axle, which runs along x; the hub and the spokes on its +x face.
- * @param[out] mb    where the triangles go
- * @param[in]  r     its radius
- * @param[in]  rims  the rim's colour
- */
-void buildWheel( MeshBuilder &mb, float r, Color rims )
-{
-    mb.tube( Vector3{ -0.135f, 0.0f, 0.0f }, Vector3{ 0.135f, 0.0f, 0.0f }, r, 10, rgb( 20, 20, 22 ), Mat{}, true );
-    mb.tube( Vector3{ 0.125f, 0.0f, 0.0f }, Vector3{ 0.16f, 0.0f, 0.0f }, r * 0.58f, 8, rims, Chrome, true );
-    // Five spokes in a darker shade.
-    const float x = 0.162f;
-    for ( int k = 0; k < 5; ++k )
-    {
-        const float   a = Tau * static_cast<float>( k ) / 5.0f;
-        const Vector3 d = { 0, std::sin( a ), std::cos( a ) }, n = { 0, -d.z * 0.05f, d.y * 0.05f };
-        const Vector3 p0 = { x, d.y * r * 0.12f + n.y, d.z * r * 0.12f + n.z },
-                      p1 = { x, d.y * r * 0.12f - n.y, d.z * r * 0.12f - n.z };
-        const Vector3 p2 = { x, d.y * r * 0.54f - n.y, d.z * r * 0.54f - n.z },
-                      p3 = { x, d.y * r * 0.54f + n.y, d.z * r * 0.54f + n.z };
-        mb.quad( p0, p1, p2, p3, scaleColor( rims, 0.55f ), Chrome );
-    }
-}
-
-/**
- * @brief Lofts a car body, its cabin, wheels and lights.
- * @param[out] mb      where the triangles go
- * @param[in]  shape   the outline
- * @param[in]  paint   body colour
- * @param[in]  dress   rims and decal
- * @param[in]  wheels  with its wheels (false: they are drawn apart, turning)
- */
-void buildCar( MeshBuilder &mb, const CarShape &shape, Color paint, const Dress &dress = {}, bool wheels = true )
-{
-    const Color under = rgb( 26, 26, 30 );
-    const Color trim = rgb( 40, 40, 46 );
-    const Color glass = rgb( 18, 24, 36 );
-    auto        ring = []( const Station &s )
-    {
-        const float h = s.m_yt - s.m_yb;
-        return std::array<Vector3, 8>{
-            Vector3{ -s.m_hw * 0.85f, s.m_yb, s.m_z },     Vector3{ -s.m_hw, s.m_yb + 0.2f * h, s.m_z },
-            Vector3{ -s.m_hw, s.m_yb + 0.72f * h, s.m_z }, Vector3{ -s.m_hw * 0.88f, s.m_yt, s.m_z },
-            Vector3{ s.m_hw * 0.88f, s.m_yt, s.m_z },      Vector3{ s.m_hw, s.m_yb + 0.72f * h, s.m_z },
-            Vector3{ s.m_hw, s.m_yb + 0.2f * h, s.m_z },   Vector3{ s.m_hw * 0.85f, s.m_yb, s.m_z }
-        };
-    };
-    const auto &body = shape.m_body;
-    for ( size_t i = 0; i + 1 < body.size(); ++i )
-    {
-        const auto r0 = ring( body[i] );
-        const auto r1 = ring( body[i + 1] );
-        for ( int k = 0; k < 8; ++k )
-        {
-            const int n = ( k + 1 ) % 8;
-            // Two tone: the lower flanks in the decal's colour.
-            const Color coat =
-                dress.m_decal == 4 && ( k == 0 || k == 1 || k == 5 || k == 6 ) ? dress.m_decalColor : paint;
-            const Color c = k == 7 ? under : ( k == 0 || k == 6 ) ? scaleColor( coat, 0.72f ) : coat;
-            mb.quad( r0[k], r0[n], r1[n], r1[k], c, k == 7 ? Mat{} : Paint );
-        }
-        const Station &s0 = body[i], &s1 = body[i + 1];
-        if ( dress.m_decal == 1 )
-        {   // Twin stripes over the top.
-            for ( float x0 : { -0.34f, 0.14f } )
-            {
-                const float x1 = x0 + 0.2f;
-                mb.quad( Vector3{ x0 * s0.m_hw, s0.m_yt + 0.012f, s0.m_z },
-                         Vector3{ x1 * s0.m_hw, s0.m_yt + 0.012f, s0.m_z },
-                         Vector3{ x1 * s1.m_hw, s1.m_yt + 0.012f, s1.m_z },
-                         Vector3{ x0 * s1.m_hw, s1.m_yt + 0.012f, s1.m_z }, dress.m_decalColor, Paint );
-            }
-        }
-        if ( dress.m_decal == 2 )
-        {   // A band along both flanks.
-            for ( float side : { -1.0f, 1.0f } )
-            {
-                const float   h0 = s0.m_yt - s0.m_yb, h1 = s1.m_yt - s1.m_yb;
-                const Vector3 a = { side * ( s0.m_hw + 0.012f ), s0.m_yb + 0.42f * h0, s0.m_z },
-                              b = { side * ( s1.m_hw + 0.012f ), s1.m_yb + 0.42f * h1, s1.m_z };
-                const Vector3 c = { side * ( s1.m_hw + 0.012f ), s1.m_yb + 0.6f * h1, s1.m_z },
-                              d = { side * ( s0.m_hw + 0.012f ), s0.m_yb + 0.6f * h0, s0.m_z };
-                if ( side > 0 )
-                    mb.quad( a, b, c, d, dress.m_decalColor, Paint );
-                else
-                    mb.quad( b, a, d, c, dress.m_decalColor, Paint );
-            }
-        }
-        if ( dress.m_decal == 5 && i + 3 >= body.size() )
-        {   // Chequers across the bonnet.
-            for ( int row = 0; row < 2; ++row )
-                for ( int col = 0; col < 8; ++col )
-                {
-                    const float t0 = row * 0.5f, t1 = t0 + 0.5f;
-                    const float u0 = -0.8f + 0.2f * col, u1 = u0 + 0.2f;
-                    auto        p = [&]( float t, float u )
-                    {
-                        const float hw = lerpf( s0.m_hw, s1.m_hw, t );
-                        return Vector3{ u * hw, lerpf( s0.m_yt, s1.m_yt, t ) + 0.012f, lerpf( s0.m_z, s1.m_z, t ) };
-                    };
-                    mb.quad( p( t0, u0 ), p( t0, u1 ), p( t1, u1 ), p( t1, u0 ),
-                             ( row + col ) % 2 ? dress.m_decalColor : rgb( 240, 240, 240 ), Paint );
-                }
-        }
-    }
-    // Nose and tail caps.
-    const auto    nose = ring( body.back() );
-    const auto    tail = ring( body.front() );
-    const Vector3 noseC = { 0, ( body.back().m_yb + body.back().m_yt ) * 0.5f, body.back().m_z };
-    const Vector3 tailC = { 0, ( body.front().m_yb + body.front().m_yt ) * 0.5f, body.front().m_z };
-    for ( int k = 0; k < 8; ++k )
-    {
-        mb.tri( noseC, nose[k], nose[( k + 1 ) % 8], paint, Paint );
-        mb.tri( tailC, tail[( k + 1 ) % 8], tail[k], scaleColor( paint, 0.45f ), Paint );
-    }
-    // Cabin.
-    const auto &cab = shape.m_cabin;
-    for ( size_t i = 0; i + 1 < cab.size(); ++i )
-    {
-        const CabinStation &a = cab[i];
-        const CabinStation &b = cab[i + 1];
-        const Vector3       a0 = { -a.m_hwB, a.m_yB, a.m_z }, a1 = { -a.m_hwT, a.m_yT, a.m_z },
-                            a2 = { a.m_hwT, a.m_yT, a.m_z }, a3 = { a.m_hwB, a.m_yB, a.m_z };
-        const Vector3       b0 = { -b.m_hwB, b.m_yB, b.m_z }, b1 = { -b.m_hwT, b.m_yT, b.m_z },
-                            b2 = { b.m_hwT, b.m_yT, b.m_z }, b3 = { b.m_hwB, b.m_yB, b.m_z };
-        const bool          windowTop = i == 0 || i + 2 == cab.size();
-        const Color         side = shape.m_sideGlass ? glass : paint;
-        mb.quad( a0, b0, b1, a1, side, shape.m_sideGlass ? Glass : Paint );
-        mb.quad( a2, b2, b3, a3, side, shape.m_sideGlass ? Glass : Paint );
-        mb.quad( a1, b1, b2, a2, windowTop ? glass : paint, windowTop ? Glass : Paint );
-        if ( dress.m_decal == 1 && !windowTop )
-            for ( float x0 : { -0.34f, 0.14f } )
-            {
-                const float x1 = x0 + 0.2f;
-                mb.quad( Vector3{ x0 * a.m_hwT * 1.2f, a.m_yT + 0.012f, a.m_z },
-                         Vector3{ x1 * a.m_hwT * 1.2f, a.m_yT + 0.012f, a.m_z },
-                         Vector3{ x1 * b.m_hwT * 1.2f, b.m_yT + 0.012f, b.m_z },
-                         Vector3{ x0 * b.m_hwT * 1.2f, b.m_yT + 0.012f, b.m_z }, dress.m_decalColor, Paint );
-            }
-    }
-    // Roundels and globes on the doors.
-    if ( dress.m_decal == 3 || dress.m_decal == 6 )
-    {
-        const Station &mid = body[body.size() / 2];
-        const float    y = mid.m_yb + 0.5f * ( mid.m_yt - mid.m_yb ), r = 0.22f * ( mid.m_yt - mid.m_yb ) / 0.6f;
-        for ( float side : { -1.0f, 1.0f } )
-        {
-            const float x = side * ( mid.m_hw + 0.012f );
-            if ( dress.m_decal == 3 )
-            {
-                flankDisc( mb, Vector3{ x, y, mid.m_z }, side, r, dress.m_decalColor );
-                flankDisc( mb, Vector3{ x + side * 0.003f, y, mid.m_z }, side, r * 0.72f, rgb( 244, 244, 240 ) );
-            }
-            else
-            {   // The globe: an ocean, two continents and a meridian.
-                flankDisc( mb, Vector3{ x, y, mid.m_z }, side, r, rgb( 30, 90, 190 ) );
-                flankDisc( mb, Vector3{ x + side * 0.003f, y + r * 0.25f, mid.m_z - r * 0.3f }, side, r * 0.35f,
-                           rgb( 70, 170, 70 ) );
-                flankDisc( mb, Vector3{ x + side * 0.003f, y - r * 0.3f, mid.m_z + r * 0.35f }, side, r * 0.3f,
-                           rgb( 70, 170, 70 ) );
-                const Vector3 a = { x + side * 0.006f, y - r, mid.m_z - 0.012f },
-                              b = { x + side * 0.006f, y + r, mid.m_z + 0.012f };
-                const Vector3 c = { x + side * 0.006f, y + r, mid.m_z - 0.012f },
-                              d = { x + side * 0.006f, y - r, mid.m_z + 0.012f };
-                if ( side > 0 )
-                    mb.quad( a, d, b, c, rgb( 240, 240, 240 ) );
-                else
-                    mb.quad( d, a, c, b, rgb( 240, 240, 240 ) );
-            }
-        }
-    }
-    // Wheels with hubs.
-    const float hw = body[body.size() / 2].m_hw;
-    for ( float z : { shape.m_wheelFront, shape.m_wheelRear } )
-    {
-        if ( !wheels ) break;
-        for ( float side : { -1.0f, 1.0f } )
-        {
-            const float r = shape.m_wheelR;
-            mb.tube( Vector3{ side * ( hw - 0.29f ), r, z }, Vector3{ side * ( hw - 0.02f ), r, z }, r, 10,
-                     rgb( 20, 20, 22 ), Mat{}, true );
-            mb.tube( Vector3{ side * ( hw - 0.03f ), r, z }, Vector3{ side * ( hw + 0.005f ), r, z }, r * 0.58f, 8,
-                     dress.m_rims, Chrome, true );
-            // Five spokes in a darker shade.
-            const float x = side * ( hw + 0.007f );
-            for ( int k = 0; k < 5; ++k )
-            {
-                const float   a = Tau * static_cast<float>( k ) / 5.0f;
-                const Vector3 d = { 0, std::sin( a ), std::cos( a ) }, n = { 0, -d.z * 0.05f, d.y * 0.05f };
-                const Vector3 p0 = { x, r + d.y * r * 0.12f + n.y, z + d.z * r * 0.12f + n.z },
-                              p1 = { x, r + d.y * r * 0.12f - n.y, z + d.z * r * 0.12f - n.z };
-                const Vector3 p2 = { x, r + d.y * r * 0.54f - n.y, z + d.z * r * 0.54f - n.z },
-                              p3 = { x, r + d.y * r * 0.54f + n.y, z + d.z * r * 0.54f + n.z };
-                if ( side > 0 )
-                    mb.quad( p0, p1, p2, p3, scaleColor( dress.m_rims, 0.55f ), Chrome );
-                else
-                    mb.quad( p1, p0, p3, p2, scaleColor( dress.m_rims, 0.55f ), Chrome );
-            }
-        }
-    }
-    // Lights: red at the tail, white at the nose.
-    const Station &t = body.front();
-    const Station &f = body.back();
-    for ( float side : { -1.0f, 1.0f } )
-    {
-        const float th = t.m_yt - t.m_yb;
-        const float zt = t.m_z - 0.01f;
-        mb.quad( Vector3{ side * t.m_hw * 0.45f, t.m_yb + 0.52f * th, zt },
-                 Vector3{ side * t.m_hw * 0.82f, t.m_yb + 0.52f * th, zt },
-                 Vector3{ side * t.m_hw * 0.82f, t.m_yb + 0.74f * th, zt },
-                 Vector3{ side * t.m_hw * 0.45f, t.m_yb + 0.74f * th, zt }, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
-        const float fh = f.m_yt - f.m_yb;
-        const float zf = f.m_z + 0.01f;
-        mb.quad( Vector3{ side * f.m_hw * 0.32f, f.m_yb + 0.35f * fh, zf },
-                 Vector3{ side * f.m_hw * 0.78f, f.m_yb + 0.35f * fh, zf },
-                 Vector3{ side * f.m_hw * 0.78f, f.m_yb + 0.7f * fh, zf },
-                 Vector3{ side * f.m_hw * 0.32f, f.m_yb + 0.7f * fh, zf }, rgb( 255, 246, 224 ), Mat{ 0.7f, 0.3f } );
-    }
-    if ( shape.m_rally )
-    {   // Mud flaps behind the wheels, a pod of lamps on the bonnet, a scoop on the roof.
-        for ( float side : { -1.0f, 1.0f } )
-            for ( float z :
-                  { shape.m_wheelFront - shape.m_wheelR - 0.12f, shape.m_wheelRear - shape.m_wheelR - 0.12f } )
-                mb.box( Vector3{ side * ( hw - 0.15f ), 0.22f, z }, Vector3{ 0.16f, 0.2f, 0.015f }, rgb( 24, 24, 26 ) );
-        const Station &bonnet = body[body.size() - 2];
-        mb.box( Vector3{ 0, bonnet.m_yt + 0.08f, bonnet.m_z + 0.15f }, Vector3{ 0.55f, 0.07f, 0.06f },
-                rgb( 24, 24, 26 ) );
-        for ( int k = 0; k < 4; ++k )
-            mb.quad( Vector3{ -0.48f + 0.25f * k, bonnet.m_yt + 0.03f, bonnet.m_z + 0.215f },
-                     Vector3{ -0.32f + 0.25f * k, bonnet.m_yt + 0.03f, bonnet.m_z + 0.215f },
-                     Vector3{ -0.32f + 0.25f * k, bonnet.m_yt + 0.13f, bonnet.m_z + 0.215f },
-                     Vector3{ -0.48f + 0.25f * k, bonnet.m_yt + 0.13f, bonnet.m_z + 0.215f }, rgb( 255, 246, 224 ),
-                     Mat{ 0.8f, 0.3f } );
-        const CabinStation &roof = shape.m_cabin[1];
-        mb.taperedBox( Vector3{ 0, roof.m_yT, roof.m_z + 0.2f }, Vector2{ 0.2f, 0.25f },
-                       Vector3{ 0, roof.m_yT + 0.1f, roof.m_z + 0.15f }, Vector2{ 0.16f, 0.18f }, rgb( 24, 24, 26 ) );
-    }
-    if ( shape.m_wing > 0.0f )
-    {
-        const float y = t.m_yt + shape.m_wing;
-        const float z = t.m_z + 0.25f;
-        mb.box( Vector3{ 0, y, z }, Vector3{ t.m_hw * 0.95f, 0.035f, 0.24f }, paint, Paint );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.box( Vector3{ side * t.m_hw * 0.6f, ( y + t.m_yt ) * 0.5f, z },
-                    Vector3{ 0.04f, ( y - t.m_yt ) * 0.5f, 0.08f }, trim );
-    }
-}
-
-/**
- * @brief The three player cars' outlines.
- * @param[in] index  which car
- * @return its shape
- */
-CarShape playerShape( int index )
-{
-    CarShape s;
-    switch ( index )
-    {
-    case 0:   // Wedge coupe.
-        s.m_body = { { -2.2f, 0.88f, 0.30f, 0.86f }, { -1.7f, 0.92f, 0.24f, 0.88f }, { -0.6f, 0.94f, 0.22f, 0.86f },
-                     { 0.6f, 0.94f, 0.21f, 0.78f },  { 1.5f, 0.90f, 0.21f, 0.64f },  { 2.05f, 0.80f, 0.24f, 0.50f },
-                     { 2.25f, 0.66f, 0.30f, 0.42f } };
-        s.m_cabin = { { -1.65f, 0.80f, 0.87f, 0.80f, 0.87f },
-                      { -0.75f, 0.80f, 0.86f, 0.62f, 1.10f },
-                      { -0.05f, 0.82f, 0.82f, 0.62f, 1.12f },
-                      { 0.75f, 0.84f, 0.77f, 0.84f, 0.77f } };
-        s.m_wheelFront = 1.38f;
-        s.m_wheelRear = -1.35f;
-        s.m_wheelR = 0.33f;
-        s.m_sideGlass = true;
-        s.m_wing = 0.16f;
-        break;
-    case 1:   // Small rounded coupe.
-        s.m_body = { { -1.9f, 0.82f, 0.28f, 0.84f }, { -1.4f, 0.86f, 0.22f, 0.86f }, { 0.0f, 0.86f, 0.22f, 0.80f },
-                     { 1.1f, 0.84f, 0.22f, 0.72f },  { 1.7f, 0.76f, 0.26f, 0.60f },  { 1.95f, 0.60f, 0.32f, 0.50f } };
-        s.m_cabin = { { -1.35f, 0.74f, 0.85f, 0.74f, 0.85f },
-                      { -0.8f, 0.76f, 0.84f, 0.60f, 1.18f },
-                      { 0.0f, 0.76f, 0.80f, 0.60f, 1.18f },
-                      { 0.55f, 0.76f, 0.78f, 0.76f, 0.78f } };
-        s.m_wheelFront = 1.25f;
-        s.m_wheelRear = -1.2f;
-        s.m_wheelR = 0.31f;
-        s.m_sideGlass = true;
-        s.m_wing = 0.0f;
-        break;
-    case 3:   // Rally hatchback: high off the ground, a wing, flaps and lamps.
-        s.m_body = { { -2.0f, 0.86f, 0.42f, 0.98f }, { -1.75f, 0.9f, 0.36f, 1.02f }, { 0.4f, 0.9f, 0.34f, 0.96f },
-                     { 1.4f, 0.88f, 0.36f, 0.86f },  { 1.95f, 0.8f, 0.42f, 0.74f },  { 2.08f, 0.7f, 0.46f, 0.66f } };
-        s.m_cabin = { { -1.85f, 0.8f, 1.0f, 0.8f, 1.0f },
-                      { -1.5f, 0.82f, 0.98f, 0.66f, 1.5f },
-                      { 0.2f, 0.82f, 0.94f, 0.66f, 1.52f },
-                      { 0.85f, 0.84f, 0.88f, 0.84f, 0.88f } };
-        s.m_wheelFront = 1.35f;
-        s.m_wheelRear = -1.3f;
-        s.m_wheelR = 0.36f;
-        s.m_sideGlass = true;
-        s.m_wing = 0.22f;
-        s.m_rally = true;
-        break;
-    default:   // Low concept car with a canopy and a big wing.
-        s.m_body = { { -2.35f, 0.96f, 0.26f, 0.80f }, { -1.6f, 1.0f, 0.20f, 0.84f }, { -0.4f, 1.0f, 0.18f, 0.74f },
-                     { 0.8f, 0.98f, 0.18f, 0.62f },   { 1.8f, 0.90f, 0.18f, 0.46f }, { 2.4f, 0.70f, 0.22f, 0.34f } };
-        s.m_cabin = { { -1.5f, 0.62f, 0.80f, 0.62f, 0.80f },
-                      { -0.7f, 0.64f, 0.76f, 0.50f, 1.0f },
-                      { 0.0f, 0.64f, 0.70f, 0.50f, 1.02f },
-                      { 0.9f, 0.62f, 0.62f, 0.62f, 0.62f } };
-        s.m_wheelFront = 1.5f;
-        s.m_wheelRear = -1.45f;
-        s.m_wheelR = 0.34f;
-        s.m_sideGlass = true;
-        s.m_wing = 0.3f;
-        break;
-    }
-    return s;
-}
 
 /**
  * @brief A thick line on a board's face (signs).
@@ -568,18 +191,21 @@ void Models::buildLivery( const Livery &livery )
     dress.m_rims = RimColors[std::clamp( livery.m_rims, 0, RimCount - 1 )];
     dress.m_decal = std::clamp( livery.m_decal, 0, DecalCount - 1 );
     dress.m_decalColor = PaintColors[std::clamp( livery.m_decalColor, 0, PaintCount - 1 )];
-    MeshBuilder    mb;
+    MeshBuilder    mb, far;
     const CarShape shape = playerShape( std::clamp( livery.m_car, 0, CarCount - 1 ) );
     const Color    paint = PaintColors[std::clamp( livery.m_paint, 0, PaintCount - 1 )];
-    buildCar( mb, shape, paint, dress );
+    buildCar( mb, shape, paint, CarDetailE::PLAYER, dress );
     m_livery = mb.upload();
+    if ( m_liveryFar.vaoId ) UnloadMesh( m_liveryFar );
+    buildCar( far, shape, paint, CarDetailE::FAR, dress );
+    m_liveryFar = far.upload();
     m_liveryOf = livery;
     // The same without its wheels, and one wheel to turn and steer apart.
     if ( m_liveryBody.vaoId ) UnloadMesh( m_liveryBody );
     if ( m_liveryWheel.vaoId ) UnloadMesh( m_liveryWheel );
     MeshBuilder body, wheel;
-    buildCar( body, shape, paint, dress, false );
-    buildWheel( wheel, shape.m_wheelR, dress.m_rims );
+    buildCar( body, shape, paint, CarDetailE::PLAYER, dress, false );
+    buildWheel( wheel, shape.m_wheelR, dress.m_rims, 3, 0.27f, shape.m_spokes );
     m_liveryBody = body.upload();
     m_liveryWheel = wheel.upload();
     const float x = shape.m_body[shape.m_body.size() / 2].m_hw - 0.155f;
@@ -1966,71 +1592,6 @@ void buildFlag( MeshBuilder &m, const char *spec )
 }
 
 /**
- * @brief Four tyres on two axles.
- * @param[out] m      where the triangles go
- * @param[in]  half   half the track width
- * @param[in]  r      tyre radius
- * @param[in]  axles  the axles' z
- * @param[in]  hub    rim colour
- */
-void tyres( MeshBuilder &m, float half, float r, std::initializer_list<float> axles, Color hub = rgb( 170, 172, 178 ) )
-{
-    for ( float z : axles )
-        for ( float side : { -1.0f, 1.0f } )
-        {
-            m.tube( Vector3{ side * ( half - 0.26f ), r, z }, Vector3{ side * half, r, z }, r, 10, rgb( 20, 20, 22 ),
-                    Mat{}, true );
-            m.tube( Vector3{ side * ( half - 0.02f ), r, z }, Vector3{ side * ( half + 0.01f ), r, z }, r * 0.55f, 8,
-                    hub, Mat{ 0.0f, 0.6f }, true );
-        }
-}
-
-/**
- * @brief Head and tail lights on a box-shaped vehicle.
- * @param[out] m      where the triangles go
- * @param[in]  half   half its width
- * @param[in]  y      their height
- * @param[in]  front  the front face's z
- * @param[in]  back   the back face's z
- */
-void lights( MeshBuilder &m, float half, float y, float front, float back )
-{
-    for ( float side : { -1.0f, 1.0f } )
-    {
-        const float x0 = side * ( half - 0.1f ), x1 = side * ( half - 0.45f );
-        m.quad( Vector3{ x1, y, front + 0.01f }, Vector3{ x0, y, front + 0.01f },
-                Vector3{ x0, y + 0.22f, front + 0.01f }, Vector3{ x1, y + 0.22f, front + 0.01f }, rgb( 255, 246, 224 ),
-                Mat{ 0.7f, 0.3f } );
-        m.quad( Vector3{ x0, y, back - 0.01f }, Vector3{ x1, y, back - 0.01f }, Vector3{ x1, y + 0.22f, back - 0.01f },
-                Vector3{ x0, y + 0.22f, back - 0.01f }, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
-    }
-}
-
-/**
- * @brief A row of windows along both flanks of a box body.
- * @param[out] m     where the triangles go
- * @param[in]  half  half the width
- * @param[in]  y0    sill
- * @param[in]  y1    top
- * @param[in]  z0    rear end
- * @param[in]  z1    front end
- * @param[in]  n     how many per side
- */
-void sideWindows( MeshBuilder &m, float half, float y0, float y1, float z0, float z1, int n )
-{
-    const float step = ( z1 - z0 ) / static_cast<float>( n );
-    for ( int i = 0; i < n; ++i )
-    {
-        const float a = z0 + step * ( static_cast<float>( i ) + 0.1f ),
-                    b = z0 + step * ( static_cast<float>( i ) + 0.9f );
-        m.quad( Vector3{ half + 0.01f, y0, a }, Vector3{ half + 0.01f, y0, b }, Vector3{ half + 0.01f, y1, b },
-                Vector3{ half + 0.01f, y1, a }, rgb( 22, 30, 44 ), Glass );
-        m.quad( Vector3{ -half - 0.01f, y0, b }, Vector3{ -half - 0.01f, y0, a }, Vector3{ -half - 0.01f, y1, a },
-                Vector3{ -half - 0.01f, y1, b }, rgb( 22, 30, 44 ), Glass );
-    }
-}
-
-/**
  * @brief The fleet bit of a region.
  * @param[in] f  the fleet
  * @return its bit
@@ -2173,15 +1734,27 @@ void buildForkSign( MeshBuilder &out, std::string_view left, std::string_view ri
 
 void Models::buildVehicles()
 {
+    // Each car's shape is built once in a key colour and painted over for every paint: the same triangles.
+    const Color key = keyA( 1.0f );
+    auto        painted = []( const MeshBuilder &src, Color paint )
+    {
+        const Color keys[3] = { paint, paint, paint };
+        MeshBuilder out;
+        out.append( src, Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1.0f, keys );
+        return out;
+    };
     for ( int car = 0; car < CarCount; ++car )
     {
         const CarShape shape = playerShape( car );
+        MeshBuilder    near, far;
+        buildCar( near, shape, key );
+        buildCar( far, shape, key, CarDetailE::FAR );
+        near.tagWheels();
+        far.tagWheels();
         for ( int p = 0; p < PaintCount; ++p )
         {
-            MeshBuilder mb;
-            buildCar( mb, shape, PaintColors[p] );
-            mb.tagWheels();
-            m_playerCars[car][p] = mb.upload();
+            m_playerCars[car][p] = painted( near, PaintColors[p] ).upload();
+            m_playerCarsFar[car][p] = painted( far, PaintColors[p] ).upload();
         }
     }
 
@@ -2189,58 +1762,29 @@ void Models::buildVehicles()
     // Traffic: hatchback, saloon, van and lorry in everyday paints.
     const Color paints[8] = { rgb( 150, 150, 156 ), rgb( 40, 44, 52 ),  rgb( 120, 30, 34 ),  rgb( 34, 70, 120 ),
                               rgb( 220, 220, 224 ), rgb( 60, 100, 70 ), rgb( 180, 140, 60 ), rgb( 96, 60, 110 ) };
-    CarShape    hatch;
-    hatch.m_body = { { -1.95f, 0.84f, 0.30f, 0.95f },
-                     { -1.7f, 0.86f, 0.25f, 1.0f },
-                     { 1.2f, 0.86f, 0.25f, 0.92f },
-                     { 1.85f, 0.80f, 0.30f, 0.78f },
-                     { 1.95f, 0.74f, 0.36f, 0.70f } };
-    hatch.m_cabin = { { -1.85f, 0.78f, 1.0f, 0.78f, 1.0f },
-                      { -1.55f, 0.80f, 0.98f, 0.70f, 1.45f },
-                      { 0.35f, 0.80f, 0.94f, 0.70f, 1.48f },
-                      { 0.95f, 0.80f, 0.92f, 0.80f, 0.92f } };
-    hatch.m_wheelFront = 1.25f;
-    hatch.m_wheelRear = -1.25f;
-    hatch.m_wheelR = 0.31f;
-    hatch.m_sideGlass = true;
-    hatch.m_wing = 0.0f;
-    CarShape saloon;
-    saloon.m_body = { { -2.3f, 0.86f, 0.32f, 0.92f },
-                      { -1.9f, 0.89f, 0.27f, 0.96f },
-                      { 1.4f, 0.89f, 0.27f, 0.92f },
-                      { 2.15f, 0.84f, 0.32f, 0.80f },
-                      { 2.3f, 0.76f, 0.38f, 0.70f } };
-    saloon.m_cabin = { { -1.6f, 0.80f, 0.96f, 0.80f, 0.96f },
-                       { -0.95f, 0.82f, 0.95f, 0.70f, 1.40f },
-                       { 0.35f, 0.82f, 0.93f, 0.70f, 1.42f },
-                       { 1.05f, 0.80f, 0.94f, 0.80f, 0.94f } };
-    saloon.m_wheelFront = 1.45f;
-    saloon.m_wheelRear = -1.4f;
-    saloon.m_wheelR = 0.32f;
-    saloon.m_sideGlass = true;
-    saloon.m_wing = 0.0f;
-    CarShape van;
-    van.m_body = { { -2.45f, 0.95f, 0.35f, 1.05f }, { 2.0f, 0.95f, 0.35f, 1.05f }, { 2.45f, 0.90f, 0.40f, 0.95f } };
-    van.m_cabin = { { -2.44f, 0.94f, 1.05f, 0.94f, 1.05f },
-                    { -2.4f, 0.94f, 1.05f, 0.90f, 2.05f },
-                    { 1.2f, 0.94f, 1.05f, 0.90f, 2.05f },
-                    { 1.95f, 0.94f, 1.05f, 0.94f, 1.05f } };
-    van.m_wheelFront = 1.6f;
-    van.m_wheelRear = -1.6f;
-    van.m_wheelR = 0.36f;
-    van.m_sideGlass = false;
-    van.m_wing = 0.0f;
+    const CarShape everyday[3] = { hatchShape(), saloonShape(), vanShape() };
+    MeshBuilder    templates[3][3];   // up close, parked, from afar
+    MeshBuilder    standing[3];       // from afar with wheels that stay still: baked into the world
+    for ( int kind = 0; kind < 3; ++kind )
+    {
+        buildCar( templates[kind][0], everyday[kind], key );
+        buildCar( templates[kind][1], everyday[kind], key, CarDetailE::PARKED );
+        buildCar( templates[kind][2], everyday[kind], key, CarDetailE::FAR );
+        standing[kind] = templates[kind][2];
+        templates[kind][0].tagWheels();
+        templates[kind][2].tagWheels();
+    }
     for ( int p = 0; p < 8; ++p )
     {
         for ( int kind = 0; kind < 3; ++kind )
         {
-            MeshBuilder     mb;
-            const CarShape &shape = kind == 0 ? hatch : kind == 1 ? saloon : van;
-            buildCar( mb, shape, paints[( p + kind * 3 ) % 8] );
-            if ( kind < 2 ) m_parked.push_back( { mb, mb.simplified( 0.55f ), kind == 0 ? 3.9f : 4.6f, 1.76f, 0 } );
+            const Color paint = paints[( p + kind * 3 ) % 8];
+            if ( kind < 2 )
+                m_parked.push_back( { painted( templates[kind][1], paint ), painted( standing[kind], paint ),
+                                      kind == 0 ? 3.9f : 4.6f, 1.76f, 0 } );
             VehicleModel vm;
-            mb.tagWheels();
-            vm.m_mesh = mb.upload();
+            vm.m_mesh = painted( templates[kind][0], paint ).upload();
+            vm.m_far = painted( templates[kind][2], paint ).upload();
             vm.m_length = kind == 0 ? 3.9f : kind == 1 ? 4.6f : 4.9f;
             vm.m_width = kind == 2 ? 1.9f : 1.76f;
             m_traffic.push_back( vm );
@@ -2249,30 +1793,15 @@ void Models::buildVehicles()
     const Color trailers[4] = { rgb( 230, 230, 230 ), rgb( 190, 40, 40 ), rgb( 40, 90, 160 ), rgb( 220, 170, 40 ) };
     for ( int p = 0; p < 4; ++p )
     {
-        MeshBuilder mb;
+        MeshBuilder mb, far;
         const Color cab = paints[( p * 3 + 1 ) % 8];
-        mb.box( Vector3{ 0, 1.75f, 3.85f }, Vector3{ 1.2f, 1.25f, 1.05f }, cab, Paint );
-        mb.quad( Vector3{ -1.05f, 2.0f, 4.91f }, Vector3{ 1.05f, 2.0f, 4.91f }, Vector3{ 1.05f, 2.85f, 4.91f },
-                 Vector3{ -1.05f, 2.85f, 4.91f }, rgb( 18, 24, 36 ), Glass );
-        mb.box( Vector3{ 0, 0.62f, 3.9f }, Vector3{ 1.22f, 0.12f, 1.1f }, rgb( 30, 30, 34 ) );
-        mb.box( Vector3{ 0, 2.25f, -1.25f }, Vector3{ 1.25f, 1.65f, 3.75f }, trailers[p] );
-        mb.box( Vector3{ 0, 0.55f, -1.25f }, Vector3{ 1.0f, 0.12f, 3.6f }, rgb( 30, 30, 34 ) );
-        for ( float z : { 3.6f, -2.8f, -4.0f } )
-            for ( float side : { -1.0f, 1.0f } )
-                mb.tube( Vector3{ side * 0.85f, 0.48f, z }, Vector3{ side * 1.18f, 0.48f, z }, 0.48f, 10,
-                         rgb( 20, 20, 22 ), Mat{}, true );
-        for ( float side : { -1.0f, 1.0f } )
-        {
-            mb.quad( Vector3{ side * 0.7f, 0.8f, -5.01f }, Vector3{ side * 1.15f, 0.8f, -5.01f },
-                     Vector3{ side * 1.15f, 1.05f, -5.01f }, Vector3{ side * 0.7f, 1.05f, -5.01f }, rgb( 255, 24, 24 ),
-                     Glow );
-            mb.quad( Vector3{ side * 0.6f, 0.9f, 4.91f }, Vector3{ side * 1.05f, 0.9f, 4.91f },
-                     Vector3{ side * 1.05f, 1.15f, 4.91f }, Vector3{ side * 0.6f, 1.15f, 4.91f }, rgb( 255, 246, 224 ),
-                     Glow );
-        }
+        buildSemi( mb, cab, trailers[p], CarDetailE::NEAR );
+        buildSemi( far, cab, trailers[p], CarDetailE::FAR );
         VehicleModel vm;
         mb.tagWheels();
+        far.tagWheels();
         vm.m_mesh = mb.upload();
+        vm.m_far = far.upload();
         vm.m_length = 10.0f;
         vm.m_width = 2.5f;
         vm.m_truck = true;
@@ -2280,16 +1809,21 @@ void Models::buildVehicles()
     }
 
     // ---- Regional vehicles ------------------------------------------------------------------------------------------
-    auto addVehicle =
-        [&]( MeshBuilder &mb, float length, float width, uint32_t fleets, uint8_t where, float pace, bool truck )
+    auto addVehicle = [&]( MeshBuilder &mb, float length, float width, uint32_t fleets, uint8_t where, float pace,
+                           bool truck, MeshBuilder *far = nullptr, const MeshBuilder *parked = nullptr )
     {
         // What a region drives parks along its streets too (not its lorries, buses and tractors, nor its scooters, whose
         // riders sit on them).
         if ( !truck && pace >= 0.5f && length <= 5.6f && width >= 1.2f && fleets != 0 )
-            m_parked.push_back( { mb, mb.simplified( 0.55f ), length, width, fleets } );
+            m_parked.push_back( { parked ? *parked : mb, far ? *far : mb.simplified( 0.55f ), length, width, fleets } );
         VehicleModel vm;
         mb.tagWheels();
         vm.m_mesh = mb.upload();
+        if ( far )
+        {
+            far->tagWheels();
+            vm.m_far = far->upload();
+        }
         vm.m_length = length;
         vm.m_width = width;
         vm.m_fleets = fleets;
@@ -2298,188 +1832,20 @@ void Models::buildVehicles()
         vm.m_truck = truck;
         m_traffic.push_back( vm );
     };
-    const Color tyreHub = rgb( 170, 172, 178 );
-    {   // Yellow cab.
-        MeshBuilder mb;
-        buildCar( mb, saloon, rgb( 250, 196, 18 ) );
-        mb.box( Vector3{ 0, 1.52f, -0.3f }, Vector3{ 0.32f, 0.1f, 0.12f }, rgb( 250, 250, 240 ), Mat{ 0.6f, 0.0f } );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.box( Vector3{ side * 0.895f, 0.62f, 0.0f }, Vector3{ 0.01f, 0.06f, 1.2f }, rgb( 20, 20, 20 ) );
-        addVehicle( mb, 4.6f, 1.78f, bit( FleetE::NORTH_AMERICA ), 1, 1.0f, false );
-    }
-    for ( int v = 0; v < 2; ++v )
-    {   // School bus, or a painted chicken bus.
-        MeshBuilder mb;
-        const Color body = v ? rgb( 40, 120, 200 ) : rgb( 246, 178, 0 );
-        mb.box( Vector3{ 0, 1.75f, -0.8f }, Vector3{ 1.2f, 1.25f, 4.6f }, body, Mat{ 0.0f, 0.4f } );
-        mb.box( Vector3{ 0, 1.0f, 4.45f }, Vector3{ 1.1f, 0.5f, 0.65f }, body, Mat{ 0.0f, 0.4f } );
-        mb.quad( Vector3{ 1.0f, 2.0f, 3.81f }, Vector3{ -1.0f, 2.0f, 3.81f }, Vector3{ -1.0f, 2.75f, 3.81f },
-                 Vector3{ 1.0f, 2.75f, 3.81f }, rgb( 22, 30, 44 ), Glass );
-        sideWindows( mb, 1.2f, 1.9f, 2.6f, -5.0f, 3.4f, 9 );
-        if ( v )
-            for ( int k = 0; k < 4; ++k )
-                for ( float side : { -1.0f, 1.0f } )
-                    mb.box( Vector3{ side * 1.205f, 1.0f + 0.18f * k, -0.8f }, Vector3{ 0.005f, 0.07f, 4.5f },
-                            k % 2    ? rgb( 250, 210, 30 )
-                            : k == 0 ? rgb( 220, 40, 40 )
-                                     : rgb( 60, 180, 80 ) );
-        else
-            for ( float side : { -1.0f, 1.0f } )
-                mb.box( Vector3{ side * 1.205f, 1.45f, -0.8f }, Vector3{ 0.005f, 0.05f, 4.5f }, rgb( 20, 20, 20 ) );
-        tyres( mb, 1.18f, 0.5f, { 3.6f, -3.4f }, tyreHub );
-        lights( mb, 1.1f, 0.85f, 5.1f, -5.4f );
-        addVehicle( mb, 10.6f, 2.4f, v ? bit( FleetE::LATIN ) : bit( FleetE::NORTH_AMERICA ), v ? 2 : 0, 0.8f, true );
-    }
-    const Color pickups[4] = { rgb( 180, 30, 30 ), rgb( 236, 236, 232 ), rgb( 150, 154, 160 ), rgb( 36, 40, 48 ) };
-    for ( int v = 0; v < 4; ++v )
-    {   // Pickup (a ute down under).
-        MeshBuilder mb;
-        const Color c = pickups[v];
-        mb.box( Vector3{ 0, 0.85f, 1.55f }, Vector3{ 0.95f, 0.4f, 0.95f }, c, Mat{ 0.0f, 0.5f } );
-        mb.box( Vector3{ 0, 1.35f, 0.25f }, Vector3{ 0.93f, 0.6f, 0.75f }, c, Mat{ 0.0f, 0.5f } );
-        mb.quad( Vector3{ 0.85f, 1.25f, 1.01f }, Vector3{ -0.85f, 1.25f, 1.01f }, Vector3{ -0.8f, 1.85f, 0.95f },
-                 Vector3{ 0.8f, 1.85f, 0.95f }, rgb( 22, 30, 44 ), Glass );
-        sideWindows( mb, 0.93f, 1.3f, 1.8f, -0.4f, 0.9f, 1 );
-        mb.box( Vector3{ 0, 0.6f, -1.3f }, Vector3{ 0.95f, 0.15f, 1.0f }, scaleColor( c, 0.6f ) );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.box( Vector3{ side * 0.9f, 1.0f, -1.3f }, Vector3{ 0.05f, 0.3f, 1.0f }, c, Mat{ 0.0f, 0.5f } );
-        mb.box( Vector3{ 0, 1.0f, -2.28f }, Vector3{ 0.95f, 0.3f, 0.04f }, c, Mat{ 0.0f, 0.5f } );
-        tyres( mb, 0.98f, 0.4f, { 1.6f, -1.4f }, tyreHub );
-        lights( mb, 0.95f, 0.95f, 2.5f, -2.32f );
-        addVehicle( mb, 5.0f, 1.95f,
-                    bit( FleetE::NORTH_AMERICA ) | bit( FleetE::LATIN ) | bit( FleetE::AFRICA ) |
-                        bit( FleetE::ARABIA ) | bit( FleetE::OCEANIA ) | bit( FleetE::ISLANDS ),
-                    2, 1.0f, false );
-    }
-    for ( int v = 0; v < 2; ++v )
-    {   // Long-nose big rig, or a road train of three trailers.
-        MeshBuilder mb;
-        const Color cab = v ? rgb( 200, 60, 30 ) : rgb( 30, 70, 150 );
-        mb.box( Vector3{ 0, 1.3f, 5.6f }, Vector3{ 1.15f, 0.65f, 1.1f }, cab, Mat{ 0.0f, 0.5f } );
-        mb.box( Vector3{ 0, 2.0f, 3.9f }, Vector3{ 1.25f, 1.3f, 0.75f }, cab, Mat{ 0.0f, 0.5f } );
-        mb.quad( Vector3{ 1.1f, 2.4f, 4.66f }, Vector3{ -1.1f, 2.4f, 4.66f }, Vector3{ -1.1f, 3.0f, 4.66f },
-                 Vector3{ 1.1f, 3.0f, 4.66f }, rgb( 22, 30, 44 ), Glass );
-        mb.box( Vector3{ 0, 1.05f, 6.72f }, Vector3{ 1.0f, 0.5f, 0.05f }, rgb( 200, 200, 204 ), Mat{ 0.0f, 0.7f } );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.cylinder( Vector3{ side * 1.1f, 2.6f, 3.1f }, 0.1f, 0.1f, 1.6f, 6, rgb( 200, 200, 204 ),
-                         Mat{ 0.0f, 0.7f } );
-        const int loads = v ? 3 : 1;
-        float     z = 2.9f;
-        for ( int k = 0; k < loads; ++k )
+    auto addRegional = [&]( bool second )
+    {
+        for ( const VehicleSpec &v : regionalVehicles( second ) )
         {
-            const float len = v ? 9.5f : 13.0f;
-            const Color box = v ? ( k % 2 ? rgb( 210, 206, 196 ) : rgb( 190, 180, 160 ) ) : rgb( 214, 218, 224 );
-            mb.box( Vector3{ 0, 2.35f, z - len * 0.5f }, Vector3{ 1.25f, 1.55f, len * 0.5f }, box, Mat{ 0.0f, 0.4f } );
-            tyres( mb, 1.2f, 0.5f, { z - len + 1.2f, z - len + 2.4f }, tyreHub );
-            z -= len + 0.8f;
+            MeshBuilder mb, far, parked;
+            v.m_build( mb, CarDetailE::NEAR );
+            v.m_build( far, CarDetailE::FAR );
+            const bool parks = !v.m_truck && v.m_pace >= 0.5f && v.m_length <= 5.6f && v.m_width >= 1.2f && v.m_fleets != 0;
+            if ( parks ) v.m_build( parked, CarDetailE::PARKED );
+            addVehicle( mb, v.m_length, v.m_width, v.m_fleets, v.m_where, v.m_pace, v.m_truck, &far,
+                        parks ? &parked : nullptr );
         }
-        tyres( mb, 1.2f, 0.5f, { 5.5f, 2.2f }, tyreHub );
-        lights( mb, 1.1f, 0.9f, 6.75f, z + 0.79f );
-        const float length = 6.7f - ( z + 0.8f );
-        addVehicle( mb, length, 2.5f, v ? bit( FleetE::OCEANIA ) : bit( FleetE::NORTH_AMERICA ), 2, v ? 0.85f : 0.9f,
-                    true );
-    }
-    {   // Black cab.
-        MeshBuilder mb;
-        CarShape    cab = saloon;
-        for ( CabinStation &c : cab.m_cabin ) c.m_yT += 0.15f;
-        buildCar( mb, cab, rgb( 18, 18, 22 ) );
-        mb.box( Vector3{ 0, 1.68f, -0.2f }, Vector3{ 0.25f, 0.08f, 0.1f }, rgb( 255, 190, 40 ), Mat{ 0.8f, 0.0f } );
-        addVehicle( mb, 4.6f, 1.78f, bit( FleetE::BRITISH ), 1, 1.0f, false );
-    }
-    {   // Red double-decker.
-        MeshBuilder mb;
-        const Color red = rgb( 200, 20, 28 );
-        mb.box( Vector3{ 0, 2.35f, 0 }, Vector3{ 1.25f, 2.0f, 5.4f }, red, Mat{ 0.0f, 0.4f } );
-        sideWindows( mb, 1.25f, 1.5f, 2.3f, -5.0f, 4.8f, 7 );
-        sideWindows( mb, 1.25f, 3.0f, 3.9f, -5.0f, 5.0f, 7 );
-        for ( float y : { 1.5f, 3.0f } )
-            mb.quad( Vector3{ 1.1f, y, 5.41f }, Vector3{ -1.1f, y, 5.41f }, Vector3{ -1.1f, y + 0.8f, 5.41f },
-                     Vector3{ 1.1f, y + 0.8f, 5.41f }, rgb( 22, 30, 44 ), Glass );
-        mb.box( Vector3{ 0, 4.36f, 4.0f }, Vector3{ 0.9f, 0.08f, 0.3f }, rgb( 20, 20, 20 ) );
-        tyres( mb, 1.2f, 0.52f, { 3.8f, -3.2f }, tyreHub );
-        lights( mb, 1.15f, 0.7f, 5.4f, -5.4f );
-        addVehicle( mb, 10.9f, 2.5f, bit( FleetE::BRITISH ), 0, 0.8f, true );
-    }
-    const Color beetles[3] = { rgb( 60, 160, 70 ), rgb( 236, 236, 228 ), rgb( 70, 130, 200 ) };
-    for ( int v = 0; v < 3; ++v )
-    {   // Beetle.
-        MeshBuilder mb;
-        CarShape    bug;
-        bug.m_body = { { -1.95f, 0.78f, 0.32f, 0.86f },
-                       { -1.6f, 0.8f, 0.28f, 1.0f },
-                       { 0.9f, 0.8f, 0.28f, 0.98f },
-                       { 1.6f, 0.76f, 0.32f, 0.8f },
-                       { 1.95f, 0.6f, 0.4f, 0.66f } };
-        bug.m_cabin = { { -1.6f, 0.7f, 0.98f, 0.7f, 0.98f },
-                        { -1.1f, 0.72f, 1.0f, 0.55f, 1.42f },
-                        { 0.2f, 0.72f, 0.98f, 0.55f, 1.42f },
-                        { 0.75f, 0.72f, 0.96f, 0.72f, 0.96f } };
-        bug.m_wheelFront = 1.3f;
-        bug.m_wheelRear = -1.2f;
-        bug.m_wheelR = 0.33f;
-        bug.m_sideGlass = true;
-        bug.m_wing = 0.0f;
-        buildCar( mb, bug, beetles[v] );
-        addVehicle( mb, 4.0f, 1.6f, bit( FleetE::LATIN ) | ( v == 2 ? bit( FleetE::EUROPE ) : 0u ), 0, 0.85f, false );
-    }
-    const Color minibuses[3] = { rgb( 250, 210, 30 ), rgb( 40, 160, 120 ), rgb( 230, 70, 140 ) };
-    for ( int v = 0; v < 3; ++v )
-    {   // Minibus: matatu, marshrutka, island bus.
-        MeshBuilder mb;
-        buildCar( mb, van, minibuses[v] );
-        for ( float side : { -1.0f, 1.0f } )
-            for ( int k = 0; k < 3; ++k )
-                mb.box( Vector3{ side * 0.955f, 0.75f + 0.12f * k, 0.0f }, Vector3{ 0.005f, 0.04f, 2.0f },
-                        k == 1 ? rgb( 250, 250, 250 ) : scaleColor( minibuses[( v + 1 ) % 3], 0.9f ) );
-        mb.box( Vector3{ 0, 2.12f, -0.4f }, Vector3{ 0.8f, 0.06f, 1.2f }, rgb( 60, 60, 64 ) );
-        addVehicle( mb, 4.9f, 1.9f,
-                    v == 0   ? bit( FleetE::EASTERN ) | bit( FleetE::AFRICA )
-                    : v == 1 ? bit( FleetE::AFRICA ) | bit( FleetE::SOUTHEAST_ASIA )
-                             : bit( FleetE::ISLANDS ) | bit( FleetE::LATIN ),
-                    0, 0.95f, false );
-    }
-    const Color rickshaws[3] = { rgb( 250, 200, 20 ), rgb( 40, 140, 70 ), rgb( 30, 100, 200 ) };
-    for ( int v = 0; v < 3; ++v )
-    {   // Auto rickshaw, tuk-tuk.
-        MeshBuilder mb;
-        const Color c = rickshaws[v];
-        mb.box( Vector3{ 0, 0.55f, 0.0f }, Vector3{ 0.65f, 0.25f, 1.25f }, rgb( 30, 30, 34 ) );
-        mb.box( Vector3{ 0, 1.15f, -0.3f }, Vector3{ 0.68f, 0.35f, 0.8f }, c, Mat{ 0.0f, 0.4f } );
-        mb.taperedBox( Vector3{ 0, 0.8f, 0.85f }, Vector2{ 0.45f, 0.3f }, Vector3{ 0, 1.5f, 0.75f },
-                       Vector2{ 0.35f, 0.2f }, c, Mat{ 0.0f, 0.4f } );
-        mb.box( Vector3{ 0, 1.85f, -0.15f }, Vector3{ 0.72f, 0.06f, 1.0f },
-                v == 0 ? rgb( 40, 140, 70 ) : rgb( 30, 30, 34 ) );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.box( Vector3{ side * 0.62f, 1.55f, 0.75f }, Vector3{ 0.03f, 0.3f, 0.03f }, rgb( 30, 30, 34 ) );
-        mb.quad( Vector3{ 0.55f, 1.35f, 0.86f }, Vector3{ -0.55f, 1.35f, 0.86f }, Vector3{ -0.55f, 1.78f, 0.86f },
-                 Vector3{ 0.55f, 1.78f, 0.86f }, rgb( 22, 30, 44 ), Glass );
-        mb.tube( Vector3{ -0.1f, 0.28f, 1.1f }, Vector3{ 0.1f, 0.28f, 1.1f }, 0.28f, 8, rgb( 20, 20, 22 ), Mat{},
-                 true );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.tube( Vector3{ side * 0.48f, 0.28f, -0.75f }, Vector3{ side * 0.68f, 0.28f, -0.75f }, 0.28f, 8,
-                     rgb( 20, 20, 22 ), Mat{}, true );
-        lights( mb, 0.6f, 0.75f, 1.26f, -1.26f );
-        addVehicle( mb, 2.6f, 1.4f, bit( FleetE::SOUTH_ASIA ) | bit( FleetE::SOUTHEAST_ASIA ), 0, 0.55f, false );
-    }
-    {   // Decorated truck.
-        MeshBuilder mb;
-        const Color colours[5] = { rgb( 230, 40, 40 ), rgb( 250, 200, 20 ), rgb( 40, 160, 80 ), rgb( 40, 100, 220 ),
-                                   rgb( 240, 120, 30 ) };
-        mb.box( Vector3{ 0, 1.6f, 3.0f }, Vector3{ 1.15f, 1.0f, 0.9f }, colours[0], Mat{ 0.0f, 0.5f } );
-        mb.taperedBox( Vector3{ 0, 2.6f, 3.3f }, Vector2{ 1.15f, 0.6f }, Vector3{ 0, 3.6f, 3.6f },
-                       Vector2{ 1.0f, 0.3f }, colours[1], Mat{ 0.0f, 0.5f } );
-        mb.quad( Vector3{ 1.0f, 1.9f, 3.91f }, Vector3{ -1.0f, 1.9f, 3.91f }, Vector3{ -1.0f, 2.4f, 3.91f },
-                 Vector3{ 1.0f, 2.4f, 3.91f }, rgb( 22, 30, 44 ), Glass );
-        mb.box( Vector3{ 0, 1.9f, -1.0f }, Vector3{ 1.25f, 1.2f, 3.0f }, colours[3] );
-        for ( int k = 0; k < 10; ++k )
-            for ( float side : { -1.0f, 1.0f } )
-                mb.box( Vector3{ side * 1.26f, 1.1f + 0.16f * static_cast<float>( k ), -1.0f },
-                        Vector3{ 0.005f, 0.06f, 2.9f }, colours[( k + 1 ) % 5], Mat{ 0.2f, 0.4f } );
-        tyres( mb, 1.2f, 0.5f, { 2.9f, -2.6f }, tyreHub );
-        lights( mb, 1.1f, 0.85f, 3.95f, -4.05f );
-        addVehicle( mb, 8.0f, 2.5f, bit( FleetE::SOUTH_ASIA ), 0, 0.75f, true );
-    }
+    };
+    addRegional( false );
     const Color scooters[3] = { rgb( 220, 40, 40 ), rgb( 240, 240, 236 ), rgb( 50, 120, 200 ) };
     for ( int v = 0; v < 3; ++v )
     {   // Scooter with its rider.
@@ -2508,76 +1874,7 @@ void Models::buildVehicles()
                     bit( FleetE::SOUTHEAST_ASIA ) | bit( FleetE::EAST_ASIA ) | bit( FleetE::SOUTH_ASIA ), 0, 0.7f,
                     false );
     }
-    {   // Jeepney.
-        MeshBuilder mb;
-        const Color chrome = rgb( 210, 212, 218 );
-        mb.box( Vector3{ 0, 1.0f, 2.3f }, Vector3{ 0.85f, 0.4f, 0.8f }, chrome, Mat{ 0.0f, 0.7f } );
-        mb.box( Vector3{ 0, 1.55f, -0.9f }, Vector3{ 1.0f, 0.85f, 2.6f }, rgb( 236, 60, 50 ), Mat{ 0.0f, 0.5f } );
-        mb.box( Vector3{ 0, 2.45f, -0.9f }, Vector3{ 1.02f, 0.06f, 2.7f }, rgb( 250, 210, 30 ) );
-        sideWindows( mb, 1.0f, 1.6f, 2.15f, -3.3f, 1.4f, 6 );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.box( Vector3{ side * 1.005f, 1.1f, -0.9f }, Vector3{ 0.005f, 0.1f, 2.5f }, rgb( 40, 100, 220 ) );
-        mb.blob( Vector3{ 0, 1.55f, 3.0f }, Vector3{ 0.3f, 0.3f, 0.12f }, chrome, 51, 0.0f, Mat{ 0.0f, 0.8f } );
-        tyres( mb, 0.98f, 0.38f, { 2.3f, -2.4f }, chrome );
-        lights( mb, 0.85f, 1.0f, 3.1f, -3.52f );
-        addVehicle( mb, 6.6f, 2.0f, bit( FleetE::SOUTHEAST_ASIA ), 0, 0.85f, false );
-    }
-    {   // Kei truck.
-        MeshBuilder mb;
-        mb.box( Vector3{ 0, 1.05f, 1.2f }, Vector3{ 0.72f, 0.65f, 0.55f }, rgb( 240, 240, 236 ), Mat{ 0.0f, 0.5f } );
-        mb.quad( Vector3{ 0.65f, 1.15f, 1.76f }, Vector3{ -0.65f, 1.15f, 1.76f }, Vector3{ -0.65f, 1.6f, 1.76f },
-                 Vector3{ 0.65f, 1.6f, 1.76f }, rgb( 22, 30, 44 ), Glass );
-        mb.box( Vector3{ 0, 0.6f, -0.55f }, Vector3{ 0.72f, 0.1f, 1.2f }, rgb( 200, 200, 196 ) );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.box( Vector3{ side * 0.7f, 0.82f, -0.55f }, Vector3{ 0.02f, 0.14f, 1.2f }, rgb( 200, 200, 196 ) );
-        tyres( mb, 0.72f, 0.28f, { 1.2f, -1.2f }, tyreHub );
-        lights( mb, 0.7f, 0.75f, 1.76f, -1.76f );
-        addVehicle( mb, 3.4f, 1.48f, bit( FleetE::EAST_ASIA ), 0, 0.85f, false );
-    }
-    {   // White land cruiser.
-        MeshBuilder mb;
-        buildCar( mb, van, rgb( 242, 242, 238 ) );
-        mb.box( Vector3{ 0, 2.1f, -0.2f }, Vector3{ 0.85f, 0.05f, 1.3f }, rgb( 60, 60, 64 ) );
-        mb.box( Vector3{ 0, 1.0f, -2.5f }, Vector3{ 0.3f, 0.3f, 0.06f }, rgb( 40, 40, 44 ) );
-        addVehicle( mb, 4.9f, 1.9f, bit( FleetE::ARABIA ) | bit( FleetE::AFRICA ), 0, 1.05f, false );
-    }
-    const Color ladas[3] = { rgb( 200, 190, 160 ), rgb( 150, 40, 40 ), rgb( 70, 110, 90 ) };
-    for ( int v = 0; v < 3; ++v )
-    {   // Boxy saloon of the east.
-        MeshBuilder mb;
-        CarShape    box = saloon;
-        for ( Station &s : box.m_body ) s.m_hw *= 0.94f;
-        box.m_body.front().m_yt = box.m_body.back().m_yt = 0.86f;
-        buildCar( mb, box, ladas[v] );
-        addVehicle( mb, 4.2f, 1.62f, bit( FleetE::EASTERN ), 0, 0.85f, false );
-    }
-    for ( int v = 0; v < 2; ++v )
-    {   // Tractor.
-        MeshBuilder mb;
-        const Color body = v ? rgb( 200, 30, 30 ) : rgb( 40, 120, 50 );
-        mb.box( Vector3{ 0, 1.15f, 0.9f }, Vector3{ 0.45f, 0.45f, 0.9f }, body, Mat{ 0.0f, 0.4f } );
-        mb.box( Vector3{ 0, 1.95f, -0.45f }, Vector3{ 0.7f, 0.85f, 0.6f }, rgb( 22, 30, 44 ), Glass );
-        mb.box( Vector3{ 0, 2.85f, -0.45f }, Vector3{ 0.78f, 0.06f, 0.7f }, body );
-        for ( float side : { -1.0f, 1.0f } )
-        {
-            mb.tube( Vector3{ side * 0.55f, 0.8f, -0.6f }, Vector3{ side * 1.0f, 0.8f, -0.6f }, 0.8f, 12,
-                     rgb( 20, 20, 22 ), Mat{}, true );
-            mb.tube( Vector3{ side * 0.5f, 0.45f, 1.45f }, Vector3{ side * 0.78f, 0.45f, 1.45f }, 0.45f, 10,
-                     rgb( 20, 20, 22 ), Mat{}, true );
-        }
-        mb.cylinder( Vector3{ 0.25f, 1.6f, 1.4f }, 0.06f, 0.06f, 1.0f, 6, rgb( 40, 40, 44 ) );
-        lights( mb, 0.45f, 1.2f, 1.81f, -1.06f );
-        addVehicle( mb, 3.6f, 2.0f, bit( FleetE::EUROPE ) | bit( FleetE::EASTERN ), 2, 0.38f, false );
-    }
-    for ( int v = 0; v < 2; ++v )
-    {   // Camper van in two tones.
-        MeshBuilder mb;
-        buildCar( mb, van, v ? rgb( 230, 120, 40 ) : rgb( 70, 150, 190 ) );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.box( Vector3{ side * 0.955f, 1.6f, 0.0f }, Vector3{ 0.005f, 0.5f, 2.3f }, rgb( 244, 242, 234 ) );
-        mb.box( Vector3{ 0, 2.12f, -0.6f }, Vector3{ 0.8f, 0.1f, 1.4f }, rgb( 244, 242, 234 ) );
-        addVehicle( mb, 4.9f, 1.9f, bit( FleetE::EUROPE ) | bit( FleetE::OCEANIA ), 2, 0.9f, false );
-    }
+    addRegional( true );
 
     // ---- Animals that cross the road ---------------------------------------------------------------------------
     const std::pair<PropKindE, Vector2> beasts[] = {
@@ -2726,6 +2023,7 @@ void Models::buildCreatures()
         buildDataShape( shape, dataShapes()[i] );
         mb.append( shape, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f,
                    CreatureScale );   // a little larger than life: seen through glass
+        mb.smoothNormals( 0, 50.0f );
         const Vector3 e = mb.extent();
         VehicleModel  vm;
         vm.m_mesh = mb.upload();
@@ -2745,8 +2043,9 @@ void Models::buildCreatures()
         if ( name.rfind( "POLICE_CAR", 0 ) != 0 && name.rfind( "AMBULANCE", 0 ) != 0 &&
              name.rfind( "FIRE_ENGINE", 0 ) != 0 )
             continue;
-        MeshBuilder shape;
-        buildDataShape( shape, dataShapes()[i] );
+        MeshBuilder shape, plain;
+        buildDataShape( shape, dataShapes()[i], nullptr, true );
+        buildDataShape( plain, dataShapes()[i] );
         const Vector3 e = shape.extent();
         VehicleModel  vm;
         vm.m_length = std::max( 1.0f, e.z * 2.0f );
@@ -2761,6 +2060,7 @@ void Models::buildCreatures()
                                            ( shape.centreOf( blue, unused ) ? 2 : 0 ) );
         vm.m_light = shape.centreOf( lamp, light ) ? Vector3{ 0.0f, light.y, light.z } : Vector3{ 0.0f, e.y, -0.2f };
         vm.m_mesh = shape.upload();
+        vm.m_far = plain.upload();
         m_policeModel[i] = static_cast<int>( m_traffic.size() );
         m_traffic.push_back( vm );
     }
@@ -2885,14 +2185,19 @@ void Models::build()
 {
     buildProps();
     buildFarProps();
+    const double began = GetTime();
     buildVehicles();
+    TraceLog( LOG_INFO, "MODELS: vehicles built in %.0f ms", ( GetTime() - began ) * 1000.0 );
 }
 
 void Models::unload()
 {
-    for ( auto &car : m_playerCars )
-        for ( auto &m : car )
-            if ( m.vaoId ) UnloadMesh( m );
+    for ( auto *cars : { &m_playerCars, &m_playerCarsFar } )
+        for ( auto &car : *cars )
+            for ( auto &m : car )
+                if ( m.vaoId ) UnloadMesh( m );
+    if ( m_liveryFar.vaoId ) UnloadMesh( m_liveryFar );
+    m_liveryFar = Mesh{};
     if ( m_livery.vaoId ) UnloadMesh( m_livery );
     m_livery = Mesh{};
     if ( m_liveryBody.vaoId ) UnloadMesh( m_liveryBody );
@@ -2900,7 +2205,11 @@ void Models::unload()
     if ( m_liveryWheel.vaoId ) UnloadMesh( m_liveryWheel );
     m_liveryWheel = Mesh{};
     unloadParts();
-    for ( auto &v : m_traffic ) UnloadMesh( v.m_mesh );
+    for ( auto &v : m_traffic )
+    {
+        UnloadMesh( v.m_mesh );
+        if ( v.m_far.vaoId ) UnloadMesh( v.m_far );
+    }
     m_traffic.clear();
     UnloadMesh( m_cone );
     for ( auto &m : m_arrowBoard ) UnloadMesh( m );

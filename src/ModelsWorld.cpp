@@ -10,6 +10,8 @@
  */
 #include "Models.h"
 
+#include "CarBody.h"
+
 #include "Data.h"
 
 #include "MathUtil.h"
@@ -308,7 +310,7 @@ void dome( MeshBuilder &m, Vector3 base, float r, float h, Color col, Mat mat )
 
 }   // namespace
 
-int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartModel> *parts )
+int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartModel> *parts, bool rounded )
 {
     MeshBuilder *into = &base;   // where the primitives go: the shape, or the part being described
     bool         inPart = false;
@@ -452,13 +454,32 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             };
             ++seed;
             if ( op == "box" && need( 8 ) )
-                into->box( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ), mat );
+            {
+                const Vector3 half = { f( 4 ), f( 5 ), f( 6 ) };
+                const float   least = std::min( { half.x, half.y, half.z } );
+                // A vehicle's thick boxes get round edges; its thin stripes and panes stay as they are.
+                if ( rounded && least >= 0.035f )
+                    into->roundBox( p( 1 ), half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat );
+                else
+                    into->box( p( 1 ), half, col( 7 ), mat );
+            }
             else if ( op == "tbox" && need( 12 ) )
                 into->taperedBox( p( 1 ), Vector2{ f( 4 ), f( 5 ) }, p( 6 ), Vector2{ f( 9 ), f( 10 ) }, col( 11 ), mat );
             else if ( op == "cyl" && need( 9 ) )
                 into->cylinder( p( 1 ), f( 4 ), f( 5 ), f( 6 ), std::max( 3, static_cast<int>( f( 7 ) ) ), col( 8 ), mat );
             else if ( op == "spire" && need( 8 ) )
                 into->cylinder( p( 1 ), f( 4 ), 0.0f, f( 5 ), std::max( 3, static_cast<int>( f( 6 ) ) ), col( 7 ), mat );
+            else if ( op == "tube" && need( 10 ) && rounded && f( 7 ) > 0.2f )
+            {
+                const Vector3 a = p( 1 ), b = p( 4 );
+                const Color   c = col( 9 );
+                // A dark rod lying across the vehicle is a wheel: tyre, rim and hub.
+                if ( c.r < 48 && std::abs( a.y - b.y ) < 0.01f && std::abs( a.z - b.z ) < 0.01f )
+                    placeWheel( *into, Vector3Lerp( a, b, 0.5f ), f( 7 ), Color{ 170, 172, 178, 255 }, 1,
+                                std::max( 0.12f, std::abs( b.x - a.x ) ) );
+                else
+                    into->limb( a, b, f( 7 ), f( 7 ), 16, c, mat, 0 );
+            }
             else if ( op == "tube" && need( 10 ) )
                 into->tube( p( 1 ), p( 4 ), f( 7 ), std::max( 3, static_cast<int>( f( 8 ) ) ), col( 9 ), mat, true );
             else if ( op == "blob" && need( 8 ) )
@@ -586,7 +607,11 @@ void Models::reloadDataShapes()
     buildDataLandmarks();
     buildFarProps();
     uploadParts();
-    for ( size_t i = m_creatureFirst; i < m_traffic.size(); ++i ) UnloadMesh( m_traffic[i].m_mesh );
+    for ( size_t i = m_creatureFirst; i < m_traffic.size(); ++i )
+    {
+        UnloadMesh( m_traffic[i].m_mesh );
+        if ( m_traffic[i].m_far.vaoId ) UnloadMesh( m_traffic[i].m_far );
+    }
     m_traffic.resize( m_creatureFirst );
     buildCreatures();
     buildFlags();

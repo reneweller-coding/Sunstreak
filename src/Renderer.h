@@ -218,11 +218,19 @@ private:
      *        walker or a player whose figure is not there yet is left out of this frame and appears in a later one, so
      *        that a dozen new looks coming into view together do not make one long frame).
      * @param[in] look  the look
-     * @param[in] far   the simpler one for the distance
+     * @param[in] dist  how far they are along the road (m): it decides how finely they are built
      * @param[in] ride  what they ride or pull (RideNone: they walk)
      * @return the mesh, or nullptr if it was not built this frame
      */
-    const Mesh *figureMesh( const Look &look, bool far, uint8_t ride = 0 );
+    const Mesh *figureMesh( const Look &look, double dist, uint8_t ride = 0 );
+
+    /**
+     * @brief The mesh a vehicle is drawn with.
+     * @param[in] vm   the vehicle
+     * @param[in] far  from afar, or into the shadow map
+     * @return its far mesh if asked for and there is one, else its near one
+     */
+    static const Mesh &vehicleMesh( const VehicleModel &vm, bool far ) { return far && vm.m_far.vaoId ? vm.m_far : vm.m_mesh; }
 
     /**
      * @brief The mesh of a game's ball (centred on itself), built when first wanted.

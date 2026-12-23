@@ -1,0 +1,271 @@
+/**
+ * @file ModelSheet.cpp
+ * @brief The model sheets: every car and a choice of people, up close.
+ * @author Rene Weller
+ */
+#include "ModelSheet.h"
+
+#include "Data.h"
+#include "Life.h"
+#include "MathUtil.h"
+#include "Models.h"
+#include "People.h"
+#include "Rng.h"
+#include "Vehicles.h"
+
+#include <algorithm>
+#include <cmath>
+#include <functional>
+#include <vector>
+
+namespace sunstreak
+{
+
+namespace
+{
+
+/** @brief One model on a sheet. */
+struct Item
+{
+    std::function<void( MeshBuilder & )> m_build;         ///< builds it, facing +z
+    float                                m_yaw = 0.65f;   ///< how it is turned
+};
+
+/**
+ * @brief Puts the items in rows on a plain ground and places the camera to see them all.
+ * @param[in] items  what to show, row by row from the back
+ * @param[in] cols   how many in a row
+ * @param[in] cw     the width of a place
+ * @param[in] cd     the depth of a place
+ * @return the sheet
+ */
+ModelSheet layout( const std::vector<Item> &items, int cols, float cw, float cd )
+{
+    ModelSheet  sheet;
+    const int   rows = ( static_cast<int>( items.size() ) + cols - 1 ) / cols;
+    const float W = static_cast<float>( cols ) * cw, D = static_cast<float>( rows ) * cd;
+    sheet.m_mesh.quad( Vector3{ -W * 3, -0.005f, -D * 3 }, Vector3{ -W * 3, -0.005f, D * 3 },
+                       Vector3{ W * 3, -0.005f, D * 3 }, Vector3{ W * 3, -0.005f, -D * 3 },
+                       Color{ 150, 146, 136, 255 } );
+    for ( size_t i = 0; i < items.size(); ++i )
+    {
+        MeshBuilder one;
+        items[i].m_build( one );
+        const int col = static_cast<int>( i ) % cols, row = static_cast<int>( i ) / cols;
+        sheet.m_mesh.append( one,
+                             Vector3{ ( static_cast<float>( col ) - 0.5f * static_cast<float>( cols - 1 ) ) * cw, 0.0f,
+                                      ( static_cast<float>( row ) - 0.5f * static_cast<float>( rows - 1 ) ) * cd },
+                             items[i].m_yaw, 1.0f );
+    }
+    const float dist = W * 1.3f, pitch = 0.42f;
+    sheet.m_target = Vector3{ 0.0f, std::min( cw, cd ) * 0.12f, D * 0.04f };
+    sheet.m_eye =
+        Vector3{ 0.0f, sheet.m_target.y + std::sin( pitch ) * dist, sheet.m_target.z + std::cos( pitch ) * dist };
+    return sheet;
+}
+
+/**
+ * @brief A data shape of the services, rounded.
+ * @param[out] mb      where it goes
+ * @param[in]  prefix  the shape's name begins with this
+ * @param[in]  skip    how many such shapes to pass over
+ */
+void service( MeshBuilder &mb, const std::string &prefix, int skip )
+{
+    for ( const DataShape &s : dataShapes() )
+        if ( s.m_name.rfind( prefix, 0 ) == 0 && skip-- == 0 )
+        {
+            buildDataShape( mb, s, nullptr, true );
+            return;
+        }
+}
+
+/**
+ * @brief A regional vehicle by its name.
+ * @param[in] name  VehicleSpec::m_name
+ * @return what builds the first of that name
+ */
+std::function<void( MeshBuilder & )> regional( const std::string &name )
+{
+    for ( bool second : { false, true } )
+        for ( const VehicleSpec &v : regionalVehicles( second ) )
+            if ( v.m_name == name ) return [build = v.m_build]( MeshBuilder &mb ) { build( mb, CarDetailE::NEAR ); };
+    return []( MeshBuilder & ) {};
+}
+
+/**
+ * @brief A look for a sheet.
+ * @param[in] i      which
+ * @param[in] fleet  its region
+ * @return an ordinary look of that region
+ */
+Look lookOf( int i, FleetE fleet )
+{
+    LookContext ctx;
+    ctx.m_fleet = fleet;
+    return pickLook( ctx, hash64( static_cast<uint64_t>( i ) * 977 + 13 ) );
+}
+
+/**
+ * @brief A person on a sheet.
+ * @param[in] look    their look
+ * @param[in] detail  how finely
+ * @param[in] yaw     how they are turned
+ * @return the item
+ */
+Item person( const Look &look, FigureDetailE detail = FigureDetailE::NEAR, float yaw = 0.45f )
+{
+    return { [look, detail]( MeshBuilder &mb ) { buildFigure( look, mb, detail ); }, yaw };
+}
+
+}   // namespace
+
+ModelSheet buildModelSheet( const std::string &name )
+{
+    std::vector<Item> items;
+    const Color       reds[4] = {
+        { 200, 30, 36, 255 }, { 240, 180, 30, 255 }, { 40, 110, 190, 255 }, { 225, 228, 232, 255 }
+    };
+    if ( name == "cars" )
+    {
+        const int decals[4] = { 1, 3, 0, 5 };
+        for ( int row = 0; row < 3; ++row )
+            for ( int car = 0; car < 4; ++car )
+            {
+                const Color paint = reds[car];
+                Dress       dress;
+                dress.m_decal = row == 0 ? decals[car] : 0;
+                dress.m_decalColor = Color{ 30, 30, 34, 255 };
+                if ( car == 2 ) dress.m_decalColor = Color{ 240, 240, 240, 255 };
+                const CarDetailE d = row == 2 ? CarDetailE::FAR : CarDetailE::PLAYER;
+                items.push_back( { [car, paint, dress, d]( MeshBuilder &mb )
+                                   { buildCar( mb, playerShape( car ), paint, d, dress ); },
+                                   row == 1 ? PI + 0.7f : 0.75f } );
+            }
+        return layout( items, 4, 5.6f, 5.6f );
+    }
+    auto everyday = [&]( const CarShape &s, Color c, float yaw )
+    { items.push_back( { [s, c]( MeshBuilder &mb ) { buildCar( mb, s, c ); }, yaw } ); };
+    auto add = [&]( const std::string &n, float yaw = 0.75f ) { items.push_back( { regional( n ), yaw } ); };
+    auto law = [&]( const std::string &prefix, int skip )
+    { items.push_back( { [prefix, skip]( MeshBuilder &mb ) { service( mb, prefix, skip ); }, 0.75f } ); };
+    if ( name == "traffic1" )
+    {
+        everyday( hatchShape(), reds[2], 0.75f );
+        everyday( saloonShape(), Color{ 120, 30, 34, 255 }, 0.75f );
+        everyday( vanShape(), reds[3], 0.75f );
+        add( "yellow cab" );
+        add( "black cab" );
+        add( "beetle" );
+        add( "eastern saloon" );
+        add( "land cruiser" );
+        add( "camper van" );
+        add( "minibus" );
+        add( "pickup" );
+        law( "POLICE_CAR", 0 );
+        return layout( items, 4, 5.8f, 5.6f );
+    }
+    if ( name == "traffic2" )
+    {
+        add( "tuk-tuk" );
+        add( "jeepney" );
+        add( "kei truck" );
+        add( "tractor" );
+        law( "AMBULANCE", 0 );
+        law( "POLICE_CAR", 3 );
+        add( "tuk-tuk", PI + 0.7f );
+        add( "pickup", PI + 0.7f );
+        everyday( hatchShape(), reds[1], PI + 0.7f );
+        everyday( saloonShape(), reds[2], PI + 0.7f );
+        everyday( vanShape(), reds[0], PI + 0.7f );
+        add( "beetle", PI + 0.7f );
+        return layout( items, 4, 5.8f, 5.6f );
+    }
+    if ( name == "trucks" )
+    {
+        items.push_back(
+            { []( MeshBuilder &mb )
+              { buildSemi( mb, Color{ 34, 70, 120, 255 }, Color{ 220, 170, 40, 255 }, CarDetailE::NEAR ); }, 0.95f } );
+        add( "school bus", 0.95f );
+        add( "chicken bus", 0.95f );
+        law( "FIRE_ENGINE", 0 );
+        add( "long-nose rig", 0.95f );
+        add( "double-decker", 0.95f );
+        add( "decorated truck", 0.95f );
+        add( "road train", 1.45f );
+        return layout( items, 4, 11.5f, 14.0f );
+    }
+    if ( name == "people1" )
+    {
+        const FullE  fulls[10] = { FullE::ROBE,      FullE::WIDEROBE, FullE::KIMONO, FullE::MONK, FullE::DRESS,
+                                   FullE::LONGDRESS, FullE::HANBOK,   FullE::DIRNDL, FullE::SARI, FullE::SHUKA };
+        const FleetE homes[10] = { FleetE::ARABIA,     FleetE::AFRICA,  FleetE::EAST_ASIA, FleetE::SOUTHEAST_ASIA,
+                                   FleetE::EUROPE,     FleetE::EASTERN, FleetE::EAST_ASIA, FleetE::EUROPE,
+                                   FleetE::SOUTH_ASIA, FleetE::AFRICA };
+        for ( int i = 0; i < 10; ++i )
+        {
+            Look l = lookOf( i, homes[i] );
+            l.m_full = fulls[i];
+            l.m_female = i >= 4 && i != 9;
+            l.m_longHair = l.m_female;
+            l.m_umbrella = false;
+            items.push_back( person( l ) );
+        }
+        const BottomE bottoms[5] = { BottomE::SKIRT, BottomE::MIDISKIRT, BottomE::LONGSKIRT, BottomE::WRAP,
+                                     BottomE::KILT };
+        const TopE    tops[5] = { TopE::TSHIRT, TopE::SLEEVELESS, TopE::PONCHO, TopE::COAT, TopE::JACKET };
+        for ( int i = 0; i < 10; ++i )
+        {
+            Look l = lookOf( 20 + i, i % 2 ? FleetE::LATIN : FleetE::EUROPE );
+            l.m_full = FullE::NONE;
+            l.m_umbrella = false;
+            if ( i < 5 )
+                l.m_bottom = bottoms[i], l.m_top = i == 3 ? TopE::TUNIC : TopE::SHIRT, l.m_female = i < 4,
+                l.m_longHair = i < 3;
+            else
+                l.m_top = tops[i - 5], l.m_bottom = i == 5 ? BottomE::SHORTS : BottomE::TROUSERS, l.m_female = i == 6;
+            const uint32_t extras[10] = { ExtraApron, ExtraSash,  ExtraShawl, 0,          ExtraBraces,
+                                          0,          ExtraScarf, 0,          ExtraScarf, ExtraVest };
+            l.m_extras = static_cast<decltype( l.m_extras )>( extras[i] );
+            items.push_back( person( l ) );
+        }
+        return layout( items, 10, 0.95f, 1.9f );
+    }
+    if ( name == "people2" )
+    {
+        const HeadE  heads[10] = { HeadE::CAP,     HeadE::HAT,   HeadE::COWBOY, HeadE::BOWLER,    HeadE::BERET,
+                                   HeadE::CONICAL, HeadE::STRAW, HeadE::TURBAN, HeadE::HEADSCARF, HeadE::USHANKA };
+        const HeadE  more[5] = { HeadE::CHULLO, HeadE::FEZ, HeadE::KEFFIYEH, HeadE::BEANIE, HeadE::FLATCAP };
+        const CarryE carry[10] = { CarryE::BAG,    CarryE::BACKPACK, CarryE::SHOPPING, CarryE::JERRYCAN, CarryE::BASKET,
+                                   CarryE::BUNDLE, CarryE::JAR,      CarryE::STICK,    CarryE::NONE,     CarryE::NONE };
+        for ( int i = 0; i < 10; ++i )
+        {
+            Look l = lookOf( 40 + i, FleetE::EUROPE );
+            l.m_head = heads[i];
+            l.m_full = FullE::NONE;
+            l.m_umbrella = false;
+            items.push_back( person( l ) );
+        }
+        for ( int i = 0; i < 10; ++i )
+        {
+            Look l = lookOf( 60 + i, FleetE::AFRICA );
+            l.m_head = i < 5 ? more[i] : HeadE::NONE;
+            l.m_carry = carry[i];
+            l.m_umbrella = i == 8;
+            items.push_back( person( l ) );
+        }
+        // The middle distance, far away, and the riders.
+        for ( int i = 0; i < 7; ++i )
+            items.push_back(
+                person( lookOf( i * 3, FleetE::EUROPE ), i < 4 ? FigureDetailE::BAKED : FigureDetailE::FAR ) );
+        for ( uint8_t ride : { RideBicycle, RideRickshaw, RideCart } )
+        {
+            const Look l = lookOf( 80 + ride, FleetE::SOUTH_ASIA );
+            items.push_back( { [l, ride]( MeshBuilder &mb ) { buildRider( mb, l, ride ); }, 1.2f } );
+        }
+        return layout( items, 10, 1.15f, 2.2f );
+    }
+    return layout( items, 1, 4.0f, 4.0f );
+}
+
+}   // namespace sunstreak
