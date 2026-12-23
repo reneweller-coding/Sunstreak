@@ -13,6 +13,7 @@
 #include <algorithm>
 
 #include "Music.h"
+#include "PlaceSounds.h"
 
 #include <raylib.h>
 
@@ -48,7 +49,6 @@ enum class SfxE : uint8_t
     JINGLE,       ///< a station's ident (the strength picks its tune)
     HORN,         ///< a car's horn, a little different each time
     JET,          ///< jet engines coming over and away
-    BELL,         ///< a church bell struck once, ringing out
     COUNT         ///< number of effects
 };
 
@@ -131,6 +131,12 @@ public:
     void setAmbience( const Ambience &a );
 
     /**
+     * @brief Sets the sources beside the road that are heard (once per frame).
+     * @param[in] feeds  the slots
+     */
+    void setPlaceSounds( const SoundFeeds &feeds );
+
+    /**
      * @brief Plays an effect.
      * @param[in] type      which effect
      * @param[in] strength  0..1
@@ -192,6 +198,23 @@ public:
      * @return true if written
      */
     static bool renderTest( const std::string &path, float seconds, int station = -1 );
+
+    /**
+     * @brief Renders sources of places' sounds offline, at their loudest, through the whole output stage.
+     * @param[in] sounds   up to three of them at once
+     * @param[in] seconds  the length; the last three and a half seconds they fade out and the echo dies
+     * @return interleaved stereo at 48 kHz
+     */
+    static std::vector<float> renderPlaces( const std::vector<SoundE> &sounds, float seconds );
+
+    /**
+     * @brief The command line's --sound-test: writes one sound (or "mix", three at once) as a WAV file without opening a
+     *        device, with its peak and the time it took beside it; "list" prints the names.
+     * @param[in] name  the sound's name, "mix" or "list"
+     * @param[in] path  the WAV file
+     * @return true if done
+     */
+    static bool soundTest( const std::string &name, const std::string &path );
 
 private:
     bool                     m_ok = false;            ///< the device is open

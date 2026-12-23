@@ -95,6 +95,8 @@ struct LaunchOptions
     int         m_height = 0;          ///< its height
     bool        m_mute = false;        ///< no sound at all (test runs)
     std::string m_audioTest;           ///< render a test drive's sound to this WAV and quit
+    std::string m_soundTest;           ///< render this sound of the places (or "list") and quit
+    std::string m_soundTestFile;       ///< to this WAV
     int         m_find =
         0;   ///< start before the first 1 tunnel, 2 bridge, 3/4 landmark, 5 fork, 6 sea portal, 7 in it, 8 its far portal, 9 ferry (testing)
     int  m_weather = -1;     ///< a weather front all the way (WeatherE, testing; -1: as it comes)

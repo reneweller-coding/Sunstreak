@@ -6,6 +6,7 @@
  */
 #include "Achievements.h"
 #include "Animals.h"
+#include "Audio.h"
 #include "Architecture.h"
 #include "Car.h"
 #include "Climate.h"
@@ -3312,6 +3313,25 @@ int main()
         check( bounds && most >= 1 && most <= SoundSlots, "at most three sources at a time, their levels within bounds" );
         std::printf( "      %zu lines of sounds, %zu sources in 30 km of Marrakech, at most %d at once\n", soundLines().size(),
                      one.size(), most );
+    }
+    {   // Every sound of the places synthesised offline: audible, never above -6 dBFS, silent again at the end.
+        bool  loud = true, quiet = true, ends = true;
+        float least = 1.0f, most = 0.0f;
+        for ( int k = 0; k < SoundCount; ++k )
+        {
+            const std::vector<float> buf = Audio::renderPlaces( { static_cast<SoundE>( k ) }, 8.0f );
+            float                    peak = 0.0f;
+            for ( const float v : buf ) peak = std::max( peak, std::isfinite( v ) ? std::abs( v ) : 10.0f );
+            least = std::min( least, peak );
+            most = std::max( most, peak );
+            loud = loud && peak > 0.02f;
+            quiet = quiet && peak <= 0.5f;
+            ends = ends && std::abs( buf[0] ) < 0.001f && std::abs( buf[buf.size() - 2] ) < 0.002f;
+        }
+        check( loud && quiet, "every sound of the places is heard and stays below -6 dBFS" );
+        check( ends, "they start and end in silence" );
+        std::printf( "      peaks of the places' sounds %.1f to %.1f dBFS\n", 20.0f * std::log10( least ),
+                     20.0f * std::log10( most ) );
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
         check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );

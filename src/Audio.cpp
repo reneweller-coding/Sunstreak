@@ -7,12 +7,14 @@
 
 #include "MathUtil.h"
 #include "Music.h"
+#include "PlaceSynth.h"
 
 #include "Rng.h"
 
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <filesystem>
 #include <memory>
@@ -29,6 +31,7 @@ constexpr int   VoiceCount = 24;      ///< simultaneous effects
 constexpr float MasterGain = 0.35f;   ///< overall level before the soft clip (about -9 dB)
 constexpr float EngineTrim = 0.85f;   ///< the engine against the effects (about -1.4 dB)
 constexpr float MusicTrim = 1.6f;     ///< the radio against the engine (about +4 dB; it was 5 dB under it)
+constexpr float PlaceTrim = 0.8f;     ///< the sources beside the road against the effects (about -2 dB)
 
 /**
  * @brief A volume slider's gain: squared, so the lower half is quiet indeed (0.5 about -12 dB, 0.2 about -28 dB).
@@ -479,6 +482,8 @@ struct Synth
     int                           m_onBeatCount = 0;     ///< how many
     float                         m_onBeatWait = 0.0f;   ///< seconds the oldest waits
     MusicSynth                    m_music;               ///< the radio
+    PlaceSynth                    m_places;              ///< the sources beside the road
+    float                         m_placeDuck = 1.0f;    ///< they make room for horns and sirens
 
     /**
      * @brief Starts an effect voice.
@@ -628,18 +633,6 @@ struct Synth
             const float f = 400.0f * v.m_a * v.m_pitch;
             const float env = std::min( 1.0f, t * 80.0f ) * std::min( 1.0f, ( dur - t ) * 30.0f );
             y = std::tanh( ( std::sin( Pi2 * f * t ) + std::sin( Pi2 * f * 1.26f * t ) ) * 2.2f ) * env * 0.16f;
-            break;
-        }
-        case SfxE::BELL:
-        {
-            // A church bell struck once: its hum, strike note and overtones (a minor third among them), ringing out.
-            dur = 3.2f;
-            const float f = 392.0f * v.m_pitch;
-            y = ( 0.5f * std::sin( Pi2 * f * 0.5f * t ) * std::exp( -t * 1.0f ) +
-                  std::sin( Pi2 * f * t ) * std::exp( -t * 1.6f ) + 0.6f * std::sin( Pi2 * f * 1.2f * t ) * std::exp( -t * 2.2f ) +
-                  0.4f * std::sin( Pi2 * f * 2.0f * t ) * std::exp( -t * 3.0f ) +
-                  0.25f * std::sin( Pi2 * f * 2.76f * t ) * std::exp( -t * 4.5f ) ) *
-                std::min( 1.0f, t * 400.0f ) * std::min( 1.0f, ( dur - t ) * 4.0f ) * 0.09f;
             break;
         }
         case SfxE::JET:
@@ -850,6 +843,15 @@ struct Synth
             float l = engine * 0.9f + delayed * 0.1f;
             float r = engine * 0.75f + delayed * 0.25f;
             renderAmbience( engine, sfx, l, r );
+            // The sounds beside the road, under horns and sirens.
+            if ( ( m_engWi & 63 ) == 0 )
+            {
+                bool horn = false;
+                for ( const Voice &v : m_voices ) horn = horn || ( v.m_on && v.m_type == SfxE::HORN );
+                const float room = ( horn ? 0.4f : 1.0f ) * ( 1.0f - 0.7f * std::min( 1.0f, m_ambSiren * 4.0f ) );
+                m_placeDuck += ( room - m_placeDuck ) * ( room < m_placeDuck ? 0.25f : 0.02f );
+            }
+            m_places.render( l, r, sfx * PlaceTrim * m_placeDuck );
             for ( Voice &v : m_voices )
             {
                 if ( !v.m_on ) continue;
@@ -1052,6 +1054,69 @@ bool Audio::renderTest( const std::string &path, float seconds, int station )
         std::fclose( txt );
     }
     return ok;
+}
+
+std::vector<float> Audio::renderPlaces( const std::vector<SoundE> &sounds, float seconds )
+{
+    auto               synth = std::make_unique<Synth>();
+    const unsigned     frames = static_cast<unsigned>( seconds * SampleRate );
+    std::vector<float> buf( static_cast<size_t>( frames ) * 2 );
+    SoundFeeds         feeds{};
+    for ( size_t k = 0; k < sounds.size() && k < feeds.size(); ++k )
+        feeds[k] = SoundFeed{ static_cast<uint32_t>( 4711 + 2 * k ), sounds[k], 1.0f, 0.0f, 1.0f, 0.0f };
+    synth->m_sfxVol = 1.0f;
+    synth->m_musicVol = 0.0f;
+    const unsigned block = 512;
+    for ( unsigned f = 0; f < frames; f += block )
+    {
+        const bool fade = static_cast<float>( f ) / SampleRate > seconds - 3.5f;
+        synth->m_places.set( fade ? SoundFeeds{} : feeds );
+        synth->render( buf.data() + static_cast<size_t>( f ) * 2, std::min( block, frames - f ) );
+    }
+    return buf;
+}
+
+bool Audio::soundTest( const std::string &name, const std::string &path )
+{
+    if ( name == "list" )
+    {
+        for ( int k = 0; k < SoundCount; ++k ) std::printf( "%s\n", soundName( static_cast<SoundE>( k ) ) );
+        std::fflush( stdout );
+        return true;
+    }
+    std::vector<SoundE> sounds{ soundByName( name ) };
+    // The dearest three at once: what the callback costs at most.
+    if ( name == "mix" ) sounds = { SoundE::ORTHODOX_BELLS, SoundE::KORA, SoundE::MARKET };
+    if ( sounds[0] == SoundE::COUNT || path.empty() ) return false;
+    constexpr float    Seconds = 16.0f;
+    const auto         start = std::chrono::steady_clock::now();
+    std::vector<float> buf = renderPlaces( sounds, Seconds );
+    const double took = std::chrono::duration<double>( std::chrono::steady_clock::now() - start ).count();
+    // The same silence costs what the rest of the synthesiser costs.
+    const auto again = std::chrono::steady_clock::now();
+    renderPlaces( {}, Seconds );
+    const double idle = std::chrono::duration<double>( std::chrono::steady_clock::now() - again ).count();
+    Wave         w{};
+    w.frameCount = static_cast<unsigned>( buf.size() / 2 );
+    w.sampleRate = static_cast<unsigned>( SampleRate );
+    w.sampleSize = 32;
+    w.channels = 2;
+    w.data = buf.data();
+    const bool ok = ExportWave( w, path.c_str() );
+    if ( FILE *txt = std::fopen( ( path + ".txt" ).c_str(), "w" ) )
+    {
+        float peak = 0.0f;
+        for ( const float v : buf ) peak = std::max( peak, std::abs( v ) );
+        std::fprintf( txt, "peak %.1f dBFS\nms per second of sound %.3f (without the sources %.3f)\n",
+                      20.0 * std::log10( std::max( 1e-6f, peak ) ), took * 1000.0 / Seconds, idle * 1000.0 / Seconds );
+        std::fclose( txt );
+    }
+    return ok;
+}
+
+void Audio::setPlaceSounds( const SoundFeeds &feeds )
+{
+    if ( g_synth ) g_synth->m_places.set( feeds );
 }
 
 bool Audio::init( const std::vector<std::string> &musicDirs )

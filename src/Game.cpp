@@ -1969,26 +1969,6 @@ void Game::frame( float dt )
         // The brakes heat up with long hard braking at speed and cool again.
         const float braking = m_input.car().m_brake * smoothstepf( 15.0f, 45.0f, m_car.m_speed );
         m_brakeHeat = clampf( m_brakeHeat + ( 0.22f * braking - 0.07f ) * dt, 0.0f, 1.0f );
-        // A village's church rings as the car comes through, in the lands of church towers.
-        m_bellIn -= dt;
-        if ( m_bellIn <= 0.0f )
-        {
-            m_bellIn = 6.0f;
-            const BiomeDef &place = biomeDef( m_track->stageBiome( m_track->stageAt( m_car.m_s ) ) );
-            const FleetE    region = place.m_country ? countryInfo( place.m_country ).m_fleet : FleetE::COUNT;
-            bool            village = false;
-            for ( const Chunk &c : m_world.chunks() )
-                village = village || ( !c.m_chimneys.empty() &&
-                                       std::abs( static_cast<double>( c.m_index ) * ChunkLength - m_car.m_s ) < 160.0 );
-            if ( village && ( region == FleetE::EUROPE || region == FleetE::BRITISH || region == FleetE::LATIN ||
-                              region == FleetE::EASTERN ) )
-            {
-                const float pitch = 0.8f + 0.45f * m_particles.m_rng.uniform(), pan = m_particles.m_rng.range( -0.6f, 0.6f );
-                for ( int k = 0; k < 3; ++k )
-                    m_pending.push_back( { m_time + 1.4f * static_cast<float>( k ), SfxE::BELL, 0.5f, pan, pitch } );
-                m_bellIn = 45.0f + 40.0f * m_particles.m_rng.uniform();
-            }
-        }
     }
     if ( m_input.m_flash && m_state == StateE::RACE && !m_demo && m_flashCool <= 0.0f )
     {
@@ -4048,6 +4028,7 @@ void Game::updateAudio()
             a.m_scrape = std::max( a.m_scrape, near * clampf( sliding / 8.0f, 0.0f, 1.0f ) );
         }
     m_audio.setAmbience( a );
+    updatePlaceSounds();
 
     // The soundtrack's mood: tension when time runs short or the finish nears, drive with the speed.
     float tension = 0.0f;
@@ -4060,6 +4041,53 @@ void Game::updateAudio()
             tension = smoothstepf( 12.0f, 4.0f, m_timeLeft );
     }
     m_audio.setMood( tension, m_demo ? 0.6f : m_car.m_speed / m_car.m_spec.m_topSpeed );
+}
+
+void Game::updatePlaceSounds()
+{
+    if ( m_demo || ( m_state != StateE::RACE && m_state != StateE::COUNTDOWN ) || !m_track )
+    {
+        m_soundStage.clear();
+        m_audio.setPlaceSounds( SoundFeeds{} );
+        return;
+    }
+    // The sources of the road around the car, worked out anew every couple of hundred metres.
+    const long cell = static_cast<long>( m_car.m_s / SoundCell );
+    if ( m_soundData != dataGeneration() )
+    {
+        m_soundPlaces.clear();
+        m_soundData = dataGeneration();
+        m_soundCell = -1;
+    }
+    if ( cell != m_soundCell || m_soundSeed != m_track->seed() )
+    {
+        m_soundCell = cell;
+        m_soundSeed = m_track->seed();
+        m_soundSources.clear();
+        soundSources( m_soundSeed, m_car.m_s - SoundReachMost, m_car.m_s + SoundReachMost + SoundCell,
+                      [this]( double s ) -> const SoundPlace &
+                      {
+                          const BiomeMix  mix = m_track->biomeMix( s );
+                          const BiomeDef &def = biomeDef( mix.m_t < 0.5f ? mix.m_from : mix.m_to );
+                          const auto      it = m_soundPlaces.find( &def );
+                          return it != m_soundPlaces.end() ? it->second
+                                                           : m_soundPlaces.emplace( &def, soundPlaceOf( def ) ).first->second;
+                      },
+                      m_soundSources );
+    }
+    const Environment env = sceneEnvironment( m_car.m_s );
+    const BiomeMix    mix = m_track->biomeMix( m_car.m_s );
+    const Segment    &seg = m_track->segment( static_cast<long>( m_car.m_s / SegmentLength ) );
+    SoundEar          ear;
+    ear.m_s = m_car.m_s;
+    ear.m_x = m_car.m_x;
+    ear.m_speed = m_car.m_speed;
+    ear.m_halfWidth = seg.m_halfWidth;
+    ear.m_time = soundTime( m_hour, env.m_stars, env.m_sunElevation );
+    ear.m_tunnel = seg.m_flags & SEG_TUNNEL ? 1.0f : 0.0f;
+    ear.m_under = biomeDef( mix.m_t < 0.5f ? mix.m_from : mix.m_to ).m_underwater ? 1.0f : 0.0f;
+    ear.m_rain = env.m_rain;
+    m_audio.setPlaceSounds( m_soundStage.update( m_soundSources, ear ) );
 }
 
 }   // namespace sunstreak

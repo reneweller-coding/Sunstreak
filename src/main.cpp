@@ -4,7 +4,8 @@
  *
  * Command line: --windowed, --fullscreen, --seed N, --biome 0..37, --play (skip the title), --autopilot,
  * --distance M (start M metres down the road), --size WxH, --quit-after S, --screenshot file.png, --mute,
- * --audio-test file.wav (renders a scripted drive's sound offline and quits)
+ * --audio-test file.wav (renders a scripted drive's sound offline and quits),
+ * --sound-test NAME file.wav (renders one sound of the places offline; NAME "mix" three at once, "list" their names)
  *
  * @author Rene Weller
  */
@@ -26,6 +27,7 @@ int main( int argc, char **argv )
 {
     using namespace sunstreak;
     const LaunchOptions options = parseCommandLine( argc, argv );
+    if ( !options.m_soundTest.empty() ) return Audio::soundTest( options.m_soundTest, options.m_soundTestFile ) ? 0 : 1;
     if ( !options.m_audioTest.empty() )
     {
         bool       ok = Audio::renderTest( options.m_audioTest, 22.0f );
