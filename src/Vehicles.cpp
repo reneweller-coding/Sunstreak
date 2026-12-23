@@ -895,12 +895,15 @@ void buildBonnet( MeshBuilder &out, Vector3 where, Vector3 half, Color col, CarD
 }
 
 void buildCoach( MeshBuilder &mb, float half, float length, float height, float nose, float wheel, Color paint,
-                 Color roof, Color band, bool leftHand, CarDetailE d )
+                 Color roof, Color band, bool leftHand, CoachE style, CarDetailE d )
 {
     const bool  far = d == CarDetailE::FAR;
     const float z0 = -length * 0.5f, z1 = length * 0.5f, front = z1 - nose;
     const float floor = wheel * 0.85f + 0.08f, belt = floor + ( height - floor ) * 0.42f, eave = height - 0.22f;
     const float mid = ( z0 + front ) * 0.5f, deep = ( front - z0 ) * 0.5f;
+    // The sloped modern front: windscreen and roof lean back from the foot of the glass.
+    const float rake = style == CoachE::SLOPE ? std::clamp( length * 0.14f, 0.55f, 0.9f ) : 0.0f;
+    const float glassMid = mid - rake * 0.5f, glassDeep = deep - rake * 0.5f;
 
     // The lower body, its stripe, the nose if it has one.
     if ( far )
@@ -917,35 +920,73 @@ void buildCoach( MeshBuilder &mb, float half, float length, float height, float 
     }
     // Glass all round between the pillars, the roof over it.
     const float inset = 0.03f, gy = ( belt + eave ) * 0.5f, gh = ( eave - belt ) * 0.5f + 0.02f;
-    block( mb, d, { 0.0f, gy, mid }, { half - inset, gh, deep - inset }, 0.1f, Window, Glass );
+    block( mb, d, { 0.0f, gy, glassMid }, { half - inset, gh, glassDeep - inset }, rake > 0.0f ? 0.02f : 0.1f, Window,
+           Glass );
+    if ( rake > 0.0f )
+    {
+        const float x = half - inset, foot = front - 0.02f, head = front - rake;
+        mb.quad( { -x, belt, foot }, { x, belt, foot }, { x, eave, head }, { -x, eave, head }, Window, Glass );
+        mb.tri( { x, belt, foot }, { x, belt, head - inset }, { x, eave, head - inset }, Window, Glass );
+        mb.tri( { -x, belt, head - inset }, { -x, belt, foot }, { -x, eave, head - inset }, Window, Glass );
+        for ( float side : { -1.0f, 1.0f } )
+            mb.limb( { side * x, belt, foot }, { side * x, eave, head }, 0.045f, 0.045f, 4, roof, Paint, 0 );
+    }
     const int panes = std::max( 2, static_cast<int>( ( front - z0 ) / 1.1f ) );
     for ( float side : { -1.0f, 1.0f } )
     {
         for ( int i = 1; i < panes && !far; ++i )
         {
-            const float z = lerpf( z0 + 0.09f + inset, front - 0.09f - inset, static_cast<float>( i ) /
-                                                                                  static_cast<float>( panes ) );
+            const float z = lerpf( z0 + 0.09f + inset, front - rake - 0.09f - inset,
+                                   static_cast<float>( i ) / static_cast<float>( panes ) );
             mb.box( { side * ( half - inset + 0.008f ), gy, z }, { 0.012f, gh, 0.035f }, roof, Paint );
         }
         // The corner posts, round the glass's edge and proud of it on both sides.
-        for ( float z : { z0 + inset + 0.08f, front - inset - 0.08f } )
+        for ( float z : { z0 + inset + 0.08f, front - rake - inset - 0.08f } )
             block( mb, d, { side * ( half - inset - 0.08f ), gy, z }, { 0.1f, gh, 0.1f }, 0.04f, roof, Paint, far ? 0 : 1 );
     }
+    const Vector3 roofAt{ 0.0f, ( eave + height ) * 0.5f, glassMid };
+    const Vector3 roofHalf{ half - 0.01f, ( height - eave ) * 0.5f, glassDeep - 0.02f };
     if ( far )
-        mb.box( { 0.0f, ( eave + height ) * 0.5f, mid }, { half - 0.02f, ( height - eave ) * 0.5f, deep - 0.04f }, roof,
-                Paint );
+        mb.box( roofAt, roofHalf, roof, Paint );
     else
-        shellBody( mb, { 0.0f, ( eave + height ) * 0.5f, mid }, { half - 0.01f, ( height - eave ) * 0.5f, deep - 0.02f },
-                   roof, roof, d );
+        shellBody( mb, roofAt, roofHalf, roof, roof, d );
+    if ( style == CoachE::OLD )
+    {   // A domed roof over the first one, and round wings over the front wheels of a bonnet.
+        // Low: roof racks and loads of the data lie just above the roof.
+        const Vector3 dome{ 0.0f, height - 0.035f, mid }, size{ half * 0.72f, 0.07f, deep * 0.86f };
+        if ( far )
+            mb.box( dome, size, roof, Paint );
+        else
+            shellBody( mb, dome, size, roof, roof, d );
+    }
+    if ( style == CoachE::HIGH )
+    {   // The raised roof of a little high minibus, and a short stubby nose.
+        const Vector3 hump{ 0.0f, height + 0.11f, mid - deep * 0.14f }, size{ half * 0.86f, 0.13f, deep * 0.72f };
+        const Vector3 snout{ 0.0f, floor + ( belt - floor ) * 0.36f, front + 0.12f };
+        if ( far )
+            mb.box( hump, size, roof, Paint );
+        else
+            shellBody( mb, hump, size, roof, roof, d );
+        mb.box( snout, { half * 0.82f, ( belt - floor ) * 0.34f, 0.14f }, paint, Paint );
+    }
+    if ( style == CoachE::FLAT && !far )   // a visor lip over the upright windscreen
+        mb.box( { 0.0f, eave + 0.02f, front + 0.045f }, { half * 0.9f, 0.035f, 0.075f }, band, Paint );
     // Closed from below, dark; bumpers; lamps at both ends.
     mb.box( { 0.0f, floor - 0.08f, 0.0f }, { half - 0.16f, 0.1f, length * 0.5f - 0.12f }, Dark );
     mb.box( { 0.0f, floor + 0.02f, z1 }, { half * ( nose > 0.0f ? 0.86f : 0.96f ), 0.09f, 0.05f }, Dark );
     mb.box( { 0.0f, floor + 0.02f, z0 }, { half * 0.96f, 0.09f, 0.05f }, Dark );
+    // Where the renderer puts its glows: higher on a bus than on a minibus (GameUi.cpp).
+    const float lamp = height > 2.65f ? 1.02f : 0.7f;
+    const float tip = style == CoachE::HIGH ? std::max( z1, front + 0.26f ) : z1;
+    const Color amber{ 214, 128, 30, 255 };
     for ( float side : { -1.0f, 1.0f } )
     {
-        mb.box( { side * half * 0.66f, floor + 0.24f, z1 - ( nose > 0.0f ? 0.05f : -0.008f ) }, { 0.13f, 0.08f, 0.012f },
+        mb.box( { side * half * 0.68f, lamp - 0.06f, tip + ( nose > 0.0f ? -0.05f : 0.008f ) }, { 0.12f, 0.08f, 0.012f },
                 HeadCol, Mat{ 0.7f, 0.3f } );
-        mb.box( { side * half * 0.72f, floor + 0.3f, z0 - 0.008f }, { 0.09f, 0.13f, 0.012f }, TailCol, Mat{ 0.5f, 0.3f } );
+        mb.box( { side * half * 0.87f, lamp, tip + ( nose > 0.0f ? -0.12f : 0.006f ) }, { 0.05f, 0.06f, 0.012f }, amber,
+                Mat{ 0.5f, 0.3f } );
+        mb.box( { side * half * 0.64f, lamp, z0 - 0.008f }, { 0.09f, 0.14f, 0.012f }, TailCol, Mat{ 0.5f, 0.3f } );
+        mb.box( { side * half * 0.87f, lamp, z0 - 0.006f }, { 0.045f, 0.1f, 0.012f }, amber, Mat{ 0.5f, 0.3f } );
     }
     // Wheels, under the body's sides and a little proud of them.
     const float zf = nose > 0.6f ? front + nose * 0.3f : front - wheel - 0.35f;
@@ -966,10 +1007,59 @@ void buildCoach( MeshBuilder &mb, float half, float length, float height, float 
             Paint );
     mb.box( { x, gy - 0.04f, door }, { 0.007f, gh - 0.04f, 0.34f }, Window, Glass );
     for ( float dz : { -0.4f, 0.0f, 0.4f } )
-        mb.box( { x + kerb * 0.004f, ( floor + eave ) * 0.5f, door + dz }, { 0.006f, ( eave - floor ) * 0.5f - 0.04f, 0.014f },
+        mb.box( { x + kerb * 0.01f, ( floor + eave ) * 0.5f, door + dz }, { 0.008f, ( eave - floor ) * 0.5f - 0.04f, 0.025f },
                 Dark );
     if ( nose <= 0.0f )
         mb.box( { 0.0f, floor + 0.3f, z1 + 0.006f }, { half * 0.34f, 0.09f, 0.008f }, Dark, Chrome );
+}
+
+LoadE loadKind( const std::string &word )
+{
+    return word == "box"       ? LoadE::BOX
+           : word == "basket"  ? LoadE::BASKET
+           : word == "crate"   ? LoadE::CRATE
+           : word == "flowers" ? LoadE::FLOWERS
+                               : LoadE::NONE;
+}
+
+void buildLoad( MeshBuilder &mb, LoadE load, Vector3 at )
+{
+    auto box = [&]( float x, float y, float z, float hx, float hy, float hz, Color col )
+    { mb.box( { at.x + x, at.y + y, at.z + z }, { hx, hy, hz }, col ); };
+    switch ( load )
+    {
+    case LoadE::BOX:
+        box( 0, 0.2f, 0, 0.23f, 0.2f, 0.21f, rgb( 242, 194, 30 ) );
+        box( 0, 0.415f, 0, 0.24f, 0.022f, 0.22f, rgb( 40, 40, 44 ) );
+        break;
+    case LoadE::BASKET:
+        box( 0, 0.12f, 0, 0.27f, 0.12f, 0.22f, rgb( 168, 124, 70 ) );
+        box( 0, 0.25f, 0, 0.29f, 0.022f, 0.24f, rgb( 132, 94, 52 ) );
+        mb.ball( { at.x, at.y + 0.28f, at.z }, { 0.24f, 0.13f, 0.19f }, rgb( 98, 148, 66 ), 0 );
+        break;
+    case LoadE::CRATE:
+        for ( int k = 0; k < 3; ++k )
+        {
+            const float y = 0.09f + 0.19f * static_cast<float>( k );
+            box( 0, y, 0, 0.26f, 0.082f, 0.2f, k == 1 ? rgb( 60, 110, 170 ) : rgb( 190, 60, 44 ) );
+            box( 0, y, 0, 0.264f, 0.022f, 0.204f, rgb( 40, 40, 44 ) );
+        }
+        break;
+    case LoadE::FLOWERS:
+    {
+        box( 0, 0.07f, 0, 0.26f, 0.07f, 0.2f, rgb( 90, 100, 80 ) );
+        const Color bloom[5] = { rgb( 214, 80, 130 ), rgb( 236, 200, 50 ), rgb( 240, 240, 232 ), rgb( 200, 50, 44 ),
+                                 rgb( 232, 130, 40 ) };
+        for ( int k = 0; k < 5; ++k )
+        {
+            const float x = -0.2f + 0.1f * static_cast<float>( k ), z = k % 2 ? 0.08f : -0.08f;
+            box( x, 0.2f, z, 0.012f, 0.1f, 0.012f, rgb( 70, 130, 56 ) );
+            mb.ball( { at.x + x, at.y + 0.34f, at.z + z }, { 0.1f, 0.09f, 0.1f }, bloom[k], 0 );
+        }
+        break;
+    }
+    case LoadE::NONE: break;
+    }
 }
 
 void buildSpokedWheel( MeshBuilder &mb, Vector3 at, float r, Color col, CarDetailE detail )

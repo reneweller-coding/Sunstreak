@@ -88,6 +88,8 @@ bool parseDrives( const std::string &line, DrivesRule &rule )
             rule.m_truck = true;
         else if ( w[i] == "two-wheeler" )
             rule.m_twoWheeler = true;
+        else if ( w[i] == "group" )
+            rule.m_group = true;
         else if ( w[i] == "pace" && i + 1 < w.size() && wholeNumber( w[i + 1], rule.m_pace ) && rule.m_pace >= 0.2f &&
                   rule.m_pace <= 1.5f )
             ++i;
@@ -125,6 +127,7 @@ const std::vector<SignatureShape> &signatureShapes()
                     if ( rule.m_pace > 0.0f ) s.m_pace = rule.m_pace;
                     s.m_truck = s.m_truck || rule.m_truck;
                     s.m_twoWheeler = s.m_twoWheeler || rule.m_twoWheeler;
+                    s.m_group = s.m_group || rule.m_group;
                     if ( s.m_paints.empty() ) s.m_paints = rule.m_paints;
                     s.m_rules.push_back( std::move( rule ) );
                 }

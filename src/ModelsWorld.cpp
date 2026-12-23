@@ -864,13 +864,26 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             continue;
         }
         if ( op == "at" || op == "repeat" || op == "ring" || op == "vring" || op == "part" ) continue;
+        if ( op == "load" && need( 5 ) )
+        {   // load box|basket|crate|flowers x y z: what a two-wheeler carries, which tumbles off in a crash
+            const LoadE kind = loadKind( w[1] );
+            if ( kind == LoadE::NONE ) ++errors;
+            buildLoad( *into, kind, Vector3{ f( 2 ), f( 3 ), f( 4 ) } );
+            continue;
+        }
         if ( op == "coach" && need( 8 ) )
-        {   // coach HW LENGTH HEIGHT NOSE WHEEL PAINT ROOF [BAND]: a whole minibus or bus at the origin
+        {   // coach HW LENGTH HEIGHT NOSE WHEEL PAINT ROOF [BAND [old|slope|high]]: a whole minibus or bus at the origin
             const CarDetailE detail = scenery ? CarDetailE::PARKED : rounded ? CarDetailE::NEAR : CarDetailE::FAR;
             const Color      paint = col( 6 ), top = col( 7 ), band = w.size() > 8 ? col( 8 ) : top;
+            CoachE           style = CoachE::FLAT;
+            if ( w.size() > 9 )
+            {
+                style = w[9] == "old" ? CoachE::OLD : w[9] == "slope" ? CoachE::SLOPE : CoachE::HIGH;
+                if ( style == CoachE::HIGH && w[9] != "high" ) ++errors;
+            }
             MeshBuilder      model;
             buildCoach( model, f( 1 ), f( 2 ), f( 3 ), f( 4 ), f( 5 ), paint, top, band,
-                        !homeCountry.empty() && countryInfo( homeCountry.c_str() ).m_left, detail );
+                        !homeCountry.empty() && countryInfo( homeCountry.c_str() ).m_left, style, detail );
             into->append( model, origin, 0.0f, 1.0f );
             continue;
         }
@@ -1207,7 +1220,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                       op != "halo" && op != "text" && op != "cabfront" && op != "person" && op != "car" &&
                       op != "scooter" && op != "motorbike" && op != "bicycle" && op != "wheel" && op != "busbody" &&
                       op != "bonnet" && op != "hull" && op != "trainnose" && op != "tyre" && op != "windscreen" &&
-                      op != "headlamps" && op != "taillamps" && op != "animal" && op != "coach" )
+                      op != "headlamps" && op != "taillamps" && op != "animal" && op != "coach" && op != "load" )
                 ++errors;
         }
     }

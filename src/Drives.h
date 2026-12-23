@@ -31,6 +31,7 @@ struct DrivesRule
     float                    m_pace = 0.0f;                   ///< its speed against an ordinary car (0: not said)
     bool                     m_truck = false;                 ///< slow and long
     bool                     m_twoWheeler = false;            ///< it comes apart in a crash
+    bool                     m_group      = false;            ///< comes in small groups (touring motorcycles)
     std::vector<Color>       m_paints;                        ///< paints for its key colour A, one model each
     std::vector<std::string> m_in;                            ///< only there (empty: everywhere it is at home)
 };
@@ -44,6 +45,7 @@ struct SignatureShape
     float                    m_pace = 1.0f;          ///< its speed against an ordinary car
     bool                     m_truck = false;        ///< slow and long
     bool                     m_twoWheeler = false;   ///< it comes apart in a crash
+    bool                     m_group      = false;   ///< comes in small groups (touring motorcycles)
     std::vector<Color>       m_paints;               ///< its paints (empty: one, its own)
 };
 

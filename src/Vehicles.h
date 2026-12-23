@@ -87,6 +87,31 @@ ScooterRider scooterRider( int which );
  */
 void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider = -1 );
 
+/** @brief What a two-wheeler carries on its rack. */
+enum class LoadE
+{
+    NONE,      ///< nothing
+    BOX,       ///< a delivery rider's box
+    BASKET,    ///< a woven basket heaped with greens
+    CRATE,     ///< stacked crates
+    FLOWERS,   ///< bunches of flowers
+};
+
+/**
+ * @brief A load's word in the shape language ("load WORD x y z").
+ * @param[in] word  box, basket, crate or flowers
+ * @return the load, NONE for any other word
+ */
+LoadE loadKind( const std::string &word );
+
+/**
+ * @brief Builds a load, about half a metre across.
+ * @param[out] mb    where the triangles go
+ * @param[in]  load  which
+ * @param[in]  at    the middle of its bottom
+ */
+void buildLoad( MeshBuilder &mb, LoadE load, Vector3 at );
+
 /**
  * @brief A vehicle that stands beside the road: a car of a kind (hatch, saloon, estate, van, minibus, beetle, classic,
  *        sports, pickup, jeep, jeepopen, bubble, tinsnail, tuktuk, jeepney, keitruck, tractor, chickenbus,
@@ -111,6 +136,15 @@ bool buildRoadsideModel( MeshBuilder &mb, const std::string &kind, Color a, Colo
  */
 void buildShellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Color roof, CarDetailE detail );
 
+/** @brief The front and roofline of a bus or minibus. */
+enum class CoachE
+{
+    FLAT,    ///< an upright flat front with a visor
+    OLD,     ///< a round old one: a domed roof, on a bonnet if it has a nose
+    SLOPE,   ///< a modern one: windscreen and roof lean back
+    HIGH,    ///< a small high minibus: a raised roof and a stubby nose
+};
+
 /**
  * @brief A whole minibus or bus, facing +z, as it drives: a rounded body with glass all round between pillars, roof,
  *        lamps at both ends, bumpers, mirrors, a passenger door on the kerb side, a closed underside and wheels.
@@ -123,11 +157,12 @@ void buildShellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Colo
  * @param[in]  paint     the lower body's colour
  * @param[in]  roof      the roof's and the pillars' colour
  * @param[in]  band      the colour of a stripe under the windows
+ * @param[in]  style     its front and roofline
  * @param[in]  leftHand  where they drive on the left: the passenger door on its left (+x)
  * @param[in]  detail    how finely
  */
 void buildCoach( MeshBuilder &mb, float half, float length, float height, float nose, float wheel, Color paint,
-                 Color roof, Color band, bool leftHand, CarDetailE detail );
+                 Color roof, Color band, bool leftHand, CoachE style, CarDetailE detail );
 
 /**
  * @brief A rounded bonnet with its lamps in a box, its nose towards +z.

@@ -8,6 +8,7 @@
 #include "Animals.h"
 #include "Data.h"
 #include "Drives.h"
+#include "Everyday.h"
 #include "Life.h"
 #include "MathUtil.h"
 #include "Models.h"
@@ -378,6 +379,34 @@ ModelSheet buildModelSheet( const std::string &name )
                                trains ? 1.1f : 0.85f } );
         }
         return layout( items, trains ? 6 : 6, 7.8f, trains ? 6.0f : 7.6f );
+    }
+    if ( name == "bodies" )
+    {   // Every everyday body from ahead and from behind, in paints of data/traffic.txt.
+        const auto &paints = everydayData().m_paints;
+        for ( int k = 0; k < static_cast<int>( BodyE::COUNT ) * 2; ++k )
+            items.push_back( { [k, &paints]( MeshBuilder &mb )
+                               {
+                                   MeshBuilder built;
+                                   buildEveryday( built, static_cast<BodyE>( k / 2 ), CarDetailE::NEAR );
+                                   const EverydayPaint &p = paints[static_cast<size_t>( k * 7 / 2 ) % paints.size()];
+                                   const Color          keys[3] = { p.m_body, p.m_roof, p.m_body };
+                                   mb.append( built, Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1.0f, keys );
+                               },
+                               k % 2 ? 0.75f : 2.45f } );
+        return layout( items, 6, 6.6f, 7.0f );
+    }
+    if ( name == "bikes" )
+    {   // The two-wheelers as they drive.
+        for ( const SignatureShape &sig : signatureShapes() )
+            if ( sig.m_twoWheeler )
+                items.push_back( { [&sig]( MeshBuilder &mb )
+                                   {
+                                       const DrivenShape d = buildDriven(
+                                           dataShapes()[static_cast<size_t>( sig.m_shape )], sig, 0, false, false );
+                                       mb.append( d.m_mesh, Vector3{ 0, 0, 0 }, 0.0f, 1.0f );
+                                   },
+                                   1.15f } );
+        return layout( items, 5, 3.0f, 3.2f );
     }
     if ( name.rfind( "drives", 0 ) == 0 )
     {

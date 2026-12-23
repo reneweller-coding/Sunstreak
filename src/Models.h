@@ -200,6 +200,7 @@ struct VehicleModel
     float     m_mass = 0.0f;      ///< kg (0: from its size, crashMass())
     bool      m_twoWheeler = false;   ///< a scooter with its rider, who come apart in a crash
     bool      m_signature = false;    ///< a data shape that drives: spawned by its "drives" share only
+    bool      m_everyday = false;     ///< a region's everyday car: spawned by data/traffic.txt's mix only
     Mesh      m_bare{};               ///< a two-wheeler without its rider
     Mesh      m_bareFar{};   ///< the same from afar
     Vector3   m_tailLamp{};   ///< a two-wheeler's one tail and brake lamp
@@ -208,6 +209,11 @@ struct VehicleModel
     Vector3   m_headLamp{};   ///< its headlight
     Color     m_shirt{};              ///< its rider's shirt
     Color     m_helmet{};             ///< and helmet
+    bool      m_pillion = false;      ///< a second rider behind, who comes off too
+    Color     m_shirt2{};             ///< the pillion's shirt
+    Color     m_helmet2{};            ///< and helmet
+    uint8_t   m_load = 0;             ///< what is on its rack (LoadE), which tumbles off in a crash (0: nothing)
+    bool      m_group = false;        ///< comes in small groups (touring motorcycles)
 };
 
 /**
@@ -283,6 +289,13 @@ struct DrivenShape
  */
 DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size_t paint, bool far, bool bare );
 
+/** @brief What is built off the main thread after the start: the shapes that drive and the everyday bodies. */
+struct LateMeshes
+{
+    std::vector<DrivenShape> m_driven;     ///< every mesh of the shapes that drive
+    std::vector<MeshBuilder> m_everyday;   ///< per BodyE its near and far template, in the key colours
+};
+
 /** @brief All models: the cars, the traffic, the props and landmarks, the signs, built once on the CPU. */
 class Models
 {
@@ -299,6 +312,15 @@ public:
      * @param[in] wait  wait for them: a race is about to start, or the data files are to be read again
      */
     void finishSignature( bool wait );
+
+private:
+    /**
+     * @brief Paints and uploads everyday cars from the templates.
+     * @param[in] most  how many at most (the menu's frames take a few each)
+     */
+    void paintEveryday( size_t most );
+
+public:
 
     /**
      * @brief A prop's triangles.
@@ -429,7 +451,10 @@ public:
     std::vector<std::vector<int>>
         m_signatureModel;   ///< per signatureShapes(): its traffic models, one a paint
     std::vector<int>          m_creatureModel;       ///< per data shape: its traffic model if it swims (-1: none)
-    std::future<std::vector<DrivenShape>> m_signatureWork;   ///< the meshes of the shapes that drive, being built
+    std::vector<std::vector<int>> m_everydayModel;   ///< per BodyE and paint (data/traffic.txt): its model, or -1
+    std::future<LateMeshes>   m_signatureWork;       ///< what is built off the main thread after the start
+    std::vector<MeshBuilder>  m_templates;           ///< the everyday bodies (near, far), until every paint is uploaded
+    size_t                    m_painted = 0;         ///< how many everyday paints are uploaded
     bool                                  m_signatureWanted = false;   ///< they are still to be started
     size_t                    m_creatureFirst = 0;   ///< the first creature in m_traffic (they come last)
     std::vector<int>
@@ -443,7 +468,7 @@ public:
     std::vector<std::array<Mesh, 2>> m_trains;   ///< per train (trainLines()): its power car and a coach, +z ahead
     std::vector<Mesh>                m_sky;      ///< the spectacles' SKY_ shapes (SkyModelE order)
     Mesh                             m_cone{};   ///< traffic cone
-    std::array<Mesh, 3>              m_debris{};   ///< pieces off a crash: a mirror, a hubcap, a strip of bumper
+    std::array<Mesh, 7>              m_debris{};   ///< pieces off a crash: a mirror, a hubcap, a strip of bumper, the loads
     std::array<Mesh, 2>              m_arrowBoard{};   ///< roadworks board, arrow left / right
     Mesh                             m_shadow{};       ///< unit blob shadow
     std::array<Mesh, 7>              m_plates{};       ///< number plates by style (PlateE), facing -z

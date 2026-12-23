@@ -6,6 +6,7 @@
 #include "Traffic.h"
 #include "Audio.h"
 #include "Drives.h"
+#include "Everyday.h"
 #include "Local.h"
 
 #include <algorithm>
@@ -219,6 +220,38 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     r.m_air = r.m_h;
     r.m_lieAngle = -Tau * 0.25f;   // on their back
     m_riders.push_back( r );
+    if ( vm.m_pillion )
+    {   // The one behind comes off too, a little behind and to the other side.
+        Rider second = r;
+        second.m_look = pickLook( ctx, m_rngCrash.next() );
+        second.m_look.m_carry = CarryE::NONE;
+        second.m_look.m_umbrella = false;
+        if ( vm.m_shirt2.a ) second.m_look.m_topColor = vm.m_shirt2;
+        second.m_helmeted = vm.m_helmet2.a != 0;
+        second.m_helmet = vm.m_helmet2;
+        if ( second.m_helmeted ) second.m_look.m_head = HeadE::NONE;
+        second.m_look.m_key = hash64( second.m_look.m_key + static_cast<uint64_t>( second.m_look.m_head ) );
+        second.m_s = r.m_s - 0.5;
+        second.m_vs = r.m_vs * 0.75f;
+        second.m_vx = r.m_vx - way * 1.3f;
+        second.m_vh = r.m_vh * 0.8f;
+        m_riders.push_back( second );
+    }
+    // The load off the rack: it tumbles, lies still and is gone with the other pieces.
+    for ( int k = 0; vm.m_load && k < 3; ++k )
+    {
+        Debris d;
+        d.m_s = c.m_s - 0.6;
+        d.m_x = c.m_x;
+        d.m_h = m_rngCrash.range( 0.8f, 1.2f );
+        d.m_vs = before * 0.6f + m_rngCrash.range( -2.0f, 2.0f );
+        d.m_vx = way * m_rngCrash.range( 1.0f, 3.5f );
+        d.m_vh = m_rngCrash.range( 1.0f, 3.0f );
+        d.m_rate = m_rngCrash.range( -9.0f, 9.0f );
+        d.m_kind = static_cast<uint8_t>( 2 + vm.m_load );
+        m_debris.push_back( d );
+    }
+    while ( m_debris.size() > DebrisMax ) m_debris.erase( m_debris.begin() );
 }
 
 void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
@@ -509,7 +542,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
     for ( size_t i = 0; i < models.m_traffic.size() && model < 0; ++i )
     {
         const VehicleModel &vm = models.m_traffic[i];
-        if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature ) continue;
+        if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday ) continue;
         const bool fits = kind == 0   ? vm.m_twoWheeler
                           : kind == 2 ? vm.m_truck && vm.m_fleets == 0
                                       : !vm.m_truck && vm.m_fleets == 0 && vm.m_length > 4.3f && vm.m_length < 4.8f;
@@ -842,7 +875,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         for ( size_t i = 0; i < models.m_traffic.size(); ++i )
         {
             const VehicleModel &vm = models.m_traffic[i];
-            if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature ) continue;
+            if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday ) continue;
             if ( vm.m_fleets != 0 && vm.m_pace < 0.5f && !vm.m_truck && vm.m_where != 1 )
                 tractors.push_back( static_cast<int>( i ) );
             if ( vm.m_fleets == 0 )
@@ -859,8 +892,22 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         auto pick = [&]( const std::vector<int> &from )
         { return from[static_cast<size_t>( rng.rangeInt( 0, static_cast<int>( from.size() ) - 1 ) )]; };
-        const bool truck = rng.chance( 0.14f );
-        int        model = !local.empty() && rng.chance( 0.38f ) ? pick( local ) : truck ? pick( trucks ) : pick( cars );
+        // What the region's streets look like (data/traffic.txt): its lorries, its own models, its everyday cars.
+        const EverydayData &everyday = everydayData();
+        const EverydayMix  *mix = spawnPlace.m_country && !models.m_everydayModel.empty()
+                                      ? everydayMix( everyday, spawnPlace.m_country,
+                                                     countryInfo( spawnPlace.m_country ).m_fleet )
+                                      : nullptr;
+        const bool truck = rng.chance( mix ? mix->m_trucks * 0.01f : 0.14f );
+        int        model = !local.empty() && rng.chance( mix ? mix->m_local * 0.01f : 0.38f ) ? pick( local )
+                           : truck                                                          ? pick( trucks )
+                                                                                             : pick( cars );
+        if ( mix && !truck && ( local.empty() || std::find( local.begin(), local.end(), model ) == local.end() ) )
+        {
+            const auto [body, paint] = pickEveryday( *mix, rng );
+            const int own = models.m_everydayModel[static_cast<size_t>( body )][static_cast<size_t>( paint )];
+            if ( own >= 0 ) model = own;
+        }
         // The country's way of driving: tractors on its country roads, road trains in the outback, swarms of scooters.
         if ( ( styles & StyleTractors ) && !city && !tractors.empty() && rng.chance( 0.12f ) ) model = pick( tractors );
         if ( ( styles & StyleRoadTrains ) && !city && roadTrain >= 0 && rng.chance( 0.2f ) ) model = roadTrain;
@@ -912,6 +959,12 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         c.m_chaos = ( styles & StyleChaos ) != 0;
         c.m_weave = m_rng.range( 0.0f, Tau );
         const float laneHalf = seg.m_halfWidth / static_cast<float>( seg.m_lanes ) - vm.m_width * 0.5f - 0.1f;
+        if ( vm.m_group && swarm == 0 )
+        {   // Touring friends ride a few together, and take the room of as many single ones.
+            swarm = m_rng.rangeInt( 2, 3 );
+            m_spawnS += static_cast<double>( lerpf( 200.0f, 60.0f, std::min( 1.0f, density / 1.8f ) ) *
+                                             static_cast<float>( swarm - 1 ) * m_spawnThin );
+        }
         for ( int k = 0; k < std::max( 1, swarm ); ++k )
         {
             TrafficCar b = c;

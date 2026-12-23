@@ -1,0 +1,119 @@
+/**
+ * @file Everyday.h
+ * @brief The everyday cars of the regions: their bodies, and data/traffic.txt which says what is common where.
+ * @author Rene Weller
+ */
+#pragma once
+
+#include "Biome.h"
+#include "CarBody.h"
+#include "MeshBuilder.h"
+
+#include <raylib.h>
+
+#include <cstddef>
+#include <string>
+#include <vector>
+
+namespace sunstreak
+{
+
+class Rng;
+
+/** @brief The bodies of everyday cars. */
+enum class BodyE
+{
+    HATCH,       ///< a small or middle hatchback
+    SALOON,      ///< a saloon
+    ESTATE,      ///< an estate
+    SUV,         ///< an off-roader, high and square-tailed
+    MPV,         ///< a people carrier, one box
+    KEICAR,      ///< a small boxy city car
+    KEIVAN,      ///< a boxy little van
+    COUPE,       ///< a low two-door
+    OLDSALOON,   ///< an older angular saloon
+    PICKUP,      ///< a big pickup with an open bed
+    FULLSIZE,    ///< a long, wide saloon
+    FLATBED,     ///< a small lorry with a low-sided open bed
+    VAN,         ///< a closed van
+    COUNT        ///< number of bodies
+};
+
+/** @brief A paint of the traffic: the body and the roof (the same where it is one colour). */
+struct EverydayPaint
+{
+    std::string m_name;   ///< as data/traffic.txt writes it
+    Color       m_body{};   ///< the body
+    Color       m_roof{};   ///< the roof and the pillars
+};
+
+/** @brief What is common in a fleet or a country. */
+struct EverydayMix
+{
+    std::vector<float>                  m_bodies;       ///< a weight per BodyE
+    std::vector<std::pair<int, float>>  m_paints;       ///< paint (everydayPaints()) and its weight
+    float                               m_trucks = 14.0f;   ///< per cent of lorries
+    float                               m_local = 38.0f;    ///< per cent of the fleet's own models (Traffic.cpp)
+};
+
+/** @brief The whole of data/traffic.txt. */
+struct EverydayData
+{
+    std::vector<EverydayPaint>                       m_paints;   ///< the paints
+    std::vector<std::pair<std::string, EverydayMix>> m_mixes;    ///< scope (fleet:NAME or country:NAME) and its mix
+    int                                              m_errors = 0;   ///< lines that did not read
+};
+
+/**
+ * @brief A body's name in data/traffic.txt.
+ * @param[in] body  the body
+ * @return its name
+ */
+const char *bodyName( BodyE body );
+
+/**
+ * @brief Reads data/traffic.txt's lines.
+ * @param[in] text  the file
+ * @return what it says, and how many lines did not read
+ */
+EverydayData parseEveryday( const std::string &text );
+
+/**
+ * @brief data/traffic.txt, read once and again after the data was reloaded.
+ * @return the data
+ */
+const EverydayData &everydayData();
+
+/**
+ * @brief The mix of a place: the country's line, else its fleet's.
+ * @param[in] data     the data
+ * @param[in] country  the country's name (nullptr: a place off the map)
+ * @param[in] fleet    its fleet
+ * @return the mix, or nullptr where nothing is said (today's mix stays)
+ */
+const EverydayMix *everydayMix( const EverydayData &data, const char *country, FleetE fleet );
+
+/**
+ * @brief Every body in every paint some line asks for: the models to build.
+ * @param[in] data  the data
+ * @return (body, paint) pairs, each once
+ */
+std::vector<std::pair<BodyE, int>> everydayCombos( const EverydayData &data );
+
+/**
+ * @brief Draws one car of a mix.
+ * @param[in]     mix  the mix
+ * @param[in,out] rng  the draw
+ * @return body and paint
+ */
+std::pair<BodyE, int> pickEveryday( const EverydayMix &mix, Rng &rng );
+
+/**
+ * @brief Builds a body in the key colours: keyA() the body, keyB() the roof.
+ * @param[out] mb      where the triangles go (facing +z, centred, wheels on y = 0)
+ * @param[in]  body    which
+ * @param[in]  detail  how finely (NEAR or FAR)
+ */
+void buildEveryday( MeshBuilder &mb, BodyE body, CarDetailE detail );
+
+}   // namespace sunstreak

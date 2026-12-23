@@ -13,6 +13,7 @@
 #include "Games.h"
 #include "Data.h"
 #include "Drives.h"
+#include "Everyday.h"
 #include "Game.h"
 #include "Hero.h"
 #include "Life.h"
@@ -1241,6 +1242,44 @@ int main()
             check( capped && countries.size() >= 60 && fleets.size() == static_cast<size_t>( FleetE::COUNT ),
                    "countries have vehicles of their own, never more than 35 per cent" );
 
+            {   // Each country's own share in towns: which have little or nothing (the everyday mix carries those).
+                std::map<std::string, float> town;
+                for ( int i = 0; i < biomeCount(); ++i )
+                {
+                    const BiomeDef &d = biomeDef( static_cast<BiomeE>( i ) );
+                    if ( !d.m_country ) continue;
+                    DrivePlace place = drivePlace( d, static_cast<BiomeE>( i ), true );
+                    place.m_town = true;
+                    float sum = 0.0f;
+                    for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
+                    town[d.m_country] = std::max( town[d.m_country], sum );
+                }
+                for ( int c = 0; c < countryTableSize(); ++c )
+                {
+                    const char *name = countryAt( c ).m_name;
+                    if ( !town.count( name ) )
+                    {
+                        DrivePlace place;
+                        place.m_country = name;
+                        place.m_fleet = fleetName( countryAt( c ).m_fleet );
+                        place.m_town = true;
+                        float sum = 0.0f;
+                        for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
+                        town[name] = sum;
+                    }
+                }
+                std::string none, little;
+                int         nones = 0, littles = 0;
+                for ( const auto &[name, sum] : town )
+                    if ( sum <= 0.0f )
+                        none += name + ", ", ++nones;
+                    else if ( sum < 8.0f )
+                        little += name + " " + std::to_string( static_cast<int>( sum ) ) + ", ", ++littles;
+                std::printf( "      of %zu countries %d have no vehicle of their own in towns: %s\n", town.size(), nones,
+                             none.c_str() );
+                std::printf( "      %d have below 8 per cent: %s\n", littles, little.c_str() );
+            }
+
             // The shares come out right over many draws.
             Models models;   // no meshes: one model a shape, numbered as the shapes
             for ( size_t i = 0; i < driving.size(); ++i ) models.m_signatureModel.push_back( { static_cast<int>( i ) } );
@@ -1269,6 +1308,97 @@ int main()
             }
             right = right && std::abs( 100.0f * static_cast<float>( none ) / Draws - ( 100.0f - sum ) ) < 0.5f;
             check( right && sum >= 15.0f, "India's towns get their own vehicles by their shares" );
+        }
+        {   // The everyday cars of the regions (data/traffic.txt).
+            const EverydayData &data = everydayData();
+            check( data.m_errors == 0 && data.m_paints.size() > 15 && data.m_mixes.size() > 40,
+                   "data/traffic.txt reads without errors" );
+            const EverydayData broken = parseEveryday(
+                "paint a FFFFFF\npaint b FFF\nmix fleet:EUROPE | hatch:1 | a:1\nmix fleet:MARS | hatch:1 | a:1\n"
+                "mix fleet:EUROPE | boat:1 | a:1\nmix fleet:EUROPE | hatch:1 | c:1\nmix fleet:EUROPE | hatch:0 | a:1\n"
+                "mix fleet:EUROPE | hatch:1 | a:1 | trucks x\nnonsense\n" );
+            check( broken.m_errors == 7 && broken.m_mixes.size() == 1, "broken lines of the traffic data are refused" );
+            bool mixed = true;
+            for ( int c = 0; c < countryTableSize(); ++c )
+            {
+                const EverydayMix *mix = everydayMix( data, countryAt( c ).m_name, countryAt( c ).m_fleet );
+                float              sum = 0.0f;
+                if ( mix )
+                    for ( float w : mix->m_bodies ) sum += w;
+                mixed = mixed && sum > 0.0f && !mix->m_paints.empty();
+            }
+            check( mixed, "every country has a mix of everyday cars" );
+
+            const EverydayMix *japan = everydayMix( data, "JAPAN", FleetE::EAST_ASIA );
+            std::vector<int>   drawn( static_cast<size_t>( BodyE::COUNT ), 0 );
+            Rng                rng( 11 );
+            constexpr int      Draws = 100000;
+            for ( int k = 0; k < Draws && japan; ++k ) ++drawn[static_cast<size_t>( pickEveryday( *japan, rng ).first )];
+            float total = 0.0f;
+            for ( float w : japan->m_bodies ) total += w;
+            bool right = japan != nullptr;
+            for ( size_t b = 0; b < drawn.size(); ++b )
+                right = right && std::abs( static_cast<float>( drawn[b] ) / Draws - japan->m_bodies[b] / total ) < 0.01f;
+            check( right, "the everyday bodies come out by their weights" );
+
+            bool fits = true;
+            for ( int b = 0; b < static_cast<int>( BodyE::COUNT ); ++b )
+            {
+                MeshBuilder near, far;
+                buildEveryday( near, static_cast<BodyE>( b ), CarDetailE::NEAR );
+                buildEveryday( far, static_cast<BodyE>( b ), CarDetailE::FAR );
+                Vector3 lo{ 1e9f, 1e9f, 1e9f }, hi{ -1e9f, -1e9f, -1e9f };
+                float   wide = 0.0f;
+                const auto &v = near.positions();
+                for ( size_t i = 0; i + 2 < v.size(); i += 3 )
+                {
+                    lo = Vector3Min( lo, { v[i], v[i + 1], v[i + 2] } );
+                    hi = Vector3Max( hi, { v[i], v[i + 1], v[i + 2] } );
+                    if ( v[i + 1] < 0.9f ) wide = std::max( wide, std::abs( v[i] ) );
+                }
+                const size_t tn = near.triangleCount(), tf = far.triangleCount();
+                const int    wheels = near.tagWheels();
+                std::printf( "      %-10s near %4zu far %3zu  %.2f x %.2f  wheels %d low %.2f\n",
+                             bodyName( static_cast<BodyE>( b ) ), tn, tf, static_cast<double>( hi.z - lo.z ),
+                             static_cast<double>( 2.0f * wide ), wheels, static_cast<double>( lo.y ) );
+                fits = fits && tn <= 3700 && tf <= 600 && hi.z - lo.z >= 1.6f && hi.z - lo.z <= 20.0f &&
+                       2.0f * wide >= 0.6f && 2.0f * wide <= 2.65f && wheels == 4 && lo.y > -0.04f && lo.y < 0.06f;
+            }
+            check( fits, "every everyday body stands on four wheels, in size and triangles" );
+        }
+        {   // Two on a two-wheeler with a load: both come off in a crash, the load tumbles and lies still.
+            Models models;
+            models.m_traffic.resize( 1 );
+            models.m_traffic[0].m_length = 1.9f;
+            models.m_traffic[0].m_width = 0.8f;
+            models.m_traffic[0].m_twoWheeler = true;
+            models.m_traffic[0].m_pillion = true;
+            models.m_traffic[0].m_load = 1;
+            TrackParams p;
+            p.m_biome = biomeId( "ROUTE_66" );
+            Track road( 5, p );
+            road.generateTo( 4000.0 );
+            PlayerCar me;
+            me.reset( carSpec( 0 ), StartLine, 0.0f, road );
+            me.m_speed = 37.0f;
+            Traffic traffic;
+            traffic.reset( 7, me.m_s );
+            traffic.m_density = 0.0f;
+            traffic.crashNow( 0, me, road, models );
+            size_t riders = 0, fallen = 0, load = 0;
+            for ( int k = 0; k < 60 * 3; ++k )
+            {
+                TrafficEvents ev;
+                traffic.update( 1.0f / 60.0f, road, me, models, ev );
+                me.m_s += static_cast<double>( me.m_speed ) / 60.0;
+                size_t down = 0, boxes = 0;
+                for ( const TrafficCar &c : traffic.m_cars ) down += c.m_down ? 1 : 0;
+                for ( const Debris &d : traffic.m_debris ) boxes += d.m_kind == 3 ? 1 : 0;
+                fallen = std::max( fallen, down );
+                load = std::max( load, boxes );
+                riders = std::max( riders, traffic.m_riders.size() );
+            }
+            check( fallen > 0 && riders == 2 * fallen && load > 0, "a pair in a crash gives two riders, and the load flies off" );
         }
         {   // The police: traps in some stages; too fast past one, a chase that ends caught when the car stops, escaped when it runs.
             Models models;   // no meshes: only which patrol car a place has
@@ -2204,6 +2334,7 @@ int main()
                 { "DRIVE_E_TRICYCLE", "three wheels, one headlamp in the middle" },
                 { "DRIVE_FARM_TRICYCLE", "three wheels, one headlamp in the middle" },
                 { "DRIVE_SIDECAR", "the body is the sidecar, the motorbike carries the lamps" },
+                { "DRIVE_MOTOTAXI", "the body is the rear seat, the motorbike carries the lamp" },
             };
             // These are open in front: lamps, no windscreen.
             const std::pair<const char *, const char *> open[] = {

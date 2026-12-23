@@ -59,7 +59,7 @@ shape DALLAH_MONUMENT
     fronds 3 6 3 12 2.4 0.5 5A7A4A
 
 shape DESERT_PICKUP
-    drives 6 city
+    drives 9 city
     drives 14 country
     home SAUDI ARABIA, UAE, OMAN, QATAR, KUWAIT, JORDAN, YEMEN, SUDAN, LIBYA, MAURITANIA | 0.006 2 25 | arid
     # A white pickup in the desert: a big square truck with a water tank and a goat tethered in the bed, dust on its flanks.

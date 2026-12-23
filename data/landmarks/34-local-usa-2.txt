@@ -877,7 +877,8 @@ shape LOWRIDER
     # A lowrider parked on the boulevard: a long old sedan in candy-flake paint, chrome wire wheels, sitting low.
     vehicle
     car 0 0 0 0 classic A
-    box 0 0.5 0 0.99 0.02 2.325 E8E8E8 shiny
+    mirrorx
+    box 0.9 0.55 0 0.008 0.022 1.0 E8E8E8 shiny
 
 shape BIG_RIG
     home USA, CANADA | 0.004 6 40 | pastel

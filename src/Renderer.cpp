@@ -983,7 +983,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             p.m_pos.m_y += static_cast<double>( p.m_up.y * d.m_h );
             p.m_pos.m_z += static_cast<double>( p.m_up.z * d.m_h );
             const float tumble = d.m_h > 0.06f ? d.m_angle : 0.0f;
-            DrawMesh( models.m_debris[d.m_kind % 3], m_material,
+            DrawMesh( models.m_debris[d.m_kind % models.m_debris.size()], m_material,
                       MatrixMultiply( MatrixRotateX( tumble ), poseMatrix( p, origin ) ) );
         }
         drawMany( models.m_cone, obstacles[0] );

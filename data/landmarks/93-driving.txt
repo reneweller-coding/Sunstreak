@@ -12,7 +12,7 @@ shape DRIVE_DANFO
     drives 24 city pace 0.85 in NIGERIA:LAGOS
     # The yellow minibus of Lagos with its two black stripes.
     vehicle
-    coach 0.98 5.2 2.2 0.5 0.36 F2C21E F2C21E 1E1E1E
+    coach 0.98 5.2 2.2 0.5 0.36 F2C21E F2C21E 1E1E1E old
     mirrorx
     box 0.996 0.76 -0.2 0.006 0.05 2.0 1E1E1E
     box 0 2.28 -0.4 0.6 0.08 1.4 6A5A48
@@ -23,7 +23,7 @@ shape DRIVE_MATATU
     drives 10 country pace 0.95
     # A matatu: black paint under loud panels, a rack and a long light bar.
     vehicle
-    coach 1.0 5.4 2.3 0 0.37 1E1E2A 1E1E2A F2E81E
+    coach 1.0 5.4 2.3 0 0.37 1E1E2A 1E1E2A F2E81E slope
     mirrorx
     box 1.016 0.86 -0.9 0.006 0.22 0.9 E83AC8
     mirrorx
@@ -37,7 +37,7 @@ shape DRIVE_MINIBUS_TAXI
     drives 9 country
     # A white shared taxi minibus with a short nose.
     vehicle
-    coach 0.96 5.1 2.15 0.55 0.36 F2F2EE F2F2EE 2A8A4A
+    coach 0.96 5.1 2.15 0.55 0.36 F2F2EE F2F2EE 2A8A4A slope
     mirrorx
     box 0.976 0.74 -0.3 0.006 0.03 2.0 C82A2A
 
@@ -47,7 +47,7 @@ shape DRIVE_CAR_RAPIDE
     drives 4 country pace 0.8
     # Dakar's car rapide: blue and yellow, painted with eyes and stripes.
     vehicle
-    coach 1.0 5.6 2.35 0.7 0.38 2A6AC8 F2C21E F2C21E
+    coach 1.0 5.6 2.35 0.7 0.38 2A6AC8 F2C21E F2C21E old
     mirrorx
     box 1.016 0.7 -0.3 0.006 0.12 2.0 F2C21E
     repeat 4 0 0 1.1
@@ -57,16 +57,15 @@ shape DRIVE_CAR_RAPIDE
     blob 0.1 2.55 -0.9 0.5 0.18 0.6 8A5A3A 0.5
 
 shape DRIVE_TAXI_BROUSSE
-    home MADAGASCAR, SENEGAL, MALI, BURKINA FASO, NIGER, GUINEA, CAMEROON, CHAD, MAURITANIA, BENIN, TOGO
+    home MADAGASCAR, SENEGAL, MALI, BURKINA FASO, NIGER, GUINEA, CAMEROON, CHAD, MAURITANIA, BENIN, TOGO, IVORY COAST, CONGO, GABON, CENTRAL AFRICAN REPUBLIC, GUINEA-BISSAU, SOUTH SUDAN, COMOROS, DJIBOUTI, ERITREA, SOMALIA, EQUATORIAL GUINEA
     drives 7 city pace 0.85
     drives 11 country pace 0.85
     # A bush taxi minibus under a heap of luggage and jerry cans.
     vehicle
-    coach 0.98 5.4 2.25 0.6 0.37 C8C0A8 C8C0A8 8A3A2A
+    coach 0.98 5.4 2.25 0.6 0.37 C8C0A8 C8C0A8 8A3A2A high
     box 0 2.31 -0.6 0.85 0.04 1.7 3A3A3A
     blob 0.25 2.6 -1.4 0.5 0.3 0.7 8A5A3A 0.5
     blob -0.3 2.55 0.0 0.45 0.25 0.6 2A6AC8 0.5
-    blob 0.2 2.55 0.8 0.35 0.3 0.4 C8B060 0.4
 
 shape DRIVE_CANDONGUEIRO
     home ANGOLA
@@ -74,7 +73,7 @@ shape DRIVE_CANDONGUEIRO
     drives 9 country
     # Luanda's blue and white shared minibus.
     vehicle
-    coach 0.95 4.8 2.15 0.35 0.36 2A6AC8 F2F2F2 F2F2F2
+    coach 0.95 4.8 2.15 0.35 0.36 2A6AC8 F2F2F2 F2F2F2 high
 
 shape DRIVE_CITY_MICROBUS
     home MEXICO
@@ -82,7 +81,7 @@ shape DRIVE_CITY_MICROBUS
     drives 14 city pace 0.85 in MEXICO:MEXICO CITY, MEXICO:MEXICO STATE, MEXICO:PUEBLA, MEXICO:JALISCO, MEXICO:NUEVO LEON
     # A pesero: white over green, the route board lit above the windscreen.
     vehicle
-    coach 1.02 6.2 2.6 0.7 0.42 F2F2EE F2F2EE 3A9A4A
+    coach 1.02 6.2 2.6 0.7 0.42 F2F2EE F2F2EE 3A9A4A slope
     mirrorx
     box 1.036 0.78 -0.3 0.006 0.14 2.3 3A9A4A
     box 0 2.46 3.11 0.55 0.08 0.01 F2D040 glow
@@ -93,7 +92,7 @@ shape DRIVE_KOMBI
     drives 5 country pace 0.85
     # An old round kombi van, two-tone.
     vehicle
-    coach 0.86 4.3 1.95 0 0.33 2A6AC8 F2F2EE F2F2EE
+    coach 0.86 4.3 1.95 0 0.33 2A6AC8 F2F2EE F2F2EE old
     blob 0 0.95 2.16 0.22 0.22 0.02 F2F2EE
 
 shape DRIVE_COLECTIVO
@@ -102,7 +101,7 @@ shape DRIVE_COLECTIVO
     drives 11 city truck pace 0.8 in ARGENTINA:BUENOS AIRES CITY, ARGENTINA:BUENOS AIRES, ARGENTINA:CORDOBA, ARGENTINA:SANTA FE
     # A colectivo with the painted scrolls of fileteado along its sides.
     vehicle
-    coach 1.2 9.6 3.0 0 0.5 C82A2A E8E0C8 2A8A4A
+    coach 1.2 9.6 3.0 0 0.5 C82A2A E8E0C8 2A8A4A old
     mirrorx
     box 1.216 1.1 0.0 0.006 0.05 4.4 F2C21E
     mirrorx
@@ -117,7 +116,7 @@ shape DRIVE_DIABLO_ROJO
     drives 3 country truck pace 0.85
     # A diablo rojo: an old school bus painted red and yellow and blue all over, chrome stacks behind.
     vehicle
-    coach 1.2 10.4 3.0 1.3 0.5 E8C02A C83A2A 2A6AC8
+    coach 1.2 10.4 3.0 1.3 0.5 E8C02A C83A2A 2A6AC8 old
     mirrorx
     box 1.216 0.95 -2.2 0.006 0.3 1.6 E83A3A
     mirrorx
@@ -136,7 +135,7 @@ shape DRIVE_CHIVA
     drives 7 country truck pace 0.6
     # A chiva: the painted wooden bus of the mountains, its roof loaded.
     vehicle
-    coach 1.18 7.8 2.9 1.2 0.48 C82A2A F2C21E 2A6AC8
+    coach 1.18 7.8 2.9 1.2 0.48 C82A2A F2C21E 2A6AC8 old
     mirrorx
     box 1.196 1.25 -0.8 0.006 0.1 2.8 F2C21E
     mirrorx
@@ -164,7 +163,7 @@ shape DRIVE_TAP_TAP
     drives 14 country pace 0.75
     # A tap-tap: a pickup-nosed bus painted in every colour, a roof rack on top.
     vehicle
-    coach 1.02 5.6 2.6 0.9 0.4 E83A3A F2C21E 2A8A4A
+    coach 1.02 5.6 2.6 0.9 0.4 E83A3A F2C21E 2A8A4A old
     mirrorx
     box 1.036 0.82 -0.6 0.006 0.14 1.5 2A6AC8
     mirrorx
@@ -174,12 +173,12 @@ shape DRIVE_TAP_TAP
     box 0 2.5 1.92 0.7 0.1 0.01 F2F2F2
 
 shape DRIVE_CARIBBEAN_MINIBUS
-    home DOMINICA, SAINT LUCIA, SAINT VINCENT, GRENADA, ANTIGUA AND BARBUDA, SAINT KITTS AND NEVIS, BARBADOS, BAHAMAS, TRINIDAD AND TOBAGO
+    home DOMINICA, SAINT LUCIA, SAINT VINCENT, GRENADA, ANTIGUA AND BARBUDA, SAINT KITTS AND NEVIS, BARBADOS, BAHAMAS, TRINIDAD AND TOBAGO, JAMAICA, GUYANA, SURINAME, BELIZE, DOMINICAN REPUBLIC
     drives 18 city
     drives 9 country
     # A white island minibus with bright stripes and a name board over the windscreen.
     vehicle
-    coach 0.93 4.8 2.2 0.4 0.36 F2F2F2 F2F2F2 3A6AE8
+    coach 0.93 4.8 2.2 0.4 0.36 F2F2F2 F2F2F2 3A6AE8 high
     mirrorx
     box 0.946 0.72 -0.2 0.006 0.04 1.8 E8C02A
     box 0 2.06 2.02 0.6 0.08 0.01 E83A3A
@@ -190,16 +189,16 @@ shape DRIVE_DOLMUS
     drives 5 country pace 0.9
     # A dolmus: cream with a yellow waist, the destination in the windscreen.
     vehicle
-    coach 1.0 5.6 2.4 0.7 0.38 E8C02A F2F2EE F2F2EE
+    coach 1.0 5.6 2.4 0.7 0.38 E8C02A F2F2EE F2F2EE slope
     box 0 2.26 2.11 0.4 0.08 0.01 F2F2F2 lit
 
 shape DRIVE_MARSHRUTKA
-    home RUSSIA, UKRAINE, BELARUS, KAZAKHSTAN, KYRGYZSTAN, UZBEKISTAN, GEORGIA, ARMENIA, MOLDOVA, TAJIKISTAN
+    home RUSSIA, UKRAINE, BELARUS, KAZAKHSTAN, KYRGYZSTAN, UZBEKISTAN, GEORGIA, ARMENIA, MOLDOVA, TAJIKISTAN, LITHUANIA, LATVIA, ESTONIA, ROMANIA
     drives 11 city
     drives 5 country
     # A marshrutka: a yellow route minibus with its number board.
     vehicle
-    coach 0.98 5.4 2.4 0.7 0.37 F2D21E F2D21E 8A8A8A
+    coach 0.98 5.4 2.4 0.7 0.37 F2D21E F2D21E 8A8A8A slope
     box -0.5 1.72 2.02 0.16 0.12 0.01 F2F2F2 lit
 
 shape DRIVE_LOAF_VAN
@@ -208,7 +207,7 @@ shape DRIVE_LOAF_VAN
     drives 6 country pace 0.85
     # A loaf-shaped four-wheel-drive van, grey-green.
     vehicle
-    coach 0.94 4.4 2.15 0 0.4 6A7A6A D8D8D0 6A7A6A
+    coach 0.94 4.4 2.15 0 0.4 6A7A6A D8D8D0 6A7A6A old
     mirrorx
     blob 0.55 0.95 2.21 0.13 0.13 0.02 F2F2DA
 
@@ -218,7 +217,7 @@ shape DRIVE_SOVIET_BUS
     drives 3 country truck pace 0.75
     # A small old cream bus with a yellow skirt.
     vehicle
-    coach 1.15 7.0 2.9 0 0.48 E8B020 F2E8B0 F2E8B0
+    coach 1.15 7.0 2.9 0 0.48 E8B020 F2E8B0 F2E8B0 old
 
 shape DRIVE_TROLLEYBUS
     home RUSSIA, UKRAINE, BELARUS, MOLDOVA, KYRGYZSTAN, ARMENIA, BULGARIA, SERBIA, NORTH KOREA
@@ -247,7 +246,7 @@ shape DRIVE_MALTESE_BUS
     drives 5 country truck pace 0.75
     # An old Maltese bus: yellow with an orange waist and a white roof, its long nose chromed.
     vehicle
-    coach 1.18 8.4 2.9 1.2 0.47 F2C21E F2F2EE E86A1A
+    coach 1.18 8.4 2.9 1.2 0.47 F2C21E F2F2EE E86A1A old
     mirrorx
     box 1.196 0.98 -0.6 0.006 0.08 3.2 E86A1A
     box 0 0.95 4.21 0.5 0.28 0.012 C8C8C8 shiny
@@ -258,7 +257,7 @@ shape DRIVE_POSTBUS
     drives 5 country truck pace 0.85
     # The yellow postbus of the mountain roads.
     vehicle
-    coach 1.22 11.0 3.1 0 0.5 F2C21E F2F2EE C82A2A
+    coach 1.22 11.0 3.1 0 0.5 F2C21E F2F2EE C82A2A slope
     mirrorx
     box 1.236 0.95 0.0 0.006 0.05 5.0 C82A2A
 
@@ -278,7 +277,7 @@ shape DRIVE_ANGKOT
     drives 7 country pace 0.8
     # An angkot: a small bright minivan, its side door open in the heat.
     vehicle
-    coach 0.82 4.0 1.95 0.45 0.31 2A6AC8 F2C21E F2C21E
+    coach 0.82 4.0 1.95 0.45 0.31 2A6AC8 F2C21E F2C21E high
     mirrorx
     box 0.836 0.66 -0.1 0.006 0.04 1.4 F2F2F2
     box 0 2.02 -0.3 0.5 0.06 0.5 F2F2F2 lit
@@ -289,7 +288,7 @@ shape DRIVE_HK_MINIBUS
     drives 8 country
     # A Hong Kong light bus, cream with a green roof.
     vehicle
-    coach 0.96 6.0 2.5 0.5 0.36 F2EEDA 2A8A4A F2EEDA
+    coach 0.96 6.0 2.5 0.5 0.36 F2EEDA 2A8A4A F2EEDA high
     box 0 2.34 2.99 0.35 0.09 0.01 F2F2F2 lit
 
 shape DRIVE_MICROLET
@@ -298,7 +297,7 @@ shape DRIVE_MICROLET
     drives 8 country
     # Dili's little pink minibus.
     vehicle
-    coach 0.8 3.9 1.95 0.3 0.31 C83AA8 C83AA8 3AE8E8
+    coach 0.8 3.9 1.95 0.3 0.31 C83AA8 C83AA8 3AE8E8 high
     mirrorx
     box 0.816 0.68 0.0 0.006 0.07 1.4 3AE8E8
 
@@ -308,7 +307,7 @@ shape DRIVE_SAMOA_BUS
     drives 12 country truck pace 0.7
     # A wooden-bodied island bus, painted bright, its windows open.
     vehicle
-    coach 1.18 8.2 2.9 1.2 0.47 E8C02A F2F2F2 C82A2A
+    coach 1.18 8.2 2.9 1.2 0.47 E8C02A F2F2F2 C82A2A old
     mirrorx
     box 1.196 1.0 -0.6 0.006 0.08 3.0 2A6AC8
     box 0 2.96 -0.6 1.1 0.04 3.0 2A8A4A
@@ -438,25 +437,26 @@ shape DRIVE_PHIL_TRICYCLE
     motorbike 0 0 0 0 2A2A2A
 
 shape DRIVE_VESPA
-    home ITALY, MALTA, SAN MARINO
+    home ITALY, MALTA, SAN MARINO, FRANCE, SPAIN
     drives 6 city two-wheeler pace 0.75 paint 7AB8A8,C83A2A,E8E0C8
     drives 2 country two-wheeler pace 0.75
+    drives 3 city two-wheeler pace 0.75 in FRANCE, SPAIN
     # A round old scooter with its rider.
     vehicle
     person 0 0 -0.05 90 ride man seat 0.65 top shirt D8D0C0 bottom trousers 4A4A6A helmet E8E0C8 hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
     scooter 0 0 0 0 A
 
 shape DRIVE_DELIVERY
-    home CHINA, TAIWAN
+    home CHINA, TAIWAN, INDONESIA, THAILAND, VIETNAM, INDIA
     drives 7 city two-wheeler pace 0.65
     # A delivery rider in yellow with the box on the rack.
     vehicle
-    box 0 1.04 -0.78 0.25 0.24 0.22 F2C21E
+    load box 0 0.82 -0.74
     person 0 0 -0.05 90 ride man seat 0.65 top shirt F2C21E bottom trousers 2A2A2A helmet F2C21E hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
     scooter 0 0 0 0 3A3A3A
 
 shape DRIVE_BODA
-    home UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, TOGO, BENIN, CAMEROON, DR CONGO, MALAWI, ZAMBIA
+    home UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, TOGO, BENIN, CAMEROON, DR CONGO, MALAWI, ZAMBIA, SOUTH SUDAN, CONGO, CENTRAL AFRICAN REPUBLIC
     drives 7 city two-wheeler pace 0.75 paint C82A2A,2A5AA8,2A2A2A
     drives 4 country two-wheeler pace 0.75
     drives 14 city two-wheeler pace 0.75 in UGANDA, RWANDA
@@ -616,3 +616,117 @@ shape DRIVE_PMV
     tyre 0.95 0.45 2.3 0.45 0.28
     mirrorx
     tyre 0.95 0.45 -2.3 0.45 0.28
+
+shape DRIVE_SCOOTER_PAIR
+    home VIETNAM, INDONESIA, THAILAND, CAMBODIA, LAOS, INDIA, PAKISTAN, BANGLADESH
+    drives 5 city two-wheeler pace 0.65 paint C82A2A,2A5AA8,E8E8E4
+    drives 2 country two-wheeler pace 0.65
+    # Two on a scooter.
+    vehicle
+    person 0 0 0.02 90 ride man seat 0.65 top shirt 5A8AA8 bottom trousers 2A2A2A helmet E8E8E4 hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
+    person 0 0 -0.42 90 ride woman seat 0.72 top shirt C86A80 bottom trousers 3A3A5A helmet C82A2A hand 0.14 1.02 -0.06 hand -0.14 1.02 -0.06
+    scooter 0 0 0 0 A
+
+shape DRIVE_SCOOTER_BASKETS
+    home VIETNAM, LAOS, CAMBODIA
+    drives 4 city two-wheeler pace 0.55
+    drives 3 country two-wheeler pace 0.55
+    # Greens to market in a basket on the rack.
+    vehicle
+    person 0 0 -0.02 90 ride woman seat 0.65 top shirt 6A7A4A bottom trousers 2A2A2A helmet C8B878 hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
+    load basket 0 0.82 -0.68
+    scooter 0 0 0 0 3A5A4A
+
+shape DRIVE_SCOOTER_FLOWERS
+    home VIETNAM, INDONESIA:BALI
+    drives 2 city two-wheeler pace 0.55
+    # The flower seller's scooter.
+    vehicle
+    person 0 0 -0.02 90 ride woman seat 0.65 top shirt C87890 bottom trousers 2A2A2A helmet E8E0D0 hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
+    load flowers 0 0.82 -0.68
+    scooter 0 0 0 0 8AB0A0
+
+shape DRIVE_SCOOTER_CRATES
+    home INDONESIA, THAILAND, VIETNAM, CAMBODIA, MYANMAR
+    drives 3 city two-wheeler pace 0.55
+    drives 2 country two-wheeler pace 0.55
+    # Crates stacked behind the rider.
+    vehicle
+    person 0 0 -0.02 90 ride man seat 0.65 top shirt 3A4A6A bottom trousers 2A2A2A helmet 3A3A3A hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
+    load crate 0 0.82 -0.68
+    scooter 0 0 0 0 2A2A2A
+
+shape DRIVE_BODA_PILLION
+    home UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, TOGO, BENIN, CAMEROON, DR CONGO
+    drives 4 city two-wheeler pace 0.7 paint C82A2A,2A5AA8,2A2A2A
+    drives 2 country two-wheeler pace 0.7
+    drives 8 city two-wheeler pace 0.7 in UGANDA, RWANDA, BENIN, TOGO
+    # A motorcycle taxi with its fare.
+    vehicle
+    person 0 0 -0.02 90 ride man seat 0.8 top shirt F2C21E bottom trousers 3A3A4A helmet C82A2A hand 0.2 1.03 0.42 hand -0.2 1.03 0.42
+    person 0 0 -0.42 90 ride woman seat 0.84 top shirt 2A8A6A bottom trousers 3A3A5A hand 0.14 1.14 -0.06 hand -0.14 1.14 -0.06
+    motorbike 0 0 0 0 A
+
+shape DRIVE_VESPA_PAIR
+    home ITALY, SAN MARINO
+    drives 2 city two-wheeler pace 0.7 paint 7AB8A8,E8E0C8,C83A2A
+    # Two on a round old scooter.
+    vehicle
+    person 0 0 0.02 90 ride man seat 0.65 top shirt E8E0D0 bottom trousers 4A4A6A helmet E8E0C8 hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
+    person 0 0 -0.42 90 ride woman seat 0.72 top shirt C83A2A bottom trousers 3A3A5A helmet F2F2EE hand 0.14 1.02 -0.06 hand -0.14 1.02 -0.06
+    scooter 0 0 0 0 A
+
+shape DRIVE_MOPED
+    home NETHERLANDS, DENMARK
+    drives 7 city two-wheeler pace 0.45 paint 3A6AA8,C8C0A8,8A2A2A
+    # A moped in town, no helmet.
+    vehicle
+    person 0 0 -0.05 90 ride woman seat 0.68 top shirt 5A6A5A bottom trousers 3A3A4A hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
+    scooter 0 0 0 0 A
+
+shape DRIVE_CARGO_BIKE
+    home NETHERLANDS, DENMARK
+    drives 5 city two-wheeler pace 0.3
+    # A cargo bike with its box in front.
+    vehicle
+    box 0 0.62 0.78 0.28 0.2 0.34 2A4A3A
+    box 0 0.84 0.78 0.3 0.022 0.36 8A6A4A
+    person 0 0 -0.2 90 ride man seat 0.9 top shirt C8A030 bottom trousers 3A4A5A hand 0.2 1.02 0.32 hand -0.2 1.02 0.32
+    headlamps 0 0.64 1.13 0.001
+    taillamps 0 0.6 -0.9 0.001
+    bicycle 0 0 -0.1 0 1E1E1E
+    tyre 0.001 0.24 1.15 0.24 0.06
+
+shape DRIVE_TOURER
+    home SWITZERLAND, AUSTRIA, USA, AUSTRALIA, NEW ZEALAND
+    drives 2 country two-wheeler group pace 1.05 paint 8A1E1E,1E2A4A,2A2A2A
+    drives 1 country two-wheeler group pace 1.05 in USA, AUSTRALIA, NEW ZEALAND
+    # A touring motorcycle with its panniers; they ride in company.
+    vehicle
+    mirrorx
+    box 0.24 0.62 -0.6 0.11 0.15 0.24 2A2A2E
+    person 0 0 -0.15 90 ride man seat 0.8 top shirt 2A2A2E bottom trousers 1E1E22 helmet E8E8E4 hand 0.2 1.03 0.42 hand -0.2 1.03 0.42
+    motorbike 0 0 0 0 A
+
+shape DRIVE_MOTOTAXI
+    home PERU, BOLIVIA, ECUADOR, COLOMBIA
+    drives 14 city pace 0.55
+    drives 5 country pace 0.55
+    # A mototaxi: a motorbike that pulls a covered seat for two.
+    vehicle
+    busbody 0 0.62 -0.72 0.68 0.2 0.55 C82A2A
+    box 0 0.92 -1.22 0.62 0.3 0.05 C82A2A
+    box 0 1.95 -0.62 0.72 0.05 0.8 2A5AA8
+    mirrorx
+    tube 0.64 0.8 -1.2 0.64 1.92 -1.2 0.025 4 1E1E1E
+    mirrorx
+    tube 0.62 0.8 -0.2 0.62 1.92 0.1 0.025 4 1E1E1E
+    person 0.3 0.45 -0.9 0 sit woman seat 0.45 top shirt E8C850 bottom skirt 6A2A4A
+    person -0.3 0.45 -0.9 0 sit man seat 0.45 top shirt 5A8A5A bottom trousers 3A3A3A
+    person 0 0 0.3 90 ride man seat 0.8 top shirt E8E8E4 bottom trousers 2A2A2A helmet 2A5AA8 hand 0.2 1.03 0.87 hand -0.2 1.03 0.87
+    headlamps 0 0.94 1.08 0.001
+    taillamps 0 0.7 -1.3 0.5
+    motorbike 0 0 0.45 0 2A2A2E
+    mirrorx
+    tyre 0.72 0.3 -0.75 0.3 0.14
+
