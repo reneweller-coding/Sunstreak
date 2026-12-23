@@ -49,7 +49,7 @@ void crownBlob( MeshBuilder &m, Vector3 centre, Vector3 radius, float shade, uns
                              static_cast<uint64_t>( std::lround( d.y * 97.0f ) + 100 ) * 201u +
                              static_cast<uint64_t>( std::lround( d.z * 97.0f ) + 100 );
         const float lump = hashFloat( seed, key ), k = 0.82f + 0.36f * lump;
-        col = keyA( clampf( shade * ( 0.62f + 0.42f * ( 0.5f + 0.5f * d.y ) ) * ( 0.94f + 0.12f * lump ), 0.05f, 1.0f ) );
+        col = keyA( clampf( shade * ( 0.74f + 0.36f * ( 0.5f + 0.5f * d.y ) ) * ( 0.94f + 0.12f * lump ), 0.05f, 1.0f ) );
         return Vector3{ centre.x + d.x * radius.x * k, centre.y + d.y * radius.y * k, centre.z + d.z * radius.z * k };
     };
     auto face = [&]( Vector3 a, Vector3 b, Vector3 c )
@@ -299,13 +299,13 @@ void bakeWires( const StreetSite &site, uint8_t wires, MeshBuilder &m, std::vect
             };
             arm( 8.7f, 0.7f );
             arm( 7.9f, 0.5f );
-            if ( tidy || h % 3 == 0 )   // a transformer
+            if ( side > 0.0f ? tidy || h % 3 == 0 : tidy )   // a transformer
             {
                 const Vector3 at = Vector3Add( Vector3{ foot.x, foot.y + 6.5f, foot.z }, Vector3Scale( across, side * 0.36f ) );
                 m.cylinder( at, 0.3f, 0.3f, 0.85f, 8, Color{ 150, 156, 160, 255 } );
                 m.cylinder( Vector3{ at.x, at.y + 0.85f, at.z }, 0.1f, 0.06f, 0.16f, 4, Color{ 80, 84, 90, 255 } );
             }
-            if ( tangle || ( !tidy && h % 2 ) )   // coils of spare cable and a knot of loose ends
+            if ( side > 0.0f && ( tangle || ( !tidy && h % 2 ) ) )   // coils of spare cable and a knot of loose ends
                 for ( int c = 0; c < ( tangle ? 2 : 1 ); ++c )
                 {
                     const float   y = 6.0f + 0.7f * static_cast<float>( c ), r = 0.34f + 0.08f * static_cast<float>( ( h >> c ) % 3 );
@@ -329,7 +329,7 @@ void bakeWires( const StreetSite &site, uint8_t wires, MeshBuilder &m, std::vect
     }
     if ( lines )
     {
-        const int n = tangle ? ( side > 0.0f ? 9 : 5 ) : tidy ? 4 : 5;
+        const int n = tangle ? ( side > 0.0f ? 9 : 4 ) : tidy ? 4 : 5;
         for ( int c = 0; c < n; ++c )
         {
             // Each cable keeps its place across a span and sags its own way; neat ones run level and parallel.
