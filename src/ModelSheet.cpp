@@ -352,6 +352,32 @@ ModelSheet buildModelSheet( const std::string &name )
         }
         return layout( items, 7, 1.0f, 1.6f );
     }
+    if ( name.rfind( "regions", 0 ) == 0 )
+    {   // regions1 ... regions4: the shapes of the regional variety files (from ISLAND_HAMMOCK on), twenty a sheet.
+        const int skip = ( std::atoi( name.c_str() + 7 ) - 1 ) * 20;
+        bool      mine = false;
+        int       n = 0;
+        for ( const DataShape &s : dataShapes() )
+        {
+            mine = mine || s.m_name == "ISLAND_HAMMOCK";
+            if ( !mine ) continue;
+            if ( n >= skip && n < skip + 20 )
+                items.push_back( { [s]( MeshBuilder &mb )
+                                   {
+                                       MeshBuilder            one;
+                                       std::vector<PartModel> parts;
+                                       buildDataShape( one, s, &parts );
+                                       for ( const PartModel &p : parts ) one.append( p.m_mesh, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                                       Vector3 lo{}, hi{};
+                                       if ( !one.bounds( lo, hi ) ) return;
+                                       const float k = std::min( { 1.6f, 4.6f / std::max( hi.x - lo.x, hi.z - lo.z ), 4.2f / hi.y } );
+                                       mb.append( one, Vector3{ -0.5f * ( lo.x + hi.x ) * k, 0.0f, -0.5f * ( lo.z + hi.z ) * k }, 0.0f, k );
+                                   },
+                                   1.15f } );
+            ++n;
+        }
+        return layout( items, 5, 5.0f, 6.0f );
+    }
     if ( name.rfind( "scenes", 0 ) == 0 )
     {   // scenes1, scenes2 ...: the people of the data shapes, thirty shapes a sheet.
         const int             skip = ( std::atoi( name.c_str() + 6 ) - 1 ) * 30;

@@ -1,0 +1,510 @@
+# Signature things of the countries that had the fewest of their own: Africa and its islands, the Indian Ocean, Europe.
+
+shape SALT_CRYSTAL_SELLER
+    home DJIBOUTI | 0.006 1.5 8 | stand
+    # Souvenirs of the salt lake: balls and crusts of glittering white salt laid out on a table of planks, the seller under a cloth shade.
+    box 0.2 0.75 0 0.45 0.04 1.3 8A6A44
+    repeat 2 0 0 2.4
+    box 0.2 0.36 -1.2 0.4 0.36 0.04 5A4430
+    repeat 7 0 0 0.36
+    blob 0.4 0.93 -1.08 0.14 0.14 0.14 F2F6F8 shiny
+    repeat 4 0 0 0.62
+    blob 0.0 0.95 -0.9 0.2 0.17 0.24 E8F0F4 0.8
+    repeat 2 0 0 1.4
+    spire 0.05 0.79 -0.65 0.13 0.55 6 F8FCFF
+    repeat 2 0 0 3.2
+    tube -0.9 0 -1.6 -0.9 2.3 -1.6 0.05 5 6A4A2A
+    repeat 2 0 0 3.2
+    tube 0.7 0 -1.6 0.7 2.1 -1.6 0.05 5 6A4A2A
+    quad -1.0 2.32 -1.7 -1.0 2.32 1.7 0.8 2.12 1.7 0.8 2.12 -1.7 2A6AA8
+person -0.6 0 0.2 0 sit man top shirt F2F2EE bottom wrap 2A5A4A hat turban E86A2A
+    blob 1.6 0.12 -1.9 0.7 0.18 0.8 F2F6F8 0.7
+
+shape DOUM_PALM
+    home DJIBOUTI, ERITREA | 0.006 5 50 | country
+    # A doum palm, the one palm that forks: a trunk dividing twice, each arm ending in a tuft of fan leaves and brown fruit.
+    tube 0 0 0 0 2.2 0 0.28 8 7A6A52
+    tube 0 2.1 0 0.3 3.6 -1.3 0.18 7 7A6A52
+    tube 0 2.1 0 -0.3 3.8 1.2 0.18 7 7A6A52
+    tube 0.3 3.55 -1.3 0.6 5.0 -2.0 0.13 6 7A6A52
+    tube 0.3 3.55 -1.3 -0.1 5.3 -0.7 0.13 6 7A6A52
+    tube -0.3 3.75 1.2 -0.6 5.4 0.6 0.13 6 7A6A52
+    tube -0.3 3.75 1.2 0.0 4.9 2.3 0.13 6 7A6A52
+    fronds 0.6 5.0 -2.0 10 1.2 0.5 8A9A4A
+    fronds -0.1 5.3 -0.7 10 1.2 0.5 7A8A42
+    fronds -0.6 5.4 0.6 10 1.2 0.5 8A9A4A
+    fronds 0.0 4.9 2.3 10 1.2 0.5 7A8A42
+    blob 0.55 4.75 -1.9 0.3 0.25 0.3 8A4A1E 0.5
+    blob 0.0 4.65 2.2 0.3 0.25 0.3 8A4A1E 0.5
+
+shape RIVER_WASHERWOMEN
+    home SAO TOME AND PRINCIPE | 0.006 3 20 | country
+    # Washing day at the stream: women bent over the stones and the clean clothes spread bright across the grass to dry.
+    box 0.2 0.04 0 0.9 0.04 3.2 4A9AA8 water
+    blob 1.2 0.15 -1.4 0.4 0.2 0.5 5A5A58 0.7
+    blob 1.25 0.15 1.0 0.45 0.2 0.45 66645E 0.7
+person 1.6 0 -1.4 180 bend woman full dress C8281E hat scarf F2C21E
+person 1.65 0 1.0 180 bend woman full dress 2A8A4A hat scarf 2A4AA8
+    repeat 3 0 0 1.9
+    box -1.6 0.02 -2.4 0.45 0.02 0.65 F2F2F2
+    repeat 3 0 0 1.9
+    box -2.8 0.02 -1.6 0.45 0.02 0.6 E83A5A
+    repeat 3 0 0 1.9
+    box -1.6 0.025 -1.45 0.4 0.02 0.25 2A6AD8
+    repeat 2 0 0 2.6
+    box -2.8 0.025 -0.6 0.4 0.02 0.3 F2C21E
+    cyl -0.9 0 2.9 0.25 0.38 0.3 12 C8C8CC shiny
+    blob -0.9 0.3 2.9 0.33 0.14 0.33 E86A2A 0.5
+    repeat 2 0 0 5
+    tube -3.8 0 -2.5 -3.8 1.8 -2.5 0.05 5 6A4A2A
+    tube -3.8 1.75 -2.5 -3.8 1.75 2.5 0.012 3 C8B890
+    box -3.78 1.25 -1.6 0.012 0.5 0.45 E8222A
+    box -3.78 1.35 -0.4 0.012 0.4 0.4 F2F2F2
+    box -3.78 1.2 0.8 0.012 0.55 0.45 2A8AC8
+    box -3.78 1.4 1.9 0.012 0.35 0.3 F2A01E
+
+shape PALM_WINE_TAPPER
+    home SAO TOME AND PRINCIPE | 0.006 4 25 | country
+    # A palm wine tapper high on an oil palm, leaning back in his climbing strap; full bottles and a can wait at the foot.
+    tube 0 0 0 0 7 0 0.3 9 6A5A42
+    repeat 7 0 0.8 0
+    cyl 0 0.8 0 0.35 0.3 0.14 9 5A4A36
+    fronds 0 7 0 12 3.2 1.8 3A7A24
+    fronds 0 7.2 0 8 2.2 0.5 4A8A2A
+    blob 0.3 6.7 0.2 0.3 0.35 0.3 B8401E 0.4
+person 0.7 4.6 0 180 crouch man top shirt E8E0D0 bottom shorts 4A3A2A
+    halo 0.25 5.35 0 0.55 0.035 12 C8A060
+    cyl 0.3 5.2 -0.45 0.12 0.14 0.4 8 E8C81E
+    repeat 4 0 0 0.28
+    cyl 0.9 0 0.6 0.09 0.09 0.3 8 E8E4C8 glass
+    repeat 4 0 0 0.28
+    cyl 0.9 0.3 0.6 0.03 0.03 0.08 6 C83A2A
+    box 0.8 0.28 -0.9 0.2 0.28 0.25 F2C81E
+
+shape FOGO_FUNCO
+    home CAPE VERDE | 0.006 5 40 | country
+    # A funco of the volcano's slopes: a round house of black lava blocks under a steep cone of thatch, red pots by its blue door.
+    cyl 0 0 0 2.4 2.35 2.2 16 3A3634
+    spire 0 2.15 0 2.85 2.4 16 B8A058
+    spire 0 4.2 0 0.35 0.6 8 8A7440
+    box 2.38 0.85 0 0.06 0.85 0.5 2A6AC8
+    box 2.3 1.4 1.3 0.08 0.3 0.3 2A6AC8
+    repeat 3 0 0 0.55
+    cyl 3.0 0 0.9 0.16 0.22 0.4 10 B84A2A
+    blob -1 0.3 3.4 0.8 0.5 0.9 2E2A28 0.8
+    blob 1.4 0.25 -3.2 0.7 0.4 0.8 34302C 0.8
+    blob 2.4 0.35 2.8 0.5 0.45 0.5 4A8A2A 0.4
+
+shape BATUKU_WOMEN
+    home CAPE VERDE | 0.005 3 14
+    # A batuku circle: women seated in a half ring beating rolled cloths on their knees, one of them up and dancing, hips wrapped in a shawl.
+    box -1 0.22 0 0.22 0.22 1.9 8A6A48
+person -0.9 0 -1.4 0 drum woman full dress F2F2EE hat scarf 2A4AA8 seat 0.45
+person -0.9 0 -0.45 0 drum woman full dress C8281E hat scarf F2F2EE seat 0.45
+person -0.9 0 0.5 0 drum woman full dress 2A8A8A hat scarf F2C21E seat 0.45
+person -0.9 0 1.45 0 drum woman full dress 5A2A8A hat scarf E86A2A seat 0.45
+person 0.9 0 0 180 armup woman top shirt F2F2F2 bottom longskirt 1E1E2A sash E8C02A hat scarf F2F2F2
+
+shape SALTWATER_HIPPO
+    home GUINEA-BISSAU | 0.005 4 30 | coast
+    # The sea going hippos of the islands: a mother and her calf wading up the beach out of the surf, egrets about them.
+    blob 0 1.0 0 0.75 0.7 1.5 6A5A62
+    blob 0 1.1 1.7 0.48 0.45 0.55 6A5A62
+    blob 0 0.92 2.25 0.42 0.3 0.4 8A6A72
+    repeat 2 0.5 0 0
+    blob -0.25 1.55 1.5 0.07 0.13 0.07 6A5A62
+    repeat 2 0.8 0 0
+    cyl -0.4 0 -0.8 0.2 0.22 0.6 8 5A4A52
+    repeat 2 0.8 0 0
+    cyl -0.4 0 0.8 0.2 0.22 0.6 8 5A4A52
+    blob 0.5 0.6 -2.4 0.4 0.38 0.75 74646C
+    blob 0.5 0.66 -1.55 0.27 0.26 0.34 74646C
+    repeat 2 0.4 0 0
+    cyl 0.3 0 -2.7 0.11 0.12 0.35 7 5A4A52
+    repeat 2 0.4 0 0
+    cyl 0.3 0 -2.1 0.11 0.12 0.35 7 5A4A52
+    repeat 2 0 0 3.6
+    tube 1.6 0 -1.4 1.6 0.45 -1.4 0.015 3 E8C02A
+    repeat 2 0 0 3.6
+    blob 1.6 0.6 -1.4 0.11 0.15 0.26 F8F8F8
+    repeat 2 0 0 3.6
+    tube 1.6 0.65 -1.2 1.6 0.95 -1.05 0.025 4 F8F8F8
+
+shape BIJAGOS_BULL_MASK
+    home GUINEA-BISSAU | 0.005 2 10
+    # A dancer of the islands in the great bull mask with long curved horns, raffia about arms and waist, a drummer keeping time.
+person 0 0 0 0 armup man top sleeveless 2A2A2A bottom skirt C8A858
+    box 0.02 1.75 0 0.2 0.22 0.2 1E1A18
+    box 0.23 1.66 0 0.06 0.1 0.13 E8E0D0
+    repeat 2 0 0 0.18
+    box 0.225 1.83 -0.09 0.01 0.035 0.035 E83A1E
+    tube 0 1.9 0.18 0 2.05 0.55 0.055 6 E8D8B0
+    tube 0 2.05 0.55 0 2.45 0.6 0.04 5 E8D8B0
+    tube 0 1.9 -0.18 0 2.05 -0.55 0.055 6 E8D8B0
+    tube 0 2.05 -0.55 0 2.45 -0.6 0.04 5 E8D8B0
+    cyl 0 0.55 0 0.42 0.2 0.45 14 C8A858
+    cyl 0 1.35 0 0.34 0.16 0.14 12 C83A2A
+person -0.5 0 1.6 -30 drum man top shirt E8E0D0 bottom shorts 3A3A3A seat 0.45
+    cyl -0.1 0 1.4 0.2 0.25 0.65 12 7A4A22
+
+shape PYRENEES_CHAIRLIFT
+    home ANDORRA | 0.004 25 90 | country
+    # A chairlift climbing the mountain side: a steel mast with its sheave wheels and red chairs swinging from the cable.
+    cyl 0 0 0 0.45 0.3 11 10 8A9098
+    box 0 11.2 0 1.6 0.2 0.3 8A9098
+    repeat 2 2.6 0 0
+    box -1.3 10.95 0 0.15 0.15 1.1 C82A2A
+    repeat 2 2.6 0 0
+    tube -1.3 11 -14 -1.3 11 14 0.04 4 2A2A2A
+    part swing -1.3 11 -6 1 0 0 7 3.2
+    tube -1.3 11 -6 -1.3 8.6 -6 0.05 4 4A4A50
+    box -1.3 8.3 -6 0.35 0.05 0.9 C82A2A
+    box -1.62 8.65 -6 0.04 0.3 0.9 C82A2A
+    end
+    part swing 1.3 11 5 1 0 0 6 2.8
+    tube 1.3 11 5 1.3 8.6 5 0.05 4 4A4A50
+    box 1.3 8.3 5 0.35 0.05 0.9 C82A2A
+    box 0.98 8.65 5 0.04 0.3 0.9 C82A2A
+    end
+    box -2.5 1.2 3 1.2 1.2 1.5 8A6A48
+    gable -2.5 2.4 3 1.3 1.6 0.9 0.3 4A4A52 8A6A48
+    box -1.29 1.5 3 0.01 0.4 0.8 2A3A4A glass
+
+shape ROMANESQUE_STONE_BRIDGE
+    home ANDORRA | 0.004 12 45 | country
+    # A humpbacked medieval bridge of grey stone over a mountain torrent, one high arch and a low parapet rising to the crown.
+    box 0 0.05 0 2.4 0.05 3.2 4AA0B8 water
+    tbox 0 0 -5 1.3 1.8 0 2.4 -4.6 1.3 1.3 8A8478
+    tbox 0 0 5 1.3 1.8 0 2.4 4.6 1.3 1.3 8A8478
+    arch 1.0 0.4 0 6.6 3.4 0.4 14 9A948A
+    arch -1.0 0.4 0 6.6 3.4 0.4 14 9A948A
+    tbox 0 2.4 -4.6 1.3 1.3 0 4.0 -1.4 1.3 1.6 8A8478
+    tbox 0 2.4 4.6 1.3 1.3 0 4.0 1.4 1.3 1.6 8A8478
+    box 0 3.85 0 1.29 0.15 1.5 807A70
+    tube 1.2 2.9 -5.6 1.2 4.55 -1.2 0.17 6 A8A298
+    tube 1.2 4.55 -1.2 1.2 4.55 1.2 0.17 6 A8A298
+    tube 1.2 4.55 1.2 1.2 2.9 5.6 0.17 6 A8A298
+    tube -1.2 2.9 -5.6 -1.2 4.55 -1.2 0.17 6 A8A298
+    tube -1.2 4.55 -1.2 -1.2 4.55 1.2 0.17 6 A8A298
+    tube -1.2 4.55 1.2 -1.2 2.9 5.6 0.17 6 A8A298
+    blob -1.6 0.4 -3.8 1 0.7 1 4A7A2A 0.5
+    blob 1.8 0.3 4.2 0.9 0.5 0.9 6A665E 0.8
+
+shape CATERPILLAR_STALL
+    home CENTRAL AFRICAN REPUBLIC | 0.007 1.5 6 | stand
+    # A forest delicacy for sale: enamel basins heaped with dried caterpillars, measured out by the cup on a low table.
+    box 0.2 0.55 0 0.5 0.03 1.2 8A6A44
+    repeat 2 0 0 2.2
+    box 0.2 0.26 -1.1 0.4 0.26 0.04 5A4430
+    repeat 3 0 0 0.8
+    cyl 0.2 0.58 -0.8 0.24 0.36 0.17 14 F2F2EE
+    repeat 3 0 0 0.8
+    cyl 0.2 0.75 -0.8 0.37 0.37 0.02 14 2A5AA8
+    repeat 3 0 0 0.8
+    blob 0.2 0.78 -0.8 0.3 0.17 0.3 3A2A1A 0.8
+    repeat 2 0 0 0.8
+    cyl 0.62 0.58 -0.4 0.05 0.06 0.12 8 C8C8CC shiny
+person -0.6 0 0 0 sit woman full longdress E86A1E hat scarf 2A6A4A
+person 1.2 0 0.9 180 bend man top shirt 3A6AA8 bottom trousers 3A3A3A
+    tube -1.2 0 -1.4 -1.2 2.2 -1.4 0.06 5 6A4A2A
+    tube -1.2 0 1.4 -1.2 2.2 1.4 0.06 5 6A4A2A
+    gable -0.5 2.2 0 1.0 1.7 0.5 0.2 9A8A4A 9A8A4A
+    tube 0.3 0 -1.4 0.3 2.2 -1.4 0.06 5 6A4A2A
+
+shape FOREST_BONGO
+    home CENTRAL AFRICAN REPUBLIC | 0.004 4 25 | country free
+    # A bongo stepping out of the forest: a big chestnut antelope with thin white stripes and lyre shaped horns.
+    blob 0 1.15 0 0.38 0.48 0.95 A8481E
+    repeat 6 0 0 0.24
+    box 0 1.15 -0.62 0.385 0.34 0.022 F2EAD8
+    tube 0 1.35 0.8 0 1.85 1.2 0.18 8 A8481E
+    blob 0 1.95 1.35 0.17 0.19 0.3 8A3A18
+    box 0 1.85 1.64 0.08 0.07 0.04 1E1A18
+    repeat 2 0.24 0 0
+    tube -0.12 2.08 1.25 -0.28 2.55 1.0 0.035 5 3A2A1E
+    repeat 2 0.56 0 0
+    tube -0.28 2.55 1.0 -0.26 2.9 0.88 0.022 4 E8D8B0
+    repeat 2 0.4 0 0
+    tube -0.2 1.0 -0.65 -0.2 0 -0.72 0.065 6 6A2E14
+    repeat 2 0.4 0 0
+    tube -0.2 1.0 0.62 -0.2 0 0.68 0.065 6 6A2E14
+    repeat 3 0 0 1.6
+    blob -1.6 0.6 -1.6 0.7 0.8 0.7 2A6A24 0.5
+
+shape MALABO_CATHEDRAL
+    home EQUATORIAL GUINEA | 0.004 18 60
+    # A neo gothic cathedral in ochre and white: a tall nave between two slender spired towers with a rose window over the door.
+    box -4 3.5 0 4 3.5 3 D8A85A
+    gable -4 7 0 4.0 3.0 2.5 0.1 8A4A3A D8A85A
+    repeat 2 0 0 6.6
+    box 1 6 -3.3 1.2 6 1.2 E0B468
+    repeat 2 0 0 6.6
+    box 1 12.15 -3.3 1.35 0.15 1.35 F2F2EE
+    repeat 2 0 0 6.6
+    spire 1 12.3 -3.3 1.2 6 8 8A4A3A
+    repeat 2 0 0 6.6
+    box 2.21 9.5 -3.3 0.02 1.3 0.4 3A2A3A
+    repeat 2 0 0 6.6
+    box 2.22 3.5 -3.3 0.02 1.0 0.35 3A2A3A
+    box 0.25 4.2 0 0.25 4.2 2.1 D8A85A
+    gable 0.25 8.4 0 0.25 2.1 1.6 0.05 F2F2EE D8A85A
+    box 0.51 1.5 0 0.02 1.5 0.8 5A3222
+    hoop 0.54 5.8 0 0.9 0.14 16 F2F2EE
+    box 0.51 5.8 0 0.01 0.6 0.6 3A5A9A glass
+    box 0.53 8.4 0 0.02 0.08 2.1 F2F2EE
+
+shape LEATHERBACK_TURTLE
+    home EQUATORIAL GUINEA | 0.006 2 20 | coast
+    # A giant leatherback hauling herself up the beach, ridged black shell and long flippers, her tracks behind in the sand.
+    blob 0 0.42 0 0.62 0.38 1.05 2E3A42
+    repeat 5 0.24 0 0
+    tube -0.48 0.62 -0.55 -0.48 0.62 0.55 0.03 4 6A7A82
+    tube 0 0.8 -0.8 0 0.8 0.7 0.035 4 8A9AA2
+    blob 0 0.42 1.22 0.22 0.2 0.3 38444C
+    repeat 2 0.24 0 0
+    box -0.12 0.5 1.42 0.03 0.03 0.02 101010
+    tri 0.4 0.3 0.5 1.7 0.05 0.0 0.5 0.25 1.0 38444C
+    tri -0.4 0.3 0.5 -0.5 0.25 1.0 -1.7 0.05 0.0 38444C
+    tri 0.3 0.25 -0.8 0.85 0.04 -1.45 0.1 0.25 -1.1 38444C
+    tri -0.3 0.25 -0.8 -0.1 0.25 -1.1 -0.85 0.04 -1.45 38444C
+    repeat 6 0 0 -0.55
+    box 0.8 0.01 -1.7 0.22 0.01 0.1 9A8458
+    repeat 6 0 0 -0.55
+    box -0.8 0.01 -1.9 0.22 0.01 0.1 9A8458
+    blob 1.4 0.1 1.6 0.3 0.12 0.4 D8C490
+
+shape VICTORIA_CLOCK_TOWER
+    home SEYCHELLES | 0.004 4 16
+    # The little silver clock tower at the crossroads: a slim cast iron column on steps, four faces and a crown on top.
+    cyl 0 0 0 1.4 1.4 0.3 8 9A948A
+    cyl 0 0.3 0 0.9 0.9 0.3 8 B0AAA0
+    box 0 1.3 0 0.42 0.7 0.42 D8DCE0 shiny
+    box 0 2.1 0 0.55 0.1 0.55 B8BCC4 shiny
+    cyl 0 2.2 0 0.26 0.2 2.0 10 D8DCE0 shiny
+    box 0 4.75 0 0.55 0.55 0.55 D8DCE0 shiny
+    hoop 0.56 4.75 0 0.38 0.05 14 1E1E2A
+    box 0.555 4.75 0 0.003 0.36 0.36 F2F2EE
+    tube 0.565 4.75 0 0.565 5.02 0 0.025 4 1E1E1E
+    tube 0.566 4.75 0 0.566 4.75 0.22 0.025 4 1E1E1E
+    hip 0 5.3 0 0.65 0.65 0.7 0.05 9AA0A8
+    spire 0 5.95 0 0.1 0.9 6 D8B040
+    ring 8 2.4 0
+    cyl 0 0 0 0.09 0.07 0.7 8 2A2A2A
+
+shape ALDABRA_TORTOISES
+    home SEYCHELLES | 0.006 2 18 | country free
+    # Giant tortoises grazing: high domed shells like boulders, long necks stretched out to the grass.
+    repeat 2 0.6 0 2.6
+    dome -0.3 0.3 -1.3 0.72 0.75 5A5248
+    repeat 2 0.6 0 2.6
+    cyl -0.3 0.22 -1.3 0.74 0.74 0.12 12 6E6456
+    repeat 2 0.6 0 2.6
+    tube -0.3 0.45 -0.65 -0.3 0.55 -0.15 0.12 7 7A7064
+    repeat 2 0.6 0 2.6
+    blob -0.3 0.57 -0.05 0.11 0.11 0.2 7A7064
+    repeat 2 0.6 0 2.6
+    cyl -0.75 0 -1.75 0.13 0.15 0.35 7 6A6054
+    repeat 2 0.6 0 2.6
+    cyl 0.15 0 -1.75 0.13 0.15 0.35 7 6A6054
+    repeat 2 0.6 0 2.6
+    cyl -0.75 0 -0.85 0.13 0.15 0.35 7 6A6054
+    repeat 2 0.6 0 2.6
+    cyl 0.15 0 -0.85 0.13 0.15 0.35 7 6A6054
+    blob 1.2 0.12 0.4 0.6 0.18 0.9 5A8A2A 0.6
+
+shape HIDMO_HOUSE
+    home ERITREA | 0.006 6 45 | country
+    # A highland hidmo: a low house of fitted stone with a heavy flat earth roof on timber beams, a veranda across its front.
+    box -2 1.2 0 2 1.2 3.4 A89478
+    box -1.4 2.55 0 2.8 0.18 3.8 8A7458
+    box -1.4 2.8 0 2.6 0.08 3.6 9A8464
+    repeat 7 0 0 1.1
+    tube 0 2.3 -3.3 1.6 2.3 -3.3 0.09 6 5A3E26
+    repeat 3 0 0 3.2
+    tube 1.2 0 -3.2 1.2 2.3 -3.2 0.13 7 6A4A2C
+    box 0.01 0.95 0 0.02 0.95 0.55 3A6A9A
+    repeat 2 0 0 3.8
+    box 0.01 1.3 -1.9 0.02 0.3 0.3 2A1E14
+    repeat 3 0 0.25 0
+    box 0.7 0.12 2.6 0.35 0.12 0.6 8A8070
+person 0.8 0 -1.8 0 sit woman full dress F2F0E8 shawl F2F0E8 seat 0.4
+
+shape DARO_TREE
+    home ERITREA | 0.005 6 45 | country
+    # The great sycamore fig where the village meets: a short massive trunk, a crown as wide as a house and elders in white beneath it.
+    cyl 0 0 0 1.0 0.65 2.2 10 8A7A5A
+    tube 0 2 0 0.8 4.2 -2.4 0.35 7 8A7A5A
+    tube 0 2 0 -0.8 4.4 2.2 0.35 7 8A7A5A
+    tube 0 2 0 0.2 4.8 0.2 0.35 7 8A7A5A
+    blob 0 5.6 0 3.4 1.7 3.4 3A6A28 0.25
+    blob 0.9 4.9 -3.2 2.3 1.3 2.3 42742C 0.3
+    blob -0.9 5.1 3.1 2.3 1.3 2.3 336224 0.3
+    box 1.9 0.2 0 0.35 0.2 2.2 9A9080
+person 1.9 0 -1.3 0 sit elder man full robe F2F0E8 hat kufi F2F0E8 carry stick seat 0.42
+person 1.9 0 0.1 0 sit elder man full robe E8E4D8 shawl F2F0E8 seat 0.42
+person 1.9 0 1.4 -30 sit man top jacket 6A5A48 bottom trousers 3A3A3A seat 0.42
+
+shape CAMEL_MILK_SELLERS
+    home SOMALIA | 0.007 1.5 8 | country stand
+    # Camel milk for sale under a big umbrella: woven and wooden vessels in a row, two women in flowing wraps, a camel looking on.
+    repeat 5 0 0 0.45
+    cyl 0.4 0 -0.9 0.17 0.2 0.3 10 8A5A2A
+    repeat 5 0 0 0.45
+    cyl 0.4 0.3 -0.9 0.2 0.08 0.24 10 A87A3A
+    repeat 5 0 0 0.45
+    cyl 0.4 0.54 -0.9 0.09 0.09 0.08 8 3A2414
+    tube -0.5 0 0 -0.5 2.3 0 0.04 5 5A4430
+    spire -0.5 2.15 0 1.7 0.55 12 C83A2A
+person -0.55 0 -0.6 0 sit woman full longdress E87A1E hat scarf 2A4A8A seat 0.35
+person -0.55 0 0.7 0 sit woman full longdress 2A8A6A hat scarf C82A5A seat 0.35
+    blob -3 1.7 0 0.5 0.6 1.1 C8A06A
+    blob -3 2.3 -0.1 0.35 0.35 0.45 B8905A
+    tube -3 1.8 0.9 -3 2.7 1.6 0.17 7 C8A06A
+    blob -3 2.8 1.8 0.16 0.17 0.32 C8A06A
+    repeat 2 0.5 0 0
+    tube -3.25 1.4 -0.7 -3.25 0 -0.75 0.09 6 B8905A
+    repeat 2 0.5 0 0
+    tube -3.25 1.4 0.7 -3.25 0 0.75 0.09 6 B8905A
+
+shape ROCK_ART_SHELTER
+    home SOMALIA | 0.004 8 35 | country
+    # A granite overhang painted thousands of years ago: long horned cattle with patterned necks in red, ochre and white.
+    box -2.4 2.2 0 1.0 2.2 4 B09274
+    blob -2.4 4.6 0 2.6 1.2 5 A8886A 0.4
+    blob -2.6 1.2 -4.4 1.5 1.6 1.4 9A7A5E 0.6
+    blob -2.6 1.0 4.4 1.4 1.3 1.4 9A7A5E 0.6
+    repeat 3 0 0 2.4
+    box -1.38 2.0 -2.4 0.012 0.3 0.6 9A2A1A
+    repeat 3 0 0 2.4
+    box -1.38 2.45 -1.72 0.012 0.28 0.14 F2E8D0
+    repeat 3 0 0 2.4
+    tube -1.37 2.65 -1.7 -1.37 3.15 -2.05 0.035 4 D8901E
+    repeat 3 0 0 2.4
+    tube -1.37 2.65 -1.66 -1.37 3.15 -1.35 0.035 4 D8901E
+    repeat 3 0 0 2.4
+    tube -1.37 1.75 -2.85 -1.37 1.25 -2.85 0.045 4 9A2A1A
+    repeat 3 0 0 2.4
+    tube -1.37 1.75 -1.95 -1.37 1.25 -1.95 0.045 4 9A2A1A
+    repeat 4 0 0 1.6
+    box -1.38 1.0 -2.4 0.012 0.3 0.09 E8D0A0
+person 0.6 0 2.6 160 watch man top shirt E8E0D0 bottom wrap 3A5A4A hat turban F2F2EE
+
+shape LIVINGSTONE_BATS
+    home COMOROS | 0.005 6 35 | country
+    # A roost of giant fruit bats: a tall tree hung with dark bundles wrapped in their wings, two more flapping overhead.
+    tube 0 0 0 0 5 0 0.35 8 7A6A58
+    tube 0 4 0 0.5 6.4 -2.6 0.16 6 7A6A58
+    tube 0 4.4 0 -0.4 6.8 2.4 0.16 6 7A6A58
+    blob 0 7.6 0 2.4 1.2 2.4 2F6A2A 0.45
+    repeat 4 0.04 0.12 0.6
+    blob 0.45 5.5 -2.5 0.14 0.42 0.17 1E1814
+    repeat 4 0.04 0.12 0.6
+    cyl 0.45 5.82 -2.5 0.13 0.07 0.18 7 C8781E
+    repeat 3 -0.02 -0.1 0.65
+    blob -0.2 6.1 0.8 0.14 0.4 0.17 1E1814
+    part nod 1.2 8.6 -1.6 0 0 1 22 0.8
+    blob 1.2 8.6 -1.6 0.12 0.12 0.28 2A1E18
+    tri 1.2 8.6 -1.6 2.3 9.0 -1.6 1.2 8.55 -1.1 14100E
+    tri 1.2 8.6 -1.6 1.2 8.55 -1.1 0.1 9.0 -1.6 14100E
+    end
+    part nod -0.8 9.4 2.0 0 0 1 22 0.95
+    blob -0.8 9.4 2.0 0.12 0.12 0.28 2A1E18
+    tri -0.8 9.4 2.0 0.3 9.8 2.0 -0.8 9.35 2.5 14100E
+    tri -0.8 9.4 2.0 -0.8 9.35 2.5 -1.9 9.8 2.0 14100E
+    end
+
+shape GALAWA_CANOES
+    home COMOROS | 0.006 2 18 | coast
+    # Galawa canoes drawn up on the black sand: narrow dugouts with a float on each side held out by two crossed booms.
+    repeat 2 0 0 4.2
+    tbox 0 0.15 -2.1 0.12 1.6 0 0.6 -2.1 0.3 2.2 7A4E2A
+    repeat 2 0 0 4.2
+    box 0 0.62 -2.1 0.2 0.015 1.9 3A2414
+    repeat 2 0 0 4.2
+    box 0 0.5 -2.1 0.31 0.05 2.21 2A6AC8
+    repeat 2 0 0 4.2
+    tube -1.2 0.45 -2.9 1.2 0.7 -2.9 0.05 5 A87A48
+    repeat 2 0 0 4.2
+    tube -1.2 0.45 -1.3 1.2 0.7 -1.3 0.05 5 A87A48
+    repeat 2 0 0 4.2
+    tube -1.25 0.2 -3.5 -1.25 0.2 -0.7 0.11 7 8A6038
+    repeat 2 0 0 4.2
+    tube 1.25 0.2 -3.5 1.25 0.45 -0.7 0.11 7 8A6038
+    repeat 2 0 0 4.2
+    tube 1.2 0.7 -2.9 1.25 0.25 -2.9 0.035 4 A87A48
+person 1.9 0 0.4 180 bend man top shirt E8E0D0 bottom shorts 2A2A3A hat kufi F2F2F2
+
+shape PUNU_MASK_STALL
+    home GABON | 0.006 1.5 8
+    # A carver's wall of white faced masks: smooth pale faces with high black hair crests and red lips, the carver at work on the next.
+    box -0.6 1.2 0 0.06 1.2 2.0 8A5A32
+    repeat 4 0 0 1.0
+    box -0.5 1.65 -1.5 0.04 0.26 0.18 F2EEE0
+    repeat 4 0 0 1.0
+    tbox -0.5 1.9 -1.5 0.06 0.24 -0.5 2.22 -1.5 0.05 0.09 141010
+    repeat 4 0 0 1.0
+    box -0.455 1.72 -1.5 0.005 0.015 0.13 2A1A14
+    repeat 4 0 0 1.0
+    box -0.455 1.5 -1.5 0.005 0.028 0.06 B81E1E
+    repeat 4 0 0 1.0
+    tbox -0.5 1.24 -1.5 0.035 0.07 -0.5 1.39 -1.5 0.04 0.17 F2EEE0
+    repeat 3 0 0 1.0
+    box -0.5 0.75 -1.0 0.04 0.25 0.16 E8E0CC
+    repeat 3 0 0 1.0
+    box -0.5 1.04 -1.0 0.05 0.06 0.2 141010
+    gable -0.2 2.4 0 0.8 2.2 0.6 0.2 9A8A4A 8A5A32
+    repeat 2 0 0 3.8
+    tube 0.45 0 -1.9 0.45 2.4 -1.9 0.05 5 6A4A2A
+person 0.9 0 1.0 0 sit man top shirt 2A6A8A bottom trousers 3A3A3A seat 0.4 hand 1.2 0.65 1.1
+    box 1.25 0.62 1.05 0.09 0.18 0.12 E8D8B8
+    cyl 1.25 0 1.05 0.2 0.18 0.42 10 6A4A2A
+
+shape BEACH_BUFFALO
+    home GABON | 0.004 6 45 | coast free
+    # Forest buffalo on the beach: small rufous cattle with swept back horns and fringed ears, resting by the driftwood.
+    repeat 2 0.9 0 2.8
+    blob -0.4 0.95 -1.4 0.42 0.48 0.85 9A4A22
+    repeat 2 0.9 0 2.8
+    blob -0.4 1.15 -0.45 0.24 0.26 0.34 7A3A1A
+    repeat 2 0.9 0 2.8
+    box -0.4 1.05 -0.12 0.11 0.1 0.04 2A1E18
+    repeat 2 0.9 0 2.8
+    tube -0.6 1.38 -0.5 -0.85 1.55 -0.75 0.045 5 D8C8A0
+    repeat 2 0.9 0 2.8
+    tube -0.2 1.38 -0.5 0.05 1.55 -0.75 0.045 5 D8C8A0
+    repeat 2 0.9 0 2.8
+    tube -0.65 0.65 -1.95 -0.65 0 -1.95 0.08 6 6A3218
+    repeat 2 0.9 0 2.8
+    tube -0.15 0.65 -1.95 -0.15 0 -1.95 0.08 6 6A3218
+    repeat 2 0.9 0 2.8
+    tube -0.65 0.65 -0.85 -0.65 0 -0.85 0.08 6 6A3218
+    repeat 2 0.9 0 2.8
+    tube -0.15 0.65 -0.85 -0.15 0 -0.85 0.08 6 6A3218
+    tube 1.6 0.25 -2.4 2.0 0.3 1.6 0.22 7 C8BCA8
+    tube 1.8 0.3 -0.6 1.4 1.0 0.2 0.08 5 C8BCA8
+
+shape VATICAN_OBELISK
+    home VATICAN | 0.004 8 30
+    # An Egyptian obelisk of red granite on its pedestal, a cross at the tip, ringed by stone bollards and chains.
+    box 0 0.25 0 2.2 0.25 2.2 C8C0B0
+    box 0 1.2 0 1.2 0.7 1.2 D8D0BC
+    box 0 2.05 0 1.4 0.15 1.4 C8C0B0
+    repeat 2 0 0 1.4
+    blob 0.95 2.45 -0.7 0.22 0.25 0.3 8A6A2A shiny
+    tbox 0 2.2 0 0.75 0.75 0 13 0 0.45 0.45 B87A62
+    tbox 0 13 0 0.45 0.45 0 14 0 0.01 0.01 B87A62
+    tube 0 14 0 0 15.1 0 0.05 5 3A3A3A
+    tube 0 14.7 -0.3 0 14.7 0.3 0.05 5 3A3A3A
+    ring 12 3.6 0
+    cyl 0 0 0 0.2 0.14 0.9 8 B8B0A0
+    ring 12 3.55 15
+    box 0 0.65 0 0.03 0.03 0.85 3A3A3A
+
+shape VATICAN_STROLLERS
+    home VATICAN | 0.006 1 5
+    # Clergy crossing the square in conversation: a priest in black with a briefcase, two sisters in habits and a cardinal in red.
+person 0 0 -2.2 90 walk man full robe 141418 hair 6A6A6A carry bag
+person 0 0 -0.4 90 walk woman full longdress 2A3A5A hat scarf F2F2F2
+person 0.6 0 -0.3 90 walk woman full longdress 2A3A5A hat scarf F2F2F2
+person 0.1 0 1.8 -90 walk elder man full robe B8141E sash 8A0E16 hat kufi D8141E
+person 0.7 0 1.7 -90 walk man full robe 141418 sash 6A2A7A
