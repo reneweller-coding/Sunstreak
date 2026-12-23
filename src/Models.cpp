@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Models.h"
+#include "Crash.h"
 
 #include "ScriptNames.h"
 
@@ -2483,7 +2484,7 @@ void Models::buildVehicles()
     const Color scooters[3] = { rgb( 220, 40, 40 ), rgb( 240, 240, 236 ), rgb( 50, 120, 200 ) };
     for ( int v = 0; v < 3; ++v )
     {   // Scooter with its rider.
-        MeshBuilder mb;
+        MeshBuilder mb, bare;
         for ( float z : { 0.62f, -0.6f } )
             mb.tube( Vector3{ -0.06f, 0.28f, z }, Vector3{ 0.06f, 0.28f, z }, 0.28f, 8, rgb( 20, 20, 22 ), Mat{},
                      true );
@@ -2491,22 +2492,31 @@ void Models::buildVehicles()
         mb.box( Vector3{ 0, 0.85f, 0.55f }, Vector3{ 0.18f, 0.35f, 0.08f }, scooters[v], Mat{ 0.0f, 0.5f } );
         mb.tube( Vector3{ -0.3f, 1.2f, 0.55f }, Vector3{ 0.3f, 1.2f, 0.55f }, 0.025f, 4, rgb( 40, 40, 44 ) );
         const Color shirt = v == 0 ? rgb( 240, 240, 236 ) : v == 1 ? rgb( 60, 90, 140 ) : rgb( 200, 80, 40 );
+        const Color helmet = v == 1 ? rgb( 230, 230, 230 ) : rgb( 30, 30, 34 );
+        bare = mb;   // the scooter so far; its lamps follow below
         mb.box( Vector3{ 0, 1.15f, -0.25f }, Vector3{ 0.2f, 0.32f, 0.12f }, shirt );
-        mb.blob( Vector3{ 0, 1.65f, -0.2f }, Vector3{ 0.14f, 0.15f, 0.15f },
-                 v == 1 ? rgb( 230, 230, 230 ) : rgb( 30, 30, 34 ), 41 + v, 0.0f );
+        mb.blob( Vector3{ 0, 1.65f, -0.2f }, Vector3{ 0.14f, 0.15f, 0.15f }, helmet, 41 + v, 0.0f );
         for ( float side : { -1.0f, 1.0f } )
         {
             mb.tube( Vector3{ side * 0.12f, 0.85f, -0.25f }, Vector3{ side * 0.15f, 0.6f, 0.15f }, 0.06f, 4,
                      rgb( 50, 60, 80 ) );
             mb.tube( Vector3{ side * 0.18f, 1.35f, -0.2f }, Vector3{ side * 0.28f, 1.2f, 0.5f }, 0.05f, 4, shirt );
         }
-        mb.quad( Vector3{ 0.08f, 0.85f, 0.64f }, Vector3{ -0.08f, 0.85f, 0.64f }, Vector3{ -0.08f, 0.95f, 0.64f },
-                 Vector3{ 0.08f, 0.95f, 0.64f }, rgb( 255, 246, 224 ), Mat{ 0.7f, 0.3f } );
-        mb.quad( Vector3{ -0.08f, 0.6f, -0.76f }, Vector3{ 0.08f, 0.6f, -0.76f }, Vector3{ 0.08f, 0.68f, -0.76f },
-                 Vector3{ -0.08f, 0.68f, -0.76f }, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
+        for ( MeshBuilder *m : { &mb, &bare } )
+        {
+            m->quad( Vector3{ 0.08f, 0.85f, 0.64f }, Vector3{ -0.08f, 0.85f, 0.64f }, Vector3{ -0.08f, 0.95f, 0.64f },
+                     Vector3{ 0.08f, 0.95f, 0.64f }, rgb( 255, 246, 224 ), Mat{ 0.7f, 0.3f } );
+            m->quad( Vector3{ -0.08f, 0.6f, -0.76f }, Vector3{ 0.08f, 0.6f, -0.76f }, Vector3{ 0.08f, 0.68f, -0.76f },
+                     Vector3{ -0.08f, 0.68f, -0.76f }, rgb( 255, 24, 24 ), Mat{ 0.5f, 0.3f } );
+        }
         addVehicle( mb, 1.9f, 0.8f,
                     bit( FleetE::SOUTHEAST_ASIA ) | bit( FleetE::EAST_ASIA ) | bit( FleetE::SOUTH_ASIA ), 0, 0.7f,
                     false );
+        VehicleModel &two = m_traffic.back();
+        two.m_twoWheeler = true;
+        two.m_bare = bare.upload();
+        two.m_shirt = shirt;
+        two.m_helmet = helmet;
     }
     {   // Jeepney.
         MeshBuilder mb;
@@ -2886,6 +2896,21 @@ void Models::build()
     buildProps();
     buildFarProps();
     buildVehicles();
+    for ( VehicleModel &vm : m_traffic )
+        vm.m_mass = vm.m_animal != PropKindE::COUNT ? animalMass( vm.m_animal )
+                                                    : crashMass( vm.m_length, vm.m_width, vm.m_truck, vm.m_twoWheeler );
+    // What flies off in a crash.
+    for ( int k = 0; k < 3; ++k )
+    {
+        MeshBuilder mb;
+        if ( k == 0 )
+            mb.box( Vector3{ 0, 0, 0 }, Vector3{ 0.11f, 0.07f, 0.05f }, Color{ 34, 34, 40, 255 } );
+        else if ( k == 1 )
+            mb.tube( Vector3{ 0, -0.015f, 0 }, Vector3{ 0, 0.015f, 0 }, 0.16f, 8, Color{ 188, 190, 198, 255 }, Mat{}, true );
+        else
+            mb.box( Vector3{ 0, 0, 0 }, Vector3{ 0.38f, 0.035f, 0.055f }, Color{ 62, 62, 68, 255 } );
+        m_debris[static_cast<size_t>( k )] = mb.upload();
+    }
 }
 
 void Models::unload()
@@ -2900,7 +2925,14 @@ void Models::unload()
     if ( m_liveryWheel.vaoId ) UnloadMesh( m_liveryWheel );
     m_liveryWheel = Mesh{};
     unloadParts();
-    for ( auto &v : m_traffic ) UnloadMesh( v.m_mesh );
+    for ( auto &v : m_traffic )
+    {
+        UnloadMesh( v.m_mesh );
+        if ( v.m_bare.vaoId ) UnloadMesh( v.m_bare );
+    }
+    for ( Mesh &m : m_debris )
+        if ( m.vaoId ) UnloadMesh( m );
+    m_debris = {};
     m_traffic.clear();
     UnloadMesh( m_cone );
     for ( auto &m : m_arrowBoard ) UnloadMesh( m );

@@ -17,6 +17,35 @@
 namespace sunstreak
 {
 
+bool Police::bump( PlayerCar &player, const Models &models, float dt, PlayerHit &hit )
+{
+    if ( m_state == PoliceStateE::NONE || m_model < 0 ) return false;
+    const VehicleModel &vm = models.m_traffic[static_cast<size_t>( m_model )];
+    m_x += m_shove * dt;
+    m_shove -= clampf( m_shove, -SlideFriction * dt, SlideFriction * dt );
+    if ( m_state == PoliceStateE::PARKED )
+    {
+        // Pushed along while it waits: it rolls to a stop.
+        m_s += static_cast<double>( m_speed * dt );
+        m_speed = std::max( 0.0f, m_speed - SlideFriction * dt );
+    }
+    CrashBody other;
+    other.m_s = m_s;
+    other.m_x = m_x;
+    other.m_yaw = m_yaw;
+    other.m_vs = m_speed;
+    other.m_vx = m_shove;
+    other.m_halfLength = vm.m_length * 0.5f;
+    other.m_halfWidth = vm.m_width * 0.5f * 0.92f;
+    other.m_mass = vm.m_mass > 0.0f ? vm.m_mass : crashMass( vm.m_length, vm.m_width, vm.m_truck, false );
+    if ( player.m_airborne || std::abs( player.m_s - m_s ) > 12.0 || !crashPlayer( player, other, dt, hit ) ) return false;
+    m_s = other.m_s;
+    m_x = other.m_x;
+    m_speed = std::max( 0.0f, m_speed + hit.m_dvs );
+    m_shove = clampf( m_shove + hit.m_dvx, -5.0f, 5.0f );
+    return true;
+}
+
 int policeModel( const Models &models, const BiomeDef &place )
 {
     return serviceModel( models, place, "POLICE_CAR" );
@@ -119,6 +148,11 @@ void Police::update( float dt, const Track &track, double s, float x, float spee
         // Flat out, a little slower than the car can go; close behind, level with it.
         float want = top * PolicePace;
         if ( gap < 30.0 ) want = std::max( 0.0f, speed + std::clamp( static_cast<float>( gap ) * 0.35f, -6.0f, 6.0f ) );
+        // Right behind in the car's lane it keeps a distance it can stop in: it does not ram what it chases.
+        const bool inLine = gap > 0.0 && std::abs( m_x - x ) < 2.2f;
+        if ( inLine )
+            want = std::min( want, speed + std::sqrt( 20.0f * std::max( 0.0f, static_cast<float>( gap ) - 7.0f ) ) );
+        if ( inLine && gap < 9.0 ) m_speed = std::min( m_speed, speed + 1.0f );
         const float accel = m_speed < want ? 9.0f : 14.0f;
         m_speed += std::clamp( want - m_speed, -accel * dt, accel * dt );
         m_s += static_cast<double>( m_speed * dt );
@@ -158,7 +192,10 @@ void Police::update( float dt, const Track &track, double s, float x, float spee
         m_s += static_cast<double>( m_speed * dt );
         const Segment &seg = track.segment( static_cast<long>( m_s / SegmentLength ) );
         const float    verge = ( m_x < 0.0f ? -1.0f : 1.0f ) * ( seg.m_halfWidth + RumbleWidth + 1.0f );
-        const float    vx = std::clamp( ( verge - m_x ) * 1.2f, -3.0f, 3.0f ) * std::min( 1.0f, m_speed / 5.0f );
+        // Not across the car's path while the two are level.
+        const bool  across = std::abs( s - m_s ) < 8.0 && ( x - m_x ) * ( verge - m_x ) > 0.0f;
+        const float vx = across ? 0.0f
+                                : std::clamp( ( verge - m_x ) * 1.2f, -3.0f, 3.0f ) * std::min( 1.0f, m_speed / 5.0f );
         m_x += vx * dt;
         m_yaw = std::atan2( vx, std::max( m_speed, 2.0f ) );
         if ( std::abs( s - m_s ) > 700.0 ) m_state = PoliceStateE::NONE;

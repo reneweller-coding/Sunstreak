@@ -121,6 +121,25 @@ Matrix poseMatrix( const Pose &p, const Vec3d &origin )
     return basisMatrix( p.m_left, p.m_up, p.m_forward, relativeTo( p.m_pos, origin ) );
 }
 
+/** @brief The first of the figure numbers (figureMesh) of riders off their two-wheelers. */
+constexpr uint8_t FigureThrown = 16;
+
+/**
+ * @brief The model matrix of a traffic vehicle: its pose, and for a two-wheeler its lean or its fall.
+ * @param[in] c       the vehicle
+ * @param[in] p       its pose
+ * @param[in] origin  where the view is measured from
+ * @return the matrix
+ */
+Matrix leanMatrix( const TrafficCar &c, const Pose &p, const Vec3d &origin )
+{
+    if ( c.m_roll == 0.0f ) return poseMatrix( p, origin );
+    // About the line where the tyres touch the road, raised so that what lies flat lies on it.
+    const Matrix roll = MatrixMultiply( MatrixRotateZ( c.m_roll ),
+                                        MatrixTranslate( 0.0f, 0.2f * std::abs( std::sin( c.m_roll ) ), 0.0f ) );
+    return MatrixMultiply( roll, poseMatrix( p, origin ) );
+}
+
 /**
  * @brief One camera-facing or ribbon quad into raylib's batch.
  * @param[in] a     corner
@@ -496,7 +515,8 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
             {
                 Pose p = roadPose( track, t.m_s, t.m_x, t.m_yaw );
                 p.m_pos.m_y += static_cast<double>( t.m_lift );
-                DrawMesh( in.m_models->m_traffic[t.m_model].m_mesh, m_depthMaterial, poseMatrix( p, origin ) );
+                const VehicleModel &vm = in.m_models->m_traffic[t.m_model];
+                DrawMesh( t.m_down ? vm.m_bare : vm.m_mesh, m_depthMaterial, leanMatrix( t, p, origin ) );
             }
     for ( const PoliceDraw &c : in.m_police )
         if ( std::abs( c.m_s - playerS ) < ShadowExtent )
@@ -527,7 +547,13 @@ const Mesh *Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
         m_figures.clear();
     }
     MeshBuilder mb;
-    if ( ride )
+    if ( ride >= FigureThrown )
+    {
+        // A rider off a two-wheeler: the pose and whether with a helmet are in the number (its colour in the look's).
+        const int code = ride - FigureThrown;
+        buildThrownRider( mb, look, static_cast<RiderPoseE>( code / 2 ), code % 2 != 0, look.m_headColor );
+    }
+    else if ( ride )
         buildRider( mb, look, ride );
     else
         buildFigure( look, mb );
@@ -851,7 +877,8 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             // way rolls forward as its distance falls.
             const double rolled = std::fmod( c.m_s, 4096.0 );
             setF( s, "wheelRoll", static_cast<float>( c.m_oncoming ? 4096.0 - rolled : rolled ) + 0.001f );
-            DrawMesh( models.m_traffic[c.m_model].m_mesh, m_material, poseMatrix( p, origin ) );
+            const VehicleModel &model = models.m_traffic[c.m_model];
+            DrawMesh( c.m_down ? model.m_bare : model.m_mesh, m_material, leanMatrix( c, p, origin ) );
             setF( s, "wheelRoll", 0.0f );
             if ( c.m_siren )
             {
@@ -866,7 +893,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                     MatrixMultiply( MatrixTranslate( 0.0f, vm.m_light.y - 0.12f, -vm.m_length * 0.5f + 0.15f ), m ) );
             }
             const double ahead = c.m_s - playerS;
-            if ( !c.m_animal && c.m_plate < models.m_plates.size() &&
+            if ( !c.m_animal && !c.m_down && c.m_plate < models.m_plates.size() &&
                  ( c.m_oncoming ? std::abs( ahead ) < 90.0 : ahead > -10.0 && ahead < 90.0 ) )
             {
                 // Its number plate behind, in the country's style; what comes the other way shows the one at its front
@@ -903,6 +930,51 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             }
         }
         setF( s, "objectShade", 1.0f );
+        // The riders off their two-wheelers (whatever the setting PEDESTRIANS says: they are traffic).
+        for ( const Rider &r : in.m_traffic->m_riders )
+        {
+            const double dist = r.m_s - playerS;
+            if ( dist > ViewDistance || dist < -static_cast<double>( in.m_behind ) ) continue;
+            RiderPoseE pose = RiderPoseE::STAND;
+            if ( r.m_state == RiderStateE::FLIES || r.m_state == RiderStateE::SLIDES || r.m_state == RiderStateE::LIES )
+                pose = RiderPoseE::LIMP;
+            else if ( r.m_state == RiderStateE::RISES )
+                pose = r.m_timer < 0.55f ? RiderPoseE::CROUCH : RiderPoseE::STOOP;
+            else if ( r.m_state == RiderStateE::SHAKES && r.m_timer > 0.0f )
+                pose = std::fmod( r.m_timer, 0.4f ) < 0.2f ? RiderPoseE::FIST : RiderPoseE::SHAKE;
+            Look look = r.m_look;
+            if ( r.m_helmeted )
+            {
+                look.m_headColor = r.m_helmet;
+                look.m_key = hash64( look.m_key + r.m_helmet.r );
+            }
+            const Mesh *figure = figureMesh( look, std::abs( dist ) > PedestrianFar,
+                                             static_cast<uint8_t>( FigureThrown + 2 * static_cast<int>( pose ) +
+                                                                   ( r.m_helmeted ? 1 : 0 ) ) );
+            if ( !figure ) continue;
+            // Turning about the middle of the body, as a walker who was knocked over does.
+            Pose p = roadPose( track, r.m_s, r.m_x, r.m_yaw );
+            shadows.push_back( { p, 0.55f, r.upright() ? 0.5f : 1.3f } );
+            p.m_pos.m_x += static_cast<double>( p.m_up.x * r.m_h );
+            p.m_pos.m_y += static_cast<double>( p.m_up.y * r.m_h );
+            p.m_pos.m_z += static_cast<double>( p.m_up.z * r.m_h );
+            const Matrix m = MatrixMultiply( MatrixMultiply( MatrixTranslate( 0.0f, -0.9f, 0.0f ), MatrixRotateX( r.m_angle ) ),
+                                             basisMatrix( p.m_left, p.m_up, p.m_forward, relativeTo( p.m_pos, origin ) ) );
+            setF( s, "pedStride", r.m_stride );
+            DrawMesh( *figure, m_material, m );
+        }
+        setF( s, "pedStride", 0.0f );
+        // The pieces that flew off.
+        for ( const Debris &d : in.m_traffic->m_debris )
+        {
+            Pose p = roadPose( track, d.m_s, d.m_x, d.m_angle );
+            p.m_pos.m_x += static_cast<double>( p.m_up.x * d.m_h );
+            p.m_pos.m_y += static_cast<double>( p.m_up.y * d.m_h );
+            p.m_pos.m_z += static_cast<double>( p.m_up.z * d.m_h );
+            const float tumble = d.m_h > 0.06f ? d.m_angle : 0.0f;
+            DrawMesh( models.m_debris[d.m_kind % 3], m_material,
+                      MatrixMultiply( MatrixRotateX( tumble ), poseMatrix( p, origin ) ) );
+        }
         drawMany( models.m_cone, obstacles[0] );
         drawMany( models.m_arrowBoard[0], obstacles[1] );
         drawMany( models.m_arrowBoard[1], obstacles[2] );

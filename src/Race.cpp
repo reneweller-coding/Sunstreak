@@ -208,33 +208,33 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
         const float    dx = player.m_x - r.m_x;
         const float    halfL = ( pl + spec.m_length ) * 0.5f;
         const float    halfW = ( pw + spec.m_width ) * 0.5f * 0.92f;
-        if ( std::abs( ds ) < halfL && std::abs( dx ) < halfW && !player.m_airborne )
+        r.m_x += r.m_shove * dt;
+        r.m_shove -= clampf( r.m_shove, -SlideFriction * dt, SlideFriction * dt );
+        CrashBody other;
+        other.m_s = r.m_s;
+        other.m_x = r.m_x;
+        other.m_yaw = r.m_yaw;
+        other.m_vs = r.m_speed;
+        other.m_vx = r.m_vx + r.m_shove;
+        other.m_halfLength = spec.m_length * 0.5f;
+        other.m_halfWidth = spec.m_width * 0.5f * 0.92f;
+        other.m_mass = PlayerMass;
+        PlayerHit hit;
+        if ( !player.m_airborne && std::abs( ds ) < halfL + 4.0f && std::abs( dx ) < halfW + 2.0f &&
+             crashPlayer( player, other, dt, hit ) )
         {
-            const float side = dx >= 0.0f ? 1.0f : -1.0f;
-            const float rel = player.m_speed - r.m_speed;
-            if ( std::abs( ds ) < halfL * 0.6f )
-            {
-                player.m_x += side * ( halfW - std::abs( dx ) ) * 0.6f;
-                r.m_x -= side * ( halfW - std::abs( dx ) ) * 0.4f;
-                player.m_vx = side * 2.5f;
-                player.m_speed *= 0.985f;
-                ev.m_hit = std::max( ev.m_hit, 0.3f );
-            }
-            else if ( ds < 0.0 )
-            {
-                player.m_speed = std::max( 0.0f, r.m_speed - 1.0f );
-                player.m_s = r.m_s - halfL;
-                r.m_speed += std::max( 0.0f, rel ) * 0.3f;
-                ev.m_hit = std::max( ev.m_hit, clampf( rel / 30.0f, 0.25f, 0.8f ) );
-            }
-            else
-            {
-                r.m_speed = std::max( 0.0f, player.m_speed - 1.0f );
-                r.m_s = player.m_s - halfL;
-                ev.m_hit = std::max( ev.m_hit, 0.25f );
-            }
+            // The same impulse for the rival, who stays on the wheels.
+            r.m_s = other.m_s;
+            r.m_x = other.m_x;
+            r.m_speed = std::max( 0.0f, r.m_speed + hit.m_dvs );
+            r.m_shove = clampf( r.m_shove + hit.m_dvx, -5.0f, 5.0f );
             r.m_hitTimer = 1.2f;
-            player.m_shake = std::max( player.m_shake, ev.m_hit );
+            if ( hit.m_change > 0.4f )
+            {
+                ev.m_hit = std::max( ev.m_hit, clampf( 0.22f + hit.m_change / 18.0f, 0.0f, 1.0f ) );
+                ev.m_crashes.push_back( { hit.m_s, hit.m_x, hit.m_change, CrashKindE::CAR } );
+                player.m_shake = std::max( player.m_shake, ev.m_hit );
+            }
         }
         const float rel = player.m_speed - r.m_speed;
         if ( std::abs( ds ) < 1.0 && std::abs( dx ) < 8.0f && std::abs( rel ) > 8.0f )

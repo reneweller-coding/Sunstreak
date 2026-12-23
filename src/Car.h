@@ -138,6 +138,17 @@ public:
     void crash( float keep, float push );
 
     /**
+     * @brief A collision changes the car's speeds (crashPlayer()); a hard one is a crash, and the car spins as the hit
+     *        turned it.
+     * @param[in] along    the change of speed along the road (m/s)
+     * @param[in] across   and across it
+     * @param[in] yawRate  the yaw rate the hit gave the body (rad/s)
+     * @param[in] mayCrash  false: however great the change, no crash (a gentle enough rear-end hit)
+     * @return true if it was a crash
+     */
+    bool impact( float along, float across, float yawRate, bool mayCrash = true );
+
+    /**
      * @brief The speed in the chosen unit.
      * @param[in] mph  miles per hour instead of km/h
      * @return the speed
@@ -192,6 +203,7 @@ public:
     float   m_draft = 0.0f;         ///< 0..1 in another vehicle's slipstream (set by the game): less drag, more pull
     float   m_spin = 0.0f;          ///< crash spin angle (rad)
     float   m_crashTimer = 0.0f;    ///< seconds of crash left
+    float   m_spinRate = 0.0f;      ///< a crash from a collision: the yaw rate it spins with (0: the fixed turn)
     float   m_shake = 0.0f;         ///< camera shake 0..1
     float   m_wetGrip = 1.0f;       ///< grip of the surface under the car
     float   m_weatherGrip = 1.0f;   ///< what the weather leaves of the grip (rain, snow, sand on the road)

@@ -195,6 +195,11 @@ struct VehicleModel
     bool      m_police = false;   ///< a patrol car, an ambulance or a fire engine (never spawned as everyday traffic)
     Vector3   m_light{};          ///< the middle of its light bar
     uint8_t   m_lamps = 0;        ///< its lamps: 1 red, 2 blue, 3 both
+    float     m_mass = 0.0f;      ///< kg (0: from its size, crashMass())
+    bool      m_twoWheeler = false;   ///< a scooter with its rider, who come apart in a crash
+    Mesh      m_bare{};               ///< a two-wheeler without its rider
+    Color     m_shirt{};              ///< its rider's shirt
+    Color     m_helmet{};             ///< and helmet
 };
 
 /**
@@ -384,6 +389,7 @@ public:
     std::vector<std::array<Mesh, 2>> m_trains;   ///< per train (trainLines()): its power car and a coach, +z ahead
     std::vector<Mesh>                m_sky;      ///< the spectacles' SKY_ shapes (SkyModelE order)
     Mesh                             m_cone{};   ///< traffic cone
+    std::array<Mesh, 3>              m_debris{};   ///< pieces off a crash: a mirror, a hubcap, a strip of bumper
     std::array<Mesh, 2>              m_arrowBoard{};   ///< roadworks board, arrow left / right
     Mesh                             m_shadow{};       ///< unit blob shadow
     std::array<Mesh, 7>              m_plates{};       ///< number plates by style (PlateE), facing -z

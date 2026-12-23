@@ -353,6 +353,7 @@ struct FigurePose
     float m_arm[2] = { 0.0f, 0.0f };     ///< an arm raised forward at the shoulder
     float m_elbow[2] = { 0.0f, 0.0f };   ///< a forearm bent forward at the elbow
     float m_out[2] = { 0.0f, 0.0f };     ///< an arm raised sideways
+    float m_spread[2] = { 0.0f, 0.0f };  ///< a leg set out sideways
 };
 
 /** @brief What a figure does. */
@@ -631,6 +632,11 @@ Vector3 poseVertex( const FigurePose &f, Vector3 p, int limb )
         const int side = limb < 4 ? limb : limb - 4;
         if ( p.y < KneeY ) p = rotX( p, KneeY, 0.0f, f.m_knee[side] );
         p = rotX( p, HipY, 0.0f, -f.m_thigh[side] );
+        if ( f.m_spread[side] != 0.0f )
+        {
+            const float sx = side ? 1.0f : -1.0f;
+            p = rotZ( p, sx * 0.1f, HipY, sx * f.m_spread[side] );
+        }
         p.y -= f.m_drop;
         p.z -= f.m_back;
         return p;
@@ -3210,6 +3216,63 @@ void bicycleOf( MeshBuilder &m, Color frame, bool rack )
 }
 
 }   // namespace
+
+void buildThrownRider( MeshBuilder &out, const Look &look, RiderPoseE pose, bool helmeted, Color helmet )
+{
+    MeshBuilder body;
+    Vector3     head{ 0.0f, 1.62f, 0.0f };
+    if ( pose == RiderPoseE::STAND )
+        buildFigure( look, body );
+    else
+    {
+        FigurePose f;
+        if ( pose == RiderPoseE::LIMP )
+        {
+            // Nearly in one line with the body: the legs a little apart, one knee slightly bent, one arm out to the
+            // side and the other beside the head.
+            f.m_spread[0] = 9.0f * Deg;
+            f.m_spread[1] = 15.0f * Deg;
+            f.m_thigh[1] = 10.0f * Deg;
+            f.m_knee[1] = 20.0f * Deg;
+            f.m_out[0] = 62.0f * Deg;
+            f.m_out[1] = 135.0f * Deg;
+            f.m_elbow[0] = 8.0f * Deg;
+        }
+        else if ( pose == RiderPoseE::CROUCH )
+        {
+            f = poseOf( PoseE::CROUCH, 0.5f );
+            f.m_lean = 42.0f * Deg;
+            f.m_arm[1] = 46.0f * Deg;   // the right hand on the ground
+            f.m_elbow[1] = 4.0f * Deg;
+        }
+        else if ( pose == RiderPoseE::STOOP )
+        {
+            f = poseOf( PoseE::SKATE, 0.5f );
+            f.m_arm[0] = f.m_arm[1] = 24.0f * Deg;
+        }
+        else
+        {
+            f = poseOf( PoseE::ARM_UP, 0.5f );
+            f.m_arm[1] = 140.0f * Deg;
+            f.m_elbow[1] = ( pose == RiderPoseE::SHAKE ? 70.0f : 25.0f ) * Deg;
+        }
+        head = poseVertex( f, head, -1 );
+        auto move = [&f]( Vector3 p, int limb, float ) { return poseVertex( f, p, limb ); };
+        body.appendPosed( figureOf( look ), move, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+    }
+    // Limp, the back lies RiderThick behind the figure's middle: on the road it rests on it, not in it or over it.
+    Vector3 lo{}, hi{};
+    float   back = 0.0f;
+    if ( pose == RiderPoseE::LIMP && body.bounds( lo, hi ) ) back = -RiderThick - lo.z;
+    if ( helmeted ) body.blob( head, Vector3{ 0.15f, 0.14f, 0.16f }, helmet, 41, 0.0f );
+    if ( back == 0.0f && pose == RiderPoseE::STAND )
+    {
+        buildFigure( look, out );   // (append() would drop the codes that swing the limbs)
+        if ( helmeted ) out.blob( head, Vector3{ 0.15f, 0.14f, 0.16f }, helmet, 41, 0.0f );
+        return;
+    }
+    out.append( body, Vector3{ 0.0f, 0.0f, back }, 0.0f, 1.0f );
+}
 
 void buildRider( MeshBuilder &out, const Look &look, uint8_t ride )
 {

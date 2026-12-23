@@ -327,6 +327,30 @@ uint8_t lifeRider( const LifeContext &ctx, float &share );
  */
 void buildRider( MeshBuilder &out, const Look &look, uint8_t ride );
 
+/** @brief How far a limp rider's back lies behind the figure's middle: the height its middle rests at on the road. */
+constexpr float RiderThick = 0.13f;
+
+/** @brief How a rider thrown off a two-wheeler is posed. */
+enum class RiderPoseE : uint8_t
+{
+    STAND,    ///< upright, the limbs free to swing as they walk
+    LIMP,     ///< loose limbs, in the air and on the road
+    CROUCH,   ///< getting up: down on the haunches, a hand on the ground
+    STOOP,    ///< getting up: nearly upright, the knees still bent
+    FIST,     ///< an arm raised
+    SHAKE,    ///< the same with the forearm bent: the fist shaken
+};
+
+/**
+ * @brief Builds the figure of a rider off their two-wheeler: it faces +z and stands on y = 0.
+ * @param[out] out       the triangles (appended)
+ * @param[in]  look      the person's look
+ * @param[in]  pose      how they are
+ * @param[in]  helmeted  with a helmet on
+ * @param[in]  helmet    its colour
+ */
+void buildThrownRider( MeshBuilder &out, const Look &look, RiderPoseE pose, bool helmeted, Color helmet );
+
 /**
  * @brief The colour of a dog's coat.
  * @param[in] coat  which (0..3, LifeDog::m_coat)

@@ -11,6 +11,7 @@
 #pragma once
 
 #include "Car.h"
+#include "Crash.h"
 #include "Rng.h"
 #include "Track.h"
 
@@ -33,6 +34,7 @@ struct Rival
     float  m_x = 0;              ///< lateral offset
     float  m_speed = 0;          ///< m/s
     float  m_vx = 0;             ///< lateral speed
+    float  m_shove = 0;          ///< sideways speed from a collision, which its tyres soon stop
     float  m_yaw = 0;            ///< drawn yaw
     int    m_lane = 0;           ///< target lane
     float  m_launch = 0;         ///< reaction at the start (s)
@@ -64,6 +66,7 @@ struct ResultLine
 struct RaceEvents
 {
     float m_hit = 0.0f;         ///< contact strength
+    std::vector<CrashEvent> m_crashes;   ///< the collisions of this step, for what one sees
     float m_whoosh = 0.0f;      ///< a rival rushing past
     float m_whooshPan = 0.0f;   ///< its side
     int   m_passed = 0;         ///< rivals the player passed (net)

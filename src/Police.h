@@ -7,6 +7,7 @@
  */
 #pragma once
 
+#include "Crash.h"
 #include "Track.h"
 
 #include <cstdint>
@@ -75,6 +76,17 @@ public:
     bool dispatch( const Track &track, double s, float x, float speed, const Models &models );
 
     /**
+     * @brief The player's car and the patrol car touch: the same impulse as with a rival. The patrol car stays on its
+     *        wheels, and a shove it got fades.
+     * @param[in,out] player  the player's car
+     * @param[in]     models  its size and mass
+     * @param[in]     dt      seconds
+     * @param[out]    hit     what happened
+     * @return true if they overlap
+     */
+    bool bump( PlayerCar &player, const Models &models, float dt, PlayerHit &hit );
+
+    /**
      * @brief How far the car is ahead of the patrol car.
      * @param[in] s  the player's distance
      * @return metres (negative: the patrol car is ahead)
@@ -90,6 +102,7 @@ public:
     int          m_siren = 0;                    ///< 0 a wail, 1 the two tones of Europe
     float        m_chaseTime = 0.0f;             ///< seconds since it set off
     float        m_beside = 0.0f;                ///< seconds it has been level with the car
+    float        m_shove = 0.0f;                 ///< sideways speed from a collision, which the tyres soon stop
 
 private:
     int    m_trapStage = -1;   ///< the stage of the trap it belongs to

@@ -194,6 +194,12 @@ struct ReplayFrame
         float  m_yaw;           ///< drawn yaw
         int    m_model;         ///< traffic model, or the rival's driver
         float  m_lift = 0.0f;   ///< height above the road (swimmers)
+        float  m_roll = 0.0f;   ///< a two-wheeler's lean or fall
+        WreckE m_state = WreckE::DRIVES;   ///< what a hit has made of it
+        bool   m_down = false;             ///< a two-wheeler without its rider
+        bool   m_oncoming = false;         ///< comes the other way
+        float  m_slide = 0.0f;             ///< how fast a fallen two-wheeler slides (its sparks)
+        float  m_damage = 0.0f;            ///< how badly it was hit (its smoke)
     };
     float              m_t = 0;              ///< race time
     double             m_s = 0;              ///< the player's distance
@@ -209,6 +215,9 @@ struct ReplayFrame
     bool               m_boost = false;      ///< boosting
     std::vector<Other> m_traffic;            ///< the traffic around
     std::vector<Other> m_rivals;             ///< the rivals
+    std::vector<Rider>  m_riders;            ///< riders off their two-wheelers
+    std::vector<Debris> m_debris;            ///< pieces off a crash
+    std::vector<CrashEvent> m_crashes;       ///< the collisions since the frame before
 };
 
 /** @brief A weather front passing over the road. */
@@ -372,6 +381,12 @@ private:
      * @param[in] speed  how fast
      */
     void sparks( const Vec3d &at, int count, float speed );
+
+    /**
+     * @brief Sparks where two vehicles met, and a little low dust.
+     * @param[in] e  the collision
+     */
+    void crashEffects( const CrashEvent &e );
 
     /** @brief Feeds the engine sound. */
     void updateAudio();
@@ -829,6 +844,9 @@ private:
     Critters               m_critters;             ///< the birds that fly up and the dogs that run along
     Players                m_players;              ///< the players of the games beside the villages
     PedestrianEvents       m_pedEv;                ///< what happened between the car and them this step
+    std::vector<CrashEvent> m_replayCrashes;   ///< the collisions not yet in a frame of the replay
+    float                  m_replayTestAt = 0.0f;   ///< testing: the race time at which the replay starts (0: none)
+    bool                   m_crashTest = false;   ///< testing a collision (--action crash_...): the autopilot stops after it
     Police                 m_police;               ///< the patrol car of the world tour
     Passenger              m_passenger;            ///< the hitchhiker of the moment
     LocalHero              m_hero;                 ///< the local hero of the moment

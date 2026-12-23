@@ -95,6 +95,7 @@ public:
 
 private:
     float m_hitTimer = 0.0f;   ///< seconds since a bump (no second shove at once)
+    float m_shove = 0.0f;      ///< sideways speed from a collision, which the tyres soon stop
 };
 
 }   // namespace sunstreak

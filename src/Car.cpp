@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Car.h"
+#include "Crash.h"
 
 #include "Local.h"
 
@@ -209,10 +210,29 @@ void PlayerCar::crash( float keep, float push )
     m_vx = 0.0f;
     m_crashTimer = 1.1f;
     m_spin = 0.0f;
+    m_spinRate = 0.0f;
     m_driftAmount = 0.0f;
     m_driftYaw = 0.0f;
     m_driftYawVel = 0.0f;
     m_shake = 1.0f;
+}
+
+bool PlayerCar::impact( float along, float across, float yawRate, bool mayCrash )
+{
+    m_speed = std::max( 0.0f, m_speed + ( m_reverse ? -along : along ) );
+    m_vx += across;
+    const float change = std::sqrt( along * along + across * across );
+    m_shake = std::max( m_shake, clampf( change / 12.0f, 0.0f, 1.0f ) );
+    if ( !mayCrash || change < CrashChange || m_crashTimer > 0.0f ) return false;
+    m_crashTimer = 1.1f;
+    m_spin = 0.0f;
+    // A hit square on turns it little, one on a corner spins it round.
+    m_spinRate = clampf( yawRate * 2.0f + ( yawRate >= 0.0f ? 1.5f : -1.5f ), -7.0f, 7.0f );
+    m_driftAmount = 0.0f;
+    m_driftYaw = 0.0f;
+    m_driftYawVel = 0.0f;
+    m_shake = 1.0f;
+    return true;
 }
 
 void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, bool manual )
@@ -447,8 +467,14 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     if ( m_crashTimer > 0.0f )
     {
         m_crashTimer -= dt;
-        m_spin += dt * Tau * 1.1f * std::max( 0.2f, m_crashTimer );
-        if ( m_crashTimer <= 0.0f ) m_spin = 0.0f;
+        m_spin += dt * ( m_spinRate != 0.0f ? m_spinRate : Tau * 1.1f ) * std::max( 0.2f, m_crashTimer );
+        if ( m_crashTimer <= 0.0f && m_spinRate == 0.0f ) m_spin = 0.0f;
+    }
+    else if ( m_spin != 0.0f )
+    {
+        // After a collision's spin the nose comes back round the short way.
+        m_spin = approach( std::remainder( m_spin, Tau ), 0.0f, 6.0f, dt );
+        if ( std::abs( m_spin ) < 0.01f ) m_spin = 0.0f;
     }
 
     // Keep the car within reach of the road.

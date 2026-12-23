@@ -7,6 +7,7 @@
 #include "Achievements.h"
 #include "Car.h"
 #include "Climate.h"
+#include "Crash.h"
 #include "Critters.h"
 #include "Games.h"
 #include "Data.h"
@@ -2614,6 +2615,193 @@ int main()
             check( within && colours && out.m_clothCount == LifeMaxCloths,
                    "laundry stays inside the scene's room, a few quads a piece, and a chunk never holds more than the cap" );
         }
+    }
+
+    {   // Collisions: momentum is kept, the light one gives way, what slides comes to rest, nobody stays lying.
+        auto box = []( double s, float x, float vs, float length, float width, float mass )
+        {
+            CrashBody b;
+            b.m_s = s;
+            b.m_x = x;
+            b.m_vs = vs;
+            b.m_halfLength = length * 0.5f;
+            b.m_halfWidth = width * 0.5f;
+            b.m_mass = mass;
+            return b;
+        };
+        CrashBody a = box( 100.0, 0.0f, 30.0f, 4.4f, 1.8f, PlayerMass ), b = box( 103.9, 0.7f, -8.0f, 4.6f, 1.8f, 1050.0f );
+        a.m_vx = 2.0f;
+        b.m_yaw = 0.3f;
+        const float  ps = a.m_mass * a.m_vs + b.m_mass * b.m_vs, px = a.m_mass * a.m_vx + b.m_mass * b.m_vx;
+        CrashContact c;
+        const bool   met = crashContact( a, b, c );
+        const CrashImpulse hit = crashResolve( a, b, c );
+        check( met && hit.m_closing > 30.0f &&
+                   std::abs( a.m_mass * a.m_vs + b.m_mass * b.m_vs - ps ) < 0.5f &&
+                   std::abs( a.m_mass * a.m_vx + b.m_mass * b.m_vx - px ) < 0.5f,
+               "a collision keeps the momentum" );
+        CrashBody car = box( 0.0, 0.0f, 30.0f, 4.4f, 1.8f, PlayerMass ), bike = box( 3.0, 0.0f, 0.0f, 1.9f, 0.8f, ScooterMass );
+        crashContact( car, bike, c );
+        crashResolve( car, bike, c, 0.05f );
+        std::printf( "      car 30 m/s into a scooter: car %.1f, scooter %.1f m/s\n", car.m_vs, bike.m_vs );
+        check( car.m_vs > 0.85f * 30.0f && bike.m_vs > car.m_vs, "a scooter flies, the car hardly slows" );
+        car = box( 0.0, 0.0f, 30.0f, 4.4f, 1.8f, PlayerMass );
+        CrashBody lorry = box( 7.0, 0.0f, 0.0f, 10.0f, 2.5f, crashMass( 10.0f, 2.5f, true, false ) );
+        crashContact( car, lorry, c );
+        crashResolve( car, lorry, c );
+        std::printf( "      car 30 m/s into a lorry of %.0f kg: lorry %.1f m/s\n", lorry.m_mass, lorry.m_vs );
+        check( lorry.m_vs < 3.5f && car.m_vs < 4.0f, "a lorry hardly moves" );
+        CrashBody loose = box( 0.0, 0.0f, 40.0f, 4.4f, 1.8f, 1250.0f );
+        loose.m_vx = 10.0f;
+        loose.m_spin = 7.0f;
+        int steps = 0;
+        while ( steps < 60 * 20 && !crashSlide( loose, SlideFriction, 1.0f / 60.0f ) ) ++steps;
+        std::printf( "      from 40 m/s it rests after %.1f s and %.0f m\n", steps / 60.0, loose.m_s );
+        check( steps < 60 * 8 && loose.m_vs == 0.0f && loose.m_spin == 0.0f, "what slides comes to rest" );
+        CrashBody one = box( 5.0, 1.0f, 0.0f, 4.0f, 1.8f, 1000.0f ), two = one;
+        const bool same = crashContact( one, two, c );
+        crashResolve( one, two, c );
+        check( same && std::isfinite( one.m_s + two.m_s ) && std::isfinite( one.m_x + two.m_x + one.m_spin + two.m_spin ),
+               "no nonsense with two bodies in one place" );
+
+        // In the traffic: five scooters, then a saloon, then a lorry.
+        Models models;   // no meshes: sizes and masses only
+        models.m_traffic.resize( 3 );
+        models.m_traffic[0].m_length = 1.9f;
+        models.m_traffic[0].m_width = 0.8f;
+        models.m_traffic[0].m_twoWheeler = true;
+        models.m_traffic[1].m_length = 4.6f;
+        models.m_traffic[1].m_width = 1.76f;
+        models.m_traffic[2].m_length = 10.0f;
+        models.m_traffic[2].m_width = 2.5f;
+        models.m_traffic[2].m_truck = true;
+        TrackParams p;
+        p.m_biome = biomeId( "ROUTE_66" );
+        Track road( 5, p );
+        road.generateTo( 4000.0 );
+        for ( int kind = 0; kind < 3; ++kind )
+        {
+            PlayerCar me;
+            me.reset( carSpec( 0 ), StartLine, 0.0f, road );
+            const Segment &seg = road.segment( static_cast<long>( me.m_s / SegmentLength ) );
+            me.m_x = laneCenter( seg.m_lanes - 1, seg.m_lanes, seg.m_halfWidth );
+            me.m_speed = 37.0f;
+            Traffic traffic;
+            traffic.reset( 7, me.m_s );
+            traffic.m_density = 0.0f;
+            traffic.crashNow( kind, me, road, models );
+            me.m_x += 0.5f;   // not quite square on
+            const size_t set = traffic.m_cars.size();
+            float        jump = 0.0f, slowest = 1e9f, strongest = 0.0f, otherMost = 0.0f, riderLongest = 0.0f;
+            std::vector<float> off;   // how long each rider has been off their feet
+            size_t       riders = 0, down = 0;
+            bool         finite = true, slid = false;
+            for ( int k = 0; k < 60 * 9; ++k )
+            {
+                const float   x = me.m_x;
+                TrafficEvents ev;
+                traffic.update( 1.0f / 60.0f, road, me, models, ev );
+                jump = std::max( jump, std::abs( me.m_x - x ) );
+                strongest = std::max( strongest, ev.m_hit );
+                if ( kind > 0 && ev.m_hit > 0.0f && slowest > 1e8f ) slowest = me.m_speed;   // after the first hit
+                if ( kind == 0 && k < 150 ) slowest = std::min( slowest, me.m_speed );
+                // The car drives on for two seconds, then stands where it is.
+                if ( k < 150 ) me.m_s += static_cast<double>( me.m_speed ) / 60.0;
+                else me.m_speed = 0.0f, me.m_x = seg.m_halfWidth + 20.0f;
+                riders = std::max( riders, traffic.m_riders.size() );
+                off.resize( std::max( off.size(), traffic.m_riders.size() ), 0.0f );
+                for ( size_t i = 0; i < traffic.m_riders.size(); ++i )
+                {
+                    const Rider &r = traffic.m_riders[i];
+                    if ( !r.upright() ) riderLongest = std::max( riderLongest, off[i] += 1.0f / 60.0f );
+                    finite = finite && std::isfinite( r.m_s ) && std::isfinite( r.m_x + r.m_h );
+                }
+                size_t now = 0;
+                for ( const TrafficCar &other : traffic.m_cars )
+                {
+                    finite = finite && std::isfinite( other.m_s ) && std::isfinite( other.m_x + other.m_yaw + other.m_speed );
+                    now += other.m_down ? 1 : 0;
+                    slid = slid || other.m_state == WreckE::LOOSE;
+                    if ( kind > 0 ) otherMost = std::max( otherMost, other.m_speed );
+                }
+                down = std::max( down, now );
+                finite = finite && std::isfinite( me.m_speed + me.m_x );
+            }
+            std::printf( "      crash %d: hit %.2f, car then %.1f of 37 m/s, %zu down, %zu riders (%.1f s off their feet), "
+                         "sideways %.2f m a step, the other up to %.1f m/s\n",
+                         kind, strongest, slowest, down, riders, riderLongest, jump, otherMost );
+            if ( kind == 0 )
+                check( set == 5 && down >= 2 && riders == down && riderLongest < 6.0f && slowest > 18.5f && jump < 0.3f && finite,
+                       "into a swarm of scooters: they fall, the riders get up, the car goes on" );
+            else if ( kind == 1 )
+                check( set == 1 && slid && slowest >= 0.4f * 37.0f && jump < 0.3f && finite && strongest > 0.6f,
+                       "into a saloon: it slides, the car never jumps sideways" );
+            else
+                check( set == 1 && !slid && slowest >= 0.4f * 37.0f && jump < 0.3f && finite && otherMost < 14.0f,
+                       "into a lorry: it hardly moves" );
+        }
+    }
+
+    {   // Running into the back of a lorry spins the car only from 18 m/s closing; the patrol car can be touched and
+        // does not run into what it chases.
+        TrackParams p;
+        p.m_biome = biomeId( "ROUTE_66" );
+        Track road( 5, p );
+        road.generateTo( 6000.0 );
+        auto rearEnd = [&]( float closing )
+        {
+            PlayerCar me;
+            me.reset( carSpec( 0 ), 500.0, 0.0f, road );
+            me.m_speed = 10.0f + closing;
+            CrashBody lorry;
+            lorry.m_s = me.m_s + 0.5 * me.m_spec.m_length + 4.9;
+            lorry.m_vs = 10.0f;
+            lorry.m_halfLength = 5.0f;
+            lorry.m_halfWidth = 1.2f;
+            lorry.m_mass = 13000.0f;
+            PlayerHit  hit;
+            const bool met = crashPlayer( me, lorry, 1.0f / 60.0f, hit );
+            return met && me.m_crashTimer > 0.0f;
+        };
+        check( !rearEnd( 14.0f ) && !rearEnd( 17.5f ) && rearEnd( 18.5f ), "a rear-end hit is a crash from 18 m/s closing" );
+
+        Models models;
+        models.m_traffic.resize( 1 );
+        PlayerCar me;
+        me.reset( carSpec( 0 ), 500.0, 0.0f, road );
+        me.m_speed = 30.0f;
+        Police police;
+        police.m_state = PoliceStateE::PARKED;
+        police.m_model = 0;
+        police.m_s = me.m_s + 4.0;
+        police.m_x = 0.6f;
+        PlayerHit  hit;
+        const bool met = police.bump( me, models, 1.0f / 60.0f, hit );
+        check( met && me.m_speed < 30.0f && police.m_speed > 5.0f && police.m_state == PoliceStateE::PARKED,
+               "the parked patrol car is in the way like any car" );
+
+        // A chase, the car braking hard to a stop in front of it: never a touch, and caught in the end.
+        Traffic none;
+        me.reset( carSpec( 0 ), 800.0, 0.0f, road );
+        me.m_speed = 50.0f;
+        Police chase;
+        chase.m_state = PoliceStateE::CHASE;
+        chase.m_model = 0;
+        chase.m_s = me.m_s - 60.0;
+        chase.m_speed = 50.0f;
+        int  touches = 0;
+        bool caught = false;
+        for ( int k = 0; k < 60 * 30 && !caught; ++k )
+        {
+            if ( k > 240 ) me.m_speed = std::max( 0.0f, me.m_speed - 24.0f / 60.0f );
+            me.m_s += static_cast<double>( me.m_speed ) / 60.0;
+            PoliceEvents ev;
+            chase.update( 1.0f / 60.0f, road, me.m_s, me.m_x, me.m_speed, 55.0f, none, models, true, ev );
+            touches += chase.bump( me, models, 1.0f / 60.0f, hit ) ? 1 : 0;
+            caught = caught || ev.m_caught;
+        }
+        std::printf( "      the car brakes to a stop in a chase: %d touches, caught %d\n", touches, caught );
+        check( touches == 0 && caught, "the patrol car does not ram the car it chases" );
     }
 
     std::printf( "%d failure(s)\n", g_failures );

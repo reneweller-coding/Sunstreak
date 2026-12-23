@@ -1108,7 +1108,7 @@ void Game::draw()
             const bool tunnel = ( m_track->segment( static_cast<long>( c.m_s / SegmentLength ) ).m_flags & SEG_TUNNEL ) != 0;
             const bool lit = ( dark > 0.3f || tunnel ) && c.m_lift < 0.5f;
             const bool flashing = c.m_flash > 0.0f && std::fmod( c.m_flash, 0.3f ) > 0.12f;
-            if ( !c.m_braking && c.m_signal == 0 && !lit && !flashing ) continue;
+            if ( c.m_down || ( !c.m_braking && c.m_signal == 0 && !c.hazard() && !lit && !flashing ) ) continue;
             Pose p = roadPose( *m_track, c.m_s, c.m_x, c.m_yaw );
             p.m_pos.m_y += static_cast<double>( c.m_lift );
             const bool  truck = static_cast<size_t>( c.m_model ) < m_models.m_traffic.size() &&
@@ -1121,12 +1121,17 @@ void Game::draw()
                     in.m_glows.push_back( { on( p, side * c.m_width * 0.32f, height, -c.m_length * 0.5f - 0.02f ),
                                             Color{ 255, 30, 18, 120 }, 0.15f, height } );
             // An indicator: amber at the front and the back corner of its side, on and off.
-            if ( c.m_signal != 0 && std::fmod( m_time * 1.5f + static_cast<float>( c.m_plate ) * 0.37f, 1.0f ) < 0.5f )
-                for ( float end : { -1.0f, 1.0f } )
-                    in.m_glows.push_back(
-                        { on( p, ( c.m_oncoming ? 1.0f : -1.0f ) * static_cast<float>( c.m_signal ) * c.m_width * 0.44f,
-                              height, end * ( c.m_length * 0.5f + 0.02f ) ),
-                          Color{ 255, 170, 30, 230 }, 0.2f } );
+            const bool hazard = c.hazard();
+            if ( ( c.m_signal != 0 || hazard ) &&
+                 std::fmod( m_time * 1.5f + static_cast<float>( c.m_plate ) * 0.37f, 1.0f ) < 0.5f )
+                for ( float side : { -1.0f, 1.0f } )
+                {
+                    // Indicating: one side; the hazard lights: both.
+                    if ( !hazard && side != ( c.m_oncoming ? 1.0f : -1.0f ) * static_cast<float>( c.m_signal ) ) continue;
+                    for ( float end : { -1.0f, 1.0f } )
+                        in.m_glows.push_back( { on( p, side * c.m_width * 0.44f, height, end * ( c.m_length * 0.5f + 0.02f ) ),
+                                                Color{ 255, 170, 30, 230 }, 0.2f } );
+                }
             // Its headlights towards the car: at night, and flashed by day at whoever drives in its lane. A light far
             // off still shows as a point.
             if ( c.m_oncoming && away > 0.0 && ( lit || flashing ) )

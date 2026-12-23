@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Hero.h"
+#include "Crash.h"
 
 #include "Local.h"
 #include "Models.h"
@@ -239,25 +240,27 @@ void LocalHero::update( float dt, const Track &track, PlayerCar &player, const T
     const double ds = player.m_s - m_s;
     const float  dx = player.m_x - m_x;
     const float  halfL = spec.m_length, halfW = spec.m_width * 0.92f;
-    if ( std::abs( ds ) < halfL && std::abs( dx ) < halfW && !player.m_airborne )
+    m_x += m_shove * dt;
+    m_shove -= clampf( m_shove, -SlideFriction * dt, SlideFriction * dt );
+    CrashBody other;
+    other.m_s = m_s;
+    other.m_x = m_x;
+    other.m_vs = m_speed;
+    other.m_vx = m_shove;
+    other.m_halfLength = spec.m_length * 0.5f;
+    other.m_halfWidth = spec.m_width * 0.5f * 0.92f;
+    other.m_mass = PlayerMass;
+    PlayerHit hit;
+    if ( !player.m_airborne && std::abs( ds ) < halfL + 4.0f && std::abs( dx ) < halfW + 2.0f &&
+         crashPlayer( player, other, dt, hit ) )
     {
-        const float side = dx >= 0.0f ? 1.0f : -1.0f;
-        if ( std::abs( ds ) < halfL * 0.6f )
-        {
-            player.m_x += side * ( halfW - std::abs( dx ) ) * 0.6f;
-            m_x -= side * ( halfW - std::abs( dx ) ) * 0.4f;
-            if ( m_hitTimer <= 0.0f ) player.m_shake = std::max( player.m_shake, 0.3f );
-        }
-        else if ( ds > 0.0 )
-        {
-            m_s = player.m_s - halfL;
-            m_speed = std::min( m_speed, player.m_speed );
-        }
-        else
-        {
-            player.m_s = m_s - halfL;
-            player.m_speed = std::min( player.m_speed, m_speed );
-        }
+        // The same impulse for the other driver, who stays on the wheels.
+        m_s = other.m_s;
+        m_x = other.m_x;
+        m_speed = std::max( 0.0f, m_speed + hit.m_dvs );
+        m_shove = clampf( m_shove + hit.m_dvx, -5.0f, 5.0f );
+        if ( m_hitTimer <= 0.0f && hit.m_change > 0.4f )
+            player.m_shake = std::max( player.m_shake, clampf( 0.22f + hit.m_change / 18.0f, 0.0f, 1.0f ) );
         m_hitTimer = 0.8f;
     }
 }

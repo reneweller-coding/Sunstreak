@@ -602,7 +602,8 @@ void Game::endReplay()
 void Game::replayStep( float dt )
 {
     m_replayT += dt;
-    while ( m_replayCursor + 1 < m_replay.size() && m_replay[m_replayCursor + 1].m_t <= m_replayT ) ++m_replayCursor;
+    while ( m_replayCursor + 1 < m_replay.size() && m_replay[m_replayCursor + 1].m_t <= m_replayT )
+        for ( const CrashEvent &e : m_replay[++m_replayCursor].m_crashes ) crashEffects( e );
     if ( m_replayCursor + 1 >= m_replay.size() )
     {
         endReplay();
@@ -636,9 +637,16 @@ void Game::replayStep( float dt )
         c.m_width = m_models.m_traffic[static_cast<size_t>( o.m_model )].m_width;
         c.m_lift = o.m_lift;
         c.m_swim = o.m_lift > 0.0f;
-        c.m_oncoming = !c.m_swim && std::cos( o.m_yaw ) < 0.0f;   // heading back along the road: its wheels roll that way
+        c.m_oncoming = o.m_oncoming;   // its wheels roll that way
+        c.m_roll = o.m_roll;
+        c.m_state = o.m_state;
+        c.m_down = o.m_down;
+        c.m_speed = o.m_slide;
+        c.m_damage = o.m_damage;
         m_traffic.m_cars.push_back( c );
     }
+    m_traffic.m_riders = a.m_riders;
+    m_traffic.m_debris = a.m_debris;
     for ( size_t i = 0; i < a.m_rivals.size() && i < m_race.m_rivals.size() && i < b.m_rivals.size(); ++i )
     {
         Rival &r = m_race.m_rivals[i];
@@ -1218,6 +1226,8 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
                  laneCenter( keepLeft ? ( seg.m_lanes - 1 ) / 2 : seg.m_lanes / 2, seg.m_lanes, seg.m_halfWidth ),
                  *m_track );
     m_traffic.reset( seed, startS );
+    m_crashTest = false;
+    m_replayCrashes.clear();
     m_traffic.m_density = params.m_traffic < 0 ? 1.0f : static_cast<float>( params.m_traffic ) / 4.5f;
     m_pedestrians.reset( seed, startS );
     m_critters.reset( seed, startS );
@@ -1832,7 +1842,30 @@ void Game::frame( float dt )
             if ( m_options.m_action == "siren" ) m_traffic.sirenNow();
             if ( m_options.m_action == "oncoming" ) m_traffic.oncomingNow();
             if ( m_options.m_action == "overtaker" ) m_traffic.oncomingNow( 900.0 );
+            {
+                static const char *crashes[] = { "crash_scooters", "crash_car", "crash_truck", "crash_oncoming",
+                                                 "crash_rest" };
+                std::string what = m_options.m_action;
+                // With _replay behind it, the replay starts five seconds later.
+                if ( what.ends_with( "_replay" ) )
+                {
+                    what.erase( what.size() - 7 );
+                    m_replayTestAt = m_raceTime + 5.0f;
+                }
+                for ( int k = 0; k < 5; ++k )
+                    if ( what == crashes[k] )
+                    {
+                        m_traffic.crashNow( k, m_car, *m_track, m_models );
+                        m_crashTest = true;
+                    }
+            }
             m_options.m_action.clear();
+            break;
+        }
+        if ( m_replayTestAt > 0.0f && m_raceTime >= m_replayTestAt )
+        {
+            m_replayTestAt = 0.0f;
+            startReplay( StateE::GAMEOVER );
             break;
         }
         if ( m_setup.m_race )
@@ -2112,6 +2145,7 @@ void Game::simulate( float dt, bool autopilotOn )
     updateCamera( dt );
 
     // The replay keeps the last minute, twenty frames a second.
+    m_replayCrashes.insert( m_replayCrashes.end(), m_ev.m_crashes.begin(), m_ev.m_crashes.end() );
     if ( !m_demo && m_state == StateE::RACE && m_raceTime >= m_replayNext )
     {
         m_replayNext = m_raceTime + 0.05f;
@@ -2130,7 +2164,12 @@ void Game::simulate( float dt, bool autopilotOn )
         f.m_boost = m_car.m_boosting;
         for ( const TrafficCar &c : m_traffic.m_cars )
             if ( std::abs( c.m_s - m_car.m_s ) < 400.0 )
-                f.m_traffic.push_back( { c.m_s, c.m_x, c.m_yaw, c.m_model, c.m_lift } );
+                f.m_traffic.push_back(
+                    { c.m_s, c.m_x, c.m_yaw, c.m_model, c.m_lift, c.m_roll, c.m_state, c.m_down, c.m_oncoming,
+                      c.m_down ? c.m_speed : 0.0f, c.m_damage } );
+        f.m_riders = m_traffic.m_riders;
+        f.m_debris = m_traffic.m_debris;
+        f.m_crashes.swap( m_replayCrashes );
         for ( const Rival &r : m_race.m_rivals ) f.m_rivals.push_back( { r.m_s, r.m_x, r.m_yaw, r.m_driver } );
         m_replay.push_back( std::move( f ) );
         while ( m_replay.size() > 1200 ) m_replay.pop_front();
@@ -2219,7 +2258,7 @@ void Game::step( float h, const CarInput &in )
             best = std::max( best, static_cast<float>( 1.0 - ( gap - 3.0 ) / 27.0 ) );
         };
         for ( const TrafficCar &c : m_traffic.m_cars )
-            if ( !c.m_swim && !c.m_animal && !c.m_oncoming && c.m_lift < 0.5f )
+            if ( !c.m_swim && !c.m_animal && !c.m_oncoming && c.m_lift < 0.5f && c.m_state == WreckE::DRIVES )
                 behind( c.m_s, c.m_x, c.m_width, c.m_speed );
         for ( const Rival &r : m_race.m_rivals ) behind( r.m_s, r.m_x, 1.8f, r.m_speed );
         const float want =
@@ -2307,6 +2346,12 @@ void Game::step( float h, const CarInput &in )
         const bool enabled = m_settings.m_police && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp;
         m_police.update( h, track, m_car.m_s, m_car.m_x, m_car.m_speed, m_car.m_spec.m_topSpeed, m_traffic, m_models,
                          enabled, pe );
+        PlayerHit bumped;
+        if ( m_police.bump( m_car, m_models, h, bumped ) && bumped.m_change > 0.4f )
+        {
+            m_ev.m_hit = std::max( m_ev.m_hit, clampf( 0.22f + bumped.m_change / 18.0f, 0.0f, 1.0f ) );
+            m_ev.m_crashes.push_back( { bumped.m_s, bumped.m_x, bumped.m_change, CrashKindE::CAR } );
+        }
         if ( pe.m_chase )
         {
             popup( "POLICE", "PULL OVER!", Red, 1.0f, 2.4f );
@@ -2840,6 +2885,7 @@ CarInput Game::autopilot( bool assist ) const
         std::vector<std::pair<double, float>> ahead;   // how far, how fast
         for ( const TrafficCar &c : m_traffic.m_cars )
         {
+            if ( c.m_blind ) continue;
             const double gap = c.m_s - m_car.m_s;
             if ( c.m_oncoming || c.m_swim || gap < -6.0 || gap > reach + 200.0 ) continue;
             if ( !theirs( laneOf( c.m_x, lanes, seg.m_halfWidth ) ) ) ahead.emplace_back( gap, c.m_speed );
@@ -2890,6 +2936,7 @@ CarInput Game::autopilot( bool assist ) const
         if ( onc > 0 && theirs( lane ) ) cost += solid && !theirs( current ) ? 4000.0f : 30.0f;
         for ( const TrafficCar &c : m_traffic.m_cars )
         {
+            if ( c.m_blind ) continue;
             const double gap = c.m_s - m_car.m_s;
             if ( c.m_swim ) continue;
             if ( c.m_oncoming )
@@ -2940,6 +2987,7 @@ CarInput Game::autopilot( bool assist ) const
         const float ownSide = oncFirst == 0 ? 1.0f : -1.0f;
         for ( const TrafficCar &c : m_traffic.m_cars )
         {
+            if ( c.m_blind ) continue;
             if ( c.m_oncoming || c.m_swim || ( m_car.m_x - c.m_x ) * ownSide >= 0.0f ) continue;
             const double gap = c.m_s - m_car.m_s, body = ( c.m_length + m_car.m_spec.m_length ) * 0.5 + 3.0;
             const double rel = std::max( 0.0f, m_car.m_speed - c.m_speed );
@@ -2956,6 +3004,7 @@ CarInput Game::autopilot( bool assist ) const
         const float ownSide = oncFirst == 0 ? 1.0f : -1.0f;
         for ( const TrafficCar &c : m_traffic.m_cars )
         {
+            if ( c.m_blind ) continue;
             const double ahead = c.m_s - m_car.m_s;
             if ( !c.m_oncoming || theirs( laneOf( c.m_x, lanes, seg.m_halfWidth ) ) || ahead < 0.0 ) continue;
             if ( ahead > 4.0 * static_cast<double>( std::max( 0.0f, m_car.m_speed ) + c.m_speed ) ) continue;
@@ -2980,6 +3029,7 @@ CarInput Game::autopilot( bool assist ) const
     float follow = 1e9f;
     for ( const TrafficCar &c : m_traffic.m_cars )
     {
+        if ( c.m_blind ) continue;
         const double gap = c.m_s - m_car.m_s - ( c.m_length + m_car.m_spec.m_length ) * 0.5;
         if ( c.m_oncoming ) continue;   // steering keeps out of its way
         const float dx = std::abs( c.m_x - m_car.m_x );
@@ -3028,6 +3078,16 @@ CarInput Game::autopilot( bool assist ) const
     const float feed = m_car.m_drift / steerMax;
     in.m_steer = clampf( feed + ( targetX - m_car.m_x ) * 0.22f - ( m_car.m_vx - m_car.m_drift ) * 0.04f, -1.0f, 1.0f );
     in.m_boost = maxK < 0.0015f && m_car.m_boostTank > 0.35f && m_car.m_speed > 45.0f;
+    // Testing a collision: once it has happened the car stops, so that one sees what follows.
+    if ( !assist && m_crashTest &&
+         ( !m_traffic.m_riders.empty() ||
+           std::any_of( m_traffic.m_cars.begin(), m_traffic.m_cars.end(),
+                        []( const TrafficCar &c ) { return c.m_state != WreckE::DRIVES; } ) ) )
+    {
+        in.m_throttle = 0.0f;
+        in.m_boost = false;
+        in.m_brake = m_car.m_speed > 2.0f ? 1.0f : 0.0f;
+    }
     return in;
 }
 
@@ -3048,6 +3108,27 @@ void Game::sparks( const Vec3d &at, int count, float speed )
         p.m_gravity = 9.8f;
         p.m_drag = 0.8f;
         p.m_streak = true;
+        m_particles.emit( p );
+    }
+}
+
+void Game::crashEffects( const CrashEvent &e )
+{
+    const Vec3d at = m_track->pointAt( e.m_s, e.m_x, 0.5f );
+    if ( e.m_kind != CrashKindE::ANIMAL )
+        sparks( at, std::min( 24, 4 + static_cast<int>( e.m_strength * 2.0f ) ), 2.0f + std::min( 6.0f, e.m_strength * 0.5f ) );
+    // A short low puff: small and thin, so that it hides nobody's lane.
+    Rng &r = m_particles.m_rng;
+    for ( int i = 0; i < std::min( 6, 1 + static_cast<int>( e.m_strength / 3.0f ) ); ++i )
+    {
+        Particle p;
+        p.m_pos = m_track->pointAt( e.m_s, e.m_x + r.range( -0.2f, 0.2f ), 0.25f );
+        p.m_vel = Vector3{ r.range( -0.4f, 0.4f ), r.range( 0.2f, 0.6f ), r.range( -0.4f, 0.4f ) };
+        p.m_maxLife = r.range( 0.4f, 0.7f );
+        p.m_size = 0.2f;
+        p.m_grow = 0.8f;
+        p.m_color = Color{ 150, 144, 136, 80 };
+        p.m_drag = 2.0f;
         m_particles.emit( p );
     }
 }
@@ -3188,7 +3269,7 @@ void Game::handleEvents()
     {
         m_audio.play( m_raceEv.m_hit > 0.6f ? SfxE::CRASH : SfxE::BUMP, m_raceEv.m_hit );
         m_haptics.pulse( 0.5f * m_raceEv.m_hit, 0.35f * m_raceEv.m_hit, 0.25f );
-        sparks( poseLocal( pose, 0.0f, 0.5f, 1.0f ), 10, 5.0f );
+        for ( const CrashEvent &e : m_raceEv.m_crashes ) crashEffects( e );
     }
     if ( m_ev.m_animal >= 0 && !m_demo && m_state == StateE::RACE )
     {
@@ -3208,9 +3289,9 @@ void Game::handleEvents()
     {
         m_audio.play( m_ev.m_hit > 0.6f ? SfxE::CRASH : SfxE::BUMP, m_ev.m_hit );
         m_haptics.pulse( 0.7f * m_ev.m_hit, 0.4f * m_ev.m_hit, 0.3f );
-        sparks( poseLocal( pose, 0.0f, 0.5f, 2.0f ), 14, 6.0f );
         m_combo = 1;
     }
+    for ( const CrashEvent &e : m_ev.m_crashes ) crashEffects( e );
     for ( int i = 0; i < std::min( m_ev.m_cones, 3 ); ++i )
         m_audio.play( SfxE::CONE, 0.9f, m_particles.m_rng.range( -0.4f, 0.4f ) );
     if ( m_ev.m_cones > 0 ) m_haptics.pulse( 0.15f, 0.4f, 0.12f );
@@ -3302,17 +3383,20 @@ void Game::emitParticles( float dt )
     const float outerX = m_car.m_drift >= 0.0f ? 0.8f : -0.8f;
     if ( m_car.m_slip > 0.25f )
     {
-        for ( int i = emitCount( m_car.m_slip * 70.0f, dt, r ); i > 0; --i )
+        // It must not hide who is where on the road: thin outside a drift, and hardly any when the car is slow.
+        const bool  drifting = m_car.m_driftAmount > 0.3f;
+        const float pace = clampf( m_car.m_speed / 15.0f, 0.0f, 1.0f );
+        for ( int i = emitCount( m_car.m_slip * 70.0f * pace, dt, r ); i > 0; --i )
         {
             Particle p;
             const bool outer = m_car.m_driftAmount > 0.3f && r.uniform() < 0.75f;
             p.m_pos = poseLocal( pose, outer ? outerX : ( i % 2 ? 0.8f : -0.8f ), 0.25f, rearZ );
             p.m_vel = Vector3Add( Vector3Scale( carVel, 0.3f ),
                                   Vector3{ r.range( -1.5f, 1.5f ), r.range( 0.4f, 1.4f ), r.range( -1.5f, 1.5f ) } );
-            p.m_maxLife = r.range( 0.8f, 1.4f );
-            p.m_size = 0.4f;
-            p.m_grow = 2.2f;
-            p.m_color = Color{ 214, 214, 220, 110 };
+            p.m_maxLife = r.range( 0.6f, 1.0f );
+            p.m_size = 0.4f * ( 0.4f + 0.6f * pace );
+            p.m_grow = drifting ? 1.7f : 1.2f;
+            p.m_color = Color{ 214, 214, 220, static_cast<unsigned char>( ( drifting ? 95.0f : 75.0f ) * pace ) };
             p.m_drag = 1.5f;
             m_particles.emit( p );
         }
@@ -3538,7 +3622,36 @@ void Game::emitParticles( float dt )
         const Color dustTone = lerpColor( surf.m_road, Color{ 200, 180, 150, 255 }, 0.4f );
         for ( const TrafficCar &c : m_traffic.m_cars )
         {
-            if ( c.m_animal || c.m_swim || c.m_lift > 0.5f || c.m_speed < 10.0f ) continue;
+            // Sparks under a two-wheeler sliding on its side; a thin wisp from the bonnet of what will not drive on.
+            if ( c.m_down && std::abs( c.m_speed ) + std::abs( c.m_vx ) > 2.0f )
+                for ( int i = emitCount( 40.0f, dt, r ); i > 0; --i )
+                {
+                    Particle p;
+                    p.m_pos = track.pointAt( c.m_s, c.m_x + r.range( -0.3f, 0.3f ), 0.06f );
+                    p.m_vel = Vector3Add( Vector3Scale( track.frameAt( c.m_s ).m_forward, c.along() * 0.6f ),
+                                          Vector3{ r.range( -1.5f, 1.5f ), r.range( 0.5f, 2.0f ), r.range( -1.5f, 1.5f ) } );
+                    p.m_maxLife = r.range( 0.15f, 0.35f );
+                    p.m_size = 0.035f;
+                    p.m_color = Color{ 255, 180, 60, 255 };
+                    p.m_glow = 3.0f;
+                    p.m_gravity = 9.8f;
+                    p.m_streak = true;
+                    m_particles.emit( p );
+                }
+            if ( c.m_state == WreckE::RESTS && !c.m_down && c.m_damage >= 0.7f && std::abs( c.m_s - m_car.m_s ) < 250.0 )
+                for ( int i = emitCount( 5.0f, dt, r ); i > 0; --i )
+                {
+                    Particle p;
+                    p.m_pos = poseLocal( roadPose( track, c.m_s, c.m_x, c.m_yaw ), r.range( -0.15f, 0.15f ), 0.95f,
+                                         c.m_length * 0.4f );
+                    p.m_vel = Vector3{ 0.0f, r.range( 0.5f, 0.9f ), 0.0f };
+                    p.m_maxLife = r.range( 0.9f, 1.4f );
+                    p.m_size = 0.12f;
+                    p.m_grow = 0.3f;
+                    p.m_color = Color{ 130, 130, 136, 70 };
+                    m_particles.emit( p );
+                }
+            if ( c.m_animal || c.m_swim || c.m_lift > 0.5f || c.m_speed < 10.0f || c.m_state != WreckE::DRIVES ) continue;
             const double away = c.m_s - m_car.m_s;
             if ( away < -40.0 || away > 160.0 ) continue;
             const BiomeDef &here = biomeDef( track.stageBiome( track.stageAt( c.m_s ) ) );

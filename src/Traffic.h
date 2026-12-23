@@ -16,7 +16,9 @@
 #pragma once
 
 #include "Car.h"
+#include "Crash.h"
 #include "Models.h"
+#include "People.h"
 #include "Rng.h"
 #include "Track.h"
 
@@ -24,6 +26,73 @@
 
 namespace sunstreak
 {
+
+/** @brief What a vehicle that was hit is doing. */
+enum class WreckE : uint8_t
+{
+    DRIVES,     ///< nothing is wrong: it drives
+    LOOSE,      ///< it has lost its grip: it slides and spins
+    RESTS,      ///< it stands where it came to rest
+    RECOVERS,   ///< it turns back into its lane and gets going
+};
+
+/** @brief What a rider thrown off a two-wheeler is doing. Nobody is ever hurt for good. */
+enum class RiderStateE : uint8_t
+{
+    FLIES,    ///< through the air, low and short
+    SLIDES,   ///< along the road
+    LIES,     ///< lies a moment
+    RISES,    ///< gets up
+    WALKS,    ///< to the nearer edge of the road
+    SHAKES,   ///< shakes a fist at the player, then stands
+};
+
+/** @brief A rider off his two-wheeler. */
+struct Rider
+{
+    Look        m_look;                            ///< what they wear
+    Color       m_helmet{};                        ///< the helmet's colour
+    bool        m_helmeted = false;                ///< wears one
+    RiderStateE m_state = RiderStateE::FLIES;      ///< what they do
+    double      m_s = 0.0;                         ///< distance along the road
+    float       m_x = 0.0f;                        ///< lateral offset
+    float       m_h = 0.95f;                       ///< height of the body's middle over the road
+    float       m_vs = 0.0f;                       ///< speed along the road
+    float       m_vx = 0.0f;                       ///< speed across it
+    float       m_vh = 0.0f;                       ///< speed upwards
+    float       m_yaw = 0.0f;                      ///< facing against the road (rad, positive right)
+    float       m_angle = 0.0f;                    ///< tipped over (rad)
+    float       m_lieAngle = 1.57f;                ///< how they come to lie (rad)
+    float       m_timer = 0.0f;                    ///< seconds left (lying, shaking) or spent (rising)
+    float       m_stride = 0.0f;                   ///< how far the limbs swing (rad)
+
+    /**
+     * @brief Whether they are on their feet again.
+     * @return true if they are
+     */
+    bool upright() const { return m_state == RiderStateE::WALKS || m_state == RiderStateE::SHAKES; }
+};
+
+/** @brief A piece that flew off in a collision. */
+struct Debris
+{
+    double  m_s = 0.0;       ///< distance along the road
+    float   m_x = 0.0f;      ///< lateral offset
+    float   m_h = 0.5f;      ///< height over the road
+    float   m_vs = 0.0f;     ///< speed along the road
+    float   m_vx = 0.0f;     ///< across it
+    float   m_vh = 0.0f;     ///< upwards
+    float   m_angle = 0.0f;  ///< how far it has turned (rad)
+    float   m_rate = 0.0f;   ///< how fast it turns (rad/s)
+    float   m_life = 0.0f;   ///< seconds since it flew off
+    uint8_t m_kind = 0;      ///< 0 a mirror, 1 a hubcap, 2 a strip of bumper
+};
+
+constexpr float  RiderRest = 0.13f;  ///< the height of a lying rider's middle (RiderThick of Life.h)
+constexpr float  RiderRise = 0.8f;   ///< seconds a rider takes to get up
+
+constexpr size_t DebrisMax = 24;     ///< pieces on the road at once
+constexpr float  DebrisLife = 5.0f;  ///< seconds until a piece is gone
 
 /** @brief One traffic vehicle. */
 struct TrafficCar
@@ -69,11 +138,28 @@ struct TrafficCar
     float m_flash = 0.0f;       ///< seconds its headlights still flash at the player in its lane
     int8_t m_overtake = 0;   ///< dense oncoming traffic: 1 waits for a chance to overtake, 2 out in the player's half
 
+    WreckE m_state = WreckE::DRIVES;   ///< what a hit has made of it
+    float  m_shove = 0.0f;             ///< sideways speed from a shove, which its tyres soon stop
+    float  m_spin = 0.0f;              ///< loose: its yaw rate (rad/s)
+    float  m_roll = 0.0f;              ///< a two-wheeler's lean or fall (rad)
+    float  m_fallTo = 0.0f;            ///< how far over a fallen two-wheeler lies (rad)
+    bool   m_down = false;             ///< a two-wheeler on its side, its rider off
+    float  m_damage = 0.0f;            ///< 0..1 and more: how badly it was hit
+    float  m_rest = 0.0f;              ///< seconds it still stands before it drives on
+    float  m_stun = 0.0f;              ///< seconds it brakes after a knock
+    bool   m_blind = false;            ///< testing: it neither sees the player nor makes way
+
     /**
      * @brief Its speed along the road.
      * @return m/s, negative for what comes the other way
      */
     float along() const { return m_oncoming ? -m_speed : m_speed; }
+
+    /**
+     * @brief Whether it has its hazard lights on: both indicators.
+     * @return true for a vehicle that was hit hard and has not yet got going again
+     */
+    bool hazard() const { return m_state != WreckE::DRIVES && !m_down && !m_animal; }
 };
 
 /** @brief A cone or an arrow board. */
@@ -111,6 +197,7 @@ struct TrafficEvents
     int   m_met = 0;              ///< oncoming cars that went by
     int   m_headOn = 0;           ///< crashes into what came the other way
     float m_gust = 0.0f;          ///< 0..1 the blast of a lorry or a bus going by the other way
+    std::vector<CrashEvent> m_crashes;   ///< the collisions of this step, for what one sees
 };
 
 /** @brief Traffic and roadworks. */
@@ -182,6 +269,19 @@ public:
         m_oncomingAhead = ahead;
     }
 
+    /**
+     * @brief Puts something to drive into about 60 m in front of the player, slow and straight ahead in the player's
+     *        lane (testing).
+     * @param[in] kind    0 five scooters, 1 a saloon, 2 a lorry, 3 a saloon coming the other way, 4 a saloon that has
+     *                    crashed and stands there already, 35 m ahead
+     * @param[in] player  the player's car
+     * @param[in] track   the road
+     * @param[in] models  vehicle sizes
+     */
+    void crashNow( int kind, const PlayerCar &player, const Track &track, const Models &models );
+
+    std::vector<Rider>      m_riders;           ///< riders off their two-wheelers
+    std::vector<Debris>     m_debris;           ///< pieces that flew off
     std::vector<TrafficCar> m_cars;             ///< the vehicles
     std::vector<Obstacle>   m_obstacles;        ///< cones and boards
     float                   m_density = 1.0f;   ///< the track's traffic factor (0: none)
@@ -189,6 +289,70 @@ public:
                                               ///< 2 normal, 3 dense (the setting)
 
 private:
+    /**
+     * @brief A vehicle as a body of the collisions.
+     * @param[in] c       the vehicle
+     * @param[in] models  vehicle sizes and masses
+     * @return the body
+     */
+    CrashBody body( const TrafficCar &c, const Models &models ) const;
+
+    /**
+     * @brief What a collision makes of a vehicle: a shove, a fall, a slide or an animal that runs off.
+     * @param[in,out] c       the vehicle
+     * @param[in]     after   its body after the collision
+     * @param[in]     dvs     its change of speed along the road
+     * @param[in]     dvx     and across
+     * @param[in]     track   the road
+     * @param[in]     models  vehicle sizes
+     */
+    void struck( TrafficCar &c, const CrashBody &after, float dvs, float dvx, const Track &track,
+                 const Models &models );
+
+    /**
+     * @brief A two-wheeler falls on its side and its rider comes off.
+     * @param[in,out] c       the two-wheeler
+     * @param[in]     after   its body after the collision
+     * @param[in]     dvs     its change of speed along the road
+     * @param[in]     dvx     and across
+     * @param[in]     track   the road
+     * @param[in]     models  what its rider wears
+     */
+    void fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx, const Track &track, const Models &models );
+
+    /**
+     * @brief Drives a vehicle that was hit: it slides, stands, and gets going again if it can.
+     * @param[in,out] c      the vehicle
+     * @param[in]     dt     the step
+     * @param[in]     track  the road
+     */
+    void wreckStep( TrafficCar &c, float dt, const Track &track );
+
+    /**
+     * @brief Collisions between the vehicles, only where at least one of the two was hit.
+     * @param[in]     dt      the step
+     * @param[in]     track   the road
+     * @param[in]     models  vehicle sizes
+     * @param[in,out] ev      what happened
+     */
+    void collide( float dt, const Track &track, const Models &models, TrafficEvents &ev );
+
+    /**
+     * @brief Moves the thrown riders and the pieces.
+     * @param[in] dt      the step
+     * @param[in] track   the road
+     * @param[in] player  the player's car
+     */
+    void ridersStep( float dt, const Track &track, const PlayerCar &player );
+
+    /**
+     * @brief Notes a collision for what one sees, and lets pieces fly off a hard one.
+     * @param[in]     e   the collision
+     * @param[in]     vs  the speed along the road of what was hit
+     * @param[in,out] ev  what happened
+     */
+    void note( const CrashEvent &e, float vs, TrafficEvents &ev );
+
     /**
      * @brief Places cones for roadworks segments not seen yet.
      * @param[in] track  the road
@@ -227,6 +391,7 @@ private:
     double m_oncomingDue = 0.0;    ///< metres of the oncoming stream until its next vehicle
     double m_oncomingAhead = 1050.0;   ///< how far ahead it appears (beyond the fog; closer only for testing)
     float  m_spawnThin = 1.0f;     ///< how much further apart to spawn where only half the lanes go the player's way
+    Rng    m_rngCrash;             ///< what happens in a collision (its own, so a run without one stays as it is)
 };
 
 /** @brief How far an ambulance's or a fire engine's siren carries (metres). */

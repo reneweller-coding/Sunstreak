@@ -45,6 +45,411 @@ void Traffic::reset( uint64_t seed, double startS )
     m_rngOncoming = Rng( seed ^ 0x0C0111E5ull );
     m_oncomingDue = 0.0;
     m_spawnThin = 1.0f;
+    m_riders.clear();
+    m_debris.clear();
+    m_rngCrash = Rng( seed ^ 0xC4A54ull );
+}
+
+CrashBody Traffic::body( const TrafficCar &c, const Models &models ) const
+{
+    const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
+    CrashBody           b;
+    b.m_s = c.m_s;
+    b.m_x = c.m_x;
+    b.m_yaw = c.m_animal ? 0.0f : c.m_yaw;   // an animal's length and width already lie as it walks
+    b.m_vs = c.m_animal ? c.m_speed : c.along();
+    b.m_vx = c.m_state == WreckE::DRIVES ? c.m_vx + c.m_shove : c.m_vx;
+    b.m_spin = c.m_state == WreckE::LOOSE ? c.m_spin : 0.0f;
+    b.m_halfLength = c.m_length * 0.5f;
+    b.m_halfWidth = c.m_down ? 0.5f : c.m_width * 0.5f * 0.92f;
+    b.m_mass = c.m_animal ? animalMass( vm.m_animal )
+               : vm.m_mass > 0.0f ? vm.m_mass
+                                  : crashMass( vm.m_length, vm.m_width, vm.m_truck, vm.m_twoWheeler );
+    return b;
+}
+
+void Traffic::struck( TrafficCar &c, const CrashBody &after, float dvs, float dvx, const Track &track,
+                      const Models &models )
+{
+    const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
+    const float         change = std::sqrt( dvs * dvs + dvx * dvx );
+    const float         dir = c.m_oncoming ? -1.0f : 1.0f;
+    c.m_s = after.m_s;
+    c.m_x = after.m_x;
+    if ( c.m_animal )
+    {
+        // Shoved by its mass, and off it runs (no tumbling animals).
+        c.m_speed = clampf( c.m_speed + dvs, -5.0f, 8.0f );
+        c.m_shove = clampf( c.m_shove + dvx, -6.0f, 6.0f );
+        const float way = std::abs( dvx ) > 0.3f ? dvx : c.m_vx;
+        c.m_vx = std::copysign( std::max( std::abs( c.m_vx ), 4.5f ), way );
+        c.m_yaw = c.m_vx > 0.0f ? Tau * 0.25f : -Tau * 0.25f;
+        c.m_wait = 0.0f;
+        c.m_waited = true;
+        return;
+    }
+    if ( vm.m_twoWheeler && !c.m_down )
+    {
+        // A brush is a wobble; a knock is sometimes saved; more and it falls.
+        if ( change > 2.2f || ( change > 1.2f && m_rngCrash.chance( 0.5f ) ) )
+        {
+            fall( c, after, dvs, dvx, track, models );
+            return;
+        }
+    }
+    if ( vm.m_truck )
+    {
+        // A lorry or a bus hardly moves: it brakes (and honks).
+        c.m_speed = std::max( 0.0f, c.m_speed + dvs * dir );
+        c.m_shove += dvx * 0.5f;
+        if ( change > 0.3f ) c.m_stun = 2.5f;
+    }
+    else if ( ( c.m_state != WreckE::DRIVES && ( change > 0.5f || c.m_state == WreckE::LOOSE ) ) ||
+              ( !vm.m_twoWheeler && change >= LooseChange ) )
+    {
+        c.m_state = WreckE::LOOSE;
+        c.m_speed = after.m_vs * dir;
+        c.m_vx = after.m_vx;
+        c.m_spin = clampf( after.m_spin, -7.0f, 7.0f );
+        c.m_shove = 0.0f;
+        c.m_signal = 0;
+        c.m_overtake = 0;
+    }
+    else if ( c.m_state == WreckE::DRIVES )
+    {
+        // A light touch: shoved aside while its driver steers back.
+        c.m_speed = std::max( 0.0f, c.m_speed + dvs * dir );
+        c.m_shove = clampf( c.m_shove + dvx, -5.0f, 5.0f );
+    }
+    c.m_damage = std::max( c.m_damage, change / 12.0f );
+}
+
+void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx, const Track &track,
+                    const Models &models )
+{
+    const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
+    const float         before = c.along();
+    const float         way = std::abs( dvx ) > 0.2f ? ( dvx > 0.0f ? 1.0f : -1.0f ) : m_rngCrash.sign();
+    c.m_state = WreckE::LOOSE;
+    c.m_down = true;
+    c.m_damage = 1.0f;
+    c.m_fallTo = way * 1.4f;
+    c.m_speed = clampf( after.m_vs, -20.0f, 20.0f ) * ( c.m_oncoming ? -1.0f : 1.0f );
+    c.m_vx = after.m_vx + way * m_rngCrash.range( 0.5f, 1.5f );
+    c.m_spin = clampf( after.m_spin + way * m_rngCrash.range( 1.0f, 3.5f ), -6.0f, 6.0f );
+    c.m_shove = 0.0f;
+    c.m_signal = 0;
+
+    const BiomeDef &place = biomeDef( track.stageBiome( track.stageAt( c.m_s ) ) );
+    LookContext     ctx;
+    ctx.m_country = place.m_country;
+    ctx.m_region = place.m_region;
+    if ( place.m_country ) ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
+    Rider r;
+    r.m_look = pickLook( ctx, m_rngCrash.next() );
+    r.m_look.m_carry = CarryE::NONE;
+    r.m_look.m_umbrella = false;
+    if ( vm.m_shirt.a )
+    {
+        // The shirt they rode in.
+        r.m_look.m_topColor = vm.m_shirt;
+        r.m_look.m_key = hash64( r.m_look.m_key + static_cast<uint64_t>( vm.m_shirt.r ) * 65536u + vm.m_shirt.g );
+    }
+    r.m_helmeted = vm.m_helmet.a != 0 && m_rngCrash.chance( 0.75f );
+    r.m_helmet = vm.m_helmet;
+    if ( r.m_helmeted ) r.m_look.m_head = HeadE::NONE;
+    r.m_look.m_key = hash64( r.m_look.m_key + static_cast<uint64_t>( r.m_look.m_head ) );
+    r.m_s = c.m_s;
+    r.m_x = c.m_x;
+    r.m_vs = before + dvs * 0.9f;
+    r.m_vx = dvx * 0.9f + way * m_rngCrash.range( 0.6f, 1.8f );
+    const float speed = std::sqrt( r.m_vs * r.m_vs + r.m_vx * r.m_vx );
+    if ( speed > 12.0f )
+    {
+        r.m_vs *= 12.0f / speed;
+        r.m_vx *= 12.0f / speed;
+    }
+    r.m_vh = m_rngCrash.range( 1.4f, 2.2f );
+    r.m_lieAngle = -Tau * 0.25f;   // on their back
+    m_riders.push_back( r );
+}
+
+void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
+{
+    const Segment &seg = track.segment( static_cast<long>( c.m_s / SegmentLength ) );
+    const float    dir = c.m_oncoming ? -1.0f : 1.0f;
+    const float    heading = c.m_oncoming ? Tau * 0.5f : 0.0f;
+    if ( c.m_down ) c.m_roll = approach( c.m_roll, c.m_fallTo, 9.0f, dt );
+    if ( c.m_state == WreckE::LOOSE )
+    {
+        CrashBody b;
+        b.m_s = c.m_s;
+        b.m_x = c.m_x;
+        b.m_yaw = c.m_yaw;
+        b.m_vs = c.m_speed * dir;
+        b.m_vx = c.m_vx;
+        b.m_spin = c.m_spin;
+        const bool rests = crashSlide( b, c.m_down ? BikeFriction : SlideFriction, dt );
+        c.m_s = b.m_s;
+        c.m_x = b.m_x;
+        c.m_yaw = b.m_yaw;
+        c.m_speed = b.m_vs * dir;
+        c.m_vx = b.m_vx;
+        c.m_spin = b.m_spin;
+        const float edge = seg.m_halfWidth + 2.5f;
+        if ( std::abs( c.m_x ) > edge )
+        {
+            c.m_x = std::copysign( edge, c.m_x );
+            c.m_vx = 0.0f;
+        }
+        if ( rests )
+        {
+            c.m_state = WreckE::RESTS;
+            c.m_speed = c.m_vx = c.m_spin = 0.0f;
+            c.m_rest = m_rngCrash.range( 4.0f, 7.0f );
+        }
+    }
+    else if ( c.m_state == WreckE::RESTS )
+    {
+        c.m_speed = c.m_vx = 0.0f;
+        // Little damage and not turned round: after a while it drives on. Else it stays until it is left behind.
+        if ( !c.m_down && c.m_damage < 0.7f && std::cos( c.m_yaw - heading ) > 0.1f )
+        {
+            c.m_rest -= dt;
+            if ( c.m_rest <= 0.0f ) c.m_state = WreckE::RECOVERS;
+        }
+    }
+    else
+    {
+        // Back into its lane, slowly at first.
+        const float err = std::remainder( heading - c.m_yaw, Tau );
+        c.m_yaw += clampf( err, -0.7f * dt, 0.7f * dt );
+        c.m_speed = std::min( std::max( 0.0f, c.m_speed ) + 1.2f * dt, std::max( 4.0f, c.m_cruise * 0.5f ) );
+        c.m_s += static_cast<double>( dir * c.m_speed * std::cos( err ) * dt );
+        const int   lane = laneOf( c.m_x, seg.m_lanes, seg.m_halfWidth );
+        const float dx = laneCenter( lane, seg.m_lanes, seg.m_halfWidth ) - c.m_x;
+        c.m_vx = clampf( dx, -1.2f, 1.2f ) * std::min( 1.0f, c.m_speed / 3.0f );
+        c.m_x += c.m_vx * dt;
+        if ( std::abs( err ) < 0.05f && std::abs( dx ) < 0.5f )
+        {
+            c.m_state = WreckE::DRIVES;
+            c.m_damage = 0.0f;
+            c.m_signalWait = 0.0f;
+            c.m_lanes = static_cast<uint8_t>( seg.m_lanes );
+        }
+    }
+    c.m_lane = std::abs( c.m_x ) < seg.m_halfWidth + 0.3f ? laneOf( c.m_x, seg.m_lanes, seg.m_halfWidth ) : -1;
+    c.m_braking = false;
+    if ( c.m_hitTimer > 0.0f ) c.m_hitTimer -= dt;
+}
+
+void Traffic::collide( float dt, const Track &track, const Models &models, TrafficEvents &ev )
+{
+    for ( size_t i = 0; i < m_cars.size(); ++i )
+    {
+        if ( m_cars[i].m_state == WreckE::DRIVES || m_cars[i].m_swim ) continue;
+        for ( size_t j = 0; j < m_cars.size(); ++j )
+        {
+            TrafficCar &a = m_cars[i], &b = m_cars[j];
+            if ( j == i || b.m_swim || b.m_gone || ( b.m_state != WreckE::DRIVES && j < i ) ) continue;
+            if ( std::abs( a.m_s - b.m_s ) > 0.5 * static_cast<double>( a.m_length + b.m_length ) + 1.0 ) continue;
+            CrashBody    ba = body( a, models ), bb = body( b, models );
+            CrashContact c;
+            if ( !crashContact( ba, bb, c, dt ) ) continue;
+            const CrashImpulse hit = crashResolve( ba, bb, c );
+            const double       at = ba.m_s + static_cast<double>( c.m_ps );
+            const float        across = ba.m_x + c.m_px;
+            struck( a, ba, hit.m_dvsA, hit.m_dvxA, track, models );
+            struck( b, bb, hit.m_dvsB, hit.m_dvxB, track, models );
+            if ( hit.m_closing > 2.0f )
+                note( CrashEvent{ at, across, std::max( hit.changeA(), hit.changeB() ),
+                                  a.m_down || b.m_down ? CrashKindE::SCOOTER : CrashKindE::CAR },
+                      bb.m_vs, ev );
+        }
+    }
+}
+
+void Traffic::note( const CrashEvent &e, float vs, TrafficEvents &ev )
+{
+    ev.m_crashes.push_back( e );
+    if ( e.m_strength < 4.0f || e.m_kind == CrashKindE::ANIMAL ) return;
+    const int count = std::min( 6, 1 + static_cast<int>( e.m_strength / 4.0f ) );
+    for ( int k = 0; k < count; ++k )
+    {
+        Debris d;
+        d.m_s = e.m_s;
+        d.m_x = e.m_x;
+        d.m_h = m_rngCrash.range( 0.4f, 0.9f );
+        d.m_vs = vs + m_rngCrash.range( -3.0f, 6.0f );
+        d.m_vx = m_rngCrash.range( -4.0f, 4.0f );
+        d.m_vh = m_rngCrash.range( 1.5f, 4.5f );
+        d.m_rate = m_rngCrash.range( -14.0f, 14.0f );
+        d.m_kind = static_cast<uint8_t>( m_rngCrash.rangeInt( 0, 2 ) );
+        m_debris.push_back( d );
+    }
+    while ( m_debris.size() > DebrisMax ) m_debris.erase( m_debris.begin() );
+}
+
+void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player )
+{
+    for ( Rider &r : m_riders )
+    {
+        const Segment &seg = track.segment( static_cast<long>( r.m_s / SegmentLength ) );
+        const double   ds = r.m_s - player.m_s;
+        const float    dx = r.m_x - player.m_x;
+        if ( player.m_speed > 1.0f && !player.m_airborne && r.m_state != RiderStateE::FLIES &&
+             r.m_state != RiderStateE::SLIDES &&
+             std::abs( ds ) < static_cast<double>( player.m_spec.m_length ) * 0.5 + 0.8 &&
+             std::abs( dx ) < player.m_spec.m_width * 0.5f + 0.35f )
+        {
+            // Out of the car's way with a hop: nobody is ever hurt.
+            r.m_state = RiderStateE::FLIES;
+            r.m_vx = ( dx >= 0.0f ? 1.0f : -1.0f ) * 4.0f;
+            r.m_vs = std::min( 5.0f, player.m_speed * 0.3f );
+            r.m_vh = 2.0f;
+            r.m_stride = 0.0f;
+        }
+        switch ( r.m_state )
+        {
+        case RiderStateE::FLIES:
+        case RiderStateE::SLIDES:
+        {
+            if ( r.m_state == RiderStateE::FLIES )
+            {
+                r.m_vh -= 9.81f * dt;
+                r.m_h += r.m_vh * dt;
+                r.m_angle = approach( r.m_angle, r.m_lieAngle, 6.0f, dt );
+                if ( r.m_h <= RiderRest && r.m_vh < 0.0f )
+                {
+                    r.m_h = RiderRest;
+                    r.m_angle = r.m_lieAngle;
+                    r.m_state = RiderStateE::SLIDES;
+                }
+            }
+            else
+            {
+                const float speed = std::sqrt( r.m_vs * r.m_vs + r.m_vx * r.m_vx );
+                const float k = speed > 1e-3f ? std::max( 0.0f, speed - 7.0f * dt ) / speed : 0.0f;
+                r.m_vs *= k;
+                r.m_vx *= k;
+                if ( speed * k < 0.2f )
+                {
+                    r.m_state = RiderStateE::LIES;
+                    r.m_timer = m_rngCrash.range( 1.5f, 2.2f );
+                }
+            }
+            r.m_s += static_cast<double>( r.m_vs * dt );
+            r.m_x = clampf( r.m_x + r.m_vx * dt, -seg.m_halfWidth - 2.0f, seg.m_halfWidth + 2.0f );
+            break;
+        }
+        case RiderStateE::LIES:
+            r.m_timer -= dt;
+            if ( r.m_timer <= 0.0f )
+            {
+                r.m_state = RiderStateE::RISES;
+                r.m_timer = 0.0f;
+            }
+            break;
+        case RiderStateE::RISES:
+        {
+            // Up onto the haunches, a moment there, then upright (the poses are the renderer's).
+            r.m_timer += dt;
+            const float k = std::min( 1.0f, r.m_timer / 0.3f );
+            r.m_angle = r.m_lieAngle * ( 1.0f - k );
+            r.m_h = lerpf( RiderRest, 0.9f, k );
+            if ( r.m_timer >= RiderRise ) r.m_state = RiderStateE::WALKS;
+            break;
+        }
+        case RiderStateE::WALKS:
+        {
+            const float side = r.m_x >= 0.0f ? 1.0f : -1.0f;
+            r.m_h = 0.9f;
+            r.m_angle = 0.0f;
+            r.m_yaw = side * Tau * 0.25f;
+            r.m_stride = 0.5f;
+            r.m_x += side * 1.6f * dt;
+            if ( std::abs( r.m_x ) >= seg.m_halfWidth + 0.7f )
+            {
+                r.m_state = RiderStateE::SHAKES;
+                r.m_stride = 0.0f;
+                r.m_timer = 4.0f;
+            }
+            break;
+        }
+        case RiderStateE::SHAKES:
+            r.m_yaw = std::atan2( player.m_x - r.m_x, static_cast<float>( player.m_s - r.m_s ) );
+            r.m_timer = std::max( 0.0f, r.m_timer - dt );
+            break;
+        }
+    }
+    std::erase_if( m_riders, [&]( const Rider &r )
+                   { return r.m_s < player.m_s - 140.0 || r.m_s > player.m_s + 1700.0; } );
+    for ( Debris &d : m_debris )
+    {
+        d.m_life += dt;
+        d.m_vh -= 9.81f * dt;
+        d.m_h += d.m_vh * dt;
+        d.m_s += static_cast<double>( d.m_vs * dt );
+        d.m_x += d.m_vx * dt;
+        d.m_angle += d.m_rate * dt;
+        if ( d.m_h < 0.05f && d.m_vh < 0.0f )
+        {
+            d.m_h = 0.05f;
+            d.m_vh = d.m_vh < -1.0f ? -d.m_vh * 0.35f : 0.0f;
+            d.m_vs *= 0.7f;
+            d.m_vx *= 0.7f;
+            d.m_rate *= 0.6f;
+        }
+    }
+    std::erase_if( m_debris, []( const Debris &d ) { return d.m_life > DebrisLife; } );
+}
+
+void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, const Models &models )
+{
+    int model = -1;
+    for ( size_t i = 0; i < models.m_traffic.size() && model < 0; ++i )
+    {
+        const VehicleModel &vm = models.m_traffic[i];
+        if ( vm.m_animal != PropKindE::COUNT || vm.m_police ) continue;
+        const bool fits = kind == 0   ? vm.m_twoWheeler
+                          : kind == 2 ? vm.m_truck && vm.m_fleets == 0
+                                      : !vm.m_truck && vm.m_fleets == 0 && vm.m_length > 4.3f && vm.m_length < 4.8f;
+        if ( fits ) model = static_cast<int>( i );
+    }
+    if ( model < 0 ) return;
+    std::erase_if( m_cars, [&]( const TrafficCar &c )
+                   { return c.m_s > player.m_s - 20.0 && c.m_s < player.m_s + 250.0; } );
+    const VehicleModel &vm = models.m_traffic[static_cast<size_t>( model )];
+    const Segment      &seg = track.segment( static_cast<long>( ( player.m_s + 60.0 ) / SegmentLength ) );
+    const int           lane = laneOf( player.m_x, seg.m_lanes, seg.m_halfWidth );
+    static const float  Across[5] = { 0.0f, -0.8f, 0.8f, -0.35f, 0.45f };
+    static const float  Ahead[5] = { 0.0f, 2.5f, 3.5f, 6.0f, 8.5f };
+    for ( int k = 0; k < ( kind == 0 ? 5 : 1 ); ++k )
+    {
+        TrafficCar c;
+        c.m_model = model;
+        c.m_length = vm.m_length;
+        c.m_width = vm.m_width;
+        c.m_s = player.m_s + 60.0 + static_cast<double>( kind == 0 ? Ahead[k] : 0.0f );
+        c.m_x = player.m_x + ( kind == 0 ? Across[k] : 0.0f );
+        c.m_lane = lane;
+        c.m_xOff = c.m_x - laneCenter( lane, seg.m_lanes, seg.m_halfWidth );
+        c.m_speed = c.m_cruise = kind == 3 ? 12.0f : 7.0f;
+        c.m_swarm = kind == 0;
+        c.m_blind = true;
+        c.m_oncoming = kind == 3;
+        c.m_yaw = kind == 3 ? Tau * 0.5f : 0.0f;
+        if ( kind == 4 )
+        {
+            c.m_s = player.m_s + 35.0;
+            c.m_yaw = 0.35f;
+            c.m_speed = 0.0f;
+            c.m_state = WreckE::RESTS;
+            c.m_rest = 30.0f;
+            c.m_damage = 0.4f;
+        }
+        m_cars.push_back( c );
+    }
 }
 
 int Traffic::oncomingLanes( const Track &track, const Segment &seg, int &first, int &last ) const
@@ -99,7 +504,7 @@ int Traffic::flash( const PlayerCar &player )
     {
         const double gap = c.m_s - player.m_s;
         if ( gap < 2.0 || gap > 110.0 || c.m_animal || c.m_swim || c.m_siren || c.m_gone || c.m_yield > 0.0f ) continue;
-        if ( c.m_oncoming ) continue;   // what comes the other way answers with its own lights
+        if ( c.m_oncoming || c.m_state != WreckE::DRIVES ) continue;   // the others answer with their own lights
         if ( std::abs( c.m_x - player.m_x ) > ( c.m_width + player.m_spec.m_width ) * 0.5f + 0.8f ) continue;
         if ( c.m_speed > player.m_speed + 2.0f ) continue;
         if ( c.m_chaos && m_rng.chance( 0.5f ) ) continue;
@@ -530,6 +935,22 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             if ( c.m_s - e->m_s > -8.0 && c.m_s - e->m_s < 160.0 ) c.m_yield = 2.0f;
     }
 
+    // What lies or stands in the road after a collision: everyone, both ways, brakes and goes round it.
+    struct Hazard
+    {
+        double m_s;                     // where along the road
+        float  m_x, m_halfL, m_halfW;   // across, and how far it reaches
+    };
+    std::vector<Hazard> hazards;
+    for ( const TrafficCar &c : m_cars )
+        if ( c.m_state != WreckE::DRIVES )
+        {
+            const float sn = std::abs( std::sin( c.m_yaw ) ), cs = std::abs( std::cos( c.m_yaw ) );
+            hazards.push_back( { c.m_s, c.m_x, 0.5f * ( c.m_length * cs + c.m_width * sn ),
+                                 0.5f * ( c.m_width * cs + c.m_length * sn ) } );
+        }
+    for ( const Rider &r : m_riders ) hazards.push_back( { r.m_s, r.m_x, 0.9f, 0.45f } );
+
     // Drive.
     for ( TrafficCar &c : m_cars )
     {
@@ -566,8 +987,15 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 c.m_x += c.m_vx * dt;
             c.m_speed = approach( c.m_speed, 0.0f, 3.0f, dt );
             c.m_s += static_cast<double>( c.m_speed ) * dt;
+            c.m_x += c.m_shove * dt;
+            c.m_shove -= clampf( c.m_shove, -SlideFriction * dt, SlideFriction * dt );
             c.m_lane = std::abs( c.m_x ) < seg.m_halfWidth + 0.8f ? laneOf( c.m_x, lanes, seg.m_halfWidth ) : -1;
             if ( c.m_hitTimer > 0.0f ) c.m_hitTimer -= dt;
+            continue;
+        }
+        if ( c.m_state != WreckE::DRIVES )
+        {
+            wreckStep( c, dt, track );
             continue;
         }
         // The road gained or lost lanes (a fork widening or narrowing it): the lane is where the car is, not its number.
@@ -581,13 +1009,13 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         // one at the middle of the road, its slow side its edge. `dir` is its way along the road.
         int       oncFirst = 0, oncLast = -1;
         const int onc = oncomingLanes( track, seg, oncFirst, oncLast );
-        if ( c.m_oncoming && onc == 0 )
+        if ( c.m_oncoming && onc == 0 && !c.m_blind )
         {
             c.m_gone = true;   // no road for it any more (the setting was turned off)
             continue;
         }
         int lo = 0, hi = lanes - 1;
-        if ( c.m_oncoming )
+        if ( c.m_oncoming && onc > 0 )
         {
             lo = oncFirst;
             hi = oncLast;
@@ -761,7 +1189,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         for ( const TrafficCar &o : m_cars )
         {
-            if ( &o == &c || c.m_siren || ( c.m_swarm && o.m_swarm ) ) continue;
+            if ( &o == &c || c.m_siren || ( c.m_swarm && o.m_swarm ) || o.m_state != WreckE::DRIVES ) continue;
             if ( o.m_oncoming && o.m_overtake == 2 && !c.m_oncoming && o.m_lane == c.m_lane )
             {
                 // An overtaker coming at it in its lane: it slows to let it back in.
@@ -792,7 +1220,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         const float reach = ( c.m_width + player.m_spec.m_width ) * 0.5f;
         const float apart = std::abs( player.m_x - c.m_x );
-        if ( c.m_oncoming )
+        if ( c.m_oncoming && !c.m_blind )
         {
             // The player near its half, coming at it: it keeps to its edge to leave room. In its lane: it flashes its
             // lights and sounds its horn; and it brakes for a car that stands in its way.
@@ -832,6 +1260,76 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 c.m_dodge = 0.8f;
         }
         if ( c.m_flash > 0.0f ) c.m_flash -= dt;
+        if ( c.m_stun > 0.0f )
+        {
+            c.m_stun -= dt;
+            want = std::min( want, c.m_cruise * 0.4f );
+            braking = std::max( braking, 3.0f );
+        }
+        // A crash or a fallen rider ahead: another lane if one is free, else round it, else stop before it.
+        float round = 1e9f;   // where it steers to get round
+        if ( !hazards.empty() && !c.m_blind )
+        {
+            const float   mine = laneCenter( c.m_lane, lanes, seg.m_halfWidth ) + c.m_xOff;
+            const Hazard *near = nullptr;
+            double        nearGap = 1e9;
+            auto          ahead = [&]( const Hazard &h )
+            { return ( h.m_s - c.m_s ) * dir - static_cast<double>( h.m_halfL + c.m_length * 0.5f ); };
+            auto seen = [&]( const Hazard &h )
+            {
+                const double gap = ahead( h );
+                return gap < 14.0 + 2.2 * static_cast<double>( c.m_speed ) &&
+                       gap > -static_cast<double>( 2.0f * h.m_halfL + c.m_length );
+            };
+            for ( const Hazard &h : hazards )
+            {
+                const float clear = h.m_halfW + c.m_width * 0.5f + 0.35f;
+                if ( seen( h ) && ahead( h ) < nearGap &&
+                     ( std::abs( h.m_x - mine ) < clear || std::abs( h.m_x - c.m_x ) < clear - 0.25f ) )
+                {
+                    near = &h;
+                    nearGap = ahead( h );
+                }
+            }
+            if ( near )
+            {
+                const float clear = near->m_halfW + c.m_width * 0.5f + 0.35f;
+                bool        other = false;
+                for ( int d : { -1, 1 } )
+                {
+                    const int l = c.m_lane + d;
+                    if ( other || l < 0 || l >= lanes || !ownLane( l ) || closedAhead( l, 80.0 ) || !roomIn( l ) )
+                        continue;
+                    const float x = laneCenter( l, lanes, seg.m_halfWidth ) + c.m_xOff;
+                    auto        taken = [&]( const Hazard &h )
+                    { return seen( h ) && std::abs( h.m_x - x ) < h.m_halfW + c.m_width * 0.5f + 0.35f; };
+                    if ( std::any_of( hazards.begin(), hazards.end(), taken ) ) continue;
+                    c.m_lane = l;
+                    other = true;
+                }
+                if ( !other )
+                {
+                    // Round it within its half (a wheel over the middle at most).
+                    const float low = laneCenter( lo, lanes, seg.m_halfWidth ) - laneW * 0.5f;
+                    const float high = laneCenter( hi, lanes, seg.m_halfWidth ) + laneW * 0.5f;
+                    const float side = c.m_x >= near->m_x ? 1.0f : -1.0f;
+                    for ( float s : { side, -side } )
+                    {
+                        const float x = near->m_x + s * ( clear + 0.1f );
+                        if ( round < 1e8f || x < low + c.m_width * 0.5f - 0.8f || x > high - c.m_width * 0.5f + 0.8f ||
+                             std::abs( x ) > seg.m_halfWidth - c.m_width * 0.5f + 0.5f )
+                            continue;
+                        round = x;
+                    }
+                }
+                if ( std::abs( near->m_x - c.m_x ) < clear - 0.25f && nearGap > -1.0 )
+                {
+                    const float room = std::max( 0.0f, static_cast<float>( nearGap ) - 2.0f );
+                    want = std::min( want, std::sqrt( 10.0f * room ) + ( other || round < 1e8f ? 3.0f : 0.0f ) );
+                    braking = 6.0f;
+                }
+            }
+        }
         c.m_braking = want < c.m_speed - 1.5f;
         c.m_speed = approach( c.m_speed, std::max( 0.0f, want ), want < c.m_speed ? braking : 0.5f, dt );
         // Before it changes lanes a car indicates for a moment and only then moves over (where the lines are a
@@ -875,10 +1373,16 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 c.m_gone = v > ForkPeel;
             }
         }
+        if ( round < 1e8f ) target = round;
         // Making room it moves over smartly.
-        const float quick = c.m_dodge > 0.0f ? 2.0f : 1.0f;
+        const float quick = c.m_dodge > 0.0f || round < 1e8f ? 2.0f : 1.0f;
         c.m_vx = clampf( ( target - c.m_x ) * 1.3f * quick, -2.6f * quick, 2.6f * quick );
-        c.m_x += c.m_vx * dt;
+        c.m_x += ( c.m_vx + c.m_shove ) * dt;
+        c.m_shove -= clampf( c.m_shove, -SlideFriction * dt, SlideFriction * dt );
+        // A two-wheeler that was touched wobbles.
+        c.m_roll = c.m_hitTimer > 0.0f && models.m_traffic[static_cast<size_t>( c.m_model )].m_twoWheeler
+                       ? std::sin( c.m_hitTimer * 14.0f ) * 0.22f * c.m_hitTimer
+                       : 0.0f;
         if ( c.m_signal != 0 && c.m_signalWait <= 0.0f && c.m_yield <= 0.0f && std::abs( target - c.m_x ) < 0.3f )
             c.m_signal = 0;   // arrived in its lane
         c.m_yaw = std::atan2( c.m_vx, static_cast<float>( dir ) * std::max( c.m_speed, 5.0f ) );
@@ -886,78 +1390,50 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         if ( c.m_hitTimer > 0.0f ) c.m_hitTimer -= dt;
     }
 
+    collide( dt, track, models, ev );
+    ridersStep( dt, track, player );
+
     // Contact with the player, overtakes, near misses.
     const float pl = player.m_spec.m_length, pw = player.m_spec.m_width;
     for ( TrafficCar &c : m_cars )
     {
         if ( c.m_swim ) continue;
         const double ds = player.m_s - c.m_s;
-        const float  dx = player.m_x - c.m_x;
-        const float  halfL = ( pl + c.m_length ) * 0.5f;
+        const float dx = player.m_x - c.m_x;
+        const float halfL = ( pl + c.m_length ) * 0.5f;
         const float  halfW = ( pw + c.m_width ) * 0.5f * 0.92f;
         const bool   lowEnough = !player.m_airborne || player.m_y - track.surfaceHeight( player.m_s, player.m_x ) < 1.2;
-        if ( std::abs( ds ) < halfL && std::abs( dx ) < halfW && lowEnough )
+        PlayerHit hit;
+        CrashBody other = body( c, models );
+        if ( lowEnough && std::abs( ds ) < halfL + 4.0f && crashPlayer( player, other, dt, hit ) )
         {
-            const float rel = player.m_speed - c.m_speed;
-            const float side = dx >= 0.0f ? 1.0f : -1.0f;
-            if ( c.m_oncoming )
+            const bool wasDown = c.m_down;
+            struck( c, other, hit.m_dvs, hit.m_dvx, track, models );
+            c.m_hitTimer = 1.5f;
+            if ( hit.m_change > 0.4f )
             {
-                // Head-on, or brushing past each other: either way they end up side by side and go on.
-                const float closing = player.m_speed + c.m_speed, deep = halfW - std::abs( dx );
-                if ( closing > 14.0f && deep > 0.3f && player.m_crashTimer <= 0.0f )
+                const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
+                ev.m_hit = std::max( ev.m_hit, clampf( 0.22f + hit.m_change / 18.0f, 0.0f, 1.0f ) );
+                if ( c.m_oncoming && hit.m_crash )
                 {
-                    player.crash( 0.2f, side * deep );
-                    c.m_speed = 0.0f;
                     ev.m_hit = 1.0f;
                     ++ev.m_headOn;
                 }
-                else
+                player.m_shake = std::max( player.m_shake, ev.m_hit );
+                note( CrashEvent{ hit.m_s, hit.m_x, hit.m_change,
+                                  c.m_animal                  ? CrashKindE::ANIMAL
+                                  : vm.m_twoWheeler || wasDown ? CrashKindE::SCOOTER
+                                  : vm.m_truck                 ? CrashKindE::LORRY
+                                                               : CrashKindE::CAR },
+                      other.m_vs, ev );
+                if ( !c.m_animal && !c.m_siren && !c.m_down && c.m_honk <= 0.0f )
                 {
-                    player.m_x += side * deep;
-                    player.m_vx = side * 3.0f;
-                    player.m_speed *= 0.95f;
-                    c.m_speed *= 0.8f;
-                    ev.m_hit = std::max( ev.m_hit, 0.4f );
+                    // Hit, it honks.
+                    c.m_honk = 3.0f;
+                    ev.m_horn = 1.0f;
+                    ev.m_hornPan = clampf( -dx / 4.0f, -1.0f, 1.0f );
+                    ev.m_hornPitch = doppler( ds > 0.0 ? c.along() - player.m_speed : player.m_speed - c.along() );
                 }
-                c.m_x -= side * 0.25f;
-            }
-            else if ( std::abs( ds ) < halfL * 0.6f )
-            {
-                // Side by side: shove apart.
-                player.m_x += side * ( halfW - std::abs( dx ) ) * 0.9f;
-                player.m_vx = side * 3.0f;
-                player.m_speed *= 0.97f;
-                c.m_x -= side * 0.25f;
-                ev.m_hit = std::max( ev.m_hit, 0.35f );
-            }
-            else if ( ds < 0.0 )
-            {
-                // Rear-ended it.
-                if ( rel > 18.0f )
-                    player.crash( 0.4f, side * 1.4f );
-                else
-                    player.m_speed = std::max( 0.0f, c.m_speed - 2.0f );
-                player.m_s = c.m_s - halfL;
-                c.m_speed += std::max( 0.0f, rel ) * 0.4f;
-                ev.m_hit = std::max( ev.m_hit, clampf( rel / 30.0f, 0.3f, 1.0f ) );
-            }
-            else
-            {
-                // It ran into the player.
-                c.m_speed = std::max( 0.0f, player.m_speed - 1.0f );
-                c.m_s = player.m_s - halfL;
-                player.m_speed += 1.5f;
-                ev.m_hit = std::max( ev.m_hit, 0.3f );
-            }
-            c.m_hitTimer = 1.5f;
-            player.m_shake = std::max( player.m_shake, ev.m_hit );
-            if ( !c.m_animal && !c.m_siren && c.m_honk <= 0.0f )
-            {
-                // Hit, it honks.
-                c.m_honk = 3.0f;
-                ev.m_horn = 1.0f;
-                ev.m_hornPan = clampf( -dx / 4.0f, -1.0f, 1.0f );
-                ev.m_hornPitch = doppler( ds > 0.0 ? c.along() - player.m_speed : player.m_speed - c.along() );
             }
         }
         if ( c.m_honk > 0.0f ) c.m_honk -= dt;
@@ -975,6 +1451,11 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             }
         }
         if ( c.m_animal ) continue;
+        if ( c.m_state != WreckE::DRIVES )
+        {
+            c.m_passed = ds > halfL;   // what has crashed is no overtake and no close call
+            continue;
+        }
         if ( c.m_oncoming )
         {
             // Gone by: no overtake. Missed close and fast it is a close call; and the air thumps as it passes.
