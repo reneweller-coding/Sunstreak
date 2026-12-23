@@ -1151,6 +1151,70 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 panes( *into, p( 1 ), across, out, f( 6 ), f( 7 ), seed, w.size() > 8 ? f( 8 ) : 0.4f,
                        w.size() > 9 ? f( 9 ) : 3.0f, 1.0f );
             }
+            else if ( ( op == "casements" && need( 12 ) ) || ( op == "railing" && need( 9 ) ) )
+            {
+                // Both lie on a face as "windows" do: from its corner x y z along (ax, 0, az), facing the axis's left.
+                Vector3 across = Vector3Normalize( Vector3{ f( 4 ), 0, f( 5 ) } );
+                Vector3 out = { across.z, 0, -across.x };
+                if ( mirror & 1 ) across.z = -across.z, out.z = -out.z;
+                if ( mirror & 2 ) across.x = -across.x, out.x = -out.x;
+                const bool turned = across.z * out.x - across.x * out.z < 0.0f;   // (a mirrored face runs the other way)
+                const Vector3 from = p( 1 );
+                // A pane in the face: its middle, half its size, how far it lies in front of it.
+                auto pane = [&]( float a, float y, float ha, float hy, float front, Color c, Mat m )
+                {
+                    auto at = [&]( float u, float v )
+                    { return Vector3Add( Vector3Add( from, Vector3Scale( across, u ) ),
+                                         Vector3Add( Vector3{ 0, v, 0 }, Vector3Scale( out, front ) ) ); };
+                    if ( turned )
+                        into->quad( at( a + ha, y - hy ), at( a - ha, y - hy ), at( a - ha, y + hy ), at( a + ha, y + hy ), c, m );
+                    else
+                        into->quad( at( a - ha, y - hy ), at( a + ha, y - hy ), at( a + ha, y + hy ), at( a - ha, y + hy ), c, m );
+                };
+                if ( op == "railing" )
+                {   // railing x y z ax az length height COLOUR [bars]: bars standing out by nothing, a rail over them
+                    const float length = f( 6 ), height = f( 7 );
+                    const Color iron = col( 8 );
+                    const int   bars = w.size() > 9 ? static_cast<int>( f( 9 ) ) : std::max( 2, static_cast<int>( length / 0.35f ) );
+                    pane( length * 0.5f, height - 0.03f, length * 0.5f, 0.03f, 0.0f, iron, mat );
+                    pane( length * 0.5f, 0.06f, length * 0.5f, 0.02f, 0.0f, iron, mat );
+                    for ( int b = 0; b < bars; ++b )
+                        pane( length * ( static_cast<float>( b ) + 0.5f ) / static_cast<float>( bars ), height * 0.5f, 0.018f,
+                              height * 0.5f, 0.0f, iron, mat );
+                    continue;
+                }
+                // casements x y z ax az width height COLS ROWS w h FRAME [lit L] [shutters C] [sill C] [head C] [bar]
+                const float width = f( 6 ), height = f( 7 ), hw = f( 10 ) * 0.5f, hh = f( 11 ) * 0.5f;
+                const int   cols = std::max( 1, static_cast<int>( f( 8 ) ) ), rows = std::max( 1, static_cast<int>( f( 9 ) ) );
+                float       lit = 0.35f;
+                int         shutters = 0, sill = 0, head = 0;
+                bool        bar = false;
+                for ( size_t i = 13; i < w.size(); ++i )
+                {
+                    if ( w[i] == "bar" ) bar = true;
+                    if ( i + 1 >= w.size() ) continue;
+                    if ( w[i] == "lit" ) lit = f( static_cast<int>( i ) + 1 );
+                    if ( w[i] == "shutters" ) shutters = static_cast<int>( i ) + 1;
+                    if ( w[i] == "sill" ) sill = static_cast<int>( i ) + 1;
+                    if ( w[i] == "head" ) head = static_cast<int>( i ) + 1;
+                }
+                for ( int r = 0; r < rows; ++r )
+                    for ( int k = 0; k < cols; ++k )
+                    {
+                        const float a = width * ( static_cast<float>( k ) + 0.5f ) / static_cast<float>( cols );
+                        const float y = height * ( static_cast<float>( r ) + 0.5f ) / static_cast<float>( rows );
+                        const bool  on = hashFloat( seed + 77, static_cast<uint64_t>( r * 131 + k ) ) < lit;
+                        pane( a, y, hw + 0.09f, hh + 0.09f, 0.03f, col( 12 ), mat );
+                        pane( a, y, hw, hh, 0.05f, keyC( on ? 1.0f : 0.25f ), on ? Lit : Glass );
+                        if ( bar ) pane( a, y, 0.03f, hh, 0.065f, col( 12 ), mat );
+                        if ( bar ) pane( a, y + hh * 0.3f, hw, 0.03f, 0.065f, col( 12 ), mat );
+                        if ( shutters )
+                            for ( float side : { -1.0f, 1.0f } )
+                                pane( a + side * ( hw * 1.5f + 0.1f ), y, hw * 0.5f, hh + 0.03f, 0.06f, col( shutters ), mat );
+                        if ( sill ) pane( a, y - hh - 0.14f, hw + 0.2f, 0.07f, 0.08f, col( sill ), mat );
+                        if ( head ) pane( a, y + hh + 0.2f, hw + 0.2f, 0.11f, 0.08f, col( head ), mat );
+                    }
+            }
             else if ( op == "boxwindows" && need( 7 ) )
                 boxPanes( *into, p( 1 ), f( 4 ), f( 5 ), f( 6 ), seed, w.size() > 7 ? f( 7 ) : 0.4f,
                           w.size() > 8 ? f( 8 ) : 3.0f );

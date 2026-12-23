@@ -6,6 +6,7 @@
  */
 #include "Achievements.h"
 #include "Animals.h"
+#include "Architecture.h"
 #include "Car.h"
 #include "Climate.h"
 #include "Crash.h"
@@ -3170,6 +3171,68 @@ int main()
         std::printf( "      %d plants in 32 cells of a spring verge in France (cap %d)\n", placed, VergeMaxPlants );
         check( placed > 40 && perChunk <= VergeMaxPlants && keepsOff && near,
                "plants keep off the shoulder, the patches of the life scenes and stay within the verge, and the cap holds" );
+    }
+    {   // How the towns are built: the lines read, the houses of closed rows fit their lots, their fronts leave the shops room.
+        check( architectureErrors() == 0 && !buildingStyles().empty(), "data/architecture.txt reads without errors" );
+        bool   fits = true, flat = true, light = true;
+        size_t heaviest = 0;
+        for ( const BuildingStyle *style : buildingStyles() )
+            for ( const auto &which : style->m_shapes )
+            {
+                const DataShape *shape = nullptr;
+                for ( const DataShape &d : dataShapes() )
+                    if ( d.m_name == landmarkName( which.first ) ) shape = &d;
+                if ( !shape ) continue;   // (one of the compiled landmarks)
+                MeshBuilder            mesh;
+                std::vector<PartModel> parts;
+                buildDataShape( mesh, *shape, &parts );
+                Vector3 lo{}, hi{}, all0{}, all1{};
+                if ( !mesh.baseBox( 0.3f, lo, hi ) || !mesh.bounds( all0, all1 ) )
+                {
+                    std::printf( "      %s has no foot\n", shape->m_name.c_str() );
+                    fits = false;
+                    continue;
+                }
+                const float half = static_cast<float>( style->m_lot ) * SegmentLength * 0.5f;
+                if ( half > 0.0f && ( std::abs( hi.z - half ) > 0.05f || std::abs( lo.z + half ) > 0.05f ||
+                                      all1.z > half + 0.06f || all0.z < -half - 0.06f ) )
+                {
+                    std::printf( "      %s: foot z %.2f to %.2f, all z %.2f to %.2f, its lot %.1f\n", shape->m_name.c_str(), lo.z,
+                                 hi.z, all0.z, all1.z, half * 2.0f );
+                    fits = false;
+                }
+                // Up to 4.2 m nothing stands out of the front, where the shops go.
+                float                     out = 0.0f;
+                const std::vector<float> &at = mesh.positions();
+                for ( size_t i = 0; i + 2 < at.size(); i += 3 )
+                    if ( at[i + 1] < 4.15f ) out = std::max( out, at[i] - hi.x );
+                if ( out > 0.09f )
+                {
+                    std::printf( "      %s stands %.2f m out of its front below 4.2 m\n", shape->m_name.c_str(), out );
+                    flat = false;
+                }
+                const size_t tris = mesh.triangleCount(), most = all1.y > 34.0f ? 1600 : 900;
+                heaviest = std::max( heaviest, tris );
+                if ( tris > most )
+                {
+                    std::printf( "      %s has %zu triangles (at most %zu)\n", shape->m_name.c_str(), tris, most );
+                    light = false;
+                }
+            }
+        std::printf( "      %zu lines of architecture, the heaviest building %zu triangles\n", buildingStyles().size(), heaviest );
+        check( fits, "the houses of closed rows fill their lots exactly" );
+        check( flat, "the fronts of town buildings leave the shops their place" );
+        check( light, "town buildings keep to their budget of triangles" );
+        const auto styled = []( const char *place )
+        {
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+                if ( d.m_name && std::string( d.m_name ) == place ) return placeStyles( d ).m_any;
+            }
+            return false;
+        };
+        check( styled( "PARIS" ) && styled( "BANGKOK" ), "Paris and Bangkok are built in their own way" );
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
         check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );

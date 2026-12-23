@@ -1,0 +1,25 @@
+# How the towns of the world are built. The places (data/places/) name general buildings: ROW_HOUSES, FLAT_HOUSE,
+# GLASS_TOWER, PANEL_BLOCK, SUPERTALL and so on. A line here puts shapes of data/landmarks in their place, by country:
+#
+#   KINDS | WHERE | SHAPES [| OPTION ...]
+#
+# KINDS is one or more of the general buildings (their names in the places' "p" lines), separated by commas. WHERE is
+# written as in data/life.txt: fleet:NAME, country:NAME, region:COUNTRY/REGION, place:NAME (its name on the road), all,
+# -country:NAME, -place:NAME, separated by commas. The most particular line counts (a place before a region, a region
+# before a country, a country before a fleet), of equals the first. SHAPES are names of data/landmarks separated by
+# blanks, NAME*WEIGHT to have one more often. OPTIONs:
+#   lot=N       a closed row of houses along the pavement: each takes N segments of 5 m (1 to 4) of the street, so the
+#               shape must be N * 5 m wide along z, centred on z = 0, with plain end walls
+#   front=S     only in the first row of a town, for this share (0 to 1) of its plots: shophouses along the pavement, the
+#               towers of the same place's other line behind them and in the gaps between (such a line and one without
+#               front are chosen apart from each other)
+#   walls=C,C   colours RRGGBB for the shape's key colour A, one picked per building (else the place's own colour)
+#   roofs=C,C   the same for key colour B
+#
+# At most 24 colours a list. In a town the front (+x) of such a building stands right at the pavement. The baker puts shops on the ground floor of
+# the first row (a dark frame and a lit window to 3.05 m, a sign to 3.9 m, each some 6 m wide): keep the front of a
+# town building flat up to 4.2 m, nothing standing out more than 2 cm; doors and windows there vanish behind the shops.
+
+ROW_HOUSES | place:PARIS | PARIS_HAUSSMANN | lot=2 | walls=E6DCC6,E0D4BA,EADFCB,DCD0B8,D8CCB4
+
+GLASS_TOWER,PANEL_BLOCK | place:BANGKOK | BANGKOK_SHOPHOUSE | lot=1 | front=0.75 | walls=E8E2D2,D8D0BC,BFD4CC,E6CFA8,C9C4BC,E2B8A0

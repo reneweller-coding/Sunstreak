@@ -1072,6 +1072,13 @@ std::string landmarkName( int variant );
  */
 int landmarkByName( const std::string &name );
 
+/**
+ * @brief A kind of prop by its name in the places' "p" lines.
+ * @param[in] name  e.g. "ROW_HOUSES"
+ * @return the PropKindE, or -1
+ */
+int propKindByName( const std::string &name );
+
 /** @brief Forgets the data errors counted so far (before the data files are read again). */
 void resetDataErrors();
 

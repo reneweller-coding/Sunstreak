@@ -1,0 +1,21 @@
+# Town houses of Asia, Africa, Arabia and Oceania (data/architecture.txt says where they stand; the rules for their
+# shapes are at the head of 95-town-houses-europe.txt).
+
+shape BANGKOK_SHOPHOUSE
+    # A Bangkok shophouse: narrow concrete, a grille over the balconies, air conditioners, a tin roof on the terrace,
+    # a water tank.
+    box -1 7 0 6 7 2.5 A
+    box 5.1 4.3 0 0.5 0.1 2.5 A:0.85
+    repeat 3 0 3.2 0
+    casements 5 4.6 -2.5 0 1 5 3.0 2 1 1.5 1.5 D8D8D4 lit 0.4
+    repeat 3 0 3.2 0
+    box 5.45 4.5 0 0.45 0.09 2.4 A:0.9
+    repeat 3 0 3.2 0
+    railing 5.9 4.6 -2.4 0 1 4.8 0.95 5A5C60 12
+    repeat 3 0 3.2 0
+    box 5.4 7.0 -1.6 0.3 0.28 0.42 E4E4DE
+    box 5.1 14.1 0 0.25 0.3 2.5 A:0.9
+    box -2 15.6 0 4 0.06 2.4 6E8CA0
+    mirror
+    box 1.7 14.8 2.2 0.06 0.8 0.06 80807C
+    cyl -4 15.7 1.1 0.75 0.75 1.5 8 9AA6B0 shiny

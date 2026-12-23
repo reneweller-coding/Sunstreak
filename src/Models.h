@@ -392,6 +392,17 @@ public:
     float propFootprint( PropKindE kind ) const { return m_footprint[static_cast<size_t>( kind )]; }
 
     /**
+     * @brief How wide one landmark stands on the ground (to lay out plots).
+     * @param[in] variant  which LANDMARK
+     * @return its larger side (m)
+     */
+    float landmarkFootprint( int variant ) const
+    {
+        const size_t v = static_cast<size_t>( variant );
+        return v < m_landmarkFootprint.size() ? m_landmarkFootprint[v] : 0.0f;
+    }
+
+    /**
      * @brief The default colours of a prop with key colours.
      * @param[in] kind  which prop
      * @return three colours, or nullptr if the kind has no key colours
@@ -514,6 +525,7 @@ private:
     std::array<std::vector<std::vector<PartModel>>, static_cast<size_t>( PropKindE::COUNT )>
         m_parts;   ///< per kind and variant: the moving parts (shorter than the variants: none for the last ones)
     std::array<float, static_cast<size_t>( PropKindE::COUNT )>                m_footprint{};   ///< widths on the ground
+    std::vector<float> m_landmarkFootprint;   ///< per LANDMARK variant, its larger side on the ground
     std::array<float, static_cast<size_t>( PropKindE::COUNT )>                m_radius{};      ///< collision radii
     std::array<std::array<Color, 3>, static_cast<size_t>( PropKindE::COUNT )> m_keys{};        ///< default key colours
     std::array<FacingE, static_cast<size_t>( PropKindE::COUNT )>              m_facing{};      ///< which way they turn

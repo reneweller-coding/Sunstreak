@@ -1,0 +1,27 @@
+# Town houses of Europe and the Americas (data/architecture.txt says where they stand). A house of a closed row is
+# exactly as wide along z as its lot (10 m for lot=2), centred, with plain end walls; its front is flat up to 4.2 m,
+# where the baker puts the shops. The wall that meets the ground sets where the front stands.
+
+shape PARIS_HAUSSMANN
+    # A Paris apartment house: pale stone, a balcony along the second and the fifth floor, a steep zinc roof with
+    # dormers and rows of chimney pots.
+    box 0 9 0 6 9 5 A
+    box 6.02 4.35 0 0.1 0.12 5 A:0.9
+    casements 6 4.6 -5 0 1 10 13.2 5 4 1.05 2.1 F2EFE6 lit 0.3 bar
+    box 6.3 7.75 0 0.4 0.1 5 A:0.94
+    railing 6.7 7.85 -5 0 1 10 0.95 23252A 26
+    box 6.3 14.35 0 0.4 0.1 5 A:0.94
+    railing 6.7 14.45 -5 0 1 10 0.95 23252A 26
+    box 6.2 18.05 0 0.3 0.16 5 A:0.92
+    tbox 0 18 0 6 5 0 20.8 0 4.7 5 7E8890
+    tbox 0 20.8 0 4.7 5 0 21.8 0 1.4 5 8A949C
+    repeat 4 0 0 2.4
+    box 5.4 19.4 -3.6 0.45 0.95 0.62 A:0.96
+    repeat 4 0 0 2.4
+    box 5.87 19.35 -3.6 0.02 0.7 0.42 C lit
+    mirror
+    box -1 22.2 4.6 1.6 1.1 0.35 A:0.86
+    repeat 5 0.65 0 0
+    cyl -2.3 23.3 4.6 0.13 0.1 0.5 5 B8623E
+    repeat 5 0.65 0 0
+    cyl -2.3 23.3 -4.6 0.13 0.1 0.5 5 B8623E

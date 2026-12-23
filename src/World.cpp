@@ -5,6 +5,7 @@
  */
 #include "World.h"
 
+#include "Architecture.h"
 #include "ScriptNames.h"
 #include "Spectacle.h"
 
@@ -363,6 +364,7 @@ struct Plots
     float                  m_half = 0.0f;      ///< half the widest building
     int                    m_rows = 0;         ///< rows back from the road
     bool                   m_city = false;     ///< a town or a city, built all along (else villages here and there)
+    const PlaceStyles     *m_styles = nullptr;   ///< the shapes of its country in the place of the general buildings
 
     /**
      * @brief Whether a rule stands on the plots.
@@ -386,6 +388,7 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
 {
     Plots p;
     float tallChance = 0.0f, houseChance = 0.0f, nearest = 1e9f, farthest = 0.0f, widest = 0.0f;
+    p.m_styles = &placeStyles( rule );
     for ( size_t r = 0; r < rule.m_props.size() && p.m_count < static_cast<int>( p.m_rule.size() ); ++r )
     {
         const PropRule &pr = rule.m_props[r];
@@ -397,12 +400,22 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
         ++p.m_count;
         nearest = std::min( nearest, pr.m_nearest );
         farthest = std::max( farthest, pr.m_farthest );
-        widest = std::max( widest, models.propFootprint( pr.m_kind ) * pr.m_scaleMax );
+        const BuildingStyle *style = p.m_styles->m_any ? p.m_styles->m_ofRule[r] : nullptr;
+        if ( !style )
+            widest = std::max( widest, models.propFootprint( pr.m_kind ) * pr.m_scaleMax );
+        else
+            for ( const auto &shape : style->m_shapes )
+                widest = std::max( widest, models.landmarkFootprint( shape.first ) );
     }
     if ( p.m_count == 0 ) return p;
     const bool townish = rule.m_lampSpacing > 0.0f || rule.m_cobbles || rule.m_lanes >= 3;
     p.m_city = tallChance >= 0.05f || ( townish && houseChance >= 0.05f );
     p.m_along = std::max( 8.0f, widest ) + ( p.m_city ? 4.0f : 7.0f );
+    if ( p.m_city && p.m_styles->m_any )
+    {   // Closed rows of houses fill a plot from end to end.
+        const float block = static_cast<float>( p.m_styles->m_block ) * SegmentLength;
+        p.m_along = std::ceil( p.m_along / block - 0.01f ) * block;
+    }
     p.m_across = p.m_along + 3.0f;
     p.m_nearest = nearest;
     p.m_half = std::max( 4.0f, widest * 0.5f );
@@ -947,6 +960,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         float m_treeLine = 1e9f;             ///< where the trees end, whatever the season
         float m_pave[2] = {};                ///< a town's pavement beyond the parking lane, left and right (m; 0: none)
         float m_snowCover = 0.0f;            ///< 0..1 the land lies under snow (where the road runs between banks of it)
+        bool  m_paved[2] = {};               ///< the ground between a town's buildings is paved, left and right
     };
     std::vector<LandRow> landRows( static_cast<size_t>( ChunkSegments + 2 * GroundPad + 2 ) );
     for ( size_t r = 0; r < landRows.size(); ++r )
@@ -976,6 +990,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             if ( pave.m_width > 0.0f && !pave.m_crossing && water < 0.5f && xs.m_gallery == 0 && reach <= 0.0f &&
                  !peel && !( xs.m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) )
                 w.m_pave[s] = pave.m_width;
+            const BiomeDef &town =
+                ruling( xs, hashFloat( seed ^ ( s == 0 ? 0x1111ull : 0x2222ull ), static_cast<uint64_t>( X.m_index ) ) );
+            w.m_paved[s] = pave.m_width > 0.0f && water < 0.5f && placeStyles( town ).m_any;
         }
         w.m_snowLine = snowLine( xs, X.m_season );
         const float summer = snowLine( xs, SeasonLook{} );
@@ -1094,12 +1111,21 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         if ( cover > 0.0f ) col = lerpColor( col, Snow, 0.94f * cover * ( 0.45f + 0.55f * lies ) );
         return col;
     };
+    // Between a town's buildings lie yards and paving, not meadows.
+    auto pavedTone = [&]( Color land, long j, int s, float dist )
+    {
+        if ( !landRow( j ).m_paved[s] ) return land;
+        const Color yard = lerpColor( landRow( j ).m_cross.m_surface.m_shoulder, Color{ 142, 138, 130, 255 }, 0.6f );
+        return lerpColor( land, yard, 0.9f * ( 1.0f - smoothstepf( 60.0f, 130.0f, dist ) ) );
+    };
     // The land's colour some way from the road at a height (relative to the chunk), without its fields and patches.
-    auto landTone = [&]( long j, float dist, float y )
+    auto landTone = [&]( long j, int s, float dist, float y )
     {
         const Surface &surface = landRow( j ).m_cross.m_surface;
-        const Color    base = lerpColor( ( j / 2 ) % 2 == 0 ? surface.m_groundA : surface.m_groundB, surface.m_groundFar,
-                                         smoothstepf( 20.0f, 110.0f, dist ) );
+        const Color    base =
+            pavedTone( lerpColor( ( j / 2 ) % 2 == 0 ? surface.m_groundA : surface.m_groundB, surface.m_groundFar,
+                                  smoothstepf( 20.0f, 110.0f, dist ) ),
+                       j, s, dist );
         return highTone( base, j, static_cast<float>( c.m_origin.m_y ) + y, 0.0f );
     };
     // The same for a point given by its offset from where segment j's centre line lies a share t of the way along.
@@ -1986,7 +2012,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float patch =
                     hashFloat( seed + static_cast<uint64_t>( k * 2 + ( side > 0 ) ), static_cast<uint64_t>( j / 3 ) );
                 Color col = lerpColor( stripe, sf.m_groundFar, smoothstepf( 20.0f, 110.0f, mid ) );
-                col = scaleColor( col, 0.92f + 0.16f * patch );
+                col = scaleColor( pavedTone( col, j, s, mid ), 0.92f + 0.16f * patch );
                 if ( sf.m_fields > 0.0f && k >= 1 && k <= 6 )
                 {
                     // Fields in blocks of 50 m, rows every 10 m.
@@ -3290,11 +3316,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
             };
 
-            auto place = [&]( const PropRule &pr, uint64_t key, float dist, int plotRow )
+            // (inSegment: how far into the segment, 0..1; less than 0 where chance says)
+            // style: its country's own buildings in the place of the general one, if any.
+            auto place = [&]( const PropRule &pr, uint64_t key, float dist, int plotRow, float inSegment, const BuildingStyle *style )
             {
                 const bool onPlot = plotRow >= 0;
+                const bool inRow = style && onPlot && plotRow == 0 && plots.m_city;   // its front at the pavement
                 if ( pr.m_seasons && !( pr.m_seasons & seasonBit( A.m_season ) ) ) return;   // a stand out of season
-                const float h2 = hashFloat( key + 2, static_cast<uint64_t>( j ) );
+                const float h2 = inSegment >= 0.0f ? inSegment : hashFloat( key + 2, static_cast<uint64_t>( j ) );
                 if ( pr.m_perStage == 0 && !lifePlans.empty() &&
                      lifeReserved( side < 0.0f ? -1 : 1, sj + static_cast<double>( h2 * SegmentLength ), dist ) )
                     return;   // a scene of village or field life has the spot
@@ -3436,9 +3465,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 if ( local && !pr.m_free )
                     yaw = A.m_heading + ( ( side < 0 ) != ( pr.m_shore || pr.m_away ) ? Tau * 0.5f : 0.0f ) +
                           ( h3 - 0.5f ) * ( pr.m_climb || pr.m_shore ? 0.1f : 0.35f );
-                const float  scale = lerpf( pr.m_scaleMin, pr.m_scaleMax, h4 );
+                if ( style ) yaw = A.m_heading + ( side < 0 ? Tau * 0.5f : 0.0f ) + ( inRow ? 0.0f : ( h3 - 0.5f ) * 0.12f );
+                const KindT  model = style ? KindT::LANDMARK : kind;
+                const float  scale = style ? 1.0f : lerpf( pr.m_scaleMin, pr.m_scaleMax, h4 );
                 const float  bright = 0.88f + 0.24f * hashFloat( key + 5, static_cast<uint64_t>( j ) );
-                const Color *defaults = models.keys( kind );
+                const Color *defaults = models.keys( model );
                 Color        keys[3] = {};
                 if ( defaults )
                 {
@@ -3447,12 +3478,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     keys[2] = pr.m_c.a ? pr.m_c : defaults[2];
                     if ( pr.m_pastel )
                         keys[0] = Pastels[hash64( key + 7 + static_cast<uint64_t>( j ) ) % std::size( Pastels )];
+                    if ( style && !style->m_walls.empty() )
+                        keys[0] = style->m_walls[hash64( key + 8 + static_cast<uint64_t>( j ) ) % style->m_walls.size()];
+                    if ( style && !style->m_roofs.empty() )
+                        keys[1] = style->m_roofs[hash64( key + 9 + static_cast<uint64_t>( j ) ) % style->m_roofs.size()];
                 }
                 uint64_t variant = pr.m_variant >= 0 ? static_cast<uint64_t>( pr.m_variant )
                                                      : hash64( key + 6 + static_cast<uint64_t>( j ) );
                 // Warning signs in the country's shape: a yellow diamond, a white or a yellow triangle bordered red, a yellow
                 // one bordered black.
                 static const uint64_t warnShape[] = { 5, 10, 0, 15 };
+                if ( style ) variant = static_cast<uint64_t>( style->pick( hash64( key + 6 + static_cast<uint64_t>( j ) ) ) );
                 if ( kind == PropKindE::WARNING_SIGN )
                     variant = variant % 5 + warnShape[std::min<size_t>( signs.m_warn, 3 )];
                 // Deciduous trees, bushes, hedges and vines turn, lose their leaves and some blossom; the rest only takes the
@@ -3466,7 +3502,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 if ( !turns ) look.m_autumn = look.m_bare = look.m_spring = 0.0f;
                 const float        h = hashFloat( key + 13, static_cast<uint64_t>( j ) );
                 const float        pick = blooms ? h : 0.3f + 0.7f * h;
-                const MeshBuilder &full = models.prop( kind, variant );
+                const MeshBuilder &full = models.prop( model, variant );
                 const Vector3      ext = Vector3Scale( extentOf( full ), scale );
                 // Nothing of it on the road: facing the road, its front (from some a walkway reaches far); turned as
                 // it will, its longest reach.
@@ -3510,7 +3546,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 if ( building )
                 {
                     footing( d, yaw, mid, base, h2, lo, hi );
-                    if ( hi - lo > MaxSpread && !landmark )
+                    if ( inRow && hi - lo > 2.0f * MaxSpread ) return;   // too steep: a gap in the row
+                    if ( hi - lo > MaxSpread && !landmark && !inRow )
                     {
                         bool moved = false;
                         // Back from the road at will; towards it only while its walls keep well clear of the shoulder.
@@ -3537,7 +3574,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 // On ground that climbs under it a building stands on a terrace of earth, half in the slope; on ground
                 // nearly level it stands on the lowest of it.
                 // (Nothing as wide as a hill gets a terrace: it stands on the lowest ground under it.)
-                const bool terrace = building && hi - lo > 0.25f && std::max( base.x, base.z ) <= 20.0f;
+                const bool terrace = building && ( hi - lo > 0.25f || inRow ) && std::max( base.x, base.z ) <= 20.0f;
                 // How its part of the world builds on a slope: bases of stone under many houses of Europe (the Alps,
                 // the Mediterranean) and East Asia, of plaster in Arabia and Latin America; houses on stilts in
                 // Southeast Asia, Oceania and on the islands; earth elsewhere. A town's buildings stand on stone.
@@ -3603,7 +3640,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     // On stilts over the highest of the ground; else half in the slope, or on the lowest of level ground.
                     // Never high on a mound: what cannot move off a steep slope (a landmark) stands at most a storey's
                     // half over the lowest ground under it, the rest of it built into the slope.
+                    // In a town's first row the ground floor lies level with the pavement.
                     pos.y = under == UnderE::STILTS ? hi + 0.7f
+                            : inRow && pave.m_width > 0.0f
+                                ? groundY( j, h2, side * ( A.m_edge + pave.m_width - 0.1f ) )
                             : terrace               ? std::min( lerpf( lo, hi, 0.5f ), lo + MaxSpread * 0.5f )
                                                     : lo;
                 }
@@ -3616,14 +3656,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
 
                 // Up close in full; from afar (and deep beside the road) lighter; landmarks always in full.
-                const MeshBuilder &far = pr.m_perStage > 0 ? full : models.propFar( kind, variant );
+                const MeshBuilder &far = pr.m_perStage > 0 ? full : models.propFar( model, variant );
                 const MeshBuilder &near = d > LodLateral ? far : full;
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
                 if ( near.triangleCount() )
                     scenery.append( near, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
                 if ( far.triangleCount() )
                     sceneryFar.append( far, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
-                const std::vector<PartModel> &moving = models.parts( kind, variant );
+                const std::vector<PartModel> &moving = models.parts( model, variant );
                 if ( !moving.empty() )
                 {
                     // Its moving parts: near the road they are drawn on their own (the model has them at rest only in
@@ -3633,8 +3673,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         for ( size_t part = 0; part < moving.size(); ++part )
                         {
                             // (Each part of a shape starts elsewhere in its movement: a row of wheels is not in step.)
-                            Mover mv{ pos, yaw, scale, std::fmod( h + 0.381966f * static_cast<float>( part ), 1.0f ), kind,
-                                      static_cast<uint32_t>( models.variantIndex( kind, variant ) ),
+                            Mover mv{ pos, yaw, scale, std::fmod( h + 0.381966f * static_cast<float>( part ), 1.0f ), model,
+                                      static_cast<uint32_t>( models.variantIndex( model, variant ) ),
                                       static_cast<uint32_t>( part ) };
                             if ( defaults && moving[part].m_keyed )
                             {
@@ -3779,7 +3819,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                     top[k] = Vector3{ pos.x + o.x, level, pos.z + o.z };
                                     foot[k] = Vector3{ pos.x + q.x, groundAt( j, h2, lateral, q ) - 0.3f, pos.z + q.z };
                                 }
-                                const Color tone = scaleColor( landTone( j, d, pos.y ), bright );
+                                const Color tone = scaleColor( landTone( j, side < 0.0f ? 0 : 1, d, pos.y ), bright );
                                 for ( MeshBuilder *m : { &scenery, &sceneryFar } )
                                 {
                                     m->quad( top[0], top[1], top[2], top[3], tone );
@@ -3801,13 +3841,24 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     contactDisc( j, h2, lateral, clampf( std::max( ext.x, ext.z ) * 0.75f, 0.8f, 5.5f ), 80 );
                 }
-                const float radius = pr.m_radius > 0.0f ? pr.m_radius : models.propRadius( kind );
-                if ( radius > 0.0f && d < 45.0f && !pr.m_soft ) c.m_colliders.push_back( { ps, lateral, radius * scale } );
+                const float radius = pr.m_radius > 0.0f ? pr.m_radius
+                                     : style            ? std::min( base.x, base.z )
+                                                        : models.propRadius( kind );
+                if ( inRow )
+                {   // A wall along the pavement, not a pillar in the middle of the house.
+                    const float wall = d - mid.x - base.x + 2.5f;
+                    for ( float a = 1.25f - base.z; a < base.z; a += 2.5f )
+                        c.m_colliders.push_back( { ps + a, side * ( A.m_edge + wall ), 2.5f } );
+                }
+                else if ( radius > 0.0f && d < 45.0f && !pr.m_soft )
+                {
+                    c.m_colliders.push_back( { ps, lateral, radius * scale } );
+                }
 
                 // A town's first row: a shop on the ground floor of the front to the street, its window lit, its sign
                 // above.
                 if ( onPlot && plots.m_city && plotRow == 0 && building && d < LodLateral &&
-                     hashFloat( key + 23, static_cast<uint64_t>( plot ) ) < 0.75f )
+                     hashFloat( key + 23, static_cast<uint64_t>( inRow ? j : plot ) ) < 0.75f )
                 {
                     const Vector3 toRoad = Vector3Scale( A.m_right, -side );
                     const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
@@ -3837,7 +3888,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         };
                         for ( int b = 0; b < bays; ++b )
                         {
-                            const uint64_t shop = hash64( key + 25 + static_cast<uint64_t>( plot ) * 16 + static_cast<uint64_t>( b ) );
+                            const uint64_t shop = hash64( key + 25 + static_cast<uint64_t>( inRow ? j : plot ) * 16 + static_cast<uint64_t>( b ) );
                             if ( shop % 5 == 0 ) continue;
                             float         lit = 0.9f;
                             const Color   sign = shopSign( rule.m_country ? signs.m_fleet : FleetE::COUNT, shop >> 8, lit );
@@ -4022,23 +4073,46 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     continue;
                 }
                 place( pr, key, lerpf( pr.m_nearest, pr.m_farthest, hashFloat( key + 1, static_cast<uint64_t>( j ) ) ),
-                       -1 );
+                       -1, -1.0f, plots.m_styles->m_any ? plots.m_styles->m_ofRule[r] : nullptr );
             }
             // One plot per few segments and row; a city leaves every fourth free for a cross street, a village thins out
             // towards its back.
-            if ( built && !wet && j % plotSegs == plotSegs / 2 && !( plots.m_city && plot % 4 == 0 ) )
+            // Where the country has buildings of its own (data/architecture.txt), a town's first row stands at the pavement,
+            // houses side by side in a closed row.
+            if ( built && !wet && !( plots.m_city && plot % 4 == 0 ) )
                 for ( int row = 0; row < plots.m_rows; ++row )
                 {
                     const uint64_t key = seed ^ ( sideKey * 37 + static_cast<uint64_t>( row ) * 104729 + 0x9107ull );
-                    const float    fill = plots.m_city ? 0.94f : 0.8f - 0.18f * static_cast<float>( row );
-                    if ( hashFloat( key, static_cast<uint64_t>( plot ) ) >= fill ) continue;
                     const float pick = hashFloat( key + 14, static_cast<uint64_t>( plot ) ) *
                                        plots.m_upTo[static_cast<size_t>( plots.m_count - 1 )];
                     int         i = 0;
                     while ( i + 1 < plots.m_count && pick >= plots.m_upTo[static_cast<size_t>( i )] ) ++i;
+                    const size_t         r = plots.m_rule[static_cast<size_t>( i )];
+                    const BuildingStyle *style = plots.m_styles->m_any ? plots.m_styles->m_ofRule[r] : nullptr;
+                    if ( row == 0 && plots.m_city && plots.m_styles->m_any && plots.m_styles->m_front[r] &&
+                         hashFloat( key + 16, static_cast<uint64_t>( plot ) ) < plots.m_styles->m_front[r]->m_front )
+                        style = plots.m_styles->m_front[r];
+                    const bool           inRow = style && row == 0 && plots.m_city;
+                    const long           lot = inRow && style->m_lot > 0 ? style->m_lot : plotSegs, inPlot = j % plotSegs;
+                    if ( inPlot % lot != lot / 2 ) continue;
+                    const float fill = lot < plotSegs ? 0.97f
+                                       : plots.m_city ? 0.94f
+                                                      : 0.8f - 0.18f * static_cast<float>( row );
+                    if ( hashFloat( key, static_cast<uint64_t>( lot < plotSegs ? plot * 16 + inPlot / lot : plot ) ) >= fill )
+                        continue;
+                    if ( inRow )
+                    {
+                        const int shape = style->pick( hash64( key + 6 + static_cast<uint64_t>( j ) ) );
+                        const std::pair<Vector3, Vector3> &foot =
+                            baseOf( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( shape ) ) );
+                        const float front = pave.m_width > 0.0f ? pave.m_width + 0.3f : plots.m_nearest;
+                        place( rule.m_props[r], key, front + foot.first.x + foot.second.x, row, lot % 2 ? 0.5f : 0.0f,
+                               style );
+                        continue;
+                    }
                     const float dist = plots.m_nearest + plots.m_half + plots.m_across * static_cast<float>( row ) +
                                        ( hashFloat( key + 15, static_cast<uint64_t>( plot ) ) - 0.5f ) * 3.0f;
-                    place( rule.m_props[plots.m_rule[static_cast<size_t>( i )]], key, dist, row );
+                    place( rule.m_props[r], key, dist, row, -1.0f, style );
                 }
 
             // Where the roadside's own plants and crops may grow (Verge.h; they are baked after the props, which they keep

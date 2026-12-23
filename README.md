@@ -518,7 +518,8 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
                                   as the --screenshot prefix followed by the model's name
     --model-sheet NAME            testing: a sheet of models up close instead of the game: cars, bodies, bikes,
                                   drives1.., traffic1|2, police, scooters, trucks, people1..3, heads, seated, hitch,
-                                  scenes1.., regions1..4, roadside1.., boats1.., trains, animals1.., ornaments
+                                  scenes1.., regions1..4, towns1.., roadside1.., boats1.., trains, animals1..,
+                                  ornaments
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any
     --camera 0..4                 chase, far, bumper or cockpit camera; 4 from above (screenshots)
     --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway
@@ -605,6 +606,12 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `people.txt`: what people wear: the everyday clothes of the twelve regions of the world, the traditional dress of some
   fifty countries and of some of their regions (with the share of the people who wear it), skin and hair tones, the
   headwear and loads; the format is described at its top. The pedestrians are dressed from it.
+- `architecture.txt`: how the towns are built: KINDS | WHERE | SHAPES (| OPTION). It puts shapes of `landmarks/` in the
+  place of the general buildings the places name (`ROW_HOUSES`, `FLAT_HOUSE`, `GLASS_TOWER`, `PANEL_BLOCK`,
+  `SUPERTALL`), by country, region or place; WHERE is written as in `life.txt`, the most particular line counts. `lot=N`
+  builds closed rows of houses along the pavement, each N * 5 m wide, `front=SHARE` gives a town of towers low houses in
+  its first row, `walls=` and `roofs=` list the colours. The format is described at its top; `--model-sheet towns1` ...
+  shows the buildings up close.
 - `verge.txt`: the plants of the verge and the water: grass tufts, wild flowers, heather, ferns, reeds, lilies, lotus,
   papyrus. NAME | WHERE | MONTHS | LOOK | SHARE (| OPTION). WHERE is written as in `life.txt`, MONTHS is `all`, a month
   (1 is January), a range (`5-7`, `11-2`) or a list; the options are `wet`, `above=N`, `below=N` and the climates `dry`,

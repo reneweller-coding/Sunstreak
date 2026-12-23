@@ -6,6 +6,7 @@
 #include "ModelSheet.h"
 
 #include "Animals.h"
+#include "Architecture.h"
 #include "Data.h"
 #include "Drives.h"
 #include "Everyday.h"
@@ -565,6 +566,39 @@ ModelSheet buildModelSheet( const std::string &name )
                                0.45f } );
         }
         return layout( items, 7, 1.0f, 1.6f );
+    }
+    if ( name.rfind( "towns", 0 ) == 0 )
+    {   // towns1, towns2 ...: the buildings of data/architecture.txt in its order, ten a sheet, in their own colours.
+        const size_t                       skip = static_cast<size_t>( std::max( 1, std::atoi( name.c_str() + 5 ) ) - 1 ) * 10;
+        std::vector<std::pair<int, Color>> seen;
+        for ( const BuildingStyle *s : buildingStyles() )
+            for ( const auto &shape : s->m_shapes )
+            {
+                const auto same = [&]( const std::pair<int, Color> &o ) { return o.first == shape.first; };
+                if ( std::none_of( seen.begin(), seen.end(), same ) )
+                    seen.push_back( { shape.first, s->m_walls.empty() ? Color{ 214, 204, 186, 255 }
+                                                                      : s->m_walls[seen.size() % s->m_walls.size()] } );
+            }
+        for ( size_t i = skip; i < std::min( seen.size(), skip + 10 ); ++i )
+            items.push_back( { [which = seen[i]]( MeshBuilder &mb )
+                               {
+                                   const DataShape       *shape = nullptr;
+                                   for ( const DataShape &s : dataShapes() )
+                                       if ( s.m_name == landmarkName( which.first ) ) shape = &s;
+                                   if ( !shape ) return;
+                                   MeshBuilder            one;
+                                   std::vector<PartModel> parts;
+                                   buildDataShape( one, *shape, &parts );
+                                   for ( const PartModel &p : parts ) one.append( p.m_mesh, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                                   Vector3 lo{}, hi{};
+                                   if ( !one.bounds( lo, hi ) ) return;
+                                   const float k = std::min( 5.2f / std::max( hi.x - lo.x, hi.z - lo.z ), 8.5f / hi.y );
+                                   const Color keys[3] = { which.second, Color{ 150, 84, 60, 255 }, Color{ 226, 190, 120, 255 } };
+                                   mb.append( one, Vector3{ -0.5f * ( lo.x + hi.x ) * k, 0.0f, -0.5f * ( lo.z + hi.z ) * k }, 0.0f,
+                                              k, 1.0f, keys );
+                               },
+                               1.2f } );
+        return layout( items, 5, 6.4f, 10.0f );
     }
     if ( name.rfind( "regions", 0 ) == 0 )
     {   // regions1 ... regions4: the shapes of the regional variety files (from ISLAND_HAMMOCK on), twenty a sheet.

@@ -39,6 +39,11 @@
 #   hip x y z hx hz rise overhang ROOF                 a hip roof
 #   windows x y z ax az width height [lit] [storey]    rows of windows on a face, from its corner x y z along (ax, 0, az)
 #                                                      for width (not centred: a face from z -5 to 5 starts at z -5)
+#   casements x y z ax az width height COLS ROWS w h FRAME [lit L] [shutters C] [sill C] [head C] [bar]
+#                                                      COLS by ROWS windows of w by h with frames, spread evenly over
+#                                                      the face (its corner and direction as for windows); shutters
+#                                                      beside, a sill under, a lintel over each; bar: a cross bar
+#   railing x y z ax az length height COLOUR [bars]    a flat iron railing from the corner x y z (a balcony's front)
 #   vehicle                                            the shape is a vehicle: round boxes and wheels wherever it is built
 #   carbody hatch|saloon|estate|van|beetle C [ROOF]    a whole car at the origin with glass, lamps and wheels; after
 #                                                      it, thin boxes on its flanks (|x| 0.84..0.93), bonnet or

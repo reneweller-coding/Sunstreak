@@ -393,6 +393,11 @@ void Models::buildFarProps()
             const MeshBuilder &m = m_props[k][v];
             const Vector3      e = m.extent();
             m_footprint[k] = std::max( m_footprint[k], 2.0f * std::max( e.x, e.z ) );
+            if ( k == static_cast<size_t>( PropKindE::LANDMARK ) )
+            {
+                m_landmarkFootprint.resize( m_props[k].size() );
+                m_landmarkFootprint[v] = 2.0f * std::max( e.x, e.z );
+            }
             // From afar the moving parts stand at rest, baked in.
             MeshBuilder whole;
             const bool  moving = v < m_parts[k].size() && !m_parts[k][v].empty();

@@ -1712,6 +1712,11 @@ int landmarkByName( const std::string &name )
     return landmarkVariant( name );
 }
 
+int propKindByName( const std::string &name )
+{
+    return indexOf( PropNames, std::size( PropNames ), name );
+}
+
 void resetDataErrors()
 {
     g_errors = 0;
