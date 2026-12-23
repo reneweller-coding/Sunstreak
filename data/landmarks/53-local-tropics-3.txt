@@ -11,8 +11,14 @@ person 0 0 -0.05 90 ride man seat 0.65 top shirt 3A5A8A bottom trousers 2A2A2A h
     box 0 2.0 -0.6 0.5 0.2 0.3 2A6AC8
     repeat 5 0 0.15 0
     box 0 2.25 -0.6 0.4 0.02 0.35 E8502A
-    repeat 6 0.12 0 0
-    blob -0.3 3.2 -0.6 0.12 0.15 0.12 E85A9A
+    repeat 3 0.24 0 0
+    tube -0.24 2.8 -0.6 -0.24 3.12 -0.6 0.01 3 D8D8D0
+    repeat 3 0.24 0 0
+    blob -0.24 3.24 -0.6 0.12 0.15 0.12 E85A9A
+    repeat 2 0.24 0 0
+    tube -0.12 2.8 -0.7 -0.12 3.3 -0.7 0.01 3 D8D8D0
+    repeat 2 0.24 0 0
+    blob -0.12 3.42 -0.7 0.12 0.15 0.12 F2C21E
     scooter 0 0 0 0 C82A2A
 
 shape PADDY_TOMBS

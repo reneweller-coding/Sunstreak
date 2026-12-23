@@ -178,7 +178,6 @@ CarShape shapeOf( BodyE body )
 void openBed( MeshBuilder &mb, bool lorry, CarDetailE d )
 {
     const Color paint = keyA(), roof = keyB();
-    const bool  far = d == CarDetailE::FAR;
     const float half = lorry ? 0.78f : 0.99f, length = lorry ? 4.6f : 5.7f, wheel = lorry ? 0.31f : 0.42f;
     const float z0 = -length * 0.5f, z1 = length * 0.5f, floor = wheel + 0.02f, deck = lorry ? 0.78f : 0.86f;
     const float back = lorry ? z1 - 1.45f : z1 - 3.05f;   // where the cab ends and the bed begins
