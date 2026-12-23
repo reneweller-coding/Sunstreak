@@ -233,14 +233,23 @@ def triangulate(loops):
     return pts, tris
 
 
+def flaws(mask, left, base, pts, tris):
+    """Pixels of whole patches filled or missing against the ink (what only shifts an edge does not count)."""
+    drawn = Image.new('L', (mask.shape[1], mask.shape[0]), 0)
+    d = ImageDraw.Draw(drawn)
+    for t in tris:
+        d.polygon([(left + pts[i][0] * EM / UNIT, base - pts[i][1] * EM / UNIT) for i in t], fill=255)
+    return int(ndimage.binary_opening((np.array(drawn) > 0) ^ mask, iterations=4).sum())
+
+
 def traced(mask, left, base, run):
-    """The word's points (in units) and triangles, and how much of the ink the triangles cover."""
+    """The word's points (in units) and triangles, how much of the ink the triangles cover, and the flaws left."""
     loops = [lp for lp in outlines(mask) if abs(area(lp)) > 24]
-    eps = 1.6
+    eps, best, turn = 1.6, None, 0
     while True:
         rings = []
         for lp in loops:
-            s = simplify(lp, eps, run)
+            s = simplify(lp[turn * len(lp) // 5:] + lp[:turn * len(lp) // 5], eps, run)
             q = [(round((x - left) * UNIT / EM), round((base - y) * UNIT / EM)) for x, y in s]
             q = [p for i, p in enumerate(q) if p != q[i - 1]]
             # Flipping y turns the loops round: the outer ones come out negative here, so reverse them all.
@@ -248,14 +257,25 @@ def traced(mask, left, base, run):
             if len(q) > 2 and area(q) != 0:
                 rings.append(q)
         pts, tris = triangulate(rings)
-        if len(tris) <= MAX_TRIS or eps > 7.6:
+        # Where the simplified outlines cross each other a counter fills up: another tolerance gets it right.
+        bad = flaws(mask, left, base, pts, tris)
+        rank = (len(tris) > MAX_TRIS + 20, bad > 0, len(tris) > MAX_TRIS, bad, len(tris))
+        if best is None or rank < best[0]:
+            best = (rank, pts, tris, bad)
+        if len(tris) <= MAX_TRIS and not bad:
             break
-        eps += 0.3
+        eps += 0.15
+        if eps > 7.6:
+            # No tolerance is right: begin each outline at another of its points, which simplifies it otherwise.
+            turn, eps = turn + 1, 1.6
+            if turn > 4 or not best[0][0] and not best[0][1]:
+                break
+    _, pts, tris, bad = best
     ink = mask.sum() * (UNIT / EM) ** 2
     cover = sum(cross(pts[a], pts[b], pts[c]) for a, b, c in tris) * 0.5 / max(1.0, ink)
     used = sorted({i for t in tris for i in t})
     at = {old: new for new, old in enumerate(used)}
-    return [pts[i] for i in used], [(at[a], at[b], at[c]) for a, b, c in tris], cover
+    return [pts[i] for i in used], [(at[a], at[b], at[c]) for a, b, c in tris], cover, bad
 
 
 def write_shop_words(data, find_font, cjk_index, dirs, run):
@@ -263,7 +283,7 @@ def write_shop_words(data, find_font, cjk_index, dirs, run):
     rows = ['# The words of the shop signs (data/shops.txt) as filled letters, traced from the Noto fonts (SIL Open Font',
             '# License 1.1, docs/OFL-Noto.txt) by tools/make_signs.py; do not edit.',
             '# LANG|WORD|width|low|high|x,y ...|a b c ...   in 64ths of an em; triangles as vertex numbers']
-    fonts, worst, heavy, off = {}, 0, [], []
+    fonts, worst, heavy, off, torn = {}, 0, [], [], []
     for lang, word in shop_words(os.path.join(data, 'shops.txt')):
         if lang not in fonts:
             if lang in CJK:
@@ -275,18 +295,25 @@ def write_shop_words(data, find_font, cjk_index, dirs, run):
                 raise SystemExit('no font for ' + lang)
             fonts[lang] = ImageFont.truetype(path, EM, index=index, layout_engine=ImageFont.Layout.RAQM)
         bold = BOLD.get(lang, 3)
-        jobs = [(lang, render(word, fonts[lang], bold))]
-        if lang in VERTICAL:
-            jobs.append((lang + '^', stacked(word, fonts[lang], bold)))
-        for key, (mask, left, base) in jobs:
-            pts, tris, cover = traced(mask, left, base, run)
+        jobs = [(lang, render)] + ([(lang + '^', stacked)] if lang in VERTICAL else [])
+        for key, draw in jobs:
+            pts, tris, cover, bad = traced(*draw(word, fonts[lang], bold), run)
+            for thin in range(bold - 1, -1, -1):
+                if not bad:
+                    break
+                other = traced(*draw(word, fonts[lang], thin), run)   # its counters may be too narrow for bold strokes
+                if other[3] < bad:
+                    pts, tris, cover, bad = other
             worst = max(worst, len(tris))
             if len(tris) > 160:
                 heavy.append((key, word, len(tris)))
             if not 0.85 < cover < 1.15:
                 off.append((key, word, round(cover, 2)))
+            if bad:
+                torn.append((key, word, bad))
             xs, ys = [p[0] for p in pts], [p[1] for p in pts]
             rows.append('|'.join([key, word, str(max(xs)), str(min(ys)), str(max(ys)),
                                   ' '.join(f'{x},{y}' for x, y in pts), ' '.join(f'{a} {b} {c}' for a, b, c in tris)]))
     open(os.path.join(data, 'shop-words.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(rows) + '\n')
-    print(len(rows) - 3, 'shop words traced, at most', worst, 'triangles; over 160:', ascii(heavy), '; badly covered:', ascii(off))
+    print(len(rows) - 3, 'shop words traced, at most', worst, 'triangles; over 160:', ascii(heavy),
+          '; badly covered:', ascii(off), '; with flaws:', ascii(torn))
