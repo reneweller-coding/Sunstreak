@@ -32,7 +32,7 @@ using namespace ui;
 namespace
 {
 
-constexpr float PhysicsStep = 1.0f / 120.0f;   ///< fixed physics step
+constexpr float PhysicsStep = 1.0f / 120.0f;   ///< the longest physics step
 constexpr float StartTime = 55.0f;             ///< seconds on the clock at the start
 
 /**
@@ -1857,7 +1857,7 @@ void Game::frame( float dt )
             if ( m_options.m_action == "overtaker" ) m_traffic.oncomingNow( 900.0 );
             {
                 static const char *crashes[] = { "crash_scooters", "crash_car", "crash_truck", "crash_oncoming",
-                                                 "crash_rest" };
+                                                 "crash_rest",     "crash_own", "crash_own_big" };
                 std::string what = m_options.m_action;
                 // With _replay behind it, the replay starts five seconds later.
                 if ( what.ends_with( "_replay" ) )
@@ -1865,7 +1865,7 @@ void Game::frame( float dt )
                     what.erase( what.size() - 7 );
                     m_replayTestAt = m_raceTime + 5.0f;
                 }
-                for ( int k = 0; k < 5; ++k )
+                for ( int k = 0; k < static_cast<int>( std::size( crashes ) ); ++k )
                     if ( what == crashes[k] )
                     {
                         m_traffic.crashNow( k, m_car, *m_track, m_models );
@@ -2135,14 +2135,14 @@ void Game::simulate( float dt, bool autopilotOn )
             in.m_throttle = std::min( in.m_throttle, 1.0f - ai.m_brake );
         }
     }
-    float remaining = dt;
-    while ( remaining > 1e-6f )
+    // A frame is cut into equal steps: what was left over after whole ones could be a millionth of a second, and a
+    // speed worked out over that is nothing but rounding errors (it threw the car into the air now and then).
+    const int steps = dt > 1e-6f ? std::max( 1, static_cast<int>( std::ceil( dt / PhysicsStep - 0.01f ) ) ) : 0;
+    for ( int i = 0; i < steps; ++i )
     {
-        const float h = std::min( remaining, PhysicsStep );
-        step( h, in );
+        step( dt / static_cast<float>( steps ), in );
         in.m_shiftUp = false;
         in.m_shiftDown = false;
-        remaining -= h;
     }
     handleEvents();
     if ( !m_demo ) progress( m_car.m_s - before );

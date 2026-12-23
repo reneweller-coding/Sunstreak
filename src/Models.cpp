@@ -2112,8 +2112,19 @@ DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size
 {
     DataShape cut = shape;
     if ( bare )
-        std::erase_if( cut.m_lines, []( const std::string &l )
-                       { return l.rfind( "person ", 0 ) == 0 || l.rfind( "load ", 0 ) == 0; } );
+    {   // Without the people, their load and whatever is strapped on between them and the machine.
+        std::vector<std::string> kept;
+        bool                     strapped = false;
+        for ( const std::string &l : shape.m_lines )
+        {
+            auto is = [&]( const char *word ) { return l.rfind( word, 0 ) == 0; };
+            if ( is( "scooter " ) || is( "motorbike " ) || is( "bicycle " ) ) strapped = false;
+            strapped = strapped || is( "person " );
+            if ( is( "person " ) || is( "load " ) ) continue;
+            if ( !strapped || is( "headlamps " ) || is( "taillamps " ) || is( "tyre " ) ) kept.push_back( l );
+        }
+        cut.m_lines = std::move( kept );
+    }
     if ( far )
         for ( std::string &l : cut.m_lines ) l = personFromAfar( l );
     MeshBuilder built;

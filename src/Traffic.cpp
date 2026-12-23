@@ -5,6 +5,7 @@
  */
 #include "Traffic.h"
 #include "Audio.h"
+#include "Data.h"
 #include "Drives.h"
 #include "Everyday.h"
 #include "Local.h"
@@ -32,6 +33,121 @@ bool laneClosedAhead( const Track &track, double s, int lane, double distance )
     for ( long i = first; i <= last; ++i )
         if ( track.segment( i ).m_blockedLanes & ( 1u << lane ) ) return true;
     return false;
+}
+
+/**
+ * @brief The data shape behind a traffic model of the shapes that drive.
+ * @param[in] models  the models
+ * @param[in] model   the traffic model
+ * @return the shape, or nullptr (not one of them)
+ */
+const DataShape *shapeOf( const Models &models, int model )
+{
+    const auto &signatures = signatureShapes();
+    for ( size_t s = 0; s < models.m_signatureModel.size() && s < signatures.size(); ++s )
+    {
+        const std::vector<int> &paints = models.m_signatureModel[s];
+        if ( std::find( paints.begin(), paints.end(), model ) != paints.end() )
+            return &dataShapes()[static_cast<size_t>( signatures[s].m_shape )];
+    }
+    return nullptr;
+}
+
+/**
+ * @brief Whether a data shape has a line that begins with a word.
+ * @param[in] shape  the shape (may be nullptr)
+ * @param[in] word   the word, with the blank behind it
+ * @return true if it has
+ */
+bool hasLine( const DataShape *shape, const char *word )
+{
+    return shape && std::any_of( shape->m_lines.begin(), shape->m_lines.end(),
+                                 [&]( const std::string &l ) { return l.rfind( word, 0 ) == 0; } );
+}
+
+/**
+ * @brief Whether something is strapped on behind a rider that no `load` line says: what stands between the person and
+ *        the machine (buildDriven() takes it off the bare machine).
+ * @param[in] shape  a two-wheeler's shape (may be nullptr)
+ * @return true if there is
+ */
+bool strappedOn( const DataShape *shape )
+{
+    if ( !shape ) return false;
+    bool rider = false;
+    for ( const std::string &l : shape->m_lines )
+    {
+        rider = rider || l.rfind( "person ", 0 ) == 0;
+        if ( rider && ( l.rfind( "box ", 0 ) == 0 || l.rfind( "blob ", 0 ) == 0 ) ) return true;
+    }
+    return false;
+}
+
+/**
+ * @brief What a two-wheeler weighs with who and what is on it: a cargo bike little, a touring machine much.
+ * @param[in] vm     its model
+ * @param[in] shape  its data shape (nullptr: one of the scooters built in code)
+ * @return kg
+ */
+float twoWheelerMass( const VehicleModel &vm, const DataShape *shape )
+{
+    const float machine = hasLine( shape, "bicycle " )     ? 110.0f
+                          : hasLine( shape, "motorbike " ) ? ( vm.m_group ? 320.0f : 220.0f )
+                                                           : ScooterMass;
+    return machine + ( vm.m_pillion ? 70.0f : 0.0f ) + ( vm.m_load ? 25.0f : 0.0f );
+}
+
+/**
+ * @brief Dresses a thrown rider as they sat on their machine: the `person` line of the shape says who and in what.
+ * @param[in]     shape  the two-wheeler's shape
+ * @param[in]     which  0 the one in front, 1 the one behind
+ * @param[in,out] look   the look, picked for the place
+ */
+void dressAsRidden( const DataShape &shape, int which, Look &look )
+{
+    for ( const std::string &line : shape.m_lines )
+    {
+        if ( line.rfind( "person ", 0 ) != 0 || which-- > 0 ) continue;
+        const std::vector<std::string> w = splitLine( line, ' ' );
+        auto colour = []( const std::string &word )
+        {
+            const unsigned long v = std::strtoul( word.c_str(), nullptr, 16 );
+            return Color{ static_cast<unsigned char>( ( v >> 16 ) & 255 ),
+                          static_cast<unsigned char>( ( v >> 8 ) & 255 ), static_cast<unsigned char>( v & 255 ), 255 };
+        };
+        look.m_female = std::find( w.begin(), w.end(), "woman" ) != w.end();
+        look.m_old = false;
+        look.m_full = FullE::NONE;
+        look.m_extras = 0;
+        look.m_head = HeadE::NONE;   // a helmet or their own hair
+        if ( look.m_female )
+            look.m_beard = BeardE::NONE;
+        else
+            look.m_longHair = false;
+        for ( size_t i = 1; i + 1 < w.size(); ++i )
+        {
+            if ( w[i] == "skin" ) look.m_skin = colour( w[i + 1] );
+            if ( i + 2 >= w.size() ) continue;
+            if ( w[i] == "top" )
+            {
+                look.m_top = w[i + 1] == "tshirt" ? TopE::TSHIRT : w[i + 1] == "jacket" ? TopE::JACKET : TopE::SHIRT;
+                look.m_topColor = colour( w[i + 2] );
+            }
+            if ( w[i] == "bottom" )
+            {
+                look.m_bottom = w[i + 1] == "shorts"  ? BottomE::SHORTS
+                                : w[i + 1] == "skirt" ? BottomE::SKIRT
+                                                      : BottomE::TROUSERS;
+                look.m_bottomColor = colour( w[i + 2] );
+            }
+        }
+        // Another look, another figure.
+        uint64_t key = look.m_key;
+        for ( const Color &c : { look.m_skin, look.m_topColor, look.m_bottomColor } )
+            key = hash64( key * 31 + c.r * 65536u + c.g * 256u + c.b );
+        look.m_key = hash64( key + ( look.m_female ? 2u : 1u ) );
+        return;
+    }
 }
 
 }   // namespace
@@ -116,6 +232,7 @@ CrashBody Traffic::body( const TrafficCar &c, const Models &models ) const
     b.m_halfLength = c.m_length * 0.5f;
     b.m_halfWidth = c.m_down ? 0.5f : c.m_width * 0.5f * 0.92f;
     b.m_mass = c.m_animal ? animalMass( vm.m_animal )
+               : vm.m_twoWheeler ? twoWheelerMass( vm, shapeOf( models, c.m_model ) )
                : vm.m_mass > 0.0f ? vm.m_mass
                                   : crashMass( vm.m_length, vm.m_width, vm.m_truck, vm.m_twoWheeler );
     return b;
@@ -211,17 +328,26 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     ctx.m_country = place.m_country;
     ctx.m_region = place.m_region;
     if ( place.m_country ) ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
-    Rider r;
-    r.m_look = pickLook( ctx, m_rngCrash.next() );
-    r.m_look.m_carry = CarryE::NONE;
-    r.m_look.m_umbrella = false;
+    // A rider is a grown-up, whatever the place's clothes are picked from.
+    auto rider = [&]()
+    {
+        Look look = pickLook( ctx, m_rngCrash.next() );
+        look.m_child = false;
+        look.m_carry = CarryE::NONE;
+        look.m_umbrella = false;
+        return look;
+    };
+    const DataShape *shape = shapeOf( models, c.m_model );
+    Rider            r;
+    r.m_look = rider();
     if ( vm.m_shirt.a )
     {
         // The shirt they rode in.
         r.m_look.m_topColor = vm.m_shirt;
         r.m_look.m_key = hash64( r.m_look.m_key + static_cast<uint64_t>( vm.m_shirt.r ) * 65536u + vm.m_shirt.g );
     }
-    r.m_helmeted = vm.m_helmet.a != 0 && m_rngCrash.chance( 0.75f );
+    if ( shape ) dressAsRidden( *shape, 0, r.m_look );
+    r.m_helmeted = vm.m_helmet.a != 0;
     r.m_helmet = vm.m_helmet;
     if ( r.m_helmeted ) r.m_look.m_head = HeadE::NONE;
     r.m_look.m_key = hash64( r.m_look.m_key + static_cast<uint64_t>( r.m_look.m_head ) );
@@ -242,10 +368,9 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     if ( vm.m_pillion )
     {   // The one behind comes off too, a little behind and to the other side.
         Rider second = r;
-        second.m_look = pickLook( ctx, m_rngCrash.next() );
-        second.m_look.m_carry = CarryE::NONE;
-        second.m_look.m_umbrella = false;
+        second.m_look = rider();
         if ( vm.m_shirt2.a ) second.m_look.m_topColor = vm.m_shirt2;
+        if ( shape ) dressAsRidden( *shape, 1, second.m_look );
         second.m_helmeted = vm.m_helmet2.a != 0;
         second.m_helmet = vm.m_helmet2;
         if ( second.m_helmeted ) second.m_look.m_head = HeadE::NONE;
@@ -257,7 +382,8 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
         m_riders.push_back( second );
     }
     // The load off the rack: it tumbles, lies still and is gone with the other pieces.
-    for ( int k = 0; vm.m_load && k < 3; ++k )
+    const bool strapped = !vm.m_load && strappedOn( shape );
+    for ( int k = 0; ( vm.m_load || strapped ) && k < 3; ++k )
     {
         Debris d;
         d.m_s = c.m_s - 0.6;
@@ -267,7 +393,7 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
         d.m_vx = way * m_rngCrash.range( 1.0f, 3.5f );
         d.m_vh = m_rngCrash.range( 1.0f, 3.0f );
         d.m_rate = m_rngCrash.range( -9.0f, 9.0f );
-        d.m_kind = static_cast<uint8_t>( 2 + vm.m_load );
+        d.m_kind = static_cast<uint8_t>( 2 + ( vm.m_load ? vm.m_load : 1 + k ) );
         m_debris.push_back( d );
     }
     while ( m_debris.size() > DebrisMax ) m_debris.erase( m_debris.begin() );
@@ -558,28 +684,54 @@ void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player 
 
 void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, const Models &models )
 {
-    int model = -1;
+    const int      like = kind == 5 ? 1 : kind == 6 ? 2 : kind;   // without its own: a saloon, a lorry
+    const Segment &seg = track.segment( static_cast<long>( ( player.m_s + 60.0 ) / SegmentLength ) );
+    int            model = -1;
     for ( size_t i = 0; i < models.m_traffic.size() && model < 0; ++i )
     {
         const VehicleModel &vm = models.m_traffic[i];
         if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday ) continue;
-        const bool fits = kind == 0   ? vm.m_twoWheeler
-                          : kind == 2 ? vm.m_truck && vm.m_fleets == 0
+        const bool fits = like == 0   ? vm.m_twoWheeler
+                          : like == 2 ? vm.m_truck && vm.m_fleets == 0
                                       : !vm.m_truck && vm.m_fleets == 0 && vm.m_length > 4.3f && vm.m_length < 4.8f;
         if ( fits ) model = static_cast<int>( i );
+    }
+    // What the place itself drives (data shapes): its two-wheelers, or its other vehicles.
+    std::vector<int> own;
+    const BiomeE     id = track.stageBiome( track.stageAt( player.m_s + 60.0 ) );
+    const BiomeDef  &place = biomeDef( id );
+    if ( place.m_country && ( kind == 0 || kind >= 5 ) )
+        for ( const SignaturePick &p : signatureMix( drivePlace( place, id, seg.m_lanes >= 3 ) ) )
+        {
+            const size_t i = static_cast<size_t>( p.m_signature );
+            if ( i >= models.m_signatureModel.size() || models.m_signatureModel[i].empty() ) continue;
+            const std::vector<int> &paints = models.m_signatureModel[i];
+            const int               m = paints[own.size() % paints.size()];
+            const VehicleModel     &vm = models.m_traffic[static_cast<size_t>( m )];
+            if ( vm.m_length > 0.0f && vm.m_twoWheeler == ( kind == 0 ) ) own.push_back( m );
+        }
+    if ( kind >= 5 && !own.empty() )
+    {
+        // The lightest of them, or the heaviest.
+        auto lighter = [&]( int a, int b )
+        {
+            return models.m_traffic[static_cast<size_t>( a )].m_mass <
+                   models.m_traffic[static_cast<size_t>( b )].m_mass;
+        };
+        model = kind == 5 ? *std::min_element( own.begin(), own.end(), lighter )
+                          : *std::max_element( own.begin(), own.end(), lighter );
     }
     if ( model < 0 ) return;
     std::erase_if( m_cars, [&]( const TrafficCar &c )
                    { return c.m_s > player.m_s - 20.0 && c.m_s < player.m_s + 250.0; } );
-    const VehicleModel &vm = models.m_traffic[static_cast<size_t>( model )];
-    const Segment      &seg = track.segment( static_cast<long>( ( player.m_s + 60.0 ) / SegmentLength ) );
     const int           lane = laneOf( player.m_x, seg.m_lanes, seg.m_halfWidth );
     static const float  Across[5] = { 0.0f, -0.8f, 0.8f, -0.35f, 0.45f };
     static const float  Ahead[5] = { 0.0f, 2.5f, 3.5f, 6.0f, 8.5f };
     for ( int k = 0; k < ( kind == 0 ? 5 : 1 ); ++k )
     {
         TrafficCar c;
-        c.m_model = model;
+        c.m_model = kind == 0 && !own.empty() ? own[static_cast<size_t>( k ) % own.size()] : model;
+        const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
         c.m_length = vm.m_length;
         c.m_width = vm.m_width;
         c.m_s = player.m_s + 60.0 + static_cast<double>( kind == 0 ? Ahead[k] : 0.0f );

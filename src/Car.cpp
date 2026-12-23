@@ -494,9 +494,10 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         m_speed = 0.0f;
     }
     const double roadY = track.surfaceHeight( m_s, m_x );
+    // How fast the road rises under it; over next to no time that cannot be told from rounding errors.
+    const float vRoad = dt > 1e-4f ? static_cast<float>( ( roadY - m_prevRoadY ) / dt ) : m_vy;
     if ( !m_airborne )
     {
-        const float vRoad = static_cast<float>( ( roadY - m_prevRoadY ) / dt );
         if ( vRoad < m_vy - g * dt * 1.15f && m_speed > 25.0f )
         {
             m_airborne = true;
@@ -515,7 +516,6 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         m_airTime += dt;
         if ( m_y <= roadY )
         {
-            const float vRoad = static_cast<float>( ( roadY - m_prevRoadY ) / dt );
             m_landImpact = std::max( 0.0f, vRoad - m_vy );
             m_eventLanded = m_airTime > 0.12f;
             m_airborne = false;
