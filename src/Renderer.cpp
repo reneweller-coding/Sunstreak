@@ -1397,7 +1397,10 @@ void Renderer::drawParticles( const SceneInput &in, const CameraView &cam, const
                     birdShape( c, dir, across, look.m_length, look.m_wing, 0.0f, true, bob, look.m_color, quad );
                     continue;
                 }
-                birdShape( body, dir, across, look.m_length, look.m_wing, b.m_flap, false, 0.0f, look.m_color, quad );
+                const BirdWingE tips = f.m_kind == BirdKindE::GULL    ? BirdWingE::POINTED
+                                       : f.m_kind == BirdKindE::CROW  ? BirdWingE::FINGERED
+                                                                      : BirdWingE::ROUND;
+                birdShape( body, dir, across, look.m_length, look.m_wing, b.m_flap, false, 0.0f, look.m_color, quad, tips );
             }
         }
         rlEnd();

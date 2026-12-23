@@ -269,6 +269,10 @@ std::vector<Item> ornaments()
                                     quad );
                            birdShape( { 0.3f, 0.4f, 0.8f }, { 0, 0, 1 }, { 1, 0, 0 }, 1.0f, 1.0f, 0.0f, true, 0.0f,
                                       Color{ 110, 120, 140, 255 }, quad );
+                           birdShape( { -0.9f, 0.7f, -0.2f }, { 0, 0, 1 }, { 1, 0, 0 }, 1.0f, 1.3f, 0.35f, false, 0.0f,
+                                      Color{ 225, 225, 220, 255 }, quad, BirdWingE::POINTED );
+                           birdShape( { 1.2f, 1.2f, 0.3f }, { 0, 0, 1 }, { 1, 0, 0 }, 1.0f, 1.3f, -0.3f, false, 0.0f,
+                                      Color{ 40, 40, 46, 255 }, quad, BirdWingE::FINGERED );
                        },
                        0.6f } );
     for ( const char *name : { "SHARK", "KING_CRAB", "MANTA" } ) items.push_back( shapeItem( name ) );
