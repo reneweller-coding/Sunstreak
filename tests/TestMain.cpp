@@ -1400,6 +1400,218 @@ int main()
             }
             check( fallen > 0 && riders == 2 * fallen && load > 0, "a pair in a crash gives two riders, and the load flies off" );
         }
+        {   // Every two-wheeler of the data in a crash: the riders come off in their own clothes, grown-ups with their
+            // helmets, what was carried flies off, and everything comes to rest on the road.
+            TrackParams p;
+            p.m_biome = biomeId( "ROUTE_66" );
+            Track road( 5, p );
+            road.generateTo( 6000.0 );
+            const auto &driving = signatureShapes();
+            int         bikes = 0, pairs = 0;
+            bool        fell = true, dressed = true, rest = true, loads = true;
+            for ( size_t s = 0; s < driving.size(); ++s )
+            {
+                if ( !driving[s].m_twoWheeler ) continue;
+                ++bikes;
+                const DataShape &shape = dataShapes()[static_cast<size_t>( driving[s].m_shape )];
+                std::vector<std::vector<std::string>> persons;
+                bool                                  carries = false;
+                for ( const std::string &line : shape.m_lines )
+                {
+                    const std::vector<std::string> w = splitLine( line, ' ' );
+                    if ( w.front() == "person" ) persons.push_back( w );
+                    carries = carries || w.front() == "load";
+                }
+                const DrivenShape made = buildDriven( shape, driving[s], 0, false, false );
+                const DrivenShape bare = buildDriven( shape, driving[s], 0, false, true );
+                float             top = 0.0f;
+                for ( size_t i = 1; i < bare.m_mesh.positions().size(); i += 3 )
+                    top = std::max( top, bare.m_mesh.positions()[i] );
+                if ( top > 1.45f ) std::printf( "      %s: the bare machine reaches %.2f m up\n", shape.m_name.c_str(), top );
+                rest = rest && top <= 1.45f;
+                Models models;
+                models.m_traffic.resize( 1 );
+                VehicleModel &vm = models.m_traffic[0];
+                vm.m_length = made.m_length;
+                vm.m_width = made.m_width;
+                vm.m_twoWheeler = true;
+                vm.m_pillion = persons.size() >= 2;
+                vm.m_load = carries ? 1 : 0;
+                for ( size_t k = 0; k < persons.size() && k < 2; ++k )
+                    if ( std::find( persons[k].begin(), persons[k].end(), "helmet" ) != persons[k].end() )
+                        ( k ? vm.m_helmet2 : vm.m_helmet ) = WHITE;
+                models.m_signatureModel.assign( driving.size(), {} );
+                models.m_signatureModel[s] = { 0 };
+                pairs += vm.m_pillion ? 1 : 0;
+                PlayerCar me;
+                me.reset( carSpec( 0 ), StartLine, 0.0f, road );
+                me.m_speed = 37.0f;
+                Traffic traffic;
+                traffic.reset( 7, me.m_s );
+                traffic.m_density = 0.0f;
+                traffic.crashNow( 0, me, road, models );
+                size_t boxes = 0;
+                for ( int k = 0; k < 60 * 8; ++k )
+                {
+                    TrafficEvents ev;
+                    traffic.update( 1.0f / 60.0f, road, me, models, ev );
+                    if ( k < 150 ) me.m_s += static_cast<double>( me.m_speed ) / 60.0;
+                    else me.m_speed = 0.0f, me.m_x = 40.0f;
+                    size_t now = 0;
+                    for ( const Debris &d : traffic.m_debris ) now += d.m_kind >= 3 ? 1 : 0;
+                    boxes = std::max( boxes, now );
+                }
+                size_t down = 0;
+                for ( const TrafficCar &c : traffic.m_cars )
+                {
+                    if ( !c.m_down ) continue;
+                    ++down;
+                    rest = rest && c.m_state == WreckE::RESTS && c.m_lift > -0.01f && c.m_lift < 0.95f &&
+                           c.m_hop == 0.0f;
+                }
+                fell = fell && down > 0 && traffic.m_riders.size() == down * persons.size();
+                loads = loads && ( boxes > 0 ) == ( carries || shape.m_name == "OVERLOADED_SCOOTER" );
+                for ( size_t i = 0; i < traffic.m_riders.size() && !persons.empty(); ++i )
+                {
+                    const Rider                    &r = traffic.m_riders[i];
+                    const std::vector<std::string> &w = persons[i % persons.size()];
+                    const auto at = std::find( w.begin(), w.end(), "top" );
+                    char       worn[8];
+                    std::snprintf( worn, sizeof( worn ), "%02X%02X%02X", r.m_look.m_topColor.r, r.m_look.m_topColor.g,
+                                   r.m_look.m_topColor.b );
+                    dressed = dressed && !r.m_look.m_child && r.upright() &&
+                              r.m_look.m_female == ( std::find( w.begin(), w.end(), "woman" ) != w.end() ) &&
+                              r.m_helmeted == ( std::find( w.begin(), w.end(), "helmet" ) != w.end() ) &&
+                              at != w.end() && *( at + 2 ) == worn;
+                }
+            }
+            check( bikes >= 12 && pairs >= 3 && fell, "every two-wheeler of the data falls, and all who sat on it come off" );
+            check( dressed, "thrown riders are grown-ups in the clothes they rode in, and get up" );
+            check( loads, "what a two-wheeler carried flies off" );
+            check( rest, "the bare machines carry nothing high up and come to rest on the road" );
+        }
+        {   // Running into something stops or turns the car, it does not lift it off the road.
+            Models models;
+            models.m_traffic.resize( 1 );
+            float highest = 0.0f;
+            int   met = 0;
+            for ( const char *where : { "LAGOS", "MUMBAI", "ROME", "SAPA" } )
+                for ( const Vector2 size : { Vector2{ 2.7f, 1.3f }, Vector2{ 4.4f, 1.8f }, Vector2{ 11.0f, 2.5f } } )
+                {
+                    models.m_traffic[0].m_length = size.x;
+                    models.m_traffic[0].m_width = size.y;
+                    models.m_traffic[0].m_truck = size.x > 8.0f;
+                    TrackParams p;
+                    p.m_biome = biomeId( where );
+                    float lift[2] = {};
+                    for ( int hit = 0; hit < 2; ++hit )
+                    {
+                        Track road( 3, p );
+                        road.generateTo( 2000.0 );
+                        PlayerCar me;
+                        me.reset( carSpec( 0 ), 100.0, 0.0f, road );
+                        me.m_speed = 33.0f;
+                        Traffic traffic;
+                        traffic.reset( 7, me.m_s );
+                        traffic.m_density = 0.0f;
+                        if ( hit ) traffic.crashNow( size.x > 8.0f ? 2 : 1, me, road, models );
+                        for ( int k = 0; k < 120 * 4; ++k )
+                        {
+                            TrafficEvents ev;
+                            CarInput      in;
+                            in.m_throttle = 0.6f;
+                            const float to = traffic.m_cars.empty() ? 0.0f : traffic.m_cars.front().m_x;
+                            in.m_steer = clampf( ( to - me.m_x ) * 0.5f, -1.0f, 1.0f );
+                            const float was = me.m_speed;
+                            me.update( in, road, 1.0f / 120.0f, false );
+                            traffic.update( 1.0f / 120.0f, road, me, models, ev );
+                            met += me.m_speed < was - 4.0f ? 1 : 0;
+                            const double over = me.m_y - road.surfaceHeight( me.m_s, me.m_x );
+                            lift[hit] = std::max( lift[hit], static_cast<float>( over ) );
+                        }
+                    }
+                    if ( lift[1] > lift[0] + 0.12f )
+                        std::printf( "      %s, against %.1f m: %.2f m off the road (without %.2f)\n", where,
+                                     static_cast<double>( size.x ), static_cast<double>( lift[1] ),
+                                     static_cast<double>( lift[0] ) );
+                    highest = std::max( highest, lift[1] - lift[0] );
+                }
+            std::printf( "      %d collisions, at most %.2f m off the road\n", met, static_cast<double>( highest ) );
+            check( met >= 12 && highest < 0.12f, "a crash does not throw the car into the air" );
+            // Nor does a step of next to no time (what may be left over of a frame), wherever it falls.
+            TrackParams flat;
+            flat.m_biome = biomeId( "LAGOS" );
+            Track road( 3, flat );
+            road.generateTo( 4000.0 );
+            float thrown = 0.0f;
+            for ( float rest : { 1.2e-6f, 2.0e-6f, 7.0e-6f, 3.0e-5f } )
+            {
+                PlayerCar me;
+                me.reset( carSpec( 0 ), 100.0, 0.0f, road );
+                me.m_speed = 33.0f;
+                for ( int k = 0; k < 120 * 20; ++k )
+                {
+                    CarInput in;
+                    in.m_throttle = 0.4f;
+                    in.m_steer = clampf( -me.m_x * 0.5f, -1.0f, 1.0f );
+                    me.update( in, road, k % 3 == 2 ? rest : 1.0f / 120.0f, false );
+                    thrown = std::max( thrown, static_cast<float>( me.m_y - road.surfaceHeight( me.m_s, me.m_x ) ) );
+                }
+            }
+            std::printf( "      with tiny steps at most %.3f m off the road\n", static_cast<double>( thrown ) );
+            check( thrown < 0.1f, "a tiny step does not throw the car into the air" );
+        }
+        {   // Touring friends behind one who lies on the road: they brake or go round, not through.
+            Models models;
+            models.m_traffic.resize( 1 );
+            models.m_traffic[0].m_length = 1.9f;
+            models.m_traffic[0].m_width = 0.84f;
+            models.m_traffic[0].m_twoWheeler = true;
+            TrackParams p;
+            p.m_biome = biomeId( "ROUTE_66" );
+            Track road( 5, p );
+            road.generateTo( 6000.0 );
+            const Segment &seg = road.segment( static_cast<long>( 600.0 / SegmentLength ) );
+            Traffic        traffic;
+            traffic.reset( 7, 100.0 );
+            traffic.m_density = 0.0f;
+            for ( int k = 0; k < 3; ++k )
+            {
+                TrafficCar c;
+                c.m_s = 600.0 - 16.0 * k - ( k ? 25.0 : 0.0 );
+                c.m_lane = 0;
+                c.m_x = laneCenter( 0, seg.m_lanes, seg.m_halfWidth );
+                c.m_length = 1.9f;
+                c.m_width = 0.84f;
+                c.m_swarm = true;
+                if ( k == 0 )
+                {
+                    c.m_state = WreckE::RESTS;
+                    c.m_down = true;
+                    c.m_rest = 30.0f;
+                }
+                else
+                    c.m_speed = c.m_cruise = 17.0f;
+                traffic.m_cars.push_back( c );
+            }
+            PlayerCar me;
+            me.reset( carSpec( 0 ), 100.0, 0.0f, road );
+            me.m_x = 40.0f;
+            float closest = 1e9f;
+            for ( int k = 0; k < 60 * 5; ++k )
+            {
+                TrafficEvents ev;
+                traffic.update( 1.0f / 60.0f, road, me, models, ev );
+                const TrafficCar &lying = traffic.m_cars.front();
+                for ( const TrafficCar &c : traffic.m_cars )
+                    if ( &c != &lying && std::abs( c.m_s - lying.m_s ) < 1.9 )
+                        closest = std::min( closest, std::abs( c.m_x - lying.m_x ) );
+            }
+            size_t down = 0;
+            for ( const TrafficCar &c : traffic.m_cars ) down += c.m_down ? 1 : 0;
+            check( down == 1 && closest > 0.9f && traffic.m_cars.back().m_s > 605.0,
+                   "a group goes round one who lies on the road" );
+        }
         {   // The police: traps in some stages; too fast past one, a chase that ends caught when the car stops, escaped when it runs.
             Models models;   // no meshes: only which patrol car a place has
             models.m_policeModel.assign( dataShapes().size(), -1 );

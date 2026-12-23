@@ -280,7 +280,9 @@ public:
      * @brief Puts something to drive into about 60 m in front of the player, slow and straight ahead in the player's
      *        lane (testing).
      * @param[in] kind    0 five scooters, 1 a saloon, 2 a lorry, 3 a saloon coming the other way, 4 a saloon that has
-     *                    crashed and stands there already, 55 m ahead
+     *                    crashed and stands there already, 55 m ahead, 5 the lightest of the place's own vehicles with
+     *                    more than two wheels, 6 its heaviest. The five two-wheelers are the place's own, where it has
+     *                    any
      * @param[in] player  the player's car
      * @param[in] track   the road
      * @param[in] models  vehicle sizes
