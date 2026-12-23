@@ -149,11 +149,20 @@ bool buildAnimal( MeshBuilder &out, const AnimalSpec &spec, AnimalDetailE detail
  */
 MeshBuilder animalHalf( const AnimalSpec &spec, bool front, float originZ );
 
+/** @brief How a bird's spread wings end. */
+enum class BirdWingE : uint8_t
+{
+    ROUND,     ///< a rounded tip
+    POINTED,   ///< narrow and pointed (gulls, falcons, ducks)
+    FINGERED   ///< the long feathers spread like fingers (eagles, crows, storks)
+};
+
 /** @brief Takes a quad of a flying bird: four corners and a colour. */
 using BirdQuadT = std::function<void( Vector3, Vector3, Vector3, Vector3, Color )>;
 
 /**
- * @brief A small bird: a spindle of a body, a head, a tail and two wings with a bend that beat (at most 30 quads).
+ * @brief A small bird: a smooth body and head, a tail fan and two arched wings that bend at the wrist as they beat
+ *        (at most 32 quads).
  * @param[in] at       the middle of its body
  * @param[in] ahead    where it heads (unit)
  * @param[in] across   its left or right (unit, level)
@@ -164,9 +173,10 @@ using BirdQuadT = std::function<void( Vector3, Vector3, Vector3, Vector3, Color 
  * @param[in] peck     0..1 the head dipped
  * @param[in] color    its colour
  * @param[in] quad     takes the quads
+ * @param[in] tips     how the wings end
  */
 void birdShape( Vector3 at, Vector3 ahead, Vector3 across, float length, float wing, float flap, bool sitting,
-                float peck, Color color, const BirdQuadT &quad );
+                float peck, Color color, const BirdQuadT &quad, BirdWingE tips = BirdWingE::ROUND );
 
 /**
  * @brief A bird far up in the sky: a small body and two bent wings (6 quads).

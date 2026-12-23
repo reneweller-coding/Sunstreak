@@ -157,12 +157,14 @@ struct Species
     float                m_wool = 0.0f;             ///< how rough the coat is (m)
     float                m_mane = 0.0f;             ///< how high the mane stands (m)
     float                m_manew = 0.025f;          ///< half its width
+    float                m_manefall = 0.0f;         ///< degrees from the top the mane hangs down the left side (0: it stands)
     float                m_sock = 0.0f;             ///< the legs below this height are m_sockSlot
     int                  m_sockSlot = LEGS;         ///< their colour
     float                m_wingFront = 0;           ///< a bird's folded wings start at this station
     float                m_wingBack = 0;            ///< and end at this one
     float                m_wingTip = 0;             ///< how far their tips stick out behind (m)
     float                m_span = 0;                ///< each spread wing (m)
+    BirdWingE            m_tips = BirdWingE::ROUND;   ///< how the spread wings end
     bool                 m_bird = false;            ///< wings instead of forelegs
     bool                 m_water = false;           ///< lives in the water: its origin is its middle
     bool                 m_small = false;           ///< few triangles
@@ -389,11 +391,21 @@ Zoo readZoo()
         {
             s->m_mane = f( 1 );
             if ( w.size() > 2 ) s->m_manew = f( 2 );
+            s->m_manefall = f( 3 );
         }
         else if ( op == "sock" && w.size() >= 2 )
             s->m_sock = f( 1 ), s->m_sockSlot = slot( 2, LEGS );
         else if ( op == "wings" && w.size() >= 5 )
             s->m_wingFront = f( 1 ), s->m_wingBack = f( 2 ), s->m_wingTip = f( 3 ), s->m_span = f( 4 ), s->m_bird = true;
+        else if ( op == "tips" && w.size() >= 2 )
+        {
+            static const char *const names[] = { "round", "point", "finger" };
+            const auto found = std::find( std::begin( names ), std::end( names ), w[1] );
+            if ( found == std::end( names ) )
+                ++errors;
+            else
+                s->m_tips = static_cast<BirdWingE>( found - std::begin( names ) );
+        }
         else if ( op == "nowings" )
             s->m_span = 0.0f, s->m_wingTip = 0.0f, s->m_bird = false;
         else if ( op == "bird" )
@@ -460,7 +472,7 @@ struct Level
     float m_rings;     ///< rings per station of the data
     int   m_legSides;  ///< points round a leg
     int   m_legStep;   ///< every how many joints of a leg are kept
-    int   m_split;     ///< how often a triangle is divided where two colours meet
+    int   m_split;     ///< > 0: the richer levels (folded wings, tails and markings in full)
     bool  m_extras;    ///< eyes, ears, small chains
     bool  m_bare;      ///< only what makes the outline, for the far mesh of small animals
 };
@@ -485,19 +497,20 @@ struct Vtx
 };
 
 /**
- * @brief The point between two.
+ * @brief A point between two.
  * @param[in] a  one
  * @param[in] b  the other
- * @return the middle
+ * @param[in] t  0 at a, 1 at b
+ * @return the point there
  */
-Vtx mid( const Vtx &a, const Vtx &b )
+Vtx between( const Vtx &a, const Vtx &b, float t )
 {
-    return { Vector3Lerp( a.m_p, b.m_p, 0.5f ),
-             Vector3Lerp( a.m_n, b.m_n, 0.5f ),
-             Vector3Lerp( a.m_rest, b.m_rest, 0.5f ),
-             0.5f * ( a.m_s + b.m_s ),
-             0.5f * ( a.m_th + b.m_th ),
-             0.5f * ( a.m_run + b.m_run ) };
+    return { Vector3Lerp( a.m_p, b.m_p, t ),
+             Vector3Lerp( a.m_n, b.m_n, t ),
+             Vector3Lerp( a.m_rest, b.m_rest, t ),
+             a.m_s + ( b.m_s - a.m_s ) * t,
+             a.m_th + ( b.m_th - a.m_th ) * t,
+             a.m_run + ( b.m_run - a.m_run ) * t };
 }
 
 /** @brief The pose's movements: the neck and head, then the whole body. */
@@ -602,7 +615,9 @@ Station stationAt( const Species &s, float t )
 float noise3( Vector3 p, uint64_t seed )
 {
     const float  fx = std::floor( p.x ), fy = std::floor( p.y ), fz = std::floor( p.z );
-    const float  tx = p.x - fx, ty = p.y - fy, tz = p.z - fz;
+    // Eased from cell to cell, so that a border drawn at one value has no kinks.
+    auto         ease = []( float t ) { return t * t * ( 3.0f - 2.0f * t ); };
+    const float  tx = ease( p.x - fx ), ty = ease( p.y - fy ), tz = ease( p.z - fz );
     const auto   ix = static_cast<int64_t>( fx ), iy = static_cast<int64_t>( fy ), iz = static_cast<int64_t>( fz );
     auto         corner = [&]( int dx, int dy, int dz )
     {
@@ -700,21 +715,27 @@ private:
     void band( MeshBuilder &m, const Joint &a, const Joint &b, float u, float side ) const;
 
     /**
-     * @brief The slot of a point of the skin.
+     * @brief The slot of the painted zone a point of the skin lies in.
      * @param[in] v  the point
-     * @return the slot
+     * @return the slot (-1: in none)
      */
-    int skinSlot( const Vtx &v ) const;
+    int zoneSlot( const Vtx &v ) const;
 
     /**
-     * @brief A skin triangle: divided where colours meet.
-     * @param[out] m      where it goes
-     * @param[in]  a      first corner
-     * @param[in]  b      second
-     * @param[in]  c      third
-     * @param[in]  depth  how often it may still be divided
+     * @brief How far inside a patch a point of the skin is.
+     * @param[in] v  the point
+     * @return positive inside, negative outside
      */
-    void paint( MeshBuilder &m, const Vtx &a, const Vtx &b, const Vtx &c, int depth ) const;
+    float blot( const Vtx &v ) const;
+
+    /**
+     * @brief A skin triangle: cut along the border of a patch, so that the border runs round and not along the edges.
+     * @param[out] m  where it goes
+     * @param[in]  a  first corner
+     * @param[in]  b  second
+     * @param[in]  c  third
+     */
+    void paint( MeshBuilder &m, const Vtx &a, const Vtx &b, const Vtx &c ) const;
 
     /**
      * @brief The skin along the spine.
@@ -751,6 +772,19 @@ private:
      * @return metres (very large beyond the trunk's ends)
      */
     float halfWidthAt( float z ) const;
+
+    /**
+     * @brief A bird's spread wings: thin and arched, in two sections that bend at the wrist.
+     * @param[out] m  where they go
+     */
+    void spreadWings( MeshBuilder &m ) const;
+
+    /**
+     * @brief A flying bird's tail: a small flat fan.
+     * @param[out] m      where it goes
+     * @param[in]  chain  the species' tail
+     */
+    void fan( MeshBuilder &m, const Chain &chain ) const;
 
     /**
      * @brief Ears, eyes, fins, chains, mane and wings.
@@ -961,38 +995,47 @@ void paintCopy( MeshBuilder &m, size_t first, const Species &sp, const AnimalSpe
                } );
 }
 
-int Maker::skinSlot( const Vtx &v ) const
+int Maker::zoneSlot( const Vtx &v ) const
 {
-    int slot = COAT;
-    // Patches are painted into the skin; stripes and spots lie on it as pieces of their own (markings()).
-    if ( m_sp.m_pattern == PatternE::PATCHES &&
-         noise3( Vector3Scale( v.m_rest, 1.0f / m_sp.m_grain ), m_coatKey ) > 0.53f )
-        slot = MARK;
+    int slot = -1;
     for ( const Zone &z : m_sp.m_zones )
         if ( v.m_s >= z.m_s0 && v.m_s <= z.m_s1 && v.m_th >= z.m_t0 && v.m_th <= z.m_t1 ) slot = z.m_slot;
     return slot;
 }
 
-void Maker::paint( MeshBuilder &m, const Vtx &a, const Vtx &b, const Vtx &c, int depth ) const
+float Maker::blot( const Vtx &v ) const
 {
-    const Vtx middle = mid( mid( a, b ), c );
-    const int slot = skinSlot( middle );
-    if ( depth > 0 && m_sp.m_pattern == PatternE::PATCHES )
+    return noise3( Vector3Scale( v.m_rest, 1.0f / m_sp.m_grain ), m_coatKey ) - 0.53f;
+}
+
+void Maker::paint( MeshBuilder &m, const Vtx &a, const Vtx &b, const Vtx &c ) const
+{
+    auto put = [&]( const Vtx &p, const Vtx &q, const Vtx &r, int slot )
+    { m.triN( p.m_p, q.m_p, r.m_p, p.m_n, q.m_n, r.m_n, colour( slot ), m_spec.m_mat ); };
+    const Vtx middle = between( between( a, b, 0.5f ), c, 1.0f / 3.0f );
+    const int zone = zoneSlot( middle );
+    // Patches are painted into the skin; stripes and spots lie on it as pieces of their own (markings()).
+    if ( zone >= 0 || m_sp.m_pattern != PatternE::PATCHES )
     {
-        bool       mixed = false;
-        const Vtx  probes[6] = { mid( a, b ), mid( b, c ), mid( c, a ), mid( middle, a ), mid( middle, b ), mid( middle, c ) };
-        for ( const Vtx &v : probes ) mixed = mixed || skinSlot( v ) != slot;
-        if ( mixed )
-        {
-            const Vtx ab = probes[0], bc = probes[1], ca = probes[2];
-            paint( m, a, ab, ca, depth - 1 );
-            paint( m, ab, b, bc, depth - 1 );
-            paint( m, ca, bc, c, depth - 1 );
-            paint( m, ab, bc, ca, depth - 1 );
-            return;
-        }
+        put( a, b, c, zone >= 0 ? zone : COAT );
+        return;
     }
-    m.triN( a.m_p, b.m_p, c.m_p, a.m_n, b.m_n, c.m_n, colour( slot ), m_spec.m_mat );
+    const std::array<const Vtx *, 3> v = { &a, &b, &c };
+    const std::array<float, 3>       f = { blot( a ), blot( b ), blot( c ) };
+    const std::array<bool, 3>        in = { f[0] > 0.0f, f[1] > 0.0f, f[2] > 0.0f };
+    // From afar the triangles stay whole.
+    if ( !m_level.m_extras || ( in[0] == in[1] && in[1] == in[2] ) )
+    {
+        put( a, b, c, blot( middle ) > 0.0f ? MARK : COAT );
+        return;
+    }
+    // The corner that is alone on its side of the border, and the two points where the border crosses its edges.
+    const size_t lone = in[1] == in[2] ? 0 : in[0] == in[2] ? 1 : 2, next = ( lone + 1 ) % 3, last = ( lone + 2 ) % 3;
+    const Vtx    p = between( *v[lone], *v[next], f[lone] / ( f[lone] - f[next] ) );
+    const Vtx    q = between( *v[lone], *v[last], f[lone] / ( f[lone] - f[last] ) );
+    put( *v[lone], p, q, in[lone] ? MARK : COAT );
+    put( p, *v[next], *v[last], in[lone] ? COAT : MARK );
+    put( p, *v[last], q, in[lone] ? COAT : MARK );
 }
 
 void Maker::body( MeshBuilder &m, float from, float to )
@@ -1124,9 +1167,9 @@ void Maker::body( MeshBuilder &m, float from, float to )
         const Vector3 face = Vector3CrossProduct( Vector3Subtract( b.m_p, a.m_p ), Vector3Subtract( c.m_p, a.m_p ) );
         const Vector3 nrm = Vector3Add( a.m_n, Vector3Add( b.m_n, c.m_n ) );
         if ( Vector3DotProduct( face, nrm ) >= 0.0f )
-            paint( m, a, b, c, m_level.m_split );
+            paint( m, a, b, c );
         else
-            paint( m, a, c, b, m_level.m_split );
+            paint( m, a, c, b );
     };
     for ( int r = 0; r + 1 < rings; ++r )
         for ( int i = 0; i < sides; ++i )
@@ -1573,6 +1616,118 @@ void Maker::band( MeshBuilder &m, const Joint &a, const Joint &b, float u, float
     }
 }
 
+void Maker::spreadWings( MeshBuilder &m ) const
+{
+    const Station a = stationAt( m_sp, m_sp.m_wingFront ), b = stationAt( m_sp, m_sp.m_wingBack );
+    const float   y = 0.5f * ( a.m_yb + a.m_yt ) + 0.25f * ( a.m_yt - a.m_yb ) + m_move.m_lift;
+    const float   L = m_sp.m_span;
+    const bool    point = m_sp.m_tips == BirdWingE::POINTED, finger = m_sp.m_tips == BirdWingE::FINGERED;
+    const float   chord = clampf( a.m_zt - b.m_zt, 0.27f * L, 0.36f * L ) * ( point ? 0.75f : 1.0f );
+    /** @brief A cross section of the wing. */
+    struct Rib
+    {
+        float m_out;     ///< along the span
+        float m_lead;    ///< how far the front edge is ahead of the root's, of the span
+        float m_chord;   ///< how broad, of the root's
+        float m_up;      ///< how high, of the span
+    };
+    // Shoulder, arm, wrist, hand, tip.
+    const std::array<Rib, 5> ribs = { { { 0.0f, 0.0f, 1.0f, 0.0f },
+                                        { 0.23f, 0.08f, 0.94f, 0.07f },
+                                        { 0.46f, 0.14f, 0.80f, 0.11f },
+                                        { 0.73f, 0.04f, 0.60f, 0.09f },
+                                        { finger ? 0.84f : 1.0f, point ? -0.24f : -0.07f,
+                                          point ? 0.03f : finger ? 0.52f : 0.30f, 0.07f } } };
+    const Color  wing = colour( WING ), tip = colour( MARK );
+    const size_t first = m.vertexCount();
+    const size_t step = m_level.m_split > 0 ? 1 : 2;
+    for ( float side : { -1.0f, 1.0f } )
+    {
+        // Front edge, the crown of the arch and the back edge of a rib.
+        auto section = [&]( size_t k )
+        {
+            const Rib  &r = ribs[k];
+            const float x = side * ( a.m_w * 0.6f + ( L - a.m_w * 0.6f ) * r.m_out ), h = y + r.m_up * L;
+            const float z = a.m_zt + r.m_lead * L, c = r.m_chord * chord;
+            return std::array<Vector3, 3>{ Vector3{ x, h, z }, Vector3{ x, h + 0.11f * c, z - 0.35f * c },
+                                           Vector3{ x, h - 0.03f * c, z - c } };
+        };
+        auto flat = [&]( Vector3 p, Vector3 q, Vector3 r, Color col )
+        {   // seen from both sides
+            m.tri( p, q, r, col, m_spec.m_mat );
+            m.tri( p, r, q, col, m_spec.m_mat );
+        };
+        for ( size_t k = 0; k + step < ribs.size(); k += step )
+        {
+            const auto  p = section( k ), q = section( k + step );
+            const Color col = k >= 2 ? tip : wing;
+            if ( m_level.m_bare )
+            {
+                flat( p[0], q[0], q[2], col );
+                flat( p[0], q[2], p[2], col );
+                continue;
+            }
+            // The upper side arched over its crown, the lower one flat.
+            const std::array<std::array<Vector3, 3>, 6> skin = { { { p[0], q[0], q[1] }, { p[0], q[1], p[1] },
+                                                                   { p[1], q[1], q[2] }, { p[1], q[2], p[2] },
+                                                                   { p[0], q[2], q[0] }, { p[0], p[2], q[2] } } };
+            for ( size_t i = 0; i < skin.size(); ++i )
+            {
+                Vector3       u = skin[i][0], v = skin[i][1], w = skin[i][2];
+                const Vector3 n = Vector3CrossProduct( Vector3Subtract( v, u ), Vector3Subtract( w, u ) );
+                if ( ( n.y > 0.0f ) != ( i < 4 ) ) std::swap( v, w );
+                m.tri( u, v, w, col, m_spec.m_mat );
+            }
+        }
+        const auto end = section( ribs.size() - 1 );
+        if ( finger && !m_level.m_bare )
+        {   // The long feathers spread, each on its own.
+            const int count = m_level.m_split > 0 ? 4 : 3;
+            for ( int i = 0; i < count; ++i )
+            {
+                const float   u = static_cast<float>( i ) / static_cast<float>( count );
+                const float   w = u + 0.75f / static_cast<float>( count ), mid = 0.5f * ( u + w );
+                const Vector3 p = Vector3Lerp( end[0], end[2], u ), q = Vector3Lerp( end[0], end[2], w );
+                const Vector3 t = Vector3Add( Vector3Lerp( p, q, 0.5f ),
+                                              Vector3{ side * L * ( 0.22f - 0.08f * mid ), 0.03f * L * ( 1.0f - mid ),
+                                                       L * ( 0.01f - 0.12f * mid ) } );
+                flat( p, t, q, tip );
+            }
+        }
+        else if ( !point && !m_level.m_bare )
+        {   // A rounded end.
+            const Vector3 t = Vector3Add( Vector3Lerp( end[0], end[2], 0.55f ), Vector3{ side * 0.07f * L, -0.01f * L, 0 } );
+            flat( end[0], t, end[1], tip );
+            flat( end[1], t, end[2], tip );
+        }
+    }
+    if ( !m_level.m_bare ) m.smoothNormals( first, 55.0f );
+}
+
+void Maker::fan( MeshBuilder &m, const Chain &chain ) const
+{
+    const Joint  &from = chain.m_joints.front(), &to = chain.m_joints.back();
+    const Vector3 root = m_move.body( from.m_p ), along = Vector3Subtract( m_move.body( to.m_p ), root );
+    const float   wide = std::max( 1.5f * from.m_r, 0.38f * Vector3Length( along ) ), thick = 0.25f * from.m_r;
+    const Color   col = colour( chain.m_slot ), tip = colour( chain.m_tip >= 0 ? chain.m_tip : chain.m_slot );
+    auto          at = [&]( float u, float x, float y )
+    { return Vector3Add( root, Vector3Add( Vector3Scale( along, u ), Vector3{ x, y, 0.0f } ) ); };
+    const std::array<Vector3, 5> rim = { at( 0.0f, -0.8f * from.m_r, 0.0f ), at( 0.88f, -wide, 0.0f ),
+                                         at( 1.08f, 0.0f, 0.0f ), at( 0.88f, wide, 0.0f ),
+                                         at( 0.0f, 0.8f * from.m_r, 0.0f ) };
+    for ( float face : { 1.0f, -1.0f } )
+    {
+        const Vector3 crown = at( 0.4f, 0.0f, face * thick );
+        for ( size_t i = 0; i < rim.size(); ++i )
+        {
+            Vector3       u = rim[i], v = rim[( i + 1 ) % rim.size()];
+            const Vector3 n = Vector3CrossProduct( Vector3Subtract( v, u ), Vector3Subtract( crown, u ) );
+            if ( ( n.y > 0.0f ) != ( face > 0.0f ) ) std::swap( u, v );
+            m.tri( u, v, crown, i == 1 || i == 2 ? tip : col, m_spec.m_mat );
+        }
+    }
+}
+
 void Maker::extras( MeshBuilder &m, int part )
 {
     const float length = std::max( 0.05f, m_runs.back() );
@@ -1701,6 +1856,7 @@ void Maker::extras( MeshBuilder &m, int part )
         const float from = m_move.m_neck - 0.4f, to = m_move.m_head + 0.25f;
         const int   steps = std::max( 2, static_cast<int>( std::lround( ( to - from ) * m_level.m_rings ) ) );
         Vector3     lastTop{}, lastL{}, lastR{};
+        Skin        lastHalf{}, lastEnd{};
         for ( int i = 0; i <= steps; ++i )
         {
             const float t = from + ( to - from ) * static_cast<float>( i ) / static_cast<float>( steps );
@@ -1717,6 +1873,23 @@ void Maker::extras( MeshBuilder &m, int part )
                 tri( lastL, left, top, in, c ), tri( lastL, top, lastTop, in, c );
                 tri( right, lastR, lastTop, in, c ), tri( right, lastTop, top, in, c );
             }
+            if ( m_sp.m_manefall > 0.0f )
+            {   // The long hair lies over the left side of the neck, ragged at its ends.
+                // Short at the withers, long further up, the ends ragged.
+                const float fall = m_sp.m_manefall * std::min( 1.0f, 0.25f + 2.5f * static_cast<float>( i ) / static_cast<float>( steps ) ) *
+                                   ( i == steps ? 0.4f : i % 2 ? 1.0f : 0.75f );
+                Skin        half = surf( t, 0.55f * fall ), end = surf( t, fall );
+                half.m_p = Vector3Add( half.m_p, Vector3Scale( half.m_n, 0.9f * m_sp.m_mane ) );
+                end.m_p = Vector3Add( end.m_p, Vector3Scale( end.m_n, 0.55f * m_sp.m_mane ) );
+                if ( i )
+                {
+                    auto lie = [&]( Vector3 u, Vector3 v, Vector3 w )
+                    { tri( u, v, w, Vector3Subtract( u, Vector3Scale( at.m_n, 0.5f ) ), c ); };
+                    lie( lastTop, top, half.m_p ), lie( lastTop, half.m_p, lastHalf.m_p );
+                    lie( lastHalf.m_p, half.m_p, end.m_p ), lie( lastHalf.m_p, end.m_p, lastEnd.m_p );
+                }
+                lastHalf = half, lastEnd = end;
+            }
             lastTop = top, lastL = left, lastR = right;
         }
     }
@@ -1724,27 +1897,7 @@ void Maker::extras( MeshBuilder &m, int part )
     {
         const Color wing = colour( WING ), tip = colour( MARK );
         if ( m_spec.m_pose == AnimalPoseE::FLY )
-            for ( float side : { -1.0f, 1.0f } )
-            {
-                const Station a = stationAt( m_sp, m_sp.m_wingFront ), b = stationAt( m_sp, m_sp.m_wingBack );
-                const float   y = 0.5f * ( a.m_yb + a.m_yt ) + 0.25f * ( a.m_yt - a.m_yb ) + m_move.m_lift;
-                const float   za = a.m_zt, zb = std::min( b.m_zt, za - 0.3f * m_sp.m_span );
-                const float   L = m_sp.m_span;
-                const Vector3 rf = { side * a.m_w * 0.6f, y, za }, rb = { side * b.m_w * 0.6f, y, zb };
-                const Vector3 ef = { side * L * 0.5f, y + 0.16f * L, za + 0.06f * L }, eb = { side * L * 0.52f, y + 0.14f * L, zb + 0.02f * L };
-                const Vector3 end = { side * L, y + 0.1f * L, za - 0.22f * L };
-                const Vector3 thick = { 0, 0.012f * L, 0 };
-                const Vector3 c1 = Vector3Scale( Vector3Add( Vector3Add( rf, rb ), Vector3Add( ef, eb ) ), 0.25f );
-                auto          panel = [&]( Vector3 p, Vector3 q, Vector3 c, Color col )
-                {
-                    const Vector3 o = Vector3Scale( Vector3Add( p, Vector3Add( q, c ) ), 1.0f / 3.0f );
-                    tri( p, q, Vector3Add( c, thick ), Vector3Subtract( o, thick ), col );
-                    tri( p, q, Vector3Subtract( c, thick ), Vector3Add( o, thick ), col );
-                };
-                panel( rf, ef, c1, wing ), panel( ef, eb, c1, wing ), panel( eb, rb, c1, wing ), panel( rb, rf, c1, wing );
-                const Vector3 c2 = Vector3Scale( Vector3Add( ef, Vector3Add( eb, end ) ), 1.0f / 3.0f );
-                panel( ef, end, c2, tip ), panel( end, eb, c2, tip ), panel( eb, ef, c2, tip );
-            }
+            spreadWings( m );
         else
         {   // Folded along the flanks, lying on the skin, the flight feathers out behind.
             const int steps = m_level.m_split > 0 ? 4 : m_level.m_bare ? 2 : 3;
@@ -1797,6 +1950,11 @@ void Maker::extras( MeshBuilder &m, int part )
         if ( ( part == 1 && !c.m_head ) || ( part == 2 && c.m_head ) ) continue;
         float thickest = 0.0f;
         for ( const Joint &q : c.m_joints ) thickest = std::max( thickest, q.m_r );
+        if ( m_spec.m_pose == AnimalPoseE::FLY && m_sp.m_bird && c.m_op == OF_TAIL && !c.m_joints.empty() )
+        {
+            fan( m, c );
+            continue;
+        }
         if ( ( !m_level.m_extras && thickest < 0.03f ) || ( m_level.m_bare && thickest < 0.05f ) ) continue;
         // A part of the head moves with the head; one that sits further down (a ridge on the back, a throat pouch)
         // moves with what is under it.
@@ -2135,7 +2293,7 @@ MeshBuilder animalHalf( const AnimalSpec &spec, bool front, float originZ )
 }
 
 void birdShape( Vector3 at, Vector3 ahead, Vector3 across, float length, float wing, float flap, bool sitting,
-                float peck, Color color, const BirdQuadT &quad )
+                float peck, Color color, const BirdQuadT &quad, BirdWingE tips )
 {
     const Vector3 up = Vector3Normalize( Vector3CrossProduct( across, ahead ) ).y < 0.0f
                            ? Vector3Negate( Vector3Normalize( Vector3CrossProduct( across, ahead ) ) )
@@ -2145,50 +2303,70 @@ void birdShape( Vector3 at, Vector3 ahead, Vector3 across, float length, float w
         return Vector3Add( at, Vector3Add( Vector3Scale( ahead, a * length ),
                                            Vector3Add( Vector3Scale( across, s * length ), Vector3Scale( up, u * length ) ) ) );
     };
-    // A six-pointed spindle: tail end, widest ring, breast.
-    const Color dark = scaleColor( color, 0.72f ), pale = scaleColor( color, 1.12f );
-    auto        spindle = [&]( Vector3 back, Vector3 front, Vector3 c, float w, float h, Color top, Color under )
-    {
-        const Vector3 s = Vector3Scale( across, w * length ), u = Vector3Scale( up, h * length );
-        const Vector3 r[4] = { Vector3Add( c, u ), Vector3Add( c, s ), Vector3Subtract( c, u ), Vector3Subtract( c, s ) };
-        for ( int i = 0; i < 4; ++i )
+    const Color dark = scaleColor( color, 0.72f ), pale = scaleColor( color, 1.12f ), back = scaleColor( color, 0.9f );
+    const float hz = sitting ? 0.32f + 0.08f * peck : 0.38f, hy = sitting ? 0.27f - 0.36f * peck : 0.07f;
+    // The body in one line: tail root, hips, breast, head, face; four points round each.
+    auto ring = [&]( float a, float u, float w, float h )
+    { return std::array<Vector3, 4>{ p( a, 0, u + h ), p( a, w, u ), p( a, 0, u - h ), p( a, -w, u ) }; };
+    const std::array<std::array<Vector3, 4>, 5> body = { ring( -0.5f, 0.02f, 0.02f, 0.02f ), ring( -0.22f, 0.01f, 0.12f, 0.12f ),
+                                                         ring( 0.12f, 0.0f, 0.16f, 0.17f ), ring( hz, hy, 0.095f, 0.1f ),
+                                                         ring( hz + 0.13f, hy - 0.01f, 0.02f, 0.02f ) };
+    for ( size_t k = 0; k + 1 < body.size(); ++k )
+        for ( size_t i = 0; i < 4; ++i )
         {
-            const Color k = i == 0 || i == 3 ? top : under;
-            quad( back, r[i], r[( i + 1 ) % 4], r[( i + 1 ) % 4], scaleColor( k, 0.9f ) );
-            quad( front, r[( i + 1 ) % 4], r[i], r[i], k );
+            const Color c = i == 0 || i == 3 ? ( k == 1 ? back : color ) : pale;
+            quad( body[k][i], body[k + 1][i], body[k + 1][( i + 1 ) % 4], body[k][( i + 1 ) % 4], c );
         }
-    };
-    spindle( p( -0.48f, 0, 0.02f ), p( 0.34f, 0, 0.06f ), p( 0.02f, 0, 0 ), 0.17f, 0.18f, color, pale );
-    const float hz = sitting ? 0.34f + 0.08f * peck : 0.42f, hy = sitting ? 0.27f - 0.36f * peck : 0.08f;
-    spindle( p( hz - 0.17f, 0, hy - 0.08f ), p( hz + 0.12f, 0, hy ), p( hz, 0, hy ), 0.095f, 0.1f, color, color );
-    quad( p( hz + 0.1f, -0.03f, hy ), p( hz + 0.1f, 0.03f, hy ), p( hz + 0.21f, 0, hy - 0.03f ), p( hz + 0.21f, 0, hy - 0.03f ),
+    quad( p( hz + 0.12f, -0.03f, hy ), p( hz + 0.12f, 0.03f, hy ), p( hz + 0.23f, 0, hy - 0.03f ), p( hz + 0.23f, 0, hy - 0.03f ),
           Color{ 214, 160, 60, 255 } );
-    quad( p( -0.4f, -0.04f, 0.03f ), p( -0.4f, 0.04f, 0.03f ), p( -0.72f, 0.13f, 0.02f ), p( -0.72f, -0.13f, 0.02f ), dark );
+    // The tail: a small fan.
+    const float fan = tips == BirdWingE::POINTED ? 0.11f : 0.17f;
+    for ( float w : { -1.0f, 1.0f } )
+        quad( p( -0.4f, 0, 0.03f ), p( -0.4f, w * 0.05f, 0.03f ), p( -0.68f, w * fan, 0.02f ), p( -0.78f, 0, 0.02f ), dark );
     if ( sitting )
     {
         for ( float w : { -1.0f, 1.0f } )
         {
-            quad( p( 0.18f, w * 0.17f, 0.08f ), p( -0.1f, w * 0.19f, 0.1f ), p( -0.56f, w * 0.05f, 0.05f ),
-                  p( -0.08f, w * 0.17f, -0.07f ), dark );
+            quad( p( 0.18f, w * 0.16f, 0.08f ), p( -0.1f, w * 0.18f, 0.1f ), p( -0.56f, w * 0.05f, 0.05f ),
+                  p( -0.08f, w * 0.16f, -0.07f ), dark );
             quad( p( 0.02f, w * 0.05f, -0.15f ), p( 0.06f, w * 0.05f, -0.15f ), p( 0.08f, w * 0.06f, -0.45f ),
                   p( 0.05f, w * 0.06f, -0.45f ), Color{ 190, 120, 90, 255 } );
         }
         return;
     }
+    const float narrow = tips == BirdWingE::POINTED ? 0.72f : 1.0f;
     for ( float w : { -1.0f, 1.0f } )
     {
-        // The inner half rises with the beat, the outer one trails a little behind it.
-        const float   a = flap, b = flap * 0.45f - 0.12f;
+        // Arm and hand: the hand beats less than the arm, so the wing bends at the wrist.
+        const float   a = flap, b = flap * 0.45f - 0.14f;
         const Vector3 side = Vector3Scale( across, w );
-        const Vector3 elbow = Vector3Add( at, Vector3Add( Vector3Scale( side, 0.5f * wing * std::cos( a ) ),
-                                                          Vector3Scale( up, 0.5f * wing * std::sin( a ) ) ) );
-        const Vector3 tip = Vector3Add( elbow, Vector3Add( Vector3Scale( side, 0.55f * wing * std::cos( b ) ),
-                                                           Vector3Scale( up, 0.55f * wing * std::sin( b ) ) ) );
-        const Vector3 f = Vector3Scale( ahead, length );
-        quad( Vector3Add( at, Vector3Scale( f, 0.2f ) ), Vector3Add( elbow, Vector3Scale( f, 0.22f ) ),
-              Vector3Add( elbow, Vector3Scale( f, -0.22f ) ), Vector3Add( at, Vector3Scale( f, -0.26f ) ), color );
-        quad( Vector3Add( elbow, Vector3Scale( f, 0.22f ) ), Vector3Add( tip, Vector3Scale( f, -0.08f ) ),
-              Vector3Add( tip, Vector3Scale( f, -0.26f ) ), Vector3Add( elbow, Vector3Scale( f, -0.22f ) ), dark );
+        auto          reach = [&]( float angle, float far )
+        {
+            return Vector3Add( Vector3Scale( side, far * wing * std::cos( angle ) ),
+                               Vector3Scale( up, far * wing * std::sin( angle ) ) );
+        };
+        const Vector3 root = Vector3Add( at, Vector3Scale( side, 0.08f * length ) );
+        const Vector3 wrist = Vector3Add( at, reach( a, 0.46f ) );
+        const Vector3 hand = Vector3Add( wrist, reach( b, 0.36f ) ), tip = Vector3Add( wrist, reach( b, 0.62f ) );
+        auto          v = [&]( Vector3 o, float fore, float high = 0.0f )
+        {
+            return Vector3Add( o, Vector3Add( Vector3Scale( ahead, fore * narrow * length ), Vector3Scale( up, high * length ) ) );
+        };
+        const Vector3 rootCrown = v( root, 0.02f, 0.07f ), wristCrown = v( wrist, 0.11f, 0.05f );
+        const Vector3 handCrown = v( hand, 0.0f, 0.02f );
+        quad( v( root, 0.2f ), v( wrist, 0.26f ), wristCrown, rootCrown, color );
+        quad( rootCrown, wristCrown, v( wrist, -0.18f ), v( root, -0.28f ), back );
+        quad( v( wrist, 0.26f ), v( hand, 0.14f ), handCrown, wristCrown, back );
+        quad( wristCrown, handCrown, v( hand, -0.21f ), v( wrist, -0.18f ), dark );
+        if ( tips == BirdWingE::POINTED )
+            quad( v( hand, 0.14f ), v( tip, -0.24f ), v( tip, -0.24f ), v( hand, -0.21f ), dark );
+        else if ( tips == BirdWingE::FINGERED )
+        {
+            quad( v( hand, 0.14f ), v( tip, 0.06f ), v( tip, -0.02f ), handCrown, dark );
+            quad( handCrown, v( tip, -0.14f ), v( tip, -0.24f ), v( hand, -0.21f ), dark );
+        }
+        else
+            quad( v( hand, 0.14f ), v( tip, 0.0f ), v( tip, -0.17f ), v( hand, -0.21f ), dark );
     }
 }
 
