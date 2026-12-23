@@ -85,6 +85,7 @@ struct LaunchOptions
     bool        m_lookBack = false;    ///< look back all the time (screenshots)
     bool        m_skipMenu = false;    ///< start a run at once
     float       m_quitAfter = 0.0f;    ///< seconds of play after which the game quits (0: never)
+    bool        m_showWindow = false;   ///< a test run (m_quitAfter) shows its window, which it otherwise hides
     std::string m_screenshot;          ///< save the last frame there before quitting
     std::string m_bench;               ///< measure the frames (no vsync, no limit) and write the times there at the end
     float       m_startDistance = 0;   ///< teleport this far along the track at the start (testing)
