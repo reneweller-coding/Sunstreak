@@ -168,7 +168,10 @@ shape HK_MINIBUS
 shape HK_RED_TAXI
     drives 18 city
     drives 8 country
+    drives 9 city in MALAYSIA
+    drives 3 country in MALAYSIA
     home CHINA:HONG KONG | 0.008 1 12 | town
+    home MALAYSIA
     # A Hong Kong taxi: a red sedan with a silver roof and the white taxi sign, waiting at the rank.
     carbody saloon C82A2A
     box 0 1.48 -0.2 0.25 0.08 0.1 F2F2F2

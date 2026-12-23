@@ -32,7 +32,7 @@ shape DRIVE_MATATU
     box 0 2.14 2.71 0.85 0.07 0.012 E83A2A glow
 
 shape DRIVE_MINIBUS_TAXI
-    home SOUTH AFRICA, LESOTHO, ESWATINI, BOTSWANA, NAMIBIA, ZIMBABWE, MOZAMBIQUE, ZAMBIA, MALAWI, UGANDA, TANZANIA, RWANDA
+    home SOUTH AFRICA, LESOTHO, ESWATINI, BOTSWANA, NAMIBIA, ZIMBABWE, MOZAMBIQUE, ZAMBIA, MALAWI, UGANDA, TANZANIA, RWANDA, KIRIBATI
     drives 18 city
     drives 9 country
     # A white shared taxi minibus with a short nose.
@@ -60,6 +60,7 @@ shape DRIVE_TAXI_BROUSSE
     home MADAGASCAR, SENEGAL, MALI, BURKINA FASO, NIGER, GUINEA, CAMEROON, CHAD, MAURITANIA, BENIN, TOGO, IVORY COAST, CONGO, GABON, CENTRAL AFRICAN REPUBLIC, GUINEA-BISSAU, SOUTH SUDAN, COMOROS, DJIBOUTI, ERITREA, SOMALIA, EQUATORIAL GUINEA
     drives 7 city pace 0.85
     drives 11 country pace 0.85
+    drives 9 city pace 0.85 in COMOROS, DJIBOUTI, ERITREA, EQUATORIAL GUINEA, GABON, GUINEA-BISSAU
     # A bush taxi minibus under a heap of luggage and jerry cans.
     vehicle
     coach 0.98 5.4 2.25 0.6 0.37 C8C0A8 C8C0A8 8A3A2A high
@@ -205,6 +206,7 @@ shape DRIVE_LOAF_VAN
     home RUSSIA, MONGOLIA, KAZAKHSTAN, KYRGYZSTAN, UKRAINE, BELARUS
     drives 2 city pace 0.85
     drives 6 country pace 0.85
+    drives 4 city pace 0.85 in MONGOLIA
     # A loaf-shaped four-wheel-drive van, grey-green.
     vehicle
     coach 0.94 4.4 2.15 0 0.4 6A7A6A D8D8D0 6A7A6A old
@@ -220,8 +222,11 @@ shape DRIVE_SOVIET_BUS
     coach 1.15 7.0 2.9 0 0.48 E8B020 F2E8B0 F2E8B0 old
 
 shape DRIVE_TROLLEYBUS
-    home RUSSIA, UKRAINE, BELARUS, MOLDOVA, KYRGYZSTAN, ARMENIA, BULGARIA, SERBIA, NORTH KOREA
+    home RUSSIA, UKRAINE, BELARUS, MOLDOVA, KYRGYZSTAN, ARMENIA, BULGARIA, SERBIA, NORTH KOREA, CZECHIA, SLOVAKIA, HUNGARY
     drives 4 city truck pace 0.7
+    drives 9 city truck pace 0.7 in CZECHIA, SLOVAKIA
+    drives 8 city truck pace 0.7 in BULGARIA
+    drives 5 city truck pace 0.7 in HUNGARY, SERBIA
     # A trolleybus, its two poles folded back over the roof.
     vehicle
     coach 1.22 11.0 3.0 0 0.5 E8D8A0 E8D8A0 C82A2A
@@ -255,6 +260,7 @@ shape DRIVE_POSTBUS
     home SWITZERLAND, AUSTRIA, LIECHTENSTEIN
     drives 2 city truck pace 0.85
     drives 5 country truck pace 0.85
+    drives 8 city truck pace 0.85 in SWITZERLAND, AUSTRIA, LIECHTENSTEIN
     # The yellow postbus of the mountain roads.
     vehicle
     coach 1.22 11.0 3.1 0 0.5 F2C21E F2F2EE C82A2A slope
@@ -302,7 +308,7 @@ shape DRIVE_MICROLET
     box 0.816 0.68 0.0 0.006 0.07 1.4 3AE8E8
 
 shape DRIVE_SAMOA_BUS
-    home SAMOA, TONGA, FIJI
+    home SAMOA, TONGA, FIJI, FRENCH POLYNESIA
     drives 15 city truck pace 0.7
     drives 12 country truck pace 0.7
     # A wooden-bodied island bus, painted bright, its windows open.
@@ -437,10 +443,11 @@ shape DRIVE_PHIL_TRICYCLE
     motorbike 0 0 0 0 2A2A2A
 
 shape DRIVE_VESPA
-    home ITALY, MALTA, SAN MARINO, FRANCE, SPAIN
+    home ITALY, MALTA, SAN MARINO, FRANCE, SPAIN, CROATIA, VATICAN, ANDORRA
     drives 6 city two-wheeler pace 0.75 paint 7AB8A8,C83A2A,E8E0C8
     drives 2 country two-wheeler pace 0.75
     drives 3 city two-wheeler pace 0.75 in FRANCE, SPAIN
+    drives 8 city two-wheeler pace 0.75 in CROATIA
     # A round old scooter with its rider.
     vehicle
     person 0 0 -0.05 90 ride man seat 0.65 top shirt D8D0C0 bottom trousers 4A4A6A helmet E8E0C8 hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
@@ -456,7 +463,7 @@ shape DRIVE_DELIVERY
     scooter 0 0 0 0 3A3A3A
 
 shape DRIVE_BODA
-    home UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, TOGO, BENIN, CAMEROON, DR CONGO, MALAWI, ZAMBIA, SOUTH SUDAN, CONGO, CENTRAL AFRICAN REPUBLIC
+    home UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, TOGO, BENIN, CAMEROON, DR CONGO, MALAWI, ZAMBIA, SOUTH SUDAN, CONGO, CENTRAL AFRICAN REPUBLIC, BURKINA FASO, NIGER, CHAD, GUINEA, MALI, SAO TOME AND PRINCIPE
     drives 7 city two-wheeler pace 0.75 paint C82A2A,2A5AA8,2A2A2A
     drives 4 country two-wheeler pace 0.75
     drives 14 city two-wheeler pace 0.75 in UGANDA, RWANDA
@@ -618,9 +625,12 @@ shape DRIVE_PMV
     tyre 0.95 0.45 -2.3 0.45 0.28
 
 shape DRIVE_SCOOTER_PAIR
-    home VIETNAM, INDONESIA, THAILAND, CAMBODIA, LAOS, INDIA, PAKISTAN, BANGLADESH
+    home VIETNAM, INDONESIA, THAILAND, CAMBODIA, LAOS, INDIA, PAKISTAN, BANGLADESH, MALDIVES, MALAYSIA, MAURITIUS
     drives 5 city two-wheeler pace 0.65 paint C82A2A,2A5AA8,E8E8E4
     drives 2 country two-wheeler pace 0.65
+    drives 12 city two-wheeler pace 0.65 in MALDIVES
+    drives 9 city two-wheeler pace 0.65 in MAURITIUS
+    drives 8 city two-wheeler pace 0.65 in MALAYSIA
     # Two on a scooter.
     vehicle
     person 0 0 0.02 90 ride man seat 0.65 top shirt 5A8AA8 bottom trousers 2A2A2A helmet E8E8E4 hand 0.2 1.02 0.5 hand -0.2 1.02 0.5
@@ -647,7 +657,7 @@ shape DRIVE_SCOOTER_FLOWERS
     scooter 0 0 0 0 8AB0A0
 
 shape DRIVE_SCOOTER_CRATES
-    home INDONESIA, THAILAND, VIETNAM, CAMBODIA, MYANMAR
+    home INDONESIA, THAILAND, VIETNAM, CAMBODIA, MYANMAR, MALDIVES
     drives 3 city two-wheeler pace 0.55
     drives 2 country two-wheeler pace 0.55
     # Crates stacked behind the rider.
@@ -657,7 +667,7 @@ shape DRIVE_SCOOTER_CRATES
     scooter 0 0 0 0 2A2A2A
 
 shape DRIVE_BODA_PILLION
-    home UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, TOGO, BENIN, CAMEROON, DR CONGO
+    home UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, TOGO, BENIN, CAMEROON, DR CONGO, BURKINA FASO, NIGER, CHAD, GUINEA, MALI
     drives 4 city two-wheeler pace 0.7 paint C82A2A,2A5AA8,2A2A2A
     drives 2 country two-wheeler pace 0.7
     drives 8 city two-wheeler pace 0.7 in UGANDA, RWANDA, BENIN, TOGO
@@ -685,8 +695,9 @@ shape DRIVE_MOPED
     scooter 0 0 0 0 A
 
 shape DRIVE_CARGO_BIKE
-    home NETHERLANDS, DENMARK
+    home NETHERLANDS, DENMARK, BELGIUM
     drives 5 city two-wheeler pace 0.3
+    drives 7 city two-wheeler pace 0.3 in BELGIUM
     # A cargo bike with its box in front.
     vehicle
     box 0 0.62 0.78 0.28 0.2 0.34 2A4A3A
@@ -698,9 +709,11 @@ shape DRIVE_CARGO_BIKE
     tyre 0.001 0.24 1.15 0.24 0.06
 
 shape DRIVE_TOURER
-    home SWITZERLAND, AUSTRIA, USA, AUSTRALIA, NEW ZEALAND
+    home SWITZERLAND, AUSTRIA, USA, AUSTRALIA, NEW ZEALAND, ANDORRA, SLOVENIA, MONTENEGRO, CROATIA, NORWAY, ICELAND
     drives 2 country two-wheeler group pace 1.05 paint 8A1E1E,1E2A4A,2A2A2A
     drives 1 country two-wheeler group pace 1.05 in USA, AUSTRALIA, NEW ZEALAND
+    drives 3 country two-wheeler group pace 1.05 in ANDORRA
+    drives 3 city two-wheeler group pace 1.05 in AUSTRIA, SWITZERLAND, LIECHTENSTEIN, ANDORRA
     # A touring motorcycle with its panniers; they ride in company.
     vehicle
     mirrorx
