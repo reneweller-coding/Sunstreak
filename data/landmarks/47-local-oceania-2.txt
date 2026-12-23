@@ -1,6 +1,8 @@
 # More local things of Australia, New Zealand and the Pacific islands.
 
 shape OUTBACK_UTE
+    drives 2 city
+    drives 8 country
     home AUSTRALIA | 0.006 2 25 | country
     # An outback ute: a dusty white pickup with a big bull bar and spotlights, a rolled swag and jerrycans in the tray, a dog riding on the back.
     vehicle

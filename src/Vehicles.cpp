@@ -894,6 +894,84 @@ void buildBonnet( MeshBuilder &out, Vector3 where, Vector3 half, Color col, CarD
     out.append( mb, { where.x, 0.0f, 0.0f }, 0.0f, 1.0f );
 }
 
+void buildCoach( MeshBuilder &mb, float half, float length, float height, float nose, float wheel, Color paint,
+                 Color roof, Color band, bool leftHand, CarDetailE d )
+{
+    const bool  far = d == CarDetailE::FAR;
+    const float z0 = -length * 0.5f, z1 = length * 0.5f, front = z1 - nose;
+    const float floor = wheel * 0.85f + 0.08f, belt = floor + ( height - floor ) * 0.42f, eave = height - 0.22f;
+    const float mid = ( z0 + front ) * 0.5f, deep = ( front - z0 ) * 0.5f;
+
+    // The lower body, its stripe, the nose if it has one.
+    if ( far )
+        mb.box( { 0.0f, ( floor + belt ) * 0.5f, mid }, { half, ( belt - floor ) * 0.5f, deep }, paint, Paint );
+    else
+        shellBody( mb, { 0.0f, ( floor + belt ) * 0.5f, mid }, { half, ( belt - floor ) * 0.5f, deep }, paint, paint, d );
+    for ( float side : { -1.0f, 1.0f } )
+        mb.box( { side * ( half + 0.006f ), belt - 0.14f, mid }, { 0.008f, 0.06f, deep - 0.18f }, band, Paint );
+    if ( nose > 0.0f )
+    {
+        buildBonnet( mb, { 0.0f, floor + ( belt - floor ) * 0.45f, front + nose * 0.5f - 0.08f },
+                     { half * 0.9f, ( belt - floor ) * 0.45f, nose * 0.5f + 0.08f }, paint, d );
+        mb.box( { 0.0f, floor + 0.3f, z1 + 0.004f }, { half * 0.34f, 0.12f, 0.006f }, Dark, Chrome );
+    }
+    // Glass all round between the pillars, the roof over it.
+    const float inset = 0.03f, gy = ( belt + eave ) * 0.5f, gh = ( eave - belt ) * 0.5f + 0.02f;
+    block( mb, d, { 0.0f, gy, mid }, { half - inset, gh, deep - inset }, 0.1f, Window, Glass );
+    const int panes = std::max( 2, static_cast<int>( ( front - z0 ) / 1.1f ) );
+    for ( float side : { -1.0f, 1.0f } )
+    {
+        for ( int i = 1; i < panes && !far; ++i )
+        {
+            const float z = lerpf( z0 + 0.09f + inset, front - 0.09f - inset, static_cast<float>( i ) /
+                                                                                  static_cast<float>( panes ) );
+            mb.box( { side * ( half - inset + 0.008f ), gy, z }, { 0.012f, gh, 0.035f }, roof, Paint );
+        }
+        // The corner posts, round the glass's edge and proud of it on both sides.
+        for ( float z : { z0 + inset + 0.08f, front - inset - 0.08f } )
+            block( mb, d, { side * ( half - inset - 0.08f ), gy, z }, { 0.1f, gh, 0.1f }, 0.04f, roof, Paint, far ? 0 : 1 );
+    }
+    if ( far )
+        mb.box( { 0.0f, ( eave + height ) * 0.5f, mid }, { half - 0.02f, ( height - eave ) * 0.5f, deep - 0.04f }, roof,
+                Paint );
+    else
+        shellBody( mb, { 0.0f, ( eave + height ) * 0.5f, mid }, { half - 0.01f, ( height - eave ) * 0.5f, deep - 0.02f },
+                   roof, roof, d );
+    // Closed from below, dark; bumpers; lamps at both ends.
+    mb.box( { 0.0f, floor - 0.08f, 0.0f }, { half - 0.16f, 0.1f, length * 0.5f - 0.12f }, Dark );
+    mb.box( { 0.0f, floor + 0.02f, z1 }, { half * ( nose > 0.0f ? 0.86f : 0.96f ), 0.09f, 0.05f }, Dark );
+    mb.box( { 0.0f, floor + 0.02f, z0 }, { half * 0.96f, 0.09f, 0.05f }, Dark );
+    for ( float side : { -1.0f, 1.0f } )
+    {
+        mb.box( { side * half * 0.66f, floor + 0.24f, z1 - ( nose > 0.0f ? 0.05f : -0.008f ) }, { 0.13f, 0.08f, 0.012f },
+                HeadCol, Mat{ 0.7f, 0.3f } );
+        mb.box( { side * half * 0.72f, floor + 0.3f, z0 - 0.008f }, { 0.09f, 0.13f, 0.012f }, TailCol, Mat{ 0.5f, 0.3f } );
+    }
+    // Wheels, under the body's sides and a little proud of them.
+    const float zf = nose > 0.6f ? front + nose * 0.3f : front - wheel - 0.35f;
+    const float zr = z0 + wheel + ( length > 6.0f ? 1.3f : 0.4f );
+    for ( float z : { zf, zr } )
+        for ( float side : { -1.0f, 1.0f } )
+            placeWheel( mb, { side * ( half - 0.1f ), wheel, z }, wheel, Hub, far ? 0 : 1, 0.25f );
+    if ( far ) return;
+    // Mirrors at the front corners, the door on the kerb side, the grille and the rear window's frame.
+    for ( float side : { -1.0f, 1.0f } )
+    {
+        mb.box( { side * ( half + 0.09f ), belt + 0.3f, front - 0.1f }, { 0.1f, 0.012f, 0.012f }, Dark );
+        mb.box( { side * ( half + 0.19f ), belt + 0.22f, front - 0.1f }, { 0.04f, 0.13f, 0.06f }, Dark );
+    }
+    const float kerb = leftHand ? 1.0f : -1.0f, x = kerb * ( half + 0.012f );
+    const float door = front - ( nose > 0.0f ? 0.6f : 0.55f );
+    mb.box( { x, ( floor + belt ) * 0.5f, door }, { 0.006f, ( belt - floor ) * 0.5f - 0.04f, 0.4f }, paintShade( paint, 0.78f ),
+            Paint );
+    mb.box( { x, gy - 0.04f, door }, { 0.007f, gh - 0.04f, 0.34f }, Window, Glass );
+    for ( float dz : { -0.4f, 0.0f, 0.4f } )
+        mb.box( { x + kerb * 0.004f, ( floor + eave ) * 0.5f, door + dz }, { 0.006f, ( eave - floor ) * 0.5f - 0.04f, 0.014f },
+                Dark );
+    if ( nose <= 0.0f )
+        mb.box( { 0.0f, floor + 0.3f, z1 + 0.006f }, { half * 0.34f, 0.09f, 0.008f }, Dark, Chrome );
+}
+
 void buildSpokedWheel( MeshBuilder &mb, Vector3 at, float r, Color col, CarDetailE detail )
 {
     spokedWheel( mb, at, r, col, detail );

@@ -13,6 +13,7 @@
 #include "Biome.h"
 
 #include "Data.h"
+#include "Drives.h"
 #include "Music.h"
 #include "Rng.h"
 #include "WorldBuilder.h"
@@ -1327,10 +1328,39 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
         if ( !h.m_region.empty() ) homes.emplace( h.m_country + ":" + h.m_region, std::vector<Home>{} );
     }
     const auto &shapes = dataShapes();
+    // A "home" line without '|' on a shape that drives only says where it drives: it is strewn nowhere.
+    auto drivesOnly = [&]( size_t s )
+    {
+        return !shapes[s].m_drives.empty() &&
+               std::all_of( shapes[s].m_homes.begin(), shapes[s].m_homes.end(),
+                            []( const std::string &l ) { return l.find( '|' ) == std::string::npos; } );
+    };
     for ( size_t s = 0; s < shapes.size(); ++s )
+    {
+        // The "drives" lines: they read, their places exist, and the shape has a home to drive in.
+        for ( const std::string &line : shapes[s].m_drives )
+        {
+            DrivesRule rule;
+            const bool good = parseDrives( line, rule ) && !shapes[s].m_homes.empty() &&
+                              std::all_of( rule.m_in.begin(), rule.m_in.end(),
+                                           [&]( const std::string &w ) { return homes.count( w ) > 0; } );
+            if ( good ) continue;
+            ++g_errors;
+            TraceLog( LOG_WARNING, "SUNSTREAK: %s: drives %s", shapes[s].m_name.c_str(), line.c_str() );
+        }
         for ( const std::string &line : shapes[s].m_homes )
         {
             const std::vector<std::string> p = splitLine( line, '|' );
+            if ( p.size() == 1 && !shapes[s].m_drives.empty() )
+            {
+                for ( const std::string &where : splitLine( p[0], ',' ) )
+                    if ( !homes.count( where ) )
+                    {
+                        ++g_errors;
+                        TraceLog( LOG_WARNING, "SUNSTREAK: %s: no home %s", shapes[s].m_name.c_str(), where.c_str() );
+                    }
+                continue;
+            }
             const std::vector<std::string> n = p.size() > 1 ? splitLine( p[1], ' ' ) : std::vector<std::string>{};
             if ( n.size() < 3 )
             {
@@ -1400,6 +1430,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
                 TraceLog( LOG_WARNING, "SUNSTREAK: %s: no home %s", shapes[s].m_name.c_str(), where.c_str() );
             }
         }
+    }
     // Each place's homes: its own, its region's, its country's, its fleet's.
     std::vector<std::vector<std::string>>                keysOf( places.size() );
     std::unordered_map<std::string, std::vector<size_t>> placesOf;
@@ -1470,7 +1501,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
     }
     // A shape that calls somewhere home and stands nowhere: a misspelt name or tags no place there has.
     for ( size_t s = 0; s < shapes.size(); ++s )
-        if ( !shapes[s].m_homes.empty() && !strewn[s] )
+        if ( !shapes[s].m_homes.empty() && !strewn[s] && !drivesOnly( s ) )
         {
             ++g_errors;
             TraceLog( LOG_WARNING, "SUNSTREAK: %s is at home in no place", shapes[s].m_name.c_str() );
@@ -1714,6 +1745,11 @@ const std::string &biomeKeyAt( size_t index )
 {
     static const std::string none;
     return index < keys().size() ? keys()[index] : none;
+}
+
+const char *fleetName( FleetE fleet )
+{
+    return FleetNames[std::min( static_cast<size_t>( fleet ), std::size( FleetNames ) - 1 )];
 }
 
 const CountryInfo &countryInfo( const char *country )

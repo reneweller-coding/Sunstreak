@@ -421,6 +421,7 @@ shape ZOCALO_PAINTED_HOUSE
     gable 0 6 0 3.2 4.2 1.2 0.5 B8603A A
 
 shape PAINTED_SCHOOL_BUS
+    drives 11 truck pace 0.85
     home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, PANAMA | 0.006 3 25 | town
     # A painted bus of the highlands: an old school bus in dazzling stripes, chrome on the nose, bags and bundles lashed on the roof rack.
     vehicle

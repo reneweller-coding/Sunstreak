@@ -101,6 +101,8 @@ shape DAL_HOUSEBOAT
     box 4.6 0.9 3 0.4 0.05 0.8 E8C02A
 
 shape BLACK_YELLOW_TAXI
+    drives 12 city
+    drives 2 country
     home INDIA:MAHARASHTRA | 0.008 1 12 | town
     # A black and yellow taxi of Mumbai: a small rounded old sedan, black below and yellow on the roof, its meter flag on the bonnet.
     carbody hatch 1E1E1E F2C21E

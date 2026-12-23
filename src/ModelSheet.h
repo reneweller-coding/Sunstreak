@@ -25,7 +25,7 @@ struct ModelSheet
 
 /**
  * @brief Builds a sheet.
- * @param[in] name  cars, traffic1, traffic2, police, scooters, trucks, people1 to people3, heads, seated, hitch, scenes1 on
+ * @param[in] name  drives1 on (the data shapes that drive), cars, traffic1, traffic2, police, scooters, trucks, people1 to people3, heads, seated, hitch, scenes1 on
  *                  (the people of the data shapes), roadside1 on, boats1 on, trains, animals1 on or
  *                  ornaments (animals in the landmarks, put together, and in the sky)
  * @return the sheet (only its ground if the name is unknown)

@@ -2,6 +2,10 @@
 # mirrored). The body types are shared; the paint, the roof signs and the stripes tell the country.
 
 shape NYC_YELLOW_CAB
+    drives 3 city
+    drives 1 country
+    drives 18 city in USA:NEW YORK
+    drives 4 country in USA:NEW YORK
     home USA:NEW YORK, USA:ILLINOIS, USA:NEVADA, USA:DISTRICT OF COLUMBIA, USA:MASSACHUSETTS | 0.005 0.5 8 | town
     # A yellow cab at the kerb: a long yellow sedan with its number lit on the roof sign.
     carbody saloon F2C21E
@@ -10,12 +14,16 @@ shape NYC_YELLOW_CAB
     box 0.881 0.5 0 0.005 0.03 2.2 1E1E1E
 
 shape LONDON_BLACK_CAB
+    drives 7 city
+    drives 1 country
     home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND | 0.005 0.5 8 | town
     # A black cab: the tall rounded taxi with its big glasshouse and the yellow TAXI light glowing over the windscreen.
     carbody saloon 1E1E22
     box 0 1.52 0.2 0.2 0.06 0.08 F2C21E glow
 
 shape GERMAN_TAXI
+    drives 7 city
+    drives 2 country
     home GERMANY | 0.005 0.5 8 | town
     # A taxi at the rank: an ivory saloon with a yellow and black roof sign.
     carbody saloon E8E0C0
@@ -23,6 +31,9 @@ shape GERMAN_TAXI
     box 0 1.48 -0.2 0.22 0.03 0.13 1E1E1E
 
 shape PARIS_TAXI
+    drives 7 city
+    drives 1 country
+    drives 14 city in FRANCE:ILE-DE-FRANCE, MONACO
     home FRANCE, MONACO | 0.005 0.5 8 | town
     # A Paris taxi: a dark saloon whose roof light shows green when it is free, three little lamps for the tariffs below it.
     carbody saloon 2A2E36
@@ -30,6 +41,8 @@ shape PARIS_TAXI
     box 0 1.42 -0.07 0.2 0.03 0.01 3AE85A glow
 
 shape BARCELONA_TAXI
+    drives 14 city
+    drives 3 country
     home SPAIN:CATALONIA | 0.005 0.5 8 | town
     # A Barcelona taxi: black with yellow doors, a green light on the roof.
     carbody saloon 1E1E1E
@@ -38,6 +51,8 @@ shape BARCELONA_TAXI
     box 0 1.45 0.4 0.08 0.06 0.06 3AE85A glow
 
 shape MADRID_TAXI
+    drives 12 city
+    drives 2 country
     home SPAIN:MADRID, SPAIN:ANDALUSIA, SPAIN:VALENCIA, SPAIN:CASTILE AND LEON | 0.005 0.5 8 | town
     # A Madrid taxi: a white saloon with a red diagonal band across the front doors and a green light on the roof.
     carbody saloon F2F2F2
@@ -46,6 +61,8 @@ shape MADRID_TAXI
     box 0 1.45 0.4 0.08 0.06 0.06 3AE85A glow
 
 shape ITALIAN_TAXI
+    drives 7 city
+    drives 2 country
     home ITALY, SAN MARINO | 0.005 0.5 8 | town
     # An Italian taxi: a white car with the TAXI sign on its roof and the city's crest on the door.
     carbody saloon F2F2F2
@@ -54,18 +71,24 @@ shape ITALIAN_TAXI
     box 0.881 0.7 0.3 0.005 0.12 0.12 2A6AC8
 
 shape LISBON_TAXI
+    drives 11 city
+    drives 2 country
     home PORTUGAL | 0.005 0.5 8 | town
     # A Lisbon taxi of the old colours: black with a pale green roof and a white roof sign.
     carbody saloon 1E1E1E 7AB89A
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape ATHENS_TAXI
+    drives 16 city
+    drives 5 country
     home GREECE, CYPRUS | 0.005 0.5 8 | town
     # A yellow Athens taxi with a TAXI sign on the roof, its windows down in the heat.
     carbody saloon F2D21E
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape ISTANBUL_TAXI
+    drives 14 city
+    drives 4 country
     home TURKEY | 0.005 0.5 8 | town
     # A yellow Istanbul taxi with a black and white checker band along its side and a roof sign.
     carbody saloon F2C21E
@@ -78,6 +101,8 @@ shape ISTANBUL_TAXI
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape RUSSIAN_TAXI
+    drives 8 city
+    drives 2 country
     home RUSSIA, BELARUS, KAZAKHSTAN, UKRAINE, UZBEKISTAN | 0.005 0.5 8 | town
     # A yellow taxi with checkers on its doors and a little chequered roof light.
     carbody saloon F2C21E
@@ -90,6 +115,8 @@ shape RUSSIAN_TAXI
     box 0 1.48 -0.2 0.25 0.08 0.12 F2E81E
 
 shape CAIRO_TAXI
+    drives 16 city
+    drives 6 country
     home EGYPT | 0.005 0.5 8 | town
     # A Cairo taxi: a white saloon with a black and white chequered band along its sides.
     carbody saloon F2F2F2
@@ -101,18 +128,24 @@ shape CAIRO_TAXI
     box 0.882 0.50 -1.40 0.005 0.05 0.1 1E1E1E
 
 shape PETIT_TAXI
+    drives 18 city
+    drives 4 country
     home MOROCCO | 0.005 0.5 8 | town
     # A petit taxi: a small red hatchback with a roof rack sign, squeezing through the medina gate.
     carbody hatch C82A2A
     box 0 1.42 -0.3 0.5 0.06 0.4 E8E0D0
 
 shape DUBAI_TAXI
+    drives 14 city
+    drives 6 country
     home UAE | 0.005 0.5 8 | town
     # A taxi of the emirate: a cream saloon with a red roof and a lit roof sign.
     carbody saloon E8DCC0 C82A2A
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape DOHA_TAXI
+    drives 12 city
+    drives 5 country
     home QATAR, BAHRAIN, KUWAIT | 0.005 0.5 8 | town
     # A turquoise and white taxi waiting at the souq.
     carbody saloon F2F2F2 2AB8B8
@@ -120,6 +153,8 @@ shape DOHA_TAXI
     box 0.881 0.5 0 0.005 0.18 2.2 2AB8B8
 
 shape TEHRAN_TAXI
+    drives 12 city
+    drives 3 country
     home IRAN | 0.005 0.5 8 | town
     # A yellow taxi with a green band along its sides, the shared kind that stops anywhere for anyone going the same way.
     carbody saloon F2C21E
@@ -128,24 +163,32 @@ shape TEHRAN_TAXI
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape KOLKATA_AMBASSADOR
+    drives 10 city
+    drives 3 country
     home INDIA:WEST BENGAL, INDIA:BIHAR, BANGLADESH | 0.005 0.5 8 | town
     # A yellow taxi of the old school: a rounded Ambassador with a bulbous bonnet and a roof rack.
     vehicle
     car 0 0 0 0 classic F2C21E
 
 shape BANGKOK_TAXI
+    drives 11 city
+    drives 2 country
     home THAILAND | 0.005 0.5 8 | town
     # A Bangkok taxi in hot pink with a TAXI-METER sign on the roof.
     carbody saloon E83A8A
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape SINGAPORE_TAXI
+    drives 18 city
+    drives 10 country
     home SINGAPORE | 0.005 0.5 8 | town
     # A blue taxi with a lit roof sign, spotless, waiting at the rank.
     carbody saloon 2A5AC8
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape TOKYO_TAXI
+    drives 10 city
+    drives 2 country
     home JAPAN | 0.005 0.5 8 | town
     # A Tokyo taxi: a tall boxy black car with white lace on its headrests and a lit lantern sign on the roof.
     carbody saloon 1E1E2A
@@ -153,12 +196,16 @@ shape TOKYO_TAXI
     box 0 1.35 -0.6 0.5 0.08 0.04 F2F2F2
 
 shape SEOUL_TAXI
+    drives 12 city
+    drives 3 country
     home SOUTH KOREA | 0.005 0.5 8 | town
     # An orange Seoul taxi with its roof sign, the meter light red for taken.
     carbody saloon E8701E
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape BEIJING_TAXI
+    drives 12 city
+    drives 3 country
     home CHINA | 0.005 0.5 8 | town
     # A Beijing taxi: a yellow car with a blue band, the light on its roof.
     carbody saloon F2D21E 2A4AA8
@@ -167,35 +214,47 @@ shape BEIJING_TAXI
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape TAIPEI_TAXI
+    drives 16 city
+    drives 5 country
     home TAIWAN | 0.005 0.5 8 | town
     # A yellow Taipei taxi, one of a long line of them at the station.
     carbody saloon F2D21E
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape VOCHO_TAXI
+    drives 6 city
+    drives 2 country
     home MEXICO | 0.005 0.5 8 | town
     # A vocho, the old Beetle taxi: a round little car in green and white, the front passenger seat taken out.
     carbody beetle 3AA83A F2F2F2
 
 shape CUBA_ALMENDRON
+    drives 14 city
+    drives 8 country
     home CUBA | 0.005 0.5 8 | town
     # An almendron, the shared taxi in an old American car: a long two-tone pastel saloon with chrome bumpers and tail fins.
     vehicle
     car 0 0 0 0 classic E8A0B8 F2F2F2
 
 shape BUENOS_AIRES_TAXI
+    drives 12 city
+    drives 2 country
     home ARGENTINA, CHILE, URUGUAY | 0.005 0.5 8 | town
     # A black taxi with a yellow roof, waiting under the plane trees.
     carbody saloon 1E1E1E F2C21E
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape YELLOW_HATCH_TAXI
+    drives 14 city
+    drives 3 country
     home COLOMBIA, ECUADOR, PANAMA, VENEZUELA, BOLIVIA, PERU | 0.005 0.5 8 | town
     # A small yellow hatchback taxi, the kind that fills the streets of the Andean cities.
     carbody hatch F2D21E
     box 0 1.42 -0.3 0.2 0.08 0.12 F2F2F2
 
 shape RIO_TAXI
+    drives 13 city
+    drives 3 country
     home BRAZIL:RIO DE JANEIRO, BRAZIL:BAHIA, BRAZIL:PERNAMBUCO | 0.005 0.5 8 | town
     # A yellow Rio taxi with a blue stripe down its side.
     carbody saloon F2D21E
@@ -204,6 +263,8 @@ shape RIO_TAXI
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
 
 shape LAGOS_TAXI
+    drives 9 city
+    drives 3 country
     home NIGERIA | 0.005 0.5 8 | town
     # A yellow taxi with a black stripe along its sides.
     carbody saloon F2C21E
@@ -211,6 +272,8 @@ shape LAGOS_TAXI
     box 0.881 0.62 0 0.005 0.05 2.2 1E1E1E
 
 shape GHANA_TAXI
+    drives 18 city
+    drives 8 country
     home GHANA | 0.005 0.5 8 | town
     # A Ghana taxi: an ordinary saloon with its four corners painted yellow, a slogan on the back window.
     carbody saloon C8C8C0
@@ -219,11 +282,15 @@ shape GHANA_TAXI
     box 0.6 0.62 1.9 0.29 0.33 0.42 F2C21E
 
 shape ADDIS_LADA_TAXI
+    drives 18 city
+    drives 6 country
     home ETHIOPIA | 0.005 0.5 8 | town
     # A blue and white Lada taxi, old and square, rattling round the city.
     carbody saloon 2A5AC8 F2F2F2
 
 shape DAKAR_TAXI
+    drives 12 city
+    drives 3 country
     home SENEGAL, GAMBIA | 0.005 0.5 8 | town
     # A yellow and black taxi, old and dented, its driver leaning out of the window.
     carbody saloon 1E1E1E
@@ -231,16 +298,22 @@ shape DAKAR_TAXI
     box 0.881 0.79 0 0.005 0.1 2.26 F2C21E
 
 shape MADAGASCAR_R4_TAXI
+    drives 16 city
+    drives 5 country
     home MADAGASCAR | 0.005 0.5 8 | town
     # A little cream taxi of the old French kind: a tall narrow hatchback with a canvas sunroof, many years on the road.
     carbody hatch E8DCB8
 
 shape SHERUT_MINIBUS
+    drives 12 city
+    drives 5 country
     home ISRAEL, PALESTINE | 0.005 0.5 8 | town
     # A sherut, the yellow shared minibus taxi, waiting to fill up before it leaves.
     carbody van F2D21E
 
 shape AUSTRALIAN_TAXI
+    drives 7 city
+    drives 1 country
     home AUSTRALIA | 0.005 0.5 8 | town
     # A yellow taxi with its roof sign, rolling down to the beach road.
     carbody saloon F2C21E

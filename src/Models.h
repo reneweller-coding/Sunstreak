@@ -17,6 +17,7 @@
 
 #include <array>
 #include <cstdint>
+#include <future>
 #include <string_view>
 #include <vector>
 
@@ -198,6 +199,7 @@ struct VehicleModel
     uint8_t   m_lamps = 0;        ///< its lamps: 1 red, 2 blue, 3 both
     float     m_mass = 0.0f;      ///< kg (0: from its size, crashMass())
     bool      m_twoWheeler = false;   ///< a scooter with its rider, who come apart in a crash
+    bool      m_signature = false;    ///< a data shape that drives: spawned by its "drives" share only
     Mesh      m_bare{};               ///< a two-wheeler without its rider
     Mesh      m_bareFar{};   ///< the same from afar
     Vector3   m_tailLamp{};   ///< a two-wheeler's one tail and brake lamp
@@ -239,6 +241,7 @@ void buildForkSign( MeshBuilder &out, std::string_view left, std::string_view ri
 void buildSpeedSign( MeshBuilder &out, int limit, bool board );
 
 struct DataShape;
+struct SignatureShape;
 
 /**
  * @brief Whether a data shape is a vehicle (it has a `vehicle`, `carbody` or `cabfront` line).
@@ -253,10 +256,32 @@ bool vehicleShape( const DataShape &shape );
  * @param[in]  shape    the shape
  * @param[out] parts    where its moving parts (part ... end) go; nullptr: they stand at rest in m
  * @param[in]  rounded  a vehicle: its boxes' edges and its wheels rounded off
+ * @param[in]  driven   it is built for the traffic: lighter wheels, two-wheelers and stripes (buildDriven())
  * @return how many lines it got wrong
  */
 int buildDataShape( MeshBuilder &m, const DataShape &shape, std::vector<PartModel> *parts = nullptr,
-                    bool rounded = false );
+                    bool rounded = false, bool driven = false );
+
+/** @brief A data shape made ready to drive. */
+struct DrivenShape
+{
+    MeshBuilder m_mesh;           ///< centred, facing +z, its wheels on y = 0, not yet tagged
+    float       m_length = 4.0f;  ///< metres
+    float       m_width = 1.8f;   ///< metres, without what stands out high up (mirrors, a load)
+    Vector3     m_shift{};        ///< what was taken off the shape's coordinates to centre it
+};
+
+/**
+ * @brief Builds a data shape as it drives: rounded up close, plain from afar, its key colours painted, centred, and up
+ *        close given lamps and plate boards where its body does not reach them.
+ * @param[in] shape  the shape
+ * @param[in] sig    how it drives
+ * @param[in] paint  which of its paints
+ * @param[in] far    the plain form for afar
+ * @param[in] bare   without its people (a two-wheeler whose rider was thrown off)
+ * @return it
+ */
+DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size_t paint, bool far, bool bare );
 
 /** @brief All models: the cars, the traffic, the props and landmarks, the signs, built once on the CPU. */
 class Models
@@ -267,6 +292,13 @@ public:
 
     /** @brief Frees the GPU meshes. */
     void unload();
+
+    /**
+     * @brief Takes over the meshes of the data shapes that drive once they are built: the first call starts that off the main thread
+     *        and no call waits for it unless asked: until then signaturePick() finds none.
+     * @param[in] wait  wait for them: a race is about to start, or the data files are to be read again
+     */
+    void finishSignature( bool wait );
 
     /**
      * @brief A prop's triangles.
@@ -394,7 +426,11 @@ public:
     std::array<Vector3, 2>    m_liveryWheelAt{};     ///< its left front and left rear wheels' centres (+x is left)
     std::vector<VehicleModel> m_traffic;             ///< traffic, paints included
     std::vector<ParkedModel>  m_parked;   ///< what parks along a town's streets: everyday cars, and what each region drives
+    std::vector<std::vector<int>>
+        m_signatureModel;   ///< per signatureShapes(): its traffic models, one a paint
     std::vector<int>          m_creatureModel;       ///< per data shape: its traffic model if it swims (-1: none)
+    std::future<std::vector<DrivenShape>> m_signatureWork;   ///< the meshes of the shapes that drive, being built
+    bool                                  m_signatureWanted = false;   ///< they are still to be started
     size_t                    m_creatureFirst = 0;   ///< the first creature in m_traffic (they come last)
     std::vector<int>
         m_policeModel;   ///< per data shape: its model if a patrol car, ambulance or fire engine (-1: none)

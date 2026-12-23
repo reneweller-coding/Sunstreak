@@ -1,6 +1,7 @@
 # More local things of Russia, the Caucasus and Central Asia.
 
 shape BOXY_SOVIET_SEDAN
+    drives 7 paint F2F2EE,8A2A2A,6A8AA8,C8B878,3A5A4A pace 0.95
     home RUSSIA, UKRAINE, BELARUS, KAZAKHSTAN, UZBEKISTAN, KYRGYZSTAN, TAJIKISTAN, TURKMENISTAN, GEORGIA, ARMENIA, AZERBAIJAN, MOLDOVA | 0.006 2 20 | pastel
     # An old boxy sedan parked by the fence: square lines, round headlamps, chrome bumpers, a roof rack with a bag of potatoes.
     carbody saloon A

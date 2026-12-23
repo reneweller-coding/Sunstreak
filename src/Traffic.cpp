@@ -5,6 +5,7 @@
  */
 #include "Traffic.h"
 #include "Audio.h"
+#include "Drives.h"
 #include "Local.h"
 
 #include <algorithm>
@@ -33,6 +34,38 @@ bool laneClosedAhead( const Track &track, double s, int lane, double distance )
 }
 
 }   // namespace
+
+DrivePlace drivePlace( const BiomeDef &place, BiomeE id, bool wide )
+{
+    DrivePlace out;
+    out.m_country = place.m_country ? place.m_country : "";
+    out.m_region = place.m_region ? place.m_region : "";
+    out.m_key = biomeKey( id );
+    if ( place.m_country ) out.m_fleet = fleetName( countryInfo( place.m_country ).m_fleet );
+    out.m_town = wide || place.m_lampSpacing > 0.0f || place.m_cobbles;
+    return out;
+}
+
+int signaturePick( const Models &models, const DrivePlace &place, Rng &rng, bool always )
+{
+    const std::vector<SignaturePick> picks = signatureMix( place );
+    if ( picks.empty() ) return -1;
+    float all = 0.0f;
+    for ( const SignaturePick &p : picks ) all += p.m_share;
+    float at = rng.range( 0.0f, always ? all : 100.0f );
+    for ( const SignaturePick &p : picks )
+    {
+        if ( at < p.m_share )
+        {
+            const size_t i = static_cast<size_t>( p.m_signature );
+            if ( i >= models.m_signatureModel.size() || models.m_signatureModel[i].empty() ) return -1;
+            const std::vector<int> &paints = models.m_signatureModel[i];
+            return paints[static_cast<size_t>( rng.rangeInt( 0, static_cast<int>( paints.size() ) - 1 ) )];
+        }
+        at -= p.m_share;
+    }
+    return -1;
+}
 
 void Traffic::reset( uint64_t seed, double startS )
 {
@@ -476,7 +509,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
     for ( size_t i = 0; i < models.m_traffic.size() && model < 0; ++i )
     {
         const VehicleModel &vm = models.m_traffic[i];
-        if ( vm.m_animal != PropKindE::COUNT || vm.m_police ) continue;
+        if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature ) continue;
         const bool fits = kind == 0   ? vm.m_twoWheeler
                           : kind == 2 ? vm.m_truck && vm.m_fleets == 0
                                       : !vm.m_truck && vm.m_fleets == 0 && vm.m_length > 4.3f && vm.m_length < 4.8f;
@@ -658,7 +691,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     // The country decides the side: slower cars keep right, or left where they drive on the left.
     const int          playerStage = track.stageAt( player.m_s );
     const bool         keepLeft = countryInfo( biomeDef( track.stageBiome( playerStage ) ).m_country ).m_left;
-    const BiomeDef    &spawnPlace = biomeDef( track.stageBiome( track.stageAt( player.m_s + 900.0 ) ) );
+    const BiomeE       spawnId = track.stageBiome( track.stageAt( player.m_s + 900.0 ) );
+    const BiomeDef    &spawnPlace = biomeDef( spawnId );
     const CountryInfo &spawnLand = countryInfo( spawnPlace.m_country );
     const uint32_t     fleetBit = 1u << static_cast<unsigned>( spawnLand.m_fleet );
     const uint8_t      styles = spawnPlace.m_country ? roadCustoms( spawnPlace.m_country ).m_styles : 0;
@@ -808,7 +842,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         for ( size_t i = 0; i < models.m_traffic.size(); ++i )
         {
             const VehicleModel &vm = models.m_traffic[i];
-            if ( vm.m_animal != PropKindE::COUNT || vm.m_police ) continue;
+            if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature ) continue;
             if ( vm.m_fleets != 0 && vm.m_pace < 0.5f && !vm.m_truck && vm.m_where != 1 )
                 tractors.push_back( static_cast<int>( i ) );
             if ( vm.m_fleets == 0 )
@@ -834,6 +868,12 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         {
             model = pick( scooters );
             swarm = rng.rangeInt( 3, 7 );
+        }
+        // The vehicles the country is known for (the data shapes that drive) take their share; a swarm stays.
+        if ( swarm == 0 && spawnPlace.m_country && !models.m_signatureModel.empty() )
+        {
+            const int own = signaturePick( models, drivePlace( spawnPlace, spawnId, city ), rng, m_ownOnly );
+            if ( own >= 0 ) model = own;
         }
         return model;
     };

@@ -679,6 +679,8 @@ shape TAP_TAP_BUS
     tube 0.8 0.4 2.2 1.0 0.4 2.2 0.4 10 1E1E1E
 
 shape CUBAN_CLASSIC_CAR
+    drives 12 paint E86A8A,4AB8C8,C83A2A,7AC87A,E8B040 pace 0.85
+    drives 3 paint E86A8A,4AB8C8,C83A2A pace 0.85 in URUGUAY
     home CUBA, URUGUAY | 0.012 3 25 | pastel
     # An old American car of the fifties still running in Cuba: big rounded body, chrome grille and bumpers, a white roof.
     vehicle

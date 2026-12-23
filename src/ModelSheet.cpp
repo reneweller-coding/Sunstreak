@@ -7,6 +7,7 @@
 
 #include "Animals.h"
 #include "Data.h"
+#include "Drives.h"
 #include "Life.h"
 #include "MathUtil.h"
 #include "Models.h"
@@ -377,6 +378,31 @@ ModelSheet buildModelSheet( const std::string &name )
                                trains ? 1.1f : 0.85f } );
         }
         return layout( items, trains ? 6 : 6, 7.8f, trains ? 6.0f : 7.6f );
+    }
+    if ( name.rfind( "drives", 0 ) == 0 )
+    {
+        // drives1, drives2 ...: the data shapes that drive, up close as they do, twenty a sheet; those with a shape of
+        // their own first.
+        const auto         &all = signatureShapes();
+        std::vector<size_t> order;
+        for ( bool own : { true, false } )
+            for ( size_t i = 0; i < all.size(); ++i )
+                if ( ( dataShapes()[static_cast<size_t>( all[i].m_shape )].m_name.rfind( "DRIVE_", 0 ) == 0 ) == own )
+                    order.push_back( i );
+        const size_t first = static_cast<size_t>( std::max( 0, std::atoi( name.c_str() + 6 ) - 1 ) ) * 20;
+        for ( size_t k = first; k < order.size() && k < first + 20; ++k )
+        {
+            const SignatureShape &sig = all[order[k]];
+            items.push_back( { [&sig]( MeshBuilder &mb )
+                               {
+                                   const DrivenShape d = buildDriven(
+                                       dataShapes()[static_cast<size_t>( sig.m_shape )], sig, 0, false, false );
+                                   mb.append( d.m_mesh, Vector3{ 0, 0, 0 }, 0.0f,
+                                              std::min( 1.0f, 7.0f / d.m_length ) );
+                               },
+                               k % 2 ? 0.75f : 2.45f } );
+        }
+        return layout( items, 5, 6.6f, 7.4f );
     }
     if ( name == "traffic2" )
     {

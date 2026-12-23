@@ -1,6 +1,12 @@
 # More local things of India and its neighbours.
 
 shape AUTO_RICKSHAW
+    drives 15 city pace 0.6
+    drives 5 country pace 0.6
+    drives 5 city pace 0.6 in EGYPT, NIGERIA, KENYA, PERU, SUDAN, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR
+    drives 2 country pace 0.6 in EGYPT, NIGERIA, KENYA, PERU, SUDAN, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR
+    drives 10 city pace 0.6 in ETHIOPIA
+    drives 5 city pace 0.6 in INDONESIA:JAKARTA
     home INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL, INDONESIA:JAKARTA, EGYPT, NIGERIA, ETHIOPIA, KENYA, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR, PERU, SUDAN | 0.008 1 12 | town
     # An auto rickshaw: a three-wheeled scooter cab, green below with a yellow canopy, the driver up front.
     vehicle
@@ -8,6 +14,8 @@ person 0 0.45 0.45 90 sit man seat 0.3 top shirt E8E0D0 bottom trousers 4A4A4A h
     car 0 0 0 0 tuktuk 3A8A3A F2C21E
 
 shape PAINTED_GOODS_TRUCK
+    drives 4 city truck pace 0.75 paint F2A21E,E8502A,2A9A8A
+    drives 9 country truck pace 0.75 paint F2A21E,E8502A,2A9A8A
     home INDIA, PAKISTAN, NEPAL, AFGHANISTAN, BANGLADESH | 0.006 3 25
     # A painted goods truck: a snub-nosed cab in bright colours with a carved crown over the windscreen, the load under a blue tarpaulin, words painted across the tailboard.
     vehicle
@@ -179,6 +187,7 @@ shape TUBEWELL
     blob -2.5 8 2 1.2 2 1.2 5A7A4A 0.4
 
 shape TRACTOR_TROLLEY
+    drives 4 country truck pace 0.4
     home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:RAJASTHAN, INDIA:MADHYA PRADESH, INDIA:BIHAR, INDIA:MAHARASHTRA, PAKISTAN | 0.006 3 30
     # A tractor with its trolley: a red tractor with big rear wheels pulling a high-sided blue trailer heaped with sugar cane.
     vehicle

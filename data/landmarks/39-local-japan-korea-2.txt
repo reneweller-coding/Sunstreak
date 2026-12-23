@@ -1,6 +1,8 @@
 # More local things of Japan, Korea, Taiwan and Mongolia.
 
 shape KEI_TRUCK
+    drives 3 city pace 0.85
+    drives 11 country pace 0.85
     home JAPAN | 0.008 2 20
     # A kei truck: a tiny white pickup with a flat cab-over front, its little dropside bed loaded with vegetable crates.
     vehicle

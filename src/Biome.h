@@ -816,6 +816,13 @@ struct CountryInfo
 const CountryInfo &countryInfo( const char *country );
 
 /**
+ * @brief The name of a fleet, as the data files write it.
+ * @param[in] fleet  the fleet
+ * @return its name
+ */
+const char *fleetName( FleetE fleet );
+
+/**
  * @brief A country's place in the table (the flags are built in that order).
  * @param[in] country  its name
  * @return 0..countryTableSize()-1, or -1

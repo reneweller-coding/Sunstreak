@@ -68,6 +68,7 @@ shape CARAVANSERAI
     merlons 9.6 5 -8.4 9.6 5 8.4 0.3 C8A878
 
 shape PERSIAN_SALOON
+    drives 20 paint F2F2EE,C8C8C8,D8D0B8,8A9098
     home IRAN | 0.004 4 25 | pastel
     # The old Persian saloon that filled every road of the country, boxy and square-nosed.
     carbody saloon A

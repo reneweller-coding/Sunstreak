@@ -17,6 +17,7 @@
 
 #include "Car.h"
 #include "Crash.h"
+#include "Drives.h"
 #include "Models.h"
 #include "People.h"
 #include "Rng.h"
@@ -292,6 +293,7 @@ public:
     std::vector<TrafficCar> m_cars;             ///< the vehicles
     std::vector<Obstacle>   m_obstacles;        ///< cones and boards
     float                   m_density = 1.0f;   ///< the track's traffic factor (0: none)
+    bool                    m_ownOnly = false;  ///< testing: every vehicle is one of the place's own, where it has any
     int                     m_oncoming = 0;   ///< traffic the other way on roads of two directions: 0 off, 1 light,
                                               ///< 2 normal, 3 dense (the setting)
 
@@ -400,6 +402,25 @@ private:
     float  m_spawnThin = 1.0f;     ///< how much further apart to spawn where only half the lanes go the player's way
     Rng    m_rngCrash;             ///< what happens in a collision (its own, so a run without one stays as it is)
 };
+
+/**
+ * @brief What decides which data shapes drive at a place.
+ * @param[in] place  the place
+ * @param[in] id     its number
+ * @param[in] wide   the road has three lanes or more
+ * @return the place for signatureMix()
+ */
+DrivePlace drivePlace( const BiomeDef &place, BiomeE id, bool wide );
+
+/**
+ * @brief Draws whether one of the place's own vehicles (the data shapes that drive) comes next, and which.
+ * @param[in]     models  the models (Models::m_signatureModel)
+ * @param[in]     place   the place
+ * @param[in,out] rng     the draw
+ * @param[in]     always  one of them in any case (testing)
+ * @return its traffic model, or -1 for everyday traffic
+ */
+int signaturePick( const Models &models, const DrivePlace &place, Rng &rng, bool always = false );
 
 /** @brief How far an ambulance's or a fire engine's siren carries (metres). */
 constexpr double SirenRange = 600.0;

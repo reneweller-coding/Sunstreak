@@ -307,6 +307,7 @@ shape ERMITA
     blob 5.02 2.4 0 0.03 0.5 0.6 5A3A22
 
 shape LITTLE_SPANISH_SALOON
+    drives 3 paint F2F2EE,C83A2A,3A6AA8,D8C890
     home SPAIN | 0.002 4 25 | pastel
     # A little rounded Spanish saloon of the sixties, parked at the kerb.
     carbody hatch A

@@ -112,6 +112,24 @@ bool buildRoadsideModel( MeshBuilder &mb, const std::string &kind, Color a, Colo
 void buildShellBody( MeshBuilder &mb, Vector3 mid, Vector3 half, Color col, Color roof, CarDetailE detail );
 
 /**
+ * @brief A whole minibus or bus, facing +z, as it drives: a rounded body with glass all round between pillars, roof,
+ *        lamps at both ends, bumpers, mirrors, a passenger door on the kerb side, a closed underside and wheels.
+ * @param[out] mb        where the triangles go
+ * @param[in]  half      half its width
+ * @param[in]  length    its length with the nose
+ * @param[in]  height    to the top of its roof
+ * @param[in]  nose      the length of a bonnet ahead of the windscreen (0: a flat front)
+ * @param[in]  wheel     the tyres' radius
+ * @param[in]  paint     the lower body's colour
+ * @param[in]  roof      the roof's and the pillars' colour
+ * @param[in]  band      the colour of a stripe under the windows
+ * @param[in]  leftHand  where they drive on the left: the passenger door on its left (+x)
+ * @param[in]  detail    how finely
+ */
+void buildCoach( MeshBuilder &mb, float half, float length, float height, float nose, float wheel, Color paint,
+                 Color roof, Color band, bool leftHand, CarDetailE detail );
+
+/**
  * @brief A rounded bonnet with its lamps in a box, its nose towards +z.
  * @param[out] mb      where the triangles go
  * @param[in]  mid     the box's middle

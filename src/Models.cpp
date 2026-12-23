@@ -11,6 +11,7 @@
 #include "ScriptNames.h"
 
 #include "Data.h"
+#include "Drives.h"
 
 #include "MathUtil.h"
 #include "Rng.h"
@@ -19,6 +20,7 @@
 #include "VectorFont.h"
 
 #include <atomic>
+#include <chrono>
 #include <cstdlib>
 #include <functional>
 #include <initializer_list>
@@ -165,15 +167,16 @@ void block( MeshBuilder &mb, float hx, float hz, float h, Color wall, uint64_t s
  *        vehicles at the start. Uploading stays with the caller.
  * @param[in] count  how many jobs
  * @param[in] job    called once for each of 0..count-1, in any order: it writes only its own results
+ * @param[in] most   the most threads to use
  */
-void inParallel( size_t count, const std::function<void( size_t )> &job )
+void inParallel( size_t count, const std::function<void( size_t )> &job, size_t most = 8 )
 {
     std::atomic<size_t> next{ 0 };
     auto                run = [&]
     {
         for ( size_t i = next++; i < count; i = next++ ) job( i );
     };
-    const size_t             threads = std::clamp<size_t>( std::thread::hardware_concurrency(), 1, 8 );
+    const size_t             threads = std::clamp<size_t>( std::thread::hardware_concurrency(), 1, most );
     std::vector<std::thread> helpers;
     for ( size_t k = 1; k < threads && k < count; ++k ) helpers.emplace_back( run );
     run();
@@ -2058,6 +2061,191 @@ void Models::buildFlags()
     }
 }
 
+namespace
+{
+
+/**
+ * @brief A person line as it is from afar: a torso and a head of two boxes (a driver is but a speck there).
+ * @param[in] line  a line of a shape
+ * @return the line, or for a person its boxes, as the torso's line (the head is lost behind the roof or too small)
+ */
+std::string personFromAfar( const std::string &line )
+{
+    const std::vector<std::string> w = splitLine( line, ' ' );
+    if ( w.size() < 6 || w.front() != "person" ) return line;
+    float       seat = w[5] == "stand" ? 0.8f : 0.45f;
+    std::string top = "808080";
+    for ( size_t i = 6; i + 1 < w.size(); ++i )
+    {
+        if ( w[i] == "seat" ) seat = std::strtof( w[i + 1].c_str(), nullptr );
+        if ( w[i] == "top" && i + 2 < w.size() ) top = w[i + 2];
+    }
+    const float y = std::strtof( w[2].c_str(), nullptr ) + seat + 0.38f;
+    return "box " + w[1] + " " + std::to_string( y ) + " " + w[3] + " 0.17 0.38 0.13 " + top;
+}
+
+}   // namespace
+
+DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size_t paint, bool far, bool bare )
+{
+    DataShape cut = shape;
+    if ( bare )
+        std::erase_if( cut.m_lines, []( const std::string &l ) { return l.rfind( "person ", 0 ) == 0; } );
+    if ( far )
+        for ( std::string &l : cut.m_lines ) l = personFromAfar( l );
+    MeshBuilder built;
+    buildDataShape( built, cut, nullptr, !far, true );
+
+    // Its middle over the origin; its width without mirrors and loads, which stand out high up.
+    const std::vector<float> &v = built.positions();
+    Vector3                   lo{ 1e9f, 1e9f, 1e9f }, hi{ -1e9f, -1e9f, -1e9f };
+    float                     left = 1e9f, right = -1e9f;   // the flanks, below the mirrors
+    for ( size_t i = 0; i + 2 < v.size(); i += 3 )
+    {
+        lo = Vector3Min( lo, { v[i], v[i + 1], v[i + 2] } );
+        hi = Vector3Max( hi, { v[i], v[i + 1], v[i + 2] } );
+        if ( v[i + 1] < 1.0f ) left = std::min( left, v[i] ), right = std::max( right, v[i] );
+    }
+    DrivenShape out;
+    const float cx = right > left ? 0.5f * ( left + right ) : 0.5f * ( lo.x + hi.x ), cz = 0.5f * ( lo.z + hi.z );
+    const float half = std::max( 0.3f, 0.5f * ( right - left ) );
+    const Color base = sig.m_paints.empty() ? Color{ 232, 230, 224, 255 }
+                                            : sig.m_paints[std::min( paint, sig.m_paints.size() - 1 )];
+    const Color keys[3] = { base, Color{ 128, 128, 132, 255 }, Color{ 30, 38, 52, 255 } };
+    out.m_shift = { cx, 0.0f, cz };
+    out.m_mesh.append( built, Vector3{ -cx, 0.0f, -cz }, 0.0f, 1.0f, 1.0f, keys );
+    out.m_length = std::max( 1.6f, hi.z - lo.z );
+    out.m_width = std::max( 0.6f, 2.0f * half );
+    // A car's body brings its own lamps where its shape ends: a board at the box's corners would stick out.
+    const bool car = std::any_of( shape.m_lines.begin(), shape.m_lines.end(), []( const std::string &l )
+                                  { return l.rfind( "car ", 0 ) == 0 || l.rfind( "carbody ", 0 ) == 0; } );
+    if ( !far && !sig.m_twoWheeler && !car )
+        fitSignals( out.m_mesh, out.m_length, out.m_width, sig.m_truck ? 1.05f : 0.7f );
+    return out;
+}
+
+namespace
+{
+
+/**
+ * @brief The lamps and the rider's colours of a driven two-wheeler: a scooter's, else a motorbike's, at the origin of
+ *        its shape, moved as the shape was to centre it.
+ * @param[in]     shape  the shape
+ * @param[in]     shift  what centring took off
+ * @param[in,out] vm     the model
+ */
+void twoWheelerOf( const DataShape &shape, Vector3 shift, VehicleModel &vm )
+{
+    bool scooter = false, rider = false;
+    for ( const std::string &line : shape.m_lines )
+    {
+        const std::vector<std::string> w = splitLine( line, ' ' );
+        scooter = scooter || w.front() == "scooter";
+        if ( rider || w.front() != "person" ) continue;
+        rider = true;
+        auto colour = []( const std::string &word )
+        {
+            const unsigned long v = std::strtoul( word.c_str(), nullptr, 16 );
+            return Color{ static_cast<unsigned char>( ( v >> 16 ) & 255 ),
+                          static_cast<unsigned char>( ( v >> 8 ) & 255 ), static_cast<unsigned char>( v & 255 ), 255 };
+        };
+        for ( size_t i = 1; i + 1 < w.size(); ++i )
+        {
+            if ( w[i] == "helmet" ) vm.m_helmet = colour( w[i + 1] );
+            if ( w[i] == "top" && i + 2 < w.size() ) vm.m_shirt = colour( w[i + 2] );
+        }
+    }
+    auto moved = [&]( Vector3 at ) { return Vector3{ at.x, at.y, at.z - shift.z }; };
+    vm.m_tailLamp = moved( scooter ? ScooterTailLamp : Vector3{ 0.0f, 0.68f, -0.83f } );
+    vm.m_turnRear = moved( scooter ? ScooterTurnRear : Vector3{ 0.12f, 0.68f, -0.8f } );
+    vm.m_turnFront = moved( scooter ? ScooterTurnFront : Vector3{ 0.3f, 1.03f, 0.42f } );
+    vm.m_headLamp = moved( scooter ? ScooterHeadLamp : Vector3{ 0.0f, 0.94f, 0.62f } );
+}
+
+/** @brief One mesh of a shape that drives: which shape, which paint, far or near, with or without its rider. */
+struct SignatureJob
+{
+    size_t m_sig;     ///< the signature shape
+    size_t m_paint;   ///< its paint
+    bool   m_far;     ///< the far mesh
+    bool   m_bare;    ///< a two-wheeler's without its rider
+};
+
+/** @return every mesh of the shapes that drive: a paint's near and far one, a two-wheeler's also without its rider */
+std::vector<SignatureJob> signatureJobs()
+{
+    const auto               &signatures = signatureShapes();
+    std::vector<SignatureJob> out;
+    for ( size_t s = 0; s < signatures.size(); ++s )
+        for ( size_t p = 0; p < std::max<size_t>( 1, signatures[s].m_paints.size() ); ++p )
+            for ( int k = 0; k < ( signatures[s].m_twoWheeler ? 4 : 2 ); ++k )
+                out.push_back( { s, p, ( k & 1 ) != 0, ( k & 2 ) != 0 } );
+    return out;
+}
+
+/**
+ * @brief Builds the meshes of signatureJobs() off the main thread, on two threads, so the menu does not wait for them.
+ *        It reads the data files' caches only: whoever reloads those finishes this first.
+ * @return the meshes, in the order of the jobs
+ */
+std::vector<DrivenShape> buildSignatures()
+{
+    const std::vector<SignatureJob> wanted = signatureJobs();
+    const auto                     &signatures = signatureShapes();
+    const std::vector<DataShape>   &all = dataShapes();
+    std::vector<DrivenShape>        made( wanted.size() );
+    inParallel(
+        wanted.size(),
+        [&]( size_t k )
+        {
+            const SignatureJob   &j = wanted[k];
+            const SignatureShape &sig = signatures[j.m_sig];
+            made[k] = buildDriven( all[static_cast<size_t>( sig.m_shape )], sig, j.m_paint, j.m_far, j.m_bare );
+            made[k].m_mesh.tagWheels();
+        },
+        2 );
+    return made;
+}
+
+}   // namespace
+
+void Models::finishSignature( bool wait )
+{
+    if ( m_signatureWanted )   // from the first frame on, so the start does not share its time with them
+    {
+        m_signatureWanted = false;
+        m_signatureWork = std::async( std::launch::async, buildSignatures );
+    }
+    if ( !m_signatureWork.valid() ||
+         ( !wait && m_signatureWork.wait_for( std::chrono::seconds( 0 ) ) != std::future_status::ready ) )
+        return;
+    std::vector<DrivenShape>        made = m_signatureWork.get();
+    const std::vector<SignatureJob> wanted = signatureJobs();
+    const auto                     &signatures = signatureShapes();
+    size_t                          slots = 0;
+    for ( const SignatureShape &sig : signatures ) slots += std::max<size_t>( 1, sig.m_paints.size() );
+    size_t slot = m_traffic.size() - slots;   // they are the last of the traffic
+    m_signatureModel.assign( signatures.size(), {} );
+    for ( size_t k = 0; k < wanted.size(); ++slot )
+    {
+        const SignatureShape &sig = signatures[wanted[k].m_sig];
+        VehicleModel         &vm = m_traffic[slot];
+        vm.m_length = made[k].m_length;
+        vm.m_width = made[k].m_width;
+        vm.m_mesh = made[k].m_mesh.upload();
+        vm.m_far = made[k + 1].m_mesh.upload();
+        if ( sig.m_twoWheeler )
+        {
+            vm.m_bare = made[k + 2].m_mesh.upload();
+            vm.m_bareFar = made[k + 3].m_mesh.upload();
+            twoWheelerOf( dataShapes()[static_cast<size_t>( sig.m_shape )], made[k].m_shift, vm );
+        }
+        vm.m_mass = crashMass( vm.m_length, vm.m_width, vm.m_truck, vm.m_twoWheeler );
+        m_signatureModel[wanted[k].m_sig].push_back( static_cast<int>( slot ) );
+        k += sig.m_twoWheeler ? 4 : 2;
+    }
+}
+
 void Models::buildCreatures()
 {
     // The data shapes wanted here, built at once on several threads; the police's twice, rounded and plain.
@@ -2131,6 +2319,21 @@ void Models::buildCreatures()
         vm.m_far = plain.upload();
         m_policeModel[i] = static_cast<int>( m_traffic.size() );
         m_traffic.push_back( vm );
+    }
+    // ---- The data shapes that drive: their places in the traffic; the meshes are built later (finishSignature()) -----
+    {
+        for ( const SignatureShape &sig : signatureShapes() )
+            for ( size_t p = 0; p < std::max<size_t>( 1, sig.m_paints.size() ); ++p )
+            {
+                VehicleModel vm;
+                vm.m_signature = true;
+                vm.m_truck = sig.m_truck;
+                vm.m_pace = sig.m_pace;
+                vm.m_twoWheeler = sig.m_twoWheeler;
+                m_traffic.push_back( vm );
+            }
+        m_signatureModel.clear();
+        m_signatureWanted = true;
     }
     // ---- The fast trains: TRAIN_NAME and TRAIN_NAME_COACH for each of data/trains.txt ---------------------------------
     for ( auto &t : m_trains )
@@ -2267,6 +2470,9 @@ void Models::build()
 
 void Models::unload()
 {
+    if ( m_signatureWork.valid() ) m_signatureWork.wait();
+    m_signatureWork = {};
+    m_signatureWanted = false;
     for ( auto *cars : { &m_playerCars, &m_playerCarsFar } )
         for ( auto &car : *cars )
             for ( auto &m : car )

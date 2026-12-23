@@ -872,6 +872,7 @@ shape SEA_LIONS_DOCK
     animal gull 1.6 0.35 1.8 180 stand coat F2F2F2
 
 shape LOWRIDER
+    drives 2 paint 6A2A8A,C82A2A,2A8A6A pace 0.7
     home USA:CALIFORNIA, USA:NEW MEXICO, USA:TEXAS, USA:ARIZONA, MEXICO:BAJA CALIFORNIA, MEXICO:CHIHUAHUA | 0.003 4 25 | town pastel
     # A lowrider parked on the boulevard: a long old sedan in candy-flake paint, chrome wire wheels, sitting low.
     vehicle

@@ -950,6 +950,7 @@ void Game::finishCrossing()
     m_car.reset( carSpec( m_carIndex ), s, x, *m_track );
     m_skidOn[0] = m_skidOn[1] = false;
     const float density = m_traffic.m_density;
+    if ( !m_demo ) m_models.finishSignature( true );
     m_traffic.reset( m_seed ^ static_cast<uint64_t>( s ), s );
     m_traffic.m_density = density;
     m_pedestrians.reset( m_seed ^ static_cast<uint64_t>( s ), s );
@@ -1187,6 +1188,7 @@ void Game::reloadGameData()
                               sceneryKey = key( m_setup.m_params.m_biome );
     const std::vector<int8_t> choices = m_track ? m_track->tourChoices() : std::vector<int8_t>();
     m_world.clear();
+    m_models.finishSignature( true );   // their builder reads the data
     const std::string from = reloadData( GetApplicationDirectory() );
     resetDataErrors();
     const int errors = dataErrors();
@@ -1225,6 +1227,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_car.reset( carSpec( m_carIndex ), startS,
                  laneCenter( keepLeft ? ( seg.m_lanes - 1 ) / 2 : seg.m_lanes / 2, seg.m_lanes, seg.m_halfWidth ),
                  *m_track );
+    if ( !m_demo ) m_models.finishSignature( true );
     m_traffic.reset( seed, startS );
     m_crashTest = false;
     m_hazardPhase = 0.0f;
@@ -1742,6 +1745,7 @@ void Game::progress( double ds )
 
 void Game::frame( float dt )
 {
+    m_models.finishSignature( false );
     m_frameStart = GetTime();
     m_dt = dt;
     m_time += dt;
@@ -2285,6 +2289,7 @@ void Game::step( float h, const CarInput &in )
         m_landImpact = std::max( m_landImpact, m_car.m_landImpact );
     }
     m_traffic.m_oncoming = m_options.m_oncoming >= 0 ? m_options.m_oncoming : m_settings.m_oncoming;
+    m_traffic.m_ownOnly = m_options.m_ownTraffic;
     // Wet, snow or ice under the wheels: what has crashed slides farther.
     m_traffic.m_slideGrip = m_lastEnv.m_snow > 0.3f                                  ? 0.5f
                             : m_lastEnv.m_rain > 0.4f || m_car.m_weatherGrip < 0.93f ? 0.75f

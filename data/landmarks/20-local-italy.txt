@@ -7,6 +7,8 @@ shape VESPA_SCOOTER
     scooter 0 0 0 0 A
 
 shape BUBBLE_CAR
+    drives 1 paint C83A2A,E8D8A0,7AB0C0 pace 0.75
+    drives 0.5 pace 0.75 in POLAND
     home ITALY, MALTA, SAN MARINO, VATICAN, POLAND | 0.003 3 20 | pastel
     # A tiny round Italian car of the fifties, its canvas roof rolled back.
     vehicle
@@ -248,6 +250,7 @@ shape SHEPHERD_HUT_SARDINIA
     box 2.2 0.7 0 0.05 0.7 0.4 1E1E1E
 
 shape THREE_WHEEL_TRUCK
+    drives 3 pace 0.5 paint 4A8A9A,C8C0A8,8A9A5A
     home ITALY:SICILY, ITALY:CALABRIA, ITALY:APULIA, ITALY:CAMPANIA, ITALY:BASILICATA | 0.004 3 25 | pastel
     # A three-wheeled little truck: a tiny cab, a load bed of crates, one wheel up front.
     vehicle
@@ -310,6 +313,7 @@ shape PORTICO_ARCADE
     gable -0.25 6.2 0 2.8 6.2 1.4 0.4 B8603A C86A3A
 
 shape RED_SPORTS_CAR
+    drives 2 pace 1.15
     home ITALY:EMILIA-ROMAGNA, MONACO | 0.002 3 20
     # A low red sports car parked outside a cafe of the Motor Valley.
     vehicle

@@ -67,6 +67,7 @@ struct DataShape
     std::vector<std::string>
                 m_homes;    ///< its "home" lines: the countries and regions whose places strew it (WorldData.cpp)
     std::string m_litter;   ///< its "litter" line: CHANCE NEAREST FARTHEST [solid] FLEETS, for polluted places
+    std::vector<std::string> m_drives;   ///< its "drives" lines: it takes part in the traffic (Drives.h)
 };
 
 /**

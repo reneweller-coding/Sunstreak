@@ -317,6 +317,7 @@ shape GREEN_FARM_TRACTOR
     car 0 0 0 0 tractor 3E7A3A
 
 shape TRABANT_PARKED
+    drives 3 paint 8AB8C8,E0D8B0,B8C890 pace 0.85
     home GERMANY:SAXONY, GERMANY:THURINGIA, GERMANY:BRANDENBURG, GERMANY:SAXONY-ANHALT, GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:BERLIN | 0.002 4 25 | pastel
     # A little East German car parked at the kerb, its roof white.
     carbody hatch A F2F2EE

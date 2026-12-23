@@ -248,6 +248,7 @@ namespace
 /** @brief A car body built by `carbody`, kept to lay the lines after it onto its surface. */
 struct DataCar
 {
+    float m_cell = 0.12f;   ///< the grid stripes are laid on the body with (m)
     std::vector<float> m_pos;   ///< its triangles, xyz per vertex (empty: the shape has no car)
 
     static constexpr int   Bins = 32;        ///< slices along the car the triangles are sorted into
@@ -314,8 +315,8 @@ struct DataCar
      */
     void drape( MeshBuilder &mb, const Vector3 c[4], int axis, float side, float lift, Color col, Mat mat ) const
     {
-        const int nu = std::clamp( static_cast<int>( std::ceil( Vector3Distance( c[0], c[1] ) / 0.12f ) ), 1, 24 );
-        const int nv = std::clamp( static_cast<int>( std::ceil( Vector3Distance( c[1], c[2] ) / 0.12f ) ), 1, 24 );
+        const int nu = std::clamp( static_cast<int>( std::ceil( Vector3Distance( c[0], c[1] ) / m_cell ) ), 1, 24 );
+        const int nv = std::clamp( static_cast<int>( std::ceil( Vector3Distance( c[1], c[2] ) / m_cell ) ), 1, 24 );
         std::vector<Vector3> at;
         std::vector<char>    good;
         for ( int j = 0; j <= nv; ++j )
@@ -655,12 +656,13 @@ bool vehicleShape( const DataShape &shape )
 {
     for ( const std::string &line : shape.m_lines )
         for ( const char *word : { "carbody ", "cabfront ", "vehicle", "car ", "busbody ", "bonnet ", "scooter ",
-                                   "motorbike ", "bicycle ", "wheel ", "tyre ", "hull ", "trainnose " } )
+                                   "motorbike ", "bicycle ", "wheel ", "tyre ", "hull ", "trainnose ", "coach " } )
             if ( line.rfind( word, 0 ) == 0 ) return true;
     return false;
 }
 
-int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartModel> *parts, bool rounded )
+int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartModel> *parts, bool rounded,
+                    bool driven )
 {
     // A vehicle standing in the scenery (it is built with its parts) is a vehicle still: round boxes and wheels.
     const bool scenery = parts != nullptr && !rounded;
@@ -676,6 +678,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     uint64_t seed = 0;
     std::map<std::string, int> clones;   // how many persons each wording has dressed
     DataCar  car;            // after `carbody`
+    if ( driven ) car.m_cell = rounded ? 0.3f : 1.2f;
     float    flank = 0.0f;   // after `cabfront`: the half width of the widest box
     Vector3  cab = { 0, 0, 0 };   // the cab: its half width, rear and front z
     for ( char ch : shape.m_name ) seed = hash64( seed * 131 + static_cast<unsigned char>( ch ) );
@@ -830,7 +833,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             for ( float z : { form.m_wheelFront, form.m_wheelRear } )
                 for ( float side : { -1.0f, 1.0f } )
                     placeWheel( *into, Vector3Add( origin, { side * track, form.m_wheelR, z } ), form.m_wheelR,
-                                Color{ 170, 172, 178, 255 }, rounded && !scenery ? 2 : 0, 0.27f, form.m_spokes,
+                                Color{ 170, 172, 178, 255 }, rounded && !scenery ? ( driven ? 1 : 2 ) : 0, 0.27f, form.m_spokes,
                                 scenery ? 10 : 0 );
             continue;
         }
@@ -861,6 +864,16 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             continue;
         }
         if ( op == "at" || op == "repeat" || op == "ring" || op == "vring" || op == "part" ) continue;
+        if ( op == "coach" && need( 8 ) )
+        {   // coach HW LENGTH HEIGHT NOSE WHEEL PAINT ROOF [BAND]: a whole minibus or bus at the origin
+            const CarDetailE detail = scenery ? CarDetailE::PARKED : rounded ? CarDetailE::NEAR : CarDetailE::FAR;
+            const Color      paint = col( 6 ), top = col( 7 ), band = w.size() > 8 ? col( 8 ) : top;
+            MeshBuilder      model;
+            buildCoach( model, f( 1 ), f( 2 ), f( 3 ), f( 4 ), f( 5 ), paint, top, band,
+                        !homeCountry.empty() && countryInfo( homeCountry.c_str() ).m_left, detail );
+            into->append( model, origin, 0.0f, 1.0f );
+            continue;
+        }
 
         // The copies this line makes: repeated, turned round a ring (its points pushed out by the radius, then turned
         // about the origin), mirrored.
@@ -1045,6 +1058,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                                           : scenery                 ? CarDetailE::PARKED
                                           : rounded                 ? CarDetailE::NEAR
                                                                     : CarDetailE::FAR;
+                // Driving two-wheelers are lighter: their riders take much of the triangles.
+                const CarDetailE two = driven && detail == CarDetailE::NEAR ? CarDetailE::PARKED : detail;
                 float            yaw = f( 4 ) * Tau / 360.0f;
                 if ( mirror & 1 ) yaw = PI - yaw;
                 if ( mirror & 2 ) yaw = -yaw;
@@ -1056,9 +1071,9 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                         ++errors;
                 }
                 else if ( op == "scooter" )
-                    buildScooter( model, col( 5 ), detail, w.size() > 6 ? static_cast<int>( f( 6 ) ) : -1 );
+                    buildScooter( model, col( 5 ), two, w.size() > 6 ? static_cast<int>( f( 6 ) ) : -1 );
                 else
-                    buildRoadsideModel( model, op, col( 5 ), Color{ 0, 0, 0, 0 }, detail );
+                    buildRoadsideModel( model, op, col( 5 ), Color{ 0, 0, 0, 0 }, two );
                 into->append( model, p( 1 ), yaw, 1.0f );
             }
             else if ( op == "tyre" && need( 6 ) )
@@ -1192,7 +1207,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                       op != "halo" && op != "text" && op != "cabfront" && op != "person" && op != "car" &&
                       op != "scooter" && op != "motorbike" && op != "bicycle" && op != "wheel" && op != "busbody" &&
                       op != "bonnet" && op != "hull" && op != "trainnose" && op != "tyre" && op != "windscreen" &&
-                      op != "headlamps" && op != "taillamps" && op != "animal" )
+                      op != "headlamps" && op != "taillamps" && op != "animal" && op != "coach" )
                 ++errors;
         }
     }
@@ -1230,6 +1245,8 @@ void Models::reloadDataShapes()
     {
         UnloadMesh( m_traffic[i].m_mesh );
         if ( m_traffic[i].m_far.vaoId ) UnloadMesh( m_traffic[i].m_far );
+        if ( m_traffic[i].m_bare.vaoId ) UnloadMesh( m_traffic[i].m_bare );
+        if ( m_traffic[i].m_bareFar.vaoId ) UnloadMesh( m_traffic[i].m_bareFar );
     }
     m_traffic.resize( m_creatureFirst );
     buildCreatures();

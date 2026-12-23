@@ -1,6 +1,8 @@
 # Still more local things of Southeast Asia, the Middle East and Africa.
 
 shape OVERLOADED_SCOOTER
+    drives 5 city two-wheeler pace 0.55
+    drives 2 country two-wheeler pace 0.55
     home VIETNAM, CAMBODIA, LAOS, INDONESIA, MYANMAR | 0.006 0 10 | town
     # A scooter carrying an impossible load: towers of baskets, a stack of plastic chairs and a rack of balloons, all strapped behind the rider.
     vehicle

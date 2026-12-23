@@ -160,6 +160,8 @@ const std::vector<DataShape> &dataShapes()
                             out.back().m_homes.push_back( line.substr( 5 ) );
                         else if ( open && line.rfind( "litter ", 0 ) == 0 )
                             out.back().m_litter = trim( line.substr( 7 ) );
+                        else if ( open && line.rfind( "drives ", 0 ) == 0 )
+                            out.back().m_drives.push_back( trim( line.substr( 7 ) ) );
                         else if ( open )
                             out.back().m_lines.push_back( line );
                     }

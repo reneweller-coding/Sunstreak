@@ -1,0 +1,91 @@
+/**
+ * @file Drives.h
+ * @brief The data shapes that drive: the "drives" lines of data/landmarks and which of them take part in the traffic of
+ *        a place, how often.
+ * @author Rene Weller
+ */
+#pragma once
+
+#include <raylib.h>
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace sunstreak
+{
+
+/** @brief Where in a place a rule of "drives" holds. */
+enum class DriveWhereE : uint8_t
+{
+    ANYWHERE,   ///< in town and country
+    CITY,       ///< only in towns and on wide roads
+    COUNTRY,    ///< only out of town
+};
+
+/** @brief One "drives" line: drives SHARE [city|country] [pace P] [truck] [two-wheeler] [paint C,C] [in WHERE, WHERE]. */
+struct DrivesRule
+{
+    float                    m_share = 0.0f;                  ///< its share of the traffic (per cent)
+    DriveWhereE              m_where = DriveWhereE::ANYWHERE; ///< town, country or both
+    float                    m_pace = 0.0f;                   ///< its speed against an ordinary car (0: not said)
+    bool                     m_truck = false;                 ///< slow and long
+    bool                     m_twoWheeler = false;            ///< it comes apart in a crash
+    std::vector<Color>       m_paints;                        ///< paints for its key colour A, one model each
+    std::vector<std::string> m_in;                            ///< only there (empty: everywhere it is at home)
+};
+
+/** @brief A data shape that drives. */
+struct SignatureShape
+{
+    int                      m_shape = -1;           ///< index into dataShapes()
+    std::vector<std::string> m_homes;                ///< where it is at home: countries, COUNTRY:REGION, fleet:X, place:ID
+    std::vector<DrivesRule>  m_rules;                ///< its "drives" lines
+    float                    m_pace = 1.0f;          ///< its speed against an ordinary car
+    bool                     m_truck = false;        ///< slow and long
+    bool                     m_twoWheeler = false;   ///< it comes apart in a crash
+    std::vector<Color>       m_paints;               ///< its paints (empty: one, its own)
+};
+
+/** @brief The part of a place that decides what drives there. */
+struct DrivePlace
+{
+    std::string m_country;       ///< its country (empty: none)
+    std::string m_region;        ///< its region (empty: none)
+    std::string m_key;           ///< its place ID
+    std::string m_fleet;         ///< the name of its country's fleet (countries.txt)
+    bool        m_town = false;  ///< a town or a wide road
+};
+
+/** @brief How often one shape drives at a place. */
+struct SignaturePick
+{
+    int   m_signature = -1;   ///< index into signatureShapes()
+    float m_share = 0.0f;     ///< per cent of the traffic there
+};
+
+constexpr float SignatureMost = 35.0f;   ///< the most of a place's traffic (per cent) the shapes take together
+
+/**
+ * @brief Reads one "drives" line (without the word "drives").
+ * @param[in]  line  the rest of the line
+ * @param[out] rule  what it says
+ * @return false if it cannot be read
+ */
+bool parseDrives( const std::string &line, DrivesRule &rule );
+
+/**
+ * @brief Every data shape with a "drives" line, read once from the data files (broken lines are passed over).
+ * @return them, in the order of the shapes
+ */
+const std::vector<SignatureShape> &signatureShapes();
+
+/**
+ * @brief The shapes that drive at a place and how often: of each, the line with the most particular "in" that holds
+ *        there; scaled down together where more than SignatureMost would come.
+ * @param[in] place  the place
+ * @return the picks (empty: only everyday traffic)
+ */
+std::vector<SignaturePick> signatureMix( const DrivePlace &place );
+
+}   // namespace sunstreak

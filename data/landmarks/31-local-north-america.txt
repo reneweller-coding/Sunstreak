@@ -342,11 +342,12 @@ shape LIFEGUARD_STAND_CALIFORNIA
     box 1.25 2.4 0.9 0.04 0.4 0.12 E83A2A
 
 shape SURF_VAN
+    drives 2 paint 4AB8C8,E8803A,E8D8B0
     home USA:CALIFORNIA, USA:HAWAII, AUSTRALIA, PORTUGAL, BRAZIL:RIO DE JANEIRO, BRAZIL:SANTA CATARINA, GERMANY:SCHLESWIG-HOLSTEIN, NETHERLANDS, DENMARK | 0.004 4 25 | coast pastel
     # A split-window van in two tones, surfboards strapped on the roof rack.
     vehicle
     box 0 1.95 0 0.25 0.05 2.2 F2C21E
-    box 0.5 2.0 0 0.2 0.04 2.0 2A8AC8
+    quad 0.3 2.03 -2.0 0.3 2.03 2.0 0.7 2.03 2.0 0.7 2.03 -2.0 2A8AC8
     car 0 0 0 0 van A F2F2EE
 
 shape CASINO_NEON_SIGN
@@ -586,6 +587,7 @@ shape ESPRESSO_HUT
     blob 0.06 3.4 0 0.01 0.15 0.15 6A3A1E
 
 shape LOGGING_TRUCK
+    drives 5 country truck pace 0.8
     home USA:OREGON, USA:WASHINGTON, USA:IDAHO, USA:MONTANA, CANADA:BRITISH COLUMBIA | 0.004 6 40 | country
     # A logging truck parked at the pull-out, its trailer stacked with long fir logs chained down.
     vehicle

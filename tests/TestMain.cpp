@@ -12,6 +12,7 @@
 #include "Critters.h"
 #include "Games.h"
 #include "Data.h"
+#include "Drives.h"
 #include "Game.h"
 #include "Hero.h"
 #include "Life.h"
@@ -588,7 +589,9 @@ int main()
         for ( const DataShape &shape : dataShapes() )
         {
             MeshBuilder m;
-            shapeErrors += buildDataShape( m, shape );
+            const int broken = buildDataShape( m, shape );
+            shapeErrors += broken;
+            if ( broken ) std::printf( "      broken lines in %s\n", shape.m_name.c_str() );
             shapesBuilt = shapesBuilt && m.triangleCount() > 0;
             if ( m.triangleCount() == 0 ) std::printf( "      empty landmark %s\n", shape.m_name.c_str() );
         }
@@ -1150,6 +1153,122 @@ int main()
                        dirty.m_fogDensity > clean.m_fogDensity * 1.5f && dirty.m_fogColor.b < dirty.m_fogColor.r &&
                        dirty.m_saturation < 0.9f,
                    "dirty air: haze and litter by Numbeo's pollution index" );
+        }
+        {   // The data shapes that drive: the "drives" lines, their meshes, what comes where.
+            DrivesRule r;
+            const bool driveRead = parseDrives( "12 city pace 0.6 truck two-wheeler paint FF0000,00FF00 in INDIA:GOA, UAE", r ) &&
+                              r.m_share == 12.0f && r.m_where == DriveWhereE::CITY && r.m_pace == 0.6f && r.m_truck &&
+                              r.m_twoWheeler && r.m_paints.size() == 2 && r.m_paints[1].g == 255 && r.m_in.size() == 2 &&
+                              r.m_in[0] == "INDIA:GOA" && r.m_in[1] == "UAE" && parseDrives( "3", r ) &&
+                              r.m_where == DriveWhereE::ANYWHERE && r.m_in.empty();
+            bool refused = true;
+            for ( const char *bad : { "", "city", "0", "101", "3 town", "3 pace", "3 pace 9", "3 paint 12345", "3 in", "3x" } )
+                refused = refused && !parseDrives( bad, r );
+            check( driveRead && refused, "a drives line reads, and a broken one is refused" );
+
+            const auto &driving = signatureShapes();
+            size_t      wanted = 0;
+            for ( const DataShape &d : dataShapes() ) wanted += d.m_drives.empty() ? 0 : 1;
+            size_t nearMost = 0, farMost = 0, nearSum = 0, farSum = 0, bikeMost = 0;
+            bool   wheels = true, sizes = true, lamps = true, budget = true;
+            for ( const SignatureShape &sig : driving )
+            {
+                const DataShape  &shape = dataShapes()[static_cast<size_t>( sig.m_shape )];
+                DrivenShape       nr = buildDriven( shape, sig, 0, false, false );
+                const DrivenShape far = buildDriven( shape, sig, 0, true, false );
+                float             low = 1e9f;
+                bool              tail = false, head = false;
+                const auto       &v = nr.m_mesh.positions();
+                const auto       &c = nr.m_mesh.colors();
+                for ( size_t i = 0; i * 3 + 2 < v.size(); ++i )
+                {
+                    low = std::min( low, v[i * 3 + 1] );
+                    const int red = c[i * 4], green = c[i * 4 + 1], blue = c[i * 4 + 2];
+                    tail = tail || ( v[i * 3 + 2] < -nr.m_length * 0.2f && red > 180 && green < 60 && blue < 60 );
+                    head = head || ( v[i * 3 + 2] > nr.m_length * 0.15f && red > 220 && green > 220 && blue > 180 );
+                }
+                const size_t tn = nr.m_mesh.triangleCount(), tf = far.m_mesh.triangleCount();
+                const int    found = nr.m_mesh.tagWheels();
+                const bool   onRoad = found >= 2 && low > -0.04f && low < 0.06f;
+                const bool   fits = nr.m_width >= 0.6f && nr.m_width <= 2.65f && nr.m_length >= 1.6f && nr.m_length <= 20.0f;
+                // Cars and two-wheelers as cars and two-wheelers, lorries and buses as the regions' own (above).
+                const bool big = !sig.m_twoWheeler && ( sig.m_truck || nr.m_length > 5.6f );
+                // (passengers on an open bed come on top of a far car's: about 190 each)
+                const bool aboard = std::any_of( shape.m_lines.begin(), shape.m_lines.end(),
+                                                 []( const std::string &l ) { return l.find( "person" ) != std::string::npos; } );
+                const bool cheap = tn <= ( sig.m_twoWheeler ? 1600u : big ? 3850u : 3700u ) &&
+                                   tf <= ( big ? 1400u : aboard && !sig.m_twoWheeler ? 1100u : 600u );
+                if ( !onRoad || !fits || !( tail && head ) || !cheap )
+                    std::printf( "      %-24s near %5zu far %4zu  %.2f x %.2f  wheels %d low %.2f  lamps %d%d\n",
+                                 shape.m_name.c_str(), tn, tf, static_cast<double>( nr.m_length ),
+                                 static_cast<double>( nr.m_width ), found, static_cast<double>( low ), tail, head );
+                wheels = wheels && onRoad;
+                sizes = sizes && fits;
+                lamps = lamps && tail && head;
+                budget = budget && cheap;
+                ( sig.m_twoWheeler ? bikeMost : nearMost ) = std::max( sig.m_twoWheeler ? bikeMost : nearMost, tn );
+                farMost = std::max( farMost, tf );
+                nearSum += tn * std::max<size_t>( 1, sig.m_paints.size() );
+                farSum += tf * std::max<size_t>( 1, sig.m_paints.size() );
+            }
+            std::printf( "      %zu shapes drive; near at most %zu (two-wheelers %zu), far at most %zu; all paints together "
+                         "%zu near, %zu far\n",
+                         driving.size(), nearMost, bikeMost, farMost, nearSum, farSum );
+            check( driving.size() == wanted && driving.size() >= 80, "every drives line of the data is read" );
+            check( wheels, "what drives has its wheels on the road" );
+            check( sizes, "what drives has a plausible size" );
+            check( lamps, "what drives has lamps at both ends" );
+            check( budget, "what drives stays within its triangles" );
+
+            // Every place: at most 35 per cent its own vehicles; many countries and every fleet have some.
+            std::set<std::string> countries, fleets;
+            bool                  capped = true;
+            for ( int i = 0; i < biomeCount(); ++i )
+            {
+                const BiomeDef &d = biomeDef( static_cast<BiomeE>( i ) );
+                if ( !d.m_country ) continue;
+                for ( bool town : { false, true } )
+                {
+                    DrivePlace place = drivePlace( d, static_cast<BiomeE>( i ), town );
+                    place.m_town = town;
+                    float sum = 0.0f;
+                    for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
+                    capped = capped && sum <= SignatureMost + 0.01f;
+                    if ( sum > 0.0f ) countries.insert( d.m_country ), fleets.insert( place.m_fleet );
+                }
+            }
+            std::printf( "      %zu countries in %zu fleets have vehicles of their own\n", countries.size(), fleets.size() );
+            check( capped && countries.size() >= 60 && fleets.size() == static_cast<size_t>( FleetE::COUNT ),
+                   "countries have vehicles of their own, never more than 35 per cent" );
+
+            // The shares come out right over many draws.
+            Models models;   // no meshes: one model a shape, numbered as the shapes
+            for ( size_t i = 0; i < driving.size(); ++i ) models.m_signatureModel.push_back( { static_cast<int>( i ) } );
+            DrivePlace india;
+            india.m_country = "INDIA";
+            india.m_fleet = "SOUTH_ASIA";
+            india.m_town = true;
+            const std::vector<SignaturePick> mix = signatureMix( india );
+            std::vector<int>                 drawn( driving.size(), 0 );
+            Rng                              rng( 5 );
+            constexpr int                    Draws = 200000;
+            int                              none = 0;
+            for ( int k = 0; k < Draws; ++k )
+            {
+                const int m = signaturePick( models, india, rng );
+                m < 0 ? ++none : ++drawn[static_cast<size_t>( m )];
+            }
+            bool  right = !mix.empty();
+            float sum = 0.0f;
+            for ( const SignaturePick &p : mix )
+            {
+                sum += p.m_share;
+                right = right && std::abs( 100.0f * static_cast<float>( drawn[static_cast<size_t>( p.m_signature )] ) /
+                                               Draws -
+                                           p.m_share ) < 0.3f;
+            }
+            right = right && std::abs( 100.0f * static_cast<float>( none ) / Draws - ( 100.0f - sum ) ) < 0.5f;
+            check( right && sum >= 15.0f, "India's towns get their own vehicles by their shares" );
         }
         {   // The police: traps in some stages; too fast past one, a chase that ends caught when the car stops, escaped when it runs.
             Models models;   // no meshes: only which patrol car a place has
@@ -2080,6 +2199,11 @@ int main()
                 { "SUGAR_TRAIN", "on rails" },
                 { "STEAM_TRAIN", "on rails" },
                 { "ELECTRIC_RAILWAY_TRAIN", "on rails" },
+                { "DRIVE_KEKE", "three wheels, one headlamp in the middle" },
+                { "DRIVE_COCO_TAXI", "three wheels, one headlamp in the middle" },
+                { "DRIVE_E_TRICYCLE", "three wheels, one headlamp in the middle" },
+                { "DRIVE_FARM_TRICYCLE", "three wheels, one headlamp in the middle" },
+                { "DRIVE_SIDECAR", "the body is the sidecar, the motorbike carries the lamps" },
             };
             // These are open in front: lamps, no windscreen.
             const std::pair<const char *, const char *> open[] = {

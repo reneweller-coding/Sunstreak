@@ -180,6 +180,7 @@ shape INDIAN_MILESTONE
     box 0.16 0.22 0 0.01 0.05 0.12 2A2A2A
 
 shape AMBASSADOR_CAR
+    drives 5 paint F2F2EE,F2F2EE,E8E0D0 pace 0.85
     home INDIA | 0.004 3 20 | pastel
     # The Ambassador: the round-shouldered Indian saloon, a taxi in Kolkata, an official car with a red light elsewhere.
     vehicle
