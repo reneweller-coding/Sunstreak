@@ -644,13 +644,13 @@ void window( const Face &f, float u0, float u1, float v0, float v1, Dice &dice, 
     {
         const float y = v0 + step * static_cast<float>( shelf ) + 0.12f;
         f.rect( u0 + 0.06f, u1 - 0.06f, y - 0.05f, y, 0.046f, Color{ 98, 70, 46, 255 }, Mat{ 0.1f, 0.0f } );
-        const int   n = 2 + static_cast<int>( dice.next() % 3 );
+        const int   n = 4;
         const float slot = ( u1 - u0 - 0.2f ) / static_cast<float>( n );
         for ( int i = 0; i < n; ++i )
         {
-            const float a = u0 + 0.1f + slot * static_cast<float>( i ) + slot * 0.1f;
-            f.rect( a, a + slot * ( 0.45f + 0.4f * dice.unit() ), y, y + step * ( 0.3f + 0.4f * dice.unit() ), 0.048f,
-                    wares[static_cast<size_t>( dice.next() % wares.size() )], glow );
+            const float a = u0 + 0.1f + slot * ( static_cast<float>( i ) + 0.1f + 0.3f * dice.unit() );
+            f.rect( a, a + slot * ( 0.25f + 0.3f * dice.unit() ), y, y + step * ( 0.2f + 0.45f * dice.unit() ), 0.048f,
+                    tone( wares[static_cast<size_t>( dice.next() % wares.size() )], 0.82f ), glow );
         }
     }
 }
