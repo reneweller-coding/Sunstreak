@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <functional>
 #include <set>
 #include <string>
@@ -260,6 +261,43 @@ ModelSheet buildModelSheet( const std::string &name )
             }
         return layout( items, 3, 2.3f, 2.5f );
     }
+    // Data shapes beside the road, shrunk to their places: roadside1..N (vehicles of the new words), boats1..N, trains.
+    if ( name.rfind( "roadside", 0 ) == 0 || name.rfind( "boats", 0 ) == 0 || name == "trains" )
+    {
+        const bool trains = name == "trains", boats = name.rfind( "boats", 0 ) == 0;
+        const int  page = trains ? 0 : std::max( 0, std::atoi( name.c_str() + ( boats ? 5 : 8 ) ) - 1 );
+        const int  per = trains ? 48 : 30;
+        int        seen = 0;
+        for ( const DataShape &shape : dataShapes() )
+        {
+            auto has = [&]( const char *word )
+            {
+                for ( const std::string &line : shape.m_lines )
+                    if ( line.rfind( word, 0 ) == 0 ) return true;
+                return false;
+            };
+            const bool train = shape.m_name.rfind( "TRAIN", 0 ) == 0 || shape.m_name.find( "_TRAIN" ) != std::string::npos ||
+                               shape.m_name.find( "TRAM" ) != std::string::npos;
+            const bool boat = has( "hull " );
+            const bool road = has( "car " ) || has( "busbody " ) || has( "bonnet " ) || has( "scooter " ) ||
+                              has( "motorbike " ) || has( "bicycle " ) || has( "wheel " );
+            if ( trains ? !train : boats ? !boat : train || boat || !road ) continue;
+            if ( seen++ < page * per || static_cast<int>( items.size() ) >= per ) continue;
+            items.push_back( { [&shape]( MeshBuilder &mb )
+                               {
+                                   MeshBuilder one;
+                                   buildDataShape( one, shape, nullptr, true );
+                                   float ext = 1.0f;
+                                   const std::vector<float> &at = one.positions();
+                                   for ( size_t i = 0; i + 2 < at.size(); i += 3 )
+                                       ext = std::max( { ext, std::abs( at[i] ) * 2.0f, std::abs( at[i + 2] ) * 2.0f,
+                                                         at[i + 1] * 2.0f } );
+                                   mb.append( one, Vector3{ 0, 0, 0 }, 0.0f, std::min( 1.6f, 7.4f / ext ) );
+                               },
+                               trains ? 1.1f : 0.85f } );
+        }
+        return layout( items, trains ? 6 : 6, 7.8f, trains ? 6.0f : 7.6f );
+    }
     if ( name == "traffic2" )
     {
         add( "tuk-tuk" );
@@ -407,6 +445,79 @@ ModelSheet buildModelSheet( const std::string &name )
             ++n;
         }
         return layout( items, sheet == 1 ? 3 : 5, 4.0f, 5.2f );
+    }
+    if ( name == "heads" )
+    {   // Heads and shoulders, up close: men with their beards, women with their hair, and both as built from afar.
+        const HairE    men[8] = { HairE::DEFAULT, HairE::BALD,    HairE::AFRO,  HairE::CURLS,
+                                  HairE::DREADS,  HairE::TOPKNOT, HairE::DEFAULT, HairE::DEFAULT };
+        const BeardE   beards[8] = { BeardE::FULL, BeardE::SHORT, BeardE::GOATEE,    BeardE::MOUSTACHE,
+                                     BeardE::NONE, BeardE::SHORT, BeardE::MOUSTACHE, BeardE::FULL };
+        const HairE    women[8] = { HairE::AFRO,  HairE::BRAIDS, HairE::BOB,    HairE::STRAIGHT,
+                                    HairE::PLAITS, HairE::BUN,   HairE::CURLS,  HairE::DEFAULT };
+        const HeadE    hats[8] = { HeadE::NONE,   HeadE::CAP,     HeadE::HAT,      HeadE::TURBAN,
+                                   HeadE::BEANIE, HeadE::HARDHAT, HeadE::HEADSCARF, HeadE::NONE };
+        const FleetE   homes[8] = { FleetE::EUROPE,     FleetE::SOUTH_ASIA,     FleetE::AFRICA, FleetE::EAST_ASIA,
+                                    FleetE::ISLANDS,    FleetE::SOUTHEAST_ASIA, FleetE::LATIN,  FleetE::ARABIA };
+        for ( int row = 0; row < 3; ++row )
+            for ( int i = 0; i < 8; ++i )
+            {
+                Look l = lookOf( 100 + row * 8 + i, homes[( i + row ) % 8] );
+                l.m_female = row == 1;
+                l.m_full = FullE::NONE;
+                l.m_top = TopE::SHIRT;
+                l.m_bottom = BottomE::TROUSERS;
+                l.m_umbrella = false;
+                l.m_carry = CarryE::NONE;
+                l.m_child = false;
+                l.m_old = i == 7;
+                if ( l.m_old ) l.m_hair = Color{ 190, 188, 184, 255 };
+                l.m_head = row == 2 ? hats[i] : HeadE::NONE;
+                l.m_style = row == 1 ? women[i] : men[i];
+                l.m_longHair = l.m_female;
+                l.m_beard = row == 1 ? BeardE::NONE : beards[i];
+                l.m_glasses = i == 1 || i == 6 ? GlassesE::GLASSES : i == 3 ? GlassesE::SUNGLASSES : GlassesE::NONE;
+                const FigureDetailE d = row == 2 ? FigureDetailE::BAKED : FigureDetailE::NEAR;
+                items.push_back( { [l, d]( MeshBuilder &mb )
+                                   {
+                                       MeshBuilder one;
+                                       buildFigure( l, one, d );
+                                       // Cut off below the shoulders.
+                                       mb.appendPosed( one, []( Vector3 p, int, float )
+                                                       { return p.y > 1.36f ? Vector3{ p.x, p.y - 1.36f, p.z }
+                                                                            : Vector3{ p.x * 0.2f, 0.0f, p.z * 0.2f }; },
+                                                       Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                                   },
+                                   i % 2 ? 0.7f : 0.2f } );
+            }
+        return layout( items, 8, 0.5f, 0.58f );
+    }
+    if ( name == "seated" )
+    {   // Skirts and robes sitting, squatting, kneeling and riding.
+        const ActE    acts[6] = { ActE::SIT, ActE::CROSS, ActE::GROUND, ActE::SQUAT, ActE::KNEEL, ActE::RIDE };
+        const FullE   fulls[3] = { FullE::SARI, FullE::ROBE, FullE::NONE };
+        for ( int row = 0; row < 3; ++row )
+            for ( int i = 0; i < 6; ++i )
+            {
+                PersonSpec s;
+                s.m_key = static_cast<uint64_t>( row * 6 + i + 3 );
+                s.m_act = acts[i];
+                s.m_full = fulls[row];
+                s.m_female = row != 1;
+                s.m_longHair = s.m_female;
+                s.m_bottom = BottomE::MIDISKIRT;
+                s.m_topColor = row == 0 ? Color{ 196, 74, 90, 255 } : row == 1 ? Color{ 236, 232, 220, 255 } : Color{ 232, 160, 48, 255 };
+                s.m_bottomColor = row == 0 ? s.m_topColor : Color{ 60, 90, 150, 255 };
+                items.push_back( { [s]( MeshBuilder &mb ) { buildPerson( mb, s, FigureDetailE::NEAR ); }, i % 2 ? 1.2f : 0.7f } );
+            }
+        return layout( items, 6, 1.3f, 1.8f );
+    }
+    if ( name == "hitch" )
+    {   // The hitchhikers, from the front and from the side of the road.
+        for ( float yaw : { 1.5f, 0.6f } )
+            for ( const DataShape &s : dataShapes() )
+                if ( s.m_name.rfind( "HITCHHIKER", 0 ) == 0 )
+                    items.push_back( { [s]( MeshBuilder &mb ) { buildDataShape( mb, aroundPerson( s ) ); }, yaw } );
+        return layout( items, 6, 1.7f, 2.3f );
     }
     if ( name.rfind( "scenes", 0 ) == 0 )
     {   // scenes1, scenes2 ...: the people of the data shapes, thirty shapes a sheet.

@@ -29,6 +29,8 @@
 #include "Train.h"
 #include "Verge.h"
 
+#include <tuple>
+#include <map>
 #include <cstdio>
 #include <cstdlib>
 #include <cctype>
@@ -1579,6 +1581,123 @@ int main()
 
     {   // People on foot: the dress of the world, the figures, the street, the car among them.
         check( peopleErrors() == 0 && peopleOutfitCount() > 100, "data/people.txt reads without errors" );
+        check( peopleLineErrors( "style fleet:EUROPE | m | beard:0.5 glasses:0.2\n"
+                                 "outfit fleet:EUROPE | worker | 1 | m | shirt trousers vest | hardhat:1 | tool:1 | top=808080\n" ) == 0 &&
+                   peopleLineErrors( "style fleet:EUROPE | x | beard:0.5\n" ) == 1 &&
+                   peopleLineErrors( "style fleet:EUROPE | m | mullet:0.5\n" ) == 1 &&
+                   peopleLineErrors( "style fleet:EUROPE | m | beard:0.8 goatee:0.4\n" ) == 1 &&
+                   peopleLineErrors( "style fleet:EUROPE | f | bob:1.5\n" ) == 1 &&
+                   peopleLineErrors( "outfit fleet:EUROPE | astronaut | 1 | m | shirt trousers | - | - | top=808080\n" ) == 1,
+               "the new lines of data/people.txt, and their mistakes" );
+        {   // The others of a group are not copies, unless they wear a uniform.
+            auto wears = []( int copy, bool uniform, Color what )
+            {
+                PersonSpec p;
+                p.m_key = static_cast<uint64_t>( 41 + copy );
+                p.m_copy = copy;
+                p.m_uniform = uniform;
+                p.m_topColor = Color{ 232, 208, 32, 255 };
+                MeshBuilder m;
+                buildPerson( m, p, FigureDetailE::NEAR );
+                size_t n = 0;
+                for ( size_t i = 0; i + 3 < m.colors().size(); i += 4 )
+                    n += m.colors()[i] == what.r && m.colors()[i + 1] == what.g && m.colors()[i + 2] == what.b ? 1 : 0;
+                return n;
+            };
+            const Color shirt = { 232, 208, 32, 255 };
+            check( wears( 0, false, shirt ) > 20 && wears( 1, false, shirt ) == 0 && wears( 2, false, shirt ) == 0 &&
+                       wears( 1, true, shirt ) > 20 && wears( 2, true, shirt ) > 20,
+                   "copies wear their own colours, a uniform stays" );
+        }
+        {   // Sitting and squatting, a skirt lies over the thighs: no bare thigh stands out of it.
+            bool over = true;
+            for ( ActE act : { ActE::SIT, ActE::GROUND, ActE::SQUAT, ActE::RIDE } )
+            {
+                PersonSpec p;
+                p.m_act = act;
+                p.m_female = true;
+                p.m_bottom = BottomE::MIDISKIRT;
+                p.m_bottomColor = Color{ 10, 20, 250, 255 };
+                p.m_skin = Color{ 201, 150, 101, 255 };
+                MeshBuilder m;
+                buildPerson( m, p, FigureDetailE::NEAR );
+                auto is = [&]( size_t v, Color c )
+                { return m.colors()[v * 4] == c.r && m.colors()[v * 4 + 1] == c.g && m.colors()[v * 4 + 2] == c.b; };
+                // How far forward the cloth reaches, and the highest cloth and skin over the middle of the lap.
+                float front = 0.0f, hips = 0.0f, cloth = -1.0f, skin = -1.0f;
+                for ( size_t v = 0; v < m.vertexCount(); ++v )
+                {
+                    if ( !is( v, p.m_bottomColor ) ) continue;
+                    front = std::max( front, m.positions()[v * 3 + 2] );
+                    hips = std::max( hips, m.positions()[v * 3 + 1] );
+                }
+                for ( size_t v = 0; v < m.vertexCount(); ++v )
+                {
+                    const float x = m.positions()[v * 3], y = m.positions()[v * 3 + 1], z = m.positions()[v * 3 + 2];
+                    if ( std::abs( x ) > 0.13f || z < 0.14f || z > 0.3f || y > hips + 0.05f ) continue;
+                    if ( is( v, p.m_bottomColor ) ) cloth = std::max( cloth, y );
+                    if ( is( v, p.m_skin ) ) skin = std::max( skin, y );
+                }
+                std::printf( "      skirt %s: reaches %.2f m forward, over the lap %.2f, skin %.2f\n",
+                             ActNames[static_cast<size_t>( act )], front, cloth, skin );
+                over = over && front > 0.28f && cloth > skin;
+            }
+            {   // Cross-legged: from above, nothing of the skin lies over the cloth between the knees.
+                PersonSpec p;
+                p.m_act = ActE::CROSS;
+                p.m_female = true;
+                p.m_bottom = BottomE::MIDISKIRT;
+                p.m_bottomColor = Color{ 10, 20, 250, 255 };
+                p.m_skin = Color{ 201, 150, 101, 255 };
+                MeshBuilder m;
+                buildPerson( m, p, FigureDetailE::NEAR );
+                // Points over the lap: the highest triangle above each must be the cloth.
+                int bare = 0, covered = 0;
+                for ( float x = -0.2f; x <= 0.201f; x += 0.04f )
+                    for ( float z = 0.16f; z <= 0.301f; z += 0.035f )
+                    {
+                        float high = -1.0f;
+                        bool  cloth = false;
+                        for ( size_t t = 0; t + 2 < m.vertexCount(); t += 3 )
+                        {
+                            const float *a = &m.positions()[t * 3], *b = a + 3, *c = a + 6;
+                            const float  d = ( b[2] - c[2] ) * ( a[0] - c[0] ) + ( c[0] - b[0] ) * ( a[2] - c[2] );
+                            if ( std::abs( d ) < 1e-9f ) continue;
+                            const float u = ( ( b[2] - c[2] ) * ( x - c[0] ) + ( c[0] - b[0] ) * ( z - c[2] ) ) / d,
+                                        v = ( ( c[2] - a[2] ) * ( x - c[0] ) + ( a[0] - c[0] ) * ( z - c[2] ) ) / d;
+                            if ( u < 0.0f || v < 0.0f || u + v > 1.0f ) continue;
+                            const float y = u * a[1] + v * b[1] + ( 1.0f - u - v ) * c[1];
+                            if ( y > high && y < 0.45f ) high = y, cloth = m.colors()[t * 4 + 2] > m.colors()[t * 4] + 60;
+                        }
+                        if ( high < 0.0f ) continue;
+                        ( cloth ? covered : bare ) += 1;
+                    }
+                std::printf( "      skirt cross: cloth on top at %d points, something else at %d\n", covered, bare );
+                over = over && covered > 30 && bare == 0;
+            }
+            check( over, "a sitting person's skirt follows the thighs" );
+        }
+        {   // The new loads and looks stay light.
+            size_t worst = 0, sum = 0, n = 0;
+            for ( CarryE load : { CarryE::CAMERA, CarryE::TOOL, CarryE::PRAM, CarryE::DOG } )
+                for ( HairE style : { HairE::AFRO, HairE::BRAIDS, HairE::DREADS, HairE::PLAITS } )
+                {
+                    LookContext ctx;
+                    Look        look = pickLook( ctx, hash64( 99 + n ) );
+                    look.m_carry = load;
+                    look.m_style = style;
+                    look.m_beard = BeardE::FULL;
+                    look.m_glasses = GlassesE::GLASSES;
+                    look.m_head = HeadE::HARDHAT;
+                    MeshBuilder nr, baked;
+                    buildFigure( look, nr, FigureDetailE::NEAR );
+                    buildFigure( look, baked, FigureDetailE::BAKED );
+                    worst = std::max( worst, nr.triangleCount() );
+                    sum += baked.triangleCount(), ++n;
+                }
+            std::printf( "      with the heaviest loads and hair: up close max %zu, baked mean %zu\n", worst, sum / n );
+            check( worst <= 2300 && sum / n <= 700, "the new loads and hair stay within bounds" );
+        }
         bool everyday = true;
         for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f ) everyday = everyday && peopleEveryday( static_cast<FleetE>( f ) ) > 0;
         check( everyday, "every region of the world has everyday clothes" );
@@ -1634,7 +1753,7 @@ int main()
             Group groups[] = { { "player's cars", 8000 }, { "cars up close", 3700 }, { "cars parked", 1600 },
                                { "cars from afar", 600 },  { "lorries and buses", 3850 }, { "lorries from afar", 1400 },
                                { "other vehicles", 3700 }, { "other from afar", 800 },    { "figures up close", 1900 },
-                               { "figures baked", 600 },   { "figures from afar", 300 } };
+                               { "figures baked", 620 },   { "figures from afar", 300 } };
             bool wheels = true;
             for ( int car = 0; car < CarCount; ++car )
             {
@@ -1682,6 +1801,7 @@ int main()
                         groups[8 + d].add( mb.triangleCount() );
                     }
                 }
+            check( groups[9].m_sum / std::max<size_t>( 1, groups[9].m_n ) <= 480, "figures built into the scenery average at most 480 triangles" );
             bool within = true;
             for ( const Group &g : groups )
             {
@@ -1771,16 +1891,25 @@ int main()
                 std::vector<std::pair<const char *, Vector3>> points;
                 const float l = car.m_length * 0.5f, w = car.m_width;
                 const bool  two = car.m_width < 1.0f;
+                if ( two )
+                    for ( float side : { -1.0f, 1.0f } )
+                    {   // A scooter's lamps are where its model says (a little off them, so as not to start inside).
+                        points.push_back( { "scooter tail", Vector3Add( ScooterTailLamp, { 0, 0, -0.01f } ) } );
+                        points.push_back( { "scooter turn back", { side * ScooterTurnRear.x, ScooterTurnRear.y,
+                                                                   ScooterTurnRear.z - 0.04f } } );
+                        points.push_back( { "scooter turn front", { side * ScooterTurnFront.x, ScooterTurnFront.y,
+                                                                    ScooterTurnFront.z + 0.04f } } );
+                        points.push_back( { "scooter head", Vector3Add( ScooterHeadLamp, { 0, 0, 0.025f } ) } );
+                    }
                 for ( float side : { -1.0f, 1.0f } )
                 {
+                    if ( two ) break;
                     points.push_back( { "brake", { side * w * 0.32f, car.m_height, -l - 0.02f } } );
                     if ( car.m_player )
                         points.push_back( { "exhaust", { side * 0.4f, 0.35f, -l - 0.1f } } );
                     else
                     {
                         points.push_back( { "indicator back", { side * w * 0.44f, car.m_height, -l - 0.02f } } );
-                        // A scooter has no lamps out at the sides in front: the renderer's glows there hang free.
-                        if ( two ) continue;
                         points.push_back( { "indicator front", { side * w * 0.44f, car.m_height, l + 0.02f } } );
                         points.push_back( { "headlight", { side * w * 0.34f, car.m_height - 0.05f, l + 0.03f } } );
                     }
@@ -1834,6 +1963,354 @@ int main()
             check( edge == 0, "no vehicle surface has a gloss on the edge of the road's" );
             check( off == 0, "brake lights, indicators, headlights, plates and exhausts sit just outside the bodies" );
             check( police > 20 && loose == 0, "every police light bar sits on its roof" );
+        }
+        {   // Completeness: every data shape that looks like a vehicle (wheels standing on the ground across it, or a
+            // long pane of glass on a low body) is built with one of the words for real bodies. What stays boxes is
+            // listed here, each with why.
+            const std::pair<const char *, const char *> exceptions[] = {
+                { "PADDLE_STEAMER", "a boat: its round things are the paddle wheels" },
+                { "FERRIS_WHEEL", "a fairground ride" },
+                { "WHALE_SKELETON", "bones" },
+                { "CURITIBA_GREENHOUSE", "a glass house" },
+                { "SEA_STATION", "a building in the sea" },
+                { "WATER_MILL", "a water wheel" },
+                { "MURCIAN_NORIA", "a water wheel" },
+                { "WOODEN_WATERWHEELS", "water wheels" },
+                { "PERSIAN_WHEEL", "a well's water wheel" },
+                { "FISH_WHEEL", "a fishing wheel in a river" },
+                { "SHERRY_BODEGA", "a building with casks" },
+                { "SAKE_BREWERY", "a building" },
+                { "MOON_GATE_WALL", "a round gate in a wall" },
+                { "MEZCAL_PALENQUE", "a distillery with its millstone" },
+                { "YAP_STONE_MONEY", "stone discs" },
+                { "RAI_STONES", "stone discs" },
+                { "GHOST_TOWN_SALOON", "a building" },
+                { "CROP_DUSTER", "an aircraft" },
+                { "BUSH_AIRSTRIP", "an aircraft on a strip" },
+                { "LOG_DECK", "stacked logs" },
+                { "MARSH_MUDHIF", "a reed house" },
+                { "ROUNDABOUT_ART", "a sculpture of cable drums" },
+                { "FUNFAIR", "fairground rides" },
+                { "LITTER_OLD_TYRES", "old tyres lying about" },
+            };
+            size_t real = 0, loose = 0, excused = 0;
+            for ( const DataShape &shape : dataShapes() )
+            {
+                bool wheels = false, pane = false, body = false, word = false;
+                for ( const std::string &line : shape.m_lines )
+                {
+                    const std::vector<std::string> w = splitLine( line, ' ' );
+                    if ( w.empty() ) continue;
+                    auto f = [&]( size_t i ) { return i < w.size() ? std::strtof( w[i].c_str(), nullptr ) : 0.0f; };
+                    for ( const char *known : { "car", "carbody", "cabfront", "busbody", "bonnet", "scooter", "motorbike",
+                                                "bicycle", "wheel", "tyre", "hull", "trainnose" } )
+                        word = word || w[0] == known;
+                    // A rod across the shape, lying on the ground on its own radius: a wheel.
+                    if ( w[0] == "tube" && w.size() > 8 )
+                        wheels = wheels || ( std::abs( f( 1 ) - f( 4 ) ) > 0.02f && std::abs( f( 2 ) - f( 5 ) ) < 0.02f &&
+                                             std::abs( f( 3 ) - f( 6 ) ) < 0.02f && f( 7 ) >= 0.2f && f( 7 ) <= 1.3f &&
+                                             f( 2 ) <= f( 7 ) * 1.35f );
+                    if ( w[0] == "hoop" && w.size() > 7 ) wheels = wheels || ( f( 4 ) >= 0.22f && f( 2 ) <= f( 4 ) * 1.35f );
+                    if ( w[0] == "box" && w.size() > 7 && std::abs( f( 1 ) ) < 0.1f )
+                    {
+                        const bool wide = f( 4 ) >= 0.6f && f( 4 ) <= 1.35f && f( 6 ) >= 0.6f && f( 6 ) <= 6.0f;
+                        if ( w.back() == "glass" )
+                            pane = pane || ( wide && f( 2 ) > 0.8f && f( 2 ) < 2.3f );
+                        else
+                            body = body || ( wide && f( 2 ) - f( 5 ) > 0.15f && f( 2 ) - f( 5 ) < 0.7f );
+                    }
+                }
+                if ( word ) ++real;
+                if ( word || !( wheels || ( pane && body ) ) ) continue;
+                bool why = false;
+                for ( const auto &[name, reason] : exceptions ) why = why || ( shape.m_name == name && *reason );
+                if ( why )
+                    ++excused;
+                else
+                    ++loose, std::printf( "      stacked boxes: %s\n", shape.m_name.c_str() );
+            }
+            std::printf( "      %zu data shapes with real bodies, %zu excused, %zu loose\n", real, excused, loose );
+            check( loose == 0, "no vehicle of the data files is left as stacked boxes" );
+        }
+        // Whether nothing of the mesh lies on a ray from a point for a length. Both sides of a triangle are lit, so
+        // what can be seen is decided by what lies before it, not by its winding.
+        auto freeRay = []( const std::vector<float> &p, Vector3 from, Vector3 dir, float length )
+        {
+            for ( size_t u = 0; u + 2 < p.size() / 3; u += 3 )
+            {
+                const Vector3 q{ p[3 * u], p[3 * u + 1], p[3 * u + 2] };
+                const Vector3 e1 = Vector3Subtract( { p[3 * u + 3], p[3 * u + 4], p[3 * u + 5] }, q ),
+                              e2 = Vector3Subtract( { p[3 * u + 6], p[3 * u + 7], p[3 * u + 8] }, q ),
+                              h = Vector3CrossProduct( dir, e2 ), o = Vector3Subtract( from, q );
+                const float det = Vector3DotProduct( e1, h );
+                if ( std::abs( det ) < 1e-7f ) continue;
+                const float   a1 = Vector3DotProduct( o, h ) / det;
+                const Vector3 cross = Vector3CrossProduct( o, e1 );
+                const float   a2 = Vector3DotProduct( dir, cross ) / det, t = Vector3DotProduct( e2, cross ) / det;
+                if ( a1 >= 0.0f && a2 >= 0.0f && a1 + a2 <= 1.0f && t > 0.0f && t < length ) return false;
+            }
+            return true;
+        };
+        {   // Vehicle fronts and rears: every rounded lorry, bus and van has glass in front and lamps at both ends.
+            const std::pair<const char *, const char *> undriven[] = {
+                { "CHURRO_STAND", "a stand" },
+                { "STREET_FOOD_CART", "pushed by hand" },
+                { "HOT_DOG_CART", "pushed by hand" },
+                { "GELATO_CART", "pushed by hand" },
+                { "ROAD_SWEEPERS", "a sweeper's hand cart" },
+                { "AMISH_BUGGY", "drawn by a horse" },
+                { "FIAKER_CARRIAGE", "drawn by horses" },
+                { "CALESA", "drawn by a horse" },
+                { "POUSSE_POUSSE", "pulled by a man" },
+                { "ALUMINIUM_TRAILER", "a caravan" },
+                { "CAMPSITE", "a parked caravan" },
+                { "SHEPHERD_HUT_WAGON", "a hut on wheels" },
+                { "ROADSIDE_KAFE_WAGON", "a wagon that stands for good" },
+                { "PIE_CART", "a stall on wheels" },
+                { "SIDECAR_MOTORBIKE", "the body is the sidecar, the motorbike carries the lamps" },
+                { "PHILIPPINE_TRICYCLE", "the body is the sidecar, the motorbike carries the lamps" },
+                { "MOTOTAXI", "the body is the rear seat, the motorbike carries the lamps" },
+                { "STORKS_FORAGING", "the body is a farm cart standing in a field" },
+                { "TAR_KETTLE_CREW", "the body is the tar kettle on its cart" },
+                { "COG_RAILWAY_CAR", "on rails" },
+                { "CAR_TRAIN", "on rails" },
+                { "MOUNTAIN_TOY_TRAIN", "on rails" },
+                { "SUGAR_TRAIN", "on rails" },
+                { "STEAM_TRAIN", "on rails" },
+                { "ELECTRIC_RAILWAY_TRAIN", "on rails" },
+            };
+            // These are open in front: lamps, no windscreen.
+            const std::pair<const char *, const char *> open[] = {
+                { "ELECTRIC_TRICYCLE", "open" },  { "COCO_TAXI", "open" },        { "KEKE_TRICYCLE", "open" },
+                { "DUNE_BUGGY", "open" },         { "FARM_QUAD_BIKE", "open" },   { "STRADDLE_TRACTOR", "open" },
+            };
+            size_t seen = 0, blind = 0;
+            for ( const DataShape &shape : dataShapes() )
+            {
+                if ( shape.m_name.rfind( "TRAIN", 0 ) == 0 ) continue;
+                bool excused = false;
+                for ( const auto &[name, reason] : undriven ) excused = excused || ( shape.m_name == name && *reason );
+                if ( excused ) continue;
+                // The body words' boxes, those that touch joined to one vehicle.
+                struct Body
+                {
+                    float       m_x0, m_x1, m_z0, m_z1;
+                    std::string m_colour;
+                };
+                std::vector<Body> bodies;
+                for ( const std::string &line : shape.m_lines )
+                {
+                    const std::vector<std::string> w = splitLine( line, ' ' );
+                    if ( w.size() < 8 || ( w[0] != "busbody" && w[0] != "cabfront" && w[0] != "bonnet" ) ) continue;
+                    auto f = [&]( size_t i ) { return std::strtof( w[i].c_str(), nullptr ); };
+                    Body next{ f( 1 ) - f( 4 ), f( 1 ) + f( 4 ), f( 3 ) - f( 6 ), f( 3 ) + f( 6 ), w[7] };
+                    for ( size_t i = 0; i < bodies.size(); )
+                    {
+                        const Body &o = bodies[i];
+                        if ( o.m_x0 < next.m_x1 && next.m_x0 < o.m_x1 && o.m_z0 < next.m_z1 + 0.35f &&
+                             next.m_z0 < o.m_z1 + 0.35f )
+                        {
+                            next = { std::min( o.m_x0, next.m_x0 ), std::max( o.m_x1, next.m_x1 ),
+                                     std::min( o.m_z0, next.m_z0 ), std::max( o.m_z1, next.m_z1 ), next.m_colour };
+                            bodies.erase( bodies.begin() + static_cast<std::ptrdiff_t>( i ) );
+                            i = 0;
+                        }
+                        else
+                            ++i;
+                    }
+                    bodies.push_back( next );
+                }
+                if ( bodies.empty() ) continue;
+                MeshBuilder m;
+                buildDataShape( m, shape, nullptr, true );
+                const std::vector<float>         &p = m.positions();
+                const std::vector<unsigned char> &c = m.colors();
+                for ( const Body &body : bodies )
+                {
+                    ++seen;
+                    const float cx = 0.5f * ( body.m_x0 + body.m_x1 );
+                    const float middle = 0.5f * ( body.m_z0 + body.m_z1 );
+                    const unsigned long hex = std::strtoul( body.m_colour.c_str(), nullptr, 16 );
+                    const int rgb[3] = { static_cast<int>( hex >> 16 & 255 ), static_cast<int>( hex >> 8 & 255 ),
+                                         static_cast<int>( hex & 255 ) };
+                    bool        glass = false, head[2] = {}, tail[2] = {};
+                    for ( const auto &[name, reason] : open ) glass = glass || ( shape.m_name == name && *reason );
+                    for ( size_t v = 0; v + 2 < p.size() / 3; v += 3 )
+                    {
+                        const float x = ( p[3 * v] + p[3 * v + 3] + p[3 * v + 6] ) / 3.0f;
+                        const float z = ( p[3 * v + 2] + p[3 * v + 5] + p[3 * v + 8] ) / 3.0f;
+                        if ( x < body.m_x0 - 0.1f || x > body.m_x1 + 0.1f ) continue;
+                        const int  r = c[4 * v], g = c[4 * v + 1], bl = c[4 * v + 2];
+                        const int  side = x > cx ? 1 : 0;
+                        const bool off = std::abs( x - cx ) > 0.15f;
+                        const Vector3 a{ p[3 * v], p[3 * v + 1], p[3 * v + 2] };
+                        const Vector3 n = Vector3Normalize( Vector3CrossProduct(
+                            Vector3Subtract( { p[3 * v + 3], p[3 * v + 4], p[3 * v + 5] }, a ),
+                            Vector3Subtract( { p[3 * v + 6], p[3 * v + 7], p[3 * v + 8] }, a ) ) );
+                        const bool own = r == rgb[0] && g == rgb[1] && bl == rgb[2];
+                        const float y = ( p[3 * v + 1] + p[3 * v + 4] + p[3 * v + 7] ) / 3.0f;
+                        auto        seenFrom = [&]( float way )
+                        { return freeRay( p, { x, y, z + way * 0.003f }, { 0.0f, 0.0f, way }, 0.6f ); };
+                        const bool across = std::abs( n.z ) > 0.3f;
+                        if ( !glass && r < 80 && g < 100 && bl < 130 && bl > r + 8 && across && z > middle )
+                            glass = seenFrom( 1.0f );
+                        if ( off && !own && !head[side] && r >= 240 && g >= 235 && bl >= 190 && bl <= 235 && across &&
+                             z > middle )
+                            head[side] = seenFrom( 1.0f );
+                        if ( off && !own && !tail[side] && r > 180 && g < 70 && bl < 70 && std::abs( n.z ) > 0.7f &&
+                             z < middle )
+                            tail[side] = seenFrom( -1.0f );
+                    }
+                    if ( glass && head[0] && head[1] && tail[0] && tail[1] ) continue;
+                    ++blind;
+                    std::printf( "      blank: %s x %.2f z %.2f..%.2f%s%s%s\n", shape.m_name.c_str(), cx, body.m_z0,
+                                 body.m_z1, glass ? "" : " glass", head[0] && head[1] ? "" : " head",
+                                 tail[0] && tail[1] ? "" : " tail" );
+                }
+            }
+            std::printf( "      %zu rounded lorries, buses and vans, %zu blank at an end\n", seen, blind );
+            check( blind == 0, "every vehicle has a windscreen and lamps at both ends" );
+        }
+        {   // No flicker: on vehicles no two faces of different colour lie over each other closer than 5 mm, which the
+            // depth buffer (near plane 1 m, 24 bits) keeps apart out to some 280 m.
+            struct Face
+            {
+                Vector3 m_n;
+                float   m_d;
+                Vector3 m_p[3];
+                unsigned m_colour;
+            };
+            // What is left, each with why. A police car's markings are laid onto the curved body a little above it; their
+            // edges come closer than 5 mm where the body bends.
+            const std::pair<const char *, const char *> close[] = {
+                { "BAYOU_SHACK", "the shack's floor" },
+                { "SURF_VAN", "a livery laid onto a curved tail" },
+                { "YELLOW_POST_VAN", "a livery laid onto a curved tail" },
+                { "SHERUT_MINIBUS", "a livery laid onto a curved tail" },
+                { "COMBINE_HARVESTER", "the field it stands in" },
+                { "KETTUVALLAM", "the ends of a house boat's boards" },
+                { "DOLMUS", "a stripe's end at the rear face" },
+                { "FILETEADO_BUS", "stripes crossing a wheel arch" },
+                { "PAINTED_GOODS_TRUCK", "stripes crossing a wheel arch" },
+                { "CAR_RAPIDE", "stripes crossing a wheel arch" },
+                { "DIABLO_ROJO_BUS", "stripes crossing a wheel arch" },
+                { "CARIBBEAN_MINIBUS", "stripes crossing a wheel arch" },
+                { "ICE_CREAM_VAN", "stripes crossing a wheel arch" },
+                { "MUSIC_GARBAGE_TRUCK", "stripes crossing a wheel arch" },
+                { "ANGKOT", "panels crossing a wheel arch" },
+                { "BOAT_ON_TRAILER", "the trailer's frame at its wheels" },
+                { "AFRICAN_SCHOOL_BUS", "stripes crossing a wheel arch" },
+                { "AMBULANCE_AUSTRIA", "stripes crossing a wheel arch" },
+                { "AMBULANCE_RUSSIA", "stripes crossing a wheel arch" },
+                { "AMBULANCE_TURKEY", "the crescent's two discs" },
+                { "AMBULANCE_GULF", "the crescent's two discs" },
+                { "AMBULANCE_ARABIA", "the crescent's two discs" },
+                { "FIRE_ENGINE_GERMANY", "the grille behind the front stripe" },
+                { "STAND_FRUIT_TRUCK", "crates on the load" },
+            };
+            size_t fighting = 0;
+            for ( const DataShape &shape : dataShapes() )
+            {
+                bool vehicle = false;
+                for ( const std::string &line : shape.m_lines )
+                {
+                    const std::vector<std::string> w = splitLine( line, ' ' );
+                    if ( w.empty() ) continue;
+                    for ( const char *known : { "car", "carbody", "cabfront", "busbody", "bonnet", "trainnose", "hull" } )
+                        vehicle = vehicle || w[0] == known;
+                }
+                if ( !vehicle || shape.m_name.rfind( "POLICE_CAR", 0 ) == 0 ) continue;
+                bool known = false;
+                for ( const auto &[name, reason] : close ) known = known || ( shape.m_name == name && *reason );
+                if ( known ) continue;
+                MeshBuilder m;
+                buildDataShape( m, shape, nullptr, true );
+                const std::vector<float>         &p = m.positions();
+                const std::vector<unsigned char> &c = m.colors();
+                std::map<std::tuple<int, int, int>, std::vector<Face>> facing;
+                for ( size_t v = 0; v + 2 < p.size() / 3; v += 3 )
+                {
+                    Face f{};
+                    for ( int i = 0; i < 3; ++i )
+                        f.m_p[i] = { p[3 * ( v + i )], p[3 * ( v + i ) + 1], p[3 * ( v + i ) + 2] };
+                    const Vector3 n = Vector3CrossProduct( Vector3Subtract( f.m_p[1], f.m_p[0] ),
+                                                           Vector3Subtract( f.m_p[2], f.m_p[0] ) );
+                    if ( Vector3Length( n ) < 0.01f ) continue; // Slivers and specks do not show.
+                    f.m_n = Vector3Normalize( n );
+                    // One normal per plane, whichever way the triangle is wound.
+                    const float lead = std::abs( f.m_n.x ) > 0.5f ? f.m_n.x : std::abs( f.m_n.y ) > 0.5f ? f.m_n.y : f.m_n.z;
+                    if ( lead < 0.0f ) f.m_n = Vector3Negate( f.m_n );
+                    f.m_d = Vector3DotProduct( f.m_n, f.m_p[0] );
+                    f.m_colour = static_cast<unsigned>( c[4 * v] << 16 | c[4 * v + 1] << 8 | c[4 * v + 2] );
+                    facing[{ static_cast<int>( std::lround( f.m_n.x * 50.0f ) ),
+                             static_cast<int>( std::lround( f.m_n.y * 50.0f ) ),
+                             static_cast<int>( std::lround( f.m_n.z * 50.0f ) ) }]
+                        .push_back( f );
+                }
+                size_t                                              here = 0;
+                std::set<std::tuple<unsigned, unsigned, int, int>> told;
+                for ( auto &[key, faces] : facing )
+                {
+                    std::sort( faces.begin(), faces.end(),
+                               []( const Face &a, const Face &b ) { return a.m_d < b.m_d; } );
+                    for ( size_t i = 0; i < faces.size(); ++i )
+                        for ( size_t k = i + 1; k < faces.size() && faces[k].m_d - faces[i].m_d < 0.0048f; ++k )
+                        {
+                            const Face &a = faces[i], &b = faces[k];
+                            if ( a.m_colour == b.m_colour || Vector3DotProduct( a.m_n, b.m_n ) < 0.9998f ) continue;
+                            // Separating axes in the plane: the edges' normals of both.
+                            bool apart = false;
+                            for ( const Face *t : { &a, &b } )
+                                for ( int e = 0; e < 3 && !apart; ++e )
+                                {
+                                    const Vector3 axis = Vector3Normalize( Vector3CrossProduct(
+                                        a.m_n, Vector3Subtract( t->m_p[( e + 1 ) % 3], t->m_p[e] ) ) );
+                                    float lo[2] = { 1e9f, 1e9f }, hi[2] = { -1e9f, -1e9f };
+                                    for ( int q = 0; q < 3; ++q )
+                                    {
+                                        const float s[2] = { Vector3DotProduct( axis, a.m_p[q] ),
+                                                             Vector3DotProduct( axis, b.m_p[q] ) };
+                                        for ( int h = 0; h < 2; ++h )
+                                            lo[h] = std::min( lo[h], s[h] ), hi[h] = std::max( hi[h], s[h] );
+                                    }
+                                    apart = std::min( hi[0], hi[1] ) - std::max( lo[0], lo[1] ) < 0.01f;
+                                }
+                            if ( apart ) continue;
+                            // The smaller triangle is the detail; it flickers where one side of the pair lies open.
+                            auto area = []( const Face &t )
+                            {
+                                return Vector3Length( Vector3CrossProduct( Vector3Subtract( t.m_p[1], t.m_p[0] ),
+                                                                           Vector3Subtract( t.m_p[2], t.m_p[0] ) ) );
+                            };
+                            const bool    first = area( a ) <= area( b );
+                            const Face   &low = first ? a : b, &other = first ? b : a;
+                            const Vector3 at = Vector3Scale(
+                                Vector3Add( Vector3Add( low.m_p[0], low.m_p[1] ), low.m_p[2] ), 1.0f / 3.0f );
+                            float way = 0.0f;
+                            for ( const float side : { 1.0f, -1.0f } )
+                                if ( way == 0.0f && low.m_n.y * side > -0.7f &&
+                                     freeRay( p, Vector3Add( at, Vector3Scale( low.m_n, side * 0.012f ) ),
+                                              Vector3Scale( low.m_n, side ), 1.0f ) )
+                                    way = side;
+                            if ( way == 0.0f ) continue;
+                            ++here;
+                            if ( told.size() >= 24 ||
+                                 !told.insert( { low.m_colour, other.m_colour, std::get<0>( key ) + std::get<1>( key ) * 101 +
+                                                                                   std::get<2>( key ) * 10007,
+                                                 static_cast<int>( std::lround( low.m_d * 20.0f ) ) } )
+                                      .second )
+                                continue;
+                            std::printf( "      clash %s n %.2f %.2f %.2f d %.4f o %.4f at %.3f %.3f %.3f %06X %06X\n",
+                                         shape.m_name.c_str(), way * low.m_n.x, way * low.m_n.y, way * low.m_n.z,
+                                         way * low.m_d, way * other.m_d, at.x, at.y, at.z, low.m_colour, other.m_colour );
+                        }
+                }
+                if ( here == 0 ) continue;
+                ++fighting;
+                std::printf( "      flicker: %s %zu pairs\n", shape.m_name.c_str(), here );
+            }
+            std::printf( "      %zu vehicle shapes with faces over each other\n", fighting );
+            check( fighting == 0, "no two faces of a vehicle flicker" );
         }
         {   // The figures: every look builds, in a person's size.
             bool   sound = true;

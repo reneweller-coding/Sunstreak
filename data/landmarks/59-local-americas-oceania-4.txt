@@ -117,12 +117,12 @@ shape WOODEN_BUS_SAMOA
     home SAMOA, TONGA, FIJI | 0.006 2 20 | town
     # A painted wooden bus of the islands: a truck chassis with a colourful hand-built wooden body, open windows and music blaring.
     vehicle
-    box 0 1.2 3 1.1 0.7 0.8 E8E8E8
-    box 0 1.6 3.81 1.0 0.3 0.01 2A3A4A glass
-    box 0 1.8 -1 1.2 1.1 3.2 E8C02A
-    box 1.21 2.0 -1 0.01 0.4 3 2A2A2A
-    box 1.21 1.2 -1 0.01 0.15 3.2 C82A2A
-    box 1.21 0.95 -1 0.01 0.08 3.2 2A6AC8
+    cabfront 0 1.2 3 1.1 0.7 0.8 E8E8E8
+    busbody 0 1.8 -1 1.2 1.1 3.1845 E8C02A
+    taillamps 0 0.92 -4.216 0.84
+    box 1.21 2.0 -1 0.0255 0.4 3 2A2A2A
+    box 1.21 1.2 -1 0.0255 0.15 3.2 C82A2A
+    box 1.21 0.95 -1 0.0255 0.08 3.2 2A6AC8
     box 0 2.95 -1 1.25 0.05 3.3 F2F2F2
     mirrorx
     tube 0.95 0.45 2.8 1.22 0.45 2.8 0.45 10 1E1E1E

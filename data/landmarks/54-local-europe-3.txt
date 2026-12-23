@@ -63,17 +63,12 @@ shape LAKE_BATHING_JETTY
 shape SLURRY_TANKER
     home GERMANY, NETHERLANDS, DENMARK, AUSTRIA, IRELAND, BELGIUM, FRANCE:NORMANDY, FRANCE:BRITTANY, SWITZERLAND, POLAND | 0.004 4 50 | country
     # A tractor pulling a slurry tanker across the meadow: a big green tank on wheels with the spreading boom folded at its back.
-    box 0 1.2 3 0.5 0.45 0.9 3A8A3A
-    box 0 2.1 2.2 0.6 0.6 0.6 3A8A3A
-    box 0 2.25 2.81 0.5 0.4 0.01 2A3A4A glass
-    mirrorx
-    tube 0.5 0.5 3.6 0.75 0.5 3.6 0.5 10 1E1E1E
-    mirrorx
-    tube 0.6 0.9 1.9 1.0 0.9 1.9 0.9 12 1E1E1E
     tube 0 1.5 -0.5 0 1.5 -5 1.1 12 3A7A3A
+    box 0 1 -5.4 1.6 0.1 0.15 6A6A6A
+    vehicle
+    car 0 0 2.6 0 tractor 3A8A3A
     mirrorx
     tube 0.9 0.7 -3 1.3 0.7 -3 0.7 12 1E1E1E
-    box 0 1 -5.4 1.6 0.1 0.15 6A6A6A
 
 shape COVERED_MARKET_HALL
     home FRANCE, BELGIUM, LUXEMBOURG | 0.004 4 40 | town
@@ -91,8 +86,14 @@ shape STRADDLE_TRACTOR
     home FRANCE:NOUVELLE-AQUITAINE, FRANCE:GRAND EST, FRANCE:BOURGOGNE-FRANCHE-COMTE, FRANCE:OCCITANIE, FRANCE:CENTRE-VAL DE LOIRE, SWITZERLAND | 0.004 4 40 | country
     # A vineyard straddle tractor: a tall narrow machine standing on long legs over a row of vines, its cab perched high above.
     repeat 5 1.5 0 0
-    box -3 0.6 0 0.25 0.6 6 4A7A3A
-    box 0 2.4 0 0.5 0.5 1 2A6AC8
+    busbody -3 0.6 0 0.25 0.6 6 4A7A3A
+    repeat 5 1.5 0 0
+    headlamps -3 0.28 6.016 0.2
+    repeat 5 1.5 0 0
+    taillamps -3 0.45 -6.016 0.2
+    busbody 0 2.4 0 0.5 0.5 1 2A6AC8
+    headlamps 0 2.18 1.016 0.34
+    taillamps 0 1.3 -1.016 0.35
     box 0 3.1 0 0.45 0.25 0.6 2A3A4A glass
     mirrorx
     tube 0.6 2.0 0.8 0.6 0.5 0.8 0.08 4 2A6AC8
@@ -198,14 +199,14 @@ shape HIKING_SIGNPOST
 shape SHEPHERD_HUT_WAGON
     home ENGLAND, WALES, GERMANY, POLAND, FRANCE, SCOTLAND | 0.004 4 40 | country
     # An old shepherd's hut on iron wheels: a little curved corrugated roof over a wooden wagon body, steps up to its door, a stovepipe.
-    box 0 1.3 0 1 0.7 2 4A6A5A
+    busbody 0 1.3 0 1 0.7 2 4A6A5A
     tube 0 1.8 -2.05 0 1.8 2.05 1.05 12 9AA0A8
     box 1.01 1.2 0.5 0.01 0.55 0.35 3A2A1A
     box 1.01 1.4 -1 0.01 0.25 0.3 2A3A4A glass
     tube 0.4 2.6 -1.2 0.4 3.3 -1.2 0.06 4 3A3A3A
     mirror
     mirrorx
-    hoop 1.02 0.4 1.4 0.4 0.04 10 3A3A3A
+    wheel 1.02 0.4 1.4 0.4 3A3A3A
     tbox 1.6 0 0.5 0.3 0.3 1.1 0.6 0.5 0.1 0.3 8A6A48
 
 shape STRIPED_BEACH_HOUSES

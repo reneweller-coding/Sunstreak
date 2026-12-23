@@ -72,7 +72,7 @@ shape LAWN_BOWLS
     # A bowling green: a perfectly flat square of short grass, players in white rolling dark bowls towards the jack, a clubhouse with a veranda.
     box -6 0.03 0 5 0.03 6 4AAA4A
 repeat 4 0 0 3
-person -2 0 -4.5 180 stand elder top shirt F2F2F2 bottom trousers F2F2F2 hat hat F2F2F2 shoe E8E0D0
+person -2 0 -4.5 180 stand elder top shirt F2F2F2 bottom trousers F2F2F2 hat hat F2F2F2 shoe E8E0D0 uniform
     repeat 6 0.8 0 0.6
     blob -9 0.08 -1.5 0.07 0.06 0.07 2A2A3A
     blob -4 0.04 0.5 0.03 0.03 0.03 F2F2F2
@@ -95,13 +95,14 @@ person -0.8 0 0 0 hold man top tshirt C82A2A bottom shorts 3A3A4A apron E8E0D0 h
 shape PIE_CART
     home NEW ZEALAND | 0.003 1 8 | town
     # A pie cart: an old wooden caravan on a corner selling hot pies and chips late into the night, its hatch lit up.
-    box 0 1.3 0 1.1 1.0 2.4 C8E0D8
-    box 1.11 1.4 0 0.01 0.4 1.2 F2E89A lit
+    busbody 0 1.3 0 1.1 1.0 2.4 C8E0D8
+    box 1.11 1.4 0 0.0255 0.4 1.2 F2E89A lit
     hip 0 2.3 0 1.2 2.5 0.4 0.1 6A2A2A
-    box 1.4 1.0 0 0.3 0.03 1.3 8A6A48
-    mirror
-    mirrorx
-    tube 0.9 0.3 1.6 1.12 0.3 1.6 0.3 10 1E1E1E
+    box 1.4 1.0 0 0.331 0.03 1.3 8A6A48
+    wheel -1.0 0.3 1.6 0.3 2A2A2A
+    wheel 1.0 0.3 1.6 0.3 2A2A2A
+    wheel -1.0 0.3 -1.6 0.3 2A2A2A
+    wheel 1.0 0.3 -1.6 0.3 2A2A2A
 
 shape RAI_STONES
     home MICRONESIA, PALAU | 0.006 1 15 | country
@@ -350,9 +351,9 @@ shape ICE_BLOCK_TRICYCLE
     repeat 2 0 0 0.6
     box 0 0.8 0.1 0.45 0.15 0.25 E8F4FA glass
     box 0 0.97 0.4 0.5 0.02 0.7 B8A880
-    hoop 0.6 0.3 0.6 0.3 0.03 10 3A3A3A
-    hoop -0.6 0.3 0.6 0.3 0.03 10 3A3A3A
-    hoop 0 0.3 -0.7 0.3 0.03 10 3A3A3A
+    wheel 0.6 0.3 0.6 0.3 3A3A3A
+    wheel -0.6 0.3 0.6 0.3 3A3A3A
+    wheel 0 0.3 -0.7 0.3 3A3A3A
     tube 0 0.3 -0.7 0 1.0 -0.4 0.03 3 3A3A3A
 person 0.9 0 0.4 180 stoop man top tshirt E8E0D0 bottom shorts 3A3A4A hat conical E8D8A0 hand 0.45 0.98 0.3
 
@@ -374,8 +375,8 @@ shape SORBETES_CART
     box 0.41 0.7 0 0.01 0.3 0.7 E8C02A
     repeat 3 0 0 0.45
     cyl 0 1.05 -0.45 0.12 0.12 0.15 10 C8C8C8 shiny
-    hoop 0.42 0.3 -0.4 0.3 0.03 10 3A3A3A
-    hoop -0.42 0.3 -0.4 0.3 0.03 10 3A3A3A
+    wheel 0.42 0.3 -0.4 0.3 3A3A3A
+    wheel -0.42 0.3 -0.4 0.3 3A3A3A
     tube 0 0.9 0.75 0 1.1 1.3 0.03 3 8A6A48
 person 0 0 1.5 -90 push man top shirt F2F2F2 bottom trousers 4A4A5A hand 0 1.1 1.3
 
@@ -383,25 +384,25 @@ shape WHIRLING_DERVISHES
     home TURKEY, SUDAN | 0.002 2 15 | town free
     # Whirling dervishes turning on a square: tall felt hats and white skirts flared out like bells, arms raised, musicians sitting to one side.
     repeat 3 0 0 0.8
-person -2 0 -1 0 kneel man full robe 2A2A2A hat fez 8A6A48
+person -2 0 -1 0 kneel man full robe 2A2A2A hat fez 8A6A48 uniform
     part turn 0 0 -2.25 0 1 0 28
     cyl 0 0 -2.25 0.55 0.15 0.9 14 F2F2F2
-person 0 0 -2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 -2.5 hand 0.05 0.95 -2.0
+person 0 0 -2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 -2.5 hand 0.05 0.95 -2.0 uniform
     cyl 0 1.68 -2.25 0.09 0.07 0.3 8 8A6A48
     end
     part turn 0 0 -0.75 0 1 0 32
     cyl 0 0 -0.75 0.55 0.15 0.9 14 F2F2F2
-person 0 0 -0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 -1.0 hand 0.05 0.95 -0.5
+person 0 0 -0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 -1.0 hand 0.05 0.95 -0.5 uniform
     cyl 0 1.68 -0.75 0.09 0.07 0.3 8 8A6A48
     end
     part turn 0 0 0.75 0 1 0 36
     cyl 0 0 0.75 0.55 0.15 0.9 14 F2F2F2
-person 0 0 0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 0.5 hand 0.05 0.95 1.0
+person 0 0 0.75 0 stand man full longdress F2F2F2 hand 0.05 1.8 0.5 hand 0.05 0.95 1.0 uniform
     cyl 0 1.68 0.75 0.09 0.07 0.3 8 8A6A48
     end
     part turn 0 0 2.25 0 1 0 40
     cyl 0 0 2.25 0.55 0.15 0.9 14 F2F2F2
-person 0 0 2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 2.0 hand 0.05 0.95 2.5
+person 0 0 2.25 0 stand man full longdress F2F2F2 hand 0.05 1.8 2.0 hand 0.05 0.95 2.5 uniform
     cyl 0 1.68 2.25 0.09 0.07 0.3 8 8A6A48
     end
 
@@ -445,13 +446,16 @@ shape CANDONGUEIRO
     home ANGOLA | 0.004 1 8 | town
     # A candongueiro, the blue and white minibus taxi, the conductor hanging out of the sliding door calling the destination.
     vehicle
-    box 0 1.2 0 0.95 0.9 2.4 2A6AC8
-    box 0 1.65 0 0.96 0.35 2.2 F2F2F2
+    busbody 0 1.2 0 0.95 0.9 2.4 2A6AC8
+    windscreen 0 1.56 2.416 0.83 0.27 0.045
+    headlamps 0 0.58 2.416 0.646
+    taillamps 0 0.52 -2.416 0.665
     box 0 1.65 0 0.97 0.25 2.0 2A3A4A glass
     mirror
     mirrorx
     tube 0.8 0.38 1.6 0.97 0.38 1.6 0.38 10 1E1E1E
 person 1.15 0.3 0.5 0 wave man top tshirt E8C02A bottom trousers 2A3A6A skin 3A2A1E
+    box 0.958 1.65 0 0.0275 0.35 2.1 F2F2F2
 
 shape WIRE_ART_SELLERS
     home SOUTH AFRICA, ZIMBABWE, NAMIBIA, BOTSWANA, ZAMBIA | 0.003 0.5 6 | country
@@ -470,7 +474,7 @@ shape CANDOMBE_DRUMMERS
     home URUGUAY | 0.002 1 10 | town
     # Candombe drummers parading down the street: a row of men with tall barrel drums slung from their shoulders, flags waving over them.
 repeat 5 0 0 1.2
-person 0.3 0 -2.4 0 drum man top shirt F2F2F2 bottom trousers F2F2F2 skin 4A3020 hat hat C82A2A hand 0.55 1.25 -2.3 hand 0.55 1.25 -2.5
+person 0.3 0 -2.4 0 drum man top shirt F2F2F2 bottom trousers F2F2F2 skin 4A3020 hat hat C82A2A hand 0.55 1.25 -2.3 hand 0.55 1.25 -2.5 uniform
     repeat 5 0 0 1.2
     cyl 0.55 0.5 -2.4 0.16 0.18 0.75 10 C8803A
     repeat 5 0 0 1.2
@@ -482,11 +486,13 @@ shape DIABLO_ROJO_BUS
     home PANAMA | 0.003 1 8 | town
     # A diablo rojo: an old school bus painted all over with portraits, flames and slogans in wild colours, chrome exhausts and coloured lights.
     vehicle
-    box 0 1.5 0 1.2 1.2 5.5 E8C02A
-    box 1.21 1.0 -2 0.01 0.6 2.5 E83A3A
-    box 1.21 1.1 2.5 0.01 0.5 2 2A6AC8
+    busbody 0 1.5 0 1.2 1.2 5.5 E8C02A
+    taillamps 0 0.52 -5.516 0.84
+    box 1.21 1.0 -2 0.0575 0.6 2.5155 E83A3A
+    box 1.21 1.1 2.5 0.0455 0.5 2 2A6AC8
     box 1.22 2.0 0 0.01 0.25 5 2A3A4A glass
-    box 0 1.3 6 1.1 0.9 0.6 E8C02A
+    busbody 0 1.3 6 1.1 0.9 0.6 E8C02A
+    headlamps 0 0.68 6.616 0.748
     repeat 8 0 0 0.6
     blob 1.22 2.6 -2.1 0.03 0.05 0.05 E83AE8 glow
     tube -1.2 0.5 -5.5 -1.2 3 -5.5 0.08 6 C8C8C8 shiny
@@ -498,16 +504,16 @@ shape YAKI_IMO_TRUCK
     home JAPAN | 0.003 0.5 5 | town
     # A sweet potato truck: a little kei truck with a wood-fired stone oven on its bed, a red lantern and a chimney, calling out its song.
     vehicle
-    box 0 0.75 -1.2 0.7 0.5 0.6 F2F2F2
-    box 0 1.15 -1.2 0.71 0.25 0.5 2A3A4A glass
-    box 0 0.55 0.5 0.7 0.15 1.1 F2F2F2
-    box 0 1.0 0.5 0.55 0.3 0.8 3A3A3A
-    blob 0 1.35 0.5 0.45 0.1 0.7 9A9690 0.5
-    cyl 0 1.3 1.1 0.07 0.07 0.8 6 3A3A3A
-    blob 0.5 1.7 0.0 0.15 0.2 0.15 C82A2A lit
+    cabfront 0 0.75 1.2 0.7 0.5 0.6 F2F2F2
+    taillamps 0 0.47 -1.616 0.49
+    busbody 0 0.55 -0.5 0.7 0.15 1.1 F2F2F2
+    box 0 1.0 -0.5 0.55 0.3 0.8 3A3A3A
+    blob 0 1.35 -0.5 0.45 0.1 0.7 9A9690 0.5
+    cyl 0 1.3 -1.1 0.07 0.07 0.8 6 3A3A3A
+    blob 0.5 1.7 0 0.15 0.2 0.15 C82A2A lit
     mirror
     mirrorx
-    tube 0.6 0.25 1.0 0.72 0.25 1.0 0.25 10 1E1E1E
+    tube 0.6 0.25 -1 0.72 0.25 -1 0.25 10 1E1E1E
 
 shape RAMBUTAN_STALL
     home MALAYSIA, THAILAND, INDONESIA, SRI LANKA, VIETNAM, PHILIPPINES | 0.004 0.5 6 | country

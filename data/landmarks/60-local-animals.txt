@@ -12,7 +12,10 @@ shape STORKS_FORAGING
     # White storks following a tractor across the meadow: tall white birds with black wing edges and red bills, stalking the cut grass.
     repeat 5 1 0 1.5
     animal stork -2 0 -3 90 graze scale 1.25
-    box 3 0.9 3 0.45 0.4 0.8 C82A2A
+    busbody 3 0.9 3 0.45 0.4 0.8 C82A2A
+    windscreen 3 1.02 3.816 0.342 0.11 0.045
+    headlamps 3 0.78 3.816 0.306
+    taillamps 3 0.72 1.944 0.315
     tube 3.45 0.7 2.6 3.75 0.7 2.6 0.7 12 1E1E1E
     tube 2.55 0.7 2.6 2.25 0.7 2.6 0.7 12 1E1E1E
 

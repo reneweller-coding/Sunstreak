@@ -657,8 +657,21 @@ Vector3 poseVertex( const FigurePose &f, Vector3 p, int limb )
     if ( p.y < HipY )
     {
         // A skirt or a robe hangs from the hips: squeezed where they sit low.
-        const float k = f.m_drop > 0.0f ? ( hip - 0.02f ) / ( HipY - 0.06f ) : 1.0f;
-        return Vector3{ p.x, hip + ( p.y - HipY ) * k, p.z - f.m_back };
+        const float   k = f.m_drop > 0.0f ? ( hip - 0.02f ) / ( HipY - 0.06f ) : 1.0f;
+        const Vector3 hung = { p.x, hip + ( p.y - HipY ) * k, p.z - f.m_back };
+        const bool    seated = std::min( f.m_thigh[0], f.m_thigh[1] ) > 0.6f || std::min( f.m_knee[0], f.m_knee[1] ) > 1.2f;
+        // Cross-legged the cloth stays at the hips; a flat cloth lies over the knees (buildPerson).
+        if ( !seated || ( std::min( f.m_spread[0], f.m_spread[1] ) > 0.6f && std::min( f.m_knee[0], f.m_knee[1] ) > 2.5f ) )
+            return hung;
+        // Sitting, squatting, kneeling or riding the cloth follows the legs: over the lap, then down in front of the
+        // shins. Each vertex goes with the two legs' points at its height, the nearer one the more.
+        const float   w = clampf( p.x / 0.15f + 0.5f, 0.0f, 1.0f );
+        const Vector3 a = poseVertex( f, Vector3{ -0.083f, p.y, p.z }, 0 ), b = poseVertex( f, Vector3{ 0.083f, p.y, p.z }, 1 );
+        Vector3       on = Vector3Lerp( a, b, w );
+        on.x += p.x - lerpf( -0.083f, 0.083f, w );
+        Vector3 q = Vector3Lerp( hung, on, clampf( ( HipY - p.y ) / 0.14f, 0.0f, 1.0f ) );
+        q.y = std::max( q.y, 0.012f );
+        return q;
     }
     p = rotX( p, HipY, 0.0f, f.m_lean );
     p.y -= f.m_drop;
@@ -807,7 +820,10 @@ uint64_t lookKey( const Look &l )
                          static_cast<uint64_t>( l.m_full ) << 8 | static_cast<uint64_t>( l.m_extras ) << 12 |
                          static_cast<uint64_t>( l.m_head ) << 20 | static_cast<uint64_t>( l.m_female ) << 31 |
                          static_cast<uint64_t>( l.m_longHair ) << 32 | static_cast<uint64_t>( l.m_child ) << 33 |
-                         static_cast<uint64_t>( l.m_old ) << 34 | ( ( l.m_key >> 9 ) % 3 ) << 35 );
+                         static_cast<uint64_t>( l.m_old ) << 34 | ( ( l.m_key >> 9 ) % 3 ) << 35 |
+                         static_cast<uint64_t>( l.m_style ) << 37 | static_cast<uint64_t>( l.m_beard ) << 41 |
+                         static_cast<uint64_t>( l.m_glasses ) << 44 | static_cast<uint64_t>( l.m_carry ) << 46 |
+                         static_cast<uint64_t>( l.m_umbrella ) << 51 );
     for ( const Color &c : { l.m_skin, l.m_hair, l.m_topColor, l.m_bottomColor, l.m_accent, l.m_headColor, l.m_shoe } )
         k = hash64( k ^ ( static_cast<uint64_t>( c.r ) << 16 | static_cast<uint64_t>( c.g ) << 8 | c.b ) );
     return k;
@@ -3390,6 +3406,34 @@ void reach( const PersonSpec &spec, FigurePose &p )
 }
 
 /**
+ * @brief A colour for the next of a group: the hue turned on (a different one for every copy), about as dark; white,
+ *        black and grey only a shade and a tint apart.
+ * @param[in] c     the colour the line names
+ * @param[in] copy  which one of the group (1 the second)
+ * @param[in] seed  the person's number
+ * @return the colour
+ */
+Color otherColor( Color c, int copy, uint64_t seed )
+{
+    Vector3     hsv = ColorToHSV( c );
+    const float u = hashFloat( seed, 1 ), v = hashFloat( seed, 2 );
+    if ( hsv.y < 0.18f )
+    {
+        hsv.x = 360.0f * u;
+        hsv.y = hsv.y + 0.16f * v;
+        hsv.z = clampf( hsv.z * ( 0.8f + 0.28f * hashFloat( seed, 3 ) ), 0.08f, 0.96f );
+    }
+    else
+    {
+        hsv.x = std::fmod( hsv.x + 137.5f * static_cast<float>( copy ) + 24.0f * u, 360.0f );
+        hsv.z = clampf( hsv.z * ( 0.8f + 0.3f * v ), 0.1f, 0.95f );
+    }
+    Color out = ColorFromHSV( hsv.x, hsv.y, hsv.z );
+    out.a = c.a;
+    return out;
+}
+
+/**
  * @brief The look of a person of a data shape: skin and hair as the country's people have them, the rest as said.
  * @param[in] spec  the person
  * @return the look
@@ -3415,6 +3459,7 @@ Look lookOf( const PersonSpec &spec )
     l.m_head = spec.m_head;
     l.m_carry = spec.m_carry;
     l.m_umbrella = false;
+    l.m_key = hash64( spec.m_key + 0x5EEDull );
     l.m_topColor = say( spec.m_topColor, l.m_topColor );
     l.m_bottomColor = say( spec.m_bottomColor, l.m_bottomColor );
     l.m_accent = say( spec.m_accent, scaleColor( l.m_topColor, 0.72f ) );
@@ -3422,6 +3467,21 @@ Look lookOf( const PersonSpec &spec )
     l.m_shoe = say( spec.m_shoe, Color{ 46, 38, 32, 255 } );
     l.m_outfit = -1;
     l.m_traditional = false;
+    if ( l.m_full == FullE::MONK && l.m_head == HeadE::NONE ) l.m_head = HeadE::SHAVED;
+    pickStyle( ctx, hash64( spec.m_key + 0x57ull ), l );
+    // Nobody is a copy: the others of a group are a shade apart in skin and hair, and, unless they wear a uniform, in
+    // other colours than the one the line names.
+    if ( spec.m_copy > 0 )
+    {
+        l.m_skin = scaleColor( l.m_skin, 0.9f + 0.17f * hashFloat( spec.m_key, 21 ) );
+        l.m_hair = scaleColor( l.m_hair, 0.82f + 0.4f * hashFloat( spec.m_key, 22 ) );
+        if ( !spec.m_uniform )
+        {
+            l.m_topColor = otherColor( l.m_topColor, spec.m_copy, hash64( spec.m_key + 23 ) );
+            l.m_bottomColor = otherColor( l.m_bottomColor, spec.m_copy, hash64( spec.m_key + 24 ) );
+            l.m_accent = scaleColor( l.m_accent, 0.85f + 0.3f * hashFloat( spec.m_key, 25 ) );
+        }
+    }
     if ( spec.m_statue.a )
         l.m_skin = l.m_hair = l.m_topColor = l.m_bottomColor = l.m_accent = l.m_headColor = l.m_shoe = spec.m_statue;
     return l;
@@ -3442,8 +3502,12 @@ void personHands( const PersonSpec &spec, Vector3 hands[2] )
     }
 }
 
-void buildPerson( MeshBuilder &out, const PersonSpec &spec, FigureDetailE detail )
+void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail )
 {
+    // Every one has a height and a build of their own.
+    PersonSpec spec = said;
+    const float build = spec.m_statue.a ? 1.0f : 0.92f + 0.16f * hashFloat( spec.m_key, 31 );
+    if ( !spec.m_statue.a ) spec.m_scale *= 0.94f + 0.11f * hashFloat( spec.m_key, 32 );
     const Look look = lookOf( spec );
     FigurePose f = actPose( spec );
     f.m_lean += spec.m_lean;
@@ -3452,6 +3516,7 @@ void buildPerson( MeshBuilder &out, const PersonSpec &spec, FigureDetailE detail
     {
         auto move = [&]( Vector3 v, int limb, float )
         {
+            v.x *= build;
             Vector3 q = poseVertex( f, v, limb );
             if ( look.m_old && limb < 0 && v.y > ShoulderY ) q.z += 0.02f;
             return q;
@@ -3471,10 +3536,45 @@ void buildPerson( MeshBuilder &out, const PersonSpec &spec, FigureDetailE detail
         if ( more.triangleCount() )
             body.appendPosed( more, [&]( Vector3 v, int, float ) { return poseVertex( f, v, -1 ); }, spec.m_pos,
                               spec.m_yaw, spec.m_scale );
+        // Cross-legged in a skirt or a robe: the lap cloth, from the waist out over both knees.
+        const bool skirted = look.m_full != FullE::NONE || look.m_bottom == BottomE::SKIRT || look.m_bottom == BottomE::MIDISKIRT ||
+                             look.m_bottom == BottomE::LONGSKIRT || look.m_bottom == BottomE::WRAP || look.m_bottom == BottomE::KILT;
+        if ( spec.m_act == ActE::CROSS && skirted )
+        {
+            const bool    own = look.m_full == FullE::NONE || look.m_full == FullE::HANBOK || look.m_full == FullE::DIRNDL ||
+                             look.m_full == FullE::SARI;
+            const Color   c = own ? look.m_bottomColor : look.m_topColor;
+            const bool    longOne = look.m_full == FullE::NONE
+                                        ? look.m_bottom == BottomE::LONGSKIRT || look.m_bottom == BottomE::WRAP
+                                        : look.m_full != FullE::DRESS && look.m_full != FullE::SHUKA && look.m_full != FullE::DIRNDL;
+            const Vector3 l = poseVertex( f, Vector3{ -0.083f * build, KneeY, 0.0f }, 0 ),
+                          r = poseVertex( f, Vector3{ 0.083f * build, KneeY, 0.0f }, 1 );
+            const float   waist = HipY - f.m_drop + 0.11f, front = std::max( l.z, r.z ) + 0.09f, up = 0.09f;
+            const Vector3 ring[6] = { { -0.15f * build, waist, -f.m_back + 0.11f },
+                                      { 0.15f * build, waist, -f.m_back + 0.11f },
+                                      { r.x + 0.08f, r.y + up, r.z - 0.02f },
+                                      { 0.14f, r.y + 0.04f, front },
+                                      { -0.14f, l.y + 0.04f, front },
+                                      { l.x - 0.08f, l.y + up, l.z - 0.02f } };
+            const Vector3 mid = { 0.0f, std::max( l.y, r.y ) + up, 0.5f * ( front - f.m_back ) };
+            MeshBuilder   lap;
+            for ( int i = 0; i < 6; ++i )
+            {
+                const Vector3 a = ring[i], b = ring[( i + 1 ) % 6];
+                lap.tri( mid, b, a, c );
+                // Its edge hangs: a little, or to the ground where the garment is long enough to cover the shins.
+                const Vector3 ad = { a.x, longOne ? 0.012f : std::max( 0.012f, a.y - 0.08f ), a.z },
+                              bd = { b.x, longOne ? 0.012f : std::max( 0.012f, b.y - 0.08f ), b.z };
+                lap.quad( a, b, bd, ad, scaleColor( c, 0.85f ) );
+            }
+            body.appendPosed( lap, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
+        }
         if ( spec.m_act == ActE::THUMB && how != FigureDetailE::FAR )
         {
             MeshBuilder thumb;
-            thumb.box( Vector3Add( handOf( f, 0 ), Vector3{ 0.0f, 0.065f, 0.0f } ), Vector3{ 0.014f, 0.035f, 0.014f },
+            Vector3 at = handOf( f, 0 );
+            at.x *= build;
+            thumb.box( Vector3Add( at, Vector3{ 0.0f, 0.065f, 0.0f } ), Vector3{ 0.014f, 0.035f, 0.014f },
                        look.m_skin );
             body.appendPosed( thumb, []( Vector3 v, int, float ) { return v; }, spec.m_pos, spec.m_yaw, spec.m_scale );
         }

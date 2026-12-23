@@ -136,11 +136,11 @@ shape CAMEL_CART
     home INDIA:RAJASTHAN, INDIA:GUJARAT, PAKISTAN | 0.004 4 30 | country
     # A camel cart: a flat wooden bed on truck tyres, a decorated camel in a harness of tassels pulling it.
     box 0 0.8 0 0.9 0.06 1.6 8A6A48
-    mirrorx
-    tube 0.9 0.4 0 1.05 0.4 0 0.4 10 1E1E1E
     blob 0 1.0 -0.6 0.5 0.25 0.6 C8B070 0.4
     animal camel 0 0 3.2 90 walk scale 0.93 coat C89A60
     box 0 1.85 3.2 0.38 0.12 0.5 C82A6A
+    wheel -0.98 0.4 0 0.4 2A2A2A
+    wheel 0.98 0.4 0 0.4 2A2A2A
 
 shape GOAN_CHURCH
     home INDIA:GOA | 0.006 10 80
@@ -183,30 +183,21 @@ shape AMBASSADOR_CAR
     home INDIA | 0.004 3 20 | pastel
     # The Ambassador: the round-shouldered Indian saloon, a taxi in Kolkata, an official car with a red light elsewhere.
     vehicle
-    box 0 0.65 0 0.82 0.32 2.2 A
-    blob 0 1.05 -0.3 0.78 0.35 1.1 A
-    box 0 1.12 -0.3 0.79 0.2 0.95 2A3A4A glass
-    box 0 0.82 1.5 0.75 0.12 0.7 A
-    mirror
-    mirrorx
-    tube 0.72 0.33 1.4 0.88 0.33 1.4 0.33 10 1E1E1E
-    mirrorx
-    blob 0.55 0.8 2.2 0.12 0.12 0.04 F2F2DA
-    box 0 0.55 2.22 0.4 0.12 0.02 C8C8C8 shiny
+    car 0 0 0 0 classic A
 
 shape CYCLE_RICKSHAW
     home INDIA, BANGLADESH, NEPAL, PAKISTAN, MADAGASCAR | 0.005 3 20 | town
     # A cycle rickshaw: a bicycle front pulling a padded seat for two under a folding hood painted with flowers.
-    hoop 0 0.35 1.0 0.35 0.025 12 2A2A2A
     tube 0 0.35 1.0 0 1.0 0.6 0.03 3 1E1E1E
     tube 0 1.0 0.6 0 0.6 -0.2 0.03 3 1E1E1E
     box 0 0.9 0.3 0.06 0.03 0.12 1E1E1E
-    mirrorx
-    hoop 0.55 0.35 -0.5 0.35 0.025 12 2A2A2A
     box 0 0.85 -0.5 0.55 0.15 0.35 C82A6A
     box 0 1.2 -0.75 0.55 0.3 0.06 C82A6A
     blob 0 1.65 -0.6 0.6 0.4 0.4 2A8AC8
     blob 0.4 1.65 -0.3 0.02 0.12 0.12 F2C21E
+    wheel 0 0.35 1.0 0.35 2A2A2A
+    wheel -0.55 0.35 -0.5 0.35 2A2A2A
+    wheel 0.55 0.35 -0.5 0.35 2A2A2A
 
 shape BRICK_KILN
     home INDIA:PUNJAB, INDIA:UTTAR PRADESH, INDIA:BIHAR, INDIA:WEST BENGAL, INDIA:HARYANA, PAKISTAN, NEPAL, BANGLADESH | 0.005 20 120 | country
@@ -536,7 +527,7 @@ shape NOUKA_BOAT
     home BANGLADESH, INDIA:WEST BENGAL | 0.005 8 50
     # A country boat of the delta: a long wooden hull with a curved prow, a rounded bamboo hood over its middle.
     box 0 0.02 0 2.5 0.02 6 4A6A6A water
-    tbox 0 0 0 0.5 3.6 0 0.4 0 0.8 4 5A3A22
+    hull 0 0 0 0.5 3.6 0 0.4 0 0.8 4 5A3A22
     tube 0 0.4 3.9 0 1.2 4.5 0.12 4 5A3A22
     tube 0 0.4 -3.9 0 1.0 -4.4 0.12 4 5A3A22
     tube 0 1.0 -1.5 0 1.0 0.5 0.75 10 8A7048
@@ -544,7 +535,7 @@ shape NOUKA_BOAT
 shape DHONI_BOAT
     home MALDIVES, SRI LANKA, INDIA:ANDAMAN AND NICOBAR | 0.008 30 110 | water free
     # A dhoni: a Maldivian wooden boat with a high curving prow and a little canopied deck.
-    tbox 0 -0.4 0 0.9 4.5 0 0.5 0 1.3 5 F2F2EE
+    hull 0 -0.4 0 0.9 4.5 0 0.5 0 1.3 5 F2F2EE
     tube 0 0.5 4.9 0 2.6 6 0.15 4 F2F2EE
     box 1.31 0.3 0 0.01 0.08 4.8 2A6AC8
     box 0 1.6 -2 1 0.05 2 2A6AC8
