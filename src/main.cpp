@@ -61,6 +61,13 @@ int main( int argc, char **argv )
     SetTraceLogLevel( options.m_quitAfter > 0.0f ? LOG_INFO : LOG_WARNING );   // test runs report their numbers
     unsigned flags = FLAG_WINDOW_RESIZABLE;
     if ( settings.m_vsync ) flags |= FLAG_VSYNC_HINT;
+#if defined( _WIN32 )
+    // A test run stays out of the way of whoever works at the computer: no window to see, no focus taken.
+    const bool hidden = options.m_quitAfter > 0.0f && !options.m_showWindow;
+#else
+    const bool hidden = false;   // the Deck measures with its window on the screen
+#endif
+    if ( hidden ) flags |= FLAG_WINDOW_HIDDEN | FLAG_WINDOW_UNFOCUSED;
     SetConfigFlags( flags );
     int w = options.m_width ? options.m_width : settings.m_windowWidth;
     int h = options.m_height ? options.m_height : settings.m_windowHeight;
@@ -82,7 +89,13 @@ int main( int argc, char **argv )
     Image icon = LoadImageFromMemory( ".png", IconPng, static_cast<int>( sizeof( IconPng ) ) );
     if ( icon.data ) SetWindowIcon( icon );
     UnloadImage( icon );
-    if ( settings.m_display == DisplayModeE::FULLSCREEN ) ToggleBorderlessWindowed();
+    if ( settings.m_display == DisplayModeE::FULLSCREEN )
+    {
+        if ( !hidden )
+            ToggleBorderlessWindowed();
+        else if ( mw > 0 )
+            SetWindowSize( mw, mh );   // as large as the screen, but the switch itself would take the focus
+    }
     SetTargetFPS( !options.m_bench.empty() ? 0
                   : settings.m_fpsLimit    ? settings.m_fpsLimit
                                            : ( settings.m_vsync ? 0 : 240 ) );
