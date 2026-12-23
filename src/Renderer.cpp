@@ -27,6 +27,8 @@ constexpr float FarPlane = 2600.0f;      ///< far clip (m)
 constexpr int   ShadowSize = 2048;       ///< shadow map resolution
 constexpr float ShadowExtent = 160.0f;   ///< the shadow map's side (m)
 constexpr int   ShadowSlot = 10;         ///< texture unit of the shadow map
+constexpr double CarFar = 45.0;          ///< beyond this a vehicle is drawn with its far mesh
+constexpr double FigureNear = 35.0;      ///< within this a person is drawn with all of their shape
 
 /**
  * @brief A render target, optionally half-float and with depth.
@@ -516,27 +518,32 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
                 Pose p = roadPose( track, t.m_s, t.m_x, t.m_yaw );
                 p.m_pos.m_y += static_cast<double>( t.m_lift );
                 const VehicleModel &vm = in.m_models->m_traffic[t.m_model];
-                DrawMesh( t.m_down ? vm.m_bare : vm.m_mesh, m_depthMaterial, leanMatrix( t, p, origin ) );
+                DrawMesh( t.m_down ? vm.m_bare : vehicleMesh( vm, true ), m_depthMaterial, leanMatrix( t, p, origin ) );
             }
     for ( const PoliceDraw &c : in.m_police )
         if ( std::abs( c.m_s - playerS ) < ShadowExtent )
-            DrawMesh( in.m_models->m_traffic[static_cast<size_t>( c.m_model )].m_mesh, m_depthMaterial,
+            DrawMesh( vehicleMesh( in.m_models->m_traffic[static_cast<size_t>( c.m_model )], true ), m_depthMaterial,
                       poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
     for ( const CarDraw &c : in.m_cars )
         if ( c.m_alpha >= 1.0f && std::abs( c.m_s - playerS ) < ShadowExtent )
-            DrawMesh( in.m_models->m_playerCars[c.m_car][c.m_paint], m_depthMaterial,
+            DrawMesh( in.m_models->m_playerCarsFar[c.m_car][c.m_paint], m_depthMaterial,
                       poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
     if ( in.m_player )
-        DrawMesh( in.m_models->m_livery.vaoId ? in.m_models->m_livery : in.m_models->m_playerCars[in.m_car][in.m_paint],
+        DrawMesh( in.m_models->m_liveryFar.vaoId ? in.m_models->m_liveryFar
+                                                 : in.m_models->m_playerCarsFar[in.m_car][in.m_paint],
                   m_depthMaterial, poseMatrix( in.m_player->pose( track ), origin ) );
     rlEnableBackfaceCulling();
     EndMode3D();
     EndTextureMode();
 }
 
-const Mesh *Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
+const Mesh *Renderer::figureMesh( const Look &look, double dist, uint8_t ride )
 {
-    const uint64_t key = hash64( look.m_key + ( far ? 1 : 0 ) + static_cast<uint64_t>( ride ) * 0x10000ull );
+    const FigureDetailE detail = std::abs( dist ) > PedestrianFar ? FigureDetailE::FAR
+                                 : std::abs( dist ) > FigureNear  ? FigureDetailE::BAKED
+                                                                  : FigureDetailE::NEAR;
+    const uint64_t key = hash64( look.m_key + static_cast<uint64_t>( detail ) * 0x1000000ull +
+                                 static_cast<uint64_t>( ride ) * 0x10000ull );
     const auto     found = m_figures.find( key );
     if ( found != m_figures.end() ) return &found->second;
     if ( m_figureMs >= FigureBudgetMs ) return nullptr;
@@ -554,10 +561,10 @@ const Mesh *Renderer::figureMesh( const Look &look, bool far, uint8_t ride )
         buildThrownRider( mb, look, static_cast<RiderPoseE>( code / 2 ), code % 2 != 0, look.m_headColor );
     }
     else if ( ride )
-        buildRider( mb, look, ride );
+        buildRider( mb, look, ride, detail );
     else
-        buildFigure( look, mb );
-    const Mesh *made = &m_figures.emplace( key, far ? mb.simplified( 0.14f ).upload() : mb.upload() ).first->second;
+        buildFigure( look, mb, detail );
+    const Mesh *made = &m_figures.emplace( key, mb.upload() ).first->second;
     m_figureMs += ( GetTime() - began ) * 1000.0;
     return made;
 }
@@ -878,7 +885,8 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             const double rolled = std::fmod( c.m_s, 4096.0 );
             setF( s, "wheelRoll", static_cast<float>( c.m_oncoming ? 4096.0 - rolled : rolled ) + 0.001f );
             const VehicleModel &model = models.m_traffic[c.m_model];
-            DrawMesh( c.m_down ? model.m_bare : model.m_mesh, m_material, leanMatrix( c, p, origin ) );
+            DrawMesh( c.m_down ? model.m_bare : vehicleMesh( model, std::abs( c.m_s - playerS ) > CarFar ), m_material,
+                      leanMatrix( c, p, origin ) );
             setF( s, "wheelRoll", 0.0f );
             if ( c.m_siren )
             {
@@ -948,7 +956,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                 look.m_headColor = r.m_helmet;
                 look.m_key = hash64( look.m_key + r.m_helmet.r );
             }
-            const Mesh *figure = figureMesh( look, std::abs( dist ) > PedestrianFar,
+            const Mesh *figure = figureMesh( look, dist,
                                              static_cast<uint8_t>( FigureThrown + 2 * static_cast<int>( pose ) +
                                                                    ( r.m_helmeted ? 1 : 0 ) ) );
             if ( !figure ) continue;
@@ -988,7 +996,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             const double dist = w.m_s - playerS;
             if ( dist > ViewDistance || dist < -static_cast<double>( in.m_behind ) ) continue;
             const bool far = std::abs( dist ) > PedestrianFar;
-            const Mesh *figure = figureMesh( w.m_look, far, w.m_ride );
+            const Mesh *figure = figureMesh( w.m_look, dist, w.m_ride );
             if ( !figure ) continue;   // its figure is built in a later frame
             Matrix m;
             if ( w.m_state == WalkerStateE::TUMBLE || w.m_state == WalkerStateE::LIE )
@@ -1032,7 +1040,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                 const double dist = pl.m_s - playerS;
                 if ( dist > ViewDistance || dist < -static_cast<double>( in.m_behind ) ) continue;
                 const bool far = std::abs( dist ) > PedestrianFar;
-                const Mesh *figure = figureMesh( pl.m_look, far, 0 );
+                const Mesh *figure = figureMesh( pl.m_look, dist, 0 );
                 if ( !figure ) continue;   // its figure is built in a later frame
                 Pose p = roadPose( track, pl.m_s, pl.m_x, pl.m_yaw );
                 const float lift = playLift( g.m_patch, pl.m_s, pl.m_x );
@@ -1097,7 +1105,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         const Matrix        m = poseMatrix( p, origin );
         setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, c.m_s ) );
         setF( s, "wheelRoll", static_cast<float>( std::fmod( c.m_s, 4096.0 ) ) + 0.001f );
-        DrawMesh( vm.m_mesh, m_material, m );
+        DrawMesh( vehicleMesh( vm, std::abs( c.m_s - playerS ) > CarFar ), m_material, m );
         setF( s, "wheelRoll", 0.0f );
         if ( c.m_flash >= 0 )
             DrawMesh( models.m_policeFlash[static_cast<size_t>( flashMesh( vm.m_lamps, c.m_flash & 1 ) )], m_material,
@@ -1111,7 +1119,8 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         setF( s, "objectShade", 1.0f - 0.8f * inTunnel( track, c.m_s ) );
         // A rival, a local hero, a thief: its wheels turn as it rolls.
         setF( s, "wheelRoll", static_cast<float>( std::fmod( c.m_s, 4096.0 ) ) + 0.001f );
-        DrawMesh( models.m_playerCars[c.m_car][c.m_paint], m_material, poseMatrix( p, origin ) );
+        const auto &cars = std::abs( c.m_s - playerS ) > CarFar ? models.m_playerCarsFar : models.m_playerCars;
+        DrawMesh( cars[c.m_car][c.m_paint], m_material, poseMatrix( p, origin ) );
         setF( s, "wheelRoll", 0.0f );
         shadows.push_back( { p, carSpec( c.m_car ).m_width, carSpec( c.m_car ).m_length } );
     }

@@ -11,9 +11,11 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <cstdlib>
 #include <map>
 #include <string>
+#include <vector>
 
 namespace sunstreak
 {
@@ -541,22 +543,64 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
     return look;
 }
 
-void buildFigure( const Look &L, MeshBuilder &m )
+void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
 {
     const bool  f = L.m_female;
+    const int   lvl = static_cast<int>( detail );   // 0 up close, 1 baked into the world, 2 from afar
     const float shoulder = f ? 0.165f : 0.19f, hip = f ? 0.175f : 0.16f, depth = f ? 0.095f : 0.10f;
-    constexpr float HipY = 0.90f, ShoulderY = 1.41f, TopY = 1.46f;
-    const Color skin = L.m_skin, skinDark = scaleColor( L.m_skin, 0.88f );
+    const float waist = f ? hip * 0.74f : hip * 0.87f, chest = f ? shoulder * 0.93f : shoulder * 0.98f;
+    constexpr float HipY = 0.90f, KneeY = 0.43f, ShoulderY = 1.41f, ElbowY = 1.12f, TopY = 1.47f;
+    const Color skin = L.m_skin, skinDark = scaleColor( L.m_skin, 0.86f );
     const Color top = L.m_topColor, bot = L.m_bottomColor, acc = L.m_accent, white = { 232, 230, 222, 255 };
     auto        V = []( float x, float y, float z ) { return Vector3{ x, y, z }; };
-    auto        box = [&]( float x, float y, float z, float hx, float hy, float hz, Color c )
-    { m.box( V( x, y, z ), V( hx, hy, hz ), c ); };
-    auto taper = [&]( Vector3 b, float hbx, float hbz, Vector3 t, float htx, float htz, Color c )
-    { m.taperedBox( b, Vector2{ hbx, hbz }, t, Vector2{ htx, htz }, c ); };
-    auto cyl = [&]( float x, float y, float z, float rb, float rt, float h, int n, Color c )
-    { m.cylinder( V( x, y, z ), rb, rt, h, n, c ); };
-    auto blob = [&]( float x, float y, float z, float rx, float ry, float rz, Color c, unsigned seed )
-    { m.blob( V( x, y, z ), V( rx, ry, rz ), c, seed, 0.1f ); };
+    // A level ring of a round shape: height, half width, half depth, how far forward its middle lies.
+    struct Ring
+    {
+        float m_y, m_rx, m_rz, m_z;
+    };
+    // A round shape through such rings, coarser the farther it is seen from; square < 1 flattens its front and flanks.
+    auto lathe = [&]( std::vector<Ring> rs, float x, Color c, int sides, bool caps = true, float square = 1.0f )
+    {
+        const int n = lvl == 0 ? sides : lvl == 1 ? std::max( 4, ( sides + 1 ) / 2 ) : std::max( 3, sides / 3 );
+        if ( lvl > 0 && rs.size() > 3 )
+        {
+            std::vector<Ring> fewer{ rs.front() };
+            if ( lvl == 1 )
+                for ( size_t i = 2; i + 1 < rs.size(); i += 2 ) fewer.push_back( rs[i] );
+            else
+                fewer.push_back( rs[rs.size() / 2] );
+            fewer.push_back( rs.back() );
+            rs = std::move( fewer );
+        }
+        std::vector<std::vector<Vector3>> rings;
+        for ( const Ring &r : rs )
+        {
+            std::vector<Vector3> ring;
+            for ( int i = 0; i < n; ++i )
+            {
+                const float a = Tau * ( static_cast<float>( i ) + 0.5f ) / static_cast<float>( n );
+                const float cs = std::cos( a ), sn = std::sin( a );
+                ring.push_back( V( x + r.m_rx * std::copysign( std::pow( std::abs( cs ), square ), cs ), r.m_y,
+                                   r.m_z + r.m_rz * std::copysign( std::pow( std::abs( sn ), square ), sn ) ) );
+            }
+            rings.push_back( std::move( ring ) );
+        }
+        m.loft( rings, c, {}, 62.0f, caps );
+    };
+    // A ball, an ellipsoid, a box with round edges, a rod: each as fine as the distance asks.
+    auto ball = [&]( float x, float y, float z, float rx, float ry, float rz, Color c )
+    { m.ball( V( x, y, z ), V( rx, ry, rz ), c, lvl == 0 ? 1 : 0 ); };
+    auto box = [&]( float x, float y, float z, float hx, float hy, float hz, Color c )
+    {
+        if ( lvl == 0 )
+            m.roundBox( V( x, y, z ), V( hx, hy, hz ), std::min( { hx, hy, hz } ) * 0.8f, c );
+        else
+            m.box( V( x, y, z ), V( hx, hy, hz ), c );
+    };
+    auto rod = [&]( Vector3 a, Vector3 b, float ra, float rb, Color c )
+    { m.limb( a, b, ra, rb, lvl == 0 ? 8 : lvl == 1 ? 4 : 3, c, {}, lvl == 0 ? 1 : 0 ); };
+    // A flat piece of cloth or a mark between four points.
+    auto cloth = [&]( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col ) { m.quad( a, b, c, d, col ); };
 
     // What the garments cover: the hem of the skirt-like lower garment, how far it flares, the sleeves.
     float hem = 0.0f, hemR = 0.0f;
@@ -596,7 +640,7 @@ void buildFigure( const Look &L, MeshBuilder &m )
     }
     longHem = hem > 0.0f && hem < 0.25f;
 
-    // The legs: coloured by what covers them, shoes at the foot, swinging about the hip.
+    // The legs: thigh, knee, calf and ankle, coloured by what covers them, round shoes, swinging about the hip.
     Color legUp = skin, legLow = skin;
     if ( longHem )
         legUp = legLow = lower;
@@ -608,214 +652,456 @@ void buildFigure( const Look &L, MeshBuilder &m )
         legUp = bot, legLow = skin;
     else
         legUp = legLow = bot;
+    const float loose = legLow.r == bot.r && legLow.g == bot.g && legLow.b == bot.b ? 0.008f : 0.0f;
     for ( int side = 0; side < 2; ++side )
     {
-        const float sx = side == 0 ? -1.0f : 1.0f, x = sx * 0.085f;
+        const float  sx = side == 0 ? -1.0f : 1.0f, x = sx * 0.083f;
         const size_t first = m.vertexCount();
-        taper( V( x, 0.42f, 0.0f ), 0.052f, 0.056f, V( x, HipY + 0.02f, 0.0f ), 0.075f, 0.082f, legUp );
-        taper( V( x, 0.08f, 0.0f ), 0.046f, 0.05f, V( x, 0.44f, 0.0f ), 0.054f, 0.058f, legLow );
-        box( x, 0.045f, 0.03f, 0.052f, 0.045f, 0.11f, L.m_shoe );
+        if ( lvl == 2 )
+        {
+            rod( V( x, HipY, 0 ), V( x, KneeY, 0 ), 0.088f, 0.063f, legUp );
+            rod( V( x, KneeY, 0 ), V( x, 0.02f, 0.01f ), 0.063f, 0.054f, legLow );
+        }
+        else
+        {
+            if ( lvl == 0 )
+            {
+                lathe( { { KneeY, 0.051f + loose, 0.054f + loose, 0.0f },
+                         { 0.56f, 0.057f + loose, 0.062f + loose, 0.0f },
+                         { 0.74f, 0.069f, 0.076f, -0.003f },
+                         { HipY + 0.02f, 0.077f, 0.083f, -0.005f } },
+                       x, legUp, 8 );
+                lathe( { { 0.075f, 0.037f + loose, 0.04f + loose, 0.0f },
+                         { 0.2f, 0.043f + loose, 0.046f + loose, -0.004f },
+                         { 0.32f, 0.056f + loose, 0.062f + loose, -0.01f },
+                         { KneeY, 0.051f + loose, 0.054f + loose, 0.0f } },
+                       x, legLow, 8 );
+                m.roundBox( V( x, 0.042f, 0.032f ), V( 0.052f, 0.042f, 0.112f ), 0.036f, L.m_shoe );
+            }
+            else
+            {
+                lathe( { { KneeY, 0.052f, 0.056f, 0.0f }, { HipY + 0.02f, 0.077f, 0.083f, 0.0f } }, x, legUp, 7, false );
+                lathe( { { 0.07f, 0.042f, 0.046f, 0.0f }, { KneeY, 0.052f, 0.056f, 0.0f } }, x, legLow, 7, false );
+                box( x, 0.042f, 0.032f, 0.05f, 0.042f, 0.11f, L.m_shoe );
+            }
+        }
         m.tagLimb( first, longHem ? 4 + side : side, HipY );
     }
 
-    // The torso and what hangs from it.
-    const bool wideTop = L.m_top == TopE::JACKET || L.m_top == TopE::COAT || L.m_extras & ExtraVest;
-    const float fat = wideTop ? 0.018f : 0.0f;
+    // The torso, its outline at a height: half width and half depth.
+    const bool  wideTop = L.m_top == TopE::JACKET || L.m_top == TopE::COAT || L.m_extras & ExtraVest;
+    const float fat = wideTop ? 0.016f : 0.0f;
+    const Ring  trunk[6] = { { HipY - 0.04f, hip * 0.88f, depth * 0.9f, 0 },
+                             { 0.95f, hip + fat, depth * 1.05f + fat, -0.005f },
+                             { 1.08f, waist + fat, depth * 0.88f + fat, 0 },
+                             { 1.26f, chest + fat, depth * ( f ? 1.14f : 1.05f ) + fat, f ? 0.01f : 0.004f },
+                             { 1.38f, shoulder * 1.08f + fat, depth * 0.92f + fat, 0 },
+                             { TopY, shoulder * 0.62f + fat, depth * 0.62f + fat, 0 } };
+    auto trunkAt = [&]( float y )
+    {
+        int i = 0;
+        while ( i < 4 && y > trunk[i + 1].m_y ) ++i;
+        const float t = clampf( ( y - trunk[i].m_y ) / ( trunk[i + 1].m_y - trunk[i].m_y ), 0.0f, 1.0f );
+        return Ring{ y, lerpf( trunk[i].m_rx, trunk[i + 1].m_rx, t ), lerpf( trunk[i].m_rz, trunk[i + 1].m_rz, t ),
+                     lerpf( trunk[i].m_z, trunk[i + 1].m_z, t ) };
+    };
+    // A piece of the torso between two heights, standing off it by grow.
+    auto torso = [&]( float y0, float y1, Color c, float grow )
+    {
+        std::vector<Ring> rs{ trunkAt( y0 ) };
+        for ( const Ring &r : trunk )
+            if ( r.m_y > y0 + 0.02f && r.m_y < y1 - 0.02f ) rs.push_back( r );
+        rs.push_back( trunkAt( y1 ) );
+        for ( Ring &r : rs ) r.m_rx += grow, r.m_rz += grow;
+        lathe( rs, 0.0f, c, 12, true, 0.82f );
+    };
+    // The front (+1) or back (-1) of the torso at a height.
+    auto face = [&]( float y, float way, float lift )
+    {
+        const Ring r = trunkAt( y );
+        return r.m_z + way * ( r.m_rz * ( lvl == 0 ? 1.0f : 0.95f ) + lift );
+    };
+    // A skirt, a robe or a coat's tails: from a hem up to a waist, flaring downward.
+    auto skirtR = [&]( float y, float y0, float r0, float y1, float r1 )
+    {
+        const float t = clampf( ( y - y0 ) / std::max( 0.01f, y1 - y0 ), 0.0f, 1.0f );
+        return lerpf( r0, r1, t ) - ( r0 - r1 ) * 0.22f * std::sin( PI * t );
+    };
+    auto skirt = [&]( float y0, float r0, float y1, float r1, Color c )
+    {
+        std::vector<Ring> rs;
+        for ( float t : { 0.0f, 0.3f, 0.65f, 1.0f } )
+        {
+            const float y = lerpf( y0, y1, t ), r = skirtR( y, y0, r0, y1, r1 );
+            rs.push_back( { y, r, r * lerpf( 0.88f, 0.72f, t ), 0.0f } );
+        }
+        lathe( rs, 0.0f, c, 14, false );
+    };
+    // A band of cloth round (part of) a skirt's front: an apron, a sash, a stripe. Angles from straight ahead.
+    auto wrapBand = [&]( float y0, float r0, float y1, float r1, float zk, float from, float to, Color c )
+    {
+        const int n = lvl == 0 ? std::max( 3, static_cast<int>( ( to - from ) * 2.5f ) ) : lvl == 1 ? 3 : 1;
+        auto      p = [&]( int i, float y, float r )
+        {
+            const float a = lerpf( from, to, static_cast<float>( i ) / static_cast<float>( n ) );
+            return V( std::sin( a ) * r, y, std::cos( a ) * r * zk );
+        };
+        const size_t first = m.vertexCount();
+        for ( int i = 0; i < n; ++i ) cloth( p( i, y0, r0 ), p( i + 1, y0, r0 ), p( i + 1, y1, r1 ), p( i, y1, r1 ), c );
+        m.smoothNormals( first, 50.0f );
+    };
+
+    const bool trousers = L.m_full == FullE::NONE && ( L.m_bottom == BottomE::TROUSERS || L.m_bottom == BottomE::SHORTS ) &&
+                          L.m_top != TopE::COAT && L.m_top != TopE::TUNIC;
+    const size_t body = m.vertexCount();
     if ( L.m_full == FullE::HANBOK )
     {
-        taper( V( 0, 1.10f, 0 ), hip * 0.9f, depth, V( 0, TopY, 0 ), shoulder, depth * 0.95f, upper );
-        cyl( 0, hem, 0, hemR, 0.13f, 1.20f - hem, 10, lower );
-        box( 0, 1.18f, depth + 0.012f, 0.025f, 0.12f, 0.006f, acc );
+        torso( 1.10f, TopY, upper, 0.0f );
+        skirt( hem, hemR, 1.20f, 0.13f, lower );
+        cloth( V( -0.028f, 1.06f, depth + 0.045f ), V( 0.028f, 1.06f, depth + 0.045f ), V( 0.018f, 1.30f, face( 1.30f, 1, 0.008f ) ),
+               V( -0.018f, 1.30f, face( 1.30f, 1, 0.008f ) ), acc );
     }
     else if ( L.m_full == FullE::DIRNDL )
     {
-        taper( V( 0, HipY, 0 ), hip, depth, V( 0, TopY, 0 ), shoulder, depth * 0.95f, white );
-        taper( V( 0, 1.0f, 0 ), hip * 0.95f + 0.01f, depth + 0.01f, V( 0, 1.30f, 0 ), shoulder * 0.8f, depth + 0.012f, upper );
-        cyl( 0, hem, 0, hemR, hip * 0.95f, 1.0f - hem, 10, lower );
-        box( 0, 0.70f, depth + 0.13f, hip * 0.9f, 0.31f, 0.012f, acc );   // the apron
+        torso( HipY - 0.04f, TopY, white, -0.004f );
+        torso( 0.98f, 1.30f, upper, 0.006f );
+        skirt( hem, hemR, 1.0f, waist + 0.012f, lower );
+        // The apron, down the front of the skirt.
+        wrapBand( 0.40f, skirtR( 0.40f, hem, hemR, 1.0f, waist ) + 0.012f, 0.68f, skirtR( 0.68f, hem, hemR, 1.0f, waist ) + 0.012f,
+                  0.86f, -0.85f, 0.85f, acc );
+        wrapBand( 0.68f, skirtR( 0.68f, hem, hemR, 1.0f, waist ) + 0.012f, 1.0f, waist + 0.026f, 0.8f, -0.85f, 0.85f, acc );
+    }
+    else if ( L.m_full == FullE::SARI )
+    {
+        // The blouse is short: the middle shows between it and the wrap.
+        torso( HipY - 0.04f, 1.07f, lower, 0.004f );
+        torso( 1.07f, 1.30f, skin, -0.006f );
+        torso( 1.30f, TopY, upper, 0.0f );
+    }
+    else if ( trousers && lvl < 2 )
+    {
+        torso( HipY - 0.04f, 1.0f, bot, -0.003f );
+        torso( 1.0f, TopY, upper, 0.0f );
+        if ( lvl == 0 ) torso( 0.985f, 1.015f, scaleColor( bot, 0.6f ), 0.004f );   // the belt
     }
     else
-    {
-        taper( V( 0, HipY - 0.02f, 0 ), hip * 1.02f + fat, depth * 1.05f + fat, V( 0, TopY, 0 ), shoulder + fat,
-               depth * 0.95f + fat, upper );
-        if ( L.m_full == FullE::SARI )
-        {
-            // The blouse is short: the middle shows between it and the wrap.
-            taper( V( 0, 1.06f, 0 ), hip * 0.97f, depth * 0.98f, V( 0, 1.32f, 0 ), shoulder * 0.97f, depth * 0.98f, skin );
-            taper( V( 0, 1.30f, 0 ), shoulder * 0.99f, depth * 1.0f, V( 0, TopY, 0 ), shoulder + 0.003f, depth * 0.96f, upper );
-        }
-    }
+        torso( HipY - 0.04f, TopY, upper, 0.0f );
+    m.smoothNormals( body, 55.0f );
     if ( hem > 0.0f && L.m_full != FullE::HANBOK && L.m_full != FullE::DIRNDL )
     {
-        const float cut = L.m_full == FullE::SHUKA ? 1.34f : 0.98f;
-        cyl( 0, hem, 0, hemR, hip * 1.0f, cut - hem, 10, lower );
+        const float cut = L.m_full == FullE::SHUKA ? 1.34f : 1.0f;
+        skirt( hem, hemR, cut, L.m_full == FullE::SHUKA ? shoulder : hip + 0.008f, lower );
     }
     // A coat or a tunic over trousers hangs to the knee or the thigh.
     if ( L.m_full == FullE::NONE && ( L.m_top == TopE::COAT || L.m_top == TopE::TUNIC ) &&
          ( L.m_bottom == BottomE::TROUSERS || L.m_bottom == BottomE::SHORTS || L.m_bottom == BottomE::WRAP ) )
     {
         const float h = L.m_top == TopE::COAT ? 0.50f : 0.62f;
-        cyl( 0, h, 0, L.m_top == TopE::COAT ? 0.23f : 0.2f, hip * 1.0f, 0.98f - h, 10, top );
+        skirt( h, L.m_top == TopE::COAT ? 0.23f : 0.2f, 1.02f, waist + fat + 0.006f, top );
     }
     if ( L.m_full == FullE::NONE && L.m_top == TopE::PONCHO )
     {
-        cyl( 0, 0.74f, 0, 0.36f, 0.15f, 0.74f, 8, top );
-        box( 0, 1.40f, 0, 0.05f, 0.04f, 0.05f, skin );
+        lathe( { { 0.74f, 0.37f, 0.27f, 0 }, { 0.98f, 0.31f, 0.21f, 0 }, { 1.26f, 0.25f, 0.16f, 0 }, { 1.42f, 0.18f, 0.12f, 0 },
+                 { 1.48f, 0.065f, 0.06f, 0 } },
+               0.0f, top, 16, false );
         // A band of the other colour round its hem.
-        cyl( 0, 0.74f, 0, 0.36f, 0.355f, 0.05f, 8, acc );
+        lathe( { { 0.75f, 0.375f, 0.275f, 0 }, { 0.82f, 0.36f, 0.258f, 0 } }, 0.0f, acc, 16, false );
     }
     if ( L.m_bottom == BottomE::KILT && L.m_full == FullE::NONE )
     {
-        for ( float h : { 0.58f, 0.68f, 0.78f } ) cyl( 0, h, 0, 0.215f + ( 0.78f - h ) * 0.1f, 0.2f, 0.035f, 10, scaleColor( acc, 0.7f ) );
-        box( 0, 0.74f, hemR * 0.6f, 0.05f, 0.07f, 0.02f, Color{ 60, 50, 40, 255 } );   // the sporran
+        if ( lvl < 2 )
+            for ( float h : { 0.58f, 0.68f, 0.78f } )
+                wrapBand( h, skirtR( h, hem, hemR, 1.0f, hip ) + 0.006f, h + 0.03f, skirtR( h + 0.03f, hem, hemR, 1.0f, hip ) + 0.006f,
+                          0.84f, -PI, PI, scaleColor( acc, 0.7f ) );
+        box( 0, 0.75f, hemR * 0.82f, 0.05f, 0.07f, 0.022f, Color{ 60, 50, 40, 255 } );   // the sporran
     }
-    if ( L.m_bottom == BottomE::WRAP && L.m_full == FullE::NONE )
-        box( 0.04f, 0.98f, hip + 0.02f, 0.05f, 0.05f, 0.02f, scaleColor( bot, 0.8f ) );   // the knot
+    if ( L.m_bottom == BottomE::WRAP && L.m_full == FullE::NONE ) ball( 0.05f, 0.99f, depth + 0.028f, 0.05f, 0.04f, 0.028f, scaleColor( bot, 0.8f ) );   // the knot
     if ( L.m_full == FullE::KIMONO || ( L.m_extras & ExtraSash ) )
     {
         const float h = L.m_full == FullE::KIMONO ? 0.2f : 0.07f;
-        cyl( 0, 0.97f, 0, hip + 0.035f, hip + 0.035f, h, 10, acc );
-        if ( L.m_full == FullE::KIMONO ) box( 0, 1.06f, -hip - 0.05f, 0.1f, 0.1f, 0.035f, acc );   // the bow
+        torso( 0.97f, 0.97f + h, acc, 0.028f );
+        if ( L.m_full == FullE::KIMONO ) box( 0, 1.07f, -depth - 0.065f, 0.11f, 0.095f, 0.038f, acc );   // the bow
     }
     if ( L.m_extras & ExtraApron )
-        box( 0, 0.66f, depth + 0.07f, hip * 0.9f, 0.3f, 0.012f, acc );
-    if ( L.m_extras & ExtraBraces )
-        for ( float sx : { -1.0f, 1.0f } )
-        {
-            box( sx * 0.075f, 1.20f, depth + 0.012f, 0.018f, 0.27f, 0.006f, acc );
-            box( sx * 0.075f, 1.20f, -depth - 0.012f, 0.018f, 0.27f, 0.006f, acc );
-        }
-    if ( L.m_extras & ExtraVest )
-        taper( V( 0, 1.0f, 0 ), hip * 1.02f + 0.03f, depth * 1.05f + 0.03f, V( 0, 1.42f, 0 ), shoulder + 0.03f,
-               depth * 0.95f + 0.03f, acc );
-    if ( L.m_extras & ExtraShawl )
-        cyl( 0, 1.22f, 0, shoulder + 0.07f, shoulder - 0.03f, 0.24f, 8, acc );
-    if ( L.m_extras & ExtraScarf ) cyl( 0, 1.43f, 0, 0.1f, 0.095f, 0.08f, 8, acc );
-    if ( L.m_full == FullE::SARI )
     {
-        // The end of the cloth over the left shoulder, across the chest and down the back.
-        m.tube( V( -0.14f, 1.47f, 0.0f ), V( 0.10f, 1.00f, depth + 0.045f ), 0.04f, 4, bot );
-        box( -0.12f, 1.12f, -depth - 0.02f, 0.075f, 0.36f, 0.012f, bot );
+        const float z = hem > 0.0f ? skirtR( 0.7f, hem, hemR, 1.0f, hip ) * 0.82f : depth + 0.05f;
+        wrapBand( 0.38f, z / 0.82f + 0.025f, 0.98f, hip + 0.02f, 0.82f, -0.8f, 0.8f, acc );
     }
+    if ( L.m_extras & ExtraBraces && lvl < 2 )
+        for ( float sx : { -1.0f, 1.0f } )
+            for ( float way : { -1.0f, 1.0f } )
+                for ( float y = 0.98f; y < 1.4f; y += 0.14f )
+                    cloth( V( sx * 0.058f, y, face( y, way, 0.007f ) ), V( sx * 0.092f, y, face( y, way, 0.007f ) ),
+                           V( sx * 0.092f, y + 0.14f, face( y + 0.14f, way, 0.007f ) ),
+                           V( sx * 0.058f, y + 0.14f, face( y + 0.14f, way, 0.007f ) ), acc );
+    if ( L.m_extras & ExtraVest )
+    {
+        // Open down the front: the shirt shows between its halves.
+        torso( 1.0f, 1.42f, acc, 0.016f );
+        cloth( V( -0.028f, 1.0f, face( 1.0f, 1, 0.022f ) ), V( 0.028f, 1.0f, face( 1.0f, 1, 0.022f ) ),
+               V( 0.045f, 1.26f, face( 1.26f, 1, 0.024f ) ), V( -0.045f, 1.26f, face( 1.26f, 1, 0.024f ) ), upper );
+        cloth( V( -0.045f, 1.26f, face( 1.26f, 1, 0.024f ) ), V( 0.045f, 1.26f, face( 1.26f, 1, 0.024f ) ),
+               V( 0.06f, 1.42f, face( 1.42f, 1, 0.022f ) ), V( -0.06f, 1.42f, face( 1.42f, 1, 0.022f ) ), upper );
+    }
+    if ( L.m_extras & ExtraShawl )
+        lathe( { { 1.22f, shoulder + 0.085f, depth + 0.075f, 0 }, { 1.36f, shoulder + 0.055f, depth + 0.05f, 0 },
+                 { 1.47f, 0.09f, 0.08f, 0 } },
+               0.0f, acc, 14, false );
+    if ( L.m_extras & ExtraScarf )
+    {
+        lathe( { { 1.43f, 0.07f, 0.07f, 0 }, { 1.47f, 0.088f, 0.085f, 0 }, { 1.52f, 0.062f, 0.062f, 0 } }, 0.0f, acc, 10, false );
+        box( 0.04f, 1.33f, face( 1.33f, 1, 0.022f ), 0.032f, 0.1f, 0.012f, acc );
+    }
+    // A cloth from one shoulder across the chest to the other hip.
+    auto drape = [&]( Color c, float wide, float low, float lift )
+    {
+        const int    n = lvl == 0 ? 6 : lvl == 1 ? 2 : 1;
+        const size_t first = m.vertexCount();
+        for ( float way : { -1.0f, 1.0f } )
+            for ( int i = 0; i < n; ++i )
+            {
+                auto p = [&]( int k, float e )
+                {
+                    const float t = static_cast<float>( k ) / static_cast<float>( n );
+                    const float y = lerpf( TopY - 0.015f, low, t ), x = lerpf( -0.11f, 0.08f, t ) + e * wide;
+                    return V( x, y, face( y, way, lift ) );
+                };
+                cloth( p( i, -0.5f ), p( i, 0.5f ), p( i + 1, 0.5f ), p( i + 1, -0.5f ), c );
+            }
+        m.smoothNormals( first, 50.0f );
+    };
+    if ( L.m_full == FullE::SARI ) drape( bot, 0.1f, 1.0f, 0.014f );   // the end of the cloth over the left shoulder
     if ( L.m_full == FullE::SHUKA )
     {
-        // A second cloth knotted on one shoulder, a bead collar.
-        blob( 0.15f, 1.42f, 0.0f, 0.07f, 0.06f, 0.07f, acc, 5 );
-        cyl( 0, 1.40f, 0, 0.14f, 0.12f, 0.03f, 8, Color{ 200, 80, 60, 255 } );
-        for ( float h : { 0.55f, 0.88f, 1.2f } ) cyl( 0, h, 0, 0.275f - ( h - 0.55f ) * 0.04f, 0.27f, 0.03f, 10, acc );
+        // A second cloth knotted on one shoulder, a bead collar, stripes.
+        ball( 0.13f, 1.43f, 0.0f, 0.07f, 0.05f, 0.075f, acc );
+        lathe( { { 1.42f, 0.135f, 0.11f, 0 }, { 1.465f, 0.085f, 0.075f, 0 } }, 0.0f, Color{ 200, 80, 60, 255 }, 12, false );
+        for ( float h : { 0.55f, 0.88f, 1.2f } )
+            wrapBand( h, skirtR( h, hem, hemR, 1.34f, shoulder ) + 0.006f, h + 0.03f, skirtR( h + 0.03f, hem, hemR, 1.34f, shoulder ) + 0.006f,
+                      0.8f, -PI, PI, acc );
     }
-    if ( L.m_full == FullE::MONK )
-    {
-        // The cloth over the left shoulder; the right one is bare.
-        box( -0.14f, 1.40f, 0.0f, 0.1f, 0.05f, depth + 0.03f, top );
-    }
-    if ( L.m_full == FullE::KIMONO ) box( 0, 1.40f, depth + 0.005f, 0.05f, 0.05f, 0.012f, white );   // the collar
-    if ( L.m_full == FullE::WIDEROBE || L.m_full == FullE::ROBE )
-        box( 0, 1.43f, depth + 0.006f, 0.05f, 0.05f, 0.01f, acc );   // the neckline's trim
-    if ( L.m_full == FullE::DIRNDL || L.m_top == TopE::TUNIC || L.m_full == FullE::HANBOK )
-        box( 0, TopY - 0.015f, depth * 0.96f, 0.05f, 0.025f, 0.008f, scaleColor( acc, 0.9f ) );
+    if ( L.m_full == FullE::MONK ) drape( scaleColor( top, 0.88f ), 0.12f, 1.02f, 0.014f );   // the cloth over the left shoulder
+    // The collar or the neckline's trim.
+    Color collar{ 0, 0, 0, 0 };
+    if ( L.m_full == FullE::KIMONO ) collar = white;
+    if ( L.m_full == FullE::WIDEROBE || L.m_full == FullE::ROBE ) collar = acc;
+    if ( L.m_full == FullE::DIRNDL || L.m_top == TopE::TUNIC || L.m_full == FullE::HANBOK ) collar = scaleColor( acc, 0.9f );
+    if ( L.m_full == FullE::NONE && ( L.m_top == TopE::SHIRT || L.m_top == TopE::JACKET || L.m_top == TopE::COAT ) && lvl == 0 )
+        collar = L.m_top == TopE::SHIRT ? scaleColor( top, 1.15f ) : white;
+    if ( collar.a && lvl < 2 )
+        for ( float sx : { -1.0f, 1.0f } )
+            cloth( V( sx * 0.004f, 1.33f, face( 1.33f, 1, 0.009f ) ), V( sx * 0.03f, 1.36f, face( 1.36f, 1, 0.009f ) ),
+                   V( sx * 0.058f, 1.455f, face( 1.455f, 1, 0.012f ) ), V( sx * 0.02f, 1.455f, face( 1.455f, 1, 0.012f ) ), collar );
 
-    // The arms: sleeves and hands, swinging about the shoulder; the hand that holds something does not swing.
+    // The arms: shoulder, upper arm, elbow, forearm and a hand with its thumb, swinging about the shoulder; the hand
+    // that holds something does not swing.
     const bool holds = L.m_umbrella || L.m_carry == CarryE::SHOPPING || L.m_carry == CarryE::JERRYCAN ||
                        L.m_carry == CarryE::STICK;
+    auto hand = [&]( float x, float y, float z, float sx )
+    {
+        m.ball( V( x, y, z ), V( 0.028f, 0.053f, 0.038f ), skin, 0 );
+        if ( lvl == 0 ) rod( V( x - sx * 0.008f, y + 0.02f, z + 0.022f ), V( x - sx * 0.014f, y - 0.02f, z + 0.045f ), 0.013f, 0.01f, skin );
+    };
+    const float thick = ( f ? 0.9f : 1.0f ) + ( wideTop ? 0.1f : 0.0f );
     for ( int side = 0; side < 2; ++side )
     {
-        const float sx = side == 0 ? -1.0f : 1.0f, x = sx * ( shoulder + 0.05f );
+        const float  sx = side == 0 ? -1.0f : 1.0f, x = sx * ( shoulder + 0.038f );
         const size_t first = m.vertexCount();
         const bool   bent = side == 1 && ( L.m_umbrella || L.m_carry == CarryE::STICK );
+        const Color  cover = sleeve == 0 ? skin : sleeveColor;
+        // The shoulder joins the arm to the body.
+        if ( lvl < 2 )
+            m.ball( V( x - sx * 0.026f, 1.392f, 0.0f ), V( 0.062f * thick, 0.058f, 0.06f * thick ), cover, 0 );
         if ( bent )
         {
             // Out in front, the hand at the height of the chest.
-            const Vector3 hand = V( x - 0.03f, 1.08f, 0.2f );
-            m.tube( V( x, 1.38f, 0.0f ), hand, 0.045f, 5, sleeve == 0 ? skin : sleeveColor );
-            blob( hand.x, hand.y, hand.z, 0.04f, 0.04f, 0.04f, skin, 3 );
+            const Vector3 at = V( x - 0.03f, 1.08f, 0.2f ), elbow = V( x + 0.005f, 1.12f, 0.0f );
+            rod( V( x, 1.39f, 0.0f ), elbow, 0.05f * thick, 0.038f * thick, cover );
+            rod( elbow, at, 0.038f * thick, 0.028f, sleeve == 1 ? skin : cover );
+            hand( at.x, at.y, at.z, sx );
+        }
+        else if ( sleeve == 3 )
+        {
+            // Wide hanging sleeves.
+            lathe( { { 0.79f, 0.05f, 0.1f, 0 }, { 0.98f, 0.055f, 0.092f, 0 }, { ElbowY, 0.052f, 0.072f, 0 }, { 1.3f, 0.055f, 0.062f, 0 },
+                     { 1.43f, 0.045f, 0.05f, 0 } },
+                   x, sleeveColor, 10 );
+            hand( x, 0.775f, 0.0f, sx );
         }
         else
         {
-            switch ( sleeve )
+            const Color low = sleeve == 2 ? sleeveColor : skin;
+            const float up = sleeve == 0 ? 0.0f : 0.006f;
+            if ( lvl == 2 )
             {
-            case 0: taper( V( x, 0.84f, 0 ), 0.038f, 0.038f, V( x, 1.40f, 0 ), 0.05f, 0.05f, skin ); break;
-            case 1:
-                taper( V( x, 1.14f, 0 ), 0.045f, 0.045f, V( x, 1.41f, 0 ), 0.056f, 0.056f, sleeveColor );
-                taper( V( x, 0.84f, 0 ), 0.037f, 0.037f, V( x, 1.15f, 0 ), 0.044f, 0.044f, skin );
-                break;
-            case 3:
-                taper( V( x * 1.1f, 0.74f, 0 ), 0.075f, 0.065f, V( x, 1.40f, 0 ), 0.058f, 0.056f, sleeveColor );
-                break;
-            default: taper( V( x, 0.86f, 0 ), 0.04f, 0.04f, V( x, 1.41f, 0 ), 0.055f, 0.055f, sleeveColor ); break;
+                rod( V( x - sx * 0.04f, 1.41f, 0 ), V( x, ElbowY, 0 ), 0.066f, 0.048f, cover );
+                rod( V( x, ElbowY, 0 ), V( x, 0.8f, 0 ), 0.048f, 0.038f, low );
             }
-            if ( sleeve != 3 ) blob( x, 0.80f, 0.0f, 0.04f, 0.045f, 0.04f, skin, 4 );
+            else
+            {
+                lathe( { { ElbowY, ( 0.036f + up ) * thick, ( 0.038f + up ) * thick, 0 },
+                         { 1.26f, ( 0.043f + up ) * thick, ( 0.046f + up ) * thick, 0 },
+                         { 1.37f, ( 0.052f + up ) * thick, ( 0.056f + up ) * thick, 0 },
+                         { 1.435f, ( 0.032f + up ) * thick, ( 0.038f + up ) * thick, 0 } },
+                       x, cover, 8 );
+                lathe( { { 0.84f, sleeve == 2 ? 0.031f : 0.025f, sleeve == 2 ? 0.033f : 0.027f, 0 },
+                         { 0.96f, 0.036f * thick, 0.039f * thick, 0 },
+                         { 1.04f, 0.042f * thick, 0.044f * thick, 0 },
+                         { ElbowY, ( 0.036f + up ) * thick, ( 0.038f + up ) * thick, 0 } },
+                       x, low, 8 );
+                hand( x, 0.80f, 0.0f, sx );
+            }
         }
         if ( !( side == 1 && holds ) || bent ) m.tagLimb( first, side == 0 ? 2 : 3, ShoulderY );
     }
 
-    // The head: neck, face, hair, headwear.
-    box( 0, 1.50f, 0, 0.04f, 0.05f, 0.04f, skin );
-    blob( 0, 1.63f, 0, 0.1f, 0.12f, 0.105f, skin, 6 );
-    box( 0, 1.615f, 0.105f, 0.014f, 0.02f, 0.02f, skinDark );
+    // The head: neck, a face with its jaw, nose, ears and eyes, hair with a hairline, headwear.
+    const float jaw = f ? 0.92f : 1.0f;
+    const Ring  head[7] = { { 1.522f, 0.028f * jaw, 0.033f, 0.038f }, { 1.548f, 0.064f * jaw, 0.072f, 0.016f },
+                            { 1.595f, 0.086f * jaw, 0.092f, 0.006f }, { 1.645f, 0.094f, 0.101f, 0.0f },
+                            { 1.695f, 0.091f, 0.101f, -0.004f },      { 1.735f, 0.072f, 0.082f, -0.008f },
+                            { 1.755f, 0.03f, 0.036f, -0.01f } };
+    rod( V( 0, 1.44f, -0.004f ), V( 0, 1.555f, 0.0f ), f ? 0.038f : 0.045f, f ? 0.036f : 0.043f, skin );
+    if ( lvl == 2 )
+        ball( 0, 1.64f, 0, 0.092f, 0.115f, 0.1f, skin );
+    else
+        lathe( std::vector<Ring>( std::begin( head ), std::end( head ) ), 0.0f, skin, 12 );
+    if ( lvl == 0 )
+    {
+        const size_t  nose = m.vertexCount();
+        const Vector3 bridge = V( 0, 1.652f, 0.098f ), tip = V( 0, 1.605f, 0.124f ), under = V( 0, 1.593f, 0.097f );
+        for ( float sx : { -1.0f, 1.0f } )
+        {
+            const Vector3 wing = V( sx * 0.018f, 1.6f, 0.095f );
+            m.tri( bridge, wing, tip, skin );
+            m.tri( tip, wing, under, skinDark );
+        }
+        m.smoothNormals( nose, 40.0f );
+        for ( float sx : { -1.0f, 1.0f } )
+        {
+            m.ball( V( sx * 0.094f, 1.622f, -0.004f ), V( 0.012f, 0.026f, 0.018f ), skinDark, 0 );
+            m.quad( V( sx * 0.024f, 1.642f, 0.1015f ), V( sx * 0.042f, 1.642f, 0.098f ), V( sx * 0.042f, 1.655f, 0.098f ),
+                    V( sx * 0.024f, 1.655f, 0.1015f ), Color{ 38, 28, 24, 255 } );
+        }
+        m.quad( V( -0.022f, 1.566f, 0.094f ), V( 0.022f, 1.566f, 0.094f ), V( 0.022f, 1.574f, 0.0955f ), V( -0.022f, 1.574f, 0.0955f ),
+                scaleColor( skin, 0.7f ) );   // the mouth
+    }
+    else if ( lvl == 1 )
+        for ( float sx : { -1.0f, 1.0f } )
+            m.tri( V( sx * 0.022f, 1.64f, 0.103f ), V( sx * 0.044f, 1.64f, 0.099f ), V( sx * 0.033f, 1.657f, 0.102f ),
+                   Color{ 38, 28, 24, 255 } );
+    // A cap over the head (hair, a scarf, a woollen hat): from the crown down to a line that is high over the face,
+    // lower at the ears and lowest at the nape, standing off the head by grow.
+    auto shell = [&]( float front, float flank, float back, float grow, Color c )
+    {
+        const int    around = lvl == 0 ? 14 : lvl == 1 ? 6 : 5, down = lvl == 0 ? 4 : lvl == 1 ? 2 : 1;
+        const size_t first = m.vertexCount();
+        auto         at = [&]( int i, int j )
+        {
+            const float a = Tau * static_cast<float>( i % around ) / static_cast<float>( around );   // 0 ahead
+            const float ahead = std::cos( a );
+            const float low = ahead > 0.0f ? lerpf( flank, front, std::pow( ahead, 0.6f ) ) : lerpf( flank, back, -ahead );
+            const float crown = 1.758f + grow;
+            const float t = static_cast<float>( j ) / static_cast<float>( down );
+            const float y = lerpf( crown, low, t );
+            int         k = 0;
+            while ( k < 5 && y > head[k + 1].m_y ) ++k;
+            const float u = clampf( ( y - head[k].m_y ) / ( head[k + 1].m_y - head[k].m_y ), 0.0f, 1.0f );
+            // Below the ears it keeps its width and hangs free.
+            const float free = y < 1.62f ? 1.0f : 0.0f;
+            float       rx = lerpf( head[k].m_rx, head[k + 1].m_rx, u ), rz = lerpf( head[k].m_rz, head[k + 1].m_rz, u );
+            rx = std::max( rx, free * 0.092f ) + grow, rz = std::max( rz, free * 0.095f ) + grow;
+            const float z = lerpf( head[k].m_z, head[k + 1].m_z, u ) * ( 1.0f - free );
+            if ( j == 0 ) return V( 0.0f, crown, -0.01f );
+            return V( std::sin( a ) * rx, y, z + std::cos( a ) * rz );
+        };
+        for ( int i = 0; i < around; ++i )
+            for ( int j = 0; j < down; ++j ) m.quad( at( i, j ), at( i + 1, j ), at( i + 1, j + 1 ), at( i, j + 1 ), c );
+        m.smoothNormals( first, 60.0f );
+    };
     const HeadE hd = L.m_head;
     const bool  covered = hd == HeadE::HEADSCARF || hd == HeadE::TURBAN || hd == HeadE::KEFFIYEH ||
                          hd == HeadE::USHANKA || hd == HeadE::CHULLO || hd == HeadE::SHAVED || hd == HeadE::KUFI;
     if ( !covered )
     {
-        blob( 0, 1.70f, -0.012f, 0.108f, 0.075f, 0.112f, L.m_hair, 7 );
-        if ( L.m_longHair ) box( 0, 1.55f, -0.085f, 0.09f, 0.15f, 0.03f, L.m_hair );
+        shell( 1.712f, 1.638f, L.m_longHair ? 1.56f : 1.575f, f ? 0.016f : 0.01f, L.m_hair );
+        if ( L.m_longHair )
+            lathe( { { 1.40f, 0.055f, 0.022f, -depth - 0.012f }, { 1.50f, 0.095f, 0.04f, -0.082f }, { 1.62f, 0.104f, 0.052f, -0.068f },
+                     { 1.70f, 0.08f, 0.04f, -0.055f } },
+                   0.0f, L.m_hair, 10 );
     }
     const Color hc = L.m_headColor;
+    // A brim round the head, and a crown on it.
+    auto brim = [&]( float y, float r, Color c ) { lathe( { { y, r, r, 0 }, { y + 0.012f, r * 0.97f, r * 0.97f, 0 } }, 0.0f, c, 16 ); };
+    auto crown = [&]( float y, float r, float h, Color c )
+    {
+        lathe( { { y, r, r * 1.04f, -0.004f }, { y + h * 0.75f, r * 0.9f, r * 0.94f, -0.006f }, { y + h, r * 0.62f, r * 0.66f, -0.008f } },
+               0.0f, c, 14 );
+    };
     switch ( hd )
     {
     case HeadE::CAP:
-        cyl( 0, 1.715f, 0, 0.115f, 0.1f, 0.06f, 8, hc );
-        box( 0, 1.725f, 0.125f, 0.08f, 0.008f, 0.06f, scaleColor( hc, 0.85f ) );
+        shell( 1.712f, 1.695f, 1.67f, 0.017f, hc );
+        box( 0, 1.718f, 0.14f, 0.068f, 0.008f, 0.05f, scaleColor( hc, 0.85f ) );
         break;
     case HeadE::HAT:
-        cyl( 0, 1.72f, 0, 0.2f, 0.2f, 0.014f, 10, hc );
-        cyl( 0, 1.725f, 0, 0.11f, 0.095f, 0.1f, 8, hc );
+        brim( 1.712f, 0.2f, hc );
+        crown( 1.72f, 0.108f, 0.1f, hc );
         break;
     case HeadE::COWBOY:
-        cyl( 0, 1.72f, 0, 0.25f, 0.25f, 0.014f, 10, hc );
-        cyl( 0, 1.725f, 0, 0.105f, 0.09f, 0.115f, 8, hc );
-        cyl( 0, 1.73f, 0, 0.108f, 0.108f, 0.02f, 8, scaleColor( hc, 0.6f ) );
+        lathe( { { 1.718f, 0.25f, 0.23f, 0 }, { 1.732f, 0.262f, 0.2f, 0 } }, 0.0f, hc, 16 );
+        crown( 1.72f, 0.106f, 0.12f, hc );
+        lathe( { { 1.732f, 0.108f, 0.112f, -0.004f }, { 1.756f, 0.106f, 0.11f, -0.004f } }, 0.0f, scaleColor( hc, 0.6f ), 14, false );
         break;
     case HeadE::BOWLER:
-        blob( 0, 1.755f, 0, 0.116f, 0.085f, 0.12f, hc, 8 );
-        cyl( 0, 1.725f, 0, 0.165f, 0.165f, 0.012f, 10, hc );
+        ball( 0, 1.745f, -0.004f, 0.112f, 0.085f, 0.116f, hc );
+        brim( 1.715f, 0.165f, hc );
         break;
-    case HeadE::BERET: blob( 0.03f, 1.77f, 0, 0.15f, 0.035f, 0.14f, hc, 9 ); break;
-    case HeadE::CONICAL: cyl( 0, 1.70f, 0, 0.28f, 0.0f, 0.15f, 12, hc ); break;
+    case HeadE::BERET: ball( 0.028f, 1.758f, -0.008f, 0.148f, 0.036f, 0.138f, hc ); break;
+    case HeadE::CONICAL:
+        lathe( { { 1.70f, 0.28f, 0.28f, 0 }, { 1.78f, 0.15f, 0.15f, 0 }, { 1.85f, 0.015f, 0.015f, 0 } }, 0.0f, hc, 16, false );
+        break;
     case HeadE::STRAW:
-        cyl( 0, 1.72f, 0, 0.27f, 0.27f, 0.012f, 12, hc );
-        cyl( 0, 1.724f, 0, 0.1f, 0.09f, 0.08f, 8, hc );
-        cyl( 0, 1.73f, 0, 0.102f, 0.102f, 0.018f, 8, acc );
+        brim( 1.712f, 0.27f, hc );
+        crown( 1.72f, 0.102f, 0.085f, hc );
+        lathe( { { 1.728f, 0.105f, 0.108f, -0.004f }, { 1.75f, 0.103f, 0.106f, -0.004f } }, 0.0f, acc, 14, false );
         break;
     case HeadE::TURBAN:
-        blob( 0, 1.745f, 0, 0.125f, 0.085f, 0.13f, hc, 10 );
-        blob( 0, 1.69f, 0, 0.12f, 0.03f, 0.125f, scaleColor( hc, 0.85f ), 11 );
+        ball( 0, 1.742f, -0.006f, 0.124f, 0.085f, 0.13f, hc );
+        lathe( { { 1.672f, 0.102f, 0.11f, -0.004f }, { 1.70f, 0.122f, 0.128f, -0.004f }, { 1.728f, 0.11f, 0.118f, -0.004f } }, 0.0f,
+               scaleColor( hc, 0.85f ), 14, false );
         break;
     case HeadE::HEADSCARF:
-        blob( 0, 1.68f, -0.012f, 0.115f, 0.105f, 0.118f, hc, 12 );
-        box( 0, 1.58f, -0.118f, 0.06f, 0.09f, 0.015f, hc );
+        shell( 1.71f, 1.54f, 1.49f, 0.02f, hc );
+        lathe( { { 1.45f, 0.07f, 0.03f, -0.09f }, { 1.57f, 0.095f, 0.045f, -0.075f } }, 0.0f, hc, 8 );
         break;
     case HeadE::USHANKA:
     case HeadE::CHULLO:
-        cyl( 0, 1.70f, 0, 0.122f, 0.105f, 0.1f, 8, hc );
-        for ( float sx : { -1.0f, 1.0f } ) box( sx * 0.118f, 1.63f, 0.0f, 0.018f, 0.07f, 0.065f, hd == HeadE::CHULLO ? acc : hc );
-        if ( hd == HeadE::CHULLO ) cyl( 0, 1.735f, 0, 0.115f, 0.112f, 0.025f, 8, acc );
+        shell( 1.70f, 1.67f, 1.62f, 0.024f, hc );
+        for ( float sx : { -1.0f, 1.0f } ) box( sx * 0.11f, 1.625f, -0.008f, 0.018f, 0.07f, 0.058f, hd == HeadE::CHULLO ? acc : hc );
+        if ( hd == HeadE::CHULLO )
+        {
+            lathe( { { 1.718f, 0.118f, 0.128f, -0.005f }, { 1.742f, 0.112f, 0.122f, -0.006f } }, 0.0f, acc, 14, false );
+            ball( 0, 1.80f, -0.01f, 0.03f, 0.032f, 0.03f, acc );
+        }
+        else
+            lathe( { { 1.71f, 0.122f, 0.132f, -0.004f }, { 1.775f, 0.108f, 0.115f, -0.006f }, { 1.80f, 0.07f, 0.075f, -0.008f } }, 0.0f,
+                   hc, 12 );
         break;
     case HeadE::FEZ:
-        cyl( 0, 1.72f, 0, 0.085f, 0.07f, 0.1f, 8, hc );
-        box( 0.04f, 1.8f, 0.0f, 0.008f, 0.04f, 0.008f, Color{ 30, 30, 30, 255 } );
+        lathe( { { 1.722f, 0.09f, 0.095f, -0.004f }, { 1.83f, 0.07f, 0.074f, -0.008f } }, 0.0f, hc, 12 );
+        box( 0.045f, 1.80f, -0.02f, 0.008f, 0.04f, 0.008f, Color{ 30, 30, 30, 255 } );
         break;
-    case HeadE::KUFI: blob( 0, 1.715f, 0, 0.108f, 0.05f, 0.108f, hc, 13 ); break;
+    case HeadE::KUFI: shell( 1.718f, 1.70f, 1.68f, 0.012f, hc ); break;
     case HeadE::KEFFIYEH:
-        blob( 0, 1.69f, -0.012f, 0.116f, 0.1f, 0.12f, hc, 14 );
-        cyl( 0, 1.735f, 0, 0.118f, 0.118f, 0.022f, 8, Color{ 30, 30, 32, 255 } );
-        for ( float sx : { -1.0f, 1.0f } ) box( sx * 0.118f, 1.58f, 0.0f, 0.016f, 0.1f, 0.06f, hc );
+        shell( 1.705f, 1.57f, 1.52f, 0.018f, hc );
+        lathe( { { 1.722f, 0.116f, 0.126f, -0.005f }, { 1.744f, 0.112f, 0.122f, -0.006f } }, 0.0f, Color{ 30, 30, 32, 255 }, 14, false );
+        for ( float sx : { -1.0f, 1.0f } ) box( sx * 0.11f, 1.52f, -0.012f, 0.014f, 0.085f, 0.055f, hc );
         break;
-    case HeadE::BEANIE: blob( 0, 1.72f, 0, 0.112f, 0.075f, 0.115f, hc, 15 ); break;
+    case HeadE::BEANIE: shell( 1.70f, 1.665f, 1.645f, 0.02f, hc ); break;
     case HeadE::FLATCAP:
-        blob( 0, 1.74f, 0.015f, 0.12f, 0.04f, 0.125f, hc, 16 );
-        box( 0, 1.72f, 0.125f, 0.08f, 0.008f, 0.04f, scaleColor( hc, 0.85f ) );
+        ball( 0, 1.74f, 0.012f, 0.116f, 0.038f, 0.128f, hc );
+        box( 0, 1.722f, 0.132f, 0.07f, 0.008f, 0.032f, scaleColor( hc, 0.85f ) );
         break;
     default: break;
     }
@@ -825,40 +1111,41 @@ void buildFigure( const Look &L, MeshBuilder &m )
     {
     case CarryE::BAG:
         box( 0.235f, 0.95f, 0.0f, 0.045f, 0.1f, 0.12f, scaleColor( acc, 0.9f ) );
-        m.tube( V( -0.14f, 1.46f, 0.0f ), V( 0.235f, 1.04f, 0.0f ), 0.016f, 4, scaleColor( acc, 0.7f ) );
+        m.tube( V( -0.1f, 1.47f, 0.0f ), V( 0.235f, 1.04f, 0.0f ), 0.014f, 4, scaleColor( acc, 0.7f ) );
         break;
     case CarryE::BACKPACK:
-        box( 0, 1.17f, -depth - 0.08f, 0.14f, 0.22f, 0.075f, scaleColor( acc, 0.9f ) );
+        box( 0, 1.17f, -depth - 0.085f, 0.135f, 0.2f, 0.08f, scaleColor( acc, 0.9f ) );
+        if ( lvl == 0 ) box( 0, 1.08f, -depth - 0.165f, 0.095f, 0.085f, 0.022f, scaleColor( acc, 0.75f ) );
         break;
     case CarryE::SHOPPING:
         box( 0.3f, 0.66f, 0.03f, 0.06f, 0.1f, 0.05f, acc );
-        m.tube( V( 0.3f, 0.76f, 0.03f ), V( 0.28f, 0.82f, 0.03f ), 0.01f, 4, scaleColor( acc, 0.7f ) );
+        m.tube( V( 0.3f, 0.76f, 0.03f ), V( 0.245f, 0.81f, 0.02f ), 0.008f, 4, scaleColor( acc, 0.7f ) );
         break;
     case CarryE::JERRYCAN: box( 0.3f, 0.66f, 0.03f, 0.085f, 0.14f, 0.05f, Color{ 214, 184, 44, 255 } ); break;
     case CarryE::BASKET:
-        cyl( 0, 1.73f, 0, 0.12f, 0.2f, 0.16f, 8, Color{ 156, 112, 62, 255 } );
-        blob( 0, 1.9f, 0, 0.17f, 0.07f, 0.17f, acc, 17 );
+        lathe( { { 1.73f, 0.11f, 0.11f, 0 }, { 1.80f, 0.17f, 0.17f, 0 }, { 1.89f, 0.2f, 0.2f, 0 } }, 0.0f, Color{ 156, 112, 62, 255 }, 12 );
+        ball( 0, 1.89f, 0, 0.175f, 0.075f, 0.175f, acc );
         break;
     case CarryE::BUNDLE:
-        blob( 0, 1.84f, 0, 0.22f, 0.15f, 0.18f, L.m_accent, 18 );
-        cyl( 0, 1.76f, 0, 0.1f, 0.1f, 0.04f, 8, Color{ 120, 90, 60, 255 } );
+        ball( 0, 1.86f, 0, 0.22f, 0.14f, 0.18f, L.m_accent );
+        lathe( { { 1.75f, 0.1f, 0.1f, 0 }, { 1.79f, 0.095f, 0.095f, 0 } }, 0.0f, Color{ 120, 90, 60, 255 }, 10 );
         break;
     case CarryE::JAR:
-        cyl( 0, 1.73f, 0, 0.07f, 0.1f, 0.05f, 8, Color{ 176, 100, 62, 255 } );
-        blob( 0, 1.86f, 0, 0.14f, 0.15f, 0.14f, Color{ 176, 100, 62, 255 }, 19 );
-        cyl( 0, 1.98f, 0, 0.06f, 0.07f, 0.06f, 8, Color{ 162, 90, 56, 255 } );
+        lathe( { { 1.755f, 0.07f, 0.07f, 0 }, { 1.83f, 0.135f, 0.135f, 0 }, { 1.91f, 0.14f, 0.14f, 0 }, { 1.98f, 0.065f, 0.065f, 0 },
+                 { 2.04f, 0.075f, 0.075f, 0 } },
+               0.0f, Color{ 176, 100, 62, 255 }, 12 );
         break;
-    case CarryE::STICK:
-        m.tube( V( 0.26f, 0.0f, 0.2f ), V( 0.26f, 1.5f, 0.2f ), 0.02f, 5, Color{ 110, 80, 52, 255 } );
-        break;
+    case CarryE::STICK: m.tube( V( 0.215f, 0.0f, 0.2f ), V( 0.215f, 1.5f, 0.2f ), 0.018f, lvl == 0 ? 7 : 4, Color{ 110, 80, 52, 255 } ); break;
     default: break;
     }
     if ( L.m_umbrella )
     {
-        m.tube( V( 0.22f, 1.05f, 0.2f ), V( 0.22f, 2.0f, 0.2f ), 0.012f, 4, Color{ 40, 40, 44, 255 } );
+        const float x = shoulder + 0.012f;
+        m.tube( V( x, 1.05f, 0.2f ), V( x, 2.1f, 0.2f ), 0.01f, lvl == 0 ? 6 : 4, Color{ 40, 40, 44, 255 } );
         static const Color umbrellas[] = { { 200, 50, 50, 255 }, { 40, 70, 150, 255 },  { 40, 40, 44, 255 },
                                            { 220, 190, 50, 255 }, { 50, 130, 80, 255 }, { 210, 120, 40, 255 } };
-        cyl( 0.22f, 1.9f, 0.2f, 0.52f, 0.02f, 0.2f, 8, umbrellas[( top.r + top.g + top.b ) % 6] );
+        lathe( { { 1.93f, 0.52f, 0.52f, 0.2f }, { 2.02f, 0.38f, 0.38f, 0.2f }, { 2.08f, 0.19f, 0.19f, 0.2f }, { 2.105f, 0.012f, 0.012f, 0.2f } },
+               x, umbrellas[( top.r + top.g + top.b ) % 6], 12, false );
     }
 }
 

@@ -211,11 +211,20 @@ const Outfit &peopleOutfit( int index );
  */
 Look pickLook( const LookContext &ctx, uint64_t seed );
 
+/** @brief How finely a figure is built. */
+enum class FigureDetailE
+{
+    NEAR,    ///< up close
+    BAKED,   ///< in the middle distance, and baked into the world
+    FAR,     ///< from afar
+};
+
 /**
  * @brief Builds a person's figure.
  * @param[in]  look  the look
  * @param[out] mesh  the triangles (appended): the figure faces +z and stands on y = 0, 1.72 m tall
+ * @param[in]     detail  how finely
  */
-void buildFigure( const Look &look, MeshBuilder &mesh );
+void buildFigure( const Look &look, MeshBuilder &mesh, FigureDetailE detail = FigureDetailE::NEAR );
 
 }   // namespace sunstreak

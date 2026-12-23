@@ -324,8 +324,9 @@ uint8_t lifeRider( const LifeContext &ctx, float &share );
  * @param[out] out   the triangles (appended)
  * @param[in]  look  the person's look
  * @param[in]  ride  RideBicycle, RideRickshaw or RideCart
+ * @param[in]  detail  how finely the rider is built
  */
-void buildRider( MeshBuilder &out, const Look &look, uint8_t ride );
+void buildRider( MeshBuilder &out, const Look &look, uint8_t ride, FigureDetailE detail = FigureDetailE::NEAR );
 
 /** @brief How far a limp rider's back lies behind the figure's middle: the height its middle rests at on the road. */
 constexpr float RiderThick = 0.13f;
