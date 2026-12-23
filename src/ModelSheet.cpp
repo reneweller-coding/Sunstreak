@@ -531,7 +531,7 @@ ModelSheet buildModelSheet( const std::string &name )
                                    1.15f } );
             ++n;
         }
-        return layout( items, 5, 5.0f, 6.0f );
+        return layout( items, 5, 5.5f, 9.0f );
     }
     if ( name.rfind( "animals", 0 ) == 0 )
     {   // animals1: six to judge closely; animals2 on: twenty a sheet.

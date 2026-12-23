@@ -2949,3 +2949,93 @@ size 0.5 1.15 all
 col coat 5A3A2A
 col face 3A3A3A
 horn beak - 0 0.10 0.42 0.05  0 0.09 0.56 0.045
+
+# ---- Of the thinner countries --------------------------------------------------------------------------------------
+# The Awassi, the fat tailed sheep of the Levant and Arabia: cream wool, a brown head.
+species awassi like sheep
+col coat E8E0CC
+col face 6A3E24
+col legs 8A6A4A
+tail coat - 0 0.76 -0.50 0.15  0 0.56 -0.60 0.16  0 0.40 -0.56 0.06
+
+# The bongo of the Congo forests: chestnut with thin white stripes, lyre shaped horns.
+species bongo like deer
+size 1.12 1.15 all
+col coat A8481E
+col belly 6A2E14
+col legs 7A3416
+col mane F2EAD8
+col mark F2EAD8
+horn horn - 0.05 1.52 0.77 0.030  0.17 1.76 0.66 0.024  0.10 2.00 0.55 0.014  0.17 2.16 0.52 0.005
+pattern stripes 0.17
+mane 0.06 0.018
+
+# The forest buffalo of the Atlantic coast: small, rufous, its horns swept back.
+species forestbuffalo like buffalo
+col coat 9A4A22
+col face 4A2416
+col mane 2A1810
+horn horn - 0.13 1.57 1.24 0.060  0.30 1.62 1.10 0.042  0.34 1.72 0.92 0.022  0.32 1.80 0.82 0.006
+size 0.84
+
+# The leatherback: a black, ridged back without scales and very long front flippers.
+species leatherback like turtle
+col coat 2E3A42
+col mark 7A8A92
+col belly A8A0A0
+col face 3A464E
+front 0.32 0.18 0.34 0.13  0.80 0.09 0.22 0.11  1.34 0.03 -0.20 0.025
+fin mark 0 0.44 -0.50  0 0.44 0.40  0 0.53 -0.12
+fin mark 0.22 0.42 -0.42  0.22 0.42 0.34  0.23 0.49 -0.10
+pattern speckles 0.09
+size 1.45
+
+# The Aldabra giant tortoise: a high domed dark shell on thick legs, a long neck.
+species aldabra like tortoise
+st -0.52 0.36 -0.51 0.30 0.05
+st -0.44 0.60 -0.42 0.22 0.31
+st -0.18 0.80 -0.16 0.18 0.43
+st  0.14 0.80  0.16 0.18 0.43
+st  0.38 0.62  0.40 0.22 0.31
+st  0.50 0.46  0.52 0.24 0.11
+st  0.70 0.52  0.68 0.34 0.085
+st  0.90 0.60  0.86 0.44 0.09
+st  1.00 0.55  0.98 0.48 0.04
+neck 5
+head 6
+front 0.30 0.30 0.32 0.13  0.40 0.15 0.40 0.10  0.42 0.0 0.42 0.11
+hind  0.29 0.30 -0.32 0.13  0.39 0.15 -0.40 0.10  0.41 0.0 -0.42 0.11
+eye 7.2 50 0.022
+pattern patches 0.16
+col coat 4A4440
+col mark 3A3432
+col belly 7A7064
+col face 7A7064
+col legs 6A6054
+
+# The Sisserou, Dominica's own Amazon: dark green above, deep purple below, a red patch on the wing.
+species sisserou like parrot
+tail wing mark 0 0.10 -0.08 0.038  0 0.00 -0.14 0.040  0 -0.08 -0.18 0.012
+col coat 24643A
+col wing 1E5432
+col mark 8A2A26
+col face 2C6A3E
+col belly 4A2A5A
+col beak C8BC98
+paint belly 0 5.4 80 180
+
+# Livingstone's fruit bat of the Comoros: large, black brown, round ears and orange eyes.
+species fruitbat like parrot
+notail
+nohorn
+col coat 221A16
+col wing 14100E
+col mark 14100E
+col face 2E201A
+col legs 2A1E18
+col eye F08A1E
+paint face 5 7 0 180
+roundear coat 5.4 34 0.055 0.040 1.0 0.5 0
+horn face - 0 0.355 0.09 0.028  0 0.34 0.13 0.018  0 0.33 0.15 0.006
+wings 2.6 1.4 0.14 0.66
+eye 5.6 55 0.013

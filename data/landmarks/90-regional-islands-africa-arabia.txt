@@ -12,59 +12,66 @@ shape ISLAND_HAMMOCK
     part swing 0 1.9 0 0 0 1 9 3.5
     tube 0 1.7 -2.85 0 0.95 -1.2 0.02 4 E8E0C8
     tube 0 1.7 2.8 0 0.95 1.2 0.02 4 E8E0C8
-    quad -0.45 0.95 -1.2 0.45 0.95 -1.2 0.4 0.7 0 -0.4 0.7 0 E83A5A
-    quad -0.4 0.7 0 0.4 0.7 0 0.45 0.95 1.2 -0.45 0.95 1.2 F2C21E
+    quad -0.45 0.95 -1.2 0.45 0.95 -1.2 0.43 0.77 -0.6 -0.43 0.77 -0.6 E83A5A
+    quad -0.43 0.77 -0.6 0.43 0.77 -0.6 0.4 0.7 0 -0.4 0.7 0 F2C21E
+    quad -0.4 0.7 0 0.4 0.7 0 0.43 0.77 0.6 -0.43 0.77 0.6 E83A5A
+    quad -0.43 0.77 0.6 0.43 0.77 0.6 0.45 0.95 1.2 -0.45 0.95 1.2 F2C21E
+    tube -0.45 0.95 -1.2 -0.45 0.95 1.2 0.012 3 E8E0C8
+    tube 0.45 0.95 -1.2 0.45 0.95 1.2 0.012 3 E8E0C8
     end
     box 1.0 0.2 0.8 0.3 0.2 0.3 8A6A48
     cyl 1.0 0.4 0.8 0.16 0.05 0.12 10 E8D8A0
 
 shape REEF_FISH_RACK
-    home fleet:ISLANDS | 0.003 1.5 8 | coast
+    home ANTIGUA AND BARBUDA, BAHAMAS, BARBADOS, DOMINICA, FIJI, FRENCH POLYNESIA, GRENADA, GUYANA, JAMAICA, KIRIBATI, MARSHALL ISLANDS, MICRONESIA, NAURU, PALAU, PAPUA NEW GUINEA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, SAMOA, SOLOMON ISLANDS, SURINAME, TONGA, TRINIDAD AND TOBAGO, TUVALU, VANUATU | 0.003 2 8 | coast
     # The morning's catch by the road: bright reef fish hanging from a pole frame, a cool box below and the fisher holding one up.
-    tube 0 0 -1.3 0 1.9 -1.3 0.06 6 7A5A3A
-    tube 0 0 1.3 0 1.9 1.3 0.06 6 7A5A3A
-    tube 0 1.9 -1.4 0 1.9 1.4 0.05 6 7A5A3A
-    repeat 3 0 0 0.9
-    blob 0.03 1.45 -0.95 0.07 0.34 0.16 E83A2A
-    repeat 3 0 0 0.9
-    tri 0.03 1.18 -0.95 0.03 0.95 -1.1 0.03 0.95 -0.8 E83A2A
-    repeat 2 0 0 0.9
-    blob 0.03 1.45 -0.5 0.07 0.34 0.16 2AA8C8
-    repeat 2 0 0 0.9
-    tri 0.03 1.18 -0.5 0.03 0.95 -0.65 0.03 0.95 -0.35 F2C21E
-    repeat 5 0 0 0.45
-    tube 0.02 1.9 -0.95 0.02 1.75 -0.95 0.012 3 C8B890
-    box 0.55 0.25 -0.5 0.3 0.25 0.45 2A6AC8
-    box 0.55 0.53 -0.5 0.32 0.03 0.47 F2F2F2
-person 0.4 0 1.9 0 hold man top tshirt F2C21E bottom shorts 2A2A3A hat cap E83A2A
+    box 0.1 0.72 0 0.5 0.04 1.25 8A6A44
+    repeat 2 0 0 2.3
+    box 0.1 0.34 -1.15 0.45 0.34 0.04 5A4430
+    box 0.1 0.78 0 0.46 0.02 1.2 3A7A32
+    animal wrasse 0.1 0.85 -0.85 0 swim scale 0.85 coat E83A2A
+    animal bluefish 0.1 0.86 -0.3 0 swim scale 1.1
+    animal yellowfish 0.1 0.9 0.3 0 swim scale 1.0
+    animal wrasse 0.1 0.85 0.85 0 swim scale 0.85 coat 2AA8A0
+    repeat 2 0 0 2.8
+    tube -0.5 0 -1.4 -0.5 2.1 -1.4 0.06 6 7A5A3A
+    quad -0.7 2.15 -1.6 -0.7 2.15 1.6 0.7 1.9 1.6 0.7 1.9 -1.6 A89048
+    box 0.95 0.25 -0.7 0.25 0.25 0.4 2A6AC8
+    box 0.95 0.53 -0.7 0.27 0.03 0.42 F2F2F2
+person -0.3 0 0.4 0 hold man top tshirt F2C21E bottom shorts 2A2A3A hat cap E83A2A
+person 0.9 0 1.6 150 watch woman top tshirt 2A8A8A bottom wrap C85A2A
 
 shape ISLAND_NETBALL
-    home fleet:ISLANDS | 0.0025 6 30 | country
+    home ANTIGUA AND BARBUDA, BAHAMAS, BARBADOS, DOMINICA, FIJI, FRENCH POLYNESIA, GRENADA, GUYANA, JAMAICA, KIRIBATI, MARSHALL ISLANDS, MICRONESIA, NAURU, PALAU, PAPUA NEW GUINEA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, SAMOA, SOLOMON ISLANDS, SURINAME, TONGA, TRINIDAD AND TOBAGO, TUVALU, VANUATU | 0.0025 6 30 | country
     # A netball game on a patch of grass: the tall post with its ring, a girl shooting and two defenders with raised arms.
     tube -0.5 0 -2 -0.5 3.05 -2 0.06 8 F2F2F2
     halo -0.2 3.05 -2 0.25 0.03 12 E85A1E
     tube -0.5 3.05 -2 -0.42 3.05 -2 0.03 4 E85A1E
     cyl -0.5 0 -2 0.3 0.3 0.08 10 8A8478
-person 0.3 0 -0.6 -90 armup woman top sleeveless E8E02A bottom skirt 1E3A8A
-person 0.1 0 0.8 -90 armup woman top sleeveless D82A4A bottom skirt F2F2F2
-person -0.3 0 2.4 -90 watch woman top sleeveless D82A4A bottom skirt F2F2F2
+person 0.3 0 -0.6 -90 armup woman top sleeveless E8E02A bottom skirt 1E3A8A uniform
+person 0.1 0 0.8 -90 armup woman top sleeveless D82A4A bottom skirt F2F2F2 uniform
+person -0.3 0 2.4 -90 watch woman top sleeveless D82A4A bottom skirt F2F2F2 uniform
     blob 0.05 3.45 -1.7 0.13 0.13 0.13 F2F2EE
 
 shape ISLAND_BUS_SHELTER
-    home fleet:ISLANDS | 0.003 1 5 | pastel
+    home ANTIGUA AND BARBUDA, BAHAMAS, BARBADOS, DOMINICA, FIJI, FRENCH POLYNESIA, GRENADA, GUYANA, JAMAICA, KIRIBATI, MARSHALL ISLANDS, MICRONESIA, NAURU, PALAU, PAPUA NEW GUINEA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, SAMOA, SOLOMON ISLANDS, SURINAME, TONGA, TRINIDAD AND TOBAGO, TUVALU, VANUATU | 0.003 1 5 | pastel
     # A bus shelter painted in bright colours with a tin roof: a schoolgirl and an older man waiting on the bench.
     box -1 1.2 0 0.07 1.2 2 A
     box -0.3 1.2 -2 0.65 1.2 0.06 A
     box -0.3 1.2 2 0.65 1.2 0.06 A
-    box -0.92 1.6 0 0.01 0.25 1.95 F2F2EE
+    box -0.92 1.6 0 0.01 0.3 1.95 F2F2EE
+    box -0.9 1.64 0 0.005 0.17 0.55 1E3A6A
+    repeat 4 0 0 0.24
+    box -0.89 1.69 -0.36 0.005 0.07 0.08 A8D8F0
+    repeat 2 0 0 0.7
+    cyl -0.89 1.4 -0.35 0.09 0.09 0.1 8 1E1E1E
     quad -1.25 2.55 -2.2 -1.25 2.55 2.2 0.8 2.38 2.2 0.8 2.38 -2.2 C83A2A
     quad -1.25 2.5 -2.2 0.8 2.33 -2.2 0.8 2.33 2.2 -1.25 2.5 2.2 8A2A1E
     box -0.6 0.42 0 0.25 0.04 1.8 8A6A48
     repeat 2 0 0 3
     box -0.6 0.2 -1.5 0.2 0.2 0.05 6A4A32
-person -0.55 0 -0.8 0 sit child top shirt F2F2F2 bottom skirt 2A3A8A carry backpack seat 0.46
+person -0.55 0 -0.8 0 sit woman child top shirt F2F2F2 bottom skirt 2A3A8A carry backpack seat 0.46
 person -0.55 0 0.9 0 sit elder man top shirt 3A8A6A bottom trousers 4A4A4A hat hat C8B070 seat 0.46
-    text -0.9 1.6 0 0.28 1E3A6A BUS STOP
 
 shape ISLAND_WINDSOCK
     home fleet:ISLANDS | 0.002 15 60 | coast
@@ -83,23 +90,23 @@ shape ISLAND_WINDSOCK
     cyl 1.2 0 -4 0.12 0.1 0.6 8 F2F2F2
 
 shape ISLAND_SKIFF
-    home fleet:ISLANDS | 0.004 2 20 | coast pastel
+    home fleet:ISLANDS | 0.004 3 20 | coast pastel
     # A painted skiff pulled up on the sand, its outboard tipped up, a heap of net and two floats beside it.
-    tbox 0 0 0 0.35 1.8 0 0.65 0 0.75 2.4 A
-    box 0 0.67 0 0.77 0.03 2.42 F2F2EE
-    box 0 0.72 0 0.6 0.02 2.2 3A4A5A
-    repeat 3 0 0 1.4
-    box 0 0.76 -1.4 0.6 0.02 0.15 C8A060
-    tri 0.75 0.65 2.4 0 0.9 3.4 0 0.2 2.6 A
-    tri -0.75 0.65 2.4 0 0.2 2.6 0 0.9 3.4 A
-    box 0 0.95 -2.6 0.2 0.22 0.2 2A2A2A
-    tube 0 0.8 -2.65 0 0.2 -2.95 0.05 5 8A8A90
-    blob 1.5 0.18 0.5 0.6 0.2 0.8 3A6A5A 0.6
+    hull 0 0 0 0.35 1.8 0 0.65 0.2 0.75 2.6 A
+    box 0 0.67 0 0.6 0.02 1.3 3A4A5A
+    repeat 3 0 0 0.9
+    box 0 0.71 -0.9 0.66 0.025 0.12 C8A060
+    mirrorx
+    box 0.745 0.56 -0.1 0.01 0.035 1.2 F2F2EE
+    box 0 0.9 -2.55 0.18 0.22 0.17 2A2A2A
+    tube 0 0.78 -2.6 0 0.2 -2.9 0.05 5 8A8A90
+    blob 1.5 0.15 0.5 0.6 0.17 0.8 3A6A5A 0.6
+    hoop 1.55 0.25 -1.9 0.2 0.05 10 F2F2F2
     blob 1.7 0.25 1.6 0.25 0.25 0.25 E85A1E
     blob 1.4 0.25 -1.0 0.25 0.25 0.25 F2F2F2
 
 shape COCONUT_HUSKING
-    home fleet:ISLANDS | 0.0025 2 15 | country
+    home ANTIGUA AND BARBUDA, BAHAMAS, BARBADOS, DOMINICA, FIJI, FRENCH POLYNESIA, GRENADA, GUYANA, JAMAICA, KIRIBATI, MARSHALL ISLANDS, MICRONESIA, NAURU, PALAU, PAPUA NEW GUINEA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, SAMOA, SOLOMON ISLANDS, SURINAME, TONGA, TRINIDAD AND TOBAGO, TUVALU, VANUATU | 0.0025 2 15 | country
     # Coconuts being husked on a sharpened stake: a man bent to the work, a green heap on one side and the brown nuts on the other.
     tube 0 0 0 0 0.55 0 0.06 6 6A4A2A
     spire 0 0.55 0 0.06 0.25 6 9A9AA0
@@ -134,11 +141,11 @@ shape VILLAGE_CRICKET
     # Boys playing cricket with a crate for a wicket: the batter swinging, the bowler at the far end and a fielder waiting.
     box 0 0.015 0 0.7 0.015 4 C8A878
     box 0 0.3 -3.6 0.25 0.3 0.15 C83A2A
-person 0.3 0 -2.9 90 swing child top tshirt F2F2F2 bottom shorts 2A2A6A
+person 0.3 0 -2.9 90 swing man child top tshirt F2F2F2 bottom shorts 2A2A6A uniform
     tube 0.55 0.75 -2.6 0.8 0.15 -2.4 0.05 6 C8A060
-person 0 0 3.4 -90 throw child top tshirt E8C81E bottom shorts 3A3A3A
+person 0 0 3.4 -90 throw woman child top tshirt E8C81E bottom shorts 3A3A3A uniform
     blob 0 1.75 2.8 0.05 0.05 0.05 C81E1E
-person -2.0 0 0.6 0 crouch child top tshirt 2A8AC8 bottom shorts 2A2A2A
+person -2.0 0 0.6 0 crouch man child top tshirt 2A8AC8 bottom shorts 2A2A2A uniform
 
 shape HIBISCUS_HEDGE
     home fleet:ISLANDS | 0.004 1 6 | country
@@ -175,18 +182,14 @@ person 0 0 0.62 -90 stand woman full longdress C83A6A hat scarf 2A8A4A hand 0 1.
     cyl 0.9 0.2 0.7 0.3 0.3 0.05 12 E8D8A0
 
 shape WATER_CARRIERS
-    home fleet:AFRICA | 0.0025 1.5 8 | country
-    # Women and a girl walking home from the pump along the verge, full basins and yellow cans carried on their heads.
-person 0 0 -1.4 90 walk woman full longdress C8281E hat scarf F2C21E
-    cyl 0 1.76 -1.4 0.16 0.3 0.2 12 C8C8CC shiny
-person 0.1 0 0 90 walk woman full longdress 2A7A5A hat scarf E86A2A
-    box 0.1 1.95 0 0.15 0.2 0.2 F2C81E
-    tube 0.1 2.15 -0.05 0.1 2.22 -0.05 0.04 6 F2C81E
-person -0.05 0 1.2 90 walk child full dress 5A3AA8
-    cyl -0.05 1.38 1.2 0.11 0.18 0.14 10 2A6AC8
+    home ANGOLA, BENIN, BOTSWANA, BURKINA FASO, BURUNDI, CAMEROON, CAPE VERDE, CENTRAL AFRICAN REPUBLIC, CHAD, COMOROS, CONGO, DJIBOUTI, DR CONGO, EQUATORIAL GUINEA, ERITREA, ESWATINI, ETHIOPIA, GABON, GAMBIA, GHANA, GUINEA, GUINEA-BISSAU, IVORY COAST, KENYA, LESOTHO, LIBERIA, MADAGASCAR, MALAWI, MALI, MAURITIUS, MOZAMBIQUE, NAMIBIA, NIGER, NIGERIA, RWANDA, SAO TOME AND PRINCIPE, SENEGAL, SEYCHELLES, SIERRA LEONE, SOMALIA, SOUTH AFRICA, SOUTH SUDAN, TANZANIA, TOGO, UGANDA, ZAMBIA, ZIMBABWE | 0.0025 1.5 8 | country
+    # Women and a girl walking home from the pump along the verge, full jars and baskets carried on their heads.
+person 0 0 -1.4 90 walk woman full longdress C8281E hat scarf F2C21E carry jar
+person 0.1 0 0 90 walk elder woman full longdress 2A7A5A hat scarf E86A2A carry basket
+person -0.05 0 1.2 90 walk woman child full dress 5A3AA8 carry jar
 
 shape FIREWOOD_BUNDLES
-    home ETHIOPIA, ERITREA, RWANDA, BURUNDI, KENYA, UGANDA, TANZANIA, LESOTHO, MADAGASCAR, MALAWI | 0.0035 1 8 | country
+    home ETHIOPIA, ERITREA, RWANDA, BURUNDI, KENYA, UGANDA, TANZANIA, LESOTHO, MADAGASCAR, MALAWI | 0.0035 2 8 | country
     # Firewood for sale: tall bound bundles leaning on a rail and a woman bringing one more on her back.
     tube -0.4 0 -1.6 -0.4 1.0 -1.6 0.06 6 6A4A2A
     tube -0.4 0 1.6 -0.4 1.0 1.6 0.06 6 6A4A2A
@@ -264,19 +267,12 @@ shape SAHEL_DRAW_WELL
     box 0 1.95 0 0.04 0.04 0.23 8A6A44
     end
     tube 0 2.2 0.02 -0.2 1.05 4.4 0.02 4 C8B890
-    box -0.2 0.85 4.7 0.25 0.28 0.6 8A8078
-    box -0.2 1.2 5.45 0.12 0.2 0.2 8A8078
-    repeat 2 0 0 0.9
-    tube -0.35 0 4.25 -0.35 0.65 4.25 0.06 5 6A625A
-    repeat 2 0 0 0.9
-    tube -0.05 0 4.25 -0.05 0.65 4.25 0.06 5 6A625A
-    repeat 2 0.2 0 0
-    tube -0.3 1.35 5.45 -0.33 1.75 5.45 0.04 4 8A8078
+    animal donkey -0.2 0 4.9 90 walk scale 1.0 coat 8A8078
     cyl 1.6 0 -0.7 0.25 0.3 0.45 10 4A3020
 person 1.2 0 0.4 180 bend man full robe 2A4A8A hat turban F2F2EE hand 0.3 1.0 0.2
 
 shape STREET_TAILOR
-    home fleet:AFRICA | 0.0025 1.5 8
+    home ANGOLA, BENIN, BOTSWANA, BURKINA FASO, BURUNDI, CAMEROON, CAPE VERDE, CENTRAL AFRICAN REPUBLIC, CHAD, COMOROS, CONGO, DJIBOUTI, DR CONGO, EQUATORIAL GUINEA, ERITREA, ESWATINI, ETHIOPIA, GABON, GAMBIA, GHANA, GUINEA, GUINEA-BISSAU, IVORY COAST, KENYA, LESOTHO, LIBERIA, MADAGASCAR, MALAWI, MALI, MAURITIUS, MOZAMBIQUE, NAMIBIA, NIGER, NIGERIA, RWANDA, SAO TOME AND PRINCIPE, SENEGAL, SEYCHELLES, SIERRA LEONE, SOMALIA, SOUTH AFRICA, SOUTH SUDAN, TANZANIA, TOGO, UGANDA, ZAMBIA, ZIMBABWE | 0.0025 1.5 8
     # A tailor at a treadle machine under a tree, the wheel spinning, bright wax print cloth draped on a line behind.
     box 0.1 0.76 0 0.3 0.03 0.55 8A6A44
     repeat 2 0 0 0.96
@@ -298,12 +294,12 @@ person -0.55 0 0 0 sit man top shirt F2F2EE bottom trousers 3A3A4A seat 0.45 han
     blob -2.6 3.6 -0.5 1.9 1.1 2.2 3A7A2A 0.35
 
 shape SCHOOL_WALKERS
-    home fleet:AFRICA | 0.003 1 6
+    home ANGOLA, BENIN, BOTSWANA, BURKINA FASO, BURUNDI, CAMEROON, CAPE VERDE, CENTRAL AFRICAN REPUBLIC, CHAD, COMOROS, CONGO, DJIBOUTI, DR CONGO, EQUATORIAL GUINEA, ERITREA, ESWATINI, ETHIOPIA, GABON, GAMBIA, GHANA, GUINEA, GUINEA-BISSAU, IVORY COAST, KENYA, LESOTHO, LIBERIA, MADAGASCAR, MALAWI, MALI, MAURITIUS, MOZAMBIQUE, NAMIBIA, NIGER, NIGERIA, RWANDA, SAO TOME AND PRINCIPE, SENEGAL, SEYCHELLES, SIERRA LEONE, SOMALIA, SOUTH AFRICA, SOUTH SUDAN, TANZANIA, TOGO, UGANDA, ZAMBIA, ZIMBABWE | 0.003 1 6
     # Children walking home from school in neat uniforms with their satchels, one rolling an old hoop beside them.
-person 0 0 -1.8 90 walk child top shirt F2F2F2 bottom shorts 1E5A3A carry backpack
-person 0.2 0 -0.8 90 walk child top shirt F2F2F2 bottom skirt 1E5A3A carry backpack
-person -0.1 0 0.2 90 walk child top shirt F2F2F2 bottom shorts 1E5A3A
-person 0.3 0 1.4 90 walk child top shirt F2F2F2 bottom skirt 1E5A3A carry bag
+person 0 0 -1.8 90 walk man child top shirt F2F2F2 bottom shorts 1E5A3A carry backpack uniform
+person 0.2 0 -0.8 90 walk woman child top shirt F2F2F2 bottom skirt 1E5A3A carry backpack uniform
+person -0.1 0 0.2 90 walk man child top shirt F2F2F2 bottom shorts 1E5A3A uniform
+person 0.3 0 1.4 90 walk woman child top shirt F2F2F2 bottom skirt 1E5A3A carry bag uniform
     hoop 0.3 0.3 2.4 0.3 0.02 12 2A2A2A
     tube 0.3 0.6 2.4 0.3 0.8 1.6 0.012 3 6A4A2A
 
@@ -367,7 +363,7 @@ person -0.55 0 0 0 sit elder man full robe F2EAD8 hat kufi F2F2F2 seat 0.45
 person 0.1 0 1.0 90 hold man top shirt F2F2F2 bottom trousers 1E1E1E apron 2A2A2A
 
 shape TANNUR_BAKER
-    home fleet:ARABIA, IRAN | 0.0025 3 10
+    home ALGERIA, BAHRAIN, EGYPT, IRAN, IRAQ, ISRAEL, JORDAN, KUWAIT, LEBANON, LIBYA, MAURITANIA, MOROCCO, OMAN, PALESTINE, QATAR, SAUDI ARABIA, SUDAN, SYRIA, TUNISIA, UAE, YEMEN | 0.0025 3 10
     # A bread oven of clay under a reed shade: the baker slapping flat rounds inside, a table stacked with warm loaves.
     cyl 0 0 -0.6 0.7 0.45 1.0 14 B88A5A
     cyl 0 1.0 -0.6 0.3 0.3 0.02 12 3A1A0A
@@ -404,7 +400,7 @@ shape CAMEL_WARNING_SIGN
     tube 0.02 1.98 -0.1 0.02 1.62 -0.04 0.025 4 1E1E1E
 
 shape CARPET_LINE
-    home fleet:ARABIA, TURKEY, IRAN | 0.0025 2 12 | country
+    home ALGERIA, BAHRAIN, EGYPT, IRAN, IRAQ, ISRAEL, JORDAN, KUWAIT, LEBANON, LIBYA, MAURITANIA, MOROCCO, OMAN, PALESTINE, QATAR, SAUDI ARABIA, SUDAN, SYRIA, TUNISIA, UAE, YEMEN, TURKEY | 0.0025 2 12 | country
     # Hand knotted carpets hung out by the road, deep reds and blues stirring in the wind, the weaver beside his stack.
     repeat 2 0 0 6
     tube -0.3 0 -3 -0.3 2.7 -3 0.07 6 6A4A2A
@@ -475,7 +471,7 @@ shape MASHRABIYA_HOUSE
     tube -0.2 2.55 2.4 0.12 2.62 2.4 0.02 4 2A2A2A
 
 shape SPICE_CONES
-    home fleet:ARABIA | 0.0025 1.5 6 | stand
+    home ALGERIA, BAHRAIN, EGYPT, IRAN, IRAQ, ISRAEL, JORDAN, KUWAIT, LEBANON, LIBYA, MAURITANIA, MOROCCO, OMAN, PALESTINE, QATAR, SAUDI ARABIA, SUDAN, SYRIA, TUNISIA, UAE, YEMEN | 0.0025 1.5 6 | stand
     # A spice seller's tubs heaped into perfect cones of saffron, paprika, cumin and green henna, baskets of dried roses before them.
     repeat 2 0 0 0.6
     cyl 0.2 0 -1.2 0.28 0.3 0.5 12 8A6A44
@@ -538,21 +534,8 @@ shape SHEPHERD_FLOCK
     home JORDAN, PALESTINE, SYRIA, IRAQ, LIBYA, ALGERIA, TUNISIA, MOROCCO, SAUDI ARABIA, IRAN, LEBANON, ISRAEL | 0.0035 4 40 | country
     # A shepherd with his crook leading fat tailed sheep over the stony ground, a black headed one in front.
 person 0 0 -2.8 90 walk man full robe 6A6258 hat keffiyeh C83A2A carry stick
-    repeat 2 0.9 0 1.6
-    blob -0.4 0.65 -1.2 0.34 0.35 0.55 E8E0CC 0.25
-    repeat 2 0.9 0 1.6
-    blob -0.4 0.85 -1.75 0.14 0.17 0.2 2A221E
-    repeat 2 -0.8 0 1.7
-    blob 0.6 0.65 0.2 0.34 0.35 0.55 D8CCB0 0.25
-    repeat 2 -0.8 0 1.7
-    blob 0.6 0.55 0.8 0.3 0.28 0.22 D8CCB0
-    repeat 2 -0.8 0 1.7
-    blob 0.6 0.85 -0.35 0.14 0.17 0.2 4A2E1E
-    repeat 2 0.9 0 1.6
-    tube -0.55 0 -1.5 -0.55 0.4 -1.5 0.045 4 2A221E
-    repeat 2 0.9 0 1.6
-    tube -0.25 0 -0.9 -0.25 0.4 -0.9 0.045 4 2A221E
-    repeat 2 -0.8 0 1.7
-    tube 0.45 0 -0.1 0.45 0.4 -0.1 0.045 4 4A3A2A
-    repeat 2 -0.8 0 1.7
-    tube 0.75 0 0.5 0.75 0.4 0.5 0.045 4 4A3A2A
+    animal awassi -0.4 0 -1.3 90 walk scale 1.0
+    animal awassi 0.6 0 -0.2 90 walk scale 0.95 turn 20
+    animal awassi -0.5 0 0.9 90 graze scale 1.05
+    animal awassi 0.6 0 1.7 90 walk scale 0.9 coat D8CCB0
+    animal lamb 0.0 0 2.5 90 walk

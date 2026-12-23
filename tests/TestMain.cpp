@@ -1987,6 +1987,8 @@ int main()
                 { "GHOST_TOWN_SALOON", "a building" },
                 { "CROP_DUSTER", "an aircraft" },
                 { "BUSH_AIRSTRIP", "an aircraft on a strip" },
+                { "NORIA_WHEEL", "a water wheel" },
+                { "SCHOOL_WALKERS", "a child's hoop" },
                 { "LOG_DECK", "stacked logs" },
                 { "MARSH_MUDHIF", "a reed house" },
                 { "ROUNDABOUT_ART", "a sculpture of cable drums" },
