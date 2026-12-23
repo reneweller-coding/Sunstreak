@@ -92,11 +92,32 @@ bool animalKnown( const std::string &kind );
 float animalBack( const std::string &kind );
 
 /**
- * @brief The most triangles an animal's close mesh may have: 460, 216 in a herd; small ones and birds 200, 160 in a herd.
+ * @brief The most triangles an animal's close mesh may have: 640, 280 in a herd; small ones and birds 260, 180 in a herd.
  * @param[in] spec  the animal
  * @return the budget
  */
 int animalBudget( const AnimalSpec &spec );
+
+/**
+ * @brief How many tails a species has.
+ * @param[in] kind  its name
+ * @return the number of its `tail` lines
+ */
+int animalTails( const std::string &kind );
+
+/**
+ * @brief Whether a species lives in the water.
+ * @param[in] kind  its name
+ * @return true for a swimmer
+ */
+bool animalSwims( const std::string &kind );
+
+/**
+ * @brief How far off its body the loosest root of an animal's ears, eyes, fins and horns stands (for the tests).
+ * @param[in] spec  the animal (its pose)
+ * @return as a part of the body's length (0: all on the body or in it)
+ */
+float animalLoosest( const AnimalSpec &spec );
 
 /**
  * @brief The words of an `animal` line after its place, direction and pose.

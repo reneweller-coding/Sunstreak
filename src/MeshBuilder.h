@@ -351,6 +351,13 @@ public:
     void shadeBelow( size_t first, float y, float k );
 
     /**
+     * @brief Gives the vertices from one on new colours.
+     * @param[in] first  the first vertex concerned
+     * @param[in] paint  turns each colour into the new one
+     */
+    void repaint( size_t first, const std::function<Color( Color )> &paint );
+
+    /**
      * @brief Tilts the vertices from one on along a direction, keeping them upright (a fence following a slope).
      * @param[in] first   the first vertex concerned
      * @param[in] origin  the point that stays

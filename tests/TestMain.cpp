@@ -3758,6 +3758,32 @@ int main()
         if ( !floating.empty() ) std::printf( "      not on the ground:%s\n", floating.c_str() );
         check( floating.empty(), "standing animals have their feet on the ground" );
 
+        // No land animal has two tails (a species that starts as a copy says its own in place of the copied one).
+        std::string tails;
+        for ( const std::string &kind : kinds )
+            if ( !animalSwims( kind ) && animalTails( kind ) > 1 ) tails += " " + kind;
+        if ( !tails.empty() ) std::printf( "      more than one tail:%s\n", tails.c_str() );
+        check( tails.empty(), "no land animal has more than one tail" );
+
+        // Ears, eyes, fins and horns sit on the body, in every pose.
+        std::string loose;
+        for ( const std::string &kind : kinds )
+        {
+            float worst = 0.0f;
+            int   in = 0;
+            for ( int pose = 0; pose < static_cast<int>( AnimalPoseE::COUNT ); ++pose )
+            {
+                AnimalSpec one;
+                one.m_kind = kind;
+                one.m_pose = static_cast<AnimalPoseE>( pose );
+                const float off = animalLoosest( one );
+                if ( off > worst ) worst = off, in = pose;
+            }
+            if ( worst > 0.04f ) loose += " " + kind + "(" + AnimalPoseNames[in] + " " + std::to_string( worst ) + ")";
+        }
+        if ( !loose.empty() ) std::printf( "      roots off the body:%s\n", loose.c_str() );
+        check( loose.empty(), "ears, eyes, fins and horns grow out of the body" );
+
         // The animals built in code stay as long and as broad as they were (traffic hits them as boxes).
         struct Old
         {

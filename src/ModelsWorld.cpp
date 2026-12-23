@@ -2721,7 +2721,7 @@ void Models::buildWorldProps()
         one.m_backHeight = w.m_back;
         one.m_coat = w.m_coat;
         one.m_key = which++;
-        one.m_budget = 360;   // they stand in the fields by the herd
+        one.m_budget = 420;   // they stand in the fields by the herd
         buildAnimal( add( w.m_kind, w.m_radius ), one );
     }
 

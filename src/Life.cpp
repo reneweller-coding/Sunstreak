@@ -1439,6 +1439,7 @@ MeshBuilder dogProto( Color c, bool lying )
     dog.m_pose = lying ? AnimalPoseE::LIE : AnimalPoseE::STAND;
     dog.m_coat = c;
     dog.m_scale = 0.9f;
+    dog.m_budget = 380;   // one of them is led by a person, whose triangles are counted
     MeshBuilder m;
     buildAnimal( m, dog );
     return m;

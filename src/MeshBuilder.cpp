@@ -79,6 +79,16 @@ void MeshBuilder::scaleSince( size_t first, Vector3 pivot, float k, Vector3 shif
     }
 }
 
+void MeshBuilder::repaint( size_t first, const std::function<Color( Color )> &paint )
+{
+    for ( size_t v = first; v < vertexCount(); ++v )
+    {
+        unsigned char *c = &m_col[v * 4];
+        const Color    k = paint( Color{ c[0], c[1], c[2], c[3] } );
+        c[0] = k.r, c[1] = k.g, c[2] = k.b, c[3] = k.a;
+    }
+}
+
 void MeshBuilder::smoothNormals( size_t first, float creaseDegrees )
 {
     const size_t n = m_pos.size() / 3;

@@ -193,6 +193,86 @@ const char *const SheetAnimals =
     "walrus fish shark whale orca dolphin manta squid octopus clownfish hammerhead narwhal mola "
     "seapenguin:swim wildebeest longhorn jaguar:lie anteater sloth:sit raccoon:sit tapir spidercrab";
 
+/**
+ * @brief A data shape on a sheet, shrunk or grown to its place.
+ * @param[in] name  the shape's name
+ * @return the item
+ */
+Item shapeItem( const std::string &name )
+{
+    return { [name]( MeshBuilder &mb )
+             {
+                 for ( const DataShape &shape : dataShapes() )
+                 {
+                     if ( shape.m_name != name ) continue;
+                     MeshBuilder one;
+                     buildDataShape( one, shape, nullptr, true );
+                     Vector3 lo{}, hi{};
+                     if ( !one.bounds( lo, hi ) ) return;
+                     const float k = 4.2f / std::max( { hi.x - lo.x, hi.z - lo.z, ( hi.y - lo.y ) * 1.2f, 0.01f } );
+                     mb.append( one, Vector3{ 0.0f, std::max( 0.0f, -lo.y * k ), 0.0f }, 0.0f, k );
+                     return;
+                 }
+             },
+             0.85f };
+}
+
+/**
+ * @brief The animals that are put together elsewhere: a running dog of its two halves, hens and the birds of the sky.
+ * @return the items
+ */
+std::vector<Item> ornaments()
+{
+    std::vector<Item> items;
+    for ( const char *name : { "TOWN_MUSICIANS", "ROOSTER_TEEPEES", "PAINTED_HORN_BULLOCK_CART", "GAUCHO_RIDER",
+                               "CAMEL_CARAVAN", "OXCART_PAINTED", "STORK_NEST_POLE", "GOAT_HERD" } )
+        items.push_back( shapeItem( name ) );
+    items.push_back( { []( MeshBuilder &mb )
+                       {
+                           AnimalSpec dog;
+                           dog.m_kind = "dog";
+                           dog.m_pose = AnimalPoseE::RUN;
+                           dog.m_scale = 0.9f;
+                           MeshBuilder both;
+                           both.append( animalHalf( dog, true, 0.26f ), Vector3{ 0.0f, 0.0f, 0.26f }, 0.0f, 1.0f );
+                           both.append( animalHalf( dog, false, -0.24f ), Vector3{ 0.0f, 0.0f, -0.24f }, 0.0f, 1.0f );
+                           mb.append( both, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 2.6f );
+                       },
+                       1.3f } );
+    items.push_back( { []( MeshBuilder &mb )
+                       {
+                           MeshBuilder hens;
+                           for ( int i = 0; i < 3; ++i )
+                           {
+                               AnimalSpec hen;
+                               hen.m_kind = i == 2 ? "rooster" : "hen";
+                               hen.m_pose = i == 1 ? AnimalPoseE::GRAZE : AnimalPoseE::STAND;
+                               hen.m_pos = { static_cast<float>( i - 1 ) * 0.55f, 0.0f, i == 1 ? 0.3f : 0.0f };
+                               hen.m_yaw = 1.2f;
+                               buildAnimal( hens, hen, AnimalDetailE::NEAR );
+                           }
+                           mb.append( hens, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 2.8f );
+                       },
+                       0.3f } );
+    items.push_back( { []( MeshBuilder &mb )
+                       {
+                           const BirdQuadT quad = [&]( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col )
+                           {
+                               mb.quad( a, b, c, d, col );
+                               mb.quad( a, d, c, b, col );
+                           };
+                           birdShape( { -0.9f, 1.4f, 0.0f }, { 0, 0, 1 }, { 1, 0, 0 }, 1.1f, 1.0f, 0.5f, false, 0.0f,
+                                      Color{ 120, 110, 100, 255 }, quad );
+                           skyBird( { 1.2f, 2.2f, 0.0f }, { 0, 0, 1 }, { 1, 0, 0 }, 0.6f, 1.2f, 0.4f, Color{ 60, 56, 52, 255 },
+                                    quad );
+                           birdShape( { 0.3f, 0.4f, 0.8f }, { 0, 0, 1 }, { 1, 0, 0 }, 1.0f, 1.0f, 0.0f, true, 0.0f,
+                                      Color{ 110, 120, 140, 255 }, quad );
+                       },
+                       0.6f } );
+    for ( const char *name : { "SHARK", "KING_CRAB", "MANTA" } ) items.push_back( shapeItem( name ) );
+    return items;
+}
+
 }   // namespace
 
 ModelSheet buildModelSheet( const std::string &name )
@@ -446,6 +526,7 @@ ModelSheet buildModelSheet( const std::string &name )
         }
         return layout( items, sheet == 1 ? 3 : 5, 4.0f, 5.2f );
     }
+    if ( name == "ornaments" ) return layout( ornaments(), 5, 5.0f, 5.6f );
     if ( name == "heads" )
     {   // Heads and shoulders, up close: men with their beards, women with their hair, and both as built from afar.
         const HairE    men[8] = { HairE::DEFAULT, HairE::BALD,    HairE::AFRO,  HairE::CURLS,
