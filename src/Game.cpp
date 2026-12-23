@@ -2135,8 +2135,8 @@ void Game::simulate( float dt, bool autopilotOn )
             in.m_throttle = std::min( in.m_throttle, 1.0f - ai.m_brake );
         }
     }
-    // A frame is cut into equal steps: what was left over after whole ones could be a millionth of a second, and a
-    // speed worked out over that is nothing but rounding errors (it threw the car into the air now and then).
+    // A frame is cut into equal steps: what was left over after whole ones could be a millionth of a second, too short
+    // to tell a level road from one that falls away, and the car counted as off the ground for that frame.
     const int steps = dt > 1e-6f ? std::max( 1, static_cast<int>( std::ceil( dt / PhysicsStep - 0.01f ) ) ) : 0;
     for ( int i = 0; i < steps; ++i )
     {

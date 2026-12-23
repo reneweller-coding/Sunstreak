@@ -1521,6 +1521,7 @@ int main()
         {   // Running into something stops or turns the car, it does not lift it off the road.
             Models models;
             models.m_traffic.resize( 1 );
+            // Every third step is a tiny one, as when a frame leaves next to nothing over.
             float highest = 0.0f;
             int   met = 0;
             for ( const char *where : { "LAGOS", "MUMBAI", "ROME", "SAPA" } )
@@ -1543,7 +1544,7 @@ int main()
                         traffic.reset( 7, me.m_s );
                         traffic.m_density = 0.0f;
                         if ( hit ) traffic.crashNow( size.x > 8.0f ? 2 : 1, me, road, models );
-                        for ( int k = 0; k < 120 * 4; ++k )
+                        for ( int k = 0; k < 120 * 6; ++k )
                         {
                             TrafficEvents ev;
                             CarInput      in;
@@ -1551,8 +1552,9 @@ int main()
                             const float to = traffic.m_cars.empty() ? 0.0f : traffic.m_cars.front().m_x;
                             in.m_steer = clampf( ( to - me.m_x ) * 0.5f, -1.0f, 1.0f );
                             const float was = me.m_speed;
-                            me.update( in, road, 1.0f / 120.0f, false );
-                            traffic.update( 1.0f / 120.0f, road, me, models, ev );
+                            const float dt = k % 3 == 2 ? 2.0e-5f : 1.0f / 120.0f;
+                            me.update( in, road, dt, false );
+                            traffic.update( dt, road, me, models, ev );
                             met += me.m_speed < was - 4.0f ? 1 : 0;
                             const double over = me.m_y - road.surfaceHeight( me.m_s, me.m_x );
                             lift[hit] = std::max( lift[hit], static_cast<float>( over ) );
@@ -1566,28 +1568,25 @@ int main()
                 }
             std::printf( "      %d collisions, at most %.2f m off the road\n", met, static_cast<double>( highest ) );
             check( met >= 12 && highest < 0.12f, "a crash does not throw the car into the air" );
-            // Nor does a step of next to no time (what may be left over of a frame), wherever it falls.
+            // A step of next to no time (what may be left over of a frame) does not count as a take-off.
             TrackParams flat;
             flat.m_biome = biomeId( "LAGOS" );
             Track road( 3, flat );
             road.generateTo( 4000.0 );
-            float thrown = 0.0f;
-            for ( float rest : { 1.2e-6f, 2.0e-6f, 7.0e-6f, 3.0e-5f } )
+            int       off = 0;
+            PlayerCar me;
+            me.reset( carSpec( 0 ), 100.0, 0.0f, road );
+            me.m_speed = 33.0f;
+            for ( int k = 0; k < 120 * 20; ++k )
             {
-                PlayerCar me;
-                me.reset( carSpec( 0 ), 100.0, 0.0f, road );
-                me.m_speed = 33.0f;
-                for ( int k = 0; k < 120 * 20; ++k )
-                {
-                    CarInput in;
-                    in.m_throttle = 0.4f;
-                    in.m_steer = clampf( -me.m_x * 0.5f, -1.0f, 1.0f );
-                    me.update( in, road, k % 3 == 2 ? rest : 1.0f / 120.0f, false );
-                    thrown = std::max( thrown, static_cast<float>( me.m_y - road.surfaceHeight( me.m_s, me.m_x ) ) );
-                }
+                CarInput in;
+                in.m_throttle = 0.4f;
+                in.m_steer = clampf( -me.m_x * 0.5f, -1.0f, 1.0f );
+                me.update( in, road, k % 3 == 2 ? 2.0e-6f : 1.0f / 120.0f, false );
+                off += me.m_airborne ? 1 : 0;
             }
-            std::printf( "      with tiny steps at most %.3f m off the road\n", static_cast<double>( thrown ) );
-            check( thrown < 0.1f, "a tiny step does not throw the car into the air" );
+            if ( off ) std::printf( "      off the ground on %d steps of a level road\n", off );
+            check( off == 0, "a tiny step on a level road does not count as a take-off" );
         }
         {   // Touring friends behind one who lies on the road: they brake or go round, not through.
             Models models;
