@@ -3184,6 +3184,7 @@ int main()
         float  deepest = 0.0f;
         std::set<std::string> languages;
         bool   everywhere = true;
+        std::map<std::string, std::string> spoken;   // of the last shop of a country: its first language
         for ( int b = 0; b < biomeCount(); ++b )
         {
             const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
@@ -3196,6 +3197,7 @@ int main()
                 const ShopChoice choice = shopChoice( shop );
                 everywhere = everywhere && !choice.m_word.empty();
                 languages.insert( choice.m_lang );
+                spoken[place.m_country] = choice.m_lang;
                 MeshBuilder near, far;
                 buildShop( shop, near, far );
                 buildShopGoods( shop, near );
@@ -3210,6 +3212,10 @@ int main()
         std::printf( "      %zu shop words in %zu languages; near %zu triangles at most, %zu on average, far %zu; goods %.2f m out\n",
                      shopWordCount(), languages.size(), heaviest, total / built, farthest, static_cast<double>( deepest ) );
         check( everywhere && languages.size() > 35, "every country's shops have a word in its language" );
+        // Countries without a line of their own have that of their part of the world, not the one for all places.
+        check( spoken["RUSSIA"] == "ru" && spoken["USA"] == "usen" && spoken["ENGLAND"] == "uken" &&
+                   spoken["AUSTRALIA"] == "aus" && spoken["COLOMBIA"] == "es",
+               "a line for a part of the world counts before the line for all places" );
         check( heaviest <= ShopNearBudget && total / built <= 450 && farthest <= ShopFarBudget, "shops keep to their triangle budgets" );
         check( deepest < 1.45f, "goods and posts leave the pavement free" );
     }
@@ -3386,6 +3392,21 @@ int main()
     }
     {   // The look of the streets (data/streetscape.txt): the lines read, lamps, furniture and trees keep their budgets.
         check( streetscapeErrors() == 0, "data/streetscape.txt reads without errors" );
+        std::map<std::string, std::string> streets;   // of a country's last place: the shapes its pavements may have
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !place.m_country ) continue;
+            std::set<int> shapes;
+            for ( uint64_t i = 0; i < 400; ++i )
+                for ( int shape : streetStyle( place ).furniture( i * 7919 ).m_shapes ) shapes.insert( shape );
+            std::string &all = streets[place.m_country];
+            all.clear();
+            for ( int shape : shapes ) all += std::to_string( shape ) + " ";
+        }
+        check( streets["USA"] != streets["GERMANY"] && streets["GERMANY"] != streets["RUSSIA"] &&
+                   streets["USA"] != streets["AUSTRALIA"],
+               "the pavements of the parts of the world have furniture of their own" );
         std::vector<LampLine> lamps;
         std::vector<int>      furniture;
         streetShapes( lamps, furniture );

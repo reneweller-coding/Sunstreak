@@ -98,22 +98,6 @@ bool readLine( const std::string &line, StyleLine &out )
 }
 
 /**
- * @brief How particular the words are by which a line belongs to a place.
- * @param[in] where  the line's words
- * @param[in] place  the place
- * @return 4 it names the place, 3 its region, 2 its country, 1 its part of the world, 0 it does not belong there
- */
-int particular( const LifeScene &where, const LifeContext &place )
-{
-    if ( !lifeBelongs( where, place ) ) return 0;
-    auto has = []( const std::vector<std::string> &list, const std::string &word )
-    { return std::find( list.begin(), list.end(), word ) != list.end(); };
-    if ( place.m_place && has( where.m_places, place.m_place ) ) return 4;
-    if ( place.m_region && has( where.m_regions, std::string( place.m_country ) + ":" + place.m_region ) ) return 3;
-    return has( where.m_countries, place.m_country ) ? 2 : 1;
-}
-
-/**
  * @brief The file, read once and again after the data was reloaded.
  * @return what it says
  */
@@ -155,7 +139,7 @@ const Architecture &architecture()
                     {
                         if ( std::find( s.m_kinds.begin(), s.m_kinds.end(), pr.m_kind ) == s.m_kinds.end() ) continue;
                         const size_t front = s.m_style.m_front > 0.0f ? 1 : 0;
-                        const int    fits = particular( s.m_where, ctx );
+                        const int    fits = lifeParticular( s.m_where, ctx );
                         if ( fits <= best[front] ) continue;
                         best[front] = fits;
                         ( front ? styles.m_front : styles.m_ofRule )[r] = &s.m_style;

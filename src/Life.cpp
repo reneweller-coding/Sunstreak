@@ -301,6 +301,19 @@ bool lifeBelongs( const LifeScene &scene, const LifeContext &ctx )
     return ( scene.m_fleets & ( 1u << static_cast<unsigned>( ctx.m_fleet ) ) ) != 0;
 }
 
+int lifeParticular( const LifeScene &where, const LifeContext &place )
+{
+    if ( !lifeBelongs( where, place ) ) return 0;
+    auto has = []( const std::vector<std::string> &list, const std::string &word )
+    { return std::find( list.begin(), list.end(), word ) != list.end(); };
+    if ( place.m_place && has( where.m_places, place.m_place ) ) return 5;
+    if ( place.m_country && place.m_region &&
+         has( where.m_regions, std::string( place.m_country ) + ":" + place.m_region ) )
+        return 4;
+    if ( place.m_country && has( where.m_countries, place.m_country ) ) return 3;
+    return where.m_fleets == ( 1u << static_cast<unsigned>( FleetE::COUNT ) ) - 1u ? 1 : 2;
+}
+
 const LifeScene *lifePick( LifePlaceE place, const LifeContext &ctx, float roll )
 {
     if ( switchedOff() ) return nullptr;

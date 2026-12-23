@@ -21,7 +21,7 @@ namespace
 
 constexpr long PoleSpan = 7;        ///< segments between two cable poles (35 m)
 constexpr long TreeStep = 4;        ///< segments between two street trees (20 m)
-constexpr long FurnitureStep = 5;   ///< segments between two groups of furniture (25 m)
+constexpr long FurnitureStep = 3;   ///< segments between two groups of furniture (15 m)
 
 /**
  * @brief A tree's crown part: a lumpy ball with smooth normals, darker below.
@@ -255,7 +255,7 @@ void cable( MeshBuilder &m, Vector3 a, Vector3 b, float wide )
  */
 const FurnitureGroup *groupAt( const StreetSite &site, const StreetStyle &style, long j )
 {
-    if ( style.m_furniture.empty() || j % FurnitureStep != ( site.m_side > 0.0f ? 2 : 4 ) ) return nullptr;
+    if ( style.m_furniture.empty() || j % FurnitureStep != ( site.m_side > 0.0f ? 2 : 1 ) ) return nullptr;
     const uint64_t h = hash64( site.m_seed + 911 + static_cast<uint64_t>( j ) * 2 + ( site.m_side > 0.0f ) );
     if ( h % 100 >= 85 ) return nullptr;
     return &style.furniture( h >> 8 );
@@ -426,8 +426,7 @@ void bakeFurniture( const StreetSite &site, const StreetStyle &style, const Mode
 {
     const long            j = site.m_j;
     const FurnitureGroup *g = groupAt( site, style, j );
-    if ( !g || site.m_pave <= 0.0f || site.m_reserved || site.m_crossingAt( j ) || site.m_lampAt( j ) ) return;
-    if ( !style.m_trees.empty() && j % TreeStep == ( site.m_side > 0.0f ? 1 : 3 ) ) return;   // the tree's place
+    if ( !g || site.m_pave <= 0.0f || site.m_reserved || site.m_crossingAt( j ) ) return;
     const uint64_t h = hash64( site.m_seed + 1319 + static_cast<uint64_t>( j ) * 2 + ( site.m_side > 0.0f ) );
     float          length = 0.0f;
     for ( int shape : g->m_shapes )
@@ -435,7 +434,12 @@ void bakeFurniture( const StreetSite &site, const StreetStyle &style, const Mode
         Vector3 lo, hi;
         if ( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( shape ) ).bounds( lo, hi ) ) length += hi.z - lo.z + 0.25f;
     }
-    float       along = -length * 0.5f;
+    // A tree stands in the middle of its segment and a lamp at the start of its own: the group moves on past the tree, and
+    // only a short one stands next to a lamp.
+    const bool tree = !style.m_trees.empty() && j % TreeStep == ( site.m_side > 0.0f ? 1 : 3 );
+    if ( length > ( tree ? 3.4f : 4.4f ) && ( site.m_lampAt( j ) || site.m_lampAt( j + 1 ) || tree ) ) return;
+    if ( tree && ( site.m_lampAt( j + 1 ) || site.m_crossingAt( j + 1 ) || !site.m_streetAt( j + 1 ) ) ) return;
+    float       along = ( tree ? SegmentLength * 0.5f : 0.0f ) - length * 0.5f;
     const float yaw = site.m_heading + ( site.m_side < 0.0f ? Tau * 0.5f : 0.0f );
     SeasonLook  look;
     look.m_winter = site.m_season.m_winter;

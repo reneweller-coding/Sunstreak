@@ -210,22 +210,6 @@ bool readOption( const std::string &word, Look &look )
 }
 
 /**
- * @brief How particular the words are by which a line belongs to a place (as for data/architecture.txt).
- * @param[in] where  the line's words
- * @param[in] place  the place
- * @return 4 it names the place, 3 its region, 2 its country, 1 its part of the world, 0 it does not belong there
- */
-int particular( const LifeScene &where, const LifeContext &place )
-{
-    if ( !lifeBelongs( where, place ) ) return 0;
-    auto has = []( const std::vector<std::string> &list, const std::string &word )
-    { return std::find( list.begin(), list.end(), word ) != list.end(); };
-    if ( place.m_place && has( where.m_places, place.m_place ) ) return 4;
-    if ( place.m_region && has( where.m_regions, std::string( place.m_country ) + ":" + place.m_region ) ) return 3;
-    return place.m_country && has( where.m_countries, place.m_country ) ? 2 : 1;
-}
-
-/**
  * @brief Reads the traced letters.
  * @param[in,out] out  where to
  */
@@ -363,7 +347,7 @@ const Shops &shops()
                 int best = 0;
                 for ( const Look &look : out.m_looks )
                 {
-                    const int fits = particular( look.m_where, ctx );
+                    const int fits = lifeParticular( look.m_where, ctx );
                     if ( fits <= best ) continue;
                     best = fits;
                     out.m_places[&place] = &look;

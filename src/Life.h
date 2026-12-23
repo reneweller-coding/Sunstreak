@@ -228,6 +228,15 @@ LifeReach lifeReach( LifeKindE kind );
 bool lifeBelongs( const LifeScene &scene, const LifeContext &ctx );
 
 /**
+ * @brief How particular the words are by which a line of a data file belongs to a place.
+ * @param[in] where  the line's words
+ * @param[in] place  the place
+ * @return 5 it names the place, 4 its region, 3 its country, 2 its part of the world, 1 it is for all places, 0 it does
+ *         not belong there
+ */
+int lifeParticular( const LifeScene &where, const LifeContext &place );
+
+/**
  * @brief The scene a cell of road holds, if any: the scenes of the kind of place that belong there, each by its chance.
  * @param[in] place  the kind of place
  * @param[in] ctx    where and when
