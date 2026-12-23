@@ -1,0 +1,692 @@
+# Town houses of Africa and Arabia (data/architecture.txt says where they stand; the rules for their shapes are at the
+# head of 95-town-houses-europe.txt). Jeddah's houses are in 95-town-houses-asia.txt.
+
+# ---- Morocco ----------------------------------------------------------------------------------------------------------
+
+shape MEDINA_GRILLE
+    # A house of the Marrakech medina: rose-red plaster, small windows behind iron grilles, a cedar screen, a plaster
+    # band and a stepped parapet with an awning on the terrace.
+    box -0.5 4.8 0 5.5 4.8 5 A
+    casements 5 5.0 -4.6 0 1 4.0 1.6 2 1 0.65 1.0 E8D8C0 lit 0.3
+    repeat 2 0 0 2.0
+    railing 5.12 4.95 -4.25 0 1 1.3 1.7 2A2420 5
+    box 5.3 6.3 2.3 0.3 1.1 1.3 6A4228
+    casements 5.6 5.4 1.1 0 1 2.4 1.8 3 1 0.5 1.4 9A6A40 bar lit 0.4
+    box 5.45 7.5 2.3 0.45 0.09 1.5 3E7A58
+    tbox 5.05 4.6 2.3 0.05 1.0 5.3 5.2 2.3 0.3 1.3 A:0.85
+    box 5.06 7.95 -2.5 0.06 0.1 2.5 E8D8C0
+    casements 5 8.2 -4.4 0 1 3.6 1.2 3 1 0.4 0.7 E8D8C0 lit 0.3
+    box 4.95 9.95 0 0.18 0.35 5 A
+    box 5.0 10.35 0 0.24 0.07 5 A:1.15
+    repeat 4 0 0 0.75
+    box 4.95 10.65 -4.7 0.2 0.25 0.22 A
+    repeat 4 0 0 0.75
+    box 4.95 10.65 2.45 0.2 0.25 0.22 A
+    repeat 2 0 0 2.8
+    box 3.6 10.8 -1.6 0.06 1.2 0.06 6A4228
+    tbox 2.6 11.9 -0.2 1.3 1.5 2.6 12.15 -0.2 1.1 1.3 E8E0C8
+    dome -2.5 9.6 2.6 0.55 0.2 D0D0CC
+    casements -6 4.6 5 0 -1 10 4 4 1 0.6 0.9 E8D8C0
+
+shape MEDINA_SHUTTERS
+    # Its neighbour, a floor higher: green shutters, a tiled green hood over the middle window, rainspouts and
+    # satellite dishes over the terrace.
+    box -0.5 5.9 0 5.5 5.9 5 A
+    casements 5 5.0 -5 0 1 10 5.6 3 2 0.75 1.25 E8D8C0 shutters 2F6E4E sill E8D8C0 lit 0.3
+    tbox 5.3 7.0 0 0.35 0.85 5.05 7.45 0 0.05 0.6 2E7A58
+    box 5.55 4.4 0 0.55 0.1 0.9 6A4228
+    railing 6.08 4.5 -0.9 0 1 1.8 0.9 2A2420 7
+    repeat 4 0 0 2.9
+    box 5.35 10.9 -4.35 0.4 0.07 0.07 6A4228
+    box 5.05 11.6 0 0.18 0.14 5 A:1.14
+    box 4.95 12.1 -2.6 0.15 0.45 2.4 A
+    box 4.95 12.35 2.6 0.15 0.7 2.4 A:0.93
+    repeat 3 0 0 1.2
+    box 4.95 13.25 1.4 0.15 0.2 0.3 A:0.93
+    dome 2.5 11.8 -3.0 0.6 0.25 D4D4D0
+    tube 2.5 11.8 -3.0 3.0 12.5 -3.0 0.04 4 707070
+    box 1.0 12.6 1.4 1.0 0.8 1.3 A:0.9
+    casements -6 4.6 5 0 -1 10 6 4 2 0.6 0.9 E8D8C0
+
+# ---- Lagos ------------------------------------------------------------------------------------------------------------
+
+shape LAGOS_VERANDA
+    # Two floors and a shop: a deep veranda upstairs with round concrete posts and a balustrade of openwork blocks,
+    # louvre windows, a tin roof with a broad eave and a water tank on its stand.
+    box -1.3 3.9 0 4.7 3.9 5 A
+    box 4.4 4.3 0 1.2 0.12 5 D8D4C8
+    box 5.52 4.9 0 0.08 0.48 5 A:1.12
+    repeat 19 0 0 0.52
+    box 5.62 4.9 -4.68 0.03 0.28 0.13 6A6258
+    box 5.52 5.45 0 0.12 0.07 5 E8E4D8
+    repeat 5 0 0 2.38
+    cyl 5.45 5.5 -4.76 0.14 0.14 2.3 6 E8E4D8
+    casements 3.4 4.6 -5 0 1 10 2.4 4 1 1.2 1.7 E8E4D8 lit 0.45
+    repeat 6 0 0.27 0
+    box 3.49 5.0 -3.75 0.03 0.03 0.6 8AA0A8
+    repeat 6 0 0.27 0
+    box 3.49 5.0 -1.25 0.03 0.03 0.6 8AA0A8
+    repeat 6 0 0.27 0
+    box 3.49 5.0 1.25 0.03 0.03 0.6 8AA0A8
+    repeat 6 0 0.27 0
+    box 3.49 5.0 3.75 0.03 0.03 0.6 8AA0A8
+    box 4.4 7.95 0 1.25 0.14 5 D8D4C8
+    gable -0.8 8.1 0 6.6 4.6 2.0 0.4 B A
+    box 5.95 7.9 0 0.12 0.14 5 B:0.75
+    repeat 4 0 0 1.0
+    box -3.6 10.2 1.6 0.07 1.1 0.07 60646A
+    cyl -3.6 11.2 3.1 0.95 0.95 1.6 9 26282C
+    casements -6 4.4 5 0 -1 10 2.8 4 1 1.0 1.3 E8E4D8
+
+shape LAGOS_PLAZA
+    # The newer corner block: three floors, long balconies with painted slabs, sun shades, air conditioners, a flat
+    # roof with tanks, a dish and a sign board.
+    box -1 6.4 0 5 6.4 5 A
+    repeat 3 0 3.2 0
+    box 4.85 4.35 0 0.95 0.14 5 B
+    repeat 3 0 3.2 0
+    railing 5.78 4.49 -5 0 1 10 0.95 E4E0D4 28
+    repeat 3 0 3.2 0
+    box 5.8 5.45 0 0.08 0.05 5 E4E0D4
+    casements 4 4.6 -5 0 1 10 9.6 4 3 1.5 1.8 E4E0D4 bar lit 0.45
+    repeat 3 0 0 4.9
+    box 4.9 8.8 -4.9 0.9 4.4 0.1 A:0.8
+    box 4.3 6.9 -3.7 0.3 0.28 0.4 DCDCD4
+    box 4.3 10.1 1.2 0.3 0.28 0.4 DCDCD4
+    box 5.0 7.3 2.45 0.8 0.05 1.5 3A70A8
+    box 4.9 13.3 0 0.95 0.14 5 B
+    box 4.0 14.0 0 0.12 0.55 5 A
+    box 4.2 15.5 -1.5 0.1 0.95 2.6 F0E8D0
+    box 4.32 15.75 -1.5 0.02 0.22 2.1 C03C30
+    box 4.32 15.15 -1.5 0.02 0.16 1.6 2E5A8C
+    cyl -2 12.8 2.8 0.9 0.9 1.6 9 26282C
+    cyl -2 12.8 0.7 0.9 0.9 1.6 9 26282C
+    dome 1.5 13.3 3.6 0.7 0.3 D4D4D0
+    casements -6 4.6 5 0 -1 10 8 4 3 1.0 1.3 E4E0D4
+
+shape LAGOS_TINROOF
+    # The old kind: a low house under a steep rusty tin hip roof, wooden shutters and a narrow gallery.
+    box -1 3.6 0 5 3.6 5 A
+    box 4.5 4.3 0 1.1 0.1 5 8A8478
+    railing 5.55 4.4 -5 0 1 10 0.9 3A6A72 24
+    box 5.55 5.32 0 0.07 0.05 5 3A6A72
+    repeat 4 0 0 3.25
+    box 5.5 5.8 -4.88 0.07 1.4 0.07 3A6A72
+    casements 4 4.5 -5 0 1 10 2.3 3 1 1.1 1.7 E8E4D8 shutters 3A6A72 lit 0.4
+    tbox 4.85 7.15 0 0.85 5 4.0 7.7 0 0.1 5 B:0.85
+    hip -0.8 7.2 0 5.0 4.9 3.0 0.1 B
+    box -0.8 10.2 0 0.14 0.1 0.25 B:0.7
+    casements -6 4.4 5 0 -1 10 2.6 3 1 1.0 1.2 E8E4D8
+
+shape MEDINA_BLUE
+    # A house of Chefchaouen: walls washed in blues over white, a deep blue door and window frames, flower pots on the
+    # wall and a roof of old tiles.
+    box -0.5 4.4 0 5.5 4.4 5 A
+    box 5.03 4.3 0 0.04 0.3 5 E8F0F4
+    casements 5 4.9 -4.6 0 1 5.0 1.7 2 1 0.8 1.2 1E5A9A shutters 1E5A9A lit 0.35
+    casements 5 5.0 1.4 0 1 3.0 2.3 1 1 1.0 2.0 1E5A9A head E8F0F4 lit 0.3
+    cyl 4.98 7.05 2.9 0.6 0.6 0.09 10 E8F0F4
+    repeat 5 0 0 0.6
+    cyl 5.18 6.95 -3.7 0.11 0.17 0.26 6 2A6AB0
+    repeat 5 0 0 0.6
+    blob 5.18 7.35 -3.7 0.2 0.18 0.22 D83838
+    casements 5 7.3 -4.4 0 1 8.8 1.3 3 1 0.55 0.8 1E5A9A lit 0.35
+    tbox 5.35 8.8 0 0.6 5 4.7 9.35 0 0.05 5 B
+    repeat 14 0 0 0.7
+    box 5.92 8.86 -4.55 0.05 0.09 0.18 B:0.7
+    gable -1 8.8 0 5.6 4.7 1.4 0.3 B A
+    casements -6 4.6 5 0 -1 10 3.6 4 1 0.6 0.9 1E5A9A
+
+shape ESSAOUIRA_HOUSE
+    # A house of Essaouira: lime white with cobalt shutters and doors, a stone band, a little iron balcony and a flat
+    # parapet with square spouts.
+    box -0.5 5.2 0 5.5 5.2 5 A
+    box 5.1 4.4 0 0.1 0.18 5 C8A878
+    casements 5 4.9 -5 0 1 10 2.4 3 1 0.95 1.8 C8A878 shutters 1C4E9A lit 0.3
+    casements 5 8.0 -5 0 1 6.6 1.7 2 1 0.8 1.1 1C4E9A bar lit 0.3
+    casements 5 7.8 1.9 0 1 2.8 2.2 1 1 1.0 1.9 C8A878 shutters 1C4E9A lit 0.4
+    box 5.45 7.75 3.3 0.45 0.08 1.1 C8A878
+    railing 5.88 7.85 2.2 0 1 2.2 0.9 1C4E9A 9
+    box 5.08 10.35 0 0.1 0.12 5 C8A878
+    box 4.95 10.85 0 0.14 0.4 5 A
+    repeat 4 0 0 2.8
+    box 5.3 10.45 -4.2 0.3 0.07 0.07 8A7858
+    merlons 4.95 11.2 -4.8 4.95 11.2 -1.0 0.18 A
+    casements -6 4.6 5 0 -1 10 5 4 2 0.7 1.0 1C4E9A
+
+shape SIDI_BOU_HOUSE
+    # A house of Sidi Bou Said: dazzling white, a turned wooden bay window painted sky blue, studded blue doors and
+    # window grilles, a white dome on the roof.
+    box -0.5 4.8 0 5.5 4.8 5 A
+    tbox 5.05 4.5 -1.8 0.06 1.0 5.55 5.3 -1.8 0.55 1.5 2A7AC0
+    box 5.55 6.55 -1.8 0.5 1.25 1.45 2A7AC0
+    casements 6.05 5.5 -3.2 0 1 2.8 2.1 3 1 0.65 1.7 5AA8E0 bar lit 0.4
+    repeat 8 0 0 0.36
+    box 6.12 5.55 -3.06 0.02 0.3 0.05 1A5A9A
+    cyl 5.55 7.8 -1.8 0.3 0.3 0.1 8 2A7AC0
+    tbox 5.6 7.85 -1.8 0.65 1.65 5.1 8.5 -1.8 0.1 1.2 2A7AC0
+    casements 5 5.0 0.6 0 1 1.7 2.6 1 1 1.1 2.3 2A7AC0 bar lit 0.35
+    cyl 4.98 7.45 1.45 0.66 0.66 0.1 10 2A7AC0
+    box 5.3 6.0 3.55 0.3 0.75 0.75 2A7AC0
+    casements 5.6 5.4 2.95 0 1 1.2 1.2 1 1 0.9 1.0 5AA8E0 bar lit 0.4
+    tbox 5.4 6.75 3.55 0.45 0.9 5.05 7.15 3.55 0.05 0.65 2A7AC0
+    railing 5.65 5.3 2.9 0 1 1.3 0.7 1A5A9A 7
+    casements 5 8.0 -4.2 0 1 8.4 1.2 4 1 0.6 0.8 2A7AC0 lit 0.3
+    box 4.95 9.95 0 0.14 0.35 5 A
+    box 4.98 10.36 0 0.18 0.08 5 2A7AC0
+    dome 2.6 9.6 2.0 2.0 1.9 F8F8F4
+    cyl 2.6 11.45 2.0 0.08 0.02 0.6 5 2A7AC0
+    casements -6 4.6 5 0 -1 10 4.4 4 1 1.0 1.4 2A7AC0
+
+shape CASABLANCA_DECO
+    # An Art Deco block of Casablanca: white stucco, a rounded bay up the middle, balconies with curved ends, fluted
+    # bands and a stepped crown.
+    box -0.5 9.6 0 5.5 9.6 5 A
+    cyl 4.2 4.3 0 1.7 1.7 13.6 14 A
+    casements 5.93 4.9 -0.9 0 1 1.8 12.4 2 4 0.6 1.6 3A5A62 bar lit 0.45
+    casements 5 4.9 -4.7 0 1 2.9 12.4 1 4 1.5 1.9 3A5A62 bar lit 0.45
+    casements 5 4.9 1.8 0 1 2.9 12.4 1 4 1.5 1.9 3A5A62 bar lit 0.45
+    repeat 3 0 3.1 0
+    box 5.45 7.4 -3.1 0.45 0.1 1.5 D8D4C8
+    repeat 3 0 3.1 0
+    box 5.45 7.4 3.1 0.45 0.1 1.5 D8D4C8
+    repeat 3 0 3.1 0
+    railing 5.88 7.5 -4.6 0 1 3.0 0.9 2A2E32 10
+    repeat 3 0 3.1 0
+    railing 5.88 7.5 1.6 0 1 3.0 0.9 2A2E32 10
+    cyl 4.2 17.9 0 2.0 2.0 0.22 14 D8D4C8
+    box 5.3 17.4 0 0.3 0.16 5 D8D4C8
+    box 5.0 18.1 0 0.14 0.55 5 A
+    cyl 4.2 18.1 0 1.4 1.4 1.3 14 A
+    cyl 4.2 19.4 0 1.0 1.0 0.7 12 D8D4C8
+    repeat 3 0 0.3 0
+    box 5.16 18.0 -3.2 0.02 0.05 1.6 3A7A6A
+    repeat 3 0 0.3 0
+    box 5.16 18.0 3.2 0.02 0.05 1.6 3A7A6A
+    casements -6 4.6 5 0 -1 10 12.4 4 4 1.1 1.4 3A5A62
+
+shape ALGIERS_HOUSE
+    # A French block of Algiers the White: white walls, long balconies on stone brackets with blue iron work, blue
+    # shutters and awnings, a zinc attic.
+    box -0.5 9.0 0 5.5 9.0 5 A
+    repeat 4 0 3.3 0
+    box 5.45 4.35 0 0.45 0.11 5 E4E0D4
+    repeat 4 0 3.3 0
+    railing 5.88 4.46 -5 0 1 10 0.95 2460B0 26
+    casements 5 4.6 -5 0 1 10 13.2 4 4 1.0 2.3 E8E4D8 shutters 2E6AB8 lit 0.4
+    repeat 6 0 0 1.9
+    tbox 5.04 3.9 -4.75 0.04 0.1 5.3 4.25 -4.75 0.3 0.12 E4E0D4
+    tbox 5.55 8.95 -3.7 0.55 1.0 5.05 9.5 -3.7 0.05 1.0 3A78C0
+    tbox 5.55 12.25 1.3 0.55 1.0 5.05 12.8 1.3 0.05 1.0 E8E8E4
+    box 5.3 17.75 0 0.3 0.2 5 E4E0D4
+    tbox -0.5 18.0 0 5.4 5 -0.5 19.8 0 4.2 5 8A98A4
+    repeat 3 0 0 3.3
+    box 4.9 18.9 -3.3 0.35 0.65 0.6 A
+    repeat 3 0 0 3.3
+    box 5.27 18.9 -3.3 0.02 0.45 0.35 C lit
+    repeat 2 0 0 6
+    box -2 20.5 -3 0.6 0.7 0.3 B8886A
+    casements -6 4.6 5 0 -1 10 12 4 4 1.0 1.6 E8E4D8
+
+shape MZAB_CUBE
+    # A house of the M'zab: soft painted cubes stepping back, tiny slit windows, an arcaded loggia on the roof and
+    # horned corners.
+    box -0.5 3.8 0 5.5 3.8 5 A
+    box -1.5 8.9 -1.2 4.5 1.3 3.8 A:1.1
+    casements 5 4.6 -4.5 0 1 9 1.4 4 1 0.3 0.75 6A4A38 lit 0.3
+    casements 5 6.2 -3.0 0 1 6 0.9 2 1 0.35 0.45 6A4A38 lit 0.3
+    box 5.0 7.75 0 0.14 0.18 5 A:1.18
+    mirror
+    spire 4.9 7.9 4.7 0.3 0.75 6 A:1.18
+    repeat 4 0 0 1.5
+    box 3.3 8.5 -4.4 0.14 0.8 0.14 A:1.18
+    repeat 3 0 0 1.5
+    cyl 3.3 9.0 -3.65 0.62 0.62 0.1 8 A:0.55
+    box 3.3 9.6 -2.15 0.2 0.3 2.45 A:1.18
+    mirror
+    spire -1.0 10.2 2.4 0.3 0.8 6 A:1.18
+    casements 3.0 8.0 -1.2 0 1 3 1.5 2 1 0.45 0.9 6A4A38 lit 0.3
+    casements -6 4.4 5 0 -1 10 1.6 4 1 0.3 0.7 6A4A38
+
+# ---- Egypt, the Sudan, Ethiopia ---------------------------------------------------------------------------------------
+
+shape CAIRO_BRICK
+    # An unfinished Egyptian block: a concrete frame filled with bare red brick, balconies painted each its own
+    # colour, washing, dishes and columns with their rods standing over the roof.
+    box -0.5 7.8 0 5.5 7.8 5 A
+    repeat 4 0 3.1 0
+    box 5.05 4.3 0 0.08 0.14 5 B8B0A0
+    repeat 3 0 0 4.9
+    box 5.06 10.2 -4.9 0.08 5.6 0.1 B8B0A0
+    casements 5 4.8 -4.7 0 1 9.4 12.4 4 4 1.1 1.5 6A6A62 shutters 4A7A6A lit 0.45
+    box 5.6 5.0 -2.45 0.55 0.55 1.3 D8A878
+    box 5.6 8.1 2.45 0.55 0.55 1.3 7AA8B8
+    box 5.6 11.2 -2.45 0.55 0.55 1.3 C8C090
+    box 5.6 14.3 2.45 0.55 0.55 1.3 C88878
+    box 6.18 8.0 1.8 0.03 0.45 0.45 E8E4DC
+    box 6.18 4.95 -3.0 0.03 0.4 0.55 3A70B0
+    box 6.18 11.1 -1.8 0.03 0.45 0.35 C84848
+    repeat 3 0 0 4.85
+    box 4.9 16.3 -4.85 0.15 0.75 0.15 B8B0A0
+    repeat 3 0 0 4.85
+    box 4.9 17.4 -4.85 0.02 0.45 0.02 6A4030
+    box 5.0 15.9 0 0.12 0.35 5 A:0.9
+    dome -1 15.6 -2.5 0.8 0.3 D0D0CC
+    box -3 16.6 2.5 0.8 0.9 0.8 9AA0A6
+    casements -6 4.6 5 0 -1 10 10 4 3 1.0 1.4 6A6A62
+
+shape CAIRO_KHEDIVIAL
+    # A downtown Cairo front of the Khedive's time: dusty stone, tall windows with pediments and shutters, scrolled
+    # balconies on brackets, a deep cornice and clutter on the roof.
+    box -0.5 9.4 0 5.5 9.4 5 A
+    box 5.2 4.4 0 0.2 0.2 5 A:1.12
+    casements 5 4.9 -5 0 1 10 12.8 4 4 1.15 2.3 E0D4C0 shutters 8A7A5A head A:1.2 sill A:1.2 lit 0.4
+    repeat 2 0 6.4 0
+    box 5.5 8.05 -2.5 0.5 0.11 2.2 A:1.15
+    repeat 2 0 6.4 0
+    box 5.5 8.05 2.5 0.5 0.11 2.2 A:1.15
+    repeat 2 0 6.4 0
+    railing 5.98 8.16 -4.7 0 1 4.4 0.95 2E2A26 14
+    repeat 2 0 6.4 0
+    railing 5.98 8.16 0.3 0 1 4.4 0.95 2E2A26 14
+    repeat 3 0 0 4.85
+    box 5.12 10.9 -4.85 0.12 6.4 0.13 A:1.1
+    box 5.3 17.7 0 0.3 0.14 5 A:1.12
+    box 5.55 18.05 0 0.55 0.2 5 A:1.2
+    box 5.0 18.9 0 0.14 0.65 5 A
+    repeat 5 0 0 2.4
+    box 5.08 19.0 -4.8 0.18 0.75 0.16 A:1.12
+    box -2 19.6 2.0 1.6 0.8 1.6 9A8A70
+    dome 1 18.8 -2.6 0.8 0.3 D0D0CC
+    casements -6 4.6 5 0 -1 10 12.8 4 4 1.0 1.6 E0D4C0
+
+shape NUBIAN_HOUSE
+    # A house of Khartoum and the Nile: thick earth walls washed in colour, a painted gateway, small square windows
+    # with white borders and a row of painted triangles under the parapet.
+    box -0.5 3.3 0 5.5 3.3 5 A
+    casements 5 4.3 -4.6 0 1 9.2 1.6 4 1 0.7 0.9 F4F0E4 shutters 2A70A8 lit 0.3
+    box 5.02 6.65 0 0.04 0.12 5 F4F0E4
+    repeat 10 0 0 1.0
+    tri 5.05 5.75 -4.95 5.05 5.75 -4.05 5.05 6.45 -4.5 2A70A8
+    box 5.0 6.95 0 0.14 0.2 5 A
+    repeat 11 0 0 0.96
+    box 5.0 7.35 -4.8 0.14 0.2 0.2 A:1.15
+    box -3 7.4 2.2 2.0 0.8 2.0 A:0.92
+    casements -1 6.8 1.0 0 1 2.4 1.2 2 1 0.5 0.6 F4F0E4 lit 0.3
+    box -1 6.75 -2.8 0.8 0.15 1.4 A88858
+    casements -6 4.0 5 0 -1 10 1.8 4 1 0.6 0.8 F4F0E4
+
+shape HARAR_HOUSE
+    # A house of Harar: walls washed in white, green, ochre or blue, carved wooden window hoods, a wooden balcony and
+    # a parapet with rounded shoulders.
+    box -0.5 4.3 0 5.5 4.3 5 A
+    box 5.04 4.36 0 0.05 0.2 5 A:0.7
+    casements 5 5.0 -4.6 0 1 4.2 1.9 2 1 0.8 1.3 7A3A22 head 7A3A22 sill 7A3A22 bar lit 0.35
+    box 5.45 4.65 2.3 0.45 0.08 2.0 6A3A22
+    railing 5.88 4.75 0.3 0 1 4.0 0.9 6A3A22 13
+    casements 5 4.8 0.7 0 1 3.2 2.4 2 1 0.9 2.0 3A7A5A lit 0.45
+    tbox 5.5 7.3 2.3 0.55 2.2 5.05 7.8 2.3 0.05 2.0 8A5A30
+    repeat 2 0 0 3.6
+    box 6.0 6.05 0.4 0.06 1.25 0.06 6A3A22
+    box 5.0 8.65 0 0.16 0.18 5 F4F0E4
+    mirror
+    cyl 4.9 8.8 4.3 0.5 0.3 0.5 8 A
+    repeat 6 0 0 1.4
+    box 5.04 8.2 -3.5 0.03 0.12 0.12 3A2A1E
+    casements -6 4.4 5 0 -1 10 2 3 1 0.8 1.1 7A3A22
+
+# ---- The Gulf, Arabia, the Levant -------------------------------------------------------------------------------------
+
+shape GULF_WINDTOWER
+    # An old house of the Gulf shore: coral stone and gypsum, pointed niches with shutters, palm-trunk spouts and a
+    # square wind tower with tall slots and poles.
+    box -0.5 4.6 0 5.5 4.6 5 A
+    box 5.05 4.35 0 0.06 0.12 5 A:1.15
+    repeat 4 0 0 2.45
+    box 5.02 6.5 -3.68 0.03 1.4 0.85 A:0.82
+    repeat 4 0 0 2.45
+    tri 5.06 7.9 -4.53 5.06 7.9 -2.83 5.06 8.55 -3.68 A:0.82
+    casements 5.06 5.3 -4.9 0 1 9.8 1.9 4 1 0.8 1.5 6A4A2E bar lit 0.35
+    box 5.0 9.45 0 0.14 0.25 5 A
+    repeat 8 0 0 1.25
+    box 5.35 9.0 -4.4 0.35 0.06 0.06 6A4A2E
+    merlons 5.0 9.7 -4.8 5.0 9.7 0.4 0.2 A:1.15
+    box 2.6 12.3 2.6 2.0 3.0 2.0 A:1.05
+    mirrorx
+    box 4.63 13.1 1.7 0.02 1.6 0.32 6A5240
+    repeat 3 0 0 0.9
+    box 4.66 13.1 1.7 0.02 1.6 0.32 6A5240
+    box 2.6 15.45 2.6 2.15 0.15 2.15 A:1.15
+    repeat 2 0 0 3.2
+    box 2.6 15.9 1.0 2.3 0.05 0.05 6A4A2E
+    mirrorx
+    box 4.5 15.95 4.5 0.16 0.45 0.16 A:1.15
+    casements -6 4.6 5 0 -1 10 4 4 1 0.6 1.1 6A4A2E
+
+shape GULF_SHOPROW
+    # A cream shop row of the Gulf: an arcaded upper floor, stone lattice screens, a band of teal tiles, small towers
+    # at the ends and air conditioners.
+    box -0.5 5.4 0 5.5 5.4 5 A
+    box 5.35 4.4 0 0.35 0.16 5 F4ECD8
+    repeat 5 0 0 2.45
+    box 5.2 6.4 -4.9 0.18 1.85 0.14 F4ECD8
+    repeat 4 0 0 2.45
+    cyl 5.02 7.4 -3.68 1.08 1.08 0.08 12 F4ECD8
+    casements 5.1 5.0 -4.9 0 1 9.8 2.6 4 1 1.6 2.2 8A7A5A bar lit 0.45
+    box 5.08 9.1 0 0.08 0.2 5 2A7A78
+    casements 5 9.45 -4.6 0 1 9.2 1.1 6 1 0.6 0.7 C8B890 lit 0.3
+    box 5.25 10.85 0 0.25 0.14 5 F4ECD8
+    repeat 7 0 0 1.25
+    box 4.95 11.25 -3.75 0.14 0.28 0.3 A
+    mirror
+    box 4.5 11.9 4.4 0.6 1.1 0.6 A
+    mirror
+    box 4.5 13.1 4.4 0.75 0.12 0.6 F4ECD8
+    mirror
+    casements 5.1 11.4 4.0 0 1 0.8 1.2 1 1 0.4 0.9 6A5A40
+    box -2 11.3 1.5 0.9 0.5 1.2 C8C8C4
+    casements -6 4.6 5 0 -1 10 5.6 4 2 1.1 1.3 8A7A5A
+
+shape NAJD_HOUSE
+    # A mud house of Najd: tapering earth walls, rows of small triangular vents, a painted white band, pointed
+    # crenels and a corner tower.
+    box -0.5 4.9 0 5.5 4.9 5 A
+    repeat 9 0 0 1.05
+    tri 5.03 5.2 -4.55 5.03 5.2 -3.85 5.03 5.8 -4.2 3A2418
+    repeat 8 0 0 1.05
+    tri 5.03 6.55 -3.35 5.03 5.95 -3.7 5.03 5.95 -3.0 3A2418
+    casements 5 6.9 -4.3 0 1 8.6 1.6 3 1 0.7 1.1 8A5A30 head F0E8D8 lit 0.3
+    box 5.03 9.0 0 0.05 0.14 5 F0E8D8
+    repeat 7 0 0 1.45
+    spire 5.0 9.8 -4.35 0.32 0.85 4 F0E8D8
+    tbox 3.6 9.6 3.4 1.7 1.6 3.6 13.2 3.4 1.3 1.25 A:1.05
+    box 3.6 13.3 3.4 1.4 0.12 1.35 F0E8D8
+    mirrorx
+    spire 4.7 13.4 4.4 0.28 0.8 4 F0E8D8
+    repeat 3 0 0 0.7
+    tri 5.12 11.5 2.45 5.12 11.5 2.95 5.12 12.0 2.7 3A2418
+    casements -6 4.6 5 0 -1 10 3.4 4 1 0.6 0.9 8A5A30
+
+shape ASIR_TOWER
+    # A stone tower house of the southern highlands: dark slate walls, rows of jutting slate drip courses and bright
+    # painted window frames, a white crown.
+    box -0.5 8.5 0 5.5 8.5 5 A
+    repeat 8 0 1.4 0
+    box 5.14 5.0 0 0.16 0.05 5 A:1.35
+    casements 5.02 5.4 -4.4 0 1 8.8 11.2 3 4 0.85 1.3 F4F0E0 lit 0.35
+    repeat 3 0 0 2.93
+    box 5.12 6.95 -2.93 0.02 0.12 0.62 D83828
+    repeat 3 0 0 2.93
+    box 5.12 9.75 -2.93 0.02 0.12 0.62 2868B0
+    repeat 3 0 0 2.93
+    box 5.12 12.55 -2.93 0.02 0.12 0.62 E8B828
+    repeat 3 0 0 2.93
+    box 5.12 15.35 -2.93 0.02 0.12 0.62 2E8A4A
+    box 5.04 16.85 0 0.06 0.3 5 F4F0E0
+    box 4.95 17.4 0 0.14 0.4 5 F4F0E0
+    mirror
+    spire 4.9 17.8 4.7 0.35 0.8 4 F4F0E0
+    spire 4.9 17.8 0 0.45 0.55 4 F4F0E0
+    casements -6 4.8 5 0 -1 10 11 3 4 0.6 0.9 F4F0E0
+
+shape LEVANT_STONE
+    # A house of pale limestone: courses, the triple arched window with its slim columns over a stone balcony, a
+    # red tiled hip roof.
+    box -0.5 5.2 0 5.5 5.2 5 A
+    repeat 6 0 1.05 0
+    box 5.02 4.45 0 0.03 0.03 5 A:0.85
+    box 5.55 4.9 0 0.55 0.12 2.6 A:1.1
+    railing 6.08 5.02 -2.55 0 1 5.1 0.95 2E2A26 17
+    repeat 3 0 0 1.4
+    cyl 5.02 7.55 -1.4 0.72 0.72 0.1 10 A:1.15
+    casements 5.06 5.1 -2.1 0 1 4.2 2.5 3 1 1.0 2.3 3A6A52 lit 0.45
+    repeat 4 0 0 1.4
+    cyl 5.2 5.0 -2.1 0.1 0.1 2.6 6 A:1.2
+    casements 5 5.3 -4.8 0 1 1.9 2.4 1 1 0.9 1.8 A:1.2 shutters 3A6A52 lit 0.35
+    casements 5 5.3 2.9 0 1 1.9 2.4 1 1 0.9 1.8 A:1.2 shutters 3A6A52 lit 0.35
+    box 5.3 10.45 0 0.3 0.15 5 A:1.15
+    hip -0.6 10.6 0 5.8 4.8 2.8 0.2 B
+    box -1 13.2 -2.0 0.3 0.5 0.3 A
+    cyl -3 11.2 2.6 0.55 0.55 1.3 8 1E2022
+    casements -6 4.6 5 0 -1 10 5.2 4 2 0.9 1.4 A:1.2
+
+# ---- Iran and Anatolia ------------------------------------------------------------------------------------------------
+
+shape ISFAHAN_HOUSE
+    # A house of Isfahan: yellow mud-brick, tall pointed window niches with turquoise frames, a tile frieze and a
+    # domed wind catcher behind the parapet.
+    box -0.5 4.8 0 5.5 4.8 5 A
+    repeat 3 0 0 3.2
+    box 5.03 6.2 -3.2 0.04 1.5 1.2 A:0.85
+    repeat 3 0 0 3.2
+    tri 5.08 7.7 -4.4 5.08 7.7 -2.0 5.08 8.75 -3.2 A:0.85
+    casements 5.08 4.8 -4.8 0 1 9.6 2.8 3 1 1.5 2.3 1E8A9A bar lit 0.45
+    repeat 3 0 0 3.2
+    tri 5.12 7.4 -3.9 5.12 7.4 -2.5 5.12 8.1 -3.2 1E8A9A
+    box 5.1 9.1 0 0.1 0.2 5 1E6A9A
+    repeat 10 0 0 1.0
+    box 5.21 9.1 -4.5 0.02 0.12 0.2 3AC0C0
+    box 4.95 9.75 0 0.16 0.35 5 A:1.1
+    dome -2.5 9.6 -2.0 1.8 1.0 A:1.05
+    box -1.5 10.9 3.0 0.9 1.4 0.9 A:1.08
+    repeat 3 0 0 0.45
+    box -0.57 11.3 2.55 0.02 0.8 0.12 5A4028
+    box -1.5 12.4 3.0 1.05 0.1 1.05 A:1.15
+    casements -6 4.6 5 0 -1 10 3.6 4 1 0.8 1.5 1E8A9A
+
+shape MASULEH_HOUSE
+    # A house of Masuleh: ochre clay, a wide wooden lattice window in blue, a timber gallery and a flat earth roof
+    # with its beams jutting out, the path of the house above.
+    box -0.5 4.2 0 5.5 4.2 5 A
+    repeat 14 0 0 0.72
+    box 5.3 4.35 -4.68 0.35 0.09 0.09 5A3A22
+    box 5.45 4.55 0 0.5 0.08 5 6A4A2C
+    railing 5.9 4.62 -5 0 1 10 0.85 6A4A2C 22
+    casements 5 4.8 -4.7 0 1 5.6 2.5 4 1 1.15 2.0 2A68A8 bar lit 0.5
+    casements 5 5.0 1.6 0 1 3.0 2.0 2 1 0.9 1.4 6A4A2C bar lit 0.45
+    repeat 3 0 0 4.9
+    box 5.82 6.0 -4.9 0.08 1.35 0.08 6A4A2C
+    repeat 14 0 0 0.72
+    box 5.5 7.45 -4.68 0.55 0.09 0.09 5A3A22
+    box 5.45 7.85 0 0.65 0.32 5 A:1.08
+    box 5.5 8.25 0 0.7 0.1 5 8A7A5A
+    box -3 9.3 -1.0 2.5 0.95 3.4 A
+    casements -0.5 8.7 -3.6 0 1 5.2 1.3 3 1 1.0 1.1 2A68A8 bar lit 0.4
+    box -2.9 10.35 -1.0 2.8 0.12 3.6 8A7A5A
+    repeat 5 0 0 0.5
+    cyl 5.5 8.35 2.0 0.12 0.16 0.3 6 B8623E
+    repeat 5 0 0 0.5
+    blob 5.5 8.8 2.0 0.2 0.22 0.2 D84050
+    casements -6 4.6 5 0 -1 10 3 3 1 0.8 1.2 2A68A8
+
+shape TEHRAN_BRICK
+    # A Tehran apartment block: tan brick, tall windows in stone frames, deep balconies with planters, a stone
+    # cornice and coolers on the roof.
+    box -0.5 9.6 0 5.5 9.6 5 A
+    repeat 5 0 3.1 0
+    box 5.06 4.36 0 0.08 0.18 5 E4DCCC
+    casements 5 4.7 -4.9 0 1 4.6 14.8 2 5 1.2 2.1 E4DCCC bar lit 0.45
+    casements 5 4.7 0.4 0 1 4.6 14.8 2 5 1.2 2.1 E4DCCC bar lit 0.45
+    box 5.12 11.9 0 0.14 7.6 0.3 E4DCCC
+    repeat 3 0 3.1 0
+    box 5.5 7.4 2.7 0.5 0.1 2.2 E4DCCC
+    repeat 3 0 3.1 0
+    box 5.95 7.8 2.7 0.06 0.32 2.2 A:0.8
+    repeat 3 0 3.1 0
+    blob 5.8 8.3 1.5 0.2 0.25 0.6 4A7A3A 0.5
+    box 5.3 19.35 0 0.3 0.2 5 E4DCCC
+    box 5.0 19.9 0 0.12 0.35 5 A
+    repeat 3 0 0 3.0
+    box -1 19.9 -3.0 0.8 0.65 0.8 A8B0B4
+    repeat 3 0 0 3.0
+    box -0.18 19.9 -3.0 0.02 0.4 0.55 6A7278
+    casements -6 4.6 5 0 -1 10 14 4 5 1.0 1.5 E4DCCC
+
+shape ANATOLIA_HOUSE
+    # A small Anatolian town house: painted plaster, a closed bay jutting over the street on timbers, balconies, a
+    # flat roof with solar water heaters and their tanks.
+    box -0.5 5.2 0 5.5 5.2 5 A
+    tbox 5.05 4.3 -1.6 0.06 2.4 5.5 4.9 -1.6 0.5 2.6 8A6A48
+    box 5.55 6.45 -1.6 0.5 1.55 2.55 A:1.08
+    casements 6.05 5.3 -4.0 0 1 4.8 2.1 3 1 0.9 1.5 7A4A2E bar lit 0.45
+    casements 5 5.3 1.4 0 1 3.4 2.0 2 1 1.0 1.6 E8E4D8 lit 0.4
+    casements 5 8.2 -5 0 1 10 1.9 4 1 1.0 1.4 E8E4D8 bar lit 0.4
+    box 5.4 8.0 2.8 0.4 0.08 1.9 C8C4BC
+    railing 5.78 8.08 0.9 0 1 3.8 0.95 3A3A3E 13
+    box 5.1 10.45 0 0.2 0.1 5 B8B4AC
+    repeat 3 0 0 3.3
+    tbox 2.6 10.55 -3.3 0.9 1.0 1.4 11.6 -3.3 0.08 1.0 20303A
+    repeat 3 0 0 3.3
+    cyl 1.3 11.3 -3.3 0.32 0.32 0.9 8 C8CCD0 shiny
+    repeat 3 0 0 3.3
+    box 1.3 10.9 -3.3 0.05 0.4 0.05 70747A
+    dome -2.5 10.4 2.4 0.7 0.3 D0D0CC
+    casements -6 4.6 5 0 -1 10 5.4 4 2 0.9 1.3 E8E4D8
+
+shape MARDIN_STONE
+    # A carved stone house of Mardin: honey limestone, arched windows in deep moulded frames, a loggia of arches on
+    # the upper terrace, a carved cornice.
+    box -0.5 4.6 0 5.5 4.6 5 A
+    box 5.1 4.4 0 0.12 0.16 5 A:1.18
+    repeat 4 0 0 2.45
+    cyl 5.02 7.1 -3.68 0.78 0.78 0.14 10 A:1.2
+    repeat 4 0 0 2.45
+    box 5.08 6.0 -3.68 0.08 1.15 0.78 A:1.2
+    casements 5.17 4.9 -4.9 0 1 9.8 2.6 4 1 0.95 2.0 7A5A34 bar lit 0.4
+    repeat 16 0 0 0.62
+    box 5.18 8.95 -4.65 0.2 0.1 0.14 A:1.2
+    box 5.25 9.2 0 0.3 0.14 5 A:1.15
+    box -3 11.0 0 2.6 1.8 5 A:0.95
+    repeat 4 0 0 3.21
+    cyl 0.9 9.2 -4.82 0.16 0.16 2.3 8 A:1.2
+    repeat 3 0 0 3.27
+    cyl 0.9 11.0 -3.27 1.5 1.5 0.12 12 A:1.2
+    box 0.9 12.55 0 0.2 0.45 5 A
+    casements -0.38 9.6 -4.4 0 1 8.8 2.0 3 1 1.0 1.7 7A5A34 lit 0.4
+    box -1 13.1 0 2.0 0.12 5 A:1.15
+    casements -6 4.6 5 0 -1 10 3.6 4 1 0.8 1.5 7A5A34
+
+# ---- East Africa and the islands --------------------------------------------------------------------------------------
+
+shape SWAHILI_CORAL
+    # A Stone Town house: limewashed coral rag weathered dark, a long carved wooden balcony under its own tin roof,
+    # tall shuttered windows.
+    box -0.5 6.3 0 5.5 6.3 5 A
+    box 5.6 4.35 0 0.6 0.12 5 6A3E24
+    railing 6.15 4.47 -4.95 0 1 9.9 1.0 6A3E24 34
+    repeat 5 0 0 2.45
+    box 6.08 5.85 -4.9 0.08 1.4 0.08 6A3E24
+    casements 5 4.6 -4.8 0 1 9.6 2.5 4 1 1.0 2.2 F0E8D8 shutters 6A3E24 lit 0.45
+    repeat 4 0 0 2.45
+    tbox 6.08 6.75 -3.68 0.06 0.1 6.08 7.2 -3.68 0.06 1.18 8A5A34
+    tbox 5.75 7.25 0 0.8 5 5.05 7.9 0 0.1 5 B
+    casements 5 8.4 -4.8 0 1 9.6 2.6 4 1 0.9 1.9 F0E8D8 shutters 4A7A62 lit 0.35
+    repeat 4 0 0 2.45
+    cyl 5.0 10.8 -3.68 0.55 0.55 0.1 8 3A6A8A
+    box 5.04 9.8 3.9 0.02 1.6 0.6 A:0.72
+    box 5.04 5.0 -4.7 0.02 0.6 0.25 A:0.7
+    box 5.0 12.85 0 0.16 0.3 5 A
+    merlons 5.0 13.1 -4.8 5.0 13.1 4.8 0.2 A
+    casements -6 4.6 5 0 -1 10 7 4 2 0.8 1.6 6A3E24
+
+shape SWAHILI_LAMU
+    # A lower coast house: plain coral walls with carved niches, a thatched sunshade on poles on the roof.
+    box -0.5 4.6 0 5.5 4.6 5 A
+    casements 5 4.8 -4.6 0 1 9.2 1.8 4 1 0.7 1.3 6A3E24 head A:1.2 sill A:1.2 lit 0.3
+    repeat 3 0 0 2.9
+    box 5.02 7.55 -2.9 0.04 0.5 0.55 A:0.75
+    repeat 3 0 0 2.9
+    tri 5.07 8.05 -3.45 5.07 8.05 -2.35 5.07 8.6 -2.9 A:0.75
+    box 5.0 9.4 0 0.16 0.3 5 A:1.15
+    repeat 3 0 0 3.6
+    box 4.0 10.3 -3.6 0.08 1.1 0.08 6A4A2C
+    repeat 3 0 0 3.6
+    box 0.5 10.3 -3.6 0.08 1.1 0.08 6A4A2C
+    gable 2.25 11.4 0 2.3 4.5 1.7 0.4 9A8050 9A8050
+    repeat 16 0 0 0.62
+    box 4.94 11.0 -4.65 0.04 0.18 0.2 8A7040
+    casements -6 4.6 5 0 -1 10 3.8 3 1 0.6 1.0 6A3E24
+
+shape ILHA_PASTEL
+    # A house of the Island of Mozambique: faded pastel lime, tall windows in white stone surrounds, a moulded
+    # cornice and a flat parapet with a little pediment.
+    box -0.5 4.5 0 5.5 4.5 5 A
+    box 5.14 4.4 0 0.14 0.16 5 F0ECE0
+    casements 5 4.9 -4.9 0 1 9.8 2.8 4 1 1.2 2.4 F0ECE0 head F0ECE0 bar lit 0.35
+    box 5.25 8.1 0 0.25 0.16 5 F0ECE0
+    box 5.0 8.7 0 0.14 0.45 5 A
+    box 5.1 9.2 0 0.2 0.09 5 F0ECE0
+    tbox 5.0 9.3 0 0.14 2.0 5.0 10.3 0 0.1 0.4 A
+    cyl 5.0 10.2 0 0.4 0.4 0.12 8 F0ECE0
+    mirror
+    box 5.04 8.9 4.8 0.2 0.8 0.2 F0ECE0
+    repeat 3 0 0 2.7
+    box 5.03 6.3 -2.7 0.02 0.8 0.12 A:0.78
+    hip -2 9.0 0 3.4 4.3 1.4 0.2 A86048
+    casements -6 4.6 5 0 -1 10 2.8 4 1 1.0 1.8 F0ECE0
+
+# ---- West, Central and Southern Africa --------------------------------------------------------------------------------
+
+shape COAST_VERANDA
+    # A house of the West and Central African coast: painted walls, a wooden upper gallery with shutters behind, a
+    # steep tin roof with a wide eave.
+    box -1.3 3.9 0 4.7 3.9 5 A
+    box 4.45 4.3 0 1.15 0.1 5 7A5A3A
+    railing 5.55 4.4 -4.95 0 1 9.9 0.95 F0E8D8 24
+    box 5.55 5.37 0 0.07 0.05 5 F0E8D8
+    repeat 5 0 0 2.45
+    box 5.5 5.75 -4.9 0.07 1.45 0.07 F0E8D8
+    casements 3.4 4.5 -4.9 0 1 9.8 2.5 4 1 0.9 2.0 F0E8D8 shutters 2E6A7A lit 0.45
+    box 4.45 7.3 0 1.2 0.08 5 7A5A3A
+    tbox 4.9 7.4 0 1.0 5 3.6 8.0 0 0.1 5 B:0.85
+    gable -1 7.8 0 5.8 4.6 2.8 0.4 B A
+    box -1 10.65 0 0.18 0.12 5 B:0.7
+    casements -6 4.4 5 0 -1 10 2.8 4 1 1.0 1.3 F0E8D8
+
+shape JOBURG_FRONT
+    # An old shop row of Johannesburg: a corrugated veranda canopy, sash windows, a tall stepped parapet with a date
+    # block and painted bands.
+    box -0.5 4.8 0 5.5 4.8 5 A
+    tbox 5.75 4.25 0 0.85 5 5.1 4.85 0 0.12 5 B
+    repeat 20 0 0 0.5
+    box 6.56 4.28 -4.75 0.04 0.06 0.1 B:0.7
+    casements 5 5.3 -5 0 1 10 2.4 5 1 0.95 1.9 F4F0E6 sill F4F0E6 head F4F0E6 bar lit 0.35
+    box 5.14 8.25 0 0.14 0.14 5 F4F0E6
+    box 5.06 8.8 0 0.06 0.3 5 8A3A30
+    box 5.25 9.65 0 0.25 0.16 5 F4F0E6
+    box 5.0 10.35 0 0.14 0.55 5 A
+    repeat 5 0 0 2.4
+    box 5.06 10.5 -4.8 0.2 0.7 0.18 F4F0E6
+    box 5.0 11.2 0 0.14 0.35 1.9 A
+    tbox 5.0 11.55 0 0.16 1.9 5.0 12.2 0 0.1 0.5 F4F0E6
+    box 5.18 11.2 0 0.02 0.24 0.8 8A3A30
+    gable -1.2 9.4 0 5.0 4.6 1.5 0.3 B A
+    casements -6 4.6 5 0 -1 10 4 4 1 1.0 1.5 F4F0E6
+
+shape CAPE_DUTCH
+    # A Cape Dutch house: white walls, the curling centre gable over the door, green shutters, thatch and end
+    # chimneys.
+    box -0.5 2.7 0 4.5 2.7 5 A
+    casements 4 1.1 -4.8 0 1 3.6 2.6 2 1 0.85 2.0 F8F6F0 shutters 2E5A3A bar lit 0.45
+    casements 4 1.1 1.2 0 1 3.6 2.6 2 1 0.85 2.0 F8F6F0 shutters 2E5A3A bar lit 0.45
+    casements 4 0 -0.8 0 1 1.6 3.0 1 1 1.1 2.6 2E5A3A lit 0.3
+    quad 4.03 5.4 -2.0 4.03 5.4 2.0 4.03 5.75 2.0 4.03 5.75 -2.0 A
+    quad 4.03 5.75 -2.0 4.03 5.75 2.0 4.03 6.05 1.45 4.03 6.05 -1.45 A
+    quad 4.03 6.05 -1.45 4.03 6.05 1.45 4.03 6.55 1.2 4.03 6.55 -1.2 A
+    quad 4.03 6.55 -1.2 4.03 6.55 1.2 4.03 7.2 1.2 4.03 7.2 -1.2 A
+    quad 4.03 7.2 -1.2 4.03 7.2 1.2 4.03 7.45 0.75 4.03 7.45 -0.75 A
+    quad 4.03 7.45 -0.75 4.03 7.45 0.75 4.03 7.75 0.6 4.03 7.75 -0.6 A
+    quad 4.03 7.75 -0.6 4.03 7.75 0.6 4.03 8.0 0.8 4.03 8.0 -0.8 A
+    quad 4.03 8.0 -0.8 4.03 8.0 0.8 4.03 8.35 0.65 4.03 8.35 -0.65 A
+    tri 4.03 8.35 -0.65 4.03 8.35 0.65 4.03 8.65 0 A
+    repeat 2 0 0 3.7
+    box 4.0 5.85 -1.85 0.08 0.14 0.22 A
+    box 3.98 8.75 0 0.07 0.14 0.1 A
+    box 4.07 5.5 0 0.03 0.08 2.05 E0DCD0
+    box 4.07 7.3 0 0.02 0.06 1.2 E0DCD0
+    casements 4.04 5.8 -0.45 0 1 0.9 1.2 1 1 0.6 1.0 F8F6F0 shutters 2E5A3A lit 0.4
+    hip -0.6 5.4 0 4.6 4.9 3.2 0.1 B
+    quad 3.7 8.0 -0.9 0.0 8.0 -0.9 0.0 8.0 0.9 3.7 8.0 0.9 B:0.8
+    mirror
+    box -0.6 7.2 4.5 0.5 1.8 0.3 A
+    casements -5 1.1 5 0 -1 10 2.4 4 1 0.9 1.6 2E5A3A
