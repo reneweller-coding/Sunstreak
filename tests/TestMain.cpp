@@ -1518,6 +1518,27 @@ int main()
             check( loads, "what a two-wheeler carried flies off" );
             check( rest, "the bare machines carry nothing high up and come to rest on the road" );
         }
+        {   // No hair sticks out of a rider's helmet, whatever the hair is like: long hair only hangs out below it.
+            const Color hair = { 201, 17, 233, 255 };
+            int         above = 0, hanging = 0;
+            for ( int style = 0; style <= static_cast<int>( HairE::HELMET ); ++style )
+                for ( int kind = 0; kind < 12; ++kind )
+                {
+                    Look look = pickLook( LookContext{}, hash64( static_cast<uint64_t>( style * 12 + kind ) ) );
+                    look.m_child = false;
+                    look.m_female = look.m_longHair = kind % 2 == 1;
+                    look.m_head = HeadE::NONE;
+                    look.m_beard = BeardE::NONE;
+                    look.m_style = static_cast<HairE>( style );
+                    look.m_hair = hair;
+                    MeshBuilder mb;
+                    buildThrownRider( mb, look, RiderPoseE::STAND, true, WHITE, FigureDetailE::NEAR );
+                    for ( size_t v = 0; v * 3 + 2 < mb.positions().size(); ++v )
+                        if ( mb.colors()[v * 4] == hair.r && mb.colors()[v * 4 + 1] == hair.g && mb.colors()[v * 4 + 2] == hair.b )
+                            ++( mb.positions()[v * 3 + 1] > 1.60f ? above : hanging );
+                }
+            check( above == 0 && hanging > 0, "no hair sticks out of a rider's helmet" );
+        }
         {   // Running into something stops or turns the car, it does not lift it off the road. The hit moves the car a
             // little, which is no climb: neither in the next step nor when that is a tiny one, as when a frame leaves
             // next to nothing over. The hits are light ones at a high speed: only a fast car leaves the ground.

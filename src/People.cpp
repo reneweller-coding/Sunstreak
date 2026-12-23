@@ -1283,6 +1283,10 @@ void buildFigure( const Look &L, MeshBuilder &m, FigureDetailE detail )
     {
         band( 1.60f, 1.69f, PI * 0.4f, PI * 1.6f, 0.007f, L.m_hair );
     }
+    else if ( !covered && style == HairE::HELMET )
+    {
+        if ( L.m_longHair && lvl < 2 ) lock( V( 0, 1.56f, -0.095f ), V( 0, 1.38f, -depth - 0.045f ), 0.036f );
+    }
     else if ( !covered && ( style == HairE::AFRO || style == HairE::CURLS || style == HairE::BRAIDS || style == HairE::DREADS ||
                             style == HairE::TOPKNOT || style == HairE::PLAITS || style == HairE::BUN ) )
     {

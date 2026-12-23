@@ -1537,6 +1537,7 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
     look.m_full = FullE::NONE;
     look.m_extras = 0;
     look.m_head = HeadE::NONE;
+    look.m_style = HairE::HELMET;
     look.m_carry = CarryE::NONE;
     look.m_umbrella = false;
     look.m_topColor = who.m_shirt;

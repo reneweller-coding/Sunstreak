@@ -119,6 +119,7 @@ enum class HairE : uint8_t
     STRAIGHT,   ///< long and straight
     PLAITS,     ///< two plaits to the chest
     BUN,        ///< a bun
+    HELMET,     ///< under a helmet: only long hair shows, tied and hanging out at the back
 };
 
 /** @brief A man's beard. */

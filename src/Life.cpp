@@ -3488,6 +3488,23 @@ Look lookOf( const PersonSpec &spec )
     return l;
 }
 
+/**
+ * @brief A smooth helmet with a dark visor, round a standing head (whose hair is HairE::HELMET).
+ * @param[out] m       where it goes
+ * @param[in]  c       its colour
+ * @param[in]  detail  how finely
+ * @param[in]  chin    with a guard before the chin
+ */
+void putHelmet( MeshBuilder &m, Color c, FigureDetailE detail, bool chin )
+{
+    const int fine = detail == FigureDetailE::NEAR ? 1 : 0;
+    m.ball( Vector3{ 0.0f, 1.670f, -0.008f }, Vector3{ 0.136f, 0.128f, 0.146f }, c, fine );
+    if ( detail != FigureDetailE::FAR )
+        m.ball( Vector3{ 0.0f, 1.648f, 0.096f }, Vector3{ 0.106f, 0.050f, 0.05f }, Color{ 36, 44, 56, 255 }, fine,
+                Mat{ 0.0f, 0.8f } );
+    if ( chin ) m.ball( Vector3{ 0.0f, 1.570f, 0.058f }, Vector3{ 0.098f, 0.032f, 0.078f }, scaleColor( c, 0.82f ), fine );
+}
+
 }   // namespace
 
 void personHands( const PersonSpec &spec, Vector3 hands[2] )
@@ -3509,7 +3526,8 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
     PersonSpec spec = said;
     const float build = spec.m_statue.a ? 1.0f : 0.92f + 0.16f * hashFloat( spec.m_key, 31 );
     if ( !spec.m_statue.a ) spec.m_scale *= 0.94f + 0.11f * hashFloat( spec.m_key, 32 );
-    const Look look = lookOf( spec );
+    Look look = lookOf( spec );
+    if ( spec.m_helmet.a ) look.m_style = HairE::HELMET;
     FigurePose f = actPose( spec );
     f.m_lean += spec.m_lean;
     reach( spec, f );
@@ -3526,14 +3544,7 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
         body.appendPosed( figureOf( look, how ), move, spec.m_pos, spec.m_yaw, spec.m_scale );
         // What the figure has none of: a helmet round the head, a thumb held up.
         MeshBuilder more;
-        if ( spec.m_helmet.a )
-        {
-            const int fine = how == FigureDetailE::NEAR ? 1 : 0;
-            more.ball( Vector3{ 0.0f, 1.668f, -0.008f }, Vector3{ 0.127f, 0.122f, 0.137f }, spec.m_helmet, fine );
-            if ( how != FigureDetailE::FAR )
-                more.ball( Vector3{ 0.0f, 1.648f, 0.088f }, Vector3{ 0.102f, 0.048f, 0.05f }, Color{ 36, 44, 56, 255 }, fine,
-                           Mat{ 0.0f, 0.8f } );
-        }
+        if ( spec.m_helmet.a ) putHelmet( more, spec.m_helmet, how, false );
         if ( more.triangleCount() )
             body.appendPosed( more, [&]( Vector3 v, int, float ) { return poseVertex( f, v, -1 ); }, spec.m_pos,
                               spec.m_yaw, spec.m_scale );
@@ -3587,18 +3598,15 @@ void buildPerson( MeshBuilder &out, const PersonSpec &said, FigureDetailE detail
         out.append( posed( detail ), Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
 }
 
-void buildThrownRider( MeshBuilder &out, const Look &look, RiderPoseE pose, bool helmeted, Color helmet,
+void buildThrownRider( MeshBuilder &out, const Look &said, RiderPoseE pose, bool helmeted, Color helmet,
                        FigureDetailE detail )
 {
-    // A smooth helmet with a dark visor and a chin guard, round a standing head.
+    Look        look = said;
     MeshBuilder hat;
     if ( helmeted )
     {
-        const int fine = detail == FigureDetailE::NEAR ? 1 : 0;
-        hat.ball( Vector3{ 0.0f, 1.668f, -0.008f }, Vector3{ 0.127f, 0.122f, 0.137f }, helmet, fine );
-        hat.ball( Vector3{ 0.0f, 1.648f, 0.088f }, Vector3{ 0.102f, 0.048f, 0.05f }, Color{ 36, 44, 56, 255 }, fine,
-                  Mat{ 0.0f, 0.8f } );
-        hat.ball( Vector3{ 0.0f, 1.570f, 0.058f }, Vector3{ 0.094f, 0.030f, 0.074f }, scaleColor( helmet, 0.82f ), fine );
+        look.m_style = HairE::HELMET;
+        putHelmet( hat, helmet, detail, true );
     }
     if ( pose == RiderPoseE::STAND )
     {
