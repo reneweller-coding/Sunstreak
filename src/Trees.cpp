@@ -137,6 +137,7 @@ void ball( MeshBuilder &m, const Lump &lump, const Crown &crown, const Paint &pa
     };
     auto face = [&]( const Corner &a, const Corner &b, const Corner &c )
     { m.triSmooth( a.m_p, b.m_p, c.m_p, a.m_n, b.m_n, c.m_n, a.m_c, b.m_c, c.m_c ); };
+    const size_t first = m.vertexCount();
     for ( int ring = 0; ring < rings; ++ring )
         for ( int i = 0; i < sides; ++i )
         {
@@ -155,6 +156,7 @@ void ball( MeshBuilder &m, const Lump &lump, const Crown &crown, const Paint &pa
                 face( corner( ring, i + 1 ), corner( ring + 1, i + 1 ), corner( ring + 1, i ) );
             }
         }
+    m.leaves( first );
 }
 
 /**
@@ -172,6 +174,7 @@ void tufts( MeshBuilder &m, const std::vector<Lump> &lumps, const Crown &crown, 
             unsigned seed )
 {
     if ( lumps.empty() || count <= 0 ) return;
+    const size_t first = m.vertexCount();
     const int per = ( count + static_cast<int>( lumps.size() ) - 1 ) / static_cast<int>( lumps.size() );
     for ( int t = 0; t < count; ++t )
     {
@@ -206,6 +209,7 @@ void tufts( MeshBuilder &m, const std::vector<Lump> &lumps, const Crown &crown, 
             std::swap( left, right );
         m.triSmooth( left, right, tip, n, n, n, in, in, paint.at( light * ( 1.0f + 0.14f * h2 ) ) );
     }
+    m.leaves( first );
 }
 
 /**
@@ -294,7 +298,7 @@ void broadleaf( MeshBuilder &m, const Broadleaf &tree, size_t budget )
     const size_t used = ( m.vertexCount() - first ) / 3;
     if ( used < budget )
         tufts( m, tree.m_lumps, crown, tree.m_leaf, static_cast<int>( static_cast<float>( budget - used ) * tree.m_thin ),
-               tree.m_tuft, tree.m_seed + 5 );
+               tree.m_tuft * 0.75f, tree.m_seed + 5 );
 }
 
 /**
@@ -313,7 +317,8 @@ void conifer( MeshBuilder &m, float foot, float top, float radius, int tiers, in
               unsigned seed )
 {
     const float step = ( top - foot ) / ( static_cast<float>( tiers ) + 0.9f );
-    const Color white = { 236, 242, 250, 255 };
+    const Color  white = { 236, 242, 250, 255 };
+    const size_t first = m.vertexCount();
     for ( int t = 0; t < tiers; ++t )
     {
         const float f = static_cast<float>( t ) / static_cast<float>( tiers );
@@ -349,6 +354,7 @@ void conifer( MeshBuilder &m, float foot, float top, float radius, int tiers, in
             m.triSmooth( a, c, b, na, nc, nb, mid, next, mid );
         }
     }
+    m.leaves( first );
 }
 
 /**
@@ -378,6 +384,7 @@ void column( MeshBuilder &m, float foot, float top, float radius, int sides, int
         col = paint.at( ( 0.82f + 0.32f * u ) * ( 0.84f + 0.32f * h ) );
         return Vector3{ std::cos( a ) * r, foot + ( top - foot ) * u + ( ring == rings ? 0.0f : 0.25f * ( h - 0.5f ) ), std::sin( a ) * r };
     };
+    const size_t first = m.vertexCount();
     for ( int ring = 0; ring < rings; ++ring )
         for ( int i = 0; i < sides; ++i )
         {
@@ -392,6 +399,7 @@ void column( MeshBuilder &m, float foot, float top, float radius, int sides, int
             else
                 m.triSmooth( b, d, c, nb, nd, nc, cb, cd, cc );
         }
+    m.leaves( first );
 }
 
 /**
@@ -405,9 +413,10 @@ void column( MeshBuilder &m, float foot, float top, float radius, int sides, int
  * @param[in]     drop    how far its end hangs below the arch
  * @param[in]     wide    half its width
  * @param[in]     pieces  bends
- * @param[in]     col     its colour
+ * @param[in]     paint   its colour
  */
-void frond( MeshBuilder &m, Vector3 from, float around, float length, float rise, float drop, float wide, int pieces, Color col )
+void frond( MeshBuilder &m, Vector3 from, float around, float length, float rise, float drop, float wide, int pieces,
+            const Paint &paint )
 {
     const Vector3 d = { std::cos( around ), 0, std::sin( around ) }, s = { -d.z, 0, d.x };
     auto spine = [&]( float u )
@@ -422,11 +431,6 @@ void frond( MeshBuilder &m, Vector3 from, float around, float length, float rise
         p.y += w * 0.45f;
         return p;
     };
-    auto shade = [&]( float k )
-    {
-        auto c = [&]( unsigned char v ) { return static_cast<unsigned char>( clampf( static_cast<float>( v ) * k, 0.0f, 255.0f ) ); };
-        return Color{ c( col.r ), c( col.g ), c( col.b ), 255 };
-    };
     for ( int i = 0; i < pieces * 2; ++i )
     {
         const float u0 = static_cast<float>( i ) / static_cast<float>( pieces * 2 );
@@ -435,8 +439,11 @@ void frond( MeshBuilder &m, Vector3 from, float around, float length, float rise
         // Each leaflet's root runs on under the next one: a whole blade with a saw-toothed edge.
         const float u2 = std::min( 1.0f, u1 + 0.4f / static_cast<float>( pieces ) );
         for ( float side : { -1.0f, 1.0f } )
-            m.tri( spine( u0 ), edge( u1 - 0.3f / static_cast<float>( pieces ), side ), spine( u2 ),
-                   shade( side < 0.0f ? light : light * 0.82f ) );
+        {
+            const float ue = u1 - 0.3f / static_cast<float>( pieces );
+            m.tri( spine( u0 ), edge( ue, side ), spine( u2 ), paint.at( ( side < 0.0f ? light : light * 0.82f ) * ( paint.m_key ? 0.86f : 1.0f ) ) );
+            m.fronded( { u0, ue, u2 }, { 0.0f, 1.0f, 0.0f } );
+        }
     }
 }
 
@@ -503,14 +510,15 @@ void palmCrown( MeshBuilder &m, Vector3 top, int green, float length, int pieces
         const Color c = { static_cast<unsigned char>( col.r + 8 * level ), static_cast<unsigned char>( col.g + 9 * level ), col.b, 255 };
         const float len = length * ( level == 0 ? 0.82f : 1.0f );
         frond( m, top, a, len, len * ( level == 0 ? 0.48f : level == 1 ? 0.3f : 0.18f ), len * ( level == 0 ? 0.28f : 0.62f ),
-               length * 0.2f, pieces, c );
+               length * 0.23f, pieces, Paint{ c, false } );
     }
     if ( dry.a == 0 ) return;
-    for ( float a : { turn + 1.1f, turn + 4.3f } ) frond( m, top, a, length * 0.55f, length * 0.04f, length * 0.62f, length * 0.12f, 2, dry );
+    for ( float a : { turn + 1.1f, turn + 4.3f } )
+        frond( m, top, a, length * 0.55f, length * 0.04f, length * 0.62f, length * 0.12f, 2, Paint{ dry, false } );
 }
 
 /**
- * @brief A bush: two small lumps and sprigs.
+ * @brief A bush: one lumpy body and a few sprigs.
  * @param[in,out] m       the mesh
  * @param[in]     radius  of the bigger lump
  * @param[in]     paint   the leaves
@@ -518,16 +526,48 @@ void palmCrown( MeshBuilder &m, Vector3 top, int green, float length, int pieces
  */
 void bush( MeshBuilder &m, Vector3 radius, const Paint &paint, unsigned seed )
 {
-    const std::vector<Lump> lumps = {
-        { { 0, radius.y * 0.72f, 0 }, radius, 1.0f },
-        { { radius.x * 0.55f, radius.y * 0.5f, radius.z * 0.4f }, Vector3Scale( radius, 0.55f ), 0.94f }
+    const std::vector<Lump> lumps = { { { 0, radius.y * 0.78f, 0 }, { radius.x * 1.12f, radius.y, radius.z * 1.12f }, 1.0f } };
+    const size_t            first = m.vertexCount();
+    const Crown             crown = crownOf( lumps );
+    ball( m, lumps[0], crown, paint, seed, 9, 5 );
+    const size_t used = ( m.vertexCount() - first ) / 3;
+    if ( used < BushBudget ) tufts( m, lumps, crown, paint, static_cast<int>( BushBudget - used ), radius.y * 0.28f, seed + 2 );
+}
+
+/**
+ * @brief A length of hedge as one body: rings along the road, pushed in and out. 2 * 7 * 6 triangles.
+ * @param[in,out] m      the mesh
+ * @param[in]     paint  the leaves
+ * @param[in]     seed   its shape
+ */
+void hedge( MeshBuilder &m, const Paint &paint, unsigned seed )
+{
+    constexpr int Around = 7, Along = 6;
+    auto          corner = [&]( int k, int i, Vector3 &n, Color &col )
+    {
+        const float a = PI * static_cast<float>( i ) / static_cast<float>( Around - 1 );
+        const float h = hashFloat( seed, static_cast<uint64_t>( k * 31 + i ) );
+        const float end = k == 0 || k == Along ? 0.7f : 1.0f;
+        const float z = -2.8f + 5.6f * static_cast<float>( k ) / static_cast<float>( Along );
+        n = Vector3Normalize( { std::cos( a ), std::sin( a ), k == 0 ? -0.6f : k == Along ? 0.6f : 0.0f } );
+        col = paint.at( ( 0.74f + 0.34f * std::sin( a ) ) * ( 0.86f + 0.28f * h ) );
+        // (Flat-topped and straight-sided, as a clipped hedge.)
+        const float x = std::copysign( std::sqrt( std::abs( std::cos( a ) ) ), std::cos( a ) );
+        return Vector3{ x * 0.74f * end * ( 0.86f + 0.28f * h ),
+                        i == 0 || i == Around - 1 ? 0.0f : std::sqrt( std::sin( a ) ) * 1.85f * end * ( 0.9f + 0.2f * h ), z };
     };
     const size_t first = m.vertexCount();
-    const Crown  crown = crownOf( lumps );
-    ball( m, lumps[0], crown, paint, seed, 7, 4 );
-    ball( m, lumps[1], crown, paint, seed + 1, 5, 3 );
-    const size_t used = ( m.vertexCount() - first ) / 3;
-    if ( used < BushBudget ) tufts( m, lumps, crown, paint, static_cast<int>( BushBudget - used ), radius.y * 0.35f, seed + 2 );
+    for ( int k = 0; k < Along; ++k )
+        for ( int i = 0; i + 1 < Around; ++i )
+        {
+            Vector3       na, nb, nc, nd;
+            Color         ca, cb, cc, cd;
+            const Vector3 a = corner( k, i, na, ca ), b = corner( k, i + 1, nb, cb ), c = corner( k + 1, i + 1, nc, cc ),
+                          d = corner( k + 1, i, nd, cd );
+            m.triSmooth( a, b, c, na, nb, nc, ca, cb, cc );
+            m.triSmooth( a, c, d, na, nc, nd, ca, cc, cd );
+        }
+    m.leaves( first );
 }
 
 /**
@@ -571,6 +611,11 @@ float treeSway( PropKindE kind )
     case PropKindE::ACACIA:
     case PropKindE::MOSS_TREE:
     case PropKindE::UMBRELLA_PINE: return 0.35f;
+    case PropKindE::BAMBOO: return 0.9f;
+    case PropKindE::REEDS: return 0.6f;
+    case PropKindE::GRASS_TUFT: return 0.5f;
+    case PropKindE::FERN: return 0.4f;
+    case PropKindE::DEAD_TREE: return 0.2f;
     case PropKindE::BUSH:
     case PropKindE::OLIVE:
     case PropKindE::CEDAR:
@@ -580,6 +625,216 @@ float treeSway( PropKindE kind )
     case PropKindE::MANGROVE: return 0.25f;
     case PropKindE::REDWOOD: return 0.2f;
     default: return 0.0f;
+    }
+}
+
+/**
+ * @brief A smooth egg without leaves: a cactus's pad, a swelling. 2 * sides * (rings - 1) triangles.
+ * @param[in,out] m       the mesh
+ * @param[in]     at      its middle
+ * @param[in]     radius  its radii
+ * @param[in]     col     its colour
+ * @param[in]     sides   corners round about
+ * @param[in]     rings   bands
+ */
+void egg( MeshBuilder &m, Vector3 at, Vector3 radius, Color col, int sides, int rings )
+{
+    auto corner = [&]( int ring, int i, Vector3 &n )
+    {
+        const float   theta = PI * static_cast<float>( ring ) / static_cast<float>( rings );
+        const float   phi = Tau * static_cast<float>( i % sides ) / static_cast<float>( sides );
+        const Vector3 dir = { std::sin( theta ) * std::cos( phi ), std::cos( theta ), std::sin( theta ) * std::sin( phi ) };
+        n = Vector3Normalize( { dir.x / radius.x, dir.y / radius.y, dir.z / radius.z } );
+        return Vector3{ at.x + dir.x * radius.x, std::max( 0.0f, at.y + dir.y * radius.y ), at.z + dir.z * radius.z };
+    };
+    for ( int ring = 0; ring < rings; ++ring )
+        for ( int i = 0; i < sides; ++i )
+        {
+            Vector3       na, nb, nc, nd;
+            const Vector3 a = corner( ring, i, na ), b = corner( ring, i + 1, nb ), c = corner( ring + 1, i + 1, nc ),
+                          d = corner( ring + 1, i, nd );
+            if ( ring > 0 ) m.triN( a, b, c, na, nb, nc, col );
+            if ( ring + 1 < rings ) m.triN( a, c, d, na, nc, nd, col );
+        }
+}
+
+/**
+ * @brief A blade that bends over towards its tip: three triangles.
+ * @param[in,out] m      the mesh
+ * @param[in]     foot   where it grows
+ * @param[in]     around the way it leans
+ * @param[in]     width  at the foot
+ * @param[in]     tall   how high it gets
+ * @param[in]     lean   how far out its tip is
+ * @param[in]     a      colour at the foot
+ * @param[in]     b      colour at the tip
+ */
+void bentBlade( MeshBuilder &m, Vector3 foot, float around, float width, float tall, float lean, Color a, Color b )
+{
+    const Vector3 d = { std::cos( around ), 0, std::sin( around ) }, s = { -d.z * width * 0.5f, 0, d.x * width * 0.5f };
+    const Vector3 mid = { foot.x + d.x * lean * 0.35f, foot.y + tall * 0.75f, foot.z + d.z * lean * 0.35f };
+    const Vector3 tip = { foot.x + d.x * lean, foot.y + tall * 0.9f, foot.z + d.z * lean };
+    const Vector3 ml = Vector3Subtract( mid, Vector3Scale( s, 0.6f ) ), mr = Vector3Add( mid, Vector3Scale( s, 0.6f ) );
+    const Color   half = lerpColor( a, b, 0.6f );
+    m.tri3( Vector3Subtract( foot, s ), Vector3Add( foot, s ), mr, a, a, half );
+    m.tri3( Vector3Subtract( foot, s ), mr, ml, a, half, half );
+    m.tri3( ml, mr, tip, half, half, b );
+}
+
+/**
+ * @brief The plants of the countryside that were angular, round close by.
+ * @param[in]     kind  the prop
+ * @param[in]     v     the variant
+ * @param[in]     seed  its shape
+ * @param[in,out] m     the mesh
+ * @return false for other props
+ */
+bool buildOdd( PropKindE kind, int v, unsigned seed, MeshBuilder &m )
+{
+    const float fv = static_cast<float>( v );
+    auto        h = [&]( int i ) { return hashFloat( seed, static_cast<uint64_t>( i ) ); };
+    switch ( kind )
+    {
+    case PropKindE::CACTUS:
+    {
+        const Color g = rgb( 68, 116 + v * 10, 60 );
+        const float top = 4.0f + fv * 0.8f;
+        m.limb( { 0, 0.37f, 0 }, { 0, top, 0 }, 0.37f, 0.31f, 8, g, {}, 1 );
+        m.limb( { 0.25f, 1.8f, 0 }, { 1.05f, 1.9f, 0 }, 0.22f, 0.22f, 6, g, {}, 1 );
+        m.limb( { 1.05f, 1.9f, 0 }, { 1.05f, 3.2f, 0 }, 0.23f, 0.2f, 6, g, {}, 1 );
+        m.limb( { -0.25f, 2.5f, 0 }, { -0.95f, 2.6f, 0 }, 0.2f, 0.2f, 6, g, {}, 1 );
+        m.limb( { -0.95f, 2.6f, 0 }, { -0.95f, 3.7f, 0 }, 0.21f, 0.18f, 6, g, {}, 1 );
+        return true;
+    }
+    case PropKindE::PRICKLY_PEAR:
+    {
+        const Color   pad = rgb( 92, 132, 70 );
+        const Vector3 pads[] = { { 0, 0.55f, 0 }, { 0.5f, 1.4f, 0.1f }, { -0.5f, 1.3f, -0.1f }, { 0.2f, 2.1f, 0 }, { -0.8f, 2.0f, 0.2f } };
+        for ( int i = 0; i < 4 + v; ++i )
+            egg( m, pads[i], { 0.45f, 0.58f, 0.13f }, scaleColor( pad, 0.9f + 0.05f * static_cast<float>( i ) ), 7, 4 );
+        egg( m, { 0.2f, 2.7f, 0 }, { 0.1f, 0.11f, 0.1f }, rgb( 240, 200, 60 ), 5, 3 );
+        egg( m, { 0.7f, 1.98f, 0.1f }, { 0.1f, 0.11f, 0.1f }, rgb( 220, 70, 90 ), 5, 3 );
+        return true;
+    }
+    case PropKindE::AGAVE:
+    {
+        const Color leaf = rgb( 96, 150, 150 - v * 10 );
+        for ( int i = 0; i < 18; ++i )
+        {
+            const float a = 2.39996f * static_cast<float>( i ), in = static_cast<float>( i ) / 18.0f;
+            bentBlade( m, { std::cos( a ) * 0.08f, 0.05f, std::sin( a ) * 0.08f }, a, 0.34f, 1.5f - 0.9f * ( 1.0f - in ),
+                       1.25f - 0.8f * in, scaleColor( leaf, 0.78f + 0.3f * in ), scaleColor( leaf, 1.12f ) );
+        }
+        return true;
+    }
+    case PropKindE::JOSHUA_TREE:
+    {
+        const Color trunk = rgb( 120, 104, 84 ), tuft = rgb( 96, 116, 64 );
+        m.limb( { 0, 0, 0 }, { 0, 2.6f, 0 }, 0.3f, 0.22f, 7, trunk, {}, 0 );
+        for ( int i = 0; i < 3 + v; ++i )
+        {
+            const float   a = Tau * static_cast<float>( i ) / static_cast<float>( 3 + v ) + 0.7f * fv;
+            const Vector3 mid = { std::cos( a ) * 1.0f, 3.6f, std::sin( a ) * 1.0f };
+            const Vector3 tip = { std::cos( a ) * 1.5f, 4.6f + 0.4f * static_cast<float>( i ), std::sin( a ) * 1.5f };
+            m.limb( { 0, 2.5f, 0 }, mid, 0.2f, 0.17f, 5, trunk, {}, 0 );
+            m.limb( mid, tip, 0.17f, 0.14f, 5, trunk, {}, 0 );
+            egg( m, tip, { 0.25f, 0.3f, 0.25f }, scaleColor( tuft, 0.7f ), 5, 3 );
+            for ( int k = 0; k < 8; ++k )
+            {   // Its stiff leaves, standing out all round.
+                const float y = 1.0f - 1.7f * ( static_cast<float>( k ) + 0.5f ) / 8.0f, r = std::sqrt( std::max( 0.0f, 1.0f - y * y ) );
+                const float p = 2.39996f * static_cast<float>( k );
+                const Vector3 d = { r * std::cos( p ), y, r * std::sin( p ) };
+                const Vector3 s = Vector3Scale( Vector3Normalize( Vector3CrossProduct( d, { 0.3f, 1.0f, 0.2f } ) ), 0.07f );
+                m.tri( Vector3Add( tip, s ), Vector3Subtract( tip, s ), Vector3Add( tip, Vector3Scale( d, 0.72f ) ),
+                       scaleColor( tuft, 0.85f + 0.3f * h( i * 20 + k ) ) );
+            }
+        }
+        return true;
+    }
+    case PropKindE::BAOBAB:
+    {
+        const float tall = 9.0f + 2.0f * fv;
+        const Color trunk = rgb( 150, 128, 108 );
+        stem( m, { { 0, 0, 0 }, { 0, 0.8f, 0 }, { 0, tall * 0.4f, 0 }, { 0, tall * 0.75f, 0 }, { 0, tall, 0 } },
+              { 2.2f, 1.9f, 1.95f, 1.5f, 1.0f }, 9, trunk, scaleColor( trunk, 0.94f ), seed );
+        for ( int i = 0; i < 6; ++i )
+        {
+            const float   a = Tau * static_cast<float>( i ) / 6.0f + 0.5f * fv;
+            const Vector3 tip = { std::cos( a ) * 3.1f, tall + 2.0f + 0.6f * std::sin( a * 3.0f ), std::sin( a ) * 3.1f };
+            m.limb( { 0, tall - 0.4f, 0 }, tip, 0.42f, 0.16f, 6, trunk, {}, 0 );
+            if ( v == 0 && i % 3 != 2 )
+                ball( m, Lump{ tip, { 1.15f, 0.6f, 1.15f }, 1.0f }, Crown{ tip, { 1.15f, 0.6f, 1.15f } },
+                      Paint{ rgb( 92, 122, 60 ), false }, seed + static_cast<unsigned>( i ), 5, 3 );
+        }
+        return true;
+    }
+    case PropKindE::BAMBOO:
+    {
+        for ( int i = 0; i < 7; ++i )
+        {
+            const Vector3 base = { h( i * 4 ) * 2.0f - 1.0f, 0, h( i * 4 + 1 ) * 2.0f - 1.0f };
+            const float   tall = 6.0f + 3.5f * h( i * 4 + 2 );
+            const float   a = Tau * h( i * 4 + 3 );
+            const Vector3 mid = { base.x + std::cos( a ) * 0.2f, tall * 0.6f, base.z + std::sin( a ) * 0.2f };
+            const Vector3 top = { base.x + std::cos( a ) * 0.8f, tall, base.z + std::sin( a ) * 0.8f };
+            const Color   cane = i % 2 ? rgb( 120, 172, 70 ) : rgb( 104, 156, 60 );
+            stem( m, { base, mid, top }, { 0.09f, 0.075f, 0.04f }, 5, cane, cane, seed );
+            const Lump spray{ Vector3Lerp( mid, top, 0.75f ), { 0.75f, 1.0f, 0.75f }, 0.9f + 0.2f * h( i ) };
+            ball( m, spray, Crown{ spray.m_at, spray.m_radius }, Paint{ rgb( 92, 152, 60 ), false }, seed + static_cast<unsigned>( i ), 5, 3 );
+        }
+        return true;
+    }
+    case PropKindE::FERN:
+        for ( int i = 0; i < 9; ++i )
+            frond( m, { 0, 0.1f, 0 }, Tau * ( static_cast<float>( i ) + 0.5f * fv ) / 9.0f, 1.6f, 0.9f + 0.3f * h( i ), 0.75f, 0.34f, 2,
+                   Paint{ i % 2 ? rgb( 56, 128, 46 ) : rgb( 76, 146, 56 ), false } );
+        return true;
+    case PropKindE::REEDS:
+    case PropKindE::GRASS_TUFT:
+    {
+        const bool reeds = kind == PropKindE::REEDS;
+        for ( int i = 0; i < 26; ++i )
+        {
+            const float r = ( reeds ? 0.7f : 0.45f ) * h( i * 3 ), a = Tau * h( i * 3 + 1 ), tall = h( i * 3 + 2 );
+            const Color tip = reeds ? ( i % 3 ? rgb( 138, 148, 76 ) : rgb( 162, 150, 94 ) )
+                                    : ( i % 2 ? rgb( 210, 188, 108 ) : rgb( 184, 164, 92 ) );
+            bentBlade( m, { std::cos( a ) * r, 0, std::sin( a ) * r }, a + h( i + 90 ) - 0.5f, reeds ? 0.09f : 0.08f,
+                       reeds ? 1.2f + 0.8f * tall : 0.55f + 0.5f * tall, reeds ? 0.15f + 0.35f * h( i + 60 ) : 0.2f + 0.45f * h( i + 60 ),
+                       scaleColor( tip, 0.72f ), tip );
+        }
+        return true;
+    }
+    case PropKindE::DEAD_TREE:
+    {
+        const Color bark = rgb( 66, 60, 56 );
+        stem( m, { { 0, 0, 0 }, { 0.05f, 1.6f, 0 }, { -0.05f, 3.2f, 0.1f }, { 0.2f, 4.7f, 0.1f } }, { 0.3f, 0.2f, 0.15f, 0.05f }, 7, bark,
+              scaleColor( bark, 0.85f ), seed );
+        for ( int i = 0; i < 6; ++i )
+        {
+            const float   y = 1.8f + 2.4f * h( i * 3 ), a = 2.39996f * static_cast<float>( i ) + h( i * 3 + 1 );
+            const float   out = 1.0f + 1.1f * h( i * 3 + 2 );
+            const Vector3 from = { 0.02f, y, 0.05f };
+            const Vector3 elbow = { std::cos( a ) * out * 0.6f, y + 0.4f, std::sin( a ) * out * 0.6f };
+            const Vector3 to = { std::cos( a + 0.3f ) * out, y + 1.2f, std::sin( a + 0.3f ) * out };
+            stem( m, { from, elbow, to }, { 0.11f, 0.07f, 0.02f }, 5, bark, bark, seed );
+            stem( m, { elbow, { elbow.x * 1.5f, elbow.y + 0.2f, elbow.z * 1.2f } }, { 0.05f, 0.015f }, 3, bark, bark, seed );
+        }
+        return true;
+    }
+    case PropKindE::LUPIN:
+        for ( int i = 0; i < 3; ++i )
+        {
+            const float   a = Tau * static_cast<float>( i ) / 3.0f + fv, r = 0.22f + 0.16f * static_cast<float>( i % 2 );
+            const float   tall = 0.9f + 0.25f * static_cast<float>( ( i + v ) % 3 );
+            const Vector3 at = { std::cos( a ) * r, 0, std::sin( a ) * r };
+            const Color   flower = keyA( 0.8f + 0.2f * static_cast<float>( i % 2 ) );
+            m.tube( at, { at.x, tall * 0.55f, at.z }, 0.03f, 3, rgb( 70, 120, 60 ) );
+            stem( m, { { at.x, tall * 0.45f, at.z }, { at.x, tall * 0.7f, at.z }, { at.x, tall * 1.1f, at.z } }, { 0.09f, 0.12f, 0.015f }, 5,
+                  flower, flower, seed );
+            bentBlade( m, at, a + 1.2f, 0.22f, 0.3f, 0.4f, rgb( 66, 108, 56 ), rgb( 90, 140, 70 ) );
+        }
+        return true;
+    default: return false;
     }
 }
 
@@ -925,7 +1180,7 @@ bool buildProp( PropKindE kind, int v, MeshBuilder &m )
         for ( int i = 0; i < 8; ++i )
         {
             const float a = 0.5f * fv + 2.39996f * static_cast<float>( i ), up = i % 3 == 0 ? 1.1f : 0.7f;
-            frond( m, Vector3{ 0, h, 0 }, a, 2.5f, up, 1.5f, 0.5f, 3, i % 2 ? rgb( 90, 160, 56 ) : rgb( 108, 174, 62 ) );
+            frond( m, Vector3{ 0, h, 0 }, a, 2.5f, up, 1.5f, 0.55f, 3, Paint{ i % 2 ? rgb( 90, 160, 56 ) : rgb( 108, 174, 62 ), false } );
         }
         return true;
     }
@@ -947,15 +1202,472 @@ bool buildProp( PropKindE kind, int v, MeshBuilder &m )
     }
     case PropKindE::HEDGE:
         m.foliage();
-        for ( int i = 0; i < 3; ++i )
-        {
-            const Lump lump{ { 0, 0.92f + 0.06f * static_cast<float>( i % 2 ), -1.87f + 1.87f * static_cast<float>( i ) },
-                             { 0.75f, 0.95f, 1.3f }, 1.0f };
-            ball( m, lump, Crown{ lump.m_at, lump.m_radius }, Paint{ rgb( 66 + 4 * i, 108, 52 ), false }, seed + static_cast<unsigned>( i ), 7, 3 );
-        }
+        hedge( m, Paint{ rgb( 70, 112, 52 ), false }, seed );
         return true;
-    default: return false;
+    default: return buildOdd( kind, v, seed, m );
     }
+}
+
+/** @brief A part of a crown in the crown's own measure: x and z in crown radii, y in crown heights from its foot. */
+struct Part
+{
+    float m_x;    ///< its middle, across
+    float m_y;    ///< its middle, up
+    float m_z;    ///< its middle, along
+    float m_rx;   ///< its radius across
+    float m_ry;   ///< its radius up
+    float m_rz;   ///< its radius along
+};
+
+/**
+ * @brief The parts of a form's crown, the biggest first.
+ * @param[in] form  the form
+ * @return them (at most five)
+ */
+std::vector<Part> partsOf( CrownE form )
+{
+    switch ( form )
+    {
+    case CrownE::BALL:
+        return { { 0, 0.5f, 0, 0.82f, 0.5f, 0.82f }, { 0.42f, 0.7f, 0.3f, 0.52f, 0.3f, 0.52f }, { -0.5f, 0.4f, -0.3f, 0.5f, 0.32f, 0.5f },
+                 { 0.3f, 0.36f, -0.52f, 0.46f, 0.3f, 0.46f }, { -0.35f, 0.62f, 0.45f, 0.48f, 0.3f, 0.48f } };
+    case CrownE::DOME:
+    case CrownE::GNARL:
+        return { { 0, 0.46f, 0, 0.74f, 0.46f, 0.74f }, { 0.5f, 0.4f, 0.28f, 0.5f, 0.34f, 0.5f }, { -0.52f, 0.36f, -0.18f, 0.48f, 0.34f, 0.46f },
+                 { -0.1f, 0.74f, -0.32f, 0.5f, 0.27f, 0.48f }, { -0.18f, 0.5f, 0.56f, 0.45f, 0.32f, 0.43f } };
+    case CrownE::OVAL:
+        return { { 0, 0.48f, 0, 0.76f, 0.48f, 0.76f }, { 0.05f, 0.8f, 0.05f, 0.5f, 0.22f, 0.5f }, { 0.34f, 0.3f, 0.22f, 0.56f, 0.28f, 0.54f },
+                 { -0.36f, 0.42f, -0.14f, 0.54f, 0.3f, 0.52f }, { -0.1f, 0.62f, 0.34f, 0.5f, 0.25f, 0.48f } };
+    case CrownE::VASE:
+        return { { 0, 0.74f, 0, 0.66f, 0.26f, 0.66f }, { 0.55f, 0.62f, 0.22f, 0.45f, 0.3f, 0.45f }, { -0.56f, 0.6f, -0.18f, 0.44f, 0.3f, 0.44f },
+                 { -0.05f, 0.45f, 0.45f, 0.4f, 0.32f, 0.4f }, { 0.12f, 0.4f, -0.42f, 0.38f, 0.32f, 0.38f } };
+    case CrownE::OPEN:
+        return { { 0, 0.76f, 0, 0.52f, 0.24f, 0.52f }, { -0.6f, 0.45f, -0.28f, 0.42f, 0.22f, 0.42f }, { 0.6f, 0.52f, 0.22f, 0.42f, 0.22f, 0.42f },
+                 { 0.05f, 0.3f, 0.56f, 0.36f, 0.19f, 0.36f }, { 0.18f, 0.5f, -0.58f, 0.36f, 0.2f, 0.36f } };
+    case CrownE::SLIM:
+        return { { 0, 0.5f, 0, 0.74f, 0.32f, 0.74f }, { -0.3f, 0.26f, 0.22f, 0.58f, 0.24f, 0.58f }, { 0.22f, 0.77f, -0.1f, 0.56f, 0.23f, 0.56f },
+                 { 0.34f, 0.3f, -0.3f, 0.48f, 0.2f, 0.48f } };
+    case CrownE::UMBRELLA:
+        return { { 0, 0.55f, 0, 0.74f, 0.45f, 0.74f }, { 0.64f, 0.42f, 0.18f, 0.38f, 0.32f, 0.38f }, { -0.64f, 0.45f, -0.14f, 0.38f, 0.33f, 0.38f },
+                 { 0.06f, 0.45f, -0.64f, 0.38f, 0.31f, 0.36f }, { -0.14f, 0.42f, 0.64f, 0.37f, 0.31f, 0.36f } };
+    case CrownE::FLAT:
+        return { { 0, 0.62f, 0, 0.78f, 0.36f, 0.78f }, { 0.62f, 0.5f, 0.3f, 0.4f, 0.28f, 0.4f }, { -0.62f, 0.48f, -0.2f, 0.4f, 0.28f, 0.4f },
+                 { -0.1f, 0.5f, 0.64f, 0.38f, 0.27f, 0.38f }, { 0.2f, 0.52f, -0.62f, 0.38f, 0.27f, 0.38f } };
+    case CrownE::CLOUD:
+    case CrownE::SCOTS:
+        return { { 0.05f, 0.86f, 0, 0.6f, 0.17f, 0.6f }, { -0.58f, 0.55f, -0.1f, 0.46f, 0.14f, 0.46f }, { 0.62f, 0.4f, 0.08f, 0.45f, 0.13f, 0.45f },
+                 { 0.05f, 0.2f, 0.56f, 0.4f, 0.12f, 0.4f }, { 0.0f, 0.62f, -0.52f, 0.4f, 0.13f, 0.4f } };
+    case CrownE::CEDAR:
+        return { { 0, 0.1f, 0, 1.0f, 0.1f, 0.9f }, { 0.08f, 0.37f, 0.05f, 0.78f, 0.1f, 0.72f }, { -0.06f, 0.64f, -0.04f, 0.56f, 0.1f, 0.52f },
+                 { 0, 0.9f, 0, 0.34f, 0.1f, 0.34f } };
+    case CrownE::BOTTLE:
+        return { { 0, 0.55f, 0, 0.66f, 0.4f, 0.66f }, { 0.58f, 0.42f, 0.18f, 0.42f, 0.3f, 0.42f }, { -0.58f, 0.48f, -0.14f, 0.42f, 0.3f, 0.42f },
+                 { 0.05f, 0.55f, -0.55f, 0.4f, 0.28f, 0.4f } };
+    case CrownE::WEEP:
+        return { { 0, 0.66f, 0, 0.72f, 0.34f, 0.72f }, { 0.36f, 0.56f, 0.34f, 0.5f, 0.3f, 0.5f }, { -0.42f, 0.52f, -0.2f, 0.5f, 0.3f, 0.5f },
+                 { -0.12f, 0.8f, -0.12f, 0.48f, 0.2f, 0.48f } };
+    case CrownE::SHRUB: return { { 0, 0.55f, 0, 0.95f, 0.5f, 0.95f } };
+    default:   // SPREAD, BANYAN
+        return { { 0, 0.52f, 0, 0.66f, 0.45f, 0.66f }, { 0.6f, 0.44f, 0.2f, 0.45f, 0.33f, 0.45f }, { -0.6f, 0.4f, -0.16f, 0.45f, 0.33f, 0.45f },
+                 { 0.06f, 0.7f, -0.42f, 0.46f, 0.3f, 0.44f }, { -0.1f, 0.36f, 0.58f, 0.42f, 0.3f, 0.42f } };
+    }
+}
+
+/**
+ * @brief A small ball of leaves of twenty faces, for the copies further out.
+ * @param[in,out] m      the mesh
+ * @param[in]     lump   where and how big
+ * @param[in]     crown  the whole crown
+ * @param[in]     seed   its shape
+ */
+void leafBlob( MeshBuilder &m, const Lump &lump, const Crown &crown, unsigned seed )
+{
+    const float          t = 1.6180339887f;
+    const Vector3        v[12] = { { -1, t, 0 }, { 1, t, 0 },  { -1, -t, 0 }, { 1, -t, 0 }, { 0, -1, t },  { 0, 1, t },
+                                   { 0, -1, -t }, { 0, 1, -t }, { t, 0, -1 },  { t, 0, 1 },  { -t, 0, -1 }, { -t, 0, 1 } };
+    static const int     f[20][3] = { { 0, 11, 5 }, { 0, 5, 1 },  { 0, 1, 7 },   { 0, 7, 10 }, { 0, 10, 11 },
+                                      { 1, 5, 9 },  { 5, 11, 4 }, { 11, 10, 2 }, { 10, 7, 6 }, { 7, 1, 8 },
+                                      { 3, 9, 4 },  { 3, 4, 2 },  { 3, 2, 6 },   { 3, 6, 8 },  { 3, 8, 9 },
+                                      { 4, 9, 5 },  { 2, 4, 11 }, { 6, 2, 10 },  { 8, 6, 7 },  { 9, 8, 1 } };
+    const Paint  paint{ {}, true };
+    const size_t first = m.vertexCount();
+    for ( const auto &tri : f )
+    {
+        Vector3 p[3], n[3];
+        Color   c[3];
+        for ( int k = 0; k < 3; ++k )
+        {
+            const Vector3 d = Vector3Normalize( v[tri[k]] );
+            const float   h = hashFloat( seed, static_cast<uint64_t>( tri[k] ) ), r = 0.92f + 0.26f * h;
+            p[k] = { lump.m_at.x + d.x * lump.m_radius.x * r, std::max( 0.0f, lump.m_at.y + d.y * lump.m_radius.y * r ),
+                     lump.m_at.z + d.z * lump.m_radius.z * r };
+            n[k] = leafNormal( d, p[k], lump, crown );
+            c[k] = paint.at( lump.m_shade * leafLight( p[k], crown ) * ( 0.92f + 0.16f * h ) );
+        }
+        m.triSmooth( p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2] );
+    }
+    m.leaves( first );
+}
+
+/**
+ * @brief Little diamonds of key colour B over the surface of a crown's parts: candles, flowers, fruit.
+ * @param[in,out] m      the mesh
+ * @param[in]     lumps  the parts
+ * @param[in]     count  how many (two triangles each)
+ * @param[in]     size   half their width
+ * @param[in]     moss   long strands hanging under the parts instead
+ * @param[in]     seed   where
+ */
+void spots( MeshBuilder &m, const std::vector<Lump> &lumps, int count, float size, bool moss, unsigned seed )
+{
+    for ( int i = 0; i < count; ++i )
+    {
+        const Lump &l = lumps[static_cast<size_t>( i ) % lumps.size()];
+        const float y = moss ? -0.55f - 0.3f * hashFloat( seed, static_cast<uint64_t>( i ) )
+                             : -0.35f + 1.25f * hashFloat( seed, static_cast<uint64_t>( i ) );
+        const float a = Tau * hashFloat( seed + 1, static_cast<uint64_t>( i ) ), r = std::sqrt( std::max( 0.0f, 1.0f - y * y ) );
+        const Vector3 c = { l.m_at.x + std::cos( a ) * r * l.m_radius.x * 1.02f, l.m_at.y + std::min( y, 0.98f ) * l.m_radius.y * 1.04f,
+                            l.m_at.z + std::sin( a ) * r * l.m_radius.z * 1.02f };
+        const Vector3 s = { -std::sin( a ) * size, 0, std::cos( a ) * size };
+        const float   low = moss ? 1.1f + hashFloat( seed + 2, static_cast<uint64_t>( i ) ) : size;
+        const Vector3 top = { c.x, c.y + size, c.z }, foot = { c.x, std::max( 0.05f, c.y - low ), c.z };
+        m.tri( Vector3Subtract( c, s ), Vector3Add( c, s ), top, keyB() );
+        m.tri( Vector3Add( c, s ), Vector3Subtract( c, s ), foot, keyB( 0.82f ) );
+    }
+}
+
+/**
+ * @brief A fan palm's leaf: wedges round a point at the end of its stalk, slit towards the rim.
+ * @param[in,out] m       the mesh
+ * @param[in]     from    the top of the trunk
+ * @param[in]     around  the stalk's direction
+ * @param[in]     lift    how steeply it rises (rad)
+ * @param[in]     size    the fan's radius
+ * @param[in]     wedges  how many
+ * @param[in]     paint   its colour
+ */
+void fanLeaf( MeshBuilder &m, Vector3 from, float around, float lift, float size, int wedges, const Paint &paint )
+{
+    const Vector3 d = { std::cos( around ) * std::cos( lift ), std::sin( lift ), std::sin( around ) * std::cos( lift ) };
+    const Vector3 side = { -std::sin( around ), 0, std::cos( around ) };
+    const Vector3 c = Vector3Add( from, Vector3Scale( d, size * 0.75f ) );
+    m.tri( Vector3Add( from, Vector3Scale( side, 0.07f ) ), Vector3Subtract( from, Vector3Scale( side, 0.07f ) ), c, paint.at( 0.7f ) );
+    auto rim = [&]( float u )
+    {
+        const float a = ( u - 0.5f ) * 3.8f;
+        Vector3     p = Vector3Add( c, Vector3Add( Vector3Scale( d, std::cos( a ) * size ), Vector3Scale( side, std::sin( a ) * size ) ) );
+        p.y -= size * 0.28f * ( 1.0f - std::cos( a ) * 0.3f );
+        return p;
+    };
+    for ( int i = 0; i < wedges; ++i )
+    {
+        const float u0 = static_cast<float>( i ) / static_cast<float>( wedges ), u1 = static_cast<float>( i + 1 ) / static_cast<float>( wedges );
+        m.tri( c, rim( u0 ), rim( u1 ), paint.at( i % 2 ? 1.0f : 0.8f ) );
+        m.fronded( { 0.5f * ( u0 + u1 ), u0, u1 }, { 0.0f, 1.0f, 1.0f } );
+    }
+}
+
+/**
+ * @brief The conifer's copies further out: tiers of plain cones, their normals running round.
+ * @param[in,out] m       the mesh
+ * @param[in]     foot    the lowest edge's height
+ * @param[in]     top     the tip
+ * @param[in]     radius  of the lowest tier
+ * @param[in]     tiers   how many
+ * @param[in]     sides   round about
+ * @param[in]     turn    the first corner
+ */
+void cones( MeshBuilder &m, float foot, float top, float radius, int tiers, int sides, float turn )
+{
+    const Paint  paint{ {}, true };
+    const float  step = ( top - foot ) / ( static_cast<float>( tiers ) + 0.9f );
+    const size_t first = m.vertexCount();
+    for ( int t = 0; t < tiers; ++t )
+    {
+        const float f = static_cast<float>( t ) / static_cast<float>( tiers );
+        const float r = radius * ( 1.0f - 0.7f * f ), y = foot + step * static_cast<float>( t );
+        const float apex = t == tiers - 1 ? top : y + step * 1.9f;
+        for ( int i = 0; i < sides; ++i )
+        {
+            const float   a = turn + Tau * static_cast<float>( i ) / static_cast<float>( sides ) + 0.55f * static_cast<float>( t );
+            const float   b = a + Tau / static_cast<float>( sides );
+            const Vector3 na = Vector3Normalize( { std::cos( a ), 0.5f, std::sin( a ) } ),
+                          nb = Vector3Normalize( { std::cos( b ), 0.5f, std::sin( b ) } );
+            const Color   edge = paint.at( 0.7f + 0.2f * f ), high = paint.at( 0.95f );
+            m.triSmooth( { std::cos( a ) * r, y, std::sin( a ) * r }, { std::cos( b ) * r, y, std::sin( b ) * r }, { 0, apex, 0 }, na, nb,
+                         Vector3Normalize( { na.x + nb.x, 1.6f, na.z + nb.z } ), edge, edge, high );
+        }
+    }
+    m.leaves( first );
+}
+
+/**
+ * @brief One copy of a species.
+ * @param[in] s     the species
+ * @param[in] v     the variant
+ * @param[in] lod   which copy
+ * @param[in] seed  its shape
+ * @return the mesh
+ */
+MeshBuilder buildSpecies( const FloraSpecies &s, int v, FloraLodE lod, unsigned seed )
+{
+    MeshBuilder m;
+    const float k = v ? 1.08f : 0.94f;
+    const float H = s.m_height * k, R = s.m_width * 0.5f * ( v ? 0.96f : 1.04f ), T = s.m_trunk * k;
+    const float girth = clampf( H * 0.027f, 0.07f, 0.42f );
+    const float turn = 0.8f + 2.1f * static_cast<float>( v );
+    const bool  near = lod == FloraLodE::NEAR, mid = lod == FloraLodE::MID;
+    const bool  dots = s.m_dots.a != 0;
+    const Paint leaf{ {}, true };
+    const Color bark = s.m_bark, patch = s.m_patch;
+    auto        h = [&]( int i ) { return hashFloat( seed, static_cast<uint64_t>( i ) ); };
+    switch ( s.m_form )
+    {
+    case CrownE::FIR:
+    case CrownE::SPIRE:
+    case CrownE::LARCH:
+    case CrownE::NORFOLK:
+    {
+        const float foot = std::max( 0.4f, T * 0.85f );
+        const int   sides = near ? 3 + 1 : 3;
+        stem( m, { { 0, 0, 0 }, { 0, foot + ( H - foot ) * ( s.m_form == CrownE::NORFOLK ? 0.9f : 0.25f ), 0 } }, { girth, girth * 0.6f },
+              near ? sides + 2 : sides, bark, patch, seed );
+        if ( near )
+        {
+            const bool airy = s.m_form == CrownE::LARCH;
+            const int  tiers = s.m_form == CrownE::NORFOLK ? 8 : s.m_form == CrownE::SPIRE ? 6 : 5;
+            conifer( m, foot, H, R, tiers, s.m_form == CrownE::FIR ? 12 : s.m_form == CrownE::SPIRE ? 10 : 8, leaf, 0.0f, seed );
+            if ( airy ) m.narrow( 0.96f );
+        }
+        else
+            cones( m, foot, H, R * 0.92f, mid ? 3 : 2, mid ? 8 : 6, turn );
+        break;
+    }
+    case CrownE::COLUMN:
+        stem( m, { { 0, 0, 0 }, { 0, T + 0.6f, 0 } }, { girth, girth * 0.8f }, near ? 6 : 3, bark, patch, seed );
+        column( m, T * 0.9f, H, R, near ? 9 : mid ? 6 : 5, near ? 12 : mid ? 5 : 3, leaf, seed );
+        break;
+    case CrownE::ARAUCARIA:
+    {
+        stem( m, { { 0, 0, 0 }, { 0, H * 0.55f, 0 }, { 0, H * 0.92f, 0 } }, { girth, girth * 0.65f, girth * 0.25f }, near ? 7 : 3, bark, patch,
+              seed );
+        std::vector<Lump> tips;
+        const int         whorls[3] = { 5, 4, 2 };
+        for ( int w = 0; w < ( lod == FloraLodE::FAR ? 1 : 3 ); ++w )
+            for ( int i = 0; i < ( near ? whorls[w] : mid ? 2 : 1 ); ++i )
+            {
+                const float   a = turn + Tau * static_cast<float>( i ) / static_cast<float>( whorls[w] ) + static_cast<float>( w );
+                const float   y = T + ( H - T ) * 0.34f * static_cast<float>( w ), r = R * ( 1.0f - 0.24f * static_cast<float>( w ) );
+                const Vector3 end = { std::cos( a ) * r, y + ( H - T ) * 0.2f, std::sin( a ) * r };
+                if ( near )
+                    stem( m, { { 0, y, 0 }, { end.x * 0.65f, y - 0.1f, end.z * 0.65f }, end }, { girth * 0.4f, girth * 0.3f, girth * 0.18f }, 3,
+                          bark, bark, seed );
+                tips.push_back( { end, { R * 0.3f, R * 0.34f, R * 0.3f }, 0.86f } );
+            }
+        tips.push_back( { { 0, H * 0.93f, 0 }, { R * 0.34f, H * 0.07f, R * 0.34f }, 0.94f } );
+        if ( !near )
+            for ( Lump &l : tips ) l.m_radius = Vector3Scale( l.m_radius, mid ? 1.5f : 2.0f );
+        for ( size_t i = 0; i < tips.size() && i < ( lod == FloraLodE::FAR ? 2u : mid ? 4u : 12u ); ++i )
+            leafBlob( m, tips[tips.size() - 1 - i], Crown{ tips[tips.size() - 1 - i].m_at, tips[tips.size() - 1 - i].m_radius },
+                      seed + static_cast<unsigned>( i ) );
+        break;
+    }
+    case CrownE::COCONUT:
+    case CrownE::ROYAL:
+    case CrownE::OILPALM:
+    case CrownE::ARECA:
+    {
+        const int   stems = s.m_form == CrownE::ARECA ? ( near ? 3 : mid ? 2 : 1 ) : 1;
+        const float reach = R * 1.08f;
+        for ( int c = 0; c < stems; ++c )
+        {
+            const float   a = turn + 2.1f * static_cast<float>( c );
+            const float   lean = s.m_form == CrownE::COCONUT ? H * 0.16f : s.m_form == CrownE::ARECA ? R * 0.35f : 0.0f;
+            const Vector3 top = { std::cos( a ) * lean, T * ( 1.0f - 0.13f * static_cast<float>( c ) ), std::sin( a ) * lean };
+            const float   thick = s.m_form == CrownE::OILPALM ? girth * 1.9f : s.m_form == CrownE::ARECA ? girth * 0.6f : girth * 1.1f;
+            if ( near && s.m_form != CrownE::ROYAL )
+                palmTrunk( m, top, lean * 0.6f, thick, s.m_form == CrownE::ARECA ? 3 : 6, bark );
+            else
+                stem( m, { { 0, 0, 0 }, { top.x * 0.3f, T * 0.5f, top.z * 0.3f }, top }, { thick * 1.3f, thick, thick * 0.75f }, near ? 8 : 3, bark,
+                      patch, seed );
+            Vector3 head = top;
+            if ( s.m_form == CrownE::ROYAL )
+            {   // The smooth green shaft above the pale trunk.
+                head.y += H * 0.11f;
+                stem( m, { top, head }, { thick * 0.8f, thick * 0.45f }, near ? 8 : 3, rgb( 92, 150, 64 ), rgb( 92, 150, 64 ), seed );
+            }
+            const int fronds = s.m_form == CrownE::OILPALM ? ( near ? 14 : mid ? 9 : 6 ) : s.m_form == CrownE::ARECA ? ( near ? 6 : mid ? 4 : 5 )
+                                                                                                                    : ( near ? 9 : mid ? 7 : 6 );
+            const int pieces = near ? ( s.m_form == CrownE::ARECA ? 2 : 3 ) : mid ? 2 : 1;
+            for ( int i = 0; i < fronds; ++i )
+            {
+                const float ang = turn + 2.39996f * static_cast<float>( i + c * 2 );
+                const int   level = i % 3;
+                const float len = reach * ( level == 0 ? 0.82f : 1.0f ) * ( s.m_form == CrownE::ARECA ? 0.8f : 1.0f );
+                frond( m, head, ang, len, len * ( level == 0 ? 0.55f : level == 1 ? 0.32f : 0.16f ), len * ( level == 0 ? 0.3f : 0.62f ),
+                       reach * ( near ? 0.24f : 0.28f ), pieces, leaf );
+            }
+            if ( near && dots && s.m_form != CrownE::ARECA )
+                for ( int i = 0; i < 4; ++i )
+                {
+                    const float b = Tau * static_cast<float>( i ) / 4.0f;
+                    nut( m, Vector3Add( head, Vector3{ std::cos( b ) * ( thick + 0.14f ), -0.3f, std::sin( b ) * ( thick + 0.14f ) } ), 0.2f, keyB() );
+                }
+        }
+        break;
+    }
+    case CrownE::FANPALM:
+    case CrownE::DOUM:
+    {
+        const int crowns = s.m_form == CrownE::DOUM ? 2 : 1;
+        if ( crowns == 2 ) stem( m, { { 0, 0, 0 }, { 0, T, 0 } }, { girth * 1.3f, girth }, near ? 7 : 3, bark, patch, seed );
+        for ( int c = 0; c < crowns; ++c )
+        {
+            const float   side = c ? -1.0f : 1.0f;
+            const Vector3 top = crowns == 2 ? Vector3{ side * R * 0.55f, H - R * 0.55f - static_cast<float>( c ) * 0.6f, side * 0.3f }
+                                            : Vector3{ 0, T, 0 };
+            if ( crowns == 2 )
+                stem( m, { { 0, T, 0 }, top }, { girth, girth * 0.75f }, near ? 6 : 3, bark, patch, seed );
+            else if ( near )
+                palmTrunk( m, top, 0.15f, girth * 1.2f, 6, bark );
+            else
+                stem( m, { { 0, 0, 0 }, top }, { girth * 1.3f, girth * 0.9f }, 3, bark, patch, seed );
+            const int   fans = near ? ( crowns == 2 ? 8 : 12 ) : mid ? 6 : ( crowns == 2 ? 3 : 5 );
+            const float size = R * ( crowns == 2 ? 0.45f : 0.58f );
+            for ( int i = 0; i < fans; ++i )
+                fanLeaf( m, top, turn + 2.39996f * static_cast<float>( i ), 0.95f - 1.35f * static_cast<float>( i ) / static_cast<float>( fans ),
+                         size, near ? 8 : mid ? 5 : 3, leaf );
+        }
+        break;
+    }
+    case CrownE::SAGUARO:
+    {
+        const Paint skin{ {}, true };
+        const int   sides = near ? 9 : mid ? 5 : 4, caps = near ? 1 : 0;
+        const float foot = caps ? R * 0.26f : 0.0f;   // (a rounded end reaches a radius beyond its point)
+        m.limb( { 0, foot, 0 }, { 0, H, 0 }, R * 0.26f, R * 0.22f, sides, skin.at( 0.9f ), {}, caps );
+        for ( int i = 0; i < ( lod == FloraLodE::FAR ? 1 : 2 + v ); ++i )
+        {
+            const float   a = turn + 2.6f * static_cast<float>( i ), y = H * ( 0.38f + 0.13f * static_cast<float>( i ) );
+            const Vector3 elbow = { std::cos( a ) * R * 0.75f, y + 0.1f, std::sin( a ) * R * 0.75f };
+            m.limb( { 0, y, 0 }, elbow, R * 0.15f, R * 0.15f, near ? 6 : 4, skin.at( 0.82f ), {}, near ? 1 : 0 );
+            m.limb( elbow, { elbow.x, y + H * 0.28f, elbow.z }, R * 0.16f, R * 0.13f, near ? 6 : 4, skin.at( 0.96f ), {}, near ? 1 : 0 );
+        }
+        if ( near && dots ) spots( m, { { { 0, H, 0 }, { R * 0.22f, 0.25f, R * 0.22f }, 1.0f } }, 5, 0.09f, false, seed );
+        break;
+    }
+    case CrownE::OCOTILLO:
+    {
+        const int canes = near ? 11 : mid ? 7 : 5;
+        for ( int i = 0; i < canes; ++i )
+        {
+            const float   a = 2.39996f * static_cast<float>( i ), out = R * ( 0.35f + 0.65f * h( i ) ), up = H * ( 0.7f + 0.3f * h( i + 20 ) );
+            const Vector3 mid_ = { std::cos( a ) * out * 0.45f, up * 0.55f, std::sin( a ) * out * 0.45f };
+            const Vector3 tip = { std::cos( a + 0.15f ) * out, up, std::sin( a + 0.15f ) * out };
+            stem( m, { { 0, 0, 0 }, mid_, tip }, { 0.06f, 0.05f, 0.03f }, 3, keyA( 0.8f ), keyA( 0.8f ), seed );
+            if ( near && dots ) nut( m, { tip.x, tip.y + 0.12f, tip.z }, 0.1f, keyB() );
+        }
+        break;
+    }
+    case CrownE::SHRUB:
+    {
+        const Lump  lump{ { 0, H * 0.46f, 0 }, { R, H * 0.56f, R }, 0.95f };
+        const Crown crown = crownOf( { lump } );
+        if ( near )
+        {
+            bush( m, Vector3{ R * 0.9f, H * 0.6f, R * 0.9f }, leaf, seed );
+            if ( dots ) spots( m, { lump }, 22, 0.1f, false, seed + 7 );
+        }
+        else
+        {
+            leafBlob( m, lump, crown, seed );
+            if ( mid && dots ) spots( m, { lump }, 8, 0.14f, false, seed + 7 );
+        }
+        break;
+    }
+    default:
+    {
+        const float       C = H - T;
+        std::vector<Lump> lumps;
+        for ( const Part &p : partsOf( s.m_form ) )
+        {
+            const size_t i = lumps.size();
+            const float  j = 0.9f + 0.2f * h( static_cast<int>( i ) + 30 );
+            const float  c = std::cos( turn ), sn = std::sin( turn );
+            lumps.push_back( { { ( p.m_x * c - p.m_z * sn ) * R, T + p.m_y * C, ( p.m_x * sn + p.m_z * c ) * R },
+                               { p.m_rx * R * j, p.m_ry * C * j, p.m_rz * R * j },
+                               0.78f + 0.16f * p.m_y + 0.05f * ( h( static_cast<int>( i ) + 40 ) - 0.5f ) } );
+        }
+        const Crown crown = crownOf( lumps );
+        const bool  bottle = s.m_form == CrownE::BOTTLE;
+        const float lean = s.m_form == CrownE::GNARL ? 0.5f : s.m_form == CrownE::SPREAD ? 0.28f : 0.12f;
+        if ( near )
+        {
+            Broadleaf t;
+            t.m_seed = seed;
+            t.m_leaf = leaf;
+            t.m_bark = bark, t.m_patch = patch;
+            t.m_trunk = std::max( T + C * ( s.m_form == CrownE::SCOTS ? 0.35f : s.m_form == CrownE::CEDAR ? 0.55f : 0.14f ), 0.5f );
+            t.m_girth = girth * ( s.m_form == CrownE::GNARL ? 1.5f : s.m_form == CrownE::BANYAN ? 1.6f : 1.0f );
+            t.m_lean = lean;
+            t.m_boughs = s.m_form == CrownE::CEDAR ? 0 : 4;
+            t.m_tuft = s.m_form == CrownE::CLOUD ? 0.35f : clampf( R * 0.16f, 0.2f, 0.7f );
+            t.m_lumps = lumps;
+            size_t extra = dots ? 40 : 0;
+            if ( s.m_form == CrownE::WEEP ) extra += 56;
+            if ( s.m_form == CrownE::BANYAN ) extra += 24;
+            if ( bottle )
+            {   // The swollen trunk in place of the plain one.
+                stem( m, { { 0, 0, 0 }, { 0, T * 0.3f, 0 }, { 0, T * 0.7f, 0 }, { 0, T, 0 } },
+                      { girth * 2.0f, girth * 2.7f, girth * 1.5f, girth * 0.7f }, 9, bark, patch, seed );
+                extra += 54;
+                t.m_trunk = T * 0.9f, t.m_girth = girth * 0.7f, t.m_lean = 0.0f;
+            }
+            broadleaf( m, t, TreeBudget - extra );
+            if ( dots ) spots( m, lumps, 20, s.m_moss ? 0.09f : clampf( R * 0.045f, 0.09f, 0.18f ), s.m_moss, seed + 7 );
+            if ( s.m_form == CrownE::WEEP )
+                for ( int i = 0; i < 28; ++i )
+                {   // Hanging twigs.
+                    const float   a = 2.39996f * static_cast<float>( i ), rr = R * ( 0.72f + 0.3f * h( i + 50 ) );
+                    const float   from = T + C * ( 0.66f - 0.24f * h( i + 90 ) ), to = std::max( 0.6f, T * ( 0.35f + 0.6f * h( i + 130 ) ) );
+                    const Vector3 o = { std::cos( a ), 0, std::sin( a ) }, al = { -o.z * 0.2f, 0, o.x * 0.2f };
+                    const Vector3 n = Vector3Normalize( { o.x, 0.35f, o.z } );
+                    const Vector3 top = { o.x * rr, from, o.z * rr }, low = { o.x * rr * 1.06f, to, o.z * rr * 1.06f };
+                    const size_t  first = m.vertexCount();
+                    m.triSmooth( Vector3Subtract( top, al ), Vector3Add( top, al ), low, n, n, n, keyA( 0.8f ), keyA( 0.8f ), keyA( 0.98f ) );
+                    m.triSmooth( Vector3Add( top, al ), Vector3Subtract( top, al ), Vector3Add( top, { 0, 0.3f, 0 } ), n, n, n, keyA( 0.8f ),
+                                 keyA( 0.8f ), keyA( 0.9f ) );
+                    m.leaves( first );
+                }
+            if ( s.m_form == CrownE::BANYAN )
+                for ( float a : { 0.4f, 2.0f, 3.6f, 5.1f } )
+                    stem( m, { { std::cos( a ) * R * 0.34f, 0, std::sin( a ) * R * 0.34f }, { std::cos( a ) * R * 0.22f, T + C * 0.35f, std::sin( a ) * R * 0.22f } },
+                          { 0.09f, 0.06f }, 3, bark, bark, seed );
+        }
+        else
+        {
+            const float g = girth * ( bottle ? 2.2f : 1.0f );
+            stem( m, { { 0, 0, 0 }, { 0, T + C * ( s.m_form == CrownE::SCOTS ? 0.8f : 0.3f ), 0 } }, { g, g * 0.6f }, mid ? 4 : 3, bark, bark, seed );
+            if ( mid )
+            {
+                for ( size_t i = 0; i < lumps.size() && i < 3; ++i ) leafBlob( m, lumps[i], crown, seed + static_cast<unsigned>( i ) );
+                if ( dots ) spots( m, lumps, 6, clampf( R * 0.07f, 0.14f, 0.3f ), s.m_moss, seed + 7 );
+            }
+            else
+            {   // Two parts: the middle one grown to the crown, and the one furthest out of it.
+                Lump whole = lumps[0];
+                const bool airy = s.m_form == CrownE::OPEN || s.m_form == CrownE::CLOUD || s.m_form == CrownE::SCOTS || s.m_form == CrownE::CEDAR;
+                whole.m_radius = Vector3Scale( whole.m_radius, airy ? 1.25f : 1.18f );
+                leafBlob( m, whole, crown, seed );
+                if ( lumps.size() > 1 ) leafBlob( m, lumps[1], crown, seed + 1 );
+            }
+        }
+        break;
+    }
+    }
+    m.swayFrom( 0, std::max( 0.5f, T * 0.8f ), H, 0.12f );
+    m.snowsOver();
+    return m;
 }
 
 }   // namespace
@@ -1116,7 +1828,7 @@ MeshBuilder roundStreetTree( TreeE species, int variant )
     }
     m.swayFrom( 0, 2.5f, 8.0f, 0.1f );
     if ( species == TreeE::CITRUS )
-        for ( int k = 0; k < 12; ++k )
+        for ( int k = 0; k < 8; ++k )
         {
             const float   a = 2.4f * static_cast<float>( k ), y = 2.3f + 0.12f * static_cast<float>( k );
             const float   r = 1.2f - 0.04f * static_cast<float>( k );
@@ -1127,6 +1839,30 @@ MeshBuilder roundStreetTree( TreeE species, int variant )
         }
     m.foliage();
     return m;
+}
+
+const MeshBuilder &floraMesh( int species, int variant, FloraLodE lod )
+{
+    static const auto meshes = []
+    {
+        std::vector<MeshBuilder> out;
+        const auto              &all = floraSpecies();
+        out.resize( all.size() * FloraVariants * 3 );
+        for ( size_t s = 0; s < all.size(); ++s )
+            for ( int v = 0; v < FloraVariants; ++v )
+            {
+                MeshBuilder *three = &out[( s * FloraVariants + static_cast<size_t>( v ) ) * 3];
+                for ( int l = 0; l < 3; ++l )
+                    three[l] = buildSpecies( all[s], v, static_cast<FloraLodE>( l ),
+                                             static_cast<unsigned>( 9000 + s * 40 + static_cast<size_t>( v ) * 7 ) );
+                // (The copies further out take the close one's height, width and colour.)
+                three[1].likenTo( three[0] );
+                three[2].likenTo( three[0] );
+            }
+        return out;
+    }();
+    const size_t v = static_cast<size_t>( variant < 0 ? -variant : variant ) % FloraVariants;
+    return meshes[( static_cast<size_t>( species ) * FloraVariants + v ) * 3 + static_cast<size_t>( lod )];
 }
 
 bool roundTree( PropKindE kind, int variant, MeshBuilder &m )

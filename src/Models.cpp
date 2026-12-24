@@ -352,8 +352,18 @@ void Models::buildRoundProps()
             m.snowsOver();
             m_props[k][v].snowsOver();
             m_propsRound[k].push_back( std::move( m ) );
-            // Further out the older model stands: rounded off too, which costs no triangle.
+            // Further out the older model stands: rounded off too, which costs no triangle, and its leaves are leaves.
+            const auto kind = static_cast<PropKindE>( k );
+            const bool warm = kind == PropKindE::CHERRY || kind == PropKindE::AUTUMN_TREE;
+            const bool leafy = kind != PropKindE::CACTUS && kind != PropKindE::AGAVE && kind != PropKindE::PRICKLY_PEAR &&
+                               kind != PropKindE::DEAD_TREE && kind != PropKindE::LUPIN && kind != PropKindE::REEDS &&
+                               kind != PropKindE::GRASS_TUFT;
             m_props[k][v].smoothNormals( 0, 75.0f );
+            if ( leafy )
+            {
+                m_props[k][v].leavesByColour( warm );
+                if ( v < m_propsFar[k].size() ) m_propsFar[k][v].leavesByColour( warm );
+            }
             // And the far copy takes the close one's height, width and colour.
             if ( v < m_propsFar[k].size() )
             {

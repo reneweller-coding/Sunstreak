@@ -34,6 +34,7 @@ struct StreetSite
     bool            m_reserved = false;   ///< a scene of street life has the pavement
     const BiomeDef *m_rule = nullptr;   ///< the place of this side
     SeasonLook      m_season{};         ///< what the season does here
+    int             m_month = 5;        ///< 0..11, for the species of data/flora.txt that blossom or bear
     const Festival *m_festival = nullptr;   ///< the festival whose lights the trees wear (with m_festive)
     FestiveBake    *m_festive = nullptr;    ///< who puts them up
 

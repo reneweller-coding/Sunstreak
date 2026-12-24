@@ -90,8 +90,8 @@ tree | fleet:EASTERN | LINDEN*3 MAPLE POPLAR
 tree | fleet:BRITISH | PLANE*2 LINDEN CHERRY
 tree | fleet:NORTH_AMERICA | MAPLE*2 PLANE GINKGO
 tree | fleet:LATIN | JACARANDA*2 PALM PLANE FLAMETREE
-tree | fleet:SOUTH_ASIA | NEEM*3 BANYAN FLAMETREE
-tree | fleet:SOUTHEAST_ASIA | BANYAN*2 PALM NEEM FLAMETREE*2
+tree | fleet:SOUTH_ASIA | NEEM*3 BANYAN FLAMETREE MANGO
+tree | fleet:SOUTHEAST_ASIA | BANYAN*2 PALM NEEM FLAMETREE*2 RAIN_TREE
 tree | fleet:EAST_ASIA | GINKGO*2 PLANE CHERRY WILLOW
 tree | fleet:ARABIA | PALM*4 NEEM
 tree | fleet:AFRICA | NEEM*2 PALM JACARANDA
@@ -100,7 +100,7 @@ tree | fleet:ISLANDS | PALM*3 BANYAN
 tree | country:FRANCE, place:MADRID, place:LONDON | PLANE*5 LINDEN
 tree | country:ITALY, country:GREECE | PLANE CYPRESS ORANGE*2 POPLAR
 tree | place:ANDALUSIA, place:VALENCIA, country:MOROCCO, country:PORTUGAL | ORANGE*4 PALM
-tree | country:JAPAN | CHERRY*2 GINKGO
+tree | country:JAPAN | CHERRY*2 GINKGO ZELKOVA
 tree | place:TOKYO | GINKGO*3 CHERRY
 tree | place:KYOTO | CHERRY*4 MAPLE
 tree | place:MOSCOW | LINDEN*4 MAPLE
@@ -119,7 +119,7 @@ tree | place:SEATTLE | MAPLE*3 CYPRESS
 tree | place:LIMA | PALM*3 JACARANDA
 tree | place:MONTERREY | PALM*2 JACARANDA
 tree | place:VILA_VELHA | JACARANDA*2 PLANE
-tree | place:BRASILIA | PALM*2 BANYAN
+tree | place:BRASILIA | PALM*2 BANYAN YELLOW_IPE
 
 # N3: Havana to Melbourne
 tree | place:HAVANA, place:CAPE_TOWN | PALM
@@ -128,7 +128,7 @@ tree | place:MONTREAL | MAPLE
 tree | place:BOGOTA, place:QUITO, place:CUSCO | none
 tree | place:NAIROBI | JACARANDA*4 PALM
 tree | place:DAKAR | PALM NEEM
-tree | place:MELBOURNE | PLANE
+tree | place:MELBOURNE | PLANE*3 RIVER_RED_GUM
 
 # Package N1: the new towns of northern and central Europe.
 tree | place:VIENNA | LINDEN*3 MAPLE

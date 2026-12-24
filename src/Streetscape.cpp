@@ -5,10 +5,13 @@
  */
 #include "Streetscape.h"
 
+#include "Flora.h"
+
 #include "Data.h"
 #include "Life.h"
 
 #include <algorithm>
+#include <cctype>
 #include <cstdlib>
 #include <string>
 #include <unordered_map>
@@ -119,9 +122,19 @@ bool readLine( const std::string &line, StreetLine &out )
             if ( name == "none" ) continue;
             const auto at = std::find_if( std::begin( TreeNames ), std::end( TreeNames ),
                                           [&]( const char *n ) { return name == n; } );
-            if ( at == std::end( TreeNames ) || !( weight > 0.0f ) ) return false;
+            int species = static_cast<int>( at - std::begin( TreeNames ) );
+            if ( at == std::end( TreeNames ) )
+            {   // A species of data/flora.txt, written as one word: YELLOW_IPE.
+                std::string flora = name;
+                std::transform( flora.begin(), flora.end(), flora.begin(),
+                                []( unsigned char c ) { return c == '_' ? ' ' : static_cast<char>( std::tolower( c ) ); } );
+                const int found = floraByName( flora );
+                if ( found < 0 ) return false;
+                species += found;
+            }
+            if ( !( weight > 0.0f ) ) return false;
             sum += weight;
-            s.m_trees.emplace_back( static_cast<TreeE>( at - std::begin( TreeNames ) ), sum );
+            s.m_trees.emplace_back( static_cast<TreeE>( species ), sum );
         }
         return true;
     }
@@ -153,6 +166,7 @@ bool readLine( const std::string &line, StreetLine &out )
 const Streetscape &streetscape()
 {
     static DataCache<Streetscape> cache;
+    floraSpecies();   // read first: its names are asked while this file is read, and no cache is filled from inside another
     return cache.get(
         []
         {

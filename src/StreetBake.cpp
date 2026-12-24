@@ -5,6 +5,8 @@
  */
 #include "StreetBake.h"
 
+#include "Flora.h"
+
 #include "MathUtil.h"
 #include "Track.h"
 #include "Trees.h"
@@ -385,9 +387,14 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
     }
     else
     {
-        const Color keys[3] = { leafColour( species, look, h >> 16 ), { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
         const int   variant = static_cast<int>( ( h >> 40 ) % 3 );
         const float pick = static_cast<float>( ( h >> 44 ) % 100 ) / 100.0f;
+        Color       keys[3] = { {}, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
+        if ( species >= TreeE::COUNT )
+            floraColours( floraSpecies()[static_cast<size_t>( species ) - static_cast<size_t>( TreeE::COUNT )], site.m_month,
+                          *site.m_rule, look, pick, keys );
+        else
+            keys[0] = leafColour( species, look, h >> 16 );
         near.append( streetTree( species, variant, false ), foot, yaw, 1.0f, bright, keys, &look, pick );
         far.append( streetTree( species, variant, true ), foot, yaw, 1.0f, bright, keys, &look, pick );
     }
@@ -455,6 +462,28 @@ void bakeFurniture( const StreetSite &site, const StreetStyle &style, const Mode
 const MeshBuilder &streetTree( TreeE species, int variant, bool far )
 {
     constexpr size_t Species = static_cast<size_t>( TreeE::COUNT );
+    if ( static_cast<size_t>( species ) >= Species )
+    {   // A species of data/flora.txt, drawn in where its crown would hang over the road.
+        static const auto drawn = []
+        {
+            std::vector<MeshBuilder> out;
+            for ( int s = 0; s < static_cast<int>( floraSpecies().size() ); ++s )
+                for ( int v = 0; v < 2; ++v )
+                    for ( FloraLodE lod : { FloraLodE::NEAR, FloraLodE::FAR } )
+                    {
+                        MeshBuilder m = floraMesh( s, v, lod );
+                        Vector3     lo{}, hi{};
+                        if ( m.bounds( lo, hi ) )
+                        {
+                            const float reach = std::max( { -lo.x, hi.x, -lo.z, hi.z } );
+                            if ( reach > 3.7f ) m.narrow( 3.7f / reach );
+                        }
+                        out.push_back( std::move( m ) );
+                    }
+            return out;
+        }();
+        return drawn[( ( static_cast<size_t>( species ) - Species ) * 2 + static_cast<size_t>( variant & 1 ) ) * 2 + far];
+    }
     static const auto trees = []
     {
         std::array<MeshBuilder, Species * 6> out;

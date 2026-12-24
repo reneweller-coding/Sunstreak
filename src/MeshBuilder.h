@@ -71,6 +71,12 @@ struct Mat
 class MeshBuilder;
 
 /**
+ * @brief Material of a leaf surface: an emissive value between -0.5 and 0, which the world shader breaks into leaves
+ *        (dapples, a ragged rim, the sun shining through). Nothing else uses that range.
+ */
+constexpr float LeafMat = -0.02f;
+
+/**
  * @brief The triangles of a mesh sorted into squares of the ground, so that asking what stands over a spot looks at the
  *        few near it instead of at all of them (MeshBuilder::blocked() answers the same, far slower). The mesh must not
  *        change while this is used.
@@ -301,6 +307,26 @@ public:
      * @brief Marks this mesh as foliage: a season takes every green of it for a leaf, however dark its shade is.
      */
     void foliage() { m_foliage = true; }
+
+    /**
+     * @brief Makes leaf surfaces of the triangles from a vertex on (LeafMat).
+     * @param[in] first  the first vertex concerned
+     */
+    void leaves( size_t first );
+
+    /**
+     * @brief Makes leaf surfaces of what looks like leaves: key colour A or a green, and with warm also the orange, red
+     *        and pink of a tree in autumn or blossom.
+     * @param[in] warm  take the warm colours too
+     */
+    void leavesByColour( bool warm );
+
+    /**
+     * @brief Makes a palm's frond of the last triangle: the shader cuts it into leaflets across.
+     * @param[in] along   per corner 0..1 from the frond's foot to its tip
+     * @param[in] across  per corner 0 at the midrib, 1 at the edge
+     */
+    void fronded( const float ( &along )[3], const float ( &across )[3] );
 
     /**
      * @brief Marks this mesh as a tree or a bush: snow lies on all of its upper side, white with blue where it turns
