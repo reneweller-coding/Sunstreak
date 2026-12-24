@@ -2664,6 +2664,27 @@ int main( int argc, char **argv )
             std::printf( "      with the heaviest loads and hair: up close max %zu, baked mean %zu\n", worst, sum / n );
             check( worst <= 2300 && sum / n <= 700, "the new loads and hair stay within bounds" );
         }
+        {   // Every country of the tour dresses its own people: at least one outfit line for it or for one of its regions.
+            std::set<std::string> own, missing;
+            for ( const std::string &line : dataLines( dataText( "people.txt" ) ) )
+            {
+                if ( line.rfind( "outfit ", 0 ) != 0 ) continue;
+                std::string kind;
+                for ( std::string word : splitLine( splitLine( line.substr( 7 ), '|' )[0], ',' ) )
+                {
+                    const size_t colon = word.find( ':' );
+                    if ( colon != std::string::npos ) kind = word.substr( 0, colon ), word = word.substr( colon + 1 );
+                    if ( kind == "country" || kind == "region" ) own.insert( word.substr( 0, word.find( '/' ) ) );
+                }
+            }
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const char *country = biomeDef( static_cast<BiomeE>( b ) ).m_country;
+                if ( country && std::strcmp( country, "-" ) != 0 && !own.count( country ) ) missing.insert( country );
+            }
+            for ( const std::string &country : missing ) std::printf( "      no clothes of its own: %s\n", country.c_str() );
+            check( missing.empty() && own.size() > 180, "every country of the tour has outfit lines of its own" );
+        }
         bool everyday = true;
         for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f ) everyday = everyday && peopleEveryday( static_cast<FleetE>( f ) ) > 0;
         check( everyday, "every region of the world has everyday clothes" );
