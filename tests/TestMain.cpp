@@ -845,6 +845,9 @@ int main( int argc, char **argv )
                 const ScriptName   *script = scriptName( vns );
                 const WaterTone     monsoon = waterTone( vns, true, dateFromText( "07-25" ) ),
                                     winter = waterTone( vns, true, dateFromText( "01-20" ) );
+                const BiomeDef &alone = biomeDef( biome( "JERUSALEM" ) );
+                check( alone.m_nameAlone && !shownCountry( alone ) && placeName( biome( "JERUSALEM" ) ) == "JERUSALEM",
+                       "a town of disputed status is shown by its name alone" );
                 check( biomeId( "VARANASI" ) >= 0 && vd.m_fresh && !vd.m_underwater && std::string( vd.m_country ) == "INDIA",
                        "Varanasi exists and its water is fresh" );
                 check( placeClimate( vns ) && vd.m_altitude > 50.0f && vd.m_altitude < 100.0f &&

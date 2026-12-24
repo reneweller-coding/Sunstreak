@@ -116,6 +116,7 @@ place ALEPPO | ALEPPO | SYRIA | GOLDEN
 
 place JERUSALEM | JERUSALEM | ISRAEL | GOLDEN
     town
+    namealone
     cobbles
     pollution 45
     sky 3E84D4 F4E2BC
