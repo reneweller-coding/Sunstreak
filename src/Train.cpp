@@ -5,8 +5,10 @@
  */
 #include "Train.h"
 
+#include "Architecture.h"
 #include "Data.h"
 #include "Rng.h"
+#include "World.h"
 
 #include <algorithm>
 #include <cmath>
@@ -69,6 +71,7 @@ bool stageTrain( const Track &track, int stage, TrainStretch &out )
     if ( !place.m_country || place.m_underwater || place.m_crossing != CrossingE::NONE ||
          place.m_surface.m_lineGlow > 0.0f )
         return false;
+    if ( builtUp( place ) && placeStyles( place ).m_any ) return false;   // it would take a row of a town's houses away
     if ( mayClimbHairpins( place ) || place.m_humps > 0 )
         return false;   // a viaduct beside would fold over the legs, or stay low beside a hump
     const auto &lines = trainLines();

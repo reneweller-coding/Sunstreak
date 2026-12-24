@@ -365,8 +365,7 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
                 widest = std::max( widest, models.landmarkFootprint( shape.first ) );
     }
     if ( p.m_count == 0 ) return p;
-    const bool townish = rule.m_lampSpacing > 0.0f || rule.m_cobbles || rule.m_lanes >= 3;
-    p.m_city = tallChance >= 0.05f || ( townish && houseChance >= 0.05f );
+    p.m_city = builtUp( rule );
     p.m_along = std::max( 8.0f, widest ) + ( p.m_city ? 4.0f : 7.0f );
     if ( p.m_city && p.m_styles->m_any )
     {   // Closed rows of houses fill a plot from end to end.
@@ -589,6 +588,19 @@ SellerSpot sellerSpotOf( const std::string &name, const MeshBuilder &shape )
 }
 
 }   // namespace
+
+bool builtUp( const BiomeDef &place )
+{
+    float tallChance = 0.0f, houseChance = 0.0f;
+    for ( const PropRule &pr : place.m_props )
+    {
+        bool tall = false;
+        if ( pr.m_perStage > 0 || pr.m_onWater || pr.m_soft || !plotted( pr.m_kind, tall ) ) continue;
+        ( tall ? tallChance : houseChance ) += pr.m_chance;
+    }
+    return tallChance >= 0.05f ||
+           ( ( place.m_lampSpacing > 0.0f || place.m_cobbles || place.m_lanes >= 3 ) && houseChance >= 0.05f );
+}
 
 bool inVillage( uint64_t seed, long j )
 {
