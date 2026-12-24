@@ -81,8 +81,6 @@ place KINSHASA | KINSHASA | DR CONGO | HAZE | KINSHASA
     landmark WC_KIN_TOWER 70 100 0.6
     landmark WC_KIN_STEAMER 40 70
     floating
-    landmark WC_KIN_STEAMER 40 70
-    floating
     scatter CONGO_RIVER_BARGE 0.006 40 140
     floating
     scatter HEAD_TRAY_SELLERS 0.01 2 6
@@ -137,8 +135,6 @@ place MAPUTO | MAPUTO | MOZAMBIQUE | NOON | MAPUTO
     p BROADLEAF 0.03 5 40
     c 8A68C0
     landmark WC_MAPUTO_STATION 28 40
-    landmark WC_MAPUTO_BRIDGE 90 140
-    floating
     landmark WC_MAPUTO_BRIDGE 90 140
     floating
     scatter MANGO_SHADE_TREE 0.006 5 16
