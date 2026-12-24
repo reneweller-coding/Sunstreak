@@ -746,29 +746,106 @@ bool MeshBuilder::baseBox( float below, Vector3 &lo, Vector3 &hi ) const
     return any;
 }
 
+bool triangleBlocks( const float *p, float x, float z, float radius, float y0, float y1 )
+{
+    if ( std::max( { p[1], p[4], p[7] } ) < y0 || std::min( { p[1], p[4], p[7] } ) > y1 ) return false;
+    // The distance from the point to the triangle's shadow on the ground: inside it, or near one of its edges.
+    const float px[3] = { p[0], p[3], p[6] }, pz[3] = { p[2], p[5], p[8] };
+    bool        neg = false, pos = false;
+    float       nearest = 1e9f;
+    for ( int k = 0; k < 3; ++k )
+    {
+        const int   n = ( k + 1 ) % 3;
+        const float ex = px[n] - px[k], ez = pz[n] - pz[k];
+        const float cross = ex * ( z - pz[k] ) - ez * ( x - px[k] );
+        ( cross < 0.0f ? neg : pos ) = true;
+        const float len2 = ex * ex + ez * ez;
+        const float u = len2 > 1e-9f ? clampf( ( ( x - px[k] ) * ex + ( z - pz[k] ) * ez ) / len2, 0.0f, 1.0f ) : 0.0f;
+        const float dx = x - ( px[k] + ex * u ), dz = z - ( pz[k] + ez * u );
+        nearest = std::min( nearest, dx * dx + dz * dz );
+    }
+    return neg != pos || nearest < radius * radius;
+}
+
 bool MeshBuilder::blocked( float x, float z, float radius, float y0, float y1 ) const
 {
     for ( size_t t = 0; t < triangleCount(); ++t )
+        if ( triangleBlocks( &m_pos[t * 9], x, z, radius, y0, y1 ) ) return true;
+    return false;
+}
+
+namespace
+{
+
+constexpr float GridSquare = 6.0f;   ///< the side of a BlockGrid's squares (m)
+constexpr int   GridMax = 512;       ///< squares along one axis at most
+constexpr int   GridWide = 64;       ///< a triangle over more squares than this is asked every time instead
+
+}   // namespace
+
+void BlockGrid::span( float lo, float hi, float from, int n, int &a, int &b )
+{
+    a = std::clamp( static_cast<int>( std::floor( ( lo - from ) / GridSquare ) ), 0, n - 1 );
+    b = std::clamp( static_cast<int>( std::floor( ( hi - from ) / GridSquare ) ), 0, n - 1 );
+}
+
+BlockGrid::BlockGrid( const MeshBuilder &mesh ) : m_mesh( mesh )
+{
+    const size_t count = mesh.triangleCount();
+    if ( !count ) return;
+    const Bounds box = mesh.bounds();
+    m_x0 = box.m_min.x;
+    m_z0 = box.m_min.z;
+    m_nx = std::clamp( static_cast<int>( ( box.m_max.x - m_x0 ) / GridSquare ) + 1, 1, GridMax );
+    m_nz = std::clamp( static_cast<int>( ( box.m_max.z - m_z0 ) / GridSquare ) + 1, 1, GridMax );
+    const float *pos = mesh.positions().data();
+    auto         squares = [&]( size_t t, int &ax, int &bx, int &az, int &bz )
     {
-        const float *p = &m_pos[t * 9];
-        if ( std::max( { p[1], p[4], p[7] } ) < y0 || std::min( { p[1], p[4], p[7] } ) > y1 ) continue;
-        // The distance from the point to the triangle's shadow on the ground: inside it, or near one of its edges.
-        const float px[3] = { p[0], p[3], p[6] }, pz[3] = { p[2], p[5], p[8] };
-        bool        neg = false, pos = false;
-        float       nearest = 1e9f;
-        for ( int k = 0; k < 3; ++k )
+        const float *p = &pos[t * 9];
+        span( std::min( { p[0], p[3], p[6] } ), std::max( { p[0], p[3], p[6] } ), m_x0, m_nx, ax, bx );
+        span( std::min( { p[2], p[5], p[8] } ), std::max( { p[2], p[5], p[8] } ), m_z0, m_nz, az, bz );
+        return ( bx - ax + 1 ) * ( bz - az + 1 ) <= GridWide;
+    };
+    // Count, then fill: one list for all squares.
+    m_start.assign( static_cast<size_t>( m_nx ) * static_cast<size_t>( m_nz ) + 1, 0 );
+    int ax, bx, az, bz;
+    for ( size_t t = 0; t < count; ++t )
+    {
+        if ( !squares( t, ax, bx, az, bz ) )
         {
-            const int   n = ( k + 1 ) % 3;
-            const float ex = px[n] - px[k], ez = pz[n] - pz[k];
-            const float cross = ex * ( z - pz[k] ) - ez * ( x - px[k] );
-            ( cross < 0.0f ? neg : pos ) = true;
-            const float len2 = ex * ex + ez * ez;
-            const float u = len2 > 1e-9f ? clampf( ( ( x - px[k] ) * ex + ( z - pz[k] ) * ez ) / len2, 0.0f, 1.0f ) : 0.0f;
-            const float dx = x - ( px[k] + ex * u ), dz = z - ( pz[k] + ez * u );
-            nearest = std::min( nearest, dx * dx + dz * dz );
+            m_wide.push_back( static_cast<uint32_t>( t ) );
+            continue;
         }
-        if ( neg != pos || nearest < radius * radius ) return true;
+        for ( int z = az; z <= bz; ++z )
+            for ( int x = ax; x <= bx; ++x ) ++m_start[static_cast<size_t>( z * m_nx + x ) + 1];
     }
+    for ( size_t i = 1; i < m_start.size(); ++i ) m_start[i] += m_start[i - 1];
+    m_in.resize( m_start.back() );
+    std::vector<uint32_t> at( m_start.begin(), m_start.end() - 1 );
+    for ( size_t t = 0; t < count; ++t )
+    {
+        if ( !squares( t, ax, bx, az, bz ) ) continue;
+        for ( int z = az; z <= bz; ++z )
+            for ( int x = ax; x <= bx; ++x ) m_in[at[static_cast<size_t>( z * m_nx + x )]++] = static_cast<uint32_t>( t );
+    }
+}
+
+bool BlockGrid::blocked( float x, float z, float radius, float y0, float y1 ) const
+{
+    if ( m_start.empty() ) return false;
+    const float *pos = m_mesh.positions().data();
+    for ( uint32_t t : m_wide )
+        if ( triangleBlocks( &pos[t * 9], x, z, radius, y0, y1 ) ) return true;
+    int ax, bx, az, bz;
+    span( x - radius, x + radius, m_x0, m_nx, ax, bx );
+    span( z - radius, z + radius, m_z0, m_nz, az, bz );
+    for ( int cz = az; cz <= bz; ++cz )
+        for ( int cx = ax; cx <= bx; ++cx )
+        {
+            const size_t cell = static_cast<size_t>( cz * m_nx + cx );
+            for ( uint32_t i = m_start[cell]; i < m_start[cell + 1]; ++i )
+                if ( triangleBlocks( &pos[m_in[i] * size_t{ 9 }], x, z, radius, y0, y1 ) ) return true;
+        }
     return false;
 }
 

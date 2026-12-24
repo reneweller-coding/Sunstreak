@@ -19,6 +19,7 @@
 #include <raylib.h>
 
 #include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <utility>
@@ -67,6 +68,51 @@ struct Mat
     float m_gloss = 0.0f;      ///< 0..1 shiny
 };
 
+class MeshBuilder;
+
+/**
+ * @brief The triangles of a mesh sorted into squares of the ground, so that asking what stands over a spot looks at the
+ *        few near it instead of at all of them (MeshBuilder::blocked() answers the same, far slower). The mesh must not
+ *        change while this is used.
+ */
+class BlockGrid
+{
+public:
+    /**
+     * @brief Sorts a mesh's triangles.
+     * @param[in] mesh  the mesh (must outlive this)
+     */
+    explicit BlockGrid( const MeshBuilder &mesh );
+
+    /**
+     * @brief As MeshBuilder::blocked().
+     * @param[in] x,z     the spot
+     * @param[in] radius  how near counts
+     * @param[in] y0,y1   the heights
+     * @return true if a triangle stands there
+     */
+    bool blocked( float x, float z, float radius, float y0, float y1 ) const;
+
+private:
+    /**
+     * @brief The squares a range of the ground touches.
+     * @param[in]  lo,hi  the range along one axis
+     * @param[in]  from   where the grid begins on it
+     * @param[in]  n      how many squares it has on it
+     * @param[out] a,b    first and last square (clamped into the grid)
+     */
+    static void span( float lo, float hi, float from, int n, int &a, int &b );
+
+    const MeshBuilder    &m_mesh;         ///< the triangles
+    float                 m_x0 = 0.0f;    ///< the grid's least x
+    float                 m_z0 = 0.0f;    ///< and z
+    int                   m_nx = 0;       ///< squares along x
+    int                   m_nz = 0;       ///< and along z
+    std::vector<uint32_t> m_start;        ///< where each square's triangles begin in m_in (and one past the last)
+    std::vector<uint32_t> m_in;           ///< triangle numbers, square by square
+    std::vector<uint32_t> m_wide;         ///< triangles too wide to sort (asked every time)
+};
+
 /** @brief What a season does to the models it reaches (Season.h decides it per place). */
 struct SeasonLook
 {
@@ -75,6 +121,16 @@ struct SeasonLook
     float m_bare = 0.0f;     ///< 0..1 the leaves fallen
     float m_spring = 0.0f;   ///< 0..1 fresh green and blossom
 };
+
+/**
+ * @brief Whether one triangle stands over a spot or reaches within a radius of it, seen from above, between two heights.
+ * @param[in] p       its nine coordinates
+ * @param[in] x,z     the spot
+ * @param[in] radius  how near counts
+ * @param[in] y0,y1   the heights
+ * @return true if it does
+ */
+bool triangleBlocks( const float *p, float x, float z, float radius, float y0, float y1 );
 
 /** @brief A growing list of triangles. */
 class MeshBuilder

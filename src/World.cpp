@@ -4322,8 +4322,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     {
         MeshBuilder verge, vergeFar;
         // Whether a building or a tree crown stands over a spot, or a driveway, a crossing or another slab lies on it.
-        auto occupied = [&]( Vector3 p, float r )
-        { return scenery.blocked( p.x, p.z, r, p.y + 2.2f, p.y + 16.0f ) || props.blocked( p.x, p.z, r, p.y - 0.3f, p.y + 0.3f ); };
+        const BlockGrid standing( scenery ), lying( props );
+        auto            occupied = [&]( Vector3 p, float r )
+        { return standing.blocked( p.x, p.z, r, p.y + 2.2f, p.y + 16.0f ) || lying.blocked( p.x, p.z, r, p.y - 0.3f, p.y + 0.3f ); };
         for ( long j = i0; j < i0 + ChunkSegments; ++j )
             for ( float side : { -1.0f, 1.0f } )
             {

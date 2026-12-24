@@ -4924,6 +4924,29 @@ int main()
         }
         check( done && ordered && gone == sizes && frames == 5, "a chunk's data is copied whole, in order, a budget at a time" );
     }
+    {   // The squares answer what stands over a spot just as a walk over all triangles does.
+        MeshBuilder m;
+        for ( int i = 0; i < 400; ++i )
+        {
+            const float x = static_cast<float>( ( i * 37 ) % 211 ) - 100.0f, z = static_cast<float>( ( i * 53 ) % 97 );
+            const float y = static_cast<float>( i % 7 ), w = i % 100 == 0 ? 150.0f : 1.0f + static_cast<float>( i % 5 );
+            m.tri( { x, y, z }, { x + w, y + 1, z }, { x, y, z + w * 0.5f }, WHITE );
+            m.tri( { x, y, z }, { x, y + 4, z }, { x + w, y, z }, WHITE );   // a wall: a line seen from above
+        }
+        const BlockGrid grid( m );
+        int             same = 0, hit = 0;
+        for ( int i = 0; i < 2000; ++i )
+        {
+            // (Off the walls' own lines: exactly on one, the walk counts a wall however far along it.)
+            const float x = static_cast<float>( ( i * 29 ) % 2503 ) * 0.1f - 120.0137f;
+            const float z = static_cast<float>( ( i * 17 ) % 1201 ) * 0.1f - 9.9863f;
+            const float r = static_cast<float>( i % 4 ) * 0.7f, y0 = static_cast<float>( i % 9 ) - 1.0f;
+            const bool  a = m.blocked( x, z, r, y0, y0 + 2.0f );
+            same += a == grid.blocked( x, z, r, y0, y0 + 2.0f );
+            hit += a;
+        }
+        check( same == 2000 && hit > 50 && hit < 1950, "the block grid answers as the walk over every triangle" );
+    }
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }
