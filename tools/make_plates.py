@@ -102,9 +102,10 @@ CODES = {
     'MOROCCO': ('6*3 1 15 26', {
         'CASABLANCA': '6,7,8 | 1 2', 'CHEFCHAOUEN': '40 | 1 15', 'ESSAOUIRA': '48 | 26 1', 'FEZ': '15 | 1 6',
         'HIGH_ATLAS': '47 | 26 46', 'MARRAKECH': '26 | 6 48', 'SAHARA_DUNES': '46 | 47 15'}),
-    'IRAN': ('11*2 22 33 44', {
-        'GILAN': '46,56 | 87 79', 'ISFAHAN': '13,23,53 | 71', 'PERSEPOLIS': '63,73 | 93 83', 'TEHRAN': '11,22,33,44 | 21 38',
-        'YAZD': '54,64 | 65'}),
+    'IRAN': ('۱۱*2 ۲۲ ۳۳ ۴۴', {
+        'GILAN': '۴۶,۵۶ | ۸۷ ۷۹', 'ISFAHAN': '۱۳,۲۳,۵۳ | ۷۱', 'PERSEPOLIS': '۶۳,۷۳ | ۹۳ ۸۳',
+        'TEHRAN': '۱۱,۲۲,۳۳,۴۴ | ۲۱ ۳۸', 'YAZD': '۵۴,۶۴ | ۶۵'}),
+    'IRAQ': ('11*3 21 22', {'MESOPOTAMIA': '27 | 21 25'}),
     'LEBANON': ('B*3 G M S', {'BEIRUT': 'B | G M', 'CEDARS': 'T | N B'}),
     'INDIA': ('DL3C MH02 KA01 TN07 UP32', {
         'AGRA': 'UP80 | UP83 UP85', 'ANDAMAN': 'AN01', 'ANDHRA_PRADESH': 'AP31 | AP30 AP35', 'ARUNACHAL': 'AR04 | AR01',
