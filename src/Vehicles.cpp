@@ -469,6 +469,29 @@ void decoratedTruck( MeshBuilder &mb, CarDetailE d )
             mb.quad( Vector3{ x, y - 0.06f, -3.8f }, Vector3{ x, y - 0.06f, 1.8f }, Vector3{ x, y + 0.06f, 1.8f },
                      Vector3{ x, y + 0.06f, -3.8f }, colours[( k + 1 ) % 5], Mat{ 0.2f, 0.4f } );
         }
+    // The tail above its lamps, what a driver behind it sees: a yellow frame, two painted doors with a flower each, a band
+    // of discs.
+    const Color cream = rgb( 250, 240, 214 );
+    mb.box( Vector3{ 0, 2.01f, -4.0f }, Vector3{ 1.04f, 0.88f, 0.015f }, colours[1], Paint );
+    mb.box( Vector3{ 0, 2.58f, -4.01f }, Vector3{ 0.97f, 0.23f, 0.025f }, colours[4], Paint );
+    for ( float side : { -1.0f, 1.0f } )
+    {
+        mb.box( Vector3{ side * 0.5f, 1.72f, -4.01f }, Vector3{ 0.45f, 0.53f, 0.025f }, side < 0.0f ? colours[0] : colours[2], Paint );
+        if ( d == CarDetailE::FAR ) continue;
+        const Vector3 at{ side * 0.5f, 1.72f, -4.04f };
+        for ( int k = 0; k < 6; ++k )
+        {
+            const float a = Tau * ( static_cast<float>( k ) + 0.5f ) / 6.0f;
+            mb.ball( Vector3{ at.x + 0.2f * std::cos( a ), at.y + 0.2f * std::sin( a ), at.z }, Vector3{ 0.13f, 0.13f, 0.03f },
+                     k % 2 ? cream : rgb( 250, 150, 190 ), 1, Paint );
+        }
+        mb.ball( Vector3{ at.x, at.y, at.z - 0.01f }, Vector3{ 0.11f, 0.11f, 0.04f }, colours[1], 1, Paint );
+        for ( float end : { -1.0f, 1.0f } )
+            mb.ball( Vector3{ at.x, at.y + 0.42f * end, at.z }, Vector3{ 0.3f, 0.06f, 0.025f }, cream, 1, Paint );
+    }
+    for ( int k = -3; k <= 3 && d != CarDetailE::FAR; ++k )
+        mb.ball( Vector3{ 0.27f * static_cast<float>( k ), 2.58f, -4.04f }, Vector3{ 0.11f, 0.15f, 0.025f },
+                 colours[( k + 3 ) % 2 ? 3 : 1], 1, Paint );
     fenders( mb, 1.2f, 0.5f, 2.9f, colours[2], d );
     fenders( mb, 1.2f, 0.5f, -2.6f, colours[2], d );
     tyres( mb, 1.2f, 0.5f, { 2.9f, -2.6f }, d );
