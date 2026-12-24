@@ -72,7 +72,7 @@ place MOSTAR | MOSTAR | BOSNIA | GOLDEN
     water 3AA890
     land 8A9A58 809050 8E9466
     verge D8D0C0
-    hills 30 20 -10
+    hills 30 2 -10
     drive 2 0.5 0.97 19
     bends 0.5 0.45 0.5
     bridges 0.4 ARCH D8D0C0
