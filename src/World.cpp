@@ -658,6 +658,40 @@ long landmarkSpot( uint64_t seed, size_t rule, int k, long stage, long segments,
     return 60 + static_cast<long>( h % static_cast<uint64_t>( std::max( 1L, segments - 120 ) ) );
 }
 
+namespace
+{
+
+/**
+ * @brief The seven meshes of a chunk, in the order their data is copied.
+ * @param[in] c  the chunk
+ * @return the meshes
+ */
+std::array<Mesh *, 7> meshesOf( Chunk &c )
+{
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
+}
+
+/**
+ * @brief Their triangles, in the same order.
+ * @param[in] c  the baked chunk
+ * @return the builders
+ */
+std::array<const MeshBuilder *, 7> buildersOf( const BakedChunk &c )
+{
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
+}
+
+/**
+ * @brief Frees a chunk's meshes.
+ * @param[in,out] c  the chunk
+ */
+void unload( Chunk &c )
+{
+    for ( Mesh *m : meshesOf( c ) ) UnloadMesh( *m );
+}
+
+}   // namespace
+
 void boundChunk( BakedChunk &c )
 {
     c.m_bounds = Bounds{};
@@ -722,40 +756,6 @@ void World::work()
         m_idle.notify_all();
     }
 }
-
-namespace
-{
-
-/**
- * @brief The seven meshes of a chunk, in the order their data is copied.
- * @param[in] c  the chunk
- * @return the meshes
- */
-std::array<Mesh *, 7> meshesOf( Chunk &c )
-{
-    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
-}
-
-/**
- * @brief Their triangles, in the same order.
- * @param[in] c  the baked chunk
- * @return the builders
- */
-std::array<const MeshBuilder *, 7> buildersOf( const BakedChunk &c )
-{
-    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
-}
-
-/**
- * @brief Frees a chunk's meshes.
- * @param[in,out] c  the chunk
- */
-void unload( Chunk &c )
-{
-    for ( Mesh *m : meshesOf( c ) ) UnloadMesh( *m );
-}
-
-}   // namespace
 
 void World::startUpload( BakedChunk &&baked )
 {

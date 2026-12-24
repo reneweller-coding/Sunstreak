@@ -664,6 +664,7 @@ struct StreamLayout
     bool m_normalized;   ///< bytes read as 0..1
 };
 
+/** @brief The five buffers in the order of MeshBuilder::fill(). */
 constexpr StreamLayout Layout[MeshBuilder::Streams] = {
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_POSITION, 3, RL_FLOAT, false },
     { RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD, 2, RL_FLOAT, false },
