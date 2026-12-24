@@ -159,6 +159,31 @@ region:AUSTRALIA/TASMANIA, VICTORIA | hedged   | 120-250 | 150-300 | 0.50 | hedg
 place:BAROSSA                      | open      | 150-300 | 150-300 | 0.70 | track
 country:NEW ZEALAND                | hedged    | 120-250 | 150-300 | 0.55 | hedge
 
+# --- Regions with field shapes of their own: river lots, hedged small fields, pivot circles, montado, shade groves
+region:CANADA/QUEBEC               | strips    | 30-70   | 250-600 | 0.60 | fence
+region:CANADA/ONTARIO, NOVA SCOTIA, NEW BRUNSWICK | patchwork | 100-220 | 150-300 | 0.55 | trees
+region:CANADA/BRITISH COLUMBIA     | patchwork | 80-180  | 100-250 | 0.35 | fence
+region:USA/LOUISIANA               | strips    | 40-100  | 250-600 | 0.55 | ditch
+region:USA/MASSACHUSETTS, CONNECTICUT, RHODE ISLAND, NEW HAMPSHIRE, MAINE | patchwork | 60-140 | 80-200 | 0.35 | wall
+region:USA/IDAHO                   | pivot     | 400-700 | 400-700 | 0.55 | track
+region:USA/ARIZONA, NEW MEXICO, UTAH, NEVADA | pivot | 400-700 | 400-700 | 0.30 | fence
+region:USA/ARKANSAS, MISSISSIPPI   | open      | 300-600 | 300-600 | 0.60 | ditch
+region:USA/GEORGIA, ALABAMA, SOUTH CAROLINA | patchwork | 150-300 | 150-350 | 0.45 | trees
+region:USA/ILLINOIS, INDIANA, MINNESOTA | open | 400-800 | 400-700 | 0.75 | track
+region:SOUTH AFRICA/NORTHERN CAPE  | pivot     | 400-800 | 400-700 | 0.35 | fence
+region:SOUTH AFRICA/FREE STATE, NORTH WEST | giant | 500-900 | 400-700 | 0.55 | fence
+region:SOUTH AFRICA/KWAZULU-NATAL, LIMPOPO, EASTERN CAPE | patchwork | 60-150 | 80-200 | 0.40 | fence
+region:SAUDI ARABIA/RIYADH         | pivot     | 400-800 | 400-700 | 0.35 | none
+region:NEW ZEALAND/CANTERBURY      | open      | 200-400 | 200-400 | 0.70 | trees
+region:SPAIN/EXTREMADURA           | open      | 200-350 | 200-400 | 0.40 | wall
+region:POLAND/LESSER POLAND        | strips    | 12-30   | 150-350 | 0.75 | none
+region:POLAND/WARMIA-MASURIA, POMERANIA | open | 200-400 | 200-400 | 0.55 | trees
+region:ITALY/LOMBARDY, EMILIA-ROMAGNA, VENETO | open | 120-250 | 150-300 | 0.65 | ditch
+region:INDONESIA/BALI              | terraces  | 20-45   | 15-35   | 0.80 | none
+region:BRAZIL/PARA, AMAZONAS, ACRE, AMAPA, RORAIMA | patchwork | 80-200 | 100-250 | 0.20 | none
+region:MEXICO/SONORA, SINALOA, TAMAULIPAS | open | 250-500 | 250-500 | 0.55 | track
+region:MEXICO/YUCATAN, CAMPECHE, CHIAPAS | patchwork | 40-90 | 60-150 | 0.30 | wall
+
 # --- No farmland
 wild | place:DESERT, VOLCANO, MESA_SUNSET, BAYOU, DEATH_VALLEY, JOSHUA_TREE, BIG_SUR, YOSEMITE, REDWOODS, CASCADES, YELLOWSTONE
 wild | place:GRAND_CANYON, ARCHES, BADLANDS, FLORIDA_KEYS, SMOKY_MOUNTAINS, MAINE_COAST, DENALI, OREGON_COAST, GOING_TO_THE_SUN

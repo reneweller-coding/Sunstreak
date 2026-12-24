@@ -311,3 +311,195 @@ hop gardens | place:CLIFFS | 5-9 | hops | 0.45
 apple blossom | region:FRANCE/NORMANDY | 4-5 | apple_blossom | 0.20
 lavender fields | place:LAVENDER | 6-8 | lavender | 1.0
 sunflowers | place:PUSZTA | 7-8 | sunflowers | 1.0
+
+# =====================================================================================================================
+# Large countries by their regions (and a few places): a region's line weighs more than its country's. Where a crop has
+# no look of its own yet, the nearest one stands for it.
+
+# --- USA
+maize | region:USA/IOWA, ILLINOIS, INDIANA, NEBRASKA, MINNESOTA, OHIO, SOUTH DAKOTA | 7-9 | maize | 0.45
+ripe maize | region:USA/IOWA, ILLINOIS, INDIANA, NEBRASKA, MINNESOTA, OHIO, SOUTH DAKOTA | 10 | maize_dry | 0.45
+soya | region:USA/IOWA, ILLINOIS, INDIANA, NEBRASKA, MINNESOTA, OHIO, SOUTH DAKOTA | 6-8 | soya | 0.35
+wheat | region:USA/KANSAS, OKLAHOMA, NORTH DAKOTA, MONTANA, WASHINGTON, COLORADO | 6-7 | wheat | 0.55
+green wheat | region:USA/KANSAS, OKLAHOMA, NORTH DAKOTA, MONTANA, WASHINGTON, COLORADO | 3-5 | wheat_green | 0.55
+sorghum | region:USA/TEXAS, KANSAS | 7-10 | sorghum | 0.25
+sunflowers | region:USA/NORTH DAKOTA, SOUTH DAKOTA, KANSAS | 8 | sunflowers | 0.12
+cotton | region:USA/MISSISSIPPI, TEXAS, ALABAMA, GEORGIA, SOUTH CAROLINA, NORTH CAROLINA, ARKANSAS, LOUISIANA, TENNESSEE | 9-11 | cotton | 0.45
+young cotton | region:USA/MISSISSIPPI, ALABAMA, GEORGIA, ARKANSAS, TEXAS | 5-8 | soya | 0.20
+rice | region:USA/ARKANSAS, LOUISIANA, CALIFORNIA | 5 | rice_flooded | 0.15
+rice | region:USA/ARKANSAS, LOUISIANA, CALIFORNIA | 6-8 | rice | 0.18
+rice | region:USA/ARKANSAS, LOUISIANA, CALIFORNIA | 9 | rice_gold | 0.18
+sugar cane | region:USA/LOUISIANA, FLORIDA, HAWAII | all | sugar_cane | 0.25
+potatoes | region:USA/IDAHO | 5-9 | potatoes | 0.60
+cranberry bogs | region:USA/MASSACHUSETTS | 9-10 | roses | 0.30
+cranberry bogs | region:USA/MASSACHUSETTS | 5-8 | strawberries | 0.20
+cranberry bogs | region:USA/WISCONSIN | 9-10 | roses | 0.08
+blueberry barrens | region:USA/MAINE, NEW JERSEY, MICHIGAN | 6-8 | strawberries | 0.15
+peanuts | region:USA/GEORGIA | 6-9 | peanuts | 0.30
+peach orchard | region:USA/GEORGIA, SOUTH CAROLINA | 6-7 | peaches | 0.10
+peach blossom | region:USA/GEORGIA, SOUTH CAROLINA | 3 | peach_blossom | 0.10
+tobacco | region:USA/KENTUCKY, TENNESSEE, NORTH CAROLINA, VIRGINIA | 6-9 | tobacco | 0.20
+orange grove | region:USA/FLORIDA | 6-10 | orchard_green | 0.40
+almond blossom | region:USA/CALIFORNIA | 2-3 | almond_blossom | 0.20
+salad and vegetables | region:USA/CALIFORNIA | 3-11 | lettuce | 0.20
+pistachios | region:USA/CALIFORNIA, ARIZONA, NEW MEXICO | 4-10 | pistachios | 0.08
+tomatoes | region:USA/CALIFORNIA | 7-9 | chillies | 0.08
+chile peppers | region:USA/NEW MEXICO | 7-10 | chillies | 0.30
+alfalfa | region:USA/ARIZONA, UTAH, NEVADA, IDAHO, COLORADO, WYOMING | 4-9 | alfalfa | 0.45
+dairy hay | region:USA/WISCONSIN, VERMONT, NEW YORK, PENNSYLVANIA | 5-9 | alfalfa | 0.25
+pumpkins | region:USA/ILLINOIS, PENNSYLVANIA, VERMONT, NEW YORK | 9-10 | pumpkins | 0.08
+
+# --- Canada
+canola | region:CANADA/SASKATCHEWAN, ALBERTA, MANITOBA | 6-8 | rapeseed | 0.50
+flax | region:CANADA/SASKATCHEWAN, MANITOBA | 6-7 | flax | 0.12
+peas and lentils | region:CANADA/SASKATCHEWAN, ALBERTA | 6-7 | peas | 0.12
+potatoes | region:CANADA/PRINCE EDWARD ISLAND, NEW BRUNSWICK | 6-9 | potatoes | 0.45
+blueberry fields | region:CANADA/NOVA SCOTIA, NEW BRUNSWICK, QUEBEC | 7-8 | strawberries | 0.12
+maize | region:CANADA/ONTARIO, QUEBEC | 7-9 | maize | 0.35
+apples | region:CANADA/NOVA SCOTIA, BRITISH COLUMBIA | 8-10 | apples | 0.15
+
+# --- China
+rapeseed | region:CHINA/ANHUI, JIANGXI, YUNNAN, GUIZHOU, SICHUAN, HUNAN, HUBEI | 3 | rapeseed | 0.55
+rice seedlings | region:CHINA/JIANGXI, HUNAN, GUANGXI, ANHUI, ZHEJIANG, FUJIAN, GUANGDONG | 4-5 | rice_flooded | 0.50
+wheat | region:CHINA/HENAN, SHANDONG, HEBEI, SHAANXI, SHANXI | 5-6 | wheat | 0.55
+green wheat | region:CHINA/HENAN, SHANDONG, HEBEI, SHAANXI | 11-4 | wheat_green | 0.55
+maize | region:CHINA/HEBEI, HENAN, SHANDONG, SHANXI, JILIN, LIAONING, SHAANXI | 7-9 | maize | 0.45
+soya | region:CHINA/JILIN, HEILONGJIANG | 6-9 | soya | 0.40
+tea | region:CHINA/FUJIAN, ZHEJIANG, ANHUI, YUNNAN | all | tea | 0.25
+sugar cane | region:CHINA/GUANGXI, YUNNAN | all | sugar_cane | 0.30
+tobacco | region:CHINA/YUNNAN, GUIZHOU | 6-8 | tobacco | 0.15
+highland barley | region:CHINA/TIBET, QINGHAI | 6-8 | barley | 0.50
+grapes | region:CHINA/XINJIANG, NINGXIA | 5-10 | vines | 0.25
+peppers | region:CHINA/GUIZHOU, HUNAN, XINJIANG | 8-9 | chillies | 0.15
+millet | region:CHINA/SHANXI, INNER MONGOLIA | 8-9 | millet | 0.20
+oats | region:CHINA/INNER MONGOLIA, QINGHAI | 6-8 | oats | 0.20
+apples | region:CHINA/SHAANXI, SHANDONG | 8-10 | apples | 0.12
+dragon fruit | region:CHINA/GUANGXI | 5-11 | agave | 0.06
+
+# --- India
+tea gardens | region:INDIA/ASSAM, WEST BENGAL, KERALA, TAMIL NADU, HIMACHAL PRADESH | all | tea | 0.22
+jute | region:INDIA/WEST BENGAL, ASSAM, BIHAR | 6-9 | maize | 0.20
+jute | country:BANGLADESH | 6-8 | maize | 0.25
+mustard in flower | region:INDIA/RAJASTHAN, HARYANA, PUNJAB, UTTAR PRADESH, MADHYA PRADESH, BIHAR, WEST BENGAL, ASSAM | 12-2 | rapeseed | 0.30
+sugar cane | region:INDIA/UTTAR PRADESH, MAHARASHTRA, KARNATAKA, TAMIL NADU | all | sugar_cane | 0.20
+chillies | region:INDIA/ANDHRA PRADESH, TELANGANA, KARNATAKA, RAJASTHAN | 10-2 | chillies | 0.20
+cardamom gardens | region:INDIA/KERALA, SIKKIM | all | coffee_bushes | 0.10
+coconut groves | region:INDIA/KERALA, GOA, KARNATAKA, TAMIL NADU | all | coconuts | 0.25
+banana gardens | region:INDIA/KERALA, TAMIL NADU, MAHARASHTRA, GUJARAT | all | bananas | 0.15
+cotton | region:INDIA/GUJARAT, MAHARASHTRA, TELANGANA, PUNJAB, HARYANA | 9-12 | cotton | 0.25
+saffron | region:INDIA/JAMMU AND KASHMIR | 10-11 | saffron | 0.40
+apples | region:INDIA/HIMACHAL PRADESH, JAMMU AND KASHMIR, UTTARAKHAND | 7-10 | apples | 0.20
+buckwheat and barley | region:INDIA/LADAKH, SIKKIM | 7-8 | buckwheat | 0.30
+pineapples | region:INDIA/TRIPURA, MEGHALAYA, ASSAM, MANIPUR, NAGALAND, MIZORAM | all | pineapples | 0.10
+millet | region:INDIA/CHHATTISGARH, ODISHA, JHARKHAND | 9-10 | millet | 0.15
+dry season vegetables | region:INDIA/CHHATTISGARH, ODISHA, JHARKHAND, GOA | 11-3 | cabbages | 0.10
+
+# --- Russia
+wheat | region:RUSSIA/SOUTHERN RUSSIA, VOLGA, NORTH CAUCASUS | 6-7 | wheat | 0.55
+sunflowers | region:RUSSIA/SOUTHERN RUSSIA, VOLGA, NORTH CAUCASUS | 7-8 | sunflowers | 0.45
+rye | region:RUSSIA/CENTRAL RUSSIA, NORTHWEST RUSSIA, URALS | 6-8 | rye | 0.35
+flax | region:RUSSIA/CENTRAL RUSSIA, NORTHWEST RUSSIA | 6-7 | flax | 0.15
+oats | region:RUSSIA/SIBERIA, URALS, NORTHWEST RUSSIA, FAR EAST | 7-8 | oats | 0.35
+buckwheat | region:RUSSIA/SIBERIA, URALS, VOLGA | 7-8 | buckwheat | 0.25
+soya | region:RUSSIA/FAR EAST | 7-9 | soya | 0.45
+melons | region:RUSSIA/SOUTHERN RUSSIA | 7-9 | melons | 0.12
+rice | region:RUSSIA/NORTH CAUCASUS, SOUTHERN RUSSIA | 6-8 | rice | 0.06
+
+# --- Brazil
+soya | region:BRAZIL/MATO GROSSO, MATO GROSSO DO SUL, GOIAS, PARANA, RIO GRANDE DO SUL, RONDONIA | 12-2 | soya | 0.60
+second maize | region:BRAZIL/MATO GROSSO, MATO GROSSO DO SUL, GOIAS, PARANA | 5-7 | maize_dry | 0.45
+cotton | region:BRAZIL/MATO GROSSO, BAHIA | 6-8 | cotton | 0.30
+coffee | region:BRAZIL/MINAS GERAIS, SAO PAULO, ESPIRITO SANTO | all | coffee_bushes | 0.40
+sugar cane | region:BRAZIL/SAO PAULO, PERNAMBUCO, ALAGOAS, PARAIBA | all | sugar_cane | 0.50
+orange groves | region:BRAZIL/SAO PAULO | 4-10 | oranges | 0.15
+vines | region:BRAZIL/RIO GRANDE DO SUL | 11-2 | vines | 0.25
+tobacco | region:BRAZIL/RIO GRANDE DO SUL, SANTA CATARINA | 11-1 | tobacco | 0.12
+rice | region:BRAZIL/RIO GRANDE DO SUL, SANTA CATARINA, TOCANTINS, MARANHAO | 12-2 | rice | 0.20
+cassava | region:BRAZIL/PARA, AMAZONAS, MARANHAO, BAHIA, CEARA, PIAUI, RORAIMA, AMAPA, ACRE | all | cassava | 0.35
+cocoa groves | region:BRAZIL/BAHIA, PARA | all | cocoa | 0.15
+melons | region:BRAZIL/CEARA, RIO GRANDE DO NORTE | 8-12 | melons | 0.20
+
+# --- Australia
+canola | region:AUSTRALIA/NEW SOUTH WALES, WESTERN AUSTRALIA, VICTORIA | 8-10 | rapeseed | 0.40
+winter wheat | region:AUSTRALIA/NEW SOUTH WALES, WESTERN AUSTRALIA, SOUTH AUSTRALIA, VICTORIA | 6-10 | wheat_green | 0.45
+sugar cane | region:AUSTRALIA/QUEENSLAND | all | sugar_cane | 0.55
+bananas | region:AUSTRALIA/QUEENSLAND | all | bananas | 0.25
+cotton | region:AUSTRALIA/QUEENSLAND, NEW SOUTH WALES | 3-5 | cotton | 0.15
+mangoes | region:AUSTRALIA/NORTHERN TERRITORY, QUEENSLAND | 10-12 | mangoes | 0.12
+poppies | region:AUSTRALIA/TASMANIA | 12 | poppies | 0.25
+apples | region:AUSTRALIA/TASMANIA | 2-4 | apples | 0.15
+
+# --- Mexico, Argentina, Indonesia
+maize | country:MEXICO | 6-9 | maize | 0.35
+dry maize | country:MEXICO | 10-11 | maize_dry | 0.35
+sugar cane | region:MEXICO/VERACRUZ, TABASCO, MORELOS, SAN LUIS POTOSI, COLIMA | all | sugar_cane | 0.40
+coffee | region:MEXICO/CHIAPAS, VERACRUZ, OAXACA | all | coffee_bushes | 0.25
+sisal | region:MEXICO/YUCATAN, CAMPECHE | all | sisal | 0.30
+tomatoes and chillies | region:MEXICO/SINALOA, SONORA | 1-4 | chillies | 0.30
+wheat | region:MEXICO/SONORA | 3-4 | wheat | 0.40
+avocado orchards | region:MEXICO/MICHOACAN | all | orchard_green | 0.45
+chillies | region:MEXICO/ZACATECAS, CHIHUAHUA, PUEBLA, OAXACA | 8-10 | chillies | 0.15
+maguey | region:MEXICO/TLAXCALA, HIDALGO, OAXACA | all | agave | 0.20
+vines | region:ARGENTINA/MENDOZA, SAN JUAN | 11-3 | vines | 0.45
+tobacco | region:ARGENTINA/SALTA, JUJUY, MISIONES | 11-2 | tobacco | 0.20
+yerba mate | region:ARGENTINA/MISIONES, CORRIENTES | all | tea | 0.30
+cotton | region:ARGENTINA/CHACO, FORMOSA, SANTIAGO DEL ESTERO | 2-4 | cotton | 0.25
+apples and pears | region:ARGENTINA/RIO NEGRO, NEUQUEN | 1-4 | apples | 0.35
+rice | region:ARGENTINA/ENTRE RIOS, CORRIENTES | 12-2 | rice | 0.15
+coffee | region:INDONESIA/NORTH SUMATRA, SOUTH SULAWESI, BALI | all | coffee_bushes | 0.15
+cloves and nutmeg | region:INDONESIA/MALUKU | all | orchard_green | 0.30
+sweet potatoes | region:INDONESIA/HIGHLAND PAPUA | all | yams | 0.45
+
+# --- Turkey, Iran, Japan
+hazel orchard | region:TURKEY/BLACK SEA | all | hazel | 0.55
+fig and olive | region:TURKEY/AEGEAN | 5-10 | orchard_green | 0.18
+roses | region:TURKEY/MEDITERRANEAN | 5-6 | roses | 0.08
+oranges | region:TURKEY/MEDITERRANEAN | 11-3 | oranges | 0.20
+sugar beet | region:TURKEY/CENTRAL ANATOLIA | 6-10 | sugar_beet | 0.20
+tulips | region:TURKEY/CENTRAL ANATOLIA | 4 | tulips | 0.06
+saffron | region:IRAN/YAZD, FARS | 10-11 | saffron | 0.25
+damask roses | region:IRAN/FARS, ISFAHAN | 5 | roses | 0.25
+tea | region:IRAN/GILAN | all | tea | 0.12
+buckwheat | region:JAPAN/CHUBU, HOKKAIDO | 8-9 | buckwheat | 0.15
+tea | region:JAPAN/CHUBU, KANSAI, KYUSHU | all | tea | 0.18
+wasabi beds | region:JAPAN/CHUBU | all | cabbages | 0.06
+apples | region:JAPAN/TOHOKU, CHUBU | 8-10 | apples | 0.20
+daikon | region:JAPAN/KANTO, KYUSHU, TOHOKU | 10-12 | cabbages | 0.15
+potatoes | region:JAPAN/HOKKAIDO | 6-8 | potatoes | 0.30
+
+# --- France, Spain, Italy, Germany, Poland, Ukraine, England
+sugar beet | region:FRANCE/HAUTS-DE-FRANCE, GRAND EST, NORMANDY | 6-10 | sugar_beet | 0.22
+maize | region:FRANCE/NOUVELLE-AQUITAINE | 7-9 | maize | 0.30
+artichokes | region:FRANCE/BRITTANY | 4-10 | cabbages | 0.20
+sunflowers | region:FRANCE/OCCITANIE, NOUVELLE-AQUITAINE | 7-8 | sunflowers | 0.30
+rice | region:SPAIN/EXTREMADURA, CATALONIA | 6-8 | rice | 0.10
+tomatoes | region:SPAIN/EXTREMADURA | 6-8 | chillies | 0.15
+cider orchards | region:SPAIN/ASTURIAS, BASQUE COUNTRY | 9-10 | apples | 0.20
+maize | region:SPAIN/GALICIA, ASTURIAS, CANTABRIA | 6-9 | maize | 0.35
+rice | region:ITALY/PIEDMONT, LOMBARDY | 5 | rice_flooded | 0.30
+tomatoes | region:ITALY/APULIA, CAMPANIA, EMILIA-ROMAGNA | 6-8 | chillies | 0.18
+artichokes | region:ITALY/SARDINIA, APULIA, SICILY | 11-4 | cabbages | 0.15
+lemons | region:ITALY/SICILY, CAMPANIA, CALABRIA | all | lemons | 0.20
+asparagus | region:GERMANY/LOWER SAXONY, BRANDENBURG | 4-6 | asparagus_ridges | 0.20
+cabbages | region:GERMANY/SCHLESWIG-HOLSTEIN | 6-11 | cabbages | 0.30
+fruit of the old land | region:GERMANY/LOWER SAXONY | 4-5 | cherry_blossom | 0.08
+rape | region:GERMANY/MECKLENBURG-VORPOMMERN, SCHLESWIG-HOLSTEIN, SAXONY-ANHALT | 4-5 | rapeseed | 0.45
+sugar beet | region:GERMANY/LOWER SAXONY, SAXONY-ANHALT | 6-10 | sugar_beet | 0.30
+vines | region:GERMANY/RHINELAND-PALATINATE | 5-8 | vines | 0.35
+rye and potatoes | region:POLAND/WARMIA-MASURIA, LESSER POLAND | 6-7 | rye | 0.30
+apples | country:POLAND | 8-10 | apples | 0.20
+wheat | region:UKRAINE/POLTAVA | 6-7 | wheat | 0.55
+sunflowers | region:UKRAINE/POLTAVA | 7-8 | sunflowers | 0.45
+hop gardens | region:ENGLAND/SOUTH EAST, WEST MIDLANDS | 6-9 | hops | 0.12
+orchards | region:ENGLAND/SOUTH EAST, WEST MIDLANDS | 4-5 | apple_blossom | 0.12
+daffodils | region:ENGLAND/SOUTH WEST | 2-4 | rapeseed | 0.15
+sugar beet | region:ENGLAND/EAST OF ENGLAND, EAST MIDLANDS | 6-10 | sugar_beet | 0.30
+tulips and bulbs | region:ENGLAND/EAST MIDLANDS | 4 | tulips | 0.10
+
+# --- Elsewhere
+teff | country:ETHIOPIA | 8-10 | rye | 0.30
+ripe teff | country:ETHIOPIA | 11 | barley | 0.35
+sesame | country:SUDAN, MYANMAR | 8-10 | soya | 0.20
+vanilla | country:MADAGASCAR, COMOROS | all | coffee_bushes | 0.10
+paprika | country:HUNGARY | 8-10 | chillies | 0.07
+date gardens | country:OMAN | all | dates | 0.35
