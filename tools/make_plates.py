@@ -164,7 +164,7 @@ CODES = {
         'CHAPMANS_PEAK': 'CA | CY', 'GARDEN_ROUTE': 'CAW | CX CBS'}),
     'NAMIBIA': ('W*3 WB S', {
         'ETOSHA': 'T | SH W', 'FISH_RIVER': 'K | L W', 'NAMIB': 'M | R W', 'SKELETON_COAST': 'S | WB OM'}),
-    'GHANA': ('GR*3 AS', {'GOLD_COAST': 'CR | WR GR'}),
+    'GHANA': ('GR*3 GT*2 GW GE AS', {'GOLD_COAST': 'CR | WR GR'}),
     'NIGERIA': ('LSD KJA APP ABJ KAN', {
         'LAGOS': 'KJA,APP,LSD,EKY | AAA', 'OBUDU': 'BKW | CAL', 'ZUMA_ROCK': 'ABJ,RBC | SUL'}),
     'CAMEROON': ('CE*2 LT*2', {'MOUNT_CAMEROON': 'SW | LT CE'}),

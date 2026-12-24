@@ -374,31 +374,39 @@ plate country:SUDAN | خ_\1_99999:3 خ_\2_99999:2 | long | face F2F2EC ink 14141
 
 # ---------------------------------------------------------------------------------------------- West Africa
 plate country:CAPE VERDE | ST-99-AA:5 SV-99-AA:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:SENEGAL | @-9999-A:4 AA-999-AA:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 SN; emboss
-plate country:GAMBIA | BJL_9999_A:4 KM_9999_A:3 WCR_9999_A:2 | long | face F2F2EC ink 141414 rim 141414 | band left 00703C WAG; emboss
-plate country:GUINEA | RC-9999_A:5 RC-9999_AA:3 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss  # from memory
+plate country:SENEGAL | AA-999-AA:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 SN; emboss | share 65
+plate country:SENEGAL | @-9999-A:4 | long | face 0A3A8C ink F2F2EC rim F2F2EC | emboss | share 35
+plate country:SENEGAL | AA-999-AA | small | face F2F2EC ink 141414 rim 141414 | band left 003399 SN; emboss | for two-wheeler
+plate country:GAMBIA | BJL-9999-A:4 KM-9999-A:3 WCR-9999-A:2 | long | face F2F2EC ink 141414 rim 141414 | flag left H CE1126 0C1C8C 3A7728; emboss
+plate country:GAMBIA | BJL-9999-A:4 KM-9999-A:3 WCR-9999-A:2 | long | face F7C800 ink 141414 rim 141414 | flag left H CE1126 0C1C8C 3A7728; emboss | for taxi truck bus
+plate country:GUINEA | AA-999/02 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | band left F2F2EC RG ink 0A3A8C; emboss | share 40
+plate country:GUINEA | RC-999-AA | long | face C8102E ink F2F2EC rim F2F2EC | band right 141414 RG ink F2F2EC; emboss | share 60
+plate country:GUINEA | RC-999-A | long | face 141414 ink F2F2EC rim F2F2EC | band right 141414 RG ink F2F2EC; emboss | for taxi truck
 plate country:GUINEA-BISSAU | BD-99-99:5 BF-99-99:2 | long | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
-plate country:SIERRA LEONE | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | flag left H 1EB53A F2F2EC 0072C6; emboss
-plate country:SIERRA LEONE | AAA_999 | long | face F2F2EC ink C8102E rim C8102E | flag left H 1EB53A F2F2EC 0072C6; emboss | for taxi truck bus
-plate country:LIBERIA | A-99999:5 AA-9999:2 | wide | face F2F2EC ink 0A3A8C rim C8102E | line top C8102E; emboss  # from memory
-plate country:LIBERIA | TP-99999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi  # from memory
-plate country:IVORY COAST | AA999AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CI; emboss
-plate country:IVORY COAST | 9999AA99 | long | face F77F00 ink 141414 rim 141414 | emboss | for taxi  # from memory
+plate country:SIERRA LEONE | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | flag left H 1EB53A F2F2EC 0072C6; band right F2F2EC PRV ink 141414; emboss
+plate country:SIERRA LEONE | AAA_999 | long | face F2F2EC ink C8102E rim C8102E | flag left H 1EB53A F2F2EC 0072C6; band right F2F2EC COM ink C8102E; emboss | for taxi truck bus
+plate country:LIBERIA | \A-9999:5 \B-9999:2 | wide | face F2F2EC ink 0A3A8C rim C8102E | line top C8102E; emboss  # unconfirmed
+plate country:LIBERIA | TP-99999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi  # unconfirmed
+plate country:IVORY COAST | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | emboss | share 45
+plate country:IVORY COAST | 9999_AA_\0\1 | long | face 0A3A8C ink F2F2EC rim F2F2EC | band right F77F00 CI ink F2F2EC; emboss | share 55  # unconfirmed
+plate country:IVORY COAST | 9999_AA_\0\1 | long | face F77F00 ink 141414 rim 141414 | emboss | for taxi  # unconfirmed
 letters country:GHANA | ABCDEFGHJKLMNPRSTUVWXYZ
-plate country:GHANA | @_9999-2\2:2 @_9999-2\3:3 @_999-AA:1 | long | face F2F2EC ink 141414 rim 141414 | flag right H CE1126 FCD116 006B3F; emboss
-plate country:GHANA | @_9999-2\3 | long | face F7C800 ink 141414 rim 141414 | flag right H CE1126 FCD116 006B3F; emboss | for taxi truck bus
+plate country:GHANA | @_9999-2\1:2 @_9999-2\2:2 @_9999-2\3:3 @_9999-2\4:3 @_9999-2\5:2 | long | face F2F2EC ink 141414 rim 141414 | flag right H CE1126 FCD116 006B3F; emboss
+plate country:GHANA | @_9999-2\3:1 @_9999-2\4:1 | long | face F7C800 ink 141414 rim 141414 | flag right H CE1126 FCD116 006B3F; emboss | for taxi truck bus
+plate country:GHANA | @/9999-2\4 | small | face 0047AB ink F2F2EC rim F2F2EC | emboss | for two-wheeler
 plate country:TOGO | 9999-AA:5 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | flag left H 006A4E FFCE00 006A4E; emboss
 plate country:TOGO | 9999-AA | long | face F7C800 ink C8102E rim C8102E | emboss | for taxi truck
-plate country:BENIN | AA_9999_RB | long | face F2F2EC ink 141414 rim 141414 | flag left H 008751 FCD116 E8112D; emboss  # from memory
-plate country:BENIN | AA_9999_RB | long | face F77F00 ink C8102E rim C8102E | emboss | for taxi truck
-plate country:BURKINA FASO | 99_A_9999 | long | face 0047AB ink F2F2EC rim F2F2EC | emboss  # from memory
-plate country:BURKINA FASO | 99_A_9999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for taxi truck bus  # from memory
-plate country:MALI | AA-9999-MD:6 AA-9999-MA:2 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 RMM; emboss
-plate country:NIGER | \1A9999_RN:3 AA-9999_RN:2 | long | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:NIGER | \1A9999_RN | long | face F77F00 ink C8102E rim C8102E | emboss | for taxi truck bus
+plate country:BENIN | AA_9999 | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC RB ink 008751; emboss
+plate country:BENIN | AA_9999 | long | face F77F00 ink C8102E rim C8102E | band right F77F00 RB ink 141414; emboss | for taxi truck bus
+plate country:BENIN | 1A/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:BURKINA FASO | 99_AA_9999 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:BURKINA FASO | 99-A-9999 | long | face 0047AB ink F2F2EC rim F2F2EC | emboss | for taxi truck bus
+plate country:MALI | AA_9999_MD:6 AA_9999_MA:2 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 RMM; emboss
+plate country:NIGER | 8A_9999:6 1A_9999:1 4A_9999:1 7A_9999:1 | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC RN ink 141414; emboss
+plate country:NIGER | 8A_9999 | long | face F77F00 ink C8102E rim C8102E | band right F77F00 RN ink 141414; emboss | for taxi truck bus
 letters country:NIGERIA | ABCDEFGHJKLMNPRSTUVXYZ
-plate country:NIGERIA | @-999_AA | long | face F2F2EC ink 0A3A8C rim 00703C | flag left V 00703C F2F2EC 00703C; emboss
-plate country:NIGERIA | @-999_AA | long | face F2F2EC ink C8102E rim 00703C | flag left V 00703C F2F2EC 00703C; emboss | for taxi truck bus
+plate country:NIGERIA | @-999AA | wide | face F2F2EC ink 0A3A8C rim 00703C | flag left V 00703C F2F2EC 00703C; band top F2F2EC NIGERIA ink 00703C; emboss
+plate country:NIGERIA | @-999AA | wide | face F2F2EC ink C8102E rim 00703C | flag left V 00703C F2F2EC 00703C; band top F2F2EC NIGERIA ink 00703C; emboss | for taxi truck bus
 
 # ---------------------------------------------------------------------------------------------- Central Africa (the CEMAC plates)
 plate country:CAMEROON | @_999_AA | long | face F77F00 ink 141414 rim 141414 | flag left V 007A5E CE1126 FCD116; emboss
@@ -894,8 +902,8 @@ code place:SAXON SWITZERLAND | PIR:760 DD:45 BZ:45 FTL:45 DW:45 B:17 HH:9 M:9 K:
 code place:SPREEWALD | LDS:380 OSL:380 SPN:45 LN:45 CB:45 KW:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
 code place:SWABIAN ALB | RT:760 TÜ:36 BL:36 SIG:36 UL:36 ES:36 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
 code place:THURINGIAN FOREST | EA:380 WAK:380 GTH:45 SM:45 UH:45 SLZ:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
-code country:GHANA | GR:750 AS:250
-code place:GOLD COAST | CR:760 WR:90 GR:90 AS:60
+code country:GHANA | GR:375 GT:250 GW:125 GE:125 AS:125
+code place:GOLD COAST | CR:760 WR:90 GR:90 GT:24 GW:12 GE:12 AS:12
 code country:GREECE | YZ:250 YX:125 ZM:125 IK:125 NI:250 AX:125
 code place:ATHENS | YZ:190 ZM:190 IK:190 YX:190 NI:180 AX:60
 code place:METEORA | TK:760 KB:90 PI:90 YZ:15 YX:8 ZM:8 IK:8 NI:15 AX:8
