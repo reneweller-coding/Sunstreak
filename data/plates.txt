@@ -684,40 +684,41 @@ plate country:NEW ZEALAND | AAA999:4 AA9999:1 | wide | face F2F2EC ink 141414 ri
 
 # ---------------------------------------------------------------------------------------------- Mexico: the state under the number
 letters country:MEXICO | ABCDEFGHJKLMNPRSTUVWXYZ
-plate country:MEXICO | AAA-99-99 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC MEXICO ink 00703C; emboss
-plate country:MEXICO | A-99-AAA | wide | face F2F2EC ink 141414 rim 141414 | line top 00703C; line bottom 00703C | for taxi  # from memory
-plate region:MEXICO/AGUASCALIENTES | \AAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif sun CAA3AF; emboss
-plate region:MEXICO/BAJA CALIFORNIA | BAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif wave D3A3A5; emboss
-plate region:MEXICO/BAJA CALIFORNIA SUR | CAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0067A8 | line top 0067A8; motif cactus 9CBFD4; emboss
-plate region:MEXICO/CAMPECHE | DAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif wave C1A2AD; emboss
-plate region:MEXICO/COAHUILA | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif cactus A0BAB0; emboss
-plate region:MEXICO/COLIMA | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 00703C | line top 00703C; motif palm 9CC2B0; emboss
-plate region:MEXICO/CHIAPAS | DAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif tree A0BAB0; emboss
-plate region:MEXICO/CHIHUAHUA | EAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A3A1A | line top 8A3A1A; motif mountain CAB0A5; emboss
-plate region:MEXICO/MEXICO CITY | \AAA-999-A/$ | wide | face F2F2EC ink 141414 rim C8467A | line top C8467A; motif star DFB4C5; emboss
-plate region:MEXICO/DURANGO | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 7A1F1F | line top 7A1F1F; motif hills C5A7A7; emboss
-plate region:MEXICO/GUANAJUATO | GAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif hills A0AAC0; emboss
-plate region:MEXICO/GUERRERO | HAA-999-A/$ | wide | face F2F2EC ink 141414 rim C8702A | line top C8702A; motif palm DFC2AA; emboss
-plate region:MEXICO/HIDALGO | HAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif mountain C1A2AD; emboss
-plate region:MEXICO/JALISCO | JAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A4A8C | line top 0A4A8C; motif cactus A0B5CB; emboss
-plate region:MEXICO/MEXICO STATE | LAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif hills CAA3AF; emboss
-plate region:MEXICO/MICHOACAN | PAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif tree C1A2AD; emboss
-plate region:MEXICO/MORELOS | PAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif sun A0BAB0; emboss
-plate region:MEXICO/NAYARIT | RAA-999-A/$ | wide | face F2F2EC ink 141414 rim C8702A | line top C8702A; motif wave DFC2AA; emboss
-plate region:MEXICO/NUEVO LEON | SAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif mountain A0AAC0; emboss
-plate region:MEXICO/OAXACA | TAA-999-A/$ | wide | face F2F2EC ink 141414 rim 7A1F5A | line top 7A1F5A; motif mountain C5A7BA; emboss
-plate region:MEXICO/PUEBLA | TAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A3A8C | line top 0A3A8C; motif mountain A0B0CB; emboss
-plate region:MEXICO/QUERETARO | UAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A4A8C | line top 0A4A8C; motif hills A0B5CB; emboss
-plate region:MEXICO/QUINTANA ROO | UAA-999-A/$ | wide | face F2F2EC ink 141414 rim 007A8A | line top 007A8A; motif wave 9CC5CA; emboss
-plate region:MEXICO/SAN LUIS POTOSI | VAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif hills A0AAC0; emboss
-plate region:MEXICO/SINALOA | VAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif sun CAA3AF; emboss
-plate region:MEXICO/SONORA | WAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif cactus D3A3A5; emboss
-plate region:MEXICO/TABASCO | WAA-999-A/$ | wide | face F2F2EC ink 141414 rim 00703C | line top 00703C; motif palm 9CC2B0; emboss
-plate region:MEXICO/TAMAULIPAS | XAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif wave A0AAC0; emboss
-plate region:MEXICO/TLAXCALA | XAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif sun C1A2AD; emboss
-plate region:MEXICO/VERACRUZ | YAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif palm D3A3A5; emboss
-plate region:MEXICO/YUCATAN | YAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif sun A0BAB0; emboss
-plate region:MEXICO/ZACATECAS | ZAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif hills CAA3AF; emboss
+plate country:MEXICO | AAA-999-A:4 AAA-99-99:1 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC MEXICO ink 00703C; emboss
+plate country:MEXICO | AA-9999-A | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC MEXICO ink 00703C; emboss | for truck
+plate country:MEXICO | A-999-AAA | wide | face F2F2EC ink 141414 rim 141414 | line top 00703C; line bottom 00703C | for taxi  # unconfirmed
+plate region:MEXICO/AGUASCALIENTES | \AAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif sun CAA3AF; emboss  # unconfirmed
+plate region:MEXICO/BAJA CALIFORNIA | BAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif wave D3A3A5; emboss  # unconfirmed
+plate region:MEXICO/BAJA CALIFORNIA SUR | CAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0067A8 | line top 0067A8; motif cactus 9CBFD4; emboss  # unconfirmed
+plate region:MEXICO/CAMPECHE | DAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif wave C1A2AD; emboss  # unconfirmed
+plate region:MEXICO/COAHUILA | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif cactus A0BAB0; emboss  # unconfirmed
+plate region:MEXICO/COLIMA | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 00703C | line top 00703C; motif palm 9CC2B0; emboss  # unconfirmed
+plate region:MEXICO/CHIAPAS | DAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif tree A0BAB0; emboss  # unconfirmed
+plate region:MEXICO/CHIHUAHUA | EAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A3A1A | line top 8A3A1A; motif mountain CAB0A5; emboss  # unconfirmed
+plate region:MEXICO/MEXICO CITY | \A99-AAA/$:3 999-AAA/$:2 | wide | face F2F2EC ink 141414 rim C8467A | line top C8467A; motif star DFB4C5; emboss  # unconfirmed
+plate region:MEXICO/DURANGO | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 7A1F1F | line top 7A1F1F; motif hills C5A7A7; emboss  # unconfirmed
+plate region:MEXICO/GUANAJUATO | GAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif hills A0AAC0; emboss  # unconfirmed
+plate region:MEXICO/GUERRERO | HAA-999-A/$ | wide | face F2F2EC ink 141414 rim C8702A | line top C8702A; motif palm DFC2AA; emboss  # unconfirmed
+plate region:MEXICO/HIDALGO | HAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif mountain C1A2AD; emboss  # unconfirmed
+plate region:MEXICO/JALISCO | JAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A4A8C | line top 0A4A8C; motif cactus A0B5CB; emboss  # unconfirmed
+plate region:MEXICO/MEXICO STATE | LAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif hills CAA3AF; emboss  # unconfirmed
+plate region:MEXICO/MICHOACAN | PAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif tree C1A2AD; emboss  # unconfirmed
+plate region:MEXICO/MORELOS | PAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif sun A0BAB0; emboss  # unconfirmed
+plate region:MEXICO/NAYARIT | RAA-999-A/$ | wide | face F2F2EC ink 141414 rim C8702A | line top C8702A; motif wave DFC2AA; emboss  # unconfirmed
+plate region:MEXICO/NUEVO LEON | SAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif mountain A0AAC0; emboss  # unconfirmed
+plate region:MEXICO/OAXACA | TAA-999-A/$ | wide | face F2F2EC ink 141414 rim 7A1F5A | line top 7A1F5A; motif mountain C5A7BA; emboss  # unconfirmed
+plate region:MEXICO/PUEBLA | TAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A3A8C | line top 0A3A8C; motif mountain A0B0CB; emboss  # unconfirmed
+plate region:MEXICO/QUERETARO | UAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A4A8C | line top 0A4A8C; motif hills A0B5CB; emboss  # unconfirmed
+plate region:MEXICO/QUINTANA ROO | UAA-999-A/$ | wide | face F2F2EC ink 141414 rim 007A8A | line top 007A8A; motif wave 9CC5CA; emboss  # unconfirmed
+plate region:MEXICO/SAN LUIS POTOSI | VAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif hills A0AAC0; emboss  # unconfirmed
+plate region:MEXICO/SINALOA | VAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif sun CAA3AF; emboss  # unconfirmed
+plate region:MEXICO/SONORA | WAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif cactus D3A3A5; emboss  # unconfirmed
+plate region:MEXICO/TABASCO | WAA-999-A/$ | wide | face F2F2EC ink 141414 rim 00703C | line top 00703C; motif palm 9CC2B0; emboss  # unconfirmed
+plate region:MEXICO/TAMAULIPAS | XAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif wave A0AAC0; emboss  # unconfirmed
+plate region:MEXICO/TLAXCALA | XAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif sun C1A2AD; emboss  # unconfirmed
+plate region:MEXICO/VERACRUZ | YAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif palm D3A3A5; emboss  # unconfirmed
+plate region:MEXICO/YUCATAN | YAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif sun A0BAB0; emboss  # unconfirmed
+plate region:MEXICO/ZACATECAS | ZAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif hills CAA3AF; emboss  # unconfirmed
 
 # ---------------------------------------------------------------------------------------------- Foreign cars from next door (per cent)
 visitors country:GERMANY | NETHERLANDS:1 POLAND:2 DENMARK:1
