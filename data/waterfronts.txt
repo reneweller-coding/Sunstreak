@@ -186,3 +186,20 @@ place:FRANKFURT      | riverside | rail=iron paint=2A2E30 tree=plane wall=A86A54
 place:DRESDEN        | riverside | rail=balustrade tree=linden wall=C8B488 boats=CANAL_BARGE
 place:LIVERPOOL      | harbour   | wall=8A4A3A boats=CANAL_BARGE
 place:GLASGOW        | riverside | rail=iron paint=1E2A34 wall=8A6A58
+
+
+
+
+
+
+
+
+# Capitals L
+place:FUKUOKA        | riverside | rail=iron paint=8A2A20 boats=HARBOUR_SAMPAN
+place:HIROSHIMA      | riverside | rail=iron wall=B8B0A0 boats=HARBOUR_SAMPAN
+place:CEBU           | harbour   | rail=painted tree=palm boats=PANGA_BOAT,PANGA_BOAT
+place:SURABAYA       | riverside | tree=palm boats=HARBOUR_SAMPAN
+place:GEORGE_TOWN    | promenade | rail=balustrade tree=palm boats=HARBOUR_SAMPAN
+place:BRISBANE       | promenade | rail=painted paint=E8ECF0 tree=palm boats=CANAL_SLOOP
+place:PERTH          | promenade | rail=painted paint=2A4A6A tree=palm boats=CANAL_SLOOP
+place:ADELAIDE       | riverside | rail=iron paint=2A3A30 tree=plane

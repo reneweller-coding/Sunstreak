@@ -1377,3 +1377,18 @@ code place:DRESDEN | DD:760 PIR:60 MEI:60 BZ:45 L:30 C:30
 code place:ZURICH | ZH:760 AG:60 SG:45 SZ:45 ZG:45 TG:30
 code place:LIVERPOOL | MA:250 MB:250 MC:200 MD:100 DA:40 LA:40 BD:40
 code place:GLASGOW | SA:250 SB:250 SC:200 SD:100 SF:60 SL:40 SN:40
+
+
+
+
+
+
+
+
+# Capitals L
+code place:NAGOYA | 名古屋:760 岐阜:30 品川:10 大阪:10
+code place:FUKUOKA | 福岡:790 北九州:90 佐賀:30 品川:10
+code place:SENDAI | 仙台:850 宮城:90 福島:20 品川:10
+code place:HIROSHIMA | 広島:850 福山:90 山口:30 岡山:20 品川:10
+code place:SURABAYA | L:760 W:150 N:30 S:30 AG:30
+code place:GEORGE_TOWN | P:850 W:50 K:50 A:50

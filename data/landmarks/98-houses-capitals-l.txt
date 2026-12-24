@@ -1,0 +1,713 @@
+# Capitals L: the town houses of Nagoya, Fukuoka, Sendai, Hiroshima, Cebu, Surabaya, George Town, Brisbane, Perth and Adelaide
+# (data/architecture.txt puts them up; written for closed rows, +x the front, except the three that stand alone).
+
+shape NGY_MERCHANT
+    # Nagoya: a merchant house of the old canal quarter, white plaster over black boards, raised fire walls at both ends and a little roof shrine over the eave.
+    box -0.5 3.7 0 5.5 3.7 5 A
+    box 5.02 5.1 0 0.02 0.9 4.6 2E2A28
+    box 5.05 5.9 -3.6 0.04 0.65 0.85 E8E4DA
+    box 5.05 5.9 -1.2 0.04 0.65 0.85 E8E4DA
+    box 5.05 5.9 1.2 0.04 0.65 0.85 E8E4DA
+    box 5.05 5.9 3.6 0.04 0.65 0.85 E8E4DA
+    repeat 5 0 0 0.3
+    box 5.11 5.9 -4.2 0.03 0.6 0.04 3A2A20
+    repeat 5 0 0 0.3
+    box 5.11 5.9 -1.8 0.03 0.6 0.04 3A2A20
+    repeat 5 0 0 0.3
+    box 5.11 5.9 0.6 0.03 0.6 0.04 3A2A20
+    repeat 5 0 0 0.3
+    box 5.11 5.9 3 0.03 0.6 0.04 3A2A20
+    box 5.45 4.4 0 0.55 0.09 4.8 B
+    gable -0.5 7.4 0 6.1 4.75 2.3 0 B A
+    box -0.5 8.3 -4.82 5.6 0.95 0.16 A
+    box -0.5 9.35 -4.82 5.75 0.12 0.22 B
+    box 5.5 6.7 -4.82 0.55 0.9 0.16 A
+    box 5.6 7.68 -4.82 0.7 0.1 0.22 B
+    box -0.5 8.3 4.82 5.6 0.95 0.16 A
+    box -0.5 9.35 4.82 5.75 0.12 0.22 B
+    box 5.5 6.7 4.82 0.55 0.9 0.16 A
+    box 5.6 7.68 4.82 0.7 0.1 0.22 B
+    box 5.7 7.55 0 0.3 0.05 0.7 8A6A48
+    box 5.7 7.9 0 0.2 0.3 0.45 C8A878
+    gable 5.7 8.2 0 0.35 0.6 0.35 0.05 3A4048 C8A878
+    casements 3.6 4.6 5 -1 0 7.6 2.4 3 1 1 1.4 3A2A20 lit 0.3
+    casements -4 4.6 -5 1 0 7.6 2.4 3 1 1 1.4 3A2A20 lit 0.3
+    casements -6 4.4 4.6 0 -1 9.2 2.4 3 1 0.9 1.3 8A8880 lit 0.3
+
+shape NGY_TILE_BLOCK
+    # Nagoya: a six storey office and shop block of the wide boulevards, ribbon windows between tiled bands, a tall sign blade and a lit roof frame.
+    box -0.5 9.5 0 5.5 9.5 5 A
+    quad 5.02 4.6 -4.6 5.02 4.6 3.2 5.02 6.3 3.2 5.02 6.3 -4.6 4A6478 glass
+    box 5.2 4.4 -0.7 0.22 0.14 4.1 A:0.85
+    repeat 4 0 0 1.56
+    box 5.06 5.45 -3.05 0.04 0.85 0.05 D8D8D4
+    quad 5.02 7.45 -4.6 5.02 7.45 3.2 5.02 9.15 3.2 5.02 9.15 -4.6 4A6478 glass
+    box 5.2 7.25 -0.7 0.22 0.14 4.1 A:0.85
+    repeat 4 0 0 1.56
+    box 5.06 8.3 -3.05 0.04 0.85 0.05 D8D8D4
+    quad 5.02 10.3 -4.6 5.02 10.3 3.2 5.02 12 3.2 5.02 12 -4.6 4A6478 glass
+    box 5.2 10.1 -0.7 0.22 0.14 4.1 A:0.85
+    repeat 4 0 0 1.56
+    box 5.06 11.15 -3.05 0.04 0.85 0.05 D8D8D4
+    quad 5.02 13.15 -4.6 5.02 13.15 3.2 5.02 14.85 3.2 5.02 14.85 -4.6 4A6478 glass
+    box 5.2 12.95 -0.7 0.22 0.14 4.1 A:0.85
+    repeat 4 0 0 1.56
+    box 5.06 14 -3.05 0.04 0.85 0.05 D8D8D4
+    quad 5.02 16 -4.6 5.02 16 3.2 5.02 17.7 3.2 5.02 17.7 -4.6 4A6478 glass
+    box 5.2 15.8 -0.7 0.22 0.14 4.1 A:0.85
+    repeat 4 0 0 1.56
+    box 5.06 16.85 -3.05 0.04 0.85 0.05 D8D8D4
+    box 5.5 11.5 4.2 0.5 6.6 0.35 B
+    box 6.02 6.6 4.2 0.02 0.75 0.25 F4F2EA lit
+    box 6.02 9 4.2 0.02 0.75 0.25 F4F2EA lit
+    box 6.02 11.4 4.2 0.02 0.75 0.25 F4F2EA lit
+    box 6.02 13.8 4.2 0.02 0.75 0.25 F4F2EA lit
+    box 6.02 16.2 4.2 0.02 0.75 0.25 F4F2EA lit
+    box 5 19.25 0 0.2 0.25 5 A:0.8
+    box 3.5 20.6 -4 0.1 1.2 0.1 8A8E94
+    box 3.5 20.6 -1 0.1 1.2 0.1 8A8E94
+    box 3.5 20.6 2 0.1 1.2 0.1 8A8E94
+    box 3.5 21.6 -1 0.14 0.45 3.3 B lit
+    box -2 19.9 1.5 1.5 0.9 1.8 B8B8B4
+    casements 3.6 4.8 5 -1 0 7.6 13 3 4 1.2 1.5 E8E8E4 lit 0.3
+    casements -4 4.8 -5 1 0 7.6 13 3 4 1.2 1.5 E8E8E4 lit 0.3
+    casements -6 4.4 4.6 0 -1 9.2 13.6 3 4 0.9 1.3 8A8880 lit 0.3
+
+shape FUK_HAKATA_MACHIYA
+    # Fukuoka: two narrow town houses of old Hakata, dark timber with a lattice floor, deep tiled eaves and rows of red lanterns under them.
+    at 0 0 -2.5
+    box -0.5 3.6 0 5.5 3.6 2.5 A
+    casements 5 4.7 -2.3 0 1 4.6 1.7 2 1 1.8 1.5 3A2418 lit 0.7 bar
+    repeat 11 0 0 0.42
+    box 5.1 5.45 -2.1 0.03 0.75 0.035 5A3A26
+    quad 6.4 6.55 -2.5 6.4 6.55 2.5 4.9 7.3 2.5 4.9 7.3 -2.5 B
+    box 6.38 6.5 0 0.05 0.07 2.5 B:0.7
+    repeat 4 0 0 1.25
+    cyl 6.15 5.95 -1.875 0.22 0.22 0.5 6 D8382C glow
+    gable -0.5 7.2 0 5.9 2.45 1.9 0 B A
+    box 5.45 4.35 0 0.5 0.08 2.45 B
+    casements -4 4.6 -2.5 1 0 7.6 2 3 1 1 1.4 3A2418 lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 2.2 2 1 0.9 1.3 8A8880 lit 0.3
+    at 0 0 2.5
+    box -0.5 4 0 5.5 4 2.5 A:0.8
+    casements 5 4.7 -2.3 0 1 4.6 2.5 2 1 1.8 2.3 3A2418 lit 0.7 bar
+    repeat 11 0 0 0.42
+    box 5.1 6.25 -2.1 0.03 0.75 0.035 5A3A26
+    quad 6.4 7.35 -2.5 6.4 7.35 2.5 4.9 8.1 2.5 4.9 8.1 -2.5 B
+    box 6.38 7.3 0 0.05 0.07 2.5 B:0.7
+    repeat 4 0 0 1.25
+    cyl 6.15 6.75 -1.875 0.22 0.22 0.5 6 D8382C glow
+    gable -0.5 8 0 5.9 2.45 1.9 0 B A:0.8
+    box 5.45 4.35 0 0.5 0.08 2.45 B
+    casements 3.6 4.6 2.5 -1 0 7.6 2 3 1 1 1.4 3A2418 lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 2.2 2 1 0.9 1.3 8A8880 lit 0.3
+
+shape FUK_CANAL_CURVE
+    # Fukuoka: a warm coloured block of the canal quarter, stepped back floor by floor with bulging curved balconies and greenery.
+    box -0.5 7 0 5.5 7 5 A
+    quad 5 4.5 -4.8 5.647 4.5 -4.361 5.647 5.4 -4.361 5 5.4 -4.8 B
+    quad 5.647 4.5 -4.361 6.046 4.5 -3.211 6.046 5.4 -3.211 5.647 5.4 -4.361 B
+    quad 6.046 4.5 -3.211 6.046 4.5 -1.789 6.046 5.4 -1.789 6.046 5.4 -3.211 B
+    quad 6.046 4.5 -1.789 5.647 4.5 -0.639 5.647 5.4 -0.639 6.046 5.4 -1.789 B
+    quad 5.647 4.5 -0.639 5 4.5 -0.2 5 5.4 -0.2 5.647 5.4 -0.639 B
+    tri 5 5.4 -4.8 5 5.4 -0.2 6.1 5.4 -2.5 B
+    blob 5.6 5.5 -2.5 0.3 0.25 1.2 4A8A3A 0.6
+    quad 5 4.5 0.2 5.647 4.5 0.639 5.647 5.4 0.639 5 5.4 0.2 B
+    quad 5.647 4.5 0.639 6.046 4.5 1.789 6.046 5.4 1.789 5.647 5.4 0.639 B
+    quad 6.046 4.5 1.789 6.046 4.5 3.211 6.046 5.4 3.211 6.046 5.4 1.789 B
+    quad 6.046 4.5 3.211 5.647 4.5 4.361 5.647 5.4 4.361 6.046 5.4 3.211 B
+    quad 5.647 4.5 4.361 5 4.5 4.8 5 5.4 4.8 5.647 5.4 4.361 B
+    tri 5 5.4 0.2 5 5.4 4.8 6.1 5.4 2.5 B
+    blob 5.6 5.5 2.5 0.3 0.25 1.2 4A8A3A 0.6
+    casements 5 5.5 -4.7 0 1 9.4 1.8 4 1 1.5 1.6 F4ECDC lit 0.55
+    quad 5 7.6 -4.8 5.647 7.6 -4.361 5.647 8.5 -4.361 5 8.5 -4.8 A:0.85
+    quad 5.647 7.6 -4.361 6.046 7.6 -3.211 6.046 8.5 -3.211 5.647 8.5 -4.361 A:0.85
+    quad 6.046 7.6 -3.211 6.046 7.6 -1.789 6.046 8.5 -1.789 6.046 8.5 -3.211 A:0.85
+    quad 6.046 7.6 -1.789 5.647 7.6 -0.639 5.647 8.5 -0.639 6.046 8.5 -1.789 A:0.85
+    quad 5.647 7.6 -0.639 5 7.6 -0.2 5 8.5 -0.2 5.647 8.5 -0.639 A:0.85
+    tri 5 8.5 -4.8 5 8.5 -0.2 6.1 8.5 -2.5 A:0.85
+    blob 5.6 8.6 -2.5 0.3 0.25 1.2 4A8A3A 0.6
+    quad 5 7.6 0.2 5.647 7.6 0.639 5.647 8.5 0.639 5 8.5 0.2 A:0.85
+    quad 5.647 7.6 0.639 6.046 7.6 1.789 6.046 8.5 1.789 5.647 8.5 0.639 A:0.85
+    quad 6.046 7.6 1.789 6.046 7.6 3.211 6.046 8.5 3.211 6.046 8.5 1.789 A:0.85
+    quad 6.046 7.6 3.211 5.647 7.6 4.361 5.647 8.5 4.361 6.046 8.5 3.211 A:0.85
+    quad 5.647 7.6 4.361 5 7.6 4.8 5 8.5 4.8 5.647 8.5 4.361 A:0.85
+    tri 5 8.5 0.2 5 8.5 4.8 6.1 8.5 2.5 A:0.85
+    blob 5.6 8.6 2.5 0.3 0.25 1.2 4A8A3A 0.6
+    casements 5 8.6 -4.7 0 1 9.4 1.8 4 1 1.5 1.6 F4ECDC lit 0.55
+    quad 5 10.7 -4.8 5.647 10.7 -4.361 5.647 11.6 -4.361 5 11.6 -4.8 B
+    quad 5.647 10.7 -4.361 6.046 10.7 -3.211 6.046 11.6 -3.211 5.647 11.6 -4.361 B
+    quad 6.046 10.7 -3.211 6.046 10.7 -1.789 6.046 11.6 -1.789 6.046 11.6 -3.211 B
+    quad 6.046 10.7 -1.789 5.647 10.7 -0.639 5.647 11.6 -0.639 6.046 11.6 -1.789 B
+    quad 5.647 10.7 -0.639 5 10.7 -0.2 5 11.6 -0.2 5.647 11.6 -0.639 B
+    tri 5 11.6 -4.8 5 11.6 -0.2 6.1 11.6 -2.5 B
+    blob 5.6 11.7 -2.5 0.3 0.25 1.2 4A8A3A 0.6
+    quad 5 10.7 0.2 5.647 10.7 0.639 5.647 11.6 0.639 5 11.6 0.2 B
+    quad 5.647 10.7 0.639 6.046 10.7 1.789 6.046 11.6 1.789 5.647 11.6 0.639 B
+    quad 6.046 10.7 1.789 6.046 10.7 3.211 6.046 11.6 3.211 6.046 11.6 1.789 B
+    quad 6.046 10.7 3.211 5.647 10.7 4.361 5.647 11.6 4.361 6.046 11.6 3.211 B
+    quad 5.647 10.7 4.361 5 10.7 4.8 5 11.6 4.8 5.647 11.6 4.361 B
+    tri 5 11.6 0.2 5 11.6 4.8 6.1 11.6 2.5 B
+    blob 5.6 11.7 2.5 0.3 0.25 1.2 4A8A3A 0.6
+    casements 5 11.7 -4.7 0 1 9.4 1.8 4 1 1.5 1.6 F4ECDC lit 0.55
+    box 5.1 14.2 0 0.3 0.25 5 F4ECDC
+    box -1.5 15.3 0 3.5 1.1 4 A
+    windows 2 14.7 -3.6 0 1 7.2 1 0.5
+    dome -1.5 16.4 0 1.8 1.2 B
+    casements 3.6 4.8 5 -1 0 7.6 8.4 3 3 1 1.4 F4ECDC lit 0.4
+    casements -4 4.8 -5 1 0 7.6 8.4 3 3 1 1.4 F4ECDC lit 0.4
+    casements -6 4.4 4.6 0 -1 9.2 9 3 3 0.9 1.3 8A8880 lit 0.3
+
+shape SDJ_ARCADE_HOUSE
+    # Sendai: a mid rise over the shopping arcade, a glass roofed canopy over the pavement, pale tiles and balconies full of green.
+    box -0.5 7.75 0 5.5 7.75 5 A
+    quad 6.5 4.3 -5 6.5 4.3 5 5 5 5 5 5 -5 A8D0D8 glass
+    box 6.5 4.3 0 0.07 0.09 5 3A6A50
+    repeat 5 0 0 2.4
+    tube 5 5.02 -4.8 6.5 4.34 -4.8 0.06 3 3A6A50
+    casements 5 5.7 -4.7 0 1 9.4 2.1 3 1 2 1.9 F4F4F0 lit 0.45
+    box 5.45 5.55 0 0.45 0.1 4.9 F4F2EC
+    railing 5.87 5.65 -4.8 0 1 9.6 0.9 3A6A50 14
+    blob 5.6 6.1 -3 0.3 0.45 0.9 3E7A34 0.7
+    casements 5 8.9 -4.7 0 1 9.4 2.1 3 1 2 1.9 F4F4F0 lit 0.45
+    box 5.45 8.75 0 0.45 0.1 4.9 F4F2EC
+    railing 5.87 8.85 -4.8 0 1 9.6 0.9 3A6A50 14
+    blob 5.6 9.3 -0.4 0.3 0.45 0.9 3E7A34 0.7
+    casements 5 12.1 -4.7 0 1 9.4 2.1 3 1 2 1.9 F4F4F0 lit 0.45
+    box 5.45 11.95 0 0.45 0.1 4.9 F4F2EC
+    railing 5.87 12.05 -4.8 0 1 9.6 0.9 3A6A50 14
+    blob 5.6 12.5 2.2 0.3 0.45 0.9 3E7A34 0.7
+    box 5.1 15.7 0 0.2 0.22 5 B
+    box -2 16.6 -1 2 0.9 2 A:0.85
+    casements 3.6 4.8 5 -1 0 7.6 9.6 3 3 1 1.4 F4F4F0 lit 0.3
+    casements -4 4.8 -5 1 0 7.6 9.6 3 3 1 1.4 F4F4F0 lit 0.3
+    casements -6 4.4 4.6 0 -1 9.2 10 3 3 0.9 1.3 8A8880 lit 0.3
+
+shape SDJ_KURA
+    # Sendai: storehouse shops of the castle town, black walls with a white diagonal grid below, thick window shutters and heavy tiled roofs.
+    at 0 0 -2.5
+    box -0.5 3.8 0 5.5 3.8 2.5 A
+    box 5.02 5.35 0 0.02 0.95 2.3 26282C
+    tube 5.06 4.4 -2 5.06 6.3 -0.8 0.035 3 E8E6E0
+    tube 5.06 4.4 -0.8 5.06 6.3 -2 0.035 3 E8E6E0
+    tube 5.06 4.4 -1.3 5.06 6.3 -0.1 0.035 3 E8E6E0
+    tube 5.06 4.4 -0.1 5.06 6.3 -1.3 0.035 3 E8E6E0
+    tube 5.06 4.4 -0.6 5.06 6.3 0.6 0.035 3 E8E6E0
+    tube 5.06 4.4 0.6 5.06 6.3 -0.6 0.035 3 E8E6E0
+    tube 5.06 4.4 0.1 5.06 6.3 1.3 0.035 3 E8E6E0
+    tube 5.06 4.4 1.3 5.06 6.3 0.1 0.035 3 E8E6E0
+    tube 5.06 4.4 0.8 5.06 6.3 2 0.035 3 E8E6E0
+    tube 5.06 4.4 2 5.06 6.3 0.8 0.035 3 E8E6E0
+    casements 5 6.5 -1.6 0 1 3.2 1 2 1 0.8 0.8 E8E6E0 shutters 26282C lit 0.4
+    box 5.5 4.3 0 0.55 0.1 2.5 B
+    gable -0.5 7.6 0 6 2.45 2.2 0 B A
+    box -0.5 9.85 0 6 0.18 0.18 E8E6E0
+    casements -4 4.8 -2.5 1 0 7.6 2.2 2 1 0.9 1.1 26282C lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 2.6 2 1 0.9 1.3 8A8880 lit 0.3
+    at 0 0 2.5
+    box -0.5 4.2 0 5.5 4.2 2.5 A
+    box 5.02 5.35 0 0.02 0.95 2.3 E8E6E0
+    tube 5.06 4.4 -2 5.06 6.3 -0.8 0.035 3 26282C
+    tube 5.06 4.4 -0.8 5.06 6.3 -2 0.035 3 26282C
+    tube 5.06 4.4 -1.3 5.06 6.3 -0.1 0.035 3 26282C
+    tube 5.06 4.4 -0.1 5.06 6.3 -1.3 0.035 3 26282C
+    tube 5.06 4.4 -0.6 5.06 6.3 0.6 0.035 3 26282C
+    tube 5.06 4.4 0.6 5.06 6.3 -0.6 0.035 3 26282C
+    tube 5.06 4.4 0.1 5.06 6.3 1.3 0.035 3 26282C
+    tube 5.06 4.4 1.3 5.06 6.3 0.1 0.035 3 26282C
+    tube 5.06 4.4 0.8 5.06 6.3 2 0.035 3 26282C
+    tube 5.06 4.4 2 5.06 6.3 0.8 0.035 3 26282C
+    casements 5 6.5 -1.6 0 1 3.2 1 2 1 0.8 0.8 E8E6E0 shutters 26282C lit 0.4
+    box 5.5 4.3 0 0.55 0.1 2.5 B
+    gable -0.5 8.4 0 6 2.45 2.2 0 B A
+    box -0.5 10.65 0 6 0.18 0.18 E8E6E0
+    casements 3.6 4.8 2.5 -1 0 7.6 2.2 2 1 0.9 1.1 26282C lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 2.6 2 1 0.9 1.3 8A8880 lit 0.3
+
+shape HIJ_BALCONY_FLATS
+    # Hiroshima: a riverside apartment house, long white balconies across every floor with coloured parapet panels and a stair tower.
+    box -0.5 10 0 5.5 10 5 A
+    box 5.45 4.5 -0.9 0.45 0.1 4.1 F4F2EC
+    box 5.86 5.05 -0.9 0.05 0.45 4.1 F4F2EC
+    casements 5 4.7 -4.8 0 1 7.8 2.4 3 1 1.9 2.1 C8CCD0 lit 0.45
+    repeat 3 0 0 2.6
+    box 5.45 5.9 -3.5 0.45 1.3 0.04 E0DCD4
+    box 5.45 7.5 -0.9 0.45 0.1 4.1 F4F2EC
+    box 5.86 8.05 -0.9 0.05 0.45 4.1 B
+    casements 5 7.7 -4.8 0 1 7.8 2.4 3 1 1.9 2.1 C8CCD0 lit 0.45
+    repeat 3 0 0 2.6
+    box 5.45 8.9 -3.5 0.45 1.3 0.04 E0DCD4
+    box 5.45 10.5 -0.9 0.45 0.1 4.1 F4F2EC
+    box 5.86 11.05 -0.9 0.05 0.45 4.1 F4F2EC
+    casements 5 10.7 -4.8 0 1 7.8 2.4 3 1 1.9 2.1 C8CCD0 lit 0.45
+    repeat 3 0 0 2.6
+    box 5.45 11.9 -3.5 0.45 1.3 0.04 E0DCD4
+    box 5.45 13.5 -0.9 0.45 0.1 4.1 F4F2EC
+    box 5.86 14.05 -0.9 0.05 0.45 4.1 B
+    casements 5 13.7 -4.8 0 1 7.8 2.4 3 1 1.9 2.1 C8CCD0 lit 0.45
+    repeat 3 0 0 2.6
+    box 5.45 14.9 -3.5 0.45 1.3 0.04 E0DCD4
+    box 5.45 16.5 -0.9 0.45 0.1 4.1 F4F2EC
+    box 5.86 17.05 -0.9 0.05 0.45 4.1 F4F2EC
+    casements 5 16.7 -4.8 0 1 7.8 2.4 3 1 1.9 2.1 C8CCD0 lit 0.45
+    repeat 3 0 0 2.6
+    box 5.45 17.9 -3.5 0.45 1.3 0.04 E0DCD4
+    box 5.25 12.2 4.1 0.3 7.9 0.9 A:0.82
+    casements 5.55 5 3.5 0 1 1.2 14 1 5 0.8 1.2 F4F2EC lit 0.5
+    box 5 20.2 0 0.2 0.22 5 F4F2EC
+    cyl -1 20 0 1.2 1.2 1.8 10 C8C8C4
+    casements 3.6 4.8 5 -1 0 7.6 14 2 4 1 1.4 F4F2EC lit 0.3
+    casements -4 4.8 -5 1 0 7.6 14 2 4 1 1.4 F4F2EC lit 0.3
+    casements -6 4.4 4.6 0 -1 9.2 14.6 3 5 0.9 1.3 8A8880 lit 0.3
+
+shape HIJ_OKONOMI
+    # Hiroshima: slim houses of griddle restaurants, broad red and green awning boards, round lanterns and tall chimney ducts.
+    at 0 0 -2.5
+    box -0.5 5.5 0 5.5 5.5 2.5 A
+    box 5.35 4.55 0 0.35 0.35 2.45 C83028
+    repeat 7 0 0 0.65
+    box 5.72 4.55 -1.95 0.02 0.33 0.14 F4ECDC
+    casements 5 5.4 -2.2 0 1 3.4 1.7 2 1 1.4 1.5 3A2418 lit 0.7 bar
+    cyl 5.45 5.5 1.85 0.34 0.34 0.7 8 D8382C glow
+    box 5.2 7.6 -0.4 0.2 0.22 1.9 B
+    casements 5 8.1 -2.2 0 1 3.4 1.7 2 1 1.4 1.5 3A2418 lit 0.7 bar
+    cyl 5.45 8.2 1.85 0.34 0.34 0.7 8 D8382C glow
+    box 5.2 10.3 -0.4 0.2 0.22 1.9 B
+    tube 5.25 4.9 2.25 5.25 12.6 2.25 0.18 6 A0A4A8
+    box -0.5 11.15 0 5.55 0.15 2.45 A:0.7
+    cyl -2 11.3 -0.6 0.7 0.7 1.2 8 D0D0CC
+    casements -4 4.8 -2.5 1 0 7.6 5.6 2 2 1 1.4 3A2418 lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 5.8 2 2 0.9 1.3 8A8880 lit 0.3
+    at 0 0 2.5
+    box -0.5 4.3 0 5.5 4.3 2.5 A:0.82
+    box 5.35 4.55 0 0.35 0.35 2.45 2A6A58
+    repeat 7 0 0 0.65
+    box 5.72 4.55 -1.95 0.02 0.33 0.14 F4ECDC
+    casements 5 5.4 -2.2 0 1 3.4 1.7 2 1 1.4 1.5 3A2418 lit 0.7 bar
+    cyl 5.45 5.5 1.85 0.34 0.34 0.7 8 D8382C glow
+    box 5.2 7.6 -0.4 0.2 0.22 1.9 B
+    tube 5.25 4.9 2.25 5.25 10.2 2.25 0.18 6 A0A4A8
+    box -0.5 8.75 0 5.55 0.15 2.45 A:0.7
+    cyl -2 8.9 -0.6 0.7 0.7 1.2 8 D0D0CC
+    casements 3.6 4.8 2.5 -1 0 7.6 3.2 2 1 1 1.4 3A2418 lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 3.4 2 1 0.9 1.3 8A8880 lit 0.3
+
+shape CEB_CORAL_HOUSE
+    # Cebu: an old house with a ground floor of pale coral stone and a timber upper floor jutting over it, long sliding windows of shell panes under a steep iron roof.
+    box -0.5 3.9 0 5.5 3.9 5 A
+    box 5.01 2.1 0 0.01 2.1 4.9 D8CCB0
+    box 5 4.36 0 0.12 0.15 4.9 5A3A24
+    repeat 4 0 0 2.45
+    casements 5.03 4.9 -4.8 0 1 2.2 1.7 3 4 0.56 0.34 5A3A24 lit 0.8
+    repeat 5 0 0 2.45
+    box 5.08 6 -4.9 0.08 1.6 0.09 5A3A24
+    box 5.08 4.8 0 0.1 0.07 4.9 5A3A24
+    box 5.08 6.75 0 0.1 0.07 4.9 5A3A24
+    repeat 9 0 0 1.15
+    box 5.06 7.2 -4.6 0.03 0.28 0.3 3A2A1C
+    quad 6.1 7.55 -4.7 6.1 7.55 4.7 5 8.1 4.7 5 8.1 -4.7 B
+    gable -0.5 7.8 0 5.5 4.75 2.9 0 B A
+    casements 3.6 4.6 5 -1 0 7.6 2.6 3 1 1.4 1.3 5A3A24 lit 0.4
+    casements -4 4.6 -5 1 0 7.6 2.6 3 1 1.4 1.3 5A3A24 lit 0.4
+    casements -6 4.5 4.6 0 -1 9.2 2.6 3 1 0.9 1.3 8A8880 lit 0.3
+
+shape CEB_TRADE_BLOCK
+    # Cebu: a bright concrete block of the trading streets, window grilles, projecting slabs painted in a second colour, a water tank and rusty roof sheets.
+    box -0.5 6.5 0 5.5 6.5 5 A
+    box 5.4 4.5 0 0.45 0.12 5 B
+    casements 5 5.1 -4.7 0 1 9.4 1.8 4 1 1.6 1.4 E8E8E0 lit 0.4
+    railing 5.3 5 -4.7 0 1 9.4 1.4 5A5E62 22
+    repeat 2 0 0 4.6
+    box 5.3 4.95 -2.4 0.28 0.25 0.45 D8D8D0
+    box 5.4 7.3 0 0.45 0.12 5 B
+    casements 5 7.9 -4.7 0 1 9.4 1.8 4 1 1.6 1.4 E8E8E0 lit 0.4
+    railing 5.3 7.8 -4.7 0 1 9.4 1.4 5A5E62 22
+    repeat 2 0 0 4.6
+    box 5.3 7.75 -2.1 0.28 0.25 0.45 D8D8D0
+    box 5.4 10.1 0 0.45 0.12 5 B
+    casements 5 10.7 -4.7 0 1 9.4 1.8 4 1 1.6 1.4 E8E8E0 lit 0.4
+    railing 5.3 10.6 -4.7 0 1 9.4 1.4 5A5E62 22
+    repeat 2 0 0 4.6
+    box 5.3 10.55 -1.8 0.28 0.25 0.45 D8D8D0
+    box 5.4 12.9 0 0.45 0.14 5 B
+    box 3 13.6 -3.5 0.12 0.7 0.12 8A8A86
+    box 3 13.6 0 0.12 0.7 0.12 8A8A86
+    box 3 13.6 3.5 0.12 0.7 0.12 8A8A86
+    quad 4.8 14.6 -5 4.8 14.6 5 -3 13.8 5 -3 13.8 -5 A85A3A
+    cyl -4 13 2 1 1 1.8 8 3A6AB0
+    casements 3.6 4.8 5 -1 0 7.6 7.6 2 3 1 1.4 E8E8E0 lit 0.3
+    casements -4 4.8 -5 1 0 7.6 7.6 2 3 1 1.4 E8E8E0 lit 0.3
+    casements -6 4.4 4.6 0 -1 9.2 8.4 3 3 0.9 1.3 8A8880 lit 0.3
+
+shape SUB_GABLE_RUKO
+    # Surabaya: a trading house of the old Dutch quarter, white walls with green louvred shutters under a tall curved and stepped gable of red tiles.
+    box -0.5 4.3 0 5.5 4.3 5 A
+    casements 5 4.7 -4.7 0 1 9.4 2.6 4 1 1 2.2 F4F0E4 shutters 2E6A4A head F4F0E4 lit 0.35
+    box 5.2 7.7 0 0.22 0.16 5 F4F0E4
+    box 5 8.45 0 0.15 0.6 4.4 A
+    box 5.05 9.11 0 0.2 0.08 4.52 F4F0E4
+    box 5 9.6 0 0.15 0.55 3.2 A
+    box 5.05 10.21 0 0.2 0.08 3.32 F4F0E4
+    box 5 10.65 0 0.15 0.5 2 A
+    box 5.05 11.21 0 0.2 0.08 2.12 F4F0E4
+    dome 5 11.2 0 1.05 0.9 A
+    spire 5 12 0 0.14 0.8 5 3A3A38
+    cyl 5.16 9.3 0 0.01 0.01 0.01 5 A
+    box 5.18 9.6 0 0.03 0.45 0.35 2E5A48
+    box 5.18 8.5 -2.4 0.03 0.45 0.35 2E5A48
+    box 5.18 8.5 2.4 0.03 0.45 0.35 2E5A48
+    gable -0.8 8.6 0 5.6 4.95 2.8 0 B A
+    casements 3.6 4.6 5 -1 0 7.6 3.4 3 1 1 1.8 2E6A4A lit 0.3
+    casements -4 4.6 -5 1 0 7.6 3.4 3 1 1 1.8 2E6A4A lit 0.3
+    casements -6 4.4 4.6 0 -1 9.2 3.4 3 1 0.9 1.3 8A8880 lit 0.3
+
+shape SUB_KAMPUNG
+    # Surabaya: two painted houses of the lanes, tidy floors in bright colours with balconies, hanging pots, striped awnings and red tile roofs.
+    at 0 0 -2.5
+    box -0.5 3.5 0 5.5 3.5 2.5 A
+    casements 5 4.7 -2.3 0 1 4.6 1.8 2 1 1.3 1.6 F4F2EA lit 0.45 bar
+    box 5.45 4.35 0 0.45 0.09 2.45 E8E4DA
+    railing 5.87 4.4 -2.4 0 1 4.8 0.9 F0C030 10
+    quad 5.9 6.55 -2.45 5.9 6.55 -1.47 5 7 -1.47 5 7 -2.45 D84838
+    quad 5.9 6.55 -1.47 5.9 6.55 -0.49 5 7 -0.49 5 7 -1.47 F4F2EA
+    quad 5.9 6.55 -0.49 5.9 6.55 0.49 5 7 0.49 5 7 -0.49 D84838
+    quad 5.9 6.55 0.49 5.9 6.55 1.47 5 7 1.47 5 7 0.49 F4F2EA
+    quad 5.9 6.55 1.47 5.9 6.55 2.45 5 7 2.45 5 7 1.47 D84838
+    repeat 3 0 0 1.8
+    blob 5.7 5 -1.8 0.22 0.22 0.3 3E8A34 0.7
+    gable -0.5 7 0 5.95 2.45 2 0 B A
+    casements -4 4.5 -2.5 1 0 7.6 2.2 3 1 1 1.4 F4F2EA lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 2.2 2 1 0.9 1.3 8A8880 lit 0.3
+    at 0 0 2.5
+    box -0.5 3.9 0 5.5 3.9 2.5 A:0.78
+    casements 5 4.7 -2.3 0 1 4.6 2.6 2 1 1.3 2.4 F4F2EA lit 0.45 bar
+    box 5.45 4.35 0 0.45 0.09 2.45 E8E4DA
+    railing 5.87 4.4 -2.4 0 1 4.8 0.9 F4F2EA 10
+    quad 5.9 7.35 -2.45 5.9 7.35 -1.47 5 7.8 -1.47 5 7.8 -2.45 2A8A5A
+    quad 5.9 7.35 -1.47 5.9 7.35 -0.49 5 7.8 -0.49 5 7.8 -1.47 F4F2EA
+    quad 5.9 7.35 -0.49 5.9 7.35 0.49 5 7.8 0.49 5 7.8 -0.49 2A8A5A
+    quad 5.9 7.35 0.49 5.9 7.35 1.47 5 7.8 1.47 5 7.8 0.49 F4F2EA
+    quad 5.9 7.35 1.47 5.9 7.35 2.45 5 7.8 2.45 5 7.8 1.47 2A8A5A
+    repeat 3 0 0 1.8
+    blob 5.7 5 -1.8 0.22 0.22 0.3 3E8A34 0.7
+    gable -0.5 7.8 0 5.95 2.45 2 0 B A:0.78
+    casements 3.6 4.5 2.5 -1 0 7.6 2.2 3 1 1 1.4 F4F2EA lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 2.2 2 1 0.9 1.3 8A8880 lit 0.3
+
+shape GT_SHOPHOUSE
+    # George Town: a pastel shop house with a band of flowered tiles, three tall louvred windows with fanlights, a tiled roof with a little raised jack roof.
+    box -0.5 4.2 0 5.5 4.2 2.5 A
+    casements 5 5 -2.35 0 1 4.7 2.3 3 1 0.62 2 F4F0E4 shutters 2A6A68 sill F4F0E4 lit 0.35
+    tri 5.03 7.3 -2.07 5.03 7.3 -1.07 5.03 7.8 -1.57 E8F0E8 lit
+    tri 5.03 7.3 -0.5 5.03 7.3 0.5 5.03 7.8 0 E8F0E8 lit
+    tri 5.03 7.3 1.07 5.03 7.3 2.07 5.03 7.8 1.57 E8F0E8 lit
+    box 5.04 4.55 -2.2 0.03 0.17 0.17 2E8A7A
+    box 5.04 4.55 -1.8 0.03 0.17 0.17 E8B838
+    box 5.04 4.55 -1.4 0.03 0.17 0.17 2E8A7A
+    box 5.04 4.55 -1 0.03 0.17 0.17 E8B838
+    box 5.04 4.55 -0.6 0.03 0.17 0.17 2E8A7A
+    box 5.04 4.55 -0.2 0.03 0.17 0.17 E8B838
+    box 5.04 4.55 0.2 0.03 0.17 0.17 2E8A7A
+    box 5.04 4.55 0.6 0.03 0.17 0.17 E8B838
+    box 5.04 4.55 1 0.03 0.17 0.17 2E8A7A
+    box 5.04 4.55 1.4 0.03 0.17 0.17 E8B838
+    box 5.04 4.55 1.8 0.03 0.17 0.17 2E8A7A
+    box 5.04 4.55 2.2 0.03 0.17 0.17 E8B838
+    box 5.12 6.45 -2.4 0.12 2.2 0.09 F4F0E4
+    box 5.12 6.45 2.4 0.12 2.2 0.09 F4F0E4
+    box 5.3 8.3 0 0.35 0.12 2.5 F4F0E4
+    quad 5.9 8.45 -2.5 5.9 8.45 2.5 -0.5 11 2.5 -0.5 11 -2.5 B
+    quad -6 8.45 2.5 -6 8.45 -2.5 -0.5 11 -2.5 -0.5 11 2.5 B
+    tri 5 8.4 -2.46 -6 8.4 -2.46 -0.5 11 -2.46 A
+    tri 5 8.4 2.46 -6 8.4 2.46 -0.5 11 2.46 A
+    box -0.5 11.15 0 1.2 0.3 1.8 F4F0E4
+    gable -0.5 11.45 0 1.4 1.9 0.5 0 B A
+    casements 3.6 4.8 2.5 -1 0 7.6 2.4 2 1 0.8 1.3 2A6A68 lit 0.3
+    casements -4 4.8 -2.5 1 0 7.6 2.4 2 1 0.8 1.3 2A6A68 lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 2.8 2 1 0.9 1.3 8A8880 lit 0.3
+
+shape GT_PEDIMENT_HOUSE
+    # George Town: a Straits eclectic front with white plaster pilasters, arched windows with coloured fanlights and a moulded pediment with a round vent.
+    box -0.5 4.6 0 5.5 4.6 2.5 A
+    box 5.12 6.6 -2.35 0.12 2.2 0.11 F4F0E4
+    box 5.12 6.6 -0.78 0.12 2.2 0.11 F4F0E4
+    box 5.12 6.6 0.78 0.12 2.2 0.11 F4F0E4
+    box 5.12 6.6 2.35 0.12 2.2 0.11 F4F0E4
+    box 5.03 5.8 -1.56 0.02 0.9 0.48 B:0.6
+    repeat 4 0 0.45 0
+    box 5.06 5.1 -1.56 0.02 0.04 0.45 F4F0E4
+    tri 5.05 6.75 -1.56 5.05 6.75 -1.06 5.05 7.183 -1.31 D84848 lit
+    tri 5.05 6.75 -1.56 5.05 7.183 -1.31 5.05 7.183 -1.81 E8C040 lit
+    tri 5.05 6.75 -1.56 5.05 7.183 -1.81 5.05 6.75 -2.06 3890C0 lit
+    box 5.03 5.8 0 0.02 0.9 0.48 B:0.6
+    repeat 4 0 0.45 0
+    box 5.06 5.1 0 0.02 0.04 0.45 F4F0E4
+    tri 5.05 6.75 0 5.05 6.75 0.5 5.05 7.183 0.25 D84848 lit
+    tri 5.05 6.75 0 5.05 7.183 0.25 5.05 7.183 -0.25 E8C040 lit
+    tri 5.05 6.75 0 5.05 7.183 -0.25 5.05 6.75 -0.5 3890C0 lit
+    box 5.03 5.8 1.56 0.02 0.9 0.48 B:0.6
+    repeat 4 0 0.45 0
+    box 5.06 5.1 1.56 0.02 0.04 0.45 F4F0E4
+    tri 5.05 6.75 1.56 5.05 6.75 2.06 5.05 7.183 1.81 D84848 lit
+    tri 5.05 6.75 1.56 5.05 7.183 1.81 5.05 7.183 1.31 E8C040 lit
+    tri 5.05 6.75 1.56 5.05 7.183 1.31 5.05 6.75 1.06 3890C0 lit
+    box 5.25 4.4 0 0.3 0.13 2.5 F4F0E4
+    box 5.3 8.85 0 0.38 0.14 2.5 F4F0E4
+    box 5 9.5 0 0.14 0.5 2.45 A
+    tri 5.16 10 -1.7 5.16 10 1.7 5.16 11.3 0 A
+    tube 5.2 10 -1.75 5.2 11.35 0 0.09 4 F4F0E4
+    tube 5.2 11.35 0 5.2 10 1.75 0.09 4 F4F0E4
+    cyl 5 10.3 0 0.01 0.01 0.01 4 A
+    box 5.19 10.45 0 0.03 0.22 0.22 3A4A50
+    spire 5 10 -2.3 0.18 0.8 5 F4F0E4
+    spire 5 10 2.3 0.18 0.8 5 F4F0E4
+    gable -0.8 9.2 0 5.6 2.45 2 0 B A
+    casements 3.6 4.8 2.5 -1 0 7.6 3.4 2 2 0.8 1.2 F4F0E4 lit 0.3
+    casements -4 4.8 -2.5 1 0 7.6 3.4 2 2 0.8 1.2 F4F0E4 lit 0.3
+    casements -6 4.4 2.1 0 -1 4.2 3.6 2 1 0.9 1.3 8A8880 lit 0.3
+
+shape BNE_VERANDA_SHOP
+    # Brisbane: a two storey timber corner house with a deep verandah on posts over the pavement, iron lace, french doors and a corrugated iron roof.
+    box -0.5 4.1 0 5.5 4.1 5 A
+    casements 5 4.55 -4.7 0 1 9.4 2.5 4 1 1.2 2.4 F4F4EE shutters 3A6A50 lit 0.5 bar
+    box 5.75 4.3 0 0.75 0.11 5 8A7058
+    box 6.45 5.76 -4.9 0.05 1.35 0.05 F4F4EE
+    box 6.45 5.76 -2.45 0.05 1.35 0.05 F4F4EE
+    box 6.45 5.76 0 0.05 1.35 0.05 F4F4EE
+    box 6.45 5.76 2.45 0.05 1.35 0.05 F4F4EE
+    box 6.45 5.76 4.9 0.05 1.35 0.05 F4F4EE
+    railing 6.45 4.41 -4.9 0 1 9.8 1 F4F4EE 21
+    box 6.45 7.01 0 0.02 0.16 4.9 F4F4EE
+    tri 6.45 6.86 -4.9 6.45 6.86 -4.35 6.45 6.31 -4.9 F4F4EE
+    tri 6.45 6.86 -2.45 6.45 6.31 -2.45 6.45 6.86 -3 F4F4EE
+    tri 6.45 6.86 -2.45 6.45 6.86 -1.9 6.45 6.31 -2.45 F4F4EE
+    tri 6.45 6.86 0 6.45 6.31 0 6.45 6.86 -0.55 F4F4EE
+    tri 6.45 6.86 0 6.45 6.86 0.55 6.45 6.31 0 F4F4EE
+    tri 6.45 6.86 2.45 6.45 6.31 2.45 6.45 6.86 1.9 F4F4EE
+    tri 6.45 6.86 2.45 6.45 6.86 3 6.45 6.31 2.45 F4F4EE
+    tri 6.45 6.86 4.9 6.45 6.31 4.9 6.45 6.86 4.35 F4F4EE
+    quad 6.8 6.95 -5 6.8 6.95 5 5 8 5 5 8 -5 B
+    box 5.05 8.45 0 0.1 0.3 5 A
+    tri 5.16 8.75 -1.6 5.16 8.75 1.6 5.16 9.7 0 F4F4EE
+    hip -0.6 8.2 0 5.4 4.9 2.4 0 B
+    box -1.5 10.6 -2.5 0.3 0.5 0.3 A85A40
+    box -1.5 10.6 2.5 0.3 0.5 0.3 A85A40
+    casements 3.6 4.6 5 -1 0 7.6 3 3 1 1 1.7 F4F4EE lit 0.35
+    casements -4 4.6 -5 1 0 7.6 3 3 1 1 1.7 F4F4EE lit 0.35
+    casements -6 4.4 4.6 0 -1 9.2 3 3 1 0.9 1.3 8A8880 lit 0.3
+
+shape BNE_STILT_HOUSE
+    # Brisbane: a timber Queenslander high on stumps with lattice between them, a verandah all along the front, front stairs and a broad iron roof.
+    repeat 4 0 0 2.4
+    box -3.4 1.25 -3.6 0.13 1.25 0.13 6A5444
+    repeat 4 0 0 2.4
+    box -0.4 1.25 -3.6 0.13 1.25 0.13 6A5444
+    repeat 4 0 0 2.4
+    box 2.4 1.25 -3.6 0.13 1.25 0.13 6A5444
+    repeat 12 0.5 0 0
+    box -3.4 1.1 -3.75 0.04 1 0.02 D8D4C8
+    repeat 12 0.5 0 0
+    box -3.4 1.1 3.75 0.04 1 0.02 D8D4C8
+    box -0.6 2.6 0 3.5 0.13 4 8A7058
+    box -1.2 4.4 0 2.6 1.7 3.8 A
+    casements 1.4 2.9 -3.5 0 1 7 2.4 3 1 1 2.1 F4F4EE lit 0.5 bar
+    casements 1.4 3.1 3.8 -1 0 5 2 2 1 0.9 1.4 F4F4EE lit 0.3
+    casements -3.6 3.1 -3.8 1 0 5 2 2 1 0.9 1.4 F4F4EE lit 0.3
+    box 2.8 4 -3.9 0.07 1.35 0.07 F4F4EE
+    box 2.8 4 -1.3 0.07 1.35 0.07 F4F4EE
+    box 2.8 4 1.3 0.07 1.35 0.07 F4F4EE
+    box 2.8 4 3.9 0.07 1.35 0.07 F4F4EE
+    railing 2.82 2.72 -3.9 0 1 2.9 0.95 F4F4EE 9
+    railing 2.82 2.72 1 0 1 2.9 0.95 F4F4EE 9
+    quad 3.5 5.15 -4.3 3.5 5.15 4.3 1.4 6.05 4.3 1.4 6.05 -4.3 B:0.85
+    hip -1.2 6.05 0 2.9 4.1 2.6 0.25 B
+    box 3.05 2.45 0 0.2 0.07 0.8 A:0.75
+    box 3.37 2.14 0 0.2 0.07 0.8 A:0.75
+    box 3.69 1.83 0 0.2 0.07 0.8 A:0.75
+    box 4.01 1.52 0 0.2 0.07 0.8 A:0.75
+    box 4.33 1.21 0 0.2 0.07 0.8 A:0.75
+    box 4.65 0.9 0 0.2 0.07 0.8 A:0.75
+    box 4.97 0.59 0 0.2 0.07 0.8 A:0.75
+    box 5.29 0.28 0 0.2 0.07 0.8 A:0.75
+    tube 2.95 3.6 -0.85 5.3 1.2 -0.85 0.05 4 F4F4EE
+    tube 2.95 3.6 0.85 5.3 1.2 0.85 0.05 4 F4F4EE
+
+shape PER_FEDERATION_SHOP
+    # Perth: a red brick shop row of about 1900 with white rendered bands, arched windows, a tall parapet with a pediment and little finials.
+    box -0.5 4.7 0 5.5 4.7 5 A
+    box 5.03 5.6 -3.6 0.02 0.9 0.55 34485A lit
+    tri 5.04 6.5 -4.35 5.04 7.25 -3.6 5.04 6.5 -2.85 F0EADC
+    tri 5.06 6.5 -4.1 5.06 7 -3.6 5.06 6.5 -3.1 34485A
+    box 5.12 4.68 -3.6 0.14 0.1 0.72 F0EADC
+    box 5.03 5.6 -1.2 0.02 0.9 0.55 34485A lit
+    tri 5.04 6.5 -1.95 5.04 7.25 -1.2 5.04 6.5 -0.45 F0EADC
+    tri 5.06 6.5 -1.7 5.06 7 -1.2 5.06 6.5 -0.7 34485A
+    box 5.12 4.68 -1.2 0.14 0.1 0.72 F0EADC
+    box 5.03 5.6 1.2 0.02 0.9 0.55 34485A lit
+    tri 5.04 6.5 0.45 5.04 7.25 1.2 5.04 6.5 1.95 F0EADC
+    tri 5.06 6.5 0.7 5.06 7 1.2 5.06 6.5 1.7 34485A
+    box 5.12 4.68 1.2 0.14 0.1 0.72 F0EADC
+    box 5.03 5.6 3.6 0.02 0.9 0.55 34485A lit
+    tri 5.04 6.5 2.85 5.04 7.25 3.6 5.04 6.5 4.35 F0EADC
+    tri 5.06 6.5 3.1 5.06 7 3.6 5.06 6.5 4.1 34485A
+    box 5.12 4.68 3.6 0.14 0.1 0.72 F0EADC
+    box 5.15 4.3 0 0.17 0.13 5 F0EADC
+    box 5.15 7.6 0 0.17 0.13 5 F0EADC
+    box 5.15 8.6 0 0.17 0.13 5 F0EADC
+    box 5.15 9.8 -4.82 0.2 0.75 0.16 F0EADC
+    spire 5.15 10.55 -4.82 0.2 0.4 4 F0EADC
+    box 5.15 9.8 -2.4 0.2 0.75 0.16 F0EADC
+    spire 5.15 10.55 -2.4 0.2 0.4 4 F0EADC
+    box 5.15 9.8 0 0.2 0.75 0.16 F0EADC
+    spire 5.15 10.55 0 0.2 0.4 4 F0EADC
+    box 5.15 9.8 2.4 0.2 0.75 0.16 F0EADC
+    spire 5.15 10.55 2.4 0.2 0.4 4 F0EADC
+    box 5.15 9.8 4.82 0.2 0.75 0.16 F0EADC
+    spire 5.15 10.55 4.82 0.2 0.4 4 F0EADC
+    box 5 9.65 0 0.14 0.5 5 A
+    tri 5.18 10.1 -1.9 5.18 10.1 1.9 5.18 11.6 0 F0EADC
+    tri 5.2 10.2 -1.2 5.2 10.2 1.2 5.2 11.15 0 A
+    gable -0.8 9.4 0 5.4 4.95 1.6 0 B A
+    casements 3.6 4.6 5 -1 0 7.6 3.6 2 1 1 1.8 F0EADC lit 0.3
+    casements -4 4.6 -5 1 0 7.6 3.6 2 1 1 1.8 F0EADC lit 0.3
+    casements -6 4.4 4.6 0 -1 9.2 4 2 1 0.9 1.3 8A8880 lit 0.3
+
+shape PER_BUNGALOW
+    # Perth: a red brick bungalow with a high terracotta hip roof, a front gable over the bay, tall chimneys and a verandah.
+    box -0.8 1.9 0 3.2 1.9 4.6 A
+    hip -0.8 3.8 0 3.35 4.75 2.6 0 B
+    quad 4.4 2.7 -4.8 4.4 2.7 4.8 2.4 3.55 4.8 2.4 3.55 -4.8 B:0.85
+    box 4.25 1.38 -4.6 0.08 1.36 0.08 F0EADC
+    box 4.25 1.38 -1.55 0.08 1.36 0.08 F0EADC
+    box 4.25 1.38 1.55 0.08 1.36 0.08 F0EADC
+    box 4.25 1.38 4.6 0.08 1.36 0.08 F0EADC
+    box 3.4 0.1 0 1 0.1 4.8 9A9082
+    casements 2.4 0.8 -4.2 0 1 3 1.9 2 1 0.8 1.5 F0EADC lit 0.4 bar
+    casements 2.4 0.8 1.2 0 1 3 1.9 2 1 0.8 1.5 F0EADC lit 0.4 bar
+    box 2.42 1.15 0 0.03 1.15 0.55 5A3428
+    casements 1.8 0.9 4.6 -1 0 5.4 2 2 1 0.9 1.4 F0EADC lit 0.3 bar
+    casements -3.6 0.9 -4.6 1 0 5.4 2 2 1 0.9 1.4 F0EADC lit 0.3 bar
+    box 2.9 1.5 -2.8 0.6 1.5 1.4 A
+    casements 3.5 0.8 -4 0 1 2.4 1.9 3 1 0.65 1.5 F0EADC lit 0.6 bar
+    tri 3.55 3 -4.3 3.55 3 -1.3 3.55 4.9 -2.8 F0EADC
+    quad 3.75 2.95 -4.45 3.75 5 -2.8 0 5 -2.8 0 2.95 -4.45 B
+    quad 3.75 5 -2.8 3.75 2.95 -1.15 0 2.95 -1.15 0 5 -2.8 B
+    box -1.6 5.6 -1 0.3 1.2 0.3 A:0.85
+    box -1.6 6.85 -1 0.4 0.09 0.4 F0EADC
+    box -1.6 5.6 2.8 0.3 1.2 0.3 A:0.85
+    box -1.6 6.85 2.8 0.4 0.09 0.4 F0EADC
+
+shape ADL_BLUESTONE_COTTAGE
+    # Adelaide: a cottage of dark bluestone with red brick corners, a curved verandah roof with iron lace and two chimneys.
+    box -0.8 1.9 0 3.2 1.9 4.6 A
+    hip -0.8 3.8 0 3.35 4.75 2 0 B
+    quad 4.4 2.7 -4.8 4.4 2.7 4.8 2.4 3.55 4.8 2.4 3.55 -4.8 B:0.9
+    box 4.25 1.38 -4.6 0.08 1.36 0.08 F0EADC
+    box 4.25 1.38 -1.55 0.08 1.36 0.08 F0EADC
+    box 4.25 1.38 1.55 0.08 1.36 0.08 F0EADC
+    box 4.25 1.38 4.6 0.08 1.36 0.08 F0EADC
+    box 3.4 0.1 0 1 0.1 4.8 9A9082
+    casements 2.4 0.8 -4.2 0 1 3 1.9 2 1 0.8 1.5 F0EADC lit 0.4 bar
+    casements 2.4 0.8 1.2 0 1 3 1.9 2 1 0.8 1.5 F0EADC lit 0.4 bar
+    box 2.42 1.15 0 0.03 1.15 0.55 5A3428
+    casements 1.8 0.9 4.6 -1 0 5.4 2 2 1 0.9 1.4 F0EADC lit 0.3 bar
+    casements -3.6 0.9 -4.6 1 0 5.4 2 2 1 0.9 1.4 F0EADC lit 0.3 bar
+    box 2.4 1.9 -4.591 0.14 1.9 0.14 A85A42
+    box -4 1.9 -4.591 0.14 1.9 0.14 A85A42
+    box 2.4 1.9 4.591 0.14 1.9 0.14 A85A42
+    box -4 1.9 4.591 0.14 1.9 0.14 A85A42
+    tri 4.27 2.68 -4.2 4.27 2.25 -4.2 4.27 2.68 -3.85 F4F4EE
+    tri 4.27 2.68 -4.2 4.27 2.68 -4.55 4.27 2.25 -4.2 F4F4EE
+    tri 4.27 2.68 -3 4.27 2.25 -3 4.27 2.68 -2.65 F4F4EE
+    tri 4.27 2.68 -3 4.27 2.68 -3.35 4.27 2.25 -3 F4F4EE
+    tri 4.27 2.68 -1.55 4.27 2.25 -1.55 4.27 2.68 -1.2 F4F4EE
+    tri 4.27 2.68 -1.55 4.27 2.68 -1.9 4.27 2.25 -1.55 F4F4EE
+    tri 4.27 2.68 -0.35 4.27 2.25 -0.35 4.27 2.68 0 F4F4EE
+    tri 4.27 2.68 -0.35 4.27 2.68 -0.7 4.27 2.25 -0.35 F4F4EE
+    tri 4.27 2.68 0.35 4.27 2.25 0.35 4.27 2.68 0.7 F4F4EE
+    tri 4.27 2.68 0.35 4.27 2.68 0 4.27 2.25 0.35 F4F4EE
+    tri 4.27 2.68 1.55 4.27 2.25 1.55 4.27 2.68 1.9 F4F4EE
+    tri 4.27 2.68 1.55 4.27 2.68 1.2 4.27 2.25 1.55 F4F4EE
+    tri 4.27 2.68 3 4.27 2.25 3 4.27 2.68 3.35 F4F4EE
+    tri 4.27 2.68 3 4.27 2.68 2.65 4.27 2.25 3 F4F4EE
+    tri 4.27 2.68 4.2 4.27 2.25 4.2 4.27 2.68 4.55 F4F4EE
+    tri 4.27 2.68 4.2 4.27 2.68 3.85 4.27 2.25 4.2 F4F4EE
+    box 4.27 2.66 0 0.03 0.09 4.6 F4F4EE
+    box -0.8 5.3 -3 0.35 1.1 0.35 A85A42
+    box -0.8 6.45 -3 0.45 0.09 0.45 E8DCC4
+    box -0.8 5.3 3 0.35 1.1 0.35 A85A42
+    box -0.8 6.45 3 0.45 0.09 0.45 E8DCC4
+
+shape ADL_BLUESTONE_TERRACE
+    # Adelaide: a two storey bluestone terrace with cream stone quoins and window surrounds, a full balcony of white iron lace under an iron roof.
+    box -0.5 4.2 0 5.5 4.2 5 A
+    casements 5 4.55 -4.7 0 1 9.4 2.5 4 1 1.1 2.3 E8DCC4 head E8DCC4 lit 0.45 bar
+    box 5.6 4.3 0 0.6 0.11 5 6A6E72
+    box 6.15 5.76 -4.9 0.05 1.35 0.05 F4F4EE
+    box 6.15 5.76 -2.45 0.05 1.35 0.05 F4F4EE
+    box 6.15 5.76 0 0.05 1.35 0.05 F4F4EE
+    box 6.15 5.76 2.45 0.05 1.35 0.05 F4F4EE
+    box 6.15 5.76 4.9 0.05 1.35 0.05 F4F4EE
+    railing 6.15 4.41 -4.9 0 1 9.8 1 F4F4EE 21
+    box 6.15 7.01 0 0.02 0.16 4.9 F4F4EE
+    tri 6.15 6.86 -4.9 6.15 6.86 -4.35 6.15 6.31 -4.9 F4F4EE
+    tri 6.15 6.86 -2.45 6.15 6.31 -2.45 6.15 6.86 -3 F4F4EE
+    tri 6.15 6.86 -2.45 6.15 6.86 -1.9 6.15 6.31 -2.45 F4F4EE
+    tri 6.15 6.86 0 6.15 6.31 0 6.15 6.86 -0.55 F4F4EE
+    tri 6.15 6.86 0 6.15 6.86 0.55 6.15 6.31 0 F4F4EE
+    tri 6.15 6.86 2.45 6.15 6.31 2.45 6.15 6.86 1.9 F4F4EE
+    tri 6.15 6.86 2.45 6.15 6.86 3 6.15 6.31 2.45 F4F4EE
+    tri 6.15 6.86 4.9 6.15 6.31 4.9 6.15 6.86 4.35 F4F4EE
+    quad 6.45 6.9 -5 6.45 6.9 5 5 7.85 5 5 7.85 -5 B:0.85
+    box 5.15 8.4 0 0.2 0.16 5 E8DCC4
+    box 5 8.85 0 0.12 0.32 5 A
+    box 5.1 9.35 -4.8 0.2 0.2 0.2 E8DCC4
+    box 5.1 9.35 -1.6 0.2 0.2 0.2 E8DCC4
+    box 5.1 9.35 1.6 0.2 0.2 0.2 E8DCC4
+    box 5.1 9.35 4.8 0.2 0.2 0.2 E8DCC4
+    box 5.04 4.75 -4.82 0.03 0.22 0.12 E8DCC4
+    box 5.04 5.4 -4.82 0.03 0.22 0.17 E8DCC4
+    box 5.04 6.05 -4.82 0.03 0.22 0.12 E8DCC4
+    box 5.04 6.7 -4.82 0.03 0.22 0.17 E8DCC4
+    box 5.04 7.35 -4.82 0.03 0.22 0.12 E8DCC4
+    box 5.04 8 -4.82 0.03 0.22 0.17 E8DCC4
+    box 5.04 4.75 4.82 0.03 0.22 0.12 E8DCC4
+    box 5.04 5.4 4.82 0.03 0.22 0.17 E8DCC4
+    box 5.04 6.05 4.82 0.03 0.22 0.12 E8DCC4
+    box 5.04 6.7 4.82 0.03 0.22 0.17 E8DCC4
+    box 5.04 7.35 4.82 0.03 0.22 0.12 E8DCC4
+    box 5.04 8 4.82 0.03 0.22 0.17 E8DCC4
+    gable -0.8 8.4 0 5.4 4.95 2.2 0 B A
+    box -1.5 10.6 -3 0.3 0.6 0.3 A85A42
+    box -1.5 10.6 0 0.3 0.6 0.3 A85A42
+    box -1.5 10.6 3 0.3 0.6 0.3 A85A42
+    casements 3.6 4.6 5 -1 0 7.6 3.2 3 1 1 1.7 E8DCC4 lit 0.3
+    casements -4 4.6 -5 1 0 7.6 3.2 3 1 1 1.7 E8DCC4 lit 0.3
+    casements -6 4.4 4.6 0 -1 9.2 3.2 3 1 0.9 1.3 8A8880 lit 0.3
+
+shape PER_BLACK_SWANS
+    # Perth: black swans with red bills on the still edge of the river, reeds beside them.
+    box 0 0.02 0 3 0.02 4 3A6A78 water
+    animal swan -1 0.02 -2 80 swim scale 1.3 coat 1C1A1C
+    animal swan 0.6 0.02 0.3 100 swim scale 1.2 coat 1C1A1C
+    animal swan -0.2 0.02 2.4 60 swim scale 1.1 coat 1C1A1C
+    tube -2.8 0 -3.5 -2.6 0.9 -3.4 0.04 3 7A8A40
+    tube -2.8 0 -2.6 -2.6 0.9 -2.5 0.04 3 7A8A40
+    tube -2.8 0 -1.7 -2.6 0.9 -1.6 0.04 3 7A8A40
+    tube -2.8 0 -0.8 -2.6 0.9 -0.7 0.04 3 7A8A40
+    tube -2.8 0 0.1 -2.6 0.9 0.2 0.04 3 7A8A40
+    tube -2.8 0 1 -2.6 0.9 1.1 0.04 3 7A8A40
+    tube -2.8 0 1.9 -2.6 0.9 2 0.04 3 7A8A40
+    tube -2.8 0 2.8 -2.6 0.9 2.9 0.04 3 7A8A40
+
+shape HIJ_STREETCAR
+    home place:HIROSHIMA
+    drives 8 city truck pace 0.6
+    # Hiroshima: a tram car of the city, cream over deep green with a band, on the rails of the avenue.
+    vehicle
+    coach 1.15 12 3.2 0 0.34 2E6A4A F0E8CC F0E8CC
+    mirrorx
+    box 1.17 1.5 0 0.01 0.14 5.8 F0E8CC
+    box 0 3.4 1 0.6 0.14 1.4 4A4A50
+    tube 0 3.5 0.4 0 4.5 1.4 0.04 3 3A3A40
+    tube 0 4.5 1.4 0 5 0.8 0.04 3 3A3A40

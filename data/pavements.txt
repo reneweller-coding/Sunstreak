@@ -175,3 +175,22 @@ BRICK    | place:ANTANANARIVO | 9A6A50 7A4E3A | size=0.4
 SETTS    | place:DAMASCUS | B0A288 7A6C58 | size=0.3
 SLABS    | place:AMMAN | DCD4C0 B4AA94 | size=0.6
 TILES    | place:MUSCAT | E8E0D0 B8A890 | kerb=F2F2EC,C8102E | size=0.5
+
+
+
+
+
+
+
+
+# Capitals L
+SLABS    | place:NAGOYA      | B4B0A8 8C8880 | size=0.6
+BRICK    | place:FUKUOKA     | A8705A 80503E | size=0.3
+HEX      | place:SENDAI      | B8B0A0 948C7C | size=0.4
+SETTS    | place:HIROSHIMA   | ACA89E 888278 | size=0.3
+CONCRETE | place:CEBU        | C0B8A4 9A9280 | size=1.2
+TILES    | place:SURABAYA    | C87858 98503C | size=0.4
+TERRAZZO | place:GEORGE_TOWN | B8705A E0C8B0 | size=0.6
+SLABS    | place:BRISBANE    | C8B8A0 A09078 | size=0.8
+BRICK    | place:PERTH       | B86A4A 8A4A34 | size=0.3
+SLABS    | place:ADELAIDE    | A8A4A0 807C78 | size=0.7
