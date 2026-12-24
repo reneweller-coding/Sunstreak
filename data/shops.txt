@@ -282,3 +282,8 @@ look | fleet:EASTERN | lang=ru signs=PAINTED,LIGHTBOX,ENAMEL colours=1C58A0/F8F6
 look | country:UKRAINE | lang=uk signs=PAINTED,LIGHTBOX,ENAMEL colours=1C58A0/F8E890,F0C828/1C3C8C,2A7050/F4F0E0,F0ECE0/1C2C5C awning=0.25 door=GLASS,WOOD goods=0.5 cross=1
 look | country:ESTONIA, country:LATVIA, country:LITHUANIA, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN, country:TURKMENISTAN | lang=en signs=PAINTED,GILT colours=2A4A6A/F0EAD8,7A2A22/F0E6CC,2E4A38/EDE4C8 awning=0.25 door=WOOD,GLASS goods=0.4 cross=0.5
 look | country:MONGOLIA, country:KAZAKHSTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:UZBEKISTAN | lang=ru signs=PAINTED,LIGHTBOX,BANNER colours=1C78B8/F8F6EC,C83028/F8F4E8,2A8A58/F4F0E0 awning=0.3 door=GATE,GLASS goods=0.55 extra=CARPETS,SACKS,FRUIT cross=0.5
+# N3: Havana to Melbourne
+look | place:HAVANA | lang=es signs=WALL*2,PAINTED*2 colours=F4ECD8/1E5A7A,3A8A8A/F8F0DC,B8503C/F8F0DC,E8C070/5A2418 awning=0.15 shade=PLAIN door=WOOD*2,GATE shutter=0.3 goods=0.35 extra=FRUIT,HOUSEHOLD
+look | place:NEW ORLEANS | lang=usen signs=PAINTED*2,GILT,NEON colours=1E3A2E/E8D8A8,5A1A20/F0E0B0,1A1A20/E8C060,F4ECD8/2A4A38 awning=0.05 shade=PLAIN door=WOOD*2,GLASS shutter=0.05 blade=0.4 goods=0.25 extra=PLANTS,SOUVENIRS
+look | place:MONTREAL | lang=fr signs=PAINTED*2,GILT,NEON colours=24543C/EDE4C8,781E28/EFE6D0,1C2C5A/EDE4C8,2A2A30/F0C040 awning=0.4 shade=STRIPE,PLAIN door=GLASS,WOOD shutter=0.02 goods=0.3 extra=PLANTS
+look | place:QUITO, place:CUSCO | lang=es signs=PAINTED*2,GILT colours=F6F2E8/1E3E78,1E3E78/F6F2E8,5A3420/F0E0B0 awning=0.05 shade=PLAIN door=WOOD*3 shutter=0.15 blade=0.3 goods=0.35 extra=SOUVENIRS,SCARVES

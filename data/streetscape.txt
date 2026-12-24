@@ -41,6 +41,12 @@ lamp | country:PHILIPPINES, country:VIETNAM, country:INDONESIA, country:MALAYSIA
 lamp | place:NEW YORK | LAMP_CROOK_NY | reach=1.6
 lamp | place:PARIS | LAMP_CANDELABRA | reach=0
 lamp | place:BEIJING, place:SHANGHAI, place:CHONGQING | LAMP_LOTUS | reach=0
+# N3: Havana to Melbourne
+lamp | place:HAVANA | LAMP_CANDELABRA | reach=0
+lamp | place:NEW ORLEANS | LAMP_BRITISH | reach=0
+lamp | place:MONTREAL | LAMP_CROOK_NY | reach=1.6
+lamp | place:CUSCO | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MELBOURNE | LAMP_GLOBES | reach=0
 
 # ---- Cables -----------------------------------------------------------------------------------------------------------
 wires | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | tangle
@@ -52,6 +58,11 @@ wires | place:BANGKOK, place:MUMBAI, place:DELHI, place:KATHMANDU VALLEY, place:
 wires | place:SAN FRANCISCO, place:TORONTO, place:PHILADELPHIA, place:MEXICO CITY | loose tram
 wires | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:HELSINKI, place:COLOGNE, place:MOSCOW, place:KYIV, place:ISTANBUL, place:ALEXANDRIA | tram
 wires | place:HONG KONG | tidy tram
+# N3: Havana to Melbourne
+wires | place:HAVANA | tangle
+wires | place:NEW ORLEANS, place:MELBOURNE | tram
+wires | place:MONTREAL, place:DAKAR | loose
+wires | place:CUSCO, place:CAPE TOWN | none
 
 # ---- Street trees -----------------------------------------------------------------------------------------------------
 tree | fleet:EUROPE | LINDEN*3 PLANE MAPLE
@@ -78,6 +89,14 @@ tree | place:LOS ANGELES, place:MIAMI BEACH, place:DUBAI, place:DOHA | PALM
 tree | place:BUENOS AIRES, country:SOUTH AFRICA | JACARANDA*4 PLANE
 tree | place:BANGKOK | BANYAN NEEM PALM
 tree | place:MUMBAI | BANYAN NEEM*2 PALM
+# N3: Havana to Melbourne
+tree | place:HAVANA, place:CAPE TOWN | PALM
+tree | place:NEW ORLEANS | LINDEN
+tree | place:MONTREAL | MAPLE
+tree | place:BOGOTA, place:QUITO, place:CUSCO | none
+tree | place:NAIROBI | JACARANDA*4 PALM
+tree | place:DAKAR | PALM NEEM
+tree | place:MELBOURNE | PLANE
 
 # ---- Pavement furniture -----------------------------------------------------------------------------------------------
 furniture | all | BENCH_WOOD BIN_IRON ELECTRIC_CABINET PLANTER_FLOWERS
