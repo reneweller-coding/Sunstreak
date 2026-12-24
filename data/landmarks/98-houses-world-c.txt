@@ -1,0 +1,461 @@
+# World cities C: the town houses of Africa and the Orient. Lots of 2 (10 m along z), +x to the road, flat up to 4.2 m.
+
+# ---- Addis Ababa -----------------------------------------------------------------------------------------------------
+
+shape WC_ADDIS_VERANDA
+    # An old house of the Piazza: a wooden gallery with fretwork all along the upper floor, a tin roof whose steep
+    # gable faces the street.
+    box 0 3.6 0 5 3.6 5 A
+    box 5.6 4.3 0 0.6 0.08 4.9 6A4A30
+    repeat 6 0 0 1.9
+    box 6.1 5.6 -4.75 0.07 1.25 0.07 E8E4D8
+    railing 6.15 4.38 -4.8 0 1 9.6 0.95 E8E4D8 30
+    repeat 30 0 0 0.33
+    tri 6.2 6.85 -4.95 6.2 6.85 -4.65 6.2 6.55 -4.8 E8E4D8
+    casements 5.02 4.5 -4.6 0 1 9.2 2.2 4 1 1.0 1.9 E8E4D8 shutters 2E6A58 lit 0.4
+    quad 5 7.35 -5 5 7.35 5 6.4 6.85 5 6.4 6.85 -5 B
+    tri 5 7.2 -4 5 7.2 4 5 10.6 0 A
+    quad 5.6 7.1 -4.7 5.6 7.1 0 5.6 10.9 0 5.6 10.9 0 B
+    quad -5.3 7.2 -4.8 5.6 7.2 -4.8 5.6 10.9 0 -5.3 10.9 0 B
+    quad -5.3 10.9 0 5.6 10.9 0 5.6 7.2 4.8 -5.3 7.2 4.8 B
+    tri -5 7.2 4 -5 7.2 -4 -5 10.6 0 A
+    repeat 14 0.75 0 0
+    tube -5.1 7.27 -4.8 -5.1 10.97 0 0.04 3 B:0.75
+    tube 5.65 7.15 -4.85 5.65 11 0 0.09 4 E8E4D8
+    tube 5.65 7.15 4.85 5.65 11 0 0.09 4 E8E4D8
+    cyl 5.65 10.9 0 0.07 0.02 0.9 5 E8E4D8
+    casements 5.02 7.7 -0.6 0 1 1.2 1.4 1 1 0.8 1.1 E8E4D8 lit 0.3
+
+shape WC_ADDIS_TINBLOCK
+    # A two-storey house with a low hipped roof of corrugated iron, a railed balcony and painted bands.
+    box 0 3.8 0 5 3.8 5 A
+    box 5.04 4.1 0 0.02 0.18 5 C84830
+    box 5.55 4.4 0 0.55 0.08 5 A:0.85
+    railing 6.05 4.48 -4.95 0 1 9.9 1.0 2E5A48 26
+    casements 5.02 4.6 -4.7 0 1 9.4 2.4 4 1 1.2 1.9 E8E4D8 shutters 2878A0 lit 0.4
+    quad 5 7.3 -5 5 7.3 5 6.2 6.8 5 6.2 6.8 -5 B
+    hip 0 7.6 0 5 4.85 1.7 0.15 B
+    repeat 16 0 0 0.64
+    tube 5.15 7.6 -4.8 1.2 9.0 -4.8 0.035 3 B:0.75
+    casements -5 0.9 5 0 -1 10 6.0 3 2 1.0 1.3 E8E4D8 lit 0.3
+
+shape WC_ADDIS_NEWBLOCK
+    # The new block of the boulevards: floors of coloured glass strips between pale concrete, an offset frame on top.
+    box 0 8.6 0 5 8.6 5 A
+    repeat 4 0 3.2 0
+    box 5.2 4.35 0 0.22 0.14 5 F0EEE8
+    repeat 4 0 3.2 0
+    quad 5.03 4.7 -4.8 5.03 4.7 1.6 5.03 6.9 1.6 5.03 6.9 -4.8 3A8AA0 glass
+    repeat 4 0 3.2 0
+    quad 5.05 4.7 1.9 5.05 4.7 4.8 5.05 6.9 4.8 5.05 6.9 1.9 3E9A58 glass
+    repeat 7 0 0 1.05
+    box 5.1 10.7 -4.75 0.06 6.2 0.05 D8D8D4
+    box 5.7 10.6 1.75 0.7 6.4 0.14 E8A828
+    repeat 4 0 3.2 0
+    box 5.6 4.75 3.35 0.55 0.06 1.45 F0EEE8
+    repeat 4 0 3.2 0
+    railing 6.1 4.8 1.95 0 1 2.8 0.9 5A5E62 8
+    box 5.5 17.35 0 0.55 0.15 5 F0EEE8
+    repeat 4 0 0 3.2
+    box 5.5 18.1 -4.8 0.1 0.65 0.1 F0EEE8
+    box 5.5 18.85 0 0.55 0.1 5 E8A828
+    casements -5 1.2 5 0 -1 10 15 4 5 1.0 1.4 D8D8D4 lit 0.4
+
+# ---- Accra ------------------------------------------------------------------------------------------------------------
+
+shape WC_ACCRA_PAINTED
+    # A painted two-storey house: an upper veranda on posts under a lean tin roof, louvred shutters, a hipped roof.
+    box 0 3.5 0 5 3.5 5 A
+    box 5.04 3.95 0 0.02 0.25 5 F4F0E4
+    box 5.75 4.3 0 0.75 0.09 5 F4F0E4
+    repeat 5 0 0 2.4
+    cyl 6.4 4.35 -4.8 0.09 0.09 2.35 6 F4F0E4
+    railing 6.42 4.4 -4.95 0 1 9.9 0.95 F4F0E4 28
+    casements 5.02 4.4 -4.7 0 1 9.4 2.4 3 1 1.3 2.0 F4F0E4 shutters 2A8A6A lit 0.4 bar
+    quad 5 7.2 -5 5 7.2 5 6.65 6.6 5 6.65 6.6 -5 B
+    repeat 14 0 0 0.75
+    tube 5.05 7.22 -4.87 6.65 6.64 -4.87 0.035 3 B:0.75
+    hip 0 7.0 0 5 4.9 2.3 0.1 B
+    casements -5 1.2 5 0 -1 10 5.4 3 2 1.0 1.3 F4F0E4 lit 0.3
+
+shape WC_ACCRA_JAMES
+    # An old trading house of the shore: stone arches on the upper floor, a parapet with its little gable in the
+    # middle, a tin roof behind.
+    box 0 4.2 0 5 4.2 5 A
+    box 5.05 4.35 0 0.06 0.12 5 F0E8D8
+    repeat 4 0 0 2.4
+    quad 5.02 4.6 -4.4 5.02 4.6 -2.8 5.02 6.6 -2.8 5.02 6.6 -4.4 3A2E28
+    repeat 4 0 0 2.4
+    quad 5.03 6.6 -4.4 5.03 6.6 -2.8 5.03 7.28 -3.16 5.03 7.28 -4.04 3A2E28
+    repeat 5 0 0 2.4
+    box 5.2 5.5 -4.8 0.2 1.15 0.2 F0E8D8
+    repeat 4 0 0 2.4
+    quad 5.06 4.7 -4.25 5.06 4.7 -2.95 5.06 5.6 -2.95 5.06 5.6 -4.25 2A7A9A
+    box 5.2 7.65 0 0.22 0.12 5 F0E8D8
+    box 4.95 8.55 0 0.12 0.45 5 A
+    box 5.0 9.02 0 0.14 0.07 5 F0E8D8
+    tri 5.05 9.05 -2 5.05 9.05 2 5.05 10.5 0 A
+    tube 5.1 9.05 -2 5.1 10.55 0 0.09 4 F0E8D8
+    tube 5.1 9.05 2 5.1 10.55 0 0.09 4 F0E8D8
+    repeat 4 0 0 3.26
+    cyl 5.0 9.05 -4.89 0.11 0.02 0.55 5 F0E8D8
+    hip -0.5 8.4 0 4.4 4.9 2.0 0 B
+    casements -5 1.2 5 0 -1 10 6.6 3 2 1.0 1.4 F0E8D8 lit 0.3
+
+# ---- Kinshasa -----------------------------------------------------------------------------------------------------------
+
+shape WC_KIN_BUNGALOW
+    # The walled plot: a high painted wall with its coping and iron gate, behind it the tin roof of a bungalow and the
+    # dark crown of a mango.
+    box 4.6 1.45 0 0.4 1.45 5 A
+    box 4.6 2.98 0 0.5 0.09 5 B
+    quad 5.02 0 1.0 5.02 0 3.6 5.02 2.5 3.6 5.02 2.5 1.0 2E4A58
+    repeat 9 0 0 0.3
+    box 5.04 3.1 1.1 0.03 0.6 0.03 2A2E32
+    repeat 2 0 0 2.6
+    box 4.75 1.7 1.0 0.27 1.7 0.25 F0ECE0
+    box -1.5 2.4 -0.8 3.2 2.4 3.8 F0E8D0
+    hip -1.5 4.8 -0.8 3.4 3.6 2.3 0.5 B
+    casements 1.72 3.2 -4 0 1 6.4 1.3 3 1 1.2 1.1 3A5A4A lit 0.35
+    cyl 1.6 0 -4.0 0.28 0.2 4.0 6 5A4030
+    blob 1.8 5.6 -2.0 2.45 2.1 2.3 2E6A2A 0.45
+    blob 0.6 6.6 -2.4 2.0 1.6 1.8 3A7A30 0.45
+    blob 2.6 4.6 -1.8 1.5 1.2 1.4 357028 0.45
+
+shape WC_KIN_BRISESOLEIL
+    # A block of the boulevard from the middle of the century: a deep grid of sun breakers over the whole front.
+    box 0 7.4 0 5 7.4 5 A
+    box 5.5 4.35 0 0.55 0.14 5 F0ECE0
+    repeat 3 0 3.2 0
+    box 5.45 7.55 0 0.45 0.09 5 F0ECE0
+    repeat 8 0 0 1.4
+    box 5.45 9.4 -4.9 0.45 5.0 0.07 F0ECE0
+    repeat 3 0 3.2 0
+    quad 5.02 5.0 -4.9 5.02 5.0 4.9 5.02 6.9 4.9 5.02 6.9 -4.9 34505A glass
+    box 5.45 14.55 0 0.5 0.15 5 B
+    box -0.5 15.4 0 2.6 0.7 2.6 F0ECE0
+    box 0 16.25 0 3.2 0.12 3.2 B
+    casements -5 1.2 5 0 -1 10 13 4 4 1.1 1.4 F0ECE0 lit 0.4
+
+# ---- Luanda -------------------------------------------------------------------------------------------------------------
+
+shape WC_LUANDA_SOBRADO
+    # A sobrado of the lower town: pink walls, tall white-framed doors with stone arches onto iron balconies, a
+    # cornice and a red tiled hip roof with upturned eaves.
+    box 0 4.7 0 5 4.7 5 A
+    repeat 2 0 0 9.8
+    box 5.05 6.6 -4.9 0.07 2.2 0.14 F8F4EC
+    box 5.12 4.35 0 0.14 0.14 5 F8F4EC
+    repeat 4 0 0 2.4
+    quad 5.03 4.6 -4.2 5.03 4.6 -3.0 5.03 7.3 -3.0 5.03 7.3 -4.2 F8F4EC
+    repeat 4 0 0 2.4
+    quad 5.1 7.3 -4.2 5.1 7.3 -3 5.1 7.72 -3.27 5.1 7.72 -3.93 F8F4EC
+    repeat 4 0 0 2.4
+    quad 5.06 4.65 -4.0 5.06 4.65 -3.2 5.06 7.2 -3.2 5.06 7.2 -4.0 2A5A48 glass
+    repeat 4 0 0 2.4
+    box 5.5 4.62 -3.6 0.45 0.07 0.85 D8D0C0
+    repeat 4 0 0 2.4
+    railing 5.95 4.68 -4.4 0 1 1.6 0.95 22262A 7
+    box 5.12 8.85 0 0.14 0.1 5 F8F4EC
+    box 5.22 9.5 0 0.3 0.16 5 F8F4EC
+    hip 0 9.65 0 5.2 4.7 2.2 0.3 B
+    casements -5 1.2 5 0 -1 10 7.5 3 2 1.0 1.6 F8F4EC lit 0.35
+
+shape WC_LUANDA_ARCADE
+    # White and rose: a loggia of round arches on the top floor over a floor of shuttered windows, a balustrade on top.
+    box 0 5.6 0 5 5.6 5 A
+    box 5.1 4.35 0 0.12 0.14 5 F8F4EC
+    casements 5.03 4.7 -4.7 0 1 9.4 2.4 4 1 1.0 1.9 F8F4EC shutters 2A6A8A lit 0.4 head F8F4EC
+    box 5.15 7.55 0 0.18 0.14 5 F8F4EC
+    repeat 5 0 0 2
+    quad 5.02 7.75 -4.75 5.02 7.75 -3.25 5.02 9.6 -3.25 5.02 9.6 -4.75 4A2E2A
+    repeat 5 0 0 2
+    quad 5.06 9.6 -4.75 5.06 9.6 -3.25 5.06 10.24 -3.59 5.06 10.24 -4.41 4A2E2A
+    repeat 6 0 0 1.96
+    cyl 5.2 7.7 -4.9 0.1 0.09 1.95 6 F8F4EC
+    box 5.2 11.2 0 0.25 0.14 5 F8F4EC
+    repeat 12 0 0 0.86
+    box 5.1 11.65 -4.73 0.07 0.32 0.07 F8F4EC
+    box 5.1 12.05 0 0.14 0.08 5 F8F4EC
+    repeat 3 0 0 4.9
+    box 5.1 12.0 -4.9 0.18 0.4 0.1 A
+    hip -0.8 11.2 0 4.0 4.8 1.6 0 B
+    casements -5 1.2 5 0 -1 10 9 3 3 1.0 1.5 F8F4EC lit 0.35
+
+# ---- Maputo -------------------------------------------------------------------------------------------------------------
+
+shape WC_MAPUTO_MODERN
+    # Portuguese modern: long balconies with solid painted parapets running round a corner-less front, a screen of
+    # round holes up the stair, a thin roof slab on stilts.
+    box 0 9 0 5 9 5 A
+    repeat 4 0 3.2 0
+    box 5.6 4.4 1.2 0.65 0.09 3.8 F4F2EC
+    repeat 4 0 3.2 0
+    box 6.2 4.95 1.2 0.08 0.5 3.8 B
+    repeat 4 0 3.2 0
+    quad 5.02 4.5 -2.4 5.02 4.5 4.8 5.02 6.9 4.8 5.02 6.9 -2.4 2E3A40 glass
+    repeat 4 0 3.2 0
+    box 5.3 5.7 2.4 0.3 1.2 0.08 F4F2EC
+    box 5.35 11.2 -3.8 0.35 7.0 1.2 F4F2EC
+    repeat 11 0 1.2 0
+    quad 5.72 4.9 -4.7 5.72 4.9 -4.0 5.72 5.6 -4.0 5.72 5.6 -4.7 3A4A50
+    repeat 11 0 1.2 0
+    quad 5.72 4.9 -3.6 5.72 4.9 -2.9 5.72 5.6 -2.9 5.72 5.6 -3.6 3A4A50
+    repeat 4 0 0 3.2
+    cyl 4.6 18 -4.8 0.09 0.09 1.3 6 F4F2EC
+    box 0.6 19.4 0 5.2 0.12 5 F4F2EC
+    casements -5 1.2 5 0 -1 10 16 4 5 1.2 1.4 F4F2EC lit 0.4
+
+shape WC_MAPUTO_VERANDA
+    # An old house of the lower town: a deep iron veranda with lacework under a curved roof of red painted iron.
+    box 0 3.7 0 5 3.7 5 A
+    box 5.8 4.3 0 0.85 0.08 5 D8D4CC
+    repeat 6 0 0 1.95
+    cyl 6.55 4.35 -4.88 0.06 0.06 2.4 6 F4F2EC
+    repeat 5 0 0 1.95
+    arch 6.55 5.9 -3.9 1.9 0.7 0.03 6 F4F2EC
+    railing 6.58 4.4 -4.95 0 1 9.9 0.95 F4F2EC 30
+    casements 5.02 4.4 -4.7 0 1 9.4 2.4 4 1 1.1 2.0 F4F2EC shutters 3A6A4A lit 0.4
+    quad 5 7.5 -5 5 7.5 5 6.0 7.2 5 6.0 7.2 -5 B
+    quad 6.0 7.2 -5 6.0 7.2 5 6.85 6.65 5 6.85 6.65 -5 B:0.85
+    hip 0 7.4 0 5 4.9 2.0 0.1 B
+    tri 5.3 7.9 -1.6 5.3 7.9 1.6 5.3 9.7 0 F4F2EC
+    tube 5.35 7.9 -1.7 5.35 9.8 0 0.1 4 B
+    tube 5.35 7.9 1.7 5.35 9.8 0 0.1 4 B
+    casements -5 1.2 5 0 -1 10 5.6 3 2 1.0 1.4 F4F2EC lit 0.3
+
+# ---- Antananarivo -------------------------------------------------------------------------------------------------------
+
+shape WC_TANA_GABLE
+    # A trano gasy: tall narrow brick house, a wooden balcony on posts under a very steep tiled gable, two tiny
+    # chimney-less finials on the ridge.
+    box 0 4.0 0 4.5 4.0 3.6 A
+    repeat 8 0 0.95 0
+    box 4.52 0.5 0 0.015 0.025 3.6 A:1.25
+    box 5.3 4.35 0 0.8 0.08 3.9 6A3E28
+    repeat 4 0 0 2.5
+    box 6.0 5.9 -3.75 0.1 1.5 0.1 E8DCC0
+    railing 6.05 4.42 -3.8 0 1 7.6 0.95 6A3E28 20
+    casements 4.52 4.5 -3.3 0 1 6.6 2.3 3 1 0.9 2.0 E8DCC0 shutters 3A6A5A lit 0.35
+    quad 4.3 7.45 -4.9 4.3 7.45 4.9 6.3 6.9 4.9 6.3 6.9 -4.9 B
+    tri 4.5 7.4 -3.6 4.5 7.4 3.6 4.5 13.0 0 A
+    quad -5 7.0 -4.4 5.2 7.0 -4.4 5.2 13.5 0 -5 13.5 0 B
+    quad -5 13.5 0 5.2 13.5 0 5.2 7.0 4.4 -5 7.0 4.4 B
+    tri -4.5 7.4 3.6 -4.5 7.4 -3.6 -4.5 13.0 0 A
+    tube 5.25 7.0 -4.45 5.25 13.6 0 0.1 4 E8DCC0
+    tube 5.25 7.0 4.45 5.25 13.6 0 0.1 4 E8DCC0
+    repeat 2 -9.8 0 0
+    cyl 5.0 13.4 0 0.1 0.01 1.3 5 3A3A3C
+    casements 4.52 8.0 -1.3 0 1 2.6 1.9 2 1 0.8 1.3 E8DCC0 shutters 3A6A5A lit 0.3
+    box 0 2.4 4.3 3.2 2.4 0.7 A:0.9
+    box 0 2.4 -4.3 3.2 2.4 0.7 A:0.9
+    casements -4.5 1.2 3.6 0 -1 7.2 6 2 2 0.8 1.3 E8DCC0 lit 0.3
+
+shape WC_TANA_VARANGUE
+    # A brick house with a gallery on brick pillars, the hipped roof of small tiles steep and high, a dormer in it.
+    box 0 4.3 0 4.6 4.3 5 A
+    box 5.45 4.4 0 0.85 0.09 5 A:1.2
+    repeat 5 0 0 2.4
+    box 6.05 6.2 -4.8 0.22 1.75 0.22 A:0.85
+    repeat 4 0 0 2.4
+    arch 6.1 6.9 -3.6 2.0 0.85 0.12 7 A:1.2
+    railing 6.2 4.5 -4.9 0 1 9.8 0.95 5A3422 24
+    casements 4.62 4.6 -4.6 0 1 9.2 2.4 4 1 0.95 2.0 E8DCC0 shutters 7A3828 lit 0.35
+    box 5.4 8.15 0 0.95 0.12 5 A:1.2
+    hip 0.4 8.3 0 5.6 4.9 4.6 0.1 B
+    box 4.3 9.9 0 0.9 0.8 0.9 A
+    gable 4.35 10.7 0 0.95 0.9 0.9 0.15 B A
+    casements 5.22 9.3 -0.6 0 1 1.2 1.3 1 1 0.8 1.1 E8DCC0 lit 0.3
+    repeat 2 0 0 6.4
+    cyl 0.4 12.7 -3.2 0.1 0.01 1.0 5 3A3A3C
+    casements -4.6 1.2 5 0 -1 10 6.6 3 2 0.9 1.4 E8DCC0 lit 0.3
+
+# ---- Baghdad -------------------------------------------------------------------------------------------------------------
+
+shape WC_BAGHDAD_SHANASHEEL
+    # Shanasheel: the whole upper floor steps out over the street on brackets, a wooden bay of tall narrow windows
+    # with coloured glass and lattice, a carved frieze and flat brick parapet.
+    box 0 4.4 0 5 4.4 5 A
+    repeat 5 0 0 2.4
+    tri 5 3.6 -4.8 5 4.5 -4.8 6.2 4.5 -4.8 6A3E22
+    box 5.7 4.6 0 0.75 0.14 4.95 7A4A28
+    box 5.65 6.1 0 0.65 1.4 4.8 9A6434
+    repeat 16 0 0 0.6
+    box 6.32 6.1 -4.65 0.04 1.35 0.06 5A3418
+    repeat 8 0 0 1.2
+    quad 6.33 5.3 -4.55 6.33 5.3 -3.65 6.33 6.55 -3.65 6.33 6.55 -4.55 C lit
+    repeat 8 0 0 1.2
+    quad 6.34 6.55 -4.52 6.34 6.55 -3.68 6.34 6.91 -3.87 6.34 6.91 -4.33 2A7A6A
+    repeat 4 0 0 2.4
+    quad 6.34 6.65 -4.55 6.34 6.65 -3.65 6.34 7.0 -3.65 6.34 7.0 -4.55 C83028
+    box 6.35 5.2 0 0.05 0.08 4.8 D0A868
+    box 5.75 7.6 0 0.8 0.12 5 7A4A28
+    repeat 20 0 0 0.5
+    tri 6.55 7.5 -5 6.55 7.5 -4.5 6.55 7.15 -4.75 D0A868
+    box 4.9 9.2 0 0.14 0.45 5 A
+    repeat 3 0 0 4.9
+    box 4.9 9.3 -4.9 0.2 0.6 0.1 A:1.12
+    box 4.9 9.7 0 0.18 0.07 5 A:1.12
+    box -2 9.3 2.5 0.9 0.5 0.9 D8D4C8
+    casements -5 1.2 5 0 -1 10 7 4 2 0.9 1.5 7A4A28 lit 0.35
+
+shape WC_BAGHDAD_URSI
+    # A brick house with two separate wooden oriels on carved brackets, patterned brickwork between, a roof terrace
+    # screened by brick lattice.
+    box 0 4.7 0 5 4.7 5 A
+    repeat 9 0 0.55 0
+    box 5.02 4.4 0 0.012 0.04 5 A:1.18
+    repeat 2 0 0 5
+    tri 5 3.7 -4.2 5 4.5 -4.2 6.1 4.5 -4.2 6A3E22
+    repeat 2 0 0 5
+    tri 5 3.7 -0.8 5 4.5 -0.8 6.1 4.5 -0.8 6A3E22
+    repeat 2 0 0 5
+    box 5.6 4.6 -2.5 0.7 0.12 2.0 7A4A28
+    repeat 2 0 0 5
+    box 5.55 6.2 -2.5 0.55 1.5 1.85 8A5830
+    repeat 2 0 0 5
+    casements 6.12 5.0 -4.3 0 1 3.6 2.4 4 1 0.6 1.9 D0A868 lit 0.45
+    repeat 2 0 0 5
+    hip 5.55 7.75 -2.5 0.75 2.05 0.6 0.05 4A6A62
+    quad 5.03 4.9 -0.4 5.03 4.9 0.4 5.03 7.4 0.4 5.03 7.4 -0.4 3A2A20
+    quad 5.13 7.4 -0.4 5.13 7.4 0.4 5.13 7.78 0.22 5.13 7.78 -0.22 3A2A20
+    box 5.15 9.45 0 0.2 0.1 5 A:1.15
+    repeat 18 0 0 0.55
+    box 4.95 10.0 -4.7 0.1 0.42 0.12 A
+    box 4.95 10.5 0 0.16 0.1 5 A:1.15
+    casements -5 1.2 5 0 -1 10 7.4 4 2 0.9 1.5 7A4A28 lit 0.35
+
+# ---- Damascus ------------------------------------------------------------------------------------------------------------
+
+shape WC_DAMASCUS_WOODBAY
+    # Old Damascus: a stone foot with black and ochre bands, over it an upper floor of whitewashed timber that leans
+    # out on slanting struts, with tall windows and a tiled eave.
+    box 0 2.2 0 5 2.2 5 D8C8A4
+    repeat 4 0 1.05 0
+    box 5.012 0.55 0 0.006 0.2 5 3A3632
+    repeat 5 0 0 2.4
+    tube 5.02 3.3 -4.8 6.1 4.5 -4.8 0.09 4 6A4A30
+    box 0 6.0 0 5 1.6 5 A
+    box 5.6 6.0 0 0.65 1.5 5 A
+    box 5.6 4.5 0 0.72 0.1 5 6A4A30
+    repeat 6 0 0 1.98
+    box 6.28 6.0 -4.9 0.03 1.45 0.06 6A4A30
+    tube 6.28 4.6 -4.85 6.28 5.3 -3.0 0.05 4 6A4A30
+    tube 6.28 4.6 -1.0 6.28 5.3 -2.9 0.05 4 6A4A30
+    casements 6.27 5.3 -4.6 0 1 9.2 2.0 5 1 0.8 1.7 6A4A30 shutters 4A7A6A lit 0.4
+    box 5.7 7.55 0 0.8 0.08 5 6A4A30
+    quad 5.0 8.3 -5 5.0 8.3 5 6.8 7.6 5 6.8 7.6 -5 B
+    box -0.3 8.0 0 4.7 0.4 5 A
+    box -0.3 8.5 0 4.85 0.1 5 A:0.85
+    casements -5 1.2 5 0 -1 10 5.8 3 2 0.9 1.5 6A4A30 lit 0.35
+
+shape WC_DAMASCUS_ABLAQ
+    # A stone house banded in black basalt, ochre and white, pointed windows in striped arches, a small wooden kiosk
+    # window over the street.
+    box 0 4.9 0 5 4.9 5 A
+    repeat 6 0 0.9 0
+    box 5.015 4.5 0 0.008 0.2 5 34302E
+    repeat 3 0 1.8 0
+    box 5.02 4.95 0 0.008 0.2 5 B87858
+    repeat 3 0 0 3.5
+    quad 5.05 5.5 -4.0 5.05 5.5 -3.0 5.05 7.6 -3.0 5.05 7.6 -4.0 2A3A3A glass
+    repeat 3 0 0 3.5
+    tri 5.05 7.6 -4.0 5.05 7.6 -3.0 5.05 8.3 -3.5 2A3A3A
+    repeat 3 0 0 3.5
+    tube 5.1 7.55 -4.1 5.1 8.45 -3.5 0.11 4 F0E8D8
+    repeat 3 0 0 3.5
+    tube 5.1 7.55 -2.9 5.1 8.45 -3.5 0.11 4 34302E
+    box 5.55 6.5 0 0.55 1.2 1.1 7A5434
+    casements 6.12 5.7 -0.95 0 1 1.9 1.7 2 1 0.7 1.4 D8B880 lit 0.45
+    hip 5.55 7.7 0 0.7 1.25 0.7 0.1 8A8478
+    tri 5 4.6 -1.0 5 5.35 -1.0 6.05 5.35 -1.0 6A4A30
+    tri 5 4.6 1.0 5 5.35 1.0 6.05 5.35 1.0 6A4A30
+    box 5.15 9.85 0 0.18 0.12 5 F0E8D8
+    repeat 12 0 0 0.85
+    box 5.0 10.15 -4.75 0.1 0.2 0.2 34302E
+    casements -5 1.2 5 0 -1 10 7.8 3 2 0.9 1.6 F0E8D8 lit 0.35
+
+# ---- Amman --------------------------------------------------------------------------------------------------------------
+
+shape WC_AMMAN_CUBE
+    # White stone cubes: deep-set windows with stone frames, a set-back top floor, water tanks and dishes on the roof.
+    box 0 4.4 0 5 4.4 5 A
+    box 5.04 4.35 0 0.05 0.07 5 A:0.82
+    casements 5.03 4.9 -4.7 0 1 5.6 2.6 2 1 1.3 1.9 A:1.12 sill A:1.15 head A:0.78 lit 0.4
+    casements 5.03 4.9 1.6 0 1 3.0 2.6 1 1 1.0 2.1 A:1.12 head A:0.78 lit 0.4
+    box 5.45 4.75 3.1 0.45 0.07 1.5 A:0.95
+    railing 5.85 4.8 1.65 0 1 2.9 0.95 3A3A3C 9
+    box 5.0 8.95 0 0.08 0.15 5 A:1.12
+    box -0.8 10.6 -1.6 3.8 1.8 3.4 A:1.05
+    box -0.8 12.5 -1.6 3.95 0.1 3.4 A:0.82
+    casements 3.02 9.2 -4.6 0 1 6.0 2.6 2 1 1.2 1.7 A:0.8 lit 0.35
+    repeat 2 0 0 1.5
+    cyl 3.6 8.8 1.8 0.5 0.5 1.35 8 E8E8E4
+    cyl -2.6 8.8 3.4 0.55 0.55 1.4 8 34363A
+    quad 5.01 12.6 -3.8 5.01 12.6 -2.6 5.01 12.81 -2.87 5.01 12.81 -3.53 C8CCD0
+    casements -5 1.2 5 0 -1 10 7 3 2 1.0 1.4 A:1.12 lit 0.35
+
+shape WC_AMMAN_STACK
+    # The stacked house of the slopes: each floor steps back over the one below, terraces with walls, small dark
+    # windows in white stone.
+    box 0 2.2 0 5 2.2 5 A
+    box -0.4 5.6 -0.6 4.6 1.6 4.4 A:1.05
+    box -1.6 8.7 1.0 3.4 1.5 4.0 A:0.95
+    box -2.4 11.6 -1.2 2.6 1.4 3.0 A:1.08
+    box 4.92 4.65 0 0.08 0.45 5 A:0.95
+    box 4.12 7.6 -0.6 0.08 0.4 4.4 A:1.1
+    box 1.72 10.55 1.0 0.08 0.35 4.0 A
+    casements 4.22 4.7 -4.6 0 1 8.0 2.2 3 1 0.9 1.4 A:0.75 lit 0.4
+    casements 1.82 7.9 -2.6 0 1 7.2 2.0 3 1 0.9 1.3 A:0.75 lit 0.4
+    casements 0.22 10.8 -3.8 0 1 5.2 1.9 2 1 0.9 1.2 A:0.75 lit 0.35
+    repeat 2 0 0 1.3
+    cyl -2.6 13.0 -2.0 0.45 0.45 1.2 8 34363A
+    repeat 2 0 0 1.5
+    cyl 0.2 7.2 2.8 0.4 0.4 1.0 8 E8E8E4
+    casements -5 1.2 5 0 -1 10 3 3 1 0.9 1.2 A:0.75 lit 0.35
+
+# ---- Muscat ---------------------------------------------------------------------------------------------------------------
+
+shape WC_MUSCAT_WHITE
+    # A low white house of Old Muscat: stepped crenellations round the roof, carved wooden windows under pointed
+    # arches, a dark heavy lintel.
+    box 0 3.9 0 5 3.9 5 A
+    box 5.03 4.3 0 0.04 0.06 5 C8B898
+    repeat 4 0 0 2.4
+    quad 5.04 4.6 -4.2 5.04 4.6 -3.0 5.04 6.2 -3.0 5.04 6.2 -4.2 6A4226
+    repeat 4 0 0 2.4
+    tri 5.04 6.2 -4.2 5.04 6.2 -3.0 5.04 6.9 -3.6 6A4226
+    repeat 4 0 0 2.4
+    casements 5.07 4.7 -4.1 0 1 1.0 1.4 2 1 0.4 1.3 A lit 0.45
+    box 5.04 7.35 0 0.04 0.09 5 C8B898
+    box 4.9 8.0 0 0.12 0.2 5 A
+    repeat 8 0 0 1.25
+    box 4.9 8.45 -4.45 0.14 0.28 0.36 A
+    repeat 8 0 0 1.25
+    box 4.9 8.9 -4.45 0.14 0.18 0.18 A
+    repeat 6 0 0 1.7
+    tube 4.9 7.65 -4.25 5.6 7.6 -4.25 0.09 4 6A4226
+    casements -5 1.2 5 0 -1 10 6 3 2 0.8 1.2 6A4226 lit 0.3
+
+shape WC_MUSCAT_BALCONY
+    # A merchant's house of Mutrah: white, with a long latticed wooden balcony painted blue-green and a crenellated
+    # roof with corner turrets.
+    box 0 4.7 0 5 4.7 5 A
+    box 5.55 4.5 0 0.6 0.1 3.9 6A4226
+    repeat 4 0 0 2.4
+    tri 5 3.8 -3.6 5 4.45 -3.6 6.0 4.45 -3.6 6A4226
+    box 5.5 5.15 0 0.55 0.55 3.8 2E7A78
+    repeat 7 0 0 1.22
+    box 6.05 6.45 -3.66 0.05 0.75 0.06 2E7A78
+    repeat 13 0 0 0.61
+    box 6.07 5.15 -3.66 0.02 0.45 0.05 8AC0B8
+    casements 5.03 5.8 -3.6 0 1 7.2 1.5 6 1 0.7 1.3 6A4226 lit 0.45
+    box 5.55 7.3 0 0.65 0.09 3.95 2E7A78
+    quad 5.06 7.8 -0.6 5.06 7.8 0.6 5.06 8.5 0.6 5.06 8.5 -0.6 6A4226
+    repeat 2 0 0 9.0
+    cyl 4.55 9.4 -4.5 0.45 0.45 1.1 8 A
+    repeat 2 0 0 9.0
+    merlons 4.55 10.5 -4.65 4.55 10.5 -4.35 0.3 A
+    repeat 7 0 0 1.15
+    box 4.9 9.7 -3.45 0.13 0.32 0.32 A
+    casements -5 1.2 5 0 -1 10 7 3 2 0.8 1.2 6A4226 lit 0.3

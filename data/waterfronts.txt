@@ -168,3 +168,11 @@ place:CHENGDU     | riverside | tree=ginkgo rail=balustrade boats=HARBOUR_SAMPAN
 place:SHENZHEN    | promenade | rail=iron width=8 tree=palm
 place:BUSAN       | promenade | rail=painted paint=2A6A9A beach tetrapods boats=SQUID_BOAT
 place:WELLINGTON  | harbour   | rail=painted boats=CANAL_SLOOP,FISHING_GOZZO
+
+# World cities C
+place:ACCRA          | harbour   | boats=PANGA_BOAT rail=none tree=palm
+place:KINSHASA       | riverside | boats=PANGA_BOAT rail=iron
+place:LUANDA         | promenade | rail=balustrade tree=palm boats=PANGA_BOAT
+place:MAPUTO         | promenade | rail=painted tree=palm boats=DHOW
+place:BAGHDAD        | riverside | rail=parapet wall=B48A5C coping=D0AC7C boats=ABRA_BOAT
+place:MUSCAT         | harbour   | rail=iron wall=C8B090 coping=E8DCC0 boats=DHOW,OF_DHOW

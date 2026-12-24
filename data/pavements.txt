@@ -159,3 +159,12 @@ TERRAZZO | place:SHENZHEN     | 6A6E78 8A8E98 | size=1.0
 SETTS    | place:BUSAN        | A8A29A 847E76 | size=0.3
 TACTILE  | place:SAPPORO      | A2A4A8 E8B824 | size=0.3
 CONCRETE | place:WELLINGTON   | B8B4AC 989488 | size=1.0
+
+# World cities C
+CONCRETE | place:ADDIS_ABABA | A8A296 8A8478 | kerb=141414,F2F2EC | size=1.2
+WAVES    | place:LUANDA | E8E4DA 3A3838 | size=1.6
+SETTS    | place:MAPUTO | D8D4C8 8A867C | size=0.25
+BRICK    | place:ANTANANARIVO | 9A6A50 7A4E3A | size=0.4
+SETTS    | place:DAMASCUS | B0A288 7A6C58 | size=0.3
+SLABS    | place:AMMAN | DCD4C0 B4AA94 | size=0.6
+TILES    | place:MUSCAT | E8E0D0 B8A890 | kerb=F2F2EC,C8102E | size=0.5
