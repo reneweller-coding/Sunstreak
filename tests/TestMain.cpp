@@ -16,6 +16,7 @@
 #include "Crash.h"
 #include "Critters.h"
 #include "Games.h"
+#include "FieldWork.h"
 #include "Data.h"
 #include "Drives.h"
 #include "Everyday.h"
@@ -2313,6 +2314,58 @@ int main( int argc, char **argv )
                        biomeId( "TUSCANY" ) == static_cast<int>( BiomeE::TUSCANY ),
                    "the data files read again" );
         }
+    }
+    {   // The work on the fields: every line reads, the machines stay in their part of the field and off the road, and
+        // none has more triangles than its budget.
+        check( fieldWorkErrors() == 0 && workLines().size() > 30, "data/fieldwork.txt reads" );
+        bool     inside = true, moves = true;
+        WorkPose p, q;
+        for ( const WorkLine &w : workLines() )
+            for ( float side : { -1.0f, 1.0f } )
+            {
+                const WorkArea area{ 1000.0, 1400.0, side, 14.0f, 80.0f, 9.0f, hash64( w.m_name.size() * 13 + 5 ) };
+                for ( int which = 0; which < w.m_count; ++which )
+                    for ( double t = 0.0; t < 4000.0; t += 3.7 )
+                    {
+                        if ( !workPose( area, w, which, t, p ) || !workPose( area, w, which, t + 4.0, q ) )
+                        {
+                            inside = false;
+                            break;
+                        }
+                        const float across = p.m_x * side;
+                        inside = inside && p.m_s >= area.m_s0 && p.m_s <= area.m_s1 && across <= area.m_out &&
+                                 across >= area.m_edge + FieldWorkClear;
+                        moves = moves && ( std::abs( p.m_s - q.m_s ) > 0.01 || std::abs( p.m_x - q.m_x ) > 0.01f );
+                    }
+            }
+        check( inside, "a machine stays on its field, away from the road" );
+        check( moves, "a machine does not stand still" );
+        int mostNear = 0, mostFar = 0;
+        for ( int m = 0; m < static_cast<int>( MachineE::COUNT ); ++m )
+            for ( int i = 0; i < ( m <= static_cast<int>( MachineE::WALKER ) ? static_cast<int>( ImplementE::COUNT ) : 1 ); ++i )
+            {
+                MeshBuilder near, far;
+                buildMachine( near, static_cast<MachineE>( m ), static_cast<ImplementE>( i ), GREEN, false );
+                buildMachine( far, static_cast<MachineE>( m ), static_cast<ImplementE>( i ), GREEN, true );
+                std::printf( "machine %d+%d: %d near, %d far\n", m, i, static_cast<int>( near.triangleCount() ),
+                             static_cast<int>( far.triangleCount() ) );
+                mostNear = std::max( mostNear, static_cast<int>( near.triangleCount() ) );
+                mostFar = std::max( mostFar, static_cast<int>( far.triangleCount() ) );
+            }
+        check( mostNear <= MachineNearBudget && mostFar <= MachineFarBudget, "the machines keep to their triangles" );
+        int shapes = 0, heaviest = 0;
+        for ( const char *name : { "HOP_GARDEN", "HOP_POLES_BARE", "PLASTIC_SHEDS", "FOIL_TUNNELS", "GREY_SILOS_FARM",
+                                   "RED_BARN", "STILT_GRANARY", "HAY_STOOKS", "HAY_RACKS", "FRUIT_CRATES", "HONESTY_STALL",
+                                   "IRRIGATION_CANAL", "BIRD_NET" } )
+            for ( const DataShape &d : dataShapes() )
+                if ( d.m_name == name )
+                {
+                    MeshBuilder mb;
+                    shapes += buildDataShape( mb, d ) == 0;
+                    std::printf( "%s: %d\n", name, static_cast<int>( mb.triangleCount() ) );
+                    heaviest = std::max( heaviest, static_cast<int>( mb.triangleCount() ) );
+                }
+        check( shapes == 13 && heaviest <= 700, "the farm's shapes read and keep to 700 triangles" );
     }
     {   // Drifting: its look leaves the line the car drives untouched; with its feel the car still keeps the road.
         TrackParams bends;

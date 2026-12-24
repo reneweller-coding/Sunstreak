@@ -13,6 +13,7 @@
 #include "Season.h"
 #include "UiCommon.h"
 #include "VectorFont.h"
+#include "Verge.h"
 
 #include <rlgl.h>
 
@@ -2325,6 +2326,11 @@ void Game::step( float h, const CarInput &in )
         const PlaceClimate *real = m_world.m_seasons.phaseAt( m_car.m_s ) >= 0.0f ? placeClimate( here ) : nullptr;
         m_traffic.m_wintry = m_lastEnv.m_snow > 0.3f ||
                              ( real && climateTemperature( *real, m_world.m_seasons.dateAt( m_car.m_s ) ) < 3.0f );
+        // July to October in the north, February to May in the south.
+        const int month = monthOf( m_world.m_seasons.dateAt( m_car.m_s ) );
+        GeoPoint  at;
+        m_traffic.m_harvest = !placeLocation( here, at ) || at.m_lat >= 0.0f ? month >= 6 && month <= 9
+                                                                           : month >= 1 && month <= 4;
     }
     m_traffic.update( h, track, m_car, m_models, m_ev );
     {

@@ -220,6 +220,7 @@ struct VehicleModel
     Color     m_helmet2{};            ///< and helmet
     uint8_t   m_load = 0;             ///< what is on its rack (LoadE), which tumbles off in a crash (0: nothing)
     bool      m_group = false;        ///< comes in small groups (touring motorcycles)
+    bool      m_harvest = false;      ///< on the road at harvest time only (a tractor with its loaded trailer)
     PlateKindE m_plateKind = PlateKindE::CAR;   ///< whose plates it carries (lorries and two-wheelers by their flags)
 };
 

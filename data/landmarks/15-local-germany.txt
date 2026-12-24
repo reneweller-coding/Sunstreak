@@ -186,22 +186,6 @@ shape ONION_TOWER_CHAPEL
     blob 1.22 7.4 4.2 0.02 0.45 0.45 F2F2EE
     hoop 1.25 7.4 4.2 0.45 0.04 12 2A2A2A
 
-shape HOP_GARDEN
-    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, country:CZECHIA, SLOVENIA, region:USA/WASHINGTON, region:USA/OREGON, region:USA/IDAHO | 0.004 6 60 | country
-    # A hop garden: tall poles strung with wires, the bines climbing to the top.
-    repeat 4 0 0 6
-    tube 0 0 -9 0 7 -9 0.1 4 8A7A5A
-    repeat 4 0 0 6
-    tube 6 0 -9 6 7 -9 0.1 4 8A7A5A
-    tube 0 7 -9 0 7 9 0.02 3 4A4A4A
-    tube 6 7 -9 6 7 9 0.02 3 4A4A4A
-    repeat 4 0 0 6
-    tube 0 7 -9 6 7 -9 0.02 3 4A4A4A
-    repeat 7 0 0 3
-    blob 1.5 3.5 -9 0.35 3.5 0.35 4A8A2E 0.3
-    repeat 7 0 0 3
-    blob 4.5 3.5 -9 0.35 3.5 0.35 4E9032 0.3
-
 shape VINEYARD_HUT
     home region:GERMANY/RHINELAND-PALATINATE, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/SAXONY, country:LUXEMBOURG | 0.004 10 90 | country
     # A vineyard hut: a little stone house with a pointed roof among the vine rows.

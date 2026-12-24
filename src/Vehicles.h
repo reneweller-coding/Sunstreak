@@ -50,6 +50,47 @@ std::vector<VehicleSpec> regionalVehicles( bool second );
  */
 void buildSemi( MeshBuilder &mb, Color cab, Color trailer, CarDetailE detail );
 
+/** @brief The forms of a tractor. */
+enum class TractorE : uint8_t
+{
+    LARGE,     ///< a modern one with a cab
+    SMALL,     ///< a small old one without
+    WALKING,   ///< a two-wheel walking tractor
+};
+
+/**
+ * @brief A cheap wheel with its axle along x, which MeshBuilder::tagWheels() finds and turns.
+ * @param[out] mb     where the triangles go
+ * @param[in]  at     its hub
+ * @param[in]  r      its radius
+ * @param[in]  width  the tyre's width
+ * @param[in]  rim    the rim's colour
+ * @param[in]  far    without the rim, fewer sides
+ */
+void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color rim, bool far );
+
+/**
+ * @brief A tractor, facing +z, its wheels on y = 0.
+ * @param[out] mb      where the triangles go
+ * @param[in]  form    which
+ * @param[in]  body    its paint
+ * @param[in]  detail  how finely
+ * @param[in]  manned  somebody drives it
+ * @param[in]  key     who
+ */
+void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE detail, bool manned, uint64_t key = 1 );
+
+/**
+ * @brief A farm trailer behind its drawbar.
+ * @param[out] mb      where the triangles go
+ * @param[in]  z       where the drawbar is hitched
+ * @param[in]  body    the boards' colour
+ * @param[in]  load    what lies in it (alpha 0: empty)
+ * @param[in]  heap    how high it is heaped over the boards (m)
+ * @param[in]  detail  how finely
+ */
+void buildTrailer( MeshBuilder &mb, float z, Color body, Color load, float heap, CarDetailE detail );
+
 /**
  * @brief Gives a vehicle a lamp or a plate's board wherever the renderer puts a glow or a plate and the body does not
  *        reach: brake lights, indicators, headlights, number plates.

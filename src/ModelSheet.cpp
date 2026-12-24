@@ -10,6 +10,7 @@
 #include "Data.h"
 #include "Drives.h"
 #include "Everyday.h"
+#include "FieldWork.h"
 #include "Life.h"
 #include "MathUtil.h"
 #include "Models.h"
@@ -596,6 +597,64 @@ ModelSheet buildModelSheet( const std::string &name )
                                k % 2 ? 0.75f : 2.45f } );
         }
         return layout( items, 5, 6.6f, 7.4f );
+    }
+    if ( name == "machines" )
+    {   // Every machine of the fields close by with an implement, then the implements, then the light models.
+        const Color paints[3] = { { 52, 122, 58, 255 }, { 186, 44, 36, 255 }, { 204, 162, 46, 255 } };
+        auto        one = [&]( MachineE m, ImplementE i, int paint, bool far = false )
+        {
+            items.push_back( { [m, i, c = paints[paint], far]( MeshBuilder &mb ) { buildMachine( mb, m, i, c, far ); },
+                               0.95f } );
+        };
+        one( MachineE::TRACTOR, ImplementE::PLOUGH, 0 );
+        one( MachineE::OLD_TRACTOR, ImplementE::TEDDER, 1 );
+        one( MachineE::WALKER, ImplementE::PLOUGH, 1 );
+        one( MachineE::COMBINE, ImplementE::NONE, 2 );
+        one( MachineE::RICE_COMBINE, ImplementE::NONE, 1 );
+        one( MachineE::GRAPE, ImplementE::NONE, 0 );
+        one( MachineE::COTTON, ImplementE::NONE, 0 );
+        one( MachineE::CANE, ImplementE::NONE, 1 );
+        one( MachineE::OX_PLOUGH, ImplementE::NONE, 0 );
+        one( MachineE::BUFFALO, ImplementE::NONE, 0 );
+        one( MachineE::DONKEY_CART, ImplementE::NONE, 0 );
+        one( MachineE::PLANTERS, ImplementE::NONE, 0 );
+        one( MachineE::REAPERS, ImplementE::NONE, 0 );
+        one( MachineE::TRACTOR, ImplementE::SPRAYER, 0 );
+        one( MachineE::TRACTOR, ImplementE::HARROW, 1 );
+        one( MachineE::TRACTOR, ImplementE::DRILL, 0 );
+        one( MachineE::TRACTOR, ImplementE::MOWER, 1 );
+        one( MachineE::TRACTOR, ImplementE::BALER, 0 );
+        one( MachineE::TRACTOR, ImplementE::TRAILER, 1 );
+        one( MachineE::TRACTOR, ImplementE::LIFTER, 1 );
+        one( MachineE::TRACTOR, ImplementE::PLOUGH, 0, true );
+        one( MachineE::COMBINE, ImplementE::NONE, 2, true );
+        one( MachineE::OX_PLOUGH, ImplementE::NONE, 0, true );
+        one( MachineE::PLANTERS, ImplementE::NONE, 0, true );
+        return layout( items, 6, 9.0f, 9.0f );
+    }
+    if ( name == "farm" )
+    {
+        for ( const char *shape : { "HOP_GARDEN", "HOP_POLES_BARE", "OAST_HOUSE", "PLASTIC_SHEDS", "FOIL_TUNNELS",
+                                    "GLASSHOUSE_FARM", "VINYL_GREENHOUSES", "GREY_SILOS_FARM", "RED_BARN", "STILT_GRANARY",
+                                    "HAY_STOOKS", "HAY_RACKS", "FRUIT_CRATES", "HONESTY_STALL", "IRRIGATION_CANAL",
+                                    "BIRD_NET", "SCARECROW", "BEEHIVE_BOXES", "MILK_CHURN_STAND", "CENTER_PIVOT" } )
+            items.push_back( { [shape]( MeshBuilder &mb )
+                               {
+                                   for ( const DataShape &s : dataShapes() )
+                                   {
+                                       if ( s.m_name != shape ) continue;
+                                       MeshBuilder one;
+                                       buildDataShape( one, s );
+                                       Vector3 lo{}, hi{};
+                                       if ( !one.bounds( lo, hi ) ) return;
+                                       const float k = std::min( { 1.5f, 8.0f / std::max( hi.x - lo.x, hi.z - lo.z ),
+                                                                   7.0f / hi.y } );
+                                       mb.append( one, Vector3{ -0.5f * ( lo.x + hi.x ) * k, 0.0f, -0.5f * ( lo.z + hi.z ) * k },
+                                                  0.0f, k );
+                                   }
+                               },
+                               0.9f } );
+        return layout( items, 5, 9.0f, 9.0f );
     }
     if ( name == "traffic2" )
     {

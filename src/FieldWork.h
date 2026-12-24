@@ -1,0 +1,173 @@
+/**
+ * @file FieldWork.h
+ * @brief The work on the fields: tractors with their implements, harvesters, ox ploughs, water buffaloes, donkey carts
+ *        and people planting and reaping (data/fieldwork.txt). A machine drives slowly up and down its field along the
+ *        road, turning at the ends; where it is depends on the run's time and its field alone, it keeps at least
+ *        FieldWorkClear metres beyond the shoulder and is never solid.
+ * @author Rene Weller
+ */
+#pragma once
+
+#include "MeshBuilder.h"
+#include "Where.h"
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace sunstreak
+{
+
+constexpr float  FieldWorkClear = 12.0f;   ///< metres a machine keeps beyond the shoulder, at least
+constexpr float  FieldWorkDeep = 40.0f;    ///< metres of a field's depth a machine works (so that it stays to be seen)
+constexpr double FieldWorkSight = 250.0;   ///< metres ahead a machine is drawn
+constexpr int    FieldWorkMost = 4;        ///< machines in sight at once
+constexpr int    MachineNearBudget = 900;  ///< the most triangles of a machine close by
+constexpr int    MachineFarBudget = 200;   ///< and from afar
+
+/** @brief What works on a field. */
+enum class MachineE : uint8_t
+{
+    TRACTOR,        ///< a large modern tractor with a cab
+    OLD_TRACTOR,    ///< a small old one without
+    WALKER,         ///< a two-wheel walking tractor
+    COMBINE,        ///< a large combine harvester
+    RICE_COMBINE,   ///< a small one on tracks, for rice
+    GRAPE,          ///< a grape harvester straddling its row
+    COTTON,         ///< a cotton picker
+    CANE,           ///< a cane harvester
+    OX_PLOUGH,      ///< a pair of oxen before a plough
+    BUFFALO,        ///< a water buffalo drawing a harrow through the paddy
+    DONKEY_CART,    ///< a donkey cart
+    PLANTERS,       ///< people planting by hand
+    REAPERS,        ///< people reaping by hand
+    COUNT           ///< the number of them
+};
+
+/** @brief What a tractor draws. */
+enum class ImplementE : uint8_t
+{
+    NONE,      ///< nothing
+    PLOUGH,    ///< a plough, turned earth behind it
+    HARROW,    ///< a harrow, gulls after it
+    DRILL,     ///< a seed drill
+    SPRAYER,   ///< a sprayer with wide booms
+    MOWER,     ///< a mower
+    TEDDER,    ///< a tedder
+    BALER,     ///< a round baler
+    TRAILER,   ///< a trailer
+    LIFTER,    ///< a potato or beet lifter
+    COUNT      ///< the number of them
+};
+
+/** @brief One line of data/fieldwork.txt. */
+struct WorkLine
+{
+    std::string              m_name;                          ///< what the work is (a traveller's words)
+    Where                    m_where;                         ///< where it is done
+    uint16_t                 m_months = 0;                    ///< bits, January first
+    std::vector<std::string> m_crops;                         ///< the crop looks it is done in (none: any)
+    float                    m_chance = 0.0f;                 ///< the share of such fields where it is under way
+    MachineE                 m_machine = MachineE::TRACTOR;   ///< who does it
+    ImplementE               m_implement = ImplementE::NONE;  ///< with what
+    int                      m_count = 1;                     ///< how many side by side, staggered
+    std::vector<Color>       m_colours;                       ///< the machines' paints
+};
+
+/**
+ * @brief The work of data/fieldwork.txt, read again after a reload.
+ * @return the lines
+ */
+const std::vector<WorkLine> &workLines();
+
+/**
+ * @brief How many lines of data/fieldwork.txt were wrong.
+ * @return the count
+ */
+int fieldWorkErrors();
+
+/**
+ * @brief The work under way on a field: of each name the most particular line that fits, one of them by chance, or none.
+ * @param[in] place  the place
+ * @param[in] month  0..11
+ * @param[in] crop   the look of the field's crop (data/crops.txt)
+ * @param[in] hash   the field's own number
+ * @return the line, or nullptr
+ */
+const WorkLine *workFor( const PlaceIs &place, int month, const std::string &crop, uint64_t hash );
+
+/** @brief The part of a field a machine may work: a strip along the road, on one side. */
+struct WorkArea
+{
+    double   m_s0 = 0.0;      ///< its start along the road
+    double   m_s1 = 0.0;      ///< its end
+    float    m_side = 1.0f;   ///< 1 right of the road, -1 left
+    float    m_in = 0.0f;     ///< its edge nearer the road, metres from the centre line
+    float    m_out = 0.0f;    ///< its far edge
+    float    m_edge = 0.0f;   ///< the shoulder's outer edge, metres from the centre line
+    uint64_t m_hash = 0;      ///< the field's own number
+};
+
+/** @brief Where a machine is. */
+struct WorkPose
+{
+    double m_s = 0.0;          ///< along the road
+    float  m_x = 0.0f;         ///< lateral offset (signed)
+    float  m_yaw = 0.0f;       ///< against the road's direction (rad, positive right)
+    float  m_driven = 0.0f;    ///< metres driven (the wheels turn by it)
+    float  m_straight = 0.0f;  ///< metres done of the straight it is on (0 while it turns)
+};
+
+/**
+ * @brief The width of the strip a machine works in one pass.
+ * @param[in] machine    the machine
+ * @param[in] implement  what it draws
+ * @return metres
+ */
+float workWidth( MachineE machine, ImplementE implement );
+
+/**
+ * @brief A machine's pace.
+ * @param[in] machine  the machine
+ * @return m/s
+ */
+float workSpeed( MachineE machine );
+
+/**
+ * @brief Where a machine is at a time: strip by strip across its part of the field and back, turning at the ends. Never
+ *        outside the area nor nearer the shoulder than FieldWorkClear.
+ * @param[in]  area   the field
+ * @param[in]  line   the work
+ * @param[in]  which  which of line.m_count
+ * @param[in]  time   seconds of the run
+ * @param[out] out    the pose
+ * @return false if the field is too small for it
+ */
+bool workPose( const WorkArea &area, const WorkLine &line, int which, double time, WorkPose &out );
+
+/**
+ * @brief Builds a machine with its implement and its people, facing +z, its wheels or feet on y = 0, round the middle.
+ * @param[out] mb         where the triangles go
+ * @param[in]  machine    the machine
+ * @param[in]  implement  what it draws (tractors only)
+ * @param[in]  paint      its paint
+ * @param[in]  far        the light model seen from afar
+ */
+void buildMachine( MeshBuilder &mb, MachineE machine, ImplementE implement, Color paint, bool far );
+
+/**
+ * @brief How far behind a machine's middle its work shows (turned earth begins there).
+ * @param[in] machine    the machine
+ * @param[in] implement  what it draws
+ * @return metres, 0 for no turned earth
+ */
+float workEarthFrom( MachineE machine, ImplementE implement );
+
+/**
+ * @brief The strip of turned earth behind a plough, one metre long from z = 0 towards -z.
+ * @param[out] mb     where the triangles go
+ * @param[in]  width  how wide
+ */
+void buildTurnedEarth( MeshBuilder &mb, float width );
+
+}   // namespace sunstreak

@@ -1125,7 +1125,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         for ( size_t i = 0; i < models.m_traffic.size(); ++i )
         {
             const VehicleModel &vm = models.m_traffic[i];
-            if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday || vm.m_ridden )
+            if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday || vm.m_ridden ||
+                 ( vm.m_harvest && !m_harvest ) )
                 continue;
             if ( vm.m_fleets != 0 && vm.m_pace < 0.5f && !vm.m_truck && vm.m_where != 1 )
                 tractors.push_back( static_cast<int>( i ) );

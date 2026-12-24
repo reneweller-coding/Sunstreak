@@ -26,7 +26,7 @@ struct ModelSheet
 /**
  * @brief Builds a sheet.
  * @param[in] name  drives1 on (the data shapes that drive), lorries1 to lorries3, bikes (those on two wheels), bodies (everyday cars), cars, traffic1, traffic2, police, scooters, riders, trucks, people1 to people3, heads, seated, hitch, scenes1 on
- *                  (the people of the data shapes), roadside1 on, boats1 on, trains, animals1 on, trees1 (street trees, close by
+ *                  (the people of the data shapes), roadside1 on, boats1 on, trains, machines and farm (the fields' work and buildings), animals1 on, trees1 (street trees, close by
  *                  and afar), trees2 and trees3 (the trees of the countryside, close by and afar) or
  *                  ornaments (animals in the landmarks, put together, and in the sky)
  * @return the sheet (only its ground if the name is unknown)

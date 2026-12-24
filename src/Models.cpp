@@ -1977,6 +1977,7 @@ void Models::buildVehicles()
             addVehicle( made[i * 3], v.m_length, v.m_width, v.m_fleets, v.m_where, v.m_pace, v.m_truck, &made[i * 3 + 1],
                         parksAs( v ) ? &made[i * 3 + 2] : nullptr );
             m_traffic.back().m_plateKind = plateKindOf( v.m_name );
+            m_traffic.back().m_harvest = std::string_view( v.m_name ) == "harvest tractor";
         }
     };
     addRegional( false );
