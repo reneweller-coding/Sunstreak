@@ -28,11 +28,6 @@ roam elk 3 6 18 60 walk 1
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place SAWTOOTH | SAWTOOTH MOUNTAINS | USA | ALPINE | IDAHO
-park mountain
-parkname NATIONAL RECREATION AREA
-roam elk 4 10 18 60 graze 3
-roam pronghorn 3 8 18 60 run 2
-roam moose 1 2 20 55 walk 1
     land 7A9A58 6E8E50 6A8A58
     ranges 5A6470 E0E4EC 11
     hills 30 8 8 0.2
@@ -43,10 +38,11 @@ roam moose 1 2 20 55 walk 1
     p PINE 0.3 4 150
     p PEAK 0.006 200 450 1.2 1.6
     c 7A7E86 EEF0F4
+    p RANCH_FENCE 0.2 4 4 1 1
     p HORSE 0.01 10 80
-    scatter WL_ELK 0.014 10 30 1.1 1.3
-    scatter WL_BEARS_STREAM 0.012 11 35 1.1 1.3
-    scatter WL_GOATS 0.01 13 40 1.1 1.3
+    p CABIN 0.008 10 60
+    scatter WL_ELK 0.012 12 40 1.1 1.3
+    scatter WL_GOATS 0.008 14 45 1.1 1.3
 
 place BEAR_LODGE | DEVILS TOWER | USA | GOLDEN | WYOMING
 park steppe

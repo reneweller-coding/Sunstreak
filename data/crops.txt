@@ -509,3 +509,18 @@ sesame | country:SUDAN, MYANMAR | 8-10 | soya | 0.20
 vanilla | country:MADAGASCAR, COMOROS | all | coffee_bushes | 0.10
 paprika | country:HUNGARY | 8-10 | chillies | 0.07
 date gardens | country:OMAN | all | dates | 0.35
+
+# --- The countryside of 95-countryside.txt
+sugar cane | country:GUYANA, VENEZUELA, GABON | all | sugar_cane | 0.28
+coconuts | country:GUYANA | all | coconuts | 0.16
+pineapples | country:GUYANA | all | pineapples | 0.12
+cassava | country:GUYANA, VENEZUELA | all | cassava | 0.16
+plantains | country:GABON, CENTRAL AFRICAN REPUBLIC, VENEZUELA | all | bananas | 0.18
+peanuts | country:GABON, CENTRAL AFRICAN REPUBLIC | 5-10 | peanuts | 0.18
+maize | country:GABON, CENTRAL AFRICAN REPUBLIC, VENEZUELA | 5-10 | maize | 0.26
+sorghum | country:CENTRAL AFRICAN REPUBLIC, BOTSWANA | 1-5 | sorghum | 0.26
+coffee | country:VENEZUELA, UGANDA, TANZANIA | all | coffee_bushes | 0.12 | above=900
+tea | country:BANGLADESH, UGANDA, TANZANIA, TAIWAN | all | tea | 0.30 | wet
+maize | country:BOTSWANA | 1-4 | maize | 0.24
+watermelons | country:BOTSWANA | 1-5 | melons | 0.20
+millet | country:BOTSWANA | 2-5 | millet | 0.20

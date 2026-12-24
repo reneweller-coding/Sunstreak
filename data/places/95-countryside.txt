@@ -1,0 +1,123 @@
+# The countryside of countries whose other open places are all national parks: villages, fields and farms.
+
+place SREEMANGAL | SREEMANGAL | BANGLADESH | MORNING | SYLHET
+    local শ্রীমঙ্গল
+    land 5E9A3E 4E8A38 7AA84A
+    hills 16 6 4
+    drive 2 0.2 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.7
+    p PALM 0.05 5 90
+    p BANANA 0.05 4 40
+    p BROADLEAF 0.08 10 120
+    c 3E7A34
+    p BAMBOO 0.05 6 70
+
+place POLESIE | POLESIE | BELARUS | MORNING
+    local ПАЛЕССЕ
+    land 6A9A48 5E8E44 8AA050
+    hills 3 1 0 0.25
+    drive 2 0.2 0.95 5
+    bends 0.3 0.25 0.1
+    fields 0.75
+    p BROADLEAF 0.12 6 140
+    c 4E8440
+    p PINE 0.08 14 150
+    p REEDS 0.1 4 50
+
+place TSWAPONG | TSWAPONG HILLS | BOTSWANA | GOLDEN | CENTRAL
+    land B49A5E A88E54 BCA468
+    hills 14 4 2
+    drive 2 0.2 0.97 5
+    bends 0.3 0.3 0.25
+    fields 0.25
+    p ACACIA 0.1 8 160
+    p SHRUB 0.2 2 80 0.5 1
+    c 7A8048
+    p KOPJE 0.008 40 200
+    p TERMITE_MOUND 0.02 6 60
+
+place YADE | YADE HIGHLANDS | CENTRAL AFRICAN REPUBLIC | GOLDEN
+    land 8AA04E 7E9448 A89A54
+    hills 26 8 4
+    drive 2 0.15 0.92 5
+    bends 0.45 0.4 0.35
+    fields 0.3
+    p BROADLEAF 0.12 8 150
+    c 5A8440
+    p GRASS_TUFT 0.3 1 50
+    p TERMITE_MOUND 0.02 6 60
+    p BOULDER 0.03 6 80
+
+place OGOOUE | OGOOUE RIVER | GABON | HAZE | MOYEN-OGOOUE
+    land 3E7E34 38742E 4E8A3E
+    hills 12 4 2 0.3
+    drive 2 0.15 0.95 5
+    bends 0.4 0.35 0.25
+    verge 9A5A3A
+    fields 0.12
+    p JUNGLE_TREE 0.28 8 150
+    p PALM 0.08 5 80
+    p BANANA 0.05 4 30
+    p FERN 0.15 1 20
+
+place DEMERARA | DEMERARA COAST | GUYANA | TROPICAL | MAHAICA
+    sea 1 0 -2
+    land 5EA844 529C3E 7AB04E
+    hills 1 0 0 0.25
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.75
+    p PALM 0.16 4 100
+    p BANANA 0.04 4 40
+    p MANGROVE 0.04 8 60
+
+place SUN_MOON_LAKE | SUN MOON LAKE | TAIWAN | MORNING | NANTOU
+    local 日月潭
+    land 4E8E40 468438 6A9E4A
+    hills 40 16 4 0.3
+    water 2E7A8A
+    drive 2 0.3 0.96 7
+    bends 0.6 0.55 0.5
+    fields 0.35
+    p BROADLEAF 0.14 6 150
+    c 3E7A38
+    p BAMBOO 0.08 5 90
+    p PALM 0.03 5 60
+    p PAGODA 0.003 40 160
+
+place USAMBARA | USAMBARA MOUNTAINS | TANZANIA | MORNING | TANGA
+    land 5E9444 54883E 8A8A4A
+    hills 44 20 10
+    drive 2 0.15 0.95 5
+    bends 0.65 0.6 0.6
+    verge A8683E
+    fields 0.55
+    p EUCALYPTUS 0.08 6 140
+    p BANANA 0.06 4 50
+    p BROADLEAF 0.08 8 150
+    c 3E7434
+
+place KIGEZI | KIGEZI HILLS | UGANDA | MIST | KABALE
+    fog 0.0014
+    land 5E9A44 6AA44A 4E8A3C
+    hills 46 22 10 0.12
+    drive 2 0.15 0.95 5
+    bends 0.65 0.6 0.55
+    fields 0.7
+    p TERRACES 0.012 30 160
+    p EUCALYPTUS 0.08 6 140
+    p BANANA 0.07 4 50
+
+place LOS_LLANOS | LOS LLANOS | VENEZUELA | GOLDEN | BARINAS
+    land 9AA84E 8E9C48 B0A858
+    hills 1 0 0 0.3
+    drive 2 0.2 0.97 5
+    bends 0.2 0.2 0.05
+    fields 0.35
+    p PALM 0.08 8 160
+    p WAX_PALM 0.02 12 150
+    p BROADLEAF 0.05 12 160
+    c 5E8A3E
+    p COW 0.03 8 110
+    p REEDS 0.08 4 60
