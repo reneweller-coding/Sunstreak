@@ -126,3 +126,12 @@ SLABS    | place:ZANZIBAR | C4BCA8 9C9480 | size=0.45
 SLABS    | place:ILHA_DE_MOCAMBIQUE | D4C8AC B4A88C | size=0.7
 TIMBER   | place:GANVIE | 8A6A48 5A4430 | size=0.4
 SLABS    | place:MARDIN | D8BC88 B89C68 | size=0.6
+
+# World cities C
+CONCRETE | place:ADDIS_ABABA | A8A296 8A8478 | kerb=141414,F2F2EC | size=1.2
+WAVES    | place:LUANDA | E8E4DA 3A3838 | size=1.6
+SETTS    | place:MAPUTO | D8D4C8 8A867C | size=0.25
+BRICK    | place:ANTANANARIVO | 9A6A50 7A4E3A | size=0.4
+SETTS    | place:DAMASCUS | B0A288 7A6C58 | size=0.3
+SLABS    | place:AMMAN | DCD4C0 B4AA94 | size=0.6
+TILES    | place:MUSCAT | E8E0D0 B8A890 | kerb=F2F2EC,C8102E | size=0.5

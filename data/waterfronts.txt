@@ -142,3 +142,11 @@ place:LAMU               | harbour | wall=C8BCA0 coping=E4DAC4 boats=OF_DHOW
 place:ZANZIBAR           | harbour | wall=D0C8B4 coping=ECE6D6 boats=OF_DHOW
 place:ILHA_DE_MOCAMBIQUE | promenade
 place:GANVIE             | harbour | rail=none tree=none width=4.5 wall=6A5038 coping=8A6A48 boats=OF_GANVIE_PIROGUE,OF_GANVIE_PIROGUE
+
+# World cities C
+place:ACCRA          | harbour   | boats=PANGA_BOAT rail=none tree=palm
+place:KINSHASA       | riverside | boats=PANGA_BOAT rail=iron
+place:LUANDA         | promenade | rail=balustrade tree=palm boats=PANGA_BOAT
+place:MAPUTO         | promenade | rail=painted tree=palm boats=DHOW
+place:BAGHDAD        | riverside | rail=parapet wall=B48A5C coping=D0AC7C boats=ABRA_BOAT
+place:MUSCAT         | harbour   | rail=iron wall=C8B090 coping=E8DCC0 boats=DHOW,OF_DHOW

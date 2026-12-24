@@ -411,3 +411,21 @@ tree | place:AGADEZ, place:DJENNE | NEEM
 tree | place:LALIBELA | none
 tree | place:MARDIN | CYPRESS
 furniture | place:CHEFCHAOUEN, place:GHADAMES, place:DJENNE, place:LAMU, place:AGADEZ, place:GANVIE | CLAY_POT_STACK WATER_JARS BENCH_WOOD
+
+# World cities C
+lamp | place:ADDIS_ABABA, place:ANTANANARIVO | LAMP_COBRA_WOOD
+lamp | place:ACCRA, place:KINSHASA | LAMP_SOLAR | reach=1.35
+lamp | place:LUANDA, place:MAPUTO | LAMP_GLOBES | reach=0
+lamp | place:DAMASCUS | LAMP_WALL_LANTERN | reach=0.6
+wires | place:ADDIS_ABABA, place:ACCRA, place:KINSHASA, place:ANTANANARIVO, place:DAMASCUS | loose
+wires | place:BAGHDAD | tangle
+wires | place:LUANDA, place:MAPUTO, place:AMMAN | tidy
+wires | place:MUSCAT | none
+tree | place:ADDIS_ABABA | JACARANDA NEEM
+tree | place:ACCRA, place:LUANDA | PALM*3 FLAMETREE
+tree | place:KINSHASA | FLAMETREE*2 PALM
+tree | place:MAPUTO | JACARANDA*6 FLAMETREE
+tree | place:ANTANANARIVO | JACARANDA
+tree | place:BAGHDAD, place:MUSCAT | PALM
+tree | place:DAMASCUS | ORANGE*2 CYPRESS
+tree | place:AMMAN | CYPRESS

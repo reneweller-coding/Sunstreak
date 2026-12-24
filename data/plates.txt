@@ -1343,3 +1343,10 @@ code place:SAPA | 24:760 29:90 25:90 30:15 51:15 15:15 43:15
 code country:WALES | CA:250 CE:250 CP:250 CF:250
 code place:SNOWDONIA | CX:380 CY:380 CU:90 DK:90 CA:15 CE:15 CP:15 CF:15
 # END codes
+
+# World cities C
+code place:ADDIS_ABABA | AA:1
+code place:ACCRA | GR:6 GT:3 GW:1
+code place:MAPUTO | MC:1
+code place:ANTANANARIVO | T:1
+code place:BAGHDAD | 11:1

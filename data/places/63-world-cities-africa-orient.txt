@@ -1,136 +1,307 @@
-# World cities of the tour, each with houses and a building of its own (landmarks/99w3-world-cities-africa-orient.txt).
+# World cities of the tour, each with houses and a building of its own (landmarks/99w-world-c.txt).
 
 place ADDIS_ABABA | ADDIS ABABA | ETHIOPIA | MORNING | ADDIS ABABA
     local አዲስ አበባ
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 70
+    ranges 5A7080 96AAB8 10
+    land 7E8A48 9A6A44 8A8A5A
+    verge A86A44
+    hills 20 10 4
+    drive 3 1.1 0.97 4
+    bends 0.4 0.35 0.25
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E0D4B8 8A9098
+    p FLAT_HOUSE 0.06 8 60
+    c E0D4B8 8A9098
+    p GLASS_TOWER 0.01 40 200
+    c D8D8D4
+    p EUCALYPTUS 0.09 8 80
+    p BROADLEAF 0.02 4 40
+    c 4E8A38
+    landmark WC_ADDIS_LION 24 36
+    landmark WC_ADDIS_LION 24 36
+    landmark WC_ADDIS_CATHEDRAL 44 60
+    landmark WC_ADDIS_CATHEDRAL 44 60
+    scatter BUNNA_CEREMONY 0.008 3 8
+    scatter CORN_ROASTER 0.008 2 6
+    scatter SCHOOL_WALKERS 0.006 2 5
+    scatter STREET_TAILOR 0.006 2 6
 
 place ACCRA | ACCRA | GHANA | TROPICAL
     town
-    land 7E9258 748850 88946A
+    pollution 65
+    sea 0 1 -3
+    water 1F7E90
+    land B89060 AC8454 C0A070
+    verge C09868
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.35 0.3 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E8C878 9A5A3A
+    p FLAT_HOUSE 0.06 8 60
+    c E8C878 9A5A3A
+    p GLASS_TOWER 0.006 60 220
+    c D8DCE0
+    p PALM 0.06 3 30
+    p BROADLEAF 0.02 5 50
+    c 3E8034
+    landmark WC_ACCRA_ARCH 16 22
+    landmark WC_ACCRA_ARCH 16 22
+    landmark WC_ACCRA_LIGHTHOUSE 14 26
+    landmark WC_ACCRA_LIGHTHOUSE 14 26
+    scatter BEACHED_PIROGUES 0.012 10 40
+    scatter FANTASY_COFFINS 0.006 3 8
+    scatter HEAD_TRAY_SELLERS 0.012 2 6
+    scatter MARKET_UMBRELLAS 0.008 3 10
+    scatter PLANTAIN_STALL 0.006 2 6
 
 place KINSHASA | KINSHASA | DR CONGO | HAZE | KINSHASA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 80
+    sea 0 1 -4
+    fresh
+    water 6A5638
+    land 5E8A40 96603C 7A8A50
+    verge A87048
+    drive 3 1.1 0.97 3
+    bends 0.3 0.3 0.15
+    lamps 36
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E8DCC0 9A5A40
+    p FLAT_HOUSE 0.06 8 60
+    c E8DCC0 9A5A40
+    p GLASS_TOWER 0.008 50 200
+    c D0D4D8
+    p PALM 0.03 4 40
+    p JUNGLE_TREE 0.02 20 120
+    p BROADLEAF 0.04 4 40
+    c 2E6E2A
+    landmark WC_KIN_TOWER 70 110
+    landmark WC_KIN_TOWER 70 110
+    landmark WC_KIN_STEAMER 40 70
+    floating
+    landmark WC_KIN_STEAMER 40 70
+    floating
+    scatter CONGO_RIVER_BARGE 0.006 40 140
+    floating
+    scatter HEAD_TRAY_SELLERS 0.01 2 6
+    scatter CHARCOAL_SACKS 0.006 2 5
+    scatter AIRTIME_KIOSK 0.006 2 6
 
 place LUANDA | LUANDA | ANGOLA | GOLDEN | LUANDA
     town
-    land 7E9258 748850 88946A
+    pollution 70
+    sky 5A9AD8 F0E0C8
+    sea 0 1 -3
+    water 1C6E8E
+    land B89468 A8845C C4A47A
+    verge C49C70
+    hills 10 6 2
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.55 0.35 0.2
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E8A8A0 A84C34
+    p FLAT_HOUSE 0.06 8 60
+    c E8A8A0 A84C34
+    p GLASS_TOWER 0.014 50 200
+    c C8D8E0
+    p PALM 0.08 3 24
+    landmark WC_LUANDA_FORT 60 80
+    landmark WC_LUANDA_FORT 60 80
+    landmark WC_LUANDA_MAUSOLEUM 80 130
+    landmark WC_LUANDA_MAUSOLEUM 80 130
+    scatter BEACHED_PIROGUES 0.008 10 40
+    scatter HEAD_TRAY_SELLERS 0.01 2 6
+    scatter MARKET_UMBRELLAS 0.008 3 10
+    scatter ROYAL_PALMS 0.008 4 30
 
 place MAPUTO | MAPUTO | MOZAMBIQUE | NOON | MAPUTO
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 55
+    sea 0 1 -5
+    water 2A7486
+    land 8A9A58 A87A50 9A9A68
+    verge B08860
+    drive 3 1.2 0.97 0
+    bends 0.25 0.25 0.1
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0E4C8 A8402C
+    p FLAT_HOUSE 0.06 8 60
+    c F0E4C8 A8402C
+    p GLASS_TOWER 0.01 50 200
+    c D8DCD8
+    p PALM 0.025 4 40
+    p BROADLEAF 0.03 5 40
+    c 8A68C0
+    landmark WC_MAPUTO_STATION 28 40
+    landmark WC_MAPUTO_STATION 28 40
+    landmark WC_MAPUTO_BRIDGE 90 140
+    floating
+    landmark WC_MAPUTO_BRIDGE 90 140
+    floating
+    scatter MANGO_SHADE_TREE 0.006 5 16
+    scatter HEAD_TRAY_SELLERS 0.008 2 6
+    scatter ROYAL_PALMS 0.008 4 30
+    scatter DHOW 0.004 50 160
+    floating
 
 place ANTANANARIVO | ANTANANARIVO | MADAGASCAR | GOLDEN | ANALAMANGA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 70
+    ranges 6A7A78 A8B8B0 9
+    land 7A8A40 9A5434 8A7A48
+    verge A85A38
+    hills 26 14 8
+    drive 2 0.95 0.96 6
+    bends 0.5 0.45 0.3
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.22 4 30
+    c B0563C 8A3A2A
+    p FLAT_HOUSE 0.12 10 120
+    c B8603E 8A3A2A
+    p BROADLEAF 0.04 8 90
+    c 4E7A34
+    p PINE 0.015 30 160
+    landmark WC_TANA_ROVA 80 120
+    landmark WC_TANA_ROVA 80 120
+    landmark WC_TANA_COLUMN 34 50
+    landmark WC_TANA_COLUMN 34 50
+    scatter POUSSE_POUSSE 0.01 2 5
+    scatter ZEBU_CART 0.006 2 6
+    scatter TRAVELLERS_PALM 0.006 6 30
+    scatter HEAD_TRAY_SELLERS 0.008 2 6
 
 place BAGHDAD | BAGHDAD | IRAQ | HAZE | BAGHDAD
     local بغداد
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 80
+    sky 8AAAD0 E8D4B0
+    sea 0 1 -4
+    fresh
+    water 6A7048
+    land B89C6C AC9060 BCA478
+    verge C4AC80
+    drive 3 1.15 0.97 4
+    bends 0.3 0.3 0.1
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c C89C68 7A4A2A
+    p FLAT_HOUSE 0.06 8 60
+    c C89C68 7A4A2A
+    p DATE_PALM 0.09 4 60
+    p GLASS_TOWER 0.004 80 220
+    c D8CCB0
+    landmark WC_BAGHDAD_SHAHEED 56 80
+    landmark WC_BAGHDAD_SHAHEED 56 80
+    landmark WC_BAGHDAD_GATE 26 40
+    landmark WC_BAGHDAD_GATE 26 40
+    scatter TANNUR_BAKER 0.006 2 6
+    scatter SHISHA_CAFE 0.006 3 8
+    scatter POMEGRANATE_STALL 0.008 2 6
+    scatter ABRA_BOAT 0.004 30 90
 
 place DAMASCUS | DAMASCUS | SYRIA | GOLDEN
     local دمشق
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 75
+    ranges 9A7A68 C8A894 12
+    land B8A074 A89068 B4A484
+    verge C0A880
+    hills 8 6 2
+    drive 2 0.9 0.96 3
+    bends 0.4 0.35 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.22 4 32
+    c E4D4B0 8A8478
+    p FLAT_HOUSE 0.05 8 60
+    c E4D4B0 8A8478
+    p CYPRESS 0.015 8 60
+    p POPLAR 0.012 20 90
+    p BROADLEAF 0.02 5 40
+    c 5A7E38
+    landmark WC_DAMASCUS_MOSQUE 44 62
+    landmark WC_DAMASCUS_MOSQUE 44 62
+    landmark WC_DAMASCUS_SOUQ 20 32
+    landmark WC_DAMASCUS_SOUQ 20 32
+    scatter SAJ_STALL 0.008 2 6
+    scatter MINT_TEA_TERRACE 0.006 3 8
+    scatter SPICE_CONES 0.008 2 6
+    scatter SABIL_WATER_JARS 0.006 2 5
 
 place AMMAN | AMMAN | JORDAN | DESERT
     local عمّان
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 60
+    sky 5A96D8 E8DCC0
+    ranges 9A8468 C4B098 9
+    land C0AC84 B4A078 C8B894
+    verge C8B490
+    hills 30 16 8
+    drive 3 1.0 0.97 6
+    bends 0.5 0.45 0.3
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 30
+    c E8E0CC B04830
+    p FLAT_HOUSE 0.16 10 140
+    c E4DCC4 B04830
+    p GLASS_TOWER 0.004 100 240
+    c D0D4D8
+    p CYPRESS 0.012 6 60
+    p OLIVE 0.015 10 70
+    landmark WC_AMMAN_THEATRE 40 60
+    landmark WC_AMMAN_THEATRE 40 60
+    landmark WC_AMMAN_CITADEL 45 75
+    landmark WC_AMMAN_CITADEL 45 75
+    scatter FALAFEL_STAND 0.008 2 6
+    scatter OLIVE_OIL_STALL 0.006 2 6
+    scatter SAJ_STALL 0.006 2 6
+    scatter SATELLITE_DISH_ROOFS 0.004 16 50
 
 place MUSCAT | MUSCAT | OMAN | DESERT | MUSCAT
     local مسقط
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 45
+    sky 4A90D8 E8E0CC
+    ranges 5A4236 94705C 16
+    sea 0 1 -3
+    water 14707E
+    land A8845C 9A7650 B09068
+    verge B89870
+    hills 22 14 7
+    drive 3 1.1 0.98 0
+    bends 0.5 0.4 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 32
+    c F6F4EC 6A4226
+    p FLAT_HOUSE 0.07 8 60
+    c F6F4EC 6A4226
+    p ROCK 0.03 30 200
+    c 6A4A38
+    p BUTTE 0.004 90 300
+    c 74503C
+    p DATE_PALM 0.02 4 30
+    landmark WC_MUSCAT_JALALI 55 90
+    landmark WC_MUSCAT_JALALI 55 90
+    landmark WC_MUSCAT_MIRANI 55 90
+    landmark WC_MUSCAT_MIRANI 55 90
+    landmark WC_MUSCAT_BURNER 30 55
+    landmark WC_MUSCAT_BURNER 30 55
+    scatter DHOW 0.008 40 140
+    floating
+    scatter FRANKINCENSE_TREE 0.004 8 30
+    scatter SPICE_CONES 0.004 2 6
