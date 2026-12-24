@@ -245,7 +245,7 @@ shape KITE_FLYERS
     home AFGHANISTAN, PAKISTAN, INDIA:GUJARAT, INDIA:RAJASTHAN, GUATEMALA, CHINA:SHANDONG | 0.003 1 15 | country
     # Kite flyers on a rooftop and a field: boys with reels of string, a sky full of small paper kites in bright colours.
 repeat 3 0 0 2
-person 0 0 -2 -90 hold child man top tshirt E8E0D0 bottom shorts 3A4A6A skin 4A3020 scale 1.2 hand -0.03 1.2 -2.02
+person 0 0 -2 -90 hold child man top tshirt E8E0D0 bottom shorts 3A4A6A skin 9A6840 scale 1.2 hand -0.03 1.2 -2.02
     tube 0 1.2 -2 -3 12 -6 0.006 3 F2F2F2
     tube 0 1.2 0 -1 15 2 0.006 3 F2F2F2
     tube 0 1.2 2 2 10 6 0.006 3 F2F2F2

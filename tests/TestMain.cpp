@@ -2420,6 +2420,57 @@ int main()
         check( dirndl > 15 && dirndlElsewhere == 0 && hose > 10 && kimono > 12 && sari > 60 && shuka > 150 && shukaKenya < 40 &&
                    ushanka > 100 && monks > 3 && cowboys > 120 && cowboysNY == 0,
                "dress by country and region: Bavaria, Japan, India, the Maasai, a Russian winter, Thailand, Texas" );
+        {   // The people of each land: skin, hair and what is plausible on its streets.
+            auto bright = []( Color c ) { return ( 30 * c.r + 59 * c.g + 11 * c.b ) / 100; };
+            auto fair = [bright]( const Look &l ) { return !l.m_old && bright( l.m_hair ) > 90; };
+            auto dark = [bright]( const Look &l ) { return bright( l.m_skin ) < 110; };
+            int  fairWrong = 0, fairDark = 0;
+            std::set<std::string> toured;
+            for ( int b = 0; b < biomeCount(); ++b )
+                if ( biomeDef( static_cast<BiomeE>( b ) ).m_country ) toured.insert( biomeDef( static_cast<BiomeE>( b ) ).m_country );
+            for ( const std::string &name : toured )
+            {
+                const char *country = name.c_str();
+                const FleetE fleet = countryInfo( country ).m_fleet;
+                const bool   black = fleet == FleetE::EAST_ASIA || fleet == FleetE::SOUTH_ASIA || fleet == FleetE::SOUTHEAST_ASIA ||
+                                     fleet == FleetE::AFRICA || std::strcmp( country, "MONGOLIA" ) == 0;
+                // South Africa is mixed: its white minority's hair is in its list.
+                if ( black && std::strcmp( country, "SOUTH AFRICA" ) != 0 )
+                {
+                    const int n = wearing( fleet, country, nullptr, false, fair );
+                    if ( n ) std::printf( "      fair hair: %d in %s\n", n, country );
+                    fairWrong += n;
+                }
+                fairDark += wearing( fleet, country, nullptr, false,
+                                     [&]( const Look &l ) { return fair( l ) && bright( l.m_skin ) < 150; } );
+            }
+            const int sweden = wearing( FleetE::EUROPE, "SWEDEN", nullptr, false, fair );
+            const int haiti = wearing( FleetE::LATIN, "HAITI", nullptr, false, dark );
+            const int argentina = wearing( FleetE::LATIN, "ARGENTINA", nullptr, false, dark );
+            auto sari = []( const Look &l ) { return l.m_full == FullE::SARI; };
+            auto conical = []( const Look &l ) { return l.m_head == HeadE::CONICAL; };
+            auto fur = []( const Look &l ) { return l.m_head == HeadE::USHANKA; };
+            auto robe = []( const Look &l ) { return !l.m_female && l.m_full == FullE::ROBE; };
+            auto scarf = []( const Look &l ) { return l.m_female && l.m_head == HeadE::HEADSCARF; };
+            const int saris = wearing( FleetE::SOUTH_ASIA, "PAKISTAN", nullptr, false, sari ) +
+                              wearing( FleetE::SOUTH_ASIA, "BHUTAN", nullptr, false, sari );
+            const int hatsVietnam = wearing( FleetE::SOUTHEAST_ASIA, "VIETNAM", nullptr, false, conical );
+            const int hatsThailand = wearing( FleetE::SOUTHEAST_ASIA, "THAILAND", nullptr, false, conical );
+            const int furRomania = wearing( FleetE::EASTERN, "ROMANIA", nullptr, true, fur );
+            const int robesTunis = wearing( FleetE::ARABIA, "TUNISIA", nullptr, false, robe );
+            const int robesRiyadh = wearing( FleetE::ARABIA, "SAUDI ARABIA", nullptr, false, robe );
+            const int scarvesLebanon = wearing( FleetE::ARABIA, "LEBANON", nullptr, false, scarf );
+            const int scarvesIndonesia = wearing( FleetE::SOUTHEAST_ASIA, "INDONESIA", nullptr, false, scarf );
+            std::printf( "      of 600: fair %d in Sweden, dark skin %d in Haiti and %d in Argentina, saris %d, pointed hats %d/%d, "
+                         "fur %d, robes %d/%d, scarves %d/%d\n",
+                         sweden, haiti, argentina, saris, hatsVietnam, hatsThailand, furRomania, robesTunis, robesRiyadh,
+                         scarvesLebanon, scarvesIndonesia );
+            check( fairWrong == 0 && fairDark == 0 && sweden > 200 && haiti > 400 && argentina < 40,
+                   "skin and hair are those of the land, no fair hair where there is none" );
+            check( saris == 0 && hatsVietnam > 60 && hatsThailand < 30 && furRomania == 0 && robesTunis < 30 && robesRiyadh > 150 &&
+                       scarvesLebanon < 120 && scarvesIndonesia > 120,
+                   "everyday dress fits the country: saris, pointed hats, fur caps, robes, head scarves" );
+        }
         {   // The rounded shapes: smoothed corners stay on their faces' side, and the models stay within their budgets.
             MeshBuilder cube;
             cube.box( Vector3{ 0, 0, 0 }, Vector3{ 1, 1, 1 }, Color{ 255, 255, 255, 255 } );

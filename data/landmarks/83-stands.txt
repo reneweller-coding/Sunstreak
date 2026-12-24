@@ -959,7 +959,7 @@ shape STAND_SUGARCANE
     tube -0.2 0.92 0.2 -0.2 0.92 0.75 0.025 5 6A8A3A
     tube -0.4 0 0 -0.4 2.3 0 0.03 5 DADADA
     cyl -0.4 2.25 0 1.1 0.06 0.45 10 E8B81E
-person -0.6 0 0.6 0 stand man top shirt F2F2F2 bottom trousers 6A6A6A skin 7A5236 hair 1E1A18
+person -0.6 0 0.6 0 stand man top shirt F2F2F2 bottom trousers 6A6A6A skin 9A6840 hair 1E1A18
 
 shape STAND_FRUIT_CART
     # A fruit cart: a wooden hand cart piled with bananas and mangoes under a big parasol.
@@ -992,7 +992,7 @@ shape STAND_COCONUTS
     tube -0.3 0 -0.6 -0.3 2.2 -0.6 0.03 5 DADADA
     cyl -0.3 2.15 -0.6 1.1 0.06 0.45 10 F2F2F2
     cyl -0.45 0 -1.1 0.16 0.14 0.42 8 5A4430
-person -0.42 0 -1.1 0 sit man top shirt E8B81E bottom trousers 3A3A4A skin 7A5236 hair 1E1A18 hat straw D8C080 seat 0.42
+person -0.42 0 -1.1 0 sit man top shirt E8B81E bottom trousers 3A3A4A skin 9A6840 hair 1E1A18 hat straw D8C080 seat 0.42
 
 shape STAND_KING_COCONUT
     # King coconuts and curd: orange bunches hung from a frame, clay pots of buffalo curd on a bench.
