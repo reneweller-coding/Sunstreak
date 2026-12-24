@@ -1,0 +1,550 @@
+# Town houses of the cities of the Americas (package "Real cities C"): 10 m lots, fronts at +x = 6, flat below 4.2 m.
+
+shape VEGAS_CASINO_FRONT
+    # A casino front of our own on the night strip: a marquee hung with bulbs over the pavement, the word
+    # CASINO in a lit frame, neon fins and a crown of bulbs.
+    box 0 5.5 0 6 5.5 5 A
+    box 6.6 4.6 0 0.65 0.3 4.9 2A1A30
+    box 7.28 4.6 0 0.03 0.16 4.9 FFD040 glow
+    repeat 13 0 0 0.76
+    box 7.32 4.35 -4.56 0.05 0.08 0.09 FFF4C0 glow
+    repeat 13 0 0 0.76
+    box 7.32 4.87 -4.56 0.05 0.08 0.09 FFF4C0 glow
+    box 6.08 7 0 0.08 1.7 4.3 1A0A20
+    box 6.18 8.62 0 0.03 0.09 4.3 FF2E88 glow
+    box 6.18 5.38 0 0.03 0.09 4.3 FF2E88 glow
+    mirror
+    box 6.18 7 4.25 0.03 1.6 0.09 FF2E88 glow
+    text 6.2 7 0 1.6 FFE040 CASINO
+    repeat 9 0 0 1.1
+    box 6.1 10.2 -4.4 0.08 0.9 0.1 40E8FF glow
+    box 6.1 11.2 0 0.12 0.14 5 FFC030 glow
+    dome 0 11 0 3.6 2.6 B
+    ring 10 3.7 0
+    box 0 11.3 0 0.16 0.16 0.16 FFF4C0 glow
+    spire 0 13.6 0 0.25 2.4 6 FF2E88 glow
+    windows -6 4 -4.5 0 1 9 6 0.2
+
+shape VEGAS_SHOW_FRONT
+    # A theatre of the strip: a stepped front outlined in neon, a great sign with the word SHOW and a star on the roof.
+    box 0 4.8 0 6 4.8 5 A
+    box 0 10.2 0 6 0.6 3.4 A
+    box 6.05 9.6 0 0.05 0.09 5 40E8FF glow
+    box 6.05 10.8 0 0.05 0.09 3.4 40E8FF glow
+    repeat 3 0 0.7 0
+    box 6.05 4.5 0 0.04 0.06 4.9 FF2E88 glow
+    mirror
+    box 6.06 7.1 4.6 0.05 2.4 0.1 FFC030 glow
+    casements 6 6.6 -4 0 1 8 2.4 4 1 1.1 1.8 FFD060 lit 0.8
+    box 5.2 13 0 0.25 2.2 4.4 140A2A
+    text 5.5 13 0 2.2 40E8FF SHOW
+    repeat 11 0 0 0.84
+    box 5.5 15.05 -4.2 0.06 0.1 0.1 FFF4C0 glow
+    repeat 11 0 0 0.84
+    box 5.5 10.95 -4.2 0.06 0.1 0.1 FFF4C0 glow
+    tri 5.5 18 0 5.5 15.6 -0.75 5.5 15.6 0.75 FFE040 glow
+    tri 5.5 15 0 5.5 16.9 1.1 5.5 16.9 -1.1 FFE040 glow
+    tube 5.2 10.8 -3 5.2 11 -3 0.15 4 888C94
+    windows -6 4 -4.5 0 1 9 4.6 0.2
+
+shape VEGAS_WEDDING_CHAPEL
+    # A little white wedding chapel between the big fronts: a gable to the street, a steeple, a pink neon heart and the
+    # word WEDDINGS.
+    box 0 3.3 0 6 3.3 5 F4F0EC
+    tri 6 6.6 -5 6 6.6 5 6 10.6 0 F4F0EC
+    quad 6.2 6.6 -5 6.2 10.7 0 -6 10.7 0 -6 6.6 -5 B
+    quad 6.2 10.7 0 6.2 6.6 5 -6 6.6 5 -6 10.7 0 B
+    tube 6.25 6.6 -5 6.25 10.75 0 0.09 4 FF4FA8 glow
+    tube 6.25 10.75 0 6.25 6.6 5 0.09 4 FF4FA8 glow
+    box 6.06 5.3 0 0.06 0.8 4.6 3A0C28
+    text 6.2 5.3 0 0.95 FF80C0 WEDDINGS
+    tube 6.15 7.4 0 6.15 8.4 -0.9 0.11 5 FF2060 glow
+    tube 6.15 8.4 -0.9 6.15 8.8 -0.45 0.11 5 FF2060 glow
+    tube 6.15 8.8 -0.45 6.15 8.3 0 0.11 5 FF2060 glow
+    tube 6.15 8.3 0 6.15 8.8 0.45 0.11 5 FF2060 glow
+    tube 6.15 8.8 0.45 6.15 8.4 0.9 0.11 5 FF2060 glow
+    tube 6.15 8.4 0.9 6.15 7.4 0 0.11 5 FF2060 glow
+    box 4.6 11.4 0 0.8 1.2 0.8 F4F0EC
+    box 5.42 11.6 0 0.02 0.6 0.35 FFD880 glow
+    spire 4.6 12.6 0 1.1 3.6 8 B
+    blob 4.6 16.4 0 0.2 0.2 0.2 FFE040 glow
+    windows -6 4 -4.5 0 1 9 1.6 0.2
+
+shape VEGAS_MOTEL
+    # A two-floor motel of the old strip: a gallery with a rail and coloured doors, a flat roof with a neon edge and a tall
+    # board with MOTEL in lights.
+    box 0 3.7 0 6 3.7 5 A
+    box 6.5 4.3 0 0.5 0.09 4.95 E8E4DC
+    railing 7 4.39 -4.9 0 1 9.8 0.95 30D8C8 16
+    repeat 4 0 0 2.4
+    box 6.03 5.45 -4 0.03 1.05 0.5 E8406A
+    repeat 4 0 0 2.4
+    box 6.03 5.7 -2.95 0.02 0.6 0.4 C lit
+    box 6.6 7.45 0 0.6 0.1 5 E8E4DC
+    box 7.22 7.45 0 0.03 0.07 5 40FFB0 glow
+    box 5.4 10.4 -2 0.25 2.9 1.6 101840
+    text 5.68 12.4 -2 0.75 FF5040 MO
+    text 5.68 11.2 -2 0.75 FF5040 TEL
+    text 5.68 9.6 -2 0.5 40FFB0 VACANCY
+    mirror
+    box 5.68 10.4 -0.45 0.04 2.9 0.06 FFE040 glow
+    tri 5.68 14.8 -2 5.68 13.4 -2.7 5.68 13.4 -1.3 FFE040 glow
+    windows -6 4 -4.5 0 1 9 2.4 0.2
+
+shape BRASILIA_COMERCIO
+    # A low shop block of a Brasilia superquadra: a flat concrete slab overhanging the walk, a band of glass and a screen
+    # of pierced concrete bricks above, painted in one strong colour.
+    box 0 4 0 6 4 5 E8E6E0
+    box 6.7 4.38 0 0.75 0.14 5 F4F2EC
+    box 6.02 6 0 0.02 1.3 5 3A5868 glass
+    repeat 14 0 0 0.7
+    box 6.3 6 -4.55 0.22 1.3 0.05 F4F2EC
+    repeat 3 0 0.65 0
+    box 6.3 5.35 0 0.22 0.04 5 F4F2EC
+    box 6.55 8 0 0.7 0.18 5 F4F2EC
+    box 0 8.8 0 4 0.7 3 A
+    casements -6 4.4 -5 0 1 10 2.6 4 1 1.6 1.4 D8D6D0 lit 0.3
+
+shape CANBERRA_OFFICE
+    # A low office of the capital: three floors behind long flat sun shades of white concrete, a plant room set back.
+    box 0 6.2 0 6 6.2 5 A
+    repeat 3 0 2.7 0
+    box 6.02 5.6 0 0.02 0.95 5 4A6878 glass
+    repeat 4 0 2.7 0
+    box 6.55 4.4 0 0.6 0.11 5 F2F0EA
+    repeat 5 0 0 2.45
+    box 6.12 8.2 -4.9 0.1 3.9 0.08 F2F0EA
+    box -1 13 0 3.5 0.6 3.2 B8BCC0
+    casements -6 4.4 -5 0 1 10 7.4 4 3 1.6 1.5 F2F0EA lit 0.3
+
+shape CANBERRA_CIVIC
+    # The Melbourne and Sydney buildings' style of the city centre: cream walls, a colonnade of round arches on the first
+    # floor, a low tiled roof with wide eaves.
+    box 0 4.7 0 6 4.7 5 A
+    box 6.3 4.35 0 0.3 0.14 5 F4EEDC
+    casements 6 4.9 -4.8 0 1 9.6 2.6 4 1 1.3 2.3 4A3428 lit 0.35
+    repeat 5 0 0 2.4
+    cyl 6.55 4.4 -4.8 0.17 0.15 2.5 8 F4EEDC
+    repeat 4 0 0 2.4
+    tri 6.55 7.6 -4.8 6.55 6.9 -4.8 6.55 7.6 -4 F4EEDC
+    repeat 4 0 0 2.4
+    tri 6.55 7.6 -2.4 6.55 7.6 -3.2 6.55 6.9 -2.4 F4EEDC
+    box 6.3 7.85 0 0.3 0.28 5 F4EEDC
+    box 6.02 8.75 0 0.02 0.3 5 E0D6BC
+    hip 0 9.4 0 6.6 5 2.4 0 B
+    casements -6 4.4 -5 0 1 10 4 4 1 1.1 1.8 F4EEDC lit 0.3
+
+shape CANBERRA_FINS
+    # A newer office of the parliamentary triangle: a white frame on a set-back glass wall with deep vertical blades.
+    box 0 5 0 6 5 5 E8E6E0
+    box 6.02 6.9 0 0.02 2.6 4.7 506A70 glass
+    repeat 11 0 0 0.94
+    box 6.55 6.9 -4.7 0.5 2.7 0.06 A
+    box 6.55 9.8 0 0.6 0.25 5 FAFAF6
+    box 6.55 4.34 0 0.6 0.1 5 FAFAF6
+    casements -6 4.4 -5 0 1 10 5 4 2 1.5 1.4 D8D6D0 lit 0.3
+
+shape ACAPULCO_HOTEL_SLAB
+    # A bay hotel of the fifties: a white slab with a balcony along every floor, a coloured stair wall, a flat canopy
+    # crown on thin posts.
+    box 0 18 0 4.5 18 9 A
+    repeat 9 0 3.6 0
+    box 4.52 5.4 0 0.02 1.2 8.6 3A6A80 glass
+    repeat 10 0 3.6 0
+    box 5.3 4.36 0 0.8 0.12 9 F8F6F0
+    repeat 9 0 3.6 0
+    box 6.06 4.95 0 0.04 0.5 9 F8F6F0
+    repeat 4 0 0 6
+    box 5.3 20.2 -9 0.8 15.9 0.07 F8F6F0
+    box 1 19 -10 4 19 1 B
+    mirror
+    tube 3 36 5 3 38.6 5 0.12 5 E8E4DC
+    box 0 38.8 0 5.6 0.22 7.5 F8F6F0
+    windows -4.5 4 -9 0 1 18 30 0.25 3.6
+
+shape ACAPULCO_HOTEL_ARC
+    # A hotel on the bay with a curved front stepping back: balcony bands in white on a coral or turquoise tower, a round
+    # restaurant on top.
+    box -0.5 15 0 4 15 4 A
+    mirror
+    quad 3.5 0 4 1.5 0 9 1.5 30 9 3.5 30 4 A:0.9
+    mirror
+    quad 1.5 0 9 -4.5 0 6 -4.5 30 6 1.5 30 9 A:0.8
+    repeat 8 0 3.4 0
+    box 4 4.75 0 0.55 0.45 4.1 F8F6F0
+    repeat 8 0 3.4 0
+    tube 4.45 4.6 4 2.2 4.6 9.2 0.35 4 F8F6F0
+    repeat 8 0 3.4 0
+    tube 4.45 4.6 -4 2.2 4.6 -9.2 0.35 4 F8F6F0
+    repeat 8 0 3.4 0
+    box 3.52 5.9 0 0.02 0.95 3.6 2A4A60 glass
+    cyl -0.5 30 0 3 3 2.6 12 4A7A90 glass
+    cyl -0.5 32.6 0 4.6 4.6 0.5 14 F8F6F0
+    dome -0.5 33.1 0 2.6 1.2 B
+
+shape ACAPULCO_PALAPA_HOUSE
+    # A house of the old town by the bay: a bright front with a balcony and a roof terrace under a thatched palm roof.
+    box 0 3.7 0 6 3.7 5 A
+    casements 6 4.6 -4.6 0 1 9.2 2.3 3 1 1.3 1.9 F8F6F0 lit 0.35 shutters B
+    box 6.45 4.3 0 0.45 0.1 4.9 F8F6F0
+    railing 6.9 4.4 -4.85 0 1 9.7 0.9 F8F6F0 18
+    box 6.05 7.4 0 0.1 0.14 5 F8F6F0
+    railing 6 7.55 -4.9 0 1 9.8 0.85 F8F6F0 14
+    mirror
+    mirrorx
+    cyl 4 7.4 4.2 0.13 0.11 2.7 6 8A6038
+    hip 0 10 0 5.4 4.9 3 0.1 B89050
+    hip 0 9.8 0 5.5 4.95 2.2 0.05 9A7438
+    casements -6 4.4 -5 0 1 10 2.6 3 1 1.1 1.5 F8F6F0 lit 0.3
+
+shape VERACRUZ_PORTALES
+    # The portals round the square of Veracruz: a white upper loggia of round arches with a rail, a cornice and a balustrade
+    # on the flat roof.
+    box 0 4.8 0 6 4.8 5 A
+    box 6.3 4.36 0 0.35 0.14 5 F6F2E8
+    box 6.02 6.3 0 0.02 1.9 4.9 4A3A34
+    repeat 5 0 0 2.42
+    box 6.45 5.69 -4.85 0.14 1.29 0.15 A
+    quad 6.55 6.98 -4.9 6.55 7.7 -4.55 6.55 8.2 -4.55 6.55 8.2 -4.9 A
+    quad 6.55 7.7 -4.55 6.55 7.93 -3.75 6.55 8.2 -3.75 6.55 8.2 -4.55 A
+    quad 6.55 7.93 -3.75 6.55 7.7 -2.95 6.55 8.2 -2.95 6.55 8.2 -3.75 A
+    quad 6.55 7.7 -2.95 6.55 6.98 -2.6 6.55 8.2 -2.6 6.55 8.2 -2.95 A
+    quad 6.55 6.98 -2.4 6.55 7.7 -2.05 6.55 8.2 -2.05 6.55 8.2 -2.4 A
+    quad 6.55 7.7 -2.05 6.55 7.93 -1.25 6.55 8.2 -1.25 6.55 8.2 -2.05 A
+    quad 6.55 7.93 -1.25 6.55 7.7 -0.45 6.55 8.2 -0.45 6.55 8.2 -1.25 A
+    quad 6.55 7.7 -0.45 6.55 6.98 -0.1 6.55 8.2 -0.1 6.55 8.2 -0.45 A
+    quad 6.55 6.98 0.1 6.55 7.7 0.45 6.55 8.2 0.45 6.55 8.2 0.1 A
+    quad 6.55 7.7 0.45 6.55 7.93 1.25 6.55 8.2 1.25 6.55 8.2 0.45 A
+    quad 6.55 7.93 1.25 6.55 7.7 2.05 6.55 8.2 2.05 6.55 8.2 1.25 A
+    quad 6.55 7.7 2.05 6.55 6.98 2.4 6.55 8.2 2.4 6.55 8.2 2.05 A
+    quad 6.55 6.98 2.6 6.55 7.7 2.95 6.55 8.2 2.95 6.55 8.2 2.6 A
+    quad 6.55 7.7 2.95 6.55 7.93 3.75 6.55 8.2 3.75 6.55 8.2 2.95 A
+    quad 6.55 7.93 3.75 6.55 7.7 4.55 6.55 8.2 4.55 6.55 8.2 3.75 A
+    quad 6.55 7.7 4.55 6.55 6.98 4.9 6.55 8.2 4.9 6.55 8.2 4.55 A
+    railing 6.62 4.4 -4.85 0 1 9.7 0.85 2A2A30 24
+    box 6.35 8.4 0 0.4 0.22 5 F6F2E8
+    repeat 13 0 0 0.76
+    box 6 9.95 -4.55 0.1 0.32 0.12 F6F2E8
+    box 6 10.35 0 0.16 0.09 5 F6F2E8
+    casements -6 4.4 -5 0 1 10 4.2 3 1 1.1 2 F6F2E8 lit 0.3 shutters 3A7A68
+
+shape VERACRUZ_BALCONY
+    # A two-floor house of the port: tall green shutters onto a long wooden balcony under a tiled hood.
+    box 0 4.4 0 6 4.4 5 A
+    casements 6 4.45 -4.7 0 1 9.4 3 3 1 1 2.7 F4F0E4 lit 0.35 shutters 2E6E5A head F4F0E4
+    box 6.65 4.3 0 0.65 0.1 4.9 6A4428
+    railing 7.28 4.4 -4.85 0 1 9.7 1 6A4428 26
+    repeat 4 0 0 3.2
+    cyl 7.2 4.4 -4.8 0.09 0.08 3.4 6 6A4428
+    quad 6 8.45 -5 6 8.45 5 7.45 7.75 5 7.45 7.75 -5 B
+    box 6.1 8.9 0 0.2 0.18 5 F4F0E4
+    casements -6 4.4 -5 0 1 10 3.6 3 1 1 1.8 F4F0E4 lit 0.3
+
+shape QUERETARO_MANSION
+    # A baroque mansion of Queretaro: an ochre or red front, windows in carved pink stone with curved lintels, wrought iron
+    # balconies, a cornice and pinnacles.
+    box 0 5.1 0 6 5.1 5 A
+    casements 6 4.9 -4.5 0 1 9 3 3 1 1.15 2.7 D8A890 lit 0.35 bar sill D8A890
+    box 6.14 7.95 -3 0.14 0.14 0.95 D8A890
+    tri 6.2 8.05 -3.75 6.2 8.05 -2.25 6.2 8.8 -3 D8A890
+    box 6.4 4.55 -3 0.42 0.09 0.95 D8A890
+    railing 6.8 4.64 -3.9 0 1 1.8 0.95 17181A 8
+    box 6.14 7.95 0 0.14 0.14 0.95 D8A890
+    tri 6.2 8.05 -0.75 6.2 8.05 0.75 6.2 8.8 0 D8A890
+    box 6.4 4.55 0 0.42 0.09 0.95 D8A890
+    railing 6.8 4.64 -0.9 0 1 1.8 0.95 17181A 8
+    box 6.14 7.95 3 0.14 0.14 0.95 D8A890
+    tri 6.2 8.05 2.25 6.2 8.05 3.75 6.2 8.8 3 D8A890
+    box 6.4 4.55 3 0.42 0.09 0.95 D8A890
+    railing 6.8 4.64 2.1 0 1 1.8 0.95 17181A 8
+    mirror
+    box 6.1 6.9 4.82 0.12 2.7 0.18 D8A890
+    box 6.3 9.7 0 0.35 0.18 5 D8A890
+    box 6 10.35 0 0.14 0.3 5 A
+    repeat 4 0 0 3.2
+    spire 6 10.65 -4.8 0.2 0.75 6 D8A890
+    casements -6 4.4 -5 0 1 10 4.6 3 1 1 1.8 D8A890 lit 0.3
+
+shape QUERETARO_CASONA
+    # A plainer casona: one high upper floor with doors onto little balconies in stone frames, a flat roof with a wavy
+    # parapet and a water spout.
+    box 0 4.3 0 6 4.3 5 A
+    casements 6 4.5 -4.4 0 1 8.8 2.9 2 1 1.3 2.6 D8A890 lit 0.35 head D8A890 shutters 5A3018
+    mirror
+    box 6.35 4.4 2.2 0.35 0.09 1.2 D8A890
+    mirror
+    railing 6.68 4.49 1.05 0 1 2.3 0.95 17181A 9
+    box 6.2 8.5 0 0.24 0.14 5 D8A890
+    repeat 4 0 0 2.5
+    tri 6.05 8.6 -5 6.05 8.6 -2.6 6.05 9.4 -3.8 A
+    repeat 4 0 0 2.5
+    spire 6.05 9.3 -3.8 0.16 0.5 6 D8A890
+    repeat 2 0 0 4.4
+    tube 6 8.2 -2.2 7 8.1 -2.2 0.08 5 D8A890
+    casements -6 4.4 -5 0 1 10 3.4 3 1 1 1.6 D8A890 lit 0.3
+
+shape AGS_CANTERA
+    # A front of pink quarry stone in Aguascalientes: arched windows with pale surrounds between flat pilasters, a heavy
+    # cornice and a stone balustrade.
+    box 0 5 0 6 5 5 A
+    casements 6 4.9 -4.5 0 1 9 2.4 3 1 1.2 2.3 EAD0C0 lit 0.35 bar sill EAD0C0
+    tri 6.04 7.25 -3.6 6.04 7.25 -2.4 6.04 7.9 -3 C lit
+    tube 6.1 7.2 -3.75 6.1 7.9 -3.45 0.11 4 EAD0C0
+    tube 6.1 7.9 -3.45 6.1 8.1 -3 0.11 4 EAD0C0
+    tube 6.1 8.1 -3 6.1 7.9 -2.55 0.11 4 EAD0C0
+    tube 6.1 7.9 -2.55 6.1 7.2 -2.25 0.11 4 EAD0C0
+    tri 6.04 7.25 -0.6 6.04 7.25 0.6 6.04 7.9 0 C lit
+    tube 6.1 7.2 -0.75 6.1 7.9 -0.45 0.11 4 EAD0C0
+    tube 6.1 7.9 -0.45 6.1 8.1 0 0.11 4 EAD0C0
+    tube 6.1 8.1 0 6.1 7.9 0.45 0.11 4 EAD0C0
+    tube 6.1 7.9 0.45 6.1 7.2 0.75 0.11 4 EAD0C0
+    tri 6.04 7.25 2.4 6.04 7.25 3.6 6.04 7.9 3 C lit
+    tube 6.1 7.2 2.25 6.1 7.9 2.55 0.11 4 EAD0C0
+    tube 6.1 7.9 2.55 6.1 8.1 3 0.11 4 EAD0C0
+    tube 6.1 8.1 3 6.1 7.9 3.45 0.11 4 EAD0C0
+    tube 6.1 7.9 3.45 6.1 7.2 3.75 0.11 4 EAD0C0
+    repeat 4 0 0 3.2
+    box 6.1 6.9 -4.8 0.12 2.5 0.2 A:0.85
+    box 6.3 4.3 0 0.3 0.14 5 EAD0C0
+    box 6.3 9.4 0 0.35 0.2 5 EAD0C0
+    repeat 14 0 0 0.72
+    cyl 6.1 9.6 -4.68 0.12 0.09 0.62 6 EAD0C0
+    box 6.1 10.3 0 0.18 0.1 5 EAD0C0
+    casements -6 4.4 -5 0 1 10 4.4 3 1 1 1.9 EAD0C0 lit 0.3
+
+shape AGS_PORTAL
+    # A pink stone house with an upper arcade of round arches behind an iron rail and a small clock gable.
+    box 0 4.5 0 6 4.5 5 A
+    box 6.02 6.3 0 0.02 1.9 4.9 4A3A34
+    repeat 4 0 0 3.23
+    box 6.45 5.69 -4.85 0.14 1.29 0.15 A
+    quad 6.55 6.98 -4.9 6.55 7.96 -4.43 6.55 8.2 -4.43 6.55 8.2 -4.9 A
+    quad 6.55 7.96 -4.43 6.55 8.27 -3.33 6.55 8.2 -3.33 6.55 8.2 -4.43 A
+    quad 6.55 8.27 -3.33 6.55 7.96 -2.24 6.55 8.2 -2.24 6.55 8.2 -3.33 A
+    quad 6.55 7.96 -2.24 6.55 6.98 -1.77 6.55 8.2 -1.77 6.55 8.2 -2.24 A
+    quad 6.55 6.98 -1.57 6.55 7.96 -1.1 6.55 8.2 -1.1 6.55 8.2 -1.57 A
+    quad 6.55 7.96 -1.1 6.55 8.27 0 6.55 8.2 0 6.55 8.2 -1.1 A
+    quad 6.55 8.27 0 6.55 7.96 1.1 6.55 8.2 1.1 6.55 8.2 0 A
+    quad 6.55 7.96 1.1 6.55 6.98 1.57 6.55 8.2 1.57 6.55 8.2 1.1 A
+    quad 6.55 6.98 1.77 6.55 7.96 2.24 6.55 8.2 2.24 6.55 8.2 1.77 A
+    quad 6.55 7.96 2.24 6.55 8.27 3.33 6.55 8.2 3.33 6.55 8.2 2.24 A
+    quad 6.55 8.27 3.33 6.55 7.96 4.43 6.55 8.2 4.43 6.55 8.2 3.33 A
+    quad 6.55 7.96 4.43 6.55 6.98 4.9 6.55 8.2 4.9 6.55 8.2 4.43 A
+    railing 6.62 4.4 -4.85 0 1 9.7 0.9 17181A 24
+    box 6.3 4.36 0 0.35 0.14 5 EAD0C0
+    box 6.4 8.45 0 0.42 0.22 5 EAD0C0
+    box 6.1 9.4 0 0.14 0.5 1.5 A
+    tri 6.25 9.9 -1.7 6.25 9.9 1.7 6.25 10.9 0 EAD0C0
+    cyl 6.3 9.15 0 0.01 0.01 0.01 4 EAD0C0
+    blob 6.25 9.45 0 0.05 0.42 0.42 F8F4E8
+    casements -6 4.4 -5 0 1 10 3.8 3 1 1 1.8 EAD0C0 lit 0.3
+
+shape CAMPECHE_CASA
+    # A one-floor colonial house of Campeche: pastel, tall windows and doors in broad white frames, a white cornice and
+    # little posts on the parapet.
+    box 0 3.2 0 6 3.2 5 A
+    casements 6 0.7 -4.4 0 1 8.8 3 3 1 1.2 2.5 FCFAF4 lit 0.35 bar head FCFAF4
+    mirror
+    box 6.02 3.2 4.88 0.03 3.2 0.12 FCFAF4
+    box 6.03 4.25 0 0.03 0.18 5 FCFAF4
+    box 6.15 5.55 0 0.2 0.14 5 FCFAF4
+    box 6 6.55 0 0.1 0.18 5 FCFAF4
+    repeat 5 0 0 2.4
+    box 6 7 -4.8 0.14 0.3 0.18 FCFAF4
+    casements -6 0.8 -5 0 1 10 4 3 1 1 1.8 FCFAF4 lit 0.3
+
+shape CAMPECHE_CASA_GABLE
+    # The same house with a low pointed parapet over the middle, edged in white.
+    box 0 3.2 0 6 3.2 5 A
+    casements 6 0.7 -4.4 0 1 8.8 3 3 1 1.2 2.5 FCFAF4 lit 0.35 bar head FCFAF4
+    mirror
+    box 6.02 3.2 4.88 0.03 3.2 0.12 FCFAF4
+    box 6.03 4.25 0 0.03 0.18 5 FCFAF4
+    box 6.15 5.55 0 0.2 0.14 5 FCFAF4
+    tri 6.05 6.4 -2.4 6.05 6.4 2.4 6.05 7.7 0 A
+    tube 6.1 6.45 -2.5 6.1 7.75 0 0.09 4 FCFAF4
+    tube 6.1 7.75 0 6.1 6.45 2.5 0.09 4 FCFAF4
+    box 6 6.45 0 0.1 0.09 5 FCFAF4
+    casements -6 0.8 -5 0 1 10 4 3 1 1 1.8 FCFAF4 lit 0.3
+
+shape CAMPECHE_CASA_HIGH
+    # A two-floor house of the walled town: white framed windows with wooden balconies of turned bars.
+    box 0 4.2 0 6 4.2 5 A
+    casements 6 4.6 -4.5 0 1 9 2.5 3 1 1.15 2.2 FCFAF4 lit 0.35 bar head FCFAF4
+    box 6.3 4.45 -3 0.3 0.08 0.95 FCFAF4
+    railing 6.58 4.53 -3.9 0 1 1.8 0.9 5A3420 9
+    box 6.3 4.45 0 0.3 0.08 0.95 FCFAF4
+    railing 6.58 4.53 -0.9 0 1 1.8 0.9 5A3420 9
+    box 6.3 4.45 3 0.3 0.08 0.95 FCFAF4
+    railing 6.58 4.53 2.1 0 1 1.8 0.9 5A3420 9
+    mirror
+    box 6.02 4.2 4.88 0.03 4.2 0.12 FCFAF4
+    box 6.2 7.6 0 0.25 0.16 5 FCFAF4
+    box 6 8.55 0 0.1 0.15 5 FCFAF4
+    casements -6 4.4 -5 0 1 10 3.2 3 1 1 1.6 FCFAF4 lit 0.3
+
+shape CHARLESTON_SINGLE
+    # A Charleston single house: the narrow gable end to the street, one room wide, and along its side two porches one over
+    # the other behind white columns, with a porch door to the street.
+    box 0 4.4 -1.9 6 4.4 3.1 A
+    casements 6 4.4 -4.6 0 1 5.4 3.6 2 1 1 2.2 FAFAF4 lit 0.35 bar shutters 1E2A24 head FAFAF4
+    tri 6 8.8 -5 6 8.8 1.2 6 11.8 -1.9 A
+    quad 6.25 8.75 -5 6.25 11.95 -1.9 -6 11.95 -1.9 -6 8.75 -5 B
+    quad 6.25 11.95 -1.9 6.25 8.75 1.2 -6 8.75 1.2 -6 11.95 -1.9 B
+    tri -6 8.8 1.2 -6 8.8 -5 -6 11.8 -1.9 A
+    box 6.05 9.9 -1.9 0.02 0.45 0.45 C lit
+    box 6.1 8.8 -1.9 0.12 0.09 3.1 FAFAF4
+    box 5.6 2.1 3.1 0.3 2.1 1.9 F4F2EA
+    repeat 2 0 3.3 0
+    box 0 4.25 3.1 5.9 0.11 1.9 F4F2EA
+    repeat 2 0 3.3 0
+    railing 5.9 4.36 1.3 0 1 3.6 0.85 F4F2EA 10
+    repeat 3 0 0 1.68
+    cyl 5.9 4.36 1.45 0.13 0.11 2.9 6 FAFAF4
+    repeat 3 0 0 1.68
+    cyl 5.9 7.66 1.45 0.13 0.11 2.4 6 FAFAF4
+    quad 6.1 10.1 1.2 6.1 10.1 5 -5 10.1 5 -5 10.1 1.2 B:0.9
+    box 6 10.1 3.1 0.14 0.12 1.9 FAFAF4
+    casements -6 4.4 -5 0 1 6.2 3.8 2 1 1 1.8 FAFAF4 lit 0.3 shutters 1E2A24
+    box -2 12 -3.4 0.35 0.9 0.3 8A4A3C
+
+shape CHARLESTON_RAINBOW
+    # A house of the pastel row on the East Bay: three floors, white trim, shutters in a second colour, a stepped Dutch gable.
+    box 0 5.2 0 6 5.2 5 A
+    casements 6 4.5 -4.7 0 1 9.4 5.4 4 2 0.95 1.9 FAFAF4 lit 0.35 bar shutters B sill FAFAF4 head FAFAF4
+    box 6.15 10.4 0 0.22 0.16 5 FAFAF4
+    box 5.85 10.9 0 0.14 0.45 3.4 A
+    box 5.9 11.4 0 0.18 0.08 3.52 FAFAF4
+    box 5.85 11.8 0 0.14 0.45 2.2 A
+    box 5.9 12.3 0 0.18 0.08 2.32 FAFAF4
+    box 5.85 12.6 0 0.14 0.45 1 A
+    box 5.9 13.1 0 0.18 0.08 1.12 FAFAF4
+    quad 5.6 10.5 -5 5.6 12.4 0 -6 12.4 0 -6 10.5 -5 6A7478
+    quad 5.6 12.4 0 5.6 10.5 5 -6 10.5 5 -6 12.4 0 6A7478
+    casements -6 4.4 -5 0 1 10 5 3 2 0.9 1.6 FAFAF4 lit 0.3
+
+shape CHARLESTON_RAINBOW_HIP
+    # Its neighbour in the row with a hipped roof and a dormer.
+    box 0 5.2 0 6 5.2 5 A
+    casements 6 4.5 -4.7 0 1 9.4 5.4 4 2 0.95 1.9 FAFAF4 lit 0.35 bar shutters B sill FAFAF4 head FAFAF4
+    box 6.15 10.4 0 0.22 0.16 5 FAFAF4
+    hip 0 10.4 0 6 5 2.6 0 6A7478
+    box 3.6 11.5 0 0.9 0.75 0.9 A
+    box 4.52 11.5 0 0.02 0.5 0.5 C lit
+    hip 3.6 12.25 0 1 1 0.7 0.1 6A7478
+    casements -6 4.4 -5 0 1 10 5 3 2 0.9 1.6 FAFAF4 lit 0.3
+
+shape SANTA_FE_ADOBE
+    # An adobe house of Santa Fe: thick earth walls with rounded top edges, the ends of the roof beams sticking out, deep
+    # windows framed in turquoise wood.
+    box 0 3.8 0 6 3.8 5 A
+    tube 5.85 7.6 -4.75 5.85 7.6 4.75 0.3 7 A
+    mirror
+    blob 5.85 7.6 4.7 0.32 0.45 0.3 A
+    mirror
+    tube 5.95 0 4.75 5.95 7.6 4.75 0.24 7 A
+    repeat 8 0 0 1.2
+    tube 6 6.8 -4.2 6.55 6.8 -4.2 0.13 6 6A4428
+    casements 6 4.6 -4.2 0 1 8.4 1.5 3 1 1 1.35 2A9CA8 lit 0.35 bar head 6A4428
+    box 0 8 0 6 0.02 5 A:0.7
+    box -5.8 7.8 0 0.2 0.35 5 A
+    box 2 8.4 -3 0.45 0.5 0.45 A:0.92
+    casements -6 4.4 -5 0 1 10 2 3 1 0.9 1.2 2A9CA8 lit 0.3
+
+shape SANTA_FE_STEPPED
+    # A stepped adobe in the pueblo manner: the upper floor set back behind a terrace with a ladder, rounded corners and
+    # beam ends on both floors.
+    box 0 3.1 0 6 3.1 5 A
+    tube 5.85 6.2 -4.75 5.85 6.2 4.75 0.3 7 A
+    mirror
+    blob 5.85 6.2 4.7 0.32 0.45 0.3 A
+    repeat 9 0 0 1.1
+    tube 6 5.4 -4.4 6.55 5.4 -4.4 0.13 6 6A4428
+    casements 6 4.35 -4 0 1 8 0.8 3 1 0.8 0.75 3A68B0 lit 0.35
+    box -2 8.4 1.4 4 2.2 3.4 A:0.95
+    tube 1.85 10.6 -1.8 1.85 10.6 4.6 0.28 7 A:0.95
+    repeat 6 0 0 1.1
+    tube 2 9.8 -1.4 2.55 9.8 -1.4 0.13 6 6A4428
+    casements 2 6.7 -1.6 0 1 6 2.4 2 1 1 1.7 3A68B0 lit 0.35 bar head 6A4428
+    mirror
+    tube 5.2 6.2 -3 2.4 9.8 -3 0.07 5 6A4428
+    tube 4.8 6.2 -3.9 2 9.8 -3.9 0.07 5 6A4428
+    repeat 6 -0.4 0.52 0
+    tube 4.6 6.6 -3.9 4.6 6.6 -3 0.05 4 6A4428
+    casements -6 3.9 -5 0 1 10 2 3 1 0.9 1.2 3A68B0 lit 0.3
+    repeat 2 0 0 2
+    tube 6.02 6 -4.6 6.6 4.35 -4.6 0.04 4 8A2010
+
+shape TORONTO_SEMI
+    # A pair of bay-and-gable houses of Toronto under one roof: red brick, two polygonal bays each running up into a steep
+    # gable with pale barge boards.
+    box 0 4.3 0 6 4.3 5 A
+    quad 6 4.2 -4.5 6.75 4.2 -3.95 6.75 8.6 -3.95 6 8.6 -4.5 A:0.9
+    quad 6.75 4.2 -3.95 6.75 4.2 -2.05 6.75 8.6 -2.05 6.75 8.6 -3.95 A
+    quad 6.75 4.2 -2.05 6 4.2 -1.5 6 8.6 -1.5 6.75 8.6 -2.05 A:0.9
+    casements 6.75 4.6 -3.95 0 1 1.9 3.6 2 1 0.7 1.9 F4F0E4 lit 0.35 bar head D8CFC0 sill D8CFC0
+    box 6.5 8.65 -3 0.45 0.12 1.6 F4F0E4
+    tri 6.55 8.75 -4.7 6.55 8.75 -1.3 6.55 12.2 -3 A
+    quad 6.8 8.7 -4.85 6.8 12.2 -3 6.8 12.6 -3 6.8 9.05 -4.85 F4F0E4
+    quad 6.8 9.05 -1.15 6.8 12.6 -3 6.8 12.2 -3 6.8 8.7 -1.15 F4F0E4
+    box 6.6 9.8 -3 0.02 0.5 0.35 C lit
+    quad 6.75 8.75 -4.85 6.75 12.45 -3 2 12.45 -3 2 8.75 -4.85 B
+    quad 6.75 12.45 -3 6.75 8.75 -1.15 2 8.75 -1.15 2 12.45 -3 B
+    quad 6 4.2 1.5 6.75 4.2 2.05 6.75 8.6 2.05 6 8.6 1.5 A:0.9
+    quad 6.75 4.2 2.05 6.75 4.2 3.95 6.75 8.6 3.95 6.75 8.6 2.05 A
+    quad 6.75 4.2 3.95 6 4.2 4.5 6 8.6 4.5 6.75 8.6 3.95 A:0.9
+    casements 6.75 4.6 2.05 0 1 1.9 3.6 2 1 0.7 1.9 F4F0E4 lit 0.35 bar head D8CFC0 sill D8CFC0
+    box 6.5 8.65 3 0.45 0.12 1.6 F4F0E4
+    tri 6.55 8.75 1.3 6.55 8.75 4.7 6.55 12.2 3 A
+    quad 6.8 8.7 1.15 6.8 12.2 3 6.8 12.6 3 6.8 9.05 1.15 F4F0E4
+    quad 6.8 9.05 4.85 6.8 12.6 3 6.8 12.2 3 6.8 8.7 4.85 F4F0E4
+    box 6.6 9.8 3 0.02 0.5 0.35 C lit
+    quad 6.75 8.75 1.15 6.75 12.45 3 2 12.45 3 2 8.75 1.15 B
+    quad 6.75 12.45 3 6.75 8.75 4.85 2 8.75 4.85 2 12.45 3 B
+    casements 6 4.8 -1.3 0 1 2.6 2.6 2 1 0.75 1.7 F4F0E4 lit 0.3 head D8CFC0
+    quad 6 8.6 -5 6 8.6 5 0 11.2 5 0 11.2 -5 B
+    quad 0 11.2 -5 0 11.2 5 -6 8.6 5 -6 8.6 -5 B:0.85
+    mirror
+    tri -6 8.6 5 6 8.6 5 0 11.2 5 A:0.85
+    box -1 11.6 0 0.3 1 0.5 A:0.8
+    box 6.2 8.5 0 0.25 0.14 1.4 F4F0E4
+    box 6.02 7.7 0 0.02 0.12 1.4 D8CFC0
+    casements -6 4.4 -5 0 1 10 3.6 3 1 1 1.7 F4F0E4 lit 0.3
+
+shape TORONTO_SEMI_DORMER
+    # The same pair with a little dormer between the gables.
+    box 0 4.3 0 6 4.3 5 A
+    quad 6 4.2 -4.5 6.75 4.2 -3.95 6.75 8.6 -3.95 6 8.6 -4.5 A:0.9
+    quad 6.75 4.2 -3.95 6.75 4.2 -2.05 6.75 8.6 -2.05 6.75 8.6 -3.95 A
+    quad 6.75 4.2 -2.05 6 4.2 -1.5 6 8.6 -1.5 6.75 8.6 -2.05 A:0.9
+    casements 6.75 4.6 -3.95 0 1 1.9 3.6 2 1 0.7 1.9 F4F0E4 lit 0.35 bar head D8CFC0 sill D8CFC0
+    box 6.5 8.65 -3 0.45 0.12 1.6 F4F0E4
+    tri 6.55 8.75 -4.7 6.55 8.75 -1.3 6.55 12.2 -3 A
+    quad 6.8 8.7 -4.85 6.8 12.2 -3 6.8 12.6 -3 6.8 9.05 -4.85 F4F0E4
+    quad 6.8 9.05 -1.15 6.8 12.6 -3 6.8 12.2 -3 6.8 8.7 -1.15 F4F0E4
+    box 6.6 9.8 -3 0.02 0.5 0.35 C lit
+    quad 6.75 8.75 -4.85 6.75 12.45 -3 2 12.45 -3 2 8.75 -4.85 B
+    quad 6.75 12.45 -3 6.75 8.75 -1.15 2 8.75 -1.15 2 12.45 -3 B
+    quad 6 4.2 1.5 6.75 4.2 2.05 6.75 8.6 2.05 6 8.6 1.5 A:0.9
+    quad 6.75 4.2 2.05 6.75 4.2 3.95 6.75 8.6 3.95 6.75 8.6 2.05 A
+    quad 6.75 4.2 3.95 6 4.2 4.5 6 8.6 4.5 6.75 8.6 3.95 A:0.9
+    casements 6.75 4.6 2.05 0 1 1.9 3.6 2 1 0.7 1.9 F4F0E4 lit 0.35 bar head D8CFC0 sill D8CFC0
+    box 6.5 8.65 3 0.45 0.12 1.6 F4F0E4
+    tri 6.55 8.75 1.3 6.55 8.75 4.7 6.55 12.2 3 A
+    quad 6.8 8.7 1.15 6.8 12.2 3 6.8 12.6 3 6.8 9.05 1.15 F4F0E4
+    quad 6.8 9.05 4.85 6.8 12.6 3 6.8 12.2 3 6.8 8.7 4.85 F4F0E4
+    box 6.6 9.8 3 0.02 0.5 0.35 C lit
+    quad 6.75 8.75 1.15 6.75 12.45 3 2 12.45 3 2 8.75 1.15 B
+    quad 6.75 12.45 3 6.75 8.75 4.85 2 8.75 4.85 2 12.45 3 B
+    casements 6 4.8 -1.3 0 1 2.6 2.6 2 1 0.75 1.7 F4F0E4 lit 0.3 head D8CFC0
+    quad 6 8.6 -5 6 8.6 5 0 11.2 5 0 11.2 -5 B
+    quad 0 11.2 -5 0 11.2 5 -6 8.6 5 -6 8.6 -5 B:0.85
+    mirror
+    tri -6 8.6 5 6 8.6 5 0 11.2 5 A:0.85
+    box -1 11.6 0 0.3 1 0.5 A:0.8
+    box 3.6 9.8 0 0.7 0.6 0.7 F4F0E4
+    box 4.32 9.8 0 0.02 0.4 0.45 C lit
+    tri 4.35 10.4 -0.85 4.35 10.4 0.85 4.35 11.2 0 B
+    mirror
+    box 6.03 7.6 1.45 0.02 0.09 1.4 D8CFC0
+    casements -6 4.4 -5 0 1 10 3.6 3 1 1 1.7 F4F0E4 lit 0.3

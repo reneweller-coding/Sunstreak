@@ -450,6 +450,8 @@ look | place:ISTANBUL | lang=tr signs=PAINTED*2,LIGHTBOX,GILT colours=C02820/F8F
 # British Isles, Oceania, North America, islands
 look | fleet:BRITISH | lang=uken signs=PAINTED*2,GILT*2 colours=14241E/D8B45A,501820/E4C470,16243C/E8D8A0,E8E2CC/1E2A40,2A4A6A/F2EEE0,1C1C1E/D8B45A awning=0.3 shade=STRIPE*2,PLAIN door=WOOD*2,GLASS goods=0.4 extra=MENU,PLANTS blade=0.2 cross=0.7
 look | fleet:OCEANIA | lang=aus signs=PAINTED*2,LIGHTBOX,BANNER colours=2A5C9A/F4F0E4,B83028/F4F0E4,2E7048/F4E8B0,F4F0E4/B03020 awning=0.65 shade=TIN*2,STRIPE,PLAIN door=GLASS,WOOD shutter=0.05 goods=0.45 extra=CAFE,MENU
+# Real cities C
+look | place:LAS_VEGAS | lang=usen signs=NEON*5,LIGHTBOX colours=1A0A2A/FF4FA8,0A1430/40E8FF,200808/FFC830,101010/60FF90 awning=0.05 shade=PLAIN door=GLASS shutter=0 goods=0.05
 look | fleet:NORTH_AMERICA | lang=usen signs=PAINTED,LIGHTBOX,NEON,WALL colours=C8282A/F8F4E8,1E4E9C/F8F4E8,F4F0E0/B02020,206848/F6E8B0,2A2A30/F0C040 awning=0.35 shade=STRIPE,PLAIN door=GLASS*3,WOOD shutter=0.03 goods=0.35 extra=PLANTS,NEWS
 look | place:QUEBEC_CITY | lang=fr signs=PAINTED,GILT colours=24543C/EDE4C8,781E28/EFE6D0,1C2C5A/EDE4C8 awning=0.45 shade=STRIPE,PLAIN door=WOOD,GLASS goods=0.45
 look | fleet:ISLANDS | lang=carib signs=WALL*2,PAINTED colours=E8507A/FFF8E8,30A8C0/FFF8E8,F0C030/8A2010,48A048/FFF4C0,F06820/FFF8E8 awning=0.5 shade=TIN*2,PLAIN door=WOOD,GATE shutter=0.15 goods=0.6 extra=DRINKS,FRUIT

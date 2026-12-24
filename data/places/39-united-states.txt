@@ -60,18 +60,23 @@ place BLACK_CANYON | HOOVER DAM | USA | DESERT | NEVADA
     landmark HOOVER_DAM 90 140 0.9
 
 place SANTA_FE | SANTA FE | USA | GOLDEN | NEW MEXICO
+    town
     land C8A078 BC9670 B09A7A
     ranges 8A7A8A C8B0B8 6
     drive 2 0.5 1.0 7
-    bends 0.35 0.3 0.3
-    p ADOBE 0.05 6 60
-    c D0A070
-    p SHRUB 0.2 2 60
+    bends 0.3 0.25 0.3
+    lamps 32
+    posts 0
+    p ROW_HOUSES 0.22 3 24
+    c C8926A 8A5A40
+    p SHRUB 0.05 30 80
     c 6A7A50
     p MESA 0.004 200 400
     c B07A5A
-    p WATER_TOWER 0.002 40 120
-    landmark RADIO_DISHES 150 250
+    landmark SANTA_FE_PALACE 9 13
+    landmark SANTA_FE_CATHEDRAL 28 36
+    landmark RADIO_DISHES 180 260
+    scatter CHILE_RISTRAS 0.012 3 7
 
 place PLATTE_RIVER | CHIMNEY ROCK | USA | GOLDEN | NEBRASKA
     like WHEAT
@@ -305,20 +310,26 @@ place SAVANNAH | SAVANNAH | USA | HAZE | GEORGIA
     landmark SAVANNAH_GOLD_HALL 36 50
 
 place CHARLESTON | CHARLESTON | USA | MORNING | SOUTH CAROLINA
+    town
     sea 1 0 -3
     water 3A7A8A
     land 6A9A50 609048 6E8A58
     drive 2 0.6 1.0 6
     bends 0.25 0.25 0.05
-    p ROW_HOUSES 0.12 4 30
-    c F0C8B0 4A4A50
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 30
+    c F0C8B0 6A7478
     pastel
-    p PALM 0.15 2 20
-    p MOSS_TREE 0.05 4 60
-    p CHURCH 0.006 15 80
+    p MOSS_TREE 0.03 30 60
+    p CHURCH 0.004 35 80
     c F2F0EA 4A4A50
-    landmark STRIPED_LIGHTHOUSE 80 140
+    landmark STRIPED_LIGHTHOUSE 90 150
     c F2F0EA 1A1A1A
+    landmark CHARLESTON_STEEPLE 22 30
+    landmark CHARLESTON_IRON_GATE 5 8
+    scatter PALMETTO 0.14 1.5 4
+    scatter FIAKER_CARRIAGE 0.012 2 3
 
 place OUTER_BANKS | OUTER BANKS | USA | MORNING | NORTH CAROLINA
     sea 1 1 -2
