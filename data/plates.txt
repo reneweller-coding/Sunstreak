@@ -71,7 +71,7 @@ plate country:SAN MARINO | A9999 | long | face F2F2EC ink 0063B0 | shield left 0
 plate country:SAN MARINO | A9999 | long | face F2F2EC ink 4FA8E0 | band left 4FA8E0 RSM; shield right 4FA8E0 F2F2EC; emboss | share 40
 plate country:VATICAN | CV_99999:6 SCV_99999:2 | long | face F2F2EC ink 141414 | shield left F7C800 F2F2EC; emboss
 plate country:MALTA | AAA_999 | long | face F2F2EC ink 141414 | band left 003399 M stars; emboss
-plate country:MALTA | TAA_999 | long | face F2F2EC ink 141414 | band left 003399 M stars; emboss | for taxi
+plate country:MALTA | T\AXI_999M | long | face F2F2EC ink 141414 | band left 003399 M stars; emboss | for taxi
 
 # Spain and Portugal: no place in the number.
 letters country:SPAIN | BCDFGHJKLMNPRSTVWXYZ
@@ -113,18 +113,26 @@ plate country:GREENLAND | GR_99_999:1 GL_99_999:1 | long | face F2F2EC ink 14141
 # The Baltics.
 plate country:ESTONIA | 999_AAA | long | face F2F2EC ink 141414 | band left 003399 EST stars; emboss
 plate country:LATVIA | AA-9999 | long | face F2F2EC ink 141414 | band left 003399 LV stars; emboss
+plate country:LATVIA | TX-9999 | long | face F7C800 ink 141414 | band left 003399 LV stars; emboss | for taxi
 plate country:LITHUANIA | AAA_999 | long | face F2F2EC ink 141414 | band left 003399 LT stars; emboss
-plate country:LITHUANIA | AAA_999 | long | face F7C800 ink 141414 | band left 003399 LT stars; emboss | for taxi
+plate country:LITHUANIA | T99999 | long | face F2F2EC ink 141414 | band left 003399 LT stars; emboss | for taxi share 85
+plate country:LITHUANIA | AAA_999 | long | face F7C800 ink 141414 | band left 003399 LT stars; emboss | for taxi share 15
+plate country:LITHUANIA | E\A9999 | long | face F2F2EC ink 141414 | band left 003399 LT stars; emboss | for electric share 4
 
 # Britain and Ireland: white in front, yellow behind; the first two letters tell the office.
-plate country:ENGLAND | @99_AAA | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 UK; emboss
-plate country:SCOTLAND | @99_AAA | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 UK; emboss
-plate country:WALES | @99_AAA | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 UK; emboss
-plate country:ENGLAND | @99_AAA | long | face F2F2EC rear F7C800 ink 141414 | band left 00A651 UK; emboss | for electric share 12
-plate country:ENGLAND | @99/AAA | small | face F7C800 ink 141414 |  | for two-wheeler
-letters country:ENGLAND | ABCDEFGHJKLMNOPRSTUVWXY
+letters country:ENGLAND | ABCDEFGHJKLMNOPRSTUVWXYZ
+plate country:ENGLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | emboss | share 80
+plate country:ENGLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 GB stars; emboss | share 20
+plate country:ENGLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | band left 00A651; emboss | for electric share 12
+plate country:ENGLAND | @99/AAA | small | face F7C800 ink 141414 | emboss | for two-wheeler
+letters country:SCOTLAND | ABCDEFGHJKLMNOPRSTUVWXYZ
+plate country:SCOTLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | emboss | share 80
+plate country:SCOTLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 GB stars; emboss | share 20
+letters country:WALES | ABCDEFGHJKLMNOPRSTUVWXYZ
+plate country:WALES | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | emboss | share 80
+plate country:WALES | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 GB stars; emboss | share 20
 plate country:NORTHERN IRELAND | A@_9999:6 @_9999:3 | long | face F2F2EC rear F7C800 ink 141414 | emboss
-plate country:IRELAND | 24\1-@-9999:2 25\1-@-9999:3 25\2-@-9999:2 2\32-@-9999:2 22\1-@-999:1 \1\92-@-9999:1 | long | face F2F2EC ink 141414 | band left 003399 IRL stars; emboss
+plate country:IRELAND | 26\1-@-9999:2 26\2-@-9999:1 25\1-@-9999:2 25\2-@-9999:2 24\1-@-9999:2 2\32-@-9999:2 22\1-@-999:1 \1\92-@-9999:2 0\9-@-9999:1 | long | face F2F2EC ink 141414 | band left 003399 IRL stars; emboss
 
 # Central and eastern Europe.
 letters country:POLAND | ACEFGHJKLMNPRSTUVWXY
@@ -170,14 +178,18 @@ plate country:CYPRUS | AAA_999 | long | face F2F2EC rear F7C800 ink 141414 | ban
 plate country:CYPRUS | AAA_999 | long | face F7C800 ink 141414 | band left 003399 CY stars; emboss | for taxi truck
 letters country:BULGARIA | ABEKMHOPCTYX
 plate country:BULGARIA | @_9999_AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 BG stars; emboss
+plate country:BULGARIA | E\A_9999_AA | long | face F2F2EC ink 00703C rim 141414 | band left 003399 BG stars; emboss | for electric share 3
 letters country:ROMANIA | ABCDEFGHJKLMNPRSTUVXYZ
 plate country:ROMANIA | @_99_AAA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 RO stars; emboss
+plate country:ROMANIA | @_99_AAA | long | face F2F2EC ink 00703C rim 00703C | band left 003399 RO stars; emboss | for electric share 3
 plate country:MOLDOVA | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 MD; emboss
 letters country:UKRAINE | ABCEHIKMOPTX
 plate country:UKRAINE | @_9999_AA | long | face F2F2EC ink 141414 rim 141414 | band left 0057B7 UA; flag left H 0057B7 FFD700; emboss
-letters country:BELARUS | ABEIKMHOPCTX
+letters country:BELARUS | ABEIKHOPCTX
 plate country:BELARUS | 9999_AA-@ | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss
-plate country:BELARUS | 9T\AX9999 | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss | for taxi  # from memory
+plate country:BELARUS | AA_9999-@ | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss | for truck
+plate country:BELARUS | E999_AA-@ | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss | for electric share 3
+plate country:BELARUS | 9T\AX9999 | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss | for taxi  # unconfirmed: the taxi series
 
 # Russia: letter, three digits, two letters and the region in its own box with the flag.
 letters country:RUSSIA | ABEKMHOPCTYX
@@ -192,14 +204,18 @@ plate country:TURKEY | @_T_9999 | long | face F2F2EC ink 141414 rim 141414 | ban
 plate place:ISTANBUL | @_TAA_99 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 TR; emboss | for taxi  # unconfirmed: white for taxis
 
 # ---------------------------------------------------------------------------------------------- The Caucasus and central Asia
-plate country:GEORGIA | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 GE; emboss  # from memory
+plate country:GEORGIA | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 GE; flag left H F2F2EC C8102E F2F2EC; emboss | share 75
+plate country:GEORGIA | AAA-999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 GE; flag left H F2F2EC C8102E F2F2EC; emboss | share 25
 plate country:ARMENIA | 99_AA_999 | long | face F2F2EC ink 141414 rim 141414 | flag left H D90012 0033A0 F2A800; emboss
 plate country:AZERBAIJAN | @-AA-999 | long | face F2F2EC ink 141414 rim 141414 | flag left H 00B5E2 EF3340 509E2F; emboss
-plate country:AZERBAIJAN | @-TA-999 | long | face F2F2EC ink 141414 rim 141414 | flag left H 00B5E2 EF3340 509E2F; emboss | for taxi  # from memory
+plate country:AZERBAIJAN | @-AA-999 | long | face 0057B7 ink F2F2EC rim F2F2EC | flag left H 00B5E2 EF3340 509E2F; emboss | for bus
+plate country:AZERBAIJAN | 99_A/999 | small | face F2F2EC ink 141414 rim 141414 | flag left H 00B5E2 EF3340 509E2F; emboss | for two-wheeler
 plate country:KAZAKHSTAN | 999_AAA_@ | long | face F2F2EC ink 141414 rim 141414 | flag left H 00AFCA FEC50C 00AFCA; emboss
 plate country:KYRGYZSTAN | @_999_AAA | long | face F2F2EC ink 141414 rim 141414 | flag left H E8112D FFEF00 E8112D; emboss
-plate country:UZBEKISTAN | @_A_999_AA | long | face F2F2EC ink 141414 rim 141414 | flag right H 0099B5 F2F2EC 1EB53A; emboss
+plate country:UZBEKISTAN | @_A_999_AA:6 @_999_AAA:2 | long | face F2F2EC ink 141414 rim 141414 | flag right H 0099B5 F2F2EC 1EB53A; emboss
+letters country:TAJIKISTAN | ABCDEHJKMOPTXYZ
 plate country:TAJIKISTAN | 9999_AA_@ | long | face F2F2EC ink 141414 rim 141414 | flag left H CC0000 F2F2EC 006600; emboss
+plate country:TAJIKISTAN | 9999_TT_@ | long | face F7862B ink 141414 rim 141414 | flag left H CC0000 F2F2EC 006600; emboss | for taxi bus
 plate country:TURKMENISTAN | AA_9999_@ | long | face F2F2EC ink 141414 rim 141414 | flag left H 00843D 00843D 00843D; emboss
 
 # Mongolia: the province's two letters end the number.
@@ -760,7 +776,7 @@ code place:MIRADOURO DA LUA | LD:820 BO:180
 code country:AUSTRIA | W:444 G:111 L:111 S:111 I:111 K:111
 code place:GROSSGLOCKNER | ZE:760 SP:60 LZ:60 JO:60 W:27 G:7 L:7 S:7 I:7 K:7
 code place:SALZKAMMERGUT | GM:760 SL:45 VB:45 LI:45 BR:45 W:27 G:7 L:7 S:7 I:7 K:7
-code place:VIENNA | W:760 WU:45 MD:45 KO:45 BN:45 G:12 L:12 S:12 I:12 K:12
+code place:VIENNA | W:760 MD:45 KO:45 BN:45 TU:45 G:12 L:12 S:12 I:12 K:12
 code country:AZERBAIJAN | 10:250 90:250 77:250 99:250
 code place:CASPIAN COAST | 10:380 90:380 50:90 42:90 77:30 99:30
 code country:BANGLADESH | ঢাকা:750 চট্টগ্রাম:250
@@ -1044,9 +1060,9 @@ code country:KOSOVO | 01:429 02:143 04:143 05:143 06:143
 code place:RUGOVA GORGE | 03:760 01:90 07:90 02:15 04:15 05:15 06:15
 code country:KYRGYZSTAN | 01:600 02:200 06:200
 code place:TIAN SHAN | 09:380 05:380 08:90 01:90 02:30 06:30
-code country:LEBANON | B:500 G:167 M:167 S:167
-code place:BEIRUT | B:760 G:90 M:90 S:60
-code place:CEDAR MOUNTAINS | T:760 N:90 B:90 G:20 M:20 S:20
+code country:LEBANON | B:429 G:143 Y:143 S:143 T:143
+code place:BEIRUT | B:760 G:90 Y:90 S:30 T:30
+code place:CEDAR MOUNTAINS | T:760 B:90 G:90 Y:30 S:30
 code country:LIECHTENSTEIN | FL:1000
 code country:MADAGASCAR | T:571 M:143 H:143 F:143
 code place:AVENUE OF BAOBABS | M:760 T:180 H:30 F:30
@@ -1065,12 +1081,12 @@ code country:MONTENEGRO | PG:600 NK:200 BR:200
 code place:BAY OF KOTOR | KO:760 TV:45 HN:45 BD:45 CT:45 PG:36 NK:12 BR:12
 code country:MOROCCO | 6:500 1:167 15:167 26:167
 code place:CASABLANCA | 6:253 7:253 8:253 1:90 2:90 15:30 26:30
-code place:CHEFCHAOUEN | 40:760 1:90 15:90 6:45 26:15
-code place:ESSAOUIRA | 48:760 26:90 1:90 6:45 15:15
-code place:FEZ | 15:760 1:90 6:90 26:60
-code place:HIGH ATLAS | 47:760 26:90 46:90 6:36 1:12 15:12
-code place:MARRAKECH | 26:760 6:90 48:90 1:30 15:30
-code place:SAHARA DUNES | 46:760 47:90 15:90 6:36 1:12 26:12
+code place:CHEFCHAOUEN | 43:760 44:90 40:90 6:30 1:10 15:10 26:10
+code place:ESSAOUIRA | 32:760 26:90 54:90 6:36 1:12 15:12
+code place:FEZ | 15:760 17:90 20:90 6:36 1:12 26:12
+code place:HIGH ATLAS | 29:760 38:90 26:90 6:36 1:12 15:12
+code place:MARRAKECH | 26:760 29:90 31:90 6:36 1:12 15:12
+code place:SAHARA DUNES | 25:760 39:90 38:90 6:30 1:10 15:10 26:10
 code country:MOZAMBIQUE | MC:750 MP:250
 code place:BAZARUTO | IB:760 MC:180 MP:60
 code place:ILHA DE MOCAMBIQUE | NP:760 ZA:180 MC:45 MP:15
@@ -1095,15 +1111,15 @@ code place:KUMGANG MOUNTAINS | 강원:820 평양:180
 code country:NORTH MACEDONIA | SK:500 BT:167 KU:167 TE:167
 code place:LAKE OHRID | OH:760 SU:60 BT:60 KI:60 SK:36 KU:12 TE:12
 code country:NORTHERN IRELAND | AZ:400 XZ:200 IB:200 GZ:200
-code place:CAUSEWAY COAST | IW:380 UI:380 YS:60 KZ:60 IA:60 AZ:24 XZ:12 IB:12 GZ:12
-code country:NORWAY | DA:167 DL:167 DN:167 EK:167 EL:167 NC:167
-code place:ATLANTIC ROAD | TR:380 TS:380 TV:90 UX:90 DA:10 DL:10 DN:10 EK:10 EL:10 NC:10
-code place:BERGEN | SK:380 SR:380 SE:90 SU:90 DA:10 DL:10 DN:10 EK:10 EL:10 NC:10
-code place:LOFOTEN | YA:380 YB:380 YD:90 RC:90 DA:10 DL:10 DN:10 EK:10 EL:10 NC:10
-code place:NORTH CAPE | ZB:760 ZA:90 ZC:90 DA:10 DL:10 DN:10 EK:10 EL:10 NC:10
-code place:PREIKESTOLEN | RE:380 RF:380 RH:90 KH:90 DA:10 DL:10 DN:10 EK:10 EL:10 NC:10
-code place:SVALBARD | ZN:940 DA:10 DL:10 DN:10 EK:10 EL:10 NC:10
-code place:TROLLSTIGEN | TS:380 TT:380 TV:90 UN:90 DA:10 DL:10 DN:10 EK:10 EL:10 NC:10
+code place:CAUSEWAY COAST | IW:380 UI:380 YZ:60 KZ:60 IA:60 AZ:24 XZ:12 IB:12 GZ:12
+code country:NORWAY | DK:250 DL:250 DN:250 DP:250
+code place:ATLANTIC ROAD | UX:253 UY:253 UR:253 US:90 UN:90 DK:15 DL:15 DN:15 DP:15
+code place:BERGEN | SN:253 SP:253 SR:253 SU:90 TV:90 DK:15 DL:15 DN:15 DP:15
+code place:LOFOTEN | YT:380 YY:380 YU:90 YV:90 DK:15 DL:15 DN:15 DP:15
+code place:NORTH CAPE | ZX:760 ZT:90 ZS:90 DK:15 DL:15 DN:15 DP:15
+code place:PREIKESTOLEN | RE:380 RF:380 RH:90 SC:90 DK:15 DL:15 DN:15 DP:15
+code place:SVALBARD | ZN:940 DK:15 DL:15 DN:15 DP:15
+code place:TROLLSTIGEN | UR:380 US:380 UE:90 UN:90 DK:15 DL:15 DN:15 DP:15
 code country:PAKISTAN | LE:600 LZ:200 ICT:200
 code place:ISLAMABAD | ICT:760 RIA:90 LE:90 LZ:60
 code place:KARAKORAM HIGHWAY | GLT:380 HNZ:380 ICT:180 LE:45 LZ:15
@@ -1158,10 +1174,10 @@ code place:VOLGA DELTA | 30:760 08:90 34:90 77:20 777:7 799:7 99:7 78:7 50:7 750
 code place:VOLGOGRAD | 34:380 134:380 30:90 64:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
 code place:LENA PILLARS | 14:760 28:90 38:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
 code country:SCOTLAND | SA:125 SB:125 SD:125 SF:125 SK:125 SL:125 SP:125 SV:125
-code place:APPLECROSS PASS | ST:760 SV:90 SF:90 SA:10 SB:10 SD:10 SK:10 SL:10 SP:10
+code place:APPLECROSS PASS | SX:380 SY:380 SV:90 SP:90 SA:10 SB:10 SD:10 SF:10 SK:10 SL:10
 code place:EDINBURGH | SK:253 SL:253 SM:253 SP:90 SF:90 SA:15 SB:15 SD:15 SV:15
-code place:GLENCOE | SB:380 SC:380 SF:90 ST:90 SA:10 SD:10 SK:10 SL:10 SP:10 SV:10
-code place:ISLE OF SKYE | ST:760 SF:90 SV:90 SA:10 SB:10 SD:10 SK:10 SL:10 SP:10
+code place:GLENCOE | SB:380 SC:380 SX:90 SF:90 SA:10 SD:10 SK:10 SL:10 SP:10 SV:10
+code place:ISLE OF SKYE | SX:380 SY:380 SF:90 SV:90 SA:10 SB:10 SD:10 SK:10 SL:10 SP:10
 code country:SENEGAL | DK:1000
 code place:DAKAR | DK:820 TH:180
 code place:LAC ROSE | DK:820 TH:180

@@ -27,7 +27,7 @@ CODES = {
         'RUGEN': 'VR,RÜG | HST GMN NVP HGW', 'SAAR_LOOP': 'MZG | SLS TR SAB NK SB', 'SAXON_SWITZERLAND': 'PIR | DD BZ FTL DW',
         'SPREEWALD': 'LDS,OSL | SPN LN CB KW', 'SWABIAN_ALB': 'RT | TÜ BL SIG UL ES', 'THURINGIAN_FOREST': 'EA,WAK | GTH SM UH SLZ'}),
     'AUSTRIA': ('W*4 G L S I K', {
-        'GROSSGLOCKNER': 'ZE | SP LZ JO', 'SALZKAMMERGUT': 'GM | SL VB LI BR', 'VIENNA': 'W | WU MD KO BN'}),
+        'GROSSGLOCKNER': 'ZE | SP LZ JO', 'SALZKAMMERGUT': 'GM | SL VB LI BR', 'VIENNA': 'W | MD KO BN TU'}),
     'SWITZERLAND': ('ZH*3 BE*2 VD GE AG SG LU BS', {
         'FURKA_PASS': 'UR,VS | BE TI OW', 'LAVAUX': 'VD | GE FR VS NE', 'SWISS_ALPS': 'BE | VS OW LU'}),
     'LIECHTENSTEIN': ('FL', {}),
@@ -61,18 +61,18 @@ CODES = {
     'BULGARIA': ('CB*3 C PB*2 B A', {'ROSE_VALLEY': 'CT | PB EB'}),
     'ROMANIA': ('B*4 CJ TM IS CT DJ', {
         'DANUBE_DELTA': 'TL | CT GL BR', 'TRANSFAGARASAN': 'SB,AG | BV VL', 'TRANSYLVANIA': 'BV | SB MS CJ HR'}),
-    'NORWAY': ('DA DL DN EK EL NC', {
-        'ATLANTIC_ROAD': 'TR,TS | TV UX', 'BERGEN': 'SK,SR | SE SU', 'LOFOTEN': 'YA,YB | YD RC', 'NORTH_CAPE': 'ZB | ZA ZC',
-        'PULPIT_ROCK': 'RE,RF | RH KH', 'SVALBARD_ARCTIC': 'ZN', 'TROLLSTIGEN': 'TS,TT | TV UN'}),
+    'NORWAY': ('DK DL DN DP', {
+        'ATLANTIC_ROAD': 'UX,UY,UR | US UN', 'BERGEN': 'SN,SP,SR | SU TV', 'LOFOTEN': 'YT,YY | YU YV', 'NORTH_CAPE': 'ZX | ZT ZS',
+        'PULPIT_ROCK': 'RE,RF | RH SC', 'SVALBARD_ARCTIC': 'ZN', 'TROLLSTIGEN': 'UR,US | UE UN'}),
     'ENGLAND': ('LA LB LD LF LM BD MA YA WM', {
         'CORNWALL': 'WK,WL | WA WM', 'COTSWOLDS': 'WP,VA | OU OV VX', 'HADRIANS_WALL': 'NA,NC | PX NK',
         'IRONBRIDGE': 'DL,DX | BV VO DA', 'LAKE_DISTRICT': 'PX,PU | PF PN', 'LONDON': 'LA,LB,LD,LF,LM,LS | KX EA GU',
         'NORFOLK_BROADS': 'AO,AU | EF AY', 'PEAK_DISTRICT': 'FD,FE | YN MK DE', 'STONEHENGE': 'WU,WV | HF HJ',
         'YORKSHIRE_DALES': 'YC,YD | PN YA'}),
     'SCOTLAND': ('SA SB SD SF SK SL SP SV', {
-        'APPLECROSS': 'ST | SV SF', 'EDINBURGH': 'SK,SL,SM | SP SF', 'GLENCOE': 'SB,SC | SF ST', 'ISLE_OF_SKYE': 'ST | SF SV'}),
+        'APPLECROSS': 'SX,SY | SV SP', 'EDINBURGH': 'SK,SL,SM | SP SF', 'GLENCOE': 'SB,SC | SX SF', 'ISLE_OF_SKYE': 'SX,SY | SF SV'}),
     'WALES': ('CA CE CP CF', {'SNOWDONIA': 'CX,CY | CU DK'}),
-    'NORTHERN IRELAND': ('AZ*2 XZ IB GZ', {'CAUSEWAY_COAST': 'IW,UI | YS KZ IA'}),
+    'NORTHERN IRELAND': ('AZ*2 XZ IB GZ', {'CAUSEWAY_COAST': 'IW,UI | YZ KZ IA'}),
     'IRELAND': ('D*4 C*2 G L', {'CONNEMARA': 'G | MO CE', 'DUBLIN': 'D | KE WW MH', 'WILD_ATLANTIC': 'KY | CE C L'}),
     'TURKEY': ('34*4 06*2 35 16 07 01', {
         'ANKARA': '06 | 71 18', 'CAPPADOCIA': '50 | 38 68 51', 'EPHESUS': '35 | 09', 'GOBEKLI_TEPE': '63 | 21 27 02',
@@ -100,13 +100,13 @@ CODES = {
     'AZERBAIJAN': ('10 90 77 99', {'CASPIAN': '10,90 | 50 42'}),
     'ALGERIA': ('16*3 31 25', {'ALGIERS': '16 | 09 35 42', 'MZAB': '47 | 30 03', 'TASSILI': '33 | 11 30'}),
     'MOROCCO': ('6*3 1 15 26', {
-        'CASABLANCA': '6,7,8 | 1 2', 'CHEFCHAOUEN': '40 | 1 15', 'ESSAOUIRA': '48 | 26 1', 'FEZ': '15 | 1 6',
-        'HIGH_ATLAS': '47 | 26 46', 'MARRAKECH': '26 | 6 48', 'SAHARA_DUNES': '46 | 47 15'}),
+        'CASABLANCA': '6,7,8 | 1 2', 'CHEFCHAOUEN': '43 | 44 40', 'ESSAOUIRA': '32 | 26 54', 'FEZ': '15 | 17 20',
+        'HIGH_ATLAS': '29 | 38 26', 'MARRAKECH': '26 | 29 31', 'SAHARA_DUNES': '25 | 39 38'}),
     'IRAN': ('۱۱*2 ۲۲ ۳۳ ۴۴', {
         'GILAN': '۴۶,۵۶ | ۸۷ ۷۹', 'ISFAHAN': '۱۳,۲۳,۵۳ | ۷۱', 'PERSEPOLIS': '۶۳,۷۳ | ۹۳ ۸۳',
         'TEHRAN': '۱۱,۲۲,۳۳,۴۴ | ۲۱ ۳۸', 'YAZD': '۵۴,۶۴ | ۶۵'}),
     'IRAQ': ('11*3 21 22', {'MESOPOTAMIA': '27 | 21 25'}),
-    'LEBANON': ('B*3 G M S', {'BEIRUT': 'B | G M', 'CEDARS': 'T | N B'}),
+    'LEBANON': ('B*3 G Y S T', {'BEIRUT': 'B | G Y', 'CEDARS': 'T | B G'}),
     'INDIA': ('DL3C MH02 KA01 TN07 UP32', {
         'AGRA': 'UP80 | UP83 UP85', 'ANDAMAN': 'AN01', 'ANDHRA_PRADESH': 'AP31 | AP30 AP35', 'ARUNACHAL': 'AR04 | AR01',
         'ASSAM': 'AS06,AS03 | AS01', 'BIHAR': 'BR02 | BR01', 'CHANDIGARH': 'CH01 | PB65 HR03',
