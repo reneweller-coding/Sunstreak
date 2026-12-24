@@ -119,6 +119,11 @@ bool readColour( const std::string &text, Color &out )
 
 }   // namespace
 
+const char *machineName( MachineE machine )
+{
+    return Machines[static_cast<int>( machine )].m_name;
+}
+
 /**
  * @brief Reads months: "all", "5-8", "11-2" (round the year's end), "3,4,10".
  * @param[in]  text    the field

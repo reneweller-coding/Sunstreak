@@ -199,8 +199,16 @@ void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color ri
         const float a = Tau * static_cast<float>( i ) / static_cast<float>( of );
         return Vector3{ at.x + x, at.y + radius * std::sin( a ), at.z + radius * std::cos( a ) };
     };
+    // From afar the rim is one pale square on the outer face.
+    auto pale = [&]()
+    {
+        const float x = at.x + out * 1.06f, k = r * 0.45f;
+        mb.quad( Vector3{ x, at.y - k, at.z }, Vector3{ x, at.y, at.z + k }, Vector3{ x, at.y + k, at.z },
+                 Vector3{ x, at.y, at.z - k }, rim );
+    };
     if ( far && r < 0.7f )
     {   // A small wheel from afar: its round face alone.
+        pale();
         for ( int i = 1; i < n - 1; ++i ) mb.tri( ring( 0.0f, r, 0, n ), ring( 0.0f, r, i, n ), ring( 0.0f, r, i + 1, n ), Tyre );
         return;
     }
@@ -210,6 +218,7 @@ void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color ri
         // The outer face only: from the other side it is seen through the tread's ring.
         mb.tri( Vector3{ at.x + out, at.y, at.z }, ring( out, r, i, n ), ring( out, r, i + 1, n ), Tyre );
     }
+    if ( far ) pale();
     const float face = out * 1.06f;
     for ( int i = 0; i < hub; ++i )
         mb.tri( Vector3{ at.x + face, at.y, at.z }, ring( face, r * 0.52f, i, hub ), ring( face, r * 0.52f, i + 1, hub ), rim );
@@ -366,7 +375,7 @@ void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE d, boo
         }
         chassis( -2.3f, 2.3f, 0.95f );
         buildRounded( mb, 0.35f, 2.6f, 1.15f, 2.25f, 1.85f, 0.62f, 0.5f, body, far );
-        buildRounded( mb, -2.5f, -0.9f, 1.05f, 1.65f, 1.65f, 0.55f, 0.55f, body, far );
+        if ( !far ) buildRounded( mb, -2.5f, -0.9f, 1.05f, 1.65f, 1.65f, 0.55f, 0.55f, body, far );
         buildCab( mb, 1.7f, -0.35f, Vector2{ 0.72f, 0.66f }, 1.3f, body, far );
         if ( !far )
             for ( float z : { -1.55f, 1.55f } ) guards( 1.25f, 0.82f, z, 0.24f, body );

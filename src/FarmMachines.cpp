@@ -69,6 +69,10 @@ void worker( Job &job, ActE act, Vector3 at, uint64_t key, float seat = -1.0f, f
             job.m_mb.box( Vector3{ at.x, at.y + low + 0.6f, at.z }, Vector3{ 0.15f, 0.2f, 0.18f }, look.m_bottomColor );
         job.m_mb.box( Vector3{ at.x, at.y + low + ( bent ? 0.95f : 1.18f ), at.z + ( bent ? 0.3f : 0.0f ) },
                       Vector3{ 0.2f, bent ? 0.16f : 0.3f, bent ? 0.3f : 0.13f }, top );
+        const Vector3 head{ at.x, at.y + low + ( bent ? 1.05f : 1.62f ), at.z + ( bent ? 0.68f : 0.0f ) };
+        job.m_mb.quad( Vector3{ head.x - 0.12f, head.y - 0.12f, head.z }, Vector3{ head.x + 0.12f, head.y - 0.12f, head.z },
+                       Vector3{ head.x + 0.12f, head.y + 0.12f, head.z }, Vector3{ head.x - 0.12f, head.y + 0.12f, head.z },
+                       look.m_skin );
         return;
     }
     PersonSpec who;
@@ -174,7 +178,7 @@ void implementModel( Job &job, ImplementE tool, float z, bool small )
         case ImplementE::CANE_TRAIN:   // two trailers read as one long load
             block( 4.2f, 1.2f, Vector3{ 1.02f, 0.42f, 3.5f }, job.m_paint );
             block( 4.2f, 2.0f, Vector3{ 0.85f, 0.42f, 3.3f }, Cane );
-            for ( float back : { 2.6f, 6.4f } )
+            for ( float back : { 4.6f } )
                 for ( float side : { -1.0f, 1.0f } )
                     buildWheelDisc( mb, Vector3{ side * 1.05f, 0.45f, z - back }, 0.45f, 0.26f, job.m_paint, true );
             break;

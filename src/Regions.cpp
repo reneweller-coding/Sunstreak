@@ -220,7 +220,7 @@ RegionReport regionReport()
                 if ( w.m_form >= 0 )
                     country.m_machines.insert( tractorName( static_cast<TractorE>( w.m_form ) ) );
                 else if ( w.m_machine != MachineE::TRACTOR && w.m_machine != MachineE::OLD_TRACTOR )
-                    country.m_machines.insert( "machine " + std::to_string( static_cast<int>( w.m_machine ) ) );
+                    country.m_machines.insert( machineName( w.m_machine ) );
             }
         // What drives there, and of that what names the country, one of its regions or one of its places as home.
         const DrivePlace at_ = drivePlace( d, tour[i], broadRoad( d ) );

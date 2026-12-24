@@ -225,6 +225,13 @@ WorkReel workReel( MachineE machine );
 void buildReel( MeshBuilder &mb, float radius, float half, bool far );
 
 /**
+ * @brief A machine's name as data/fieldwork.txt writes it.
+ * @param[in] machine  the machine
+ * @return the name
+ */
+const char *machineName( MachineE machine );
+
+/**
  * @brief How high over the ground a machine goes: the duster and the drone fly.
  * @param[in] machine  the machine
  * @return metres

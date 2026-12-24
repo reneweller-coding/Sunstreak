@@ -551,6 +551,15 @@ bool writeRegionReport( const char *file )
     reportRows( f, others );
     std::fprintf( f, "\nCOUNTRIES\n" );
     reportRows( f, report.m_countries );
+    // What works each farming country's land: the forms of tractor, then the other machines and hands by name.
+    std::fprintf( f, "\nFARM MACHINES\n" );
+    for ( const RegionEntry &e : report.m_countries )
+    {
+        if ( !e.m_farms ) continue;
+        std::fprintf( f, "%-22s", e.m_name.c_str() );
+        for ( const std::string &m : e.m_machines ) std::fprintf( f, " %s", m.c_str() );
+        std::fprintf( f, "\n" );
+    }
     for ( const auto *rows : { &towns, &others } )
     {
         std::fprintf( f, "\n%s (%d): topic, by place, region, country, part of world, none\n",
