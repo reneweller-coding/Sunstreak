@@ -194,13 +194,35 @@ shape SANATORIUM
 
 shape CITY_KIOSK
     home RUSSIA, UKRAINE, BELARUS, KAZAKHSTAN, GEORGIA, ARMENIA, AZERBAIJAN | 0.004 3 15 | town
-    # A street kiosk: a white box with a big window of cigarettes, drinks and magazines, a striped awning.
-    box 0 1.3 0 1.2 1.3 1.6 E8E8E8
-    box 1.21 1.4 0 0.02 0.7 1.4 B8CCD8 glass
-    box 1.22 1.2 -0.6 0.01 0.4 0.3 C83A2A
-    box 1.22 1.2 0.6 0.01 0.4 0.3 3A6AC8
-    quad 1.21 2.6 -1.7 1.21 2.6 1.7 2.0 2.3 1.7 2.0 2.3 -1.7 2A6AC8
-    box 0 2.65 0 1.25 0.05 1.65 C8C8C8
+    # A street kiosk: a green panelled pavilion, magazines and drinks behind its window, a striped awning over the counter.
+    box 0 0.12 0 1.26 0.12 1.66 7A7E82
+    box 0 0.62 0 1.18 0.4 1.58 2E6A56
+    box 0 1.65 0 1.16 0.65 1.56 ECE6D6
+    mirror
+    mirrorx
+    box 1.15 1.3 1.55 0.07 1.0 0.07 245444
+    box 1.17 1.62 0 0.02 0.52 1.3 B8CCD8 glass
+    repeat 7 0 0 0.36
+    box 1.2 1.3 -1.08 0.01 0.15 0.12 C83A2A
+    repeat 6 0 0 0.4
+    box 1.2 1.68 -1 0.01 0.13 0.1 3A6AC8
+    repeat 5 0 0 0.45
+    box 1.2 2 -0.9 0.01 0.1 0.13 F2C21E
+    box 1.34 1.04 0 0.18 0.04 1.35 C9A26A
+    mirror
+    box 0.1 1.62 1.57 0.8 0.48 0.02 B8CCD8 glass
+    mirror
+    box -0.3 1.5 1.6 0.22 0.3 0.01 E8A23A
+    mirror
+    box 0.35 1.5 1.6 0.22 0.3 0.01 4A8AB8
+    box -1.19 1.2 0 0.02 0.95 0.42 245444
+    box -1.19 1.75 1 0.02 0.2 0.35 5A6A66
+    box 0 2.42 0 1.32 0.13 1.72 2E6A56
+    box 0 2.6 0 1.1 0.06 1.5 245444
+    quad 1.32 2.32 -1.7 1.32 2.32 1.7 2.1 2.04 1.7 2.1 2.04 -1.7 F2EEE2
+    repeat 5 0 0 0.68
+    quad 1.32 2.33 -1.7 1.32 2.33 -1.36 2.1 2.05 -1.36 2.1 2.05 -1.7 C8402E
+    box 1.6 0.4 1.3 0.18 0.4 0.28 C8402E
 
 shape STAR_DOME_CHURCH
     home region:RUSSIA/CENTRAL RUSSIA, region:RUSSIA/VOLGA, region:RUSSIA/NORTHWEST RUSSIA, region:USA/ALASKA | 0.003 15 100 | country

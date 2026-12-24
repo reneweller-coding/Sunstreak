@@ -329,12 +329,27 @@ shape SOLAR_FARM
 
 shape CORNER_KIOSK
     home region:GERMANY/NORTH RHINE-WESTPHALIA, region:GERMANY/BERLIN, region:GERMANY/HAMBURG, region:GERMANY/SAARLAND | 0.003 3 20 | town
-    # A corner kiosk: a little pavilion with its window full of sweets, an awning, crates of drinks.
-    box 0 1.4 0 1.6 1.4 2.2 E8DCC0
-    box 1.62 1.5 0 0.02 0.7 1.6 B8CCD8 glass
-    quad 1.62 2.9 -2.3 1.62 2.9 2.3 2.4 2.5 2.3 2.4 2.5 -2.3 C8302A
-    box 0 2.85 0 1.7 0.05 2.3 4A4A4A
-    box 1.65 3.2 0 0.03 0.3 1.6 F2F2F2
+    # A corner kiosk: a little brick pavilion with its window full of sweets, a striped awning, crates of drinks.
+    box 0 0.55 0 1.55 0.55 2.15 9A4E3A
+    box 0 1.95 0 1.53 0.85 2.13 E8DCC0
+    box 1.54 1.75 0 0.02 0.65 1.6 B8CCD8 glass
+    repeat 8 0 0 0.38
+    box 1.57 1.35 -1.33 0.01 0.14 0.12 C8302A
+    repeat 7 0 0 0.42
+    box 1.57 1.75 -1.26 0.01 0.12 0.1 F2C21E
+    repeat 6 0 0 0.48
+    box 1.57 2.1 -1.2 0.01 0.1 0.14 3A6AC8
+    box 1.68 1.1 0 0.16 0.04 1.7 C9A26A
+    mirror
+    box 0 1.8 2.14 0.9 0.5 0.02 B8CCD8 glass
+    mirror
+    box 0 1.26 2.18 1 0.05 0.05 F2F2F2
+    box -1.54 1.2 0.8 0.02 1.1 0.45 4A5A66
+    box 0 2.88 0 1.72 0.12 2.32 4A4A4A
+    box 1.7 3.15 0 0.04 0.25 1.6 F2F2F2
+    quad 1.55 2.75 -2.3 1.55 2.75 2.3 2.4 2.4 2.3 2.4 2.4 -2.3 F2EEE2
+    repeat 5 0 0 0.92
+    quad 1.55 2.76 -2.3 1.55 2.76 -1.84 2.4 2.41 -1.84 2.4 2.41 -2.3 C8302A
     box 2.2 0.3 1.6 0.3 0.3 0.4 E8C21E
     box 2.2 0.3 -1.6 0.3 0.3 0.4 3A6AC8
     box 2.2 0.9 1.6 0.3 0.3 0.4 C8302A
@@ -462,12 +477,24 @@ shape BERLIN_WALL_SEGMENT
 
 shape SNACK_STAND
     home GERMANY | 0.002 4 25 | town
-    # An Imbiss: a sausage stand with its hatch and awning, standing tables before it.
-    box 0 1.2 0 1.2 1.2 2 E8E2D8
-    box 1.22 1.4 0 0.02 0.5 1.6 3A3A40
-    quad 1.22 2.4 -2.1 1.22 2.4 2.1 2.2 2.0 2.1 2.2 2.0 -2.1 D8302A
-    box 1.4 1.0 0 0.2 0.04 1.8 C8C8C8
-    box 0 2.6 0 0.05 0.25 1.4 F2C21E
+    # An Imbiss: a sausage trailer with its hatch and striped awning, standing tables before it.
+    box 0 0.7 0 1.2 0.4 2 C8302A
+    box 0 1.7 0 1.18 0.6 1.98 EEE8DA
+    box 1.19 1.65 0 0.02 0.42 1.6 3A3A40
+    box 1.2 1.4 0.7 0.015 0.12 0.5 E86A2A glow
+    repeat 3 0 0 0.4
+    box 1.22 1.38 -1.2 0.01 0.12 0.1 F2C21E
+    box 1.38 1.16 0 0.2 0.04 1.8 C8C8C8
+    mirror
+    box 0 1.75 1.99 0.6 0.35 0.02 B8CCD8 glass
+    box 0 2.38 0 1.28 0.08 2.08 8A2A22
+    box 0 2.62 0 0.05 0.22 1.4 F2C21E
+    quad 1.22 2.3 -2.1 1.22 2.3 2.1 2.2 2.0 2.1 2.2 2.0 -2.1 F2EEE2
+    repeat 4 0 0 1.12
+    quad 1.22 2.31 -2.1 1.22 2.31 -1.54 2.2 2.01 -1.54 2.2 2.01 -2.1 D8302A
+    mirror
+    mirrorx
+    wheel 1.0 0.32 1.1 0.32 2A2A2A
     mirror
     tube 3.5 0 -1.5 3.5 1.1 -1.5 0.04 5 9A9A9A
     mirror
