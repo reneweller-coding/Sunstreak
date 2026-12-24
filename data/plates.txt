@@ -225,29 +225,38 @@ plate country:MONGOLIA | 9999_@~ | long | face F2F2EC ink 141414 rim 141414 | sh
 # ---------------------------------------------------------------------------------------------- Western Asia
 # Israel: yellow, black digits, the blue strip.
 plate country:ISRAEL | 999-99-999:7 99-999-99:3 | long | face F7C800 ink 141414 rim 141414 | band left 003399 IL; emboss
-plate country:PALESTINE | \1-9999-A:5 \4-9999-A:2 | long | face F2F2EC ink 00703C rim 00703C | band right F2F2EC P ink 00703C; emboss
-plate country:PALESTINE | \1-9999-30 | long | face 00703C ink F2F2EC rim F2F2EC | band right 00703C P; emboss | for taxi bus
-letters country:PALESTINE | ABCDEHJRST
+plate country:ISRAEL | 99-999-2\5:3 99-999-2\6:1 | long | face F7C800 ink 141414 rim 141414 | band left 003399 IL; emboss | for taxi
+plate country:ISRAEL | 999-99/999 | square | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+letters country:PALESTINE | ABCDEFGHJKLMN
+plate country:PALESTINE | 9-9999-A | long | face F2F2EC ink 00703C rim 00703C | band right F2F2EC P ink 00703C; emboss | share 40
+plate country:PALESTINE | \6-9999-\92:1 \9-9999-\94:1 \7-9999-\97:1 | long | face F2F2EC ink 00703C rim 00703C | band right F2F2EC P ink 00703C; emboss | share 60
+plate country:PALESTINE | \6-9999-30:1 \9-9999-30:1 | long | face 00703C ink F2F2EC rim F2F2EC | band right 00703C P; emboss | for taxi bus
 
 # Jordan: a small series number, then the running number; public vehicles green.
 letters country:JORDAN | ABDGHJKLMNRSTUY | script ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩
-plate country:JORDAN | 19-99999:5 29-99999:3 | long | face F2F2EC ink 141414 rim 141414 | band top F2F2EC JORDAN ink 141414; emboss
-plate country:JORDAN | 5\1-9999 | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for taxi bus
+plate country:JORDAN | \19-99999:5 \29-99999:3 | long | face F2F2EC ink 141414 rim 141414 | band top F2F2EC JORDAN ink 141414; emboss
+plate country:JORDAN | 5\1-9999 | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:JORDAN | 5\6-9999:1 5\8-9999:1 | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for bus
+plate country:JORDAN | 4\1-9999 | long | face F2F2EC ink 141414 rim 141414 | band top F2F2EC JORDAN ink 141414; emboss | for truck share 60
+plate country:JORDAN | 60-9999 | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for truck share 40
 
-letters country:LEBANON | ABGMNOSTZ
+letters country:LEBANON | BGKMNOPSTYZ
 plate country:LEBANON | @_999999:4 @_99999:3 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 RL; emboss
-plate country:LEBANON | @_999999 | long | face F2F2EC ink C8102E rim C8102E | band left C8102E RL; emboss | for taxi bus
+plate country:LEBANON | P_999999 | long | face F2F2EC ink 141414 rim 141414 | band left C8102E RL; emboss | for taxi bus
 
-plate country:SYRIA | 1\1_99999:5 2\1_99999:2 | long | face F2F2EC ink 141414 rim 141414 | band left 00703C SYR; emboss  # from memory
+plate country:SYRIA | 999999 | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC SYR ink 141414; emboss | share 60
+plate country:SYRIA | \29_99999:4 \39_99999:3 \1\2_99999:1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 007A3D F2F2EC 141414; emboss | share 40
+plate country:SYRIA | 5\1_99999 | long | face F2F2EC ink C8102E rim C8102E | flag left H 007A3D F2F2EC 141414; emboss | for taxi bus
+plate country:SYRIA | 8\19_99999 | long | face F2F2EC ink C8102E rim C8102E | flag left H 007A3D F2F2EC 141414; emboss | for truck
 
 # Iraq: the province's number, a letter, the number; taxis red, lorries yellow.
 plate country:IRAQ | @_A_99999:5 @_A_9999:2 | long | face F2F2EC ink 141414 rim 141414 | band left F2F2EC IRQ ink 141414; emboss
-plate country:IRAQ | @_A_99999 | long | face C8102E ink F2F2EC rim F2F2EC | band left C8102E IRQ; emboss | for taxi
-plate country:IRAQ | @_A_99999 | long | face F7C800 ink 141414 rim 141414 | band left F7C800 IRQ ink 141414; emboss | for truck
+plate country:IRAQ | @_A_99999 | long | face C8102E ink F2F2EC rim F2F2EC | band left C8102E IRQ; emboss | for taxi bus  # unconfirmed: whether the whole plate or only the band is coloured
+plate country:IRAQ | @_A_99999 | long | face F7C800 ink 141414 rim 141414 | band left F7C800 IRQ ink 141414; emboss | for truck  # unconfirmed: whether the whole plate or only the band is coloured
 
 # Iran: two Persian digits, a letter, three digits, the province's number boxed at the right.
 letters country:IRAN | ABDJLMNSTVY | script ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹
-plate country:IRAN | ~~_ب_~~~_@:3 ~~_د_~~~_@:2 ~~_س_~~~_@:2 ~~_ج_~~~_@:1 ~~_م_~~~_@:2 ~~_ن_~~~_@:1 ~~_ی_~~~_@:1 | long | face F2F2EC ink 141414 rim 141414 | band left 0047AB IR; emboss
+plate country:IRAN | ~~_ب_~~~_@:3 ~~_د_~~~_@:2 ~~_س_~~~_@:2 ~~_ج_~~~_@:1 ~~_م_~~~_@:2 ~~_ن_~~~_@:1 ~~_ی_~~~_@:1 ~~_ص_~~~_@:1 ~~_ط_~~~_@:1 ~~_ق_~~~_@:1 ~~_ل_~~~_@:1 ~~_و_~~~_@:1 ~~_هـ_~~~_@:1 | long | face F2F2EC ink 141414 rim 141414 | band left 0047AB IR; emboss
 plate country:IRAN | ~~_ت_~~~_@ | long | face F7C800 ink 141414 rim 141414 | band left 0047AB IR; emboss | for taxi
 plate country:IRAN | ~~_ع_~~~_@ | long | face F7C800 ink 141414 rim 141414 | band left 0047AB IR; emboss | for truck bus
 
@@ -256,16 +265,21 @@ letters country:SAUDI ARABIA | ABDEGHJKLNRSTUVXZ | script ا ب ح د ر س ص �
 plate country:SAUDI ARABIA | 9999_AAA/~_~_~ | wide | face F2F2EC ink 141414 rim 141414 | band right F2F2EC KSA ink 141414; emboss
 plate country:SAUDI ARABIA | 9999_AAA/~_~_~ | wide | face F2F2EC ink 141414 rim 141414 | band right F7C800 KSA ink 141414; emboss | for taxi bus
 plate country:SAUDI ARABIA | 9999_AAA/~_~_~ | wide | face F2F2EC ink 141414 rim 141414 | band right 0057B7 KSA; emboss | for truck
-plate country:UAE | A_99999:5 A_9999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC UAE ink 141414; emboss
+plate country:UAE | A_99999:5 A_9999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC UAE ink 141414; emboss | share 60
+plate country:UAE | \19_99999:4 \5_99999:1 | long | face F2F2EC ink 141414 rim 141414 | band left C8102E UAE; emboss | share 40
 plate place:DUBAI | A_99999:5 A_9999:2 | long | face F2F2EC ink 141414 rim 141414 | band left F2F2EC DUBAI ink 141414; emboss
-plate country:QATAR | 999999:5 99999:2 | long | face F2F2EC ink 141414 rim 141414 | band left 8A1538 QATAR; emboss
-plate country:BAHRAIN | 999999:5 99999:2 | long | face F2F2EC ink 141414 rim 141414 | flag left V F2F2EC C8102E C8102E; emboss  # from memory
-plate country:KUWAIT | 1\1-99999:5 2\1-99999:2 | wide | face F2F2EC ink 141414 rim 141414 | line bottom 0057B7; emboss
+plate place:DUBAI | 9999 | long | face F7C800 ink 141414 rim 141414 | band left F7C800 DUBAI ink 141414; emboss | for taxi
+plate country:QATAR | 999999:5 99999:2 | long | face F2F2EC ink 141414 rim 141414 | band left 8A1538 QATAR; emboss  # unconfirmed: the band
+plate country:BAHRAIN | 999999:5 99999:2 | long | face F2F2EC ink 1F3F8F rim 1F3F8F | flag left V F2F2EC C8102E C8102E; emboss
+plate country:KUWAIT | 1\1-99999:5 2\1-99999:2 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:KUWAIT | 9\3-99999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:KUWAIT | 9\2-99999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for bus
 plate country:OMAN | 99999_AA:5 9999_A:2 | long | face F7C800 ink 141414 rim 141414 | band left F7C800 OMAN ink 141414; emboss
 plate country:OMAN | 99999_AA | long | face C8102E ink F2F2EC rim F2F2EC | band left C8102E OMAN; emboss | for taxi truck bus
 letters country:YEMEN | ABDHJKMNRSY | script ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩
-plate country:YEMEN | \1/~~~~~ | wide | face F2F2EC ink 141414 rim 141414 | band top 5AB4E6 YEMEN; emboss  # from memory
-plate country:YEMEN | \1/~~~~~ | wide | face F2F2EC ink 141414 rim 141414 | band top F7C800 YEMEN ink 141414; emboss | for taxi  # from memory
+plate country:YEMEN | \1/~~~~~ | wide | face F2F2EC ink 141414 rim 141414 | band top 5AB4E6 YEMEN; emboss  # unconfirmed: the colours
+plate country:YEMEN | \1/~~~~~ | wide | face F2F2EC ink 141414 rim 141414 | band top F7C800 YEMEN ink 141414; emboss | for taxi  # unconfirmed: the colours
+plate place:SOCOTRA | \2\2/~~~~ | wide | face F2F2EC ink 141414 rim 141414 | band top 5AB4E6 YEMEN; emboss  # unconfirmed: the colours
 
 # Egypt: Arabic only; the colour of the upper band tells the kind.
 letters country:EGYPT | ABDEGHJKLMNRSTWY | script ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩
