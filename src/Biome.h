@@ -9,6 +9,8 @@
  */
 #pragma once
 
+#include "Relief.h"
+
 #include <raylib.h>
 
 #include <cstdint>
@@ -943,6 +945,7 @@ struct BiomeDef
     float                 m_postSpacing;              ///< delineator posts every n metres (0: none)
     float                 m_lampSpacing;              ///< street lamps every n metres (0: none)
     std::vector<PropRule> m_props;                    ///< scatter rules
+    ReliefSide            m_relief[2] = {};           ///< a canyon or a rock wall, left and right (Relief.h)
     float                 m_gravity = 1.0f;           ///< gravity factor (the Moon: low)
     bool                  m_walls = false;            ///< the rails are tall concrete sound walls
     float                 m_gantrySpacing = 0;        ///< overhead sign gantries every n metres (0: none)
@@ -987,6 +990,16 @@ struct BiomeDef
     float       m_taint = 1.0f;       ///< 0..1 how much of the water pollution shows in its inland water (0: none)
     float       m_waterPollution = -1.0f;   ///< its own water pollution 0..100 (-1: as its country says, else the air's)
 };
+
+/**
+ * @brief Whether a place has a canyon or a rock wall on either side.
+ * @param[in] d  the place
+ * @return true if it has
+ */
+inline bool hasRelief( const BiomeDef &d )
+{
+    return d.m_relief[0].m_type != ReliefE::NONE || d.m_relief[1].m_type != ReliefE::NONE;
+}
 
 /**
  * @brief The light and air most places share, before they set their own.

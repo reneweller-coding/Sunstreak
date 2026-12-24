@@ -106,11 +106,10 @@ place YOSEMITE | YOSEMITE | USA | ALPINE | CALIFORNIA
     drive 2 0.4 0.98 7
     bends 0.6 0.5 0.6
     tunnels 0.1
-    p GRANITE_DOME 0.008 150 400 0.8 1.2
-    v 0
     p PINE 0.39 4 150
     p SPRUCE 0.13 6 150
     p ROCK 0.05 3 50
+    cliffs both 30 270 granite AAA498 57524E gap 0.15 falls 0.5
     # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
     scatter WL_BEARS_STREAM 0.013 10 30 1.1 1.3
     scatter WL_BIGHORN 0.01 11 35 1.1 1.3
@@ -171,12 +170,11 @@ place GRAND_CANYON | GRAND CANYON | USA | GOLDEN | ARIZONA
     ranges B8604A D8906A 8
     drive 2 0.3 1.0 7
     bends 0.45 0.4 0.35
-    p BADLAND 0.01 100 300
-    c D8A070 B8603A
-    p PINE 0.08 4 60 0.5 0.8
     p SHRUB 0.1 2 60
     c 8A9A6A
-    p BUTTE 0.004 150 400
+    fog 0.00042
+    gorge right 11 240 340 4 B04A28 EAC290 7A3222 D8844A river 3A8A80
+    p PINE 0.04 4 60 0.5 0.8
     # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
     scatter WL_BIGHORN 0.014 10 30 1.1 1.3
     scatter WL_CONDORS_ROCK 0.011 11 35 1.1 1.3

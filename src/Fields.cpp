@@ -213,6 +213,7 @@ bool blocked( const Track &track, uint64_t seed, long j, int side, int band, con
     const float edge = seg.m_halfWidth + RumbleWidth + ShoulderWidth;
     const float l0 = static_cast<float>( side ) * ( edge + LandOffsets[band] ),
                 l1 = static_cast<float>( side ) * ( edge + LandOffsets[band + 1] );
+    if ( reliefTakes( track, j, l1, edge ) ) return true;   // a canyon or a rock wall
     const float h0 = World::terrainHeight( track, j, l0, terrain, edge ),
                 h1 = World::terrainHeight( track, j, l1, terrain, edge );
     const float slope = std::abs( h1 - h0 ) / ( LandOffsets[band + 1] - LandOffsets[band] );
