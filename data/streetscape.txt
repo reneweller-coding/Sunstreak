@@ -387,6 +387,6 @@ wires | place:ESSAOUIRA, place:ZANZIBAR, place:ILHA_DE_MOCAMBIQUE, place:MARDIN 
 tree | place:ESSAOUIRA, place:GHADAMES, place:LAMU, place:ILHA_DE_MOCAMBIQUE, place:ZANZIBAR | PALM
 tree | place:CHEFCHAOUEN | ORANGE
 tree | place:AGADEZ, place:DJENNE | NEEM
-tree | place:LALIBELA | JACARANDA
+tree | place:LALIBELA | none
 tree | place:MARDIN | CYPRESS
 furniture | place:CHEFCHAOUEN, place:GHADAMES, place:DJENNE, place:LAMU, place:AGADEZ, place:GANVIE | CLAY_POT_STACK WATER_JARS BENCH_WOOD

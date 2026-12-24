@@ -161,4 +161,5 @@ place LUXOR | LUXOR | EGYPT | NOON | LUXOR
     landmark LUXOR_TEMPLE 24 34
     scatter LUXOR_CALECHE 0.025 1.6 3
     # Old towns F
-    scatter LUXOR_SPHINXES 0.09 3 3.6
+    scatter LUXOR_SPHINXES 0.1 4 4.6 1.3 1.3
+    once 9

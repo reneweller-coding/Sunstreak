@@ -126,7 +126,8 @@ place:MIYAJIMA | promenade | rail=balustrade tree=none
 place:UTTARAKHAND | riverside | wall=C8A880 coping=E0CCA8 tree=neem boats=HARBOUR_SAMPAN
 
 # Old towns F
-place:ESSAOUIRA          | harbour | wall=C8A470 coping=DCBC8C
-place:LAMU               | harbour | wall=C8BCA0 coping=E4DAC4
-place:ZANZIBAR           | harbour | wall=D0C8B4 coping=ECE6D6
+place:ESSAOUIRA          | harbour | wall=C8A470 coping=DCBC8C tree=none boats=OF_BLUE_BOAT,OF_BLUE_BOAT
+place:LAMU               | harbour | wall=C8BCA0 coping=E4DAC4 boats=OF_DHOW
+place:ZANZIBAR           | harbour | wall=D0C8B4 coping=ECE6D6 boats=OF_DHOW
 place:ILHA_DE_MOCAMBIQUE | promenade
+place:GANVIE             | harbour | rail=none tree=none width=4.5 wall=6A5038 coping=8A6A48 boats=OF_GANVIE_PIROGUE,OF_GANVIE_PIROGUE
