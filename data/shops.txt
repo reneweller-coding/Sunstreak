@@ -616,3 +616,7 @@ look | place:MUNICH | lang=de signs=PAINTED*2,GILT colours=24543C/F0E8CC,EFE7D2/
 look | place:DUBLIN | lang=uken signs=GILT*3,PAINTED colours=14402A/E4C470,7A1C20/E8D49A,16243C/E8D8A0,1C1C1E/D8B45A,1E5A40/F4F0E0 awning=0.08 door=WOOD goods=0.3 extra=DRINKS,PLANTS blade=0.45 cross=0.6
 look | place:EDINBURGH | lang=uken signs=GILT*2,PAINTED colours=16243C/E8D8A0,501820/E4C470,14241E/D8B45A,2A2A2E/E8E4D8 awning=0.05 door=WOOD goods=0.3 extra=MENU blade=0.35 cross=0.6
 look | place:TALLINN | lang=en signs=PAINTED,GILT colours=2A4A6A/F0EAD8,7A2A22/F0E6CC,3A2C22/E4C470 awning=0.05 door=WOOD goods=0.3 blade=0.7 cross=0.5
+
+# Package B, the Americas: the doorsteps of Philadelphia are white marble
+home | place:PHILADELPHIA | doors=STEPS*6,PANEL windows=SILL*3,SHUTTER*2,CURTAIN extras=LAMP,PLATE,LETTERS,PIPE,POTS,BELL colours=1E3A2C/F4F2EC,1C1E22/F4F2EC,7A1C20/F4F2EC stone=F4F2EC,ECEAE4 plinth=0.9 arch=0.2
+
