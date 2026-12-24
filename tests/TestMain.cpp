@@ -32,6 +32,7 @@
 #include "Race.h"
 #include "Records.h"
 #include "ScriptNames.h"
+#include "EndWall.h"
 #include "Homes.h"
 #include "Shops.h"
 #include "SideStreet.h"
@@ -43,6 +44,7 @@
 #include "Upload.h"
 #include "Verge.h"
 #include "World.h"
+#include "Waterfront.h"
 
 #include <tuple>
 #include <map>
@@ -624,6 +626,60 @@ int main()
                        festivals()[static_cast<size_t>( market )].m_name == "CHRISTMAS MARKET" && wiesn >= 0 &&
                        festivals()[static_cast<size_t>( wiesn )].m_name == "OKTOBERFEST" && none < 0,
                    "festivals on their dates" );
+        }
+        {   // Towns dressed for the season: every shape named is there, fits its budget and keeps clear of the road, the
+            // days of the new festivals, the shares of triangles.
+            bool   known = true, light = true;
+            size_t dressed = 0;
+            for ( const Festival &f : festivals() )
+            {
+                std::vector<std::pair<const Dressing *, size_t>> pieces = { { &f.m_lampposts, size_t{ 160 } },
+                                                                         { &f.m_centre, FestiveCentreTriangles } };
+                for ( const Dressing &d : f.m_fronts ) pieces.push_back( { &d, size_t{ 230 } } );
+                dressed += f.m_fronts.empty() && f.m_lampposts.m_shape.empty() ? 0 : 1;
+                for ( const auto &[d, most] : pieces )
+                {
+                    if ( d->m_shape.empty() || festiveBuiltIn( d->m_shape ) ) continue;
+                    const int v = landmarkByName( d->m_shape );
+                    bool      found = false;
+                    for ( const DataShape &shape : dataShapes() )
+                    {
+                        if ( shape.m_name != d->m_shape ) continue;
+                        found = true;
+                        MeshBuilder m;
+                        buildDataShape( m, shape );
+                        if ( m.triangleCount() > most )
+                        {
+                            light = false;
+                            std::printf( "      %s: %zu triangles, at most %zu\n", d->m_shape.c_str(), m.triangleCount(), most );
+                        }
+                    }
+                    if ( v < 0 || !found ) std::printf( "      no shape %s\n", d->m_shape.c_str() );
+                    known = known && v >= 0 && found;
+                }
+            }
+            std::printf( "      %d of the festivals dress the towns\n", static_cast<int>( dressed ) );
+            check( known && dressed >= 25, "every decoration a festival names exists" );
+            check( light && FestiveMaxTriangles <= 4500, "the decorations stay within their triangles" );
+            auto on = []( const char *place, const char *day, const char *name )
+            {
+                const int f = festivalAt( static_cast<BiomeE>( biomeId( place ) ), dateFromText( day ) );
+                const bool is = f >= 0 && festivals()[static_cast<size_t>( f )].m_name == name;
+                if ( !is ) std::printf( "      %s on %s: not %s\n", place, day, name );
+                return is;
+            };
+            const bool days = on( "MUNICH", "12-20", "CHRISTMAS MARKET" ) && on( "STOCKHOLM", "12-13", "CHRISTMAS" ) &&
+                              on( "MANILA", "12-10", "CHRISTMAS" ) && on( "BEIJING", "02-05", "LUNAR NEW YEAR" ) &&
+                              on( "MUMBAI", "11-01", "DIWALI" ) && on( "MEXICO_CITY", "11-02", "DAY OF THE DEAD" ) &&
+                              on( "ISTANBUL", "02-20", "RAMADAN EVENINGS" ) && on( "TOKYO", "01-02", "NEW YEAR IN JAPAN" ) &&
+                              on( "NEW_YORK", "12-20", "CHRISTMAS" ) && on( "TOKYO", "12-31", "NEW YEAR" );
+            check( days, "the towns' festivals come on their days" );
+            // Rays find the wall of a box and miss beside it.
+            MeshBuilder wall;
+            wall.quad( { 2.0f, 0.0f, -1.0f }, { 2.0f, 0.0f, 1.0f }, { 2.0f, 3.0f, 1.0f }, { 2.0f, 3.0f, -1.0f }, WHITE );
+            check( std::abs( rayHit( wall, 0, { 5.0f, 1.0f, 0.0f }, { -1.0f, 0.0f, 0.0f } ) - 3.0f ) < 0.001f &&
+                       rayHit( wall, 0, { 5.0f, 1.0f, 4.0f }, { -1.0f, 0.0f, 0.0f } ) < 0.0f,
+                   "a ray finds the wall it hangs a decoration on" );
         }
         {   // The real climate: snow and bare trees in Bavaria in January but not in July, autumn and spring there, the seasons
             // of Patagonia turned round, none in Agra, the monsoon of Mumbai.
@@ -3316,6 +3372,73 @@ int main()
                "dwellings leave the pavement and their neighbours free" );
     }
 
+    {   // End walls: every place with a line, budgets, nothing further out than 0.35 m or beyond the face.
+        check( endWallErrors() == 0, "data/walls.txt reads without errors" );
+        std::vector<const BiomeDef *> towns;
+        bool                          everywhere = true;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !place.m_country ) continue;
+            int sum = 0;
+            for ( int w : endKinds( place ) ) sum += w;
+            everywhere = everywhere && sum > 0;
+            if ( placeStyles( place ).m_any ) towns.push_back( &place );
+        }
+        size_t heaviest = 0, farthest = 0, walled = 0, ends = 0;
+        float  out = 0.0f, past = 0.0f;
+        std::set<EndKindE> kinds;
+        std::set<const DataShape *> seen;
+        for ( const BuildingStyle *style : buildingStyles() )
+            for ( const auto &which : style->m_shapes )
+            {
+                const DataShape *shape = nullptr;
+                for ( const DataShape &d : dataShapes() )
+                    if ( d.m_name == landmarkName( which.first ) ) shape = &d;
+                if ( !shape || style->m_lot == 0 || !seen.insert( shape ).second ) continue;
+                MeshBuilder            mesh;
+                std::vector<PartModel> parts;
+                buildDataShape( mesh, *shape, &parts );
+                const HouseEnds house = endsOf( mesh );
+                for ( int end = 0; end < 2; ++end )
+                {
+                    const EndFace &face = house.m_end[end];
+                    ++ends;
+                    if ( face.m_columns == 0 ) continue;
+                    ++walled;
+                    const float left = face.m_left, right = left + static_cast<float>( face.m_columns ) * EndCell;
+                    const float height = static_cast<float>( face.m_rows ) * EndCell;
+                    for ( size_t t = static_cast<size_t>( end ); t < towns.size(); t += 3 )
+                    {
+                        EndSite site;
+                        site.m_origin = Vector3{ 0.0f, 0.0f, face.m_side * face.m_plane };
+                        site.m_out = Vector3{ 0.0f, 0.0f, face.m_side };
+                        site.m_place = towns[t];
+                        site.m_seed = hash64( t * 977 + ends );
+                        site.m_shops = ( t & 1 ) != 0;
+                        MeshBuilder    near, far;
+                        const EndKindE kind = buildEndWall( house, end, site, near, far );
+                        if ( kind != EndKindE::COUNT ) kinds.insert( kind );
+                        heaviest = std::max( heaviest, near.triangleCount() );
+                        farthest = std::max( farthest, far.triangleCount() );
+                        for ( const MeshBuilder *m : { &near, &far } )
+                            for ( size_t i = 0; i + 2 < m->positions().size(); i += 3 )
+                            {
+                                const float x = m->positions()[i], y = m->positions()[i + 1], z = m->positions()[i + 2];
+                                out = std::max( out, face.m_side * z - face.m_plane );
+                                past = std::max( { past, left - x, x - right, y - height, -y - 0.45f } );   // (a plinth goes into the ground)
+                            }
+                    }
+                }
+            }
+        std::printf( "      end walls: %zu of %zu ends, near %zu triangles at most, far %zu; out %.2f m, past the face %.2f, %zu kinds\n",
+                     walled, ends, heaviest, farthest, out, past, kinds.size() );
+        check( everywhere, "every place has a wall line" );
+        check( walled > ends / 2 && kinds.size() >= 10, "house ends are found and dressed in many ways" );
+        check( heaviest <= EndNearBudget && farthest <= EndFarBudget, "end walls keep to their triangle budgets" );
+        check( out <= 0.36f && past <= 0.05f, "end walls stay on their own face" );
+    }
+
     {   // How the towns are built: the lines read, the houses of closed rows fit their lots, their fronts leave the shops room.
         check( architectureErrors() == 0 && !buildingStyles().empty(), "data/architecture.txt reads without errors" );
         bool   fits = true, flat = true, light = true, painted = true;
@@ -3560,6 +3683,37 @@ int main()
         check( lampsFit && !lamps.empty(), "street lamps keep to their triangles and light where they hang" );
         check( furnitureFits && !furniture.empty(), "pavement furniture keeps to its triangles" );
         check( treesFit, "street trees keep to their triangles and off the road" );
+        // The far copy of a street tree is as high and as wide as the close one; under snow a crown turns white on top and
+        // keeps its green underneath.
+        bool alike = true, white = true;
+        for ( int t = 0; t < static_cast<int>( TreeE::COUNT ); ++t )
+        {
+            if ( static_cast<TreeE>( t ) == TreeE::PALM ) continue;
+            for ( int v = 0; v < 3; ++v )
+            {
+                Vector3 nl{}, nh{}, fl{}, fh{};
+                streetTree( static_cast<TreeE>( t ), v, false ).bounds( nl, nh );
+                streetTree( static_cast<TreeE>( t ), v, true ).bounds( fl, fh );
+                alike = alike && std::abs( fh.y - nh.y ) < 0.08f * nh.y && std::abs( ( fh.x - fl.x ) - ( nh.x - nl.x ) ) < 0.25f * ( nh.x - nl.x );
+            }
+            SeasonLook winter;
+            winter.m_winter = 1.0f;
+            const Color keys[3] = { { 80, 130, 50, 255 }, { 240, 150, 30, 255 }, { 255, 255, 255, 255 } };
+            MeshBuilder snowed;
+            snowed.append( streetTree( static_cast<TreeE>( t ), 1, false ), Vector3{}, 0.0f, 1.0f, 1.0f, keys, &winter );
+            size_t pale = 0, green = 0;
+            for ( size_t i = 0; i + 3 < snowed.colors().size(); i += 4 )
+            {
+                const int r = snowed.colors()[i], g = snowed.colors()[i + 1], b = snowed.colors()[i + 2];
+                pale += r > 140 && g > 160 && b > 140 && b * 10 > g * 8;
+                green += g > r + 12 && g > b + 12;
+            }
+            const size_t all = snowed.vertexCount();
+            white = white && pale > all / 8 && green > all / 10;
+            if ( !( pale > all / 8 && green > all / 10 ) ) std::printf( "      tree %d in snow: %zu white, %zu green of %zu\n", t, pale, green, all );
+        }
+        check( alike, "a street tree does not change its size where the far copy takes over" );
+        check( white, "snow lies on top of the crowns and leaves them green underneath" );
     }
     {   // Round trees close by: each within its budget, above the ground and no wider than the form that keeps it off the
         // road; from afar the lighter forms stay as they were.
@@ -4989,6 +5143,104 @@ int main()
         }
         if ( !left.empty() ) std::printf( "      still blobs:%s\n", left.c_str() );
         check( left.empty(), "no animal is left as a heap of blobs" );
+    }
+    {   // The water side of the towns (data/waterfronts.txt, Waterfront.h).
+        check( frontErrors() == 0, "data/waterfronts.txt reads without errors" );
+        const bool list = std::getenv( "SUNSTREAK_TEST_WATERFRONTS" ) != nullptr;
+        bool       all = true;
+        int        towns = 0;
+        int        count[static_cast<int>( FrontE::COUNT )] = {};
+        const BiomeDef *sample[static_cast<int>( FrontE::COUNT )] = {};
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            const bool      left = d.m_terrain.m_waterLeft > 0.5f, right = d.m_terrain.m_waterRight > 0.5f;
+            if ( !d.m_country || !( left || right ) || !townPlace( d ) ) continue;
+            ++towns;
+            all = all && frontParticular( d ) > 0;
+            const int kind = static_cast<int>( frontLook( d ).m_kind );
+            ++count[kind];
+            if ( !sample[kind] ) sample[kind] = &d;
+            if ( list )
+                std::printf( "      WATER %s | %s | %s | %s%s | level %.1f | kind %d line %d\n", d.m_name ? d.m_name : "?",
+                             d.m_country, d.m_region ? d.m_region : "", left ? "L" : "", right ? "R" : "",
+                             static_cast<double>( d.m_terrain.m_seaLevel ), kind, frontParticular( d ) );
+        }
+        std::printf( "      %d towns by the water: %d promenade, %d canal, %d lagoon, %d malecon, %d riverside, %d harbour\n",
+                     towns, count[0], count[1], count[2], count[3], count[4], count[5] );
+        check( all && towns > 40, "every town by the water has a waterfront" );
+        // The land's rows end at the wall.
+        {
+            bool low = true, outward = true;
+            for ( float canal : { 0.0f, 26.0f } )
+            {
+                FrontLook look;
+                look.m_canal = canal;
+                float lateral[11], height[11];
+                for ( int k = 0; k < 11; ++k ) lateral[k] = 6.0f + 3.0f * static_cast<float>( k * k ), height[k] = 4.0f * k;
+                frontLand( look, 6.0f, -4.0f, 1.0f, lateral, height, 11 );
+                for ( int k = 0; k < 11; ++k ) low = low && height[k] <= 0.0f;
+                for ( int k = 1; k < 11; ++k ) outward = outward && lateral[k] > lateral[k - 1];
+            }
+            check( low && outward, "the land at a waterfront never rises above the pavement" );
+        }
+        // Every kind, 100 m of it on a straight level road: nothing tall within 3 m of the road, within the budgets.
+        Models models;
+        models.buildScenery();
+        bool clear = true, near6000 = true, far800 = true;
+        for ( int kind = 0; kind < static_cast<int>( FrontE::COUNT ); ++kind )
+        {
+            const BiomeDef *place = sample[kind];
+            if ( !place ) continue;
+            // Once without the trees (they may stand near the road, as lamps and posts do), once with them.
+            for ( const bool trees : { false, true } )
+            {
+                MeshBuilder           ground, near, far, people;
+                std::vector<Collider> colliders;
+                LifeOut               life;
+                life.m_things = &near;
+                life.m_people = &people;
+                life.m_cap = 5;
+                FrontLook look = frontLook( *place );
+                if ( !trees ) look.m_tree = -1;
+                for ( int j = 0; j < 20; ++j )
+                {
+                    FrontSite site;
+                    site.m_j = 100 + j;
+                    site.m_seed = 3;
+                    site.m_look = &look;
+                    site.m_water = -1.4f;
+                    site.m_edge = 0.0f;
+                    // The town's own houses on a canal's far quay.
+                    const PlaceStyles &styles = placeStyles( *place );
+                    for ( size_t r = 0; styles.m_any && r < styles.m_ofRule.size() && !site.m_houses; ++r )
+                    {
+                        const BuildingStyle *style = styles.m_front[r] ? styles.m_front[r] : styles.m_ofRule[r];
+                        if ( style && style->m_lot > 0 ) site.m_houses = style;
+                    }
+                    site.m_ctx.m_country = place->m_country;
+                    site.m_ctx.m_fleet = countryInfo( place->m_country ).m_fleet;
+                    site.m_at = [j]( float t, float away, float y )
+                    { return Vector3{ away, y, ( static_cast<float>( j ) + t ) * SegmentLength }; };
+                    buildWaterfront( site, FrontOut{ ground, near, far, colliders, models, life } );
+                }
+                for ( const MeshBuilder *m : { &ground, &near, &far, &people } )
+                {
+                    const std::vector<float> &p = m->positions();
+                    for ( size_t i = 0; !trees && i + 2 < p.size(); i += 3 )
+                        clear = clear && ( p[i] >= 3.0f || p[i + 1] <= 1.1f );
+                }
+                if ( !trees ) continue;
+                const size_t nearTris = ground.triangleCount() + near.triangleCount() + people.triangleCount(),
+                             farTris = ground.triangleCount() + far.triangleCount();
+                std::printf( "      %s: %zu triangles near (%zu of them people), %zu far, per 100 m\n", place->m_name,
+                             nearTris, people.triangleCount(), farTris );
+                near6000 = near6000 && nearTris <= 6000;
+                far800 = far800 && farTris <= 800;
+            }
+        }
+        check( clear, "nothing over 1.1 m within 3 m of the road on a waterfront" );
+        check( near6000 && far800, "a waterfront keeps its triangle budgets" );
     }
     {   // Pavements (data/pavements.txt) and side streets (SideStreet.h).
         check( pavementErrors() == 0, "data/pavements.txt reads without errors" );

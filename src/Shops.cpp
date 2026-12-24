@@ -1249,6 +1249,23 @@ ShopChoice shopChoice( const ShopFront &shop )
     return out;
 }
 
+const Letters *shopWord( const BiomeDef &place, uint64_t seed, size_t maxTris )
+{
+    const Shops &s = shops();
+    const auto   at = s.m_places.find( &place );
+    if ( at == s.m_places.end() ) return nullptr;
+    Dice                            dice{ seed ^ 0x3A11D0Aull };
+    const std::vector<std::string> &langs = dice.of( at->second->m_langs );
+    const auto                      words = s.m_words.find( langs[0] );
+    if ( words == s.m_words.end() ) return nullptr;
+    for ( int tries = 0; tries < 8; ++tries )
+    {
+        const auto letters = s.m_letters.find( langs[0] + "|" + dice.of( words->second ).m_text );
+        if ( letters != s.m_letters.end() && letters->second.m_tris.size() / 3 <= maxTris ) return &letters->second;
+    }
+    return nullptr;
+}
+
 int shopErrors()
 {
     return shops().m_errors;

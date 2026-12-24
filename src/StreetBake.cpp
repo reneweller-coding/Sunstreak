@@ -93,8 +93,8 @@ MeshBuilder buildTree( TreeE species, int variant )
         break;
     case TreeE::LINDEN:
         trunk = 2.9f;
-        puffs = { { { 0, 4.9f, 0 }, { 2.1f, 2.3f, 2.1f }, 0.92f },
-                  { { 0.2f, 6.5f, 0.2f }, { 1.4f, 1.5f, 1.4f }, 1.0f },
+        puffs = { { { 0, 5.4f, 0 }, { 1.7f, 2.6f, 1.7f }, 0.92f },
+                  { { 0.1f, 7.4f, 0.1f }, { 1.1f, 1.6f, 1.1f }, 1.0f },
                   { { -0.3f, 3.9f, -0.5f }, { 1.6f, 1.2f, 1.6f }, 0.8f } };
         break;
     case TreeE::CHERRY:
@@ -128,8 +128,8 @@ MeshBuilder buildTree( TreeE species, int variant )
     case TreeE::JACARANDA:
         bark = { 110, 92, 76, 255 };
         trunk = 3.6f;
-        puffs = { { { 0, 5.7f, 0 }, { 2.6f, 1.4f, 2.6f }, 0.94f },
-                  { { 0.5f, 6.5f, 1.1f }, { 1.7f, 1.0f, 1.7f }, 1.0f },
+        puffs = { { { -1.0f, 6.0f, -0.5f }, { 1.5f, 1.7f, 1.5f }, 0.94f },
+                  { { 1.0f, 6.6f, 0.7f }, { 1.5f, 1.8f, 1.5f }, 1.0f },
                   { { -0.6f, 5.1f, -1.4f }, { 1.6f, 1.0f, 1.6f }, 0.84f } };
         break;
     case TreeE::CITRUS:
@@ -144,9 +144,25 @@ MeshBuilder buildTree( TreeE species, int variant )
                   { { 0, 4.3f, 0 }, { 0.65f, 1.9f, 0.65f }, 0.9f },
                   { { 0, 6.1f, 0 }, { 0.4f, 1.4f, 0.4f }, 1.0f } };
         break;
+    case TreeE::FLAMETREE:
+        trunk = 3.2f, girth = 0.24f;
+        puffs = { { { 0, 4.9f, 0 }, { 3.0f, 0.85f, 3.0f }, 0.9f },
+                  { { 0.3f, 5.6f, 0.2f }, { 2.0f, 0.7f, 2.0f }, 1.0f } };
+        break;
+    case TreeE::POPLAR:
+        trunk = 2.4f;
+        puffs = { { { 0, 4.8f, 0 }, { 1.0f, 2.8f, 1.0f }, 0.86f },
+                  { { 0, 7.8f, 0 }, { 0.75f, 2.6f, 0.75f }, 1.0f } };
+        break;
+    case TreeE::WILLOW:
+        bark = { 112, 98, 72, 255 };
+        trunk = 3.0f, girth = 0.24f;
+        puffs = { { { 0, 5.5f, 0 }, { 2.4f, 1.6f, 2.4f }, 1.0f },
+                  { { 0, 3.9f, 0 }, { 2.3f, 1.4f, 2.3f }, 0.86f } };
+        break;
     default:   // MAPLE
         trunk = 2.8f;
-        puffs = { { { 0, 4.6f, 0 }, { 2.3f, 1.8f, 2.3f }, 0.92f },
+        puffs = { { { 0, 4.9f, 0 }, { 2.4f, 2.2f, 2.4f }, 0.92f },
                   { { 0.3f, 5.9f, 0.5f }, { 1.5f, 1.3f, 1.5f }, 1.0f },
                   { { -0.4f, 4.0f, -1.0f }, { 1.5f, 1.1f, 1.5f }, 0.82f } };
         break;
@@ -174,9 +190,10 @@ MeshBuilder buildTree( TreeE species, int variant )
 Color leafColour( TreeE species, SeasonLook &look, uint64_t hash )
 {
     static const Color greens[static_cast<size_t>( TreeE::COUNT )] = {
-        { 92, 142, 62, 255 },  { 78, 136, 54, 255 }, { 84, 140, 66, 255 },  { 120, 160, 58, 255 },
+        { 124, 148, 72, 255 }, { 62, 120, 50, 255 }, { 84, 140, 66, 255 },  { 120, 160, 58, 255 },
         { 70, 130, 60, 255 },  { 54, 116, 50, 255 }, { 98, 150, 58, 255 },  { 84, 134, 70, 255 },
-        { 52, 112, 48, 255 },  { 42, 80, 48, 255 },  { 90, 140, 52, 255 }
+        { 52, 112, 48, 255 },  { 42, 80, 48, 255 },  { 98, 156, 44, 255 },  { 86, 132, 52, 255 },
+        { 86, 134, 60, 255 },  { 154, 178, 80, 255 }
     };
     Color c = greens[static_cast<size_t>( species )];
     const bool spring = look.m_spring > 0.3f, autumn = look.m_autumn > 0.3f;
@@ -188,6 +205,8 @@ Color leafColour( TreeE species, SeasonLook &look, uint64_t hash )
         c = { 238, 196, 36, 255 }, look.m_autumn = 0.0f;
     else if ( species == TreeE::MAPLE && autumn )
         c = { 196, 66, 36, 255 }, look.m_autumn = 0.0f;
+    else if ( species == TreeE::FLAMETREE && !autumn && look.m_bare < 0.3f )
+        c = { 214, 78, 38, 255 }, look.m_autumn = 0.0f;
     // Only the cherry and the jacaranda of spring blossom; the rest just turns fresh green.
     look.m_spring = 0.0f;
     if ( species == TreeE::CYPRESS || species == TreeE::CITRUS || species == TreeE::NEEM || species == TreeE::BANYAN )
@@ -355,7 +374,8 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
     near.quad( site.m_ground( t - 0.11f, l - 0.55f, 0.025f ), site.m_ground( t - 0.11f, l + 0.55f, 0.025f ),
                site.m_ground( t + 0.11f, l + 0.55f, 0.025f ), site.m_ground( t + 0.11f, l - 0.55f, 0.025f ),
                Color{ 84, 66, 50, 255 } );
-    SeasonLook look = site.m_season;
+    SeasonLook   look = site.m_season;
+    const size_t first = near.vertexCount();
     if ( species == TreeE::PALM )
     {
         look.m_autumn = look.m_bare = look.m_spring = 0.0f;
@@ -371,6 +391,7 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
         near.append( streetTree( species, variant, false ), foot, yaw, 1.0f, bright, keys, &look, pick );
         far.append( streetTree( species, variant, true ), foot, yaw, 1.0f, bright, keys, &look, pick );
     }
+    if ( site.m_festive && site.m_festival ) site.m_festive->tree( *site.m_festival, near, first, foot );
     colliders.push_back( { ( static_cast<double>( j ) + t ) * SegmentLength, l, 0.25f, true } );
 }
 
@@ -439,9 +460,14 @@ const MeshBuilder &streetTree( TreeE species, int variant, bool far )
         std::array<MeshBuilder, Species * 6> out;
         for ( size_t s = 0; s < Species; ++s )
             for ( int v = 0; v < 3; ++v )
-                for ( int f = 0; f < 2; ++f )
-                    out[s * 6 + static_cast<size_t>( v * 2 + f )] =
-                        f != 0 ? buildTree( static_cast<TreeE>( s ), v ) : roundStreetTree( static_cast<TreeE>( s ), v );
+            {
+                MeshBuilder &near = out[s * 6 + static_cast<size_t>( v * 2 )], &far = out[s * 6 + static_cast<size_t>( v * 2 + 1 )];
+                near = roundStreetTree( static_cast<TreeE>( s ), v );
+                far = buildTree( static_cast<TreeE>( s ), v );
+                near.snowsOver();
+                far.snowsOver();
+                far.likenTo( near );
+            }
         return out;
     }();
     return trees[static_cast<size_t>( species ) * 6 + static_cast<size_t>( std::clamp( variant, 0, 2 ) * 2 + far )];

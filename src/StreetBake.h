@@ -7,6 +7,7 @@
 #pragma once
 
 #include "Biome.h"
+#include "Festive.h"
 #include "MeshBuilder.h"
 #include "Models.h"
 #include "Streetscape.h"
@@ -33,6 +34,8 @@ struct StreetSite
     bool            m_reserved = false;   ///< a scene of street life has the pavement
     const BiomeDef *m_rule = nullptr;   ///< the place of this side
     SeasonLook      m_season{};         ///< what the season does here
+    const Festival *m_festival = nullptr;   ///< the festival whose lights the trees wear (with m_festive)
+    FestiveBake    *m_festive = nullptr;    ///< who puts them up
 
     /** @brief A point on the ground: a share t of the way to the next segment, at a lateral offset, lifted. */
     std::function<Vector3( float t, float lateral, float lift )> m_ground;
