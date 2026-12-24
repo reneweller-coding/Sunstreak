@@ -328,7 +328,8 @@ The cockpit camera puts you in the driver's seat, on the left or, where they kee
 the border), behind a turning wheel and live dials, with what the country's drivers hang from the mirror or stand on the
 dashboard: fuzzy dice in America, a nodding dog in Germany, a beckoning cat in Japan, marigolds in India, jasmine in
 Thailand, a red knot in China, pompoms in Mexico, a blue eye charm in Turkey, a dashcam in Russia, a koala in Australia.
-On two stages in three a hitchhiker waits by the road, thumb out: slow down beside them and they get in with a hello in their
+Early on the first stage and on two of three after it a hitchhiker waits by the road, thumb out, under a bobbing pink
+arrow that shows 600 m ahead (and as a pink dot on the minimap): slow down beside them and they get in with a hello in their
 language, then take them to the next place before their patience runs out (+3000 and five seconds, and their thanks:
 DANKE, ARIGATO, SHUKRAN, ASANTE ...); too slow and they get out at the roadside. Sometimes it is a courier job instead: a courier with a fragile parcel for
 the next place (hit nothing on the way, or it breaks), a paramedic with an organ for the hospital at the next checkpoint

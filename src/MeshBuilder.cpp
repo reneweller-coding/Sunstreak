@@ -844,6 +844,15 @@ Mesh MeshBuilder::upload() const
     std::memcpy( mesh.texcoords, m_uv.data(), m_uv.size() * sizeof( float ) );
     std::memcpy( mesh.colors, m_col.data(), m_col.size() );
     UploadMesh( &mesh, false );
+    // The card has it now. raylib would keep this copy till the mesh is unloaded, and nothing reads it: hundreds of
+    // megabytes with every paint of everything that drives. UnloadMesh() takes empty pointers.
+    for ( float **copy : { &mesh.vertices, &mesh.normals, &mesh.texcoords, &mesh.texcoords2 } )
+    {
+        MemFree( *copy );
+        *copy = nullptr;
+    }
+    MemFree( mesh.colors );
+    mesh.colors = nullptr;
     return mesh;
 }
 

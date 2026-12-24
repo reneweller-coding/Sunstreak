@@ -315,14 +315,20 @@ const MeshBuilder &Models::prop( PropKindE kind, uint64_t variant ) const
 {
     static const MeshBuilder none;
     const auto              &v = m_props[static_cast<size_t>( kind )];
-    return v.empty() ? none : v[static_cast<size_t>( variant % v.size() )];
+    if ( v.empty() ) return none;
+    const size_t i = static_cast<size_t>( variant % v.size() );
+    const size_t shape = lazyShape( kind, i );
+    return shape != NotLazy ? m_shapeCache.get( shape ).m_near : v[i];
 }
 
 const MeshBuilder &Models::propFar( PropKindE kind, uint64_t variant ) const
 {
     static const MeshBuilder none;
     const auto              &v = m_propsFar[static_cast<size_t>( kind )];
-    return v.empty() ? none : v[static_cast<size_t>( variant % v.size() )];
+    if ( v.empty() ) return none;
+    const size_t i = static_cast<size_t>( variant % v.size() );
+    const size_t shape = lazyShape( kind, i );
+    return shape != NotLazy ? m_shapeCache.get( shape ).m_far : v[i];
 }
 
 const MeshBuilder &Models::propRound( PropKindE kind, uint64_t variant ) const
@@ -453,6 +459,89 @@ Matrix partMatrix( const PartModel &part, float angle )
     return MatrixMultiply( about, MatrixTranslate( part.m_pivot.x, part.m_pivot.y, part.m_pivot.z ) );
 }
 
+namespace
+{
+
+/**
+ * @brief A prop as seen from afar.
+ * @param[in] m      it up close
+ * @param[in] parts  its moving parts (nullptr: none)
+ * @param[in] shape  its data shape (nullptr: a compiled prop)
+ * @return the far model
+ */
+MeshBuilder farModel( const MeshBuilder &m, const std::vector<PartModel> *parts, const DataShape *shape )
+{
+    // From afar the moving parts stand at rest, baked in.
+    MeshBuilder whole;
+    const bool  moving = parts && !parts->empty();
+    if ( moving )
+    {
+        whole = m;
+        for ( const PartModel &p : *parts ) whole.append( p.m_mesh, Vector3{ 0, 0, 0 }, 0.0f, 1.0f );
+    }
+    const MeshBuilder &all = moving ? whole : m;
+    const Vector3      ea = all.extent();
+    const float        size = std::max( { ea.x, ea.y, ea.z } );
+    // Litter, tufts and posts vanish from afar; the rest loses what is smaller than a fortieth of it.
+    // A vehicle of the data has its own far model: thinned out, a car body would be full of holes.
+    if ( shape && vehicleShape( *shape ) )
+    {
+        MeshBuilder far;
+        buildDataShape( far, *shape );
+        return far;
+    }
+    return size < 1.5f ? MeshBuilder{} : all.simplified( std::clamp( size * 0.025f, 0.3f, 2.0f ) );
+}
+
+}   // namespace
+
+void ShapeCache::reset( size_t size )
+{
+    for ( size_t i = 0; i < m_size; ++i ) delete m_slots[i].load();
+    m_size = size;
+    m_slots = std::make_unique<std::atomic<const ShapeMeshes *>[]>( size );
+}
+
+const ShapeMeshes &ShapeCache::get( size_t i ) const
+{
+    if ( const ShapeMeshes *had = m_slots[i].load( std::memory_order_acquire ) ) return *had;
+    // Built outside any lock, so that neither thread waits for the other; if both built it, the second is thrown away.
+    const DataShape       &shape = dataShapes()[i];
+    auto                   made = std::make_unique<ShapeMeshes>();
+    std::vector<PartModel> none;
+    const int              errors = buildDataShape( made->m_near, shape, &none );
+    if ( errors ) TraceLog( LOG_WARNING, "SUNSTREAK: landmark %s: %d broken lines", shape.m_name.c_str(), errors );
+    const Vector3 e = made->m_near.extent();
+    made->m_footprint = 2.0f * std::max( e.x, e.z );
+    made->m_far = farModel( made->m_near, nullptr, &shape );
+    made->m_near.shrink();
+    made->m_far.shrink();
+    const ShapeMeshes *first = nullptr;
+    if ( m_slots[i].compare_exchange_strong( first, made.get(), std::memory_order_acq_rel, std::memory_order_acquire ) )
+        return *made.release();
+    return *first;
+}
+
+size_t ShapeCache::built( size_t &bytes ) const
+{
+    size_t n = 0;
+    bytes = 0;
+    for ( size_t i = 0; i < m_size; ++i )
+        if ( const ShapeMeshes *s = m_slots[i].load( std::memory_order_acquire ) )
+        {
+            ++n;
+            bytes += s->m_near.bytes() + s->m_far.bytes();
+        }
+    return n;
+}
+
+size_t Models::lazyShape( PropKindE kind, size_t index ) const
+{
+    if ( kind != PropKindE::LANDMARK ) return NotLazy;
+    const size_t shape = index - static_cast<size_t>( compiledLandmarks() );   // wraps below the data's: too large then
+    return shape < m_lazy.size() && m_lazy[shape] ? shape : NotLazy;
+}
+
 void Models::buildFarProps()
 {
     for ( size_t k = 0; k < m_props.size(); ++k )
@@ -461,38 +550,26 @@ void Models::buildFarProps()
         m_footprint[k] = 0.0f;
         for ( size_t v = 0; v < m_props[k].size(); ++v )
         {
+            const auto kind = static_cast<PropKindE>( k );
+            if ( lazyShape( kind, v ) != NotLazy )
+            {   // Its place stays empty: the cache holds it once it is asked for.
+                m_propsFar[k].emplace_back();
+                continue;
+            }
             const MeshBuilder &m = m_props[k][v];
             const Vector3      e = m.extent();
             m_footprint[k] = std::max( m_footprint[k], 2.0f * std::max( e.x, e.z ) );
-            if ( k == static_cast<size_t>( PropKindE::LANDMARK ) )
+            if ( kind == PropKindE::LANDMARK )
             {
                 m_landmarkFootprint.resize( m_props[k].size() );
                 m_landmarkFootprint[v] = 2.0f * std::max( e.x, e.z );
             }
-            // From afar the moving parts stand at rest, baked in.
-            MeshBuilder whole;
-            const bool  moving = v < m_parts[k].size() && !m_parts[k][v].empty();
-            if ( moving )
-            {
-                whole = m;
-                for ( const PartModel &p : m_parts[k][v] ) whole.append( p.m_mesh, Vector3{ 0, 0, 0 }, 0.0f, 1.0f );
-            }
-            const MeshBuilder &all = moving ? whole : m;
-            const Vector3      ea = all.extent();
-            const float        size = std::max( { ea.x, ea.y, ea.z } );
-            // Litter, tufts and posts vanish from afar; the rest loses what is smaller than a fortieth of it.
-            // A vehicle of the data has its own far model: thinned out, a car body would be full of holes.
             const long shape = static_cast<long>( v ) -
                                static_cast<long>( m_props[k].size() ) + static_cast<long>( dataShapes().size() );
-            if ( k == static_cast<size_t>( PropKindE::LANDMARK ) && shape >= 0 &&
-                 vehicleShape( dataShapes()[static_cast<size_t>( shape )] ) )
-            {
-                m_propsFar[k].emplace_back();
-                buildDataShape( m_propsFar[k].back(), dataShapes()[static_cast<size_t>( shape )] );
-                continue;
-            }
-            m_propsFar[k].push_back( size < 1.5f ? MeshBuilder{}
-                                                 : all.simplified( std::clamp( size * 0.025f, 0.3f, 2.0f ) ) );
+            m_propsFar[k].push_back( farModel( m, v < m_parts[k].size() ? &m_parts[k][v] : nullptr,
+                                               kind == PropKindE::LANDMARK && shape >= 0
+                                                   ? &dataShapes()[static_cast<size_t>( shape )]
+                                                   : nullptr ) );
         }
     }
 }
@@ -2338,6 +2415,83 @@ LateMeshes buildLate()
 
 }   // namespace
 
+std::string modelMemoryReport()
+{
+    std::string out;
+    auto        line = [&]( const char *what, size_t meshes, size_t bytes )
+    { out += TextFormat( "%-44s %7zu meshes %9.1f MB\n", what, meshes, static_cast<double>( bytes ) / 1048576.0 ); };
+    size_t n = 0, bytes = 0;
+    auto   sum = [&]( const MeshBuilder &m )
+    {
+        n += m.triangleCount() ? 1 : 0;
+        bytes += m.bytes();
+    };
+    auto done = [&]( const char *what )
+    {
+        line( what, n, bytes );
+        n = bytes = 0;
+    };
+
+    Models models;
+    models.buildPropModels();
+    const std::vector<DataShape> &all = dataShapes();
+    for ( int which = 0; which < 3; ++which )
+        for ( int data = 0; data < 2; ++data )
+        {
+            for ( int k = 0; k < static_cast<int>( PropKindE::COUNT ); ++k )
+            {
+                const auto   kind = static_cast<PropKindE>( k );
+                const size_t compiled = static_cast<size_t>( compiledLandmarks() );
+                for ( size_t v = 0; models.variantIndex( kind, v ) == v && models.prop( kind, v ).triangleCount() + v > 0; ++v )
+                {
+                    const bool ofData = kind == PropKindE::LANDMARK && v >= compiled;
+                    if ( ofData != ( data == 1 ) ) continue;
+                    if ( which == 0 )
+                    {
+                        sum( models.prop( kind, v ) );
+                        for ( const PartModel &p : models.parts( kind, v ) ) sum( p.m_mesh );
+                    }
+                    else if ( which == 1 )
+                        sum( models.propFar( kind, v ) );
+                    else if ( &models.propRound( kind, v ) != &models.prop( kind, v ) )
+                        sum( models.propRound( kind, v ) );
+                    if ( v == 0 && models.variantIndex( kind, 1 ) == 0 ) break;
+                }
+            }
+            static const char *const names[6] = { "compiled props near", "data shapes near (and parts)",
+                                                  "compiled props far",  "data shapes far",
+                                                  "trees round",         "trees round (data)" };
+            done( names[which * 2 + data] );
+        }
+
+    size_t       held = 0;
+    const size_t count = models.shapesBuilt( held );
+    line( "data shapes built on first use (all asked for)", count, held );
+
+    size_t text = 0, lines = 0;
+    for ( const DataShape &d : all )
+    {
+        for ( const std::string &l : d.m_lines ) text += sizeof( std::string ) + l.capacity();
+        lines += d.m_lines.size();
+    }
+    line( "data shapes' parsed text lines", lines, text );
+
+    // What is uploaded once at the start: raylib keeps a second copy of every uploaded mesh in memory.
+    const LateMeshes late = buildLate();
+    for ( const DrivenShape &d : late.m_driven ) sum( d.m_mesh );
+    done( "shapes that drive, each paint near and far" );
+    for ( const auto &[body, paint] : everydayCombos( everydayData() ) )
+    {
+        (void)paint;
+        sum( late.m_everyday[static_cast<size_t>( body ) * 2] );
+        sum( late.m_everyday[static_cast<size_t>( body ) * 2 + 1] );
+    }
+    done( "everyday cars, each paint near and far" );
+    for ( const MeshBuilder &m : late.m_rides ) sum( m );
+    done( "everyday two-wheelers" );
+    return out;
+}
+
 void Models::finishSignature( bool wait )
 {
     if ( m_signatureWanted )   // from the first frame on, so the start does not share its time with them
@@ -2475,7 +2629,7 @@ void Models::buildCreatures()
         const std::string &n = all[i].m_name;
         if ( police( n ) ) jobs.emplace_back( i, true );
         if ( all[i].m_creature || police( n ) || n.rfind( "TRAIN_", 0 ) == 0 || n.rfind( "SKY_", 0 ) == 0 ||
-             n.rfind( "COURIER_", 0 ) == 0 || n.rfind( "HITCHHIKER", 0 ) == 0 )
+             n.rfind( "COURIER_", 0 ) == 0 || n.rfind( "HITCHHIKER", 0 ) == 0 || n == "WAITING_MARK" )
             jobs.emplace_back( i, false );
     }
     inParallel( jobs.size(),
@@ -2628,6 +2782,14 @@ void Models::buildCreatures()
                 break;
             }
     }
+    if ( m_waitingMark.vaoId ) UnloadMesh( m_waitingMark );
+    m_waitingMark = Mesh{};
+    for ( const DataShape &d : dataShapes() )
+        if ( d.m_name == "WAITING_MARK" )
+        {
+            m_waitingMark = built( d ).upload();
+            break;
+        }
     // ---- The hitchhikers: the HITCHHIKER shapes ------------------------------------------------------------------------
     for ( Mesh &m : m_hitchhikers )
         if ( m.vaoId ) UnloadMesh( m );
@@ -2773,6 +2935,8 @@ void Models::unload()
     for ( Mesh &m : m_couriers )
         if ( m.vaoId ) UnloadMesh( m );
     m_couriers = {};
+    if ( m_waitingMark.vaoId ) UnloadMesh( m_waitingMark );
+    m_waitingMark = Mesh{};
 }
 
 }   // namespace sunstreak

@@ -22,6 +22,8 @@ constexpr float  HitchSlack = 15.0f;   ///< and the seconds on top
 constexpr float  HitchStop = 12.0f;    ///< slower than this (m/s) beside them, they get in
 constexpr double HitchBefore = 25.0;   ///< from so far before them
 constexpr double HitchPast = 15.0;     ///< to so far past them
+constexpr double HitchFirst = 3000.0;  ///< the tour's first one waits within so many metres after HitchAt
+constexpr double HitchNotice = 600.0;  ///< so far ahead (m) they are announced and the mark over them shows
 
 /** @brief What the one by the road wants. */
 enum class JobE : uint8_t
@@ -46,6 +48,7 @@ enum class PassengerStateE : uint8_t
 /** @brief What happened this update. */
 struct PassengerEvents
 {
+    bool m_spotted = false;     ///< they came into sight, HitchNotice ahead
     bool m_pickedUp = false;    ///< they got in
     bool m_delivered = false;   ///< they got there in time
     bool m_late = false;        ///< too late: they got out at the roadside, a little cross
@@ -54,8 +57,8 @@ struct PassengerEvents
 };
 
 /**
- * @brief Where a stage's hitchhiker waits, if one does (two stages in three, on a straight stretch away from tunnels,
- *        bridges, forks and crossings, on the side the country drives on).
+ * @brief Where a stage's hitchhiker waits, if one does (the first stage always and early, then two in three; on a stretch
+ *        away from tunnels, bridges, forks and crossings, on the side the country drives on).
  * @param[in]  track  the road
  * @param[in]  stage  the stage
  * @param[out] s      the spot
@@ -114,6 +117,7 @@ public:
     double          m_destS = 0.0;                     ///< where that is on the road
     float           m_timeLeft = 0.0f;                 ///< seconds left to get them there
     int             m_lastStage = -1;                  ///< the last stage whose hitchhiker came along
+    bool            m_noticed = false;                 ///< the one waiting has been announced
 };
 
 }   // namespace sunstreak

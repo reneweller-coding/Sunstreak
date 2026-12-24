@@ -1406,10 +1406,21 @@ void Models::buildDataLandmarks()
     const size_t k = static_cast<size_t>( PropKindE::LANDMARK );
     m_radius[k] = 0.0f;
     m_facing[k] = FacingE::ROAD;
-    for ( const DataShape &shape : dataShapes() )
+    // Only a shape with moving parts is built now (their meshes go to the card together); every other one when it is
+    // first asked for (ShapeCache).
+    m_lazy.assign( dataShapes().size(), false );
+    m_shapeCache.reset( dataShapes().size() );
+    for ( size_t i = 0; i < dataShapes().size(); ++i )
     {
+        const DataShape &shape = dataShapes()[i];
         m_props[k].emplace_back();
         m_parts[k].resize( m_props[k].size() );
+        if ( std::none_of( shape.m_lines.begin(), shape.m_lines.end(),
+                           []( const std::string &l ) { return l.rfind( "part ", 0 ) == 0; } ) )
+        {
+            m_lazy[i] = true;
+            continue;
+        }
         const int errors = buildDataShape( m_props[k].back(), shape, &m_parts[k].back() );
         if ( errors ) TraceLog( LOG_WARNING, "SUNSTREAK: landmark %s: %d broken lines", shape.m_name.c_str(), errors );
     }
