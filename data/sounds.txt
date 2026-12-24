@@ -127,3 +127,10 @@ temple_bell    | place:MIYAJIMA, place:BIHAR | town | any | 0.30 | 0.75 | 600
 gongs_chimes   | place:BIHAR | town | dawn,day,dusk | 0.30 | 0.70 | 400
 wind_chimes    | place:HANOK_VILLAGE | town | day,dusk,night | 0.20 | 0.45 | 130
 rooster        | place:GILAN | town | dawn,day | 0.20 | 0.50 | 250
+
+# World cities E
+church_bells   | place:BOSTON, place:GUADALAJARA, place:SANTO_DOMINGO | town | day,dusk | 0.22 | 0.60 | 500
+accordion      | place:NASHVILLE | town | day,dusk,night | 0.05 | 0.30 | 120
+tram_bell      | place:VANCOUVER | town | day,dusk | 0.06 | 0.40 | 180
+bandoneon      | place:MONTEVIDEO | town | dusk,night | 0.30 | 0.55 | 220
+steelpan       | place:PANAMA_CITY | town | dusk,night | 0.08 | 0.40 | 200

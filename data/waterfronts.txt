@@ -142,3 +142,11 @@ place:LAMU               | harbour | wall=C8BCA0 coping=E4DAC4 boats=OF_DHOW
 place:ZANZIBAR           | harbour | wall=D0C8B4 coping=ECE6D6 boats=OF_DHOW
 place:ILHA_DE_MOCAMBIQUE | promenade
 place:GANVIE             | harbour | rail=none tree=none width=4.5 wall=6A5038 coping=8A6A48 boats=OF_GANVIE_PIROGUE,OF_GANVIE_PIROGUE
+
+# World cities E
+place:BOSTON         | harbour    | rail=iron paint=1E2226 wall=8A8478 boats=CANAL_SLOOP
+place:DETROIT        | riverside  | rail=painted paint=2F6A8A tree=maple width=7
+place:VANCOUVER      | promenade  | rail=painted paint=404A4A tree=maple width=7
+place:PANAMA_CITY    | malecon    | tree=palm width=7 boats=PANGA_BOAT
+place:SANTO_DOMINGO  | malecon    | wall=C0A87C coping=D8C498 tree=palm
+place:MONTEVIDEO     | malecon    | wall=B8A890 coping=D0C4AC tree=palm width=8

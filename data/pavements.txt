@@ -126,3 +126,15 @@ SLABS    | place:ZANZIBAR | C4BCA8 9C9480 | size=0.45
 SLABS    | place:ILHA_DE_MOCAMBIQUE | D4C8AC B4A88C | size=0.7
 TIMBER   | place:GANVIE | 8A6A48 5A4430 | size=0.4
 SLABS    | place:MARDIN | D8BC88 B89C68 | size=0.6
+
+# World cities E
+BRICK    | place:BOSTON        | A85A44 7A3C30 | size=0.45
+CONCRETE | place:HOUSTON       | BEBAB0 A29E94 | size=1.8
+CONCRETE | place:DETROIT       | A8A49A 86827A | size=1.5
+BRICK    | place:NASHVILLE     | 9C5844 723828 | size=0.5
+CONCRETE | place:VANCOUVER     | B4B4AE 8C8E8A | size=1.2
+SLABS    | place:GUADALAJARA   | D0A088 A87C68 | size=0.6
+SLABS    | place:PANAMA_CITY   | C8BCA4 A09480 | size=0.6
+SETTS    | place:SANTO_DOMINGO | BCA888 908064 | size=0.4
+HEX      | place:MEDELLIN      | B48870 8A6450 | size=0.4
+CHECKER  | place:MONTEVIDEO    | C4C0B4 9C988C | size=0.5
