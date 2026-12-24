@@ -20,22 +20,168 @@ FOIL_TUNNELS | country:ENGLAND, SCOTLAND, WALES | 3-9 | strawberries, potatoes, 
 HOP_POLES_BARE | all | all | hops | 1.0 | rows
 OAST_HOUSE | country:ENGLAND, region:AUSTRALIA/TASMANIA | all | hops | 0.4 | scatter
 
-# --- Farmsteads and barns beside the fields
-RED_BARN | country:USA, CANADA | all | any | 0.03 | yard
-DAIRY_BARN_SILO | region:USA/WISCONSIN, VERMONT, NEW YORK, MINNESOTA, PENNSYLVANIA, country:CANADA | all | any | 0.03 | yard
-GREY_SILOS_FARM | fleet:EASTERN | all | any | 0.02 | yard
-FLEMISH_SQUARE_FARM | country:BELGIUM, FRANCE | all | any | 0.02 | yard
-STOLP_FARMHOUSE | country:NETHERLANDS | all | any | 0.02 | yard
-MASSERIA | region:ITALY/APULIA, SICILY, BASILICATA | all | any | 0.03 | yard
-CORTIJO | region:SPAIN/ANDALUSIA, EXTREMADURA, CASTILE-LA MANCHA | all | any | 0.02 | yard
-ESTANCIA_HOUSE | country:ARGENTINA, URUGUAY | all | any | 0.02 | yard
-DANISH_HALF_TIMBER_FARM | country:DENMARK | all | any | 0.02 | yard
-TUSCAN_FARMHOUSE | region:ITALY/TUSCANY, UMBRIA | all | any | 0.03 | yard
-TOBACCO_BARN | region:USA/KENTUCKY, TENNESSEE, NORTH CAROLINA, VIRGINIA | all | any | 0.04 | yard
+# --- Farmsteads and barns beside the fields: every farming region its own. A place takes the lines that name it;
+# the chances follow the size of its fields (data/fields.txt), for one farm every kilometre or two
+# (python tools/count_farming.py -v lists what is left out or crowded).
+HEATH_SHEEP_BARN | place:LUNEBURG_HEATH | all | any | 0.029 | yard
+LOWER_SAXON_HALL_HOUSE | place:LUNEBURG_HEATH | all | any | 0.058 | yard
+BLACK_FOREST_FARMHOUSE | place:BLACK_FOREST | all | any | 0.050 | yard
+LOWER_SAXON_HALL_HOUSE | place:SPREEWALD | all | any | 0.053 | yard
+HAUBARG_FARMHOUSE | region:GERMANY/SCHLESWIG-HOLSTEIN | all | any | 0.033 | yard
+LOWER_SAXON_HALL_HOUSE | region:GERMANY/SCHLESWIG-HOLSTEIN | all | any | 0.033 | yard
+ALPINE_BALCONY_FARMHOUSE | region:GERMANY/BAVARIA | all | any | 0.025 | yard
+FRANCONIAN_COURT | region:GERMANY/BAVARIA | all | any | 0.012 | yard
+MEADOW_HAY_BARN | region:GERMANY/BAVARIA | all | any | 0.012 | yard
+FRANCONIAN_COURT | region:GERMANY/BADEN-WURTTEMBERG, -place:BLACK_FOREST | all | any | 0.025 | yard
+BLACK_FOREST_FARMHOUSE | region:GERMANY/BADEN-WURTTEMBERG, -place:BLACK_FOREST | all | any | 0.025 | yard
+FRANCONIAN_COURT | region:GERMANY/HESSE, THURINGIA, RHINELAND-PALATINATE, SAARLAND | all | any | 0.087 | yard
+FRANCONIAN_COURT | region:GERMANY/MECKLENBURG-VORPOMMERN, BRANDENBURG, SAXONY, SAXONY-ANHALT, -place:SPREEWALD | all | any | 0.087 | yard
+GREY_SILOS_FARM | region:GERMANY/MECKLENBURG-VORPOMMERN, BRANDENBURG, SAXONY, SAXONY-ANHALT, -place:SPREEWALD | all | any | 0.087 | yard
+UPPER_AUSTRIAN_COURT | country:AUSTRIA | all | any | 0.024 | yard
+TYROLEAN_FARMHOUSE | country:AUSTRIA | all | any | 0.012 | yard
+MEADOW_HAY_BARN | country:AUSTRIA | all | any | 0.012 | yard
+BERNESE_FARMHOUSE | country:SWITZERLAND, LIECHTENSTEIN | all | any | 0.024 | yard
+VALAIS_GRANARY | country:SWITZERLAND, LIECHTENSTEIN | all | any | 0.012 | yard
+MEADOW_HAY_BARN | country:SWITZERLAND, LIECHTENSTEIN | all | any | 0.012 | yard
+TYROL_DRYING_LOFT | region:ITALY/TRENTINO, AOSTA VALLEY, FRIULI VENEZIA GIULIA | all | any | 0.053 | yard
+MEADOW_HAY_BARN | region:ITALY/TRENTINO, AOSTA VALLEY, FRIULI VENEZIA GIULIA | all | any | 0.018 | yard
+PO_CASCINA | region:ITALY/LOMBARDY, PIEDMONT, EMILIA-ROMAGNA, VENETO | all | any | 0.077 | yard
+SARDINIAN_STAZZO | region:ITALY/SARDINIA | all | any | 0.077 | yard
+MASSERIA | region:ITALY/APULIA, SICILY, BASILICATA, CALABRIA | all | any | 0.077 | yard
+TUSCAN_FARMHOUSE | region:ITALY/TUSCANY, UMBRIA, MARCHE, LAZIO, LIGURIA | all | any | 0.077 | yard
+MASSERIA | country:ITALY, -region:ITALY/TRENTINO, -region:ITALY/AOSTA VALLEY, -region:ITALY/FRIULI VENEZIA GIULIA, -region:ITALY/LOMBARDY, -region:ITALY/PIEDMONT, -region:ITALY/SARDINIA, -region:ITALY/APULIA, -region:ITALY/SICILY, -region:ITALY/BASILICATA, -region:ITALY/CALABRIA, -region:ITALY/TUSCANY, -region:ITALY/UMBRIA, -region:ITALY/MARCHE, -region:ITALY/LAZIO, -region:ITALY/LIGURIA | all | any | 0.038 | yard
+PO_CASCINA | country:ITALY, -region:ITALY/TRENTINO, -region:ITALY/AOSTA VALLEY, -region:ITALY/FRIULI VENEZIA GIULIA, -region:ITALY/LOMBARDY, -region:ITALY/PIEDMONT, -region:ITALY/SARDINIA, -region:ITALY/APULIA, -region:ITALY/SICILY, -region:ITALY/BASILICATA, -region:ITALY/CALABRIA, -region:ITALY/TUSCANY, -region:ITALY/UMBRIA, -region:ITALY/MARCHE, -region:ITALY/LAZIO, -region:ITALY/LIGURIA | all | any | 0.038 | yard
+TUSCAN_FARMHOUSE | country:SAN MARINO | all | any | 0.089 | yard
+BRETON_LONGHOUSE | region:FRANCE/BRITTANY | all | any | 0.065 | yard
+NORMANDY_THATCH_FARMHOUSE | region:FRANCE/NORMANDY | all | any | 0.060 | yard
+MAS_PROVENCAL | region:FRANCE/PROVENCE, OCCITANIE | all | any | 0.065 | yard
+SARDINIAN_STAZZO | region:FRANCE/CORSICA | all | any | 0.065 | yard
+PYRENEAN_STONE_BARN | region:FRANCE/AUVERGNE-RHONE-ALPES | all | any | 0.035 | yard
+WALLOON_STONE_FARM | region:FRANCE/AUVERGNE-RHONE-ALPES | all | any | 0.035 | yard
+FLEMISH_SQUARE_FARM | country:FRANCE, BELGIUM, LUXEMBOURG, -region:FRANCE/BRITTANY, -region:FRANCE/NORMANDY, -region:FRANCE/PROVENCE, -region:FRANCE/OCCITANIE, -region:FRANCE/CORSICA, -region:FRANCE/AUVERGNE-RHONE-ALPES | all | any | 0.064 | yard
+WALLOON_STONE_FARM | country:FRANCE, BELGIUM, LUXEMBOURG, -region:FRANCE/BRITTANY, -region:FRANCE/NORMANDY, -region:FRANCE/PROVENCE, -region:FRANCE/OCCITANIE, -region:FRANCE/CORSICA, -region:FRANCE/AUVERGNE-RHONE-ALPES | all | any | 0.064 | yard
+PYRENEAN_STONE_BARN | country:ANDORRA | all | any | 0.065 | yard
+GALICIAN_STONE_FARM | region:SPAIN/GALICIA | all | any | 0.038 | yard
+ASTURIAN_HORREO | region:SPAIN/ASTURIAS, CANTABRIA | all | any | 0.019 | yard
+V_BASQUE_FARMHOUSE | region:SPAIN/ASTURIAS, CANTABRIA | all | any | 0.019 | yard
+V_BASQUE_FARMHOUSE | region:SPAIN/BASQUE COUNTRY, NAVARRE | all | any | 0.120 | yard
+PYRENEAN_STONE_BARN | region:SPAIN/ARAGON | all | any | 0.120 | yard
+MALLORCAN_WIND_PUMP | region:SPAIN/BALEARIC ISLANDS | all | any | 0.120 | yard
+CORTIJO | country:SPAIN, -region:SPAIN/GALICIA, -region:SPAIN/ASTURIAS, -region:SPAIN/CANTABRIA, -region:SPAIN/BASQUE COUNTRY, -region:SPAIN/NAVARRE, -region:SPAIN/ARAGON, -region:SPAIN/BALEARIC ISLANDS | all | any | 0.120 | yard
+DOURO_QUINTA | place:DOURO_VALLEY | all | any | 0.050 | yard
+ALENTEJO_MONTE | country:PORTUGAL, -place:DOURO_VALLEY | all | any | 0.041 | yard
+DOURO_QUINTA | country:PORTUGAL, -place:DOURO_VALLEY | all | any | 0.020 | yard
+GREEK_MANDRA | country:GREECE, CYPRUS, MALTA | all | any | 0.057 | yard
+DALES_FIELD_BARN | country:ENGLAND | all | any | 0.030 | yard
+SUFFOLK_BLACK_BARN | country:ENGLAND | all | any | 0.030 | yard
+WHITE_LONGHOUSE | country:WALES, IRELAND, NORTHERN IRELAND | all | any | 0.035 | yard
+WHITE_LONGHOUSE | country:SCOTLAND | all | any | 0.051 | yard
+DALES_FIELD_BARN | country:SCOTLAND | all | any | 0.051 | yard
+STOLP_FARMHOUSE | country:NETHERLANDS | all | any | 0.024 | yard
+HAUBARG_FARMHOUSE | country:NETHERLANDS | all | any | 0.012 | yard
+DANISH_HALF_TIMBER_FARM | country:DENMARK | all | any | 0.060 | yard
+SWEDISH_RED_FARM | country:SWEDEN | all | any | 0.139 | yard
+STABBUR | country:NORWAY | all | any | 0.049 | yard
+SWEDISH_RED_FARM | country:NORWAY | all | any | 0.049 | yard
+STABBUR | country:ICELAND | all | any | 0.244 | yard
+FINNISH_LOG_BARN | country:FINLAND | all | any | 0.139 | yard
+ESTONIAN_BARN_DWELLING | country:ESTONIA | all | any | 0.217 | yard
+LATVIAN_LOG_BARN | country:LATVIA | all | any | 0.217 | yard
+POLISH_TIMBER_FARM | country:LITHUANIA, POLAND | all | any | 0.020 | yard
+FRANCONIAN_COURT | country:CZECHIA, SLOVAKIA | all | any | 0.188 | yard
+HUNGARIAN_TANYA | country:HUNGARY | all | any | 0.418 | yard
+BALKAN_FARM | country:SLOVENIA, CROATIA | all | any | 0.043 | yard
+TYROL_DRYING_LOFT | country:SLOVENIA, CROATIA | all | any | 0.022 | yard
+UKRAINIAN_COTTAGE | country:ROMANIA, MOLDOVA | all | any | 0.010 | yard
+BALKAN_FARM | country:ROMANIA, MOLDOVA | all | any | 0.010 | yard
+UKRAINIAN_COTTAGE | country:UKRAINE, BELARUS | all | any | 0.303 | yard
+BALKAN_FARM | country:SERBIA, BOSNIA, BULGARIA, MONTENEGRO, NORTH MACEDONIA, KOSOVO, ALBANIA | all | any | 0.051 | yard
+VOLGA_KOLKHOZ | region:RUSSIA/VOLGA, SOUTHERN RUSSIA, URALS | all | any | 0.190 | yard
+UKRAINIAN_COTTAGE | region:RUSSIA/VOLGA, SOUTHERN RUSSIA, URALS | all | any | 0.190 | yard
+IZBA | country:RUSSIA, -region:RUSSIA/VOLGA, -region:RUSSIA/SOUTHERN RUSSIA, -region:RUSSIA/URALS | all | any | 0.279 | yard
+VOLGA_KOLKHOZ | country:RUSSIA, -region:RUSSIA/VOLGA, -region:RUSSIA/SOUTHERN RUSSIA, -region:RUSSIA/URALS | all | any | 0.139 | yard
+VOLGA_KOLKHOZ | country:KAZAKHSTAN | all | any | 0.414 | yard
+ANATOLIAN_YARD | country:TURKEY, ARMENIA, AZERBAIJAN, GEORGIA | all | any | 0.163 | yard
+STILT_GRANARY | region:IRAN/GILAN | all | any | 0.009 | yard
+ANATOLIAN_YARD | country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN, KYRGYZSTAN, AFGHANISTAN, IRAN, -region:IRAN/GILAN | all | any | 0.051 | yard
+PERSIAN_DOVECOTE | country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN, KYRGYZSTAN, AFGHANISTAN, IRAN, -region:IRAN/GILAN | all | any | 0.025 | yard
+NILE_MUD_FARM | country:EGYPT | all | any | 0.012 | yard
+KSAR_FARM | country:MOROCCO, ALGERIA, TUNISIA, LIBYA | all | any | 0.016 | yard
+ANATOLIAN_YARD | country:ISRAEL, PALESTINE, JORDAN, LEBANON, SYRIA, IRAQ | all | any | 0.065 | yard
+KSAR_FARM | country:SAUDI ARABIA, OMAN, BAHRAIN | all | any | 0.036 | yard
+PUNJAB_FARM | region:INDIA/PUNJAB, HARYANA | all | any | 0.031 | yard
+PUNJAB_FARM | region:INDIA/UTTAR PRADESH, BIHAR, RAJASTHAN, GUJARAT, MADHYA PRADESH | all | any | 0.010 | yard
+KERALA_FARMHOUSE | region:INDIA/KERALA, GOA, TAMIL NADU, KARNATAKA, ANDHRA PRADESH, TELANGANA, MAHARASHTRA | all | any | 0.010 | yard
+HIMALAYAN_FARM | region:INDIA/HIMACHAL PRADESH, UTTARAKHAND, JAMMU AND KASHMIR, LADAKH, SIKKIM, ARUNACHAL PRADESH | all | any | 0.010 | yard
+BENGAL_YARD | country:INDIA, BANGLADESH, -region:INDIA/PUNJAB, -region:INDIA/HARYANA, -region:INDIA/BIHAR, -region:INDIA/RAJASTHAN, -region:INDIA/GUJARAT, -region:INDIA/MADHYA PRADESH, -region:INDIA/KERALA, -region:INDIA/GOA, -region:INDIA/KARNATAKA, -region:INDIA/ANDHRA PRADESH, -region:INDIA/HIMACHAL PRADESH, -region:INDIA/UTTARAKHAND, -region:INDIA/JAMMU AND KASHMIR, -region:INDIA/LADAKH, -region:INDIA/SIKKIM, -region:INDIA/ARUNACHAL PRADESH | all | any | 0.009 | yard
+HIMALAYAN_FARM | country:NEPAL, BHUTAN | all | any | 0.050 | yard
+LANKAN_PADDY_HUT | country:SRI LANKA | all | any | 0.011 | yard
+THAI_RICE_BARN | country:THAILAND, LAOS, CAMBODIA, MYANMAR | all | any | 0.011 | yard
+VIETNAM_BRICK_FARM | country:VIETNAM | all | any | 0.008 | yard
+BAHAY_NA_BATO | country:PHILIPPINES | all | any | 0.006 | yard
+LANKAN_PADDY_HUT | country:PHILIPPINES | all | any | 0.006 | yard
+SASAK_RICE_BARN | country:INDONESIA, EAST TIMOR, MALAYSIA | all | any | 0.006 | yard
+LANKAN_PADDY_HUT | country:INDONESIA, EAST TIMOR, MALAYSIA | all | any | 0.006 | yard
+KOREAN_FARM | country:SOUTH KOREA, NORTH KOREA | all | any | 0.012 | yard
+HOKKAIDO_BARN | region:JAPAN/HOKKAIDO | all | any | 0.104 | yard
+MINKA_FARMHOUSE | country:JAPAN, -region:JAPAN/HOKKAIDO | all | any | 0.012 | yard
+TAIWAN_SANHEYUAN | region:CHINA/FUJIAN, GUANGXI | all | any | 0.050 | yard
+BAMBOO_STILT_HOUSE | region:CHINA/YUNNAN, GUIZHOU | all | any | 0.025 | yard
+NORTH_CHINA_COURT | region:CHINA/YUNNAN, GUIZHOU | all | any | 0.025 | yard
+HIMALAYAN_FARM | region:CHINA/TIBET, QINGHAI | all | any | 0.012 | yard
+UYGHUR_DRYING_HOUSE | region:CHINA/XINJIANG | all | any | 0.089 | yard
+ANATOLIAN_YARD | region:CHINA/XINJIANG | all | any | 0.089 | yard
+NORTH_CHINA_COURT | region:CHINA/JILIN, LIAONING, INNER MONGOLIA | all | any | 0.177 | yard
+NORTH_CHINA_COURT | country:CHINA, -region:CHINA/FUJIAN, -region:CHINA/GUANGXI, -region:CHINA/YUNNAN, -region:CHINA/GUIZHOU, -region:CHINA/TIBET, -region:CHINA/QINGHAI, -region:CHINA/XINJIANG, -region:CHINA/JILIN, -region:CHINA/LIAONING, -region:CHINA/INNER MONGOLIA | all | any | 0.012 | yard
+BANCO_GRANARIES | country:MALI, NIGER, BURKINA FASO, CHAD, SENEGAL, GAMBIA, MAURITANIA, SUDAN, SOUTH SUDAN | all | any | 0.019 | yard
+YAM_BARN_COMPOUND | country:NIGERIA, GHANA, IVORY COAST, BENIN, TOGO, CAMEROON, GUINEA, GUINEA-BISSAU, SIERRA LEONE, LIBERIA, EQUATORIAL GUINEA, CONGO, DR CONGO, GABON, CENTRAL AFRICAN REPUBLIC | all | any | 0.019 | yard
+TUKUL_FARM | country:ETHIOPIA, ERITREA | all | any | 0.011 | yard
+MAIZE_CRIB_FARM | country:KENYA, TANZANIA, UGANDA | all | any | 0.015 | yard
+MAIZE_CRIB_FARM | country:RWANDA, BURUNDI, MALAWI, ZAMBIA, ANGOLA, MOZAMBIQUE | all | any | 0.060 | yard
+KRAAL | country:ESWATINI, LESOTHO | all | any | 0.015 | yard
+KRAAL | country:ZIMBABWE, LESOTHO, NAMIBIA, BOTSWANA | all | any | 0.060 | yard
+STILT_GRANARY | country:MADAGASCAR | all | any | 0.015 | yard
+CAPE_DUTCH_FARM | region:SOUTH AFRICA/WESTERN CAPE | all | any | 0.114 | yard
+KAROO_WINDPUMP | region:SOUTH AFRICA/NORTHERN CAPE, EASTERN CAPE, FREE STATE | all | any | 0.271 | yard
+KAROO_WINDPUMP | country:SOUTH AFRICA, -region:SOUTH AFRICA/WESTERN CAPE, -region:SOUTH AFRICA/NORTHERN CAPE, -region:SOUTH AFRICA/EASTERN CAPE, -region:SOUTH AFRICA/FREE STATE | all | any | 0.135 | yard
+MAIZE_CRIB_FARM | country:SOUTH AFRICA, -region:SOUTH AFRICA/WESTERN CAPE, -region:SOUTH AFRICA/NORTHERN CAPE, -region:SOUTH AFRICA/EASTERN CAPE, -region:SOUTH AFRICA/FREE STATE | all | any | 0.135 | yard
+CARIBBEAN_SMALLHOLDING | country:CAPE VERDE, SAO TOME AND PRINCIPE, COMOROS, SEYCHELLES, MAURITIUS | all | any | 0.019 | yard
+CUEXCOMATE_FARM | country:MEXICO | all | any | 0.034 | yard
+HACIENDA_GATE | country:MEXICO | all | any | 0.017 | yard
+CARIBBEAN_SMALLHOLDING | country:GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, PANAMA, BELIZE, CUBA, DOMINICAN REPUBLIC, HAITI, JAMAICA, ANTIGUA AND BARBUDA, BARBADOS, GRENADA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, DOMINICA, TRINIDAD AND TOBAGO | all | any | 0.045 | yard
+COLOMBIAN_FINCA | country:COLOMBIA, VENEZUELA | all | any | 0.043 | yard
+COFFEE_FINCA | country:COLOMBIA, VENEZUELA | all | any | 0.022 | yard
+ADOBE_LLAMA_FARM | country:PERU, BOLIVIA, ECUADOR | all | any | 0.013 | yard
+CHILEAN_RODEO_FARM | country:CHILE | all | any | 0.142 | yard
+PAMPA_GALPON | country:ARGENTINA, URUGUAY | all | any | 0.217 | yard
+ESTANCIA_HOUSE | country:ARGENTINA, URUGUAY | all | any | 0.108 | yard
+PAMPA_GALPON | country:PARAGUAY | all | any | 0.325 | yard
+COFFEE_FINCA | country:BRAZIL | all | any | 0.139 | yard
+PAMPA_GALPON | country:BRAZIL | all | any | 0.139 | yard
+QUEENSLAND_HOMESTEAD | region:AUSTRALIA/QUEENSLAND, NORTHERN TERRITORY | all | any | 0.506 | yard
+QUEENSLAND_HOMESTEAD | country:AUSTRALIA, -region:AUSTRALIA/QUEENSLAND | all | any | 0.060 | yard
+WOOLSHED | country:AUSTRALIA, -region:AUSTRALIA/QUEENSLAND | all | any | 0.060 | yard
+WOOLSHED | country:NEW ZEALAND | all | any | 0.109 | yard
+ISLAND_GARDEN_HOUSE | country:FIJI, SAMOA, TONGA, PALAU, MICRONESIA, MARSHALL ISLANDS, KIRIBATI, TUVALU, NAURU, SOLOMON ISLANDS, PAPUA NEW GUINEA, VANUATU | all | any | 0.027 | yard
+RED_BARN | region:USA/OHIO, MARYLAND | all | any | 0.038 | yard
+DAIRY_BARN_SILO | region:USA/OHIO, MARYLAND | all | any | 0.038 | yard
+DAIRY_BARN_SILO | region:USA/KENTUCKY, PENNSYLVANIA, WISCONSIN, VERMONT | all | any | 0.026 | yard
+TOBACCO_BARN | region:USA/KENTUCKY, PENNSYLVANIA, WISCONSIN, VERMONT | all | any | 0.026 | yard
+ROUND_BARN | region:USA/KENTUCKY, PENNSYLVANIA, WISCONSIN, VERMONT | all | any | 0.026 | yard
+GRAIN_BINS | region:USA/IOWA, ILLINOIS, INDIANA, OHIO, MINNESOTA, -region:USA/OHIO | all | any | 0.163 | yard
+CORN_CRIB | region:USA/IOWA, ILLINOIS, INDIANA, OHIO, MINNESOTA, -region:USA/OHIO | all | any | 0.081 | yard
+RED_BARN | region:USA/IOWA, ILLINOIS, INDIANA, OHIO, MINNESOTA, -region:USA/OHIO | all | any | 0.081 | yard
+WINDPUMP_STOCK_TANK | region:USA/KANSAS, NEBRASKA, OKLAHOMA, TEXAS, SOUTH DAKOTA, NORTH DAKOTA, MONTANA, WYOMING, COLORADO, NEW MEXICO, ARIZONA, NEVADA, UTAH | all | any | 0.202 | yard
+GRAIN_BINS | region:USA/KANSAS, NEBRASKA, OKLAHOMA, TEXAS, SOUTH DAKOTA, NORTH DAKOTA, MONTANA, WYOMING, COLORADO, NEW MEXICO, ARIZONA, NEVADA, UTAH | all | any | 0.101 | yard
+TOBACCO_BARN | region:USA/KENTUCKY, TENNESSEE, NORTH CAROLINA, VIRGINIA, SOUTH CAROLINA, -region:USA/KENTUCKY | all | any | 0.217 | yard
+RED_BARN | region:USA/KENTUCKY, TENNESSEE, NORTH CAROLINA, VIRGINIA, SOUTH CAROLINA, -region:USA/KENTUCKY | all | any | 0.108 | yard
+RED_BARN | country:USA, -region:USA/OHIO, -region:USA/MARYLAND, -region:USA/KENTUCKY, -region:USA/WISCONSIN, -region:USA/VERMONT, -region:USA/IOWA, -region:USA/INDIANA, -region:USA/KANSAS, -region:USA/NEBRASKA, -region:USA/OKLAHOMA, -region:USA/TEXAS, -region:USA/NORTH DAKOTA, -region:USA/ARIZONA, -region:USA/NORTH CAROLINA, -region:USA/VIRGINIA, -region:USA/SOUTH CAROLINA | all | any | 0.325 | yard
+GRAIN_BINS | region:CANADA/ALBERTA, SASKATCHEWAN, MANITOBA | all | any | 0.152 | yard
+RED_BARN | region:CANADA/ALBERTA, SASKATCHEWAN, MANITOBA | all | any | 0.152 | yard
+DAIRY_BARN_SILO | country:CANADA, -region:CANADA/SASKATCHEWAN, -region:CANADA/MANITOBA | all | any | 0.163 | yard
+RED_BARN | country:CANADA, -region:CANADA/SASKATCHEWAN, -region:CANADA/MANITOBA | all | any | 0.163 | yard
 PALM_TOBACCO_BARN | country:CUBA | all | any | 0.05 | yard
 COFFEE_DRYING_PATIO | country:BRAZIL, COLOMBIA, GUATEMALA, COSTA RICA | all | coffee_bushes | 0.06 | yard
-SASAK_RICE_BARN | country:INDONESIA | all | any | 0.02 | yard
-STILT_GRANARY | country:LAOS, CAMBODIA, THAILAND, MYANMAR, PHILIPPINES, ETHIOPIA, TANZANIA, MADAGASCAR, GHANA, NIGERIA, MALI, SENEGAL | all | any | 0.03 | yard
 SOLAR_GREENHOUSE_CN | region:CHINA/SHANDONG, HEBEI, LIAONING, HENAN, SHAANXI | all | any | 0.12 | cover
 
 # --- In the fields and at their edge
