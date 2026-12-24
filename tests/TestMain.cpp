@@ -5133,6 +5133,21 @@ int main()
         }
         check( same == 2000 && hit > 50 && hit < 1950, "the block grid answers as the walk over every triangle" );
     }
+    {   // Appending writes every array itself: places, painted keys, a season that changes nothing.
+        MeshBuilder src, plain, summer;
+        src.tri( { 1, 0, 0 }, { 1, 2, 0 }, { 1, 0, 2 }, keyA( 1.0f ), Mat{ 0.25f, 0.5f } );
+        const Color      keys[3] = { { 200, 100, 50, 255 }, { 1, 2, 3, 255 }, { 4, 5, 6, 255 } };
+        const SeasonLook still{};
+        for ( int i = 0; i < 3; ++i ) plain.append( src, { 10.0f, 1.0f, 0.0f }, 0.0f, 2.0f, 1.0f, keys );
+        for ( int i = 0; i < 3; ++i ) summer.append( src, { 10.0f, 1.0f, 0.0f }, 0.0f, 2.0f, 1.0f, keys, &still );
+        check( plain.vertexCount() == 9 && plain.colors().size() == 36 && plain.materials().size() == 18 &&
+                   plain.normals().size() == 27,
+               "appending three times gives nine whole vertices" );
+        check( plain.positions() == summer.positions() && plain.colors() == summer.colors(), "a still season changes nothing" );
+        check( plain.colors()[0] == 200 && plain.colors()[1] == 100 && plain.colors()[3] == 255, "the key colour is painted" );
+        check( plain.positions()[4] == 5.0f && plain.materials()[0] == 0.25f && plain.materials()[1] == 0.5f,
+               "scaled, moved, its material kept" );
+    }
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }

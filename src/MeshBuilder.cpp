@@ -19,20 +19,45 @@
 namespace sunstreak
 {
 
+void MeshBuilder::Out::set( size_t i, Vector3 p, Vector3 n, Color col, float u, float v, float shade ) const
+{
+    m_pos[i * 3] = p.x;
+    m_pos[i * 3 + 1] = p.y;
+    m_pos[i * 3 + 2] = p.z;
+    m_nrm[i * 3] = n.x;
+    m_nrm[i * 3 + 1] = n.y;
+    m_nrm[i * 3 + 2] = n.z;
+    m_col[i * 4] = col.r;
+    m_col[i * 4 + 1] = col.g;
+    m_col[i * 4 + 2] = col.b;
+    m_col[i * 4 + 3] = col.a;
+    m_uv[i * 2] = u;
+    m_uv[i * 2 + 1] = v;
+    m_uv2[i * 2] = shade;
+    m_uv2[i * 2 + 1] = 0.0f;
+}
+
+MeshBuilder::Out MeshBuilder::grow( size_t n )
+{
+    const size_t first = vertexCount(), all = first + n;
+    m_pos.resize( all * 3 );
+    m_nrm.resize( all * 3 );
+    m_col.resize( all * 4 );
+    m_uv.resize( all * 2 );
+    m_uv2.resize( all * 2 );
+    return Out{ m_pos.data() + first * 3, m_nrm.data() + first * 3, m_col.data() + first * 4, m_uv.data() + first * 2,
+                m_uv2.data() + first * 2 };
+}
+
 void MeshBuilder::tri( Vector3 a, Vector3 b, Vector3 c, Color col, Mat mat )
 {
     Vector3     n = Vector3CrossProduct( Vector3Subtract( b, a ), Vector3Subtract( c, a ) );
     const float len = Vector3Length( n );
     if ( len < 1e-9f ) return;
     n = Vector3Scale( n, 1.0f / len );
-    for ( const Vector3 &p : { a, b, c } )
-    {
-        m_pos.insert( m_pos.end(), { p.x, p.y, p.z } );
-        m_nrm.insert( m_nrm.end(), { n.x, n.y, n.z } );
-        m_col.insert( m_col.end(), { col.r, col.g, col.b, col.a } );
-        m_uv.insert( m_uv.end(), { mat.m_emissive, mat.m_gloss } );
-        m_uv2.insert( m_uv2.end(), { m_shade, 0.0f } );
-    }
+    const Out     o = grow( 3 );
+    const Vector3 p[3] = { a, b, c };
+    for ( size_t i = 0; i < 3; ++i ) o.set( i, p[i], n, col, mat.m_emissive, mat.m_gloss, m_shade );
 }
 
 void MeshBuilder::tri3( Vector3 a, Vector3 b, Vector3 c, Color ca, Color cb, Color cc, Mat mat )
@@ -43,14 +68,8 @@ void MeshBuilder::tri3( Vector3 a, Vector3 b, Vector3 c, Color ca, Color cb, Col
     n = Vector3Scale( n, 1.0f / len );
     const Vector3 p[3] = { a, b, c };
     const Color   k[3] = { ca, cb, cc };
-    for ( int i = 0; i < 3; ++i )
-    {
-        m_pos.insert( m_pos.end(), { p[i].x, p[i].y, p[i].z } );
-        m_nrm.insert( m_nrm.end(), { n.x, n.y, n.z } );
-        m_col.insert( m_col.end(), { k[i].r, k[i].g, k[i].b, k[i].a } );
-        m_uv.insert( m_uv.end(), { mat.m_emissive, mat.m_gloss } );
-        m_uv2.insert( m_uv2.end(), { m_shade, 0.0f } );
-    }
+    const Out o = grow( 3 );
+    for ( size_t i = 0; i < 3; ++i ) o.set( i, p[i], n, k[i], mat.m_emissive, mat.m_gloss, m_shade );
 }
 
 void MeshBuilder::triN( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color col, Mat mat )
@@ -59,15 +78,12 @@ void MeshBuilder::triN( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb,
     if ( Vector3Length( face ) < 1e-9f ) return;
     const Vector3 p[3] = { a, b, c };
     Vector3       n[3] = { na, nb, nc };
-    for ( int i = 0; i < 3; ++i )
+    const Out o = grow( 3 );
+    for ( size_t i = 0; i < 3; ++i )
     {
         n[i] = Vector3Normalize( n[i] );
         if ( Vector3DotProduct( n[i], face ) < 0.0f ) n[i] = Vector3Negate( n[i] );
-        m_pos.insert( m_pos.end(), { p[i].x, p[i].y, p[i].z } );
-        m_nrm.insert( m_nrm.end(), { n[i].x, n[i].y, n[i].z } );
-        m_col.insert( m_col.end(), { col.r, col.g, col.b, col.a } );
-        m_uv.insert( m_uv.end(), { mat.m_emissive, mat.m_gloss } );
-        m_uv2.insert( m_uv2.end(), { m_shade, 0.0f } );
+        o.set( i, p[i], n[i], col, mat.m_emissive, mat.m_gloss, m_shade );
     }
 }
 
@@ -81,14 +97,8 @@ void MeshBuilder::triSmooth( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector
     if ( Vector3DotProduct( Vector3Add( Vector3Add( na, nb ), nc ), face ) < 0.0f )
         for ( Vector3 &q : n ) q = Vector3Negate( q );
     const Color k[3] = { ca, cb, cc };
-    for ( int i = 0; i < 3; ++i )
-    {
-        m_pos.insert( m_pos.end(), { p[i].x, p[i].y, p[i].z } );
-        m_nrm.insert( m_nrm.end(), { n[i].x, n[i].y, n[i].z } );
-        m_col.insert( m_col.end(), { k[i].r, k[i].g, k[i].b, k[i].a } );
-        m_uv.insert( m_uv.end(), { 0.0f, 0.0f } );
-        m_uv2.insert( m_uv2.end(), { m_shade, 0.0f } );
-    }
+    const Out o = grow( 3 );
+    for ( size_t i = 0; i < 3; ++i ) o.set( i, p[i], n[i], k[i], 0.0f, 0.0f, m_shade );
 }
 
 void MeshBuilder::narrow( float k )
@@ -530,14 +540,24 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
         afar.append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
     }
     const int rooms = static_cast<int>( std::fmod( std::abs( pos.x * 7.3f + pos.z * 3.1f ), 64.0f ) );
+    // All five grow once and are written through plain pointers: this loop is most of what a chunk's bake does.
+    const Out    o = grow( n );
+    const Source in( src );
+    const float  shade = m_shade;
+    // In high summer nothing turns and no snow lies: not one vertex has to be asked.
+    if ( season && season->m_autumn <= 0.0f && season->m_spring <= 0.0f && season->m_bare <= 0.0f && season->m_winter <= 0.0f )
+        season = nullptr;
     for ( size_t i = 0; i < n; ++i )
     {
-        const float x = src.m_pos[i * 3], y = src.m_pos[i * 3 + 1], z = src.m_pos[i * 3 + 2];
-        m_pos.insert( m_pos.end(), { pos.x + ( left.x * x + fwd.x * z ) * scale, pos.y + y * scale,
-                                     pos.z + ( left.z * x + fwd.z * z ) * scale } );
-        const float nx = src.m_nrm[i * 3], ny = src.m_nrm[i * 3 + 1], nz = src.m_nrm[i * 3 + 2];
-        m_nrm.insert( m_nrm.end(), { left.x * nx + fwd.x * nz, ny, left.z * nx + fwd.z * nz } );
-        const unsigned char *s = &src.m_col[i * 4];
+        const float x = in.m_pos[i * 3], y = in.m_pos[i * 3 + 1], z = in.m_pos[i * 3 + 2];
+        o.m_pos[i * 3] = pos.x + ( left.x * x + fwd.x * z ) * scale;
+        o.m_pos[i * 3 + 1] = pos.y + y * scale;
+        o.m_pos[i * 3 + 2] = pos.z + ( left.z * x + fwd.z * z ) * scale;
+        const float nx = in.m_nrm[i * 3], ny = in.m_nrm[i * 3 + 1], nz = in.m_nrm[i * 3 + 2];
+        o.m_nrm[i * 3] = left.x * nx + fwd.x * nz;
+        o.m_nrm[i * 3 + 1] = ny;
+        o.m_nrm[i * 3 + 2] = left.z * nx + fwd.z * nz;
+        const unsigned char *s = &in.m_col[i * 4];
         float rgb[3] = { static_cast<float>( s[0] ), static_cast<float>( s[1] ), static_cast<float>( s[2] ) };
         if ( keys )
         {
@@ -579,17 +599,20 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
             if ( season->m_winter > 0.0f )
                 toward( Color{ 236, 240, 248, 255 }, 0.9f * season->m_winter * smoothstepf( 0.45f, 0.85f, ny ) );
         }
-        for ( float v : rgb ) m_col.push_back( static_cast<unsigned char>( clampf( v * bright, 0.0f, 255.0f ) ) );
-        m_col.push_back( s[3] );
-        float gloss = src.m_uv[i * 2 + 1];
+        for ( int k = 0; k < 3; ++k )
+            o.m_col[i * 4 + k] = static_cast<unsigned char>( clampf( rgb[k] * bright, 0.0f, 255.0f ) );
+        o.m_col[i * 4 + 3] = s[3];
+        float gloss = in.m_uv[i * 2 + 1];
         if ( gloss < -0.5f )
         {   // A window pane (pane()): each copy of a model has other rooms behind it.
             const float code = -gloss - 1.0f, room = std::floor( code * 0.5f + 0.001f );
             gloss = -( 1.0f + 2.0f * static_cast<float>( ( static_cast<int>( room ) + rooms ) & 63 ) +
                        ( code - 2.0f * room ) );
         }
-        m_uv.insert( m_uv.end(), { src.m_uv[i * 2], gloss } );
-        m_uv2.insert( m_uv2.end(), { src.m_uv2[i * 2] * m_shade, scaledSway( src.m_uv2[i * 2 + 1], scale ) } );
+        o.m_uv[i * 2] = in.m_uv[i * 2];
+        o.m_uv[i * 2 + 1] = gloss;
+        o.m_uv2[i * 2] = in.m_uv2[i * 2] * shade;
+        o.m_uv2[i * 2 + 1] = scaledSway( in.m_uv2[i * 2 + 1], scale );
     }
 }
 
@@ -669,22 +692,27 @@ void MeshBuilder::appendBasis( const MeshBuilder &src, Vector3 left, Vector3 up,
     const Vector3 cx = Vector3CrossProduct( up, forward ), cy = Vector3CrossProduct( forward, left ),
                   cz = Vector3CrossProduct( left, up );
     const float   sign = Vector3DotProduct( left, cx ) < 0.0f ? -1.0f : 1.0f;
+    const Out    o = grow( n );
+    const Source in( src );
     for ( size_t at = 0; at < n; ++at )
     {
         const size_t i = sign > 0.0f || at % 3 == 0 ? at : at % 3 == 1 ? at + 1 : at - 1;
-        const float  x = src.m_pos[i * 3], y = src.m_pos[i * 3 + 1], z = src.m_pos[i * 3 + 2];
-        m_pos.insert( m_pos.end(),
-                      { pos.x + left.x * x + up.x * y + forward.x * z, pos.y + left.y * x + up.y * y + forward.y * z,
-                        pos.z + left.z * x + up.z * y + forward.z * z } );
-        const float nx = src.m_nrm[i * 3], ny = src.m_nrm[i * 3 + 1], nz = src.m_nrm[i * 3 + 2];
+        const float  x = in.m_pos[i * 3], y = in.m_pos[i * 3 + 1], z = in.m_pos[i * 3 + 2];
+        o.m_pos[at * 3] = pos.x + left.x * x + up.x * y + forward.x * z;
+        o.m_pos[at * 3 + 1] = pos.y + left.y * x + up.y * y + forward.y * z;
+        o.m_pos[at * 3 + 2] = pos.z + left.z * x + up.z * y + forward.z * z;
+        const float nx = in.m_nrm[i * 3], ny = in.m_nrm[i * 3 + 1], nz = in.m_nrm[i * 3 + 2];
         const Vector3 turned = Vector3Normalize(
             Vector3Scale( Vector3{ cx.x * nx + cy.x * ny + cz.x * nz, cx.y * nx + cy.y * ny + cz.y * nz,
                                    cx.z * nx + cy.z * ny + cz.z * nz }, sign ) );
-        m_nrm.insert( m_nrm.end(), { turned.x, turned.y, turned.z } );
-        m_col.insert( m_col.end(), src.m_col.begin() + static_cast<long>( i * 4 ),
-                      src.m_col.begin() + static_cast<long>( i * 4 + 4 ) );
-        m_uv.insert( m_uv.end(), { src.m_uv[i * 2], src.m_uv[i * 2 + 1] } );
-        m_uv2.insert( m_uv2.end(), { src.m_uv2[i * 2] * m_shade, src.m_uv2[i * 2 + 1] } );
+        o.m_nrm[at * 3] = turned.x;
+        o.m_nrm[at * 3 + 1] = turned.y;
+        o.m_nrm[at * 3 + 2] = turned.z;
+        std::memcpy( o.m_col + at * 4, in.m_col + i * 4, 4 );
+        o.m_uv[at * 2] = in.m_uv[i * 2];
+        o.m_uv[at * 2 + 1] = in.m_uv[i * 2 + 1];
+        o.m_uv2[at * 2] = in.m_uv2[i * 2] * m_shade;
+        o.m_uv2[at * 2 + 1] = in.m_uv2[i * 2 + 1];
     }
 }
 

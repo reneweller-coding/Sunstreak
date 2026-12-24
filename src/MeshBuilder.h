@@ -634,6 +634,55 @@ private:
      */
     MeshBuilder &ownAfar();
 
+    /** @brief Where new vertices are written. */
+    struct Out
+    {
+        float         *__restrict m_pos;   ///< xyz
+        float         *__restrict m_nrm;   ///< normals
+        unsigned char *__restrict m_col;   ///< rgba
+        float         *__restrict m_uv;    ///< emissive, gloss
+        float         *__restrict m_uv2;   ///< shade, sway
+
+        /**
+         * @brief Writes one vertex without sway.
+         * @param[in] i      which of the new ones
+         * @param[in] p      its place
+         * @param[in] n      its normal
+         * @param[in] col    its colour
+         * @param[in] u      its first material value
+         * @param[in] v      its second
+         * @param[in] shade  its shade
+         */
+        void set( size_t i, Vector3 p, Vector3 n, Color col, float u, float v, float shade ) const;
+    };
+
+    /** @brief The arrays of a builder that is read while another one is written. */
+    struct Source
+    {
+        const float         *__restrict m_pos;   ///< xyz
+        const float         *__restrict m_nrm;   ///< normals
+        const unsigned char *__restrict m_col;   ///< rgba
+        const float         *__restrict m_uv;    ///< emissive, gloss
+        const float         *__restrict m_uv2;   ///< shade, sway
+
+        /**
+         * @brief Looks at a builder's arrays.
+         * @param[in] b  which (not the one written to)
+         */
+        explicit Source( const MeshBuilder &b )
+            : m_pos( b.m_pos.data() ), m_nrm( b.m_nrm.data() ), m_col( b.m_col.data() ), m_uv( b.m_uv.data() ),
+              m_uv2( b.m_uv2.data() )
+        {
+        }
+    };
+
+    /**
+     * @brief Makes room for more vertices at the end.
+     * @param[in] n  how many
+     * @return where they go
+     */
+    Out grow( size_t n );
+
     std::vector<std::pair<size_t, size_t>> m_stood;   ///< vertex ranges (first, end) of the figures of stood()
     std::shared_ptr<const MeshBuilder>     m_afar;    ///< what takes their places from afar
 };
