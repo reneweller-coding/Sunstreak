@@ -1,0 +1,659 @@
+# Wildlife of the national parks: groups of animals with their ground, standing near the road (+x faces it). They have
+# no "home": a park places them with "scatter NAME chance nearest farthest". Children and people are no part of them.
+# Older shapes of the same kind (LIONS_ON_ROCK, MEERKATS, MOUNTAIN_GORILLAS, ...) are used by the parks as they are.
+
+# ---------------------------------------------------------------- Africa
+
+shape WL_ELEPHANT_FAMILY
+    # A cow leading her calf, a bull behind, grazing on the way.
+    animal elephant -1 0 -4 80 stand scale 1.15
+    animal elephant 1 0 1 100 walk scale 1.05
+    animal elephant 2.6 0 3.8 75 walk scale 0.5
+    animal elephant -2.5 0 6 -60 graze scale 0.95
+
+shape WL_ELEPHANT_WATERHOLE
+    cyl 2 0 0 4 4.2 0.05 14 7A6A4A water
+    cyl 2 0 0 5 5 0.03 14 A8865A
+    animal elephant -2.5 0 -3 60 drink scale 1.1
+    animal elephant -1.5 0 2.5 110 drink scale 1.0
+    animal elephant 0.8 0 5 160 stand scale 0.55
+    animal egret 3.5 0.03 -4 -30 stand scale 1.3
+
+shape WL_GIRAFFE_ACACIA
+    cyl 3 0 0 2.6 2.6 0.05 12 6A8A8A water
+    tube -4 0 -1 -3.8 3.2 -1 0.35 6 6A4A32
+    tube -3.8 3.2 -1 -2.6 5.2 0 0.16 4 6A4A32
+    tube -3.8 3.2 -1 -5 5.1 -2 0.16 4 6A4A32
+    blob -3.8 5.7 -1 3.8 0.6 3.6 6E7E34 0.3
+    animal giraffe -1.5 0 2.5 40 stand scale 1.05
+    animal giraffe -2 0 -5 -80 graze scale 0.95
+    animal giraffe 1.2 0 -1.2 70 drink scale 0.9
+
+shape WL_ZEBRA_GNU
+    # Zebra and wildebeest grazing together.
+    animal zebra 1.5 0 -6 70 graze scale 1.15
+    animal zebra -1 0 -3 110 stand scale 1.15
+    animal wildebeest 2 0 0 -75 graze scale 1.1
+    animal zebra 0 0 3.5 80 walk scale 1.1
+    animal wildebeest -2 0 6 100 stand scale 1.1
+
+shape WL_LION_THORN
+    # A pride resting in the shade of a thorn tree.
+    tube -2.5 0 0 -2.5 2.6 0.3 0.28 6 5A4030
+    tube -2.5 2.6 0.3 -1.5 4 1.8 0.13 4 5A4030
+    tube -2.5 2.6 0.3 -3.2 4.1 -1.8 0.13 4 5A4030
+    blob -2.3 4.5 0 3.8 0.55 4.2 6E7E34 0.3
+    cyl -0.5 0 0 3.8 3.8 0.04 10 B89A60
+    animal lion -0.5 0 -2.2 60 lie scale 1.3 coat C89A50
+    animal lioness 0.8 0 0.8 110 lie scale 1.2
+    animal lioness -0.8 0 3 -40 sit scale 1.2
+    animal cub 1.8 0 2.6 30 sit scale 1.0
+
+shape WL_LIONESS_CUBS
+    blob -2 0.2 0 1.4 1.0 2.4 A88A68 0.45
+    animal lioness 0.4 0 -0.8 100 lie scale 1.3
+    animal cub 1.5 0 1.2 200 stand scale 1.0
+    animal cub 1.2 0 2.4 60 sit scale 0.95
+    animal cub 2 0 -0.2 -20 lie scale 0.95
+
+shape WL_HIPPOS
+    cyl 0 0 -1 4.5 4.5 0.05 14 6A6A4A water
+    cyl 0.5 0 3 3.2 3.2 0.045 12 6A6A4A water
+    animal hippo -1 0.05 -3 60 swim scale 1.2
+    animal hippo 1 0.05 0 120 swim scale 1.1
+    animal hippo -0.5 0.05 3.5 -70 swim scale 0.7
+    animal hippo 3.6 0 4.8 30 stand scale 1.15
+    animal egret 3.8 0 -4 90 stand scale 1.3
+
+shape WL_RHINO_CALF
+    animal rhino 0 0 -1 75 graze scale 1.2
+    animal rhino 1 0 3.2 100 stand scale 0.65
+    animal egret -0.02 1.94 -1.1 90 stand scale 1.0
+    animal egret 2.4 0 -3 20 graze scale 1.2
+    animal egret 2.2 0 1 -60 stand scale 1.2
+
+shape WL_BUFFALO_BIRDS
+    # Buffalo with oxpeckers on their backs.
+    animal buffalo -1 0 -4 70 graze scale 1.15
+    animal buffalo 0.5 0 0 100 stand scale 1.2
+    animal buffalo -1.5 0 4 60 stand scale 1.1
+    animal buffalo 1.5 0 5 120 graze scale 0.7
+    animal gull 0.5 1.77 -0.2 40 stand scale 0.8 coat 6A4A30
+    animal gull -1.6 1.62 3.9 100 stand scale 0.8 coat 6A4A30
+
+shape WL_OSTRICH_CHICKS
+    animal ostrich 0 0 -2 80 stand scale 1.15
+    animal ostrich -1 0 2 -70 graze scale 1.1 coat 7A6A58
+    animal ostrich 1.6 0 -0.6 80 walk scale 0.35 coat A88A58
+    animal ostrich 1.9 0 0.4 100 walk scale 0.32 coat A88A58
+    animal ostrich 1.4 0 1.3 70 walk scale 0.35 coat A88A58
+
+shape WL_BABOONS_ROCK
+    blob -0.8 0.6 0 2.2 1.6 3.4 9A8268 0.35
+    animal baboon -0.8 1.95 -0.8 60 sit scale 1.2 coat 8A7A60
+    animal baboon -0.6 1.7 1.2 130 sit scale 1.1 coat 7A6A50
+    animal baboon 2 0 -1.5 20 walk scale 1.2 coat 8A7A60
+    animal baboon 1.8 0 2 -50 sit scale 0.8 coat 8A7A60
+
+shape WL_ORYX_DUNE
+    blob -2 0 0 4.5 1.5 8 D89A58 0.12
+    animal oryx -2 1.18 -1.6 80 stand scale 1.15 coat C8B096
+    animal oryx 1.8 0 0.5 100 walk scale 1.2 coat C8B096
+    animal oryx 2.2 0 4.5 70 stand scale 1.1 coat C8B096
+
+shape WL_FLAMINGOS
+    cyl 0 0 -2 4.5 4.5 0.05 14 9ABAC0 water
+    cyl 0.3 0 3 3.8 3.8 0.045 12 9ABAC0 water
+    animal flamingo -1.5 0 -5 60 graze scale 1.25 tris 150
+    animal flamingo 0.5 0 -3.5 110 stand scale 1.3 tris 150
+    animal flamingo -2 0 -1.5 90 graze scale 1.2 tris 150
+    animal flamingo 1.5 0 -0.5 -60 stand scale 1.3 tris 150
+    animal flamingo -0.5 0 1 80 walk scale 1.25 tris 150
+    animal flamingo 1 0 2.8 120 graze scale 1.25 tris 150
+    animal flamingo -1.8 0 4 -90 stand scale 1.3 tris 150
+    animal flamingo 0.8 0 5 70 stand scale 1.2 tris 150
+
+shape WL_GORILLA_BAMBOO
+    # Bamboo behind, the animals in front of it.
+    tube -2.69 0 -4.50 -2.35 5.72 -4.75 0.08 4 7A9A3A
+    blob -2.49 5.62 -4.50 0.65 0.55 0.75 4A7A2A 0.4
+    blob -2.34 3.14 -4.20 0.5 0.3 0.6 5A8A32 0.4
+    tube -3.09 0 -3.50 -2.97 4.88 -3.72 0.08 4 8AA848
+    blob -2.89 4.78 -3.50 0.65 0.55 0.75 5A8A32 0.4
+    tube -3.57 0 -2.50 -3.64 4.91 -2.53 0.08 4 7A9A3A
+    blob -3.37 4.81 -2.50 0.65 0.55 0.75 4A7A2A 0.4
+    tube -3.77 0 -1.50 -3.54 4.34 -1.55 0.08 4 8AA848
+    blob -3.57 4.24 -1.50 0.65 0.55 0.75 5A8A32 0.4
+    blob -3.42 2.39 -1.20 0.5 0.3 0.6 5A8A32 0.4
+    tube -3.18 0 -0.50 -3.17 5.37 -0.77 0.08 4 7A9A3A
+    blob -2.98 5.27 -0.50 0.65 0.55 0.75 4A7A2A 0.4
+    tube -2.86 0 0.50 -2.67 5.14 0.57 0.08 4 8AA848
+    blob -2.66 5.04 0.50 0.65 0.55 0.75 5A8A32 0.4
+    tube -2.64 0 1.50 -2.38 4.78 1.42 0.08 4 7A9A3A
+    blob -2.44 4.68 1.50 0.65 0.55 0.75 4A7A2A 0.4
+    blob -2.29 2.63 1.80 0.5 0.3 0.6 5A8A32 0.4
+    tube -3.11 0 2.50 -3.12 5.26 2.25 0.08 4 8AA848
+    blob -2.91 5.16 2.50 0.65 0.55 0.75 5A8A32 0.4
+    tube -3.23 0 3.50 -3.08 5.35 3.47 0.08 4 7A9A3A
+    blob -3.03 5.25 3.50 0.65 0.55 0.75 4A7A2A 0.4
+    tube -3.03 0 4.50 -3.12 4.49 4.39 0.08 4 8AA848
+    blob -2.83 4.39 4.50 0.65 0.55 0.75 5A8A32 0.4
+    blob -2.68 2.47 4.80 0.5 0.3 0.6 5A8A32 0.4
+    animal gorilla -0.4 0 -2.2 80 sit scale 1.65 coat 2A2624
+    animal gorilla 0.8 0 0.6 120 walk scale 1.5 coat 3A3634
+    animal gorilla 1.6 0 2.8 60 sit scale 0.85 coat 2A2624
+
+shape WL_HYENA_WARTHOG
+    # Warthogs at a mud wallow.
+    cyl 0 0 0 2.6 2.6 0.04 12 7A5A3A water
+    animal warthog -0.5 0 -1.5 60 graze scale 1.3 coat 6A5A50
+    animal warthog 0.8 0 1 110 stand scale 1.2 coat 6A5A50
+    animal warthog 1.8 0 2.4 90 walk scale 0.7 coat 7A6A58
+    animal warthog -1.6 0 2.6 -40 lie scale 1.1 coat 5A4A40
+
+shape WL_CHEETAH_MOUND
+    cyl 0 0 0 1.5 0.55 1.7 8 B8784A
+    spire -1 0 0.8 0.5 2.4 6 A86A42
+    animal cheetah 0.1 1.68 0 70 sit scale 1.15
+    animal cheetah 1.8 0 2 110 lie scale 1.2
+    animal cheetah 1.6 0 -2.2 40 stand scale 0.65
+
+# ---------------------------------------------------------------- the Americas
+
+shape WL_BISON
+    animal bison -1 0 -5 70 graze scale 1.2
+    animal bison 1 0 -1.5 110 stand scale 1.25
+    animal bison -1.5 0 2.5 80 walk scale 1.2
+    animal bison 1.6 0 4.6 100 stand scale 0.6 coat A8603A
+    animal bison -0.5 0 7 -60 lie scale 1.15
+
+shape WL_BISON_SNOW
+    cyl 0 0 0 5 5.4 0.06 14 EEF2F6
+    blob -3 0.1 -4 1.6 0.5 2 F4F6FA 0.2
+    animal bison 0 0 -3 70 graze scale 1.25
+    animal bison -1 0 1 100 stand scale 1.2
+    animal bison 1 0 4 60 walk scale 1.1
+
+shape WL_ELK
+    # A bull among his cows in the meadow.
+    animal elk 0 0 -1 60 stand scale 1.3 coat A8804A
+    animal elk 2 0 2.5 110 graze scale 1.15 coat B8905A
+    animal elk -1.5 0 4.5 80 stand scale 1.15 coat B8905A
+    animal deer 1.8 0 -4 -70 graze scale 1.3 coat B8905A
+    animal deer -1.5 0 -6 100 lie scale 1.2 coat B8905A
+
+shape WL_MOOSE_POND
+    cyl 0 0 0 4.2 4.2 0.05 14 3A5A66 water
+    cyl 0 0 0 5 5 0.03 14 6A7A42
+    animal moose -0.5 0 -1.5 60 drink scale 1.4 coat 4A3426
+    animal moose -1.5 0 3 120 stand scale 1.2 coat 5A4030
+    animal duck 2 0.05 2 30 swim scale 1.3
+    repeat 6 0.1 0 0.5
+    tube -4.2 0 -1.5 -4.3 1.1 -1.4 0.05 3 8A9A4A
+
+shape WL_BEARS_STREAM
+    cyl 2.2 0 -4.6 1.3 1.3 0.035 10 5A8AA0 water
+    cyl 1.7 0 -2.4 1.7 1.7 0.045 10 5A8AA0 water
+    cyl 2.1 0 0.2 1.5 1.5 0.038 10 5A8AA0 water
+    cyl 1.6 0 2.4 1.6 1.6 0.048 10 5A8AA0 water
+    cyl 2.3 0 4.6 1.2 1.2 0.041 10 5A8AA0 water
+    repeat 3 -0.2 0 3.6
+    blob 3.6 0.15 -3.5 0.6 0.35 0.8 8A8A86 0.4
+    animal bear 0.5 0 -1 30 drink scale 1.35 coat 5A3A22
+    animal bear -0.8 0 2 80 stand scale 0.65 coat 6A4A2A
+    animal bear -0.2 0 3.4 40 sit scale 0.6 coat 6A4A2A
+
+shape WL_BIGHORN
+    blob -1.5 0.3 0 2.4 1.7 4 A8886A 0.4
+    blob -2.2 1.6 -1.4 1.4 1.3 1.6 9A7A60 0.45
+    animal bighorn -2.1 2.72 -1.4 70 stand scale 1.15
+    animal bighorn -0.9 1.62 1.0 110 stand scale 1.05
+    animal bighorn 2 0 -0.6 60 graze scale 1.2
+    animal bighorn 1.8 0 3 120 stand scale 0.75
+
+shape WL_PRONGHORNS
+    animal pronghorn 0 0 -4 70 stand scale 1.3
+    animal pronghorn 1.5 0 -1 100 graze scale 1.3
+    animal pronghorn -1 0 1.5 80 walk scale 1.25
+    animal pronghorn 1 0 4 60 graze scale 1.2
+    animal pronghorn -1.5 0 6 -80 stand scale 1.2
+
+shape WL_GUANACOS
+    animal guanaco 0 0 -4 60 stand scale 1.3 coat C8884A
+    animal guanaco -1.5 0 -0.5 110 stand scale 1.3 coat C8884A
+    animal guanaco 1.5 0 1.5 80 graze scale 1.25 coat C8884A
+    animal guanaco -0.5 0 4 -70 walk scale 1.25 coat C8884A
+    animal guanaco 1.2 0 5.5 100 stand scale 0.7 coat D89A5A
+
+shape WL_CAPYBARAS
+    cyl 2 0 0 2.8 2.8 0.04 12 5A7A62 water
+    animal capybara -0.8 0 -2 70 graze scale 1.35 coat 8A6A48
+    animal capybara -1 0 0.5 110 lie scale 1.35 coat 7A5A3A
+    animal capybara 0.5 0 2.5 60 stand scale 1.2 coat 8A6A48
+    animal capybara 0 0 -0.5 90 stand scale 0.65 coat 9A7A52
+    animal duck 2.4 0.04 -0.5 40 swim scale 1.3
+    animal egret -1.01 0.8 0.4 60 stand scale 0.8
+
+shape WL_ANTEATER
+    cyl -1.5 0 -2.5 0.7 0.25 1.0 7 8A5A3A
+    animal anteater 0 0 0 80 walk scale 1.4 coat 6A5A4A
+    animal anteater 0.3 0 3.2 100 graze scale 0.8 coat 6A5A4A
+
+shape WL_TAPIRS
+    cyl 1.5 0 0 2.6 2.6 0.04 12 5A6A4A water
+    animal tapir 0 0 -1 40 drink scale 1.35 coat 3A3430
+    animal tapir -1 0 2 100 stand scale 1.2 coat 3A3430
+    animal tapir 0.2 0 3.6 70 walk scale 0.65 coat 6A4A30
+    repeat 5 0 0 1.4
+    blob -3 0.6 -3 0.8 0.8 0.9 2E6A2E 0.4
+
+shape WL_SEALIONS
+    blob 0 0 0 3 0.9 6 6A625A 0.35
+    blob -1.2 0.5 -1.5 1.6 0.9 2 726A62 0.4
+    animal sealion -1.1 1.3 -1.5 60 sit scale 1.3 coat 5A4030
+    animal sealion 1 0.7 -3.2 100 lie scale 1.2 coat 6A4A38
+    animal sealion 0.8 0.8 1 40 sit scale 1.2 coat 5A4030
+    animal sealion 0.5 0.75 3.2 130 lie scale 1.15 coat 6A4A38
+    animal gull -0.5 0.85 4.4 90 stand scale 1.2 coat F2F2F2
+
+shape WL_CONDORS_ROCK
+    blob -1 0.9 0 1.8 2 2.6 8A8078 0.45
+    blob -1.4 2.6 -0.8 1 1.4 1.1 7A726A 0.4
+    animal condor -1.4 3.85 -0.8 70 perch scale 1.5
+    animal condor -0.6 2.65 1.2 120 perch scale 1.4
+    animal condor 0.5 6.5 3 40 fly scale 1.7
+
+shape WL_MACAW_CLAY
+    # Macaws at the clay of a red river bank.
+    tbox -2 0 0 1.4 4.5 -2.3 4.6 0 0.7 3.8 B8603A
+    box -1.1 1.5 -1.5 0.5 0.06 1.6 A85030
+    box -1.3 2.8 1.3 0.5 0.06 1.6 A85030
+    blob -2.3 4.8 -2 1 0.8 1.6 3E7A2E 0.4
+    blob -2.5 4.9 1.6 1.1 0.9 1.8 4A8A32 0.4
+    animal bluemacaw -0.7 1.56 -2.4 60 perch scale 1.5
+    animal cockatoo -0.7 1.56 -1 120 perch scale 1.5 coat D82A1E
+    animal greenmacaw -0.9 2.86 0.6 70 perch scale 1.5
+    animal cockatoo -0.9 2.86 2.2 100 perch scale 1.5 coat D82A1E
+    animal bluemacaw 0 3.6 3 30 fly scale 1.6
+
+# ---------------------------------------------------------------- Asia
+
+shape WL_TIGER_WATER
+    cyl 1.5 0 0 3 3 0.04 12 4A6A62 water
+    animal tiger -0.5 0 -0.5 50 drink scale 1.25
+    animal tiger -1.8 0 3 110 lie scale 1.15
+    spire -2.68 0 -4.72 0.13 1.57 3 B8A860
+    spire -2.46 0 -4.56 0.13 1.17 3 B8A860
+    spire -2.82 0 -4.92 0.13 1.33 3 B8A860
+    spire -3.11 0 -3.52 0.13 1.35 3 A89848
+    spire -2.89 0 -3.36 0.13 1.02 3 A89848
+    spire -3.25 0 -3.72 0.13 1.15 3 A89848
+    spire -2.75 0 -2.16 0.13 1.11 3 B8A860
+    spire -2.53 0 -2.00 0.13 0.84 3 B8A860
+    spire -2.89 0 -2.36 0.13 0.95 3 B8A860
+    spire -2.70 0 -1.41 0.13 1.34 3 A89848
+    spire -2.48 0 -1.25 0.13 1.01 3 A89848
+    spire -2.84 0 -1.61 0.13 1.14 3 A89848
+    spire -3.70 0 0.16 0.13 1.35 3 B8A860
+    spire -3.48 0 0.32 0.13 1.01 3 B8A860
+    spire -3.84 0 -0.04 0.13 1.15 3 B8A860
+    spire -3.43 0 1.26 0.13 1.69 3 A89848
+    spire -3.21 0 1.42 0.13 1.27 3 A89848
+    spire -3.57 0 1.06 0.13 1.43 3 A89848
+    spire -3.66 0 2.49 0.13 1.07 3 B8A860
+    spire -3.44 0 2.65 0.13 0.80 3 B8A860
+    spire -3.80 0 2.29 0.13 0.91 3 B8A860
+    spire -2.57 0 3.40 0.13 1.31 3 A89848
+    spire -2.35 0 3.56 0.13 0.98 3 A89848
+    spire -2.71 0 3.20 0.13 1.11 3 A89848
+    spire -3.19 0 4.33 0.13 1.07 3 B8A860
+    spire -2.97 0 4.49 0.13 0.80 3 B8A860
+    spire -3.33 0 4.13 0.13 0.91 3 B8A860
+
+shape WL_ELEPHANT_GRASS
+    spire -3.16 0 -5.73 0.13 1.02 3 B0A858
+    spire -2.94 0 -5.57 0.13 0.76 3 B0A858
+    spire -3.30 0 -5.93 0.13 0.86 3 B0A858
+    spire -3.30 0 -4.81 0.13 1.44 3 98A050
+    spire -3.08 0 -4.65 0.13 1.08 3 98A050
+    spire -3.44 0 -5.01 0.13 1.23 3 98A050
+    spire -3.93 0 -3.02 0.13 1.36 3 B0A858
+    spire -3.71 0 -2.86 0.13 1.02 3 B0A858
+    spire -4.07 0 -3.22 0.13 1.16 3 B0A858
+    spire -3.60 0 -1.62 0.13 1.08 3 98A050
+    spire -3.38 0 -1.46 0.13 0.81 3 98A050
+    spire -3.74 0 -1.82 0.13 0.92 3 98A050
+    spire -3.83 0 -0.29 0.13 1.44 3 B0A858
+    spire -3.61 0 -0.13 0.13 1.08 3 B0A858
+    spire -3.97 0 -0.49 0.13 1.22 3 B0A858
+    spire -3.16 0 1.48 0.13 1.32 3 98A050
+    spire -2.94 0 1.64 0.13 0.99 3 98A050
+    spire -3.30 0 1.28 0.13 1.12 3 98A050
+    spire -3.98 0 2.59 0.13 1.00 3 B0A858
+    spire -3.76 0 2.75 0.13 0.75 3 B0A858
+    spire -4.12 0 2.39 0.13 0.85 3 B0A858
+    spire -3.74 0 3.78 0.13 1.18 3 98A050
+    spire -3.52 0 3.94 0.13 0.89 3 98A050
+    spire -3.88 0 3.58 0.13 1.00 3 98A050
+    spire -3.23 0 5.43 0.13 1.31 3 B0A858
+    spire -3.01 0 5.59 0.13 0.98 3 B0A858
+    spire -3.37 0 5.23 0.13 1.11 3 B0A858
+    animal elephant -0.5 0 -3 75 graze scale 1.0 coat 6A625C
+    animal elephant 0.5 0 2 110 stand scale 0.95 coat 6A625C
+    animal egret 2.5 0 -0.5 40 stand scale 1.25
+    animal egret 2.2 0 4.4 -50 graze scale 1.25
+    animal egret 0.5 2.82 2 100 stand scale 1.0
+
+shape WL_INDIAN_RHINO
+    cyl 2 0 0 2.6 2.6 0.04 12 5A6A52 water
+    animal rhino -0.5 0 -1 70 graze scale 1.2 coat 7A7470
+    animal rhino -1.5 0 3.5 120 stand scale 0.9 coat 7A7470
+    animal egret 2 0 -2.5 30 graze scale 1.2
+    spire -3.55 0 -5.16 0.13 1.39 3 B8A860
+    spire -3.33 0 -5.00 0.13 1.04 3 B8A860
+    spire -3.69 0 -5.36 0.13 1.18 3 B8A860
+    spire -3.45 0 -3.69 0.13 1.17 3 98A050
+    spire -3.23 0 -3.53 0.13 0.88 3 98A050
+    spire -3.59 0 -3.89 0.13 0.99 3 98A050
+    spire -3.20 0 -2.79 0.13 1.31 3 B8A860
+    spire -2.98 0 -2.63 0.13 0.98 3 B8A860
+    spire -3.34 0 -2.99 0.13 1.11 3 B8A860
+    spire -3.01 0 -1.41 0.13 1.46 3 98A050
+    spire -2.79 0 -1.25 0.13 1.09 3 98A050
+    spire -3.15 0 -1.61 0.13 1.24 3 98A050
+    spire -3.63 0 0.20 0.13 1.58 3 B8A860
+    spire -3.41 0 0.36 0.13 1.19 3 B8A860
+    spire -3.77 0 0.00 0.13 1.34 3 B8A860
+    spire -3.44 0 1.04 0.13 1.74 3 98A050
+    spire -3.22 0 1.20 0.13 1.31 3 98A050
+    spire -3.58 0 0.84 0.13 1.48 3 98A050
+    spire -3.31 0 2.51 0.13 1.60 3 B8A860
+    spire -3.09 0 2.67 0.13 1.20 3 B8A860
+    spire -3.45 0 2.31 0.13 1.36 3 B8A860
+    spire -3.29 0 3.49 0.13 1.55 3 98A050
+    spire -3.07 0 3.65 0.13 1.16 3 98A050
+    spire -3.43 0 3.29 0.13 1.31 3 98A050
+    spire -4.16 0 4.88 0.13 1.74 3 B8A860
+    spire -3.94 0 5.04 0.13 1.31 3 B8A860
+    spire -4.30 0 4.68 0.13 1.48 3 B8A860
+
+shape WL_GAUR
+    animal gaur 0 0 -3 70 graze scale 1.15 coat 2A201A
+    animal gaur -1 0 1 110 stand scale 1.2 coat 2A201A
+    animal gaur 1 0 4 80 walk scale 0.95 coat 4A3022
+
+shape WL_DEER_LANGURS
+    tube -2.5 0 0 -2.5 3.4 0 0.35 6 6A5A48
+    tube -2.5 2.6 0 -0.8 3.6 1.8 0.16 4 6A5A48
+    blob -2.6 5 0 3.2 1.8 3.4 4A7A32 0.35
+    animal langur -0.85 3.7 1.75 60 sit scale 1.3
+    animal langur -2 0 2.8 40 sit scale 1.3
+    animal sikastag 0 0 -2.5 60 stand scale 1.15 coat 9A5A32
+    animal sika 1.5 0 0.5 110 graze scale 1.15 coat A8683A
+    animal sika 0.5 0 4.5 -70 stand scale 1.1 coat A8683A
+
+shape WL_ORANGUTANS
+    tube -1 0 -2.4 -1 6 -2.4 0.3 6 6A5A48
+    tube -1 0 2.4 -1 6 2.4 0.3 6 6A5A48
+    tube -1 3 -2.4 -0.6 3.2 2.4 0.14 5 5A4A38
+    blob -1.3 6.6 -2.4 2 1.4 2 2E6A2E 0.4
+    blob -1.3 6.6 2.4 2 1.4 2 3A7A32 0.4
+    animal orangutan -0.6 3.3 -0.6 90 sit scale 1.2 coat B85A22
+    animal orangutan -0.7 3.3 0.7 60 sit scale 0.65 coat C86A2A
+    animal orangutan 1.2 0 1 70 sit scale 1.15 coat A84A1E
+
+shape WL_YAKS
+    animal yak 0 0 -3.5 60 graze scale 1.2
+    animal yak -1.5 0 0.5 110 stand scale 1.25 coat 3A2E26
+    animal yak 1 0 3.5 80 walk scale 1.15
+    animal yak 1.6 0 5.6 100 stand scale 0.6 coat 4A3A30
+
+shape WL_PANDAS
+    # Bamboo behind, the animals in front of it.
+    tube -2.64 0 -4.50 -2.40 4.22 -4.71 0.08 4 7A9A3A
+    blob -2.44 4.12 -4.50 0.65 0.55 0.75 4A7A2A 0.4
+    blob -2.29 2.32 -4.20 0.5 0.3 0.6 5A8A32 0.4
+    tube -2.62 0 -3.50 -2.29 4.23 -3.39 0.08 4 8AA848
+    blob -2.42 4.13 -3.50 0.65 0.55 0.75 5A8A32 0.4
+    tube -2.77 0 -2.50 -2.83 5.80 -2.60 0.08 4 7A9A3A
+    blob -2.57 5.70 -2.50 0.65 0.55 0.75 4A7A2A 0.4
+    tube -2.95 0 -1.50 -2.99 4.65 -1.66 0.08 4 8AA848
+    blob -2.75 4.55 -1.50 0.65 0.55 0.75 5A8A32 0.4
+    blob -2.60 2.56 -1.20 0.5 0.3 0.6 5A8A32 0.4
+    tube -2.77 0 -0.50 -2.49 5.60 -0.67 0.08 4 7A9A3A
+    blob -2.57 5.50 -0.50 0.65 0.55 0.75 4A7A2A 0.4
+    tube -2.69 0 0.50 -2.75 5.02 0.47 0.08 4 8AA848
+    blob -2.49 4.92 0.50 0.65 0.55 0.75 5A8A32 0.4
+    tube -3.30 0 1.50 -3.16 4.33 1.42 0.08 4 7A9A3A
+    blob -3.10 4.23 1.50 0.65 0.55 0.75 4A7A2A 0.4
+    blob -2.95 2.38 1.80 0.5 0.3 0.6 5A8A32 0.4
+    tube -3.12 0 2.50 -2.93 5.69 2.44 0.08 4 8AA848
+    blob -2.92 5.59 2.50 0.65 0.55 0.75 5A8A32 0.4
+    tube -2.76 0 3.50 -2.67 5.79 3.77 0.08 4 7A9A3A
+    blob -2.56 5.69 3.50 0.65 0.55 0.75 4A7A2A 0.4
+    tube -3.78 0 4.50 -3.87 4.42 4.76 0.08 4 8AA848
+    blob -3.58 4.32 4.50 0.65 0.55 0.75 5A8A32 0.4
+    blob -3.43 2.43 4.80 0.5 0.3 0.6 5A8A32 0.4
+    blob 0 0.2 2.8 1 0.6 1 8A8A82 0.4
+    animal panda 0 0 -1.5 30 sit scale 1.35
+    animal panda 0.6 0 0.8 100 walk scale 1.2
+    animal panda 0 0.75 2.8 60 sit scale 0.65
+
+shape WL_DRAGONS
+    # Monitor lizards on the warm stones.
+    blob -1 0.1 2 1.6 0.6 2 9A8A72 0.4
+    animal monitor 1 0 -2.5 60 walk scale 1.5 coat 6A6250
+    animal monitor -1 0.65 2 120 lie scale 1.3 coat 5A5244
+    animal monitor 1.5 0 4 -100 stand scale 1.2 coat 6A6250
+
+# ---------------------------------------------------------------- Oceania and the north
+
+shape WL_KANGAROOS
+    tube -3 0 0 -2.8 3 0 0.28 6 8A7A68
+    blob -2.8 3.9 0 2.6 1.1 3 7A8A52 0.35
+    animal kangaroo -1.5 0 -1.5 60 lie scale 1.3
+    animal kangaroo -0.5 0 1.5 120 sit scale 1.3
+    animal kangaroo 1.5 0 -3 80 stand scale 1.35
+    animal kangaroo 1.8 0 3.5 -60 graze scale 1.2
+    animal kangaroo 2.2 0 4.8 -40 stand scale 0.6
+
+shape WL_EMUS
+    animal emu 0 0 -3 80 walk scale 1.3 coat 6A5A48
+    animal emu -1 0 0 100 graze scale 1.25 coat 7A6A58
+    animal emu 1 0 2.5 70 stand scale 1.3 coat 6A5A48
+    animal emu 1.8 0 3.8 90 walk scale 0.45 coat B8A078
+
+shape WL_REINDEER
+    animal reindeer 0 0 -4 70 stand scale 1.25
+    animal reindeer -1.5 0 -0.5 100 graze scale 1.2
+    animal reindeer 1 0 2 80 walk scale 1.2
+    animal reindeer -1 0 4.5 -70 lie scale 1.15
+    animal reindeer 1.5 0 5.5 110 stand scale 0.7
+
+shape WL_MUSKOXEN
+    animal muskox 0 0 -3 60 stand scale 1.2 coat 3A2E26
+    animal muskox -1 0 0.5 110 graze scale 1.15 coat 3A2E26
+    animal muskox 1 0 3 80 stand scale 1.1 coat 4A3A2E
+    animal muskox 2 0 4.6 90 stand scale 0.6 coat 4A3A2E
+
+shape WL_SEALS_ICE
+    blob 0 0 0 3.6 0.35 6 E4F0F6 0.2
+    blob -1.5 0.3 -3 1.2 0.8 1.6 D4E8F2 0.45
+    animal seal 0.6 0.3 -2 70 lie scale 1.4 coat 8A8A88
+    animal seal -0.4 0.3 1 130 lie scale 1.3 coat 6A6460
+    animal seal 1.2 0.3 2.8 40 lie scale 0.75 coat F0F0E8
+
+shape WL_GOATS
+    blob -1.5 0.2 0 2 1.4 3 9A968E 0.45
+    animal mountaingoat -1.5 1.25 -0.5 60 stand scale 1.15 coat F2F2EE
+    animal mountaingoat -1.3 1.15 1.0 120 lie scale 1.0 coat F2F2EE
+    animal mountaingoat 1.6 0 0.5 70 graze scale 1.15 coat F2F2EE
+    animal mountaingoat 1.8 0 2.4 90 stand scale 0.6 coat F2F2EE
+
+shape WL_GNU_HERD
+    animal wildebeest -1 0 -6 70 graze scale 1.15
+    animal wildebeest 1.2 0 -3.6 100 walk scale 1.1
+    animal wildebeest -1.8 0 -1 85 walk scale 1.15
+    animal wildebeest 0.6 0 1.4 60 stand scale 1.1
+    animal wildebeest 2 0 3.8 110 graze scale 0.7 tris 180
+    animal wildebeest -0.8 0 5.6 95 walk scale 1.15
+
+shape WL_IMPALAS
+    animal impala 0 0 -5 60 graze scale 1.3 coat A8683A
+    animal impala 1.6 0 -2.4 110 stand scale 1.3 coat A8683A
+    animal impala -1.4 0 -0.8 80 graze scale 1.25 coat A8683A
+    animal impala 0.8 0 1.8 -70 walk scale 1.3 coat A8683A
+    animal impala -1 0 4.2 100 stand scale 1.2 coat A8683A
+
+shape WL_SPRINGBOK
+    # One of them leaps straight up, as springbok do.
+    animal springbok 0 0 -4.6 70 graze scale 1.4 coat C8885A
+    animal springbok 1.5 0.9 -2 90 run scale 1.35 coat C8885A
+    animal springbok -1.2 0 0 110 stand scale 1.4 coat C8885A
+    animal springbok 1 0 2.4 60 walk scale 1.35 coat C8885A
+    animal springbok -0.6 0 4.8 -80 graze scale 1.3 coat C8885A
+
+shape WL_WATER_BUFFALO
+    cyl 0.5 0 0 3.6 3.6 0.05 14 6A5A42 water
+    animal buffalo 0 0 -2 60 stand scale 1.2 coat 5A5450
+    animal buffalo -0.5 -0.55 1.2 110 lie scale 1.2 coat 5A5450
+    animal buffalo -2.5 0 4.2 80 graze scale 1.15 coat 4A4642
+    animal egret 0 1.75 -2.1 90 stand scale 1.0
+
+shape WL_CROCODILES
+    cyl 1.5 0 0 4 4 0.04 14 4A6A52 water
+    cyl -1.4 0 -0.6 2.8 2.8 0.12 12 C8B07A
+    blob -3.2 0.2 2.6 0.9 0.6 1.1 8A8070 0.4
+    animal crocodile -1.2 0.12 -1.6 40 lie scale 1.15 coat 56663A
+    animal crocodile -1.8 0.12 1 130 lie scale 1.0 coat 6A6A40
+    animal crocodile 2.8 0.04 1.5 70 swim scale 1.05 coat 4A5A34
+    animal egret -2.8 0.12 -2.8 40 stand scale 1.3
+
+shape WL_CAIMANS
+    cyl 1.5 0 0 3.6 3.6 0.04 14 3A5A4A water
+    cyl -1.2 0 0.5 2.6 2.6 0.12 12 9A8058
+    animal caiman -1 0.12 -0.6 50 lie scale 1.0 coat 3A4430
+    animal caiman -2 0.12 1.6 120 lie scale 0.85 coat 4A4A38
+    animal caiman 2.6 0.04 -1.2 110 swim scale 0.9 coat 3A4430
+    animal capybara -2.6 0.12 -1.8 30 sit scale 1.2 coat 8A6A48
+
+shape WL_JAGUAR_LOG
+    cyl 2.2 0 0 2.8 2.8 0.04 12 3A5A4A water
+    tube -1 0.45 -3 -0.6 0.55 3 0.5 8 6A5040
+    blob -1 0.5 -3.4 0.5 0.8 0.5 4A3424 0.6
+    animal jaguar -0.75 1.0 0.3 70 lie scale 1.4
+    repeat 5 0 0 1.6
+    blob -3.2 0.7 -3.4 0.9 1 0.9 2E6A2E 0.4
+
+shape WL_MEERKATS
+    dome 0 0 -1.6 1.1 0.45 B89870
+    dome -0.6 0 1.4 1.4 0.55 B89870
+    dome 0.8 0 3.4 0.8 0.35 A88A60
+    animal meerkat 0 0.4 -1.7 60 rear scale 1.9 coat C8A878
+    animal meerkat 0.4 0.3 -1 100 rear scale 1.8 coat C8A878
+    animal meerkat -0.6 0.5 1.2 80 rear scale 1.9 coat C8A878
+    animal meerkat -0.2 0.4 1.9 40 rear scale 1.3 coat D8B888
+    animal meerkat 1.6 0 0.3 -60 walk scale 1.7 coat C8A878
+
+shape WL_PRAIRIE_DOGS
+    dome 0 0 -3.5 1.0 0.5 A08A68
+    dome -1 0 -0.5 1.1 0.55 A08A68
+    dome 0.4 0 2.8 0.9 0.45 A08A68
+    animal prairiedog 0 0.42 -3.5 60 rear scale 1.8 coat B8905A tris 150
+    animal prairiedog 1.5 0 -2.4 100 stand scale 1.7 coat B8905A tris 150
+    animal prairiedog -1 0.48 -0.5 90 rear scale 1.8 coat B8905A tris 150
+    animal prairiedog 0.9 0 0.6 -50 walk scale 1.7 coat B8905A tris 150
+    animal prairiedog 0.4 0.38 2.8 40 rear scale 1.8 coat B8905A tris 150
+    animal prairiedog 1.4 0 4 120 graze scale 1.6 coat B8905A tris 150
+
+# ---------------------------------------------------------------- places of the animals
+
+shape WL_WATERHOLE
+    cyl 0 0 0 4 4 0.05 14 7A8A7A water
+    cyl 0 0 0 5.4 5.4 0.03 14 B89A6A
+    blob -3.6 0.15 -3 0.8 0.5 1.1 9A8A72 0.4
+    animal zebra -1 0 -4 20 drink scale 1.15
+    animal impala -3 0 1 80 drink scale 1.25
+    animal impala -2 0 3.6 130 drink scale 1.2
+    animal impala 1 0 6 -100 stand scale 1.2
+    animal egret 1.5 0.02 -0.5 60 stand scale 1.3
+
+shape WL_MINERAL_SPRING
+    # A warm spring with its crust of white and ochre.
+    cyl 0 0 0 3.4 3.4 0.04 14 D8C8A0
+    cyl 0 0 0 2.6 2.6 0.07 14 C88A3A
+    cyl 0 0 0 1.8 1.8 0.1 14 3AA8B0 water
+    blob -2.6 0.1 -1.5 0.7 0.5 0.9 D8D0C0 0.4
+    blob 0.6 0.1 1.6 0.5 0.4 0.6 E8E0D0 0.4
+    blob -1.2 0.1 1.9 0.4 0.3 0.5 C8B8A0 0.4
+    animal deer 2.2 0 -3 -30 drink scale 1.25 coat 9A6A42
+    animal deer 0 0 4 150 stand scale 1.25 coat 9A6A42
+
+shape WL_TERMITE_CITY
+    cyl 0 0 0 1.3 0.4 2.6 8 B8784A
+    spire 0 2.4 0 0.45 1.4 6 B8784A
+    cyl -1.5 0 3 0.9 0.25 1.7 7 A86A42
+    spire 0.8 0 -2.6 0.8 2.6 7 A86A42
+    spire -1.8 0 -4.5 0.6 1.6 6 B8784A
+    spire 1 0 4.8 0.5 1.2 6 A86A42
+    blob 0 0.1 0.4 1.8 0.4 1.9 A87448 0.4
+    blob 0.3 0.05 -3 1.2 0.3 1.4 A87448 0.4
+    animal meerkat 1.8 0 0.5 70 rear scale 1.4 coat C8A878
+    animal meerkat 2 0 1.4 40 rear scale 1.3 coat C8A878
+
+shape WL_FALLEN_GIANT
+    # A great tree down on its side, roots in the air, mossed over.
+    tube -0.5 1 -6 -0.5 0.8 6 1.1 9 6A4A32
+    blob -0.5 1.2 -6.4 0.8 1.8 0.6 4A3424 0.6
+    blob -0.3 1.75 -2 0.9 0.35 2 4A7A2E 0.4 plain
+    blob -0.3 1.65 3 0.9 0.3 1.5 5A8A32 0.4 plain
+    tube -0.5 1.2 4 -1.6 2.6 5.5 0.2 4 5A3E2A
+    animal squirrel -0.3 1.95 0.5 60 sit scale 1.6
+    animal deer 2.2 0 1 110 graze scale 1.2 coat 8A5A38
+
+shape WL_NEST_TREE
+    tube -1 0 0 -1 5 0 0.35 6 8A7A68
+    tube -1 4 0 0.2 6.4 2 0.14 4 8A7A68
+    tube -1 4 0 -1.6 6.8 -2 0.14 4 8A7A68
+    tube -1 5 0 -0.8 7.4 0.3 0.14 4 8A7A68
+    cyl 0.2 6.3 2 0.5 0.75 0.35 8 7A5A38
+    cyl -1.6 6.7 -2 0.5 0.75 0.35 8 7A5A38
+    cyl -0.8 7.3 0.3 0.45 0.65 0.3 8 7A5A38
+    animal stork 0.2 6.65 2 60 stand scale 1.2
+    animal stork -1.6 7.05 -2 110 stand scale 1.2
+    animal stork -0.8 7.6 0.3 90 sit scale 1.0
+    animal stork 1.5 0 -2.5 40 graze scale 1.25
+
+shape WL_RANGER_HUT_AFRICA
+    cyl -1 0 0 2.2 2.2 2.4 12 C8A070
+    spire -1 2.4 0 3 1.8 12 A8884A
+    box 1.15 0.95 0 0.06 0.95 0.5 4A3424
+    windows -0.4 1.1 2.21 -1.2 0 1.2 0.7
+    cyl 2 0 3 0.07 0.05 4.5 5 D8D8D8
+    box 2 4.05 3.6 0.03 0.35 0.55 2A7A4A
+    text 2.1 2.15 0 0.28 F4ECD8 RANGER POST
+    tyre 1.6 0 -2.8 0.55 0.3
+
+shape WL_RANGER_HUT_AMERICA
+    box -1.5 1.3 0 1.8 1.3 2.8 7A5030
+    gable -1.5 2.6 0 1.8 2.8 1.2 0.5 3A5A42 8A6040
+    box 1.2 0.12 0 0.9 0.12 2.8 6A4A30
+    tube 2 0 -2.5 2 2.4 -2.5 0.09 5 5A3A24
+    tube 2 0 2.5 2 2.4 2.5 0.09 5 5A3A24
+    box 1.15 2.45 0 1 0.06 2.9 3A5A42
+    box 0.33 0.95 0 0.05 0.95 0.5 3A2618
+    casements 0.32 1 -2.4 0 1 1.4 1 1 1 0.7 0.8 E8E0D0
+    casements 0.32 1 1 0 1 1.4 1 1 1 0.7 0.8 E8E0D0
+    text 2.2 2.75 0 0.3 F4ECD8 RANGER STATION
+
+shape WL_RANGER_HUT_ASIA
+    repeat 3 0 0 2.4
+    tube -0.2 0 -2.4 -0.2 1.2 -2.4 0.11 5 5A3A24
+    repeat 3 0 0 2.4
+    tube -2.8 0 -2.4 -2.8 1.2 -2.4 0.11 5 5A3A24
+    box -1.5 1.3 0 1.6 0.1 2.8 7A5030
+    box -1.9 2.4 0 1.1 1 2.4 A87A48
+    hip -1.6 3.4 0 1.8 3 1.4 0.3 6A5A38
+    railing 0.1 1.4 -2.8 0 1 5.6 0.8 5A3A24
+    box -0.78 2.2 0 0.03 0.8 0.45 4A2E1A
+    text 0.2 1.1 0 0.28 F4ECD8 RANGER POST

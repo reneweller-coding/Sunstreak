@@ -489,12 +489,20 @@ place MAASAI_MARA | MAASAI MARA | KENYA | GOLDEN | NAROK
     bends 0.3 0.3 0.2
     road A8703E A8703E
     p ACACIA 0.06 6 200
-    p ZEBRA 0.02 20 150
-    p GIRAFFE 0.008 20 150
-    p ELEPHANT 0.006 30 150
+    p ZEBRA 0.0067 25 150
+    p GIRAFFE 0.0027 25 150
+    p ELEPHANT 0.002 30 150
     p RONDAVEL 0.004 20 100
     c B8865A 6A5A40
     p BALLOON 0.003 80 300
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_ZEBRA_GNU 0.014 10 30 1.1 1.3
+    scatter WL_LION_THORN 0.01 11 35 1.1 1.3
+    scatter WL_ELEPHANT_FAMILY 0.01 13 40 1.1 1.3
+    scatter WL_GIRAFFE_ACACIA 0.008 14 30 1.1 1.3
+    scatter WL_HIPPOS 0.007 14 35 1.1 1.3
+    scatter WL_CHEETAH_MOUND 0.007 13 40 1.1 1.3
+    scatter WL_OSTRICH_CHICKS 0.006 10 30 1.1 1.3
 
 place CHIANG_RAI | CHIANG RAI | THAILAND | MORNING | CHIANG RAI
     town
