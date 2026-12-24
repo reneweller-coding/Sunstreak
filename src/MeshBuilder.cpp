@@ -8,6 +8,8 @@
 #include "MathUtil.h"
 #include "Rng.h"
 
+#include <rlgl.h>
+
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -527,7 +529,6 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
         afar.m_shade = m_shade;
         afar.append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
     }
-    m_pos.reserve( m_pos.size() + n * 3 );
     const int rooms = static_cast<int>( std::fmod( std::abs( pos.x * 7.3f + pos.z * 3.1f ), 64.0f ) );
     for ( size_t i = 0; i < n; ++i )
     {
@@ -719,6 +720,74 @@ void MeshBuilder::clear()
     m_afar.reset();
 }
 
+namespace
+{
+
+/** @brief Where each of the vertex buffers goes: raylib's attribute places, as UploadMesh uses them. */
+struct StreamLayout
+{
+    int  m_place;        ///< the attribute's place in the shader
+    int  m_components;   ///< values per vertex
+    int  m_type;         ///< RL_FLOAT or RL_UNSIGNED_BYTE
+    bool m_normalized;   ///< bytes read as 0..1
+};
+
+/** @brief The five buffers in the order of MeshBuilder::fill(). */
+constexpr StreamLayout Layout[MeshBuilder::Streams] = {
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_POSITION, 3, RL_FLOAT, false },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD, 2, RL_FLOAT, false },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_NORMAL, 3, RL_FLOAT, false },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_COLOR, 4, RL_UNSIGNED_BYTE, true },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD2, 2, RL_FLOAT, false },
+};
+
+constexpr int VertexBufferSlots = 9;   ///< at least raylib's MAX_MESH_VERTEX_BUFFERS: UnloadMesh walks that many
+
+}   // namespace
+
+size_t MeshBuilder::streamBytes( size_t stream ) const
+{
+    const size_t perVertex = static_cast<size_t>( Layout[stream].m_components ) *
+                             ( Layout[stream].m_type == RL_FLOAT ? sizeof( float ) : 1 );
+    return vertexCount() * perVertex;
+}
+
+Mesh MeshBuilder::reserve() const
+{
+    Mesh      mesh = { 0 };
+    const int n = static_cast<int>( vertexCount() );
+    if ( n == 0 ) return mesh;
+    mesh.vertexCount = n;
+    mesh.triangleCount = n / 3;
+    mesh.vboId = static_cast<unsigned *>( MemAlloc( VertexBufferSlots * sizeof( unsigned ) ) );
+    mesh.vaoId = rlLoadVertexArray();
+    rlEnableVertexArray( mesh.vaoId );
+    for ( size_t k = 0; k < Streams; ++k )
+    {
+        const StreamLayout &l = Layout[k];
+        mesh.vboId[l.m_place] = rlLoadVertexBuffer( nullptr, static_cast<int>( streamBytes( k ) ), false );
+        rlSetVertexAttribute( static_cast<unsigned>( l.m_place ), l.m_components, l.m_type, l.m_normalized, 0, 0 );
+        rlEnableVertexAttribute( static_cast<unsigned>( l.m_place ) );
+    }
+    rlDisableVertexArray();
+    rlDisableVertexBuffer();
+    return mesh;
+}
+
+void MeshBuilder::fill( const Mesh &mesh, size_t stream, size_t offset, size_t bytes ) const
+{
+    const void *data[Streams] = { m_pos.data(), m_uv.data(), m_nrm.data(), m_col.data(), m_uv2.data() };
+    rlUpdateVertexBuffer( mesh.vboId[Layout[stream].m_place], static_cast<const char *>( data[stream] ) + offset,
+                          static_cast<int>( bytes ), static_cast<int>( offset ) );
+}
+
+Bounds MeshBuilder::bounds() const
+{
+    Bounds b;
+    for ( size_t i = 0; i + 2 < m_pos.size(); i += 3 ) b.add( m_pos[i], m_pos[i + 1], m_pos[i + 2] );
+    return b;
+}
+
 Vector3 MeshBuilder::extent() const
 {
     Vector3 e = { 0, 0, 0 };
@@ -745,29 +814,106 @@ bool MeshBuilder::baseBox( float below, Vector3 &lo, Vector3 &hi ) const
     return any;
 }
 
+bool triangleBlocks( const float *p, float x, float z, float radius, float y0, float y1 )
+{
+    if ( std::max( { p[1], p[4], p[7] } ) < y0 || std::min( { p[1], p[4], p[7] } ) > y1 ) return false;
+    // The distance from the point to the triangle's shadow on the ground: inside it, or near one of its edges.
+    const float px[3] = { p[0], p[3], p[6] }, pz[3] = { p[2], p[5], p[8] };
+    bool        neg = false, pos = false;
+    float       nearest = 1e9f;
+    for ( int k = 0; k < 3; ++k )
+    {
+        const int   n = ( k + 1 ) % 3;
+        const float ex = px[n] - px[k], ez = pz[n] - pz[k];
+        const float cross = ex * ( z - pz[k] ) - ez * ( x - px[k] );
+        ( cross < 0.0f ? neg : pos ) = true;
+        const float len2 = ex * ex + ez * ez;
+        const float u = len2 > 1e-9f ? clampf( ( ( x - px[k] ) * ex + ( z - pz[k] ) * ez ) / len2, 0.0f, 1.0f ) : 0.0f;
+        const float dx = x - ( px[k] + ex * u ), dz = z - ( pz[k] + ez * u );
+        nearest = std::min( nearest, dx * dx + dz * dz );
+    }
+    return neg != pos || nearest < radius * radius;
+}
+
 bool MeshBuilder::blocked( float x, float z, float radius, float y0, float y1 ) const
 {
     for ( size_t t = 0; t < triangleCount(); ++t )
+        if ( triangleBlocks( &m_pos[t * 9], x, z, radius, y0, y1 ) ) return true;
+    return false;
+}
+
+namespace
+{
+
+constexpr float GridSquare = 6.0f;   ///< the side of a BlockGrid's squares (m)
+constexpr int   GridMax = 512;       ///< squares along one axis at most
+constexpr int   GridWide = 64;       ///< a triangle over more squares than this is asked every time instead
+
+}   // namespace
+
+void BlockGrid::span( float lo, float hi, float from, int n, int &a, int &b )
+{
+    a = std::clamp( static_cast<int>( std::floor( ( lo - from ) / GridSquare ) ), 0, n - 1 );
+    b = std::clamp( static_cast<int>( std::floor( ( hi - from ) / GridSquare ) ), 0, n - 1 );
+}
+
+BlockGrid::BlockGrid( const MeshBuilder &mesh ) : m_mesh( mesh )
+{
+    const size_t count = mesh.triangleCount();
+    if ( !count ) return;
+    const Bounds box = mesh.bounds();
+    m_x0 = box.m_min.x;
+    m_z0 = box.m_min.z;
+    m_nx = std::clamp( static_cast<int>( ( box.m_max.x - m_x0 ) / GridSquare ) + 1, 1, GridMax );
+    m_nz = std::clamp( static_cast<int>( ( box.m_max.z - m_z0 ) / GridSquare ) + 1, 1, GridMax );
+    const float *pos = mesh.positions().data();
+    auto         squares = [&]( size_t t, int &ax, int &bx, int &az, int &bz )
     {
-        const float *p = &m_pos[t * 9];
-        if ( std::max( { p[1], p[4], p[7] } ) < y0 || std::min( { p[1], p[4], p[7] } ) > y1 ) continue;
-        // The distance from the point to the triangle's shadow on the ground: inside it, or near one of its edges.
-        const float px[3] = { p[0], p[3], p[6] }, pz[3] = { p[2], p[5], p[8] };
-        bool        neg = false, pos = false;
-        float       nearest = 1e9f;
-        for ( int k = 0; k < 3; ++k )
+        const float *p = &pos[t * 9];
+        span( std::min( { p[0], p[3], p[6] } ), std::max( { p[0], p[3], p[6] } ), m_x0, m_nx, ax, bx );
+        span( std::min( { p[2], p[5], p[8] } ), std::max( { p[2], p[5], p[8] } ), m_z0, m_nz, az, bz );
+        return ( bx - ax + 1 ) * ( bz - az + 1 ) <= GridWide;
+    };
+    // Count, then fill: one list for all squares.
+    m_start.assign( static_cast<size_t>( m_nx ) * static_cast<size_t>( m_nz ) + 1, 0 );
+    int ax, bx, az, bz;
+    for ( size_t t = 0; t < count; ++t )
+    {
+        if ( !squares( t, ax, bx, az, bz ) )
         {
-            const int   n = ( k + 1 ) % 3;
-            const float ex = px[n] - px[k], ez = pz[n] - pz[k];
-            const float cross = ex * ( z - pz[k] ) - ez * ( x - px[k] );
-            ( cross < 0.0f ? neg : pos ) = true;
-            const float len2 = ex * ex + ez * ez;
-            const float u = len2 > 1e-9f ? clampf( ( ( x - px[k] ) * ex + ( z - pz[k] ) * ez ) / len2, 0.0f, 1.0f ) : 0.0f;
-            const float dx = x - ( px[k] + ex * u ), dz = z - ( pz[k] + ez * u );
-            nearest = std::min( nearest, dx * dx + dz * dz );
+            m_wide.push_back( static_cast<uint32_t>( t ) );
+            continue;
         }
-        if ( neg != pos || nearest < radius * radius ) return true;
+        for ( int z = az; z <= bz; ++z )
+            for ( int x = ax; x <= bx; ++x ) ++m_start[static_cast<size_t>( z * m_nx + x ) + 1];
     }
+    for ( size_t i = 1; i < m_start.size(); ++i ) m_start[i] += m_start[i - 1];
+    m_in.resize( m_start.back() );
+    std::vector<uint32_t> at( m_start.begin(), m_start.end() - 1 );
+    for ( size_t t = 0; t < count; ++t )
+    {
+        if ( !squares( t, ax, bx, az, bz ) ) continue;
+        for ( int z = az; z <= bz; ++z )
+            for ( int x = ax; x <= bx; ++x ) m_in[at[static_cast<size_t>( z * m_nx + x )]++] = static_cast<uint32_t>( t );
+    }
+}
+
+bool BlockGrid::blocked( float x, float z, float radius, float y0, float y1 ) const
+{
+    if ( m_start.empty() ) return false;
+    const float *pos = m_mesh.positions().data();
+    for ( uint32_t t : m_wide )
+        if ( triangleBlocks( &pos[t * 9], x, z, radius, y0, y1 ) ) return true;
+    int ax, bx, az, bz;
+    span( x - radius, x + radius, m_x0, m_nx, ax, bx );
+    span( z - radius, z + radius, m_z0, m_nz, az, bz );
+    for ( int cz = az; cz <= bz; ++cz )
+        for ( int cx = ax; cx <= bx; ++cx )
+        {
+            const size_t cell = static_cast<size_t>( cz * m_nx + cx );
+            for ( uint32_t i = m_start[cell]; i < m_start[cell + 1]; ++i )
+                if ( triangleBlocks( &pos[m_in[i] * size_t{ 9 }], x, z, radius, y0, y1 ) ) return true;
+        }
     return false;
 }
 

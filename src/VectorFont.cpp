@@ -146,8 +146,9 @@ void strokes( std::string_view text, float x, float y, float size, Color color, 
 {
     const float u = size / 6.0f;
     const auto &table = glyphs();
-    // The joints: small fans with as few segments as their radius needs (raylib's circles have 36, and they were most
-    // of what the HUD cost), each polyline sent as one batch of triangles in raylib's own winding.
+    // The joints: small polygons with as few corners as their radius needs (raylib's circles have 36, and they were most
+    // of what the HUD cost), each polyline sent as one batch of quads in raylib's own winding: a quad costs four vertices
+    // where two triangles cost six, and the corners of a joint need no centre.
     const float r = thick * 0.5f;
     const int   segs = r < 1.5f ? 6 : r < 3.0f ? 8 : r < 6.0f ? 12 : 16;
     Vector2     ring[17];
@@ -157,6 +158,8 @@ void strokes( std::string_view text, float x, float y, float size, Color color, 
         ring[k] = Vector2{ std::cos( a ) * r, std::sin( a ) * r };
     }
     float pen = x;
+    // Quads join the draw before them, texture and all: it must be the white one.
+    rlSetTexture( rlGetTextureIdDefault() );
     for ( char raw : text )
     {
         char c = raw;
@@ -167,21 +170,19 @@ void strokes( std::string_view text, float x, float y, float size, Color color, 
             for ( const auto &line : table[idx] )
             {
                 const size_t n = line.size();
-                rlCheckRenderBatchLimit( static_cast<int>( ( n > 1 ? ( n - 1 ) * 6 : 0 ) +
-                                                           ( round ? n * static_cast<size_t>( segs ) * 3 : 0 ) ) );
-                rlBegin( RL_TRIANGLES );
+                rlCheckRenderBatchLimit( static_cast<int>( ( n > 1 ? ( n - 1 ) * 4 : 0 ) +
+                                                           ( round ? n * static_cast<size_t>( segs - 2 ) * 2 : 0 ) ) );
+                rlBegin( RL_QUADS );
                 rlColor4ub( color.r, color.g, color.b, color.a );
                 Vector2 prev{};
                 for ( size_t i = 0; i < n; ++i )
                 {
                     const Vector2 p = { pen + ( line[i].x + line[i].y * Slant ) * u, y + ( 6.0f - line[i].y ) * u };
                     if ( round )
-                        for ( int k = 0; k < segs; ++k )
-                        {
-                            rlVertex2f( p.x, p.y );
-                            rlVertex2f( p.x + ring[k + 1].x, p.y + ring[k + 1].y );
-                            rlVertex2f( p.x + ring[k].x, p.y + ring[k].y );
-                        }
+                        // The polygon of the ring's corners, cut into quads that share the first of them.
+                        for ( int k = 0; k + 2 < segs; k += 2 )
+                            for ( const int corner : { segs, segs - 1 - k, segs - 2 - k, segs - 3 - k } )
+                                rlVertex2f( p.x + ring[corner].x, p.y + ring[corner].y );
                     if ( i > 0 )
                     {
                         // The segment from the last point: a quad of two triangles, as DrawLineEx builds it.
@@ -197,8 +198,6 @@ void strokes( std::string_view text, float x, float y, float size, Color color, 
                             rlVertex2f( s0.x, s0.y );
                             rlVertex2f( s1.x, s1.y );
                             rlVertex2f( s3.x, s3.y );
-                            rlVertex2f( s2.x, s2.y );
-                            rlVertex2f( s1.x, s1.y );
                         }
                     }
                     prev = p;
