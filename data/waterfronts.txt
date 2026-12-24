@@ -204,3 +204,12 @@ place:ANTALYA        | harbour   | rail=iron wall=B8A484 coping=D8C8A8 tree=palm
 place:MANAMA         | promenade | rail=painted paint=F0F0EC tree=palm boats=DHOW,OF_DHOW
 place:ABU_DHABI      | promenade | rail=balustrade tree=palm wall=D8D0BC boats=DHOW
 place:ADEN           | harbour   | rail=iron wall=6A5A50 coping=C8B89C boats=DHOW,PANGA_BOAT
+
+# Capitals M
+place:APIA | promenade | rail=seawall tree=palm boats=OUTRIGGER_CANOE
+place:SUVA | harbour | rail=painted paint=2E5A48 boats=FISHING_GOZZO,PANGA_BOAT
+place:PORT_VILA | harbour | rail=iron tree=banyan boats=CANAL_SLOOP,PANGA_BOAT
+place:NUKUALOFA | promenade | rail=none tree=palm boats=OUTRIGGER_CANOE
+place:PORT_MORESBY | harbour | boats=PANGA_BOAT,OUTRIGGER_CANOE
+place:VICTORIA | harbour | rail=painted paint=F0F0EC tree=palm boats=PANGA_BOAT
+place:PORT_LOUIS | harbour | rail=balustrade boats=FISHING_GOZZO,CANAL_SLOOP

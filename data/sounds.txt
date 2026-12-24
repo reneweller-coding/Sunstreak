@@ -180,3 +180,10 @@ ship_horn      | place:IZMIR, place:MANAMA, place:ADEN | coast | dawn,day,dusk,n
 seagulls       | place:IZMIR, place:ANTALYA, place:ADEN | town | dawn,day,dusk | 0.20 | 0.45 | 400
 market         | place:ALEPPO, place:JERUSALEM, place:RAMALLAH | town | day,dusk | 0.30 | 0.55 | 220
 brass_bells    | place:BURSA, place:ALEPPO | town | day | 0.10 | 0.35 | 120
+
+# Capitals M
+church_bells | place:APIA, place:NUKUALOFA | town | dawn,day | 0.12 | 0.45 | 700
+ship_horn | place:SUVA, place:PORT_LOUIS, place:PORT_VILA, place:VICTORIA | town | any | 0.08 | 0.40 | 900
+rooster | place:HONIARA, place:NUKUALOFA | town | dawn,day | 0.20 | 0.40 | 220
+frogs | place:PALIKIR | village,field | dusk,night | 0.30 | 0.45 | 200
+tropical_birds | place:NGERULMUD, place:PALIKIR | village,field | dawn,day | 0.30 | 0.45 | 220
