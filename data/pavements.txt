@@ -69,3 +69,9 @@ SLABS | place:HIMEJI | B8B4AA 908C84 | size=0.8
 SLABS | place:SHANXI | 8A8880 68665E | size=0.7
 BRICK | place:SAMARKAND | C4A47C 9A7C58 | size=0.3
 SETTS | place:NAGASAKI | 9A948A 706A62 | size=0.4
+
+# Real cities E
+SLABS | place:MIYAJIMA | A8A094 7E776C | size=0.7
+SETTS | place:NAGANO | A09C94 706C66 | size=0.4
+SLABS | place:HANOK_VILLAGE | B0A490 857A68 | size=0.6
+SETTS | place:GILAN | A89878 76684E | size=0.4

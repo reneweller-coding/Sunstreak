@@ -114,3 +114,7 @@ place:COLOMBO        | promenade | rail=none tree=palm width=9 beach
 place:NAGASAKI | harbour | rail=seawall
 place:BRUNEI | lagoon | rail=painted
 place:DILI | promenade | rail=parapet tree=banyan
+
+# Real cities E
+place:MIYAJIMA | promenade | rail=balustrade tree=none
+place:UTTARAKHAND | riverside | wall=C8A880 coping=E0CCA8 tree=neem boats=HARBOUR_SAMPAN

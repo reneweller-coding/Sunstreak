@@ -4,12 +4,12 @@
 # The race: at the start of the viaduct the train is just ahead, it speeds up to its top speed (at most 93 % of the
 # car's); pass its nose before the stretch ends. Its shapes are TRAIN_NAME and TRAIN_NAME_COACH (data/landmarks).
 
-SHINKANSEN | JAPAN | 300 | 8 | towns
+SHINKANSEN | JAPAN, -place:MIYAJIMA, -place:NAGANO, -place:BEPPU, -place:NAGASAKI | 300 | 8 | towns
 TGV | FRANCE, BELGIUM, LUXEMBOURG, MONACO | 320 | 8
 ICE | GERMANY, AUSTRIA, NETHERLANDS, SWITZERLAND, DENMARK | 300 | 7
 AVE | SPAIN | 300 | 7
 FRECCIAROSSA | ITALY, SAN MARINO, VATICAN | 300 | 7
-KTX | SOUTH KOREA | 305 | 8 | towns
+KTX | SOUTH KOREA, -place:HANOK_VILLAGE | 305 | 8 | towns
 FUXING | CHINA | 350 | 8 | towns
 THSR | TAIWAN | 300 | 8 | towns
 EUROSTAR | ENGLAND | 300 | 8
