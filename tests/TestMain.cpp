@@ -755,7 +755,7 @@ int main()
             // Where a river runs: not over causeways, not between two seas; a wadi runs only in the wet months.
             check( bridgeHasRiver( biome( "SWISS_ALPS" ) ) && bridgeHasRiver( biome( "LAVAUX" ) ) &&
                        !bridgeHasRiver( biome( "OKAVANGO" ) ) && !bridgeHasRiver( biome( "MALDIVES" ) ) &&
-                       !bridgeHasRiver( biome( "KHARTOUM" ) ),
+                       !bridgeHasRiver( biome( "ORESUND" ) ),
                    "rivers run under the bridges of the valleys, not over the sea" );
             const BiomeE canyon = biome( "BLACK_CANYON" );
             check( riverFlow( canyon, 0.42f ) < 0.2f && riverFlow( canyon, 0.1f ) > 0.5f &&

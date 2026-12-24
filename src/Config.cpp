@@ -317,6 +317,7 @@ LaunchOptions parseCommandLine( int argc, char **argv )
                        : what == "hump"       ? 16
                        : what == "gallery"    ? 17
                        : what == "runway"     ? 18
+                       : what == "village"    ? 19
                                               : 0;
         }
         else if ( a == "--camera" )

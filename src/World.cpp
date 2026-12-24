@@ -377,23 +377,6 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
 }
 
 /**
- * @brief Whether a segment lies in a village: one stretch of 250 to 550 m in roughly every other 800 m of the country.
- * @param[in] seed  the track's seed
- * @param[in] j     the segment
- * @return true in a village
- */
-bool inVillage( uint64_t seed, long j )
-{
-    const long     block = 160, b = j / block, at = j % block;
-    const uint64_t key = seed ^ 0x5157A6Eull;
-    if ( hashFloat( key, static_cast<uint64_t>( b ) ) >= 0.45f ) return false;
-    const long len = 50 + static_cast<long>( 60.0f * hashFloat( key + 1, static_cast<uint64_t>( b ) ) );
-    const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
-                                              hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
-    return at >= first && at < first + len;
-}
-
-/**
  * @brief The biome definition that rules a segment's discrete choices (rails, lamps, props).
  * @param[in] seg  the segment
  * @param[in] h    a random number 0..1 (props pick either side of a crossfade)
@@ -600,6 +583,17 @@ SellerSpot sellerSpotOf( const std::string &name, const MeshBuilder &shape )
 }
 
 }   // namespace
+
+bool inVillage( uint64_t seed, long j )
+{
+    const long     block = 160, b = j / block, at = j % block;
+    const uint64_t key = seed ^ 0x5157A6Eull;
+    if ( hashFloat( key, static_cast<uint64_t>( b ) ) >= 0.45f ) return false;
+    const long len = 50 + static_cast<long>( 60.0f * hashFloat( key + 1, static_cast<uint64_t>( b ) ) );
+    const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
+                                              hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
+    return at >= first && at < first + len;
+}
 
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
 {
