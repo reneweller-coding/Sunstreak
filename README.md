@@ -76,7 +76,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   scripts too), the speed cameras and tolls, the police in its livery, the ambulances, the traffic
   (Numbeo's index: scooter swarms, chaos, tractors, road trains), the road quality, and from OpenStreetMap the poles,
   lamps and guard rails of each place.
-- **Every town has a face of its own.** 256 towns, from Manhattan to Chefchaouen, each with a house shape and a landmark
+- **Every town has a face of its own.** 233 towns, from Manhattan to Chefchaouen, each with a house shape and a landmark
   of its own, shops with signs in the language of the place, its pavements, lamps and waterfront; in the country the
   villages of the region.
 - **Farmland as it is farmed there.** Walled pastures in Ireland, terraced paddies on Bali, watered circles in Texas,

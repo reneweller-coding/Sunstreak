@@ -4,7 +4,7 @@
 
 Every town now has a face of its own, and the country between the towns looks like the country it is.
 
-- **Every town individual:** all 256 towns have a house shape and a landmark that stand nowhere else. Many places with the
+- **Every town individual:** all 233 towns have a house shape and a landmark that stand nowhere else. Many places with the
   names of towns were open country until now; they are towns, among them Dubai, Doha, Luxor, Kathmandu, Canberra and Kyoto.
   Old towns have their lanes and gates: Rothenburg, San Marino, Chefchaouen, Agadez, Djenne, Mardin, Zanzibar, Lalibela
   and the stilt houses of Ganvie. (The notes of 1.3.0 said so of 155 towns; for some of them it was not true yet.)
