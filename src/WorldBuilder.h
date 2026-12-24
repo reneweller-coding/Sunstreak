@@ -826,6 +826,15 @@ public:
     }
 
     /**
+     * @brief Whether the scatter rule set last strews a landmark, whose variant is its name.
+     * @return true for "landmark" and "scatter" lines
+     */
+    bool strewsLandmark() const
+    {
+        return !m_d.m_props.empty() && m_d.m_props.back().m_kind == PropKindE::LANDMARK;
+    }
+
+    /**
      * @brief Picks one variant for the last rule.
      * @param[in] n  which
      * @return this

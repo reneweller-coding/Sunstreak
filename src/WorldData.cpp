@@ -939,7 +939,17 @@ const std::unordered_map<std::string, StepT> &steps()
         { "c", []( W &w, const Args &a ) { w.c( a.c( 0 ), a.c( 1 ), a.c( 2 ) ); } },
         { "pastel", []( W &w, const Args & ) { w.pastel(); } },
         { "floating", []( W &w, const Args & ) { w.floating(); } },
-        { "v", []( W &w, const Args &a ) { w.v( static_cast<int>( a.f( 0 ) ) ); } },
+        { "v",
+          []( W &w, const Args &a )
+          {
+              // The variant of the prop before it. A landmark has its own by name: a "v" there slipped behind the wrong line.
+              if ( w.strewsLandmark() )
+              {
+                  ++g_errors;
+                  return;
+              }
+              w.v( static_cast<int>( a.f( 0 ) ) );
+          } },
         { "once", []( W &w, const Args &a ) { w.once( static_cast<int>( a.f( 0, 1.0f ) ) ); } },
         { "windows", []( W &w, const Args &a ) { w.windows( a.c( 0 ) ); } },
         { "landmark",
