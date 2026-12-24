@@ -229,8 +229,10 @@ plate country:EGYPT | ~~~~/ر_ح_ل | wide | face F2F2EC ink 141414 rim 141414 |
 
 # Afghanistan: the province in Arabic script, the number; black plate characters on white.
 letters country:AFGHANISTAN | ABCDEFGHJKLMNPRST | script ۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹
-plate country:AFGHANISTAN | ~~~~~/B\AM_99999 | wide | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
-plate country:AFGHANISTAN | ~~~~~/B\AM_99999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus
+plate country:AFGHANISTAN | @_99999_PRV/~~~~~_ش | half | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:AFGHANISTAN | @_99999_T/~~~~~_ت | half | face F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:AFGHANISTAN | @_99999_B/~~~~~_ب | half | face F7C800 ink 141414 rim 141414 | emboss | for bus
+plate country:AFGHANISTAN | @_99999_L/~~~~~_ل | half | face F2F2EC ink 141414 rim 141414 | emboss | for truck
 
 # ---------------------------------------------------------------------------------------------- South Asia
 # India: white private, yellow commercial, green electric; the state and office first; a blue IND strip.
@@ -240,67 +242,83 @@ plate country:INDIA | @_AA_9999 | long | face F7C800 ink 141414 rim 141414 | ban
 plate country:INDIA | @_AA_9999 | long | face 00703C ink F2F2EC rim F2F2EC | band left 003399 IND; emboss | for electric share 4
 plate country:INDIA | @/AA_9999 | small | face F2F2EC ink 141414 rim 141414 | band left 003399 IND; emboss | for two-wheeler
 
-plate country:PAKISTAN | @-9999:5 @-999:2 | long | face F2F2EC ink 141414 rim 141414 | line top 00703C; emboss
-plate country:PAKISTAN | @-9999 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
-plate country:PAKISTAN | @/9999 | small | face F2F2EC ink 141414 rim 141414 | line top 00703C | for two-wheeler
+plate country:PAKISTAN | @-999:5 @-9999:2 | wide | face F2F2EC ink 141414 rim 141414 | line top 00703C; emboss
+plate country:PAKISTAN | @-999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
+plate country:PAKISTAN | @/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate region:PAKISTAN/PUNJAB | @-999:5 @-9999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PUNJAB ink 141414; emboss
+plate region:PAKISTAN/PUNJAB | @-999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PUNJAB ink 141414; emboss | for taxi truck bus
+plate region:PAKISTAN/PUNJAB | @/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate region:PAKISTAN/ISLAMABAD | @-999 | wide | face F2F2EC ink 141414 rim 141414 | band left 0A2A6C ICT; emboss
+plate region:PAKISTAN/GILGIT-BALTISTAN | @-99 | wide | face 141414 ink F2F2EC rim F2F2EC | band left 003399 GB; emboss
 letters country:BANGLADESH | ABCDEFGH | script ০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯
-plate country:BANGLADESH | @-গ/~~-~~~~:4 @-ঘ/~~-~~~~:1 | square | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:BANGLADESH | @-ট/~~-~~~~:3 @-ব/~~-~~~~:2 | square | face 00703C ink 141414 rim 141414 | emboss | for truck bus taxi
-plate country:BANGLADESH | @-হ/~~-~~~~ | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:BANGLADESH | @_মেট্রো-গ/~~-~~~~:5 @_মেট্রো-খ/~~-~~~~:3 @_মেট্রো-ঘ/~~-~~~~:2 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:BANGLADESH | @_মেট্রো-গ/~~-~~~~ | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | for electric share 1
+plate country:BANGLADESH | @_মেট্রো-ট/~~-~~~~:3 @_মেট্রো-ব/~~-~~~~:2 | wide | face 00703C ink 141414 rim 141414 | emboss | for truck bus taxi
+plate country:BANGLADESH | @_মেট্রো-হ/~~-~~~~ | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
 
 # Nepal: the old red plate in Devanagari and the newer white embossed one.
 letters country:NEPAL | ABCDEFGHJKLMNPRSTUVXYZ | script ० १ २ ३ ४ ५ ६ ७ ८ ९
-plate country:NEPAL | @_~~_प/~~~~ | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for car two-wheeler share 70
-plate country:NEPAL | A_AA_9999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 NEP; emboss | for car share 30
-plate country:NEPAL | @_~_ख/~~~~ | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi truck bus
+plate country:NEPAL | @_~~_च/~~~~ | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for car share 70
+plate country:NEPAL | B_AA_9999 | long | face F2F2EC ink 141414 rim 141414 | band left F2F2EC NEP ink 003399; emboss | for car share 30
+plate country:NEPAL | @_~~_प/~~~~ | small | face C8102E ink F2F2EC rim F2F2EC | emboss | for two-wheeler
+plate country:NEPAL | @_~_ज/~~~~ | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:NEPAL | @_~_ख/~~~~ | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck bus
 letters country:BHUTAN | ABCDFGHKLMNPRSTY
 plate country:BHUTAN | BP-\1-A9999:5 BP-2-A9999:2 BP-3-A9999:1 | long | face C8102E ink F2F2EC rim F2F2EC | emboss
 plate country:BHUTAN | BT-\1-A9999 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi
 plate country:SRI LANKA | @_AAA-9999:4 @_AA-9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | shield left C8102E F7C800; emboss
 plate country:SRI LANKA | @/AAA_9999 | small | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
-plate country:MALDIVES | A9A_999\9:1 P9A_999\9:3 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:MALDIVES | P_\B1_AA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:MALDIVES | T_\B1_AA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi  # unconfirmed
+plate country:MALDIVES | P_\A0_AA_9999 | small | face 141414 ink F2F2EC rim F2F2EC | emboss | for two-wheeler
 
 # ---------------------------------------------------------------------------------------------- South-East Asia
 # Thailand: letters, number, the province below; taxis yellow, pick-ups green letters.
 letters country:THAILAND | ABCDEFGHJKLMNPRSTUVWXYZ | script ก ข ค ฆ ง จ ฉ ช ฌ ญ ฎ ฐ ณ ด ต ถ ท ธ น บ ป พ ฟ ภ ม ย ร ล ว ศ ษ ส ห ฬ อ ฮ
 plate country:THAILAND | 1~~_9999/$:6 ~~_9999/$:3 | half | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:THAILAND | ~~_9999/$ | half | face F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:THAILAND | ท~_9999/$ | half | face F7C800 ink 141414 rim 141414 | emboss | for taxi
 plate country:THAILAND | 99-9999/$ | half | face F7C800 ink 141414 rim 141414 | emboss | for truck bus
 plate country:THAILAND | 1~~_999/$ | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
 # Laos: yellow plate, the province in Lao above, two letters and four digits.
 letters country:LAOS | ABCDEFGHJKLMNPRSTUVWXYZ | script ກ ຂ ຄ ງ ຈ ສ ຊ ຍ ດ ຕ ຖ ທ ນ ບ ປ ຜ ຝ ພ ຟ ມ ຢ ຣ ລ ວ ຫ ອ ຮ
 plate country:LAOS | ກຳແພງນະຄອນ/~~_9999:6 ວຽງຈັນ/~~_9999:2 ຫຼວງພະບາງ/~~_9999:2 | half | face F7B500 ink 141414 rim 141414 | emboss
+plate country:LAOS | ກຳແພງນະຄອນ/ຈ~_9999:6 ວຽງຈັນ/ຈ~_9999:2 ຫຼວງພະບາງ/ຈ~_9999:2 | small | face F7B500 ink 141414 rim 141414 | emboss | for two-wheeler
 # Cambodia: white, blue figures, the province in Khmer below.
-plate country:CAMBODIA | 2A-9999/@:5 2AA-9999/@:2 | half | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
-plate country:CAMBODIA | 3A-9999/@ | half | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for truck bus
+plate country:CAMBODIA | @/2A-9999:5 @/2AA-9999:2 | half | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:CAMBODIA | @/3A-9999 | half | face 0A3A8C ink F2F2EC rim F2F2EC | emboss | for truck bus
+plate country:CAMBODIA | @/1AA-9999 | small | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for two-wheeler
 # Vietnam: province number and series; yellow for commercial vehicles.
-letters country:VIETNAM | ABCDEFGHKLM
-plate country:VIETNAM | @A-999.99 | long | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:VIETNAM | @A/999.99 | square | face F2F2EC ink 141414 rim 141414 | emboss | for car share 35
+letters country:VIETNAM | ABCDEFGHKLMNPSTUVXYZ
 plate country:VIETNAM | @A-999.99 | long | face F2F2EC ink 141414 rim 141414 | emboss | for car share 65
-plate country:VIETNAM | @H-999.99 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
-plate country:VIETNAM | @-A1/999.99 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:VIETNAM | @A/999.99 | half | face F2F2EC ink 141414 rim 141414 | emboss | for car share 35
+plate country:VIETNAM | @A-999.99 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
+plate country:VIETNAM | @-AA/999.99 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
 # Myanmar: region code over the number; black for private cars.
-plate country:MYANMAR | @/9A-9999 | half | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:MYANMAR | @/9A-9999 | half | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi truck bus
+plate country:MYANMAR | @-99/9A-9999 | half | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:MYANMAR | @-99/AA-9999 | half | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:MYANMAR | @-99/9A-9999 | half | face C8102E ink F2F2EC rim F2F2EC | emboss | for truck bus
 # Malaysia: white on black, the state letter first.
 letters country:MALAYSIA | ABCDEFGHJKLMNPQRSTUVWXY
 plate country:MALAYSIA | @AA_9999:5 @AA_999:2 @A_9999:2 | long | face 141414 ink F2F2EC | emboss
-plate country:MALAYSIA | H@_9999 | long | face F2F2EC ink 141414 rim 141414 | emboss | for taxi
+plate country:MALAYSIA | H@A_9999 | long | face F2F2EC ink 141414 rim 141414 | emboss | for taxi
 plate region:MALAYSIA/SABAH | @A\A_9999:3 @A\B_9999:2 | long | face 141414 ink F2F2EC | emboss
-plate country:SINGAPORE | S\B\A_9999_A:2 SM\A_9999_A:2 SL\A_9999_A:2 SN\A_9999_A:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
-plate country:SINGAPORE | E\B\A_9999_A | long | face 141414 ink F2F2EC | emboss | for electric share 8
-plate country:SINGAPORE | SH\A_9999_A | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:SINGAPORE | S\B\A_9999_A:1 SM\A_9999_A:1 SL\A_9999_A:1 SN\A_9999_A:1 | long | face 141414 ink F2F2EC | emboss | for car share 45
+plate country:SINGAPORE | S\B\A_9999_A:2 SM\A_9999_A:2 SL\A_9999_A:2 SN\A_9999_A:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | for car share 55
+plate country:SINGAPORE | SH\A_9999_A | long | face 141414 ink F2F2EC | emboss | for taxi
+plate country:SINGAPORE | F\B\A/9999_A | small | face 141414 ink F2F2EC | emboss | for two-wheeler
 # Indonesia: white with black figures, the area letters first, the validity month below; public yellow.
-plate country:INDONESIA | @_9999_AA:5 @_999_AAA:2 @_9999_AAA:3 | long | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:INDONESIA | @_9999_AA:5 @_999_AAA:2 @_9999_AAA:3 | long | face F2F2EC ink 141414 rim 141414 | emboss | share 75
+plate country:INDONESIA | @_9999_AA:5 @_999_AAA:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | share 25
 plate country:INDONESIA | @_9999_AA | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus truck
 plate country:INDONESIA | @_9999_AA | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
-plate country:PHILIPPINES | AAA_9999 | long | face F2F2EC ink 141414 rim 141414 | line top 0038A8; line bottom CE1126; emboss
-plate country:PHILIPPINES | AAA_9999 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus
-plate country:EAST TIMOR | 99-999_A | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC TLS ink 141414; emboss
-plate country:EAST TIMOR | 99-999_A | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus truck  # from memory
-plate country:BRUNEI | @AA_9999:4 @A_9999:2 | long | face 141414 ink F2F2EC | emboss
+plate country:PHILIPPINES | AAA_9999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:PHILIPPINES | AAA_9999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus truck
+plate country:PHILIPPINES | 999_AAA | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:EAST TIMOR | 99-999/TLS | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:EAST TIMOR | 99-999/TLS | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus truck  # unconfirmed
 letters country:BRUNEI | ABCDEFGHJKLMNPRSTUVXY
+plate country:BRUNEI | @AA_9999:4 @A_9999:2 | long | face 141414 ink F2F2EC | emboss
+plate country:BRUNEI | @AA_9999 | long | face 00703C ink F2F2EC | emboss | for taxi bus
 
 # ---------------------------------------------------------------------------------------------- East Asia
 # China: blue with white, the province's sign and a city letter; lorries and buses yellow, electric cars green.
@@ -719,6 +737,9 @@ never | SS SA NS KZ HJ SD ASS SEX FUK FUC KKK WC NAZI GAY CUL PUT
 
 # ---------------------------------------------------------------------------------------------- Local codes
 # BEGIN codes (written by tools/make_plates.py, do not edit by hand)
+code country:AFGHANISTAN | KBL:750 HRT:250
+code place:BAND-E AMIR | BMN:760 KBL:180 HRT:60
+code place:BAMIYAN | BMN:760 KBL:180 HRT:60
 code country:ALGERIA | 16:600 31:200 25:200
 code place:ALGIERS | 16:760 09:60 35:60 42:60 31:30 25:30
 code place:MZAB VALLEY | 47:760 30:90 03:90 16:36 31:12 25:12

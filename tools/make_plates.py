@@ -121,6 +121,7 @@ CODES = {
         'TELANGANA': 'TG09,TG10 | TG07', 'TRIPURA': 'TR01', 'UTTARAKHAND': 'UK07,UK14 | UK08', 'VARANASI': 'UP65 | UP67 UP61'}),
     'PAKISTAN': ('LE*3 LZ ICT', {
         'ISLAMABAD': 'ICT | RIA LE', 'KARAKORAM': 'GLT,HNZ | ICT', 'LAHORE': 'LE,LEA,LEB,LEC,LED | FDA GAA'}),
+    'AFGHANISTAN': ('KBL*3 HRT', {'BAND_E_AMIR': 'BMN | KBL', 'BAMIYAN_VALLEY': 'BMN | KBL'}),
     'BANGLADESH': ('ঢাকা*3 চট্টগ্রাম', {'SUNDARBANS': 'খুলনা | যশোর ঢাকা'}),
     'NEPAL': ('बा*3 ग लु', {'HIMALAYA': 'ग | बा', 'KATHMANDU_VALLEY': 'बा | ग ना'}),
     'SRI LANKA': ('WP*4 CP SP NW', {'COLOMBO': 'WP | SP', 'SIGIRIYA': 'CP,NC | NW WP', 'SRI_LANKA': 'SP | WP'}),
