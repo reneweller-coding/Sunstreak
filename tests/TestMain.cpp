@@ -1126,9 +1126,9 @@ int main( int argc, char **argv )
             // the tour its own roads, waters, air, vehicles, plates and shop signs.
             const RegionReport report = regionReport();
             // The gaps there are today. Whoever closes one takes it out of the list; no new one comes in.
-            const std::set<std::string> gaps = { "SUBURB",      "HARBOR",        "WINTER_VILLAGE", "DUBAI",  "DOHA",
-                                                 "RIO",         "SYDNEY",        "MEXICO_CITY",    "TORONTO",
-                                                 "CASABLANCA",  "SAN_FRANCISCO", "AUCKLAND",       "TOMSK",  "ANKARA" };
+            const std::set<std::string> gaps = { "SUBURB", "HARBOR", "WINTER_VILLAGE", "DUBAI", "DOHA",
+                                                 "RIO", "MEXICO_CITY", "TORONTO", "CASABLANCA",
+                                                 "SAN_FRANCISCO", "ANKARA" };
             std::set<std::string> found;
             std::string           news;
             for ( const RegionEntry &e : report.m_places )
