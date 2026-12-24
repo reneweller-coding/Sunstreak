@@ -1240,9 +1240,22 @@ void Game::draw()
             job > 0 && m_models.m_couriers[static_cast<size_t>( job - 1 )].vertexCount
                 ? m_models.m_couriers[static_cast<size_t>( job - 1 )]
                 : m_models.m_hitchhikers[static_cast<size_t>( m_passenger.m_look ) % m_models.m_hitchhikers.size()];
-        in.m_pieces.push_back(
-            { &mesh, p.m_pos,
-              std::atan2( p.m_forward.x, p.m_forward.z ) + ( m_passenger.m_side < 0.0f ? PI : 0.0f ) } );
+        const float yaw = std::atan2( p.m_forward.x, p.m_forward.z ) + ( m_passenger.m_side < 0.0f ? PI : 0.0f );
+        in.m_pieces.push_back( { &mesh, p.m_pos, yaw } );
+        // The mark over their head, bobbing: about as large on the screen from any distance, so that it is seen in a street
+        // full of people; from afar it stands beyond the kerb, clear of the lanes.
+        const float ahead = static_cast<float>( m_passenger.m_s - m_car.m_s );
+        if ( m_models.m_waitingMark.vertexCount && ahead < static_cast<float>( HitchNotice ) )
+        {
+            ScenePiece mark{ &m_models.m_waitingMark, p.m_pos, yaw };
+            mark.m_scale = std::clamp( ahead / 20.0f, 0.8f, 16.0f );
+            const double out = static_cast<double>( -m_passenger.m_side * 0.45f * ( mark.m_scale - 0.8f ) );
+            mark.m_pos.m_x += static_cast<double>( p.m_left.x ) * out;
+            mark.m_pos.m_z += static_cast<double>( p.m_left.z ) * out;
+            mark.m_pos.m_y += 2.1 + static_cast<double>( mark.m_scale ) * ( 0.18 + 0.14 * std::sin( static_cast<double>( m_time ) * 5.0 ) );
+            mark.m_shadow = false;
+            in.m_pieces.push_back( mark );
+        }
     }
     in.m_puddles.clear();
     if ( m_monsoon > 0.4f && m_track )
@@ -3034,6 +3047,9 @@ void Game::drawMinimap( float x, float y, float w, float h )
         if ( r.m_s - m_car.m_s > 1250.0 || r.m_s - m_car.m_s < -80.0 ) continue;
         DrawCircleV( map( track.pointAt( r.m_s, r.m_x, 0.0f ) ), 3.4f * u, Red );
     }
+    if ( !m_demo && m_passenger.m_state == PassengerStateE::WAITING && m_passenger.m_s - m_car.m_s < 1250.0 )
+        DrawCircleV( map( track.pointAt( m_passenger.m_s, m_passenger.m_x, 0.0f ) ),
+                     ( 4.2f + 1.0f * std::sin( m_time * 6.0f ) ) * u, Pink );
     double gs = 0.0;
     float  gx = 0.0f, gyaw = 0.0f;
     if ( !m_demo && m_ghost.at( m_raceTime, gs, gx, gyaw ) && gs - m_car.m_s < 1250.0 && gs - m_car.m_s > -80.0 )
@@ -3457,13 +3473,13 @@ void Game::drawHud()
                                 clockText( m_passenger.m_timeLeft ).c_str() ),
                         28.0f * u, status( 142.0f ), 12.0f * u, hurry ? Red : Accent, AlignE::LEFT, 0.3f );
         }
-        else if ( m_passenger.m_state == PassengerStateE::WAITING && m_passenger.m_s - m_car.m_s < 500.0 &&
+        else if ( m_passenger.m_state == PassengerStateE::WAITING && m_passenger.m_s - m_car.m_s < HitchNotice &&
                   m_passenger.m_s > m_car.m_s - 10.0 )
         {
             static const char *const who[] = { "HITCHHIKER", "COURIER", "PARAMEDIC", "POLICE OFFICER" };
-            drawTextFx( format( "%s AHEAD %d M  STOP BESIDE THEM", who[static_cast<int>( m_passenger.m_job ) % 4],
+            drawTextFx( format( "%s AHEAD  %d M", who[static_cast<int>( m_passenger.m_job ) % 4],
                                 static_cast<int>( std::max( 0.0, m_passenger.m_s - m_car.m_s ) ) ),
-                        28.0f * u, status( 142.0f ), 12.0f * u, Cyan, AlignE::LEFT, 0.3f );
+                        28.0f * u, status( 142.0f ), 15.0f * u, Pink, AlignE::LEFT, 0.3f );
         }
         if ( m_thief.m_state == HeroStateE::DUEL )
         {

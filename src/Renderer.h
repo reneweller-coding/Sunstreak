@@ -109,6 +109,8 @@ struct ScenePiece
     Vec3d       m_pos;              ///< where its origin stands
     float       m_yaw = 0.0f;       ///< turned about the vertical (rad)
     float       m_pitch = 0.0f;     ///< its nose (+z) raised (rad): a train's coach on a gradient
+    float       m_scale = 1.0f;     ///< its size
+    bool        m_shadow = true;    ///< it casts a shadow (a mark in the air does not)
 };
 
 /** @brief Everything one frame shows. */

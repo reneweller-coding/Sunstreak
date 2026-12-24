@@ -19,9 +19,10 @@ bool stageHitchhiker( const Track &track, int stage, double &s, float &side )
     const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
     if ( stage < 0 || place.m_underwater || place.m_surface.m_lineGlow > 0.0f ) return false;
     const uint64_t h = hash64( track.seed() * 2029 + static_cast<uint64_t>( stage ) * 13 + 3 );
-    if ( h % 3 == 0 ) return false;   // two stages in three
+    if ( stage > 0 && h % 3 == 0 ) return false;   // two stages in three, and the first
     side = place.m_country && countryInfo( place.m_country ).m_left ? -1.0f : 1.0f;
-    const double base = track.stageStart( stage ) + HitchAt + static_cast<double>( ( h >> 8 ) % 10000 );
+    const double base = track.stageStart( stage ) + HitchAt +
+                        static_cast<double>( ( h >> 8 ) % ( stage > 0 ? 10000 : static_cast<uint64_t>( HitchFirst ) ) );
     for ( int k = 0; k < 8; ++k )
     {
         s = base + 120.0 * k;
@@ -77,12 +78,13 @@ void Passenger::update( float dt, const Track &track, double s, float x, float s
             const uint64_t h = hash64( track.seed() * 31 + static_cast<uint64_t>( st ) );
             m_lastStage = st;
             m_state = PassengerStateE::WAITING;
+            m_noticed = false;
             m_s = hs;
             m_side = side;
             m_x = side * ( seg.m_halfWidth + RumbleWidth + 1.2f );
             m_look = static_cast<int>( h % 1000 );
-            // Mostly hitchhikers; now and then a courier, a paramedic or a police officer.
-            const int job = static_cast<int>( ( h >> 20 ) % 20 );
+            // Mostly hitchhikers (the first always); now and then a courier, a paramedic or a police officer.
+            const int job = st > 0 ? static_cast<int>( ( h >> 20 ) % 20 ) : 0;
             m_job = job < 11 ? JobE::HITCHHIKER : job < 14 ? JobE::FRAGILE : job < 17 ? JobE::ORGAN : JobE::THIEF;
             const BiomeDef &place = biomeDef( track.stageBiome( st ) );
             m_from = place.m_country ? place.m_country : "";
@@ -96,6 +98,11 @@ void Passenger::update( float dt, const Track &track, double s, float x, float s
         {
             m_state = PassengerStateE::NONE;   // passed by
             return;
+        }
+        if ( !m_noticed && m_s - s < HitchNotice )
+        {
+            m_noticed = true;
+            ev.m_spotted = true;
         }
         if ( s > m_s - HitchBefore && s < m_s + HitchPast && std::abs( x - m_x ) < 6.0f && speed < HitchStop )
         {

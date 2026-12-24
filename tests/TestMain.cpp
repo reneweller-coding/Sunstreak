@@ -1294,6 +1294,7 @@ int main( int argc, char **argv )
             {
                 double s = 0.0;
                 float  side = 0.0f;
+                tour.generateTo( tour.stageStart( st + 1 ) );   // (whether a spot is clear needs its road)
                 waiting += stageHitchhiker( tour, st, s, side ) ? 1 : 0;
             }
             auto ride = [&]( float pace, bool &picked, bool &delivered, bool &late )

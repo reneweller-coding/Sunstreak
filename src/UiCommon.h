@@ -22,6 +22,7 @@ namespace sunstreak::ui
 
 inline Color Accent = { 255, 150, 40, 255 };   ///< sunset orange
 inline Color Cyan = { 70, 220, 255, 255 };     ///< boost, near misses
+inline Color Pink = { 255, 90, 165, 255 };     ///< whoever waits by the road for the player
 inline Color Green = { 90, 255, 150, 255 };    ///< checkpoints
 inline Color Red = { 255, 60, 60, 255 };       ///< warnings
 inline Color Ink = { 245, 246, 250, 255 };     ///< text
@@ -38,6 +39,7 @@ inline void setColourBlind( bool on )
     Green = on ? Color{ 86, 180, 233, 255 } : Color{ 90, 255, 150, 255 };
     Red = on ? Color{ 230, 97, 0, 255 } : Color{ 255, 60, 60, 255 };
     Cyan = on ? Color{ 240, 228, 66, 255 } : Color{ 70, 220, 255, 255 };
+    Pink = on ? Color{ 214, 130, 178, 255 } : Color{ 255, 90, 165, 255 };
 }
 
 /**

@@ -36,11 +36,16 @@ Every town now has a face of its own, and the country between the towns looks li
 - **Walls and cars show where you are:** soot in smoggy towns, streaks of damp in Kolkata, plaster coming off in Venice,
   Naples and Havana, dust in Cairo and Agadez, dirty cars on dusty roads and road salt in a northern winter; Switzerland,
   Japan and Singapore stay freshly painted.
+- **Hitchhikers you can see:** whoever waits for you, a hitchhiker, a courier, a paramedic or a police officer, is announced
+  600 m ahead, stands under a bobbing pink arrow and shows as a dot on the minimap. The first one waits within the first
+  4.5 km. The hitchhikers who only stood about and never got in are gone.
 - **Weather keeps people in:** nobody sits outside a cafe in the rain any more, and hardly anybody in the frost.
 - **For tinkerers:** WHERE is written the same way in every data file (`data/README.txt`); new are `fields.txt`,
   `farm.txt`, `fieldwork.txt`, `machines.txt`, `flora.txt` and `upkeep.txt`.
 - A photo is titled with the landmark's name alone, without the abbreviations of the data files.
 - **Repaired:** the daily challenges and the career points no longer overlap on the records screen.
+- **Half the memory:** the models of a place are built only when you get there. Sunstreak starts about two seconds faster
+  and takes about half as much memory as before (measured on a Windows PC).
 - **Speed:** on a Steam Deck (75 % resolution, no shadows) the places measured take 2.0 to 2.8 ms a frame by day, at night
   and in the rain. Most open country is about as fast as in 1.3.0; the vineyards of Champagne take about 0.4 ms longer,
   a place that has become a town about 0.7 ms longer than it did as open country.

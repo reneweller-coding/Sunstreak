@@ -2513,6 +2513,14 @@ void Game::step( float h, const CarInput &in )
         const char *from = m_passenger.m_from.empty() ? nullptr : m_passenger.m_from.c_str();
         const JobE  job = m_passenger.m_job;
         const char *to = biomeDef( m_passenger.m_to ).m_name;
+        if ( pe.m_spotted )
+        {
+            static const char *const who[] = { "HITCHHIKER AHEAD", "COURIER AHEAD", "PARAMEDIC AHEAD", "POLICE OFFICER AHEAD" };
+            popup( who[static_cast<int>( job ) % 4],
+                   m_passenger.m_side < 0.0f ? "STOP BESIDE THEM ON THE LEFT" : "STOP BESIDE THEM ON THE RIGHT", Pink, 0.85f,
+                   3.0f );
+            m_audio.play( SfxE::SELECT );
+        }
         if ( pe.m_pickedUp )
         {
             if ( job == JobE::FRAGILE )

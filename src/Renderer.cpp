@@ -507,7 +507,8 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     auto pieceMatrix = [&]( const ScenePiece &p )
     {
         const Vector3 o = relativeTo( p.m_pos, origin );
-        return MatrixMultiply( MatrixMultiply( MatrixRotateX( -p.m_pitch ), MatrixRotateY( p.m_yaw ) ),
+        return MatrixMultiply( MatrixMultiply( MatrixScale( p.m_scale, p.m_scale, p.m_scale ),
+                                                  MatrixMultiply( MatrixRotateX( -p.m_pitch ), MatrixRotateY( p.m_yaw ) ) ),
                                MatrixTranslate( o.x, o.y, o.z ) );
     };
 
@@ -558,7 +559,8 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
         }
     drawMovers( in, cam, origin, m_depthMaterial, true );
     for ( const ScenePiece &p : in.m_pieces )
-        if ( p.m_mesh && p.m_mesh->vertexCount ) DrawMesh( *p.m_mesh, m_depthMaterial, pieceMatrix( p ) );
+        if ( p.m_mesh && p.m_mesh->vertexCount && p.m_shadow )
+            DrawMesh( *p.m_mesh, m_depthMaterial, pieceMatrix( p ) );
     if ( in.m_traffic )
         for ( const TrafficCar &t : in.m_traffic->m_cars )
             if ( std::abs( t.m_s - playerS ) < ShadowExtent )
@@ -1008,7 +1010,8 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         if ( !p.m_mesh || !p.m_mesh->vertexCount ) continue;
         const Vector3 o = relativeTo( p.m_pos, origin );
         DrawMesh( *p.m_mesh, m_material,
-                  MatrixMultiply( MatrixMultiply( MatrixRotateX( -p.m_pitch ), MatrixRotateY( p.m_yaw ) ),
+                  MatrixMultiply( MatrixMultiply( MatrixScale( p.m_scale, p.m_scale, p.m_scale ),
+                                                  MatrixMultiply( MatrixRotateX( -p.m_pitch ), MatrixRotateY( p.m_yaw ) ) ),
                                   MatrixTranslate( o.x, o.y, o.z ) ) );
     }
 

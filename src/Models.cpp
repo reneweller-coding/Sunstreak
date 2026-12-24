@@ -2475,7 +2475,7 @@ void Models::buildCreatures()
         const std::string &n = all[i].m_name;
         if ( police( n ) ) jobs.emplace_back( i, true );
         if ( all[i].m_creature || police( n ) || n.rfind( "TRAIN_", 0 ) == 0 || n.rfind( "SKY_", 0 ) == 0 ||
-             n.rfind( "COURIER_", 0 ) == 0 || n.rfind( "HITCHHIKER", 0 ) == 0 )
+             n.rfind( "COURIER_", 0 ) == 0 || n.rfind( "HITCHHIKER", 0 ) == 0 || n == "WAITING_MARK" )
             jobs.emplace_back( i, false );
     }
     inParallel( jobs.size(),
@@ -2628,6 +2628,14 @@ void Models::buildCreatures()
                 break;
             }
     }
+    if ( m_waitingMark.vaoId ) UnloadMesh( m_waitingMark );
+    m_waitingMark = Mesh{};
+    for ( const DataShape &d : dataShapes() )
+        if ( d.m_name == "WAITING_MARK" )
+        {
+            m_waitingMark = built( d ).upload();
+            break;
+        }
     // ---- The hitchhikers: the HITCHHIKER shapes ------------------------------------------------------------------------
     for ( Mesh &m : m_hitchhikers )
         if ( m.vaoId ) UnloadMesh( m );
@@ -2773,6 +2781,8 @@ void Models::unload()
     for ( Mesh &m : m_couriers )
         if ( m.vaoId ) UnloadMesh( m );
     m_couriers = {};
+    if ( m_waitingMark.vaoId ) UnloadMesh( m_waitingMark );
+    m_waitingMark = Mesh{};
 }
 
 }   // namespace sunstreak

@@ -225,7 +225,7 @@ On about one stage in three, a patrol car of the country's police waits at the r
 
 ## Hitchhikers and courier jobs
 
-Now and then someone waits by the road, thumb out. Slow down beside them and they get in, with a hello in their language; take them to the next place before their patience runs out (+3000 and five seconds, and their thanks). Sometimes it is a courier job instead:
+Early on the first stage, and on two of three after it, someone waits by the road, thumb out. They are announced 600 m ahead; a bobbing pink arrow over their head and a pink dot on the minimap show where. Slow down beside them, below 40 km/h, and they get in, with a hello in their language; take them to the next place before their patience runs out (+3000 and five seconds, and their thanks). Sometimes it is a courier job instead:
 
 - a courier with a fragile parcel for the next place: hit nothing on the way, or it breaks;
 - a paramedic with an organ for the hospital at the next checkpoint: hurry;
