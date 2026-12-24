@@ -116,7 +116,7 @@ place PORTO | PORTO | PORTUGAL | MORNING
     sky 8AB4DC F0E4D4
     fog 0.0009 D8DCE0
     ranges 68806A 98A8A8 5
-    sea 0 1 -12
+    sea 0 1 -9
     fresh
     water 33565A
     land 6E8A50 648046 888A78

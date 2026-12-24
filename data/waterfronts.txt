@@ -1,0 +1,106 @@
+# The water side of the towns, by place (src/Waterfront.h).
+#
+#   WHERE | kind | words
+#
+# WHERE is written as in data/life.txt; the most particular line counts, of equals the first. Kinds: promenade, canal,
+# lagoon, malecon, riverside, harbour. Words: rail=none|balustrade|painted|iron|seawall|parapet, tree=NAME|none,
+# width=M (4.5 to 9, the pavement), canal=M (18 to 36), wall=, coping=, paint=RRGGBB, boats=SHAPE,SHAPE (shapes of
+# data/landmarks, moored at the wall), beach, tetrapods.
+
+# ---- Everywhere and the parts of the world ----------------------------------------------------------------------------
+all                  | promenade
+fleet:EUROPE         | riverside | boats=CANAL_SLOOP
+fleet:NORTH_AMERICA  | promenade | rail=painted paint=404A52 tree=maple
+fleet:BRITISH        | harbour   | boats=CANAL_SLOOP,FISHING_GOZZO
+fleet:LATIN          | malecon   | boats=PANGA_BOAT
+fleet:SOUTH_ASIA     | riverside | tree=neem
+fleet:SOUTHEAST_ASIA | harbour   | boats=HARBOUR_SAMPAN,LONGTAIL_BOAT
+fleet:EAST_ASIA      | harbour
+fleet:OCEANIA        | promenade | rail=painted
+fleet:AFRICA         | harbour   | boats=PANGA_BOAT
+fleet:ARABIA         | promenade
+fleet:EASTERN        | riverside | tree=linden
+fleet:ISLANDS        | harbour   | boats=PANGA_BOAT
+
+# ---- Countries --------------------------------------------------------------------------------------------------------
+country:CHINA        | harbour   | boats=HARBOUR_SAMPAN,HARBOUR_SAMPAN,RED_SAIL_JUNK
+country:JAPAN        | harbour   | boats=SQUID_BOAT,HARBOUR_SAMPAN
+country:INDIA        | riverside | tree=neem boats=HARBOUR_SAMPAN
+country:GERMANY      | riverside | tree=linden
+country:RUSSIA       | riverside | tree=linden paint=30343A boats=HYDROFOIL_BOAT,CANAL_SLOOP
+
+# ---- Canals and the lagoon --------------------------------------------------------------------------------------------
+place:AMSTERDAM      | canal     | boats=CANAL_BARGE,CANAL_BARGE,CANAL_SLOOP
+place:COPENHAGEN     | canal     | wall=8A6A5A boats=CANAL_SLOOP,CANAL_SLOOP,CANAL_BARGE
+place:SAINT PETERSBURG | canal   | wall=9A8A86 coping=B8AAA2 canal=34 boats=CANAL_SLOOP
+place:SUZHOU         | canal     | wall=8E8C86 coping=A6A49C canal=20 tree=plane boats=HARBOUR_SAMPAN
+place:KURASHIKI      | canal     | wall=8E8C86 coping=C8C4B8 canal=18 tree=cherry boats=HARBOUR_SAMPAN
+place:VENICE         | lagoon    | boats=VENETIAN_GONDOLA
+
+# ---- Promenades -------------------------------------------------------------------------------------------------------
+place:NAPLES         | promenade | rail=painted paint=2E5A6A boats=FISHING_GOZZO
+place:BEIRUT         | promenade | rail=painted paint=3A78B0 width=8
+place:ALEXANDRIA     | promenade | wall=C8B490 coping=E0D0AC boats=FISHING_GOZZO,FELUCCA
+place:ALGIERS        | promenade | coping=F0ECE2 paint=2A68B0 rail=painted
+place:CASABLANCA     | promenade | wall=D8C8A8 coping=EEE4CC
+place:TEL AVIV       | promenade | rail=painted width=8 beach
+place:RIO DE JANEIRO | promenade | rail=none width=9 beach
+place:MIAMI BEACH    | promenade | rail=painted width=8 beach
+place:JERSEY SHORE   | promenade | rail=painted width=8 beach tree=none
+place:GOLD COAST     | promenade | rail=painted beach
+place:PUNTA DEL ESTE | promenade | beach
+place:SOCHI          | promenade | beach tree=palm
+place:VALENCIA       | promenade | beach
+place:OLINDA         | promenade | beach
+place:DOHA           | promenade | wall=D8CCB0 coping=EFE8D4 boats=DHOW
+place:KUWAIT CITY    | promenade | wall=D8CCB0 coping=EFE8D4 boats=DHOW,ABRA_BOAT
+place:SANYA          | promenade | beach
+place:SHANGHAI       | promenade | tree=plane width=8 boats=HARBOUR_SAMPAN
+place:SYDNEY         | promenade | rail=painted paint=2A4A5A
+place:CHICAGO        | promenade | rail=painted paint=30363C tree=maple
+
+# ---- Sea walls --------------------------------------------------------------------------------------------------------
+place:HAVANA         | malecon
+place:MUMBAI         | malecon   | tetrapods width=7 tree=palm
+place:CARTAGENA      | malecon   | wall=C0A878 coping=D8C090
+place:SALVADOR       | malecon   | tree=palm boats=CANAL_SLOOP
+place:PUDUCHERRY     | malecon
+
+# ---- Rivers -----------------------------------------------------------------------------------------------------------
+place:ISFAHAN        | riverside | wall=C8A878 coping=E0C898 tree=plane
+place:KHARTOUM       | riverside | wall=A89070 coping=C8B490 tree=neem boats=FELUCCA width=7
+place:LONDON         | riverside | rail=iron paint=1E2428 wall=9A9488 boats=CANAL_BARGE
+place:AGRA           | riverside | wall=B8765A coping=D8A888 tree=neem boats=HARBOUR_SAMPAN
+place:VARANASI       | riverside | wall=C09070 coping=D8B898 tree=none boats=HARBOUR_SAMPAN
+place:PRAGUE         | riverside | wall=8E8474 coping=A89C88 rail=iron paint=26302C tree=linden boats=CANAL_SLOOP
+place:BUDAPEST       | riverside | wall=A09484 coping=BCB09C rail=iron paint=22342C tree=linden boats=CANAL_BARGE,CANAL_SLOOP
+place:DUBLIN         | riverside | wall=7E7C76 coping=9A9890 rail=parapet tree=none
+place:FLORENCE       | riverside | wall=B49A70 coping=CCB48C rail=parapet tree=none
+place:SEVILLE        | riverside | wall=C8A878 coping=E0C898 rail=iron tree=palm boats=CANAL_SLOOP
+place:TBILISI        | riverside | wall=A08C70 coping=BCA888 rail=iron tree=plane
+place:CAIRO          | riverside | wall=C0AC88 coping=D8C8A8 tree=palm boats=FELUCCA width=7
+
+# ---- Harbours ---------------------------------------------------------------------------------------------------------
+place:ISTANBUL       | harbour   | boats=BOSPHORUS_FERRY,CANAL_SLOOP,FISHING_GOZZO
+place:LISBON         | harbour   | wall=C8B8A0 coping=E4D8C0 boats=MOLICEIRO_BOAT,FISHING_GOZZO,RABELO_BOAT
+place:HAMBURG        | harbour   | wall=8A4A3A boats=CANAL_BARGE,CANAL_SLOOP
+place:HONG KONG      | harbour   | boats=HARBOUR_SAMPAN,HARBOUR_SAMPAN,RED_SAIL_JUNK rail=painted
+place:MACAU          | harbour   | boats=HARBOUR_SAMPAN,RED_SAIL_JUNK
+place:OSAKA          | harbour   | boats=HARBOUR_SAMPAN,CANAL_SLOOP rail=painted
+place:HOI AN         | harbour   | wall=C8A050 coping=D8B868 boats=HARBOUR_SAMPAN
+place:JAKARTA        | harbour   | boats=HARBOUR_SAMPAN,DHONI_BOAT
+place:LAGOS          | harbour   | boats=PANGA_BOAT,HARBOUR_SAMPAN
+place:VALLETTA       | harbour   | wall=D8B878 coping=E8CC90 boats=LUZZU_BOAT
+place:MONTE CARLO    | harbour   | wall=D8CCB4 coping=EEE6D4 boats=SUPERYACHT,CANAL_SLOOP
+place:STOCKHOLM      | harbour   | boats=CANAL_SLOOP,FISHING_GOZZO
+place:HELSINKI       | harbour   | boats=CANAL_SLOOP,FISHING_GOZZO
+place:SEATTLE        | harbour   | boats=FISHING_GOZZO,CANAL_SLOOP
+place:SAN FRANCISCO  | harbour   | boats=FISHING_GOZZO,CANAL_SLOOP
+place:AUCKLAND       | harbour   | boats=CANAL_SLOOP,FISHING_GOZZO rail=painted
+place:VALPARAISO     | harbour   | boats=PANGA_BOAT,FISHING_GOZZO
+place:BERGEN         | harbour   | wall=6A6660 coping=8A867E boats=FISHING_GOZZO,CANAL_SLOOP
+place:PORTO          | harbour   | wall=9A8E7C coping=B4A894 boats=RABELO_BOAT
+place:NEW ORLEANS    | promenade | rail=painted paint=2E3A34 wall=8A5A44
+place:CAPE TOWN      | promenade | rail=painted width=8 tree=palm
+place:DAKAR          | harbour   | boats=PANGA_BOAT tree=palm
+place:MELBOURNE      | promenade | rail=painted paint=34404A tree=plane

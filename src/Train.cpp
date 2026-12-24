@@ -8,7 +8,7 @@
 #include "Architecture.h"
 #include "Data.h"
 #include "Rng.h"
-#include "World.h"
+#include "Waterfront.h"
 
 #include <algorithm>
 #include <cmath>
@@ -35,7 +35,7 @@ const std::vector<TrainLine> &trainLines()
             for ( const std::string &line : dataLines( dataText( "trains.txt" ) ) )
             {
                 const std::vector<std::string> f = splitLine( line, '|' );
-                if ( f.size() != 4 || f[0].empty() )
+                if ( f.size() < 4 || f.size() > 5 || f[0].empty() || ( f.size() == 5 && f[4] != "towns" ) )
                 {
                     ++g_trainErrors;
                     continue;
@@ -50,6 +50,7 @@ const std::vector<TrainLine> &trainLines()
                     t.m_countries.push_back( c );
                 }
                 t.m_speed = static_cast<float>( std::atof( f[2].c_str() ) ) / 3.6f;
+                t.m_towns = f.size() == 5;
                 t.m_coaches = std::clamp( std::atoi( f[3].c_str() ), 1, 16 );
                 if ( t.m_speed <= 0.0f || t.m_countries.empty() ) ++g_trainErrors;
                 out.push_back( std::move( t ) );
@@ -71,7 +72,6 @@ bool stageTrain( const Track &track, int stage, TrainStretch &out )
     if ( !place.m_country || place.m_underwater || place.m_crossing != CrossingE::NONE ||
          place.m_surface.m_lineGlow > 0.0f )
         return false;
-    if ( builtUp( place ) && placeStyles( place ).m_any ) return false;   // it would take a row of a town's houses away
     if ( mayClimbHairpins( place ) || place.m_humps > 0 )
         return false;   // a viaduct beside would fold over the legs, or stay low beside a hump
     const auto &lines = trainLines();
@@ -81,6 +81,8 @@ bool stageTrain( const Track &track, int stage, TrainStretch &out )
              lines[i].m_countries.end() )
             line = static_cast<int>( i );
     if ( line < 0 ) return false;
+    // A viaduct takes a row of a town's houses away: only where the trains run high through the towns.
+    if ( !lines[static_cast<size_t>( line )].m_towns && townPlace( place ) && placeStyles( place ).m_any ) return false;
     const uint64_t h = hash64( track.seed() * 6151 + static_cast<uint64_t>( stage ) * 23 + 7 );
     if ( h % 2 != 0 ) return false;   // one stage in two
     out.m_line = line;

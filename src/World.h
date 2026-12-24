@@ -186,13 +186,6 @@ long landmarkSpot( uint64_t seed, size_t rule, int k, long stage, long segments,
  */
 bool inVillage( uint64_t seed, long j );
 
-/**
- * @brief Whether a place is a town or a city whose houses stand all along the road (else villages here and there).
- * @param[in] place  the place
- * @return true for a town
- */
-bool builtUp( const BiomeDef &place );
-
 /** @brief The chunks around the car. */
 class World
 {

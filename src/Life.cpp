@@ -3034,6 +3034,16 @@ void dogs( Stage &s )
 
 }   // namespace
 
+bool lifePerson( const LifeSite &site, LifeOut &out, uint64_t seed, float theta, LifeDoingE doing )
+{
+    if ( !out.m_people || !site.m_ground ) return false;
+    Stage s{ site, out, seed };
+    Who   w;
+    w.m_pose = doing == LifeDoingE::SITS ? PoseE::SIT_BENCH : doing == LifeDoingE::ANGLES ? PoseE::ROD : PoseE::STAND;
+    w.m_hold = doing == LifeDoingE::ANGLES ? HoldE::ROD : HoldE::NONE;
+    return s.person( 0.0f, 0.0f, theta, w );
+}
+
 bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out )
 {
     if ( !out.m_things || !out.m_people || !site.m_ground ) return false;
