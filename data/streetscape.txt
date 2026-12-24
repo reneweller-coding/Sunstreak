@@ -509,3 +509,19 @@ lamp       | place:DRESDEN, place:FRANKFURT | LAMP_CANDELABRA | reach=0
 wires      | place:MILAN, place:ZURICH, place:BRUSSELS | tram
 tree       | place:LYON, place:MARSEILLE, place:MILAN, place:GLASGOW | PLANE
 tree       | place:ROTTERDAM, place:ZURICH, place:DRESDEN, place:FRANKFURT | LINDEN
+
+# Capitals H
+lamp       | place:ANTALYA, place:ALEPPO, place:JERUSALEM | LAMP_WALL_LANTERN | reach=0.6
+lamp       | place:BURSA | LAMP_CANDELABRA | reach=0
+lamp       | place:IZMIR, place:SHIRAZ | LAMP_GLOBES | reach=0
+wires      | place:IZMIR, place:JERUSALEM | tram
+wires      | place:ADEN, place:ALEPPO, place:RAMALLAH | loose
+wires      | place:MANAMA, place:ABU_DHABI, place:ANTALYA | none
+wires      | place:BURSA, place:SHIRAZ | tidy
+tree       | place:IZMIR, place:MANAMA, place:ABU_DHABI | PALM
+tree       | place:BURSA | PLANE
+tree       | place:ANTALYA | ORANGE*2 PALM
+tree       | place:ALEPPO, place:JERUSALEM | CYPRESS
+tree       | place:RAMALLAH | none
+tree       | place:ADEN | NEEM
+tree       | place:SHIRAZ | CYPRESS PLANE

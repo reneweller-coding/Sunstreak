@@ -2,136 +2,281 @@
 
 place IZMIR | IZMIR | TURKEY | GOLDEN | AEGEAN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 55
+    sky 4A8CD8 F4D8B0
+    ranges 6A7A62 A8B0A0 8
+    sea 0 1 -3
+    water 1E5A8A
+    land A8A49A 9C988E B0ACA2
+    verge B4AC98
+    drive 3 1.2 0.97 3
+    bends 0.35 0.35 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 36
+    c EEE8DC 3A8AA8
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.008 60 180
+    c E8E4DA
+    p PALM 0.1 3 24
+    p UMBRELLA_PINE 0.012 30 90
+    landmark IZMIR_CLOCK 24 36
+    landmark IZMIR_ASANSOR 38 55
+    scatter SIMIT_CART 0.008 2 6
+    scatter TURKISH_TEA_GARDEN 0.006 3 10
+    scatter BOSPHORUS_FERRY 0.003 60 160
+    floating
 
 place BURSA | BURSA | TURKEY | MIST | MARMARA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    cobbles
+    pollution 60
+    sky 7AA0C8 D8DCD8
+    ranges 2E4A38 6A8878 20
+    land 6E8A4E 627E46 78944E
+    verge 7A8A5A
+    hills 24 14 6
+    drive 3 1.0 0.97 5
+    bends 0.45 0.4 0.25
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c D89A48 9A4A32
+    p FLAT_HOUSE 0.08 10 90
+    c E8DCC0 A8543A
+    p BROADLEAF 0.07 3 60 1.2 1.7
+    c 5A8A3A
+    p CYPRESS 0.012 8 70
+    landmark BURSA_ULU 34 46
+    landmark BURSA_IRGANDI 26 40
+    scatter SIMIT_CART 0.006 2 6
+    scatter TURKISH_TEA_GARDEN 0.008 3 9
+    scatter CHESTNUT_ROASTER 0.005 2 5
+    scatter OTTOMAN_FOUNTAIN 0.004 3 8
 
 place ANTALYA | ANTALYA | TURKEY | NOON | MEDITERRANEAN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    cobbles
+    pollution 35
+    sky 2E7AD8 C8E4F4
+    ranges 5A6A80 A0B0C4 18
+    sea 0 1 -9
+    water 0E7A9A
+    land B4A888 A89C7C BCB090
+    verge BCAC8C
+    drive 2 0.95 0.97 3
+    bends 0.55 0.45 0.3
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.21 4 30
+    c F6F0E4 B8582E
+    p FLAT_HOUSE 0.04 10 60
+    c F2E8D4 B8582E
+    p PALM 0.035 3 30
+    p FLOWER_BUSH 0.03 3 14
+    c C8308A
+    p ROCK 0.02 30 80
+    c A89478
+    p SAILBOAT 0.01 40 140
+    c F4F2EC C84030
+    floating
+    landmark ANTALYA_YIVLI 30 44
+    landmark ANTALYA_HADRIAN 24 34
+    scatter BOUGAINVILLEA_WALL 0.008 2 6
+    scatter ORANGE_TREE_ROW 0.006 4 16
+    scatter CARPET_DISPLAY 0.006 2 6
+    scatter SIMIT_CART 0.004 2 5
 
 place ALEPPO | ALEPPO | SYRIA | GOLDEN
     local حلب
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    cobbles
+    pollution 65
+    sky 5A90D0 F0DCB4
+    ranges A89478 D4C4A4 4
+    land C4B08C B8A480 CCB894
+    verge CCB894
+    drive 2 0.95 0.97 3
+    bends 0.4 0.35 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.22 4 32
+    c E8DCC0 8A7A68
+    p FLAT_HOUSE 0.06 10 80
+    c E4D6B8 8A7A68
+    p CYPRESS 0.012 8 60
+    p OLIVE 0.015 10 70
+    p PINE 0.01 14 80
+    landmark ALEPPO_CITADEL 36 44 0.75
+    landmark ALEPPO_CLOCK 22 32
+    scatter SAJ_STALL 0.008 2 6
+    scatter COPPER_STALL 0.006 2 6
+    scatter SPICE_CONES 0.008 2 6
+    scatter OLIVE_OIL_STALL 0.005 2 6
 
 place JERUSALEM | JERUSALEM | ISRAEL | GOLDEN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    cobbles
+    pollution 45
+    sky 3E84D4 F4E2BC
+    ranges A89A78 CCBE9C 6
+    land BCA882 AE9A74 C4B08A
+    verge C4B08A
+    hills 28 18 10
+    drive 2 1.0 0.97 3
+    bends 0.55 0.5 0.3
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.21 4 30
+    c E4CC98 D8D0BC
+    p FLAT_HOUSE 0.1 10 130
+    c E8D2A0 D8D0BC
+    p CYPRESS 0.03 6 80
+    p OLIVE 0.03 5 70
+    landmark JERUSALEM_GATE 28 40
+    landmark JERUSALEM_BRIDGE 46 66 0.95
+    scatter FALAFEL_STAND 0.007 2 6
+    scatter SPICE_CONES 0.005 2 6
+    scatter BENCH_STONE 0.006 2 6
+    scatter POMEGRANATE_STALL 0.005 2 6
 
 place RAMALLAH | RAMALLAH | PALESTINE | MORNING
     local رام الله
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 45
+    sky 4C90DA ECE4CC
+    ranges 8A8A66 B8B494 7
+    land ACA07C 9E9472 B4A884
+    verge B4A884
+    hills 30 16 6
+    drive 3 1.0 0.97 5
+    bends 0.55 0.45 0.3
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.21 4 30
+    c F0EADA B04830
+    p FLAT_HOUSE 0.1 10 130
+    c ECE4D0 B04830
+    p OLIVE 0.035 6 80
+    p PINE 0.018 8 60
+    p CYPRESS 0.012 8 60
+    landmark RAMALLAH_LIONS 18 26
+    landmark RAMALLAH_HALL 24 30
+    scatter FALAFEL_STAND 0.007 2 6
+    scatter OLIVE_OIL_STALL 0.007 2 6
+    scatter SAJ_STALL 0.005 2 6
+    scatter SHISHA_CAFE 0.004 3 8
 
 place MANAMA | MANAMA | BAHRAIN | DUSK
     local المنامة
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 55
+    sky 4A68A8 F0B088
+    sea 0 1 -2
+    water 1C90A0
+    land C4B494 B8A888 CCBC9C
+    verge CCBC9C
+    drive 3 1.3 0.98 0
+    bends 0.3 0.3 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 32
+    c F4F0E4 2E5A7A
+    p GLASS_TOWER 0.02 50 220
+    c 6AA0B8
+    p DATE_PALM 0.05 3 30
+    p SAILBOAT 0.006 40 140
+    c F0E8D8 7A5A3A
+    floating
+    landmark MANAMA_SAILS 85 120 0.75
+    landmark MANAMA_GATE 24 34
+    scatter DHOW 0.008 30 130
+    floating
+    scatter SHISHA_CAFE 0.005 3 8
+    scatter SPICE_CONES 0.005 2 6
 
 place ABU_DHABI | ABU DHABI | UAE | DESERT
     local أبوظبي
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 45
+    sky 3E8CE0 E4E4D8
+    sea 0 1 -2
+    water 14A0AC
+    land B4B09C 7E9E5A C8BC9C
+    verge 6E9A4A
+    drive 4 1.4 0.98 0
+    bends 0.25 0.3 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 32
+    c F4F0E6 2AA0A4
+    p GLASS_TOWER 0.022 60 240
+    c D0E0E8
+    p PALM 0.09 2 26
+    p FLOWER_BUSH 0.02 2 10
+    c D83C6A
+    landmark ABUDHABI_FIVE 85 120 0.75
+    landmark ABUDHABI_LEANING 70 100 0.75
+    scatter DHOW 0.004 40 140
+    floating
+    scatter PLAZA_FOUNTAIN 0.004 3 10
 
 place ADEN | ADEN | YEMEN | HAZE | ADEN
     local عدن
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 55
+    sky 7AA8D0 E8D8BC
+    ranges 2C2220 584440 24
+    sea 0 1 -3
+    water 1A6A80
+    land A89070 9A8264 B09878
+    verge B09878
+    hills 26 18 0
+    drive 2 1.0 0.96 6
+    bends 0.5 0.4 0.2
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 30
+    c E8D8B4 6A5A4A
+    p FLAT_HOUSE 0.08 8 60
+    c E4D0A8 6A5A4A
+    p ROCK 0.04 24 200
+    c 3A2E2A
+    p BUTTE 0.012 60 240
+    c 3E302A
+    p DATE_PALM 0.014 4 30
+    landmark ADEN_CLOCK 30 46
+    landmark ADEN_TANKS 26 34
+    scatter DHOW 0.008 30 120
+    floating
+    scatter FUL_CART 0.006 2 6
+    scatter SPICE_CONES 0.005 2 6
+    scatter SHISHA_CAFE 0.005 3 8
 
 place SHIRAZ | SHIRAZ | IRAN | MORNING | FARS
     local شیراز
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 60
+    sky 4E92D8 F0E4C8
+    ranges 8A6A58 C4A890 14
+    land A89A70 7E8A4E B8A47C
+    verge 8A8A54
+    drive 3 1.1 0.97 3
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 34
+    c C8986A 1E8A98
+    p FLAT_HOUSE 0.05 10 80
+    c C49464 1E8A98
+    p CYPRESS 0.06 4 60
+    p BROADLEAF 0.03 5 50
+    c 547A36
+    p FLOWER_BUSH 0.03 2 12
+    c D8486A
+    landmark SHIRAZ_CITADEL 36 50
+    landmark SHIRAZ_PAVILION 22 32
+    scatter POMEGRANATE_STALL 0.007 2 6
+    scatter TILED_FOUNTAIN 0.005 3 9
+    scatter CARPET_DISPLAY 0.005 2 6
+    scatter ROSE_HARVEST 0.002 12 40
