@@ -66,16 +66,44 @@ shape FLOWERPOT_ROCKS
     box 6 0.1 0 14 0.1 60 7A6A5A
 
 shape PARLIAMENT_AU
-    # Canberra's parliament under its grass roof, the steel flagpole pyramid above.
-    blob 0 0 0 50 10 80 6A9A4A 0.05
-    box 26 6 0 8 6 30 E8E4D8
-    repeat 9 0 0 6
-    cyl 34 0 -24 0.5 0.5 10 6 F0EEE6
+    # Canberra's parliament as one sees it across the lake: its lawn running down to the water, long white halls with
+    # deep colonnades to either side of the portico, the grassed hill rising behind them, and over it the great
+    # four-legged steel mast with the flag.
+    tbox 0 -1.5 0 42 74 0 0.9 0 38 70 6AA04A
+    blob -8 0 0 26 17 50 78A852 0.04
+    tbox 38 -1.5 0 3 60 38 1.1 0 1.6 58 CFC8B8
+    box 14 5.4 0 5 4.6 12 F4F2EA
+    box 19.1 4.8 0 0.1 3.6 10.4 24384A glass
+    repeat 7 0 0 3.6
+    box 21 5 -10.8 0.5 4.2 0.45 FFFDF6
+    box 18.4 9.8 0 3.6 0.7 12.6 F4F2EA
+    mirror
+    box 14 4.2 32 4 3.4 19 ECE8DC
+    mirror
+    box 18.1 3.8 32 0.1 2.5 18 2C4252 glass
+    repeat 9 0 0 4.3
+    mirror
+    box 19.4 4 14.8 0.4 3.1 0.35 F8F6EE
+    mirror
+    box 16.6 7.5 32 3.4 0.5 19.6 F4F2EA
     mirror
     mirrorx
-    tube 8 10 12 0 80 0 0.5 4 D0D4D8
-    tube 0 80 0 0 86 0 0.15 4 D0D4D8
-    box 0 84 0.5 0.05 1.2 2 1A3A8A
+    tube 12 10 14 2.4 50 2.4 0.95 6 C4CAD0
+    box 0 50 0 3 0.7 3 B4BAC2
+    cyl 0 50 0 0.7 0.45 32 8 C4CAD0
+    box 0 76.5 6.2 0.12 3.6 5.8 20388A
+    box 0 78.3 2.9 0.16 0.45 2.5 F4F4F0
+    box 0 78.3 2.9 0.16 1.8 0.45 F4F4F0
+    box 0 78.3 2.9 0.2 0.22 2.5 C83030
+    box 0 78.3 2.9 0.2 1.8 0.22 C83030
+    repeat 5 0 0 13
+    tube 31 0.8 -58 31 4 -58 0.3 6 7A6A54
+    repeat 5 0 0 13
+    blob 31 6 -58 2.6 3 2.6 4E8A3A 0.35
+    repeat 3 0 0 13
+    tube 31 0.8 32 31 4 32 0.3 6 7A6A54
+    repeat 3 0 0 13
+    blob 31 6 32 2.6 3 2.6 4E8A3A 0.35
 
 shape CITE_CARCASSONNE
     # The walled city on its hill: two rings of walls and many pointed towers.

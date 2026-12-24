@@ -41,24 +41,27 @@ place NAN_MADOL | NAN MADOL | MICRONESIA | MIST
     p HUT 0.01 8 60
 
 place MAJURO | MAJURO | MARSHALL ISLANDS | TROPICAL
-    sea 1 1 -1
+    sea 1 0 -12
     water 30C0D0
     land E8E0C8 DCD4BC 6A9A4A
     verge F0E8D8
     hills 0 0 0
     drive 2 0.3 0.96 16
     bends 0.25 0.25 0.0
-    p PALM 0.35 2 11
-    p FLAT_HOUSE 0.04 3 11
-    c E8C890 8A8A8A
-    pastel
     p BOAT 0.03 36 150
     c 2A8AC8 F0F0F0
     pastel
     floating
+    town
+    lamps 40
+    posts 0
+    p ROW_HOUSES 0.17 3 11
+    c E8C890 8A8A8A
+    p PALM 0.2 2 11
+    landmark MAJURO_CANOE_HOUSE 14 20
 
 place TARAWA | TARAWA | KIRIBATI | TROPICAL
-    sea 1 1 -1
+    sea 1 0 -14
     water 2AC8C8
     land E8E0C8 DCD4BC 6A9A4A
     verge F0E8D8
@@ -66,11 +69,15 @@ place TARAWA | TARAWA | KIRIBATI | TROPICAL
     drive 2 0.25 0.95 16
     bends 0.25 0.25 0.0
     bridges 0.4 CAUSEWAY D8D4C8
-    p PALM 0.4 2 11
-    p HUT 0.04 3 11
     p BOAT 0.03 36 150
     c 6A4A30 E8E0D0
     floating
+    town
+    p FLAT_HOUSE 0.02 4 8
+    c F0ECE0 8A9498
+    p PALM 0.2 2 11
+    scatter TARAWA_BUIA 0.1 7 9 0.95 1.05
+    landmark TARAWA_MANEABA 18 24
 
 place NAURU | NAURU | NAURU | NOON
     sea 0 1 -3

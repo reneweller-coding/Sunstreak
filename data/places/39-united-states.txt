@@ -471,19 +471,19 @@ place MYSTIC | MYSTIC SEAPORT | USA | MORNING | CONNECTICUT
     land 5E8A44 56803E 5E7A4E
     hills 12 4 4
     drive 2 0.5 1.0 6
-    bends 0.45 0.4 0.3
     bridges 0.2 BEAM
-    p HOUSE 0.03 6 50
-    c F2F0EA 2A3A4A
-    p CHURCH 0.006 20 100
+    town
+    bends 0.3 0.25 0.25
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.22 3 24
     c F2F0EA 4A4A50
-    p SHIP 0.004 40 150
-    floating
-    p BROADLEAF 0.1 4 80
+    p BROADLEAF 0.05 30 80
     c 4E8A3E
-    p STONE_WALL 0.2 3 3 1 1
-    scatter CLAPBOARD_HOUSE 0.03 8 80
-    c F2F2EE 3A3A40
+    p CHURCH 0.004 45 100
+    c F2F0EA 4A4A50
+    landmark MYSTIC_WHALER 16 24
+    floating
 
 place NEWPORT | NEWPORT | USA | MORNING | RHODE ISLAND
     sea 1 0 -12
@@ -491,17 +491,18 @@ place NEWPORT | NEWPORT | USA | MORNING | RHODE ISLAND
     land 6A9A50 609048 5E8A50
     hills 10 0 6
     drive 2 0.5 1.0 6
-    bends 0.4 0.35 0.3
     bridges 0.3 SUSPENSION 4A6A5A
-    p COLUMNS 0.006 30 100
-    p HOUSE 0.02 10 60
-    c E8E0D0 3A3A40
-    p HEDGE 0.2 3 3 1 1
     p SAILBOAT 0.03 40 250
     floating
-    p LIGHTHOUSE 0.002 30 120
-    scatter CLAPBOARD_HOUSE 0.03 8 80
-    c F2F2EE 3A3A40
+    town
+    bends 0.3 0.25 0.25
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.23 3 24
+    c 8E8A80 4A4A50
+    p HEDGE 0.04 30 40 1 1
+    p LIGHTHOUSE 0.002 40 120
+    landmark NEWPORT_STONE_MILL 20 28
 
 place CAPE_COD | CAPE COD | USA | MORNING | MASSACHUSETTS
     sea 1 0 -4

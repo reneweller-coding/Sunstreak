@@ -119,8 +119,19 @@ place:DILI | promenade | rail=parapet tree=banyan
 place:VERACRUZ       | malecon   | wall=C8B89C coping=E0D4BC boats=PANGA_BOAT,FISHING_GOZZO
 place:CAMPECHE       | malecon   | wall=B8A484 coping=D8C8A4 boats=PANGA_BOAT
 place:GUERRERO       | malecon   | boats=PANGA_BOAT beach
-place:CANBERRA       | promenade | rail=painted paint=4A5A60 tree=plane
 
 # Real cities E
 place:MIYAJIMA | promenade | rail=balustrade tree=none
 place:UTTARAKHAND | riverside | wall=C8A880 coping=E0CCA8 tree=neem boats=HARBOUR_SAMPAN
+
+
+# Old towns G
+place:GUATAPE          | promenade | rail=painted paint=C8382A boats=PANGA_BOAT tree=none
+place:MICHOACAN        | malecon   | wall=8A7A68 coping=B8A890 boats=MARIPOSA_CANOE tree=none
+place:BAJA_SUR         | malecon   | wall=C8B090 coping=E8D8B8 boats=PANGA_BOAT beach tree=palm
+place:RIO_NEGRO        | promenade | rail=parapet coping=8A847A boats=CANAL_SLOOP tree=none
+place:TIERRA_DEL_FUEGO | harbour   | boats=FISHING_GOZZO,PANGA_BOAT tree=none
+place:NEWPORT          | harbour   | boats=CANAL_SLOOP,FISHING_GOZZO tree=none
+place:MYSTIC           | harbour   | boats=CANAL_SLOOP tree=none
+place:ENGLISH_HARBOUR  | harbour   | wall=B8A888 coping=D0C0A0 boats=CANAL_SLOOP,PANGA_BOAT tree=palm
+place:CANBERRA         | promenade | rail=painted paint=4A5A60 tree=plane

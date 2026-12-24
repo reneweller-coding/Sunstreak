@@ -402,17 +402,18 @@ place GUATAPE | GUATAPE | COLOMBIA | MORNING | ANTIOQUIA
     water 2A6A8A
     land 5E9A48 549040 5E8A50
     hills 20 6 6
-    drive 2 0.4 0.97 15
-    bends 0.5 0.45 0.45
-    p FLAT_HOUSE 0.04 6 50
-    c F2F0EA E05A3A
-    pastel
-    p BROADLEAF 0.12 4 100
-    c 3E7A32
     landmark PENOL_ROCK 120 200
-    scatter CASITA 0.05 7 60
-    c E8A040 2A6A9A
-    pastel
+    town
+    cobbles
+    drive 2 0.4 0.97 15
+    bends 0.35 0.3 0.35
+    lamps 28
+    posts 0
+    p ROW_HOUSES 0.26 3 24
+    c E8A020 B0583A
+    p BROADLEAF 0.06 40 100
+    c 3E7A32
+    landmark GUATAPE_CHURCH 24 34
 
 place TAYRONA | TAYRONA | COLOMBIA | TROPICAL | MAGDALENA
     sea 1 0 -6

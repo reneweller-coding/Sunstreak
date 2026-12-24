@@ -1129,18 +1129,9 @@ int main( int argc, char **argv )
         {   // Regions (src/Regions.h): every town has a house shape and a landmark no other place has, every country of
             // the tour its own roads, waters, air, vehicles, plates and shop signs.
             const RegionReport report = regionReport();
-            // The gaps there are today. Whoever closes one takes it out of the list; no new one comes in.
-            const std::set<std::string> gaps = { "SUBURB", "HARBOR", };
-            std::set<std::string> found;
-            std::string           news;
+            std::string news;
             for ( const RegionEntry &e : report.m_places )
-                if ( e.m_town && ( e.m_shapes == 0 || e.m_landmarks == 0 ) )
-                {
-                    found.insert( e.m_name );
-                    if ( !gaps.count( e.m_name ) ) news += e.m_name + " ";
-                }
-            for ( const std::string &name : gaps )
-                if ( !found.count( name ) ) news += name + "(has no gap any more) ";
+                if ( e.m_town && ( e.m_shapes == 0 || e.m_landmarks == 0 ) ) news += e.m_name + " ";
             if ( !news.empty() ) std::printf( "      towns: %s\n", news.c_str() );
             check( news.empty(), "every town has a house shape and a landmark of its own" );
             // Per topic the least rank a country must reach at all its places (whereRank()).

@@ -105,3 +105,11 @@ SETTS | place:GILAN | A89878 76684E | size=0.4
 EARTH    | place:YAMOUSSOUKRO | B0603C 8A4228 | size=1.0
 SLABS    | place:DUBAI, place:DOHA | D8CCB0 BCAE90 | size=0.6
 SETTS    | place:HARAR, place:KATHMANDU_VALLEY | A08068 7A6050 | size=0.6
+
+# Old towns G
+SETTS    | place:GUATAPE, place:MICHOACAN | B0A494 8A7E70 | size=0.6
+BRICK    | place:PUEBLA | B0604A 8A4638 | size=0.25
+SETTS    | place:RIO_NEGRO, place:NEWPORT | 9A948C 746E66 | size=0.7
+TIMBER   | place:MYSTIC, place:TIERRA_DEL_FUEGO | 9A7A58 75593E | size=0.25
+BRICK    | place:ENGLISH_HARBOUR, place:HARBOR | A86048 84463A | size=0.22
+SLABS    | place:BAJA_SUR | E0CCA8 BCA480 | size=0.7

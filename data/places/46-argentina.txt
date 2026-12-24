@@ -9,14 +9,17 @@ place TIERRA_DEL_FUEGO | USHUAIA | ARGENTINA | OVERCAST | TIERRA DEL FUEGO
     ranges 4A5058 E8ECF2 10
     hills 20 6 6
     drive 2 0.2 0.95 14
-    bends 0.45 0.4 0.4
-    p SPRUCE 0.15 4 120
-    p COTTAGE 0.01 10 60
-    c C83A2A 3A3A40
-    pastel
-    p DEAD_TREE 0.04 4 80
-    landmark STRIPED_LIGHTHOUSE 80 140
-    c F2F0EA C83A2A
+    town
+    bends 0.35 0.3 0.3
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.24 3 24
+    c D83C30 3A3A40
+    p SPRUCE 0.08 40 120
+    p DEAD_TREE 0.015 45 90
+    landmark USHUAIA_END_SIGN 12 18
+    landmark USHUAIA_ECLAIREURS 30 60
+    floating
 
 place RIO_NEGRO | BARILOCHE | ARGENTINA | ALPINE | RIO NEGRO
     sea 1 0 -8
@@ -25,14 +28,18 @@ place RIO_NEGRO | BARILOCHE | ARGENTINA | ALPINE | RIO NEGRO
     water 2A5A8A
     land 5E9A48 549040 5E8A50
     ranges 4A5A6A E8ECF2 12
-    hills 40 10 20
     drive 2 0.4 0.97 14
-    bends 0.6 0.5 0.5
-    p SPRUCE 0.25 4 150
-    p CHALET 0.015 10 80
-    c E8E0D0 6A4A3A
     p PEAK 0.005 200 450 1.2 1.6
     c 7A7E86 EEF0F4
+    town
+    hills 30 10 20
+    bends 0.4 0.35 0.4
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.24 3 24
+    c 7C766C 4A505A
+    p SPRUCE 0.18 34 150
+    landmark BARILOCHE_CIVIC_CENTRE 30 42
 
 place NEUQUEN | LANIN | ARGENTINA | MORNING | NEUQUEN
     land 8AA058 7E9450 8A9A68
