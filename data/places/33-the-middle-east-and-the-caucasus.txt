@@ -27,6 +27,9 @@ place DOHA | DOHA | QATAR | DUSK
     c 8A5A3A E8E0D0
     floating
     landmark DOHA_STACKED_MUSEUM 36 60
+    # Real cities B
+    p FLAT_HOUSE 0.22 4 40
+    c D8C098 8A6A48
 
 place KING_FAHD | KING FAHD CAUSEWAY | BAHRAIN | DESERT
     local جسر الملك فهد

@@ -132,14 +132,18 @@ place LUXOR | LUXOR | EGYPT | NOON | LUXOR
     drive 2 0.6 0.98 7
     bends 0.25 0.25 0.05
     landmark COLOSSI 50 90
-    landmark OBELISK 40 70 0.14
-    p COLUMNS 0.02 10 80
-    p RUIN 0.01 10 80
-    p DATE_PALM 0.15 3 60
-    p SAILBOAT 0.03 40 150
+    p COLUMNS 0.008 45 90
+    p RUIN 0.004 45 90
+    p DATE_PALM 0.18 3 60
+    scatter FELUCCA 0.04 30 140
     c F4F2EA F0EEE6
     floating
     p BALLOON 0.004 100 300
-    p FLAT_HOUSE 0.03 8 60
+    p FLAT_HOUSE 0.22 5 45
     c D8C8A8 B8A888
-    p CAMEL 0.008 10 60
+    p CAMEL 0.004 40 80
+    # Real cities B
+    town
+    lamps 40
+    landmark LUXOR_TEMPLE 24 34
+    scatter LUXOR_CALECHE 0.025 1.6 3

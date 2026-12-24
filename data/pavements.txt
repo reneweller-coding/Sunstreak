@@ -62,3 +62,8 @@ TIMBER   | place:ATLANTIC_ROAD, place:BATHSHEBA | 8E7A64 6A5844 | size=0.25
 EARTH    | place:MARRAKECH, place:JAIPUR | B8785A 96583E | size=1.0
 BRICK    | place:CHARLESTON, place:SAVANNAH | A8624A 86493A | size=0.2
 SETTS    | place:KRAKOW, place:TALLINN | 928A82 706860 | size=1.1
+
+# Real cities B
+EARTH    | place:YAMOUSSOUKRO | B0603C 8A4228 | size=1.0
+SLABS    | place:DUBAI, place:DOHA | D8CCB0 BCAE90 | size=0.6
+SETTS    | place:HARAR, place:KATHMANDU_VALLEY | A08068 7A6050 | size=0.6

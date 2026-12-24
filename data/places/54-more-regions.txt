@@ -331,13 +331,18 @@ place ANKARA | ANKARA | TURKEY | NOON | CENTRAL ANATOLIA
 
 place KONYA | KONYA | TURKEY | GOLDEN | CENTRAL ANATOLIA
     land B8A878 AC9C70 B0A07A
-    fields 0.6 D8C060 B8A050 8AA04A
-    drive 2 0.4 0.98 11
+    fields 0.15 D8C060 B8A050 8AA04A
+    drive 3 0.7 0.98 11
     bends 0.2 0.2 0.1
-    p FLAT_HOUSE 0.02 8 60
+    p FLAT_HOUSE 0.24 5 45
     c E8DCC0 A8583A
     p MOSQUE 0.003 60 200
-    landmark MEVLANA 40 70
+    landmark MEVLANA 28 44
+    # Real cities B
+    town
+    lamps 35
+    p PINE 0.02 20 120
+    landmark KONYA_PORTAL 16 24
 
 place GOBEKLI_TEPE | GOBEKLI TEPE | TURKEY | DESERT | SOUTHEASTERN ANATOLIA
     land C8B088 BCA47E B8A080
@@ -451,12 +456,17 @@ place HARAR | HARAR | ETHIOPIA | GOLDEN | HARARI
     hills 16 4 4
     drive 2 0.3 0.95 12
     bends 0.45 0.4 0.35
-    p FLAT_HOUSE 0.05 6 50
+    p FLAT_HOUSE 0.28 4 30
     c F0D8A0 3A8A6A
     pastel
-    p MOSQUE 0.004 40 150
-    p FORT 0.003 30 100
+    p MOSQUE 0.003 45 150
+    p FORT 0.001 70 120
     c C8A880 8A7A60
+    # Real cities B
+    town
+    cobbles
+    lamps 35
+    landmark HARAR_GATE 14 19
 
 place MAASAI_MARA | MAASAI MARA | KENYA | GOLDEN | NAROK
     land B8A868 AC9C60 C0A870
