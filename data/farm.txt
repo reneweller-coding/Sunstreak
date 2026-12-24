@@ -8,8 +8,8 @@
 # inside it). Of the cover, yard and rows lines a field takes one at most; of the edge and scatter lines one too.
 
 # --- Glass, plastic and foil
-GLASSHOUSE_FARM | country:NETHERLANDS | all | any | 0.25 | cover
-GLASSHOUSE_FARM | country:BELGIUM, DENMARK | all | any | 0.08 | cover
+GLASS_ROWS | country:NETHERLANDS | all | any | 0.25 | cover
+GLASS_ROWS | country:BELGIUM, DENMARK | all | any | 0.08 | cover
 PLASTIC_SHEDS | region:SPAIN/ANDALUSIA, MURCIA | all | any | 0.35 | cover
 PLASTIC_SHEDS | region:TURKEY/MEDITERRANEAN, country:MOROCCO, region:ITALY/SICILY | all | any | 0.20 | cover
 VINYL_GREENHOUSES | country:JAPAN, SOUTH KOREA, CHINA, KENYA, ECUADOR, COLOMBIA | all | any | 0.10 | cover
@@ -21,21 +21,21 @@ HOP_POLES_BARE | all | all | hops | 1.0 | rows
 OAST_HOUSE | country:ENGLAND, region:AUSTRALIA/TASMANIA | all | hops | 0.4 | scatter
 
 # --- Farmsteads and barns beside the fields
-RED_BARN | country:USA, CANADA | all | any | 0.08 | yard
-DAIRY_BARN_SILO | region:USA/WISCONSIN, VERMONT, NEW YORK, MINNESOTA, PENNSYLVANIA, country:CANADA | all | any | 0.07 | yard
-GREY_SILOS_FARM | fleet:EASTERN | all | any | 0.05 | yard
-FLEMISH_SQUARE_FARM | country:BELGIUM, FRANCE | all | any | 0.04 | yard
-STOLP_FARMHOUSE | country:NETHERLANDS | all | any | 0.05 | yard
-MASSERIA | region:ITALY/APULIA, SICILY, BASILICATA | all | any | 0.07 | yard
-CORTIJO | region:SPAIN/ANDALUSIA, EXTREMADURA, CASTILE-LA MANCHA | all | any | 0.06 | yard
-ESTANCIA_HOUSE | country:ARGENTINA, URUGUAY | all | any | 0.05 | yard
-DANISH_HALF_TIMBER_FARM | country:DENMARK | all | any | 0.05 | yard
-TUSCAN_FARMHOUSE | region:ITALY/TUSCANY, UMBRIA | all | any | 0.07 | yard
-TOBACCO_BARN | region:USA/KENTUCKY, TENNESSEE, NORTH CAROLINA, VIRGINIA | all | any | 0.10 | yard
-PALM_TOBACCO_BARN | country:CUBA | all | any | 0.12 | yard
-COFFEE_DRYING_PATIO | country:BRAZIL, COLOMBIA, GUATEMALA, COSTA RICA | all | coffee_bushes | 0.15 | yard
-SASAK_RICE_BARN | country:INDONESIA | all | any | 0.06 | yard
-STILT_GRANARY | country:LAOS, CAMBODIA, THAILAND, MYANMAR, PHILIPPINES, ETHIOPIA, TANZANIA, MADAGASCAR, GHANA, NIGERIA, MALI, SENEGAL | all | any | 0.08 | yard
+RED_BARN | country:USA, CANADA | all | any | 0.03 | yard
+DAIRY_BARN_SILO | region:USA/WISCONSIN, VERMONT, NEW YORK, MINNESOTA, PENNSYLVANIA, country:CANADA | all | any | 0.03 | yard
+GREY_SILOS_FARM | fleet:EASTERN | all | any | 0.02 | yard
+FLEMISH_SQUARE_FARM | country:BELGIUM, FRANCE | all | any | 0.02 | yard
+STOLP_FARMHOUSE | country:NETHERLANDS | all | any | 0.02 | yard
+MASSERIA | region:ITALY/APULIA, SICILY, BASILICATA | all | any | 0.03 | yard
+CORTIJO | region:SPAIN/ANDALUSIA, EXTREMADURA, CASTILE-LA MANCHA | all | any | 0.02 | yard
+ESTANCIA_HOUSE | country:ARGENTINA, URUGUAY | all | any | 0.02 | yard
+DANISH_HALF_TIMBER_FARM | country:DENMARK | all | any | 0.02 | yard
+TUSCAN_FARMHOUSE | region:ITALY/TUSCANY, UMBRIA | all | any | 0.03 | yard
+TOBACCO_BARN | region:USA/KENTUCKY, TENNESSEE, NORTH CAROLINA, VIRGINIA | all | any | 0.04 | yard
+PALM_TOBACCO_BARN | country:CUBA | all | any | 0.05 | yard
+COFFEE_DRYING_PATIO | country:BRAZIL, COLOMBIA, GUATEMALA, COSTA RICA | all | coffee_bushes | 0.06 | yard
+SASAK_RICE_BARN | country:INDONESIA | all | any | 0.02 | yard
+STILT_GRANARY | country:LAOS, CAMBODIA, THAILAND, MYANMAR, PHILIPPINES, ETHIOPIA, TANZANIA, MADAGASCAR, GHANA, NIGERIA, MALI, SENEGAL | all | any | 0.03 | yard
 SOLAR_GREENHOUSE_CN | region:CHINA/SHANDONG, HEBEI, LIAONING, HENAN, SHAANXI | all | any | 0.12 | cover
 
 # --- In the fields and at their edge

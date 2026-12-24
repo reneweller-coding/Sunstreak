@@ -25,7 +25,6 @@ shape PLASTIC_SHEDS
     box 0 2.55 0 3.02 0.03 14.02 B8BCB8
     repeat 6 -6.4 0 0
     box 3.02 1 6 0.01 1 0.8 9AA09A
-    box -16 0.02 0 22 0.02 16 B8A888
 
 # Low foil tunnels over strawberries and early vegetables.
 shape FOIL_TUNNELS
@@ -145,3 +144,12 @@ shape HAY_RACKS
     tube 0 1.8 -8 0 1.8 -4.5 0.04 3 6A5238
     repeat 3 0 0 6
     tbox 0 0.45 -6.25 0.42 1.8 0 1.95 -6.25 0.1 1.75 C2AC68
+
+# Glasshouses in long rows: ridged glass, the grow lights a low warm line along the side towards the road.
+shape GLASS_ROWS
+    box 0 1.6 0 8 1.6 14 9AB0BA glass
+    repeat 8 2 0 0
+    gable -7 3.2 0 1 14 0.6 0 B8C8D0 C8D8E0
+    repeat 6 0 0 5.2
+    box 8.02 1.4 -13 0.02 1.5 0.08 E8EEF0
+    box 8.01 0.55 0 0.01 0.18 13 6A5A38 lit
