@@ -1,0 +1,574 @@
+# Villages of the land A: everyday houses of the countries of Europe, Africa and the Americas that only had the house of
+# their part of the world (data/architecture.txt puts them in the place of the general buildings). Fronts to +x, centred
+# on their plot, a path to the door; key A: the walls, key B: the roof.
+
+# --- South America -----------------------------------------------------------
+
+shape VL_CRIOLLA_HOUSE
+    # A creole house of the Argentine north: one high storey of painted plaster, tall doors and barred windows, a
+    # moulded parapet that hides the flat roof.
+    box 0 2.3 0 3.6 2.3 5 A
+    box 3.64 0.35 0 0.05 0.35 5 A:0.7
+    box 3.7 4.35 0 0.12 0.12 5.08 F0EBDC
+    box 0 4.9 0 3.6 0.3 5 A
+    box 3.66 5.27 0 0.1 0.08 5.06 F0EBDC
+    box 0 4.62 0 3.45 0.02 4.85 B
+    casements 3.6 0.7 -5 0 1 3.6 2.6 1 1 0.95 2.3 F0EBDC lit 0.35 head F0EBDC sill B8B0A0 bar
+    casements 3.6 0.7 1.4 0 1 3.6 2.6 1 1 0.95 2.3 F0EBDC lit 0.35 head F0EBDC sill B8B0A0 bar
+    box 3.62 1.45 0 0.03 1.45 0.6 5A4030
+    box 3.66 3.05 0 0.06 0.1 0.8 F0EBDC
+    box 3.65 5.0 0 0.02 0.18 0.7 F0EBDC
+    casements -3.6 1 5 0 -1 10 1.8 3 1 0.8 1.2 6A4A30 lit 0.25
+    casements -3.6 1 -5 1 0 7.2 1.8 2 1 0.6 0.9 6A4A30 lit 0.25
+    box 5.2 0.02 0 1.56 0.02 0.55 9A9082
+
+shape VL_CHACO_RANCHO
+    # A rancho of the Chaco and Paraguay: low walls of clay and brick (key A), a wide roof of palm trunks and thatch
+    # (key B) carried out over a deep gallery on posts.
+    box -1 1.4 0 2.4 1.4 4.4 A
+    quad 1.4 3.7 5.1 1.4 3.7 -5.1 -1.2 4.6 -5.1 -1.2 4.6 5.1 B
+    quad -1.2 4.6 5.1 -1.2 4.6 -5.1 -4 2.7 -5.1 -4 2.7 5.1 B:0.82
+    quad 4.2 2.5 5.1 4.2 2.5 -5.1 1.4 3.7 -5.1 1.4 3.7 5.1 B:0.92
+    tri 1.4 2.8 4.4 -1 4.55 4.4 -3.4 2.8 4.4 A:0.85
+    tri -3.4 2.8 -4.4 -1 4.55 -4.4 1.4 2.8 -4.4 A:0.85
+    box 1.4 3.2 0 0.04 0.45 4.4 A:0.85
+    tube 4 0 -4.8 4 2.55 -4.8 0.11 5 6A4A32
+    tube 4 0 -1.6 4 2.55 -1.6 0.11 5 6A4A32
+    tube 4 0 1.6 4 2.55 1.6 0.11 5 6A4A32
+    tube 4 0 4.8 4 2.55 4.8 0.11 5 6A4A32
+    box 1.42 1.0 -0.6 0.03 1.0 0.5 4A3424
+    casements 1.4 0.9 -3.6 0 1 2 1.2 1 1 0.9 0.9 6A4A30 lit 0.3
+    casements 1.4 0.9 1.4 0 1 2 1.2 1 1 0.9 0.9 6A4A30 lit 0.3
+    casements -3.4 0.9 4.4 0 -1 8.8 1.2 2 1 0.7 0.8 6A4A30 lit 0.2
+    cyl 2.6 0 3.4 0.35 0.25 0.8 7 9A5A3A
+    box 3 0.04 0 1.5 0.04 4.6 A0805C
+
+shape VL_CORREDOR_ADOBE
+    # A country house with a corridor, of the valleys of Chile, Honduras and old California: whitewashed adobe (key A),
+    # a long roof of curved tiles (key B) that runs out over wooden posts.
+    box -0.8 1.65 0 2.8 1.65 5.2 A
+    box -0.8 0.3 0 2.84 0.3 5.24 8A7A68
+    gable -0.8 3.3 0 2.8 5.2 1.5 0.25 B A
+    quad 4.3 2.65 5.45 4.3 2.65 -5.45 2.0 3.35 -5.45 2.0 3.35 5.45 B:0.9
+    tube 4.1 0.2 -5.1 4.1 2.7 -5.1 0.1 4 5A3A24
+    tube 4.1 0.2 -2.55 4.1 2.7 -2.55 0.1 4 5A3A24
+    tube 4.1 0.2 0 4.1 2.7 0 0.1 4 5A3A24
+    tube 4.1 0.2 2.55 4.1 2.7 2.55 0.1 4 5A3A24
+    tube 4.1 0.2 5.1 4.1 2.7 5.1 0.1 4 5A3A24
+    box 3.1 0.1 0 1.2 0.1 5.3 A86C50
+    box 2.02 1.15 -1.2 0.03 1.15 0.55 6A4228
+    box 2.02 1.15 2.8 0.03 1.15 0.5 6A4228
+    casements 2 0.9 -4.8 0 1 2.6 1.6 1 1 0.9 1.2 5A3A24 lit 0.35 head 5A3A24
+    casements 2 0.9 0 0 1 2 1.6 1 1 0.9 1.2 5A3A24 lit 0.35 head 5A3A24
+    casements -3.6 1 5.2 0 -1 10.4 1.6 3 1 0.6 0.8 5A3A24 lit 0.25
+    casements -3.6 1 -5.2 1 0 5.6 1.6 1 1 0.6 0.8 5A3A24 lit 0.2
+    box -2.2 4.9 2.6 0.3 0.6 0.3 A:0.9
+    box 5.4 0.02 -1.2 1.2 0.02 0.5 9A9082
+
+shape VL_BR_PLATIBANDA
+    # A house of the Brazilian north-east: a narrow painted front with a shaped parapet (the platibanda) in white
+    # mouldings, a door and two windows with frames, the tiled roof behind.
+    box 0 1.7 0 4 1.7 3.8 A
+    gable 0 3.4 0 3.6 3.8 1.3 0.02 B A
+    box 3.85 3.9 0 0.15 0.5 3.8 A
+    box 3.95 3.42 0 0.1 0.1 3.86 F4F2EA
+    box 3.9 4.45 0 0.18 0.07 3.86 F4F2EA
+    box 3.85 4.75 0 0.14 0.25 1.3 A
+    tri 3.99 5.0 1.3 3.99 5.0 -1.3 3.99 5.7 0 A
+    box 3.9 5.02 1.35 0.18 0.1 0.12 F4F2EA
+    box 3.9 5.02 -1.35 0.18 0.1 0.12 F4F2EA
+    box 4.02 4.55 0 0.03 0.28 0.28 F4F2EA
+    repeat 3 0 0 2.4
+    box 4.02 3.9 -2.4 0.03 0.22 0.7 F4F2EA
+    box 4.02 1.1 -2.35 0.03 1.1 0.55 2A5E78
+    box 4.03 2.35 -2.35 0.05 0.1 0.7 F4F2EA
+    casements 4 0.8 -0.9 0 1 4.3 1.7 2 1 1.05 1.45 F4F2EA lit 0.4 head F4F2EA sill F4F2EA bar
+    casements -4 1 3.8 0 -1 7.6 1.6 2 1 0.8 1 2A5E78 lit 0.25
+    casements -4 1 -3.8 1 0 8 1.6 2 1 0.7 0.9 2A5E78 lit 0.2
+    box 4.7 0.08 0 0.7 0.08 3.8 B0A89C
+
+shape VL_BR_SERRANA
+    # A wooden house of the hills of the Brazilian south: upright boards (key A) on a brick cellar, a steep gable to the
+    # road (key B) with carved bargeboards, a verandah along the front.
+    box 0 0.55 0 3.6 0.55 4 9A5A44
+    box 0 2.6 0 3.6 1.5 4 A
+    repeat 8 0 0 1.14
+    box 3.62 2.6 -3.99 0.02 1.5 0.04 A:0.72
+    tri 3.6 4.1 4 3.6 4.1 -4 3.6 7.6 0 A
+    tri -3.6 4.1 -4 -3.6 4.1 4 -3.6 7.6 0 A
+    quad 4.1 3.85 4.5 4.1 7.85 0 -3.9 7.85 0 -3.9 3.85 4.5 B
+    quad 4.1 7.85 0 4.1 3.85 -4.5 -3.9 3.85 -4.5 -3.9 7.85 0 B:0.82
+    tube 4.12 3.85 4.45 4.12 7.85 0 0.11 3 F2EEE2
+    tube 4.12 7.85 0 4.12 3.85 -4.45 0.11 3 F2EEE2
+    casements 3.62 4.6 -1.2 0 1 2.4 1.5 1 1 1 1.1 F2EEE2 lit 0.3 bar shutters 3A6A50
+    casements 3.62 1.7 -3.6 0 1 2.4 1.7 1 1 1 1.3 F2EEE2 lit 0.4 bar shutters 3A6A50
+    casements 3.62 1.7 1.2 0 1 2.4 1.7 1 1 1 1.3 F2EEE2 lit 0.4 bar shutters 3A6A50
+    box 3.64 2.15 0 0.03 1.05 0.55 3A6A50
+    box 4.6 1.02 0 1 0.08 4 8A6A4A
+    railing 5.5 1.1 -3.9 0 1 3 0.9 F2EEE2 6
+    railing 5.5 1.1 0.9 0 1 3 0.9 F2EEE2 6
+    tube 5.5 1.1 -3.9 5.5 3.4 -3.9 0.08 4 F2EEE2
+    tube 5.5 1.1 -0.9 5.5 3.4 -0.9 0.08 4 F2EEE2
+    tube 5.5 1.1 0.9 5.5 3.4 0.9 0.08 4 F2EEE2
+    tube 5.5 1.1 3.9 5.5 3.4 3.9 0.08 4 F2EEE2
+    quad 5.8 3.35 4.2 5.8 3.35 -4.2 3.6 4.0 -4.2 3.6 4.0 4.2 B:0.92
+    box 6 0.5 0 0.5 0.5 0.6 9A9082
+    casements -3.6 1.7 4 0 -1 8 1.6 2 1 0.9 1.1 F2EEE2 lit 0.25
+    box -2 7.6 2 0.25 0.9 0.25 9A5A44
+
+shape VL_ALTIPLANO_HOUSE
+    # A house of the high plateau of the Andes: two rooms of red-brown adobe (key A) under a plain tin or thatch roof
+    # (key B), a small deep window and a blue door, a low yard wall.
+    box -1 1.45 -1 2.2 1.45 3.6 A
+    gable -1 2.9 -1 2.2 3.6 1.2 0.15 B A
+    box 1.22 1.0 -2 0.03 1.0 0.45 2E6A9A
+    casements 1.2 1.1 -0.6 0 1 2.6 1.1 1 1 0.7 0.7 3A6A8A lit 0.3 head 6A4A32
+    casements -3.2 1.1 2.6 0 -1 7 1.1 2 1 0.6 0.6 6A4A32 lit 0.2
+    box -1.4 1.1 4.2 1.8 1.1 1.6 A:0.92
+    quad 0.6 2.25 6 0.6 2.25 2.5 -3.4 2.75 2.5 -3.4 2.75 6 B:0.85
+    box 0.42 0.8 4.2 0.03 0.8 0.45 5A3A28
+    box 3.4 0.55 -2.9 0.2 0.55 1.9 A:0.85
+    box 3.4 0.55 2.9 0.2 0.55 1.9 A:0.85
+    box 3.4 1.15 -2.9 0.26 0.06 1.95 8A7A50
+    box 3.4 1.15 2.9 0.26 0.06 1.95 8A7A50
+    box 1.3 0.55 -4.7 2.1 0.55 0.2 A:0.85
+    cyl 2 0 3.4 0.7 0.5 1.2 8 8A5A3A
+    dome 2 1.2 3.4 0.5 0.45 8A5A3A
+    box 3 0.02 -1 1.7 0.02 0.5 8A7458
+
+shape VL_CHURUATA
+    # A round house of the Gran Sabana: a low clay wall and a tall pointed roof of palm leaf that comes far down.
+    cyl 0 0 0 3.4 3.4 2 12 A
+    cyl 0 1.75 0 4.6 2.4 2.6 12 B
+    cyl 0 4.35 0 2.4 0.3 2.6 12 B:0.88
+    spire 0 6.8 0 0.45 1.2 6 B:0.7
+    cyl 0 1.7 0 4.65 4.6 0.12 12 B:0.7
+    box 3.4 0.85 0 0.08 0.85 0.55 3A2A1C
+    tube 3.5 0 -0.65 3.5 1.8 -0.65 0.08 4 6A4A30
+    tube 3.5 0 0.65 3.5 1.8 0.65 0.08 4 6A4A30
+    box 2.45 1.05 2.45 0.12 0.3 0.2 C lit
+    box 5 0.02 0 1.4 0.02 0.55 A86A48
+
+# --- Central America and the Caribbean --------------------------------------
+
+shape VL_TICO_HOUSE
+    # A country house of Central America: painted boards and block (key A), a wide low roof of corrugated sheet
+    # (key B), a porch behind a painted iron grille.
+    box -0.8 1.75 0 3 1.55 4.6 A
+    box -0.8 0.15 0 3.05 0.15 4.65 8A8478
+    box -0.8 0.9 0 3.04 0.6 4.64 A:0.75
+    gable -0.8 3.3 0 3 4.6 1.2 0.45 B A
+    quad 4.6 2.75 4.9 4.6 2.75 -4.9 2.2 3.35 -4.9 2.2 3.35 4.9 B:0.9
+    box 3.4 0.2 0 1.2 0.2 4.6 B0A89C
+    tube 4.4 0.3 -4.5 4.4 2.8 -4.5 0.08 4 F4F2EA
+    tube 4.4 0.3 -0.9 4.4 2.8 -0.9 0.08 4 F4F2EA
+    tube 4.4 0.3 0.9 4.4 2.8 0.9 0.08 4 F4F2EA
+    tube 4.4 0.3 4.5 4.4 2.8 4.5 0.08 4 F4F2EA
+    railing 4.45 0.4 -4.5 0 1 3.6 1 F4F2EA 7
+    railing 4.45 0.4 0.9 0 1 3.6 1 F4F2EA 7
+    box 2.22 1.45 0 0.03 1.05 0.55 7A4A2A
+    casements 2.2 1.2 -4.2 0 1 3 1.4 2 1 1 1.1 F4F2EA lit 0.4 bar
+    casements 2.2 1.2 1.2 0 1 3 1.4 2 1 1 1.1 F4F2EA lit 0.4 bar
+    casements -3.8 1.2 4.6 0 -1 9.2 1.4 3 1 0.9 1 F4F2EA lit 0.25
+    casements -3.8 1.2 -4.6 1 0 6 1.4 1 1 0.9 1 F4F2EA lit 0.25
+    box 5.6 0.02 0 1 0.02 0.55 9A9082
+
+shape VL_ANTILLES_BOARD
+    # A board house of the West Indies on short piers: painted clapboard (key A), a steep hipped roof of red or green
+    # sheet (key B), louvred shutters with white frames, steps up to the door.
+    repeat 3 0 0 3.4
+    box 2.4 0.3 -3.4 0.25 0.3 0.25 8A8478
+    repeat 3 0 0 3.4
+    box -2.4 0.3 -3.4 0.25 0.3 0.25 8A8478
+    box 0 2.1 0 2.7 1.5 3.8 A
+    box 0 0.68 0 2.75 0.1 3.85 F4F2EA
+    hip 0 3.6 0 2.7 3.8 2.1 0.3 B
+    box 2.72 1.75 0 0.03 1.05 0.5 F4F2EA
+    box 2.75 1.7 0 0.02 1 0.4 2E6A78
+    casements 2.7 1.4 -3.5 0 1 2.4 1.7 1 1 0.9 1.3 F4F2EA lit 0.4 shutters 2E6A78 head F4F2EA
+    casements 2.7 1.4 1.1 0 1 2.4 1.7 1 1 0.9 1.3 F4F2EA lit 0.4 shutters 2E6A78 head F4F2EA
+    casements -2.7 1.4 3.8 0 -1 7.6 1.7 2 1 0.8 1.2 F4F2EA lit 0.25
+    casements -2.7 1.4 -3.8 1 0 5.4 1.7 1 1 0.8 1.2 F4F2EA lit 0.25
+    quad 4.1 2.85 1.1 4.1 2.85 -1.1 2.7 3.3 -1.1 2.7 3.3 1.1 B:0.85
+    tube 3.95 0.7 -1 3.95 2.9 -1 0.06 4 F4F2EA
+    tube 3.95 0.7 1 3.95 2.9 1 0.06 4 F4F2EA
+    box 3.4 0.62 0 0.7 0.08 1.1 F4F2EA
+    box 4.3 0.45 0 0.2 0.08 0.7 9A9082
+    box 4.7 0.22 0 0.2 0.08 0.7 9A9082
+
+shape VL_ISLE_CONCRETE
+    # A newer house of the islands: rendered block in a bright colour (key A), a flat slab roof with its parapet, the
+    # rods of a second floor to come, a shaded porch on round columns, grilles and a water drum.
+    box -0.9 1.7 0 3 1.7 4.6 A
+    box -0.9 3.5 0 3.05 0.12 4.65 F0ECE0
+    box -0.9 3.8 -4.45 3 0.2 0.1 A
+    box -0.9 3.8 4.45 3 0.2 0.1 A
+    box -3.75 3.8 0 0.1 0.2 4.6 A
+    box 3.2 3.05 0 1.2 0.12 4.6 F0ECE0
+    box 3.2 0.12 0 1.2 0.12 4.6 B0A89C
+    cyl 4.1 0.2 -4.3 0.16 0.14 2.75 6 F0ECE0
+    cyl 4.1 0.2 0 0.16 0.14 2.75 6 F0ECE0
+    cyl 4.1 0.2 4.3 0.16 0.14 2.75 6 F0ECE0
+    box 2.12 1.2 -1.2 0.03 1.1 0.55 B
+    casements 2.1 1 -4.4 0 1 2.6 1.6 1 1 1.3 1.2 F4F2EA lit 0.4 bar
+    casements 2.1 1 0.4 0 1 4 1.6 2 1 1.1 1.2 F4F2EA lit 0.4 bar
+    casements -3.9 1 4.6 0 -1 9.2 1.6 3 1 0.8 1 F4F2EA lit 0.25
+    cyl -2.4 3.6 2.6 0.55 0.55 1.1 8 2A2A2E
+    tube -3.6 3.6 -4.3 -3.6 4.5 -4.3 0.03 3 7A5A4A
+    tube -0.9 3.6 -4.3 -0.9 4.5 -4.3 0.03 3 7A5A4A
+    tube 1.9 3.6 -4.3 1.9 4.5 -4.3 0.03 3 7A5A4A
+    box 5.4 0.02 -1.2 1 0.02 0.55 9A9082
+
+# --- Africa ------------------------------------------------------------------
+
+shape VL_MALAGASY_PALM_HUT
+    # A house of the Malagasy west coast: walls of palm ribs on a low frame off the ground (key A), a steep thatched
+    # roof of palm leaf (key B), one door and a small shutter.
+    repeat 4 0 0 1.7
+    tube 1.7 0 -2.55 1.7 0.55 -2.55 0.1 4 5A4030
+    repeat 4 0 0 1.7
+    tube -1.7 0 -2.55 -1.7 0.55 -2.55 0.1 4 5A4030
+    box 0 1.55 0 2 1 2.9 A
+    repeat 7 0 0 0.92
+    box 2.02 1.55 -2.76 0.02 1 0.04 A:0.7
+    gable 0 2.55 0 2 2.9 2.2 0.55 B A:0.85
+    box 2.03 1.45 -0.3 0.03 0.85 0.45 4A3424
+    box 2.05 1.75 1.6 0.03 0.35 0.4 6A4A30
+    box 2.06 1.75 1.6 0.02 0.25 0.3 C lit
+    tube 2.5 0 -0.8 2.5 0.55 -0.8 0.07 4 5A4030
+    box 2.45 0.52 -0.3 0.45 0.05 0.65 8A6A4A
+    box 3.3 0.22 -0.3 0.3 0.05 0.5 8A6A4A
+    cyl 2.6 0 2.4 0.3 0.22 0.6 7 8A5A3A
+    box 4.6 0.02 -0.3 1 0.02 0.45 B09870
+
+shape VL_KAROO_COTTAGE
+    # A cottage of the dry Northern Cape: thick whitewashed walls (key A), a flat front parapet, a sheet roof falling to
+    # the back, a stoep under a bull-nosed tin awning (key B), small windows with green shutters.
+    box 0 1.6 0 2.8 1.6 4.8 A
+    box 2.7 3.45 0 0.14 0.25 4.85 A
+    box 2.72 3.74 0 0.18 0.06 4.9 A:0.85
+    quad 2.6 3.55 4.8 2.6 3.55 -4.8 -2.9 3.15 -4.8 -2.9 3.15 4.8 B:0.9
+    quad 4.0 2.75 4.8 4.0 2.75 -4.8 2.8 3.1 -4.8 2.8 3.1 4.8 B
+    quad 4.6 2.35 4.8 4.6 2.35 -4.8 4.0 2.75 -4.8 4.0 2.75 4.8 B
+    tube 4.5 0.2 -4.6 4.5 2.4 -4.6 0.07 4 3A5A48
+    tube 4.5 0.2 -1 4.5 2.4 -1 0.07 4 3A5A48
+    tube 4.5 0.2 1 4.5 2.4 1 0.07 4 3A5A48
+    tube 4.5 0.2 4.6 4.5 2.4 4.6 0.07 4 3A5A48
+    box 3.7 0.12 0 0.9 0.12 4.8 A05A44
+    box 2.82 1.2 0 0.03 1.05 0.5 2E6A4A
+    casements 2.8 0.9 -4.3 0 1 3 1.4 1 1 0.9 1.15 F4F2EA lit 0.4 shutters 2E6A4A bar
+    casements 2.8 0.9 1.3 0 1 3 1.4 1 1 0.9 1.15 F4F2EA lit 0.4 shutters 2E6A4A bar
+    casements -2.8 1 4.8 0 -1 9.6 1.4 3 1 0.7 0.8 2E6A4A lit 0.2
+    box -1.6 3.7 -4.45 0.45 0.55 0.35 A
+    box -1.6 4.28 -4.45 0.5 0.05 0.4 8A8478
+    cyl -3.6 0 3 0.85 0.85 1.8 9 9AA0A4
+    box 5.6 0.02 0 1 0.02 0.55 B09070
+
+# --- Europe ------------------------------------------------------------------
+
+shape VL_FACHWERK_HOUSE
+    # A half-timbered house of the German hills: a stone plinth, white panels (key A) in a dark oak frame, the upper
+    # floor jutting out, a steep tiled roof (key B) with its eaves to the road.
+    box 0 0.45 0 3.2 0.45 4.6 8A8074
+    box 0 2.05 0 3.2 1.15 4.6 A
+    box 0.15 4.3 0 3.3 1.1 4.6 A
+    gable 0.15 5.4 0 3.3 4.6 3.2 0.2 B A
+    box 3.3 3.2 0 0.18 0.13 4.62 4A3020
+    box 3.47 5.38 0 0.04 0.1 4.62 4A3020
+    box 3.22 0.95 0 0.03 0.08 4.62 4A3020
+    repeat 5 0 0 2.27
+    box 3.22 2.05 -4.54 0.03 1.15 0.08 4A3020
+    repeat 5 0 0 2.27
+    box 3.47 4.3 -4.54 0.03 1.1 0.08 4A3020
+    tube 3.48 3.3 -4.5 3.48 4.6 -3.5 0.07 3 4A3020
+    tube 3.48 3.3 4.5 3.48 4.6 3.5 0.07 3 4A3020
+    tube 3.23 0.95 -4.5 3.23 2.4 -3.5 0.07 3 4A3020
+    tube 3.23 0.95 4.5 3.23 2.4 3.5 0.07 3 4A3020
+    casements 3.45 3.75 -4.54 0 1 9.08 1.3 4 1 0.95 1.05 F4F2EA lit 0.35 bar
+    casements 3.2 1.25 -2.27 0 1 2.27 1.5 1 1 0.95 1.15 F4F2EA lit 0.35 bar
+    casements 3.2 1.25 2.27 0 1 2.27 1.5 1 1 0.95 1.15 F4F2EA lit 0.35 bar
+    box 3.24 1.55 0 0.03 1.05 0.55 3A5A44
+    box -3.21 2.05 0 0.02 0.08 4.6 4A3020
+    casements -3.2 1.25 4.6 0 -1 9.2 1.5 3 1 0.8 1 F4F2EA lit 0.25
+    casements -3.2 1.1 -4.6 1 0 6.4 1.6 2 1 0.8 1.1 F4F2EA lit 0.2
+    box -1.4 8 -2 0.3 0.9 0.3 9A4A38
+    box 3.5 0.2 0 0.3 0.2 0.7 9A9082
+    box 4.8 0.02 0 1 0.02 0.55 8A8478
+
+shape VL_NL_COTTAGE
+    # A Dutch country house: dark red brick (key A), a very steep tiled roof (key B) coming low, its gable to the road,
+    # white sash windows and a white gable edge, a green door.
+    box 0 1.5 0 3.8 1.5 3.6 A
+    tri 3.8 3 3.6 3.8 3 -3.6 3.8 7.4 0 A
+    tri -3.8 3 -3.6 -3.8 3 3.6 -3.8 7.4 0 A
+    quad 4.1 2.75 3.9 4.1 7.65 0 -4.1 7.65 0 -4.1 2.75 3.9 B
+    quad 4.1 7.65 0 4.1 2.75 -3.9 -4.1 2.75 -3.9 -4.1 7.65 0 B:0.82
+    tube 4.12 2.75 3.85 4.12 7.65 0 0.12 3 F4F2EA
+    tube 4.12 7.65 0 4.12 2.75 -3.85 0.12 3 F4F2EA
+    box 3.82 0.2 0 0.02 0.2 3.62 3A3430
+    casements 3.8 0.7 -3.3 0 1 4.2 1.8 2 1 1.25 1.6 F4F2EA lit 0.4 head C8B89C sill F4F2EA bar
+    casements 3.8 3.7 -1.9 0 1 3.8 1.4 2 1 0.9 1.15 F4F2EA lit 0.35 bar
+    casements 3.8 5.5 -0.4 0 1 0.8 0.8 1 1 0.55 0.55 F4F2EA lit 0.2
+    box 3.83 1.2 2.2 0.03 1.15 0.55 F4F2EA
+    box 3.87 1.15 2.2 0.02 1.05 0.42 2E5A44
+    box 2.9 8 0 0.35 0.55 0.3 A:0.85
+    box -2.9 8 0 0.35 0.55 0.3 A:0.85
+    casements -3.8 0.8 3.6 0 -1 7.2 1.6 2 1 0.9 1.2 F4F2EA lit 0.25
+    casements -3.8 0.8 -3.6 1 0 7.6 1.5 2 1 0.8 1 F4F2EA lit 0.2
+    box 5 0.02 2.2 1.2 0.02 0.5 9A6A54
+
+shape VL_NORD_BRICK
+    # A long low house of the north of France: orange brick (key A) with a tarred foot, a roof of red pantiles (key B),
+    # windows with white frames and brick arches, two chimneys at the gables.
+    box 0 1.5 0 2.9 1.5 5.4 A
+    box 2.92 0.4 0 0.02 0.4 5.4 3A3634
+    gable 0 3 0 2.9 5.4 2.3 0.1 B A
+    box 2.93 2.85 0 0.05 0.08 5.42 E8E0CC
+    casements 2.9 0.95 -5 0 1 3.9 1.5 2 1 1 1.25 F4F2EA lit 0.4 head B85A3C sill E8E0CC shutters 3E6A88 bar
+    casements 2.9 0.95 1.1 0 1 3.9 1.5 2 1 1 1.25 F4F2EA lit 0.4 head B85A3C sill E8E0CC shutters 3E6A88 bar
+    box 2.93 1.15 0 0.03 1.15 0.55 3E6A88
+    box 2.94 2.4 0 0.03 0.1 0.7 E8E0CC
+    box 0 5.3 -5 0.3 0.7 0.35 A:0.9
+    box 0 5.3 5 0.3 0.7 0.35 A:0.9
+    box 2.1 4.2 0 0.45 0.45 0.55 A
+    quad 2.75 4.6 0.75 2.75 4.6 -0.75 1.4 5.05 -0.75 1.4 5.05 0.75 B:0.85
+    casements 2.55 3.9 -0.45 0 1 0.9 0.6 1 1 0.55 0.6 F4F2EA lit 0.3
+    casements -2.9 1 5.4 0 -1 10.8 1.4 4 1 0.7 0.9 F4F2EA lit 0.25
+    box 4.2 0.02 0 1.3 0.02 0.55 9A9082
+
+shape VL_EXTREMADURA_HOUSE
+    # A village house of Extremadura: whitewash (key A) with a painted skirt, door and windows framed in grey granite,
+    # iron grilles, a brown tiled roof (key B) and one great chimney.
+    box 0 2.6 0 3 2.6 4.2 A
+    box 3.02 0.4 0 0.03 0.4 4.22 8A8478
+    gable 0 5.2 0 3 4.2 1.2 0.2 B A
+    box 3.04 1.35 -0.4 0.04 1.35 0.85 9A968C
+    box 3.09 1.2 -0.4 0.02 1.2 0.6 5A3A24
+    casements 3 0.9 1.5 0 1 2.2 1.5 1 1 0.8 1.2 9A968C lit 0.35 head 9A968C sill 9A968C bar
+    casements 3 3.3 -3.6 0 1 7.2 1.6 3 1 0.75 1.15 9A968C lit 0.3 head 9A968C sill 9A968C
+    railing 3.2 3.3 -3.5 0 1 2 0.8 2A2A2E 7
+    railing 3.2 3.3 -1 0 1 2 0.8 2A2A2E 7
+    box 3.12 3.26 -2.5 0.14 0.05 1 9A968C
+    box 3.12 3.26 0 0.14 0.05 1 9A968C
+    box -0.8 6.6 2.4 0.75 1 0.6 A
+    box -0.8 7.66 2.4 0.85 0.08 0.7 8A5A40
+    quad 0.05 7.75 3.1 0.05 7.75 1.7 -0.8 8.2 1.7 -0.8 8.2 3.1 B
+    quad -0.8 8.2 3.1 -0.8 8.2 1.7 -1.65 7.75 1.7 -1.65 7.75 3.1 B:0.85
+    casements -3 1.2 4.2 0 -1 8.4 1.6 2 1 0.6 0.8 9A968C lit 0.25
+    box 4.2 0.02 -0.4 1.2 0.02 0.7 8A8478
+
+# --- North America -----------------------------------------------------------
+
+shape VL_PRAIRIE_FARMHOUSE
+    # A farmhouse of the American plains: two storeys of white or pale clapboard (key A), a dark shingle roof (key B),
+    # a porch across the front on slim posts, sash windows in pairs, a brick chimney.
+    box -0.8 2.9 0 2.9 2.9 4.2 A
+    gable -0.8 5.8 0 2.9 4.2 2.1 0.3 B A
+    box -0.8 0.25 0 2.95 0.25 4.25 7A746A
+    box 2.12 5.75 0 0.05 0.08 4.3 F4F2EA
+    quad 4.6 2.75 4.5 4.6 2.75 -4.5 2.1 3.55 -4.5 2.1 3.55 4.5 B
+    box 3.35 0.3 0 1.25 0.3 4.4 8A7A68
+    tube 4.4 0.6 -4.2 4.4 2.8 -4.2 0.08 4 F4F2EA
+    tube 4.4 0.6 -1.4 4.4 2.8 -1.4 0.08 4 F4F2EA
+    tube 4.4 0.6 1.4 4.4 2.8 1.4 0.08 4 F4F2EA
+    tube 4.4 0.6 4.2 4.4 2.8 4.2 0.08 4 F4F2EA
+    railing 4.45 0.65 -4.2 0 1 2.8 0.85 F4F2EA 6
+    railing 4.45 0.65 1.4 0 1 2.8 0.85 F4F2EA 6
+    box 2.12 1.75 0 0.03 1.1 0.55 7A3A30
+    casements 2.1 1.2 -3.8 0 1 2.6 1.6 1 1 1.3 1.4 F4F2EA lit 0.4 bar
+    casements 2.1 1.2 1.2 0 1 2.6 1.6 1 1 1.3 1.4 F4F2EA lit 0.4 bar
+    casements 2.1 4 -3.8 0 1 7.6 1.6 3 1 0.9 1.3 F4F2EA lit 0.35 bar
+    casements -3.7 1.2 4.2 0 -1 8.4 4.4 3 2 0.9 1.2 F4F2EA lit 0.3
+    casements -3.7 1.2 -4.2 1 0 5.8 4.4 1 2 0.9 1.2 F4F2EA lit 0.25
+    box -1.8 8 -2.2 0.3 0.9 0.3 9A4A38
+    box 5.4 0.02 0 0.8 0.02 0.6 9A9082
+
+shape VL_DIXIE_PORCH
+    # A country house of the American South: one high storey raised on brick piers, clapboard (key A), a broad roof of
+    # tin (key B) that sweeps out over a deep front porch, shutters, a chimney at each end.
+    repeat 5 0 0 2.4
+    box 4 0.35 -4.8 0.25 0.35 0.25 9A4A38
+    repeat 5 0 0 2.4
+    box -3 0.35 -4.8 0.25 0.35 0.25 9A4A38
+    box -0.8 2.45 0 2.6 1.65 5 A
+    box 0.6 0.75 0 3.8 0.1 5.1 9A8A78
+    quad 4.6 3.4 5.2 4.6 3.4 -5.2 1.8 4.1 -5.2 1.8 4.1 5.2 B
+    quad 1.8 4.1 5.2 1.8 4.1 -5.2 -0.8 5.8 -5.2 -0.8 5.8 5.2 B:0.95
+    quad -0.8 5.8 5.2 -0.8 5.8 -5.2 -3.7 3.95 -5.2 -3.7 3.95 5.2 B:0.8
+    tri 1.8 4.1 5 -0.8 5.75 5 -3.4 4.1 5 A
+    tri -3.4 4.1 -5 -0.8 5.75 -5 1.8 4.1 -5 A
+    tube 4.3 0.85 -4.9 4.3 3.45 -4.9 0.09 4 F4F2EA
+    tube 4.3 0.85 -1.7 4.3 3.45 -1.7 0.09 4 F4F2EA
+    tube 4.3 0.85 1.7 4.3 3.45 1.7 0.09 4 F4F2EA
+    tube 4.3 0.85 4.9 4.3 3.45 4.9 0.09 4 F4F2EA
+    railing 4.35 0.9 -4.9 0 1 3.2 0.85 F4F2EA 6
+    railing 4.35 0.9 1.7 0 1 3.2 0.85 F4F2EA 6
+    box 1.82 2.0 0 0.03 1.15 0.55 F4F2EA
+    casements 1.8 1.4 -4.4 0 1 3 1.9 1 1 1.0 1.6 F4F2EA lit 0.4 shutters 2E4A3C bar
+    casements 1.8 1.4 1.4 0 1 3 1.9 1 1 1.0 1.6 F4F2EA lit 0.4 shutters 2E4A3C bar
+    casements -3.4 1.5 5 0 -1 10 1.8 3 1 0.9 1.3 F4F2EA lit 0.25
+    box -0.8 3.1 -5.25 0.5 3.1 0.28 9A4A38
+    box -0.8 3.1 5.25 0.5 3.1 0.28 9A4A38
+    box 4.75 0.55 0 0.2 0.08 0.8 9A8A78
+    box 5.15 0.27 0 0.2 0.08 0.8 9A8A78
+
+shape VL_HILL_LIMESTONE
+    # A stone house of the Texas hill country: cream limestone blocks (key A), a standing-seam metal roof (key B) with a
+    # porch of the same pitch, cedar posts, deep windows, a stone chimney.
+    box -0.8 1.75 0 2.8 1.75 5 A
+    repeat 4 0 0 2.5
+    box 2.02 2.1 -3.9 0.02 0.14 0.45 A:0.85
+    repeat 3 0 0 3.2
+    box 2.02 0.6 -3.2 0.02 0.18 0.55 A:0.9
+    gable -0.8 3.5 0 2.8 5 1.9 0.15 B A
+    quad 4.4 2.7 5.1 4.4 2.7 -5.1 2.0 3.5 -5.1 2.0 3.5 5.1 B:0.92
+    tube 4.2 0 -4.9 4.2 2.75 -4.9 0.12 5 8A6A4A
+    tube 4.2 0 -1.6 4.2 2.75 -1.6 0.12 5 8A6A4A
+    tube 4.2 0 1.6 4.2 2.75 1.6 0.12 5 8A6A4A
+    tube 4.2 0 4.9 4.2 2.75 4.9 0.12 5 8A6A4A
+    box 3.2 0.1 0 1.2 0.1 5 B8AC94
+    box 2.03 1.2 0 0.03 1.15 0.55 5A3A28
+    casements 2 0.9 -4.2 0 1 2.8 1.7 1 1 1.2 1.3 5A4030 lit 0.4 head C8BC9C sill C8BC9C bar
+    casements 2 0.9 1.4 0 1 2.8 1.7 1 1 1.2 1.3 5A4030 lit 0.4 head C8BC9C sill C8BC9C bar
+    casements -3.6 1 5 0 -1 10 1.6 3 1 0.8 1.1 5A4030 lit 0.25
+    box -0.8 3 5.2 0.65 3 0.35 A:0.92
+    box -0.8 6.2 5.2 0.75 0.12 0.45 A:0.75
+    box 5.4 0.02 0 1 0.02 0.55 A89880
+
+shape VL_DESERT_RANCH
+    # A low house of the Southwest: sand-coloured stucco (key A), a flat roof behind a parapet with a shaded carport on
+    # posts, a long window, a tiled awning (key B), gravel and a barrel cactus by the door.
+    box -0.8 1.5 -0.8 2.8 1.5 4.4 A
+    box -0.8 3.15 -0.8 2.85 0.15 4.45 A:0.88
+    quad 2.75 2.6 2.4 2.75 2.6 -1.6 2.0 3.0 -1.6 2.0 3.0 2.4 B
+    box 2.02 1.1 0.4 0.03 1.1 0.55 7A4A30
+    casements 2 0.9 -4.8 0 1 3.6 1.4 1 1 2.6 1.1 5A4638 lit 0.45 head 8A6A4A
+    casements 2 1 1.6 0 1 1.8 1.2 1 1 0.9 0.9 5A4638 lit 0.35 head 8A6A4A
+    box 0 2.65 5 2.6 0.12 1.5 A:0.88
+    tube 2.4 0 6.3 2.4 2.6 6.3 0.09 4 8A6A4A
+    tube -2.4 0 6.3 -2.4 2.6 6.3 0.09 4 8A6A4A
+    casements -3.6 1 3.6 0 -1 8.8 1.3 3 1 0.9 0.9 5A4638 lit 0.25
+    box -2 3.6 -3.2 0.5 0.3 0.6 A8ACA8
+    blob 3.6 0.3 -3.6 0.35 0.4 0.35 5A7A4A plain
+    blob 4.2 0.2 -4.3 0.25 0.25 0.25 5A7A4A plain
+    cyl 3.4 0 3.2 0.16 0.14 2.2 6 5A7A4A
+    cyl 3.4 0.9 3.6 0.09 0.09 0.8 5 5A7A4A
+    box 3.7 0.02 -0.8 1.7 0.02 4.4 C0A888
+
+shape VL_ISLE_PLANTATION
+    # A plantation cottage of Hawaii: upright boards (key A) on low posts, a high hipped roof with a second, flatter
+    # skirt (key B) over the lanai all round the front, white trim.
+    repeat 4 0 0 2.8
+    box 2.6 0.3 -4.2 0.18 0.3 0.18 5A4A3C
+    repeat 4 0 0 2.8
+    box -3.2 0.3 -4.2 0.18 0.3 0.18 5A4A3C
+    box -0.8 2 0 2.7 1.4 4.4 A
+    box 0.3 0.68 0 3.8 0.08 4.5 8A7A68
+    hip -0.8 3.45 0 2.7 4.4 2.3 0.3 B
+    quad 4.4 2.75 4.9 4.4 2.75 -4.9 1.9 3.45 -4.7 1.9 3.45 4.7 B:0.9
+    tube 4.1 0.75 -4.4 4.1 2.8 -4.4 0.07 4 F4F2EA
+    tube 4.1 0.75 -1.2 4.1 2.8 -1.2 0.07 4 F4F2EA
+    tube 4.1 0.75 1.2 4.1 2.8 1.2 0.07 4 F4F2EA
+    tube 4.1 0.75 4.4 4.1 2.8 4.4 0.07 4 F4F2EA
+    railing 4.15 0.8 -4.4 0 1 3.2 0.8 F4F2EA 6
+    railing 4.15 0.8 1.2 0 1 3.2 0.8 F4F2EA 6
+    box 1.92 1.8 0 0.03 1.05 0.55 F4F2EA
+    casements 1.9 1.3 -4 0 1 3 1.6 1 1 1.3 1.2 F4F2EA lit 0.4 bar
+    casements 1.9 1.3 1 0 1 3 1.6 1 1 1.3 1.2 F4F2EA lit 0.4 bar
+    casements -3.5 1.3 4.4 0 -1 8.8 1.6 3 1 0.9 1.1 F4F2EA lit 0.25
+    casements -3.5 1.3 -4.4 1 0 5.4 1.6 1 1 0.9 1.1 F4F2EA lit 0.25
+    box 4.6 0.45 0 0.2 0.08 0.7 8A7A68
+    box 5 0.22 0 0.2 0.08 0.7 8A7A68
+
+shape VL_SHINGLE_CABIN
+    # A cabin of the Pacific woods: cedar shingles (key A) on a river-stone foot, a steep green metal roof (key B) with
+    # its gable to the road and a tall window in it, a deck with a log rail.
+    box 0 0.5 0 3 0.5 3.4 7A766C
+    box 0 2.2 0 3 1.2 3.4 A
+    repeat 3 0 0.62 0
+    box 3.02 1.6 0 0.02 0.05 3.4 A:0.7
+    tri 3 3.4 3.4 3 3.4 -3.4 3 6.6 0 A:0.9
+    tri -3 3.4 -3.4 -3 3.4 3.4 -3 6.6 0 A:0.9
+    quad 4.2 3 4 4.2 6.95 0 -3.3 6.95 0 -3.3 3 4 B
+    quad 4.2 6.95 0 4.2 3 -4 -3.3 3 -4 -3.3 6.95 0 B:0.82
+    casements 3.02 3.7 -0.9 0 1 1.8 1.7 2 1 0.75 1.5 E8E0CC lit 0.45
+    casements 3 1.4 -3 0 1 2.6 1.6 1 1 1.6 1.3 E8E0CC lit 0.45 bar
+    box 3.03 2.05 1.5 0.03 1.05 0.55 6A3A22
+    box 4 0.9 0 1 0.08 3.4 8A6A4A
+    tube 5 0.9 -3.3 5 1.9 -3.3 0.09 5 8A6A4A
+    tube 5 0.9 -1 5 1.9 -1 0.09 5 8A6A4A
+    tube 5 0.9 1 5 1.9 1 0.09 5 8A6A4A
+    tube 5 0.9 3.3 5 1.9 3.3 0.09 5 8A6A4A
+    tube 5 1.9 -3.3 5 1.9 -1 0.08 5 8A6A4A
+    tube 5 1.9 1 5 1.9 3.3 0.08 5 8A6A4A
+    casements -3 1.4 3.4 0 -1 6.8 1.4 2 1 0.9 1 E8E0CC lit 0.25
+    box -1.4 3.6 -3.6 0.55 3.6 0.35 7A766C
+    box 5.4 0.3 0 0.3 0.3 0.6 8A6A4A
+
+# --- Sisters of local shapes, with the path to the door that marks the front ---------------
+
+shape VL_UMGEBINDE_HOUSE
+    # UMGEBINDE_HOUSE as a village house: with the path to its door.
+    box 0 1.3 0 3.5 1.3 6 6A4A30
+    repeat 7 0 0 2
+    tube 3.6 0 -6 3.6 2.6 -6 0.12 4 4A3420
+    repeat 6 0 0 2
+    arch 3.62 2.2 -5 2 0.35 0.08 3 4A3420
+    box 0 3.6 0 3.6 1.0 6.1 F2ECE0
+    repeat 7 0 0 2
+    box 3.62 3.6 -6 0.03 1.0 0.08 4A3420
+    box 3.62 2.65 0 0.03 0.06 6.1 4A3420
+    box 3.62 4.55 0 0.03 0.06 6.1 4A3420
+    casements 3.62 0.7 -5.5 0 1 11 1.3 3 1 0.9 0.9 E8E0CC lit 0.35
+    casements 3.62 3.1 -5.5 0 1 11 1.2 4 1 0.8 0.9 E8E0CC lit 0.35
+    gable 0 4.6 0 3.6 6.1 3.4 0.4 3A3A40 F2ECE0
+    box 3.20 0.02 0 1 0.02 0.55 8A8478
+
+shape VL_HIDMO_HOUSE
+    # HIDMO_HOUSE as a village house: with the path to its door.
+    box -2 1.2 0 2 1.2 3.4 A89478
+    box -1.4 2.55 0 2.8 0.18 3.8 8A7458
+    box -1.4 2.8 0 2.6 0.08 3.6 9A8464
+    repeat 7 0 0 1.1
+    tube 0 2.3 -3.3 1.6 2.3 -3.3 0.09 6 5A3E26
+    repeat 3 0 0 3.2
+    tube 1.2 0 -3.2 1.2 2.3 -3.2 0.13 7 6A4A2C
+    box 0.01 0.95 0 0.02 0.95 0.55 3A6A9A
+    repeat 2 0 0 3.8
+    box 0.01 1.3 -1.9 0.02 0.3 0.3 2A1E14
+    repeat 3 0 0.25 0
+    box 0.7 0.12 2.6 0.35 0.12 0.6 8A8070
+    person 0.8 0 -1.8 0 sit woman full dress F2F0E8 shawl F2F0E8 seat 0.4
+    box 1.60 0.02 0 1 0.02 0.55 8A8070
+
+shape VL_BASOTHO_HUT
+    # BASOTHO_HUT as a village house: with the path to its door.
+    cyl 0 0 0 2.4 2.4 2 12 9A8A78
+    spire 0 2 0 2.8 2.6 12 9A8A58
+    cyl 0 4.4 0 0.25 0.1 0.4 8 8A7A48
+    halo 0 4.6 0 0.2 0.05 8 8A7A48
+    box 2.35 0.9 0 0.1 0.9 0.5 3A2A1A
+    blob 2.42 1.6 1.2 0.02 0.3 0.3 C82A2A
+    box 2.40 0.02 0 1 0.02 0.55 9A8468
+
+shape VL_BETSILEO_HOUSE
+    # BETSILEO_HOUSE as a village house: with the path to its door.
+    box 0 2.6 0 3 2.6 4 A8503A
+    windows 3.02 0.4 -3.5 0 1 7 4.4 0.3 2.4
+    box 3.5 2.4 0 0.5 0.05 3.5 6A4A2A
+    box 3.98 2.75 0 0.03 0.35 3.5 6A4A2A
+    gable 0 5.2 0 3.1 4.1 3.8 0.3 8A7A48 A8503A
+    box 3.60 0.02 0 1 0.02 0.55 A06048
+
+shape VL_CREOLE_HOUSE
+    # CREOLE_HOUSE as a village house: with the path to its door.
+    box 0 0.4 0 3.5 0.4 5 9A9488
+    box 0 2 0 3 1.2 4.5 A
+    windows 3.02 0.8 -4 0 1 8 2.4 0.4 2.2
+    quad 3 3.6 -5 3 3.6 5 4.8 2.9 5 4.8 2.9 -5 C83A2A
+    repeat 5 0 0 2.5
+    tube 4.7 0.8 -5 4.7 2.9 -5 0.06 4 F2F2F2
+    repeat 20 0 0 0.5
+    tri 4.8 2.9 -5 4.8 2.9 -4.5 4.8 2.65 -4.75 F2F2F2
+    hip 0 3.2 0 3.2 4.7 2.4 0.3 C83A2A
+    box 4.30 0.02 0 1 0.02 0.55 9A9488
