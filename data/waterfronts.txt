@@ -264,3 +264,8 @@ place:ADELAIDE       | riverside | rail=iron paint=2A3A30 tree=plane
 
 # Capitals R
 place:DURBAN         | promenade | rail=painted paint=F0F0EC tree=palm wall=D8C49C
+
+# Capitals S
+place:ST_JOHNS | harbour | rail=painted paint=F4F2EA tree=none boats=PANGA_BOAT,CANAL_SLOOP
+place:BRIDGETOWN | harbour | rail=balustrade tree=palm boats=CANAL_SLOOP,FISHING_GOZZO
+place:NASSAU | harbour | rail=painted paint=F0A0A8 tree=palm boats=CANAL_SLOOP,PANGA_BOAT

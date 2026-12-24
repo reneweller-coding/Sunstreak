@@ -664,3 +664,14 @@ look | place:NGERULMUD | lang=en signs=PAINTED colours=F4F2EA/8A2A1E awning=0.1 
 look | place:PORT_MORESBY | lang=en signs=WALL*2,PAINTED,LIGHTBOX colours=E87820/1A1410,C83028/F8E8B0,1A1410/F0B030,208878/FFF4D0 awning=0.3 shade=TIN,PLAIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=SACKS,DRINKS,FABRIC
 look | place:VICTORIA | lang=en,fr signs=PAINTED*2,WALL colours=F0C030/8A2010,30A8C0/FFF8E8,E8507A/FFF8E8,48A048/FFF4C0 awning=0.6 shade=STRIPE,TIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FRUIT,DRINKS,FLOWERS
 look | place:PORT_LOUIS | lang=fr,en signs=PAINTED*2,GILT,LIGHTBOX colours=A83028/F8E0A0,1E5A46/F0E0B0,F4ECD8/8A1C1C,1C2C5A/EDE4C8 awning=0.55 shade=STRIPE,PLAIN*2 door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FABRIC,SACKS,FRUIT
+# Capitals S
+look | place:BASSETERRE | lang=en signs=PAINTED*2,GILT colours=1E4A3A/F0E0B0,F4ECD8/8A2A1C,1C2C5A/EDE4C8 awning=0.15 shade=PLAIN door=WOOD,GLASS shutter=0.08 goods=0.5 extra=FRUIT,FLOWERS
+look | place:ST_JOHNS | lang=en signs=PAINTED*3,BANNER colours=F0C030/1C2C5A,1E90A8/FFF8E8,E8507A/FFF8E8,F4F2EA/A82A1E awning=0.3 shade=TIN,PLAIN door=WOOD,GLASS shutter=0.08 goods=0.7 extra=DRINKS,FABRIC,FRUIT
+look | place:ROSEAU | lang=en signs=PAINTED,WALL*2 colours=F4F0E4/2A5A3A,2A5A3A/F0E0B0,A83028/F8F0DC awning=0.2 shade=TIN door=WOOD shutter=0.1 goods=0.8 extra=SACKS,FRUIT
+look | place:CASTRIES | lang=en signs=PAINTED*2,LIGHTBOX,WALL colours=1E5AA8/F8E060,D83828/FFF4D0,F4F2EA/1E6A40 awning=0.1 shade=PLAIN door=GLASS,WOOD shutter=0.08 goods=0.7 extra=FABRIC,FRUIT,DRINKS
+look | place:KINGSTOWN | lang=en signs=PAINTED*2,GILT colours=3A2A22/E8D8A8,5A1E18/F0E0B0,E8DCC0/2A3A30 awning=0.2 shade=PLAIN door=WOOD shutter=0.15 goods=0.6 extra=SACKS,FRUIT
+look | place:BRIDGETOWN | lang=en signs=PAINTED*2,GILT,ENAMEL colours=1C2C5A/F0D060,F4ECD8/1C2C5A,781E28/F0E6C8 awning=0.45 shade=STRIPE door=GLASS,WOOD shutter=0.08 goods=0.6 extra=CAFE,DRINKS,FLOWERS
+look | place:ST_GEORGES | lang=en signs=PAINTED*2,WALL colours=8A2A20/F4E8C8,1E5A46/F0E0B0,F4ECD8/8A2A20 awning=0.35 shade=PLAIN,STRIPE door=WOOD shutter=0.1 goods=0.8 extra=SACKS,FRUIT,DRINKS
+look | place:PORT_OF_SPAIN | lang=en signs=PAINTED,LIGHTBOX*2,GILT colours=D82838/FFF8E8,141414/F0C030,F4F2EA/1C3C8C awning=0.3 shade=PLAIN,STRIPE door=GLASS shutter=0.1 goods=0.6 extra=CAFE,FABRIC,DRINKS
+look | place:KINGSTON | lang=en signs=WALL*3,PAINTED,LIGHTBOX colours=1E8A40/F8D830,F0C020/141414,C82820/F8E8B0,141414/F0C020 awning=0.15 shade=TIN door=GLASS,WOOD shutter=0.2 goods=0.7 extra=DRINKS,FRUIT,SACKS
+look | place:NASSAU | lang=en signs=PAINTED*2,GILT colours=F4F2EA/C8506A,1E8A8A/FFF8E8,F0A0A8/1E4A3A awning=0.6 shade=STRIPE,PLAIN door=GLASS,WOOD shutter=0.06 goods=0.6 extra=FABRIC,FLOWERS,CAFE

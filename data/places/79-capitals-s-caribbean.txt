@@ -2,130 +2,241 @@
 
 place BASSETERRE | BASSETERRE | SAINT KITTS AND NEVIS | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 6E9A4A 628E42 7CA656
+    hills 6 3 9
+    ranges 2E5A34 5E8268 17
+    drive 2 1.05 0.97 0
+    bends 0.25 0.22 0.1
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 34
+    c F4ECD8 A83A2C
+    p FLAT_HOUSE 0.04 16 60
+    c F4ECD8 A83A2C
+    p PALM 0.07 2 30
+    p BROADLEAF 0.08 20 80 1.0 1.6
+    c 367A2E
+    p FLOWER_BUSH 0.03 2 14
+    c D83848
+    scatter BAS_VOLCANO_FOOT 0.006 55 90
+    scatter STAND_COCONUTS 0.004 2 8
+    scatter MARKET_UMBRELLAS 0.004 2 10
+    scatter CAFE_TERRACE 0.003 3 6
+    landmark BAS_CIRCUS_CLOCK 17 20
+    landmark BAS_TREASURY 24 30
 
 place ST_JOHNS | ST. JOHN'S | ANTIGUA AND BARBUDA | NOON
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land A8A48C 98947C B8B49C
+    sea 0 1 -1.8
+    water 20B0C0 0.65
+    hills 2 3 0
+    drive 2 1.1 0.97 0
+    bends 0.3 0.25 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    p ROW_HOUSES 0.24 4 36
+    c F0C040 B83C2C
+    p FLAT_HOUSE 0.06 16 60
+    c F4F0E4 B83C2C
+    p PALM 0.04 3 40
+    p BROADLEAF 0.04 20 70
     c 5E9440
+    p SAILBOAT 0.012 20 90
+    scatter MARKET_STALL 0.005 2 8
+    scatter STAND_FRUIT_CART 0.004 2 6
+    scatter CARIBBEAN_MINIBUS 0.002 1 3
+    landmark ANU_CATHEDRAL 30 36
+    landmark ANU_ROUND_FORT 24 30
 
 place ROSEAU | ROSEAU | DOMINICA | MIST
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 46803A 3C7232 529042
+    hills 14 16 20
+    ranges 1E4628 4A7458 19
+    drive 2 1.0 0.95 0
+    bends 0.45 0.4 0.15
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.3 3.5 30
+    c F4F0E4 B02E24
+    p BROADLEAF 0.22 18 110 1.0 1.9
+    c 24602A
+    p PALM 0.05 14 60
+    p BANANA 0.05 14 45
+    p BUSH 0.06 16 60
+    c 3A8030
+    p FLOWER_BUSH 0.02 3 14
+    c E05030
+    scatter ROS_FOREST_HILL 0.016 46 80
+    scatter BREADFRUIT_TREE 0.006 14 40
+    scatter PLANTAIN_STALL 0.006 2 6
+    scatter CARIBBEAN_MINIBUS 0.002 1 2
+    landmark ROS_OLD_MARKET 16 19
+    landmark ROS_CATHEDRAL 22 28
 
 place CASTRIES | CASTRIES | SAINT LUCIA | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 8C9A68 7E8C5C 9AA876
+    hills 10 8 22
+    ranges 2A6434 568A60 11
+    drive 2 1.15 0.97 0
+    bends 0.3 0.28 0.12
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.23 4 38
+    c E8D8B0 B03428
+    p FLAT_HOUSE 0.06 18 70
+    c F4F2EA B03428
+    p PALM 0.04 3 40
+    p BROADLEAF 0.1 24 100 1.0 1.6
+    c 2C6E2C
+    scatter CAS_HARBOUR_HILL 0.012 45 80
+    scatter PLANTAIN_STALL 0.006 2 6
+    scatter MARKET_UMBRELLAS 0.007 2 9
+    scatter CARIBBEAN_MINIBUS 0.003 1 3
+    landmark CAS_MARKET_HALL 20 24
+    landmark CAS_CATHEDRAL_SAMAAN 24 30
 
 place KINGSTOWN | KINGSTOWN | SAINT VINCENT | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 7A8C5A 6E8050 8A9C66
+    hills 8 16 0
+    ranges 26542C 547C5C 14
+    cobbles
+    drive 2 1.0 0.97 0
+    bends 0.4 0.38 0.15
+    lamps 26
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.28 3.5 32
+    c A8503C 8A3428
+    p BROADLEAF 0.1 18 90 1.0 1.6
+    c 2E6A2A
+    p PALM 0.03 14 40
+    p BANANA 0.03 18 40
+    scatter CAS_HARBOUR_HILL 0.006 50 80
+    scatter BREADFRUIT_TREE 0.008 14 36
+    scatter MARKET_STALL 0.004 2 6
+    scatter FRUIT_CRATES 0.005 1 4
+    landmark KTN_MIXED_CHURCH 22 28
+    landmark KTN_HILL_FORT 34 42
 
 place BRIDGETOWN | BRIDGETOWN | BARBADOS | GOLDEN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land C4B890 B4A880 D2C6A0
+    sea 0 1 -1.2
+    water 208898 0.7
+    hills 1 0 1
+    drive 3 1.15 0.97 0
+    bends 0.2 0.18 0.05
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.22 4 36
+    c E8DCB4 2E8A80
+    p FLAT_HOUSE 0.06 16 60
+    c F4ECD0 C04838
+    p PALM 0.09 2 36
+    p BROADLEAF 0.04 18 60
+    c 4E8A38
+    p FLOWER_BUSH 0.04 2 16
+    c D82878
+    p SAILBOAT 0.015 16 60
+    scatter CHATTEL_HOUSE 0.006 16 40
+    scatter BGI_JUG_STALL 0.003 3 4
+    scatter STAND_COCONUTS 0.004 2 8
+    landmark BGI_PARLIAMENT 24 30
+    landmark BGI_SWING_BRIDGE 16 20
 
 place ST_GEORGES | ST. GEORGE'S | GRENADA | GOLDEN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 6A8E42 5E823A 789C4E
+    hills 12 4 26
+    ranges 2C5E30 5A8458 10
+    drive 2 0.9 0.97 0
+    bends 0.6 0.6 0.55
+    lamps 26
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.3 3.5 30
+    c F0D890 B03428
+    p FLAT_HOUSE 0.1 18 55
+    c E8A890 B03428
+    p BROADLEAF 0.09 30 100
+    c 326C2A
+    p PALM 0.04 12 40
+    scatter GND_HILLSIDE 0.022 36 65
+    scatter MARKET_STALL 0.004 2 5
+    scatter FRUIT_CRATES 0.004 1 3
+    landmark GND_KIRK_TOWER 18 24
+    landmark GND_FORT_POINT 28 34
+    landmark GND_SENDALL_TUNNEL 16 20
 
 place PORT_OF_SPAIN | PORT OF SPAIN | TRINIDAD AND TOBAGO | DUSK
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 6CA046 60923E 78AC50
+    ranges 34603A 6A8A70 9
+    drive 3 1.2 0.97 0
+    bends 0.25 0.22 0.05
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.1 8 26
+    c F4F2EA A83A2C
+    p GLASS_TOWER 0.012 50 110
+    p BROADLEAF 0.18 5 90 1.3 2.2
+    c 3E7E30
+    p PALM 0.07 3 50
+    p FLOWER_BUSH 0.04 2 18
+    c E85030
+    scatter STEELPAN_RACK 0.006 3 9
+    scatter STAND_COCONUTS 0.007 2 6
+    scatter CAFE_TERRACE 0.002 3 6
+    landmark POS_RED_HOUSE 32 40
+    landmark POS_CASTLE_VILLA 22 28
+    landmark POS_TWIN_TOWERS 75 110 0.6
 
 place KINGSTON | KINGSTON | JAMAICA | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land A89C74 988C66 B8AC82
+    hills 3 2 2
+    ranges 38587A 7A98B8 22
+    drive 3 1.35 0.97 0
+    bends 0.2 0.18 0.06
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 36
+    c F0E8D0 C02828
+    p FLAT_HOUSE 0.06 14 60
+    c E8E4DC 8A9498
+    p GLASS_TOWER 0.04 35 120
+    p PALM 0.05 3 40
+    p BROADLEAF 0.07 14 70 1.0 1.5
+    c 4A8434
+    scatter SOUND_SYSTEM_STACK 0.007 2 7
+    scatter STAND_JERK 0.005 2 6
+    scatter CARIBBEAN_MINIBUS 0.003 1 3
+    landmark KIN_DEVON_HOUSE 24 30
+    landmark KIN_WARD_THEATRE 20 26
+    landmark KIN_HARBOUR_TOWER 75 110 0.6
 
 place NASSAU | NASSAU | BAHAMAS | NOON
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land D8CCA8 C8BC98 E4DAB8
+    sea 1 0 -1.2
+    water 18C0C8 0.6
+    drive 2 1.2 0.97 0
+    bends 0.18 0.15 0.05
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.23 4 34
+    c F2A0A8 E4E4DC
+    p FLAT_HOUSE 0.05 16 60
+    c F6D878 2E6A58
+    p PALM 0.12 1.5 40
+    p FLOWER_BUSH 0.04 2 16
+    c E83878
+    p SAILBOAT 0.012 20 70
+    scatter STRAW_HAT_STALL 0.01 2 5
+    scatter CONCH_SALAD_SHACK 0.003 5 14
+    scatter CONCH_SHELL_PILE 0.003 3 9
+    landmark NAS_PINK_SQUARE 22 28
+    landmark NAS_WATER_TOWER 30 40
+    landmark NAS_PINK_HOTEL 55 75 0.7

@@ -857,3 +857,45 @@ tree      | place:GABORONE | NEEM
 tree      | place:MASERU, place:CALGARY | POPLAR
 tree      | place:BLOEMFONTEIN | PLANE
 tree      | place:OTTAWA | none
+
+# Capitals S
+lamp      | place:BASSETERRE | LAMP_BRITISH | reach=0
+lamp      | place:ST_JOHNS | LAMP_SOLAR | reach=1.35
+lamp      | place:ROSEAU | LAMP_COBRA_WOOD
+lamp      | place:CASTRIES | LAMP_EAST_TWIN | reach=2.8
+lamp      | place:KINGSTOWN | LAMP_WALL_LANTERN | reach=0.6
+lamp      | place:BRIDGETOWN | LAMP_GLOBES | reach=0
+lamp      | place:ST_GEORGES | LAMP_BRITISH | reach=0
+lamp      | place:PORT_OF_SPAIN | LAMP_CANDELABRA | reach=0
+lamp      | place:KINGSTON | LAMP_GULF_DOUBLE | reach=2.8
+lamp      | place:NASSAU | LAMP_GLOBES | reach=0
+wires     | place:BASSETERRE | loose
+wires     | place:ST_JOHNS | tidy
+wires     | place:ROSEAU | tangle
+wires     | place:CASTRIES | loose
+wires     | place:KINGSTOWN | loose
+wires     | place:BRIDGETOWN | tidy
+wires     | place:ST_GEORGES | tangle
+wires     | place:PORT_OF_SPAIN | loose
+wires     | place:KINGSTON | tangle
+wires     | place:NASSAU | tidy
+tree      | place:BASSETERRE | PALM
+tree      | place:ST_JOHNS | none
+tree      | place:ROSEAU | none
+tree      | place:CASTRIES | FLAMETREE PALM
+tree      | place:KINGSTOWN | none
+tree      | place:BRIDGETOWN | PALM
+tree      | place:ST_GEORGES | none
+tree      | place:PORT_OF_SPAIN | FLAMETREE PALM*2
+tree      | place:KINGSTON | PALM FLAMETREE
+tree      | place:NASSAU | PALM
+furniture | place:BASSETERRE | BENCH_IRON BOLLARDS_IRON PLANTER_FLOWERS BUS_STOP_POLE
+furniture | place:ST_JOHNS | BOLLARDS_STEEL BENCH_WOOD BIN_POLE PLANTER_FLOWERS
+furniture | place:ROSEAU | BIN_POLE BENCH_WOOD BUS_STOP_POLE
+furniture | place:CASTRIES | BENCH_IRON BIN_GREEN_HOOP BOLLARDS_IRON
+furniture | place:KINGSTOWN | BOLLARDS_STONE BENCH_STONE BIN_IRON
+furniture | place:BRIDGETOWN | PILLAR_BOX BENCH_IRON BIN_GREEN_HOOP BOLLARDS_IRON
+furniture | place:ST_GEORGES | BOLLARDS_IRON BIN_IRON BENCH_WOOD
+furniture | place:PORT_OF_SPAIN | BENCH_WOOD BENCH_IRON BIN_GREEN_HOOP BUS_STOP_POLE
+furniture | place:KINGSTON | BUS_STOP_POLE BIN_MESH ELECTRIC_CABINET PARKED_SCOOTERS
+furniture | place:NASSAU | PLANTER_FLOWERS BENCH_WOOD PILLAR_BOX BOLLARDS_STONE
