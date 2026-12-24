@@ -127,3 +127,11 @@ temple_bell    | place:MIYAJIMA, place:BIHAR | town | any | 0.30 | 0.75 | 600
 gongs_chimes   | place:BIHAR | town | dawn,day,dusk | 0.30 | 0.70 | 400
 wind_chimes    | place:HANOK_VILLAGE | town | day,dusk,night | 0.20 | 0.45 | 130
 rooster        | place:GILAN | town | dawn,day | 0.20 | 0.50 | 250
+
+# World cities B
+tram_bell      | place:OSLO, place:WARSAW, place:RIGA, place:BELGRADE, place:SARAJEVO, place:BUCHAREST | town | dawn,day,dusk,night | 0.40 | 0.55 | 350
+seagulls       | place:OSLO, place:REYKJAVIK, place:BAKU | town | dawn,day,dusk | 0.30 | 0.55 | 500
+church_bells   | place:VILNIUS, place:LJUBLJANA, place:WARSAW, place:RIGA | town | dawn,day,dusk | 0.30 | 0.70 | 600
+accordion      | place:LJUBLJANA, place:BUCHAREST, place:BELGRADE | town | day,dusk | 0.20 | 0.50 | 150
+market         | place:SARAJEVO | town | day,dusk | 0.40 | 0.55 | 200
+wind_chimes    | place:REYKJAVIK | town | any | 0.10 | 0.30 | 100

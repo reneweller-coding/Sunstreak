@@ -411,3 +411,17 @@ tree | place:AGADEZ, place:DJENNE | NEEM
 tree | place:LALIBELA | none
 tree | place:MARDIN | CYPRESS
 furniture | place:CHEFCHAOUEN, place:GHADAMES, place:DJENNE, place:LAMU, place:AGADEZ, place:GANVIE | CLAY_POT_STACK WATER_JARS BENCH_WOOD
+
+# World cities B
+lamp       | place:OSLO, place:REYKJAVIK | PLAIN
+lamp       | place:WARSAW, place:RIGA, place:VILNIUS, place:LJUBLJANA, place:SARAJEVO | LAMP_CANDELABRA | reach=0
+lamp       | place:BELGRADE, place:BUCHAREST | LAMP_GLOBES | reach=0
+lamp       | place:BAKU | LAMP_CANDELABRA | reach=0
+wires      | place:WARSAW, place:BELGRADE, place:SARAJEVO, place:BUCHAREST, place:RIGA, place:VILNIUS | tram
+wires      | place:OSLO, place:REYKJAVIK, place:LJUBLJANA, place:BAKU | none
+tree       | place:OSLO | LINDEN*2 MAPLE
+tree       | place:REYKJAVIK | none
+tree       | place:LJUBLJANA | WILLOW*2 LINDEN PLANE
+tree       | place:BUCHAREST, place:BELGRADE | PLANE*2 LINDEN*2
+tree       | place:BAKU | PLANE PALM CYPRESS
+tree       | place:SARAJEVO | LINDEN POPLAR
