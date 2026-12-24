@@ -23,8 +23,8 @@ repeat 2 0 0 1.5
 person -1.8 0 -1.75 90 hold elder woman top jacket C82A2A bottom trousers C82A2A
 
 shape BLUE_CARGO_TRUCK
-    drives 3 city truck pace 0.8
-    drives 12 country truck pace 0.8
+    drives 5 lorry city pace 0.8
+    drives 12 lorry country pace 0.8
     home CHINA | 0.006 2 25
     # A blue cargo truck: the classic flat-nosed blue cab with a high-sided wooden bed, its load tied down under green tarpaulin.
     vehicle
@@ -72,7 +72,7 @@ shape STREET_CATS
     animal blackcat 0.3 0 1.2 90 sit scale 0.75
 
 shape DEKOTORA_TRUCK
-    drives 2 truck
+    drives 1 lorry
     home JAPAN | 0.002 3 25
     # A decorated Japanese truck: every surface chromed and painted, rows of coloured marker lights, a towering ornate bumper and panels of art on the box.
     vehicle

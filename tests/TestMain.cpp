@@ -1418,6 +1418,44 @@ int main()
             right = right && std::abs( 100.0f * static_cast<float>( none ) / Draws - ( 100.0f - sum ) ) < 0.5f;
             check( right && sum >= 15.0f, "India's towns get their own vehicles by their shares" );
         }
+        {   // The lorries of the places ("drives ... lorry"): picked among themselves, no part of the 35 per cent.
+            DrivesRule r;
+            check( parseDrives( "7 lorry city", r ) && r.m_lorry && r.m_truck && r.m_where == DriveWhereE::CITY,
+                   "a lorry's drives line reads" );
+            // (a dozen wheels each: up to two thirds of a car's triangles)
+            const auto &driving = signatureShapes();
+            bool        apart = true, everyFleet = true;
+            size_t      least = SIZE_MAX, most = 0, lorries = 0;
+            for ( const SignatureShape &sig : driving )
+            {
+                const DataShape &shape = dataShapes()[static_cast<size_t>( sig.m_shape )];
+                if ( shape.m_name.rfind( "LORRY_", 0 ) != 0 ) continue;
+                const size_t n = buildDriven( shape, sig, 0, false, false ).m_mesh.triangleCount();
+                if ( n < 500 || n > 2000 ) std::printf( "      %-24s %4zu triangles\n", shape.m_name.c_str(), n );
+                least = std::min( least, n ), most = std::max( most, n ), ++lorries;
+                apart = apart && sig.m_lorry;
+            }
+            std::string without;
+            for ( int c = 0; c < countryTableSize(); ++c )
+            {
+                DrivePlace place;
+                place.m_country = countryAt( c ).m_name;
+                place.m_fleet = fleetName( countryAt( c ).m_fleet );
+                std::set<int> here;
+                for ( bool town : { false, true } )
+                {
+                    place.m_town = town;
+                    for ( const SignaturePick &p : lorryMix( place ) ) here.insert( p.m_signature );
+                    for ( const SignaturePick &p : signatureMix( place ) )
+                        apart = apart && !driving[static_cast<size_t>( p.m_signature )].m_lorry;
+                }
+                if ( here.size() < 3 ) without += place.m_country + ", ", everyFleet = false;
+            }
+            std::printf( "      %zu lorries of %zu to %zu triangles; countries with fewer than three: %s\n", lorries, least,
+                         most, without.c_str() );
+            check( apart && lorries >= 24 && least >= 500 && most <= 2000, "the lorries are lorries and stay cheap" );
+            check( everyFleet, "every country has at least three lorries" );
+        }
         {   // The everyday cars of the regions (data/traffic.txt).
             const EverydayData &data = everydayData();
             check( data.m_errors == 0 && data.m_paints.size() > 15 && data.m_mixes.size() > 40,
@@ -2838,6 +2876,17 @@ int main()
             const std::pair<const char *, const char *> open[] = {
                 { "ELECTRIC_TRICYCLE", "open" },  { "COCO_TAXI", "open" },        { "KEKE_TRICYCLE", "open" },
                 { "DUNE_BUGGY", "open" },         { "FARM_QUAD_BIKE", "open" },   { "STRADDLE_TRACTOR", "open" },
+                { "LORRY_US_SEMI", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_US_BOX", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_US_LOGS", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_US_TANKER", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_AU_ROADTRAIN", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_ME_BONNET", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_AF_LOGS", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_EASTERN_SIX", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_LATIN_BANANAS", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_LATIN_CANE", "bonneted: the windscreen is behind the middle" },
+                { "LORRY_ANDES", "bonneted: the windscreen is behind the middle" },
             };
             size_t seen = 0, blind = 0;
             for ( const DataShape &shape : dataShapes() )

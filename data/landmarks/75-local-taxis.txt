@@ -249,7 +249,7 @@ shape BUENOS_AIRES_TAXI
 shape YELLOW_HATCH_TAXI
     drives 14 city
     drives 3 country
-    home COLOMBIA, ECUADOR, PANAMA, VENEZUELA, BOLIVIA, PERU | 0.005 0.5 8 | town
+    home COLOMBIA, ECUADOR, PANAMA, VENEZUELA, BOLIVIA, PERU, ROMANIA, BULGARIA, SERBIA, NORTH MACEDONIA | 0.005 0.5 8 | town
     home HUNGARY, TUNISIA, SAO TOME AND PRINCIPE, SYRIA, GUINEA, PARAGUAY
     # A small yellow hatchback taxi, the kind that fills the streets of the Andean cities.
     carbody hatch F2D21E

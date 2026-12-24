@@ -13,13 +13,15 @@
 # coast shape stands by the sea on either side of the road, on the sea side as far as its land goes. A place takes at
 # most 0.05 of the others together; more are scaled down, so more shapes make more variety, not more clutter.
 #
-# A vehicle may drive: every line "drives SHARE [city|country] [pace P] [truck] [two-wheeler] [group] [paint RRGGBB,...]
+# A vehicle may drive: every line "drives SHARE [city|country] [pace P] [truck] [lorry] [two-wheeler] [group] [paint RRGGBB,...]
 # [in WHERE, WHERE]" in its block puts it into the traffic of the places its "home" lines name. SHARE is its per cent of
 # the vehicles there; where the shapes of a place together take more than 35, they are scaled down to it, and the rest is
 # everyday traffic. city: only in towns (street lamps or cobbles) and on wide roads; country: only elsewhere; neither:
 # both. "in" (last on the line, the same kinds of WHERE as "home") gives another share there; of the lines that hold at a
 # place the one with the most particular "in" counts, else one without. pace: its speed against an ordinary car; truck:
-# slow and long, hardly moved in a crash; group: they come two or three together; two-wheeler: a "person" on a "scooter" or "motorbike" at the origin, who come
+# slow and long, hardly moved in a crash; lorry: it is one of the lorries of its places (and a truck): when the
+# traffic brings a lorry ("trucks" in data/traffic.txt), it is picked among them, SHARE being its weight, not a per
+# cent, and not part of the 35; where a place has none, the lorry that is the same everywhere comes. group: they come two or three together; two-wheeler: a "person" on a "scooter" or "motorbike" at the origin, who come
 # apart in a crash; paint: the paints of its key colour A, one model each. The shape must be one whole vehicle facing +z
 # with nothing round it. A "home" line without '|' on such a shape says where it drives and strews it nowhere.
 #
@@ -57,7 +59,8 @@
 #                                                      place, turned by yaw degrees; B: greenhouse, hood or trailer
 #   scooter x y z yaw C [RIDER]                        a scooter; RIDER 0..2 puts someone on it
 #   motorbike x y z yaw C / bicycle x y z yaw C        a motorbike, a bicycle
-#   tyre x y z r width                                 a rubber tyre on its rim, standing along z
+#   tyre x y z r width [SIDES]                         a rubber tyre on its rim, standing along z; SIDES: a plain one
+#                                                      of so many sides (lorries, which have many)
 #   wheel x y z r C                                    a spoked wheel standing along z
 #   coach HW LENGTH HEIGHT NOSE WHEEL C ROOF [BAND [FRONT]]
 #                                                      a whole minibus or bus at the origin, facing +z: glass all

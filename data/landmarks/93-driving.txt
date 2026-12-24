@@ -531,7 +531,7 @@ shape DRIVE_BUSH_WAGON
 
 shape DRIVE_HAY_TRUCK
     home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:RAJASTHAN, PAKISTAN
-    drives 3 country truck pace 0.6
+    drives 4 lorry country pace 0.6
     # A lorry under a bulging load of straw.
     vehicle
     cabfront 0 1.4 2.9 1.1 0.8 0.9 2A6AC8
@@ -550,8 +550,8 @@ shape DRIVE_HAY_TRUCK
 
 shape DRIVE_WOOD_GAS
     home NORTH KOREA
-    drives 9 city truck pace 0.55
-    drives 14 country truck pace 0.55
+    drives 12 lorry city pace 0.55
+    drives 16 lorry country pace 0.55
     # A lorry that runs on wood gas, its burner beside the cab.
     vehicle
     bonnet 0 1.2 2.2 1.0 0.7 0.9 3A5A3A

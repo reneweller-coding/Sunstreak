@@ -1132,8 +1132,11 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 into->append( model, p( 1 ), yaw, 1.0f );
             }
             else if ( op == "tyre" && need( 6 ) )
-                placeWheel( *into, p( 1 ), f( 4 ), rgb( 176, 178, 184 ), rounded || scenery ? 1 : 0, f( 5 ), 5,
-                            rounded && !scenery ? 14 : 8 );
+            {   // tyre x y z r width [SIDES]; with SIDES a plain wheel of so many, for what has a dozen of them
+                const int sides = w.size() > 6 ? static_cast<int>( f( 6 ) ) : 0;
+                placeWheel( *into, p( 1 ), f( 4 ), rgb( 176, 178, 184 ), !sides && ( rounded || scenery ) ? 1 : 0, f( 5 ),
+                            5, rounded && !scenery ? ( sides ? sides : 14 ) : 8 );
+            }
             else if ( op == "wheel" && need( 6 ) )
                 buildSpokedWheel( *into, p( 1 ), f( 4 ), col( 5 ),
                                   scenery ? CarDetailE::PARKED : rounded ? CarDetailE::NEAR : CarDetailE::FAR );

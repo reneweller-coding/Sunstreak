@@ -86,6 +86,8 @@ bool parseDrives( const std::string &line, DrivesRule &rule )
             rule.m_where = DriveWhereE::COUNTRY;
         else if ( w[i] == "truck" )
             rule.m_truck = true;
+        else if ( w[i] == "lorry" )
+            rule.m_lorry = rule.m_truck = true;
         else if ( w[i] == "two-wheeler" )
             rule.m_twoWheeler = true;
         else if ( w[i] == "group" )
@@ -128,6 +130,7 @@ const std::vector<SignatureShape> &signatureShapes()
                     s.m_truck = s.m_truck || rule.m_truck;
                     s.m_twoWheeler = s.m_twoWheeler || rule.m_twoWheeler;
                     s.m_group = s.m_group || rule.m_group;
+                    s.m_lorry = s.m_lorry || rule.m_lorry;
                     if ( s.m_paints.empty() ) s.m_paints = rule.m_paints;
                     s.m_rules.push_back( std::move( rule ) );
                 }
@@ -141,14 +144,23 @@ const std::vector<SignatureShape> &signatureShapes()
         } );
 }
 
-std::vector<SignaturePick> signatureMix( const DrivePlace &place )
+namespace
+{
+
+/**
+ * @brief The shapes of one kind that drive at a place, each with the share of its most particular line there.
+ * @param[in] place    the place
+ * @param[in] lorries  the lorries, or everything else
+ * @return the picks, not scaled
+ */
+std::vector<SignaturePick> picksAt( const DrivePlace &place, bool lorries )
 {
     std::vector<SignaturePick> picks;
-    float                      sum = 0.0f;
     const auto                &all = signatureShapes();
     for ( size_t i = 0; i < all.size(); ++i )
     {
         const SignatureShape &s = all[i];
+        if ( s.m_lorry != lorries ) continue;
         if ( std::none_of( s.m_homes.begin(), s.m_homes.end(),
                            [&]( const std::string &h ) { return scopeRank( h, place ) > 0; } ) )
             continue;
@@ -171,8 +183,22 @@ std::vector<SignaturePick> signatureMix( const DrivePlace &place )
         }
         if ( best < 0 ) continue;
         picks.push_back( { static_cast<int>( i ), share } );
-        sum += share;
     }
+    return picks;
+}
+
+}   // namespace
+
+std::vector<SignaturePick> lorryMix( const DrivePlace &place )
+{
+    return picksAt( place, true );
+}
+
+std::vector<SignaturePick> signatureMix( const DrivePlace &place )
+{
+    std::vector<SignaturePick> picks = picksAt( place, false );
+    float                      sum = 0.0f;
+    for ( const SignaturePick &p : picks ) sum += p.m_share;
     if ( sum > SignatureMost )
         for ( SignaturePick &p : picks ) p.m_share *= SignatureMost / sum;
     return picks;

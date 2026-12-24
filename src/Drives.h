@@ -23,7 +23,7 @@ enum class DriveWhereE : uint8_t
     COUNTRY,    ///< only out of town
 };
 
-/** @brief One "drives" line: drives SHARE [city|country] [pace P] [truck] [two-wheeler] [paint C,C] [in WHERE, WHERE]. */
+/** @brief One "drives" line: drives SHARE [city|country] [pace P] [truck] [lorry] [two-wheeler] [paint C,C] [in WHERE, WHERE]. */
 struct DrivesRule
 {
     float                    m_share = 0.0f;                  ///< its share of the traffic (per cent)
@@ -32,6 +32,7 @@ struct DrivesRule
     bool                     m_truck = false;                 ///< slow and long
     bool                     m_twoWheeler = false;            ///< it comes apart in a crash
     bool                     m_group      = false;            ///< comes in small groups (touring motorcycles)
+    bool                     m_lorry      = false;            ///< one of the lorries of its places (m_share: weight)
     std::vector<Color>       m_paints;                        ///< paints for its key colour A, one model each
     std::vector<std::string> m_in;                            ///< only there (empty: everywhere it is at home)
 };
@@ -46,6 +47,7 @@ struct SignatureShape
     bool                     m_truck = false;        ///< slow and long
     bool                     m_twoWheeler = false;   ///< it comes apart in a crash
     bool                     m_group      = false;   ///< comes in small groups (touring motorcycles)
+    bool                     m_lorry      = false;   ///< picked when the traffic brings a lorry, not by a share of its own
     std::vector<Color>       m_paints;               ///< its paints (empty: one, its own)
 };
 
@@ -89,5 +91,13 @@ const std::vector<SignatureShape> &signatureShapes();
  * @return the picks (empty: only everyday traffic)
  */
 std::vector<SignaturePick> signatureMix( const DrivePlace &place );
+
+/**
+ * @brief The lorries of a place: the shapes whose "drives" line says "lorry". Their shares are weights among them; they
+ *        are no part of signatureMix() and do not count for SignatureMost.
+ * @param[in] place  the place
+ * @return the picks (empty: the lorry that is the same everywhere)
+ */
+std::vector<SignaturePick> lorryMix( const DrivePlace &place );
 
 }   // namespace sunstreak

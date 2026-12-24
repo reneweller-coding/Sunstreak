@@ -165,13 +165,20 @@ DrivePlace drivePlace( const BiomeDef &place, BiomeE id, bool wide )
     return out;
 }
 
-int signaturePick( const Models &models, const DrivePlace &place, Rng &rng, bool always )
+namespace
 {
-    const std::vector<SignaturePick> picks = signatureMix( place );
-    if ( picks.empty() ) return -1;
-    float all = 0.0f;
-    for ( const SignaturePick &p : picks ) all += p.m_share;
-    float at = rng.range( 0.0f, always ? all : 100.0f );
+
+/**
+ * @brief Draws one of the picks by its share, and one of its paints.
+ * @param[in]     models  the models
+ * @param[in]     picks   the shapes and their shares
+ * @param[in]     most    what the draw runs to (more than the shares together: at times none)
+ * @param[in,out] rng     the dice
+ * @return the traffic model, or -1
+ */
+int drawPick( const Models &models, const std::vector<SignaturePick> &picks, float most, Rng &rng )
+{
+    float at = rng.range( 0.0f, most );
     for ( const SignaturePick &p : picks )
     {
         if ( at < p.m_share )
@@ -184,6 +191,34 @@ int signaturePick( const Models &models, const DrivePlace &place, Rng &rng, bool
         at -= p.m_share;
     }
     return -1;
+}
+
+/**
+ * @brief The sum of the picks' shares.
+ * @param[in] picks  the picks
+ * @return it
+ */
+float sharesOf( const std::vector<SignaturePick> &picks )
+{
+    float all = 0.0f;
+    for ( const SignaturePick &p : picks ) all += p.m_share;
+    return all;
+}
+
+}   // namespace
+
+int signaturePick( const Models &models, const DrivePlace &place, Rng &rng, bool always )
+{
+    const std::vector<SignaturePick> picks = signatureMix( place );
+    if ( picks.empty() ) return -1;
+    return drawPick( models, picks, always ? sharesOf( picks ) : 100.0f, rng );
+}
+
+int lorryPick( const Models &models, const DrivePlace &place, Rng &rng )
+{
+    const std::vector<SignaturePick> picks = lorryMix( place );
+    if ( picks.empty() ) return -1;
+    return drawPick( models, picks, sharesOf( picks ), rng );
 }
 
 bool trailNext( TrailMark &last, double s, float x, float yaw, float piece, TrailMark &from )
@@ -1115,6 +1150,10 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             const int own = models.m_everydayModel[static_cast<size_t>( body )][static_cast<size_t>( paint )];
             if ( own >= 0 ) model = own;
         }
+        // A lorry of the place's own (data shapes with "lorry") in the place of the one that is the same everywhere.
+        if ( truck && spawnPlace.m_country && !models.m_signatureModel.empty() )
+            if ( const int own = lorryPick( models, drivePlace( spawnPlace, spawnId, city ), rng ); own >= 0 )
+                model = own;
         // The country's way of driving: tractors on its country roads, road trains in the outback.
         if ( ( styles & StyleTractors ) && !city && !tractors.empty() && rng.chance( 0.12f ) ) model = pick( tractors );
         if ( ( styles & StyleRoadTrains ) && !city && roadTrain >= 0 && rng.chance( 0.2f ) ) model = roadTrain;
