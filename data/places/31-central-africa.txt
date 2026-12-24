@@ -30,8 +30,8 @@ place LOANGO | LOANGO | GABON | TROPICAL | OGOOUE-MARITIME
     bends 0.35 0.3 0.1
     road A88A60 A88A60
     posts 0
-    p JUNGLE_TREE 0.25 6 150
-    p PALM 0.2 2 11
+    p JUNGLE_TREE 0.289 6 150
+    p PALM 0.231 2 11
     p ELEPHANT 0.015 6 80
     p REEDS 0.1 2 30
     p BUSH 0.1 2 30
@@ -46,8 +46,8 @@ place CONGO_RAPIDS | CONGO RAPIDS | CONGO | HAZE | BRAZZAVILLE
     bends 0.4 0.4 0.3
     p BOULDER 0.04 36 150 1.0 2.0
     floating
-    p JUNGLE_TREE 0.25 6 150
-    p PALM 0.08 3 40
+    p JUNGLE_TREE 0.394 6 150
+    p PALM 0.126 3 40
     p BOAT 0.03 40 150
     c 6A4A30 E8E0D0
     floating
@@ -63,9 +63,9 @@ place BIOKO | BIOKO | EQUATORIAL GUINEA | MIST
     hills 40 24 -10
     drive 2 0.25 0.92 12
     bends 0.65 0.55 0.65
-    p JUNGLE_TREE 0.3 6 150
+    p JUNGLE_TREE 0.347 6 150
     p TREE_FERN 0.12 2 40
-    p BROADLEAF 0.15 4 60
+    p BROADLEAF 0.173 4 60
     c 2E5E2A
     p FLAT_HOUSE 0.02 8 60
     c E8D8C0 B0583A
@@ -81,7 +81,7 @@ place PICO_CAO_GRANDE | PICO CAO GRANDE | SAO TOME AND PRINCIPE | MIST
     p MONOLITH 0.0 220 320 2.0 2.0
     c 5A6A50
     once
-    p JUNGLE_TREE 0.4 4 150
+    p JUNGLE_TREE 0.52 4 150
     p BANANA 0.12 3 40
     p TREE_FERN 0.1 2 40
     p HUT 0.008 6 30

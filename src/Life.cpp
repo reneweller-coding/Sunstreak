@@ -255,6 +255,31 @@ float lifePresence( const LifeWeather &w )
     return clampf( p, 0.0f, 1.0f );
 }
 
+float lifeFairPresence( const LifeWeather &w )
+{
+    return lifePresence( w ) * ( 1.0f - smoothstepf( 0.05f, 0.35f, std::max( w.m_rain, w.m_snow ) ) );
+}
+
+bool lifeFairWeather( LifeKindE kind )
+{
+    switch ( kind )
+    {
+    case LifeKindE::CAFE:
+    case LifeKindE::STREET_FOOD:
+    case LifeKindE::TEA_HOUSE:
+    case LifeKindE::BENCH:
+    case LifeKindE::KITES:
+    case LifeKindE::PETANQUE:
+    case LifeKindE::TAI_CHI:
+    case LifeKindE::TABLE_TENNIS:
+    case LifeKindE::SWIMMERS:
+    case LifeKindE::HAY_MAKING:
+    case LifeKindE::GRAPE_HARVEST:
+    case LifeKindE::WASHING: return true;
+    default: return false;
+    }
+}
+
 bool lifeVisible( long chunk, float presence )
 {
     return hashFloat( 0x11FE5ull, static_cast<uint64_t>( chunk ) ) < presence;
@@ -1643,6 +1668,8 @@ MeshBuilder ballProto( Color c, float r )
 void cafe( Stage &s )
 {
     const bool  winter = s.m_site.m_ctx.m_winter;
+    // Below ten degrees the seats empty, near freezing hardly anyone sits outside.
+    const float seats = 0.7f * smoothstepf( 1.0f, 12.0f, s.m_site.m_ctx.m_warmth );
     const int   n = 2 + ( s.rnd() > 0.45f ? 1 : 0 );
     const Color top = paintOf( s );
     const Color chair = lerpColor( rgb( 60, 60, 64 ), top, 0.35f );
@@ -1656,7 +1683,7 @@ void cafe( Stage &s )
         {
             const float cu = u + ( k ? 0.7f : -0.7f ), theta = k ? Pi : 0.0f;
             s.put( chairProto( chair ), cu, v, theta );
-            if ( s.rnd() < 0.7f ) s.person( cu, v, theta, sitter( PoseE::SIT_CHAIR, HoldE::CUP ) );
+            if ( s.rnd() < seats ) s.person( cu, v, theta, sitter( PoseE::SIT_CHAIR, HoldE::CUP ) );
         }
     }
 }

@@ -153,6 +153,18 @@ bool placeHasHouses( const BiomeDef &place );
 float placeTreeShare( const BiomeDef &place );
 
 /**
+ * @brief How close the wood comes to the road on a side: in the wooded places it closes in along nearly half of the
+ *        way, some 400 m at a time, else it stands well back. No field, farm or loose house lies on such a stretch; near a
+ *        village the land stays open.
+ * @param[in] place  the place
+ * @param[in] seed   the track's seed
+ * @param[in] j      the segment
+ * @param[in] side   -1 left, 1 right
+ * @return 0 (the land is open) .. 1 (the wood stands at the roadside)
+ */
+float woodClose( const BiomeDef &place, uint64_t seed, long j, int side );
+
+/**
  * @brief Where the trees end on a place's mountains (World.cpp).
  * @param[in] place  the place
  * @return metres above the sea (very high: nowhere)

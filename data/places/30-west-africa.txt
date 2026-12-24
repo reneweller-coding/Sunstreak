@@ -134,8 +134,8 @@ place LIBERIAN_COAST | ROBERTSPORT | LIBERIA | HAZE
     bends 0.5 0.45 0.3
     road 8A6A50 8A6A50
     posts 0
-    p PALM 0.3 2 60
-    p JUNGLE_TREE 0.15 10 150
+    p PALM 0.347 2 60
+    p JUNGLE_TREE 0.173 10 150
     p HUT 0.02 6 40
     p BOAT 0.03 36 120
     c 2A8A4A D84A3A
@@ -277,21 +277,26 @@ place GANVIE | GANVIE | BENIN | HAZE
     town
     p FLAT_HOUSE 0.03 30 90
     c 8A6A48 9A8250
-    scatter OF_GANVIE_HOUSE 0.1 11 19
+    scatter OF_GANVIE_HOUSE 0.12 15 22
     c 8A6A48 9A8250
     pastel
     floating
-    once 170
-    scatter OF_GANVIE_HOUSE 0.1 20 55
+    scatter OF_GANVIE_HOUSE 0.16 26 60
     c 3A7AA0 8A7244
     pastel
     floating
-    once 230
-    scatter OF_GANVIE_PIROGUE 0.1 10 16
+    scatter OF_GANVIE_HOUSE 0.12 62 130
+    c 7A5A3C 9A8250
+    pastel
+    floating
+    scatter OF_GANVIE_PIROGUE 0.16 11 15
     c D86030 D86030
     pastel
     floating
-    once 110
+    scatter OF_GANVIE_PIROGUE 0.1 16 45
+    c 3A8A5A D86030
+    pastel
+    floating
     landmark OF_GANVIE_MARKET 11 15
     floating
 

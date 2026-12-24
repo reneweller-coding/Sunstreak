@@ -41,7 +41,7 @@ place TATRA | TATRA MOUNTAINS | POLAND | ALPINE | LESSER POLAND
     hills 40 12 10
     drive 2 0.4 0.97 3
     bends 0.7 0.6 0.75
-    p SPRUCE 0.45 4 150
+    p SPRUCE 0.52 4 150
     p CHALET 0.03 10 80
     c 6A4A30 4A3628
     p SHEEP 0.03 8 60

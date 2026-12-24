@@ -57,7 +57,10 @@ place MAJURO | MAJURO | MARSHALL ISLANDS | TROPICAL
     posts 0
     p ROW_HOUSES 0.17 3 11
     c E8C890 8A8A8A
-    p PALM 0.2 2 11
+    p PALM 0.32 2 11
+    scatter PANDANUS_TREE 0.05 3 7
+    scatter OUTRIGGER_CANOE 0.05 36 90
+    floating
     landmark MAJURO_CANOE_HOUSE 14 20
 
 place TARAWA | TARAWA | KIRIBATI | TROPICAL
@@ -75,7 +78,10 @@ place TARAWA | TARAWA | KIRIBATI | TROPICAL
     town
     p FLAT_HOUSE 0.02 4 8
     c F0ECE0 8A9498
-    p PALM 0.2 2 11
+    p PALM 0.32 2 11
+    scatter PANDANUS_TREE 0.06 3 7
+    scatter OUTRIGGER_CANOE 0.05 36 90
+    floating
     scatter TARAWA_BUIA 0.1 7 9 0.95 1.05
     landmark TARAWA_MANEABA 18 24
 

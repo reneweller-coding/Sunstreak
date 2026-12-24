@@ -2665,6 +2665,27 @@ int main( int argc, char **argv )
             std::printf( "      with the heaviest loads and hair: up close max %zu, baked mean %zu\n", worst, sum / n );
             check( worst <= 2300 && sum / n <= 700, "the new loads and hair stay within bounds" );
         }
+        {   // Every country of the tour dresses its own people: at least one outfit line for it or for one of its regions.
+            std::set<std::string> own, missing;
+            for ( const std::string &line : dataLines( dataText( "people.txt" ) ) )
+            {
+                if ( line.rfind( "outfit ", 0 ) != 0 ) continue;
+                std::string kind;
+                for ( std::string word : splitLine( splitLine( line.substr( 7 ), '|' )[0], ',' ) )
+                {
+                    const size_t colon = word.find( ':' );
+                    if ( colon != std::string::npos ) kind = word.substr( 0, colon ), word = word.substr( colon + 1 );
+                    if ( kind == "country" || kind == "region" ) own.insert( word.substr( 0, word.find( '/' ) ) );
+                }
+            }
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const char *country = biomeDef( static_cast<BiomeE>( b ) ).m_country;
+                if ( country && std::strcmp( country, "-" ) != 0 && !own.count( country ) ) missing.insert( country );
+            }
+            for ( const std::string &country : missing ) std::printf( "      no clothes of its own: %s\n", country.c_str() );
+            check( missing.empty() && own.size() > 180, "every country of the tour has outfit lines of its own" );
+        }
         bool everyday = true;
         for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f ) everyday = everyday && peopleEveryday( static_cast<FleetE>( f ) ) > 0;
         check( everyday, "every region of the world has everyday clothes" );
@@ -3654,6 +3675,52 @@ int main( int argc, char **argv )
         check( found > asked / 20 && wrong == 0, "the same field from every segment and band of it" );
         check( sizes * 50 < found, "fields as long as their line says" );
     }
+    {   // The wood at the roadside: in wooded places along a good part of the way, never in farmland, deserts or at a village.
+        const SeasonClock seasons;
+        int               wooded = 0, thin = 0, inFields = 0, inHouses = 0;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !d.m_country || d.m_underwater ) continue;
+            const bool woods = placeTreeShare( d ) >= 0.45f && d.m_climate != ClimateE::ARID && !d.m_town;
+            long       close = 0;
+            for ( long j = 0; j < 4000; j += 5 )
+                for ( int side : { -1, 1 } )
+                {
+                    const float w = woodClose( d, 1234, j, side );
+                    close += w > 0.5f ? 1 : 0;
+                    if ( w > 0.0f && placeHasHouses( d ) && inVillage( 1234, j ) ) ++inHouses;
+                }
+            if ( !woods && close > 0 ) ++thin;
+            wooded += woods && close > 1600 * 15 / 100 && close < 1600 * 70 / 100 ? 1 : 0;
+        }
+        for ( const char *name : { "BLACK_FOREST", "FINNISH_LAKELAND", "OREGON_COAST", "CONGO_BASIN", "SMOKY_MOUNTAINS" } )
+        {   // Where to look at it in the game's own seed 3.
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( biomeId( name ) ) );
+            for ( long j = 60, run = 0; j < 480; ++j )
+                if ( run = woodClose( d, 3, j, -1 ) > 0.9f && woodClose( d, 3, j, 1 ) > 0.9f ? run + 1 : 0; run == 24 )
+                {
+                    std::printf( "      %s, seed 3: wood on both sides from %ld m\n", name, ( j - 24 ) * 5 );
+                    break;
+                }
+        }
+        TrackParams world;
+        world.m_biome = SceneryWorld;
+        const int forest = biomeId( "BLACK_FOREST" );
+        Track     track( 1234, world, forest );
+        track.generateTo( 3000.0 );
+        for ( long j = 40; j < 500; j += 3 )
+            for ( int side : { -1, 1 } )
+                for ( int band = FieldFirstBand; band <= FieldLastBand; ++band )
+                {
+                    Field f;
+                    if ( woodClose( biomeDef( track.stageBiome( 0 ) ), 1234, j, side ) > 0.0f && track.stageAt( static_cast<double>( j ) * SegmentLength ) == 0 &&
+                         fieldAt( track, seasons, 1234, j, side, band, f ) )
+                        ++inFields;
+                }
+        std::printf( "      %d places where the wood comes to the road; %d without woods, %d in fields, %d at houses\n", wooded, thin, inFields, inHouses );
+        check( wooded > 40 && thin == 0 && inFields == 0 && inHouses == 0, "the wood comes to the road in wooded places only" );
+    }
     {   // Crops of the farmland: every country with fields grows at least three things, rice where there are paddies.
         std::map<std::string, std::set<int>> grown;
         int dryPaddies = 0, paddies = 0;
@@ -4552,9 +4619,10 @@ int main( int argc, char **argv )
                          static_cast<double>( date ), most, mostFar, all / 50 );
             // At most a tenth more than before the new plants (4ff83d3, the same test there), and since the farmland
             // beside some of these woods (src/Fields.h) what its fields add: up to 2500 triangles up close, 700 from afar.
+            // Where the wood comes up to the road (woodClose()) its first row stands there in the species' own form: 900 more.
             const size_t before = date > 0.2f ? 12101 : 11829;
-            check( most > 0 && most <= before * 11 / 10 + 2500 && mostFar <= 7219 * 11 / 10 + 700,
-                   "the heaviest forest chunk grew by a tenth and its fields at most" );
+            check( most > 0 && most <= before * 11 / 10 + 2500 + 900 && mostFar <= 7219 * 11 / 10 + 700,
+                   "the heaviest forest chunk grew by a tenth, its fields and its roadside trees at most" );
         }
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
@@ -4699,6 +4767,9 @@ int main( int argc, char **argv )
             off.m_off = true;
             int visible = 0;
             for ( long c = 0; c < 1000; ++c ) visible += lifeVisible( c, lifePresence( night ) ) ? 1 : 0;
+            check( lifeFairPresence( day ) == 1.0f && lifeFairPresence( rain ) == 0.0f && lifeFairWeather( LifeKindE::CAFE ) &&
+                       !lifeFairWeather( LifeKindE::BUS_STOP ),
+                   "a cafe's guests go in when it rains, who waits for the bus stays" );
             check( lifePresence( day ) == 1.0f && lifePresence( night ) < 0.15f && lifePresence( rain ) < 0.7f &&
                        lifePresence( storm ) == 0.0f && lifePresence( off ) == 0.0f && visible > 60 && visible < 160,
                    "fewer people at night and in the rain, none in a storm or with the setting off" );

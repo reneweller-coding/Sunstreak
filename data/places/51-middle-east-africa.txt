@@ -167,7 +167,7 @@ place SUMELA | SUMELA | TURKEY | MIST | BLACK SEA
     hills 60 40 -20
     drive 2 0.2 0.95 11
     bends 0.8 0.7 0.75
-    p SPRUCE 0.35 4 150
+    p SPRUCE 0.52 4 150
     p TEA_ROW 0.1 6 60 1 1
     p CASTLE 0.004 80 200
     c D8D0C0 6A6A70
@@ -387,7 +387,7 @@ place NYIRAGONGO | NYIRAGONGO | DR CONGO | MIST | NORTH KIVU
     hills 30 10 10
     drive 2 0.2 0.88 12
     bends 0.55 0.45 0.5
-    p JUNGLE_TREE 0.3 4 150
+    p JUNGLE_TREE 0.52 4 150
     p BANANA 0.08 4 60
     p HUT 0.008 10 60
     landmark FIRE_CRATER 250 350

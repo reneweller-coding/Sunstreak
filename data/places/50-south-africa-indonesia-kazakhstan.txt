@@ -83,10 +83,10 @@ place SUMATRA | LAKE TOBA | INDONESIA | MIST | NORTH SUMATRA
     hills 30 10 10
     drive 2 0.3 0.95 20
     bends 0.6 0.5 0.55
-    p JUNGLE_TREE 0.2 6 150
+    p JUNGLE_TREE 0.371 6 150
     p HUT 0.012 8 60
     c 6A4A2A 3A3A30
-    p PALM 0.08 3 60
+    p PALM 0.149 3 60
     scatter STILT_HOUSE 0.03 8 80
     c 7A5A3A 6A5030
 
@@ -174,7 +174,7 @@ place KALIMANTAN | KALIMANTAN | INDONESIA | HAZE | EAST KALIMANTAN
     road A86A40 A86A40
     drive 2 0.2 0.85 20
     bends 0.4 0.35 0.3
-    p JUNGLE_TREE 0.35 4 150
+    p JUNGLE_TREE 0.52 4 150
     p HOUSEBOAT 0.01 15 80
     floating
     p HUT 0.01 8 60

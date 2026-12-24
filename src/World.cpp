@@ -715,13 +715,13 @@ namespace
 {
 
 /**
- * @brief The seven meshes of a chunk, in the order their data is copied.
+ * @brief The eight meshes of a chunk, in the order their data is copied.
  * @param[in] c  the chunk
  * @return the meshes
  */
-std::array<Mesh *, 7> meshesOf( Chunk &c )
+std::array<Mesh *, 8> meshesOf( Chunk &c )
 {
-    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair };
 }
 
 /**
@@ -729,9 +729,9 @@ std::array<Mesh *, 7> meshesOf( Chunk &c )
  * @param[in] c  the baked chunk
  * @return the builders
  */
-std::array<const MeshBuilder *, 7> buildersOf( const BakedChunk &c )
+std::array<const MeshBuilder *, 8> buildersOf( const BakedChunk &c )
 {
-    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair };
 }
 
 /**
@@ -749,7 +749,7 @@ void boundChunk( BakedChunk &c )
 {
     c.m_bounds = Bounds{};
     for ( const MeshBuilder *m :
-          { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life } )
+          { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life, &c.m_lifeFair } )
         c.m_bounds.add( m->bounds() );
 }
 
@@ -1369,6 +1369,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     MeshBuilder decals;
     MeshBuilder lifeMesh;   // the people of the street and village scenes (Life.h)
     lifeMesh.nearOnly();
+    MeshBuilder lifeFairMesh;   // those of them who stay at home when it rains
+    lifeFairMesh.nearOnly();
     FestiveBake festive( models );   // a town dressed for its festival (Festive.h)
     // The festival of a segment, or nullptr: none in a tunnel, on a bridge, at a fork or a crossing.
     auto festivalHere = [&]( long jj ) -> const Festival *
@@ -1677,6 +1679,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         ctx.m_fresh = rule.m_fresh;
         ctx.m_climate = rule.m_climate;
         ctx.m_altitude = rule.m_altitude;
+        if ( const PlaceClimate *air = placeClimate( id ) )
+            ctx.m_warmth = climateTemperature( *air, m_seasons.phaseAt( static_cast<double>( j ) * SegmentLength ) );
         ruleOut = &rule;
         return ctx;
     };
@@ -1783,7 +1787,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     // The people of the waterfronts, with a budget of their own.
     LifeOut frontLife;
     frontLife.m_things = &scenery;
-    frontLife.m_people = &lifeMesh;
+    frontLife.m_people = &lifeFairMesh;
     frontLife.m_cap = FrontPeople;
     // The roadside's plants, the fields' crops and what bounds them (appended to the scenery at the end).
     MeshBuilder verge, vergeFar;
@@ -2900,6 +2904,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const bool town = pavementAt( track, models, seed, j, -1.0f ).m_width > 0.0f ||
                               pavementAt( track, models, seed, j, 1.0f ).m_width > 0.0f;
             const bool curtains = town && !f.m_garlands.empty();
+            // Out in the country only the villages dress up.
+            const BiomeDef &host = biomeDef( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ) );
+            const bool      lived = town || townPlace( host ) || ( placeHasHouses( host ) && inVillage( seed, j ) );
             // Not where they would hang before a traffic light or the stage's signs.
             const long local = j - track.stageSegment( track.stageAt( sj ) );
             bool       lights = false;
@@ -2927,7 +2934,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float   radius = festive.centre( f, scenery, foot, Vector3Scale( A.m_right, side ) );
                 if ( radius > 0.0f ) c.m_colliders.push_back( { sj, l + side * radius, radius } );
             }
-            if ( !string.empty() && !curtains && j % 14 == 0 )
+            if ( lived && !string.empty() && !curtains && j % 14 == 0 )
             {
                 const float w = A.m_edge + 1.5f;
                 for ( float side : { -1.0f, 1.0f } )
@@ -2954,7 +2961,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     last = p;
                 }
             }
-            if ( !f.m_lamps.empty() && j % 2 == 0 )
+            if ( lived && !f.m_lamps.empty() && j % 2 == 0 )
                 for ( float side : { -1.0f, 1.0f } )
                     props.blob( at( A, side * ( A.m_edge + 0.4f ), 0.12f ), Vector3{ 0.13f, 0.1f, 0.13f }, f.m_lamps[0],
                                 static_cast<unsigned>( j ), 0.0f, Mat{ 1.0f, 0.0f } );
@@ -2963,7 +2970,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 [&]( const char *shape, const std::vector<Color> &paint, long every, float away, float radius )
             {
                 const int v = landmarkByName( shape );
-                if ( v < 0 || j % every != 0 ) return;
+                if ( !lived || v < 0 || j % every != 0 ) return;
                 const float side = ( j / every ) % 2 ? 1.0f : -1.0f;
                 // In a town only a stall has room, against the houses on a wide enough pavement.
                 const float pave = pavementAt( track, models, seed, j, side ).m_width;
@@ -3587,7 +3594,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // staggered rows of plain trees (two cones for a conifer, a pointed crown on a trunk for a broadleaf) in the
             // colours of the season, thinning out where the forest begins and ends.
             auto forestAt = [&]( long jj )
-            { return 62.0f + 26.0f * valueNoise( static_cast<double>( jj ) * 0.06, side * 3.1, seed + 79 ); };
+            {
+                const float n = valueNoise( static_cast<double>( jj ) * 0.06, side * 3.1, seed + 79 );
+                return lerpf( 62.0f + 26.0f * n, 25.0f + 9.0f * n, woodClose( ruling( seg, 0.5f ), seed, jj, side < 0.0f ? -1 : 1 ) );
+            };
             // How much of a place's scattered props are trees, and how much of those conifers.
             auto treesOf = [&]( const BiomeDef &d, float &conifers )
             {
@@ -3602,13 +3612,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 return trees;
             };
             // How dense the forest stands at this segment, 0..1 (0: none).
-            float forest = 0.0f, conifers = 0.0f;
+            float forest = 0.0f, conifers = 0.0f, close = 0.0f;
             const float trees = treesOf( ruling( seg, 0.5f ), conifers );
             if ( trees >= 0.45f && ruling( seg, 0.5f ).m_climate != ClimateE::ARID && !built && !wet && !tunnel &&
                  !bridge && !viaduct && !hasRunway && !forkLand && seg.m_gallery == 0 &&
                  !( reachHere > 0.0f && A.m_edge + forestAt( j ) + 34.0f > reachHere ) )
             {
                 forest = smoothstepf( 0.3f, 0.52f, valueNoise( static_cast<double>( j ) * 0.02, side * 7.3, seed + 83 ) );
+                // Where it comes to the roadside (Fields.h) it stands dense.
+                close = woodClose( ruling( seg, 0.5f ), seed, j, side < 0.0f ? -1 : 1 );
+                forest = std::max( forest, close );
                 // Towards the tree line the forest thins out.
                 forest *= 1.0f - smoothstepf( landRow( j ).m_treeLine - 400.0f, landRow( j ).m_treeLine - 100.0f,
                                               static_cast<float>( c.m_origin.m_y ) + A.m_center.y );
@@ -3684,13 +3697,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const float roll = hashFloat( seed + 87 + sideKey, h4 < 0.6f ? static_cast<uint64_t>( j / 24 ) : g );
                     int         species = floraPick( woods, conifer ? PropKindE::PINE : PropKindE::BROADLEAF, roll );
                     if ( species < 0 ) species = floraPick( woods, conifer ? PropKindE::SPRUCE : PropKindE::OAK, roll );
-                    Color own{};
+                    Color own{}, keys[3] = {};
+                    SeasonLook look = A.m_season;
                     float spread = 1.0f;   // how broad its crown is, 1 as a wood's trees mostly are
                     if ( species >= 0 )
                     {
                         const FloraSpecies &sp = floraSpecies()[static_cast<size_t>( species )];
-                        SeasonLook          look = A.m_season;
-                        Color               keys[3] = {};
                         floraColours( sp, woodMonth, woods, look, h3, keys );
                         own = scaleColor( keys[0], shade );
                         spread = clampf( std::sqrt( sp.m_width / sp.m_height / 0.55f ), 0.65f, 1.3f );
@@ -3723,6 +3735,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                 props.tri( Vector3{ foot.x, y, foot.z }, Vector3{ foot.x, y + tall * 0.05f, foot.z }, end, wood );
                             }
                         }
+                    }
+                    else if ( ( ( close > 0.3f && row < 1 ) || ( high && row < 2 ) ) && species >= 0 )
+                    {
+                        // At the roadside one looks at them, and an umbrella crown is no plain cone or ball: the species' own
+                        // light form.
+                        look.m_winter = std::max( look.m_winter, white );
+                        props.append( floraMesh( species, static_cast<int>( g & 1u ), FloraLodE::FAR ), foot, h2 * Tau,
+                                      tall / floraSpecies()[static_cast<size_t>( species )].m_height, shade, keys, &look, h3 );
+                        continue;
                     }
                     else if ( conifer && !high )
                     {
@@ -3845,9 +3866,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                      front && ( !pr.m_onWater || front->m_canal > 0.0f ) )
                     return;
                 // What floats keeps clear of the bank; a landmark in the water may stand close to a town's quay, and is
-                // never left out for being meant to stand too near.
+                // never left out for being meant to stand too near. (The places' own floating shapes stand as near as the data says.)
                 const FrontLook *quay = landRow( j ).m_front[side < 0.0f ? 0 : 1];
-                const float      afloat = quay && pr.m_perStage > 0 ? quay->m_width + 6.0f : 35.0f;
+                const bool       ownShape = pr.m_perStage > 0 || ( pr.m_kind == PropKindE::LANDMARK && pr.m_variant >= 0 );
+                const float      afloat = quay && ownShape ? quay->m_width + 6.0f : 35.0f;
                 if ( pr.m_onWater && pr.m_perStage > 0 ) dist = std::max( dist, afloat + 0.5f );
                 const float h2 = inSegment >= 0.0f ? inSegment : hashFloat( key + 2, static_cast<uint64_t>( j ) );
                 if ( pr.m_perStage == 0 && !lifePlans.empty() &&
@@ -3977,6 +3999,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                                                               standsOnFootprint( kind ) ) ) );
                 // The forest's wall hides what would stand behind it.
                 if ( forestD > 0.0f && !building && pr.m_perStage == 0 && dist > forestD - 4.0f ) return;
+                if ( close > 0.0f && building && pr.m_perStage == 0 && !railed ) return;   // (no loose house among its trunks)
                 // No trees above the tree line, fewer just below it.
                 const float line = landRow( j ).m_treeLine;
                 if ( isTree( kind ) && line < 1e8f )
@@ -4810,8 +4833,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     continue;
                 }
-                place( pr, key, lerpf( pr.m_nearest, pr.m_farthest, hashFloat( key + 1, static_cast<uint64_t>( j ) ) ),
-                       -1, -1.0f, plots.m_styles->m_any ? plots.m_styles->m_ofRule[r] : nullptr );
+                float dist = lerpf( pr.m_nearest, pr.m_farthest, hashFloat( key + 1, static_cast<uint64_t>( j ) ) );
+                if ( close > 0.0f && pr.m_perStage == 0 && isTree( pr.m_kind ) && pr.m_nearest < 20.0f && pr.m_farthest > 24.0f )
+                {
+                    // Where the wood stands close, the place's own trees close up between the road and its first row.
+                    const float first = std::max( pr.m_nearest, 6.0f );
+                    dist = lerpf( dist, lerpf( first, forestD - 5.0f, hashFloat( key + 1, static_cast<uint64_t>( j ) ) ), close );
+                }
+                place( pr, key, dist, -1, -1.0f, plots.m_styles->m_any ? plots.m_styles->m_ofRule[r] : nullptr );
             }
             // One plot per few segments and row; a city leaves every fourth free for a cross street, a village thins out
             // towards its back.
@@ -5582,7 +5611,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
             lifeDogs.clear();
             lifeGames.clear();
-            if ( !lifeBuild( sc, site, lifeOut ) ) continue;
+            lifeOut.m_people = lifeFairWeather( sc.m_kind ) ? &lifeFairMesh : &lifeMesh;
+            const bool stands = lifeBuild( sc, site, lifeOut );
+            lifeOut.m_people = &lifeMesh;
+            if ( !stands ) continue;
             for ( PlayPatch pp : lifeGames )
             {
                 // A patch where a game is played: the field and the players in the road's own coordinates.
@@ -5690,6 +5722,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     c.m_glass = std::move( glass );
     c.m_decals = std::move( decals );
     c.m_life = std::move( lifeMesh );
+    c.m_lifeFair = std::move( lifeFairMesh );
     placeFarm( track, m_seasons, models, c );
 }
 

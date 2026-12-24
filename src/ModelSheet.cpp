@@ -7,6 +7,7 @@
 
 #include "Animals.h"
 #include "Architecture.h"
+#include "Biome.h"
 #include "Data.h"
 #include "Drives.h"
 #include "Everyday.h"
@@ -675,6 +676,38 @@ ModelSheet buildModelSheet( const std::string &name )
         add( "decorated truck", 0.95f );
         add( "road train", 1.45f );
         return layout( items, 4, 11.5f, 14.0f );
+    }
+    if ( name.rfind( "crowd:", 0 ) == 0 )
+    {   // crowd:COUNTRY,COUNTRY ... (underscores for spaces): a row of people for each country, nine passers-by, then
+        // those in traditional dress (up to three different ones), a school child and a farmer.
+        const int cols = 14;
+        for ( std::string country : splitLine( name.substr( 6 ), ',' ) )
+        {
+            std::replace( country.begin(), country.end(), '_', ' ' );
+            LookContext ctx;
+            ctx.m_country = country.c_str();
+            ctx.m_fleet = countryInfo( country.c_str() ).m_fleet;
+            std::vector<Look> row, dressed;
+            std::set<int>     seen;
+            for ( uint64_t i = 1; i < 4000 && dressed.size() < 3; ++i )
+            {
+                const Look l = pickLook( ctx, hash64( i ) );
+                if ( l.m_traditional && seen.insert( l.m_outfit ).second ) dressed.push_back( l );
+            }
+            for ( uint64_t i = 1; row.size() + dressed.size() < cols - 2; ++i )
+            {
+                const Look l = pickLook( ctx, hash64( i * 977 ) );
+                if ( !l.m_traditional || i > 400 ) row.push_back( l );
+            }
+            row.insert( row.end(), dressed.begin(), dressed.end() );
+            for ( KindE kind : { KindE::SCHOOL, KindE::FARMER } )
+            {
+                ctx.m_kind = kind;
+                row.push_back( pickLook( ctx, hash64( 7 ) ) );
+            }
+            for ( const Look &l : row ) items.push_back( person( l ) );
+        }
+        return layout( items, cols, 0.95f, 1.9f );
     }
     if ( name == "people1" )
     {
