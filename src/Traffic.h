@@ -158,6 +158,7 @@ struct TrafficCar
     uint8_t m_siren =
         0;   ///< an ambulance or a fire engine on a run: 1 its siren wails, 2 the two tones of Europe (0: none)
     bool  m_swarm = false;   ///< one of a swarm of scooters (they ride side by side and never wait for each other)
+    bool  m_kerb = false;    ///< one of the riders along the kerb (passing them scores no overtake)
     float m_xOff = 0.0f;     ///< where in its lane it rides (a swarm's scooters)
     bool  m_chaos = false;   ///< drives where the lines are a suggestion: weaves, changes lanes on a whim, honks
     float m_weave = 0.0f;    ///< the phase of its weaving
@@ -420,6 +421,7 @@ private:
 
     Rng    m_rng;                  ///< spawning
     double m_spawnS = 0.0;         ///< the next spawn point
+    double m_kerbS = 0.0;          ///< and of the riders along the kerb
     double m_animalS = 0.0;        ///< where the next animals may cross
     double m_swimS = 0.0;          ///< where the next creatures swim by
     long   m_scanned = 0;          ///< segments checked for roadworks

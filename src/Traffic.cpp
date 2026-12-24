@@ -246,6 +246,7 @@ void Traffic::reset( uint64_t seed, double startS )
     m_obstacles.clear();
     m_rng = Rng( seed ^ 0x7AFF1Cull );
     m_spawnS = startS + 120.0;
+    m_kerbS = startS + 40.0;
     m_scanned = 0;
     m_sirenS = startS + static_cast<double>( m_rng.range( 1500.0f, 5000.0f ) );
     m_rngOncoming = Rng( seed ^ 0x0C0111E5ull );
@@ -1242,6 +1243,47 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         if ( swarm > 0 ) m_spawnS += 4.0 * swarm;   // the swarm takes its room
     }
+    // Where much of the traffic rides (Vietnam, Indonesia, India, Benin), riders keep to the kerb besides, slower than the
+    // cars: the street is full of them, and the other lanes stay as free as before.
+    m_kerbS = std::max( m_kerbS, player.m_s + 220.0 );
+    while ( m_density > 0.0f && m_kerbS < player.m_s + 1040.0 )
+    {
+        if ( !here || m_wintry || here->m_two <= KerbRidersFrom )
+        {
+            m_kerbS = player.m_s + 1040.0;
+            break;
+        }
+        m_kerbS += static_cast<double>( KerbRidersApart / ( here->m_two - KerbRidersFrom ) * m_rng.range( 0.2f, 1.8f ) );
+        const Segment &seg = track.segment( static_cast<long>( m_kerbS / SegmentLength ) );
+        const Crossing xc = track.crossingAt( m_kerbS );
+        const int      kerb = keepLeft ? 0 : seg.m_lanes - 1;
+        if ( seg.m_lanes < 3 || m_kerbS < StartLine + 60.0 || laneClosedAhead( track, m_kerbS - 40.0, kerb, 80.0 ) ) continue;
+        if ( xc.m_type != CrossingE::NONE && m_kerbS > xc.m_board - 150.0 && m_kerbS < xc.m_land + 60.0 ) continue;
+        // They may come close to each other, not to a car or a lorry in their lane.
+        if ( std::any_of( m_cars.begin(), m_cars.end(), [&]( const TrafficCar &o )
+                          { return o.m_lane == kerb && std::abs( o.m_s - m_kerbS ) < ( o.m_swarm ? 3.0 : 14.0 ); } ) )
+            continue;
+        TrafficCar c;
+        c.m_model = twoWheeler( m_rng );
+        if ( c.m_model < 0 ) continue;
+        const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
+        const float         half = seg.m_halfWidth / static_cast<float>( seg.m_lanes ),
+                            room = std::max( 0.0f, half - vm.m_width * 0.5f - 0.15f );
+        c.m_s = m_kerbS;
+        c.m_length = vm.m_length;
+        c.m_width = vm.m_width;
+        c.m_lane = kerb;
+        c.m_swarm = true;
+        c.m_kerb = true;
+        c.m_xOff = ( keepLeft ? -1.0f : 1.0f ) * room * m_rng.range( 0.5f, 1.0f );
+        c.m_x = laneCenter( kerb, seg.m_lanes, seg.m_halfWidth ) + c.m_xOff;
+        c.m_cruise = m_rng.range( 11.0f, 17.0f );
+        c.m_speed = c.m_cruise;
+        c.m_weave = m_rng.range( 0.0f, Tau );
+        c.m_plate = static_cast<uint32_t>( hash64( static_cast<uint64_t>( c.m_s * 64.0 ) ) );
+        c.m_plateAt = spawnId;
+        m_cars.push_back( c );
+    }
     // What comes the other way on a road of two directions: a stream of its own, which comes along whether the player
     // drives or stands. Only where its whole way to the player and past is such a road.
     if ( m_oncoming && m_density > 0.0f )
@@ -1945,7 +1987,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         if ( !c.m_passed && ds > halfL )
         {
             c.m_passed = true;
-            ++ev.m_overtakes;
+            if ( !c.m_kerb ) ++ev.m_overtakes;
             if ( std::abs( dx ) < halfW + 1.4f && player.m_speed > 30.0f && c.m_hitTimer <= 0.0f ) ++ev.m_nearMisses;
             const float rel = player.m_speed - c.m_speed;
             if ( std::abs( dx ) < 9.0f && rel > 8.0f )

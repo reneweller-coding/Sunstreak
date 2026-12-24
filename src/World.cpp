@@ -3228,7 +3228,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         bool       right = false;
                         const long where = landmarkSpot( seed, q, k, stage, track.stageSegments( static_cast<int>( stage ) ), right );
                         const long before = where - ( local + jn - j );   // segments still to go to it
-                        if ( before > 26 || before < -12 ) continue;
+                        if ( before > 47 || before < -12 ) continue;
                         const bool wetL = A.m_terrain.m_waterLeft > 0.5f, wetR = A.m_terrain.m_waterRight > 0.5f;
                         if ( ( right ? wetR : wetL ) && !( right ? wetL : wetR ) ) right = !right;
                         if ( right != ( side > 0 ) ) continue;
@@ -3239,9 +3239,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                               ( lm.m_kind == PropKindE::LANDMARK && lm.m_variant >= 0 ? models.landmarkFootprint( lm.m_variant )
                                                                                                       : models.propFootprint( lm.m_kind ) ),
                                        away = static_cast<float>( before ) * SegmentLength;
-                        // The look goes past the houses to it from 120 to 140 m off, till it leaves the picture at the side:
-                        // about a second and a half at speed.
-                        if ( away < clampf( 2.0f * far, 70.0f, 120.0f ) && away > -std::min( half + 8.0f, 45.0f ) )
+                        // The look goes past the houses to it from twice its distance from the road on, till it leaves the
+                        // picture at the side: one and a half to three seconds at speed.
+                        if ( away < clampf( 2.0f * far, 70.0f, 230.0f ) && away > -std::min( half + 8.0f, 45.0f ) )
                             deep = std::max( deep, far + half );
                     }
                 }

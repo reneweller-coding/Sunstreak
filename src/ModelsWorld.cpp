@@ -1091,7 +1091,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 // A load on a vehicle, seen close by: round, finer the larger it is.
                 const float widest = std::max( { f( 4 ), f( 5 ), f( 6 ) } );
                 into->ball( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ),
-                            std::max( 0, ( widest >= 2.4f ? 2 : widest >= 0.7f ? 1 : 0 ) - ( scenery ? 1 : 0 ) ), mat );
+                            std::max( 0, ( widest >= 2.4f ? 2 : widest >= 0.35f ? 1 : 0 ) - ( scenery ? 1 : 0 ) ), mat );
             }
             else if ( op == "blob" && need( 8 ) )
                 into->blob( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ), static_cast<unsigned>( seed ),

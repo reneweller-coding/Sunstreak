@@ -29,6 +29,8 @@ constexpr float TwoCountry = 0.7f;         ///< on country roads fewer
 constexpr float TwoWintry = 0.1f;          ///< in snow or near freezing a tenth of them
 constexpr int   FlockLeast = 3;            ///< the smallest swarm
 constexpr int   FlockMost = 7;             ///< and the greatest
+constexpr float KerbRidersFrom = 18.0f;    ///< from so many per cent of two-wheelers on some keep to the kerb besides
+constexpr float KerbRidersApart = 600.0f;  ///< metres from one to the next, by the per cent beyond (Vietnam: 22, India: 50)
 
 /** @brief The size and the lamps of a kind of two-wheeler. */
 struct TwoShape

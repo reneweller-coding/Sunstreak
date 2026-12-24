@@ -1485,7 +1485,7 @@ int main()
             DrivesRule r;
             check( parseDrives( "7 lorry city", r ) && r.m_lorry && r.m_truck && r.m_where == DriveWhereE::CITY,
                    "a lorry's drives line reads" );
-            // (a dozen wheels each: up to two thirds of a car's triangles)
+            // (a dozen wheels each and round loads: up to a car's triangles; a street has 500 to 900 thousand)
             const auto &driving = signatureShapes();
             bool        apart = true, everyFleet = true;
             size_t      least = SIZE_MAX, most = 0, lorries = 0;
@@ -1494,7 +1494,7 @@ int main()
                 const DataShape &shape = dataShapes()[static_cast<size_t>( sig.m_shape )];
                 if ( shape.m_name.rfind( "LORRY_", 0 ) != 0 ) continue;
                 const size_t n = buildDriven( shape, sig, 0, false, false ).m_mesh.triangleCount();
-                if ( n < 500 || n > 2000 ) std::printf( "      %-24s %4zu triangles\n", shape.m_name.c_str(), n );
+                if ( n < 500 || n > 3200 ) std::printf( "      %-24s %4zu triangles\n", shape.m_name.c_str(), n );
                 least = std::min( least, n ), most = std::max( most, n ), ++lorries;
                 apart = apart && sig.m_lorry;
             }
@@ -1516,7 +1516,7 @@ int main()
             }
             std::printf( "      %zu lorries of %zu to %zu triangles; countries with fewer than three: %s\n", lorries, least,
                          most, without.c_str() );
-            check( apart && lorries >= 24 && least >= 500 && most <= 2000, "the lorries are lorries and stay cheap" );
+            check( apart && lorries >= 24 && least >= 500 && most <= 3200, "the lorries are lorries and stay cheap" );
             check( everyFleet, "every country has at least three lorries" );
         }
         {   // The everyday cars of the regions (data/traffic.txt).

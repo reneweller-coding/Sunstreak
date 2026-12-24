@@ -10,20 +10,33 @@
   tourists, joggers, farmers and office people, some with a pushchair, a dog or a parasol; a child or somebody with a
   pushchair always gets out of the way, whatever PEDESTRIANS is set to.
 - **Believable accidents:** every vehicle has a mass. A scooter or a motorcycle topples, hops or is thrown aside, slides
-  with sparks and a grinding noise and stays lying; its riders come off, get up, walk to the edge of the road and shake a
-  fist after you (nobody is ever hurt for good). A car is shoved or spins, comes to rest with its hazard lights on and,
-  if little is broken, drives on after a while; a lorry or a bus hardly moves. Mirrors, hubcaps, strips of bumper and
-  the load off a rack lie on the road for a few seconds. What comes up behind, from either side of the road, brakes,
+  with sparks and a grinding noise and stays lying; its riders come off, get up, walk to the edge of the road and shake
+  a fist after you (nobody is ever hurt for good). A car is shoved or spins, comes to rest with its hazard lights on
+  and, if little is broken, drives on after a while; a lorry or a bus hardly moves. Mirrors, hubcaps, strips of bumper
+  and the load off a rack lie on the road for a few seconds. What comes up behind, from either side of the road, brakes,
   changes lanes or goes round. Rivals, local heroes, thieves and patrol cars are subject to the same rules, the replay
   shows the accident, and what slides goes farther on a wet or snowy road. The smoke of your own tyres is thinner and
   shorter, so that it hides nothing.
-- **Each country's own vehicles:** 134 vehicles of the data files now drive in the moving traffic, and all but a very few
-  of the 202 countries and territories have some of their own: taxis, shared minibuses, buses, tuk-tuks and other
-  three-wheelers, lorries, mopeds and motorcycles, by town and country.
+- **Each country's own vehicles:** 181 vehicles of the data files, 38 lorries among them, now drive in the moving
+  traffic, and all but a very few of the 202 countries and territories have some of their own: taxis, shared minibuses,
+  buses, tuk-tuks and other three-wheelers, lorries, mopeds and motorcycles, by town and country.
 - **An everyday mix of their own:** which cars fill the road, and in which paints, follows the country too: 13 bodies
   (from hatchback, saloon and pickup to the Japanese small box car and the flatbed lorry) in 25 paints, set for all
-  twelve regions of the world and for 42 countries of their own, in the new `data/traffic.txt`. The cars parked along the
-  streets follow the same mix.
+  twelve regions of the world and for each country, in the new `data/traffic.txt`. The cars parked along the streets
+  follow the same mix.
+- **Lorries of the region:** cab-over articulated lorries in Europe, long-nosed ones in North America, painted lorries
+  in Pakistan, small flatbeds in Asia, timber, tank, cattle and car carriers, and city buses, taxis, police cars,
+  ambulances and fire engines of the country or its neighbours.
+- **Two-wheelers as common as in the country:** scooters, small motorcycles, touring motorcycles and electric scooters
+  fill the streets of Vietnam and Indonesia, many of them along the kerb, are a part of the traffic in Italy and rare in
+  Germany; in snow and cold few are out. The riders are dressed like the people of the place, some take somebody along.
+- **Number plates of the country and the town:** colours, bands, letters and digits as in the country, at their true
+  size: the blue band of the European Union, yellow plates at the rear in Britain, blue and green ones in China, yellow
+  ones for the small cars of Japan, the plates of the states of the USA, and Arabic, Thai, Bengali and other scripts. In
+  Germany, Austria, Poland, Turkey and many other countries most plates begin with the code of the town you drive
+  through, others with those of its neighbours, a few come from far away or abroad; German ones wear the seal and the
+  round inspection sticker in the colour of its year. Your own car wears a plate in the style of your home country.
+- **People of the country:** skin, hair and everyday clothes follow the country now, in large countries the region.
 - **Two-wheelers with company:** some carry a second rider, others crates, a delivery box, a basket or bunches of
   flowers, and touring motorcycles come in small groups.
 - **80 new roadside scenes** for places that had few: 30 for the islands, Africa and Arabia, and two each for 25
@@ -42,18 +55,46 @@
 - **Every street its own:** 15 kinds of street lamps, from the candelabra of Paris to the gilded posts of Bangkok, and
   lanterns hung across the road; bundles of cables in South and Southeast Asia, neat lines with transformers in Japan,
   contact wires where trams run; street trees by country (planes, lindens, cherries, ginkgos, palms, banyans,
-  jacarandas, orange trees); and on the pavements the letter boxes and phone boxes of each country, advertising
-  columns, benches, bollards, bins, drinks machines, shoe-shine chairs, water jars, parked scooters and more.
-- **Shops with real words:** some 900 words in more than 40 languages, in their own script, name 46 trades: a
-  boulangerie in France, a barber in Thai, a tea house in Turkish. The signs are painted, enamelled, gilded, lit or
-  neon as the country has them, with awnings, shutters, doors, lit shelves, and goods in front of the window.
+  jacarandas, orange trees); and on the pavements the letter boxes and phone boxes of each country, advertising columns,
+  benches, bollards, bins, drinks machines, shoe-shine chairs, water jars, parked scooters and more.
+- **Shops with real words:** some 1800 words in about 90 languages and regional ways of speaking, in their own script,
+  name 46 trades: a boulangerie in France, a barber in Thai, a tea house in Turkish. The signs are painted, enamelled,
+  gilded, lit or neon as the country has them, with awnings, shutters, doors, lit shelves, and goods in front of the
+  window.
+- **Forty new towns:** Vienna, Prague, Budapest, Krakow, Munich, Copenhagen, Bergen, Tallinn, Dublin and Edinburgh;
+  Florence, Naples, Seville, Porto, Tbilisi, Beirut, Cairo, Fez, Sanaa and Tel Aviv; Havana, New Orleans, Montreal,
+  Bogota, Quito, Cusco, Cape Town, Nairobi, Dakar and Melbourne; Hanoi, Saigon, Phnom Penh, Manila, Taipei, Kolkata,
+  Jaipur, Colombo, Bukhara and Lhasa. Each has houses, landmarks and street scenes of its own, and 46 towns that were in
+  the tour before were rebuilt the same way, from New York, Seoul and Xi'an to Isfahan and Khartoum. The tour now has
+  822 places. A town keeps an open square before a landmark, so that you see it coming.
+- **Every town a face of its own:** each of the 155 towns of the tour has at least one kind of house and one landmark
+  that stand nowhere else: the arches with the tram in Rio, the cable cars over La Paz, the elevated railway in Chicago,
+  the bell tower of Venice, the minaret of Marrakesh, the cable-stayed bridge of Vladivostok and many more.
+- **Villages:** most places in the country have villages along the road now, with the houses, yards and churches,
+  mosques or temples of their region, and smoke from the chimneys where it is cold.
+- **Life behind the fronts:** between the shops there are front doors, shutters, curtains, stoops, letter boxes, pots
+  and washing, after the custom of the country, and behind lit windows you look into rooms. End walls have windows of
+  their own or carry murals, painted tiles, faded advertisements or ivy. Side streets lead away between the houses, and
+  the pavements are laid as they are there: granite slabs, clinker, small setts, black and white waves, cement tiles.
+- **Towns by the water** have a real waterfront: canals with a second row of houses and humped bridges in Amsterdam and
+  Copenhagen, mooring poles and gondolas in Venice, sea walls, river embankments, harbours with the boats of the region,
+  promenades with palms and beaches.
+- **Trees, light and air:** broadleaf trees, palms, conifers and bushes near the road have round, ragged crowns, shed
+  their colours with the seasons and carry snow in winter. The light and the haze differ between the parts of the world:
+  red dust over the Sahel, a deep blue sky over Tibet, soft light in the humid tropics (the new `data/air.txt`).
+- **Towns dress for their festivals:** on the dates of 53 festivals there are strings of lights, stars, flags, lanterns,
+  stalls and decorated trees, from the Christmas markets and the Lunar New Year to Diwali and the Feria.
+- **Smoother driving:** the program draws only what the camera sees, draws like things together and brings new stretches
+  of road to the graphics card in small portions, so that a town with up to five times the triangles takes about as long
+  to draw as in 1.2.1: 2.1 to 2.4 ms a frame on a desktop PC in Paris, Mumbai, New York and Bangkok.
 - **Sounds of the places:** 49 sounds are heard in passing, different from country to country and by the time of day:
   church, temple and cow bells, gongs, a distant call to prayer, street musicians, markets, trains and ferries, animals,
   wind and surf. All of them are synthesised and follow the effects volume.
-- **No more leaps after a touch:** after hitting or brushing something at high speed the car could now and then shoot into
-  the air; it stays on the ground now.
-- **Repaired:** the replay shows the skid marks, smoke and sparks of the others too; a wrecked ambulance no longer keeps the
-  traffic making way for it; marks on the road no longer depend on the frame rate.
+- **No more leaps after a touch:** after hitting or brushing something at high speed the car could now and then shoot
+  into the air; it stays on the ground now.
+- **Repaired:** the text of the number plate can be typed in the garage again; the replay shows the skid marks, smoke
+  and sparks of the others too; a wrecked ambulance no longer keeps the traffic making way for it; marks on the road no
+  longer depend on the frame rate.
 
 ## 1.2.1
 

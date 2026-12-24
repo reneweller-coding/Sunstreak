@@ -93,7 +93,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   villages, pavements, parked cars, shops and traffic lights in the towns (each in its country's style), forests of
   close-standing trees, rock above the tree line and snow above the snow line, the shadows of drifting clouds,
   chimney smoke, flocks of birds, surf along the shore.
-- **Steam Deck ready:** Gaming Mode, gamepad glyphs and rumble, performance profiles; about 1.5 ms a frame on a
+- **Steam Deck ready:** Gaming Mode, gamepad glyphs and rumble, performance profiles; about 2 ms a frame on a
   desktop PC.
 
 Beside the endless run there is a championship against eleven rivals, a Track Lab that turns any setting into a
