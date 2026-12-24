@@ -233,6 +233,7 @@ place BUKHARA | BUKHARA | UZBEKISTAN | DESERT | BUKHARA
     landmark BUKHARA_ARK 16 18 1.0
 
 place LHASA | LHASA | CHINA | ALPINE | TIBET
+    town
     local 拉萨
     sky 2C6CC8 B8D8F4
     fog 0.0003 C0D8F0
@@ -242,14 +243,13 @@ place LHASA | LHASA | CHINA | ALPINE | TIBET
     bends 0.35 0.25 0.15
     lamps 40
     posts 0
-    p ROW_HOUSES 0.045 4 40
-    c F4F2EA 6E2A22
-    p BROADLEAF 0.03 4 30 0.6 0.9
-    c 7A9A4A
-    scatter YAK_HAIR_TENT 0.003 30 80
     scatter PRAYER_WHEELS 0.006 3 15
-    scatter TIBETAN_CHORTEN 0.006 6 30
     scatter INCENSE_BURNER 0.008 2 12
     scatter JHANDI_FLAGS 0.008 3 20
-    scatter MANI_WALL 0.005 4 20
     landmark LHASA_PALACE 90 110 1.0
+    p ROW_HOUSES 0.24 4 40
+    c F4F2EA 6E2A22
+    p BROADLEAF 0.02 45 90 0.6 0.9
+    c 7A9A4A
+    scatter TIBETAN_CHORTEN 0.003 45 90
+    landmark RA_LHASA_JOKHANG 18 26

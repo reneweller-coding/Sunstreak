@@ -109,3 +109,8 @@ place:DAKAR          | harbour   | boats=PANGA_BOAT tree=palm
 place:MELBOURNE      | promenade | rail=painted paint=34404A tree=plane
 place:MANILA         | malecon   | tree=palm boats=PANGA_BOAT width=7
 place:COLOMBO        | promenade | rail=none tree=palm width=9 beach
+
+# Real cities A
+place:NAGASAKI | harbour | rail=seawall
+place:BRUNEI | lagoon | rail=painted
+place:DILI | promenade | rail=parapet tree=banyan

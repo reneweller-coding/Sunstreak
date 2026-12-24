@@ -268,18 +268,20 @@ place SHAANXI | XIAN | CHINA | HAZE | SHAANXI
     c B02020 3A3A40
 
 place SHANXI | PINGYAO | CHINA | GOLDEN | SHANXI
+    town
     local 平遥
     land B8A878 AC9C70 B0A07A
-    fields 0.5 D8C060 B8A050 8AA04A
     hills 16 6 6
     drive 2 0.3 0.97 9
-    bends 0.4 0.35 0.35
-    p FORT 0.004 40 150
-    c 8A7A6A 6A6A70
-    p HUIZHOU_HOUSE 0.02 10 60
-    p TERRACES 0.006 40 200
-    scatter HUTONG_HOUSE 0.03 7 60
-    c B02020 3A3A40
+    bends 0.25 0.25 0.1
+    cobbles
+    lamps 30
+    p ROW_HOUSES 0.2 4 36
+    c 8A8A86 55585E
+    p FLAT_HOUSE 0.07 4 36
+    c 8E8C86 55585E
+    landmark RA_PINGYAO_MARKET_TOWER 9 12
+    landmark RA_PINGYAO_CITY_WALL 24 34
 
 place TIANJIN | TIANJIN | CHINA | DUSK | TIANJIN
     town

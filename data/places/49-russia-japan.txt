@@ -218,6 +218,7 @@ place DAGESTAN | SULAK CANYON | RUSSIA | ALPINE | NORTH CAUCASUS
     c 7A5A3A 4A6A5A
 
 place NAGASAKI | NAGASAKI | JAPAN | MORNING | KYUSHU
+    town
     local 長崎
     island KYUSHU
     sea 1 0 -8
@@ -227,13 +228,16 @@ place NAGASAKI | NAGASAKI | JAPAN | MORNING | KYUSHU
     drive 2 0.6 0.98 9
     bends 0.5 0.45 0.4
     lamps 40
-    p HOUSE 0.04 6 50
-    pastel
     p CHURCH 0.004 30 150
     c F2F0EA 4A4A50
     landmark GUNKANJIMA 200 300 0.9
-    scatter MACHIYA 0.035 7 50
-    c 6A4A32 3A3E44
+    p ROW_HOUSES 0.1 4 34
+    c 8A3028 2E7A58
+    p FLAT_HOUSE 0.14 4 38
+    c D8E4DC 5A6068
+    scatter RA_NAGASAKI_TERRACE 0.012 34 90
+    landmark RA_NAGASAKI_SPECTACLES 26 30
+    landmark RA_NAGASAKI_TERRACE 30 45
 
 place SAKURAJIMA | SAKURAJIMA | JAPAN | HAZE | KYUSHU
     local 桜島
@@ -282,18 +286,18 @@ place SHIMANAMI | SHIMANAMI KAIDO | JAPAN | NOON | SHIKOKU
     c 6A4A32 3A3E44
 
 place HIMEJI | HIMEJI | JAPAN | MORNING | KANSAI
+    town
     local 姫路
     land 6A9A48 609040 6A8A58
-    drive 3 0.9 0.98 9
-    bends 0.3 0.3 0.15
-    lamps 40
-    p CHERRY 0.12 3 60
-    p HOUSE 0.04 6 50
-    c F2F0EA 3A3A40
-    landmark JAPANESE_CASTLE 90 140 0.9
-    c F4F4F2 6A7A88
-    scatter MACHIYA 0.035 7 50
-    c 6A4A32 3A3E44
+    drive 3 1.4 0.98 9
+    bends 0.15 0.15 0.05
+    lamps 35
+    p ROW_HOUSES 0.1 5 40
+    c F2F0E8 3A424C
+    p FLAT_HOUSE 0.16 5 40
+    c E4E0D6 B8BCBC
+    p CHERRY 0.03 45 90
+    landmark RA_HIMEJI_CASTLE 70 95
 
 place OSAKA | OSAKA | JAPAN | NIGHT | KANSAI
     town

@@ -62,3 +62,10 @@ TIMBER   | place:ATLANTIC_ROAD, place:BATHSHEBA | 8E7A64 6A5844 | size=0.25
 EARTH    | place:MARRAKECH, place:JAIPUR | B8785A 96583E | size=1.0
 BRICK    | place:CHARLESTON, place:SAVANNAH | A8624A 86493A | size=0.2
 SETTS    | place:KRAKOW, place:TALLINN | 928A82 706860 | size=1.1
+
+# Real cities A
+SLABS | place:KYOTO | 8E867A 6A645A | size=0.6
+SLABS | place:HIMEJI | B8B4AA 908C84 | size=0.8
+SLABS | place:SHANXI | 8A8880 68665E | size=0.7
+BRICK | place:SAMARKAND | C4A47C 9A7C58 | size=0.3
+SETTS | place:NAGASAKI | 9A948A 706A62 | size=0.4
