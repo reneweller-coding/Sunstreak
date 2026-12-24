@@ -3,47 +3,38 @@
 
 shape HERD_FRIESIAN
     # Black and white milk cows.
-    animal cow 0.5 0 -4 60 graze  tris 95
-    animal cow -1.8 0 -1.2 200 stand  tris 95
-    animal cow 1.6 0 1 100 graze  tris 95
-    animal cow -0.8 0 3.4 320 graze  tris 95
-    animal cow 1.2 0 5.2 150 lie  tris 95
+    animal cow 0.5 0 -4 60 graze 
+    animal cow -1.8 0 -1.2 200 stand 
+    animal cow 1.6 0 1 100 graze 
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.05 0.55 0.05 6A5A48
     box 3.4 1 0 0.01 0.01 6 8A8E92
 
 shape HERD_BROWN_ALPINE
     # Brown mountain cows with their bells.
-    animal browncow 0.5 0 -4 60 graze coat 8A7260 B8A890 tris 95
-    animal browncow -1.8 0 -1.2 200 stand coat 8A7260 B8A890 tris 95
-    animal browncow 1.6 0 1 100 graze coat 8A7260 B8A890 tris 95
-    animal browncow -0.8 0 3.4 320 graze coat 8A7260 B8A890 tris 95
-    animal browncow 1.2 0 5.2 150 lie coat 8A7260 B8A890 tris 95
+    animal browncow 0.5 0 -4 60 graze coat 8A7260 B8A890
+    animal browncow -1.8 0 -1.2 200 stand coat 8A7260 B8A890
+    animal browncow 1.6 0 1 100 graze coat 8A7260 B8A890
     repeat 5 0 0 3
-    box 3.4 0.55 -6 0.07 0.55 0.07 7A5A3A
-    box 3.4 0.95 0 0.035 0.05 6 8A6A48
-    box 3.4 0.55 0 0.035 0.05 6 8A6A48
+    box 3.4 0.55 -6 0.05 0.55 0.05 6A5A48
+    box 3.4 1 0 0.01 0.01 6 8A8E92
     box 0.9 0.75 -3.4 0.09 0.11 0.09 C89820
     box -1.3 0.75 -0.6 0.09 0.11 0.09 C89820
 
 shape HERD_WHITE_CHAROLAIS
     # Cream white beef cattle.
-    animal cow 0.5 0 -4 60 graze coat ECE2C8 ECE2C8 tris 95
-    animal cow -1.8 0 -1.2 200 stand coat ECE2C8 ECE2C8 tris 95
-    animal cow 1.6 0 1 100 graze coat ECE2C8 ECE2C8 tris 95
-    animal cow -0.8 0 3.4 320 graze coat ECE2C8 ECE2C8 tris 95
-    animal cow 1.2 0 5.2 150 lie coat ECE2C8 ECE2C8 tris 95
+    animal cow 0.5 0 -4 60 graze coat ECE2C8 ECE2C8
+    animal cow -1.8 0 -1.2 200 stand coat ECE2C8 ECE2C8
+    animal cow 1.6 0 1 100 graze coat ECE2C8 ECE2C8
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.05 0.55 0.05 6A5A48
     box 3.4 1 0 0.01 0.01 6 8A8E92
 
 shape HERD_RED_PIED
     # Red and white cattle of the north and east.
-    animal cow 0.5 0 -4 60 graze coat F0ECE0 8A3E22 tris 95
-    animal cow -1.8 0 -1.2 200 stand coat F0ECE0 8A3E22 tris 95
-    animal cow 1.6 0 1 100 graze coat F0ECE0 8A3E22 tris 95
-    animal cow -0.8 0 3.4 320 graze coat F0ECE0 8A3E22 tris 95
-    animal cow 1.2 0 5.2 150 lie coat F0ECE0 8A3E22 tris 95
+    animal cow 0.5 0 -4 60 graze coat F0ECE0 8A3E22
+    animal cow -1.8 0 -1.2 200 stand coat F0ECE0 8A3E22
+    animal cow 1.6 0 1 100 graze coat F0ECE0 8A3E22
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.07 0.55 0.07 7A5A3A
     box 3.4 0.95 0 0.035 0.05 6 8A6A48
@@ -51,31 +42,25 @@ shape HERD_RED_PIED
 
 shape HERD_HIGHLAND
     # Shaggy red Highland cattle with wide horns.
-    animal highland 0.5 0 -4 60 graze  tris 95
-    animal highland -1.8 0 -1.2 200 stand coat C89048 tris 95
-    animal highland 1.6 0 1 100 graze  tris 95
-    animal highland -0.8 0 3.4 320 graze coat C89048 tris 95
-    animal highland 1.2 0 5.2 150 lie  tris 95
+    animal highland 0.5 0 -4 60 graze 
+    animal highland -1.8 0 -1.2 200 stand coat C89048
+    animal highland 1.6 0 1 100 graze 
     box 3.4 0.45 0 0.24 0.45 6 8E8A80
 
 shape HERD_BLACK_CATTLE
     # Black beef cattle.
-    animal cow 0.5 0 -4 60 graze coat 1E1C1C 1E1C1C tris 95
-    animal cow -1.8 0 -1.2 200 stand coat 1E1C1C 1E1C1C tris 95
-    animal cow 1.6 0 1 100 graze coat 1E1C1C 1E1C1C tris 95
-    animal cow -0.8 0 3.4 320 graze coat 1E1C1C 1E1C1C tris 95
-    animal cow 1.2 0 5.2 150 lie coat 1E1C1C 1E1C1C tris 95
+    animal cow 0.5 0 -4 60 graze coat 1E1C1C 1E1C1C
+    animal cow -1.8 0 -1.2 200 stand coat 1E1C1C 1E1C1C
+    animal cow 1.6 0 1 100 graze coat 1E1C1C 1E1C1C
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.05 0.55 0.05 6A5A48
     box 3.4 1 0 0.01 0.01 6 8A8E92
 
 shape HERD_HEREFORD
     # Red cattle with white faces.
-    animal redcow 0.5 0 -4 60 graze coat 7A3420 7A3420 tris 95
-    animal redcow -1.8 0 -1.2 200 stand coat 7A3420 7A3420 tris 95
-    animal redcow 1.6 0 1 100 graze coat 7A3420 7A3420 tris 95
-    animal redcow -0.8 0 3.4 320 graze coat 7A3420 7A3420 tris 95
-    animal redcow 1.2 0 5.2 150 lie coat 7A3420 7A3420 tris 95
+    animal redcow 0.5 0 -4 60 graze coat 7A3420 7A3420
+    animal redcow -1.8 0 -1.2 200 stand coat 7A3420 7A3420
+    animal redcow 1.6 0 1 100 graze coat 7A3420 7A3420
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.07 0.55 0.07 7A5A3A
     box 3.4 0.95 0 0.035 0.05 6 8A6A48
@@ -83,22 +68,18 @@ shape HERD_HEREFORD
 
 shape HERD_LONGHORN
     # Longhorned range cattle.
-    animal longhorn 0.5 0 -4 60 graze  tris 85
-    animal longhorn -1.8 0 -1.2 200 stand coat E8DCC8 tris 85
-    animal longhorn 1.6 0 1 100 graze coat 6A3A24 tris 85
-    animal longhorn -0.8 0 3.4 320 graze  tris 85
-    animal longhorn 1.2 0 5.2 150 lie coat E8DCC8 tris 85
+    animal longhorn 0.5 0 -4 60 graze 
+    animal longhorn -1.8 0 -1.2 200 stand coat E8DCC8
+    animal longhorn 1.6 0 1 100 graze coat 6A3A24
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.05 0.55 0.05 6A5A48
     box 3.4 1 0 0.01 0.01 6 8A8E92
 
 shape HERD_STEPPE_GREY
     # Grey steppe cattle with long pale horns.
-    animal longhorn 0.5 0 -4 60 graze coat BCB8AE horns 3A3630 tris 85
-    animal longhorn -1.8 0 -1.2 200 stand coat BCB8AE horns 3A3630 tris 85
-    animal longhorn 1.6 0 1 100 graze coat BCB8AE horns 3A3630 tris 85
-    animal longhorn -0.8 0 3.4 320 graze coat BCB8AE horns 3A3630 tris 85
-    animal longhorn 1.2 0 5.2 150 lie coat BCB8AE horns 3A3630 tris 85
+    animal longhorn 0.5 0 -4 60 graze coat BCB8AE horns 3A3630
+    animal longhorn -1.8 0 -1.2 200 stand coat BCB8AE horns 3A3630
+    animal longhorn 1.6 0 1 100 graze coat BCB8AE horns 3A3630
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.07 0.55 0.07 7A5A3A
     box 3.4 0.95 0 0.035 0.05 6 8A6A48
@@ -106,160 +87,126 @@ shape HERD_STEPPE_GREY
 
 shape HERD_ZEBU
     # Humped zebu cattle.
-    animal zebu 0.5 0 -4 60 graze  tris 95
-    animal zebu -1.8 0 -1.2 200 stand coat 9A8A7A tris 95
-    animal zebu 1.6 0 1 100 graze coat B8825A tris 95
-    animal zebu -0.8 0 3.4 320 graze  tris 95
-    animal zebu 1.2 0 5.2 150 lie coat 9A8A7A tris 95
+    animal zebu 0.5 0 -4 60 graze 
+    animal zebu -1.8 0 -1.2 200 stand coat 9A8A7A
+    animal zebu 1.6 0 1 100 graze coat B8825A
 
 shape HERD_WHITE_ZEBU
     # White humped cattle of the tropical ranches.
-    animal zebu 0.5 0 -4 60 graze coat F0EEE8 tris 95
-    animal zebu -1.8 0 -1.2 200 stand coat F0EEE8 tris 95
-    animal zebu 1.6 0 1 100 graze coat F0EEE8 tris 95
-    animal zebu -0.8 0 3.4 320 graze coat F0EEE8 tris 95
-    animal zebu 1.2 0 5.2 150 lie coat F0EEE8 tris 95
+    animal zebu 0.5 0 -4 60 graze coat F0EEE8
+    animal zebu -1.8 0 -1.2 200 stand coat F0EEE8
+    animal zebu 1.6 0 1 100 graze coat F0EEE8
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.05 0.55 0.05 6A5A48
     box 3.4 1 0 0.01 0.01 6 8A8E92
 
 shape HERD_YELLOW_CATTLE
     # Tawny draught cattle of East Asia.
-    animal cow 0.5 0 -4 60 graze coat B8844A B8844A tris 95
-    animal cow -1.8 0 -1.2 200 stand coat B8844A B8844A tris 95
-    animal cow 1.6 0 1 100 graze coat B8844A B8844A tris 95
-    animal cow -0.8 0 3.4 320 graze coat B8844A B8844A tris 95
-    animal cow 1.2 0 5.2 150 lie coat B8844A B8844A tris 95
+    animal cow 0.5 0 -4 60 graze coat B8844A B8844A
+    animal cow -1.8 0 -1.2 200 stand coat B8844A B8844A
+    animal cow 1.6 0 1 100 graze coat B8844A B8844A
 
 shape HERD_ANKOLE
     # Ankole cattle with enormous horns.
-    animal ankole 0.5 0 -4 60 graze  tris 110
-    animal ankole -1.8 0 -1.2 200 stand  tris 110
-    animal ankole 1.6 0 1 100 graze  tris 110
-    animal ankole -0.8 0 3.4 320 graze  tris 110
+    animal ankole 0.5 0 -4 60 graze 
+    animal ankole -1.8 0 -1.2 200 stand 
+    animal ankole 1.6 0 1 100 graze 
     repeat 7 0 0 1.9
     tbox 3.4 0 -5.7 0.5 0.8 3.4 0.9 -5.7 0.3 0.5 6A5A40
 
 shape HERD_BUFFALO
     # Water buffalo at rest in the mud.
-    animal buffalo 0.5 0 -4 60 graze  tris 110
-    animal buffalo -1.8 0 -1.2 200 stand  tris 110
-    animal buffalo 1.6 0 1 100 graze  tris 110
-    animal buffalo -0.8 0 3.4 320 graze  tris 110
+    animal buffalo 0.5 0 -4 60 graze 
+    animal buffalo -1.8 0 -1.2 200 stand 
+    animal buffalo 1.6 0 1 100 graze 
     box -0.5 0 0.5 2.6 0.04 3.6 6A5A44
 
 shape HERD_YAK
     # Yaks on the high grazing.
-    animal yak 0.5 0 -4 60 graze  tris 95
-    animal yak -1.8 0 -1.2 200 stand coat 4A3426 tris 95
-    animal yak 1.6 0 1 100 graze coat D8D0C4 tris 95
-    animal yak -0.8 0 3.4 320 graze  tris 95
-    animal yak 1.2 0 5.2 150 lie coat 4A3426 tris 95
+    animal yak 0.5 0 -4 60 graze 
+    animal yak -1.8 0 -1.2 200 stand coat 4A3426
+    animal yak 1.6 0 1 100 graze coat D8D0C4
     box 3.4 0.45 0 0.24 0.45 6 8E8A80
 
 shape HERD_BLACKFACE_SHEEP
     # Black-faced hill sheep.
-    animal sheep 0.6 0 -3.4 60 graze  tris 95
-    animal sheep -1.2 0 -2 200 stand  tris 95
-    animal sheep 1.4 0 -0.4 100 graze  tris 95
-    animal sheep -0.6 0 0.8 320 graze  tris 95
-    animal sheep 0.8 0 2.2 150 lie  tris 95
-    animal sheep -1.6 0 3 40 graze  tris 95
+    animal sheep 0.6 0 -3.4 60 graze 
+    animal sheep -1.2 0 -2 200 stand 
+    animal sheep 1.4 0 -0.4 100 graze 
     box 3.4 0.45 0 0.24 0.45 6 8E8A80
 
 shape HERD_MERINO
     # Heavy-fleeced merinos.
-    animal whitesheep 0.6 0 -3.4 60 graze coat E8E0C8 tris 95
-    animal whitesheep -1.2 0 -2 200 stand coat E8E0C8 tris 95
-    animal whitesheep 1.4 0 -0.4 100 graze coat E8E0C8 tris 95
-    animal whitesheep -0.6 0 0.8 320 graze coat E8E0C8 tris 95
-    animal whitesheep 0.8 0 2.2 150 lie coat E8E0C8 tris 95
-    animal whitesheep -1.6 0 3 40 graze coat E8E0C8 tris 95
+    animal whitesheep 0.6 0 -3.4 60 graze coat E8E0C8
+    animal whitesheep -1.2 0 -2 200 stand coat E8E0C8
+    animal whitesheep 1.4 0 -0.4 100 graze coat E8E0C8
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.05 0.55 0.05 6A5A48
     box 3.4 1 0 0.01 0.01 6 8A8E92
 
 shape HERD_KARAKUL
     # Dark karakul sheep of the steppe oases.
-    animal sheep 0.6 0 -3.4 60 graze coat 2A2422 tris 95
-    animal sheep -1.2 0 -2 200 stand coat 5A4A40 tris 95
-    animal sheep 1.4 0 -0.4 100 graze coat 2A2422 tris 95
-    animal sheep -0.6 0 0.8 320 graze coat 5A4A40 tris 95
-    animal sheep 0.8 0 2.2 150 lie coat 2A2422 tris 95
-    animal sheep -1.6 0 3 40 graze coat 5A4A40 tris 95
+    animal sheep 0.6 0 -3.4 60 graze coat 2A2422
+    animal sheep -1.2 0 -2 200 stand coat 5A4A40
+    animal sheep 1.4 0 -0.4 100 graze coat 2A2422
 
 shape HERD_AWASSI
     # Fat-tailed sheep with brown heads.
-    animal awassi 0.6 0 -3.4 60 graze  tris 95
-    animal awassi -1.2 0 -2 200 stand  tris 95
-    animal awassi 1.4 0 -0.4 100 graze  tris 95
-    animal awassi -0.6 0 0.8 320 graze  tris 95
-    animal awassi 0.8 0 2.2 150 lie  tris 95
-    animal awassi -1.6 0 3 40 graze  tris 95
+    animal awassi 0.6 0 -3.4 60 graze 
+    animal awassi -1.2 0 -2 200 stand 
+    animal awassi 1.4 0 -0.4 100 graze 
     repeat 7 0 0 1.9
     tbox 3.4 0 -5.7 0.5 0.8 3.4 0.9 -5.7 0.3 0.5 6A5A40
 
 shape HERD_ANGORA
     # Angora goats in long white curls.
-    animal goat 0.6 0 -3.4 60 graze coat F4F0E4 tris 95
-    animal goat -1.2 0 -2 200 stand coat F4F0E4 tris 95
-    animal goat 1.4 0 -0.4 100 graze coat F4F0E4 tris 95
-    animal goat -0.6 0 0.8 320 graze coat F4F0E4 tris 95
-    animal goat 0.8 0 2.2 150 lie coat F4F0E4 tris 95
-    animal goat -1.6 0 3 40 graze coat F4F0E4 tris 95
+    animal goat 0.6 0 -3.4 60 graze coat F4F0E4
+    animal goat -1.2 0 -2 200 stand coat F4F0E4
+    animal goat 1.4 0 -0.4 100 graze coat F4F0E4
     repeat 4 0 0 3.6
     box 3.4 0.5 -5.4 0.04 0.5 1.6 9A8260
 
 shape HERD_GOATS
     # A few goats of many colours.
-    animal goat 0.6 0 -3.4 60 graze coat 2E2824 tris 95
-    animal goat -1.2 0 -2 200 stand  tris 95
-    animal goat 1.4 0 -0.4 100 graze coat 8A5A38 tris 95
-    animal goat -0.6 0 0.8 320 graze coat 2E2824 tris 95
-    animal goat 0.8 0 2.2 150 lie  tris 95
-    animal goat -1.6 0 3 40 graze coat 8A5A38 tris 95
+    animal goat 0.6 0 -3.4 60 graze coat 2E2824
+    animal goat -1.2 0 -2 200 stand 
+    animal goat 1.4 0 -0.4 100 graze coat 8A5A38
 
 shape HERD_PIGS
     # Pigs rooting.
-    animal pig 0.5 0 -4 60 graze scale 0.85 tris 95
-    animal pig -1.8 0 -1.2 200 stand coat 5A4440 scale 0.8 tris 95
-    animal pig 1.6 0 1 100 graze scale 0.85 tris 95
-    animal pig -0.8 0 3.4 320 graze coat 5A4440 scale 0.8 tris 95
+    animal pig 0.5 0 -4 60 graze scale 0.85
+    animal pig -1.8 0 -1.2 200 stand coat 5A4440 scale 0.8
+    animal pig 1.6 0 1 100 graze scale 0.85
     repeat 4 0 0 3.6
     box 3.4 0.5 -5.4 0.04 0.5 1.6 9A8260
 
 shape HERD_IBERIAN_PIGS
     # Black Iberian pigs under a holm oak.
-    animal iberianpig 0.5 0 -4 60 graze  tris 95
-    animal iberianpig -1.8 0 -1.2 200 stand  tris 95
-    animal iberianpig 1.6 0 1 100 graze  tris 95
-    animal iberianpig -0.8 0 3.4 320 graze  tris 95
+    animal iberianpig 0.5 0 -4 60 graze 
+    animal iberianpig -1.8 0 -1.2 200 stand 
+    animal iberianpig 1.6 0 1 100 graze 
     box 3.4 0.45 0 0.24 0.45 6 8E8A80
     cyl -1 0 -5.5 0.3 0.2 1.8 5 5A4632
     blob -1 3 -5.5 2.6 1.5 2.6 3E5A2A 0.4
 
 shape HERD_CAMELS
     # Dromedaries browsing.
-    animal camel 0.5 0 -4 60 graze  tris 120
-    animal camel -1.8 0 -1.2 200 stand coat 9A7450 tris 120
-    animal camel 1.6 0 1 100 graze  tris 120
-    animal camel -0.8 0 3.4 320 graze coat 9A7450 tris 120
+    animal camel 0.5 0 -4 60 graze 
+    animal camel -1.8 0 -1.2 200 stand coat 9A7450
+    animal camel 1.6 0 1 100 graze 
 
 shape HERD_LLAMAS
     # Llamas and alpacas on the puna.
-    animal llama 0.5 0 -4 60 graze  tris 95
-    animal alpaca -1.8 0 -1.2 200 stand  tris 95
-    animal llama 1.6 0 1 100 graze coat 6A4A34 tris 95
-    animal alpaca -0.8 0 3.4 320 graze coat E8E0D0 tris 95
-    animal llama 1.2 0 5.2 150 lie  tris 95
+    animal llama 0.5 0 -4 60 graze 
+    animal alpaca -1.8 0 -1.2 200 stand 
+    animal llama 1.6 0 1 100 graze coat 6A4A34
     box 3.4 0.45 0 0.24 0.45 6 8E8A80
 
 shape HERD_REINDEER
     # Reindeer grazing.
-    animal reindeer 0.5 0 -4 60 graze  tris 120
-    animal reindeer -1.8 0 -1.2 200 stand  tris 120
-    animal reindeer 1.6 0 1 100 graze  tris 120
-    animal reindeer -0.8 0 3.4 320 graze  tris 120
+    animal reindeer 0.5 0 -4 60 graze 
+    animal reindeer -1.8 0 -1.2 200 stand 
+    animal reindeer 1.6 0 1 100 graze 
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.07 0.55 0.07 7A5A3A
     box 3.4 0.95 0 0.035 0.05 6 8A6A48
@@ -267,10 +214,9 @@ shape HERD_REINDEER
 
 shape HERD_HORSES
     # Horses on the pasture.
-    animal horse 0.5 0 -4 60 graze coat 6A3A22 tris 120
-    animal horse -1.8 0 -1.2 200 stand coat 3A2A22 tris 120
-    animal horse 1.6 0 1 100 graze coat 9A6A40 tris 120
-    animal horse -0.8 0 3.4 320 graze coat 6A3A22 tris 120
+    animal horse 0.5 0 -4 60 graze coat 6A3A22
+    animal horse -1.8 0 -1.2 200 stand coat 3A2A22
+    animal horse 1.6 0 1 100 graze coat 9A6A40
     repeat 5 0 0 3
     box 3.4 0.55 -6 0.07 0.55 0.07 7A5A3A
     box 3.4 0.95 0 0.035 0.05 6 8A6A48
@@ -278,18 +224,17 @@ shape HERD_HORSES
 
 shape HERD_WHITE_HORSES
     # The white horses of the marshes.
-    animal horse 0.5 0 -4 60 graze coat ECEAE2 tris 120
-    animal horse -1.8 0 -1.2 200 stand coat ECEAE2 tris 120
-    animal horse 1.6 0 1 100 graze coat ECEAE2 tris 120
-    animal horse -0.8 0 3.4 320 graze coat ECEAE2 tris 120
+    animal horse 0.5 0 -4 60 graze coat ECEAE2
+    animal horse -1.8 0 -1.2 200 stand coat ECEAE2
+    animal horse 1.6 0 1 100 graze coat ECEAE2
     repeat 4 0 0 3.6
     box 3.4 0.5 -5.4 0.04 0.5 1.6 9A8260
 
 shape HERD_STUD_HORSES
     # Thoroughbreds behind white rails.
-    animal horse 0.5 0 -4 60 graze coat 5A2E1C tris 130
-    animal horse -1.8 0 -1.2 200 stand coat 8A5A30 tris 130
-    animal horse 1.6 0 1 100 graze coat 5A2E1C tris 130
+    animal horse 0.5 0 -4 60 graze coat 5A2E1C
+    animal horse -1.8 0 -1.2 200 stand coat 8A5A30
+    animal horse 1.6 0 1 100 graze coat 5A2E1C
     repeat 5 0 0 3
     box 3.4 0.6 -6 0.06 0.6 0.06 F0EEE6
     box 3.4 1.05 0 0.03 0.07 6 F0EEE6
@@ -297,21 +242,16 @@ shape HERD_STUD_HORSES
 
 shape HERD_DUCKS
     # A flock of ducks working the paddy.
-    animal whiteduck 0.3 0 -2 60 graze  tris 60
-    animal duck -1.08 0 -0.6 200 stand  tris 60
-    animal whiteduck 0.96 0 0.5 100 graze  tris 60
-    animal duck -0.48 0 1.7 320 graze  tris 60
-    animal whiteduck 0.72 0 2.6 150 lie  tris 60
-    animal duck 1.2 0 -1.1 80 graze  tris 60
-    animal whiteduck -1.2 0 1 10 stand  tris 60
+    animal whiteduck 0.3 0 -2 60 graze 
+    animal duck -1.08 0 -0.6 200 stand 
+    animal whiteduck 0.96 0 0.5 100 graze 
+    animal duck -0.48 0 1.7 320 graze 
 
 shape HERD_GEESE
     # White geese on the stubble.
-    animal goose 0.36 0 -2.04 60 graze coat F0EEE8 tris 60
-    animal goose -0.72 0 -1.2 200 stand coat F0EEE8 tris 60
-    animal goose 0.84 0 -0.24 100 graze coat F0EEE8 tris 60
-    animal goose -0.36 0 0.48 320 graze coat F0EEE8 tris 60
-    animal goose 0.48 0 1.32 150 stand coat F0EEE8 tris 60
-    animal goose -0.96 0 1.8 40 graze coat F0EEE8 tris 60
+    animal goose 0.36 0 -2.04 60 graze coat F0EEE8
+    animal goose -0.72 0 -1.2 200 stand coat F0EEE8
+    animal goose 0.84 0 -0.24 100 graze coat F0EEE8
+    animal goose -0.36 0 0.48 320 graze coat F0EEE8
     repeat 4 0 0 3.6
     box 3.4 0.5 -5.4 0.04 0.5 1.6 9A8260

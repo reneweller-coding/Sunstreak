@@ -145,7 +145,7 @@ shape POLISH_TIMBER_FARM
     box -1.97 1.3 6 0.03 1.3 1.3 4A3626
     cyl 5 0 2 0.16 0.12 6.5 5 6A5238
     cyl 5 6.5 2 0.7 0.85 0.35 8 7A6440
-    animal stork 5 6.85 2 0 stand tris 90
+    animal stork 5 6.85 2 0 stand tris 160
     repeat 11 0 0 2.2
     box 8.6 0.5 -11 0.07 0.5 0.07 8A6A48
     box 8.6 0.85 0 0.04 0.05 11 8A6A48
@@ -354,8 +354,8 @@ shape ALENTEJO_MONTE
     cyl 4 0 8 0.45 0.35 1.8 7 A85C34
     cyl 4 1.8 8 0.34 0.28 1.2 7 6A5040
     blob 4 4 8 3.2 1.7 3.2 55662E 0.45
-    animal sheep 4 0 -6 90 graze tris 110
-    animal sheep 5.5 0 -8.5 200 graze tris 110
+    animal sheep 4 0 -6 90 graze tris 220
+    animal sheep 5.5 0 -8.5 200 graze tris 220
 
 shape SARDINIAN_STAZZO
     # A stazzo of Sardinia and Corsica: a squat granite house, a round stone fold and prickly pears.
@@ -370,8 +370,7 @@ shape SARDINIAN_STAZZO
     at 0 0 6
     tbox 0 0 0 0.45 0.55 0 0.75 0 0.25 0.35 9A9488
     at 0 0 0
-    animal sheep -1 0 5.4 40 graze scale 0.85 tris 110
-    animal sheep 1 0 7 210 stand scale 0.85 tris 110
+    animal sheep -1 0 5.4 40 graze scale 0.85 tris 220
     blob 5 0.8 -9 0.12 0.65 0.55 6A9A4A
     blob 5.1 1.55 -8.6 0.1 0.42 0.35 6A9A4A
     blob 5.6 0.8 -7.8 0.12 0.65 0.55 6A9A4A
@@ -398,9 +397,9 @@ shape GREEK_MANDRA
     cyl -1 0 6 0.08 0.08 2 4 6A5238
     cyl -1 0 9 0.08 0.08 2 4 6A5238
     box -2.5 2.1 7.5 1.9 0.1 1.9 8A7A44
-    animal goat 1 0 2 30 stand tris 110
-    animal goat -2 0 4 200 graze tris 110
-    animal goat 0 0 7 100 lie tris 110
+    animal goat 1 0 2 30 stand tris 220
+    animal goat -2 0 4 200 graze tris 220
+    animal goat 0 0 7 100 lie tris 220
     cyl 5 0 -9 0.24 0.18 1.4 5 6A5A48
     blob 5 3.05 -9 2.2 1.98 2.2 7A8A62 0.35
 
@@ -511,8 +510,7 @@ shape WINDPUMP_STOCK_TANK
     box 5 0.6 1 0.07 0.6 0.07 8A7458
     box 5 1.02 5.5 0.04 0.05 4.5 8A7458
     box -0.5 1 10 5.5 0.05 0.04 8A7458
-    animal cow 1 0 -7 160 drink coat 7A3E28 E8E0D4 tris 110
-    animal cow 2 0 7 260 graze coat 7A3E28 E8E0D4 tris 110
+    animal cow 1 0 -7 160 drink coat 7A3E28 E8E0D4 tris 220
     cyl -7.8 0 -12.6 0.12 0.12 2.6 4 6A6A68
     cyl -4.2 0 -12.6 0.12 0.12 2.6 4 6A6A68
     cyl -7.8 0 -7.4 0.12 0.12 2.6 4 6A6A68
@@ -601,8 +599,7 @@ shape KAROO_WINDPUMP
     repeat 4 0 0 2.9
     box -1 1.2 -10.8 0.06 1.2 0.06 F0EEE4
     box -2.57 0.95 -6.5 0.03 0.95 0.55 2E5A4A
-    animal sheep 3 0 6 250 stand tris 110
-    animal sheep 4.5 0 8.5 30 graze tris 110
+    animal sheep 3 0 6 250 stand tris 220
     repeat 9 0 0 2.75
     box 8 0.5 -11 0.07 0.5 0.07 6A5A48
     box 8 0.85 0 0.04 0.05 11 6A5A48
@@ -628,9 +625,7 @@ shape MAIZE_CRIB_FARM
     fronds -6 1.8 6 6 1.6 0.5 5A9A34
     cyl -6.5 0 8.5 0.16 0.1 1.8 5 7A9A4A
     fronds -6.5 1.8 8.5 6 1.6 0.5 5A9A34
-    cyl -4.5 0 9.5 0.16 0.1 1.8 5 7A9A4A
-    fronds -4.5 1.8 9.5 6 1.6 0.5 5A9A34
-    animal zebu 3 0 -1 90 stand tris 110
+    animal zebu 3 0 -1 90 stand tris 220
     repeat 14 0 0 1.54
     box 7 0.45 -10 0.07 0.45 0.07 7A6448
     box 7 0.77 0 0.04 0.05 10 7A6448
@@ -657,9 +652,9 @@ shape YAM_BARN_COMPOUND
     repeat 9 0 0 0.68
     box -0.95 1.86 3.3 0.12 0.24 0.12 8A6238
     box -1.6 2.6 6 1.1 0.1 3.4 9A8248
-    tube 3 0 -8 3.4 6 -8 0.18 5 8A6A48
-    fronds 3.4 6 -8 7 2.6 0.9 3E7A34
-    animal goat 3 0 4 120 graze tris 110
+    cyl 3 0 -8 0.24 0.18 2 5 5A4632
+    blob 3 3.5 -8 2 1.8 2 4A7A34 0.35
+    animal goat 3 0 4 120 graze tris 220
 
 shape BANCO_GRANARIES
     # A Sahel farm of banco: a flat-roofed mud house and tall round granaries with pointed straw hats.
@@ -685,7 +680,7 @@ shape BANCO_GRANARIES
     box 6.5 0.6 6 0.22 0.6 5 B8844E
     cyl 3 0 -8 0.24 0.18 2.6 5 7A6248
     blob 3 4.55 -8 2.6 2.34 2.6 6A7A34 0.35
-    animal goat 3 0 6 200 stand tris 110
+    animal goat 3 0 6 200 stand tris 220
 
 shape NILE_MUD_FARM
     # A farm of the Nile: a mud-brick house with palm-log roof and bundled stalks on top, a buffalo, date palms.
@@ -705,7 +700,7 @@ shape NILE_MUD_FARM
     fronds -0.6 5.4 9.5 7 2.6 0.9 3E7A34
     tube 4 0 -9 4.4 7 -9 0.18 5 8A6A48
     fronds 4.4 7 -9 7 2.6 0.9 3E7A34
-    animal buffalo 2 0 2 160 stand tris 110
+    animal buffalo 2 0 2 160 stand tris 220
     box 3.5 0.3 -3 0.5 0.3 1.2 9A7650
 
 shape PUNJAB_FARM
@@ -726,7 +721,7 @@ shape PUNJAB_FARM
     spire -4 0.9 7 0.78 0.7 6 7A5E42
     cyl -4.5 0 9.5 0.9 0.75 0.9 6 6A5038
     spire -4.5 0.9 9.5 0.78 0.7 6 7A5E42
-    animal buffalo 2 0 7 190 stand tris 110
+    animal buffalo 2 0 7 190 stand tris 220
     cyl 3 0 -8.5 0.24 0.18 2.6 5 5A4632
     blob 3 4.85 -8.5 3 2.7 3 3E6A30 0.35
     box 10 -0.03 0 2.1 0.13 1.2 8A7452
@@ -772,9 +767,7 @@ shape BENGAL_YARD
     fronds -7 1.8 1 6 1.6 0.5 5A9A34
     cyl -7 0 9 0.16 0.1 1.8 5 7A9A4A
     fronds -7 1.8 9 6 1.6 0.5 5A9A34
-    animal zebu 3 0 3 80 lie tris 110
-    animal duck 4 0 -7 40 stand tris 110
-    animal duck 4.6 0 -6 90 graze tris 110
+    animal zebu 3 0 3 80 lie tris 220
     tube 4 0 9.5 4.4 5.6 9.5 0.18 5 8A6A48
     fronds 4.4 5.6 9.5 7 2.6 0.9 3E7A34
 
@@ -797,7 +790,7 @@ shape LANKAN_PADDY_HUT
     fronds -5.6 7.2 0 7 2.6 0.9 3E7A34
     tube 3 0 -8 3.4 5.8 -8 0.18 5 8A6A48
     fronds 3.4 5.8 -8 7 2.6 0.9 3E7A34
-    animal buffalo 3 0 1 150 graze tris 110
+    animal buffalo 3 0 1 150 graze tris 220
 
 shape THAI_RICE_BARN
     # A Thai and Lao rice barn: a plank granary high on stilts under a steep roof, a stilt house beside it.
@@ -826,7 +819,7 @@ shape THAI_RICE_BARN
     fronds 3 1.8 -8 6 1.6 0.5 5A9A34
     tube 4 0 8 4.4 5.4 8 0.18 5 8A6A48
     fronds 4.4 5.4 8 7 2.6 0.9 3E7A34
-    animal buffalo 2 0 0 100 lie tris 110
+    animal buffalo 2 0 0 100 lie tris 220
 
 shape VIETNAM_BRICK_FARM
     # A farm of the Vietnamese deltas: a narrow yellow brick house under red tiles, rice drying on the yard, a lotus pond.
@@ -844,7 +837,7 @@ shape VIETNAM_BRICK_FARM
     cyl 2.4 0.1 5.4 0.45 0.45 0.06 8 4A8A3A
     cyl 1.2 0.1 7.6 0.45 0.45 0.06 8 4A8A3A
     cyl 3 0.1 8.2 0.45 0.45 0.06 8 4A8A3A
-    animal whiteduck 2 0 6.6 70 swim tris 110
+    animal whiteduck 2 0 6.6 70 swim tris 220
     cyl -6 0 7 0.16 0.1 1.8 5 7A9A4A
     fronds -6 1.8 7 6 1.6 0.5 5A9A34
     cyl -7 0 9.5 0.16 0.1 1.8 5 7A9A4A
@@ -969,7 +962,7 @@ shape CUEXCOMATE_FARM
     tube 3.5 0.1 -9 2.85 1.1 -8.53 0.11 3 7A9A8A
     tube 3.5 0.1 -9 2.85 1.1 -9.47 0.11 3 7A9A8A
     tube 3.5 0.1 -9 3.75 1.1 -9.76 0.11 3 7A9A8A
-    animal donkey 2 0 1 100 stand tris 110
+    animal donkey 2 0 1 100 stand tris 220
     box 7 0.45 -6.5 0.22 0.45 4.5 A87850
 
 shape COLOMBIAN_FINCA
@@ -1013,8 +1006,7 @@ shape CHILEAN_RODEO_FARM
     at 0 0 0
     halo 0 0.7 6 5 0.06 12 8A6A44
     halo 0 1.2 6 5 0.06 12 8A6A44
-    animal horse 0 0 5 30 stand coat 6A3A22 tris 110
-    animal browncow -1 0 7.5 100 stand tris 110
+    animal horse 0 0 5 30 stand coat 6A3A22 tris 220
     spire 5 0.5 -10 0.7 8 6 7A9A34
     spire 5 0.5 -7.5 0.7 8 6 7A9A34
     spire 5 0.5 -5 0.7 8 6 7A9A34
@@ -1025,7 +1017,7 @@ shape PAMPA_GALPON
     box -5 1.3 -4 2.8 1.3 7 B8BCC0
     gable -5 2.6 -4 2.8 7 1.8 0.3 8A3A2A B8BCC0
     box -2.17 1.3 -4 0.04 1.3 1.6 4A4A4A
-    repeat 8 0 0 1.75
+    repeat 5 0 0 2.9
     box -2.18 1.3 -10.2 0.02 1.3 0.04 8A9094
     tube -2.2 0 5.8 -1.25 8.5 6.75 0.06 3 8A8E92
     tube 0.2 0 5.8 -0.75 8.5 6.75 0.06 3 8A8E92
@@ -1045,11 +1037,8 @@ shape PAMPA_GALPON
     cyl 2 0.72 7 1.65 1.65 0.1 12 4A7A9A water
     cyl 4 0 -8 0.8 0.5 1.6 8 8A7A62
     blob 4 3.3 -8 3.4 2 3.4 4A6A30 0.4
-    repeat 3 0 0 2.5
-    box 5 0.55 -3 0.07 0.55 0.07 6A4A30
-    box 5 0.94 -0.5 0.04 0.05 2.5 6A4A30
-    animal horse 3.6 0 -1.5 180 stand tris 110
-    repeat 7 0 0 3.67
+    animal horse 3.6 0 -1.5 180 stand tris 220
+    repeat 5 0 0 5.5
     box 8.6 0.5 -11 0.07 0.5 0.07 6A5238
     box 8.6 0.85 0 0.04 0.05 11 6A5238
 
@@ -1067,9 +1056,7 @@ shape ADOBE_LLAMA_FARM
     box -3 0.5 6.5 0.22 0.5 4 8A8478
     box 0.5 0.5 2.5 3.5 0.5 0.22 8A8478
     box 0.5 0.5 10.5 3.5 0.5 0.22 8A8478
-    animal llama 0 0 5 60 stand tris 110
-    animal llama -1 0 8 160 stand tris 110
-    animal alpaca 2 0 7 300 graze tris 110
+    animal llama 0 0 5 60 stand tris 220
     blob 2.5 0.1 -7 0.9 0.6 2 8A6A44 0.3
     blob 2.5 0.55 -7 0.5 0.3 1.4 B89A52 0.3
 
@@ -1096,7 +1083,7 @@ shape CARIBBEAN_SMALLHOLDING
     fronds 1.4 6 7.5 7 2.6 0.9 3E7A34
     tube -6 0 -8 -5.6 5.2 -8 0.18 5 8A6A48
     fronds -5.6 5.2 -8 7 2.6 0.9 3E7A34
-    animal goat 1 0 1 130 graze tris 110
+    animal goat 1 0 1 130 graze tris 220
     repeat 13 0 0 1.5
     box 5.5 0.45 -9 0.07 0.45 0.07 C8B078
     box 5.5 0.77 0 0.04 0.05 9 C8B078
@@ -1126,21 +1113,13 @@ shape ISLAND_GARDEN_HOUSE
     blob -2.4 0.85 6.4 0.42 0.14 0.34 3A8A34
     cyl -2.4 0 7.8 0.04 0.04 0.7 3 4A7A30
     blob -2.4 0.85 7.8 0.42 0.14 0.34 3A8A34
-    cyl -0.8 0 5 0.04 0.04 0.7 3 4A7A30
-    blob -0.8 0.85 5 0.42 0.14 0.34 3A8A34
-    cyl -0.8 0 6.4 0.04 0.04 0.7 3 4A7A30
-    blob -0.8 0.85 6.4 0.42 0.14 0.34 3A8A34
-    cyl -0.8 0 7.8 0.04 0.04 0.7 3 4A7A30
-    blob -0.8 0.85 7.8 0.42 0.14 0.34 3A8A34
     cyl -6 0 6 0.16 0.1 1.8 5 7A9A4A
     fronds -6 1.8 6 6 1.6 0.5 5A9A34
     cyl 3 0 9 0.16 0.1 1.8 5 7A9A4A
     fronds 3 1.8 9 6 1.6 0.5 5A9A34
     tube 2 0 -8 2.4 6.6 -8 0.18 5 8A6A48
     fronds 2.4 6.6 -8 7 2.6 0.9 3E7A34
-    tube -6 0 -8 -5.6 7.4 -8 0.18 5 8A6A48
-    fronds -5.6 7.4 -8 7 2.6 0.9 3E7A34
-    animal pig 1.5 0 2 110 graze scale 0.8 tris 110
+    animal pig 1.5 0 2 110 graze scale 0.8 tris 220
 
 shape KSAR_FARM
     # A farm of the Atlas and the desert's edge: a rammed earth house with blind walls and corner towers, date palms, a donkey.
@@ -1164,7 +1143,7 @@ shape KSAR_FARM
     fronds 3.4 5.2 9.5 7 2.6 0.9 3E7A34
     tube 2.5 0 -8 2.9 7 -8 0.18 5 8A6A48
     fronds 2.9 7 -8 7 2.6 0.9 3E7A34
-    animal donkey 1.5 0 0 200 stand tris 110
+    animal donkey 1.5 0 0 200 stand tris 220
 
 shape HIMALAYAN_FARM
     # A hill farm of the Himalaya: whitewashed stone with dark carved windows, a hay store on the flat roof, prayer-free and plain.
@@ -1184,8 +1163,7 @@ shape HIMALAYAN_FARM
     box -1.55 3.2 -5.2 0.03 0.3 0.3 A8481E
     repeat 4 0 0 0.9
     box -4 0.75 5 1 0.75 0.35 8A6A44
-    animal cow 1 0 3 70 stand coat 3A2A22 tris 110
-    animal goat 2 0 -6 150 graze tris 110
+    animal cow 1 0 3 70 stand coat 3A2A22 tris 220
     box 5 0.45 0 0.22 0.45 10 8E887A
     cyl -6 0 8 0.24 0.18 2 5 5A4632
     blob -6 3.5 8 2 1.8 2 5A7A3A 0.35
@@ -1202,8 +1180,7 @@ shape TUKUL_FARM
     cyl 1 0.05 7 3 3 0.08 14 C8AA78
     cyl -3 0 8.5 1.4 1.26 1.65 9 C8A854
     spire -3 1.65 8.5 1.33 1.65 9 C8A854
-    animal zebu 1 0 7.5 0 walk coat 8A5A36 tris 110
-    animal zebu 2.5 0 6 0 walk coat 8A5A36 tris 110
+    animal zebu 1 0 7.5 0 walk coat 8A5A36 tris 220
     cyl 3 0 -8 0.24 0.18 2.2 5 5A4632
     blob 3 4 -8 2.4 2.16 2.4 5A7A34 0.35
     repeat 19 0 0 1.22
