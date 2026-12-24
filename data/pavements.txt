@@ -155,6 +155,18 @@ SETTS    | place:SANTO_DOMINGO | BCA888 908064 | size=0.4
 HEX      | place:MEDELLIN      | B48870 8A6450 | size=0.4
 CHECKER  | place:MONTEVIDEO    | C4C0B4 9C988C | size=0.5
 
+# Capitals I
+TILES    | place:MASHHAD       | C8B48C 2A8A90 | size=0.6
+SLABS    | place:ASHGABAT      | E4E4E0 C0BCB4 | size=1.2
+HEX      | place:DUSHANBE      | C4A898 9A7A70 | size=0.4
+CONCRETE | place:BISHKEK       | A8A49C 8A867E | size=1.4
+SLABS    | place:ALMATY        | B0A49C 8E8078 | size=0.8
+EARTH    | place:KABUL         | A89070 8A745A | size=1.0
+BRICK    | place:PESHAWAR      | A8684A 84503A | size=0.25
+CONCRETE | place:YEKATERINBURG | C8CCD4 A4A8B0 | size=1.2
+HEX      | place:URUMQI        | B8A890 8E8270 | size=0.4
+SETTS    | place:THIMPHU       | 9A968C 74706A | size=0.3
+
 # World cities D
 TILES    | place:KARACHI      | C4A878 A08458 | size=0.6
 BRICK    | place:DHAKA        | A8604A 8A4A38 | size=0.25
