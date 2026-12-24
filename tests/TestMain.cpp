@@ -2357,7 +2357,7 @@ int main( int argc, char **argv )
             }
         check( mostNear <= MachineNearBudget && mostFar <= MachineFarBudget, "the machines keep to their triangles" );
         int shapes = 0, heaviest = 0;
-        for ( const char *name : { "HOP_GARDEN", "HOP_POLES_BARE", "PLASTIC_SHEDS", "FOIL_TUNNELS", "GREY_SILOS_FARM",
+        for ( const char *name : { "HOP_POLES_BARE", "PLASTIC_SHEDS", "FOIL_TUNNELS", "GREY_SILOS_FARM",
                                    "RED_BARN", "STILT_GRANARY", "HAY_STOOKS", "HAY_RACKS", "FRUIT_CRATES", "HONESTY_STALL",
                                    "IRRIGATION_CANAL", "BIRD_NET" } )
             for ( const DataShape &d : dataShapes() )
@@ -2368,7 +2368,7 @@ int main( int argc, char **argv )
                     std::printf( "%s: %d\n", name, static_cast<int>( mb.triangleCount() ) );
                     heaviest = std::max( heaviest, static_cast<int>( mb.triangleCount() ) );
                 }
-        check( shapes == 13 && heaviest <= 700, "the farm's shapes read and keep to 700 triangles" );
+        check( shapes == 12 && heaviest <= 700, "the farm's shapes read and keep to 700 triangles" );
     }
     {   // Drifting: its look leaves the line the car drives untouched; with its feel the car still keeps the road.
         TrackParams bends;

@@ -634,7 +634,7 @@ ModelSheet buildModelSheet( const std::string &name )
     }
     if ( name == "farm" )
     {
-        for ( const char *shape : { "HOP_GARDEN", "HOP_POLES_BARE", "OAST_HOUSE", "PLASTIC_SHEDS", "FOIL_TUNNELS",
+        for ( const char *shape : { "HOP_POLES_BARE", "OAST_HOUSE", "PLASTIC_SHEDS", "FOIL_TUNNELS",
                                     "GLASSHOUSE_FARM", "VINYL_GREENHOUSES", "GREY_SILOS_FARM", "RED_BARN", "STILT_GRANARY",
                                     "HAY_STOOKS", "HAY_RACKS", "FRUIT_CRATES", "HONESTY_STALL", "IRRIGATION_CANAL",
                                     "BIRD_NET", "SCARECROW", "BEEHIVE_BOXES", "MILK_CHURN_STAND", "CENTER_PIVOT" } )

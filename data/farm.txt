@@ -17,8 +17,7 @@ VINYL_GREENHOUSES | country:ITALY | all | any | 0.05 | cover
 FOIL_TUNNELS | country:ENGLAND, SCOTLAND, WALES | 3-9 | strawberries, potatoes, wheat_green, cabbages, lettuce | 0.10 | cover
 
 # --- Hops: the poles over the hop fields, bare after harvest
-HOP_GARDEN | all | 5-9 | hops | 1.0 | rows
-HOP_POLES_BARE | all | 10-4 | hops | 1.0 | rows
+HOP_POLES_BARE | all | all | hops | 1.0 | rows
 OAST_HOUSE | country:ENGLAND, region:AUSTRALIA/TASMANIA | all | hops | 0.4 | scatter
 
 # --- Farmsteads and barns beside the fields

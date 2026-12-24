@@ -828,10 +828,8 @@ void FieldHands::update( const Track &track, const SeasonClock &seasons, double 
                 const std::string crop = f.m_crop ? cropLooks()[static_cast<size_t>( f.m_crop->m_look )].m_name : "";
                 const WorkLine   *line = workFor( place.m_is, f.m_month, crop, f.m_hash );
                 if ( !line || machines + line->m_count > FieldWorkMost ) continue;
-                // On terraces only those on foot and hoof, and the walking tractor.
-                if ( f.m_layout == FieldLayoutE::TERRACES && line->m_machine < MachineE::OX_PLOUGH &&
-                     line->m_machine != MachineE::WALKER )
-                    continue;
+                // Not on terraces: nothing there stands level with the land as it was.
+                if ( f.m_layout == FieldLayoutE::TERRACES ) continue;
                 // The stretch round here where the field is whole.
                 auto whole = [&]( long at )
                 {

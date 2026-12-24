@@ -341,7 +341,7 @@ bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, lon
         if ( out.m_layout == FieldLayoutE::PADDIES ) onlyRice( choice );
         out.m_crop = pickPlant( choice, hashFloat( own64, 2 ) );
         // Greenhouses and farmsteads take the whole field: nothing grows on it.
-        out.m_farm = farmFor( d.m_is, out, true );
+        out.m_farm = out.m_layout == FieldLayoutE::TERRACES ? nullptr : farmFor( d.m_is, out, true );
         if ( out.m_farm && out.m_farm->m_spot != FarmSpotE::ROWS ) out.m_crop = nullptr;
     }
     return true;
