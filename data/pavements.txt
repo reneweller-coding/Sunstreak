@@ -49,6 +49,15 @@ SLABS    | place:PARIS          | A8A49E 8E8A84 | size=0.4
 WAVES    | place:LISBON         | DAD4C6 3A3834 | size=0.7
 WAVES    | place:RIO | E2DCCE 2E2C2A | size=1.2
 WAVES    | place:MACAU          | D8D0BE 45403C | size=0.8
+# Real cities D
+SETTS    | place:ROMANTIC_ROAD, place:CARCASSONNE | A0968A 746A60 | size=0.6
+SLABS    | place:SANTIAGO | 747678 50545A | size=0.9
+SLABS    | place:FRIULI | C0BAAC 98928A | size=1.0
+SETTS    | place:MOSTAR | D0C8B4 9A9280 | size=0.3
+SLABS    | place:BASILICATA | CCBC98 A89A78 | size=0.6
+BRICK    | place:UMBRIA | B87C62 9A6450 | size=0.3
+SLABS    | place:SAN_MARINO | C4BAA4 9C9480 | size=0.7
+SETTS    | place:ALHAMBRA | C8C0B0 6A625A | size=0.4
 SLABS    | place:ST_PETERSBURG | 9E9490 7E7470 | size=1.0
 SLABS    | place:LONDON         | B2ACA0 8E887C | size=0.6
 SLABS    | place:EDINBURGH      | A89C8A 827766 | size=0.7

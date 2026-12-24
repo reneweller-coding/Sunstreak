@@ -116,22 +116,22 @@ place ROME | ROME | ITALY | GOLDEN | LAZIO
     c F0E8D8 8A9A9A
 
 place SAN_MARINO | SAN MARINO | SAN MARINO | MORNING
+    town
+    cobbles
+    lamps 30
     land 7AA04E 709448 86985E
     verge C8C0B0
     hills 44 36 -16
     drive 2 0.5 0.98 6
     bends 0.85 0.8 0.85
     rails
-    p WATCHTOWER 0.008 30 200 1.4 1.8
-    c D8D0C0
-    v 0
-    p CASTLE 0.003 120 250
-    c D8D0C0 8A5A44
-    p ROW_HOUSES 0.05 6 40
+    p ROW_HOUSES 0.19 4 30
     c E0D4BC 9A5A3A
-    p CYPRESS 0.06 4 60
-    p VINE_ROW 0.2 10 40 1 1
-    p OLIVE 0.06 6 60
+    p CYPRESS 0.04 35 90
+    p VINE_ROW 0.12 45 90 1 1
+    p OLIVE 0.04 45 90
+    landmark SM_GUAITA 28 40
+    landmark SM_THREE_TOWERS 120 160
 
 place VATICAN | VATICAN CITY | VATICAN | NOON
     town
