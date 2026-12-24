@@ -4,6 +4,7 @@
  *        the track code.
  * @author Rene Weller
  */
+#include "Flora.h"
 #include "Achievements.h"
 #include "Air.h"
 #include "Animals.h"
@@ -4208,7 +4209,8 @@ int main( int argc, char **argv )
         {
             const auto   kind = static_cast<PropKindE>( k );
             const bool   small = kind == PropKindE::BUSH || kind == PropKindE::SHRUB || kind == PropKindE::FLOWER_BUSH ||
-                               kind == PropKindE::HEDGE;
+                               kind == PropKindE::HEDGE || kind == PropKindE::FERN || kind == PropKindE::REEDS ||
+                               kind == PropKindE::GRASS_TUFT || kind == PropKindE::LUPIN;
             for ( uint64_t v = 0; v < 8 && v == models.variantIndex( kind, v ); ++v )
             {
                 const MeshBuilder &near = models.propRound( kind, v );
@@ -4233,6 +4235,154 @@ int main( int argc, char **argv )
         check( budgets, "round trees and bushes keep to their triangles" );
         check( grounded, "no round tree reaches below the ground" );
         check( narrow, "no round tree reaches much further out than the form its place was measured by" );
+    }
+    {   // The species of data/flora.txt: every line reads, every species grows somewhere, each copy within its budget, and
+        // the right trees in the right land.
+        const auto &all = floraSpecies();
+        check( floraErrors() == 0 && all.size() >= 45, "data/flora.txt reads without errors and has many species" );
+        bool   planted = true, budgets = true, above = true;
+        size_t most[3] = {}, sum[3] = {};
+        const size_t limit[3] = { StreetTreeBudget, FloraMidBudget, FloraFarBudget };
+        for ( size_t i = 0; i < all.size(); ++i )
+        {
+            if ( !floraPlanted( static_cast<int>( i ) ) ) std::printf( "      %s grows nowhere\n", all[i].m_name.c_str() ), planted = false;
+            for ( int v = 0; v < FloraVariants; ++v )
+                for ( int l = 0; l < 3; ++l )
+                {
+                    const MeshBuilder &m = floraMesh( static_cast<int>( i ), v, static_cast<FloraLodE>( l ) );
+                    const size_t       n = m.triangleCount();
+                    most[l] = std::max( most[l], n ), sum[l] += n;
+                    Vector3 lo{}, hi{};
+                    if ( n == 0 || n > limit[l] )
+                        std::printf( "      %s copy %d: %zu triangles\n", all[i].m_name.c_str(), l, n ), budgets = false;
+                    if ( !m.bounds( lo, hi ) || lo.y < -0.05f ) std::printf( "      %s reaches below the ground\n", all[i].m_name.c_str() ), above = false;
+                }
+        }
+        const size_t meshes = all.size() * FloraVariants;
+        std::printf( "      %zu species, triangles close %zu (most %zu), further %zu (%zu), afar %zu (%zu)\n", all.size(), sum[0] / meshes,
+                     most[0], sum[1] / meshes, most[1], sum[2] / meshes, most[2] );
+        check( planted, "every species grows somewhere" );
+        check( budgets, "species keep to their triangles" );
+        check( above, "no species reaches below the ground" );
+        auto grows = [&]( BiomeE place, PropKindE prop, const char *name )
+        {
+            for ( const auto &[species, upTo] : floraAt( biomeDef( place ), prop ) )
+                if ( all[static_cast<size_t>( species )].m_name == name ) return true;
+            return false;
+        };
+        check( grows( BiomeE::MEADOW, PropKindE::BROADLEAF, "beech" ) && !grows( BiomeE::MEADOW, PropKindE::BROADLEAF, "mango" ),
+               "beeches grow in Germany, mangoes do not" );
+        check( floraByName( "jacaranda" ) >= 0 && floraByName( "nothing" ) == -1, "species are found by name" );
+        // A southern spring is a northern autumn: what blossoms in May up north blossoms in November down south.
+        BiomeE south = BiomeE::COUNT;
+        for ( int b = 0; b < static_cast<int>( BiomeE::COUNT ) && south == BiomeE::COUNT; ++b )
+        {
+            GeoPoint at;
+            if ( placeLocation( static_cast<BiomeE>( b ), at ) && at.m_lat < -20.0f ) south = static_cast<BiomeE>( b );
+        }
+        const FloraSpecies &jacaranda = all[static_cast<size_t>( floraByName( "jacaranda" ) )];
+        auto                colour = [&]( BiomeE place, int month )
+        {
+            SeasonLook look;
+            Color      keys[3] = {};
+            floraColours( jacaranda, month, biomeDef( place ), look, 0.5f, keys );
+            return keys[0];
+        };
+        check( south != BiomeE::COUNT && colour( BiomeE::MEADOW, 4 ).b > colour( BiomeE::MEADOW, 4 ).g &&
+                   colour( south, 10 ).b > colour( south, 10 ).g && colour( south, 4 ).g > colour( south, 4 ).b,
+               "a species blossoms in its hemisphere's spring" );
+        // What a chunk of forest takes: the old general trees against the species that stand in for them.
+        Models models;
+        models.buildPropModels();
+        size_t before[2] = {}, after[2] = {};
+        for ( PropKindE kind : { PropKindE::BROADLEAF, PropKindE::PINE, PropKindE::OAK, PropKindE::SPRUCE } )
+            for ( uint64_t v = 0; v < 2; ++v )
+            {
+                before[0] += models.prop( kind, v ).triangleCount();
+                before[1] += models.propFar( kind, v ).triangleCount();
+                for ( const auto &[species, upTo] : floraAt( biomeDef( BiomeE::MEADOW ), kind ) )
+                {
+                    const float n = static_cast<float>( floraAt( biomeDef( BiomeE::MEADOW ), kind ).size() );
+                    after[0] += static_cast<size_t>( static_cast<float>( floraMesh( species, static_cast<int>( v ), FloraLodE::MID ).triangleCount() ) / n );
+                    after[1] += static_cast<size_t>( static_cast<float>( floraMesh( species, static_cast<int>( v ), FloraLodE::FAR ).triangleCount() ) / n );
+                }
+            }
+        std::printf( "      a tree of the meadows further out %zu -> %zu triangles, afar %zu -> %zu\n", before[0] / 8, after[0] / 8,
+                     before[1] / 8, after[1] / 8 );
+    }
+    {   // Blossom keeps to its months, six months on south of the equator, for the trees along the streets too.
+        const int joburg = biomeId( "JOHANNESBURG" ), kyoto = biomeId( "KYOTO" ), berlin = biomeId( "BLACK_FOREST" );
+        check( joburg >= 0 && kyoto >= 0 && berlin >= 0, "the places of the blossom test are there" );
+        const BiomeDef &south = biomeDef( static_cast<BiomeE>( joburg ) ), &japan = biomeDef( static_cast<BiomeE>( kyoto ) ),
+                       &north = biomeDef( static_cast<BiomeE>( berlin ) );
+        auto street = [&]( TreeE tree, int month, const BiomeDef &place )
+        {
+            SeasonLook look;
+            return streetLeaf( tree, look, 1, month, place );
+        };
+        auto purple = []( Color c ) { return c.b > c.g + 30; };
+        auto pink = []( Color c ) { return c.r > 200 && c.b > 150; };
+        auto red = []( Color c ) { return c.r > c.g + 80; };
+        check( purple( street( TreeE::JACARANDA, 10, south ) ) && !purple( street( TreeE::JACARANDA, 4, south ) ),
+               "jacarandas are purple in Johannesburg in November, green in May" );
+        check( pink( street( TreeE::CHERRY, 3, japan ) ) && !pink( street( TreeE::CHERRY, 9, japan ) ), "cherries blossom in Japan in April" );
+        check( red( street( TreeE::FLAMETREE, 5, north ) ) && !red( street( TreeE::FLAMETREE, 11, north ) ), "flame trees flower in their summer" );
+        const int almond = floraByName( "almond" ), chestnut = floraByName( "horse chestnut" );
+        check( almond >= 0 && floraBlooms( floraSpecies()[static_cast<size_t>( almond )], 1, north ) &&
+                   !floraBlooms( floraSpecies()[static_cast<size_t>( almond )], 6, north ) &&
+                   floraBlooms( floraSpecies()[static_cast<size_t>( almond )], 7, south ),
+               "almonds blossom in February, in August down south" );
+        check( chestnut >= 0 && ( floraSpecies()[static_cast<size_t>( chestnut )].m_dotMonths & ( 1u << 4 ) ),
+               "the horse chestnut lights its candles in May" );
+        bool bare = true;
+        for ( size_t i = 0; i < floraSpecies().size(); ++i )
+            for ( int l = 0; l < 3; ++l )
+            {
+                const size_t       limit[3] = { TreeBudget, FloraMidBudget, FloraFarBudget };
+                const MeshBuilder &m = floraBare( static_cast<int>( i ), 0, static_cast<FloraLodE>( l ) );
+                Vector3            lo{}, hi{};
+                if ( !floraSpecies()[i].m_evergreen )
+                {
+                    const bool fit = m.triangleCount() > 0 && m.triangleCount() <= limit[l] && m.bounds( lo, hi ) && lo.y > -0.05f;
+                    if ( !fit ) std::printf( "      bare %s copy %d: %zu triangles, low %.2f\n", floraSpecies()[i].m_name.c_str(), l, m.triangleCount(), static_cast<double>( lo.y ) );
+                    bare = bare && fit;
+                }
+            }
+        check( bare, "bare trees keep to their triangles and stand on the ground" );
+    }
+    {   // What a chunk of forest takes: the heaviest of the first ten in a few wooded places, in June and in January.
+        Models models;
+        models.buildPropModels();
+        const char *woods[] = { "BLACK_FOREST", "AUTUMN", "MEADOW", "KYOTO", "FOREST", "TUSCANY" };
+        for ( float date : { 0.45f, 0.04f } )
+        {
+            size_t most = 0, mostFar = 0, all = 0;
+            for ( const char *name : woods )
+            {
+                const int id = biomeId( name );
+                if ( id < 0 ) continue;
+                TrackParams p;
+                p.m_biome = id;
+                Track t( 3, p );
+                World w;
+                w.init( &models );
+                w.m_seasons.m_today = date;
+                for ( long i = 0; i < 10; ++i )
+                {
+                    BakedChunk c;
+                    c.m_index = i;
+                    w.buildChunk( t, c );
+                    const size_t common = c.m_ground.triangleCount() + c.m_props.triangleCount() + c.m_decals.triangleCount();
+                    const size_t near = common + c.m_scenery.triangleCount(), far = common + c.m_sceneryFar.triangleCount();
+                    most = std::max( most, near ), mostFar = std::max( mostFar, far ), all += near;
+                }
+            }
+            std::printf( "      CHUNK date %.2f: heaviest %zu triangles up close, %zu from afar, mean %zu\n",
+                         static_cast<double>( date ), most, mostFar, all / 60 );
+            // At most a tenth more than before the new plants (4ff83d3, the same test there).
+            const size_t before = date > 0.2f ? 12101 : 11829;
+            check( most > 0 && most <= before * 11 / 10 && mostFar <= 7219 * 11 / 10, "the heaviest forest chunk grew by a tenth at most" );
+        }
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
         check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );
