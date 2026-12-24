@@ -2578,7 +2578,8 @@ void hangLine( Stage &s, Vector3 a, Vector3 b, float sag, int most )
 }
 
 /**
- * @brief A house of a plain box with a flat roof and, on the face towards +z, a balcony and a window.
+ * @brief A house of the lanes round the Mediterranean: plastered walls under a low tiled roof, on the face towards +z
+ *        two balconies, on the others windows with shutters, and on the back (towards -z) the front door.
  * @param[in] wall      the wall's colour
  * @param[in] half      half its width across (x)
  * @param[in] halfLong  half its length (z)
@@ -2589,8 +2590,28 @@ MeshBuilder lineHouseProto( Color wall, float half, float halfLong, float height
 {
     MeshBuilder m;
     m.box( Vector3{ 0.0f, height * 0.5f, 0.0f }, Vector3{ half, height * 0.5f, halfLong }, wall );
-    m.box( Vector3{ 0.0f, height + 0.1f, 0.0f }, Vector3{ half + 0.25f, 0.1f, halfLong + 0.25f },
-           scaleColor( wall, 0.62f ) );
+    const Color tiles = rgb( 172, 92, 58 ), glass = rgb( 60, 72, 86 ), shutter = rgb( 74, 104, 92 );
+    m.box( Vector3{ 0.0f, height + 0.06f, 0.0f }, Vector3{ half + 0.3f, 0.06f, halfLong + 0.3f }, scaleColor( tiles, 0.7f ) );
+    m.taperedBox( Vector3{ 0.0f, height + 0.12f, 0.0f }, Vector2{ half + 0.3f, halfLong + 0.3f },
+                  Vector3{ 0.0f, height + 1.2f, 0.0f }, Vector2{ 0.04f, std::max( 0.1f, halfLong - half ) }, tiles );
+    // The faces a car sees: a window with its shutters, across the wall at a, its sill at y, on the back or on an end.
+    auto window = [&]( float a, float y, float out, bool end )
+    {
+        auto part = [&]( float at, float w, float h, float deep, Color col )
+        {
+            const Vector3 c = end ? Vector3{ out * ( half + deep ), y + 0.55f, at } : Vector3{ at, y + 0.55f, out * ( halfLong + deep ) };
+            m.box( c, end ? Vector3{ deep, h, w } : Vector3{ w, h, deep }, col );
+        };
+        part( a, 0.36f, 0.55f, 0.02f, glass );
+        part( a - 0.56f, 0.18f, 0.58f, 0.04f, shutter );
+        part( a + 0.56f, 0.18f, 0.58f, 0.04f, shutter );
+    };
+    for ( float x : { -0.5f * half, 0.5f * half } ) window( x, 2.75f, -1.0f, false );
+    window( 0.5f * half, 0.95f, -1.0f, false );
+    m.box( Vector3{ -0.5f * half, 1.05f, -halfLong - 0.03f }, Vector3{ 0.45f, 1.05f, 0.03f }, rgb( 104, 70, 46 ) );
+    m.box( Vector3{ -0.5f * half, 0.08f, -halfLong - 0.25f }, Vector3{ 0.6f, 0.08f, 0.25f }, rgb( 176, 168, 154 ) );
+    for ( float out : { -1.0f, 1.0f } )
+        for ( float z : { -0.5f * halfLong, 0.5f * halfLong } ) window( z, 2.75f, out, true );
     for ( float x : { -0.55f * half, 0.55f * half } )
     {
         // A window and, over each, a balcony with its rail on the face towards +z.
@@ -2606,8 +2627,8 @@ MeshBuilder lineHouseProto( Color wall, float half, float halfLong, float height
 }
 
 /**
- * @brief Laundry on a line: between two poles in a yard, from a hut's wall to a pole, or across a lane from balcony
- *        to balcony between two houses.
+ * @brief Laundry on a line: between two poles in a yard beside the village's own houses; round the Mediterranean also
+ *        across a lane, from balcony to balcony between two houses.
  * @param[in] s  the stage
  */
 void washingLine( Stage &s )
@@ -2615,7 +2636,11 @@ void washingLine( Stage &s )
     static const Color walls[] = { { 236, 230, 214, 255 }, { 214, 176, 120, 255 }, { 196, 128, 96, 255 },
                                    { 150, 176, 196, 255 }, { 220, 170, 160, 255 } };
     const Color wall = pick( walls, static_cast<uint64_t>( s.rnd() * 5.0f ) );
-    const int   variant = static_cast<int>( s.rnd() * 3.0f ) % 3;
+    const char *country = s.m_site.m_ctx.m_country;
+    bool        lanes = false;   // whether the towns hang it across their lanes
+    for ( const char *c : { "ITALY", "PORTUGAL", "SPAIN", "GREECE", "MALTA", "CROATIA" } )
+        lanes = lanes || ( country && std::string( country ) == c );
+    const bool  lane = s.rnd() < 0.5f && lanes;
     const Color wood = rgb( 120, 92, 64 );
     auto        pole = [&]( float u, float v, float height )
     {
@@ -2623,7 +2648,7 @@ void washingLine( Stage &s )
         return s.pt( u, v, height - 0.05f );
     };
     // The lines run slanted or across the road, so that the cloth shows its face to a car coming along it.
-    if ( variant == 0 )
+    if ( !lane )
     {
         // A yard: two poles, a line, and often a second.
         const float   span = s.range( 5.0f, 6.5f ), u0 = s.range( -3.0f, -1.0f ), v0 = s.range( 4.0f, 5.0f );
@@ -2636,25 +2661,16 @@ void washingLine( Stage &s )
             hangLine( s, c, d, 0.2f, 6 );
         }
     }
-    else if ( variant == 1 )
-    {
-        // A house with a pole: the house's back is to the road, the line runs from its balcony out to the pole.
-        const float hl = s.range( 1.8f, 2.4f ), hu = -1.0f, hv = 5.5f;
-        s.put( lineHouseProto( wall, 1.7f, hl, 4.0f ), hu, hv, Pi * 0.5f );
-        const float   span = s.range( 4.5f, 5.5f ), lu = hu - 0.55f * 1.7f, lv = hv + hl + 0.75f;
-        const Vector3 a = s.pt( lu, lv, 3.3f ), b = pole( lu + span * 0.5f, lv + span * 0.87f, 3.5f );
-        hangLine( s, a, b, 0.25f, 6 );
-    }
     else
     {
         // A lane between two houses that stand close, running along the road: lines across it from balcony to balcony.
-        const float lane = s.range( 4.4f, 5.4f ), hl = 3.0f, hv = 6.0f, height = 5.0f;
+        const float gap = s.range( 4.4f, 5.4f ), hl = 3.0f, hv = 6.0f, height = 5.0f;
         s.put( lineHouseProto( wall, 2.2f, hl, height ), 0.0f, hv, Pi * 0.5f );
         const Color other = pick( walls, static_cast<uint64_t>( s.rnd() * 5.0f ) );
-        s.put( lineHouseProto( other, 2.2f, hl, height ), 0.0f, hv + 2.0f * hl + lane, -Pi * 0.5f );
+        s.put( lineHouseProto( other, 2.2f, hl, height ), 0.0f, hv + 2.0f * hl + gap, -Pi * 0.5f );
         // Each house has two balconies, 0.75 m out of its wall, at 0.55 of its half width either side of its middle.
         for ( float du : { -1.21f, 1.21f } )
-            hangLine( s, s.pt( du, hv + hl + 0.75f, 3.3f ), s.pt( du, hv + hl + lane - 0.75f, 3.3f ), 0.25f, 5 );
+            hangLine( s, s.pt( du, hv + hl + 0.75f, 3.3f ), s.pt( du, hv + hl + gap - 0.75f, 3.3f ), 0.25f, 5 );
     }
 }
 
@@ -2673,7 +2689,7 @@ Vector3 stagePole( Stage &s, float u, float v, float height )
 }
 
 /**
- * @brief The national flag on a pole in the garden of a house, the cloth waving in the wind (the flags of the border
+ * @brief The national flag on a pole in a garden beside the village's houses, the cloth waving in the wind (the flags of the border
  *        posts, Models.h).
  * @param[in] s  the stage
  */
@@ -2682,11 +2698,7 @@ void flagPole( Stage &s )
     const Models *models = s.m_site.m_models;
     const int     flag = s.m_site.m_ctx.m_country ? countryIndex( s.m_site.m_ctx.m_country ) : -1;
     if ( !models || flag < 0 || static_cast<size_t>( flag ) >= models->m_flags.size() ) return;
-    static const Color walls[] = { { 236, 230, 214, 255 }, { 214, 176, 120, 255 }, { 196, 128, 96, 255 },
-                                   { 150, 176, 196, 255 }, { 220, 170, 160, 255 } };
-    // A house with its face to the road and the pole in its garden; the cloth shows its face to the road.
-    const Color wall = pick( walls, static_cast<uint64_t>( s.rnd() * 5.0f ) );
-    s.put( lineHouseProto( wall, 2.4f, 2.0f, 4.2f ), s.range( 1.0f, 3.0f ), 8.5f, -Pi * 0.5f );
+    // The village's own houses stand round it; the cloth shows its face to the road.
     s.put( models->m_flags[static_cast<size_t>( flag )], s.range( -2.0f, 0.0f ), s.range( 3.0f, 4.0f ), Pi * 0.5f,
            0.8f );
     s.line( -3.0f, 2.0f, 5.0f, 2.0f, 0.1f, rgb( 160, 150, 130 ), 0.05f );
