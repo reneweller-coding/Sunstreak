@@ -10,6 +10,7 @@
 #include "Shops.h"
 #include "Spectacle.h"
 #include "StreetBake.h"
+#include "Trees.h"
 #include "Streetscape.h"
 
 #include "Festival.h"
@@ -3247,6 +3248,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const bool  conifer = hashFloat( seed + 85 + sideKey, g ) < coniferShare;
                     const float tall = ( conifer ? 14.0f : 10.5f ) * ( 0.75f + 0.5f * h3 ) * ( 0.75f + 0.25f * forest );
                     const float shade = 0.84f + 0.3f * h4;
+                    const size_t crownFirst = props.vertexCount();
                     if ( conifer )
                     {
                         const Color fir = scaleColor( Color{ 30, 84, 46, 255 }, shade );
@@ -3268,6 +3270,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         crown( Vector3{ foot.x, foot.y + tall * 0.5f, foot.z }, tall * 0.34f, tall * 0.5f, tall * 0.24f, top,
                                scaleColor( leaf, 0.72f ), h2 * Tau );
                     }
+                    // The light runs round the crowns, for no triangle more.
+                    props.smoothNormals( crownFirst, conifer ? 75.0f : 180.0f );
                     if ( row < 2 )
                         props.tube( foot, Vector3{ foot.x, foot.y + tall * ( conifer ? 0.2f : 0.34f ), foot.z }, 0.26f, 3,
                                     bark );
@@ -3637,7 +3641,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
 
                 // Up close in full; from afar (and deep beside the road) lighter; landmarks always in full.
                 const MeshBuilder &far = pr.m_perStage > 0 ? full : models.propFar( model, variant );
-                const MeshBuilder &near = d > LodLateral ? far : full;
+                // Trees and bushes close by are round; further out the lighter forms do, so that a forest stays cheap.
+                const MeshBuilder &near = d > LodLateral ? far : d <= RoundReach ? models.propRound( model, variant ) : full;
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
                 if ( near.triangleCount() )
                     scenery.append( near, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );

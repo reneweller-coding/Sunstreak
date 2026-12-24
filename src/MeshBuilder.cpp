@@ -69,6 +69,37 @@ void MeshBuilder::triN( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb,
     }
 }
 
+void MeshBuilder::triSmooth( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color ca, Color cb, Color cc )
+{
+    const Vector3 face = Vector3CrossProduct( Vector3Subtract( b, a ), Vector3Subtract( c, a ) );
+    if ( Vector3Length( face ) < 1e-9f ) return;
+    const Vector3 p[3] = { a, b, c };
+    Vector3       n[3] = { na, nb, nc };
+    // The shader turns the normal of a face seen from behind: a normal lies on the side the winding faces.
+    if ( Vector3DotProduct( Vector3Add( Vector3Add( na, nb ), nc ), face ) < 0.0f )
+        for ( Vector3 &q : n ) q = Vector3Negate( q );
+    const Color k[3] = { ca, cb, cc };
+    for ( int i = 0; i < 3; ++i )
+    {
+        m_pos.insert( m_pos.end(), { p[i].x, p[i].y, p[i].z } );
+        m_nrm.insert( m_nrm.end(), { n[i].x, n[i].y, n[i].z } );
+        m_col.insert( m_col.end(), { k[i].r, k[i].g, k[i].b, k[i].a } );
+        m_uv.insert( m_uv.end(), { 0.0f, 0.0f } );
+        m_uv2.insert( m_uv2.end(), { m_shade, 0.0f } );
+    }
+}
+
+void MeshBuilder::narrow( float k )
+{
+    for ( size_t v = 0; v + 2 < m_pos.size(); v += 3 )
+    {
+        m_pos[v] *= k;
+        m_pos[v + 2] *= k;
+        const Vector3 n = Vector3Normalize( { m_nrm[v] / k, m_nrm[v + 1], m_nrm[v + 2] / k } );
+        m_nrm[v] = n.x, m_nrm[v + 1] = n.y, m_nrm[v + 2] = n.z;
+    }
+}
+
 void MeshBuilder::scaleSince( size_t first, Vector3 pivot, float k, Vector3 shift )
 {
     for ( size_t v = first; v < vertexCount(); ++v )
@@ -503,8 +534,8 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
                 rgb[1] += ( c.g - rgb[1] ) * k;
                 rgb[2] += ( c.b - rgb[2] ) * k;
             };
-            const bool leafy =
-                rgb[1] > rgb[0] * 1.08f && rgb[1] > rgb[2] * 1.05f && !( rgb[1] < 112.0f && rgb[0] < 72.0f );
+            const bool leafy = rgb[1] > rgb[0] * 1.08f && rgb[1] > rgb[2] * 1.05f &&
+                               ( src.m_foliage || !( rgb[1] < 112.0f && rgb[0] < 72.0f ) );
             if ( leafy )
             {
                 if ( season->m_autumn > 0.0f ) toward( turned, 0.85f * season->m_autumn );
