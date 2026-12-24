@@ -213,3 +213,7 @@ place:NUKUALOFA | promenade | rail=none tree=palm boats=OUTRIGGER_CANOE
 place:PORT_MORESBY | harbour | boats=PANGA_BOAT,OUTRIGGER_CANOE
 place:VICTORIA | harbour | rail=painted paint=F0F0EC tree=palm boats=PANGA_BOAT
 place:PORT_LOUIS | harbour | rail=balustrade boats=FISHING_GOZZO,CANAL_SLOOP
+# Capitals S
+place:ST_JOHNS | harbour | rail=painted paint=F4F2EA tree=none boats=PANGA_BOAT,CANAL_SLOOP
+place:BRIDGETOWN | harbour | rail=balustrade tree=palm boats=CANAL_SLOOP,FISHING_GOZZO
+place:NASSAU | harbour | rail=painted paint=F0A0A8 tree=palm boats=CANAL_SLOOP,PANGA_BOAT
