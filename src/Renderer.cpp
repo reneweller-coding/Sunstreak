@@ -318,6 +318,8 @@ void Renderer::unload()
     m_plateCache.clear();
     for ( auto &[key, mesh] : m_dogMeshes ) UnloadMesh( mesh );
     m_dogMeshes.clear();
+    for ( auto &[key, roam] : m_roamMeshes ) UnloadMesh( roam.m_mesh );
+    m_roamMeshes.clear();
     for ( auto &[key, mesh] : m_workMeshes ) UnloadMesh( mesh );
     m_workMeshes.clear();
     for ( auto &[key, mesh] : m_ballMeshes ) UnloadMesh( mesh );
@@ -654,6 +656,31 @@ const Mesh &Renderer::dogMesh( int coat, int part )
     const auto     found = m_dogMeshes.find( key );
     if ( found != m_dogMeshes.end() ) return found->second;
     return m_dogMeshes.emplace( key, dogPart( lifeDogCoat( coat ), part ).upload() ).first->second;
+}
+
+const Renderer::RoamMesh &Renderer::roamMesh( const std::string &species, int part )
+{
+    const auto key = std::make_pair( species, part );
+    if ( const auto found = m_roamMeshes.find( key ); found != m_roamMeshes.end() ) return found->second;
+    AnimalSpec spec;
+    spec.m_kind = species;
+    spec.m_pose = part == 3 ? AnimalPoseE::GRAZE : AnimalPoseE::STAND;
+    MeshBuilder mb;
+    RoamMesh    out;
+    if ( part == 1 || part == 2 )
+    {
+        out.m_legZ = animalLegZ( species, part == 1 );
+        mb = animalHalf( spec, part == 1, out.m_legZ );
+    }
+    else
+    {
+        buildAnimal( mb, spec, AnimalDetailE::NEAR );
+        const Vector3 e = mb.extent();
+        out.m_width = std::max( 0.2f, e.x );
+        out.m_length = std::max( 0.4f, e.z * 1.4f );
+    }
+    out.m_mesh = mb.upload();
+    return m_roamMeshes.emplace( key, out ).first->second;
 }
 
 const Mesh &Renderer::machineMesh( const WorkJob &job, int paint, bool far )
@@ -1261,6 +1288,43 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             }
             setF( s, "pedStride", 0.0f );
         }
+    }
+    if ( in.m_roamers )
+    {
+        // The parks' animals: standing or grazing as one, on the move in two halves whose legs swing as a dog's do.
+        setF( s, "objectShade", 1.0f );
+        for ( const RoamGroup &g : in.m_roamers->m_groups )
+            for ( const Roamer &a : g.m_animals )
+            {
+                const double dist = a.m_s - playerS;
+                if ( dist > 650.0 || dist < -static_cast<double>( in.m_behind ) ) continue;
+                Pose p = roadPose( track, a.m_s, a.m_x, a.m_yaw );
+                p.m_pos.m_x += static_cast<double>( p.m_up.x * a.m_lift );
+                p.m_pos.m_y += static_cast<double>( p.m_up.y * a.m_lift );
+                p.m_pos.m_z += static_cast<double>( p.m_up.z * a.m_lift );
+                const float   k = a.m_scale;
+                const Vector3 left = Vector3Scale( p.m_left, k ), up = Vector3Scale( p.m_up, k ),
+                              ahead = Vector3Scale( p.m_forward, k );
+                const bool      walking = a.m_speed > 0.05f;
+                const RoamMesh &whole = roamMesh( g.m_species, !walking && g.m_gait == GaitE::GRAZE ? 3 : 0 );
+                shadows.push_back( { p, whole.m_width * k, whole.m_length * k } );
+                if ( !walking )
+                {
+                    DrawMesh( whole.m_mesh, m_material, basisMatrix( left, up, ahead, relativeTo( p.m_pos, origin ) ) );
+                    continue;
+                }
+                setF( s, "pedStride", a.m_stride );
+                for ( int part = 1; part <= 2; ++part )
+                {
+                    const RoamMesh &half = roamMesh( g.m_species, part );
+                    const float     z = half.m_legZ * k;
+                    const Vec3d     at{ p.m_pos.m_x + static_cast<double>( p.m_forward.x * z ),
+                                        p.m_pos.m_y + static_cast<double>( p.m_forward.y * z ),
+                                        p.m_pos.m_z + static_cast<double>( p.m_forward.z * z ) };
+                    DrawMesh( half.m_mesh, m_material, basisMatrix( left, up, ahead, relativeTo( at, origin ) ) );
+                }
+                setF( s, "pedStride", 0.0f );
+            }
     }
     if ( in.m_fieldWork )
     {

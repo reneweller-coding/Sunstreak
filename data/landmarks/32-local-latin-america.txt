@@ -69,7 +69,7 @@ shape MEZCAL_PALENQUE
     quad -3 2.6 -3 -3 2.6 3 1 2.3 3 1 2.3 -3 8A7A48
 
 shape ORGAN_PIPE_CACTUS
-    home region:MEXICO/SONORA, region:MEXICO/BAJA CALIFORNIA, region:MEXICO/BAJA CALIFORNIA SUR, region:MEXICO/PUEBLA, region:MEXICO/OAXACA, region:USA/ARIZONA | 0.006 6 60 | country free
+    home region:MEXICO/SONORA, region:MEXICO/BAJA CALIFORNIA, region:MEXICO/BAJA CALIFORNIA SUR, region:MEXICO/PUEBLA, region:MEXICO/OAXACA, region:USA/ARIZONA | 0.006 6 60 | country free park
     # An organ pipe cactus: a cluster of tall ribbed green columns rising from one short trunk.
     tube 0 0 0 0 0.6 0 0.3 8 4A7A3A
     tube 0 0.5 0 0 5 0 0.18 8 4A7A3A
@@ -251,7 +251,7 @@ shape ESTANCIA_HOUSE
     blob -9 12 4 2.5 3 2.5 6A8A6A 0.3
 
 shape CAPYBARA_FAMILY
-    home BRAZIL, ARGENTINA, URUGUAY, PARAGUAY, VENEZUELA, COLOMBIA, BOLIVIA | 0.006 4 40 | country free
+    home BRAZIL, ARGENTINA, URUGUAY, PARAGUAY, VENEZUELA, COLOMBIA, BOLIVIA | 0.006 4 40 | country free park
     # Capybaras by a pond: big barrel-shaped rodents with blunt heads, a few young ones among the grown.
     box 0 0.02 2 1.5 0.02 2 4A6A5A water
     animal capybara 0 0 0 90 stand scale 1.3 coat 8A6A48
@@ -260,7 +260,7 @@ shape CAPYBARA_FAMILY
     animal capybara 0.4 0 1.4 90 lie scale 0.55 coat 8A6A48
 
 shape MACAWS_TREE
-    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/MATO GROSSO, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BOLIVIA, COSTA RICA | 0.004 6 50 | country free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/MATO GROSSO, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BOLIVIA, COSTA RICA | 0.004 6 50 | country free park
     # A dead tree full of macaws: scarlet, blue and yellow parrots perched on its bare branches.
     tube 0 0 0 0 6 0 0.3 6 9A8A70
     tube 0 4 0 1.8 6 0 0.12 4 9A8A70
@@ -299,7 +299,7 @@ shape MINAS_BAROQUE_CHURCH
     blob 3.55 6 0 0.02 0.6 0.6 8A8070
 
 shape JABIRU_STORKS
-    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, country:PARAGUAY, BOLIVIA, region:ARGENTINA/CORRIENTES, region:ARGENTINA/CHACO | 0.004 6 50 | country free
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, country:PARAGUAY, BOLIVIA, region:ARGENTINA/CORRIENTES, region:ARGENTINA/CHACO | 0.004 6 50 | country free park
     # Jabiru storks on their huge nest in a lone tree of the Pantanal: white bodies, black bare heads, red throats.
     tube 0 0 0 0 5 0 0.25 6 6A5A48
     blob 0 6 0 1.6 0.8 1.6 4A7A2E 0.4
@@ -355,13 +355,13 @@ shape PATAGONIAN_TIN_HOUSE
     blob -5 4 -4 0.6 4 0.6 4A7A3A 0.2
 
 shape GUANACOS
-    home region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/CHUBUT, region:ARGENTINA/NEUQUEN, region:ARGENTINA/RIO NEGRO, region:ARGENTINA/MENDOZA, region:ARGENTINA/TIERRA DEL FUEGO, region:ARGENTINA/LA PAMPA, region:CHILE/MAGALLANES, region:CHILE/AYSEN, region:PERU/AREQUIPA | 0.006 10 80 | country free
+    home region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/CHUBUT, region:ARGENTINA/NEUQUEN, region:ARGENTINA/RIO NEGRO, region:ARGENTINA/MENDOZA, region:ARGENTINA/TIERRA DEL FUEGO, region:ARGENTINA/LA PAMPA, region:CHILE/MAGALLANES, region:CHILE/AYSEN, region:PERU/AREQUIPA | 0.006 10 80 | country free park
     # Guanacos on the steppe: tawny wild camels with white bellies and long necks, watching the road.
     animal guanaco 0 0 0 90 stand scale 1.3 coat C8884A
     animal guanaco 2.5 0.78 2 90 graze scale 1.27 coat C8884A
 
 shape RHEA_BIRDS
-    home ARGENTINA, URUGUAY, region:BRAZIL/RIO GRANDE DO SUL, country:PARAGUAY, BOLIVIA, region:CHILE/MAGALLANES | 0.005 8 70 | country free
+    home ARGENTINA, URUGUAY, region:BRAZIL/RIO GRANDE DO SUL, country:PARAGUAY, BOLIVIA, region:CHILE/MAGALLANES | 0.005 8 70 | country free park
     # Rheas running over the pampa: big grey-brown flightless birds with long necks and legs.
     animal rhea 0 0 0 90 run scale 1.22 coat 8A8070
     animal rhea 2 0 -1.5 90 graze scale 1.2 coat 7A7060
@@ -439,7 +439,7 @@ shape COPPER_HAUL_TRUCK
     box 0 2.2 3.8 2.8 0.6 0.8 3A3A3A
 
 shape MONKEY_PUZZLE_TREE
-    home region:CHILE/LOS LAGOS, region:CHILE/AYSEN, region:ARGENTINA/NEUQUEN, region:ARGENTINA/RIO NEGRO | 0.006 10 80 | country free
+    home region:CHILE/LOS LAGOS, region:CHILE/AYSEN, region:ARGENTINA/NEUQUEN, region:ARGENTINA/RIO NEGRO | 0.006 10 80 | country free park
     # An araucaria: a tall straight trunk, its branches in tiers like an umbrella of spiky ropes at the top.
     tube 0 0 0 0 12 0 0.4 8 7A6A58
     ring 8 0
@@ -612,7 +612,7 @@ shape OXCART_PAINTED
     tube 0 1.0 1.2 0 1.0 3 0.06 4 C82A2A
 
 shape SLOTH_TREE
-    home COSTA RICA, PANAMA, NICARAGUA, HONDURAS, COLOMBIA, VENEZUELA, region:BRAZIL/AMAZONAS | 0.004 4 40 | country free
+    home COSTA RICA, PANAMA, NICARAGUA, HONDURAS, COLOMBIA, VENEZUELA, region:BRAZIL/AMAZONAS | 0.004 4 40 | country free park
     # A sloth hanging from a branch of a cecropia tree over the road, slow and shaggy.
     tube 0 0 0 0 6 0 0.25 6 B8B0A0
     tube 0 4.5 0 1.8 5.6 0 0.1 4 B8B0A0

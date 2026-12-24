@@ -162,6 +162,7 @@ DrivePlace drivePlace( const BiomeDef &place, BiomeE id, bool wide )
     out.m_is.m_key = static_cast<int>( id );
     if ( !place.m_country ) out.m_is.m_fleet = -1;
     out.m_town = wide || builtUp( place );
+    out.m_park = place.m_park != ParkE::NONE;
     return out;
 }
 
@@ -968,10 +969,16 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     {
         std::vector<int> fauna;
         if ( spawnPlace.m_lanes <= 2 && spawnPlace.m_country )
+        {
             for ( const PropRule &r : spawnPlace.m_props )
                 for ( size_t i = 0; i < models.m_traffic.size(); ++i )
                     if ( r.m_kind != PropKindE::LANDMARK && models.m_traffic[i].m_animal == r.m_kind )
                         fauna.push_back( static_cast<int>( i ) );
+            // A park's roaming animals cross as well.
+            for ( const RoamRule &r : spawnPlace.m_roam )
+                if ( const auto found = models.m_roamModel.find( r.m_species ); found != models.m_roamModel.end() )
+                    fauna.push_back( found->second );
+        }
         const Segment &seg = track.segment( static_cast<long>( m_animalS / SegmentLength ) );
         if ( !fauna.empty() && !( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) && m_animalS > StartLine + 300.0 )
         {
@@ -980,8 +987,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             const PropKindE     kind = vm.m_animal;
             const bool  herd = kind == PropKindE::SHEEP || kind == PropKindE::COW || kind == PropKindE::ZEBRA ||
                                kind == PropKindE::CAMEL || kind == PropKindE::BISON || kind == PropKindE::REINDEER ||
-                               kind == PropKindE::YAK || kind == PropKindE::LLAMA;
-            const float pace = kind == PropKindE::KANGAROO                               ? 7.0f
+                               kind == PropKindE::YAK || kind == PropKindE::LLAMA || kind == PropKindE::LANDMARK;
+            const float pace = kind == PropKindE::LANDMARK                               ? vm.m_pace
+                               : kind == PropKindE::KANGAROO                             ? 7.0f
                                : kind == PropKindE::ZEBRA                                ? 3.0f
                                : kind == PropKindE::HORSE                                ? 2.5f
                                : kind == PropKindE::MOOSE || kind == PropKindE::REINDEER ? 2.0f
@@ -1110,7 +1118,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     };
     auto vehicle = [&]( Rng &rng, bool city, int &swarm, bool flocks ) -> int
     {
-        if ( here )
+        const bool park = spawnPlace.m_park != ParkE::NONE;
+        if ( here && !park )
         {
             const int riders = twoSpawn( *here, drivePlace( spawnPlace, spawnId, city ).m_town, m_wintry,
                                          flocks && ( styles & StyleScooters ), rng );
@@ -1131,7 +1140,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 continue;
             if ( vm.m_fleets == 0 )
                 ( vm.m_truck ? trucks : cars ).push_back( static_cast<int>( i ) );
-            else if ( ( vm.m_fleets & fleetBit ) && spawnPlace.m_country &&
+            else if ( !park && ( vm.m_fleets & fleetBit ) && spawnPlace.m_country &&
                       ( vm.m_where == 0 || ( vm.m_where == 1 ) == city ) )
             {
                 local.push_back( static_cast<int>( i ) );
@@ -1148,7 +1157,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                                       ? everydayMix( everyday, spawnPlace.m_country,
                                                      countryInfo( spawnPlace.m_country ).m_fleet )
                                       : nullptr;
-        const bool truck = rng.chance( mix ? mix->m_trucks * 0.01f : 0.14f );
+        // (Few lorries on a park's roads.)
+        const bool truck = rng.chance( ( mix ? mix->m_trucks * 0.01f : 0.14f ) * ( park ? 0.2f : 1.0f ) );
         int        model = !local.empty() && rng.chance( mix ? mix->m_local * 0.01f : 0.38f ) ? pick( local )
                            : truck                                                          ? pick( trucks )
                                                                                              : pick( cars );
@@ -1164,7 +1174,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 model = own;
         // The country's way of driving: tractors on its country roads, road trains in the outback.
         // Which tractor: the one answer the fields ask too (Tractors.h).
-        if ( spawnPlace.m_country && !city && rng.chance( ( styles & StyleTractors ) ? 0.14f : 0.04f ) )
+        if ( spawnPlace.m_country && !city && !park && rng.chance( ( styles & StyleTractors ) ? 0.14f : 0.04f ) )
         {
             const bool        old = rng.chance( 0.35f ), loaded = m_harvest && rng.chance( 0.4f );
             const TractorPick want = tractorFor( spawnPlace.m_is, old, static_cast<uint64_t>( rng.rangeInt( 0, 1 << 20 ) ) );
@@ -1178,7 +1188,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 if ( vm.m_harvest == loaded ) break;
             }
         }
-        if ( ( styles & StyleRoadTrains ) && !city && roadTrain >= 0 && rng.chance( 0.2f ) ) model = roadTrain;
+        if ( ( styles & StyleRoadTrains ) && !city && !park && roadTrain >= 0 && rng.chance( 0.2f ) ) model = roadTrain;
         // The vehicles the country is known for (the data shapes that drive) take their share.
         if ( spawnPlace.m_country && !models.m_signatureModel.empty() )
         {
@@ -1261,7 +1271,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     m_kerbS = std::max( m_kerbS, player.m_s + 220.0 );
     while ( m_density > 0.0f && m_kerbS < player.m_s + 1040.0 )
     {
-        if ( !here || m_wintry || here->m_two <= KerbRidersFrom )
+        if ( !here || m_wintry || here->m_two <= KerbRidersFrom || spawnPlace.m_park != ParkE::NONE )
         {
             m_kerbS = player.m_s + 1040.0;
             break;

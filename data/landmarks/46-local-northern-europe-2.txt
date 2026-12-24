@@ -50,7 +50,7 @@ shape HIGHLAND_BOTHY
     box 4 0.02 0 0.8 0.02 6 4A6A7A water
 
 shape RED_DEER_STAGS
-    home SCOTLAND, region:ENGLAND/NORTH WEST, country:IRELAND, GERMANY, POLAND, HUNGARY, CZECHIA, AUSTRIA, NORWAY, DENMARK | 0.004 8 60 | country free
+    home SCOTLAND, region:ENGLAND/NORTH WEST, country:IRELAND, GERMANY, POLAND, HUNGARY, CZECHIA, AUSTRIA, NORWAY, DENMARK | 0.004 8 60 | country free park
     # Red deer stags on the hillside: big russet deer with shaggy necks and wide branching antlers, one raising its head to roar.
     animal stag 0 0 0 90 stand scale 1.15 coat 8A4A2A
     animal deer 1.6 0 2 90 graze scale 1.3 coat 8A4A2A

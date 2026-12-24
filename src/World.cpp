@@ -21,6 +21,7 @@
 #include "Waterfront.h"
 #include "StreetBake.h"
 #include "Trees.h"
+#include "VectorFont.h"
 #include "Streetscape.h"
 
 #include "Festival.h"
@@ -29,6 +30,7 @@
 #include "Everyday.h"
 #include "Life.h"
 #include "Local.h"
+#include "Park.h"
 #include "Pedestrians.h"
 #include "Verge.h"
 #include "Flora.h"
@@ -581,6 +583,79 @@ void obox( MeshBuilder &m, Vector3 c, Vector3 right, Vector3 forward, float hx, 
     m.quad( v[1], v[5], v[6], v[2], scaleColor( col, 0.9f ) );
     m.quad( v[3], v[2], v[6], v[7], scaleColor( col, 1.05f ) );
     m.quad( v[4], v[5], v[1], v[0], scaleColor( col, 0.7f ) );
+}
+
+/** @brief How a national park's gate is built. */
+struct ParkStyle
+{
+    const char *m_pillar;   ///< the shape of its two pillars (data/landmarks/99z-park.txt)
+    const char *m_kiosk;    ///< and of the kiosk beside them
+    const char *m_ranger;   ///< the ranger before it
+    Color       m_beam;     ///< the beam over the road
+    Color       m_roof;     ///< a little roof on the beam (alpha 0: none)
+};
+
+/**
+ * @brief The gate of a region: log beams in North America, thatch and stone in Africa, timber in Asia and Oceania,
+ *        stone pillars in Europe, plain painted boards elsewhere.
+ * @param[in] fleet  the country's region
+ * @return the style
+ */
+ParkStyle parkStyle( FleetE fleet )
+{
+    switch ( fleet )
+    {
+    case FleetE::NORTH_AMERICA:
+        return { "PARK_PILLAR_LOG", "PARK_KIOSK_LOG", "PARK_RANGER_B", { 112, 76, 46, 255 }, { 0, 0, 0, 0 } };
+    case FleetE::AFRICA:
+        return { "PARK_PILLAR_THATCH", "PARK_KIOSK_THATCH", "PARK_RANGER_A", { 104, 72, 44, 255 }, { 196, 164, 92, 255 } };
+    case FleetE::SOUTH_ASIA:
+        return { "PARK_PILLAR_TIMBER", "PARK_KIOSK_TIMBER", "PARK_RANGER_B", { 130, 84, 48, 255 }, { 120, 60, 40, 255 } };
+    case FleetE::SOUTHEAST_ASIA:
+    case FleetE::EAST_ASIA:
+    case FleetE::OCEANIA:
+        return { "PARK_PILLAR_TIMBER", "PARK_KIOSK_TIMBER", "PARK_RANGER_C", { 130, 84, 48, 255 }, { 70, 90, 62, 255 } };
+    case FleetE::EUROPE:
+    case FleetE::BRITISH:
+    case FleetE::EASTERN:
+        return { "PARK_PILLAR_STONE", "PARK_KIOSK_STONE", "PARK_RANGER_C", { 150, 144, 132, 255 }, { 0, 0, 0, 0 } };
+    default:
+        return { "PARK_PILLAR_BOARD", "PARK_KIOSK_BOARD", "PARK_RANGER_B", { 74, 96, 62, 255 }, { 0, 0, 0, 0 } };
+    }
+}
+
+/**
+ * @brief The beam of a park's gate over the road, its boards with the place's name hanging from it, in the frame of a
+ *        sign: read by the driver, whose left is +x.
+ * @param[out] out    where the triangles go
+ * @param[in]  here   the place
+ * @param[in]  style  the gate
+ * @param[in]  span   half the distance between the pillars
+ */
+void buildParkGate( MeshBuilder &out, const BiomeDef &here, const ParkStyle &style, float span )
+{
+    out.box( Vector3{ 0.0f, 8.75f, 0.0f }, Vector3{ span + 0.7f, 0.25f, 0.25f }, style.m_beam );
+    // The name as large as the gate allows, the kind of park under it.
+    auto fitted = [&]( const char *text, float cap )
+    {
+        std::vector<std::pair<Vector2, Vector2>> lines;
+        const float                              w = textStrokes( text, lines );
+        return std::min( cap, ( span * 2.0f - 2.0f ) / ( w + 1.8f ) );
+    };
+    const float cap = fitted( here.m_name, 0.62f );
+    buildPlaceSign( out, here.m_name, 5, cap, here.m_parkName ? 7.15f : 6.7f, false );
+    if ( here.m_parkName ) buildPlaceSign( out, here.m_parkName, 5, fitted( here.m_parkName, 0.4f ), 6.2f, false );
+    for ( float x : { -1.2f, 1.2f } )
+        out.box( Vector3{ x, 7.6f, 0.06f }, Vector3{ 0.04f, 1.0f, 0.03f }, Color{ 60, 46, 34, 255 } );
+    if ( style.m_roof.a == 0 ) return;
+    const float s = span + 1.1f;
+    for ( float z : { -0.9f, 0.9f } )
+    {
+        const float   a = z < 0.0f ? s : -s;
+        const Vector3 q0{ a, 9.0f, z }, q1{ -a, 9.0f, z }, q2{ -a, 9.85f, 0.0f }, q3{ a, 9.85f, 0.0f };
+        out.quad( q0, q1, q2, q3, style.m_roof );
+        out.quad( q3, q2, q1, q0, scaleColor( style.m_roof, 0.6f ) );
+    }
 }
 
 /** @brief Where the seller of a stand shape stands, in the shape's own frame. */
@@ -1377,9 +1452,21 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     {
         const Segment &s = track.segment( jj );
         if ( s.m_flags & SEG_FORK ) return nullptr;
+        // (A national park does not dress up for feasts.)
+        if ( biomeDef( track.stageBiome( s.m_stage ) ).m_park != ParkE::NONE ) return nullptr;
         const int f = festivalAt( static_cast<BiomeE>( s.m_blend < 0.5f ? s.m_biome : s.m_biomeTo ),
                                   m_seasons.dateAt( static_cast<double>( jj ) * SegmentLength ) );
         return f < 0 ? nullptr : &festivals()[static_cast<size_t>( f )];
+    };
+    // The segment of the park's gate near a segment (-1: none, or the gate is far behind), asked once a stage.
+    std::unordered_map<int, long> gates;
+    auto                          gateOf = [&]( long jj ) -> long
+    {
+        const int stage = track.stageAt( static_cast<double>( jj ) * SegmentLength );
+        if ( jj - track.stageSegment( stage ) >= ParkGateAt + 220 ) return -1;
+        const auto it = gates.find( stage );
+        if ( it != gates.end() ) return it->second;
+        return gates.emplace( stage, parkGate( track, stage ) ).first->second;
     };
     // A town's large piece: every 1.2 km, away from the stage's signs; on one side of the road or the other.
     auto centreAt = [&]( long jj, float side )
@@ -1696,7 +1783,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const float     fs = static_cast<float>( side );
         const BiomeDef *rule = nullptr;
         p.m_ctx = lifeContext( j, fs, rule );
-        if ( !rule->m_country || rule->m_underwater ) return p;
+        // (No village life and no work on the fields in a national park.)
+        if ( !rule->m_country || rule->m_underwater || rule->m_park != ParkE::NONE ) return p;
         // The road there: nothing on a bridge, in a tunnel or a gallery, at a fork, a crossing, a runway, a rail, a
         // checkpoint, or where the land beyond belongs to the next leg of a pass.
         for ( long q = j - 4; q <= j + 4; ++q )
@@ -2898,7 +2986,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         // Christmas trees beside it. Not at a fork, from the first of its signs on (most stages end in one: not along
         // the whole stage).
         const bool forkNear = fork.m_exists && u > -800.0 && u < ForkMedian + ForkPeel;
-        const int  fest = tunnel || bridge || forkNear || xc.m_type != CrossingE::NONE
+        const int  fest = tunnel || bridge || forkNear || xc.m_type != CrossingE::NONE ||
+                                  biomeDef( track.stageBiome( seg.m_stage ) ).m_park != ParkE::NONE
                              ? -1
                              : festivalAt( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ),
                                            m_seasons.dateAt( sj ) );
@@ -3047,6 +3136,100 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
         }
 
+        // A national park (Park.h): its gate where the stage begins, a lay-by with a view now and then.
+        const long gateAt = gateOf( j );
+        ParkView   view;
+        const bool viewHere = parkViewAt( track, j, view );
+        if ( j == gateAt || viewHere )
+        {
+            const BiomeDef &park = biomeDef( track.stageBiome( seg.m_stage ) );
+            const ParkStyle style = parkStyle( countryInfo( park.m_country ).m_fleet );
+            auto            stand = [&]( const char *name, long jj, float t, float l, float yaw, const Color *keys )
+            {
+                const int variant = models.shapeVariant( name );
+                if ( variant < 0 ) return;
+                props.append( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( variant ) ),
+                              onGround( jj, t, l, 0.0f, 0.0f ), yaw, 1.0f, 1.0f, keys );
+            };
+            // (A shape's +x faces the road.)
+            auto facing = [&]( long jj, float s )
+            { return landRow( jj ).m_cross.m_heading + ( s < 0.0f ? Tau * 0.5f : 0.0f ); };
+            if ( j == gateAt )
+            {
+                const float span = A.m_edge + 1.9f;
+                for ( float s : { -1.0f, 1.0f } )
+                {
+                    stand( style.m_pillar, j, 0.0f, s * span, facing( j, s ), nullptr );
+                    c.m_colliders.push_back( { static_cast<double>( j ) * SegmentLength, s * span, 0.8f } );
+                }
+                MeshBuilder gate;
+                buildParkGate( gate, park, style, span );
+                props.appendBasis( gate, Vector3Negate( A.m_right ), Vector3{ 0, 1, 0 }, A.m_forward, at( A, 0.0f, 0.0f ) );
+                // The kiosk and the ranger, on the driver's side just before.
+                const float s = countryInfo( park.m_country ).m_left ? -1.0f : 1.0f;
+                const float kiosk = s * ( A.m_edge + 6.0f );
+                stand( style.m_kiosk, j - 2, 0.0f, kiosk, facing( j - 2, s ), nullptr );
+                stand( style.m_ranger, j - 3, 0.3f, s * ( A.m_edge + 3.4f ), facing( j - 3, s ), nullptr );
+                c.m_colliders.push_back( { static_cast<double>( j - 2 ) * SegmentLength, kiosk, 1.8f } );
+            }
+            if ( viewHere )
+            {
+                const float s = static_cast<float>( view.m_side );
+                const long  k = j - view.m_from;
+                const float edge = A.m_hw + RumbleWidth + ShoulderWidth, edgeB = B.m_hw + RumbleWidth + ShoulderWidth;
+                // The paved bay beyond the shoulder, narrowing at its ends.
+                auto depth = [&]( long b )
+                { return ( b <= 0 || b >= ParkViewSegs ? 0.15f : b == 1 || b == ParkViewSegs - 1 ? 0.8f : 1.0f ) * ( ParkViewDepth + 1.0f ); };
+                for ( int strip = 0; strip < 4; ++strip )
+                {
+                    const float   u0 = static_cast<float>( strip ) * 0.25f, u1 = u0 + 0.25f;
+                    const float   a0 = s * ( edge + depth( k ) * u0 ), a1 = s * ( edge + depth( k ) * u1 ),
+                                  b0 = s * ( edgeB + depth( k + 1 ) * u0 ), b1 = s * ( edgeB + depth( k + 1 ) * u1 );
+                    const Vector3 n0 = onGround( j, 0.0f, a0, 0.0f, 0.08f ), n1 = onGround( j, 0.0f, a1, 0.0f, 0.08f ),
+                                  m0 = onGround( j, 1.0f, b0, 0.0f, 0.08f ), m1 = onGround( j, 1.0f, b1, 0.0f, 0.08f );
+                    const Color   gravel = scaleColor( Color{ 172, 158, 134, 255 }, k % 2 ? 1.0f : 0.96f );
+                    if ( s > 0.0f )
+                        props.quad( n0, n1, m1, m0, gravel );
+                    else
+                        props.quad( n1, n0, m0, m1, gravel );
+                }
+                if ( k == ParkViewSegs / 2 )
+                {
+                    const long  from = view.m_from;
+                    const float yaw = facing( j, s );
+                    static const char *const furniture[3] = { "PARK_VIEW_RAIL", "PARK_VIEW_WALL", "PARK_VIEW_SCOPE" };
+                    stand( furniture[view.m_hash % 3], j, 0.0f, s * ( edge + 10.5f ), yaw, nullptr );
+                    stand( "PARK_VISITORS", from + 1, 0.0f, s * ( edge + 10.5f ), yaw, nullptr );
+                    // One to three visitors' cars, noses to the view.
+                    static const char *const africa[3] = { "PARK_VAN", "PARK_PICKUP", "DRIVE_SAFARI" };
+                    static const char *const other[4] = { "PARK_ESTATE", "PARK_CAMPER", "PARK_PICKUP", "PARK_ESTATE" };
+                    static const Color       paints[6] = { { 232, 232, 226, 255 }, { 176, 44, 36, 255 }, { 48, 92, 150, 255 },
+                                                           { 150, 154, 158, 255 }, { 60, 110, 80, 255 }, { 206, 178, 120, 255 } };
+                    const bool  safari = countryInfo( park.m_country ).m_fleet == FleetE::AFRICA;
+                    const int   cars = 1 + static_cast<int>( ( view.m_hash >> 12 ) % 3 );
+                    for ( int q = 0; q < cars; ++q )
+                    {
+                        const uint64_t h = hash64( view.m_hash + 31 * static_cast<uint64_t>( q ) );
+                        const Color    keys[3] = { paints[h % 6], paints[0], Color{ 255, 226, 160, 255 } };
+                        const long     jj = from + 3 + q;
+                        const float    l = s * ( edge + 7.6f );
+                        stand( safari ? africa[( h >> 8 ) % 3] : other[( h >> 8 ) % 4], jj, 0.3f, l,
+                               landRow( jj ).m_cross.m_heading + s * Tau * 0.25f, keys );
+                        c.m_colliders.push_back( { ( static_cast<double>( jj ) + 0.3 ) * SegmentLength, l, 1.6f } );
+                    }
+                }
+            }
+        }
+        // Whether the gate or a lay-by keeps this side of the segment free of what is scattered.
+        auto parkClear = [&]( float s, float dist )
+        {
+            if ( gateAt >= 0 && std::abs( j - gateAt ) <= 4 && dist < 14.0f ) return true;
+            ParkView near;
+            for ( long d : { -3L, 0L, 3L } )
+                if ( parkViewAt( track, j + d, near ) && static_cast<float>( near.m_side ) == s && dist < 30.0f ) return true;
+            return false;
+        };
+
         // Furniture and props, per side.
         for ( float side : { -1.0f, 1.0f } )
         {
@@ -3062,7 +3245,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 w.m_seg = j;
                 w.m_side = side < 0.0f ? -1 : 1;
                 const float paveW = landRow( j ).m_pave[si];
-                if ( paveW > 0.0f )
+                // (Nobody strolls or cycles along the road of a national park.)
+                if ( paveW > 0.0f && rule.m_park == ParkE::NONE )
                 {
                     // On a waterfront the walk keeps to the road's side of the benches and trees.
                     const float walk = landRow( j ).m_frontSeg[si] ? std::max( 1.5f, paveW - 2.6f ) : paveW;
@@ -3076,7 +3260,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     w.m_busy = static_cast<uint8_t>( clampf( rule.m_traffic / 1.6f, 0.0f, 1.0f ) * 255.0f );
                     c.m_walkways.push_back( w );
                 }
-                else if ( rule.m_country && !railed && !tunnel && !bridge && seg.m_gallery == 0 &&
+                else if ( rule.m_country && rule.m_park == ParkE::NONE && !railed && !tunnel && !bridge && seg.m_gallery == 0 &&
                           !( seg.m_flags & SEG_FORK ) && seg.m_lanes <= 3 && seg.m_runway == 0.0f &&
                           ( side < 0.0f ? seg.m_reachL : seg.m_reachR ) <= 0.0f &&
                           ( side < 0.0f ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight ) < 0.5f &&
@@ -3210,7 +3394,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
             }
             // The poles of the overhead lines beside the country road (data/roadside.txt), every 60 m on the right.
-            if ( rule.m_poleKind > 0 && side > 0 && !tunnel && !bridge && !forkClear &&
+            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && side > 0 && !tunnel && !bridge && !forkClear &&
                  j % std::max( 2L, static_cast<long>( 60.0f / SegmentLength + 0.5f ) ) == 0 )
             {
                 const float l = A.m_hw + RumbleWidth + 5.5f;
@@ -3219,7 +3403,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
             // The wires between the poles: from the insulators of this segment's end to the next one's, sagging between
             // two poles; a pair more on the pole where the data says the line carries six conductors or more.
-            if ( rule.m_poleKind > 0 && side > 0 && !tunnel && !bridge && !forkClear )
+            if ( rule.m_poleKind > 0 && rule.m_park == ParkE::NONE && side > 0 && !tunnel && !bridge && !forkClear )
             {
                 const long  span = std::max( 2L, static_cast<long>( 60.0f / SegmentLength + 0.5f ) );
                 const float u0 = static_cast<float>( j % span ) / static_cast<float>( span ),
@@ -3260,7 +3444,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // Scattered props; the buildings of a town or a city on plots in rows back from the road, in the country in a
             // village here and there.
             const Plots plots = plotsOf( rule, models );
-            const bool  built = plots.m_count > 0 && ( plots.m_city || inVillage( seed, j ) );
+            const bool  built = plots.m_count > 0 && rule.m_park == ParkE::NONE && ( plots.m_city || inVillage( seed, j ) );
             const long  plotSegs = std::max( 2L, std::lround( plots.m_along / SegmentLength ) ), plot = j / plotSegs;
             const bool  wet =
                 ( side < 0.0f ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight ) > 0.5f;   // no plots in the sea
@@ -3869,6 +4053,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                              f && !f->m_centre.m_shape.empty() && f->m_centre.m_shape != "ARCH" )
                             return;
                 if ( pr.m_seasons && !( pr.m_seasons & seasonBit( A.m_season ) ) ) return;   // a stand out of season
+                if ( pr.m_perStage == 0 && rule.m_park != ParkE::NONE && parkClear( side, dist ) ) return;
                 // A waterfront has its own things; only what floats far out still comes, and not into a canal.
                 if ( const FrontLook *front = landRow( j ).m_front[side < 0.0f ? 0 : 1];
                      front && ( !pr.m_onWater || front->m_canal > 0.0f ) )
@@ -5120,7 +5305,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const LandRow &ra = landRow( j );
                 const float  fsd = side;
                 const bool   reserved = !lifePlans.empty();
-                auto         reservedAt = [&]( float along, float dist ) { return reserved && lifeReserved( si == 0 ? -1 : 1, sj + static_cast<double>( along ), dist ); };
+                auto         reservedAt = [&]( float along, float dist )
+                {
+                    ParkView bay;   // nothing grows on a park's lay-by
+                    if ( dist < ParkViewDepth + 3.0f && parkViewAt( track, j, bay ) && static_cast<float>( bay.m_side ) == side )
+                        return true;
+                    return reserved && lifeReserved( si == 0 ? -1 : 1, sj + static_cast<double>( along ), dist );
+                };
                 const float alt = static_cast<float>( c.m_origin.m_y ) + groundY( j, 0.5f, fsd * ( A.m_edge + 4.0f ) );
                 const bool  bare = ( ra.m_treeLine < 1e8f && alt > ra.m_treeLine + 100.0f ) ||
                                   ( ra.m_snowLine < 1e8f && alt > ra.m_snowLine - 150.0f );

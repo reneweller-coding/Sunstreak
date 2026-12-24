@@ -427,7 +427,7 @@ shape DOURO_QUINTA
     box -10.95 7 0 0.02 0.45 4 2A2A2A
 
 shape CORK_OAK
-    home PORTUGAL, region:SPAIN/EXTREMADURA, region:SPAIN/ANDALUSIA | 0.004 8 70 | country free
+    home PORTUGAL, region:SPAIN/EXTREMADURA, region:SPAIN/ANDALUSIA | 0.004 8 70 | country free park
     # A cork oak, its lower trunk stripped to the red wood, the year of the harvest painted in white.
     tube 0 0 0 0 2.5 0 0.4 6 A8442A
     tube 0 2.5 0 0.6 3.6 0.3 0.3 5 6A5A48

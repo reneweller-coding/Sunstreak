@@ -68,7 +68,7 @@ shape NENETS_CHUM
     blob 5 0.7 -1.6 0.4 0.3 0.6 6A5A48 0.5
 
 shape BROWN_BEAR
-    home region:RUSSIA/FAR EAST, region:RUSSIA/SIBERIA, region:RUSSIA/NORTHWEST RUSSIA, region:RUSSIA/URALS, region:USA/ALASKA, region:USA/MONTANA, region:USA/WYOMING, region:CANADA/BRITISH COLUMBIA, region:CANADA/ALBERTA, region:CANADA/YUKON, country:ROMANIA, SLOVAKIA, FINLAND, SWEDEN, NORWAY, region:JAPAN/HOKKAIDO, country:SLOVENIA | 0.003 8 50 | country free away
+    home region:RUSSIA/FAR EAST, region:RUSSIA/SIBERIA, region:RUSSIA/NORTHWEST RUSSIA, region:RUSSIA/URALS, region:USA/ALASKA, region:USA/MONTANA, region:USA/WYOMING, region:CANADA/BRITISH COLUMBIA, region:CANADA/ALBERTA, region:CANADA/YUKON, country:ROMANIA, SLOVAKIA, FINLAND, SWEDEN, NORWAY, region:JAPAN/HOKKAIDO, country:SLOVENIA | 0.003 8 50 | country free away park
     # A brown bear at the river's edge: huge and humped at the shoulder, shaggy brown, a salmon in its jaws.
     box 2 0.02 0 2 0.02 4 4A5A5A water
     animal bear 0 0 0 90 stand scale 1.3 coat 6A4A2A
@@ -188,7 +188,7 @@ shape STRANDED_SHIPS
     tube -6 2.4 8 -6 6 8 0.1 4 5A3A22
 
 shape MUD_VOLCANOES
-    home AZERBAIJAN, ROMANIA, region:RUSSIA/SOUTHERN RUSSIA, country:TURKMENISTAN | 0.004 8 60 | country free
+    home AZERBAIJAN, ROMANIA, region:RUSSIA/SOUTHERN RUSSIA, country:TURKMENISTAN | 0.004 8 60 | country free park
     # Mud volcanoes: little grey cones on the bare plain, each with a bubbling crater and a tongue of fresh mud running down.
     cyl 0 0 0 2.4 0.4 1.6 12 8A8478
     blob 0 1.6 0 0.4 0.1 0.4 5A5650
@@ -199,13 +199,13 @@ shape MUD_VOLCANOES
     blob 0 0.02 0 4 0.02 5 9A9488
 
 shape SAIGA_ANTELOPES
-    home KAZAKHSTAN, region:RUSSIA/SOUTHERN RUSSIA, country:MONGOLIA, UZBEKISTAN | 0.006 8 60 | country free
+    home KAZAKHSTAN, region:RUSSIA/SOUTHERN RUSSIA, country:MONGOLIA, UZBEKISTAN | 0.006 8 60 | country free park
     # A herd of saiga crossing the steppe: sandy antelopes with strange swollen noses, the males with pale amber horns.
     repeat 4 1.0 0 1.3
     animal saiga -1.5 0 -2 90 walk scale 0.82 coat C8A878
 
 shape MARCO_POLO_SHEEP
-    home TAJIKISTAN, KYRGYZSTAN, AFGHANISTAN, region:CHINA/XINJIANG | 0.003 8 60 | country free
+    home TAJIKISTAN, KYRGYZSTAN, AFGHANISTAN, region:CHINA/XINJIANG | 0.003 8 60 | country free park
     # Wild argali rams on the high Pamir: grey-brown with white rumps, their horns curling out in huge open spirals.
     animal bighorn 0 0 0 90 stand scale 1.27 coat 9A8A70
 

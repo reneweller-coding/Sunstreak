@@ -2,6 +2,10 @@
 # (or a template) and change what differs; the fifth field of the header is its state.
 
 place CRATER_LAKE | CRATER LAKE | USA | ALPINE | OREGON
+park mountain
+parkname NATIONAL PARK
+roam deer 2 5 15 45 graze 3
+roam elk 3 6 18 60 walk 1
     sea 1 0 -60
     fresh
     silt 0

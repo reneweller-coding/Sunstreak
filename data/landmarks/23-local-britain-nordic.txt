@@ -471,7 +471,7 @@ shape ICELANDIC_HORSE
     box 0 1.55 0.75 0.06 0.3 0.3 E8D8B0
 
 shape STONE_CAIRN
-    home ICELAND, region:NORWAY/FINNMARK, region:NORWAY/SVALBARD, country:SCOTLAND | 0.004 6 60 | country free
+    home ICELAND, region:NORWAY/FINNMARK, region:NORWAY/SVALBARD, country:SCOTLAND | 0.004 6 60 | country free park
     # A cairn: a pile of grey stones raised by travellers to mark the way.
     blob 0 0.4 0 0.8 0.45 0.8 8A8680 0.5
     blob 0 1.0 0 0.6 0.35 0.6 7A7670 0.5

@@ -872,7 +872,14 @@ public:
         const Environment env = m_d.m_env;
         const ClimateE    climate = m_d.m_climate;
         const bool        town = m_d.m_town, noHomes = m_d.m_noHomes, nameAlone = m_d.m_nameAlone;
+        // Only its own steps make a place a park: a place "like" a park is none.
+        const ParkE                 park = m_d.m_park;
+        const char                 *parkName = m_d.m_parkName;
+        const std::vector<RoamRule> roam = m_d.m_roam;
         m_d = src;
+        m_d.m_park = park;
+        m_d.m_parkName = parkName;
+        m_d.m_roam = roam;
         m_d.m_town = town;   // only its own steps say so
         m_d.m_noHomes = noHomes;
         m_d.m_nameAlone = nameAlone;
@@ -920,6 +927,39 @@ public:
     W &noHomes()
     {
         m_d.m_noHomes = true;
+        return *this;
+    }
+
+    /**
+     * @brief Makes the place a national park.
+     * @param[in] kind  its kind
+     * @return this
+     */
+    W &park( ParkE kind )
+    {
+        m_d.m_park = kind;
+        return *this;
+    }
+
+    /**
+     * @brief Says what stands under the name on a park's gate.
+     * @param[in] text  e.g. "NATIONAL PARK"
+     * @return this
+     */
+    W &parkName( const char *text )
+    {
+        m_d.m_parkName = text;
+        return *this;
+    }
+
+    /**
+     * @brief Lets animals move about beside the road.
+     * @param[in] rule  which and how
+     * @return this
+     */
+    W &roam( const RoamRule &rule )
+    {
+        m_d.m_roam.push_back( rule );
         return *this;
     }
     /**

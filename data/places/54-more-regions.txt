@@ -483,6 +483,13 @@ place HARAR | HARAR | ETHIOPIA | GOLDEN | HARARI
     landmark HARAR_GATE 12 16
 
 place MAASAI_MARA | MAASAI MARA | KENYA | GOLDEN | NAROK
+park savanna
+parkname NATIONAL RESERVE
+roam wildebeest 8 16 15 60 walk 4
+roam zebra 4 10 15 60 graze 3
+roam impala 5 12 15 55 run 2
+roam giraffe 1 4 20 70 walk 2
+roam elephant 2 5 25 75 walk 2
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.1 0.88 12
@@ -492,7 +499,6 @@ place MAASAI_MARA | MAASAI MARA | KENYA | GOLDEN | NAROK
     p ZEBRA 0.02 20 150
     p GIRAFFE 0.008 20 150
     p ELEPHANT 0.006 30 150
-    p RONDAVEL 0.004 20 100
     c B8865A 6A5A40
     p BALLOON 0.003 80 300
 

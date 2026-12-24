@@ -11,7 +11,7 @@ shape SALT_CRUST_SHORE
     box -1 0.08 4 0.5 0.06 0.3 E8E0D0
 
 shape TRAVERTINE_CHIMNEYS
-    home DJIBOUTI, ETHIOPIA | 0.003 10 60 | arid
+    home DJIBOUTI, ETHIOPIA | 0.003 10 60 | arid park
     # Limestone chimneys on a dried lake bed: tall knobbly towers of pale travertine, wisps of steam rising from the tops of some.
     repeat 3 4 0 6
     tbox -8 0 -8 2 2 -8 9 -8 0.6 0.6 C8B8A0
@@ -50,7 +50,7 @@ shape PAINTED_SHOPFRONT
     box 0.01 0.6 -4 0.01 0.6 0.5 3A2A1E
 
 shape PHONOLITE_NEEDLE
-    home SAO TOME AND PRINCIPE | 0.002 60 200 | country free
+    home SAO TOME AND PRINCIPE | 0.002 60 200 | country free park
     # A volcanic needle rising out of the rainforest: a sheer grey plug of rock hundreds of metres high, cloud clinging to its top.
     blob 0 6 0 25 8 25 3A6A2A 0.4
     tbox 0 0 0 9 9 0 120 0 4 4 7A7A74
@@ -210,7 +210,7 @@ shape TIMBER_LOG_YARD
     box 3 1.6 5 1.1 1 1 C82A2A
 
 shape VERVET_MONKEYS
-    home SAINT KITTS AND NEVIS, BARBADOS, KENYA, TANZANIA, SOUTH AFRICA, UGANDA, ETHIOPIA, ZAMBIA, MALAWI | 0.003 0.5 10 | country free
+    home SAINT KITTS AND NEVIS, BARBADOS, KENYA, TANZANIA, SOUTH AFRICA, UGANDA, ETHIOPIA, ZAMBIA, MALAWI | 0.003 0.5 10 | country free park
     # Vervet monkeys on a stone wall by the road: grey-green monkeys with black faces and long tails, one with a stolen mango.
     box 0 0.4 0 0.25 0.4 3 9A9284
     repeat 4 0 0 1.4

@@ -491,6 +491,7 @@ shape DRIVE_SIDECAR
 shape DRIVE_SAFARI
     home KENYA, TANZANIA, BOTSWANA, ZAMBIA, ZIMBABWE, SOUTH AFRICA, NAMIBIA, UGANDA, RWANDA
     drives 7 country truck pace 0.8
+    drives 12 park truck pace 0.8
     # A safari truck: the open sides, the canvas roof, the guide at the wheel.
     vehicle
     bonnet 0 0.9 1.75 0.9 0.4 0.75 B8A878

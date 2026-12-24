@@ -139,7 +139,7 @@ shape CYPRUS_STONE_HOUSE
     windows 3.52 0.3 -5.5 0 1 4 3 0.3 2.4
 
 shape CAROB_TREE
-    home CYPRUS, GREECE, MALTA | 0.004 8 60 | country free
+    home CYPRUS, GREECE, MALTA | 0.004 8 60 | country free park
     # A carob tree: a short gnarled trunk, a dense evergreen dome, dark pods hanging.
     tube 0 0 0 0.3 1.6 0.2 0.35 6 5A4A3A
     blob 0.2 3 0.1 2.6 1.8 2.6 2E4A2A 0.3

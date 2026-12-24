@@ -23,9 +23,10 @@ enum class DriveWhereE : uint8_t
     ANYWHERE,   ///< in town and country
     CITY,       ///< only in towns and on wide roads
     COUNTRY,    ///< only out of town
+    PARK,       ///< only in national parks (their visitors' vehicles)
 };
 
-/** @brief One "drives" line: drives SHARE [city|country] [pace P] [truck] [lorry] [two-wheeler] [paint C,C] [in WHERE, WHERE]. */
+/** @brief One "drives" line: drives SHARE [city|country|park] [pace P] [truck] [lorry] [two-wheeler] [paint C,C] [in WHERE, WHERE]. */
 struct DrivesRule
 {
     float                    m_share = 0.0f;                  ///< its share of the traffic (per cent)
@@ -59,6 +60,7 @@ struct DrivePlace
 {
     PlaceIs m_is;            ///< what the "drives" and "home" words ask (a place without a country has no fleet)
     bool    m_town = false;  ///< a town or a wide road
+    bool    m_park = false;  ///< a national park
 };
 
 /** @brief How often one shape drives at a place. */
@@ -69,6 +71,7 @@ struct SignaturePick
 };
 
 constexpr float SignatureMost = 35.0f;   ///< the most of a place's traffic (per cent) the shapes take together
+constexpr float ParkShare = 66.0f;       ///< in a national park its visitors' vehicles are this much of the traffic
 
 /**
  * @brief Reads one "drives" line (without the word "drives").
@@ -86,7 +89,8 @@ const std::vector<SignatureShape> &signatureShapes();
 
 /**
  * @brief The shapes that drive at a place and how often: of each, the line with the most particular "in" that holds
- *        there; scaled down together where more than SignatureMost would come.
+ *        there; scaled down together where more than SignatureMost would come. In a national park only the lines
+ *        with "park", scaled to ParkShare together.
  * @param[in] place  the place
  * @return the picks (empty: only everyday traffic)
  */

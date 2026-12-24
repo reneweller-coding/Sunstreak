@@ -126,7 +126,7 @@ shape WELSH_CHAPEL
     gable 0 8 0 4.2 5.2 2 0.2 4A4A50 8A8478
 
 shape MOSSY_LAVA_FIELD
-    home ICELAND | 0.008 6 80 | country
+    home ICELAND | 0.008 6 80 | country park
     # A moss-covered lava field: a rough sea of black lava blocks under a thick soft carpet of grey-green moss.
     repeat 6 -2 0 0.5
     blob 0 0.6 -6 1.2 0.7 1.4 8A9A70 0.7 plain

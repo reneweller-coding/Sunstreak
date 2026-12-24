@@ -64,7 +64,7 @@ shape WOOLSHED
     tbox 4.5 0 3 0.6 0.6 4.5 1.4 6 0.6 0.1 8A7A60
 
 shape KOALA_GUM_TREE
-    home region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA | 0.004 6 50 | country free
+    home region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA | 0.004 6 50 | country free park
     # A koala asleep in the fork of a gum tree: a grey round ball with fluffy ears, the pale smooth trunk.
     tube 0 0 0 0 5 0 0.35 8 E0D8C8
     tube 0 4.5 0 1.5 7 0.5 0.15 5 E0D8C8
@@ -73,13 +73,13 @@ shape KOALA_GUM_TREE
     animal koala 0.35 4.1 0 0 sit scale 1.08
 
 shape EMU_PAIR
-    home AUSTRALIA | 0.006 8 70 | country free
+    home AUSTRALIA | 0.006 8 70 | country free park
     # Two emus striding across the scrub: shaggy grey-brown feathers, long necks, long strong legs.
     animal emu 0 0 0 90 walk scale 1.21 coat 6A5A48
     animal emu 1.8 0 -1.5 90 graze scale 1.16 coat 7A6A58
 
 shape WOMBAT
-    home region:AUSTRALIA/TASMANIA, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/SOUTH AUSTRALIA | 0.004 4 40 | country free
+    home region:AUSTRALIA/TASMANIA, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/SOUTH AUSTRALIA | 0.004 4 40 | country free park
     # A wombat trundling along the verge at dusk: a stout brown barrel on short legs, a broad blunt head.
     animal wombat 0 0 0 90 walk coat 6A5A48
 
@@ -149,7 +149,7 @@ shape KIWI_CROSSING_SIGN
     tube 0.06 2.4 0.2 0.06 2.25 0.45 0.015 3 1E1E1E
 
 shape CABBAGE_TREES
-    home NEW ZEALAND | 0.008 6 60 | country free
+    home NEW ZEALAND | 0.008 6 60 | country free park
     # Cabbage trees: slim trunks forking into branches, each tipped with a spiky tuft of long thin leaves.
     tube 0 0 0 0 3 0 0.2 6 8A7A60
     tube 0 3 0 0.6 4.5 0 0.1 4 8A7A60
@@ -170,7 +170,7 @@ shape NZ_BACH
     tbox 3 0 6 0.4 1.3 3 0.5 6 0.6 1.5 F2F2F2
 
 shape POHUTUKAWA
-    home region:NEW ZEALAND/AUCKLAND, region:NEW ZEALAND/BAY OF PLENTY, region:NEW ZEALAND/WAIKATO | 0.006 6 50 | country free
+    home region:NEW ZEALAND/AUCKLAND, region:NEW ZEALAND/BAY OF PLENTY, region:NEW ZEALAND/WAIKATO | 0.006 6 50 | country free park
     # A pohutukawa leaning out over the shore, its wide dark crown covered in crimson flowers.
     tube 0 0 0 1 2 0 0.4 6 6A5A48
     tube 1 2 0 2.5 3 0.8 0.25 5 6A5A48
@@ -312,7 +312,7 @@ shape PALAU_BAI
     blob 0 5.6 4.48 0.6 0.4 0.05 1E1E1E
 
 shape PHOSPHATE_PINNACLES
-    home NAURU | 0.012 10 70 | country free
+    home NAURU | 0.012 10 70 | country free park
     # The pinnacles of Nauru: grey coral limestone teeth left standing where the phosphate was dug out around them.
     spire 0 0 0 1 4 6 B8B0A0
     spire 2 0 1.5 0.8 3 6 A8A090

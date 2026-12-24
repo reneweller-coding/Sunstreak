@@ -92,6 +92,14 @@ bool animalKnown( const std::string &kind );
 float animalBack( const std::string &kind );
 
 /**
+ * @brief Where along its body a species' legs hang (the pivot of the halves of animalHalf()).
+ * @param[in] kind   its name
+ * @param[in] front  the forelegs, else the hind legs
+ * @return metres ahead of the middle, at scale 1 (0 if it has none)
+ */
+float animalLegZ( const std::string &kind, bool front );
+
+/**
  * @brief The most triangles an animal's close mesh may have: 640, 280 in a herd; small ones and birds 260, 180 in a herd.
  * @param[in] spec  the animal
  * @return the budget

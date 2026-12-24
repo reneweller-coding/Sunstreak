@@ -31,7 +31,7 @@ shape CASHEW_TREE
     blob -1 2 0.8 0.1 0.15 0.1 E83A2A
 
 shape RIVER_DOLPHINS
-    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:PERU/AMAZONAS, country:BOLIVIA, COLOMBIA | 0.004 6 40 | country free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:PERU/AMAZONAS, country:BOLIVIA, COLOMBIA | 0.004 6 40 | country free park
     # Pink river dolphins surfacing in the brown water: rounded pink backs and a long beak breaking the surface.
     box 0 0.02 0 4 0.02 8 6A5A40 water
     animal riverdolphin 1 0 -2 90 swim scale 0.81 coat E8A0A8
@@ -93,7 +93,7 @@ shape STONE_CORRALS
     animal llama -1 0 -0.5 90 stand scale 0.88 coat F2EEE2
 
 shape CAPUCHIN_MONKEYS
-    home BRAZIL, COSTA RICA, PANAMA, COLOMBIA, region:PERU/AMAZONAS, country:VENEZUELA, ECUADOR, BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:HONDURAS, NICARAGUA | 0.004 3 30 | country free
+    home BRAZIL, COSTA RICA, PANAMA, COLOMBIA, region:PERU/AMAZONAS, country:VENEZUELA, ECUADOR, BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:HONDURAS, NICARAGUA | 0.004 3 30 | country free park
     # Capuchin monkeys in a roadside tree: small dark monkeys with pale faces and shoulders, one sitting on the fence with a fruit.
     tube 0 0 0 0 4 0 0.25 5 6A5A48
     tube 0 3.5 0 2 4.5 0.5 0.12 4 6A5A48
@@ -103,7 +103,7 @@ shape CAPUCHIN_MONKEYS
     animal capuchin 1.5 1 3 90 sit scale 0.75 coat 3A2A1E
 
 shape COATIS
-    home region:BRAZIL/PARANA, region:ARGENTINA/MISIONES, region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, country:COSTA RICA, BELIZE, GUATEMALA, PANAMA, PARAGUAY | 0.004 1 20 | country
+    home region:BRAZIL/PARANA, region:ARGENTINA/MISIONES, region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, country:COSTA RICA, BELIZE, GUATEMALA, PANAMA, PARAGUAY | 0.004 1 20 | country park
     # A band of coatis crossing the road: brown ringed tails held straight up, long pointed snouts sniffing along the kerb.
     repeat 5 0.4 0 0.9
     blob -1 0.25 -2 0.13 0.13 0.3 8A6A48
@@ -117,7 +117,7 @@ shape COATIS
     tube -1 0.15 -2.15 -1 0 -2.15 0.025 3 3A2A1E
 
 shape SCARLET_IBISES
-    home TRINIDAD AND TOBAGO, VENEZUELA, region:BRAZIL/AMAPA, region:BRAZIL/MARANHAO, country:COLOMBIA, GUYANA, SURINAME | 0.004 6 50 | coast free
+    home TRINIDAD AND TOBAGO, VENEZUELA, region:BRAZIL/AMAPA, region:BRAZIL/MARANHAO, country:COLOMBIA, GUYANA, SURINAME | 0.004 6 50 | coast free park
     # Scarlet ibises in the mangroves: brilliant red birds with long curved bills settling into the dark green trees at dusk.
     blob 0 1.5 0 2.5 1.2 3 2A4A2A 0.4
     blob -2 1.3 4 2 1 2 2A4A2A 0.4

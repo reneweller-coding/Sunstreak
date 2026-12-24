@@ -143,7 +143,7 @@ shape YATAI_CART
     wheel 0.62 0.35 0.9 0.35 6A4A30
 
 shape SNOW_MONKEYS
-    home region:JAPAN/CHUBU, region:JAPAN/TOHOKU | 0.004 6 40 | country free
+    home region:JAPAN/CHUBU, region:JAPAN/TOHOKU | 0.004 6 40 | country free park
     # Snow monkeys in a hot spring among the rocks: grey-brown macaques with red faces sitting up to their shoulders in the steaming water.
     ring 10 2.4
     blob 0 0.3 0 0.5 0.35 0.5 7A7670 0.4
@@ -154,7 +154,7 @@ shape SNOW_MONKEYS
     animal snowmonkey -2.4 0.4 0.5 0 sit coat 8A7A68
 
 shape SIKA_DEER
-    home region:JAPAN/KANSAI, region:JAPAN/CHUGOKU, region:JAPAN/HOKKAIDO, region:JAPAN/KYUSHU | 0.006 3 30 | country free
+    home region:JAPAN/KANSAI, region:JAPAN/CHUGOKU, region:JAPAN/HOKKAIDO, region:JAPAN/KYUSHU | 0.006 3 30 | country free park
     # Sika deer by the roadside, unafraid: chestnut coats with white spots, a stag with branching antlers, a hind bowing her head.
     animal sikastag 0 0 0 90 stand coat 8A5A3A
     animal sika 1.4 0 1.6 90 graze coat 9A6A42

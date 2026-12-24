@@ -113,7 +113,7 @@ shape OIL_PALM_PLANTATION
     blob 2 0.25 1 0.3 0.25 0.3 C83A1E 0.6
 
 shape PROBOSCIS_MONKEYS
-    home region:MALAYSIA/SABAH, region:INDONESIA/EAST KALIMANTAN, country:BRUNEI | 0.004 6 40 | country free
+    home region:MALAYSIA/SABAH, region:INDONESIA/EAST KALIMANTAN, country:BRUNEI | 0.004 6 40 | country free park
     # Proboscis monkeys in a riverside tree: orange-brown with pale limbs, the males with long drooping noses and pot bellies.
     box 4 0.02 0 2 0.02 6 4A5A4A water
     tube 0 0 0 0 6 0 0.35 6 6A5A48
@@ -124,7 +124,7 @@ shape PROBOSCIS_MONKEYS
     animal proboscis -1.6 5.9 -1 90 sit scale 0.75 coat C8784A
 
 shape HORNBILLS
-    home MALAYSIA, INDONESIA, THAILAND, MYANMAR, region:INDIA/KERALA, region:INDIA/ASSAM, region:INDIA/NAGALAND, country:PHILIPPINES, BRUNEI | 0.004 4 30 | country free
+    home MALAYSIA, INDONESIA, THAILAND, MYANMAR, region:INDIA/KERALA, region:INDIA/ASSAM, region:INDIA/NAGALAND, country:PHILIPPINES, BRUNEI | 0.004 4 30 | country free park
     # A pair of hornbills on a dead branch: black and white, with great curved yellow bills topped by an orange casque.
     tube 0 0 0 0 5 0 0.25 6 8A7A68
     tube 0 4 0 0 4.6 2 0.08 4 8A7A68

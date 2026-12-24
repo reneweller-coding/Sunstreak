@@ -252,6 +252,10 @@ place RIO | RIO DE JANEIRO | BRAZIL | TROPICAL | RIO DE JANEIRO
     landmark LAPA_ARCHES 28 40
 
 place TORRES_DEL_PAINE | TORRES DEL PAINE | CHILE | ALPINE | MAGALLANES
+park steppe
+parkname NATIONAL PARK
+roam guanaco 5 12 15 70 graze 3
+roam rhea 2 5 15 60 run 1
     clouds 0.5
     sea 0 1 -6
     fresh
@@ -596,6 +600,10 @@ place HUMAHUACA | QUEBRADA DE HUMAHUACA | ARGENTINA | DESERT | JUJUY
     p POPLAR 0.03 6 60
 
 place IGUAZU | IGUAZU FALLS | ARGENTINA | HAZE | MISIONES
+park jungle
+parkname NATIONAL PARK
+roam capybara 4 9 15 35 graze 3
+roam tapir 1 2 15 35 walk 1
     fog 0.0024 D0DCD8
     sea 0 1 -20
     fresh

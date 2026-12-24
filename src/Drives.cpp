@@ -69,6 +69,8 @@ bool parseDrives( const std::string &line, DrivesRule &rule )
             rule.m_where = DriveWhereE::CITY;
         else if ( w[i] == "country" )
             rule.m_where = DriveWhereE::COUNTRY;
+        else if ( w[i] == "park" )
+            rule.m_where = DriveWhereE::PARK;
         else if ( w[i] == "truck" )
             rule.m_truck = true;
         else if ( w[i] == "lorry" )
@@ -151,7 +153,11 @@ std::vector<SignaturePick> picksAt( const DrivePlace &place, bool lorries )
         float share = 0.0f;
         for ( const DrivesRule &r : s.m_rules )
         {
-            if ( r.m_where != DriveWhereE::ANYWHERE && ( r.m_where == DriveWhereE::CITY ) != place.m_town ) continue;
+            // A park has its visitors' lines and no others; elsewhere those do not count.
+            if ( ( r.m_where == DriveWhereE::PARK ) != place.m_park ) continue;
+            if ( ( r.m_where == DriveWhereE::CITY || r.m_where == DriveWhereE::COUNTRY ) &&
+                 ( r.m_where == DriveWhereE::CITY ) != place.m_town )
+                continue;
             // Above a line without "in" (0) comes any that names the place; one that names others is out (-1).
             const int fits = r.m_hasIn ? whereRank( r.m_in, place.m_is ) : 0;
             const int rank = !r.m_hasIn ? 0 : fits > 0 ? fits : -1;
@@ -179,7 +185,9 @@ std::vector<SignaturePick> signatureMix( const DrivePlace &place )
     std::vector<SignaturePick> picks = picksAt( place, false );
     float                      sum = 0.0f;
     for ( const SignaturePick &p : picks ) sum += p.m_share;
-    if ( sum > SignatureMost )
+    if ( place.m_park && sum > 0.0f )
+        for ( SignaturePick &p : picks ) p.m_share *= ParkShare / sum;
+    else if ( sum > SignatureMost )
         for ( SignaturePick &p : picks ) p.m_share *= SignatureMost / sum;
     return picks;
 }

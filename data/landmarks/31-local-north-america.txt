@@ -191,7 +191,7 @@ shape BARN_QUILT
     box 4.05 2.4 0 0.02 0.4 0.4 F2C21E
 
 shape LIVE_OAK_MOSS
-    home region:USA/LOUISIANA, region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/FLORIDA, region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/NORTH CAROLINA, region:USA/TEXAS | 0.006 8 70 | country free
+    home region:USA/LOUISIANA, region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/FLORIDA, region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/NORTH CAROLINA, region:USA/TEXAS | 0.006 8 70 | country free park
     # A live oak: a low massive trunk, great horizontal limbs spreading wide, grey Spanish moss hanging in curtains.
     tube 0 0 0 0 2.5 0 0.7 8 5A4A3A
     tube 0 2.4 0 4 3.4 1 0.3 6 5A4A3A
@@ -413,7 +413,7 @@ shape LOG_RANCH_HOUSE
     tube 3.55 2.8 0.6 3.8 3.3 0 0.04 3 E8E0C8
 
 shape ELK_HERD
-    home region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/IDAHO, region:USA/OREGON, region:USA/WASHINGTON, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | 0.005 15 110 | country free
+    home region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/IDAHO, region:USA/OREGON, region:USA/WASHINGTON, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | 0.005 15 110 | country free park
     # A herd of elk in a meadow: tawny bodies with dark manes, a bull with great branching antlers.
     animal elk 0 0 0 90 stand scale 1.29 coat A8804A
     animal elk 3 0.85 2 90 graze scale 1.2 coat B8905A
@@ -724,7 +724,7 @@ shape SNOWMOBILES
     cyl 0 0.42 -2.4 0.2 0.2 0.4 8 D84A2A
 
 shape POLAR_BEAR
-    home region:CANADA/MANITOBA, region:CANADA/NUNAVUT, region:USA/ALASKA, region:NORWAY/SVALBARD | 0.003 15 90 | country free
+    home region:CANADA/MANITOBA, region:CANADA/NUNAVUT, region:USA/ALASKA, region:NORWAY/SVALBARD | 0.003 15 90 | country free park
     # A polar bear ambling over the snow, cream white, its long neck and small head swinging low.
     animal polarbear 0 0 0 90 walk scale 1.3 coat F2EEE2
 

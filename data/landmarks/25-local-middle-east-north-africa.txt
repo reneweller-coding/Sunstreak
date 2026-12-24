@@ -167,7 +167,7 @@ shape FALAJ_CHANNEL
     fronds 3 6 -5.3 9 3.5 0.6 3E6A2E
 
 shape FRANKINCENSE_TREE
-    home OMAN, YEMEN, SOMALIA | 0.004 8 70 | country free
+    home OMAN, YEMEN, SOMALIA | 0.004 8 70 | country free park
     # A frankincense tree: a short twisted trunk with peeling papery bark, a sparse crown, beads of white resin.
     tube 0 0 0 0.3 1.4 0.2 0.25 5 C8B8A0
     tube 0.3 1.4 0.2 -0.6 2.6 0.6 0.12 4 C8B8A0
@@ -191,7 +191,7 @@ shape YEMENI_TOWER_HOUSE
     merlons 3.5 14 -4 3.5 14 4 0.3 F2F2F2
 
 shape DESERT_ROSE_TREE
-    home YEMEN, OMAN, SOMALIA | 0.004 6 60 | country free
+    home YEMEN, OMAN, SOMALIA | 0.004 6 60 | country free park
     # A desert rose of Socotra: a swollen bottle trunk, a few stubby branches, pink flowers on their tips.
     blob 0 0.9 0 0.7 0.9 0.7 B8A8A0
     tube 0 1.6 0 0.4 2.6 0.2 0.15 4 B8A8A0

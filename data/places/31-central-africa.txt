@@ -6,6 +6,11 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place DZANGA_SANGHA | DZANGA-SANGHA | CENTRAL AFRICAN REPUBLIC | HAZE | SANGHA-MBAERE
+park jungle
+parkname NATIONAL PARK
+roam elephant 2 4 18 45 walk 2
+roam forestbuffalo 3 6 15 40 graze 2
+roam bongo 2 4 15 40 walk 1
     fog 0.0024 B8C8B0
     land 3E7A32 38702C 3A6A36
     verge 9A5A3A
@@ -17,10 +22,13 @@ place DZANGA_SANGHA | DZANGA-SANGHA | CENTRAL AFRICAN REPUBLIC | HAZE | SANGHA-M
     p JUNGLE_TREE 0.5 3 150
     p FERN 0.3 1 20
     p ELEPHANT 0.01 15 80
-    p HUT 0.006 6 30
     p BANANA 0.06 3 30
 
 place LOANGO | LOANGO | GABON | TROPICAL | OGOOUE-MARITIME
+park coast
+parkname NATIONAL PARK
+roam elephant 1 4 20 60 walk 2
+roam forestbuffalo 3 7 18 55 graze 2
     sea 0 1 -2
     water 2A7A8A
     land 5A9040 52863A 4E7A42
