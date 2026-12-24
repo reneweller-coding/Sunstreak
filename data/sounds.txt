@@ -12,6 +12,11 @@
 # is heard (80 to 900). At most three sources sound at a time, the loudest.
 
 # Real cities H
+# Capitals F
+tram_bell      | place:BERN, place:ZAGREB, place:BRATISLAVA, place:TURIN, place:GOTHENBURG, place:GDANSK, place:MANCHESTER | town | dawn,day,dusk,night | 0.45 | 0.55 | 250
+church_bells   | place:BERN, place:GDANSK, place:BRATISLAVA | town | dawn,day,dusk | 0.30 | 0.70 | 600
+seagulls       | place:GOTHENBURG, place:GDANSK | town | dawn,day,dusk | 0.35 | 0.55 | 350
+ship_horn      | place:GOTHENBURG | town | any | 0.10 | 0.45 | 900
 # World cities A
 tram_bell      | place:MILAN, place:ZURICH, place:BRUSSELS, place:FRANKFURT, place:DRESDEN, place:ROTTERDAM | town | dawn,day,dusk,night | 0.45 | 0.55 | 250
 church_bells   | place:ZURICH, place:DRESDEN | town | dawn,day,dusk | 0.30 | 0.70 | 600

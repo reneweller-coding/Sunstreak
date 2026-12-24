@@ -2,130 +2,223 @@
 
 place BERN | BERN | SWITZERLAND | MORNING
     town
-    land 7E9258 748850 88946A
+    land 6E9248 668A44 8A9078
+    ranges 6A7A94 E0E8F4 9
+    hills 30 14 4
+    bridges 0.4 ARCH A8A486
+    cobbles
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c E8E0D0 8A4A38
+    p BROADLEAF 0.04 25 60
+    c 4E8E3C
+    scatter BERN_FIGURE_FOUNTAIN 0.012 3 4
+    scatter SWISS_FLAG_POLE 0.008 3 8
+    scatter CAFE_TERRACE 0.008 3 4
+    scatter TULIP_STALL 0.005 3 5
+    landmark BERN_ZYTGLOGGE 18 28
+    landmark BERN_MINSTER_SPIRE 75 110 0.6
 
 place VADUZ | VADUZ | LIECHTENSTEIN | ALPINE
     town
-    land 7E9258 748850 88946A
+    land 62924A 5A8844 7E8E6A
+    ranges 4E5A54 9AA4A0 16
+    hills 40 10 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.13 4 30
+    c F0E8D8 54443E
+    p VINE_ROW 0.25 16 50 1 1
+    p BROADLEAF 0.08 20 80
+    c 4E8A3A
+    p SPRUCE 0.1 60 160
+    p ROCK 0.02 70 160
+    c 7A766C 6A665E
+    scatter CAFE_TERRACE 0.008 3 4
+    scatter SWISS_FLAG_POLE 0.004 3 8
+    scatter TROUGH_FOUNTAIN 0.005 3 5
+    landmark VADUZ_CASTLE 75 105
+    landmark VADUZ_PARLIAMENT 28 44
 
 place BRATISLAVA | BRATISLAVA | SLOVAKIA | GOLDEN
     town
-    land 7E9258 748850 88946A
+    land 728E50 6A8448 908C80
+    hills 20 12 3
+    cobbles
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.19 4 30
+    c E8E0D0 8A4A38
+    p PANEL_BLOCK 0.015 90 220
+    c E8E0CC 9A5A3A
     p BROADLEAF 0.05 3 40
     c 5E9440
+    scatter CAFE_TERRACE 0.014 3 4
+    scatter CITY_KIOSK 0.005 3 4
+    landmark BRA_CASTLE 90 130
+    landmark BRA_UFO_BRIDGE 80 115 0.7
 
 place ZAGREB | ZAGREB | CROATIA | MORNING
     town
-    land 7E9258 748850 88946A
+    land 6E9248 668A44 8E8A80
+    ranges 46603E 8098A0 6
+    hills 16 10 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c E8E0D0 8A4A38
+    p BROADLEAF 0.06 3 40
+    c 4E8E3C
+    scatter ZAG_TRAM 0.012 3 4
+    scatter CAFE_TERRACE 0.014 3 4
+    scatter TULIP_STALL 0.008 3 5
+    scatter CITY_KIOSK 0.005 3 4
+    landmark ZAG_ST_MARK 24 40
+    landmark ZAG_CATHEDRAL 75 110 0.6
 
 place TURIN | TURIN | ITALY | HAZE | PIEDMONT
     town
-    land 7E9258 748850 88946A
+    land 768C4C 6E8246 928C80
+    ranges 6A7A94 E4EAF4 13
+    hills 8 6 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    p ROW_HOUSES 0.2 4 30
+    c E0B060 A0523A
+    p BROADLEAF 0.04 20 50
     c 5E9440
+    scatter CAFE_TERRACE 0.014 3 4
+    scatter EDICOLA_KIOSK 0.006 3 4
+    scatter ROMAN_DRINKING_FOUNTAIN 0.004 3 4
+    landmark TUR_PALATINE_GATE 24 40
+    landmark TUR_MOLE 80 125 0.55
 
 place BORDEAUX | BORDEAUX | FRANCE | GOLDEN | NOUVELLE-AQUITAINE
     town
-    land 7E9258 748850 88946A
+    land 7A8E52 728648 A89C84
+    hills 0 0 0
+    sea 0 1 -3
+    fresh
+    water 8A7A5A
+    bridges 0.1 ARCH D4C094
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    p ROW_HOUSES 0.19 4 30
+    c E8E0D0 8A4A38
+    p BROADLEAF 0.04 3 30
     c 5E9440
+    scatter CAFE_TERRACE 0.012 3 4
+    scatter WALLACE_FOUNTAIN 0.005 3 4
+    scatter CITY_KIOSK 0.005 3 4
+    landmark BOR_CRESCENT_MIRROR 30 46
+    landmark BOR_PEY_BERLAND 75 110 0.75
 
 place BIRMINGHAM | BIRMINGHAM | ENGLAND | OVERCAST | WEST MIDLANDS
     town
-    land 7E9258 748850 88946A
+    rain 0.15
+    land 6A844A 627C44 86827C
+    hills 10 6 2
+    bridges 0.3 ARCH 9A4A36
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c 9C4434 4A4E58
+    p GLASS_TOWER 0.02 45 160
+    c C8D0D8 6A7078
+    p BROADLEAF 0.04 3 40
+    c 4E8440
+    scatter NARROWBOAT_ON_CANAL 0.006 8 20
+    scatter RED_PHONE_BOX 0.005 3 4
+    scatter PILLAR_BOX 0.005 3 4
+    landmark BIR_LIBRARY 36 55
+    landmark BIR_ROTUNDA 75 105 0.7
 
 place MANCHESTER | MANCHESTER | ENGLAND | RAIN | NORTH WEST
     town
-    land 7E9258 748850 88946A
+    rain 0.4
+    land 627C48 5A7442 7E7C78
+    hills 8 6 2
+    bridges 0.25 ARCH 9A4434
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c 9A3C2C 4A4E58
+    p GLASS_TOWER 0.02 45 160
+    c B8C8D4 5A6470
+    p BROADLEAF 0.04 3 40
+    c 4E8440
+    scatter MAN_TRAM 0.012 3 4
+    scatter NARROWBOAT_ON_CANAL 0.004 8 20
+    scatter RED_PHONE_BOX 0.004 3 4
+    scatter PILLAR_BOX 0.004 3 4
+    landmark MAN_TOWN_HALL 70 95 0.7
+    landmark MAN_BLADE_TOWER 80 120 0.5
 
 place GOTHENBURG | GOTHENBURG | SWEDEN | MORNING | VASTRA GOTALAND
     town
-    land 7E9258 748850 88946A
+    land 66884A 5E8044 8A8A86
+    hills 16 10 4
+    sea 0 1 -3
+    water 3E5A6E
+    cobbles
+    bridges 0.3 ARCH A8A49C
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    p ROW_HOUSES 0.19 4 30
+    c E8C870 4A4C52
+    p BROADLEAF 0.05 3 30
     c 5E9440
+    p ROCK 0.01 40 120
+    c 8A8886 7A7876
+    p BOAT 0.012 20 90 0.8 1.0
+    c F4F4F0 2A4A8A
+    floating
+    scatter GOT_TRAM 0.012 3 4
+    scatter CAFE_TERRACE 0.008 3 4
+    landmark GOT_FISH_CHURCH 28 45
+    landmark GOT_LIPSTICK 75 105 0.65
 
 place GDANSK | GDANSK | POLAND | GOLDEN | POMERANIA
     town
-    land 7E9258 748850 88946A
+    land 728A50 6A8248 948C80
+    hills 0 0 0
+    sea 0 1 -3
+    fresh
+    water 4A6660
+    cobbles
+    bridges 0.1 ARCH A04C36
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    p ROW_HOUSES 0.2 4 26
+    c D89048 A04A34
+    p BROADLEAF 0.02 30 70
     c 5E9440
+    p BOAT 0.008 20 80 0.8 1.0
+    c 8A5A38 D8D0BC
+    floating
+    scatter CAFE_TERRACE 0.014 3 4
+    scatter GARLAND_STALL 0.004 3 4
+    scatter NESTING_DOLL_STALL 0.003 3 4
+    landmark GDA_CRANE 22 34
+    landmark GDA_ST_MARY 75 110 0.65

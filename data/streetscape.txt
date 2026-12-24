@@ -571,3 +571,12 @@ tree      | place:MINSK | none
 tree      | place:THESSALONIKI | PALM PLANE ORANGE
 tree      | place:YEREVAN | PLANE*2 POPLAR
 tree      | place:NICOSIA | PALM*2 ORANGE CYPRESS
+
+# Capitals F
+lamp       | place:BERN, place:VADUZ | LAMP_WALL_LANTERN | reach=0.6
+lamp       | place:GDANSK, place:ZAGREB, place:BRATISLAVA | LAMP_CANDELABRA | reach=0
+wires      | place:BERN, place:ZAGREB, place:BRATISLAVA, place:TURIN, place:GOTHENBURG, place:GDANSK, place:MANCHESTER | tram
+wires      | place:VADUZ, place:BORDEAUX | none
+tree       | place:BERN, place:GDANSK | none
+tree       | place:ZAGREB, place:BRATISLAVA, place:GOTHENBURG, place:VADUZ | LINDEN
+tree       | place:TURIN, place:BORDEAUX, place:BIRMINGHAM, place:MANCHESTER | PLANE

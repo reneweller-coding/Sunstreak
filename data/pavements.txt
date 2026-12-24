@@ -13,6 +13,16 @@
 
 # ---- Everywhere and the parts of the world ----------------------------------------------------------------------------
 # Real cities H
+# Capitals F
+SETTS    | place:BERN       | A8A48C 807C68 | size=0.35
+SLABS    | place:VADUZ      | B8B4AC 969288 | size=0.6
+SETTS    | place:BRATISLAVA | A89C90 807468 | size=0.3
+SLABS    | place:ZAGREB     | B4ACA0 908878 | size=0.6
+SLABS    | place:TURIN      | B8AA98 948674 | size=0.8
+SLABS    | place:BORDEAUX   | D4C4A0 B0A080 | size=0.7
+BRICK    | place:BIRMINGHAM | 9C6A58 806050 | size=0.25
+SETTS    | place:MANCHESTER, place:GOTHENBURG | 8A8A8E 686A6E | size=0.3
+SETTS    | place:GDANSK     | A89484 80705E | size=0.35
 # World cities A
 SETTS    | place:BRUSSELS  | 8A8A90 66686E | size=0.3
 SLABS    | place:MILAN     | B8A8A0 968880 | size=0.6
