@@ -197,3 +197,10 @@ place:GLASGOW        | riverside | rail=iron paint=1E2A34 wall=8A6A58
 place:BORDEAUX       | riverside | rail=iron paint=1E2428 tree=plane wall=D4C094 boats=CANAL_BARGE
 place:GOTHENBURG     | harbour   | wall=8A8A86 boats=FISHING_GOZZO,CANAL_SLOOP
 place:GDANSK         | riverside | rail=iron paint=1E2A2C wall=A04C36 tree=none boats=CANAL_SLOOP
+
+# Capitals Q
+place:DJIBOUTI       | harbour   | boats=DHOW,PANGA_BOAT rail=none tree=palm
+place:MOGADISHU      | promenade | rail=painted paint=F4F0E4 tree=palm boats=PANGA_BOAT
+place:MOMBASA        | harbour   | boats=DHOW,OF_DHOW rail=iron wall=B8805A coping=D8A878
+place:DAR_ES_SALAAM  | promenade | rail=painted tree=palm boats=OF_DHOW,DHOW
+place:MORONI         | harbour   | boats=OF_DHOW,DHOW rail=none wall=3E3A3A coping=5A5654

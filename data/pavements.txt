@@ -221,3 +221,15 @@ CONCRETE | place:MANDALAY    | A89C88 8A7E6C | size=1.2
 TERRAZZO | place:VIENTIANE   | C0AC94 96604C | size=0.5
 BRICK    | place:CHIANG_MAI  | B06A4C 8C4E3A | size=0.25
 TILES    | place:HUE         | A87868 7C5C58 | size=0.4
+
+# Capitals Q
+TILES    | place:ASMARA | D8C8A8 A88A6C | size=0.45
+SLABS    | place:DJIBOUTI | E4DCCC B8AC94 | size=0.6 | kerb=F2F2EC,C8102E
+CONCRETE | place:MOGADISHU | DCD4C0 AAA08C | size=1.0
+BRICK    | place:KAMPALA | A8705A 8A5440 | size=0.4
+SETTS    | place:MOMBASA | C8B89C 9A8A72 | size=0.3
+CHECKER  | place:DAR_ES_SALAAM | D0C8B8 A8A094 | size=0.8
+EARTH    | place:DODOMA | B87A50 9A6440
+SETTS    | place:MORONI | 8A8480 4A4644 | size=0.3
+CONCRETE | place:LILONGWE | B8B0A2 908878 | size=1.2
+SLABS    | place:LUSAKA | BCB4A6 98907E | size=0.8

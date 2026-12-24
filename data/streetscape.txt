@@ -618,3 +618,19 @@ lamp      | place:HUE | LAMP_GLOBES | reach=0
 wires     | place:HUE | loose
 tree      | place:HUE | FLAMETREE*2 PALM
 furniture | place:HUE | PARKED_SCOOTERS*3 CAFE_TABLE_SET PLANTER_FLOWERS*2 BIN_POLE
+
+# Capitals Q
+lamp | place:ASMARA | LAMP_GLOBES | reach=0
+lamp | place:DJIBOUTI, place:MOGADISHU, place:MORONI | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:KAMPALA, place:DODOMA, place:LILONGWE | LAMP_SOLAR | reach=1.35
+lamp | place:MOMBASA, place:DAR_ES_SALAAM, place:LUSAKA | LAMP_COBRA_WOOD
+wires | place:ASMARA, place:DODOMA | tidy
+wires | place:DJIBOUTI, place:MOGADISHU, place:MORONI, place:MOMBASA | loose
+wires | place:KAMPALA | tangle
+tree | place:ASMARA | PALM*3 JACARANDA
+tree | place:DJIBOUTI, place:MOGADISHU, place:MORONI | PALM*3 NEEM
+tree | place:MOMBASA, place:DAR_ES_SALAAM | PALM*2 FLAMETREE NEEM
+tree | place:KAMPALA | PALM FLAMETREE*2 JACARANDA
+tree | place:DODOMA | NEEM*2 FLAMETREE
+tree | place:LILONGWE | FLAMETREE JACARANDA NEEM
+tree | place:LUSAKA | JACARANDA*4 FLAMETREE

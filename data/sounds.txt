@@ -173,3 +173,10 @@ seagulls       | place:CHENNAI, place:MALE | town,coast | dawn,day,dusk | 0.35 |
 temple_bell    | place:MANDALAY, place:NAYPYIDAW, place:HUE | town | dawn,day,dusk | 0.20 | 0.55 | 400
 train_whistle  | place:CHENNAI | town | any | 0.08 | 0.45 | 900
 scooters       | place:MANDALAY, place:MALE, place:HUE | town | dawn,day,dusk,night | 0.50 | 0.45 | 180
+
+# Capitals Q
+call           | place:DAR_ES_SALAAM, place:MOMBASA | town | prayer | 0.25 | 0.40 | 700
+church_bells   | place:ASMARA, place:DAR_ES_SALAAM | town | dawn,day,dusk | 0.25 | 0.60 | 600
+scooters       | place:KAMPALA | town | dawn,day,dusk,night | 0.80 | 0.45 | 180
+tuktuks        | place:MOMBASA | town | dawn,day,dusk,night | 0.60 | 0.45 | 180
+ship_horn      | place:DJIBOUTI, place:MOMBASA | town | any | 0.10 | 0.45 | 900
