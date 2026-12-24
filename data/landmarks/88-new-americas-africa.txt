@@ -1,0 +1,520 @@
+# The landmarks of the new towns from Havana to Melbourne (data/places/59-cities-americas-africa.txt), in the language
+# of 00-language.txt, at true size. Historic and public buildings, and the vehicles of their streets.
+
+# --- Havana ------------------------------------------------------------------
+
+shape HAVANA_CAPITOL
+    # The white capitol of Havana: two long wings, a portico up a broad stair, the tall dome on its drum of columns.
+    box 1 1 0 17 1.6 50 A89C88
+    at 0 2.4 0
+    box 0 2 0 14 2 46 C8C0B0
+    box 0 11 0 11 7 44 F0EBDC
+    box 0 18.6 0 11.6 0.6 44.6 F6F2E6
+    casements 11 6 -44 0 1 30 10 8 2 1.4 3.6 E8E2D0 lit 0.35
+    casements 11 6 14 0 1 30 10 8 2 1.4 3.6 E8E2D0 lit 0.35
+    repeat 8 0.55 -0.5 0
+    box 13 3.8 0 0.4 0.3 13 DCD4C0
+    repeat 8 0 0 3.43
+    cyl 13 4 -12 0.75 0.65 13 8 FAF6EC
+    box 12.2 18 0 2 1 13.4 F6F2E6
+    gable 12.2 19 0 2 13.4 3.4 0.2 E8E2D0 F6F2E6
+    cyl 0 19 0 11 11 7 16 F0EBDC
+    ring 18 11.6
+    cyl 0 26 0 0.55 0.5 12 6 FAF6EC
+    cyl 0 26 0 9 9 12 16 E8E2D0
+    ring 12 9.05
+    box 0 32 0 0.1 3 0.9 C lit
+    cyl 0 38 0 12.4 12.4 1.4 18 F6F2E6
+    cyl 0 39.4 0 9.6 9.4 5 16 F0EBDC
+    dome 0 44.4 0 9.8 15 F4EEDA
+    ring 8 0
+    tube 0 59.6 0 8.6 51 0 0.25 3 D8B850
+    ring 8 0
+    tube 8.6 51 0 9.9 44.6 0 0.25 3 D8B850
+    cyl 0 58.8 0 2.4 2.4 5 8 FAF6EC
+    spire 0 63.8 0 2.6 3.4 8 D8B850 shiny
+    spire 0 66.8 0 0.4 6 5 D8B850
+
+shape MORRO_CASTLE
+    # The castle at the mouth of the harbour: sloping ramparts of weathered stone on a rock, and the tall lighthouse.
+    blob 0 0 0 20 5 34 7A7060 0.5
+    tbox 0 2 0 17 30 0 13 0 15 28 C0AA82
+    merlons 15 13.4 -28 15 13.4 28 0.6 B09A74
+    merlons -15 13.4 -28 -15 13.4 28 0.6 B09A74
+    tbox -3 13 8 9 12 -3 19 8 8 11 B8A27C
+    merlons 5 19.4 -3 5 19.4 19 0.6 B09A74
+    casements 14 6 -26 0 1 52 3 9 1 0.8 1.4 8A7A60 lit 0.2
+    cyl 4 13 -20 4.6 3.4 24 12 E4DAC0
+    cyl 4 37 -20 4.4 4.4 0.8 12 C0AA82
+    cyl 4 37.8 -20 2.6 2.6 3.4 10 F2E8C0 glow
+    dome 4 41.2 -20 2.9 2.4 8A3A2A
+    spire 4 43.4 -20 0.2 2.5 4 333333
+    cyl 13 13 27 2 2 3 8 C8B490
+    dome 13 16 27 2.3 1.6 B09A74
+    tube 0 19 18 0 30 18 0.12 3 3A3A3A
+    quad 0 30 18 0 30 24 0 26.5 24 0 26.5 18 C83A32
+
+shape MALECON_WALL
+    home place:HAVANA | 0.4 0 40 | shore
+    # A length of the sea wall of the Malecon: the broad parapet people sit on, with two of them.
+    box 0 0.45 0 0.45 0.45 6 C8BEA8
+    box 0 0.95 0 0.55 0.08 6 D8D0BC
+    person 0.1 0 -2 0 sit seat 1.03 man
+    person 0.1 0 2.4 0 sit seat 1.03 woman
+
+# --- New Orleans -------------------------------------------------------------
+
+shape ST_LOUIS_CATHEDRAL
+    # The white cathedral on Jackson Square: three tall slate spires over a front of two ordered storeys.
+    box -16 7 0 14 7 10 E8E2D4
+    gable -16 14 0 14 10 6 0.4 4A525C E8E2D4
+    box 0 9 0 3 9 13 F4F0E4
+    box 3.1 9.2 0 0.35 0.35 13.3 D8D0C0
+    box 3.1 18.2 0 0.45 0.4 13.3 D8D0C0
+    repeat 8 0 0 3.4
+    cyl 3.3 0 -11.9 0.4 0.35 9 6 FCF8EE
+    repeat 8 0 0 3.4
+    cyl 3.3 9.5 -11.9 0.32 0.28 8.4 6 FCF8EE
+    box 3.02 3.2 0 0.02 3.2 1.7 3A2A20
+    dome 3.02 6.4 0 1.7 1.4 3A2A20
+    mirror
+    box 3.02 2.6 7.6 0.02 2.6 1.2 3A2A20
+    casements 3 11 -11 0 1 22 5 5 1 1.6 3.6 8A8478 lit 0.4
+    tbox 2.4 18.6 0 0.8 7 2.4 22.6 0 0.8 1.0 F4F0E4
+    cyl 0 18 0 4 3.6 9 8 F4F0E4
+    casements 3.7 20 -1.6 0 1 3.2 5 1 1 1.6 3.4 8A8478 lit 0.5
+    cyl 3.3 21.5 0 1.3 1.3 0.2 12 FCF8EE
+    cyl 0 27 0 3.2 2.8 6 8 E8E2D4
+    cyl 0 33 0 3.4 3.4 0.6 8 D8D0C0
+    spire 0 33.6 0 3.0 20 8 3E4854
+    tube 0 53.4 0 0 56 0 0.12 3 3A3A3A
+    mirror
+    cyl 0 0 10.5 3.6 3.6 21 8 F4F0E4
+    mirror
+    cyl 0 21 10.5 3.0 2.8 6 8 E8E2D4
+    mirror
+    casements 3.5 22 9.2 0 1 2.6 4 1 1 1.2 3 8A8478 lit 0.4
+    mirror
+    cyl 0 27 10.5 3.2 3.2 0.6 8 D8D0C0
+    mirror
+    spire 0 27.6 10.5 2.8 15 8 3E4854
+    mirror
+    tube 0 42.4 10.5 0 44.6 10.5 0.1 3 3A3A3A
+
+shape NOLA_STREETCAR
+    home place:FRENCH_QUARTER
+    drives 7 city truck pace 0.6 paint 2E5C40,8A2A26
+    # A streetcar of St Charles Avenue and the riverfront: green or red, a row of wooden windows, the trolley pole.
+    vehicle
+    busbody 0 1.75 0 1.2 1.15 5.4 A
+    box 0 2.2 0 1.22 0.45 4.6 2A3A4A glass
+    repeat 9 0 0 1.12
+    box 0 2.2 -4.48 1.235 0.47 0.07 C8A868
+    box 0 1.62 0 1.23 0.07 5.0 E8D8A0
+    box 0 2.95 0 1.1 0.13 5.3 E8D8A0
+    box 0 3.2 0 0.7 0.14 4.2 6A6A5A
+    windscreen 0 2.2 5.42 0.95 0.45 0.02
+    headlamps 0 1.0 5.42 0.7
+    taillamps 0 1.0 -5.42 0.8
+    box 0 0.5 0 0.95 0.2 4.6 1E1E1E
+    mirrorx
+    tube 0.7 0.36 3.2 0.95 0.36 3.2 0.36 10 1E1E1E
+    mirrorx
+    tube 0.7 0.36 -3.2 0.95 0.36 -3.2 0.36 10 1E1E1E
+    tube 0 3.3 -1 0 5.3 -5.2 0.03 3 2A2A2A
+
+# --- Montreal ----------------------------------------------------------------
+
+shape MONTREAL_BASILICA
+    # Notre-Dame of Montreal: two square towers of grey limestone with a pinnacled crown, three great arches and a
+    # gable between them.
+    box -18 11 0 16 11 14 9A968C
+    gable -18 22 0 16 14 8 0.4 5A6468 9A968C
+    box -0.5 16 0 2.5 16 8 A8A49A
+    mirror
+    box 0 25 11.5 3.5 25 4.5 AEAAA0
+    mirror
+    box 0 32.2 11.5 4.0 0.5 5.0 BCB8AE
+    mirror
+    box 0 51 11.5 3.3 0.7 4.3 BCB8AE
+    mirror
+    casements 3.5 34 8 0 1 7 14 2 1 1.7 9 6A665E lit 0.4
+    mirror
+    casements 3.5 13 8 0 1 7 16 2 2 1.3 5 6A665E lit 0.35
+    repeat 2 -6 0 0
+    spire 3.0 51.7 7.5 0.8 8 4 BCB8AE
+    repeat 2 -6 0 0
+    spire 3.0 51.7 15.5 0.8 8 4 BCB8AE
+    repeat 2 -6 0 0
+    spire 3.0 51.7 -7.5 0.8 8 4 BCB8AE
+    repeat 2 -6 0 0
+    spire 3.0 51.7 -15.5 0.8 8 4 BCB8AE
+    merlons 3.4 51.9 7.4 3.4 51.9 15.6 0.4 BCB8AE
+    merlons 3.4 51.9 -15.6 3.4 51.9 -7.4 0.4 BCB8AE
+    repeat 3 0 0 4.8
+    box 2.02 6 -4.8 0.02 6 1.7 2A2622
+    repeat 3 0 0 4.8
+    dome 2.02 12 -4.8 1.7 2.6 2A2622
+    box 2.3 17 0 0.4 0.4 7.5 BCB8AE
+    repeat 3 0 0 4.8
+    box 2.04 23 -4.8 0.05 3.6 1.2 2A4A8A lit
+    box 2.2 29 0 0.3 0.4 7.5 BCB8AE
+    tri 2.2 32 -7.5 2.2 32 7.5 2.2 40 0 AEAAA0
+    hoop 2.3 34.5 0 1.5 0.25 10 E8E4DA
+    tube 2.2 39.5 0 2.2 43 0 0.15 3 D8C070
+    tube 2.2 42 -0.9 2.2 42 0.9 0.15 3 D8C070
+
+shape MOUNT_ROYAL_CROSS
+    # The mountain behind the town, wooded in autumn colours, and the great lit cross of steel on its crest.
+    blob -10 0 0 45 34 90 5A7A3A 0.25
+    blob -5 6 -40 30 22 34 8A7A2E 0.5
+    blob 6 4 30 26 20 30 A8622A 0.5
+    blob -2 14 10 28 22 36 6A8A34 0.45
+    blob 10 3 -10 22 16 24 B8442A 0.55
+    box -5 46 0 1.2 16 1.2 FFF2C8 glow
+    box -5 54 0 1.2 1.2 7.5 FFF2C8 glow
+    repeat 6 0 3.6 0
+    box -5 33 0 1.5 0.2 1.5 6A6E70
+
+# --- Bogota ------------------------------------------------------------------
+
+shape MONSERRATE
+    # The mountain over Bogota with the white church on its top and the cable car's line climbing to it.
+    tbox -10 0 0 60 120 -10 48 0 34 66 3A6436
+    tbox -10 48 6 34 66 -12 92 6 12 18 436C3A
+    blob -4 30 -55 30 34 36 345C32 0.5
+    blob -6 40 60 30 30 40 386034 0.5
+    blob 6 16 25 34 22 34 4A7A3A 0.5
+    box -10 92.6 6 11 1.6 17 B8AC94
+    box -10 100 4 6 6 10 F8F6EE
+    gable -10 106 4 6 10 4 0.3 B85038 F8F6EE
+    box -8 103 17 4 9 3.6 F8F6EE
+    casements -4 96 13.6 0 1 6.8 14 1 2 1.6 3 8A8478 lit 0.4
+    dome -8 112 17 3.4 3.4 E8E4D8
+    spire -8 115.2 17 0.6 5 4 F8F6EE
+    casements -4 96 -5 0 1 18 7 4 1 1.6 3 8A8478 lit 0.4
+    box -10 97 -9 5 3 4 F8F6EE
+    gable -10 100 -9 5 4 2.5 0.3 B85038 F8F6EE
+    tube 44 2 -70 2 94 -8 0.12 3 2A2A2A
+    box 24 45.5 -40 1.2 1.3 2.0 D83028
+    tube 24 46.8 -40 24 48.3 -40 0.1 3 2A2A2A
+
+shape TORRES_BOGOTA
+    # Curved towers of red brick stepping up round a court, as beside the bullring.
+    box 0 36 -20 7 36 7 A8503A
+    box -6 44 -9 6 44 6 B05A40
+    box -9 52 4 6 52 7 A8503A
+    box -5 30 17 6 30 7 B05A40
+    box 0 73 -20 5 2 5 A8503A
+    box -6 90 -9 4 2.5 4 B05A40
+    box -9 107 4 4 3 5 A8503A
+    box -5 62 17 4 2.5 5 B05A40
+    windows 7 5 -26 0 1 12 66 0.4 3.3
+    windows 0 5 -14 0 1 10 80 0.4 3.3
+    windows -3 5 -2 0 1 12 96 0.4 3.3
+    windows 1 5 11 0 1 12 54 0.4 3.3
+    repeat 10 0 6.6 0
+    box 7.1 6 -26.6 0.3 0.25 0.6 E0C8B0
+
+shape BOGOTA_BUS
+    home place:BOGOTA
+    drives 8 city truck pace 0.85
+    # A long red articulated bus of the city's trunk lines, with its bellows in the middle.
+    vehicle
+    coach 1.22 14 3.1 0 0.5 C41E26 E8E8E6 C41E26 slope
+    mirrorx
+    box 1.236 1.75 -1.0 0.006 1.2 0.45 3A3A3E
+
+# --- Quito -------------------------------------------------------------------
+
+shape QUITO_BASILICA
+    # The neo-gothic basilica of Quito: two steep towers with green pointed helmets, a rose window, pinnacled
+    # buttresses along the nave and a slender lantern over the crossing.
+    box -26 11 0 24 11 9 A8A498
+    gable -26 22 0 24 9 12 0.4 5A7A6E A8A498
+    repeat 6 -7 0 0
+    box -8 9 10 0.8 9 1.2 989488
+    repeat 6 -7 0 0
+    spire -8 18 10 1.0 6 4 989488
+    repeat 6 -7 0 0
+    box -8 9 -10 0.8 9 1.2 989488
+    repeat 6 -7 0 0
+    spire -8 18 -10 1.0 6 4 989488
+    mirror
+    box 0 29 8.5 4 29 4 AEAA9E
+    mirror
+    casements 4 36 5.5 0 1 6 18 2 1 1.4 13 4A4640 lit 0.4
+    mirror
+    casements 4 8 5.5 0 1 6 22 2 2 1.2 6 4A4640 lit 0.3
+    mirror
+    spire 0 58 8.5 4.6 26 8 5A8A7A
+    repeat 2 -6.4 0 0
+    spire 3.2 58 5.3 0.8 9 4 BAB6AA
+    repeat 2 -6.4 0 0
+    spire 3.2 58 11.7 0.8 9 4 BAB6AA
+    repeat 2 -6.4 0 0
+    spire 3.2 58 -5.3 0.8 9 4 BAB6AA
+    repeat 2 -6.4 0 0
+    spire 3.2 58 -11.7 0.8 9 4 BAB6AA
+    box 0 15 0 3 15 4.5 A8A498
+    box 3.02 5 0 0.02 5 2.2 2A2622
+    spire 3.02 9 0 2.3 4 3 2A2622
+    hoop 3.3 21 0 3.2 0.35 14 D8D4C8
+    box 3.04 21 0 0.02 2.2 2.2 4A3A7A lit
+    tri 3 30 -4.5 3 30 4.5 3 40 0 AEAA9E
+    cyl -30 30 0 2.4 2.4 10 8 A8A498
+    spire -30 40 0 2.8 22 8 5A8A7A
+
+shape PANECILLO
+    # The round green hill of the Panecillo with its winged aluminium monument on a tall pedestal.
+    dome 0 0 0 55 42 6A7A42
+    blob 20 10 -25 22 14 22 4A6434 0.5
+    blob 15 8 30 24 12 26 5A7038 0.5
+    cyl 0 41 0 8 6 6 10 9A8E7A
+    cyl 0 47 0 4.5 3.6 9 8 B8AC94
+    dome 0 56 0 4 3 D8D0C0
+    person 0 58.6 0 0 armup statue C8CCD4 scale 9 woman
+    tri -1 71 1.4 -5 80 9 -1 65 3 BCC2CC
+    tri -1 71 1.4 -1 65 3 -3 66 8 A8AEBA
+    tri -1 71 -1.4 -1 65 -3 -5 80 -9 BCC2CC
+    tri -1 71 -1.4 -3 66 -8 -1 65 -3 A8AEBA
+    hoop 0.4 76.5 0 2.2 0.15 12 E8ECF4
+
+# --- Cusco -------------------------------------------------------------------
+
+shape CUSCO_CATHEDRAL
+    # The cathedral on the main square: a broad heavy front of reddish andesite, two squat bell towers with domes,
+    # a carved middle portal up a flight of steps.
+    box 2 0.8 0 7 0.8 30 8A7A6A
+    box -12 9 0 12 9 27 A86A50
+    box -12 18.5 0 12.4 0.5 27.4 B87A5A
+    repeat 6 0 0 9
+    spire -12 19 -22.5 3.4 2.6 8 B4603C
+    repeat 6 0 0 9
+    spire -20 19 -22.5 3.4 2.6 6 A85838
+    mirror
+    box -1 13 20 5 13 6 AC6E52
+    mirror
+    box -1 26.3 20 5.5 0.4 6.5 C08460
+    mirror
+    cyl -1 26.7 20 4.6 4.6 7 8 AC6E52
+    mirror
+    casements 3.3 27.6 18.2 0 1 3.6 5 1 1 2.0 3.8 3A2A20 lit 0.4
+    mirror
+    cyl -1 33.7 20 5 3.4 2.4 8 9A5034
+    mirror
+    spire -1 36.1 20 3.4 2.2 8 9A5034
+    mirror
+    spire -1 37.9 20 0.7 3.4 4 C08460
+    box 0.5 11 0 2 11 13.5 B0745A
+    box 2.6 10 0 0.5 10 6 C49070
+    repeat 4 0 0 3.4
+    cyl 3.3 1.6 -5.1 0.45 0.38 8 7 D0A080
+    repeat 4 0 0 3.4
+    cyl 3.3 11 -5.1 0.35 0.3 6.4 7 D0A080
+    box 3.4 10.2 0 0.4 0.4 6.4 D0A080
+    box 3.15 4.6 0 0.02 3.0 1.8 3A2418
+    tri 3.16 7.6 -1.8 3.16 7.6 1.8 3.16 9.2 0 3A2418
+    mirror
+    box 2.53 4 9.6 0.02 2.6 1.3 3A2418
+    casements 3.1 12 -3 0 1 6 5 1 1 2.6 3.6 6A4434 lit 0.4
+    tri 2.6 22 -9 2.6 22 9 2.6 26.5 0 B87A5A
+    box 2.7 26.6 0 0.2 1.6 0.2 D0A080
+
+shape INCA_WALL
+    # A free-standing length of Inca wall: great stones fitted without mortar, each a little different.
+    box 0 1.5 0 0.7 1.5 6 7A6A5C
+    repeat 4 0 0 3.0
+    box 0.72 0.55 -4.5 0.04 0.52 1.42 9A8A76
+    repeat 3 0 0 3.0
+    box 0.73 1.65 -3.0 0.05 0.54 1.45 8A7866
+    box 0.73 1.65 -5.35 0.05 0.54 0.65 A29280
+    box 0.73 1.65 5.35 0.05 0.54 0.65 94826E
+    repeat 4 0 0 3.0
+    box 0.72 2.65 -4.5 0.04 0.42 1.42 A08E7A
+    box 0 3.08 0 0.75 0.1 6 6E6054
+
+# --- Cape Town ---------------------------------------------------------------
+
+shape TABLE_MOUNTAIN
+    # The flat mountain behind the town: a long sheer face of sandstone above its green slopes, Devil's Peak beside
+    # it, and the cloth of cloud lying over the edge. Far behind everything.
+    tbox -10 0 0 55 112 -15 32 0 36 92 3E5434
+    tbox -15 32 0 34 86 -18 68 0 24 76 5E5866
+    tbox -18 68 0 24 76 -19 72 0 22 74 4C5040
+    repeat 9 0 0 17
+    tbox 14 30 -68 7 4 8 66 -68 3 3 6C6470
+    tbox -12 0 -112 28 34 -16 62 -108 4 6 4A5642
+    tbox -12 0 112 24 30 -16 46 108 6 9 465A38
+    blob -12 73 -40 26 5 30 F4F6F8 0.3
+    blob -8 75 0 30 6 38 FAFCFD 0.3
+    blob -14 72 40 24 4.5 28 EEF2F6 0.3
+    repeat 4 0 0 26
+    blob 8 65 -42 10 6 14 F2F5F8 0.35
+
+shape CAPE_CLOCK_TOWER
+    # The red clock tower at the harbour: an eight-sided Victorian tower with white trim and a clock on top.
+    box 0 0.8 0 8 1.4 9 8A8278
+    at 0 2.0 0
+    cyl 0 0 0 4.2 3.8 6 8 B8342C
+    cyl 0 6 0 4.2 4.2 0.5 8 F4F0E6
+    cyl 0 6.5 0 3.8 3.5 6 8 B8342C
+    cyl 0 12.5 0 3.9 3.9 0.5 8 F4F0E6
+    cyl 0 13 0 3.5 3.3 5 8 B8342C
+    cyl 0 18 0 3.8 3.8 0.6 8 F4F0E6
+    ring 4 3.45
+    box 0 2.6 0 0.05 1.8 0.7 F4F0E6
+    ring 4 3.25
+    box 0 9.4 0 0.05 1.6 0.6 2A3A4A lit
+    ring 4 3.0
+    box 0 15.4 0 0.05 1.4 0.55 2A3A4A lit
+    box 0 20 0 2.4 1.6 2.4 B8342C
+    ring 4 2.45
+    hoop 0 20 0 1.3 0.2 12 2A2A2A
+    ring 4 2.42
+    box 0 20 0 0.03 1.2 1.2 F8F6EC glow
+    ring 4 2.5
+    box 0 20.3 0 0.02 0.5 0.06 1A1A1A
+    spire 0 21.6 0 3.3 6 8 3A3E46
+    spire 0 26.8 0 0.3 3 4 D8B040
+
+# --- Nairobi -----------------------------------------------------------------
+
+shape KICC_TOWER
+    # The round conference tower of Nairobi: a ribbed terracotta cylinder, the wide saucer of its top floor under a
+    # pointed cap, and the conference hall like a closed lotus bud beside it.
+    box 0 2.5 0 14 2.5 20 C8A078
+    cyl 0 5 0 9 9 80 16 B47850
+    ring 16 9.1
+    box 0 45 0 0.3 40 0.55 D8B08A
+    repeat 11 0 6.6 0
+    cyl 0 10 0 9.45 9.45 0.6 16 E0C4A0
+    cyl 0 85 0 9 15 3 18 C89870
+    cyl 0 88 0 15 15 3.4 18 2A3440 glass
+    cyl 0 91.4 0 15.6 15.6 0.8 18 E0C4A0
+    spire 0 92.2 0 13 8 18 B47850
+    cyl 0 99 0 1 1 3 6 E0C4A0
+    cyl 2 5 28 10 10 5 14 C8A078
+    ring 12 0
+    tri 2 24 28 12 10 25.6 12 10 30.4 A86C48
+    cyl 2 10 28 9 1 13 14 B47850
+
+# --- Dakar -------------------------------------------------------------------
+
+shape DAKAR_MOSQUE
+    # The great mosque on the shore: one tall square minaret of white stone with green bands, a hall with arcades
+    # and a green tiled roof.
+    box -14 1 2 20 1.6 32 9A8A70
+    at 0 2.4 0
+    box -16 5 0 14 5 24 F2EEE0
+    merlons -2 10.4 -24 -2 10.4 24 0.6 F2EEE0
+    hip -16 10 -12 10 9 5 0.6 2A7A5A
+    hip -16 10 12 10 9 5 0.6 2A7A5A
+    cyl -18 10 0 5 5 4 8 F2EEE0
+    spire -18 14 0 5.2 6 8 2A8A62
+    repeat 9 0 0 5.4
+    box -1.98 3.2 -21.6 0.02 3.2 1.6 3A3A30
+    repeat 9 0 0 5.4
+    tri -1.98 6.4 -23.2 -1.98 6.4 -20.0 -1.98 8.4 -21.6 3A3A30
+    box 0 28 27 4.2 28 4.2 F6F2E4
+    repeat 3 0 14 0
+    box 0 14 27 4.4 0.5 4.4 2A7A5A
+    windows 4.25 16 24 0 1 6 22 0.35 7
+    box 0 56.4 27 4.9 0.6 4.9 2A7A5A
+    merlons 4.6 57.4 22.6 4.6 57.4 31.4 0.3 F6F2E4
+    box 0 61 27 2.6 4.2 2.6 F6F2E4
+    box 2.63 61 27 0.02 1.4 0.7 2A7A5A
+    box 0 65.4 27 3 0.4 3 2A7A5A
+    spire 0 65.8 27 2.4 3.4 8 2A8A62
+    tube 0 69 27 0 73 27 0.12 3 D8B850
+    blob 0 71 27 0.4 0.4 0.4 D8B850
+
+shape DAKAR_BUS
+    home place:DAKAR
+    drives 8 city truck pace 0.75
+    # A town bus of Dakar: white and blue with a yellow band.
+    vehicle
+    coach 1.2 9.6 3.0 0 0.5 2458B0 F4F0E0 F0C020 slope
+    mirrorx
+    box 1.215 1.05 0 0.006 0.14 4.4 F0C020
+
+# --- Melbourne ---------------------------------------------------------------
+
+shape FLINDERS_STATION
+    # Flinders Street station: ochre walls banded in red, a green copper dome over the great arched entrance with
+    # its row of clocks, a clock tower at the far end.
+    box -5 1 0 11 1.6 40 7A7268
+    at 0 2.4 0
+    box -6 8 0 7 8 38 D8A23C
+    repeat 4 0 3.6 0
+    box 1.04 4.4 0 0.04 0.3 38 A8452E
+    windows 1.05 4.8 -37 0 1 28 10 0.35 3.4
+    windows 1.05 4.8 12 0 1 25 10 0.35 3.4
+    box 0.5 16.4 0 1.0 0.4 38 A8452E
+    gable -6 16 -17 7 20 3 0.3 6A3A30 D8A23C
+    box 0 11 0 5 11 10 E0AC44
+    box 5.05 5 0 0.05 5 5.5 2A2018
+    dome 5.05 9 0 6 5.5 2A2018
+    hoop 5.2 10 0 6.4 0.55 16 F0E2B8
+    repeat 7 0 0 1.5
+    box 5.5 7.8 -4.5 0.03 0.5 0.5 FCF8E8 glow
+    box 5.3 7.8 0 0.12 0.8 5.4 6A4A30
+    mirror
+    box 5.4 9 7.6 0.8 9 1.6 D8A23C
+    mirror
+    spire 5.4 18 7.6 1.9 2.4 8 5A8A72
+    box 0 23 0 5.6 1 10.4 A8452E
+    cyl 0 24 0 7 7 3 12 E0AC44
+    dome 0 27 0 7.4 8 5E9880
+    cyl 0 34.6 0 1.4 1.4 2.4 8 F0E2B8
+    spire 0 37 0 1.6 1.8 8 5E9880
+    spire 0 38.6 0 0.2 3 4 3A3A3A
+    box 0 17 34 3.2 17 3.2 D8A23C
+    repeat 3 0 7 0
+    box 0 14 34 3.4 0.3 3.4 A8452E
+    hoop 3.3 30 34 1.7 0.25 12 2A2A2A
+    box 3.23 30 34 0.02 1.5 1.5 FCF8E8 glow
+    box 3.27 30.5 34 0.02 0.55 0.08 1A1A1A
+    spire 0 34 34 3.6 3.6 8 5E9880
+
+shape ARTS_SPIRE
+    # The spire of the arts centre: a lattice of white and gold steel flaring out at its foot into a wide skirt,
+    # rising to a needle.
+    cyl 0 0 0 16 16 8 16 8A8E92
+    ring 12 0
+    tube 24 8 0 8 24 0 1.3 4 E8E4D8
+    ring 12 0 15
+    tube 17 10 0 4 36 0 1.0 4 D8B860
+    ring 6 0
+    tube 9 8 0 3 58 0 1.4 4 E8E4D8
+    ring 6 0
+    tube 3 58 0 1.2 90 0 1.1 4 E8E4D8
+    ring 6 0
+    tube 9 8 0 4.5 40 0 0.3 3 D8B860
+    halo 0 24 0 8 1.1 16 D8B860
+    halo 0 40 0 5 1.0 14 E8E4D8
+    halo 0 58 0 3 0.4 12 D8B860
+    halo 0 74 0 2 0.35 10 E8E4D8
+    cyl 0 40 0 2.6 1.0 58 6 E8E4D8
+    spire 0 98 0 1.0 26 6 FFF4C8 glow
+
+shape MELBOURNE_TRAM
+    home place:MELBOURNE
+    drives 9 city truck pace 0.65
+    # A long low tram of Melbourne: white with a green skirt, dark windows from end to end.
+    vehicle
+    busbody 0 1.8 0 1.22 1.3 7.5 F2F4F0
+    box 0 2.1 0 1.235 0.65 6.9 22303C glass
+    box 0 0.95 0 1.23 0.4 7.35 14805A
+    box 0 1.38 0 1.232 0.04 7.35 9ACA3A
+    box 0 3.2 0 0.8 0.18 6.0 8A9094
+    windscreen 0 2.1 7.52 1.0 0.7 0.05
+    headlamps 0 0.9 7.52 0.75
+    taillamps 0 0.9 -7.52 0.75
+    box 0 0.45 0 0.95 0.18 6.4 1E1E1E
+    mirrorx
+    tube 0.7 0.34 5 0.95 0.34 5 0.34 10 1E1E1E
+    mirrorx
+    tube 0.7 0.34 -5 0.95 0.34 -5 0.34 10 1E1E1E
+    tube 0 3.4 -1 0 4.6 1 0.04 3 2A2A2A
+    tube 0 4.6 1 0 5.3 -0.5 0.04 3 2A2A2A

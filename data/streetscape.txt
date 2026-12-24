@@ -46,6 +46,13 @@ lamp | place:VATICAN CITY | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:MONTE CARLO, place:LUXEMBOURG | LAMP_CANDELABRA | reach=0
 lamp | place:GUANAJUATO | LAMP_WALL_LANTERN | reach=0.6
 
+# N3: Havana to Melbourne
+lamp | place:HAVANA | LAMP_CANDELABRA | reach=0
+lamp | place:NEW ORLEANS | LAMP_BRITISH | reach=0
+lamp | place:MONTREAL | LAMP_CROOK_NY | reach=1.6
+lamp | place:CUSCO | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MELBOURNE | LAMP_GLOBES | reach=0
+
 # ---- Cables -----------------------------------------------------------------------------------------------------------
 wires | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | tangle
 wires | fleet:AFRICA | loose
@@ -62,6 +69,12 @@ wires | place:SEATTLE | loose tram
 wires | place:VLADIVOSTOK, place:JERSEY SHORE | loose
 wires | place:LA PAZ | tangle
 wires | place:BRASILIA, place:GOLD COAST, place:MONTE CARLO | none
+
+# N3: Havana to Melbourne
+wires | place:HAVANA | tangle
+wires | place:NEW ORLEANS, place:MELBOURNE | tram
+wires | place:MONTREAL, place:DAKAR | loose
+wires | place:CUSCO, place:CAPE TOWN | none
 
 # ---- Street trees -----------------------------------------------------------------------------------------------------
 tree | fleet:EUROPE | LINDEN*3 PLANE MAPLE
@@ -99,6 +112,15 @@ tree | place:LIMA COAST | PALM*3 JACARANDA
 tree | place:MONTERREY | PALM*2 JACARANDA
 tree | place:CURITIBA | JACARANDA*2 PLANE
 tree | place:BRASILIA | PALM*2 BANYAN
+
+# N3: Havana to Melbourne
+tree | place:HAVANA, place:CAPE TOWN | PALM
+tree | place:NEW ORLEANS | LINDEN
+tree | place:MONTREAL | MAPLE
+tree | place:BOGOTA, place:QUITO, place:CUSCO | none
+tree | place:NAIROBI | JACARANDA*4 PALM
+tree | place:DAKAR | PALM NEEM
+tree | place:MELBOURNE | PLANE
 
 # ---- Pavement furniture -----------------------------------------------------------------------------------------------
 furniture | all | BENCH_WOOD BIN_IRON ELECTRIC_CABINET PLANTER_FLOWERS

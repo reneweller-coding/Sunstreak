@@ -88,3 +88,7 @@ ship_horn      | place:SHANGHAI, place:WUHAN | town | any | 0.10 | 0.45 | 900
 temple_bell    | place:XIAN | town,village | dawn,day,dusk | 0.20 | 0.65 | 500
 church_bells   | place:YAMOUSSOUKRO, place:TIANJIN | town | day,dusk | 0.18 | 0.65 | 600
 market         | place:GIZA PLATEAU | town,village,field | day,dusk | 0.40 | 0.55 | 250
+
+# N3: Havana to Melbourne.
+tram_bell      | place:NEW ORLEANS, place:MELBOURNE | town | dawn,day,dusk,night | 0.50 | 0.55 | 250
+church_bells   | place:MONTREAL, place:QUITO, place:CUSCO | town | dawn,day,dusk | 0.20 | 0.70 | 500
