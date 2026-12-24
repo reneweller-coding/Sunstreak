@@ -63,6 +63,7 @@ place RAJASTHAN | RAJASTHAN | INDIA | DESERT | RAJASTHAN
     pastel
 
 place AGRA | AGRA | INDIA | HAZE | UTTAR PRADESH
+    town
     local आगरा
     sky 8AA8C8 F0D8B0
     land 8AA050 7E9448 9AA068
@@ -86,6 +87,7 @@ place AGRA | AGRA | INDIA | HAZE | UTTAR PRADESH
     p ROW_HOUSES 0.12 4 30
 
 place MUMBAI | MUMBAI | INDIA | DUSK | MAHARASHTRA
+    town
     local मुंबई
     pollution 83
     sea 1 0 -4

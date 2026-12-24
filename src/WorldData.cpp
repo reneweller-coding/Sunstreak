@@ -969,6 +969,7 @@ const std::unordered_map<std::string, StepT> &steps()
               w.p( PropKindE::LANDMARK, a.f( 1 ), a.f( 2 ), a.f( 3 ), a.f( 4, 0.8f ), a.f( 5, 1.2f ) ).v( lm );
           } },
         { "cobbles", []( W &w, const Args & ) { w.cobbles(); } },
+        { "town", []( W &w, const Args & ) { w.town(); } },
         { "crossing",
           []( W &w, const Args &a )
           {
@@ -1291,7 +1292,7 @@ struct Home
 bool homeFits( const Home &h, const BiomeDef &d )
 {
     const bool sea = d.m_terrain.m_waterLeft > 0.5f || d.m_terrain.m_waterRight > 0.5f;
-    const bool town = d.m_lampSpacing > 0.0f || d.m_cobbles;
+    const bool town = builtUp( d );
     if ( h.m_climates && !( h.m_climates & ( 1u << static_cast<unsigned>( d.m_climate ) ) ) ) return false;
     if ( ( h.m_coast > 0 || h.m_water || h.m_shore ) && !sea ) return false;
     if ( h.m_coast < 0 && sea ) return false;

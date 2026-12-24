@@ -6,6 +6,7 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place HONG_KONG | HONG KONG | CHINA | HAZE | HONG KONG
+    town
     local 香港
     pollution 66
     sea 1 0 -6
@@ -122,6 +123,7 @@ place ANHUI_VILLAGES | ANHUI VILLAGES | CHINA | MIST | ANHUI
     c B02020 3A3A40
 
 place SHANGHAI | SHANGHAI | CHINA | NIGHT | SHANGHAI
+    town
     local 上海
     pollution 68
     sea 0 1 -6
@@ -263,6 +265,7 @@ place SHIRAKAWA_GO | SHIRAKAWA-GO | JAPAN | WINTER | CHUBU
     c 6A4A32 3A3E44
 
 place TOKYO | TOKYO | JAPAN | NIGHT | KANTO
+    town
     local 東京
     pollution 42
     land 2A2A30 26262C 222228
@@ -390,6 +393,7 @@ place HUANGSHAN | HUANGSHAN | CHINA | MIST | ANHUI
     c B02020 3A3A40
 
 place BEIJING | BEIJING | CHINA | HAZE | BEIJING
+    town
     local 北京
     pollution 77
     fog 0.0024
@@ -413,6 +417,7 @@ place BEIJING | BEIJING | CHINA | HAZE | BEIJING
     landmark BJ_ROUND_HALL 50 70
 
 place HARBIN | HARBIN | CHINA | NIGHT | HEILONGJIANG
+    town
     local 哈尔滨
     snow 0.25
     land D8DEE8 CCD4DE C0C8D4
@@ -450,6 +455,7 @@ place KUMGANG | KUMGANG MOUNTAINS | NORTH KOREA | MORNING
     p HOUSE 0.01 8 60
 
 place SEOUL | SEOUL | SOUTH KOREA | DUSK
+    town
     local 서울
     pollution 48
     sea 0 0.4 -6

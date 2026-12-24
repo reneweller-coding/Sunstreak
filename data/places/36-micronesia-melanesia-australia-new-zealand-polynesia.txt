@@ -139,6 +139,7 @@ place YASUR | MOUNT YASUR | VANUATU | DUSK
     p HUT 0.006 8 40
 
 place SYDNEY | SYDNEY | AUSTRALIA | MORNING | NEW SOUTH WALES
+    town
     pollution 29
     sea 0 1 -4
     water 1E6A9A
@@ -164,6 +165,7 @@ place SYDNEY | SYDNEY | AUSTRALIA | MORNING | NEW SOUTH WALES
     c F2F2EE 8A9AA0
 
 place SURFERS_PARADISE | GOLD COAST | AUSTRALIA | TROPICAL | QUEENSLAND
+    town
     pollution 26
     sea 0 1 -2
     water 2A9AC0

@@ -1,6 +1,7 @@
 # More regions of the large countries of South America and the north and east of Europe.
 
 place LIMA | LIMA COAST | PERU | OVERCAST | LIMA
+    town
     pollution 84
     clouds 0.8
     sea 1 0 -40
@@ -83,6 +84,7 @@ place CANO_CRISTALES | CANO CRISTALES | COLOMBIA | NOON | META
     p WAX_PALM 0.02 6 100
 
 place LA_PAZ | LA PAZ | BOLIVIA | ALPINE | LA PAZ
+    town
     land A89A70 9C8E68 9A9A80
     ranges 8A8070 F4F6FA 14
     hills 40 20 -20
@@ -127,6 +129,7 @@ place CARPATHIANS_UA | CARPATHIANS | UKRAINE | MIST | ZAKARPATTIA
     p COTTAGE 0.01 8 60
 
 place KYIV | KYIV | UKRAINE | MORNING | KYIV
+    town
     local КИЇВ
     pollution 65
     sea 0 1 -10
@@ -174,6 +177,7 @@ place LAPLAND_SE | KIRUNA | SWEDEN | ARCTIC | NORRBOTTEN
     c 8A2A20 3A3A3A
 
 place STOCKHOLM | STOCKHOLM | SWEDEN | MORNING | STOCKHOLM
+    town
     pollution 18
     sea 1 0 -4
     water 2A5A7A
@@ -208,6 +212,7 @@ place PULPIT_ROCK | PREIKESTOLEN | NORWAY | MORNING | ROGALAND
     c 8A2A20 3A3A3A
 
 place HELSINKI | HELSINKI | FINLAND | MORNING | UUSIMAA
+    town
     pollution 12
     sea 1 0 -3
     water 2A5A7A

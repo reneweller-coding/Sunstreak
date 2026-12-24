@@ -35,6 +35,7 @@ place YAKUTIA | LENA PILLARS | RUSSIA | GOLDEN | FAR EAST
     p CABIN 0.01 8 60
 
 place PRIMORSKY | VLADIVOSTOK | RUSSIA | MORNING | FAR EAST
+    town
     local ВЛАДИВОСТОК
     sea 1 0 -8
     water 2A5A7A
@@ -67,6 +68,7 @@ place TUVA | TUVA STEPPE | RUSSIA | MORNING | SIBERIA
     c 7A5A3A 4A6A5A
 
 place NOVOSIBIRSK | NOVOSIBIRSK | RUSSIA | WINTER | SIBERIA
+    town
     local НОВОСИБИРСК
     pollution 68
     snow 0.4
@@ -101,6 +103,7 @@ place URAL | URAL MOUNTAINS | RUSSIA | MORNING | URALS
     c 7A5A3A 4A6A5A
 
 place KAZAN | KAZAN | RUSSIA | MORNING | VOLGA
+    town
     local КАЗАНЬ
     sea 0 1 -6
     fresh
@@ -118,6 +121,7 @@ place KAZAN | KAZAN | RUSSIA | MORNING | VOLGA
     c 7A5A3A 4A6A5A
 
 place VOLGOGRAD | VOLGOGRAD | RUSSIA | NOON | SOUTHERN RUSSIA
+    town
     local ВОЛГОГРАД
     sea 0 1 -6
     fresh
@@ -183,6 +187,7 @@ place KALININGRAD | AMBER COAST | RUSSIA | OVERCAST | NORTHWEST RUSSIA
     c 7A5A3A 4A6A5A
 
 place SOCHI | SOCHI | RUSSIA | NOON | SOUTHERN RUSSIA
+    town
     local СОЧИ
     sea 1 0 -8
     water 1E7AA0
@@ -291,6 +296,7 @@ place HIMEJI | HIMEJI | JAPAN | MORNING | KANSAI
     c 6A4A32 3A3E44
 
 place OSAKA | OSAKA | JAPAN | NIGHT | KANSAI
+    town
     local 大阪
     pollution 47
     sea 0 1 -5
@@ -308,6 +314,7 @@ place OSAKA | OSAKA | JAPAN | NIGHT | KANSAI
     landmark OSAKA_NEW_WORLD_TOWER 40 60
 
 place KANAZAWA | KANAZAWA | JAPAN | RAIN | CHUBU
+    town
     local 金沢
     rain 0.25
     land 5E9A48 549040 5E8A50

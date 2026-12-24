@@ -1,6 +1,7 @@
 # New towns of the world tour, each with a building of its own (landmarks/86-new-north-europe.txt).
 
 place VIENNA | VIENNA | AUSTRIA | GOLDEN
+    town
     landmark VIENNA_CATHEDRAL 45 70
     landmark VIENNA_GIANT_WHEEL 60 110
     land 7E9258 748850 8A8A80
@@ -25,6 +26,7 @@ place VIENNA | VIENNA | AUSTRIA | GOLDEN
     scatter STREET_CLOCK 0.008 1.5 3
 
 place PRAGUE | PRAGUE | CZECHIA | GOLDEN
+    town
     landmark PRAGUE_BRIDGE_TOWER 14 24
     landmark PRAGUE_TWIN_CHURCH 45 70
     cobbles
@@ -54,6 +56,7 @@ place PRAGUE | PRAGUE | CZECHIA | GOLDEN
     floating
 
 place BUDAPEST | BUDAPEST | HUNGARY | DUSK
+    town
     landmark BUDAPEST_PARLIAMENT 70 110
     floating
     landmark BUDAPEST_CHAIN_GATE 30 50
@@ -85,6 +88,7 @@ place BUDAPEST | BUDAPEST | HUNGARY | DUSK
     floating
 
 place KRAKOW | KRAKOW | POLAND | MORNING | LESSER POLAND
+    town
     landmark KRAKOW_BASILICA 26 42
     landmark KRAKOW_CLOTH_HALL 14 22
     cobbles
@@ -108,6 +112,7 @@ place KRAKOW | KRAKOW | POLAND | MORNING | LESSER POLAND
     scatter HORSE_CART 0.006 3 12
 
 place MUNICH | MUNICH | GERMANY | NOON | BAVARIA
+    town
     landmark MUNICH_CATHEDRAL 45 70
     landmark MUNICH_TOWN_HALL 18 30
     land 7E9258 748850 8A8A80
@@ -130,6 +135,7 @@ place MUNICH | MUNICH | GERMANY | NOON | BAVARIA
     scatter ADVERTISING_COLUMN 0.008 1.5 3
 
 place COPENHAGEN | COPENHAGEN | DENMARK | MORNING
+    town
     landmark COPENHAGEN_NYHAVN 12 16
     landmark COPENHAGEN_TWISTED_SPIRE 30 50
     cobbles
@@ -158,6 +164,7 @@ place COPENHAGEN | COPENHAGEN | DENMARK | MORNING
     floating
 
 place BERGEN | BERGEN | NORWAY | RAIN | HORDALAND
+    town
     landmark BERGEN_WHARF 35 55
     floating
     cobbles
@@ -188,6 +195,7 @@ place BERGEN | BERGEN | NORWAY | RAIN | HORDALAND
     fog 0.0016 B4C0C6
 
 place TALLINN | TALLINN | ESTONIA | WINTER
+    town
     landmark TALLINN_WALL 14 22 1.35
     landmark TALLINN_SPIRE 45 70
     cobbles
@@ -211,6 +219,7 @@ place TALLINN | TALLINN | ESTONIA | WINTER
     scatter STREET_CLOCK 0.004 1.5 3
 
 place DUBLIN | DUBLIN | IRELAND | OVERCAST
+    town
     landmark DUBLIN_HALFPENNY 14 22
     floating
     landmark DUBLIN_NEEDLE 12 20
@@ -237,6 +246,7 @@ place DUBLIN | DUBLIN | IRELAND | OVERCAST
     scatter PARISH_CHURCH_TOWER 0.001 50 100
 
 place EDINBURGH | EDINBURGH | SCOTLAND | OVERCAST
+    town
     landmark EDINBURGH_MONUMENT 14 24
     landmark EDINBURGH_CASTLE 55 85 1.35
     cobbles

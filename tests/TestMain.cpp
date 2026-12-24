@@ -1106,6 +1106,30 @@ int main( int argc, char **argv )
                          static_cast<int>( skyRules().size() ), skyErrors() );
             check( balloons >= 12 && skyErrors() == 0 && skyRules().size() == 5, "spectacles over the road" );
         }
+        {   // A town's mark says it is one; the houses must be there.
+            int         towns = 0;
+            std::string empty;
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+                if ( !d.m_town ) continue;
+                ++towns;
+                if ( !hasBuildings( d ) ) empty += std::string( d.m_name ) + ", ";
+            }
+            std::printf( "      %d towns; without a house: %s\n", towns, empty.c_str() );
+            check( towns >= 163 && empty.empty(), "every town has houses or high-rises" );
+        }
+        {   // The notation of the data files (data/README.txt): a bare word goes on, a minus leaves out.
+            Where      w;
+            const bool read = parseWhere( "USA, CANADA, region:CHINA/TIBET, QINGHAI, fleet:ARABIA, -country:OMAN", w );
+            Where      odd;
+            check( read && w.m_in.m_countries.size() == 2 && w.m_in.m_regions.size() == 2 && w.m_out.m_countries.size() == 1 &&
+                       whereRank( w, countryPlace( "USA" ) ) == 3 && whereRank( w, countryPlace( "CHINA", "QINGHAI" ) ) == 4 &&
+                       whereRank( w, countryPlace( "UAE" ) ) == 2 && whereRank( w, countryPlace( "OMAN" ) ) == 0 &&
+                       !parseWhere( "country:ATLANTIS", odd ) && !parseWhere( "fleet:MARS", odd ) &&
+                       !parseWhere( "region:USA/NOWHERE", odd ),
+                   "one notation says where, the most particular word ranks" );
+        }
         {   // Fast trains: half of Japan's stages; flat out the car beats the train, dawdling it loses.
             TrackParams p;
             p.m_biome = biomeId( "TOKYO" );

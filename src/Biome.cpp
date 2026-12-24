@@ -396,6 +396,7 @@ std::vector<BiomeDef> makeBiomes()
     }
     {   // Night metro: four lanes, lamps, towers, heavy traffic.
         BiomeDef &d = b[static_cast<size_t>( BiomeE::CITY )];
+        d.m_town = true;
         d.m_name = "NIGHT METRO";
         Environment e = baseEnvironment();
         e.m_skyZenith = rgb( 6, 8, 26 );
@@ -847,6 +848,7 @@ std::vector<BiomeDef> makeBiomes()
     {   // Suburbia: lawns, houses, mailboxes, a summer afternoon.
         BiomeDef &d = at( BiomeE::SUBURB );
         d.m_name = "SUBURBIA";
+        d.m_town = true;
         d.m_env = sky( rgb( 60, 130, 220 ), rgb( 190, 215, 240 ), rgb( 255, 245, 225 ), 1.3f, 45.0f, 120.0f,
                        rgb( 140, 160, 200 ), rgb( 110, 120, 90 ), rgb( 200, 215, 235 ), 0.0012f, rgb( 110, 140, 150 ),
                        rgb( 160, 190, 215 ), 2.0f );
@@ -866,6 +868,7 @@ std::vector<BiomeDef> makeBiomes()
     {   // Steel harbour: cranes and containers at dusk, the water on the left.
         BiomeDef &d = at( BiomeE::HARBOR );
         d.m_name = "STEEL HARBOR";
+        d.m_town = true;
         d.m_env =
             sky( rgb( 40, 50, 90 ), rgb( 240, 140, 90 ), rgb( 255, 150, 90 ), 0.9f, 4.0f, 70.0f, rgb( 90, 90, 120 ),
                  rgb( 80, 70, 70 ), rgb( 160, 110, 100 ), 0.0016f, rgb( 50, 45, 60 ), rgb( 100, 80, 90 ), 2.5f );
@@ -889,6 +892,7 @@ std::vector<BiomeDef> makeBiomes()
     {   // Neon rain: cyberpunk city, wet streets.
         BiomeDef &d = at( BiomeE::NEON_RAIN );
         d.m_name = "NEON RAIN";
+        d.m_town = true;
         d.m_env = sky( rgb( 10, 6, 24 ), rgb( 60, 30, 80 ), rgb( 180, 140, 255 ), 0.15f, 30.0f, 0.0f, rgb( 50, 40, 90 ),
                        rgb( 40, 30, 50 ), rgb( 50, 30, 70 ), 0.0024f, rgb( 20, 14, 36 ), rgb( 40, 26, 60 ), 3.0f );
         d.m_env.m_sunSize = 1.0f;
@@ -915,6 +919,7 @@ std::vector<BiomeDef> makeBiomes()
     {   // Dawn expressway: four lanes, sound walls, sign gantries, the sun straight ahead.
         BiomeDef &d = at( BiomeE::EXPRESSWAY );
         d.m_name = "DAWN EXPRESSWAY";
+        d.m_town = true;
         d.m_env =
             sky( rgb( 70, 90, 160 ), rgb( 255, 190, 140 ), rgb( 255, 190, 130 ), 1.1f, 3.0f, 0.0f, rgb( 120, 120, 160 ),
                  rgb( 110, 90, 80 ), rgb( 230, 180, 160 ), 0.0012f, rgb( 90, 80, 110 ), rgb( 170, 140, 160 ), 2.0f );
@@ -1167,6 +1172,7 @@ std::vector<BiomeDef> makeBiomes()
     {   // Frosted village: snowy evening, lit windows, festive trees.
         BiomeDef &d = at( BiomeE::WINTER_VILLAGE );
         d.m_name = "FROSTED VILLAGE";
+        d.m_town = true;
         d.m_env =
             sky( rgb( 20, 30, 60 ), rgb( 90, 100, 140 ), rgb( 200, 210, 255 ), 0.25f, 20.0f, 20.0f, rgb( 80, 90, 130 ),
                  rgb( 100, 100, 120 ), rgb( 80, 90, 120 ), 0.0020f, rgb( 60, 66, 90 ), rgb( 90, 100, 130 ), 6.0f );

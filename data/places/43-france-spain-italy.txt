@@ -87,6 +87,7 @@ place ARAGON | MALLOS DE RIGLOS | SPAIN | MORNING | ARAGON
     c C8B088 8A6A50
 
 place VALENCIA | VALENCIA | SPAIN | NOON | VALENCIA
+    town
     pollution 29
     sea 1 0 -3
     water 2A8AB8
@@ -119,6 +120,7 @@ place MURCIA | MAR MENOR | SPAIN | NOON | MURCIA
     pastel
 
 place MADRID | MADRID | SPAIN | NOON | MADRID
+    town
     pollution 38
     land 9A9A70 8E8E66 A09A7A
     drive 4 1.4 1.0 0
@@ -242,6 +244,7 @@ place FRIULI | TRIESTE | ITALY | MORNING | FRIULI VENEZIA GIULIA
     landmark MIRAMARE 70 120 0.9
 
 place EMILIA | BOLOGNA | ITALY | HAZE | EMILIA-ROMAGNA
+    town
     pollution 60
     land 8AAA50 7E9E48 8A9A60
     fields 0.6 D8B860 8AA050 C8A858

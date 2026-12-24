@@ -926,6 +926,7 @@ struct BiomeDef
 {
     const char           *m_name;                     ///< shown when the stage begins
     PlaceIs               m_is;                       ///< its numbers, for the words of the data files
+    bool                  m_town = false;             ///< its houses make a town or a city (the "town" step)
     Environment           m_env;                      ///< light and air
     Surface               m_surface;                  ///< colours
     Terrain               m_terrain;                  ///< land shape
@@ -984,6 +985,37 @@ struct BiomeDef
     float       m_taint = 1.0f;       ///< 0..1 how much of the water pollution shows in its inland water (0: none)
     float       m_waterPollution = -1.0f;   ///< its own water pollution 0..100 (-1: as its country says, else the air's)
 };
+
+/**
+ * @brief Whether street lamps stand at a place.
+ * @param[in] d  the place
+ * @return true if they do
+ */
+inline bool hasStreetLamps( const BiomeDef &d )
+{
+    return d.m_lampSpacing > 0.0f;
+}
+
+/**
+ * @brief Whether a place is built up: street lamps or cobbles. Not the same as a town (BiomeDef::m_town): a lit country
+ * road is built up, too.
+ * @param[in] d  the place
+ * @return true if it is
+ */
+inline bool builtUp( const BiomeDef &d )
+{
+    return hasStreetLamps( d ) || d.m_cobbles;
+}
+
+/**
+ * @brief Whether a place's road has three lanes or more each way: an expressway or a great street.
+ * @param[in] d  the place
+ * @return true if it has
+ */
+inline bool broadRoad( const BiomeDef &d )
+{
+    return d.m_lanes >= 3;
+}
 
 /**
  * @brief Whether a place may climb a pass in hairpins: its own numbered ones, or now and then in high mountains.

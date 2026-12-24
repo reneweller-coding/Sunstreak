@@ -6,6 +6,7 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place MONACO | MONTE CARLO | MONACO | GOLDEN
+    town
     sea 0 1 -10
     water 1E6E9A
     land 7A8A62 70805A 8A8A70
@@ -49,6 +50,7 @@ place ANDORRA | ANDORRA | ANDORRA | ALPINE
     p GAS_STATION 0.004 6 12
 
 place AMSTERDAM | AMSTERDAM | NETHERLANDS | OVERCAST
+    town
     pollution 27
     cobbles
     clouds 0.7
@@ -79,6 +81,7 @@ place AMSTERDAM | AMSTERDAM | NETHERLANDS | OVERCAST
     landmark AMSTERDAM_COIN_TOWER 20 30
 
 place LUXEMBOURG | LUXEMBOURG | LUXEMBOURG | MORNING
+    town
     pollution 22
     land 6EA04A 649444 76925A
     verge B8B0A0

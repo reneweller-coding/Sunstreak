@@ -29,6 +29,7 @@ place ESSAOUIRA | ESSAOUIRA | MOROCCO | MORNING | MARRAKESH-SAFI
     c F4F2EC F0EEE6
 
 place SIDI_BOU_SAID | SIDI BOU SAID | TUNISIA | NOON
+    town
     local سيدي بو سعيد
     sea 0 1 -20
     water 1E6AB0

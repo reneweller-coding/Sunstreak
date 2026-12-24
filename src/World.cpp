@@ -341,19 +341,6 @@ struct Plots
 };
 
 /**
- * @brief Whether a place's buildings make a town or a city.
- * @param[in] rule         the place
- * @param[in] tallChance   the chances of its high-rises summed up
- * @param[in] houseChance  and of its houses
- * @return true for a town
- */
-bool cityChances( const BiomeDef &rule, float tallChance, float houseChance )
-{
-    const bool townish = rule.m_lampSpacing > 0.0f || rule.m_cobbles || rule.m_lanes >= 3;
-    return tallChance >= 0.05f || ( townish && houseChance >= 0.05f );
-}
-
-/**
  * @brief Lays out a place's plots: as wide as its widest building, a city's rows some 300 m back (the skyline behind
  *        the street), a village's two or three.
  * @param[in] rule    the place
@@ -384,7 +371,7 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
                 widest = std::max( widest, models.landmarkFootprint( shape.first ) );
     }
     if ( p.m_count == 0 ) return p;
-    p.m_city = cityChances( rule, tallChance, houseChance );
+    p.m_city = rule.m_town;
     p.m_along = std::max( 8.0f, widest ) + ( p.m_city ? 4.0f : 7.0f );
     if ( p.m_city && p.m_styles->m_any )
     {   // Closed rows of houses fill a plot from end to end.
@@ -500,7 +487,7 @@ WaterTone mixTone( const WaterTone &a, const WaterTone &b, float t )
  */
 bool floats( const BiomeDef &d )
 {
-    return d.m_fresh || d.m_lampSpacing > 0.0f || d.m_cobbles;
+    return d.m_fresh || builtUp( d );
 }
 
 /**
@@ -621,14 +608,17 @@ bool inVillage( uint64_t seed, long j )
 
 bool townPlace( const BiomeDef &rule )
 {
-    float tallChance = 0.0f, houseChance = 0.0f;
-    for ( const PropRule &pr : rule.m_props )
-    {
-        bool tall = false;
-        if ( pr.m_perStage > 0 || pr.m_onWater || pr.m_soft || !plotted( pr.m_kind, tall ) ) continue;
-        ( tall ? tallChance : houseChance ) += pr.m_chance;
-    }
-    return cityChances( rule, tallChance, houseChance );
+    return rule.m_town;
+}
+
+bool hasBuildings( const BiomeDef &rule )
+{
+    return std::any_of( rule.m_props.begin(), rule.m_props.end(),
+                        []( const PropRule &pr )
+                        {
+                            bool tall = false;
+                            return pr.m_perStage == 0 && !pr.m_onWater && !pr.m_soft && plotted( pr.m_kind, tall );
+                        } );
 }
 
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )

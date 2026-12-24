@@ -48,6 +48,7 @@ place EMPTY_QUARTER | EMPTY QUARTER | SAUDI ARABIA | DESERT | EASTERN PROVINCE
     v 0
 
 place DUBAI | DUBAI | UAE | HAZE
+    town
     local دبي
     pollution 49
     sky 6A9ACC E8DCC0

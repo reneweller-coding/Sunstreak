@@ -1,6 +1,7 @@
 # More regions of the large countries of the Middle East and Africa.
 
 place RIYADH | RIYADH | SAUDI ARABIA | DESERT | RIYADH
+    town
     local الرياض
     pollution 64
     land D8B880 CCAC78 C8A878
@@ -79,6 +80,7 @@ place PERSEPOLIS | PERSEPOLIS | IRAN | DESERT | FARS
     p ADOBE 0.01 8 60
 
 place TEHRAN | TEHRAN | IRAN | HAZE | TEHRAN
+    town
     local تهران
     pollution 80
     fog 0.0024 D8C8B8
@@ -94,6 +96,7 @@ place TEHRAN | TEHRAN | IRAN | HAZE | TEHRAN
     landmark AZADI_TOWER 70 110
 
 place ISFAHAN | ISFAHAN | IRAN | GOLDEN | ISFAHAN
+    town
     local اصفهان
     sea 0 1 -5
     fresh
@@ -185,6 +188,7 @@ place SINAI | MOUNT SINAI | EGYPT | GOLDEN | SOUTH SINAI
     c C8A880 8A7A60
 
 place ALEXANDRIA | ALEXANDRIA | EGYPT | NOON | ALEXANDRIA
+    town
     local الإسكندرية
     pollution 74
     sea 1 0 -3
@@ -202,6 +206,7 @@ place ALEXANDRIA | ALEXANDRIA | EGYPT | NOON | ALEXANDRIA
     landmark ALEXANDRIA_SEA_FORT 34 50
 
 place ALGIERS | ALGIERS | ALGERIA | NOON | ALGIERS
+    town
     local الجزائر
     pollution 68
     sea 1 0 -20
@@ -242,6 +247,7 @@ place LEPTIS_MAGNA | LEPTIS MAGNA | LIBYA | NOON | MURQUB
     p ADOBE 0.01 8 60
 
 place KHARTOUM | KHARTOUM | SUDAN | DESERT | KHARTOUM
+    town
     local الخرطوم
     sea 1 0 -4
     fresh
@@ -405,6 +411,7 @@ place TSINGY | TSINGY DE BEMARAHA | MADAGASCAR | GOLDEN | MELAKY
     p HUT 0.01 8 60
 
 place CASABLANCA | CASABLANCA | MOROCCO | NOON | CASABLANCA
+    town
     local الدار البيضاء
     pollution 82
     sea 1 0 -4

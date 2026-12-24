@@ -1,6 +1,7 @@
 # New towns of the world tour, each with a building of its own (landmarks/60-cities-asia.txt).
 
 place HANOI | HANOI | VIETNAM | MIST | HANOI
+    town
     sky 98A8B8 E8DCC0
     fog 0.0013 D0CCC0
     land 6E8A4A 647E42 7A8E60
@@ -30,6 +31,7 @@ place HANOI | HANOI | VIETNAM | MIST | HANOI
     landmark HANOI_FLAG_TOWER 14 15 1.0
 
 place SAIGON | SAIGON | VIETNAM | TROPICAL | HO CHI MINH
+    town
     sky 6C9CD8 F4E4C8
     land 62904A 588640 6E9458
     drive 3 1.15 0.97 0
@@ -51,6 +53,7 @@ place SAIGON | SAIGON | VIETNAM | TROPICAL | HO CHI MINH
     landmark SAIGON_DECK_TOWER 130 190 0.6
 
 place PHNOM_PENH | PHNOM PENH | CAMBODIA | GOLDEN
+    town
     local ភ្នំពេញ
     sky 7098C8 F8D8A0
     fog 0.0010 F0D8B0
@@ -79,6 +82,7 @@ place PHNOM_PENH | PHNOM PENH | CAMBODIA | GOLDEN
     landmark PNH_CENTRAL_MARKET 27 29 1.0
 
 place MANILA | MANILA | PHILIPPINES | TROPICAL | METRO MANILA
+    town
     sky 5870B0 F89858
     fog 0.0009 F0B080
     sea 0 1 -3
@@ -106,6 +110,7 @@ place MANILA | MANILA | PHILIPPINES | TROPICAL | METRO MANILA
     landmark MANILA_GATE 14 15 1.0
 
 place TAIPEI | TAIPEI | TAIWAN | RAIN
+    town
     local 臺北
     ranges 5A7468 8A9C9A 5
     land 5E8A50 547E46 6E8C5C
@@ -128,6 +133,7 @@ place TAIPEI | TAIPEI | TAIWAN | RAIN
     landmark TAIPEI_MEMORIAL 30 32 1.0
 
 place KOLKATA | KOLKATA | INDIA | HAZE | WEST BENGAL
+    town
     local কলকাতা
     sky 90A4B8 F0CC98
     fog 0.0016 D8C4A8
@@ -155,6 +161,7 @@ place KOLKATA | KOLKATA | INDIA | HAZE | WEST BENGAL
     floating
 
 place JAIPUR | JAIPUR | INDIA | GOLDEN | RAJASTHAN
+    town
     local जयपुर
     sky 6898D0 F8D4A0
     fog 0.0008 F0D0A0
@@ -178,6 +185,7 @@ place JAIPUR | JAIPUR | INDIA | GOLDEN | RAJASTHAN
     landmark JAIPUR_HILL_FORT 140 220 1.0
 
 place COLOMBO | COLOMBO | SRI LANKA | TROPICAL
+    town
     local කොළඹ
     sky 5898D8 E8ECE8
     sea 0 1 -3
@@ -203,6 +211,7 @@ place COLOMBO | COLOMBO | SRI LANKA | TROPICAL
     landmark COLOMBO_LOTUS_TOWER 170 260 0.55
 
 place BUKHARA | BUKHARA | UZBEKISTAN | DESERT | BUKHARA
+    town
     sky 4C84D0 E8D8B8
     land C8A878 BC9C6C C0A880
     sand

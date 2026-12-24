@@ -80,11 +80,18 @@ int frontParticular( const BiomeDef &place );
 int frontErrors();
 
 /**
- * @brief Whether a place is a town or a city, built all along (World.cpp's plots).
+ * @brief Whether a place is a town or a city, built all along (World.cpp's plots): the "town" step of its data.
  * @param[in] place  the place
  * @return true if it is
  */
 bool townPlace( const BiomeDef &place );
+
+/**
+ * @brief Whether a place has houses or high-rises to lay out in plots: what a town needs.
+ * @param[in] place  the place
+ * @return true if it has
+ */
+bool hasBuildings( const BiomeDef &place );
 
 /**
  * @brief Cuts the land's rows off at a waterfront's wall: level up to it, then down under the water (beyond a canal up

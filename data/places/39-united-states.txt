@@ -177,6 +177,7 @@ place CORN_BELT | CORN BELT | USA | NOON | IOWA
     p POLE 0.15 6 6 1 1
 
 place ST_LOUIS | ST LOUIS | USA | HAZE | MISSOURI
+    town
     sea 1 0 -6
     fresh
     water 7A6A4A 0.85
@@ -289,6 +290,7 @@ place SPACE_COAST | SPACE COAST | USA | TROPICAL | FLORIDA
     p HOUSE 0.01 8 60
 
 place SAVANNAH | SAVANNAH | USA | HAZE | GEORGIA
+    town
     land 6A9A50 609048 6E8A58
     drive 2 0.6 1.0 6
     bends 0.25 0.25 0.1
@@ -417,6 +419,7 @@ place DELAWARE_COAST | DELAWARE COAST | USA | MORNING | DELAWARE
     p GRASS_TUFT 0.2 1 30
 
 place PHILADELPHIA | PHILADELPHIA | USA | MORNING | PENNSYLVANIA
+    town
     pollution 48
     land 6A8A58 628050 6A7A62
     drive 3 1.2 0.98 1
@@ -433,6 +436,7 @@ place PHILADELPHIA | PHILADELPHIA | USA | MORNING | PENNSYLVANIA
     landmark INDEPENDENCE_HALL 40 70
 
 place JERSEY_SHORE | JERSEY SHORE | USA | MORNING | NEW JERSEY
+    town
     sea 1 0 -2
     water 3A7A9A
     land D8D0B0 CCC4A4 8A9A70

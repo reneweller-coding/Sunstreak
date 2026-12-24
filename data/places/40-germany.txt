@@ -1,6 +1,7 @@
 # Germany, Land by Land: the Lander the first tour had left out.
 
 place COLOGNE | COLOGNE | GERMANY | OVERCAST | NORTH RHINE-WESTPHALIA
+    town
     pollution 37
     sea 1 0 -5
     fresh
@@ -38,6 +39,7 @@ place SAAR_LOOP | SAAR LOOP | GERMANY | MIST | SAARLAND
     landmark IRONWORKS 160 240 0.8
 
 place BREMEN | BREMEN | GERMANY | OVERCAST | BREMEN
+    town
     sea 0 1 -4
     fresh
     water 4A6A7A
@@ -68,6 +70,7 @@ place LUNEBURG_HEATH | LUNEBURG HEATH | GERMANY | GOLDEN | LOWER SAXONY
     p DUTCH_MILL 0.003 40 200
 
 place HAMBURG | HAMBURG | GERMANY | RAIN | HAMBURG
+    town
     pollution 27
     rain 0.2
     sea 1 0 -4

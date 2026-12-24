@@ -218,7 +218,7 @@ SoundPlace soundPlaceOf( const BiomeDef &def )
                 houses = houses || name.find( word ) != std::string::npos;
         }
     }
-    const bool town = def.m_lanes >= 3 || def.m_lampSpacing > 0.0f;
+    const bool town = broadRoad( def ) || hasStreetLamps( def );
     p.m_kinds = town ? PlaceTown : static_cast<uint8_t>( PlaceField | ( houses ? PlaceVillage : 0 ) );
     if ( std::max( def.m_terrain.m_waterLeft, def.m_terrain.m_waterRight ) > 0.5f )
         p.m_kinds |= def.m_fresh ? PlaceLake : PlaceCoast;

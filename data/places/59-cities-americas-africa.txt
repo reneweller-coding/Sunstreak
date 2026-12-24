@@ -1,6 +1,7 @@
 # New towns of the world tour, each with a building of its own (landmarks/59-cities-americas-africa.txt).
 
 place HAVANA | HAVANA | CUBA | GOLDEN
+    town
     sea 0 1 -2
     water 1E7A9A
     land 7E9A58 748E50 7A9460
@@ -22,6 +23,7 @@ place HAVANA | HAVANA | CUBA | GOLDEN
     pastel
 
 place FRENCH_QUARTER | NEW ORLEANS | USA | DUSK | LOUISIANA
+    town
     sea 0 1 -2
     fresh
     water 5A5A48
@@ -45,6 +47,7 @@ place FRENCH_QUARTER | NEW ORLEANS | USA | DUSK | LOUISIANA
     pastel
 
 place MONTREAL | MONTREAL | CANADA | MORNING | QUEBEC
+    town
     land 6E8A48 648040 70804C
     verge 9C968A
     ranges 6A7A6A 8A9AA8 5
@@ -62,6 +65,7 @@ place MONTREAL | MONTREAL | CANADA | MORNING | QUEBEC
     p AUTUMN_TREE 0.07 3 50
 
 place BOGOTA | BOGOTA | COLOMBIA | OVERCAST | BOGOTA
+    town
     land 4E7A3A 467034 4A6E40
     verge 9A8A7A
     ranges 3A5A40 5A7468 13
@@ -79,6 +83,7 @@ place BOGOTA | BOGOTA | COLOMBIA | OVERCAST | BOGOTA
     p WAX_PALM 0.01 6 60
 
 place QUITO | QUITO | ECUADOR | MORNING | PICHINCHA
+    town
     land 6A8A48 608040 68844C
     verge 9C9488
     ranges 4A6450 8098B0 12
@@ -97,6 +102,7 @@ place QUITO | QUITO | ECUADOR | MORNING | PICHINCHA
     p EUCALYPTUS 0.015 30 90
 
 place CUSCO | CUSCO | PERU | MORNING | CUSCO
+    town
     land 9A8A5A 8E8050 968660
     verge 9A8A78
     ranges 8A6A50 9A8A8A 11
@@ -113,6 +119,7 @@ place CUSCO | CUSCO | PERU | MORNING | CUSCO
     p EUCALYPTUS 0.01 40 110
 
 place CAPE_TOWN | CAPE TOWN | SOUTH AFRICA | MORNING | WESTERN CAPE
+    town
     sea 1 0 -4
     water 1E5E8A
     land 7A8A50 708048 76824E
@@ -132,6 +139,7 @@ place CAPE_TOWN | CAPE TOWN | SOUTH AFRICA | MORNING | WESTERN CAPE
     floating
 
 place NAIROBI | NAIROBI | KENYA | NOON | NAIROBI
+    town
     land 8A8A48 9A7A44 A0904E
     verge B06A44
     drive 3 1.2 0.97 8
@@ -148,6 +156,7 @@ place NAIROBI | NAIROBI | KENYA | NOON | NAIROBI
     p GIRAFFE 0.002 90 180
 
 place DAKAR | DAKAR | SENEGAL | HAZE
+    town
     sea 0 1 -2
     water 1A7A8A
     land D0B078 C4A46C C8AE7A
@@ -166,6 +175,7 @@ place DAKAR | DAKAR | SENEGAL | HAZE
     scatter CAR_RAPIDE 0.008 2 10
 
 place MELBOURNE | MELBOURNE | AUSTRALIA | OVERCAST | VICTORIA
+    town
     sea 1 0 -2
     fresh
     water 6A6448

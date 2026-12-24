@@ -4,6 +4,7 @@
 # of India's water pollution show in it. The ghat shapes are in landmarks/85-varanasi.txt, the bathers are the scenes
 # `bathing` of life.txt. Not a city (few houses): the water side then has the shore's scenes, not a town's.
 place VARANASI | VARANASI | INDIA | HAZE | UTTAR PRADESH
+    town
     local वाराणसी
     sky 8AA8C8 F0D8B0
     fog 0.0014 E0C8A0

@@ -65,6 +65,7 @@ place TOTTORI_DUNES | TOTTORI DUNES | JAPAN | NOON | CHUGOKU
     p HOUSE 0.01 8 60
 
 place KURASHIKI | KURASHIKI | JAPAN | MORNING | CHUGOKU
+    town
     local 倉敷
     sea 0 1 -2
     fresh
@@ -263,6 +264,7 @@ place BASHKORTOSTAN | BASHKIR URALS | RUSSIA | MORNING | VOLGA
     p YURT 0.004 20 120
 
 place TOMSK | TOMSK | RUSSIA | WINTER | SIBERIA
+    town
     local ТОМСК
     snow 0.4
     land E0E4EA D4DAE2 C8D0DA
@@ -281,6 +283,7 @@ place TOMSK | TOMSK | RUSSIA | WINTER | SIBERIA
     landmark TOMSK_FORT_TOWER 16 30
 
 place KHABAROVSK | AMUR | RUSSIA | MORNING | FAR EAST
+    town
     local АМУР
     sea 0 1 -8
     fresh
@@ -314,6 +317,7 @@ place SAKHALIN | SAKHALIN | RUSSIA | MIST | FAR EAST
     p COTTAGE 0.01 8 60
 
 place ANKARA | ANKARA | TURKEY | NOON | CENTRAL ANATOLIA
+    town
     pollution 64
     land A8A070 9C9468 A89A70
     drive 4 1.4 0.98 11
@@ -426,6 +430,7 @@ place ELQUI | ELQUI VALLEY | CHILE | NIGHT | COQUIMBO
     p ADOBE 0.01 8 60
 
 place SANTIAGO_CL | SANTIAGO | CHILE | MORNING | SANTIAGO
+    town
     pollution 71
     land 8A9A60 7E8E58 8A8A6A
     ranges 6A7080 F2F4F8 15
@@ -482,6 +487,7 @@ place CHIANG_RAI | CHIANG RAI | THAILAND | MORNING | CHIANG RAI
     p HUT 0.01 8 60
 
 place HOI_AN | HOI AN | VIETNAM | DUSK | QUANG NAM
+    town
     sea 0 1 -2
     fresh
     water 3A5A5A
@@ -498,6 +504,7 @@ place HOI_AN | HOI AN | VIETNAM | DUSK | QUANG NAM
     landmark HA_COVERED_BRIDGE 12 16
 
 place LAHORE | LAHORE | PAKISTAN | HAZE | PUNJAB
+    town
     local لاہور
     pollution 79
     fog 0.0026 D8C8A8
@@ -527,6 +534,7 @@ place SIWA | SIWA OASIS | EGYPT | DESERT | MATROUH
     c E8C078
 
 place PUDUCHERRY | PUDUCHERRY | INDIA | NOON | PUDUCHERRY
+    town
     local புதுச்சேரி
     sea 1 0 -4
     water 2A8AB0
@@ -544,6 +552,7 @@ place PUDUCHERRY | PUDUCHERRY | INDIA | NOON | PUDUCHERRY
     landmark PY_YELLOW_MANSION 24 30
 
 place CHANDIGARH | CHANDIGARH | INDIA | MORNING | CHANDIGARH
+    town
     local चंडीगढ़
     pollution 51
     land 7A9A50 709048 7A8A58

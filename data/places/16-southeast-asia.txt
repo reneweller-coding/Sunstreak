@@ -161,6 +161,7 @@ place BORNEO | BORNEO | MALAYSIA | HAZE | SABAH
     c 7A5A3A 6A5030
 
 place SINGAPORE | SINGAPORE | SINGAPORE | TROPICAL
+    town
     pollution 32
     land 5E9A48 569040 6A8A5A
     drive 3 1.2 1.0 1
@@ -236,6 +237,7 @@ place CHOCOLATE_HILLS | CHOCOLATE HILLS | PHILIPPINES | TROPICAL | BOHOL
     p HUT 0.01 8 60
 
 place BANGKOK | BANGKOK | THAILAND | NIGHT | BANGKOK
+    town
     local กรุงเทพฯ
     pollution 78
     land 5A6A58 526250 4A5A4A
@@ -272,6 +274,7 @@ place HA_GIANG | HA GIANG LOOP | VIETNAM | MIST | HA GIANG
     p BANANA 0.05 3 40
 
 place KUALA_LUMPUR | KUALA LUMPUR | MALAYSIA | HAZE | KUALA LUMPUR
+    town
     pollution 65
     land 5E8A48 568040 5A7A4E
     drive 4 1.5 0.96 1

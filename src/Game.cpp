@@ -3974,13 +3974,13 @@ void Game::updateAudio()
         const BiomeDef &def = biomeDef( mix.m_t < 0.5f ? mix.m_from : mix.m_to );
         const Terrain  &land = def.m_terrain;
         const uint16_t  flags = m_track->segment( static_cast<long>( m_car.m_s / SegmentLength ) ).m_flags;
-        const bool      city = def.m_lanes >= 3;
+        const bool      city = broadRoad( def );
         WeatherE        front = WeatherE::NONE;
         const float     k = frontAt( m_car.m_s, front );
         a.m_surf =
             std::max( land.m_waterLeft, land.m_waterRight ) > 0.5f ? ( land.m_seaLevel > -12.0f ? 1.0f : 0.55f ) : 0.0f;
         a.m_surfPan = clampf( land.m_waterRight - land.m_waterLeft, -1.0f, 1.0f );
-        a.m_city = city ? 0.85f : def.m_lampSpacing > 0.0f ? 0.3f : 0.0f;
+        a.m_city = city ? 0.85f : hasStreetLamps( def ) ? 0.3f : 0.0f;
         a.m_jungle = city                                   ? 0.0f
                      : def.m_climate == ClimateE::TROPICAL  ? 0.8f
                      : def.m_climate == ClimateE::TEMPERATE ? 0.2f

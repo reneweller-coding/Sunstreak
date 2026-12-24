@@ -82,7 +82,7 @@ void addWorldBiomes( std::vector<BiomeDef> &b )
         const bool japanOrKorea =
             std::strcmp( d.m_country, "JAPAN" ) == 0 || std::strcmp( d.m_country, "SOUTH KOREA" ) == 0;
         const int region = countryInfo( d.m_country ).m_station;
-        if ( d.m_lanes >= 3 )
+        if ( broadRoad( d ) )
             d.m_station = japanOrKorea ? StationCityPop : d.m_station;
         else if ( region >= 0 )
             d.m_station = region;

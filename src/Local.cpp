@@ -629,7 +629,7 @@ WaterTone waterToneOf( const BiomeDef &d, const PlaceClimate *c, bool inland, fl
     if ( !inland )
     {
         // The sea: only a town's harbour takes a little of the country's index.
-        if ( d.m_lampSpacing > 0.0f || d.m_cobbles )
+        if ( builtUp( d ) )
         {
             const float p = 0.2f * waterPollutionOf( d );
             t.m_color = grey( t.m_color, p );
@@ -741,7 +741,7 @@ void applyRoadCustoms( std::vector<BiomeDef> &table )
             continue;
         }
         const RoadCustoms &c = roadCustoms( d );
-        const bool         town = d.m_lampSpacing > 0.0f || d.m_cobbles;
+        const bool         town = builtUp( d );
         Surface           &sf = d.m_surface;
         d.m_laneWidth = c.m_width;
         d.m_lampTone = c.m_lamp;
@@ -751,7 +751,7 @@ void applyRoadCustoms( std::vector<BiomeDef> &table )
         if ( d.m_plastic < 0.0f ) d.m_plastic = c.m_plastic;
         if ( c.m_traffic > 0.0f ) d.m_traffic *= clampf( std::sqrt( c.m_traffic / 130.0f ), 0.75f, 1.5f );
         d.m_wear = d.m_unpaved ? 0.0f : clampf( ( 5.0f - c.m_quality ) / 2.8f, 0.0f, 1.0f );
-        if ( d.m_gravel < 0.0f ) d.m_gravel = town || d.m_unpaved || d.m_lanes >= 3 ? 0.0f : c.m_gravel;
+        if ( d.m_gravel < 0.0f ) d.m_gravel = town || d.m_unpaved || broadRoad( d ) ? 0.0f : c.m_gravel;
         d.m_studs = c.m_studs && !d.m_unpaved;
         // Concrete for some of the country's places, the same ones every time.
         const int lanes = std::max( 2, c.m_concreteLanes );
@@ -788,7 +788,7 @@ void applyRoadside( std::vector<BiomeDef> &table )
         const auto it = all.find( biomeKeyAt( i ) );
         if ( it == all.end() ) continue;
         const PlaceRoadside &r = it->second;
-        const bool           town = d.m_lampSpacing > 0.0f || d.m_cobbles;
+        const bool           town = builtUp( d );
         // Street lamps: sodium where the sample says so; LEDs take the orange out of a country's estimate.
         if ( r.m_lamp == 1 )
             d.m_lampTone = LampSodium;

@@ -1190,7 +1190,7 @@ void Game::draw()
             if ( s < m_car.m_s - 380.0 ) continue;
             if ( m_track->segment( static_cast<long>( s / SegmentLength ) ).m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) continue;
             const BiomeDef &d = biomeDef( m_track->stageBiome( m_track->stageAt( s ) ) );
-            if ( d.m_underwater || d.m_lampSpacing > 0.0f || d.m_climate == ClimateE::NONE ) continue;
+            if ( d.m_underwater || hasStreetLamps( d ) || d.m_climate == ClimateE::NONE ) continue;
             const bool  coast = d.m_terrain.m_waterLeft > 0.5f || d.m_terrain.m_waterRight > 0.5f;
             const bool  dry = d.m_climate == ClimateE::ARID && !coast;
             const float side = coast ? ( d.m_terrain.m_waterLeft > 0.5f ? -1.0f : 1.0f ) : ( ( key >> 20 ) & 1 ? 1.0f : -1.0f );

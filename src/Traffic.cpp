@@ -160,7 +160,7 @@ DrivePlace drivePlace( const BiomeDef &place, BiomeE id, bool wide )
     out.m_is = place.m_is;
     out.m_is.m_key = static_cast<int>( id );
     if ( !place.m_country ) out.m_is.m_fleet = -1;
-    out.m_town = wide || place.m_lampSpacing > 0.0f || place.m_cobbles;
+    out.m_town = wide || builtUp( place );
     return out;
 }
 

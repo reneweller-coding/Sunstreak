@@ -198,6 +198,7 @@ place FLORIDA_KEYS | FLORIDA KEYS | USA | TROPICAL | FLORIDA
     p HUT 0.01 8 60
 
 place MIAMI | MIAMI BEACH | USA | TROPICAL | FLORIDA
+    town
     sea 1 0 -2
     water 2AB0C8
     land E8DCC0 DCD0B4 6A9A5A
@@ -231,6 +232,7 @@ place SMOKY_MOUNTAINS | SMOKY MOUNTAINS | USA | HAZE | TENNESSEE
     c 8A6A4A 4A4A50
 
 place NEW_YORK | NEW YORK | USA | MORNING | NEW YORK
+    town
     pollution 58
     land 6A7A6A 627262 5A6A5A
     drive 4 1.5 0.98 1
@@ -332,6 +334,7 @@ place DENALI | DENALI | USA | ARCTIC | ALASKA
     p MOOSE 0.02 10 100
 
 place LA_FREEWAY | LOS ANGELES | USA | HAZE | CALIFORNIA
+    town
     pollution 68
     fog 0.0022 D8C8B0
     land 8A9A60 809058 9A9470
@@ -353,6 +356,7 @@ place LA_FREEWAY | LOS ANGELES | USA | HAZE | CALIFORNIA
     landmark LA_OBSERVATORY 50 65
 
 place HOLLYWOOD | HOLLYWOOD HILLS | USA | GOLDEN | CALIFORNIA
+    town
     land 9A9A58 909050 A0986A
     hills 30 20 -10
     drive 2 0.7 0.98 0
@@ -380,6 +384,7 @@ place NAPA | NAPA VALLEY | USA | GOLDEN | CALIFORNIA
     c E8DCC0 C85A3A
 
 place SAN_FRANCISCO | SAN FRANCISCO | USA | MIST | CALIFORNIA
+    town
     pollution 48
     fog 0.003 E0E4E8
     sea 0 1 -8
@@ -420,6 +425,7 @@ place OREGON_COAST | OREGON COAST | USA | OVERCAST | OREGON
     c C8B898 4A4A50
 
 place SEATTLE | SEATTLE | USA | RAIN | WASHINGTON
+    town
     pollution 39
     rain 0.3
     sea 0 1 -4
@@ -565,6 +571,7 @@ place MOUNT_RUSHMORE | BLACK HILLS | USA | MORNING | SOUTH DAKOTA
     p COTTAGE 0.01 8 60
 
 place CHICAGO | CHICAGO | USA | OVERCAST | ILLINOIS
+    town
     pollution 50
     sea 1 0 -3
     fresh
@@ -636,6 +643,7 @@ place BLUE_RIDGE | BLUE RIDGE PARKWAY | USA | HAZE | VIRGINIA
     c E88AB0
 
 place WASHINGTON_DC | WASHINGTON | USA | MORNING | DISTRICT OF COLUMBIA
+    town
     pollution 42
     land 6A9A50 609048 6A8A5A
     drive 3 1.2 1.0 1
@@ -742,6 +750,7 @@ place SEA_TO_SKY | SEA TO SKY HIGHWAY | CANADA | MIST | BRITISH COLUMBIA
     p CABIN 0.01 8 60
 
 place NIAGARA | NIAGARA FALLS | CANADA | MORNING | ONTARIO
+    town
     sea 0 1 -20
     fresh
     water 4A8A9A
@@ -768,6 +777,7 @@ place NIAGARA | NIAGARA FALLS | CANADA | MORNING | ONTARIO
     landmark NIAGARA_RAINBOW_BRIDGE 100 130 0.8
 
 place TORONTO | TORONTO | CANADA | MORNING | ONTARIO
+    town
     pollution 38
     sea 1 0 -3
     fresh
@@ -794,6 +804,7 @@ place TORONTO | TORONTO | CANADA | MORNING | ONTARIO
     c F2F2EE 3A3A40
 
 place QUEBEC_CITY | QUEBEC CITY | CANADA | WINTER | QUEBEC
+    town
     pollution 36
     cobbles
     snow 0.4

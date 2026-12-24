@@ -1,6 +1,7 @@
 # New towns of the world tour, each with a building of its own (landmarks/58-cities-south-europe-orient.txt).
 
 place FLORENCE | FLORENCE | ITALY | GOLDEN | TUSCANY
+    town
     pollution 55
     cobbles
     sky 7AA8D8 F4DCB0
@@ -41,6 +42,7 @@ place FLORENCE | FLORENCE | ITALY | GOLDEN | TUSCANY
     scatter ROMAN_DRINKING_FOUNTAIN 0.004 2 6
 
 place NAPLES | NAPLES | ITALY | NOON | CAMPANIA
+    town
     pollution 60
     cobbles
     sky 4A90E0 D8E8F4
@@ -75,6 +77,7 @@ place NAPLES | NAPLES | ITALY | NOON | CAMPANIA
     scatter SCOOTER_ROW 0.006 1 4
 
 place SEVILLE | SEVILLE | SPAIN | GOLDEN | ANDALUSIA
+    town
     pollution 45
     cobbles
     sky 4A8CE0 F8E0B0
@@ -111,6 +114,7 @@ place SEVILLE | SEVILLE | SPAIN | GOLDEN | ANDALUSIA
     scatter PLAZA_FOUNTAIN 0.004 8 25
 
 place PORTO | PORTO | PORTUGAL | MORNING
+    town
     pollution 30
     cobbles
     sky 8AB4DC F0E4D4
@@ -148,6 +152,7 @@ place PORTO | PORTO | PORTUGAL | MORNING
     scatter LISBON_TRAM 0.008 1 5
 
 place TBILISI | TBILISI | GEORGIA | GOLDEN
+    town
     local თბილისი
     pollution 55
     sky 6A9CD4 F4D8A8
@@ -189,6 +194,7 @@ place TBILISI | TBILISI | GEORGIA | GOLDEN
     scatter URBAN_GONDOLA 0.006 20 70
 
 place BEIRUT | BEIRUT | LEBANON | MORNING
+    town
     local بيروت
     pollution 80
     sky 5A98E0 E8ECE8
@@ -226,6 +232,7 @@ place BEIRUT | BEIRUT | LEBANON | MORNING
     scatter SATELLITE_DISH_ROOFS 0.004 20 60
 
 place CAIRO | CAIRO | EGYPT | HAZE | CAIRO
+    town
     local القاهرة
     pollution 97
     sky 9AB4D0 E8D0A8
@@ -259,6 +266,7 @@ place CAIRO | CAIRO | EGYPT | HAZE | CAIRO
     scatter SATELLITE_DISH_ROOFS 0.006 20 60
 
 place FEZ | FEZ | MOROCCO | GOLDEN | FES-MEKNES
+    town
     local فاس
     pollution 60
     cobbles
@@ -288,6 +296,7 @@ place FEZ | FEZ | MOROCCO | GOLDEN | FES-MEKNES
     scatter SPICE_CONES_STALL 0.008 2 6
 
 place SANAA | SANAA | YEMEN | GOLDEN | SANAA
+    town
     local صنعاء
     pollution 65
     sky 3E7CD0 F0D4A8
@@ -317,6 +326,7 @@ place SANAA | SANAA | YEMEN | GOLDEN | SANAA
     scatter CLAY_POT_STALL 0.008 2 6
 
 place TEL_AVIV | TEL AVIV | ISRAEL | NOON
+    town
     local תל אביב
     pollution 45
     sky 4C96E8 DCEAF4

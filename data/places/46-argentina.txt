@@ -140,6 +140,7 @@ place LA_PAMPA | LA PAMPA | ARGENTINA | GOLDEN | LA PAMPA
     p COTTAGE 0.01 8 60
 
 place SANTA_FE_AR | ROSARIO | ARGENTINA | MORNING | SANTA FE
+    town
     sea 1 0 -6
     fresh
     water 7A6A4A 0.85

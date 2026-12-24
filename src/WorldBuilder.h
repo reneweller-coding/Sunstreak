@@ -870,7 +870,9 @@ public:
         const char       *name = m_d.m_name, *country = m_d.m_country, *region = m_d.m_region, *island = m_d.m_island;
         const Environment env = m_d.m_env;
         const ClimateE    climate = m_d.m_climate;
+        const bool        town = m_d.m_town;
         m_d = src;
+        m_d.m_town = town;   // only its own "town" step says so
         m_d.m_name = name;
         m_d.m_country = country;
         m_d.m_region = region;
@@ -905,6 +907,16 @@ public:
     W &cobbles()
     {
         m_d.m_cobbles = true;
+        return *this;
+    }
+
+    /**
+     * @brief Says that its houses make a town or a city.
+     * @return this
+     */
+    W &town()
+    {
+        m_d.m_town = true;
         return *this;
     }
 

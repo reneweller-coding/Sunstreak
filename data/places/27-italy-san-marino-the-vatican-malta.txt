@@ -27,6 +27,7 @@ place STELVIO | STELVIO PASS | ITALY | ALPINE | LOMBARDY
     c E8E0D0 6A4A3A
 
 place VENICE | VENICE | ITALY | HAZE | VENETO
+    town
     sea 0 1 -1.5
     water 4A7E76 0.9
     land B89A7A AC8E70 A89A80
@@ -76,6 +77,7 @@ place CINQUE_TERRE | CINQUE TERRE | ITALY | GOLDEN | LIGURIA
     c E8D8C0 6A6060
 
 place PISA | PISA | ITALY | NOON | TUSCANY
+    town
     land 8EA458 849A50 9AA066
     fields 0.4 D8B860 8AA050 A88A58
     hills 6 0 0
@@ -93,6 +95,7 @@ place PISA | PISA | ITALY | NOON | TUSCANY
     c EEE6D4 A8583A
 
 place ROME | ROME | ITALY | GOLDEN | LAZIO
+    town
     pollution 48
     land 8A9A60 809058 9A9470
     road 6A6A70
@@ -131,6 +134,7 @@ place SAN_MARINO | SAN MARINO | SAN MARINO | MORNING
     p OLIVE 0.06 6 60
 
 place VATICAN | VATICAN CITY | VATICAN | NOON
+    town
     land 8A9A60 809058 9A9470
     road 6E6E72
     drive 2 0.9 1.0 6
@@ -182,6 +186,7 @@ place SARDINIA | SARDINIA | ITALY | NOON | SARDINIA
     p OLIVE 0.05 6 60
 
 place MALTA | VALLETTA | MALTA | NOON
+    town
     sea 0 1 -10
     water 1E6AA0
     land C8B888 BCAC7E B8A880

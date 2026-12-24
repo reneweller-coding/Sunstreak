@@ -12,6 +12,7 @@ place TSONJIN_BOLDOG | TSONJIN BOLDOG | MONGOLIA | MORNING | TOV
     landmark GENGHIS_STATUE 60 100 1.2
 
 place ISLAMABAD | ISLAMABAD | PAKISTAN | MORNING | ISLAMABAD
+    town
     local اسلام آباد
     pollution 42
     land 6A9A48 609040 6A8A58
@@ -38,6 +39,7 @@ place BAMIYAN_VALLEY | BAMIYAN | AFGHANISTAN | GOLDEN | BAMIYAN
     landmark BAMIYAN 60 100
 
 place YANGON | YANGON | MYANMAR | GOLDEN | YANGON
+    town
     local ရန်ကုန်
     pollution 90
     land 6A9A48 609040 6A8A58
@@ -149,6 +151,7 @@ place CAMERON_HIGHLANDS | CAMERON HIGHLANDS | MALAYSIA | MIST | PAHANG
     c 7A5A3A 6A5030
 
 place AUCKLAND | AUCKLAND | NEW ZEALAND | MORNING | AUCKLAND
+    town
     pollution 31
     island NORTH ISLAND
     sea 1 0 -4

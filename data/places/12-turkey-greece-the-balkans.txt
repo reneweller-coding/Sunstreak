@@ -38,6 +38,7 @@ place LYCIAN_COAST | LYCIAN COAST | TURKEY | NOON | MEDITERRANEAN
     floating
 
 place ISTANBUL | ISTANBUL | TURKEY | GOLDEN | MARMARA
+    town
     pollution 67
     sea 0 1 -6
     water 2A5A80

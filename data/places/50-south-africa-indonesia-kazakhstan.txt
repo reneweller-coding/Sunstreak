@@ -11,6 +11,7 @@ place LIMPOPO | LIMPOPO | SOUTH AFRICA | GOLDEN | LIMPOPO
     p RONDAVEL 0.008 10 60
 
 place JOHANNESBURG | JOHANNESBURG | SOUTH AFRICA | GOLDEN | GAUTENG
+    town
     pollution 62
     land 9A9A70 8E8E66 A09A7A
     drive 4 1.4 0.98 12
@@ -91,6 +92,7 @@ place SUMATRA | LAKE TOBA | INDONESIA | MIST | NORTH SUMATRA
     c 7A5A3A 6A5030
 
 place JAKARTA | JAKARTA | INDONESIA | HAZE | JAKARTA
+    town
     pollution 85
     sea 0 1 -4
     water 3A5A60
@@ -191,6 +193,7 @@ place BAIKONUR | BAIKONUR | KAZAKHSTAN | DESERT | KYZYLORDA
     landmark ROCKET 200 300 1.1
 
 place ASTANA | ASTANA | KAZAKHSTAN | WINTER | ASTANA
+    town
     local АСТАНА
     pollution 55
     snow 0.3
