@@ -220,6 +220,25 @@ uint8_t seasonBit( const SeasonLook &s )
 }
 
 /**
+ * @brief The species whose bare boughs stand for an older leafy model in winter.
+ * @param[in] k  the prop
+ * @return its number (floraSpecies()), or -1 for what keeps its own form
+ */
+int bareProxy( PropKindE k )
+{
+    static const int oak = floraByName( "oak" ), birch = floraByName( "birch" ), poplar = floraByName( "poplar" ),
+                     lime = floraByName( "lime" );
+    switch ( k )
+    {
+    case PropKindE::OAK: return oak;
+    case PropKindE::BROADLEAF: return lime;
+    case PropKindE::BIRCH: return birch;
+    case PropKindE::POPLAR: return poplar;
+    default: return -1;
+    }
+}
+
+/**
  * @brief Whether a kind is a building that stands on a plot in a town, a city or a village.
  * @param[in] k     the kind
  * @param[out] tall  a high-rise
@@ -3396,6 +3415,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     street2.m_rule = &rule;
                     street2.m_styles = plots.m_styles;
                     street2.m_season = A.m_season;
+                    street2.m_month = monthOf( m_seasons.dateAt( static_cast<double>( j ) * SegmentLength ) );
                     street2.m_roadColour = scaleColor( sf.m_road, 1.02f );
                     street2.m_out = Vector3Scale( A.m_right, side );
                     street2.m_along = A.m_forward;
@@ -3559,18 +3579,24 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 // A crown from a ring of corners up to a point and down to a point.
                 auto crown = [&]( Vector3 at0, float radius, float up, float down, Color top, Color under, float turn, int sides )
                 {
-                    Vector3 ring[6];
+                    Vector3 low[6], high[6];
                     for ( int k = 0; k < sides; ++k )
                     {
                         const float a = turn + Tau * static_cast<float>( k ) / static_cast<float>( sides );
-                        // (A little in and out, so that it is no spinning top.)
-                        const float r = radius * ( k % 2 ? 0.86f : 1.1f );
-                        ring[k] = Vector3{ at0.x + std::cos( a ) * r, at0.y + ( k % 2 ? up * 0.12f : 0.0f ), at0.z + std::sin( a ) * r };
+                        // (A little in and out, so that it is no turned thing.)
+                        const float r = radius * ( k % 2 ? 0.9f : 1.1f );
+                        low[k] = Vector3{ at0.x + std::cos( a ) * r, at0.y - down * 0.42f, at0.z + std::sin( a ) * r };
+                        const float b = a + Tau * 0.5f / static_cast<float>( sides );
+                        high[k] = Vector3{ at0.x + std::cos( b ) * r * 0.78f, at0.y + up * 0.55f, at0.z + std::sin( b ) * r * 0.78f };
                     }
+                    const Color side = lerpColor( under, top, 0.5f );
                     for ( int k = 0; k < sides; ++k )
                     {
-                        props.tri( ring[k], ring[( k + 1 ) % sides], Vector3{ at0.x, at0.y + up, at0.z }, top );
-                        props.tri( ring[( k + 1 ) % sides], ring[k], Vector3{ at0.x, at0.y - down, at0.z }, under );
+                        const int n = ( k + 1 ) % sides;
+                        props.tri3( low[n], low[k], high[k], side, side, top );
+                        props.tri3( high[k], high[n], low[n], top, top, side );
+                        props.tri( high[n], high[k], Vector3{ at0.x, at0.y + up, at0.z }, top );
+                        if ( sides > 4 ) props.tri( low[k], low[n], Vector3{ at0.x, at0.y - down, at0.z }, under );   // (not seen further back)
                     }
                 };
                 for ( int row = 0; row < 5; ++row )
@@ -3604,16 +3630,60 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         own = scaleColor( keys[0], shade );
                         spread = clampf( std::sqrt( sp.m_width / sp.m_height / 0.55f ), 0.65f, 1.3f );
                     }
-                    if ( conifer )
+                    // What shape: a pointed conifer, a pine with its crown high up, a bare tree, else a round crown.
+                    const CrownE form = species >= 0 ? floraSpecies()[static_cast<size_t>( species )].m_form
+                                        : conifer    ? CrownE::SPIRE
+                                                     : CrownE::DOME;
+                    const bool high = form == CrownE::SCOTS || form == CrownE::CEDAR || form == CrownE::CLOUD ||
+                                      form == CrownE::UMBRELLA;
+                    const bool bareHere = A.m_season.m_bare > 0.5f && species >= 0 &&
+                                          !floraSpecies()[static_cast<size_t>( species )].m_evergreen;
+                    if ( bareHere )
+                    {
+                        SeasonLook snowOn{};
+                        snowOn.m_winter = white;
+                        if ( row < 2 )
+                            props.append( floraBare( species, static_cast<int>( g & 1u ), FloraLodE::FAR ), foot, h2 * Tau,
+                                          tall / floraSpecies()[static_cast<size_t>( species )].m_height, 1.0f, nullptr, &snowOn, h3 );
+                        else
+                        {   // Further back a trunk and a few boughs do.
+                            const Color wood = lerpColor( Color{ 90, 80, 74, 255 }, Snow, 0.4f * white );
+                            props.tube( foot, Vector3{ foot.x, foot.y + tall * 0.5f, foot.z }, 0.2f, 3, wood );
+                            for ( int b = 0; b < 5; ++b )
+                            {
+                                const float   a = h2 * Tau + 2.39996f * static_cast<float>( b );
+                                const float   y = foot.y + tall * ( 0.3f + 0.08f * static_cast<float>( b ) );
+                                const Vector3 end = { foot.x + std::cos( a ) * tall * 0.22f, y + tall * 0.3f,
+                                                      foot.z + std::sin( a ) * tall * 0.22f };
+                                props.tri( Vector3{ foot.x, y, foot.z }, Vector3{ foot.x, y + tall * 0.05f, foot.z }, end, wood );
+                            }
+                        }
+                    }
+                    else if ( conifer && !high )
                     {
                         const Color fir = species >= 0 ? own : scaleColor( Color{ 30, 84, 46, 255 }, shade );
                         const Color tip = lerpColor( scaleColor( fir, 1.12f ), Snow, 0.75f * white );
                         const Color skirt = lerpColor( fir, Snow, 0.35f * white );
-                        props.cylinder( Vector3{ foot.x, foot.y + tall * ( row < 2 ? 0.14f : 0.0f ), foot.z }, tall * 0.25f,
-                                        0.0f, tall * 0.56f, 5, skirt, Mat{}, h2 * Tau );
-                        if ( row < 3 )
-                            props.cylinder( Vector3{ foot.x, foot.y + tall * 0.46f, foot.z }, tall * 0.17f, 0.0f,
-                                            tall * 0.54f, 5, tip, Mat{}, h4 * Tau );
+                        const float broad = form == CrownE::SPIRE ? 0.82f : form == CrownE::LARCH ? 0.9f : 1.08f;
+                        const int   tiers = row < 2 ? 3 : 2, sides = row < 2 ? 8 : 6;
+                        for ( int k = 0; k < tiers; ++k )
+                        {   // Tiers of boughs, their ends uneven and hanging.
+                            const float f = static_cast<float>( k ) / static_cast<float>( tiers );
+                            const float y = foot.y + tall * ( 0.16f + 0.62f * f );
+                            const float r = tall * 0.25f * broad * ( 1.0f - 0.62f * f );
+                            const float apex = k == tiers - 1 ? foot.y + tall : y + tall * ( row < 2 ? 0.36f : 0.5f );
+                            auto        end = [&]( int i )
+                            {
+                                const uint64_t id = g * 64 + static_cast<uint64_t>( k * 16 + i % sides );
+                                const float    at0 = h2 * Tau + Tau * static_cast<float>( i % sides ) / static_cast<float>( sides ) +
+                                                  0.6f * static_cast<float>( k );
+                                const float    out = r * ( 0.8f + 0.36f * hashFloat( seed + 88, id ) );
+                                return Vector3{ foot.x + std::cos( at0 ) * out, y - tall * 0.07f * hashFloat( seed + 89, id ),
+                                                foot.z + std::sin( at0 ) * out };
+                            };
+                            for ( int i = 0; i < sides; ++i )
+                                props.tri( end( i + 1 ), end( i ), Vector3{ foot.x, apex, foot.z }, k == tiers - 1 ? tip : skirt );
+                        }
                     }
                     else
                     {
@@ -3626,15 +3696,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                             leaf = lerpColor( leaf, Color{ 132, 196, 96, 255 }, 0.3f * A.m_season.m_spring );
                         }
                         const Color top = lerpColor( scaleColor( leaf, 1.1f ), Snow, 0.6f * white );
-                        // The front rows' crowns have a corner more.
-                        crown( Vector3{ foot.x, foot.y + tall * 0.5f, foot.z }, tall * 0.34f * spread, tall * 0.5f, tall * 0.24f, top,
-                               scaleColor( leaf, 0.72f ), h2 * Tau, row < 2 ? 6 : 5 );
+                        const float middle = high ? 0.78f : 0.56f;
+                        const float radius = tall * ( high ? 0.27f : 0.32f ) * spread;
+                        // A round crown: two rings of corners, a low cap above and below (the front rows a corner more).
+                        crown( Vector3{ foot.x, foot.y + tall * middle, foot.z }, radius, tall * ( high ? 0.2f : 0.4f ),
+                               tall * ( high ? 0.1f : 0.28f ), top, scaleColor( leaf, 0.74f ), h2 * Tau, row < 2 ? 6 : 4 );
                     }
                     // The light runs round the crowns, for no triangle more, and they are leaves.
-                    props.smoothNormals( crownFirst, conifer ? 75.0f : 180.0f );
-                    props.leaves( crownFirst );
-                    if ( row < 2 )
-                        props.tube( foot, Vector3{ foot.x, foot.y + tall * ( conifer ? 0.2f : 0.34f ), foot.z }, 0.26f, 3,
+                    if ( !bareHere ) props.smoothNormals( crownFirst, conifer && !high ? 75.0f : 180.0f );
+                    if ( !bareHere ) props.leaves( crownFirst );
+                    if ( row < 2 && !bareHere )
+                        props.tube( foot, Vector3{ foot.x, foot.y + tall * ( high ? 0.72f : conifer ? 0.2f : 0.34f ), foot.z }, 0.26f, 3,
                                     bark );
                 }
             }
@@ -3917,14 +3989,34 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float        h = hashFloat( key + 13, static_cast<uint64_t>( j ) );
                 const float        pick = blooms ? h : 0.3f + 0.7f * h;
                 const int          twin = static_cast<int>( variant & 1u );
+                // Where snow lies nothing flowers and no fern or fresh leaf stands; lupins and flower bushes keep to their
+                // months. A deciduous tree of winter is bare: boughs and twigs, no crown.
+                const int  month = monthOf( m_seasons.dateAt( sj ) ), northern = floraLocalMonth( month, rule );
+                const bool snowed = !style && ( floraWhiteGround( rule ) ||
+                                                std::max( { A.m_season.m_winter, 0.85f * landRow( j ).m_snowCover,
+                                                            snowAt( j, static_cast<float>( c.m_origin.m_y ) +
+                                                                           groundY( j, h2, side * ( A.m_edge + dist ) ) ) } ) > 0.4f );
+                if ( !style )
+                {
+                    if ( snowed && ( kind == KindT::FERN || kind == KindT::BANANA || kind == KindT::FLOWER_BUSH ) && species < 0 )
+                        return;
+                    if ( kind == KindT::LUPIN && ( snowed || northern < 4 || northern > 7 ) ) return;
+                }
+                const bool bare = !style && A.m_season.m_bare > 0.5f &&
+                                  ( species >= 0 ? !floraSpecies()[static_cast<size_t>( species )].m_evergreen &&
+                                                       !floraBlooms( floraSpecies()[static_cast<size_t>( species )], month, rule )
+                                                 : bareProxy( kind ) >= 0 );
+                if ( bare && species < 0 ) species = bareProxy( kind );
+                const bool         keyed = species >= 0 || defaults != nullptr;
+                const MeshBuilder &full = bare           ? floraBare( species, twin, FloraLodE::MID )
+                                          : species >= 0 ? floraMesh( species, twin, FloraLodE::MID )
+                                                         : models.prop( model, variant );
                 if ( species >= 0 )
                 {   // A species takes its colours from the month and the season itself.
                     look = A.m_season;
-                    floraColours( floraSpecies()[static_cast<size_t>( species )], monthOf( m_seasons.dateAt( sj ) ), rule, look, h, keys );
+                    floraColours( floraSpecies()[static_cast<size_t>( species )], month, rule, look, h, keys );
                     if ( kind == KindT::SNOW_PINE ) look.m_winter = std::max( look.m_winter, 0.95f );
                 }
-                const bool         keyed = species >= 0 || defaults != nullptr;
-                const MeshBuilder &full = species >= 0 ? floraMesh( species, twin, FloraLodE::MID ) : models.prop( model, variant );
                 const Vector3      ext = Vector3Scale( extentOf( full ), scale );
                 // Nothing of it on the road: facing the road, its front (from some a walkway reaches far); turned as
                 // it will, its longest reach.
@@ -4090,12 +4182,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
 
                 // Up close in full; from afar (and deep beside the road) lighter; landmarks always in full.
-                const MeshBuilder &far = species >= 0         ? floraMesh( species, twin, FloraLodE::FAR )
+                const MeshBuilder &far = bare                 ? floraBare( species, twin, FloraLodE::FAR )
+                                         : species >= 0       ? floraMesh( species, twin, FloraLodE::FAR )
                                          : pr.m_perStage > 0 ? full
                                                              : models.propFar( model, variant );
                 // Trees and bushes close by are round; further out the lighter forms do, so that a forest stays cheap.
                 const MeshBuilder &near = d > LodLateral        ? far
                                           : d > RoundReach     ? full
+                                          : bare               ? floraBare( species, twin, FloraLodE::NEAR )
                                           : species >= 0       ? floraMesh( species, twin, FloraLodE::NEAR )
                                                                : models.propRound( model, variant );
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
@@ -4496,7 +4590,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                 c.m_colliders.push_back( { ps + static_cast<double>( a ), lf, 0.5f, true, true } );
                 }
                 // A bush or two beside the house.
-                const PropKindE plant = green ? ( h6 < 0.5f ? KindT::FLOWER_BUSH : KindT::BUSH ) : KindT::AGAVE;
+                // (No flowers in the snow or out of their season.)
+                const int       gardenMonth = floraLocalMonth( monthOf( m_seasons.dateAt( sj ) ), rule );
+                const bool      flowering = gardenMonth >= 3 && gardenMonth <= 8 && A.m_season.m_winter < 0.4f && !floraWhiteGround( rule );
+                const PropKindE plant = green ? ( h6 < 0.5f && flowering ? KindT::FLOWER_BUSH : KindT::BUSH ) : KindT::AGAVE;
                 SeasonLook      garden = A.m_season;
                 for ( int b = 0; b < 1 + ( h5 > 0.6f ? 1 : 0 ); ++b )
                 {
@@ -4594,7 +4691,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 VergeSpot &vs = vergeSpots[static_cast<size_t>( ( j - i0 ) * 2 + ( side > 0.0f ? 1 : 0 ) )];
                 const bool common = rule.m_country && !rule.m_underwater && !tunnel && !bridge && !viaduct && !hasRunway &&
                                     !forkLand && seg.m_gallery == 0 && reachHere <= 0.0f;
-                vs.m_land = common && !wet && !railed && !street && !built && A.m_season.m_winter < 0.5f && landRow( j ).m_snowCover < 0.3f;
+                vs.m_land = common && !wet && !railed && !street && !built && A.m_season.m_winter < 0.4f &&
+                            landRow( j ).m_snowCover < 0.3f && !floraWhiteGround( rule );
                 vs.m_lake = common && wet && A.m_fresh > 0.5f && !landRow( j ).m_front[side < 0.0f ? 0 : 1];
                 vs.m_pond = common && !wet && !street && !built && A.m_terrain.m_ponds > 0.0f;
             }

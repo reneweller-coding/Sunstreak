@@ -302,6 +302,29 @@ void broadleaf( MeshBuilder &m, const Broadleaf &tree, size_t budget )
 }
 
 /**
+ * @brief A soft hanging curtain of leaves: a sheet cut into strands, the further down the thinner.
+ * @param[in,out] m       the mesh
+ * @param[in]     around  where on the crown it hangs
+ * @param[in]     out     how far from the middle at its top
+ * @param[in]     wide    its width
+ * @param[in]     from    the height of its top
+ * @param[in]     to      and of its hem
+ */
+void curtain( MeshBuilder &m, float around, float out, float wide, float from, float to )
+{
+    const Vector3 o = { std::cos( around ), 0, std::sin( around ) }, al = { -o.z * wide * 0.5f, 0, o.x * wide * 0.5f };
+    const Vector3 n = Vector3Normalize( { o.x, 0.5f, o.z } );
+    const Vector3 top = { o.x * out, from, o.z * out }, low = { o.x * out * 1.1f, to, o.z * out * 1.1f };
+    const Vector3 a = Vector3Subtract( top, al ), b = Vector3Add( top, al ), c = Vector3Add( low, al ), d = Vector3Subtract( low, al );
+    const Color   dark = keyA( 0.8f ), light = keyA( 0.98f );
+    // (One side is enough: the world is drawn without culling.)
+    m.triSmooth( a, b, c, n, n, n, dark, dark, light );
+    m.fronded( { 0.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 1.0f } );
+    m.triSmooth( a, c, d, n, n, n, dark, light, light );
+    m.fronded( { 0.0f, 1.0f, 0.0f }, { 0.0f, 1.0f, 1.0f } );
+}
+
+/**
  * @brief The tiers of a conifer: each a cap with a ragged edge whose longer points hang. 3 * sides triangles a tier.
  * @param[in,out] m       the mesh
  * @param[in]     foot    the lowest edge's height
@@ -312,46 +335,55 @@ void broadleaf( MeshBuilder &m, const Broadleaf &tree, size_t budget )
  * @param[in]     paint   the needles
  * @param[in]     snow    0..1 how much of each tier is white
  * @param[in]     seed    its raggedness
+ * @param[in]     droop    how far the bough ends hang, in tier steps
+ * @param[in]     taper    how much narrower the highest tier is (0..1)
+ * @param[in]     overlap  how many steps high a tier is
  */
 void conifer( MeshBuilder &m, float foot, float top, float radius, int tiers, int sides, const Paint &paint, float snow,
-              unsigned seed )
+              unsigned seed, float droop = 0.32f, float taper = 0.72f, float overlap = 1.85f )
 {
-    const float step = ( top - foot ) / ( static_cast<float>( tiers ) + 0.9f );
+    const float step = ( top - foot ) / ( static_cast<float>( tiers ) - 1.0f + overlap );
     const Color  white = { 236, 242, 250, 255 };
     const size_t first = m.vertexCount();
     for ( int t = 0; t < tiers; ++t )
     {
         const float f = static_cast<float>( t ) / static_cast<float>( tiers );
-        const float r = radius * ( 1.0f - 0.72f * f );
+        const float r = radius * ( 1.0f - taper * f );
         const float y = foot + step * static_cast<float>( t );
-        const float apex = t == tiers - 1 ? top : y + step * 1.85f;
-        const float light = 0.88f + 0.3f * f;
+        const float apex = t == tiers - 1 ? top : y + step * overlap;
+        const float light = 0.9f + 0.26f * f;
+        // Round the tier: the inner ring, and the rim where the boughs end, each at its own reach and hang.
         auto point = [&]( int i, int ring, Vector3 &n )
         {
             const int   j = i % sides;
             const float h = hashFloat( seed, static_cast<uint64_t>( t * 64 + j ) );
-            const float a = Tau * ( static_cast<float>( j ) + 0.4f * ( h - 0.5f ) ) / static_cast<float>( sides ) +
+            const float h2 = hashFloat( seed + 5, static_cast<uint64_t>( t * 64 + j ) );
+            const float a = Tau * ( static_cast<float>( j ) + 0.35f * ( h - 0.5f ) ) / static_cast<float>( sides ) +
                             0.55f * static_cast<float>( t );
-            const bool  out = j % 2 == 0;
-            const float rr = ring ? r * ( out ? 0.95f + 0.2f * h : 0.6f + 0.12f * h ) : r * 0.52f;
-            const float yy = ring ? y + step * ( out ? -0.28f - 0.25f * h : 0.22f ) : y + ( apex - y ) * 0.42f;
-            n = Vector3Normalize( { std::cos( a ), ring ? 0.3f : 0.75f, std::sin( a ) } );
+            const float rr = ring ? r * ( 0.84f + 0.22f * h ) : r * 0.52f;
+            const float yy = ring ? y - step * droop * ( 0.3f + 1.1f * h2 ) : y + ( apex - y ) * 0.42f;
+            n = Vector3Normalize( { std::cos( a ), ring ? 0.35f : 0.75f, std::sin( a ) } );
             return Vector3{ std::cos( a ) * rr, std::max( 0.0f, yy ), std::sin( a ) * rr };
         };
         auto needles = [&]( float k ) { return snow >= 1.0f ? white : lerpColor( paint.at( light * k ), white, snow ); };
         const Vector3 tip = { 0, apex, 0 };
         const Color   high = needles( 1.08f ), mid = needles( 0.98f );
+        const Color   edge = snow > 0.0f ? paint.at( light * 0.9f ) : paint.at( light * 0.82f );
+        const Color   point_ = snow > 0.0f ? paint.at( light * 0.95f ) : paint.at( light * 1.05f );
         for ( int i = 0; i < sides; ++i )
         {
             Vector3       na, nb, nc, nd;
             const Vector3 a = point( i, 0, na ), b = point( i + 1, 0, nb ), c = point( i + 1, 1, nc ), d = point( i, 1, nd );
+            // Between two bough ends a tooth of needles, further out and lower than both.
+            Vector3 e = Vector3Scale( Vector3Add( c, d ), 0.5f );
+            e.x *= 1.13f, e.z *= 1.13f;
+            e.y = std::max( 0.0f, std::min( c.y, d.y ) - step * droop * 0.45f );
+            const Vector3 ne = Vector3Normalize( Vector3Add( nc, nd ) );
             const Vector3 up = Vector3Normalize( { na.x + nb.x, 1.6f, na.z + nb.z } );
             m.triSmooth( a, b, tip, na, nb, up, mid, mid, high );
-            // The edge: green, its hanging points a shade lighter.
-            const Color edge = snow > 0.0f ? paint.at( light * 0.9f ) : paint.at( light * ( i % 2 ? 0.72f : 1.12f ) );
-            const Color next = snow > 0.0f ? paint.at( light * 0.9f ) : paint.at( light * ( i % 2 ? 1.12f : 0.72f ) );
-            m.triSmooth( a, d, c, na, nd, nc, mid, edge, next );
-            m.triSmooth( a, c, b, na, nc, nb, mid, next, mid );
+            m.triSmooth( a, d, e, na, nd, ne, mid, edge, point_ );
+            m.triSmooth( a, e, b, na, ne, nb, mid, point_, mid );
+            m.triSmooth( b, e, c, nb, ne, nc, mid, point_, edge );
         }
     }
     m.leaves( first );
@@ -769,18 +801,30 @@ bool buildOdd( PropKindE kind, int v, unsigned seed, MeshBuilder &m )
         return true;
     }
     case PropKindE::BAMBOO:
-    {
-        for ( int i = 0; i < 7; ++i )
+    {   // A dense clump of slim culms leaning out, feathery at the top.
+        for ( int i = 0; i < 11; ++i )
         {
-            const Vector3 base = { h( i * 4 ) * 2.0f - 1.0f, 0, h( i * 4 + 1 ) * 2.0f - 1.0f };
-            const float   tall = 6.0f + 3.5f * h( i * 4 + 2 );
-            const float   a = Tau * h( i * 4 + 3 );
-            const Vector3 mid = { base.x + std::cos( a ) * 0.2f, tall * 0.6f, base.z + std::sin( a ) * 0.2f };
-            const Vector3 top = { base.x + std::cos( a ) * 0.8f, tall, base.z + std::sin( a ) * 0.8f };
-            const Color   cane = i % 2 ? rgb( 120, 172, 70 ) : rgb( 104, 156, 60 );
-            stem( m, { base, mid, top }, { 0.09f, 0.075f, 0.04f }, 5, cane, cane, seed );
-            const Lump spray{ Vector3Lerp( mid, top, 0.75f ), { 0.55f, 1.35f, 0.55f }, 0.9f + 0.2f * h( i ) };
-            ball( m, spray, Crown{ spray.m_at, spray.m_radius }, Paint{ rgb( 92, 152, 60 ), false }, seed + static_cast<unsigned>( i ), 5, 3 );
+            const float   a = 2.39996f * static_cast<float>( i ) + h( i * 4 );
+            const float   r = 0.55f * std::sqrt( h( i * 4 + 1 ) );
+            const Vector3 base = { std::cos( a ) * r, 0, std::sin( a ) * r };
+            const float   tall = 6.2f + 3.2f * h( i * 4 + 2 );
+            const float   lean = 0.5f + 1.3f * h( i * 4 + 3 );
+            const Vector3 mid = { base.x + std::cos( a ) * lean * 0.3f, tall * 0.62f, base.z + std::sin( a ) * lean * 0.3f };
+            const Vector3 top = { base.x + std::cos( a ) * lean, tall, base.z + std::sin( a ) * lean };
+            const Color   cane = i % 2 ? rgb( 132, 176, 74 ) : rgb( 112, 158, 62 );
+            stem( m, { base, mid, top }, { 0.055f, 0.045f, 0.015f }, 3, cane, cane, seed );
+            for ( int k = 0; k < 7; ++k )
+            {   // Sprays of narrow leaves, drooping.
+                const float   f = static_cast<float>( k ) / 7.0f;
+                const Vector3 at = Vector3Lerp( mid, top, 0.15f + 0.85f * f );
+                const float   p = 2.39996f * static_cast<float>( k ) + a;
+                const Vector3 d = { std::cos( p ), 0, std::sin( p ) }, s_ = { -d.z * 0.09f, 0, d.x * 0.09f };
+                const Vector3 tip = { at.x + d.x * 0.75f, at.y - 0.25f - 0.2f * h( i * 9 + k ), at.z + d.z * 0.75f };
+                const Vector3 knee = { at.x + d.x * 0.3f, at.y + 0.22f, at.z + d.z * 0.3f };
+                const Color   leaf = scaleColor( rgb( 116, 170, 66 ), 0.85f + 0.3f * h( i * 7 + k ) );
+                m.tri( Vector3Subtract( knee, s_ ), Vector3Add( knee, s_ ), tip, leaf );
+                m.tri( Vector3Add( knee, s_ ), Vector3Subtract( knee, s_ ), at, scaleColor( leaf, 0.85f ) );
+            }
         }
         return true;
     }
@@ -1124,7 +1168,7 @@ bool buildProp( PropKindE kind, int v, MeshBuilder &m )
         const float h = 34.0f + 6.0f * fv;
         stem( m, { { 0, 0, 0 }, { 0, 2.5f, 0 }, { 0, h * 0.5f, 0 }, { 0, h, 0 } }, { 2.7f, 2.0f, 1.55f, 0.8f }, 10,
               rgb( 138, 70, 50 ), rgb( 116, 56, 42 ), seed );
-        conifer( m, h * 0.5f, h + 3.0f, 4.4f, 6, 12, Paint{ rgb( 38, 76, 46 ), false }, 0.0f, seed );
+        conifer( m, h * 0.5f, h + 3.0f, 4.4f, 6, 9, Paint{ rgb( 38, 76, 46 ), false }, 0.0f, seed );
         return true;
     }
     case PropKindE::CYPRESS:
@@ -1394,7 +1438,13 @@ void cones( MeshBuilder &m, float foot, float top, float radius, int tiers, int 
             const Vector3 na = Vector3Normalize( { std::cos( a ), 0.5f, std::sin( a ) } ),
                           nb = Vector3Normalize( { std::cos( b ), 0.5f, std::sin( b ) } );
             const Color   edge = paint.at( 0.7f + 0.2f * f ), high = paint.at( 0.95f );
-            m.triSmooth( { std::cos( a ) * r, y, std::sin( a ) * r }, { std::cos( b ) * r, y, std::sin( b ) * r }, { 0, apex, 0 }, na, nb,
+            // (Every corner reaches and hangs its own way: no star.)
+            const float ra = r * ( 0.82f + 0.3f * hashFloat( 77u, static_cast<uint64_t>( t * 32 + i ) ) );
+            const float rb = r * ( 0.82f + 0.3f * hashFloat( 77u, static_cast<uint64_t>( t * 32 + ( i + 1 ) % sides ) ) );
+            const float ya = y - step * 0.3f * hashFloat( 78u, static_cast<uint64_t>( t * 32 + i ) );
+            const float yb = y - step * 0.3f * hashFloat( 78u, static_cast<uint64_t>( t * 32 + ( i + 1 ) % sides ) );
+            m.triSmooth( { std::cos( a ) * ra, std::max( 0.0f, ya ), std::sin( a ) * ra },
+                         { std::cos( b ) * rb, std::max( 0.0f, yb ), std::sin( b ) * rb }, { 0, apex, 0 }, na, nb,
                          Vector3Normalize( { na.x + nb.x, 1.6f, na.z + nb.z } ), edge, edge, high );
         }
     }
@@ -1434,13 +1484,17 @@ MeshBuilder buildSpecies( const FloraSpecies &s, int v, FloraLodE lod, unsigned 
               near ? sides + 2 : sides, bark, patch, seed );
         if ( near )
         {
-            const bool airy = s.m_form == CrownE::LARCH;
-            const int  tiers = s.m_form == CrownE::NORFOLK ? 8 : s.m_form == CrownE::SPIRE ? 6 : 5;
-            conifer( m, foot, H, R, tiers, s.m_form == CrownE::FIR ? 12 : s.m_form == CrownE::SPIRE ? 10 : 8, leaf, 0.0f, seed );
-            if ( airy ) m.narrow( 0.96f );
+            if ( s.m_form == CrownE::FIR )   // broad, dense, blunt at the top, its boughs nearly level
+                conifer( m, foot, H, R, 5, 14, leaf, 0.0f, seed, 0.2f, 0.6f, 1.7f );
+            else if ( s.m_form == CrownE::SPIRE )   // a narrow spruce, many tiers of hanging boughs
+                conifer( m, foot, H, R * 0.9f, 7, 11, leaf, 0.0f, seed, 0.65f, 0.82f, 1.9f );
+            else if ( s.m_form == CrownE::LARCH )   // airy, gaps between its tiers
+                conifer( m, foot, H, R, 6, 10, leaf, 0.0f, seed, 0.4f, 0.74f, 1.15f );
+            else   // the flat regular storeys of a Norfolk pine
+                conifer( m, foot, H, R, 7, 10, leaf, 0.0f, seed, 0.05f, 0.8f, 1.05f );
         }
         else
-            cones( m, foot, H, R * 0.92f, mid ? 3 : 2, mid ? 8 : 6, turn );
+            cones( m, foot, H, R * 0.92f, mid ? 3 : 2, mid ? 11 : 8, turn );
         break;
     }
     case CrownE::COLUMN:
@@ -1626,19 +1680,9 @@ MeshBuilder buildSpecies( const FloraSpecies &s, int v, FloraLodE lod, unsigned 
             broadleaf( m, t, TreeBudget - extra );
             if ( dots ) spots( m, lumps, 20, s.m_moss ? 0.09f : clampf( R * 0.045f, 0.09f, 0.18f ), s.m_moss, seed + 7 );
             if ( s.m_form == CrownE::WEEP )
-                for ( int i = 0; i < 28; ++i )
-                {   // Hanging twigs.
-                    const float   a = 2.39996f * static_cast<float>( i ), rr = R * ( 0.72f + 0.3f * h( i + 50 ) );
-                    const float   from = T + C * ( 0.66f - 0.24f * h( i + 90 ) ), to = std::max( 0.6f, T * ( 0.35f + 0.6f * h( i + 130 ) ) );
-                    const Vector3 o = { std::cos( a ), 0, std::sin( a ) }, al = { -o.z * 0.2f, 0, o.x * 0.2f };
-                    const Vector3 n = Vector3Normalize( { o.x, 0.35f, o.z } );
-                    const Vector3 top = { o.x * rr, from, o.z * rr }, low = { o.x * rr * 1.06f, to, o.z * rr * 1.06f };
-                    const size_t  first = m.vertexCount();
-                    m.triSmooth( Vector3Subtract( top, al ), Vector3Add( top, al ), low, n, n, n, keyA( 0.8f ), keyA( 0.8f ), keyA( 0.98f ) );
-                    m.triSmooth( Vector3Add( top, al ), Vector3Subtract( top, al ), Vector3Add( top, { 0, 0.3f, 0 } ), n, n, n, keyA( 0.8f ),
-                                 keyA( 0.8f ), keyA( 0.9f ) );
-                    m.leaves( first );
-                }
+                for ( int i = 0; i < 14; ++i )
+                    curtain( m, 2.39996f * static_cast<float>( i ), R * ( 0.66f + 0.34f * h( i + 50 ) ), R * 0.5f,
+                             T + C * ( 0.68f - 0.24f * h( i + 90 ) ), std::max( 0.5f, T * ( 0.3f + 0.7f * h( i + 130 ) ) ) );
             if ( s.m_form == CrownE::BANYAN )
                 for ( float a : { 0.4f, 2.0f, 3.6f, 5.1f } )
                     stem( m, { { std::cos( a ) * R * 0.34f, 0, std::sin( a ) * R * 0.34f }, { std::cos( a ) * R * 0.22f, T + C * 0.35f, std::sin( a ) * R * 0.22f } },
@@ -1666,6 +1710,73 @@ MeshBuilder buildSpecies( const FloraSpecies &s, int v, FloraLodE lod, unsigned 
     }
     }
     m.swayFrom( 0, std::max( 0.5f, T * 0.8f ), H, 0.12f );
+    m.snowsOver();
+    return m;
+}
+
+/**
+ * @brief A species without its leaves: the trunk, the boughs and fine twigs where its crown would be.
+ * @param[in] s     the species
+ * @param[in] v     the variant
+ * @param[in] lod   which copy
+ * @param[in] seed  its shape
+ * @return the mesh
+ */
+MeshBuilder buildBare( const FloraSpecies &s, int v, FloraLodE lod, unsigned seed )
+{
+    MeshBuilder m;
+    const float k = v ? 1.08f : 0.94f;
+    const float H = s.m_height * k, R = s.m_width * 0.5f, T = s.m_trunk * k, C = H - T;
+    const float girth = clampf( H * 0.027f, 0.06f, 0.42f );
+    const bool  near = lod == FloraLodE::NEAR, mid = lod == FloraLodE::MID;
+    const bool  larch = s.m_form == CrownE::LARCH, shrub = s.m_form == CrownE::SHRUB;
+    const Color grey = { 108, 98, 90, 255 };
+    const Color bough = lerpColor( s.m_bark, grey, 0.5f ), twig = lerpColor( bough, Color{ 70, 60, 56, 255 }, 0.4f );
+    auto        h = [&]( int i ) { return hashFloat( seed, static_cast<uint64_t>( i ) ); };
+    const float fork = larch ? H : T + C * 0.35f;
+    if ( !shrub )
+        stem( m, { { 0, 0, 0 }, { 0, fork * 0.6f, 0 }, { 0, fork, 0 } }, { girth, girth * 0.75f, girth * ( larch ? 0.15f : 0.45f ) },
+              near ? 7 : mid ? 4 : 3, s.m_bark, s.m_patch, seed );
+    const std::vector<Part> parts = partsOf( s.m_form );
+    const int               boughs = near ? ( larch ? 10 : 7 ) : mid ? 5 : 4;
+    const int               twigs = near ? 6 : mid ? 2 : 1;
+    const float             wide = near ? 0.035f : mid ? 0.07f : 0.13f;
+    for ( int i = 0; i < boughs; ++i )
+    {
+        const float a = 2.39996f * static_cast<float>( i ) + h( i );
+        Vector3     from = { 0, shrub ? 0.15f : T * 0.8f + C * 0.3f * h( i + 20 ), 0 }, to;
+        if ( larch )
+        {
+            const float f = static_cast<float>( i ) / static_cast<float>( boughs );
+            from.y = T * 0.8f + ( H - T ) * f;
+            to = { std::cos( a ) * R * ( 1.0f - 0.7f * f ), from.y + 0.2f, std::sin( a ) * R * ( 1.0f - 0.7f * f ) };
+        }
+        else
+        {
+            const Part &p = parts[static_cast<size_t>( i ) % parts.size()];
+            const float spread = parts.size() > 1 ? 0.55f : 0.8f;
+            to = { p.m_x * R + std::cos( a ) * p.m_rx * R * spread, T + C * clampf( p.m_y + p.m_ry * ( h( i + 40 ) - 0.2f ), 0.15f, 0.97f ),
+                   p.m_z * R + std::sin( a ) * p.m_rz * R * spread };
+        }
+        const Vector3 elbow = { lerpf( from.x, to.x, 0.45f ), lerpf( from.y, to.y, 0.65f ), lerpf( from.z, to.z, 0.45f ) };
+        const float   thick = girth * ( larch ? 0.22f : 0.42f );
+        if ( near || mid )
+            stem( m, { from, elbow, to }, { thick, thick * 0.55f, 0.02f }, 3, bough, bough, seed );
+        else
+            stem( m, { from, to }, { thick, 0.04f }, 3, bough, bough, seed );
+        for ( int t = 0; t < twigs; ++t )
+        {
+            const float   f = ( static_cast<float>( t ) + 0.6f ) / static_cast<float>( twigs );
+            const Vector3 root = Vector3Lerp( elbow, to, f );
+            const float   p = a + 2.1f * static_cast<float>( t ) + 1.3f * h( i * 11 + t );
+            const float   len = R * ( 0.22f + 0.2f * h( i * 13 + t ) );
+            const Vector3 end = { root.x + std::cos( p ) * len, std::max( 0.05f, root.y + len * ( larch ? -0.2f : 0.15f + 0.8f * h( i * 17 + t ) ) ),
+                                  root.z + std::sin( p ) * len };
+            const Vector3 side = { -std::sin( p ) * wide, 0, std::cos( p ) * wide };
+            m.tri( Vector3Add( root, side ), Vector3Subtract( root, side ), end, twig );
+        }
+    }
+    m.swayFrom( 0, std::max( 0.5f, T * 0.8f ), H, 0.06f );
     m.snowsOver();
     return m;
 }
@@ -1801,19 +1912,11 @@ MeshBuilder roundStreetTree( TreeE species, int variant )
                                           : species == TreeE::WILLOW                              ? 96
                                                                                                   : 0 ) );
     if ( species == TreeE::WILLOW )
-        for ( int i = 0; i < 48; ++i )
-        {   // A hanging twig: two narrow leaves' worth, the lower one thinner and lighter.
-            const float   a = 2.39996f * static_cast<float>( i ), h = hashFloat( t.m_seed + 3, static_cast<uint64_t>( i ) );
-            const float   r = ( 1.7f + 1.1f * h ) * s, from = ( 5.3f - 0.7f * h ) * s, to = ( 2.6f + 1.2f * hashFloat( t.m_seed + 4, static_cast<uint64_t>( i ) ) ) * s;
-            const Vector3 out = { std::cos( a ), 0.0f, std::sin( a ) }, along = { -out.z, 0.0f, out.x };
-            const Vector3 n = Vector3Normalize( { out.x, 0.35f, out.z } );
-            auto          at = [&]( float u, float y, float deep )
-            { return Vector3{ out.x * deep + along.x * u, y, out.z * deep + along.z * u }; };
-            const float mid = from + ( to - from ) * 0.6f;
-            m.triSmooth( at( -0.2f * s, from, r * 0.9f ), at( 0.2f * s, from, r * 0.9f ), at( 0.0f, mid, r * 1.06f ), n, n, n,
-                         keyA( 0.82f ), keyA( 0.82f ), keyA( 0.94f ) );
-            m.triSmooth( at( -0.1f * s, mid + 0.3f, r * 1.04f ), at( 0.1f * s, mid + 0.3f, r * 1.04f ), at( 0.0f, to, r * 1.02f ), n, n, n,
-                         keyA( 0.9f ), keyA( 0.9f ), keyA( 1.0f ) );
+        for ( int i = 0; i < 16; ++i )
+        {
+            const float h = hashFloat( t.m_seed + 3, static_cast<uint64_t>( i ) );
+            curtain( m, 2.39996f * static_cast<float>( i ), ( 1.7f + 1.0f * h ) * s, 1.15f * s, ( 5.6f - 0.8f * h ) * s,
+                     ( 2.6f + 1.1f * hashFloat( t.m_seed + 4, static_cast<uint64_t>( i ) ) ) * s );
         }
     if ( species == TreeE::BANYAN )
         for ( float a : { 0.4f, 2.0f, 3.6f, 5.1f } )
@@ -1861,6 +1964,27 @@ const MeshBuilder &floraMesh( int species, int variant, FloraLodE lod )
             }
         return out;
     }();
+    const size_t v = static_cast<size_t>( variant < 0 ? -variant : variant ) % FloraVariants;
+    return meshes[( static_cast<size_t>( species ) * FloraVariants + v ) * 3 + static_cast<size_t>( lod )];
+}
+
+const MeshBuilder &floraBare( int species, int variant, FloraLodE lod )
+{
+    static const auto meshes = []
+    {
+        std::vector<MeshBuilder> out;
+        const auto              &all = floraSpecies();
+        out.resize( all.size() * FloraVariants * 3 );
+        for ( size_t s = 0; s < all.size(); ++s )
+            for ( int v = 0; v < FloraVariants; ++v )
+                for ( int l = 0; l < 3; ++l )
+                    if ( !all[s].m_evergreen )
+                        out[( s * FloraVariants + static_cast<size_t>( v ) ) * 3 + static_cast<size_t>( l )] =
+                            buildBare( all[s], v, static_cast<FloraLodE>( l ),
+                                       static_cast<unsigned>( 11000 + s * 40 + static_cast<size_t>( v ) * 7 ) );
+        return out;
+    }();
+    if ( floraSpecies()[static_cast<size_t>( species )].m_evergreen ) return floraMesh( species, variant, lod );
     const size_t v = static_cast<size_t>( variant < 0 ? -variant : variant ) % FloraVariants;
     return meshes[( static_cast<size_t>( species ) * FloraVariants + v ) * 3 + static_cast<size_t>( lod )];
 }

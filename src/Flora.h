@@ -118,14 +118,37 @@ const std::vector<std::pair<int, float>> &floraAt( const BiomeDef &place, PropKi
 int floraPick( const BiomeDef &place, PropKindE prop, float roll );
 
 /**
- * @brief The colours of a species in a month and season: key A its leaves (turned, bare or in blossom), key B its spots.
- *        What is taken into the colour is taken out of the look, so that MeshBuilder::append() does not do it again.
- * @param[in]     species  which
- * @param[in]     month    0..11, the calendar's
- * @param[in]     place    where (south of the equator the months are half a year round)
- * @param[in,out] look     the season; its autumn, bare and spring are zeroed, its snow stays
- * @param[in]     pick     0..1 this one tree's own shade
- * @param[out]    keys     three key colours
+ * @brief Whether a species stands in blossom.
+ * @param[in] species  the species
+ * @param[in] month    0..11 by the calendar
+ * @param[in] place    where (south of the equator the months are shifted)
+ * @return true if it does
+ */
+bool floraBlooms( const FloraSpecies &species, int month, const BiomeDef &place );
+
+/**
+ * @brief Whether the land of a place is white with snow (or salt) all year: nothing flowers on it.
+ * @param[in] place  the place
+ * @return true if so
+ */
+bool floraWhiteGround( const BiomeDef &place );
+
+/**
+ * @brief A month as the northern hemisphere counts the seasons: six months on for places south of the equator.
+ * @param[in] month  0..11
+ * @param[in] place  the place
+ * @return 0..11
+ */
+int floraLocalMonth( int month, const BiomeDef &place );
+
+/**
+ * @brief The colours of a species at a place and time.
+ * @param[in]     species  the species
+ * @param[in]     month    0..11 by the calendar
+ * @param[in]     place    where
+ * @param[in,out] look     the season; autumn, bare and spring are taken out, they are in the colours
+ * @param[in]     pick     0..1 this plant's own shade
+ * @param[out]    keys     leaves, flowers or fruit, white
  */
 void floraColours( const FloraSpecies &species, int month, const BiomeDef &place, SeasonLook &look, float pick, Color keys[3] );
 

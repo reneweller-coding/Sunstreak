@@ -60,4 +60,13 @@ constexpr int    FloraVariants = 2;      ///< shapes of every species
  */
 const MeshBuilder &floraMesh( int species, int variant, FloraLodE lod );
 
+/**
+ * @brief The same species with its leaves fallen (an evergreen: as floraMesh()).
+ * @param[in] species  its number (floraSpecies())
+ * @param[in] variant  taken modulo FloraVariants
+ * @param[in] lod      which copy
+ * @return the mesh
+ */
+const MeshBuilder &floraBare( int species, int variant, FloraLodE lod );
+
 }   // namespace sunstreak

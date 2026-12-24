@@ -4181,6 +4181,80 @@ int main( int argc, char **argv )
         std::printf( "      a tree of the meadows further out %zu -> %zu triangles, afar %zu -> %zu\n", before[0] / 8, after[0] / 8,
                      before[1] / 8, after[1] / 8 );
     }
+    {   // Blossom keeps to its months, six months on south of the equator, for the trees along the streets too.
+        const int joburg = biomeId( "JOHANNESBURG" ), kyoto = biomeId( "KYOTO" ), berlin = biomeId( "BLACK_FOREST" );
+        check( joburg >= 0 && kyoto >= 0 && berlin >= 0, "the places of the blossom test are there" );
+        const BiomeDef &south = biomeDef( static_cast<BiomeE>( joburg ) ), &japan = biomeDef( static_cast<BiomeE>( kyoto ) ),
+                       &north = biomeDef( static_cast<BiomeE>( berlin ) );
+        auto street = [&]( TreeE tree, int month, const BiomeDef &place )
+        {
+            SeasonLook look;
+            return streetLeaf( tree, look, 1, month, place );
+        };
+        auto purple = []( Color c ) { return c.b > c.g + 30; };
+        auto pink = []( Color c ) { return c.r > 200 && c.b > 150; };
+        auto red = []( Color c ) { return c.r > c.g + 80; };
+        check( purple( street( TreeE::JACARANDA, 10, south ) ) && !purple( street( TreeE::JACARANDA, 4, south ) ),
+               "jacarandas are purple in Johannesburg in November, green in May" );
+        check( pink( street( TreeE::CHERRY, 3, japan ) ) && !pink( street( TreeE::CHERRY, 9, japan ) ), "cherries blossom in Japan in April" );
+        check( red( street( TreeE::FLAMETREE, 5, north ) ) && !red( street( TreeE::FLAMETREE, 11, north ) ), "flame trees flower in their summer" );
+        const int almond = floraByName( "almond" ), chestnut = floraByName( "horse chestnut" );
+        check( almond >= 0 && floraBlooms( floraSpecies()[static_cast<size_t>( almond )], 1, north ) &&
+                   !floraBlooms( floraSpecies()[static_cast<size_t>( almond )], 6, north ) &&
+                   floraBlooms( floraSpecies()[static_cast<size_t>( almond )], 7, south ),
+               "almonds blossom in February, in August down south" );
+        check( chestnut >= 0 && ( floraSpecies()[static_cast<size_t>( chestnut )].m_dotMonths & ( 1u << 4 ) ),
+               "the horse chestnut lights its candles in May" );
+        bool bare = true;
+        for ( size_t i = 0; i < floraSpecies().size(); ++i )
+            for ( int l = 0; l < 3; ++l )
+            {
+                const size_t       limit[3] = { TreeBudget, FloraMidBudget, FloraFarBudget };
+                const MeshBuilder &m = floraBare( static_cast<int>( i ), 0, static_cast<FloraLodE>( l ) );
+                Vector3            lo{}, hi{};
+                if ( !floraSpecies()[i].m_evergreen )
+                {
+                    const bool fit = m.triangleCount() > 0 && m.triangleCount() <= limit[l] && m.bounds( lo, hi ) && lo.y > -0.05f;
+                    if ( !fit ) std::printf( "      bare %s copy %d: %zu triangles, low %.2f\n", floraSpecies()[i].m_name.c_str(), l, m.triangleCount(), static_cast<double>( lo.y ) );
+                    bare = bare && fit;
+                }
+            }
+        check( bare, "bare trees keep to their triangles and stand on the ground" );
+    }
+    {   // What a chunk of forest takes: the heaviest of the first ten in a few wooded places, in June and in January.
+        Models models;
+        models.buildPropModels();
+        const char *woods[] = { "BLACK_FOREST", "AUTUMN", "MEADOW", "KYOTO", "FOREST", "TUSCANY" };
+        for ( float date : { 0.45f, 0.04f } )
+        {
+            size_t most = 0, mostFar = 0, all = 0;
+            for ( const char *name : woods )
+            {
+                const int id = biomeId( name );
+                if ( id < 0 ) continue;
+                TrackParams p;
+                p.m_biome = id;
+                Track t( 3, p );
+                World w;
+                w.init( &models );
+                w.m_seasons.m_today = date;
+                for ( long i = 0; i < 10; ++i )
+                {
+                    BakedChunk c;
+                    c.m_index = i;
+                    w.buildChunk( t, c );
+                    const size_t common = c.m_ground.triangleCount() + c.m_props.triangleCount() + c.m_decals.triangleCount();
+                    const size_t near = common + c.m_scenery.triangleCount(), far = common + c.m_sceneryFar.triangleCount();
+                    most = std::max( most, near ), mostFar = std::max( mostFar, far ), all += near;
+                }
+            }
+            std::printf( "      CHUNK date %.2f: heaviest %zu triangles up close, %zu from afar, mean %zu\n",
+                         static_cast<double>( date ), most, mostFar, all / 60 );
+            // At most a tenth more than before the new plants (4ff83d3, the same test there).
+            const size_t before = date > 0.2f ? 12101 : 11829;
+            check( most > 0 && most <= before * 11 / 10 && mostFar <= 7219 * 11 / 10, "the heaviest forest chunk grew by a tenth at most" );
+        }
+    }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
         check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );
         // Every region of the world has scenes: counted by the countries of the region, over the seasons.

@@ -183,37 +183,32 @@ MeshBuilder buildTree( TreeE species, int variant )
 }
 
 /**
- * @brief The key colours of a tree's leaves and fruit, and what the season still does to them.
- * @param[in]     species  the tree
- * @param[in,out] look     the season; autumn and spring are taken out where the species has a colour of its own
- * @param[in]     hash     the tree's number
- * @return leaf colour
+ * @brief The species of data/flora.txt whose boughs stand for a street tree in winter.
+ * @param[in] species  the street tree
+ * @param[in] month    0..11
+ * @param[in] place    where
+ * @return its number, or -1 where the tree keeps its leaves or blossoms
  */
-Color leafColour( TreeE species, SeasonLook &look, uint64_t hash )
+int bareSpecies( TreeE species, int month, const BiomeDef &place )
 {
-    static const Color greens[static_cast<size_t>( TreeE::COUNT )] = {
-        { 124, 148, 72, 255 }, { 62, 120, 50, 255 }, { 84, 140, 66, 255 },  { 120, 160, 58, 255 },
-        { 70, 130, 60, 255 },  { 54, 116, 50, 255 }, { 98, 150, 58, 255 },  { 84, 134, 70, 255 },
-        { 52, 112, 48, 255 },  { 42, 80, 48, 255 },  { 98, 156, 44, 255 },  { 86, 132, 52, 255 },
-        { 86, 134, 60, 255 },  { 154, 178, 80, 255 }
-    };
-    Color c = greens[static_cast<size_t>( species )];
-    const bool spring = look.m_spring > 0.3f, autumn = look.m_autumn > 0.3f;
-    if ( species == TreeE::CHERRY && spring )
-        c = hash % 5 == 0 ? Color{ 248, 236, 236, 255 } : Color{ 246, 180, 206, 255 }, look.m_spring = 0.0f;
-    else if ( species == TreeE::JACARANDA && spring )
-        c = { 140, 116, 224, 255 }, look.m_spring = 0.0f;
-    else if ( species == TreeE::GINKGO && autumn )
-        c = { 238, 196, 36, 255 }, look.m_autumn = 0.0f;
-    else if ( species == TreeE::MAPLE && autumn )
-        c = { 196, 66, 36, 255 }, look.m_autumn = 0.0f;
-    else if ( species == TreeE::FLAMETREE && !autumn && look.m_bare < 0.3f )
-        c = { 214, 78, 38, 255 }, look.m_autumn = 0.0f;
-    // Only the cherry and the jacaranda of spring blossom; the rest just turns fresh green.
-    look.m_spring = 0.0f;
-    if ( species == TreeE::CYPRESS || species == TreeE::CITRUS || species == TreeE::NEEM || species == TreeE::BANYAN )
-        look.m_autumn = look.m_bare = 0.0f;
-    return c;
+    int found = -1;
+    if ( static_cast<size_t>( species ) >= static_cast<size_t>( TreeE::COUNT ) )
+        found = static_cast<int>( species ) - static_cast<int>( TreeE::COUNT );
+    else
+    {
+        const char *name = species == TreeE::PLANE    ? "plane"
+                           : species == TreeE::LINDEN ? "lime"
+                           : species == TreeE::GINKGO ? "ginkgo"
+                           : species == TreeE::MAPLE  ? "sugar maple"
+                           : species == TreeE::CHERRY ? "cherry"
+                           : species == TreeE::WILLOW ? "weeping willow"
+                           : species == TreeE::POPLAR ? "poplar"
+                                                      : nullptr;
+        if ( name ) found = floraByName( name );
+    }
+    if ( found < 0 ) return -1;
+    const FloraSpecies &s = floraSpecies()[static_cast<size_t>( found )];
+    return s.m_evergreen || floraBlooms( s, month, place ) ? -1 : found;
 }
 
 /**
@@ -390,13 +385,27 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
         const int   variant = static_cast<int>( ( h >> 40 ) % 3 );
         const float pick = static_cast<float>( ( h >> 44 ) % 100 ) / 100.0f;
         Color       keys[3] = { {}, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
+        const bool  winter = look.m_bare > 0.5f;
         if ( species >= TreeE::COUNT )
             floraColours( floraSpecies()[static_cast<size_t>( species ) - static_cast<size_t>( TreeE::COUNT )], site.m_month,
                           *site.m_rule, look, pick, keys );
         else
-            keys[0] = leafColour( species, look, h >> 16 );
-        near.append( streetTree( species, variant, false ), foot, yaw, 1.0f, bright, keys, &look, pick );
-        far.append( streetTree( species, variant, true ), foot, yaw, 1.0f, bright, keys, &look, pick );
+            keys[0] = streetLeaf( species, look, h >> 16, site.m_month, *site.m_rule );
+        // A deciduous tree of winter stands bare: boughs and twigs, no crown.
+        const int bare = winter ? bareSpecies( species, site.m_month, *site.m_rule ) : -1;
+        if ( bare >= 0 )
+        {
+            SeasonLook snowOn{};
+            snowOn.m_winter = look.m_winter;
+            const float size = std::min( 1.0f, 8.0f / floraSpecies()[static_cast<size_t>( bare )].m_height );
+            near.append( floraBare( bare, variant, FloraLodE::NEAR ), foot, yaw, size, bright, nullptr, &snowOn, pick );
+            far.append( floraBare( bare, variant, FloraLodE::FAR ), foot, yaw, size, bright, nullptr, &snowOn, pick );
+        }
+        else
+        {
+            near.append( streetTree( species, variant, false ), foot, yaw, 1.0f, bright, keys, &look, pick );
+            far.append( streetTree( species, variant, true ), foot, yaw, 1.0f, bright, keys, &look, pick );
+        }
     }
     if ( site.m_festive && site.m_festival ) site.m_festive->tree( *site.m_festival, near, first, foot );
     colliders.push_back( { ( static_cast<double>( j ) + t ) * SegmentLength, l, 0.25f, true } );
@@ -458,6 +467,43 @@ void bakeFurniture( const StreetSite &site, const StreetStyle &style, const Mode
 }
 
 }   // namespace
+
+Color streetLeaf( TreeE species, SeasonLook &look, uint64_t hash, int month, const BiomeDef &place )
+{
+    if ( static_cast<size_t>( species ) >= static_cast<size_t>( TreeE::COUNT ) )
+    {
+        Color keys[3] = {};
+        floraColours( floraSpecies()[static_cast<size_t>( species ) - static_cast<size_t>( TreeE::COUNT )], month, place, look,
+                      static_cast<float>( hash % 100 ) / 100.0f, keys );
+        return keys[0];
+    }
+    static const Color greens[static_cast<size_t>( TreeE::COUNT )] = {
+        { 124, 148, 72, 255 }, { 62, 120, 50, 255 }, { 84, 140, 66, 255 },  { 120, 160, 58, 255 },
+        { 70, 130, 60, 255 },  { 54, 116, 50, 255 }, { 98, 150, 58, 255 },  { 84, 134, 70, 255 },
+        { 52, 112, 48, 255 },  { 42, 80, 48, 255 },  { 98, 156, 44, 255 },  { 86, 132, 52, 255 },
+        { 86, 134, 60, 255 },  { 154, 178, 80, 255 }
+    };
+    // The cherry, the jacaranda and the flame tree blossom in the months of their species (data/flora.txt), six months on
+    // south of the equator.
+    static const int cherry = floraByName( "cherry" ), jacaranda = floraByName( "jacaranda" ), flame = floraByName( "flame tree" );
+    auto             blooms = [&]( int s ) { return s >= 0 && floraBlooms( floraSpecies()[static_cast<size_t>( s )], month, place ); };
+    Color            c = greens[static_cast<size_t>( species )];
+    const bool       autumn = look.m_autumn > 0.3f;
+    if ( species == TreeE::CHERRY && blooms( cherry ) )
+        c = hash % 5 == 0 ? Color{ 248, 236, 236, 255 } : Color{ 246, 180, 206, 255 }, look.m_bare = 0.0f;
+    else if ( species == TreeE::JACARANDA && blooms( jacaranda ) )
+        c = { 140, 116, 224, 255 }, look.m_bare = look.m_autumn = 0.0f;
+    else if ( species == TreeE::GINKGO && autumn )
+        c = { 238, 196, 36, 255 }, look.m_autumn = 0.0f;
+    else if ( species == TreeE::MAPLE && autumn )
+        c = { 196, 66, 36, 255 }, look.m_autumn = 0.0f;
+    else if ( species == TreeE::FLAMETREE && blooms( flame ) )
+        c = { 214, 78, 38, 255 }, look.m_bare = look.m_autumn = 0.0f;
+    look.m_spring = 0.0f;
+    if ( species == TreeE::CYPRESS || species == TreeE::CITRUS || species == TreeE::NEEM || species == TreeE::BANYAN )
+        look.m_autumn = look.m_bare = 0.0f;
+    return c;
+}
 
 const MeshBuilder &streetTree( TreeE species, int variant, bool far )
 {

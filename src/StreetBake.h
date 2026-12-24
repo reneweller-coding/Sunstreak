@@ -46,6 +46,17 @@ struct StreetSite
 };
 
 /**
+ * @brief The colour of a street tree's leaves at a place and month, blossom included.
+ * @param[in]     species  the tree
+ * @param[in,out] look     the season; what the colour already says is taken out of it
+ * @param[in]     hash     the tree's number
+ * @param[in]     month    0..11 by the calendar
+ * @param[in]     place    where
+ * @return the colour
+ */
+Color streetLeaf( TreeE species, SeasonLook &look, uint64_t hash, int month, const BiomeDef &place );
+
+/**
  * @brief Puts up the street lamp of a segment's side as the place builds it.
  * @param[in]     site      the side (its m_ground, heading, half width and place are used)
  * @param[in]     models    the props

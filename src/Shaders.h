@@ -155,9 +155,11 @@ float airThick(float dist)
 {
     return 1.0 + (airHaze < 0.0 ? airHaze : airHaze * smoothstep(250.0, 600.0, dist));
 }
-float leafHash(vec3 cell)
+// A soft blot between -1 and 1 that runs smoothly over a surface: bent waves multiplied.
+float leafBlot(vec3 q)
 {
-    return fract(sin(dot(mod(cell, 289.0), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+    float d = sin(q.x + 1.7 * sin(q.y * 0.71)) * sin(q.y * 0.93 + 1.7 * sin(q.z * 0.67)) * sin(q.z * 1.07 + 1.7 * sin(q.x * 0.83));
+    return clamp(d * 2.2, -1.0, 1.0);
 }
 float roomHash(float n)
 {
@@ -264,20 +266,23 @@ void main()
     // shows, a frond cut into leaflets. Both sizes of pattern fade out as they come down to pixels, so nothing shimmers.
     bool leaf = vMat.x < -0.01 && vMat.x > -0.49;
     float leafRim = 0.0;
+#ifdef LEAVES
     if (leaf)
     {
         vec3 toEye = camPos - vPos;
         float away = length(toEye);
         float pixel = away * 0.0016;   // the metres one pixel covers there
-        float fine = 1.0 - smoothstep(0.3, 0.8, pixel * 8.0);
-        float clump = 1.0 - smoothstep(0.3, 0.8, pixel * 3.2);
-        vec3 q = vLeaf + 0.06 * sin(vLeaf.yzx * 9.0);
-        float hf = leafHash(floor(q * 8.0));
-        float hc = leafHash(floor(q * 3.2 + 0.5));
+        // Two sizes of soft round blots lying over each other (periods of 0.17 and 0.45 m); no straight edge.
+        float fine = 1.0 - smoothstep(0.2, 0.45, pixel / 0.17);
+        float clump = 1.0 - smoothstep(0.2, 0.45, pixel / 0.45);
+        float df = leafBlot(vLeaf * 37.0);
+        float dc = leafBlot(vLeaf.zxy * 14.0 + 1.7);
         if (vMat.x > -0.05)
         {
-            leafRim = 1.0 - smoothstep(0.1, 0.8, abs(dot(n, toEye / max(away, 0.001))));
-            if (hf < leafRim * 0.95 * fine || hc < (leafRim - 0.18) * 0.95 * clump) discard;
+            leafRim = 1.0 - smoothstep(0.1, 0.85, abs(dot(n, toEye / max(away, 0.001))));
+            // (The underside is as ragged as the top.)
+            float rag = leafRim + 0.2 * clamp(-n.y, 0.0, 1.0) * step(0.3, leafRim);
+            if (0.5 + 0.5 * df < (rag - 0.12) * 0.85 * fine || 0.5 + 0.5 * dc < (rag - 0.34) * clump) discard;
         }
         else
         {
@@ -286,8 +291,9 @@ void main()
             float slit = fract(along * 17.0 - across * 1.6);
             if (across > 0.2 && slit < across * 0.6 * (1.0 - smoothstep(0.3, 0.8, pixel * 5.0))) discard;
         }
-        base *= 1.0 + (hf - 0.5) * 0.6 * fine + (hc - 0.5) * 0.4 * clump;
+        base *= 1.0 + 0.17 * df * fine + 0.13 * dc * clump;
     }
+#endif
     float paved = step(vMat.x, -999.5);
     float cobbles = step(vMat.x, -1.5) * (1.0 - paved);
     float ground = step(vMat.x, -0.5) * (1.0 - cobbles) * (1.0 - paved);

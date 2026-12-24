@@ -255,7 +255,13 @@ void Renderer::init()
     if ( const std::tm *date = std::localtime( &now ) ) m_plateYear = 1900 + date->tm_year;
     m_gpu.init();
     g_uniforms.clear();   // the numbers of unloaded shaders are used again
-    m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, ( std::string( shaders::WorldFs ) + PavingGlsl ).c_str() );
+    // The world's shader twice: with the leaves' cut-outs for what stands, and without any discard for road and land, so
+    // that the depth test can still reject their hidden pixels early.
+    const std::string worldFs = std::string( shaders::WorldFs ) + PavingGlsl;
+    std::string       leafyFs = worldFs;
+    leafyFs.insert( leafyFs.find( '\n' ) + 1, "#define LEAVES 1\n" );
+    m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, leafyFs.c_str() );
+    m_ground.m_shader = LoadShaderFromMemory( shaders::WorldVs, worldFs.c_str() );
     m_sky.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::SkyFs );
     m_particle.m_shader = LoadShaderFromMemory( shaders::ParticleVs, shaders::ParticleFs );
     m_bright.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::BrightFs );
@@ -267,6 +273,8 @@ void Renderer::init()
     m_instanceAttrib = GetShaderLocationAttrib( m_world.m_shader, "instanceTransform" );
     m_material = LoadMaterialDefault();
     m_material.shader = m_world.m_shader;
+    m_groundMaterial = m_material;
+    m_groundMaterial.shader = m_ground.m_shader;
     m_depthMaterial = LoadMaterialDefault();
     m_depthMaterial.shader = m_depth.m_shader;
     // A depth-only target for the sun's view.
@@ -312,7 +320,7 @@ void Renderer::unload()
     for ( auto &[key, mesh] : m_ballMeshes ) UnloadMesh( mesh );
     m_ballMeshes.clear();
     for ( Program *p :
-          { &m_world, &m_sky, &m_particle, &m_bright, &m_blur, &m_composite, &m_fxaa, &m_depth, &m_mirror } )
+          { &m_world, &m_ground, &m_sky, &m_particle, &m_bright, &m_blur, &m_composite, &m_fxaa, &m_depth, &m_mirror } )
         UnloadShader( p->m_shader );
     MemFree( m_material.maps );
     m_material.maps = nullptr;
@@ -797,68 +805,74 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     BeginMode3D( c3 );
     rlDisableBackfaceCulling();
 
-    setV3( s, "camPos", Vector3{ 0, 0, 0 } );
-    setF( s, "bend", Bend );
-    setV3( s, "sunDir", sunDirection( e ) );
-    setV3( s, "sunColor", Vector3Scale( linearRgb( e.m_sunColor ), e.m_sunIntensity ) );
-    setV3( s, "ambTop", linearRgb( e.m_ambientTop ) );
-    setV3( s, "ambBottom", linearRgb( e.m_ambientBottom ) );
-    setV3( s, "fogColor", linearRgb( e.m_fogColor ) );
-    setF( s, "fogDensity", e.m_fogDensity );
-    setF( s, "viewDist", static_cast<float>( ViewDistance ) - 40.0f );
-    setV3( s, "skyColor", Vector3Lerp( linearRgb( e.m_skyHorizon ), linearRgb( e.m_skyZenith ), 0.3f ) );
-    setF( s, "wetness", std::max( e.m_rain, e.m_snow * 0.4f ) );
-    setF( s, "slush", in.m_slush );
-    setF( s, "groundFog", e.m_groundFog );
-    setF( s, "writeMirror", 0.0f );
-    setF( s, "flash", in.m_flash * 0.8f );
-    setF( s, "gridGlow", in.m_surface.m_gridGlow );
-    setF( s, "time", std::fmod( in.m_time, 1000.0f ) );
-    setF( s, "wind", 1.0f + in.m_env.m_rain * 1.5f + in.m_env.m_lightning * 0.8f + in.m_env.m_snow * 0.5f );
-    setV2( s, "swayOffset", static_cast<float>( std::fmod( origin.m_x, 450.0 ) ),
-           static_cast<float>( std::fmod( origin.m_z, 450.0 ) ) );
-    setF( s, "objectShade", 1.0f );
-    setF( s, "objectAlpha", 1.0f );
-    airSceneUniforms( s, e );
-    // The clouds' shadows drift with the wind; their pattern is placed by where the camera is (it repeats every 4096 m,
-    // as its noise does).
-    setF( s, "windowGlow", in.m_windowGlow );
-    setF( s, "wheelRoll", 0.0f );
-    setF( s, "pedStride", 0.0f );
-    setF( s, "grime", 0.0f );
-    setF( s, "cloudShadow", in.m_cloudShadow );
-    setV2( s, "cloudOffset", static_cast<float>( std::fmod( origin.m_x + static_cast<double>( in.m_time ) * 7.0, 4096.0 ) ),
-           static_cast<float>( std::fmod( origin.m_z + static_cast<double>( in.m_time ) * 3.0, 4096.0 ) ) );
-    setF( s, "shadowStrength", m_shadowStrength );
-    setF( s, "shadowTexel", 1.0f / static_cast<float>( ShadowSize ) );
-    SetShaderValueMatrix( s, uniformAt( s, "lightVP" ), m_lightVP );
-    {
-        const int slot = ShadowSlot;
-        rlActiveTextureSlot( ShadowSlot );
-        rlEnableTexture( m_shadowMap.depth.id );
-        rlActiveTextureSlot( 0 );
-        SetShaderValue( s, uniformAt( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
-    }
-    setV3( s, "gridColor", Vector3{ 0.02f, 0.75f, 1.0f } );
-    setV2( s, "gridOffset", static_cast<float>( std::fmod( origin.m_x, 12.0 ) ),
-           static_cast<float>( std::fmod( origin.m_z, 12.0 ) ) );
+    // The same for both of the world's shaders.
     Pose playerPose{};
-    if ( in.m_player )
+    auto uniforms = [&]( const Shader &s )
     {
-        playerPose = in.m_player->pose( track );
-        const Vector3 pos = relativeTo( playerPose.m_pos, origin );
-        setV3( s, "headPos",
-               Vector3Add( Vector3Add( pos, Vector3Scale( playerPose.m_forward, 2.3f ) ),
-                           Vector3Scale( playerPose.m_up, 0.7f ) ) );
-        setV3( s, "headDir",
-               Vector3Normalize( Vector3Subtract( playerPose.m_forward, Vector3Scale( playerPose.m_up, 0.07f ) ) ) );
-        setF( s, "headStrength",
-              std::max( { e.m_headlights, inTunnel( track, in.m_player->m_s ), 1.6f * in.m_headFlash } ) );
-    }
-    else
-    {
-        setF( s, "headStrength", 0.0f );
-    }
+        setV3( s, "camPos", Vector3{ 0, 0, 0 } );
+        setF( s, "bend", Bend );
+        setV3( s, "sunDir", sunDirection( e ) );
+        setV3( s, "sunColor", Vector3Scale( linearRgb( e.m_sunColor ), e.m_sunIntensity ) );
+        setV3( s, "ambTop", linearRgb( e.m_ambientTop ) );
+        setV3( s, "ambBottom", linearRgb( e.m_ambientBottom ) );
+        setV3( s, "fogColor", linearRgb( e.m_fogColor ) );
+        setF( s, "fogDensity", e.m_fogDensity );
+        setF( s, "viewDist", static_cast<float>( ViewDistance ) - 40.0f );
+        setV3( s, "skyColor", Vector3Lerp( linearRgb( e.m_skyHorizon ), linearRgb( e.m_skyZenith ), 0.3f ) );
+        setF( s, "wetness", std::max( e.m_rain, e.m_snow * 0.4f ) );
+        setF( s, "slush", in.m_slush );
+        setF( s, "groundFog", e.m_groundFog );
+        setF( s, "writeMirror", 0.0f );
+        setF( s, "flash", in.m_flash * 0.8f );
+        setF( s, "gridGlow", in.m_surface.m_gridGlow );
+        setF( s, "time", std::fmod( in.m_time, 1000.0f ) );
+        setF( s, "wind", 1.0f + in.m_env.m_rain * 1.5f + in.m_env.m_lightning * 0.8f + in.m_env.m_snow * 0.5f );
+        setV2( s, "swayOffset", static_cast<float>( std::fmod( origin.m_x, 450.0 ) ),
+               static_cast<float>( std::fmod( origin.m_z, 450.0 ) ) );
+        setF( s, "objectShade", 1.0f );
+        setF( s, "objectAlpha", 1.0f );
+        airSceneUniforms( s, e );
+        // The clouds' shadows drift with the wind; their pattern is placed by where the camera is (it repeats every 4096 m,
+        // as its noise does).
+        setF( s, "windowGlow", in.m_windowGlow );
+        setF( s, "wheelRoll", 0.0f );
+        setF( s, "pedStride", 0.0f );
+        setF( s, "grime", 0.0f );
+        setF( s, "cloudShadow", in.m_cloudShadow );
+        setV2( s, "cloudOffset", static_cast<float>( std::fmod( origin.m_x + static_cast<double>( in.m_time ) * 7.0, 4096.0 ) ),
+               static_cast<float>( std::fmod( origin.m_z + static_cast<double>( in.m_time ) * 3.0, 4096.0 ) ) );
+        setF( s, "shadowStrength", m_shadowStrength );
+        setF( s, "shadowTexel", 1.0f / static_cast<float>( ShadowSize ) );
+        SetShaderValueMatrix( s, uniformAt( s, "lightVP" ), m_lightVP );
+        {
+            const int slot = ShadowSlot;
+            rlActiveTextureSlot( ShadowSlot );
+            rlEnableTexture( m_shadowMap.depth.id );
+            rlActiveTextureSlot( 0 );
+            SetShaderValue( s, uniformAt( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
+        }
+        setV3( s, "gridColor", Vector3{ 0.02f, 0.75f, 1.0f } );
+        setV2( s, "gridOffset", static_cast<float>( std::fmod( origin.m_x, 12.0 ) ),
+               static_cast<float>( std::fmod( origin.m_z, 12.0 ) ) );
+        if ( in.m_player )
+        {
+            playerPose = in.m_player->pose( track );
+            const Vector3 pos = relativeTo( playerPose.m_pos, origin );
+            setV3( s, "headPos",
+                   Vector3Add( Vector3Add( pos, Vector3Scale( playerPose.m_forward, 2.3f ) ),
+                               Vector3Scale( playerPose.m_up, 0.7f ) ) );
+            setV3( s, "headDir",
+                   Vector3Normalize( Vector3Subtract( playerPose.m_forward, Vector3Scale( playerPose.m_up, 0.07f ) ) ) );
+            setF( s, "headStrength",
+                  std::max( { e.m_headlights, inTunnel( track, in.m_player->m_s ), 1.6f * in.m_headFlash } ) );
+        }
+        else
+        {
+            setF( s, "headStrength", 0.0f );
+        }
+    };
+    uniforms( m_ground.m_shader );
+    uniforms( s );
 
     // The chunks (those kept behind the car for looking back only when looking back). The ground first, unblended: its
     // alpha says how much it mirrors (the wet road, the puddles), for the mirror pass.
@@ -873,12 +887,13 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     rlDrawRenderBatchActive();
     rlDisableColorBlend();
     setF( s, "writeMirror", 1.0f );
+    setF( m_ground.m_shader, "writeMirror", 1.0f );
     if ( in.m_world )
         for ( const Chunk &c : in.m_world->chunks() )
         {
             const Vector3 o = relativeTo( c.m_origin, origin );
             if ( shown( c ) && c.m_ground.vertexCount && seen( c ) )
-                DrawMesh( c.m_ground, m_material, MatrixTranslate( o.x, o.y, o.z ) );
+                DrawMesh( c.m_ground, m_groundMaterial, MatrixTranslate( o.x, o.y, o.z ) );
         }
     if ( in.m_models && in.m_models->m_puddle.vertexCount )
     {

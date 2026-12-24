@@ -210,7 +210,7 @@ Flora readFlora()
     }
     out.m_used.assign( out.m_species.size(), false );
     for ( const Planting &p : plantings ) out.m_used[static_cast<size_t>( p.m_species )] = true;
-    for ( int b = 0; b < static_cast<int>( BiomeE::COUNT ); ++b )
+    for ( int b = 0; b < biomeCount(); ++b )   // (the places of data/places too)
     {
         const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
         GeoPoint        at;
@@ -303,10 +303,26 @@ int floraPick( const BiomeDef &place, PropKindE prop, float roll )
     return choice.back().first;
 }
 
-void floraColours( const FloraSpecies &species, int month, const BiomeDef &place, SeasonLook &look, float pick, Color keys[3] )
+int floraLocalMonth( int month, const BiomeDef &place )
 {
     const auto south = flora().m_south.find( &place );
-    const int  m = south != flora().m_south.end() && south->second ? ( month + 6 ) % 12 : month;
+    return south != flora().m_south.end() && south->second ? ( month + 6 ) % 12 : month;
+}
+
+bool floraBlooms( const FloraSpecies &species, int month, const BiomeDef &place )
+{
+    return species.m_bloom.a && ( species.m_bloomMonths & ( 1u << floraLocalMonth( month, place ) ) ) != 0;
+}
+
+bool floraWhiteGround( const BiomeDef &place )
+{
+    const Color c = place.m_surface.m_groundA;
+    return c.r > 190 && c.g > 195 && c.b > 200;
+}
+
+void floraColours( const FloraSpecies &species, int month, const BiomeDef &place, SeasonLook &look, float pick, Color keys[3] )
+{
+    const int  m = floraLocalMonth( month, place );
     const auto now = [m]( uint16_t months ) { return ( months & ( 1u << m ) ) != 0; };
     Color      leaf = species.m_leaf;
     if ( species.m_bloom.a && now( species.m_bloomMonths ) )
