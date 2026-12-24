@@ -610,6 +610,25 @@ tree      | place:THESSALONIKI | PALM PLANE ORANGE
 tree      | place:YEREVAN | PLANE*2 POPLAR
 tree      | place:NICOSIA | PALM*2 ORANGE CYPRESS
 
+# Capitals U
+lamp       | place:SUCRE, place:ASUNCION | LAMP_WALL_LANTERN | reach=0.6
+lamp       | place:MANAUS, place:SAN_ANTONIO, place:GUAYAQUIL | LAMP_CANDELABRA | reach=0
+lamp       | place:CALI, place:BELO_HORIZONTE, place:PHOENIX, place:DALLAS, place:SAN_DIEGO | PLAIN
+wires      | place:ASUNCION | tangle
+wires      | place:SUCRE, place:SAN_DIEGO, place:PHOENIX, place:DALLAS, place:SAN_ANTONIO | none
+wires      | place:GUAYAQUIL, place:CALI, place:BELO_HORIZONTE, place:MANAUS | loose
+tree       | place:SUCRE, place:ASUNCION, place:DALLAS | none
+tree       | place:GUAYAQUIL, place:CALI, place:MANAUS, place:SAN_DIEGO, place:PHOENIX | PALM
+tree       | place:BELO_HORIZONTE | FLAMETREE*2 JACARANDA
+tree       | place:SAN_ANTONIO | CYPRESS
+furniture  | place:ASUNCION | ASU_LAPACHO*4 BENCH_IRON PLANTER_FLOWERS BOLLARDS_STEEL
+furniture  | place:SUCRE | BENCH_WOOD PLANTER_FLOWERS*2
+furniture  | place:GUAYAQUIL, place:CALI | BENCH_IRON PLANTER_FLOWERS*2 CAFE_TABLE_SET
+furniture  | place:BELO_HORIZONTE, place:MANAUS | BENCH_IRON BIN_POLE*2 PLANTER_FLOWERS
+furniture  | place:SAN_DIEGO, place:SAN_ANTONIO | BENCH_WOOD PLANTER_FLOWERS*3 CAFE_TABLE_SET
+furniture  | place:PHOENIX | PHX_SAGUARO*4 BENCH_STONE BINS_SORTED BUS_SHELTER_GLASS
+furniture  | place:DALLAS | BENCH_STONE BINS_SORTED BUS_SHELTER_GLASS
+
 # Capitals F
 lamp       | place:BERN, place:VADUZ | LAMP_WALL_LANTERN | reach=0.6
 lamp       | place:GDANSK, place:ZAGREB, place:BRATISLAVA | LAMP_CANDELABRA | reach=0

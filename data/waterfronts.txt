@@ -200,6 +200,12 @@ place:DRESDEN        | riverside | rail=balustrade tree=linden wall=C8B488 boats
 place:LIVERPOOL      | harbour   | wall=8A4A3A boats=CANAL_BARGE
 place:GLASGOW        | riverside | rail=iron paint=1E2A34 wall=8A6A58
 
+# Capitals U
+place:GUAYAQUIL   | malecon   | rail=iron paint=1E3A4A tree=palm wall=B8AC90 boats=PANGA_BOAT
+place:MANAUS      | harbour   | wall=8A7A68 boats=AMAZON_RIVER_BOAT,AMAZON_RIVERBOAT
+place:SAN_DIEGO   | promenade | rail=painted paint=F0F0EC tree=palm boats=CANAL_SLOOP
+place:SAN_ANTONIO | canal     | rail=none wall=C8B88C coping=DCCCA4 tree=cypress canal=22
+
 # Capitals F
 place:BORDEAUX       | riverside | rail=iron paint=1E2428 tree=plane wall=D4C094 boats=CANAL_BARGE
 place:GOTHENBURG     | harbour   | wall=8A8A86 boats=FISHING_GOZZO,CANAL_SLOOP
