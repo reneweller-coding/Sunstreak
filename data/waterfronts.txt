@@ -229,3 +229,10 @@ place:DALIAN      | harbour   | boats=SQUID_BOAT,HARBOUR_SAMPAN
 place:CHANGSHA    | riverside | rail=iron tree=plane
 place:KAOHSIUNG   | promenade | rail=painted paint=E8E8F0 width=8 tree=palm boats=SQUID_BOAT
 place:PYONGYANG   | riverside | rail=balustrade tree=linden
+
+# Capitals Q
+place:DJIBOUTI       | harbour   | boats=DHOW,PANGA_BOAT rail=none tree=palm
+place:MOGADISHU      | promenade | rail=painted paint=F4F0E4 tree=palm boats=PANGA_BOAT
+place:MOMBASA        | harbour   | boats=DHOW,OF_DHOW rail=iron wall=B8805A coping=D8A878
+place:DAR_ES_SALAAM  | promenade | rail=painted tree=palm boats=OF_DHOW,DHOW
+place:MORONI         | harbour   | boats=OF_DHOW,DHOW rail=none wall=3E3A3A coping=5A5654

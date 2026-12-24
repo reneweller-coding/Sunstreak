@@ -3,132 +3,255 @@
 place ASMARA | ASMARA | ERITREA | MORNING
     local ኣስመራ
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 4E96DC CCE0F0
+    ranges 6A6E7A 9AA6B8 12
+    land 9A8A5C 8A7E52 A69666
+    verge B09468
+    hills 14 8 2
+    drive 3 1.1 0.97 2
+    bends 0.35 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0E4C4 A84C34
+    p FLAT_HOUSE 0.04 14 55
+    c E8D4A8 A84C34
+    p PALM 0.07 3 20
+    p EUCALYPTUS 0.02 30 90
+    scatter ROAD_CYCLISTS 0.008 1 6
+    scatter BUNNA_CEREMONY 0.004 3 9
+    scatter CORNER_KIOSK 0.004 3 9
+    landmark ASM_SERVICE_STATION 21 25
+    landmark ASM_CAMPANILE 50 70 0.8
 
 place DJIBOUTI | DJIBOUTI | DJIBOUTI | HAZE
     local جيبوتي
     town
-    land 7E9258 748850 88946A
+    sky 7AB4DC F0ECE0
+    fog 0.0009 E8E4D8
+    sea 0 1 -3
+    water 2A98A8
+    land C8B48C BCA880 D4C29A
+    verge D8C8A4
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.25 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F8F6EE D89048
+    p FLAT_HOUSE 0.04 14 55
+    c F4EEDC D89048
+    p PALM 0.06 3 26
+    p DATE_PALM 0.03 10 50
+    p CONTAINERS 0.01 50 160
+    scatter CAMEL_MILK_SELLERS 0.005 3 9
+    scatter FISH_MARKET_TABLES 0.004 3 10
+    scatter HEAD_TRAY_SELLERS 0.006 2 6
+    landmark DJB_MINARET 24 32
+    landmark DJB_CRANES 80 120 0.7
 
 place MOGADISHU | MOGADISHU | SOMALIA | NOON | BANAADIR
     town
-    land 7E9258 748850 88946A
+    sky 4C9CE0 D8ECF4
+    sea 1 0 -3
+    water 1E9CC0
+    land D8C49C CCB890 E0CEA8
+    verge E0CCA4
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.35 0.3 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F8F6EC 2A6AA8
+    p FLAT_HOUSE 0.05 14 55
+    c F4F0E0 2A6AA8
+    p PALM 0.09 3 26
+    scatter FISH_MARKET_TABLES 0.006 3 10
+    scatter CAMEL_CART 0.003 2 8
+    scatter BOUGAINVILLEA_WALL 0.006 4 14
+    scatter AUTO_RICKSHAW 0.01 1 6
+    landmark MGQ_ARCH 20 26
+    landmark MGQ_MINARET 22 30
 
 place KAMPALA | KAMPALA | UGANDA | GOLDEN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 6AA8E0 E8ECE4
+    ranges 3A6A44 7A9A84 6
+    land 5E8E38 A45C34 6E9A40
+    verge B46438
+    hills 24 12 3
+    drive 3 1.1 0.97 3
+    bends 0.45 0.4 0.3
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0D890 B84430
+    p FLAT_HOUSE 0.06 14 60
+    c F4F0E4 B84430
+    p GLASS_TOWER 0.008 50 180
+    c D0D8DC
+    p BANANA 0.04 12 60
+    p BROADLEAF 0.07 6 90
+    c 3C7E2C
+    p PALM 0.03 3 30
+    scatter BODA_BODA_RANK 0.016 1 6
+    scatter MARABOU_STORKS 0.01 3 14
+    scatter PLANTAIN_STALL 0.006 2 8
+    scatter MATATU 0.006 1 6
+    landmark KLA_TOMB 30 40
+    landmark KLA_MOSQUE_TOWER 55 75 0.85
 
 place MOMBASA | MOMBASA | KENYA | TROPICAL | MOMBASA
     town
-    land 7E9258 748850 88946A
+    sky 58A4E0 E4F0F0
+    sea 0 1 -4
+    water 1C8C9C
+    land 7A9A4C 6E8E44 D0BC90
+    verge D4B888
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.4 0.3 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F8F4EA 6A3E24
+    p FLAT_HOUSE 0.04 14 55
+    c F4ECD8 6A3E24
+    p PALM 0.1 3 40
+    p BAOBAB 0.008 20 90
+    scatter AUTO_RICKSHAW 0.02 1 6
+    scatter COCONUT_STAND 0.006 2 8
+    scatter SPICE_CONES_STALL 0.005 2 8
+    scatter BOUGAINVILLEA_WALL 0.004 4 14
+    landmark MBA_TUSKS 17 22
+    landmark MBA_FORT 34 46
 
 place DAR_ES_SALAAM | DAR ES SALAAM | TANZANIA | TROPICAL | DAR ES SALAAM
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 62A8DC E8ECE8
+    sea 1 0 -3
+    water 2090A8
+    land 789848 6C8C40 C8B488
+    verge C8AC80
+    drive 3 1.1 0.97 2
+    bends 0.45 0.3 0.1
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F6F2E8 B8402C
+    p FLAT_HOUSE 0.04 14 55
+    c E8C888 B8402C
+    p GLASS_TOWER 0.012 45 190
+    c A8C8D8
+    p PALM 0.09 3 40
+    p BAOBAB 0.006 20 90
+    scatter MINIBUS_TAXI_RANK 0.006 2 8
+    scatter TINGATINGA_STALL 0.005 2 8
+    scatter COCONUT_STAND 0.006 2 8
+    scatter BICYCLE_TAXI 0.006 1 6
+    landmark DAR_CHURCH 30 40
+    landmark DAR_ASKARI 17 22
 
 place DODOMA | DODOMA | TANZANIA | GOLDEN | DODOMA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 64A0DC F0E4CC
+    ranges 7A6A60 A89C94 7
+    land B8905A AA8250 C29C64
+    verge B87A50
+    hills 8 4 1
+    drive 3 1.1 0.97 3
+    bends 0.3 0.25 0.1
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.16 4 32
+    c B8704C 9AA0A8
+    p FLAT_HOUSE 0.06 14 60
+    c D8B088 9AA0A8
+    p BOULDER 0.025 16 110
+    c 9A8C80
+    p KOPJE 0.004 60 200
+    p BAOBAB 0.012 14 120
+    p ACACIA 0.03 12 100
+    p VINE_ROW 0.02 25 80
+    scatter CHARCOAL_SACKS 0.006 2 6
+    scatter BANANA_BICYCLE 0.005 2 8
+    scatter MARKET_UMBRELLAS 0.006 3 10
+    landmark DOD_PARLIAMENT 34 44
+    landmark DOD_GRANITE_OUTCROP 30 55
 
 place MORONI | MORONI | COMOROS | DUSK
     local موروني
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -3
+    water 1A6C88
+    ranges 3A4A48 6A7A80 14
+    land 4E7A38 3E3A38 5A8A40
+    verge 6A6260
+    hills 12 8 3
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c FAF8F2 2A7A8A
+    p FLAT_HOUSE 0.04 14 55
+    c F6F4EC 2A7A8A
+    p PALM 0.09 3 40
+    p LAVA_ROCK 0.02 10 60
+    p SAILBOAT 0.008 30 150
+    c F4F0E4 8A6A4A
+    floating
+    scatter FISH_MARKET_TABLES 0.006 3 10
+    scatter HEAD_TRAY_SELLERS 0.006 2 6
+    scatter BANANA_BICYCLE 0.003 3 10
+    landmark MRN_FRIDAY_MOSQUE 28 36
+    landmark MRN_DHOW_QUAY 18 26
 
 place LILONGWE | LILONGWE | MALAWI | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 62A4E0 E8ECE4
+    land 7A8E44 A8643C 8A9A4C
+    verge B06840
+    hills 6 3 1
+    drive 3 1.1 0.97 3
+    bends 0.35 0.3 0.15
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.11 4 32
+    c A85438 3A7A58
+    p FLAT_HOUSE 0.06 12 60
+    c B8603C 9AA0A8
+    p BROADLEAF 0.17 3 90
+    c 3E7E30
+    p BROADLEAF 0.05 8 120
+    c 5A8A38
+    scatter BICYCLE_TAXI 0.008 1 6
+    scatter TOBACCO_BARN 0.002 30 90
+    scatter MAIZE_CRIB_FARM 0.001 25 80
+    scatter CHARCOAL_SACKS 0.004 2 6
+    scatter HEAD_TRAY_SELLERS 0.006 2 6
+    landmark LLW_PARLIAMENT 44 56
+    landmark LLW_CLOCKTOWER 18 24
 
 place LUSAKA | LUSAKA | ZAMBIA | NOON | LUSAKA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 5A9CE0 E4ECEC
+    land 8A8E48 A86C40 9A9A54
+    verge B47448
+    drive 3 1.1 0.97 3
+    bends 0.2 0.15 0.08
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0E8D0 2A8A58
+    p FLAT_HOUSE 0.05 14 60
+    c E8A860 2A8A58
+    p GLASS_TOWER 0.008 45 180
+    c B8C8D0
+    p BROADLEAF 0.05 4 60
+    c 467A30
+    scatter FLAME_TREE 0.006 4 20
+    scatter BOUGAINVILLEA_WALL 0.008 4 14
+    scatter MINIBUS_TAXI_RANK 0.006 2 8
+    scatter MARKET_UMBRELLAS 0.006 3 10
+    landmark LUS_FREEDOM 18 24
+    landmark LUS_ASSEMBLY 45 60
