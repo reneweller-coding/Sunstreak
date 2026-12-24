@@ -171,7 +171,7 @@ CODES = {
     'SENEGAL': ('DK', {'DAKAR': 'DK | TH', 'PINK_LAKE': 'DK | TH'}),
     'ANGOLA': ('LDA', {'KALANDULA': 'MJE | LDA', 'MOON_VIEWPOINT': 'LDA | BGO'}),
     'MOZAMBIQUE': ('MC*3 MP', {'BAZARUTO': 'IB | MC', 'ILHA_DE_MOCAMBIQUE': 'NP | ZA'}),
-    'MADAGASCAR': ('T*4 M H F', {'BAOBAB_AVENUE': 'M | T', 'TSINGY': 'H | M T'}),
+    'MADAGASCAR': ('T*4 M F A', {'BAOBAB_AVENUE': 'U | T', 'TSINGY': 'M | U T'}),
     'ETHIOPIA': ('AA*3 OR', {'DANAKIL': 'AF | TG', 'ETHIOPIAN_HIGHLANDS': 'AM | AA', 'HARAR': 'HR | OR DR',
                              'LALIBELA': 'AM | AA'}),
     'MALAWI': ('BT LL MZ', {'LAKE_MALAWI': 'MH | BT LL'}),

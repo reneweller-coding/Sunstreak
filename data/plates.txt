@@ -417,7 +417,7 @@ plate country:CENTRAL AFRICAN REPUBLIC | DA_999_BG:5 DB_999_BG:2 DA_999_MP:1 | l
 plate country:EQUATORIAL GUINEA | LT-999-A:3 BN-999-A:3 WN-999-A:1 | long | face F2F2EC ink 141414 rim 141414 | band left 0047AB GE; emboss
 plate country:GABON | AA-999-AA | long | face F7C800 ink 141414 rim 141414 | band right F7C800 RG ink 141414; emboss
 plate country:GABON | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC RG ink 141414; emboss | for taxi
-plate country:SAO TOME AND PRINCIPE | STP-99-99 | long | face 141414 ink F2F2EC rim F2F2EC | emboss  # from memory
+plate country:SAO TOME AND PRINCIPE | STP-99-99AA | long | face 141414 ink F2F2EC rim F2F2EC | emboss
 plate country:CONGO | 999_AA_4:6 999_AA_6:3 | long | face F2F2EC ink 141414 rim 141414 | band left 00703C RC ink F77F00; emboss
 plate country:DR CONGO | 9999AA_\0\1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 0085CA F7D618 CE1021; emboss  # unconfirmed
 plate country:ANGOLA | @-99-99-AA | long | face F2F2EC ink 141414 rim 141414 | flag left H CC092F 000000; emboss
@@ -446,26 +446,25 @@ plate country:BURUNDI | A9999A:3 AA_9999:2 | long | face F2F2EC rear F7C800 ink 
 # South Africa: every province its own letters and colours; the Western Cape names the town first.
 letters country:SOUTH AFRICA | BCDFGHJKLMNPRSTVWXYZ
 plate country:SOUTH AFRICA | @_999-999:4 @_999-99:2 | long | face F2F2EC ink 141414 rim 141414 | emboss
-plate region:SOUTH AFRICA/GAUTENG | AA_99_AA_GP | long | face F2F2EC ink 0A3A8C rim 0A3A8C | motif hills 8FB4E8; emboss
-plate region:SOUTH AFRICA/MPUMALANGA | AAA_999_MP | long | face F2F2EC ink 0A3A8C rim 0A3A8C | motif tree B7D89A; emboss
+plate region:SOUTH AFRICA/GAUTENG | AA_99_AA_GP | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate region:SOUTH AFRICA/MPUMALANGA | AAA_999_MP | long | face F2F2EC ink 141414 rim 141414 | motif sun F7C89A; emboss
 plate region:SOUTH AFRICA/LIMPOPO | AAA_999_L | long | face F2F2EC ink 141414 rim 141414 | motif tree D8C08A; emboss
-plate region:SOUTH AFRICA/NORTH WEST | AAA_999_NW | long | face F2F2EC ink 6B3A1A rim 6B3A1A | motif sun F2D58A; emboss
-plate region:SOUTH AFRICA/FREE STATE | AAA_999_FS | long | face F2F2EC ink 00703C rim 00703C | motif hills B7D89A; emboss
+plate region:SOUTH AFRICA/NORTH WEST | AAA_999_NW | long | face F2F2EC ink 141414 rim 141414 | motif sun F2D58A; emboss
+plate region:SOUTH AFRICA/FREE STATE | AAA_999_FS | long | face F2F2EC ink 141414 rim 141414 | motif hills B7D89A; emboss
 plate region:SOUTH AFRICA/NORTHERN CAPE | AAA_999_NC | long | face F2F2EC ink 00703C rim 00703C | motif sun F7C89A; emboss
-plate region:SOUTH AFRICA/EASTERN CAPE | AAA_999_EC | long | face F2F2EC ink 8A1538 rim 8A1538 | motif hills F2C0A0; emboss
-plate region:SOUTH AFRICA/KWAZULU-NATAL | ND_999-999:1 NP_999-999:1 | long | face F2F2EC ink 141414 rim 141414 | motif palm 9AD0E8; emboss  # from memory
-plate region:SOUTH AFRICA/KWAZULU-NATAL | AA_99_AA_ZN | long | face F2F2EC ink 00703C rim 00703C | motif hills B7D89A; emboss
+plate region:SOUTH AFRICA/EASTERN CAPE | AAA_999_EC | long | face F2F2EC ink 141414 rim 141414 | motif palm B7D89A; emboss
+plate region:SOUTH AFRICA/KWAZULU-NATAL | AA_99_AA_ZN | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
 # Namibia: yellow, the N, the number and the town.
 plate country:NAMIBIA | N_99999_@:5 N_9999_@:2 | long | face F7C800 ink 141414 rim 141414 | emboss
 plate country:BOTSWANA | B_999_AAA | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
 plate country:BOTSWANA | B_999_AAA | long | face 0047AB ink F2F2EC rim F2F2EC | emboss | for taxi bus
-plate country:ZIMBABWE | AAA-9999 | long | face F7C800 ink 141414 rim 141414 | flag left H 006400 FFD200 D40000; emboss
-plate country:ZIMBABWE | AAA-9999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for truck bus
+plate country:ZIMBABWE | AAA_9999 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | flag left H 006400 FFD200 D40000; emboss
+plate country:ZIMBABWE | AAA_9999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for truck bus
 plate country:ZAMBIA | A\AA_9999:3 BA\A_9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # from memory
 plate country:MALAWI | @_9999:5 @_999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # from memory
-plate country:MOZAMBIQUE | AAA_999_@ | long | face 9FD3EE ink 141414 rim 141414 | emboss
-plate country:ESWATINI | ASD_999_AA:5 JSD_999_AA:2 HSD_999_AA:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # from memory
-plate country:LESOTHO | A_999:3 A_9999:2 AA_999:1 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:MOZAMBIQUE | AAA_999_@ | long | face 9FD3EE ink 141414 rim 141414 fade F2F2EC | emboss
+plate country:ESWATINI | ASD_999_AM:4 JSD_999_AM:2 HSD_999_AH:2 | long | face F2F2EC ink 141414 rim 141414 | motif hills B7D89A; emboss
+plate country:LESOTHO | A_9999:3 AA_9999:2 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
 
 # ---------------------------------------------------------------------------------------------- African islands
 letters country:MADAGASCAR | ABCDEFGHJKLMNPRSTUVXYZ
@@ -1048,9 +1047,9 @@ code country:LEBANON | B:500 G:167 M:167 S:167
 code place:BEIRUT | B:760 G:90 M:90 S:60
 code place:CEDAR MOUNTAINS | T:760 N:90 B:90 G:20 M:20 S:20
 code country:LIECHTENSTEIN | FL:1000
-code country:MADAGASCAR | T:571 M:143 H:143 F:143
-code place:AVENUE OF BAOBABS | M:760 T:180 H:30 F:30
-code place:TSINGY DE BEMARAHA | H:760 M:90 T:90 F:60
+code country:MADAGASCAR | T:571 M:143 F:143 A:143
+code place:AVENUE OF BAOBABS | U:760 T:180 M:20 F:20 A:20
+code place:TSINGY DE BEMARAHA | M:760 U:90 T:90 F:30 A:30
 code country:MALAWI | BT:333 LL:333 MZ:333
 code place:LAKE MALAWI | MH:760 BT:90 LL:90 MZ:60
 code country:MALAYSIA | W:200 V:200 B:200 J:200 P:200
