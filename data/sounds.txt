@@ -156,6 +156,10 @@ steelpan       | place:PANAMA_CITY | town | dusk,night | 0.08 | 0.40 | 200
 tram_bell      | place:YEKATERINBURG, place:ALMATY | town | any | 0.18 | 0.50 | 300
 temple_bell    | place:THIMPHU | town | dawn,day,dusk | 0.18 | 0.55 | 400
 
+# Capitals N
+tram_bell      | place:TUNIS, place:RABAT | town | dawn,day,dusk,night | 0.30 | 0.50 | 250
+ship_horn      | place:TRIPOLI, place:TANGIER, place:PRAIA, place:NOUAKCHOTT | town | any | 0.10 | 0.45 | 900
+
 # World cities D
 ship_horn      | place:KARACHI, place:DHAKA, place:BUSAN, place:WELLINGTON | town | any | 0.10 | 0.45 | 900
 temple_bell    | place:ULAANBAATAR, place:CHENGDU | town | dawn,day,dusk | 0.20 | 0.55 | 400

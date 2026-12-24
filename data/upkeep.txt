@@ -72,5 +72,10 @@ walls soot 0.4 | place:ISTANBUL, NEW_YORK
 fresh 96 | place:ASHGABAT
 fresh 85 | place:THIMPHU
 
+# Capitals N
+fresh 80 | place:TUNIS, place:TRIPOLI, place:RABAT, place:TANGIER, place:PRAIA
+fresh 75 | place:NOUAKCHOTT, place:BAMAKO, place:OUAGADOUGOU, place:NIAMEY, place:NDJAMENA
+walls dust 0.45 | place:NOUAKCHOTT, place:BAMAKO, place:NIAMEY, place:NDJAMENA
+
 # World cities D
 fresh 85 | place:SHENZHEN
