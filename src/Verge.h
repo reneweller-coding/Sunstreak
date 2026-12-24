@@ -67,7 +67,7 @@ struct PlantLook
 enum class CropEdgeE : uint8_t
 {
     NONE,         ///< nothing (a low crop shows itself)
-    STALKS,       ///< single tall stalks with cobs or heads (maize, millet, sorghum)
+    STALKS,       ///< single tall stalks with cobs or heads (maize, millet, sorghum, cane)
     SUNFLOWERS,   ///< single sunflowers
 };
 
@@ -223,16 +223,6 @@ bool plantInWater( int look );
  * @param[in]     soil  the ground's colour for the feet of the blades (nullptr: the plant's own)
  */
 void plantAppend( MeshBuilder &out, int look, Vector3 pos, float yaw, float scale, uint64_t seed, const Color *soil = nullptr );
-
-/**
- * @brief Appends a single plant of a crop's road side (a stalk, a sunflower).
- * @param[in,out] out    the mesh
- * @param[in]     crop   the crop look
- * @param[in]     pos    where its foot stands
- * @param[in]     yaw    turned by this
- * @param[in]     seed   which variant
- */
-void cropPlantAppend( MeshBuilder &out, const CropLook &crop, Vector3 pos, float yaw, uint64_t seed );
 
 /**
  * @brief Appends what stands on a stubble field: a round bale, a stack of square ones, a haystack, a straw stack.

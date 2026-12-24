@@ -288,7 +288,7 @@ shape TRIESTE_TOWN_HALL
     box 3.12 23 0.5 0.02 0.1 0.55 222222
     box 0 27.7 0 3.5 0.25 3.5 F4EEDC
     cyl 0 28 0 0.9 0.7 1.6 8 8A8478
-    blob 0 30.4 0 0.8 0.9 0.8 5A6E58
+    blob 0 30.4 0 0.8 0.9 0.8 5A6E58 plain
     person 1.4 27.95 -1.9 90 hold statue 4E6450 scale 1.4
     person 1.4 27.95 1.9 -90 hold statue 4E6450 scale 1.4
     tube 16 0 -9 16 24 -9 0.22 6 D8D4C8

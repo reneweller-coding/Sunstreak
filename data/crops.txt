@@ -39,6 +39,7 @@ pasture | fleet:BRITISH, country:NETHERLANDS, country:DENMARK, country:BELGIUM, 
 young maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 5-6 | maize_young | 0.15
 maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 7-9 | maize | 0.25
 ripe maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 10 | maize_dry | 0.20
+maize stubble | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 11 | stubble | 0.20
 sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN | 7-8 | sunflowers | 0.30
 sunflowers | country:UKRAINE | 7-8 | sunflowers | 0.25
 ripe sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN | 9 | sunflowers_dry | 0.30
@@ -319,6 +320,7 @@ sunflowers | place:PUSZTA | 7-8 | sunflowers | 1.0
 # --- USA
 maize | region:USA/IOWA, ILLINOIS, INDIANA, NEBRASKA, MINNESOTA, OHIO, SOUTH DAKOTA | 7-9 | maize | 0.45
 ripe maize | region:USA/IOWA, ILLINOIS, INDIANA, NEBRASKA, MINNESOTA, OHIO, SOUTH DAKOTA | 10 | maize_dry | 0.45
+maize stubble | region:USA/IOWA, ILLINOIS, INDIANA, NEBRASKA, MINNESOTA, OHIO, SOUTH DAKOTA | 11 | stubble | 0.45
 soya | region:USA/IOWA, ILLINOIS, INDIANA, NEBRASKA, MINNESOTA, OHIO, SOUTH DAKOTA | 6-8 | soya | 0.35
 wheat | region:USA/KANSAS, OKLAHOMA, NORTH DAKOTA, MONTANA, WASHINGTON, COLORADO | 6-7 | wheat | 0.55
 green wheat | region:USA/KANSAS, OKLAHOMA, NORTH DAKOTA, MONTANA, WASHINGTON, COLORADO | 3-5 | wheat_green | 0.55
@@ -443,6 +445,8 @@ maguey | region:MEXICO/TLAXCALA, HIDALGO, OAXACA | all | agave | 0.20
 vines | region:ARGENTINA/MENDOZA, SAN JUAN | 11-3 | vines | 0.45
 tobacco | region:ARGENTINA/SALTA, JUJUY, MISIONES | 11-2 | tobacco | 0.20
 yerba mate | region:ARGENTINA/MISIONES, CORRIENTES | all | tea | 0.30
+# (Darjeeling is one garden after the other.)
+tea gardens of the hills | place:DARJEELING | all | tea | 1.00
 cotton | region:ARGENTINA/CHACO, FORMOSA, SANTIAGO DEL ESTERO | 2-4 | cotton | 0.25
 apples and pears | region:ARGENTINA/RIO NEGRO, NEUQUEN | 1-4 | apples | 0.35
 rice | region:ARGENTINA/ENTRE RIOS, CORRIENTES | 12-2 | rice | 0.15

@@ -34,7 +34,9 @@
 #   cyl x y z rbottom rtop height sides COLOUR         a column, a drum or a cone standing on x y z
 #   spire x y z r height sides COLOUR                  a cone
 #   tube x y z x2 y2 z2 r sides COLOUR                 a rod between two points (cables, legs, booms)
-#   blob x y z rx ry rz COLOUR [lumpy]                 a ball; lumpy 0..1 makes it a rock
+#   blob x y z rx ry rz COLOUR [lumpy] [plain]         a ball; lumpy 0..1 makes it a rock. A green one of 0.7 to 6 m, above
+#                                                      1.2 m or lumpy over 0.2, is drawn as foliage; plain: it is
+#                                                      none (painted metal, cactus, moss on a rock)
 #   dome x y z r [height] COLOUR                       a half sphere standing on its rim
 #   quad x y z x2 y2 z2 x3 y3 z3 x4 y4 z4 COLOUR       a flat face; tri with three corners
 #   gable x y z hx hz rise overhang ROOF WALL          a gable roof, its ridge along z, on walls of hx, hz

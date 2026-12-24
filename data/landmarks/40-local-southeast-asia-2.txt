@@ -145,7 +145,7 @@ shape DRAGON_FRUIT_POSTS
     repeat 5 0 0 2
     cyl 0 0 -4 0.08 0.08 1.6 4 B8B8B0
     repeat 5 0 0 2
-    blob 0 1.7 -4 0.7 0.35 0.7 6AAA4A 0.6
+    blob 0 1.7 -4 0.7 0.35 0.7 6AAA4A 0.6 plain
     repeat 5 0 0 2
     tube 0 1.6 -4 0.6 1.0 -3.6 0.06 4 6AAA4A
     repeat 5 0 0 2
@@ -155,7 +155,7 @@ shape DRAGON_FRUIT_POSTS
     repeat 5 0 0 2
     cyl -2.5 0 -3 0.08 0.08 1.6 4 B8B8B0
     repeat 5 0 0 2
-    blob -2.5 1.7 -3 0.7 0.35 0.7 6AAA4A 0.6
+    blob -2.5 1.7 -3 0.7 0.35 0.7 6AAA4A 0.6 plain
     repeat 5 0 0 2
     blob -2.1 1.25 -2.7 0.1 0.12 0.1 E83A8A
 

@@ -217,12 +217,12 @@ shape GIANT_MUSKIE
     box 0 0.3 0 2 0.3 6 8A8478
     repeat 2 0 0 4
     cyl 0 0.6 -2 0.5 0.5 2.4 8 6A8A3A
-    blob 0 4 0 1.4 1.8 6 6A8A3A
+    blob 0 4 0 1.4 1.8 6 6A8A3A plain
     blob 0 3.5 0 1.25 1.4 5.6 D8D8B0
-    blob 0 4.4 -3 1.26 1.2 0.3 3A5A2A
-    blob 0 4.4 -1 1.42 1.3 0.3 3A5A2A
-    blob 0 4.4 1 1.42 1.3 0.3 3A5A2A
-    blob 0 4.4 3 1.26 1.2 0.3 3A5A2A
+    blob 0 4.4 -3 1.26 1.2 0.3 3A5A2A plain
+    blob 0 4.4 -1 1.42 1.3 0.3 3A5A2A plain
+    blob 0 4.4 1 1.42 1.3 0.3 3A5A2A plain
+    blob 0 4.4 3 1.26 1.2 0.3 3A5A2A plain
     tri 0 4 -5.5 0 7 -9 0 1 -9 6A8A3A
     tri 0 5.6 -1.5 0 7.2 -3.5 0 5.4 -4.5 6A8A3A
     tube 0 4.6 5 0 5.8 8 0.5 6 6A8A3A

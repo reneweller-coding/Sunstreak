@@ -15,6 +15,7 @@
 #include "CarBody.h"
 
 #include "Data.h"
+#include "FieldDraw.h"
 #include "Life.h"
 
 #include "MathUtil.h"
@@ -762,6 +763,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
         // Numbers first, then a colour or two, then a material.
         Mat mat{};
         if ( w.size() > 1 && shapeMat( w.back(), mat ) ) w.pop_back();
+        bool plain = false;   // a blob that is no foliage, whatever its green
+        if ( op == "blob" && w.back() == "plain" ) plain = true, w.pop_back();
         auto f = [&]( size_t i ) { return i < w.size() ? std::strtof( w[i].c_str(), nullptr ) : 0.0f; };
         auto need = [&]( size_t n )
         {
@@ -1097,16 +1100,30 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             }
             else if ( op == "tube" && need( 10 ) )
                 into->tube( p( 1 ), p( 4 ), f( 7 ), std::max( 3, static_cast<int>( f( 8 ) ) ), col( 9 ), mat, true );
-            else if ( op == "blob" && need( 8 ) && rounded )
-            {
-                // A load on a vehicle, seen close by: round, finer the larger it is.
-                const float widest = std::max( { f( 4 ), f( 5 ), f( 6 ) } );
-                into->ball( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ),
-                            std::max( 0, ( widest >= 2.4f ? 2 : widest >= 0.35f ? 1 : 0 ) - ( scenery ? 1 : 0 ) ), mat );
-            }
             else if ( op == "blob" && need( 8 ) )
-                into->blob( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ), static_cast<unsigned>( seed ),
-                        w.size() > 8 ? f( 8 ) : 0.0f, mat );
+            {
+                const size_t  first = into->vertexCount();
+                const Color   green = col( 7 );
+                const Vector3 r = { f( 4 ), f( 5 ), f( 6 ) };
+                const float   lumpy = w.size() > 8 ? f( 8 ) : 0.0f;
+                // A green ball of a tree's or a bush's size is foliage: round to the light and broken into leaves.
+                const float widest = std::max( { r.x, r.y, r.z } ), least = std::min( { r.x, r.y, r.z } );
+                const bool  foliage = !plain && !vehicle && mat.m_emissive == 0.0f && mat.m_gloss == 0.0f && green.g > green.r + 8 &&
+                                     green.g > green.b + 8 && widest >= 0.35f && widest <= 3.0f && least >= 0.3f * widest &&
+                                     ( p( 1 ).y > 1.2f || lumpy > 0.2f );
+                if ( rounded )
+                {
+                    // A load on a vehicle, seen close by: round, finer the larger it is.
+                    into->ball( p( 1 ), r, green, std::max( 0, ( widest >= 2.4f ? 2 : widest >= 0.35f ? 1 : 0 ) - ( scenery ? 1 : 0 ) ), mat );
+                }
+                else
+                    into->blob( p( 1 ), r, green, static_cast<unsigned>( seed ), lumpy, mat );
+                if ( foliage )
+                {
+                    into->smoothNormals( first, 85.0f );
+                    into->leaves( first );
+                }
+            }
             else if ( op == "dome" && need( 6 ) )
                 dome( *into, p( 1 ), f( 4 ), w.size() > 6 ? f( 5 ) : f( 4 ), col( w.size() > 6 ? 6 : 5 ), mat );
             else if ( op == "quad" && need( 14 ) )
@@ -1689,13 +1706,14 @@ void Models::buildWorldProps()
         }
     }
     for ( int v = 0; v < 2; ++v )
-    {   // Tea: rows of clipped cushions.
+    {   // Tea: a carpet of low flat cushions, narrow pickers' paths between the rows.
         MeshBuilder &m = add( PropKindE::TEA_ROW, 0.0f, FacingE::ALONG );
-        const Color  tea = rgb( 64 + 8 * v, 124, 52 );
-        for ( int r = 0; r < 3; ++r )
+        const Color  tea = rgb( 64 + 8 * v, 128, 52 );
+        for ( int r = 0; r < 4; ++r )
         {
-            const float x = -2.0f + 2.0f * static_cast<float>( r );
-            roundRow( m, x, 0.78f, 0.0f, 0.95f, scaleColor( tea, 1.12f ), scaleColor( tea, 0.9f ), r + v );
+            const float x = -2.1f + 1.4f * static_cast<float>( r );
+            teaRow( m, Vector3{ x, 0.0f, -2.9f }, Vector3{ x, 0.0f, 2.9f }, Vector3{ 0.57f, 0.0f, 0.0f }, 0.68f, 3,
+                    scaleColor( tea, 1.14f ), scaleColor( tea, 0.86f ), static_cast<uint64_t>( r + v * 7 ) );
         }
     }
     for ( int v = 0; v < 3; ++v )

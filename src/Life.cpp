@@ -7,6 +7,7 @@
 
 #include "Animals.h"
 #include "Data.h"
+#include "FieldDraw.h"
 #include "MathUtil.h"
 #include "Models.h"
 #include "Rng.h"
@@ -2759,8 +2760,9 @@ void paddy( Stage &s, const LifeScene &sc )
  */
 void teaPicking( Stage &s )
 {
-    const MeshBuilder bush = rowProto( 3.2f, 0.62f, 0.7f, rgb( 52, 100, 46 ), rgb( 84, 136, 62 ) );
-    for ( int r = 0; r < 5; ++r ) cropRow( s, bush, -14.0f, 14.0f, 5.0f + 2.1f * static_cast<float>( r ) );
+    MeshBuilder bush;
+    teaRow( bush, { 0.0f, 0.0f, -1.5f }, { 0.0f, 0.0f, 1.5f }, { 0.6f, 0.0f, 0.0f }, 0.66f, 2, rgb( 82, 140, 60 ), rgb( 54, 104, 46 ), 5 );
+    for ( int r = 0; r < 7; ++r ) cropRow( s, bush, -14.0f, 14.0f, 5.0f + 1.5f * static_cast<float>( r ) );
     const int n = 4 + static_cast<int>( s.rnd() * 3.0f );
     for ( int i = 0; i < n; ++i )
     {
@@ -2769,7 +2771,7 @@ void teaPicking( Stage &s )
         w.m_hold = HoldE::BASKET;
         w.m_female = s.rnd() < 0.8f;
         const int lane = i % 4;
-        s.person( s.range( -12.0f, 12.0f ), 6.05f + 2.1f * static_cast<float>( lane ), lane % 2 ? Pi * 0.5f : -Pi * 0.5f + 0.0f, w );
+        s.person( s.range( -12.0f, 12.0f ), 5.75f + 1.5f * static_cast<float>( lane ), lane % 2 ? Pi * 0.5f : -Pi * 0.5f + 0.0f, w );
     }
 }
 

@@ -455,39 +455,6 @@ void leafRow( MeshBuilder &m, Vector3 a, Vector3 b, Vector3 half, float foot, fl
 }
 
 /**
- * @brief A plucked cushion (tea): round seen from above, flat on top, standing on the ground.
- * @param[in,out] m      the mesh
- * @param[in]     at     its foot
- * @param[in]     along  half its length, as an offset
- * @param[in]     half   half its width, as an offset
- * @param[in]     high   its height
- * @param[in]     top    colour above
- * @param[in]     side   colour round about
- */
-void cushion( MeshBuilder &m, Vector3 at, Vector3 along, Vector3 half, float high, Color top, Color side )
-{
-    constexpr int Sides = 5;
-    const size_t  first = m.vertexCount();
-    auto p = [&]( int i, float r, float y )
-    {
-        const float a = Tau * static_cast<float>( i % Sides ) / Sides, c = std::cos( a ) * r, s = std::sin( a ) * r;
-        return Vector3{ at.x + along.x * c + half.x * s, at.y + along.y * c + half.y * s + y, at.z + along.z * c + half.z * s };
-    };
-    auto normal = [&]( int i, float lean )
-    { return Vector3Normalize( Vector3Add( Vector3Subtract( p( i, 1.0f, 0.0f ), at ), Vector3{ 0, lean, 0 } ) ); };
-    for ( int i = 0; i < Sides; ++i )
-    {
-        const Vector3 n0 = normal( i, 0.1f ), n1 = normal( i + 1, 0.1f ), u0 = normal( i, 1.2f ), u1 = normal( i + 1, 1.2f );
-        m.triSmooth( p( i, 0.9f, 0 ), p( i + 1, 0.9f, 0 ), p( i + 1, 1.1f, high * 0.7f ), n0, n1, n1, side, side, side );
-        m.triSmooth( p( i, 0.9f, 0 ), p( i + 1, 1.1f, high * 0.7f ), p( i, 1.1f, high * 0.7f ), n0, n1, n0, side, side, side );
-        m.triSmooth( p( i, 1.1f, high * 0.7f ), p( i + 1, 1.1f, high * 0.7f ), p( i + 1, 0.72f, high ), n0, n1, u1, side, side, top );
-        m.triSmooth( p( i, 1.1f, high * 0.7f ), p( i + 1, 0.72f, high ), p( i, 0.72f, high ), n0, u1, u0, side, top, top );
-    }
-    m.leaves( first );
-    for ( int i = 1; i + 1 < Sides; ++i ) m.tri( p( 0, 0.72f, high ), p( i, 0.72f, high ), p( i + 1, 0.72f, high ), top, Dappled );
-}
-
-/**
  * @brief A slim column of hops up its string: of even width, a little uneven, narrowing only at the tip, leaves to the ground.
  * @param[in,out] m      the mesh
  * @param[in]     at     its foot
@@ -600,6 +567,129 @@ void sunflowers( MeshBuilder &near, MeshBuilder &far, const Field &field, const 
 }
 
 /**
+ * @brief Maize, sorghum, millet and cane: a ridged mass whose rows run along the road, with a ragged upper edge and heads
+ *        standing out of it, and in front of it single stalks with drooping leaves in two rows.
+ * @param[in,out] near   near
+ * @param[in,out] far    far
+ * @param[in]     field  the field
+ * @param[in]     q      the quad
+ * @param[in]     look   the crop
+ */
+void stalks( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &q, const CropLook &look )
+{
+    const float h = look.m_height;
+    const bool  front = q.m_band == field.m_band0;
+    const bool  cane = std::strcmp( look.m_name, "sugar_cane" ) == 0;
+    const bool  maize = std::strncmp( look.m_name, "maize", 5 ) == 0;
+    Color       top = look.m_top, side = look.m_side, head = look.m_alt;
+    if ( maize && field.m_month == 8 )
+    {   // (September: the maize turns)
+        const Color straw = { 190, 166, 90, 255 };
+        top = lerpColor( top, straw, 0.45f ), side = lerpColor( side, straw, 0.35f );
+    }
+    const Vector3 Up = { 0.0f, 1.0f, 0.0f };
+    const float   from = front ? std::min( 0.5f, 2.5f / q.m_width ) : 0.0f;
+    // The mass: a ridge per row, dark troughs between, every crest its own height.
+    const int rowsIn = q.m_band <= 2 ? 3 : 2;
+    for ( int i = 0; i < rowsIn; ++i )
+    {
+        const float f0 = from + ( 1.0f - from ) * static_cast<float>( i ) / rowsIn,
+                    f1 = from + ( 1.0f - from ) * static_cast<float>( i + 1 ) / rowsIn, fm = 0.5f * ( f0 + f1 );
+        const float    y0 = h * 0.62f;
+        const uint64_t k0 = corner( q, 0, i ), k1 = corner( q, 1, i );
+        const float    c0 = h * ( 0.76f + 0.2f * hashFloat( 0x57Aull, k0 ) ), c1 = h * ( 0.76f + 0.2f * hashFloat( 0x57Aull, k1 ) );
+        const Color    low = broken( side, k0, 0.16f, q.m_snowy ), high = broken( top, k0 + 1, 0.22f, q.m_snowy );
+        for ( int half = 0; half < 2; ++half )
+        {
+            const float   a = half ? f1 : f0;
+            const Vector3 p[4] = { point( q, 0, a, y0 ), point( q, 0, fm, c0 ), point( q, 1, fm, c1 ), point( q, 1, a, y0 ) };
+            const Color   c[4] = { low, high, high, low };
+            const Mat     m[4] = { Dappled, Dappled, Dappled, Dappled };
+            near.quadV( p, c, m );
+        }
+    }
+    far.quad( point( q, 0, from, h * 0.8f ), point( q, 0, 1, h * 0.8f ), point( q, 1, 1, h * 0.8f ), point( q, 1, from, h * 0.8f ),
+              broken( lerpColor( top, side, 0.3f ), corner( q, 0, 1 ), 0.16f, q.m_snowy ), Dappled );
+    // Its flanks towards the road and at the field's ends: leaves up to a good half, single tops above.
+    const Color flank = broken( lerpColor( side, top, 0.35f ), corner( q, 0, 1 ), 0.16f, q.m_snowy );
+    auto        ragged = [&]( Vector3 a, Vector3 b, uint64_t key )
+    {
+        const Vector3 wall = { 0.0f, h * 0.5f, 0.0f };
+        near.quad( a, b, Vector3Add( b, wall ), Vector3Add( a, wall ), flank, Ragged );
+        far.quad( a, b, Vector3Add( b, Vector3{ 0, h * 0.8f, 0 } ), Vector3Add( a, Vector3{ 0, h * 0.8f, 0 } ), flank, Ragged );
+        constexpr int Teeth = 6;
+        for ( int t = 0; t < Teeth; ++t )
+        {
+            const Vector3 l = Vector3Add( Vector3Lerp( a, b, static_cast<float>( t ) / Teeth ), wall ),
+                          r = Vector3Add( Vector3Lerp( a, b, static_cast<float>( t + 1 ) / Teeth ), wall );
+            Vector3       tip = Vector3Lerp( l, r, 0.5f );
+            tip.y += h * ( 0.14f + 0.32f * hashFloat( 0x57Bull, key * 8 + t ) );
+            near.triSmooth( l, r, tip, Up, Up, Up, flank, flank, broken( top, key + t, 0.2f, q.m_snowy ) );
+        }
+    };
+    if ( front ) ragged( point( q, 0, from ), point( q, 1, from ), corner( q, 0, 0 ) );
+    for ( int e = 0; e < 2; ++e )
+        if ( q.m_segment == ( e == 0 ? field.m_first : field.m_last ) ) ragged( point( q, e, from ), point( q, e, 1 ), corner( q, e, 2 ) );
+    if ( q.m_band > 2 || q.m_snowy >= 0.4f ) return;
+
+    const Vector3 along = Vector3Normalize( Vector3Subtract( point( q, 1, 0 ), point( q, 0, 0 ) ) );
+    const Vector3 toRoad = Vector3Normalize( Vector3Subtract( point( q, 0.5f, 0 ), point( q, 0.5f, 1 ) ) );
+    // What a stalk carries at its top: maize its tassel, sorghum and millet a head, cane nothing.
+    auto crownOf = [&]( Vector3 p, float size )
+    {
+        if ( cane ) return;
+        if ( maize )
+        {
+            for ( float lean : { -0.16f, 0.02f, 0.17f } )
+                near.triSmooth( Vector3{ p.x - 0.025f, p.y, p.z }, Vector3{ p.x + 0.025f, p.y, p.z },
+                                Vector3{ p.x + along.x * lean, p.y + size * ( lean == 0.02f ? 0.38f : 0.27f ), p.z + along.z * lean }, Up, Up, Up,
+                                head, head, scaleColor( head, 1.1f ) );
+            return;
+        }
+        const Vector3 tip = { p.x, p.y + size * 0.36f, p.z }, mid = { p.x, p.y + size * 0.17f, p.z };
+        for ( const Vector3 &w : { along, toRoad } )
+            near.quad( p, Vector3Add( mid, Vector3Scale( w, 0.09f ) ), tip, Vector3Subtract( mid, Vector3Scale( w, 0.09f ) ), head );
+    };
+    for ( int i = 0; i < ( q.m_band == 1 ? 6 : 4 ); ++i )
+    {   // Heads standing out of the mass.
+        const uint64_t key = corner( q, 0, 0 ) * 16 + static_cast<uint64_t>( i );
+        const Vector3  p = point( q, ( i + hashFloat( 0x57Cull, key ) ) / 6.0f, from + ( 1.0f - from ) * 0.8f * hashFloat( 0x57Dull, key ),
+                                  h * 0.8f );
+        const Vector3  t = { p.x, p.y + h * 0.16f * hashFloat( 0x57Eull, key ), p.z };
+        near.tri( Vector3{ p.x - 0.03f, p.y, p.z }, Vector3{ p.x + 0.03f, p.y, p.z }, t, scaleColor( top, 0.9f ) );
+        crownOf( t, 1.0f );
+    }
+    if ( !front ) return;
+    const int count = q.m_band == 1 ? 5 : 3;
+    for ( int row = 0; row < 2; ++row )
+        for ( int i = 0; i < count; ++i )
+        {
+            const uint64_t key = corner( q, 0, 0 ) * 32 + static_cast<uint64_t>( row * 8 + i );
+            const Vector3  p = point( q, ( i + 0.3f + 0.3f * hashFloat( 0x57Full, key ) + 0.25f * row ) / count,
+                                      std::min( 1.0f, ( 0.4f + 1.15f * row ) / q.m_width ) );
+            const float    tall = h * ( 0.84f + 0.24f * hashFloat( 0x580ull, key ) );
+            const Color    stem = broken( scaleColor( side, 1.1f ), key, 0.2f, q.m_snowy );
+            auto           at = [&]( float a, float r, float y )
+            { return Vector3{ p.x + along.x * a + toRoad.x * r, p.y + y, p.z + along.z * a + toRoad.z * r }; };
+            near.triSmooth( at( -0.04f, 0, 0 ), at( 0.04f, 0, 0 ), at( 0, 0, tall ), Up, Up, Up, stem, stem, stem );
+            for ( int l = 0; l < 4; ++l )
+            {   // Leaves out of the stem to alternating sides, arching and hanging.
+                const float a = hashFloat( 0x581ull, key ) * Tau + 2.39996f * static_cast<float>( l );
+                const float c = std::cos( a ), s = std::sin( a ) * 0.6f, y = tall * ( 0.2f + 0.19f * static_cast<float>( l ) );
+                const float reach = ( cane ? 0.75f : 0.55f ) * ( 0.8f + 0.4f * hashFloat( 0x582ull, key * 8 + l ) );
+                const Color leaf = broken( lerpColor( top, side, 0.1f * static_cast<float>( l % 3 ) ), key * 8 + l, 0.22f, q.m_snowy );
+                const Vector3 base = at( 0, 0, y ), mid = at( c * reach * 0.55f, s * reach * 0.55f, y + 0.26f ),
+                              tip = at( c * reach, s * reach, y - ( cane ? 0.05f : 0.22f ) );
+                near.triSmooth( base, at( 0, 0, y + 0.16f ), mid, Up, Up, Up, stem, stem, leaf );
+                near.triSmooth( base, mid, tip, Up, Up, Up, stem, leaf, scaleColor( leaf, 1.12f ) );
+            }
+            crownOf( at( 0, 0, tall ), 1.0f );
+            if ( maize && i % 2 == row )   // a cob with its husk
+                near.tri( at( 0.02f, 0.05f, tall * 0.42f ), at( 0.16f, 0.08f, tall * 0.55f ), at( 0.02f, 0.05f, tall * 0.58f ), head );
+        }
+}
+
+/**
  * @brief One rounded row between two points: two flanks and a crown.
  * @param[in,out] m      the mesh
  * @param[in]     a      its foot at one end
@@ -689,9 +779,9 @@ void rows( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQ
     const float foot = posts ? look.m_height * 0.3f : 0.0f;
     const int   most = q.m_band == 1 ? 5 : q.m_band == 2 ? 4 : 3;
     const float span = across ? 5.0f : q.m_width;
-    const int   n = std::clamp( static_cast<int>( span / ( plucked ? 1.6f : pitch ) ), plucked ? 2 : 1, plucked && q.m_band <= 2 ? 6 : most );
-    // (Cushions stand close: only narrow dark lanes between them.)
-    const float half = plucked ? std::min( 0.72f, 0.44f * span / n ) : 0.5f * std::min( look.m_pitch > 0.0f ? look.m_pitch * 0.55f : 0.8f, span / n * 0.7f );
+    const int   n = std::clamp( static_cast<int>( span / ( plucked ? 1.6f : pitch ) ), plucked ? 2 : 1, plucked && q.m_band <= 2 ? 7 : most );
+    // (Tea stands close: only narrow pickers' paths between the rows.)
+    const float half = plucked ? 0.41f * span / n : 0.5f * std::min( look.m_pitch > 0.0f ? look.m_pitch * 0.55f : 0.8f, span / n * 0.7f );
     const Color wood = { 122, 102, 82, 255 };
     for ( int r = 0; r < n; ++r )
     {
@@ -721,17 +811,7 @@ void rows( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQ
         const uint64_t key = corner( q, 0, 1 ) * 8 + static_cast<uint64_t>( r );
         const Color    t = broken( top, key, 0.18f, q.m_snowy ), s = broken( look.m_side, key + 3, 0.14f, q.m_snowy );
         if ( plucked && q.m_band <= 2 )
-        {
-            // Band 1 two cushions a row on each segment, further out one long one; every other row set half a step on.
-            const int     each = q.m_band == 1 ? 3 : 2;
-            const Vector3 run = Vector3Subtract( b, a );
-            for ( int i = 0; i < each; ++i )
-            {
-                const float mid = ( static_cast<float>( i ) + ( r % 2 ? 0.62f : 0.38f ) ) / each;
-                cushion( near, Vector3Add( a, Vector3Scale( run, mid ) ), Vector3Scale( run, 0.36f / each ), side,
-                         ha * ( 0.82f + 0.34f * hashFloat( 0x7EAull, key * 4 + i ) ), t, s );
-            }
-        }
+            teaRow( near, a, b, side, look.m_height * 0.8f, q.m_band == 1 ? 2 : 1, t, s, key );
         else
             leafRow( near, a, b, side, foot, ha, hb, t, s, across ? q.m_band == field.m_band0 : q.m_segment == field.m_first,
                      across ? q.m_band == field.m_band1 : q.m_segment == field.m_last, q.m_band >= 2 );
@@ -745,6 +825,20 @@ void rows( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQ
                 near.quad( Vector3Add( a, Vector3{ 0, y, 0 } ), Vector3Add( b, Vector3{ 0, y, 0 } ), Vector3Add( b, Vector3{ 0, y + 0.025f, 0 } ),
                            Vector3Add( a, Vector3{ 0, y + 0.025f, 0 } ), Color{ 150, 150, 150, 255 } );
         }
+    }
+    // A shade tree over the tea here and there: a slim trunk and a light flat crown.
+    const uint64_t spot = corner( q, 0, 0 );
+    if ( plucked && q.m_band == 2 && q.m_snowy < 0.3f && hashFloat( 0x5ADEull, spot ) < 0.06f )
+    {
+        const Vector3 p = point( q, 0.5f, 0.5f );
+        const Color   leaf = { 92, 136, 58, 255 };
+        near.tube( p, Vector3{ p.x, p.y + 4.2f, p.z }, 0.11f, 4, { 130, 112, 90, 255 } );
+        const size_t first = near.vertexCount();
+        near.blob( Vector3{ p.x, p.y + 4.7f, p.z }, Vector3{ 2.0f, 0.9f, 2.0f }, leaf, static_cast<unsigned>( spot % 7 ), 0.35f );
+        near.smoothNormals( first, 85.0f );
+        near.leaves( first );
+        far.tube( p, Vector3{ p.x, p.y + 4.2f, p.z }, 0.11f, 3, { 130, 112, 90, 255 } );
+        crown( far, Vector3{ p.x, p.y + 4.7f, p.z }, 2.0f, 0.9f, 0.7f, 5, leaf, scaleColor( leaf, 0.8f ), 0.0f );
     }
 }
 
@@ -766,7 +860,13 @@ void beds( MeshBuilder &near, const Field &field, const FieldQuad &q, const Crop
             const Color    c = ( f + static_cast<int>( field.m_hash % 3 ) ) % 3 == 0 ? look.m_side : look.m_top;
             const float    r = look.m_height * ( 0.8f + 0.5f * hashFloat( 0xBEDull, key ) );
             const Vector3  p = point( q, ( a + 0.3f + 0.4f * hashFloat( 0xBEEull, key ) ) / na, ( f + 0.5f ) / nf, r * 0.3f );
+            const size_t   first = near.vertexCount();
             crown( near, p, r, r * 0.8f, r * 0.3f, 5, broken( c, key, 0.14f, q.m_snowy ), scaleColor( c, 0.8f ), static_cast<float>( key % 7 ) );
+            if ( look.m_pitch < 1.5f )
+            {   // (cabbages and lettuce are round heads of leaves, not little tents)
+                near.smoothNormals( first, 180.0f );
+                near.leaves( first );
+            }
         }
 }
 
@@ -856,6 +956,8 @@ void body( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQ
     case CropFormE::BLOCK:
         if ( std::strncmp( look->m_name, "sunflowers", 10 ) == 0 )
             sunflowers( near, far, field, q, *look );
+        else if ( look->m_edge == CropEdgeE::STALKS )
+            stalks( near, far, field, q, *look );
         else
             block( near, far, field, q, *look );
         break;
@@ -883,8 +985,46 @@ int stepsOf( const FieldQuad &q )
 
 }   // namespace
 
+void teaRow( MeshBuilder &m, Vector3 a, Vector3 b, Vector3 half, float high, int cushions, Color top, Color side, uint64_t key )
+{
+    static const float across[6] = { -0.96f, -1.08f, -0.68f, 0.68f, 1.08f, 0.96f }, up[6] = { 0.0f, 0.7f, 1.0f, 1.0f, 0.7f, 0.0f };
+    const float        wide = std::max( 0.01f, Vector3Length( half ) );
+    const Vector3      out = Vector3Scale( half, 1.0f / wide ), run = Vector3Subtract( b, a );
+    const int          pieces = std::max( 1, cushions * 2 );
+    const size_t       first = m.vertexCount();
+    // Where the swells meet the row is a little lower and narrower; its ends are the same for every run, so they join.
+    auto size = [&]( int i )
+    {
+        if ( cushions == 0 ) return 1.0f;
+        return i % 2 == 0 ? 0.86f : 1.0f + 0.12f * ( hashFloat( 0x7EAull, key * 16 + static_cast<uint64_t>( i ) ) - 0.5f );
+    };
+    auto p = [&]( int i, int k )
+    {
+        const float  s = size( i ), x = across[k] * ( 0.55f + 0.45f * s );
+        const Vector3 at = Vector3Add( a, Vector3Scale( run, static_cast<float>( i ) / pieces ) );
+        return Vector3{ at.x + half.x * x, at.y + half.y * x + high * s * up[k], at.z + half.z * x };
+    };
+    auto normal = [&]( int k )
+    {
+        const float lean = k <= 0 || k >= 5 ? 0.1f : k == 1 || k == 4 ? 0.55f : 2.5f;
+        return Vector3Normalize( Vector3{ out.x * ( k < 3 ? -1.0f : 1.0f ), lean, out.z * ( k < 3 ? -1.0f : 1.0f ) } );
+    };
+    for ( int i = 0; i < pieces; ++i )
+        for ( int k = 0; k < 5; ++k )
+        {
+            const Color low = k == 0 || k == 4 ? side : top, high2 = k == 1 || k == 2 || k == 3 ? top : side;
+            const Color c0 = k == 0 ? side : k == 4 ? lerpColor( side, top, 0.5f ) : lerpColor( low, top, 0.5f );
+            const Color c1 = k == 4 ? side : k == 0 ? lerpColor( side, top, 0.5f ) : high2;
+            m.triSmooth( p( i, k ), p( i + 1, k ), p( i + 1, k + 1 ), normal( k ), normal( k ), normal( k + 1 ), c0, c0, c1 );
+            m.triSmooth( p( i, k ), p( i + 1, k + 1 ), p( i, k + 1 ), normal( k ), normal( k + 1 ), normal( k + 1 ), c0, c1, c1 );
+        }
+    m.leaves( first );
+}
+
 bool fieldTerraced( const Field &field, const FieldQuad &q )
 {
+    // (Tea is not stepped: its carpet follows the slope.)
+    if ( field.m_crop && cropLooks()[static_cast<size_t>( field.m_crop->m_look )].m_form == CropFormE::CUSHIONS ) return false;
     return field.m_layout == FieldLayoutE::TERRACES &&
            std::max( std::abs( q.m_p[0][1].y - q.m_p[0][0].y ), std::abs( q.m_p[1][1].y - q.m_p[1][0].y ) ) > 0.7f;
 }
