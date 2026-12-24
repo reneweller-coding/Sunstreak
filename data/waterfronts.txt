@@ -160,6 +160,12 @@ place:PANAMA_CITY    | malecon    | tree=palm width=7 boats=PANGA_BOAT
 place:SANTO_DOMINGO  | malecon    | wall=C0A87C coping=D8C498 tree=palm
 place:MONTEVIDEO     | malecon    | wall=B8A890 coping=D0C4AC tree=palm width=8
 
+# Capitals J
+place:CHENNAI   | promenade | rail=painted paint=2A5A8A beach tree=palm boats=HARBOUR_SAMPAN
+place:MALE      | harbour   | rail=none tree=palm boats=DHONI_BOAT,DHONI_BOAT
+place:VIENTIANE | riverside | rail=painted tree=palm boats=LONGTAIL_BOAT
+place:HUE       | riverside | rail=balustrade boats=DRAGON_BOAT,BASKET_BOAT
+
 # World cities D
 place:KARACHI     | promenade | wall=C8B08A coping=E0D0AC boats=FISHING_GOZZO beach
 place:DHAKA       | riverside | tree=palm boats=NOUKA_BOAT,NOUKA_BOAT

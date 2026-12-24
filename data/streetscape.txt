@@ -580,3 +580,41 @@ wires      | place:VADUZ, place:BORDEAUX | none
 tree       | place:BERN, place:GDANSK | none
 tree       | place:ZAGREB, place:BRATISLAVA, place:GOTHENBURG, place:VADUZ | LINDEN
 tree       | place:TURIN, place:BORDEAUX, place:BIRMINGHAM, place:MANCHESTER | PLANE
+
+# Capitals J
+lamp      | place:CHENNAI | LAMP_EAST_TWIN | reach=2.8
+wires     | place:CHENNAI, place:AHMEDABAD, place:PUNE, place:LUCKNOW, place:MANDALAY | tangle
+tree      | place:CHENNAI | PALM*3 NEEM
+furniture | place:CHENNAI | FLOWER_GARLAND_TABLE*2 WATER_JARS BENCH_STONE BIN_POLE SHOE_SHINE_CHAIR
+lamp      | place:AHMEDABAD | LAMP_WALL_LANTERN | reach=0.6
+tree      | place:AHMEDABAD | NEEM
+furniture | place:AHMEDABAD | CLAY_POT_STACK*2 WATER_JARS*2 FLOWER_GARLAND_TABLE BENCH_STONE BIN_POLE
+lamp      | place:PUNE | LAMP_TUBE_INDIA
+tree      | place:PUNE | BANYAN NEEM FLAMETREE
+furniture | place:PUNE | FLOWER_GARLAND_TABLE INDIAN_POST_BOX BENCH_STONE BIN_POLE PLANTER_FLOWERS
+lamp      | place:LUCKNOW | LAMP_CANDELABRA | reach=0
+tree      | place:LUCKNOW | NEEM*2 FLAMETREE PALM
+furniture | place:LUCKNOW | FLOWER_GARLAND_TABLE CLAY_POT_STACK SHOE_SHINE_CHAIR BENCH_STONE BIN_POLE INDIAN_POST_BOX
+lamp      | place:MALE | LAMP_SOLAR | reach=1.35
+wires     | place:MALE | loose
+tree      | place:MALE | PALM
+furniture | place:MALE | PARKED_SCOOTERS*5 BIN_POLE PLANTER_FLOWERS BENCH_STONE
+lamp      | place:NAYPYIDAW | LAMP_GLOBES | reach=0
+wires     | place:NAYPYIDAW | none
+tree      | place:NAYPYIDAW | PALM*2 FLAMETREE
+furniture | place:NAYPYIDAW | PLANTER_FLOWERS BOLLARDS_STONE
+lamp      | place:MANDALAY | LAMP_TUBE_INDIA
+tree      | place:MANDALAY | FLAMETREE PALM NEEM
+furniture | place:MANDALAY | PARKED_SCOOTERS*4 WATER_JARS*2 BIN_POLE
+lamp      | place:VIENTIANE | LAMP_GILDED | reach=0
+wires     | place:VIENTIANE | loose
+tree      | place:VIENTIANE | PALM FLAMETREE
+furniture | place:VIENTIANE | SPIRIT_HOUSE PARKED_SCOOTERS*2 WATER_JARS CAFE_TABLE_SET PLANTER_FLOWERS BIN_POLE
+lamp      | place:CHIANG_MAI | LAMP_GILDED | reach=0
+wires     | place:CHIANG_MAI | tangle
+tree      | place:CHIANG_MAI | FLAMETREE PALM BANYAN
+furniture | place:CHIANG_MAI | SPIRIT_HOUSE*2 CAFE_TABLE_SET*2 PLANTER_FLOWERS*2 PARKED_SCOOTERS*2 BIN_POLE
+lamp      | place:HUE | LAMP_GLOBES | reach=0
+wires     | place:HUE | loose
+tree      | place:HUE | FLAMETREE*2 PALM
+furniture | place:HUE | PARKED_SCOOTERS*3 CAFE_TABLE_SET PLANTER_FLOWERS*2 BIN_POLE

@@ -3,138 +3,283 @@
 place CHENNAI | CHENNAI | INDIA | TROPICAL | TAMIL NADU
     local சென்னை
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 70A8DC E8E4D4
+    land 8AA050 7E9448 98AA5C
+    sea 1 0 -3
+    water 2E8AA8
+    drive 3 1.2 0.97 1
+    bends 0.25 0.2 0.08
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 36
+    c B8503C 8A4A34
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 16 60
+    c E8E0CC 8A6A50
+    pastel
+    p PALM 0.12 2 30 1.0 1.5
+    p BROADLEAF 0.04 3 40
+    c 3E7A34
+    scatter AUTO_RICKSHAW 0.014 1 6
+    scatter COCONUT_STAND 0.006 2 10
+    scatter GARLAND_STALL 0.006 2 9
+    scatter CHAI_STALL 0.006 2 10
+    scatter FAN_PALM_ROW 0.005 6 40
+    landmark CHN_CENTRAL_STATION 34 40
+    landmark CHN_LIGHTHOUSE 30 40
 
 place AHMEDABAD | AHMEDABAD | INDIA | HAZE | GUJARAT
     local અમદાવાદ
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 84ACD0 F0DCB4
+    fog 0.0011 E4CCA4
+    land B09868 A48C5C BCA474
+    drive 3 1.2 0.97 1
+    bends 0.4 0.35 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.2 4 36
+    c D8A070 8A4A34
+    pastel
+    p FLAT_HOUSE 0.05 16 55
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 45
+    c 6A8A3A
+    scatter AUTO_RICKSHAW 0.016 1 6
+    scatter AMD_BIRD_FEEDER 0.008 2 7
+    scatter CAMEL_CART 0.004 2 8
+    scatter CHAI_STALL 0.008 2 10
+    scatter CLAY_POT_STALL 0.004 3 12
+    scatter KITE_FLYERS 0.003 8 30
+    landmark AMD_TEEN_DARWAZA 24 30
+    landmark AMD_SHAKING_MINARETS 34 42
 
 place PUNE | PUNE | INDIA | GOLDEN | MAHARASHTRA
     local पुणे
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 6CA0D8 F4DCB0
+    land 6E8A40 648038 7C9648
+    hills 6 3 3
+    ranges 6A7450 A8B08C 4
+    drive 3 1.15 0.97 1
+    bends 0.45 0.35 0.3
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.19 4 34
+    c C89858 9A4A30
+    pastel
+    p FLAT_HOUSE 0.05 16 55
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.1 3 60 1.0 1.6
+    c 4A7A30
+    p PALM 0.02 4 30
+    scatter AUTO_RICKSHAW 0.014 1 6
+    scatter BANYAN_TREE 0.006 8 40
+    scatter CHAI_STALL 0.008 2 10
+    scatter FLOWER_GARLAND_TABLE 0.004 2 8
+    scatter MARKET_STALL 0.004 3 12
+    landmark PNQ_SHANIWAR_GATE 30 36
+    landmark PNQ_STONE_MARKET 34 42
 
 place LUCKNOW | LUCKNOW | INDIA | HAZE | UTTAR PRADESH
     local लखनऊ
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 88AED4 F0E0C0
+    fog 0.0011 E0D0B0
+    land 809048 748440 8E9C54
+    drive 3 1.2 0.97 1
+    bends 0.3 0.25 0.08
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 38
+    c F0E0B8 A8583A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 18 60
+    c E8D8B8 9A5A3A
+    pastel
+    p BROADLEAF 0.06 3 45
+    c 4E8034
+    p PALM 0.02 5 40
+    p FLOWER_BUSH 0.03 3 20
+    c E05080
+    scatter CYCLE_RICKSHAW 0.018 1 5
+    scatter CHAI_STALL 0.006 2 10
+    scatter JALEBI_STALL 0.005 2 8
+    scatter GARLAND_STALL 0.004 2 9
+    scatter KITE_FLYERS 0.004 8 30
+    landmark LKO_RUMI_GATE 30 38
+    landmark LKO_CLOCK_TOWER 40 52
 
 place MALE | MALE | MALDIVES | TROPICAL
     local މާލެ
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 3C9CE8 D4F0F4
+    land D8CCA8 CCC09C E0D4B4
+    verge D0C8B0
+    sea 1 0 -2
+    water 20C0C8
+    hills 0 0 0
+    drive 2 1.0 0.96 0
+    bends 0.4 0.35 0.05
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 26
+    c E87860 3A8AA0
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.07 3 24
+    p BROADLEAF 0.02 4 20
+    c 3A8A3A
+    scatter SCOOTER_ROW 0.05 1 5
+    scatter DHONI_BOAT 0.02 24 90
+    scatter COCONUT_STAND 0.006 2 10
+    landmark MLE_CORAL_MINARET 20 26
+    landmark MLE_BRIDGE 46 60
 
 place NAYPYIDAW | NAYPYIDAW | MYANMAR | MORNING | NAYPYIDAW
     local နေပြည်တော်
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 5CA4E4 E8ECDC
+    land 68A848 5E9C40 74B452
+    hills 5 3 3
+    ranges 6A8A60 A8C0A0 4
+    drive 4 0.25 0.97 0
+    bends 0.15 0.12 0.06
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p FLAT_HOUSE 0.05 16 45
+    c F4F0E4 B0442C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 10 70
+    c 3E8A34
+    p PALM 0.06 3 12
+    p FLOWER_BUSH 0.14 2 10
+    c D83070
+    p FLOWER_BUSH 0.08 3 14
+    c F0C030
+    landmark NPT_GOLD_STUPA 75 100 0.9
+    landmark NPT_PARLIAMENT 50 64
 
 place MANDALAY | MANDALAY | MYANMAR | GOLDEN | MANDALAY
     local မန္တလေး
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 78A8D8 F8DCA8
+    fog 0.001 ECCF9C
+    land A09450 948848 ACA05C
+    ranges 7A8058 B8B490 5
+    drive 3 1.25 0.97 0
+    bends 0.15 0.12 0.06
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 34
+    c D8C090 8A3A2A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 16 55
+    c B89060 8A8A8A
+    pastel
+    p BROADLEAF 0.08 3 45
+    c 4E8434
+    p PALM 0.03 4 40
+    scatter SCOOTER_ROW 0.03 1 6
+    scatter SAFFRON_MONKS 0.004 2 10
+    scatter SUGAR_PALM 0.008 10 60
+    scatter MARKET_STALL 0.005 3 12
+    landmark MDL_PALACE_WALL 24 30
+    landmark MDL_TEAK_BRIDGE 22 28
 
 place VIENTIANE | VIENTIANE | LAOS | DUSK
     local ວຽງຈັນ
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 6478B8 FFB070
+    fog 0.0009 F0A878
+    land 6A8C3C 608234 769848
+    sea 0 0.3 -3
+    fresh
+    water 8A6440 0.6
+    silt 0.7
+    drive 3 0.8 0.97 0
+    bends 0.25 0.2 0.08
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 34
+    c F0E4C0 A8482C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 16 55
+    c E8E0CC A8583A
+    pastel
+    p PALM 0.07 3 40
+    p BROADLEAF 0.07 3 45
+    c 3E7A34
+    p FLOWER_BUSH 0.04 2 18
+    c F4F4E8
+    scatter THAI_TUK_TUK 0.01 1 6
+    scatter SPIRIT_HOUSE 0.006 2 8
+    scatter SAFFRON_MONKS 0.004 2 9
+    scatter PLASTIC_STOOL_STALL 0.008 2 10
+    landmark VTE_GOLD_STUPA 40 52
+    landmark VTE_VICTORY_ARCH 30 38
 
 place CHIANG_MAI | CHIANG MAI | THAILAND | MORNING | CHIANG MAI
     local เชียงใหม่
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 64A0E0 E4ECE4
+    fog 0.0008 D8E4DC
+    land 5A8C3A 508232 669846
+    hills 7 3 3
+    ranges 3E6448 8CAC94 8
+    drive 2 1.0 0.97 0
+    bends 0.35 0.3 0.12
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 32
+    c A87848 8A4A30
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 14 45
+    c F0EAD8 9A4A30
+    pastel
+    p BROADLEAF 0.1 3 50 1.0 1.5
+    c 3A7A30
+    p PALM 0.05 4 30
+    p FLOWER_BUSH 0.06 2 14
+    c E04890
+    scatter THAI_TUK_TUK 0.012 1 6
+    scatter SPIRIT_HOUSE 0.008 2 8
+    scatter MONKS_ALMS_ROUND 0.003 2 6
+    scatter PLASTIC_STOOL_STALL 0.006 2 10
+    scatter SCOOTER_ROW 0.01 1 6
+    landmark CNX_BRICK_GATE 24 30
+    landmark CNX_RUINED_CHEDI 48 62
 
 place HUE | HUE | VIETNAM | MIST | THUA THIEN HUE
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 8AA4BC D4DCDC
+    fog 0.0018 C4CCD0
+    land 4E7E40 467438 5A8A4A
+    sea 0 0.3 -2.5
+    fresh
+    water 4A6A60 0.6
+    ranges 5A7468 98ACA4 5
+    drive 2 0.9 0.96 0
+    bends 0.3 0.25 0.08
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.13 4 30
+    c E8B840 9A5A40
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.07 6 40
+    c E8C060 8A5240
+    pastel
+    p BROADLEAF 0.12 3 45
+    c 2E6A34
+    p PALM 0.03 4 30
+    p FLOWER_BUSH 0.08 2 16
+    c 9048B0
+    p FLOWER_BUSH 0.05 2 20
+    c F0D030
+    scatter CYCLE_RICKSHAW 0.012 1 5
+    scatter SCOOTER_ROW 0.012 1 6
+    scatter PHO_STALL 0.005 2 9
+    scatter BASKET_BOAT 0.004 10 40
+    landmark HUE_NOON_GATE 34 42
+    landmark HUE_SEVEN_TOWER 22 28
