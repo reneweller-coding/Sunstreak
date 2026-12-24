@@ -14,7 +14,12 @@
 # the southern hemisphere names its own. LOOK is a name of the table in src/Verge.cpp: ploughed wheat_green wheat barley
 # stubble stubble_round stubble_square stubble_haystacks stubble_straw maize_young maize maize_dry sunflowers
 # sunflowers_dry rapeseed lavender tulips vines vines_autumn vines_bare olives agave oil_palms bananas millet sorghum soya
-# soya_ripe potatoes meadow. SHARE is 0..1 the share of the fields.
+# soya_ripe potatoes meadow rye oats sugar_beet cotton sugar_cane tobacco hops flax poppies buckwheat cabbages lettuce
+# pumpkins melons onions strawberries asparagus_ridges asparagus peanuts cassava yams chillies quinoa pineapples
+# coffee_bushes tea sisal saffron roses alfalfa peas rice_flooded rice rice_gold rice_stubble alpine, and the orchards
+# apple_blossom apples orchard_green orchard_bare cherry_blossom cherries plums almond_blossom almonds peach_blossom
+# peaches oranges lemons mangoes cocoa hazel walnuts pistachios dates coconuts. SHARE is 0..1 the share of the fields.
+# Where data/fields.txt lays a place out as paddies, only the rice of its month is sown there.
 
 # --- The wheat belt of Europe, North America and the East: green in spring, golden in summer, stubble and bales after
 winter wheat | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:IRAN, country:KAZAKHSTAN, country:JAPAN, country:SOUTH KOREA, country:CHINA | 3-5 | wheat_green | 0.35
@@ -116,3 +121,186 @@ young maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGU
 # --- Everywhere: what a field is when nothing else of its country fits
 ploughed land | all | all | ploughed | 0.20
 fallow | all | 5-9 | meadow | 0.20 | mild
+
+# =====================================================================================================================
+# The farmland of the fields (data/fields.txt): what each country is known for, besides the above
+
+# --- Rice by the month. Where the fields are paddies only these are sown.
+rice seedlings | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 5-6 | rice_flooded | 0.60
+green rice | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 7-8 | rice | 0.60
+golden rice | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 9-10 | rice_gold | 0.60
+rice stubble | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 10-11 | rice_stubble | 0.30
+winter paddies | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 11-4 | rice_stubble | 0.20
+flooded terraces | region:CHINA/YUNNAN, GUIZHOU, GUANGXI | 12-4 | rice_flooded | 0.60
+rice seedlings | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 6-7 | rice_flooded | 0.60
+green rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 8-9 | rice | 0.60
+golden rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 10-11 | rice_gold | 0.60
+rice stubble | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 12 | rice_stubble | 0.50
+second rice seedlings | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 1 | rice_flooded | 0.50
+second rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 2-3 | rice | 0.50
+second harvest | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 4 | rice_gold | 0.50
+rice stubble | country:VIETNAM, PHILIPPINES | 5 | rice_stubble | 0.50
+dry season stubble | country:THAILAND, LAOS, CAMBODIA, MYANMAR | 5 | rice_stubble | 0.50
+rice seedlings | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice_flooded | 0.20
+green rice | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice | 0.25
+golden rice | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice_gold | 0.18
+rice stubble | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice_stubble | 0.08
+rice seedlings | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN | 6-7 | rice_flooded | 0.45
+green rice | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN | 8-9 | rice | 0.45
+golden rice | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN | 10-11 | rice_gold | 0.40
+rice seedlings | region:INDIA/KERALA, TAMIL NADU, WEST BENGAL, ASSAM, ODISHA, TRIPURA | 1-2 | rice_flooded | 0.40
+green rice | region:INDIA/KERALA, TAMIL NADU, WEST BENGAL, ASSAM, ODISHA, TRIPURA | 3-4 | rice | 0.40
+rice seedlings | country:BANGLADESH | 1-2 | rice_flooded | 0.45
+green rice | country:BANGLADESH | 3-4 | rice | 0.45
+rice stubble | country:INDIA, BANGLADESH, NEPAL, BHUTAN | 12-5 | rice_stubble | 0.10
+flooded paddies | region:ITALY/PIEDMONT, LOMBARDY | 4-5 | rice_flooded | 0.30
+green rice | region:ITALY/PIEDMONT, LOMBARDY | 6-8 | rice | 0.20
+flooded paddies | region:SPAIN/VALENCIA | 11-1 | rice_flooded | 0.20
+flooded paddies | region:SPAIN/VALENCIA | 5 | rice_flooded | 0.25
+green rice | region:SPAIN/VALENCIA | 6-8 | rice | 0.20
+golden rice | region:SPAIN/VALENCIA | 9 | rice_gold | 0.20
+rice | place:CAMARGUE | 6-8 | rice | 0.40
+rice seedlings | country:MADAGASCAR | 11-12 | rice_flooded | 0.60
+green rice | country:MADAGASCAR | 1-3 | rice | 0.60
+golden rice | country:MADAGASCAR | 4-5 | rice_gold | 0.60
+rice stubble | country:MADAGASCAR | 6-10 | rice_stubble | 0.60
+rice seedlings | region:IRAN/GILAN | 4-5 | rice_flooded | 0.60
+green rice | region:IRAN/GILAN | 6-7 | rice | 0.60
+golden rice | region:IRAN/GILAN | 8 | rice_gold | 0.60
+rice stubble | region:IRAN/GILAN | 9-3 | rice_stubble | 0.60
+
+# --- Europe
+sugar beet | country:GERMANY, FRANCE, BELGIUM, NETHERLANDS, POLAND, DENMARK, CZECHIA, AUSTRIA, UKRAINE, ENGLAND, SWEDEN, SERBIA | 6-10 | sugar_beet | 0.14
+rye | country:GERMANY, POLAND, BELARUS, RUSSIA, LITHUANIA, LATVIA, ESTONIA, DENMARK, FINLAND | 5-7 | rye | 0.14
+oats | country:SCOTLAND, IRELAND, NORTHERN IRELAND, FINLAND, SWEDEN, NORWAY, POLAND, RUSSIA, WALES, ICELAND | 6-8 | oats | 0.18
+peas | country:ENGLAND, BELGIUM, FRANCE, LITHUANIA | 5-7 | peas | 0.08
+flax | region:FRANCE/NORMANDY, HAUTS-DE-FRANCE | 6 | flax | 0.30
+flax | country:BELGIUM, NETHERLANDS, BELARUS, LITHUANIA | 6 | flax | 0.10
+poppy field | country:CZECHIA | 6-7 | poppies | 0.16
+poppy field | country:SLOVAKIA, AUSTRIA | 6 | poppies | 0.07
+buckwheat | country:RUSSIA, BELARUS, UKRAINE, POLAND, SLOVENIA | 7-8 | buckwheat | 0.12
+buckwheat | country:BHUTAN, NEPAL | 4-5 | buckwheat | 0.15
+buckwheat | country:JAPAN, SOUTH KOREA | 9 | buckwheat | 0.15
+pumpkins | country:AUSTRIA, SLOVENIA, HUNGARY, CROATIA | 8-10 | pumpkins | 0.12
+cabbages | country:NETHERLANDS, GERMANY, POLAND, RUSSIA, ENGLAND, SOUTH KOREA, CHINA, JAPAN, UZBEKISTAN | 6-10 | cabbages | 0.08
+salad beds | country:SPAIN, ITALY, FRANCE, NETHERLANDS, SWITZERLAND | 4-10 | lettuce | 0.05
+salad beds | region:SPAIN/MURCIA, VALENCIA | all | lettuce | 0.14
+onions | country:NETHERLANDS, EGYPT, INDIA, SPAIN, POLAND, HUNGARY, SUDAN, NIGER | 4-8 | onions | 0.08
+strawberries | country:GERMANY, ENGLAND, NETHERLANDS, BELGIUM, FINLAND, SWEDEN, NORWAY | 5-7 | strawberries | 0.06
+asparagus ridges | country:GERMANY, NETHERLANDS | 3-6 | asparagus_ridges | 0.07
+asparagus | country:GERMANY, NETHERLANDS | 7-10 | asparagus | 0.05
+asparagus ridges | country:PERU | all | asparagus | 0.08
+hops | region:GERMANY/BAVARIA | 6-9 | hops | 0.10
+hops | country:CZECHIA | 6-9 | hops | 0.08
+hops | region:USA/WASHINGTON, OREGON | 6-9 | hops | 0.12
+tobacco | country:CUBA | 11-4 | tobacco | 0.45
+tobacco | country:MALAWI, ZIMBABWE | 1-4 | tobacco | 0.30
+tobacco | country:BULGARIA, NORTH MACEDONIA, ALBANIA, TURKEY, GREECE | 6-8 | tobacco | 0.08
+saffron | region:IRAN/YAZD, FARS | 10-11 | saffron | 0.20
+saffron | region:SPAIN/CASTILE-LA MANCHA | 10-11 | saffron | 0.10
+saffron | region:INDIA/JAMMU AND KASHMIR | 10-11 | saffron | 0.40
+roses | place:ROSE_VALLEY | 5-6 | roses | 0.60
+alfalfa | country:ARGENTINA, USA, IRAN, SPAIN, ITALY, UZBEKISTAN, MEXICO | 4-9 | alfalfa | 0.07
+melons | country:SPAIN, UZBEKISTAN, TURKMENISTAN, TURKEY, IRAN, TAJIKISTAN, MAURITANIA | 6-9 | melons | 0.10
+
+# --- Alps and pastures
+alpine meadow | country:SWITZERLAND, AUSTRIA, LIECHTENSTEIN, ANDORRA, SLOVENIA | 5-9 | alpine | 0.55
+alpine meadow | region:ITALY/TRENTINO, AOSTA VALLEY, LOMBARDY | 5-9 | alpine | 0.45
+alpine meadow | region:FRANCE/AUVERGNE-RHONE-ALPES | 5-9 | alpine | 0.40
+pasture | country:ICELAND, NORWAY, NEW ZEALAND | all | meadow | 0.35
+
+# --- Orchards: blossom, fruit, bare
+apple blossom | country:GERMANY, ENGLAND, FRANCE, POLAND, AUSTRIA, SWITZERLAND, BELGIUM, NETHERLANDS, CZECHIA, MOLDOVA | 4-5 | apple_blossom | 0.07
+apple orchard | country:GERMANY, ENGLAND, FRANCE, POLAND, AUSTRIA, SWITZERLAND, BELGIUM, NETHERLANDS, CZECHIA, MOLDOVA | 6-7 | orchard_green | 0.07
+apple orchard | country:GERMANY, ENGLAND, FRANCE, POLAND, AUSTRIA, SWITZERLAND, BELGIUM, NETHERLANDS, CZECHIA, MOLDOVA | 8-10 | apples | 0.07
+bare orchard | country:GERMANY, ENGLAND, FRANCE, POLAND, AUSTRIA, SWITZERLAND, BELGIUM, NETHERLANDS, CZECHIA, MOLDOVA | 11-3 | orchard_bare | 0.06
+apple orchard | region:FRANCE/NORMANDY | 9-10 | apples | 0.20
+apple orchard | region:ITALY/TRENTINO | 8-10 | apples | 0.35
+apple blossom | region:ITALY/TRENTINO | 4 | apple_blossom | 0.35
+apple orchard | region:USA/WASHINGTON, NEW YORK, VERMONT, MICHIGAN | 8-10 | apples | 0.14
+apple orchard | country:NEW ZEALAND, CHILE, SOUTH AFRICA | 2-4 | apples | 0.08
+cherry blossom | country:TURKEY, SPAIN, GEORGIA | 3-4 | cherry_blossom | 0.06
+cherries | country:TURKEY, SPAIN, GEORGIA | 5-6 | cherries | 0.07
+plum orchard | country:ROMANIA, SERBIA, BOSNIA, MOLDOVA | 8-9 | plums | 0.14
+plum orchard | country:ROMANIA, SERBIA, BOSNIA | 5-7, 10 | orchard_green | 0.10
+almond blossom | region:SPAIN/VALENCIA, ANDALUSIA, BALEARIC ISLANDS, MURCIA | 1-3 | almond_blossom | 0.14
+almond blossom | region:USA/CALIFORNIA | 2-3 | almond_blossom | 0.20
+almond orchard | region:SPAIN/VALENCIA, ANDALUSIA, BALEARIC ISLANDS, MURCIA | 4-10 | almonds | 0.10
+almond orchard | region:USA/CALIFORNIA | 4-10 | almonds | 0.18
+peach blossom | country:CHINA, GREECE | 3 | peach_blossom | 0.06
+peaches | country:CHINA, GREECE | 6-8 | peaches | 0.06
+orange grove | region:SPAIN/VALENCIA, ANDALUSIA, MURCIA | 11-4 | oranges | 0.45
+orange grove | region:SPAIN/VALENCIA, MURCIA | 5-10 | orchard_green | 0.35
+orange grove | country:MOROCCO, ISRAEL, CYPRUS, EGYPT, PARAGUAY, BELIZE | 11-4 | oranges | 0.14
+orange grove | country:URUGUAY, BRAZIL, SOUTH AFRICA | 5-9 | oranges | 0.08
+orange grove | region:USA/FLORIDA | 11-5 | oranges | 0.40
+lemon grove | region:ITALY/SICILY, CAMPANIA | all | lemons | 0.16
+lemon grove | region:ARGENTINA/TUCUMAN | 5-9 | lemons | 0.25
+mango orchard | country:INDIA, PAKISTAN, PHILIPPINES, MALI, SENEGAL, HAITI, BURKINA FASO | 3-7 | mangoes | 0.08
+mango orchard | country:INDIA, PAKISTAN, PHILIPPINES, MALI, SENEGAL, HAITI, BURKINA FASO, GAMBIA, GUINEA | 8-2 | orchard_green | 0.05
+hazel orchard | region:TURKEY/BLACK SEA | all | hazel | 0.55
+hazel orchard | region:ITALY/PIEDMONT | all | hazel | 0.08
+walnut orchard | country:CHILE, ARMENIA, GEORGIA | all | walnuts | 0.07
+walnut orchard | region:FRANCE/AUVERGNE-RHONE-ALPES, NOUVELLE-AQUITAINE | 4-10 | walnuts | 0.05
+pistachios | country:IRAN, SYRIA | all | pistachios | 0.20
+pistachios | region:TURKEY/SOUTHEASTERN ANATOLIA | all | pistachios | 0.30
+date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, MAURITANIA, BAHRAIN | all | dates | 0.35
+date palms | country:MOROCCO | all | dates | 0.12
+coconut grove | country:PHILIPPINES, SRI LANKA, MALDIVES, FIJI, SAMOA, TONGA, KIRIBATI, TUVALU, MICRONESIA, PALAU, MARSHALL ISLANDS, NAURU, COMOROS, VANUATU | all | coconuts | 0.30
+coconut grove | region:INDIA/KERALA, GOA | all | coconuts | 0.25
+cocoa | country:IVORY COAST, GHANA, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, CAMEROON, DOMINICAN REPUBLIC, EQUATORIAL GUINEA, SOLOMON ISLANDS | all | cocoa | 0.30
+coffee | country:BRAZIL, COLOMBIA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, ETHIOPIA, KENYA, RWANDA, BURUNDI, PAPUA NEW GUINEA | all | coffee_bushes | 0.14
+coffee | country:VIETNAM, LAOS, UGANDA, MEXICO, JAMAICA | all | coffee_bushes | 0.05
+tea | country:KENYA, SRI LANKA, RWANDA, MALAWI | all | tea | 0.22
+tea | region:INDIA/ASSAM, WEST BENGAL, KERALA | all | tea | 0.18
+tea | region:CHINA/FUJIAN, ZHEJIANG | all | tea | 0.20
+tea | region:MALAYSIA/PAHANG | all | tea | 0.60
+tea | region:TURKEY/BLACK SEA | all | tea | 0.20
+
+# --- The tropics and the Americas
+sugar cane | country:BRAZIL, CUBA, MAURITIUS, DOMINICAN REPUBLIC, BARBADOS, FIJI, GUATEMALA, ESWATINI, BELIZE | all | sugar_cane | 0.20
+sugar cane | country:PAKISTAN, THAILAND, MEXICO, PHILIPPINES, HAITI, EL SALVADOR, NICARAGUA, SAINT KITTS AND NEVIS, ANTIGUA AND BARBUDA | all | sugar_cane | 0.10
+sugar cane | region:AUSTRALIA/QUEENSLAND | all | sugar_cane | 0.50
+sugar cane | region:INDIA/UTTAR PRADESH, MAHARASHTRA | all | sugar_cane | 0.10
+sugar cane | region:ARGENTINA/TUCUMAN | all | sugar_cane | 0.35
+cotton | region:USA/MISSISSIPPI, TEXAS, ALABAMA, SOUTH CAROLINA, NORTH CAROLINA | 9-11 | cotton | 0.30
+cotton | country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN | 8-10 | cotton | 0.40
+cotton | country:MALI, BURKINA FASO, BENIN, CHAD, SUDAN, TOGO | 10-11 | cotton | 0.20
+cotton | region:INDIA/GUJARAT, MAHARASHTRA, TELANGANA | 10-12 | cotton | 0.30
+cotton | country:PAKISTAN, EGYPT, GREECE, SYRIA | 9-10 | cotton | 0.15
+cotton | region:CHINA/XINJIANG | 9-10 | cotton | 0.50
+peanuts | country:SENEGAL, GAMBIA, NIGERIA, SUDAN, CHAD, NIGER, ARGENTINA, GUINEA-BISSAU | 7-10 | peanuts | 0.14
+peanuts | region:USA/ALABAMA, OKLAHOMA | 6-9 | peanuts | 0.10
+peanuts | region:CHINA/SHANDONG | 6-9 | peanuts | 0.20
+cassava | country:NIGERIA, GHANA, IVORY COAST, DR CONGO, CONGO, CAMEROON, ANGOLA, MOZAMBIQUE, TOGO, BENIN, GABON, CENTRAL AFRICAN REPUBLIC, LIBERIA, SIERRA LEONE, GUINEA, THAILAND, CAMBODIA, PARAGUAY, BRAZIL, TANZANIA, UGANDA, MALAWI, SURINAME, GUYANA, VENEZUELA | all | cassava | 0.14
+yams | country:NIGERIA, GHANA, IVORY COAST, BENIN, TOGO, PAPUA NEW GUINEA, JAMAICA, VANUATU, SOLOMON ISLANDS, CENTRAL AFRICAN REPUBLIC | all | yams | 0.20
+chillies | region:INDIA/ANDHRA PRADESH, TELANGANA, KARNATAKA | 9-2 | chillies | 0.12
+chillies | country:MEXICO, BHUTAN | 7-10 | chillies | 0.08
+quinoa | country:PERU, BOLIVIA | 2-5 | quinoa | 0.30
+quinoa | country:ECUADOR | 3-6 | quinoa | 0.12
+pineapples | country:COSTA RICA, PHILIPPINES, THAILAND, GHANA, BENIN | all | pineapples | 0.10
+pineapples | region:USA/HAWAII | all | pineapples | 0.35
+sisal | country:TANZANIA, KENYA, MADAGASCAR | all | sisal | 0.10
+
+# --- Countries with little else of their own
+bananas | country:ANGOLA, CAPE VERDE, SEYCHELLES, EQUATORIAL GUINEA, SIERRA LEONE, LIBERIA, TOGO, GUINEA, GUINEA-BISSAU, GAMBIA, ANTIGUA AND BARBUDA, BARBADOS, GRENADA, SAINT KITTS AND NEVIS, TRINIDAD AND TOBAGO, SAMOA, TONGA, PALAU, MICRONESIA, MARSHALL ISLANDS, NAURU, KIRIBATI, TUVALU, SOLOMON ISLANDS | all | bananas | 0.20
+coconut grove | country:ANTIGUA AND BARBUDA, BARBADOS, GRENADA, SAINT KITTS AND NEVIS, TRINIDAD AND TOBAGO, SEYCHELLES, DOMINICA, SAINT LUCIA, SAINT VINCENT, JAMAICA, SOLOMON ISLANDS, PAPUA NEW GUINEA, GUINEA-BISSAU, EQUATORIAL GUINEA | all | coconuts | 0.20
+cassava | country:CAPE VERDE, SEYCHELLES, EQUATORIAL GUINEA, SAO TOME AND PRINCIPE, GAMBIA, GUINEA-BISSAU, FIJI, SAMOA, TONGA, DOMINICA, SAINT LUCIA, SAINT VINCENT, DOMINICAN REPUBLIC | all | cassava | 0.14
+yams and taro | country:FIJI, SAMOA, TONGA, PALAU, MICRONESIA, MARSHALL ISLANDS, KIRIBATI, TUVALU, NAURU, DOMINICA, SAINT LUCIA, SAINT VINCENT, JAMAICA, BARBADOS, ANTIGUA AND BARBUDA, GRENADA, SAINT KITTS AND NEVIS, TRINIDAD AND TOBAGO, LIBERIA, SIERRA LEONE, SAO TOME AND PRINCIPE | all | yams | 0.18
+maize | country:ANGOLA, ZAMBIA, TOGO, SIERRA LEONE, GUINEA, EQUATORIAL GUINEA, CAPE VERDE, CAMEROON, ERITREA, EL SALVADOR, HONDURAS, NICARAGUA, PANAMA | 6-10 | maize | 0.30
+sorghum | country:ERITREA, TOGO, ZAMBIA | 8-11 | sorghum | 0.20
+millet | country:ERITREA, ANGOLA | 8-10 | millet | 0.20
+barley | country:ERITREA | 9-11 | barley | 0.20
+sugar cane | country:ZAMBIA, JAMAICA, PANAMA, SAINT LUCIA | all | sugar_cane | 0.14
+peanuts | country:ZAMBIA, ANGOLA, GAMBIA, GUINEA | all | peanuts | 0.10
+coffee | country:ANGOLA, PANAMA, DOMINICA, SAINT LUCIA | all | coffee_bushes | 0.08
+pineapples | country:PANAMA, MAURITIUS, SAINT LUCIA | all | pineapples | 0.10
+tea | country:MAURITIUS | all | tea | 0.12
+wheat | country:IRAQ, SAUDI ARABIA, OMAN, AFGHANISTAN | 3-5 | wheat | 0.30
+alfalfa | country:IRAQ, SAUDI ARABIA, OMAN, BAHRAIN, AFGHANISTAN | all | alfalfa | 0.20
+onions and greens | country:IRAQ, SAUDI ARABIA, OMAN, BAHRAIN | all | onions | 0.15
+melons | country:SAUDI ARABIA, OMAN, BAHRAIN, IRAQ, AFGHANISTAN | 4-9 | melons | 0.15
+cotton | country:AFGHANISTAN | 8-10 | cotton | 0.20
+apricot orchard | country:AFGHANISTAN | 6-7 | peaches | 0.10
+maize | country:CUBA, COSTA RICA | 5-10 | maize | 0.20
+cassava | country:CUBA, COSTA RICA | all | cassava | 0.10

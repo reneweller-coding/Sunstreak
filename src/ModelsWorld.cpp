@@ -1628,29 +1628,52 @@ void Models::buildWorldProps()
         m.blob( Vector3{ 1.0f, h + 2.4f, 0.6f }, Vector3{ 1.6f, 1.3f, 1.5f }, keyA( 1.0f ), 781 + v, 0.45f );
         m.blob( Vector3{ -0.9f, h + 1.2f, -0.5f }, Vector3{ 1.4f, 1.1f, 1.3f }, keyA( 0.85f ), 791 + v, 0.45f );
     }
+    // A rounded row along the road: two flanks leaning in and a crown, as the fields' rows look (FieldDraw.cpp), in
+    // lengths that rise and fall a little.
+    auto roundRow = []( MeshBuilder &m, float x, float half, float foot, float high, Color top, Color side, int seed )
+    {
+        for ( int i = 0; i < 4; ++i )
+        {
+            const float z0 = -2.9f + 1.45f * static_cast<float>( i ), z1 = z0 + 1.45f;
+            const float h0 = high * ( 1.0f + 0.07f * static_cast<float>( ( i + seed ) % 3 - 1 ) ),
+                        h1 = high * ( 1.0f + 0.07f * static_cast<float>( ( i + 1 + seed ) % 3 - 1 ) );
+            for ( float s : { -1.0f, 1.0f } )
+            {
+                m.quad( Vector3{ x + s * half, foot, z0 }, Vector3{ x + s * half, foot, z1 }, Vector3{ x + s * half * 0.8f, h1 * 0.78f, z1 },
+                        Vector3{ x + s * half * 0.8f, h0 * 0.78f, z0 }, side );
+                m.quad( Vector3{ x + s * half * 0.8f, h0 * 0.78f, z0 }, Vector3{ x + s * half * 0.8f, h1 * 0.78f, z1 }, Vector3{ x, h1, z1 },
+                        Vector3{ x, h0, z0 }, scaleColor( top, i % 2 ? 1.08f : 1.0f ) );
+            }
+            for ( const auto &[z, h] : { std::pair{ z0, h0 }, std::pair{ z1, h1 } } )
+            {
+                if ( std::abs( z ) < 2.8f ) continue;
+                m.tri( Vector3{ x - half, foot, z }, Vector3{ x - half * 0.8f, h * 0.78f, z }, Vector3{ x, h, z }, side );
+                m.tri( Vector3{ x - half, foot, z }, Vector3{ x, h, z }, Vector3{ x + half, foot, z }, side );
+                m.tri( Vector3{ x + half, foot, z }, Vector3{ x, h, z }, Vector3{ x + half * 0.8f, h * 0.78f, z }, side );
+            }
+        }
+    };
     for ( int v = 0; v < 2; ++v )
-    {   // Vineyard: four rows on posts, parallel to the road.
+    {   // Vineyard: four rows on posts and wires, parallel to the road.
         MeshBuilder &m = add( PropKindE::VINE_ROW, 0.0f, FacingE::ALONG );
         const Color  vine = v ? rgb( 86, 120, 50 ) : rgb( 72, 110, 46 );
         for ( int r = 0; r < 4; ++r )
         {
             const float x = -3.3f + 2.2f * static_cast<float>( r );
-            m.box( Vector3{ x, 0.95f, 0 }, Vector3{ 0.32f, 0.5f, 2.9f }, vine );
-            m.box( Vector3{ x, 1.5f, 0 }, Vector3{ 0.22f, 0.12f, 2.8f }, scaleColor( vine, 1.12f ) );
-            for ( float z : { -2.9f, 2.9f } )
+            roundRow( m, x, 0.34f, 0.45f, 1.45f, scaleColor( vine, 1.14f ), vine, r + v );
+            for ( float z : { -2.9f, 0.0f, 2.9f } )
                 m.box( Vector3{ x, 0.8f, z }, Vector3{ 0.05f, 0.8f, 0.05f }, rgb( 120, 100, 80 ) );
+            m.box( Vector3{ x, 0.45f, 0 }, Vector3{ 0.012f, 0.012f, 2.9f }, rgb( 150, 150, 150 ) );
         }
     }
     for ( int v = 0; v < 2; ++v )
-    {   // Tea: rows of rounded clipped bushes.
+    {   // Tea: rows of clipped cushions.
         MeshBuilder &m = add( PropKindE::TEA_ROW, 0.0f, FacingE::ALONG );
         const Color  tea = rgb( 64 + 8 * v, 124, 52 );
         for ( int r = 0; r < 3; ++r )
         {
             const float x = -2.0f + 2.0f * static_cast<float>( r );
-            for ( int i = 0; i < 3; ++i )
-                m.blob( Vector3{ x, 0.5f, -2.0f + 2.0f * i }, Vector3{ 0.75f, 0.5f, 1.2f },
-                        scaleColor( tea, 0.95f + 0.05f * i ), 801 + r * 3 + i, 0.2f );
+            roundRow( m, x, 0.78f, 0.0f, 0.95f, scaleColor( tea, 1.12f ), scaleColor( tea, 0.9f ), r + v );
         }
     }
     for ( int v = 0; v < 3; ++v )
@@ -1903,10 +1926,16 @@ void Models::buildWorldProps()
         MeshBuilder &m = keyed( PropKindE::TERRACES, 0.0f, FacingE::ALONG, rgb( 112, 162, 64 ), rgb( 126, 98, 70 ) );
         for ( int s = 0; s < 6; ++s )
         {
-            const float f = static_cast<float>( s ), w = 26.0f - 3.6f * f, d = 16.0f - 2.2f * f;
-            m.box( Vector3{ 2.0f * f, 1.5f + 3.0f * f - 1.5f, 0 }, Vector3{ w, 1.5f, d }, keyB( 0.9f + 0.02f * s ) );
-            m.box( Vector3{ 2.0f * f, 3.0f * f + 0.05f, 0 }, Vector3{ w - 0.4f, 0.08f, d - 0.4f },
+            const float f = static_cast<float>( s ), w = 26.0f - 3.6f * f, d = 16.0f - 2.2f * f, top = 3.0f * f + 0.13f;
+            m.box( Vector3{ 2.0f * f, 3.0f * f, 0 }, Vector3{ w, 1.5f, d }, keyB( 0.9f + 0.02f * s ) );
+            m.box( Vector3{ 2.0f * f, top - 0.08f + 1.5f, 0 }, Vector3{ w - 0.4f, 0.08f, d - 0.4f },
                    keyA( 0.9f + 0.03f * ( s % 3 ) ), s % 2 && v ? Water : Mat{} );
+            // Rows of the crop on the step, where it is not under water; a lip of stone round its front.
+            if ( !( s % 2 && v ) )
+                for ( float x = -w + 1.6f; x < w - 1.0f; x += 3.2f )
+                    m.tri( Vector3{ 2.0f * f + x - 0.7f, top + 1.5f, -d + 0.6f }, Vector3{ 2.0f * f + x + 0.7f, top + 1.5f, -d + 0.6f },
+                           Vector3{ 2.0f * f + x, top + 2.1f, -d + 1.6f }, keyA( 1.12f ) );
+            m.box( Vector3{ 2.0f * f, top + 1.6f, -d + 0.2f }, Vector3{ w, 0.14f, 0.22f }, keyB( 1.12f ) );
         }
     }
     for ( int v = 0; v < 2; ++v )

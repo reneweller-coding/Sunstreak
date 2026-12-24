@@ -78,6 +78,21 @@ enum class CropExtraE : uint8_t
     STRAW_STACKS,  ///< rice straw stacks
 };
 
+/** @brief How a crop fills its field (FieldDraw.cpp draws it). */
+enum class CropFormE : uint8_t
+{
+    BLOCK,      ///< a dense crop with a broken top (grain, rape, maize, cane)
+    ROWS,       ///< rounded rows (potatoes, beet, vines)
+    CUSHIONS,   ///< rows of clipped bushes (tea)
+    BEDS,       ///< heads in beds (cabbages, pumpkins)
+    ORCHARD,    ///< round crowns in rows over mown grass
+    PALMS,      ///< palms in rows
+    FLOODED,    ///< water with rows of seedlings
+    SHEAVES,    ///< stubble with sheaves
+    BARE,       ///< ploughed land and stubble, and the ground under the groves
+    MEADOW      ///< grass with flowers
+};
+
 /** @brief What a crop on a field looks like (the built-in table; data/crops.txt names them). */
 struct CropLook
 {
@@ -90,6 +105,8 @@ struct CropLook
     CropEdgeE   m_edge;       ///< single plants along the road side
     CropExtraE  m_extra;      ///< what else stands there
     bool        m_tulips;     ///< the rows take four colours in turn
+    CropFormE   m_form = CropFormE::BLOCK;   ///< how it fills its field
+    bool        m_post = false;              ///< its rows stand on posts and wires
 };
 
 /** @brief One line of data/verge.txt or data/crops.txt: what grows where, when, and how much. */

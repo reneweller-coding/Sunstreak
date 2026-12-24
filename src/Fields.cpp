@@ -212,10 +212,29 @@ bool blocked( const Track &track, uint64_t seed, long j, int side, int band, con
                 h1 = World::terrainHeight( track, j, l1, terrain, edge );
     const float slope = std::abs( h1 - h0 ) / ( LandOffsets[band + 1] - LandOffsets[band] );
     const bool  steps = rule.m_layout == FieldLayoutE::TERRACES;
-    if ( slope > ( steps ? 0.9f : rule.m_layout == FieldLayoutE::ALPINE ? 0.55f : 0.35f ) ) return true;
+    if ( slope > ( steps ? 0.55f : rule.m_layout == FieldLayoutE::ALPINE ? 0.55f : 0.35f ) ) return true;
     if ( water > 0.0f && std::min( h0, h1 ) < terrain.m_seaLevel + 0.5f ) return true;
     const float treeLine = placeTreeLine( biome );
     return treeLine < 1e8f && static_cast<float>( seg.m_pos.m_y ) + 0.5f * ( h0 + h1 ) > treeLine;
+}
+
+/**
+ * @brief Keeps of a choice only the rice, if it holds any.
+ * @param[in,out] choice  what grows
+ */
+void onlyRice( PlantChoice &choice )
+{
+    PlantChoice rice;
+    for ( size_t i = 0; i < choice.m_lines.size(); ++i )
+        if ( std::strncmp( cropLooks()[static_cast<size_t>( choice.m_lines[i]->m_look )].m_name, "rice", 4 ) == 0 )
+        {
+            rice.m_lines.push_back( choice.m_lines[i] );
+            rice.m_weights.push_back( choice.m_weights[i] );
+            rice.m_total += choice.m_lines[i]->m_share;
+        }
+    if ( rice.m_lines.empty() ) return;
+    rice.m_total = std::max( 1.0f, rice.m_total );
+    choice = rice;
 }
 
 }   // namespace
@@ -316,7 +335,9 @@ bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, lon
         ctx.m_climate = d.m_climate;
         ctx.m_altitude = d.m_altitude;
         ctx.m_fresh = d.m_fresh;
-        const PlantChoice choice = plantsFor( cropLines(), ctx, out.m_month, false );
+        PlantChoice choice = plantsFor( cropLines(), ctx, out.m_month, false );
+        // Paddies grow rice where the month has any.
+        if ( out.m_layout == FieldLayoutE::PADDIES ) onlyRice( choice );
         out.m_crop = pickPlant( choice, hashFloat( own64, 2 ) );
     }
     return true;

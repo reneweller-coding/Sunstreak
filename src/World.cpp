@@ -13,6 +13,7 @@
 #include "Pavement.h"
 #include "SideStreet.h"
 #include "EndWall.h"
+#include "FieldDraw.h"
 #include "Fields.h"
 #include "Waterfront.h"
 #include "StreetBake.h"
@@ -1758,6 +1759,29 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     frontLife.m_things = &scenery;
     frontLife.m_people = &lifeMesh;
     frontLife.m_cap = FrontPeople;
+    // The roadside's plants, the fields' crops and what bounds them (appended to the scenery at the end).
+    MeshBuilder verge, vergeFar;
+    // The fields of the chunk (Fields.h), by segment, side and band; asked once, as the ground is laid.
+    std::vector<Field> fields( static_cast<size_t>( ChunkSegments * 2 * ( FieldLastBand + 1 ) ) );
+    auto fieldOfChunk = [&]( long j, int s, int k ) -> Field &
+    { return fields[static_cast<size_t>( ( ( j - i0 ) * 2 + s ) * ( FieldLastBand + 1 ) + k )]; };
+    // The quad of the land a segment's band is, as the land is drawn.
+    auto fieldQuad = [&]( long j, int s, int k )
+    {
+        const LandRow &ra = landRow( j ), &rb = landRow( j + 1 );
+        FieldQuad      q;
+        for ( int f = 0; f < 2; ++f )
+        {
+            q.m_p[0][f] = at( ra.m_cross, ra.m_lateral[s][k + f], ra.m_height[s][k + f] );
+            q.m_p[1][f] = at( rb.m_cross, rb.m_lateral[s][k + f], rb.m_height[s][k + f] );
+        }
+        q.m_segment = j;
+        q.m_side = s == 0 ? -1 : 1;
+        q.m_band = k;
+        q.m_width = std::abs( ra.m_lateral[s][k + 1] - ra.m_lateral[s][k] );
+        q.m_snowy = clampf( std::max( 0.85f * ra.m_cross.m_season.m_winter, 0.9f * ra.m_snowCover ), 0.0f, 1.0f );
+        return q;
+    };
     for ( long j = i0; j < i0 + ChunkSegments; ++j )
     {
         const Cross   &A = landRow( j ).m_cross;
@@ -2149,18 +2173,6 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     hashFloat( seed + static_cast<uint64_t>( k * 2 + ( side > 0 ) ), static_cast<uint64_t>( j / 3 ) );
                 Color col = lerpColor( stripe, sf.m_groundFar, smoothstepf( 20.0f, 110.0f, mid ) );
                 col = scaleColor( pavedTone( col, j, s, mid ), 0.92f + 0.16f * patch );
-                if ( sf.m_fields > 0.0f && k >= 1 && k <= 6 )
-                {
-                    // Fields in blocks of 50 m, rows every 10 m.
-                    const uint64_t cell = static_cast<uint64_t>( k + ( side > 0 ) * 11 );
-                    if ( hashFloat( seed + 333 + cell, static_cast<uint64_t>( j / 10 ) ) < sf.m_fields )
-                    {
-                        const float pick = hashFloat( seed + 444 + cell, static_cast<uint64_t>( j / 10 ) );
-                        Color       field = pick < 0.4f ? sf.m_fieldA : pick < 0.75f ? sf.m_fieldB : sf.m_fieldC;
-                        if ( ( j / 2 ) % 2 ) field = scaleColor( field, 0.86f );
-                        col = lerpColor( col, field, 0.9f );
-                    }
-                }
                 // Steep faces show bare rock.
                 const float run = std::max( 1.0f, std::abs( la1 - la0 ) );
                 const float slope = std::max( std::abs( h[1] - h[0] ), std::abs( h[2] - h[3] ) ) / run;
@@ -2171,6 +2183,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                                                           at( B, lb1, h[2] ).y + at( B, lb0, h[3] ).y ) *
                                                                             0.25f,
                                 slope );
+                Field &field = fieldOfChunk( j, s, std::min( k, FieldLastBand ) );
+                if ( k >= FieldFirstBand && k <= FieldLastBand && fieldAt( track, m_seasons, seed, j, s == 0 ? -1 : 1, k, field ) )
+                {
+                    const Color colours[3] = { sf.m_fieldA, sf.m_fieldB, sf.m_fieldC };
+                    // (A life scene brings its own crop: no crop of the field's on its patch.)
+                    const bool kept = !lifePlans.empty() &&
+                                      lifeReserved( s == 0 ? -1 : 1, ( static_cast<double>( j ) + 0.5 ) * SegmentLength, mid );
+                    fieldGroundAppend( ground, verge, vergeFar, field, fieldQuad( j, s, k ), col,
+                                       sf.m_fields > 0.0f ? colours : nullptr, !kept );
+                    continue;
+                }
                 if ( pondAt( j, s, k ) )
                 {
                     const float   y = std::min( { h[0], h[1], h[2], h[3] } ) - 0.15f;
@@ -4724,7 +4747,6 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     // fields nearest the road, tufts and flowers beyond the shoulder, plants at fresh water and ponds. None of it stands
     // where a building or a tree is, on a driveway or on the patches of the street and village life; none of it is solid.
     {
-        MeshBuilder verge, vergeFar;
         // Whether a building or a tree crown stands over a spot, or a driveway, a crossing or another slab lies on it.
         // Sorted when first asked: a town's chunk has no fields to plant and never asks.
         std::optional<BlockGrid> standing, lying;
@@ -4757,140 +4779,75 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float  fsd = side;
                 const bool   reserved = !lifePlans.empty();
                 auto         reservedAt = [&]( float along, float dist ) { return reserved && lifeReserved( si == 0 ? -1 : 1, sj + static_cast<double>( along ), dist ); };
-                // Which field colour (0..2) the ground has on a band at a segment, as the land's loop below lays it; -1: none.
-                auto fieldOf = [&]( int k, long jj )
-                {
-                    const Surface &fs = landRow( jj ).m_cross.m_surface;
-                    if ( !( fs.m_fields > 0.0f && k >= 1 && k <= 6 ) ) return -1;
-                    const uint64_t cell = static_cast<uint64_t>( k + ( side > 0 ) * 11 );
-                    if ( hashFloat( seed + 333 + cell, static_cast<uint64_t>( jj / 10 ) ) >= fs.m_fields ) return -1;
-                    const float pick = hashFloat( seed + 444 + cell, static_cast<uint64_t>( jj / 10 ) );
-                    return pick < 0.4f ? 0 : pick < 0.75f ? 1 : 2;
-                };
                 const float alt = static_cast<float>( c.m_origin.m_y ) + groundY( j, 0.5f, fsd * ( A.m_edge + 4.0f ) );
                 const bool  bare = ( ra.m_treeLine < 1e8f && alt > ra.m_treeLine + 100.0f ) ||
                                   ( ra.m_snowLine < 1e8f && alt > ra.m_snowLine - 150.0f );
                 const float steep = std::abs( ra.m_height[si][1] - ra.m_height[si][0] ) / ( LandOffsets[1] - LandOffsets[0] );
-                // The crops of the fields nearest the road, to about 40 m (bands 1 to 3 of the land).
-                if ( !wet && !bare )
+                // What stands on the fields near the road (FieldDraw.h): the crop, its edges, groves and bales.
+                for ( int k = FieldFirstBand; k <= FieldEdgeBands && !wet; ++k )
                 {
-                    const BiomeDef *rr = nullptr;
-                    for ( int k = 1; k <= 3; ++k )
-                    {
-                        if ( fieldOf( k, j ) < 0 || pondAt( j, si, k ) ) continue;
-                        const long      jb = ( j / 10 ) * 10 + 5;
-                        const LifeContext cc = lifeContext( jb, side, rr );
-                        if ( !rr || !rr->m_country ) continue;
-                        const PlantChoice choice = plantsFor( cropLines(), cc, monthOf( m_seasons.dateAt( static_cast<double>( jb ) * SegmentLength ) ), false );
-                        const PlantLine  *line = pickPlant( choice, hashFloat( seed + 555 + static_cast<uint64_t>( k + si * 11 ), static_cast<uint64_t>( jb ) ) );
-                        if ( !line ) continue;
-                        const CropLook &look = cropLooks()[static_cast<size_t>( line->m_look )];
-                        const float     la0 = ra.m_lateral[si][k], la1 = ra.m_lateral[si][k + 1], lb0 = rb.m_lateral[si][k], lb1 = rb.m_lateral[si][k + 1];
-                        const float     h0 = ra.m_height[si][k], h1 = ra.m_height[si][k + 1], g0 = rb.m_height[si][k + 1], g1 = rb.m_height[si][k];
-                        // The life scenes of this stretch keep their own crop.
-                        if ( reservedAt( 1.0f, LandOffsets[k] + 1.0f ) || reservedAt( 4.0f, LandOffsets[k + 1] - 1.0f ) ||
-                             reservedAt( 2.5f, 0.5f * ( LandOffsets[k] + LandOffsets[k + 1] ) ) )
-                            continue;
-                        const float snowy = 0.85f * A.m_season.m_winter;
-                        const float patch = 0.94f + 0.12f * hashFloat( seed + 666 + static_cast<uint64_t>( k ), static_cast<uint64_t>( j / 2 ) );
-                        auto        tone = [&]( Color col ) { return lerpColor( scaleColor( col, patch ), Snow, snowy ); };
-                        // A point a share f of the way across the band, on the ground at segment end e (0 or 1).
-                        auto across = [&]( int e, float f, float up )
+                    const Field &field = fieldOfChunk( j, si, k );
+                    if ( !field.m_rule ) continue;
+                    // The life scenes of this stretch keep their own crop.
+                    if ( reservedAt( 1.0f, LandOffsets[k] + 1.0f ) || reservedAt( 4.0f, LandOffsets[k + 1] - 1.0f ) ||
+                         reservedAt( 2.5f, 0.5f * ( LandOffsets[k] + LandOffsets[k + 1] ) ) )
+                        continue;
+                    const FieldQuad q = fieldQuad( j, si, k );
+                    // Not where a building or a tree stands over the band, nor on a driveway.
+                    bool taken = false;
+                    for ( float f : { 0.2f, 0.5f, 0.8f } )
+                        taken = taken || occupied( Vector3Lerp( Vector3Lerp( q.m_p[0][0], q.m_p[0][1], f ),
+                                                                Vector3Lerp( q.m_p[1][0], q.m_p[1][1], f ), 0.5f ), 2.2f );
+                    if ( taken ) continue;
+                    // (A terraced quad has its crop on its steps already.)
+                    const bool terraced = fieldTerraced( field, q );
+                    if ( !terraced ) fieldCropAppend( verge, vergeFar, field, q );
+                    fieldEdgeAppend( verge, vergeFar, field, q );
+                    if ( terraced || !field.m_crop || k > FieldBodyBands ) continue;
+                    const CropLook &look = cropLooks()[static_cast<size_t>( field.m_crop->m_look )];
+                    const float     la0 = ra.m_lateral[si][k], la1 = ra.m_lateral[si][k + 1], lb0 = rb.m_lateral[si][k];
+                    const float     nominal = LandOffsets[k + 1] - LandOffsets[k];
+                    // The road side of a tall crop shows single plants.
+                    if ( look.m_edge != CropEdgeE::NONE && k == field.m_band0 && k == 1 )
+                        for ( int i = 0; i < 3 && plantBudget > 0; ++i )
                         {
-                            const Cross &X = e == 0 ? A : B;
-                            const float  l = e == 0 ? lerpf( la0, la1, f ) : lerpf( lb0, lb1, f );
-                            const float  h = e == 0 ? lerpf( h0, h1, f ) : lerpf( g1, g0, f );
-                            return at( X, l, h + up );
-                        };
-                        auto both = [&]( Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, Color col )
-                        {
-                            verge.quad( p0, p1, p2, p3, col );
-                            vergeFar.quad( p0, p1, p2, p3, col );
-                        };
-                        // Not where a building or a tree stands over the band, nor on a driveway.
-                        bool taken = false;
-                        for ( float f : { 0.2f, 0.5f, 0.8f } )
-                            taken = taken || occupied( Vector3Lerp( across( 0, f, 0.0f ), across( 1, f, 0.0f ), 0.5f ), 2.2f );
-                        if ( taken ) continue;
-                        const float nominal = LandOffsets[k + 1] - LandOffsets[k];
-                        const int   rows = look.m_pitch > 0.0f && k <= 2 ? std::clamp( static_cast<int>( nominal / look.m_pitch ), 1, 5 ) : 0;
-                        if ( rows == 0 )
-                        {
-                            // A solid block: its top, its flank towards the road and, at the field's ends, its faces.
-                            const Color top = tone( look.m_top ), flank = tone( look.m_side );
-                            both( across( 0, 0.0f, look.m_height ), across( 0, 1.0f, look.m_height ), across( 1, 1.0f, look.m_height ),
-                                  across( 1, 0.0f, look.m_height ), ( j / 2 ) % 2 ? scaleColor( top, 0.9f ) : top );
-                            both( across( 0, 0.0f, 0.0f ), across( 1, 0.0f, 0.0f ), across( 1, 0.0f, look.m_height ),
-                                  across( 0, 0.0f, look.m_height ), flank );
-                            if ( j % 10 == 0 || j % 10 == 9 )
-                            {
-                                const int e = j % 10 == 0 ? 0 : 1;
-                                both( across( e, 0.0f, 0.0f ), across( e, 1.0f, 0.0f ), across( e, 1.0f, look.m_height ),
-                                      across( e, 0.0f, look.m_height ), scaleColor( flank, 0.92f ) );
-                            }
-                        }
-                        else
-                        {
-                            // Rows along the road: crop and gap in turn, each row a top and its flank towards the road.
-                            for ( int r = 0; r < rows; ++r )
-                            {
-                                const float f0 = ( static_cast<float>( r ) + 0.22f ) / static_cast<float>( rows ),
-                                            f1 = ( static_cast<float>( r ) + 0.78f ) / static_cast<float>( rows );
-                                Color top = look.m_top;
-                                if ( look.m_tulips )
-                                {
-                                    static const Color tulip[4] = { { 214, 40, 52, 255 }, { 246, 214, 44, 255 }, { 236, 120, 170, 255 }, { 242, 238, 228, 255 } };
-                                    top = tulip[( static_cast<uint64_t>( r ) + static_cast<uint64_t>( 4.0f * hashFloat( seed + 777, static_cast<uint64_t>( jb ) ) ) ) % 4];
-                                }
-                                top = tone( top );
-                                both( across( 0, f0, look.m_height ), across( 0, f1, look.m_height ), across( 1, f1, look.m_height ),
-                                      across( 1, f0, look.m_height ), top );
-                                both( across( 0, f0, 0.0f ), across( 1, f0, 0.0f ), across( 1, f0, look.m_height ),
-                                      across( 0, f0, look.m_height ), tone( look.m_side ) );
-                            }
-                        }
-                        // The road side of a tall crop shows single plants.
-                        if ( look.m_edge != CropEdgeE::NONE && k == 1 )
-                            for ( int i = 0; i < 3 && plantBudget > 0; ++i )
-                            {
-                                const uint64_t key = static_cast<uint64_t>( j ) * 16 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 7919;
-                                const float    ua = 0.9f + 1.6f * static_cast<float>( i ) + 0.5f * hashFloat( seed + 880, key );
-                                const float    l = lerpf( la0, lb0, ua / SegmentLength ) + fsd * ( 0.5f + 0.4f * hashFloat( seed + 881, key ) );
-                                cropPlantAppend( verge, look, onGround( j, 0.0f, l, ua, -0.02f ),
-                                                 A.m_heading + ( side < 0 ? Tau * 0.5f : 0.0f ) + 0.3f * ( hashFloat( seed + 882, key ) - 0.5f ), key );
-                                --plantBudget;
-                            }
-                        // Groves of trees stand in a grid some ten metres apart.
-                        if ( ( look.m_extra == CropExtraE::OLIVES || look.m_extra == CropExtraE::OIL_PALMS || look.m_extra == CropExtraE::BANANAS ) &&
-                             k <= 2 && j % 2 == 0 )
-                        {
-                            const PropKindE kind = look.m_extra == CropExtraE::OLIVES ? PropKindE::OLIVE
-                                                   : look.m_extra == CropExtraE::OIL_PALMS ? PropKindE::PALM
-                                                                                          : PropKindE::BANANA;
-                            const int slots = std::max( 1, static_cast<int>( nominal / 9.0f ) );
-                            SeasonLook orchard = A.m_season;
-                            for ( int i = 0; i < slots && groveBudget > 0; ++i )
-                            {
-                                const uint64_t key = static_cast<uint64_t>( j ) * 8 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 6007;
-                                const float    f = ( static_cast<float>( i ) + 0.3f + 0.4f * hashFloat( seed + 890, key ) ) / static_cast<float>( slots );
-                                const float    l = lerpf( la0, la1, f );
-                                verge.append( models.prop( kind, hash64( key ) ), onGround( j, 0.0f, l, 1.0f + 3.0f * hashFloat( seed + 891, key ), -0.05f ),
-                                                hashFloat( seed + 892, key ) * Tau, 0.85f + 0.3f * hashFloat( seed + 893, key ), 1.0f,
-                                                models.keys( kind ), &orchard, hashFloat( seed + 894, key ) );
-                                --groveBudget;
-                            }
-                        }
-                        // Bales, haystacks and straw stacks on the stubble.
-                        if ( look.m_extra >= CropExtraE::ROUND_BALES && plantBudget > 0 &&
-                             hashFloat( seed + 900 + static_cast<uint64_t>( k ), static_cast<uint64_t>( j ) + static_cast<uint64_t>( si ) * 100003 ) <
-                                 ( look.m_extra == CropExtraE::ROUND_BALES ? 0.14f : 0.1f ) )
-                        {
-                            const uint64_t key = static_cast<uint64_t>( j ) * 4 + static_cast<uint64_t>( k ) + static_cast<uint64_t>( si ) * 5003;
-                            const float    l = lerpf( la0, la1, 0.3f + 0.4f * hashFloat( seed + 901, key ) );
-                            baleAppend( verge, look.m_extra, onGround( j, 0.0f, l, 0.5f + 4.0f * hashFloat( seed + 902, key ), 0.0f ),
-                                        A.m_heading + 0.4f * ( hashFloat( seed + 903, key ) - 0.5f ), key );
+                            const uint64_t key = static_cast<uint64_t>( j ) * 16 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 7919;
+                            const float    ua = 0.9f + 1.6f * static_cast<float>( i ) + 0.5f * hashFloat( seed + 880, key );
+                            const float    l = lerpf( la0, lb0, ua / SegmentLength ) + fsd * ( 0.5f + 0.4f * hashFloat( seed + 881, key ) );
+                            cropPlantAppend( verge, look, onGround( j, 0.0f, l, ua, -0.02f ),
+                                             A.m_heading + ( side < 0 ? Tau * 0.5f : 0.0f ) + 0.3f * ( hashFloat( seed + 882, key ) - 0.5f ), key );
                             --plantBudget;
                         }
+                    // Groves of trees stand in a grid some ten metres apart.
+                    if ( ( look.m_extra == CropExtraE::OLIVES || look.m_extra == CropExtraE::OIL_PALMS || look.m_extra == CropExtraE::BANANAS ) &&
+                         k <= 2 && j % 2 == 0 )
+                    {
+                        const PropKindE kind = look.m_extra == CropExtraE::OLIVES ? PropKindE::OLIVE
+                                               : look.m_extra == CropExtraE::OIL_PALMS ? PropKindE::PALM
+                                                                                      : PropKindE::BANANA;
+                        const int  slots = std::max( 1, static_cast<int>( nominal / 9.0f ) );
+                        SeasonLook orchard = A.m_season;
+                        for ( int i = 0; i < slots && groveBudget > 0; ++i )
+                        {
+                            const uint64_t key = static_cast<uint64_t>( j ) * 8 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 6007;
+                            const float    f = ( static_cast<float>( i ) + 0.3f + 0.4f * hashFloat( seed + 890, key ) ) / static_cast<float>( slots );
+                            const float    l = lerpf( la0, la1, f );
+                            verge.append( models.prop( kind, hash64( key ) ), onGround( j, 0.0f, l, 1.0f + 3.0f * hashFloat( seed + 891, key ), -0.05f ),
+                                          hashFloat( seed + 892, key ) * Tau, 0.85f + 0.3f * hashFloat( seed + 893, key ), 1.0f,
+                                          models.keys( kind ), &orchard, hashFloat( seed + 894, key ) );
+                            --groveBudget;
+                        }
+                    }
+                    // Bales, haystacks and straw stacks on the stubble.
+                    if ( look.m_extra >= CropExtraE::ROUND_BALES && plantBudget > 0 &&
+                         hashFloat( seed + 900 + static_cast<uint64_t>( k ), static_cast<uint64_t>( j ) + static_cast<uint64_t>( si ) * 100003 ) <
+                             ( look.m_extra == CropExtraE::ROUND_BALES ? 0.14f : 0.1f ) )
+                    {
+                        const uint64_t key = static_cast<uint64_t>( j ) * 4 + static_cast<uint64_t>( k ) + static_cast<uint64_t>( si ) * 5003;
+                        const float    l = lerpf( la0, la1, 0.3f + 0.4f * hashFloat( seed + 901, key ) );
+                        baleAppend( verge, look.m_extra, onGround( j, 0.0f, l, 0.5f + 4.0f * hashFloat( seed + 902, key ), 0.0f ),
+                                    A.m_heading + 0.4f * ( hashFloat( seed + 903, key ) - 0.5f ), key );
+                        --plantBudget;
                     }
                 }
                 // Tufts and flowers beyond the shoulder, not on rock or snow, not on a steep face, not in a field's crop.
@@ -4904,7 +4861,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         cell.m_segment = j;
                         cell.m_length = SegmentLength;
                         cell.m_choice = plantsFor( vergeLines(), vc, month, false );
-                        const bool crop = fieldOf( 1, j ) >= 0;
+                        const bool crop = fieldOfChunk( j, si, 1 ).m_rule != nullptr;
                         cell.m_reach = crop ? LandOffsets[1] - 0.6f : VergeReach;
                         cell.m_ground = [&]( float along, float dist )
                         {
