@@ -155,9 +155,9 @@ shape ALUGUER_PICKUP
     mirrorx
     tube 0.86 1.75 -0.55 0.86 1.75 -2.1 0.03 3 8A8A8A
     tube -0.86 1.75 -0.55 0.86 1.75 -0.55 0.03 3 8A8A8A
-person 0.5 0.7 -0.95 180 sit man seat 0.3 top tshirt E83A3A bottom trousers 3A3A4A skin 4A3020
-person 0.5 0.7 -1.6 180 sit woman seat 0.3 top shirt F2C21E bottom skirt 2A6AC8 skin 4A3020
-person -0.5 0.7 -1.3 0 sit man seat 0.3 top shirt F2F2F2 bottom trousers 5A4A3A skin 4A3020
+person 0.5 0.7 -0.95 180 sit man seat 0.3 top tshirt E83A3A bottom trousers 3A3A4A skin 8A5A3C
+person 0.5 0.7 -1.6 180 sit woman seat 0.3 top shirt F2C21E bottom skirt 2A6AC8 skin 8A5A3C
+person -0.5 0.7 -1.3 0 sit man seat 0.3 top shirt F2F2F2 bottom trousers 5A4A3A skin 8A5A3C
     blob -0.45 0.95 -1.9 0.28 0.25 0.22 C8A870 0.3
 
 shape PASTEL_HILLSIDE_HOUSES

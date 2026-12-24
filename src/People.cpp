@@ -11,6 +11,7 @@
 #include "Rng.h"
 
 #include <algorithm>
+#include <cstring>
 #include <array>
 #include <cmath>
 #include <iterator>
@@ -440,6 +441,32 @@ Color pickColor( const std::vector<Color> &list, float u, Color fallback )
     return list[std::min( list.size() - 1, static_cast<size_t>( u * static_cast<float>( list.size() ) ) )];
 }
 
+/**
+ * @brief How bright a colour looks.
+ * @param[in] c  the colour
+ * @return 0..255
+ */
+float luma( Color c )
+{
+    return 0.3f * static_cast<float>( c.r ) + 0.59f * static_cast<float>( c.g ) + 0.11f * static_cast<float>( c.b );
+}
+
+/**
+ * @brief Whether the fur cap is what one wears against the cold there (elsewhere it is a woollen cap).
+ * @param[in] country  the country (may be nullptr)
+ * @return true if it is
+ */
+bool furCapLand( const char *country )
+{
+    if ( !country ) return false;
+    for ( const char *c : { "RUSSIA", "BELARUS", "KAZAKHSTAN", "KYRGYZSTAN", "MONGOLIA" } )
+        if ( std::strcmp( country, c ) == 0 ) return true;
+    return false;
+}
+
+/** @brief The hair of the old: iron grey, grey and white. */
+const std::vector<Color> GreyHair = { { 138, 134, 132, 255 }, { 176, 176, 178, 255 }, { 176, 176, 178, 255 }, { 218, 216, 212, 255 } };
+
 }   // namespace
 
 int peopleErrors()
@@ -646,8 +673,11 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
                                                                          : scopes[2];
     look.m_skin = pickColor( skins ? skins->m_skin : std::vector<Color>(), vroll( 1 ), Color{ 214, 170, 140, 255 } );
     look.m_hair = pickColor( hairs ? hairs->m_hair : std::vector<Color>(), vroll( 2 ), Color{ 52, 38, 28, 255 } );
+    // In a mixed land skin and hair are drawn apart: dark skin takes dark hair, not the fair of the same list.
+    if ( luma( look.m_skin ) < 150.0f && luma( look.m_hair ) > 55.0f )
+        look.m_hair = variant % 2 ? Color{ 30, 26, 24, 255 } : Color{ 42, 32, 24, 255 };
     look.m_old = vroll( 3 ) < 0.12f && ( o.m_kind == KindE::ORDINARY || o.m_kind == KindE::MONK || o.m_kind == KindE::FARMER );
-    if ( look.m_old ) look.m_hair = Color{ 176, 176, 178, 255 };
+    if ( look.m_old ) look.m_hair = pickColor( GreyHair, vroll( 15 ), Color{ 176, 176, 178, 255 } );
     look.m_topColor = pickColor( o.m_topColors, vroll( 4 ), Color{ 110, 120, 140, 255 } );
     look.m_bottomColor = pickColor( o.m_bottomColors, vroll( 5 ), Color{ 52, 60, 84, 255 } );
     look.m_accent = pickColor( o.m_accentColors, vroll( 6 ), scaleColor( look.m_topColor, 0.7f ) );
@@ -686,8 +716,7 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
         if ( look.m_bottom == BottomE::SHORTS ) look.m_bottom = BottomE::TROUSERS;
         if ( ( look.m_top == TopE::SHIRT || look.m_top == TopE::JACKET ) && vroll( 12 ) < 0.5f ) look.m_top = TopE::COAT;
         look.m_extras = static_cast<uint8_t>( look.m_extras | ExtraScarf );
-        if ( look.m_head == HeadE::NONE && vroll( 13 ) < 0.7f )
-            look.m_head = ctx.m_fleet == FleetE::EASTERN ? HeadE::USHANKA : HeadE::BEANIE;
+        if ( look.m_head == HeadE::NONE && vroll( 13 ) < 0.7f ) look.m_head = furCapLand( ctx.m_country ) ? HeadE::USHANKA : HeadE::BEANIE;
     }
     if ( look.m_full == FullE::MONK ) look.m_head = HeadE::SHAVED;
     pickStyle( ctx, hash64( vh + 91 ), look );
