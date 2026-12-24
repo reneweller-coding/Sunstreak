@@ -54,19 +54,19 @@ plate place:FURKA PASS | @*_99999:2 @*_9999:1 | long | face F2F2EC ink 141414 | 
 plate place:LAVAUX | @*_999999:3 @*_99999:2 | long | face F2F2EC ink 141414 | shield left C8102E F2F2EC; shield right F2F2EC 00703C; emboss
 plate place:SWISS ALPS | @*_999999:3 @*_99999:2 | long | face F2F2EC ink 141414 | shield left C8102E F2F2EC; shield right C8102E F7C800; emboss
 plate country:SWITZERLAND | @/99999 | small | face F2F2EC ink 141414 | shield left C8102E F2F2EC | for two-wheeler
-plate country:LIECHTENSTEIN | FL_99999 | long | face 141414 ink F2F2EC | shield right 003399 C8102E
+plate country:LIECHTENSTEIN | FL*99999:4 FL*9999:2 | long | face 141414 ink F2F2EC | seal 003399 C8102E
 
 # France: the same AA-999-AA all over the country, blue bands both sides, the department chosen by the owner.
 letters country:FRANCE | ABCDEFGHJKLMNPQRSTVWXYZ
 plate country:FRANCE | AA-999-AA | long | face F2F2EC ink 141414 | band left 003399 F stars; band right 003399; code right; emboss
 plate country:FRANCE | AA/999AA | small | face F2F2EC ink 141414 | band left 003399 F stars; code right | for two-wheeler
-plate country:MONACO | A999:2 9999:6 AA99:1 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | shield left C8102E F2F2EC; emboss
+plate country:MONACO | A999:2 9999:6 999A:1 | long | face F2F2EC ink 3A7BD5 rim 3A7BD5 | shield left C8102E F2F2EC; emboss
 plate country:ANDORRA | A9999 | long | face F2F2EC ink 141414 | band left F2F2EC AND ink 141414; shield left 0047AB F7C800 C8102E; band bottom F2F2EC ANDORRA ink 0047AB; emboss
 
 # Italy: AA 000 AA between two blue bands, the province at the right.
 letters country:ITALY | ABCDEFGHJKLMNPRSTVWXYZ
 plate country:ITALY | AA_999_AA | long | face F2F2EC ink 141414 | band left 003399 I stars; band right 003399; code right; emboss
-plate country:ITALY | AA/99999 | small | face F2F2EC ink 141414 | band left 003399 I stars | for two-wheeler
+plate country:ITALY | AA/99999 | small | face F2F2EC ink 141414 | band left 003399 I stars; band right 003399 | for two-wheeler
 plate country:SAN MARINO | A9999:5 99999:2 | long | face F2F2EC ink 0A3A8C | band left 4FA8E0 RSM; shield right 4FA8E0 F2F2EC; emboss
 plate country:VATICAN | SCV_99999:6 CV_99999:1 | long | face F2F2EC ink 141414 | shield left F7C800 F2F2EC; emboss
 plate country:MALTA | AAA_999 | long | face F2F2EC ink 141414 | band left 003399 M stars; emboss
@@ -81,7 +81,7 @@ plate country:PORTUGAL | AA_99_AA | long | face F2F2EC ink 141414 | band left 00
 
 # The Low Countries: yellow in the Netherlands and Luxembourg, red letters in Belgium.
 letters country:NETHERLANDS | BDFGHJKLNPRSTVXZ
-plate country:NETHERLANDS | AA-999-A:4 A-999-AA:3 99-AAA-9:2 AAA-99-A:2 | long | face F7C800 ink 141414 | band left 003399 NL stars; emboss
+plate country:NETHERLANDS | AA-999-A:3 A-999-AA:2 99-AAA-9:2 AAA-99-A:2 9-AAA-99:2 99-AA-AA:4 | long | face F7C800 ink 141414 | band left 003399 NL stars; emboss
 plate country:NETHERLANDS | AAA-99-A:1 A-999-AA:1 | long | face 8FD0F0 ink 141414 | band left 003399 NL stars; emboss | for taxi
 plate country:NETHERLANDS | AA/99AA | small | face F7C800 ink 141414 | band left 003399 NL stars | for two-wheeler
 plate country:BELGIUM | 1-AAA-999:6 2-AAA-999:4 | long | face F2F2EC ink A3151A rim A3151A | band left 003399 B stars; emboss
@@ -100,8 +100,11 @@ plate country:NORWAY | @_99999 | long | face F2F2EC ink 141414 | band left 00339
 plate country:NORWAY | EL_99999:5 EK_99999:3 EV_99999:1 | long | face F2F2EC ink 141414 | band left 003399 N; emboss | for electric share 30
 plate country:NORWAY | @_99999 | long | face 00703C ink 141414 | band left 003399 N; emboss | for truck share 30
 plate country:NORWAY | @_99999 | long | face F2F2EC ink 141414 | band left 003399 N; emboss | for truck share 70
+plate country:NORWAY | @/9999 | small | face F2F2EC ink 141414 | emboss | for two-wheeler
 plate country:FINLAND | AAA-999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 FIN stars; emboss
 plate country:ICELAND | AA_A99:5 AA_999:3 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | flag left H 02529C FFFFFF DC1E35 FFFFFF 02529C; emboss
+plate country:ICELAND | AA_A99:5 AA_999:3 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | flag left H 02529C FFFFFF DC1E35 FFFFFF 02529C; emboss | for truck share 60
+plate country:ICELAND | AA_A99:5 AA_999:3 | long | face F2F2EC ink C8102E rim C8102E | flag left H 02529C FFFFFF DC1E35 FFFFFF 02529C; emboss | for truck share 40
 plate country:GREENLAND | GR_99_999:1 GL_99_999:1 | long | face F2F2EC ink 141414 rim C8102E | emboss
 
 # The Baltics.
@@ -126,8 +129,8 @@ plate country:POLAND | @_99999:4 @_9999A:4 @_9A999:2 | long | face F2F2EC ink 14
 plate country:POLAND | @_99999 | long | face F2F2EC ink 00703C rim 141414 | band left 003399 PL stars; emboss | for electric share 2
 plate country:CZECHIA | 1@9_9999:6 1@A_9999:3 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CZ stars; sticker left C8102E; sticker left 00703C; emboss  # unconfirmed: the inspection stickers
 plate country:SLOVAKIA | @*999AA:6 AA*999AA:3 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 SK stars; seal 003399 F2F2EC; shield right C8102E F2F2EC 003399; emboss
-plate country:HUNGARY | AA_AA-999:5 AAA-999:5 | long | face F2F2EC ink 141414 | band left 003399 H stars; line top 00703C; line bottom C8102E; emboss
-plate country:HUNGARY | AAA-999 | long | face F7C800 ink 141414 | band left 003399 H stars; emboss | for taxi
+plate country:HUNGARY | AAA-999:8 AA*AA-999:2 | long | face F2F2EC ink 141414 | band left 003399 H stars; emboss
+plate country:HUNGARY | TXAA-999 | long | face F7C800 ink 141414 | band left 003399 H stars; emboss | for taxi  # unconfirmed: yellow for taxis
 plate country:SLOVENIA | @*_AA-999:5 @*_99-AAA:4 | long | face F2F2EC ink 141414 rim 00703C | band left 003399 SLO stars; shield left F2F2EC 0047AB C8102E; emboss
 letters country:CROATIA | ABCDEFGHIJKLMNOPRSTUVZ
 plate country:CROATIA | @*999-AA:5 @*9999-A:3 @*999-A:1 @*9999-AA:1 | long | face F2F2EC ink 141414 | band left 003399 HR stars; shield left C8102E F2F2EC C8102E; emboss
@@ -137,15 +140,22 @@ plate country:SERBIA | @*999-AA:6 @*9999-AA:3 | long | face F2F2EC ink 141414 | 
 letters country:BOSNIA | AEJKMOT
 plate country:BOSNIA | A99-A-999 | long | face F2F2EC ink 141414 | band left 003399 BIH; emboss
 plate country:BOSNIA | T\A-999999 | long | face F2F2EC ink 141414 | band left 003399 BIH; emboss | for taxi
-plate country:MONTENEGRO | @*_AA_999 | long | face F2F2EC ink 141414 rim 0047AB | band left 003399 MNE; emboss
+letters country:MONTENEGRO | ABCDEFGHJKLMNPRSTUVZ
+plate country:MONTENEGRO | @*_AA_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 MNE; emboss
+plate country:MONTENEGRO | @*_TX_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 MNE; emboss | for taxi
+plate country:MONTENEGRO | @*_AA_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 MNE; emboss | for truck share 90
+plate country:MONTENEGRO | @*_AA_999 | long | face C8102E ink F2F2EC rim F2F2EC | band left 003399 MNE; emboss | for truck share 10
 plate country:KOSOVO | @*999-AA | long | face F2F2EC ink 141414 | band left 003399 RKS; emboss
-plate country:NORTH MACEDONIA | @*9999-AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 NMK; emboss
+letters country:NORTH MACEDONIA | ABCDEFGHIJKLMNOPRSTUVZ
+plate country:NORTH MACEDONIA | @*9999_AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 NMK; seal C8102E F7C800; emboss
+plate country:NORTH MACEDONIA | @*9999_AA | long | face F7C800 ink 141414 rim 141414 | band left 003399 NMK; seal C8102E F7C800; emboss | for taxi
 plate country:ALBANIA | AA*_999AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 AL; band right 003399; seal C8102E 141414; emboss
 plate country:ALBANIA | AA_999_T | long | face F7C800 ink C8102E rim C8102E | band left 003399 AL; emboss | for taxi
 plate country:ALBANIA | AA/999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
-letters country:GREECE | ABEHIKMNPTXYZ
+letters country:GREECE | ABEHIKMNOPTXYZ
 plate country:GREECE | @A-9999:5 AAA-9999:1 | long | face F2F2EC ink 141414 | band left 003399 GR stars; emboss
 plate country:GREECE | TAA-9999 | long | face F7C800 ink 141414 | band left 003399 GR stars; emboss | for taxi
+plate country:GREECE | AAA/999 | square | face F2F2EC ink 141414 | band left 003399 GR stars | for two-wheeler
 letters country:CYPRUS | ABEHKMNPTXYZ
 plate country:CYPRUS | AAA_999 | long | face F2F2EC ink 141414 | band left 003399 CY stars; emboss | share 65
 plate country:CYPRUS | AAA_999 | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 CY stars; emboss | share 35
