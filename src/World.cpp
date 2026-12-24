@@ -2052,14 +2052,22 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         float holeX = 0.0f, holeR = 0.0f;
         if ( potholeAt( track, j, holeX, holeR ) )
         {
-            const Color hole = scaleColor( roadCol, 0.42f );
-            const float rt = holeR / SegmentLength, d = 0.72f;
-            ground.quad( along( 0.5f - rt, holeX, 0.012f ), along( 0.5f, holeX + holeR, 0.012f ),
-                         along( 0.5f + rt, holeX, 0.012f ), along( 0.5f, holeX - holeR, 0.012f ), hole );
-            ground.quad( along( 0.5f - rt * d, holeX - holeR * d, 0.012f ),
-                         along( 0.5f - rt * d, holeX + holeR * d, 0.012f ),
-                         along( 0.5f + rt * d, holeX + holeR * d, 0.012f ),
-                         along( 0.5f + rt * d, holeX - holeR * d, 0.012f ), hole );
+            // A broken edge of lighter gravel round a darker bottom, both with an uneven outline.
+            const Vector3 middle = along( 0.5f, holeX, 0.012f ), deep = along( 0.5f, holeX, 0.018f );
+            auto          rim = [&]( int k, float share, float h )
+            {
+                const float a = Tau * static_cast<float>( k % 10 ) / 10.0f;
+                const float r = holeR * share *
+                                ( 0.8f + 0.3f * hashFloat( seed * 47 + static_cast<uint64_t>( k % 10 ), static_cast<uint64_t>( j ) ) );
+                return along( 0.5f - std::cos( a ) * r / SegmentLength, holeX + std::sin( a ) * r, h );
+            };
+            for ( int k = 0; k < 10; k += 2 )
+            {
+                ground.quad( middle, rim( k, 1.0f, 0.012f ), rim( k + 1, 1.0f, 0.012f ), rim( k + 2, 1.0f, 0.012f ),
+                             scaleColor( roadCol, 0.74f ) );
+                ground.quad( deep, rim( k, 0.72f, 0.018f ), rim( k + 1, 0.72f, 0.018f ), rim( k + 2, 0.72f, 0.018f ),
+                             scaleColor( roadCol, 0.52f ) );
+            }
         }
         if ( here.m_studs && marked && gA <= 0.0f && j % 2 == 0 )
         {
