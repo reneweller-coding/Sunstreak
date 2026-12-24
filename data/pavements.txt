@@ -12,6 +12,15 @@
 # with patches; EARTH bare earth; TIMBER a boardwalk; TACTILE slabs with a yellow strip for the blind.
 
 # ---- Everywhere and the parts of the world ----------------------------------------------------------------------------
+# Real cities H
+SLABS    | place:SANTORINI | D8D4CA B0ACA2 | size=0.8
+SLABS    | place:ALBEROBELLO | DCD4C0 B0A890 | size=0.7
+SETTS    | place:CALABRIA | B8A890 8A7A66 | size=0.3
+SETTS    | place:ANDORRA | 909094 66686E | size=0.3
+SLABS    | place:CHAMONIX | B4B4B8 8A8C92 | size=0.9
+SETTS    | place:MALBORK | A88470 7E6254 | size=0.3
+SLABS    | place:LAPLAND_SE | DCE2EC BCC4D2 | size=1.0
+SLABS    | place:WINTER_VILLAGE | E0E6F2 C0C8DA | size=1.0
 SLABS    | all                  | B8B4AC A6A29A | size=0.6
 SLABS    | fleet:EUROPE         | B4AFA6 9C978F | size=0.5
 BRICK    | fleet:BRITISH        | A49C92 8E8780 | size=0.25

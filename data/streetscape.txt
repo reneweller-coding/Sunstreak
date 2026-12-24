@@ -18,6 +18,9 @@
 # Trees, cables and furniture only in towns (where the plots of the place are a city's).
 
 # ---- Lamps ------------------------------------------------------------------------------------------------------------
+# Real cities H
+lamp       | place:SANTORINI, place:ALBEROBELLO, place:CALABRIA, place:MALBORK | LAMP_WALL_LANTERN | reach=0.6
+lamp       | place:CHAMONIX, place:WINTER_VILLAGE | LAMP_CANDELABRA | reach=0
 # Real cities D
 lamp       | place:ROMANTIC_ROAD, place:MOSTAR | LAMP_WALL_LANTERN | reach=0.6
 lamp       | place:FRIULI | LAMP_CANDELABRA | reach=0
@@ -61,6 +64,8 @@ lamp | place:TALLINN, place:EDINBURGH | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:MUNICH, place:DUBLIN | LAMP_CROWN_NL | reach=0
 
 # ---- Cables -----------------------------------------------------------------------------------------------------------
+# Real cities H
+wires      | place:SANTORINI, place:ALBEROBELLO, place:CALABRIA, place:ANDORRA, place:CHAMONIX, place:MALBORK, place:LAPLAND_SE, place:WINTER_VILLAGE | none
 # Real cities D
 wires      | place:ROMANTIC_ROAD, place:CARCASSONNE, place:BASILICATA, place:UMBRIA, place:SAN_MARINO, place:SANTIAGO, place:ALHAMBRA, place:CASTILE, place:MOSTAR, place:FRIULI | none
 wires | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | tangle
@@ -90,6 +95,10 @@ wires | place:VIENNA, place:PRAGUE, place:BUDAPEST, place:KRAKOW, place:MUNICH |
 wires | place:EDINBURGH, place:DUBLIN, place:BERGEN, place:TALLINN, place:COPENHAGEN | none
 
 # ---- Street trees -----------------------------------------------------------------------------------------------------
+# Real cities H
+tree       | place:SANTORINI, place:ALBEROBELLO, place:ANDORRA, place:MALBORK, place:LAPLAND_SE, place:WINTER_VILLAGE | none
+tree       | place:CALABRIA | PALM
+tree       | place:CHAMONIX | LINDEN
 # Real cities D
 tree       | place:ALHAMBRA | ORANGE*2 CYPRESS
 tree       | place:ROMANTIC_ROAD | LINDEN

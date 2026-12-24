@@ -418,6 +418,9 @@ speak | region:INDIA/SIKKIM | lang=ne+en
 speak | region:INDIA/ARUNACHAL PRADESH, region:INDIA/MANIPUR | lang=en
 speak | region:CHINA/TIBET, place:LHASA | lang=bo+zhs
 
+# Real cities H
+look | place:SANTORINI | lang=el signs=PAINTED colours=1C4E9C/F6F4EC,F4F2EA/1C4E9C awning=0.15 door=WOOD goods=0.5 extra=POTTERY,SOUVENIRS cross=1
+look | place:ALBEROBELLO | lang=it signs=WALL,PAINTED colours=F4F0E4/3A2A1E,EFE6C8/5A2A1A awning=0.1 door=WOOD goods=0.7 extra=SOUVENIRS,POTTERY cross=1
 # Europe
 look | all | lang=en signs=PAINTED,LIGHTBOX colours=2A5C9A/F4F0E4,B83028/F4F0E4,2E7048/F4F0E4,E8E0C8/2A2A2E awning=0.3 shade=STRIPE,PLAIN door=GLASS,WOOD shutter=0.05 goods=0.6
 look | fleet:EUROPE | lang=en signs=PAINTED*3,ENAMEL,GILT colours=24543C/EDE4C8,781E28/EFE6D0,1C2C5A/EDE4C8,E8E0C8/2C2C30,3C3C40/E8D8A0 awning=0.35 shade=STRIPE,PLAIN*2 door=WOOD,GLASS goods=0.55 blade=0.15 cross=1
