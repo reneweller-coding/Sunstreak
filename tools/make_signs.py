@@ -196,7 +196,7 @@ def simplify(pts, eps):
     return [p for p, k in zip(pts, keep) if k]
 
 
-def strokes(text, path, index):
+def strokes(text, path, index, eps=1.4):
     """The strokes of a name: (width in units, polylines in units)."""
     font = ImageFont.truetype(path, EM, index=index, layout_engine=ImageFont.Layout.RAQM)
     ascent, descent = font.getmetrics()
@@ -209,7 +209,7 @@ def strokes(text, path, index):
     sk = thin(np.array(img) > 110)
     lines = []
     for p in trace(sk):
-        q = simplify(p, 1.4)
+        q = simplify(p, eps)
         lines.append([(round((x - pad) * UNIT / EM), round((base - y) * UNIT / EM)) for y, x in q])
     return round((right - left) * UNIT / EM), lines
 
@@ -252,4 +252,5 @@ def main():
     print(len(rows) - 3, 'names traced', ('; no font for ' + ', '.join(missing)) if missing else '')
 
 
-main()
+if __name__ == '__main__':
+    main()

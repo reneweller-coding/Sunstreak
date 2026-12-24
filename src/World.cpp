@@ -29,6 +29,7 @@
 
 #include "Noise.h"
 #include "Train.h"
+#include "PlateDraw.h"
 
 #include <algorithm>
 #include <chrono>
@@ -3324,6 +3325,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     scenery.append( car.m_full, spot, yawP, 1.0f );
                     sceneryFar.append( car.m_far, spot, yawP, 1.0f );
+                }
+                {   // Its number plate, on the end that faces whoever comes along.
+                    PlateContext home;
+                    home.m_country = rule.m_country;
+                    home.m_region = rule.m_region;
+                    home.m_place = rule.m_name;
+                    home.m_fleet = signs.m_fleet;
+                    addParkedPlate( scenery, home, hash64( pick + 5 ), ( side > 0.0f ) != leftHand,
+                                    body >= 0 ? models.m_parkedEnds[static_cast<size_t>( body )] : car.m_ends, spot, yawP );
                 }
                 contactRing( j, 0.5f, l, yawP, Vector3{}, width * 0.5f, length * 0.5f, 0.6f, 110, OnTheGround );
                 c.m_colliders.push_back( { sj + 2.5, l, std::max( 0.3f, width * 0.4f ), true } );

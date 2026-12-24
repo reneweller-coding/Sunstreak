@@ -28,6 +28,7 @@
 #include "People.h"
 #include "Phrases.h"
 #include "PlaceSounds.h"
+#include "PlateDraw.h"
 #include "Police.h"
 #include "Race.h"
 #include "Records.h"
@@ -955,7 +956,7 @@ int main()
                 "      road customs: %d broken lines; of 8 drives %d with a toll plaza, %d with a speed camera\n",
                 roadErrors(), tolls, cameras );
             check( roadErrors() == 0 && tolls >= 3 && cameras >= 3 && usa.m_mph && usa.m_board && germany.m_cameras &&
-                       !germany.m_mph && france.m_plate == PlateE::EU && roadCustoms( "ITALY" ).m_tolls &&
+                       !germany.m_mph && roadCustoms( "ITALY" ).m_tolls &&
                        !roadCustoms( nullptr ).m_tolls && france.m_lamp == LampSodium &&
                        roadCustoms( "JAPAN" ).m_lamp == LampCool && germany.m_lamp == LampWarm &&
                        germany.m_post == postStyle( PostSchemeWhite, PostBodyBand ) &&
@@ -970,6 +971,68 @@ int main()
                        roadCustoms( "NEW ZEALAND" ).m_post == PostSchemeDefault &&
                        roadCustoms( "JAPAN" ).m_post == PostSchemeDefault,
                    "road customs by country" );
+        }
+        {   // Number plates (data/plates.txt): the lines read, every sign can be drawn, the codes fit the place, no
+            // forbidden letters, the same car the same plate, budgets.
+            for ( const std::string &word : plateForeignWords() )
+                if ( !plateCanWrite( word ) )
+                {
+                    std::printf( "      no sign for a word of plates.txt: %s\n", word.c_str() );
+                    check( false, "every sign of the plates can be drawn (tools/make_plate_glyphs.py)" );
+                    break;
+                }
+            const BiomeE bremen = static_cast<BiomeE>( biomeId( "BREMEN" ) );
+            int          hb = 0, foreign = 0, bad = 0, unequal = 0;
+            for ( uint64_t seed = 1; seed <= 2000; ++seed )
+            {
+                const Plate p = plateFor( bremen, PlateKindE::CAR, seed * 7919, 2026 );
+                hb += p.m_text[0].rfind( std::string( "HB" ) + PlateSeal, 0 ) == 0 ? 1 : 0;
+                foreign += p.m_country != "GERMANY" ? 1 : 0;
+                const Plate again = plateFor( bremen, PlateKindE::CAR, seed * 7919, 2026 );
+                unequal += again.m_text != p.m_text || again.m_style != p.m_style ? 1 : 0;
+                // The letters after the seal are the drawn ones: none of the forbidden groups among them.
+                const size_t at = p.m_text[0].find( PlateSeal );
+                for ( const std::string &never : plateNever() )
+                    bad += p.m_country == "GERMANY" && at != std::string::npos &&
+                                   p.m_text[0].find( never, at ) != std::string::npos
+                               ? 1
+                               : 0;
+            }
+            std::printf( "      plates in Bremen: %d of 2000 HB, %d from abroad\n", hb, foreign );
+            check( plateErrors() == 0 && plateGlyphErrors() == 0, "data/plates.txt and plate-glyphs.txt read" );
+            check( hb >= 1400 && foreign > 0 && foreign < 200 && bad == 0 && unequal == 0,
+                   "Bremen's cars are from Bremen, no forbidden letters, the same car the same plate" );
+            int    empty = 0, over = 0, farOver = 0;
+            size_t most = 0;
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeE id = static_cast<BiomeE>( b );
+                if ( !biomeDef( id ).m_country ) continue;
+                for ( int k = 0; k < static_cast<int>( PlateKindE::COUNT ); ++k )
+                {
+                    const Plate p = plateFor( id, static_cast<PlateKindE>( k ), static_cast<uint64_t>( b * 131 + k ), 2026 );
+                    empty += p.m_style < 0 || p.m_text[0].empty() ? 1 : 0;
+                    MeshBuilder near, far;
+                    buildPlate( near, p, true );
+                    buildPlateFar( far, plateStyle( p.m_style ), p.m_shape, true );
+                    most = std::max( most, near.triangleCount() );
+                    over += near.triangleCount() > static_cast<size_t>( PlateTriangles ) + 60 ? 1 : 0;
+                    farOver += far.triangleCount() > static_cast<size_t>( PlateFarTriangles ) ? 1 : 0;
+                }
+            }
+            // Some states give no plate for the front; an older series keeps its share beside the present one.
+            PlateContext florida = plateContextOf( "USA" ), california = florida;
+            florida.m_region = "FLORIDA";
+            california.m_region = "CALIFORNIA";
+            const PlateContext portugal = plateContextOf( "PORTUGAL" );
+            int                older = 0;
+            for ( uint64_t seed = 1; seed <= 1000; ++seed )
+                older += plateStyle( plateFor( portugal, PlateKindE::CAR, seed * 7919, 2026 ).m_style ).m_share == 45.0f ? 1 : 0;
+            check( plateFor( florida, PlateKindE::CAR, 5, 2026 ).m_frontless &&
+                       !plateFor( california, PlateKindE::CAR, 5, 2026 ).m_frontless && older > 370 && older < 530,
+                   "no front plate where a state gives none; the series keep their shares" );
+            std::printf( "      plates: most %d triangles near\n", static_cast<int>( most ) );
+            check( empty == 0 && over == 0 && farOver == 0, "every place has a plate, within its triangles" );
         }
         {   // The roads of the countries: gravel and potholes in Chad, none in Switzerland; narrow lanes in Japan, concrete somewhere.
             auto placeOf = []( const char *country, bool rural )

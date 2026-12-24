@@ -1,7 +1,7 @@
 /**
  * @file Local.h
  * @brief The customs of a country's roads (data/roads.txt): speed limits in km/h or mph on round signs or white boards,
- *        toll plazas, speed cameras, number plates; and where a stage puts its camera and its toll plaza.
+ *        toll plazas, speed cameras; and where a stage puts its camera and its toll plaza.
  * @author Rene Weller
  */
 #pragma once
@@ -14,19 +14,6 @@
 namespace sunstreak
 {
 
-/** @brief Number plates. */
-enum class PlateE : uint8_t
-{
-    PLAIN,   ///< plain white
-    EU,      ///< white with a blue band
-    UK,      ///< yellow behind
-    US,      ///< white with a coloured top
-    AMBER,   ///< yellow
-    JP,      ///< small, white with green letters
-    DARK,    ///< black with white letters
-    COUNT    ///< number of styles
-};
-
 /** @brief How a country's roads are run. */
 struct RoadCustoms
 {
@@ -34,7 +21,6 @@ struct RoadCustoms
     bool    m_board = false;           ///< speed limits on a white board
     bool    m_tolls = false;           ///< toll plazas
     bool    m_cameras = false;         ///< speed cameras
-    PlateE  m_plate = PlateE::PLAIN;   ///< number plates
     float   m_quality = 4.5f;          ///< 1..7 how good its roads are
     float   m_width = 3.5f;            ///< metres per lane
     bool    m_shoulders = false;       ///< a paved shoulder beyond the edge line
@@ -235,13 +221,6 @@ float smogAt( BiomeE place, float phase, float hour );
 Environment withSmog( Environment e, float smog );
 
 constexpr int PlateLength = 8;   ///< characters on the player's number plate
-
-/**
- * @brief A country's letters in the blue band of a European plate.
- * @param[in] country  its name
- * @return them (empty: none)
- */
-std::string plateCode( const char *country );
 
 /**
  * @brief The country the computer's region setting names (for the home plate the first time).

@@ -12,6 +12,7 @@
 #include "Rng.h"
 #include "StreetBake.h"
 #include "Streetscape.h"
+#include "PlateDraw.h"
 
 #include <raymath.h>
 
@@ -351,6 +352,27 @@ private:
     }
 
     /**
+     * @brief The number plate of a standing vehicle, on the end seen from the main road.
+     * @param[in] hash  which vehicle
+     * @param[in] way   the way it faces
+     * @param[in] ends  where its plates sit
+     * @param[in] spot  where it stands
+     * @param[in] yaw   the way it faces, as an angle
+     */
+    void plate( uint64_t hash, Vector3 way, Vector2 ends, Vector3 spot, float yaw )
+    {
+        if ( nearFree() < PlateFarTriangles ) return;
+        PlateContext home;
+        home.m_country = m_site.m_rule->m_country;
+        home.m_region = m_site.m_rule->m_region;
+        home.m_place = m_site.m_rule->m_name;
+        home.m_fleet = m_fleet;
+        // Seen is the end towards the main road: the rear of what drives away from it.
+        const bool rear = way.x * m_site.m_out.x + way.z * m_site.m_out.z > 0.0f;
+        addParkedPlate( m_out.m_near, home, hash64( hash + 5 ), rear, ends, spot, yaw );
+    }
+
+    /**
      * @brief Puts a standing vehicle of the region, if it fits the budget.
      * @param[in] hash   which
      * @param[in] d      metres from the road of its end nearer the road
@@ -382,6 +404,7 @@ private:
             const Vector3        spot = at( d + length * 0.5f, w, 0.07f );
             if ( full.triangleCount() > nearFree() ) return 0.0f;
             m_out.m_near.append( full, spot, yaw, 1.0f, 1.0f, keys );
+            plate( hash, way, m_models.m_parkedEnds[b], spot, yaw );
             if ( light.triangleCount() <= farFree() ) m_out.m_far.append( light, spot, yaw, 1.0f, 1.0f, keys );
             return length;
         }
@@ -390,6 +413,7 @@ private:
         const Vector3      spot = at( d + car.m_length * 0.5f, w, 0.07f );
         if ( car.m_full.triangleCount() > nearFree() ) return 0.0f;
         m_out.m_near.append( car.m_full, spot, yaw, 1.0f );
+        plate( hash, way, car.m_ends, spot, yaw );
         if ( car.m_far.triangleCount() <= farFree() ) m_out.m_far.append( car.m_far, spot, yaw, 1.0f );
         return car.m_length;
     }

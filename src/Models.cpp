@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Models.h"
+#include "PlateDraw.h"
 #include "Crash.h"
 
 #include "Vehicles.h"
@@ -24,7 +25,9 @@
 
 #include <atomic>
 #include <chrono>
+#include <cctype>
 #include <cstdlib>
+#include <ctime>
 #include <functional>
 #include <initializer_list>
 #include <string>
@@ -187,6 +190,53 @@ void inParallel( size_t count, const std::function<void( size_t )> &job, size_t 
     for ( std::thread &t : helpers ) t.join();
 }
 
+/**
+ * @brief Whose plates a model carries, by its name.
+ * @param[in] name  the model's or the shape's name
+ * @return the kind (lorries and two-wheelers are told apart by their flags)
+ */
+PlateKindE plateKindOf( const std::string &name )
+{
+    std::string n = name;
+    for ( char &c : n ) c = static_cast<char>( std::toupper( static_cast<unsigned char>( c ) ) );
+    auto has = [&]( const char *word ) { return n.find( word ) != std::string::npos; };
+    if ( has( "KEI " ) || has( "KEI_" ) ) return PlateKindE::KEI;
+    if ( ( has( "BUS" ) && !has( "BUSH" ) ) || has( "COACH" ) || has( "JEEPNEY" ) || has( "MARSHRUTKA" ) ||
+         has( "DOUBLE-DECKER" ) )
+        return PlateKindE::BUS;
+    if ( has( "TAXI" ) || has( " CAB" ) || has( "_CAB" ) || has( "TUK" ) || has( "RICKSHAW" ) ) return PlateKindE::TAXI;
+    return PlateKindE::CAR;
+}
+
+/**
+ * @brief Where a parked body's surface lies at the height of its plates.
+ * @param[in] mb  the body, facing +z
+ * @return z of its rear and of its front there
+ */
+Vector2 plateEnds( const MeshBuilder &mb )
+{
+    const std::vector<float> &v = mb.positions();
+    float                     found[2] = { 0.0f, 0.0f };
+    for ( int end = 0; end < 2; ++end )
+    {
+        const float way = end == 0 ? -1.0f : 1.0f, y = end == 0 ? 0.52f : 0.44f;
+        for ( float x : { -0.12f, 0.12f } )
+        {
+            const Ray ray{ { x, y, way * 30.0f }, { 0.0f, 0.0f, -way } };
+            float     nearest = 30.0f;
+            for ( size_t t = 0; t + 8 < v.size(); t += 9 )
+            {
+                const RayCollision hit =
+                    GetRayCollisionTriangle( ray, { v[t], v[t + 1], v[t + 2] }, { v[t + 3], v[t + 4], v[t + 5] },
+                                             { v[t + 6], v[t + 7], v[t + 8] } );
+                if ( hit.hit ) nearest = std::min( nearest, hit.distance );
+            }
+            if ( 30.0f - nearest > std::abs( found[end] ) ) found[end] = way * ( 30.0f - nearest );
+        }
+    }
+    return Vector2{ found[0], found[1] };
+}
+
 }   // namespace
 
 const CarSpec &carSpec( int index )
@@ -244,59 +294,19 @@ void Models::buildLivery( const Livery &livery )
     m_liveryWheelAt[1] = Vector3{ x, shape.m_wheelR, shape.m_wheelRear };
 }
 
-void Models::buildPlayerPlate( PlateE style, const std::string &code, const std::string &text )
+void Models::buildPlayerPlate( const std::string &country, const std::string &text )
 {
-    const std::string key = std::to_string( static_cast<int>( style ) ) + "|" + code + "|" + text;
-    if ( key == m_playerPlateOf && ( m_playerPlate.vaoId || text.empty() ) ) return;
+    const std::string key = country + "|" + text + "|" + std::to_string( dataGeneration() );
+    if ( key == m_playerPlateOf && ( m_playerPlate.vaoId || text.empty() || country.empty() ) ) return;
     if ( m_playerPlate.vaoId ) UnloadMesh( m_playerPlate );
     m_playerPlate = Mesh{};
     m_playerPlateOf = key;
-    if ( text.empty() ) return;
-    // The plate as the traffic's (+x is the viewer's left from behind), its letters in the game's own strokes.
-    const bool  small = style == PlateE::US || style == PlateE::JP;
-    const float hw = small ? 0.17f : 0.26f, hh = small ? 0.08f : 0.06f;
-    const Color face = style == PlateE::UK || style == PlateE::AMBER ? rgb( 250, 206, 30 )
-                       : style == PlateE::DARK                       ? rgb( 20, 20, 22 )
-                                                                     : rgb( 240, 240, 236 );
-    const Color ink = style == PlateE::DARK ? rgb( 240, 240, 236 )
-                      : style == PlateE::JP ? rgb( 20, 110, 60 )
-                                            : rgb( 30, 30, 34 );
-    MeshBuilder m;
-    m.box( Vector3{ 0, 0, 0 }, Vector3{ hw, hh, 0.01f }, face, Mat{ 0.1f, 0.0f } );
-    if ( style == PlateE::US )
-        m.box( Vector3{ 0, hh - 0.015f, -0.012f }, Vector3{ hw, 0.015f, 0.002f }, rgb( 180, 30, 40 ) );
-    auto write = [&]( const std::string &what, float left, float right, float height, float midY, Color col )
-    {
-        std::vector<std::pair<Vector2, Vector2>> lines;
-        const float                              width = textStrokes( what, lines );
-        if ( width <= 0.0f ) return;
-        const float scale = std::min( height, ( left - right ) / width ),
-                    x0 = ( left + right ) * 0.5f + width * scale * 0.5f;
-        const float y0 = midY - scale * 0.5f, t = std::max( 0.004f, scale * 0.13f );
-        for ( const auto &[a, b] : lines )
-        {
-            const Vector3 p = { x0 - a.x * scale, y0 + a.y * scale, -0.0125f },
-                          q = { x0 - b.x * scale, y0 + b.y * scale, -0.0125f };
-            const float   dx = q.x - p.x, dy = q.y - p.y, len = std::sqrt( dx * dx + dy * dy );
-            if ( len <= 0.0f ) continue;
-            const Vector3 n = { -dy / len * t * 0.5f, dx / len * t * 0.5f, 0.0f };
-            const Vector3 c[4] = { { p.x - n.x, p.y - n.y, p.z },
-                                   { q.x - n.x, q.y - n.y, q.z },
-                                   { q.x + n.x, q.y + n.y, q.z },
-                                   { p.x + n.x, p.y + n.y, p.z } };
-            m.quad( c[0], c[1], c[2], c[3], col );
-            m.quad( c[3], c[2], c[1], c[0], col );
-        }
-    };
-    float right = -hw + 0.02f;
-    float left = hw - 0.02f;
-    if ( style == PlateE::EU )
-    {
-        m.box( Vector3{ hw - 0.025f, 0, -0.012f }, Vector3{ 0.025f, hh, 0.002f }, rgb( 0, 51, 153 ) );
-        if ( !code.empty() ) write( code, hw - 0.006f, hw - 0.044f, 0.022f, -hh * 0.45f, rgb( 240, 240, 236 ) );
-        left = hw - 0.06f;
-    }
-    write( text, left, right, hh * 1.2f, 0.0f, ink );
+    const int index = country.empty() ? -1 : countryIndex( country.c_str() );
+    if ( text.empty() || index < 0 ) return;
+    const std::time_t now = std::time( nullptr );
+    const std::tm    *date = std::localtime( &now );
+    MeshBuilder       m;
+    buildPlate( m, playerPlate( countryInfo( country.c_str() ).m_name, text, date ? 1900 + date->tm_year : 2026 ), true );
     m_playerPlate = m.upload();
 }
 
@@ -1879,6 +1889,8 @@ void Models::buildVehicles()
         }
         m_parkedSizes[b] = { 2.0f * x, hi - lo };
     }
+    m_parkedEnds.clear();
+    for ( size_t b = 0; b < m_parkedSizes.size(); ++b ) m_parkedEnds.push_back( plateEnds( m_parkedBodies[b * 2] ) );
     for ( int kind = 0; kind < 3; ++kind )
     {
         standing[kind] = templates[kind][2];
@@ -1963,6 +1975,7 @@ void Models::buildVehicles()
             const VehicleSpec &v = specs[i];
             addVehicle( made[i * 3], v.m_length, v.m_width, v.m_fleets, v.m_where, v.m_pace, v.m_truck, &made[i * 3 + 1],
                         parksAs( v ) ? &made[i * 3 + 2] : nullptr );
+            m_traffic.back().m_plateKind = plateKindOf( v.m_name );
         }
     };
     addRegional( false );
@@ -1995,30 +2008,10 @@ void Models::buildVehicles()
     }
 
     buildCreatures();
+    for ( ParkedModel &pm : m_parked ) pm.m_ends = plateEnds( pm.m_full );
 
-    // ---- Number plates and the speed camera ------------------------------------------------------------------
+    // ---- The speed camera --------------------------------------------------------------------------------------
     {
-        const Color white = rgb( 240, 240, 236 ), ink = rgb( 30, 30, 34 ), blue = rgb( 0, 51, 153 ),
-                    yellow = rgb( 250, 206, 30 );
-        for ( int style = 0; style < static_cast<int>( m_plates.size() ); ++style )
-        {
-            MeshBuilder m;
-            const auto  s = static_cast<PlateE>( style );
-            const float hw = s == PlateE::US || s == PlateE::JP ? 0.17f : 0.26f,
-                        hh = s == PlateE::US || s == PlateE::JP ? 0.08f : 0.06f;
-            const Color face = s == PlateE::UK || s == PlateE::AMBER ? yellow
-                               : s == PlateE::DARK                   ? rgb( 20, 20, 22 )
-                                                                     : white;
-            const Color letters = s == PlateE::DARK ? white : s == PlateE::JP ? rgb( 20, 110, 60 ) : ink;
-            m.box( Vector3{ 0, 0, 0 }, Vector3{ hw, hh, 0.01f }, face, Mat{ 0.1f, 0.0f } );
-            if ( s == PlateE::EU ) m.box( Vector3{ hw - 0.025f, 0, -0.012f }, Vector3{ 0.025f, hh, 0.002f }, blue );
-            if ( s == PlateE::US )
-                m.box( Vector3{ 0, hh - 0.015f, -0.012f }, Vector3{ hw, 0.015f, 0.002f }, rgb( 180, 30, 40 ) );
-            for ( int k = 0; k < 6; ++k )
-                m.box( Vector3{ hw * 0.62f - static_cast<float>( k ) * hw * 0.25f, -0.005f, -0.013f },
-                       Vector3{ hw * 0.07f, hh * 0.5f, 0.002f }, letters );
-            m_plates[static_cast<size_t>( style )] = m.upload();
-        }
         // The camera: a grey box on a post, its lens and flash towards the traffic.
         MeshBuilder &m = m_camera;
         m.box( Vector3{ 0, 1.3f, 0 }, Vector3{ 0.07f, 1.3f, 0.07f }, rgb( 120, 122, 128 ) );
@@ -2529,6 +2522,7 @@ void Models::buildCreatures()
         {
             VehicleModel vm;
             vm.m_everyday = true;
+            if ( body == BodyE::KEICAR || body == BodyE::KEIVAN ) vm.m_plateKind = PlateKindE::KEI;
             vm.m_pace = body == BodyE::FLATBED ? 0.9f : 1.0f;
             m_traffic.push_back( vm );
         }
@@ -2543,6 +2537,8 @@ void Models::buildCreatures()
                 vm.m_pace = sig.m_pace;
                 vm.m_twoWheeler = sig.m_twoWheeler;
                 vm.m_group = sig.m_group;
+                if ( sig.m_shape >= 0 )
+                    vm.m_plateKind = plateKindOf( dataShapes()[static_cast<size_t>( sig.m_shape )].m_name );
                 m_traffic.push_back( vm );
             }
         m_signatureModel.clear();

@@ -18,6 +18,8 @@
 #include "Rng.h"
 #include "StreetBake.h"
 #include "Vehicles.h"
+#include "PlateDraw.h"
+#include "VectorFont.h"
 
 #include <algorithm>
 #include <cmath>
@@ -284,8 +286,117 @@ std::vector<Item> ornaments()
 
 }   // namespace
 
+/** @brief One plate of the plate sheet. */
+struct SheetPlate
+{
+    Plate       m_plate;          ///< what it says
+    bool        m_rear = true;    ///< which end
+    std::string m_label;          ///< what is written under it
+};
+
+/**
+ * @brief The plates of the sheet: every country's private car, then every line that is for a state, a place or a kind
+ *        of vehicle, or whose front differs.
+ * @return them
+ */
+std::vector<SheetPlate> sheetPlates()
+{
+    constexpr int           Year = 2026;
+    std::vector<SheetPlate> out;
+    for ( int i = 0; i < countryTableSize(); ++i )
+    {
+        const char *country = countryAt( i ).m_name;
+        out.push_back( { plateFor( plateContextOf( country ), PlateKindE::CAR, 7u + static_cast<uint64_t>( i ) * 101u, Year ),
+                         true, country } );
+    }
+    static const char *const kinds[] = { "", "TRUCK", "TAXI", "BUS", "KEI", "ELECTRIC", "TWO-WHEELER" };
+    for ( int s = 0; s < plateStyleCount(); ++s )
+    {
+        const PlateStyle &style = plateStyle( s );
+        PlateContext      where;
+        std::string       label, region;
+        if ( !style.m_where.m_regions.empty() )
+        {
+            const std::string &r = style.m_where.m_regions[0];
+            const size_t       colon = r.find( ':' );
+            if ( colon == std::string::npos || countryIndex( r.substr( 0, colon ).c_str() ) < 0 ) continue;
+            where = plateContextOf( countryInfo( r.substr( 0, colon ).c_str() ).m_name );
+            region = r.substr( colon + 1 );
+            label = region;
+        }
+        else if ( !style.m_where.m_countries.empty() )
+        {
+            where = plateContextOf( countryInfo( style.m_where.m_countries[0].c_str() ).m_name );
+            label = where.m_country;
+        }
+        else
+            continue;
+        where.m_region = region.empty() ? nullptr : region.c_str();
+        PlateKindE kind = PlateKindE::CAR;
+        for ( int k = 1; k < static_cast<int>( PlateKindE::COUNT ); ++k )
+            if ( style.m_kinds & ( 1u << static_cast<unsigned>( k ) ) )
+            {
+                kind = static_cast<PlateKindE>( k );
+                label += std::string( " " ) + kinds[k];
+                break;
+            }
+        const Plate p = plateOfStyle( s, where, kind, 11u + static_cast<uint64_t>( s ) * 131u, Year );
+        const bool  twoSided = ColorToInt( style.m_face ) != ColorToInt( style.m_rear );
+        if ( kind != PlateKindE::CAR || !region.empty() || twoSided ) out.push_back( { p, true, label } );
+        if ( twoSided ) out.push_back( { p, false, label + " FRONT" } );
+    }
+    return out;
+}
+
+/**
+ * @brief One page of the plate sheet: plates upright in rows before a wall, each with its country under it.
+ * @param[in] page  from 1
+ * @return the sheet
+ */
+ModelSheet plateSheet( int page )
+{
+    constexpr int   Cols = 5, Rows = 8;
+    constexpr float CellW = 0.74f, CellH = 0.33f, Floor = 1.0f;
+    ModelSheet      sheet;
+    const std::vector<SheetPlate> all = sheetPlates();
+    const float                   W = Cols * CellW, H = Rows * CellH;
+    sheet.m_mesh.quad( Vector3{ -W * 2, 0.0f, -0.06f }, Vector3{ W * 2, 0.0f, -0.06f }, Vector3{ W * 2, H + 3.0f, -0.06f },
+                       Vector3{ -W * 2, H + 3.0f, -0.06f }, Color{ 34, 40, 52, 255 }, Mat{ 0.1f, 0.0f } );
+    const size_t from = static_cast<size_t>( std::max( 1, page ) - 1 ) * Cols * Rows;
+    for ( size_t i = from; i < all.size() && i < from + Cols * Rows; ++i )
+    {
+        const int   col = static_cast<int>( i - from ) % Cols, row = static_cast<int>( i - from ) / Cols;
+        const float x = ( static_cast<float>( col ) - 0.5f * ( Cols - 1 ) ) * CellW;
+        const float y = Floor + ( static_cast<float>( Rows - 1 - row ) + 0.5f ) * CellH;
+        MeshBuilder one;
+        buildPlate( one, all[i].m_plate, all[i].m_rear, 0.3f );
+        sheet.m_mesh.append( one, Vector3{ x, y + 0.025f, 0.0f }, PI, 1.0f );
+        std::vector<std::pair<Vector2, Vector2>> lines;
+        const float width = textStrokes( all[i].m_label, lines );
+        const float cap = std::min( 0.03f, CellW * 0.95f / std::max( 0.1f, width ) ), t = cap * 0.14f;
+        const float x0 = x - width * cap * 0.5f, y0 = y - CellH * 0.5f + 0.012f;
+        for ( const auto &[a, b] : lines )
+        {
+            const Vector2 p = { x0 + a.x * cap, y0 + a.y * cap }, q = { x0 + b.x * cap, y0 + b.y * cap };
+            float         dx = q.x - p.x, dy = q.y - p.y;
+            const float   len = std::sqrt( dx * dx + dy * dy );
+            if ( len <= 0.0f ) continue;
+            const float nx = -dy / len * t * 0.5f, ny = dx / len * t * 0.5f;
+            sheet.m_mesh.quad( Vector3{ p.x - nx, p.y - ny, 0.0f }, Vector3{ q.x - nx, q.y - ny, 0.0f },
+                               Vector3{ q.x + nx, q.y + ny, 0.0f }, Vector3{ p.x + nx, p.y + ny, 0.0f },
+                               Color{ 220, 220, 220, 255 }, Mat{ 0.3f, 0.0f } );
+        }
+    }
+    sheet.m_fovY = 18.0f;
+    const float dist = H * 0.52f / std::tan( sheet.m_fovY * 0.5f * PI / 180.0f );
+    sheet.m_target = Vector3{ 0.0f, Floor + H * 0.5f, 0.0f };
+    sheet.m_eye = Vector3{ 0.0f, Floor + H * 0.5f, dist };
+    return sheet;
+}
+
 ModelSheet buildModelSheet( const std::string &name )
 {
+    if ( name.rfind( "plates", 0 ) == 0 ) return plateSheet( std::atoi( name.c_str() + 6 ) );
     std::vector<Item> items;
     const Color       reds[4] = {
         { 200, 30, 36, 255 }, { 240, 180, 30, 255 }, { 40, 110, 190, 255 }, { 225, 228, 232, 255 }
