@@ -41,6 +41,7 @@
 #include "Vehicles.h"
 #include "Train.h"
 #include "Verge.h"
+#include "Waterfront.h"
 
 #include <tuple>
 #include <map>
@@ -4987,6 +4988,104 @@ int main()
         }
         if ( !left.empty() ) std::printf( "      still blobs:%s\n", left.c_str() );
         check( left.empty(), "no animal is left as a heap of blobs" );
+    }
+    {   // The water side of the towns (data/waterfronts.txt, Waterfront.h).
+        check( frontErrors() == 0, "data/waterfronts.txt reads without errors" );
+        const bool list = std::getenv( "SUNSTREAK_TEST_WATERFRONTS" ) != nullptr;
+        bool       all = true;
+        int        towns = 0;
+        int        count[static_cast<int>( FrontE::COUNT )] = {};
+        const BiomeDef *sample[static_cast<int>( FrontE::COUNT )] = {};
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            const bool      left = d.m_terrain.m_waterLeft > 0.5f, right = d.m_terrain.m_waterRight > 0.5f;
+            if ( !d.m_country || !( left || right ) || !townPlace( d ) ) continue;
+            ++towns;
+            all = all && frontParticular( d ) > 0;
+            const int kind = static_cast<int>( frontLook( d ).m_kind );
+            ++count[kind];
+            if ( !sample[kind] ) sample[kind] = &d;
+            if ( list )
+                std::printf( "      WATER %s | %s | %s | %s%s | level %.1f | kind %d line %d\n", d.m_name ? d.m_name : "?",
+                             d.m_country, d.m_region ? d.m_region : "", left ? "L" : "", right ? "R" : "",
+                             static_cast<double>( d.m_terrain.m_seaLevel ), kind, frontParticular( d ) );
+        }
+        std::printf( "      %d towns by the water: %d promenade, %d canal, %d lagoon, %d malecon, %d riverside, %d harbour\n",
+                     towns, count[0], count[1], count[2], count[3], count[4], count[5] );
+        check( all && towns > 40, "every town by the water has a waterfront" );
+        // The land's rows end at the wall.
+        {
+            bool low = true, outward = true;
+            for ( float canal : { 0.0f, 26.0f } )
+            {
+                FrontLook look;
+                look.m_canal = canal;
+                float lateral[11], height[11];
+                for ( int k = 0; k < 11; ++k ) lateral[k] = 6.0f + 3.0f * static_cast<float>( k * k ), height[k] = 4.0f * k;
+                frontLand( look, 6.0f, -4.0f, 1.0f, lateral, height, 11 );
+                for ( int k = 0; k < 11; ++k ) low = low && height[k] <= 0.0f;
+                for ( int k = 1; k < 11; ++k ) outward = outward && lateral[k] > lateral[k - 1];
+            }
+            check( low && outward, "the land at a waterfront never rises above the pavement" );
+        }
+        // Every kind, 100 m of it on a straight level road: nothing tall within 3 m of the road, within the budgets.
+        Models models;
+        models.buildScenery();
+        bool clear = true, near6000 = true, far800 = true;
+        for ( int kind = 0; kind < static_cast<int>( FrontE::COUNT ); ++kind )
+        {
+            const BiomeDef *place = sample[kind];
+            if ( !place ) continue;
+            // Once without the trees (they may stand near the road, as lamps and posts do), once with them.
+            for ( const bool trees : { false, true } )
+            {
+                MeshBuilder           ground, near, far, people;
+                std::vector<Collider> colliders;
+                LifeOut               life;
+                life.m_things = &near;
+                life.m_people = &people;
+                life.m_cap = 5;
+                FrontLook look = frontLook( *place );
+                if ( !trees ) look.m_tree = -1;
+                for ( int j = 0; j < 20; ++j )
+                {
+                    FrontSite site;
+                    site.m_j = 100 + j;
+                    site.m_seed = 3;
+                    site.m_look = &look;
+                    site.m_water = -4.0f;
+                    site.m_edge = 0.0f;
+                    // The town's own houses on a canal's far quay.
+                    const PlaceStyles &styles = placeStyles( *place );
+                    for ( size_t r = 0; styles.m_any && r < styles.m_ofRule.size() && !site.m_houses; ++r )
+                    {
+                        const BuildingStyle *style = styles.m_front[r] ? styles.m_front[r] : styles.m_ofRule[r];
+                        if ( style && style->m_lot > 0 ) site.m_houses = style;
+                    }
+                    site.m_ctx.m_country = place->m_country;
+                    site.m_ctx.m_fleet = countryInfo( place->m_country ).m_fleet;
+                    site.m_at = [j]( float t, float away, float y )
+                    { return Vector3{ away, y, ( static_cast<float>( j ) + t ) * SegmentLength }; };
+                    buildWaterfront( site, FrontOut{ ground, near, far, colliders, models, life } );
+                }
+                for ( const MeshBuilder *m : { &ground, &near, &far, &people } )
+                {
+                    const std::vector<float> &p = m->positions();
+                    for ( size_t i = 0; !trees && i + 2 < p.size(); i += 3 )
+                        clear = clear && ( p[i] >= 3.0f || p[i + 1] <= 1.1f );
+                }
+                if ( !trees ) continue;
+                const size_t nearTris = ground.triangleCount() + near.triangleCount() + people.triangleCount(),
+                             farTris = ground.triangleCount() + far.triangleCount();
+                std::printf( "      %s: %zu triangles near (%zu of them people), %zu far, per 100 m\n", place->m_name,
+                             nearTris, people.triangleCount(), farTris );
+                near6000 = near6000 && nearTris <= 6000;
+                far800 = far800 && farTris <= 800;
+            }
+        }
+        check( clear, "nothing over 1.1 m within 3 m of the road on a waterfront" );
+        check( near6000 && far800, "a waterfront keeps its triangle budgets" );
     }
     {   // Pavements (data/pavements.txt) and side streets (SideStreet.h).
         check( pavementErrors() == 0, "data/pavements.txt reads without errors" );

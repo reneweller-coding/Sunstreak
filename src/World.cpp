@@ -12,6 +12,7 @@
 #include "Spectacle.h"
 #include "Pavement.h"
 #include "SideStreet.h"
+#include "Waterfront.h"
 #include "StreetBake.h"
 #include "Trees.h"
 #include "Streetscape.h"
@@ -77,6 +78,7 @@ constexpr Mat   GroundMat = { -1.0f, 0.0f };          ///< marks land for the sh
 /** @brief The land's rows: metres beyond the shoulder's edge, closer where the slopes bend, the last on the horizon. */
 constexpr float LandOffsets[] = { 0.0f, 6.0f, 15.0f, 28.0f, 44.0f, 64.0f, 95.0f, 150.0f, 240.0f, 420.0f, 700.0f };
 constexpr int   LandRows = static_cast<int>( std::size( LandOffsets ) );   ///< how many
+constexpr int   FrontPeople = 4;        ///< most people a chunk's waterfronts have beyond its walkers
 constexpr long  GroundPad = 8;          ///< segments beyond a chunk's ends whose ground is known (for what reaches across)
 constexpr float MaxSpread = 3.0f;       ///< the most the ground may climb under a building's walls (m); steeper, it moves or stays away
 constexpr Color Snow = { 236, 240, 246, 255 };         ///< snow on the land above the snow line
@@ -330,6 +332,19 @@ struct Plots
 };
 
 /**
+ * @brief Whether a place's buildings make a town or a city.
+ * @param[in] rule         the place
+ * @param[in] tallChance   the chances of its high-rises summed up
+ * @param[in] houseChance  and of its houses
+ * @return true for a town
+ */
+bool cityChances( const BiomeDef &rule, float tallChance, float houseChance )
+{
+    const bool townish = rule.m_lampSpacing > 0.0f || rule.m_cobbles || rule.m_lanes >= 3;
+    return tallChance >= 0.05f || ( townish && houseChance >= 0.05f );
+}
+
+/**
  * @brief Lays out a place's plots: as wide as its widest building, a city's rows some 300 m back (the skyline behind
  *        the street), a village's two or three.
  * @param[in] rule    the place
@@ -360,8 +375,7 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
                 widest = std::max( widest, models.landmarkFootprint( shape.first ) );
     }
     if ( p.m_count == 0 ) return p;
-    const bool townish = rule.m_lampSpacing > 0.0f || rule.m_cobbles || rule.m_lanes >= 3;
-    p.m_city = tallChance >= 0.05f || ( townish && houseChance >= 0.05f );
+    p.m_city = cityChances( rule, tallChance, houseChance );
     p.m_along = std::max( 8.0f, widest ) + ( p.m_city ? 4.0f : 7.0f );
     if ( p.m_city && p.m_styles->m_any )
     {   // Closed rows of houses fill a plot from end to end.
@@ -594,6 +608,18 @@ bool inVillage( uint64_t seed, long j )
     const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
                                               hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
     return at >= first && at < first + len;
+}
+
+bool townPlace( const BiomeDef &rule )
+{
+    float tallChance = 0.0f, houseChance = 0.0f;
+    for ( const PropRule &pr : rule.m_props )
+    {
+        bool tall = false;
+        if ( pr.m_perStage > 0 || pr.m_onWater || pr.m_soft || !plotted( pr.m_kind, tall ) ) continue;
+        ( tall ? tallChance : houseChance ) += pr.m_chance;
+    }
+    return cityChances( rule, tallChance, houseChance );
 }
 
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
@@ -905,6 +931,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         float m_snowLine = 1e9f;             ///< where snow lies in this season (m above the sea; very high: nowhere)
         float m_treeLine = 1e9f;             ///< where the trees end, whatever the season
         float m_pave[2] = {};                ///< a town's pavement beyond the parking lane, left and right (m; 0: none)
+        const FrontLook *m_front[2] = {};    ///< a town's waterfront at this cross-section, left and right (nullptr: none)
+        bool  m_frontSeg[2] = {};            ///< and on the whole way to the next one
         float m_snowCover = 0.0f;            ///< 0..1 the land lies under snow (where the road runs between banks of it)
         bool  m_paved[2] = {};               ///< the ground between a town's buildings is paved, left and right
     };
@@ -939,6 +967,21 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const BiomeDef &town =
                 ruling( xs, hashFloat( seed ^ ( s == 0 ? 0x1111ull : 0x2222ull ), static_cast<uint64_t>( X.m_index ) ) );
             w.m_paved[s] = pave.m_width > 0.0f && water < 0.5f && placeStyles( town ).m_any;
+            // A town's water side: a quay or a promenade with a wall upright down to the water close by (Waterfront.h).
+            // Not under a cliff, and only where the road is an ordinary street.
+            const float level = X.m_terrain.m_seaLevel + xs.m_trench;
+            const double sx = static_cast<double>( X.m_index ) * SegmentLength;
+            TrainStretch rails;
+            if ( pave.m_width > 0.0f && water > 0.93f && level > -10.5f && level < -0.6f && xs.m_gallery == 0 &&
+                 reach <= 0.0f && !peel && xs.m_runway == 0.0f && !( xs.m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK ) ) &&
+                 !track.serpentineAt( X.m_index ) && track.crossingAt( sx ).m_type == CrossingE::NONE &&
+                 !( stageTrain( track, track.stageAt( sx ), rails ) && rails.m_side == ( s == 0 ? -1.0f : 1.0f ) &&
+                    sx >= rails.m_from - RailBefore - PortalLength && sx < rails.m_to + RailAfter + PortalLength ) )
+            {
+                const FrontLook &look = frontLook( town );
+                w.m_front[s] = &look;
+                frontLand( look, X.m_edge, level, s == 0 ? -1.0f : 1.0f, w.m_lateral[s], w.m_height[s], LandRows );
+            }
         }
         w.m_snowLine = snowLine( xs, X.m_season );
         const float summer = snowLine( xs, SeasonLook{} );
@@ -947,6 +990,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         if ( bridgeBiome( xs ).m_snowWalls > 0.0f && ( X.m_season.m_winter > 0.25f || X.m_season.m_spring > 0.35f ) )
             w.m_snowCover = 1.0f;
     }
+    // A waterfront's segment has it at both ends: its pavement lies there.
+    for ( size_t r = 0; r + 1 < landRows.size(); ++r )
+        for ( int s = 0; s < 2; ++s )
+            if ( landRows[r].m_front[s] && landRows[r + 1].m_front[s] )
+            {
+                landRows[r].m_frontSeg[s] = true;
+                landRows[r].m_pave[s] = landRows[r].m_front[s]->m_width;
+            }
     auto landRow = [&]( long j ) -> const LandRow &
     {
         const long last = static_cast<long>( landRows.size() ) - 1;
@@ -1580,6 +1631,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     lifeOut.m_dogs = &lifeDogs;
     std::vector<PlayPatch> lifeGames;
     lifeOut.m_games = &lifeGames;
+    // The people of the waterfronts, with a budget of their own.
+    LifeOut frontLife;
+    frontLife.m_things = &scenery;
+    frontLife.m_people = &lifeMesh;
+    frontLife.m_cap = FrontPeople;
     for ( long j = i0; j < i0 + ChunkSegments; ++j )
     {
         const Cross   &A = landRow( j ).m_cross;
@@ -1929,7 +1985,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const Vector2 st[4] = { { paveU, 0.0f }, { paveU, paveWidth }, { paveU + SegmentLength, paveWidth },
                                         { paveU + SegmentLength, 0.0f } };
                 paveQuad( ground, slab, st, lp, look );
-                ground.quad( top( A, j, l3a ), top( B, j + 1, l3b ), foot( B, j + 1, l3b ), foot( A, j, l3a ),
+                if ( !landRow( j ).m_frontSeg[s] )
+                    ground.quad( top( A, j, l3a ), top( B, j + 1, l3b ), foot( B, j + 1, l3b ), foot( A, j, l3a ),
                              scaleColor( kerbStone, 0.85f ) );
                 continue;
             }
@@ -1956,7 +2013,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         {
             const int      s = side < 0.0f ? 0 : 1;
             const LandRow &ra = landRow( j ), &rb = landRow( j + 1 );
-            for ( int k = 0; k + 1 < LandRows; ++k )
+            // Beyond a waterfront's wall there is only water, beyond a canal the land again.
+            const int first = !ra.m_frontSeg[s] ? 0 : ra.m_front[s]->m_canal > 0.0f ? 4 : LandRows;
+            for ( int k = first; k + 1 < LandRows; ++k )
             {
                 const float la0 = ra.m_lateral[s][k], la1 = ra.m_lateral[s][k + 1];
                 const float lb0 = rb.m_lateral[s][k], lb1 = rb.m_lateral[s][k + 1];
@@ -2020,7 +2079,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                           std::max( 0.01f, row.m_height[s][k] - row.m_height[s][k + 1] ) );
                 return row.m_cross.m_edge + 14.0f;
             };
-            const float wa = shore( landRow( j ), ya ), wb = shore( landRow( j + 1 ), yb );
+            const bool  front = landRow( j ).m_frontSeg[s];
+            const float wa = front ? std::abs( landRow( j ).m_lateral[s][1] ) : shore( landRow( j ), ya ),
+                        wb = front ? std::abs( landRow( j + 1 ).m_lateral[s][1] ) : shore( landRow( j + 1 ), yb );
             // Sea, or the river or lake the place's data makes of it: no surf, silt-pale shallows, a deep that stays brown.
             const Color sea = A.m_sea.m_color;
             const float lake = A.m_fresh;
@@ -2032,7 +2093,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const Color tones[4] = { shallow, lerpColor( shallow, sea, 0.6f ), sea, deep };
             const Mat   water = { sf.m_waterGlow, A.m_sea.m_gloss };
             const Mat   waters[4] = { water, water, water, water };
-            for ( int k = 0; k < 3; ++k )
+            const float canal = front ? landRow( j ).m_front[s]->m_canal : 0.0f;
+            if ( canal > 0.0f )
+                ground.quad( at( A, side * wa, ya ), at( A, side * ( wa + canal ), ya ), at( B, side * ( wb + canal ), yb ),
+                             at( B, side * wb, yb ), sea, water );
+            for ( int k = 0; k < 3 && canal <= 0.0f; ++k )
             {
                 const float a1 = A.m_edge + 14.0f + outs[k + 1], b1 = B.m_edge + 14.0f + outs[k + 1];
                 const float a0 = k == 0 ? std::min( wa, a1 - 1.0f ) : A.m_edge + 14.0f + outs[k];
@@ -2044,7 +2109,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
             if ( A.m_flotsam > 0.0f && !tunnel )
                 drift( A, B, j, s, side * wa, side * ( wa + 14.0f ), ya, A.m_flotsam );
-            if ( w > 0.95f && !tunnel && lake < 0.5f )
+            if ( w > 0.95f && !tunnel && lake < 0.5f && !front )
             {
                 // The surf: white on the beach's edge, thinning out over the first metres of water; broken here and there.
                 const float broken = hashFloat( seed + 47 + static_cast<uint64_t>( s ), static_cast<uint64_t>( j ) );
@@ -2775,11 +2840,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float paveW = landRow( j ).m_pave[si];
                 if ( paveW > 0.0f )
                 {
-                    const float lA = side * ( A.m_edge + paveW * 0.5f ), lB = side * ( B.m_edge + paveW * 0.5f );
+                    // On a waterfront the walk keeps to the road's side of the benches and trees.
+                    const float walk = landRow( j ).m_frontSeg[si] ? std::max( 1.5f, paveW - 2.6f ) : paveW;
+                    const float lA = side * ( A.m_edge + walk * 0.5f ), lB = side * ( B.m_edge + walk * 0.5f );
                     w.m_kind = WalkwayE::PAVEMENT;
                     w.m_x0 = side * A.m_edge;
                     w.m_x1 = side * B.m_edge;
-                    w.m_width = paveW;
+                    w.m_width = walk;
                     w.m_lift0 = slabY( landRow( j ), lA ) - at( A, lA, 0.0f ).y;
                     w.m_lift1 = slabY( landRow( j + 1 ), lB ) - at( B, lB, 0.0f ).y;
                     w.m_busy = static_cast<uint8_t>( clampf( rule.m_traffic / 1.6f, 0.0f, 1.0f ) * 255.0f );
@@ -3075,6 +3142,39 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 spot.m_crossingAt = [&]( long jj ) { return pavementAt( track, models, seed, jj, side ).m_crossing; };
                 bakeStreet( spot, models, scenery, sceneryFar, c.m_colliders );
             }
+            if ( const int si = side < 0.0f ? 0 : 1; landRow( j ).m_frontSeg[si] )
+            {
+                FrontSite spot;
+                spot.m_j = j, spot.m_side = side, spot.m_seed = seed;
+                spot.m_look = landRow( j ).m_front[si];
+                spot.m_season = A.m_season;
+                const float deep = side < 0.0f ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight;
+                spot.m_water = A.m_terrain.m_seaLevel - ( 1.0f - deep ) * 20.0f + seg.m_trench;
+                spot.m_heading = A.m_heading, spot.m_edge = A.m_edge, spot.m_forward = A.m_forward;
+                spot.m_out = Vector3Scale( A.m_right, side );
+                spot.m_lamp = lampAt( j );
+                spot.m_paving = pavementLook( rule ).m_a;
+                for ( int i = 0; i < plots.m_count && !spot.m_houses && plots.m_styles->m_any; ++i )
+                {
+                    const size_t         r = plots.m_rule[static_cast<size_t>( i )];
+                    const BuildingStyle *style = plots.m_styles->m_front[r] ? plots.m_styles->m_front[r] : plots.m_styles->m_ofRule[r];
+                    if ( style && style->m_lot > 0 ) spot.m_houses = style;
+                }
+                for ( const LifePlan &p : lifePlans )
+                {
+                    if ( p.m_side != ( side < 0.0f ? -1 : 1 ) || p.m_place != LifePlaceE::TOWN ) continue;
+                    const double mid = ( static_cast<double>( p.m_anchor ) + 0.5 ) * SegmentLength;
+                    spot.m_reserved = spot.m_reserved ||
+                                      std::abs( sj + 2.5 - mid ) < lifeReach( p.m_scene->m_kind ).m_along * 0.5f + 3.0f;
+                }
+                const BiomeDef *unused = nullptr;
+                spot.m_ctx = lifeContext( j, side, unused );
+                spot.m_at = [&, side]( float t, float away, float y )
+                {
+                    return Vector3Lerp( at( A, side * ( A.m_edge + away ), y ), at( B, side * ( B.m_edge + away ), y ), t );
+                };
+                buildWaterfront( spot, FrontOut{ ground, scenery, sceneryFar, c.m_colliders, models, frontLife } );
+            }
             if ( street && pave.m_crossing )
             {
                 {
@@ -3329,6 +3429,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const bool onPlot = plotRow >= 0;
                 const bool inRow = style && onPlot && plotRow == 0 && plots.m_city;   // its front at the pavement
                 if ( pr.m_seasons && !( pr.m_seasons & seasonBit( A.m_season ) ) ) return;   // a stand out of season
+                // A waterfront has its own things; only what floats far out still comes, and not into a canal.
+                if ( const FrontLook *front = landRow( j ).m_front[side < 0.0f ? 0 : 1];
+                     front && ( !pr.m_onWater || front->m_canal > 0.0f ) )
+                    return;
                 const float h2 = inSegment >= 0.0f ? inSegment : hashFloat( key + 2, static_cast<uint64_t>( j ) );
                 if ( pr.m_perStage == 0 && !lifePlans.empty() &&
                      lifeReserved( side < 0.0f ? -1 : 1, sj + static_cast<double>( h2 * SegmentLength ), dist ) )
@@ -4119,7 +4223,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const bool common = rule.m_country && !rule.m_underwater && !tunnel && !bridge && !viaduct && !hasRunway &&
                                     !forkLand && seg.m_gallery == 0 && reachHere <= 0.0f;
                 vs.m_land = common && !wet && !railed && !street && !built && A.m_season.m_winter < 0.5f && landRow( j ).m_snowCover < 0.3f;
-                vs.m_lake = common && wet && A.m_fresh > 0.5f;
+                vs.m_lake = common && wet && A.m_fresh > 0.5f && !landRow( j ).m_front[side < 0.0f ? 0 : 1];
                 vs.m_pond = common && !wet && !street && !built && A.m_terrain.m_ponds > 0.0f;
             }
         }
@@ -4613,8 +4717,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         ua = static_cast<float>( at0 - static_cast<double>( ja ) * SegmentLength );
                     }
                 }
-                for ( long q = ja - half; q <= ja + half; ++q ) ok = ok && landRow( q ).m_pave[si] >= rc.m_depth + 0.5f;
-                off = landRow( ja ).m_pave[si] - rc.m_depth;
+                // On a waterfront the scene keeps clear of the railing.
+                const float keep = landRow( ja ).m_frontSeg[si] ? 0.6f : 0.0f;
+                for ( long q = ja - half; q <= ja + half; ++q ) ok = ok && landRow( q ).m_pave[si] >= rc.m_depth + 0.5f + keep;
+                off = landRow( ja ).m_pave[si] - rc.m_depth - keep;
             }
             const Cross &A0 = landRow( ja ).m_cross;
             if ( ok && sc.m_place == LifePlaceE::WATER )

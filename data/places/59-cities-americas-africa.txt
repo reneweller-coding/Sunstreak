@@ -1,6 +1,7 @@
 # New towns of the world tour, each with a building of its own (landmarks/59-cities-americas-africa.txt).
 
 place HAVANA | HAVANA | CUBA | GOLDEN
+    sea 1 0 -3
     land 7E9258 748850 88946A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2

@@ -287,6 +287,25 @@ bool lifeVisible( long chunk, float presence );
  */
 bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out );
 
+/** @brief What a person put there by lifePerson does. */
+enum class LifeDoingE : uint8_t
+{
+    SITS,     ///< sits as on a bench
+    STANDS,   ///< stands
+    ANGLES    ///< holds a rod out
+};
+
+/**
+ * @brief Puts one person of the country at a site's anchor (for what has no scene of its own: a waterfront).
+ * @param[in]     site   the ground under them and the country
+ * @param[in,out] out    where they go (counted against its cap)
+ * @param[in]     seed   what varies
+ * @param[in]     theta  the way they face (0 along the road, a quarter turn away from it)
+ * @param[in]     doing  what they do
+ * @return false if the cap is reached
+ */
+bool lifePerson( const LifeSite &site, LifeOut &out, uint64_t seed, float theta, LifeDoingE doing );
+
 /**
  * @brief A person selling at a roadside stand, standing behind it facing the road.
  * @param[in,out] out   where the person goes
