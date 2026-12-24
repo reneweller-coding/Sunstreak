@@ -248,3 +248,10 @@ seagulls | place:ST_JOHNS, place:BRIDGETOWN, place:NASSAU | town | dawn,day,dusk
 frogs | place:ROSEAU, place:KINGSTOWN | town,village | dusk,night | 0.30 | 0.45 | 200
 tropical_birds | place:ROSEAU, place:PORT_OF_SPAIN | town,village | dawn,day | 0.30 | 0.45 | 220
 market | place:CASTRIES, place:KINGSTON, place:NASSAU | town | day | 0.30 | 0.55 | 250
+
+# Capitals T
+church_bells | place:GUATEMALA_CITY, place:TEGUCIGALPA, place:PARAMARIBO, place:GEORGETOWN | town | dawn,day | 0.12 | 0.45 | 700
+rooster | place:PORT_AU_PRINCE, place:MANAGUA, place:BELMOPAN | town | dawn,day | 0.20 | 0.40 | 220
+tropical_birds | place:BELMOPAN, place:GEORGETOWN, place:PARAMARIBO, place:SAN_JOSE | town,village | dawn,day | 0.25 | 0.40 | 220
+frogs | place:GEORGETOWN | town | dusk,night | 0.30 | 0.45 | 200
+seagulls | place:PARAMARIBO, place:PORT_AU_PRINCE | town | dawn,day | 0.10 | 0.35 | 300

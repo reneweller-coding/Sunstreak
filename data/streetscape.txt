@@ -726,6 +726,11 @@ lamp      | place:NGERULMUD | LAMP_SOLAR | reach=1.35
 lamp      | place:PORT_MORESBY | LAMP_SOLAR | reach=1.35
 lamp      | place:VICTORIA | LAMP_BRITISH | reach=0
 lamp      | place:PORT_LOUIS | LAMP_EAST_TWIN | reach=2.8
+# Capitals T
+lamp      | place:BELMOPAN | PLAIN
+lamp      | place:CARACAS | LAMP_COBRA_WOOD
+lamp      | place:GEORGETOWN | LAMP_CANDELABRA | reach=0
+lamp      | place:PARAMARIBO, place:TEGUCIGALPA | LAMP_WALL_LANTERN | reach=0.6
 wires     | place:APIA | loose
 wires     | place:SUVA | tidy
 wires     | place:HONIARA | tangle
@@ -736,6 +741,10 @@ wires     | place:NGERULMUD | none
 wires     | place:PORT_MORESBY | tidy
 wires     | place:VICTORIA | loose
 wires     | place:PORT_LOUIS | tangle
+# Capitals T
+wires     | place:SAN_SALVADOR, place:SAN_JOSE, place:TEGUCIGALPA, place:PORT_AU_PRINCE | tangle
+wires     | place:BELMOPAN, place:CARACAS, place:PARAMARIBO | tidy
+wires     | place:MANAGUA, place:GEORGETOWN | loose
 tree      | place:APIA | PALM*3 BANYAN
 tree      | place:SUVA | BANYAN PALM
 tree      | place:HONIARA | FLAMETREE PALM*2
@@ -756,6 +765,16 @@ furniture | place:NGERULMUD | PLANTER_FLOWERS BOLLARDS_STONE
 furniture | place:PORT_MORESBY | BIN_MESH BUS_STOP_POLE BOLLARDS_STEEL ELECTRIC_CABINET
 furniture | place:VICTORIA | PILLAR_BOX BENCH_WOOD PLANTER_FLOWERS BIN_GREEN_HOOP
 furniture | place:PORT_LOUIS | BENCH_IRON BIN_IRON PARKED_SCOOTERS BOLLARDS_IRON BUS_STOP_POLE
+# Capitals T
+furniture | place:PORT_AU_PRINCE | PARKED_SCOOTERS*2 ELECTRIC_CABINET
+furniture | place:BELMOPAN | PLANTER_FLOWERS*3 BENCH_WOOD
+furniture | place:GUATEMALA_CITY | BOLLARDS_STEEL PLANTER_FLOWERS BENCH_STONE
+furniture | place:SAN_SALVADOR | PLANTER_FLOWERS BENCH_WOOD BINS_SORTED
+furniture | place:TEGUCIGALPA | PLANTER_FLOWERS*2 BENCH_STONE
+furniture | place:MANAGUA | MGA_LIGHT_TREE*3 BENCH_WOOD
+furniture | place:SAN_JOSE | PLANTER_FLOWERS*2 BENCH_WOOD BINS_SORTED
+furniture | place:CARACAS | BOLLARDS_STEEL BINS_SORTED BUS_SHELTER_GLASS PLANTER_FLOWERS
+furniture | place:GEORGETOWN, place:PARAMARIBO | BENCH_WOOD*2 PLANTER_FLOWERS
 
 # Capitals K
 tree      | place:NANJING | PLANE
@@ -899,3 +918,14 @@ furniture | place:ST_GEORGES | BOLLARDS_IRON BIN_IRON BENCH_WOOD
 furniture | place:PORT_OF_SPAIN | BENCH_WOOD BENCH_IRON BIN_GREEN_HOOP BUS_STOP_POLE
 furniture | place:KINGSTON | BUS_STOP_POLE BIN_MESH ELECTRIC_CABINET PARKED_SCOOTERS
 furniture | place:NASSAU | PLANTER_FLOWERS BENCH_WOOD PILLAR_BOX BOLLARDS_STONE
+
+# Capitals T
+tree      | place:PORT_AU_PRINCE | FLAMETREE PALM
+tree      | place:BELMOPAN | PALM*2 BANYAN FLAMETREE
+tree      | place:GUATEMALA_CITY | JACARANDA*2 PALM
+tree      | place:SAN_SALVADOR | FLAMETREE PALM*2
+tree      | place:TEGUCIGALPA | CYPRESS JACARANDA
+tree      | place:MANAGUA | FLAMETREE*2 PALM NEEM
+tree      | place:SAN_JOSE | JACARANDA FLAMETREE PALM
+tree      | place:CARACAS | PALM*2 FLAMETREE
+tree      | place:GEORGETOWN, place:PARAMARIBO | PALM*3 FLAMETREE

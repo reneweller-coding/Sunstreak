@@ -269,3 +269,7 @@ place:DURBAN         | promenade | rail=painted paint=F0F0EC tree=palm wall=D8C4
 place:ST_JOHNS | harbour | rail=painted paint=F4F2EA tree=none boats=PANGA_BOAT,CANAL_SLOOP
 place:BRIDGETOWN | harbour | rail=balustrade tree=palm boats=CANAL_SLOOP,FISHING_GOZZO
 place:NASSAU | harbour | rail=painted paint=F0A0A8 tree=palm boats=CANAL_SLOOP,PANGA_BOAT
+
+# Capitals T
+place:MANAGUA    | malecon | rail=painted paint=F0F0E8 tree=palm boats=PANGA_BOAT
+place:GEORGETOWN | canal   | wall=8A6A58 coping=E8E4D8 canal=20 tree=palm boats=GIANT_WATER_LILIES
