@@ -7,6 +7,7 @@
 
 #include "MathUtil.h"
 #include "Track.h"
+#include "Trees.h"
 
 #include <raymath.h>
 
@@ -24,15 +25,14 @@ constexpr long TreeStep = 4;        ///< segments between two street trees (20 m
 constexpr long FurnitureStep = 3;   ///< segments between two groups of furniture (15 m)
 
 /**
- * @brief A tree's crown part: a lumpy ball with smooth normals, darker below.
+ * @brief A tree's crown part seen from afar: a lumpy ball of twenty faces with smooth normals, darker below.
  * @param[in,out] m       the tree
  * @param[in]     centre  its middle
  * @param[in]     radius  its radii
  * @param[in]     shade   level of the key colour
  * @param[in]     seed    its lumps
- * @param[in]     fine    80 triangles, else 20
  */
-void crownBlob( MeshBuilder &m, Vector3 centre, Vector3 radius, float shade, unsigned seed, bool fine )
+void crownBlob( MeshBuilder &m, Vector3 centre, Vector3 radius, float shade, unsigned seed )
 {
     const float   t = 1.6180339887f;
     const Vector3 v[12] = { { -1, t, 0 }, { 1, t, 0 },  { -1, -t, 0 }, { 1, -t, 0 }, { 0, -1, t },  { 0, 1, t },
@@ -58,21 +58,7 @@ void crownBlob( MeshBuilder &m, Vector3 centre, Vector3 radius, float shade, uns
         const Vector3 pa = corner( a, ca ), pb = corner( b, cb ), pc = corner( c, cc );
         m.tri3( pa, pb, pc, ca, cb, cc );
     };
-    for ( const auto &tri : f )
-    {
-        const Vector3 a = Vector3Normalize( v[tri[0]] ), b = Vector3Normalize( v[tri[1]] ), c = Vector3Normalize( v[tri[2]] );
-        if ( !fine )
-        {
-            face( a, b, c );
-            continue;
-        }
-        const Vector3 ab = Vector3Normalize( Vector3Add( a, b ) ), bc = Vector3Normalize( Vector3Add( b, c ) ),
-                      ca = Vector3Normalize( Vector3Add( c, a ) );
-        face( a, ab, ca );
-        face( ab, b, bc );
-        face( ca, bc, c );
-        face( ab, bc, ca );
-    }
+    for ( const auto &tri : f ) face( v[tri[0]], v[tri[1]], v[tri[2]] );
 }
 
 /** @brief A crown part of a species. */
@@ -84,13 +70,12 @@ struct Puff
 };
 
 /**
- * @brief Builds one street tree.
+ * @brief Builds the far copy of one street tree (the close one is roundStreetTree()'s).
  * @param[in] species  which
  * @param[in] variant  0 to 2: its own lumps, a little bigger or smaller
- * @param[in] far      the light copy
  * @return its mesh
  */
-MeshBuilder buildTree( TreeE species, int variant, bool far )
+MeshBuilder buildTree( TreeE species, int variant )
 {
     MeshBuilder       m;
     const float       s = 0.9f + 0.1f * static_cast<float>( variant );
@@ -108,8 +93,8 @@ MeshBuilder buildTree( TreeE species, int variant, bool far )
         break;
     case TreeE::LINDEN:
         trunk = 2.9f;
-        puffs = { { { 0, 4.9f, 0 }, { 2.1f, 2.3f, 2.1f }, 0.92f },
-                  { { 0.2f, 6.5f, 0.2f }, { 1.4f, 1.5f, 1.4f }, 1.0f },
+        puffs = { { { 0, 5.4f, 0 }, { 1.7f, 2.6f, 1.7f }, 0.92f },
+                  { { 0.1f, 7.4f, 0.1f }, { 1.1f, 1.6f, 1.1f }, 1.0f },
                   { { -0.3f, 3.9f, -0.5f }, { 1.6f, 1.2f, 1.6f }, 0.8f } };
         break;
     case TreeE::CHERRY:
@@ -143,8 +128,8 @@ MeshBuilder buildTree( TreeE species, int variant, bool far )
     case TreeE::JACARANDA:
         bark = { 110, 92, 76, 255 };
         trunk = 3.6f;
-        puffs = { { { 0, 5.7f, 0 }, { 2.6f, 1.4f, 2.6f }, 0.94f },
-                  { { 0.5f, 6.5f, 1.1f }, { 1.7f, 1.0f, 1.7f }, 1.0f },
+        puffs = { { { -1.0f, 6.0f, -0.5f }, { 1.5f, 1.7f, 1.5f }, 0.94f },
+                  { { 1.0f, 6.6f, 0.7f }, { 1.5f, 1.8f, 1.5f }, 1.0f },
                   { { -0.6f, 5.1f, -1.4f }, { 1.6f, 1.0f, 1.6f }, 0.84f } };
         break;
     case TreeE::CITRUS:
@@ -159,47 +144,39 @@ MeshBuilder buildTree( TreeE species, int variant, bool far )
                   { { 0, 4.3f, 0 }, { 0.65f, 1.9f, 0.65f }, 0.9f },
                   { { 0, 6.1f, 0 }, { 0.4f, 1.4f, 0.4f }, 1.0f } };
         break;
+    case TreeE::FLAMETREE:
+        trunk = 3.2f, girth = 0.24f;
+        puffs = { { { 0, 4.9f, 0 }, { 3.0f, 0.85f, 3.0f }, 0.9f },
+                  { { 0.3f, 5.6f, 0.2f }, { 2.0f, 0.7f, 2.0f }, 1.0f } };
+        break;
+    case TreeE::POPLAR:
+        trunk = 2.4f;
+        puffs = { { { 0, 4.8f, 0 }, { 1.0f, 2.8f, 1.0f }, 0.86f },
+                  { { 0, 7.8f, 0 }, { 0.75f, 2.6f, 0.75f }, 1.0f } };
+        break;
+    case TreeE::WILLOW:
+        bark = { 112, 98, 72, 255 };
+        trunk = 3.0f, girth = 0.24f;
+        puffs = { { { 0, 5.5f, 0 }, { 2.4f, 1.6f, 2.4f }, 1.0f },
+                  { { 0, 3.9f, 0 }, { 2.3f, 1.4f, 2.3f }, 0.86f } };
+        break;
     default:   // MAPLE
         trunk = 2.8f;
-        puffs = { { { 0, 4.6f, 0 }, { 2.3f, 1.8f, 2.3f }, 0.92f },
+        puffs = { { { 0, 4.9f, 0 }, { 2.4f, 2.2f, 2.4f }, 0.92f },
                   { { 0.3f, 5.9f, 0.5f }, { 1.5f, 1.3f, 1.5f }, 1.0f },
                   { { -0.4f, 4.0f, -1.0f }, { 1.5f, 1.1f, 1.5f }, 0.82f } };
         break;
     }
-    m.tube( Vector3{ 0, 0, 0 }, Vector3{ 0, trunk * s, 0 }, girth, far ? 3 : 6, bark );
-    if ( !far )
-    {
-        for ( const Puff &p : puffs )   // a limb into every part of the crown
-            if ( species != TreeE::CYPRESS )
-                m.tube( Vector3{ 0, ( trunk - 0.5f ) * s, 0 },
-                        Vector3{ p.m_at.x * 0.7f * s, p.m_at.y * s, p.m_at.z * 0.7f * s }, girth * 0.4f, 3, bark );
-        if ( species == TreeE::BANYAN )   // aerial roots
-            for ( float a : { 0.4f, 2.0f, 3.6f, 5.1f } )
-                m.tube( Vector3{ std::cos( a ) * 0.85f, 0, std::sin( a ) * 0.85f },
-                        Vector3{ std::cos( a ) * 0.55f, 4.4f * s, std::sin( a ) * 0.55f }, 0.055f, 3,
-                        Color{ 150, 128, 102, 255 } );
-    }
+    m.tube( Vector3{ 0, 0, 0 }, Vector3{ 0, trunk * s, 0 }, girth, 3, bark );
     const size_t first = m.vertexCount();
-    for ( size_t i = 0; i < puffs.size() && i < ( far ? size_t{ 2 } : puffs.size() ); ++i )
+    for ( size_t i = 0; i < puffs.size() && i < 2; ++i )
     {
         const Puff &p = puffs[i];
-        const float grow = far ? 1.15f : 1.0f;
-        crownBlob( m, Vector3Scale( p.m_at, s ), Vector3Scale( p.m_radius, s * grow ), p.m_shade,
-                   static_cast<unsigned>( 3000 + static_cast<int>( species ) * 30 + variant * 7 + static_cast<int>( i ) ),
-                   !far );
+        crownBlob( m, Vector3Scale( p.m_at, s ), Vector3Scale( p.m_radius, s * 1.15f ), p.m_shade,
+                   static_cast<unsigned>( 3000 + static_cast<int>( species ) * 30 + variant * 7 + static_cast<int>( i ) ) );
     }
     m.smoothNormals( first, 180.0f );
     m.swayFrom( first, 2.5f, 8.0f, 0.1f );
-    if ( species == TreeE::CITRUS && !far )
-        for ( int k = 0; k < 9; ++k )
-        {
-            const float a = 2.4f * static_cast<float>( k ), y = 2.3f + 0.16f * static_cast<float>( k );
-            const float r = 1.18f - 0.07f * static_cast<float>( k );
-            const Vector3 c = { std::cos( a ) * r * s, y * s, std::sin( a ) * r * s };
-            // A small diamond of an orange.
-            m.tri( Vector3{ c.x - 0.09f, c.y, c.z }, Vector3{ c.x, c.y + 0.09f, c.z }, Vector3{ c.x + 0.09f, c.y, c.z }, keyB() );
-            m.tri( Vector3{ c.x, c.y, c.z - 0.09f }, Vector3{ c.x, c.y - 0.09f, c.z }, Vector3{ c.x, c.y, c.z + 0.09f }, keyB() );
-        }
     return m;
 }
 
@@ -213,9 +190,10 @@ MeshBuilder buildTree( TreeE species, int variant, bool far )
 Color leafColour( TreeE species, SeasonLook &look, uint64_t hash )
 {
     static const Color greens[static_cast<size_t>( TreeE::COUNT )] = {
-        { 92, 142, 62, 255 },  { 78, 136, 54, 255 }, { 84, 140, 66, 255 },  { 120, 160, 58, 255 },
+        { 124, 148, 72, 255 }, { 62, 120, 50, 255 }, { 84, 140, 66, 255 },  { 120, 160, 58, 255 },
         { 70, 130, 60, 255 },  { 54, 116, 50, 255 }, { 98, 150, 58, 255 },  { 84, 134, 70, 255 },
-        { 52, 112, 48, 255 },  { 42, 80, 48, 255 },  { 90, 140, 52, 255 }
+        { 52, 112, 48, 255 },  { 42, 80, 48, 255 },  { 98, 156, 44, 255 },  { 86, 132, 52, 255 },
+        { 86, 134, 60, 255 },  { 154, 178, 80, 255 }
     };
     Color c = greens[static_cast<size_t>( species )];
     const bool spring = look.m_spring > 0.3f, autumn = look.m_autumn > 0.3f;
@@ -227,6 +205,8 @@ Color leafColour( TreeE species, SeasonLook &look, uint64_t hash )
         c = { 238, 196, 36, 255 }, look.m_autumn = 0.0f;
     else if ( species == TreeE::MAPLE && autumn )
         c = { 196, 66, 36, 255 }, look.m_autumn = 0.0f;
+    else if ( species == TreeE::FLAMETREE && !autumn && look.m_bare < 0.3f )
+        c = { 214, 78, 38, 255 }, look.m_autumn = 0.0f;
     // Only the cherry and the jacaranda of spring blossom; the rest just turns fresh green.
     look.m_spring = 0.0f;
     if ( species == TreeE::CYPRESS || species == TreeE::CITRUS || species == TreeE::NEEM || species == TreeE::BANYAN )
@@ -394,12 +374,13 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
     near.quad( site.m_ground( t - 0.11f, l - 0.55f, 0.025f ), site.m_ground( t - 0.11f, l + 0.55f, 0.025f ),
                site.m_ground( t + 0.11f, l + 0.55f, 0.025f ), site.m_ground( t + 0.11f, l - 0.55f, 0.025f ),
                Color{ 84, 66, 50, 255 } );
-    SeasonLook look = site.m_season;
+    SeasonLook   look = site.m_season;
+    const size_t first = near.vertexCount();
     if ( species == TreeE::PALM )
     {
         look.m_autumn = look.m_bare = look.m_spring = 0.0f;
         const uint64_t v = h >> 40;
-        near.append( models.prop( PropKindE::PALM, v ), foot, yaw, 0.85f, bright, models.keys( PropKindE::PALM ), &look );
+        near.append( models.propRound( PropKindE::PALM, v ), foot, yaw, 0.85f, bright, models.keys( PropKindE::PALM ), &look );
         far.append( models.propFar( PropKindE::PALM, v ), foot, yaw, 0.85f, bright, models.keys( PropKindE::PALM ), &look );
     }
     else
@@ -410,6 +391,7 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
         near.append( streetTree( species, variant, false ), foot, yaw, 1.0f, bright, keys, &look, pick );
         far.append( streetTree( species, variant, true ), foot, yaw, 1.0f, bright, keys, &look, pick );
     }
+    if ( site.m_festive && site.m_festival ) site.m_festive->tree( *site.m_festival, near, first, foot );
     colliders.push_back( { ( static_cast<double>( j ) + t ) * SegmentLength, l, 0.25f, true } );
 }
 
@@ -478,8 +460,14 @@ const MeshBuilder &streetTree( TreeE species, int variant, bool far )
         std::array<MeshBuilder, Species * 6> out;
         for ( size_t s = 0; s < Species; ++s )
             for ( int v = 0; v < 3; ++v )
-                for ( int f = 0; f < 2; ++f )
-                    out[s * 6 + static_cast<size_t>( v * 2 + f )] = buildTree( static_cast<TreeE>( s ), v, f != 0 );
+            {
+                MeshBuilder &near = out[s * 6 + static_cast<size_t>( v * 2 )], &far = out[s * 6 + static_cast<size_t>( v * 2 + 1 )];
+                near = roundStreetTree( static_cast<TreeE>( s ), v );
+                far = buildTree( static_cast<TreeE>( s ), v );
+                near.snowsOver();
+                far.snowsOver();
+                far.likenTo( near );
+            }
         return out;
     }();
     return trees[static_cast<size_t>( species ) * 6 + static_cast<size_t>( std::clamp( variant, 0, 2 ) * 2 + far )];

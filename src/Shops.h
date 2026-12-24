@@ -72,6 +72,17 @@ ShopChoice shopChoice( const ShopFront &shop );
  */
 int shopErrors();
 
+struct Letters;
+
+/**
+ * @brief A word of the shop signs of a place, for a wall to carry (EndWall.h).
+ * @param[in] place    the place
+ * @param[in] seed     which word
+ * @param[in] maxTris  the most triangles its letters may have
+ * @return the letters, or nullptr if the place has no look or no word is small enough
+ */
+const Letters *shopWord( const BiomeDef &place, uint64_t seed, size_t maxTris );
+
 /**
  * @brief The words of data/shops.txt.
  * @return their number

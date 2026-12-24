@@ -15,6 +15,7 @@
 #include "Models.h"
 #include "People.h"
 #include "Rng.h"
+#include "StreetBake.h"
 #include "Vehicles.h"
 
 #include <algorithm>
@@ -566,6 +567,48 @@ ModelSheet buildModelSheet( const std::string &name )
                                0.45f } );
         }
         return layout( items, 7, 1.0f, 1.6f );
+    }
+    if ( name.rfind( "trees", 0 ) == 0 )
+    {   // trees1: every street tree close by and as seen from afar; trees2: the trees and bushes of the countryside close by
+        // (tall ones shrunk to their place); trees3: the same as seen from afar. All in summer.
+        const int sheet = std::atoi( name.c_str() + 5 );
+        if ( sheet <= 1 )
+        {
+            for ( int far = 0; far < 2; ++far )
+                for ( int s = 0; s < static_cast<int>( TreeE::COUNT ); ++s )
+                {
+                    if ( static_cast<TreeE>( s ) == TreeE::PALM ) continue;
+                    items.push_back( { [s, far]( MeshBuilder &mb )
+                                       {
+                                           const Color keys[3] = { { 84, 138, 56, 255 }, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
+                                           mb.append( streetTree( static_cast<TreeE>( s ), 1, far != 0 ), Vector3{ 0, 0, 0 }, 0.0f,
+                                                      1.0f, 1.0f, keys );
+                                       },
+                                       0.6f } );
+                }
+            return layout( items, 5, 7.0f, 9.0f );
+        }
+        static Models models;
+        models.buildPropModels();
+        static const PropKindE kinds[] = {
+            PropKindE::OAK,        PropKindE::BROADLEAF,     PropKindE::AUTUMN_TREE, PropKindE::BIRCH,     PropKindE::CHERRY,
+            PropKindE::POPLAR,     PropKindE::EUCALYPTUS,    PropKindE::ACACIA,      PropKindE::OLIVE,     PropKindE::UMBRELLA_PINE,
+            PropKindE::JUNGLE_TREE, PropKindE::MOSS_TREE,    PropKindE::MANGROVE,    PropKindE::DRAGON_TREE, PropKindE::CEDAR,
+            PropKindE::PINE,       PropKindE::SNOW_PINE,     PropKindE::SPRUCE,      PropKindE::REDWOOD,   PropKindE::CYPRESS,
+            PropKindE::LIGHT_TREE, PropKindE::PALM,          PropKindE::DATE_PALM,   PropKindE::WAX_PALM,  PropKindE::TREE_FERN,
+            PropKindE::BANANA,     PropKindE::BUSH,          PropKindE::SHRUB,       PropKindE::FLOWER_BUSH, PropKindE::HEDGE
+        };
+        for ( PropKindE kind : kinds )
+            items.push_back( { [kind, sheet]( MeshBuilder &mb )
+                               {
+                                   const MeshBuilder &one = sheet == 2 ? models.propRound( kind, 0 ) : models.propFar( kind, 0 );
+                                   Vector3            lo{}, hi{};
+                                   if ( !one.bounds( lo, hi ) ) return;
+                                   const float k = std::min( { 1.6f, 6.0f / std::max( hi.x - lo.x, hi.z - lo.z ), 8.5f / hi.y } );
+                                   mb.append( one, Vector3{ 0, 0, 0 }, 0.0f, k, 1.0f, models.keys( kind ) );
+                               },
+                               0.5f } );
+        return layout( items, 8, 6.6f, 9.0f );
     }
     if ( name.rfind( "towns", 0 ) == 0 )
     {   // towns1, towns2 ...: the buildings of data/architecture.txt in its order, ten a sheet, in their own colours.

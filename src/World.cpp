@@ -7,12 +7,18 @@
 
 #include "Architecture.h"
 #include "ScriptNames.h"
+#include "Homes.h"
 #include "Shops.h"
 #include "Spectacle.h"
+#include "Pavement.h"
+#include "SideStreet.h"
+#include "EndWall.h"
 #include "StreetBake.h"
+#include "Trees.h"
 #include "Streetscape.h"
 
 #include "Festival.h"
+#include "Festive.h"
 #include "Data.h"
 #include "Everyday.h"
 #include "Life.h"
@@ -30,6 +36,9 @@
 #include <cstring>
 #include <iterator>
 #include <mutex>
+#include <optional>
+#include <array>
+#include <cstdint>
 #include <unordered_map>
 
 namespace sunstreak
@@ -356,8 +365,7 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
                 widest = std::max( widest, models.landmarkFootprint( shape.first ) );
     }
     if ( p.m_count == 0 ) return p;
-    const bool townish = rule.m_lampSpacing > 0.0f || rule.m_cobbles || rule.m_lanes >= 3;
-    p.m_city = tallChance >= 0.05f || ( townish && houseChance >= 0.05f );
+    p.m_city = builtUp( rule );
     p.m_along = std::max( 8.0f, widest ) + ( p.m_city ? 4.0f : 7.0f );
     if ( p.m_city && p.m_styles->m_any )
     {   // Closed rows of houses fill a plot from end to end.
@@ -371,23 +379,6 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
         p.m_city ? std::max( farthest, tallChance >= 0.05f ? 320.0f : 160.0f ) : nearest + 3.0f * p.m_across;
     p.m_rows = std::clamp( static_cast<int>( ( deepest - nearest ) / p.m_across ), 2, p.m_city ? 10 : 3 );
     return p;
-}
-
-/**
- * @brief Whether a segment lies in a village: one stretch of 250 to 550 m in roughly every other 800 m of the country.
- * @param[in] seed  the track's seed
- * @param[in] j     the segment
- * @return true in a village
- */
-bool inVillage( uint64_t seed, long j )
-{
-    const long     block = 160, b = j / block, at = j % block;
-    const uint64_t key = seed ^ 0x5157A6Eull;
-    if ( hashFloat( key, static_cast<uint64_t>( b ) ) >= 0.45f ) return false;
-    const long len = 50 + static_cast<long>( 60.0f * hashFloat( key + 1, static_cast<uint64_t>( b ) ) );
-    const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
-                                              hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
-    return at >= first && at < first + len;
 }
 
 /**
@@ -598,6 +589,30 @@ SellerSpot sellerSpotOf( const std::string &name, const MeshBuilder &shape )
 
 }   // namespace
 
+bool builtUp( const BiomeDef &place )
+{
+    float tallChance = 0.0f, houseChance = 0.0f;
+    for ( const PropRule &pr : place.m_props )
+    {
+        bool tall = false;
+        if ( pr.m_perStage > 0 || pr.m_onWater || pr.m_soft || !plotted( pr.m_kind, tall ) ) continue;
+        ( tall ? tallChance : houseChance ) += pr.m_chance;
+    }
+    return tallChance >= 0.05f ||
+           ( ( place.m_lampSpacing > 0.0f || place.m_cobbles || place.m_lanes >= 3 ) && houseChance >= 0.05f );
+}
+
+bool inVillage( uint64_t seed, long j )
+{
+    const long     block = 160, b = j / block, at = j % block;
+    const uint64_t key = seed ^ 0x5157A6Eull;
+    if ( hashFloat( key, static_cast<uint64_t>( b ) ) >= 0.45f ) return false;
+    const long len = 50 + static_cast<long>( 60.0f * hashFloat( key + 1, static_cast<uint64_t>( b ) ) );
+    const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
+                                              hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
+    return at >= first && at < first + len;
+}
+
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
 {
     const float    a = std::max( 0.0f, std::abs( lateral ) - edge );
@@ -656,6 +671,48 @@ long landmarkSpot( uint64_t seed, size_t rule, int k, long stage, long segments,
     return 60 + static_cast<long>( h % static_cast<uint64_t>( std::max( 1L, segments - 120 ) ) );
 }
 
+namespace
+{
+
+/**
+ * @brief The seven meshes of a chunk, in the order their data is copied.
+ * @param[in] c  the chunk
+ * @return the meshes
+ */
+std::array<Mesh *, 7> meshesOf( Chunk &c )
+{
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
+}
+
+/**
+ * @brief Their triangles, in the same order.
+ * @param[in] c  the baked chunk
+ * @return the builders
+ */
+std::array<const MeshBuilder *, 7> buildersOf( const BakedChunk &c )
+{
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
+}
+
+/**
+ * @brief Frees a chunk's meshes.
+ * @param[in,out] c  the chunk
+ */
+void unload( Chunk &c )
+{
+    for ( Mesh *m : meshesOf( c ) ) UnloadMesh( *m );
+}
+
+}   // namespace
+
+void boundChunk( BakedChunk &c )
+{
+    c.m_bounds = Bounds{};
+    for ( const MeshBuilder *m :
+          { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life } )
+        c.m_bounds.add( m->bounds() );
+}
+
 World::~World()
 {
     {
@@ -679,16 +736,9 @@ void World::clear()
         m_requested = -1;
     }
     m_ready.clear();
-    for ( Chunk &c : m_chunks )
-    {
-        UnloadMesh( c.m_ground );
-        UnloadMesh( c.m_props );
-        UnloadMesh( c.m_scenery );
-        UnloadMesh( c.m_sceneryFar );
-        UnloadMesh( c.m_glass );
-        UnloadMesh( c.m_decals );
-        UnloadMesh( c.m_life );
-    }
+    if ( m_pending ) unload( m_pending->m_chunk );
+    m_pending.reset();
+    for ( Chunk &c : m_chunks ) unload( c );
     m_chunks.clear();
 }
 
@@ -709,6 +759,7 @@ void World::work()
 
         const auto t0 = std::chrono::steady_clock::now();
         buildChunk( track, baked );
+        boundChunk( baked );
         baked.m_ms = std::chrono::duration<float, std::milli>( std::chrono::steady_clock::now() - t0 ).count();
         track.discardBefore( static_cast<double>( baked.m_index ) * ChunkLength - 2500.0 );
 
@@ -719,18 +770,38 @@ void World::work()
     }
 }
 
-void World::upload( BakedChunk &baked )
+void World::startUpload( BakedChunk &&baked )
 {
-    Chunk c;
-    c.m_index = baked.m_index;
-    c.m_origin = baked.m_origin;
-    c.m_ground = baked.m_ground.upload();
-    c.m_props = baked.m_props.upload();
-    c.m_scenery = baked.m_scenery.upload();
-    c.m_sceneryFar = baked.m_sceneryFar.upload();
-    c.m_glass = baked.m_glass.upload();
-    c.m_decals = baked.m_decals.upload();
-    c.m_life = baked.m_life.upload();
+    m_pending = std::make_unique<Pending>();
+    Pending &p = *m_pending;
+    p.m_baked = std::move( baked );
+    p.m_chunk.m_index = p.m_baked.m_index;
+    p.m_chunk.m_origin = p.m_baked.m_origin;
+    p.m_chunk.m_bounds = p.m_baked.m_bounds;
+    const auto meshes = meshesOf( p.m_chunk );
+    const auto builders = buildersOf( p.m_baked );
+    for ( size_t i = 0; i < meshes.size(); ++i )
+    {
+        *meshes[i] = builders[i]->reserve();
+        for ( size_t k = 0; k < MeshBuilder::Streams; ++k ) p.m_sizes.push_back( builders[i]->streamBytes( k ) );
+    }
+}
+
+bool World::finishUpload( size_t &budget )
+{
+    Pending   &p = *m_pending;
+    const auto meshes = meshesOf( p.m_chunk );
+    const auto builders = buildersOf( p.m_baked );
+    const bool whole = p.m_cursor.advance( p.m_sizes, budget,
+                                           [&]( size_t stream, size_t offset, size_t bytes )
+                                           {
+                                               const size_t i = stream / MeshBuilder::Streams;
+                                               builders[i]->fill( *meshes[i], stream % MeshBuilder::Streams, offset, bytes );
+                                               budget -= bytes;
+                                           } );
+    if ( !whole ) return false;
+    BakedChunk &baked = p.m_baked;
+    Chunk      &c = p.m_chunk;
     c.m_chimneys = std::move( baked.m_chimneys );
     c.m_movers = std::move( baked.m_movers );
     c.m_colliders = std::move( baked.m_colliders );
@@ -742,6 +813,8 @@ void World::upload( BakedChunk &baked )
     m_buildMaxMs = std::max( m_buildMaxMs, baked.m_ms );
     m_buildTotalMs += baked.m_ms;
     ++m_buildCount;
+    m_pending.reset();
+    return true;
 }
 
 double World::keptBehind( const Track &track, double s )
@@ -761,14 +834,14 @@ void World::update( Track &track, double s, int maxBuilds )
     const long lastWanted = static_cast<long>( std::floor( ( s + ViewDistance ) / ChunkLength ) );
     while ( !m_chunks.empty() && m_chunks.front().m_index < firstWanted )
     {
-        UnloadMesh( m_chunks.front().m_ground );
-        UnloadMesh( m_chunks.front().m_props );
-        UnloadMesh( m_chunks.front().m_scenery );
-        UnloadMesh( m_chunks.front().m_sceneryFar );
-        UnloadMesh( m_chunks.front().m_glass );
-        UnloadMesh( m_chunks.front().m_decals );
-        UnloadMesh( m_chunks.front().m_life );
+        unload( m_chunks.front() );
         m_chunks.pop_front();
+    }
+    // A chunk on its way that the car has left behind is dropped, too.
+    if ( m_pending && m_pending->m_chunk.m_index < firstWanted )
+    {
+        unload( m_pending->m_chunk );
+        m_pending.reset();
     }
     long next = m_chunks.empty() ? firstWanted : m_chunks.back().m_index + 1;
     // A chunk the car is about to reach is baked here if the worker has not delivered it (never in practice).
@@ -778,8 +851,11 @@ void World::update( Track &track, double s, int maxBuilds )
         baked.m_index = index;
         const auto b0 = std::chrono::steady_clock::now();
         buildChunk( track, baked );
+        boundChunk( baked );
         baked.m_ms = std::chrono::duration<float, std::milli>( std::chrono::steady_clock::now() - b0 ).count();
-        upload( baked );
+        startUpload( std::move( baked ) );
+        size_t all = SIZE_MAX;
+        finishUpload( all );
     };
 
     bool hasWorker;
@@ -812,21 +888,36 @@ void World::update( Track &track, double s, int maxBuilds )
         m_wake.notify_one();
         for ( BakedChunk &b : arrived ) m_ready[b.m_index] = std::move( b );
         while ( !m_ready.empty() && m_ready.begin()->first < next ) m_ready.erase( m_ready.begin() );
-        for ( int uploaded = 0; uploaded < std::max( 1, maxBuilds ) && next <= lastWanted; ++next )
+        if ( m_pending && m_pending->m_chunk.m_index != next )
+        {   // Its place is taken (a jump along the road): it is of no use any more.
+            unload( m_pending->m_chunk );
+            m_pending.reset();
+        }
+        // Chunks arrive far ahead, so their data can go over several frames without anything popping up.
+        size_t budget = UploadBudget;
+        for ( int uploaded = 0; uploaded < std::max( 1, maxBuilds ) && next <= lastWanted; ++next, ++uploaded )
         {
-            auto it = m_ready.find( next );
-            if ( it != m_ready.end() )
+            // The car is close to the end of the world: no waiting, for the worker or for the budget.
+            const bool urgent = static_cast<double>( next ) * ChunkLength - s <= 250.0;
+            if ( !m_pending )
             {
-                upload( it->second );
-                m_ready.erase( it );
-                ++uploaded;
-                continue;
+                auto it = m_ready.find( next );
+                if ( it != m_ready.end() )
+                {
+                    startUpload( std::move( it->second ) );
+                    m_ready.erase( it );
+                }
+                else if ( urgent )
+                {
+                    bakeHere( next );
+                    ++m_syncBuilds;
+                    continue;
+                }
+                else
+                    break;
             }
-            // Not there yet: wait for it unless the car is close to the end of the world.
-            if ( static_cast<double>( next ) * ChunkLength - s > 250.0 ) break;
-            bakeHere( next );
-            ++m_syncBuilds;
-            ++uploaded;
+            size_t all = SIZE_MAX;
+            if ( !finishUpload( urgent ? all : budget ) ) break;
         }
     }
     m_buildMs = std::chrono::duration<float, std::milli>( std::chrono::steady_clock::now() - t0 ).count();
@@ -1125,6 +1216,20 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                           Vector3{ ( hi.x - lo.x ) * 0.5f, 0.0f, ( hi.z - lo.z ) * 0.5f } ) )
             .first->second;
     };
+    // How far the ground lies under snow at a segment and a height above the sea, 0..1, as the land's colour has it.
+    auto snowAt = [&]( long jj, float alt )
+    {
+        const float line = landRow( jj ).m_snowLine;
+        return line < 1e8f ? smoothstepf( line - 80.0f, line + 120.0f, alt ) : 0.0f;
+    };
+    // Where each shape of a row's houses is wall on its ends.
+    std::unordered_map<const MeshBuilder *, HouseEnds> houseEnds;
+    auto endsOfShape = [&]( const MeshBuilder &m ) -> const HouseEnds &
+    {
+        const auto it = houseEnds.find( &m );
+        if ( it != houseEnds.end() ) return it->second;
+        return houseEnds.emplace( &m, endsOf( m ) ).first->second;
+    };
     // A strip lying on the ground (a drive, a cross street): across from one lateral offset to another, w wide, centred
     // a metres along from segment j's point at share t.
     auto groundStrip = [&]( MeshBuilder &m, long j, float t, float a, float l0, float l1, float w, Color col, Mat mat )
@@ -1183,6 +1288,22 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     MeshBuilder decals;
     MeshBuilder lifeMesh;   // the people of the street and village scenes (Life.h)
     lifeMesh.nearOnly();
+    FestiveBake festive( models );   // a town dressed for its festival (Festive.h)
+    // The festival of a segment, or nullptr: none in a tunnel, on a bridge, at a fork or a crossing.
+    auto festivalHere = [&]( long jj ) -> const Festival *
+    {
+        const Segment &s = track.segment( jj );
+        if ( s.m_flags & SEG_FORK ) return nullptr;
+        const int f = festivalAt( static_cast<BiomeE>( s.m_blend < 0.5f ? s.m_biome : s.m_biomeTo ),
+                                  m_seasons.dateAt( static_cast<double>( jj ) * SegmentLength ) );
+        return f < 0 ? nullptr : &festivals()[static_cast<size_t>( f )];
+    };
+    // A town's large piece: every 1.2 km, away from the stage's signs; on one side of the road or the other.
+    auto centreAt = [&]( long jj, float side )
+    {
+        const long local = jj - track.stageSegment( track.stageAt( static_cast<double>( jj ) * SegmentLength ) );
+        return local % 240 == 48 && ( side > 0.0f ) == ( ( local / 240 ) % 2 == 0 );
+    };
     int         plantBudget = VergeMaxPlants;   // the plants (tufts, flowers, reeds, single crop plants) this chunk may still bake
     int         groveBudget = VergeMaxGrove;    // and the trees of groves (Verge.h)
     /** @brief Where one side of one segment may carry the roadside's plants (recorded while the props are placed). */
@@ -1445,6 +1566,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     std::vector<ShopSpan> shopFronts;
     // The single shops of those fronts, for their goods (which wait until the life scenes are placed).
     std::vector<std::pair<ShopSpan, ShopFront>> shopBays;
+    std::vector<std::pair<ShopSpan, HomeFront>> homeBays;   // and the dwellings' bays, for what stands before them
 
     // Street and village life (Life.h): the scenes of this chunk and of its neighbours that reach into it. A cell of the
     // road on one side holds at most one, picked by the place, the country and the season; what a village's or a field's
@@ -1908,6 +2030,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 };
                 // The kerb in the country's paint: black and yellow in South Asia and Arabia, black and white in
                 // Southeast Asia and Africa, yellow in Latin America, bare stone elsewhere.
+                const PavementLook &look = pavementLook( ruling( seg, hashFloat( seed ^ ( side < 0.0f ? 0x1111ull : 0x2222ull ),
+                                                                                  static_cast<uint64_t>( j ) ) ) );
                 const FleetE kerbRegion = countryInfo( ruling( seg, 0.5f ).m_country ).m_fleet;
                 const bool   kerbCountry = ruling( seg, 0.5f ).m_country != nullptr;
                 Color        kerbStone = { 168, 166, 160, 255 };
@@ -1917,17 +2041,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     kerbStone = j % 2 ? Color{ 236, 236, 230, 255 } : Color{ 30, 30, 32, 255 };
                 else if ( kerbCountry && kerbRegion == FleetE::LATIN )
                     kerbStone = Color{ 232, 196, 60, 255 };
-                const Color paving = scaleColor( Color{ 184, 180, 172, 255 }, band ? 1.0f : 0.95f );
+                else if ( look.m_kerb[0].a )
+                    kerbStone = look.m_kerb[j % 2 != 0];
                 ground.quad( foot( A, j, l2a ), foot( B, j + 1, l2b ), top( B, j + 1, l2b ), top( A, j, l2a ), kerbStone );
                 const Vector3 slab[4] = { top( A, j, l2a ), top( A, j, l3a ), top( B, j + 1, l3b ), top( B, j + 1, l2b ) };
                 const float   lp[4] = { lampLight( j, l2a, 0 ), lampLight( j, l3a, 0 ), lampLight( j, l3b, 1 ),
                                         lampLight( j, l2b, 1 ) };
-                for ( int v = 0; v < 4; ++v )
-                {
-                    col[v] = lerpColor( paving, WarmLight, lp[v] * 0.4f );
-                    mat[v] = Mat{ lp[v] * 0.15f, 0.05f };
-                }
-                ground.quadV( slab, col, mat );
+                // Where its corners lie along the street and from the kerb: the shader draws the pattern there.
+                const float   paveU = std::fmod( static_cast<float>( j % 48 ) * SegmentLength, PaveWrap );
+                const Vector2 st[4] = { { paveU, 0.0f }, { paveU, paveWidth }, { paveU + SegmentLength, paveWidth },
+                                        { paveU + SegmentLength, 0.0f } };
+                paveQuad( ground, slab, st, lp, look );
                 ground.quad( top( A, j, l3a ), top( B, j + 1, l3b ), foot( B, j + 1, l3b ), foot( A, j, l3a ),
                              scaleColor( kerbStone, 0.85f ) );
                 continue;
@@ -2645,8 +2769,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         }
 
         // A festival: strings of flags, lanterns or lights across the road, little lamps along it, stalls, tents and
-        // Christmas trees beside it.
-        const int fest = tunnel || bridge || fork.m_exists || xc.m_type != CrossingE::NONE
+        // Christmas trees beside it. Not at a fork, from the first of its signs on (most stages end in one: not along
+        // the whole stage).
+        const bool forkNear = fork.m_exists && u > -800.0 && u < ForkMedian + ForkPeel;
+        const int  fest = tunnel || bridge || forkNear || xc.m_type != CrossingE::NONE
                              ? -1
                              : festivalAt( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ),
                                            m_seasons.dateAt( sj ) );
@@ -2656,7 +2782,38 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const std::vector<Color> &string = !f.m_lanterns.empty()  ? f.m_lanterns
                                                : !f.m_bunting.empty() ? f.m_bunting
                                                                       : f.m_lights;
-            if ( !string.empty() && j % 14 == 0 )
+            // In a town the curtains of lights take the place of the strings, where there are any.
+            const bool town = pavementAt( track, models, seed, j, -1.0f ).m_width > 0.0f ||
+                              pavementAt( track, models, seed, j, 1.0f ).m_width > 0.0f;
+            const bool curtains = town && !f.m_garlands.empty();
+            // Not where they would hang before a traffic light or the stage's signs.
+            const long local = j - track.stageSegment( track.stageAt( sj ) );
+            bool       lights = false;
+            for ( long d = -2; d <= 2; ++d )
+                for ( float side : { -1.0f, 1.0f } )
+                    lights = lights || pavementAt( track, models, seed, j + d, side ).m_crossing;
+            if ( curtains && j % 4 == 0 && local > 12 && !lights &&
+                 festive.garland(
+                     f, scenery, [&]( float x, float y ) { return at( A, x, y ); }, A.m_edge + 0.35f ) )
+                for ( float side : { -1.0f, 1.0f } ) c.m_colliders.push_back( { sj, side * ( A.m_edge + 0.35f ), 0.2f } );
+            // A town's large piece.
+            for ( float side : { -1.0f, 1.0f } )
+            {
+                const float pave = pavementAt( track, models, seed, j, side ).m_width;
+                if ( f.m_centre.m_shape.empty() || !centreAt( j, side ) || !town ) continue;
+                if ( f.m_centre.m_shape == "ARCH" )
+                {
+                    if ( lights ) continue;
+                    festive.arch( f, scenery, [&]( float x, float y ) { return at( A, x, y ); }, A.m_edge + 0.5f );
+                    for ( float s2 : { -1.0f, 1.0f } ) c.m_colliders.push_back( { sj, s2 * ( A.m_edge + 0.5f ), 0.25f } );
+                    continue;
+                }
+                const float   l = side * ( A.m_edge + std::max( pave, 1.0f ) + 1.0f );
+                const Vector3 foot = onGround( j, 0.0f, l, 0.0f, 0.0f );
+                const float   radius = festive.centre( f, scenery, foot, Vector3Scale( A.m_right, side ) );
+                if ( radius > 0.0f ) c.m_colliders.push_back( { sj, l + side * radius, radius } );
+            }
+            if ( !string.empty() && !curtains && j % 14 == 0 )
             {
                 const float w = A.m_edge + 1.5f;
                 for ( float side : { -1.0f, 1.0f } )
@@ -2693,7 +2850,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 const int v = landmarkByName( shape );
                 if ( v < 0 || j % every != 0 ) return;
-                const float side = ( j / every ) % 2 ? 1.0f : -1.0f, l = side * ( A.m_edge + away );
+                const float side = ( j / every ) % 2 ? 1.0f : -1.0f;
+                // In a town only a stall has room, against the houses on a wide enough pavement.
+                const float pave = pavementAt( track, models, seed, j, side ).m_width;
+                if ( pave > 0.0f && ( radius > 2.5f || pave < 3.6f || std::strcmp( shape, "MARKET_STALL" ) != 0 ) ) return;
+                const float l = side * ( A.m_edge + ( pave > 0.0f ? pave - 1.2f : away ) );
                 const Color keys[3] = { paint.size() > 0 ? paint[0] : Color{ 176, 32, 32, 255 },
                                         paint.size() > 1 ? paint[1] : Color{ 242, 238, 228, 255 },
                                         !f.m_lights.empty() ? f.m_lights[0] : Color{ 255, 224, 160, 255 } };
@@ -2702,7 +2863,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 snow.m_autumn = snow.m_bare = snow.m_spring = 0.0f;
                 props.append( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( v ) ), at( A, l, h ),
                               A.m_heading + ( side > 0.0f ? 0.0f : Tau * 0.5f ), 1.0f, 1.0f, keys, &snow );
-                c.m_colliders.push_back( { sj, l, radius } );
+                c.m_colliders.push_back( { sj, l, pave > 0.0f ? 1.1f : radius } );
             };
             if ( !f.m_stalls.empty() ) beside( "MARKET_STALL", f.m_stalls, 7, 5.0f, 2.0f );
             if ( !f.m_tents.empty() ) beside( "BEER_TENT", f.m_tents, 31, 16.0f, 8.0f );
@@ -2909,7 +3070,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     StreetSite at0;
                     at0.m_j = j, at0.m_side = side, at0.m_hw = A.m_hw, at0.m_heading = A.m_heading, at0.m_rule = &rule;
                     at0.m_ground = [&]( float t, float l, float lift ) { return onGround( j, t, l, 0.0f, lift ); };
+                    const size_t first = props.vertexCount();
                     bakeStreetLamp( at0, models, rule.m_lampTone, props, c.m_colliders );
+                    if ( const Festival *f = festivalHere( j ); f && !streetStyle( rule ).m_hung )
+                        festive.lamp( *f, scenery, props, first,
+                                      onGround( j, 0.0f, side * ( A.m_hw + RumbleWidth + 1.0f ), 0.0f, 0.0f ),
+                                      A.m_heading + ( side < 0.0f ? Tau * 0.5f : 0.0f ) );
                 }
             }
             // The poles of the overhead lines beside the country road (data/roadside.txt), every 60 m on the right.
@@ -2970,6 +3136,39 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const float reachHere = side < 0.0f ? seg.m_reachL : seg.m_reachR;
             const bool  forkLand = fork.m_exists && u > ForkMedian - 60.0 && u < ForkMedian + ForkPeel + 40.0;
             const bool  green = sf.m_groundA.g > sf.m_groundA.r + 10;
+
+            // A landmark on a town's land stands on an open square: the closed rows would hide it, so the plots before it
+            // stay free as far as the driver looks at it past the houses, more on the side the car comes from.
+            auto squareDepth = [&]( long jn )
+            {
+                float deep = 0.0f;
+                if ( !plots.m_city ) return deep;
+                for ( size_t q = 0; q < rule.m_props.size(); ++q )
+                {
+                    const PropRule &lm = rule.m_props[q];
+                    if ( lm.m_perStage == 0 || lm.m_onWater || lm.m_nearest > 130.0f ) continue;
+                    for ( int k = 0; k < lm.m_perStage; ++k )
+                    {
+                        bool       right = false;
+                        const long where = landmarkSpot( seed, q, k, stage, track.stageSegments( static_cast<int>( stage ) ), right );
+                        const long before = where - ( local + jn - j );   // segments still to go to it
+                        if ( before > 20 || before < -12 ) continue;
+                        const bool wetL = A.m_terrain.m_waterLeft > 0.5f, wetR = A.m_terrain.m_waterRight > 0.5f;
+                        if ( ( right ? wetR : wetL ) && !( right ? wetL : wetR ) ) right = !right;
+                        if ( right != ( side > 0 ) ) continue;
+                        const uint64_t lk = seed ^ ( sideKey * 31 + q * 7919 );
+                        const float    far = std::min( 130.0f, lerpf( lm.m_nearest, lm.m_farthest,
+                                                                      hashFloat( lk + 1, static_cast<uint64_t>( where + j - local ) ) ) ),
+                                       half = 0.5f * lm.m_scaleMax *
+                                              ( lm.m_kind == PropKindE::LANDMARK && lm.m_variant >= 0 ? models.landmarkFootprint( lm.m_variant )
+                                                                                                      : models.propFootprint( lm.m_kind ) ),
+                                       away = static_cast<float>( before ) * SegmentLength;
+                        if ( away < clampf( 0.9f * far, 35.0f, 90.0f ) && away > -std::min( half + 8.0f, 45.0f ) ) deep = std::max( deep, far + half );
+                    }
+                }
+                return deep;
+            };
+            const float square = squareDepth( j );   // how deep the plots stay free here (0: no square)
 
             // A town's street: cars parked along it (not where a lamp stands or a cross street meets it), and at a cross
             // street the street itself, a zebra across the road and, on the driver's side, the lights.
@@ -3057,6 +3256,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 StreetSite spot;
                 spot.m_j = j, spot.m_side = side, spot.m_seed = seed, spot.m_hw = A.m_hw, spot.m_edge = A.m_edge;
                 spot.m_heading = A.m_heading, spot.m_street = street, spot.m_rule = &rule, spot.m_season = A.m_season;
+                spot.m_season.m_winter = std::max( { A.m_season.m_winter, 0.85f * landRow( j ).m_snowCover,
+                                                     snowAt( j, static_cast<float>( c.m_origin.m_y ) + A.m_center.y ) } );
                 spot.m_pave = street ? landRow( j ).m_pave[side < 0.0f ? 0 : 1] : 0.0f;
                 spot.m_reserved = !lifePlans.empty() && lifeReserved( side < 0.0f ? -1 : 1, sj + 2.5, 0.8f );
                 // A town's scene stands against the houses; a deep one (a cafe, a stall) reaches to the kerb.
@@ -3072,12 +3273,40 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 spot.m_lampAt = lampAt;
                 spot.m_streetAt = [&]( long jj ) { return pavementAt( track, models, seed, jj, side ).m_width > 0.0f; };
                 spot.m_crossingAt = [&]( long jj ) { return pavementAt( track, models, seed, jj, side ).m_crossing; };
+                spot.m_festival = festivalHere( j );
+                spot.m_festive = &festive;
                 bakeStreet( spot, models, scenery, sceneryFar, c.m_colliders );
             }
             if ( street && pave.m_crossing )
             {
-                const float l0 = side * A.m_edge, l1 = side * ( A.m_edge + pave.m_width + 60.0f );
-                groundStrip( props, j, 0.0f, 2.5f, l0, l1, 6.0f, scaleColor( sf.m_road, 1.02f ), Mat{ 0.0f, 0.16f } );
+                {
+                    // The side street itself, with its houses and its life (SideStreet.h).
+                    SideSite street2;
+                    street2.m_seed = hash64( seed + sideKey * 131 + static_cast<uint64_t>( j ) );
+                    street2.m_s = sj + 2.5;
+                    street2.m_side = side;
+                    street2.m_edge = A.m_edge;
+                    street2.m_pave = pave.m_width;
+                    street2.m_rule = &rule;
+                    street2.m_styles = plots.m_styles;
+                    street2.m_season = A.m_season;
+                    street2.m_roadColour = scaleColor( sf.m_road, 1.02f );
+                    street2.m_out = Vector3Scale( A.m_right, side );
+                    street2.m_along = A.m_forward;
+                    for ( int i = 0; i < plots.m_count && square <= 0.0f; ++i )
+                    {
+                        const size_t r = plots.m_rule[static_cast<size_t>( i )];
+                        bool         towers = false;
+                        // (A rule with a style of its own is a house of the place whatever the general kind it replaces.)
+                        const bool styled = plots.m_styles->m_any && plots.m_styles->m_ofRule[r];
+                        if ( !plotted( rule.m_props[r].m_kind, towers ) || ( towers && !styled ) ) continue;
+                        const float before = street2.m_houses.empty() ? 0.0f : street2.m_houses.back().second;
+                        street2.m_houses.emplace_back( r, before + std::max( 0.001f, rule.m_props[r].m_chance ) );
+                    }
+                    street2.m_ground = [&, j, side]( float d, float w, float lift )
+                    { return onGround( j, 0.0f, side * ( A.m_edge + d ), 2.5f + w, lift ); };
+                    buildSideStreet( street2, models, SideMeshes{ ground, scenery, sceneryFar, c.m_colliders } );
+                }
                 const bool driver = ( side > 0.0f ) != signs.m_left;
                 {
                     // The way on across the cross street, and where people cross the road.
@@ -3247,11 +3476,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const bool  conifer = hashFloat( seed + 85 + sideKey, g ) < coniferShare;
                     const float tall = ( conifer ? 14.0f : 10.5f ) * ( 0.75f + 0.5f * h3 ) * ( 0.75f + 0.25f * forest );
                     const float shade = 0.84f + 0.3f * h4;
+                    const float white = std::max( snowy, snowAt( j, static_cast<float>( c.m_origin.m_y ) + foot.y ) );
+                    const size_t crownFirst = props.vertexCount();
                     if ( conifer )
                     {
                         const Color fir = scaleColor( Color{ 30, 84, 46, 255 }, shade );
-                        const Color tip = lerpColor( scaleColor( fir, 1.12f ), Snow, 0.75f * snowy );
-                        const Color skirt = lerpColor( fir, Snow, 0.35f * snowy );
+                        const Color tip = lerpColor( scaleColor( fir, 1.12f ), Snow, 0.75f * white );
+                        const Color skirt = lerpColor( fir, Snow, 0.35f * white );
                         props.cylinder( Vector3{ foot.x, foot.y + tall * ( row < 2 ? 0.14f : 0.0f ), foot.z }, tall * 0.25f,
                                         0.0f, tall * 0.56f, 5, skirt, Mat{}, h2 * Tau );
                         if ( row < 3 )
@@ -3264,10 +3495,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         leaf = lerpColor( leaf, autumn[g % 3], 0.85f * A.m_season.m_autumn );
                         leaf = lerpColor( leaf, Color{ 116, 104, 92, 255 }, 0.7f * A.m_season.m_bare );
                         leaf = lerpColor( leaf, Color{ 132, 196, 96, 255 }, 0.3f * A.m_season.m_spring );
-                        const Color top = lerpColor( scaleColor( leaf, 1.1f ), Snow, 0.6f * snowy );
+                        const Color top = lerpColor( scaleColor( leaf, 1.1f ), Snow, 0.6f * white );
                         crown( Vector3{ foot.x, foot.y + tall * 0.5f, foot.z }, tall * 0.34f, tall * 0.5f, tall * 0.24f, top,
                                scaleColor( leaf, 0.72f ), h2 * Tau );
                     }
+                    // The light runs round the crowns, for no triangle more.
+                    props.smoothNormals( crownFirst, conifer ? 75.0f : 180.0f );
                     if ( row < 2 )
                         props.tube( foot, Vector3{ foot.x, foot.y + tall * ( conifer ? 0.2f : 0.34f ), foot.z }, 0.26f, 3,
                                     bark );
@@ -3292,17 +3525,66 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
             };
 
+            // The first row of a town where its houses stand side by side: what a plot has, and whether a house of the row
+            // stands on a segment (else the end wall beside it shows).
+            auto frontStyle = [&]( uint64_t key, long p, size_t &r ) -> const BuildingStyle *
+            {
+                const float pick = hashFloat( key + 14, static_cast<uint64_t>( p ) ) *
+                                   plots.m_upTo[static_cast<size_t>( plots.m_count - 1 )];
+                int i = 0;
+                while ( i + 1 < plots.m_count && pick >= plots.m_upTo[static_cast<size_t>( i )] ) ++i;
+                r = plots.m_rule[static_cast<size_t>( i )];
+                const BuildingStyle *style = plots.m_styles->m_any ? plots.m_styles->m_ofRule[r] : nullptr;
+                if ( plots.m_city && plots.m_styles->m_any && plots.m_styles->m_front[r] &&
+                     hashFloat( key + 16, static_cast<uint64_t>( p ) ) < plots.m_styles->m_front[r]->m_front )
+                    style = plots.m_styles->m_front[r];
+                return style;
+            };
+            const uint64_t rowKey = seed ^ ( sideKey * 37 + 0x9107ull );
+            auto houseInRow = [&]( long jn )
+            {
+                if ( jn < 0 || !built ) return false;
+                const long p = jn / plotSegs;
+                if ( p % 4 == 0 ) return false;   // a cross street
+                const LandRow &there = landRow( jn );
+                if ( ( side < 0.0f ? there.m_cross.m_terrain.m_waterLeft : there.m_cross.m_terrain.m_waterRight ) > 0.5f )
+                    return false;
+                size_t               r = 0;
+                const BuildingStyle *style = frontStyle( rowKey, p, r );
+                if ( !style ) return false;
+                const long lot = style->m_lot > 0 ? style->m_lot : plotSegs, inPlot = jn % plotSegs;
+                const float fill = lot < plotSegs ? 0.97f : 0.94f;
+                if ( squareDepth( jn - inPlot % lot + lot / 2 ) > 0.0f ) return false;
+                return hashFloat( rowKey, static_cast<uint64_t>( lot < plotSegs ? p * 16 + inPlot / lot : p ) ) < fill;
+            };
+
             // (inSegment: how far into the segment, 0..1; less than 0 where chance says)
             // style: its country's own buildings in the place of the general one, if any.
             auto place = [&]( const PropRule &pr, uint64_t key, float dist, int plotRow, float inSegment, const BuildingStyle *style )
             {
                 const bool onPlot = plotRow >= 0;
                 const bool inRow = style && onPlot && plotRow == 0 && plots.m_city;   // its front at the pavement
+                // Room for the town's large piece.
+                for ( long d = -5; d <= 5 && pr.m_perStage == 0 && dist < 26.0f; ++d )
+                    if ( centreAt( j + d, side ) )
+                        if ( const Festival *f = festivalHere( j + d );
+                             f && !f->m_centre.m_shape.empty() && f->m_centre.m_shape != "ARCH" )
+                            return;
                 if ( pr.m_seasons && !( pr.m_seasons & seasonBit( A.m_season ) ) ) return;   // a stand out of season
                 const float h2 = inSegment >= 0.0f ? inSegment : hashFloat( key + 2, static_cast<uint64_t>( j ) );
                 if ( pr.m_perStage == 0 && !lifePlans.empty() &&
                      lifeReserved( side < 0.0f ? -1 : 1, sj + static_cast<double>( h2 * SegmentLength ), dist ) )
                     return;   // a scene of village or field life has the spot
+                // Nothing scattered stands in the way of a side street (SideStreet.h).
+                if ( plots.m_city && !onPlot && pr.m_perStage == 0 && dist < SideDepth )
+                {
+                    const long   first = plot - ( plot % 4 );
+                    const double here2 = sj + static_cast<double>( h2 * SegmentLength );
+                    for ( long p : { first, first + 4 } )
+                        if ( std::abs( here2 - ( static_cast<double>( p * plotSegs + plotSegs / 2 ) * SegmentLength + 2.5 ) ) <
+                             SideHalfTaken )
+                            return;
+                }
                 const float h3 = hashFloat( key + 3, static_cast<uint64_t>( j ) );
                 const float h4 = hashFloat( key + 4, static_cast<uint64_t>( j ) );
                 const float waterSide = side < 0 ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight;
@@ -3510,8 +3792,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( pr.m_shore || !clear( reach + 1.0f ) ) return;
                     dist = reach + 1.0f;
                 }
-                // Where the road runs between banks of snow, snow lies on the roofs and the trees as well.
+                // Where the road runs between banks of snow, snow lies on the roofs and the trees as well; and a tree or a
+                // bush stands in it wherever the ground's own cover does (above the season's snow line).
                 look.m_winter = std::max( look.m_winter, 0.85f * landRow( j ).m_snowCover );
+                if ( isTree( kind ) || blooms || turns )
+                    look.m_winter = std::max( look.m_winter, snowAt( j, static_cast<float>( c.m_origin.m_y ) +
+                                                                            groundY( j, h2, side * ( A.m_edge + dist ) ) ) );
                 // A building's walls where they meet the ground: the middle of their box and its half sizes.
                 Vector3 mid{}, base = ext;
                 if ( building )
@@ -3637,7 +3923,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
 
                 // Up close in full; from afar (and deep beside the road) lighter; landmarks always in full.
                 const MeshBuilder &far = pr.m_perStage > 0 ? full : models.propFar( model, variant );
-                const MeshBuilder &near = d > LodLateral ? far : full;
+                // Trees and bushes close by are round; further out the lighter forms do, so that a forest stays cheap.
+                const MeshBuilder &near = d > LodLateral ? far : d <= RoundReach ? models.propRound( model, variant ) : full;
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
                 if ( near.triangleCount() )
                     scenery.append( near, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
@@ -3835,10 +4122,34 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     c.m_colliders.push_back( { ps, lateral, radius * scale } );
                 }
 
+                // The ends of a house of a town's closed row, where they show (EndWall.h).
+                if ( inRow && plotRow == 0 && building && d < LodLateral )
+                {
+                    const HouseEnds &ends = endsOfShape( full );
+                    const long    lotOf = style->m_lot > 0 ? style->m_lot : plotSegs, first = j - lotOf / 2;
+                    const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
+                    for ( int end = 0; end < 2; ++end )
+                    {
+                        const EndFace &face = ends.m_end[end];
+                        const Vector3  out = Vector3Scale( F, face.m_side );
+                        const bool     ahead = Vector3DotProduct( out, A.m_forward ) > 0.0f;
+                        if ( face.m_columns == 0 || houseInRow( ahead ? first + lotOf : first - 1 ) ) continue;
+                        EndSite site;
+                        site.m_origin = Vector3Add( pos, Vector3Scale( out, face.m_plane ) );
+                        site.m_out = out;
+                        site.m_front = L;
+                        site.m_place = &rule;
+                        site.m_seed = hash64( key + 31 + static_cast<uint64_t>( j ) * 2 + static_cast<uint64_t>( end ) );
+                        site.m_shops = hashFloat( key + 23, static_cast<uint64_t>( j ) ) < 0.75f;
+                        site.m_wall = endWallColour( face.m_wall, defaults ? keys : nullptr, bright );
+                        site.m_autumn = look.m_autumn;
+                        buildEndWall( ends, end, site, scenery, sceneryFar );
+                    }
+                }
+
                 // A town's first row: a shop on the ground floor of the front to the street, its window lit, its sign
-                // above.
-                if ( onPlot && plots.m_city && plotRow == 0 && building && d < LodLateral &&
-                     hashFloat( key + 23, static_cast<uint64_t>( inRow ? j : plot ) ) < 0.75f )
+                // above; a bay without one has the door and the windows of a dwelling (Homes.h).
+                if ( onPlot && plots.m_city && plotRow == 0 && building && d < LodLateral )
                 {
                     const Vector3 toRoad = Vector3Scale( A.m_right, -side );
                     const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
@@ -3851,23 +4162,64 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const Vector3 wall = Vector3Add( Vector3Add( pos, Vector3Scale( L, mid.x ) ), Vector3Scale( F, mid.z ) );
                     if ( width > 2.0f )
                     {
-                        shopFronts.push_back( { ps, side < 0.0f ? -1 : 1, width } );
-                        // Shops side by side, each some six metres wide, now and then a plain front between them (Shops.h).
+                        const auto lot = static_cast<uint64_t>( inRow ? j : plot );
+                        const bool shops = hashFloat( key + 23, lot ) < 0.75f;
+                        if ( shops ) shopFronts.push_back( { ps, side < 0.0f ? -1 : 1, width } );
+                        // Shops side by side, each some six metres wide, now and then a dwelling between them (Shops.h).
                         const int   bays = std::max( 1, static_cast<int>( 2.0f * width / 6.5f ) );
                         const float bay = 2.0f * width / static_cast<float>( bays );
+                        const auto  trades = [&]( int b ) { return shops && hash64( key + 25 + lot * 16 + static_cast<uint64_t>( b ) ) % 5 != 0; };
+                        bool        traded = false;
+                        for ( int b = 0; b < bays; ++b ) traded = traded || trades( b );
                         for ( int b = 0; b < bays; ++b )
                         {
-                            const uint64_t shop = hash64( key + 25 + static_cast<uint64_t>( inRow ? j : plot ) * 16 + static_cast<uint64_t>( b ) );
-                            if ( shop % 5 == 0 ) continue;
-                            const float   along = -width + bay * ( static_cast<float>( b ) + 0.5f );
-                            const Vector3 face = Vector3Add( Vector3Add( wall, Vector3Scale( n, depth ) ), Vector3Scale( t, along ) );
+                            const uint64_t shop = hash64( key + 25 + lot * 16 + static_cast<uint64_t>( b ) );
+                            const float    along = -width + bay * ( static_cast<float>( b ) + 0.5f );
+                            const Vector3  face = Vector3Add( Vector3Add( wall, Vector3Scale( n, depth ) ), Vector3Scale( t, along ) );
                             const ShopFront front{ Vector3{ face.x, pos.y, face.z }, n, bay, 3.05f, shop, &rule };
-                            buildShop( front, scenery, sceneryFar );
-                            const float ahead = Vector3DotProduct( Vector3Scale( t, along ), A.m_forward );
-                            shopBays.push_back( { ShopSpan{ ps + ahead, side < 0.0f ? -1 : 1, bay * 0.5f }, front } );
+                            const float     ahead = Vector3DotProduct( Vector3Scale( t, along ), A.m_forward );
+                            const ShopSpan  span{ ps + ahead, side < 0.0f ? -1 : 1, bay * 0.5f };
+                            if ( trades( b ) )
+                            {
+                                buildShop( front, scenery, sceneryFar );
+                                shopBays.push_back( { span, front } );
+                                continue;
+                            }
+                            // A house without any shop has its one door in the middle.
+                            const HomeBayE role = traded ? HomeBayE::BESIDE : b == bays / 2 ? HomeBayE::MAIN : HomeBayE::SIDE;
+                            const HomeFront home{ front, hash64( key + 24 + lot * 16 ), role };
+                            buildHome( home, scenery, sceneryFar );
+                            homeBays.push_back( { span, home } );
                         }
                     }
                 }
+
+                // The house's front dressed for the festival: a city's first row, a village's houses near the road.
+                if ( onPlot && plotRow == 0 && building && d < 40.0f )
+                    if ( const Festival *f = festivalHere( j ); f && !f->m_fronts.empty() )
+                    {
+                        const Vector3 toRoad = Vector3Scale( A.m_right, -side );
+                        const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
+                        const float   dl = Vector3DotProduct( toRoad, L ), df = Vector3DotProduct( toRoad, F );
+                        const bool    byX = std::abs( dl ) > std::abs( df );
+                        HouseFront    house;
+                        house.m_centre = Vector3Add( Vector3Add( pos, Vector3Scale( L, mid.x ) ), Vector3Scale( F, mid.z ) );
+                        house.m_out = Vector3Scale( byX ? L : F, ( byX ? dl : df ) > 0.0f ? 1.0f : -1.0f );
+                        house.m_along = byX ? F : L;
+                        house.m_depth = byX ? base.x : base.z;
+                        house.m_half = byX ? base.z : base.x;
+                        house.m_shops = plots.m_city;
+                        festive.front(
+                            *f, scenery, n0, house,
+                            [&]( Vector3 p )
+                            {
+                                const Vector3 rel = Vector3Subtract( p, at( A, 0.0f, 0.0f ) );
+                                const float   l = Vector3DotProduct( rel, A.m_right );
+                                const float   t = Vector3DotProduct( rel, A.m_forward ) / SegmentLength;
+                                return onGround( j, t, l, 0.0f, 0.0f ).y;
+                            },
+                            hash64( key + 41 + static_cast<uint64_t>( j ) ) );
+                    }
 
                 // A house of a village: smoke from its chimney where it is cold (the game lets it rise), a drive from
                 // the road to it (in the first row), a hedge, a fence or a wall round its plot, a bush or two in its garden.
@@ -4022,15 +4374,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 for ( int row = 0; row < plots.m_rows; ++row )
                 {
                     const uint64_t key = seed ^ ( sideKey * 37 + static_cast<uint64_t>( row ) * 104729 + 0x9107ull );
-                    const float pick = hashFloat( key + 14, static_cast<uint64_t>( plot ) ) *
-                                       plots.m_upTo[static_cast<size_t>( plots.m_count - 1 )];
-                    int         i = 0;
-                    while ( i + 1 < plots.m_count && pick >= plots.m_upTo[static_cast<size_t>( i )] ) ++i;
-                    const size_t         r = plots.m_rule[static_cast<size_t>( i )];
-                    const BuildingStyle *style = plots.m_styles->m_any ? plots.m_styles->m_ofRule[r] : nullptr;
-                    if ( row == 0 && plots.m_city && plots.m_styles->m_any && plots.m_styles->m_front[r] &&
-                         hashFloat( key + 16, static_cast<uint64_t>( plot ) ) < plots.m_styles->m_front[r]->m_front )
-                        style = plots.m_styles->m_front[r];
+                    size_t               r = 0;
+                    const BuildingStyle *style = nullptr;
+                    if ( row == 0 )
+                        style = frontStyle( key, plot, r );
+                    else
+                    {
+                        const float pick = hashFloat( key + 14, static_cast<uint64_t>( plot ) ) *
+                                           plots.m_upTo[static_cast<size_t>( plots.m_count - 1 )];
+                        int i = 0;
+                        while ( i + 1 < plots.m_count && pick >= plots.m_upTo[static_cast<size_t>( i )] ) ++i;
+                        r = plots.m_rule[static_cast<size_t>( i )];
+                        style = plots.m_styles->m_any ? plots.m_styles->m_ofRule[r] : nullptr;
+                    }
                     const bool           inRow = style && row == 0 && plots.m_city;
                     const long           lot = inRow && style->m_lot > 0 ? style->m_lot : plotSegs, inPlot = j % plotSegs;
                     if ( inPlot % lot != lot / 2 ) continue;
@@ -4039,6 +4395,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                                       : 0.8f - 0.18f * static_cast<float>( row );
                     if ( hashFloat( key, static_cast<uint64_t>( lot < plotSegs ? plot * 16 + inPlot / lot : plot ) ) >= fill )
                         continue;
+                    if ( square > 0.0f && ( row == 0 || plots.m_nearest + plots.m_across * static_cast<float>( row ) < square ) ) continue;
                     if ( inRow )
                     {
                         const int shape = style->pick( hash64( key + 6 + static_cast<uint64_t>( j ) ) );
@@ -4051,6 +4408,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
                     const float dist = plots.m_nearest + plots.m_half + plots.m_across * static_cast<float>( row ) +
                                        ( hashFloat( key + 15, static_cast<uint64_t>( plot ) ) - 0.5f ) * 3.0f;
+                    // Behind the first row, the plots beside a cross street give way to the houses along it.
+                    if ( plots.m_city && row >= 1 && dist < SideDepth + 15.0f && ( plot % 4 == 1 || plot % 4 == 3 ) )
+                        continue;
                     place( rule.m_props[r], key, dist, row, -1.0f, style );
                 }
 
@@ -4244,8 +4604,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     {
         MeshBuilder verge, vergeFar;
         // Whether a building or a tree crown stands over a spot, or a driveway, a crossing or another slab lies on it.
-        auto occupied = [&]( Vector3 p, float r )
-        { return scenery.blocked( p.x, p.z, r, p.y + 2.2f, p.y + 16.0f ) || props.blocked( p.x, p.z, r, p.y - 0.3f, p.y + 0.3f ); };
+        // Sorted when first asked: a town's chunk has no fields to plant and never asks.
+        std::optional<BlockGrid> standing, lying;
+        auto                     occupied = [&]( Vector3 p, float r )
+        {
+            if ( !standing ) standing.emplace( scenery );
+            if ( !lying ) lying.emplace( props );
+            return standing->blocked( p.x, p.z, r, p.y + 2.2f, p.y + 16.0f ) || lying->blocked( p.x, p.z, r, p.y - 0.3f, p.y + 0.3f );
+        };
         for ( long j = i0; j < i0 + ChunkSegments; ++j )
             for ( float side : { -1.0f, 1.0f } )
             {
@@ -4670,13 +5036,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 // The people who walk there keep to the pavement's inner part.
                 const double mid = static_cast<double>( ja ) * SegmentLength + static_cast<double>( ua );
-                // Where the scene stands, the shops put nothing out.
-                std::erase_if( shopBays,
-                               [&]( const std::pair<ShopSpan, ShopFront> &b )
-                               {
-                                   return b.first.m_side == p.m_side &&
-                                          std::abs( b.first.m_s - mid ) < static_cast<double>( rc.m_along * 0.5f + b.first.m_half );
-                               } );
+                // Where the scene stands, the shops and the dwellings put nothing out.
+                const auto taken = [&]( const auto &b )
+                {
+                    return b.first.m_side == p.m_side &&
+                           std::abs( b.first.m_s - mid ) < static_cast<double>( rc.m_along * 0.5f + b.first.m_half );
+                };
+                std::erase_if( shopBays, taken );
+                std::erase_if( homeBays, taken );
                 for ( Walkway &w : c.m_walkways )
                     if ( w.m_kind == WalkwayE::PAVEMENT && w.m_side == p.m_side &&
                          std::abs( ( static_cast<double>( w.m_seg ) + 0.5 ) * SegmentLength - mid ) < static_cast<double>( rc.m_along * 0.5f ) )
@@ -4685,8 +5052,18 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         }
     }
 
+    // Testing: how much of a chunk's scenery the festival is, into the file the variable names.
+    if ( const char *path = std::getenv( "SUNSTREAK_FESTIVE_LOG" ); path && festive.triangles() > 0 )
+        if ( std::FILE *out = std::fopen( path, "a" ) )
+        {
+            std::fprintf( out, "chunk %ld: festive %zu of %zu scenery triangles; %s\n", c.m_index, festive.triangles(),
+                          scenery.triangleCount(), festive.shares().c_str() );
+            std::fclose( out );
+        }
+
     // The goods in front of the shops' windows, where no scene of street life took the pavement.
     for ( const auto &[span, front] : shopBays ) buildShopGoods( front, scenery );
+    for ( const auto &[span, home] : homeBays ) buildHomeThings( home, scenery );
 
     // People stand at the shops: the pavements in front of one.
     for ( Walkway &w : c.m_walkways )

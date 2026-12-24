@@ -29,6 +29,9 @@ enum class TreeE : uint8_t
     CITRUS,      ///< small clipped orange tree with fruit
     CYPRESS,     ///< slim cypress
     MAPLE,       ///< maple, red in autumn
+    FLAMETREE,   ///< flame tree: a flat umbrella, red-orange in bloom
+    POPLAR,      ///< tall columnar poplar
+    WILLOW,      ///< weeping willow
     COUNT        ///< the number of species
 };
 

@@ -90,10 +90,10 @@ void panes( MeshBuilder &m, Vector3 origin, Vector3 across, Vector3 out, float w
             auto        p = [&]( float x, float y )
             { return Vector3Add( lift, Vector3Add( Vector3Scale( across, x ), Vector3{ 0, y, 0 } ) ); };
             const Color glass = keyC( on ? 1.0f : 0.25f );
-            const Mat   shine = on ? Lit : Glass;
+            const int   room = static_cast<int>( hash64( seed * 131 + static_cast<uint64_t>( r * 131 + c ) ) & 63 );
             if ( !framed )
             {
-                m.quad( p( x0, y0 ), p( x1, y0 ), p( x1, y1 ), p( x0, y1 ), glass, shine );
+                m.pane( p( x0, y0 ), p( x1, y0 ), p( x1, y1 ), p( x0, y1 ), glass, on, room );
                 continue;
             }
             // The frame lies between the wall and the two panes and shows round and between them.
@@ -101,10 +101,36 @@ void panes( MeshBuilder &m, Vector3 origin, Vector3 across, Vector3 out, float w
             const float   mid = ( x0 + x1 ) * 0.5f, a0 = x0 - 0.1f, a1 = x1 + 0.1f, b0 = y0 - 0.14f, b1 = y1 + 0.1f;
             m.quad( Vector3Add( p( a0, b0 ), back ), Vector3Add( p( a1, b0 ), back ), Vector3Add( p( a1, b1 ), back ),
                     Vector3Add( p( a0, b1 ), back ), frame );
-            m.quad( p( x0, y0 ), p( mid - 0.035f, y0 ), p( mid - 0.035f, y1 ), p( x0, y1 ), glass, shine );
-            m.quad( p( mid + 0.035f, y0 ), p( x1, y0 ), p( x1, y1 ), p( mid + 0.035f, y1 ), glass, shine );
+            // Both casements look into the same room.
+            m.pane( p( x0, y0 ), p( mid - 0.035f, y0 ), p( mid - 0.035f, y1 ), p( x0, y1 ), glass, on, room, 0.0f, 0.5f );
+            m.pane( p( mid + 0.035f, y0 ), p( x1, y0 ), p( x1, y1 ), p( mid + 0.035f, y1 ), glass, on, room, 0.5f, 1.0f );
         }
     }
+}
+
+/**
+ * @brief A quad of a data shape that is one window (upright, window-sized, lit or glass) becomes a pane.
+ * @param[out] m    where the triangles go
+ * @param[in]  c    its corners: two at the sill and two at the head, in either order
+ * @param[in]  col  its colour
+ * @param[in]  mat  its material
+ * @return false if it is no window (nothing was added)
+ */
+bool windowQuad( MeshBuilder &m, const Vector3 ( &c )[4], Color col, Mat mat )
+{
+    const bool lit = mat.m_emissive == Lit.m_emissive && mat.m_gloss == Lit.m_gloss;
+    if ( !lit && !( mat.m_emissive == Glass.m_emissive && mat.m_gloss == Glass.m_gloss ) ) return false;
+    if ( std::abs( c[0].y - c[1].y ) > 0.01f || std::abs( c[2].y - c[3].y ) > 0.01f ) return false;
+    const float width = std::hypot( c[1].x - c[0].x, c[1].z - c[0].z ), height = std::abs( c[2].y - c[0].y );
+    if ( width < 0.4f || width > 3.5f || height < 0.5f || height > 3.5f ) return false;
+    const int room = static_cast<int>( hash64( static_cast<uint64_t>( std::abs( c[0].x * 131.0f + c[0].z * 977.0f ) ) * 31 +
+                                               static_cast<uint64_t>( std::abs( c[0].y * 53.0f ) ) ) &
+                                       63 );
+    if ( c[0].y < c[2].y )
+        m.pane( c[0], c[1], c[2], c[3], col, lit, room );
+    else
+        m.pane( c[3], c[2], c[1], c[0], col, lit, room );
+    return true;
 }
 
 /**
@@ -1071,7 +1097,7 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const float   out = std::abs( c[0].x );
                 if ( !car.m_pos.empty() && out >= 0.84f && out <= 0.93f && std::abs( c[2].x - c[0].x ) < 0.02f )
                     car.drape( *into, c, 0, c[0].x < 0.0f ? -1.0f : 1.0f, 0.02f, col( 13 ), mat );
-                else
+                else if ( !windowQuad( *into, c, col( 13 ), mat ) )
                     into->quad( c[0], c[1], c[2], c[3], col( 13 ), mat );
             }
             else if ( op == "cabfront" && need( 8 ) )
@@ -1179,15 +1205,19 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const bool turned = across.z * out.x - across.x * out.z < 0.0f;   // (a mirrored face runs the other way)
                 const Vector3 from = p( 1 );
                 // A pane in the face: its middle, half its size, how far it lies in front of it.
-                auto pane = [&]( float a, float y, float ha, float hy, float front, Color c, Mat m )
+                // (room >= 0: glass, with that room behind it.)
+                auto pane = [&]( float a, float y, float ha, float hy, float front, Color c, Mat m, int room = -1 )
                 {
                     auto at = [&]( float u, float v )
                     { return Vector3Add( Vector3Add( from, Vector3Scale( across, u ) ),
                                          Vector3Add( Vector3{ 0, v, 0 }, Vector3Scale( out, front ) ) ); };
-                    if ( turned )
-                        into->quad( at( a + ha, y - hy ), at( a - ha, y - hy ), at( a - ha, y + hy ), at( a + ha, y + hy ), c, m );
+                    const float   left = turned ? a + ha : a - ha, right = turned ? a - ha : a + ha;
+                    const Vector3 p0 = at( left, y - hy ), p1 = at( right, y - hy ), p2 = at( right, y + hy ),
+                                  p3 = at( left, y + hy );
+                    if ( room >= 0 )
+                        into->pane( p0, p1, p2, p3, c, m.m_emissive > 0.5f, room );
                     else
-                        into->quad( at( a - ha, y - hy ), at( a + ha, y - hy ), at( a + ha, y + hy ), at( a - ha, y + hy ), c, m );
+                        into->quad( p0, p1, p2, p3, c, m );
                 };
                 if ( op == "railing" )
                 {   // railing x y z ax az length height COLOUR [bars]: bars standing out by nothing, a rail over them
@@ -1223,7 +1253,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                         const float y = height * ( static_cast<float>( r ) + 0.5f ) / static_cast<float>( rows );
                         const bool  on = hashFloat( seed + 77, static_cast<uint64_t>( r * 131 + k ) ) < lit;
                         pane( a, y, hw + 0.09f, hh + 0.09f, 0.03f, col( 12 ), mat );
-                        pane( a, y, hw, hh, 0.05f, keyC( on ? 1.0f : 0.25f ), on ? Lit : Glass );
+                        pane( a, y, hw, hh, 0.05f, keyC( on ? 1.0f : 0.25f ), on ? Lit : Glass,
+                              static_cast<int>( hash64( seed * 131 + static_cast<uint64_t>( r * 131 + k ) ) & 63 ) );
                         if ( bar ) pane( a, y, 0.03f, hh, 0.065f, col( 12 ), mat );
                         if ( bar ) pane( a, y + hh * 0.3f, hw, 0.03f, 0.065f, col( 12 ), mat );
                         if ( shutters )

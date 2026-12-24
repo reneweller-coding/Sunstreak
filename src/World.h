@@ -16,6 +16,7 @@
 #include "Models.h"
 #include "Season.h"
 #include "Track.h"
+#include "Upload.h"
 
 #include <condition_variable>
 #include <deque>
@@ -108,6 +109,7 @@ struct Chunk
 {
     long                  m_index = 0;      ///< chunk number (first segment / ChunkSegments)
     Vec3d                 m_origin;         ///< world position of the first segment's centre
+    Bounds                m_bounds;         ///< round all of its meshes, relative to the origin (what is out of view is not drawn)
     Mesh                  m_ground{};       ///< road and land
     Mesh                  m_props{};        ///< everything standing that belongs to the road (signs, gantries, bridges)
     Mesh                  m_scenery{};      ///< the scattered props: trees, rocks, houses, towers
@@ -143,6 +145,7 @@ struct BakedChunk
     std::vector<Zebra>    m_zebras;       ///< the zebra crossings
     std::vector<DogSpot>  m_dogs;         ///< the free dogs of its villages
     std::vector<PlayPatch> m_games;       ///< the patches where games are played
+    Bounds                m_bounds;         ///< round all of its meshes, relative to the origin
     float                 m_ms = 0.0f;    ///< how long the baking took
 };
 
@@ -158,6 +161,12 @@ inline bool upClose( const Chunk &c, double s )
 }
 
 /**
+ * @brief Sets the box round all of a baked chunk's meshes.
+ * @param[in,out] c  the chunk
+ */
+void boundChunk( BakedChunk &c );
+
+/**
  * @brief Where one of a stage's landmarks stands (a prop rule with PropRule::m_perStage).
  * @param[in]  seed   the track's seed
  * @param[in]  rule   the rule's index in its biome
@@ -168,6 +177,21 @@ inline bool upClose( const Chunk &c, double s )
  * @return the segment within the stage
  */
 long landmarkSpot( uint64_t seed, size_t rule, int k, long stage, long segments, bool &right );
+
+/**
+ * @brief Whether a segment lies in a village: one stretch of 250 to 550 m in roughly every other 800 m of the country.
+ * @param[in] seed  the track's seed
+ * @param[in] j     the segment
+ * @return true in a village
+ */
+bool inVillage( uint64_t seed, long j );
+
+/**
+ * @brief Whether a place is a town or a city whose houses stand all along the road (else villages here and there).
+ * @param[in] place  the place
+ * @return true for a town
+ */
+bool builtUp( const BiomeDef &place );
 
 /** @brief The chunks around the car. */
 class World
@@ -191,10 +215,11 @@ public:
 
     /**
      * @brief Builds chunks ahead and drops those behind. The first call after clear() bakes everything wanted at once
-     *        (up to maxBuilds); later calls hand the baking to the worker and upload at most maxBuilds finished chunks.
+     *        (up to maxBuilds); later calls hand the baking to the worker and copy what it finished to the GPU, at most
+     *        UploadBudget bytes a call (a chunk the car is about to reach goes at once).
      * @param[in,out] track      the track (generated further when needed)
      * @param[in]     s          the camera's distance along the road
-     * @param[in]     maxBuilds  chunks to upload at most this call
+     * @param[in]     maxBuilds  chunks to finish at most this call
      */
     void update( Track &track, double s, int maxBuilds );
 
@@ -252,17 +277,34 @@ public:
         m_seasons;   ///< how the seasons run (set while the worker stands still: before building, after clear())
 
 private:
+    /** @brief A baked chunk on its way to the GPU: shown only when it is all there. */
+    struct Pending
+    {
+        BakedChunk          m_baked;    ///< the triangles
+        Chunk               m_chunk;    ///< the chunk with its buffers, still being filled
+        std::vector<size_t> m_sizes;    ///< bytes of every buffer of every mesh
+        UploadCursor        m_cursor;   ///< how far the copying is
+    };
+
     /**
-     * @brief Uploads a baked chunk and appends it.
+     * @brief Makes the buffers of a baked chunk; finishUpload() fills them.
      * @param[in,out] baked  the triangles (moved from)
      */
-    void upload( BakedChunk &baked );
+    void startUpload( BakedChunk &&baked );
+
+    /**
+     * @brief Copies more of the chunk on its way; appends it once it is whole.
+     * @param[in,out] budget  bytes that may still go in this call (reduced by what went)
+     * @return true when the chunk was appended
+     */
+    bool finishUpload( size_t &budget );
 
     /** @brief The worker: bakes the requested chunks on its own track. */
     void work();
 
     const Models     *m_models = nullptr;   ///< prop prototypes
     std::deque<Chunk> m_chunks;             ///< ordered by index
+    std::unique_ptr<Pending> m_pending;     ///< the chunk on its way to the GPU (the next one after m_chunks)
 
     std::thread                m_thread;           ///< the worker
     std::mutex                 m_mutex;            ///< guards everything below

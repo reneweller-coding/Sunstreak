@@ -12,7 +12,7 @@
 #   wires      overhead cables in towns: tangle (thick bundles, coils), tidy (neat lines, many transformers), loose
 #              (a modest bundle), tram (contact wires over the road), none.
 #   tree       street trees in pits at the kerb, NAME or NAME*WEIGHT: PLANE LINDEN CHERRY GINKGO PALM BANYAN NEEM
-#              JACARANDA ORANGE CYPRESS MAPLE, or none.
+#              JACARANDA ORANGE CYPRESS MAPLE FLAMETREE POPLAR WILLOW, or none.
 #   furniture  what stands on the pavement: groups NAME[+NAME[+NAME]][*WEIGHT] of shapes of data/landmarks, the shapes
 #              of a group side by side, or none.
 #
@@ -41,6 +41,22 @@ lamp | country:PHILIPPINES, country:VIETNAM, country:INDONESIA, country:MALAYSIA
 lamp | place:NEW YORK | LAMP_CROOK_NY | reach=1.6
 lamp | place:PARIS | LAMP_CANDELABRA | reach=0
 lamp | place:BEIJING, place:SHANGHAI, place:CHONGQING | LAMP_LOTUS | reach=0
+# More towns of the west (package C1)
+lamp | place:VATICAN CITY | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MONTE CARLO, place:LUXEMBOURG | LAMP_CANDELABRA | reach=0
+lamp | place:GUANAJUATO | LAMP_WALL_LANTERN | reach=0.6
+
+# N3: Havana to Melbourne
+lamp | place:HAVANA | LAMP_CANDELABRA | reach=0
+lamp | place:NEW ORLEANS | LAMP_BRITISH | reach=0
+lamp | place:MONTREAL | LAMP_CROOK_NY | reach=1.6
+lamp | place:CUSCO | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MELBOURNE | LAMP_GLOBES | reach=0
+
+# Package N1: the new towns of northern and central Europe.
+lamp | place:PRAGUE, place:BUDAPEST, place:KRAKOW | LAMP_CANDELABRA | reach=0
+lamp | place:TALLINN, place:EDINBURGH | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MUNICH, place:DUBLIN | LAMP_CROWN_NL | reach=0
 
 # ---- Cables -----------------------------------------------------------------------------------------------------------
 wires | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | tangle
@@ -52,22 +68,38 @@ wires | place:BANGKOK, place:MUMBAI, place:DELHI, place:KATHMANDU VALLEY, place:
 wires | place:SAN FRANCISCO, place:TORONTO, place:PHILADELPHIA, place:MEXICO CITY | loose tram
 wires | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:HELSINKI, place:COLOGNE, place:MOSCOW, place:KYIV, place:ISTANBUL, place:ALEXANDRIA | tram
 wires | place:HONG KONG | tidy tram
+# More towns of the west (package C1)
+wires | place:NOVOSIBIRSK, place:VOLGOGRAD | tram
+wires | place:SEATTLE | loose tram
+wires | place:VLADIVOSTOK, place:JERSEY SHORE | loose
+wires | place:LA PAZ | tangle
+wires | place:BRASILIA, place:GOLD COAST, place:MONTE CARLO | none
+
+# N3: Havana to Melbourne
+wires | place:HAVANA | tangle
+wires | place:NEW ORLEANS, place:MELBOURNE | tram
+wires | place:MONTREAL, place:DAKAR | loose
+wires | place:CUSCO, place:CAPE TOWN | none
+
+# Package N1: the new towns of northern and central Europe.
+wires | place:VIENNA, place:PRAGUE, place:BUDAPEST, place:KRAKOW, place:MUNICH | tram
+wires | place:EDINBURGH, place:DUBLIN, place:BERGEN, place:TALLINN, place:COPENHAGEN | none
 
 # ---- Street trees -----------------------------------------------------------------------------------------------------
 tree | fleet:EUROPE | LINDEN*3 PLANE MAPLE
-tree | fleet:EASTERN | LINDEN*3 MAPLE
+tree | fleet:EASTERN | LINDEN*3 MAPLE POPLAR
 tree | fleet:BRITISH | PLANE*2 LINDEN CHERRY
 tree | fleet:NORTH_AMERICA | MAPLE*2 PLANE GINKGO
-tree | fleet:LATIN | JACARANDA*2 PALM PLANE
-tree | fleet:SOUTH_ASIA | NEEM*3 BANYAN
-tree | fleet:SOUTHEAST_ASIA | BANYAN*2 PALM NEEM
-tree | fleet:EAST_ASIA | GINKGO*2 PLANE CHERRY
+tree | fleet:LATIN | JACARANDA*2 PALM PLANE FLAMETREE
+tree | fleet:SOUTH_ASIA | NEEM*3 BANYAN FLAMETREE
+tree | fleet:SOUTHEAST_ASIA | BANYAN*2 PALM NEEM FLAMETREE*2
+tree | fleet:EAST_ASIA | GINKGO*2 PLANE CHERRY WILLOW
 tree | fleet:ARABIA | PALM*4 NEEM
 tree | fleet:AFRICA | NEEM*2 PALM JACARANDA
 tree | fleet:OCEANIA | PLANE JACARANDA PALM
 tree | fleet:ISLANDS | PALM*3 BANYAN
 tree | country:FRANCE, place:MADRID, place:LONDON | PLANE*5 LINDEN
-tree | country:ITALY, country:GREECE | PLANE CYPRESS ORANGE*2
+tree | country:ITALY, country:GREECE | PLANE CYPRESS ORANGE*2 POPLAR
 tree | place:ANDALUSIA, place:VALENCIA, country:MOROCCO, country:PORTUGAL | ORANGE*4 PALM
 tree | country:JAPAN | CHERRY*2 GINKGO
 tree | place:TOKYO | GINKGO*3 CHERRY
@@ -78,6 +110,33 @@ tree | place:LOS ANGELES, place:MIAMI BEACH, place:DUBAI, place:DOHA | PALM
 tree | place:BUENOS AIRES, country:SOUTH AFRICA | JACARANDA*4 PLANE
 tree | place:BANGKOK | BANYAN NEEM PALM
 tree | place:MUMBAI | BANYAN NEEM*2 PALM
+# More towns of the west (package C1)
+tree | place:MONTE CARLO, place:GOLD COAST | PALM
+tree | place:VATICAN CITY, place:VALLETTA, place:GUANAJUATO, place:LA PAZ | none
+tree | place:KYIV | PLANE*2 LINDEN*2 MAPLE
+tree | place:SOCHI | PALM*3 CYPRESS
+tree | place:VLADIVOSTOK, place:AMUR | LINDEN*2 MAPLE
+tree | place:SEATTLE | MAPLE*3 CYPRESS
+tree | place:LIMA COAST | PALM*3 JACARANDA
+tree | place:MONTERREY | PALM*2 JACARANDA
+tree | place:CURITIBA | JACARANDA*2 PLANE
+tree | place:BRASILIA | PALM*2 BANYAN
+
+# N3: Havana to Melbourne
+tree | place:HAVANA, place:CAPE TOWN | PALM
+tree | place:NEW ORLEANS | LINDEN
+tree | place:MONTREAL | MAPLE
+tree | place:BOGOTA, place:QUITO, place:CUSCO | none
+tree | place:NAIROBI | JACARANDA*4 PALM
+tree | place:DAKAR | PALM NEEM
+tree | place:MELBOURNE | PLANE
+
+# Package N1: the new towns of northern and central Europe.
+tree | place:VIENNA | LINDEN*3 MAPLE
+tree | place:MUNICH | MAPLE*3 LINDEN*2
+tree | place:DUBLIN | PLANE*2 LINDEN
+tree | place:KRAKOW, place:BUDAPEST | LINDEN*2 PLANE
+tree | place:PRAGUE, place:TALLINN, place:EDINBURGH, place:BERGEN | none
 
 # ---- Pavement furniture -----------------------------------------------------------------------------------------------
 furniture | all | BENCH_WOOD BIN_IRON ELECTRIC_CABINET PLANTER_FLOWERS
@@ -130,3 +189,54 @@ furniture | place:TBILISI | BENCH_WOOD*2 CAFE_TABLE_SET*2 PLANTER_FLOWERS WATER_
 furniture | place:CAIRO | WATER_JARS SHOE_SHINE_CHAIR CAFE_TABLE_SET*2 BENCH_STONE BIN_IRON
 furniture | place:FEZ, place:SANAA | WATER_JARS*2 CLAY_POT_STACK*2 BENCH_STONE WATER_FOUNTAIN_POST
 furniture | place:TEL AVIV | BIKE_HOOPS*2 CAFE_TABLE_SET*3 BENCH_WOOD*2 PLANTER_FLOWERS BUS_SHELTER_GLASS*0.5
+
+# More towns of the west (package C1)
+furniture | place:MONTE CARLO | BENCH_IRON PLANTER_FLOWERS*3 BOLLARDS_IRON*2 CAFE_TABLE_SET BIN_GREEN_HOOP
+furniture | place:VALLETTA | BENCH_STONE BOLLARDS_STONE*2 CAFE_TABLE_SET*2 PILLAR_BOX RED_PHONE_BOX
+furniture | place:LUXEMBOURG | BENCH_IRON BIN_GREEN_HOOP BOLLARDS_IRON*2 PLANTER_FLOWERS*2 BIKE_HOOPS
+furniture | place:GUANAJUATO | BENCH_IRON*3 PLANTER_FLOWERS*2 SHOE_SHINE_CHAIR BIN_GREEN_HOOP
+furniture | place:CURITIBA | CURITIBA_TUBE_STOP BRAZILIAN_POST_BOX BENCH_IRON BIN_POLE*2 PLANTER_FLOWERS
+
+
+# ---- Further towns of Africa, Arabia and Asia -------------------------------------------------------------------------
+lamp | place:SIDI BOU SAID | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:YAMOUSSOUKRO | LAMP_GULF_DOUBLE | reach=2.8
+lamp | place:TEHRAN, place:ISLAMABAD | LAMP_EAST_TWIN | reach=2.8
+lamp | place:ISFAHAN, place:DELHI, place:TIANJIN | LAMP_CANDELABRA | reach=0
+lamp | place:YANGON | LAMP_TUBE_INDIA | reach=2.4
+lamp | place:SEOUL, place:CHANDIGARH | PLAIN
+wires | place:SIDI BOU SAID, place:YAMOUSSOUKRO, place:KUWAIT CITY, place:ASTANA | none
+wires | place:TEHRAN, place:CHANDIGARH, place:XIAN, place:TIANJIN | tidy
+wires | place:ISFAHAN, place:ISLAMABAD, place:SHANGHAI, place:WUHAN | loose
+tree | place:SIDI BOU SAID | ORANGE*2 PALM CYPRESS
+tree | place:YAMOUSSOUKRO, place:KUWAIT CITY | PALM
+tree | place:TEHRAN | PLANE*3 POPLAR
+tree | place:SHANGHAI, place:WUHAN | PLANE*2 WILLOW
+tree | place:ISFAHAN | PLANE*3 CYPRESS
+tree | place:ASTANA | LINDEN
+tree | place:ISLAMABAD | JACARANDA*2 NEEM PLANE
+tree | place:DELHI | NEEM*3 JACARANDA
+tree | place:CHANDIGARH | JACARANDA*2 NEEM BANYAN
+tree | place:XIAN | GINKGO LINDEN
+tree | place:TIANJIN | PLANE*2 LINDEN
+tree | place:SEOUL | GINKGO*4 CHERRY
+furniture | place:SIDI BOU SAID | BLUE_JAR_BOUGAINVILLEA*4 BLUE_JAR_BOUGAINVILLEA+BLUE_JAR_BOUGAINVILLEA*2 CAFE_TABLE_SET BOLLARDS_STONE BENCH_STONE
+furniture | place:TEHRAN, place:ISFAHAN | JUBE_CHANNEL*5 BENCH_STONE PLANTER_FLOWERS BIN_IRON ELECTRIC_CABINET
+furniture | place:ASTANA | BENCH_IRON BIN_IRON PLANTER_FLOWERS*2 BUS_SHELTER_GLASS STREET_CLOCK*0.5
+furniture | place:ISLAMABAD | PLANTER_FLOWERS*3 BENCH_STONE BIN_POLE BOLLARDS_STONE
+furniture | place:CHANDIGARH | BENCH_STONE*2 PLANTER_FLOWERS BIN_POLE BUS_SHELTER_GLASS BIKE_HOOPS
+furniture | place:YANGON | WATER_JARS*3 FLOWER_GARLAND_TABLE CLAY_POT_STACK BIN_POLE CAFE_TABLE_SET
+furniture | place:JAKARTA | PARKED_SCOOTERS*5 BIN_POLE FLOWER_GARLAND_TABLE PLANTER_FLOWERS
+furniture | place:SHANGHAI | BIKE_HOOPS*2 PARKED_SCOOTERS*2 BENCH_STONE BINS_SORTED PLANTER_FLOWERS
+furniture | place:SEOUL | DRINKS_MACHINE PARKED_SCOOTERS*2 BIKE_HOOPS BINS_SORTED BIN_POLE ELECTRIC_CABINET
+furniture | place:TIANJIN | BENCH_IRON BOLLARDS_IRON*2 PLANTER_FLOWERS STREET_CLOCK*0.5
+
+# Package N1: the new towns of northern and central Europe.
+furniture | place:VIENNA | CAFE_TABLE_SET*3 BENCH_IRON GERMAN_POST_BOX ADVERTISING_COLUMN STREET_CLOCK*0.5 BOLLARDS_IRON PLANTER_FLOWERS
+furniture | place:PRAGUE, place:KRAKOW | BENCH_IRON BOLLARDS_STONE*2 CAFE_TABLE_SET*2 BIN_IRON PLANTER_FLOWERS
+furniture | place:BUDAPEST | BENCH_IRON CAFE_TABLE_SET*2 BOLLARDS_IRON ADVERTISING_COLUMN*0.5 BIN_GREEN_HOOP
+furniture | place:MUNICH | BIKE_HOOPS*3 CAFE_TABLE_SET*2 GERMAN_POST_BOX BENCH_WOOD ADVERTISING_COLUMN YELLOW_PHONE_BOX*0.5 PLANTER_FLOWERS
+furniture | place:COPENHAGEN | BIKE_HOOPS*8 BIKE_HOOPS+BIKE_HOOPS*4 BENCH_WOOD CAFE_TABLE_SET BOLLARDS_IRON
+furniture | place:TALLINN | BENCH_WOOD BOLLARDS_STONE SAND_BOX_RED BIN_IRON CAFE_TABLE_SET*0.5
+furniture | place:DUBLIN | IRISH_POST_BOX*2 BOLLARDS_IRON*3 BIN_IRON BENCH_WOOD BUS_STOP_POLE
+furniture | place:EDINBURGH | RED_PHONE_BOX PILLAR_BOX BOLLARDS_IRON*2 BENCH_IRON BIN_IRON STREET_CLOCK*0.4

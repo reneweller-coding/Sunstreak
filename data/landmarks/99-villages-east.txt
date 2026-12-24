@@ -1,0 +1,1075 @@
+# Villages of Africa, Arabia and Asia (package V2): the plain houses of their peoples and climates, and houses of
+# worship of their own. data/architecture.txt puts them in the place of the general village buildings; some of the
+# houses of worship are also strewn in countries whose places name none. Colour A: walls, B: roofs.
+
+shape VE_ROUND_HUT
+    # A round house under a cone of thatch, the wall washed in the earth of the place.
+    cyl 0 0 0 3 3 0.05 10 9A8264
+    cyl 0 0 0 2.3 2.3 2.2 12 A
+    spire 0 2 0 3 2.6 12 B
+    spire 0 3.6 0 1.45 1.4 10 B:0.85
+    box 2.3 0.8 0 0.02 0.8 0.4 3A2A1C
+    box 1.915 1.4 1.3 0.015 0.22 0.22 2A2018
+
+shape VE_ROUND_PAIR
+    # Two round houses of a family on a swept yard, a low wall of mud between them.
+    box 0 0.03 0 3.6 0.03 5 9A8264
+    cyl -0.6 0 -2.6 1.9 1.9 2 10 A
+    spire -0.6 1.8 -2.6 2.4 2.4 10 B
+    cyl 0.2 0 2.6 1.7 1.7 1.8 10 A:0.9
+    spire 0.2 1.65 2.6 2.2 2.1 10 B:0.9
+    box 1.32 0.7 -2.6 0.02 0.7 0.35 3A2A1C
+    box 1.92 0.65 2.6 0.02 0.65 0.35 3A2A1C
+    box 1.6 0.5 0 0.18 0.5 1 A:0.85
+
+shape VE_MUD_THATCH
+    # A long house of mud brick under a thick hipped roof of grass.
+    box 0 0.03 0 3 0.03 4.2 9A8264
+    box 0 1.2 0 2.4 1.2 3.6 A
+    hip 0 2.4 0 2.4 3.6 1.9 0.5 B
+    box 0 4.31 0 0.12 0.11 1.6 B:0.8
+    box 2.42 0.9 -0.8 0.02 0.9 0.45 3A2A1C
+    box 2.415 1.4 1.6 0.015 0.35 0.35 2A2018
+    box 2.415 1.4 -2.6 0.015 0.35 0.35 2A2018
+    box 0 0.175 0 2.42 0.175 3.62 A:0.75
+
+shape VE_TIN_HOUSE
+    # A block house with a gabled roof of corrugated iron, painted door and shutters.
+    box 0 0.03 0 3.2 0.03 4.3 A89880
+    box 0 1.3 0 2.7 1.3 3.8 A
+    gable 0 2.6 0 2.7 3.8 1.3 0.4 B A
+    box 2.72 1 0 0.02 1 0.5 3A6A8A
+    box 2.73 1.45 -2.2 0.03 0.5 0.55 3A6A8A
+    box 2.73 1.45 2.2 0.03 0.5 0.55 3A6A8A
+    box 0 0.2 0 2.72 0.2 3.82 A:0.7
+    repeat 7 0 0 1.2
+    tube 0 3.93 -3.6 2.9 2.62 -3.6 0.03 3 B:0.8
+
+shape VE_DEEP_THATCH
+    # A house of the Fouta: a low ring of wall and a great bell of thatch that comes down to head height.
+    cyl 0 0 0 3.7 3.7 0.05 10 9A8264
+    cyl 0 0 0 2.7 2.7 1.7 12 A
+    spire 0 1.55 0 3.7 4 14 B
+    cyl 0 1.5 0 3.72 3.5 0.25 14 B:0.75
+    box 2.7 0.725 0 0.02 0.725 0.45 3A2A1C
+    box 2.7 0.06 0 0.06 0.06 0.7 D8D0B8
+
+shape VE_TUKUL
+    # A tall round tukul of the Nile swamps: mud wall, a high pointed roof of grass in layers.
+    cyl 0 0 0 2.7 2.7 0.05 10 9A8264
+    cyl 0 0 0 2.1 2.1 1.5 10 A
+    spire 0 1.35 0 2.7 4.6 12 B
+    cyl 0 2.3 0 2.18 1.9 0.25 12 B:0.75
+    cyl 0 3.6 0 1.45 1.2 0.2 10 B:0.75
+    tube 0 5.6 0 0 6.6 0 0.07 4 5A4A38
+    box 2.1 0.55 0 0.02 0.55 0.4 3A2A1C
+
+shape VE_TATA
+    # A tata somba of the Batammariba: a little castle of mud, round turrets with pointed thatch joined by walls.
+    cyl 0 0 0 4 4 0.05 10 9A8264
+    cyl 0 0 0 2.2 2 3 10 A
+    box 0 3 0 2.25 0.1 2.25 A:0.85
+    mirror
+    cyl 1.6 0 2.2 1.05 0.95 3.9 8 A
+    mirror
+    spire 1.6 3.8 2.2 1.35 1.6 8 B
+    cyl -2.2 0 0 1.2 1.1 3.6 8 A
+    spire -2.2 3.5 0 1.5 1.7 8 B
+    box 1.6 1.3 0 0.5 1.3 1.4 A
+    box 2.12 0.7 0 0.02 0.7 0.35 1E140C
+    repeat 3 0 0 0.8
+    tube 2 2.45 -0.8 2.35 2.45 -0.8 0.06 3 4A3424
+
+shape VE_MAASAI
+    # A Maasai house of the enkang: low and rounded, plastered over a frame of bent poles, a thorn fence by it.
+    box 0 0.03 0 2.6 0.03 4 9A8264
+    box 0 0.65 0 1.6 0.65 3 A
+    tube 0 1.2 -3 0 1.2 3 1.55 10 B
+    mirror
+    blob 0 1.1 3 1.5 1.5 0.9 B
+    box 1.62 0.6 -1.8 0.02 0.6 0.35 1A120A
+    repeat 9 0 0 0.9
+    blob -2.2 0.4 -3.6 0.4 0.5 0.5 7A6A48 0.7
+
+shape VE_AQAL
+    # An aqal of the Somali herders: a dome of bent poles covered in woven mats and cloth.
+    cyl 0 0 0 2.7 2.7 0.05 10 9A8264
+    dome 0 0 0 2.5 2.1 A
+    halo 0 0.7 0 2.42 0.06 12 B
+    halo 0 1.45 0 1.85 0.05 12 B:0.8
+    box 2.35 0.6 0 0.15 0.6 0.45 2A1A10
+    blob -0.4 0.8 1.9 0.9 0.7 0.5 B
+
+shape VE_BIJAGOS
+    # A round house of the Bijagos islands: a ring of posts carries the deep thatch round a mud drum.
+    cyl 0 0 0 3.4 3.4 0.05 10 9A8264
+    cyl 0 0 0 2.1 2.1 1.7 12 A
+    spire 0 1.6 0 3.4 3 14 B
+    ring 8 3 0.4
+    tube 0 0 0 0 1.95 0 0.08 3 5A4028
+    box 2.1 0.65 0 0.02 0.65 0.35 3A2A1C
+
+shape VE_LAVA_HOUSE
+    # A house of Fogo built of black lava blocks: a flat concrete roof, a coloured door and window frames.
+    box 0 0.03 0 2.6 0.03 3.6 3A3634
+    box 0 1.3 0 2.4 1.3 3.3 3A3634
+    box 0 2.725 0 2.5 0.125 3.4 A
+    box 2.42 1 0.4 0.02 1 0.6 A
+    box 2.47 0.925 0.4 0.02 0.925 0.45 B
+    box 2.42 1.5 -1.8 0.02 0.55 0.55 A
+    box 2.455 1.5 -1.8 0.015 0.35 0.35 2A2018
+    box 2.42 1.5 2.2 0.02 0.55 0.55 A
+    box 2.455 1.5 2.2 0.015 0.35 0.35 2A2018
+
+shape VE_SAHEL_COMPOUND
+    # A Sahel compound: a wall of mud round the yard, a flat-roofed house inside, horn pinnacles and roof spouts.
+    box 0 0.03 0 3.7 0.03 4.6 B09060
+    box -1.4 1.7 -0.8 2 1.7 3 A
+    box 2.9 0.95 -2.9 0.2 0.95 1.4 A:0.92
+    box 2.9 0.95 2.6 0.2 0.95 1.7 A:0.92
+    box 0.6 0.95 4.2 2.5 0.95 0.2 A:0.92
+    box 0.6 0.95 -4.2 2.5 0.95 0.2 A:0.92
+    mirror
+    spire 2.9 1.8 0.95 0.3 0.8 6 A
+    repeat 4 0 0 2
+    spire 0.55 3.35 -3.8 0.28 0.9 6 A
+    repeat 3 0 0 1.6
+    tube 0.5 3 -2.4 1.2 2.85 -2.4 0.07 3 5A3E26
+    box 0.62 1 -0.8 0.02 1 0.45 3A2A1C
+
+shape VE_ATLAS
+    # A kasbah house of the High Atlas: red pise, tapering corner towers with stepped crowns, tiny windows.
+    box 0 2.5 0 3 2.5 3.2 A
+    mirrorx
+    mirror
+    tbox 2.7 0 2.9 0.9 0.9 2.7 6.8 2.9 0.65 0.65 A:0.93
+    mirrorx
+    mirror
+    tbox 2.7 6.8 2.9 0.75 0.75 2.7 7.2 2.9 0.75 0.75 E0C8A0
+    mirrorx
+    mirror
+    spire 2.7 7.2 2.9 0.35 0.7 4 A
+    box 3.02 4.45 0 0.02 0.2 2.1 E0C8A0
+    box 3.02 1.05 0 0.02 1.05 0.55 3A2A1C
+    repeat 4 0 0 1.1
+    box 3.015 3.5 -1.65 0.015 0.4 0.18 2A2018
+    merlons 3 5 -2 3 5 2 0.22 A
+    merlons -3 5 -2 -3 5 2 0.22 A
+
+shape VE_OMAN_HOUSE
+    # A house of the Omani mountains: plastered stone, a crenellated roof, arched windows and a carved door.
+    box 0 0.03 0 3.4 0.03 4 B8A078
+    box 0 2.6 0 3.2 2.6 3.8 A
+    box 3.22 1.1 0 0.02 1.1 0.65 5A3A22
+    blob 3.2 2.2 0 0.03 0.45 0.65 5A3A22
+    repeat 3 0 0 2.4
+    box 3.215 3.8 -2.4 0.015 0.5 0.35 2A2018
+    repeat 3 0 0 2.4
+    blob 3.2 4.3 -2.4 0.03 0.3 0.35 2A2018
+    box 3.22 3.06 0 0.02 0.06 3.8 B
+    merlons 3.2 5.2 -3.8 3.2 5.2 3.8 0.22 A
+    merlons -3.2 5.2 -3.8 -3.2 5.2 3.8 0.22 A
+
+shape VE_NILE_HOUSE
+    # A village house of the Nile: plastered mud brick, painted round the door, reeds stacked on the flat roof.
+    box 0 0.03 0 3.2 0.03 3.9 B8A078
+    box 0 1.8 0 3 1.8 3.6 A
+    box 0 3.775 0 3.08 0.175 3.68 A:0.9
+    box -0.6 4.15 -0.8 2 0.25 2.2 B89858
+    box -1.2 4.75 2.2 1.4 0.85 1.1 A:0.95
+    box 3.01 1.3 0.4 0.01 1.3 0.85 B
+    box 3.04 1.05 0.4 0.02 1.05 0.5 4A7A5A
+    box 3.02 2.3 -2.2 0.02 0.45 0.45 B
+    box 3.055 2.3 -2.2 0.015 0.3 0.28 2A2018
+    box 3.02 2.3 2.6 0.02 0.45 0.45 B
+    box 3.055 2.3 2.6 0.015 0.3 0.28 2A2018
+    box 3.4 0.225 -2.2 0.35 0.225 0.9 A:0.85
+
+shape VE_SIWA
+    # A house of Siwa of kershef, the salty mud: rough soft walls, palm beams and a palm-wood door.
+    box 0 0.03 0 3 0.03 3.6 C8A870
+    tbox 0 0 0 2.8 3.3 0 3.2 0 2.55 3.05 A
+    tbox -0.5 3.2 -0.9 1.9 1.9 -0.5 5 -0.9 1.75 1.75 A:0.94
+    repeat 7 0 0 0.9
+    blob 2.4 3.2 -2.7 0.35 0.28 0.45 A 0.6
+    repeat 5 0 0 1.2
+    tube 2.4 2.75 -2.4 2.95 2.75 -2.4 0.08 4 5A3E26
+    box 2.72 0.9 0.3 0.02 0.9 0.425 6A4A2A
+    box 2.675 1.8 -1.8 0.015 0.25 0.28 2A2018
+    box 1.315 4.2 -0.9 0.015 0.3 0.3 2A2018
+
+shape VE_MUD_FLAT
+    # A flat-roofed house of earth with a walled yard before one half, poplar beams under the roof.
+    box 0 0.03 0 3.5 0.03 4.4 A89070
+    box -0.6 1.55 0 2.6 1.55 4.2 A
+    box -0.6 3.2 0 2.72 0.1 4.32 A:0.85
+    box -1.4 4.25 -2 1.7 0.95 2 A:0.95
+    box 3 1 2.3 0.18 1 1.9 A:0.9
+    box 2.4 1 4.2 0.6 1 0.18 A:0.9
+    repeat 8 0 0 1.05
+    tube 1.9 2.95 -3.7 2.35 2.95 -3.7 0.07 3 5A3E26
+    box 2.02 1 -1.2 0.02 1 0.475 B
+    box 2.015 1.9 -3 0.015 0.4 0.35 2A2018
+    box 2.015 1.9 0.8 0.015 0.4 0.35 2A2018
+    box 0.315 4.3 -2 0.015 0.35 0.35 2A2018
+
+shape VE_PLAINS_HOUSE
+    # A house of the north Indian plain: painted plaster, a verandah on pillars, a parapet and a stair to the roof.
+    box 0 0.03 0 3.8 0.03 4.2 A89880
+    box -0.6 1.7 0 2.6 1.7 4 A
+    box 2.7 2.925 0 0.9 0.125 4 B
+    repeat 4 0 0 2.5
+    box 3.45 1.4 -3.75 0.13 1.4 0.13 B
+    box -0.6 3.5 0 2.7 0.1 4.1 B
+    box 1.9 3.9 0 0.1 0.3 4 A
+    box -2 4.6 -2.4 1.2 1 1.6 A:0.95
+    cyl -1.6 3.6 2.6 0.6 0.6 1.1 8 2A2A2E
+    box 2.02 1.15 0 0.02 1.15 0.5 3A6A9A
+    box 2.03 1.6 -2.4 0.03 0.55 0.55 3A6A9A
+    box 2.03 1.6 2.4 0.03 0.55 0.55 3A6A9A
+
+shape VE_INDIA_THATCH
+    # A village house of eastern India: red or ochre mud walls, white patterns, a heavy hipped thatch.
+    box 0 0.03 0 3.4 0.03 4.4 9A8264
+    box 0 1.1 0 2.6 1.1 3.7 A
+    hip 0 2.2 0 2.6 3.7 2.2 0.65 B
+    box 0 0.275 0 2.62 0.275 3.72 A:0.65
+    box 2.62 0.66 0 0.01 0.06 3.7 F0E8D8
+    box 2.64 0.85 0 0.02 0.85 0.425 3A2A1C
+    repeat 8 0 0 0.45
+    tri 2.63 0.75 -2.9 2.63 0.75 -2.55 2.63 1.15 -2.72 F0E8D8
+    box 2.635 1.35 2.2 0.015 0.3 0.3 2A2018
+
+shape VE_BHUNGA
+    # A bhunga of Kutch: a round mud house washed white, mirror-work colours round the door, a pointed thatch.
+    cyl 0 0 0 3 3 0.05 10 D8CCB0
+    cyl 0 0 0 2.4 2.4 2.3 14 A
+    spire 0 2.1 0 3 2.8 14 B
+    cyl 0 0.3 0 2.43 2.43 0.18 14 B83A2A
+    cyl 0 1.75 0 2.43 2.43 0.14 14 2A7A6A
+    box 2.4 0.95 0 0.05 0.95 0.65 C8502A
+    box 2.47 0.8 0 0.02 0.8 0.4 3A2A1C
+    mirror
+    box 2.05 1.25 1.4 0.1 0.28 0.28 2A5A8A
+    spire 0 4.8 0 0.18 0.6 5 C83A2A
+
+shape VE_BENGAL_HUT
+    # A house of the delta on a raised plinth of mud: woven walls, a tin roof with bent eaves.
+    box 0 0.03 0 3.3 0.03 4.2 7A6A50
+    box 0 0.3 0 3.2 0.3 4 8A7458
+    box -0.3 1.7 0 2.3 1.1 3.4 A
+    gable -0.3 2.8 0 2.3 3.4 1.7 0.55 B A
+    gable -0.3 2.85 0 1.6 3.55 1.95 0.05 B:0.9 A
+    box 2.02 1.5 0 0.02 0.9 0.45 3A2A1C
+    box 2.015 1.8 -2.2 0.015 0.4 0.4 2A2018
+    box 2.015 1.8 2.2 0.015 0.4 0.4 2A2018
+    repeat 3 0 0 2.9
+    tube 2.9 0.6 -2.9 2.9 2.5 -2.9 0.07 4 6A5030
+
+shape VE_NAGA_HOUSE
+    # A house of the Naga hills: timber walls, a tall front gable with crossed horns, a roof that sweeps low.
+    box 0 0.03 0 4.2 0.03 3.3 6A5840
+    box -0.3 1.15 0 3.4 1.15 2.4 A
+    quad -4.4 1.542 3.1 3.8 1.542 3.1 3.8 4.9 0 -4.4 4.9 0 B
+    quad 3.8 1.542 -3.1 -4.4 1.542 -3.1 -4.4 4.9 0 3.8 4.9 0 B
+    tri 3.1 2.3 2.4 3.1 2.3 -2.4 3.1 4.9 0 A:0.85
+    tri -3.7 2.3 -2.4 -3.7 2.3 2.4 -3.7 4.9 0 A:0.85
+    tube 3.8 4.9 0 4 6.2 -0.9 0.09 4 3A2A1C
+    tube 3.8 4.9 0 4 6.2 0.9 0.09 4 3A2A1C
+    box 3.12 0.95 0 0.02 0.95 0.55 2A1C12
+    mirror
+    box 3.13 1.2 1.5 0.03 0.9 0.18 8A2A20
+    box 3.13 2.35 0 0.03 0.1 2.4 8A2A20
+
+shape VE_JAVA_HOUSE
+    # A Javanese house: a deep front porch and a roof of red tiles that rises to a short high ridge.
+    box 0 0.03 0 3.9 0.03 4.5 A89880
+    box -0.8 1.45 0 2.3 1.45 3.8 A
+    hip 0 2.9 0 3 3.9 1 0.6 B
+    gable 0 3.6 0 1.3 1.9 1.7 0.2 B:0.9 B:0.8
+    repeat 4 0 0 2.4
+    tube 2.9 0 -3.6 2.9 2.9 -3.6 0.09 6 6A4A2A
+    box 1.52 1.1 0 0.02 1.1 0.6 2A5A4A
+    box 1.53 1.5 -2.3 0.03 0.6 0.6 2A5A4A
+    box 1.53 1.5 2.3 0.03 0.6 0.6 2A5A4A
+
+shape VE_CN_HOUSE
+    # A country house of south China: whitewashed walls, stepped gable ends and a roof of dark tiles.
+    box 0 0.03 0 3.4 0.03 4.3 8A8478
+    box 0 2.1 0 3 2.1 4 A
+    gable 0 4.2 0 3 3.95 1.5 0.35 B A
+    mirror
+    box 0 5.1 4.1 1.1 0.9 0.16 A
+    mirror
+    box 0 6.09 4.1 1.25 0.09 0.22 B
+    mirror
+    box 0 4.65 4.1 2.4 0.45 0.16 A
+    mirror
+    box 0 5.19 4.1 2.55 0.09 0.22 B
+    box 3.02 1.15 0 0.02 1.15 0.6 7A2A20
+    mirror
+    box 3.02 1.3 0.85 0.02 0.9 0.12 C83A2A
+    repeat 2 0 0 4.4
+    box 3.015 1.6 -2.2 0.015 0.45 0.45 2A2018
+    repeat 3 0 0 2.2
+    box 3.015 3.2 -2.2 0.015 0.35 0.35 2A2018
+
+shape VE_CN_FARM
+    # A farmhouse of north China: a long single storey of brick facing the sun, grey tiles, maize under the eaves.
+    box 0 0.03 0 3.3 0.03 4.8 B0A088
+    box -0.4 1.45 0 2.3 1.45 4.4 A
+    gable -0.4 2.9 0 2.3 4.4 1.5 0.45 B A
+    box -0.4 4.45 0 0.14 0.1 4.6 B:0.75
+    box 1.92 1.1 0 0.02 1.1 0.55 8A2A20
+    mirror
+    box 1.92 1.6 2.4 0.02 0.8 1.2 4A6A8A
+    mirror
+    box 1.95 1.6 2.4 0.01 0.8 0.04 E8E0D0
+    mirror
+    box 1.95 1.6 2.4 0.01 0.04 1.2 E8E0D0
+    mirror
+    box 2.02 1.75 0.95 0.1 0.65 0.22 E0A828
+    mirror
+    box 1.93 1.2 0.68 0.01 0.8 0.09 C83A2A
+
+shape VE_JP_HOUSE
+    # A Japanese country house: two storeys, a heavy roof of grey tiles, a tiled eave between the floors, sliding screens.
+    box 0 0.03 0 3.7 0.03 4.8 8A867C
+    box 0 1.35 0 2.9 1.35 4.2 A
+    hip 0 2.7 0 2.9 4.2 0.7 0.75 B
+    box -0.4 3.8 0 2.3 1.1 3.2 A
+    gable -0.4 4.9 0 2.3 3.2 1.5 0.55 B A
+    box -0.4 6.45 0 0.14 0.1 3.7 B:0.75
+    box 2.92 1.15 -1.4 0.02 1 1.7 EDE8DA
+    repeat 5 0 0 0.8
+    box 2.95 1.15 -3 0.01 1 0.03 4A3424
+    box 2.92 1 2 0.02 1 0.65 4A3424
+    box 1.92 3.8 -0.6 0.02 0.6 1.5 EDE8DA
+    box 1.95 3.8 -0.6 0.01 0.6 0.03 4A3424
+    box 1.915 3.8 2 0.015 0.45 0.55 2A2018
+    box 2.92 0.15 0 0.01 0.15 4.2 4A3424
+
+shape VE_JP_NORTH
+    # A house of Hokkaido: board walls and a steep roof of painted sheet steel that sheds the snow, a red chimney.
+    box 0 0.03 0 3.5 0.03 4 8A867C
+    box 0 1.5 0 2.8 1.5 3.5 A
+    quad -3.25 2.627 3.95 3.25 2.627 3.95 3.25 5.9 0 -3.25 5.9 0 B
+    quad 3.25 2.627 -3.95 -3.25 2.627 -3.95 -3.25 5.9 0 3.25 5.9 0 B
+    tri 2.8 3 3.5 2.8 3 -3.5 2.8 5.9 0 A
+    tri -2.8 3 -3.5 -2.8 3 3.5 -2.8 5.9 0 A
+    box -1.2 5.3 -1.6 0.3 1.3 0.3 8A3A2A
+    box 2.82 1.05 1.8 0.02 1.05 0.5 3A3A3A
+    box 3.1 2.375 1.8 0.4 0.075 0.8 B
+    casements 2.8 0.9 -2.9 0 1 3.6 1.5 2 1 1 1 F4F2EA
+    casements 2.8 3.2 -1.5 0 1 3 1.2 2 1 0.8 0.8 F4F2EA
+
+shape VE_JEJU
+    # A thatched house of Jeju: walls of black lava stone, a low round roof roped down against the wind, a stone wall.
+    box 0 0.03 0 3.5 0.03 4.6 7A7060
+    box -0.3 1 0 2.4 1 3.5 4A4642
+    tbox -0.3 2 0 3 4.1 -0.3 3 0 2.2 3.3 B
+    tbox -0.3 3 0 2.2 3.3 -0.3 3.55 0 0.8 2 B
+    repeat 6 0 0 1.2
+    tube 2.72 2 -3 1.9 3.05 -3 0.035 3 5A4A30
+    box 2.12 0.85 0 0.02 0.85 0.5 6A4A2A
+    box 2.115 1.2 -2 0.015 0.35 0.4 D8CCB0
+    box 2.115 1.2 2 0.015 0.35 0.4 D8CCB0
+    repeat 4 0 0 0.95
+    blob 3.1 0.4 -4.1 0.4 0.45 0.55 3A3634 0.6
+    repeat 4 0 0 0.95
+    blob 3.1 0.4 1.3 0.4 0.45 0.55 3A3634 0.6
+
+shape VE_HILL_VILLA
+    # A hill-station house of the highlands: rendered walls, dark timber, a steep tiled gable to the road.
+    box 0 0.03 0 3.6 0.03 3.9 8A867C
+    box 0 2.3 0 3 2.3 3.4 A
+    quad -3.45 4.176 3.85 3.45 4.176 3.85 3.45 7.8 0 -3.45 7.8 0 B
+    quad 3.45 4.176 -3.85 -3.45 4.176 -3.85 -3.45 7.8 0 3.45 7.8 0 B
+    tri 3 4.6 3.4 3 4.6 -3.4 3 7.8 0 A
+    tri -3 4.6 -3.4 -3 4.6 3.4 -3 7.8 0 A
+    box 3.02 2.775 0 0.02 0.075 3.4 5A3A28
+    tube 3.03 4.6 0 3.03 7.6 0 0.08 3 5A3A28
+    box 3.02 1.1 0 0.02 1.1 0.55 5A3A28
+    casements 3 0.8 0.9 0 1 2.4 1.6 2 1 0.8 1 F4F2EA
+    casements 3 0.8 -3.3 0 1 2.4 1.6 2 1 0.8 1 F4F2EA
+    casements 3 3 -2.6 0 1 5.2 1.4 3 1 0.9 1 F4F2EA
+
+shape VE_MAGHREB_MOSQUE
+    # A Moroccan mosque: a square minaret with bands of green tiles and a lantern, the hall under a green tiled roof.
+    box -0.6 2.1 -1.4 3.2 2.1 3.4 E8D4B8
+    hip -0.6 4.2 -1.4 3.2 3.4 1.3 0 2E7A50
+    box 0.8 6 3.5 1.5 6 1.5 D8A878
+    box 0.8 10.8 3.5 1.58 0.6 1.58 2E7A50
+    box 0.8 7.5 3.5 1.56 0.1 1.56 2E7A50
+    merlons 2.3 12 2 2.3 12 5 0.22 D8A878
+    merlons -0.7 12 2 -0.7 12 5 0.22 D8A878
+    box 0.8 12.8 3.5 0.65 0.8 0.65 D8A878
+    dome 0.8 13.6 3.5 0.65 0.6 2E7A50
+    tube 0.8 14.1 3.5 0.8 14.9 3.5 0.04 3 D8B030
+    hoop 0.8 15.1 3.5 0.22 0.04 8 D8B030
+    box 2.33 8.9 3.5 0.02 0.8 0.35 2A2018
+    box 2.33 5.4 3.5 0.02 0.6 0.3 2A2018
+    box 2.62 1.5 -1.4 0.03 1.5 0.9 2E7A50
+    blob 2.62 3 -1.4 0.04 0.6 0.9 5A3A22
+
+shape VE_TUNIS_MOSQUE
+    home ALGERIA | 0.002 15 90 | country
+    # A mosque of Tunisia and Algeria: white walls, blue doors, an eight-sided minaret with a gallery and a green cap.
+    box -0.4 2 -1.6 3.2 2 3.2 F4F2EA
+    dome -0.4 4 -1.6 1.7 1.5 F4F2EA
+    tube -0.4 5.4 -1.6 -0.4 6.2 -1.6 0.04 3 D8B030
+    hoop -0.4 6.4 -1.6 0.22 0.04 8 D8B030
+    cyl 0.6 0 3.4 1.35 1.35 10.5 8 F4F2EA
+    cyl 0.6 10.5 3.4 1.75 1.75 0.35 8 2A6AB0
+    cyl 0.6 10.85 3.4 0.85 0.85 1.9 8 F4F2EA
+    spire 0.6 12.75 3.4 1.1 1.3 8 2E7A50
+    tube 0.6 13.9 3.4 0.6 14.7 3.4 0.04 3 D8B030
+    hoop 0.6 14.9 3.4 0.22 0.04 8 D8B030
+    box 2.82 1.4 -1.6 0.03 1.4 0.8 2A6AB0
+    blob 2.82 2.8 -1.6 0.04 0.55 0.8 2A6AB0
+    repeat 2 0 0 3.6
+    box 2.82 2.4 -3.6 0.02 0.5 0.35 2A6AB0
+
+shape VE_EGYPT_MOSQUE
+    home EGYPT, SUDAN | 0.002 15 90 | country
+    # An Egyptian village mosque: a sandy hall with striped arches and a slim minaret stepped in three stages with two galleries.
+    box -0.6 2.3 -1.4 3.2 2.3 3.4 D8C094
+    merlons 2.6 4.6 -4.8 2.6 4.6 2 0.22 D8C094
+    dome -1 4.6 -1.4 1.5 1.8 8FA088
+    box 0.8 3.2 3.5 1.1 3.2 1.1 E0CCA0
+    cyl 0.8 6.4 3.5 1.45 1.45 0.3 8 B89868
+    cyl 0.8 6.7 3.5 0.8 0.8 3.6 8 E0CCA0
+    cyl 0.8 10.3 3.5 1.15 1.15 0.25 8 B89868
+    cyl 0.8 10.55 3.5 0.55 0.55 2.4 8 E0CCA0
+    blob 0.8 13.5 3.5 0.65 0.85 0.65 8FA088
+    tube 0.8 14.2 3.5 0.8 15 3.5 0.04 3 D8B030
+    hoop 0.8 15.2 3.5 0.22 0.04 8 D8B030
+    box 2.62 1.5 -1.4 0.03 1.5 0.8 3A6A4A
+    repeat 5 0 0.28 0
+    box 2.62 3.1 -1.4 0.02 0.07 1.1 A84838
+
+shape VE_AGADEZ_MOSQUE
+    # A mosque of the Air: one tall tapering minaret of mud bristling with beams, a low hall with pinnacles.
+    box -0.6 1.8 -2 3.2 1.8 3 B88458
+    repeat 4 0 0 1.9
+    spire 2.5 3.5 -4.8 0.35 1.1 6 B88458
+    tbox 0.4 0 3 2.2 2.2 0.4 15 3 0.7 0.7 C08C5C
+    spire 0.4 15 3 0.75 1.4 4 C08C5C
+    tube -2.24 2.6 3 3.04 2.6 3 0.06 3 5A3E26
+    tube 0.4 3.1 0.36 0.4 3.1 5.64 0.06 3 5A3E26
+    tube -2.04 4.6 3 2.84 4.6 3 0.06 3 5A3E26
+    tube 0.4 5.1 0.56 0.4 5.1 5.44 0.06 3 5A3E26
+    tube -1.84 6.6 3 2.64 6.6 3 0.06 3 5A3E26
+    tube 0.4 7.1 0.76 0.4 7.1 5.24 0.06 3 5A3E26
+    tube -1.64 8.6 3 2.44 8.6 3 0.06 3 5A3E26
+    tube 0.4 9.1 0.96 0.4 9.1 5.04 0.06 3 5A3E26
+    tube -1.44 10.6 3 2.24 10.6 3 0.06 3 5A3E26
+    tube 0.4 11.1 1.16 0.4 11.1 4.84 0.06 3 5A3E26
+    tube -1.24 12.6 3 2.04 12.6 3 0.06 3 5A3E26
+    tube 0.4 13.1 1.36 0.4 13.1 4.64 0.06 3 5A3E26
+    box 2.62 1.1 -2 0.02 1.1 0.6 3A2A1C
+    box 0 0.03 0 3.5 0.03 5 B09060
+    box 2.7 2.55 -2 0.12 0.15 0.9 9A6A44
+
+shape VE_ARAB_MOSQUE
+    # A plain white mosque of Arabia: an arcaded porch, a low dome and a square minaret with a small gallery.
+    box -0.8 2.2 -1.4 2.8 2.2 3.4 F0EADA
+    merlons 2 4.4 -4.8 2 4.4 2 0.22 F0EADA
+    box 2.8 3.4 -1.4 0.8 0.2 3.4 F0EADA
+    repeat 4 0 0 2.2
+    box 3.4 1.6 -4.6 0.18 1.6 0.18 F0EADA
+    dome -0.8 4.4 -1.4 1.8 1.5 E4DCC4
+    tube -0.8 5.8 -1.4 -0.8 6.6 -1.4 0.04 3 D8B030
+    hoop -0.8 6.8 -1.4 0.22 0.04 8 D8B030
+    box 0.6 5 3.8 1.05 5 1.05 F0EADA
+    box 0.6 10.15 3.8 1.45 0.15 1.45 D8C8A0
+    box 0.6 11.15 3.8 0.7 0.85 0.7 F0EADA
+    dome 0.6 12 3.8 0.75 0.9 D8C8A0
+    tube 0.6 12.8 3.8 0.6 13.6 3.8 0.04 3 D8B030
+    hoop 0.6 13.8 3.8 0.22 0.04 8 D8B030
+    box 2.02 1.2 -1.4 0.02 1.2 0.6 4A6A5A
+    box 1.67 8.4 3.8 0.02 0.6 0.25 2A2018
+
+shape VE_OMAN_MOSQUE
+    home OMAN | 0.002 15 90 | country
+    # An Omani mosque: crenellated walls the colour of sand and a short round minaret under a little onion dome.
+    box 0 0.03 0 2.7 0.03 4.9 B8A078
+    box -0.6 2 -1.2 3 2 3.6 E4D0A8
+    merlons 2.4 4 -4.8 2.4 4 2.4 0.22 E4D0A8
+    merlons -3.6 4 -4.8 -3.6 4 2.4 0.22 E4D0A8
+    cyl 0.8 0 3.6 1 0.9 8 10 F0E4C8
+    cyl 0.8 8 3.6 1.3 1.3 0.3 10 B89868
+    cyl 0.8 8.3 3.6 0.6 0.6 1 8 F0E4C8
+    blob 0.8 9.9 3.6 0.85 0.75 0.85 3A8A8A
+    spire 0.8 10.5 3.6 0.2 0.9 6 D8B030
+    box 2.42 1.15 -1.2 0.02 1.15 0.6 5A3A22
+    blob 2.4 2.3 -1.2 0.04 0.45 0.6 5A3A22
+    repeat 2 0 0 4
+    box 2.42 2.2 -3.2 0.02 0.45 0.25 2A2018
+
+shape VE_YEMEN_MOSQUE
+    home YEMEN | 0.002 15 90 | country
+    # A mosque of Yemen: whitewashed domes in a row and a tall minaret of brown brick banded in white.
+    box -0.8 1.8 -1.4 2.8 1.8 3.4 F2EEE2
+    repeat 2 0 0 2.6
+    dome -0.8 3.6 -2.8 1.1 1 F2EEE2
+    box 0.6 2.5 3.6 1.1 2.5 1.1 A87848
+    cyl 0.6 5 3.6 1 0.8 7 8 A87848
+    repeat 3 0 2.3 0
+    cyl 0.6 5.4 3.6 1.03 1 0.18 8 F2EEE2
+    cyl 0.6 12 3.6 1.2 1.2 0.3 8 F2EEE2
+    cyl 0.6 12.3 3.6 0.55 0.55 1.3 8 F2EEE2
+    dome 0.6 13.6 3.6 0.65 0.8 F2EEE2
+    tube 0.6 14.3 3.6 0.6 15.1 3.6 0.04 3 D8B030
+    hoop 0.6 15.3 3.6 0.22 0.04 8 D8B030
+    box 2.02 1.1 -1.4 0.02 1.1 0.55 4A6A5A
+
+shape VE_IRAQ_MOSQUE
+    home IRAQ | 0.002 15 90 | country
+    # A mosque of Iraq: buff brick, a tall portal and a pointed dome tiled in blue beside a round brick minaret.
+    box -0.6 2.2 -1.2 3 2.2 3.4 C8A068
+    box 2.6 3 -1.2 0.4 3 1.8 C09860
+    box 3.02 2 -1.2 0.02 2 1.1 2A6A8A
+    tri 3.03 4 -2.3 3.03 4 -0.1 3.03 5.3 -1.2 2A6A8A
+    box 3.05 1.3 -1.2 0.02 1.3 0.6 3A2A1C
+    cyl -0.8 4.4 -1.2 1.9 1.9 1 12 C8A068
+    blob -0.8 6.3 -1.2 2.1 1.7 2.1 2A7AA8
+    spire -0.8 7.5 -1.2 0.9 1.8 8 2A7AA8
+    tube -0.8 9.1 -1.2 -0.8 9.9 -1.2 0.04 3 D8B030
+    hoop -0.8 10.1 -1.2 0.22 0.04 8 D8B030
+    cyl 0.8 0 3.6 0.85 0.7 11 10 C8A068
+    cyl 0.8 8.6 3.6 1.1 1.1 0.35 10 2A7AA8
+    dome 0.8 11 3.6 0.75 0.9 2A7AA8
+
+shape VE_IRAN_MOSQUE
+    # A village mosque of Iran: a turquoise dome on a tiled drum, a portal arch and two slim minarets beside it.
+    box -0.8 2.1 0 2.8 2.1 4 D0AC78
+    box 2.4 3.3 0 0.5 3.3 1.9 D0AC78
+    box 2.92 2.3 0 0.02 2.3 1.35 1E6A9A
+    tri 2.93 4.6 -1.35 2.93 4.6 1.35 2.93 6.1 0 1E6A9A
+    box 2.95 1.4 0 0.02 1.4 0.75 3A2A1C
+    mirror
+    cyl 2.4 0 2.5 0.45 0.38 9 8 D0AC78
+    mirror
+    cyl 2.4 9 2.5 0.6 0.55 0.8 8 1E9AA8
+    mirror
+    dome 2.4 9.8 2.5 0.45 0.6 1E9AA8
+    cyl -1.2 4.2 0 2 2 1.2 14 2A7AA8
+    blob -1.2 6.5 0 2.3 2 2.3 1E9AA8
+    spire -1.2 8 0 0.7 1.3 8 1E9AA8
+    tube -1.2 9.2 0 -1.2 10 0 0.04 3 D8B030
+    hoop -1.2 10.2 0 0.22 0.04 8 D8B030
+
+shape VE_COAST_MOSQUE
+    home SENEGAL, GAMBIA, GUINEA, SIERRA LEONE | 0.002 15 90 | country
+    # A mosque of the West African coast: white with green bands, two round minarets and a green dome.
+    box -0.6 2.2 0 2.8 2.2 3.4 F4F2EA
+    box -0.6 4.285 0 2.86 0.185 3.46 2E8A50
+    box -0.6 0.35 0 2.86 0.35 3.46 2E8A50
+    cyl -0.6 4.4 0 1.6 1.6 0.8 8 F4F2EA
+    dome -0.6 5.2 0 1.7 1.7 2E8A50
+    tube -0.6 6.8 0 -0.6 7.6 0 0.04 3 D8B030
+    hoop -0.6 7.8 0 0.22 0.04 8 D8B030
+    mirror
+    cyl 1.8 0 3.9 0.75 0.65 8.6 8 F4F2EA
+    mirror
+    cyl 1.8 5.6 3.9 0.95 0.95 0.3 8 2E8A50
+    mirror
+    cyl 1.8 8.6 3.9 0.9 0.9 0.25 8 2E8A50
+    mirror
+    dome 1.8 8.85 3.9 0.65 0.9 2E8A50
+    box 2.22 1.3 0 0.02 1.3 0.6 2E8A50
+    mirror
+    box 2.22 2.2 2.1 0.02 0.7 0.35 2E8A50
+
+shape VE_SWAHILI_MOSQUE
+    home TANZANIA, KENYA | 0.002 15 90 | country
+    # A Swahili mosque: a low white hall of coral stone on pillars, a flat roof and a short stair minaret.
+    box -0.9 1.9 0 2.5 1.9 4.2 F0ECE0
+    box 2.6 3.15 0 1 0.15 4.2 F0ECE0
+    repeat 5 0 0 2
+    cyl 3.3 0 -4 0.22 0.22 3 8 F0ECE0
+    merlons 1.6 3.8 -4.2 1.6 3.8 4.2 0.22 F0ECE0
+    merlons -3.4 3.8 -4.2 -3.4 3.8 4.2 0.22 F0ECE0
+    cyl -1.6 3.8 3 0.95 0.8 2.8 10 F0ECE0
+    dome -1.6 6.6 3 0.85 1.2 D8D2C0
+    tube -1.6 7.6 3 -1.6 8.4 3 0.04 3 D8B030
+    hoop -1.6 8.6 3 0.22 0.04 8 D8B030
+    box 1.62 1.25 0 0.02 1.25 0.65 5A3A22
+    repeat 2 0 0 5.2
+    box 1.615 1.8 -2.6 0.015 0.7 0.35 2A2018
+
+shape VE_PUNJAB_MOSQUE
+    home PAKISTAN, BANGLADESH | 0.002 15 90 | country
+    # A mosque of Pakistan and north India: three white onion domes, a tall pointed arch and two minarets with little pavilions.
+    box -0.6 2.2 0 2.6 2.2 4.2 C87858
+    box 2.2 2.8 0 0.3 2.8 1.6 C87858
+    box 2.52 1.8 0 0.02 1.8 1 4A2A1C
+    tri 2.53 3.6 -1 2.53 3.6 1 2.53 4.9 0 4A2A1C
+    mirror
+    box 2.02 1.4 2.8 0.02 1.4 0.7 4A2A1C
+    cyl -0.8 4.4 0 1.4 1.4 0.8 12 F2EEE4
+    blob -0.8 6.2 0 1.65 1.5 1.65 F2EEE4
+    spire -0.8 7.4 0 0.3 1.1 6 D8B030
+    mirror
+    blob -0.8 5.3 2.9 1.1 1.1 1.1 F2EEE4
+    mirror
+    spire -0.8 6.25 2.9 0.2 0.7 6 D8B030
+    mirror
+    cyl 2 0 4.2 0.55 0.45 8.2 8 C87858
+    mirror
+    cyl 2 8.2 4.2 0.65 0.65 0.25 8 F2EEE4
+    mirror
+    blob 2 9 4.2 0.5 0.6 0.5 F2EEE4
+
+shape VE_LEVANT_CHURCH
+    # A Levantine church of pale limestone: red tiles, an arched door, a square bell tower with a little stone dome.
+    box -0.6 2.1 0 3.6 2.1 2.6 E0CCA4
+    quad -4.2 4.2 2.6 3 4.2 2.6 3 6.4 0 -4.2 6.4 0 B85030
+    quad 3 4.2 -2.6 -4.2 4.2 -2.6 -4.2 6.4 0 3 6.4 0 B85030
+    tri 3 4.2 2.6 3 4.2 -2.6 3 6.4 0 E0CCA4
+    tri -4.2 4.2 -2.6 -4.2 4.2 2.6 -4.2 6.4 0 E0CCA4
+    box 1.8 4.3 3.8 1.25 4.3 1.25 E4D2AC
+    box 1.8 8.725 3.8 1.38 0.125 1.38 C8B48C
+    box 1.8 9.625 3.8 0.9 0.775 0.9 E4D2AC
+    dome 1.8 10.4 3.8 1 1.1 B85030
+    tube 1.8 11.4 3.8 1.8 12.5 3.8 0.06 3 3A3430
+    tube 1.8 12.15 3.45 1.8 12.15 4.15 0.05 3 3A3430
+    box 3.07 7.4 3.8 0.02 0.75 0.35 2A2018
+    box 2.72 9.6 3.8 0.02 0.5 0.25 2A2018
+    box 3.02 1.25 0 0.02 1.25 0.65 5A3A22
+    blob 3 2.5 0 0.04 0.6 0.65 5A3A22
+    hoop 3.05 4.8 0 0.5 0.08 10 8A7458
+
+shape VE_AFRICA_CHURCH
+    home KENYA, UGANDA, MADAGASCAR, RWANDA, TANZANIA | 0.002 15 90 | country
+    # A country church of east Africa and Madagascar: brick, a tin roof and a slender tower with a steep cap.
+    box -0.8 2.1 0 3.6 2.1 3 B0583C
+    quad -4.4 4.2 3 2.8 4.2 3 2.8 6.4 0 -4.4 6.4 0 9AA0A8
+    quad 2.8 4.2 -3 -4.4 4.2 -3 -4.4 6.4 0 2.8 6.4 0 9AA0A8
+    tri 2.8 4.2 3 2.8 4.2 -3 2.8 6.4 0 B0583C
+    tri -4.4 4.2 -3 -4.4 4.2 3 -4.4 6.4 0 B0583C
+    box 2.6 3.8 -3.6 0.95 3.8 0.95 B0583C
+    spire 2.6 7.6 -3.6 1.35 3.2 4 9AA0A8
+    tube 2.6 10.7 -3.6 2.6 11.8 -3.6 0.06 3 3A3430
+    tube 2.6 11.45 -3.95 2.6 11.45 -3.25 0.05 3 3A3430
+    box 3.56 6.2 -3.6 0.02 0.6 0.4 F2EEE2
+    box 2.82 1.3 0 0.02 1.3 0.75 F2EEE2
+    box 2.84 1.15 0 0.02 1.15 0.6 3A2A1C
+    mirror
+    box 2.82 2.2 2 0.02 0.9 0.35 F2EEE2
+    hoop 2.85 4.9 0 0.45 0.1 10 F2EEE2
+
+shape VE_CAPE_CHURCH
+    home SOUTH AFRICA, NAMIBIA | 0.002 15 90 | country
+    # A church of the Cape: white, a curled gable to the road, tall windows and a tower with a pointed steeple.
+    box -1 2.1 0 3.4 2.1 2.8 F8F6F0
+    quad -4.4 4.2 2.8 2.4 4.2 2.8 2.4 6.4 0 -4.4 6.4 0 4A4E54
+    quad 2.4 4.2 -2.8 -4.4 4.2 -2.8 -4.4 6.4 0 2.4 6.4 0 4A4E54
+    tri 2.4 4.2 2.8 2.4 4.2 -2.8 2.4 6.4 0 F8F6F0
+    tri -4.4 4.2 -2.8 -4.4 4.2 2.8 -4.4 6.4 0 F8F6F0
+    box 2.5 5.1 0 0.12 0.9 1.9 F8F6F0
+    mirror
+    blob 2.5 4.6 2.2 0.14 0.7 0.75 F8F6F0
+    blob 2.5 6 0 0.14 0.8 1.15 F8F6F0
+    box -1 4.5 -3.8 1 4.5 1 F8F6F0
+    spire -1 9 -3.8 1.3 4 8 4A4E54
+    box 2.42 1.25 0 0.02 1.25 0.65 2A4A38
+    mirror
+    box 2.42 2.4 1.9 0.02 1.1 0.35 2A3A4A
+    box 2.64 5.2 0 0.02 0.45 0.35 2A3A4A
+
+shape VE_KERALA_CHURCH
+    # A church of Kerala and the Coromandel: a tall painted front with a stepped gable and pinnacles, a tiled nave.
+    box -1 2.2 0 3.2 2.2 2.8 F2E8D0
+    quad -4.2 4.4 2.8 2.2 4.4 2.8 2.2 6.6 0 -4.2 6.6 0 A84C30
+    quad 2.2 4.4 -2.8 -4.2 4.4 -2.8 -4.2 6.6 0 2.2 6.6 0 A84C30
+    tri 2.2 4.4 2.8 2.2 4.4 -2.8 2.2 6.6 0 F2E8D0
+    tri -4.2 4.4 -2.8 -4.2 4.4 2.8 -4.2 6.6 0 F2E8D0
+    box 2.5 3.2 0 0.3 3.2 3 F6F2E4
+    box 2.5 7.2 0 0.32 0.8 2 F6F2E4
+    box 2.5 8.6 0 0.32 0.6 1 F6F2E4
+    mirror
+    spire 2.5 6.4 2.75 0.3 1.4 6 3A8AB8
+    mirror
+    spire 2.5 8 1.75 0.25 1.1 6 3A8AB8
+    tube 2.5 9.2 0 2.5 10.3 0 0.06 3 8A2A20
+    tube 2.5 9.95 -0.35 2.5 9.95 0.35 0.05 3 8A2A20
+    repeat 3 0 2.05 0
+    box 2.82 2.35 0 0.02 0.1 3.02 3A8AB8
+    box 2.84 1.1 0 0.02 1.1 0.6 5A3A22
+    box 2.83 5.4 -1.6 0.02 0.55 0.3 2A3A4A
+    box 2.83 5.4 1.6 0.02 0.55 0.3 2A3A4A
+    hoop 2.86 5.5 0 0.55 0.1 10 8A2A20
+
+shape VE_HILL_CHURCH
+    # A church of the Mizo and Naga hills: white boards, a red tin roof, a square tower over the door.
+    box -1.2 1.9 0 3.2 1.9 2.8 F4F2EA
+    quad -4.4 3.8 2.8 2 3.8 2.8 2 6 0 -4.4 6 0 B83A2E
+    quad 2 3.8 -2.8 -4.4 3.8 -2.8 -4.4 6 0 2 6 0 B83A2E
+    tri 2 3.8 2.8 2 3.8 -2.8 2 6 0 F4F2EA
+    tri -4.4 3.8 -2.8 -4.4 3.8 2.8 -4.4 6 0 F4F2EA
+    box 2.6 3.7 0 0.95 3.7 1.1 F4F2EA
+    spire 2.6 7.4 0 1.6 2.6 4 B83A2E
+    tube 2.6 9.9 0 2.6 11 0 0.06 3 3A3430
+    tube 2.6 10.65 -0.35 2.6 10.65 0.35 0.05 3 3A3430
+    box 3.57 1.2 0 0.02 1.2 0.55 3A5A7A
+    box 3.57 5.6 0 0.02 0.65 0.4 3A4A5A
+    repeat 3 -1.9 0 0
+    box 0.9 2.2 2.82 0.4 0.75 0.02 3A4A5A
+
+shape VE_KR_CHURCH
+    home SOUTH KOREA | 0.002 15 90 | country
+    # A Korean country church of red brick: a tall tower with a thin steeple and a red cross on top.
+    box -0.8 2.1 0 3.2 2.1 2.8 A84A38
+    quad -4 4.2 2.8 2.4 4.2 2.8 2.4 6.4 0 -4 6.4 0 5A5A62
+    quad 2.4 4.2 -2.8 -4 4.2 -2.8 -4 6.4 0 2.4 6.4 0 5A5A62
+    tri 2.4 4.2 2.8 2.4 4.2 -2.8 2.4 6.4 0 A84A38
+    tri -4 4.2 -2.8 -4 4.2 2.8 -4 6.4 0 A84A38
+    box 2.6 4.5 -3.5 1 4.5 1 A84A38
+    spire 2.6 9 -3.5 1.35 3 4 5A5A62
+    tube 2.6 11.9 -3.5 2.6 13.44 -3.5 0.084 3 E03A30
+    tube 2.6 12.95 -3.99 2.6 12.95 -3.01 0.07 3 E03A30
+    repeat 3 0 2.4 0
+    box 3.62 2 -3.5 0.02 0.7 0.35 D8E0E8
+    box 2.42 1.2 0 0.02 1.2 0.65 3A2A1C
+    casements 2.4 2.6 -2.2 0 1 4.4 1.6 3 1 0.7 1.3 E8E4D8
+
+shape VE_JP_CHURCH
+    # A church of the Nagasaki islands: brick, round-arched windows, an eight-sided tower over the door and a white cross.
+    box -1 2.2 0 3.2 2.2 2.8 9A5240
+    quad -4.2 4.4 2.8 2.2 4.4 2.8 2.2 6.6 0 -4.2 6.6 0 4A5058
+    quad 2.2 4.4 -2.8 -4.2 4.4 -2.8 -4.2 6.6 0 2.2 6.6 0 4A5058
+    tri 2.2 4.4 2.8 2.2 4.4 -2.8 2.2 6.6 0 9A5240
+    tri -4.2 4.4 -2.8 -4.2 4.4 2.8 -4.2 6.6 0 9A5240
+    box 2.5 3.5 0 0.8 3.5 1.2 9A5240
+    cyl 2.5 7 0 1 1 1.6 8 F0ECE0
+    spire 2.5 8.6 0 1.3 1.9 8 4A5058
+    tube 2.5 10.4 0 2.5 11.5 0 0.06 3 F4F2EA
+    tube 2.5 11.15 -0.35 2.5 11.15 0.35 0.05 3 F4F2EA
+    box 3.32 1.15 0 0.02 1.15 0.55 4A2A1C
+    blob 3.3 2.3 0 0.04 0.55 0.55 F0ECE0
+    hoop 3.34 4.9 0 0.5 0.08 10 F0ECE0
+    mirror
+    box 2.22 2.2 2 0.02 0.9 0.3 E8E4D8
+    mirror
+    blob 2.22 3.1 2 0.03 0.35 0.3 E8E4D8
+
+shape VE_NAGARA_TEMPLE
+    # A village temple of north India: a curving white and saffron spire with a golden pot and flag, a pillared porch.
+    box 0 0.4 0 3.6 0.4 2.6 B8A890
+    box -1.2 2.4 0 1.7 1.6 1.7 F0E4CC
+    tbox -1.2 4 0 1.6 1.6 -1.2 6.6 0 1.3 1.3 F2E8D4
+    tbox -1.2 6.6 0 1.3 1.3 -1.2 8.6 0 0.8 0.8 F2E8D4
+    tbox -1.2 8.6 0 0.8 0.8 -1.2 9.6 0 0.35 0.35 F2E8D4
+    repeat 5 0 0.9 0
+    box -1.2 4.275 0 1.66 0.075 0.35 E8902A
+    repeat 4 0 0.9 0
+    box -1.2 4.475 0 0.35 0.075 1.62 E8902A
+    cyl -1.2 9.6 0 0.7 0.7 0.3 12 D89A50
+    blob -1.2 10.3 0 0.3 0.4 0.3 E8B830 shiny
+    tube -1.2 10.6 0 -1.2 12 0 0.04 3 6A5A40
+    tri -1.2 12 0 -1.2 11.5 0 -1.2 11.75 1 E8602A
+    mirror
+    cyl 2.6 0.8 1.6 0.2 0.2 2.4 8 E8902A
+    mirror
+    cyl 0.9 0.8 1.6 0.2 0.2 2.4 8 E8902A
+    box 1.7 3.35 0 1.3 0.15 2.1 F0E4CC
+    hip 1.7 3.5 0 1.3 2.1 1.1 0.1 E8902A
+    box 0.52 1.9 0 0.02 1.1 0.5 3A2014
+
+shape VE_WHITE_STUPA
+    home SRI LANKA | 0.002 15 90 | country
+    # A Sinhalese dagoba: a white bell of a dome on round terraces, a square box and a ringed golden spire.
+    box 0 0.4 0 4.2 0.4 4.2 E4DCC8
+    cyl 0 0.8 0 3.6 3.6 0.5 16 F4F2EA
+    cyl 0 1.3 0 3.2 3.2 0.5 16 F4F2EA
+    blob 0 3.2 0 2.9 2.6 2.9 F8F6F0
+    box 0 6.05 0 0.75 0.45 0.75 F4F2EA
+    spire 0 6.5 0 0.7 3.4 10 E0B030
+    repeat 4 0 0.55 0
+    halo 0 7 0 0.55 0.07 10 E0B030
+    blob 0 10 0 0.2 0.3 0.2 E8C848 shiny
+
+shape VE_GOLD_STUPA
+    home MYANMAR | 0.002 15 90 | country
+    # A Burmese pagoda: a gilded bell on stepped terraces, a tall tapering spire and its umbrella.
+    box 0 0.45 0 4 0.45 4 F4F0E4
+    box 0 1.3 0 3.2 0.4 3.2 F4F0E4
+    box 0 2.05 0 2.5 0.35 2.5 E8B830
+    cyl 0 2.4 0 2.3 1.7 1.2 12 E8B830
+    cyl 0 3.6 0 1.7 0.9 1.8 12 F0C440
+    cyl 0 5.4 0 1 0.75 0.3 12 D8A020
+    spire 0 5.7 0 0.8 5 10 E8B830
+    cyl 0 9.6 0 0.45 0.35 0.25 8 D8A020
+    blob 0 11 0 0.16 0.3 0.16 F4D860 shiny
+    mirrorx
+    mirror
+    spire 3.4 0.9 3.4 0.45 1.8 8 E8B830
+
+shape VE_THAI_WAT
+    home THAILAND, LAOS | 0.002 15 90 | country
+    # A village wat of Thailand and Laos: white walls, two stacked roofs of orange tiles edged in green, golden horns at the gables.
+    box 0 0.03 0 4.4 0.03 4 C8BCA0
+    box -0.4 0.3 0 3.4 0.3 2.4 D8D0BC
+    box -0.6 2.4 0 3 1.8 2 F4F0E4
+    quad -4.4 3.448 3.1 3.4 3.448 3.1 3.4 5.8 0 -4.4 5.8 0 D8702A
+    quad 3.4 3.448 -3.1 -4.4 3.448 -3.1 -4.4 5.8 0 3.4 5.8 0 D8702A
+    tri 3.2 3.6 2.9 3.2 3.6 -2.9 3.2 5.8 0 B83A24
+    tri -4.2 3.6 -2.9 -4.2 3.6 2.9 -4.2 5.8 0 B83A24
+    quad -3.35 4.911 2.05 2.35 4.911 2.05 2.35 7.5 0 -3.35 7.5 0 C85A20
+    quad 2.35 4.911 -2.05 -3.35 4.911 -2.05 -3.35 7.5 0 2.35 7.5 0 C85A20
+    tri 2.2 5.1 1.9 2.2 5.1 -1.9 2.2 7.5 0 D8A830
+    tri -3.2 5.1 -1.9 -3.2 5.1 1.9 -3.2 7.5 0 D8A830
+    tube -3.4 7.55 0 2.4 7.55 0 0.12 4 2E7A48
+    tube 2.35 7.5 0 2.8 8.6 0 0.07 4 E8B830
+    tube 3.4 5.8 0 3.85 6.9 0 0.07 4 E8B830
+    tube -3.35 7.5 0 -3.8 8.6 0 0.07 4 E8B830
+    tube -4.4 5.8 0 -4.85 6.9 0 0.07 4 E8B830
+    repeat 4 0 0 1.35
+    tube 2.9 0.6 -2.05 2.9 3.7 -2.05 0.16 8 B83A24
+    box 2.42 1.8 0 0.02 1.2 0.6 8A2A18
+    tri 2.43 3 -0.8 2.43 3 0.8 2.43 3.9 0 E8B830
+
+shape VE_CN_PAGODA
+    # A Chinese village pagoda of five storeys: red pillars and white walls, dark upturned eaves and a finial.
+    box 0 0.25 0 3.3 0.25 3.3 A8A090
+    box 0 1.4 0 2.1 0.9 2.1 E8E0D0
+    mirrorx
+    mirror
+    tube 2.1 0.5 2.1 2.1 2.3 2.1 0.12 4 B03A28
+    box 2.115 1.4 0 0.015 0.5 0.3 4A1E14
+    tbox 0 2.3 0 2.85 2.85 0 2.85 0 1.68 1.68 3A4046
+    mirrorx
+    mirror
+    tube 2.7 2.35 2.7 3.15 2.75 3.15 0.07 3 3A4046
+    box 0 3.7 0 1.82 0.9 1.82 E8E0D0
+    mirrorx
+    mirror
+    tube 1.82 2.8 1.82 1.82 4.6 1.82 0.12 4 B03A28
+    box 1.835 3.7 0 0.015 0.5 0.3 4A1E14
+    tbox 0 4.6 0 2.57 2.57 0 5.15 0 1.456 1.456 3A4046
+    mirrorx
+    mirror
+    tube 2.42 4.65 2.42 2.87 5.05 2.87 0.07 3 3A4046
+    box 0 6 0 1.54 0.9 1.54 E8E0D0
+    mirrorx
+    mirror
+    tube 1.54 5.1 1.54 1.54 6.9 1.54 0.12 4 B03A28
+    box 1.555 6 0 0.015 0.5 0.3 4A1E14
+    tbox 0 6.9 0 2.29 2.29 0 7.45 0 1.232 1.232 3A4046
+    mirrorx
+    mirror
+    tube 2.14 6.95 2.14 2.59 7.35 2.59 0.07 3 3A4046
+    box 0 8.3 0 1.26 0.9 1.26 E8E0D0
+    mirrorx
+    mirror
+    tube 1.26 7.4 1.26 1.26 9.2 1.26 0.12 4 B03A28
+    box 1.275 8.3 0 0.015 0.5 0.3 4A1E14
+    tbox 0 9.2 0 2.01 2.01 0 9.75 0 1.008 1.008 3A4046
+    mirrorx
+    mirror
+    tube 1.86 9.25 1.86 2.31 9.65 2.31 0.07 3 3A4046
+    box 0 10.6 0 0.98 0.9 0.98 E8E0D0
+    mirrorx
+    mirror
+    tube 0.98 9.7 0.98 0.98 11.5 0.98 0.12 4 B03A28
+    box 0.995 10.6 0 0.015 0.5 0.3 4A1E14
+    tbox 0 11.5 0 1.73 1.73 0 12.05 0 0.784 0.784 3A4046
+    mirrorx
+    mirror
+    tube 1.58 11.55 1.58 2.03 11.95 2.03 0.07 3 3A4046
+    spire 0 12.35 0 0.45 2.2 6 D8A830
+    blob 0 13.2 0 0.3 0.3 0.3 D8A830
+
+shape VE_TIBET_GOMPA
+    home CHINA:TIBET, CHINA:QINGHAI, MONGOLIA | 0.002 15 90 | country
+    # A small Tibetan monastery hall: white battered walls, black window frames, a dark red frieze and golden roof ornaments.
+    tbox -0.4 0 0 3.2 4.2 -0.4 5.4 0 2.9 3.9 F2EEE4
+    box -0.4 5.9 0 3 0.5 4 7A2A20
+    box -0.4 6.5 0 3.12 0.1 4.12 F2EEE4
+    box -0.8 7.4 0 1.7 0.8 2 C89A3A
+    hip -0.8 8.2 0 1.7 2 0.9 0.5 E8B830
+    cyl 1.9 6.6 0 0.45 0.45 0.2 8 E8B830
+    hoop 2 7.35 0 0.45 0.09 10 E8B830
+    mirror
+    cyl 2.3 6.6 3.4 0.3 0.3 1 8 E8B830
+    repeat 4 0 0 2
+    box 2.64 4 -3 0.05 0.75 0.6 1A1614
+    repeat 4 0 0 2
+    box 2.7 4 -3 0.02 0.45 0.35 8A5A3A
+    repeat 4 0 0 2
+    box 2.7 4.85 -3 0.1 0.1 0.75 C83A2A
+    box 2.8 1.4 0 0.1 1.4 1 1A1614
+    box 2.92 1.25 0 0.02 1.25 0.75 8A2A20
+    repeat 2 0 0 5.2
+    box 2.82 1.8 -2.6 0.08 0.55 0.45 1A1614
+
+shape VE_VIET_TEMPLE
+    home VIETNAM | 0.002 15 90 | country
+    # A Vietnamese village temple: ochre walls, a tiled roof with curled ridge ends, a gate of two pillars.
+    box 0 0.03 0 4 0.03 4.6 B0A488
+    box -1 1.5 0 2.2 1.5 3.6 E0B050
+    hip -1 3 0 2.2 3.6 1.9 0.7 8A4A30
+    tube -1 4.9 -2 -1 4.9 2 0.14 4 5A3A2A
+    mirror
+    tube -1 4.9 2 -1 5.8 2.8 0.1 4 5A3A2A
+    repeat 3 0 0 1.6
+    box 1.22 1.1 -1.6 0.02 1.1 0.45 8A2A20
+    mirror
+    box 3.4 2.1 2.4 0.32 2.1 0.32 E8C468
+    mirror
+    spire 3.4 4.2 2.4 0.4 0.8 4 2E7A50
+    mirror
+    box 3.74 2.2 2.4 0.02 1.4 0.18 B02A20
+
+shape VE_ASSAM_TYPE_HOUSE
+    # As ASSAM_TYPE_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 4.05 0.02 5 9A8264
+    box 0 0.15 0 3.6 0.15 4.4 8A8478
+    box 0 1.7 0 2.8 1.4 4 F2F2EE
+    repeat 6 0 0 1.6
+    box 2.81 1.7 -4 0.02 1.4 0.06 5A3A22
+    box 2.81 1.7 0 0.02 0.05 4 5A3A22
+    windows 2.82 0.8 -3.5 0 1 7 2 0.4 2.4
+    hip 0 3.1 0 3.6 4.6 1.6 0.4 A82A22
+    repeat 4 0 0 2.6
+    tube 3.4 0.3 -3.9 3.4 3.1 -3.9 0.07 4 5A3A22
+
+shape VE_GOAN_HOUSE
+    # As GOAN_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 5.75 0.02 5.7 9A8264
+    box 0 2 0 3.5 2 5 A
+    repeat 5 0 0 2.5
+    box 3.51 2 -5 0.02 2 0.18 F2F2F2
+    windows 3.52 0.4 -4.5 0 1 9 3.2 0.4 2.4
+    box 4.5 0.4 0 1 0.4 2 F2F2F2
+    gable 4.5 2.6 0 1 2 0.8 0.2 A8502A F2F2F2
+    mirror
+    tube 5.3 0.8 1.8 5.3 2.6 1.8 0.08 4 F2F2F2
+    hip 0 4 0 3.8 5.3 1.4 0.4 A8502A
+
+shape VE_ODISHA_TEMPLE
+    # As ODISHA_TEMPLE, with its trodden yard out to the eaves.
+    box 0 0.02 0 4.95 0.02 3 9A8264
+    tbox 0 0 0 2.5 2.5 0 4 0 2.4 2.4 C8A070
+    tbox 0 4 0 2.4 2.4 0 10 0 1.4 1.4 C8A070
+    repeat 6 0 1.2 0
+    box 0 4.5 0 2.42 0.08 2.42 A88050
+    cyl 0 10 0 1.6 1.6 0.6 16 C8A070
+    blob 0 11 0 0.4 0.5 0.4 D8A030
+    box 3.5 1.5 0 1 1.5 1.5 C8A070
+    hip 3.5 3 0 1.2 1.7 1.2 0.2 B89060
+
+shape VE_KHMER_STILT_HOUSE
+    # As KHMER_STILT_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 3.55 0.02 3.7 9A8264
+    repeat 3 0 0 2.8
+    mirrorx
+    tube 2.5 0 -2.8 2.5 2.5 -2.8 0.12 6 6A5A48
+    box 0 2.55 0 2.8 0.08 3.2 6A5A48
+    box 0 3.6 0 2.6 1 3 8A6A48
+    windows 2.62 2.6 -2.5 0 1 5 1.8 0.3 1.6
+    gable 0 4.6 0 2.9 3.3 1.6 0.4 8A9AA8 8A6A48
+    tube 2.5 1.2 -2 2.5 1.0 0.8 0.15 6 C83A2A
+
+shape VE_HONAI_HUT
+    # As HONAI_HUT, with its trodden yard out to the eaves.
+    box 0 0.02 0 6.25 0.02 3 9A8264
+    cyl 0 0 0 2.4 2.4 1.5 12 6A5A48
+    dome 0 1.5 0 2.6 2.2 8A7A50
+    box 2.35 0.6 0 0.1 0.6 0.35 2A1A10
+    cyl 4 0 2 2 2 1.4 12 6A5A48
+    dome 4 1.4 2 2.2 1.9 8A7A50
+
+shape VE_BATAK_HOUSE
+    # As BATAK_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 3.05 0.02 3 9A8264
+    mirror
+    mirrorx
+    tube 2 0 2.5 2 1.6 2.5 0.18 5 3A2A1A
+    box 0 2.4 0 2.2 0.8 3 6A3A22
+    box 2.22 2.4 0 0.02 0.6 2.6 C8302A
+    blob 2.23 2.4 0 0.02 0.4 1.0 F2EEE2
+    quad -2.4 3.2 0 2.4 3.2 0 2.4 7.5 -4.5 -2.4 7.5 -4.5 2A2A28
+    quad -2.4 3.2 0 2.4 3.2 0 2.4 7.5 4.5 -2.4 7.5 4.5 2A2A28
+    tri 2.4 3.2 0 2.4 7.5 -4.5 2.4 7.5 4.5 2A2A28
+
+shape VE_SASAK_RICE_BARN
+    # As SASAK_RICE_BARN, with its trodden yard out to the eaves.
+    box 0 0.02 0 3.05 0.02 3 9A8264
+    mirror
+    mirrorx
+    tube 1 0 1 1 1.4 1 0.1 4 6A5A48
+    mirror
+    mirrorx
+    cyl 1 1.4 1 0.35 0.35 0.06 8 8A6A48
+    box 0 1.6 0 1.3 0.1 1.3 8A6A48
+    blob 0 3.4 0 1.5 2.2 1.4 9A8A58 0.2
+    box 1.3 3.5 0 0.08 0.4 0.3 3A2A1A
+
+shape VE_HMONG_HOUSE
+    # As HMONG_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 4.15 0.02 5.1 9A8264
+    box 0 0.3 0 3.6 0.3 4.6 8A8478
+    box 0 1.6 0 3.5 1.0 4.5 7A6A58
+    gable 0 2.6 0 3.7 4.7 1.6 0.4 6A6A68 7A6A58
+    box 3.52 1.4 0 0.03 0.9 0.5 4A3A2A
+    repeat 6 0 0 0.5
+    blob 3.8 2.3 -3 0.1 0.35 0.1 E8B820
+
+shape VE_CORN_HANGING_HOUSE
+    # As CORN_HANGING_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 3.65 0.02 6.6 9A8264
+    box 0 1.6 0 3 1.6 6 A84A3A
+    windows 3.02 0.2 -5.5 0 1 11 2.6 0.4 2.4
+    gable 0 3.2 0 3.2 6.2 1.6 0.4 6A6A70 A84A3A
+    repeat 8 0 0 1.4
+    blob 3.3 2.6 -5 0.12 0.6 0.12 F2C21E
+    repeat 4 0 0 2.8
+    blob 3.3 2.6 -4.3 0.08 0.5 0.08 D82A2A
+
+shape VE_MINKA_FARMHOUSE
+    # As MINKA_FARMHOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 5.25 0.02 8.2 9A8264
+    box 0 1.4 0 4 1.4 7 6A4A2A
+    box 4.02 1.2 0 0.02 0.9 5 E8E2D0
+    repeat 7 0 0 1.4
+    box 4.04 1.2 -4.2 0.02 0.9 0.03 4A3424
+    hip 0 2.8 0 4.8 7.8 4 0.4 8A7A50
+    gable 0 5.6 0 1.8 3 1.2 0.2 8A7A50 6A4A2A
+    box 0 6.9 0 0.3 0.2 3.2 4A5A3A
+
+shape VE_KRIO_BOARD_HOUSE
+    # As KRIO_BOARD_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 3.35 0.02 3.8 9A8264
+    box 0 1 0 2.4 1 3.5 8A8478
+    box 0 3 0 2.4 1 3.5 C8A0B8
+    gable 0 4 0 2.4 3.5 1.8 0.3 9A5A3A C8A0B8
+    box 2.8 2.2 0 0.4 0.05 3.5 F2F2F2
+    repeat 6 0 0 1.4
+    tube 3.1 2.2 -3.5 3.1 3.6 -3.5 0.04 3 F2F2F2
+    windows 2.41 2.4 -3 0 1 6 1.2
+    box 2.41 0.7 0 0.01 0.7 0.5 3A2A1E
+
+shape VE_GHADAMES_HOUSE
+    # As GHADAMES_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 4.05 0.02 4.05 9A8264
+    box 0 2.6 0 3.5 2.6 4 F2F2EE
+    box 0 5.3 0 3.55 0.1 4.05 E8E8E2
+    repeat 4 0 0 2
+    tri 3.52 4.6 -3 3.52 4.6 -2.4 3.52 5.0 -2.7 C83A2A
+    box 3.52 1.2 0 0.03 1.2 0.6 6A4A2A
+    repeat 4 0 0 1.8
+    tube 3.5 4 -2.7 4.0 4 -2.7 0.07 4 8A6A48
+
+shape VE_PAINTED_MUD_HOUSE
+    # As PAINTED_MUD_HOUSE, with its trodden yard out to the eaves.
+    box 0 0.02 0 3.55 0.02 4.5 9A8264
+    box 0 1.4 0 3 1.4 4 F2EEE2
+    box 3.01 0.4 0 0.01 0.4 4 C88A4A
+    blob 3.02 1.6 -2 0.02 0.6 0.6 2E6A3A
+    blob 3.02 1.6 2 0.02 0.5 0.5 3A6AB8
+    tri 3.02 1.0 -0.6 3.02 1.0 0.6 3.02 2.2 0 C83A2A
+    box 3.03 0.9 0 0.03 0.9 0.4 3A2A1A
+    gable 0 2.8 0 3.2 4.2 1.4 0.3 A8502A F2EEE2

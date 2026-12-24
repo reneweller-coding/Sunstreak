@@ -1,121 +1,261 @@
-# New towns of the world tour, each with a building of its own (landmarks/57-cities-north-europe.txt).
+# New towns of the world tour, each with a building of its own (landmarks/86-new-north-europe.txt).
 
 place VIENNA | VIENNA | AUSTRIA | GOLDEN
-    land 7E9258 748850 88946A
+    landmark VIENNA_CATHEDRAL 45 70
+    landmark VIENNA_GIANT_WHEEL 60 110
+    land 7E9258 748850 8A8A80
+    road 6A6C72
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    hills 14 8 0
+    p ROW_HOUSES 0.2 4 30
+    c EEE0BC 5A6468
+    p PANEL_BLOCK 0.08 4 30
+    c E8D4A0 68746C
+    p BROADLEAF 0.07 2 24
     c 5E9440
+    p CHURCH 0.002 60 140
+    c EEE8D8 5A8A7A
+    scatter VIENNA_TRAM 0.012 3 4
+    scatter FIAKER_CARRIAGE 0.014 2.5 4
+    scatter CAFE_TERRACE 0.02 2 4
+    scatter PLAGUE_COLUMN 0.003 8 20
+    scatter STREET_CLOCK 0.008 1.5 3
 
 place PRAGUE | PRAGUE | CZECHIA | GOLDEN
-    land 7E9258 748850 88946A
+    landmark PRAGUE_BRIDGE_TOWER 14 24
+    landmark PRAGUE_TWIN_CHURCH 45 70
+    cobbles
+    land 7A8E56 70844C 8E8474
+    road 74685E
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.45 0.4 0.2
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    hills 18 10 0
+    sea 0 1 -5
+    fresh
+    water 4A6468
+    bridges 0.3 ARCH 8A7A64
+    p ROW_HOUSES 0.22 4 30
+    c E8C070 A8442C
+    p PANEL_BLOCK 0.08 4 30
+    c E8CC88 B85030
+    p BROADLEAF 0.03 3 30
     c 5E9440
+    p CHURCH 0.004 40 120
+    c E8D8B8 8A3E30
+    scatter PRAGUE_TRAM 0.01 3 4
+    scatter CHIMNEY_CAKE_STALL 0.012 2 4
+    scatter PLAGUE_COLUMN 0.004 6 18
+    scatter SWANS_ON_POND 0.006 40 80
+    floating
 
 place BUDAPEST | BUDAPEST | HUNGARY | DUSK
-    land 7E9258 748850 88946A
+    landmark BUDAPEST_PARLIAMENT 70 110
+    floating
+    landmark BUDAPEST_CHAIN_GATE 30 50
+    floating
+    land 74825A 6A784E 80766A
+    road 66646A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    hills 40 14 0
+    sea 0 1 -5
+    fresh
+    water 4A5A66
+    bridges 0.3 SUSPENSION 3E5248
+    p ROW_HOUSES 0.2 4 30
+    c C4AA84 6A5A50
+    p PANEL_BLOCK 0.08 4 30
+    c B89C78 6A5A50
+    p BROADLEAF 0.04 3 30
+    c 5E8438
+    p CHURCH 0.003 60 160
+    c D8C8A8 5A8A7A
+    scatter BUDAPEST_TRAM 0.018 3 4
+    scatter CHIMNEY_CAKE_STALL 0.008 2 4
+    scatter FUNICULAR_CAR 0.006 30 90
+    p BOAT 0.01 50 140
+    c F0F0F0 2A4A6A
+    floating
 
 place KRAKOW | KRAKOW | POLAND | MORNING | LESSER POLAND
-    land 7E9258 748850 88946A
+    landmark KRAKOW_BASILICA 26 42
+    landmark KRAKOW_CLOTH_HALL 14 22
+    cobbles
+    land 7E9258 748850 938A7C
+    road 7A7068
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    p ROW_HOUSES 0.2 4 30
+    c EAD8A8 9C4430
+    p PANEL_BLOCK 0.09 4 30
+    c E8C880 A85038
+    p BROADLEAF 0.04 3 30
     c 5E9440
+    p CHURCH 0.004 40 130
+    c B86048 3E6458
+    scatter FIAKER_CARRIAGE 0.03 2.5 4
+    scatter MARKET_UMBRELLAS 0.012 3 8
+    scatter MARKET_STALL 0.012 3 8
+    scatter HORSE_CART 0.006 3 12
 
 place MUNICH | MUNICH | GERMANY | NOON | BAVARIA
-    land 7E9258 748850 88946A
+    landmark MUNICH_CATHEDRAL 45 70
+    landmark MUNICH_TOWN_HALL 18 30
+    land 7E9258 748850 8A8A80
+    road 6A6C72
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    ranges 6A7C96 D0D8E8 8
+    p ROW_HOUSES 0.2 4 30
+    c E8B850 A4462E
+    p PANEL_BLOCK 0.09 4 30
+    c EAC060 94402C
+    p BROADLEAF 0.09 2 24 0.9 1.2
+    c 4E8234
+    scatter MAYPOLE 0.008 3 9
+    scatter BEER_GARDEN 0.014 3 8
+    scatter BEER_TENT 0.002 20 50
+    scatter STAND_FLOWERS_DE 0.008 2 4
+    scatter ADVERTISING_COLUMN 0.008 1.5 3
 
 place COPENHAGEN | COPENHAGEN | DENMARK | MORNING
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    landmark COPENHAGEN_NYHAVN 12 16
+    landmark COPENHAGEN_TWISTED_SPIRE 30 50
+    cobbles
+    land 74905A 6A8650 8A8478
+    road 70686A
+    drive 3 1.0 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
+    hills 0 0 0
+    sea 0 1 -3
+    fresh
+    water 3A5E6A
+    bridges 0.25 ARCH 8A5A44
+    p ROW_HOUSES 0.22 4 30
+    c C8402C 9A4C38
+    p PANEL_BLOCK 0.08 4 30
+    c A4503C A45038
+    p BROADLEAF 0.02 3 30
     c 5E9440
+    scatter BIKE_RACK_ROW 0.025 2 4
+    scatter SHARED_BIKES 0.012 2 4
+    scatter DEADRISE_WORKBOAT 0.008 38 80
+    floating
+    p SAILBOAT 0.02 40 150
+    floating
 
 place BERGEN | BERGEN | NORWAY | RAIN | HORDALAND
-    land 7E9258 748850 88946A
+    landmark BERGEN_WHARF 35 55
+    floating
+    cobbles
+    land 4E7A40 46703A 6E7268
+    road 5A5E64
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.5 0.45 0.4
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    hills 55 22 0
+    ranges 3E5A48 6A8070 14
+    sea 0 1 -3
+    fresh
+    water 34505C
+    p ROW_HOUSES 0.2 4 30
+    c A83828 7C3428
+    p PANEL_BLOCK 0.09 4 30
+    c F4F2EA 3C4048
+    p PINE 0.12 25 160
+    c 2E5A38
+    p BROADLEAF 0.04 6 40
+    c 4A7A38
+    scatter FUNICULAR_CAR 0.012 30 70
+    scatter FISH_MARKET_TABLES 0.014 2 5
+    scatter NAUST_BOATHOUSES 0.006 30 60
+    p SAILBOAT 0.015 40 160
+    floating
+    fog 0.0016 B4C0C6
 
 place TALLINN | TALLINN | ESTONIA | WINTER
-    land 7E9258 748850 88946A
+    landmark TALLINN_WALL 14 22 1.35
+    landmark TALLINN_SPIRE 45 70
+    cobbles
+    land E4EAF0 D8E0E8 B8BCC4
+    road 6E6A70
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.5 0.4 0.2
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    snow 0.25
+    p ROW_HOUSES 0.2 4 30
+    c E8C080 B85038
+    p PANEL_BLOCK 0.09 4 30
+    c E4D0A8 B85038
+    p PINE 0.02 8 60
+    c 2E4A38
+    p CHURCH 0.003 60 140
+    c E8E4DC 3E5A4A
+    scatter MARKET_STALL 0.014 2.5 6
+    scatter HORSE_SLEIGH 0.008 2.5 6
+    scatter STREET_CLOCK 0.004 1.5 3
 
 place DUBLIN | DUBLIN | IRELAND | OVERCAST
-    land 7E9258 748850 88946A
+    landmark DUBLIN_HALFPENNY 14 22
+    floating
+    landmark DUBLIN_NEEDLE 12 20
+    land 5A8A44 52803E 76766E
+    road 62646A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    sea 0 1 -4
+    fresh
+    water 3E5048
+    bridges 0.2 ARCH 8E8A80
+    p ROW_HOUSES 0.22 4 30
+    c 9C4A34 4C525C
+    p PANEL_BLOCK 0.09 4 30
+    c 8C3E30 4C525C
+    p BROADLEAF 0.03 3 30
+    c 4E8A38
+    p CHURCH 0.004 40 130
+    c 9A968C 3E424C
+    ranges 5A6878 8A98A4 6
+    scatter STREET_CLOCK 0.005 1.5 3
+    scatter PARISH_CHURCH_TOWER 0.001 50 100
 
 place EDINBURGH | EDINBURGH | SCOTLAND | OVERCAST
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    landmark EDINBURGH_MONUMENT 14 24
+    landmark EDINBURGH_CASTLE 55 85 1.35
+    cobbles
+    land 5C7444 546C40 6E6C66
+    road 5C5A5E
+    drive 3 1.1 0.97 4
+    bends 0.45 0.4 0.45
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    hills 30 16 0
+    ranges 4A5460 7A8490 9
+    fog 0.0022 AEB6BC
+    p ROW_HOUSES 0.22 4 30
+    c 8A8276 4A505C
+    p PANEL_BLOCK 0.09 4 30
+    c 7A7468 434852
+    p BROADLEAF 0.02 6 40
+    c 4A7A38
+    p CHURCH 0.005 30 120
+    c 6A645A 3E424C
+    scatter PIPER 0.01 2 4
+    scatter PARISH_CHURCH_TOWER 0.002 40 90

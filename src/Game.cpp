@@ -5,6 +5,7 @@
  */
 #include "Game.h"
 
+#include "Air.h"
 #include "Achievements.h"
 #include "Climate.h"
 #include "Life.h"
@@ -407,6 +408,9 @@ Environment Game::sceneEnvironment( double s ) const
     // with the sky on the clock).
     const float phase = seasonClock().phaseAt( s );
     e = withSmog( e, lerpf( smogAt( mix.m_from, phase, m_hour ), smogAt( mix.m_to, phase, m_hour ), mix.m_t ) );
+    // The region's own light and air (data/air.txt); on the sea floor the sea keeps its own.
+    e = withAir( e, mixAir( mixAir( airOf( mix.m_from, phase ), airOf( mix.m_to, phase ), mix.m_t ), AirLook{},
+                            e.m_underwater ) );
     // The season: snow falling in winter, leaves in autumn, petals in spring.
     const SeasonLook la = seasonAt( mix.m_from, phase ), lb = seasonAt( mix.m_to, phase );
     const bool       cold = biomeDef( mix.m_t < 0.5f ? mix.m_from : mix.m_to ).m_climate == ClimateE::COLD;
@@ -1454,12 +1458,15 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             probe.generateTo( s + 1000.0 );
             for ( long i = static_cast<long>( s / SegmentLength );
                   i < static_cast<long>( ( s + 1000.0 ) / SegmentLength ); ++i )
-                if ( m_options.m_find == 17
+                if ( m_options.m_find == 19
+                         ? inVillage( probe.seed(), i ) && inVillage( probe.seed(), i - 12 ) && inVillage( probe.seed(), i + 25 ) &&
+                               !( probe.segment( i ).m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) )
+                     : m_options.m_find == 17
                          ? probe.segment( i ).m_gallery != 0
                          : ( probe.segment( i ).m_flags & want ) && probe.segment( i ).m_grade > steep )
                 {
                     startS = std::max( params.m_startLine - 9.0,
-                                       static_cast<double>( i ) * SegmentLength - ( want == SEG_JUMP ? 30.0 : 160.0 ) );
+                                       static_cast<double>( i ) * SegmentLength - ( m_options.m_find == 19 ? 0.0 : want == SEG_JUMP ? 30.0 : 160.0 ) );
                     foundSpot = true;
                     s = 1e9;
                     break;

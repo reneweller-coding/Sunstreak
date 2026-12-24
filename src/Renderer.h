@@ -186,12 +186,6 @@ private:
     struct Program
     {
         Shader m_shader{};   ///< the shader
-        /**
-         * @brief A uniform's location.
-         * @param[in] name  the uniform
-         * @return its location (-1 if unused)
-         */
-        int loc( const char *name ) const { return GetShaderLocation( m_shader, name ); }
     };
 
     /**
