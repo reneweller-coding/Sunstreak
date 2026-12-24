@@ -394,7 +394,8 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
     near.quad( site.m_ground( t - 0.11f, l - 0.55f, 0.025f ), site.m_ground( t - 0.11f, l + 0.55f, 0.025f ),
                site.m_ground( t + 0.11f, l + 0.55f, 0.025f ), site.m_ground( t + 0.11f, l - 0.55f, 0.025f ),
                Color{ 84, 66, 50, 255 } );
-    SeasonLook look = site.m_season;
+    SeasonLook   look = site.m_season;
+    const size_t first = near.vertexCount();
     if ( species == TreeE::PALM )
     {
         look.m_autumn = look.m_bare = look.m_spring = 0.0f;
@@ -410,6 +411,7 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
         near.append( streetTree( species, variant, false ), foot, yaw, 1.0f, bright, keys, &look, pick );
         far.append( streetTree( species, variant, true ), foot, yaw, 1.0f, bright, keys, &look, pick );
     }
+    if ( site.m_festive && site.m_festival ) site.m_festive->tree( *site.m_festival, near, first, foot );
     colliders.push_back( { ( static_cast<double>( j ) + t ) * SegmentLength, l, 0.25f, true } );
 }
 

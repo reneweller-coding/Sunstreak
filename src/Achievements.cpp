@@ -118,7 +118,7 @@ const std::vector<Achievement> &achievements()
         { "random25", "WANDERLUST", "25 STAGES OF THE RANDOM TOUR" },
         { "randomall", "AROUND THE WORLD BY CHANCE", "THE RANDOM TOUR TO EVERY COUNTRY" },
         { "festivals3", "PARTY PEOPLE", "BE THERE FOR 3 FESTIVALS" },
-        { "festivalsall", "ALL YEAR ROUND", "BE THERE FOR EVERY FESTIVAL" },
+        { "festivalsall", "ALL YEAR ROUND", "BE THERE FOR A DOZEN FESTIVALS" },
         { "cards10", "WISH YOU WERE HERE", "10 POSTCARDS IN THE ALBUM" },
         { "cards200", "POSTMASTER", "200 POSTCARDS IN THE ALBUM" },
         { "album1", "SAY CHEESE", "PHOTOGRAPH A LANDMARK" },
@@ -240,7 +240,7 @@ AchievementProgress achievementProgress( const Records &r, size_t index )
                      countryCount() );
     if ( key == "festivals3" ) return upTo( static_cast<int>( r.m_festivals.size() ), 3 );
     if ( key == "festivalsall" )
-        return upTo( static_cast<int>( r.m_festivals.size() ), std::max( 1, static_cast<int>( festivals().size() ) ) );
+        return upTo( static_cast<int>( r.m_festivals.size() ), 12 );
     if ( key == "cards10" ) return upTo( static_cast<int>( r.m_postcards.count() ), 10 );
     if ( key == "cards200" ) return upTo( static_cast<int>( r.m_postcards.count() ), 200 );
     if ( key == "album1" ) return upTo( static_cast<int>( r.m_album.size() ), 1 );

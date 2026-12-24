@@ -13,6 +13,13 @@
 namespace sunstreak
 {
 
+/** @brief A decoration a festival puts up in towns: a shape (data/landmarks) or a figure built in code, and its colours. */
+struct Dressing
+{
+    std::string        m_shape;   ///< the shape's name (empty: none)
+    std::vector<Color> m_paint;   ///< its key colours
+};
+
 /** @brief A festival: its days, its places, and what it brings to the road. */
 struct Festival
 {
@@ -30,6 +37,11 @@ struct Festival
     std::vector<Color>       m_tents;            ///< beer tents beside the road (roof, stripes)
     std::vector<Color>       m_confetti;         ///< colour in the air
     std::vector<Color>       m_fireworks;        ///< fireworks at night
+    Dressing                 m_lampposts;        ///< on every street lamp
+    std::vector<Color>       m_treelights;       ///< little lights in the street trees
+    std::vector<Color>       m_garlands;         ///< curtains of lights and stars over a town's street
+    std::vector<Dressing>    m_fronts;           ///< on the house fronts, each house one of them
+    Dressing                 m_centre;           ///< one large piece now and then in a town
     bool                     m_trees = false;    ///< Christmas trees
     bool                     m_aurora = false;   ///< the northern lights at night
 };
