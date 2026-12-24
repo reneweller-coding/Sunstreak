@@ -3125,6 +3125,39 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const bool  forkLand = fork.m_exists && u > ForkMedian - 60.0 && u < ForkMedian + ForkPeel + 40.0;
             const bool  green = sf.m_groundA.g > sf.m_groundA.r + 10;
 
+            // A landmark on a town's land stands on an open square: the closed rows would hide it, so the plots before it
+            // stay free as far as the driver looks at it past the houses, more on the side the car comes from.
+            auto squareDepth = [&]( long jn )
+            {
+                float deep = 0.0f;
+                if ( !plots.m_city ) return deep;
+                for ( size_t q = 0; q < rule.m_props.size(); ++q )
+                {
+                    const PropRule &lm = rule.m_props[q];
+                    if ( lm.m_perStage == 0 || lm.m_onWater || lm.m_nearest > 130.0f ) continue;
+                    for ( int k = 0; k < lm.m_perStage; ++k )
+                    {
+                        bool       right = false;
+                        const long where = landmarkSpot( seed, q, k, stage, track.stageSegments( static_cast<int>( stage ) ), right );
+                        const long before = where - ( local + jn - j );   // segments still to go to it
+                        if ( before > 20 || before < -12 ) continue;
+                        const bool wetL = A.m_terrain.m_waterLeft > 0.5f, wetR = A.m_terrain.m_waterRight > 0.5f;
+                        if ( ( right ? wetR : wetL ) && !( right ? wetL : wetR ) ) right = !right;
+                        if ( right != ( side > 0 ) ) continue;
+                        const uint64_t lk = seed ^ ( sideKey * 31 + q * 7919 );
+                        const float    far = std::min( 130.0f, lerpf( lm.m_nearest, lm.m_farthest,
+                                                                      hashFloat( lk + 1, static_cast<uint64_t>( where + j - local ) ) ) ),
+                                       half = 0.5f * lm.m_scaleMax *
+                                              ( lm.m_kind == PropKindE::LANDMARK && lm.m_variant >= 0 ? models.landmarkFootprint( lm.m_variant )
+                                                                                                      : models.propFootprint( lm.m_kind ) ),
+                                       away = static_cast<float>( before ) * SegmentLength;
+                        if ( away < clampf( 0.9f * far, 35.0f, 90.0f ) && away > -std::min( half + 8.0f, 45.0f ) ) deep = std::max( deep, far + half );
+                    }
+                }
+                return deep;
+            };
+            const float square = squareDepth( j );   // how deep the plots stay free here (0: no square)
+
             // A town's street: cars parked along it (not where a lamp stands or a cross street meets it), and at a cross
             // street the street itself, a zebra across the road and, on the driver's side, the lights.
             const Pavement pave = pavementAt( track, models, seed, j, side );
@@ -3248,7 +3281,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     street2.m_roadColour = scaleColor( sf.m_road, 1.02f );
                     street2.m_out = Vector3Scale( A.m_right, side );
                     street2.m_along = A.m_forward;
-                    for ( int i = 0; i < plots.m_count; ++i )
+                    for ( int i = 0; i < plots.m_count && square <= 0.0f; ++i )
                     {
                         const size_t r = plots.m_rule[static_cast<size_t>( i )];
                         bool         towers = false;
@@ -3509,6 +3542,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 if ( !style ) return false;
                 const long lot = style->m_lot > 0 ? style->m_lot : plotSegs, inPlot = jn % plotSegs;
                 const float fill = lot < plotSegs ? 0.97f : 0.94f;
+                if ( squareDepth( jn - inPlot % lot + lot / 2 ) > 0.0f ) return false;
                 return hashFloat( rowKey, static_cast<uint64_t>( lot < plotSegs ? p * 16 + inPlot / lot : p ) ) < fill;
             };
 
@@ -4349,6 +4383,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                                       : 0.8f - 0.18f * static_cast<float>( row );
                     if ( hashFloat( key, static_cast<uint64_t>( lot < plotSegs ? plot * 16 + inPlot / lot : plot ) ) >= fill )
                         continue;
+                    if ( square > 0.0f && ( row == 0 || plots.m_nearest + plots.m_across * static_cast<float>( row ) < square ) ) continue;
                     if ( inRow )
                     {
                         const int shape = style->pick( hash64( key + 6 + static_cast<uint64_t>( j ) ) );
