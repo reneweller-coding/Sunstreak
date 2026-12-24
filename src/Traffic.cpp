@@ -7,6 +7,7 @@
 #include "Audio.h"
 #include "Data.h"
 #include "Drives.h"
+#include "Tractors.h"
 #include "Everyday.h"
 #include "Local.h"
 #include "Riders.h"
@@ -1120,16 +1121,14 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 return two;
             }
         }
-        std::vector<int> cars, trucks, local, tractors;
+        std::vector<int> cars, trucks, local;
         int              roadTrain = -1;
         for ( size_t i = 0; i < models.m_traffic.size(); ++i )
         {
             const VehicleModel &vm = models.m_traffic[i];
             if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday || vm.m_ridden ||
-                 ( vm.m_harvest && !m_harvest ) )
+                 vm.m_harvest || vm.m_tractor >= 0 )
                 continue;
-            if ( vm.m_fleets != 0 && vm.m_pace < 0.5f && !vm.m_truck && vm.m_where != 1 )
-                tractors.push_back( static_cast<int>( i ) );
             if ( vm.m_fleets == 0 )
                 ( vm.m_truck ? trucks : cars ).push_back( static_cast<int>( i ) );
             else if ( ( vm.m_fleets & fleetBit ) && spawnPlace.m_country &&
@@ -1164,7 +1163,21 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             if ( const int own = lorryPick( models, drivePlace( spawnPlace, spawnId, city ), rng ); own >= 0 )
                 model = own;
         // The country's way of driving: tractors on its country roads, road trains in the outback.
-        if ( ( styles & StyleTractors ) && !city && !tractors.empty() && rng.chance( 0.12f ) ) model = pick( tractors );
+        // Which tractor: the one answer the fields ask too (Tractors.h).
+        if ( spawnPlace.m_country && !city && rng.chance( ( styles & StyleTractors ) ? 0.14f : 0.04f ) )
+        {
+            const bool        old = rng.chance( 0.35f ), loaded = m_harvest && rng.chance( 0.4f );
+            const TractorPick want = tractorFor( spawnPlace.m_is, old, static_cast<uint64_t>( rng.rangeInt( 0, 1 << 20 ) ) );
+            for ( size_t i = 0; i < models.m_traffic.size(); ++i )
+            {
+                const VehicleModel &vm = models.m_traffic[i];
+                if ( vm.m_tractor != static_cast<int8_t>( want.m_form ) ||
+                     ColorToInt( vm.m_paint ) != ColorToInt( want.m_paint ) )
+                    continue;
+                if ( vm.m_harvest == loaded || !vm.m_harvest ) model = static_cast<int>( i );
+                if ( vm.m_harvest == loaded ) break;
+            }
+        }
         if ( ( styles & StyleRoadTrains ) && !city && roadTrain >= 0 && rng.chance( 0.2f ) ) model = roadTrain;
         // The vehicles the country is known for (the data shapes that drive) take their share.
         if ( spawnPlace.m_country && !models.m_signatureModel.empty() )

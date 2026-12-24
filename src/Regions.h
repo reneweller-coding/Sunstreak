@@ -8,6 +8,8 @@
 #pragma once
 
 #include <array>
+#include <cstdint>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -64,6 +66,9 @@ struct RegionEntry
     int                         m_things = 0;        ///< street things no other place has
     int                         m_vehicles = 0;      ///< a country: signature vehicles that drive there
     int                         m_named = 0;         ///< a country: those at home by its own name (or a region's, a place's)
+    bool                        m_farms = false;     ///< a country with farmland
+    std::set<std::string>       m_machines;          ///< a country: the tractor forms and machines that can appear there
+    uint16_t                    m_workMonths = 0;    ///< a country: the months something is at work on its fields
 };
 
 /** @brief The report. */

@@ -1,0 +1,71 @@
+# Which tractor belongs where (src/Tractors.h): the fields and the roads both ask this table.
+#
+#   WHERE | WORKING TRACTORS | OLD AND SMALL ONES | PAINTS
+#
+# WHERE is written as data/README.txt says; the most particular line that holds counts, of equals the later one. Forms:
+# large small walking prairie crawler boxy narrow alpine compact canopy tricycle veteran, each with a weight (FORM:3).
+# Paints (none of them a maker's): brick slate moss teal sand faded_red faded_blue charcoal cream wine.
+
+all | large:2 small | small | brick slate
+fleet:EUROPE | large:4 small | veteran small | moss brick slate
+fleet:BRITISH | large:4 small | veteran:2 small | slate moss brick
+fleet:EASTERN | boxy:3 large crawler | boxy:2 small | faded_blue faded_red sand
+fleet:NORTH_AMERICA | large:3 prairie | tricycle small | moss brick sand
+fleet:LATIN | large small:2 | tricycle small | faded_blue faded_red
+fleet:SOUTH_ASIA | canopy:3 small | canopy walking | faded_red slate teal
+fleet:SOUTHEAST_ASIA | small compact walking | walking:3 | brick teal
+fleet:EAST_ASIA | compact:3 large | walking compact | teal cream brick
+fleet:OCEANIA | large:3 prairie | veteran small | moss slate brick
+fleet:AFRICA | small:3 large | small | faded_red faded_blue
+fleet:ARABIA | small:2 large | small boxy | faded_red sand
+fleet:ISLANDS | small | veteran | faded_blue sand
+
+# Plains and great farms
+country:CANADA | prairie:3 large:2 | tricycle small | brick moss sand
+region:USA/KANSAS, NEBRASKA, NORTH DAKOTA, SOUTH DAKOTA, MONTANA, OKLAHOMA, IOWA, MINNESOTA | prairie:3 large:2 | tricycle | brick moss
+region:USA/PENNSYLVANIA, OHIO, VERMONT, NEW YORK, WISCONSIN, MAINE | large small | tricycle:2 small | brick moss
+region:USA/CALIFORNIA | crawler large narrow | small | cream brick
+country:AUSTRALIA | prairie:3 large:2 | veteran | sand brick moss
+country:UKRAINE, KAZAKHSTAN | prairie:2 boxy large crawler | boxy small | faded_blue faded_red sand
+country:RUSSIA, BELARUS | boxy:2 large crawler prairie | boxy | faded_blue faded_red
+country:BRAZIL | large:2 prairie | small tricycle | brick slate sand
+country:ARGENTINA, URUGUAY, PARAGUAY | large:3 prairie | tricycle:2 small | brick slate faded_red
+country:MEXICO | large small | tricycle:2 small | faded_red sand
+
+# The East and the Caucasus, Central Asia, Cuba, Egypt: square cabs
+country:GEORGIA, ARMENIA, AZERBAIJAN, UZBEKISTAN, TURKMENISTAN, TAJIKISTAN, KYRGYZSTAN | boxy:3 crawler | boxy veteran | faded_blue faded_red
+country:CUBA | boxy:2 small | tricycle boxy | faded_blue faded_red sand
+country:EGYPT | boxy small:2 | boxy | faded_red faded_blue sand
+country:MONGOLIA | boxy crawler | boxy | faded_blue sand
+country:ROMANIA, BULGARIA, SERBIA, BOSNIA, MONTENEGRO, NORTH MACEDONIA, ALBANIA, KOSOVO, MOLDOVA | boxy:2 small large | veteran:3 small | faded_red faded_blue
+country:POLAND, HUNGARY, SLOVAKIA, CZECHIA, LITHUANIA, LATVIA, ESTONIA | large:2 boxy | boxy veteran | faded_red slate moss
+
+# Vines, orchards, olives, mountains
+country:FRANCE | large:3 narrow | veteran small | slate moss brick
+region:FRANCE/GRAND EST, BOURGOGNE-FRANCHE-COMTE, NOUVELLE-AQUITAINE, OCCITANIE, PROVENCE | narrow:2 large | veteran narrow | moss brick teal
+country:ITALY | narrow large crawler | crawler veteran | brick teal sand
+country:SPAIN | narrow large | veteran narrow | brick faded_blue
+country:PORTUGAL, GREECE | narrow small | veteran:3 | faded_red faded_blue slate
+region:GERMANY/RHINELAND-PALATINATE | narrow:2 large | narrow veteran | moss slate
+country:AUSTRIA, SWITZERLAND, LIECHTENSTEIN | alpine:2 large narrow | alpine veteran | teal brick moss
+region:ITALY/TRENTINO, AOSTA VALLEY, FRIULI VENEZIA GIULIA | alpine narrow:2 | alpine veteran | brick teal
+country:SLOVENIA | alpine large | veteran alpine | brick moss
+country:CHILE | narrow large | small tricycle | slate faded_red
+country:NORWAY | alpine large | veteran | slate brick
+country:IRELAND, NEW ZEALAND | large:2 small | veteran:3 | faded_red faded_blue moss
+
+# Asia
+country:JAPAN, SOUTH KOREA, TAIWAN | compact:4 | walking compact | teal cream slate
+country:CHINA | compact large boxy | walking:2 boxy | brick faded_blue teal
+country:NORTH KOREA | boxy | walking | faded_blue faded_red
+country:INDIA, PAKISTAN, BANGLADESH, NEPAL | canopy | canopy:2 walking | faded_red slate teal wine
+country:THAILAND | large compact small | walking | brick teal slate
+country:VIETNAM, CAMBODIA, LAOS | compact small | walking | brick teal
+country:TURKEY | large:2 boxy small | small veteran | faded_red slate brick
+country:IRAN, IRAQ, SYRIA, AFGHANISTAN | boxy small | small | faded_red faded_blue
+country:SAUDI ARABIA, UAE, QATAR, ISRAEL | large | small | cream slate
+
+# Africa's big farms have modern machines beside the small ones
+country:SOUTH AFRICA, NAMIBIA, ZIMBABWE | large:3 prairie | small | brick sand slate
+country:KENYA, TANZANIA, ZAMBIA | large small:2 | small | faded_red slate
+country:MOROCCO, TUNISIA, ALGERIA | small large boxy | small | faded_red sand faded_blue

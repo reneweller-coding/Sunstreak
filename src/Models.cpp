@@ -2003,6 +2003,8 @@ void Models::buildVehicles()
                         parksAs( v ) ? &made[i * 3 + 2] : nullptr );
             m_traffic.back().m_plateKind = plateKindOf( v.m_name );
             m_traffic.back().m_harvest = std::string_view( v.m_name ) == "harvest tractor";
+            m_traffic.back().m_tractor = v.m_tractor;
+            m_traffic.back().m_paint = v.m_paint;
         }
     };
     addRegional( false );

@@ -654,17 +654,34 @@ const Mesh &Renderer::dogMesh( int coat, int part )
     return m_dogMeshes.emplace( key, dogPart( lifeDogCoat( coat ), part ).upload() ).first->second;
 }
 
-const Mesh &Renderer::machineMesh( const WorkLine &line, int paint, bool far )
+const Mesh &Renderer::machineMesh( const WorkJob &job, int paint, bool far )
 {
-    const Color    col = line.m_colours[static_cast<size_t>( paint ) % line.m_colours.size()];
-    const uint64_t key = ( static_cast<uint64_t>( line.m_machine ) << 40 ) | ( static_cast<uint64_t>( line.m_implement ) << 32 ) |
-                         ( static_cast<uint64_t>( col.r ) << 24 ) | ( static_cast<uint64_t>( col.g ) << 16 ) |
-                         ( static_cast<uint64_t>( col.b ) << 8 ) | ( far ? 1u : 0u );
+    const WorkLine &line = job.m_line;
+    const Color     col = line.m_colours[static_cast<size_t>( paint ) % line.m_colours.size()];
+    // People are dressed as the country is; a tractor's driver alone does not tell countries apart.
+    const uint64_t land = job.m_country && line.m_machine >= MachineE::OLIVE
+                              ? static_cast<uint64_t>( countryIndex( job.m_country ) + 1 )
+                              : 0u;
+    const uint64_t key = ( land << 48 ) | ( static_cast<uint64_t>( line.m_machine ) << 40 ) |
+                         ( static_cast<uint64_t>( line.m_implement ) << 34 ) | ( static_cast<uint64_t>( job.m_form ) << 26 ) |
+                         ( static_cast<uint64_t>( col.r ) << 17 ) | ( static_cast<uint64_t>( col.g ) << 9 ) |
+                         ( static_cast<uint64_t>( col.b ) << 1 ) | ( far ? 1u : 0u );
     const auto found = m_workMeshes.find( key );
     if ( found != m_workMeshes.end() ) return found->second;
     MeshBuilder mb;
-    buildMachine( mb, line.m_machine, line.m_implement, col, far );
+    buildMachine( mb, line.m_machine, line.m_implement, col, far, job.m_form, job.m_country, far );
     mb.tagWheels();
+    return m_workMeshes.emplace( key, mb.upload() ).first->second;
+}
+
+const Mesh &Renderer::reelMesh( MachineE machine )
+{
+    const uint64_t key = 0x4000000000000000ull + static_cast<uint64_t>( machine );
+    const auto     found = m_workMeshes.find( key );
+    if ( found != m_workMeshes.end() ) return found->second;
+    MeshBuilder    mb;
+    const WorkReel reel = workReel( machine );
+    buildReel( mb, reel.m_radius, reel.m_half, false );
     return m_workMeshes.emplace( key, mb.upload() ).first->second;
 }
 
@@ -1246,14 +1263,21 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                 Pose       p = roadPose( track, w.m_s, w.m_x, w.m_yaw );
                 p.m_pos.m_y = track.pointAt( w.m_s, 0.0f, 0.0f ).m_y + static_cast<double>( farmLift( track, segment, w.m_x ) );
                 const bool walks = job.m_line.m_machine >= MachineE::OX_PLOUGH;
+                p.m_pos.m_y += static_cast<double>( workLift( job.m_line.m_machine ) );
                 if ( walks )   // those on foot and hoof bob as they go
                     p.m_pos.m_y += 0.025 * std::abs( std::sin( static_cast<double>( w.m_driven ) * 4.0 + which ) );
                 const Matrix m = basisMatrix( p.m_left, p.m_up, p.m_forward, relativeTo( p.m_pos, origin ) );
                 const bool   far = std::abs( dist ) > 90.0;
                 shadows.push_back( { p, job.m_line.m_machine == MachineE::COMBINE ? 1.8f : 0.9f, 2.2f } );
                 setF( s, "wheelRoll", w.m_driven + 0.001f );
-                DrawMesh( machineMesh( job.m_line, which + static_cast<int>( job.m_area.m_hash % 7u ), far ), m_material, m );
+                DrawMesh( machineMesh( job, which + static_cast<int>( job.m_area.m_hash % 7u ), far ), m_material, m );
                 setF( s, "wheelRoll", 0.0f );
+                // A combine's reel turns.
+                if ( const WorkReel reel = workReel( job.m_line.m_machine ); reel.m_radius > 0.0f && !far )
+                    DrawMesh( reelMesh( job.m_line.m_machine ), m_material,
+                              MatrixMultiply( MatrixMultiply( MatrixRotateX( w.m_driven / reel.m_radius * 1.6f ),
+                                                              MatrixTranslate( reel.m_at.x, reel.m_at.y, reel.m_at.z ) ),
+                                              m ) );
                 const float earth = workEarthFrom( job.m_line.m_machine, job.m_line.m_implement );
                 const float done = std::min( 14.0f, w.m_straight );
                 if ( earth > 0.0f && done > 0.5f )

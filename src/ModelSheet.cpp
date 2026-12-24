@@ -600,39 +600,27 @@ ModelSheet buildModelSheet( const std::string &name )
         }
         return layout( items, 5, 6.6f, 7.4f );
     }
-    if ( name == "machines" )
-    {   // Every machine of the fields close by with an implement, then the implements, then the light models.
-        const Color paints[3] = { { 52, 122, 58, 255 }, { 186, 44, 36, 255 }, { 204, 162, 46, 255 } };
-        auto        one = [&]( MachineE m, ImplementE i, int paint, bool far = false )
+    if ( name == "machines" || name == "machinesfar" )
+    {   // Every form of tractor, then every other machine, each in a paint of its own; "far": the light models.
+        const bool  far = name == "machinesfar";
+        const Color paints[5] = { { 96, 122, 78, 255 }, { 154, 74, 60, 255 }, { 78, 108, 138, 255 }, { 196, 162, 88, 255 },
+                                  { 53, 117, 122, 255 } };
+        auto        one = [&]( MachineE m, ImplementE i, TractorE form = TractorE::LARGE )
         {
-            items.push_back( { [m, i, c = paints[paint], far]( MeshBuilder &mb ) { buildMachine( mb, m, i, c, far ); },
+            const Color paint = paints[items.size() % 5];
+            items.push_back( { [m, i, form, paint, far]( MeshBuilder &mb )
+                               { buildMachine( mb, m, i, paint, far, form, "ROMANIA" ); },
                                0.95f } );
         };
-        one( MachineE::TRACTOR, ImplementE::PLOUGH, 0 );
-        one( MachineE::OLD_TRACTOR, ImplementE::TEDDER, 1 );
-        one( MachineE::WALKER, ImplementE::PLOUGH, 1 );
-        one( MachineE::COMBINE, ImplementE::NONE, 2 );
-        one( MachineE::RICE_COMBINE, ImplementE::NONE, 1 );
-        one( MachineE::GRAPE, ImplementE::NONE, 0 );
-        one( MachineE::COTTON, ImplementE::NONE, 0 );
-        one( MachineE::CANE, ImplementE::NONE, 1 );
-        one( MachineE::OX_PLOUGH, ImplementE::NONE, 0 );
-        one( MachineE::BUFFALO, ImplementE::NONE, 0 );
-        one( MachineE::DONKEY_CART, ImplementE::NONE, 0 );
-        one( MachineE::PLANTERS, ImplementE::NONE, 0 );
-        one( MachineE::REAPERS, ImplementE::NONE, 0 );
-        one( MachineE::TRACTOR, ImplementE::SPRAYER, 0 );
-        one( MachineE::TRACTOR, ImplementE::HARROW, 1 );
-        one( MachineE::TRACTOR, ImplementE::DRILL, 0 );
-        one( MachineE::TRACTOR, ImplementE::MOWER, 1 );
-        one( MachineE::TRACTOR, ImplementE::BALER, 0 );
-        one( MachineE::TRACTOR, ImplementE::TRAILER, 1 );
-        one( MachineE::TRACTOR, ImplementE::LIFTER, 1 );
-        one( MachineE::TRACTOR, ImplementE::PLOUGH, 0, true );
-        one( MachineE::COMBINE, ImplementE::NONE, 2, true );
-        one( MachineE::OX_PLOUGH, ImplementE::NONE, 0, true );
-        one( MachineE::PLANTERS, ImplementE::NONE, 0, true );
-        return layout( items, 6, 9.0f, 9.0f );
+        for ( int f = 0; f < static_cast<int>( TractorE::COUNT ); ++f )
+            one( MachineE::TRACTOR, ImplementE::NONE, static_cast<TractorE>( f ) );
+        for ( int m = static_cast<int>( MachineE::COMBINE ); m < static_cast<int>( MachineE::COUNT ); ++m )
+            one( static_cast<MachineE>( m ), ImplementE::NONE );
+        one( MachineE::TRACTOR, ImplementE::STRAW, TractorE::CANOPY );
+        one( MachineE::TRACTOR, ImplementE::CANE_TRAIN );
+        one( MachineE::TRACTOR, ImplementE::GRAIN, TractorE::PRAIRIE );
+        one( MachineE::TRACTOR, ImplementE::TUBS, TractorE::NARROW );
+        return layout( items, 9, 8.0f, 9.0f );
     }
     if ( name == "farm" )
     {

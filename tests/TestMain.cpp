@@ -2344,19 +2344,74 @@ int main( int argc, char **argv )
             }
         check( inside, "a machine stays on its field, away from the road" );
         check( moves, "a machine does not stand still" );
-        int mostNear = 0, mostFar = 0;
-        for ( int m = 0; m < static_cast<int>( MachineE::COUNT ); ++m )
-            for ( int i = 0; i < ( m <= static_cast<int>( MachineE::WALKER ) ? static_cast<int>( ImplementE::COUNT ) : 1 ); ++i )
+        // Every machine with every implement and every form of tractor: machines 900 triangles near, those with beasts 1200,
+        // all 200 from afar.
+        int over = 0, mostNear = 0, mostBeast = 0, mostFar = 0;
+        auto weigh = [&]( MachineE m, ImplementE i, TractorE form )
+        {
+            MeshBuilder near, far;
+            buildMachine( near, m, i, GREEN, false, form, "ROMANIA" );
+            buildMachine( far, m, i, GREEN, true, form, "ROMANIA" );
+            const int  n = static_cast<int>( near.triangleCount() ), f = static_cast<int>( far.triangleCount() );
+            const bool beasts = m >= MachineE::OX_PLOUGH || m == MachineE::QUAD;
+            ( beasts ? mostBeast : mostNear ) = std::max( beasts ? mostBeast : mostNear, n );
+            mostFar = std::max( mostFar, f );
+            if ( n > ( beasts ? 1200 : MachineNearBudget ) || f > MachineFarBudget || n == 0 || f == 0 )
             {
-                MeshBuilder near, far;
-                buildMachine( near, static_cast<MachineE>( m ), static_cast<ImplementE>( i ), GREEN, false );
-                buildMachine( far, static_cast<MachineE>( m ), static_cast<ImplementE>( i ), GREEN, true );
-                std::printf( "machine %d+%d: %d near, %d far\n", m, i, static_cast<int>( near.triangleCount() ),
-                             static_cast<int>( far.triangleCount() ) );
-                mostNear = std::max( mostNear, static_cast<int>( near.triangleCount() ) );
-                mostFar = std::max( mostFar, static_cast<int>( far.triangleCount() ) );
+                std::printf( "      machine %d+%d form %d: %d near, %d far\n", static_cast<int>( m ), static_cast<int>( i ),
+                             static_cast<int>( form ), n, f );
+                ++over;
             }
-        check( mostNear <= MachineNearBudget && mostFar <= MachineFarBudget, "the machines keep to their triangles" );
+        };
+        for ( int m = static_cast<int>( MachineE::COMBINE ); m < static_cast<int>( MachineE::COUNT ); ++m )
+            weigh( static_cast<MachineE>( m ), ImplementE::NONE, TractorE::LARGE );
+        for ( int form = 0; form < static_cast<int>( TractorE::COUNT ); ++form )
+            weigh( MachineE::TRACTOR, ImplementE::NONE, static_cast<TractorE>( form ) );
+        // The implements behind the forms the lines and the places give them.
+        for ( const WorkLine &w : workLines() )
+        {
+            if ( w.m_implement == ImplementE::NONE ) continue;
+            if ( w.m_form >= 0 || w.m_machine == MachineE::WALKER )
+                weigh( w.m_machine, w.m_implement, static_cast<TractorE>( std::max( 0, w.m_form ) ) );
+            else
+                for ( const TractorLine &t : tractorLines() )
+                    for ( const TractorShare &share : w.m_machine == MachineE::OLD_TRACTOR ? t.m_old : t.m_main )
+                        weigh( w.m_machine, w.m_implement, share.m_form );
+        }
+        std::printf( "      machines at most %d near, %d with beasts, %d far\n", mostNear, mostBeast, mostFar );
+        check( over == 0, "the machines keep to their triangles" );
+        check( tractorErrors() == 0 && tractorLines().size() > 30, "data/machines.txt reads" );
+        std::set<int> forms, kinds;
+        for ( const TractorPick &t : everyTractor() ) forms.insert( static_cast<int>( t.m_form ) );
+        for ( const WorkLine &w : workLines() )
+        {
+            kinds.insert( static_cast<int>( w.m_machine ) );
+            if ( w.m_form >= 0 ) forms.insert( w.m_form );
+        }
+        check( forms.size() == static_cast<size_t>( TractorE::COUNT ), "every form of tractor is at home somewhere" );
+        check( kinds.size() >= static_cast<size_t>( MachineE::COUNT ) - 1, "every machine is at work somewhere" );
+        bool greenAndYellow = false;
+        for ( const TractorPick &t : everyTractor() )
+            greenAndYellow = greenAndYellow || ( rimOf( t.m_paint ).r > 180 && rimOf( t.m_paint ).g > 150 &&
+                                                 rimOf( t.m_paint ).b < 110 );
+        check( !greenAndYellow, "no tractor has a yellow rim" );
+        const RegionReport            report = regionReport();
+        std::map<std::set<std::string>, int> same;
+        int                           farming = 0, most = 0;
+        std::string                   idle;
+        for ( const RegionEntry &e : report.m_countries )
+        {
+            if ( !e.m_farms ) continue;
+            ++farming;
+            most = std::max( most, ++same[e.m_machines] );
+            int months = 0;
+            for ( int m = 0; m < 12; ++m ) months += ( e.m_workMonths >> m ) & 1;
+            if ( e.m_machines.empty() || months < 8 ) idle += e.m_name + " ";
+        }
+        std::printf( "      %d countries farm, %d different sets of machines, the commonest %d times%s%s\n", farming,
+                     static_cast<int>( same.size() ), most, idle.empty() ? "" : "; idle: ", idle.c_str() );
+        check( farming > 100 && idle.empty(), "every farming country has machines or hands at work" );
+        check( most * 100 <= farming * 40, "the countries do not all farm with the same machines" );
         int shapes = 0, heaviest = 0;
         for ( const char *name : { "HOP_POLES_BARE", "PLASTIC_SHEDS", "FOIL_TUNNELS", "GREY_SILOS_FARM",
                                    "RED_BARN", "STILT_GRANARY", "HAY_STOOKS", "HAY_RACKS", "FRUIT_CRATES", "HONESTY_STALL",

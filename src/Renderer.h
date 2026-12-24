@@ -248,12 +248,19 @@ private:
 
     /**
      * @brief A machine of the fields, made when first drawn.
-     * @param[in] line   the work (its machine and implement)
+     * @param[in] job    the work (its machine, implement, form and country)
      * @param[in] paint  which of its colours
      * @param[in] far    the light model
      * @return the mesh
      */
-    const Mesh &machineMesh( const WorkLine &line, int paint, bool far );
+    const Mesh &machineMesh( const WorkJob &job, int paint, bool far );
+
+    /**
+     * @brief A machine's turning reel.
+     * @param[in] machine  whose
+     * @return the mesh
+     */
+    const Mesh &reelMesh( MachineE machine );
 
     /**
      * @brief The turned earth behind a plough, or a gull that follows it.

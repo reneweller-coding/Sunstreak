@@ -5,6 +5,10 @@
  */
 #include "Regions.h"
 
+#include "FieldWork.h"
+#include "Fields.h"
+#include "Tractors.h"
+
 #include "Air.h"
 #include "Architecture.h"
 #include "Climate.h"
@@ -204,6 +208,20 @@ RegionReport regionReport()
         country.m_shapes += place.m_shapes;
         country.m_landmarks += place.m_landmarks;
         country.m_things += place.m_things;
+        // What works the land there.
+        if ( !d.m_town && fieldRule( d.m_is ) ) country.m_farms = true;
+        if ( const TractorLine *t = tractorsAt( d.m_is ) )
+            for ( const auto *forms : { &t->m_main, &t->m_old } )
+                for ( const TractorShare &share : *forms ) country.m_machines.insert( tractorName( share.m_form ) );
+        for ( const WorkLine &w : workLines() )
+            if ( whereRank( w.m_where, d.m_is ) > 0 )
+            {
+                country.m_workMonths = static_cast<uint16_t>( country.m_workMonths | w.m_months );
+                if ( w.m_form >= 0 )
+                    country.m_machines.insert( tractorName( static_cast<TractorE>( w.m_form ) ) );
+                else if ( w.m_machine != MachineE::TRACTOR && w.m_machine != MachineE::OLD_TRACTOR )
+                    country.m_machines.insert( "machine " + std::to_string( static_cast<int>( w.m_machine ) ) );
+            }
         // What drives there, and of that what names the country, one of its regions or one of its places as home.
         const DrivePlace at_ = drivePlace( d, tour[i], broadRoad( d ) );
         for ( const auto &mix : { signatureMix( at_ ), lorryMix( at_ ) } )
