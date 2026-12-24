@@ -1363,6 +1363,10 @@ code place:ASHGABAT | AG:1
 code place:YEKATERINBURG | 66:600 96:300 196:100
 code place:URUMQI | 新A:970 京A:10 沪A:10 川A:10
 
+# Capitals N
+code place:RABAT | 1:1
+code place:TANGIER | 40:1
+
 # World cities D
 code place:KARACHI | AKA:150 ALF:150 BAA:150 BFC:150 BGK:150 ASU:150 LE:15 ICT:15
 code place:DHAKA | ঢাকা:970 চট্টগ্রাম:30

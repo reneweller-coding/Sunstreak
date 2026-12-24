@@ -177,6 +177,13 @@ place:MAPUTO         | promenade | rail=painted tree=palm boats=DHOW
 place:BAGHDAD        | riverside | rail=parapet wall=B48A5C coping=D0AC7C boats=ABRA_BOAT
 place:MUSCAT         | harbour   | rail=iron wall=C8B090 coping=E8DCC0 boats=DHOW,OF_DHOW
 
+# Capitals N
+place:TRIPOLI        | promenade | rail=balustrade tree=palm boats=FISHING_GOZZO
+place:RABAT          | riverside | rail=parapet wall=C8946A coping=E0C49C boats=PANGA_BOAT
+place:TANGIER        | harbour   | rail=iron wall=D0B88C coping=E8DCC0 boats=BLUE_FISHING_TRAWLER,PANGA_BOAT
+place:PRAIA          | promenade | rail=painted paint=F0F0EC tree=palm boats=PANGA_BOAT
+place:NIAMEY         | riverside | rail=none boats=PANGA_BOAT
+
 # World cities A
 place:ROTTERDAM      | harbour   | rail=painted paint=E8ECF0 wall=8A8A88 boats=CANAL_BARGE,CANAL_SLOOP
 place:LYON           | riverside | rail=iron paint=2A3A30 tree=plane wall=C8B898

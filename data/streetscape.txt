@@ -487,6 +487,22 @@ wires     | place:THIMPHU | loose
 tree      | place:THIMPHU | WILLOW CYPRESS
 furniture | place:THIMPHU | BENCH_WOOD*2 PLANTER_FLOWERS*2 BIN_POLE
 
+# Capitals N
+lamp | place:TRIPOLI, place:TANGIER | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:TUNIS, place:RABAT, place:PRAIA | LAMP_GLOBES | reach=0
+lamp | place:NOUAKCHOTT, place:BAMAKO, place:OUAGADOUGOU, place:NIAMEY, place:NDJAMENA | LAMP_SOLAR | reach=1.35
+wires | place:TRIPOLI, place:NOUAKCHOTT, place:BAMAKO, place:OUAGADOUGOU, place:NIAMEY, place:NDJAMENA | loose
+wires | place:RABAT, place:TANGIER, place:PRAIA | tidy
+wires | place:TUNIS | tram
+tree | place:TUNIS | ORANGE
+tree | place:TRIPOLI, place:RABAT, place:TANGIER | PALM*3 ORANGE
+tree | place:NOUAKCHOTT, place:NIAMEY, place:NDJAMENA | NEEM
+tree | place:BAMAKO, place:OUAGADOUGOU | NEEM FLAMETREE
+tree | place:PRAIA | PALM FLAMETREE
+furniture | place:TUNIS | TUN_FICUS*5 CAFE_TABLE_SET*2 PLANTER_FLOWERS BENCH_IRON
+furniture | place:TRIPOLI, place:RABAT, place:TANGIER, place:PRAIA | BENCH_STONE PLANTER_FLOWERS*2 CAFE_TABLE_SET*2 BOLLARDS_STONE
+furniture | place:NOUAKCHOTT, place:BAMAKO, place:OUAGADOUGOU, place:NIAMEY, place:NDJAMENA | CLAY_POT_STACK WATER_JARS*2 BENCH_WOOD SHOE_SHINE_CHAIR
+
 # World cities D
 lamp      | place:KARACHI | LAMP_EAST_TWIN | reach=2.8
 wires     | place:KARACHI, place:DHAKA | tangle

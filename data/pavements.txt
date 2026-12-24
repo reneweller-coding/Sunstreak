@@ -167,6 +167,18 @@ CONCRETE | place:YEKATERINBURG | C8CCD4 A4A8B0 | size=1.2
 HEX      | place:URUMQI        | B8A890 8E8270 | size=0.4
 SETTS    | place:THIMPHU       | 9A968C 74706A | size=0.3
 
+# Capitals N
+TILES    | place:TUNIS       | D8D0C0 9AA8B0 | size=0.5
+TERRAZZO | place:TRIPOLI     | E4DCC8 B8AC94 | size=0.8
+SETTS    | place:RABAT       | C8B8A0 98887A | size=0.3
+TILES    | place:TANGIER     | E0D8C8 8AA0A0 | size=0.4
+EARTH    | place:NOUAKCHOTT  | E0C48C C8A870 | size=1.0
+EARTH    | place:BAMAKO      | A8603C 8E4C2E | size=1.0
+EARTH    | place:OUAGADOUGOU | B4643C 9A5030 | size=1.0
+EARTH    | place:NIAMEY      | C89060 AC7848 | size=1.0
+CONCRETE | place:NDJAMENA    | D0BC94 B09C78 | size=1.2
+SETTS    | place:PRAIA       | D8D4CC 6A6660 | size=0.25
+
 # World cities D
 TILES    | place:KARACHI      | C4A878 A08458 | size=0.6
 BRICK    | place:DHAKA        | A8604A 8A4A38 | size=0.25
