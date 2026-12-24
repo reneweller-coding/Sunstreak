@@ -671,17 +671,16 @@ plate region:CANADA/SASKATCHEWAN | $/999_AAA | wide | face F2F2EC ink 00572E | m
 plate region:CANADA/YUKON | $/AAA99 | wide | face F2F2EC ink 141414 | band bottom 8FC8E8 YUKON ink C8102E; sticker corner C8302A; nofront
 
 # ---------------------------------------------------------------------------------------------- Australia and New Zealand
-plate country:AUSTRALIA | AAA-999 | long | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
-plate region:AUSTRALIA/NEW SOUTH WALES | AA-99-AA:2 AAA-99A:1 | long | face F7C800 ink 141414 | band bottom F7C800 NSW ink 141414; emboss
-plate region:AUSTRALIA/VICTORIA | 1AA-9AA:2 AAA-999:1 | long | face F2F2EC ink 0A2A6C | band bottom F2F2EC VIC ink 0A2A6C; emboss
-plate region:AUSTRALIA/QUEENSLAND | 999-AA9:2 999-AAA:1 | long | face F2F2EC ink 6E1232 | band bottom F2F2EC QLD ink 6E1232; emboss
-plate region:AUSTRALIA/SOUTH AUSTRALIA | S999-AAA | long | face F2F2EC ink 141414 | band bottom F2F2EC SA ink 141414; emboss
-plate region:AUSTRALIA/WESTERN AUSTRALIA | 1AAA-999 | long | face F2F2EC ink 0A2A6C | band bottom F2F2EC WA ink 0A2A6C; emboss
-plate region:AUSTRALIA/TASMANIA | A99AA:1 AA_99AA:1 | long | face F2F2EC ink 0B5A3C | band bottom F2F2EC TAS ink 0B5A3C; emboss
-plate region:AUSTRALIA/NORTHERN TERRITORY | C\A-99-AA:1 CB-99-AA:1 | long | face F2F2EC ink 8A3A1A | band bottom F2F2EC NT ink 8A3A1A; emboss
-plate region:AUSTRALIA/AUSTRALIAN CAPITAL TERRITORY | YAA-99A | long | face F2F2EC ink 0A2A6C | band bottom F2F2EC ACT ink 0A2A6C; emboss
-plate country:NEW ZEALAND | AAA999 | long | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:NEW ZEALAND | AAA999 | long | face F7C800 ink 141414 rim 141414 | emboss | for truck share 0.5  # from memory
+plate country:AUSTRALIA | AAA·999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate region:AUSTRALIA/NEW SOUTH WALES | AA·99·AA:3 AAA·99A:1 | wide | face F7C800 ink 141414 | band bottom F7C800 NSW ink 141414; emboss
+plate region:AUSTRALIA/VICTORIA | 9AA·9AA:1 AAA·999:1 | wide | face F2F2EC ink 0A2A6C | band bottom F2F2EC VIC ink 0A2A6C; emboss
+plate region:AUSTRALIA/QUEENSLAND | 999·AA9:2 999·AAA:3 | wide | face F2F2EC ink 6E1232 | band bottom F2F2EC QLD ink 6E1232; emboss
+plate region:AUSTRALIA/SOUTH AUSTRALIA | S999·AAA:3 WAA·999:1 | wide | face F2F2EC ink 141414 | band bottom F2F2EC SA ink 141414; emboss
+plate region:AUSTRALIA/WESTERN AUSTRALIA | 1AAA·999 | wide | face F2F2EC ink 0A2A6C | band bottom F2F2EC WA ink 0A2A6C; emboss
+plate region:AUSTRALIA/TASMANIA | A·99·AA:3 AA·9999:1 | wide | face F2F2EC ink 0A2A6C | band bottom F2F2EC TAS ink 0A2A6C; emboss
+plate region:AUSTRALIA/NORTHERN TERRITORY | C\A·99·AA:1 CB·99·AA:1 CC·99·AA:1 | wide | face F2F2EC ink 8A3A1A | band bottom F2F2EC NT ink 8A3A1A; emboss
+plate region:AUSTRALIA/AUSTRALIAN CAPITAL TERRITORY | YAA·99A | wide | face F2F2EC ink 0A2A6C | band bottom F2F2EC ACT ink 0A2A6C; emboss
+plate country:NEW ZEALAND | AAA999:4 AA9999:1 | wide | face F2F2EC ink 141414 rim 141414 | emboss
 
 # ---------------------------------------------------------------------------------------------- Mexico: the state under the number
 letters country:MEXICO | ABCDEFGHJKLMNPRSTUVWXYZ
