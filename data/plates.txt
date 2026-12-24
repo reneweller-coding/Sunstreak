@@ -1383,6 +1383,11 @@ code place:MAPUTO | MC:1
 code place:ANTANANARIVO | T:1
 code place:BAGHDAD | 11:1
 
+# Capitals U
+code place:GUAYAQUIL | G:900 P:50 M:50
+code place:BELO_HORIZONTE | GVM:200 GXB:200 HAB:200 HCD:200 HKL:200
+code place:MANAUS | JWF:250 JWK:250 JXA:250 JXH:250
+
 # Capitals F
 code place:BERN | BE:760 SO:60 FR:60 AG:40 ZH:40
 code place:BRATISLAVA | BA:760 BL:80 TT:60 PK:40

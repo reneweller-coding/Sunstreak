@@ -13,6 +13,18 @@
 
 # ---- Everywhere and the parts of the world ----------------------------------------------------------------------------
 # Real cities H
+# Capitals U
+TILES    | place:ASUNCION       | C87858 A45A40 | size=0.4
+SLABS    | place:SUCRE          | C8BCA8 A09478 | size=0.6
+CHECKER  | place:GUAYAQUIL      | D8C8A0 B08868 | size=0.8
+TILES    | place:CALI           | A86858 80483C | size=0.4
+WAVES    | place:BELO_HORIZONTE | D8D4C8 4A4A4C | size=1.2
+WAVES    | place:MANAUS         | E0DCD0 2E2E30 | size=1.4
+SLABS    | place:SAN_DIEGO      | C8C0B0 A8A090 | size=1.2
+CONCRETE | place:PHOENIX        | C8B094 A89478 | size=1.6
+SLABS    | place:SAN_ANTONIO    | D0C09C AC9C78 | size=0.6
+BRICK    | place:DALLAS         | 7A4A40 5A3630 | size=0.3
+
 # Capitals F
 SETTS    | place:BERN       | A8A48C 807C68 | size=0.35
 SLABS    | place:VADUZ      | B8B4AC 969288 | size=0.6

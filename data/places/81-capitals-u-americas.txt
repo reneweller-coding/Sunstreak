@@ -2,130 +2,237 @@
 
 place ASUNCION | ASUNCION | PARAGUAY | GOLDEN | ASUNCION
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 6E9244 A8603C 88946A
+    verge B0683E
+    hills 14 8 3
+    drive 3 1.0 0.97 0
+    bends 0.3 0.25 0.15
+    cobbles
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c E8C8A0 A84A30
+    p BROADLEAF 0.09 3 9
+    c E05A9C
+    p BROADLEAF 0.04 20 80
+    c F070B0
+    p PALM 0.07 2 8
+    p BROADLEAF 0.07 14 90
+    c 4E8A34
+    scatter FRUIT_CUP_CART 0.006 3 4
+    scatter CITY_KIOSK 0.004 3 4
+    scatter MANGO_SHADE_TREE 0.008 9 25
+    landmark ASU_LOPEZ_PALACE 40 55
+    landmark ASU_PANTHEON 24 34
 
 place SUCRE | SUCRE | BOLIVIA | MORNING | CHUQUISACA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 9A8A60 8A8A52 B4A890
+    ranges 8A6A50 B89A7C 9
+    hills 34 16 6
+    cobbles
+    drive 2 0.7 0.97 0
+    bends 0.4 0.4 0.4
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.22 4 30
+    c F8F6F0 B04A34
+    p CYPRESS 0.025 14 60
+    p BROADLEAF 0.04 20 80
+    c 5E8A3A
+    scatter PLAZA_FOUNTAIN 0.004 3 4
+    scatter ALTIPLANO_MARKET_STALL 0.007 3 4
+    scatter FRUIT_CUP_CART 0.004 3 4
+    landmark SUC_CATHEDRAL_TOWER 24 34
+    landmark SUC_RECOLETA_ARCADE 26 36
+    landmark SUC_GLORIETA 30 44
 
 place GUAYAQUIL | GUAYAQUIL | ECUADOR | TROPICAL | GUAYAS
     town
-    land 7E9258 748850 88946A
+    land 6A9244 5A8438 8E9078
+    sea 1 0 -3
+    fresh
+    water 8A7048
+    hills 8 4 3
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.35 0.3 0.15
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 30
+    c E8B030 A84A34
+    p GLASS_TOWER 0.02 60 170
+    c C8D4DC 6A7078
+    p PALM 0.16 2 9
+    p BROADLEAF 0.06 12 70
+    c 3E8A34
+    p BOAT 0.02 20 120
+    floating
+    scatter FRUIT_CUP_CART 0.008 3 4
+    scatter CITY_KIOSK 0.004 3 4
+    landmark GYE_LIGHTHOUSE_HILL 45 65
+    landmark GYE_MOORISH_CLOCK 18 26
+    landmark GYE_GLASS_PALACE 28 40
 
 place CALI | CALI | COLOMBIA | NIGHT | VALLE DEL CAUCA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land 3A5230 30482A 50564A
+    ranges 1C2C2A 34483E 9
+    hills 16 10 3
+    drive 3 1.2 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 24
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 30
+    c E87850 A84A34
+    p PALM 0.12 2 9
+    p BROADLEAF 0.06 12 70
+    c 2E6A2A
+    scatter CEIBA_TREE 0.012 10 30
+    scatter CHIVA_BUS 0.004 4 6
+    scatter STREET_FOOD_CART 0.008 3 4
+    scatter CAFE_TERRACE 0.008 3 4
+    landmark CAL_ERMITA 24 34
+    landmark CAL_MUDEJAR_TOWER 20 30
+    landmark CAL_THREE_CROSSES 70 100
 
 place BELO_HORIZONTE | BELO HORIZONTE | BRAZIL | GOLDEN | MINAS GERAIS
     town
-    land 7E9258 748850 88946A
+    land 6A8C44 8A6A40 949080
+    ranges 5E6A50 9AA088 10
+    hills 46 24 10
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.45 0.35 0.55
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c E8E0D0 A85A38
+    p PANEL_BLOCK 0.04 60 220
+    c E8E4D8 7A8088
+    p GLASS_TOWER 0.02 70 220
+    c 9AB8CC 6A7078
+    p PALM 0.06 2 9
+    p BROADLEAF 0.08 3 50
+    c 4A8A30
+    scatter ACARAJE_STALL 0.004 3 4
+    scatter CITY_KIOSK 0.005 3 4
+    landmark BHZ_WAVE_CHAPEL 24 34
+    landmark BHZ_CURVED_TOWER 60 85
+    landmark BHZ_ARCH_SQUARE 28 40
 
 place MANAUS | MANAUS | BRAZIL | HAZE | AMAZONAS
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 4E8038 3E7030 8A8A74
+    sea 1 0 -3
+    fresh
+    water 3A2C1C
+    drive 3 1.0 0.97 0
+    bends 0.3 0.25 0.1
+    rain 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c E8D0A0 9C4A30
+    p JUNGLE_TREE 0.12 40 160
+    p PALM 0.18 2 10
+    p BROADLEAF 0.06 10 60
+    c 2E7A2C
+    p BOAT 0.03 15 90
+    floating
+    scatter AMAZON_RIVERBOAT 0.004 30 70
+    scatter ACAI_PALMS 0.008 8 30
+    scatter FRUIT_CUP_CART 0.006 3 4
+    landmark MAO_OPERA 34 48
+    landmark MAO_IRON_MARKET 26 36
 
 place SAN_DIEGO | SAN DIEGO | USA | GOLDEN | CALIFORNIA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 8E9A5A B0A470 A8A090
+    sea 1 0 -3
+    water 2A78B0
+    hills 14 6 3
+    drive 4 1.2 1.0 1
+    bends 0.3 0.2 0.2
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 30
+    c F0E4CC B8583C
+    p GLASS_TOWER 0.04 50 180
+    c 8AB0CC 6A7078
+    p PALM 0.24 2 8
+    p BROADLEAF 0.04 15 70
+    c 4E8440
+    p FLOWER_BUSH 0.04 3 14
+    p SAILBOAT 0.03 30 150
+    floating
+    scatter FAN_PALM_ROW 0.01 6 14
+    scatter FOOD_TRUCK_POD 0.003 9 18
+    landmark SDG_CALIFORNIA_TOWER 26 36
+    landmark SDG_BEACH_HOTEL 40 55
+    landmark SDG_BAY_BRIDGE 75 110
 
 place PHOENIX | PHOENIX | USA | DESERT | ARIZONA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land D0A870 C49860 B8A488
+    verge C8A070
+    ranges A8684A C8906C 8
+    hills 4 4 1
+    drive 4 1.1 1.0 1
+    bends 0.12 0.1 0.05
+    lamps 36
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.14 5 30
+    c D8A878 8A5A40
+    p GLASS_TOWER 0.02 70 200
+    c B09070 6A5A50
+    p PALM 0.2 2 5
+    p CACTUS 0.09 4 40
+    p BOULDER 0.012 40 140
+    c B8704A A86040
+    scatter ORGAN_PIPE_CACTUS 0.012 9 30
+    scatter FOOD_TRUCK_POD 0.003 9 18
+    landmark PHX_CAMELBACK 80 120
+    landmark PHX_COPPER_CAPITOL 34 48
+    landmark PHX_NEON_SIGN 8 12
 
 place SAN_ANTONIO | SAN ANTONIO | USA | DUSK | TEXAS
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 7A8A48 8A8450 B0A284
+    sea 1 0 -3
+    fresh
+    water 2E6A58
+    drive 2 0.9 0.98 1
+    bends 0.45 0.35 0.1
+    lamps 24
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 30
+    c D8C8A0 9A5A3A
+    p CYPRESS 0.07 3 12
+    p BROADLEAF 0.06 10 60
+    c 4A6A32
+    p PARASOL 0.03 3 10
+    scatter BALD_CYPRESS_SWAMP 0.008 9 22
+    scatter MARIACHI_BAND 0.004 4 6
+    scatter CAFE_TERRACE 0.012 3 4
+    landmark SAT_MISSION_FRONT 24 32
+    landmark SAT_LOOKOUT_TOWER 80 115 0.6
+    landmark SAT_COURTHOUSE 28 40
 
 place DALLAS | DALLAS | USA | NIGHT | TEXAS
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 26301E 222A1C 44484E
+    road 34363E
+    drive 4 1.4 1.0 1
+    bends 0.2 0.15 0.05
+    lamps 26
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.16 4 30
+    c 8A4030 3A4450
+    p GLASS_TOWER 0.11 30 200
+    c 2A3A58 40A8FF
+    p SUPERTALL 0.008 150 260
+    p BROADLEAF 0.04 3 14
+    c 2A5028
+    scatter FOOD_TRUCK_POD 0.004 9 18
+    landmark DAL_BALL_TOWER 40 55 0.75
+    landmark DAL_RED_COURTHOUSE 26 36
+    landmark DAL_ARCH_BRIDGE 70 100 0.8
