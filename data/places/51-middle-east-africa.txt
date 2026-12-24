@@ -114,18 +114,24 @@ place ISFAHAN | ISFAHAN | IRAN | GOLDEN | ISFAHAN
     landmark ISFAHAN_PORCH_PALACE 22 38
 
 place GILAN | MASULEH | IRAN | MIST | GILAN
+    town
     local ماسوله
-    fog 0.003
+    fog 0.0022
     land 4E8A3A 46803A 5E8A48
     fields 0.4 6AA040 8AB050 4E8A3A
     hills 40 20 20
     drive 2 0.3 0.95 11
-    bends 0.7 0.6 0.65
-    p BROADLEAF 0.3 4 150
+    bends 0.45 0.4 0.35
+    cobbles
+    lamps 30
+    p ROW_HOUSES 0.2 4 30
+    c D8A040 8A7A5A
+    p FLAT_HOUSE 0.05 4 30
+    c C89038 8A7A5A
+    p BROADLEAF 0.2 42 150
     c 3E7A32
-    p TEA_ROW 0.12 6 60 1 1
-    p FLAT_HOUSE 0.03 8 60
-    c E8D8A0 6A5A40
+    p TEA_ROW 0.08 50 100 1 1
+    landmark RE_MASULEH_HILL 16 24
 
 place EPHESUS | EPHESUS | TURKEY | NOON | AEGEAN
     land A8A060 9C9458 A8A070

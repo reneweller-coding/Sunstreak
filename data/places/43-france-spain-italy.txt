@@ -47,16 +47,21 @@ place PONT_DU_GARD | PONT DU GARD | FRANCE | NOON | OCCITANIE
     landmark PONT_DU_GARD 70 110 0.9
 
 place CARCASSONNE | CARCASSONNE | FRANCE | GOLDEN | OCCITANIE
+    town
+    cobbles
+    lamps 30
     land A8A060 9C9458 A8A070
     fields 0.4 8AA04A C8B070 A87A50
     hills 16 4 4
     drive 2 0.4 1.0 6
     bends 0.45 0.4 0.4
-    p VINE_ROW 0.3 6 70 1 1
-    p CYPRESS 0.04 4 60
-    p UMBRELLA_PINE 0.02 8 80
-    landmark CITE_CARCASSONNE 150 230 0.9
-    p COTTAGE 0.01 8 60
+    p ROW_HOUSES 0.19 4 30
+    c E0D0A8 A85438
+    p VINE_ROW 0.15 45 90 1 1
+    p CYPRESS 0.03 40 80
+    p UMBRELLA_PINE 0.015 40 90
+    landmark CARC_CITE 110 150
+    landmark CANAL_LOCK_PLANES 9 13
 
 place NAVARRA | BARDENAS REALES | SPAIN | DESERT | NAVARRE
     land C8B088 BCA47E B8A080
@@ -140,18 +145,21 @@ place MADRID | MADRID | SPAIN | NOON | MADRID
     landmark MADRID_CRYSTAL_PALACE 30 45
 
 place CASTILE | SEGOVIA | SPAIN | GOLDEN | CASTILE AND LEON
+    town
+    cobbles
+    lamps 30
     land B8A86A AC9C60 B0A070
     fields 0.6 D8B860 B8A050 8A9A4A
     hills 12 4 4
     drive 2 0.3 1.0 6
-    bends 0.35 0.3 0.3
-    p AQUEDUCT 0.0 60 100 1.2 1.2
-    once
-    p CASTLE 0.004 120 300
-    c D8C8A0 6A6A78
-    p FLAT_HOUSE 0.008 20 100
+    bends 0.4 0.35 0.3
+    p ROW_HOUSES 0.2 4 30
+    c D8B890 A8583A
+    p FLAT_HOUSE 0.006 40 100
     c E0D0B0 A8583A
-    p UMBRELLA_PINE 0.02 8 80
+    p UMBRELLA_PINE 0.02 40 100
+    landmark SEGOVIA_AQUEDUCT 7 9
+    landmark SEGOVIA_ALCAZAR 90 130
 
 place CANTABRIA | CANTABRIAN COAST | SPAIN | MIST | CANTABRIA
     fog 0.0024
@@ -171,17 +179,19 @@ place CANTABRIA | CANTABRIAN COAST | SPAIN | MIST | CANTABRIA
     floating
 
 place SANTIAGO | SANTIAGO DE COMPOSTELA | SPAIN | RAIN | GALICIA
+    town
+    cobbles
+    lamps 36
     rain 0.3
     land 5E9A48 549040 5E8A50
     hills 20 6 6
     drive 2 0.6 0.95 18
     bends 0.45 0.4 0.4
-    lamps 40
-    p COTTAGE 0.03 6 60
-    c D8D0C0 8A4A3A
-    p EUCALYPTUS 0.12 4 100
-    p STONE_WALL 0.3 3 3 1 1
-    landmark SANTIAGO_CATHEDRAL 50 90
+    p ROW_HOUSES 0.2 4 30
+    c B4B0A4 A85438
+    p EUCALYPTUS 0.08 50 120
+    landmark SANTIAGO_OBRADOIRO 38 44
+    scatter GALICIAN_CRUCEIRO 0.006 3 6
 
 place EXTREMADURA | DEHESA | SPAIN | GOLDEN | EXTREMADURA
     land A8A060 9C9458 A8A070
@@ -228,20 +238,27 @@ place PIEDMONT | LANGHE | ITALY | MIST | PIEDMONT
     landmark MOLE_ANTONELLIANA 400 550 0.8
 
 place FRIULI | TRIESTE | ITALY | MORNING | FRIULI VENEZIA GIULIA
+    town
     pollution 45
+    lamps 30
     sea 1 0 -30
     water 2A6A9A
     land 6A9A4A 609040 6A8A58
-    hills 30 0 20
-    drive 2 0.5 0.98 6
-    bends 0.5 0.45 0.4
-    p CYPRESS 0.04 4 60
-    p FLAT_HOUSE 0.02 8 60
+    hills 30 0 2
+    drive 3 0.8 0.98 6
+    bends 0.35 0.3 0.25
+    p ROW_HOUSES 0.2 4 32
+    c E8D8C0 A8583A
+    p CYPRESS 0.03 40 90
+    p FLAT_HOUSE 0.02 40 90
     c E8D8C0 A8583A
     pastel
     p SAILBOAT 0.02 40 200
     floating
+    landmark TRIESTE_TOWN_HALL 20 28
+    landmark TRIESTE_CANAL_CHURCH 21 22
     landmark MIRAMARE 70 120 0.9
+    scatter CAFE_TERRACE 0.015 1.5 4
 
 place EMILIA | BOLOGNA | ITALY | HAZE | EMILIA-ROMAGNA
     town
@@ -275,10 +292,20 @@ place MARCHE | MARCHE HILLS | ITALY | GOLDEN | MARCHE
     c D8C8A8 A8583A
 
 place UMBRIA | ASSISI | ITALY | MORNING | UMBRIA
-    like TUSCANY
+    town
+    cobbles
+    lamps 30
     fog 0.0018 D8D4C8
-    landmark ASSISI 150 230
-    p COTTAGE 0.01 8 60
+    land 9AA65A 8E9A52 A8A060
+    fields 0.6 D8B860 8AA050 A88A58
+    hills 26 6 6
+    drive 2 0.5 1.0 6
+    bends 0.55 0.45 0.65
+    p ROW_HOUSES 0.2 4 30
+    c D8C4A8 A8583A
+    p CYPRESS 0.04 40 120 1.0 1.3
+    p OLIVE 0.08 45 100
+    landmark ASSISI_BASILICA 40 50
 
 place ABRUZZO | GRAN SASSO | ITALY | ALPINE | ABRUZZO
     land 8AA058 7E9450 9A9A7A
@@ -307,28 +334,42 @@ place MOLISE | MOLISE | ITALY | MORNING | MOLISE
     p SHEEP 0.02 10 100
 
 place BASILICATA | MATERA | ITALY | GOLDEN | BASILICATA
+    town
+    cobbles
+    lamps 28
     land B8A878 AC9C70 B0A07A
     verge C0A880
     hills 20 10 -10
     drive 2 0.3 0.98 6
     bends 0.5 0.45 0.45
-    p OLIVE 0.08 6 80
-    p FLAT_HOUSE 0.02 10 80
+    p ROW_HOUSES 0.2 4 28
+    c D8C8A0 B09468
+    p FLAT_HOUSE 0.02 30 80
     c D8C098 B08A60
-    landmark MATERA_SASSI 80 140
+    p OLIVE 0.05 45 100
+    landmark MATERA_CIVITA 55 80
 
 place CALABRIA | TROPEA | ITALY | NOON | CALABRIA
+    town
+    cobbles
+    lamps 30
     sea 1 0 -40
     water 1E8AB0
     land 7A9A50 709048 7A8A58
     hills 30 0 20
     drive 2 0.4 0.98 6
     bends 0.65 0.55 0.55
-    p FLAT_HOUSE 0.03 6 50
+    p ROW_HOUSES 0.2 4 30
+    c F0D8B0 B0603A
+    p FLAT_HOUSE 0.02 35 60
     c F0D8B0 B0603A
     pastel
-    p PRICKLY_PEAR 0.04 3 40
-    p OLIVE 0.06 6 80
+    p PRICKLY_PEAR 0.03 35 60
+    p OLIVE 0.05 40 90
     p SEA_STACK 0.006 40 200
     c C8B898
+    floating
+    landmark TROPEA_ROCK 55 75
+    floating
+    landmark TROPEA_CLIFF 90 110
     floating

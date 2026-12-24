@@ -18,6 +18,12 @@
 # Trees, cables and furniture only in towns (where the plots of the place are a city's).
 
 # ---- Lamps ------------------------------------------------------------------------------------------------------------
+# Real cities H
+lamp       | place:SANTORINI, place:ALBEROBELLO, place:CALABRIA, place:MALBORK | LAMP_WALL_LANTERN | reach=0.6
+lamp       | place:CHAMONIX, place:WINTER_VILLAGE | LAMP_CANDELABRA | reach=0
+# Real cities D
+lamp       | place:ROMANTIC_ROAD, place:MOSTAR | LAMP_WALL_LANTERN | reach=0.6
+lamp       | place:FRIULI | LAMP_CANDELABRA | reach=0
 lamp | all | PLAIN
 lamp | fleet:EUROPE | LAMP_CROWN_NL | reach=0
 lamp | fleet:EASTERN | LAMP_EAST_TWIN | reach=2.8
@@ -58,6 +64,10 @@ lamp | place:TALLINN, place:EDINBURGH | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:MUNICH, place:DUBLIN | LAMP_CROWN_NL | reach=0
 
 # ---- Cables -----------------------------------------------------------------------------------------------------------
+# Real cities H
+wires      | place:SANTORINI, place:ALBEROBELLO, place:CALABRIA, place:ANDORRA, place:CHAMONIX, place:MALBORK, place:LAPLAND_SE, place:WINTER_VILLAGE | none
+# Real cities D
+wires      | place:ROMANTIC_ROAD, place:CARCASSONNE, place:BASILICATA, place:UMBRIA, place:SAN_MARINO, place:SANTIAGO, place:ALHAMBRA, place:CASTILE, place:MOSTAR, place:FRIULI | none
 wires | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | tangle
 wires | fleet:AFRICA | loose
 wires | country:BRAZIL, country:PERU, country:BOLIVIA, country:ECUADOR, country:GUATEMALA, country:HONDURAS, country:NICARAGUA, country:PARAGUAY, country:HAITI, country:DOMINICAN REPUBLIC, country:COLOMBIA, country:VENEZUELA, country:MEXICO | loose
@@ -85,6 +95,14 @@ wires | place:VIENNA, place:PRAGUE, place:BUDAPEST, place:KRAKOW, place:MUNICH |
 wires | place:EDINBURGH, place:DUBLIN, place:BERGEN, place:TALLINN, place:COPENHAGEN | none
 
 # ---- Street trees -----------------------------------------------------------------------------------------------------
+# Real cities H
+tree       | place:SANTORINI, place:ALBEROBELLO, place:ANDORRA, place:MALBORK, place:LAPLAND_SE, place:WINTER_VILLAGE | none
+tree       | place:CALABRIA | PALM
+tree       | place:CHAMONIX | LINDEN
+# Real cities D
+tree       | place:ALHAMBRA | ORANGE*2 CYPRESS
+tree       | place:ROMANTIC_ROAD | LINDEN
+tree       | place:SANTIAGO, place:BASILICATA, place:UMBRIA, place:SAN_MARINO, place:MOSTAR | none
 tree | fleet:EUROPE | LINDEN*3 PLANE MAPLE
 tree | fleet:EASTERN | LINDEN*3 MAPLE POPLAR
 tree | fleet:BRITISH | PLANE*2 LINDEN CHERRY
@@ -316,3 +334,43 @@ tree | place:HOLLYWOOD | PALM*2 CYPRESS*2
 furniture | place:CHICAGO | US_FIRE_HYDRANT*2 US_BLUE_MAILBOX NEWS_BOXES BIN_IRON PARKING_METER*2 BIKE_HOOPS
 furniture | place:SAVANNAH | BENCH_IRON*3 PLANTER_FLOWERS*2 BIN_GREEN_HOOP BOLLARDS_IRON
 
+# Real cities A
+lamp | place:KYOTO | LAMP_WALL_LANTERN | reach=0.6
+wires | place:NAGASAKI | tram
+wires | place:SHANXI | loose
+tree | place:HIMEJI | CHERRY
+tree | place:SAMARKAND | PLANE*3 LINDEN*2
+tree | place:BRUNEI | PALM
+tree | place:DILI | BANYAN*2 PALM
+tree | place:AYUTTHAYA | FLAMETREE PALM
+tree | place:SHANXI | none
+
+# Real cities C
+lamp | place:LAS_VEGAS | LAMP_GLOBES | reach=0
+lamp | place:QUERETARO, place:AGUASCALIENTES, place:CAMPECHE, place:SANTA_FE | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:CHARLESTON | LAMP_BRITISH | reach=0
+lamp | place:VERACRUZ, place:GUERRERO | LAMP_GLOBES | reach=0
+tree | place:LAS_VEGAS, place:GUERRERO, place:VERACRUZ | PALM
+tree | place:AGUASCALIENTES | JACARANDA PALM
+tree | place:QUERETARO | ORANGE
+tree | place:CAMPECHE, place:SANTA_FE | none
+tree | place:CANBERRA | PLANE*2 MAPLE
+tree | place:CHARLESTON | PALM
+wires | place:LAS_VEGAS, place:CANBERRA, place:SANTA_FE, place:CHARLESTON, place:CAMPECHE | none
+furniture | place:CHARLESTON | BENCH_IRON PLANTER_FLOWERS*2 BOLLARDS_IRON WATER_FOUNTAIN_POST
+furniture | place:SANTA_FE | BENCH_WOOD CLAY_POT_STACK*2 PLANTER_FLOWERS WATER_JARS
+furniture | place:QUERETARO, place:AGUASCALIENTES, place:CAMPECHE | BENCH_IRON*2 PLANTER_FLOWERS*2 BIN_GREEN_HOOP BOLLARDS_STONE
+
+# Real cities E
+lamp | place:MIYAJIMA, place:NAGANO | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:HANOK_VILLAGE | LAMP_WALL_LANTERN | reach=0.6
+wires | place:MIYAJIMA, place:HANOK_VILLAGE | none
+wires | place:UTTARAKHAND, place:BIHAR, place:CHIANG_RAI | loose
+tree | place:MIYAJIMA | none
+tree | place:NAGANO | none
+tree | place:HANOK_VILLAGE | none
+tree | place:CHIANG_RAI | FLAMETREE PALM
+tree | place:UTTARAKHAND | NEEM
+tree | place:BIHAR | BANYAN NEEM
+tree | place:GILAN | none
+furniture | place:GILAN | CLAY_POT_STACK PLANTER_FLOWERS*3

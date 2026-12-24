@@ -11,6 +11,8 @@
 # how often a source stands beside a kilometre of road (at most 5), LOUDNESS 0 to 1, REACH the metres within which it
 # is heard (80 to 900). At most three sources sound at a time, the loudest.
 
+# Real cities H
+church_bells   | place:SANTORINI, place:ANDORRA, place:WINTER_VILLAGE | town | dawn,day,dusk | 0.35 | 0.70 | 600
 # Bells and gongs.
 church_bells   | fleet:EUROPE, fleet:BRITISH, -country:TURKEY, -country:GREENLAND | village,shape:CHURCH | day,dusk | 0.30 | 0.80 | 600
 church_bells   | fleet:EUROPE, fleet:BRITISH, -country:TURKEY | town | day,dusk | 0.15 | 0.70 | 500
@@ -55,6 +57,8 @@ tram_bell      | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:
 # More towns of the west (package C1)
 tram_bell      | place:HELSINKI, place:KYIV, place:VOLGOGRAD, place:LUXEMBOURG | town | dawn,day,dusk,night | 0.45 | 0.55 | 250
 church_bells   | place:VATICAN, place:MALTA | town | dawn,day,dusk | 0.35 | 0.75 | 600
+# Real cities C
+seagulls       | place:VERACRUZ, place:GUERRERO, place:CAMPECHE, place:CHARLESTON | town,coast | dawn,day,dusk | 0.30 | 0.50 | 300
 ship_horn      | place:SEATTLE, place:PRIMORSKY, place:STOCKHOLM, place:SOCHI | town | any | 0.10 | 0.45 | 900
 seagulls       | place:PRIMORSKY, place:JERSEY_SHORE, place:STOCKHOLM, place:HELSINKI | town | dawn,day,dusk | 0.30 | 0.50 | 350
 mariachi       | place:GUANAJUATO | town | day,dusk,night | 0.30 | 0.60 | 300
@@ -112,3 +116,14 @@ church_bells   | place:MONTREAL, place:QUITO, place:CUSCO | town | dawn,day,dusk
 tram_bell      | place:VIENNA, place:PRAGUE, place:BUDAPEST, place:KRAKOW, place:MUNICH | any | dawn,day,dusk,night | 0.50 | 0.55 | 250
 seagulls       | place:COPENHAGEN, place:BERGEN, place:TALLINN, place:DUBLIN | town,coast | dawn,day,dusk | 0.30 | 0.55 | 300
 church_bells   | place:KRAKOW, place:PRAGUE, place:TALLINN | town | dawn,day,dusk | 0.20 | 0.70 | 500
+
+# Real cities A
+tram_bell      | place:NAGASAKI | town | dawn,day,dusk,night | 0.35 | 0.55 | 250
+ship_horn      | place:NAGASAKI | coast,town | any | 0.08 | 0.50 | 900
+temple_bell    | place:KYOTO | town | any | 0.30 | 0.75 | 600
+
+# Real cities E
+temple_bell    | place:MIYAJIMA, place:BIHAR | town | any | 0.30 | 0.75 | 600
+gongs_chimes   | place:BIHAR | town | dawn,day,dusk | 0.30 | 0.70 | 400
+wind_chimes    | place:HANOK_VILLAGE | town | day,dusk,night | 0.20 | 0.45 | 130
+rooster        | place:GILAN | town | dawn,day | 0.20 | 0.50 | 250

@@ -50,23 +50,28 @@ place DELHI | DELHI | INDIA | HAZE | DELHI
     landmark LOTUS_TEMPLE 120 200
 
 place UTTARAKHAND | RISHIKESH | INDIA | MORNING | UTTARAKHAND
+    town
     local ऋषिकेश
-    sea 0 1 -16
     fresh
     silt 0.1
     taint 0
     water 3A8A9A
     land 5E9A48 549040 5E8A50
     ranges 6A7080 F2F4F8 13
-    hills 40 20 -12
+    hills 40 20 -5
     drive 2 0.4 0.95 10
-    bends 0.65 0.55 0.6
-    bridges 0.25 SUSPENSION E0A040
-    p PINE 0.2 4 150
-    p TEMPLE_TOWER 0.004 30 150
-    c F0E0C0 E06A3A
+    bends 0.4 0.35 0.25
     p PRAYER_FLAGS 0.02 4 30
-    p COTTAGE 0.01 8 60
+    sea 0 1 -5
+    lamps 30
+    p ROW_HOUSES 0.19 4 36
+    c E8B050 A84830
+    p FLAT_HOUSE 0.05 4 36
+    c E8D8B0 A84830
+    p PINE 0.12 50 150
+    landmark RE_RISHIKESH_TERA_MANZIL 16 22
+    landmark RE_RISHIKESH_JHULA 36 38
+    floating
 
 place GUJARAT | RANN OF KUTCH | INDIA | DESERT | GUJARAT
     local કચ્છનું રણ
@@ -179,17 +184,22 @@ place JHARKHAND | JHARKHAND FORESTS | INDIA | MIST | JHARKHAND
     p HUT 0.01 8 60
 
 place BIHAR | BODH GAYA | INDIA | HAZE | BIHAR
+    town
     local बोधगया
     land 8AA850 7E9C48 8A9A60
-    fields 0.7 8AB04A D8C060 6AA040
+    fields 0.4 8AB04A D8C060 6AA040
     drive 2 0.6 0.95 10
     bends 0.2 0.2 0.05
-    p TEMPLE_TOWER 0.004 60 200
-    c C8B080 B89860
     p STUPA 0.004 40 150
-    p PALM 0.06 4 60
-    p FLAT_HOUSE 0.012 10 60
+    lamps 30
+    p ROW_HOUSES 0.18 4 34
+    c D8A050 A8483A
+    p FLAT_HOUSE 0.05 4 34
     c E8D8B8 A8583A
+    p PALM 0.05 40 90
+    p PRAYER_FLAGS 0.02 3 20
+    landmark RE_BODHGAYA_MAHABODHI 34 46
+    landmark RE_BODHGAYA_BODHI 8 11
 
 place SIKKIM | KANGCHENJUNGA | INDIA | ALPINE | SIKKIM
     local कंचनजंघा

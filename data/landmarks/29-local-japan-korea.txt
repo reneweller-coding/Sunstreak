@@ -264,7 +264,7 @@ shape CURVE_MIRROR
     blob 0.08 3.1 0.3 0.06 0.34 0.34 B8C8D8 shiny
 
 shape JAPANESE_MAPLE
-    home JAPAN, SOUTH KOREA | 0.006 6 50 | country free
+    home JAPAN, SOUTH KOREA | 0.006 6 50 | country free autumn
     # A Japanese maple: a slender twisting trunk, its layered crown blazing red.
     tube 0 0 0 0.3 1.8 0.2 0.15 5 5A4A3A
     tube 0.3 1.8 0.2 -0.5 2.6 0.5 0.08 4 5A4A3A

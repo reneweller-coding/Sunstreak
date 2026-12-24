@@ -62,6 +62,9 @@ place ISTANBUL | ISTANBUL | TURKEY | GOLDEN | MARMARA
     landmark HAGIA_SOPHIA 90 150 0.9
 
 place SANTORINI | SANTORINI | GREECE | NOON
+    town
+    cobbles
+    lamps 30
     local ΣΑΝΤΟΡΙΝΗ
     island SANTORINI
     sea 1 0 -30
@@ -71,14 +74,19 @@ place SANTORINI | SANTORINI | GREECE | NOON
     hills 20 0 10
     drive 2 0.5 0.97 3
     bends 0.8 0.7 0.6
-    p FLAT_HOUSE 0.1 4 40
+    p ROW_HOUSES 0.2 4 30
     c FAFAF8 2A5AB8
-    p ROUND_MILL 0.005 20 100
+    p FLAT_HOUSE 0.03 30 60
+    c FAFAF8 2A5AB8
+    p ROUND_MILL 0.004 45 100
     v 1
-    p SHRUB 0.08 3 40 0.4 0.6
+    p SHRUB 0.06 30 60 0.4 0.6
     c 7A8A50
-    scatter CYCLADIC_HOUSE 0.04 7 60
+    scatter CYCLADIC_HOUSE 0.02 35 60
     c 2A5AA8
+    landmark SANT_BLUE_DOMES 10 15
+    landmark SANT_WINDMILL 16 22
+    landmark SANT_RIM 55 80
 
 place PELOPONNESE | PELOPONNESE | GREECE | NOON
     local ΠΕΛΟΠΟΝΝΗΣΟΣ

@@ -116,22 +116,22 @@ place ROME | ROME | ITALY | GOLDEN | LAZIO
     c F0E8D8 8A9A9A
 
 place SAN_MARINO | SAN MARINO | SAN MARINO | MORNING
+    town
+    cobbles
+    lamps 30
     land 7AA04E 709448 86985E
     verge C8C0B0
     hills 44 36 -16
     drive 2 0.5 0.98 6
     bends 0.85 0.8 0.85
     rails
-    p WATCHTOWER 0.008 30 200 1.4 1.8
-    c D8D0C0
-    v 0
-    p CASTLE 0.003 120 250
-    c D8D0C0 8A5A44
-    p ROW_HOUSES 0.05 6 40
+    p ROW_HOUSES 0.19 4 30
     c E0D4BC 9A5A3A
-    p CYPRESS 0.06 4 60
-    p VINE_ROW 0.2 10 40 1 1
-    p OLIVE 0.06 6 60
+    p CYPRESS 0.04 35 90
+    p VINE_ROW 0.12 45 90 1 1
+    p OLIVE 0.04 45 90
+    landmark SM_GUAITA 28 40
+    landmark SM_THREE_TOWERS 120 160
 
 place VATICAN | VATICAN CITY | VATICAN | NOON
     town
@@ -150,6 +150,9 @@ place VATICAN | VATICAN CITY | VATICAN | NOON
     landmark VATICAN_COLONNADE 18 28
 
 place ALBEROBELLO | ALBEROBELLO | ITALY | NOON | APULIA
+    town
+    cobbles
+    lamps 30
     land 8E9A58 849050 A06A4A
     fields 0.35 A8603A 9AA050 C8B060
     verge D8D0C0
@@ -157,12 +160,16 @@ place ALBEROBELLO | ALBEROBELLO | ITALY | NOON | APULIA
     drive 2 0.5 1.0 6
     bends 0.35 0.3 0.2
     posts 0
-    p TRULLO 0.06 6 60
-    p OLIVE 0.35 4 150
-    p STONE_WALL 0.5 3 3 1 1
-    p CHURCH 0.003 30 120
+    p ROW_HOUSES 0.2 4 30
+    c F8F6EE 7E7A72
+    p TRULLO 0.04 35 80
+    p OLIVE 0.3 45 150
+    p STONE_WALL 0.3 40 40 1 1
+    p CHURCH 0.002 50 120
     c F4F2EA 8A8A8A
-    p PRICKLY_PEAR 0.03 3 30
+    p PRICKLY_PEAR 0.02 35 60
+    landmark TRULLI_SOVRANO 14 18
+    landmark TRULLI_MONTI 34 46
 
 place SARDINIA | SARDINIA | ITALY | NOON | SARDINIA
     island SARDINIA

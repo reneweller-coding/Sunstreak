@@ -151,30 +151,42 @@ place KYIV | KYIV | UKRAINE | MORNING | KYIV
     landmark KYIV_GOLDEN_GATE 18 28
 
 place MALBORK | MALBORK | POLAND | OVERCAST | POMERANIA
+    town
+    cobbles
+    lamps 32
     clouds 0.6
     land 6AA048 609440 6A8A58
     fields 0.5 D8C060 8AB050 C8A858
     hills 4 1 1
     drive 2 0.4 0.98 6
     bends 0.3 0.3 0.15
-    p POPLAR 0.06 4 80
-    p COTTAGE 0.01 10 80
+    p ROW_HOUSES 0.2 4 30
+    c A4503C A04C36
+    p POPLAR 0.05 40 90
+    p COTTAGE 0.008 40 80
     c C86A4A 6A4A3A
-    landmark MALBORK 70 120
+    landmark MALBORK_CASTLE 36 48
 
 place LAPLAND_SE | KIRUNA | SWEDEN | ARCTIC | NORRBOTTEN
+    town
+    lamps 30
     land E8ECF2 DCE2EA D0D8E4
     verge D8DCE4
     hills 14 4 4
     drive 2 0.15 0.82 23
     bends 0.35 0.3 0.3
-    p SNOW_PINE 0.25 4 150
-    p REINDEER 0.02 10 120
-    p COTTAGE 0.006 10 60
+    p ROW_HOUSES 0.2 4 30
+    c 8A2A20 E8ECF2
+    p SNOW_PINE 0.2 40 150
+    p REINDEER 0.01 40 120
+    p COTTAGE 0.005 35 70
     c 9A2A22 3A3A40
-    landmark ICE_CASTLE 50 90 0.6
-    scatter FALU_COTTAGE 0.03 8 90
+    landmark ICE_CASTLE 60 100 0.6
+    scatter FALU_COTTAGE 0.015 35 90
     c 8A2A20 3A3A3A
+    landmark KIRUNA_CHURCH 20 26
+    landmark KIRUNA_CLOCK_TOWER 7 10
+    landmark KIRUNA_MINE 100 118
 
 place STOCKHOLM | STOCKHOLM | SWEDEN | MORNING | STOCKHOLM
     town

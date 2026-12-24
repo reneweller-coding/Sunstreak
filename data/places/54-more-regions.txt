@@ -107,19 +107,24 @@ place SHIMANTO | SHIMANTO RIVER | JAPAN | MORNING | SHIKOKU
     c 6A4A32 3A3E44
 
 place BEPPU | BEPPU | JAPAN | MIST | KYUSHU
+    town
     local 別府
     island KYUSHU
-    fog 0.003 E0E0E0
+    fog 0.0018 E0E0E0
     land 5E9A48 549040 5E8A50
     hills 24 8 8
     drive 2 0.5 0.97 9
     bends 0.45 0.4 0.4
-    p GEYSER 0.02 10 150
-    p HOUSE 0.04 6 50
-    c F2F0EA 3A3A40
-    p CHIMNEY 0.006 30 150
-    scatter MACHIYA 0.035 7 50
-    c 6A4A32 3A3E44
+    lamps 35
+    p ROW_HOUSES 0.16 4 34
+    c 6A4A32 4A5058
+    p FLAT_HOUSE 0.08 4 36
+    c E8DCC0 4A5058
+    p CHIMNEY 0.003 60 160
+    scatter RA_BEPPU_STEAM_VENTS 0.025 9 60
+    landmark RA_BEPPU_STEAM_VENTS 8 10
+    landmark RE_BEPPU_TAKEGAWARA 7 9 1.15
+    landmark RE_BEPPU_TOWER 55 70 0.6
 
 place TAKACHIHO | TAKACHIHO GORGE | JAPAN | MIST | KYUSHU
     local 高千穂峡
@@ -473,18 +478,22 @@ place MAASAI_MARA | MAASAI MARA | KENYA | GOLDEN | NAROK
     p BALLOON 0.003 80 300
 
 place CHIANG_RAI | CHIANG RAI | THAILAND | MORNING | CHIANG RAI
+    town
     local เชียงราย
     land 5E9A48 549040 5E8A50
-    hills 24 6 6
+    hills 24 6 4
     drive 2 0.4 0.95 20
-    bends 0.5 0.45 0.45
-    p TEA_ROW 0.15 6 60 1 1
-    p PALM 0.06 3 60
-    p WAT 0.004 40 150
+    bends 0.35 0.3 0.2
     landmark WHITE_TEMPLE 40 70
-    scatter STILT_HOUSE 0.03 8 80
-    c 7A5A3A 6A5030
-    p HUT 0.01 8 60
+    lamps 32
+    p ROW_HOUSES 0.19 4 34
+    c 9A6A44 8A9298
+    p FLAT_HOUSE 0.06 4 34
+    c 8A5A38 7A3A2A
+    p PALM 0.05 40 80
+    p WAT 0.004 45 150
+    p TEA_ROW 0.1 50 110 1 1
+    landmark RE_CHIANGRAI_CLOCK 5 7 1.25
 
 place HOI_AN | HOI AN | VIETNAM | DUSK | QUANG NAM
     town

@@ -535,12 +535,7 @@ struct Builder
                               m_o.m_models.keys( PropKindE::PALM ), &look );
             return;
         }
-        Color leaf = lerpColor( Color{ 82, 126, 52, 255 }, Color{ 196, 128, 48, 255 }, 0.85f * look.m_autumn );
-        leaf = lerpColor( leaf, Color{ 116, 104, 92, 255 }, 0.7f * look.m_bare );
-        const Color keys[3] = { leaf, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
-        const int   variant = static_cast<int>( ( h >> 40 ) % 3 );
-        m_o.m_near.append( streetTree( species, variant, false ), foot, yaw, 0.85f, 1.0f, keys, &look, 0.5f );
-        m_o.m_far.append( streetTree( species, variant, true ), foot, yaw, 0.85f, 1.0f, keys, &look, 0.5f );
+        if ( m_s.m_rule ) appendStreetTree( m_o.m_near, m_o.m_far, species, h, m_s.m_month, *m_s.m_rule, look, foot, yaw, 0.85f, 1.0f );
     }
 
     /**
@@ -690,12 +685,12 @@ struct Builder
         if ( every( 5, 2 ) && m_l.m_tree >= 0 )
         {
             const uint64_t h = hash64( m_s.m_seed + 131 + static_cast<uint64_t>( m_s.m_j ) );
-            const Color    keys[3] = { { 82, 126, 52, 255 }, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
             const TreeE    species = static_cast<TreeE>( m_l.m_tree );
-            if ( species != TreeE::PALM )
+            if ( species != TreeE::PALM && m_s.m_rule )
             {
-                const MeshBuilder &t = streetTree( species, static_cast<int>( h % 3 ), true );
-                m_o.m_near.append( t, at( 0.5f, far + 1.4f, 0.1f ), 0.0f, 0.85f, 1.0f, keys, &m_s.m_season, 0.5f );
+                MeshBuilder unused;   // (across the water only the light copy is seen)
+                appendStreetTree( unused, m_o.m_near, species, h, m_s.m_month, *m_s.m_rule, m_s.m_season, at( 0.5f, far + 1.4f, 0.1f ),
+                                  0.0f, 0.85f, 1.0f );
             }
         }
         const float front = far + 4.2f;

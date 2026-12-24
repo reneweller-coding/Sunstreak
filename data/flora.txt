@@ -14,6 +14,8 @@
 #
 #   p | PROP | WHERE | SPECIES | SHARE [| OPTION ...]
 #
+# The OPTION "also" makes a line join the mix of the most particular lines instead of competing with them.
+#
 # PROP: BROADLEAF OAK PINE SNOW_PINE SPRUCE BUSH SHRUB FLOWER_BUSH PALM ACACIA JUNGLE_TREE EUCALYPTUS CACTUS CYPRESS.
 # WHERE as data/README.txt says. Of the lines of a prop that fit a place only the most particular count (a place before
 # its region, its country, its part of the world, "all"); they share the prop by their SHARE. OPTION as in verge.txt:
@@ -592,3 +594,180 @@ p | PINE | fleet:ISLANDS | norfolk pine | 1
 p | CYPRESS | fleet:EAST_ASIA | sawara | 1
 p | CYPRESS | fleet:OCEANIA | juniper | 1
 p | OAK | country:PARAGUAY, country:BOLIVIA, region:ARGENTINA/SALTA | palo borracho | 0.25
+
+# --- A third round of species
+species | rowan | OVAL | 7 | 4.4 | 1.8 | 7a7468 | 5a8a38 | c85a2c | dots=d02818@8-10
+species | elder | SHRUB | 3.4 | 3.4 | 0 | 6a6050 | 4f8440 | c8a840 | dots=f2eedc@5-6
+species | walnut | DOME | 9 | 8 | 2.2 | 8a847a | 5c8c34 | c8a830
+species | sweet chestnut | DOME | 10 | 8 | 2.4 | 6e5a44 | 4a842e | b88428 | dots=e8dc9c@6-7
+species | robinia | OPEN | 9 | 5.4 | 3 | 5c4c3c | 86aa48 | d8c040 | dots=f4f2e4@5-6
+species | field maple | BALL | 6.4 | 5 | 1.6 | 6e604c | 5e8c34 | e0b028
+species | serbian spruce | SPIRE | 13 | 2.8 | 0.8 | 5c4434 | 27483a | evergreen
+species | bosnian pine | OVAL | 9 | 4.4 | 1.4 | 8c8c84 | 30503c | evergreen
+species | strawberry tree | BALL | 5 | 4.4 | 1.2 | 7a4a34 | 3a6a30 | evergreen | dots=e0501c@10-12
+species | pistachio | SPREAD | 4.6 | 5 | 1.2 | 6a5a48 | 6c8c44 | c87830
+species | pomegranate | SHRUB | 3.2 | 3 | 0 | 7a6450 | 4c7c30 | d8a830 | dots=c82818@9-11
+species | fig | SPREAD | 5 | 6 | 1.2 | 9a948a | 4a7c34 | c8b040
+species | mulberry | DOME | 6 | 6 | 1.8 | 6a5844 | 5a9040 | d8c048
+species | blue gum | SLIM | 14 | 4.4 | 6 | b8b0a0/7a7264 | 5c7c60 | evergreen
+species | dragon tree | FLAT | 7 | 6.4 | 3.4 | 9c8c74 | 4c6c44 | evergreen
+species | canary pine | SPIRE | 13 | 4.6 | 3 | 7a4c38 | 5c7c4c | evergreen
+species | quiver tree | FLAT | 4.6 | 3.6 | 2.4 | c8a860 | 8ca060 | evergreen | dots=f0d020@6-7
+species | silver tree | OVAL | 5 | 3 | 1 | 8a8074 | b4c4bc | evergreen
+species | yellowwood | DOME | 9 | 7 | 3 | 8c7458 | 3c6038 | evergreen
+species | travellers palm | FANPALM | 8 | 6 | 3 | 8a8068 | 4c9040 | evergreen
+species | tree euphorbia | SAGUARO | 6 | 3.4 | 1.6 | 6c6454 | 4c7c40 | evergreen
+species | giant groundsel | BOTTLE | 4 | 2.6 | 2.4 | 6c5c48 | 8ca070 | evergreen
+species | giant lobelia | COLUMN | 2.6 | 0.9 | 0.2 | 6a6048 | 7c9a70 | evergreen
+species | raffia palm | ARECA | 8 | 5 | 3.4 | 7a6a50 | 5a8c34 | evergreen
+species | ghaf | SPREAD | 6 | 7 | 1.8 | 7a6a58 | 8c9c6c | evergreen
+species | sidr | DOME | 5 | 5.4 | 1.2 | 7c6c58 | 5c7c44 | evergreen
+species | frankincense | GNARL | 3.6 | 4 | 1 | b4a080 | 7c8c54 | evergreen
+species | deodar | CEDAR | 14 | 7 | 2 | 5c4436 | 486c5c | evergreen
+species | chir pine | OPEN | 13 | 5 | 5 | 7c5038 | 5c7c3c | evergreen
+species | tree rhododendron | BALL | 7 | 5 | 1.6 | 6a4a40 | 34603a | evergreen | bloom=c82030@3-4
+species | silk cotton | OPEN | 11 | 8 | 4 | a49c8c | 5c8c3c | c8a840 | bloom=d8301c@2-3
+species | palmyra | FANPALM | 11 | 3.6 | 7 | 6c6054 | 5c7c40 | evergreen
+species | lychee | DOME | 5.4 | 6 | 1 | 7a6c58 | 38682c | evergreen | dots=d8303c@6-7
+species | golden shower | OPEN | 6.4 | 5 | 2 | 8c8474 | 649040 | - | bloom=f4cc20@4-5
+species | screw pine | FANPALM | 4 | 4 | 1.2 | 8c7c5c | 5c8c44 | evergreen
+species | breadfruit | DOME | 9 | 8 | 2.4 | 8c8478 | 307030 | evergreen | dots=a0b840@6-9
+species | nipa palm | FANPALM | 4 | 3.2 | 1.8 | 6a5c44 | 4c8430 | evergreen
+species | weeping cherry | WEEP | 5 | 6 | 1.4 | 6a4c44 | 5c8c44 | c85030 | bloom=f0b4cc@3-4
+species | plum blossom | GNARL | 4.4 | 4.4 | 1.2 | 4c3c38 | 5c7c3c | c87028 | bloom=e87898@2-3
+species | korean pine | FIR | 12 | 5 | 2 | 6c4c3c | 3c5c48 | evergreen
+species | desert poplar | OVAL | 8 | 5 | 2.4 | 8c7c64 | 8ca058 | e8b820
+species | macrozamia | FANPALM | 2.6 | 2.2 | 1.2 | 5c4c38 | 4c6c30 | evergreen
+species | grass tree | FANPALM | 2.6 | 2 | 1.4 | 3c3028 | 8ca060 | evergreen
+species | banksia | GNARL | 4.6 | 4 | 1 | 7a6a58 | 5c7c48 | evergreen | dots=e8a030@3-6
+species | bottlebrush | SHRUB | 3 | 3 | 0 | 6a5444 | 4c7040 | evergreen | dots=d01c24@10-12
+species | tree fern | ARECA | 5 | 4.4 | 2.8 | 4c3c2c | 3c8c34 | evergreen
+species | cabbage tree | FANPALM | 6 | 3 | 4 | 8c8070 | 6c8c48 | evergreen
+species | silver fern | ARECA | 4 | 4 | 2 | 5c4c3c | 6c9c80 | evergreen
+species | sabal palmetto | FANPALM | 7 | 3.6 | 4.4 | 8c7458 | 547c3c | evergreen
+species | bald cypress | SPIRE | 13 | 4.6 | 1.6 | 8c6c54 | 6c9c50 | b4602c | dots=9aa890@1-12 | moss
+species | magnolia | BALL | 6.4 | 6 | 1.6 | 8c8478 | 3c6c34 | evergreen | dots=f8f4ec@5-6
+species | redbud | SPREAD | 5.4 | 6 | 1.2 | 5c4844 | 5c8c3c | d8b040 | bloom=d04c9c@4-4
+species | pinyon | CLOUD | 4.4 | 4.4 | 0.8 | 6c5040 | 4c6c4c | evergreen
+species | ponderosa | SCOTS | 14 | 5 | 6 | b4643c | 3c5c34 | evergreen
+species | lodgepole | SPIRE | 12 | 2.8 | 4 | 7c6450 | 4c6c34 | evergreen
+species | bristlecone | GNARL | 4 | 3.6 | 1.4 | c4a480 | 4c6440 | evergreen
+species | creosote | SHRUB | 1.6 | 2 | 0 | 6c5844 | 6c7c34 | evergreen
+species | cholla | SAGUARO | 1.6 | 1.2 | 0.4 | 6c5c40 | a8b468 | evergreen
+species | organ pipe | OCOTILLO | 4 | 2.4 | 0.2 | 5c7c48 | 548048 | evergreen
+species | yucca | FANPALM | 3 | 2 | 1.4 | 8c7c5c | 7c9460 | evergreen | dots=f4f0e0@5-6
+species | tamarack | LARCH | 10 | 3.6 | 1.6 | 6c5444 | 7cac4c | e0b020
+species | cecropia | FLAT | 8 | 5 | 5 | b8b4a8 | a4bcac | evergreen
+species | walking palm | ARECA | 9 | 4 | 5 | 7c6c54 | 4c8c34 | evergreen
+species | puya | OCOTILLO | 3 | 1.4 | 0.6 | 5c5440 | 9cac88 | evergreen
+species | polylepis | GNARL | 4 | 4 | 0.8 | a4542c | 5c7450 | evergreen
+species | lenga | SPREAD | 8 | 6.4 | 1.6 | 6c5c4c | 4c7c38 | c83c20
+species | ceibo | SPREAD | 6 | 6 | 1.8 | 6c5c48 | 4c7c38 | c8a030 | bloom=d8241c@5-7
+species | cashew | DOME | 5 | 7 | 1 | 8c7c68 | 4c7c34 | evergreen | dots=d84420@3-4
+species | carnauba | FANPALM | 9 | 3 | 6 | a49884 | 8ca470 | evergreen
+species | buriti | FANPALM | 12 | 5 | 8 | 8c7c68 | 548c38 | evergreen
+
+# --- More of every land: they join the mix ("also"), the lines above keep their say
+p | BROADLEAF | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND, NORWAY, SWEDEN, FINLAND | rowan | 0.15 | also
+p | BROADLEAF | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND, NORWAY, SWEDEN, FINLAND | field maple | 0.1 | also
+p | BUSH | country:ENGLAND, SCOTLAND, WALES, IRELAND, GERMANY, POLAND, FRANCE | elder | 0.3 | also
+p | BROADLEAF | country:FRANCE, ITALY, SPAIN, ROMANIA, HUNGARY, BULGARIA, MOLDOVA, UKRAINE | walnut | 0.15 | also
+p | BROADLEAF | country:FRANCE, ITALY, SPAIN, ROMANIA, HUNGARY, BULGARIA, MOLDOVA, UKRAINE | robinia | 0.15 | also
+p | OAK | country:FRANCE, ITALY, PORTUGAL, SPAIN | sweet chestnut | 0.3 | also
+p | BROADLEAF | country:GERMANY, AUSTRIA, CZECHIA, SLOVAKIA, SWITZERLAND | field maple | 0.15 | also
+p | BROADLEAF | country:GERMANY, AUSTRIA, CZECHIA, SLOVAKIA, SWITZERLAND | rowan | 0.08 | also
+p | SPRUCE | country:SERBIA, BOSNIA, MONTENEGRO, NORTH MACEDONIA, ALBANIA | serbian spruce | 0.3 | also
+p | PINE | country:SERBIA, BOSNIA, MONTENEGRO, NORTH MACEDONIA, ALBANIA, GREECE, BULGARIA | bosnian pine | 0.4 | also
+p | BUSH | country:PORTUGAL, SPAIN, GREECE, ITALY, CROATIA | strawberry tree | 0.25 | also
+p | BROADLEAF | country:TURKEY, GREECE, IRAN, CYPRUS, SYRIA, ITALY | pistachio | 0.25 | also
+p | BROADLEAF | country:TURKEY, GREECE, IRAN, CYPRUS, SYRIA, ITALY | fig | 0.2 | also
+p | BUSH | country:IRAN, UZBEKISTAN, TURKEY, ISRAEL, JORDAN, TUNISIA, MOROCCO, ARMENIA | pomegranate | 0.35 | also
+p | BROADLEAF | country:UZBEKISTAN, TAJIKISTAN, AFGHANISTAN, IRAN, CHINA, KYRGYZSTAN | mulberry | 0.25 | also
+p | EUCALYPTUS | region:SPAIN/GALICIA | blue gum | 1 | also
+p | PINE | region:SPAIN/GALICIA | blue gum | 0.5 | also
+p | EUCALYPTUS | country:PORTUGAL, ETHIOPIA | blue gum | 0.6 | also
+p | PALM | region:SPAIN/CANARY ISLANDS | dragon tree | 0.6 | also
+p | PINE | region:SPAIN/CANARY ISLANDS | canary pine | 1 | also
+p | PALM | country:YEMEN | dragon tree | 0.8 | also
+p | BUSH | country:YEMEN, OMAN | frankincense | 0.6 | also
+p | CACTUS | country:NAMIBIA, SOUTH AFRICA | quiver tree | 0.6 | also
+p | BROADLEAF | region:SOUTH AFRICA/WESTERN CAPE | silver tree | 0.4 | also
+p | BROADLEAF | country:SOUTH AFRICA, TANZANIA | yellowwood | 0.15 | also
+p | PALM | country:MADAGASCAR, MAURITIUS, SEYCHELLES | travellers palm | 0.6 | also
+p | PALM | country:MADAGASCAR, MAURITIUS, SEYCHELLES | raffia palm | 0.3 | also
+p | CACTUS | country:ETHIOPIA, KENYA, TANZANIA, UGANDA, ERITREA | tree euphorbia | 1 | also
+p | BUSH | country:ETHIOPIA, KENYA, TANZANIA, UGANDA, ERITREA | tree euphorbia | 0.2 | also
+p | SHRUB | country:KENYA, TANZANIA, UGANDA, ETHIOPIA | giant groundsel | 0.6 | also | above=3300
+p | SHRUB | country:KENYA, TANZANIA, UGANDA, ETHIOPIA | giant lobelia | 0.4 | also | above=3300
+p | PALM | country:CAMEROON, DR CONGO, CONGO, GABON, UGANDA, MADAGASCAR | raffia palm | 0.3 | also
+p | ACACIA | country:OMAN, UAE, SAUDI ARABIA, QATAR | ghaf | 0.8 | also
+p | ACACIA | country:OMAN, UAE, SAUDI ARABIA, QATAR | sidr | 0.4 | also
+p | PINE | country:PAKISTAN, NEPAL, BHUTAN | deodar | 0.4 | also
+p | PINE | country:PAKISTAN, NEPAL, BHUTAN | chir pine | 0.4 | also
+p | PINE | region:INDIA/HIMACHAL PRADESH, UTTARAKHAND, JAMMU AND KASHMIR, SIKKIM | deodar | 0.5 | also
+p | PINE | region:INDIA/HIMACHAL PRADESH, UTTARAKHAND, JAMMU AND KASHMIR, SIKKIM | chir pine | 0.3 | also
+p | BROADLEAF | country:NEPAL, BHUTAN | tree rhododendron | 0.4 | also
+p | BROADLEAF | country:INDIA, NEPAL, MYANMAR, BANGLADESH | silk cotton | 0.12 | also
+p | PALM | country:INDIA, SRI LANKA, MYANMAR, CAMBODIA | palmyra | 0.25 | also
+p | BROADLEAF | country:CHINA, VIETNAM, TAIWAN, THAILAND | lychee | 0.15 | also
+p | BROADLEAF | country:THAILAND, CAMBODIA, LAOS | golden shower | 0.3 | also
+p | BROADLEAF | country:FIJI, VANUATU, SOLOMON ISLANDS, SAMOA, PAPUA NEW GUINEA, MALDIVES, MAURITIUS | breadfruit | 0.3 | also
+p | BUSH | country:FIJI, VANUATU, SOLOMON ISLANDS, SAMOA, MALDIVES, PHILIPPINES, INDONESIA | screw pine | 0.4 | also
+p | BUSH | country:MALAYSIA, INDONESIA, PHILIPPINES, PAPUA NEW GUINEA, VIETNAM | nipa palm | 0.3 | also
+p | BROADLEAF | country:JAPAN | weeping cherry | 0.12 | also
+p | BROADLEAF | country:JAPAN | plum blossom | 0.1 | also
+p | PINE | country:SOUTH KOREA | korean pine | 0.5 | also
+p | BROADLEAF | country:CHINA, SOUTH KOREA | plum blossom | 0.1 | also
+p | BROADLEAF | region:CHINA/XINJIANG, INNER MONGOLIA, GANSU | desert poplar | 0.6 | also
+p | SHRUB | country:AUSTRALIA | grass tree | 0.3 | also
+p | SHRUB | country:AUSTRALIA | macrozamia | 0.2 | also
+p | BUSH | country:AUSTRALIA | banksia | 0.3 | also
+p | BUSH | country:AUSTRALIA | bottlebrush | 0.2 | also
+p | BUSH | country:NEW ZEALAND | tree fern | 0.4 | also
+p | BUSH | country:NEW ZEALAND | silver fern | 0.3 | also
+p | BUSH | country:NEW ZEALAND | cabbage tree | 0.3 | also
+p | BROADLEAF | country:NEW ZEALAND | cabbage tree | 0.2 | also
+p | PALM | region:USA/FLORIDA, SOUTH CAROLINA, GEORGIA, LOUISIANA | sabal palmetto | 0.8 | also
+p | BROADLEAF | region:USA/FLORIDA, LOUISIANA, SOUTH CAROLINA | bald cypress | 0.3 | also
+p | BROADLEAF | region:USA/FLORIDA, LOUISIANA, SOUTH CAROLINA | magnolia | 0.2 | also
+p | BROADLEAF | region:USA/GEORGIA, MISSISSIPPI, ALABAMA, VIRGINIA, TENNESSEE, NORTH CAROLINA | magnolia | 0.2 | also
+p | BROADLEAF | region:USA/GEORGIA, MISSISSIPPI, ALABAMA, VIRGINIA, TENNESSEE, NORTH CAROLINA | redbud | 0.2 | also
+p | PINE | region:USA/ARIZONA, NEW MEXICO, UTAH, NEVADA | pinyon | 0.5 | also
+p | PINE | region:USA/ARIZONA, NEW MEXICO, UTAH, NEVADA | ponderosa | 0.3 | also
+p | PINE | region:USA/CALIFORNIA, OREGON, WASHINGTON, COLORADO, IDAHO, MONTANA | ponderosa | 0.3 | also
+p | PINE | region:USA/CALIFORNIA, OREGON, WASHINGTON, COLORADO, IDAHO, MONTANA | lodgepole | 0.3 | also
+p | BUSH | region:USA/CALIFORNIA, NEVADA | bristlecone | 0.1 | also
+p | BUSH | region:USA/CALIFORNIA, NEVADA | creosote | 0.3 | also
+p | SHRUB | region:USA/ARIZONA, NEVADA, CALIFORNIA | creosote | 0.6 | also
+p | SHRUB | region:USA/ARIZONA, NEVADA, CALIFORNIA | cholla | 0.3 | also
+p | CACTUS | country:MEXICO | organ pipe | 0.4 | also
+p | CACTUS | country:MEXICO | cholla | 0.2 | also
+p | SHRUB | country:MEXICO | yucca | 0.3 | also
+p | SPRUCE | country:CANADA | tamarack | 0.25 | also
+p | JUNGLE_TREE | country:COSTA RICA, PANAMA, COLOMBIA, ECUADOR, PERU, BRAZIL, VENEZUELA, GUYANA, SURINAME | cecropia | 0.25 | also
+p | JUNGLE_TREE | country:COSTA RICA, PANAMA, COLOMBIA, ECUADOR, PERU, BRAZIL, VENEZUELA, GUYANA, SURINAME | walking palm | 0.2 | also
+p | SHRUB | country:PERU, BOLIVIA, ECUADOR | puya | 0.3 | also
+p | SHRUB | country:PERU, BOLIVIA, ECUADOR | polylepis | 0.3 | also
+p | BROADLEAF | country:CHILE, ARGENTINA | lenga | 0.25 | also
+p | BROADLEAF | country:ARGENTINA, URUGUAY, PARAGUAY | ceibo | 0.2 | also
+p | BROADLEAF | country:BRAZIL | cashew | 0.2 | also
+p | PALM | country:BRAZIL | carnauba | 0.3 | also
+p | PALM | country:BRAZIL | buriti | 0.3 | also
+
+# --- Avenues along the country road: avenue | WHERE | SPECIES | spacing (m) | share of the stretches
+avenue | place:CAMARGUE, place:VERDON | plane | 10 | 0.45
+avenue | region:FRANCE/OCCITANIE, region:FRANCE/PROVENCE | plane | 10 | 0.25
+avenue | region:GERMANY/BRANDENBURG, region:GERMANY/MECKLENBURG-VORPOMMERN, country:POLAND | lime | 10 | 0.2
+avenue | country:ITALY | poplar | 10 | 0.1
+avenue | region:ITALY/TUSCANY | cypress | 10 | 0.15
+avenue | country:RUSSIA, BELARUS, LATVIA, LITHUANIA, ESTONIA | birch | 10 | 0.15
+avenue | region:INDIA/JAMMU AND KASHMIR | poplar | 10 | 0.5
+avenue | country:JAPAN | sawara | 10 | 0.15
+avenue | country:SOUTH AFRICA, PARAGUAY | jacaranda | 15 | 0.12
+avenue | country:ARGENTINA, URUGUAY | poplar | 10 | 0.12
+avenue | country:SPAIN, PORTUGAL | stone pine | 15 | 0.08
+avenue | country:CHINA | ginkgo | 15 | 0.08
+avenue | country:CUBA, DOMINICAN REPUBLIC | royal palm | 15 | 0.15
+avenue | country:AUSTRALIA | blue gum | 10 | 0.08
+avenue | country:MADAGASCAR | travellers palm | 15 | 0.08
+avenue | country:PAKISTAN | blue gum | 10 | 0.15

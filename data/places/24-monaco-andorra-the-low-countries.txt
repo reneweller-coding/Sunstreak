@@ -32,6 +32,9 @@ place MONACO | MONTE CARLO | MONACO | GOLDEN
     landmark MONTE_CARLO_CASINO 26 40
 
 place ANDORRA | ANDORRA | ANDORRA | ALPINE
+    town
+    cobbles
+    lamps 32
     land 6AA048 609640 749458
     ranges 5E6A7A E0E6F0 12
     hills 46 24 24
@@ -39,15 +42,18 @@ place ANDORRA | ANDORRA | ANDORRA | ALPINE
     bends 0.7 0.6 0.8
     tunnels 0.15
     bridges 0.08 ARCH 8A8278
-    p CHALET 0.03 6 70
+    p ROW_HOUSES 0.2 4 30
     c 8A8278 4A4A50
-    p CHURCH 0.004 20 100
+    p CHALET 0.02 35 70
+    c 8A8278 4A4A50
+    p CHURCH 0.002 50 100
     c 8A8278 5A5A60
-    p SPRUCE 0.3 6 150
+    p SPRUCE 0.3 40 150
     p PEAK 0.004 220 450
     c 6A6A70 F0F2F6
-    p HORSE 0.02 10 80
+    p HORSE 0.01 40 80
     p GAS_STATION 0.004 6 12
+    landmark ANDORRA_ROMANESQUE 16 22
 
 place AMSTERDAM | AMSTERDAM | NETHERLANDS | OVERCAST
     town

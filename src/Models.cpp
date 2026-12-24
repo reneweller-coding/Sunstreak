@@ -893,14 +893,14 @@ void Models::buildProps()
     {   // Dry grass.
         MeshBuilder &m = add( PropKindE::GRASS_TUFT, 0.0f );
         Rng          r( 1100 + v );
-        for ( int i = 0; i < 8; ++i )
-        {
+        for ( int i = 0; i < 9; ++i )
+        {   // Slim blades from a tight foot.
             const float   a = r.range( 0.0f, Tau );
-            const Vector3 base = { std::cos( a ) * r.range( 0.0f, 0.4f ), 0, std::sin( a ) * r.range( 0.0f, 0.4f ) };
-            const Vector3 tip = { base.x + r.range( -0.5f, 0.5f ), r.range( 0.5f, 1.0f ),
-                                  base.z + r.range( -0.5f, 0.5f ) };
-            m.tri( Vector3Subtract( base, Vector3{ 0.06f, 0, 0.04f } ), Vector3Add( base, Vector3{ 0.06f, 0, 0.04f } ),
-                   tip, i % 2 ? rgb( 206, 184, 104 ) : rgb( 180, 160, 90 ) );
+            const Vector3 base = { std::cos( a ) * r.range( 0.0f, 0.16f ), 0, std::sin( a ) * r.range( 0.0f, 0.16f ) };
+            const Vector3 tip = { base.x * 2.4f + r.range( -0.12f, 0.12f ), r.range( 0.25f, 0.6f ),
+                                  base.z * 2.4f + r.range( -0.12f, 0.12f ) };
+            m.tri( Vector3Subtract( base, Vector3{ 0.03f, 0, 0.02f } ), Vector3Add( base, Vector3{ 0.03f, 0, 0.02f } ),
+                   tip, i % 2 ? rgb( 210, 190, 116 ) : rgb( 182, 164, 98 ) );
         }
     }
     for ( int v = 0; v < 2; ++v )

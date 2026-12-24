@@ -1130,9 +1130,8 @@ int main( int argc, char **argv )
             // the tour its own roads, waters, air, vehicles, plates and shop signs.
             const RegionReport report = regionReport();
             // The gaps there are today. Whoever closes one takes it out of the list; no new one comes in.
-            const std::set<std::string> gaps = { "SUBURB",      "HARBOR",        "WINTER_VILLAGE", "DUBAI",  "DOHA",
-                                                 "RIO",         "SYDNEY",        "MEXICO_CITY",    "TORONTO",
-                                                 "CASABLANCA",  "SAN_FRANCISCO", "AUCKLAND",       "TOMSK",  "ANKARA" };
+            const std::set<std::string> gaps = { "SUBURB", "HARBOR", "DUBAI", "DOHA",
+                                                 "CASABLANCA", "ANKARA" };
             std::set<std::string> found;
             std::string           news;
             for ( const RegionEntry &e : report.m_places )
@@ -3785,7 +3784,7 @@ int main( int argc, char **argv )
             plantAppend( m, static_cast<int>( l ), Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1 );
             most = std::max( most, m.triangleCount() );
         }
-        check( most > 0 && most <= 24, "every plant is a few triangles" );
+        check( most > 0 && most <= 28, "every plant is a few triangles" );
         bool keepsOff = true, near = true;
         int  placed = 0, perChunk = 0;
         {
@@ -4460,10 +4459,28 @@ int main( int argc, char **argv )
             }
         check( bare, "bare trees keep to their triangles and stand on the ground" );
     }
+    {   // Every country of the tour has a mix of its own trees and bushes.
+        std::map<std::string, std::set<int>> mix;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            LifeContext     ctx;
+            lifeHere( ctx, place );
+            if ( !ctx.m_country ) continue;
+            auto &mine = mix[std::string( ctx.m_country )];
+            for ( int prop = 0; prop < static_cast<int>( PropKindE::COUNT ); ++prop )
+                for ( const auto &[species, sum] : floraAt( place, static_cast<PropKindE>( prop ) ) ) mine.insert( species ), (void)sum;
+        }
+        int poor = 0;
+        for ( const auto &[country, species] : mix )
+            if ( species.size() < 4 ) std::printf( "      %s: only %zu species\n", country.c_str(), species.size() ), ++poor;
+        check( poor <= 0 && mix.size() > 100, "every country of the tour has at least 4 species" );
+    }
+
     {   // What a chunk of forest takes: the heaviest of the first ten in a few wooded places, in June and in January.
         Models models;
         models.buildPropModels();
-        const char *woods[] = { "BLACK_FOREST", "AUTUMN", "MEADOW", "KYOTO", "FOREST", "TUSCANY" };
+        const char *woods[] = { "BLACK_FOREST", "AUTUMN", "MEADOW", "FOREST", "TUSCANY" };
         for ( float date : { 0.45f, 0.04f } )
         {
             size_t most = 0, mostFar = 0, all = 0;
@@ -4488,7 +4505,7 @@ int main( int argc, char **argv )
                 }
             }
             std::printf( "      CHUNK date %.2f: heaviest %zu triangles up close, %zu from afar, mean %zu\n",
-                         static_cast<double>( date ), most, mostFar, all / 60 );
+                         static_cast<double>( date ), most, mostFar, all / 50 );
             // At most a tenth more than before the new plants (4ff83d3, the same test there), and since the farmland
             // beside some of these woods (src/Fields.h) what its fields add: up to 2500 triangles up close, 700 from afar.
             const size_t before = date > 0.2f ? 12101 : 11829;

@@ -12,6 +12,15 @@
 # with patches; EARTH bare earth; TIMBER a boardwalk; TACTILE slabs with a yellow strip for the blind.
 
 # ---- Everywhere and the parts of the world ----------------------------------------------------------------------------
+# Real cities H
+SLABS    | place:SANTORINI | D8D4CA B0ACA2 | size=0.8
+SLABS    | place:ALBEROBELLO | DCD4C0 B0A890 | size=0.7
+SETTS    | place:CALABRIA | B8A890 8A7A66 | size=0.3
+SETTS    | place:ANDORRA | 909094 66686E | size=0.3
+SLABS    | place:CHAMONIX | B4B4B8 8A8C92 | size=0.9
+SETTS    | place:MALBORK | A88470 7E6254 | size=0.3
+SLABS    | place:LAPLAND_SE | DCE2EC BCC4D2 | size=1.0
+SLABS    | place:WINTER_VILLAGE | E0E6F2 C0C8DA | size=1.0
 SLABS    | all                  | B8B4AC A6A29A | size=0.6
 SLABS    | fleet:EUROPE         | B4AFA6 9C978F | size=0.5
 BRICK    | fleet:BRITISH        | A49C92 8E8780 | size=0.25
@@ -49,6 +58,15 @@ SLABS    | place:PARIS          | A8A49E 8E8A84 | size=0.4
 WAVES    | place:LISBON         | DAD4C6 3A3834 | size=0.7
 WAVES    | place:RIO | E2DCCE 2E2C2A | size=1.2
 WAVES    | place:MACAU          | D8D0BE 45403C | size=0.8
+# Real cities D
+SETTS    | place:ROMANTIC_ROAD, place:CARCASSONNE | A0968A 746A60 | size=0.6
+SLABS    | place:SANTIAGO | 747678 50545A | size=0.9
+SLABS    | place:FRIULI | C0BAAC 98928A | size=1.0
+SETTS    | place:MOSTAR | D0C8B4 9A9280 | size=0.3
+SLABS    | place:BASILICATA | CCBC98 A89A78 | size=0.6
+BRICK    | place:UMBRIA | B87C62 9A6450 | size=0.3
+SLABS    | place:SAN_MARINO | C4BAA4 9C9480 | size=0.7
+SETTS    | place:ALHAMBRA | C8C0B0 6A625A | size=0.4
 SLABS    | place:ST_PETERSBURG | 9E9490 7E7470 | size=1.0
 SLABS    | place:LONDON         | B2ACA0 8E887C | size=0.6
 SLABS    | place:EDINBURGH      | A89C8A 827766 | size=0.7
@@ -62,3 +80,23 @@ TIMBER   | place:ATLANTIC_ROAD, place:BATHSHEBA | 8E7A64 6A5844 | size=0.25
 EARTH    | place:MARRAKECH, place:JAIPUR | B8785A 96583E | size=1.0
 BRICK    | place:CHARLESTON, place:SAVANNAH | A8624A 86493A | size=0.2
 SETTS    | place:KRAKOW, place:TALLINN | 928A82 706860 | size=1.1
+
+# Real cities A
+SLABS | place:KYOTO | 8E867A 6A645A | size=0.6
+SLABS | place:HIMEJI | B8B4AA 908C84 | size=0.8
+SLABS | place:SHANXI | 8A8880 68665E | size=0.7
+BRICK | place:SAMARKAND | C4A47C 9A7C58 | size=0.3
+SETTS | place:NAGASAKI | 9A948A 706A62 | size=0.4
+
+# Real cities C
+SLABS    | place:QUERETARO, place:AGUASCALIENTES | C8A090 A87E70 | size=0.6
+SETTS    | place:CAMPECHE | B8B0A0 8E867A | size=0.5
+BRICK    | place:SANTA_FE | B47050 925A40 | size=0.3
+WAVES    | place:VERACRUZ | E8E0D0 9A9088 | size=1.6
+TILES    | place:LAS_VEGAS | C8B8A8 8A7A88 | size=0.8
+
+# Real cities E
+SLABS | place:MIYAJIMA | A8A094 7E776C | size=0.7
+SETTS | place:NAGANO | A09C94 706C66 | size=0.4
+SLABS | place:HANOK_VILLAGE | B0A490 857A68 | size=0.6
+SETTS | place:GILAN | A89878 76684E | size=0.4
