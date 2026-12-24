@@ -161,7 +161,7 @@ shape FALL_MAPLES
     tube 0 0 0 0 2.6 0 0.28 6 5A4A3A
     blob 0 4.5 0 2.2 2 2.2 E8802A 0.3 leafy
     tube 0 0 4 0 2.8 4 0.28 6 5A4A3A
-    blob 0 4.8 4 2.3 2.1 2.3 E8C02A 0.3
+    blob 0 4.8 4 2.3 2.1 2.3 E8C02A 0.3 leafy
 
 shape BLAST_FURNACE
     home region:USA/PENNSYLVANIA, region:USA/OHIO, region:USA/INDIANA, region:USA/ILLINOIS, region:USA/MICHIGAN | 0.002 25 120 | country
