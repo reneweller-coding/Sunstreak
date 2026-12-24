@@ -374,3 +374,8 @@ tree | place:UTTARAKHAND | NEEM
 tree | place:BIHAR | BANYAN NEEM
 tree | place:GILAN | none
 furniture | place:GILAN | CLAY_POT_STACK PLANTER_FLOWERS*3
+
+# Real cities B
+lamp | place:HARAR | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:LUXOR, place:KONYA | LAMP_CANDELABRA | reach=0
+tree | place:LUXOR, place:JEDDAH | PALM

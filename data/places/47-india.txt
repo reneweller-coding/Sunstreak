@@ -289,9 +289,14 @@ place TRIPURA | AGARTALA | INDIA | HAZE | TRIPURA
     drive 2 0.5 0.95 10
     bends 0.3 0.3 0.15
     p PALM 0.12 2 40
-    p FLAT_HOUSE 0.03 6 50
+    p FLAT_HOUSE 0.24 4 40
     pastel
-    p MOSQUE 0.003 60 200
+    p MOSQUE 0.001 80 200
+    # Real cities B
+    town
+    lamps 40
+    landmark TRIPURA_PALACE 20 28
+    scatter CYCLE_RICKSHAW 0.04 1.4 3
 
 place ANDAMAN | ANDAMAN ISLANDS | INDIA | TROPICAL | ANDAMAN AND NICOBAR
     local अंडमान

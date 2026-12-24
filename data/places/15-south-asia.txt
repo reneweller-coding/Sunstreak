@@ -219,15 +219,21 @@ place KATHMANDU_VALLEY | KATHMANDU VALLEY | NEPAL | HAZE
     ranges 6A7480 E8ECF2 12
     drive 2 0.9 0.95 6
     bends 0.55 0.45 0.5
-    p PAGODA 0.006 20 120
-    p STUPA 0.004 30 150
+    p PAGODA 0.004 40 120
+    p STUPA 0.002 60 150
     c F4F2EA D8A84A
     v 0
-    p TERRACES 0.02 30 150
+    p TERRACES 0.02 70 150
     c 8AAA4A 8A7056
-    p ROW_HOUSES 0.03 8 50
+    p ROW_HOUSES 0.25 4 40
     c A8583A 6A4A3A
-    p PRAYER_FLAGS 0.01 4 30
+    p PRAYER_FLAGS 0.02 4 30
+    # Real cities B
+    town
+    cobbles
+    lamps 40
+    landmark KATHMANDU_TEMPLE 18 26
+    landmark KATHMANDU_STUPA 40 60
 
 place BHUTAN | PARO VALLEY | BHUTAN | MIST
     local སྤ་རོ
