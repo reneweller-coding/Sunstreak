@@ -581,62 +581,77 @@ plate country:MICRONESIA | 9999 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | emb
 plate country:PALAU | 99999 | wide | face DDF2E0 ink 00572E rim 00572E | motif wave 9AD0C0; emboss  # unconfirmed
 
 # ---------------------------------------------------------------------------------------------- North America and Mexico
-# The states' and provinces' present standard plates, as colours, a faint motif and the name; no slogans, no drawings
-# of others. All of them from memory.  # from memory
+# The states' and provinces' present standard plates (and the older ones still common), as colours, a faint motif
+# and the name; no slogans, no drawings of others. Formats and dates after the articles of each state; the exact
+# shades and motifs are simplified.
 letters country:USA | ABCDEFGHJKLMNPRSTUVWXYZ
 plate country:USA | AAA-9999 | wide | face F2F2EC ink 1A2450 | band top F2F2EC USA ink B22234; sticker corner C8302A
-plate country:ALASKA | $/AAA_999 | wide | face FFB612 ink 0F204B | motif star 0F204B; sticker corner C8302A
+plate country:ALASKA | $/AAA_999 | wide | face FFB612 ink 0F204B | motif star 0F204B; sticker corner C8302A; nofront | share 60
+plate country:ALASKA | $/AAA_999 | wide | face B7A6D6 ink 141414 | motif mountain 4A3A6A; sticker corner C8302A; nofront | share 40
 plate country:HAWAII | $/AAA_999 | wide | face F2F2EC ink 141414 | motif wave 9AD0E8; sticker corner C8302A
-plate region:USA/ALABAMA | $/99_AAA99 | wide | face F2F2EC ink 1D2A5B | motif wave 9FC8E8; sticker corner C8302A
-plate region:USA/ALASKA | $/AAA_999 | wide | face FFB612 ink 0F204B | motif star 0F204B; sticker corner C8302A
-plate region:USA/ARIZONA | $/AAA9AA | wide | face E89A5A ink 0B4A32 fade 9FD6E8 | motif cactus 5A3A6A; sticker corner C8302A
-plate region:USA/ARKANSAS | $/AAA_99A | wide | face F2F2EC ink 141414 | line top 0A2A6C; sticker corner C8302A
-plate region:USA/CALIFORNIA | $/1AAA999 | wide | face F2F2EC ink 1A2450 | sticker corner C8302A
-plate region:USA/COLORADO | $/AAA-A99 | wide | face F2F2EC ink 0B5A3C | motif mountain 2E7D4F; sticker corner C8302A
-plate region:USA/CONNECTICUT | $/AA_99999 | wide | face F2F2EC ink 0A2A6C fade 9FC8E8 | sticker corner C8302A
-plate region:USA/DELAWARE | $/999999 | wide | face 0A1E4C ink E8C060 | sticker corner C8302A
+plate region:USA/ALABAMA | $/\1A99AAA:3 $/\1A9999A:2 $/\3A99AAA:1 | wide | face F2F2EC ink 141414 | band top F2F2EC ALABAMA ink 1D2A5B; motif wave 9FC8E8; sticker corner C8302A; nofront
+plate region:USA/ALASKA | $/AAA_999 | wide | face FFB612 ink 0F204B | motif star 0F204B; sticker corner C8302A; nofront | share 60
+plate region:USA/ALASKA | $/AAA_999 | wide | face B7A6D6 ink 141414 | motif mountain 4A3A6A; sticker corner C8302A; nofront | share 40
+plate region:USA/ARIZONA | $/AAA9AA:3 $/AAA9999:2 | wide | face E89A5A fade 9FD6E8 ink 0B4A32 | motif cactus 5A3A6A; sticker corner C8302A; nofront
+plate region:USA/ARKANSAS | $/AAA_99A:2 $/999_AAA:3 | wide | face F2F2EC fade 9FC8E8 ink 141414 | band top F2F2EC ARKANSAS ink 7A1F1F; motif star D8E0F0; sticker corner C8302A; nofront
+plate region:USA/CALIFORNIA | $/1AAA999:9 $/999AAA9:1 | wide | face F2F2EC ink 1A2450 | sticker corner C8302A
+plate region:USA/COLORADO | $/AAA-A99:2 $/AAA-999:1 | wide | face F2F2EC ink 0B5A3C | motif mountain 2E7D4F; sticker corner C8302A
+plate region:USA/CONNECTICUT | $/AA_99999 | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | sticker corner C8302A
+plate region:USA/DELAWARE | $/999999 | wide | face 0A1E4C ink E8C060 | sticker corner C8302A; nofront
 plate region:USA/DISTRICT OF COLUMBIA | $/AA-9999 | wide | face F2F2EC ink 0A2A6C | line top C8102E; sticker corner C8302A
-plate region:USA/FLORIDA | $/AAA_A99:1 $/999_AAA:1 | wide | face F2F2EC ink 0B5A3C | motif sun F7A23D; sticker corner C8302A
-plate region:USA/GEORGIA | $/AAA9999 | wide | face F2F2EC ink 141414 | motif sun F4B08A; sticker corner C8302A
+plate region:USA/FLORIDA | $/AA9_9AA:6 $/A99_9AA:3 | wide | face F2F2EC ink 0B5A3C | motif sun F7A23D; sticker corner C8302A; nofront | share 70
+plate region:USA/FLORIDA | $/UAA_999 | wide | face F2F2EC ink 0A2A6C | motif star C8102E; sticker corner C8302A; nofront | share 30
+plate region:USA/GEORGIA | $/AAA9999 | wide | face F2F2EC ink 141414 | motif sun F4B08A; sticker corner C8302A; nofront | share 80
+plate region:USA/GEORGIA | $/AAA9AA:2 $/AA9AAA:1 | wide | face E8D8B8 ink 141414 | sticker corner C8302A; nofront | share 20
 plate region:USA/HAWAII | $/AAA_999 | wide | face F2F2EC ink 141414 | motif wave 9AD0E8; sticker corner C8302A
-plate region:USA/IDAHO | $/1A_99999 | wide | face F2F2EC ink 7A1F1F fade 9FC8E8 | motif mountain 7A8FA8; sticker corner C8302A
-plate region:USA/ILLINOIS | $/AA_99999 | wide | face F2F2EC ink 7A1F1F fade 9FC8E8 | sticker corner C8302A
-plate region:USA/INDIANA | $/999AAA | wide | face F2F2EC ink 0A2A6C | motif hills 9FC8A8; sticker corner C8302A
-plate region:USA/IOWA | $/AAA_999 | wide | face F2F2EC ink 141414 fade 9FC8E8 | motif hills 9FC8A8; sticker corner C8302A
-plate region:USA/KENTUCKY | $/999AAA | wide | face F2F2EC ink 0A2A6C fade 9FC8E8 | sticker corner C8302A
-plate region:USA/LOUISIANA | $/999_AAA | wide | face F2F2EC ink 0A2A6C | motif wave F2D58A; sticker corner C8302A
-plate region:USA/MAINE | $/9999_AA | wide | face EFE8D0 ink 141414 | motif tree 3A6B45; motif star D8B048; sticker corner C8302A
+plate region:USA/IDAHO | $/\1A_9999A:3 $/\1A_A999A:2 | wide | face F2F2EC fade 9FC8E8 ink 141414 | motif mountain 7A8FA8; sticker corner C8302A
+plate region:USA/ILLINOIS | $/AA_99999 | wide | face F2F2EC fade 9FC8E8 ink 7A1F1F | sticker corner C8302A
+plate region:USA/INDIANA | $/999AAA:3 $/999AA:1 | wide | face F2F2EC ink 0A2A6C | motif hills 9FC8A8; sticker corner C8302A; nofront
+plate region:USA/IOWA | $/AAA_999 | wide | face F2F2EC fade 9FC8E8 ink 141414 | motif hills 9FC8A8; sticker corner C8302A
+plate region:USA/KENTUCKY | $/A9A999:3 $/AAA999:2 | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | sticker corner C8302A; nofront
+plate region:USA/LOUISIANA | $/999_AAA | wide | face F2F2EC ink 0A2A6C | motif wave F2D58A; sticker corner C8302A; nofront
+plate region:USA/MAINE | $/999-AAA | wide | face F2F2EC ink 0A2A6C | motif tree 3A6B45; motif star D8B048; sticker corner C8302A | share 60
+plate region:USA/MAINE | $/9999_AA | wide | face EFE8D0 ink 141414 | motif tree 3A6B45; sticker corner C8302A | share 40
 plate region:USA/MARYLAND | $/9AA9999 | wide | face F2F2EC ink 141414 | line bottom C8102E; sticker corner C8302A
 plate region:USA/MASSACHUSETTS | $/9AAA99 | wide | face F2F2EC ink A3151A | sticker corner C8302A
-plate region:USA/MICHIGAN | $/AAA_9999 | wide | face F2F2EC ink 0A2A6C | motif wave 7FA6D8; sticker corner C8302A
+plate region:USA/MICHIGAN | $/AAA_9999 | wide | face F2F2EC ink 0A2A6C | motif wave 7FA6D8; line bottom 0A4A8C; sticker corner C8302A; nofront
 plate region:USA/MINNESOTA | $/AAA-999 | wide | face F2F2EC ink 0A2A6C | motif wave 9FC8E8; sticker corner C8302A
-plate region:USA/MISSISSIPPI | $/AAA_9999 | wide | face F2F2EC ink 0A2A6C | motif star D8B048; sticker corner C8302A
-plate region:USA/MISSOURI | $/AA9_A9A | wide | face F2F2EC ink 0A2A6C | motif wave E0909A; sticker corner C8302A
-plate region:USA/MONTANA | $/9-99999A | wide | face 1A3A7A ink F2F2EC | motif mountain 6A90C8; sticker corner C8302A
+plate region:USA/MISSISSIPPI | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif star D8B048; sticker corner C8302A; nofront | share 70
+plate region:USA/MISSISSIPPI | $/AAA_9999 | wide | face E8C870 fade F2F2EC ink 0A2A6C | sticker corner C8302A; nofront | share 30
+plate region:USA/MISSOURI | $/AA9_A9A | wide | face F2F2EC ink 0A2A6C | line top C8102E; line bottom 0A2A6C; sticker corner C8302A
+plate region:USA/MONTANA | $/\1-99999A | wide | face 1A3A7A ink F2F2EC | motif mountain 6A90C8; sticker corner C8302A
 plate region:USA/NEBRASKA | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif sun F2D58A; sticker corner C8302A
-plate region:USA/NEVADA | $/999-A99 | wide | face F2B060 ink 0A2A6C fade 9FD0F0 | motif mountain 6A5A8A; sticker corner C8302A
+plate region:USA/NEVADA | $/999_9A9:1 $/99A-999:1 | wide | face F2F2EC fade 9FD0F0 ink 0A2A6C | motif mountain 6A5A8A; line bottom F2B060; sticker corner C8302A | share 60
+plate region:USA/NEVADA | $/999-A99 | wide | face F2B060 fade 9FD0F0 ink 0A2A6C | motif mountain 6A5A8A; sticker corner C8302A | share 40
 plate region:USA/NEW HAMPSHIRE | $/999_9999 | wide | face F2F2EC ink 0B5A3C | motif mountain 9AB8A8; sticker corner C8302A
-plate region:USA/NEW JERSEY | $/A99-AAA | wide | face F7D860 ink 141414 fade F2F2EC | sticker corner C8302A
-plate region:USA/NEW MEXICO | $/AAA-999 | wide | face F7C800 ink A3151A | motif sun E8702A; sticker corner C8302A
-plate region:USA/NEW YORK | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | line top 0A2A6C; line bottom F7A800; sticker corner C8302A
-plate region:USA/NORTH CAROLINA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C fade 9FC8E8 | sticker corner C8302A
-plate region:USA/NORTH DAKOTA | $/999_AAA | wide | face F2A050 ink 141414 fade 9FC8E8 | motif hills 6A4A3A; sticker corner C8302A
-plate region:USA/OHIO | $/AAA_9999 | wide | face F2F2EC ink 0A2A6C fade F4B080 | sticker corner C8302A
-plate region:USA/OKLAHOMA | $/AAA-999 | wide | face 1F6FA8 ink F2F2EC | sticker corner C8302A
-plate region:USA/OREGON | $/999_AAA | wide | face F2F2EC ink 0A2A6C fade 9FC8E8 | motif tree 3A6B45; sticker corner C8302A
-plate region:USA/PENNSYLVANIA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | line top 0A2A6C; line bottom F7C800; sticker corner C8302A
-plate region:USA/RHODE ISLAND | $/AA-999 | wide | face F2F2EC ink 0A2A6C | motif wave 8FC0E0; sticker corner C8302A
-plate region:USA/SOUTH CAROLINA | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif palm 9FB8D8; sticker corner C8302A
-plate region:USA/SOUTH DAKOTA | $/9AA_999 | wide | face F2F2EC ink 141414 fade 9FC8E8 | motif mountain B8B0A0; sticker corner C8302A
-plate region:USA/TENNESSEE | $/AAA_9999 | wide | face 0A1E4C ink F2F2EC | motif star 3A5A9A; sticker corner C8302A
+plate region:USA/NEW JERSEY | $/A99-AAA | wide | face F7D860 fade F2F2EC ink 141414 | sticker corner C8302A
+plate region:USA/NEW MEXICO | $/AAA-999 | wide | face F7C800 ink A3151A | motif sun E8702A; sticker corner C8302A; nofront | share 75
+plate region:USA/NEW MEXICO | $/AAAA99 | wide | face 141414 ink F7C800 | motif star C8102E; sticker corner C8302A; nofront | share 25
+plate region:USA/NEW YORK | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | line top 0A2A6C; line bottom F7A800; sticker corner C8302A | share 70
+plate region:USA/NEW YORK | $/AAA-9999 | wide | face F2B020 ink 0A2A6C | line bottom 0A2A6C; sticker corner C8302A | share 30
+plate region:USA/NEW YORK | T999999C | wide | face F7C800 ink 141414 | band top F7C800 NEW YORK ink 141414 | for taxi
+plate region:USA/NORTH CAROLINA | $/AAA-9999 | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | sticker corner C8302A; nofront
+plate region:USA/NORTH DAKOTA | $/999_AAA | wide | face F2A050 fade 9FC8E8 ink 141414 | motif hills 6A4A3A; sticker corner C8302A
+plate region:USA/OHIO | $/AAA_9999 | wide | face F2F2EC fade F4B080 ink 0A2A6C | sticker corner C8302A; nofront
+plate region:USA/OKLAHOMA | $/AAA-999 | wide | face B22234 ink F2F2EC | sticker corner C8302A; nofront | share 70
+plate region:USA/OKLAHOMA | $/AAA-999 | wide | face 1F6FA8 ink F2F2EC | sticker corner C8302A; nofront | share 30
+plate region:USA/OREGON | $/999_AAA | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | motif tree 3A6B45; sticker corner C8302A
+plate region:USA/PENNSYLVANIA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | line top 0A2A6C; line bottom F7C800; sticker corner C8302A; nofront | share 75
+plate region:USA/PENNSYLVANIA | $/AAA-9999 | wide | face F0E8D0 ink 0A2A6C | band top F0E8D0 PENNSYLVANIA ink C8102E; sticker corner C8302A; nofront | share 25
+plate region:USA/RHODE ISLAND | $/9AA_999 | wide | face BFE0F0 ink 0A2A6C | motif wave 4A80B0; sticker corner C8302A | share 60
+plate region:USA/RHODE ISLAND | $/AA-999 | wide | face F2F2EC ink 0A2A6C | motif wave A0A8B0; sticker corner C8302A | share 40
+plate region:USA/SOUTH CAROLINA | $/999AAA | wide | face F2F2EC ink 141414 | sticker corner C8302A; nofront | share 50
+plate region:USA/SOUTH CAROLINA | $/AAA_999 | wide | face F2F2EC fade 9FC8E8 ink 141414 | motif palm 9FB8D8; sticker corner C8302A; nofront | share 50
+plate region:USA/SOUTH DAKOTA | $/\1A_9999:2 $/\1AA_999:1 | wide | face F2F2EC fade 9FC8E8 ink 141414 | motif mountain B8B0A0; sticker corner C8302A
+plate region:USA/TENNESSEE | $/AAA-9999:3 $/999-AAAA:1 | wide | face 0A1E4C ink F2F2EC | motif star 3A5A9A; sticker corner C8302A; nofront
 plate region:USA/TEXAS | $/AAA-9999 | wide | face F2F2EC ink 141414 | motif star 9AA0A8; sticker corner C8302A
-plate region:USA/UTAH | $/A999AA | wide | face F2F2EC ink 141414 fade 9FD0F0 | motif mountain E0804A; sticker corner C8302A
+plate region:USA/UTAH | $/A999A:2 $/9AAA9:1 | wide | face F2F2EC fade 9FD0F0 ink 141414 | motif mountain E0804A; sticker corner C8302A; nofront
 plate region:USA/VIRGINIA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | sticker corner C8302A
 plate region:USA/WASHINGTON | $/AAA9999 | wide | face F2F2EC ink 0A2A6C | motif mountain 9FB8D8; sticker corner C8302A
-plate region:USA/WEST VIRGINIA | $/9AA_999 | wide | face F2F2EC ink 0A2A6C | line top 0A2A6C; line bottom E8B800; sticker corner C8302A
-plate region:USA/WISCONSIN | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | motif hills B7D89A; sticker corner C8302A
-plate region:USA/WYOMING | $/9-99999 | wide | face F2C070 ink 0A2A6C fade 8FB8E8 | motif mountain 5A4A6A; sticker corner C8302A
-plate region:USA/NEW YORK | T999999C | wide | face F7C800 ink 141414 | band top F7C800 NEW YORK ink 141414 | for taxi
+plate region:USA/WEST VIRGINIA | $/A99_999A | wide | face F2F2EC ink 0A2A6C | band top 0A2A6C WV ink E8B800; line bottom E8B800; sticker corner C8302A; nofront
+plate region:USA/WISCONSIN | $/AAA-9999 | wide | face F2F2EC ink 141414 | sticker corner C8302A
+plate region:USA/WYOMING | $/\1A-999A | wide | face 1E2F5A ink F2F2EC | line top C8102E; line bottom C8102E; sticker corner C8302A | share 60
+plate region:USA/WYOMING | $/\1-99999 | wide | face F2C070 fade 8FB8E8 ink 141414 | motif mountain 5A4A6A; sticker corner C8302A | share 40
 
 # Canada
 plate country:CANADA | AAAA_999 | wide | face F2F2EC ink 0A2A6C | band top F2F2EC CANADA ink C8102E; sticker corner C8302A
