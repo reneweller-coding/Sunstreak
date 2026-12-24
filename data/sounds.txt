@@ -142,3 +142,7 @@ accordion      | place:NASHVILLE | town | day,dusk,night | 0.05 | 0.30 | 120
 tram_bell      | place:VANCOUVER | town | day,dusk | 0.06 | 0.40 | 180
 bandoneon      | place:MONTEVIDEO | town | dusk,night | 0.30 | 0.55 | 220
 steelpan       | place:PANAMA_CITY | town | dusk,night | 0.08 | 0.40 | 200
+
+# World cities D
+ship_horn      | place:KARACHI, place:DHAKA, place:BUSAN, place:WELLINGTON | town | any | 0.10 | 0.45 | 900
+temple_bell    | place:ULAANBAATAR, place:CHENGDU | town | dawn,day,dusk | 0.20 | 0.55 | 400
