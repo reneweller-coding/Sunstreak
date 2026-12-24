@@ -13,11 +13,11 @@ Every town now has a face of its own, and the country between the towns looks li
   Kinshasa, Luanda, Maputo, Antananarivo, Baghdad, Damascus, Amman and Muscat; Karachi, Dhaka, Bangalore, Tashkent,
   Ulaanbaatar, Chengdu, Shenzhen, Busan, Sapporo and Wellington; Boston, Houston, Detroit, Nashville, Vancouver,
   Guadalajara, Panama City, Santo Domingo, Medellin and Montevideo.
-- **A hundred and sixty more:** the capitals that were still missing, from Tallinn and Tunis to Suva and Paramaribo, and
-  sixty big cities, among them Manchester, Naples, Hamburg, Izmir, Wuhan, Hyderabad, Fukuoka, Surabaya, Abidjan, Kano,
-  Mombasa, Durban, Perth, Calgary, San Antonio, Cali and Manaus. Every country now has its capital on the tour, except
-  Nauru and Tuvalu, which are one place each. The tour has 1,032 places, and a journey right across it takes more stages
-  than before, so its old best times do not compare.
+- **A hundred and sixty more:** the capitals that were still missing, from Bern and Tunis to Suva and Paramaribo, and sixty
+  big cities, among them Manchester, Turin, Izmir, Nanjing, Chennai, Fukuoka, Surabaya, Abidjan, Kano, Mombasa, Durban,
+  Perth, Calgary, San Antonio, Cali and Manaus. Every country now has its capital on the tour, except Nauru and Tuvalu,
+  which are one place each. The tour has 1,032 places, and a journey right across it takes more stages than before, so its
+  old best times do not compare.
 - **Villages of the land:** farmhouses, cottages, cabins and huts in the country are built as their own country or region
   builds them, not merely as their part of the world does.
 - **Trees with leaves:** 177 kinds of trees, palms and shrubs grow where they belong, with bark, blossom, fruit, autumn
