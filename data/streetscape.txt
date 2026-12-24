@@ -484,6 +484,16 @@ lamp      | place:WELLINGTON | LAMP_BRITISH | reach=0
 wires     | place:WELLINGTON | loose tram
 tree      | place:WELLINGTON | PALM
 furniture | place:WELLINGTON | PILLAR_BOX BENCH_WOOD PLANTER_FLOWERS BIN_GREEN_HOOP BIKE_HOOPS
+# Capitals K
+furniture | place:NANJING | BIKE_HOOPS PARKED_SCOOTERS*2 BINS_SORTED BENCH_STONE
+furniture | place:HANGZHOU | BENCH_STONE*2 PLANTER_FLOWERS BINS_SORTED BIKE_HOOPS
+furniture | place:QINGDAO | BENCH_WOOD*2 PLANTER_FLOWERS*2 BINS_SORTED CAFE_TABLE_SET
+furniture | place:XIAMEN | PLANTER_FLOWERS*3 CAFE_TABLE_SET PARKED_SCOOTERS BENCH_STONE
+furniture | place:KUNMING | PLANTER_FLOWERS*4 FLOWER_GARLAND_TABLE BENCH_WOOD
+furniture | place:DALIAN | BENCH_WOOD BOLLARDS_STEEL BINS_SORTED BUS_SHELTER_GLASS
+furniture | place:CHANGSHA | PARKED_SCOOTERS*3 DRINKS_MACHINE BINS_SORTED PLANTER_FLOWERS
+furniture | place:DAEGU | PLANTER_FLOWERS DRINKS_MACHINE BOLLARDS_STEEL ELECTRIC_CABINET
+furniture | place:PYONGYANG | PLANTER_FLOWERS*3 BENCH_STONE
 
 # World cities C
 lamp | place:ADDIS_ABABA, place:ANTANANARIVO | LAMP_COBRA_WOOD
@@ -506,6 +516,29 @@ tree | place:AMMAN | CYPRESS
 # World cities A
 lamp       | place:MILAN, place:ZURICH | HUNG
 lamp       | place:DRESDEN, place:FRANKFURT | LAMP_CANDELABRA | reach=0
+# Capitals K
+lamp | place:NANJING, place:DALIAN | LAMP_GLOBES | reach=0
+lamp | place:QINGDAO, place:XIAMEN | LAMP_CANDELABRA | reach=0
+lamp | place:HANGZHOU | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:KAOHSIUNG | LAMP_SOLAR | reach=1.35
+lamp | place:DAEGU, place:PYONGYANG | PLAIN
 wires      | place:MILAN, place:ZURICH, place:BRUSSELS | tram
+# Capitals K
+wires     | place:NANJING, place:CHANGSHA, place:KUNMING | loose
+wires     | place:HANGZHOU, place:QINGDAO, place:XIAMEN | tidy
+wires     | place:DALIAN, place:PYONGYANG | tram
+wires     | place:KAOHSIUNG | tangle
+wires     | place:DAEGU | tangle
 tree       | place:LYON, place:MARSEILLE, place:MILAN, place:GLASGOW | PLANE
 tree       | place:ROTTERDAM, place:ZURICH, place:DRESDEN, place:FRANKFURT | LINDEN
+# Capitals K
+tree      | place:NANJING | PLANE
+tree      | place:HANGZHOU | WILLOW*3 MAPLE
+tree      | place:QINGDAO | CHERRY PLANE*2
+tree      | place:XIAMEN | PALM*2 BANYAN FLAMETREE
+tree      | place:KUNMING | CHERRY*2 JACARANDA*2 GINKGO
+tree      | place:DALIAN | GINKGO LINDEN*2
+tree      | place:CHANGSHA | PLANE BANYAN
+tree      | place:KAOHSIUNG | PALM*2 FLAMETREE BANYAN
+tree      | place:DAEGU | GINKGO*2 PLANE
+tree      | place:PYONGYANG | WILLOW*3 GINKGO

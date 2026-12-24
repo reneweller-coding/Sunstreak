@@ -3,139 +3,298 @@
 place NANJING | NANJING | CHINA | HAZE | JIANGSU
     local 南京
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 8AAACC E4DCCC
+    fog 0.0013 D4D0C4
+    land 5E7E40 537238 6C8A4C
+    ranges 4A6450 7A9484 5
+    drive 4 1.4 0.97 0
+    bends 0.25 0.2 0.12
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 8E908A A0503C
+    p FLAT_HOUSE 0.04 18 60
+    c C8C0B0 5A5E62
+    p GLASS_TOWER 0.008 80 240
+    c 7894A8
+    p BROADLEAF 0.12 1.5 7 1.3 1.6
+    c 5A8838
+    p BROADLEAF 0.05 14 60
+    c 3E6C30
+    scatter SHARED_BIKES 0.008 1 4
+    scatter STEAMER_BASKET_STALL 0.005 1 6
+    scatter STREET_MAHJONG 0.003 3 10
+    landmark NJ_CITY_GATE 34 40
+    landmark NJ_RIVER_BRIDGE 55 70
 
 place HANGZHOU | HANGZHOU | CHINA | MIST | ZHEJIANG
     local 杭州
     town
-    land 7E9258 748850 88946A
+    sky A8BCCC E2E6E0
+    fog 0.0024 D2DAD4
+    land 547E42 4A7239 628C4E
+    sea 0 1 -2.5
+    fresh
+    water 5E8A7C 0.85
+    hills 2 0 9
+    ranges 5A7A66 92AA9C 6
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.4 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.1 BEAM
+    p ROW_HOUSES 0.18 4 34
+    c ECEAE2 34383E
+    p FLAT_HOUSE 0.04 16 55
+    c E8E4D8 3E4248
+    p BAMBOO 0.04 12 40
+    p BROADLEAF 0.1 2 34
+    c 6E9C3C
+    p BROADLEAF 0.05 8 70
+    c 3A6830
+    p SAILBOAT 0.004 20 80
+    scatter BLACK_AWNING_BOAT 0.008 10 40
+    scatter BAMBOO_TEAHOUSE 0.004 8 30
+    scatter LOTUS_POND 0.004 10 30
+    scatter TAIHU_ROCK 0.003 4 14
+    landmark HZ_STONE_BRIDGE 22 28
+    landmark HZ_LEIFENG_PAGODA 55 75
 
 place QINGDAO | QINGDAO | CHINA | MORNING | SHANDONG
     local 青岛
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 6CA8E0 E4EEF0
+    fog 0.0008 D4E2E8
+    land 5A8444 50783C 688E50
+    sea 0 1 -5
+    water 2C8C86
+    hills 3 4 0
+    drive 3 1.2 0.97 0
+    bends 0.45 0.4 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 38
+    c E8C878 B84830
+    p FLAT_HOUSE 0.08 16 80
+    c F0E4C0 B03C28
+    p GLASS_TOWER 0.006 100 260
+    c 80A8C0
+    p BROADLEAF 0.09 3 40
+    c 4A7C34
+    p PINE 0.04 8 60
+    p BOAT 0.01 20 90
+    p SAILBOAT 0.008 30 120
+    scatter MARKET_UMBRELLAS 0.003 3 12
+    scatter SKEWER_GRILL 0.005 2 8
+    landmark QD_GRANITE_CHURCH 42 52
+    landmark QD_PIER_PAVILION 40 48
 
 place XIAMEN | XIAMEN | CHINA | TROPICAL | FUJIAN
     local 厦门
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 4E9CE0 DCEEF4
+    fog 0.0008 CCE0E8
+    land 4C8838 447C32 589444
+    sea 1 0 -4
+    water 2A84A0
+    hills 4 0 8
+    ranges 3E6A48 709480 5
+    drive 3 1.2 0.97 0
+    bends 0.45 0.4 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.12 SUSPENSION E8ECF0
+    p ROW_HOUSES 0.2 4 38
+    c E8A8A0 A8503C
+    p FLAT_HOUSE 0.04 18 60
+    c F4F0E8 B85038
+    p GLASS_TOWER 0.006 100 260
+    c 70A8C8
+    p PALM 0.09 2 30
+    p BROADLEAF 0.07 3 40
+    c 3A7C30
+    p FLOWER_BUSH 0.05 2 18
+    c D8307C
+    p BOAT 0.012 20 90
+    scatter FRUIT_CUP_CART 0.005 2 7
+    scatter MARKET_STALL 0.004 3 12
+    landmark XM_DOME_VILLA 40 50
+    landmark XM_SAIL_TOWERS 100 125 0.4
 
 place KUNMING | KUNMING | CHINA | MORNING | YUNNAN
     local 昆明
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 3E8CE4 D8ECF8
+    fog 0.0006 D0E2F0
+    land 6A9040 5E8438 789A4C
+    ranges 5A7458 8AA090 6
+    drive 3 1.2 0.97 0
+    bends 0.3 0.3 0.12
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 36
+    c E0A840 5C6064
+    p FLAT_HOUSE 0.04 16 55
+    c E8C060 5C6064
+    p GLASS_TOWER 0.008 90 250
+    c 80A8C8
+    p BROADLEAF 0.09 3 40
+    c 4A8834
+    p FLOWER_BUSH 0.1 1.5 14
+    c E04890
+    p FLOWER_BUSH 0.06 2 20
+    c F8C828
+    p PINE 0.02 25 80
+    scatter STAND_FLOWERS_DE 0.006 2 7
+    scatter PLASTIC_STOOL_STALL 0.006 2 9
+    scatter FRUIT_CRATES 0.004 1 5
+    landmark KM_GATE_ARCHES 20 25
+    landmark KM_LAKE_PAVILION 34 42
 
 place DALIAN | DALIAN | CHINA | OVERCAST | LIAONING
     local 大连
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 6C90B8 C4D0DC
+    fog 0.0006 BCC8D4
+    land 68804A 5E7442 748C56
+    sea 1 0 -5
+    water 265878
+    hills 3 0 8
+    drive 4 1.5 0.97 1
+    bends 0.3 0.25 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.12 SUSPENSION E8ECF0
+    p ROW_HOUSES 0.2 4 38
+    c E0C088 3E7A5A
+    p FLAT_HOUSE 0.04 18 60
+    c D8CCB0 6A4038
+    p GLASS_TOWER 0.015 70 250
+    c 6A8CA8
+    p BROADLEAF 0.08 3 40
+    c 4E7C38
+    p PINE 0.02 15 60
+    p BOAT 0.015 20 100
+    scatter MARKET_STALL 0.003 3 12
+    scatter SQUID_DRYING_LINE 0.003 4 12
+    landmark DL_HARBOUR_HALL 34 40
+    landmark DL_BAY_BRIDGE 90 110 0.8
 
 place CHANGSHA | CHANGSHA | CHINA | NIGHT | HUNAN
     local 长沙
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 14102C 6A2C48
+    fog 0.0010 3A2038
+    land 2E4434 283C2E 365040
+    sea 0 0.25 -3
+    fresh
+    water 2A2A50 0.85
+    drive 4 1.4 0.98 0
+    bends 0.25 0.2 0.1
+    lamps 26
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.12 CABLE_STAYED E8D8C0
+    p ROW_HOUSES 0.22 4 34
+    c 9A8C80 F03028
+    p FLAT_HOUSE 0.04 18 60
+    c B0A498 E04030
+    p GLASS_TOWER 0.035 60 240
+    c 3A5A90
+    p PANEL_BLOCK 0.015 60 200
+    c 6A6A80
+    p BROADLEAF 0.06 3 34
+    c 2E6038
+    scatter RED_LANTERN_LINE 0.008 2 8
+    scatter SKEWER_GRILL 0.014 1 6
+    scatter PLASTIC_STOOL_STALL 0.012 2 9
+    scatter NIGHT_MARKET_ROW 0.004 4 14
+    landmark CS_RIVER_PAVILION 34 42
+    landmark CS_TWIN_TOWERS 110 130 0.35
 
 place KAOHSIUNG | KAOHSIUNG | TAIWAN | DUSK
     local 高雄
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 4A6AB0 F4A870
+    fog 0.0009 D8A890
+    land 5A7E40 507238 668A4C
+    sea 1 0 -4
+    water 2A6080
+    ranges 4A5A60 8A8090 4
+    drive 4 1.6 0.98 1
+    bends 0.2 0.18 0.08
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.1 CABLE_STAYED E8E8F0
+    p ROW_HOUSES 0.2 4 34
+    c E0D4C8 B85030
+    p FLAT_HOUSE 0.04 18 60
+    c D8D8D0 8A9CA8
+    p GLASS_TOWER 0.014 70 240
+    c 6890B0
+    p PALM 0.11 2 26
+    p BROADLEAF 0.04 3 40
+    c 3A7830
+    p BOAT 0.012 25 100
+    scatter SCOOTER_ROW 0.016 1 4
+    scatter NIGHT_MARKET_ROW 0.003 4 14
+    scatter CONTAINER_SHOP 0.004 8 24
+    scatter BETEL_NUT_STAND 0.003 2 6
+    landmark KH_LOTUS_PAGODAS 30 36
+    landmark KH_SPLIT_TOWER 105 130 0.4
 
 place DAEGU | DAEGU | SOUTH KOREA | NOON
     local 대구
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 5494DC E0E8EC
+    land 648440 5A7838 708E4C
+    hills 4 0 0
+    ranges 465E4A 7A9080 9
+    drive 3 1.2 0.97 1
+    bends 0.3 0.25 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 38
+    c A8482E 3E8A5A
+    p FLAT_HOUSE 0.06 16 60
+    c A04830 3E8A5A
+    p PANEL_BLOCK 0.015 70 200
+    c F0EEE8
+    p BROADLEAF 0.09 3 40
+    c 4C8434
+    p PINE 0.02 15 60
+    scatter STAND_FARM_APPLES 0.01 2 8
+    scatter ONGGI_JARS 0.004 2 10
+    scatter MARKET_STALL 0.005 2 9
+    scatter APPLE_ORCHARD 0.002 40 90
+    landmark DG_BRICK_CHURCH 30 38
+    landmark DG_PARK_TOWER 105 125 0.6
 
 place PYONGYANG | PYONGYANG | NORTH KOREA | MORNING
     local 평양
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 62A2E8 E6EEF2
+    fog 0.0007 D8E4EC
+    land 5C8A44 527E3C 689650
+    sea 0 0.45 -3
+    fresh
+    water 4A7C94 0.85
+    ranges 6A8478 9AB0A8 3
+    drive 4 1.8 0.98 0
+    bends 0.12 0.1 0.05
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.12 BEAM
+    p ROW_HOUSES 0.16 5 34
+    c E8C4B0 B86858
+    p FLAT_HOUSE 0.03 22 60
+    c C8DCD0 7090A8
+    p PANEL_BLOCK 0.03 45 180
+    c D8D4C8
+    p BROADLEAF 0.14 2 30 1.0 1.3
+    c 7CA83C
+    p FLOWER_BUSH 0.04 2 14
+    c E86070
+    scatter TROLLEYBUS 0.0015 1 2
+    scatter BUS_SHELTER_GLASS 0.0025 1 2
+    landmark PY_TRIUMPH_ARCH 48 60 0.9
+    landmark PY_PYRAMID_TOWER 115 130 0.45

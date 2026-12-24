@@ -150,3 +150,11 @@ steelpan       | place:PANAMA_CITY | town | dusk,night | 0.08 | 0.40 | 200
 # World cities D
 ship_horn      | place:KARACHI, place:DHAKA, place:BUSAN, place:WELLINGTON | town | any | 0.10 | 0.45 | 900
 temple_bell    | place:ULAANBAATAR, place:CHENGDU | town | dawn,day,dusk | 0.20 | 0.55 | 400
+
+# Capitals K
+ship_horn      | place:QINGDAO, place:XIAMEN, place:DALIAN, place:KAOHSIUNG | town | any | 0.10 | 0.45 | 900
+seagulls       | place:QINGDAO, place:DALIAN, place:XIAMEN | town,coast | dawn,day,dusk | 0.35 | 0.55 | 350
+tram_bell      | place:DALIAN, place:PYONGYANG | town | dawn,day,dusk,night | 0.40 | 0.50 | 300
+temple_bell    | place:HANGZHOU, place:NANJING | town | dawn,day,dusk | 0.15 | 0.50 | 450
+market         | place:CHANGSHA, place:DAEGU, place:KUNMING | town | day,dusk,night | 0.25 | 0.45 | 200
+church_bells   | place:DAEGU, place:QINGDAO | town | day,dusk | 0.15 | 0.55 | 500
