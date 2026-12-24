@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "People.h"
+#include "Where.h"
 
 #include "Data.h"
 #include "Life.h"
@@ -46,11 +47,6 @@ struct PeopleData
     std::map<std::string, PeopleScope> m_scopes;    ///< by "fleet:NAME", "country:NAME" or "region:COUNTRY/REGION"
 };
 
-/** @brief The names of the fleets in the data file, in the order of FleetE. */
-const char *const FleetNames[] = { "EUROPE",     "NORTH_AMERICA",  "BRITISH",   "LATIN",
-                                   "SOUTH_ASIA", "SOUTHEAST_ASIA", "EAST_ASIA", "OCEANIA",
-                                   "AFRICA",     "ARABIA",         "EASTERN",   "ISLANDS" };
-
 /**
  * @brief A colour from six hex digits.
  * @param[in]  text  "RRGGBB"
@@ -89,39 +85,28 @@ bool parseColors( const std::string &text, std::vector<Color> &out )
 }
 
 /**
- * @brief The scopes a scope word names: "fleet:A,B", "country:A,B" or "region:COUNTRY/A,B".
+ * @brief The scopes a scope word names: parts of the world, countries and regions (data/README.txt).
  * @param[in]  word  the word
  * @param[out] keys  the scopes' keys
- * @return false if it is wrong (an unknown fleet or country)
+ * @return false if it is wrong (an unknown fleet, country or region, or a kind people are not dressed by)
  */
 bool parseScope( const std::string &word, std::vector<std::string> &keys )
 {
-    const size_t colon = word.find( ':' );
-    if ( colon == std::string::npos ) return false;
-    const std::string kind = word.substr( 0, colon ), rest = word.substr( colon + 1 );
-    if ( kind == "fleet" || kind == "country" )
+    for ( const WhereWord &w : whereWords( word ) )
     {
-        for ( const std::string &w : splitLine( rest, ',' ) )
-        {
-            bool known = false;
-            if ( kind == "fleet" )
-                for ( const char *f : FleetNames ) known = known || w == f;
-            else
-                known = countryIndex( w.c_str() ) >= 0;
-            if ( !known ) return false;
-            keys.push_back( kind + ":" + w );
-        }
-        return !keys.empty();
+        Where one;
+        if ( w.m_not )
+            return false;
+        else if ( w.m_kind == WhereKindE::FLEET && fleetByName( w.m_name ) >= 0 )
+            keys.push_back( "fleet:" + w.m_name );
+        else if ( w.m_kind == WhereKindE::COUNTRY && countryIndex( w.m_name.c_str() ) >= 0 )
+            keys.push_back( "country:" + w.m_name );
+        else if ( w.m_kind == WhereKindE::REGION && parseWhere( "region:" + w.m_name, one ) )
+            keys.push_back( "region:" + w.m_name );
+        else
+            return false;
     }
-    if ( kind == "region" )
-    {
-        const size_t slash = rest.find( '/' );
-        if ( slash == std::string::npos || countryIndex( rest.substr( 0, slash ).c_str() ) < 0 ) return false;
-        for ( const std::string &w : splitLine( rest.substr( slash + 1 ), ',' ) )
-            keys.push_back( "region:" + rest.substr( 0, slash ) + "/" + w );
-        return !keys.empty();
-    }
-    return false;
+    return !keys.empty();
 }
 
 /**
@@ -408,7 +393,7 @@ void scopesOf( const PeopleData &d, const LookContext &ctx, const PeopleScope *s
     };
     scopes[0] = ctx.m_country && ctx.m_region ? find( std::string( "region:" ) + ctx.m_country + "/" + ctx.m_region ) : nullptr;
     scopes[1] = ctx.m_country ? find( std::string( "country:" ) + ctx.m_country ) : nullptr;
-    scopes[2] = find( std::string( "fleet:" ) + FleetNames[static_cast<size_t>( ctx.m_fleet )] );
+    scopes[2] = find( std::string( "fleet:" ) + fleetName( ctx.m_fleet ) );
 }
 
 /**
@@ -482,7 +467,7 @@ int peopleOutfitCount()
 int peopleEveryday( FleetE fleet )
 {
     const PeopleData &d = people();
-    const auto        it = d.m_scopes.find( std::string( "fleet:" ) + FleetNames[static_cast<size_t>( fleet )] );
+    const auto        it = d.m_scopes.find( std::string( "fleet:" ) + fleetName( fleet ) );
     if ( it == d.m_scopes.end() ) return 0;
     int n = 0;
     for ( int i : it->second.m_outfits )

@@ -9,7 +9,7 @@ shape DRIVE_DANFO
     home NIGERIA
     drives 14 city pace 0.85
     drives 3 country pace 0.85
-    drives 24 city pace 0.85 in NIGERIA:LAGOS
+    drives 24 city pace 0.85 in region:NIGERIA/LAGOS
     # The yellow minibus of Lagos with its two black stripes.
     vehicle
     coach 0.98 5.2 2.2 0.5 0.36 F2C21E F2C21E 1E1E1E old
@@ -79,7 +79,7 @@ shape DRIVE_CANDONGUEIRO
 shape DRIVE_CITY_MICROBUS
     home MEXICO
     drives 5 city pace 0.85
-    drives 14 city pace 0.85 in MEXICO:MEXICO CITY, MEXICO:MEXICO STATE, MEXICO:PUEBLA, MEXICO:JALISCO, MEXICO:NUEVO LEON
+    drives 14 city pace 0.85 in region:MEXICO/MEXICO CITY, region:MEXICO/MEXICO STATE, region:MEXICO/PUEBLA, region:MEXICO/JALISCO, region:MEXICO/NUEVO LEON
     # A pesero: white over green, the route board lit above the windscreen.
     vehicle
     coach 1.02 6.2 2.6 0.7 0.42 F2F2EE F2F2EE 3A9A4A slope
@@ -99,7 +99,7 @@ shape DRIVE_KOMBI
 shape DRIVE_COLECTIVO
     home ARGENTINA
     drives 4 city truck pace 0.8
-    drives 11 city truck pace 0.8 in ARGENTINA:BUENOS AIRES CITY, ARGENTINA:BUENOS AIRES, ARGENTINA:CORDOBA, ARGENTINA:SANTA FE
+    drives 11 city truck pace 0.8 in region:ARGENTINA/BUENOS AIRES CITY, region:ARGENTINA/BUENOS AIRES, region:ARGENTINA/CORDOBA, region:ARGENTINA/SANTA FE
     # A colectivo with the painted scrolls of fileteado along its sides.
     vehicle
     coach 1.2 9.6 3.0 0 0.5 C82A2A E8E0C8 2A8A4A old
@@ -149,8 +149,8 @@ shape DRIVE_CHIVA
 shape DRIVE_WILLYS
     home COLOMBIA
     drives 1 country pace 0.75
-    drives 9 country pace 0.75 in COLOMBIA:QUINDIO, COLOMBIA:ANTIOQUIA
-    drives 4 city pace 0.75 in COLOMBIA:QUINDIO, COLOMBIA:ANTIOQUIA
+    drives 9 country pace 0.75 in region:COLOMBIA/QUINDIO, region:COLOMBIA/ANTIOQUIA
+    drives 4 city pace 0.75 in region:COLOMBIA/QUINDIO, region:COLOMBIA/ANTIOQUIA
     # A Willys of the coffee hills with sacks behind the driver.
     vehicle
     blob 0 1.3 -1.2 0.62 0.32 0.5 C8B080 0.5
@@ -235,7 +235,7 @@ shape DRIVE_TROLLEYBUS
     tube 0.2 3.1 -2.0 0.25 4.2 -5.3 0.025 3 3A3A3A
 
 shape DRIVE_DOUBLE_DECKER
-    home INDIA:MAHARASHTRA
+    home region:INDIA/MAHARASHTRA
     drives 4 city truck pace 0.7
     # Mumbai's red double-decker.
     vehicle
@@ -289,7 +289,7 @@ shape DRIVE_ANGKOT
     box 0 2.02 -0.3 0.5 0.06 0.5 F2F2F2 lit
 
 shape DRIVE_HK_MINIBUS
-    home CHINA:HONG KONG
+    home region:CHINA/HONG KONG
     drives 14 city
     drives 8 country
     # A Hong Kong light bus, cream with a green roof.
@@ -530,7 +530,7 @@ shape DRIVE_BUSH_WAGON
     box -0.1 2.04 -0.35 0.55 0.08 0.8 E8E0D0
 
 shape DRIVE_HAY_TRUCK
-    home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:RAJASTHAN, PAKISTAN
+    home region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/RAJASTHAN, country:PAKISTAN
     drives 4 lorry country pace 0.6
     # A lorry under a bulging load of straw.
     vehicle
@@ -648,7 +648,7 @@ shape DRIVE_SCOOTER_BASKETS
     scooter 0 0 0 0 3A5A4A
 
 shape DRIVE_SCOOTER_FLOWERS
-    home VIETNAM, INDONESIA:BALI
+    home VIETNAM, region:INDONESIA/BALI
     drives 2 city two-wheeler pace 0.55
     # The flower seller's scooter.
     vehicle

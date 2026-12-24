@@ -6,10 +6,10 @@ shape AUTO_RICKSHAW
     drives 5 city pace 0.6 in EGYPT, NIGERIA, KENYA, PERU, SUDAN, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR
     drives 2 country pace 0.6 in EGYPT, NIGERIA, KENYA, PERU, SUDAN, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR
     drives 10 city pace 0.6 in ETHIOPIA
-    drives 5 city pace 0.6 in INDONESIA:JAKARTA
+    drives 5 city pace 0.6 in region:INDONESIA/JAKARTA
     drives 10 city pace 0.6 in SOMALIA
     drives 8 city pace 0.6 in AFGHANISTAN
-    home INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL, INDONESIA:JAKARTA, EGYPT, NIGERIA, ETHIOPIA, KENYA, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR, PERU, SUDAN | 0.008 1 12 | town
+    home INDIA, PAKISTAN, BANGLADESH, SRI LANKA, NEPAL, region:INDONESIA/JAKARTA, country:EGYPT, NIGERIA, ETHIOPIA, KENYA, GUATEMALA, HONDURAS, NICARAGUA, EL SALVADOR, PERU, SUDAN | 0.008 1 12 | town
     home SOMALIA, AFGHANISTAN
     # An auto rickshaw: a three-wheeled scooter cab, green below with a yellow canopy, the driver up front.
     vehicle
@@ -26,7 +26,7 @@ shape PAINTED_GOODS_TRUCK
     car 0 0 0 0 decotruck F2A21E
 
 shape KETTUVALLAM
-    home INDIA:KERALA | 0.008 30 110 | water free
+    home region:INDIA/KERALA | 0.008 30 110 | water free
     # A Kerala houseboat: a long dark wooden rice barge under a vaulted roof of woven palm thatch, an open front deck with chairs.
     hull 0 -0.3 0 0.8 7 0 0.6 0 1.6 8 4A3A28
     tube 0 0.9 -6.5 0 0.9 5 1.8 10 C8A060
@@ -36,7 +36,7 @@ shape KETTUVALLAM
     tbox 0 0.6 7.6 1.0 0.3 0 1.3 8.6 0.2 0.1 4A3A28
 
 shape TEMPLE_TANK
-    home INDIA:TAMIL NADU, INDIA:KERALA, INDIA:KARNATAKA, INDIA:ANDHRA PRADESH | 0.004 10 60 | town
+    home region:INDIA/TAMIL NADU, region:INDIA/KERALA, region:INDIA/KARNATAKA, region:INDIA/ANDHRA PRADESH | 0.004 10 60 | town
     # A temple tank: a square pool ringed by stone steps on all four sides, a little pillared pavilion standing in the water.
     box 0 0.02 0 6 0.02 6 4A7A7A water
     mirrorx
@@ -64,7 +64,7 @@ shape TEMPLE_TANK
     spire 0 4.2 0 0.25 0.6 6 D8A830
 
 shape AYYANAR_HORSES
-    home INDIA:TAMIL NADU, INDIA:PUDUCHERRY | 0.004 4 30 | country
+    home region:INDIA/TAMIL NADU, region:INDIA/PUDUCHERRY | 0.004 4 30 | country
     # A village guardian shrine: giant terracotta horses painted white and red in a row under a big tree, ready to ride out at night.
     tube -4 0 0 -4 4 0 0.5 6 6A5A48
     blob -4 6.5 0 4 2.5 4 3A6A2A 0.3
@@ -92,7 +92,7 @@ shape PAINTED_HORN_BULLOCK_CART
     wheel 1.0 0.8 -1.5 0.8 6A4A30
 
 shape BLACKBUCK
-    home INDIA:RAJASTHAN, INDIA:GUJARAT, INDIA:HARYANA, INDIA:PUNJAB, INDIA:MADHYA PRADESH, INDIA:MAHARASHTRA, INDIA:ANDHRA PRADESH, INDIA:KARNATAKA, PAKISTAN | 0.006 6 60 | country free
+    home region:INDIA/RAJASTHAN, region:INDIA/GUJARAT, region:INDIA/HARYANA, region:INDIA/PUNJAB, region:INDIA/MADHYA PRADESH, region:INDIA/MAHARASHTRA, region:INDIA/ANDHRA PRADESH, region:INDIA/KARNATAKA, country:PAKISTAN | 0.006 6 60 | country free
     # Blackbuck on the dry grassland: a dark buck with long spiralled horns and a white belly, his tawny does around him.
     blob 0 0.8 0 0.17 0.2 0.45 2A2420
     blob 0 0.72 0 0.16 0.11 0.4 F2EEE2
@@ -121,13 +121,13 @@ shape BLACKBUCK
     tube 0.93 0.6 -2.3 0.93 0 -2.3 0.03 3 C8925A
 
 shape NILGAI
-    home INDIA:RAJASTHAN, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:MADHYA PRADESH, INDIA:GUJARAT, INDIA:BIHAR, INDIA:PUNJAB, NEPAL | 0.004 6 50 | country free
+    home region:INDIA/RAJASTHAN, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/MADHYA PRADESH, region:INDIA/GUJARAT, region:INDIA/BIHAR, region:INDIA/PUNJAB, country:NEPAL | 0.004 6 50 | country free
     # A nilgai bull in the fields: a big blue-grey antelope, high at the shoulder, with a dark beard tuft and short horns.
     animal nilgai 0 0 0 90 stand scale 1.18 coat 6A7080
     animal nilgai 1.5 0 2 90 graze coat B8885A
 
 shape TEMPLE_ELEPHANT
-    home INDIA:KERALA, INDIA:KARNATAKA, INDIA:TAMIL NADU | 0.002 4 30 | free
+    home region:INDIA/KERALA, region:INDIA/KARNATAKA, region:INDIA/TAMIL NADU | 0.002 4 30 | free
     # A temple elephant in festival dress: a golden caparison over its forehead, riders on its back holding up a red parasol.
     animal elephant 0 0 0 90 stand back 3.0 coat 5A5450
     blob 0 2.45 2.05 0.45 0.65 0.12 D8A830 shiny
@@ -137,21 +137,21 @@ person 0 0 -0.2 90 ride man seat 3.05 top shirt F2F2F2 bottom wrap E8902A hat tu
     spire 0 4.3 0.6 0.8 0.5 10 C82A2A
 
 shape TIGER_IN_GRASS
-    home INDIA:MADHYA PRADESH, INDIA:RAJASTHAN, INDIA:UTTARAKHAND, INDIA:WEST BENGAL, INDIA:ASSAM, INDIA:MAHARASHTRA, INDIA:KARNATAKA, BANGLADESH, NEPAL, BHUTAN, RUSSIA:FAR EAST | 0.002 8 50 | country
+    home region:INDIA/MADHYA PRADESH, region:INDIA/RAJASTHAN, region:INDIA/UTTARAKHAND, region:INDIA/WEST BENGAL, region:INDIA/ASSAM, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, country:BANGLADESH, NEPAL, BHUTAN, region:RUSSIA/FAR EAST | 0.002 8 50 | country
     # A tiger stepping out of the tall grass: orange with black stripes, a white muzzle, its long tail curled up at the tip.
     repeat 8 0 0 0.8
     blob -1.4 1.0 -3 0.3 1.0 0.4 B8A860 0.5
     animal tiger 0 0 0 90 walk scale 0.88
 
 shape SARUS_CRANES
-    home INDIA:UTTAR PRADESH, INDIA:GUJARAT, INDIA:RAJASTHAN, INDIA:HARYANA, INDIA:BIHAR, INDIA:MADHYA PRADESH, NEPAL, CAMBODIA, VIETNAM, MYANMAR | 0.004 6 40 | country free
+    home region:INDIA/UTTAR PRADESH, region:INDIA/GUJARAT, region:INDIA/RAJASTHAN, region:INDIA/HARYANA, region:INDIA/BIHAR, region:INDIA/MADHYA PRADESH, country:NEPAL, CAMBODIA, VIETNAM, MYANMAR | 0.004 6 40 | country free
     # A pair of sarus cranes in a wet field: the tallest flying birds, grey with long legs and bare red heads.
     box 0 0.02 0 2.5 0.02 3 4A6A5A water
     repeat 2 0.8 0 1.4
     animal saruscrane -0.4 0 -0.7 90 stand scale 1.3
 
 shape STRAW_STACKS
-    home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:BIHAR, INDIA:RAJASTHAN, PAKISTAN, NEPAL, BANGLADESH | 0.008 6 50 | country free
+    home region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, region:INDIA/RAJASTHAN, country:PAKISTAN, NEPAL, BANGLADESH | 0.008 6 50 | country free
     # Straw stacks by the village: tall beehive heaps of golden straw with a cap of mud plaster, the threshing floor beside them.
     repeat 3 0 0 3.5
     cyl 0 0 -3.5 1.2 1.3 2 10 C8A860
@@ -162,7 +162,7 @@ shape STRAW_STACKS
     box 3 0.02 0 2 0.02 2 B89870
 
 shape DUNG_CAKE_STACK
-    home INDIA:UTTAR PRADESH, INDIA:BIHAR, INDIA:PUNJAB, INDIA:HARYANA, INDIA:RAJASTHAN, INDIA:MADHYA PRADESH, PAKISTAN, NEPAL, CHINA:TIBET | 0.008 3 30 | country
+    home region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/RAJASTHAN, region:INDIA/MADHYA PRADESH, country:PAKISTAN, NEPAL, region:CHINA/TIBET | 0.008 3 30 | country
     # Cow dung cakes drying in the sun: round patties pressed in rows on a mud wall, and a tall store of them plastered and decorated.
     box 0 0.8 0 0.2 0.8 3 B89870
     repeat 8 0 0 0.7
@@ -177,7 +177,7 @@ shape DUNG_CAKE_STACK
     halo -2 0.6 3 1.1 0.05 10 C83A2A
 
 shape TUBEWELL
-    home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, PAKISTAN | 0.006 4 40 | country
+    home region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, country:PAKISTAN | 0.006 4 40 | country
     # A tube well pump house in the fields: a small brick room, the fat pipe pouring water into a concrete tank and down the channel.
     box 0 1.2 0 1.5 1.2 1.5 A8503A
     box 1.52 0.9 0.6 0.02 0.9 0.4 3A6A8A
@@ -192,7 +192,7 @@ shape TUBEWELL
 
 shape TRACTOR_TROLLEY
     drives 4 country truck pace 0.4
-    home INDIA:PUNJAB, INDIA:HARYANA, INDIA:UTTAR PRADESH, INDIA:RAJASTHAN, INDIA:MADHYA PRADESH, INDIA:BIHAR, INDIA:MAHARASHTRA, PAKISTAN | 0.006 3 30
+    home region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/RAJASTHAN, region:INDIA/MADHYA PRADESH, region:INDIA/BIHAR, region:INDIA/MAHARASHTRA, country:PAKISTAN | 0.006 3 30
     # A tractor with its trolley: a red tractor with big rear wheels pulling a high-sided blue trailer heaped with sugar cane.
     vehicle
     quad 0.6 1.6 2.0 0.6 1.6 3.6 1.05 1.6 3.6 1.05 1.6 2.0 C82A2A
@@ -220,7 +220,7 @@ shape PEEPAL_PLATFORM
     blob 1.5 1.0 1 0.15 0.3 0.15 E8601E
 
 shape TEMPLE_CAR
-    home INDIA:TAMIL NADU, INDIA:ODISHA, INDIA:KARNATAKA, INDIA:KERALA | 0.002 6 40 | town
+    home region:INDIA/TAMIL NADU, region:INDIA/ODISHA, region:INDIA/KARNATAKA, region:INDIA/KERALA | 0.002 6 40 | town
     # A temple chariot parked by the temple wall: a huge carved wooden car on solid wheels, its tall tiered top dressed in red and white cloth.
     box 0 1.6 0 2.5 0.6 3 6A4A30
     box 0 2.6 0 2.2 0.4 2.7 7A5A38
@@ -234,7 +234,7 @@ shape TEMPLE_CAR
     spire 0 9 0 0.4 1.2 8 D8A830
 
 shape CHETTINAD_MANSION
-    home INDIA:TAMIL NADU | 0.004 6 40 | town
+    home region:INDIA/TAMIL NADU | 0.004 6 40 | town
     # A Chettinad mansion: a long two-storey front painted lime and cream, a raised veranda of columns, a carved door, a parapet of ornaments.
     box 0 3.4 0 4 3.4 10 E8D8A8
     box 4.6 0.5 0 0.6 0.5 9.5 B8A890
@@ -248,7 +248,7 @@ shape CHETTINAD_MANSION
     spire 4 7.2 -9.6 0.15 0.5 4 F2F2F2
 
 shape MOUNTAIN_TOY_TRAIN
-    home INDIA:WEST BENGAL, INDIA:HIMACHAL PRADESH, INDIA:TAMIL NADU | 0.003 3 20
+    home region:INDIA/WEST BENGAL, region:INDIA/HIMACHAL PRADESH, region:INDIA/TAMIL NADU | 0.003 3 20
     # A narrow gauge hill train: a little blue steam engine and two short coaches on the tiny track beside the road.
     mirrorx
     box 0.4 0.03 0 0.03 0.03 10 8A8A8A
@@ -274,7 +274,7 @@ shape MOUNTAIN_TOY_TRAIN
     tube 0.45 0.25 -3.7 0.55 0.25 -3.7 0.25 8 2A2A2A
 
 shape LADAKHI_HOUSE
-    home INDIA:LADAKH, INDIA:HIMACHAL PRADESH, INDIA:JAMMU AND KASHMIR, NEPAL | 0.006 4 40 | country
+    home region:INDIA/LADAKH, region:INDIA/HIMACHAL PRADESH, region:INDIA/JAMMU AND KASHMIR, country:NEPAL | 0.006 4 40 | country
     # A Ladakhi house: thick whitewashed walls with black-framed windows, a flat roof stacked with firewood and fodder, a prayer flag pole.
     box 0 2.5 0 3.5 2.5 4 F2EEE2
     repeat 3 0 0 2.6
@@ -293,7 +293,7 @@ shape LADAKHI_HOUSE
     box 1.7 6.66 1.93 0.02 0.12 0.15 2A6AC8
 
 shape HILLTOP_GOMPA
-    home INDIA:LADAKH, INDIA:SIKKIM, INDIA:ARUNACHAL PRADESH, INDIA:HIMACHAL PRADESH, NEPAL, BHUTAN | 0.002 18 100
+    home region:INDIA/LADAKH, region:INDIA/SIKKIM, region:INDIA/ARUNACHAL PRADESH, region:INDIA/HIMACHAL PRADESH, country:NEPAL, BHUTAN | 0.002 18 100
     # A monastery on its hill: white buildings stacked up the rock, a red-walled main temple on top with golden roof ornaments.
     blob 0 0 0 8 7 8 9A8A70 0.4
     box 3 3 -2 2.5 1.5 2 F2EEE2
@@ -309,7 +309,7 @@ shape HILLTOP_GOMPA
     cyl 0 9.65 2.2 0.15 0.12 0.6 6 D8A830
 
 shape RIVER_GHAT_STEPS
-    home INDIA:UTTAR PRADESH, INDIA:UTTARAKHAND, INDIA:BIHAR, INDIA:WEST BENGAL, INDIA:MADHYA PRADESH | 0.004 8 50 | town away
+    home region:INDIA/UTTAR PRADESH, region:INDIA/UTTARAKHAND, region:INDIA/BIHAR, region:INDIA/WEST BENGAL, region:INDIA/MADHYA PRADESH | 0.004 8 50 | town away
     # River steps: broad stone stairs down to the water, straw umbrellas over wooden platforms, a temple spire above.
     box 5 0.02 0 2 0.02 10 5A6A5A water
     box 3 0.2 0 0.4 0.2 10 C8B8A0
@@ -330,7 +330,7 @@ shape RIVER_GHAT_STEPS
     box -2.5 9.5 2.3 0.01 0.25 0.3 E8701E
 
 shape KOLKATA_TRAM
-    home INDIA:WEST BENGAL | 0.006 2 15 | town
+    home region:INDIA/WEST BENGAL | 0.006 2 15 | town
     # A Kolkata tram: an old single-deck car in cream and blue, its trolley pole up to the wire, the rails set in the street.
     busbody 0 1.6 0 1.1 1.1 4.9845 E8E0C8
     headlamps 0 0.78 5.016 0.748
@@ -345,7 +345,7 @@ shape KOLKATA_TRAM
     box 0.75 0.02 0 0.04 0.02 8 8A8A8A shiny
 
 shape MUMBAI_DOUBLE_DECKER
-    home INDIA:MAHARASHTRA | 0.006 2 15 | town
+    home region:INDIA/MAHARASHTRA | 0.006 2 15 | town
     # A red double-decker bus: two decks of windows, a cream band between them, the destination board lit at the front.
     vehicle
     busbody 0 2.4 0 1.25 2.0 5 C82A2A
@@ -363,7 +363,7 @@ shape MUMBAI_DOUBLE_DECKER
     tube 1.0 0.5 -3.2 1.26 0.5 -3.2 0.5 10 1E1E1E
 
 shape CHAWL_BLOCK
-    home INDIA:MAHARASHTRA, INDIA:GUJARAT | 0.006 4 30 | town
+    home region:INDIA/MAHARASHTRA, region:INDIA/GUJARAT | 0.006 4 30 | town
     # A chawl: a long old tenement of three storeys, each with a common balcony along its front, laundry hanging from the rails.
     box 0 4.5 0 3 4.5 10 C8B8A0
     repeat 3 0 3 0
@@ -382,7 +382,7 @@ shape CHAWL_BLOCK
     tube 4.55 0 -10 4.55 9 -10 0.06 4 6A5A48
 
 shape ARECA_PALMS
-    home INDIA:KARNATAKA, INDIA:KERALA, INDIA:ASSAM, INDIA:GOA, INDIA:MEGHALAYA, SRI LANKA, BANGLADESH, MYANMAR, INDONESIA, MALAYSIA | 0.008 6 50 | country
+    home region:INDIA/KARNATAKA, region:INDIA/KERALA, region:INDIA/ASSAM, region:INDIA/GOA, region:INDIA/MEGHALAYA, country:SRI LANKA, BANGLADESH, MYANMAR, INDONESIA, MALAYSIA | 0.008 6 50 | country
     # An areca nut garden: very thin straight palm trunks in rows, little crowns of fronds high up, bunches of orange nuts.
     repeat 5 0 0 2.5
     tube 0 0 -5 0 11 -5 0.1 6 9A9A88
@@ -396,7 +396,7 @@ shape ARECA_PALMS
     fronds -2.5 10 -3.75 8 1.8 0.4 4A8A3A
 
 shape ASSAM_TYPE_HOUSE
-    home INDIA:ASSAM, INDIA:MEGHALAYA, INDIA:TRIPURA, INDIA:MANIPUR, INDIA:MIZORAM, INDIA:NAGALAND, INDIA:ARUNACHAL PRADESH, INDIA:SIKKIM | 0.006 4 40 | country
+    home region:INDIA/ASSAM, region:INDIA/MEGHALAYA, region:INDIA/TRIPURA, region:INDIA/MANIPUR, region:INDIA/MIZORAM, region:INDIA/NAGALAND, region:INDIA/ARUNACHAL PRADESH, region:INDIA/SIKKIM | 0.006 4 40 | country
     # An Assam-type house: a timber frame with plastered bamboo walls painted white, a red corrugated tin roof, a low front veranda.
     box 0 0.15 0 3.6 0.15 4.4 8A8478
     box 0 1.7 0 2.8 1.4 4 F2F2EE
@@ -491,7 +491,7 @@ shape CANE_JUICE_CART
     spire 0 2.2 -0.8 1.1 0.35 8 E8C02A
 
 shape MARIGOLD_FIELD
-    home INDIA, NEPAL, BANGLADESH, MEXICO:PUEBLA, MEXICO:MEXICO STATE, MEXICO:MICHOACAN, MEXICO:OAXACA, THAILAND | 0.006 4 50 | country
+    home INDIA, NEPAL, BANGLADESH, region:MEXICO/PUEBLA, region:MEXICO/MEXICO STATE, region:MEXICO/MICHOACAN, region:MEXICO/OAXACA, country:THAILAND | 0.006 4 50 | country
     # A field of marigolds: low rows of bushy plants covered in orange and yellow flowers.
     repeat 7 0 0 1
     box -3 0.3 -3 3.5 0.3 0.3 4A7A2A
@@ -501,7 +501,7 @@ shape MARIGOLD_FIELD
     blob -3 0.62 -2 3.4 0.14 0.35 F2C21E 0.5
 
 shape PADDY_WITH_EGRETS
-    home INDIA:KERALA, INDIA:TAMIL NADU, INDIA:ANDHRA PRADESH, INDIA:WEST BENGAL, INDIA:ODISHA, INDIA:ASSAM, INDIA:KARNATAKA, INDIA:GOA, BANGLADESH, SRI LANKA, NEPAL, THAILAND, VIETNAM, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, MALAYSIA, CHINA:GUANGXI, CHINA:HUNAN, CHINA:JIANGXI, CHINA:ZHEJIANG, CHINA:YUNNAN, CHINA:GUANGDONG, JAPAN, SOUTH KOREA, TAIWAN, SPAIN:VALENCIA, ITALY:PIEDMONT, ITALY:LOMBARDY | 0.008 6 60 | country free
+    home region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/ANDHRA PRADESH, region:INDIA/WEST BENGAL, region:INDIA/ODISHA, region:INDIA/ASSAM, region:INDIA/KARNATAKA, region:INDIA/GOA, country:BANGLADESH, SRI LANKA, NEPAL, THAILAND, VIETNAM, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, MALAYSIA, region:CHINA/GUANGXI, region:CHINA/HUNAN, region:CHINA/JIANGXI, region:CHINA/ZHEJIANG, region:CHINA/YUNNAN, region:CHINA/GUANGDONG, country:JAPAN, SOUTH KOREA, TAIWAN, region:SPAIN/VALENCIA, region:ITALY/PIEDMONT, region:ITALY/LOMBARDY | 0.008 6 60 | country free
     # A flooded rice paddy with the young green rice in rows, a low earth bund around it, white egrets stalking the shallows.
     box 0 0.02 0 5 0.02 6 5A7A6A water
     mirror

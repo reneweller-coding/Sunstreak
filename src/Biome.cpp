@@ -149,6 +149,8 @@ void style( BiomeDef &d, float grip, float curvy, float sharp, float hilly, int 
     d.m_station = station;
 }
 
+thread_local bool g_building = false;   ///< this thread is in makeBiomes()
+
 /**
  * @brief Builds the table of biomes: the compiled ones, then the places of the data files.
  * @return all of them, indexed by BiomeE (and the numbers past it)
@@ -1264,10 +1266,22 @@ std::vector<BiomeDef> makeBiomes()
 const std::vector<BiomeDef> &biomeTable()
 {
     static DataCache<std::vector<BiomeDef>> cache;
-    return cache.get( makeBiomes );
+    return cache.get(
+        []
+        {
+            g_building = true;
+            std::vector<BiomeDef> table = makeBiomes();
+            g_building = false;
+            return table;
+        } );
 }
 
 }   // namespace
+
+bool buildingPlaces()
+{
+    return g_building;
+}
 
 const BiomeDef &biomeDef( BiomeE biome )
 {

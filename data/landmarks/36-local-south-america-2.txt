@@ -1,7 +1,7 @@
 # More local things of South and Central America and the Caribbean.
 
 shape ARAUCARIA_TREE
-    home BRAZIL:PARANA, BRAZIL:SANTA CATARINA, BRAZIL:RIO GRANDE DO SUL, BRAZIL:SAO PAULO, ARGENTINA:MISIONES | 0.006 8 70 | country
+    home region:BRAZIL/PARANA, region:BRAZIL/SANTA CATARINA, region:BRAZIL/RIO GRANDE DO SUL, region:BRAZIL/SAO PAULO, region:ARGENTINA/MISIONES | 0.006 8 70 | country
     # Parana pines: tall bare trunks crowned by a flat candelabra of upturned branches, tufted at the tips.
     tube 0 0 0 0 17 0 0.4 6 6A5040
     ring 8 0 0
@@ -23,7 +23,7 @@ shape ARAUCARIA_TREE
     at 0 0 0
 
 shape IPE_TREES
-    home BRAZIL, PARAGUAY, ARGENTINA:CORRIENTES, ARGENTINA:MISIONES, ARGENTINA:SALTA, ARGENTINA:TUCUMAN, BOLIVIA | 0.006 6 50 | country
+    home BRAZIL, PARAGUAY, region:ARGENTINA/CORRIENTES, region:ARGENTINA/MISIONES, region:ARGENTINA/SALTA, region:ARGENTINA/TUCUMAN, country:BOLIVIA | 0.006 6 50 | country
     # Flowering ipe trees at the end of the dry season: one a ball of golden yellow, one bright pink, bare of leaves.
     tube 0 0 -3 0 3 -3 0.25 6 5A4A40
     tube 0 2.6 -3 1.4 4 -2.6 0.1 4 5A4A40
@@ -34,7 +34,7 @@ shape IPE_TREES
     blob 0 4.1 3 2.1 1.3 2.1 E87AB8 0.4
 
 shape CARNAUBA_PALMS
-    home BRAZIL:CEARA, BRAZIL:PIAUI, BRAZIL:RIO GRANDE DO NORTE, BRAZIL:MARANHAO, BRAZIL:PARAIBA | 0.008 6 60 | country free
+    home region:BRAZIL/CEARA, region:BRAZIL/PIAUI, region:BRAZIL/RIO GRANDE DO NORTE, region:BRAZIL/MARANHAO, region:BRAZIL/PARAIBA | 0.008 6 60 | country free
     # A grove of carnauba palms: slender grey trunks with a rough collar of old leaf bases, round fans of waxy leaves.
     tube 0 0 -4 0.3 9 -4 0.2 6 8A8070
     blob 0.3 8.8 -4 0.35 0.7 0.35 7A6A50
@@ -49,7 +49,7 @@ shape CARNAUBA_PALMS
     fronds 1.6 5.2 4.5 11 1.6 0.3 7A9A60
 
 shape TAIPA_HOUSE
-    home BRAZIL:BAHIA, BRAZIL:PERNAMBUCO, BRAZIL:CEARA, BRAZIL:PIAUI, BRAZIL:PARAIBA, BRAZIL:RIO GRANDE DO NORTE, BRAZIL:ALAGOAS, BRAZIL:SERGIPE, BRAZIL:MARANHAO, BRAZIL:MINAS GERAIS | 0.008 4 40 | country
+    home region:BRAZIL/BAHIA, region:BRAZIL/PERNAMBUCO, region:BRAZIL/CEARA, region:BRAZIL/PIAUI, region:BRAZIL/PARAIBA, region:BRAZIL/RIO GRANDE DO NORTE, region:BRAZIL/ALAGOAS, region:BRAZIL/SERGIPE, region:BRAZIL/MARANHAO, region:BRAZIL/MINAS GERAIS | 0.008 4 40 | country
     # A wattle-and-daub house of the backlands: earth walls, a clay tile roof, blue painted door and shutter, a stick fence.
     box 0 1.3 0 2.5 1.3 3.5 C8A078
     gable 0 2.6 0 2.7 3.8 1.1 0.4 B8603A C8A078
@@ -61,7 +61,7 @@ shape TAIPA_HOUSE
     tube 4.5 0.7 -3.5 4.5 0.7 2.8 0.03 3 7A6A58
 
 shape SERTAO_CISTERN
-    home BRAZIL:BAHIA, BRAZIL:PERNAMBUCO, BRAZIL:CEARA, BRAZIL:PIAUI, BRAZIL:PARAIBA, BRAZIL:RIO GRANDE DO NORTE, BRAZIL:ALAGOAS, BRAZIL:SERGIPE | 0.008 4 30 | country
+    home region:BRAZIL/BAHIA, region:BRAZIL/PERNAMBUCO, region:BRAZIL/CEARA, region:BRAZIL/PIAUI, region:BRAZIL/PARAIBA, region:BRAZIL/RIO GRANDE DO NORTE, region:BRAZIL/ALAGOAS, region:BRAZIL/SERGIPE | 0.008 4 30 | country
     # A white rainwater cistern by a farmhouse of the dry northeast: a round concrete tank with a low dome, a gutter pipe feeding it.
     cyl 0 0 0 1.8 1.8 1.4 12 E8E4DC
     dome 0 1.4 0 1.8 0.4 E8E4DC
@@ -71,7 +71,7 @@ shape SERTAO_CISTERN
     gable -5.5 2.4 0 1.7 2.7 0.8 0.3 B8603A E8D8C0
 
 shape MANDACARU
-    home BRAZIL:BAHIA, BRAZIL:PERNAMBUCO, BRAZIL:CEARA, BRAZIL:PIAUI, BRAZIL:PARAIBA, BRAZIL:RIO GRANDE DO NORTE, BRAZIL:ALAGOAS, BRAZIL:SERGIPE, BRAZIL:MINAS GERAIS | 0.008 6 60 | country free
+    home region:BRAZIL/BAHIA, region:BRAZIL/PERNAMBUCO, region:BRAZIL/CEARA, region:BRAZIL/PIAUI, region:BRAZIL/PARAIBA, region:BRAZIL/RIO GRANDE DO NORTE, region:BRAZIL/ALAGOAS, region:BRAZIL/SERGIPE, region:BRAZIL/MINAS GERAIS | 0.008 6 60 | country free
     # A mandacaru cactus of the caatinga: a tall blue-green column with arms bent upward, low prickly scrub around it.
     cyl 0 0 0 0.35 0.3 6 8 5A8A7A
     tube 0 2 0 1 2.3 0 0.25 6 5A8A7A
@@ -82,7 +82,7 @@ shape MANDACARU
     blob -1.5 0.25 -2 0.7 0.25 0.6 7A7A5A 0.5
 
 shape DUNE_BUGGY
-    home BRAZIL:RIO GRANDE DO NORTE, BRAZIL:CEARA, BRAZIL:MARANHAO, BRAZIL:BAHIA, BRAZIL:PARAIBA | 0.004 4 30 | coast pastel
+    home region:BRAZIL/RIO GRANDE DO NORTE, region:BRAZIL/CEARA, region:BRAZIL/MARANHAO, region:BRAZIL/BAHIA, region:BRAZIL/PARAIBA | 0.004 4 30 | coast pastel
     # A beach buggy for the dunes: an open fibreglass tub on fat tyres, a roll bar over the seats.
     vehicle
     busbody 0 0.75 -0.1 0.8 0.15 1.6 A
@@ -98,7 +98,7 @@ shape DUNE_BUGGY
     tube 0.75 0.45 1.1 1.05 0.45 1.1 0.45 10 1E1E1E
 
 shape ACARAJE_STALL
-    home BRAZIL:BAHIA | 0.006 2 15 | town
+    home region:BRAZIL/BAHIA | 0.006 2 15 | town
     # A street stall of Bahia: a table under a white umbrella, a pot of hot palm oil, the cook in a white dress and headwrap.
     box 0 0.45 0 0.5 0.45 0.9 F2F2EE
     cyl 0 0.9 0.4 0.3 0.25 0.25 10 3A3A3A
@@ -108,7 +108,7 @@ shape ACARAJE_STALL
 person -0.9 0 0 0 stand woman full longdress F2F2EE hat scarf F2F2EE hand -0.45 1.0 0.1
 
 shape SUGAR_CANE_FIELD
-    home BRAZIL:SAO PAULO, BRAZIL:PERNAMBUCO, BRAZIL:ALAGOAS, BRAZIL:GOIAS, BRAZIL:MINAS GERAIS, CUBA, JAMAICA, DOMINICAN REPUBLIC, GUATEMALA, COLOMBIA, MAURITIUS, FIJI, INDIA:UTTAR PRADESH, INDIA:MAHARASHTRA, INDIA:KARNATAKA, INDIA:TAMIL NADU, PAKISTAN, PHILIPPINES, THAILAND, EGYPT, SOUTH AFRICA:KWAZULU-NATAL, ESWATINI, MALAWI | 0.008 6 60 | country
+    home region:BRAZIL/SAO PAULO, region:BRAZIL/PERNAMBUCO, region:BRAZIL/ALAGOAS, region:BRAZIL/GOIAS, region:BRAZIL/MINAS GERAIS, country:CUBA, JAMAICA, DOMINICAN REPUBLIC, GUATEMALA, COLOMBIA, MAURITIUS, FIJI, region:INDIA/UTTAR PRADESH, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, region:INDIA/TAMIL NADU, country:PAKISTAN, PHILIPPINES, THAILAND, EGYPT, region:SOUTH AFRICA/KWAZULU-NATAL, country:ESWATINI, MALAWI | 0.008 6 60 | country
     # Sugar cane taller than a man, row on row of green stalks with ragged leaf tops, a cart of cut cane at the edge.
     repeat 7 0 0 1.2
     box -3 1.6 -3.6 4 1.6 0.25 6A9A3A
@@ -120,7 +120,7 @@ shape SUGAR_CANE_FIELD
     wheel 2.15 0.45 2 0.45 3A3A3A
 
 shape GIANT_WATER_LILIES
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:AMAPA, BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, GUYANA, BOLIVIA, PARAGUAY | 0.006 6 40 | country free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/AMAPA, region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, country:GUYANA, BOLIVIA, PARAGUAY | 0.006 6 40 | country free
     # A backwater with giant water lilies: great round green pads with upturned red rims, one pale flower open.
     box 0 0.02 0 4 0.02 6 3A5A4A water
     cyl 0 0.03 -3 1.2 1.2 0.06 16 4A8A3A
@@ -134,7 +134,7 @@ shape GIANT_WATER_LILIES
     blob 2.2 0.2 2.2 0.25 0.15 0.25 F2E8F0
 
 shape TOUCANS
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, BRAZIL:MINAS GERAIS, PERU:AMAZONAS, COLOMBIA, VENEZUELA, BOLIVIA, PARAGUAY, ARGENTINA:MISIONES, COSTA RICA, PANAMA, BELIZE, GUATEMALA, HONDURAS | 0.004 4 30 | country free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/MINAS GERAIS, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:COSTA RICA, PANAMA, BELIZE, GUATEMALA, HONDURAS | 0.004 4 30 | country free
     # Toucans on a bare branch: black birds with yellow throats and huge orange bills.
     tube -0.5 0 0 -0.5 4 0 0.15 5 6A5040
     tube -0.5 2.8 -1.8 -0.5 2.8 1.8 0.06 4 6A5040
@@ -143,32 +143,32 @@ shape TOUCANS
     animal toucan -0.5 2.86 -1.1 90 perch scale 1.3
 
 shape JAGUAR_ON_BANK
-    home BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, BRAZIL:AMAZONAS, BRAZIL:PARA, BOLIVIA, PARAGUAY, PERU:AMAZONAS, COLOMBIA, VENEZUELA, BELIZE, GUATEMALA | 0.003 8 50 | country free
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BELIZE, GUATEMALA | 0.003 8 50 | country free
     # A jaguar resting on a fallen log at the river bank: golden coat with dark rosettes, its paws stretched out.
     box 3 0.02 0 2 0.02 5 3A5A4A water
     tube -1 0.3 -2.5 -1 0.3 2.5 0.35 8 6A5040
     animal jaguar -1 0.65 0 90 lie scale 1.3
 
 shape GIANT_ANTEATER
-    home BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, BRAZIL:GOIAS, BRAZIL:TOCANTINS, BRAZIL:MINAS GERAIS, BRAZIL:FEDERAL DISTRICT, PARAGUAY, BOLIVIA, ARGENTINA:CHACO, ARGENTINA:FORMOSA | 0.003 6 40 | country free
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/GOIAS, region:BRAZIL/TOCANTINS, region:BRAZIL/MINAS GERAIS, region:BRAZIL/FEDERAL DISTRICT, country:PARAGUAY, BOLIVIA, region:ARGENTINA/CHACO, region:ARGENTINA/FORMOSA | 0.003 6 40 | country free
     # A giant anteater crossing the savanna: a long tube of a snout, a black and white stripe over the shoulder, a great bushy tail.
     animal anteater 0 0 0 90 walk scale 1.3 coat 6A5A4A
 
 shape CAIMANS_ON_BANK
-    home BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, BRAZIL:AMAZONAS, BRAZIL:PARA, BOLIVIA, PARAGUAY, VENEZUELA, COLOMBIA, GUYANA, SURINAME, ARGENTINA:CORRIENTES, KENYA, TANZANIA, ZAMBIA, ZIMBABWE, BOTSWANA, UGANDA, EGYPT:ASWAN, SOUTH SUDAN, MALAWI, MOZAMBIQUE, AUSTRALIA:NORTHERN TERRITORY, AUSTRALIA:QUEENSLAND | 0.006 6 40 | country free away
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, VENEZUELA, COLOMBIA, GUYANA, SURINAME, region:ARGENTINA/CORRIENTES, country:KENYA, TANZANIA, ZAMBIA, ZIMBABWE, BOTSWANA, UGANDA, region:EGYPT/ASWAN, country:SOUTH SUDAN, MALAWI, MOZAMBIQUE, region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/QUEENSLAND | 0.006 6 40 | country free away
     # Caimans basking on a sandbar: three of them side by side with their jaws a little open, the water at their tails.
     box 2.5 0.02 0 2 0.02 4 3A5A4A water
     repeat 3 0.6 0 1.5
     animal caiman -1 0 -2 90 lie scale 0.75 coat 4A4A38
 
 shape VAQUEIRO_RIDER
-    home BRAZIL:BAHIA, BRAZIL:PERNAMBUCO, BRAZIL:CEARA, BRAZIL:PIAUI, BRAZIL:PARAIBA, BRAZIL:RIO GRANDE DO NORTE | 0.002 4 30 | country free
+    home region:BRAZIL/BAHIA, region:BRAZIL/PERNAMBUCO, region:BRAZIL/CEARA, region:BRAZIL/PIAUI, region:BRAZIL/PARAIBA, region:BRAZIL/RIO GRANDE DO NORTE | 0.002 4 30 | country free
     # A cowboy of the backlands on a lean horse, all in brown leather against the thorn scrub, the hat a half moon.
     animal horse 0 0 0 90 stand back 1.68 coat 8A5A3A
 person 0 0 0 90 ride man seat 1.72 top jacket 8A6A40 bottom trousers 8A6A40 hat hat 7A5030 shoe 4A3020 hand 0.08 2.1 0.5 hand -0.08 2.1 0.5
 
 shape RIVER_BALSA
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:AMAPA, BRAZIL:RONDONIA, BRAZIL:TOCANTINS, PERU:AMAZONAS, BOLIVIA, PARAGUAY, ARGENTINA:CORRIENTES | 0.003 30 110 | water free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/AMAPA, region:BRAZIL/RONDONIA, region:BRAZIL/TOCANTINS, region:PERU/AMAZONAS, country:BOLIVIA, PARAGUAY, region:ARGENTINA/CORRIENTES | 0.003 30 110 | water free
     # A river ferry: a flat steel barge carrying two trucks, pushed by a small white tug with a tall wheelhouse.
     box 0 0.2 0 3 0.5 9 6A6A6A
     box 3 0.9 0 0.04 0.2 9 F2C21E
@@ -181,7 +181,7 @@ shape RIVER_BALSA
     box 0 2.4 -9.49 1.0 0.25 0.01 2A3A4A glass
 
 shape FILETEADO_BUS
-    home ARGENTINA:BUENOS AIRES CITY, ARGENTINA:BUENOS AIRES, ARGENTINA:CORDOBA, ARGENTINA:SANTA FE | 0.004 3 20 | town
+    home region:ARGENTINA/BUENOS AIRES CITY, region:ARGENTINA/BUENOS AIRES, region:ARGENTINA/CORDOBA, region:ARGENTINA/SANTA FE | 0.004 3 20 | town
     # A city bus painted the old way: cream above, red below, gold scrolls and coloured pinstripes along its flanks.
     vehicle
     busbody 0 1.5 0 1.25 1.1 5.5 E8E0C8
@@ -202,7 +202,7 @@ shape FILETEADO_BUS
     box 1.252 0.8 0 0.008 0.35 5.35 C82A2A
 
 shape PAMPAS_GENERAL_STORE
-    home ARGENTINA:BUENOS AIRES, ARGENTINA:LA PAMPA, ARGENTINA:CORDOBA, ARGENTINA:SANTA FE, ARGENTINA:ENTRE RIOS, ARGENTINA:SAN LUIS, URUGUAY | 0.004 6 40 | country
+    home region:ARGENTINA/BUENOS AIRES, region:ARGENTINA/LA PAMPA, region:ARGENTINA/CORDOBA, region:ARGENTINA/SANTA FE, region:ARGENTINA/ENTRE RIOS, region:ARGENTINA/SAN LUIS, country:URUGUAY | 0.004 6 40 | country
     # An old country store on the pampas: whitewashed brick with a parapet, a faded sign, iron bars at the window, a hitching rail.
     box 0 2 0 3.5 2 4.5 E8DCC0
     box 0 4.25 0 3.6 0.25 4.6 E8DCC0
@@ -217,7 +217,7 @@ shape PAMPAS_GENERAL_STORE
     box 4.2 0.45 -0.5 0.2 0.04 1 8A6A48
 
 shape OMBU_TREE
-    home ARGENTINA:BUENOS AIRES, ARGENTINA:LA PAMPA, ARGENTINA:ENTRE RIOS, ARGENTINA:SANTA FE, ARGENTINA:CORDOBA, URUGUAY | 0.004 8 70 | country free
+    home region:ARGENTINA/BUENOS AIRES, region:ARGENTINA/LA PAMPA, region:ARGENTINA/ENTRE RIOS, region:ARGENTINA/SANTA FE, region:ARGENTINA/CORDOBA, country:URUGUAY | 0.004 8 70 | country free
     # A lone ombu on the pampa: a huge swollen trunk spreading into roots like a stone bench, a dense dark dome of leaves.
     blob 0 0.3 0 3 0.6 3 7A6A58 0.4
     tbox 0 0 0 2 2 0 2.2 0 1 1 7A6A58
@@ -227,13 +227,13 @@ shape OMBU_TREE
     blob 0 6.5 0 6 3 6 2E5A2A 0.3
 
 shape GAUCHO_RIDER
-    home ARGENTINA:BUENOS AIRES, ARGENTINA:LA PAMPA, ARGENTINA:CORRIENTES, ARGENTINA:ENTRE RIOS, ARGENTINA:SALTA, URUGUAY, BRAZIL:RIO GRANDE DO SUL | 0.002 4 30 | country free
+    home region:ARGENTINA/BUENOS AIRES, region:ARGENTINA/LA PAMPA, region:ARGENTINA/CORRIENTES, region:ARGENTINA/ENTRE RIOS, region:ARGENTINA/SALTA, country:URUGUAY, region:BRAZIL/RIO GRANDE DO SUL | 0.002 4 30 | country free
     # A gaucho on a criollo horse: beret, a red and black poncho over his shoulders, wide trousers and boots, the reins in one hand.
     animal horse 0 0 0 90 stand back 1.72 coat C8C0B0
 person 0 0 0 90 ride man seat 1.74 top poncho B82A22 bottom trousers 3A3A3A sash 1E1E1E hat beret 1E1E1E shoe 4A2A1E hand 0.08 2.1 0.5 hand -0.08 2.1 0.5
 
 shape YERBA_MATE_ROWS
-    home ARGENTINA:MISIONES, ARGENTINA:CORRIENTES, PARAGUAY, BRAZIL:PARANA, BRAZIL:SANTA CATARINA, BRAZIL:RIO GRANDE DO SUL | 0.008 6 60 | country
+    home region:ARGENTINA/MISIONES, region:ARGENTINA/CORRIENTES, country:PARAGUAY, region:BRAZIL/PARANA, region:BRAZIL/SANTA CATARINA, region:BRAZIL/RIO GRANDE DO SUL | 0.008 6 60 | country
     # A yerba mate plantation: rows of round pruned shrubs on the deep red earth of the north-east.
     box -4 0.02 0 6 0.02 8 9A3A1E
     repeat 7 0 0 2.2
@@ -244,7 +244,7 @@ shape YERBA_MATE_ROWS
     blob -6 0.9 -6.6 0.9 0.9 0.9 3A6A2A 0.4
 
 shape MAGELLANIC_PENGUINS
-    home ARGENTINA:CHUBUT, ARGENTINA:SANTA CRUZ, ARGENTINA:TIERRA DEL FUEGO, CHILE:MAGALLANES, CHILE:LOS LAGOS, SOUTH AFRICA:WESTERN CAPE, NAMIBIA | 0.006 4 30 | coast free
+    home region:ARGENTINA/CHUBUT, region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/TIERRA DEL FUEGO, region:CHILE/MAGALLANES, region:CHILE/LOS LAGOS, region:SOUTH AFRICA/WESTERN CAPE, country:NAMIBIA | 0.006 4 30 | coast free
     # Magellanic penguins at their burrows under the scrub: black backs, white fronts with a black band, stubby wings.
     repeat 4 0.7 0 1.1
     animal penguin -1 0 -2 90 stand scale 1.3
@@ -253,7 +253,7 @@ shape MAGELLANIC_PENGUINS
     blob -1.8 0.1 1.8 0.3 0.15 0.3 3A2E26
 
 shape ANDEAN_CONDOR
-    home PERU:CUSCO, PERU:AREQUIPA, PERU:PUNO, BOLIVIA, CHILE, ARGENTINA:MENDOZA, ARGENTINA:NEUQUEN, ARGENTINA:SALTA, ARGENTINA:JUJUY, ECUADOR:COTOPAXI, COLOMBIA:NARINO | 0.003 8 60 | country free
+    home region:PERU/CUSCO, region:PERU/AREQUIPA, region:PERU/PUNO, country:BOLIVIA, CHILE, region:ARGENTINA/MENDOZA, region:ARGENTINA/NEUQUEN, region:ARGENTINA/SALTA, region:ARGENTINA/JUJUY, region:ECUADOR/COTOPAXI, region:COLOMBIA/NARINO | 0.003 8 60 | country free
     # Andean condors: one perched on a crag with its white ruff, another soaring high above the valley on wide wings.
     blob 0 1.5 0 2 1.5 2 7A7068 0.5
     animal condor 0 3 0 90 perch scale 1.3
@@ -261,7 +261,7 @@ shape ANDEAN_CONDOR
     animal condor 2 21.85 5 90 fly scale 2
 
 shape PALO_BORRACHO
-    home ARGENTINA:SALTA, ARGENTINA:TUCUMAN, ARGENTINA:CHACO, ARGENTINA:FORMOSA, ARGENTINA:SANTIAGO DEL ESTERO, ARGENTINA:CORDOBA, ARGENTINA:BUENOS AIRES CITY, PARAGUAY:BOQUERON, PARAGUAY, BOLIVIA | 0.004 6 50 | country free
+    home region:ARGENTINA/SALTA, region:ARGENTINA/TUCUMAN, region:ARGENTINA/CHACO, region:ARGENTINA/FORMOSA, region:ARGENTINA/SANTIAGO DEL ESTERO, region:ARGENTINA/CORDOBA, region:ARGENTINA/BUENOS AIRES CITY, region:PARAGUAY/BOQUERON, country:PARAGUAY, BOLIVIA | 0.004 6 50 | country free
     # A silk floss tree: a bottle-bellied green trunk studded with thorns, its crown a cloud of pink flowers.
     blob 0 2 0 0.9 2 0.9 6A8A5A
     repeat 6 0 0.5 0
@@ -272,7 +272,7 @@ shape PALO_BORRACHO
     blob 0 6.3 0 2.6 1.4 2.6 E88AB8 0.4
 
 shape NITRATE_WORKS_RUIN
-    home CHILE:ANTOFAGASTA | 0.004 10 80 | country
+    home region:CHILE/ANTOFAGASTA | 0.004 10 80 | country
     # An abandoned saltpetre works in the desert: a tall rusty chimney, roofless walls, rusting tanks lying in the sand.
     cyl 0 0 0 0.9 0.6 22 8 6A3A22
     box -6 2 0 0.3 2 8 B8A890
@@ -284,7 +284,7 @@ shape NITRATE_WORKS_RUIN
     box 2 0.2 6 3 0.2 0.3 6A3A22
 
 shape CALETA_BOATS
-    home CHILE, PERU:LIMA, PERU:ICA, ECUADOR, URUGUAY, BARBADOS, GRENADA, SAINT LUCIA, DOMINICA, JAMAICA, HAITI, DOMINICAN REPUBLIC | 0.006 6 40 | coast free
+    home CHILE, region:PERU/LIMA, region:PERU/ICA, country:ECUADOR, URUGUAY, BARBADOS, GRENADA, SAINT LUCIA, DOMINICA, JAMAICA, HAITI, DOMINICAN REPUBLIC | 0.006 6 40 | coast free
     # A fishermen's cove: wooden boats in bright colours pulled up on the sand, nets heaped beside them.
     tbox 0 0 -6 2.2 0.4 0 0.8 -6 2.8 0.9 2A6AC8
     box 0 0.7 -6 2.8 0.06 0.91 F2F2F2
@@ -312,7 +312,7 @@ person 0 0 0.3 90 ride man seat 0.83 top shirt 6A5040 bottom trousers 3A3A4A hel
     wheel 0.62 0.3 -0.5 0.3 2A2A2A
 
 shape QUINOA_FIELD
-    home BOLIVIA, PERU:PUNO, PERU:CUSCO, PERU:AREQUIPA, ECUADOR:COTOPAXI, CHILE:ANTOFAGASTA | 0.008 6 60 | country
+    home BOLIVIA, region:PERU/PUNO, region:PERU/CUSCO, region:PERU/AREQUIPA, region:ECUADOR/COTOPAXI, region:CHILE/ANTOFAGASTA | 0.008 6 60 | country
     # A quinoa field on the high plain: rows of plants whose seed heads glow red, orange, yellow and purple.
     repeat 8 0 0 0.9
     box -3 0.4 -3.6 3.5 0.4 0.15 5A7A3A
@@ -326,7 +326,7 @@ shape QUINOA_FIELD
     blob -3 0.95 1.8 3.4 0.2 0.3 8A2A6A 0.5
 
 shape ALTIPLANO_MARKET_STALL
-    home BOLIVIA, PERU:PUNO, PERU:CUSCO | 0.006 2 15 | town
+    home BOLIVIA, region:PERU/PUNO, region:PERU/CUSCO | 0.006 2 15 | town
     # A market woman's pitch: striped cloths on the ground with heaps of potatoes, a big umbrella, the seller in a bowler hat and wide skirts.
     box 0 0.02 0 1.2 0.02 1.6 C83A6A
     repeat 4 0 0 0.8
@@ -338,13 +338,13 @@ shape ALTIPLANO_MARKET_STALL
 person -1 0 0 0 ground woman full longdress 8A2A6A shawl 2A6A4A hat bowler 3A3A3A
 
 shape VICUNAS
-    home PERU:PUNO, PERU:AREQUIPA, PERU:CUSCO, BOLIVIA, CHILE:ANTOFAGASTA, ARGENTINA:JUJUY, ARGENTINA:SALTA, ARGENTINA:CATAMARCA | 0.006 8 60 | country free
+    home region:PERU/PUNO, region:PERU/AREQUIPA, region:PERU/CUSCO, country:BOLIVIA, region:CHILE/ANTOFAGASTA, region:ARGENTINA/JUJUY, region:ARGENTINA/SALTA, region:ARGENTINA/CATAMARCA | 0.006 8 60 | country free
     # Wild vicunas on the puna: slender and long-necked, golden tan with pale bellies, grazing the tussock grass.
     repeat 3 1.2 0 1.6
     animal vicuna -1 0 -2 90 graze scale 1.2 coat C8925A
 
 shape CHULLPA_TOWERS
-    home PERU:PUNO, BOLIVIA | 0.003 10 70 | country free
+    home region:PERU/PUNO, country:BOLIVIA | 0.003 10 70 | country free
     # Ancient burial towers on a lakeside hill: round stone chullpas that widen toward the top, one of them half fallen.
     cyl 0 0 0 1.3 1.6 6 12 9A8A78
     cyl 0 6 0 1.65 1.65 0.25 12 8A7A68
@@ -355,7 +355,7 @@ shape CHULLPA_TOWERS
     blob 4 0.3 -1 1 0.3 1 8A7A68 0.6
 
 shape REED_ISLAND
-    home PERU:PUNO, BOLIVIA:LA PAZ | 0.003 30 110 | water free
+    home region:PERU/PUNO, region:BOLIVIA/LA PAZ | 0.003 30 110 | water free
     # A floating island of reeds on the high lake: golden reed huts, a little lookout and a reed boat moored at its edge.
     cyl 0 -0.1 0 6 6 0.4 14 C8B060
     box 0 1.2 -2 1.2 1 1.5 C8B060
@@ -368,7 +368,7 @@ shape REED_ISLAND
     blob 6.5 0.9 2.8 0.3 0.6 0.3 C8B060
 
 shape MARINE_IGUANAS
-    home ECUADOR:GALAPAGOS | 0.01 4 30 | coast free
+    home region:ECUADOR/GALAPAGOS | 0.01 4 30 | coast free
     # Marine iguanas piled on black lava by the surf: dark crested lizards warming up, a red crab scuttling past.
     blob 0 0.3 0 3 0.6 3 2A2826 0.5
     repeat 5 0.4 0.05 0.8
@@ -377,14 +377,14 @@ shape MARINE_IGUANAS
     blob 1.8 0.6 -1.5 0.12 0.05 0.1 E8402A
 
 shape BLUE_FOOTED_BOOBIES
-    home ECUADOR:GALAPAGOS, PERU:LIMA, PERU:ICA | 0.006 4 30 | coast free
+    home region:ECUADOR/GALAPAGOS, region:PERU/LIMA, region:PERU/ICA | 0.006 4 30 | coast free
     # Blue-footed boobies on the rocks: brown and white seabirds lifting their bright blue feet in their courtship dance.
     blob 0 0.3 0 2.5 0.5 2.5 7A7068 0.5
     repeat 3 0.4 0 1.2
     animal booby -0.5 0.75 -1.2 0 stand scale 0.75
 
 shape BANANA_PLANTATION
-    home ECUADOR, COLOMBIA, COSTA RICA, PANAMA, HONDURAS, GUATEMALA, NICARAGUA, BELIZE, DOMINICAN REPUBLIC, JAMAICA, PHILIPPINES, INDIA:KERALA, INDIA:TAMIL NADU, INDIA:MAHARASHTRA, UGANDA, RWANDA, TANZANIA, KENYA, BURUNDI, DR CONGO, CAMEROON, IVORY COAST, GHANA | 0.008 6 60 | country
+    home ECUADOR, COLOMBIA, COSTA RICA, PANAMA, HONDURAS, GUATEMALA, NICARAGUA, BELIZE, DOMINICAN REPUBLIC, JAMAICA, PHILIPPINES, region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/MAHARASHTRA, country:UGANDA, RWANDA, TANZANIA, KENYA, BURUNDI, DR CONGO, CAMEROON, IVORY COAST, GHANA | 0.008 6 60 | country
     # A banana plantation: rows of big-leafed plants, each fruit bunch wrapped in a blue plastic bag, a cable line to carry them out.
     repeat 5 0 0 3
     tube 0 0 -6 0 3 -6 0.15 5 6A8A4A
@@ -403,7 +403,7 @@ shape BANANA_PLANTATION
     tube -1.5 0 -7 -1.5 2.3 -7 0.05 4 6A6A6A
 
 shape ZOCALO_PAINTED_HOUSE
-    home COLOMBIA:ANTIOQUIA, COLOMBIA:QUINDIO, COLOMBIA:BOLIVAR | 0.008 3 25 | town pastel
+    home region:COLOMBIA/ANTIOQUIA, region:COLOMBIA/QUINDIO, region:COLOMBIA/BOLIVAR | 0.008 3 25 | town pastel
     # A painted colonial house of the coffee towns: bright walls, carved wooden balcony, and a row of colourful relief panels along the base.
     box 0 3 0 3 3 4 A
     repeat 4 0 0 2
@@ -428,7 +428,7 @@ shape PAINTED_SCHOOL_BUS
     car 0 0 0 0 chickenbus 2A6AC8
 
 shape COFFEE_DRYING_PATIO
-    home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, COLOMBIA, BRAZIL:MINAS GERAIS, ETHIOPIA, KENYA, RWANDA, INDIA:KARNATAKA, INDIA:KERALA, VIETNAM, INDONESIA | 0.006 4 40 | country
+    home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, COLOMBIA, region:BRAZIL/MINAS GERAIS, country:ETHIOPIA, KENYA, RWANDA, region:INDIA/KARNATAKA, region:INDIA/KERALA, country:VIETNAM, INDONESIA | 0.006 4 40 | country
     # A coffee drying patio: red cherries and brown beans spread in raked ridges on the concrete, a tin-roofed shed beside it.
     box 0 0.05 0 4 0.05 6 C8C0B0
     box 0 0.11 -3 3.6 0.01 2.6 8A2A1E
@@ -440,7 +440,7 @@ shape COFFEE_DRYING_PATIO
     tube 1 0 4.5 1 1.6 4.5 0.03 3 8A6A48
 
 shape HOWLER_MONKEYS
-    home BELIZE, GUATEMALA, HONDURAS, NICARAGUA, COSTA RICA, PANAMA, MEXICO:YUCATAN, MEXICO:QUINTANA ROO, MEXICO:CHIAPAS, BRAZIL:AMAZONAS, BRAZIL:PARA, BOLIVIA, PARAGUAY, ARGENTINA:MISIONES, COLOMBIA, VENEZUELA | 0.004 4 30 | country free
+    home BELIZE, GUATEMALA, HONDURAS, NICARAGUA, COSTA RICA, PANAMA, region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/CHIAPAS, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:COLOMBIA, VENEZUELA | 0.004 4 30 | country free
     # Howler monkeys in a big tree by the road: dark shaggy shapes sprawled along the branches, tails curled round them.
     tube 0 0 0 0 6 0 0.4 6 6A5A48
     tube 0 5 0 2.5 6.5 1 0.18 5 6A5A48
@@ -453,7 +453,7 @@ shape HOWLER_MONKEYS
     animal howler 0.4 6.7 -2.2 0 sit scale 0.75 coat 3A2A1E
 
 shape CEIBA_TREE
-    home GUATEMALA, BELIZE, HONDURAS, MEXICO:YUCATAN, MEXICO:QUINTANA ROO, MEXICO:CHIAPAS, MEXICO:TABASCO, MEXICO:CAMPECHE, EL SALVADOR, NICARAGUA, COSTA RICA, PANAMA | 0.003 10 80 | country free
+    home GUATEMALA, BELIZE, HONDURAS, region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/CHIAPAS, region:MEXICO/TABASCO, region:MEXICO/CAMPECHE, country:EL SALVADOR, NICARAGUA, COSTA RICA, PANAMA | 0.003 10 80 | country free
     # A ceiba: a giant straight grey trunk on flaring buttress roots, its branches spread level high above in a flat crown.
     cyl 0 0 0 1.2 0.9 18 8 9A9488
     ring 6 0 0
@@ -465,7 +465,7 @@ shape CEIBA_TREE
     blob 0 19 0 9 2 9 3A6A2A 0.3
 
 shape ZIPLINE_PLATFORM
-    home COSTA RICA, BELIZE, HONDURAS, PANAMA, NICARAGUA, GUATEMALA, MEXICO:QUINTANA ROO | 0.002 6 40 | country
+    home COSTA RICA, BELIZE, HONDURAS, PANAMA, NICARAGUA, GUATEMALA, region:MEXICO/QUINTANA ROO | 0.002 6 40 | country
     # A canopy tour: a wooden platform built round a tall tree, a steel cable running off through the forest, a rider sliding along it.
     tube 0 0 0 0 16 0 0.5 6 6A5040
     blob 0 18 0 4 3 4 3A6A2A 0.3
@@ -544,7 +544,7 @@ shape PALM_TOBACCO_BARN
     fronds 5 13.6 4 10 2.5 0.5 4A8A3A
 
 shape ROYAL_PALMS
-    home CUBA, DOMINICAN REPUBLIC, HAITI, JAMAICA, BAHAMAS, BRAZIL:RIO DE JANEIRO | 0.006 6 60 | country
+    home CUBA, DOMINICAN REPUBLIC, HAITI, JAMAICA, BAHAMAS, region:BRAZIL/RIO DE JANEIRO | 0.006 6 60 | country
     # Royal palms: smooth pale grey trunks bulging a little, a glossy green crownshaft and a crown of arching fronds.
     repeat 3 0 0 5
     tube 0 0 -5 0 13 -5 0.35 8 B8B8B0
@@ -574,7 +574,7 @@ shape JHANDI_FLAGS
     tri 0 6 3 0 5.5 3.8 0 5 3 C82A2A
 
 shape BURITI_PALMS
-    home BRAZIL:GOIAS, BRAZIL:TOCANTINS, BRAZIL:MINAS GERAIS, BRAZIL:BAHIA, BRAZIL:MARANHAO, BRAZIL:MATO GROSSO, BRAZIL:FEDERAL DISTRICT, VENEZUELA, GUYANA | 0.006 8 60 | country
+    home region:BRAZIL/GOIAS, region:BRAZIL/TOCANTINS, region:BRAZIL/MINAS GERAIS, region:BRAZIL/BAHIA, region:BRAZIL/MARANHAO, region:BRAZIL/MATO GROSSO, region:BRAZIL/FEDERAL DISTRICT, country:VENEZUELA, GUYANA | 0.006 8 60 | country
     # A line of buriti palms along a marshy stream in the savanna: tall straight trunks, big round fan crowns, hanging fruit.
     box 0 0.02 0 2 0.02 8 3A5A4A water
     tube -1 0 -6 -1 14 -6 0.3 6 8A7A60
@@ -587,7 +587,7 @@ shape BURITI_PALMS
     fronds -0.5 15 4 14 3.5 0.3 4A7A3A
 
 shape LAMB_ON_THE_CROSS
-    home ARGENTINA:SANTA CRUZ, ARGENTINA:CHUBUT, ARGENTINA:TIERRA DEL FUEGO, ARGENTINA:NEUQUEN, ARGENTINA:RIO NEGRO, CHILE:MAGALLANES, CHILE:AYSEN, URUGUAY | 0.004 4 30 | country
+    home region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/CHUBUT, region:ARGENTINA/TIERRA DEL FUEGO, region:ARGENTINA/NEUQUEN, region:ARGENTINA/RIO NEGRO, region:CHILE/MAGALLANES, region:CHILE/AYSEN, country:URUGUAY | 0.004 4 30 | country
     # A Patagonian roast: lambs spread on iron crosses leaning in around a fire pit, log seats waiting for the guests.
     halo 0 0.1 0 0.8 0.1 10 6A6A68
     blob 0 0.1 0 0.6 0.1 0.6 E8501E glow
@@ -601,19 +601,19 @@ shape LAMB_ON_THE_CROSS
     tube -3 0.25 -2 -2.2 0.25 2 0.25 8 7A6A50
 
 shape ARMADILLO
-    home ARGENTINA, PARAGUAY, URUGUAY, BRAZIL:MATO GROSSO DO SUL, BRAZIL:GOIAS, BRAZIL:RIO GRANDE DO SUL, BOLIVIA, USA:TEXAS, USA:OKLAHOMA, USA:LOUISIANA | 0.004 3 25 | country free
+    home ARGENTINA, PARAGUAY, URUGUAY, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/GOIAS, region:BRAZIL/RIO GRANDE DO SUL, country:BOLIVIA, region:USA/TEXAS, region:USA/OKLAHOMA, region:USA/LOUISIANA | 0.004 3 25 | country free
     # Armadillos trotting along the verge: little armoured backs, pointed snouts, upright ears and thin tails.
     repeat 2 0.6 0 1.2
     animal armadillo 0 0 0 90 walk scale 0.86 coat 9A8A78
 
 shape MARAS
-    home ARGENTINA:CHUBUT, ARGENTINA:SANTA CRUZ, ARGENTINA:RIO NEGRO, ARGENTINA:NEUQUEN, ARGENTINA:LA PAMPA, ARGENTINA:MENDOZA | 0.004 3 30 | country
+    home region:ARGENTINA/CHUBUT, region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/RIO NEGRO, region:ARGENTINA/NEUQUEN, region:ARGENTINA/LA PAMPA, region:ARGENTINA/MENDOZA | 0.004 3 30 | country
     # Patagonian maras: long-legged rodents like small deer, grey-brown with a white rump, sitting up by their burrow.
     repeat 2 0.7 0 1.4
     animal mara 0 0 0 90 sit scale 0.86 coat 9A8A70
 
 shape WHALE_FLUKE
-    home ARGENTINA:CHUBUT, ARGENTINA:SANTA CRUZ, CHILE:LOS LAGOS, CHILE:MAGALLANES, BRAZIL:BAHIA, ECUADOR, COSTA RICA | 0.003 40 120 | water free
+    home region:ARGENTINA/CHUBUT, region:ARGENTINA/SANTA CRUZ, region:CHILE/LOS LAGOS, region:CHILE/MAGALLANES, region:BRAZIL/BAHIA, country:ECUADOR, COSTA RICA | 0.003 40 120 | water free
     # A whale diving: its great tail fluke raised dripping out of the sea, the back of another one surfacing beyond with its blow.
     tube 0 -0.5 0 0 1.5 -0.5 0.35 6 2A2A30
     tri 0 1.4 -0.5 0 2.4 -2.4 0 2.0 -0.5 2A2A30
@@ -624,7 +624,7 @@ shape WHALE_FLUKE
     blob 0 2.5 8 0.3 1.2 0.3 E8F0F4
 
 shape PAMPAS_GRASS
-    home ARGENTINA:BUENOS AIRES, ARGENTINA:ENTRE RIOS, ARGENTINA:CORRIENTES, ARGENTINA:SANTA FE, URUGUAY, BRAZIL:RIO GRANDE DO SUL | 0.008 3 30 | country
+    home region:ARGENTINA/BUENOS AIRES, region:ARGENTINA/ENTRE RIOS, region:ARGENTINA/CORRIENTES, region:ARGENTINA/SANTA FE, country:URUGUAY, region:BRAZIL/RIO GRANDE DO SUL | 0.008 3 30 | country
     # Clumps of pampas grass: great fountains of narrow leaves with tall silvery-white plumes swaying above them.
     repeat 3 0 0 3
     blob 0 0.6 -3 0.9 0.6 0.9 7A8A5A 0.5

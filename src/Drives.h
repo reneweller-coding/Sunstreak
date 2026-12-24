@@ -6,6 +6,8 @@
  */
 #pragma once
 
+#include "Where.h"
+
 #include <raylib.h>
 
 #include <cstdint>
@@ -34,14 +36,15 @@ struct DrivesRule
     bool                     m_group      = false;            ///< comes in small groups (touring motorcycles)
     bool                     m_lorry      = false;            ///< one of the lorries of its places (m_share: weight)
     std::vector<Color>       m_paints;                        ///< paints for its key colour A, one model each
-    std::vector<std::string> m_in;                            ///< only there (empty: everywhere it is at home)
+    Where                    m_in;                            ///< only there
+    bool                     m_hasIn = false;                 ///< an "in" is said (else: everywhere it is at home)
 };
 
 /** @brief A data shape that drives. */
 struct SignatureShape
 {
     int                      m_shape = -1;           ///< index into dataShapes()
-    std::vector<std::string> m_homes;                ///< where it is at home: countries, COUNTRY:REGION, fleet:X, place:ID
+    Where                    m_homes;                ///< where it is at home: all its "home" lines together
     std::vector<DrivesRule>  m_rules;                ///< its "drives" lines
     float                    m_pace = 1.0f;          ///< its speed against an ordinary car
     bool                     m_truck = false;        ///< slow and long
@@ -54,11 +57,8 @@ struct SignatureShape
 /** @brief The part of a place that decides what drives there. */
 struct DrivePlace
 {
-    std::string m_country;       ///< its country (empty: none)
-    std::string m_region;        ///< its region (empty: none)
-    std::string m_key;           ///< its place ID
-    std::string m_fleet;         ///< the name of its country's fleet (countries.txt)
-    bool        m_town = false;  ///< a town or a wide road
+    PlaceIs m_is;            ///< what the "drives" and "home" words ask (a place without a country has no fleet)
+    bool    m_town = false;  ///< a town or a wide road
 };
 
 /** @brief How often one shape drives at a place. */

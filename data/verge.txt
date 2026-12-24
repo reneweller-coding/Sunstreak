@@ -7,8 +7,8 @@
 #
 #   NAME | WHERE | MONTHS | LOOK | SHARE [| OPTION ...]
 #
-# NAME is what a traveller calls it (free text). WHERE is written as in data/life.txt: fleet:NAME, country:NAME,
-# region:COUNTRY/REGION, place:NAME, all, -country:NAME; a line belongs everywhere any of its words fits. MONTHS is all, a
+# NAME is what a traveller calls it (free text). WHERE is written as data/README.txt says; a line belongs everywhere any
+# of its words fits. MONTHS is all, a
 # month (1 is January), a range (5-7; 11-2 goes round the year's end) or a list (3,4,10): the calendar's months, the same
 # in both hemispheres, so a line for the southern hemisphere names its own months. LOOK is a name of the table in
 # src/Verge.cpp: grass_green grass_lush grass_dry grass_brown grass_gold tuft_dry cotton_grass flowers_red flowers_blue
@@ -45,9 +45,9 @@ buttercups | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country
 goldenrod | fleet:NORTH_AMERICA, country:ENGLAND, country:GERMANY, country:POLAND | 8-10 | flowers_yellow | 0.15 | mild
 clover | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN, fleet:NORTH_AMERICA, country:JAPAN, country:SOUTH KOREA, country:CHINA | 6-8 | flowers_pink | 0.10 | mild
 thistles | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:TURKEY, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN | 7-9 | flowers_purple | 0.08 | mild
-alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE D HUEZ | 6-8 | flowers_yellow | 0.15
-alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE D HUEZ | 6-8 | flowers_purple | 0.10
-alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE D HUEZ | 6-8 | flowers_white | 0.10
+alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE_D_HUEZ | 6-8 | flowers_yellow | 0.15
+alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE_D_HUEZ | 6-8 | flowers_purple | 0.10
+alpine flowers | country:AUSTRIA, country:SWITZERLAND, country:LIECHTENSTEIN, country:SLOVENIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, place:CHAMONIX, place:ALPE_D_HUEZ | 6-8 | flowers_white | 0.10
 
 # --- Lupins: Iceland, Scandinavia, New Zealand; bluebonnets in Texas; California poppies
 
@@ -71,8 +71,8 @@ wattle | country:AUSTRALIA | 8-10 | broom | 0.15
 # --- Heather in the late summer, wild lavender and broom of the Mediterranean
 
 heather | country:SCOTLAND, country:IRELAND, country:NORTHERN IRELAND, country:WALES | 8-9 | heather | 0.50
-heather | country:ENGLAND, place:LUNEBURG HEATH, country:NORWAY, country:DENMARK | 8-9 | heather | 0.35
-heather | place:LUNEBURG HEATH | 8-9 | heather | 0.30
+heather | country:ENGLAND, place:LUNEBURG_HEATH, country:NORWAY, country:DENMARK | 8-9 | heather | 0.35
+heather | place:LUNEBURG_HEATH | 8-9 | heather | 0.30
 wild lavender | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:CROATIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:CYPRUS, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:ISRAEL, country:LEBANON, country:SYRIA, country:JORDAN, country:PALESTINE, country:TURKEY, region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | 5-7 | lavender_wild | 0.22
 broom | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:CROATIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:CYPRUS, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:ISRAEL, country:LEBANON, country:SYRIA, country:JORDAN, country:PALESTINE, country:TURKEY, region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | 4-6 | broom | 0.25
 rock rose | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:CROATIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:CYPRUS, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:ISRAEL, country:LEBANON, country:SYRIA, country:JORDAN, country:PALESTINE, country:TURKEY, region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | 4-6 | flowers_pink | 0.10
@@ -91,7 +91,7 @@ steppe tufts | country:KAZAKHSTAN, country:MONGOLIA, country:UZBEKISTAN, country
 steppe tufts | region:CHINA/INNER MONGOLIA, region:CHINA/XINJIANG, region:CHINA/NINGXIA, region:CHINA/GANSU, region:CHINA/QINGHAI, region:CHINA/TIBET | all | tuft_dry | 0.35
 sage | region:USA/MONTANA, region:USA/WYOMING, region:USA/NEVADA, region:USA/UTAH, region:USA/IDAHO, region:USA/COLORADO | all | scrub | 0.25
 pampas grass | country:ARGENTINA, country:URUGUAY | 1-5 | grass_gold | 0.40
-patagonian tufts | place:PATAGONIA, place:PERITO MORENO, place:USHUAIA | all | tuft_dry | 0.40
+patagonian tufts | place:PATAGONIA, place:PERITO_MORENO, place:TIERRA_DEL_FUEGO | all | tuft_dry | 0.40
 
 # --- Ferns and broad leaves in the rain forest, tundra and ferns in the cool and wet
 

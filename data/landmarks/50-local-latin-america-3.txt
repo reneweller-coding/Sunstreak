@@ -44,7 +44,7 @@ shape PINATA_STALL
     blob 0.4 1.8 -1.3 0.12 0.15 0.3 F2C21E
 
 shape MILPA_FIELD
-    home GUATEMALA, HONDURAS, EL SALVADOR, MEXICO:CHIAPAS, MEXICO:OAXACA, MEXICO:YUCATAN, MEXICO:PUEBLA, MEXICO:GUERRERO | 0.008 6 60 | country
+    home GUATEMALA, HONDURAS, EL SALVADOR, region:MEXICO/CHIAPAS, region:MEXICO/OAXACA, region:MEXICO/YUCATAN, region:MEXICO/PUEBLA, region:MEXICO/GUERRERO | 0.008 6 60 | country
     # A milpa: tall maize grown with beans climbing its stalks and squash sprawling underneath, on a slope above the village.
     repeat 8 0 0 1
     box -3 1.2 -3.5 3 1.2 0.1 7A9A3A
@@ -80,7 +80,7 @@ shape RED_GOLD_GREEN_SHACK
     blob -1.5 1.5 1 0.4 0.6 0.4 C8C8C8 glass
 
 shape SALT_FLAT_POLYGONS
-    home BOLIVIA:ORURO, CHILE:ANTOFAGASTA, ARGENTINA:JUJUY | 0.006 10 100 | arid
+    home region:BOLIVIA/ORURO, region:CHILE/ANTOFAGASTA, region:ARGENTINA/JUJUY | 0.006 10 100 | arid
     # The salt flat: a dazzling white plain broken into hexagons by low raised ridges, a heap of salt bricks and a lone four-wheel drive.
     box -6 0.02 0 10 0.02 16 F2F2F2
     repeat 6 -3 0 0
@@ -100,7 +100,7 @@ shape SALT_FLAT_POLYGONS
     box -3 1.55 9.8 0.85 0.3 1.2 2A3A4A glass
 
 shape MULE_TRAIN
-    home COLOMBIA, PERU, BOLIVIA, ECUADOR, MEXICO:CHIAPAS, MEXICO:OAXACA | 0.004 3 30 | country
+    home COLOMBIA, PERU, BOLIVIA, ECUADOR, region:MEXICO/CHIAPAS, region:MEXICO/OAXACA | 0.004 3 30 | country
     # A mule train on the mountain track: a string of mules carrying sacks of coffee, the muleteer in a straw hat walking alongside.
     repeat 4 0 0 1.9
     animal mule 0 0 -3 90 walk back 1.28 coat 6A4A30
@@ -111,7 +111,7 @@ shape MULE_TRAIN
 person 0.9 0 4 90 walk man top shirt F2F2F2 bottom trousers 6A5A48 hat straw E8D8A0 carry stick
 
 shape BUNTING_FLAGS
-    home BRAZIL:PERNAMBUCO, BRAZIL:BAHIA, BRAZIL:PARAIBA, BRAZIL:CEARA, BRAZIL:ALAGOAS, BRAZIL:SERGIPE, BRAZIL:RIO GRANDE DO NORTE, BRAZIL:MARANHAO, PORTUGAL | 0.006 0 10 | town
+    home region:BRAZIL/PERNAMBUCO, region:BRAZIL/BAHIA, region:BRAZIL/PARAIBA, region:BRAZIL/CEARA, region:BRAZIL/ALAGOAS, region:BRAZIL/SERGIPE, region:BRAZIL/RIO GRANDE DO NORTE, region:BRAZIL/MARANHAO, country:PORTUGAL | 0.006 0 10 | town
     # Strings of little paper flags in every colour criss-crossing over the street for the June festivals.
     repeat 4 0 0 3
     tube 3 4 -6 -3 4.5 -3 0.008 3 8A8A8A
@@ -127,7 +127,7 @@ shape BUNTING_FLAGS
     tri 2.4 4.4 -3.15 2.4 4.4 -2.85 2.4 4.05 -3.0 3AA84A
 
 shape BEACH_VOLLEYBALL
-    home BRAZIL:RIO DE JANEIRO, BRAZIL:BAHIA, BRAZIL:CEARA, BRAZIL:SANTA CATARINA, USA:CALIFORNIA, USA:FLORIDA, SPAIN:CATALONIA, AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:QUEENSLAND, ITALY:EMILIA-ROMAGNA, CROATIA | 0.004 4 30 | coast
+    home region:BRAZIL/RIO DE JANEIRO, region:BRAZIL/BAHIA, region:BRAZIL/CEARA, region:BRAZIL/SANTA CATARINA, region:USA/CALIFORNIA, region:USA/FLORIDA, region:SPAIN/CATALONIA, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/QUEENSLAND, region:ITALY/EMILIA-ROMAGNA, country:CROATIA | 0.004 4 30 | coast
     # A beach volleyball court: a net strung between two poles on the sand, the lines marked with tape, players leaping at the net.
     box 0 0.02 0 4 0.02 8 E8D8A8
     tube 0 0 -4.5 0 2.5 -4.5 0.05 4 E8E8E8
@@ -138,7 +138,7 @@ person -1.5 0.8 1 90 armup woman skin C8986A top sleeveless 2A8AC8 bottom shorts
     blob 0.3 2.9 0 0.11 0.11 0.11 F2E040
 
 shape WIND_BENT_TREES
-    home ARGENTINA:TIERRA DEL FUEGO, ARGENTINA:SANTA CRUZ, CHILE:MAGALLANES, NEW ZEALAND:SOUTHLAND, NEW ZEALAND:OTAGO, IRELAND, SCOTLAND, ICELAND | 0.006 6 60 | country free
+    home region:ARGENTINA/TIERRA DEL FUEGO, region:ARGENTINA/SANTA CRUZ, region:CHILE/MAGALLANES, region:NEW ZEALAND/SOUTHLAND, region:NEW ZEALAND/OTAGO, country:IRELAND, SCOTLAND, ICELAND | 0.006 6 60 | country free
     # Flag trees on the windswept plain: lone trees grown almost flat, all their branches streaming away on one side of the trunk.
     tube 0 0 0 0.3 1.5 0 0.25 5 6A5A48
     tube 0.3 1.5 0 -3 2.2 0 0.15 4 6A5A48
@@ -148,7 +148,7 @@ shape WIND_BENT_TREES
     blob 1.4 1.8 5 1.6 0.5 1 4A6A3A 0.5
 
 shape HORNERO_NESTS
-    home ARGENTINA, URUGUAY, PARAGUAY, BRAZIL:RIO GRANDE DO SUL, BOLIVIA | 0.006 0 6 | country
+    home ARGENTINA, URUGUAY, PARAGUAY, region:BRAZIL/RIO GRANDE DO SUL, country:BOLIVIA | 0.006 0 6 | country
     # Ovenbird nests on the fence posts: round domed nests of baked mud like little clay ovens, one on top of every few posts.
     repeat 8 0 0 2.5
     tube 0 0 -10 0 1.3 -10 0.07 4 8A7A60
@@ -160,7 +160,7 @@ shape HORNERO_NESTS
     blob 0.12 1.42 -10 0.02 0.06 0.05 2A2018
 
 shape FLOATING_FUEL_STATION
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, PERU:AMAZONAS, COLOMBIA | 0.003 30 110 | water
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:PERU/AMAZONAS, country:COLOMBIA | 0.003 30 110 | water
     # A floating fuel station on the river: a barge with a little roofed office and pumps, painted in the company's colours, a canoe tied alongside.
     box 0 0.3 0 3 0.4845 6 6A6A6A
     box 0 1.6 -1 2 0.8 2.5 F2F2F2
@@ -170,7 +170,7 @@ shape FLOATING_FUEL_STATION
     hull 4.2 -0.2 0 0.3 3 4.2 0.3 0 0.5 3.4 8A5A3A
 
 shape CACAO_DRYING
-    home ECUADOR, GHANA, IVORY COAST, BRAZIL:BAHIA, DOMINICAN REPUBLIC, CAMEROON, NIGERIA, PERU:AMAZONAS, VENEZUELA, INDONESIA, SAO TOME AND PRINCIPE, EQUATORIAL GUINEA, TOGO, GRENADA | 0.006 2 20 | country
+    home ECUADOR, GHANA, IVORY COAST, region:BRAZIL/BAHIA, country:DOMINICAN REPUBLIC, CAMEROON, NIGERIA, region:PERU/AMAZONAS, country:VENEZUELA, INDONESIA, SAO TOME AND PRINCIPE, EQUATORIAL GUINEA, TOGO, GRENADA | 0.006 2 20 | country
     # Cacao beans drying in the sun on raised bamboo racks, the farmer raking them over, ripe yellow pods on the trees behind.
     repeat 3 0 0 2.5
     box 0 0.8 -2.5 0.8 0.04 1 C8B070
@@ -186,7 +186,7 @@ shape CACAO_DRYING
     blob -3.15 2.3 -2.1 0.12 0.2 0.12 C8701E
 
 shape LIMA_BALCONIES
-    home PERU:LIMA | 0.008 2 20 | town
+    home region:PERU/LIMA | 0.008 2 20 | town
     # Colonial balconies of old Lima: long enclosed wooden balconies with carved lattice panels running along the yellow facades.
     box 0 4 0 3 4 8 E8C870
     box 3.7 4.8 -3 0.7 0.9 3.4 6A3A22

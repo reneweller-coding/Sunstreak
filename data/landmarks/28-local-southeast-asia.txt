@@ -85,7 +85,7 @@ shape BASKET_BOAT
     tube -0.8 0.3 0 0.8 0.5 0.2 0.04 3 8A6A48
 
 shape HOI_AN_HOUSE
-    home VIETNAM:QUANG NAM, VIETNAM | 0.006 4 30 | town
+    home region:VIETNAM/QUANG NAM, country:VIETNAM | 0.006 4 30 | town
     # An old house of Hoi An: ochre yellow walls, a wooden front, a mossy tiled roof and silk lanterns hung along the eaves.
     box 0 2.2 0 3.5 2.2 3 E8C048
     box 3.52 1.4 0 0.03 1.3 2.6 6A3A1A
@@ -97,7 +97,7 @@ shape HOI_AN_HOUSE
     tube 4.4 3.6 -3 4.4 3.6 3 0.01 3 2A2A2A
 
 shape HMONG_HOUSE
-    home VIETNAM:LAO CAI, VIETNAM:HA GIANG, LAOS | 0.006 6 60 | country
+    home region:VIETNAM/LAO CAI, region:VIETNAM/HA GIANG, country:LAOS | 0.006 6 60 | country
     # A Hmong house of the mountains: plank walls on a stone foot, a roof of grey shingles, maize hung up to dry.
     box 0 0.3 0 3.6 0.3 4.6 8A8478
     box 0 1.6 0 3.5 1.0 4.5 7A6A58
@@ -139,7 +139,7 @@ shape KHMER_STILT_HOUSE
     tube 2.5 1.2 -2 2.5 1.0 0.8 0.15 6 C83A2A
 
 shape SUGAR_PALM
-    home CAMBODIA, THAILAND, INDIA:TAMIL NADU, INDIA:ANDHRA PRADESH, SRI LANKA | 0.006 8 70 | country
+    home CAMBODIA, THAILAND, region:INDIA/TAMIL NADU, region:INDIA/ANDHRA PRADESH, country:SRI LANKA | 0.006 8 70 | country
     # Sugar palms over the rice fields: tall straight trunks, round heads of fan leaves, a bamboo ladder lashed to one.
     tube 0 0 0 0 11 0 0.25 6 6A5A48
     blob 0 11.6 0 1.8 1.4 1.8 4A7A3A 0.3
@@ -169,7 +169,7 @@ shape GOLDEN_ZEDI
     spire 2.6 1.4 2.6 0.3 1.2 6 D8B030
 
 shape INLE_STILT_HOUSE
-    home MYANMAR:SHAN | 0.008 6 60 | away
+    home region:MYANMAR/SHAN | 0.008 6 60 | away
     # A house on the lake: woven bamboo on teak stilts above the water, a canoe tied below, floating gardens beside it.
     box 0 0.02 0 6 0.02 6 4A6A6A water
     mirror
@@ -193,7 +193,7 @@ shape BULLOCK_CART_MYANMAR
     animal zebu 0.45 0 3.4 90 walk scale 0.85 coat E8E2D8
 
 shape MALAY_KAMPUNG_HOUSE
-    home MALAYSIA, BRUNEI, INDONESIA:NORTH SUMATRA | 0.008 6 60 | pastel
+    home MALAYSIA, BRUNEI, region:INDONESIA/NORTH SUMATRA | 0.008 6 60 | pastel
     # A kampung house: painted timber raised on posts, a steep roof with carved gable boards, louvred windows, steps to the veranda.
     mirror
     mirrorx
@@ -206,7 +206,7 @@ shape MALAY_KAMPUNG_HOUSE
     tri 0 3.4 3.25 0 5.8 3.25 0 3.4 3.25 F2F2F2
 
 shape BORNEO_LONGHOUSE
-    home MALAYSIA:SABAH, INDONESIA:EAST KALIMANTAN, BRUNEI | 0.004 10 80 | country
+    home region:MALAYSIA/SABAH, region:INDONESIA/EAST KALIMANTAN, country:BRUNEI | 0.004 10 80 | country
     # A Dayak longhouse: one long building on stilts for a whole village, a covered gallery along its front, many doors.
     repeat 8 0 0 4
     mirrorx
@@ -219,7 +219,7 @@ shape BORNEO_LONGHOUSE
     tbox 4 0 0 0.3 0.8 4 2 0 0.3 0.1 6A5A48
 
 shape SHOPHOUSE_ROW
-    home MALAYSIA, SINGAPORE, INDONESIA:JAKARTA, BRUNEI, THAILAND:BANGKOK | 0.008 3 30 | town pastel
+    home MALAYSIA, SINGAPORE, region:INDONESIA/JAKARTA, country:BRUNEI, region:THAILAND/BANGKOK | 0.008 3 30 | town pastel
     # A row of shophouses: two storeys of painted plaster, shuttered windows above, the covered five-foot way below.
     box 0 3.5 0 4 3.5 6 A
     box 4.6 3 0 0.6 0.15 6 E8E2D8
@@ -233,7 +233,7 @@ shape SHOPHOUSE_ROW
     box 4.04 2.8 0 0.02 0.25 5 C83A2A
 
 shape ORANGUTAN
-    home MALAYSIA:SABAH, INDONESIA:EAST KALIMANTAN, INDONESIA:NORTH SUMATRA | 0.004 6 40 | country free
+    home region:MALAYSIA/SABAH, region:INDONESIA/EAST KALIMANTAN, region:INDONESIA/NORTH SUMATRA | 0.004 6 40 | country free
     # An orangutan in a tree: shaggy orange-red hair, long arms hanging from a branch.
     tube 0 0 0 0 7 0 0.3 6 5A4A3A
     tube 0 5 0 2 6 0 0.12 4 5A4A3A
@@ -241,7 +241,7 @@ shape ORANGUTAN
     animal orangutan 1.6 4.3 0 90 sit scale 1.3 coat C8602A
 
 shape RAFFLESIA
-    home MALAYSIA:SABAH, INDONESIA:NORTH SUMATRA | 0.003 3 20 | country free
+    home region:MALAYSIA/SABAH, region:INDONESIA/NORTH SUMATRA | 0.003 3 20 | country free
     # A rafflesia: the biggest flower of all, five red warty petals around a deep cup, on the forest floor.
     ring 5 0.5
     blob 0 0.1 0 0.45 0.08 0.35 B83A2A 0.3
@@ -262,7 +262,7 @@ shape HDB_BLOCK
     box 0 30.2 0 4.02 0.2 14.02 D8D2C4
 
 shape TONGKONAN
-    home INDONESIA:SOUTH SULAWESI | 0.01 6 70
+    home region:INDONESIA/SOUTH SULAWESI | 0.01 6 70
     # A tongkonan of the Toraja: a house on stilts under a huge saddle roof curving up at both ends like a boat, carved and painted.
     mirror
     mirrorx
@@ -278,7 +278,7 @@ shape TONGKONAN
     blob 1.83 2.0 0 0.03 0.4 0.25 F2EEE2
 
 shape BATAK_HOUSE
-    home INDONESIA:NORTH SUMATRA | 0.008 6 60 | country
+    home region:INDONESIA/NORTH SUMATRA | 0.008 6 60 | country
     # A Batak house: a carved wooden body on piles, a towering saddle roof of palm fibre with pointed gables front and back.
     mirror
     mirrorx
@@ -291,7 +291,7 @@ shape BATAK_HOUSE
     tri 2.4 3.2 0 2.4 7.5 -4.5 2.4 7.5 4.5 2A2A28
 
 shape BALINESE_SHRINE
-    home INDONESIA:BALI | 0.01 3 25
+    home region:INDONESIA/BALI | 0.01 3 25
     # A Balinese house shrine: carved stone and red brick under a thatched roof, a chequered cloth and an umbrella, offerings at its foot.
     box 0 0.5 0 0.6 0.5 0.6 C8A880
     box 0 1.3 0 0.45 0.3 0.45 B8603A
@@ -304,7 +304,7 @@ shape BALINESE_SHRINE
     box 0.7 0.05 -0.3 0.1 0.03 0.1 E8C060
 
 shape PENJOR_POLES
-    home INDONESIA:BALI | 0.01 2 15
+    home region:INDONESIA/BALI | 0.01 2 15
     # Penjor: tall bamboo poles curving over the road, hung with woven palm-leaf decorations, one at every gate.
     repeat 4 0 0 3
     tube 0 0 -4.5 0 4 -4.5 0.07 4 C8A860
@@ -318,7 +318,7 @@ shape PENJOR_POLES
     blob 0.2 2.5 -4.5 0.15 0.4 0.15 F2C21E
 
 shape JOGLO_PAVILION
-    home INDONESIA:CENTRAL JAVA, INDONESIA:YOGYAKARTA, INDONESIA:EAST JAVA | 0.005 8 60
+    home region:INDONESIA/CENTRAL JAVA, region:INDONESIA/YOGYAKARTA, region:INDONESIA/EAST JAVA | 0.005 8 60
     # A joglo: an open Javanese pavilion of teak, its roof stepping up steeply in the middle on four great pillars.
     box 0 0.3 0 4 0.3 4 C8A880
     mirror
@@ -331,7 +331,7 @@ shape JOGLO_PAVILION
     hip 0 4 0 1.8 1.8 2.4 0.3 8A3A2A
 
 shape BECAK
-    home INDONESIA:YOGYAKARTA, INDONESIA:CENTRAL JAVA, INDONESIA:JAKARTA, INDONESIA:EAST JAVA | 0.006 3 20 | town
+    home region:INDONESIA/YOGYAKARTA, region:INDONESIA/CENTRAL JAVA, region:INDONESIA/JAKARTA, region:INDONESIA/EAST JAVA | 0.006 3 20 | town
     # A becak: a cycle rickshaw with the passenger seat in front under a folding hood, the rider pedalling behind.
     box 0 0.7 0.6 0.5 0.15 0.35 C83A2A
     box 0 1.0 0.35 0.5 0.3 0.05 C83A2A
@@ -344,7 +344,7 @@ person 0 0 -0.9 90 ride man seat 0.85 top shirt E8E0D0 bottom shorts 4A4A4A hat 
     wheel 0 0.3 -1.0 0.3 2A2A2A
 
 shape SASAK_RICE_BARN
-    home INDONESIA:WEST NUSA TENGGARA | 0.008 6 50 | country
+    home region:INDONESIA/WEST NUSA TENGGARA | 0.008 6 50 | country
     # A Sasak lumbung: a rice barn on four posts with wooden discs, its high hood-shaped thatch reaching almost to the ground.
     mirror
     mirrorx
@@ -369,7 +369,7 @@ shape PHINISI_SCHOONER
     quad 0 2 -2.8 0 11 -2.8 0 10 1 0 2 1 F2EEE2
 
 shape HONAI_HUT
-    home INDONESIA:HIGHLAND PAPUA, INDONESIA:WEST PAPUA, PAPUA NEW GUINEA | 0.008 6 60 | country free
+    home region:INDONESIA/HIGHLAND PAPUA, region:INDONESIA/WEST PAPUA, country:PAPUA NEW GUINEA | 0.008 6 60 | country free
     # A honai: the round hut of the Dani in the Baliem valley, wooden walls under a domed roof of thatch.
     cyl 0 0 0 2.4 2.4 1.5 12 6A5A48
     dome 0 1.5 0 2.6 2.2 8A7A50
@@ -378,7 +378,7 @@ shape HONAI_HUT
     dome 4 1.4 2 2.2 1.9 8A7A50
 
 shape KOMODO_DRAGON
-    home INDONESIA:EAST NUSA TENGGARA | 0.008 6 50 | country free
+    home region:INDONESIA/EAST NUSA TENGGARA | 0.008 6 50 | country free
     # A Komodo dragon: a huge grey-brown lizard, its forked tongue out, sprawled on the dry ground.
     animal monitor 0 0 0 -90 stand scale 1.3 coat 6A6250
 
@@ -409,7 +409,7 @@ shape NIPA_HUT
     tube 2.8 0 0 2 1.4 0 0.04 3 8A7A48
 
 shape IFUGAO_HOUSE
-    home PHILIPPINES:IFUGAO | 0.01 6 60 | country
+    home region:PHILIPPINES/IFUGAO | 0.01 6 60 | country
     # An Ifugao house: a single room raised on four posts with round rat guards, under a tall pyramid of thatch.
     mirror
     mirrorx
@@ -481,7 +481,7 @@ shape TIMOR_SACRED_HOUSE
     box 1.62 2.3 0 0.02 0.5 0.4 C8A040
 
 shape WATER_VILLAGE
-    home BRUNEI, MALAYSIA:SABAH, CAMBODIA | 0.008 10 70 | pastel away
+    home BRUNEI, region:MALAYSIA/SABAH, country:CAMBODIA | 0.008 10 70 | pastel away
     # A water village: houses on stilts over the river, joined by plank walkways, boats tied below.
     box 0 0.02 0 7 0.02 10 4A6A6A water
     repeat 3 0 0 6

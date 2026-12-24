@@ -95,6 +95,13 @@ constexpr double PoliceAt = 2500.0;   ///< a stage's patrol car waits somewhere 
 const RoadCustoms &roadCustoms( const char *country );
 
 /**
+ * @brief The customs at a place: its country's, and what lines for its region or for itself say otherwise.
+ * @param[in] place  the place
+ * @return them
+ */
+RoadCustoms roadCustoms( const BiomeDef &place );
+
+/**
  * @brief Where a puddle gathers on the road when it rains (about one segment in sixty, away from tunnels, bridges,
  *        forks, jumps, roadworks and the road's own puddles).
  * @param[in]  track  the road

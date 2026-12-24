@@ -3,7 +3,7 @@
 #
 #   trade | TRADE | GOODS,GOODS        a trade and the sets of goods that may stand before its door
 #   word | LANG | TRADE:Word; ...      the words for it in a language (several lines and several words may name a trade)
-#   look | WHERE | KEY=VALUE ...       how shops look; WHERE as in data/life.txt, the most particular line counts
+#   look | WHERE | KEY=VALUE ...       how shops look; WHERE as data/README.txt says, the most particular line counts
 #   speak | WHERE | lang=...           the language of the signs apart from the look (below the words)
 #
 # Keys of a look: lang=xx (the language of the signs; xx,yy one or the other shop by shop; xx+yy both on one sign),
@@ -381,7 +381,7 @@ speak | country:MONGOLIA | lang=mn
 speak | country:AUSTRIA, place:VIENNA | lang=deat
 speak | country:SWITZERLAND | lang=dech,dech,fr
 speak | place:LAVAUX | lang=fr
-speak | place:QUEBEC CITY, place:MONTREAL | lang=frqc
+speak | place:QUEBEC_CITY, place:MONTREAL | lang=frqc
 speak | country:SPAIN, place:VALENCIA | lang=eses
 speak | country:EQUATORIAL GUINEA | lang=eses
 speak | region:SPAIN/CATALONIA, region:SPAIN/BALEARIC ISLANDS, country:ANDORRA | lang=ca
@@ -389,10 +389,10 @@ speak | region:SPAIN/GALICIA | lang=gl
 speak | region:SPAIN/BASQUE COUNTRY | lang=eu,eu+eses
 speak | country:WALES | lang=cy+uken
 speak | place:CONNEMARA | lang=ga+uken
-speak | country:MALTA, place:VALLETTA | lang=mt+en
+speak | country:MALTA, place:MALTA | lang=mt+en
 speak | country:MEXICO | lang=mx
 speak | country:ARGENTINA, country:URUGUAY, country:PARAGUAY, country:CHILE | lang=esar
-speak | country:BRAZIL, place:BRASILIA, place:CURITIBA | lang=ptbr
+speak | country:BRAZIL, place:BRASILIA, place:VILA_VELHA | lang=ptbr
 speak | country:SURINAME | lang=nl
 speak | country:FRENCH POLYNESIA | lang=fr
 speak | country:FIJI, country:KIRIBATI, country:MARSHALL ISLANDS, country:MICRONESIA, country:NAURU, country:PALAU, country:PAPUA NEW GUINEA, country:SAMOA, country:SOLOMON ISLANDS, country:TONGA, country:TUVALU, country:VANUATU | lang=en
@@ -409,9 +409,9 @@ speak | region:INDIA/PUNJAB | lang=pa+en
 speak | region:INDIA/GUJARAT | lang=gu+en
 speak | region:INDIA/MAHARASHTRA | lang=mr+en
 speak | region:INDIA/ANDHRA PRADESH | lang=te+en
-speak | place:HYDERABAD | lang=te+en,te+en,ur+en
+speak | place:TELANGANA | lang=te+en,te+en,ur+en
 speak | region:INDIA/KARNATAKA | lang=kn+en
-speak | place:KERALA BACKWATERS | lang=ml+en
+speak | place:KERALA | lang=ml+en
 speak | region:INDIA/ODISHA | lang=or+en
 speak | region:INDIA/WEST BENGAL | lang=bn+en
 speak | region:INDIA/SIKKIM | lang=ne+en
@@ -451,7 +451,7 @@ look | place:ISTANBUL | lang=tr signs=PAINTED*2,LIGHTBOX,GILT colours=C02820/F8F
 look | fleet:BRITISH | lang=uken signs=PAINTED*2,GILT*2 colours=14241E/D8B45A,501820/E4C470,16243C/E8D8A0,E8E2CC/1E2A40,2A4A6A/F2EEE0,1C1C1E/D8B45A awning=0.3 shade=STRIPE*2,PLAIN door=WOOD*2,GLASS goods=0.4 extra=MENU,PLANTS blade=0.2 cross=0.7
 look | fleet:OCEANIA | lang=aus signs=PAINTED*2,LIGHTBOX,BANNER colours=2A5C9A/F4F0E4,B83028/F4F0E4,2E7048/F4E8B0,F4F0E4/B03020 awning=0.65 shade=TIN*2,STRIPE,PLAIN door=GLASS,WOOD shutter=0.05 goods=0.45 extra=CAFE,MENU
 look | fleet:NORTH_AMERICA | lang=usen signs=PAINTED,LIGHTBOX,NEON,WALL colours=C8282A/F8F4E8,1E4E9C/F8F4E8,F4F0E0/B02020,206848/F6E8B0,2A2A30/F0C040 awning=0.35 shade=STRIPE,PLAIN door=GLASS*3,WOOD shutter=0.03 goods=0.35 extra=PLANTS,NEWS
-look | place:QUEBEC CITY | lang=fr signs=PAINTED,GILT colours=24543C/EDE4C8,781E28/EFE6D0,1C2C5A/EDE4C8 awning=0.45 shade=STRIPE,PLAIN door=WOOD,GLASS goods=0.45
+look | place:QUEBEC_CITY | lang=fr signs=PAINTED,GILT colours=24543C/EDE4C8,781E28/EFE6D0,1C2C5A/EDE4C8 awning=0.45 shade=STRIPE,PLAIN door=WOOD,GLASS goods=0.45
 look | fleet:ISLANDS | lang=carib signs=WALL*2,PAINTED colours=E8507A/FFF8E8,30A8C0/FFF8E8,F0C030/8A2010,48A048/FFF4C0,F06820/FFF8E8 awning=0.5 shade=TIN*2,PLAIN door=WOOD,GATE shutter=0.15 goods=0.6 extra=DRINKS,FRUIT
 
 # Latin America
@@ -471,9 +471,9 @@ look | country:IRAN | lang=fa signs=PAINTED,LIGHTBOX,ENAMEL colours=1E6A8C/F6F2E
 
 # South Asia
 look | fleet:SOUTH_ASIA | lang=hi+en signs=WALL*2,PAINTED*2,BANNER colours=F07818/FFF8E0,E01C58/FFF8E8,1C98C0/FFF8E0,F8D028/A01418,38A848/FFF8D0,8838B8/FFF0D0,F4F0E0/1C3C9C awning=0.65 shade=TIN*2,PLAIN door=GATE*3,WOOD shutter=0.3 goods=0.8 extra=SACKS,FRUIT,HOUSEHOLD,FABRIC
-look | place:MADURAI, place:PUDUCHERRY | lang=ta+en signs=WALL,PAINTED,BANNER colours=F07818/FFF8E0,E01C58/FFF8E8,1C98C0/FFF8E0,F8D028/A01418 awning=0.65 shade=TIN,PLAIN door=GATE,WOOD shutter=0.3 goods=0.8 extra=SACKS,FRUIT,FLOWERS
-look | place:AGARTALA | lang=bn+en signs=WALL,PAINTED,BANNER colours=F8D028/A01418,38A848/FFF8D0,1C98C0/FFF8E0,F4F0E0/A02018 awning=0.65 shade=TIN,PLAIN door=GATE,WOOD shutter=0.3 goods=0.8 extra=SACKS,STOOLS,FRUIT
-look | place:KERALA BACKWATERS, place:GOA, place:ANDAMAN ISLANDS, place:MEGHALAYA, place:MIZO HILLS, place:NAGA HILLS | lang=en signs=WALL,PAINTED,BANNER colours=1C98C0/FFF8E0,F4F0E0/A02018,38A848/FFF8D0,F8D028/A01418 awning=0.65 shade=TIN,PLAIN door=GATE,WOOD shutter=0.3 goods=0.75 extra=SACKS,FRUIT
+look | place:TAMIL_NADU, place:PUDUCHERRY | lang=ta+en signs=WALL,PAINTED,BANNER colours=F07818/FFF8E0,E01C58/FFF8E8,1C98C0/FFF8E0,F8D028/A01418 awning=0.65 shade=TIN,PLAIN door=GATE,WOOD shutter=0.3 goods=0.8 extra=SACKS,FRUIT,FLOWERS
+look | place:TRIPURA | lang=bn+en signs=WALL,PAINTED,BANNER colours=F8D028/A01418,38A848/FFF8D0,1C98C0/FFF8E0,F4F0E0/A02018 awning=0.65 shade=TIN,PLAIN door=GATE,WOOD shutter=0.3 goods=0.8 extra=SACKS,STOOLS,FRUIT
+look | place:KERALA, place:GOA, place:ANDAMAN, place:MEGHALAYA, place:MIZORAM, place:NAGALAND | lang=en signs=WALL,PAINTED,BANNER colours=1C98C0/FFF8E0,F4F0E0/A02018,38A848/FFF8D0,F8D028/A01418 awning=0.65 shade=TIN,PLAIN door=GATE,WOOD shutter=0.3 goods=0.75 extra=SACKS,FRUIT
 look | place:DARJEELING | lang=ne+en signs=WALL,PAINTED colours=C02428/FFF8E0,1C58A0/FFF8E0,2A7A48/FFF4C0 awning=0.6 shade=TIN door=WOOD,GATE shutter=0.2 goods=0.75 extra=SCARVES,SACKS
 look | country:BANGLADESH | lang=bn signs=WALL,PAINTED,BANNER colours=F8D028/A01418,38A848/FFF8D0,1C98C0/FFF8E0,E01C58/FFF8E8 awning=0.65 shade=TIN door=GATE,WOOD shutter=0.3 goods=0.8 extra=SACKS,FRUIT,HOUSEHOLD
 look | country:PAKISTAN, country:AFGHANISTAN | lang=ur+en signs=WALL,PAINTED,BANNER colours=1C8050/FFF8E0,F8D028/8A1418,1C78B0/FFF8E0,F4F0E0/14603E awning=0.6 shade=TIN,PLAIN door=GATE,WOOD shutter=0.3 goods=0.8 extra=SACKS,FRUIT,CARPETS,POTTERY
@@ -499,7 +499,7 @@ look | fleet:EAST_ASIA | lang=zhs signs=LIGHTBOX*3,NEON,PAINTED colours=C81C20/F
 look | country:CHINA | lang=zhs signs=LIGHTBOX*4,PAINTED,NEON colours=C81C20/F8E890,C81C20/FFF8E8,F4F2EA/C01018,1C3C9C/F8F6EC,2A1C18/F0C850 awning=0.25 door=GLASS*2,GATE shutter=0.15 goods=0.55 extra=STOOLS,HOUSEHOLD,FRUIT tall=0.35
 look | place:MACAU | lang=zht+pt signs=NEON,LIGHTBOX,PAINTED colours=F4F2EA/C01018,C81C20/F8E890,206848/F6E8B0 awning=0.3 door=GATE,GLASS shutter=0.2 goods=0.6 extra=STOOLS,DRINKS tall=0.6
 look | country:TAIWAN | lang=zht signs=LIGHTBOX*2,NEON,PAINTED colours=F4F2EA/C01018,C81C20/FFF8E8,1C3C9C/F8F6EC,186840/F8F0D0,F8D028/6A1408 awning=0.3 door=GATE*2,GLASS shutter=0.25 goods=0.65 extra=STOOLS,DRINKS tall=0.7
-look | place:HONG KONG | lang=zht+en signs=NEON*3,LIGHTBOX*2,PAINTED colours=1A1A22/FF4060,1A1A22/40E8B0,F4F2EA/C01018,C81C20/F8E890,1A1A22/F8D040 awning=0.3 door=GATE,GLASS shutter=0.2 goods=0.6 extra=STOOLS,DRINKS tall=0.9
+look | place:HONG_KONG | lang=zht+en signs=NEON*3,LIGHTBOX*2,PAINTED colours=1A1A22/FF4060,1A1A22/40E8B0,F4F2EA/C01018,C81C20/F8E890,1A1A22/F8D040 awning=0.3 door=GATE,GLASS shutter=0.2 goods=0.6 extra=STOOLS,DRINKS tall=0.9
 look | country:JAPAN | lang=ja signs=PAINTED*2,LIGHTBOX*2,NEON colours=E8E0CC/1C1C20,3A2618/F0E4C0,1C2C4A/F4F0E4,A81C20/F8F4E8,F4F4F0/1C3C8C awning=0.55 shade=NOREN*4,PLAIN door=WOOD,GLASS*2 shutter=0.1 goods=0.35 extra=PLANTS,BICYCLES,MENU tall=0.55
 look | place:TOKYO, place:OSAKA | lang=ja signs=LIGHTBOX*3,NEON*2,PAINTED colours=F4F4F0/1C3C8C,F4F4F0/C01820,1A1A22/FF5080,1A1A22/40D8F0,A81C20/F8F4E8,F8D028/1C1C20 awning=0.4 shade=NOREN*3,PLAIN door=GLASS*3,WOOD shutter=0.05 goods=0.35 extra=PLANTS,BICYCLES,MENU tall=0.85
 look | country:SOUTH KOREA | lang=ko signs=LIGHTBOX*3,NEON,PAINTED colours=F4F4F0/1C3C8C,C82428/F8F4E8,1C58B0/F8F6EC,F8D028/1C1C20,208848/F8F6E8 awning=0.25 door=GLASS*3,GATE shutter=0.05 goods=0.4 extra=DRINKS,PLANTS,MENU tall=0.7
@@ -533,32 +533,32 @@ look | place:SANAA | lang=ar signs=PAINTED,WALL colours=F4F0E6/6A2A14,2A5A4A/F4F
 
 # More towns of the west (package C1)
 look | place:VALENCIA | lang=es signs=ENAMEL*2,PAINTED colours=F4F0E4/1E4E8C,1E5A8C/F4F0E4,E8A030/3A1C08,2C7A5C/F4F0E4 awning=0.55 shade=STRIPE,PLAIN door=WOOD,GLASS shutter=0.1 goods=0.65 extra=FRUIT,CAFE,POTTERY cross=1
-look | place:VATICAN CITY | lang=it signs=GILT*2,PAINTED colours=3A1A14/E0BC60,1C2A44/E0BC60,E6D9B8/5A2A1A awning=0.3 shade=PLAIN door=WOOD goods=0.7 extra=SOUVENIRS,SOUVENIRS,CAFE cross=1
-look | place:MONTE CARLO | lang=fr signs=GILT*3,PAINTED colours=17140F/D8B45A,F4EEDC/8A6A20,16243E/E8C870 awning=0.75 shade=STRIPE*2,PLAIN door=GLASS,WOOD goods=0.35 extra=FLOWERS,CAFE,PLANTS cross=1
-look | place:VALLETTA | lang=en signs=PAINTED*3,GILT colours=20402E/E8D090,7A1C18/F0E0B0,1E3C6A/EFE6C8 awning=0.2 shade=PLAIN door=WOOD shutter=0.08 blade=0.45 goods=0.45 extra=SOUVENIRS,CAFE cross=1
+look | place:VATICAN | lang=it signs=GILT*2,PAINTED colours=3A1A14/E0BC60,1C2A44/E0BC60,E6D9B8/5A2A1A awning=0.3 shade=PLAIN door=WOOD goods=0.7 extra=SOUVENIRS,SOUVENIRS,CAFE cross=1
+look | place:MONACO | lang=fr signs=GILT*3,PAINTED colours=17140F/D8B45A,F4EEDC/8A6A20,16243E/E8C870 awning=0.75 shade=STRIPE*2,PLAIN door=GLASS,WOOD goods=0.35 extra=FLOWERS,CAFE,PLANTS cross=1
+look | place:MALTA | lang=en signs=PAINTED*3,GILT colours=20402E/E8D090,7A1C18/F0E0B0,1E3C6A/EFE6C8 awning=0.2 shade=PLAIN door=WOOD shutter=0.08 blade=0.45 goods=0.45 extra=SOUVENIRS,CAFE cross=1
 look | place:SOCHI | lang=ru signs=LIGHTBOX,PAINTED,BANNER colours=F4F4F0/1C6A9C,1C8A9C/F8F6EC,E86828/F8F4E8 awning=0.55 shade=STRIPE,PLAIN door=GLASS shutter=0.05 goods=0.75 extra=FRUIT,SOUVENIRS,DRINKS cross=1
 look | place:SEATTLE | lang=usen signs=PAINTED*3,GILT,NEON colours=1C3A30/EDE4C8,22262A/E8C870,7A2A1C/F0E8D0 awning=0.45 shade=PLAIN door=GLASS*2,WOOD goods=0.4 blade=0.25 extra=CAFE,CAFE,FLOWERS,BICYCLES
-look | place:JERSEY SHORE | lang=usen signs=PAINTED*2,NEON,BANNER colours=1C8CA8/FFF8E8,E86858/FFF8E8,F4F0E0/1C4E9C,F8D050/B02020 awning=0.7 shade=STRIPE door=GLASS,WOOD goods=0.7 extra=SOUVENIRS,DRINKS,MENU
-look | place:NIAGARA FALLS | lang=usen signs=LIGHTBOX*2,NEON*2,PAINTED colours=C8282A/F8F4E8,1E4E9C/F8F4E8,2A2A30/F0C040,F4F0E0/B02020 awning=0.25 door=GLASS shutter=0.03 goods=0.45 extra=SOUVENIRS,SOUVENIRS,MENU
-look | place:LA PAZ | lang=es signs=WALL*3,BANNER*2,PAINTED colours=E03868/FFF8E8,1890B0/FFF8E8,F0B020/7A1810,30904A/FFF4C0,6A3CA0/FFF0D0 awning=0.35 shade=TIN,PLAIN door=GATE*2,WOOD shutter=0.3 goods=0.85 extra=SACKS,FABRIC,HOUSEHOLD,FRUIT
+look | place:JERSEY_SHORE | lang=usen signs=PAINTED*2,NEON,BANNER colours=1C8CA8/FFF8E8,E86858/FFF8E8,F4F0E0/1C4E9C,F8D050/B02020 awning=0.7 shade=STRIPE door=GLASS,WOOD goods=0.7 extra=SOUVENIRS,DRINKS,MENU
+look | place:NIAGARA | lang=usen signs=LIGHTBOX*2,NEON*2,PAINTED colours=C8282A/F8F4E8,1E4E9C/F8F4E8,2A2A30/F0C040,F4F0E0/B02020 awning=0.25 door=GLASS shutter=0.03 goods=0.45 extra=SOUVENIRS,SOUVENIRS,MENU
+look | place:LA_PAZ | lang=es signs=WALL*3,BANNER*2,PAINTED colours=E03868/FFF8E8,1890B0/FFF8E8,F0B020/7A1810,30904A/FFF4C0,6A3CA0/FFF0D0 awning=0.35 shade=TIN,PLAIN door=GATE*2,WOOD shutter=0.3 goods=0.85 extra=SACKS,FABRIC,HOUSEHOLD,FRUIT
 look | place:BRASILIA | lang=pt signs=LIGHTBOX*3,PAINTED colours=F4F4F0/1C3C8C,F4F4F0/1E7A48,1868B8/FFF8E8 awning=0.15 shade=PLAIN door=GLASS shutter=0.08 goods=0.2
-look | place:CURITIBA | lang=pt signs=PAINTED*2,LIGHTBOX colours=F4F0E4/1E5A40,7A2420/F4EBD0,1E4E8C/F4F2E8 awning=0.3 shade=PLAIN,STRIPE door=WOOD,GLASS shutter=0.08 goods=0.4 extra=PLANTS,CAFE cross=1
-look | place:GOLD COAST | lang=aus signs=LIGHTBOX*2,NEON,PAINTED colours=18A0A8/FFF8E8,F4F4F0/1868B8,F07040/FFF8E8,F8D040/1C3C8C awning=0.6 shade=STRIPE,TIN,PLAIN door=GLASS goods=0.6 extra=DRINKS,SOUVENIRS,CAFE
+look | place:VILA_VELHA | lang=pt signs=PAINTED*2,LIGHTBOX colours=F4F0E4/1E5A40,7A2420/F4EBD0,1E4E8C/F4F2E8 awning=0.3 shade=PLAIN,STRIPE door=WOOD,GLASS shutter=0.08 goods=0.4 extra=PLANTS,CAFE cross=1
+look | place:SURFERS_PARADISE | lang=aus signs=LIGHTBOX*2,NEON,PAINTED colours=18A0A8/FFF8E8,F4F4F0/1868B8,F07040/FFF8E8,F8D040/1C3C8C awning=0.6 shade=STRIPE,TIN,PLAIN door=GLASS goods=0.6 extra=DRINKS,SOUVENIRS,CAFE
 
 
 # Further towns of Africa, Arabia and Asia.
-look | place:GIZA PLATEAU | lang=ar signs=PAINTED,BANNER*2 colours=1E64A8/F6F2E2,A82820/F8F0D8,E8C870/3A2010 awning=0.6 shade=TIN,PLAIN door=GATE,WOOD shutter=0.2 goods=0.85 extra=SOUVENIRS,SOUVENIRS,CARPETS,SACKS
-look | place:SIDI BOU SAID | lang=ar+fr signs=PAINTED colours=1E6AB0/F8F8F4,F8F8F4/1E5AA0 awning=0.15 shade=PLAIN door=WOOD goods=0.8 extra=POTTERY,POTTERY,SOUVENIRS,CARPETS
+look | place:GIZA | lang=ar signs=PAINTED,BANNER*2 colours=1E64A8/F6F2E2,A82820/F8F0D8,E8C870/3A2010 awning=0.6 shade=TIN,PLAIN door=GATE,WOOD shutter=0.2 goods=0.85 extra=SOUVENIRS,SOUVENIRS,CARPETS,SACKS
+look | place:SIDI_BOU_SAID | lang=ar+fr signs=PAINTED colours=1E6AB0/F8F8F4,F8F8F4/1E5AA0 awning=0.15 shade=PLAIN door=WOOD goods=0.8 extra=POTTERY,POTTERY,SOUVENIRS,CARPETS
 look | place:KHARTOUM | lang=ar signs=PAINTED*2,WALL colours=1C7A52/F6F2E2,F4EFE0/14603E,8A3A20/F4E4BC awning=0.6 shade=TIN,PLAIN door=GATE,WOOD shutter=0.15 goods=0.7 extra=SACKS,SPICES,POTTERY
 look | place:TEHRAN | lang=fa signs=LIGHTBOX*3,PAINTED colours=F4F2EA/1C3C8C,1E5CA8/F8F6EC,F4F2EA/B01820,1C7848/FFF8E8 awning=0.15 door=GLASS*3,GATE shutter=0.15 goods=0.4 extra=PLANTS cross=0.8
 look | place:ISFAHAN | lang=fa signs=ENAMEL*2,PAINTED colours=1E7A90/F6F2E2,F2ECDC/185A70,18485A/E8C870 awning=0.45 shade=PLAIN,STRIPE door=WOOD*3,GLASS shutter=0.08 goods=0.85 extra=CARPETS,CARPETS,COPPER,COPPER,POTTERY
 look | place:ASTANA | lang=ru signs=LIGHTBOX*2,GILT colours=1890A8/F8F6EC,F4F2EA/1C58A0,1C2C5C/E8C870 awning=0.05 door=GLASS shutter=0 goods=0.1 cross=1
 look | place:ISLAMABAD | lang=ur+en signs=LIGHTBOX,PAINTED colours=F6F4EC/14603E,1C8050/FFF8E0,F4F0E0/1C3C9C awning=0.25 shade=PLAIN door=GLASS*2,WOOD shutter=0.1 goods=0.4 extra=PLANTS cross=0.5
 look | place:DELHI | lang=hi+en signs=LIGHTBOX,PAINTED*2,BANNER colours=F4F2EA/B01820,1C58B0/FFF8E8,F8D028/A01418,F4F0E0/1C3C9C,208848/FFF8E8 awning=0.4 shade=PLAIN,TIN door=GLASS,GATE*2 shutter=0.2 goods=0.65 extra=FABRIC,CLOTHES,STOOLS
-look | place:HYDERABAD | lang=ur+en signs=PAINTED*2,LIGHTBOX,WALL colours=1C8050/FFF8E0,8A1438/F8E8C0,1C3C8C/F8F6EC,F4F0E0/14603E awning=0.55 shade=PLAIN,STRIPE,TIN door=GATE*2,WOOD shutter=0.2 goods=0.85 extra=SPICES,SCARVES,FABRIC,POTTERY
+look | place:TELANGANA | lang=ur+en signs=PAINTED*2,LIGHTBOX,WALL colours=1C8050/FFF8E0,8A1438/F8E8C0,1C3C8C/F8F6EC,F4F0E0/14603E awning=0.55 shade=PLAIN,STRIPE,TIN door=GATE*2,WOOD shutter=0.2 goods=0.85 extra=SPICES,SCARVES,FABRIC,POTTERY
 look | place:CHANDIGARH | lang=hi+en signs=ENAMEL,PAINTED colours=F4F2EA/1C2C5C,A83028/F4F0E4,2A2A2E/F4F0E4 awning=0.15 shade=PLAIN door=GLASS shutter=0.15 goods=0.3 extra=PLANTS
 look | place:SHANGHAI | lang=zhs signs=NEON*2,LIGHTBOX*2,GILT colours=1A1A22/FF4060,1A1A22/F8D040,F4F2EA/C01018,2A1C18/F0C850 awning=0.3 shade=PLAIN,STRIPE door=GLASS*3,WOOD shutter=0.05 goods=0.3 extra=PLANTS,CLOTHES tall=0.55
-look | place:XIAN | lang=zhs signs=GILT*2,PAINTED,BANNER colours=2A1C18/F0C850,6A1A18/F0C850,18140F/D8B45A awning=0.1 door=WOOD*3,GATE shutter=0.05 goods=0.8 extra=STOOLS,JARS,POTTERY tall=0.25
+look | place:SHAANXI | lang=zhs signs=GILT*2,PAINTED,BANNER colours=2A1C18/F0C850,6A1A18/F0C850,18140F/D8B45A awning=0.1 door=WOOD*3,GATE shutter=0.05 goods=0.8 extra=STOOLS,JARS,POTTERY tall=0.25
 look | place:TIANJIN | lang=zhs signs=GILT,PAINTED*2 colours=24342C/E4C878,4A1A20/E8D090,E9E1CC/2A2A34 awning=0.45 shade=STRIPE,PLAIN door=WOOD,GLASS shutter=0.05 goods=0.35 extra=CAFE,PLANTS tall=0.1
 look | place:SEOUL | lang=ko signs=LIGHTBOX*4,NEON*2 colours=F4F4F0/1C3C8C,C82428/F8F4E8,1C58B0/F8F6EC,F8D028/1C1C20,208848/F8F6E8,E86820/F8F4E8 awning=0.1 door=GLASS shutter=0.05 goods=0.3 extra=DRINKS,MENU blade=0.5 tall=0.9
 
@@ -584,7 +584,7 @@ home | country:SPAIN, country:ANDORRA | doors=PANEL,STUDDED*2,CARRIAGE,GARAGE wi
 home | country:PORTUGAL | doors=PANEL*3,STUDDED windows=SILL*2,SHUTTER*2,BARS,CURTAIN extras=LAMP,PLATE,LETTERS,PIPE,POTS*3,BENCH colours=1E5A46/F4F0E4,8A2020/F4F0E4,1E3E70/F4F0E4,5A3420/F4F0E4 stone=E4DCC8,C8C0AE plinth=0.7 arch=0.3
 home | place:LISBON | doors=PANEL*3,STUDDED windows=SILL*3,SHUTTER,BARS extras=LAMP*2,PLATE,PIPE,POTS*3 colours=1A6A58/F6F2E6,A02830/F6F2E6,1C4C88/F6F2E6,C89020/F6F2E6 stone=EEE8D8,DCD4C0 plinth=0.85 arch=0.5
 home | fleet:NORTH_AMERICA | doors=PANEL*2,STEEL,GARAGE*2,STEPS*2 windows=SILL*2,BLIND*2,CURTAIN extras=LETTERS,LAMP,PIPE,AIRCON,CANOPY,POTS,BENCH,BICYCLE colours=7A2A24/F0EEE6,2A3E5A/F0EEE6,3A3A40/D8D8D0,4A6A4A/F0EEE6 stone=B8B0A4,9A948A plinth=0.5
-home | place:NEW YORK | doors=STEPS*5,STEEL*2,GARAGE windows=BARS*3,SILL*2,BLIND extras=LETTERS,LAMP,AIRCON*3,PIPE,POTS,BICYCLE colours=14181C/E8E4DA,5A1C18/E8E4DA,1C3426/E0DCD0,3A2418/E8E4DA stone=8A5A44,A87860,9A948A plinth=0.85 arch=0.2
+home | place:NEW_YORK | doors=STEPS*5,STEEL*2,GARAGE windows=BARS*3,SILL*2,BLIND extras=LETTERS,LAMP,AIRCON*3,PIPE,POTS,BICYCLE colours=14181C/E8E4DA,5A1C18/E8E4DA,1C3426/E0DCD0,3A2418/E8E4DA stone=8A5A44,A87860,9A948A plinth=0.85 arch=0.2
 home | fleet:LATIN | doors=PANEL*2,STUDDED,STEEL,GARAGE windows=BARS*4,SHUTTER,SILL extras=LAMP,PLATE,AIRCON,GASBOX,PIPE,POTS*3,BENCH colours=1890B0/F8F4E8,30904A/F8F4E8,7A4A28/F8F0D8,E8E0C8/5A3A28 stone=D0C4AA,B8AC92 plinth=0.7 arch=0.2
 home | country:MEXICO | doors=PANEL*2,STUDDED*3,GARAGE windows=BARS*5,SHUTTER extras=LAMP*2,PLATE*2,POTS*4,BENCH colours=6A3418/F4D030,0E7A9A/FFF8E8,8A1C40/F8E8C0,2A6A40/FFF8E8 stone=E8D8B0,C8785A plinth=0.85 arch=0.4
 home | country:CUBA | doors=CARRIAGE*2,PANEL*2,STUDDED windows=SHUTTER*3,BARS*3 extras=LAMP,PLATE,AIRCON,PIPE,POTS*2,BENCH*2 colours=1E8A9A/F8F4E8,D8A020/F8F4E8,3A7A50/F8F4E8,5A3A20/F4ECD8 stone=F0E8D0,D8D0B8 plinth=0.6 arch=0.7
@@ -606,7 +606,7 @@ home | country:RUSSIA | doors=STEEL*5,PANEL,CARRIAGE windows=BARS*3,SILL*3,CURTA
 
 # N3: Havana to Melbourne
 look | place:HAVANA | lang=es signs=WALL*2,PAINTED*2 colours=F4ECD8/1E5A7A,3A8A8A/F8F0DC,B8503C/F8F0DC,E8C070/5A2418 awning=0.15 shade=PLAIN door=WOOD*2,GATE shutter=0.3 goods=0.35 extra=FRUIT,HOUSEHOLD
-look | place:NEW ORLEANS | lang=usen signs=PAINTED*2,GILT,NEON colours=1E3A2E/E8D8A8,5A1A20/F0E0B0,1A1A20/E8C060,F4ECD8/2A4A38 awning=0.05 shade=PLAIN door=WOOD*2,GLASS shutter=0.05 blade=0.4 goods=0.25 extra=PLANTS,SOUVENIRS
+look | place:FRENCH_QUARTER | lang=usen signs=PAINTED*2,GILT,NEON colours=1E3A2E/E8D8A8,5A1A20/F0E0B0,1A1A20/E8C060,F4ECD8/2A4A38 awning=0.05 shade=PLAIN door=WOOD*2,GLASS shutter=0.05 blade=0.4 goods=0.25 extra=PLANTS,SOUVENIRS
 look | place:MONTREAL | lang=fr signs=PAINTED*2,GILT,NEON colours=24543C/EDE4C8,781E28/EFE6D0,1C2C5A/EDE4C8,2A2A30/F0C040 awning=0.4 shade=STRIPE,PLAIN door=GLASS,WOOD shutter=0.02 goods=0.3 extra=PLANTS
 look | place:QUITO, place:CUSCO | lang=es signs=PAINTED*2,GILT colours=F6F2E8/1E3E78,1E3E78/F6F2E8,5A3420/F0E0B0 awning=0.05 shade=PLAIN door=WOOD*3 shutter=0.15 blade=0.3 goods=0.35 extra=SOUVENIRS,SCARVES
 

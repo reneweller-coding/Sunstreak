@@ -1479,10 +1479,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const BiomeDef    &rule = biomeDef( id );
         const CountryInfo &ci = countryInfo( rule.m_country );
         LifeContext        ctx;
-        ctx.m_country = rule.m_country;
-        ctx.m_region = rule.m_region;
-        ctx.m_place = rule.m_name;
-        ctx.m_fleet = ci.m_fleet;
+        lifeHere( ctx, rule );
         ctx.m_left = ci.m_left;
         ctx.m_fresh = fresh;
         ctx.m_climate = rule.m_climate;
@@ -1649,10 +1646,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const BiomeDef &rule = biomeDef( id );
         LifeContext     ctx;
         const CountryInfo &ci = countryInfo( rule.m_country );
-        ctx.m_country = rule.m_country;
-        ctx.m_region = rule.m_region;
-        ctx.m_place = rule.m_name;
-        ctx.m_fleet = ci.m_fleet;
+        lifeHere( ctx, rule );
         ctx.m_left = ci.m_left;
         ctx.m_season = lifeSeasonOf( seasonAt( id, m_seasons.phaseAt( static_cast<double>( j ) * SegmentLength ) ) );
         ctx.m_winter = ctx.m_season == LifeWinter;
@@ -2783,7 +2777,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const int          stage = track.stageAt( static_cast<double>( j ) * SegmentLength );
             const long         stageSegs = track.stageSegments( stage ), local = j - track.stageSegment( stage );
             const BiomeDef    &place = biomeDef( track.stageBiome( stage ) );
-            const RoadCustoms &roads = roadCustoms( place.m_country );
+            const RoadCustoms &roads = roadCustoms( place );
             const float        driver = countryInfo( place.m_country ).m_left ? -1.0f : 1.0f;
             double             cs = 0.0, ts = 0.0;
             int                limit = 0;
@@ -3331,7 +3325,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     PlateContext home;
                     home.m_country = rule.m_country;
                     home.m_region = rule.m_region;
-                    home.m_place = rule.m_name;
+                    home.m_is = rule.m_is;
                     home.m_fleet = signs.m_fleet;
                     addParkedPlate( scenery, home, hash64( pick + 5 ), ( side > 0.0f ) != leftHand,
                                     body >= 0 ? models.m_parkedEnds[static_cast<size_t>( body )] : car.m_ends, spot, yawP );

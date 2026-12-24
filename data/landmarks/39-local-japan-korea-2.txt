@@ -13,7 +13,7 @@ shape KEI_TRUCK
     car 0 0 0 0 keitruck F2F2F2
 
 shape KARESANSUI
-    home JAPAN:KANSAI, JAPAN:KANTO, JAPAN:CHUBU, JAPAN:CHUGOKU | 0.004 4 30 | town
+    home region:JAPAN/KANSAI, region:JAPAN/KANTO, region:JAPAN/CHUBU, region:JAPAN/CHUGOKU | 0.004 4 30 | town
     # A dry stone garden: raked white gravel in parallel lines, a few moss-ringed rocks, an earthen wall with a tiled coping behind.
     box 0 0.03 0 4 0.03 6 E8E8E0
     repeat 12 0 0 1
@@ -46,7 +46,7 @@ shape KOI_POND
     spire 3 1.1 3.4 0.5 0.4 6 8A8680
 
 shape WASABI_FIELD
-    home JAPAN:CHUBU, JAPAN:KANTO | 0.006 6 40 | country
+    home region:JAPAN/CHUBU, region:JAPAN/KANTO | 0.006 6 40 | country
     # A wasabi farm: shallow gravel beds of cold spring water with rows of bright green plants, black shade cloth stretched above on poles.
     repeat 3 0 0 3.5
     box 0 0.05 -3.5 2.5 0.05 1.5 9AA8A8
@@ -64,7 +64,7 @@ shape WASABI_FIELD
     quad -2.8 2.2 -5.5 -2.8 2.2 5.5 2.8 2.2 5.5 2.8 2.2 -5.5 1E1E1E
 
 shape SNOW_ARROW_POLES
-    home JAPAN:HOKKAIDO, JAPAN:TOHOKU | 0.008 0 3 | cold
+    home region:JAPAN/HOKKAIDO, region:JAPAN/TOHOKU | 0.008 0 3 | cold
     # Snow arrows along the road: tall red and white poles with a yellow arrow at the top pointing down at the road's edge.
     repeat 3 0 0 20
     tube 0 0 -20 0 5 -20 0.04 4 F2F2F2
@@ -108,7 +108,7 @@ shape COIN_PARKING
     box -1 1.2 0 0.7 0.35 1.0 2A3A4A glass
 
 shape GIANT_MANEKI_NEKO
-    home JAPAN:KANTO, JAPAN:KANSAI, JAPAN:CHUBU | 0.002 3 20 | town
+    home region:JAPAN/KANTO, region:JAPAN/KANSAI, region:JAPAN/CHUBU | 0.002 3 20 | town
     # A giant beckoning cat outside a shop: white with a red collar and a golden bell, one paw raised to wave the customers in.
     blob 0 1.2 0 0.8 1.2 0.9 F2F2F2
     blob 0.1 2.8 0 0.7 0.7 0.8 F2F2F2
@@ -125,7 +125,7 @@ shape GIANT_MANEKI_NEKO
     box 0 0.15 0 1 0.15 1 C82A2A
 
 shape YATAI_CART
-    home JAPAN:KYUSHU, JAPAN:KANTO, JAPAN:KANSAI | 0.006 2 15 | town
+    home region:JAPAN/KYUSHU, region:JAPAN/KANTO, region:JAPAN/KANSAI | 0.006 2 15 | town
     # A street food stall: a wooden cart with a short indigo curtain across its front, red paper lanterns, stools for the customers.
     box 0 0.9 0 0.6 0.9 1.4 6A4A30
     box 0.75 0.95 0 0.15 0.05 1.4 8A6A48
@@ -143,7 +143,7 @@ shape YATAI_CART
     wheel 0.62 0.35 0.9 0.35 6A4A30
 
 shape SNOW_MONKEYS
-    home JAPAN:CHUBU, JAPAN:TOHOKU | 0.004 6 40 | country free
+    home region:JAPAN/CHUBU, region:JAPAN/TOHOKU | 0.004 6 40 | country free
     # Snow monkeys in a hot spring among the rocks: grey-brown macaques with red faces sitting up to their shoulders in the steaming water.
     ring 10 2.4
     blob 0 0.3 0 0.5 0.35 0.5 7A7670 0.4
@@ -154,13 +154,13 @@ shape SNOW_MONKEYS
     animal snowmonkey -2.4 0.4 0.5 0 sit coat 8A7A68
 
 shape SIKA_DEER
-    home JAPAN:KANSAI, JAPAN:CHUGOKU, JAPAN:HOKKAIDO, JAPAN:KYUSHU | 0.006 3 30 | country free
+    home region:JAPAN/KANSAI, region:JAPAN/CHUGOKU, region:JAPAN/HOKKAIDO, region:JAPAN/KYUSHU | 0.006 3 30 | country free
     # Sika deer by the roadside, unafraid: chestnut coats with white spots, a stag with branching antlers, a hind bowing her head.
     animal sikastag 0 0 0 90 stand coat 8A5A3A
     animal sika 1.4 0 1.6 90 graze coat 9A6A42
 
 shape VERMILION_BRIDGE
-    home JAPAN:KANSAI, JAPAN:KANTO, JAPAN:CHUBU, JAPAN:CHUGOKU, JAPAN:TOHOKU | 0.003 6 40 | country
+    home region:JAPAN/KANSAI, region:JAPAN/KANTO, region:JAPAN/CHUBU, region:JAPAN/CHUGOKU, region:JAPAN/TOHOKU | 0.003 6 40 | country
     # A vermilion arched bridge over a stream: a lacquered wooden deck rising in a curve, railings with bronze-capped posts.
     box 0 0.02 0 6 0.02 2.2 4A6A6A water
     repeat 7 0.25 0 0
@@ -185,7 +185,7 @@ shape VERMILION_BRIDGE
     box 0 0.25 4.4 1.1 0.25 0.5 9A9690
 
 shape LAVENDER_ROWS
-    home JAPAN:HOKKAIDO, FRANCE:PROVENCE, FRANCE:OCCITANIE, SPAIN:CASTILE-LA MANCHA, ENGLAND:EAST OF ENGLAND, BULGARIA, CROATIA | 0.008 6 60 | country
+    home region:JAPAN/HOKKAIDO, region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:SPAIN/CASTILE-LA MANCHA, region:ENGLAND/EAST OF ENGLAND, country:BULGARIA, CROATIA | 0.008 6 60 | country
     # A lavender field in high summer: long rows of purple domes on pale earth running away from the road.
     box -3 0.02 0 5 0.02 8 C8B898
     repeat 8 0 0 2
@@ -273,7 +273,7 @@ shape STONE_PAGODA_KOREA
     tube 0.85 3.15 0.85 1.0 3.32 1.0 0.04 3 9A9690
 
 shape NIGHT_MARKET_ROW
-    home TAIWAN, CHINA:HONG KONG, MALAYSIA, THAILAND, SINGAPORE | 0.006 2 15 | town
+    home TAIWAN, region:CHINA/HONG KONG, country:MALAYSIA, THAILAND, SINGAPORE | 0.006 2 15 | town
     # A night market: a row of food stalls under bare bulbs and lit signs, red and yellow boards, steaming pots on the counters.
 person -0.9 0 -3.75 0 hold woman top tshirt E8E8E8 bottom trousers 3A3A4A apron C82A2A
 person -0.9 0 1.25 0 stand man top tshirt 2A6AC8 bottom trousers 3A3A3A apron F2F2F2
@@ -339,7 +339,7 @@ shape FIRE_BELL_TOWER
     spire 0 11 0 0.6 0.5 4 3A3A3A
 
 shape DAIKON_DRYING_RACK
-    home JAPAN:KYUSHU, JAPAN:SHIKOKU, JAPAN:CHUGOKU, JAPAN:KANTO, SOUTH KOREA | 0.006 3 25 | country
+    home region:JAPAN/KYUSHU, region:JAPAN/SHIKOKU, region:JAPAN/CHUGOKU, region:JAPAN/KANTO, country:SOUTH KOREA | 0.006 3 25 | country
     # White radishes drying in the winter sun: a long rack of bamboo poles hung with row on row of daikon.
     repeat 5 0 0 2.5
     tube 0 0 -5 0 3 -5 0.06 4 C8B870

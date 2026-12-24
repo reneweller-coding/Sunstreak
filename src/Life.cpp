@@ -85,82 +85,6 @@ const KindInfo Kinds[] = {
 };
 static_assert( std::size( Kinds ) == static_cast<size_t>( LifeKindE::COUNT ), "a name and a room for every kind" );
 
-/** @brief The names of the fleets, in the order of FleetE. */
-const char *const FleetWords[] = { "EUROPE",     "NORTH_AMERICA",  "BRITISH",   "LATIN",
-                                   "SOUTH_ASIA", "SOUTHEAST_ASIA", "EAST_ASIA", "OCEANIA",
-                                   "AFRICA",     "ARABIA",         "EASTERN",   "ISLANDS" };
-
-/**
- * @brief Whether a place of the world tour has this name.
- * @param[in] name  the name
- * @return true if there is one
- */
-bool knownPlace( const std::string &name )
-{
-    for ( int b = 0; b < biomeCount(); ++b )
-        if ( biomeDef( static_cast<BiomeE>( b ) ).m_name && name == biomeDef( static_cast<BiomeE>( b ) ).m_name ) return true;
-    return false;
-}
-
-/**
- * @brief Reads the "where" field of a line: "fleet:A,B, country:X, region:X/Y, place:NAME, -country:X, all".
- * @param[in]  text   the field
- * @param[out] scene  the scene it belongs to (filled in)
- * @return false if a word is wrong
- */
-bool parseWhere( const std::string &text, LifeScene &scene )
-{
-    bool ok = true;
-    for ( const std::string &word : splitLine( text, ',' ) )
-    {
-        const size_t colon = word.find( ':' );
-        if ( word == "all" )
-        {
-            scene.m_fleets = ( 1u << static_cast<unsigned>( FleetE::COUNT ) ) - 1u;
-            continue;
-        }
-        if ( colon == std::string::npos )
-        {
-            ok = false;
-            continue;
-        }
-        const std::string kind = word.substr( 0, colon ), rest = word.substr( colon + 1 );
-        if ( kind == "fleet" )
-        {
-            bool known = false;
-            for ( size_t f = 0; f < std::size( FleetWords ); ++f )
-                if ( rest == FleetWords[f] )
-                {
-                    scene.m_fleets |= 1u << static_cast<unsigned>( f );
-                    known = true;
-                }
-            ok = ok && known;
-        }
-        else if ( kind == "country" || kind == "-country" )
-        {
-            const bool known = countryIndex( rest.c_str() ) >= 0;
-            ok = ok && known;
-            ( kind == "country" ? scene.m_countries : scene.m_notCountries ).push_back( rest );
-        }
-        else if ( kind == "region" )
-        {
-            const size_t slash = rest.find( '/' );
-            ok = ok && slash != std::string::npos && countryIndex( rest.substr( 0, slash ).c_str() ) >= 0;
-            scene.m_regions.push_back( slash == std::string::npos ? rest : rest.substr( 0, slash ) + ":" + rest.substr( slash + 1 ) );
-        }
-        else if ( kind == "place" || kind == "-place" )
-        {
-            ok = ok && knownPlace( rest );
-            ( kind == "place" ? scene.m_places : scene.m_notPlaces ).push_back( rest );
-        }
-        else
-        {
-            ok = false;
-        }
-    }
-    return ok;
-}
-
 /**
  * @brief The data file, read once and again after the data was reloaded.
  * @return the scenes
@@ -182,7 +106,7 @@ const std::vector<LifeScene> &scenes()
                     for ( size_t k = 0; k < std::size( Kinds ); ++k )
                         if ( f[0] == Kinds[k].m_name ) kind = static_cast<int>( k );
                 const bool place = f.size() >= 5 && ( f[2] == "town" || f[2] == "village" || f[2] == "field" || f[2] == "water" );
-                if ( kind < 0 || !place || !parseWhere( f[1], s ) )
+                if ( kind < 0 || !place || !parseWhere( f[1], s.m_where, "life.txt", line ) )
                 {
                     ++g_lifeErrors;
                     continue;
@@ -227,9 +151,9 @@ const std::vector<LifeScene> &scenes()
 
 }   // namespace
 
-bool lifeParseWhere( const std::string &text, LifeScene &scene )
+bool lifeParseWhere( const std::string &text, LifeScene &scene, const char *file, const std::string &line )
 {
-    return parseWhere( text, scene );
+    return parseWhere( text, scene.m_where, file, line );
 }
 
 bool lifeParseOption( const std::string &word, LifeScene &scene )
@@ -277,41 +201,30 @@ LifeReach lifeReach( LifeKindE kind )
 
 bool lifeBelongs( const LifeScene &scene, const LifeContext &ctx )
 {
-    if ( ctx.m_country )
-        for ( const std::string &c : scene.m_notCountries )
-            if ( c == ctx.m_country ) return false;
-    if ( ctx.m_place )
-        for ( const std::string &p : scene.m_notPlaces )
-            if ( p == ctx.m_place ) return false;
     if ( !( scene.m_seasons & ctx.m_season ) ) return false;
     if ( scene.m_water == 1 && !ctx.m_fresh ) return false;
     if ( scene.m_water == 2 && ctx.m_fresh ) return false;
     if ( scene.m_wet && ctx.m_climate == ClimateE::ARID ) return false;
     if ( ctx.m_altitude < scene.m_above || ctx.m_altitude > scene.m_below ) return false;
-    // The most particular words first: a place, a region, a country, a region of the world.
-    if ( ctx.m_place )
-        for ( const std::string &p : scene.m_places )
-            if ( p == ctx.m_place ) return true;
-    if ( ctx.m_country && ctx.m_region )
-        for ( const std::string &r : scene.m_regions )
-            if ( r == std::string( ctx.m_country ) + ":" + ctx.m_region ) return true;
-    if ( ctx.m_country )
-        for ( const std::string &c : scene.m_countries )
-            if ( c == ctx.m_country ) return true;
-    return ( scene.m_fleets & ( 1u << static_cast<unsigned>( ctx.m_fleet ) ) ) != 0;
+    PlaceIs place = ctx.m_is;
+    place.m_fleet = static_cast<int>( ctx.m_fleet );
+    return whereFits( scene.m_where, place );
+}
+
+void lifeHere( LifeContext &ctx, const BiomeDef &place )
+{
+    ctx.m_country = place.m_country;
+    ctx.m_region = place.m_region;
+    ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
+    ctx.m_is = place.m_is;
 }
 
 int lifeParticular( const LifeScene &where, const LifeContext &place )
 {
     if ( !lifeBelongs( where, place ) ) return 0;
-    auto has = []( const std::vector<std::string> &list, const std::string &word )
-    { return std::find( list.begin(), list.end(), word ) != list.end(); };
-    if ( place.m_place && has( where.m_places, place.m_place ) ) return 5;
-    if ( place.m_country && place.m_region &&
-         has( where.m_regions, std::string( place.m_country ) + ":" + place.m_region ) )
-        return 4;
-    if ( place.m_country && has( where.m_countries, place.m_country ) ) return 3;
-    return where.m_fleets == ( 1u << static_cast<unsigned>( FleetE::COUNT ) ) - 1u ? 1 : 2;
+    PlaceIs is = place.m_is;
+    is.m_fleet = static_cast<int>( place.m_fleet );
+    return whereRank( where.m_where, is );
 }
 
 const LifeScene *lifePick( LifePlaceE place, const LifeContext &ctx, float roll )

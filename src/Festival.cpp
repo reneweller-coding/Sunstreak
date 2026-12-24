@@ -103,6 +103,7 @@ std::string thisYears( const std::string &text )
 const std::vector<Festival> &festivals()
 {
     static DataCache<std::vector<Festival>> cache;
+    whereReady();
     return cache.get(
         []
         {
@@ -126,14 +127,17 @@ const std::vector<Festival> &festivals()
                     f.m_from = days.size() == 2 ? dayOfYear( days[0] ) : -1;
                     f.m_to = days.size() == 2 ? dayOfYear( days[1] ) : -1;
                     if ( f.m_from < 0 || f.m_to < 0 ) ++g_festivalErrors;
+                    // "north N" is this file's own word: every place at least that far north as well.
+                    std::string words;
                     for ( const std::string &w : splitLine( parts[3], ',' ) )
                     {
                         const std::string place = trimmed( w );
                         if ( place.rfind( "north ", 0 ) == 0 )
                             f.m_north = static_cast<float>( std::atof( place.c_str() + 6 ) );
                         else if ( !place.empty() )
-                            f.m_where.push_back( place );
+                            words += ( words.empty() ? "" : ", " ) + place;
                     }
+                    if ( !parseWhere( words, f.m_where, "festivals.txt", line ) ) ++g_festivalErrors;
                     out.push_back( std::move( f ) );
                     continue;
                 }
@@ -200,18 +204,7 @@ int festivalAt( BiomeE place, float phase )
         const Festival &f = all[i];
         const bool      on = f.m_from <= f.m_to ? day >= f.m_from && day <= f.m_to : day >= f.m_from || day <= f.m_to;
         if ( !on ) continue;
-        bool here = false;
-        for ( const std::string &w : f.m_where )
-        {
-            const size_t slash = w.find( '/' );
-            if ( w == "*" )
-                here = true;
-            else if ( slash == std::string::npos )
-                here = here || w == d.m_country;
-            else
-                here = here || ( w.compare( 0, slash, d.m_country ) == 0 && slash == std::strlen( d.m_country ) &&
-                                 d.m_region && w.substr( slash + 1 ) == d.m_region );
-        }
+        bool here = whereFits( f.m_where, d.m_is );
         GeoPoint where;
         if ( !here && f.m_north > 0.0f && placeLocation( place, where ) ) here = where.m_lat >= f.m_north;
         if ( here ) return static_cast<int>( i );

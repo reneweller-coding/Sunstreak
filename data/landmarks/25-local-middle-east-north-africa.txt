@@ -13,7 +13,7 @@ shape WINDCATCHER_HOUSE
     box 3.52 2.6 -2 0.03 0.4 0.3 2A2018
 
 shape QANAT_SHAFTS
-    home IRAN, AFGHANISTAN, OMAN, CHINA:XINJIANG | 0.004 10 90 | country
+    home IRAN, AFGHANISTAN, OMAN, region:CHINA/XINJIANG | 0.004 10 90 | country
     # The shafts of a qanat: a line of round earth mounds, each with its hole, marking the water tunnel below.
     repeat 6 0 0 5
     cyl 0 0 -12.5 1.6 0.7 0.7 10 B89868
@@ -21,7 +21,7 @@ shape QANAT_SHAFTS
     cyl 0 0.66 -12.5 0.35 0.35 0.06 8 2A2018
 
 shape PERSIAN_DOVECOTE
-    home IRAN:ISFAHAN, IRAN | 0.003 12 90 | country free
+    home region:IRAN/ISFAHAN, country:IRAN | 0.003 12 90 | country free
     # A pigeon tower of Isfahan: a round mud-brick tower crowned by a ring of little turrets.
     cyl 0 0 0 4 3.6 9 12 C8A878
     cyl 0 9 0 3.6 3.6 0.6 12 B89868
@@ -33,7 +33,7 @@ shape PERSIAN_DOVECOTE
     box 3.95 0.8 0 0.1 0.8 0.4 3A2A1A
 
 shape ICE_HOUSE
-    home IRAN:YAZD, IRAN | 0.002 12 90 | country
+    home region:IRAN/YAZD, country:IRAN | 0.002 12 90 | country
     # A yakhchal: a great cone of mud brick over a deep pit, where winter ice was kept through the summer.
     cyl 0 0 0 6 6 1.5 14 C8A878
     spire 0 1.5 0 5.6 9 14 C8A878
@@ -41,7 +41,7 @@ shape ICE_HOUSE
     box 5.8 0.8 0 0.3 0.8 0.5 3A2A1A
 
 shape GILAN_HOUSE
-    home IRAN:GILAN | 0.006 6 60 | country
+    home region:IRAN/GILAN | 0.006 6 60 | country
     # A house of Gilan by the rice fields: wooden walls on a raised floor, a deep veranda, a steep hip roof of thatch.
     mirror
     mirrorx
@@ -54,7 +54,7 @@ shape GILAN_HOUSE
     box 2.82 1.9 0 0.03 0.9 0.6 4A3424
 
 shape CARAVANSERAI
-    home IRAN, SAUDI ARABIA, JORDAN, SYRIA, UZBEKISTAN, TURKEY:CENTRAL ANATOLIA | 0.002 20 110 | country
+    home IRAN, SAUDI ARABIA, JORDAN, SYRIA, UZBEKISTAN, region:TURKEY/CENTRAL ANATOLIA | 0.002 20 110 | country
     # A caravanserai: a walled square of mud brick, round towers at the corners, a high arched portal.
     box 9 2.5 0 0.6 2.5 9 C8A878
     box -9 2.5 0 0.6 2.5 9 C8A878
@@ -86,7 +86,7 @@ shape NAJDI_MUD_HOUSE
     box 4.02 2.8 -2.5 0.03 0.4 0.3 3A2A1A
 
 shape ASIR_STONE_TOWER
-    home SAUDI ARABIA:ASIR, YEMEN | 0.004 10 80 | country
+    home region:SAUDI ARABIA/ASIR, country:YEMEN | 0.004 10 80 | country
     # A tower house of Asir: stone storeys banded with slate ledges against the rain, windows framed in white.
     box 0 6 0 3 6 3.5 A89A88
     repeat 5 0 2.2 0
@@ -97,7 +97,7 @@ shape ASIR_STONE_TOWER
     merlons 3 12 -3.5 3 12 3.5 0.3 F2F2F2
 
 shape BEDOUIN_TENT
-    home SAUDI ARABIA, JORDAN, ISRAEL, EGYPT:SOUTH SINAI, SYRIA, IRAQ, KUWAIT, OMAN, UAE, QATAR | 0.005 10 90 | country
+    home SAUDI ARABIA, JORDAN, ISRAEL, region:EGYPT/SOUTH SINAI, country:SYRIA, IRAQ, KUWAIT, OMAN, UAE, QATAR | 0.005 10 90 | country
     # A Bedouin tent of black goat hair: long and low on its poles, its front open, a carpet and coffee pots inside.
     quad -2 2 -5 -2 2 5 0 2.4 5 0 2.4 -5 1E1A18
     quad 0 2.4 -5 0 2.4 5 2 1.6 5 2 1.6 -5 1E1A18
@@ -110,7 +110,7 @@ shape BEDOUIN_TENT
     tube 2 1.6 5 3.5 0 6.5 0.02 3 6A5A48
 
 shape ROSHAN_HOUSE
-    home SAUDI ARABIA:MECCA, YEMEN, EGYPT:ALEXANDRIA | 0.005 4 40 | town
+    home region:SAUDI ARABIA/MECCA, country:YEMEN, region:EGYPT/ALEXANDRIA | 0.005 4 40 | town
     # A coral-stone house of old Jeddah: white walls, tall wooden lattice bays painted green and brown.
     box 0 6 0 3.5 6 4 E8E2D4
     repeat 3 0 3.6 0
@@ -256,7 +256,7 @@ shape EGYPTIAN_DOVECOTE
     cyl 0 1.0 0 0.12 0.12 0.2 6 8A5A3A
 
 shape NUBIAN_HOUSE
-    home EGYPT:ASWAN, SUDAN | 0.008 6 60
+    home region:EGYPT/ASWAN, country:SUDAN | 0.008 6 60
     # A Nubian house: mud walls washed blue and ochre, painted patterns round the door, little domes and vaults on the roof.
     box 0 2.2 0 4 2.2 5 E8C878
     box 4.01 1.4 0 0.01 1.4 1.4 3A8AC8
@@ -292,7 +292,7 @@ shape DONKEY_CART
     wheel 0.88 0.35 0 0.35 2A2A2A
 
 shape GHADAMES_HOUSE
-    home LIBYA, ALGERIA:ILLIZI | 0.006 6 50
+    home LIBYA, region:ALGERIA/ILLIZI | 0.006 6 50
     # A house of Ghadames: whitewashed mud walls, red triangles painted round the openings, palm-trunk beams poking out.
     box 0 2.6 0 3.5 2.6 4 F2F2EE
     box 0 5.3 0 3.55 0.1 4.05 E8E8E2
@@ -320,7 +320,7 @@ shape GHORFA_GRANARY
     tbox 3 0 3 0.6 0.3 3 2.5 1.5 0.6 0.3 C8A878
 
 shape BLUE_DOOR_WALL
-    home TUNISIA, MOROCCO:TANGIER-TETOUAN, GREECE | 0.006 3 25 | town
+    home TUNISIA, region:MOROCCO/TANGIER-TETOUAN, country:GREECE | 0.006 3 25 | town
     # A whitewashed wall with a bright blue door studded with black nails, a blue window grille, bougainvillea over it.
     box 0 2 0 0.4 2 3 F6F6F2
     box 0.41 1.2 0 0.02 1.2 0.7 2A6AC8
@@ -333,7 +333,7 @@ shape BLUE_DOOR_WALL
     blob 0.45 3.6 1.6 0.25 0.8 1.2 C83A8A 0.4
 
 shape MZAB_HOUSE
-    home ALGERIA:GHARDAIA, ALGERIA | 0.008 6 50 | pastel
+    home region:ALGERIA/GHARDAIA, country:ALGERIA | 0.008 6 50 | pastel
     # A house of the Mzab valley: a cube of ochre, pink or blue plaster, small openings, a roof terrace with arches.
     box 0 2.5 0 3 2.5 3.5 A
     box 3.02 1.1 0.5 0.03 1.1 0.5 6A4A2A
@@ -343,7 +343,7 @@ shape MZAB_HOUSE
     blob 3.02 5.4 -2.8 0.03 0.25 0.35 2A2018
 
 shape TUAREG_TENT
-    home ALGERIA:ILLIZI, LIBYA, NIGER, MALI, MAURITANIA, CHAD | 0.005 10 90 | country
+    home region:ALGERIA/ILLIZI, country:LIBYA, NIGER, MALI, MAURITANIA, CHAD | 0.005 10 90 | country
     # A Tuareg tent: a low roof of leather or mats on carved poles, its sides rolled up, a camel saddle by it.
     quad -2.5 1.6 -3 -2.5 1.6 3 2.5 1.8 3 2.5 1.8 -3 8A5A3A
     repeat 3 0 0 3
@@ -355,7 +355,7 @@ shape TUAREG_TENT
     tube 3.5 0.8 0.6 3.5 1.1 0.5 0.03 3 C8A060
 
 shape ARGAN_GOATS
-    home MOROCCO:MARRAKESH-SAFI, MOROCCO | 0.005 8 60 | country free
+    home region:MOROCCO/MARRAKESH-SAFI, country:MOROCCO | 0.005 8 60 | country free
     # An argan tree with goats standing in its branches to reach the fruit.
     tube 0 0 0 0.2 1.4 0 0.25 5 6A5A48
     tube 0.2 1.4 0 -0.9 2.2 0.4 0.12 4 6A5A48

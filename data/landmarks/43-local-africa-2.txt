@@ -12,7 +12,7 @@ person -0.1 0 -2.4 90 ride man seat 0.8 top jacket F2C21E bottom trousers 3A3A4A
     motorbike 0 0 -2.4 90 C82A2A
 
 shape DANFO_BUS
-    home NIGERIA:LAGOS, NIGERIA | 0.008 1 15 | town
+    home region:NIGERIA/LAGOS, country:NIGERIA | 0.008 1 15 | town
     # A danfo: a battered yellow minibus with black stripes, sliding door open, the conductor hanging out of it calling the stops.
     vehicle
     busbody 0 1.2 0 1.0 0.8 2.6 F2C21E
@@ -101,7 +101,7 @@ shape MARABOU_STORKS
     animal marabou 2 0 1.5 90 stand scale 1.07
 
 shape MOUNTAIN_GORILLAS
-    home RWANDA, UGANDA, DR CONGO:NORTH KIVU | 0.003 6 40 | country free
+    home RWANDA, UGANDA, region:DR CONGO/NORTH KIVU | 0.003 6 40 | country free
     # Mountain gorillas in the bamboo forest: a silverback sitting heavy and calm, a mother with her young one nearby.
     repeat 8 0 0 0.7
     tube -2 0 -2.5 -2 5 -2.4 0.07 4 6A9A3A
@@ -212,7 +212,7 @@ shape TAXI_BROUSSE
     tube 0.85 0.38 -1.8 1.02 0.38 -1.8 0.38 10 1E1E1E
 
 shape GELADA_BABOONS
-    home ETHIOPIA:AMHARA, ETHIOPIA | 0.006 4 40 | country free
+    home region:ETHIOPIA/AMHARA, country:ETHIOPIA | 0.006 4 40 | country free
     # Gelada monkeys grazing on the highland meadow at the cliff edge: shaggy brown manes, a bright red patch of bare skin on the chest.
     repeat 5 0.9 0 1.1
     animal gelada -1.8 0 -2.2 90 sit scale 0.88 coat 8A6A48
@@ -268,7 +268,7 @@ shape KANGA_WASHING_LINE
     box 0.02 1.5 2.5 0.01 0.45 0.4 E8701E
 
 shape ANKOLE_CATTLE
-    home UGANDA, RWANDA, BURUNDI, TANZANIA, DR CONGO:NORTH KIVU | 0.006 6 50 | country free
+    home UGANDA, RWANDA, BURUNDI, TANZANIA, region:DR CONGO/NORTH KIVU | 0.006 6 50 | country free
     # Ankole cattle at the water: reddish-brown cows carrying enormous curving horns as long as their bodies.
     repeat 3 1.5 0 1.6
     animal ankole -1.5 0 -2 90 drink scale 1.07 coat 8A3A22
@@ -297,7 +297,7 @@ shape AIRTIME_KIOSK
     box 0.4 0.4 1.6 0.3 0.4 0.3 C82A2A
 
 shape SISAL_ROWS
-    home TANZANIA, KENYA, MADAGASCAR, BRAZIL:BAHIA, BRAZIL:PARAIBA, MEXICO:YUCATAN | 0.008 6 60 | country
+    home TANZANIA, KENYA, MADAGASCAR, region:BRAZIL/BAHIA, region:BRAZIL/PARAIBA, region:MEXICO/YUCATAN | 0.008 6 60 | country
     # A sisal plantation: rows of big spiky blue-green rosettes, a few tall flower poles shooting up among them.
     box -4 0.02 0 5 0.02 7 B89870
     repeat 6 0 0 2.2

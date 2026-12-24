@@ -1,7 +1,7 @@
 # More local things of Canada and Mexico.
 
 shape RED_MUSKOKA_CHAIRS
-    home CANADA:ONTARIO, CANADA:QUEBEC, CANADA:BRITISH COLUMBIA, CANADA:ALBERTA, CANADA:NOVA SCOTIA, CANADA:NEW BRUNSWICK, CANADA:NEWFOUNDLAND AND LABRADOR, CANADA:PRINCE EDWARD ISLAND, CANADA:MANITOBA | 0.005 6 40 | country
+    home region:CANADA/ONTARIO, region:CANADA/QUEBEC, region:CANADA/BRITISH COLUMBIA, region:CANADA/ALBERTA, region:CANADA/NOVA SCOTIA, region:CANADA/NEW BRUNSWICK, region:CANADA/NEWFOUNDLAND AND LABRADOR, region:CANADA/PRINCE EDWARD ISLAND, region:CANADA/MANITOBA | 0.005 6 40 | country
     # Two red slat chairs set out at a lookout over the lake: wide armrests, the backs leaning far back, a granite knoll behind.
     box -7 0.02 0 4 0.02 6 3A5A6A water
     blob -2.4 0.3 0 1.4 0.6 2 9A9690 0.4
@@ -19,7 +19,7 @@ shape RED_MUSKOKA_CHAIRS
     box 0.3 0.3 -0.48 0.04 0.3 0.04 C82A2A
 
 shape GRANITE_COVE_LIGHTHOUSE
-    home CANADA:NOVA SCOTIA, CANADA:NEW BRUNSWICK, CANADA:NEWFOUNDLAND AND LABRADOR, CANADA:PRINCE EDWARD ISLAND, CANADA:QUEBEC | 0.002 15 90 | coast
+    home region:CANADA/NOVA SCOTIA, region:CANADA/NEW BRUNSWICK, region:CANADA/NEWFOUNDLAND AND LABRADOR, region:CANADA/PRINCE EDWARD ISLAND, region:CANADA/QUEBEC | 0.002 15 90 | coast
     # A lighthouse on bare granite: a white octagonal tower with a red lantern, the smooth grey rock rolling down to the sea.
     blob 0 0 0 7 1.5 6 B8B0A8 0.4
     blob 3 0 -4 4 1 3 A8A098 0.4
@@ -31,7 +31,7 @@ shape GRANITE_COVE_LIGHTHOUSE
     spire 0 12.6 0 1.0 1.0 8 C82A2A
 
 shape MOUNTIE_ON_HORSE
-    home CANADA:ALBERTA, CANADA:SASKATCHEWAN, CANADA:MANITOBA, CANADA:ONTARIO, CANADA:BRITISH COLUMBIA | 0.002 4 30 | free
+    home region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA, region:CANADA/ONTARIO, region:CANADA/BRITISH COLUMBIA | 0.002 4 30 | free
     # A mounted police officer in red serge on a black horse, the broad flat-brimmed hat, beside a white rail fence.
     animal horse 0 0 0 90 stand back 1.68 coat 1E1A18
 person 0 0 0 90 ride man seat 1.74 top jacket C82A2A bottom trousers 1E1E3A sash 3A2A1E hat hat 6A4A2A shoe 1E1A18 hand 0.08 2.1 0.5 hand -0.08 2.1 0.5 uniform
@@ -41,7 +41,7 @@ person 0 0 0 90 ride man seat 1.74 top jacket C82A2A bottom trousers 1E1E3A sash
     box 1.6 0.5 2.8 0.05 0.5 0.05 F2F2F2
 
 shape OUTDOOR_RINK
-    home CANADA, USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:NORTH DAKOTA, USA:MAINE, USA:NEW HAMPSHIRE | 0.004 6 50 | cold
+    home CANADA, region:USA/MINNESOTA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/NORTH DAKOTA, region:USA/MAINE, region:USA/NEW HAMPSHIRE | 0.004 6 50 | cold
     # An outdoor hockey rink in the village: white plank boards round the ice, two red nets, floodlights on poles.
     box 0 0.02 0 7 0.02 14 D8E8F0 shiny
     box 7 0.5 0 0.08 0.5 14 F2F2F2
@@ -61,7 +61,7 @@ shape OUTDOOR_RINK
     box 7.6 8 9 0.3 0.2 0.5 F2F2E8 glow
 
 shape SAP_BUCKET_MAPLES
-    home CANADA:QUEBEC, CANADA:ONTARIO, CANADA:NEW BRUNSWICK, CANADA:NOVA SCOTIA, USA:NEW HAMPSHIRE, USA:MAINE, USA:NEW YORK | 0.006 6 40 | country
+    home region:CANADA/QUEBEC, region:CANADA/ONTARIO, region:CANADA/NEW BRUNSWICK, region:CANADA/NOVA SCOTIA, region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/NEW YORK | 0.006 6 40 | country
     # Sugar maples tapped in early spring: bare grey trunks, a tin sap bucket hung on each one.
     repeat 4 0 0 3.5
     tube 0 0 -5 0 6 -5 0.28 6 6A6058
@@ -79,7 +79,7 @@ shape SAP_BUCKET_MAPLES
     cyl -2.65 0.9 -3.2 0.16 0.18 0.3 8 B8B8B8 shiny
 
 shape CANADA_GEESE
-    home CANADA, USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:NEW YORK, USA:MASSACHUSETTS, USA:OHIO, USA:PENNSYLVANIA | 0.006 4 40 | country free
+    home CANADA, region:USA/MINNESOTA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/NEW YORK, region:USA/MASSACHUSETTS, region:USA/OHIO, region:USA/PENNSYLVANIA | 0.006 4 40 | country free
     # A flock of Canada geese on the grass: brown bodies, long black necks, a white chin strap, some grazing.
     repeat 4 1.0 0 1.1
     animal canadagoose -1.5 0 -2 90 stand scale 1.3
@@ -87,7 +87,7 @@ shape CANADA_GEESE
     animal canadagoose 0.5 0 1 90 graze scale 1.3
 
 shape BEAVER_POND
-    home CANADA, USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:MAINE, USA:NEW YORK, USA:ALASKA, USA:MONTANA, ARGENTINA:TIERRA DEL FUEGO, CHILE:MAGALLANES | 0.005 8 60 | country free
+    home CANADA, region:USA/MINNESOTA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/MAINE, region:USA/NEW YORK, region:USA/ALASKA, region:USA/MONTANA, region:ARGENTINA/TIERRA DEL FUEGO, region:CHILE/MAGALLANES | 0.005 8 60 | country free
     # A beaver pond: a dome of piled sticks and mud in the still water, a dam across the stream, gnawed stumps on the bank.
     box 0 0.02 0 5 0.02 7 3A4A4A water
     blob -0.5 0 0 1.8 1.2 2.0 6A5A48 0.5
@@ -102,7 +102,7 @@ shape BEAVER_POND
     animal beaver 1.5 0.02 3 90 swim scale 1.11 coat 5A3A22
 
 shape CURLING_RINK
-    home CANADA:SASKATCHEWAN, CANADA:MANITOBA, CANADA:ALBERTA, CANADA:ONTARIO, CANADA:NEWFOUNDLAND AND LABRADOR, SCOTLAND | 0.003 8 50 | town
+    home region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA, region:CANADA/ALBERTA, region:CANADA/ONTARIO, region:CANADA/NEWFOUNDLAND AND LABRADOR, country:SCOTLAND | 0.003 8 50 | town
     # A small-town curling rink: a long low hall under a shallow barrel roof, the target rings painted on its side.
     box 0 2 0 6 2 15 C8C0B0
     tube 0 -1.5 -15 0 -1.5 15 6.5 16 7A8088
@@ -113,7 +113,7 @@ shape CURLING_RINK
     box 6.03 3.4 0 0.02 0.4 3 2A4A8A
 
 shape CANOLA_FIELD
-    home CANADA:ALBERTA, CANADA:SASKATCHEWAN, CANADA:MANITOBA, USA:NORTH DAKOTA, GERMANY, POLAND, CZECHIA, ENGLAND, DENMARK, SWEDEN, LITHUANIA, LATVIA, INDIA:PUNJAB, INDIA:HARYANA, INDIA:RAJASTHAN, INDIA:UTTAR PRADESH, BANGLADESH, NEPAL, FRANCE, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:SOUTH AUSTRALIA, AUSTRALIA:VICTORIA, AUSTRALIA:NEW SOUTH WALES, CHINA:QINGHAI, CHINA:YUNNAN, CHINA:JIANGXI | 0.006 8 70 | country
+    home region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA, region:USA/NORTH DAKOTA, country:GERMANY, POLAND, CZECHIA, ENGLAND, DENMARK, SWEDEN, LITHUANIA, LATVIA, region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/RAJASTHAN, region:INDIA/UTTAR PRADESH, country:BANGLADESH, NEPAL, FRANCE, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/NEW SOUTH WALES, region:CHINA/QINGHAI, region:CHINA/YUNNAN, region:CHINA/JIANGXI | 0.006 8 70 | country
     # A field of canola in bloom: a sea of bright yellow to the horizon, a farm track running through it.
     box 0 0.5 -6 6 0.5 5 B8B030
     box 0 0.5 6 6 0.5 5 B8B030
@@ -123,7 +123,7 @@ shape CANOLA_FIELD
     blob 0 1.05 2 5.9 0.12 0.9 F2E040 0.5
 
 shape NORTHERN_POST_HOUSE
-    home CANADA:NUNAVUT, CANADA:YUKON, CANADA:NEWFOUNDLAND AND LABRADOR, CANADA:MANITOBA, CANADA:QUEBEC | 0.004 6 50
+    home region:CANADA/NUNAVUT, region:CANADA/YUKON, region:CANADA/NEWFOUNDLAND AND LABRADOR, region:CANADA/MANITOBA, region:CANADA/QUEBEC | 0.004 6 50
     # An old fur trade post: white clapboard walls with red trim, a red roof, a flagpole by the door.
     box 0 1.8 0 3 1.8 5 F6F6F2
     gable 0 3.6 0 3.2 5.2 1.6 0.3 B82A22 F6F6F2
@@ -136,7 +136,7 @@ shape NORTHERN_POST_HOUSE
     box 5 7.5 -2.4 0.02 0.4 0.6 C82A2A
 
 shape GIANT_PYSANKA
-    home CANADA:ALBERTA, CANADA:SASKATCHEWAN, CANADA:MANITOBA | 0.002 6 40 | free
+    home region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA | 0.002 6 40 | free
     # A giant painted Easter egg on its pedestal in a prairie town: deep blue with bands of gold and bronze.
     cyl 0 0 0 1.2 0.8 2.5 8 8A8680
     blob 0 6 0 2.5 3.5 2.5 2A2A6A
@@ -147,7 +147,7 @@ shape GIANT_PYSANKA
     halo 0 6.75 0 2.43 0.08 16 A86A2A
 
 shape SEALSKIN_FRAMES
-    home CANADA:NUNAVUT, CANADA:NEWFOUNDLAND AND LABRADOR, GREENLAND | 0.006 4 30
+    home region:CANADA/NUNAVUT, region:CANADA/NEWFOUNDLAND AND LABRADOR, country:GREENLAND | 0.006 4 30
     # Sealskins stretched on wooden frames to dry in the wind beside a house of the far north.
     repeat 4 0 0 1.8
     blob 0 1.0 -2.7 0.03 0.75 0.5 C8B8A0
@@ -161,7 +161,7 @@ shape SEALSKIN_FRAMES
     tube 0 0.15 -3.35 0 0.15 -2.05 0.03 3 6A5A48
 
 shape PERMAFROST_HOUSES
-    home CANADA:NUNAVUT, CANADA:YUKON, USA:ALASKA, RUSSIA:FAR EAST, NORWAY:SVALBARD, RUSSIA:SIBERIA | 0.008 6 40 | pastel
+    home region:CANADA/NUNAVUT, region:CANADA/YUKON, region:USA/ALASKA, region:RUSSIA/FAR EAST, region:NORWAY/SVALBARD, region:RUSSIA/SIBERIA | 0.008 6 40 | pastel
     # Houses of the far north raised on steel piles above the permafrost: bright siding, small windows, an oil tank by the door.
     repeat 3 0 0 2.4
     tube 2 0 -6.4 2 1.2 -6.4 0.1 4 6A6A6A
@@ -182,7 +182,7 @@ shape PERMAFROST_HOUSES
     tbox 3.4 0 5 0.6 0.4 2.4 1.2 5 0.1 0.4 7A7A70
 
 shape MUSKOXEN
-    home CANADA:NUNAVUT, CANADA:YUKON, USA:ALASKA, NORWAY | 0.004 8 60 | cold free
+    home region:CANADA/NUNAVUT, region:CANADA/YUKON, region:USA/ALASKA, country:NORWAY | 0.004 8 60 | cold free
     # Muskoxen on the tundra: humped and shaggy, their long dark coats nearly brushing the ground, horns curving down.
     repeat 2 2 0 -2.5
     blob 0 1.0 0 0.55 0.7 1.0 3A2E26 0.3
@@ -210,7 +210,7 @@ shape MUSKOXEN
     tube -0.3 0.3 -0.6 -0.3 0 -0.6 0.09 4 B8A890
 
 shape MOUNTAIN_GOATS
-    home CANADA:BRITISH COLUMBIA, CANADA:ALBERTA, CANADA:YUKON, USA:MONTANA, USA:WASHINGTON, USA:IDAHO, USA:ALASKA, USA:COLORADO | 0.004 8 60 | country free
+    home region:CANADA/BRITISH COLUMBIA, region:CANADA/ALBERTA, region:CANADA/YUKON, region:USA/MONTANA, region:USA/WASHINGTON, region:USA/IDAHO, region:USA/ALASKA, region:USA/COLORADO | 0.004 8 60 | country free
     # Mountain goats on a rocky outcrop: shaggy white coats, little black horns, sure-footed on the ledges.
     blob 0 0.8 0 2.5 1.6 3 8A8680 0.5
     blob -1 2 1 1.4 1.2 1.4 9A9690 0.5
@@ -218,13 +218,13 @@ shape MOUNTAIN_GOATS
     animal mountaingoat 0.8 2.15 -1.2 90 stand scale 0.8 coat F2F2EE
 
 shape BIGHORN_RAM
-    home CANADA:ALBERTA, CANADA:BRITISH COLUMBIA, USA:WYOMING, USA:MONTANA, USA:COLORADO, USA:IDAHO, USA:NEVADA, USA:UTAH, USA:ARIZONA | 0.004 6 50 | country free
+    home region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA, region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/IDAHO, region:USA/NEVADA, region:USA/UTAH, region:USA/ARIZONA | 0.004 6 50 | country free
     # A bighorn ram by the road cut: brown with a white rump, massive horns curled round his ears.
     blob -2.5 1.5 0 1.5 1.5 3 A89070 0.5
     animal bighorn 0 0 0 90 stand scale 1.22 coat 8A6A4A
 
 shape QUEBEC_BELLCAST_HOUSE
-    home CANADA:QUEBEC | 0.01 4 40 | country
+    home region:CANADA/QUEBEC | 0.01 4 40 | country
     # A Quebec farmhouse: fieldstone walls, a steep tin roof flaring out at the eaves like a bell over the long gallery, dormers.
     box 0 1.6 0 3.5 1.6 5 B8B0A0
     windows 3.52 0.3 -4.5 0 1 9 2.6 0.4 3
@@ -258,7 +258,7 @@ shape STREET_LETTER_BOX
     box 0 0.03 0 0.35 0.03 0.35 6A6A6A
 
 shape CEDAR_PLANK_HOUSE
-    home CANADA:BRITISH COLUMBIA, USA:WASHINGTON, USA:ALASKA | 0.003 8 60 | coast
+    home region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, region:USA/ALASKA | 0.003 8 60 | coast
     # A cedar plank big house by the shore: a wide low gabled front of weathered planks with a great painted design, carved posts at the door.
     box 0 2.2 0 7 2.2 5 8A6A50
     mirror
@@ -278,7 +278,7 @@ shape CEDAR_PLANK_HOUSE
     blob 7.65 3.8 2 0.1 0.35 0.28 A82A22
 
 shape WIGWAM_BURNER
-    home CANADA:BRITISH COLUMBIA, USA:OREGON, USA:IDAHO, USA:MONTANA, USA:WASHINGTON | 0.003 10 70 | country
+    home region:CANADA/BRITISH COLUMBIA, region:USA/OREGON, region:USA/IDAHO, region:USA/MONTANA, region:USA/WASHINGTON | 0.003 10 70 | country
     # A rusty old wigwam burner at a closed sawmill: a tall steel cone with a mesh dome on top, the mill shed beside it.
     cyl 0 0 0 5 2 14 14 8A4A2A
     dome 0 14 0 2 1.4 3A3A3A
@@ -289,7 +289,7 @@ shape WIGWAM_BURNER
     blob 6 0 4 3 1.5 3 A89070 0.4
 
 shape SNOW_PLOW_TRUCK
-    home CANADA, USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:MAINE, USA:NEW HAMPSHIRE, USA:NEW YORK, USA:NORTH DAKOTA, USA:ALASKA, USA:COLORADO, USA:WYOMING, USA:MONTANA | 0.003 4 30
+    home CANADA, region:USA/MINNESOTA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/MAINE, region:USA/NEW HAMPSHIRE, region:USA/NEW YORK, region:USA/NORTH DAKOTA, region:USA/ALASKA, region:USA/COLORADO, region:USA/WYOMING, region:USA/MONTANA | 0.003 4 30
     # A snowplough truck parked at the town garage: orange cab, a big angled blade in front, a salt hopper behind.
     vehicle
     cabfront 0 1.9 2.2 1.2 0.9 1.0 E8701E
@@ -307,7 +307,7 @@ shape SNOW_PLOW_TRUCK
     box 0 2.85 2.2 0.6 0.06 0.15 F2A21E glow
 
 shape PRAIRIE_STATION
-    home CANADA:SASKATCHEWAN, CANADA:MANITOBA, CANADA:ALBERTA, CANADA:ONTARIO, USA:NORTH DAKOTA, USA:MONTANA, USA:MINNESOTA | 0.003 8 60 | country
+    home region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA, region:CANADA/ALBERTA, region:CANADA/ONTARIO, region:USA/NORTH DAKOTA, region:USA/MONTANA, region:USA/MINNESOTA | 0.003 8 60 | country
     # A little wooden railway station on the prairie: ox-blood red with cream trim, a wide hipped roof over the platform.
     box 0 1.8 0 2.5 1.8 6 8A2A1E
     hip 0 3.6 0 3.6 7 1.6 0.2 4A4A4A
@@ -323,7 +323,7 @@ shape PRAIRIE_STATION
     box 8 0.32 0 0.05 0.05 12 8A8A8A
 
 shape COD_FLAKES
-    home CANADA:NEWFOUNDLAND AND LABRADOR, CANADA:NOVA SCOTIA | 0.006 6 40 | coast
+    home region:CANADA/NEWFOUNDLAND AND LABRADOR, region:CANADA/NOVA SCOTIA | 0.006 6 40 | coast
     # Cod flakes by the harbour: low platforms of spruce poles on stilts, split salt cod spread out on them to dry.
     repeat 4 0 0 2.5
     box 0 1.0 -3.75 1.8 0.04 1.2 8A7A60
@@ -341,7 +341,7 @@ shape COD_FLAKES
     blob -0.8 1.06 -4.3 0.25 0.02 0.18 E8E0C8
 
 shape PUFFINS_ON_ROCK
-    home CANADA:NEWFOUNDLAND AND LABRADOR, ICELAND, NORWAY, SCOTLAND, WALES, IRELAND | 0.004 8 50 | coast free
+    home region:CANADA/NEWFOUNDLAND AND LABRADOR, country:ICELAND, NORWAY, SCOTLAND, WALES, IRELAND | 0.004 8 50 | coast free
     # Puffins on a grassy sea rock: black backs, white fronts, big striped orange beaks.
     blob 0 0.8 0 2.4 1.0 3 7A7068 0.5
     blob 0 1.6 0 2 0.4 2.6 6A8A4A 0.4
@@ -349,7 +349,7 @@ shape PUFFINS_ON_ROCK
     animal puffin -1 1.95 -2 0 stand scale 1.3
 
 shape LOG_DECK
-    home CANADA:BRITISH COLUMBIA, CANADA:ONTARIO, CANADA:QUEBEC, CANADA:NEW BRUNSWICK, USA:OREGON, USA:WASHINGTON, USA:MAINE, USA:IDAHO, SWEDEN, FINLAND, NORWAY | 0.006 6 50 | country
+    home region:CANADA/BRITISH COLUMBIA, region:CANADA/ONTARIO, region:CANADA/QUEBEC, region:CANADA/NEW BRUNSWICK, region:USA/OREGON, region:USA/WASHINGTON, region:USA/MAINE, region:USA/IDAHO, country:SWEDEN, FINLAND, NORWAY | 0.006 6 50 | country
     # A log deck at the landing: long stacked logs with pale cut ends to the road, waiting for the truck.
     repeat 8 0 0 0.62
     tube 0 0.3 -2.2 -8 0.3 -2.2 0.3 8 7A6A50
@@ -365,7 +365,7 @@ shape LOG_DECK
     hoop 0.01 1.38 -1.28 0.22 0.1 8 D8C8A0
 
 shape BLUE_AGAVE_FIELD
-    home MEXICO:JALISCO, MEXICO:GUANAJUATO, MEXICO:NAYARIT, MEXICO:MICHOACAN, MEXICO:TAMAULIPAS | 0.01 6 70 | country
+    home region:MEXICO/JALISCO, region:MEXICO/GUANAJUATO, region:MEXICO/NAYARIT, region:MEXICO/MICHOACAN, region:MEXICO/TAMAULIPAS | 0.01 6 70 | country
     # A field of blue agave: rows of spiky silver-blue rosettes on red earth, running away from the road.
     box -5 0.02 0 6 0.02 6 9A4A2A
     repeat 6 0 0 2
@@ -430,7 +430,7 @@ shape FRUIT_CUP_CART
     spire 0 2.3 0 1.3 0.5 8 E83A2A
 
 shape CENOTE
-    home MEXICO:YUCATAN, MEXICO:QUINTANA ROO, MEXICO:CAMPECHE | 0.004 8 60 | country free
+    home region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/CAMPECHE | 0.004 8 60 | country free
     # A cenote: a round sinkhole in the limestone, its turquoise water far below a ring of rock, roots and vines hanging down.
     halo 0 0.3 0 4 0.5 14 C8C0A8
     cyl 0 0.15 0 3.6 3.6 0.05 14 2AB8C8 water
@@ -452,7 +452,7 @@ shape TOPES_SIGN
     box 0.07 2.3 0 0.01 0.04 0.2 1E1E1E
 
 shape NOPAL_ROWS
-    home MEXICO:MEXICO CITY, MEXICO:MEXICO STATE, MEXICO:HIDALGO, MEXICO:ZACATECAS, MEXICO:SAN LUIS POTOSI, MEXICO:AGUASCALIENTES, MEXICO:PUEBLA, MEXICO:TLAXCALA | 0.008 6 60 | country
+    home region:MEXICO/MEXICO CITY, region:MEXICO/MEXICO STATE, region:MEXICO/HIDALGO, region:MEXICO/ZACATECAS, region:MEXICO/SAN LUIS POTOSI, region:MEXICO/AGUASCALIENTES, region:MEXICO/PUEBLA, region:MEXICO/TLAXCALA | 0.008 6 60 | country
     # A nopal plantation: rows of paddle cactus grown for the kitchen, fat green pads stacked on each other.
     repeat 5 0 0 2
     blob 0 0.5 -4 0.08 0.5 0.4 5A8A4A
@@ -470,7 +470,7 @@ shape NOPAL_ROWS
     blob -4 1.15 -4.3 0.08 0.36 0.3 6A9A50
 
 shape LIENZO_CHARRO
-    home MEXICO:JALISCO, MEXICO:ZACATECAS, MEXICO:AGUASCALIENTES, MEXICO:GUANAJUATO, MEXICO:MICHOACAN, MEXICO:DURANGO, MEXICO:CHIHUAHUA, MEXICO:SONORA, MEXICO:HIDALGO | 0.003 10 70 | country
+    home region:MEXICO/JALISCO, region:MEXICO/ZACATECAS, region:MEXICO/AGUASCALIENTES, region:MEXICO/GUANAJUATO, region:MEXICO/MICHOACAN, region:MEXICO/DURANGO, region:MEXICO/CHIHUAHUA, region:MEXICO/SONORA, region:MEXICO/HIDALGO | 0.003 10 70 | country
     # A charro arena: a long chute opening into a round ring, whitewashed walls, a few tiers of seats and a painted gate.
     halo 0 1 0 10 0.6 20 F2EEE2
     box 0 0.02 0 9.5 0.02 9.5 C8A070
@@ -481,7 +481,7 @@ shape LIENZO_CHARRO
     box 3.82 1 -12 0.02 0.8 1.2 C82A2A
 
 shape VOLADORES_POLE
-    home MEXICO:VERACRUZ, MEXICO:PUEBLA, MEXICO:MEXICO CITY | 0.002 6 40 | free
+    home region:MEXICO/VERACRUZ, region:MEXICO/PUEBLA, region:MEXICO/MEXICO CITY | 0.002 6 40 | free
     # A flyers' pole in the plaza: a tall pole with the little square frame at its top, the ropes wound round it.
     tube 0 0 0 0 24 0 0.3 8 8A6A48
     box 0 24.2 0 0.7 0.1 0.7 8A6A48
@@ -496,7 +496,7 @@ shape VOLADORES_POLE
     blob 1.4 17.6 1.4 0.15 0.3 0.15 C82A2A
 
 shape TILED_FOUNTAIN
-    home MEXICO:PUEBLA, MEXICO:GUANAJUATO, MEXICO:JALISCO, MEXICO:OAXACA, MEXICO:QUERETARO, MEXICO:MEXICO CITY, MEXICO:TLAXCALA | 0.003 4 30 | town free
+    home region:MEXICO/PUEBLA, region:MEXICO/GUANAJUATO, region:MEXICO/JALISCO, region:MEXICO/OAXACA, region:MEXICO/QUERETARO, region:MEXICO/MEXICO CITY, region:MEXICO/TLAXCALA | 0.003 4 30 | town free
     # A tiled fountain in the square: an octagonal basin dressed in blue and white tiles, a stone bowl and jet in its middle.
     cyl 0 0 0 2.2 2.2 0.55 8 2A4A9A
     cyl 0 0.55 0 2.0 2.0 0.04 8 4A9AC8 water
@@ -506,7 +506,7 @@ shape TILED_FOUNTAIN
     tube 0 1.8 0 0 2.6 0 0.06 4 C8E8F0 glass
 
 shape TRICYCLE_TAXI
-    home MEXICO:YUCATAN, MEXICO:QUINTANA ROO, MEXICO:CAMPECHE, MEXICO:TABASCO, MEXICO:CHIAPAS, MEXICO:VERACRUZ | 0.004 2 15 | town
+    home region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/CAMPECHE, region:MEXICO/TABASCO, region:MEXICO/CHIAPAS, region:MEXICO/VERACRUZ | 0.004 2 15 | town
     # A pedal taxi of the Yucatan: a bench for two in front of the rider, a little striped canopy over them.
     box 0 0.65 0.7 0.6 0.1 0.35 2A6AC8
     box 0 0.95 0.45 0.6 0.25 0.08 2A6AC8
@@ -520,7 +520,7 @@ shape TRICYCLE_TAXI
 person 0 0 -0.68 90 ride man seat 0.8 top tshirt F2F2EE bottom trousers 3A3A4A hat cap C82A2A hand 0.2 0.95 -0.15 hand -0.2 0.95 -0.15
 
 shape CITY_MICROBUS
-    home MEXICO:MEXICO CITY, MEXICO:MEXICO STATE, MEXICO:PUEBLA, MEXICO:JALISCO, MEXICO:NUEVO LEON | 0.004 3 20 | town
+    home region:MEXICO/MEXICO CITY, region:MEXICO/MEXICO STATE, region:MEXICO/PUEBLA, region:MEXICO/JALISCO, region:MEXICO/NUEVO LEON | 0.004 3 20 | town
     # A city microbus: a boxy green and white minibus, the route painted across its windscreen.
     vehicle
     busbody 0 1.3 0 1.0 0.85 3 F2F2EE
@@ -536,7 +536,7 @@ shape CITY_MICROBUS
     box 1.008 0.75 0 0.0375 0.25 2.85 3A9A4A
 
 shape JACARANDA_TREES
-    home MEXICO:MEXICO CITY, MEXICO:JALISCO, MEXICO:PUEBLA, MEXICO:MORELOS, SOUTH AFRICA, ZIMBABWE, AUSTRALIA, ARGENTINA, PORTUGAL | 0.006 6 50
+    home region:MEXICO/MEXICO CITY, region:MEXICO/JALISCO, region:MEXICO/PUEBLA, region:MEXICO/MORELOS, country:SOUTH AFRICA, ZIMBABWE, AUSTRALIA, ARGENTINA, PORTUGAL | 0.006 6 50
     # Jacarandas in bloom: spreading crowns of lavender blue over the avenue, the fallen petals on the ground.
     tube 0 0 -3 0 3 -3 0.25 6 5A4A40
     tube 0 2.6 -3 1.5 4.2 -2.5 0.12 4 5A4A40
@@ -547,7 +547,7 @@ shape JACARANDA_TREES
     box 0 0.02 0.5 3 0.02 7 9A7AC8
 
 shape FLAME_TREE
-    home MEXICO:YUCATAN, MEXICO:QUINTANA ROO, MEXICO:VERACRUZ, MEXICO:GUERRERO, MEXICO:OAXACA, MEXICO:COLIMA, CUBA, JAMAICA, DOMINICAN REPUBLIC, BAHAMAS, MADAGASCAR, INDIA, AUSTRALIA, MAURITIUS | 0.004 6 50 | tropical free
+    home region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/VERACRUZ, region:MEXICO/GUERRERO, region:MEXICO/OAXACA, region:MEXICO/COLIMA, country:CUBA, JAMAICA, DOMINICAN REPUBLIC, BAHAMAS, MADAGASCAR, INDIA, AUSTRALIA, MAURITIUS | 0.004 6 50 | tropical free
     # A flame tree: a wide flat umbrella of a crown ablaze with scarlet flowers over a short grey trunk.
     tube 0 0 0 0 2.5 0 0.35 6 8A8478
     tube 0 2.3 0 2 3.6 0.5 0.15 4 8A8478
@@ -557,7 +557,7 @@ shape FLAME_TREE
     blob 0.5 3.8 0.5 3.6 0.6 3.4 4A7A2A 0.4
 
 shape BOUGAINVILLEA_WALL
-    home MEXICO, CUBA, DOMINICAN REPUBLIC, SPAIN:ANDALUSIA, GREECE, CYPRUS, MALTA, MOROCCO, BRAZIL, PHILIPPINES | 0.006 3 25 | town
+    home MEXICO, CUBA, DOMINICAN REPUBLIC, region:SPAIN/ANDALUSIA, country:GREECE, CYPRUS, MALTA, MOROCCO, BRAZIL, PHILIPPINES | 0.006 3 25 | town
     # A whitewashed garden wall spilling over with bougainvillea in magenta, a little wooden door set into it.
     box 0 1.2 0 0.25 1.2 5 F2EEE2
     box 0.26 0.9 1.5 0.02 0.9 0.6 6A3A22
@@ -567,7 +567,7 @@ shape BOUGAINVILLEA_WALL
     blob -0.6 2.8 0 0.8 0.6 2 4A7A3A 0.5
 
 shape PANGA_BOAT
-    home MEXICO:BAJA CALIFORNIA, MEXICO:BAJA CALIFORNIA SUR, MEXICO:SONORA, MEXICO:SINALOA, MEXICO:NAYARIT, MEXICO:GUERRERO, MEXICO:OAXACA, MEXICO:YUCATAN, MEXICO:QUINTANA ROO, BELIZE, HONDURAS, NICARAGUA, COSTA RICA, PANAMA | 0.004 25 100 | water free
+    home region:MEXICO/BAJA CALIFORNIA, region:MEXICO/BAJA CALIFORNIA SUR, region:MEXICO/SONORA, region:MEXICO/SINALOA, region:MEXICO/NAYARIT, region:MEXICO/GUERRERO, region:MEXICO/OAXACA, region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, country:BELIZE, HONDURAS, NICARAGUA, COSTA RICA, PANAMA | 0.004 25 100 | water free
     # A panga: a long open fibreglass fishing boat with a high bow, an outboard on the stern, a blue stripe on white.
     hull 0 -0.3 0 0.5 3 0 0.6 0.4 0.95 3.8 F2F2EE
     tbox 0 0.4 3.8 0.95 0.01 0 0.9 4.6 0.3 0.01 F2F2EE
@@ -577,7 +577,7 @@ shape PANGA_BOAT
     box 0 0.45 -0.8 0.9 0.04 0.15 C8C0A8
 
 shape MONARCH_FIRS
-    home MEXICO:MICHOACAN, MEXICO:MEXICO STATE | 0.006 6 50 | country
+    home region:MEXICO/MICHOACAN, region:MEXICO/MEXICO STATE | 0.006 6 50 | country
     # The monarch butterflies' winter firs: tall dark firs whose branches hang heavy with orange clusters of resting butterflies.
     repeat 3 0 0 4
     tube 0 0 -4 0 9 -4 0.3 6 4A3A30
@@ -591,7 +591,7 @@ shape MONARCH_FIRS
     blob 0.4 8 -4.4 0.3 0.6 0.4 E8701E 0.5
 
 shape BULLRING
-    home MEXICO, SPAIN:ANDALUSIA, SPAIN:MADRID, SPAIN:CASTILE AND LEON, PORTUGAL, COLOMBIA, PERU, ECUADOR, VENEZUELA, FRANCE:OCCITANIE | 0.002 15 100 | town
+    home MEXICO, region:SPAIN/ANDALUSIA, region:SPAIN/MADRID, region:SPAIN/CASTILE AND LEON, country:PORTUGAL, COLOMBIA, PERU, ECUADOR, VENEZUELA, region:FRANCE/OCCITANIE | 0.002 15 100 | town
     # An old bullring: a round whitewashed wall with arched openings and ochre trim, the flag above its gate.
     cyl 0 0 0 12 12 8 24 F2EEE2
     halo 0 8.1 0 12.05 0.3 24 C8984A
@@ -603,7 +603,7 @@ shape BULLRING
     box 12.4 11.5 0.6 0.02 0.4 0.6 E8C21E
 
 shape IGUANA_ON_WALL
-    home MEXICO:YUCATAN, MEXICO:QUINTANA ROO, MEXICO:CAMPECHE, MEXICO:OAXACA, MEXICO:GUERRERO, MEXICO:COLIMA, MEXICO:JALISCO, MEXICO:NAYARIT, BELIZE, GUATEMALA, HONDURAS, COSTA RICA, NICARAGUA, PANAMA | 0.006 3 25 | country
+    home region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/CAMPECHE, region:MEXICO/OAXACA, region:MEXICO/GUERRERO, region:MEXICO/COLIMA, region:MEXICO/JALISCO, region:MEXICO/NAYARIT, country:BELIZE, GUATEMALA, HONDURAS, COSTA RICA, NICARAGUA, PANAMA | 0.006 3 25 | country
     # Iguanas sunning on an old stone wall: grey-green and spiny-backed, their long striped tails hanging down.
     repeat 8 0 0 1
     blob 0 0.5 -3.5 0.4 0.5 0.55 B8B0A0 0.5
@@ -611,7 +611,7 @@ shape IGUANA_ON_WALL
     animal iguana 0 0.98 1.5 90 lie scale 0.75 coat 8A8A6A
 
 shape CARDON_CACTUS
-    home MEXICO:BAJA CALIFORNIA, MEXICO:BAJA CALIFORNIA SUR, MEXICO:SONORA | 0.008 8 70 | country free
+    home region:MEXICO/BAJA CALIFORNIA, region:MEXICO/BAJA CALIFORNIA SUR, region:MEXICO/SONORA | 0.008 8 70 | country free
     # A cardon: the giant cactus of Baja, many thick ribbed arms rising from a short trunk like a candelabra.
     cyl 0 0 0 0.6 0.55 2.5 10 6A8A5A
     cyl 0 2.5 0 0.5 0.45 9 10 6A8A5A
@@ -623,7 +623,7 @@ shape CARDON_CACTUS
     cyl 0.3 3 -1.5 0.38 0.33 4.5 10 6A8A5A
 
 shape BOOJUM_TREE
-    home MEXICO:BAJA CALIFORNIA | 0.008 6 60 | country free
+    home region:MEXICO/BAJA CALIFORNIA | 0.008 6 60 | country free
     # Boojum trees: tall tapering grey columns like upside-down carrots, bristling with twigs, sometimes bent over in an arch.
     cyl 0 0 0 0.6 0.1 11 8 B8B090
     repeat 10 0 1 0
@@ -673,7 +673,7 @@ shape GIANT_MEXICAN_FLAG
     blob 0 47 4 0.08 0.6 0.6 8A6A3A
 
 shape OX_PLOUGH
-    home MEXICO:OAXACA, MEXICO:CHIAPAS, MEXICO:GUERRERO, MEXICO:MICHOACAN, MEXICO:PUEBLA, GUATEMALA, PERU, BOLIVIA, ETHIOPIA, INDIA, NEPAL, MYANMAR, CUBA | 0.004 6 50 | country free
+    home region:MEXICO/OAXACA, region:MEXICO/CHIAPAS, region:MEXICO/GUERRERO, region:MEXICO/MICHOACAN, region:MEXICO/PUEBLA, country:GUATEMALA, PERU, BOLIVIA, ETHIOPIA, INDIA, NEPAL, MYANMAR, CUBA | 0.004 6 50 | country free
     # A farmer ploughing behind a yoke of oxen: two pale oxen under a wooden yoke, the plough cutting the dark furrow.
     box -2 0.02 0 3 0.02 4 5A4030
     repeat 2 0.9 0 0

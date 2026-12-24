@@ -1028,6 +1028,8 @@ int main( int argc, char **argv )
             PlateContext florida = plateContextOf( "USA" ), california = florida;
             florida.m_region = "FLORIDA";
             california.m_region = "CALIFORNIA";
+            florida.m_is = countryPlace( "USA", "FLORIDA" );
+            california.m_is = countryPlace( "USA", "CALIFORNIA" );
             const PlateContext portugal = plateContextOf( "PORTUGAL" );
             int                older = 0;
             for ( uint64_t seed = 1; seed <= 1000; ++seed )
@@ -1327,11 +1329,11 @@ int main( int argc, char **argv )
         }
         {   // The data shapes that drive: the "drives" lines, their meshes, what comes where.
             DrivesRule r;
-            const bool driveRead = parseDrives( "12 city pace 0.6 truck two-wheeler paint FF0000,00FF00 in INDIA:GOA, UAE", r ) &&
+            const bool driveRead = parseDrives( "12 city pace 0.6 truck two-wheeler paint FF0000,00FF00 in region:INDIA/GOA, country:UAE", r ) &&
                               r.m_share == 12.0f && r.m_where == DriveWhereE::CITY && r.m_pace == 0.6f && r.m_truck &&
-                              r.m_twoWheeler && r.m_paints.size() == 2 && r.m_paints[1].g == 255 && r.m_in.size() == 2 &&
-                              r.m_in[0] == "INDIA:GOA" && r.m_in[1] == "UAE" && parseDrives( "3", r ) &&
-                              r.m_where == DriveWhereE::ANYWHERE && r.m_in.empty();
+                              r.m_twoWheeler && r.m_paints.size() == 2 && r.m_paints[1].g == 255 && r.m_hasIn && r.m_in.m_in.m_regions.size() == 1 &&
+                              r.m_in.m_in.m_countries.size() == 1 && parseDrives( "3", r ) &&
+                              r.m_where == DriveWhereE::ANYWHERE && !r.m_hasIn;
             bool refused = true;
             for ( const char *bad : { "", "city", "0", "101", "3 town", "3 pace", "3 pace 9", "3 paint 12345", "3 in", "3x" } )
                 refused = refused && !parseDrives( bad, r );
@@ -1411,7 +1413,7 @@ int main( int argc, char **argv )
                     float sum = 0.0f;
                     for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
                     capped = capped && sum <= SignatureMost + 0.01f;
-                    if ( sum > 0.0f ) countries.insert( d.m_country ), fleets.insert( place.m_fleet );
+                    if ( sum > 0.0f ) countries.insert( d.m_country ), fleets.insert( fleetName( static_cast<FleetE>( place.m_is.m_fleet ) ) );
                 }
             }
             std::printf( "      %zu countries in %zu fleets have vehicles of their own\n", countries.size(), fleets.size() );
@@ -1436,8 +1438,7 @@ int main( int argc, char **argv )
                     if ( !town.count( name ) )
                     {
                         DrivePlace place;
-                        place.m_country = name;
-                        place.m_fleet = fleetName( countryAt( c ).m_fleet );
+                        place.m_is = countryPlace( name );
                         place.m_town = true;
                         float sum = 0.0f;
                         for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
@@ -1460,8 +1461,7 @@ int main( int argc, char **argv )
             Models models;   // no meshes: one model a shape, numbered as the shapes
             for ( size_t i = 0; i < driving.size(); ++i ) models.m_signatureModel.push_back( { static_cast<int>( i ) } );
             DrivePlace india;
-            india.m_country = "INDIA";
-            india.m_fleet = "SOUTH_ASIA";
+            india.m_is = countryPlace( "INDIA" );
             india.m_town = true;
             const std::vector<SignaturePick> mix = signatureMix( india );
             std::vector<int>                 drawn( driving.size(), 0 );
@@ -1506,8 +1506,7 @@ int main( int argc, char **argv )
             for ( int c = 0; c < countryTableSize(); ++c )
             {
                 DrivePlace place;
-                place.m_country = countryAt( c ).m_name;
-                place.m_fleet = fleetName( countryAt( c ).m_fleet );
+                place.m_is = countryPlace( countryAt( c ).m_name );
                 std::set<int> here;
                 for ( bool town : { false, true } )
                 {
@@ -1516,7 +1515,7 @@ int main( int argc, char **argv )
                     for ( const SignaturePick &p : signatureMix( place ) )
                         apart = apart && !driving[static_cast<size_t>( p.m_signature )].m_lorry;
                 }
-                if ( here.size() < 3 ) without += place.m_country + ", ", everyFleet = false;
+                if ( here.size() < 3 ) without += std::string( countryAt( c ).m_name ) + ", ", everyFleet = false;
             }
             std::printf( "      %zu lorries of %zu to %zu triangles; countries with fewer than three: %s\n", lorries, least,
                          most, without.c_str() );
@@ -3401,6 +3400,8 @@ int main( int argc, char **argv )
             const CountryInfo &ci = countryInfo( country );
             LifeContext        ctx;
             ctx.m_country = country;
+            ctx.m_is = countryPlace( country );
+            ctx.m_is = countryPlace( country, region );
             ctx.m_region = region;
             ctx.m_fleet = ci.m_fleet;
             ctx.m_climate = climate;
@@ -3425,7 +3426,7 @@ int main( int argc, char **argv )
             if ( !d.m_country || d.m_underwater || !( d.m_surface.m_fields > 0.0f ) ) continue;
             ++places;
             LifeContext ctx = ctxOf( d.m_country, d.m_region, d.m_climate, d.m_altitude );
-            ctx.m_place = d.m_name;
+            ctx.m_is = d.m_is;
             for ( int m = 0; m < 12; ++m )
                 if ( plantsFor( cropLines(), ctx, m, false ).m_total <= 0.0f ) ++empty;
         }
@@ -4048,6 +4049,7 @@ int main( int argc, char **argv )
                     LifeContext ctx;
                     ctx.m_fleet = ci.m_fleet;
                     ctx.m_country = ci.m_name;
+                    ctx.m_is = countryPlace( ci.m_name );
                     ctx.m_season = season;
                     ctx.m_fresh = true;
                     if ( lifeBelongs( sc, ctx ) ) ++perFleet[static_cast<size_t>( ci.m_fleet )];
@@ -4064,6 +4066,7 @@ int main( int argc, char **argv )
                 LifeContext ctx;
                 ctx.m_fleet = ci.m_fleet;
                 ctx.m_country = country;
+                ctx.m_is = countryPlace( country );
                 ctx.m_season = season;
                 ctx.m_fresh = sc.m_water != 2;
                 if ( sc.m_kind == kind && lifeBelongs( sc, ctx ) ) return true;
@@ -4109,8 +4112,10 @@ int main( int argc, char **argv )
                 site.m_ground = []( float u, float v ) { return Vector3{ v, 0.0f, u }; };
                 site.m_forward = Vector3{ 0.0f, 0.0f, 1.0f };
                 site.m_outward = Vector3{ 1.0f, 0.0f, 0.0f };
-                site.m_ctx.m_country = sc.m_countries.empty() ? nullptr : sc.m_countries[0].c_str();
-                site.m_ctx.m_fleet = sc.m_countries.empty() ? FleetE::EUROPE : countryInfo( site.m_ctx.m_country ).m_fleet;
+                const std::vector<int> &of = sc.m_where.m_in.m_countries;
+                site.m_ctx.m_country = of.empty() ? nullptr : countryAt( of[0] ).m_name;
+                site.m_ctx.m_fleet = countryInfo( site.m_ctx.m_country ).m_fleet;
+                site.m_ctx.m_is = countryPlace( site.m_ctx.m_country );
                 site.m_ctx.m_winter = sc.m_seasons == LifeWinter;
                 site.m_waterY = sc.m_place == LifePlaceE::WATER ? 0.4f : -1e9f;
                 site.m_seed = 99;
@@ -4156,6 +4161,7 @@ int main( int argc, char **argv )
             LifeSite site;
             site.m_ground = []( float u, float v ) { return Vector3{ v, 0.0f, u }; };
             site.m_ctx.m_country = "ENGLAND";
+            site.m_ctx.m_is = countryPlace( "ENGLAND" );
             site.m_ctx.m_fleet = FleetE::BRITISH;
             for ( uint64_t k = 0; k < 30; ++k )
             {
@@ -4181,6 +4187,7 @@ int main( int argc, char **argv )
             {
                 LifeContext ctx;
                 ctx.m_country = country;
+                ctx.m_is = countryPlace( country );
                 ctx.m_fleet = countryInfo( country ).m_fleet;
                 return lifeRider( ctx, share );
             };
@@ -4208,7 +4215,7 @@ int main( int argc, char **argv )
                 LifeContext c;
                 c.m_country = d.m_country;
                 c.m_region = d.m_region;
-                c.m_place = d.m_name;
+                c.m_is = d.m_is;
                 c.m_fleet = countryInfo( d.m_country ).m_fleet;
                 c.m_season = season;
                 c.m_fresh = d.m_fresh;
@@ -4255,7 +4262,7 @@ int main( int argc, char **argv )
                                 if ( sc.m_kind < LifeKindE::SELLERS && sc.m_place == kind && lifeBelongs( sc, cc ) )
                                 {
                                     sum += sc.m_chance;
-                                    for ( const std::string &pn : sc.m_places ) own = own || ( d.m_name && pn == d.m_name );
+                                    for ( const int pn : sc.m_where.m_in.m_places ) own = own || pn == d.m_is.m_key;
                                 }
                             if ( own )
                             {
@@ -4314,7 +4321,7 @@ int main( int argc, char **argv )
                 check( worstVns <= 0.45f + 1e-4f && bathes && !others,
                        "Varanasi has bathers at its ghats and its chances add up to at most 0.45" );
                 LifeScene left;
-                check( lifeParseWhere( "all, -place:VARANASI", left ) && left.m_notPlaces.size() == 1 &&
+                check( lifeParseWhere( "all, -place:VARANASI", left ) && left.m_where.m_out.m_places.size() == 1 &&
                            !lifeParseWhere( "-place:NOWHERE", left ),
                        "a scene can leave a place out" );
             }
@@ -4499,6 +4506,7 @@ int main( int argc, char **argv )
                 LifeContext ctx;
                 ctx.m_fleet = ci.m_fleet;
                 ctx.m_country = country;
+                ctx.m_is = countryPlace( country );
                 ctx.m_season = season;
                 if ( sc.m_kind == kind && lifeBelongs( sc, ctx ) ) return true;
             }
@@ -4523,8 +4531,10 @@ int main( int argc, char **argv )
                 if ( run ) out.m_games = &games;
                 LifeSite site;
                 site.m_ground = []( float u, float v ) { return Vector3{ v, 0.0f, u }; };
-                site.m_ctx.m_country = sc.m_countries.empty() ? nullptr : sc.m_countries[0].c_str();
-                site.m_ctx.m_fleet = sc.m_countries.empty() ? FleetE::EUROPE : countryInfo( site.m_ctx.m_country ).m_fleet;
+                const std::vector<int> &of = sc.m_where.m_in.m_countries;
+                site.m_ctx.m_country = of.empty() ? nullptr : countryAt( of[0] ).m_name;
+                site.m_ctx.m_fleet = countryInfo( site.m_ctx.m_country ).m_fleet;
+                site.m_ctx.m_is = countryPlace( site.m_ctx.m_country );
                 site.m_ctx.m_winter = sc.m_seasons == LifeWinter;
                 site.m_seed = 5;
                 if ( !lifeBuild( sc, site, out ) ) continue;
@@ -4714,6 +4724,7 @@ int main( int argc, char **argv )
             for ( const char *country : { "ITALY", "INDIA", "THAILAND", "BRAZIL", "NIGERIA", "CHINA" } )
             {
                 site.m_ctx.m_country = country;
+                site.m_ctx.m_is = countryPlace( country );
                 site.m_ctx.m_fleet = countryInfo( country ).m_fleet;
                 for ( uint64_t k = 1; k <= 24; ++k )
                 {
@@ -5497,6 +5508,7 @@ int main( int argc, char **argv )
                         if ( style && style->m_lot > 0 ) site.m_houses = style;
                     }
                     site.m_ctx.m_country = place->m_country;
+                    site.m_ctx.m_is = countryPlace( place->m_country );
                     site.m_ctx.m_fleet = countryInfo( place->m_country ).m_fleet;
                     site.m_at = [j]( float t, float away, float y )
                     { return Vector3{ away, y, ( static_cast<float>( j ) + t ) * SegmentLength }; };

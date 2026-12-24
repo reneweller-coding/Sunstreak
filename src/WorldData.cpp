@@ -14,6 +14,7 @@
 
 #include "Data.h"
 #include "Drives.h"
+#include "Where.h"
 #include "Music.h"
 #include "Rng.h"
 #include "WorldBuilder.h"
@@ -725,12 +726,6 @@ static_assert( std::size( BiomeNames ) == static_cast<size_t>( BiomeE::COUNT ), 
 static_assert( std::size( PropNames ) == static_cast<size_t>( PropKindE::COUNT ), "PropNames follows PropKindE" );
 
 const char *const ClimateNames[] = { "NONE", "TEMPERATE", "TROPICAL", "ARID", "COLD" };   ///< ClimateE
-const char *const FleetNames[] = {
-    "EUROPE",    "NORTH_AMERICA", "BRITISH", "LATIN",  "SOUTH_ASIA", "SOUTHEAST_ASIA",
-    "EAST_ASIA", "OCEANIA",       "AFRICA",  "ARABIA", "EASTERN",    "ISLANDS"
-};   ///< FleetE
-static_assert( std::size( FleetNames ) == static_cast<size_t>( FleetE::COUNT ), "FleetNames follows FleetE" );
-
 /** @brief The stations a country's countryside can play, by name. */
 const std::pair<const char *, int> StationNames[] = {
     { "CITYPOP", StationCityPop },   { "KOTO", StationKoto },        { "BOLLYWOOD", StationBollywood },
@@ -1121,7 +1116,7 @@ const std::vector<CountryInfo> &countries()
                 CountryInfo c{};
                 c.m_name = keep( p[0] );
                 c.m_left = p[1] == "L";
-                const int fleet = indexOf( FleetNames, std::size( FleetNames ), p[2] );
+                const int fleet = fleetByName( p[2] );
                 c.m_fleet = static_cast<FleetE>( std::max( 0, fleet ) );
                 c.m_lines = static_cast<uint8_t>( std::max( 0, indexOf( lines, std::size( lines ), p[3] ) ) );
                 c.m_warn = static_cast<uint8_t>( std::max( 0, indexOf( warns, std::size( warns ), p[4] ) ) );
@@ -1284,6 +1279,7 @@ struct Home
     bool    m_shore = false;   ///< PropRule::m_shore
     bool    m_free = false;    ///< PropRule::m_free
     bool    m_away = false;    ///< PropRule::m_away
+    Where   m_barred;          ///< everywhere but where its line's words are left out
 };
 
 /**
@@ -1314,13 +1310,14 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
 {
     std::unordered_map<std::string, std::string> fleetOf;   // country -> "fleet:NAME"
     for ( const CountryInfo &c : countries() )
-        fleetOf.emplace( c.m_name, std::string( "fleet:" ) + FleetNames[static_cast<size_t>( c.m_fleet )] );
+        fleetOf.emplace( c.m_name, std::string( "fleet:" ) + fleetName( c.m_fleet ) );
     std::unordered_map<std::string, std::vector<Home>> homes;   // by where
     for ( const auto &[country, fleet] : fleetOf )
     {
         homes.emplace( country, std::vector<Home>{} );
         homes.emplace( fleet, std::vector<Home>{} );
     }
+    homes.emplace( "all", std::vector<Home>{} );
     for ( const Header &h : places )
     {
         homes.emplace( "place:" + h.m_key, std::vector<Home>{} );
@@ -1335,15 +1332,23 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
                std::all_of( shapes[s].m_homes.begin(), shapes[s].m_homes.end(),
                             []( const std::string &l ) { return l.find( '|' ) == std::string::npos; } );
     };
+    // The name a word of a "home" line has in that map; a word left out has none.
+    auto homeKey = []( const WhereWord &w ) -> std::string
+    {
+        std::string name = w.m_name;
+        if ( w.m_kind == WhereKindE::FLEET ) return "fleet:" + name;
+        if ( w.m_kind == WhereKindE::PLACE ) return "place:" + name;
+        if ( w.m_kind == WhereKindE::REGION )
+            if ( const size_t slash = name.find( '/' ); slash != std::string::npos ) name[slash] = ':';
+        return name;
+    };
     for ( size_t s = 0; s < shapes.size(); ++s )
     {
         // The "drives" lines: they read, their places exist, and the shape has a home to drive in.
         for ( const std::string &line : shapes[s].m_drives )
         {
             DrivesRule rule;
-            const bool good = parseDrives( line, rule ) && !shapes[s].m_homes.empty() &&
-                              std::all_of( rule.m_in.begin(), rule.m_in.end(),
-                                           [&]( const std::string &w ) { return homes.count( w ) > 0; } );
+            const bool good = parseDrives( line, rule ) && !shapes[s].m_homes.empty();
             if ( good ) continue;
             ++g_errors;
             TraceLog( LOG_WARNING, "SUNSTREAK: %s: drives %s", shapes[s].m_name.c_str(), line.c_str() );
@@ -1353,11 +1358,12 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
             const std::vector<std::string> p = splitLine( line, '|' );
             if ( p.size() == 1 && !shapes[s].m_drives.empty() )
             {
-                for ( const std::string &where : splitLine( p[0], ',' ) )
-                    if ( !homes.count( where ) )
+                for ( const WhereWord &w : whereWords( p[0] ) )
+                    if ( !homes.count( homeKey( w ) ) )
                     {
                         ++g_errors;
-                        TraceLog( LOG_WARNING, "SUNSTREAK: %s: no home %s", shapes[s].m_name.c_str(), where.c_str() );
+                        TraceLog( LOG_WARNING, "SUNSTREAK: %s: no home %s in \"%s\"", shapes[s].m_name.c_str(),
+                                  w.m_name.c_str(), line.c_str() );
                     }
                 continue;
             }
@@ -1418,16 +1424,30 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
                     TraceLog( LOG_WARNING, "SUNSTREAK: %s: no tag %s", shapes[s].m_name.c_str(), tag.c_str() );
                 }
             }
-            for ( const std::string &where : splitLine( p[0], ',' ) )
+            const std::vector<WhereWord> words = whereWords( p[0] );
+            // The words left out bar the places they name, whatever else calls them in.
+            std::string barred = "all";
+            for ( const WhereWord &w : words )
+                if ( w.m_not )
+                    barred += ", -" +
+                              std::string( w.m_kind == WhereKindE::FLEET     ? "fleet:"
+                                           : w.m_kind == WhereKindE::PLACE   ? "place:"
+                                           : w.m_kind == WhereKindE::REGION  ? "region:"
+                                                                             : "country:" ) +
+                              w.m_name;
+            parseWhere( barred, h.m_barred, "shapes", line );
+            for ( const WhereWord &w : words )
             {
-                const auto it = homes.find( where );
+                if ( w.m_not ) continue;
+                const auto it = homes.find( homeKey( w ) );
                 if ( it != homes.end() )
                 {
                     it->second.push_back( h );
                     continue;
                 }
                 ++g_errors;   // no such country, region, fleet or place
-                TraceLog( LOG_WARNING, "SUNSTREAK: %s: no home %s", shapes[s].m_name.c_str(), where.c_str() );
+                TraceLog( LOG_WARNING, "SUNSTREAK: %s: no home %s in \"%s\"", shapes[s].m_name.c_str(), w.m_name.c_str(),
+                          line.c_str() );
             }
         }
     }
@@ -1445,6 +1465,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
         keysOf[i].push_back( place.m_country );
         const auto fleet = fleetOf.find( place.m_country );
         if ( fleet != fleetOf.end() ) keysOf[i].push_back( fleet->second );
+        keysOf[i].push_back( "all" );
         for ( const std::string &key : keysOf[i] ) placesOf[key].push_back( i );
     }
     // "town" and "country" only choose among a home's places: where none of them suits, they are dropped.
@@ -1469,7 +1490,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
             const auto it = homes.find( key );
             if ( it == homes.end() ) continue;
             for ( const Home &h : it->second )
-                if ( homeFits( h, d ) && std::none_of( mine.begin(), mine.end(),
+                if ( homeFits( h, d ) && whereFits( h.m_barred, d.m_is ) && std::none_of( mine.begin(), mine.end(),
                                                        [&]( const Home *m ) { return m->m_variant == h.m_variant; } ) )
                     mine.push_back( &h );
         }
@@ -1541,17 +1562,19 @@ void strewLitter( std::vector<BiomeDef> &table )
     {
         int      m_variant;
         float    m_chance, m_nearest, m_farthest;
-        bool     m_solid = false, m_any = false;
-        uint32_t m_fleets = 0;
+        bool     m_solid = false;
+        Where    m_where;
     };
     std::vector<Litter> litter;
     const auto         &shapes = dataShapes();
     for ( size_t s = 0; s < shapes.size(); ++s )
     {
         if ( shapes[s].m_litter.empty() ) continue;
-        const std::vector<std::string> w = splitLine( shapes[s].m_litter, ' ' );
+        // litter CHANCE NEAREST FARTHEST [solid] | WHERE
+        const std::vector<std::string> f = splitLine( shapes[s].m_litter, '|' );
+        const std::vector<std::string> w = splitLine( f.empty() ? std::string() : f[0], ' ' );
         Litter                         l{ compiledLandmarks() + static_cast<int>( s ), 0.0f, 0.0f, 0.0f };
-        if ( w.size() >= 4 )
+        if ( w.size() >= 3 )
         {
             l.m_chance = std::strtof( w[0].c_str(), nullptr );
             l.m_nearest = std::strtof( w[1].c_str(), nullptr );
@@ -1559,20 +1582,16 @@ void strewLitter( std::vector<BiomeDef> &table )
         }
         for ( size_t k = 3; k < w.size(); ++k )
         {
-            const int fleet = indexOf( FleetNames, std::size( FleetNames ), w[k] );
             if ( w[k] == "solid" )
                 l.m_solid = true;
-            else if ( w[k] == "ANY" )
-                l.m_any = true;
-            else if ( fleet >= 0 )
-                l.m_fleets |= 1u << static_cast<unsigned>( fleet );
             else
                 ++g_errors;
         }
-        if ( w.size() < 4 || l.m_chance <= 0.0f || ( !l.m_any && l.m_fleets == 0 ) )
+        if ( w.size() < 3 || l.m_chance <= 0.0f || f.size() != 2 ||
+             !parseWhere( f[1], l.m_where, "shapes", shapes[s].m_litter ) )
         {
             ++g_errors;
-            TraceLog( LOG_WARNING, "SUNSTREAK: %s: litter CHANCE NEAREST FARTHEST [solid] FLEETS",
+            TraceLog( LOG_WARNING, "SUNSTREAK: %s: litter CHANCE NEAREST FARTHEST [solid] | WHERE",
                       shapes[s].m_name.c_str() );
             continue;
         }
@@ -1583,10 +1602,9 @@ void strewLitter( std::vector<BiomeDef> &table )
         // Nothing at an index of 35, the full chance from 85.
         const float amount = clampf( ( d.m_pollution - 35.0f ) / 50.0f, 0.0f, 1.0f );
         if ( !d.m_country || d.m_underwater || amount <= 0.0f ) continue;
-        const uint32_t fleet = 1u << static_cast<unsigned>( countryInfo( d.m_country ).m_fleet );
         for ( const Litter &l : litter )
         {
-            if ( !l.m_any && !( l.m_fleets & fleet ) ) continue;
+            if ( !whereFits( l.m_where, d.m_is ) ) continue;
             PropRule r{};
             r.m_kind = PropKindE::LANDMARK;
             r.m_chance = l.m_chance * amount;
@@ -1686,6 +1704,13 @@ void addDataPlaces( std::vector<BiomeDef> &table )
     for ( size_t i = 0; i < models.size(); ++i ) build( true, i );
     for ( size_t i = 0; i < places.size(); ++i )
         if ( ids[i] < MaxBiomes ) build( false, i );
+    for ( size_t i = 0; i < table.size(); ++i )
+    {
+        PlaceIs &is = table[i].m_is;
+        is = countryPlace( table[i].m_country );
+        is.m_region = addRegion( is.m_country, table[i].m_region );
+        is.m_key = static_cast<int>( i );
+    }
     addHomes( table, places, ids );
 }
 
@@ -1752,9 +1777,10 @@ const std::string &biomeKeyAt( size_t index )
     return index < keys().size() ? keys()[index] : none;
 }
 
-const char *fleetName( FleetE fleet )
+int placeNumber( std::string_view key )
 {
-    return FleetNames[std::min( static_cast<size_t>( fleet ), std::size( FleetNames ) - 1 )];
+    const auto it = keyIndex().find( std::string( key ) );
+    return it != keyIndex().end() ? it->second : -1;
 }
 
 const CountryInfo &countryInfo( const char *country )

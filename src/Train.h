@@ -8,6 +8,7 @@
 
 #include "Car.h"
 #include "Track.h"
+#include "Where.h"
 
 #include <cstdint>
 #include <string>
@@ -29,7 +30,7 @@ constexpr int    TrainBonus = 4000;     ///< points for beating it (and five sec
 struct TrainLine
 {
     std::string              m_name;            ///< its shapes are TRAIN_NAME and TRAIN_NAME_COACH
-    std::vector<std::string> m_countries;       ///< where it runs
+    Where                    m_where;           ///< where it runs
     float                    m_speed = 80.0f;   ///< top speed (m/s)
     int                      m_coaches = 8;     ///< coaches behind the power car
     bool                     m_towns = false;   ///< its viaduct runs through towns too

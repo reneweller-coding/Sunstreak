@@ -1,31 +1,31 @@
 # Wildlife and sports grounds of particular countries.
 
 shape WALRUS_HAULOUT
-    home NORWAY:SVALBARD, RUSSIA:FAR EAST, USA:ALASKA, CANADA:NUNAVUT | 0.004 15 80 | coast free
+    home region:NORWAY/SVALBARD, region:RUSSIA/FAR EAST, region:USA/ALASKA, region:CANADA/NUNAVUT | 0.004 15 80 | coast free
     # Walruses hauled out on the shingle: huge wrinkled brown bodies piled together, long ivory tusks, a few in the water.
     blob 0 0 0 4 0.3 6 7A7068 0.4
     repeat 5 0.5 0 1.6
     animal walrus -1 0.1 -3.5 90 lie coat 9A6A58
 
 shape TAPIR
-    home BRAZIL:AMAZONAS, BRAZIL:MATO GROSSO, BELIZE, COSTA RICA, PANAMA, COLOMBIA, PERU:AMAZONAS, MALAYSIA, THAILAND, INDONESIA | 0.003 3 30 | country free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/MATO GROSSO, country:BELIZE, COSTA RICA, PANAMA, COLOMBIA, region:PERU/AMAZONAS, country:MALAYSIA, THAILAND, INDONESIA | 0.003 3 30 | country free
     # A tapir at the forest edge: a heavy rounded animal on short legs with a little drooping trunk of a nose.
     animal tapir 0 0 0 90 stand scale 1.14 coat 3A3430
 
 shape OKAPI
-    home DR CONGO:TSHOPO, DR CONGO | 0.002 4 30 | country free
+    home region:DR CONGO/TSHOPO, country:DR CONGO | 0.002 4 30 | country free
     # An okapi in the forest clearing: a dark reddish body, striped black and white legs like a zebra's, a long neck and big ears.
     animal okapi 0 0 0 90 stand scale 1.11
 
 shape GHARIALS
-    home INDIA:MADHYA PRADESH, INDIA:UTTAR PRADESH, INDIA:RAJASTHAN, NEPAL | 0.004 4 30 | country free
+    home region:INDIA/MADHYA PRADESH, region:INDIA/UTTAR PRADESH, region:INDIA/RAJASTHAN, country:NEPAL | 0.004 4 30 | country free
     # Gharials basking on a river sandbank: long olive-grey crocodiles with very thin snouts ending in a bulbous knob.
     box 2 0.02 0 2 0.02 4 6A7A6A water
     repeat 3 0.6 0 1.4
     animal gharial -1 0 -2 90 lie scale 0.75 coat 6A7A5A
 
 shape RED_PANDA
-    home NEPAL, BHUTAN, INDIA:SIKKIM, INDIA:ARUNACHAL PRADESH, CHINA:SICHUAN, CHINA:YUNNAN, MYANMAR | 0.003 3 25 | country free
+    home NEPAL, BHUTAN, region:INDIA/SIKKIM, region:INDIA/ARUNACHAL PRADESH, region:CHINA/SICHUAN, region:CHINA/YUNNAN, country:MYANMAR | 0.003 3 25 | country free
     # A red panda resting in the fork of a tree: rusty red fur, a white-masked face and a long ringed tail hanging down.
     tube 0 0 0 0 3 0 0.25 5 6A5A48
     tube 0 2.5 0 1.2 3.6 0.3 0.12 4 6A5A48
@@ -33,7 +33,7 @@ shape RED_PANDA
     animal redpanda 0.6 3.05 0.15 90 lie scale 1.3
 
 shape KEAS_ON_CAR
-    home NEW ZEALAND:OTAGO, NEW ZEALAND:CANTERBURY, NEW ZEALAND:SOUTHLAND | 0.004 1 15 | country
+    home region:NEW ZEALAND/OTAGO, region:NEW ZEALAND/CANTERBURY, region:NEW ZEALAND/SOUTHLAND | 0.004 1 15 | country
     # Mountain parrots at the lay-by: olive-green keas hopping over a parked car, tugging at its rubber seals with their hooked beaks.
     carbody saloon C8C8C0
     animal kea 0 1.4 -0.2 90 stand scale 1.3 coat 6A7A3A
@@ -65,7 +65,7 @@ shape GAA_PITCH
     tbox 2 0 8 1 3 2 1 8 0.3 3 9A9A9A
 
 shape RUGBY_GROUND
-    home NEW ZEALAND, WALES, FIJI, SAMOA, TONGA, SOUTH AFRICA, FRANCE:OCCITANIE, FRANCE:NOUVELLE-AQUITAINE, ENGLAND, SCOTLAND, IRELAND, ARGENTINA, GEORGIA, AUSTRALIA:QUEENSLAND, AUSTRALIA:NEW SOUTH WALES | 0.004 8 70 | country
+    home NEW ZEALAND, WALES, FIJI, SAMOA, TONGA, SOUTH AFRICA, region:FRANCE/OCCITANIE, region:FRANCE/NOUVELLE-AQUITAINE, country:ENGLAND, SCOTLAND, IRELAND, ARGENTINA, GEORGIA, region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES | 0.004 8 70 | country
     # A rugby ground: a big green field with tall H posts at each end wrapped in padding at the bottom, a covered stand along one side.
     box -10 0.02 0 9 0.02 25 4A8A3A
     mirror
@@ -82,7 +82,7 @@ shape RUGBY_GROUND
     quad 0.3 4 -12 0.3 4 12 3.6 3.6 12 3.6 3.6 -12 4A4A4A
 
 shape FOOTY_OVAL
-    home AUSTRALIA:VICTORIA, AUSTRALIA:SOUTH AUSTRALIA, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:TASMANIA, AUSTRALIA:NORTHERN TERRITORY | 0.004 8 70 | country
+    home region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/TASMANIA, region:AUSTRALIA/NORTHERN TERRITORY | 0.004 8 70 | country
     # A country football oval: a huge round field with four tall goal posts at each end, a white picket fence and a little timber grandstand.
     blob -12 0.02 0 11 0.02 16 4A8A3A
     mirror

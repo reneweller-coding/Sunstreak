@@ -95,7 +95,7 @@ shape MARTELLO_TOWER
     tube 6 2 0.6 6 4.8 0.6 0.04 3 6A5A48
 
 shape SPOIL_TERRIL
-    home BELGIUM, FRANCE:HAUTS-DE-FRANCE, GERMANY:NORTH RHINE-WESTPHALIA, GERMANY:SAARLAND, POLAND, CZECHIA | 0.002 60 160 | country free
+    home BELGIUM, region:FRANCE/HAUTS-DE-FRANCE, region:GERMANY/NORTH RHINE-WESTPHALIA, region:GERMANY/SAARLAND, country:POLAND, CZECHIA | 0.002 60 160 | country free
     # A coal spoil heap from the mining days: a great black cone rising over the plain, birch trees creeping up its lower slopes, a winding tower nearby.
     spire 0 0 0 40 45 16 3A3A3A
     repeat 6 4 0 6
@@ -104,7 +104,7 @@ shape SPOIL_TERRIL
     cyl 30 25 20 4 4 0.4 12 6A6A6A
 
 shape BUCKET_WHEEL_EXCAVATOR
-    home GERMANY:NORTH RHINE-WESTPHALIA, GERMANY:BRANDENBURG, GERMANY:SAXONY, CZECHIA, POLAND | 0.001 40 150 | country
+    home region:GERMANY/NORTH RHINE-WESTPHALIA, region:GERMANY/BRANDENBURG, region:GERMANY/SAXONY, country:CZECHIA, POLAND | 0.001 40 150 | country
     # A bucket-wheel excavator in an opencast lignite pit: a monstrous steel machine on crawlers with a long boom and a giant wheel of buckets.
     box 0 4 0 10 4 12 C8C8C0
     tube 0 8 0 0 18 0 3 8 C8C8C0
@@ -131,7 +131,7 @@ shape COOLING_TOWERS
     blob 0 85 70 18 16 18 F2F2F2 glass
 
 shape ROWING_EIGHT
-    home ENGLAND, GERMANY, NETHERLANDS, AUSTRALIA, USA:MASSACHUSETTS, USA:PENNSYLVANIA, CANADA:ONTARIO | 0.002 35 70 | water free
+    home ENGLAND, GERMANY, NETHERLANDS, AUSTRALIA, region:USA/MASSACHUSETTS, region:USA/PENNSYLVANIA, region:CANADA/ONTARIO | 0.002 35 70 | water free
     # A rowing eight on the river: a long thin shell with eight rowers in a line pulling their oars together, the cox at the stern.
     tube 0 0.15 -9 0 0.15 9 0.3 8 F2F2F2
 repeat 8 0 0 1.6
@@ -143,7 +143,7 @@ person 0 0.05 7.5 -90 sit woman seat 0.3 top jacket C82A2A bottom trousers 2A2A2
     tube 0 0.5 -4.4 -3 0.1 -4.8 0.025 3 F2F2F2
 
 shape BIRD_HIDE
-    home NETHERLANDS, ENGLAND, SCOTLAND, DENMARK, GERMANY:SCHLESWIG-HOLSTEIN, BELGIUM, SWEDEN | 0.003 8 40 | country away
+    home NETHERLANDS, ENGLAND, SCOTLAND, DENMARK, region:GERMANY/SCHLESWIG-HOLSTEIN, country:BELGIUM, SWEDEN | 0.003 8 40 | country away
     # A bird hide by a marsh: a wooden hut on stilts with a long viewing slot, a boardwalk to it through the reeds, geese on the water.
     box 0 1.8 0 1.5 1.2 3 7A5A3A
     box 1.51 2.2 0 0.01 0.2 2.5 1E1E1E
@@ -176,7 +176,7 @@ shape CLOCHAN
     box -2.05 0.5 -4 0.02 0.5 0.3 1E1E1E
 
 shape FRISIAN_HAUBARG
-    home GERMANY:SCHLESWIG-HOLSTEIN, NETHERLANDS, DENMARK | 0.003 8 50 | country
+    home region:GERMANY/SCHLESWIG-HOLSTEIN, country:NETHERLANDS, DENMARK | 0.003 8 50 | country
     # A great Frisian farmhouse: a huge reed-thatched pyramid of a roof over the barn, the brick living quarters at the front.
     box 0 2 0 7 2 7 A8503A
     tbox 0 4 0 7.5 7.5 0 12 0 1 1 9A8A50
@@ -184,7 +184,7 @@ shape FRISIAN_HAUBARG
     box 7.01 1.5 0 0.01 1.5 1 3A5A3A
 
 shape DAMMUSO
-    home ITALY:SICILY | 0.003 4 30 | country
+    home region:ITALY/SICILY | 0.003 4 30 | country
     # A dammuso of the islands: a thick-walled cube of black lava stone with a whitewashed dome, a vine trained over a pergola.
     box 0 1.5 0 2.5 1.5 3 4A4440
     dome 0 3 -1.2 1.6 0.9 F2F2EE
@@ -227,7 +227,7 @@ shape MIDSUMMER_BONFIRE
     box 4 0.3 -3 0.6 0.3 1.8 C8C0B0
 
 shape FALLAS_NINOT
-    home SPAIN:VALENCIA | 0.003 3 20 | town
+    home region:SPAIN/VALENCIA | 0.003 3 20 | town
     # A falla in the street before the fire festival: a towering satirical figure of painted papier-mache, cheerful and grotesque, on a decorated base.
     box 0 1 0 2 1 2 E8C02A
     blob 0 3.5 0 1.2 1.6 1 E83A6A
@@ -323,7 +323,7 @@ shape GELATO_CART
     wheel 0.5 0.25 -0.7 0.25 3A3A3A
 
 shape ROMANESQUE_BELFRY
-    home ANDORRA, SPAIN:CATALONIA, FRANCE:OCCITANIE, ITALY:LOMBARDY, ITALY:PIEDMONT | 0.003 8 50 | country
+    home ANDORRA, region:SPAIN/CATALONIA, region:FRANCE/OCCITANIE, region:ITALY/LOMBARDY, region:ITALY/PIEDMONT | 0.003 8 50 | country
     # A Romanesque church in a mountain valley: a small stone nave with a round apse and a slender square bell tower pierced by tiers of arched windows.
     box 0 2.5 0 3 2.5 6 A89880
     gable 0 5 0 3 6 1.5 0.2 6A5A50 A89880
@@ -334,7 +334,7 @@ shape ROMANESQUE_BELFRY
     hip 0 12 6 1.7 1.7 1 0.1 6A5A50
 
 shape F1_GRANDSTAND
-    home MONACO, SINGAPORE, BAHRAIN, AZERBAIJAN, HUNGARY, ITALY:LOMBARDY, BELGIUM, ENGLAND:EAST MIDLANDS, UAE | 0.002 4 30 | country
+    home MONACO, SINGAPORE, BAHRAIN, AZERBAIJAN, HUNGARY, region:ITALY/LOMBARDY, country:BELGIUM, region:ENGLAND/EAST MIDLANDS, country:UAE | 0.002 4 30 | country
     # A grandstand of a motor racing circuit: steep rows of coloured seats under a cantilevered roof, flags on poles and a big screen.
     box -6 0.2 0 0.2 0.2 25 8A8A8A
     box -1 0.3 0 0.45 0.3 24 2A6AC8
@@ -354,7 +354,7 @@ shape F1_GRANDSTAND
     box -3.8 9.5 30 0.01 1.8 3.3 3A6AC8 glow
 
 shape RACECOURSE
-    home IRELAND, ENGLAND, AUSTRALIA, FRANCE:NORMANDY, NEW ZEALAND, USA:KENTUCKY, ARGENTINA, UAE | 0.002 6 50 | country
+    home IRELAND, ENGLAND, AUSTRALIA, region:FRANCE/NORMANDY, country:NEW ZEALAND, region:USA/KENTUCKY, country:ARGENTINA, UAE | 0.002 6 50 | country
     # A racecourse: white railings round a broad green turf track, a grandstand with a striped roof and horses in silks thundering round the bend.
     repeat 10 0 0 6
     tube 0 0.9 -30 0 0.9 -24 0.05 4 F2F2F2
@@ -369,7 +369,7 @@ person -5 0 -3 90 ride man seat 1.62 lean 35 top shirt E83A3A bottom trousers F2
     quad -18 6.5 -15 -18 6.5 15 -26 7.5 15 -26 7.5 -15 2A6A3A
 
 shape SOLAR_TOWER
-    home SPAIN:ANDALUSIA, MOROCCO, USA:CALIFORNIA, USA:NEVADA, CHILE, SOUTH AFRICA:NORTHERN CAPE, CHINA:QINGHAI, UAE | 0.001 50 200 | arid free
+    home region:SPAIN/ANDALUSIA, country:MOROCCO, region:USA/CALIFORNIA, region:USA/NEVADA, country:CHILE, region:SOUTH AFRICA/NORTHERN CAPE, region:CHINA/QINGHAI, country:UAE | 0.001 50 200 | arid free
     # A solar power tower: a tall concrete column whose top glows white-hot in the focus of thousands of mirrors standing in rings round it.
     cyl 0 0 0 4 3 70 12 C8C4BC
     cyl 0 70 0 4 4 12 12 F2F2E8 glow
@@ -423,7 +423,7 @@ shape SHETLAND_PONIES
     animal pony -2 0 -2.5 90 stand scale 0.7 coat 5A3A2A
 
 shape GANNET_COLONY
-    home SCOTLAND, IRELAND, WALES, NORWAY, ICELAND, CANADA:QUEBEC, NEW ZEALAND | 0.002 30 150 | coast water free
+    home SCOTLAND, IRELAND, WALES, NORWAY, ICELAND, region:CANADA/QUEBEC, country:NEW ZEALAND | 0.002 30 150 | coast water free
     # A gannet colony on a sea stack: a great rock white with thousands of nesting seabirds, more of them wheeling round it.
     blob 0 10 0 12 12 14 7A7670 0.5
     blob 0 19 0 9 4 10 F2F2EE 0.6
@@ -480,7 +480,7 @@ shape SOUVLAKI_GRILL
     box -1 2.35 0 1.2 0.12 1.8 4A8A3A
 
 shape DANISH_STEPPED_CHURCH
-    home DENMARK, GERMANY:SCHLESWIG-HOLSTEIN, SWEDEN | 0.003 8 50 | country
+    home DENMARK, region:GERMANY/SCHLESWIG-HOLSTEIN, country:SWEDEN | 0.003 8 50 | country
     # A Danish village church: whitewashed walls and a red tiled roof, the tower crowned by stepped gables, the churchyard behind a white wall.
     box 0 2.5 0 3 2.5 6 F2F2EE
     gable 0 5 0 3 6 2 0.2 A8442E F2F2EE
@@ -514,7 +514,7 @@ shape CAR_BOOT_SALE
     blob -2.8 0.85 -9.6 0.5 0.1 0.3 C83A2A 0.5
 
 shape WOLF_PACK
-    home RUSSIA, POLAND, ROMANIA, SLOVAKIA, CANADA, USA:ALASKA, USA:MONTANA, USA:WYOMING, MONGOLIA, KAZAKHSTAN | 0.001 6 50 | cold
+    home RUSSIA, POLAND, ROMANIA, SLOVAKIA, CANADA, region:USA/ALASKA, region:USA/MONTANA, region:USA/WYOMING, country:MONGOLIA, KAZAKHSTAN | 0.001 6 50 | cold
     # A wolf pack crossing a snowy clearing in single file: grey wolves with bushy tails held low, the leader looking back at the road.
     repeat 5 0.4 0 1.6
     animal wolf -3 0 -4 90 walk scale 1.24 coat 8A8478

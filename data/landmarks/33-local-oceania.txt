@@ -1,7 +1,7 @@
 # Local things of Australia, New Zealand and the Pacific islands.
 
 shape OUTBACK_MAILBOX
-    home AUSTRALIA:NORTHERN TERRITORY, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:SOUTH AUSTRALIA, AUSTRALIA:QUEENSLAND, AUSTRALIA:NEW SOUTH WALES | 0.008 3 12 | country
+    home region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES | 0.008 3 12 | country
     # A station's mailbox at the end of a hundred-kilometre track: an old fridge on its side and an oil drum on a post.
     box 0 0.5 0 0.4 0.5 0.35 F2F2EE
     box 0.41 0.6 0 0.01 0.3 0.25 C8C8C8
@@ -10,7 +10,7 @@ shape OUTBACK_MAILBOX
     box 0.41 1.3 1.4 0.01 0.1 0.2 F2F2F2
 
 shape BIG_BANANA
-    home AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:QUEENSLAND | 0.002 6 40
+    home region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/QUEENSLAND | 0.002 6 40
     # A big thing: a concrete banana as long as a bus lying beside a roadside cafe.
     tube 0 1.2 -5 0 2.2 0 1.2 10 F2D21E
     tube 0 2.2 0 0 1.4 5 1.1 10 F2D21E
@@ -20,7 +20,7 @@ shape BIG_BANANA
     gable -4 3 0 2.2 3.2 1 0.3 C83A2A F2EEE2
 
 shape BIG_PINEAPPLE
-    home AUSTRALIA:QUEENSLAND | 0.003 6 40 | free
+    home region:AUSTRALIA/QUEENSLAND | 0.003 6 40 | free
     # A big thing: a pineapple three storeys tall, its diamond-patterned skin, a crown of green leaves.
     blob 0 4 0 3 4 3 E8A830
     ring 10 2.9
@@ -32,13 +32,13 @@ shape BIG_PINEAPPLE
     box 2.95 1.2 0 0.06 1.2 0.6 3A2A1A
 
 shape BIG_MERINO
-    home AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:SOUTH AUSTRALIA, AUSTRALIA:VICTORIA | 0.002 6 40
+    home region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/VICTORIA | 0.002 6 40
     # A big thing: a giant merino ram of concrete, woolly and wrinkled, its curled horns, a shop under its belly.
     animal ram 0 0 0 90 stand scale 1.3 coat E8E2D0
     box 0 1.6 0 2 1.6 2 F2EEE2
 
 shape OUTBACK_ROADHOUSE
-    home AUSTRALIA:NORTHERN TERRITORY, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:SOUTH AUSTRALIA, AUSTRALIA:QUEENSLAND | 0.006 6 40 | country
+    home region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/QUEENSLAND | 0.006 6 40 | country
     # An outback roadhouse: a low corrugated iron building with a wide veranda, two fuel bowsers, a road train parked beside it.
     box 0 1.8 0 4 1.8 8 E8E2D0
     hip 0 3.6 0 4.2 8.2 0.8 0.3 C8C8C8 shiny
@@ -51,7 +51,7 @@ shape OUTBACK_ROADHOUSE
     box 8 0.05 0 1 0.05 3.5 9A9A9A
 
 shape WOOLSHED
-    home AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:VICTORIA, AUSTRALIA:SOUTH AUSTRALIA, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:TASMANIA, NEW ZEALAND, ARGENTINA:SANTA CRUZ, ARGENTINA:CHUBUT, CHILE:MAGALLANES, URUGUAY, LESOTHO | 0.006 12 90 | country
+    home region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/TASMANIA, country:NEW ZEALAND, region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/CHUBUT, region:CHILE/MAGALLANES, country:URUGUAY, LESOTHO | 0.006 12 90 | country
     # A shearing shed: long walls of rusty corrugated iron on stilts, the sheep yards and ramp along its side.
     repeat 6 0 0 3
     mirrorx
@@ -64,7 +64,7 @@ shape WOOLSHED
     tbox 4.5 0 3 0.6 0.6 4.5 1.4 6 0.6 0.1 8A7A60
 
 shape KOALA_GUM_TREE
-    home AUSTRALIA:QUEENSLAND, AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:VICTORIA, AUSTRALIA:SOUTH AUSTRALIA | 0.004 6 50 | country free
+    home region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA | 0.004 6 50 | country free
     # A koala asleep in the fork of a gum tree: a grey round ball with fluffy ears, the pale smooth trunk.
     tube 0 0 0 0 5 0 0.35 8 E0D8C8
     tube 0 4.5 0 1.5 7 0.5 0.15 5 E0D8C8
@@ -79,12 +79,12 @@ shape EMU_PAIR
     animal emu 1.8 0 -1.5 90 graze scale 1.16 coat 7A6A58
 
 shape WOMBAT
-    home AUSTRALIA:TASMANIA, AUSTRALIA:VICTORIA, AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:SOUTH AUSTRALIA | 0.004 4 40 | country free
+    home region:AUSTRALIA/TASMANIA, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/SOUTH AUSTRALIA | 0.004 4 40 | country free
     # A wombat trundling along the verge at dusk: a stout brown barrel on short legs, a broad blunt head.
     animal wombat 0 0 0 90 walk coat 6A5A48
 
 shape SURF_LIFESAVING_TOWER
-    home AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:QUEENSLAND, AUSTRALIA:VICTORIA, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:SOUTH AUSTRALIA, NEW ZEALAND | 0.006 6 40 | coast
+    home region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/SOUTH AUSTRALIA, country:NEW ZEALAND | 0.006 6 40 | coast
     # A surf lifesaving tower on the beach: a little hut on a tall frame, red and yellow flags marking the safe swimming.
     mirror
     mirrorx
@@ -100,7 +100,7 @@ shape SURF_LIFESAVING_TOWER
     box 3 2.05 4.3 0.01 0.15 0.3 F2C21E
 
 shape COUNTRY_PUB_VERANDAH
-    home AUSTRALIA:NEW SOUTH WALES, AUSTRALIA:VICTORIA, AUSTRALIA:QUEENSLAND, AUSTRALIA:SOUTH AUSTRALIA, AUSTRALIA:TASMANIA, AUSTRALIA:WESTERN AUSTRALIA | 0.004 6 40
+    home region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/TASMANIA, region:AUSTRALIA/WESTERN AUSTRALIA | 0.004 6 40
     # A country pub: two storeys of brick on the corner, a deep veranda with iron lace on both floors, a tin roof.
     box 0 3.5 0 4 3.5 7 B8603A
     windows 4.02 0.4 -6.5 0 1 13 6.4 0.4 3.2
@@ -170,7 +170,7 @@ shape NZ_BACH
     tbox 3 0 6 0.4 1.3 3 0.5 6 0.6 1.5 F2F2F2
 
 shape POHUTUKAWA
-    home NEW ZEALAND:AUCKLAND, NEW ZEALAND:BAY OF PLENTY, NEW ZEALAND:WAIKATO | 0.006 6 50 | country free
+    home region:NEW ZEALAND/AUCKLAND, region:NEW ZEALAND/BAY OF PLENTY, region:NEW ZEALAND/WAIKATO | 0.006 6 50 | country free
     # A pohutukawa leaning out over the shore, its wide dark crown covered in crimson flowers.
     tube 0 0 0 1 2 0 0.4 6 6A5A48
     tube 1 2 0 2.5 3 0.8 0.25 5 6A5A48
@@ -179,7 +179,7 @@ shape POHUTUKAWA
     blob 1.6 4.6 0.6 2.6 0.8 2.2 C82A2A 0.4
 
 shape CORRUGATED_SHEEP
-    home NEW ZEALAND:WAIKATO, NEW ZEALAND:CANTERBURY, NEW ZEALAND:OTAGO | 0.003 4 30
+    home region:NEW ZEALAND/WAIKATO, region:NEW ZEALAND/CANTERBURY, region:NEW ZEALAND/OTAGO | 0.003 4 30
     # A giant sheep made of corrugated iron outside a country cafe, with a sheepdog of iron beside it.
     blob 0 2 0 1.2 1.2 2 B8B8B8 shiny
     blob 0 2.6 2 0.5 0.6 0.6 9A9A9A shiny
@@ -190,7 +190,7 @@ shape CORRUGATED_SHEEP
     blob 2.4 1.5 -0.4 0.25 0.25 0.3 9A9A9A shiny
 
 shape GEOTHERMAL_VENT
-    home NEW ZEALAND:BAY OF PLENTY, NEW ZEALAND:WAIKATO, JAPAN:KYUSHU, JAPAN:HOKKAIDO | 0.006 8 60 | country
+    home region:NEW ZEALAND/BAY OF PLENTY, region:NEW ZEALAND/WAIKATO, region:JAPAN/KYUSHU, region:JAPAN/HOKKAIDO | 0.006 8 60 | country
     # A geothermal field: a pool of boiling mud, white sinter crust round a steaming vent, sulphur yellow at the edges.
     blob 0 0.05 0 3 0.1 3 E8E2C8 0.5
     box 0 0.1 0 1.6 0.02 1.6 8A7A68 water

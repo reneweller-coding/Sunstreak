@@ -47,7 +47,7 @@ shape WAU_KITE_DISPLAY
     blob 0.04 2.5 -1.6 0.01 0.2 0.2 2A8A4A
 
 shape SALT_PANS
-    home THAILAND, VIETNAM, PHILIPPINES, PORTUGAL, FRANCE:BRITTANY, INDIA:GUJARAT, INDIA:TAMIL NADU, SENEGAL, CAPE VERDE, CYPRUS, BRAZIL:RIO GRANDE DO NORTE | 0.006 8 70 | coast
+    home THAILAND, VIETNAM, PHILIPPINES, PORTUGAL, region:FRANCE/BRITTANY, region:INDIA/GUJARAT, region:INDIA/TAMIL NADU, country:SENEGAL, CAPE VERDE, CYPRUS, region:BRAZIL/RIO GRANDE DO NORTE | 0.006 8 70 | coast
     # Salt pans by the sea: shallow square ponds in a grid, white heaps of raked salt between them, a little wind pump at the corner.
     repeat 4 0 0 3.2
     box -2 0.03 -4.8 1.4 0.02 1.4 B8C8C8 water
@@ -64,7 +64,7 @@ shape SALT_PANS
     at 0 0 0
 
 shape OASIS_POOL
-    home ALGERIA, TUNISIA, LIBYA, EGYPT:NEW VALLEY, SAUDI ARABIA, OMAN, MOROCCO:DRAA-TAFILALET, UAE, MAURITANIA, CHAD | 0.006 8 70 | arid free
+    home ALGERIA, TUNISIA, LIBYA, region:EGYPT/NEW VALLEY, country:SAUDI ARABIA, OMAN, region:MOROCCO/DRAA-TAFILALET, country:UAE, MAURITANIA, CHAD | 0.006 8 70 | arid free
     # An oasis pool: a pond of green water under date palms in the sand, reeds at its edge and a few camels drinking.
     cyl 0 0.02 0 4 4 0.02 14 3A7A6A water
     repeat 8 0 0 1
@@ -78,7 +78,7 @@ shape OASIS_POOL
     animal camel 4.2 0 -1 -90 drink scale 0.83 coat C8A070
 
 shape ROUND_WATCHTOWER
-    home OMAN, UAE, YEMEN, SAUDI ARABIA:ASIR, QATAR | 0.004 10 80 | arid free
+    home OMAN, UAE, YEMEN, region:SAUDI ARABIA/ASIR, country:QATAR | 0.004 10 80 | arid free
     # An old round watchtower on a rocky knoll: a tapering mud-brick drum with a crenellated top and a single small door high up.
     blob 0 0.6 0 4 1.5 4 9A8468 0.4
     cyl 0 1.5 0 2 1.6 8 12 C8A070
@@ -141,7 +141,7 @@ shape MARABOUT_TOMB
     blob -3 4 2 1.8 1.2 1.8 6A7A4A 0.4
 
 shape BASOTHO_HORSEMAN
-    home LESOTHO, SOUTH AFRICA:FREE STATE | 0.004 3 30 | country free
+    home LESOTHO, region:SOUTH AFRICA/FREE STATE | 0.004 3 30 | country free
     # A horseman of the highlands on his sturdy pony: wrapped in a patterned wool blanket and wearing a conical woven hat.
     animal pony 0 0 0 90 stand back 1.52 coat 6A4A2A
 person 0 0 0 90 ride man seat 1.56 top poncho 2A6AA8 bottom trousers 3A3A3A sash E8C02A hat conical C8A060 skin 6A4A30 hand 0.08 1.9 0.45 hand -0.08 1.9 0.45

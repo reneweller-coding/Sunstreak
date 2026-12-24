@@ -35,7 +35,7 @@ person 0 0 0 0 thumb man top jacket C83A2A bottom trousers 3A4A6A hat cap 2A6A4A
     blob -0.4 0.85 0.3 0.15 0.1 0.12 3A3A3A
 
 shape ROAD_CYCLISTS
-    home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:BRITISH, COLOMBIA, SOUTH AFRICA, JAPAN, ERITREA, RWANDA | 0.003 0 4 | country
+    home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:BRITISH, country:COLOMBIA, SOUTH AFRICA, JAPAN, ERITREA, RWANDA | 0.003 0 4 | country
     # A small group of road cyclists in bright jerseys riding in a line along the verge, helmets on, heads down.
     tube 0 1.2 -3.2 0 1.35 -2.65 0.15 5 E8C02A
 repeat 3 0 0 2
@@ -46,7 +46,7 @@ person 0 0 -2.6 90 ride man seat 0.85 lean 25 top tshirt 2A6AC8 bottom shorts 1E
     bicycle 0 0 -3 0 3A3A3A
 
 shape TRAIL_RIDERS
-    home USA:WYOMING, USA:MONTANA, USA:COLORADO, USA:ARIZONA, USA:UTAH, USA:TEXAS, ARGENTINA, URUGUAY, AUSTRALIA, IRELAND, ICELAND, MONGOLIA, CHILE, CANADA:ALBERTA | 0.003 6 50 | country
+    home region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/ARIZONA, region:USA/UTAH, region:USA/TEXAS, country:ARGENTINA, URUGUAY, AUSTRALIA, IRELAND, ICELAND, MONGOLIA, CHILE, region:CANADA/ALBERTA | 0.003 6 50 | country
     # Riders on a trail along the fence: three horses walking in single file, the riders in wide hats.
     repeat 3 0 0 2.6
     animal horse 0 0 -2.6 90 walk back 1.72 coat 7A4A2A
@@ -54,7 +54,7 @@ repeat 3 0 0 2.6
 person 0 0 -2.6 90 ride seat 1.72 top shirt 6A8AA8 bottom trousers 4A4A5A hat hat 8A6A48 hand 0.08 2.0 -2.2 hand -0.08 2.0 -2.2
 
 shape PARAGLIDERS
-    home SWITZERLAND, AUSTRIA, FRANCE:AUVERGNE-RHONE-ALPES, ITALY:TRENTINO, SLOVENIA, TURKEY:MEDITERRANEAN, TURKEY:AEGEAN, COLOMBIA, NEPAL, BRAZIL:RIO DE JANEIRO, SOUTH AFRICA:WESTERN CAPE, NEW ZEALAND:OTAGO, SPAIN:ANDALUSIA, GERMANY:BAVARIA | 0.003 20 120
+    home SWITZERLAND, AUSTRIA, region:FRANCE/AUVERGNE-RHONE-ALPES, region:ITALY/TRENTINO, country:SLOVENIA, region:TURKEY/MEDITERRANEAN, region:TURKEY/AEGEAN, country:COLOMBIA, NEPAL, region:BRAZIL/RIO DE JANEIRO, region:SOUTH AFRICA/WESTERN CAPE, region:NEW ZEALAND/OTAGO, region:SPAIN/ANDALUSIA, region:GERMANY/BAVARIA | 0.003 20 120
     # Paragliders drifting over the valley: bright curved canopies high in the air, the pilots dangling beneath on their lines.
     quad -2 30 -3 -2 30.5 3 -2.5 29.5 3.5 -2.5 29 -3.5 E8502A
     tube -2 30 -2 -1 25 0 0.01 3 3A3A3A
@@ -66,7 +66,7 @@ shape PARAGLIDERS
     blob 6.5 21.3 10.5 0.2 0.3 0.2 2A2A2A
 
 shape KITE_SURFERS
-    home BRAZIL:CEARA, BRAZIL:RIO GRANDE DO NORTE, SPAIN:ANDALUSIA, SPAIN:CANARY ISLANDS, EGYPT:SOUTH SINAI, MOROCCO, NETHERLANDS, GERMANY:SCHLESWIG-HOLSTEIN, DENMARK, PORTUGAL, MAURITIUS, AUSTRALIA:WESTERN AUSTRALIA, VIETNAM, SOUTH AFRICA:WESTERN CAPE, DOMINICAN REPUBLIC, GREECE | 0.003 30 120 | water free
+    home region:BRAZIL/CEARA, region:BRAZIL/RIO GRANDE DO NORTE, region:SPAIN/ANDALUSIA, region:SPAIN/CANARY ISLANDS, region:EGYPT/SOUTH SINAI, country:MOROCCO, NETHERLANDS, region:GERMANY/SCHLESWIG-HOLSTEIN, country:DENMARK, PORTUGAL, MAURITIUS, region:AUSTRALIA/WESTERN AUSTRALIA, country:VIETNAM, region:SOUTH AFRICA/WESTERN CAPE, country:DOMINICAN REPUBLIC, GREECE | 0.003 30 120 | water free
     # Kite surfers on the windy water: curved kites high in the air, the riders below skimming over the waves on their boards.
     quad 0 12 -4 0 13 0 0 12.5 4 0 11.5 3 E8C02A
     tube 0 12 -3 -2 1.2 2 0.008 3 3A3A3A
@@ -88,7 +88,7 @@ shape STRAY_DOGS
     animal dog -0.8 0 -1.5 90 sit scale 0.89 coat B8885A
 
 shape GOAT_HERD
-    home fleet:AFRICA, fleet:ARABIA, INDIA, PAKISTAN, NEPAL, AFGHANISTAN, IRAN, TURKEY, GREECE, ALBANIA, MEXICO, PERU, BOLIVIA, MONGOLIA | 0.006 2 40 | country free
+    home fleet:AFRICA, fleet:ARABIA, country:INDIA, PAKISTAN, NEPAL, AFGHANISTAN, IRAN, TURKEY, GREECE, ALBANIA, MEXICO, PERU, BOLIVIA, MONGOLIA | 0.006 2 40 | country free
     # A herd of goats crossing the road with their herder: black, brown and white goats with floppy ears, a boy with a long stick behind them.
     repeat 6 0.6 0 1
     animal goat -1.5 0 -3 90 walk scale 0.92 coat 2A2420
@@ -105,7 +105,7 @@ shape FREE_RANGE_CHICKENS
     animal rooster 1.5 0 0.8 90 stand
 
 shape DONKEYS
-    home MOROCCO, EGYPT, ETHIOPIA, SUDAN, MALI, NIGER, KENYA, MEXICO, PERU, GREECE, CYPRUS, SPAIN:ANDALUSIA, PORTUGAL, ITALY:SARDINIA, TURKEY, IRAN, AFGHANISTAN, PAKISTAN, INDIA:RAJASTHAN, BOTSWANA, NAMIBIA, IRELAND | 0.006 3 40 | country free
+    home MOROCCO, EGYPT, ETHIOPIA, SUDAN, MALI, NIGER, KENYA, MEXICO, PERU, GREECE, CYPRUS, region:SPAIN/ANDALUSIA, country:PORTUGAL, region:ITALY/SARDINIA, country:TURKEY, IRAN, AFGHANISTAN, PAKISTAN, region:INDIA/RAJASTHAN, country:BOTSWANA, NAMIBIA, IRELAND | 0.006 3 40 | country free
     # Two donkeys under a tree by the wall: grey with pale muzzles and long ears, one carrying a saddle and baskets.
     animal donkey 0 0 0 90 stand coat 8A8478
     animal donkey 1.5 0 2 90 stand back 1.2 coat 6A5A48
@@ -114,7 +114,7 @@ shape DONKEYS
     box 1.82 1.0 2 0.08 0.2 0.3 B8904A
 
 shape BEEHIVE_BOXES
-    home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:BRITISH, fleet:EASTERN, TURKEY, ARGENTINA, CHILE, MEXICO, BRAZIL | 0.006 4 40 | country
+    home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:BRITISH, fleet:EASTERN, country:TURKEY, ARGENTINA, CHILE, MEXICO, BRAZIL | 0.006 4 40 | country
     # Beehives at the edge of a flowering field: stacked white and pastel boxes on pallets, bees in the warm air.
     repeat 6 0 0 1
     box 0 0.25 -2.5 0.35 0.1 0.35 8A6A48
@@ -159,7 +159,7 @@ shape CELL_TOWER_TREE
     box 2 1 2 1 1 1 B8B0A0
 
 shape MOTORCYCLE_TOURERS
-    home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:BRITISH, SOUTH AFRICA, MOROCCO, ARGENTINA, CHILE | 0.003 2 20 | country
+    home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:BRITISH, country:SOUTH AFRICA, MOROCCO, ARGENTINA, CHILE | 0.003 2 20 | country
     # Touring motorcyclists stopped at a viewpoint: big bikes with panniers parked side by side, riders stretching their legs in leather.
     vehicle
 person 2 0 1 180 watch man top jacket 1E1E1E bottom trousers 2A2A2A helmet 1E1E1E
@@ -182,7 +182,7 @@ shape PICNIC_TABLE_LAYBY
     cyl 1.6 0.6 -1.5 0.22 0.22 0.45 8 3A6A3A
 
 shape COIN_TELESCOPE
-    home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:BRITISH, fleet:OCEANIA, fleet:EAST_ASIA, SOUTH AFRICA | 0.004 1 10 | country
+    home fleet:EUROPE, fleet:NORTH_AMERICA, fleet:BRITISH, fleet:OCEANIA, fleet:EAST_ASIA, country:SOUTH AFRICA | 0.004 1 10 | country
     # A coin-operated telescope at a scenic viewpoint: a squat binocular head on a pedestal, a railing and an orientation board.
     cyl 0 0 0 0.15 0.12 1.1 8 2A5A8A
     box 0 1.3 0 0.2 0.18 0.28 2A5A8A

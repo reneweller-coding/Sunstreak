@@ -157,10 +157,9 @@ void dressAsRidden( const DataShape &shape, int which, Look &look )
 DrivePlace drivePlace( const BiomeDef &place, BiomeE id, bool wide )
 {
     DrivePlace out;
-    out.m_country = place.m_country ? place.m_country : "";
-    out.m_region = place.m_region ? place.m_region : "";
-    out.m_key = biomeKey( id );
-    if ( place.m_country ) out.m_fleet = fleetName( countryInfo( place.m_country ).m_fleet );
+    out.m_is = place.m_is;
+    out.m_is.m_key = static_cast<int>( id );
+    if ( !place.m_country ) out.m_is.m_fleet = -1;
     out.m_town = wide || place.m_lampSpacing > 0.0f || place.m_cobbles;
     return out;
 }
@@ -959,7 +958,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     const BiomeDef    &spawnPlace = biomeDef( spawnId );
     const CountryInfo &spawnLand = countryInfo( spawnPlace.m_country );
     const uint32_t     fleetBit = 1u << static_cast<unsigned>( spawnLand.m_fleet );
-    const uint8_t      styles = spawnPlace.m_country ? roadCustoms( spawnPlace.m_country ).m_styles : 0;
+    const uint8_t      styles = spawnPlace.m_country ? roadCustoms( spawnPlace ).m_styles : 0;
     m_clock += dt;
 
     // Animals of the place cross the road now and then, out in the country.

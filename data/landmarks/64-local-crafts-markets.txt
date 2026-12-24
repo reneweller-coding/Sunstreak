@@ -71,7 +71,7 @@ person 0 1.18 0 0 stand woman full longdress E83A6A skin 3A2A1E hand 0.02 2.0 0.
     end
 
 shape BATIK_DRYING
-    home INDONESIA:CENTRAL JAVA, INDONESIA:YOGYAKARTA, INDONESIA:EAST JAVA, MALAYSIA | 0.006 2 20 | town
+    home region:INDONESIA/CENTRAL JAVA, region:INDONESIA/YOGYAKARTA, region:INDONESIA/EAST JAVA, country:MALAYSIA | 0.006 2 20 | town
     # Batik cloths drying in a workshop yard: long lengths of patterned cloth in brown, indigo and gold hanging from bamboo poles.
     repeat 4 0 0 1.5
     tube -2 0 -3 -2 2.6 -3 0.05 3 C8B070
@@ -111,7 +111,7 @@ person 0.75 6.45 0 180 stand man top tshirt 3A2A1E bottom shorts 4A4A3A skin 3A2
     blob 0 8.6 -0.4 0.2 0.25 0.2 C8A060
 
 shape CLAY_POT_STALL
-    home INDIA, GHANA, MEXICO:OAXACA, MEXICO:PUEBLA, MOROCCO, MALI, NIGERIA, BANGLADESH, PERU, BOLIVIA, NEPAL | 0.006 1 15 | country
+    home INDIA, GHANA, region:MEXICO/OAXACA, region:MEXICO/PUEBLA, country:MOROCCO, MALI, NIGERIA, BANGLADESH, PERU, BOLIVIA, NEPAL | 0.006 1 15 | country
     # A potter's roadside stall: terracotta pots and water jars of every size stacked in rows on the ground, a few glazed ones in green.
     repeat 5 0 0 0.8
     blob 0 0.4 -1.6 0.35 0.4 0.35 B8603A
@@ -125,7 +125,7 @@ shape CLAY_POT_STALL
     blob 0.7 0.15 -0.8 0.3 0.15 0.3 C8703A
 
 shape CHARCOAL_MOUND
-    home MADAGASCAR, HAITI, KENYA, TANZANIA, MALAWI, ZAMBIA, MOZAMBIQUE, UGANDA, NIGERIA, BRAZIL:MINAS GERAIS, INDONESIA, PHILIPPINES, ETHIOPIA | 0.004 4 40 | country free
+    home MADAGASCAR, HAITI, KENYA, TANZANIA, MALAWI, ZAMBIA, MOZAMBIQUE, UGANDA, NIGERIA, region:BRAZIL/MINAS GERAIS, country:INDONESIA, PHILIPPINES, ETHIOPIA | 0.004 4 40 | country free
     # A charcoal burner's mound smouldering in the clearing: a low dome of earth over stacked wood, wisps of smoke from its vents, sacks ready.
     dome 0 0 0 2.2 1.2 6A5A40
     repeat 4 0 0 1

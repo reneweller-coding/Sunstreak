@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Models.h"
+#include "Where.h"
 #include "PlateDraw.h"
 #include "Crash.h"
 
@@ -2626,28 +2627,18 @@ int serviceModel( const Models &models, const BiomeDef &place, std::string_view 
 {
     // By the shapes' home lines, not the place's props: the fire engine belongs to the country even where no town is.
     const auto       &shapes = dataShapes();
-    const std::string country = place.m_country ? place.m_country : "";
-    const std::string region = place.m_region && !country.empty() ? country + ":" + place.m_region : std::string();
-    int               found = -1, generic = -1;
+    const auto &homes = shapeHomes();
+    int         found = -1, generic = -1;
     for ( size_t i = 0; i < shapes.size() && i < models.m_policeModel.size(); ++i )
     {
         const int model = models.m_policeModel[i];
         if ( model < 0 || shapes[i].m_name.rfind( prefix, 0 ) != 0 ) continue;
         if ( shapes[i].m_name == prefix ) generic = model;
-        for ( const std::string &line : shapes[i].m_homes )
+        for ( const Where &home : homes[i] )
         {
-            std::string_view list = std::string_view( line ).substr( 0, line.find( '|' ) );
-            while ( !list.empty() )
-            {
-                const size_t     comma = list.find( ',' );
-                std::string_view home = list.substr( 0, comma );
-                list = comma == std::string_view::npos ? std::string_view() : list.substr( comma + 1 );
-                while ( !home.empty() && home.front() == ' ' ) home.remove_prefix( 1 );
-                while ( !home.empty() && home.back() == ' ' ) home.remove_suffix( 1 );
-                if ( !region.empty() && home == region )
-                    return model;   // the region's before the country's (Hong Kong's before China's)
-                if ( found < 0 && !country.empty() && home == country ) found = model;
-            }
+            const int rank = whereRank( home, place.m_is );
+            if ( rank >= 4 ) return model;   // the region's before the country's (Hong Kong's before China's)
+            if ( found < 0 && rank == 3 ) found = model;
         }
     }
     return found >= 0 ? found : generic;

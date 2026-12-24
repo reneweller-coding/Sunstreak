@@ -1,7 +1,7 @@
 # Yet more local things of East, Southeast and South Asia.
 
 shape TILED_VILLA_CN
-    home CHINA:FUJIAN, CHINA:ZHEJIANG, CHINA:GUANGDONG, CHINA:JIANGXI, CHINA:HUNAN, CHINA:SICHUAN, CHINA:HUBEI | 0.008 4 40 | country
+    home region:CHINA/FUJIAN, region:CHINA/ZHEJIANG, region:CHINA/GUANGDONG, region:CHINA/JIANGXI, region:CHINA/HUNAN, region:CHINA/SICHUAN, region:CHINA/HUBEI | 0.008 4 40 | country
     # A new village house: three or four storeys faced in white tiles, blue mirrored windows, a flat roof with a little decorative pavilion on top.
     box 0 5 0 4 5 5 F2F2EE
     windows 4.02 0.5 -4.5 0 1 9 9 0.3 3.2
@@ -12,7 +12,7 @@ shape TILED_VILLA_CN
     box 4.5 3.3 0 0.5 0.08 3 F2F2EE
 
 shape SOLAR_GREENHOUSE_CN
-    home CHINA:SHANDONG, CHINA:HEBEI, CHINA:LIAONING, CHINA:SHANXI, CHINA:SHAANXI, CHINA:HENAN, CHINA:INNER MONGOLIA, CHINA:GANSU, CHINA:NINGXIA, CHINA:BEIJING | 0.008 6 60 | country
+    home region:CHINA/SHANDONG, region:CHINA/HEBEI, region:CHINA/LIAONING, region:CHINA/SHANXI, region:CHINA/SHAANXI, region:CHINA/HENAN, region:CHINA/INNER MONGOLIA, region:CHINA/GANSU, region:CHINA/NINGXIA, region:CHINA/BEIJING | 0.008 6 60 | country
     # Winter greenhouses of the north: long sheds with a thick earth back wall and a curved plastic front, straw mats rolled up along the top.
     repeat 3 -7 0 0
     box -4 1.4 0 0.8 1.4 12 9A7A58
@@ -22,7 +22,7 @@ shape SOLAR_GREENHOUSE_CN
     tube -3.2 3 -12 -3.2 3 12 0.3 8 B8A060
 
 shape CEDAR_AVENUE_JP
-    home JAPAN:KANTO, JAPAN:CHUBU, JAPAN:KANSAI, JAPAN:TOHOKU, JAPAN:KYUSHU | 0.004 6 50 | country
+    home region:JAPAN/KANTO, region:JAPAN/CHUBU, region:JAPAN/KANSAI, region:JAPAN/TOHOKU, region:JAPAN/KYUSHU | 0.004 6 50 | country
     # An avenue of giant cedars leading to a shrine: towering straight red-brown trunks in two rows, a stone lantern between them.
     repeat 6 0 0 4
     tube 0 0 -10 0 22 -10 0.7 8 7A4A30
@@ -71,7 +71,7 @@ shape ANGKOT
     tube 0.7 0.32 -1.4 0.87 0.32 -1.4 0.32 10 1E1E1E
 
 shape TEAK_MONASTERY
-    home MYANMAR, THAILAND:CHIANG MAI, THAILAND:CHIANG RAI | 0.004 6 50 | country
+    home MYANMAR, region:THAILAND/CHIANG MAI, region:THAILAND/CHIANG RAI | 0.004 6 50 | country
     # A teak monastery on stilts: a dark wooden hall raised on tall posts, its roofs rising in stacked tiers with carved gables.
     repeat 4 0 0 3
     mirrorx
@@ -85,7 +85,7 @@ shape TEAK_MONASTERY
     tbox 4.5 0 3 0.8 0.6 3.2 2.2 3 0.2 0.6 9A9690
 
 shape SLOW_BOAT
-    home LAOS, THAILAND:CHIANG RAI | 0.004 8 60 | country
+    home LAOS, region:THAILAND/CHIANG RAI | 0.004 8 60 | country
     # A Mekong slow boat on the brown river: a long narrow wooden boat with a low roof over rows of seats, painted blue and white.
     box 2 0.02 0 4 0.02 16 7A6A48 water
     hull 2 -0.2 0 0.6 12 2 0.5 0 1.2 13 4A3A28
@@ -95,7 +95,7 @@ shape SLOW_BOAT
     box 2 0.5 0 1.21 0.06 13 2A5AA8
 
 shape CHARPOY_CHAIRS
-    home INDIA:PUNJAB, INDIA:HARYANA, INDIA:RAJASTHAN, INDIA:UTTAR PRADESH, INDIA:BIHAR, INDIA:MADHYA PRADESH, PAKISTAN | 0.008 2 20 | country
+    home region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/RAJASTHAN, region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, region:INDIA/MADHYA PRADESH, country:PAKISTAN | 0.008 2 20 | country
     # Rope beds set out under a neem tree: low wooden frames strung with woven rope, men sitting cross-legged on them with glasses of tea.
     tube -2 0 0 -2 3 0 0.3 6 6A5A48
     blob -2 4.5 0 3.5 1.8 3.5 4A7A3A 0.4
@@ -107,7 +107,7 @@ repeat 2 0 0 2
 person 0 0.47 -2 0 cross man elder seat 0 top tunic F2F2F2 bottom wrap F2F2F2 hat turban E8902A
 
 shape GOA_BEACH_SHACK
-    home INDIA:GOA, INDIA:KERALA, SRI LANKA | 0.006 6 40 | coast
+    home region:INDIA/GOA, region:INDIA/KERALA, country:SRI LANKA | 0.006 6 40 | coast
     # A beach shack: a bamboo and palm-leaf restaurant on stilts above the sand, coloured lanterns, sunbeds and parasols in front.
     repeat 4 0 0 2
     mirrorx
@@ -127,7 +127,7 @@ shape GOA_BEACH_SHACK
     spire 7 1.8 -2.5 1 0.3 8 2A6AC8
 
 shape TEMPLE_MACAQUES
-    home THAILAND, INDONESIA:BALI, INDIA, MALAYSIA, NEPAL, SRI LANKA, CAMBODIA, JAPAN | 0.004 1 20 | town
+    home THAILAND, region:INDONESIA/BALI, country:INDIA, MALAYSIA, NEPAL, SRI LANKA, CAMBODIA, JAPAN | 0.004 1 20 | town
     # Macaques on an old temple wall: grey-brown monkeys sitting along the top of the wall, one mother with a baby, one stealing a bag.
     box 0 1 0 0.4 1 5 9A8A70
     merlons 0 2 -5 0 2 5 0.45 9A8A70

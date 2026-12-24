@@ -126,7 +126,7 @@ bool readLine( const std::string &text, SoundLine &out )
     const std::vector<std::string> f = splitLine( text, '|' );
     if ( f.size() != 7 ) return false;
     out.m_sound = soundByName( f[0] );
-    return out.m_sound != SoundE::COUNT && lifeParseWhere( f[1], out.m_where ) && readPlaces( f[2], out ) &&
+    return out.m_sound != SoundE::COUNT && lifeParseWhere( f[1], out.m_where, "sounds.txt", text ) && readPlaces( f[2], out ) &&
            readTimes( f[3], out.m_times ) && number( f[4], out.m_perKm ) && number( f[5], out.m_loud ) &&
            number( f[6], out.m_reach ) && out.m_perKm > 0.0f && out.m_perKm <= 1000.0f / SoundCell &&
            out.m_loud > 0.0f && out.m_loud <= 1.0f && out.m_reach >= 80.0f && out.m_reach <= SoundReachMost;
@@ -184,10 +184,7 @@ SoundPlace soundPlaceOf( const BiomeDef &def )
     SoundPlace p;
     if ( !def.m_country || def.m_underwater || def.m_crossing != CrossingE::NONE ) return p;
     p.m_def = &def;
-    p.m_ctx.m_country = def.m_country;
-    p.m_ctx.m_region = def.m_region;
-    p.m_ctx.m_place = def.m_name;
-    p.m_ctx.m_fleet = countryInfo( def.m_country ).m_fleet;
+    lifeHere( p.m_ctx, def );
     p.m_ctx.m_climate = def.m_climate;
     p.m_ctx.m_altitude = def.m_altitude;
     // A town by its streets (lamps, many lanes), a village by its houses; anything that is no town is also open country.

@@ -108,7 +108,7 @@ struct PlateContext
 {
     const char *m_country = nullptr;        ///< the country
     const char *m_region = nullptr;         ///< its state or province
-    const char *m_place = nullptr;          ///< the place's name
+    PlaceIs     m_is;                       ///< the numbers the words of data/plates.txt ask
     FleetE      m_fleet = FleetE::EUROPE;   ///< the region of the world
 };
 
@@ -132,7 +132,7 @@ struct Plate
 /**
  * @brief Where a place's cars come from.
  * @param[in] place  the place
- * @return its country, region, name and fleet
+ * @return its country, region, numbers and fleet
  */
 PlateContext plateContext( BiomeE place );
 

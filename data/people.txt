@@ -7,10 +7,8 @@
 #   hair SCOPE | RRGGBB RRGGBB ...
 #   style SCOPE | WHO | word:chance ...
 #
-# SCOPE says where it holds: fleet:NAME (the twelve regions of the world of data/countries.txt: EUROPE, NORTH_AMERICA,
-# BRITISH, LATIN, SOUTH_ASIA, SOUTHEAST_ASIA, EAST_ASIA, OCEANIA, AFRICA, ARABIA, EASTERN, ISLANDS), country:NAME (the
-# countries of data/countries.txt) or region:COUNTRY/REGION (a state or province the places name, such as
-# region:GERMANY/BAVARIA). Several names after one colon, separated by commas, make several scopes with the same line.
+# SCOPE says where it holds: parts of the world, countries or regions, written as data/README.txt says. Several names
+# make several scopes with the same line.
 # A person is dressed from the most particular scope that has something that suits them: the region, else the country,
 # else the region of the world. Skin and hair tones come the same way.
 #

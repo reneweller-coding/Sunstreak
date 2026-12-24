@@ -3,7 +3,7 @@
 #
 #   wall | WHERE | KIND=N ...
 #
-# WHERE is written as in data/life.txt (fleet:, country:, place:, all ...); the most particular line counts (a place
+# WHERE is written as data/README.txt says; the most particular line counts (a place
 # before a country, a country before a fleet), of equals the first. N is how often, against the others of the line.
 # KIND is WINDOWS (windows as the front has them, a door or a shop window at the foot), PLAIN (pipes, a patch of other
 # plaster), GHOST (a faded painted advertisement), FIREWALL (big painted forms), ADVERT (an old panel with a bottle or a
@@ -24,7 +24,7 @@ wall | fleet:AFRICA | WINDOWS=4 BOARD=4 FLOWERS=2 PLAIN=2
 wall | fleet:ARABIA | WINDOWS=6 PLAIN=3 TILES=1
 wall | fleet:OCEANIA | WINDOWS=5 FIREWALL=2 IVY=1 GHOST=2
 
-wall | place:NEW YORK, place:CHICAGO | WINDOWS=4 GHOST=6 PLAIN=1 FIGURES=1
+wall | place:NEW_YORK, place:CHICAGO | WINDOWS=4 GHOST=6 PLAIN=1 FIGURES=1
 wall | country:GERMANY | WINDOWS=4 IVY=3 FIREWALL=2 PLAIN=1
 wall | place:BERLIN | WINDOWS=2 FIREWALL=6 IVY=2 PLAIN=1
 wall | country:FRANCE | WINDOWS=4 ADVERT=5 PLAIN=2 IVY=1

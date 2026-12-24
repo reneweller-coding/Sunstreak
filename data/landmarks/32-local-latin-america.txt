@@ -13,7 +13,7 @@ shape MEXICAN_ROADSIDE_SHRINE
     tube 0.62 2.1 0 0.62 2.6 0 0.03 3 F2F2F2
 
 shape TALAVERA_DOME_CHURCH
-    home MEXICO:PUEBLA, MEXICO:TLAXCALA, MEXICO:OAXACA, MEXICO:GUANAJUATO, MEXICO:QUERETARO | 0.004 10 80
+    home region:MEXICO/PUEBLA, region:MEXICO/TLAXCALA, region:MEXICO/OAXACA, region:MEXICO/GUANAJUATO, region:MEXICO/QUERETARO | 0.004 10 80
     # A church of Puebla: an ochre front with white mouldings, a bell tower, a dome tiled in yellow and blue.
     box 0 4 0 4 4 7 E8B860
     box 4.02 4 0 0.03 4 3 F2F2EE
@@ -58,7 +58,7 @@ shape TACO_STAND
     cyl 1.2 0 -0.8 0.17 0.14 0.45 8 E83A3A
 
 shape MEZCAL_PALENQUE
-    home MEXICO:OAXACA, MEXICO:GUERRERO, MEXICO:DURANGO, MEXICO:ZACATECAS | 0.004 6 40 | country free
+    home region:MEXICO/OAXACA, region:MEXICO/GUERRERO, region:MEXICO/DURANGO, region:MEXICO/ZACATECAS | 0.004 6 40 | country free
     # A mezcal palenque: a stone wheel rolled round a pit to crush roasted agave hearts, the pinas heaped beside it.
     cyl 0 0 0 2.4 2.4 0.3 14 9A9488
     hoop 0 0.9 1.2 0.9 0.25 14 8A8478
@@ -69,7 +69,7 @@ shape MEZCAL_PALENQUE
     quad -3 2.6 -3 -3 2.6 3 1 2.3 3 1 2.3 -3 8A7A48
 
 shape ORGAN_PIPE_CACTUS
-    home MEXICO:SONORA, MEXICO:BAJA CALIFORNIA, MEXICO:BAJA CALIFORNIA SUR, MEXICO:PUEBLA, MEXICO:OAXACA, USA:ARIZONA | 0.006 6 60 | country free
+    home region:MEXICO/SONORA, region:MEXICO/BAJA CALIFORNIA, region:MEXICO/BAJA CALIFORNIA SUR, region:MEXICO/PUEBLA, region:MEXICO/OAXACA, region:USA/ARIZONA | 0.006 6 60 | country free
     # An organ pipe cactus: a cluster of tall ribbed green columns rising from one short trunk.
     tube 0 0 0 0 0.6 0 0.3 8 4A7A3A
     tube 0 0.5 0 0 5 0 0.18 8 4A7A3A
@@ -90,7 +90,7 @@ shape PAINTED_WALL_ADS
     box 0.26 0.4 0 0.01 0.4 4 3A8A4A
 
 shape PALAPA_BAR
-    home MEXICO:QUINTANA ROO, MEXICO:YUCATAN, MEXICO:BAJA CALIFORNIA SUR, MEXICO:GUERRERO, MEXICO:JALISCO, MEXICO:NAYARIT, BELIZE, CUBA, DOMINICAN REPUBLIC, JAMAICA, BAHAMAS, COSTA RICA, PANAMA, SPAIN:ANDALUSIA, SPAIN:BALEARIC ISLANDS, SPAIN:CANARY ISLANDS | 0.006 6 40 | coast
+    home region:MEXICO/QUINTANA ROO, region:MEXICO/YUCATAN, region:MEXICO/BAJA CALIFORNIA SUR, region:MEXICO/GUERRERO, region:MEXICO/JALISCO, region:MEXICO/NAYARIT, country:BELIZE, CUBA, DOMINICAN REPUBLIC, JAMAICA, BAHAMAS, COSTA RICA, PANAMA, region:SPAIN/ANDALUSIA, region:SPAIN/BALEARIC ISLANDS, region:SPAIN/CANARY ISLANDS | 0.006 6 40 | coast
     # A palapa beach bar: a thatched palm roof on poles, a bamboo counter, stools, a hammock strung beside it.
     mirror
     mirrorx
@@ -104,7 +104,7 @@ shape PALAPA_BAR
     arch 4 1.6 0 4 -0.7 0.12 8 E8502A
 
 shape HACIENDA_GATE
-    home MEXICO:YUCATAN, MEXICO:JALISCO, MEXICO:ZACATECAS, MEXICO:GUANAJUATO, MEXICO:SAN LUIS POTOSI, MEXICO:AGUASCALIENTES, MEXICO:DURANGO, MEXICO:HIDALGO | 0.004 8 60 | country
+    home region:MEXICO/YUCATAN, region:MEXICO/JALISCO, region:MEXICO/ZACATECAS, region:MEXICO/GUANAJUATO, region:MEXICO/SAN LUIS POTOSI, region:MEXICO/AGUASCALIENTES, region:MEXICO/DURANGO, region:MEXICO/HIDALGO | 0.004 8 60 | country
     # A hacienda gate: an arched portal in ochre and white, a bell in its little gable, long walls running off to each side.
     box 0 3 0 0.6 3 2.4 E8A860
     blob 0.61 2.2 0 0.03 2.2 1.6 3A2A1A
@@ -116,7 +116,7 @@ shape HACIENDA_GATE
     box 0.42 0.3 0 0.02 0.3 13.6 E8A860
 
 shape MAYA_NA_HOUSE
-    home MEXICO:YUCATAN, MEXICO:CAMPECHE, MEXICO:QUINTANA ROO, MEXICO:CHIAPAS, BELIZE, GUATEMALA | 0.008 6 50 | country
+    home region:MEXICO/YUCATAN, region:MEXICO/CAMPECHE, region:MEXICO/QUINTANA ROO, region:MEXICO/CHIAPAS, country:BELIZE, GUATEMALA | 0.008 6 50 | country
     # A Maya house: an oval room with walls of whitewashed stone and sticks, a steep palm-thatched roof, a hammock inside.
     cyl 0 0 0 2 2 1.8 12 F2EEE2
     box 0 0.9 0 2 0.9 3 F2EEE2
@@ -124,7 +124,7 @@ shape MAYA_NA_HOUSE
     box 2.02 0.9 0 0.03 0.9 0.45 3A2A1A
 
 shape TOWN_BANDSTAND
-    home MEXICO, GUATEMALA, EL SALVADOR, HONDURAS, NICARAGUA, USA:MASSACHUSETTS, USA:NEW HAMPSHIRE, USA:MAINE, USA:CONNECTICUT | 0.004 6 40 | town
+    home MEXICO, GUATEMALA, EL SALVADOR, HONDURAS, NICARAGUA, region:USA/MASSACHUSETTS, region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/CONNECTICUT | 0.004 6 40 | town
     # A kiosko: the wrought-iron bandstand in the middle of the town plaza, under a little dome, laurel trees around.
     cyl 0 0 0 3 3 1 8 E8E2D8
     ring 8 2.7
@@ -138,7 +138,7 @@ shape TOWN_BANDSTAND
     blob -5 3.5 4 2 1.6 2 3E6A2E 0.3
 
 shape TRAJINERA
-    home MEXICO:MEXICO CITY | 0.01 6 40
+    home region:MEXICO/MEXICO CITY | 0.01 6 40
     # A trajinera of Xochimilco: a flat boat painted in bright colours, an arch over its front with a woman's name in flowers.
     box 0 0.02 0 2.5 0.02 7 3A5A4A water
     hull 0 0.15 0 0.825 4.68 0 0.65 0 1.1 5.175 C82A6A
@@ -151,7 +151,7 @@ shape TRAJINERA
     box 0 2.0 0 1.1 0.04 4.6 F2F2F2
 
 shape BRAZIL_COLONIAL_HOUSE
-    home BRAZIL:BAHIA, BRAZIL:RIO DE JANEIRO, BRAZIL:MINAS GERAIS, BRAZIL:PERNAMBUCO, BRAZIL:MARANHAO, BRAZIL:GOIAS, BRAZIL:SAO PAULO | 0.008 4 40 | pastel
+    home region:BRAZIL/BAHIA, region:BRAZIL/RIO DE JANEIRO, region:BRAZIL/MINAS GERAIS, region:BRAZIL/PERNAMBUCO, region:BRAZIL/MARANHAO, region:BRAZIL/GOIAS, region:BRAZIL/SAO PAULO | 0.008 4 40 | pastel
     # A colonial house of Paraty or Salvador: pastel walls, white corners, windows and doors framed in a bright contrasting colour.
     box 0 3 0 3.5 3 4 A
     mirror
@@ -181,7 +181,7 @@ shape BOTECO_BAR
     box 0.6 0.25 2.8 0.25 0.25 0.3 C82A2A
 
 shape COCONUT_STAND
-    home BRAZIL, CUBA, DOMINICAN REPUBLIC, JAMAICA, COLOMBIA, VENEZUELA, COSTA RICA, PANAMA, BELIZE, HAITI, BARBADOS, TRINIDAD AND TOBAGO, GRENADA, SAINT LUCIA, SAINT VINCENT, ANTIGUA AND BARBUDA, SAINT KITTS AND NEVIS, DOMINICA, BAHAMAS, INDIA:KERALA, INDIA:TAMIL NADU, INDIA:GOA, SRI LANKA, BANGLADESH, CHINA:HAINAN | 0.006 3 20 | coast
+    home BRAZIL, CUBA, DOMINICAN REPUBLIC, JAMAICA, COLOMBIA, VENEZUELA, COSTA RICA, PANAMA, BELIZE, HAITI, BARBADOS, TRINIDAD AND TOBAGO, GRENADA, SAINT LUCIA, SAINT VINCENT, ANTIGUA AND BARBUDA, SAINT KITTS AND NEVIS, DOMINICA, BAHAMAS, region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/GOA, country:SRI LANKA, BANGLADESH, region:CHINA/HAINAN | 0.006 3 20 | coast
     # A coconut stand on the beach road: green coconuts heaped on a cart, a machete, a big umbrella.
     box 0 0.7 0 0.5 0.1 1 8A6A48
     repeat 5 0 0 0.4
@@ -194,7 +194,7 @@ shape COCONUT_STAND
     wheel 0.56 0.3 0 0.3 2A2A2A
 
 shape AMAZON_STILT_HOUSE
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:AMAPA, BRAZIL:RORAIMA, BRAZIL:RONDONIA, PERU:AMAZONAS, COLOMBIA:META, BOLIVIA, SURINAME, GUYANA, BELIZE | 0.008 6 60 | country away
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/AMAPA, region:BRAZIL/RORAIMA, region:BRAZIL/RONDONIA, region:PERU/AMAZONAS, region:COLOMBIA/META, country:BOLIVIA, SURINAME, GUYANA, BELIZE | 0.008 6 60 | country away
     # A palafita of the Amazon: a painted wooden house on tall stilts above the flood line, a canoe tied below.
     box 0 0.02 0 4 0.02 5 5A5A3A water
     repeat 3 0 0 2.4
@@ -207,7 +207,7 @@ shape AMAZON_STILT_HOUSE
     hull 3.5 0 2 0.3 2 3.5 0.25 2 0.4 2.2 6A3A1E
 
 shape AMAZON_RIVERBOAT
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, PERU:AMAZONAS | 0.006 8 50
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:PERU/AMAZONAS | 0.006 8 50
     # An Amazon riverboat: a white wooden two-decker moored at the bank, hammocks slung on its open decks.
     box 0 0.02 0 4 0.02 9 5A5A3A water
     tbox 0 0 0 1.6 7 0 0.9 0 1.9 7.5 F2F2F2
@@ -224,7 +224,7 @@ shape AMAZON_RIVERBOAT
     box 0 3.0 7.4 0.1 0.6 0.4 2A6AC8
 
 shape JANGADA
-    home BRAZIL:CEARA, BRAZIL:RIO GRANDE DO NORTE, BRAZIL:PERNAMBUCO, BRAZIL:ALAGOAS, BRAZIL:PARAIBA, BRAZIL:SERGIPE, BRAZIL:PIAUI | 0.006 6 40 | coast
+    home region:BRAZIL/CEARA, region:BRAZIL/RIO GRANDE DO NORTE, region:BRAZIL/PERNAMBUCO, region:BRAZIL/ALAGOAS, region:BRAZIL/PARAIBA, region:BRAZIL/SERGIPE, region:BRAZIL/PIAUI | 0.006 6 40 | coast
     # A jangada pulled up on the beach: a flat log raft with a tall triangular sail, the fishermen's bench at its stern.
     box 0 0.25 0 0.9 0.2 3.5 B8986A
     tube 0 0.4 1 0 6.5 1 0.08 4 8A6A48
@@ -232,7 +232,7 @@ shape JANGADA
     box 0 0.6 -2.8 0.6 0.04 0.3 8A6A48
 
 shape ESTANCIA_HOUSE
-    home ARGENTINA, URUGUAY, BRAZIL:RIO GRANDE DO SUL, PARAGUAY | 0.006 10 80 | country
+    home ARGENTINA, URUGUAY, region:BRAZIL/RIO GRANDE DO SUL, country:PARAGUAY | 0.006 10 80 | country
     # An estancia house: long and white under a red tile roof, a deep galeria on columns, a windmill and eucalyptus behind.
     box 0 2 0 4 2 8 F2F2EE
     hip 0 4 0 4.3 8.3 1.4 0.3 B8502A
@@ -260,7 +260,7 @@ shape CAPYBARA_FAMILY
     animal capybara 0.4 0 1.4 90 lie scale 0.55 coat 8A6A48
 
 shape MACAWS_TREE
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, BRAZIL:MATO GROSSO, PERU:AMAZONAS, COLOMBIA, VENEZUELA, BOLIVIA, COSTA RICA | 0.004 6 50 | country free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/MATO GROSSO, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BOLIVIA, COSTA RICA | 0.004 6 50 | country free
     # A dead tree full of macaws: scarlet, blue and yellow parrots perched on its bare branches.
     tube 0 0 0 0 6 0 0.3 6 9A8A70
     tube 0 4 0 1.8 6 0 0.12 4 9A8A70
@@ -285,7 +285,7 @@ shape DIRT_FOOTBALL_PITCH
     blob 1 0.12 1 0.12 0.12 0.12 F2F2F2
 
 shape MINAS_BAROQUE_CHURCH
-    home BRAZIL:MINAS GERAIS, BRAZIL:BAHIA, BRAZIL:GOIAS, BRAZIL:RIO DE JANEIRO, BRAZIL:PERNAMBUCO | 0.004 10 80
+    home region:BRAZIL/MINAS GERAIS, region:BRAZIL/BAHIA, region:BRAZIL/GOIAS, region:BRAZIL/RIO DE JANEIRO, region:BRAZIL/PERNAMBUCO | 0.004 10 80
     # A baroque church of Minas Gerais: whitewashed with soapstone trims, round bell towers, a curving gable over the door.
     box 0 4 0 3.5 4 6 F2F2EE
     gable 0 8 0 3.5 6 2 0.3 A8502A F2F2EE
@@ -299,7 +299,7 @@ shape MINAS_BAROQUE_CHURCH
     blob 3.55 6 0 0.02 0.6 0.6 8A8070
 
 shape JABIRU_STORKS
-    home BRAZIL:MATO GROSSO, BRAZIL:MATO GROSSO DO SUL, PARAGUAY, BOLIVIA, ARGENTINA:CORRIENTES, ARGENTINA:CHACO | 0.004 6 50 | country free
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, country:PARAGUAY, BOLIVIA, region:ARGENTINA/CORRIENTES, region:ARGENTINA/CHACO | 0.004 6 50 | country free
     # Jabiru storks on their huge nest in a lone tree of the Pantanal: white bodies, black bare heads, red throats.
     tube 0 0 0 0 5 0 0.25 6 6A5A48
     blob 0 6 0 1.6 0.8 1.6 4A7A2E 0.4
@@ -320,7 +320,7 @@ shape GAUCHITO_GIL_SHRINE
     tri 1.5 2.4 1 1.5 1.9 1 1.5 2.15 1.6 D82A2A
 
 shape DIFUNTA_CORREA_SHRINE
-    home ARGENTINA:SAN JUAN, ARGENTINA:LA RIOJA, ARGENTINA:CATAMARCA, ARGENTINA:MENDOZA, ARGENTINA:SAN LUIS, ARGENTINA:CORDOBA | 0.006 3 20 | country
+    home region:ARGENTINA/SAN JUAN, region:ARGENTINA/LA RIOJA, region:ARGENTINA/CATAMARCA, region:ARGENTINA/MENDOZA, region:ARGENTINA/SAN LUIS, region:ARGENTINA/CORDOBA | 0.006 3 20 | country
     # A shrine of the Difunta Correa: a little chapel heaped all round with plastic bottles of water left for her thirst.
     box 0 0.6 0 0.6 0.6 0.5 F2F2EE
     gable 0 1.2 0 0.65 0.55 0.4 0.1 6A9AC8 F2F2EE
@@ -330,7 +330,7 @@ shape DIFUNTA_CORREA_SHRINE
     blob 1.2 0.2 0 0.4 0.2 0.8 B8D8E8 0.6
 
 shape PARRILLA_GRILL
-    home ARGENTINA, URUGUAY, PARAGUAY, BRAZIL:RIO GRANDE DO SUL, CHILE | 0.004 4 25
+    home ARGENTINA, URUGUAY, PARAGUAY, region:BRAZIL/RIO GRANDE DO SUL, country:CHILE | 0.004 4 25
     # A roadside parrilla: a brick grill under a tin roof, a whole lamb splayed on its iron cross over the embers.
     box 0 0.5 0 0.6 0.5 1.4 A8503A
     box 0 1.02 0 0.55 0.02 1.3 3A3A3A
@@ -344,7 +344,7 @@ shape PARRILLA_GRILL
     tube 1.9 0 1.9 1.9 2.3 1.9 0.05 4 6A5A48
 
 shape PATAGONIAN_TIN_HOUSE
-    home ARGENTINA:SANTA CRUZ, ARGENTINA:CHUBUT, ARGENTINA:TIERRA DEL FUEGO, CHILE:MAGALLANES, CHILE:AYSEN | 0.008 6 60 | pastel
+    home region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/CHUBUT, region:ARGENTINA/TIERRA DEL FUEGO, region:CHILE/MAGALLANES, region:CHILE/AYSEN | 0.008 6 60 | pastel
     # A Patagonian house of corrugated iron painted in a bright colour against the grey sky, a white trim, a windbreak of poplars.
     box 0 1.6 0 3 1.6 4 A
     repeat 12 0 0 0.66
@@ -355,19 +355,19 @@ shape PATAGONIAN_TIN_HOUSE
     blob -5 4 -4 0.6 4 0.6 4A7A3A 0.2
 
 shape GUANACOS
-    home ARGENTINA:SANTA CRUZ, ARGENTINA:CHUBUT, ARGENTINA:NEUQUEN, ARGENTINA:RIO NEGRO, ARGENTINA:MENDOZA, ARGENTINA:TIERRA DEL FUEGO, ARGENTINA:LA PAMPA, CHILE:MAGALLANES, CHILE:AYSEN, PERU:AREQUIPA | 0.006 10 80 | country free
+    home region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/CHUBUT, region:ARGENTINA/NEUQUEN, region:ARGENTINA/RIO NEGRO, region:ARGENTINA/MENDOZA, region:ARGENTINA/TIERRA DEL FUEGO, region:ARGENTINA/LA PAMPA, region:CHILE/MAGALLANES, region:CHILE/AYSEN, region:PERU/AREQUIPA | 0.006 10 80 | country free
     # Guanacos on the steppe: tawny wild camels with white bellies and long necks, watching the road.
     animal guanaco 0 0 0 90 stand scale 1.3 coat C8884A
     animal guanaco 2.5 0.78 2 90 graze scale 1.27 coat C8884A
 
 shape RHEA_BIRDS
-    home ARGENTINA, URUGUAY, BRAZIL:RIO GRANDE DO SUL, PARAGUAY, BOLIVIA, CHILE:MAGALLANES | 0.005 8 70 | country free
+    home ARGENTINA, URUGUAY, region:BRAZIL/RIO GRANDE DO SUL, country:PARAGUAY, BOLIVIA, region:CHILE/MAGALLANES | 0.005 8 70 | country free
     # Rheas running over the pampa: big grey-brown flightless birds with long necks and legs.
     animal rhea 0 0 0 90 run scale 1.22 coat 8A8070
     animal rhea 2 0 -1.5 90 graze scale 1.2 coat 7A7060
 
 shape VINEYARD_POPLARS
-    home ARGENTINA:MENDOZA, ARGENTINA:SAN JUAN, ARGENTINA:SALTA, CHILE:SANTIAGO, CHILE:VALPARAISO, CHILE:COQUIMBO | 0.006 8 70 | country
+    home region:ARGENTINA/MENDOZA, region:ARGENTINA/SAN JUAN, region:ARGENTINA/SALTA, region:CHILE/SANTIAGO, region:CHILE/VALPARAISO, region:CHILE/COQUIMBO | 0.006 8 70 | country
     # Vines in long rows behind a windbreak of tall slender poplars, an irrigation channel at their foot.
     repeat 6 0 0 1.8
     box 4 0.6 -4.5 3 0.55 0.2 5A8A2E
@@ -376,7 +376,7 @@ shape VINEYARD_POPLARS
     box 1.2 0.05 0 0.3 0.05 6 4A7A8A water
 
 shape ADOBE_CHAPEL_ANDES
-    home ARGENTINA:SALTA, ARGENTINA:JUJUY, ARGENTINA:CATAMARCA, ARGENTINA:LA RIOJA, ARGENTINA:TUCUMAN, CHILE:ANTOFAGASTA, BOLIVIA, PERU:AREQUIPA, PERU:PUNO | 0.004 8 60 | country
+    home region:ARGENTINA/SALTA, region:ARGENTINA/JUJUY, region:ARGENTINA/CATAMARCA, region:ARGENTINA/LA RIOJA, region:ARGENTINA/TUCUMAN, region:CHILE/ANTOFAGASTA, country:BOLIVIA, region:PERU/AREQUIPA, region:PERU/PUNO | 0.004 8 60 | country
     # An adobe chapel of the high valleys: whitewashed mud walls, a bell tower with an open arch, a door of cactus wood.
     box 0 2 0 2.5 2 4.5 F2EEE2
     gable 0 4 0 2.6 4.6 1.2 0.2 9A8A58 F2EEE2
@@ -389,7 +389,7 @@ shape ADOBE_CHAPEL_ANDES
     box -4 0.6 0 0.2 0.6 6 F2EEE2
 
 shape CHILOE_PALAFITO
-    home CHILE:LOS LAGOS | 0.01 6 50 | away
+    home region:CHILE/LOS LAGOS | 0.01 6 50 | away
     # Palafitos of Chiloe: shingled wooden houses in bright colours on stilts over the tidal water.
     box 0 0.02 0 4 0.02 8 4A6A6A water
     box 0 2.5 -4 2 1.3 1.6 E8C21E
@@ -404,7 +404,7 @@ shape CHILOE_PALAFITO
     windows 2.02 1.5 -5.5 0 1 11 2.2 0.4 2
 
 shape CHILOE_CHURCH
-    home CHILE:LOS LAGOS | 0.006 10 80
+    home region:CHILE/LOS LAGOS | 0.006 10 80
     # A wooden church of Chiloe: walls of painted shingles, a porch of arches, a tall tower stepping up over the front.
     box 0 3 0 3.5 3 7 E8E2D0
     gable 0 6 0 3.6 7.1 2 0.3 6A6A70 E8E2D0
@@ -416,7 +416,7 @@ shape CHILOE_CHURCH
     box 3.52 1.4 0 0.03 1.4 0.6 3A6AC8
 
 shape VALPARAISO_HOUSES
-    home CHILE:VALPARAISO, MEXICO:GUANAJUATO | 0.01 4 50 | town
+    home region:CHILE/VALPARAISO, region:MEXICO/GUANAJUATO | 0.01 4 50 | town
     # Houses of Valparaiso's hills: corrugated iron fronts in every colour, stacked up the slope, a funicular rail beside them.
     blob -6 0 0 7 5 9 6A6A50 0.3
     box 0 2 -4 2.5 2 2.5 E8C21E
@@ -428,7 +428,7 @@ shape VALPARAISO_HOUSES
     tube 3 0 6 -6 9 6 0.08 3 3A3A3A
 
 shape COPPER_HAUL_TRUCK
-    home CHILE:ANTOFAGASTA, PERU:AREQUIPA, CANADA:ALBERTA | 0.004 15 80 | country
+    home region:CHILE/ANTOFAGASTA, region:PERU/AREQUIPA, region:CANADA/ALBERTA | 0.004 15 80 | country
     # A mining haul truck as big as a house, yellow, its tyres taller than a man, parked by the road to the pit.
     box 0 3.2 -1 3 1.5 4 F2C21E
     box 0 4.8 3.5 2.6 0.8 1.2 F2C21E
@@ -439,7 +439,7 @@ shape COPPER_HAUL_TRUCK
     box 0 2.2 3.8 2.8 0.6 0.8 3A3A3A
 
 shape MONKEY_PUZZLE_TREE
-    home CHILE:LOS LAGOS, CHILE:AYSEN, ARGENTINA:NEUQUEN, ARGENTINA:RIO NEGRO | 0.006 10 80 | country free
+    home region:CHILE/LOS LAGOS, region:CHILE/AYSEN, region:ARGENTINA/NEUQUEN, region:ARGENTINA/RIO NEGRO | 0.006 10 80 | country free
     # An araucaria: a tall straight trunk, its branches in tiers like an umbrella of spiky ropes at the top.
     tube 0 0 0 0 12 0 0.4 8 7A6A58
     ring 8 0
@@ -459,7 +459,7 @@ shape ANIMITA
     blob 0.45 0.1 0.3 0.12 0.1 0.12 F2C21E 0.4
 
 shape PUCARA_BULLS_ROOF
-    home PERU:PUNO, PERU:CUSCO, PERU:AREQUIPA | 0.008 6 50
+    home region:PERU/PUNO, region:PERU/CUSCO, region:PERU/AREQUIPA | 0.008 6 50
     # An adobe house with a pair of ceramic bulls and a little cross on its roof ridge, to bless and protect it.
     box 0 1.5 0 3 1.5 4 B8885A
     gable 0 3 0 3.2 4.2 1.6 0.3 B8603A B8885A
@@ -469,7 +469,7 @@ shape PUCARA_BULLS_ROOF
     box 3.02 0.9 0 0.03 0.9 0.45 3A6AC8
 
 shape ALPACA_HERD
-    home PERU, BOLIVIA, ECUADOR:COTOPAXI, CHILE:ANTOFAGASTA, ARGENTINA:JUJUY, ARGENTINA:SALTA | 0.008 6 70 | country free
+    home PERU, BOLIVIA, region:ECUADOR/COTOPAXI, region:CHILE/ANTOFAGASTA, region:ARGENTINA/JUJUY, region:ARGENTINA/SALTA | 0.008 6 70 | country free
     # Alpacas grazing in a woolly bunch, white, brown and black, colourful tassels in their ears.
     animal alpaca 0 0 0 90 stand scale 1.3 coat F2EEE2
     blob 0.08 1.95 0.55 0.03 0.07 0.03 E83A6A
@@ -477,7 +477,7 @@ shape ALPACA_HERD
     animal alpaca -1.2 0.47 -1.4 90 stand scale 1.2 coat 2A2420
 
 shape TOTORA_REED_BOAT
-    home PERU:PUNO, BOLIVIA:LA PAZ | 0.008 6 40
+    home region:PERU/PUNO, region:BOLIVIA/LA PAZ | 0.008 6 40
     # A totora reed boat at the lake shore: bundles of reeds lashed into a curved hull, its prow carved as a puma's head.
     box 0 0.02 0 2 0.02 5 3A6A8A water
     tube 0 0.4 -2.5 0 0.4 2.5 0.45 10 C8B060
@@ -487,7 +487,7 @@ shape TOTORA_REED_BOAT
     box -2.5 0.1 0 1 0.1 3 C8B060
 
 shape INCA_STONE_WALL
-    home PERU:CUSCO | 0.01 3 25 | country
+    home region:PERU/CUSCO | 0.01 3 25 | country
     # An Inca wall: big polygonal stones fitted together without mortar, leaning slightly inward, a trapezoid doorway.
     box 0 1.5 0 0.6 1.5 5 9A9488
     blob 0.6 0.6 -3.5 0.05 0.55 0.8 8A8478 0.2
@@ -517,7 +517,7 @@ shape CHIVA_BUS
     tube 1.0 0.45 3.5 1.25 0.45 3.5 0.45 10 1E1E1E
 
 shape COFFEE_FINCA
-    home COLOMBIA:QUINDIO, COLOMBIA:ANTIOQUIA, COSTA RICA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, BRAZIL:MINAS GERAIS, BRAZIL:SAO PAULO | 0.006 8 70 | country
+    home region:COLOMBIA/QUINDIO, region:COLOMBIA/ANTIOQUIA, country:COSTA RICA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, region:BRAZIL/MINAS GERAIS, region:BRAZIL/SAO PAULO | 0.006 8 70 | country
     # A coffee farmhouse: whitewashed walls, a long wooden balcony painted in two bright colours, coffee bushes in rows on the slope.
     box 0 2.6 0 3.5 2.6 6 F2F2EE
     box 4.1 2.6 0 0.6 0.06 5.5 C83A2A
@@ -530,7 +530,7 @@ shape COFFEE_FINCA
     box -6 0.6 -4 2 0.6 0.5 2E5A2E
 
 shape CARTAGENA_BALCONY_HOUSE
-    home COLOMBIA:BOLIVAR, COLOMBIA:MAGDALENA, PANAMA, CUBA | 0.008 4 30 | town pastel
+    home region:COLOMBIA/BOLIVAR, region:COLOMBIA/MAGDALENA, country:PANAMA, CUBA | 0.008 4 30 | town pastel
     # A colonial house of Cartagena: pastel walls, a long wooden balcony draped in bougainvillea, a big door with a knocker.
     box 0 3.5 0 3.5 3.5 4.5 A
     box 4.1 3.8 0 0.6 0.06 4 7A4A2A
@@ -542,7 +542,7 @@ shape CARTAGENA_BALCONY_HOUSE
     box 0 7.1 0 3.6 0.1 4.6 E8E2D8
 
 shape WILLYS_JEEP
-    home COLOMBIA:QUINDIO, COLOMBIA:ANTIOQUIA | 0.008 4 25 | pastel
+    home region:COLOMBIA/QUINDIO, region:COLOMBIA/ANTIOQUIA | 0.008 4 25 | pastel
     # An old army jeep painted bright, the work horse of the coffee country, loaded high with sacks and bunches of bananas.
     vehicle
     blob 0 1.4 -0.6 0.6 0.4 0.8 C8B080 0.5
@@ -573,7 +573,7 @@ shape SURINAME_WOODEN_HOUSE
     box 2.4 5.6 0 0.6 0.6 0.6 F6F6F2
 
 shape GUATEMALAN_TEXTILE_STALL
-    home GUATEMALA, HONDURAS, MEXICO:CHIAPAS, MEXICO:OAXACA | 0.008 3 20
+    home GUATEMALA, HONDURAS, region:MEXICO/CHIAPAS, region:MEXICO/OAXACA | 0.008 3 20
     # A stall hung with hand-woven textiles: blankets and huipiles in red, purple and turquoise stripes.
     mirror
     tube 0 0 2 0 2.4 2 0.05 4 8A6A48
@@ -589,7 +589,7 @@ shape GUATEMALAN_TEXTILE_STALL
     box 0.02 0.85 1.3 0.01 0.06 0.6 E83A6A
 
 shape MAYA_STELA
-    home GUATEMALA, HONDURAS, BELIZE, MEXICO:CHIAPAS, MEXICO:YUCATAN, MEXICO:CAMPECHE, MEXICO:QUINTANA ROO | 0.004 6 40 | country
+    home GUATEMALA, HONDURAS, BELIZE, region:MEXICO/CHIAPAS, region:MEXICO/YUCATAN, region:MEXICO/CAMPECHE, region:MEXICO/QUINTANA ROO | 0.004 6 40 | country
     # A Maya stela: a tall carved stone slab with a ruler's figure and glyphs, a round altar stone before it.
     box 0 1.8 0 0.35 1.8 0.8 B8B0A0
     blob 0.36 2.2 0 0.02 1.2 0.5 9A9488
@@ -612,7 +612,7 @@ shape OXCART_PAINTED
     tube 0 1.0 1.2 0 1.0 3 0.06 4 C82A2A
 
 shape SLOTH_TREE
-    home COSTA RICA, PANAMA, NICARAGUA, HONDURAS, COLOMBIA, VENEZUELA, BRAZIL:AMAZONAS | 0.004 4 40 | country free
+    home COSTA RICA, PANAMA, NICARAGUA, HONDURAS, COLOMBIA, VENEZUELA, region:BRAZIL/AMAZONAS | 0.004 4 40 | country free
     # A sloth hanging from a branch of a cecropia tree over the road, slow and shaggy.
     tube 0 0 0 0 6 0 0.25 6 B8B0A0
     tube 0 4.5 0 1.8 5.6 0 0.1 4 B8B0A0
@@ -622,7 +622,7 @@ shape SLOTH_TREE
     tube 1.3 5.0 -0.15 1.4 5.38 -0.05 0.05 3 8A7A5A
 
 shape YELLOW_CHURCH_CENTRAL
-    home GUATEMALA, EL SALVADOR, HONDURAS, NICARAGUA, BELIZE, MEXICO:YUCATAN | 0.004 10 80
+    home GUATEMALA, EL SALVADOR, HONDURAS, NICARAGUA, BELIZE, region:MEXICO/YUCATAN | 0.004 10 80
     # A village church of Central America: a facade painted yellow and white, a scrolled gable, two stubby bell towers.
     box 0 4 0 4 4 6 F2EEE2
     box 4.02 4 0 0.05 4 4.5 E8C040

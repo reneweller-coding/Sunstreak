@@ -335,10 +335,7 @@ double Pedestrians::spawn( const Track &track, double from, double to, const Ped
                 const Segment  &seg = track.segment( j );
                 const BiomeDef &place = biomeDef( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ) );
                 LifeContext     lc;
-                lc.m_country = place.m_country;
-                lc.m_region = place.m_region;
-                lc.m_place = place.m_name;
-                lc.m_fleet = countryInfo( place.m_country ).m_fleet;
+                lifeHere( lc, place );
                 float         share = 0.0f;
                 const uint8_t ride = lifeRider( lc, share );
                 size_t        riders = 0;

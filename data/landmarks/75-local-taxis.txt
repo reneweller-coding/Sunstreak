@@ -4,9 +4,9 @@
 shape NYC_YELLOW_CAB
     drives 3 city
     drives 1 country
-    drives 18 city in USA:NEW YORK
-    drives 4 country in USA:NEW YORK
-    home USA:NEW YORK, USA:ILLINOIS, USA:NEVADA, USA:DISTRICT OF COLUMBIA, USA:MASSACHUSETTS | 0.005 0.5 8 | town
+    drives 18 city in region:USA/NEW YORK
+    drives 4 country in region:USA/NEW YORK
+    home region:USA/NEW YORK, region:USA/ILLINOIS, region:USA/NEVADA, region:USA/DISTRICT OF COLUMBIA, region:USA/MASSACHUSETTS | 0.005 0.5 8 | town
     # A yellow cab at the kerb: a long yellow sedan with its number lit on the roof sign.
     carbody saloon F2C21E
     box 0 1.48 -0.2 0.25 0.08 0.12 F2F2F2
@@ -34,7 +34,7 @@ shape GERMAN_TAXI
 shape PARIS_TAXI
     drives 7 city
     drives 1 country
-    drives 14 city in FRANCE:ILE-DE-FRANCE, MONACO
+    drives 14 city in region:FRANCE/ILE-DE-FRANCE, country:MONACO
     home FRANCE, MONACO | 0.005 0.5 8 | town
     # A Paris taxi: a dark saloon whose roof light shows green when it is free, three little lamps for the tariffs below it.
     carbody saloon 2A2E36
@@ -44,7 +44,7 @@ shape PARIS_TAXI
 shape BARCELONA_TAXI
     drives 14 city
     drives 3 country
-    home SPAIN:CATALONIA | 0.005 0.5 8 | town
+    home region:SPAIN/CATALONIA | 0.005 0.5 8 | town
     # A Barcelona taxi: black with yellow doors, a green light on the roof.
     carbody saloon 1E1E1E
     mirrorx
@@ -54,7 +54,7 @@ shape BARCELONA_TAXI
 shape MADRID_TAXI
     drives 12 city
     drives 2 country
-    home SPAIN:MADRID, SPAIN:ANDALUSIA, SPAIN:VALENCIA, SPAIN:CASTILE AND LEON | 0.005 0.5 8 | town
+    home region:SPAIN/MADRID, region:SPAIN/ANDALUSIA, region:SPAIN/VALENCIA, region:SPAIN/CASTILE AND LEON | 0.005 0.5 8 | town
     # A Madrid taxi: a white saloon with a red diagonal band across the front doors and a green light on the roof.
     carbody saloon F2F2F2
     mirrorx
@@ -167,7 +167,7 @@ shape TEHRAN_TAXI
 shape KOLKATA_AMBASSADOR
     drives 10 city
     drives 3 country
-    home INDIA:WEST BENGAL, INDIA:BIHAR, BANGLADESH | 0.005 0.5 8 | town
+    home region:INDIA/WEST BENGAL, region:INDIA/BIHAR, country:BANGLADESH | 0.005 0.5 8 | town
     # A yellow taxi of the old school: a rounded Ambassador with a bulbous bonnet and a roof rack.
     vehicle
     car 0 0 0 0 classic F2C21E
@@ -258,7 +258,7 @@ shape YELLOW_HATCH_TAXI
 shape RIO_TAXI
     drives 13 city
     drives 3 country
-    home BRAZIL:RIO DE JANEIRO, BRAZIL:BAHIA, BRAZIL:PERNAMBUCO | 0.005 0.5 8 | town
+    home region:BRAZIL/RIO DE JANEIRO, region:BRAZIL/BAHIA, region:BRAZIL/PERNAMBUCO | 0.005 0.5 8 | town
     # A yellow Rio taxi with a blue stripe down its side.
     carbody saloon F2D21E
     mirrorx

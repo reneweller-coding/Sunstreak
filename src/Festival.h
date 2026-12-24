@@ -5,7 +5,7 @@
  */
 #pragma once
 
-#include "Biome.h"
+#include "Where.h"
 
 #include <string>
 #include <vector>
@@ -27,7 +27,7 @@ struct Festival
     std::string              m_what;             ///< a line about it
     int                      m_from = 0;         ///< its first day (0: 1 January)
     int                      m_to = 0;           ///< its last day
-    std::vector<std::string> m_where;            ///< countries, COUNTRY/REGION, or * (everywhere)
+    Where                    m_where;            ///< where it is held
     float                    m_north = 0.0f;     ///< every place at least this far north as well (0: none)
     std::vector<Color>       m_bunting;          ///< flags on strings across the road
     std::vector<Color>       m_lanterns;         ///< glowing lanterns on strings across the road

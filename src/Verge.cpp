@@ -350,7 +350,7 @@ std::vector<PlantLine> readPlants( const char *file, bool crops, int &errors )
     {
         const std::vector<std::string> f = splitLine( line, '|' );
         PlantLine                      p;
-        if ( f.size() < 5 || !lifeParseWhere( f[1], p.m_where ) || !parseMonths( f[2], p.m_months ) )
+        if ( f.size() < 5 || !lifeParseWhere( f[1], p.m_where, file, line ) || !parseMonths( f[2], p.m_months ) )
         {
             ++errors;
             continue;
@@ -467,13 +467,9 @@ PlantChoice plantsFor( const std::vector<PlantLine> &lines, const LifeContext &c
         if ( !plantBelongs( l, ctx, month ) ) continue;
         // The more particular its words, the likelier it is picked among the others.
         float weight = 1.0f;
-        if ( ctx.m_country )
-            for ( const std::string &c : l.m_where.m_countries ) weight = c == ctx.m_country ? std::max( weight, 2.0f ) : weight;
-        if ( ctx.m_country && ctx.m_region )
-            for ( const std::string &r : l.m_where.m_regions )
-                weight = r == std::string( ctx.m_country ) + ":" + ctx.m_region ? std::max( weight, 3.0f ) : weight;
-        if ( ctx.m_place )
-            for ( const std::string &p : l.m_where.m_places ) weight = p == ctx.m_place ? std::max( weight, 4.0f ) : weight;
+        // A country's line weighs twice, a region's three times, a place's four (whereRank() 3, 4, 5).
+        if ( const int rank = whereRank( l.m_where.m_where, ctx.m_is ); rank >= 3 )
+            weight = static_cast<float>( rank - 1 );
         out.m_lines.push_back( &l );
         out.m_weights.push_back( l.m_share * weight );
         out.m_total += l.m_share;

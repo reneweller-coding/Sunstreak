@@ -8,6 +8,7 @@
 
 #include "Car.h"
 #include "Track.h"
+#include "Where.h"
 
 #include <cstdint>
 #include <string>
@@ -31,7 +32,7 @@ enum class SkyE : uint8_t
 struct SkyRule
 {
     SkyE                     m_kind = SkyE::PLANE;   ///< what
-    std::vector<std::string> m_where;                ///< countries, COUNTRY:REGION, place:ID
+    Where                    m_where;                ///< where it happens
     float                    m_share = 0.5f;         ///< of their stages
 };
 

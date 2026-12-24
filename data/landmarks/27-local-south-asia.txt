@@ -16,7 +16,7 @@ shape CHAI_STALL
     box 1.6 0.4 0 0.18 0.04 1.0 8A6A48
 
 shape ROADSIDE_DHABA
-    home INDIA:PUNJAB, INDIA:HARYANA, INDIA:RAJASTHAN, INDIA:UTTAR PRADESH, INDIA:DELHI, INDIA:MADHYA PRADESH, INDIA:BIHAR, PAKISTAN | 0.005 4 30
+    home region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/RAJASTHAN, region:INDIA/UTTAR PRADESH, region:INDIA/DELHI, region:INDIA/MADHYA PRADESH, region:INDIA/BIHAR, country:PAKISTAN | 0.005 4 30
     # A highway dhaba: a whitewashed eatery, a painted sign, charpoys laid out for the truck drivers to rest on.
     box -1.5 1.6 0 1.5 1.6 3.5 F2EEE2
     box 0.02 1.2 0 0.02 1.0 2.5 3A3A3A
@@ -46,7 +46,7 @@ shape ROADSIDE_SHRINE_HINDU
     blob 0.6 0.1 -0.4 0.08 0.06 0.08 F2A01A
 
 shape GOPURAM_TEMPLE
-    home INDIA:TAMIL NADU, INDIA:KARNATAKA, INDIA:ANDHRA PRADESH, INDIA:TELANGANA, INDIA:KERALA, INDIA:PUDUCHERRY | 0.003 15 110
+    home region:INDIA/TAMIL NADU, region:INDIA/KARNATAKA, region:INDIA/ANDHRA PRADESH, region:INDIA/TELANGANA, region:INDIA/KERALA, region:INDIA/PUDUCHERRY | 0.003 15 110
     # A South Indian temple gate: a stepped tower crowded with painted gods, a barrel roof on top, the wall around.
     box 0 2.5 0 3 2.5 5 E8D8B0
     tbox 0 5 0 3 5 0 15 0 1.4 3 E8B860
@@ -63,7 +63,7 @@ shape GOPURAM_TEMPLE
     box 0 1.5 9 1 1.5 4 E8D8B0
 
 shape KERALA_HOUSE
-    home INDIA:KERALA | 0.008 6 60 | country
+    home region:INDIA/KERALA | 0.008 6 60 | country
     # A Kerala house: whitewashed walls under steep sloping tiled roofs in two tiers, wooden pillars on the veranda.
     box 0 1.6 0 3.5 1.6 4.5 F2EEE6
     hip 0 3.2 0 4.3 5.3 1.2 0.6 A8502A
@@ -76,7 +76,7 @@ shape KERALA_HOUSE
     fronds 7.4 9 3.3 9 3.8 0.6 3E7A2E
 
 shape CHINESE_FISHING_NETS
-    home INDIA:KERALA | 0.004 10 60 | shore
+    home region:INDIA/KERALA | 0.004 10 60 | shore
     # The Chinese fishing nets of Kochi: great cantilevered arms of teak poles lowering their nets into the water.
     # (placement: turned 90 degrees: its water side is +x)
     box 3 0.02 0 4 0.02 4 3A6A7A water
@@ -90,7 +90,7 @@ shape CHINESE_FISHING_NETS
     blob -4 3.2 0 0.15 0.15 0.15 9A9488
 
 shape STEPWELL
-    home INDIA:GUJARAT, INDIA:RAJASTHAN | 0.002 10 60 | country free
+    home region:INDIA/GUJARAT, region:INDIA/RAJASTHAN | 0.002 10 60 | country free
     # A stepwell: flights of stone steps going down in a square pit to the water, little pavilions on its rim.
     box 0 0.15 0 6 0.15 6 C8A880
     box 0 0.16 0 4.5 0.02 4.5 2A2018
@@ -105,7 +105,7 @@ shape STEPWELL
     dome 5 1.5 5 0.6 0.5 C8A880
 
 shape CHHATRI
-    home INDIA:RAJASTHAN, INDIA:MADHYA PRADESH, INDIA:GUJARAT | 0.004 8 70 | country
+    home region:INDIA/RAJASTHAN, region:INDIA/MADHYA PRADESH, region:INDIA/GUJARAT | 0.004 8 70 | country
     # A chhatri: a domed pavilion of sandstone on slender pillars, raised on a stepped platform.
     box 0 0.3 0 2.4 0.3 2.4 D8A870
     box 0 0.8 0 2 0.2 2 D8A870
@@ -117,7 +117,7 @@ shape CHHATRI
     spire 0 5.3 0 0.15 0.6 6 C89860
 
 shape PAINTED_HAVELI
-    home INDIA:RAJASTHAN | 0.006 6 60 | town
+    home region:INDIA/RAJASTHAN | 0.006 6 60 | town
     # A haveli: a merchant's house painted with frescoes, carved stone balconies jutting out, a little cupola on the roof.
     box 0 4 0 4 4 5 E8C890
     repeat 3 0 0 3
@@ -133,7 +133,7 @@ shape PAINTED_HAVELI
     dome -2 8.2 -3 1.0 1.0 E8C890
 
 shape CAMEL_CART
-    home INDIA:RAJASTHAN, INDIA:GUJARAT, PAKISTAN | 0.004 4 30 | country
+    home region:INDIA/RAJASTHAN, region:INDIA/GUJARAT, country:PAKISTAN | 0.004 4 30 | country
     # A camel cart: a flat wooden bed on truck tyres, a decorated camel in a harness of tassels pulling it.
     box 0 0.8 0 0.9 0.06 1.6 8A6A48
     blob 0 1.0 -0.6 0.5 0.25 0.6 C8B070 0.4
@@ -143,7 +143,7 @@ shape CAMEL_CART
     wheel 0.98 0.4 0 0.4 2A2A2A
 
 shape GOAN_CHURCH
-    home INDIA:GOA | 0.006 10 80
+    home region:INDIA/GOA | 0.006 10 80
     # A Goan church: a whitewashed baroque front with two towers and a scrolled gable, a cross before it.
     box 0 4 0 3 4 6 F6F6F2
     box 3.2 5 0 0.3 5 4 F6F6F2
@@ -159,7 +159,7 @@ shape GOAN_CHURCH
     tube 8 2.7 -0.8 8 2.7 0.8 0.1 4 F6F6F2
 
 shape GOAN_HOUSE
-    home INDIA:GOA | 0.008 6 60 | pastel
+    home region:INDIA/GOA | 0.008 6 60 | pastel
     # A Portuguese-Goan house: a bright painted front with white pilasters, a covered porch with seats, a tiled roof.
     box 0 2 0 3.5 2 5 A
     repeat 5 0 0 2.5
@@ -201,7 +201,7 @@ shape CYCLE_RICKSHAW
     wheel 0.55 0.35 -0.5 0.35 2A2A2A
 
 shape BRICK_KILN
-    home INDIA:PUNJAB, INDIA:UTTAR PRADESH, INDIA:BIHAR, INDIA:WEST BENGAL, INDIA:HARYANA, PAKISTAN, NEPAL, BANGLADESH | 0.005 20 120 | country
+    home region:INDIA/PUNJAB, region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, region:INDIA/WEST BENGAL, region:INDIA/HARYANA, country:PAKISTAN, NEPAL, BANGLADESH | 0.005 20 120 | country
     # A brick kiln: a tall tapering chimney over the firing ground, stacks of red bricks drying in rows.
     cyl 0 0 0 1.5 0.8 22 10 8A3A2A
     box 0 0.6 0 6 0.6 6 7A3A2A
@@ -225,7 +225,7 @@ shape ROOFTOP_TANK_HOUSE
     tube 3.3 6.1 3.8 3.3 7 3.8 0.02 3 6A5040
 
 shape GURDWARA
-    home INDIA:PUNJAB, INDIA:CHANDIGARH, INDIA:HARYANA, INDIA:DELHI | 0.003 10 80
+    home region:INDIA/PUNJAB, region:INDIA/CHANDIGARH, region:INDIA/HARYANA, region:INDIA/DELHI | 0.003 10 80
     # A village gurdwara: white walls, a golden onion dome with little domes at the corners, the saffron flag on its tall pole.
     box 0 2.5 0 4 2.5 4 F6F6F2
     cyl 0 5 0 2 2 1 10 F6F6F2
@@ -242,7 +242,7 @@ shape GURDWARA
     box 4.02 1.4 0 0.03 1.4 0.7 5A3A22
 
 shape KATH_KUNI_HOUSE
-    home INDIA:HIMACHAL PRADESH, INDIA:UTTARAKHAND | 0.008 6 60 | country
+    home region:INDIA/HIMACHAL PRADESH, region:INDIA/UTTARAKHAND | 0.008 6 60 | country
     # A kath-kuni house of the Himalaya: walls of alternating stone and timber courses, a wooden gallery, a slate roof.
     box 0 2.8 0 3.5 2.8 4 9A9488
     repeat 7 0 0.8 0
@@ -253,7 +253,7 @@ shape KATH_KUNI_HOUSE
     hip 0 5.6 0 4 4.5 2 0.6 6A6A70
 
 shape TIBETAN_CHORTEN
-    home INDIA:LADAKH, INDIA:SIKKIM, INDIA:ARUNACHAL PRADESH, INDIA:JAMMU AND KASHMIR, INDIA:HIMACHAL PRADESH, NEPAL, BHUTAN, MONGOLIA, CHINA:TIBET, CHINA:QINGHAI, CHINA:SICHUAN | 0.005 6 60 | country free
+    home region:INDIA/LADAKH, region:INDIA/SIKKIM, region:INDIA/ARUNACHAL PRADESH, region:INDIA/JAMMU AND KASHMIR, region:INDIA/HIMACHAL PRADESH, country:NEPAL, BHUTAN, MONGOLIA, region:CHINA/TIBET, region:CHINA/QINGHAI, region:CHINA/SICHUAN | 0.005 6 60 | country free
     # A chorten: a whitewashed stupa on its stepped base, the dome, the spire of rings and a golden finial.
     box 0 0.4 0 1.6 0.4 1.6 F2F2EE
     box 0 1.1 0 1.3 0.3 1.3 F2F2EE
@@ -264,7 +264,7 @@ shape TIBETAN_CHORTEN
     blob 0 5.5 0 0.12 0.12 0.12 D8B030
 
 shape MANI_WALL
-    home INDIA:LADAKH, INDIA:SIKKIM, NEPAL, BHUTAN, CHINA:TIBET, CHINA:QINGHAI | 0.004 4 40 | country
+    home region:INDIA/LADAKH, region:INDIA/SIKKIM, country:NEPAL, BHUTAN, region:CHINA/TIBET, region:CHINA/QINGHAI | 0.004 4 40 | country
     # A mani wall: a long low wall heaped with stones carved with prayers, prayer flags strung over it.
     box 0 0.6 0 0.6 0.6 6 C8C0B0
     repeat 12 0 0 1
@@ -278,7 +278,7 @@ shape MANI_WALL
     box 0 2.4 -5 0.01 0.18 0.2 E8C21E
 
 shape PRAYER_WHEELS
-    home INDIA:LADAKH, INDIA:SIKKIM, NEPAL, BHUTAN, CHINA:TIBET | 0.004 3 25
+    home region:INDIA/LADAKH, region:INDIA/SIKKIM, country:NEPAL, BHUTAN, region:CHINA/TIBET | 0.004 3 25
     # A row of prayer wheels under a little roof: red and gold drums turned by every passer-by.
     box -0.4 0.5 0 0.1 0.5 2.8 F2F2EE
     quad -0.5 1.8 -2.9 -0.5 1.8 2.9 0.6 1.5 2.9 0.6 1.5 -2.9 C8A030
@@ -324,7 +324,7 @@ shape PRAYER_WHEELS
     end
 
 shape SHIKARA_BOAT
-    home INDIA:JAMMU AND KASHMIR | 0.006 8 50
+    home region:INDIA/JAMMU AND KASHMIR | 0.006 8 50
     # A shikara on the lake: a long gondola with a canopied seat, its pointed prow, a man's paddle laid across.
     box 0 0.02 0 2.5 0.02 6 4A6A7A water
     tbox 0 0 0 0.6 3.5 0 0.4 0 0.7 3.8 6A3A1A
@@ -336,7 +336,7 @@ shape SHIKARA_BOAT
     box 0 0.55 0 0.55 0.1 1.1 E8C21E
 
 shape NAGA_MORUNG
-    home INDIA:NAGALAND, INDIA:MANIPUR, INDIA:ARUNACHAL PRADESH | 0.005 8 60 | country
+    home region:INDIA/NAGALAND, region:INDIA/MANIPUR, region:INDIA/ARUNACHAL PRADESH | 0.005 8 60 | country
     # A Naga morung: a long hut with a thatched roof sweeping down, carved posts at its front, crossed horns on the gable.
     box 0 1.2 0 4 1.2 2.5 6A5A40
     gable 0 2.4 0 4.2 2.6 3 0.6 8A7A48 6A5A40
@@ -347,7 +347,7 @@ shape NAGA_MORUNG
     blob 4.42 1.6 2 0.03 0.25 0.12 C83A2A
 
 shape BAMBOO_STILT_HOUSE
-    home INDIA:ASSAM, INDIA:TRIPURA, INDIA:MIZORAM, INDIA:MANIPUR, INDIA:MEGHALAYA, BANGLADESH | 0.008 6 60 | country
+    home region:INDIA/ASSAM, region:INDIA/TRIPURA, region:INDIA/MIZORAM, region:INDIA/MANIPUR, region:INDIA/MEGHALAYA, country:BANGLADESH | 0.008 6 60 | country
     # A chang ghar: a house of woven bamboo raised on stilts above the floods, a ladder to its veranda, a thatched roof.
     mirror
     mirrorx
@@ -359,7 +359,7 @@ shape BAMBOO_STILT_HOUSE
     tube 3.6 0 2.2 2.8 1.65 2.2 0.05 3 8A7A48
 
 shape LIVING_ROOT_BRIDGE
-    home INDIA:MEGHALAYA | 0.004 8 50
+    home region:INDIA/MEGHALAYA | 0.004 8 50
     # A living root bridge: the aerial roots of rubber trees trained across a stream into a walkway, mossy and old.
     box 0 0.02 0 1.5 0.02 6 4A6A6A water
     tube 0 0 -6 0 4 -5.5 0.6 6 5A4A3A
@@ -372,7 +372,7 @@ shape LIVING_ROOT_BRIDGE
     blob 0 1.2 0 0.6 0.1 3 4A6A30 0.4
 
 shape ODISHA_TEMPLE
-    home INDIA:ODISHA, INDIA:WEST BENGAL, INDIA:CHHATTISGARH | 0.003 10 80
+    home region:INDIA/ODISHA, region:INDIA/WEST BENGAL, region:INDIA/CHHATTISGARH | 0.003 10 80
     # An Odisha temple: a curving tower of carved sandstone ribs, a ribbed amalaka disc and a pot on top, a porch before it.
     tbox 0 0 0 2.5 2.5 0 4 0 2.4 2.4 C8A070
     tbox 0 4 0 2.4 2.4 0 10 0 1.4 1.4 C8A070
@@ -384,7 +384,7 @@ shape ODISHA_TEMPLE
     hip 3.5 3 0 1.2 1.7 1.2 0.2 B89060
 
 shape KUTCH_BHUNGA
-    home INDIA:GUJARAT | 0.006 6 50 | country free
+    home region:INDIA/GUJARAT | 0.006 6 50 | country free
     # A bhunga of Kutch: a round mud hut whitewashed and painted with red patterns, a conical thatch roof.
     cyl 0 0 0 2.2 2.2 2.2 12 F2EEE2
     spire 0 2.2 0 2.6 2.4 12 9A8A58
@@ -393,7 +393,7 @@ shape KUTCH_BHUNGA
     box 2.15 0.9 0 0.1 0.9 0.45 3A6AB8
 
 shape PAINTED_MUD_HOUSE
-    home INDIA:CHHATTISGARH, INDIA:JHARKHAND, INDIA:ODISHA, INDIA:MADHYA PRADESH, INDIA:BIHAR | 0.006 6 50 | country
+    home region:INDIA/CHHATTISGARH, region:INDIA/JHARKHAND, region:INDIA/ODISHA, region:INDIA/MADHYA PRADESH, region:INDIA/BIHAR | 0.006 6 50 | country
     # A village house of mud washed white and ochre, painted with trees, peacocks and patterns, a tiled roof.
     box 0 1.4 0 3 1.4 4 F2EEE2
     box 3.01 0.4 0 0.01 0.4 4 C88A4A
@@ -404,7 +404,7 @@ shape PAINTED_MUD_HOUSE
     gable 0 2.8 0 3.2 4.2 1.4 0.3 A8502A F2EEE2
 
 shape INDIAN_PEACOCK
-    home INDIA:RAJASTHAN, INDIA:GUJARAT, INDIA:MADHYA PRADESH, INDIA:UTTAR PRADESH, INDIA:HARYANA, SRI LANKA | 0.005 4 40 | country free
+    home region:INDIA/RAJASTHAN, region:INDIA/GUJARAT, region:INDIA/MADHYA PRADESH, region:INDIA/UTTAR PRADESH, region:INDIA/HARYANA, country:SRI LANKA | 0.005 4 40 | country free
     # A peacock on a wall: a blue neck and crest, its long green train trailing behind.
     box 0 0.6 0 0.25 0.6 2 C8B898
     animal peacock 0 1.2 0 90 perch scale 1.15
@@ -417,13 +417,13 @@ shape LANGUR_MONKEYS
     animal langur 0 1.2 -1 90 sit scale 0.75 coat C8C4BC
 
 shape WATER_BUFFALO
-    home INDIA, NEPAL, BANGLADESH, PAKISTAN, SRI LANKA, VIETNAM, THAILAND, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, MALAYSIA, CHINA:GUANGXI, CHINA:YUNNAN, CHINA:GUIZHOU, CHINA:HUNAN, IRAQ, ITALY:CAMPANIA | 0.005 6 60 | country free
+    home INDIA, NEPAL, BANGLADESH, PAKISTAN, SRI LANKA, VIETNAM, THAILAND, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, MALAYSIA, region:CHINA/GUANGXI, region:CHINA/YUNNAN, region:CHINA/GUIZHOU, region:CHINA/HUNAN, country:IRAQ, region:ITALY/CAMPANIA | 0.005 6 60 | country free
     # A water buffalo: black and heavy, its broad swept-back horns, standing in a muddy pond.
     box 0 0.02 0 2 0.02 2.5 5A5A40 water
     animal buffalo 0 0 0 90 stand scale 0.9 coat 2A2A2A
 
 shape SUFI_SHRINE
-    home PAKISTAN, INDIA:PUNJAB, INDIA:DELHI, INDIA:RAJASTHAN, BANGLADESH | 0.003 8 60
+    home PAKISTAN, region:INDIA/PUNJAB, region:INDIA/DELHI, region:INDIA/RAJASTHAN, country:BANGLADESH | 0.003 8 60
     # A Sufi shrine: a white tomb with a green dome, green flags on poles, lamps and garlands at its door.
     box 0 2 0 2.5 2 2.5 F6F6F2
     cyl 0 4 0 1.8 1.8 0.6 10 F6F6F2
@@ -460,7 +460,7 @@ shape NEPALI_STONE_HOUSE
     box 4.5 0.3 1 1.2 0.3 2 C8B8A0
 
 shape SUSPENSION_FOOTBRIDGE
-    home NEPAL, BHUTAN, INDIA:SIKKIM, INDIA:UTTARAKHAND, INDIA:ARUNACHAL PRADESH | 0.003 15 90 | country
+    home NEPAL, BHUTAN, region:INDIA/SIKKIM, region:INDIA/UTTARAKHAND, region:INDIA/ARUNACHAL PRADESH | 0.003 15 90 | country
     # A steel suspension footbridge over a gorge, sagging on its cables, covered in prayer flags.
     box 0 0.02 0 3 0.02 12 3A5A6A water
     mirror
@@ -513,7 +513,7 @@ shape ROADSIDE_BUDDHA
     tube 0.9 2.6 0 -3 3 2 0.01 3 E8C21E
 
 shape TEA_ESTATE_BUNGALOW
-    home SRI LANKA, INDIA:KERALA, INDIA:WEST BENGAL, INDIA:ASSAM | 0.004 10 80 | country
+    home SRI LANKA, region:INDIA/KERALA, region:INDIA/WEST BENGAL, region:INDIA/ASSAM | 0.004 10 80 | country
     # A planter's bungalow among the tea: white walls, a red tin roof, a long veranda looking over the green rows.
     box 0 1.6 0 3.5 1.6 6 F2F2EE
     hip 0 3.2 0 3.8 6.3 1.6 0.3 B83A2A
@@ -525,7 +525,7 @@ shape TEA_ESTATE_BUNGALOW
     box 9 0.5 -4 1.6 0.5 0.6 2E6A2E
 
 shape NOUKA_BOAT
-    home BANGLADESH, INDIA:WEST BENGAL | 0.005 8 50
+    home BANGLADESH, region:INDIA/WEST BENGAL | 0.005 8 50
     # A country boat of the delta: a long wooden hull with a curved prow, a rounded bamboo hood over its middle.
     box 0 0.02 0 2.5 0.02 6 4A6A6A water
     hull 0 0 0 0.5 3.6 0 0.4 0 0.8 4 5A3A22
@@ -534,7 +534,7 @@ shape NOUKA_BOAT
     tube 0 1.0 -1.5 0 1.0 0.5 0.75 10 8A7048
 
 shape DHONI_BOAT
-    home MALDIVES, SRI LANKA, INDIA:ANDAMAN AND NICOBAR | 0.008 30 110 | water free
+    home MALDIVES, SRI LANKA, region:INDIA/ANDAMAN AND NICOBAR | 0.008 30 110 | water free
     # A dhoni: a Maldivian wooden boat with a high curving prow and a little canopied deck.
     hull 0 -0.4 0 0.9 4.5 0 0.5 0 1.3 5 F2F2EE
     tube 0 0.5 4.9 0 2.6 6 0.15 4 F2F2EE

@@ -8,7 +8,7 @@ shape FRENCH_MILESTONE
     box 0.19 0.42 0 0.01 0.06 0.15 2A2A2A
 
 shape MORRIS_COLUMN
-    home FRANCE:ILE-DE-FRANCE | 0.004 3 15 | town free
+    home region:FRANCE/ILE-DE-FRANCE | 0.004 3 15 | town free
     # A Morris column of Paris: dark green, a scalloped cornice and a little dome, posters all round.
     cyl 0 0 0 0.8 0.75 0.4 16 2E4A34
     cyl 0 0.4 0 0.68 0.68 2.8 16 E8E0D0
@@ -23,7 +23,7 @@ shape MORRIS_COLUMN
     spire 0 4.1 0 0.15 0.5 8 2E4A34
 
 shape WALLACE_FOUNTAIN
-    home FRANCE:ILE-DE-FRANCE | 0.003 3 15 | town free
+    home region:FRANCE/ILE-DE-FRANCE | 0.003 3 15 | town free
     # A Wallace fountain: four cast-iron caryatids in dark green holding up a little dome, water falling in the middle.
     box 0 0.25 0 0.4 0.25 0.4 2E4A34
     ring 4 0.22 45
@@ -33,7 +33,7 @@ shape WALLACE_FOUNTAIN
     tube 0 1.8 0 0 0.5 0 0.02 3 A8C8E8 water
 
 shape METRO_ENTRANCE
-    home FRANCE:ILE-DE-FRANCE | 0.003 3 15 | town
+    home region:FRANCE/ILE-DE-FRANCE | 0.003 3 15 | town
     # An art nouveau metro entrance: green iron stems bending over the stairs, orange lamps, the enamel sign between.
     mirror
     tube 0 0 1.4 0 3.2 1.2 0.08 6 3E5A44
@@ -62,7 +62,7 @@ shape BOULANGERIE_FRONT
     tube 3.3 0.8 2.6 3.3 1.5 2.6 0.04 4 D8A858
 
 shape PETANQUE_GROUND
-    home FRANCE:PROVENCE, FRANCE:OCCITANIE, MONACO | 0.003 6 35
+    home region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, country:MONACO | 0.003 6 35
     # A boules ground under plane trees: raked gravel, two benches, the boules where they lay.
     box 0 0.02 0 3 0.02 7 D8C8A0
     mirror
@@ -76,7 +76,7 @@ shape PETANQUE_GROUND
     blob 0.8 0.04 1.3 0.03 0.03 0.03 D8B030
 
 shape BORIE
-    home FRANCE:PROVENCE | 0.003 10 70 | country free
+    home region:FRANCE/PROVENCE | 0.003 10 70 | country free
     # A borie: a beehive hut of dry stone, its rings drawn in to a cap stone, a low dark door.
     cyl 0 0 0 2.5 2.2 1.2 10 B0A090
     cyl 0 1.2 0 2.2 1.6 1.2 10 A89880
@@ -85,7 +85,7 @@ shape BORIE
     box 2.3 0.7 0 0.05 0.7 0.4 2A2420
 
 shape MAS_PROVENCAL
-    home FRANCE:PROVENCE, FRANCE:OCCITANIE | 0.005 12 90 | country
+    home region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE | 0.005 12 90 | country
     # A Provencal farmhouse: ochre walls, blue shutters, a shallow roof of round tiles, cypresses at the corner.
     box 0 3 0 5 3 8 E8C898
     windows 5.02 0.4 -7.5 0 1 15 6 0.3 2.8
@@ -102,7 +102,7 @@ shape MAS_PROVENCAL
     blob 6.5 4 -10 0.8 4 0.8 2E4A2A 0.2
 
 shape BRETON_CALVARY
-    home FRANCE:BRITTANY | 0.003 6 40 | country
+    home region:FRANCE/BRITTANY | 0.003 6 40 | country
     # A Breton calvary: a granite platform crowded with weathered figures, the tall cross over them, lichen on the stone.
     box 0 0.8 0 1.6 0.8 1.6 8A8A88
     box 0 2.0 0 0.9 0.4 0.9 7A7A78
@@ -115,7 +115,7 @@ shape BRETON_CALVARY
     blob 1.61 1.0 0.6 0.02 0.3 0.4 A8B060
 
 shape BRETON_STONE_COTTAGE
-    home FRANCE:BRITTANY | 0.005 10 80 | country
+    home region:FRANCE/BRITTANY | 0.005 10 80 | country
     # A Breton cottage: grey granite, a slate roof between two stout chimneys, blue shutters.
     box 0 2.2 0 3.5 2.2 6 9A9A94
     gable 0 4.4 0 3.5 6 3 0.3 3A3E48 9A9A94
@@ -129,7 +129,7 @@ shape BRETON_STONE_COTTAGE
     box 3.53 1.0 4.8 0.03 1.0 0.45 3A6AB8
 
 shape NORMANDY_THATCH_FARMHOUSE
-    home FRANCE:NORMANDY | 0.005 10 80 | country
+    home region:FRANCE/NORMANDY | 0.005 10 80 | country
     # A Norman farmhouse: half-timbering on cream daub, a deep thatch with a green ridge of irises.
     box 0 2.4 0 3.5 2.4 7 F0E8D8
     repeat 9 0 0 1.75
@@ -142,12 +142,12 @@ shape NORMANDY_THATCH_FARMHOUSE
     box 0 8.85 0 0.35 0.15 7.2 4A7A4A
 
 shape NORMANDE_COW
-    home FRANCE:NORMANDY, FRANCE:BRITTANY, FRANCE:HAUTS-DE-FRANCE | 0.004 8 70 | country free
+    home region:FRANCE/NORMANDY, region:FRANCE/BRITTANY, region:FRANCE/HAUTS-DE-FRANCE | 0.004 8 70 | country free
     # A Normande cow: white with brown patches and the dark rings round her eyes.
     animal browncow 0 0 0 90 stand scale 1.15 coat F0EAE0
 
 shape APPLE_ORCHARD
-    home FRANCE:NORMANDY, FRANCE:BRITTANY, USA:WASHINGTON, USA:NEW YORK, USA:MICHIGAN, USA:PENNSYLVANIA, USA:VIRGINIA, CANADA:BRITISH COLUMBIA, CANADA:NOVA SCOTIA, CANADA:ONTARIO, KAZAKHSTAN, INDIA:HIMACHAL PRADESH, INDIA:JAMMU AND KASHMIR | 0.004 8 70 | country
+    home region:FRANCE/NORMANDY, region:FRANCE/BRITTANY, region:USA/WASHINGTON, region:USA/NEW YORK, region:USA/MICHIGAN, region:USA/PENNSYLVANIA, region:USA/VIRGINIA, region:CANADA/BRITISH COLUMBIA, region:CANADA/NOVA SCOTIA, region:CANADA/ONTARIO, country:KAZAKHSTAN, region:INDIA/HIMACHAL PRADESH, region:INDIA/JAMMU AND KASHMIR | 0.004 8 70 | country
     # Old apple trees for the cider, red apples in the leaves.
     repeat 3 0 0 5
     tube 0 0 -5 0 1.6 -5 0.15 5 6A5040
@@ -163,7 +163,7 @@ shape APPLE_ORCHARD
     blob 1.1 2.0 -6.1 0.1 0.1 0.1 C8302A
 
 shape ALSATIAN_HOUSE
-    home FRANCE:GRAND EST, BRAZIL:SANTA CATARINA, BRAZIL:RIO GRANDE DO SUL, BRAZIL:SANTA CATARINA, BRAZIL:RIO GRANDE DO SUL | 0.005 8 70 | pastel
+    home region:FRANCE/GRAND EST, region:BRAZIL/SANTA CATARINA, region:BRAZIL/RIO GRANDE DO SUL, region:BRAZIL/SANTA CATARINA, region:BRAZIL/RIO GRANDE DO SUL | 0.005 8 70 | pastel
     # An Alsatian house: a painted half-timbered upper floor jutting out, St Andrew's crosses, geraniums at the windows.
     box 0 1.5 0 3.5 1.5 4.5 A
     box 0.3 4.3 0 3.8 1.3 4.6 A
@@ -181,7 +181,7 @@ shape ALSATIAN_HOUSE
     box 4.2 3.9 -2.7 0.08 0.1 0.5 D8302A
 
 shape BURGUNDY_TILED_MANOR
-    home FRANCE:BOURGOGNE-FRANCHE-COMTE | 0.004 10 80 | country
+    home region:FRANCE/BOURGOGNE-FRANCHE-COMTE | 0.004 10 80 | country
     # A Burgundian manor under a roof of glazed tiles laid in diamonds of yellow, green and brown.
     box 0 3 0 4 3 7 E8DCC0
     windows 4.02 0.5 -6.5 0 1 13 5.5 0.4 2.8
@@ -196,7 +196,7 @@ shape BURGUNDY_TILED_MANOR
     quad 1.95 8.77 -4.0 1.3 9.52 -3.2 0.66 10.27 -4.0 1.3 9.52 -4.8 E8B820
 
 shape LOIRE_MANOR
-    home FRANCE:CENTRE-VAL DE LOIRE | 0.004 12 90 | country
+    home region:FRANCE/CENTRE-VAL DE LOIRE | 0.004 12 90 | country
     # A small Loire manor: pale tuffeau walls, a steep slate roof with dormers, round towers with pepperpot roofs.
     box 0 4 0 4 4 8 EDE6D4
     windows 4.02 0.5 -7 0 1 14 7 0.4 3
@@ -211,7 +211,7 @@ shape LOIRE_MANOR
     spire 4 9 8 2.1 5 12 3A3E48
 
 shape TROGLODYTE_DWELLING
-    home FRANCE:CENTRE-VAL DE LOIRE | 0.003 8 60 | country
+    home region:FRANCE/CENTRE-VAL DE LOIRE | 0.003 8 60 | country
     # A troglodyte house: its front built into a cliff of pale tuffeau, a chimney poking out of the hill above.
     blob -6 4 0 6 8 12 E0D6B8 0.25
     box -0.5 2 0 0.5 2 4 E8E0C8
@@ -221,7 +221,7 @@ shape TROGLODYTE_DWELLING
     blob -1 11 -4 3 1.2 4 6A8A4A 0.3
 
 shape PIGEONNIER_ON_PILLARS
-    home FRANCE:OCCITANIE, FRANCE:NOUVELLE-AQUITAINE | 0.003 8 60 | country
+    home region:FRANCE/OCCITANIE, region:FRANCE/NOUVELLE-AQUITAINE | 0.003 8 60 | country
     # A dovecote of the south-west raised on four pillars with stone caps against rats, a lantern on its pyramid roof.
     mirror
     mirrorx
@@ -237,7 +237,7 @@ shape PIGEONNIER_ON_PILLARS
     box 1.71 4.5 -0.9 0.02 0.1 0.08 2A2A2A
 
 shape ROUND_DOVECOTE
-    home FRANCE:NORMANDY, FRANCE:BRITTANY, FRANCE:CENTRE-VAL DE LOIRE | 0.002 12 80 | country
+    home region:FRANCE/NORMANDY, region:FRANCE/BRITTANY, region:FRANCE/CENTRE-VAL DE LOIRE | 0.002 12 80 | country
     # A manor's round dovecote: a stone drum with a string course, a conical slate roof and its little lantern.
     cyl 0 0 0 3 3 5 14 C8B898
     halo 0 3.5 0 3.02 0.08 16 B8A888
@@ -247,7 +247,7 @@ shape ROUND_DOVECOTE
     box 3.0 1 0 0.04 1 0.5 5A4A3A
 
 shape GENOESE_TOWER
-    home FRANCE:CORSICA | 0.003 15 110 | coast free
+    home region:FRANCE/CORSICA | 0.003 15 110 | coast free
     # A Genoese watchtower on the rocks: a round stone tower, battlements on its machicolated top, the door high up.
     blob 0 0 0 7 2 7 8A8478 0.4
     cyl 0 0 0 4.5 4 12 14 A89A80
@@ -257,7 +257,7 @@ shape GENOESE_TOWER
     box 4.1 8 0 0.1 1.0 0.5 3A3028
 
 shape CORSICAN_VILLAGE_HOUSE
-    home FRANCE:CORSICA | 0.005 8 70
+    home region:FRANCE/CORSICA | 0.005 8 70
     # A Corsican village house: tall and grey granite, small windows over four storeys, a roof of stone slabs.
     box 0 6 0 3.5 6 4 8A8680
     windows 3.52 0.5 -3.5 0 1 7 11 0.3 2.6
@@ -265,7 +265,7 @@ shape CORSICAN_VILLAGE_HOUSE
     box 3.53 1.1 2.6 0.03 1.1 0.5 4A3A2A
 
 shape AUVERGNE_BURON
-    home FRANCE:AUVERGNE-RHONE-ALPES | 0.004 15 100 | country
+    home region:FRANCE/AUVERGNE-RHONE-ALPES | 0.004 15 100 | country
     # A buron of the Auvergne: a low hut of dark volcanic stone under heavy lauze slabs, grass growing on them.
     box 0 1.3 0 3 1.3 5 6A6A68
     gable 0 2.6 0 3 5 2.4 0.3 5A5A58 6A6A68
@@ -273,12 +273,12 @@ shape AUVERGNE_BURON
     blob 1.5 3.9 -2 0.8 0.15 1.2 6A8A4A 0.4
 
 shape SALERS_COW
-    home FRANCE:AUVERGNE-RHONE-ALPES | 0.004 8 70 | country free
+    home region:FRANCE/AUVERGNE-RHONE-ALPES | 0.004 8 70 | country free
     # A Salers cow: deep mahogany red, long horns curved up like a lyre.
     animal redcow 0 0 0 90 stand scale 1.15 coat 7A2E1C
 
 shape MINERS_TERRACE
-    home FRANCE:HAUTS-DE-FRANCE | 0.004 8 60
+    home region:FRANCE/HAUTS-DE-FRANCE | 0.004 8 60
     # A coron: a row of identical miners' houses in dark brick, a door and a chimney each.
     box 0 2.5 0 3 2.5 12 7A3424
     gable 0 5 0 3 12 2 0.3 3A3A40 7A3424
@@ -289,7 +289,7 @@ shape MINERS_TERRACE
     box 0 7.5 -9 0.3 0.6 0.3 7A3424
 
 shape OYSTER_HUT
-    home FRANCE:NOUVELLE-AQUITAINE, FRANCE:BRITTANY | 0.004 8 50 | coast pastel shore
+    home region:FRANCE/NOUVELLE-AQUITAINE, region:FRANCE/BRITTANY | 0.004 8 50 | coast pastel shore
     # An oyster farmer's hut at the shore: painted planks on stilts, a deck, sacks of oysters drying.
     mirror
     mirrorx
@@ -302,7 +302,7 @@ shape OYSTER_HUT
     box 3.2 1.2 -0.8 0.25 0.15 0.3 6A6A50
 
 shape BORDEAUX_CHATEAU
-    home FRANCE:NOUVELLE-AQUITAINE | 0.003 15 110 | country
+    home region:FRANCE/NOUVELLE-AQUITAINE | 0.003 15 110 | country
     # A Bordeaux wine chateau: pale stone, a pediment over the middle, two little towers, the vines in rows before it.
     box 0 4 0 5 4 10 EDE6D4
     windows 5.02 0.5 -9.5 0 1 19 7 0.5 3.2
@@ -395,19 +395,19 @@ shape LAVOIR
     box -2.3 1.5 0 0.15 1.5 3.2 C8B8A0
 
 shape SALT_HEAP
-    home FRANCE:OCCITANIE, FRANCE:PROVENCE, BOLIVIA:ORURO, INDIA:GUJARAT, INDIA:TAMIL NADU | 0.003 15 90 | country
+    home region:FRANCE/OCCITANIE, region:FRANCE/PROVENCE, region:BOLIVIA/ORURO, region:INDIA/GUJARAT, region:INDIA/TAMIL NADU | 0.003 15 90 | country
     # A camelle: a long white heap of sea salt beside the pink salt pans.
     tbox 0 0 0 3 12 0 4 0 0.4 10 F2F2F0
     box 7 0.02 0 3 0.02 8 C8A0A8 water
     box 10.5 0.15 0 0.4 0.15 8 B8B0A0
 
 shape CAMARGUE_HORSE
-    home FRANCE:PROVENCE, FRANCE:OCCITANIE | 0.003 8 70 | country free
+    home region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE | 0.003 8 70 | country free
     # A white horse of the Camargue.
     animal horse 0 0 0 90 stand coat E8E8E2
 
 shape GARDIAN_CABIN
-    home FRANCE:PROVENCE | 0.003 10 70 | country
+    home region:FRANCE/PROVENCE | 0.003 10 70 | country
     # A gardian's cabin of the Camargue: white walls, a rounded back, a thatched roof, a cross on the gable.
     box 0 1.3 0 2.5 1.3 3.5 F2F2EE
     cyl 0 0 -3.5 2.5 2.5 2.6 12 F2F2EE
@@ -425,7 +425,7 @@ shape TIN_SNAIL_CAR
     car 0 0 0 0 tinsnail A
 
 shape RIVIERA_VILLA
-    home MONACO, FRANCE:PROVENCE | 0.004 10 70
+    home MONACO, region:FRANCE/PROVENCE | 0.004 10 70
     # A Riviera villa: rose walls, a tiled roof, a balustraded terrace and a palm.
     box 0 4 0 5 4 6 E8B8A0
     windows 5.02 0.5 -5.5 0 1 11 7 0.4 3.2
@@ -438,7 +438,7 @@ shape RIVIERA_VILLA
     fronds 7 9 4.5 8 3.5 0.6 3E7A3A
 
 shape SUPERYACHT
-    home MONACO, FRANCE:PROVENCE | 0.003 40 120 | water free
+    home MONACO, region:FRANCE/PROVENCE | 0.003 40 120 | water free
     # A white superyacht at anchor: tiers of decks, a band of dark glass on each, a radar mast.
     tbox 0 -1.5 0 3 18 0 2.5 0 4.5 21 F2F2F2
     box -0.5 3.5 -2 4 1 15 F2F2F2
@@ -450,7 +450,7 @@ shape SUPERYACHT
     box -1.5 9.6 -6 0.6 0.05 0.1 F2F2F2
 
 shape PYRENEAN_STONE_BARN
-    home ANDORRA, FRANCE:OCCITANIE, SPAIN:CATALONIA, SPAIN:ARAGON, SPAIN:NAVARRE | 0.004 12 90 | country
+    home ANDORRA, region:FRANCE/OCCITANIE, region:SPAIN/CATALONIA, region:SPAIN/ARAGON, region:SPAIN/NAVARRE | 0.004 12 90 | country
     # A borda of the Pyrenees: a stone barn, a wooden hay storey above, a slate roof.
     box 0 2 0 3.5 2 5 8A8278
     box 0 4.4 0 3.5 0.4 5 6A4A30

@@ -1,7 +1,7 @@
 # The Americas, round five: roadside food, customs and festivals, old houses, and the animals by the road.
 
 shape CORN_MAZE
-    home USA:IOWA, USA:ILLINOIS, USA:INDIANA, USA:OHIO, USA:PENNSYLVANIA, USA:WISCONSIN, USA:MICHIGAN, CANADA:ONTARIO | 0.002 6 40 | country
+    home region:USA/IOWA, region:USA/ILLINOIS, region:USA/INDIANA, region:USA/OHIO, region:USA/PENNSYLVANIA, region:USA/WISCONSIN, region:USA/MICHIGAN, region:CANADA/ONTARIO | 0.002 6 40 | country
     # An autumn corn maze: a field of tall dry corn with paths cut through it, a wooden lookout tower in the middle and hay bales by the entrance.
     box -12 1.1 0 10 1.1 14 C8B060
     repeat 4 0 0 6
@@ -14,7 +14,7 @@ shape CORN_MAZE
     box -1 0.3 -3 0.6 0.3 1 D8C070
 
 shape ROADRUNNER
-    home USA:ARIZONA, USA:NEW MEXICO, USA:TEXAS, USA:NEVADA, USA:CALIFORNIA, MEXICO:SONORA, MEXICO:CHIHUAHUA | 0.002 0.5 5 | arid free
+    home region:USA/ARIZONA, region:USA/NEW MEXICO, region:USA/TEXAS, region:USA/NEVADA, region:USA/CALIFORNIA, region:MEXICO/SONORA, region:MEXICO/CHIHUAHUA | 0.002 0.5 5 | arid free
     # A roadrunner dashing along the verge: a long-legged streaky brown bird with a crest and a long tail held up behind.
     animal roadrunner 0 0 0 90 run scale 1.23 coat 8A7050
 
@@ -79,7 +79,7 @@ shape OFRENDA_ALTAR
     blob 0.4 0.15 -0.9 0.18 0.15 0.18 F2901E 0.4
 
 shape ASADO_CROSS
-    home ARGENTINA, URUGUAY, PARAGUAY, BRAZIL:RIO GRANDE DO SUL, CHILE | 0.003 2 15 | country
+    home ARGENTINA, URUGUAY, PARAGUAY, region:BRAZIL/RIO GRANDE DO SUL, country:CHILE | 0.003 2 15 | country
     # An asado in the open: whole sides of lamb spread on iron crosses leaning over a bed of embers, gauchos keeping the fire.
     box 0 0.05 0 0.6 0.05 1.2 E8501E glow
     repeat 3 0 0 0.9
@@ -92,7 +92,7 @@ shape ASADO_CROSS
 person -1.6 0 1.6 -40 watch man top shirt 2A2A3A bottom trousers 5A4A3A sash C82A2A hat hat 1E1E1E
 
 shape AMAZON_RIVER_BOAT
-    home BRAZIL:AMAZONAS, BRAZIL:PARA, PERU, COLOMBIA, BOLIVIA, VENEZUELA | 0.003 35 120 | water free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:PERU, COLOMBIA, BOLIVIA, VENEZUELA | 0.003 35 120 | water free
     # An Amazon river boat: a white double-decker wooden riverboat crowded with hammocks slung along its open decks, blue trim and a flag at the stern.
     hull 0 0 0 1.875 9.36 0 1.6 0 2.5 10.35 F2F2EE
     box 0 1.65 0 2.55 0.05 9.1 2A6AC8
@@ -108,7 +108,7 @@ shape AMAZON_RIVER_BOAT
     box 0 5.6 8.9 0.02 0.3 0.4 3AA83A
 
 shape TAMALE_POT
-    home MEXICO, GUATEMALA, EL SALVADOR, HONDURAS, NICARAGUA, USA:TEXAS | 0.003 0.5 5 | town
+    home MEXICO, GUATEMALA, EL SALVADOR, HONDURAS, NICARAGUA, region:USA/TEXAS | 0.003 0.5 5 | town
     # A tamale seller on a tricycle: a tall steaming steel pot of tamales wrapped in corn husks, a cooler of atole beside it.
     cyl 0 0.6 0 0.3 0.3 0.7 12 C8C8C8 shiny
     blob 0 1.6 0 0.25 0.35 0.25 E8E8E8 glass
@@ -120,7 +120,7 @@ shape TAMALE_POT
     box 0 0.8 -0.4 0.2 0.2 0.15 2A6AC8
 
 shape AGUAS_FRESCAS
-    home MEXICO, GUATEMALA, USA:CALIFORNIA, USA:TEXAS | 0.003 0.5 5 | town
+    home MEXICO, GUATEMALA, region:USA/CALIFORNIA, region:USA/TEXAS | 0.003 0.5 5 | town
     # An aguas frescas stand: big glass barrels of hibiscus, horchata and watermelon water in red, white and pink, ladles hanging, under a canopy.
     box 0 0.5 0 0.4 0.5 1.1 E8E0C8
     cyl 0 1.0 -0.7 0.2 0.2 0.5 12 C82A4A glass
@@ -131,7 +131,7 @@ shape AGUAS_FRESCAS
     tube 0.6 0 1.2 0.6 2.0 1.2 0.025 3 C8C8C8
 
 shape BOILED_PEANUTS
-    home USA:GEORGIA, USA:SOUTH CAROLINA, USA:NORTH CAROLINA, USA:ALABAMA, USA:FLORIDA, USA:MISSISSIPPI | 0.003 1 8 | country
+    home region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/NORTH CAROLINA, region:USA/ALABAMA, region:USA/FLORIDA, region:USA/MISSISSIPPI | 0.003 1 8 | country
     # A boiled peanut stand by a country road: a big kettle steaming on a propane burner under a tarp, a hand-painted sign and a pickup truck.
     cyl 0 0 0 0.3 0.3 0.3 8 6A6A6A
     cyl 0 0.3 0 0.4 0.35 0.6 12 C8C8C8 shiny
@@ -147,7 +147,7 @@ shape BOILED_PEANUTS
     wheel -1.675 0.38 1.5 0.38 1E1E1E
 
 shape POUTINE_TRUCK
-    home CANADA:QUEBEC, CANADA:ONTARIO, CANADA:NEW BRUNSWICK | 0.003 3 10 | country
+    home region:CANADA/QUEBEC, region:CANADA/ONTARIO, region:CANADA/NEW BRUNSWICK | 0.003 3 10 | country
     # A chip truck by the highway: an old van turned snack bar with a serving hatch, fries, cheese curds and gravy, picnic tables beside it.
     vehicle
     busbody 0 1.4 0 1.1 1.2 3 F2F2EE
@@ -164,7 +164,7 @@ shape POUTINE_TRUCK
     box 3.2 0.75 -1.25 0.5 0.04 0.9 8A6A48
 
 shape MAPLE_TAFFY
-    home CANADA:QUEBEC, USA:NEW HAMPSHIRE, USA:MAINE, USA:NEW YORK | 0.003 1 8 | cold
+    home region:CANADA/QUEBEC, region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/NEW YORK | 0.003 1 8 | cold
     # Maple taffy on snow: a wooden trough of packed snow where hot syrup is poured in strips and rolled up on sticks, children queueing.
     box 0 0.6 0 0.35 0.1 1.5 8A6A48
     box 0 0.72 0 0.3 0.03 1.45 F2F6FA
@@ -178,7 +178,7 @@ person 0.75 0 -0.7 180 stoop child top coat C82A2A bottom trousers 2A2A3A hat be
     blob -1.5 1.2 0 0.3 0.5 0.3 E8E8E8 glass
 
 shape SPANISH_MOSS_OAKS
-    home USA:GEORGIA, USA:SOUTH CAROLINA, USA:LOUISIANA, USA:FLORIDA, USA:MISSISSIPPI, USA:ALABAMA | 0.004 3 30 | country
+    home region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/LOUISIANA, region:USA/FLORIDA, region:USA/MISSISSIPPI, region:USA/ALABAMA | 0.004 3 30 | country
     # Live oaks draped in Spanish moss: massive low trees with wide spreading limbs, long grey beards of moss hanging from every branch.
     tube 0 0 0 0 2.5 0 0.6 7 5A4A38
     tube 0 2.2 0 4 3.8 0.5 0.3 5 5A4A38
@@ -190,7 +190,7 @@ shape SPANISH_MOSS_OAKS
     tube -2 4 1.5 -2 2.6 1.5 0.18 4 9A9A8A
 
 shape BEAD_TREE
-    home USA:LOUISIANA | 0.004 1 15 | town free
+    home region:USA/LOUISIANA | 0.004 1 15 | town free
     # A street tree after the parades: its branches tangled with hundreds of strings of purple, green and gold carnival beads.
     tube 0 0 0 0 3 0 0.35 6 5A4A38
     blob 0 4.5 0 2.8 1.6 2.6 3A6A2A 0.4
@@ -202,7 +202,7 @@ shape BEAD_TREE
     halo -1.4 3.3 0.1 0.28 0.03 8 E8C02A shiny
 
 shape FLAMINGO_LAWN
-    home USA:FLORIDA | 0.004 1 10 | town
+    home region:USA/FLORIDA | 0.004 1 10 | town
     # A front lawn in pastel: a little bungalow with pink plastic flamingos stuck in the grass, a palm and a white picket fence.
     box -3 1.4 0 2.5 1.4 3.5 A8E0D8
     hip -3 2.8 0 2.7 3.7 1 0.3 E8E0D0
@@ -214,7 +214,7 @@ shape FLAMINGO_LAWN
     fronds 0.8 6 2.5 9 2.5 0.6 3E7A2A
 
 shape KUDZU_GHOSTS
-    home USA:GEORGIA, USA:ALABAMA, USA:MISSISSIPPI, USA:TENNESSEE, USA:SOUTH CAROLINA, USA:NORTH CAROLINA, USA:KENTUCKY | 0.004 3 30 | country
+    home region:USA/GEORGIA, region:USA/ALABAMA, region:USA/MISSISSIPPI, region:USA/TENNESSEE, region:USA/SOUTH CAROLINA, region:USA/NORTH CAROLINA, region:USA/KENTUCKY | 0.004 3 30 | country
     # Kudzu swallowing the edge of the woods: trees, poles and an old shed all smothered under one green blanket of vines, like ghosts.
     blob -3 3 -6 2 3 2 4A8A2A 0.3
     blob -4 4 0 2.4 4 2.2 4A8A2A 0.3
@@ -224,7 +224,7 @@ shape KUDZU_GHOSTS
     tube -2 5.5 8 -2 5.5 10 0.2 4 4A8A2A
 
 shape SURFBOARD_FENCE
-    home USA:HAWAII | 0.003 1 8 | coast
+    home region:USA/HAWAII | 0.003 1 8 | coast
     # A fence of old surfboards stuck upright in the sand in a long colourful row along the coast road.
     repeat 10 0 0 0.6
     blob 0 1.1 -3 0.04 1.1 0.25 E8C02A
@@ -234,7 +234,7 @@ shape SURFBOARD_FENCE
     blob 0.02 1.2 -3 0.01 0.6 0.04 E83A3A
 
 shape LEI_STAND
-    home USA:HAWAII | 0.003 0.5 6 | country
+    home region:USA/HAWAII | 0.003 0.5 6 | country
     # A lei stand under a tin roof: garlands of plumeria, orchids and ti leaves hanging in rows, coolers of fresh flowers and a ukulele on the counter.
     box 0 0.5 0 0.4 0.5 1.2 8A6A48
     quad -0.8 2.4 -1.5 -0.8 2.4 1.5 0.7 2.2 1.5 0.7 2.2 -1.5 9AA0A8
@@ -248,7 +248,7 @@ shape LEI_STAND
     blob 0.1 1.05 0.5 0.12 0.05 0.2 C8803A
 
 shape PINEAPPLE_FIELD
-    home USA:HAWAII, COSTA RICA, PHILIPPINES, THAILAND, GHANA, IVORY COAST, HONDURAS, MALAYSIA | 0.004 3 30 | country
+    home region:USA/HAWAII, country:COSTA RICA, PHILIPPINES, THAILAND, GHANA, IVORY COAST, HONDURAS, MALAYSIA | 0.004 3 30 | country
     # A pineapple field: long rows of spiky grey-green plants on red earth, golden fruits sitting in the middle of each.
     box -6 0.02 0 5 0.02 10 9A4A2A
     repeat 8 0 0 2.5
@@ -274,7 +274,7 @@ shape CUBAN_BOHIO
     fronds 4 9 3 10 2.8 0.5 3E6A2A
 
 shape MALOCA
-    home COLOMBIA, PERU, BRAZIL:AMAZONAS, ECUADOR, VENEZUELA | 0.003 6 40 | country free
+    home COLOMBIA, PERU, region:BRAZIL/AMAZONAS, country:ECUADOR, VENEZUELA | 0.003 6 40 | country free
     # A maloca, the great communal house of the forest: a huge round house thatched to the ground with palm leaves, a painted front with a low door.
     cyl 0 0 0 7 7 1.5 18 8A6A48
     spire 0 1.5 0 7.6 8 18 9A8A50
@@ -315,7 +315,7 @@ shape BENAB
     blob 0 1.0 0.8 0.6 0.12 0.15 3AA8C8
 
 shape DOGTROT_CABIN
-    home USA:TENNESSEE, USA:KENTUCKY, USA:ALABAMA, USA:MISSISSIPPI, USA:ARKANSAS, USA:TEXAS | 0.003 4 30 | country
+    home region:USA/TENNESSEE, region:USA/KENTUCKY, region:USA/ALABAMA, region:USA/MISSISSIPPI, region:USA/ARKANSAS, region:USA/TEXAS | 0.003 4 30 | country
     # A dogtrot cabin: two log rooms under one roof with an open breezeway between them, a hound asleep in the shade and a stone chimney at each end.
     box 0 1.3 -3 2 1.3 2 8A6A48
     box 0 1.3 3 2 1.3 2 8A6A48
@@ -354,7 +354,7 @@ shape METAL_ART_STALL
 person 0.6 0 3 180 swing man top tshirt E8E0D0 bottom trousers 3A3A3A skin 3A2A1E
 
 shape BREADFRUIT_TREE
-    home SAINT VINCENT, JAMAICA, SAMOA, TONGA, FIJI, USA:HAWAII, SAINT LUCIA, GRENADA, HAITI, FRENCH POLYNESIA | 0.004 3 25 | country free
+    home SAINT VINCENT, JAMAICA, SAMOA, TONGA, FIJI, region:USA/HAWAII, country:SAINT LUCIA, GRENADA, HAITI, FRENCH POLYNESIA | 0.004 3 25 | country free
     # A breadfruit tree in a yard: big deeply lobed glossy leaves and round green fruits the size of a head hanging among them.
     tube 0 0 0 0 3 0 0.3 6 7A6A58
     blob 0 5 0 3 2.2 3 3A7A2A 0.4
@@ -364,7 +364,7 @@ shape BREADFRUIT_TREE
     blob 1.4 3.8 -0.6 0.2 0.22 0.2 8AB040
 
 shape MANATEE
-    home USA:FLORIDA, BELIZE, MEXICO:QUINTANA ROO, CUBA, GUYANA, SURINAME, BRAZIL:AMAZONAS, SENEGAL, GAMBIA | 0.002 4 30 | country free
+    home region:USA/FLORIDA, country:BELIZE, region:MEXICO/QUINTANA ROO, country:CUBA, GUYANA, SURINAME, region:BRAZIL/AMAZONAS, country:SENEGAL, GAMBIA | 0.002 4 30 | country free
     # Manatees resting in a clear spring run: big grey round-tailed shapes just under the surface, one lifting its whiskered snout for air.
     box 0 0.02 0 3 0.02 6 3A8A8A water
     blob -0.5 -0.2 -2 0.6 0.45 1.4 7A7A74
@@ -373,7 +373,7 @@ shape MANATEE
     blob 0.8 0.05 2.8 0.25 0.22 0.25 7A7A74
 
 shape FRIGATEBIRDS
-    home BELIZE, MEXICO:YUCATAN, ECUADOR, PANAMA, BAHAMAS, ANTIGUA AND BARBUDA, KIRIBATI, SEYCHELLES, COSTA RICA | 0.002 4 40 | coast free
+    home BELIZE, region:MEXICO/YUCATAN, country:ECUADOR, PANAMA, BAHAMAS, ANTIGUA AND BARBUDA, KIRIBATI, SEYCHELLES, COSTA RICA | 0.002 4 40 | coast free
     # Frigatebirds over a mangrove: black birds with long angled wings and forked tails hanging in the wind, a male puffing out his red throat on a branch.
     blob -3 1.5 0 2.5 1.5 4 2A5A3A 0.4
     animal frigatebird -2.6 3.02 0 0 fly scale 1.3
@@ -417,7 +417,7 @@ cyl -0.6 0 0 0.16 0.16 0.4 8 6A4A2A
     cyl 0.3 0.78 0.3 0.04 0.04 0.15 6 C82A2A
 
 shape SEA_TURTLES
-    home MEXICO:QUINTANA ROO, COSTA RICA, MALAYSIA, SRI LANKA, OMAN, AUSTRALIA:QUEENSLAND, SURINAME, NICARAGUA, BRAZIL:BAHIA, USA:HAWAII | 0.002 4 30 | coast
+    home region:MEXICO/QUINTANA ROO, country:COSTA RICA, MALAYSIA, SRI LANKA, OMAN, region:AUSTRALIA/QUEENSLAND, country:SURINAME, NICARAGUA, region:BRAZIL/BAHIA, region:USA/HAWAII | 0.002 4 30 | coast
     # Sea turtles hauling up the beach at dawn: big shells dragging tracks through the sand towards the dunes, one digging her nest.
     blob 0 0.02 0 3 0.02 6 E8D8B0
     repeat 3 1.5 0 3
@@ -426,7 +426,7 @@ shape SEA_TURTLES
     box -2 0.03 -1 0.4 0.01 1.4 C8B890
 
 shape ORCA
-    home CANADA:BRITISH COLUMBIA, USA:WASHINGTON, NORWAY, ICELAND, NEW ZEALAND, ARGENTINA:CHUBUT, USA:ALASKA | 0.002 40 140 | water free
+    home region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, country:NORWAY, ICELAND, NEW ZEALAND, region:ARGENTINA/CHUBUT, region:USA/ALASKA | 0.002 40 140 | water free
     # A pod of orcas surfacing: tall black dorsal fins slicing the water, a black and white back rolling over between them.
     repeat 4 0 0 6
     tri 0 0 -9 0 2 -9.3 0 0 -8 1E1E1E
@@ -435,14 +435,14 @@ shape ORCA
     blob 0.2 0.1 0 0.4 0.2 1.4 F2F2F2
 
 shape SEA_OTTERS
-    home USA:CALIFORNIA, USA:ALASKA, CANADA:BRITISH COLUMBIA, USA:WASHINGTON, RUSSIA:FAR EAST | 0.002 35 100 | water free
+    home region:USA/CALIFORNIA, region:USA/ALASKA, region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, region:RUSSIA/FAR EAST | 0.002 35 100 | water free
     # Sea otters floating on their backs in the kelp, paws together, one cracking a shell on its chest.
     blob 0 0.02 0 4 0.02 6 3A5A3A
     repeat 5 0.8 0 1.6
     animal otter -2 0.08 -3 90 swim scale 1.3 coat 6A4A30
 
 shape BALD_EAGLE
-    home USA:ALASKA, CANADA:BRITISH COLUMBIA, USA:WASHINGTON, USA:MINNESOTA, USA:WISCONSIN, USA:MAINE, CANADA:NOVA SCOTIA, USA:MONTANA, USA:IDAHO | 0.002 3 25 | country free
+    home region:USA/ALASKA, region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, region:USA/MINNESOTA, region:USA/WISCONSIN, region:USA/MAINE, region:CANADA/NOVA SCOTIA, region:USA/MONTANA, region:USA/IDAHO | 0.002 3 25 | country free
     # A bald eagle perched on a dead snag: dark brown body, snow-white head and tail, a hooked yellow beak watching the river.
     tube 0 0 0 0 7 0 0.3 5 9A9080
     tube 0 6 0 1 6.5 0 0.08 3 9A9080
@@ -458,7 +458,7 @@ shape OSPREY_NEST_PLATFORM
     blob 0.3 9.95 0.05 0.08 0.08 0.08 F2F2F2
 
 shape COYOTE
-    home USA, MEXICO, CANADA:ALBERTA, CANADA:SASKATCHEWAN | 0.002 1 15 | arid free
+    home USA, MEXICO, region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN | 0.002 1 15 | arid free
     # A coyote trotting along the edge of the desert road: a lean tawny-grey dog with big ears and a bushy black-tipped tail.
     animal coyote 0 0 0 90 walk coat A8906A
 

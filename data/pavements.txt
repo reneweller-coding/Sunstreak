@@ -2,8 +2,7 @@
 #
 #   KIND | WHERE | COLOUR COLOUR [| kerb=RRGGBB,RRGGBB] [| size=M]
 #
-# WHERE is written as in data/life.txt (fleet:NAME, country:NAME, region:COUNTRY/REGION, place:NAME, all, -country:NAME,
-# -place:NAME, separated by commas). The most particular line counts (a place before a region, a country, a part of the
+# WHERE is written as data/README.txt says. The most particular line counts (a place before a region, a country, a part of the
 # world), of equals the first. The first colour is the ground of the pattern, the second what draws it (joints of another
 # tone, waves, squares, the yellow strip). kerb= two colours, stone by stone; a country that paints its kerbs keeps its
 # paint. size= the measure of the pattern in metres (0.1 to 4).
@@ -45,12 +44,12 @@ TILES    | country:MOROCCO      | C08A68 6E8A86 | size=0.4
 SLABS    | country:NORWAY, country:SWEDEN, country:FINLAND | A8A6A4 8A8886 | size=0.7
 
 # ---- Famous towns -----------------------------------------------------------------------------------------------------
-CONCRETE | place:NEW YORK       | ACAAA4 8A8882 | kerb=8E8C88,848280 | size=1.5
+CONCRETE | place:NEW_YORK       | ACAAA4 8A8882 | kerb=8E8C88,848280 | size=1.5
 SLABS    | place:PARIS          | A8A49E 8E8A84 | size=0.4
 WAVES    | place:LISBON         | DAD4C6 3A3834 | size=0.7
-WAVES    | place:RIO DE JANEIRO | E2DCCE 2E2C2A | size=1.2
+WAVES    | place:RIO | E2DCCE 2E2C2A | size=1.2
 WAVES    | place:MACAU          | D8D0BE 45403C | size=0.8
-SLABS    | place:SAINT PETERSBURG | 9E9490 7E7470 | size=1.0
+SLABS    | place:ST_PETERSBURG | 9E9490 7E7470 | size=1.0
 SLABS    | place:LONDON         | B2ACA0 8E887C | size=0.6
 SLABS    | place:EDINBURGH      | A89C8A 827766 | size=0.7
 BRICK    | place:MOSCOW         | A8766A 8A5A50 | size=0.25
@@ -58,8 +57,8 @@ TILES    | place:BARCELONA      | AEA89E 8C867C | size=0.3
 TILES    | place:HAVANA         | C4A888 7A6258 | size=0.4
 TERRAZZO | place:VENICE         | B4A89C 6E6660 | size=0.8
 CHECKER  | place:PRAGUE         | BEB8AE 6A6866 | size=0.25
-TERRAZZO | place:HOI AN, place:ZANZIBAR | C0A070 8C6A48 | size=0.5
-TIMBER   | place:ATLANTIC ROAD, place:BATHSHEBA | 8E7A64 6A5844 | size=0.25
+TERRAZZO | place:HOI_AN, place:ZANZIBAR | C0A070 8C6A48 | size=0.5
+TIMBER   | place:ATLANTIC_ROAD, place:BATHSHEBA | 8E7A64 6A5844 | size=0.25
 EARTH    | place:MARRAKECH, place:JAIPUR | B8785A 96583E | size=1.0
 BRICK    | place:CHARLESTON, place:SAVANNAH | A8624A 86493A | size=0.2
 SETTS    | place:KRAKOW, place:TALLINN | 928A82 706860 | size=1.1

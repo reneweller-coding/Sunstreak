@@ -2,8 +2,7 @@
 #
 #   KIND | WHERE | WHAT [| reach=X]
 #
-# WHERE is written as in data/life.txt (fleet:NAME, country:NAME, region:COUNTRY/REGION, place:NAME, all, -country:NAME,
-# -place:NAME, separated by commas. For each KIND the most particular line
+# WHERE is written as data/README.txt says. For each KIND the most particular line
 # counts (a place before a region, a country, a part of the world), of equals the first. Kinds:
 #
 #   lamp       one shape of data/landmarks/97-street-lamps.txt, or HUNG (lanterns on wires across the road, built in
@@ -38,17 +37,17 @@ lamp | country:JAPAN | LAMP_SHOTENGAI
 lamp | country:CHINA, country:TAIWAN | LAMP_RED_LANTERN | reach=0.7
 lamp | country:THAILAND, country:CAMBODIA, country:LAOS, country:MYANMAR | LAMP_GILDED | reach=0
 lamp | country:PHILIPPINES, country:VIETNAM, country:INDONESIA, country:MALAYSIA | LAMP_GLOBES | reach=0
-lamp | place:NEW YORK | LAMP_CROOK_NY | reach=1.6
+lamp | place:NEW_YORK | LAMP_CROOK_NY | reach=1.6
 lamp | place:PARIS | LAMP_CANDELABRA | reach=0
 lamp | place:BEIJING, place:SHANGHAI, place:CHONGQING | LAMP_LOTUS | reach=0
 # More towns of the west (package C1)
-lamp | place:VATICAN CITY | LAMP_WALL_LANTERN | reach=0.6
-lamp | place:MONTE CARLO, place:LUXEMBOURG | LAMP_CANDELABRA | reach=0
+lamp | place:VATICAN | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MONACO, place:LUXEMBOURG | LAMP_CANDELABRA | reach=0
 lamp | place:GUANAJUATO | LAMP_WALL_LANTERN | reach=0.6
 
 # N3: Havana to Melbourne
 lamp | place:HAVANA | LAMP_CANDELABRA | reach=0
-lamp | place:NEW ORLEANS | LAMP_BRITISH | reach=0
+lamp | place:FRENCH_QUARTER | LAMP_BRITISH | reach=0
 lamp | place:MONTREAL | LAMP_CROOK_NY | reach=1.6
 lamp | place:CUSCO | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:MELBOURNE | LAMP_GLOBES | reach=0
@@ -64,22 +63,22 @@ wires | fleet:AFRICA | loose
 wires | country:BRAZIL, country:PERU, country:BOLIVIA, country:ECUADOR, country:GUATEMALA, country:HONDURAS, country:NICARAGUA, country:PARAGUAY, country:HAITI, country:DOMINICAN REPUBLIC, country:COLOMBIA, country:VENEZUELA, country:MEXICO | loose
 wires | country:JAPAN, country:TAIWAN, country:SOUTH KOREA | tidy
 wires | country:SINGAPORE, place:DUBAI, place:DOHA | none
-wires | place:BANGKOK, place:MUMBAI, place:DELHI, place:KATHMANDU VALLEY, place:LAGOS, place:VARANASI | tangle
-wires | place:SAN FRANCISCO, place:TORONTO, place:PHILADELPHIA, place:MEXICO CITY | loose tram
+wires | place:BANGKOK, place:MUMBAI, place:DELHI, place:KATHMANDU_VALLEY, place:LAGOS, place:VARANASI | tangle
+wires | place:SAN_FRANCISCO, place:TORONTO, place:PHILADELPHIA, place:MEXICO_CITY | loose tram
 wires | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:HELSINKI, place:COLOGNE, place:MOSCOW, place:KYIV, place:ISTANBUL, place:ALEXANDRIA | tram
-wires | place:HONG KONG | tidy tram
+wires | place:HONG_KONG | tidy tram
 # More towns of the west (package C1)
 wires | place:NOVOSIBIRSK, place:VOLGOGRAD | tram
 wires | place:SEATTLE | loose tram
-wires | place:VLADIVOSTOK, place:JERSEY SHORE | loose
-wires | place:LA PAZ | tangle
-wires | place:BRASILIA, place:GOLD COAST, place:MONTE CARLO | none
+wires | place:PRIMORSKY, place:JERSEY_SHORE | loose
+wires | place:LA_PAZ | tangle
+wires | place:BRASILIA, place:SURFERS_PARADISE, place:MONACO | none
 
 # N3: Havana to Melbourne
 wires | place:HAVANA | tangle
-wires | place:NEW ORLEANS, place:MELBOURNE | tram
+wires | place:FRENCH_QUARTER, place:MELBOURNE | tram
 wires | place:MONTREAL, place:DAKAR | loose
-wires | place:CUSCO, place:CAPE TOWN | none
+wires | place:CUSCO, place:CAPE_TOWN | none
 
 # Package N1: the new towns of northern and central Europe.
 wires | place:VIENNA, place:PRAGUE, place:BUDAPEST, place:KRAKOW, place:MUNICH | tram
@@ -105,26 +104,26 @@ tree | country:JAPAN | CHERRY*2 GINKGO
 tree | place:TOKYO | GINKGO*3 CHERRY
 tree | place:KYOTO | CHERRY*4 MAPLE
 tree | place:MOSCOW | LINDEN*4 MAPLE
-tree | place:NEW YORK | PLANE*2 GINKGO MAPLE
-tree | place:LOS ANGELES, place:MIAMI BEACH, place:DUBAI, place:DOHA | PALM
-tree | place:BUENOS AIRES, country:SOUTH AFRICA | JACARANDA*4 PLANE
+tree | place:NEW_YORK | PLANE*2 GINKGO MAPLE
+tree | place:LA_FREEWAY, place:MIAMI, place:DUBAI, place:DOHA | PALM
+tree | place:BUENOS_AIRES, country:SOUTH AFRICA | JACARANDA*4 PLANE
 tree | place:BANGKOK | BANYAN NEEM PALM
 tree | place:MUMBAI | BANYAN NEEM*2 PALM
 # More towns of the west (package C1)
-tree | place:MONTE CARLO, place:GOLD COAST | PALM
-tree | place:VATICAN CITY, place:VALLETTA, place:GUANAJUATO, place:LA PAZ | none
+tree | place:MONACO, place:SURFERS_PARADISE | PALM
+tree | place:VATICAN, place:MALTA, place:GUANAJUATO, place:LA_PAZ | none
 tree | place:KYIV | PLANE*2 LINDEN*2 MAPLE
 tree | place:SOCHI | PALM*3 CYPRESS
-tree | place:VLADIVOSTOK, place:AMUR | LINDEN*2 MAPLE
+tree | place:PRIMORSKY, place:KHABAROVSK | LINDEN*2 MAPLE
 tree | place:SEATTLE | MAPLE*3 CYPRESS
-tree | place:LIMA COAST | PALM*3 JACARANDA
+tree | place:LIMA | PALM*3 JACARANDA
 tree | place:MONTERREY | PALM*2 JACARANDA
-tree | place:CURITIBA | JACARANDA*2 PLANE
+tree | place:VILA_VELHA | JACARANDA*2 PLANE
 tree | place:BRASILIA | PALM*2 BANYAN
 
 # N3: Havana to Melbourne
-tree | place:HAVANA, place:CAPE TOWN | PALM
-tree | place:NEW ORLEANS | LINDEN
+tree | place:HAVANA, place:CAPE_TOWN | PALM
+tree | place:FRENCH_QUARTER | LINDEN
 tree | place:MONTREAL | MAPLE
 tree | place:BOGOTA, place:QUITO, place:CUSCO | none
 tree | place:NAIROBI | JACARANDA*4 PALM
@@ -172,14 +171,14 @@ furniture | country:THAILAND | SPIRIT_HOUSE*2 PARKED_SCOOTERS*2 WATER_JARS FLOWE
 # --- New towns of Asia ------------------------------------------------------------------------------------------------
 tree | place:HANOI | BANYAN*2 LINDEN
 tree | place:SAIGON | NEEM*2 BANYAN
-tree | place:PHNOM PENH, place:MANILA | PALM
+tree | place:PHNOM_PENH, place:MANILA | PALM
 tree | place:TAIPEI | BANYAN PALM
 tree | place:KOLKATA | BANYAN*2 NEEM
 tree | place:JAIPUR | NEEM
 tree | place:COLOMBO | PALM*3 BANYAN
 tree | place:BUKHARA | PLANE
 tree | place:LHASA | LINDEN
-wires | place:HANOI, place:SAIGON, place:PHNOM PENH, place:MANILA | tangle
+wires | place:HANOI, place:SAIGON, place:PHNOM_PENH, place:MANILA | tangle
 wires | place:KOLKATA | tangle tram
 wires | place:JAIPUR, place:BUKHARA, place:LHASA | loose
 wires | place:COLOMBO | loose
@@ -196,7 +195,7 @@ furniture | place:LHASA | BENCH_STONE PLANTER_FLOWERS*2 WATER_JARS BIN_IRON
 
 lamp | place:TBILISI, place:BEIRUT | LAMP_CANDELABRA | reach=0
 lamp | place:SANAA | LAMP_WALL_LANTERN | reach=0.6
-lamp | place:TEL AVIV | PLAIN
+lamp | place:TEL_AVIV | PLAIN
 wires | place:NAPLES, place:TBILISI, place:SANAA | loose
 wires | place:CAIRO, place:BEIRUT | tangle
 wires | place:PORTO | tram
@@ -204,45 +203,45 @@ wires | place:FLORENCE, place:SEVILLE, place:FEZ | none
 tree | place:SEVILLE | ORANGE*5 PALM
 tree | place:PORTO, place:TBILISI | PLANE*3 LINDEN
 tree | place:BEIRUT | PALM*3 PLANE
-tree | place:TEL AVIV | BANYAN*3 PALM
+tree | place:TEL_AVIV | BANYAN*3 PALM
 tree | place:FLORENCE, place:NAPLES, place:SANAA, place:FEZ | none
 furniture | place:NAPLES | VESPA_SCOOTER*3 VESPA_SCOOTER+VESPA_SCOOTER+VESPA_SCOOTER*2 CAFE_TABLE_SET BOLLARDS_STONE PLANTER_FLOWERS
 furniture | place:TBILISI | BENCH_WOOD*2 CAFE_TABLE_SET*2 PLANTER_FLOWERS WATER_FOUNTAIN_POST BIN_IRON
 furniture | place:CAIRO | WATER_JARS SHOE_SHINE_CHAIR CAFE_TABLE_SET*2 BENCH_STONE BIN_IRON
 furniture | place:FEZ, place:SANAA | WATER_JARS*2 CLAY_POT_STACK*2 BENCH_STONE WATER_FOUNTAIN_POST
-furniture | place:TEL AVIV | BIKE_HOOPS*2 CAFE_TABLE_SET*3 BENCH_WOOD*2 PLANTER_FLOWERS BUS_SHELTER_GLASS*0.5
+furniture | place:TEL_AVIV | BIKE_HOOPS*2 CAFE_TABLE_SET*3 BENCH_WOOD*2 PLANTER_FLOWERS BUS_SHELTER_GLASS*0.5
 
 # More towns of the west (package C1)
-furniture | place:MONTE CARLO | BENCH_IRON PLANTER_FLOWERS*3 BOLLARDS_IRON*2 CAFE_TABLE_SET BIN_GREEN_HOOP
-furniture | place:VALLETTA | BENCH_STONE BOLLARDS_STONE*2 CAFE_TABLE_SET*2 PILLAR_BOX RED_PHONE_BOX
+furniture | place:MONACO | BENCH_IRON PLANTER_FLOWERS*3 BOLLARDS_IRON*2 CAFE_TABLE_SET BIN_GREEN_HOOP
+furniture | place:MALTA | BENCH_STONE BOLLARDS_STONE*2 CAFE_TABLE_SET*2 PILLAR_BOX RED_PHONE_BOX
 furniture | place:LUXEMBOURG | BENCH_IRON BIN_GREEN_HOOP BOLLARDS_IRON*2 PLANTER_FLOWERS*2 BIKE_HOOPS
 furniture | place:GUANAJUATO | BENCH_IRON*3 PLANTER_FLOWERS*2 SHOE_SHINE_CHAIR BIN_GREEN_HOOP
-furniture | place:CURITIBA | CURITIBA_TUBE_STOP BRAZILIAN_POST_BOX BENCH_IRON BIN_POLE*2 PLANTER_FLOWERS
+furniture | place:VILA_VELHA | CURITIBA_TUBE_STOP BRAZILIAN_POST_BOX BENCH_IRON BIN_POLE*2 PLANTER_FLOWERS
 
 
 # ---- Further towns of Africa, Arabia and Asia -------------------------------------------------------------------------
-lamp | place:SIDI BOU SAID | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:SIDI_BOU_SAID | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:YAMOUSSOUKRO | LAMP_GULF_DOUBLE | reach=2.8
 lamp | place:TEHRAN, place:ISLAMABAD | LAMP_EAST_TWIN | reach=2.8
 lamp | place:ISFAHAN, place:DELHI, place:TIANJIN | LAMP_CANDELABRA | reach=0
 lamp | place:YANGON | LAMP_TUBE_INDIA | reach=2.4
 lamp | place:SEOUL, place:CHANDIGARH | PLAIN
-wires | place:SIDI BOU SAID, place:YAMOUSSOUKRO, place:KUWAIT CITY, place:ASTANA | none
-wires | place:TEHRAN, place:CHANDIGARH, place:XIAN, place:TIANJIN | tidy
-wires | place:ISFAHAN, place:ISLAMABAD, place:SHANGHAI, place:WUHAN | loose
-tree | place:SIDI BOU SAID | ORANGE*2 PALM CYPRESS
-tree | place:YAMOUSSOUKRO, place:KUWAIT CITY | PALM
+wires | place:SIDI_BOU_SAID, place:YAMOUSSOUKRO, place:KUWAIT_CITY, place:ASTANA | none
+wires | place:TEHRAN, place:CHANDIGARH, place:SHAANXI, place:TIANJIN | tidy
+wires | place:ISFAHAN, place:ISLAMABAD, place:SHANGHAI, place:HUBEI | loose
+tree | place:SIDI_BOU_SAID | ORANGE*2 PALM CYPRESS
+tree | place:YAMOUSSOUKRO, place:KUWAIT_CITY | PALM
 tree | place:TEHRAN | PLANE*3 POPLAR
-tree | place:SHANGHAI, place:WUHAN | PLANE*2 WILLOW
+tree | place:SHANGHAI, place:HUBEI | PLANE*2 WILLOW
 tree | place:ISFAHAN | PLANE*3 CYPRESS
 tree | place:ASTANA | LINDEN
 tree | place:ISLAMABAD | JACARANDA*2 NEEM PLANE
 tree | place:DELHI | NEEM*3 JACARANDA
 tree | place:CHANDIGARH | JACARANDA*2 NEEM BANYAN
-tree | place:XIAN | GINKGO LINDEN
+tree | place:SHAANXI | GINKGO LINDEN
 tree | place:TIANJIN | PLANE*2 LINDEN
 tree | place:SEOUL | GINKGO*4 CHERRY
-furniture | place:SIDI BOU SAID | BLUE_JAR_BOUGAINVILLEA*4 BLUE_JAR_BOUGAINVILLEA+BLUE_JAR_BOUGAINVILLEA*2 CAFE_TABLE_SET BOLLARDS_STONE BENCH_STONE
+furniture | place:SIDI_BOU_SAID | BLUE_JAR_BOUGAINVILLEA*4 BLUE_JAR_BOUGAINVILLEA+BLUE_JAR_BOUGAINVILLEA*2 CAFE_TABLE_SET BOLLARDS_STONE BENCH_STONE
 furniture | place:TEHRAN, place:ISFAHAN | JUBE_CHANNEL*5 BENCH_STONE PLANTER_FLOWERS BIN_IRON ELECTRIC_CABINET
 furniture | place:ASTANA | BENCH_IRON BIN_IRON PLANTER_FLOWERS*2 BUS_SHELTER_GLASS STREET_CLOCK*0.5
 furniture | place:ISLAMABAD | PLANTER_FLOWERS*3 BENCH_STONE BIN_POLE BOLLARDS_STONE
@@ -264,10 +263,10 @@ furniture | place:DUBLIN | IRISH_POST_BOX*2 BOLLARDS_IRON*3 BIN_IRON BENCH_WOOD 
 furniture | place:EDINBURGH | RED_PHONE_BOX PILLAR_BOX BOLLARDS_IRON*2 BENCH_IRON BIN_IRON STREET_CLOCK*0.4
 
 # Package C (own-west): streets of the western towns' own.
-lamp | place:SAINT PETERSBURG | LAMP_CANDELABRA | reach=0
-wires | place:SAINT PETERSBURG | tram
-tree | place:SAINT PETERSBURG | LINDEN*3 POPLAR
-furniture | place:SAINT PETERSBURG | BENCH_IRON BOLLARDS_IRON*2 ADVERTISING_COLUMN BIN_IRON STREET_CLOCK*0.5 RUSSIAN_POST_BOX*0.5
+lamp | place:ST_PETERSBURG | LAMP_CANDELABRA | reach=0
+wires | place:ST_PETERSBURG | tram
+tree | place:ST_PETERSBURG | LINDEN*3 POPLAR
+furniture | place:ST_PETERSBURG | BENCH_IRON BOLLARDS_IRON*2 ADVERTISING_COLUMN BIN_IRON STREET_CLOCK*0.5 RUSSIAN_POST_BOX*0.5
 lamp | place:KAZAN | LAMP_CANDELABRA | reach=0
 tree | place:KAZAN | LINDEN*2 POPLAR
 furniture | place:KAZAN | BENCH_IRON*2 PLANTER_FLOWERS*3 BIN_IRON RUSSIAN_POST_BOX*0.5
@@ -285,35 +284,35 @@ furniture | place:MARRAKECH | PLANTER_FLOWERS CLAY_POT_STACK*2 CAFE_TABLE_SET*2 
 furniture | place:OSAKA | DRINKS_MACHINE*2 BIKE_HOOPS BINS_SORTED NEWS_BOXES PLANTER_FLOWERS
 tree | place:KANAZAWA | CHERRY*2 WILLOW
 tree | place:KURASHIKI | WILLOW
-tree | place:GUANGZHOU | BANYAN*3 FLAMETREE
-tree | place:SANYA | PALM
-tree | place:SUZHOU | WILLOW*3 PLANE
-furniture | place:SUZHOU | BENCH_STONE*2 PLANTER_FLOWERS BOLLARDS_STONE WATER_JARS
+tree | place:GUANGDONG | BANYAN*3 FLAMETREE
+tree | place:HAINAN | PALM
+tree | place:JIANGSU | WILLOW*3 PLANE
+furniture | place:JIANGSU | BENCH_STONE*2 PLANTER_FLOWERS BOLLARDS_STONE WATER_JARS
 tree | place:AGRA | NEEM*2 FLAMETREE
 furniture | place:HARBIN | BENCH_IRON BOLLARDS_IRON*2 STREET_CLOCK BIN_IRON
 tree | place:SINGAPORE | FLAMETREE BANYAN PALM
-tree | place:HOI AN | PALM BANYAN FLAMETREE
+tree | place:HOI_AN | PALM BANYAN FLAMETREE
 tree | place:LAHORE | NEEM*2 BANYAN PALM
 tree | place:PUDUCHERRY | FLAMETREE*3 PALM
 
 # Package B, the Americas (fifth round)
-lamp | place:OURO PRETO, place:OLINDA, place:CARTAGENA | LAMP_WALL_LANTERN | reach=0.6
-lamp | place:SAVANNAH, place:NIAGARA FALLS, place:ST LOUIS | LAMP_GLOBES | reach=0
-lamp | place:ROSARIO, place:SANTIAGO | LAMP_CANDELABRA | reach=0
-wires | place:SALVADOR, place:OLINDA, place:VALPARAISO, place:SAO PAULO | tangle
-wires | place:OURO PRETO, place:CARTAGENA, place:PUNTA DEL ESTE, place:SAVANNAH | none
-wires | place:CHICAGO, place:ST LOUIS | loose
-tree | place:ROSARIO | JACARANDA*3 PLANE
-tree | place:OLINDA, place:SALVADOR, place:RIO DE JANEIRO, place:PUNTA DEL ESTE | PALM
-tree | place:OURO PRETO | none
-tree | place:SAO PAULO | FLAMETREE*2 JACARANDA PALM
-tree | place:NIAGARA FALLS | MAPLE
-tree | place:SANTIAGO | PLANE*2 LINDEN
+lamp | place:OURO_PRETO, place:OLINDA, place:CARTAGENA | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:SAVANNAH, place:NIAGARA, place:ST_LOUIS | LAMP_GLOBES | reach=0
+lamp | place:SANTA_FE_AR, place:SANTIAGO_CL | LAMP_CANDELABRA | reach=0
+wires | place:SALVADOR, place:OLINDA, place:VALPARAISO, place:SAO_PAULO | tangle
+wires | place:OURO_PRETO, place:CARTAGENA, place:PUNTA_DEL_ESTE, place:SAVANNAH | none
+wires | place:CHICAGO, place:ST_LOUIS | loose
+tree | place:SANTA_FE_AR | JACARANDA*3 PLANE
+tree | place:OLINDA, place:SALVADOR, place:RIO, place:PUNTA_DEL_ESTE | PALM
+tree | place:OURO_PRETO | none
+tree | place:SAO_PAULO | FLAMETREE*2 JACARANDA PALM
+tree | place:NIAGARA | MAPLE
+tree | place:SANTIAGO_CL | PLANE*2 LINDEN
 tree | place:VALPARAISO | CYPRESS PALM
 tree | place:CARTAGENA | PALM*2 FLAMETREE
 tree | place:CHICAGO | LINDEN
-tree | place:ST LOUIS | PLANE
-tree | place:HOLLYWOOD HILLS | PALM*2 CYPRESS*2
+tree | place:ST_LOUIS | PLANE
+tree | place:HOLLYWOOD | PALM*2 CYPRESS*2
 furniture | place:CHICAGO | US_FIRE_HYDRANT*2 US_BLUE_MAILBOX NEWS_BOXES BIN_IRON PARKING_METER*2 BIKE_HOOPS
 furniture | place:SAVANNAH | BENCH_IRON*3 PLANTER_FLOWERS*2 BIN_GREEN_HOOP BOLLARDS_IRON
 

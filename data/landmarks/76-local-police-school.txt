@@ -415,7 +415,7 @@ shape POLICE_CAR_CUBA
     box -0.125 1.48 -0.2 0.10 0.05 0.11 2A5AE8 glow
 
 shape POLICE_CAR_HONG_KONG
-    home CHINA:HONG KONG, CHINA:MACAU | 0.003 1 10 | country
+    home region:CHINA/HONG KONG, region:CHINA/MACAU | 0.003 1 10 | country
     # A police car: white with a band of blue and red checks and the word POLICE in two scripts.
     carbody saloon F2F2F2
     repeat 11 0 0 0.4
@@ -681,7 +681,7 @@ shape AFRICAN_SCHOOL_BUS
     tube 0.9 0.48 2.8 1.08 0.48 2.8 0.48 10 1E1E1E
 
 shape SCHOOL_VAN_RICKSHAW
-    home BANGLADESH, INDIA:WEST BENGAL, INDIA:BIHAR | 0.004 1 10 | town
+    home BANGLADESH, region:INDIA/WEST BENGAL, region:INDIA/BIHAR | 0.004 1 10 | town
     # A school rickshaw van: a cycle rickshaw with a cage of iron bars on the back, full of children in uniforms and their bags.
     box 0 0.7 -0.4 0.55 0.05 0.7 2A6AC8
     repeat 6 0 0 0.28

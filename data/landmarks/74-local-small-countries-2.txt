@@ -1,7 +1,7 @@
 # Round five, the countries that had the fewest: the Pacific, the Caribbean, the small states of Europe and Asia.
 
 shape TAIS_LOOM_STALL
-    home EAST TIMOR, INDONESIA:EAST NUSA TENGGARA | 0.005 1 10 | country
+    home EAST TIMOR, region:INDONESIA/EAST NUSA TENGGARA | 0.005 1 10 | country
     # A tais weaver under her shelter: a woman at a backstrap loom on the ground, finished cloths in red, black and gold hanging on a line for sale.
     quad -1.2 2 -1.5 -1.2 2 1.5 1 1.8 1.5 1 1.8 -1.5 B8A060
     mirror
@@ -160,7 +160,7 @@ blob 0.6 1.82 1 0.04 0.09 0.11 C82A2A
     spire 0.8 2.4 1.2 0.08 0.3 4 C8C8C8 shiny
 
 shape STONE_BORDA
-    home ANDORRA, SPAIN:CATALONIA, FRANCE:OCCITANIE, SPAIN:ARAGON | 0.004 3 30 | country
+    home ANDORRA, region:SPAIN/CATALONIA, region:FRANCE/OCCITANIE, region:SPAIN/ARAGON | 0.004 3 30 | country
     # A mountain borda: a barn of rough grey stone with a steep slate roof, its hayloft door high up, built into the slope of a meadow.
     box 0 2 0 2.5 2 4 8A8478
     gable 0 4 0 2.5 4 2.2 0.3 4A4A50 8A8478

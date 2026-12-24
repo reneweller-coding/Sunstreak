@@ -9,6 +9,7 @@
  * @author Rene Weller
  */
 #include "Models.h"
+#include "Where.h"
 
 #include "Animals.h"
 #include "CarBody.h"
@@ -731,13 +732,23 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     if ( !shape.m_homes.empty() )
     {
         const std::vector<std::string> fields = splitLine( shape.m_homes.front(), '|' );
-        const std::vector<std::string> places = fields.empty() ? fields : splitLine( fields.front(), ',' );
-        if ( !places.empty() )
-        {
-            const std::string &place = places[seed % places.size()];
-            const size_t       colon = place.find( ':' );
-            homeCountry = place.substr( 0, colon );
-            if ( colon != std::string::npos ) homeRegion = place.substr( colon + 1 );
+        const std::vector<WhereWord> words = fields.empty() ? std::vector<WhereWord>() : whereWords( fields.front() );
+        if ( !words.empty() )
+        {   // A country or a region says where they are from; any other word says nothing of them.
+            const WhereWord &word = words[seed % words.size()];
+            const size_t     slash = word.m_name.find( '/' );
+            if ( word.m_kind == WhereKindE::COUNTRY )
+                homeCountry = word.m_name;
+            else if ( word.m_kind == WhereKindE::REGION && slash != std::string::npos )
+            {
+                homeCountry = word.m_name.substr( 0, slash );
+                homeRegion = word.m_name.substr( slash + 1 );
+            }
+            else
+            {
+                homeCountry = word.m_kind == WhereKindE::FLEET ? "fleet" : "place";
+                homeRegion = word.m_name;
+            }
         }
     }
     const bool vehicle = vehicleShape( shape );

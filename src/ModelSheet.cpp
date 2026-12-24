@@ -315,23 +315,22 @@ std::vector<SheetPlate> sheetPlates()
         const PlateStyle &style = plateStyle( s );
         PlateContext      where;
         std::string       label, region;
-        if ( !style.m_where.m_regions.empty() )
+        const WhereList   &in = style.m_where.m_where.m_in;
+        if ( !in.m_regions.empty() )
         {
-            const std::string &r = style.m_where.m_regions[0];
-            const size_t       colon = r.find( ':' );
-            if ( colon == std::string::npos || countryIndex( r.substr( 0, colon ).c_str() ) < 0 ) continue;
-            where = plateContextOf( countryInfo( r.substr( 0, colon ).c_str() ).m_name );
-            region = r.substr( colon + 1 );
+            where = plateContextOf( countryAt( regionCountry( in.m_regions[0] ) ).m_name );
+            region = regionName( in.m_regions[0] );
             label = region;
         }
-        else if ( !style.m_where.m_countries.empty() )
+        else if ( !in.m_countries.empty() )
         {
-            where = plateContextOf( countryInfo( style.m_where.m_countries[0].c_str() ).m_name );
+            where = plateContextOf( countryAt( in.m_countries[0] ).m_name );
             label = where.m_country;
         }
         else
             continue;
         where.m_region = region.empty() ? nullptr : region.c_str();
+        where.m_is = countryPlace( where.m_country, where.m_region );
         PlateKindE kind = PlateKindE::CAR;
         for ( int k = 1; k < static_cast<int>( PlateKindE::COUNT ); ++k )
             if ( style.m_kinds & ( 1u << static_cast<unsigned>( k ) ) )

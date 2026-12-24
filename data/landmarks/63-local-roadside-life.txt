@@ -31,7 +31,7 @@ shape LEVEL_CROSSING_EU
     box -2.4 0.25 -8 0.04 0.04 6 8A8A8A
 
 shape ROCKFALL_NETS
-    home SWITZERLAND, AUSTRIA, ITALY:TRENTINO, ITALY:AOSTA VALLEY, NORWAY, JAPAN:CHUBU, TAIWAN, CHILE, FRANCE:AUVERGNE-RHONE-ALPES, SLOVENIA, SPAIN:CANARY ISLANDS | 0.006 1 8 | country climb
+    home SWITZERLAND, AUSTRIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, country:NORWAY, region:JAPAN/CHUBU, country:TAIWAN, CHILE, region:FRANCE/AUVERGNE-RHONE-ALPES, country:SLOVENIA, region:SPAIN/CANARY ISLANDS | 0.006 1 8 | country climb
     # Steel rockfall nets on the cliff above the road: grey mesh draped over the rock face, anchored with cables and tall catch-fence posts.
     tbox -3 0 0 3 10 -5 12 0 1 10 8A8478
     quad -0.1 0 -9 -0.1 0 9 -3.5 11 8 -3.5 11 -8 7A7A78
@@ -118,7 +118,7 @@ person 0.9 0 -0.62 90 sit man seat 0.47 top shirt F2F2F2 bottom trousers 5A4A3A
 person 1.05 0 -0.15 -140 stoop man top shirt 3A6A9A bottom trousers 3A3A3A hand 0.9 1.25 -0.45 hand 1.05 1.2 -0.5
 
 shape ROCK_ART_OVERHANG
-    home AUSTRALIA:NORTHERN TERRITORY, AUSTRALIA:WESTERN AUSTRALIA, SOUTH AFRICA, NAMIBIA, BOTSWANA, ALGERIA:ILLIZI, LIBYA, USA:UTAH, USA:ARIZONA, LESOTHO | 0.003 6 50 | country
+    home region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/WESTERN AUSTRALIA, country:SOUTH AFRICA, NAMIBIA, BOTSWANA, region:ALGERIA/ILLIZI, country:LIBYA, region:USA/UTAH, region:USA/ARIZONA, country:LESOTHO | 0.003 6 50 | country
     # An ancient rock art shelter: a sandstone overhang whose smooth back wall is covered in faded red and white paintings of animals and people.
     blob -1 2 0 2 2.5 6 B8704A 0.4
     box 1.05 1.6 0 0.05 1.4 4 C8805A
@@ -187,7 +187,7 @@ shape BOAT_ON_TRAILER
     car 0 0 2.4 0 pickup 2A4A6A
 
 shape FARM_QUAD_BIKE
-    home NEW ZEALAND, AUSTRALIA, IRELAND, WALES, SCOTLAND, ENGLAND:NORTH WEST, ENGLAND:SOUTH WEST | 0.004 3 40 | country
+    home NEW ZEALAND, AUSTRALIA, IRELAND, WALES, SCOTLAND, region:ENGLAND/NORTH WEST, region:ENGLAND/SOUTH WEST | 0.004 3 40 | country
     # A farmer on a quad bike in the paddock: red four-wheeler with racks front and back, a sheepdog riding on the rear rack.
     vehicle
     busbody 0 0.65 0 0.5 0.2 0.8 C82A2A

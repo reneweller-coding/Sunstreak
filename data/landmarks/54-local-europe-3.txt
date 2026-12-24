@@ -43,7 +43,7 @@ shape VILLAGE_FOOTBALL_PITCH
     quad 0.5 2.4 4 0.5 2.4 10 3.2 2.2 10 3.2 2.2 4 6A6A6A
 
 shape LAKE_BATHING_JETTY
-    home GERMANY, AUSTRIA, SWITZERLAND, POLAND, FINLAND, SWEDEN, DENMARK, CZECHIA, HUNGARY, SLOVENIA, ITALY:LOMBARDY | 0.004 4 40 | country away
+    home GERMANY, AUSTRIA, SWITZERLAND, POLAND, FINLAND, SWEDEN, DENMARK, CZECHIA, HUNGARY, SLOVENIA, region:ITALY/LOMBARDY | 0.004 4 40 | country away
     # A bathing place on the lake: a wooden jetty with a ladder into the water, a raft out in the middle, the lifeguard's chair on the grass.
     box 4 0.02 0 4 0.02 8 3A6A7A water
     box 2 0.5 0 2 0.06 0.8 8A7A60
@@ -61,7 +61,7 @@ shape LAKE_BATHING_JETTY
     blob -3 0.1 -2 1.2 0.08 2 7AAA4A
 
 shape SLURRY_TANKER
-    home GERMANY, NETHERLANDS, DENMARK, AUSTRIA, IRELAND, BELGIUM, FRANCE:NORMANDY, FRANCE:BRITTANY, SWITZERLAND, POLAND | 0.004 4 50 | country
+    home GERMANY, NETHERLANDS, DENMARK, AUSTRIA, IRELAND, BELGIUM, region:FRANCE/NORMANDY, region:FRANCE/BRITTANY, country:SWITZERLAND, POLAND | 0.004 4 50 | country
     # A tractor pulling a slurry tanker across the meadow: a big green tank on wheels with the spreading boom folded at its back.
     tube 0 1.5 -0.5 0 1.5 -5 1.1 12 3A7A3A
     box 0 1 -5.4 1.6 0.1 0.15 6A6A6A
@@ -83,7 +83,7 @@ shape COVERED_MARKET_HALL
     blob 0 0.85 -4 1 0.12 0.8 C85A2A 0.6
 
 shape STRADDLE_TRACTOR
-    home FRANCE:NOUVELLE-AQUITAINE, FRANCE:GRAND EST, FRANCE:BOURGOGNE-FRANCHE-COMTE, FRANCE:OCCITANIE, FRANCE:CENTRE-VAL DE LOIRE, SWITZERLAND | 0.004 4 40 | country
+    home region:FRANCE/NOUVELLE-AQUITAINE, region:FRANCE/GRAND EST, region:FRANCE/BOURGOGNE-FRANCHE-COMTE, region:FRANCE/OCCITANIE, region:FRANCE/CENTRE-VAL DE LOIRE, country:SWITZERLAND | 0.004 4 40 | country
     # A vineyard straddle tractor: a tall narrow machine standing on long legs over a row of vines, its cab perched high above.
     repeat 5 1.5 0 0
     busbody -3 0.6 0 0.25 0.6 6 4A7A3A
@@ -104,7 +104,7 @@ shape STRADDLE_TRACTOR
     tube 0.55 0.4 0.8 0.75 0.4 0.8 0.4 10 1E1E1E
 
 shape VILLAGE_SIGN_EAST_ANGLIA
-    home ENGLAND:EAST OF ENGLAND, ENGLAND:EAST MIDLANDS | 0.004 1 10 | country
+    home region:ENGLAND/EAST OF ENGLAND, region:ENGLAND/EAST MIDLANDS | 0.004 1 10 | country
     # A painted village sign on the green: a carved and coloured picture of the village's story on a tall oak post with a brick base.
     box 0 0.3 0 0.4 0.3 0.4 A8503A
     box 0 1.8 0 0.12 1.5 0.12 6A4A30
@@ -149,7 +149,7 @@ shape CONCRETE_SPOMENIK
     tbox 0 1 0 0.8 0.3 1.5 8 0 0.15 0.2 A8A49C
 
 shape SPEED_CAMERA
-    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, AUSTRALIA, NEW ZEALAND | 0.004 0 3
+    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, country:AUSTRALIA, NEW ZEALAND | 0.004 0 3
     # A speed camera on its pole at the roadside: a grey box with a dark lens, a warning sign a little before it.
     tube 0 0 0 0 3 0 0.08 4 9A9A9A
     box 0 3.3 0 0.3 0.35 0.3 C8C8C0
@@ -159,7 +159,7 @@ shape SPEED_CAMERA
     box 0.05 2.4 -20 0.02 0.35 0.3 F2F2F2
 
 shape EV_CHARGERS
-    home NORWAY, NETHERLANDS, GERMANY, DENMARK, SWEDEN, ENGLAND, USA:CALIFORNIA, CHINA:SHANGHAI, CHINA:GUANGDONG, ICELAND, SWITZERLAND, FINLAND | 0.004 2 25 | town
+    home NORWAY, NETHERLANDS, GERMANY, DENMARK, SWEDEN, ENGLAND, region:USA/CALIFORNIA, region:CHINA/SHANGHAI, region:CHINA/GUANGDONG, country:ICELAND, SWITZERLAND, FINLAND | 0.004 2 25 | town
     # A fast-charging station: tall white chargers with lit screens under a slim canopy, electric cars plugged in at each bay.
     repeat 4 0 0 3
     box 0 1 -4.5 0.25 1 0.35 F2F2F2
@@ -186,7 +186,7 @@ shape PARCEL_LOCKERS
     box 0 2.1 0 0.4 0.08 2.6 F2C21E
 
 shape HIKING_SIGNPOST
-    home SWITZERLAND, AUSTRIA, GERMANY:BAVARIA, ITALY:TRENTINO, ITALY:AOSTA VALLEY, LIECHTENSTEIN, SLOVENIA | 0.006 0 6 | country
+    home SWITZERLAND, AUSTRIA, region:GERMANY/BAVARIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, country:LIECHTENSTEIN, SLOVENIA | 0.006 0 6 | country
     # A yellow hiking signpost at the trailhead: arrow-shaped signs pointing every way with walking times to the huts and summits.
     tube 0 0 0 0 2.4 0 0.05 4 9A9A9A
     box 0.4 2.2 0 0.4 0.08 0.03 F2C21E

@@ -40,7 +40,7 @@ shape STEAMER_BASKET_STALL
     quad -0.5 2.4 -1.5 -0.5 2.4 1.5 0.8 2.1 1.5 0.8 2.1 -1.5 2A6AC8
 
 shape SHARED_BIKES
-    home CHINA:BEIJING, CHINA:SHANGHAI, CHINA:GUANGDONG, CHINA:ZHEJIANG, CHINA:JIANGSU, CHINA:SICHUAN, CHINA:CHONGQING, CHINA:HUBEI, CHINA:TIANJIN, CHINA:SHAANXI, CHINA:FUJIAN, CHINA:HUNAN | 0.006 1 10 | town
+    home region:CHINA/BEIJING, region:CHINA/SHANGHAI, region:CHINA/GUANGDONG, region:CHINA/ZHEJIANG, region:CHINA/JIANGSU, region:CHINA/SICHUAN, region:CHINA/CHONGQING, region:CHINA/HUBEI, region:CHINA/TIANJIN, region:CHINA/SHAANXI, region:CHINA/FUJIAN, region:CHINA/HUNAN | 0.006 1 10 | town
     # A row of shared bicycles parked at the kerb: bright yellow frames and baskets, all exactly alike.
     repeat 8 0 0 0.7
     bicycle 0 0 -2.44 90 F2C21E
@@ -57,7 +57,7 @@ person 0 0 -1.8 90 ride man seat 0.62 top jacket F2C21E bottom trousers 2A2A2A h
     scooter 0 0 -1.8 0 3A3A3A
 
 shape BAMBOO_RAFT
-    home CHINA:GUANGXI, CHINA:FUJIAN, CHINA:YUNNAN, CHINA:GUIZHOU | 0.004 25 100 | water free
+    home region:CHINA/GUANGXI, region:CHINA/FUJIAN, region:CHINA/YUNNAN, region:CHINA/GUIZHOU | 0.004 25 100 | water free
     # A bamboo raft on the river: long green-gold poles lashed side by side with an upturned bow, two chairs under a blue umbrella, the boatman poling at the stern.
     repeat 9 0.2 0 0
     tube -0.8 0.1 -4 -0.8 0.15 4 0.1 6 C8B870
@@ -71,7 +71,7 @@ person 0 0.2 -3.2 90 stand man top shirt 2A3A5A bottom shorts 3A3A3A hat conical
     tube 0.3 0 -3.6 0 2.5 -3 0.03 3 C8B870
 
 shape HANI_MUSHROOM_HOUSES
-    home CHINA:YUNNAN | 0.008 4 40 | country
+    home region:CHINA/YUNNAN | 0.008 4 40 | country
     # Hani mushroom houses on the terraced slopes: square earth-walled houses under steep hipped hats of golden thatch.
     box 0 1.4 -4 1.8 1.4 1.8 B89870
     hip 0 2.6 -4 2.2 2.2 2.4 0.3 9A8A60
@@ -82,7 +82,7 @@ shape HANI_MUSHROOM_HOUSES
     hip 0.5 2.4 4.5 2.1 2.1 2.3 0.3 9A8A60
 
 shape BAI_HOUSE
-    home CHINA:YUNNAN | 0.008 4 40 | town
+    home region:CHINA/YUNNAN | 0.008 4 40 | town
     # A Bai house of Dali: whitewashed walls with grey tiled roofs, ink paintings framed in blue under the eaves, a gate with its own little roof.
     box 0 2.5 0 3.5 2.5 5 F2F2EE
     gable 0 5 0 3.7 5.4 1.8 0.4 4A4E52 F2F2EE
@@ -98,7 +98,7 @@ shape BAI_HOUSE
     box 4.41 1.1 0 0.02 1.1 0.6 8A2A1E
 
 shape WOODEN_WATERWHEELS
-    home CHINA:YUNNAN, CHINA:GANSU, CHINA:GUANGXI, CHINA:SICHUAN | 0.004 6 40 | country
+    home region:CHINA/YUNNAN, region:CHINA/GANSU, region:CHINA/GUANGXI, region:CHINA/SICHUAN | 0.004 6 40 | country
     # Wooden waterwheels turning in the stream: great spoked wheels of dark timber, little buckets round their rims lifting the water.
     box 0 0.02 0 1.2 0.02 8 4A6A7A water
     tube 0.6 0 -2.5 0.6 4 -2.5 0.12 4 6A5040
@@ -123,7 +123,7 @@ shape WOODEN_WATERWHEELS
     end
 
 shape GRAPE_TRELLIS_LANE
-    home CHINA:XINJIANG, GEORGIA, ARMENIA, AZERBAIJAN, UZBEKISTAN, TAJIKISTAN | 0.008 3 25 | country
+    home region:CHINA/XINJIANG, country:GEORGIA, ARMENIA, AZERBAIJAN, UZBEKISTAN, TAJIKISTAN | 0.008 3 25 | country
     # A lane under a grape trellis in the oasis: posts and wires roofed over with vines, green bunches hanging, a mud-brick house beside it.
     repeat 6 0 0 3
     mirrorx
@@ -141,7 +141,7 @@ shape GRAPE_TRELLIS_LANE
     box -2.98 1.0 1 0.02 1.0 0.5 3A8AA8
 
 shape PERSIMMON_CURTAIN
-    home CHINA:SHAANXI, CHINA:HEBEI, CHINA:SHANXI, CHINA:HENAN, CHINA:SHANDONG, CHINA:FUJIAN, JAPAN, SOUTH KOREA | 0.006 4 30 | country
+    home region:CHINA/SHAANXI, region:CHINA/HEBEI, region:CHINA/SHANXI, region:CHINA/HENAN, region:CHINA/SHANDONG, region:CHINA/FUJIAN, country:JAPAN, SOUTH KOREA | 0.006 4 30 | country
     # Persimmons drying under the eaves in autumn: curtains of orange fruit on strings across the front of an old farmhouse.
     box 0 1.6 0 2.5 1.6 4.5 B8A888
     gable 0 3.2 0 2.7 4.7 1.4 0.6 5A5A58 B8A888
@@ -160,7 +160,7 @@ shape PERSIMMON_CURTAIN
     blob 3.0 1.4 -3.9 0.07 0.07 0.07 E8701E
 
 shape CHILI_DRYING_YARD
-    home CHINA:SICHUAN, CHINA:GUIZHOU, CHINA:HUNAN, CHINA:CHONGQING, CHINA:YUNNAN, CHINA:SHAANXI, CHINA:XINJIANG, INDIA:ANDHRA PRADESH, INDIA:RAJASTHAN, SOUTH KOREA, HUNGARY, ITALY:CALABRIA | 0.006 4 30 | country
+    home region:CHINA/SICHUAN, region:CHINA/GUIZHOU, region:CHINA/HUNAN, region:CHINA/CHONGQING, region:CHINA/YUNNAN, region:CHINA/SHAANXI, region:CHINA/XINJIANG, region:INDIA/ANDHRA PRADESH, region:INDIA/RAJASTHAN, country:SOUTH KOREA, HUNGARY, region:ITALY/CALABRIA | 0.006 4 30 | country
     # Chillies drying in the sun: a courtyard floor and a flat roof carpeted bright red, strings of chillies hung on the wall.
     box 0 0.02 0 3 0.02 4 C8C0B0
     box 0 0.05 0 2.6 0.02 3.6 C82A1E
@@ -170,7 +170,7 @@ shape CHILI_DRYING_YARD
     blob -2.95 2.0 -2.5 0.05 0.6 0.1 B82A1E
 
 shape BULLET_TRAIN_VIADUCT
-    home CHINA:HEBEI, CHINA:HENAN, CHINA:SHANDONG, CHINA:JIANGSU, CHINA:ANHUI, CHINA:HUBEI, CHINA:HUNAN, CHINA:GUANGDONG, CHINA:ZHEJIANG, CHINA:JIANGXI, CHINA:FUJIAN, CHINA:SHAANXI, CHINA:SHANXI, CHINA:SICHUAN, CHINA:GUIZHOU, CHINA:GUANGXI, CHINA:TIANJIN, CHINA:BEIJING, CHINA:LIAONING, CHINA:JILIN, CHINA:HEILONGJIANG, JAPAN:KANTO, JAPAN:CHUBU, JAPAN:KANSAI, JAPAN:CHUGOKU, JAPAN:KYUSHU, JAPAN:TOHOKU, TAIWAN | 0.003 20 90 | country
+    home region:CHINA/HEBEI, region:CHINA/HENAN, region:CHINA/SHANDONG, region:CHINA/JIANGSU, region:CHINA/ANHUI, region:CHINA/HUBEI, region:CHINA/HUNAN, region:CHINA/GUANGDONG, region:CHINA/ZHEJIANG, region:CHINA/JIANGXI, region:CHINA/FUJIAN, region:CHINA/SHAANXI, region:CHINA/SHANXI, region:CHINA/SICHUAN, region:CHINA/GUIZHOU, region:CHINA/GUANGXI, region:CHINA/TIANJIN, region:CHINA/BEIJING, region:CHINA/LIAONING, region:CHINA/JILIN, region:CHINA/HEILONGJIANG, region:JAPAN/KANTO, region:JAPAN/CHUBU, region:JAPAN/KANSAI, region:JAPAN/CHUGOKU, region:JAPAN/KYUSHU, region:JAPAN/TOHOKU, country:TAIWAN | 0.003 20 90 | country
     # A high-speed line on its endless viaduct across the fields: concrete piers and a box girder, a white streamlined train gliding past.
     box 0 9 0 2.4 0.7 60 B8B8B0
     repeat 5 0 0 30
@@ -186,7 +186,7 @@ shape BULLET_TRAIN_VIADUCT
     tube 0 14 -60 0 14 60 0.02 3 3A3A3A
 
 shape SHIKUMEN_LANE
-    home CHINA:SHANGHAI, CHINA:ZHEJIANG, CHINA:JIANGSU | 0.008 4 30 | town
+    home region:CHINA/SHANGHAI, region:CHINA/ZHEJIANG, region:CHINA/JIANGSU | 0.008 4 30 | town
     # Shanghai lane houses: grey brick terraces banded in red brick, each black door set in a carved stone gate frame.
     box 0 4 0 3 4 9 7A7A78
     box 3.01 3.9 0 0.01 0.12 9 A8503A
@@ -205,7 +205,7 @@ shape SHIKUMEN_LANE
     box 4.0 6.2 -7.5 0.15 0.3 0.01 E8502A
 
 shape QILOU_ARCADE
-    home CHINA:GUANGDONG, CHINA:HAINAN, CHINA:FUJIAN, CHINA:GUANGXI, CHINA:MACAU | 0.008 3 25 | town pastel
+    home region:CHINA/GUANGDONG, region:CHINA/HAINAN, region:CHINA/FUJIAN, region:CHINA/GUANGXI, region:CHINA/MACAU | 0.008 3 25 | town pastel
     # Arcade shophouses of the south: three storeys over a covered walkway, columns along the pavement, ornate parapets and old shop signs.
     box 0 6 0 3 3 9 A
     box -1 1.8 0 2 1.8 9 C8C0B0
@@ -220,7 +220,7 @@ shape QILOU_ARCADE
     box 3.3 4.5 -6.75 0.05 1.2 0.25 C82A2A
 
 shape RED_SAIL_JUNK
-    home CHINA:HONG KONG, CHINA:GUANGDONG, CHINA:FUJIAN, CHINA:MACAU | 0.003 30 110 | water free
+    home region:CHINA/HONG KONG, region:CHINA/GUANGDONG, region:CHINA/FUJIAN, region:CHINA/MACAU | 0.003 30 110 | water free
     # A junk under sail: a dark wooden hull with a high stern, its battened sails of deep red spread like fans.
     hull 0 -0.4 0 0.8 5 0 1.2 0 1.8 6.5 6A3A22
     box 0 1.8 -5 1.6 0.6 1.4 6A3A22
@@ -234,7 +234,7 @@ shape RED_SAIL_JUNK
     tube 0.08 2.6 -4.05 0.08 2.6 -1.1 0.03 3 3A2A1E
 
 shape RED_CROWNED_CRANES
-    home CHINA:HEILONGJIANG, CHINA:JILIN, CHINA:LIAONING, CHINA:JIANGSU, JAPAN:HOKKAIDO, SOUTH KOREA, MONGOLIA | 0.004 6 40 | country free
+    home region:CHINA/HEILONGJIANG, region:CHINA/JILIN, region:CHINA/LIAONING, region:CHINA/JIANGSU, region:JAPAN/HOKKAIDO, country:SOUTH KOREA, MONGOLIA | 0.004 6 40 | country free
     # Red-crowned cranes in the reeds: tall white birds with black necks and a red cap, one of the pair dancing with wings spread.
     repeat 8 0 0 0.8
     blob -2 0.8 -3 0.2 0.8 0.3 B8A870 0.5
@@ -242,7 +242,7 @@ shape RED_CROWNED_CRANES
     animal redcrowncrane 0 0 0 90 stand scale 1.3
 
 shape BAMBOO_TEAHOUSE
-    home CHINA:SICHUAN, CHINA:CHONGQING, CHINA:YUNNAN, CHINA:GUIZHOU | 0.006 3 25 | town
+    home region:CHINA/SICHUAN, region:CHINA/CHONGQING, region:CHINA/YUNNAN, region:CHINA/GUIZHOU | 0.006 3 25 | town
     # An open-air teahouse in the park: low bamboo armchairs and little tables under big trees, lidded tea bowls set out.
     tube -3 0 -2 -3 4 -2 0.3 6 7A6A58
     blob -3 6 -2 3 2 3 4A7A3A 0.4
@@ -264,7 +264,7 @@ shape BAMBOO_TEAHOUSE
     cyl -0.1 0.6 -2.4 0.06 0.05 0.08 8 F2F2F2
 
 shape VILLAGE_OPERA_STAGE
-    home CHINA:SHANXI, CHINA:ZHEJIANG, CHINA:ANHUI, CHINA:FUJIAN, CHINA:JIANGXI, CHINA:GUANGDONG, CHINA:HENAN, TAIWAN | 0.003 8 50 | town
+    home region:CHINA/SHANXI, region:CHINA/ZHEJIANG, region:CHINA/ANHUI, region:CHINA/FUJIAN, region:CHINA/JIANGXI, region:CHINA/GUANGDONG, region:CHINA/HENAN, country:TAIWAN | 0.003 8 50 | town
     # A village opera stage: a raised platform under a sweeping tiled roof with upturned corners, red columns and a painted backdrop.
     box 0 0.8 0 3 0.8 4 9A9488
     mirror
@@ -279,7 +279,7 @@ shape VILLAGE_OPERA_STAGE
     box 0 7 0 0.2 0.15 2 3A3A3A
 
 shape FIELD_GRAVE_MOUNDS
-    home CHINA:HENAN, CHINA:HEBEI, CHINA:SHANDONG, CHINA:ANHUI, CHINA:SHAANXI, CHINA:SHANXI, CHINA:JIANGSU, CHINA:HUBEI | 0.006 8 60 | country free
+    home region:CHINA/HENAN, region:CHINA/HEBEI, region:CHINA/SHANDONG, region:CHINA/ANHUI, region:CHINA/SHAANXI, region:CHINA/SHANXI, region:CHINA/JIANGSU, region:CHINA/HUBEI | 0.006 8 60 | country free
     # Family grave mounds in the middle of the wheat: round heaps of earth with a small stone tablet before each one.
     box 0 0.35 0 6 0.35 8 C8B060
     dome 0 0.7 -2 1.2 0.9 8A7A58
@@ -309,7 +309,7 @@ shape FARM_TRICYCLE_TRUCK
     blob -0.3 1.1 -1.0 0.25 0.22 0.25 9AC870
 
 shape WINTER_CABBAGE_STACK
-    home CHINA:BEIJING, CHINA:HEBEI, CHINA:SHANDONG, CHINA:TIANJIN, CHINA:LIAONING, CHINA:JILIN, CHINA:HEILONGJIANG, CHINA:SHANXI, CHINA:HENAN, NORTH KOREA, SOUTH KOREA | 0.006 2 20
+    home region:CHINA/BEIJING, region:CHINA/HEBEI, region:CHINA/SHANDONG, region:CHINA/TIANJIN, region:CHINA/LIAONING, region:CHINA/JILIN, region:CHINA/HEILONGJIANG, region:CHINA/SHANXI, region:CHINA/HENAN, country:NORTH KOREA, SOUTH KOREA | 0.006 2 20
     # A winter store of napa cabbages: neat walls of pale green heads stacked by the courtyard gate, a quilt folded on top.
     repeat 6 0 0 0.45
     blob 0 0.22 -1.1 0.22 0.22 0.3 C8D8A0
@@ -323,7 +323,7 @@ shape WINTER_CABBAGE_STACK
     gable -1.5 2.8 0 0.45 2 0.5 0.15 3A3A3A 9A9690
 
 shape HONEYCOMB_COAL_STACK
-    home CHINA:BEIJING, CHINA:HEBEI, CHINA:SHANXI, CHINA:SHAANXI, CHINA:HENAN, CHINA:SHANDONG, CHINA:INNER MONGOLIA, NORTH KOREA | 0.006 2 20 | town
+    home region:CHINA/BEIJING, region:CHINA/HEBEI, region:CHINA/SHANXI, region:CHINA/SHAANXI, region:CHINA/HENAN, region:CHINA/SHANDONG, region:CHINA/INNER MONGOLIA, country:NORTH KOREA | 0.006 2 20 | town
     # Honeycomb coal briquettes stacked against a courtyard wall in black columns, a small stove with its kettle beside them.
     box -0.5 1.2 0 0.15 1.2 2.5 9A9690
     repeat 10 0 0.1 0
@@ -342,7 +342,7 @@ shape HONEYCOMB_COAL_STACK
     blob 0.6 0.7 1.2 0.12 0.1 0.12 C8C8C8 shiny
 
 shape LOTUS_POND
-    home CHINA:HUBEI, CHINA:HUNAN, CHINA:JIANGSU, CHINA:ZHEJIANG, CHINA:JIANGXI, CHINA:ANHUI, CHINA:GUANGDONG, CHINA:BEIJING, VIETNAM, CAMBODIA, THAILAND, INDIA, SRI LANKA, JAPAN, SOUTH KOREA, TAIWAN | 0.006 6 50 | country free
+    home region:CHINA/HUBEI, region:CHINA/HUNAN, region:CHINA/JIANGSU, region:CHINA/ZHEJIANG, region:CHINA/JIANGXI, region:CHINA/ANHUI, region:CHINA/GUANGDONG, region:CHINA/BEIJING, country:VIETNAM, CAMBODIA, THAILAND, INDIA, SRI LANKA, JAPAN, SOUTH KOREA, TAIWAN | 0.006 6 50 | country free
     # A lotus pond in summer: big round leaves held up above the water on their stalks, pink flowers opening among them.
     box 0 0.02 0 4 0.02 6 3A5A4A water
     repeat 5 1.2 0.1 2.1
@@ -359,7 +359,7 @@ shape LOTUS_POND
     tube -1.8 0 -3 -1.8 1.0 -3 0.02 3 5A7A3A
 
 shape ZIGZAG_BRIDGE_PAVILION
-    home CHINA:JIANGSU, CHINA:ZHEJIANG, CHINA:SHANGHAI, CHINA:ANHUI, CHINA:BEIJING | 0.004 6 40 | town
+    home region:CHINA/JIANGSU, region:CHINA/ZHEJIANG, region:CHINA/SHANGHAI, region:CHINA/ANHUI, region:CHINA/BEIJING | 0.004 6 40 | town
     # A garden lake crossed by a zigzag stone bridge, leading to a little hexagonal pavilion with upswept eaves.
     box -2 0.02 0 5 0.02 7 4A6A6A water
     box 2 0.4 -5.5 0.6 0.1 1.5 C8C0B0
@@ -380,7 +380,7 @@ shape ZIGZAG_BRIDGE_PAVILION
     at 0 0 0
 
 shape TAIHU_ROCK
-    home CHINA:JIANGSU, CHINA:ZHEJIANG, CHINA:SHANGHAI, CHINA:BEIJING, CHINA:ANHUI | 0.004 3 25 | town
+    home region:CHINA/JIANGSU, region:CHINA/ZHEJIANG, region:CHINA/SHANGHAI, region:CHINA/BEIJING, region:CHINA/ANHUI | 0.004 3 25 | town
     # A scholar's garden rock: a tall eroded grey limestone full of holes, standing on its pedestal before a white wall with a few bamboos.
     box 0 0.2 0 0.8 0.2 0.8 9A9690
     blob 0 1.5 0 0.6 1.3 0.5 A8A8A0 0.8
@@ -412,7 +412,7 @@ shape OUTDOOR_FITNESS_GEAR
     hoop 1.05 1.0 2 0.4 0.04 12 2A6AC8
 
 shape DRAGON_BOAT
-    home CHINA:GUANGDONG, CHINA:HONG KONG, CHINA:HUNAN, CHINA:ZHEJIANG, CHINA:GUANGXI, CHINA:HUBEI, CHINA:MACAU, TAIWAN | 0.003 30 100 | water free
+    home region:CHINA/GUANGDONG, region:CHINA/HONG KONG, region:CHINA/HUNAN, region:CHINA/ZHEJIANG, region:CHINA/GUANGXI, region:CHINA/HUBEI, region:CHINA/MACAU, country:TAIWAN | 0.003 30 100 | water free
     # A dragon boat on the river: a long narrow hull painted with scales, a carved dragon head at the bow, the drum on the deck.
     hull 0 -0.3 0 0.3 9 0 0.4 0 0.65 10 C82A2A
     box 0 0.3 0 0.66 0.06 10 F2C21E

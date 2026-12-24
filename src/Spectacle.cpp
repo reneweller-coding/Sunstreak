@@ -27,22 +27,6 @@ const char *const ModelNames[] = {
     "SKY_BALLOON_3", "SKY_BALLOON_4", "SKY_SHIP",      "SKY_ZEPPELIN"
 };   ///< SkyModelE's shapes
 
-/**
- * @brief Whether a place answers to a "where" (a country, COUNTRY:REGION or place:ID).
- * @param[in] where  the name
- * @param[in] biome  the place
- * @return true if it does
- */
-bool placeIs( const std::string &where, BiomeE biome )
-{
-    const BiomeDef &d = biomeDef( biome );
-    if ( where.rfind( "place:", 0 ) == 0 ) return biomeKey( biome ) == where.substr( 6 );
-    if ( !d.m_country ) return false;
-    const size_t colon = where.find( ':' );
-    if ( colon == std::string::npos ) return where == d.m_country;
-    return d.m_region && where.substr( 0, colon ) == d.m_country && where.substr( colon + 1 ) == d.m_region;
-}
-
 }   // namespace
 
 const char *skyModelName( int model )
@@ -53,6 +37,7 @@ const char *skyModelName( int model )
 const std::vector<SkyRule> &skyRules()
 {
     static DataCache<std::vector<SkyRule>> cache;
+    whereReady();
     return cache.get(
         []
         {
@@ -72,14 +57,7 @@ const std::vector<SkyRule> &skyRules()
                 SkyRule r;
                 r.m_kind = static_cast<SkyE>( kind - std::begin( KindNames ) );
                 r.m_share = std::clamp( static_cast<float>( std::atof( f[2].c_str() ) ), 0.0f, 1.0f );
-                for ( const std::string &w : splitLine( f[1], ',' ) )
-                {
-                    if ( w.empty() ) continue;
-                    bool known = false;
-                    for ( int b = 0; b < biomeCount() && !known; ++b ) known = placeIs( w, static_cast<BiomeE>( b ) );
-                    if ( !known ) ++g_skyErrors;
-                    r.m_where.push_back( w );
-                }
+                if ( !parseWhere( f[1], r.m_where, "spectacles.txt", line ) ) ++g_skyErrors;
                 out.push_back( std::move( r ) );
             }
             return out;
@@ -88,8 +66,7 @@ const std::vector<SkyRule> &skyRules()
 
 bool skyAt( const SkyRule &rule, BiomeE biome )
 {
-    return std::any_of( rule.m_where.begin(), rule.m_where.end(),
-                        [&]( const std::string &w ) { return placeIs( w, biome ); } );
+    return whereFits( rule.m_where, placeIs( biome ) );
 }
 
 int skyErrors()

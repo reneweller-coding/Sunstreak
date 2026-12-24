@@ -474,7 +474,7 @@ shape AMBULANCE_JAPAN
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape AMBULANCE_KOREA
-    home SOUTH KOREA, TAIWAN, CHINA:HONG KONG, CHINA:MACAU | 0.002 1 10 | town
+    home SOUTH KOREA, TAIWAN, region:CHINA/HONG KONG, region:CHINA/MACAU | 0.002 1 10 | town
     # An ambulance: white with orange and red stripes along its sides, red and blue lights.
     box 0 1.35 -0.6 0.9815 0.95 2.0 F2F2F2
     cabfront 0 0.95 1.9 0.95 0.55 0.62 F2F2F2 1
@@ -961,7 +961,7 @@ shape FIRE_ENGINE_JAPAN
     tube 0.98 0.5 2.5 1.16 0.5 2.5 0.5 10 1E1E1E
 
 shape FIRE_ENGINE_KOREA
-    home SOUTH KOREA, TAIWAN, CHINA:HONG KONG, CHINA:MACAU | 0.002 1 10 | town
+    home SOUTH KOREA, TAIWAN, region:CHINA/HONG KONG, region:CHINA/MACAU | 0.002 1 10 | town
     # A fire engine: red with a yellow stripe along its sides, red and blue lights.
     box 0 1.45 -1.0 1.1815 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2

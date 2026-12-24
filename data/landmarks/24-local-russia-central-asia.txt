@@ -16,7 +16,7 @@ shape DACHA
     box 9 0.6 0 0.05 0.6 6 7A5A3A
 
 shape WOODEN_TENT_CHURCH
-    home RUSSIA:NORTHWEST RUSSIA | 0.003 15 100 | country
+    home region:RUSSIA/NORTHWEST RUSSIA | 0.003 15 100 | country
     # A wooden church of the Russian north: a log body, a tall octagonal tent roof of shingles, a small onion on top.
     box 0 2.5 0 3 2.5 4 7A6A58
     gable 0 5 0 3 4 2 0.3 6A6A70 7A6A58
@@ -78,7 +78,7 @@ shape SOVIET_TRUCK
     tube 0.8 0.5 -2.4 1.0 0.5 -2.4 0.5 10 1E1E1E
 
 shape WOODEN_RAIL_HALT
-    home RUSSIA:SIBERIA, RUSSIA:FAR EAST, RUSSIA:URALS | 0.002 10 60 | country
+    home region:RUSSIA/SIBERIA, region:RUSSIA/FAR EAST, region:RUSSIA/URALS | 0.002 10 60 | country
     # A wooden halt of the railway across Siberia: a pale green station house with white trim, a lamp, the track.
     box -3 2 0 2.5 2 6 7AA88A
     windows -0.48 0.3 -5.5 0 1 11 3.6 0.4 2.4
@@ -93,7 +93,7 @@ shape WOODEN_RAIL_HALT
     blob 0.5 4.1 -5 0.2 0.12 0.2 F2E8B0 lit
 
 shape YAKUT_BALAGAN
-    home RUSSIA:FAR EAST | 0.004 8 60 | country
+    home region:RUSSIA/FAR EAST | 0.004 8 60 | country
     # A balagan of Yakutia: a log hut with sloping walls daubed with clay, a flat earth roof, a tall chimney.
     tbox 0 0 0 3.5 4 0 2.4 0 2.8 3.3 9A8A70
     box 0 2.5 0 2.8 0.15 3.3 6A5A40
@@ -102,7 +102,7 @@ shape YAKUT_BALAGAN
     cyl -1 2.6 1 0.3 0.3 1.8 6 9A8A70
 
 shape CHUKCHI_YARANGA
-    home RUSSIA:FAR EAST | 0.004 8 60 | country free
+    home region:RUSSIA/FAR EAST | 0.004 8 60 | country free
     # A yaranga: the round tent of the reindeer herders, walrus and reindeer skins stretched over a frame of poles.
     cyl 0 0 0 3.5 3.5 2 12 7A6A58
     spire 0 2 0 3.6 2.4 12 6A5A48
@@ -112,7 +112,7 @@ shape CHUKCHI_YARANGA
     blob 0 4.5 0 0.2 0.25 0.2 C8C8C8 0.3
 
 shape TATAR_HOUSE
-    home RUSSIA:VOLGA | 0.006 6 60
+    home region:RUSSIA/VOLGA | 0.006 6 60
     # A Tatar village house: blue boards, carved window frames in white and green, a big painted gate beside it.
     box 0 1.6 0 3 1.6 4 4A6AA8
     windows 3.02 0.3 -3.5 0 1 7 2.8 0.3 2.4
@@ -127,7 +127,7 @@ shape TATAR_HOUSE
     box 3 3.1 6 0.25 0.12 2.2 4A6AA8
 
 shape TATAR_MOSQUE
-    home RUSSIA:VOLGA, RUSSIA:URALS | 0.002 15 90
+    home region:RUSSIA/VOLGA, region:RUSSIA/URALS | 0.002 15 90
     # A village mosque of the Tatars: a wooden hall, a slim minaret rising from its roof with a green cap and crescent.
     box 0 2.2 0 3.5 2.2 5 E8E2D4
     windows 3.52 0.3 -4.5 0 1 9 3.6 0.3 2.6
@@ -140,7 +140,7 @@ shape TATAR_MOSQUE
     blob 0 13.3 3 0.02 0.15 0.12 D8B030
 
 shape HONEY_STAND
-    home RUSSIA:VOLGA, RUSSIA:URALS, KYRGYZSTAN | 0.004 3 15 | country
+    home region:RUSSIA/VOLGA, region:RUSSIA/URALS, country:KYRGYZSTAN | 0.004 3 15 | country
     # A honey stand of Bashkiria: wooden kegs and glass jars of dark honey under a sunshade, a hand-lettered board.
     box 0 0.8 0 0.5 0.04 1.4 8A6A48
     mirror
@@ -155,7 +155,7 @@ shape HONEY_STAND
     box 0.9 0.7 1.8 0.02 0.35 0.5 F2E8C8
 
 shape MOUNTAIN_AUL
-    home RUSSIA:NORTH CAUCASUS, AZERBAIJAN, GEORGIA | 0.003 20 110 | country
+    home region:RUSSIA/NORTH CAUCASUS, country:AZERBAIJAN, GEORGIA | 0.003 20 110 | country
     # A mountain village of Dagestan: flat-roofed stone houses climbing a slope one on another's roof.
     blob -4 0 0 10 4 12 7A7A60 0.3
     box 0 2 -6 3 2 3 9A9080
@@ -169,7 +169,7 @@ shape MOUNTAIN_AUL
     box 4.02 1.6 4 0.03 0.6 0.4 2A2A2A
 
 shape CAUCASUS_TOWER
-    home RUSSIA:NORTH CAUCASUS, GEORGIA | 0.003 15 110 | country
+    home region:RUSSIA/NORTH CAUCASUS, country:GEORGIA | 0.003 15 110 | country
     # A defence tower of the Caucasus: a tall slim stone tower narrowing upward, small openings, a stepped pyramid top.
     tbox 0 0 0 2.4 2.4 0 18 0 1.8 1.8 A89A88
     tbox 0 18 0 1.9 1.9 0 20 0 1.2 1.2 A89A88
@@ -178,7 +178,7 @@ shape CAUCASUS_TOWER
     box 2.25 4 0 0.05 0.5 0.25 1E1E1E
 
 shape SANATORIUM
-    home RUSSIA:SOUTHERN RUSSIA, GEORGIA, AZERBAIJAN, UKRAINE | 0.002 15 100
+    home region:RUSSIA/SOUTHERN RUSSIA, country:GEORGIA, AZERBAIJAN, UKRAINE | 0.002 15 100
     # A Soviet sanatorium by the sea: a long white block, a colonnade before its entrance, palms in the garden.
     box 0 6 0 5 6 14 F2EEE4
     windows 5.02 0.5 -13.5 0 1 27 11 0.5 3
@@ -203,7 +203,7 @@ shape CITY_KIOSK
     box 0 2.65 0 1.25 0.05 1.65 C8C8C8
 
 shape STAR_DOME_CHURCH
-    home RUSSIA:CENTRAL RUSSIA, RUSSIA:VOLGA, RUSSIA:NORTHWEST RUSSIA, USA:ALASKA | 0.003 15 100 | country
+    home region:RUSSIA/CENTRAL RUSSIA, region:RUSSIA/VOLGA, region:RUSSIA/NORTHWEST RUSSIA, region:USA/ALASKA | 0.003 15 100 | country
     # A white church of the Golden Ring: five onion domes, the middle one gold, the others blue with golden stars.
     box 0 4 0 4 4 4 F2EEE6
     box 0 8.3 0 4.05 0.3 4.05 E8E2D4
@@ -225,7 +225,7 @@ shape STAR_DOME_CHURCH
     windows 4.02 1.5 -3.5 0 1 7 6.4 0.3 3
 
 shape EUROPE_ASIA_OBELISK
-    home RUSSIA:URALS | 0.003 6 40
+    home region:RUSSIA/URALS | 0.003 6 40
     # The border between Europe and Asia: a stone obelisk on a plinth, the two words carved on its sides.
     box 0 0.4 0 1.5 0.4 1.5 9A968A
     box 0 1.0 0 1.0 0.2 1.0 A8A498
@@ -235,7 +235,7 @@ shape EUROPE_ASIA_OBELISK
     box 0 0.03 0 0.05 0.03 3 C83A2A
 
 shape OVOO_CAIRN
-    home MONGOLIA, RUSSIA:SIBERIA, CHINA:INNER MONGOLIA | 0.006 6 60 | country free
+    home MONGOLIA, region:RUSSIA/SIBERIA, region:CHINA/INNER MONGOLIA | 0.006 6 60 | country free
     # An ovoo: a sacred cairn of stones, a pole on top hung with blue silk scarves and prayer flags.
     blob 0 0.6 0 2 1 2 8A8478 0.5
     blob 0 1.5 0 1.2 0.7 1.2 7A7468 0.5
@@ -247,7 +247,7 @@ shape OVOO_CAIRN
     blob 0 5.1 0 0.25 0.35 0.25 3A7AD8
 
 shape HITCHING_POSTS
-    home RUSSIA:SIBERIA, MONGOLIA | 0.004 6 40 | country
+    home region:RUSSIA/SIBERIA, country:MONGOLIA | 0.004 6 40 | country
     # Serge: carved wooden hitching posts of the Buryats and Tuvans, wrapped in coloured ribbons.
     repeat 4 0 0 1.4
     tube 0 0 -2.1 0 2.4 -2.1 0.12 6 8A6A48
@@ -261,7 +261,7 @@ shape HITCHING_POSTS
     tube 0.13 1.8 -2.15 0.13 1.25 -2.05 0.02 3 E8E8E8
 
 shape ROADSIDE_KAFE_WAGON
-    home RUSSIA:SIBERIA, RUSSIA:FAR EAST, RUSSIA:URALS, KAZAKHSTAN | 0.003 6 30 | country
+    home region:RUSSIA/SIBERIA, region:RUSSIA/FAR EAST, region:RUSSIA/URALS, country:KAZAKHSTAN | 0.003 6 30 | country
     # A trucker's cafe in an old wagon at the roadside: a hand-painted sign, a stove pipe, lorries' tyre tracks before it.
     busbody 0 1.5 0 1.3 1.1 4 E8D8B8
     mirror
@@ -374,12 +374,12 @@ shape STEPPE_MAUSOLEUM
     spire 0 2.4 -9 1.6 2.6 8 C8A878
 
 shape BACTRIAN_CAMEL
-    home MONGOLIA, KAZAKHSTAN, TURKMENISTAN, UZBEKISTAN, KYRGYZSTAN, CHINA:XINJIANG, CHINA:INNER MONGOLIA, CHINA:GANSU | 0.005 8 70 | country free
+    home MONGOLIA, KAZAKHSTAN, TURKMENISTAN, UZBEKISTAN, KYRGYZSTAN, region:CHINA/XINJIANG, region:CHINA/INNER MONGOLIA, region:CHINA/GANSU | 0.005 8 70 | country free
     # A Bactrian camel: two humps, a shaggy brown winter coat, a long neck bent forward.
     animal bactrian 0 0 0 90 stand scale 0.91 coat 9A7A50
 
 shape SOLAR_GER
-    home MONGOLIA, CHINA:INNER MONGOLIA, KYRGYZSTAN | 0.006 8 70 | country free
+    home MONGOLIA, region:CHINA/INNER MONGOLIA, country:KYRGYZSTAN | 0.006 8 70 | country free
     # A modern nomad's ger: white felt with an orange door, a solar panel and a satellite dish set up beside it.
     cyl 0 0 0 3 3 1.6 14 F2F2EE
     spire 0 1.6 0 3.1 1.2 14 E8E8E2
@@ -392,7 +392,7 @@ shape SOLAR_GER
     dome -0.8 1.4 -3.8 0.45 0.2 C8C8C8
 
 shape HORSE_HERD
-    home MONGOLIA, KAZAKHSTAN, KYRGYZSTAN, CHINA:INNER MONGOLIA, CHINA:XINJIANG | 0.006 15 110 | country free
+    home MONGOLIA, KAZAKHSTAN, KYRGYZSTAN, region:CHINA/INNER MONGOLIA, region:CHINA/XINJIANG | 0.006 15 110 | country free
     # A herd of small steppe horses grazing, bay, dun and black, heads down in the grass.
     animal pony 0 0 0 90 graze scale 1.2 coat 8A5A30
     animal pony 3 0 2 90 graze scale 1.2 coat B89A60
@@ -444,7 +444,7 @@ shape CHAIKHANA_TAPCHAN
     blob -4 6 2 3.5 2.6 3.5 4A7A3A 0.3
 
 shape TANDOOR_OVEN
-    home UZBEKISTAN, TAJIKISTAN, AFGHANISTAN, TURKMENISTAN, KYRGYZSTAN, KAZAKHSTAN, IRAN, IRAQ, CHINA:XINJIANG, ARMENIA, AZERBAIJAN, GEORGIA | 0.004 3 20 | country
+    home UZBEKISTAN, TAJIKISTAN, AFGHANISTAN, TURKMENISTAN, KYRGYZSTAN, KAZAKHSTAN, IRAN, IRAQ, region:CHINA/XINJIANG, country:ARMENIA, AZERBAIJAN, GEORGIA | 0.004 3 20 | country
     # A tandoor: a dome-shaped clay oven on a mud-brick plinth, round flat breads cooling on a board beside it.
     box 0 0.4 0 0.8 0.4 0.8 B8986A
     blob 0 1.1 0 0.75 0.7 0.75 C8A07A

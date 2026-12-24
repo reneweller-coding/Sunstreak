@@ -161,7 +161,7 @@ const Homes &homes()
                 const std::vector<std::string> f = splitLine( line, '|' );
                 if ( f.empty() || f[0] != "home" ) continue;
                 HomeLook look;
-                bool     good = f.size() == 3 && lifeParseWhere( f[1], look.m_where );
+                bool     good = f.size() == 3 && lifeParseWhere( f[1], look.m_where, "shops.txt", line );
                 if ( good )
                     for ( const std::string &word : splitLine( f[2], ' ' ) )
                         if ( !word.empty() ) good = readOption( word, look ) && good;
@@ -183,10 +183,7 @@ const Homes &homes()
                 const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
                 if ( !place.m_country ) continue;
                 LifeContext ctx;
-                ctx.m_country = place.m_country;
-                ctx.m_region = place.m_region;
-                ctx.m_place = place.m_name;
-                ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
+                lifeHere( ctx, place );
                 ctx.m_climate = place.m_climate;
                 ctx.m_altitude = place.m_altitude;
                 int best = 0;

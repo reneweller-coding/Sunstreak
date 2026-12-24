@@ -154,7 +154,7 @@ shape US_FIRE_HYDRANT
     tube 0.4 0 0.4 0.4 1.3 0.4 0.015 3 2A6AC8
 
 shape SPLIT_RAIL_FENCE
-    home USA:VIRGINIA, USA:KENTUCKY, USA:TENNESSEE, USA:NORTH CAROLINA, USA:PENNSYLVANIA, USA:WEST VIRGINIA, CANADA:ONTARIO, CANADA:QUEBEC | 0.003 1 6 | country
+    home region:USA/VIRGINIA, region:USA/KENTUCKY, region:USA/TENNESSEE, region:USA/NORTH CAROLINA, region:USA/PENNSYLVANIA, region:USA/WEST VIRGINIA, region:CANADA/ONTARIO, region:CANADA/QUEBEC | 0.003 1 6 | country
     # A zigzag fence of split logs, the old worm fence, laid without posts round a pasture.
     repeat 8 0 0 5
     tube 0 0.3 -20 0.7 0.35 -17.5 0.06 4 8A7A60

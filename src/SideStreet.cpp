@@ -365,7 +365,7 @@ private:
         PlateContext home;
         home.m_country = m_site.m_rule->m_country;
         home.m_region = m_site.m_rule->m_region;
-        home.m_place = m_site.m_rule->m_name;
+        home.m_is = m_site.m_rule->m_is;
         home.m_fleet = m_fleet;
         // Seen is the end towards the main road: the rear of what drives away from it.
         const bool rear = way.x * m_site.m_out.x + way.z * m_site.m_out.z > 0.0f;

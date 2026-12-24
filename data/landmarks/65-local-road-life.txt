@@ -1,7 +1,7 @@
 # Road life: the crews that keep the roads, the vehicles of particular countries, the trains beside the road.
 
 shape ROAD_GRADER
-    home NAMIBIA, BOTSWANA, ZAMBIA, TANZANIA, KENYA, AUSTRALIA:NORTHERN TERRITORY, AUSTRALIA:WESTERN AUSTRALIA, ICELAND, MONGOLIA, CHILE, CANADA:YUKON | 0.003 4 25 | country
+    home NAMIBIA, BOTSWANA, ZAMBIA, TANZANIA, KENYA, region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/WESTERN AUSTRALIA, country:ICELAND, MONGOLIA, CHILE, region:CANADA/YUKON | 0.003 4 25 | country
     # A motor grader levelling a gravel road: a long yellow machine with its cab at the back, the blade slung under its neck, a windrow of gravel beside it.
     vehicle
     busbody 0 1.2 -2.6 1.1 0.7 1.2 E8B020
@@ -162,7 +162,7 @@ shape TRUCK_ESCAPE_RAMP
     box 0.54 2.6 -34.5 0.005 0.08 1.4 1E1E1E
 
 shape RHYME_SIGNS
-    home USA:IOWA, USA:MISSOURI, USA:OKLAHOMA, USA:ILLINOIS, USA:NEW MEXICO, USA:ARIZONA, USA:TEXAS, USA:MINNESOTA, USA:NEBRASKA | 0.002 1 4 | country
+    home region:USA/IOWA, region:USA/MISSOURI, region:USA/OKLAHOMA, region:USA/ILLINOIS, region:USA/NEW MEXICO, region:USA/ARIZONA, region:USA/TEXAS, region:USA/MINNESOTA, region:USA/NEBRASKA | 0.002 1 4 | country
     # A row of small red signs spaced out along the verge, each with a line of an old roadside jingle, to be read one after the other.
     repeat 6 0 0 12
     tube 0 0 -30 0 1.4 -30 0.05 4 E8E0D0
@@ -188,7 +188,7 @@ shape CUTE_BARRICADES
     tube 0.6 1.0 6.2 0.9 1.4 6.3 0.03 4 E83A2A glow
 
 shape BUSH_AIRSTRIP
-    home KENYA, TANZANIA, BOTSWANA, NAMIBIA, AUSTRALIA, USA:ALASKA, CANADA:YUKON, PAPUA NEW GUINEA, ZAMBIA | 0.002 20 90 | country
+    home KENYA, TANZANIA, BOTSWANA, NAMIBIA, AUSTRALIA, region:USA/ALASKA, region:CANADA/YUKON, country:PAPUA NEW GUINEA, ZAMBIA | 0.002 20 90 | country
     # A bush airstrip: a long strip of beaten earth, an orange windsock, a little high-winged plane waiting by its tin hangar.
     box -10 0.02 0 6 0.02 60 B8A070
     tube -3 0 30 -3 4 30 0.05 4 C8C8C8
@@ -289,7 +289,7 @@ shape MILK_FLOAT
     tube 0.65 0.28 1.6 0.8 0.28 1.6 0.28 8 1E1E1E
 
 shape HORSE_SLEIGH
-    home AUSTRIA, SWITZERLAND, RUSSIA, FINLAND, POLAND, NORWAY, SWEDEN, GERMANY:BAVARIA | 0.003 2 15 | cold
+    home AUSTRIA, SWITZERLAND, RUSSIA, FINLAND, POLAND, NORWAY, SWEDEN, region:GERMANY/BAVARIA | 0.003 2 15 | cold
     # A horse-drawn sleigh: a red wooden sleigh on curled runners with a blanket over the seat, a brown horse in harness with bells.
     box 0 0.7 -1 0.65 0.3 1.0 8A2A2A
     box 0 1.15 -1.85 0.6 0.4 0.15 8A2A2A
@@ -320,7 +320,7 @@ shape CALESA
     animal horse 0 0 1.9 90 walk back 1.52 coat 8A5A3A
 
 shape SUGAR_TRAIN
-    home FIJI, SAINT KITTS AND NEVIS, CUBA, INDONESIA:EAST JAVA, INDONESIA:CENTRAL JAVA, AUSTRALIA:QUEENSLAND | 0.003 4 25 | country
+    home FIJI, SAINT KITTS AND NEVIS, CUBA, region:INDONESIA/EAST JAVA, region:INDONESIA/CENTRAL JAVA, region:AUSTRALIA/QUEENSLAND | 0.003 4 25 | country
     # A narrow-gauge cane train in the harvest: a little yellow diesel pulling a line of wagons heaped with cut sugar cane.
     box 0 0.05 0 0.6 0.05 30 6A6A6A
     busbody 0 1.0 -20 0.7 0.7 2.0 E8C02A
@@ -335,7 +335,7 @@ shape SUGAR_TRAIN
     tube 0.5 0.3 -19.5 0.62 0.3 -19.5 0.3 8 1E1E1E
 
 shape STEAM_TRAIN
-    home ENGLAND, WALES, SCOTLAND, GERMANY:SAXONY, GERMANY:SAXONY-ANHALT, AUSTRIA, CZECHIA, POLAND, ERITREA | 0.002 6 40 | country
+    home ENGLAND, WALES, SCOTLAND, region:GERMANY/SAXONY, region:GERMANY/SAXONY-ANHALT, country:AUSTRIA, CZECHIA, POLAND, ERITREA | 0.002 6 40 | country
     # A heritage steam train on a branch line: a black locomotive puffing white smoke, two maroon carriages with cream window bands.
     box 0 0.05 0 0.9 0.05 25 6A5A48
     tube 0 1.4 -14 0 1.4 -9 0.65 10 1E1E1E

@@ -4,9 +4,8 @@
 #
 #   SOUND | WHERE | PLACE | TIME | PER KM | LOUDNESS | REACH
 #
-# SOUND is one of the names in PlaceSounds.cpp (--sound-test list prints them). WHERE is written as in data/life.txt:
-# fleet:NAME, country:NAME, region:COUNTRY/REGION, place:NAME (its name on the road), all, -country:NAME, -place:NAME,
-# separated by commas. PLACE is one or more of town (lamps or many lanes), village (houses, no town), field (no town),
+# SOUND is one of the names in PlaceSounds.cpp (--sound-test list prints them). WHERE is written as data/README.txt
+# says. PLACE is one or more of town (lamps or many lanes), village (houses, no town), field (no town),
 # coast (the sea beside the road), lake (a river or a lake), any, shape:NAME (the place strews that prop or landmark).
 # TIME is any, dawn, day, dusk, night or prayer (near one of the five times of prayer), separated by commas. PER KM is
 # how often a source stands beside a kilometre of road (at most 5), LOUDNESS 0 to 1, REACH the metres within which it
@@ -18,10 +17,10 @@ church_bells   | fleet:EUROPE, fleet:BRITISH, -country:TURKEY | town | day,dusk 
 church_bells   | fleet:LATIN, -country:MEXICO | shape:CHURCH | day,dusk | 0.25 | 0.70 | 500
 mission_bell   | country:MEXICO, country:PHILIPPINES | town,village,shape:CHURCH | dawn,day,dusk | 0.35 | 0.75 | 450
 orthodox_bells | country:RUSSIA, country:UKRAINE, country:BELARUS, country:BULGARIA, country:ROMANIA, country:SERBIA, country:MOLDOVA, country:GEORGIA, country:GREECE, country:MONTENEGRO, country:NORTH MACEDONIA, country:ARMENIA, country:ETHIOPIA | town,village,shape:ONION_CHURCH | dawn,day,dusk | 0.30 | 0.70 | 500
-temple_bell    | country:JAPAN, country:SOUTH KOREA, place:GUILIN, place:ANHUI VILLAGES, place:HUANGSHAN, place:MOUNT TAI, place:WEST LAKE, place:SUZHOU | village,field,shape:PAGODA,shape:TORII | any | 0.30 | 0.75 | 600
+temple_bell    | country:JAPAN, country:SOUTH KOREA, place:GUILIN, place:ANHUI_VILLAGES, place:HUANGSHAN, place:SHANDONG, place:ZHEJIANG, place:JIANGSU | village,field,shape:PAGODA,shape:TORII | any | 0.30 | 0.75 | 600
 brass_bells    | country:INDIA, country:NEPAL, -place:LADAKH | town,village,shape:TEMPLE_TOWER | dawn,day,dusk | 0.35 | 0.70 | 350
-brass_bells    | country:BHUTAN, place:LADAKH, place:TIBET, place:SPITI VALLEY, country:SRI LANKA | village,field,shape:STUPA | dawn,day,dusk | 0.30 | 0.60 | 400
-gamelan        | place:BALI, place:BOROBUDUR, place:MOUNT BROMO, place:JAKARTA | town,village,field | dawn,day,dusk,night | 0.45 | 0.70 | 350
+brass_bells    | country:BHUTAN, place:LADAKH, place:TIBET, place:SPITI, country:SRI LANKA | village,field,shape:STUPA | dawn,day,dusk | 0.30 | 0.60 | 400
+gamelan        | place:BALI, place:BOROBUDUR, place:BROMO, place:JAKARTA | town,village,field | dawn,day,dusk,night | 0.45 | 0.70 | 350
 gongs_chimes   | country:THAILAND, country:MYANMAR, country:LAOS, country:CAMBODIA | town,village,shape:WAT,shape:STUPA,shape:PAGODA | any | 0.35 | 0.70 | 400
 call           | fleet:ARABIA, country:TURKEY, country:PAKISTAN, country:BANGLADESH, country:AFGHANISTAN, country:UZBEKISTAN, country:TAJIKISTAN, country:TURKMENISTAN, country:KYRGYZSTAN, country:AZERBAIJAN, country:KAZAKHSTAN, -country:ISRAEL | town,shape:MOSQUE | prayer | 0.35 | 0.45 | 700
 call           | country:INDONESIA, country:MALAYSIA, country:BRUNEI, country:MALDIVES, -place:BALI | town,shape:MOSQUE | prayer | 0.30 | 0.45 | 700
@@ -52,12 +51,12 @@ didgeridoo     | country:AUSTRALIA, -place:SYDNEY, -place:CANBERRA | village,fie
 # Vehicles and signals.
 tuktuks        | country:THAILAND, country:CAMBODIA, country:LAOS, country:SRI LANKA, country:INDIA, country:BANGLADESH, country:PAKISTAN | town,village | dawn,day,dusk | 0.35 | 0.45 | 180
 scooters       | country:VIETNAM, country:TAIWAN, country:INDONESIA, country:THAILAND, country:ITALY | town | dawn,day,dusk,night | 0.45 | 0.45 | 180
-tram_bell      | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:SAN FRANCISCO, place:HONG KONG, place:ISTANBUL, place:SAINT PETERSBURG, place:MOSCOW, place:BREMEN, place:COLOGNE, place:TORONTO, place:NOVOSIBIRSK, place:VALENCIA | any | dawn,day,dusk,night | 0.50 | 0.55 | 250
+tram_bell      | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:SAN_FRANCISCO, place:HONG_KONG, place:ISTANBUL, place:ST_PETERSBURG, place:MOSCOW, place:BREMEN, place:COLOGNE, place:TORONTO, place:NOVOSIBIRSK, place:VALENCIA | any | dawn,day,dusk,night | 0.50 | 0.55 | 250
 # More towns of the west (package C1)
 tram_bell      | place:HELSINKI, place:KYIV, place:VOLGOGRAD, place:LUXEMBOURG | town | dawn,day,dusk,night | 0.45 | 0.55 | 250
-church_bells   | place:VATICAN CITY, place:VALLETTA | town | dawn,day,dusk | 0.35 | 0.75 | 600
-ship_horn      | place:SEATTLE, place:VLADIVOSTOK, place:STOCKHOLM, place:SOCHI | town | any | 0.10 | 0.45 | 900
-seagulls       | place:VLADIVOSTOK, place:JERSEY SHORE, place:STOCKHOLM, place:HELSINKI | town | dawn,day,dusk | 0.30 | 0.50 | 350
+church_bells   | place:VATICAN, place:MALTA | town | dawn,day,dusk | 0.35 | 0.75 | 600
+ship_horn      | place:SEATTLE, place:PRIMORSKY, place:STOCKHOLM, place:SOCHI | town | any | 0.10 | 0.45 | 900
+seagulls       | place:PRIMORSKY, place:JERSEY_SHORE, place:STOCKHOLM, place:HELSINKI | town | dawn,day,dusk | 0.30 | 0.50 | 350
 mariachi       | place:GUANAJUATO | town | day,dusk,night | 0.30 | 0.60 | 300
 train_horn     | fleet:NORTH_AMERICA, -country:HAWAII | field,village | any | 0.10 | 0.55 | 900
 train_whistle  | country:INDIA, country:CHINA, country:RUSSIA, country:KAZAKHSTAN, country:AUSTRALIA, country:SOUTH AFRICA, country:ARGENTINA, country:POLAND, country:GERMANY, country:FRANCE, country:CZECHIA, country:HUNGARY, country:MONGOLIA | field,village | any | 0.07 | 0.45 | 900
@@ -69,19 +68,19 @@ ped_signal     | country:JAPAN, country:AUSTRALIA, country:NEW ZEALAND, country:
 # Animals.
 seagulls       | all, -country:DJIBOUTI | coast | dawn,day,dusk | 0.45 | 0.55 | 350
 tropical_birds | fleet:SOUTHEAST_ASIA, fleet:ISLANDS, fleet:LATIN, fleet:AFRICA, country:INDIA, country:SRI LANKA, -country:CHILE, -country:ARGENTINA, -country:NAMIBIA, -country:BOTSWANA | village,field | dawn,day | 0.40 | 0.50 | 220
-parrots        | country:BRAZIL, country:COSTA RICA, country:VENEZUELA, country:COLOMBIA, country:GUYANA, country:SURINAME, country:PANAMA, country:AUSTRALIA, country:PAPUA NEW GUINEA, -place:BRASILIA, -place:SAO PAULO, -place:SYDNEY | village,field | dawn,day,dusk | 0.20 | 0.50 | 250
-howlers        | place:MAYAN JUNGLE, place:CLOUD FOREST, place:AMAZON RIVER, place:TRANSAMAZONICA, place:MADEIRA RIVER, place:PANTANAL, place:BARRIER REEF, place:OMETEPE, place:KAIETEUR FALLS, place:SURINAME RIVER, place:COPAN, place:YUCATAN, place:GRAN SABANA | field,village | dawn,dusk,day | 0.30 | 0.55 | 450
-elephants      | country:KENYA, country:TANZANIA, country:BOTSWANA, country:ZAMBIA, country:UGANDA, country:GABON, country:CENTRAL AFRICAN REPUBLIC, country:ZIMBABWE, place:KRUGER, place:ETOSHA, place:PILANESBERG, place:KERALA BACKWATERS, place:SIGIRIYA, place:ARAKU VALLEY, -place:ZANZIBAR | field | any | 0.20 | 0.50 | 600
+parrots        | country:BRAZIL, country:COSTA RICA, country:VENEZUELA, country:COLOMBIA, country:GUYANA, country:SURINAME, country:PANAMA, country:AUSTRALIA, country:PAPUA NEW GUINEA, -place:BRASILIA, -place:SAO_PAULO, -place:SYDNEY | village,field | dawn,day,dusk | 0.20 | 0.50 | 250
+howlers        | place:MAYAN_JUNGLE, place:CLOUD_FOREST, place:AMAZON_RIVER, place:TRANSAMAZONICA, place:RONDONIA, place:PANTANAL, place:BLUE_HOLE, place:OMETEPE, place:KAIETEUR, place:SURINAME_RIVER, place:COPAN, place:YUCATAN, place:GRAN_SABANA | field,village | dawn,dusk,day | 0.30 | 0.55 | 450
+elephants      | country:KENYA, country:TANZANIA, country:BOTSWANA, country:ZAMBIA, country:UGANDA, country:GABON, country:CENTRAL AFRICAN REPUBLIC, country:ZIMBABWE, place:KRUGER, place:ETOSHA, place:SUN_CITY, place:KERALA, place:SIGIRIYA, place:ANDHRA_PRADESH, -place:ZANZIBAR | field | any | 0.20 | 0.50 | 600
 hyenas         | country:KENYA, country:TANZANIA, country:ETHIOPIA, country:BOTSWANA, country:NAMIBIA, country:ZAMBIA, country:SOMALIA, place:KRUGER, -place:ZANZIBAR | field,village | night | 0.35 | 0.50 | 400
-wolves         | place:SIBERIA, place:ROAD OF BONES, place:LAKE BAIKAL, place:KAMCHATKA, place:YELLOWSTONE, place:DENALI, place:DALTON HIGHWAY, place:KLONDIKE HIGHWAY, place:BELOVEZHSKAYA PUSHCHA, place:URAL MOUNTAINS, place:CHUYSKY TRAKT, place:GRAND TETON | field,village | dusk,night | 0.25 | 0.55 | 700
-loons          | country:CANADA, place:FINNISH LAKELAND, place:NORTH WOODS, place:MAINE COAST | lake,field | dawn,dusk,night | 0.25 | 0.55 | 500
-frogs          | fleet:SOUTHEAST_ASIA, fleet:EAST_ASIA, fleet:SOUTH_ASIA, place:CAMARGUE, place:DANUBE DELTA, place:PANTANAL, place:MISSISSIPPI DELTA, place:OKAVANGO DELTA | village,field,lake | dusk,night | 0.70 | 0.45 | 180
+wolves         | place:SIBERIA, place:ROAD_OF_BONES, place:LAKE_BAIKAL, place:KAMCHATKA, place:YELLOWSTONE, place:DENALI, place:DALTON, place:YUKON, place:BELOVEZHSKAYA, place:URAL, place:CHUYSKY, place:TETONS | field,village | dusk,night | 0.25 | 0.55 | 700
+loons          | country:CANADA, place:FINNISH_LAKELAND, place:NORTH_WOODS, place:MAINE_COAST | lake,field | dawn,dusk,night | 0.25 | 0.55 | 500
+frogs          | fleet:SOUTHEAST_ASIA, fleet:EAST_ASIA, fleet:SOUTH_ASIA, place:CAMARGUE, place:DANUBE_DELTA, place:PANTANAL, place:MS_DELTA, place:OKAVANGO | village,field,lake | dusk,night | 0.70 | 0.45 | 180
 sheep_bells    | country:GREECE, country:SPAIN, country:ITALY, country:TURKEY, country:ALBANIA, country:NORTH MACEDONIA, country:ROMANIA, country:BULGARIA, country:MOROCCO, country:IRAN, country:JORDAN, country:CYPRUS, country:MONGOLIA, country:KYRGYZSTAN, country:SWITZERLAND, country:AUSTRIA, country:WALES, country:SCOTLAND, country:NEW ZEALAND | field | dawn,day,dusk | 0.25 | 0.50 | 200
 rooster        | all, -country:SAUDI ARABIA, -country:UAE, -country:QATAR, -country:KUWAIT | village | dawn | 0.60 | 0.55 | 250
 dogs           | all | village | dawn,day,dusk,night | 0.15 | 0.45 | 220
 wind_chimes    | country:JAPAN, country:CHINA, country:VIETNAM, country:NEPAL, country:USA, country:NEW ZEALAND | village | day,dusk,night | 0.20 | 0.45 | 130
 woodpecker     | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:BRITISH | field | dawn,day | 0.18 | 0.45 | 160
-desert_wind    | place:SAHARA DUNES, place:EMPTY QUARTER, place:WADI RUM, place:WHITE DESERT, place:NAMIB DESERT, place:ADRAR, place:TASSILI N AJJER, place:ATACAMA, place:DEATH VALLEY, place:GOBI DESERT, place:DANAKIL DESERT, place:PERSIAN DESERT, place:DARVAZA, place:NINGXIA DESERT, place:RED CENTRE, place:NULLARBOR PLAIN, place:WHITE SANDS, place:MEROE, place:GHADAMES | any | any | 0.50 | 0.40 | 400
+desert_wind    | place:SAHARA_DUNES, place:EMPTY_QUARTER, place:WADI_RUM, place:WHITE_DESERT, place:NAMIB, place:ADRAR, place:TASSILI, place:ATACAMA, place:DEATH_VALLEY, place:GOBI, place:DANAKIL, place:YAZD, place:DARVAZA, place:NINGXIA, place:RED_CENTRE, place:NULLARBOR, place:WHITE_SANDS, place:MEROE, place:GHADAMES | any | any | 0.50 | 0.40 | 400
 # New towns of Asia
 tram_bell      | place:KOLKATA | town | dawn,day,dusk | 0.30 | 0.55 | 220
 elephants      | place:JAIPUR | town | day,dusk | 0.05 | 0.50 | 400
@@ -94,19 +93,19 @@ scooters       | place:HANOI, place:SAIGON | town | dawn,day,dusk,night | 0.60 |
 church_bells   | place:FLORENCE, place:SEVILLE, place:PORTO | town | day,dusk | 0.30 | 0.75 | 550
 church_bells   | place:BEIRUT | town | day,dusk | 0.18 | 0.55 | 450
 tram_bell      | place:PORTO | town | dawn,day,dusk,night | 0.35 | 0.60 | 220
-seagulls       | place:PORTO, place:NAPLES, place:TEL AVIV, place:BEIRUT | town,coast | dawn,day,dusk | 0.25 | 0.50 | 300
+seagulls       | place:PORTO, place:NAPLES, place:TEL_AVIV, place:BEIRUT | town,coast | dawn,day,dusk | 0.25 | 0.50 | 300
 scooters       | place:NAPLES | town | dawn,day,dusk,night | 0.90 | 0.55 | 180
 market         | place:FEZ, place:SANAA | town,village | day,dusk | 0.60 | 0.60 | 250
 orthodox_bells | place:TBILISI | town | day,dusk | 0.35 | 0.70 | 500
 
 # Further towns of Africa, Arabia and Asia.
-ship_horn      | place:SHANGHAI, place:WUHAN | town | any | 0.10 | 0.45 | 900
-temple_bell    | place:XIAN | town,village | dawn,day,dusk | 0.20 | 0.65 | 500
+ship_horn      | place:SHANGHAI, place:HUBEI | town | any | 0.10 | 0.45 | 900
+temple_bell    | place:SHAANXI | town,village | dawn,day,dusk | 0.20 | 0.65 | 500
 church_bells   | place:YAMOUSSOUKRO, place:TIANJIN | town | day,dusk | 0.18 | 0.65 | 600
-market         | place:GIZA PLATEAU | town,village,field | day,dusk | 0.40 | 0.55 | 250
+market         | place:GIZA | town,village,field | day,dusk | 0.40 | 0.55 | 250
 
 # N3: Havana to Melbourne.
-tram_bell      | place:NEW ORLEANS, place:MELBOURNE | town | dawn,day,dusk,night | 0.50 | 0.55 | 250
+tram_bell      | place:FRENCH_QUARTER, place:MELBOURNE | town | dawn,day,dusk,night | 0.50 | 0.55 | 250
 church_bells   | place:MONTREAL, place:QUITO, place:CUSCO | town | dawn,day,dusk | 0.20 | 0.70 | 500
 
 # Package N1: the new towns of northern and central Europe.

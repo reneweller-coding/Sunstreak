@@ -50,7 +50,7 @@ shape KAPENTA_RIGS
     blob 3.5 4.3 -11 0.25 0.25 0.25 F2E89A lit
 
 shape TEA_FACTORY
-    home KENYA, MALAWI, RWANDA, TANZANIA, UGANDA, SRI LANKA, INDIA:ASSAM, INDIA:WEST BENGAL | 0.003 15 70 | country
+    home KENYA, MALAWI, RWANDA, TANZANIA, UGANDA, SRI LANKA, region:INDIA/ASSAM, region:INDIA/WEST BENGAL | 0.003 15 70 | country
     # A tea factory among the bushes: a long white building of several floors with rows of windows, a tin roof and a tall chimney.
     box 0 4 0 6 4 18 F2F2EE
     gable 0 8 0 6 18 2.5 0.4 9AA0A8 F2F2EE
@@ -382,7 +382,7 @@ shape YLANG_YLANG_STILL
     blob -5 1.6 -4 1.5 0.8 1.5 4A7A3A 0.4
 
 shape CLOVE_DRYING
-    home TANZANIA, COMOROS, MADAGASCAR, INDONESIA:MALUKU | 0.004 1 10 | country
+    home TANZANIA, COMOROS, MADAGASCAR, region:INDONESIA/MALUKU | 0.004 1 10 | country
     # Cloves drying on mats by the road, the buds turning from pink to brown, a woman raking them over and a clove tree shading the house.
     repeat 3 0 0 2
     box 0.3 0.02 -2 0.8 0.02 0.9 C8A880

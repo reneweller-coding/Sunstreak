@@ -1,4 +1,5 @@
-# The customs of the roads, one per line: a keyword, then the countries (as data/countries.txt writes them).
+# The customs of the roads, one per line: a keyword, then where (data/README.txt; countries for the most part, and a
+# line for a region or a place counts before its country's).
 #   mph | ...            speed limits in miles per hour (else km/h)
 #   board | ...          speed limits on a white board (else in a red ring)
 #   tolls | ...          toll plazas across the roads

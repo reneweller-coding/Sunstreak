@@ -3,7 +3,7 @@
 # weight (00-language.txt). No makes, no lettering; no load is wider than the lorry that carries it.
 
 shape LORRY_CURTAIN
-    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:ARABIA, MOROCCO, ALGERIA, TUNISIA, ISRAEL, JORDAN, SOUTH AFRICA, CHILE, ARGENTINA, URUGUAY
+    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:ARABIA, country:MOROCCO, ALGERIA, TUNISIA, ISRAEL, JORDAN, SOUTH AFRICA, CHILE, ARGENTINA, URUGUAY
     drives 10 lorry pace 0.9 paint E8E8E4,C82A2A,2A5AA8,2A6A4A
     drives 5 lorry pace 0.9 in SOUTH AFRICA, CHILE, ARGENTINA, URUGUAY
     # A cab-over tractor with a curtain-sided trailer: the long haul of Europe.
@@ -35,7 +35,7 @@ shape LORRY_CURTAIN
     tyre 1 0.52 -5.8 0.52 0.34 10
 
 shape LORRY_BOX
-    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:ARABIA, fleet:LATIN, fleet:OCEANIA, fleet:ISLANDS, fleet:AFRICA, SRI LANKA
+    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:ARABIA, fleet:LATIN, fleet:OCEANIA, fleet:ISLANDS, fleet:AFRICA, country:SRI LANKA
     drives 10 lorry city pace 0.9 paint E8E8E4,C8A030,3A6A8A
     drives 4 lorry country pace 0.9
     # A rigid box lorry that brings the shops their goods.
@@ -94,7 +94,7 @@ shape LORRY_NORDIC_TIMBER
     tyre 1 0.54 -5.2 0.54 0.34 10
 
 shape LORRY_MILK
-    home fleet:EUROPE, fleet:BRITISH, fleet:OCEANIA, BELARUS, URUGUAY
+    home fleet:EUROPE, fleet:BRITISH, fleet:OCEANIA, country:BELARUS, URUGUAY
     drives 3 lorry country pace 0.85
     drives 4 lorry country pace 0.85 in IRELAND, NETHERLANDS, DENMARK, NEW ZEALAND, BELARUS, URUGUAY
     # A milk tanker: a polished tank on the farm round.
@@ -218,7 +218,7 @@ shape LORRY_CAR_TRANSPORTER
     tyre 1 0.45 -5.95 0.45 0.34 10
 
 shape LORRY_US_SEMI
-    home fleet:NORTH_AMERICA, MEXICO
+    home fleet:NORTH_AMERICA, country:MEXICO
     drives 10 lorry pace 0.95 paint 2A4A8A,8A1E1E,1E1E22,E8E8E4
     drives 4 lorry pace 0.9 in MEXICO
     # A long-nosed tractor with a sleeper and a ribbed steel trailer.
@@ -254,7 +254,7 @@ shape LORRY_US_SEMI
     tyre 1 0.54 -6.7 0.54 0.34 10
 
 shape LORRY_US_BOX
-    home fleet:NORTH_AMERICA, MEXICO
+    home fleet:NORTH_AMERICA, country:MEXICO
     drives 9 lorry city pace 0.9 paint E8E8E4,E8B020,3A5A3A
     drives 3 lorry country pace 0.9
     # A conventional box lorry: a short nose and a white van body.
@@ -396,7 +396,7 @@ shape LORRY_AU_ROADTRAIN
     tyre 1 0.52 -9 0.52 0.34 8
 
 shape LORRY_STOCK
-    home AUSTRALIA, NEW ZEALAND, ARGENTINA, URUGUAY, PARAGUAY, BRAZIL:RIO GRANDE DO SUL
+    home AUSTRALIA, NEW ZEALAND, ARGENTINA, URUGUAY, PARAGUAY, region:BRAZIL/RIO GRANDE DO SUL
     drives 6 lorry country pace 0.85
     # A stock lorry: cattle behind the rails.
     vehicle
@@ -543,7 +543,7 @@ shape LORRY_CN_THREEWHEEL
     tyre 0.82 0.36 -1.55 0.36 0.22 10
 
 shape LORRY_COTTON
-    home PAKISTAN, INDIA:GUJARAT, INDIA:MAHARASHTRA, INDIA:PUNJAB, INDIA:RAJASTHAN, INDIA:HARYANA, UZBEKISTAN, TURKMENISTAN, TAJIKISTAN
+    home PAKISTAN, region:INDIA/GUJARAT, region:INDIA/MAHARASHTRA, region:INDIA/PUNJAB, region:INDIA/RAJASTHAN, region:INDIA/HARYANA, country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN
     drives 5 lorry country pace 0.65
     # A lorry under a white mountain of cotton, roped into bales that bulge over the cab.
     vehicle
@@ -606,7 +606,7 @@ shape LORRY_SEA_FRUIT
     blob 0.68 2.05 -3 0.42 0.336 0.42 6A9A3A 0.35
 
 shape LORRY_SEA_CANE
-    home THAILAND, MYANMAR, CAMBODIA, LAOS, PHILIPPINES, INDONESIA, VIETNAM, FIJI, INDIA:UTTAR PRADESH, INDIA:MAHARASHTRA, INDIA:KARNATAKA, INDIA:TAMIL NADU, PAKISTAN
+    home THAILAND, MYANMAR, CAMBODIA, LAOS, PHILIPPINES, INDONESIA, VIETNAM, FIJI, region:INDIA/UTTAR PRADESH, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, region:INDIA/TAMIL NADU, country:PAKISTAN
     drives 6 lorry country pace 0.65
     # A six-wheeler stacked high with sugar cane, tied down in bundles.
     vehicle
@@ -647,7 +647,7 @@ shape LORRY_SEA_CANE
     tbox 1.15 1.4 -2.8 0.02 0.03 1.15 2.9 -2.8 0.02 0.03 D8C8A0
 
 shape LORRY_SEA_BAMBOO
-    home fleet:SOUTHEAST_ASIA, BANGLADESH, NEPAL
+    home fleet:SOUTHEAST_ASIA, country:BANGLADESH, NEPAL
     drives 3 lorry country pace 0.65
     # A six-wheeler of bamboo poles that reach over the cab.
     vehicle
@@ -687,7 +687,7 @@ shape LORRY_SEA_BAMBOO
     tbox 0 1.35 -1 0.6 2.4 0 2.45 -1 0.6 2.4 8A7A40
 
 shape LORRY_GULF_WATER
-    home fleet:ARABIA, DJIBOUTI, SOMALIA
+    home fleet:ARABIA, country:DJIBOUTI, SOMALIA
     drives 9 lorry pace 0.8
     drives 5 lorry pace 0.8 in EGYPT, IRAN, ISRAEL, MOROCCO, ALGERIA, TUNISIA
     # A water tanker of the desert towns: a white cab, a blue oval tank.
@@ -715,7 +715,7 @@ shape LORRY_GULF_WATER
     tyre 1 0.52 -3.15 0.52 0.34 10
 
 shape LORRY_ME_BONNET
-    home fleet:ARABIA, AFGHANISTAN, ERITREA, ETHIOPIA, SOMALIA, DJIBOUTI
+    home fleet:ARABIA, country:AFGHANISTAN, ERITREA, ETHIOPIA, SOMALIA, DJIBOUTI
     drives 8 lorry pace 0.65 paint 2A8A9A,C86A2A,3A7A4A
     drives 3 lorry pace 0.65 in UAE, QATAR, KUWAIT, BAHRAIN, SAUDI ARABIA, OMAN, ISRAEL
     # An old bonneted lorry with a high wooden body, painted panel by panel.
@@ -797,7 +797,7 @@ shape LORRY_AF_SACKS
     tyre 0.98 0.54 -3.1 0.54 0.4 10
 
 shape LORRY_AF_GOODS
-    home fleet:AFRICA, SUDAN, YEMEN
+    home fleet:AFRICA, country:SUDAN, YEMEN
     drives 7 lorry pace 0.7 paint E8E8E4,2A6AC8,8A2A2A
     # A flat lorry with a household on the move: mattresses, a table, drums and bundles, roped down.
     vehicle
@@ -872,7 +872,7 @@ shape LORRY_AF_LOGS
     tyre 1 0.55 -5.6 0.55 0.34 10
 
 shape LORRY_EASTERN_SIX
-    home fleet:EASTERN, NORTH KOREA, CUBA
+    home fleet:EASTERN, country:NORTH KOREA, CUBA
     drives 8 lorry pace 0.75 paint 3A6A8A,4A5A3A,D87A2A
     drives 3 lorry city pace 0.75
     # A bonneted six-wheeler with a flat drop-side bed, two axles behind.
@@ -903,7 +903,7 @@ shape LORRY_EASTERN_SIX
     tyre 1 0.54 -3.1 0.54 0.34 10
 
 shape LORRY_LATIN_BANANAS
-    home fleet:LATIN, CAPE VERDE, SURINAME, BELIZE, JAMAICA
+    home fleet:LATIN, country:CAPE VERDE, SURINAME, BELIZE, JAMAICA
     drives 7 lorry pace 0.7 paint 2A6AC8,C83A2A,2A8A6A
     # A bonneted lorry with wooden sides, green bananas to the top.
     vehicle
@@ -940,7 +940,7 @@ shape LORRY_LATIN_BANANAS
     tyre 0.98 0.52 -2.4 0.52 0.42 10
 
 shape LORRY_LATIN_CANE
-    home BRAZIL, CUBA, COLOMBIA, GUATEMALA, DOMINICAN REPUBLIC, EL SALVADOR, NICARAGUA, HONDURAS, COSTA RICA, MEXICO:VERACRUZ, ARGENTINA, PARAGUAY, BARBADOS, JAMAICA, GUYANA
+    home BRAZIL, CUBA, COLOMBIA, GUATEMALA, DOMINICAN REPUBLIC, EL SALVADOR, NICARAGUA, HONDURAS, COSTA RICA, region:MEXICO/VERACRUZ, country:ARGENTINA, PARAGUAY, BARBADOS, JAMAICA, GUYANA
     drives 4 lorry country pace 0.65
     # A lorry loaded with sugar cane in a cage of steel stakes.
     vehicle
@@ -1015,7 +1015,7 @@ shape LORRY_ANDES
     tyre 0.98 0.52 -2.4 0.52 0.42 10
 
 shape LORRY_ISLAND_COCONUT
-    home fleet:ISLANDS, SEYCHELLES, MAURITIUS, MALDIVES, COMOROS, SAO TOME AND PRINCIPE, EAST TIMOR, CAPE VERDE
+    home fleet:ISLANDS, country:SEYCHELLES, MAURITIUS, MALDIVES, COMOROS, SAO TOME AND PRINCIPE, EAST TIMOR, CAPE VERDE
     drives 8 lorry pace 0.75 paint E8E8E4,E8B020,2A7AC8
     # A small island tipper full of coconuts.
     vehicle
@@ -1049,7 +1049,7 @@ shape LORRY_ISLAND_COCONUT
     tyre 0.8 0.4 -1.65 0.4 0.32 10
 
 shape TOWNBUS_LOWFLOOR
-    home fleet:EUROPE, AUSTRALIA, NEW ZEALAND, CHILE, URUGUAY, ISRAEL, BELARUS, ESTONIA, LATVIA, LITHUANIA, ROMANIA, AZERBAIJAN, GEORGIA, KAZAKHSTAN
+    home fleet:EUROPE, country:AUSTRALIA, NEW ZEALAND, CHILE, URUGUAY, ISRAEL, BELARUS, ESTONIA, LATVIA, LITHUANIA, ROMANIA, AZERBAIJAN, GEORGIA, KAZAKHSTAN
     drives 5 city truck pace 0.75 paint C82A2A,2A5AA8,2A8A5A
     # A low-floor town bus in its town's colours.
     vehicle

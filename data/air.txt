@@ -2,7 +2,7 @@
 #
 #   air | WHERE | KEY=VALUE ...
 #
-# WHERE as in data/life.txt: fleet:NAME, country:NAME, region:COUNTRY/REGION, place:NAME, all, -country:NAME. A word
+# WHERE: the places, as data/README.txt says. A word
 # dry, humid, mild or cool keeps a line to places of that climate, above=N to places higher than N metres. Lines apply
 # from the general to the particular (all, climate, fleet, country, region, place, high ground), each setting only what
 # it names. A line with months=MM-MM (it may go round the year's end) holds only then, and only with the seasons on.
@@ -49,7 +49,7 @@ air | country:GREECE, country:ITALY, country:SPAIN, country:PORTUGAL, country:CR
 # Japan and Korea: soft, pale blue; Australia: hard light, red bounce
 air | country:JAPAN, country:SOUTH KOREA | dust=C4D4E8:0.16 haze=1.0 skyblue=-0.15 saturation=0.97 glow=0.3 shadowtint=747E94
 air | country:AUSTRALIA | haze=0.78 skyblue=0.4 contrast=1.1 bounce=9C7866
-air | place:RED CENTRE | dust=D89A74:0.2 sunwarm=0.25 shadowtint=827E84 bounce=A87662
+air | place:RED_CENTRE | dust=D89A74:0.2 sunwarm=0.25 shadowtint=827E84 bounce=A87662
 
 # Deserts, the Gulf, the Sahel
 air | country:MOROCCO, country:ALGERIA, country:LIBYA, country:EGYPT, country:MAURITANIA, country:SUDAN | dry dust=DDBB8A:0.3 shadowtint=827C88
@@ -70,5 +70,5 @@ air | all | above=3500 skyblue=1.0 contrast=1.15 sunwarm=-0.1
 air | place:LONDON | dust=C0C4C4:0.34 saturation=0.93
 air | place:PARIS | dust=D4D0CC:0.22 haze=1.08 sunwarm=0.1
 air | place:MUMBAI, place:DELHI, place:KOLKATA | dust=D4B490:0.4 haze=1.35 saturation=0.93 glow=0.6
-air | place:HONG KONG, place:CHONGQING, place:BANGKOK | dust=C0C8CC:0.28 haze=1.2 glow=0.45
-air | place:NEW YORK | dust=C4CCD8:0.14 haze=0.95 skyblue=0.15 contrast=1.04
+air | place:HONG_KONG, place:CHONGQING, place:BANGKOK | dust=C0C8CC:0.28 haze=1.2 glow=0.45
+air | place:NEW_YORK | dust=C4CCD8:0.14 haze=0.95 skyblue=0.15 contrast=1.04

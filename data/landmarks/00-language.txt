@@ -3,8 +3,8 @@
 # The variants are numbered after the compiled landmarks, in the order of the files.
 #
 # A shape may live somewhere: "home WHERE, WHERE | chance nearest farthest [smin smax] [| tags]" makes every place there
-# strew it, chance per 5 m segment and side, distances from the road's edge. WHERE is a country (as the places name
-# it), COUNTRY:REGION, fleet:NAME (the countries of a fleet in countries.txt) or place:ID. Tags: temperate, tropical,
+# strew it, chance per 5 m segment and side, distances from the road's edge. WHERE is written as data/README.txt says.
+# Tags: temperate, tropical,
 # arid, cold (the place's climate, any of them), coast or inland, town (street lamps or cobbles) or country, water (on
 # the sea, boats), pastel (colour A changes per object), stand (a roadside stand: the car crashes into it, and its chance
 # is its region's own density), spring, summer, autumn, winter (only in these seasons of the place), away (the shape

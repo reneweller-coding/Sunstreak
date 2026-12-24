@@ -45,21 +45,6 @@ bool wholeNumber( const std::string &word, float &value )
     return !word.empty() && end && *end == 0;
 }
 
-/**
- * @brief How particular a scope is for a place.
- * @param[in] scope  a country, COUNTRY:REGION, fleet:NAME or place:ID
- * @param[in] place  the place
- * @return 4 its place, 3 its region, 2 its country, 1 its fleet, 0 none of them
- */
-int scopeRank( const std::string &scope, const DrivePlace &place )
-{
-    if ( scope == "place:" + place.m_key ) return 4;
-    if ( !place.m_region.empty() && scope == place.m_country + ":" + place.m_region ) return 3;
-    if ( !place.m_country.empty() && scope == place.m_country ) return 2;
-    if ( !place.m_fleet.empty() && scope == "fleet:" + place.m_fleet ) return 1;
-    return 0;
-}
-
 }   // namespace
 
 bool parseDrives( const std::string &line, DrivesRule &rule )
@@ -71,9 +56,9 @@ bool parseDrives( const std::string &line, DrivesRule &rule )
     if ( in != std::string::npos )
     {
         head = line.substr( 0, in == 0 ? 0 : in - 1 );
-        for ( const std::string &where : splitLine( line.substr( in + 3 ), ',' ) )
-            if ( !where.empty() ) rule.m_in.push_back( where );
-        if ( rule.m_in.empty() ) return false;
+        const std::string list = line.substr( in + 3 );
+        if ( whereWords( list ).empty() || !parseWhere( list, rule.m_in, "shapes", line ) ) return false;
+        rule.m_hasIn = true;
     }
     const std::vector<std::string> w = splitLine( head, ' ' );
     if ( w.empty() || !wholeNumber( w[0], rule.m_share ) || !( rule.m_share > 0.0f && rule.m_share <= 100.0f ) )
@@ -113,6 +98,7 @@ bool parseDrives( const std::string &line, DrivesRule &rule )
 const std::vector<SignatureShape> &signatureShapes()
 {
     static DataCache<std::vector<SignatureShape>> cache;
+    whereReady();
     return cache.get(
         []
         {
@@ -135,9 +121,8 @@ const std::vector<SignatureShape> &signatureShapes()
                     s.m_rules.push_back( std::move( rule ) );
                 }
                 if ( s.m_rules.empty() ) continue;
-                for ( const std::string &home : shapes[i].m_homes )
-                    for ( const std::string &where : splitLine( home.substr( 0, home.find( '|' ) ), ',' ) )
-                        if ( !where.empty() ) s.m_homes.push_back( where );
+                for ( const std::string &home : shapes[i].m_homes )   // counted where the shapes are strewn
+                    parseWhere( home.substr( 0, home.find( '|' ) ), s.m_homes );
                 out.push_back( std::move( s ) );
             }
             return out;
@@ -161,20 +146,15 @@ std::vector<SignaturePick> picksAt( const DrivePlace &place, bool lorries )
     {
         const SignatureShape &s = all[i];
         if ( s.m_lorry != lorries ) continue;
-        if ( std::none_of( s.m_homes.begin(), s.m_homes.end(),
-                           [&]( const std::string &h ) { return scopeRank( h, place ) > 0; } ) )
-            continue;
+        if ( !whereFits( s.m_homes, place.m_is ) ) continue;
         int   best = -1;
         float share = 0.0f;
         for ( const DrivesRule &r : s.m_rules )
         {
             if ( r.m_where != DriveWhereE::ANYWHERE && ( r.m_where == DriveWhereE::CITY ) != place.m_town ) continue;
-            int rank = r.m_in.empty() ? 0 : -1;
-            for ( const std::string &scope : r.m_in )
-            {
-                const int k = scopeRank( scope, place );
-                if ( k > 0 ) rank = std::max( rank, k );
-            }
+            // Above a line without "in" (0) comes any that names the place; one that names others is out (-1).
+            const int fits = r.m_hasIn ? whereRank( r.m_in, place.m_is ) : 0;
+            const int rank = !r.m_hasIn ? 0 : fits > 0 ? fits : -1;
             if ( rank > best )
             {
                 best = rank;

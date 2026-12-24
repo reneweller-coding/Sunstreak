@@ -8,6 +8,7 @@
 #include "Climate.h"
 #include "Data.h"
 #include "Rng.h"
+#include "Where.h"
 
 #ifdef _WIN32
 extern "C" __declspec( dllimport ) int __stdcall GetUserDefaultLocaleName( wchar_t *name, int size );
@@ -16,6 +17,7 @@ extern "C" __declspec( dllimport ) int __stdcall GetUserDefaultLocaleName( wchar
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <functional>
 #include <map>
 #include <string>
 
@@ -30,18 +32,55 @@ int g_roadErrors = 0;   ///< lines of data/roads.txt that were wrong
 /** @brief The customs by country. */
 using CustomsMapT = std::map<std::string, RoadCustoms>;
 
+/** @brief One line of data/roads.txt: what it sets, and where. */
+struct CustomsLine
+{
+    Where                                m_where;   ///< where it counts
+    std::function<void( RoadCustoms & )> m_set;     ///< what it sets there
+};
+
+/** @brief data/roads.txt, read. */
+struct CustomsData
+{
+    std::vector<CustomsLine> m_lines;                ///< its lines, in the file's order
+    CustomsMapT              m_countries;            ///< what they make of each country
+    bool                     m_ofPlaces = false;     ///< some line names a region or a place
+};
+
 /**
- * @brief The customs of every country the file names, read again after a reload.
+ * @brief Sets the customs of a place: of the lines that set the same thing, the most particular counts, the later of
+ *        equals; the styles add up.
+ * @param[in]     data   the lines
+ * @param[in]     place  the place
+ * @param[in,out] out    its customs
+ * @return false if no line is for it
+ */
+bool setCustoms( const CustomsData &data, const PlaceIs &place, RoadCustoms &out )
+{
+    bool any = false;
+    for ( int rank = 1; rank <= 5; ++rank )
+        for ( const CustomsLine &line : data.m_lines )
+            if ( whereRank( line.m_where, place ) == rank )
+            {
+                line.m_set( out );
+                any = true;
+            }
+    return any;
+}
+
+/**
+ * @brief The lines and what they make of the countries, read again after a reload.
  * @return them
  */
-const CustomsMapT &customs()
+const CustomsData &customs()
 {
-    static DataCache<CustomsMapT> cache;
+    static DataCache<CustomsData> cache;
+    whereReady();   // a line may name a region or a place, which the table of places knows
     return cache.get(
         []
         {
             g_roadErrors = 0;
-            CustomsMapT out;
+            CustomsData out;
             for ( const std::string &line : dataLines( dataText( "roads.txt" ) ) )
             {
                 const std::vector<std::string> parts = splitLine( line, '|' );
@@ -101,13 +140,13 @@ const CustomsMapT &customs()
                     return Color{ static_cast<unsigned char>( v >> 16 ), static_cast<unsigned char>( v >> 8 ),
                                   static_cast<unsigned char>( v ), 255 };
                 };
-                for ( const std::string &country : splitLine( parts[1], ',' ) )
+                CustomsLine set;
+                if ( !parseWhere( parts[1], set.m_where, "roads.txt", line ) ) ++g_roadErrors;
+                const WhereList &in = set.m_where.m_in, &not_ = set.m_where.m_out;
+                out.m_ofPlaces = out.m_ofPlaces || !in.m_regions.empty() || !in.m_places.empty() ||
+                                 !not_.m_regions.empty() || !not_.m_places.empty();
+                set.m_set = [=]( RoadCustoms &c )
                 {
-                    if ( country.empty() ) continue;
-                    if ( !countryInfo( country.c_str() ).m_name ||
-                         std::string( countryInfo( country.c_str() ).m_name ) != country )
-                        ++g_roadErrors;
-                    RoadCustoms &c = out[country];
                     if ( key == "mph" ) c.m_mph = true;
                     if ( key == "board" ) c.m_board = true;
                     if ( key == "tolls" ) c.m_tolls = true;
@@ -135,7 +174,14 @@ const CustomsMapT &customs()
                         c.m_kerbA = colour( head[1] );
                         c.m_kerbB = colour( head[2] );
                     }
-                }
+                };
+                out.m_lines.push_back( std::move( set ) );
+            }
+            for ( int i = 0; i < countryTableSize(); ++i )
+            {
+                const char *country = countryAt( i ).m_name;
+                RoadCustoms c;
+                if ( setCustoms( out, countryPlace( country ), c ) ) out.m_countries.emplace( country, c );
             }
             return out;
         } );
@@ -245,9 +291,18 @@ const RoadCustoms &roadCustoms( const char *country )
 {
     static const RoadCustoms plain;
     if ( !country ) return plain;
-    const CustomsMapT &all = customs();
+    const CustomsMapT &all = customs().m_countries;
     const auto         it = all.find( country );
     return it != all.end() ? it->second : plain;
+}
+
+RoadCustoms roadCustoms( const BiomeDef &place )
+{
+    const CustomsData &data = customs();
+    if ( !place.m_country || !data.m_ofPlaces ) return roadCustoms( place.m_country );
+    RoadCustoms c;
+    setCustoms( data, place.m_is, c );
+    return c;
 }
 
 int roadErrors()
@@ -265,7 +320,7 @@ int speedLimit( const Segment &seg, bool mph )
 bool stageCamera( const Track &track, int stage, double &s, int &limit, bool &mph )
 {
     const BiomeDef    &place = biomeDef( track.stageBiome( stage ) );
-    const RoadCustoms &c = roadCustoms( place.m_country );
+    const RoadCustoms &c = roadCustoms( place );
     if ( !c.m_cameras || place.m_underwater || hash64( track.seed() * 977 + static_cast<uint64_t>( stage ) ) % 3 == 0 )
         return false;
     // The first clear spot from CameraAt on, the limit sign clear before it.
@@ -283,7 +338,7 @@ bool stageCamera( const Track &track, int stage, double &s, int &limit, bool &mp
 bool stageToll( const Track &track, int stage, double &s )
 {
     const BiomeDef    &place = biomeDef( track.stageBiome( stage ) );
-    const RoadCustoms &c = roadCustoms( place.m_country );
+    const RoadCustoms &c = roadCustoms( place );
     if ( !c.m_tolls || place.m_underwater || hash64( track.seed() * 991 + static_cast<uint64_t>( stage ) ) % 3 == 0 )
         return false;
     // The first clear spot from TollAt on.
@@ -685,7 +740,7 @@ void applyRoadCustoms( std::vector<BiomeDef> &table )
             d.m_gravel = std::max( 0.0f, d.m_gravel );
             continue;
         }
-        const RoadCustoms &c = roadCustoms( d.m_country );
+        const RoadCustoms &c = roadCustoms( d );
         const bool         town = d.m_lampSpacing > 0.0f || d.m_cobbles;
         Surface           &sf = d.m_surface;
         d.m_laneWidth = c.m_width;

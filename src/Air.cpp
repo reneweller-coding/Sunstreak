@@ -263,7 +263,7 @@ const std::vector<AirLine> &airLines()
                 // air | WHERE | KEY=VALUE ...
                 const std::vector<std::string> f = splitLine( text, '|' );
                 AirLine                        line;
-                bool                           ok = f.size() == 3 && f[0] == "air" && lifeParseWhere( f[1], line.m_where );
+                bool                           ok = f.size() == 3 && f[0] == "air" && lifeParseWhere( f[1], line.m_where, "air.txt", text );
                 if ( ok )
                     for ( const std::string &word : splitLine( f[2], ' ' ) ) ok = readWord( word, line ) && ok;
                 if ( !ok || !line.m_set )
@@ -288,10 +288,7 @@ AirLook airOf( BiomeE place, float phase )
     const BiomeDef &def = biomeDef( place );
     if ( !def.m_country ) return air;
     LifeContext ctx;
-    ctx.m_country = def.m_country;
-    ctx.m_region = def.m_region;
-    ctx.m_place = def.m_name;
-    ctx.m_fleet = countryInfo( def.m_country ).m_fleet;
+    lifeHere( ctx, def );
     ctx.m_climate = def.m_climate;
     ctx.m_altitude = def.m_altitude;
     // Ranks: all 1, a climate 2, a fleet 3, a country 4, a region 5, a place 6, high ground 7.

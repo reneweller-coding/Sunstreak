@@ -42,17 +42,11 @@ const std::vector<TrainLine> &trainLines()
                 }
                 TrainLine t;
                 t.m_name = f[0];
-                for ( const std::string &c : splitLine( f[1], ',' ) )
-                {
-                    if ( c.empty() ) continue;
-                    if ( !countryInfo( c.c_str() ).m_name || std::string( countryInfo( c.c_str() ).m_name ) != c )
-                        ++g_trainErrors;
-                    t.m_countries.push_back( c );
-                }
+                if ( !parseWhere( f[1], t.m_where, "trains.txt", line ) ) ++g_trainErrors;
                 t.m_speed = static_cast<float>( std::atof( f[2].c_str() ) ) / 3.6f;
                 t.m_towns = f.size() == 5;
                 t.m_coaches = std::clamp( std::atoi( f[3].c_str() ), 1, 16 );
-                if ( t.m_speed <= 0.0f || t.m_countries.empty() ) ++g_trainErrors;
+                if ( t.m_speed <= 0.0f || whereWords( f[1] ).empty() ) ++g_trainErrors;
                 out.push_back( std::move( t ) );
             }
             return out;
@@ -61,8 +55,7 @@ const std::vector<TrainLine> &trainLines()
 
 bool trainRunsIn( const TrainLine &line, const BiomeDef &place )
 {
-    return place.m_country &&
-           std::find( line.m_countries.begin(), line.m_countries.end(), place.m_country ) != line.m_countries.end();
+    return place.m_country && whereFits( line.m_where, place.m_is );
 }
 
 int trainErrors()

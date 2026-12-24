@@ -294,10 +294,7 @@ LifeContext contextOf( const BiomeDef &d )
 {
     const CountryInfo &country = countryInfo( d.m_country );
     LifeContext        ctx;
-    ctx.m_country = d.m_country;
-    ctx.m_region = d.m_region;
-    ctx.m_place = d.m_name;
-    ctx.m_fleet = country.m_fleet;
+    lifeHere( ctx, d );
     ctx.m_left = country.m_left;
     ctx.m_fresh = d.m_fresh;
     ctx.m_climate = d.m_climate;

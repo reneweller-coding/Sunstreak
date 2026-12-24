@@ -69,7 +69,7 @@ shape FALAFEL_STAND
 person -0.8 0 0 0 hold man top shirt E8E0D0 bottom trousers 3A3A3A apron 2A6A3A hand -0.1 1.1 -0.4
 
 shape TODDY_SHOP
-    home INDIA:KERALA, SRI LANKA | 0.004 4 22 | country
+    home region:INDIA/KERALA, country:SRI LANKA | 0.004 4 22 | country
     # A toddy shop among coconut palms: a low whitewashed hut with a red-painted sign, a tapper's ladder up a palm and clay pots tied under its crown.
     box 0 1.2 0 2 1.2 3 F2F2EE
     gable 0 2.4 0 2 3 1.2 0.3 B8603A F2F2EE
@@ -93,7 +93,7 @@ shape NEPAL_PATI
 person 0.6 0.6 0.3 0 squat man top tunic E8E0D0 bottom trousers 8A8A80 hat cap 8A2A3A
 
 shape MOMO_STALL
-    home NEPAL, BHUTAN, INDIA:SIKKIM, INDIA:LADAKH, INDIA:HIMACHAL PRADESH, CHINA:TIBET | 0.004 0.5 6 | town
+    home NEPAL, BHUTAN, region:INDIA/SIKKIM, region:INDIA/LADAKH, region:INDIA/HIMACHAL PRADESH, region:CHINA/TIBET | 0.004 0.5 6 | town
     # A momo stall: a tower of aluminium steamers puffing on a kerosene stove, plates of dumplings with red chutney on a wooden counter.
     box 0 0.45 0 0.4 0.45 0.7 8A6A48
     repeat 4 0 0.2 0
@@ -121,7 +121,7 @@ person 1.0 0 -0.6 180 stand woman full sari E83A6A
     wheel 0.55 0.3 -0.7 0.3 2A2A2A
 
 shape DURGA_PANDAL
-    home INDIA:WEST BENGAL, INDIA:ASSAM, INDIA:ODISHA, INDIA:TRIPURA, BANGLADESH | 0.002 6 30 | town
+    home region:INDIA/WEST BENGAL, region:INDIA/ASSAM, region:INDIA/ODISHA, region:INDIA/TRIPURA, country:BANGLADESH | 0.002 6 30 | town
     # A festival pandal: a temporary temple of cloth and bamboo with a towering painted gate, strings of lights and a crowd queueing to see the goddess.
     box 0 3 0 2.5 3 4 E8C02A
     tbox 0 6 0 2.5 4 0 9 0 0.5 0.6 C83A2A
@@ -149,7 +149,7 @@ shape GIANT_HANUMAN
     cyl 0 10.0 0 0.6 0.4 0.9 8 E8C02A
 
 shape GIANT_SHIVA
-    home MAURITIUS, NEPAL, INDIA:KARNATAKA, INDIA:UTTARAKHAND, INDIA:GUJARAT | 0.001 10 70 | country
+    home MAURITIUS, NEPAL, region:INDIA/KARNATAKA, region:INDIA/UTTARAKHAND, region:INDIA/GUJARAT | 0.001 10 70 | country
     # A colossal statue of Shiva: a pale blue figure standing with his trident beside him, a snake round his neck, gazing over the land.
     box 0 1.5 0 3 1.5 3 E8E0D0
     tbox 0 3 0 1.4 1.0 0 9 0 1.1 0.8 6A8AC0
@@ -176,7 +176,7 @@ repeat 3 0 0 1.4
 blob 1.8 1.82 -1.4 0.16 0.14 0.16 C8A040 shiny
 
 shape STONE_CARVING_YARD
-    home INDIA:TAMIL NADU, INDIA:KARNATAKA, INDIA:RAJASTHAN, VIETNAM, INDONESIA:CENTRAL JAVA | 0.003 2 15 | country
+    home region:INDIA/TAMIL NADU, region:INDIA/KARNATAKA, region:INDIA/RAJASTHAN, country:VIETNAM, region:INDONESIA/CENTRAL JAVA | 0.003 2 15 | country
     # A stone carvers' yard by the road: gods, elephants and lions half freed from granite blocks, standing in rows for sale, chisels ringing.
     repeat 4 0 0 1.8
     box -1 0.5 -2.7 0.5 0.5 0.5 9A9690
@@ -189,7 +189,7 @@ shape STONE_CARVING_YARD
     box -3 1.0 0 1.5 1.0 1.5 B8B4A8
 
 shape COIR_SPINNERS
-    home INDIA:KERALA, SRI LANKA | 0.004 1 12 | country
+    home region:INDIA/KERALA, country:SRI LANKA | 0.004 1 12 | country
     # Coir rope makers along a backwater path: women walking backwards from a spinning wheel as the coconut fibre twists into long ropes.
     box 0 0.6 -6 0.3 0.6 0.3 8A6A48
     part turn 0.31 0.9 -6 1 0 0 30
@@ -205,7 +205,7 @@ person 0.4 0 -1 180 hold woman full dress E8A02A skin 4A3020
     blob -1.5 0.3 0 0.6 0.3 2 A8784A 0.4
 
 shape SHIPBREAKING_BEACH
-    home BANGLADESH, INDIA:GUJARAT, PAKISTAN | 0.002 30 150 | coast shore
+    home BANGLADESH, region:INDIA/GUJARAT, country:PAKISTAN | 0.002 30 150 | coast shore
     # A ship-breaking beach: the rusting hull of a huge freighter driven up onto the mud, its bow cut open, plates of steel lying in the shallows.
     box -6 6 0 6 6 30 8A4A2A
     box -6 13 -24 5 1.5 5 C8C0B0
@@ -230,7 +230,7 @@ person 0.4 0 -0.8 0 cross man top tshirt F2F2EE bottom wrap F2F2EE skin 4A3020
     tube -1.2 0.6 -1.2 -1.2 0.6 1.2 0.025 3 B8703A
 
 shape PEPPER_VINES
-    home INDIA:KERALA, INDIA:KARNATAKA, SRI LANKA, VIETNAM, MALAYSIA:SABAH, INDONESIA | 0.004 3 25 | country
+    home region:INDIA/KERALA, region:INDIA/KARNATAKA, country:SRI LANKA, VIETNAM, region:MALAYSIA/SABAH, country:INDONESIA | 0.004 3 25 | country
     # Black pepper vines climbing the trunks of shade trees in a spice garden, red berries hanging in strings, a ladder against one.
     repeat 4 0 0 4
     tube -2 0 -6 -2 6 -6 0.2 5 6A5A40
@@ -242,7 +242,7 @@ shape PEPPER_VINES
     tube -1.6 0 -2.3 -1.9 3.5 -2.5 0.04 3 C8B070
 
 shape KITE_FLYERS
-    home AFGHANISTAN, PAKISTAN, INDIA:GUJARAT, INDIA:RAJASTHAN, GUATEMALA, CHINA:SHANDONG | 0.003 1 15 | country
+    home AFGHANISTAN, PAKISTAN, region:INDIA/GUJARAT, region:INDIA/RAJASTHAN, country:GUATEMALA, region:CHINA/SHANDONG | 0.003 1 15 | country
     # Kite flyers on a rooftop and a field: boys with reels of string, a sky full of small paper kites in bright colours.
 repeat 3 0 0 2
 person 0 0 -2 -90 hold child man top tshirt E8E0D0 bottom shorts 3A4A6A skin 9A6840 scale 1.2 hand -0.03 1.2 -2.02
@@ -254,7 +254,7 @@ person 0 0 -2 -90 hold child man top tshirt E8E0D0 bottom shorts 3A4A6A skin 9A6
     quad 2 10.6 6 2 10 6.5 2 9.4 6 2 10 5.5 F2E81E
 
 shape SNOW_LEOPARD
-    home INDIA:LADAKH, INDIA:HIMACHAL PRADESH, NEPAL, BHUTAN, PAKISTAN, KYRGYZSTAN, TAJIKISTAN, MONGOLIA, CHINA:TIBET, CHINA:QINGHAI, AFGHANISTAN | 0.001 6 40 | cold free
+    home region:INDIA/LADAKH, region:INDIA/HIMACHAL PRADESH, country:NEPAL, BHUTAN, PAKISTAN, KYRGYZSTAN, TAJIKISTAN, MONGOLIA, region:CHINA/TIBET, region:CHINA/QINGHAI, country:AFGHANISTAN | 0.001 6 40 | cold free
     # A snow leopard on a rocky ledge: a pale grey cat with dark rosettes, its long thick tail curled round, watching the valley.
     blob 0 1.2 0 2 1.2 1.6 8A8680 0.5
     animal snowleopard 0 2.4 0 90 lie scale 1.3
@@ -286,7 +286,7 @@ cyl -0.7 0 -2.4 0.16 0.16 0.45 8 6A5A48
     blob -2 6 0 2.8 1.8 2.8 5A8A3A 0.4
 
 shape SERGE_POSTS
-    home RUSSIA:SIBERIA, MONGOLIA | 0.003 3 25 | country
+    home region:RUSSIA/SIBERIA, country:MONGOLIA | 0.003 3 25 | country
     # Hitching posts of the shamans by a sacred tree: a row of carved wooden posts wound with blue, white and yellow ribbons fluttering in the wind.
     repeat 7 0 0 1.2
     tube 0 0 -3.6 0 2.6 -3.6 0.1 6 8A7A60
@@ -329,7 +329,7 @@ shape GAUR
     animal gaur 0 0 0 90 stand scale 1.18 coat 2A2420
 
 shape KIANG
-    home CHINA:TIBET, CHINA:QINGHAI, INDIA:LADAKH, NEPAL | 0.003 6 50 | cold
+    home region:CHINA/TIBET, region:CHINA/QINGHAI, region:INDIA/LADAKH, country:NEPAL | 0.003 6 50 | cold
     # Kiang, the wild asses of the high plateau: chestnut backs, white bellies and legs, a dark stripe down the spine, trotting in a line.
     repeat 5 1.2 0 2.2
     blob -3 1.0 -5 0.28 0.35 0.7 A86A3A

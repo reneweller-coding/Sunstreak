@@ -34,7 +34,7 @@ shape THATCHED_COTTAGE
     box 0 6.4 3.5 0.35 0.9 0.35 B8603A
 
 shape COTSWOLD_COTTAGE
-    home ENGLAND:SOUTH WEST, ENGLAND:WEST MIDLANDS | 0.005 8 60 | country
+    home region:ENGLAND/SOUTH WEST, region:ENGLAND/WEST MIDLANDS | 0.005 8 60 | country
     # A Cotswold cottage of honey limestone, a stone-tiled roof with dormers, mullioned windows.
     box 0 2.4 0 3.5 2.4 5 D8B880
     windows 3.52 0.2 -4.5 0 1 9 4 0.3 2.6
@@ -46,7 +46,7 @@ shape COTSWOLD_COTTAGE
     box 0 8.6 4.5 0.4 0.8 0.4 D8B880
 
 shape OAST_HOUSE
-    home ENGLAND, AUSTRALIA:TASMANIA | 0.002 10 70 | country
+    home ENGLAND, region:AUSTRALIA/TASMANIA | 0.002 10 70 | country
     # An oast house: a round brick kiln with a white wooden cowl, a barn of white boards beside it.
     cyl 0 0 0 2.5 2.5 5 12 A8503A
     spire 0 5 0 2.6 3.5 12 7A3A2A
@@ -101,7 +101,7 @@ shape PARISH_CHURCH_TOWER
     blob 2.82 14 -10.5 0.02 0.5 0.5 1E2A4A
 
 shape DALES_FIELD_BARN
-    home ENGLAND:YORKSHIRE, ENGLAND:NORTH WEST, ENGLAND:NORTH EAST, ENGLAND:EAST MIDLANDS | 0.006 15 110 | country
+    home region:ENGLAND/YORKSHIRE, region:ENGLAND/NORTH WEST, region:ENGLAND/NORTH EAST, region:ENGLAND/EAST MIDLANDS | 0.006 15 110 | country
     # A field barn of the Dales: grey stone, a stone-slab roof, alone in a meadow between dry-stone walls.
     box 0 2 0 3 2 4.5 9A968A
     gable 0 4 0 3 4.5 1.8 0.2 6A6660 9A968A
@@ -111,7 +111,7 @@ shape DALES_FIELD_BARN
     box 9 0.6 0 0.3 0.6 8 9A968A
 
 shape NARROWBOAT_ON_CANAL
-    home ENGLAND:WEST MIDLANDS, ENGLAND:NORTH WEST, ENGLAND:EAST MIDLANDS | 0.003 10 60 | country
+    home region:ENGLAND/WEST MIDLANDS, region:ENGLAND/NORTH WEST, region:ENGLAND/EAST MIDLANDS | 0.003 10 60 | country
     # A narrowboat moored on a canal: long and painted green and red, roses and castles on its cabin side.
     box 0 0.02 0 3 0.02 14 3A5A5A water
     box 1 0.35 0 1.05 0.4 10.5 1E1E1E
@@ -125,7 +125,7 @@ shape NARROWBOAT_ON_CANAL
     box -1.5 0.1 0 1.2 0.1 14 8A8478
 
 shape CORNISH_ENGINE_HOUSE
-    home ENGLAND:SOUTH WEST | 0.003 15 110 | country
+    home region:ENGLAND/SOUTH WEST | 0.003 15 110 | country
     # A Cornish tin mine engine house: a tall roofless granite house, its slim chimney beside it, on the cliffs.
     box 0 5 0 3 5 4 8A8478
     box 3.02 6 0 0.03 1.4 0.8 1E1E1E
@@ -135,7 +135,7 @@ shape CORNISH_ENGINE_HOUSE
     cyl 0 10 -5.5 0.75 0.7 4 10 A8603A
 
 shape BEACH_HUTS
-    home ENGLAND, WALES, FRANCE:NORMANDY | 0.004 6 40 | coast
+    home ENGLAND, WALES, region:FRANCE/NORMANDY | 0.004 6 40 | coast
     # A row of beach huts, each a different colour, white doors and little gables.
     box 0 1.2 -4 1 1.2 0.9 2A8AC8
     gable 0 2.4 -4 1 0.9 0.5 0.1 F2F2F2 2A8AC8
@@ -161,7 +161,7 @@ shape FISH_AND_CHIPS_SHOP
     box 1.0 0.45 2 0.25 0.04 0.9 2A5AA8
 
 shape BROADS_WINDPUMP
-    home ENGLAND:EAST OF ENGLAND | 0.004 15 110 | country
+    home region:ENGLAND/EAST OF ENGLAND | 0.004 15 110 | country
     # A drainage mill of the Broads: a black brick tower, a white boat-shaped cap, white sails and a fantail.
     cyl 0 0 0 2.8 1.9 12 12 1E1E1E
     tube -2 13 0 2 13 0 1.6 10 F2F2F2
@@ -272,7 +272,7 @@ shape IRISH_ROUND_TOWER
     box 1.82 22 0 0.08 0.5 0.3 1E1E1E
 
 shape RORBU_CABIN
-    home NORWAY:NORDLAND, NORWAY:FINNMARK, NORWAY | 0.006 6 60 | shore
+    home region:NORWAY/NORDLAND, region:NORWAY/FINNMARK, country:NORWAY | 0.006 6 60 | shore
     # A rorbu: a red fisherman's cabin on stilts at the water's edge, white window frames, a turf roof.
     mirror
     mirrorx
@@ -285,7 +285,7 @@ shape RORBU_CABIN
     box 3.4 1.0 0 0.8 0.05 3 6A5A48
 
 shape STOCKFISH_RACKS
-    home NORWAY:NORDLAND, NORWAY:FINNMARK, ICELAND | 0.006 6 60 | country
+    home region:NORWAY/NORDLAND, region:NORWAY/FINNMARK, country:ICELAND | 0.006 6 60 | country
     # Racks of stockfish drying in the wind: tall wooden A-frames hung thick with cod.
     repeat 4 0 0 3
     mirrorx
@@ -313,7 +313,7 @@ shape STAVE_CHURCH
     tube 0 9.6 2.3 0 10.4 3.0 0.1 4 2A1E14
 
 shape TURF_ROOF_CABIN
-    home NORWAY, SWEDEN:NORRBOTTEN | 0.006 8 70 | country
+    home NORWAY, region:SWEDEN/NORRBOTTEN | 0.006 8 70 | country
     # A log cabin under a roof of living turf, birch bark under the sod, a stone foot.
     box 0 0.25 0 3.1 0.25 4.1 8A8478
     box 0 1.6 0 3 1.1 4 6A4A30
@@ -408,7 +408,7 @@ shape LAKESIDE_SAUNA
     tube 2.2 -0.3 0.6 2.2 0.4 0.6 0.06 3 6A5A48
 
 shape SAMI_KOTA
-    home FINLAND, SWEDEN:NORRBOTTEN, NORWAY:FINNMARK, RUSSIA:NORTHWEST RUSSIA | 0.004 8 60 | country free
+    home FINLAND, region:SWEDEN/NORRBOTTEN, region:NORWAY/FINNMARK, region:RUSSIA/NORTHWEST RUSSIA | 0.004 8 60 | country free
     # A Sami kota: a cone of poles under grey cloth, smoke escaping at the top, reindeer skins hung by the door.
     spire 0 0 0 2.2 4 10 8A8070
     ring 8 0.1
@@ -471,7 +471,7 @@ shape ICELANDIC_HORSE
     box 0 1.55 0.75 0.06 0.3 0.3 E8D8B0
 
 shape STONE_CAIRN
-    home ICELAND, NORWAY:FINNMARK, NORWAY:SVALBARD, SCOTLAND | 0.004 6 60 | country free
+    home ICELAND, region:NORWAY/FINNMARK, region:NORWAY/SVALBARD, country:SCOTLAND | 0.004 6 60 | country free
     # A cairn: a pile of grey stones raised by travellers to mark the way.
     blob 0 0.4 0 0.8 0.45 0.8 8A8680 0.5
     blob 0 1.0 0 0.6 0.35 0.6 7A7670 0.5
@@ -488,7 +488,7 @@ shape GEOTHERMAL_GREENHOUSE
     blob -4 4.5 -3 0.8 1.5 0.8 E8E8E8 0.3
 
 shape POLAR_BEAR_SIGN
-    home NORWAY:SVALBARD | 0.01 3 20 | country
+    home region:NORWAY/SVALBARD | 0.01 3 20 | country
     # The warning sign of Svalbard: a white bear in a red triangle, valid for all of the islands.
     tube 0 0 0 0 2.2 0 0.06 4 9A9A9A
     tri 0.05 2.0 -0.9 0.05 2.0 0.9 0.05 3.6 0 C8201E
@@ -496,7 +496,7 @@ shape POLAR_BEAR_SIGN
     blob 0.09 2.55 0 0.01 0.18 0.32 2A2A2A
 
 shape COAL_CABLEWAY_TRESTLE
-    home NORWAY:SVALBARD | 0.006 15 90 | country
+    home region:NORWAY/SVALBARD | 0.006 15 90 | country
     # A trestle of the old coal cableway: a wooden tower on the tundra, its wheels and cables still in place.
     mirror
     mirrorx

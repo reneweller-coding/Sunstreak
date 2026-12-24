@@ -191,7 +191,7 @@ bool readWord( const std::string &word, FrontLook &look )
 bool readLine( const std::string &line, FrontLine &out )
 {
     const std::vector<std::string> f = splitLine( line, '|' );
-    if ( f.size() < 2 || f.size() > 3 || !lifeParseWhere( f[0], out.m_where ) ) return false;
+    if ( f.size() < 2 || f.size() > 3 || !lifeParseWhere( f[0], out.m_where, "waterfronts.txt", line ) ) return false;
     const auto kind = std::find_if( std::begin( FrontNames ), std::end( FrontNames ),
                                     [&]( const char *n ) { return f[1] == n; } );
     if ( kind == std::end( FrontNames ) ) return false;
@@ -227,10 +227,7 @@ const Fronts &fronts()
                 const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
                 if ( !place.m_country ) continue;
                 LifeContext ctx;
-                ctx.m_country = place.m_country;
-                ctx.m_region = place.m_region;
-                ctx.m_place = place.m_name;
-                ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
+                lifeHere( ctx, place );
                 ctx.m_climate = place.m_climate;
                 ctx.m_altitude = place.m_altitude;
                 int best = 0;

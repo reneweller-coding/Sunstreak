@@ -250,7 +250,7 @@ const Walls &walls()
                 const std::vector<std::string> f = splitLine( text, '|' );
                 if ( f.empty() ) continue;
                 WallLine line;
-                if ( f.size() != 3 || f[0] != "wall" || !lifeParseWhere( f[1], line.m_where ) || !readKinds( f[2], line ) )
+                if ( f.size() != 3 || f[0] != "wall" || !lifeParseWhere( f[1], line.m_where, "walls.txt", text ) || !readKinds( f[2], line ) )
                 {
                     ++out.m_errors;
                     continue;
@@ -262,10 +262,7 @@ const Walls &walls()
                 const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
                 if ( !place.m_country ) continue;
                 LifeContext ctx;
-                ctx.m_country = place.m_country;
-                ctx.m_region = place.m_region;
-                ctx.m_place = place.m_name;
-                ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
+                lifeHere( ctx, place );
                 ctx.m_climate = place.m_climate;
                 ctx.m_altitude = place.m_altitude;
                 int best = 0;

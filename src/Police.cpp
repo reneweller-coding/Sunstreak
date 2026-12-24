@@ -122,7 +122,7 @@ void Police::update( float dt, const Track &track, double s, float x, float spee
         if ( enabled && before < m_trapS && s >= m_trapS )
         {
             const BiomeDef &place = biomeDef( track.stageBiome( m_trapStage ) );
-            const bool      mph = roadCustoms( place.m_country ).m_mph;
+            const bool      mph = roadCustoms( place ).m_mph;
             const int       limit = speedLimit( track.segment( static_cast<long>( m_trapS / SegmentLength ) ), mph );
             const float     allowed = static_cast<float>( limit ) * ( mph ? 0.44704f : 1.0f / 3.6f ) * 1.1f;
             if ( speed > allowed )

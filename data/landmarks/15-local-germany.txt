@@ -1,7 +1,7 @@
 # Local things of Germany, strewn by the places through their "home" lines (see 00-language.txt).
 
 shape HIGH_SEAT
-    home GERMANY, AUSTRIA, POLAND, CZECHIA, SLOVAKIA, HUNGARY, SLOVENIA, USA:PENNSYLVANIA, USA:MICHIGAN, USA:WISCONSIN, USA:MINNESOTA, USA:TEXAS | 0.004 14 90 | country
+    home GERMANY, AUSTRIA, POLAND, CZECHIA, SLOVAKIA, HUNGARY, SLOVENIA, region:USA/PENNSYLVANIA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/MINNESOTA, region:USA/TEXAS | 0.004 14 90 | country
     # A hunter's high seat at a field's edge: four leaning legs, a ladder, a little cabin up top.
     mirror
     mirrorx
@@ -31,7 +31,7 @@ shape ADVERTISING_COLUMN
     spire 0 3.62 0 0.12 0.35 6 2E4A3A
 
 shape MAYPOLE
-    home GERMANY:BAVARIA, GERMANY:BADEN-WURTTEMBERG, AUSTRIA | 0.002 6 40 | free
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, country:AUSTRIA | 0.002 6 40 | free
     # A Bavarian maypole: a white trunk ringed blue, guild boards on its arms, a wreath and a little tree on top.
     cyl 0 0 0 0.19 0.17 24 8 F2F2F2
     repeat 11 0 2 0
@@ -48,7 +48,7 @@ shape MAYPOLE
     spire 0 23.6 0 0.7 2.4 6 2E5A2A
 
 shape ROOFED_CRUCIFIX
-    home GERMANY:BAVARIA, GERMANY:BADEN-WURTTEMBERG, AUSTRIA, SWITZERLAND, LIECHTENSTEIN, ITALY:TRENTINO, SLOVENIA, POLAND:LESSER POLAND | 0.003 4 30 | country
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, country:AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:ITALY/TRENTINO, country:SLOVENIA, region:POLAND/LESSER POLAND | 0.003 4 30 | country
     # A wayside crucifix of the south: a wooden cross with a little roof over the figure, a bench and flowers.
     box 0 0.25 0 0.4 0.25 0.4 8A8478
     tube 0 0.5 0 0 4.2 0 0.09 4 6A4A2A
@@ -62,7 +62,7 @@ shape ROOFED_CRUCIFIX
     blob 0.45 0.25 0.3 0.2 0.18 0.2 D8302A 0.4
 
 shape PILLAR_SHRINE
-    home GERMANY:BAVARIA, GERMANY:BADEN-WURTTEMBERG, GERMANY:RHINELAND-PALATINATE, AUSTRIA, CZECHIA | 0.002 4 30 | country
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/RHINELAND-PALATINATE, country:AUSTRIA, CZECHIA | 0.002 4 30 | country
     # A Bildstock: a sandstone pillar, a niche with a painted saint, a small stone roof.
     box 0 0.15 0 0.45 0.15 0.45 B89A78
     box 0 1.2 0 0.18 1.0 0.18 C8A888
@@ -74,7 +74,7 @@ shape PILLAR_SHRINE
     tube 0 3.52 -0.08 0 3.52 0.08 0.02 3 2A2A2A
 
 shape BEACH_CHAIR
-    home GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:LOWER SAXONY | 0.005 6 40 | coast
+    home region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/LOWER SAXONY | 0.005 6 40 | coast
     # A Strandkorb: a hooded wicker beach chair lined with striped cloth.
     box 0 0.3 0 0.5 0.3 0.62 D8C49A
     box -0.4 1.05 0 0.1 0.75 0.62 D8C49A
@@ -87,7 +87,7 @@ shape BEACH_CHAIR
     box 0.05 0.62 0 0.45 0.03 0.56 2A6AC0
 
 shape THATCHED_HALL_HOUSE
-    home GERMANY:LOWER SAXONY, GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:BREMEN, GERMANY:HAMBURG | 0.004 12 90 | country
+    home region:GERMANY/LOWER SAXONY, region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/BREMEN, region:GERMANY/HAMBURG | 0.004 12 90 | country
     # A Low German hall house: brick between dark beams, a huge thatched roof, crossed horse heads on the gable.
     box 0 2.2 0 6 2.2 11 9A3A2A
     repeat 9 0 0 2.6
@@ -100,7 +100,7 @@ shape THATCHED_HALL_HOUSE
     tube 0 10.9 11.6 -0.9 11.9 11.6 0.08 4 6A4A2A
 
 shape BLACK_FOREST_FARMHOUSE
-    home GERMANY:BADEN-WURTTEMBERG | 0.006 12 90 | country
+    home region:GERMANY/BADEN-WURTTEMBERG | 0.006 12 90 | country
     # A Black Forest farmhouse: a vast hip roof drawn low, a wooden storey over whitewash, red geraniums on the balcony.
     box 0 1.6 0 8 1.6 7 F0ECE2
     box 0 3.8 0 8 0.6 7 8A5A32
@@ -133,7 +133,7 @@ shape ALLOTMENT_PLOT
     box -1.8 3.35 1.85 0.01 0.1 0.45 F2C21E
 
 shape POST_MILL
-    home GERMANY:BRANDENBURG, GERMANY:SAXONY, GERMANY:SAXONY-ANHALT, GERMANY:MECKLENBURG-VORPOMMERN | 0.002 20 120 | country
+    home region:GERMANY/BRANDENBURG, region:GERMANY/SAXONY, region:GERMANY/SAXONY-ANHALT, region:GERMANY/MECKLENBURG-VORPOMMERN | 0.002 20 120 | country
     # A post mill: a wooden body turning on its post, sails to the wind, the tail pole to the ground.
     tube 0 0 0 0 3.2 0 0.28 6 6A5A4A
     mirror
@@ -151,7 +151,7 @@ shape POST_MILL
     end
 
 shape BEER_GARDEN
-    home GERMANY:BAVARIA, GERMANY:BADEN-WURTTEMBERG, AUSTRIA | 0.003 8 50
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, country:AUSTRIA | 0.003 8 50
     # A beer garden under chestnut trees: long tables and benches, a serving hut.
     tube 0 0 -4 0 3.5 -4 0.25 6 5A4A3A
     blob 0 5.6 -4 3.3 2.6 3.3 3E6A2E 0.3
@@ -170,7 +170,7 @@ shape BEER_GARDEN
     box -1.78 1.3 0 0.02 0.4 1.0 3A3A40
 
 shape ONION_TOWER_CHAPEL
-    home GERMANY:BAVARIA, AUSTRIA | 0.002 10 80 | country
+    home region:GERMANY/BAVARIA, country:AUSTRIA | 0.002 10 80 | country
     # A Bavarian chapel: whitewashed, a tower with a red-brown onion, a golden ball and a cross.
     box 0 2.5 0 2.5 2.5 3.5 F2F0EA
     gable 0 5 0 2.5 3.5 2 0.3 8A3A2A F2F0EA
@@ -187,7 +187,7 @@ shape ONION_TOWER_CHAPEL
     hoop 1.25 7.4 4.2 0.45 0.04 12 2A2A2A
 
 shape HOP_GARDEN
-    home GERMANY:BAVARIA, GERMANY:BADEN-WURTTEMBERG, CZECHIA, SLOVENIA, USA:WASHINGTON, USA:OREGON, USA:IDAHO | 0.004 6 60 | country
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, country:CZECHIA, SLOVENIA, region:USA/WASHINGTON, region:USA/OREGON, region:USA/IDAHO | 0.004 6 60 | country
     # A hop garden: tall poles strung with wires, the bines climbing to the top.
     repeat 4 0 0 6
     tube 0 0 -9 0 7 -9 0.1 4 8A7A5A
@@ -203,7 +203,7 @@ shape HOP_GARDEN
     blob 4.5 3.5 -9 0.35 3.5 0.35 4E9032 0.3
 
 shape VINEYARD_HUT
-    home GERMANY:RHINELAND-PALATINATE, GERMANY:BADEN-WURTTEMBERG, GERMANY:SAXONY, LUXEMBOURG | 0.004 10 90 | country
+    home region:GERMANY/RHINELAND-PALATINATE, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/SAXONY, country:LUXEMBOURG | 0.004 10 90 | country
     # A vineyard hut: a little stone house with a pointed roof among the vine rows.
     box 0 1.3 0 1.3 1.3 1.3 D8C8A0
     hip 0 2.6 0 1.3 1.3 1.6 0.2 7A3A2A
@@ -214,7 +214,7 @@ shape VINEYARD_HUT
     box -3.6 0.6 -2.4 1.8 0.55 0.18 4E7E32
 
 shape BRICK_GOTHIC_CHURCH
-    home GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:BRANDENBURG, GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:LOWER SAXONY, POLAND:POMERANIA, POLAND:WARMIA-MASURIA, DENMARK, place:KALININGRAD | 0.002 20 110 | country
+    home region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/BRANDENBURG, region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/LOWER SAXONY, region:POLAND/POMERANIA, region:POLAND/WARMIA-MASURIA, country:DENMARK, place:KALININGRAD | 0.002 20 110 | country
     # A Brick Gothic village church: a red nave, a stout west tower with a green copper pyramid.
     box 0 4 0 4.5 4 9 9A3A2A
     gable 0 8 0 4.5 9 4.5 0.2 5A4A44 9A3A2A
@@ -226,7 +226,7 @@ shape BRICK_GOTHIC_CHURCH
     tube 0 24 -10.5 0 25.4 -10.5 0.05 4 D8B030
 
 shape FIELDSTONE_CHURCH
-    home GERMANY:BRANDENBURG, GERMANY:MECKLENBURG-VORPOMMERN | 0.002 20 110 | country
+    home region:GERMANY/BRANDENBURG, region:GERMANY/MECKLENBURG-VORPOMMERN | 0.002 20 110 | country
     # A fieldstone church: walls of grey granite boulders, a squat tower with a black wooden belfry.
     box 0 3.5 0 4 3.5 7 8A8680
     gable 0 7 0 4 7 4 0.2 8A3A2A 8A8680
@@ -241,7 +241,7 @@ shape FIELDSTONE_CHURCH
     box 4.02 3.6 -3 0.03 1.2 0.4 2A2A30
 
 shape GIANT_CUCKOO_CLOCK
-    home GERMANY:BADEN-WURTTEMBERG | 0.002 8 40
+    home region:GERMANY/BADEN-WURTTEMBERG | 0.002 8 40
     # A house-sized cuckoo clock: a carved chalet with a dial, a cuckoo at its door, pine-cone weights.
     box 0 4 0 2 4 4.5 6A4224
     gable 0 8 0 2 4.5 3 0.6 4A2E18 6A4224
@@ -301,7 +301,7 @@ shape BUS_SHELTER_GERMANY
     box -0.55 1.5 -1.0 0.01 0.3 0.25 F2F2F2
 
 shape SILAGE_BALES
-    home GERMANY, NETHERLANDS, BELGIUM, LUXEMBOURG, AUSTRIA, SWITZERLAND, POLAND, CZECHIA, HUNGARY, DENMARK, ENGLAND, IRELAND, WALES, USA:WISCONSIN, USA:NEW YORK, CANADA:ONTARIO, CANADA:QUEBEC, NEW ZEALAND, JAPAN:HOKKAIDO | 0.004 8 70 | country
+    home GERMANY, NETHERLANDS, BELGIUM, LUXEMBOURG, AUSTRIA, SWITZERLAND, POLAND, CZECHIA, HUNGARY, DENMARK, ENGLAND, IRELAND, WALES, region:USA/WISCONSIN, region:USA/NEW YORK, region:CANADA/ONTARIO, region:CANADA/QUEBEC, country:NEW ZEALAND, region:JAPAN/HOKKAIDO | 0.004 8 70 | country
     # Round bales wrapped in white film, stacked at a field's edge.
     repeat 4 0 0 1.3
     tube 0 0.75 -2.6 0 0.75 -1.4 0.75 14 F2F2EE shiny
@@ -318,21 +318,21 @@ shape GREEN_FARM_TRACTOR
 
 shape TRABANT_PARKED
     drives 3 paint 8AB8C8,E0D8B0,B8C890 pace 0.85
-    home GERMANY:SAXONY, GERMANY:THURINGIA, GERMANY:BRANDENBURG, GERMANY:SAXONY-ANHALT, GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:BERLIN | 0.002 4 25 | pastel
+    home region:GERMANY/SAXONY, region:GERMANY/THURINGIA, region:GERMANY/BRANDENBURG, region:GERMANY/SAXONY-ANHALT, region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/BERLIN | 0.002 4 25 | pastel
     # A little East German car parked at the kerb, its roof white.
     carbody hatch A F2F2EE
     mirror
     box 0 0.42 1.96 0.72 0.05 0.04 C8C8C8
 
 shape STORK_NEST_POLE
-    home GERMANY:BRANDENBURG, GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:SAXONY-ANHALT, POLAND, LITHUANIA, LATVIA, BELARUS, UKRAINE, SPAIN:EXTREMADURA, SPAIN:CASTILE AND LEON, PORTUGAL, TURKEY | 0.002 8 60 | country free
+    home region:GERMANY/BRANDENBURG, region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/SAXONY-ANHALT, country:POLAND, LITHUANIA, LATVIA, BELARUS, UKRAINE, region:SPAIN/EXTREMADURA, region:SPAIN/CASTILE AND LEON, country:PORTUGAL, TURKEY | 0.002 8 60 | country free
     # A white stork in its nest of twigs on top of a pole.
     tube 0 0 0 0 9 0 0.15 6 7A6A5A
     cyl 0 9 0 0.9 1.1 0.7 10 6A5A3A
     animal stork 0 9.7 0 90 stand scale 1.3
 
 shape SOLAR_FARM
-    home GERMANY, NETHERLANDS, BELGIUM, USA:CALIFORNIA, USA:NEVADA, USA:ARIZONA, USA:TEXAS, CHILE:ANTOFAGASTA | 0.002 15 90 | country
+    home GERMANY, NETHERLANDS, BELGIUM, region:USA/CALIFORNIA, region:USA/NEVADA, region:USA/ARIZONA, region:USA/TEXAS, region:CHILE/ANTOFAGASTA | 0.002 15 90 | country
     # Rows of solar panels on their racks, tilted to the sun.
     repeat 4 -3.2 0 0
     quad 0 0.8 -8 0 0.8 8 -1.6 2.0 8 -1.6 2.0 -8 2A3A5A shiny
@@ -344,7 +344,7 @@ shape SOLAR_FARM
     tube -0.8 0 7 -0.8 1.4 7 0.05 4 9A9A9A
 
 shape CORNER_KIOSK
-    home GERMANY:NORTH RHINE-WESTPHALIA, GERMANY:BERLIN, GERMANY:HAMBURG, GERMANY:SAARLAND | 0.003 3 20 | town
+    home region:GERMANY/NORTH RHINE-WESTPHALIA, region:GERMANY/BERLIN, region:GERMANY/HAMBURG, region:GERMANY/SAARLAND | 0.003 3 20 | town
     # A corner kiosk: a little pavilion with its window full of sweets, an awning, crates of drinks.
     box 0 1.4 0 1.6 1.4 2.2 E8DCC0
     box 1.62 1.5 0 0.02 0.7 1.6 B8CCD8 glass
@@ -356,7 +356,7 @@ shape CORNER_KIOSK
     box 2.2 0.9 1.6 0.3 0.3 0.4 C8302A
 
 shape ALPINE_BALCONY_FARMHOUSE
-    home GERMANY:BAVARIA, AUSTRIA | 0.005 12 90 | country
+    home region:GERMANY/BAVARIA, country:AUSTRIA | 0.005 12 90 | country
     # An Upper Bavarian farmhouse: white below, wood above, a balcony of geraniums, a shallow roof far out.
     box 0 3 0 6 3 8 F2F0E8
     box 0 6.4 0 6 0.4 8 8A5A32
@@ -370,7 +370,7 @@ shape ALPINE_BALCONY_FARMHOUSE
     box 6.03 1.6 -6 0.02 0.6 0.22 3E6A3A
 
 shape MEADOW_HAY_BARN
-    home AUSTRIA, SWITZERLAND, LIECHTENSTEIN, GERMANY:BAVARIA, ITALY:TRENTINO, ITALY:AOSTA VALLEY, SLOVENIA | 0.004 15 110 | country
+    home AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:GERMANY/BAVARIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, country:SLOVENIA | 0.004 15 110 | country
     # A Heustadl: a little weathered hay barn alone on the meadow.
     box 0 1.6 0 2.5 1.6 3 7A6A58
     gable 0 3.2 0 2.5 3 1.8 0.3 5A5048 7A6A58
@@ -382,7 +382,7 @@ shape MEADOW_HAY_BARN
     blob 2.4 0.15 2.9 0.3 0.2 0.3 8A8478 0.4
 
 shape NORTH_SEA_LIGHTHOUSE
-    home GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:LOWER SAXONY, GERMANY:BREMEN, DENMARK | 0.002 20 120 | coast
+    home region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/LOWER SAXONY, region:GERMANY/BREMEN, country:DENMARK | 0.002 20 120 | coast
     # A North Sea lighthouse: red and white bands, a black gallery, the keeper's white house below.
     cyl 0 0 0 2.2 1.7 24 14 F2F2F2
     cyl 0 2 0 2.17 2.09 4 14 C83A2A
@@ -397,7 +397,7 @@ shape NORTH_SEA_LIGHTHOUSE
     windows -2.98 0.4 -3 0 1 6 3 0.3 3
 
 shape BEE_SKEP_SHELTER
-    home GERMANY:LOWER SAXONY, GERMANY:BRANDENBURG, RUSSIA:VOLGA | 0.002 8 50 | country
+    home region:GERMANY/LOWER SAXONY, region:GERMANY/BRANDENBURG, region:RUSSIA/VOLGA | 0.002 8 50 | country
     # A heath bee shelter: straw skeps on two shelves under a thatched lean-to.
     box -0.5 1.1 0 0.05 1.1 3 5A4A38
     quad -0.6 2.3 -3.1 -0.6 2.3 3.1 0.85 1.9 3.1 0.85 1.9 -3.1 6A6A50
@@ -411,7 +411,7 @@ shape BEE_SKEP_SHELTER
     dome 0.1 1.34 -2.5 0.34 0.5 C0A058
 
 shape MINE_HEADFRAME
-    home GERMANY:NORTH RHINE-WESTPHALIA, GERMANY:SAARLAND | 0.002 25 120
+    home region:GERMANY/NORTH RHINE-WESTPHALIA, region:GERMANY/SAARLAND | 0.002 25 120
     # A colliery headframe: a red steel tower with two great wheels, its strut leaning on the brick engine house.
     mirror
     mirrorx
@@ -447,7 +447,7 @@ shape VILLAGE_LINDEN
     cyl 0 0.45 0 1.45 1.45 0.08 12 8A6A48
 
 shape FIREWOOD_STACK
-    home GERMANY:BAVARIA, GERMANY:BADEN-WURTTEMBERG, GERMANY:THURINGIA, AUSTRIA, SWITZERLAND, LIECHTENSTEIN, ITALY:TRENTINO, ITALY:AOSTA VALLEY, SLOVAKIA, CZECHIA, POLAND:LESSER POLAND, SLOVENIA, USA:MAINE, USA:NEW HAMPSHIRE, CANADA:QUEBEC, RUSSIA:CENTRAL RUSSIA, RUSSIA:NORTHWEST RUSSIA, RUSSIA:URALS, RUSSIA:SIBERIA | 0.004 5 40 | country
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/THURINGIA, country:AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, country:SLOVAKIA, CZECHIA, region:POLAND/LESSER POLAND, country:SLOVENIA, region:USA/MAINE, region:USA/NEW HAMPSHIRE, region:CANADA/QUEBEC, region:RUSSIA/CENTRAL RUSSIA, region:RUSSIA/NORTHWEST RUSSIA, region:RUSSIA/URALS, region:RUSSIA/SIBERIA | 0.004 5 40 | country
     # Firewood stacked neat under a little roof, the cut ends pale.
     box 0 0.9 0 0.5 0.9 2.5 8A6A48
     repeat 8 0 0 0.62
@@ -463,7 +463,7 @@ shape FIREWOOD_STACK
     quad -0.6 2.0 -2.7 -0.6 2.0 2.7 0.75 1.8 2.7 0.75 1.8 -2.7 6A5A4A
 
 shape BERLIN_WALL_SEGMENT
-    home GERMANY:BERLIN | 0.004 4 30 | town
+    home region:GERMANY/BERLIN | 0.004 4 30 | town
     # Slabs of the Berlin Wall left standing, painted over in colour.
     repeat 4 0 0 1.25
     box 0 1.8 -1.9 0.2 1.8 0.6 C8C4BC
@@ -490,7 +490,7 @@ shape SNACK_STAND
     cyl 3.5 1.1 -1.5 0.35 0.35 0.04 10 E8E8E8
 
 shape UMGEBINDE_HOUSE
-    home GERMANY:SAXONY, CZECHIA | 0.004 12 90 | country
+    home region:GERMANY/SAXONY, country:CZECHIA | 0.004 12 90 | country
     # An Umgebinde house: a log ground floor framed by posts and arches, timbering above, a dark roof.
     box 0 1.3 0 3.5 1.3 6 6A4A30
     repeat 7 0 0 2
@@ -506,7 +506,7 @@ shape UMGEBINDE_HOUSE
     gable 0 4.6 0 3.6 6.1 3.4 0.4 3A3A40 F2ECE0
 
 shape SLATE_HOUSE
-    home GERMANY:THURINGIA, GERMANY:NORTH RHINE-WESTPHALIA, GERMANY:RHINELAND-PALATINATE | 0.004 10 80 | country
+    home region:GERMANY/THURINGIA, region:GERMANY/NORTH RHINE-WESTPHALIA, region:GERMANY/RHINELAND-PALATINATE | 0.004 10 80 | country
     # A house clad in dark slate, its door white, green shutters at the windows.
     box 0 3.5 0 4 3.5 5 3E4048
     windows 4.02 0.5 -4 0 1 8 6 0.4 3
@@ -518,7 +518,7 @@ shape SLATE_HOUSE
     box 4.03 4.8 -2.4 0.02 0.6 0.2 3E6A3A
 
 shape HAUBARG_FARMHOUSE
-    home GERMANY:SCHLESWIG-HOLSTEIN | 0.003 20 110 | country
+    home region:GERMANY/SCHLESWIG-HOLSTEIN | 0.003 20 110 | country
     # A Haubarg: a farmhouse under one enormous pyramid of thatch, the walls whitewashed, the door blue.
     box 0 2.5 0 9 2.5 9 F2F0E8
     hip 0 5 0 9 9 12 0.6 8A7A4A
@@ -526,7 +526,7 @@ shape HAUBARG_FARMHOUSE
     box 9.02 1.3 0 0.05 1.3 1 2E5A8A
 
 shape TOWN_MUSICIANS
-    home GERMANY:BREMEN | 0.004 4 20 | town
+    home region:GERMANY/BREMEN | 0.004 4 20 | town
     # The Town Musicians in bronze: a donkey, a dog on its back, a cat on the dog, a rooster on top.
     box 0 0.4 0 0.6 0.4 0.9 8A8478
     animal donkey 0 0.8 0 90 stand back 1.0 statue 6A5A3A
@@ -535,7 +535,7 @@ shape TOWN_MUSICIANS
     animal rooster 0 2.6 0 90 stand scale 0.9 statue 6A5A3A
 
 shape PAINTED_FACADE_HOUSE
-    home GERMANY:BAVARIA, AUSTRIA | 0.003 10 70 | town
+    home region:GERMANY/BAVARIA, country:AUSTRIA | 0.003 10 70 | town
     # A house with Luftlmalerei: painted window frames and a saint on the white wall, green shutters.
     box 0 4 0 4.5 4 5 F2EEE2
     repeat 3 0 0 3
@@ -553,7 +553,7 @@ shape PAINTED_FACADE_HOUSE
     box 4.53 2.0 -2.25 0.02 0.6 0.16 3E6A3A
 
 shape RESORT_VILLA
-    home GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:SCHLESWIG-HOLSTEIN | 0.003 10 70 | coast
+    home region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/SCHLESWIG-HOLSTEIN | 0.003 10 70 | coast
     # A Baltic resort villa: white, with filigree balconies on slim posts and a corner turret.
     box 0 4.5 0 5 4.5 6 F6F6F2
     windows 5.02 0.6 -5 0 1 10 8 0.5 3
@@ -568,14 +568,14 @@ shape RESORT_VILLA
     spire 4 12 -6.2 1.7 3 4 4A5A7A
 
 shape HEATH_SHEEP_BARN
-    home GERMANY:LOWER SAXONY | 0.002 15 90 | country
+    home region:GERMANY/LOWER SAXONY | 0.002 15 90 | country
     # A heath sheep barn: long and low, its thatch reaching almost to the ground.
     box 0 1.0 0 4 1.0 10 7A6048
     gable 0 2 0 4 10 4 0.6 8A7A4A 7A6048
     box 0 1.2 10.02 1.2 1.2 0.05 4A3A28
 
 shape MUSIC_PAVILION
-    home GERMANY:BADEN-WURTTEMBERG, GERMANY:BAVARIA, GERMANY:RHINELAND-PALATINATE, GERMANY:SAXONY, AUSTRIA | 0.002 8 50 | town
+    home region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/BAVARIA, region:GERMANY/RHINELAND-PALATINATE, region:GERMANY/SAXONY, country:AUSTRIA | 0.002 8 50 | town
     # A spa park pavilion: a round stage under a green copper dome on white columns.
     cyl 0 0 0 4 4 0.6 12 E8E4DA
     ring 8 3.6
@@ -585,7 +585,7 @@ shape MUSIC_PAVILION
     spire 0 6.6 0 0.2 1.2 6 D8B030
 
 shape STRAWBERRY_KIOSK
-    home GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:BRANDENBURG, GERMANY:LOWER SAXONY, POLAND | 0.003 4 25 | country
+    home region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/BRANDENBURG, region:GERMANY/LOWER SAXONY, country:POLAND | 0.003 4 25 | country
     # A strawberry-shaped roadside hut selling the season's berries.
     blob 0 1.4 0 1.4 1.5 1.4 D8302A
     ring 8 1.38
@@ -597,7 +597,7 @@ shape STRAWBERRY_KIOSK
     box 1.38 1.2 0 0.06 0.5 0.5 F2F2EE
 
 shape ASPARAGUS_STAND
-    home GERMANY:LOWER SAXONY, GERMANY:BRANDENBURG, GERMANY:BADEN-WURTTEMBERG, GERMANY:BAVARIA, GERMANY:NORTH RHINE-WESTPHALIA | 0.003 4 25 | country
+    home region:GERMANY/LOWER SAXONY, region:GERMANY/BRANDENBURG, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/BAVARIA, region:GERMANY/NORTH RHINE-WESTPHALIA | 0.003 4 25 | country
     # A field stand: crates of white asparagus and strawberries under a parasol, a hand-painted sign.
     box 0 0.8 0 0.5 0.04 1.5 C8A878
     mirror
@@ -614,7 +614,7 @@ shape ASPARAGUS_STAND
     tube 1.0 0 1.8 1.0 0.4 1.8 0.03 4 8A6A48
 
 shape GIANT_NUTCRACKER
-    home GERMANY:SAXONY | 0.002 6 30
+    home region:GERMANY/SAXONY | 0.002 6 30
     # An Ore Mountains nutcracker as big as a man and more: red coat, black boots, a tall black hat, white beard.
     mirror
     box 0 0.6 0.22 0.25 0.6 0.18 1A1A1A
@@ -651,7 +651,7 @@ shape LOOKOUT_TOWER
     tube 1.9 18 1.9 1.9 20 1.9 0.07 4 7A5A3A
 
 shape SAXON_POST_PILLAR
-    home GERMANY:SAXONY | 0.002 4 20 | country
+    home region:GERMANY/SAXONY | 0.002 4 20 | country
     # A Saxon post mile pillar: an obelisk of sandstone with the crowned arms and the distances carved in.
     box 0 0.3 0 0.5 0.3 0.5 C8B898
     tbox 0 0.6 0 0.32 0.32 0 3.6 0 0.22 0.22 D8C8A8

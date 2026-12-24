@@ -19,7 +19,7 @@ shape BLACK_BULL_BILLBOARD
     tube -1.6 2 -7.5 -1.6 2 7.5 0.06 4 6A6A6A
 
 shape ASTURIAN_HORREO
-    home SPAIN:ASTURIAS, SPAIN:CANTABRIA | 0.005 8 70 | country
+    home region:SPAIN/ASTURIAS, region:SPAIN/CANTABRIA | 0.005 8 70 | country
     # An Asturian horreo: a square wooden granary on four stone pillars with slab caps, a pyramid roof of tiles.
     mirror
     mirrorx
@@ -33,7 +33,7 @@ shape ASTURIAN_HORREO
     box 3.6 0.5 1.5 0.6 0.5 0.6 9A9488
 
 shape GALICIAN_HORREO
-    home SPAIN:GALICIA, PORTUGAL | 0.005 8 60 | country
+    home region:SPAIN/GALICIA, country:PORTUGAL | 0.005 8 60 | country
     # A Galician horreo (in Portugal an espigueiro): a long granite granary on feet, slatted sides, a cross on each gable.
     repeat 3 0 0 2.6
     box 0 0.8 -2.6 0.3 0.8 0.3 8A8680
@@ -48,7 +48,7 @@ shape GALICIAN_HORREO
     tube -0.2 5.05 3.4 0.2 5.05 3.4 0.04 3 9A9690
 
 shape GALICIAN_CRUCEIRO
-    home SPAIN:GALICIA | 0.003 4 25 | country
+    home region:SPAIN/GALICIA | 0.003 4 25 | country
     # A cruceiro: a granite cross on a column and steps, the Virgin carved on one side, Christ on the other.
     box 0 0.2 0 0.8 0.2 0.8 9A9690
     box 0 0.5 0 0.55 0.1 0.55 9A9690
@@ -60,14 +60,14 @@ shape GALICIAN_CRUCEIRO
     blob -0.1 4.7 0 0.06 0.2 0.08 8A8680
 
 shape PALLOZA
-    home SPAIN:CASTILE AND LEON, SPAIN:GALICIA | 0.003 10 80 | country
+    home region:SPAIN/CASTILE AND LEON, region:SPAIN/GALICIA | 0.003 10 80 | country
     # A palloza: a round house of stone under a tall cone of dark rye thatch.
     cyl 0 0 0 5 5 1.8 14 8A8278
     spire 0 1.8 0 5.5 5 14 6A5A3A
     box 4.95 0.9 0 0.1 0.9 0.6 3A2A1A
 
 shape PUEBLO_BLANCO_HOUSE
-    home SPAIN:ANDALUSIA, SPAIN:MURCIA | 0.006 6 60
+    home region:SPAIN/ANDALUSIA, region:SPAIN/MURCIA | 0.006 6 60
     # A house of the white villages: whitewash, an ochre plinth, blue pots of geraniums hung on the wall.
     box 0 3 0 4 3 5 F6F6F2
     windows 4.02 0.3 -4.5 0 1 9 5.6 0.3 2.8
@@ -80,7 +80,7 @@ shape PUEBLO_BLANCO_HOUSE
     box 4.01 0.3 0 0.01 0.3 5 D8B048
 
 shape CORTIJO
-    home SPAIN:ANDALUSIA, SPAIN:EXTREMADURA | 0.004 15 100 | country
+    home region:SPAIN/ANDALUSIA, region:SPAIN/EXTREMADURA | 0.004 15 100 | country
     # A cortijo: a white farmstead with a square tower, a walled yard with an ochre-trimmed gate, a palm.
     box 0 2.5 0 4 2.5 9 F6F6F2
     gable 0 5 0 4 9 1.5 0.3 B8603A F6F6F2
@@ -94,7 +94,7 @@ shape CORTIJO
     fronds 5.6 8 6.3 8 3.5 0.6 3E7A3A
 
 shape BASQUE_CASERIO
-    home SPAIN:BASQUE COUNTRY, SPAIN:NAVARRE, FRANCE:NOUVELLE-AQUITAINE | 0.005 12 90 | country
+    home region:SPAIN/BASQUE COUNTRY, region:SPAIN/NAVARRE, region:FRANCE/NOUVELLE-AQUITAINE | 0.005 12 90 | country
     # A Basque caserio: its broad gable to the road, a stone ground floor with arches, timbered white above, red shutters.
     box 0 1.8 0 6 1.8 7 9A9488
     box 0 5 0 6 1.4 7 F2EEE6
@@ -115,7 +115,7 @@ shape BASQUE_CASERIO
     box 6.98 6.9 0 0.03 0.3 4 6A3A22
 
 shape PELOTA_FRONTON
-    home SPAIN:BASQUE COUNTRY, SPAIN:NAVARRE | 0.003 8 50
+    home region:SPAIN/BASQUE COUNTRY, region:SPAIN/NAVARRE | 0.003 8 50
     # A pelota fronton: the tall wall with its rounded top, the red tin line, the court before it.
     box -0.5 5 0 0.5 5 6 E8E2D8
     blob -0.5 10 0 0.5 1.5 5 E8E2D8
@@ -125,7 +125,7 @@ shape PELOTA_FRONTON
     box 10 1 -6.2 10 1 0.2 E8E2D8
 
 shape CATALAN_MASIA
-    home SPAIN:CATALONIA | 0.005 12 90 | country
+    home region:SPAIN/CATALONIA | 0.005 12 90 | country
     # A masia: a Catalan stone farmhouse, its gable to the road, an arched door, a sundial, a cypress beside it.
     box 0 4 0 5 4 7 C8B090
     windows 5.02 0.5 -6.5 0 1 13 7 0.3 3
@@ -139,7 +139,7 @@ shape CATALAN_MASIA
     blob 7 3.5 6 0.6 3.5 0.6 2E4A2A 0.2
 
 shape CANARIAN_BALCONY_HOUSE
-    home SPAIN:CANARY ISLANDS | 0.006 6 50 | pastel
+    home region:SPAIN/CANARY ISLANDS | 0.006 6 50 | pastel
     # A Canarian town house: painted walls, a flat roof, a long green wooden balcony with its own little roof.
     box 0 3.5 0 4 3.5 5 A
     windows 4.02 0.3 -4.5 0 1 9 6.5 0.4 3
@@ -151,7 +151,7 @@ shape CANARIAN_BALCONY_HOUSE
     box 0 7.1 0 4.05 0.1 5.05 E8E2D8
 
 shape LAVA_VINE_PITS
-    home SPAIN:CANARY ISLANDS | 0.004 6 60
+    home region:SPAIN/CANARY ISLANDS | 0.004 6 60
     # Vines planted in pits of black volcanic ash, each behind its little wall of stones against the wind.
     box 0 0.03 0 8 0.03 8 2A2626
     repeat 4 0 0 4
@@ -168,7 +168,7 @@ shape LAVA_VINE_PITS
     blob 4 0.35 -6 0.6 0.3 0.6 5A8A3A 0.3
 
 shape MALLORCAN_WIND_PUMP
-    home SPAIN:BALEARIC ISLANDS | 0.004 10 80 | country
+    home region:SPAIN/BALEARIC ISLANDS | 0.004 10 80 | country
     # A Mallorcan wind pump: a stone tower, a fan of white blades in a red rim, its tail vane.
     cyl 0 0 0 1.4 1.0 6 10 C8B898
     box 0 6.2 0 0.6 0.4 0.4 6A6A6A
@@ -182,7 +182,7 @@ shape MALLORCAN_WIND_PUMP
     end
 
 shape TALAYOT
-    home SPAIN:BALEARIC ISLANDS | 0.002 20 110 | country free
+    home region:SPAIN/BALEARIC ISLANDS | 0.002 20 110 | country free
     # A talayot: a truncated cone of huge rough stones, three thousand years old.
     cyl 0 0 0 6 4.5 6 10 A89880
     ring 10 5.4
@@ -191,7 +191,7 @@ shape TALAYOT
     blob 0 4.6 0 0.6 0.9 0.6 98886E 0.3
 
 shape VALENCIAN_BARRACA
-    home SPAIN:VALENCIA | 0.004 10 70 | country
+    home region:SPAIN/VALENCIA | 0.004 10 70 | country
     # A barraca of the huerta: white walls, a very steep thatched roof, blue door and window, a cross on the ridge.
     box 0 1.3 0 3 1.3 5 F6F6F2
     gable 0 2.6 0 3 5 4.5 0.3 9A8A5A F6F6F2
@@ -201,7 +201,7 @@ shape VALENCIAN_BARRACA
     tube -0.2 7.6 5.2 0.2 7.6 5.2 0.035 3 F2F2F2
 
 shape ORANGE_TREE_ROW
-    home SPAIN:VALENCIA, SPAIN:ANDALUSIA, SPAIN:MURCIA, PORTUGAL, USA:FLORIDA, USA:CALIFORNIA, BRAZIL:SAO PAULO, place:JEJU, JAPAN:SHIKOKU, JAPAN:KYUSHU, ISRAEL, MOROCCO, EGYPT, TURKEY:MEDITERRANEAN | 0.004 6 60 | country
+    home region:SPAIN/VALENCIA, region:SPAIN/ANDALUSIA, region:SPAIN/MURCIA, country:PORTUGAL, region:USA/FLORIDA, region:USA/CALIFORNIA, region:BRAZIL/SAO PAULO, place:JEJU, region:JAPAN/SHIKOKU, region:JAPAN/KYUSHU, country:ISRAEL, MOROCCO, EGYPT, region:TURKEY/MEDITERRANEAN | 0.004 6 60 | country
     # A row of orange trees, dark and round, the fruit glowing in the leaves.
     repeat 4 0 0 4
     tube 0 0 -6 0 1 -6 0.12 5 5A4A3A
@@ -217,7 +217,7 @@ shape ORANGE_TREE_ROW
     blob 0.9 2.5 -4.9 0.1 0.1 0.1 F28A1A
 
 shape MURCIAN_NORIA
-    home SPAIN:MURCIA, SPAIN:ANDALUSIA, SYRIA | 0.002 8 50 | country
+    home region:SPAIN/MURCIA, region:SPAIN/ANDALUSIA, country:SYRIA | 0.002 8 50 | country
     # A noria: a great wooden water wheel with clay pots round its rim, between two stone piers.
     mirrorx
     box 0.8 2 0 0.2 2 0.3 B8B0A0
@@ -237,7 +237,7 @@ shape MURCIAN_NORIA
     end
 
 shape DEHESA_PIGS
-    home SPAIN:EXTREMADURA, SPAIN:ANDALUSIA, PORTUGAL | 0.004 10 80 | country free
+    home region:SPAIN/EXTREMADURA, region:SPAIN/ANDALUSIA, country:PORTUGAL | 0.004 10 80 | country free
     # A holm oak of the dehesa, wide and dark, black Iberian pigs rooting for acorns beneath it.
     tube 0 0 0 0 2 0 0.3 6 5A4A3A
     blob 0 3.4 0 3.5 1.6 3.5 3E5A2E 0.3
@@ -246,7 +246,7 @@ shape DEHESA_PIGS
     animal iberianpig 0.5 0.15 -2.5 0 graze coat 3A2A2A
 
 shape MUDEJAR_TOWER
-    home SPAIN:ARAGON | 0.002 15 100
+    home region:SPAIN/ARAGON | 0.002 15 100
     # A Mudejar tower of Aragon: brick patterned with green and white glazed tiles, arched openings, a tiled spire.
     box 0 10 0 2.2 10 2.2 C87A4A
     repeat 4 0 3 0
@@ -260,7 +260,7 @@ shape MUDEJAR_TOWER
     spire 0 21 0 2 3 4 3A8A5A
 
 shape VINEYARD_STONE_HUT
-    home SPAIN:LA RIOJA, SPAIN:NAVARRE | 0.004 8 60 | country
+    home region:SPAIN/LA RIOJA, region:SPAIN/NAVARRE | 0.004 8 60 | country
     # A guardavinas: a round dry-stone shelter with a cone of stone, among the vines of La Rioja.
     cyl 0 0 0 1.8 1.6 2 10 C8B090
     spire 0 2 0 1.8 2.2 10 B8A080
@@ -269,7 +269,7 @@ shape VINEYARD_STONE_HUT
     box 4 0.5 -3 2 0.45 0.15 5A8A2E
 
 shape ADOBE_DOVECOTE
-    home SPAIN:CASTILE AND LEON | 0.004 12 90 | country
+    home region:SPAIN/CASTILE AND LEON | 0.004 12 90 | country
     # A palomar of the Tierra de Campos: a round dovecote of adobe in two rings, a low roof of tiles.
     cyl 0 0 0 5 5 3.5 16 C8A070
     cyl 0 3.5 0 5.2 5.2 0.3 16 B8603A
@@ -278,7 +278,7 @@ shape ADOBE_DOVECOTE
     box 5 0.9 0 0.05 0.9 0.5 4A3A2A
 
 shape HILL_WINE_CELLARS
-    home SPAIN:CASTILE AND LEON, SPAIN:LA RIOJA, HUNGARY, CZECHIA, AUSTRIA | 0.003 10 60 | country
+    home region:SPAIN/CASTILE AND LEON, region:SPAIN/LA RIOJA, country:HUNGARY, CZECHIA, AUSTRIA | 0.003 10 60 | country
     # Bodegas dug into a grassy hill: stone doorways in a row, chimney vents poking up out of the turf.
     blob 0 0 0 8 4 12 7A8A4A 0.2
     repeat 3 0 0 5
@@ -330,7 +330,7 @@ shape CHURRO_STAND
     wheel 1.05 0.35 -1.2 0.35 2A2A2A
 
 shape SHERRY_BODEGA
-    home SPAIN:ANDALUSIA | 0.003 12 80
+    home region:SPAIN/ANDALUSIA | 0.003 12 80
     # A sherry bodega: a long white cathedral of wine, ochre pilasters, arched windows, barrels at the door.
     box 0 4 0 5 4 12 F6F6F2
     gable 0 8 0 5 12 2.5 0.3 B8603A F6F6F2
@@ -344,7 +344,7 @@ shape SHERRY_BODEGA
     tube 5.6 1.3 -1.5 6.6 1.3 -1.5 0.45 10 7A5030
 
 shape CANTABRIAN_CASONA
-    home SPAIN:CANTABRIA, SPAIN:ASTURIAS | 0.005 10 80 | country
+    home region:SPAIN/CANTABRIA, region:SPAIN/ASTURIAS | 0.005 10 80 | country
     # A casona of the north: stone walls, a wooden balcony sheltered between two side walls under deep eaves.
     box 0 3 0 4 3 5 B8A888
     mirror
@@ -427,7 +427,7 @@ shape DOURO_QUINTA
     box -10.95 7 0 0.02 0.45 4 2A2A2A
 
 shape CORK_OAK
-    home PORTUGAL, SPAIN:EXTREMADURA, SPAIN:ANDALUSIA | 0.004 8 70 | country free
+    home PORTUGAL, region:SPAIN/EXTREMADURA, region:SPAIN/ANDALUSIA | 0.004 8 70 | country free
     # A cork oak, its lower trunk stripped to the red wood, the year of the harvest painted in white.
     tube 0 0 0 0 2.5 0 0.4 6 A8442A
     tube 0 2.5 0 0.6 3.6 0.3 0.3 5 6A5A48

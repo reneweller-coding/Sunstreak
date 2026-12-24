@@ -912,10 +912,20 @@ enum class CrossingE : uint8_t
     TRAIN,   ///< on a car train through a tunnel
 };
 
+/** @brief What the words of the data files ask of a place (Where.h), as numbers. */
+struct PlaceIs
+{
+    int m_fleet = 0;      ///< its part of the world (FleetE; -1: none)
+    int m_country = -1;   ///< countryIndex()
+    int m_region = -1;    ///< regionIndex()
+    int m_key = -1;       ///< its biome number
+};
+
 /** @brief A biome: its look and the style of its roads. */
 struct BiomeDef
 {
     const char           *m_name;                     ///< shown when the stage begins
+    PlaceIs               m_is;                       ///< its numbers, for the words of the data files
     Environment           m_env;                      ///< light and air
     Surface               m_surface;                  ///< colours
     Terrain               m_terrain;                  ///< land shape
@@ -1008,6 +1018,19 @@ int biomeCount();
  * @return its number, or -1
  */
 int biomeId( std::string_view key );
+
+/**
+ * @brief A place's number by its ID, from the table as far as it is built (biomeId() builds it first).
+ * @param[in] key  the ID
+ * @return its number, or -1
+ */
+int placeNumber( std::string_view key );
+
+/**
+ * @brief Whether this thread is building the table of places just now.
+ * @return true if it is
+ */
+bool buildingPlaces();
 
 /**
  * @brief A biome's ID in the data files.

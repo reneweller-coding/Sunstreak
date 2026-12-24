@@ -25,7 +25,7 @@ shape DRIVE_IN_SCREEN
     tube 14 0 -7.5 14 1.2 -7.5 0.05 4 9A9A9A
 
 shape ROADSIDE_DINOSAUR
-    home USA:ARIZONA, USA:UTAH, USA:CALIFORNIA, USA:TEXAS, USA:SOUTH DAKOTA, USA:WYOMING, USA:NEW MEXICO, USA:COLORADO | 0.002 6 40
+    home region:USA/ARIZONA, region:USA/UTAH, region:USA/CALIFORNIA, region:USA/TEXAS, region:USA/SOUTH DAKOTA, region:USA/WYOMING, region:USA/NEW MEXICO, region:USA/COLORADO | 0.002 6 40
     # A concrete dinosaur by a roadside attraction: a long-necked giant painted green, its tail curling on the ground.
     blob 0 3 0 1.4 1.6 3 5A8A4A
     mirror
@@ -36,12 +36,12 @@ shape ROADSIDE_DINOSAUR
     tube 0 2.5 -2.8 0 0.4 -6.5 0.4 8 5A8A4A
 
 shape GIANT_COWBOY
-    home USA:TEXAS, USA:OKLAHOMA, USA:WYOMING, USA:MONTANA, USA:NEW MEXICO, USA:ARIZONA | 0.002 6 40
+    home region:USA/TEXAS, region:USA/OKLAHOMA, region:USA/WYOMING, region:USA/MONTANA, region:USA/NEW MEXICO, region:USA/ARIZONA | 0.002 6 40
     # A giant fibreglass cowboy outside a western store: hat, neckerchief, jeans and boots, one hand raised in greeting.
 person 0 0 0 0 wave man top shirt C83A2A bottom trousers 2A4A7A skin E0B090 hat cowboy 8A6A48 neckscarf F2C21E shoe 6A3A1E scale 3.8
 
 shape TAILFIN_CARS_BURIED
-    home USA:TEXAS, USA:OKLAHOMA, USA:NEW MEXICO | 0.002 15 70 | country
+    home region:USA/TEXAS, region:USA/OKLAHOMA, region:USA/NEW MEXICO | 0.002 15 70 | country
     # Old tailfin cars buried nose down in a wheat field in a row, sprayed over with graffiti.
     repeat 5 0 0 3
     tbox 0 0 -6 0.9 0.9 0 3.5 -6 0.8 0.5 8A8A8A
@@ -53,7 +53,7 @@ shape TAILFIN_CARS_BURIED
     tri -0.8 3.5 -6.5 -0.8 3.5 -5.5 -0.8 4.3 -6.3 C83A2A
 
 shape ALUMINIUM_TRAILER
-    home USA:ARIZONA, USA:NEW MEXICO, USA:NEVADA, USA:UTAH, USA:CALIFORNIA, USA:TEXAS, USA:OREGON | 0.003 6 50
+    home region:USA/ARIZONA, region:USA/NEW MEXICO, region:USA/NEVADA, region:USA/UTAH, region:USA/CALIFORNIA, region:USA/TEXAS, region:USA/OREGON | 0.003 6 50
     # A polished aluminium travel trailer, rounded like a loaf, parked under a cottonwood with an awning out.
     vehicle
     busbody 0 1.3 0 1.2 0.8 3 C8C8C8 shiny
@@ -63,7 +63,7 @@ shape ALUMINIUM_TRAILER
     box 1.21 1.3 0.5 0.0355 0.8 0.35 8A8A8A
 
 shape ABANDONED_PICKUP
-    home USA:ARIZONA, USA:NEW MEXICO, USA:NEVADA, USA:UTAH, USA:TEXAS, USA:WYOMING, USA:MONTANA, USA:IDAHO, USA:NORTH DAKOTA, USA:SOUTH DAKOTA | 0.003 8 60 | country
+    home region:USA/ARIZONA, region:USA/NEW MEXICO, region:USA/NEVADA, region:USA/UTAH, region:USA/TEXAS, region:USA/WYOMING, region:USA/MONTANA, region:USA/IDAHO, region:USA/NORTH DAKOTA, region:USA/SOUTH DAKOTA | 0.003 8 60 | country
     # A rusting old pickup left in the sagebrush, its paint faded to orange rust, a tumbleweed caught under it.
     box 0 0.7 0.9 0.8 0.35 1.2 9A4A22
     box 0 1.3 0.3 0.75 0.35 0.6 8A4022
@@ -74,7 +74,7 @@ shape ABANDONED_PICKUP
     blob 1.2 0.35 -0.5 0.35 0.35 0.35 B89A60 0.6
 
 shape COVERED_BRIDGE
-    home USA:NEW HAMPSHIRE, USA:MAINE, USA:MASSACHUSETTS, USA:CONNECTICUT, USA:PENNSYLVANIA, USA:INDIANA, USA:OHIO, CANADA:NEW BRUNSWICK, CANADA:QUEBEC, USA:OREGON | 0.003 10 70
+    home region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/MASSACHUSETTS, region:USA/CONNECTICUT, region:USA/PENNSYLVANIA, region:USA/INDIANA, region:USA/OHIO, region:CANADA/NEW BRUNSWICK, region:CANADA/QUEBEC, region:USA/OREGON | 0.003 10 70
     # A red covered bridge over a creek: plank walls with a little window, a shingled roof, the stone abutments.
     box 0 0.02 0 2 0.02 8 3A5A5A water
     box 0 1.6 0 2.2 0.1 8 6A5A48
@@ -88,7 +88,7 @@ shape COVERED_BRIDGE
     box 2.3 3 2 0.03 0.4 0.6 1E1E1E
 
 shape WHITE_STEEPLE_CHURCH
-    home USA:NEW HAMPSHIRE, USA:MAINE, USA:MASSACHUSETTS, USA:CONNECTICUT, USA:RHODE ISLAND, USA:NEW YORK, CANADA:NOVA SCOTIA, CANADA:PRINCE EDWARD ISLAND | 0.003 10 80
+    home region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/MASSACHUSETTS, region:USA/CONNECTICUT, region:USA/RHODE ISLAND, region:USA/NEW YORK, region:CANADA/NOVA SCOTIA, region:CANADA/PRINCE EDWARD ISLAND | 0.003 10 80
     # A New England meeting house: white clapboard, tall windows with green shutters, a slender steeple over the door.
     box 0 3 0 4 3 7 F6F6F2
     gable 0 6 0 4 7 2.5 0.3 3A3A40 F6F6F2
@@ -102,7 +102,7 @@ shape WHITE_STEEPLE_CHURCH
     spire 0 13.2 8 0.8 5 8 F6F6F2
 
 shape LOBSTER_SHACK
-    home USA:MAINE, USA:MASSACHUSETTS, CANADA:NOVA SCOTIA, CANADA:NEW BRUNSWICK, CANADA:PRINCE EDWARD ISLAND, CANADA:NEWFOUNDLAND AND LABRADOR | 0.006 6 50
+    home region:USA/MAINE, region:USA/MASSACHUSETTS, region:CANADA/NOVA SCOTIA, region:CANADA/NEW BRUNSWICK, region:CANADA/PRINCE EDWARD ISLAND, region:CANADA/NEWFOUNDLAND AND LABRADOR | 0.006 6 50
     # A lobster shack at the shore: weathered shingles, painted buoys hung on the wall, lobster traps stacked high.
     box 0 1.6 0 2.5 1.6 3.5 8A8478
     gable 0 3.2 0 2.7 3.7 1.2 0.3 4A4A50 8A8478
@@ -118,7 +118,7 @@ shape LOBSTER_SHACK
     box 4 1.5 -0.55 0.5 0.3 0.4 C8A040
 
 shape SALTBOX_HOUSE
-    home USA:MASSACHUSETTS, USA:CONNECTICUT, USA:RHODE ISLAND, USA:NEW HAMPSHIRE, USA:MAINE | 0.006 8 60 | country
+    home region:USA/MASSACHUSETTS, region:USA/CONNECTICUT, region:USA/RHODE ISLAND, region:USA/NEW HAMPSHIRE, region:USA/MAINE | 0.006 8 60 | country
     # A saltbox house: two storeys at the front, the long back roof sweeping down to one storey, a central chimney.
     box 0 2.8 0 3.5 2.8 5 B8B0A0
     windows 3.52 0.4 -4.5 0 1 9 5 0.4 2.6
@@ -130,7 +130,7 @@ shape SALTBOX_HOUSE
     box 0 8 0 0.6 1 0.6 8A3A2A
 
 shape SUGAR_SHACK
-    home CANADA:QUEBEC, CANADA:ONTARIO, CANADA:NEW BRUNSWICK, USA:NEW HAMPSHIRE, USA:MAINE, USA:NEW YORK | 0.004 8 60 | country
+    home region:CANADA/QUEBEC, region:CANADA/ONTARIO, region:CANADA/NEW BRUNSWICK, region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/NEW YORK | 0.004 8 60 | country
     # A sugar shack in the maple woods: a weathered board house with a raised vent on its ridge for the steam, buckets on the trees.
     box 0 1.6 0 2.5 1.6 4 8A6A48
     gable 0 3.2 0 2.7 4.2 1.4 0.3 5A5A58 8A6A48
@@ -145,7 +145,7 @@ shape SUGAR_SHACK
     cyl 4.25 1.1 -3 0.1 0.12 0.25 6 C8C8C8 shiny
 
 shape AMISH_BUGGY
-    home USA:PENNSYLVANIA, USA:OHIO, USA:INDIANA, CANADA:ONTARIO | 0.004 4 30
+    home region:USA/PENNSYLVANIA, region:USA/OHIO, region:USA/INDIANA, region:CANADA/ONTARIO | 0.004 4 30
     # An Amish buggy: a black box carriage on spindly wheels, an orange warning triangle on its back, a brown horse in harness.
     busbody 0 1.5 -0.6 0.7 0.7 1.1 1E1E1E
     mirrorx
@@ -158,7 +158,7 @@ shape AMISH_BUGGY
     animal horse 0 0 2.4 90 walk scale 1.09 coat 5A3A22
 
 shape HEX_SIGN_BARN
-    home USA:PENNSYLVANIA | 0.008 15 90 | country
+    home region:USA/PENNSYLVANIA | 0.008 15 90 | country
     # A Pennsylvania Dutch bank barn: red board walls, a stone foot, round painted hex signs of stars and birds under the eaves.
     box 0 0.8 0 5 0.8 9 9A9488
     box 0 3.6 0 5 2 9 A82A22
@@ -172,7 +172,7 @@ shape HEX_SIGN_BARN
     box 5.02 3 0 0.03 1.4 2 6A1A12
 
 shape TOBACCO_BARN
-    home USA:KENTUCKY, USA:NORTH CAROLINA, USA:VIRGINIA, USA:TENNESSEE, USA:SOUTH CAROLINA, ANDORRA | 0.006 15 90 | country
+    home region:USA/KENTUCKY, region:USA/NORTH CAROLINA, region:USA/VIRGINIA, region:USA/TENNESSEE, region:USA/SOUTH CAROLINA, country:ANDORRA | 0.006 15 90 | country
     # A tobacco barn: tall and black, its vertical boards hinged open in strips to let the air through the drying leaves.
     box 0 3 0 4 3 7 1E1E1E
     repeat 8 0 0 1.8
@@ -181,7 +181,7 @@ shape TOBACCO_BARN
     box 4.02 2 0 0.03 2 1.2 1E1E1E
 
 shape BARN_QUILT
-    home USA:KENTUCKY, USA:OHIO, USA:TENNESSEE, USA:WEST VIRGINIA, USA:IOWA, USA:INDIANA, USA:WISCONSIN, USA:MISSOURI | 0.006 15 90 | country
+    home region:USA/KENTUCKY, region:USA/OHIO, region:USA/TENNESSEE, region:USA/WEST VIRGINIA, region:USA/IOWA, region:USA/INDIANA, region:USA/WISCONSIN, region:USA/MISSOURI | 0.006 15 90 | country
     # A weathered grey barn with a big painted quilt square on its gable, red, white and blue in a star pattern.
     box 0 3 0 4 3 6 8A8478
     gable 0 6 0 4.2 6.2 3 0.3 5A5A58 8A8478
@@ -191,7 +191,7 @@ shape BARN_QUILT
     box 4.05 2.4 0 0.02 0.4 0.4 F2C21E
 
 shape LIVE_OAK_MOSS
-    home USA:LOUISIANA, USA:GEORGIA, USA:SOUTH CAROLINA, USA:FLORIDA, USA:MISSISSIPPI, USA:ALABAMA, USA:NORTH CAROLINA, USA:TEXAS | 0.006 8 70 | country free
+    home region:USA/LOUISIANA, region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/FLORIDA, region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/NORTH CAROLINA, region:USA/TEXAS | 0.006 8 70 | country free
     # A live oak: a low massive trunk, great horizontal limbs spreading wide, grey Spanish moss hanging in curtains.
     tube 0 0 0 0 2.5 0 0.7 8 5A4A3A
     tube 0 2.4 0 4 3.4 1 0.3 6 5A4A3A
@@ -203,7 +203,7 @@ shape LIVE_OAK_MOSS
     blob -3 2.9 -3 0.15 0.8 0.15 9A9A88
 
 shape BAYOU_SHACK
-    home USA:LOUISIANA, USA:MISSISSIPPI | 0.006 6 50 | away
+    home region:USA/LOUISIANA, region:USA/MISSISSIPPI | 0.006 6 50 | away
     # A fishing camp on the bayou: a tin-roofed shack on stilts over the water, a flat boat and crawfish traps at the dock.
     box 0 0.02 0 4 0.02 6 4A5A3A water
     mirror
@@ -217,7 +217,7 @@ shape BAYOU_SHACK
     cyl 3.6 1.65 -1.5 0.2 0.2 0.5 8 8A8A70
 
 shape LIFEGUARD_TOWER_FLORIDA
-    home USA:FLORIDA, USA:CALIFORNIA, USA:HAWAII | 0.006 8 50 | coast pastel
+    home region:USA/FLORIDA, region:USA/CALIFORNIA, region:USA/HAWAII | 0.006 8 50 | coast pastel
     # A beach lifeguard tower: a little painted hut on stilts with a ramp, flags flying from its roof.
     mirror
     mirrorx
@@ -230,7 +230,7 @@ shape LIFEGUARD_TOWER_FLORIDA
     tri 0 5 0 0 4.6 0 0 4.8 0.6 E83A2A
 
 shape AIRBOAT
-    home USA:FLORIDA, USA:LOUISIANA | 0.004 6 40
+    home region:USA/FLORIDA, region:USA/LOUISIANA | 0.004 6 40
     # An airboat in the swamp: a flat aluminium hull, raised seats, the huge caged propeller at its stern.
     box 0 0.02 0 3 0.02 5 4A5A3A water
     hull 0 0.05 0 0.83 2.6 0 0.45 0 1.1 2.88 B8B8B8 shiny
@@ -242,13 +242,13 @@ shape AIRBOAT
     end
 
 shape PINK_FLAMINGOS
-    home USA:FLORIDA | 0.004 4 25 | town free
+    home region:USA/FLORIDA | 0.004 4 25 | town free
     # Plastic pink flamingos on a front lawn, standing on their wire legs among the garden gnomes.
     repeat 4 0 0 0.9
     animal plasticflamingo 0 0 -1.4 90 stand scale 0.94 coat F27A9A
 
 shape BBQ_SMOKER
-    home USA:TEXAS, USA:TENNESSEE, USA:NORTH CAROLINA, USA:MISSOURI, USA:SOUTH CAROLINA, USA:ALABAMA, USA:GEORGIA | 0.004 4 30
+    home region:USA/TEXAS, region:USA/TENNESSEE, region:USA/NORTH CAROLINA, region:USA/MISSOURI, region:USA/SOUTH CAROLINA, region:USA/ALABAMA, region:USA/GEORGIA | 0.004 4 30
     # A barbecue joint's smoker: a big black barrel on a trailer, its chimney smoking, picnic tables under a tin roof.
     tube 0 1.2 -1.6 0 1.2 1.6 0.7 12 1E1E1E
     tube 0 1.8 -1.4 0 3.2 -1.4 0.12 6 1E1E1E
@@ -262,12 +262,12 @@ shape BBQ_SMOKER
     wheel 0.58 0.4 0 0.4 2A2A2A
 
 shape TEXAS_LONGHORN
-    home USA:TEXAS, USA:OKLAHOMA | 0.006 8 70 | country free
+    home region:USA/TEXAS, region:USA/OKLAHOMA | 0.006 8 70 | country free
     # A Texas longhorn: a lean spotted steer with horns spreading wider than a man is tall.
     animal longhorn 0 0 0 90 stand scale 1.21 coat B8703A
 
 shape OIL_STORAGE_TANKS
-    home USA:TEXAS, USA:OKLAHOMA, USA:NORTH DAKOTA, USA:WYOMING, USA:NEW MEXICO | 0.004 15 90 | country
+    home region:USA/TEXAS, region:USA/OKLAHOMA, region:USA/NORTH DAKOTA, region:USA/WYOMING, region:USA/NEW MEXICO | 0.004 15 90 | country
     # A tank battery of the oil field: squat steel tanks in a row behind a berm, a catwalk across their tops.
     repeat 4 0 0 3.5
     cyl 0 0 -5.25 1.6 1.6 5 12 E8E2D0
@@ -276,7 +276,7 @@ shape OIL_STORAGE_TANKS
     tube 2 0 6.5 2 5 6.5 0.05 3 6A6A6A
 
 shape RANCH_GATE
-    home USA:TEXAS, USA:WYOMING, USA:MONTANA, USA:COLORADO, USA:NEBRASKA, USA:SOUTH DAKOTA, USA:NEW MEXICO, USA:ARIZONA, USA:NEVADA, USA:UTAH, USA:IDAHO, USA:OKLAHOMA, CANADA:ALBERTA, CANADA:SASKATCHEWAN | 0.006 4 25 | country
+    home region:USA/TEXAS, region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/NEBRASKA, region:USA/SOUTH DAKOTA, region:USA/NEW MEXICO, region:USA/ARIZONA, region:USA/NEVADA, region:USA/UTAH, region:USA/IDAHO, region:USA/OKLAHOMA, region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN | 0.006 4 25 | country
     # A ranch gate: two big log posts and a crossbar with the ranch's iron brand cut out, the cattle guard below.
     tube 0 0 -3 0 5 -3 0.25 6 6A5A48
     tube 0 0 3 0 5 3 0.25 6 6A5A48
@@ -287,7 +287,7 @@ shape RANCH_GATE
     tube -1 0.05 -1 1 0.05 -1 0.04 3 8A8A8A
 
 shape RODEO_ARENA
-    home USA:TEXAS, USA:WYOMING, USA:MONTANA, USA:OKLAHOMA, CANADA:ALBERTA | 0.002 15 90 | country
+    home region:USA/TEXAS, region:USA/WYOMING, region:USA/MONTANA, region:USA/OKLAHOMA, region:CANADA/ALBERTA | 0.002 15 90 | country
     # A small-town rodeo arena: a white pipe fence round the dirt, bucking chutes at one end, a little announcer's stand.
     box 0 0.02 0 8 0.02 12 B8986A
     box 8 0.8 0 0.06 0.8 12 F2F2EE
@@ -300,7 +300,7 @@ shape RODEO_ARENA
     tube -9 0 -10 -9 2 -10 0.1 4 6A5A48
 
 shape PUEBLO_HORNO
-    home USA:NEW MEXICO, USA:ARIZONA | 0.006 4 30 | country
+    home region:USA/NEW MEXICO, region:USA/ARIZONA | 0.006 4 30 | country
     # A horno: a beehive oven of adobe beside a pueblo house, a ladder leaning on the flat roof.
     dome 0 0 0 1 1.1 C8A070
     box 0.95 0.3 0 0.05 0.3 0.3 2A1A10
@@ -311,7 +311,7 @@ shape PUEBLO_HORNO
     tube -0.5 0 2.1 -0.9 4 2.1 0.05 3 8A6A48
 
 shape CHILE_RISTRAS
-    home USA:NEW MEXICO, USA:ARIZONA, MEXICO | 0.006 3 20
+    home region:USA/NEW MEXICO, region:USA/ARIZONA, country:MEXICO | 0.006 3 20
     # Ristras of red chiles hanging by the door of an adobe house, a blue door and a turquoise frame.
     box 0 1.6 0 0.5 1.6 2.5 C8A070
     box 0.51 1.1 0 0.02 1.1 0.6 2A6AC8
@@ -321,7 +321,7 @@ shape CHILE_RISTRAS
     blob 0.7 1.8 -1.0 0.12 0.8 0.12 C82A1E
 
 shape MISSION_BELL_MARKER
-    home USA:CALIFORNIA | 0.008 3 12
+    home region:USA/CALIFORNIA | 0.008 3 12
     # A bell of El Camino Real: a cast bell hanging from a crook-shaped post along the old mission road.
     tube 0 0 0 0 3 0 0.06 6 3A4A3A
     tube 0 3 0 0 3.2 0.5 0.05 4 3A4A3A
@@ -330,7 +330,7 @@ shape MISSION_BELL_MARKER
     box 0 1.5 0.06 0.02 0.25 0.2 F2F2EE
 
 shape LIFEGUARD_STAND_CALIFORNIA
-    home USA:CALIFORNIA, USA:HAWAII | 0.006 8 50 | coast
+    home region:USA/CALIFORNIA, region:USA/HAWAII | 0.006 8 50 | coast
     # A California lifeguard stand: a blue-and-white box hut on stilts with a ramp, a rescue buoy hanging by the door.
     mirror
     mirrorx
@@ -343,7 +343,7 @@ shape LIFEGUARD_STAND_CALIFORNIA
 
 shape SURF_VAN
     drives 2 paint 4AB8C8,E8803A,E8D8B0
-    home USA:CALIFORNIA, USA:HAWAII, AUSTRALIA, PORTUGAL, BRAZIL:RIO DE JANEIRO, BRAZIL:SANTA CATARINA, GERMANY:SCHLESWIG-HOLSTEIN, NETHERLANDS, DENMARK | 0.004 4 25 | coast pastel
+    home region:USA/CALIFORNIA, region:USA/HAWAII, country:AUSTRALIA, PORTUGAL, region:BRAZIL/RIO DE JANEIRO, region:BRAZIL/SANTA CATARINA, region:GERMANY/SCHLESWIG-HOLSTEIN, country:NETHERLANDS, DENMARK | 0.004 4 25 | coast pastel
     home NEW ZEALAND
     # A split-window van in two tones, surfboards strapped on the roof rack.
     vehicle
@@ -356,7 +356,7 @@ shape SURF_VAN
     car 0 0 0 0 van A F2F2EE
 
 shape CASINO_NEON_SIGN
-    home USA:NEVADA | 0.006 6 40
+    home region:USA/NEVADA | 0.006 6 40
     # A towering casino sign: a steel pylon with a star on top and rows of light bulbs flashing round its board.
     tube 0 0 0 0 10 0 0.4 6 C8C8C8
     box 0 8 0 0.4 2 3 C83A2A
@@ -367,7 +367,7 @@ shape CASINO_NEON_SIGN
     box 0.32 4.5 0 0.02 0.6 1.4 E8F2F8 glow
 
 shape ALIEN_STATUE
-    home USA:NEVADA, USA:NEW MEXICO | 0.004 4 25
+    home region:USA/NEVADA, region:USA/NEW MEXICO | 0.004 4 25
     # A roadside alien outside a diner on the lonely highway: green, big black eyes, waving a hand at passing cars.
     box 0 0.4 0 0.6 0.4 0.6 C8C8C8
     blob 0 1.6 0 0.35 0.8 0.3 6AC86A
@@ -378,7 +378,7 @@ shape ALIEN_STATUE
     tube 0 1.9 -0.3 0 1.1 -0.5 0.08 4 6AC86A
 
 shape NAVAJO_HOGAN
-    home USA:ARIZONA, USA:NEW MEXICO, USA:UTAH | 0.006 8 60 | country free
+    home region:USA/ARIZONA, region:USA/NEW MEXICO, region:USA/UTAH | 0.006 8 60 | country free
     # A hogan: the eight-sided log house of the Navajo, its domed roof of logs and earth, the door facing east.
     cyl 0 0 0 3 3 2 8 8A6A48
     spire 0 2 0 3.2 1.5 8 A8805A
@@ -386,7 +386,7 @@ shape NAVAJO_HOGAN
     tube -1 3.2 0 -1 3.8 0 0.1 4 6A6A6A
 
 shape TRADING_POST
-    home USA:ARIZONA, USA:NEW MEXICO, USA:UTAH | 0.004 6 40
+    home region:USA/ARIZONA, region:USA/NEW MEXICO, region:USA/UTAH | 0.004 6 40
     # A trading post: a stone and timber store with a false front, a sign painted on the wall, rugs hung out on the porch rail.
     box 0 2 0 3 2 5 B8986A
     box 3.02 3.6 0 0.1 0.8 4.5 B8986A
@@ -399,7 +399,7 @@ shape TRADING_POST
     box 4.92 0.75 1 0.02 0.3 0.6 2A4A6A
 
 shape LOG_RANCH_HOUSE
-    home USA:MONTANA, USA:WYOMING, USA:IDAHO, USA:COLORADO, USA:ALASKA, CANADA:ALBERTA, CANADA:BRITISH COLUMBIA, CANADA:YUKON | 0.006 10 80 | country
+    home region:USA/MONTANA, region:USA/WYOMING, region:USA/IDAHO, region:USA/COLORADO, region:USA/ALASKA, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA, region:CANADA/YUKON | 0.006 10 80 | country
     # A log ranch house: round logs with notched corners, a stone chimney, a covered porch, antlers over the door.
     box 0 1.6 0 3.5 1.6 6 9A7A50
     repeat 6 0 0.55 0
@@ -413,14 +413,14 @@ shape LOG_RANCH_HOUSE
     tube 3.55 2.8 0.6 3.8 3.3 0 0.04 3 E8E0C8
 
 shape ELK_HERD
-    home USA:WYOMING, USA:MONTANA, USA:COLORADO, USA:IDAHO, USA:OREGON, USA:WASHINGTON, CANADA:ALBERTA, CANADA:BRITISH COLUMBIA | 0.005 15 110 | country free
+    home region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/IDAHO, region:USA/OREGON, region:USA/WASHINGTON, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | 0.005 15 110 | country free
     # A herd of elk in a meadow: tawny bodies with dark manes, a bull with great branching antlers.
     animal elk 0 0 0 90 stand scale 1.29 coat A8804A
     animal elk 3 0.85 2 90 graze scale 1.2 coat B8905A
     animal elk -2.5 0.85 -2 90 stand scale 1.2 coat B8905A
 
 shape TIPI_CAMP
-    home USA:SOUTH DAKOTA, USA:NORTH DAKOTA, USA:MONTANA, USA:WYOMING, USA:NEBRASKA, CANADA:SASKATCHEWAN, CANADA:ALBERTA, CANADA:MANITOBA | 0.003 15 90 | country free
+    home region:USA/SOUTH DAKOTA, region:USA/NORTH DAKOTA, region:USA/MONTANA, region:USA/WYOMING, region:USA/NEBRASKA, region:CANADA/SASKATCHEWAN, region:CANADA/ALBERTA, region:CANADA/MANITOBA | 0.003 15 90 | country free
     # Tipis at a powwow ground: tall cones of white canvas painted with bands, their poles crossing at the top.
     spire 0 0 0 2.4 5.5 12 E8E2D0
     ring 6 0
@@ -431,7 +431,7 @@ shape TIPI_CAMP
     halo 5 1 3 1.65 0.07 14 3A7A4A
 
 shape GRAIN_BINS
-    home USA:IOWA, USA:NEBRASKA, USA:ILLINOIS, USA:INDIANA, USA:MINNESOTA, USA:NORTH DAKOTA, USA:SOUTH DAKOTA, USA:OHIO, USA:WISCONSIN, USA:MISSOURI, CANADA:SASKATCHEWAN, CANADA:MANITOBA, CANADA:ALBERTA, BRAZIL:MATO GROSSO, BRAZIL:GOIAS, BRAZIL:PARANA, ARGENTINA:BUENOS AIRES, ARGENTINA:CORDOBA, ARGENTINA:SANTA FE | 0.008 10 90 | country free
+    home region:USA/IOWA, region:USA/NEBRASKA, region:USA/ILLINOIS, region:USA/INDIANA, region:USA/MINNESOTA, region:USA/NORTH DAKOTA, region:USA/SOUTH DAKOTA, region:USA/OHIO, region:USA/WISCONSIN, region:USA/MISSOURI, region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA, region:CANADA/ALBERTA, region:BRAZIL/MATO GROSSO, region:BRAZIL/GOIAS, region:BRAZIL/PARANA, region:ARGENTINA/BUENOS AIRES, region:ARGENTINA/CORDOBA, region:ARGENTINA/SANTA FE | 0.008 10 90 | country free
     # A cluster of corrugated steel grain bins with conical tops, a leg and auger standing over them.
     cyl 0 0 -4 2.5 2.5 6 14 C8C8C8 shiny
     spire 0 6 -4 2.6 1.6 14 C8C8C8 shiny
@@ -443,7 +443,7 @@ shape GRAIN_BINS
     tube -3.5 11 -1 0 7.5 -4 0.12 4 9A9A9A
 
 shape CORN_CRIB
-    home USA:IOWA, USA:NEBRASKA, USA:ILLINOIS, USA:INDIANA, USA:OHIO | 0.005 8 70 | country free
+    home region:USA/IOWA, region:USA/NEBRASKA, region:USA/ILLINOIS, region:USA/INDIANA, region:USA/OHIO | 0.005 8 70 | country free
     # A round wire corn crib: a cylinder of wire mesh full of golden ears, a little cap roof on top.
     cyl 0 0 0 2 2 4 12 C8A040
     ring 12 2.02
@@ -451,7 +451,7 @@ shape CORN_CRIB
     spire 0 4 0 2.2 1 12 9A9A9A
 
 shape ROUND_BARN
-    home USA:WISCONSIN, USA:MINNESOTA, USA:IOWA, USA:INDIANA, USA:ILLINOIS, CANADA:QUEBEC | 0.004 15 90 | country free
+    home region:USA/WISCONSIN, region:USA/MINNESOTA, region:USA/IOWA, region:USA/INDIANA, region:USA/ILLINOIS, region:CANADA/QUEBEC | 0.004 15 90 | country free
     # A round barn: a big red drum of boards with a conical roof and a cupola, a few still standing on the dairy farms.
     cyl 0 0 0 7 7 6 20 A82A22
     spire 0 6 0 7.3 4.5 20 5A5A58
@@ -460,7 +460,7 @@ shape ROUND_BARN
     box 7 1.6 0 0.1 1.6 1.4 F2F2EE
 
 shape ICE_FISHING_SHANTIES
-    home USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:NORTH DAKOTA, CANADA:MANITOBA, CANADA:ONTARIO, CANADA:SASKATCHEWAN, CANADA:QUEBEC, RUSSIA:NORTHWEST RUSSIA, RUSSIA:SIBERIA, FINLAND, SWEDEN, ESTONIA, LATVIA | 0.004 15 90 | cold
+    home region:USA/MINNESOTA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/NORTH DAKOTA, region:CANADA/MANITOBA, region:CANADA/ONTARIO, region:CANADA/SASKATCHEWAN, region:CANADA/QUEBEC, region:RUSSIA/NORTHWEST RUSSIA, region:RUSSIA/SIBERIA, country:FINLAND, SWEDEN, ESTONIA, LATVIA | 0.004 15 90 | cold
     # Ice fishing shanties out on the frozen lake: little painted huts with stovepipes, a pickup parked between them.
     box 0 0.02 0 8 0.02 10 E8EEF2
     box 0 1.1 -3 1 1.1 1.2 C83A2A
@@ -472,7 +472,7 @@ shape ICE_FISHING_SHANTIES
     gable -3 2 4 1 1.2 0.5 0.1 4A4A50 3A8A4A
 
 shape LAKE_CABIN_DOCK
-    home USA:MINNESOTA, USA:MICHIGAN, USA:WISCONSIN, USA:MAINE, USA:NEW YORK, CANADA:ONTARIO, CANADA:QUEBEC, CANADA:MANITOBA | 0.006 8 60 | country away
+    home region:USA/MINNESOTA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/MAINE, region:USA/NEW YORK, region:CANADA/ONTARIO, region:CANADA/QUEBEC, region:CANADA/MANITOBA | 0.006 8 60 | country away
     # A lake cabin: brown boards, a screened porch, a wooden dock running out into the water, two chairs at its end.
     box 0 1.4 0 3 1.4 4 7A5A3A
     gable 0 2.8 0 3.2 4.2 1.6 0.4 3A5A3A 7A5A3A
@@ -483,7 +483,7 @@ shape LAKE_CABIN_DOCK
     box 9.6 0.6 -0.3 0.2 0.2 0.2 2A6AC8
 
 shape BROWNSTONE_FIRE_ESCAPES
-    home USA:NEW YORK, USA:NEW JERSEY, USA:PENNSYLVANIA, USA:MARYLAND, USA:MASSACHUSETTS, USA:ILLINOIS | 0.008 4 40 | town
+    home region:USA/NEW YORK, region:USA/NEW JERSEY, region:USA/PENNSYLVANIA, region:USA/MARYLAND, region:USA/MASSACHUSETTS, region:USA/ILLINOIS | 0.008 4 40 | town
     # A brownstone walk-up: dark red-brown stone, a stoop of steps to the door, black iron fire escapes zigzagging down its front.
     box 0 6 0 4 6 4 7A4A3A
     windows 4.02 1.5 -4 0 1 8 10 0.5 3
@@ -497,7 +497,7 @@ shape BROWNSTONE_FIRE_ESCAPES
     box 0 12.3 0 4.1 0.3 4.1 6A3A2A
 
 shape ROOFTOP_WATER_TANK
-    home USA:NEW YORK | 0.008 6 50 | town
+    home region:USA/NEW YORK | 0.008 6 50 | town
     # A city block with a wooden water tank on its roof: a barrel of cedar staves on steel legs under a conical cap.
     box 0 8 0 4 8 5 9A6A50
     windows 4.02 1.5 -5 0 1 10 14 0.5 3
@@ -510,7 +510,7 @@ shape ROOFTOP_WATER_TANK
     spire 0 21 0 1.7 1.2 12 5A5A58
 
 shape HOT_DOG_CART
-    home USA:NEW YORK, USA:ILLINOIS, USA:DISTRICT OF COLUMBIA | 0.006 3 15 | town
+    home region:USA/NEW YORK, region:USA/ILLINOIS, region:USA/DISTRICT OF COLUMBIA | 0.006 3 15 | town
     # A street hot dog cart: a steel box on two wheels, a big striped umbrella, the menu pasted on its side.
     busbody 0 0.9 0 0.6 0.5 1.1 C8C8C8 shiny
     box 0.61 0.95 0.2 0.0255 0.3 0.6 F2C21E
@@ -521,7 +521,7 @@ shape HOT_DOG_CART
     wheel 0.64 0.35 -0.6 0.35 2A2A2A
 
 shape TIKI_STATUES
-    home USA:HAWAII | 0.006 4 30
+    home region:USA/HAWAII | 0.006 4 30
     # Carved ki'i: tall wooden figures with wide grimacing mouths and crested heads guarding a garden.
     tube 0 0 -1 0 2.8 -1 0.35 8 6A4A2A
     blob 0.3 2.2 -1 0.08 0.18 0.28 1E1A14
@@ -533,7 +533,7 @@ shape TIKI_STATUES
     blob 0 2.4 1 0.32 0.25 0.32 7A5A3A
 
 shape SHAVE_ICE_STAND
-    home USA:HAWAII | 0.006 3 20
+    home region:USA/HAWAII | 0.006 3 20
     # A shave ice stand: a little painted hut with a hatch, a sign in rainbow colours, a bench under a palm.
     box 0 1.3 0 1.4 1.3 1.8 F2F2EE
     box 1.41 1.4 0 0.02 0.5 1.2 3A3A40
@@ -545,7 +545,7 @@ shape SHAVE_ICE_STAND
     fronds 4.4 7 2.4 8 3 0.6 3E7A2E
 
 shape TOTEM_POLE
-    home USA:ALASKA, USA:WASHINGTON, CANADA:BRITISH COLUMBIA, CANADA:YUKON | 0.003 6 40
+    home region:USA/ALASKA, region:USA/WASHINGTON, region:CANADA/BRITISH COLUMBIA, region:CANADA/YUKON | 0.003 6 40
     # A totem pole of the Northwest Coast: carved animal figures stacked one on another, painted black, red and teal, wings spread at the top.
     tube 0 0 0 0 9 0 0.45 8 8A6A48
     repeat 4 0 2 0
@@ -560,7 +560,7 @@ shape TOTEM_POLE
     blob 0 9.5 0 0.4 0.4 0.45 8A6A48
 
 shape FLOATPLANE
-    home USA:ALASKA, CANADA:BRITISH COLUMBIA, CANADA:YUKON, CANADA:ONTARIO, CANADA:QUEBEC | 0.004 30 110 | water free
+    home region:USA/ALASKA, region:CANADA/BRITISH COLUMBIA, region:CANADA/YUKON, region:CANADA/ONTARIO, region:CANADA/QUEBEC | 0.004 30 110 | water free
     # A bush floatplane moored at the lake shore: a high wing, a single propeller, two big floats under it.
     box 0 2 0 0.6 0.6 2.4 F2C21E
     box 0 2.7 0.4 5 0.08 0.8 F2C21E
@@ -573,7 +573,7 @@ shape FLOATPLANE
     box 0 2 2.45 0.02 0.8 0.08 2A2A2A
 
 shape CACHE_ON_STILTS
-    home USA:ALASKA, CANADA:YUKON | 0.004 8 60 | country free
+    home region:USA/ALASKA, region:CANADA/YUKON | 0.004 8 60 | country free
     # A raised cache: a tiny log storehouse on a single tall post, safe from bears, a ladder leaning against it.
     tube 0 0 0 0 3 0 0.2 6 6A5A48
     box 0 3.6 0 1 0.6 1 7A5A3A
@@ -582,7 +582,7 @@ shape CACHE_ON_STILTS
     tube 1.8 0 -0.3 0.9 3.2 -0.3 0.04 3 8A6A48
 
 shape ESPRESSO_HUT
-    home USA:WASHINGTON, USA:OREGON | 0.006 3 20 | town pastel
+    home region:USA/WASHINGTON, region:USA/OREGON | 0.006 3 20 | town pastel
     # A drive-through espresso hut: a tiny painted kiosk with service windows on both sides and a hand-lettered sign.
     box 0 1.3 0 1.2 1.3 1.8 A
     box 1.21 1.6 0 0.02 0.5 0.8 B8CCD8 glass
@@ -593,7 +593,7 @@ shape ESPRESSO_HUT
 
 shape LOGGING_TRUCK
     drives 3 lorry country pace 0.8
-    home USA:OREGON, USA:WASHINGTON, USA:IDAHO, USA:MONTANA, CANADA:BRITISH COLUMBIA | 0.004 6 40 | country
+    home region:USA/OREGON, region:USA/WASHINGTON, region:USA/IDAHO, region:USA/MONTANA, region:CANADA/BRITISH COLUMBIA | 0.004 6 40 | country
     home FINLAND, SWEDEN, NORWAY
     # A logging truck parked at the pull-out, its trailer stacked with long fir logs chained down.
     vehicle
@@ -612,7 +612,7 @@ shape LOGGING_TRUCK
     tube 1 0.5 4.6 1.25 0.5 4.6 0.5 10 1E1E1E
 
 shape ROUTE_SHIELD_SIGN
-    home USA:ILLINOIS, USA:MISSOURI, USA:OKLAHOMA, USA:TEXAS, USA:NEW MEXICO, USA:ARIZONA, USA:CALIFORNIA | 0.004 3 15
+    home region:USA/ILLINOIS, region:USA/MISSOURI, region:USA/OKLAHOMA, region:USA/TEXAS, region:USA/NEW MEXICO, region:USA/ARIZONA, region:USA/CALIFORNIA | 0.004 3 15
     # A historic route shield on its post: black numbers on a white shield, the old highway's name above.
     tube 0 0 0 0 2.6 0 0.05 4 9A9A9A
     blob 0.03 2.9 0 0.02 0.5 0.45 F2F2F2
@@ -621,7 +621,7 @@ shape ROUTE_SHIELD_SIGN
     box 0.04 3.25 0 0.01 0.08 0.4 1E1E1E
 
 shape INUKSHUK
-    home CANADA, USA:ALASKA | 0.004 4 50 | country free
+    home CANADA, region:USA/ALASKA | 0.004 4 50 | country free
     # An inukshuk: stones piled in the shape of a person with outstretched arms, a marker on the open land.
     mirror
     box 0 0.6 0.4 0.25 0.6 0.25 8A8680
@@ -640,7 +640,7 @@ shape CANADIAN_FLAG_POLE
     blob 0.03 7.4 1.1 0.01 0.32 0.22 D8202A
 
 shape QUEBEC_TIN_ROOF_CHURCH
-    home CANADA:QUEBEC, CANADA:NEW BRUNSWICK | 0.004 10 80
+    home region:CANADA/QUEBEC, region:CANADA/NEW BRUNSWICK | 0.004 10 80
     # A village church of Quebec: grey stone walls, a steep roof and twin spires of shining tin.
     box 0 4 0 4 4 8 9A9488
     gable 0 8 0 4 8 3.5 0.3 C8C8D0 9A9488
@@ -652,7 +652,7 @@ shape QUEBEC_TIN_ROOF_CHURCH
     blob 4.02 4.5 0 0.03 1.0 1.0 3A4A5A
 
 shape JELLY_BEAN_HOUSES
-    home CANADA:NEWFOUNDLAND AND LABRADOR, CANADA:NOVA SCOTIA | 0.01 4 40 | town
+    home region:CANADA/NEWFOUNDLAND AND LABRADOR, region:CANADA/NOVA SCOTIA | 0.01 4 40 | town
     # A row of jelly bean houses: wooden town houses painted red, yellow, blue and green, white trim, steep roofs.
     box 0 3 -4.5 3 3 2.2 C83A2A
     box 0 3 0 3 3 2.2 F2C21E
@@ -663,7 +663,7 @@ shape JELLY_BEAN_HOUSES
     gable 0 6 4.5 3.1 2.3 2 0.2 3A3A40 2A8AC8
 
 shape FISHING_STAGE
-    home CANADA:NEWFOUNDLAND AND LABRADOR, CANADA:NOVA SCOTIA, CANADA:NEW BRUNSWICK | 0.006 6 50 | coast shore
+    home region:CANADA/NEWFOUNDLAND AND LABRADOR, region:CANADA/NOVA SCOTIA, region:CANADA/NEW BRUNSWICK | 0.006 6 50 | coast shore
     # A fishing stage: a red shed of weathered boards out on spindly poles over the water, dories tied up below.
     repeat 3 0 0 2
     mirrorx
@@ -674,7 +674,7 @@ shape FISHING_STAGE
     tbox 3.5 0 1 0.5 1.6 3.5 0.5 1 0.7 1.8 F2F2EE
 
 shape ACADIAN_FLAG_HOUSE
-    home CANADA:NEW BRUNSWICK, CANADA:NOVA SCOTIA, CANADA:PRINCE EDWARD ISLAND | 0.006 6 50 | country
+    home region:CANADA/NEW BRUNSWICK, region:CANADA/NOVA SCOTIA, region:CANADA/PRINCE EDWARD ISLAND | 0.006 6 50 | country
     # An Acadian house flying the blue, white and red flag with its golden star, the porch painted to match.
     box 0 1.8 0 3 1.8 4.5 F2F2EE
     windows 3.02 0.3 -4 0 1 8 3.2 0.4 2.4
@@ -687,7 +687,7 @@ shape ACADIAN_FLAG_HOUSE
     box 3.02 0.3 0 0.02 0.3 4.5 1E3A8A
 
 shape CANOE_RACK
-    home CANADA:ONTARIO, CANADA:MANITOBA, CANADA:QUEBEC, CANADA:SASKATCHEWAN, USA:MINNESOTA, USA:MAINE | 0.005 4 40 | country
+    home region:CANADA/ONTARIO, region:CANADA/MANITOBA, region:CANADA/QUEBEC, region:CANADA/SASKATCHEWAN, region:USA/MINNESOTA, region:USA/MAINE | 0.005 4 40 | country
     # Canoes upside down on a rack by the lake: red, green and natural cedar, paddles leaning beside them.
     mirror
     tube 0 0 1.5 0 1.4 1.5 0.06 4 6A5A48
@@ -698,7 +698,7 @@ shape CANOE_RACK
     tube 0.6 0 2 0.7 1.6 2 0.03 3 B8905A
 
 shape PRAIRIE_ONION_CHURCH
-    home CANADA:SASKATCHEWAN, CANADA:MANITOBA, CANADA:ALBERTA | 0.003 15 100 | country
+    home region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA, region:CANADA/ALBERTA | 0.003 15 100 | country
     # A Ukrainian church on the prairie: white boards, silver onion domes on little drums, alone among the wheat.
     box 0 2.5 0 3 2.5 4 F2F2F2
     gable 0 5 0 3 4 1.6 0.3 C8C8D0 F2F2F2
@@ -711,7 +711,7 @@ shape PRAIRIE_ONION_CHURCH
     blob 0 6.3 4.2 0.65 0.6 0.65 C8C8D0 shiny
 
 shape SNOWMOBILES
-    home CANADA:YUKON, CANADA:NUNAVUT, CANADA:QUEBEC, USA:ALASKA, CANADA:MANITOBA | 0.004 4 30 | cold
+    home region:CANADA/YUKON, region:CANADA/NUNAVUT, region:CANADA/QUEBEC, region:USA/ALASKA, region:CANADA/MANITOBA | 0.004 4 30 | cold
     # Snowmobiles parked in front of a cabin, a sled hitched to one, fuel cans on the sled.
     box 0 0.5 0 0.5 0.3 1.2 C83A2A
     box 0 0.85 0.5 0.4 0.15 0.4 2A2A2A
@@ -724,12 +724,12 @@ shape SNOWMOBILES
     cyl 0 0.42 -2.4 0.2 0.2 0.4 8 D84A2A
 
 shape POLAR_BEAR
-    home CANADA:MANITOBA, CANADA:NUNAVUT, USA:ALASKA, NORWAY:SVALBARD | 0.003 15 90 | country free
+    home region:CANADA/MANITOBA, region:CANADA/NUNAVUT, region:USA/ALASKA, region:NORWAY/SVALBARD | 0.003 15 90 | country free
     # A polar bear ambling over the snow, cream white, its long neck and small head swinging low.
     animal polarbear 0 0 0 90 walk scale 1.3 coat F2EEE2
 
 shape DOG_SLED
-    home CANADA:NUNAVUT, CANADA:YUKON, USA:ALASKA, GREENLAND | 0.003 6 40 | cold
+    home region:CANADA/NUNAVUT, region:CANADA/YUKON, region:USA/ALASKA, country:GREENLAND | 0.003 6 40 | cold
     # A dog team resting in front of its sled: huskies in a double line along the gangline, the sled with its basket and handlebar.
     box 0 0.3 -3 0.4 0.05 1.3 8A6A48
     mirrorx

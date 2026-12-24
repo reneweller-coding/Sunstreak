@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Everyday.h"
+#include "Where.h"
 
 #include "Data.h"
 #include "Rng.h"
@@ -352,25 +353,20 @@ EverydayData parseEveryday( const std::string &text )
             if ( to ) *to = std::strtof( v[1].c_str(), &end );
             good = good && to && end && *end == 0 && *to >= 0.0f && *to <= 60.0f;
         }
-        // Scopes: fleet:NAME or country:NAME, several names after one colon.
-        const std::string scope = f.empty() ? std::string() : f[0];
-        const size_t      colon = scope.find( ':' );
-        const std::string kind = colon == std::string::npos ? std::string() : scope.substr( 0, colon );
-        if ( !good || ( kind != "fleet" && kind != "country" ) )
+        // Scopes: fleets and countries, one mix for each name (data/README.txt).
+        const std::vector<WhereWord> words = f.empty() ? std::vector<WhereWord>() : whereWords( f[0] );
+        if ( !good || words.empty() )
         {
             ++out.m_errors;
             continue;
         }
-        for ( const std::string &name : splitLine( scope.substr( colon + 1 ), ',' ) )
+        for ( const WhereWord &w : words )
         {
-            bool known = false;
-            if ( kind == "fleet" )
-                for ( int k = 0; k < static_cast<int>( FleetE::COUNT ); ++k )
-                    known = known || name == fleetName( static_cast<FleetE>( k ) );
-            else
-                known = countryIndex( name.c_str() ) >= 0;
+            const bool fleet = w.m_kind == WhereKindE::FLEET;
+            const bool known = !w.m_not && ( fleet ? fleetByName( w.m_name ) >= 0
+                                                   : w.m_kind == WhereKindE::COUNTRY && countryIndex( w.m_name.c_str() ) >= 0 );
             if ( known )
-                out.m_mixes.push_back( { kind + ":" + name, mix } );
+                out.m_mixes.push_back( { ( fleet ? "fleet:" : "country:" ) + w.m_name, mix } );
             else
                 ++out.m_errors;
         }

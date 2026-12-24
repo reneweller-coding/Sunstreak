@@ -1,10 +1,10 @@
-# What people say on the road, in plain letters: a country (as data/countries.txt writes it), or fleet:NAME for the
-# countries of a fleet without a line of their own, or "default". Fields:
+# What people say on the road, in plain letters: a country, fleet:NAME for the countries of a part of the world without a
+# line of their own, or "all" (data/README.txt). Fields:
 #   COUNTRY | hello | thank you | a challenge to race | a taunt for the loser | a grumble when beaten | first names
 # Hitchhikers greet and thank; the local hero, a driver of the country, challenges you at a checkpoint, taunts you when
 # he gets to the next one first and grumbles when you do. Names are first names only (the heroes are made up).
 
-default | HELLO | THANKS | RACE YOU! | TOO SLOW! | DAMN! | ALEX, SAM, CHRIS, ROBIN
+all | HELLO | THANKS | RACE YOU! | TOO SLOW! | DAMN! | ALEX, SAM, CHRIS, ROBIN
 fleet:LATIN | HOLA | GRACIAS | A VER QUIEN GANA! | TORTUGA! | AY CARAY! | DIEGO, MATEO, JAVIER, LUCIA
 fleet:ARABIA | MARHABA | SHUKRAN | YALLA, SIBAQ! | SULHUFAH! | YA SALAM! | KARIM, OMAR, YOUSSEF, LAYLA
 fleet:EASTERN | PRIVET | SPASIBO | DAVAI, GONKA! | CHEREPAKHA! | BLIN! | DIMA, ARMAN, TIMUR, NIKA

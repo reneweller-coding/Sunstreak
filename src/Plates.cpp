@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <map>
+#include <set>
 
 namespace sunstreak
 {
@@ -271,7 +272,7 @@ const PlateData &data()
                     continue;
                 }
                 LifeScene where;
-                if ( blank == std::string::npos || f.size() < 2 || !lifeParseWhere( f[0].substr( blank + 1 ), where ) )
+                if ( blank == std::string::npos || f.size() < 2 || !lifeParseWhere( f[0].substr( blank + 1 ), where, "plates.txt", line ) )
                 {
                     ++g_errors;
                     continue;
@@ -316,18 +317,14 @@ const PlateData &data()
                 if ( !ok ) ++g_errors;
             }
             // A country's codes together: for its places without a line, and for its cars abroad.
-            std::map<std::string, std::string> countryOfPlace;
-            for ( int b = 0; b < biomeCount(); ++b )
-            {
-                const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
-                if ( d.m_country && d.m_name ) countryOfPlace[d.m_name] = d.m_country;
-            }
             for ( const PlateList &list : out.m_codes )
-                for ( const std::string &place : list.m_where.m_places )
+            {
+                std::set<std::string> named;   // two places of one name on the road count once
+                for ( const int place : list.m_where.m_where.m_in.m_places )
                 {
-                    const auto at = countryOfPlace.find( place );
-                    if ( at == countryOfPlace.end() ) continue;
-                    auto &pool = out.m_pool[at->second];
+                    const BiomeDef &at = biomeDef( static_cast<BiomeE>( place ) );
+                    if ( !at.m_country || !named.insert( at.m_name ).second ) continue;
+                    auto &pool = out.m_pool[at.m_country];
                     for ( const auto &[code, weight] : list.m_items )
                     {
                         const auto same = std::find_if( pool.begin(), pool.end(),
@@ -338,6 +335,7 @@ const PlateData &data()
                             same->second += weight;
                     }
                 }
+            }
             return out;
         } );
 }
@@ -354,7 +352,7 @@ int rank( const LifeScene &where, const PlateContext &car )
     c.m_fleet = car.m_fleet;
     c.m_country = car.m_country;
     c.m_region = car.m_region;
-    c.m_place = car.m_place;
+    c.m_is = car.m_is;
     return lifeParticular( where, c );
 }
 
@@ -658,7 +656,7 @@ PlateContext plateContext( BiomeE place )
     PlateContext    c;
     c.m_country = d.m_country;
     c.m_region = d.m_region;
-    c.m_place = d.m_name;
+    c.m_is = d.m_is;
     c.m_fleet = countryInfo( d.m_country ).m_fleet;
     return c;
 }
@@ -668,6 +666,7 @@ PlateContext plateContextOf( const char *country )
     PlateContext c;
     c.m_country = country;
     c.m_fleet = countryInfo( country ).m_fleet;
+    c.m_is = countryPlace( country );
     return c;
 }
 

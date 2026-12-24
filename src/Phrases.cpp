@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Phrases.h"
+#include "Where.h"
 
 #include "Biome.h"
 #include "Data.h"
@@ -41,9 +42,12 @@ const PhraseMapT &phrases()
                     ++g_phraseErrors;
                     continue;
                 }
-                const bool known =
-                    f[0] == "default" || f[0].rfind( "fleet:", 0 ) == 0 ||
-                    ( countryInfo( f[0].c_str() ).m_name && std::string( countryInfo( f[0].c_str() ).m_name ) == f[0] );
+                // One word: "all", a part of the world or a country (data/README.txt).
+                const std::vector<WhereWord> words = whereWords( f[0] );
+                const bool known = words.size() == 1 && !words[0].m_not &&
+                                   ( f[0] == "all" ||
+                                     ( words[0].m_kind == WhereKindE::FLEET && fleetByName( words[0].m_name ) >= 0 ) ||
+                                     countryIndex( f[0].c_str() ) >= 0 );
                 if ( !known ) ++g_phraseErrors;
                 Phrases p{ f[1], f[2], f[3], f[4], f[5], {} };
                 for ( const std::string &name : splitLine( f[6], ',' ) )
@@ -51,10 +55,10 @@ const PhraseMapT &phrases()
                 if ( p.m_names.empty() ) ++g_phraseErrors;
                 out[f[0]] = std::move( p );
             }
-            if ( !out.count( "default" ) )
+            if ( !out.count( "all" ) )
             {
                 ++g_phraseErrors;
-                out["default"] = Phrases{ "HELLO", "THANKS", "RACE YOU!", "TOO SLOW!", "DAMN!", { "ALEX" } };
+                out["all"] = Phrases{ "HELLO", "THANKS", "RACE YOU!", "TOO SLOW!", "DAMN!", { "ALEX" } };
             }
             return out;
         } );
@@ -69,17 +73,10 @@ const Phrases &phrasesOf( const char *country )
     {
         auto it = all.find( country );
         if ( it != all.end() ) return it->second;
-        static const char *const fleets[] = { "EUROPE",     "NORTH_AMERICA",  "BRITISH",   "LATIN",
-                                              "SOUTH_ASIA", "SOUTHEAST_ASIA", "EAST_ASIA", "OCEANIA",
-                                              "AFRICA",     "ARABIA",         "EASTERN",   "ISLANDS" };
-        const size_t             fleet = static_cast<size_t>( countryInfo( country ).m_fleet );
-        if ( fleet < std::size( fleets ) )
-        {
-            it = all.find( std::string( "fleet:" ) + fleets[fleet] );
-            if ( it != all.end() ) return it->second;
-        }
+        it = all.find( std::string( "fleet:" ) + fleetName( countryInfo( country ).m_fleet ) );
+        if ( it != all.end() ) return it->second;
     }
-    return all.at( "default" );
+    return all.at( "all" );
 }
 
 int phraseErrors()

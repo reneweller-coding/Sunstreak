@@ -40,7 +40,7 @@ shape BELISHA_BEACONS
     box 0.5 0.01 -1.2 0.3 0.01 0.25 F2F2F2
 
 shape HIGHLAND_BOTHY
-    home SCOTLAND, NEW ZEALAND:OTAGO, NEW ZEALAND:CANTERBURY, NEW ZEALAND:SOUTHLAND | 0.004 8 60 | country away
+    home SCOTLAND, region:NEW ZEALAND/OTAGO, region:NEW ZEALAND/CANTERBURY, region:NEW ZEALAND/SOUTHLAND | 0.004 8 60 | country away
     # A bothy in the glen: a tiny stone shelter with a tin roof and a chimney, alone by the burn below the hills.
     box 0 1.2 0 2.2 1.2 3.2 8A8478
     gable 0 2.4 0 2.4 3.4 1.2 0.2 6A6A6A 8A8478
@@ -50,7 +50,7 @@ shape HIGHLAND_BOTHY
     box 4 0.02 0 0.8 0.02 6 4A6A7A water
 
 shape RED_DEER_STAGS
-    home SCOTLAND, ENGLAND:NORTH WEST, IRELAND, GERMANY, POLAND, HUNGARY, CZECHIA, AUSTRIA, NORWAY, DENMARK | 0.004 8 60 | country free
+    home SCOTLAND, region:ENGLAND/NORTH WEST, country:IRELAND, GERMANY, POLAND, HUNGARY, CZECHIA, AUSTRIA, NORWAY, DENMARK | 0.004 8 60 | country free
     # Red deer stags on the hillside: big russet deer with shaggy necks and wide branching antlers, one raising its head to roar.
     animal stag 0 0 0 90 stand scale 1.15 coat 8A4A2A
     animal deer 1.6 0 2 90 graze scale 1.3 coat 8A4A2A
@@ -76,7 +76,7 @@ shape CURRACHS
     blob 2 0.15 0 1 0.3 6 9A9690 0.5
 
 shape SEASIDE_PIER
-    home ENGLAND:SOUTH WEST, ENGLAND:NORTH WEST, ENGLAND:EAST OF ENGLAND, ENGLAND:YORKSHIRE, ENGLAND:NORTH EAST, WALES | 0.002 20 80 | coast shore
+    home region:ENGLAND/SOUTH WEST, region:ENGLAND/NORTH WEST, region:ENGLAND/EAST OF ENGLAND, region:ENGLAND/YORKSHIRE, region:ENGLAND/NORTH EAST, country:WALES | 0.002 20 80 | coast shore
     # A Victorian pleasure pier striding out over the sea on iron legs, a domed pavilion at its end and a row of lamps along its rails.
     # (placement: turned 180 degrees: its water side is +x)
     box 12 5 0 12 0.2 2.5 C8B898
@@ -115,7 +115,7 @@ shape HAY_HESJER
     gable -6 4 0 2.7 3.7 1.5 0.3 3A3A3A 9A2A1E
 
 shape SALMON_PEN_RINGS
-    home NORWAY, SCOTLAND, CHILE:LOS LAGOS, CHILE:AYSEN, ICELAND, IRELAND | 0.004 30 120 | water free
+    home NORWAY, SCOTLAND, region:CHILE/LOS LAGOS, region:CHILE/AYSEN, country:ICELAND, IRELAND | 0.004 30 120 | water free
     # A salmon farm in the fjord: big round floating pens of black plastic tubes in a row, a feed barge moored beside them.
     halo 0 0.1 -12 6 0.25 16 2A2A2A
     halo 0 0.1 0 6 0.25 16 2A2A2A
@@ -126,7 +126,7 @@ shape SALMON_PEN_RINGS
     box 9 3.5 0 1.5 0.6 2 C8C8C0
 
 shape LAKE_ROWBOAT
-    home FINLAND, SWEDEN, NORWAY, ESTONIA, RUSSIA:NORTHWEST RUSSIA, CANADA:ONTARIO, CANADA:QUEBEC | 0.006 4 40 | country away
+    home FINLAND, SWEDEN, NORWAY, ESTONIA, region:RUSSIA/NORTHWEST RUSSIA, region:CANADA/ONTARIO, region:CANADA/QUEBEC | 0.006 4 40 | country away
     # A wooden rowboat pulled up at a little jetty on the lake shore, the birches leaning over the still water.
     box 3 0.02 0 3 0.02 6 3A5A6A water
     box 2.5 0.4 0 2.5 0.06 0.6 8A7A60
@@ -140,7 +140,7 @@ shape LAKE_ROWBOAT
     blob -1.2 5.5 -3.2 1.2 1.6 1.2 6A9A3A 0.4
 
 shape HOT_POT_POOL
-    home ICELAND, NEW ZEALAND:WAIKATO, NEW ZEALAND:BAY OF PLENTY | 0.006 4 40 | country
+    home ICELAND, region:NEW ZEALAND/WAIKATO, region:NEW ZEALAND/BAY OF PLENTY | 0.006 4 40 | country
     # A natural hot pot in the lava field: a small stone-rimmed pool steaming in the cold air, a little changing hut beside it.
     cyl 0 0 0 2.2 2.2 0.4 12 6A6460
     cyl 0 0.4 0 1.9 1.9 0.02 12 6AB8C8 water
@@ -193,7 +193,7 @@ shape BOG_BOARDWALK
     box -6.5 4.5 0 0.85 0.05 0.85 4A3A30
 
 shape FISH_SMOKEHOUSE
-    home ESTONIA, LATVIA, LITHUANIA, POLAND, DENMARK, GERMANY:MECKLENBURG-VORPOMMERN, FINLAND, SWEDEN | 0.004 4 40 | coast
+    home ESTONIA, LATVIA, LITHUANIA, POLAND, DENMARK, region:GERMANY/MECKLENBURG-VORPOMMERN, country:FINLAND, SWEDEN | 0.004 4 40 | coast
     # A fish smokehouse on the shore: a small dark timber hut with tall square chimneys trailing smoke, smoked fish sold at the hatch.
     box 0 1.5 0 2 1.5 3 4A3A2A
     gable 0 3 0 2.2 3.2 1.2 0.2 3A3A3A 4A3A2A

@@ -883,7 +883,7 @@ shape VE_CN_PAGODA
     blob 0 13.2 0 0.3 0.3 0.3 D8A830
 
 shape VE_TIBET_GOMPA
-    home CHINA:TIBET, CHINA:QINGHAI, MONGOLIA | 0.002 15 90 | country
+    home region:CHINA/TIBET, region:CHINA/QINGHAI, country:MONGOLIA | 0.002 15 90 | country
     # A small Tibetan monastery hall: white battered walls, black window frames, a dark red frieze and golden roof ornaments.
     tbox -0.4 0 0 3.2 4.2 -0.4 5.4 0 2.9 3.9 F2EEE4
     box -0.4 5.9 0 3 0.5 4 7A2A20

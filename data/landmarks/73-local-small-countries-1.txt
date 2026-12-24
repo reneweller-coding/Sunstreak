@@ -173,7 +173,7 @@ shape PASTEL_HILLSIDE_HOUSES
     blob -6 1 0 4 1.2 7 7A6A4A 0.4
 
 shape OFFSHORE_RIG
-    home EQUATORIAL GUINEA, GABON, ANGOLA, NIGERIA, CONGO, NORWAY, SCOTLAND, BRAZIL:RIO DE JANEIRO | 0.002 60 200 | water free
+    home EQUATORIAL GUINEA, GABON, ANGOLA, NIGERIA, CONGO, NORWAY, SCOTLAND, region:BRAZIL/RIO DE JANEIRO | 0.002 60 200 | water free
     # An oil platform out at sea: a steel deck on four legs, a derrick tower, cranes and a flare boom burning at its end.
     mirror
     mirrorx
@@ -272,7 +272,7 @@ repeat 3 0 0 1.2
 person 0.5 0 -1.6 0 stand man top tshirt 3AA8C8 bottom trousers 3A3A3A skin 3A2A1E
 
 shape TAMIL_KOVIL
-    home MAURITIUS, SRI LANKA, INDIA:TAMIL NADU, MALAYSIA, SINGAPORE, FIJI, GUYANA, SURINAME | 0.003 3 25 | country
+    home MAURITIUS, SRI LANKA, region:INDIA/TAMIL NADU, country:MALAYSIA, SINGAPORE, FIJI, GUYANA, SURINAME | 0.003 3 25 | country
     # A small Tamil temple: a white shrine with a tiered gateway tower crowded with painted gods, a red and white striped wall round it.
     box 0 1.2 2 2 1.2 3 F2F2EE
     tbox 0 0 -3 1.8 1.2 0 6 -3 0.8 0.5 E8C890

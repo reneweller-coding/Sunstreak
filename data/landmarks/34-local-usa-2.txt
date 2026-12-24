@@ -1,7 +1,7 @@
 # More local things of the United States, state by state.
 
 shape CONCH_HOUSE
-    home USA:FLORIDA | 0.008 4 40 | pastel
+    home region:USA/FLORIDA | 0.008 4 40 | pastel
     # A Key West conch house: a wooden cottage on piers, louvred shutters, a tin roof, a porch with gingerbread trim.
     box 0 0.3 0 3 0.3 4 9A9488
     box 0 1.9 0 2.8 1.3 3.8 A
@@ -14,13 +14,13 @@ shape CONCH_HOUSE
     box 4.15 2.75 0 0.04 0.1 3.7 F2F2F2
 
 shape ALLIGATOR
-    home USA:FLORIDA, USA:LOUISIANA, USA:GEORGIA, USA:SOUTH CAROLINA, USA:MISSISSIPPI, USA:ALABAMA | 0.004 6 40 | country free
+    home region:USA/FLORIDA, region:USA/LOUISIANA, region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/MISSISSIPPI, region:USA/ALABAMA | 0.004 6 40 | country free
     # An alligator sunning on the canal bank: dark and armoured, its long snout and tail flat on the mud.
     box 0 0.02 1.5 2 0.02 3 4A5A3A water
     animal alligator 0 0 0 90 lie scale 0.75 coat 3A4030
 
 shape PEACH_STAND
-    home USA:GEORGIA, USA:SOUTH CAROLINA, USA:ALABAMA, USA:NORTH CAROLINA | 0.006 3 25 | country
+    home region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/ALABAMA, region:USA/NORTH CAROLINA | 0.006 3 25 | country
     # A roadside peach stand: a wooden shed with baskets of peaches, a giant painted peach on its sign.
     box 0 1.2 0 1.2 1.2 2.5 8A6A48
     quad -1.2 2.6 -2.7 -1.2 2.6 2.7 2.2 2.3 2.7 2.2 2.3 -2.7 9AA0A8 shiny
@@ -36,7 +36,7 @@ shape PEACH_STAND
     blob 3.08 3.45 2.6 0.05 0.12 0.25 4A8A3A
 
 shape COTTON_MODULES
-    home USA:TEXAS, USA:MISSISSIPPI, USA:ALABAMA, USA:GEORGIA, USA:ARKANSAS, USA:LOUISIANA, UZBEKISTAN, TURKMENISTAN, TAJIKISTAN | 0.006 8 70 | country
+    home region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/GEORGIA, region:USA/ARKANSAS, region:USA/LOUISIANA, country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN | 0.006 8 70 | country
     # A cotton field at harvest: rows of plants white with bolls, and the round modules wrapped in yellow at the edge.
     repeat 8 0 0 1
     box -3 0.5 -3.5 4 0.45 0.25 5A5A40
@@ -46,7 +46,7 @@ shape COTTON_MODULES
     tube 3 1.1 -2.6 3 1.1 -1.0 1.1 12 F2C21E
 
 shape BOURBON_RICKHOUSE
-    home USA:KENTUCKY, USA:TENNESSEE | 0.004 12 90 | country
+    home region:USA/KENTUCKY, region:USA/TENNESSEE | 0.004 12 90 | country
     # A bourbon rickhouse: a tall dark warehouse of many storeys with rows of small windows, the barrels ageing inside.
     box 0 7 0 6 7 14 2A2A2A
     windows 6.02 0.5 -13.5 0 1 27 13 0.1 2.2
@@ -54,7 +54,7 @@ shape BOURBON_RICKHOUSE
     box 0 15.2 0 1 0.6 2 2A2A2A
 
 shape HORSE_FARM
-    home USA:KENTUCKY, USA:VIRGINIA, USA:MARYLAND, USA:TENNESSEE | 0.006 6 70 | country
+    home region:USA/KENTUCKY, region:USA/VIRGINIA, region:USA/MARYLAND, region:USA/TENNESSEE | 0.006 6 70 | country
     # A horse farm: black plank fences running over the bluegrass, a long barn with a cupola, a thoroughbred grazing.
     repeat 3 0 0.45 0
     box 0 0.45 0 0.04 0.05 9 1E1E1E
@@ -67,7 +67,7 @@ shape HORSE_FARM
     animal horse -3 0 3 90 stand coat 5A3A22
 
 shape COAL_TIPPLE
-    home USA:WEST VIRGINIA, USA:KENTUCKY, USA:VIRGINIA, USA:PENNSYLVANIA | 0.003 15 100 | country
+    home region:USA/WEST VIRGINIA, region:USA/KENTUCKY, region:USA/VIRGINIA, region:USA/PENNSYLVANIA | 0.003 15 100 | country
     # A coal tipple: a rusty tall timber-and-steel structure where coal was sorted, a conveyor slanting down to a rail siding.
     box 0 6 0 3 2 4 6A3A22
     mirror
@@ -79,7 +79,7 @@ shape COAL_TIPPLE
     blob 0 0.6 6 1.4 0.6 3 1E1E1E 0.5
 
 shape MOONSHINE_STILL
-    home USA:TENNESSEE, USA:NORTH CAROLINA, USA:KENTUCKY, USA:VIRGINIA, USA:WEST VIRGINIA | 0.003 6 40 | country
+    home region:USA/TENNESSEE, region:USA/NORTH CAROLINA, region:USA/KENTUCKY, region:USA/VIRGINIA, region:USA/WEST VIRGINIA | 0.003 6 40 | country
     # An old copper still in the hollow: the pot on its stone firebox, the worm coiling in a barrel of creek water.
     box 0 0.4 0 0.6 0.4 0.6 8A8478
     cyl 0 0.8 0 0.55 0.45 0.9 10 C87A3A shiny
@@ -91,7 +91,7 @@ shape MOONSHINE_STILL
     cyl -1.2 0 -0.5 0.2 0.2 0.4 8 E8E2D0
 
 shape STILT_BEACH_HOUSE
-    home USA:NORTH CAROLINA, USA:SOUTH CAROLINA, USA:DELAWARE, USA:NEW JERSEY, USA:MARYLAND, USA:TEXAS | 0.006 6 50 | coast pastel
+    home region:USA/NORTH CAROLINA, region:USA/SOUTH CAROLINA, region:USA/DELAWARE, region:USA/NEW JERSEY, region:USA/MARYLAND, region:USA/TEXAS | 0.006 6 50 | coast pastel
     # A beach house on tall pilings: shingle siding, a wraparound deck, stairs up from the sand.
     repeat 3 0 0 3
     mirrorx
@@ -104,7 +104,7 @@ shape STILT_BEACH_HOUSE
     tbox 5.2 0 2.6 1.2 0.5 3.8 2.5 2.6 0.2 0.5 B8A888
 
 shape DEADRISE_WORKBOAT
-    home USA:MARYLAND, USA:VIRGINIA, USA:DELAWARE, USA:NORTH CAROLINA | 0.004 30 110 | water free
+    home region:USA/MARYLAND, region:USA/VIRGINIA, region:USA/DELAWARE, region:USA/NORTH CAROLINA | 0.004 30 110 | water free
     # A Chesapeake deadrise: a white workboat with a little cabin far forward, a long open deck aft for the crab pots.
     tbox 0 -0.3 0 0.8 4.2 0 0.7 0 1.4 5 F2F2EE
     box 0 0.75 0 1.41 0.06 5 3A6A8A
@@ -116,7 +116,7 @@ shape DEADRISE_WORKBOAT
     tube 0 2.1 2.6 0 3.6 2.6 0.04 3 3A3A3A
 
 shape CRAB_SHACK
-    home USA:MARYLAND, USA:DELAWARE, USA:VIRGINIA, USA:NORTH CAROLINA | 0.006 4 30 | coast
+    home region:USA/MARYLAND, region:USA/DELAWARE, region:USA/VIRGINIA, region:USA/NORTH CAROLINA | 0.006 4 30 | coast
     # A crab shack: a painted wooden shack with a giant red crab on its roof, crab pots stacked by the door, picnic tables.
     box 0 1.4 0 2.2 1.4 3 F2F2EE
     gable 0 2.8 0 2.4 3.2 1 0.3 2A5A8A F2F2EE
@@ -131,7 +131,7 @@ shape CRAB_SHACK
     box 5 0.37 -1 0.08 0.37 0.5 8A6A48
 
 shape ADIRONDACK_LEAN_TO
-    home USA:NEW YORK, USA:NEW HAMPSHIRE, USA:MAINE | 0.005 6 50 | country
+    home region:USA/NEW YORK, region:USA/NEW HAMPSHIRE, region:USA/MAINE | 0.005 6 50 | country
     # An Adirondack lean-to: a log shelter open to the front, a fire ring before it, two slat chairs facing the lake.
     box -1.2 0.7 0 0.2 0.7 2 7A5A3A
     mirror
@@ -144,7 +144,7 @@ shape ADIRONDACK_LEAN_TO
     box 4.2 0.7 1.2 0.05 0.4 0.35 3A7A4A
 
 shape NEW_ENGLAND_STONE_WALL
-    home USA:NEW HAMPSHIRE, USA:MAINE, USA:MASSACHUSETTS, USA:CONNECTICUT, USA:RHODE ISLAND, USA:NEW YORK | 0.008 4 40 | country
+    home region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/MASSACHUSETTS, region:USA/CONNECTICUT, region:USA/RHODE ISLAND, region:USA/NEW YORK | 0.008 4 40 | country
     # A New England stone wall along the lane, sugar maples flaming red and orange behind it.
     repeat 12 0 0 1
     blob 0 0.4 -5.5 0.4 0.4 0.55 8A8680 0.5
@@ -154,7 +154,7 @@ shape NEW_ENGLAND_STONE_WALL
     blob -4 5 3 2.2 1.9 2.2 E8902A 0.3
 
 shape FALL_MAPLES
-    home USA:NEW HAMPSHIRE, USA:MAINE, USA:MASSACHUSETTS, USA:CONNECTICUT, USA:NEW YORK, USA:PENNSYLVANIA, USA:MICHIGAN, USA:WISCONSIN, CANADA:QUEBEC, CANADA:ONTARIO, CANADA:NEW BRUNSWICK, CANADA:NOVA SCOTIA | 0.008 8 80 | country
+    home region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/MASSACHUSETTS, region:USA/CONNECTICUT, region:USA/NEW YORK, region:USA/PENNSYLVANIA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:CANADA/QUEBEC, region:CANADA/ONTARIO, region:CANADA/NEW BRUNSWICK, region:CANADA/NOVA SCOTIA | 0.008 8 80 | country
     # Sugar maples in autumn: one scarlet, one orange, one golden yellow.
     tube 0 0 -4 0 3 -4 0.3 6 5A4A3A
     blob 0 5 -4 2.4 2.2 2.4 C82A1E 0.3
@@ -164,7 +164,7 @@ shape FALL_MAPLES
     blob 0 4.8 4 2.3 2.1 2.3 E8C02A 0.3
 
 shape BLAST_FURNACE
-    home USA:PENNSYLVANIA, USA:OHIO, USA:INDIANA, USA:ILLINOIS, USA:MICHIGAN | 0.002 25 120 | country
+    home region:USA/PENNSYLVANIA, region:USA/OHIO, region:USA/INDIANA, region:USA/ILLINOIS, region:USA/MICHIGAN | 0.002 25 120 | country
     # An old steel mill's blast furnace: a tall rusty stack wrapped in pipes, hot stoves beside it, a long shed at its foot.
     cyl 0 0 0 4 3 22 12 7A4A2A
     tube 0 22 0 -6 26 0 0.8 8 6A4030
@@ -177,7 +177,7 @@ shape BLAST_FURNACE
     gable 6 8 0 3.2 12.2 1.5 0.2 5A5A58 6A6A68
 
 shape CENTER_PIVOT
-    home USA:NEBRASKA, USA:IOWA, USA:TEXAS, USA:COLORADO, USA:IDAHO, USA:WASHINGTON, USA:SOUTH DAKOTA, USA:NORTH DAKOTA, USA:OKLAHOMA, USA:MINNESOTA, USA:WYOMING | 0.006 10 90 | country
+    home region:USA/NEBRASKA, region:USA/IOWA, region:USA/TEXAS, region:USA/COLORADO, region:USA/IDAHO, region:USA/WASHINGTON, region:USA/SOUTH DAKOTA, region:USA/NORTH DAKOTA, region:USA/OKLAHOMA, region:USA/MINNESOTA, region:USA/WYOMING | 0.006 10 90 | country
     # A centre-pivot irrigation line: a long steel pipe and truss on wheeled towers stretching across the young corn.
     repeat 8 1 0 0
     box -4 0.3 0 0.3 0.3 18 5A8A2A
@@ -196,7 +196,7 @@ shape CENTER_PIVOT
     tube 0 3.2 15 0 2.6 15.5 0.08 4 B8B8B8
 
 shape SNOW_FENCE
-    home USA:WYOMING, USA:MONTANA, USA:COLORADO, USA:NORTH DAKOTA, USA:SOUTH DAKOTA, USA:NEBRASKA, CANADA:ALBERTA, CANADA:SASKATCHEWAN, CANADA:MANITOBA | 0.008 25 90 | country
+    home region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/NORTH DAKOTA, region:USA/SOUTH DAKOTA, region:USA/NEBRASKA, region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA | 0.008 25 90 | country
     # A snow fence: tall leaning frames of weathered slats in a long line across the plain, to catch the drifting snow.
     repeat 8 0 0 2.5
     quad -0.06 0.18 -10 -0.24 0.72 -10 -0.24 0.72 -7.6 -0.06 0.18 -7.6 9A8A70
@@ -212,7 +212,7 @@ shape SNOW_FENCE
     tube -1.2 3.6 -8.8 -3 0 -8.8 0.06 4 6A5A48
 
 shape GIANT_MUSKIE
-    home USA:WISCONSIN, USA:MINNESOTA, USA:MICHIGAN | 0.002 6 40
+    home region:USA/WISCONSIN, region:USA/MINNESOTA, region:USA/MICHIGAN | 0.002 6 40
     # A giant fibreglass muskie on the lawn of a fishing museum: green and barred, its jaws wide open over the visitors.
     box 0 0.3 0 2 0.3 6 8A8478
     repeat 2 0 0 4
@@ -232,7 +232,7 @@ shape GIANT_MUSKIE
     blob 0.95 4.9 4.4 0.25 0.25 0.25 E8D040
 
 shape CHERRY_ORCHARD
-    home USA:MICHIGAN, USA:WASHINGTON, USA:OREGON, USA:UTAH, USA:NEW YORK, CANADA:ONTARIO | 0.006 8 70 | country
+    home region:USA/MICHIGAN, region:USA/WASHINGTON, region:USA/OREGON, region:USA/UTAH, region:USA/NEW YORK, region:CANADA/ONTARIO | 0.006 8 70 | country
     # Cherry trees in rows, heavy with dark red fruit in early summer.
     repeat 4 0 0 4
     tube 0 0 -6 0 1.3 -6 0.14 5 5A3A2A
@@ -246,12 +246,12 @@ shape CHERRY_ORCHARD
     blob 0.8 1.7 -5.2 0.08 0.08 0.08 8A1A2A
 
 shape HOLSTEIN_COW
-    home USA:WISCONSIN, USA:MINNESOTA, USA:NEW YORK, USA:PENNSYLVANIA, USA:MICHIGAN, USA:IOWA, CANADA:ONTARIO, CANADA:QUEBEC, NETHERLANDS, GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:LOWER SAXONY, DENMARK, NEW ZEALAND, JAPAN:HOKKAIDO | 0.006 8 70 | country free
+    home region:USA/WISCONSIN, region:USA/MINNESOTA, region:USA/NEW YORK, region:USA/PENNSYLVANIA, region:USA/MICHIGAN, region:USA/IOWA, region:CANADA/ONTARIO, region:CANADA/QUEBEC, country:NETHERLANDS, region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/LOWER SAXONY, country:DENMARK, NEW ZEALAND, region:JAPAN/HOKKAIDO | 0.006 8 70 | country free
     # A Holstein cow: big and bony, black and white in bold patches, a pink nose.
     animal cow 0 0 0 90 stand scale 1.18
 
 shape GHOST_TOWN_SALOON
-    home USA:NEVADA, USA:ARIZONA, USA:CALIFORNIA, USA:MONTANA, USA:COLORADO, USA:UTAH, USA:NEW MEXICO, USA:IDAHO | 0.004 8 60 | country
+    home region:USA/NEVADA, region:USA/ARIZONA, region:USA/CALIFORNIA, region:USA/MONTANA, region:USA/COLORADO, region:USA/UTAH, region:USA/NEW MEXICO, region:USA/IDAHO | 0.004 8 60 | country
     # A ghost town saloon: grey boards and a tall false front, swinging doors, a hitching rail and a broken wagon wheel.
     box 0 2 0 3 2 4 8A7A68
     box 3.05 2.8 0 0.1 2.8 4.2 8A7A68
@@ -267,7 +267,7 @@ shape GHOST_TOWN_SALOON
     hoop 5 0.5 3 0.5 0.04 10 6A5A48
 
 shape SHOE_TREE
-    home USA:NEVADA | 0.004 6 40 | country free
+    home region:USA/NEVADA | 0.004 6 40 | country free
     # A shoe tree on the loneliest road: an old cottonwood hung with hundreds of pairs of shoes thrown up by their laces.
     tube 0 0 0 0 4 0 0.5 6 7A6A58
     tube 0 3.5 0 2 6 0 0.2 5 7A6A58
@@ -281,7 +281,7 @@ shape SHOE_TREE
     blob 0.6 4.6 -1.4 0.08 0.15 0.12 C83A2A
 
 shape CONCRETE_TEEPEE_MOTEL
-    home USA:ARIZONA, USA:CALIFORNIA | 0.003 6 40
+    home region:USA/ARIZONA, region:USA/CALIFORNIA | 0.003 6 40
     # A Route 66 motel of concrete teepees: white cones with a red band and a red door, an old car parked by each.
     repeat 3 0 0 5
     spire 0 0 -5 2 6 10 F2F2EE
@@ -293,7 +293,7 @@ shape CONCRETE_TEEPEE_MOTEL
     box 4 0.5 0 0.75 0.3 1.8 D8B030
 
 shape CHOLLA_OCOTILLO
-    home USA:ARIZONA, USA:NEW MEXICO, USA:NEVADA, USA:CALIFORNIA, USA:TEXAS, MEXICO:SONORA, MEXICO:CHIHUAHUA, MEXICO:BAJA CALIFORNIA, MEXICO:COAHUILA | 0.008 6 60 | country free
+    home region:USA/ARIZONA, region:USA/NEW MEXICO, region:USA/NEVADA, region:USA/CALIFORNIA, region:USA/TEXAS, region:MEXICO/SONORA, region:MEXICO/CHIHUAHUA, region:MEXICO/BAJA CALIFORNIA, region:MEXICO/COAHUILA | 0.008 6 60 | country free
     # Desert plants: a jumping cholla of glowing spiny joints, an ocotillo of long whips tipped with red flowers.
     tube 0 0 0 0 1.2 0 0.15 6 8A9A6A
     tube 0 1.0 0 0.5 1.6 0.2 0.12 6 C8C8A0
@@ -308,7 +308,7 @@ shape CHOLLA_OCOTILLO
     blob 2.6 4.6 1.6 0.06 0.2 0.06 E83A2A
 
 shape PAINTED_LADIES
-    home USA:CALIFORNIA | 0.008 3 30 | town
+    home region:USA/CALIFORNIA | 0.008 3 30 | town
     # Painted Ladies: Victorian row houses with bay windows and steep gables to the street, each in its own pastel.
     box 0 4 -4 3.5 4 2 E8C8D8
     box 0 4 0 3.5 4 2 C8E0E8
@@ -330,7 +330,7 @@ shape PAINTED_LADIES
     tbox 4.6 0 -2.8 0.9 0.5 3.7 1.1 -2.8 0.2 0.5 F2F2F2
 
 shape CABLE_CAR_SF
-    home USA:CALIFORNIA | 0.004 4 20 | town
+    home region:USA/CALIFORNIA | 0.004 4 20 | town
     # A San Francisco cable car: a little wooden car painted red and cream, open benches at the ends, brass bell on its roof.
     busbody 0 1.4 0 1.1 0.9 3.8 C82A2A
     windscreen 0 1.76 3.816 0.98 0.27 0.045
@@ -347,7 +347,7 @@ shape CABLE_CAR_SF
     cyl 0 2.5 0.5 0.12 0.08 0.2 8 C8A040 shiny
 
 shape ALMOND_ORCHARD
-    home USA:CALIFORNIA | 0.008 8 70 | country
+    home region:USA/CALIFORNIA | 0.008 8 70 | country
     # Almond trees in perfect rows, white and pink with blossom in early spring, beehives at the orchard's edge.
     repeat 5 0 0 3.5
     tube 0 0 -7 0 1.4 -7 0.14 5 5A4A3A
@@ -361,7 +361,7 @@ shape ALMOND_ORCHARD
     box 2.5 0.3 -0.8 0.3 0.3 0.3 F2F2F2
 
 shape FAN_PALM_ROW
-    home USA:CALIFORNIA, USA:ARIZONA, USA:NEVADA, USA:FLORIDA, MEXICO:BAJA CALIFORNIA, MEXICO:SONORA | 0.006 6 50
+    home region:USA/CALIFORNIA, region:USA/ARIZONA, region:USA/NEVADA, region:USA/FLORIDA, region:MEXICO/BAJA CALIFORNIA, region:MEXICO/SONORA | 0.006 6 50
     # A row of tall slender fan palms along a boulevard, their skirts of dead fronds below the crown.
     repeat 4 0 0 6
     tube 0 0 -9 0 16 -9 0.25 6 8A7050
@@ -371,7 +371,7 @@ shape FAN_PALM_ROW
     fronds 0 16 -9 10 2.2 0.4 3E7A3A
 
 shape WOODEN_HEADFRAME
-    home USA:COLORADO, USA:NEVADA, USA:MONTANA, USA:IDAHO, USA:ARIZONA, USA:SOUTH DAKOTA, USA:CALIFORNIA, CANADA:YUKON, CANADA:BRITISH COLUMBIA | 0.003 10 80 | country
+    home region:USA/COLORADO, region:USA/NEVADA, region:USA/MONTANA, region:USA/IDAHO, region:USA/ARIZONA, region:USA/SOUTH DAKOTA, region:USA/CALIFORNIA, region:CANADA/YUKON, region:CANADA/BRITISH COLUMBIA | 0.003 10 80 | country
     # An old mine's wooden headframe on the hillside: an A-frame of heavy timbers with its sheave wheel, the hoist house beside it.
     mirror
     tube 0 0 2 0 9 0.4 0.2 5 6A5A48
@@ -388,7 +388,7 @@ shape WOODEN_HEADFRAME
     blob 2 0.5 4 2.5 1 2.5 A89070 0.4
 
 shape A_FRAME_SKI_LODGE
-    home USA:COLORADO, USA:UTAH, USA:IDAHO, USA:MONTANA, USA:WYOMING, USA:NEW HAMPSHIRE, USA:MAINE, CANADA:ALBERTA, CANADA:BRITISH COLUMBIA, CANADA:QUEBEC | 0.004 8 60 | country
+    home region:USA/COLORADO, region:USA/UTAH, region:USA/IDAHO, region:USA/MONTANA, region:USA/WYOMING, region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA, region:CANADA/QUEBEC | 0.004 8 60 | country
     # An A-frame ski lodge: the steep roof reaching to the ground, a glass front under the gable, skis leaning by the door.
     quad -4 0 -3.5 4 0 -3.5 4 7 0 -4 7 0 5A4A40
     quad -4 0 3.5 4 0 3.5 4 7 0 -4 7 0 5A4A40
@@ -398,7 +398,7 @@ shape A_FRAME_SKI_LODGE
     tube 4.2 0 1.4 4.3 1.7 1.4 0.03 3 C82A2A
 
 shape SOD_HOUSE
-    home USA:NEBRASKA, USA:SOUTH DAKOTA, USA:NORTH DAKOTA, USA:MONTANA, CANADA:SASKATCHEWAN, CANADA:MANITOBA | 0.003 8 60 | country
+    home region:USA/NEBRASKA, region:USA/SOUTH DAKOTA, region:USA/NORTH DAKOTA, region:USA/MONTANA, region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA | 0.003 8 60 | country
     # A pioneers' sod house: walls of stacked prairie turf, a roof of sod with grass growing on it, a little window and door.
     box 0 1.2 0 2.5 1.2 3.5 7A6A48
     repeat 5 0 0.45 0
@@ -408,7 +408,7 @@ shape SOD_HOUSE
     box 2.52 1.3 -1.5 0.03 0.3 0.35 B8CCD8 glass
 
 shape ONE_ROOM_SCHOOLHOUSE
-    home USA:IOWA, USA:NEBRASKA, USA:ILLINOIS, USA:MINNESOTA, USA:NORTH DAKOTA, USA:SOUTH DAKOTA, USA:WISCONSIN, USA:INDIANA, USA:OHIO, CANADA:SASKATCHEWAN | 0.003 8 60 | country
+    home region:USA/IOWA, region:USA/NEBRASKA, region:USA/ILLINOIS, region:USA/MINNESOTA, region:USA/NORTH DAKOTA, region:USA/SOUTH DAKOTA, region:USA/WISCONSIN, region:USA/INDIANA, region:USA/OHIO, region:CANADA/SASKATCHEWAN | 0.003 8 60 | country
     # A one-room schoolhouse on the prairie: white clapboard, tall windows, a little belfry over the door.
     box 0 2 0 2.5 2 4.5 F6F6F2
     gable 0 4 0 2.6 4.6 1.8 0.3 6A1A12 F6F6F2
@@ -430,7 +430,7 @@ shape DRIVEWAY_HOOP
     blob 2.5 0.12 0.5 0.12 0.12 0.12 E8702A
 
 shape GIANT_DONUT_SIGN
-    home USA:CALIFORNIA | 0.002 4 25 | town
+    home region:USA/CALIFORNIA | 0.002 4 25 | town
     # A donut shop crowned with a giant donut on its roof, the round sign visible from the freeway.
     box 0 1.5 0 2.5 1.5 3 F2F2EE
     box 2.52 1.3 0 0.02 0.9 2.4 C8E0E8 glass
@@ -438,14 +438,14 @@ shape GIANT_DONUT_SIGN
     box 0 3.6 0 0.4 0.6 0.4 6A6A6A
 
 shape QUONSET_HUT
-    home USA:ALASKA, CANADA:NUNAVUT, CANADA:YUKON, ICELAND | 0.006 6 50 | country
+    home region:USA/ALASKA, region:CANADA/NUNAVUT, region:CANADA/YUKON, country:ICELAND | 0.006 6 50 | country
     # A Quonset hut: a half-cylinder of corrugated steel left over from the war, now a garage or a church.
     tube 0 0 -6 0 0 6 2.8 12 9AA0A8 shiny
     box 0 0.02 0 3 0.02 6 7A7A70
     blob 0 1.2 6.02 1 1.2 0.02 6A4A2A
 
 shape SALMON_DRYING_RACK
-    home USA:ALASKA, CANADA:YUKON, CANADA:BRITISH COLUMBIA, RUSSIA:FAR EAST | 0.006 6 40 | country
+    home region:USA/ALASKA, region:CANADA/YUKON, region:CANADA/BRITISH COLUMBIA, region:RUSSIA/FAR EAST | 0.006 6 40 | country
     # Salmon drying on a pole rack by the river: split red fillets hanging under a little roof of spruce boughs.
     repeat 3 0 0 2
     mirrorx
@@ -461,7 +461,7 @@ shape SALMON_DRYING_RACK
     quad -1.3 2.4 -2.4 -1.3 2.4 2.4 1.3 2.2 2.4 1.3 2.2 -2.4 2E4A2A
 
 shape TARO_PATCHES
-    home USA:HAWAII | 0.008 6 50 | country
+    home region:USA/HAWAII | 0.008 6 50 | country
     # Taro patches: flooded terraces of big heart-shaped leaves, a mud bank between each pond.
     box 0 0.02 -3 3 0.02 2.5 6A8A9A water
     box 0 0.02 3 3 0.02 2.5 6A8A9A water
@@ -472,7 +472,7 @@ shape TARO_PATCHES
     blob 0 0.5 1 2.8 0.3 0.4 4E903E 0.5
 
 shape BANYAN_TREE
-    home USA:HAWAII, INDIA, SRI LANKA, BANGLADESH, MYANMAR, THAILAND, SINGAPORE | 0.004 8 60 | country free
+    home region:USA/HAWAII, country:INDIA, SRI LANKA, BANGLADESH, MYANMAR, THAILAND, SINGAPORE | 0.004 8 60 | country free
     # A banyan: a vast spreading crown held up by a forest of aerial roots that have grown into trunks of their own.
     tube 0 0 0 0 4 0 0.8 8 7A6A58
     blob 0 6 0 7 2.5 6 3A6A2E 0.3
@@ -482,7 +482,7 @@ shape BANYAN_TREE
     tube 0 0 0 0 4.5 0 0.12 5 8A7A68
 
 shape LAVA_ROCK_WALL
-    home USA:HAWAII | 0.008 4 40 | country
+    home region:USA/HAWAII | 0.008 4 40 | country
     # A dry wall of black lava rock along the road, a plumeria tree in bloom behind it.
     repeat 12 0 0 1
     blob 0 0.45 -5.5 0.45 0.45 0.55 2A2826 0.5
@@ -494,14 +494,14 @@ shape LAVA_ROCK_WALL
     blob -2 3.8 -1.2 0.12 0.08 0.12 F2F2E8
 
 shape SPHERE_WATER_TOWER
-    home USA:TEXAS, USA:OKLAHOMA, USA:IOWA, USA:ILLINOIS, USA:INDIANA, USA:OHIO, USA:NEBRASKA, USA:MISSOURI, USA:MINNESOTA, USA:WISCONSIN, USA:ARKANSAS, USA:GEORGIA, USA:ALABAMA, USA:MISSISSIPPI | 0.003 15 100 | country free
+    home region:USA/TEXAS, region:USA/OKLAHOMA, region:USA/IOWA, region:USA/ILLINOIS, region:USA/INDIANA, region:USA/OHIO, region:USA/NEBRASKA, region:USA/MISSOURI, region:USA/MINNESOTA, region:USA/WISCONSIN, region:USA/ARKANSAS, region:USA/GEORGIA, region:USA/ALABAMA, region:USA/MISSISSIPPI | 0.003 15 100 | country free
     # A small town's water tower: a big white sphere on a slender stem, the town's name painted on it in blue.
     cyl 0 0 0 0.9 0.6 16 10 F2F2F2
     blob 0 19 0 4 3.5 4 F2F2F2
     box 3.95 19 0 0.08 0.5 1.2 2A4A8A
 
 shape MESQUITE_TREE
-    home USA:TEXAS, USA:NEW MEXICO, USA:ARIZONA, USA:OKLAHOMA, MEXICO:SONORA, MEXICO:CHIHUAHUA, MEXICO:COAHUILA, MEXICO:NUEVO LEON, MEXICO:TAMAULIPAS, MEXICO:DURANGO, MEXICO:ZACATECAS | 0.008 6 60 | country free
+    home region:USA/TEXAS, region:USA/NEW MEXICO, region:USA/ARIZONA, region:USA/OKLAHOMA, region:MEXICO/SONORA, region:MEXICO/CHIHUAHUA, region:MEXICO/COAHUILA, region:MEXICO/NUEVO LEON, region:MEXICO/TAMAULIPAS, region:MEXICO/DURANGO, region:MEXICO/ZACATECAS | 0.008 6 60 | country free
     # A mesquite: a low twisted thorny tree with a feathery grey-green crown, in the dry pasture.
     tube 0 0 0 0.3 1.2 0 0.18 5 5A4A3A
     tube 0.3 1.2 0 1.5 2 0.6 0.1 4 5A4A3A
@@ -509,14 +509,14 @@ shape MESQUITE_TREE
     blob 0.2 2.6 0 2.2 0.8 2 7A8A5A 0.4
 
 shape STORM_CELLAR
-    home USA:OKLAHOMA, USA:TEXAS, USA:NEBRASKA, USA:IOWA, USA:MISSOURI, USA:SOUTH DAKOTA | 0.004 4 30 | country
+    home region:USA/OKLAHOMA, region:USA/TEXAS, region:USA/NEBRASKA, region:USA/IOWA, region:USA/MISSOURI, region:USA/SOUTH DAKOTA | 0.004 4 30 | country
     # A storm cellar in the yard: a concrete hump in the grass with a slanted steel door and a vent pipe.
     tube 0 0 -2 0 0 2 1 8 B8B8B0
     quad 0.8 0.6 -0.7 0.8 0.6 0.7 1.6 0 0.7 1.6 0 -0.7 6A6A70
     tube 0 1 0 0 1.6 0 0.06 4 9A9A9A
 
 shape CAJUN_COTTAGE
-    home USA:LOUISIANA | 0.01 4 50 | country
+    home region:USA/LOUISIANA | 0.01 4 50 | country
     # A Cajun cottage: a raised wooden house with a steep roof sweeping out over its front porch.
     mirror
     mirrorx
@@ -532,7 +532,7 @@ shape CAJUN_COTTAGE
     tube 4.1 0.8 -3.6 4.1 2.45 -3.6 0.07 4 F2F2F2
 
 shape JUKE_JOINT
-    home USA:MISSISSIPPI, USA:ALABAMA, USA:LOUISIANA, USA:ARKANSAS | 0.004 4 30
+    home region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/LOUISIANA, region:USA/ARKANSAS | 0.004 4 30
     # A juke joint: a tin-roofed shack painted in clashing colours, hand-lettered signs, a string of bulbs over the porch.
     box 0 1.4 0 2.5 1.4 3.5 2A8A6A
     box 2.52 1.4 0 0.02 1.4 1.2 E8C21E
@@ -543,7 +543,7 @@ shape JUKE_JOINT
     blob 2.8 2.45 -3.2 0.07 0.07 0.07 F2E89A lit
 
 shape POTATO_CELLAR
-    home USA:IDAHO | 0.008 8 70 | country
+    home region:USA/IDAHO | 0.008 8 70 | country
     # A potato cellar: a long low mound of earth with grass on it, a big wooden door in its side, vents along its spine.
     blob 0 0 0 3.5 2.2 9 7A8A4A 0.2
     box 3.3 1 0 0.2 1 1.6 8A6A48
@@ -551,7 +551,7 @@ shape POTATO_CELLAR
     cyl 0 1.5 -6 0.3 0.3 1.0 6 8A8478
 
 shape BUTTRESSED_ADOBE_CHURCH
-    home USA:NEW MEXICO | 0.004 8 60
+    home region:USA/NEW MEXICO | 0.004 8 60
     # A mission church of New Mexico: thick sculpted adobe walls, rounded buttresses at its back, two little towers in front.
     box 0 3 0 3 3 6 C8986A
     mirror
@@ -605,7 +605,7 @@ shape TALL_POLE_SIGN
     box 0.32 16.5 0 0.02 0.6 1.8 F2F2F2 glow
 
 shape CHURCH_LETTER_SIGN
-    home USA:GEORGIA, USA:ALABAMA, USA:MISSISSIPPI, USA:TENNESSEE, USA:SOUTH CAROLINA, USA:NORTH CAROLINA, USA:ARKANSAS, USA:TEXAS, USA:KENTUCKY, USA:LOUISIANA, USA:OKLAHOMA | 0.004 6 40 | country
+    home region:USA/GEORGIA, region:USA/ALABAMA, region:USA/MISSISSIPPI, region:USA/TENNESSEE, region:USA/SOUTH CAROLINA, region:USA/NORTH CAROLINA, region:USA/ARKANSAS, region:USA/TEXAS, region:USA/KENTUCKY, region:USA/LOUISIANA, region:USA/OKLAHOMA | 0.004 6 40 | country
     # A country church with its letter sign out front: white board walls, a steeple, a message for passing drivers.
     box 0 2 0 2.5 2 4.5 F6F6F2
     gable 0 4 0 2.6 4.6 1.6 0.3 5A5A58 F6F6F2
@@ -618,7 +618,7 @@ shape CHURCH_LETTER_SIGN
     box 4.5 0.3 1.4 0.1 0.3 0.15 8A8478
 
 shape PORCH_SWING_HOUSE
-    home USA:GEORGIA, USA:ALABAMA, USA:MISSISSIPPI, USA:TENNESSEE, USA:SOUTH CAROLINA, USA:NORTH CAROLINA, USA:VIRGINIA, USA:KENTUCKY, USA:LOUISIANA, USA:ARKANSAS | 0.006 6 60 | country
+    home region:USA/GEORGIA, region:USA/ALABAMA, region:USA/MISSISSIPPI, region:USA/TENNESSEE, region:USA/SOUTH CAROLINA, region:USA/NORTH CAROLINA, region:USA/VIRGINIA, region:USA/KENTUCKY, region:USA/LOUISIANA, region:USA/ARKANSAS | 0.006 6 60 | country
     # A Southern farmhouse with a wraparound porch: white boards, rocking chairs, a swing hanging from the porch ceiling.
     box 0 2 0 3 2 5 F6F6F2
     windows 3.02 0.4 -4.5 0 1 9 3.6 0.4 2.6
@@ -635,7 +635,7 @@ shape PORCH_SWING_HOUSE
     box 4.3 0.6 -2 0.25 0.05 0.25 8A6A48
 
 shape TORNADO_SIREN
-    home USA:OKLAHOMA, USA:NEBRASKA, USA:IOWA, USA:MISSOURI, USA:TEXAS, USA:ILLINOIS, USA:INDIANA | 0.003 4 30 | country
+    home region:USA/OKLAHOMA, region:USA/NEBRASKA, region:USA/IOWA, region:USA/MISSOURI, region:USA/TEXAS, region:USA/ILLINOIS, region:USA/INDIANA | 0.003 4 30 | country
     # A tornado siren on its pole at the edge of town: a yellow horn-shaped siren head turned to the plains.
     tube 0 0 0 0 10 0 0.15 6 8A7A60
     part turn 0 10.2 0 0 1 0 5
@@ -657,7 +657,7 @@ shape SQUARE_BALE_STACK
     box 0 1.4 -1.35 0.4 0.2 0.45 C8B060
 
 shape BALD_CYPRESS_SWAMP
-    home USA:LOUISIANA, USA:MISSISSIPPI, USA:FLORIDA, USA:GEORGIA, USA:SOUTH CAROLINA, USA:ARKANSAS | 0.008 6 60 | country
+    home region:USA/LOUISIANA, region:USA/MISSISSIPPI, region:USA/FLORIDA, region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/ARKANSAS | 0.008 6 60 | country
     # A cypress swamp: bald cypresses standing in black water on flared trunks, their knees poking up, moss hanging.
     box 0 0.02 0 4 0.02 7 2A3A2A water
     tbox -1 0 -3 0.9 0.9 -1 2 -3 0.3 0.3 6A5A48
@@ -672,7 +672,7 @@ shape BALD_CYPRESS_SWAMP
     blob 2.4 6.5 3.4 0.3 1.1 0.3 9AA08A 0.5
 
 shape SHRIMP_TRAWLER
-    home USA:LOUISIANA, USA:TEXAS, USA:MISSISSIPPI, USA:ALABAMA, USA:FLORIDA, USA:GEORGIA, USA:SOUTH CAROLINA, GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:LOWER SAXONY, NETHERLANDS, BELGIUM, DENMARK | 0.004 30 110 | water free
+    home region:USA/LOUISIANA, region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/FLORIDA, region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/LOWER SAXONY, country:NETHERLANDS, BELGIUM, DENMARK | 0.004 30 110 | water free
     # A Gulf shrimp boat: a white wooden hull, the wheelhouse forward, two tall outrigger booms with their nets hanging.
     hull 0 -0.4 0 1 5 0 1 0 2 6.5 F2F2EE
     box 0 1.05 0 2.01 0.08 6.5 C82A2A
@@ -687,7 +687,7 @@ shape SHRIMP_TRAWLER
     blob 5.6 1 -2.5 0.6 1 1.5 6A6A58 0.4
 
 shape PRAIRIE_DOG_TOWN
-    home USA:WYOMING, USA:MONTANA, USA:SOUTH DAKOTA, USA:NORTH DAKOTA, USA:COLORADO, USA:NEBRASKA, USA:TEXAS, USA:NEW MEXICO, USA:OKLAHOMA | 0.006 4 40 | country free
+    home region:USA/WYOMING, region:USA/MONTANA, region:USA/SOUTH DAKOTA, region:USA/NORTH DAKOTA, region:USA/COLORADO, region:USA/NEBRASKA, region:USA/TEXAS, region:USA/NEW MEXICO, region:USA/OKLAHOMA | 0.006 4 40 | country free
     # A prairie dog town: mounds of bare earth across the short grass, the sentries standing up straight on top.
     repeat 3 -2 0 3
     dome 0 0 -3 0.7 0.35 A08A68
@@ -699,7 +699,7 @@ shape PRAIRIE_DOG_TOWN
     animal prairiedog -1.3 0.3 -1.5 0 rear scale 0.77 coat A8865A
 
 shape PRONGHORN_PAIR
-    home USA:WYOMING, USA:MONTANA, USA:COLORADO, USA:NEVADA, USA:NEW MEXICO, USA:SOUTH DAKOTA, USA:UTAH, USA:IDAHO, USA:ARIZONA, CANADA:ALBERTA, CANADA:SASKATCHEWAN | 0.006 8 70 | country free
+    home region:USA/WYOMING, region:USA/MONTANA, region:USA/COLORADO, region:USA/NEVADA, region:USA/NEW MEXICO, region:USA/SOUTH DAKOTA, region:USA/UTAH, region:USA/IDAHO, region:USA/ARIZONA, region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN | 0.006 8 70 | country free
     # Two pronghorn on the sagebrush plain: tan and white, slender legs, short black hooked horns.
     at 0 0 -1.5
     animal pronghorn 0 0 0 90 stand scale 1.24
@@ -708,7 +708,7 @@ shape PRONGHORN_PAIR
     at 0 0 0
 
 shape CRANBERRY_BOG
-    home USA:MASSACHUSETTS, USA:WISCONSIN, USA:NEW JERSEY, USA:OREGON, CANADA:BRITISH COLUMBIA, CANADA:QUEBEC | 0.006 6 60 | country
+    home region:USA/MASSACHUSETTS, region:USA/WISCONSIN, region:USA/NEW JERSEY, region:USA/OREGON, region:CANADA/BRITISH COLUMBIA, region:CANADA/QUEBEC | 0.006 6 60 | country
     # A cranberry bog at harvest: the flooded field a carpet of floating red berries, gathered in by a yellow boom.
     box 0 0.02 0 5 0.02 8 4A2A2A water
     box 0 0.05 0 4.8 0.03 7.8 B81E2A
@@ -717,7 +717,7 @@ shape CRANBERRY_BOG
     box 0 0.6 -3 0.6 0.3 0.4 3A3A3A
 
 shape DAIRY_BARN_SILO
-    home USA:WISCONSIN, USA:MINNESOTA, USA:IOWA, USA:OHIO, USA:INDIANA, USA:ILLINOIS, USA:MICHIGAN, USA:PENNSYLVANIA, USA:NEW YORK | 0.006 15 90 | country
+    home region:USA/WISCONSIN, region:USA/MINNESOTA, region:USA/IOWA, region:USA/OHIO, region:USA/INDIANA, region:USA/ILLINOIS, region:USA/MICHIGAN, region:USA/PENNSYLVANIA, region:USA/NEW YORK | 0.006 15 90 | country
     # A Midwest dairy barn: red with a gambrel roof and white trim, a tall blue steel silo and a white concrete one beside it.
     box 0 2.5 0 4 2.5 8 A82A22
     quad 4.2 5 -8.2 4.2 5 8.2 2.4 8 8.2 2.4 8 -8.2 4A4A4A
@@ -736,7 +736,7 @@ shape DAIRY_BARN_SILO
     dome -2.5 14 -11 2.2 1.2 A82A22
 
 shape PRAIRIE_SCHOONER
-    home USA:NEBRASKA, USA:WYOMING, USA:OREGON, USA:IDAHO, USA:MISSOURI, USA:UTAH | 0.003 6 40 | country
+    home region:USA/NEBRASKA, region:USA/WYOMING, region:USA/OREGON, region:USA/IDAHO, region:USA/MISSOURI, region:USA/UTAH | 0.003 6 40 | country
     # A covered wagon kept by the old trail: a wooden box on big spoked wheels under a hooped white canvas top.
     box 0 1.1 0 0.8 0.4 2.2 6A4A2A
     blob 0 1.6 0 0.95 1.1 2.1 F2EEE0
@@ -747,7 +747,7 @@ shape PRAIRIE_SCHOONER
     tube 0 0.8 2.2 0 0.5 4 0.05 4 6A4A2A
 
 shape HOODOOS
-    home USA:UTAH, USA:ARIZONA, USA:NEW MEXICO | 0.008 8 80 | country free
+    home region:USA/UTAH, region:USA/ARIZONA, region:USA/NEW MEXICO | 0.008 8 80 | country free
     # Hoodoos: thin spires of soft orange rock, each wearing a harder cap stone, banded pink and cream.
     tbox 0 0 0 1.2 1.2 0 6 0 0.5 0.5 D8784A
     box 0 3 0 0.9 0.4 0.9 E8A880
@@ -760,7 +760,7 @@ shape HOODOOS
     blob -1.5 8.4 -2.5 1 0.5 1 B89878 0.3
 
 shape FIRE_LOOKOUT
-    home USA:OREGON, USA:WASHINGTON, USA:IDAHO, USA:MONTANA, USA:CALIFORNIA, USA:ARIZONA, USA:WYOMING, CANADA:BRITISH COLUMBIA, CANADA:ALBERTA | 0.002 20 120 | country
+    home region:USA/OREGON, region:USA/WASHINGTON, region:USA/IDAHO, region:USA/MONTANA, region:USA/CALIFORNIA, region:USA/ARIZONA, region:USA/WYOMING, region:CANADA/BRITISH COLUMBIA, region:CANADA/ALBERTA | 0.002 20 120 | country
     # A fire lookout on the ridge: a glass-walled cab with a hipped roof and a catwalk, high on a steel tower over the firs.
     mirror
     mirrorx
@@ -814,7 +814,7 @@ shape US_RURAL_MAILBOXES
     box 0 1.45 -1.17 0.08 0.15 0.01 C82A2A
 
 shape FIREWORKS_STAND
-    home USA:SOUTH CAROLINA, USA:TENNESSEE, USA:MISSOURI, USA:INDIANA, USA:ALABAMA, USA:PENNSYLVANIA, USA:WYOMING, USA:NEW HAMPSHIRE, USA:SOUTH DAKOTA | 0.004 4 30
+    home region:USA/SOUTH CAROLINA, region:USA/TENNESSEE, region:USA/MISSOURI, region:USA/INDIANA, region:USA/ALABAMA, region:USA/PENNSYLVANIA, region:USA/WYOMING, region:USA/NEW HAMPSHIRE, region:USA/SOUTH DAKOTA | 0.004 4 30
     # A fireworks stand at the state line: a gaudy shed with a huge painted rocket, star banners and a giant price sign.
     box 0 1.6 0 3 1.6 5 F2F2EE
     box 3.02 2.7 0 0.02 0.5 4.8 C82A2A
@@ -831,14 +831,14 @@ shape FIREWORKS_STAND
     tube 6 0 -3 6 3.5 -3 0.12 4 6A6A6A
 
 shape BLACK_BEAR
-    home USA:TENNESSEE, USA:NORTH CAROLINA, USA:VIRGINIA, USA:WEST VIRGINIA, USA:PENNSYLVANIA, USA:MAINE, USA:NEW HAMPSHIRE, USA:NEW YORK, USA:MICHIGAN, USA:MINNESOTA, USA:WISCONSIN, USA:MONTANA, USA:WYOMING, USA:COLORADO, USA:IDAHO, USA:WASHINGTON, USA:OREGON, USA:CALIFORNIA, USA:ALASKA, CANADA:ONTARIO, CANADA:QUEBEC, CANADA:BRITISH COLUMBIA, CANADA:ALBERTA, CANADA:NEW BRUNSWICK, CANADA:NOVA SCOTIA, CANADA:NEWFOUNDLAND AND LABRADOR, CANADA:YUKON, CANADA:MANITOBA | 0.003 8 50 | country free
+    home region:USA/TENNESSEE, region:USA/NORTH CAROLINA, region:USA/VIRGINIA, region:USA/WEST VIRGINIA, region:USA/PENNSYLVANIA, region:USA/MAINE, region:USA/NEW HAMPSHIRE, region:USA/NEW YORK, region:USA/MICHIGAN, region:USA/MINNESOTA, region:USA/WISCONSIN, region:USA/MONTANA, region:USA/WYOMING, region:USA/COLORADO, region:USA/IDAHO, region:USA/WASHINGTON, region:USA/OREGON, region:USA/CALIFORNIA, region:USA/ALASKA, region:CANADA/ONTARIO, region:CANADA/QUEBEC, region:CANADA/BRITISH COLUMBIA, region:CANADA/ALBERTA, region:CANADA/NEW BRUNSWICK, region:CANADA/NOVA SCOTIA, region:CANADA/NEWFOUNDLAND AND LABRADOR, region:CANADA/YUKON, region:CANADA/MANITOBA | 0.003 8 50 | country free
     # A black bear ambling at the edge of the woods: round and shaggy, a brown muzzle, sniffing at an overturned bin.
     animal blackbear 0 0 0 90 walk scale 1.08 coat 1E1A18
     tube 1.4 0.4 1.8 1.4 0.4 0.8 0.4 8 3A6A3A
     blob 1.6 0.1 0.4 0.4 0.08 0.3 C8C0B0 0.6
 
 shape WHITETAIL_DEER
-    home USA, CANADA:ONTARIO, CANADA:QUEBEC, CANADA:NEW BRUNSWICK, CANADA:NOVA SCOTIA, CANADA:MANITOBA, CANADA:SASKATCHEWAN, CANADA:ALBERTA, CANADA:BRITISH COLUMBIA | 0.004 8 60 | country free
+    home USA, region:CANADA/ONTARIO, region:CANADA/QUEBEC, region:CANADA/NEW BRUNSWICK, region:CANADA/NOVA SCOTIA, region:CANADA/MANITOBA, region:CANADA/SASKATCHEWAN, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | 0.004 8 60 | country free
     # Whitetail deer at dusk on the field's edge: a buck with antlers, a doe raising her white flag of a tail.
     at 0 0 -1.2
     animal deer 0 0 0 90 stand scale 1.23 coat 9A6A42
@@ -847,14 +847,14 @@ shape WHITETAIL_DEER
     at 0 0 0
 
 shape WILD_TURKEYS
-    home USA:PENNSYLVANIA, USA:NEW YORK, USA:OHIO, USA:MISSOURI, USA:TENNESSEE, USA:KENTUCKY, USA:VIRGINIA, USA:ALABAMA, USA:GEORGIA, USA:TEXAS, USA:MICHIGAN, USA:WISCONSIN, USA:IOWA, USA:MASSACHUSETTS, CANADA:ONTARIO | 0.006 4 40 | country free
+    home region:USA/PENNSYLVANIA, region:USA/NEW YORK, region:USA/OHIO, region:USA/MISSOURI, region:USA/TENNESSEE, region:USA/KENTUCKY, region:USA/VIRGINIA, region:USA/ALABAMA, region:USA/GEORGIA, region:USA/TEXAS, region:USA/MICHIGAN, region:USA/WISCONSIN, region:USA/IOWA, region:USA/MASSACHUSETTS, region:CANADA/ONTARIO | 0.006 4 40 | country free
     # Wild turkeys crossing the meadow: dark bronze bodies, a tom with his tail fanned and his red wattle.
     animal turkey 0 0 0 90 stand scale 1.3
     repeat 3 1.1 0 1.3
     animal turkey 1 0 1 90 graze scale 1.3
 
 shape PELICANS_ON_PILINGS
-    home USA:FLORIDA, USA:LOUISIANA, USA:TEXAS, USA:MISSISSIPPI, USA:ALABAMA, USA:CALIFORNIA, USA:SOUTH CAROLINA, USA:GEORGIA, PERU:LIMA, ECUADOR, AUSTRALIA, KENYA, TANZANIA, SENEGAL, NAMIBIA, SOUTH AFRICA | 0.006 6 40 | coast shore
+    home region:USA/FLORIDA, region:USA/LOUISIANA, region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/CALIFORNIA, region:USA/SOUTH CAROLINA, region:USA/GEORGIA, region:PERU/LIMA, country:ECUADOR, AUSTRALIA, KENYA, TANZANIA, SENEGAL, NAMIBIA, SOUTH AFRICA | 0.006 6 40 | coast shore
     # Brown pelicans perched on the old dock pilings, long bills tucked down on their chests.
     repeat 5 0 0 1.6
     cyl 0 0 -3.2 0.18 0.18 2.4 8 6A5A48
@@ -862,7 +862,7 @@ shape PELICANS_ON_PILINGS
     animal brownpelican 0 2.4 -3.2 90 perch scale 1.3
 
 shape SEA_LIONS_DOCK
-    home USA:CALIFORNIA, USA:OREGON, USA:WASHINGTON, USA:ALASKA, CANADA:BRITISH COLUMBIA, ECUADOR:GALAPAGOS, PERU:LIMA, CHILE | 0.004 30 110 | water free
+    home region:USA/CALIFORNIA, region:USA/OREGON, region:USA/WASHINGTON, region:USA/ALASKA, region:CANADA/BRITISH COLUMBIA, region:ECUADOR/GALAPAGOS, region:PERU/LIMA, country:CHILE | 0.004 30 110 | water free
     # Sea lions hauled out on a floating dock, piled up and barking, a gull standing at the edge.
     box 0 0.15 0 2 0.2 4 8A7A68
     animal sealion 0.5 0.35 -2.5 90 lie scale 1.15 coat 5A4030
@@ -873,7 +873,7 @@ shape SEA_LIONS_DOCK
 
 shape LOWRIDER
     drives 2 paint 6A2A8A,C82A2A,2A8A6A pace 0.7
-    home USA:CALIFORNIA, USA:NEW MEXICO, USA:TEXAS, USA:ARIZONA, MEXICO:BAJA CALIFORNIA, MEXICO:CHIHUAHUA | 0.003 4 25 | town pastel
+    home region:USA/CALIFORNIA, region:USA/NEW MEXICO, region:USA/TEXAS, region:USA/ARIZONA, region:MEXICO/BAJA CALIFORNIA, region:MEXICO/CHIHUAHUA | 0.003 4 25 | town pastel
     # A lowrider parked on the boulevard: a long old sedan in candy-flake paint, chrome wire wheels, sitting low.
     vehicle
     car 0 0 0 0 classic A
@@ -901,7 +901,7 @@ shape BIG_RIG
     tube 1.0 0.55 -12.2 1.3 0.55 -12.2 0.55 10 1E1E1E
 
 shape FOOD_TRUCK_POD
-    home USA:TEXAS, USA:OREGON, USA:CALIFORNIA, USA:COLORADO, USA:WASHINGTON | 0.004 4 25 | town
+    home region:USA/TEXAS, region:USA/OREGON, region:USA/CALIFORNIA, region:USA/COLORADO, region:USA/WASHINGTON | 0.004 4 25 | town
     # A food truck park: three trucks in bright colours with their hatches open, string lights and picnic tables.
     box 0 1.5 -5.5 1.1 1.2 2.2 E8502A
     box 0 1.5 0 1.1 1.2 2.2 2A9A8A
@@ -921,7 +921,7 @@ shape FOOD_TRUCK_POD
     box 5 0.37 -3 0.1 0.37 0.6 8A6A48
 
 shape CROP_DUSTER
-    home USA:MISSISSIPPI, USA:ARKANSAS, USA:LOUISIANA, USA:CALIFORNIA, USA:TEXAS, USA:NEBRASKA, USA:IOWA, USA:IDAHO | 0.002 10 70 | country
+    home region:USA/MISSISSIPPI, region:USA/ARKANSAS, region:USA/LOUISIANA, region:USA/CALIFORNIA, region:USA/TEXAS, region:USA/NEBRASKA, region:USA/IOWA, region:USA/IDAHO | 0.002 10 70 | country
     # A crop duster parked by its hangar at the farm strip: a yellow single-seat plane with a big radial engine nose.
     box 0 1.3 0 0.5 0.55 2.2 F2C21E
     tube 0 1.3 2.2 0 1.3 2.6 0.6 10 3A3A3A

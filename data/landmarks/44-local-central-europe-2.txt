@@ -47,7 +47,7 @@ shape GARDEN_GNOMES
     blob -1.2 0.2 -2 0.3 0.2 0.3 E85A8A 0.5
 
 shape BIOGAS_PLANT
-    home GERMANY, AUSTRIA, DENMARK, NETHERLANDS, CZECHIA, ITALY:LOMBARDY, POLAND | 0.003 15 100 | country
+    home GERMANY, AUSTRIA, DENMARK, NETHERLANDS, CZECHIA, region:ITALY/LOMBARDY, country:POLAND | 0.003 15 100 | country
     # A farm biogas plant: two big round concrete tanks with green domed membrane roofs, pipes and a little control hut.
     cyl 0 0 -6 6 6 4 20 B8B8B0
     dome 0 4 -6 6 3 4A7A4A
@@ -58,7 +58,7 @@ shape BIOGAS_PLANT
     tube 7 2.4 0.5 7 5 0.5 0.15 6 8A8A8A
 
 shape COMBINE_HARVESTER
-    home GERMANY, FRANCE, POLAND, ENGLAND, CZECHIA, HUNGARY, UKRAINE, ROMANIA, DENMARK, USA:IOWA, USA:NEBRASKA, USA:NORTH DAKOTA, CANADA:SASKATCHEWAN, ARGENTINA:BUENOS AIRES, RUSSIA:SOUTHERN RUSSIA, KAZAKHSTAN, AUSTRALIA:WESTERN AUSTRALIA, AUSTRALIA:SOUTH AUSTRALIA | 0.004 6 60 | country
+    home GERMANY, FRANCE, POLAND, ENGLAND, CZECHIA, HUNGARY, UKRAINE, ROMANIA, DENMARK, region:USA/IOWA, region:USA/NEBRASKA, region:USA/NORTH DAKOTA, region:CANADA/SASKATCHEWAN, region:ARGENTINA/BUENOS AIRES, region:RUSSIA/SOUTHERN RUSSIA, country:KAZAKHSTAN, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/SOUTH AUSTRALIA | 0.004 6 60 | country
     # A combine harvester at work in the wheat: a big green machine with its wide reel cutting a swathe, the grain pipe folded at its side.
     vehicle
     box 0 0.35 0 6 0.35 8 D8B860
@@ -90,7 +90,7 @@ shape VILLAGE_FIRE_STATION
     box -1.28 10 -6 0.02 0.6 0.4 2A3A4A glass
 
 shape STEEP_VINEYARD_RAIL
-    home GERMANY:RHINELAND-PALATINATE, GERMANY:BADEN-WURTTEMBERG, GERMANY:SAXONY, SWITZERLAND, AUSTRIA, PORTUGAL, FRANCE:AUVERGNE-RHONE-ALPES | 0.006 8 60 | country climb
+    home region:GERMANY/RHINELAND-PALATINATE, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/SAXONY, country:SWITZERLAND, AUSTRIA, PORTUGAL, region:FRANCE/AUVERGNE-RHONE-ALPES | 0.006 8 60 | country climb
     # A steep slate vineyard above the river: rows of vines on single stakes climbing the slope, a little monorail track running straight up.
     # (placement: flattened for the climb shear; the slope comes from the hillside)
     box -6 0.05 0 6 0.05 12 7A6A58
@@ -102,7 +102,7 @@ shape STEEP_VINEYARD_RAIL
     gable -10 2.1 6 1.3 1.3 0.6 0.1 3A3A3A E8E0D0
 
 shape BAKFIETS
-    home NETHERLANDS, BELGIUM, DENMARK, GERMANY:BERLIN, GERMANY:HAMBURG, GERMANY:BREMEN | 0.006 1 10 | town
+    home NETHERLANDS, BELGIUM, DENMARK, region:GERMANY/BERLIN, region:GERMANY/HAMBURG, region:GERMANY/BREMEN | 0.006 1 10 | town
     # A cargo bike parked by the canal: a long bicycle with a wooden box in front, a rain hood over the bench where the children ride.
     wheel 0 0.3 1 0.25 2A2A2A
     wheel 0 0.33 -0.9 0.33 2A2A2A
@@ -116,7 +116,7 @@ shape BAKFIETS
     tube -0.25 1.15 0.15 0.25 1.15 0.15 0.02 3 3A3A3A
 
 shape GLASSHOUSE_FARM
-    home NETHERLANDS, BELGIUM, DENMARK, GERMANY:NORTH RHINE-WESTPHALIA, GERMANY:LOWER SAXONY | 0.004 10 90 | country
+    home NETHERLANDS, BELGIUM, DENMARK, region:GERMANY/NORTH RHINE-WESTPHALIA, region:GERMANY/LOWER SAXONY | 0.004 10 90 | country
     # A glasshouse complex: long rows of ridged glass roofs glowing at night with the grow lights, a tall chimney for the heating plant.
     box 0 2.5 0 8 2.5 18 C8D8E0 glass
     repeat 8 2 0 0
@@ -125,7 +125,7 @@ shape GLASSHOUSE_FARM
     cyl -10 0 -14 0.6 0.4 14 8 B8B0A0
 
 shape DIKE_WITH_SHEEP
-    home NETHERLANDS, GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:LOWER SAXONY, DENMARK, BELGIUM | 0.006 10 50 | country
+    home NETHERLANDS, region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/LOWER SAXONY, country:DENMARK, BELGIUM | 0.006 10 50 | country
     # A grass dike along the coast: a long green bank with a fence along its top and sheep grazing on its slope.
     tbox 0 0 0 5 20 0 4 0 0.8 20 6A9A4A
     repeat 9 0 0 5
@@ -149,7 +149,7 @@ shape TULIP_FIELD_STRIPES
     box -6 0.2 7.2 6.8 0.2 0.7 C82A2A
 
 shape DECORATED_ALPINE_COWS
-    home AUSTRIA, SWITZERLAND, GERMANY:BAVARIA, ITALY:TRENTINO | 0.004 4 30 | country
+    home AUSTRIA, SWITZERLAND, region:GERMANY/BAVARIA, region:ITALY/TRENTINO | 0.004 4 30 | country
     # Cows coming down from the high pastures in autumn: brown cattle with big bells and tall headdresses of flowers and ribbons.
     repeat 3 0 0 2.6
     animal browncow 0 0 -2.6 90 walk back 1.73 coat 8A5A3A
@@ -161,7 +161,7 @@ shape DECORATED_ALPINE_COWS
     blob 0 1.75 -1.55 0.2 0.15 0.2 F2C21E 0.5
 
 shape ALPHORN_PLAYER
-    home SWITZERLAND, AUSTRIA, GERMANY:BAVARIA | 0.002 4 30 | country
+    home SWITZERLAND, AUSTRIA, region:GERMANY/BAVARIA | 0.002 4 30 | country
     # An alphorn player on the meadow: a man in a white shirt and red waistcoat blowing a long wooden horn resting on the grass.
 person 0 0 0 90 flute man top shirt F2F2F2 bottom trousers 3A3A3A vest C82A2A hat hat 3A3A3A hand 0.03 1.45 0.28 hand -0.03 1.2 0.75
     tube 0 1.55 0.12 0 0.6 2.5 0.04 6 8A6A48
@@ -169,7 +169,7 @@ person 0 0 0 90 flute man top shirt F2F2F2 bottom trousers 3A3A3A vest C82A2A ha
     cyl 0 0 3.5 0.25 0.12 0.35 10 8A6A48
 
 shape SOLAR_ROOF_BARN
-    home GERMANY:BAVARIA, GERMANY:BADEN-WURTTEMBERG, GERMANY:LOWER SAXONY, GERMANY:NORTH RHINE-WESTPHALIA, AUSTRIA, SWITZERLAND, NETHERLANDS, CZECHIA | 0.006 8 60 | country
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, region:GERMANY/LOWER SAXONY, region:GERMANY/NORTH RHINE-WESTPHALIA, country:AUSTRIA, SWITZERLAND, NETHERLANDS, CZECHIA | 0.006 8 60 | country
     # A big farm barn whose whole south roof is covered in solar panels, glinting dark blue among the fields.
     box 0 3 0 5 3 10 C8B898
     gable 0 6 0 5.2 10.2 3 0.3 8A4A2A C8B898
@@ -197,7 +197,7 @@ shape CHURCHYARD_GRAVES
     spire -6 2 6 1.4 9 8 2A4A2A
 
 shape PICK_YOUR_OWN_FLOWERS
-    home GERMANY:SCHLESWIG-HOLSTEIN, GERMANY:MECKLENBURG-VORPOMMERN, GERMANY:LOWER SAXONY, DENMARK, NETHERLANDS | 0.004 3 20 | country
+    home region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/LOWER SAXONY, country:DENMARK, NETHERLANDS | 0.004 3 20 | country
     # Pick-your-own flowers by the road: a field of gladioli and sunflowers with an honesty box and a hand-painted sign.
     repeat 6 0 0 0.8
     box -2 0.6 -2 1.5 0.6 0.2 4A7A2A
@@ -224,7 +224,7 @@ shape ROE_DEER
     animal roedeer 1.2 0 1.5 90 graze coat A8683A
 
 shape MARMOTS
-    home SWITZERLAND, AUSTRIA, ITALY:AOSTA VALLEY, ITALY:TRENTINO, FRANCE:AUVERGNE-RHONE-ALPES, GERMANY:BAVARIA | 0.006 2 25 | country free
+    home SWITZERLAND, AUSTRIA, region:ITALY/AOSTA VALLEY, region:ITALY/TRENTINO, region:FRANCE/AUVERGNE-RHONE-ALPES, region:GERMANY/BAVARIA | 0.006 2 25 | country free
     # Marmots by their burrow among the alpine rocks: plump grey-brown rodents, one sitting up straight on watch.
     blob -1 0.4 0 1.2 0.6 1 8A8680 0.5
     dome 0.5 0 0.8 0.5 0.12 8A7A60
@@ -232,7 +232,7 @@ shape MARMOTS
     animal marmot 1.2 0 -0.3 90 lie scale 1.3 coat 8A6A48
 
 shape ALPINE_IBEX
-    home SWITZERLAND, AUSTRIA, ITALY:AOSTA VALLEY, ITALY:TRENTINO, FRANCE:AUVERGNE-RHONE-ALPES, GERMANY:BAVARIA, SLOVENIA | 0.004 6 50 | country free
+    home SWITZERLAND, AUSTRIA, region:ITALY/AOSTA VALLEY, region:ITALY/TRENTINO, region:FRANCE/AUVERGNE-RHONE-ALPES, region:GERMANY/BAVARIA, country:SLOVENIA | 0.004 6 50 | country free
     # An ibex on a rocky ledge above the pass: a stocky grey-brown wild goat with huge ridged horns sweeping back over its shoulders.
     blob 0 1.2 0 2 1.2 2 8A8680 0.5
     animal ibex 0 2.15 0 90 stand scale 0.92 coat 7A6A58

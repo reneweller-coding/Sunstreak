@@ -18,6 +18,7 @@
 #include "Games.h"
 #include "MeshBuilder.h"
 #include "People.h"
+#include "Where.h"
 
 #include <cstdint>
 #include <functional>
@@ -98,12 +99,7 @@ struct LifeScene
 {
     LifeKindE                m_kind = LifeKindE::BENCH;     ///< what it is
     LifePlaceE               m_place = LifePlaceE::TOWN;    ///< where it stands
-    uint32_t                 m_fleets = 0;                  ///< the regions of the world it belongs to (a bit per FleetE)
-    std::vector<std::string> m_countries;                   ///< the countries it belongs to
-    std::vector<std::string> m_regions;                     ///< "COUNTRY:REGION" it belongs to
-    std::vector<std::string> m_places;                      ///< the places (their names) it belongs to
-    std::vector<std::string> m_notCountries;                ///< the countries it does not belong to
-    std::vector<std::string> m_notPlaces;                   ///< the places (their names) it does not belong to
+    Where                    m_where;                       ///< where in the world it belongs
     uint8_t                  m_seasons = LifeAnyTime;       ///< the seasons it is seen in (Life*)
     uint8_t                  m_water = 0;                   ///< 0 any water, 1 fresh water only, 2 the sea only
     bool                     m_wet = false;                 ///< not where the climate is arid (option wet)
@@ -119,7 +115,7 @@ struct LifeContext
     FleetE      m_fleet = FleetE::EUROPE;   ///< the region of the world
     const char *m_country = nullptr;        ///< the country
     const char *m_region = nullptr;         ///< its state or province
-    const char *m_place = nullptr;          ///< the place's name
+    PlaceIs     m_is;                       ///< the numbers the words of the data ask (lifeHere())
     uint8_t     m_season = LifeSummer;      ///< the season (one Life* bit)
     bool        m_fresh = false;            ///< the water beside the road is a river or a lake
     bool        m_winter = false;           ///< snow lies
@@ -177,13 +173,21 @@ struct LifeOut
 };
 
 /**
- * @brief Reads the "where" field of a data line: "fleet:A,B, country:X, region:X/Y, place:NAME, -country:X, all" (also
- *        the lines of data/verge.txt and data/crops.txt).
+ * @brief Says where scenes are asked for: a place's country, region, part of the world and numbers.
+ * @param[in,out] ctx    the question; season, water and the rest stay as they are
+ * @param[in]     place  the place
+ */
+void lifeHere( LifeContext &ctx, const BiomeDef &place );
+
+/**
+ * @brief Reads the "where" field of a data line (data/README.txt) into a scene's words.
  * @param[in]  text   the field
  * @param[out] scene  where it belongs (filled in)
+ * @param[in]  file   the data file it stands in, for the log
+ * @param[in]  line   and the line
  * @return false if a word is wrong
  */
-bool lifeParseWhere( const std::string &text, LifeScene &scene );
+bool lifeParseWhere( const std::string &text, LifeScene &scene, const char *file = nullptr, const std::string &line = {} );
 
 /**
  * @brief Reads one option of a line of data/life.txt: fresh, sea, wet, above=N, below=N, animal=NAME, option=NAME.

@@ -16,7 +16,7 @@ shape SMALL_TRAIN_STATION_DE
     box 9 0.25 0 0.05 0.05 14 8A8A8A
 
 shape NET_MENDING_QUAY
-    home GREECE, CROATIA, ITALY:SICILY, ITALY:APULIA, ITALY:CAMPANIA, PORTUGAL, SPAIN:GALICIA, SPAIN:ANDALUSIA, TURKEY:AEGEAN, MALTA, CYPRUS | 0.006 2 25 | coast shore
+    home GREECE, CROATIA, region:ITALY/SICILY, region:ITALY/APULIA, region:ITALY/CAMPANIA, country:PORTUGAL, region:SPAIN/GALICIA, region:SPAIN/ANDALUSIA, region:TURKEY/AEGEAN, country:MALTA, CYPRUS | 0.006 2 25 | coast shore
     # Fishermen mending nets on the quay: piles of yellow, orange and blue nets heaped on the stones, floats in a tangle, an old man with a needle.
     box 0 0.15 0 2 0.15 6 B8B0A0
     blob 0.5 0.5 -3 0.8 0.35 1.2 E8C02A 0.6
@@ -27,7 +27,7 @@ shape NET_MENDING_QUAY
 person 1.4 0.3 1 180 sit man seat 0.25 top shirt 3A3A6A bottom trousers 3A3A3A hat flatcap 3A3A3A hand 0.75 0.65 0.9 hand 0.8 0.65 1.2
 
 shape SHEPHERD_CHEESE_HUT
-    home SLOVAKIA, POLAND:LESSER POLAND, ROMANIA, UKRAINE:ZAKARPATTIA, CZECHIA | 0.004 4 40 | country
+    home SLOVAKIA, region:POLAND/LESSER POLAND, country:ROMANIA, region:UKRAINE/ZAKARPATTIA, country:CZECHIA | 0.004 4 40 | country
     # A mountain sheepfold hut where cheese is made: a dark log cabin with a shingle roof, smoke from the chimney, sheep in a wattle pen.
     box 0 1.3 0 2 1.3 3 5A4030
     gable 0 2.6 0 2.2 3.2 1.6 0.3 6A6A60 5A4030
@@ -41,7 +41,7 @@ shape SHEPHERD_CHEESE_HUT
     animal sheep -5.5 0 -1.8 90 stand scale 0.78
 
 shape SKI_JUMP
-    home NORWAY, AUSTRIA, GERMANY:BAVARIA, SLOVENIA, FINLAND, POLAND:LESSER POLAND, SWITZERLAND, JAPAN:HOKKAIDO, CZECHIA | 0.002 20 120 | country climb
+    home NORWAY, AUSTRIA, region:GERMANY/BAVARIA, country:SLOVENIA, FINLAND, region:POLAND/LESSER POLAND, country:SWITZERLAND, region:JAPAN/HOKKAIDO, country:CZECHIA | 0.002 20 120 | country climb
     # A ski jump on the hillside: a long inrun ramp on a steel frame curving down to the take-off, the landing slope below and the judges' tower.
     # (placement: flattened for the climb shear; the slope comes from the hillside)
     tube -40 12.15 0 -18 4.0 0 0.6 6 E8E8E8
@@ -56,7 +56,7 @@ shape SKI_JUMP
     box 5 16.5 8 1.8 0.8 2 2A3A4A glass
 
 shape RIVER_CARGO_BARGE
-    home GERMANY, NETHERLANDS, BELGIUM, FRANCE:GRAND EST, FRANCE:HAUTS-DE-FRANCE, AUSTRIA, HUNGARY, SERBIA, ROMANIA, SWITZERLAND, CZECHIA | 0.003 10 80 | country away
+    home GERMANY, NETHERLANDS, BELGIUM, region:FRANCE/GRAND EST, region:FRANCE/HAUTS-DE-FRANCE, country:AUSTRIA, HUNGARY, SERBIA, ROMANIA, SWITZERLAND, CZECHIA | 0.003 10 80 | country away
     # A river cargo barge: a long low black hull loaded with gravel, the wheelhouse at the stern with a car parked on deck and laundry flying.
     box 4 0.02 0 4 0.02 22 4A5A5A water
     hull 4 -0.1 0 1.65 18.72 4 1.3 0 2.2 20.7 2A2A2A
@@ -80,7 +80,7 @@ shape SWANS_ON_POND
     blob -3.8 0.6 -4.5 0.2 0.6 0.3 8A9A50 0.5
 
 shape PLAGUE_COLUMN
-    home AUSTRIA, CZECHIA, SLOVAKIA, HUNGARY, GERMANY:BAVARIA, SLOVENIA, CROATIA, POLAND | 0.003 3 30 | town free
+    home AUSTRIA, CZECHIA, SLOVAKIA, HUNGARY, region:GERMANY/BAVARIA, country:SLOVENIA, CROATIA, POLAND | 0.003 3 30 | town free
     # A baroque column on the town square: a tall twisted pillar on a stepped base with saints at its corners and a gilded figure on top.
     box 0 0.3 0 2 0.3 2 C8C0B0
     box 0 0.9 0 1.5 0.3 1.5 C8C0B0
@@ -93,7 +93,7 @@ shape PLAGUE_COLUMN
     blob 0 10.4 0 0.25 0.5 0.25 D8A830 shiny
 
 shape ALPINE_COASTER
-    home GERMANY:BAVARIA, GERMANY:BADEN-WURTTEMBERG, AUSTRIA, SWITZERLAND, CZECHIA, POLAND, SLOVENIA, ITALY:TRENTINO | 0.003 6 60 | country climb
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, country:AUSTRIA, SWITZERLAND, CZECHIA, POLAND, SLOVENIA, region:ITALY/TRENTINO | 0.003 6 60 | country climb
     # A summer toboggan run: a silver steel track snaking down the meadow on posts, little sledges with riders whizzing round the curves.
     # (placement: flattened for the climb shear; the slope comes from the hillside)
     tube -20 1.0 -8 -12 0.8 -2 0.15 6 C8C8C8 shiny
