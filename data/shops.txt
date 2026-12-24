@@ -282,3 +282,7 @@ look | fleet:EASTERN | lang=ru signs=PAINTED,LIGHTBOX,ENAMEL colours=1C58A0/F8F6
 look | country:UKRAINE | lang=uk signs=PAINTED,LIGHTBOX,ENAMEL colours=1C58A0/F8E890,F0C828/1C3C8C,2A7050/F4F0E0,F0ECE0/1C2C5C awning=0.25 door=GLASS,WOOD goods=0.5 cross=1
 look | country:ESTONIA, country:LATVIA, country:LITHUANIA, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN, country:TURKMENISTAN | lang=en signs=PAINTED,GILT colours=2A4A6A/F0EAD8,7A2A22/F0E6CC,2E4A38/EDE4C8 awning=0.25 door=WOOD,GLASS goods=0.4 cross=0.5
 look | country:MONGOLIA, country:KAZAKHSTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:UZBEKISTAN | lang=ru signs=PAINTED,LIGHTBOX,BANNER colours=1C78B8/F8F6EC,C83028/F8F4E8,2A8A58/F4F0E0 awning=0.3 door=GATE,GLASS goods=0.55 extra=CARPETS,SACKS,FRUIT cross=0.5
+# New towns of Asia: looks of their own
+look | place:JAIPUR | lang=hi+en signs=PAINTED*3,WALL colours=F8E8D8/9A3028,C8644C/FFF8E8,F4F0E0/7A2820 awning=0.4 shade=PLAIN door=WOOD,GATE shutter=0.2 goods=0.9 extra=SPICES,CARPETS,HOUSEHOLD
+look | place:KOLKATA | lang=bn+en signs=PAINTED*2,WALL,BANNER colours=1C4A8A/F8F4E8,A01418/F8E8A0,1E6A48/F8F4E8,F4ECD8/2A2018 awning=0.6 shade=TIN,PLAIN door=WOOD,GATE shutter=0.35 goods=0.75 extra=SACKS,FRUIT,HOUSEHOLD
+look | place:LHASA | lang=zhs signs=PAINTED*3,LIGHTBOX colours=6E2A22/F8E8B0,1C3C6C/F8F4E8,F4F0E4/6E2A22 awning=0.25 door=WOOD,GATE shutter=0.2 goods=0.6 extra=CARPETS,SACKS,HOUSEHOLD

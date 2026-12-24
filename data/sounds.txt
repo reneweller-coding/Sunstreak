@@ -76,3 +76,8 @@ dogs           | all | village | dawn,day,dusk,night | 0.15 | 0.45 | 220
 wind_chimes    | country:JAPAN, country:CHINA, country:VIETNAM, country:NEPAL, country:USA, country:NEW ZEALAND | village | day,dusk,night | 0.20 | 0.45 | 130
 woodpecker     | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:BRITISH | field | dawn,day | 0.18 | 0.45 | 160
 desert_wind    | place:SAHARA DUNES, place:EMPTY QUARTER, place:WADI RUM, place:WHITE DESERT, place:NAMIB DESERT, place:ADRAR, place:TASSILI N AJJER, place:ATACAMA, place:DEATH VALLEY, place:GOBI DESERT, place:DANAKIL DESERT, place:PERSIAN DESERT, place:DARVAZA, place:NINGXIA DESERT, place:RED CENTRE, place:NULLARBOR PLAIN, place:WHITE SANDS, place:MEROE, place:GHADAMES | any | any | 0.50 | 0.40 | 400
+# New towns of Asia
+tram_bell      | place:KOLKATA | town | dawn,day,dusk | 0.30 | 0.55 | 220
+elephants      | place:JAIPUR | town | day,dusk | 0.05 | 0.50 | 400
+brass_bells    | place:LHASA | town,village | dawn,day,dusk | 0.35 | 0.65 | 350
+scooters       | place:HANOI, place:SAIGON | town | dawn,day,dusk,night | 0.60 | 0.55 | 180

@@ -110,3 +110,24 @@ furniture | country:CHINA | CHINESE_POST_BOX BIKE_HOOPS*2 BINS_SORTED*2 BENCH_ST
 furniture | country:JAPAN | DRINKS_MACHINE*3 DRINKS_MACHINE+DRINKS_MACHINE*2 JAPANESE_POST_BOX BIKE_HOOPS BINS_SORTED ELECTRIC_CABINET PLANTER_FLOWERS
 furniture | country:VIETNAM, country:TAIWAN | PARKED_SCOOTERS*5 BIN_POLE FLOWER_GARLAND_TABLE CAFE_TABLE_SET PLANTER_FLOWERS
 furniture | country:THAILAND | SPIRIT_HOUSE*2 PARKED_SCOOTERS*2 WATER_JARS FLOWER_GARLAND_TABLE*2 BIN_POLE
+# --- New towns of Asia ------------------------------------------------------------------------------------------------
+tree | place:HANOI | BANYAN*2 LINDEN
+tree | place:SAIGON | NEEM*2 BANYAN
+tree | place:PHNOM PENH, place:MANILA | PALM
+tree | place:TAIPEI | BANYAN PALM
+tree | place:KOLKATA | BANYAN*2 NEEM
+tree | place:JAIPUR | NEEM
+tree | place:COLOMBO | PALM*3 BANYAN
+tree | place:BUKHARA | PLANE
+tree | place:LHASA | LINDEN
+wires | place:HANOI, place:SAIGON, place:PHNOM PENH, place:MANILA | tangle
+wires | place:KOLKATA | tangle tram
+wires | place:JAIPUR, place:BUKHARA, place:LHASA | loose
+wires | place:COLOMBO | loose
+lamp | place:KOLKATA | LAMP_GLOBES | reach=0
+lamp | place:JAIPUR, place:BUKHARA | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:LHASA | LAMP_CANDELABRA | reach=0
+furniture | place:HANOI, place:SAIGON | PARKED_SCOOTERS*7 CAFE_TABLE_SET BIN_POLE PLANTER_FLOWERS
+furniture | place:JAIPUR | WATER_JARS*2 CLAY_POT_STACK*2 FLOWER_GARLAND_TABLE*2 SHOE_SHINE_CHAIR BENCH_STONE
+furniture | place:BUKHARA | CLAY_POT_STACK*2 BENCH_WOOD WATER_JARS PLANTER_FLOWERS
+furniture | place:LHASA | BENCH_STONE PLANTER_FLOWERS*2 WATER_JARS BIN_IRON

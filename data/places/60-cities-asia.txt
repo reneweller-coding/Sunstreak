@@ -1,127 +1,246 @@
 # New towns of the world tour, each with a building of its own (landmarks/60-cities-asia.txt).
 
 place HANOI | HANOI | VIETNAM | MIST | HANOI
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 98A8B8 E8DCC0
+    fog 0.0013 D0CCC0
+    land 6E8A4A 647E42 7A8E60
+    sea 0 1 -1
+    fresh
+    water 4A6A52 0.7
+    drive 3 1.0 0.97 0
+    bends 0.35 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 34
+    c E8C86A 9A5A40
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.03 14 60
+    c F0C860 8A4030
+    p BROADLEAF 0.08 2 30 1.0 1.4
+    c 4E8A3A
+    scatter BANYAN_TREE 0.006 8 40
+    scatter PHO_STALL 0.012 1 5
+    scatter PLASTIC_STOOL_STALL 0.012 2 10
+    scatter SCOOTER_ROW 0.03 1 6
+    scatter VIET_FLAG_POLE 0.006 3 14
+    landmark HANOI_RED_BRIDGE 16 22 1.2
+    floating
+    landmark HANOI_LAKE_TOWER 18 28 1.7
+    floating
+    landmark HANOI_FLAG_TOWER 14 15 1.0
 
 place SAIGON | SAIGON | VIETNAM | TROPICAL | HO CHI MINH
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 6C9CD8 F4E4C8
+    land 62904A 588640 6E9458
+    drive 3 1.15 0.97 0
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 34
+    c F0E0B8 9A5A40
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.02 45 220
+    c 80A8C0
+    p BROADLEAF 0.12 1.5 12 1.0 1.3
+    c 3E8034
+    p PALM 0.02 4 40
+    scatter SCOOTER_ROW 0.03 1 6
+    scatter PLASTIC_STOOL_STALL 0.008 2 10
+    scatter PHO_STALL 0.006 1 5
+    landmark SAIGON_CATHEDRAL 7 8 0.9
+    landmark SAIGON_DECK_TOWER 130 190 0.6
 
 place PHNOM_PENH | PHNOM PENH | CAMBODIA | GOLDEN
     local ភ្នំពេញ
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 7098C8 F8D8A0
+    fog 0.0010 F0D8B0
+    sea 0 1 -2
+    fresh
+    water 8A6A44 0.6
+    silt 0.7
+    land 74904A 6A8440 86985A
+    drive 3 1.05 0.97 0
+    bends 0.3 0.25 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.14 4 34
+    c F0DCA0 C06030
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.09 3 40
+    p BROADLEAF 0.04 3 40
+    c 4E8A3A
+    p BOAT 0.008 20 90
+    c 7A5030 C8342A
+    floating
+    scatter THAI_TUK_TUK 0.02 1 6
+    scatter STREET_FOOD_CART 0.008 2 9
+    scatter SUGAR_PALM 0.008 10 60
+    landmark PNH_ROYAL_PALACE 20 22 1.0
+    landmark PNH_CENTRAL_MARKET 27 29 1.0
 
 place MANILA | MANILA | PHILIPPINES | TROPICAL | METRO MANILA
-    land 7E9258 748850 88946A
+    sky 5870B0 F89858
+    fog 0.0009 F0B080
+    sea 0 1 -3
+    water 3A5670
+    land 648A48 5A8040 8A9068
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.35 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.14 4 34
+    c E8DCC0 8A5A48
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 120 300
+    c 8098B0
+    p PALM 0.14 1.5 18 1.0 1.35
+    p BROADLEAF 0.03 6 40
+    c 4E8A3A
+    p BOAT 0.006 30 120
+    c E8E4D8 2A5A8A
+    floating
+    scatter PHILIPPINE_TRICYCLE 0.015 1 6
+    scatter SORBETES_CART 0.008 2 9
+    scatter JEEPNEY 0.008 2 8
+    landmark MANILA_CHURCH 7 8 1.0
+    landmark MANILA_GATE 14 15 1.0
 
 place TAIPEI | TAIPEI | TAIWAN | RAIN
     local 臺北
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    ranges 5A7468 8A9C9A 5
+    land 5E8A50 547E46 6E8C5C
+    drive 3 1.15 0.97 0
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 34
+    c D8D4CC 8A9094
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.015 40 200
+    c 7898A8
+    p BROADLEAF 0.06 2 14 0.8 1.0
+    c 3E7A38
+    p PALM 0.02 4 30
+    scatter SCOOTER_ROW 0.035 1 6
+    scatter DELIVERY_SCOOTERS 0.012 1 8
+    scatter TAIWAN_TEMPLE 0.003 8 30
+    landmark TAIPEI_SEGMENT_TOWER 90 140 0.45
+    landmark TAIPEI_MEMORIAL 30 32 1.0
 
 place KOLKATA | KOLKATA | INDIA | HAZE | WEST BENGAL
     local কলকাতা
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 90A4B8 F0CC98
+    fog 0.0016 D8C4A8
+    sea 1 0 -3
+    fresh
+    water 7A6040 0.5
+    silt 0.8
+    land 6E8A48 648040 86905E
+    drive 3 1.1 0.95 0
+    bends 0.3 0.25 0.15
+    lamps 35
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 34
+    c D8B878 A85038
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.09 2 30 1.0 1.3
+    c 4E8440
+    p PALM 0.03 4 40
+    scatter KOLKATA_AMBASSADOR 0.03 1 6
+    scatter CYCLE_RICKSHAW 0.015 2 8
+    scatter KOLKATA_TRAM 0.008 2 10
+    scatter CHAI_STALL 0.008 1 7
+    landmark KOLKATA_MEMORIAL 24 26 1.0
+    landmark KOLKATA_STEEL_BRIDGE 30 45 1.0
+    floating
 
 place JAIPUR | JAIPUR | INDIA | GOLDEN | RAJASTHAN
     local जयपुर
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 6898D0 F8D4A0
+    fog 0.0008 F0D0A0
+    land C09868 B48C5C C8A878
+    ranges A88470 D0B4A0 5
+    drive 3 1.05 0.97 0
+    bends 0.35 0.3 0.15
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 30
+    c D8785C C8644C
+    p BROADLEAF 0.04 4 40
+    c 6A8A3A
+    scatter CAMEL_CART 0.015 2 9
+    scatter TEMPLE_ELEPHANT 0.01 3 10
+    scatter CYCLE_RICKSHAW 0.01 2 8
+    scatter SPICE_CONES_STALL 0.01 1 7
+    scatter GARLAND_STALL 0.008 1 7
+    landmark JAIPUR_HONEYCOMB 6 6 1.35
+    landmark JAIPUR_SUNDIAL 19 21 1.0
+    landmark JAIPUR_HILL_FORT 140 220 1.0
 
 place COLOMBO | COLOMBO | SRI LANKA | TROPICAL
     local කොළඹ
-    land 7E9258 748850 88946A
+    sky 5898D8 E8ECE8
+    sea 0 1 -3
+    water 1E6A80
+    land 5E9448 548A40 7A945C
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.35 0.3 0.15
+    lamps 35
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    rails
+    p ROW_HOUSES 0.13 4 34
+    c F4F0E4 A8503C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 70 240
+    c 78A8C0
+    p PALM 0.16 2 30 1.0 1.3
+    p BROADLEAF 0.03 4 40
+    c 3E8034
+    scatter AUTO_RICKSHAW 0.02 1 6
+    scatter STILT_FISHING_POLES 0.003 20 60
+    scatter ARECA_PALMS 0.008 6 30
+    landmark COLOMBO_RED_MOSQUE 6 7 1.1
+    landmark COLOMBO_LOTUS_TOWER 170 260 0.55
 
 place BUKHARA | BUKHARA | UZBEKISTAN | DESERT | BUKHARA
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 4C84D0 E8D8B8
+    land C8A878 BC9C6C C0A880
+    sand
+    drive 2 0.95 0.97 0
+    bends 0.35 0.25 0.1
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.13 4 34
+    c C8A070 A87C50
+    p BROADLEAF 0.05 2 24 0.7 1.0
+    c 5A8434
+    scatter OASIS_POOL 0.004 10 40
+    scatter POMEGRANATE_STALL 0.008 1 7
+    scatter CARPET_DISPLAY 0.008 1 7
+    scatter DONKEY_CART 0.008 2 9
+    scatter BACTRIAN_CAMEL 0.003 14 50
+    landmark BUKHARA_MADRASA 6 7 1.1
+    landmark BUKHARA_MINARET 8 9 1.0
+    landmark BUKHARA_ARK 16 18 1.0
 
 place LHASA | LHASA | CHINA | ALPINE | TIBET
     local 拉萨
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 2C6CC8 B8D8F4
+    fog 0.0003 C0D8F0
+    ranges 8A7C78 F4F6FA 14
+    land A89C6C 9C9060 9A927C
+    drive 3 1.0 0.98 0
+    bends 0.35 0.25 0.15
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.045 4 40
+    c F4F2EA 6E2A22
+    p BROADLEAF 0.03 4 30 0.6 0.9
+    c 7A9A4A
+    scatter YAK_HAIR_TENT 0.003 30 80
+    scatter PRAYER_WHEELS 0.006 3 15
+    scatter TIBETAN_CHORTEN 0.006 6 30
+    scatter INCENSE_BURNER 0.008 2 12
+    scatter JHANDI_FLAGS 0.008 3 20
+    scatter MANI_WALL 0.005 4 20
+    landmark LHASA_PALACE 90 110 1.0
