@@ -10,11 +10,11 @@ shape HAVANA_CAPITOL
     box 0 2 0 14 2 46 C8C0B0
     box 0 11 0 11 7 44 F0EBDC
     box 0 18.6 0 11.6 0.6 44.6 F6F2E6
-    casements 11 6 -44 0 1 30 10 10 2 1.4 3.6 E8E2D0 lit 0.35 head F6F2E6
-    casements 11 6 14 0 1 30 10 10 2 1.4 3.6 E8E2D0 lit 0.35 head F6F2E6
+    casements 11 6 -44 0 1 30 10 8 2 1.4 3.6 E8E2D0 lit 0.35
+    casements 11 6 14 0 1 30 10 8 2 1.4 3.6 E8E2D0 lit 0.35
     repeat 8 0.55 -0.5 0
     box 13 3.8 0 0.4 0.3 13 DCD4C0
-    repeat 9 0 0 3
+    repeat 8 0 0 3.43
     cyl 13 4 -12 0.75 0.65 13 8 FAF6EC
     box 12.2 18 0 2 1 13.4 F6F2E6
     gable 12.2 19 0 2 13.4 3.4 0.2 E8E2D0 F6F2E6
@@ -32,7 +32,7 @@ shape HAVANA_CAPITOL
     ring 8 0
     tube 8.6 51 0 9.9 44.6 0 0.25 3 D8B850
     cyl 0 58.8 0 2.4 2.4 5 8 FAF6EC
-    dome 0 63.8 0 2.6 3.4 D8B850 shiny
+    spire 0 63.8 0 2.6 3.4 8 D8B850 shiny
     spire 0 66.8 0 0.4 6 5 D8B850
 
 shape MORRO_CASTLE
@@ -289,9 +289,9 @@ shape CUSCO_CATHEDRAL
     box -12 9 0 12 9 27 A86A50
     box -12 18.5 0 12.4 0.5 27.4 B87A5A
     repeat 6 0 0 9
-    dome -12 19 -22.5 3.4 2.6 B4603C
+    spire -12 19 -22.5 3.4 2.6 8 B4603C
     repeat 6 0 0 9
-    dome -20 19 -22.5 3.4 2.6 A85838
+    spire -20 19 -22.5 3.4 2.6 6 A85838
     mirror
     box -1 13 20 5 13 6 AC6E52
     mirror
@@ -301,7 +301,9 @@ shape CUSCO_CATHEDRAL
     mirror
     casements 3.3 27.6 18.2 0 1 3.6 5 1 1 2.0 3.8 3A2A20 lit 0.4
     mirror
-    dome -1 33.7 20 5 4.4 9A5034
+    cyl -1 33.7 20 5 3.4 2.4 8 9A5034
+    mirror
+    spire -1 36.1 20 3.4 2.2 8 9A5034
     mirror
     spire -1 37.9 20 0.7 3.4 4 C08460
     box 0.5 11 0 2 11 13.5 B0745A
@@ -312,7 +314,7 @@ shape CUSCO_CATHEDRAL
     cyl 3.3 11 -5.1 0.35 0.3 6.4 7 D0A080
     box 3.4 10.2 0 0.4 0.4 6.4 D0A080
     box 3.15 4.6 0 0.02 3.0 1.8 3A2418
-    dome 3.15 7.6 0 1.8 1.4 3A2418
+    tri 3.16 7.6 -1.8 3.16 7.6 1.8 3.16 9.2 0 3A2418
     mirror
     box 2.53 4 9.6 0.02 2.6 1.3 3A2418
     casements 3.1 12 -3 0 1 6 5 1 1 2.6 3.6 6A4434 lit 0.4
@@ -408,21 +410,22 @@ shape DAKAR_MOSQUE
     merlons -2 10.4 -24 -2 10.4 24 0.6 F2EEE0
     hip -16 10 -12 10 9 5 0.6 2A7A5A
     hip -16 10 12 10 9 5 0.6 2A7A5A
-    dome -18 14 0 5 6 2A8A62
+    cyl -18 10 0 5 5 4 8 F2EEE0
+    spire -18 14 0 5.2 6 8 2A8A62
     repeat 9 0 0 5.4
     box -1.98 3.2 -21.6 0.02 3.2 1.6 3A3A30
     repeat 9 0 0 5.4
-    dome -1.98 6.4 -21.6 1.6 1.8 3A3A30
+    tri -1.98 6.4 -23.2 -1.98 6.4 -20.0 -1.98 8.4 -21.6 3A3A30
     box 0 28 27 4.2 28 4.2 F6F2E4
     repeat 3 0 14 0
     box 0 14 27 4.4 0.5 4.4 2A7A5A
-    casements 4.2 16 24 0 1 6 22 1 3 1.8 4.5 2A7A5A lit 0.35
+    windows 4.25 16 24 0 1 6 22 0.35 7
     box 0 56.4 27 4.9 0.6 4.9 2A7A5A
     merlons 4.6 57.4 22.6 4.6 57.4 31.4 0.3 F6F2E4
     box 0 61 27 2.6 4.2 2.6 F6F2E4
-    casements 2.6 59 25.4 0 1 3.2 4 1 1 1.4 2.8 2A7A5A lit 0.5
+    box 2.63 61 27 0.02 1.4 0.7 2A7A5A
     box 0 65.4 27 3 0.4 3 2A7A5A
-    dome 0 65.8 27 2.4 3.4 2A8A62
+    spire 0 65.8 27 2.4 3.4 8 2A8A62
     tube 0 69 27 0 73 27 0.12 3 D8B850
     blob 0 71 27 0.4 0.4 0.4 D8B850
 
@@ -445,8 +448,8 @@ shape FLINDERS_STATION
     box -6 8 0 7 8 38 D8A23C
     repeat 4 0 3.6 0
     box 1.04 4.4 0 0.04 0.3 38 A8452E
-    casements 1 4.8 -37 0 1 28 10 9 3 1.2 2.4 F0E2B8 lit 0.35 head A8452E
-    casements 1 4.8 12 0 1 25 10 8 3 1.2 2.4 F0E2B8 lit 0.35 head A8452E
+    windows 1.05 4.8 -37 0 1 28 10 0.35 3.4
+    windows 1.05 4.8 12 0 1 25 10 0.35 3.4
     box 0.5 16.4 0 1.0 0.4 38 A8452E
     gable -6 16 -17 7 20 3 0.3 6A3A30 D8A23C
     box 0 11 0 5 11 10 E0AC44
@@ -454,17 +457,17 @@ shape FLINDERS_STATION
     dome 5.05 9 0 6 5.5 2A2018
     hoop 5.2 10 0 6.4 0.55 16 F0E2B8
     repeat 7 0 0 1.5
-    cyl 5.5 7.8 -4.5 0.55 0.55 0.1 10 FCF8E8 glow
+    box 5.5 7.8 -4.5 0.03 0.5 0.5 FCF8E8 glow
     box 5.3 7.8 0 0.12 0.8 5.4 6A4A30
     mirror
     box 5.4 9 7.6 0.8 9 1.6 D8A23C
     mirror
-    dome 5.4 18 7.6 1.9 2.4 5A8A72
+    spire 5.4 18 7.6 1.9 2.4 8 5A8A72
     box 0 23 0 5.6 1 10.4 A8452E
     cyl 0 24 0 7 7 3 12 E0AC44
     dome 0 27 0 7.4 8 5E9880
     cyl 0 34.6 0 1.4 1.4 2.4 8 F0E2B8
-    dome 0 37 0 1.6 1.8 5E9880
+    spire 0 37 0 1.6 1.8 8 5E9880
     spire 0 38.6 0 0.2 3 4 3A3A3A
     box 0 17 34 3.2 17 3.2 D8A23C
     repeat 3 0 7 0
@@ -472,7 +475,7 @@ shape FLINDERS_STATION
     hoop 3.3 30 34 1.7 0.25 12 2A2A2A
     box 3.23 30 34 0.02 1.5 1.5 FCF8E8 glow
     box 3.27 30.5 34 0.02 0.55 0.08 1A1A1A
-    dome 0 34 34 3.6 3.6 5E9880
+    spire 0 34 34 3.6 3.6 8 5E9880
 
 shape ARTS_SPIRE
     # The spire of the arts centre: a lattice of white and gold steel flaring out at its foot into a wide skirt,
