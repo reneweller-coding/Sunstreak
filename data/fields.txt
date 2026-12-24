@@ -1,0 +1,182 @@
+# The farmland beside the road (src/Fields.h): how large the fields of a place are, how they lie and what bounds them.
+# What grows on them is data/crops.txt.
+#
+#   WHERE | LAYOUT | LENGTH a-b | DEPTH a-b | SHARE | EDGE [| OPTION ...]
+#   wild | WHERE
+#
+# WHERE is written as data/README.txt says; the most particular line wins, of equals the later one.
+# LAYOUT: open, strips (narrow ones running away from the road), patchwork (small plots, each its own crop), hedged,
+#         polder, paddies (flooded rice), terraces (level steps where the land rises or falls), giant, pivot (watered
+#         circles), oasis (small plots under palms), alpine (meadows).
+# LENGTH: metres along the road. DEPTH: metres away from it. SHARE: 0..1 of the land; less where the place's own trees
+#         stand dense (a place with a "fields" step keeps at least that step's share).
+# EDGE:   none, hedge, wall, ditch, bund, track, trees, fence.
+# A "wild" line lists places without farmland: national parks, deserts, high mountains, rain forest, tundra, ice. A wild
+# place with a "fields" step (heath, flower carpets) keeps its colours and gets no crops.
+
+# --- Parts of the world
+all                  | patchwork | 80-160  | 100-250 | 0.40 | none
+fleet:EUROPE         | open      | 100-200 | 120-300 | 0.55 | track
+fleet:BRITISH        | hedged    | 100-180 | 100-180 | 0.65 | hedge
+fleet:EASTERN        | open      | 250-500 | 250-500 | 0.55 | track
+fleet:NORTH_AMERICA  | open      | 300-600 | 300-600 | 0.50 | fence
+fleet:LATIN          | patchwork | 60-150  | 80-200  | 0.40 | fence
+fleet:SOUTH_ASIA     | patchwork | 20-40   | 25-60   | 0.65 | bund
+fleet:SOUTHEAST_ASIA | paddies   | 20-40   | 20-45   | 0.55 | bund
+fleet:EAST_ASIA      | patchwork | 20-40   | 25-60   | 0.55 | bund
+fleet:OCEANIA        | giant     | 500-900 | 400-700 | 0.45 | fence
+fleet:AFRICA         | patchwork | 20-50   | 30-60   | 0.35 | none
+fleet:ARABIA         | oasis     | 20-50   | 30-60   | 0.18 | wall
+fleet:ISLANDS        | patchwork | 30-70   | 40-90   | 0.30 | trees
+
+# --- North and west of Europe
+country:ENGLAND, WALES             | hedged    | 100-180 | 100-180 | 0.75 | hedge
+region:ENGLAND/EAST OF ENGLAND, EAST MIDLANDS | open | 200-350 | 200-350 | 0.70 | hedge
+country:SCOTLAND                   | hedged    | 100-180 | 100-180 | 0.45 | wall
+country:IRELAND, NORTHERN IRELAND  | hedged    | 50-90   | 50-100  | 0.65 | wall
+country:ICELAND                    | open      | 100-200 | 100-200 | 0.20 | fence
+country:NORWAY                     | open      | 60-120  | 60-150  | 0.30 | fence
+country:SWEDEN, FINLAND            | open      | 100-200 | 100-200 | 0.35 | track
+country:DENMARK                    | hedged    | 80-180  | 100-200 | 0.70 | hedge
+country:NETHERLANDS                | polder    | 60-120  | 200-420 | 0.80 | ditch
+country:BELGIUM, LUXEMBOURG        | open      | 80-180  | 100-220 | 0.65 | trees
+country:FRANCE                     | open      | 100-220 | 150-350 | 0.60 | trees
+region:FRANCE/BRITTANY             | hedged    | 100-180 | 100-180 | 0.70 | hedge
+region:FRANCE/NORMANDY             | hedged    | 80-180  | 100-200 | 0.70 | hedge
+region:FRANCE/CENTRE-VAL DE LOIRE, HAUTS-DE-FRANCE, GRAND EST | open | 200-350 | 200-400 | 0.70 | track
+region:FRANCE/PROVENCE, OCCITANIE, CORSICA | patchwork | 60-140 | 80-200 | 0.50 | trees
+
+# --- Germany and the middle of Europe
+country:GERMANY                    | open      | 100-220 | 120-300 | 0.60 | track
+region:GERMANY/BAVARIA, BADEN-WURTTEMBERG | patchwork | 80-180 | 80-180 | 0.65 | track
+region:GERMANY/SCHLESWIG-HOLSTEIN, NORTH RHINE-WESTPHALIA | hedged | 80-180 | 100-200 | 0.65 | hedge
+region:GERMANY/MECKLENBURG-VORPOMMERN, BRANDENBURG, SAXONY, SAXONY-ANHALT, THURINGIA | open | 250-500 | 250-500 | 0.70 | trees
+place:RHINE_VALLEY, NECKAR_VALLEY  | terraces  | 60-150  | 60-150  | 0.60 | none
+place:SPREEWALD                    | polder    | 60-120  | 60-150  | 0.55 | ditch
+country:CZECHIA, HUNGARY, SLOVAKIA | open      | 250-500 | 250-500 | 0.65 | trees
+country:POLAND, ROMANIA, MOLDOVA   | strips    | 15-40   | 120-300 | 0.70 | none
+country:BULGARIA, SERBIA, CROATIA, SLOVENIA, BOSNIA, KOSOVO, NORTH MACEDONIA, ALBANIA, MONTENEGRO | patchwork | 40-100 | 60-160 | 0.45 | none
+place:PUSZTA                       | open      | 300-600 | 300-600 | 0.35 | fence
+country:LITHUANIA, LATVIA, ESTONIA, BELARUS | open | 200-400 | 200-400 | 0.45 | trees
+country:UKRAINE                    | open      | 500-900 | 400-700 | 0.75 | trees
+country:RUSSIA                     | open      | 300-600 | 300-600 | 0.35 | trees
+region:RUSSIA/SOUTHERN RUSSIA, VOLGA | open    | 500-900 | 400-700 | 0.60 | trees
+country:SWITZERLAND, AUSTRIA, LIECHTENSTEIN | alpine | 80-160 | 80-200 | 0.60 | fence
+place:LAVAUX                       | terraces  | 40-100  | 40-90   | 0.80 | wall
+region:ITALY/TRENTINO, AOSTA VALLEY | alpine   | 80-160  | 80-200  | 0.55 | fence
+region:FRANCE/AUVERGNE-RHONE-ALPES | alpine    | 80-160  | 80-200  | 0.55 | fence
+place:ANDORRA, LAKE_BLED           | alpine    | 60-120  | 60-150  | 0.45 | fence
+
+# --- The south of Europe
+country:ITALY                      | patchwork | 80-180  | 100-250 | 0.55 | trees
+place:CINQUE_TERRE, AMALFI         | terraces  | 30-70   | 30-60   | 0.60 | wall
+country:SPAIN                      | open      | 120-250 | 150-300 | 0.50 | none
+region:SPAIN/CASTILE AND LEON, CASTILE-LA MANCHA | open | 200-350 | 200-400 | 0.70 | track
+region:SPAIN/GALICIA, ASTURIAS, CANTABRIA, BASQUE COUNTRY | hedged | 50-90 | 50-100 | 0.60 | wall
+region:SPAIN/VALENCIA, MURCIA      | patchwork | 50-110  | 60-140  | 0.65 | track
+country:PORTUGAL                   | patchwork | 50-120  | 60-160  | 0.45 | wall
+place:DOURO_VALLEY                 | terraces  | 50-120  | 60-150  | 0.75 | wall
+country:GREECE, CYPRUS, MALTA      | patchwork | 40-100  | 60-140  | 0.40 | wall
+country:TURKEY                     | open      | 150-300 | 200-350 | 0.45 | none
+region:TURKEY/CENTRAL ANATOLIA     | open      | 250-500 | 250-500 | 0.55 | none
+country:GEORGIA, ARMENIA, AZERBAIJAN | patchwork | 50-120 | 60-160 | 0.45 | fence
+
+# --- The Americas
+country:USA                        | open      | 300-600 | 300-600 | 0.45 | fence
+region:USA/KANSAS, NEBRASKA, NORTH DAKOTA, SOUTH DAKOTA, IOWA, OKLAHOMA, MONTANA | open | 500-900 | 400-700 | 0.75 | track
+region:USA/TEXAS                   | pivot     | 400-800 | 400-700 | 0.50 | fence
+place:PLATTE_RIVER                 | pivot     | 400-800 | 400-700 | 0.70 | track
+region:USA/CALIFORNIA              | open      | 200-400 | 200-400 | 0.55 | track
+region:USA/OHIO, WISCONSIN, VERMONT, KENTUCKY, PENNSYLVANIA, MARYLAND | patchwork | 80-180 | 100-250 | 0.55 | fence
+region:USA/HAWAII                  | open      | 150-300 | 150-300 | 0.40 | track
+country:CANADA                     | open      | 300-600 | 300-600 | 0.45 | fence
+region:CANADA/SASKATCHEWAN, ALBERTA, MANITOBA | giant | 500-900 | 400-700 | 0.75 | track
+region:CANADA/PRINCE EDWARD ISLAND | patchwork | 100-200 | 150-300 | 0.70 | trees
+country:MEXICO                     | open      | 40-100  | 60-160  | 0.45 | wall
+country:GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, PANAMA, BELIZE | patchwork | 30-80 | 40-120 | 0.40 | trees
+country:CUBA, DOMINICAN REPUBLIC, HAITI, JAMAICA | patchwork | 60-150 | 80-200 | 0.40 | trees
+country:BRAZIL                     | open      | 200-400 | 200-400 | 0.35 | fence
+region:BRAZIL/MATO GROSSO, MATO GROSSO DO SUL, GOIAS, RONDONIA | giant | 500-900 | 400-700 | 0.60 | track
+country:ARGENTINA, URUGUAY         | open      | 300-600 | 300-600 | 0.45 | fence
+region:ARGENTINA/BUENOS AIRES, LA PAMPA, CORDOBA, SANTIAGO DEL ESTERO, ENTRE RIOS | giant | 500-900 | 400-700 | 0.65 | fence
+country:PARAGUAY                   | open      | 300-600 | 300-600 | 0.45 | fence
+country:PERU, BOLIVIA, ECUADOR     | patchwork | 15-40   | 20-60   | 0.55 | wall
+place:SACRED_VALLEY, COLCA, TITICACA | terraces | 20-50 | 20-50   | 0.60 | wall
+country:COLOMBIA, VENEZUELA        | patchwork | 40-100  | 50-150  | 0.35 | trees
+country:CHILE                      | open      | 100-250 | 120-300 | 0.40 | trees
+
+# --- North Africa and the Middle East
+country:MOROCCO                    | patchwork | 20-50   | 30-80   | 0.40 | wall
+country:ALGERIA, TUNISIA, LIBYA    | patchwork | 40-100  | 60-160  | 0.25 | wall
+place:HIGH_ATLAS                   | terraces  | 20-50   | 20-50   | 0.45 | wall
+place:MZAB, GHADAMES, SIWA         | oasis     | 20-40   | 30-60   | 0.45 | wall
+country:EGYPT                      | oasis     | 20-50   | 40-90   | 0.55 | bund
+place:NILE_VALLEY, LUXOR           | patchwork | 20-50   | 40-100  | 0.80 | bund
+country:ISRAEL, PALESTINE, JORDAN, LEBANON, SYRIA | patchwork | 40-100 | 60-150 | 0.35 | wall
+place:PALMYRA                      | oasis     | 20-40   | 30-60   | 0.35 | wall
+country:IRAQ, IRAN                 | patchwork | 50-150  | 80-250  | 0.35 | bund
+region:IRAN/GILAN                  | paddies   | 20-40   | 25-50   | 0.70 | bund
+region:SAUDI ARABIA/ASIR           | terraces  | 20-50   | 20-50   | 0.40 | wall
+country:OMAN, YEMEN                | oasis     | 20-40   | 30-60   | 0.25 | wall
+
+# --- Africa south of the Sahara
+country:ETHIOPIA, ERITREA          | patchwork | 20-50   | 30-70   | 0.60 | none
+country:RWANDA, BURUNDI            | terraces  | 20-50   | 20-40   | 0.70 | none
+country:KENYA, UGANDA, TANZANIA    | patchwork | 20-50   | 30-70   | 0.45 | trees
+country:SOUTH AFRICA               | open      | 250-500 | 250-500 | 0.45 | fence
+region:SOUTH AFRICA/WESTERN CAPE   | open      | 100-250 | 150-300 | 0.50 | trees
+country:ZIMBABWE, ZAMBIA, MALAWI, MOZAMBIQUE, ANGOLA | patchwork | 40-90 | 50-120 | 0.35 | none
+country:MADAGASCAR                 | paddies   | 20-40   | 25-60   | 0.40 | bund
+country:LESOTHO, ESWATINI          | patchwork | 25-60   | 30-80   | 0.45 | none
+
+# --- Asia
+country:INDIA                      | patchwork | 15-40   | 20-60   | 0.70 | bund
+region:INDIA/PUNJAB, HARYANA       | patchwork | 60-100  | 80-160  | 0.85 | bund
+region:INDIA/KERALA, ASSAM, ODISHA, CHHATTISGARH, TRIPURA, MANIPUR, WEST BENGAL | paddies | 15-40 | 20-45 | 0.65 | bund
+place:DARJEELING, SIKKIM, UTTARAKHAND, ARUNACHAL, NAGALAND, MIZORAM, MEGHALAYA | terraces | 20-40 | 20-40 | 0.45 | wall
+country:PAKISTAN                   | patchwork | 50-100  | 60-150  | 0.55 | bund
+country:BANGLADESH                 | paddies   | 15-40   | 20-45   | 0.80 | bund
+country:SRI LANKA                  | paddies   | 20-40   | 25-50   | 0.55 | bund
+country:NEPAL, BHUTAN              | terraces  | 20-40   | 20-40   | 0.65 | wall
+country:CHINA                      | patchwork | 15-40   | 25-60   | 0.60 | bund
+region:CHINA/JILIN, LIAONING, INNER MONGOLIA, XINJIANG | open | 200-400 | 200-400 | 0.55 | trees
+region:CHINA/JIANGXI, ANHUI, ZHEJIANG, HUNAN | paddies | 15-40 | 20-45 | 0.65 | bund
+region:CHINA/YUNNAN, GUIZHOU, GUANGXI, FUJIAN | terraces | 20-40 | 20-40 | 0.65 | none
+country:JAPAN                      | paddies   | 30-50   | 30-50   | 0.55 | bund
+region:JAPAN/HOKKAIDO              | open      | 150-300 | 150-300 | 0.70 | trees
+country:SOUTH KOREA, NORTH KOREA, TAIWAN | paddies | 30-50 | 30-50 | 0.55 | bund
+country:VIETNAM                    | paddies   | 15-40   | 20-45   | 0.70 | bund
+place:SAPA, HA_GIANG, BANAUE, BALI | terraces  | 20-45   | 15-35   | 0.85 | none
+country:THAILAND, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, EAST TIMOR | paddies | 20-45 | 25-60 | 0.55 | bund
+country:MALAYSIA, PAPUA NEW GUINEA | patchwork | 80-200  | 100-250 | 0.30 | trees
+place:CAMERON_HIGHLANDS            | terraces  | 30-60   | 25-50   | 0.60 | none
+country:KAZAKHSTAN                 | giant     | 500-900 | 400-700 | 0.55 | track
+country:UZBEKISTAN, TURKMENISTAN, KYRGYZSTAN, TAJIKISTAN, AFGHANISTAN | patchwork | 40-100 | 60-160 | 0.30 | trees
+
+# --- Oceania
+country:AUSTRALIA                  | giant     | 500-900 | 400-700 | 0.45 | fence
+region:AUSTRALIA/TASMANIA, VICTORIA | hedged   | 120-250 | 150-300 | 0.50 | hedge
+place:BAROSSA                      | open      | 150-300 | 150-300 | 0.70 | track
+country:NEW ZEALAND                | hedged    | 120-250 | 150-300 | 0.55 | hedge
+
+# --- No farmland
+wild | place:DESERT, VOLCANO, MESA_SUNSET, BAYOU, DEATH_VALLEY, JOSHUA_TREE, BIG_SUR, YOSEMITE, REDWOODS, CASCADES, YELLOWSTONE
+wild | place:GRAND_CANYON, ARCHES, BADLANDS, FLORIDA_KEYS, SMOKY_MOUNTAINS, MAINE_COAST, DENALI, OREGON_COAST, GOING_TO_THE_SUN
+wild | place:TETONS, BONNEVILLE, SEDONA, WHITE_SANDS, PIKES_PEAK, MILLION_DOLLAR, MOUNT_RUSHMORE, DALTON, CRATER_LAKE, BEAR_LODGE
+wild | place:BLACK_CANYON, SANTA_FE, NORTH_WOODS, NEW_RIVER_GORGE, WHITE_MOUNTAINS, TAIL_OF_THE_DRAGON, LAS_VEGAS, MACKINAC
+wild | place:ROCKET_CITY, SPACE_COAST, SNOW, NEWFOUNDLAND, BANFF, YUKON, ICEFIELDS, SEA_TO_SKY, HOPEWELL_ROCKS, NUNAVUT_TUNDRA
+wild | place:HAKONE, IROHAZAKA, MIYAJIMA, TOTTORI_DUNES, BEPPU, SAKURAJIMA, NACHI, TAROKO, KUMGANG
+wild | place:JUNGLE, AMAZON_RIVER, PANTANAL, LENCOIS, TRANSAMAZONICA, AMAPA, JALAPAO, CAPIVARA, NATAL_DUNES, JERICOACOARA, VEADEIROS
+wild | place:SAVANNA, MAASAI_MARA, LAMU, AURORA, DUNE_OF_PILAT, COL_DE_TURINI, COTE_D_AZUR, NORTH_CAPE, SVALBARD_ARCTIC
+wild | place:PULPIT_ROCK, TROLLSTIGEN, HA_LONG_BAY, HAI_VAN_PASS, BA_NA_HILLS, SALT_FLATS, ICEBERGS, LANZAROTE, SAHARA_DUNES
+wild | place:CONGO_BASIN, NYIRAGONGO, DANAKIL, SERENGETI, NGORONGORO, SUDD, LAKE_ASSAL, LAAS_GEEL, OKAVANGO, KALAHARI, NAMIB
+wild | place:SKELETON_COAST, ETOSHA, FISH_RIVER, CHAPMANS_PEAK, KRUGER, SUN_CITY, TSINGY, SOCOTRA, EMPTY_QUARTER, ALULA, JEDDAH
+wild | place:WADI_RUM, DEAD_SEA, WHITE_DESERT, ABU_SIMBEL, SINAI, PAMUKKALE, NEMRUT, DANUBE_DELTA, CHARYN, BAIKONUR, MANGYSTAU
+wild | place:PAMIR_HIGHWAY, KARAKORAM, ANDAMAN, MALDIVES, SUNDARBANS, ANDAMAN_COAST, KOMODO, RAJA_AMPAT, BRUNEI
+wild | place:ZHANGJIAJIE, TIANMEN, HUANGSHAN, BAMBOO_SEA, ZHANGYE, GOBI, MONGOLIAN_STEPPE, TSONJIN_BOLDOG
+wild | place:RED_CENTRE, BLUE_MOUNTAINS, KIMBERLEY, NULLARBOR, PINNACLES, FIORDLAND, BORA_BORA, EASTER_ISLAND
+wild | place:CARRETERA_AUSTRAL, ATACAMA, TORRES_DEL_PAINE, CARACOLES, PERITO_MORENO, TIERRA_DEL_FUEGO, TALAMPAYA, IGUAZU
+wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAYRONA, GRAN_SABANA, ANGEL_FALLS, KAIETEUR, SURINAME_RIVER
+wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
+wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
+wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR

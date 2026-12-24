@@ -18,6 +18,7 @@
 #include "Games.h"
 #include "Data.h"
 #include "Drives.h"
+#include "Fields.h"
 #include "Everyday.h"
 #include "Game.h"
 #include "Hero.h"
@@ -3460,6 +3461,94 @@ int main( int argc, char **argv )
             std::printf( "      car on the pavement: %d jump(s) with ON, %d knocked over with CAN BE HIT\n", jumps, knocked );
             check( jumps > 0 && alive == 1 && knocked == 1, "a hit happens only with CAN BE HIT" );
         }
+    }
+    if ( std::getenv( "SUNSTREAK_TRIS" ) )
+    {   // Triangles of the chunks of every place, at midsummer and in spring (on request: it takes a while).
+        Models models;
+        models.buildPropModels();
+        World world;
+        world.init( &models );
+        TrackParams params;
+        params.m_biome = SceneryWorld;
+        size_t      most = 0, mostFarm = 0, sum = 0, n = 0;
+        std::string where, whereFarm;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !d.m_country || d.m_underwater ) continue;
+            const bool farm = !d.m_town && !fieldWild( d.m_is ) && fieldRule( d.m_is );
+            Track track( 1234, params, b );
+            track.generateTo( 4000.0 );
+            for ( long q : { 1L, 4L } )
+            {
+                BakedChunk c;
+                c.m_index = q;
+                world.bake( track, c );
+                const size_t t = c.m_ground.triangleCount() + c.m_props.triangleCount() + c.m_scenery.triangleCount() +
+                                 c.m_sceneryFar.triangleCount() + c.m_glass.triangleCount() + c.m_decals.triangleCount() +
+                                 c.m_life.triangleCount();
+                if ( t > most ) most = t, where = biomeKey( static_cast<BiomeE>( b ) );
+                if ( farm )
+                {
+                    sum += t, ++n;
+                    if ( t > mostFarm ) mostFarm = t, whereFarm = biomeKey( static_cast<BiomeE>( b ) );
+                }
+            }
+        }
+        std::printf( "      chunk triangles: most %zu (%s); farmland most %zu (%s), mean %zu\n", most, where.c_str(), mostFarm,
+                     whereFarm.c_str(), sum / std::max<size_t>( n, 1 ) );
+    }
+    {   // The farmland (data/fields.txt, Fields.h): the lines, the same field from every spot of it, sizes within the line.
+        check( fieldErrors() == 0, "data/fields.txt reads without errors" );
+        int farmed = 0, wild = 0, noRule = 0;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !d.m_country || d.m_underwater || d.m_town ) continue;
+            if ( fieldWild( d.m_is ) ) ++wild;
+            else if ( fieldRule( d.m_is ) ) ++farmed;
+            else ++noRule;
+        }
+        std::printf( "      %d places with farmland, %d wild, %d without a line\n", farmed, wild, noRule );
+        check( farmed > 300 && wild > 150 && noRule == 0, "every place is farmland or wild" );
+        TrackParams world;
+        world.m_biome = SceneryWorld;
+        const SeasonClock seasons;
+        long          asked = 0, found = 0, wrong = 0, sizes = 0, places = 0;
+        for ( int b = 0; b < biomeCount(); b += 3 )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !d.m_country || d.m_underwater || d.m_town || fieldWild( d.m_is ) ) continue;
+            if ( ++places > 40 ) break;
+            Track track( 1234, world, b );
+            track.generateTo( 3000.0 );
+            const FieldRule *rule = fieldRule( biomeDef( track.stageBiome( 0 ) ).m_is );
+            for ( long j = 40; j < 500; j += 7 )
+                for ( int side : { -1, 1 } )
+                    for ( int band = FieldFirstBand; band <= FieldLastBand; band += 2 )
+                    {
+                        Field f;
+                        ++asked;
+                        if ( !fieldAt( track, seasons, 1234, j, side, band, f ) ) continue;
+                        ++found;
+                        if ( f.m_first > j || f.m_last < j || f.m_band0 > band || f.m_band1 < band ) ++wrong;
+                        for ( long q : { f.m_first, ( f.m_first + f.m_last ) / 2, f.m_last } )
+                            for ( int k : { f.m_band0, f.m_band1 } )
+                            {
+                                Field o;
+                                if ( fieldAt( track, seasons, 1234, q, side, k, o ) &&
+                                     ( o.m_first != f.m_first || o.m_last != f.m_last || o.m_band0 != f.m_band0 ||
+                                       o.m_band1 != f.m_band1 || o.m_hash != f.m_hash || o.m_crop != f.m_crop ) )
+                                    ++wrong;
+                            }
+                        const float length = static_cast<float>( f.m_last - f.m_first + 1 ) * SegmentLength;
+                        if ( !rule || length < rule->m_length[0] - SegmentLength - 0.1f || length > rule->m_length[1] + SegmentLength + 0.1f )
+                            ++sizes;
+                    }
+        }
+        std::printf( "      %ld of %ld spots in a field; %ld answers differ, %ld lengths outside their line\n", found, asked, wrong, sizes );
+        check( found > asked / 20 && wrong == 0, "the same field from every segment and band of it" );
+        check( sizes * 50 < found, "fields as long as their line says" );
     }
     {   // The roadside's plants and crops: data/verge.txt and data/crops.txt, where each grows, the caps.
         check( cropErrors() == 0 && vergeErrors() == 0 && cropLines().size() > 60 && vergeLines().size() > 60,

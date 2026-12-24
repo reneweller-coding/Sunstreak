@@ -13,6 +13,7 @@
 #include "Pavement.h"
 #include "SideStreet.h"
 #include "EndWall.h"
+#include "Fields.h"
 #include "Waterfront.h"
 #include "StreetBake.h"
 #include "Trees.h"
@@ -81,8 +82,6 @@ enum class StripE
 constexpr Color WarmLight = { 255, 214, 160, 255 };   ///< street lamp light
 constexpr Mat   GroundMat = { -1.0f, 0.0f };          ///< marks land for the shader's neon grid
 
-/** @brief The land's rows: metres beyond the shoulder's edge, closer where the slopes bend, the last on the horizon. */
-constexpr float LandOffsets[] = { 0.0f, 6.0f, 15.0f, 28.0f, 44.0f, 64.0f, 95.0f, 150.0f, 240.0f, 420.0f, 700.0f };
 constexpr int   LandRows = static_cast<int>( std::size( LandOffsets ) );   ///< how many
 constexpr float FrontWater = -1.4f;     ///< how high a waterfront's water may stand, above the road (m)
 constexpr float FrontLift = 3.5f;       ///< and how far above the place's own water at most (m)
@@ -595,17 +594,6 @@ SellerSpot sellerSpotOf( const std::string &name, const MeshBuilder &shape )
 
 }   // namespace
 
-bool inVillage( uint64_t seed, long j )
-{
-    const long     block = 160, b = j / block, at = j % block;
-    const uint64_t key = seed ^ 0x5157A6Eull;
-    if ( hashFloat( key, static_cast<uint64_t>( b ) ) >= 0.45f ) return false;
-    const long len = 50 + static_cast<long>( 60.0f * hashFloat( key + 1, static_cast<uint64_t>( b ) ) );
-    const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
-                                              hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
-    return at >= first && at < first + len;
-}
-
 bool townPlace( const BiomeDef &rule )
 {
     return rule.m_town;
@@ -619,6 +607,25 @@ bool hasBuildings( const BiomeDef &rule )
                             bool tall = false;
                             return pr.m_perStage == 0 && !pr.m_onWater && !pr.m_soft && plotted( pr.m_kind, tall );
                         } );
+}
+
+bool placeHasHouses( const BiomeDef &place )
+{
+    return hasBuildings( place );
+}
+
+float placeTreeShare( const BiomeDef &place )
+{
+    float trees = 0.0f;
+    for ( const PropRule &pr : place.m_props )
+        if ( isTree( pr.m_kind ) && !pr.m_onWater && pr.m_perStage == 0 ) trees += pr.m_chance;
+    return trees;
+}
+
+float placeTreeLine( BiomeE place )
+{
+    const float snow = placeSnowLine( place, 0.0f );
+    return snow < 1e8f ? snow - 700.0f : 1e9f;
 }
 
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
