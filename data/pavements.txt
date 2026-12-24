@@ -188,6 +188,18 @@ SETTS    | place:DAMASCUS | B0A288 7A6C58 | size=0.3
 SLABS    | place:AMMAN | DCD4C0 B4AA94 | size=0.6
 TILES    | place:MUSCAT | E8E0D0 B8A890 | kerb=F2F2EC,C8102E | size=0.5
 
+# Capitals O
+EARTH    | place:BANJUL      | C09868 A8805A | size=1.0
+SETTS    | place:BISSAU      | B8A890 8A7A64 | size=0.3
+CONCRETE | place:CONAKRY     | 9A948A 7A756C | size=1.2
+CONCRETE | place:MONROVIA    | A8A49A 86827A | size=1.4
+HEX      | place:ABIDJAN     | B07058 8A5444 | size=0.4
+EARTH    | place:KUMASI      | B0603C 904A2E | size=1.0
+HEX      | place:LOME        | C8B090 A08868 | size=0.4
+EARTH    | place:PORTO_NOVO  | B86840 985030 | size=1.0
+TILES    | place:ABUJA       | C0B4A0 A09480 | size=0.5
+EARTH    | place:KANO        | C89868 AC7C50 | size=1.2
+
 # Capitals G
 SETTS    | place:SOFIA        | D8B43C B08C28 | size=0.3
 SLABS    | place:SKOPJE       | D4CCBC ACA494 | size=0.7

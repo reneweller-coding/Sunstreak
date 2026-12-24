@@ -552,6 +552,48 @@ wires      | place:MILAN, place:ZURICH, place:BRUSSELS | tram
 tree       | place:LYON, place:MARSEILLE, place:MILAN, place:GLASGOW | PLANE
 tree       | place:ROTTERDAM, place:ZURICH, place:DRESDEN, place:FRANKFURT | LINDEN
 
+# Capitals O
+lamp      | place:BANJUL | LAMP_SOLAR | reach=1.35
+wires     | place:BANJUL | loose
+tree      | place:BANJUL | PALM*2 NEEM
+furniture | place:BANJUL | WATER_JARS BENCH_WOOD*2 BIN_POLE
+lamp      | place:BISSAU | LAMP_SOLAR | reach=1.35
+wires     | place:BISSAU | tangle
+tree      | place:BISSAU | PALM FLAMETREE*2
+furniture | place:BISSAU | CLAY_POT_STACK BENCH_WOOD*2 BIN_POLE
+lamp      | place:CONAKRY | LAMP_SOLAR | reach=1.35
+wires     | place:CONAKRY | tangle
+tree      | place:CONAKRY | PALM*2 FLAMETREE
+furniture | place:CONAKRY | WATER_JARS BENCH_WOOD BIN_POLE SHOE_SHINE_CHAIR
+lamp      | place:MONROVIA | PLAIN
+wires     | place:MONROVIA | tangle
+tree      | place:MONROVIA | PALM
+furniture | place:MONROVIA | BENCH_WOOD BIN_POLE SHOE_SHINE_CHAIR
+lamp      | place:ABIDJAN | LAMP_GLOBES | reach=0
+wires     | place:ABIDJAN | none
+tree      | place:ABIDJAN | PALM*3 FLAMETREE
+furniture | place:ABIDJAN | PLANTER_FLOWERS*2 BENCH_STONE BOLLARDS_STONE BINS_SORTED
+lamp      | place:KUMASI | LAMP_SOLAR | reach=1.35
+wires     | place:KUMASI | tangle
+tree      | place:KUMASI | NEEM*2 PALM
+furniture | place:KUMASI | CLAY_POT_STACK FLOWER_GARLAND_TABLE BENCH_WOOD BIN_POLE
+lamp      | place:LOME | LAMP_GLOBES | reach=0
+wires     | place:LOME | loose
+tree      | place:LOME | PALM
+furniture | place:LOME | BENCH_WOOD*2 WATER_JARS BIN_POLE
+lamp      | place:PORTO_NOVO | LAMP_WALL_LANTERN | reach=0.6
+wires     | place:PORTO_NOVO | loose
+tree      | place:PORTO_NOVO | PALM FLAMETREE NEEM
+furniture | place:PORTO_NOVO | WATER_JARS*2 CLAY_POT_STACK BENCH_WOOD
+lamp      | place:ABUJA | LAMP_EAST_TWIN
+wires     | place:ABUJA | none
+tree      | place:ABUJA | NEEM PALM*2 JACARANDA
+furniture | place:ABUJA | PLANTER_FLOWERS*2 BENCH_STONE BOLLARDS_STONE BINS_SORTED
+lamp      | place:KANO | LAMP_SOLAR | reach=1.35
+wires     | place:KANO | loose
+tree      | place:KANO | NEEM
+furniture | place:KANO | WATER_JARS*3 CLAY_POT_STACK*2 BENCH_WOOD
+
 # Capitals G
 lamp      | place:SOFIA, place:CHISINAU, place:YEREVAN, place:MINSK | LAMP_CANDELABRA | reach=0
 lamp      | place:SKOPJE, place:TIRANA | LAMP_GLOBES | reach=0

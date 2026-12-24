@@ -2,130 +2,245 @@
 
 place BANJUL | BANJUL | GAMBIA | MORNING
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -3
+    water 5E7A6A
+    land B89868 AC8C5C C4A878
+    verge C49C6C
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.35 0.3 0.2
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0E8D0 9A5A3A
+    p FLAT_HOUSE 0.05 8 50
+    c F0E8D0 9A5A3A
+    p PALM 0.06 3 30
+    p BROADLEAF 0.03 4 45
+    c 4A8034
+    landmark CAP_BAN_ARCH 32 40
+    landmark CAP_BAN_FERRY 40 60
+    floating
+    scatter BEACHED_PIROGUES 0.012 8 40
+    scatter MARKET_UMBRELLAS 0.008 3 10
+    scatter FISH_SMOKING_OVEN 0.005 4 14
+    scatter HEAD_TRAY_SELLERS 0.01 2 6
 
 place BISSAU | BISSAU | GUINEA-BISSAU | HAZE
     town
-    land 7E9258 748850 88946A
+    land 8A8448 A0603C 788440
+    verge A8603C
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.35 0.3 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E8C8A0 A8503A
+    p FLAT_HOUSE 0.06 8 60
+    c E8C8A0 A8503A
+    p BROADLEAF 0.08 3 30
+    c 3A7228
+    p PALM 0.03 4 40
+    landmark CAP_BIS_FORT 30 44
+    landmark CAP_BIS_PALACE 32 46
+    scatter CASHEW_TREE 0.008 6 30
+    scatter CALABASH_STALL 0.008 2 8
+    scatter MANGO_SHADE_TREE 0.006 5 24
+    scatter HEAD_TRAY_SELLERS 0.008 2 6
 
 place CONAKRY | CONAKRY | GUINEA | RAIN | CONAKRY
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 0 1 -3
+    water 4A6A6A
+    land 4E8038 8A5A3A 5A8A40
+    verge 9A6040
+    drive 3 1.1 0.95 0
+    bends 0.35 0.3 0.2
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c D8D0BC 8A8E94
+    p FLAT_HOUSE 0.06 8 60
+    c D8D0BC 8A8E94
+    p PALM 0.07 3 35
+    p BROADLEAF 0.04 4 45
+    c 2E6E2A
+    landmark CAP_CKY_MOSQUE 80 120
+    landmark CAP_CKY_CATHEDRAL 24 34
+    scatter MARKET_UMBRELLAS 0.01 3 10
+    scatter BEACHED_PIROGUES 0.008 8 40
+    scatter ZINC_ROOF_HOUSE 0.006 10 40
+    scatter PLANTAIN_STALL 0.006 2 8
 
 place MONROVIA | MONROVIA | LIBERIA | RAIN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 0 1 -4
+    water 3A6A70
+    land 4A8038 8C5E3C 588838
+    verge 9A6442
+    hills 12 8 3
+    drive 3 1.1 0.95 0
+    bends 0.35 0.3 0.2
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0E0B0 9A9EA4
+    p FLAT_HOUSE 0.07 8 60
+    c F0E0B0 9A9EA4
+    p PALM 0.07 3 35
+    p BROADLEAF 0.04 4 45
+    c 2E6E2A
+    landmark CAP_MON_DUCOR 55 80
+    landmark CAP_MON_LIGHTHOUSE 18 28
+    scatter ZINC_ROOF_HOUSE 0.006 10 40
+    scatter MARKET_UMBRELLAS 0.008 3 10
+    scatter BEACHED_PIROGUES 0.008 8 40
+    scatter HEAD_TRAY_SELLERS 0.01 2 6
 
 place ABIDJAN | ABIDJAN | IVORY COAST | NIGHT | ABIDJAN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 0 1 -3
+    water 14303E
+    land 3E6A38 4A7240 5A6A48
+    drive 4 1.2 0.97 3
+    bends 0.35 0.3 0.2
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E8E0CC D87830
+    p GLASS_TOWER 0.025 40 200
+    c C8D4E0
+    p PANEL_BLOCK 0.015 50 160
+    c E8E0CC
+    p PALM 0.06 3 40
+    p BROADLEAF 0.03 5 50
+    c 2E6A30
+    landmark CAP_ABJ_PYRAMID 75 110 0.6
+    landmark CAP_ABJ_CATHEDRAL 45 60 0.7
+    landmark CAP_ABJ_BRIDGE 90 130
+    floating
+    scatter MAQUIS 0.012 3 12
+    scatter PLANTAIN_STALL 0.008 2 8
+    scatter MARKET_UMBRELLAS 0.006 3 10
 
 place KUMASI | KUMASI | GHANA | HAZE
     town
-    land 7E9258 748850 88946A
+    land 8A7A40 A8502E 7A7A38
+    verge AE5230
+    hills 22 12 4
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.35 0.3 0.2
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E8D0A0 A0522D
+    p FLAT_HOUSE 0.09 8 70
+    c E8D0A0 A0522D
+    p BROADLEAF 0.05 4 50
+    c 3A7030
+    p PALM 0.02 5 45
+    landmark CAP_KSI_MUSEUM 26 36
+    landmark CAP_KSI_FORT 32 46
+    landmark CAP_KSI_STOOL 18 24
+    scatter MARKET_UMBRELLAS 0.02 3 14
+    scatter HEAD_TRAY_SELLERS 0.015 2 6
+    scatter CALABASH_STALL 0.008 2 8
+    scatter DRUM_MAKER 0.005 2 8
+    scatter STREET_TAILOR 0.006 2 6
 
 place LOME | LOME | TOGO | TROPICAL
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -2
+    water 1E7A8E
+    land D0B078 C4A46C DCC088
+    verge D4AC74
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.35 0.3 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0DCB0 A8482E
+    p FLAT_HOUSE 0.06 8 60
+    c F0DCB0 A8482E
+    p PALM 0.11 3 35
+    p BROADLEAF 0.02 5 45
+    c 3E8034
+    landmark CAP_LOM_MONUMENT 24 34
+    landmark CAP_LOM_CATHEDRAL 30 42
+    scatter BEACHED_PIROGUES 0.012 8 40
+    scatter MARKET_UMBRELLAS 0.01 3 10
+    scatter HEAD_TRAY_SELLERS 0.012 2 6
+    scatter FISH_SMOKING_OVEN 0.004 4 14
 
 place PORTO_NOVO | PORTO-NOVO | BENIN | GOLDEN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 0 1 -3
+    water 4A6A50
+    land 7A8440 A85A34 8A8A48
+    verge B05C34
+    drive 2 0.9 0.97 0
+    bends 0.35 0.3 0.2
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E8A890 9A5236
+    p FLAT_HOUSE 0.07 8 60
+    c E8A890 9A5236
+    p PALM 0.07 3 40
+    p BROADLEAF 0.05 4 45
+    c 3A7230
+    landmark CAP_PNV_MOSQUE 24 32
+    landmark CAP_PNV_COMPOUND 22 30
+    scatter MARKET_UMBRELLAS 0.008 3 10
+    scatter HEAD_TRAY_SELLERS 0.01 2 6
+    scatter CALABASH_STALL 0.006 2 8
+    scatter PLANTAIN_STALL 0.006 2 8
 
 place ABUJA | ABUJA | NIGERIA | NOON | FEDERAL CAPITAL TERRITORY
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    ranges 6A7060 98A8B0 7
+    land 5E8A38 6A9240 7A9048
+    verge A87048
+    hills 10 6 2
+    drive 4 1.1 0.97 3
+    bends 0.35 0.3 0.2
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0E4C8 B05038
+    p FLAT_HOUSE 0.05 10 70
+    c F0E4C8 B05038
+    p GLASS_TOWER 0.008 60 220
+    c C8D8E0
+    p BROADLEAF 0.07 3 45
+    c 3E7A30
+    p PALM 0.03 4 30
+    landmark CAP_ABV_GATE 26 36
+    landmark CAP_ABV_CENTRE 46 62 0.8
+    landmark CAP_ABV_ROCK 90 125
+    scatter MARKET_UMBRELLAS 0.004 4 12
+    scatter CORN_ROASTER 0.008 2 6
+    scatter SCHOOL_WALKERS 0.005 2 5
 
 place KANO | KANO | NIGERIA | DESERT | KANO
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land D0A868 C49C5C DCB478
+    verge C08C58
+    drive 2 1 0.95 0
+    bends 0.35 0.3 0.2
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c C08050 F0E4CC
+    p FLAT_HOUSE 0.08 8 70
+    c C08050 F0E4CC
+    p BROADLEAF 0.03 4 40
+    c 5A7A34
+    p PALM 0.02 5 50
+    landmark CAP_KNO_GATE 20 28
+    landmark CAP_KNO_DYEPITS 18 26
+    landmark CAP_KNO_PYRAMIDS 30 44
+    scatter HAUSA_MUD_HOUSE 0.01 8 50
+    scatter CAMEL_CARAVAN 0.004 6 30
+    scatter DONKEY_CART 0.008 2 8
+    scatter CALABASH_STALL 0.008 2 8
+    scatter CLAY_POT_STALL 0.005 2 8
