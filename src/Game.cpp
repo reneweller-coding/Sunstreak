@@ -1770,7 +1770,7 @@ void Game::frame( float dt )
     if ( m_input.m_fullscreen ) toggleFullscreen();
     if ( m_input.m_stats ) m_showStats = !m_showStats;
     const bool busy = m_state == StateE::REPLAY || m_state == StateE::PHOTO || m_state == StateE::INITIALS ||
-                      m_state == StateE::CODE_ENTRY;
+                      m_state == StateE::CODE_ENTRY || m_state == StateE::PLATE_ENTRY;
     if ( m_input.m_reload && !busy ) reloadGameData();
     if ( m_input.m_viewer && !busy ) m_state == StateE::VIEWER ? closeViewer() : openViewer();
     m_frameMsPeak = std::max( dt * 1000.0f, m_frameMsPeak * 0.995f );
@@ -1781,6 +1781,7 @@ void Game::frame( float dt )
     case StateE::TITLE:
     case StateE::LAB:
     case StateE::CODE_ENTRY:
+    case StateE::PLATE_ENTRY:
     case StateE::RECORDS:
     case StateE::GARAGE:
     case StateE::PASSPORT:
@@ -1790,7 +1791,7 @@ void Game::frame( float dt )
         menus( mi );
         if ( m_state == before || m_state == StateE::SETTINGS || m_state == StateE::LAB || m_state == StateE::TITLE ||
              m_state == StateE::RECORDS || m_state == StateE::CODE_ENTRY || m_state == StateE::GARAGE ||
-             m_state == StateE::PASSPORT || m_state == StateE::RALLIES )
+             m_state == StateE::PLATE_ENTRY || m_state == StateE::PASSPORT || m_state == StateE::RALLIES )
             if ( m_demo ) simulate( dt, true );
         break;
     }
@@ -1916,8 +1917,9 @@ void Game::frame( float dt )
         break;
     }
     }
-    if ( m_input.m_nextStation ) nextStation();
-    if ( m_input.m_nextTrack && m_state != StateE::CODE_ENTRY && m_state != StateE::INITIALS )
+    const bool typing = m_state == StateE::CODE_ENTRY || m_state == StateE::PLATE_ENTRY || m_state == StateE::INITIALS;
+    if ( m_input.m_nextStation && !typing ) nextStation();   // (M and N are letters while something is typed)
+    if ( m_input.m_nextTrack && !typing )
         playMusic( hash64( m_trackSeed + 31 ), m_playingStation );
     m_nowTimer += dt;
     m_headFlash = std::max( 0.0f, m_headFlash - dt );

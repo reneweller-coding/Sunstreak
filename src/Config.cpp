@@ -69,7 +69,6 @@ bool loadSettings( Settings &settings )
 {
     settings.m_homeCountry =
         countryFromLocale();   // the first time: the computer's region (the file says otherwise later)
-    bool          homeSet = false;
     std::ifstream in( settingsPath() );
     if ( !in ) return false;
     std::string line;
@@ -153,10 +152,7 @@ bool loadSettings( Settings &settings )
             else if ( key == "decal_color" )
                 settings.m_decalColor = std::max( 0, std::stoi( val ) );
             else if ( key == "home_country" )
-            {
                 settings.m_homeCountry = val;
-                homeSet = true;
-            }
             else if ( key == "plate_text" )
                 settings.m_plateText = val.substr( 0, PlateLength );
             else if ( key == "best_score" )

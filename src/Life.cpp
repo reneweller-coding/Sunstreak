@@ -3089,6 +3089,7 @@ bool lifeBuild( const LifeScene &scene, const LifeSite &site, LifeOut &out )
     case LifeKindE::SELLERS:
     case LifeKindE::STORKS:
     case LifeKindE::RIDERS:
+    case LifeKindE::STRAYS:   // (a share of DOGS)
     case LifeKindE::COUNT: return false;
     }
     return out.m_peopleCount > before || out.m_things->triangleCount() > thingsBefore || out.m_clothCount > clothBefore;

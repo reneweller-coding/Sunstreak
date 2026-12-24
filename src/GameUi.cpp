@@ -1933,7 +1933,7 @@ void Game::drawGarage()
 
     // Colour chips beside the paints.
     const float w = 720.0f * u, x = W * 0.5f - w * 0.5f, rowH = 40.0f * u;
-    for ( const auto [item, paint] :
+    for ( const auto &[item, paint] :
           { std::pair{ GarageE::PAINT, m_paintIndex }, std::pair{ GarageE::DECAL_COLOR, m_settings.m_decalColor } } )
     {
         if ( item == GarageE::DECAL_COLOR && m_settings.m_decal == 0 ) continue;
