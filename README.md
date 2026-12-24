@@ -72,8 +72,14 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   scripts too), the speed cameras and tolls, the police in its livery, the ambulances, the traffic
   (Numbeo's index: scooter swarms, chaos, tractors, road trains), the road quality, and from OpenStreetMap the poles,
   lamps and guard rails of each place.
-- **Every town has a face of its own.** 155 towns with houses and landmarks that stand nowhere else, shops with signs in
-  the language of the place, its pavements, lamps and waterfront; in the country the villages of the region.
+- **Every town has a face of its own.** 256 towns, from Manhattan to Chefchaouen, each with a house shape and a landmark
+  of its own, shops with signs in the language of the place, its pavements, lamps and waterfront; in the country the
+  villages of the region.
+- **Farmland as it is farmed there.** Walled pastures in Ireland, terraced paddies on Bali, watered circles in Texas,
+  hops in Bavaria, tea in Assam: some 160 crops by country and month on fields of the region's size and shape, with
+  its farmsteads, its herds and its tractors, harvesters, ox ploughs or rice planters at work.
+- **177 trees and shrubs** where they grow, with leaves instead of green balls: cherry blossom in April, red maples in
+  October, bare crowns in winter, avenues of planes and poplars, bluebells, heather and flowering deserts in their weeks.
 - **Number plates** of the country, with its colours, bands and mixture of letters and digits, most of them with the code
   of the town you drive through, at their true size.
 - **Real heights.** The road climbs and falls between the places to how high they really lie, from the Dead Sea
@@ -673,11 +679,21 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   `humid`, `mild`, `cool`. LOOK is a name of the table in `src/Verge.cpp`; SHARE is how thickly it grows (the shares of the
   lines that fit a place and month add up; one is a full verge). They stand in the strip to about 10 m beyond the shoulder,
   at most 300 to a chunk, and sway in the wind.
-- `crops.txt`: the crops of the fields near the road (to about 40 m), in the same format as `verge.txt`: CROP | WHERE |
-  MONTHS | LOOK | SHARE. The looks are blocks or rows with a top and a flank of their own (wheat, barley, stubble with
-  bales, maize, sunflowers, rapeseed, lavender, tulips, vines, olives, agave, oil palms, bananas, millet, soya, potatoes,
-  ploughed earth); a place's fields get the crop whose line fits the place and the month, the particular lines (place,
-  region, country) outweighing the general ones. Where a scene of `life.txt` brings its own crop the field keeps off it.
+- `fields.txt`: the farmland beside the road: WHERE | LAYOUT | LENGTH | DEPTH | SHARE | EDGE. The layouts are open, strips,
+  patchwork, hedged, polder, paddies, terraces, giant, pivot, oasis and alpine; the edges hedges, walls, ditches, bunds,
+  tracks, trees and fences. A `wild` line lists places without farmland.
+- `crops.txt`: what grows on the fields, in the same format as `verge.txt`: CROP | WHERE | MONTHS | LOOK | SHARE. The
+  looks are listed at its top, from winter wheat to rice in four stages and the orchards in blossom, fruit and bare. A
+  place's fields get the crops whose lines fit the place and the month, the particular lines (place, region, country)
+  outweighing the general ones. Where a scene of `life.txt` brings its own crop the field keeps off it.
+- `farm.txt`: what stands on the farmland: farmsteads, barns, greenhouses, hop poles, bales, grain drying on mats, herds.
+  SHAPE | WHERE | MONTHS | CROPS | CHANCE | SPOT.
+- `fieldwork.txt`: the work on the fields: WORK | WHERE | MONTHS | CROPS | CHANCE | MACHINE, from ploughing with a tractor
+  or an ox to the combine harvester and the tea pickers; and `machines.txt`: which of the twelve forms of tractor belongs
+  where, on the fields and on the road, in which paints.
+- `flora.txt`: which trees and shrubs grow where: `species` lines describe them (form, height, bark, leaves, blossom,
+  autumn), `p` lines say which species a place's trees are, `avenue` lines plant the roadside, `floor` lines the ground of
+  the woods and `bloom` lines the carpets of flowers.
 - `life.txt`: street and village life, one line per scene: what people DO in each country. KIND | WHERE | PLACE | SEASON |
   CHANCE (| OPTION). The kinds are cafe tables, street food on low stools, tea houses, benches and bus stops in a town;
   football, cricket, baseball, basketball, kites, petanque, tai chi, table tennis, sepak takraw, hurling and ice hockey on

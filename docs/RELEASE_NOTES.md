@@ -1,5 +1,27 @@
 # Sunstreak release notes
 
+## Unreleased
+
+Every town now has a face of its own, and the country between the towns looks like the country it is.
+
+- **Every town individual:** all 256 towns have a house shape and a landmark that stand nowhere else. Many places with the
+  names of towns were open country until now; they are towns, among them Dubai, Doha, Luxor, Kathmandu, Canberra and Kyoto.
+  Old towns have their lanes and gates: Rothenburg, San Marino, Chefchaouen, Agadez, Djenne, Mardin, Zanzibar, Lalibela
+  and the stilt houses of Ganvie. (The notes of 1.3.0 said so of 155 towns; for some of them it was not true yet.)
+- **Trees with leaves:** 177 kinds of trees, palms and shrubs grow where they belong, with bark, blossom, fruit, autumn
+  colours and bare crowns by the month. Avenues line the roads that have them, ferns and moss cover the ground of the
+  woods, grass is finer, and flowers cover the land in their weeks, from bluebells to the desert of Namaqualand.
+- **Farmland by region:** fields of the size and shape of the region, with hedges, walls, ditches, terraces, paddies in
+  steps or watered circles, and some 160 crops by country and month, from sowing to stubble; orchards, vineyards, hops,
+  tea and greenhouses.
+- **Farms and machines:** 96 kinds of farmsteads and barns, herds of the region's breeds, twelve forms of tractors and
+  thirty other machines and teams, from the combine harvester to the ox plough, on the fields and, the tractors, on the
+  road.
+- **For tinkerers:** WHERE is written the same way in every data file (`data/README.txt`); new are `fields.txt`,
+  `farm.txt`, `fieldwork.txt`, `machines.txt` and `flora.txt`.
+- A photo is titled with the landmark's name alone, without the abbreviations of the data files.
+- `--quit-after` runs without a window and without sound.
+
 ## 1.3.0
 
 The world tour looks different in every country now: the towns, the houses and shops, the cars, lorries and scooters, their
