@@ -1353,6 +1353,16 @@ code place:BUCHAREST | B:1000
 # World cities E
 code place:MONTEVIDEO | S
 
+# Capitals I
+code place:MASHHAD | ۳۶:500 ۱۲:250 ۴۲:250
+code place:KABUL | KBL:1
+code place:DUSHANBE | 01:1
+code place:BISHKEK | 01:1
+code place:ALMATY | 02:1
+code place:ASHGABAT | AG:1
+code place:YEKATERINBURG | 66:600 96:300 196:100
+code place:URUMQI | 新A:970 京A:10 沪A:10 川A:10
+
 # World cities D
 code place:KARACHI | AKA:150 ALF:150 BAA:150 BFC:150 BGK:150 ASU:150 LE:15 ICT:15
 code place:DHAKA | ঢাকা:970 চট্টগ্রাম:30

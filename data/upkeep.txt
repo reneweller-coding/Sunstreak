@@ -68,5 +68,9 @@ walls soot 0.45 | place:LONDON
 fresh 72 | place:LONDON
 walls soot 0.4 | place:ISTANBUL, NEW_YORK
 
+# Capitals I
+fresh 96 | place:ASHGABAT
+fresh 85 | place:THIMPHU
+
 # World cities D
 fresh 85 | place:SHENZHEN

@@ -445,6 +445,48 @@ tree | place:SANTO_DOMINGO | PALM*2 FLAMETREE
 tree | place:MEDELLIN | FLAMETREE JACARANDA PALM
 tree | place:MONTEVIDEO | PLANE*4 PALM
 
+# Capitals I
+lamp      | place:MASHHAD | LAMP_EAST_TWIN
+wires     | place:MASHHAD | loose
+tree      | place:MASHHAD | PLANE*3 CYPRESS
+furniture | place:MASHHAD | BENCH_STONE WATER_JARS BIN_IRON PLANTER_FLOWERS*2 BOLLARDS_STONE
+lamp      | place:ASHGABAT | LAMP_GILDED | reach=0
+wires     | place:ASHGABAT | none
+tree      | place:ASHGABAT | CYPRESS
+furniture | place:ASHGABAT | PLANTER_FLOWERS*3 BENCH_STONE BOLLARDS_STONE
+lamp      | place:DUSHANBE | LAMP_GLOBES | reach=0
+wires     | place:DUSHANBE | tidy
+tree      | place:DUSHANBE | PLANE*3 LINDEN
+furniture | place:DUSHANBE | BENCH_IRON*2 PLANTER_FLOWERS*2 BIN_IRON WATER_FOUNTAIN_POST
+lamp      | place:BISHKEK | LAMP_GLOBES | reach=0
+wires     | place:BISHKEK | tidy
+tree      | place:BISHKEK | POPLAR LINDEN*2 MAPLE
+furniture | place:BISHKEK | BENCH_WOOD*2 BIN_IRON BUS_STOP_POLE WATER_FOUNTAIN_POST PLANTER_FLOWERS
+lamp      | place:ALMATY | LAMP_CANDELABRA | reach=0
+wires     | place:ALMATY | tidy
+tree      | place:ALMATY | LINDEN*2 MAPLE CHERRY POPLAR
+furniture | place:ALMATY | BENCH_WOOD*2 PLANTER_FLOWERS*2 BIN_IRON STREET_CLOCK*0.5 BUS_SHELTER_GLASS*0.5
+lamp      | place:KABUL | LAMP_SOLAR | reach=1.4
+wires     | place:KABUL | tangle
+tree      | place:KABUL | POPLAR PLANE
+furniture | place:KABUL | WATER_JARS BENCH_WOOD BIN_POLE SHOE_SHINE_CHAIR
+lamp      | place:PESHAWAR | LAMP_EAST_TWIN
+wires     | place:PESHAWAR | tangle
+tree      | place:PESHAWAR | NEEM*2 PALM
+furniture | place:PESHAWAR | WATER_JARS*2 BENCH_STONE SHOE_SHINE_CHAIR BIN_POLE
+lamp      | place:YEKATERINBURG | LAMP_CROOK_NY | reach=1.6
+wires     | place:YEKATERINBURG | tram
+tree      | place:YEKATERINBURG | LINDEN MAPLE
+furniture | place:YEKATERINBURG | RUSSIAN_POST_BOX BENCH_IRON*2 BIN_IRON STREET_CLOCK*0.5 BOLLARDS_IRON
+lamp      | place:URUMQI | LAMP_RED_LANTERN | reach=0.7
+wires     | place:URUMQI | tidy
+tree      | place:URUMQI | POPLAR*3 WILLOW
+furniture | place:URUMQI | CHINESE_POST_BOX BENCH_STONE*2 BINS_SORTED PLANTER_FLOWERS*2
+lamp      | place:THIMPHU | LAMP_LOTUS | reach=0
+wires     | place:THIMPHU | loose
+tree      | place:THIMPHU | WILLOW CYPRESS
+furniture | place:THIMPHU | BENCH_WOOD*2 PLANTER_FLOWERS*2 BIN_POLE
+
 # World cities D
 lamp      | place:KARACHI | LAMP_EAST_TWIN | reach=2.8
 wires     | place:KARACHI, place:DHAKA | tangle
