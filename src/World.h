@@ -257,6 +257,13 @@ public:
      */
     static float terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge );
 
+    /**
+     * @brief Bakes one chunk without the GPU, for the tests (their triangle counts).
+     * @param[in,out] track  the track
+     * @param[in,out] c      the chunk (m_index set by the caller)
+     */
+    void bake( Track &track, BakedChunk &c ) const { buildChunk( track, c ); }
+
 private:
     /**
      * @brief Bakes one chunk (thread-safe: reads only the models and the given track).
