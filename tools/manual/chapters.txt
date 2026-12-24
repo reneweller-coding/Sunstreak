@@ -261,6 +261,10 @@ Each of the 256 towns has a house shape and at least one landmark of its own, fr
 
 [shot oldtown] The blue old town of Chefchaouen in Morocco.
 
+[shot plaster] Plaster coming off the old houses of Venice.
+
+[shot stilts] The stilt houses of Ganvie on their lagoon in Benin.
+
 Some places can be heard in passing: church and temple bells, gongs, a distant call to prayer, street musicians, markets, trains, ferries, animals, wind and surf, different from country to country and by the time of day. They follow the effects volume.
 
 The roadside shows what people do in each country. In a town they sit at the cafe tables in front of the shops (a French or Italian street, a Latin American plaza), on low stools round a street food cart in Vietnam, Thailand or China, with tea glasses at the tea houses of Turkey, Arabia and Uzbekistan; they wait at bus shelters, and many a roadside stand has a seller behind it in the dress of the country. Beside a village children and youths play the country's game on a patch of their own: football almost everywhere, cricket in India, Pakistan, England and the Caribbean, baseball in the USA, Japan and Korea, kites in Afghanistan and India, petanque in France, tai chi and table tennis in China, hurling in Ireland, and ice hockey on a frozen pond in Canada, Russia and Scandinavia.
@@ -292,6 +296,8 @@ Farms, barns, greenhouses, drying mats and herds of the region's breeds stand am
 [shot furano] Lavender and rows of flowers beside a farm at Furano in Hokkaido in July.
 
 [shot maples] Sugar maples in Vermont in October.
+
+[shot forest] The Black Forest, close to the road on both sides.
 
 # Weather, light and seasons
 

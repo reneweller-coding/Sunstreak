@@ -42,4 +42,7 @@ paddy       | --play --autopilot --travel --season summer --time day --weather c
 fields      | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome SUNFLOWER_STEPPE --date 08-28 --distance 780 --quit-after 8
 oldtown     | --play --autopilot --travel --biome CHEFCHAOUEN --time day --weather clear --date 05-10 --seed 3 --distance 300 --quit-after 9
 terraces    | --play --autopilot --travel --biome BALI --time day --weather clear --date 07-10 --seed 3 --distance 700 --quit-after 9
-maples      | --play --autopilot --travel --biome AUTUMN --time day --weather clear --date 10-10 --seed 3 --distance 500 --quit-after 9
+maples      | --play --autopilot --travel --biome AUTUMN --time day --weather clear --date 10-10 --seed 3 --distance 1840 --quit-after 7
+forest      | --play --autopilot --travel --biome BLACK_FOREST --time day --weather clear --season summer --seed 3 --distance 1860 --quit-after 7
+plaster     | --play --autopilot --travel --biome VENICE --time day --weather clear --season summer --seed 3 --distance 600 --quit-after 7
+stilts      | --play --autopilot --travel --biome GANVIE --time day --weather clear --seed 3 --distance 900 --quit-after 7
