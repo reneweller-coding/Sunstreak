@@ -4194,8 +4194,8 @@ int main( int argc, char **argv )
             const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
             if ( !place.m_country ) continue;
             std::set<int> shapes;
-            for ( uint64_t i = 0; i < 400; ++i )
-                for ( int shape : streetStyle( place ).furniture( i * 7919 ).m_shapes ) shapes.insert( shape );
+            for ( const FurnitureGroup &group : streetStyle( place ).m_furniture )   // (none at all in some old towns)
+                shapes.insert( group.m_shapes.begin(), group.m_shapes.end() );
             std::string &all = streets[place.m_country];
             all.clear();
             for ( int shape : shapes ) all += std::to_string( shape ) + " ";
