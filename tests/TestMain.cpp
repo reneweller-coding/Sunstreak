@@ -31,6 +31,7 @@
 #include "Race.h"
 #include "Records.h"
 #include "ScriptNames.h"
+#include "Homes.h"
 #include "Shops.h"
 #include "SideStreet.h"
 #include "Spectacle.h"
@@ -3222,6 +3223,61 @@ int main()
                "a line for a part of the world counts before the line for all places" );
         check( heaviest <= ShopNearBudget && total / built <= 450 && farthest <= ShopFarBudget, "shops keep to their triangle budgets" );
         check( deepest < 1.45f, "goods and posts leave the pavement free" );
+    }
+
+    {   // Dwellings' ground floors: every place has a line, a house is of one piece, budgets and reach.
+        check( homeErrors() == 0, "the home lines of data/shops.txt read without errors" );
+        size_t heaviest = 0, farthest = 0;
+        float  wallOut = 0.0f, lowOut = 0.0f, thingOut = 0.0f, across = 0.0f;
+        bool   everywhere = true, onePiece = true;
+        std::set<std::string> doors, windows;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !place.m_country ) continue;
+            for ( uint64_t i = 0; i < 60; ++i )
+            {
+                HomeFront home;
+                home.m_bay.m_seed = i * 977 + static_cast<uint64_t>( b );
+                home.m_bay.m_place = &place;
+                home.m_bay.m_width = 4.0f + 9.0f * static_cast<float>( i % 7 ) / 6.0f;
+                home.m_house = i / 3 * 7919 + static_cast<uint64_t>( b );
+                home.m_role = static_cast<HomeBayE>( i % 3 );
+                const HomeChoice choice = homeChoice( home );
+                everywhere = everywhere && !choice.m_door.empty();
+                doors.insert( choice.m_door );
+                windows.insert( choice.m_window );
+                HomeFront other = home;
+                other.m_bay.m_seed += 1;
+                onePiece = onePiece && homeChoice( other ).m_window == choice.m_window && homeChoice( other ).m_door == choice.m_door;
+                MeshBuilder near, far, things;
+                buildHome( home, near, far );
+                buildHomeThings( home, things );
+                heaviest = std::max( heaviest, near.triangleCount() + things.triangleCount() );
+                farthest = std::max( farthest, far.triangleCount() );
+                // The wall faces +x, so x is how far a vertex stands out and z runs along the front.
+                for ( const MeshBuilder *m : { &near, &things } )
+                    for ( size_t v = 0; v < m->positions().size(); v += 3 )
+                    {
+                        const float x = m->positions()[v], y = m->positions()[v + 1];
+                        if ( m == &things )
+                            thingOut = std::max( thingOut, x );
+                        else if ( y < 0.5f )
+                            lowOut = std::max( lowOut, x );
+                        else
+                            wallOut = std::max( wallOut, x );
+                        across = std::max( across, std::abs( m->positions()[v + 2] ) - home.m_bay.m_width * 0.5f );
+                    }
+            }
+        }
+        std::printf( "      homes: near %zu triangles at most, far %zu; out %.2f m, steps %.2f, things %.2f, past the bay %.2f\n",
+                     heaviest, farthest, static_cast<double>( wallOut ), static_cast<double>( lowOut ),
+                     static_cast<double>( thingOut ), static_cast<double>( across ) );
+        check( everywhere && doors.size() == 7 && windows.size() == 6, "every place has a home line, all kinds occur" );
+        check( onePiece, "the bays of a house share its door and windows" );
+        check( heaviest <= HomeNearBudget && farthest <= HomeFarBudget, "dwellings keep to their triangle budgets" );
+        check( wallOut <= 0.36f && lowOut <= 0.6f && thingOut <= 0.6f && across <= 0.0f,
+               "dwellings leave the pavement and their neighbours free" );
     }
 
     {   // How the towns are built: the lines read, the houses of closed rows fit their lots, their fronts leave the shops room.

@@ -7,6 +7,7 @@
 
 #include "Architecture.h"
 #include "ScriptNames.h"
+#include "Homes.h"
 #include "Shops.h"
 #include "Spectacle.h"
 #include "Pavement.h"
@@ -1442,6 +1443,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     std::vector<ShopSpan> shopFronts;
     // The single shops of those fronts, for their goods (which wait until the life scenes are placed).
     std::vector<std::pair<ShopSpan, ShopFront>> shopBays;
+    std::vector<std::pair<ShopSpan, HomeFront>> homeBays;   // and the dwellings' bays, for what stands before them
 
     // Street and village life (Life.h): the scenes of this chunk and of its neighbours that reach into it. A cell of the
     // road on one side holds at most one, picked by the place, the country and the season; what a village's or a field's
@@ -3875,9 +3877,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
 
                 // A town's first row: a shop on the ground floor of the front to the street, its window lit, its sign
-                // above.
-                if ( onPlot && plots.m_city && plotRow == 0 && building && d < LodLateral &&
-                     hashFloat( key + 23, static_cast<uint64_t>( inRow ? j : plot ) ) < 0.75f )
+                // above; a bay without one has the door and the windows of a dwelling (Homes.h).
+                if ( onPlot && plots.m_city && plotRow == 0 && building && d < LodLateral )
                 {
                     const Vector3 toRoad = Vector3Scale( A.m_right, -side );
                     const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
@@ -3890,20 +3891,34 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const Vector3 wall = Vector3Add( Vector3Add( pos, Vector3Scale( L, mid.x ) ), Vector3Scale( F, mid.z ) );
                     if ( width > 2.0f )
                     {
-                        shopFronts.push_back( { ps, side < 0.0f ? -1 : 1, width } );
-                        // Shops side by side, each some six metres wide, now and then a plain front between them (Shops.h).
+                        const auto lot = static_cast<uint64_t>( inRow ? j : plot );
+                        const bool shops = hashFloat( key + 23, lot ) < 0.75f;
+                        if ( shops ) shopFronts.push_back( { ps, side < 0.0f ? -1 : 1, width } );
+                        // Shops side by side, each some six metres wide, now and then a dwelling between them (Shops.h).
                         const int   bays = std::max( 1, static_cast<int>( 2.0f * width / 6.5f ) );
                         const float bay = 2.0f * width / static_cast<float>( bays );
+                        const auto  trades = [&]( int b ) { return shops && hash64( key + 25 + lot * 16 + static_cast<uint64_t>( b ) ) % 5 != 0; };
+                        bool        traded = false;
+                        for ( int b = 0; b < bays; ++b ) traded = traded || trades( b );
                         for ( int b = 0; b < bays; ++b )
                         {
-                            const uint64_t shop = hash64( key + 25 + static_cast<uint64_t>( inRow ? j : plot ) * 16 + static_cast<uint64_t>( b ) );
-                            if ( shop % 5 == 0 ) continue;
-                            const float   along = -width + bay * ( static_cast<float>( b ) + 0.5f );
-                            const Vector3 face = Vector3Add( Vector3Add( wall, Vector3Scale( n, depth ) ), Vector3Scale( t, along ) );
+                            const uint64_t shop = hash64( key + 25 + lot * 16 + static_cast<uint64_t>( b ) );
+                            const float    along = -width + bay * ( static_cast<float>( b ) + 0.5f );
+                            const Vector3  face = Vector3Add( Vector3Add( wall, Vector3Scale( n, depth ) ), Vector3Scale( t, along ) );
                             const ShopFront front{ Vector3{ face.x, pos.y, face.z }, n, bay, 3.05f, shop, &rule };
-                            buildShop( front, scenery, sceneryFar );
-                            const float ahead = Vector3DotProduct( Vector3Scale( t, along ), A.m_forward );
-                            shopBays.push_back( { ShopSpan{ ps + ahead, side < 0.0f ? -1 : 1, bay * 0.5f }, front } );
+                            const float     ahead = Vector3DotProduct( Vector3Scale( t, along ), A.m_forward );
+                            const ShopSpan  span{ ps + ahead, side < 0.0f ? -1 : 1, bay * 0.5f };
+                            if ( trades( b ) )
+                            {
+                                buildShop( front, scenery, sceneryFar );
+                                shopBays.push_back( { span, front } );
+                                continue;
+                            }
+                            // A house without any shop has its one door in the middle.
+                            const HomeBayE role = traded ? HomeBayE::BESIDE : b == bays / 2 ? HomeBayE::MAIN : HomeBayE::SIDE;
+                            const HomeFront home{ front, hash64( key + 24 + lot * 16 ), role };
+                            buildHome( home, scenery, sceneryFar );
+                            homeBays.push_back( { span, home } );
                         }
                     }
                 }
@@ -4712,13 +4727,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 // The people who walk there keep to the pavement's inner part.
                 const double mid = static_cast<double>( ja ) * SegmentLength + static_cast<double>( ua );
-                // Where the scene stands, the shops put nothing out.
-                std::erase_if( shopBays,
-                               [&]( const std::pair<ShopSpan, ShopFront> &b )
-                               {
-                                   return b.first.m_side == p.m_side &&
-                                          std::abs( b.first.m_s - mid ) < static_cast<double>( rc.m_along * 0.5f + b.first.m_half );
-                               } );
+                // Where the scene stands, the shops and the dwellings put nothing out.
+                const auto taken = [&]( const auto &b )
+                {
+                    return b.first.m_side == p.m_side &&
+                           std::abs( b.first.m_s - mid ) < static_cast<double>( rc.m_along * 0.5f + b.first.m_half );
+                };
+                std::erase_if( shopBays, taken );
+                std::erase_if( homeBays, taken );
                 for ( Walkway &w : c.m_walkways )
                     if ( w.m_kind == WalkwayE::PAVEMENT && w.m_side == p.m_side &&
                          std::abs( ( static_cast<double>( w.m_seg ) + 0.5 ) * SegmentLength - mid ) < static_cast<double>( rc.m_along * 0.5f ) )
@@ -4729,6 +4745,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
 
     // The goods in front of the shops' windows, where no scene of street life took the pavement.
     for ( const auto &[span, front] : shopBays ) buildShopGoods( front, scenery );
+    for ( const auto &[span, home] : homeBays ) buildHomeThings( home, scenery );
 
     // People stand at the shops: the pavements in front of one.
     for ( Walkway &w : c.m_walkways )
