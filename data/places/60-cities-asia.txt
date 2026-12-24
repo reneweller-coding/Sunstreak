@@ -63,7 +63,7 @@ place PHNOM_PENH | PHNOM PENH | CAMBODIA | GOLDEN
     bends 0.3 0.25 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.14 4 34
+    p ROW_HOUSES 0.28 4 34
     c F0DCA0 C06030
     pastel
     p PALM 0.09 3 40
@@ -113,7 +113,7 @@ place TAIPEI | TAIPEI | TAIWAN | RAIN
     bends 0.3 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.17 4 34
+    p ROW_HOUSES 0.34 4 34
     c D8D4CC 8A9094
     pastel
     p GLASS_TOWER 0.015 40 200
