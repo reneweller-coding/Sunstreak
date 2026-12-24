@@ -1,0 +1,514 @@
+# Capitals H: the town houses of Izmir, Bursa, Antalya, Aleppo, Jerusalem, Ramallah, Manama, Abu Dhabi, Aden and
+# Shiraz. Closed rows, 10 m of street each (lot=2), walls in key colour A, roofs or trim in B.
+
+# ---- Izmir ----------------------------------------------------------------------------------------------------------------
+
+shape IZMIR_KORDON_BLOCK
+    # A block of the promenade: seven floors, long balconies across the whole front with coloured awnings, a roof
+    # terrace with solar water heaters.
+    box 0 10.8 0 5 10.8 5 A
+    repeat 5 0 2.9 0
+    box 5.6 4.45 0 0.62 0.09 5 F4F2EC
+    repeat 5 0 2.9 0
+    box 6.18 5.0 0 0.04 0.42 5 B
+    repeat 5 0 2.9 0
+    railing 6.18 5.45 -5 0 1 10 0.25 D0D4D8 9
+    repeat 5 0 2.9 0
+    casements 5.02 4.7 -4.8 0 1 9.6 2.3 3 1 2.1 2.1 F0EEE8 lit 0.45
+    repeat 2 0 5.8 0
+    quad 5.02 7.15 -4.6 5.02 7.15 -1.7 6.1 6.55 -1.7 6.1 6.55 -4.6 C8482C
+    repeat 2 0 5.8 0
+    quad 5.02 10.05 1.6 5.02 10.05 4.5 6.1 9.45 4.5 6.1 9.45 1.6 2E6E9A
+    quad 5.02 18.75 -1.4 5.02 18.75 1.5 6.1 18.15 1.5 6.1 18.15 -1.4 E0A030
+    box 0 21.7 0 5.15 0.12 5 F4F2EC
+    box 5.0 22.1 0 0.08 0.4 5 F4F2EC
+    box -1.5 22.7 -2.4 2.0 0.9 1.6 A:0.92
+    repeat 2 0 0 2.4
+    tbox 2.6 22.0 0.6 0.55 0.9 2.2 22.9 0.6 0.15 0.9 2A3A50
+    repeat 2 0 0 2.4
+    cyl 2.0 22.9 0.6 0.35 0.35 1.0 8 D8DCE0
+    casements -5 1.2 5 0 -1 10 19.5 3 6 1.2 1.6 D0D0CC lit 0.35
+
+shape IZMIR_LEVANTINE
+    # A house of the old Levantine quarter: tall shuttered windows, the closed bay over the door standing out on stone
+    # brackets with its own little gable, a tiled roof.
+    box -0.3 4.8 0 5.3 4.8 5 A
+    box 5.04 4.35 0 0.06 0.12 5 F6F0E2
+    repeat 3 0 0 1.3
+    tri 5.0 4.3 -1.45 5.0 4.95 -1.45 5.95 4.95 -1.45 F0EADC
+    repeat 3 0 0 1.45
+    tube 5.0 4.3 -1.45 5.9 4.95 -1.45 0.12 4 F0EADC
+    box 5.55 6.9 0 0.55 1.95 1.7 A:1.08
+    box 5.6 4.98 0 0.68 0.11 1.85 F6F0E2
+    box 5.6 8.9 0 0.7 0.1 1.9 F6F0E2
+    gable 5.55 8.95 0 0.75 1.9 0.7 0.1 B F6F0E2
+    casements 6.12 5.5 -1.55 0 1 3.1 2.9 3 1 0.72 2.3 F6F0E2 lit 0.45 head F6F0E2 bar
+    casements 5.03 5.4 -4.75 0 1 2.7 2.8 1 1 1.05 2.2 F6F0E2 shutters 2E6A74 sill F6F0E2 head F6F0E2 lit 0.4
+    casements 5.03 5.4 2.05 0 1 2.7 2.8 1 1 1.05 2.2 F6F0E2 shutters 2E6A74 sill F6F0E2 head F6F0E2 lit 0.4
+    box 5.15 9.5 0 0.22 0.16 5 F6F0E2
+    hip -0.3 9.65 0 5.4 4.9 2.3 0.15 B
+    box -2.4 11.8 -2.6 0.35 0.8 0.35 A:0.9
+    box -2.4 11.6 2.4 0.35 0.7 0.35 A:0.9
+    casements -5.6 4.6 5 0 -1 10 4.4 3 2 0.9 1.6 F6F0E2 lit 0.3
+
+# ---- Bursa ----------------------------------------------------------------------------------------------------------------
+
+shape BURSA_KONAK
+    # An Ottoman timber house: a plain stone floor, the upper floor jutting out on struts, dark posts and braces,
+    # a row of tall narrow windows, deep eaves over a tiled hip roof.
+    box -0.4 2.2 0 5.4 2.2 5 D4C8AC
+    box -0.4 6.6 0 5.4 2.2 5 A
+    box 5.5 6.6 0 0.55 2.2 5 A
+    box 5.55 4.45 0 0.62 0.12 5 6A4426
+    repeat 5 0 0 2.4
+    tube 5.0 3.6 -4.8 6.0 4.4 -4.8 0.1 4 6A4426
+    repeat 5 0 0 2.45
+    box 6.08 6.6 -4.9 0.04 2.1 0.09 6A4426
+    box 6.08 8.72 0 0.05 0.12 5 6A4426
+    box 6.08 5.35 0 0.05 0.08 5 6A4426
+    casements 6.07 5.5 -4.7 0 1 9.4 2.9 6 1 0.8 2.1 F4EEDC lit 0.45 bar
+    tube 6.1 4.6 -4.8 6.1 5.3 -3.4 0.06 4 6A4426
+    tube 6.1 4.6 4.8 6.1 5.3 3.4 0.06 4 6A4426
+    box 0.3 8.95 0 6.6 0.1 5 6A4426
+    hip 0.3 9.05 0 6.0 4.3 2.4 0.7 B
+    box -2.2 11.2 -2.0 0.35 0.8 0.35 D4C8AC
+    casements -5.8 4.9 5 0 -1 10 3.4 4 1 0.9 1.9 6A4426 lit 0.35
+
+shape BURSA_BAYS
+    # Two bays side by side over the street, each with a little gable, painted wood with white window frames.
+    box 0 4.8 0 5 4.8 5 A
+    box 5.03 4.35 0 0.05 0.14 5 F0EADC
+    repeat 2 0 0 5.0
+    box 5.55 6.7 -2.5 0.55 1.9 1.9 A:1.1
+    repeat 2 0 0 5.0
+    box 5.6 4.82 -2.5 0.68 0.1 2.05 6A4426
+    repeat 2 0 0 5.0
+    tri 5.0 4.0 -4.3 5.0 4.75 -4.3 6.1 4.75 -4.3 6A4426
+    repeat 2 0 0 5.0
+    tri 5.0 4.0 -0.7 5.0 4.75 -0.7 6.1 4.75 -0.7 6A4426
+    repeat 2 0 0 5.0
+    gable 5.55 8.65 -2.5 0.75 2.1 0.85 0.15 B F0EADC
+    repeat 2 0 0 5.0
+    casements 6.12 5.4 -4.3 0 1 3.6 2.7 3 1 0.85 2.0 F4F0E2 lit 0.45 head F4F0E2
+    repeat 2 0 0 5.0
+    box 6.12 5.3 -2.5 0.04 0.07 1.9 F4F0E2
+    casements 5.02 5.4 -0.55 0 1 1.1 2.6 1 1 0.7 1.9 F4F0E2 lit 0.3
+    box 5.1 9.55 0 0.15 0.14 5 6A4426
+    hip 0 9.65 0 4.7 4.6 2.0 0.35 B
+    box -2.0 11.5 2.2 0.35 0.7 0.35 D4C8AC
+    casements -5 1.2 5 0 -1 10 7.6 4 2 0.9 1.7 F0EADC lit 0.35
+
+# ---- Antalya --------------------------------------------------------------------------------------------------------------
+
+shape ANTALYA_CUMBA
+    # A house of the old harbour quarter: white walls, a long wooden bay on struts, green shutters, bougainvillea
+    # spilling over the corner, a tiled roof.
+    box 0 4.4 0 5 4.4 5 A
+    box 5.6 6.3 0.7 0.62 1.55 3.1 9A6A40
+    box 5.65 4.7 0.7 0.72 0.1 3.25 6A4426
+    box 5.65 7.95 0.7 0.75 0.1 3.25 6A4426
+    repeat 4 0 0 1.95
+    tube 5.0 3.8 -2.2 6.1 4.6 -2.2 0.1 4 6A4426
+    casements 6.24 4.95 -2.2 0 1 5.8 2.8 4 1 0.85 2.0 E8D8B8 lit 0.45 bar
+    casements 5.02 4.9 -4.7 0 1 1.8 2.8 1 1 0.9 1.8 6A4426 shutters 3E7A5A lit 0.4
+    blob 5.1 8.7 2.40 0.16 0.24 0.3 C42C78 0.6 plain
+    blob 5.1 8.5 2.85 0.16 0.24 0.3 4A7A3A 0.6
+    blob 5.1 8.7 3.30 0.16 0.24 0.3 D83C8A 0.6 plain
+    blob 5.1 8.35 3.70 0.16 0.24 0.3 B8246C 0.6 plain
+    blob 5.1 8.65 4.10 0.16 0.24 0.3 4A7A3A 0.6
+    blob 5.1 8.2 4.45 0.16 0.24 0.3 C42C78 0.6 plain
+    blob 5.1 7.75 4.45 0.16 0.24 0.3 4A7A3A 0.6
+    blob 5.1 7.3 4.35 0.16 0.24 0.3 D83C8A 0.6 plain
+    blob 5.1 6.85 4.45 0.16 0.24 0.3 B8246C 0.6 plain
+    blob 5.1 6.35 4.45 0.16 0.24 0.3 4A7A3A 0.6
+    blob 5.1 5.85 4.45 0.16 0.24 0.3 C42C78 0.6 plain
+    blob 5.1 8.05 4.00 0.16 0.24 0.3 4A7A3A 0.6
+    blob 5.1 7.9 3.35 0.16 0.24 0.3 D83C8A 0.6 plain
+    box 5.12 8.85 0 0.18 0.1 5 6A4426
+    hip 0 8.9 0 5.0 4.55 2.1 0.45 B
+    box -2.0 10.9 -2.2 0.35 0.8 0.35 A:0.9
+    casements -5 1.2 5 0 -1 10 6.6 3 2 0.9 1.5 6A4426 lit 0.35
+
+shape ANTALYA_TERRACE
+    # A stone-footed house with arched upper windows, a timber pergola on the flat roof and flowers along its rail.
+    box 0 2.2 0 5 2.2 5 D0BC94
+    box 0 6.0 0 5 1.6 5 A
+    box 5.03 4.4 0 0.05 0.1 5 F4ECD8
+    repeat 4 0 0 2.4
+    quad 5.04 4.9 -4.2 5.04 4.9 -3.0 5.04 6.7 -3.0 5.04 6.7 -4.2 38586A glass
+    repeat 4 0 0 2.4
+    tri 5.04 6.7 -4.2 5.04 6.7 -3.0 5.04 7.25 -3.6 38586A
+    repeat 4 0 0 2.4
+    tube 5.08 6.7 -4.3 5.08 7.35 -3.6 0.09 4 B08858
+    repeat 4 0 0 2.4
+    tube 5.08 6.7 -2.9 5.08 7.35 -3.6 0.09 4 B08858
+    repeat 4 0 0 2.4
+    box 5.09 4.85 -3.6 0.08 0.07 0.75 B08858
+    box 5.2 7.7 0 0.3 0.12 5 F4ECD8
+    railing 5.4 7.82 -4.9 0 1 9.8 0.9 6A4426 16
+    repeat 5 0 0 2.35
+    box 4.9 8.9 -4.7 0.09 1.1 0.09 7A5030
+    repeat 5 0 0 2.35
+    box 3.0 8.9 -4.7 0.09 1.1 0.09 7A5030
+    repeat 9 0 0 1.18
+    box 4.0 10.05 -4.75 1.3 0.06 0.08 7A5030
+    repeat 4 0 0 2.6
+    blob 4.9 10.15 -3.6 0.55 0.3 0.8 C42C78 0.6 plain
+    repeat 3 0 0 3.5
+    blob 5.25 8.1 -3.6 0.3 0.35 0.7 D0568A 0.6 plain
+    hip -1.6 7.6 0 3.4 4.9 1.7 0.1 B
+    casements -5 1.2 5 0 -1 10 6 3 2 0.9 1.5 6A4426 lit 0.35
+
+# ---- Aleppo ---------------------------------------------------------------------------------------------------------------
+
+shape ALEPPO_KASHK
+    # Pale limestone with a great closed wooden balcony, latticed and brown, on a row of carved stone brackets; a
+    # parapet over the flat roof.
+    box 0 5.0 0 5 5.0 5 A
+    repeat 8 0 0.72 0
+    box 5.008 4.7 0 0.005 0.03 5 A:0.82
+    repeat 6 0 0 1.3
+    tbox 5.2 4.25 -3.25 0.2 0.18 5.55 5.15 -3.25 0.55 0.18 A:0.88
+    box 5.7 6.9 0 0.7 1.7 3.6 7A4E2C
+    box 5.75 5.2 0 0.8 0.1 3.75 5A361C
+    box 5.75 8.65 0 0.82 0.12 3.75 5A361C
+    repeat 6 0 0 1.2
+    casements 6.42 6.0 -3.55 0 1 1.1 2.1 1 1 0.85 1.75 B89060 lit 0.45 bar
+    repeat 13 0 0 0.56
+    box 6.43 5.65 -3.36 0.02 0.34 0.05 B89060
+    repeat 2 0 0 7.95
+    casements 5.02 5.6 -4.9 0 1 1.3 2.6 1 1 0.7 1.9 A:0.8 head A:1.15 sill A:1.15 lit 0.35
+    box 5.1 9.95 0 0.18 0.15 5 A:1.1
+    box 4.9 10.5 0 0.12 0.45 5 A
+    repeat 9 0 0 1.12
+    box 5.02 10.5 -4.5 0.02 0.28 0.32 A:0.7
+    box -1.8 10.8 1.6 1.8 0.8 2.0 A:0.93
+    cyl 1.6 10.0 -2.8 0.55 0.55 1.3 8 E8E8E4
+    casements -5 1.2 5 0 -1 10 8 3 2 0.9 1.6 A:0.8 lit 0.3
+
+shape ALEPPO_STONE
+    # A stone mansion: a row of pointed windows in carved frames, a shallow stone balcony, a stepped cornice.
+    box 0 5.4 0 5 5.4 5 A
+    box 5.03 4.45 0 0.05 0.12 5 A:0.84
+    repeat 4 0 0 2.4
+    quad 5.03 5.1 -4.2 5.03 5.1 -3.0 5.03 6.9 -3.0 5.03 6.9 -4.2 3A4A4E glass
+    repeat 4 0 0 2.4
+    tri 5.03 6.9 -4.2 5.03 6.9 -3.0 5.03 7.6 -3.6 3A4A4E
+    repeat 4 0 0 2.4
+    tube 5.1 6.9 -4.35 5.1 7.75 -3.6 0.13 4 A:1.18
+    repeat 4 0 0 2.4
+    tube 5.1 6.9 -2.85 5.1 7.75 -3.6 0.13 4 A:1.18
+    repeat 8 0 0 1.2
+    box 5.07 6.0 -4.32 0.07 0.9 0.1 A:1.18
+    box 5.5 8.25 0 0.55 0.12 4.2 A:1.1
+    repeat 7 0 0 1.35
+    tbox 5.2 7.75 -4.05 0.2 0.12 5.4 8.15 -4.05 0.4 0.12 A:0.85
+    box 6.0 8.9 0 0.06 0.5 4.2 A:1.05
+    repeat 10 0 0 0.85
+    box 6.07 8.9 -3.85 0.02 0.3 0.18 A:0.6
+    casements 5.03 8.5 -3.8 0 1 7.6 2.0 4 1 0.85 1.6 A:1.18 lit 0.4 head A:1.18
+    box 5.15 10.85 0 0.25 0.12 5 A:1.12
+    box 5.3 11.12 0 0.4 0.12 5 A:1.18
+    box -1.4 11.6 -1.8 2.2 0.8 2.2 A:0.92
+    casements -5 1.2 5 0 -1 10 8.6 3 2 0.9 1.7 A:0.8 lit 0.3
+
+# ---- Jerusalem ------------------------------------------------------------------------------------------------------------
+
+shape JERU_ARCHED
+    # A house of golden limestone: courses, round-arched windows with their stone hoods, an iron balcony on the
+    # middle floor, a flat roof with its parapet and white water tanks.
+    box 0 5.6 0 5 5.6 5 A
+    repeat 9 0 0.75 0
+    box 5.008 4.6 0 0.005 0.035 5 A:0.84
+    repeat 3 0 0 3.3
+    casements 5.03 4.9 -4.2 0 1 1.8 2.2 1 1 1.1 1.9 3E6A5A lit 0.4 sill A:1.15
+    repeat 3 0 0 3.3
+    tube 5.08 6.75 -4.0 5.08 7.3 -3.3 0.13 4 A:1.18
+    repeat 3 0 0 3.3
+    tube 5.08 6.75 -2.6 5.08 7.3 -3.3 0.13 4 A:1.18
+    repeat 3 0 0 3.3
+    tri 5.03 6.75 -3.85 5.03 6.75 -2.75 5.03 7.2 -3.3 2E4A50
+    repeat 3 0 0 3.3
+    casements 5.03 8.0 -4.2 0 1 1.8 2.2 1 1 1.1 1.8 3E6A5A lit 0.4 sill A:1.15 head A:1.18
+    box 5.55 7.8 0 0.55 0.1 2.0 A:1.12
+    railing 6.08 7.9 -1.95 0 1 3.9 0.95 2E2C28 13
+    box 5.1 10.95 0 0.15 0.14 5 A:1.15
+    box 4.9 11.5 0 0.12 0.4 5 A
+    repeat 2 0 0 2.4
+    cyl 2.0 11.2 -2.9 0.5 0.5 1.4 8 ECEEF0
+    repeat 2 0 0 2.4
+    tbox 3.2 11.2 -2.9 0.5 0.8 2.7 12.1 -2.9 0.12 0.8 243450
+    box -2.0 12.1 1.6 2.2 0.9 2.4 A:1.05
+    casements 0.22 11.4 0.0 0 1 3.2 1.4 2 1 0.7 1.1 3E6A5A lit 0.35
+    casements -5 1.2 5 0 -1 10 8.8 3 3 0.9 1.5 A:0.78 lit 0.35
+
+shape JERU_STEPPED
+    # A stone house in steps: a terrace with its wall over the lower floor, the upper rooms set back under a little
+    # dome, blue-green shutters.
+    box 0 3.8 0 5 3.8 5 A
+    repeat 4 0 0.75 0
+    box 5.008 4.6 0 0.005 0.035 5 A:0.84
+    casements 5.02 4.6 -4.6 0 1 5.6 2.4 2 1 1.1 1.8 A:1.15 shutters 3A7A80 lit 0.4 head A:1.18
+    box 4.95 8.05 0 0.12 0.45 5 A:1.08
+    box 5.02 8.55 0 0.2 0.08 5 A:1.18
+    box -1.4 9.4 -0.8 3.6 1.8 4.2 A:1.04
+    casements 2.22 8.0 -4.6 0 1 7.6 2.6 3 1 1.0 1.9 A:0.78 shutters 3A7A80 lit 0.4 head A:1.18
+    box -1.4 11.3 -0.65 3.75 0.12 4.35 A:1.15
+    cyl -1.0 11.4 -2.6 1.7 1.7 0.5 10 A:1.08
+    dome -1.0 11.9 -2.6 1.65 1.3 D8D0BC
+    cyl 0.6 11.4 1.8 0.5 0.5 1.4 8 ECEEF0
+    casements -5 1.2 5 0 -1 10 5.8 3 2 0.9 1.4 A:0.78 lit 0.35
+
+# ---- Ramallah -------------------------------------------------------------------------------------------------------------
+
+shape RAMALLAH_BLOCK
+    # A newer block in white stone: five floors, a stack of rounded balconies in the middle, arched windows under the
+    # roof.
+    box 0 8.4 0 5 8.4 5 A
+    repeat 10 0 1.2 0
+    box 5.008 4.6 0 0.005 0.03 5 A:0.86
+    repeat 4 0 2.8 0
+    box 5.45 4.45 0 0.45 0.11 1.9 A:1.12
+    repeat 4 0 2.8 0
+    box 6.1 4.45 0 0.22 0.11 1.3 A:1.12
+    repeat 4 0 2.8 0
+    box 5.92 5.0 0 0.04 0.45 1.85 B
+    repeat 4 0 2.8 0
+    box 6.3 5.0 0 0.04 0.45 1.25 B
+    repeat 4 0 2.8 0
+    casements 5.02 4.7 -1.6 0 1 3.2 2.3 2 1 1.3 2.1 A:0.8 lit 0.45
+    casements 5.02 5.0 -4.8 0 1 2.6 9.6 1 4 1.4 1.5 A:0.8 lit 0.4 sill A:1.15 head A:0.82
+    casements 5.02 5.0 2.2 0 1 2.6 9.6 1 4 1.4 1.5 A:0.8 lit 0.4 sill A:1.15 head A:0.82
+    box 5.1 15.0 0 0.15 0.14 5 A:1.15
+    repeat 4 0 0 2.4
+    quad 5.02 15.25 -4.2 5.02 15.25 -3.0 5.02 16.2 -3.0 5.02 16.2 -4.2 3A4A58 glass
+    repeat 4 0 0 2.4
+    tri 5.02 16.2 -4.2 5.02 16.2 -3.0 5.02 16.7 -3.6 3A4A58
+    box 5.15 16.9 0 0.2 0.14 5 A:0.82
+    box -1.6 17.5 1.8 2.0 0.75 2.0 A:0.93
+    repeat 3 0 0 1.5
+    cyl 1.6 16.8 -3.6 0.55 0.55 1.4 8 2A2C30
+    casements -5 1.2 5 0 -1 10 15 3 5 1.0 1.6 A:0.8 lit 0.35
+
+shape RAMALLAH_VILLA
+    # An old town house of hewn stone: the three tall arches of the central hall with their iron balcony, small
+    # shuttered windows at the sides, a red tiled roof.
+    box 0 4.6 0 5 4.6 5 A
+    repeat 6 0 0.75 0
+    box 5.008 4.6 0 0.005 0.035 5 A:0.82
+    repeat 3 0 0 1.45
+    quad 5.04 4.8 -2.0 5.04 4.8 -0.9 5.04 7.1 -0.9 5.04 7.1 -2.0 2E4A58 glass
+    repeat 3 0 0 1.45
+    tri 5.04 7.1 -2.0 5.04 7.1 -0.9 5.04 7.95 -1.45 2E4A58
+    repeat 3 0 0 1.45
+    tube 5.1 7.1 -2.1 5.1 8.1 -1.45 0.13 4 A:1.2
+    repeat 3 0 0 1.45
+    tube 5.1 7.1 -0.8 5.1 8.1 -1.45 0.13 4 A:1.2
+    repeat 4 0 0 1.45
+    cyl 5.12 4.8 -2.17 0.11 0.1 2.35 6 A:1.2
+    box 5.5 4.55 0 0.55 0.12 2.6 A:1.1
+    railing 6.03 4.67 -2.55 0 1 5.1 0.95 2A2A28 17
+    casements 5.03 5.0 -4.8 0 1 1.9 2.6 1 1 0.9 1.9 A:1.2 shutters 3A6A52 head A:1.2 lit 0.35
+    casements 5.03 5.0 2.9 0 1 1.9 2.6 1 1 0.9 1.9 A:1.2 shutters 3A6A52 head A:1.2 lit 0.35
+    box 5.2 9.1 0 0.28 0.15 5 A:1.18
+    hip 0 9.2 0 4.9 4.8 2.7 0.15 B
+    box -1.8 11.6 -2.0 0.35 0.8 0.35 A:0.9
+    casements -5 1.2 5 0 -1 10 7 3 2 0.9 1.6 A:0.78 lit 0.3
+
+# ---- Manama ---------------------------------------------------------------------------------------------------------------
+
+shape MANAMA_PANELS
+    # A white house in the manner of Muharraq: tall recessed bays between flat piers, pierced gypsum panels over dark
+    # wooden shutters, round water spouts and a stepped parapet.
+    box 0 4.6 0 5 4.6 5 A
+    repeat 6 0 0 1.944
+    box 5.2 6.55 -4.86 0.2 2.25 0.14 A:1.04
+    box 5.2 8.9 0 0.22 0.12 5 A:0.95
+    repeat 5 0 0 1.98
+    casements 5.03 4.7 -4.8 0 1 1.7 2.3 1 1 1.1 2.0 5A3A22 lit 0.4 bar
+    repeat 5 0 0 1.98
+    quad 5.04 7.25 -4.5 5.04 7.25 -3.4 5.04 8.4 -3.4 5.04 8.4 -4.5 CFC4AC
+    repeat 5 0 0 1.98
+    tube 5.08 7.3 -4.45 5.08 8.35 -3.45 0.05 4 F8F6EE
+    repeat 5 0 0 1.98
+    tube 5.08 7.3 -3.45 5.08 8.35 -4.45 0.05 4 F8F6EE
+    repeat 6 0 0 1.95
+    tube 5.0 9.3 -4.8 5.9 9.2 -4.8 0.08 4 5A3A22
+    box 4.9 9.6 0 0.12 0.4 5 A
+    repeat 8 0 0 1.3
+    box 4.9 10.15 -4.55 0.14 0.2 0.3 A
+    box -2.4 10.4 2.2 1.6 1.2 1.6 A
+    casements -5 1.2 5 0 -1 10 7 3 2 0.8 1.2 5A3A22 lit 0.3
+
+shape MANAMA_GLASS
+    # A bank street block of the reclaimed shore: eight floors of blue glass between white slabs and slim fins, a
+    # crown frame on the roof.
+    box -0.2 13.0 0 5.0 13.0 4.98 B
+    box 4.9 2.1 0 0.1 2.1 5 A
+    repeat 8 0 2.95 0
+    box 5.1 4.35 0 0.3 0.16 5 A
+    repeat 8 0 2.95 0
+    casements 4.82 4.6 -4.95 0 1 9.9 2.45 5 1 1.85 2.4 8AA8B8 lit 0.5
+    repeat 5 0 0 2.45
+    box 5.45 16.1 -4.9 0.12 11.8 0.09 A
+    box 0 26.2 0 5 0.2 5 A
+    repeat 2 0 0 9.6
+    box 4.9 27.4 -4.8 0.2 1.1 0.18 A
+    box 4.9 28.7 0 0.3 0.2 5 A
+    box -2 27.2 0 2 0.8 2.6 A:0.85
+    casements -5.22 1.2 5 0 -1 10 24 4 7 1.6 2.0 A lit 0.4
+
+# ---- Abu Dhabi ------------------------------------------------------------------------------------------------------------
+
+shape ABUDHABI_ARCHES
+    # A block of the first boom: eight floors of pointed-arch window frames standing out from a sand-white face, a
+    # deep cornice with little arches.
+    box 0 13.4 0 5 13.4 5 A
+    repeat 7 0 3.0 0
+    casements 5.02 4.7 -4.85 0 1 9.7 2.0 4 1 1.5 1.8 3A5A70 lit 0.45
+    repeat 7 0 3.0 0
+    box 5.3 4.45 0 0.3 0.09 5 B
+    repeat 5 0 0 2.44
+    box 5.4 14.8 -4.88 0.4 10.4 0.11 B
+    repeat 4 0 0 2.44
+    tube 5.6 24.6 -4.88 5.6 26.0 -3.66 0.13 4 B
+    repeat 4 0 0 2.44
+    tube 5.6 24.6 -2.44 5.6 26.0 -3.66 0.13 4 B
+    box 5.4 26.5 0 0.45 0.4 5 A:1.05
+    repeat 8 0 0 1.25
+    box 5.87 26.5 -4.4 0.02 0.24 0.3 3A4A58
+    box -1 27.9 -1.6 2.4 1.0 2.0 A:0.9
+    cyl 2.0 26.9 2.8 0.6 0.6 1.4 8 D8D8D4
+    casements -5 1.2 5 0 -1 10 25 3 8 1.2 1.7 A:0.82 lit 0.35
+
+shape ABUDHABI_LATTICE
+    # A white block behind sun screens: bands of crossed lattice before dark glass, rounded ends of balconies, a
+    # turquoise trim.
+    box -0.3 10.4 0 5 10.4 4.98 3A5260
+    box 4.8 2.1 0 0.2 2.1 5 A
+    box -0.3 10.4 0 4.98 10.4 5 A:0.97
+    repeat 5 0 3.3 0
+    casements 4.72 4.9 -4.8 0 1 9.6 2.4 4 1 1.9 2.2 9AB0B8 lit 0.45
+    repeat 6 0 3.3 0
+    box 5.2 4.6 0 0.5 0.33 5 A
+    repeat 6 0 3.3 0
+    box 5.72 4.4 0 0.02 0.1 5 B
+    box 5.75 12.6 -3.3 0.1 8.4 0.09 A
+    box 5.75 12.6 -1.7 0.1 8.4 0.09 A
+    repeat 9 0 1.9 0
+    tube 5.78 5.0 -3.3 5.78 6.9 -1.7 0.07 4 A
+    repeat 9 0 1.9 0
+    tube 5.78 6.9 -3.3 5.78 5.0 -1.7 0.07 4 A
+    repeat 9 0 1.9 0
+    tube 5.78 5.0 1.7 5.78 6.9 3.3 0.07 4 A
+    repeat 9 0 1.9 0
+    tube 5.78 6.9 1.7 5.78 5.0 3.3 0.07 4 A
+    box 5.75 12.6 1.7 0.1 8.4 0.09 A
+    box 5.75 12.6 3.3 0.1 8.4 0.09 A
+    box 5.1 21.3 0 0.4 0.5 5 A
+    box 5.52 21.3 0 0.02 0.14 5 B
+    box -1.4 22.2 1.4 2.2 0.9 2.2 A:0.9
+    casements -5.32 1.2 5 0 -1 10 19 3 6 1.3 1.8 9AB0B8 lit 0.35
+
+# ---- Aden -----------------------------------------------------------------------------------------------------------------
+
+shape ADEN_ARCADE
+    # A colonial front of the harbour streets: an upper gallery of round arches with dark shade behind it, a balcony
+    # rail, wooden shutters, a white parapet.
+    box -0.8 4.8 0 4.2 4.8 5 A
+    box -0.8 4.8 0 4.21 4.8 4.99 A
+    quad 3.42 4.5 -4.8 3.42 4.5 4.8 3.42 8.7 4.8 3.42 8.7 -4.8 5A4A3C
+    box 4.7 4.35 0 0.45 0.16 5 F4F0E4
+    repeat 5 0 0 2.4
+    box 4.95 6.3 -4.8 0.16 1.85 0.18 F4F0E4
+    repeat 4 0 0 2.4
+    arch 4.95 7.55 -3.6 2.15 0.95 0.16 6 F4F0E4
+    box 4.6 9.0 0 0.55 0.45 5 A
+    box 5.12 8.55 0 0.06 0.09 5 F4F0E4
+    railing 5.12 4.5 -4.9 0 1 9.8 0.95 4A3220 24
+    repeat 4 0 0 2.4
+    casements 3.45 4.5 -4.6 0 1 2.0 3.2 1 1 1.3 2.8 7A5A3A shutters 2E6A5A lit 0.35
+    box 4.7 9.55 0 0.5 0.12 5 F4F0E4
+    box 4.9 10.0 0 0.12 0.34 5 A
+    repeat 7 0 0 1.5
+    box 4.9 10.45 -4.5 0.16 0.14 0.28 F4F0E4
+    box -2.6 10.2 -2.0 1.6 0.7 1.8 A:0.9
+    casements -5 1.2 5 0 -1 10 7.4 3 2 0.9 1.6 4A3220 lit 0.3
+
+shape ADEN_QAMARIYA
+    # A tall sand-coloured house: windows with half-round lights of coloured glass in white plaster frames, white
+    # bands between the floors, a crenellated roof.
+    box 0 6.2 0 5 6.2 5 A
+    repeat 3 0 2.7 0
+    box 5.03 4.45 0 0.05 0.13 5 F6F2E6
+    repeat 3 0 2.7 0
+    casements 5.03 4.8 -4.6 0 1 9.2 1.6 4 1 1.0 1.45 F6F2E6 lit 0.4 sill F6F2E6 bar
+    repeat 4 0 0 2.3
+    quad 5.05 6.45 -3.95 5.05 6.45 -2.95 5.05 6.95 -3.2 5.05 6.95 -3.7 2E9A7A
+    repeat 4 0 0 2.3
+    quad 5.05 9.15 -3.95 5.05 9.15 -2.95 5.05 9.65 -3.2 5.05 9.65 -3.7 D86A30
+    repeat 4 0 0 2.3
+    quad 5.05 11.85 -3.95 5.05 11.85 -2.95 5.05 12.35 -3.2 5.05 12.35 -3.7 3A6AB0
+    repeat 4 0 0 2.3
+    tube 5.08 6.4 -4.05 5.08 7.05 -3.45 0.08 4 F6F2E6
+    repeat 4 0 0 2.3
+    tube 5.08 6.4 -2.85 5.08 7.05 -3.45 0.08 4 F6F2E6
+    box 5.15 12.55 0 0.18 0.15 5 F6F2E6
+    repeat 9 0 0 1.12
+    box 4.9 12.95 -4.5 0.14 0.3 0.3 F6F2E6
+    cyl -2 12.4 -2.4 0.6 0.6 1.3 8 E8E8E4
+    casements -5 1.2 5 0 -1 10 10 3 3 0.9 1.6 F6F2E6 lit 0.3
+
+# ---- Shiraz ---------------------------------------------------------------------------------------------------------------
+
+shape SHIRAZ_OROSI
+    # A brick house with a wide sash window of coloured glass, a band of turquoise tiles and a brick cornice.
+    box 0 4.3 0 5 4.3 5 A
+    box 5.02 4.4 0 0.03 0.14 5 1E8A98
+    box 5.03 7.75 0 0.04 0.22 5 1E8A98
+    repeat 9 0 0 1.15
+    box 5.08 7.75 -4.6 0.02 0.12 0.2 F0E8D0
+    box 5.03 6.0 0 0.04 1.35 2.3 F0E8D4
+    repeat 5 0 0 0.88
+    box 5.09 5.85 -1.76 0.02 1.05 0.34 2E5AA8 glass
+    repeat 5 0 0 0.88
+    box 5.11 6.4 -1.76 0.02 0.3 0.34 C83A30 glass
+    repeat 5 0 0 0.88
+    box 5.11 5.3 -1.76 0.02 0.3 0.34 E0A828 glass
+    repeat 5 0 0 0.88
+    tri 5.1 6.9 -2.1 5.1 6.9 -1.42 5.1 7.25 -1.76 2E8A58
+    repeat 2 0 0 6.6
+    casements 5.02 4.8 -4.6 0 1 2.6 2.4 1 1 1.0 2.0 F0E8D4 lit 0.4 head 1E8A98 bar
+    box 5.12 8.5 0 0.18 0.12 5 A:1.12
+    repeat 16 0 0 0.62
+    box 5.1 8.75 -4.7 0.14 0.14 0.16 A:1.1
+    box 4.9 9.2 0 0.14 0.32 5 A:1.05
+    cyl 1.0 8.6 -2.6 0.35 0.3 2.2 8 A:0.9
+    casements -5 1.2 5 0 -1 10 6.6 3 2 0.9 1.5 F0E8D4 lit 0.35
+
+shape SHIRAZ_GARDEN_HOUSE
+    # A house behind a brick face of blind pointed arches with tile panels; the tops of the garden's cypresses stand
+    # above the roof.
+    box -0.3 4.0 0 5.3 4.0 5 A
+    box 5.02 4.4 0 0.03 0.1 5 A:1.15
+    repeat 4 0 0 2.45
+    box 5.04 5.6 -3.68 0.02 0.95 0.85 A:0.72
+    repeat 4 0 0 2.45
+    tri 5.06 6.55 -4.53 5.06 6.55 -2.83 5.06 7.5 -3.68 A:0.72
+    repeat 4 0 0 2.45
+    tube 5.12 6.55 -4.65 5.12 7.65 -3.68 0.1 4 F0E8D4
+    repeat 4 0 0 2.45
+    tube 5.12 6.55 -2.71 5.12 7.65 -3.68 0.1 4 F0E8D4
+    repeat 4 0 0 2.45
+    casements 5.08 4.75 -4.2 0 1 1.05 1.8 1 1 0.9 1.6 F0E8D4 lit 0.4 bar
+    repeat 4 0 0 2.45
+    box 5.08 6.75 -3.68 0.02 0.18 0.35 1E8A98
+    box 5.06 7.9 0 0.06 0.14 5 1E8A98
+    box 5.0 8.3 0 0.14 0.28 5 A:1.08
+    spire -2.4 7.8 -3.4 0.75 4.8 7 2E5A34
+    spire -3.0 7.8 0.2 0.85 5.8 7 345E38
+    spire -2.2 7.8 3.5 0.7 4.2 7 2E5A34
+    blob 3.8 8.35 1.8 0.5 0.35 1.4 4A7A3A 0.6
+    blob 4.2 8.6 1.2 0.22 0.2 0.3 C83250 0.5 plain
+    blob 4.2 8.6 2.3 0.22 0.2 0.3 E86A80 0.5 plain
+    casements -5.62 1.2 5 0 -1 10 6 3 2 0.9 1.5 F0E8D4 lit 0.35

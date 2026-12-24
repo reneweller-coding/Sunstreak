@@ -173,3 +173,10 @@ seagulls       | place:CHENNAI, place:MALE | town,coast | dawn,day,dusk | 0.35 |
 temple_bell    | place:MANDALAY, place:NAYPYIDAW, place:HUE | town | dawn,day,dusk | 0.20 | 0.55 | 400
 train_whistle  | place:CHENNAI | town | any | 0.08 | 0.45 | 900
 scooters       | place:MANDALAY, place:MALE, place:HUE | town | dawn,day,dusk,night | 0.50 | 0.45 | 180
+
+# Capitals H
+tram_bell      | place:IZMIR, place:BURSA, place:ANTALYA, place:JERUSALEM | town | dawn,day,dusk,night | 0.25 | 0.50 | 250
+ship_horn      | place:IZMIR, place:MANAMA, place:ADEN | coast | dawn,day,dusk,night | 0.20 | 0.50 | 800
+seagulls       | place:IZMIR, place:ANTALYA, place:ADEN | town | dawn,day,dusk | 0.20 | 0.45 | 400
+market         | place:ALEPPO, place:JERUSALEM, place:RAMALLAH | town | day,dusk | 0.30 | 0.55 | 220
+brass_bells    | place:BURSA, place:ALEPPO | town | day | 0.10 | 0.35 | 120

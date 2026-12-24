@@ -1412,3 +1412,9 @@ code place:LUCKNOW | UP32:850 UP78:40 UP16:20 DL3C:15
 code place:NAYPYIDAW | NPW:850 YGN:80 MDY:60
 code place:MANDALAY | MDY:900 YGN:60
 code place:HUE | 75:900 43:40 29:10
+
+# Capitals H
+code place:IZMIR | 35:760 45:60 09:45 16:20 34:20
+code place:BURSA | 16:760 10:60 11:30 34:30 35:20
+code place:ANTALYA | 07:760 34:45 06:30 32:30 15:20
+code place:SHIRAZ | ۶۳:300 ۷۳:250 ۸۳:200 ۹۳:150 ۱۱:20

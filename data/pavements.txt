@@ -221,3 +221,15 @@ CONCRETE | place:MANDALAY    | A89C88 8A7E6C | size=1.2
 TERRAZZO | place:VIENTIANE   | C0AC94 96604C | size=0.5
 BRICK    | place:CHIANG_MAI  | B06A4C 8C4E3A | size=0.25
 TILES    | place:HUE         | A87868 7C5C58 | size=0.4
+
+# Capitals H
+WAVES    | place:IZMIR | DCD8CC 8A6A5A | size=1.4
+SETTS    | place:BURSA | ACA498 7A7266 | size=0.3
+SETTS    | place:ANTALYA | C8BCA0 968A72 | size=0.3
+SLABS    | place:ALEPPO | C8B898 A49474 | size=0.55
+SLABS    | place:JERUSALEM | E0CCA0 BCA678 | size=0.7
+SLABS    | place:RAMALLAH | D8D0BC B0A690 | size=0.5
+HEX      | place:MANAMA | D0C4AC A89A80 | size=0.4
+CHECKER  | place:ABU_DHABI | E4D8C0 C8A890 | size=0.8
+CONCRETE | place:ADEN | B0A694 8C8272 | size=1.2
+BRICK    | place:SHIRAZ | BC8C64 96684A | size=0.35

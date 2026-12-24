@@ -649,3 +649,6 @@ home | place:MARDIN | doors=STUDDED*3,CARRIAGE*2,PANEL windows=BARS*2,SHUTTER ex
 
 # World cities E
 look | place:NASHVILLE | lang=usen signs=NEON*4,PAINTED,WALL colours=1A1420/FF4A9A,1A1420/38E8C0,7A1E22/F8E8B0,20242A/FFD040 awning=0.25 shade=PLAIN door=WOOD,GLASS goods=0.4 extra=SOUVENIRS
+
+# Capitals H
+look | place:JERUSALEM | lang=he+ar,he+ar,en signs=PAINTED*2,LIGHTBOX colours=F2E8D0/2A3A4A,2A5A6A/F6F0E0,F4F0E4/6A3A24 awning=0.35 shade=PLAIN,STRIPE door=WOOD*2,GATE,GLASS shutter=0.12 goods=0.7 extra=SPICES,COPPER,CARPETS,FRUIT cross=0.5
