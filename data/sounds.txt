@@ -166,3 +166,9 @@ church_bells   | place:SOFIA, place:NICOSIA | town | dawn,day,dusk | 0.20 | 0.60
 market         | place:SKOPJE | town | day,dusk | 0.30 | 0.50 | 200
 ship_horn      | place:THESSALONIKI | town | any | 0.10 | 0.45 | 900
 seagulls       | place:THESSALONIKI | town | dawn,day,dusk | 0.30 | 0.55 | 350
+
+# Capitals P
+market         | place:YAOUNDE, place:BANGUI, place:DOUALA | town | day,dusk | 0.25 | 0.50 | 200
+ship_horn      | place:DOUALA, place:LIBREVILLE, place:MALABO | town | any | 0.10 | 0.45 | 900
+seagulls       | place:SAO_TOME, place:MALABO | town,coast | dawn,day,dusk | 0.30 | 0.50 | 350
+church_bells   | place:MALABO, place:SAO_TOME, place:BRAZZAVILLE | town | dawn,day,dusk | 0.20 | 0.60 | 500

@@ -1,0 +1,765 @@
+# Capitals P: the town houses of central Africa. Lots of 2 (10 m along z), +x to the road, flat up to 4.2 m.
+
+shape YAO_BRISE_BLOCK
+    # A block of the 1970s: deep slabs floor by floor and upright concrete sun fins in front of dark windows.
+    box 0 7.6 0 5 7.6 4.97 A
+    box 5.02 6.1 0 0.02 1.1 4.77 34424A lit
+    box 5.45 4.5 0 0.45 0.14 4.97 F0E8D4
+    box 5.02 9.5 0 0.02 1.1 4.77 34424A lit
+    box 5.45 7.9 0 0.45 0.14 4.97 F0E8D4
+    box 5.02 12.9 0 0.02 1.1 4.77 34424A lit
+    box 5.45 11.3 0 0.45 0.14 4.97 F0E8D4
+    box 5.45 14.7 0 0.5 0.22 4.97 F0E8D4
+    repeat 9 0 0 1.2
+    box 5.55 9.6 -4.8 0.35 5.1 0.07 A
+    casements 4 4.6 4.93 -1 0 8 9.6 3 3 1 1.4 F0E8D4 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 9.6 3 3 1 1.4 F0E8D4 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 9.4
+    box 0 4.5 -4.97 5 0.12 0.03 F0E8D4
+    box 0 7.9 -4.97 5 0.12 0.03 F0E8D4
+    box 0 11.3 -4.97 5 0.12 0.03 F0E8D4
+    box 0 14.7 -4.97 5 0.12 0.03 F0E8D4
+    box 0 4.5 4.97 5 0.12 0.03 F0E8D4
+    box 0 7.9 4.97 5 0.12 0.03 F0E8D4
+    box 0 11.3 4.97 5 0.12 0.03 F0E8D4
+    box 0 14.7 4.97 5 0.12 0.03 F0E8D4
+    box 4.9 15.5 0 0.1 0.3 4.97 A:0.85
+    box -4.9 15.5 0 0.1 0.3 4.97 A:0.85
+    box 0 15.5 -4.87 5 0.3 0.1 A:0.85
+    box 0 15.5 4.87 5 0.3 0.1 A:0.85
+    cyl -2 15.2 2.2 0.8 0.8 1.4 8 4A6A80
+    box -1 15.9 -2.2 1.2 0.7 1 C8C0B0
+
+shape YAO_PALM_VILLA
+    # A two storey house of the hills with a broad flat roof slab far out over a balcony, a wall of pierced blocks at one side.
+    box 0 3.8 0 5 3.8 4.97 A
+    box 5.7 4.35 -1.4 0.7 0.12 3.5 F4F0E4
+    railing 6.36 4.45 -4.8 0 1 6.8 0.95 3A5A4A 14
+    casements 5.02 4.7 -4.77 0 1 9.54 2.4 3 1 1.5 1.9 F4F0E4 lit 0.3 shutters 2E6A58
+    box 5.05 5.9 3.6 0.05 1.7 1.2 D8A060
+    box 5.11 4.7 2.8 0.02 0.22 0.22 5A3A28
+    box 5.11 4.7 3.6 0.02 0.22 0.22 5A3A28
+    box 5.11 4.7 4.4 0.02 0.22 0.22 5A3A28
+    box 5.11 5.4 2.8 0.02 0.22 0.22 5A3A28
+    box 5.11 5.4 3.6 0.02 0.22 0.22 5A3A28
+    box 5.11 5.4 4.4 0.02 0.22 0.22 5A3A28
+    box 5.11 6.1 2.8 0.02 0.22 0.22 5A3A28
+    box 5.11 6.1 3.6 0.02 0.22 0.22 5A3A28
+    box 5.11 6.1 4.4 0.02 0.22 0.22 5A3A28
+    box 5.11 6.8 2.8 0.02 0.22 0.22 5A3A28
+    box 5.11 6.8 3.6 0.02 0.22 0.22 5A3A28
+    box 5.11 6.8 4.4 0.02 0.22 0.22 5A3A28
+    box 0.5 7.85 0 5.7 0.22 4.97 F4F0E4
+    box 0.5 8.15 0 5.5 0.1 4.87 B
+    casements 4 4.5 4.93 -1 0 8 2.8 3 1 1.1 1.4 F4F0E4 lit 0.25 shutters 2E6A58
+    casements -4 4.5 -4.93 1 0 8 2.8 3 1 1.1 1.4 F4F0E4 lit 0.25 shutters 2E6A58
+    windows -5.02 4.4 4.67 0 -1 9.34 2.6
+
+shape YAO_RED_ROOF
+    # A three storey house with loggias, painted floor bands and a hipped roof of red sheet.
+    box 0 5.5 0 5 5.5 4.97 A
+    box 5.5 4.4 0 0.5 0.1 4.97 E8E0CC
+    box 5.95 4.95 0 0.05 0.45 4.97 A:0.8
+    repeat 4 0 0 3.21
+    box 5.93 6 -4.82 0.1 1.6 0.1 E8E0CC
+    casements 5.02 4.8 -4.77 0 1 9.54 2.4 4 1 1.3 2 E8E0CC lit 0.3
+    box 5.5 7.6 0 0.5 0.1 4.97 E8E0CC
+    box 5.95 8.15 0 0.05 0.45 4.97 A:0.8
+    repeat 4 0 0 3.21
+    box 5.93 9.2 -4.82 0.1 1.6 0.1 E8E0CC
+    casements 5.02 8 -4.77 0 1 9.54 2.4 4 1 1.3 2 E8E0CC lit 0.3
+    casements 4 4.6 4.93 -1 0 8 6.2 2 2 0.9 1.3 F0ECE0 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 6.2 2 2 0.9 1.3 F0ECE0 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 6
+    quad 5.9 11 4.97 5.9 11 -4.97 0 13.6 -2.57 0 13.6 2.57 B
+    quad -5.9 11 -4.97 -5.9 11 4.97 0 13.6 2.57 0 13.6 -2.57 B
+    tri -5.9 11 4.97 5.9 11 4.97 0 13.6 2.57 B
+    tri 5.9 11 -4.97 -5.9 11 -4.97 0 13.6 -2.57 B
+    box 5.87 10.95 0 0.05 0.1 4.97 F0ECE0
+
+shape DLA_WOOD_GALLERY
+    # A trading house of the port: wooden galleries on two floors all along, railings and posts, a tin roof far out.
+    box 0 5.2 0 5 5.2 4.97 A
+    box 5.6 4.3 0 0.6 0.09 4.97 8A5A38
+    repeat 6 0 0 1.93
+    box 6.12 5.8 -4.82 0.07 1.5 0.07 7A4A2E
+    railing 6.16 4.39 -4.87 0 1 9.74 0.95 E8DCC0 32
+    casements 5.02 4.55 -4.77 0 1 9.54 2.5 5 1 1 2.1 E8DCC0 lit 0.3 shutters 2A6A78
+    box 5.6 7.4 0 0.6 0.09 4.97 8A5A38
+    repeat 6 0 0 1.93
+    box 6.12 8.9 -4.82 0.07 1.5 0.07 7A4A2E
+    railing 6.16 7.49 -4.87 0 1 9.74 0.95 E8DCC0 32
+    casements 5.02 7.65 -4.77 0 1 9.54 2.5 5 1 1 2.1 E8DCC0 lit 0.3 shutters 2A6A78
+    casements 4 4.6 4.93 -1 0 8 5.8 2 2 1 1.6 E8DCC0 lit 0.25 shutters 2A6A78
+    casements -4 4.6 -4.93 1 0 8 5.8 2 2 1 1.6 E8DCC0 lit 0.25 shutters 2A6A78
+    windows -5.02 4.4 4.67 0 -1 9.34 5.6
+    quad 6.5 10.6 4.97 6.5 10.6 -4.97 0 13.4 -2.17 0 13.4 2.17 B
+    quad -6.5 10.6 -4.97 -6.5 10.6 4.97 0 13.4 2.17 0 13.4 -2.17 B
+    tri -6.5 10.6 4.97 6.5 10.6 4.97 0 13.4 2.17 B
+    tri 6.5 10.6 -4.97 -6.5 10.6 -4.97 0 13.4 -2.17 B
+    box 6.47 10.55 0 0.05 0.1 4.97 F0ECE0
+
+shape DLA_PORT_GABLE
+    # A two storey wooden house with a veranda under a lean roof and a tall tin gable to the street.
+    box 0 3.8 0 5 3.8 4.97 A
+    box 5.65 4.3 0 0.65 0.09 4.97 8A5A38
+    repeat 5 0 0 2.41
+    box 6.22 5.65 -4.82 0.07 1.35 0.07 E8E4D8
+    railing 6.26 4.39 -4.87 0 1 9.74 0.95 E8E4D8 30
+    quad 6.55 6.85 4.97 6.55 6.85 -4.97 5 7.5 -4.97 5 7.5 4.97 B
+    tri 5 7.5 -4.97 6.55 6.85 -4.97 5 6.85 -4.97 E8E4D8
+    tri 5 7.5 4.97 6.55 6.85 4.97 5 6.85 4.97 E8E4D8
+    casements 5.02 4.5 -4.77 0 1 9.54 2.2 4 1 1.1 1.9 E8E4D8 lit 0.3 shutters B03828
+    casements 4 4.4 4.93 -1 0 8 2.6 3 1 0.9 1.4 E8E4D8 lit 0.25 shutters B03828
+    casements -4 4.4 -4.93 1 0 8 2.6 3 1 0.9 1.4 E8E4D8 lit 0.25 shutters B03828
+    windows -5.02 4.4 4.67 0 -1 9.34 2.4
+    quad 5.45 7.6 4.97 5.45 7.6 -4.97 0 10 -4.97 0 10 4.97 B
+    quad -5.45 7.6 -4.97 -5.45 7.6 4.97 0 10 4.97 0 10 -4.97 B
+    tri -5 7.6 -4.94 5 7.6 -4.94 0 9.9 -4.94 A
+    box 0 8.44 -4.96 0.4 0.4 0.02 4A4038 lit
+    tri -5 7.6 4.94 5 7.6 4.94 0 9.9 4.94 A
+    box 0 8.44 4.96 0.4 0.4 0.02 4A4038 lit
+    tri 5.05 7.6 -3 5.05 7.6 3 5.05 10.6 0 A
+    quad 5.4 7.55 -3.25 5.4 10.72 0 0.5 10.72 0 0.5 7.55 -3.25 B
+    quad 5.4 7.55 3.25 5.4 10.72 0 0.5 10.72 0 0.5 7.55 3.25 B
+    box 5.08 8.65 0 0.03 0.35 0.35 4A4038 lit
+
+shape DLA_CONCRETE
+    # A block of the harbour with long balconies of pierced concrete and coloured shutters.
+    box 0 6.8 0 5 6.8 4.97 A
+    box 5.55 4.3 0 0.55 0.1 4.97 D8D4C8
+    box 6.05 4.85 0 0.05 0.45 4.97 F0ECE0
+    repeat 12 0 0 0.82
+    box 6.11 4.85 -4.5 0.02 0.3 0.14 A:0.8
+    casements 5.02 4.45 -4.77 0 1 9.54 2.5 4 1 1.2 2.1 D8D4C8 lit 0.3 shutters 2E6E50
+    box 5.55 7.4 0 0.55 0.1 4.97 D8D4C8
+    box 6.05 7.95 0 0.05 0.45 4.97 F0ECE0
+    repeat 12 0 0 0.82
+    box 6.11 7.95 -4.5 0.02 0.3 0.14 A:0.8
+    casements 5.02 7.55 -4.77 0 1 9.54 2.5 4 1 1.2 2.1 D8D4C8 lit 0.3 shutters 2E6E50
+    box 5.55 10.5 0 0.55 0.1 4.97 D8D4C8
+    box 6.05 11.05 0 0.05 0.45 4.97 F0ECE0
+    repeat 12 0 0 0.82
+    box 6.11 11.05 -4.5 0.02 0.3 0.14 A:0.8
+    casements 5.02 10.65 -4.77 0 1 9.54 2.5 4 1 1.2 2.1 D8D4C8 lit 0.3 shutters 2E6E50
+    casements 4 4.6 4.93 -1 0 8 8.8 2 3 1 1.4 D8D4C8 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 8.8 2 3 1 1.4 D8D4C8 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 8.6
+    box 4.9 13.9 0 0.1 0.3 4.97 A:0.85
+    box -4.9 13.9 0 0.1 0.3 4.97 A:0.85
+    box 0 13.9 -4.87 5 0.3 0.1 A:0.85
+    box 0 13.9 4.87 5 0.3 0.1 A:0.85
+    cyl -2 13.6 2.2 0.8 0.8 1.4 8 4A6A80
+    box -1 14.3 -2.2 1.2 0.7 1 C8C0B0
+
+shape BGF_ARCADE
+    # A low house with a row of round arches in front of a shaded loggia and a great roof of red sheet.
+    box 0 3.6 0 5 3.6 4.97 A
+    box 5.5 4.3 0 0.5 0.1 4.97 F4ECD8
+    box 5.05 5.35 -3.96 0.03 0.95 0.68 4A3830 lit
+    tri 5.09 6.3 -4.64 5.09 6.3 -3.28 5.09 6.95 -3.96 4A3830
+    tube 5.95 6.2 -4.95 5.95 6.9 -4.41 0.09 3 F4ECD8
+    tube 5.95 6.9 -4.41 5.95 6.9 -3.51 0.09 3 F4ECD8
+    tube 5.95 6.9 -3.51 5.95 6.2 -2.97 0.09 3 F4ECD8
+    box 5.05 5.35 -1.98 0.03 0.95 0.68 4A3830 lit
+    tri 5.09 6.3 -2.66 5.09 6.3 -1.3 5.09 6.95 -1.98 4A3830
+    tube 5.95 6.2 -2.97 5.95 6.9 -2.43 0.09 3 F4ECD8
+    tube 5.95 6.9 -2.43 5.95 6.9 -1.53 0.09 3 F4ECD8
+    tube 5.95 6.9 -1.53 5.95 6.2 -0.99 0.09 3 F4ECD8
+    box 5.05 5.35 0 0.03 0.95 0.68 4A3830 lit
+    tri 5.09 6.3 -0.68 5.09 6.3 0.68 5.09 6.95 0 4A3830
+    tube 5.95 6.2 -0.99 5.95 6.9 -0.45 0.09 3 F4ECD8
+    tube 5.95 6.9 -0.45 5.95 6.9 0.45 0.09 3 F4ECD8
+    tube 5.95 6.9 0.45 5.95 6.2 0.99 0.09 3 F4ECD8
+    box 5.05 5.35 1.98 0.03 0.95 0.68 4A3830 lit
+    tri 5.09 6.3 1.3 5.09 6.3 2.66 5.09 6.95 1.98 4A3830
+    tube 5.95 6.2 0.99 5.95 6.9 1.53 0.09 3 F4ECD8
+    tube 5.95 6.9 1.53 5.95 6.9 2.43 0.09 3 F4ECD8
+    tube 5.95 6.9 2.43 5.95 6.2 2.97 0.09 3 F4ECD8
+    box 5.05 5.35 3.96 0.03 0.95 0.68 4A3830 lit
+    tri 5.09 6.3 3.28 5.09 6.3 4.64 5.09 6.95 3.96 4A3830
+    tube 5.95 6.2 2.97 5.95 6.9 3.51 0.09 3 F4ECD8
+    tube 5.95 6.9 3.51 5.95 6.9 4.41 0.09 3 F4ECD8
+    tube 5.95 6.9 4.41 5.95 6.2 4.95 0.09 3 F4ECD8
+    repeat 6 0 0 1.93
+    box 5.93 5.3 -4.82 0.14 1 0.14 F4ECD8
+    box 5.93 7.15 0 0.12 0.25 4.97 F4ECD8
+    casements 4 4.5 4.93 -1 0 8 2.4 3 1 1 1.5 F4ECD8 lit 0.25 shutters 3A6A40
+    casements -4 4.5 -4.93 1 0 8 2.4 3 1 1 1.5 F4ECD8 lit 0.25 shutters 3A6A40
+    windows -5.02 4.4 4.67 0 -1 9.34 2.2
+    quad 6.3 7.4 4.97 6.3 7.4 -4.97 0 10.2 -1.97 0 10.2 1.97 B
+    quad -6.3 7.4 -4.97 -6.3 7.4 4.97 0 10.2 1.97 0 10.2 -1.97 B
+    tri -6.3 7.4 4.97 6.3 7.4 4.97 0 10.2 1.97 B
+    tri 6.3 7.4 -4.97 -6.3 7.4 -4.97 0 10.2 -1.97 B
+    box 6.27 7.35 0 0.05 0.1 4.97 F0ECE0
+
+shape BGF_VERANDA
+    # A house of the river town with a timber veranda, green shutters and a gabled roof.
+    box 0 3.5 0 5 3.5 4.97 A
+    box 5.7 4.3 0 0.7 0.09 4.97 A87048
+    repeat 5 0 0 2.41
+    box 6.32 5.57 -4.82 0.07 1.27 0.07 F0E8D4
+    railing 6.36 4.39 -4.87 0 1 9.74 0.95 3A6A40 26
+    quad 6.65 6.7 4.97 6.65 6.7 -4.97 5 7.35 -4.97 5 7.35 4.97 B
+    tri 5 7.35 -4.97 6.65 6.7 -4.97 5 6.7 -4.97 F0E8D4
+    tri 5 7.35 4.97 6.65 6.7 4.97 5 6.7 4.97 F0E8D4
+    casements 5.02 4.5 -4.77 0 1 9.54 2.1 4 1 1.1 1.8 F0E8D4 lit 0.3 shutters 3A6A40
+    casements 4 4.4 4.93 -1 0 8 2.2 2 1 1.1 1.4 F0E8D4 lit 0.25 shutters 3A6A40
+    casements -4 4.4 -4.93 1 0 8 2.2 2 1 1.1 1.4 F0E8D4 lit 0.25 shutters 3A6A40
+    windows -5.02 4.4 4.67 0 -1 9.34 2
+    quad 5.6 7 4.97 5.6 7 -4.97 0 9.6 -4.97 0 9.6 4.97 B
+    quad -5.6 7 -4.97 -5.6 7 4.97 0 9.6 4.97 0 9.6 -4.97 B
+    tri -5 7 -4.94 5 7 -4.94 0 9.5 -4.94 A
+    box 0 7.91 -4.96 0.4 0.4 0.02 4A4038 lit
+    tri -5 7 4.94 5 7 4.94 0 9.5 4.94 A
+    box 0 7.91 4.96 0.4 0.4 0.02 4A4038 lit
+
+shape BGF_ADMIN
+    # A white and ochre office house with tall narrow windows between pilasters and a tiled hip roof.
+    box 0 4.9 0 5 4.9 4.97 A
+    casements 5.02 4.6 -4.77 0 1 9.54 4.6 5 2 0.8 1.8 F4ECD8 lit 0.3 head B8603C
+    repeat 6 0 0 1.93
+    box 5.1 6.9 -4.82 0.1 2.7 0.14 F4ECD8
+    box 5.07 4.35 0 0.07 0.14 4.97 B8603C
+    box 0 4.35 4.97 5 0.14 0.03 B8603C
+    box 0 4.35 -4.97 5 0.14 0.02 B8603C
+    box 5.17 9.6 0 0.17 0.2 4.97 F4ECD8
+    box 0 9.6 4.97 5 0.2 0.03 F4ECD8
+    box 0 9.6 -4.97 5 0.2 0.02 F4ECD8
+    casements 4 4.6 4.93 -1 0 8 4.6 3 2 0.8 1.6 F4ECD8 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 4.6 3 2 0.8 1.6 F4ECD8 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 4.4
+    quad 5.6 9.9 4.97 5.6 9.9 -4.97 0 12.3 -2.57 0 12.3 2.57 B
+    quad -5.6 9.9 -4.97 -5.6 9.9 4.97 0 12.3 2.57 0 12.3 -2.57 B
+    tri -5.6 9.9 4.97 5.6 9.9 4.97 0 12.3 2.57 B
+    tri 5.6 9.9 -4.97 -5.6 9.9 -4.97 0 12.3 -2.57 B
+    box 5.57 9.85 0 0.05 0.1 4.97 F0ECE0
+
+shape MAL_GALERIA
+    # A Spanish colonial house: an iron gallery on slim columns along the upper floor, tall green shutter doors, a tiled roof.
+    box 0 4.3 0 5 4.3 4.97 A
+    box 5.62 4.35 0 0.62 0.09 4.97 D8D0BC
+    repeat 6 0 0 1.93
+    box 6.17 6.05 -4.82 0.07 1.7 0.07 F8F4E8
+    railing 6.21 4.44 -4.87 0 1 9.74 0.95 26302E 36
+    quad 6.5 7.6 4.97 6.5 7.6 -4.97 5 8.25 -4.97 5 8.25 4.97 B
+    tri 5 8.25 -4.97 6.5 7.6 -4.97 5 7.6 -4.97 F8F4E8
+    tri 5 8.25 4.97 6.5 7.6 4.97 5 7.6 4.97 F8F4E8
+    casements 5.02 4.55 -4.77 0 1 9.54 2.7 4 1 1.2 2.4 F8F4E8 lit 0.3 shutters 2E6E58 head F8F4E8
+    box 5.1 8.45 0 0.1 0.16 4.97 F8F4E8
+    box 0 8.45 4.97 5 0.16 0.03 F8F4E8
+    box 0 8.45 -4.97 5 0.16 0.02 F8F4E8
+    casements 4 4.6 4.93 -1 0 8 3 3 1 0.9 1.8 F8F4E8 lit 0.25 shutters 2E6E58 head F8F4E8
+    casements -4 4.6 -4.93 1 0 8 3 3 1 0.9 1.8 F8F4E8 lit 0.25 shutters 2E6E58 head F8F4E8
+    windows -5.02 4.4 4.67 0 -1 9.34 2.8
+    quad 5.4 8.8 4.97 5.4 8.8 -4.97 0 11.1 -2.57 0 11.1 2.57 B
+    quad -5.4 8.8 -4.97 -5.4 8.8 4.97 0 11.1 2.57 0 11.1 -2.57 B
+    tri -5.4 8.8 4.97 5.4 8.8 4.97 0 11.1 2.57 B
+    tri 5.4 8.8 -4.97 -5.4 8.8 -4.97 0 11.1 -2.57 B
+    box 5.37 8.75 0 0.05 0.1 4.97 F0ECE0
+
+shape MAL_PORTICO
+    # A two floor house with a gallery of round arches on white columns and a Spanish gable in the middle.
+    box 0 4.1 0 5 4.1 4.97 A
+    box 5.5 4.3 0 0.5 0.1 4.97 F8F4E8
+    repeat 6 0 0 1.93
+    box 5.9 5.45 -4.82 0.12 1.15 0.12 F8F4E8
+    tube 5.9 6.6 -4.82 5.9 7.15 -4.48 0.09 3 F8F4E8
+    tube 5.9 7.15 -4.48 5.9 7.4 -3.86 0.09 3 F8F4E8
+    tube 5.9 7.4 -3.86 5.9 7.15 -3.24 0.09 3 F8F4E8
+    tube 5.9 7.15 -3.24 5.9 6.6 -2.9 0.09 3 F8F4E8
+    box 5.04 5.6 -3.86 0.03 1.15 0.5 3A2A22 lit
+    tube 5.9 6.6 -2.89 5.9 7.15 -2.55 0.09 3 F8F4E8
+    tube 5.9 7.15 -2.55 5.9 7.4 -1.93 0.09 3 F8F4E8
+    tube 5.9 7.4 -1.93 5.9 7.15 -1.31 0.09 3 F8F4E8
+    tube 5.9 7.15 -1.31 5.9 6.6 -0.97 0.09 3 F8F4E8
+    box 5.04 5.6 -1.93 0.03 1.15 0.5 3A2A22 lit
+    tube 5.9 6.6 -0.96 5.9 7.15 -0.62 0.09 3 F8F4E8
+    tube 5.9 7.15 -0.62 5.9 7.4 0 0.09 3 F8F4E8
+    tube 5.9 7.4 0 5.9 7.15 0.62 0.09 3 F8F4E8
+    tube 5.9 7.15 0.62 5.9 6.6 0.96 0.09 3 F8F4E8
+    box 5.04 5.6 0 0.03 1.15 0.5 3A2A22 lit
+    tube 5.9 6.6 0.97 5.9 7.15 1.31 0.09 3 F8F4E8
+    tube 5.9 7.15 1.31 5.9 7.4 1.93 0.09 3 F8F4E8
+    tube 5.9 7.4 1.93 5.9 7.15 2.55 0.09 3 F8F4E8
+    tube 5.9 7.15 2.55 5.9 6.6 2.89 0.09 3 F8F4E8
+    box 5.04 5.6 1.93 0.03 1.15 0.5 3A2A22 lit
+    tube 5.9 6.6 2.9 5.9 7.15 3.24 0.09 3 F8F4E8
+    tube 5.9 7.15 3.24 5.9 7.4 3.86 0.09 3 F8F4E8
+    tube 5.9 7.4 3.86 5.9 7.15 4.48 0.09 3 F8F4E8
+    tube 5.9 7.15 4.48 5.9 6.6 4.82 0.09 3 F8F4E8
+    box 5.04 5.6 3.86 0.03 1.15 0.5 3A2A22 lit
+    box 5.92 7.75 0 0.14 0.32 4.97 A
+    box 5.95 8.1 0 0.18 0.08 4.97 F8F4E8
+    railing 5.96 4.4 -4.85 0 1 9.7 0.9 F8F4E8 24
+    tri 5.9 8.15 -2.2 5.9 8.15 2.2 5.9 9.9 0 A
+    tube 5.96 8.18 -2.3 5.96 10 0 0.1 4 F8F4E8
+    tube 5.96 10 0 5.96 8.18 2.3 0.1 4 F8F4E8
+    box 5.97 8.75 0 0.03 0.3 0.3 3A2A22 lit
+    casements 4 4.6 4.93 -1 0 8 2.8 3 1 0.9 1.7 F8F4E8 lit 0.25 shutters 8A3A2E
+    casements -4 4.6 -4.93 1 0 8 2.8 3 1 0.9 1.7 F8F4E8 lit 0.25 shutters 8A3A2E
+    windows -5.02 4.4 4.67 0 -1 9.34 2.6
+    quad 5.3 8.2 4.97 5.3 8.2 -4.97 0 10.2 -4.97 0 10.2 4.97 B
+    quad -5.3 8.2 -4.97 -5.3 8.2 4.97 0 10.2 4.97 0 10.2 -4.97 B
+    tri -5 8.2 -4.94 5 8.2 -4.94 0 10.1 -4.94 A
+    box 0 8.9 -4.96 0.4 0.4 0.02 4A4038 lit
+    tri -5 8.2 4.94 5 8.2 4.94 0 10.1 4.94 A
+    box 0 8.9 4.96 0.4 0.4 0.02 4A4038 lit
+
+shape MAL_STONE_CORNER
+    # A three storey colonial house with small iron balconies, white stone frames and a flat parapet.
+    box 0 5.7 0 5 5.7 4.97 A
+    casements 5.02 4.5 -4.77 0 1 9.54 2.8 4 1 1 2.2 F8F4E8 lit 0.3 head F8F4E8 bar
+    box 5.35 4.65 -3.6 0.35 0.07 0.8 D8D0BC
+    railing 5.67 4.72 -4.4 0 1 1.6 0.9 26302E 6
+    box 5.35 4.65 -1.2 0.35 0.07 0.8 D8D0BC
+    railing 5.67 4.72 -2 0 1 1.6 0.9 26302E 6
+    box 5.35 4.65 1.2 0.35 0.07 0.8 D8D0BC
+    railing 5.67 4.72 0.4 0 1 1.6 0.9 26302E 6
+    box 5.35 4.65 3.6 0.35 0.07 0.8 D8D0BC
+    railing 5.67 4.72 2.8 0 1 1.6 0.9 26302E 6
+    casements 5.02 7.8 -4.77 0 1 9.54 2.8 4 1 1 2.2 F8F4E8 lit 0.3 head F8F4E8 bar
+    box 5.35 7.95 -3.6 0.35 0.07 0.8 D8D0BC
+    railing 5.67 8.02 -4.4 0 1 1.6 0.9 26302E 6
+    box 5.35 7.95 -1.2 0.35 0.07 0.8 D8D0BC
+    railing 5.67 8.02 -2 0 1 1.6 0.9 26302E 6
+    box 5.35 7.95 1.2 0.35 0.07 0.8 D8D0BC
+    railing 5.67 8.02 0.4 0 1 1.6 0.9 26302E 6
+    box 5.35 7.95 3.6 0.35 0.07 0.8 D8D0BC
+    railing 5.67 8.02 2.8 0 1 1.6 0.9 26302E 6
+    box 5.17 11.2 0 0.17 0.18 4.97 F8F4E8
+    box 0 11.2 4.97 5 0.18 0.03 F8F4E8
+    box 0 11.2 -4.97 5 0.18 0.02 F8F4E8
+    casements 4 4.6 4.93 -1 0 8 6.2 3 2 0.9 1.8 F8F4E8 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 6.2 3 2 0.9 1.8 F8F4E8 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 6
+    box 4.9 11.7 0 0.1 0.3 4.97 A
+    box -4.9 11.7 0 0.1 0.3 4.97 A
+    box 0 11.7 -4.87 5 0.3 0.1 A
+    box 0 11.7 4.87 5 0.3 0.1 A
+    repeat 5 0 0 2.3
+    blob 4.9 12.15 -4.6 0.18 0.18 0.18 F8F4E8
+
+shape LBV_SEAFRONT
+    # A white apartment house of the sea boulevard: deep balconies with solid parapets and blue glass behind.
+    box 0 8.4 0 5 8.4 4.97 A
+    box 5.02 5.85 0 0.02 1.25 4.67 3A6A8A lit
+    box 5.6 4.3 0 0.6 0.11 4.97 F4F4F0
+    box 6.14 4.85 0 0.06 0.45 4.97 A
+    repeat 3 0 0 4.9
+    box 5.6 5.85 -4.9 0.6 1.45 0.07 F4F4F0
+    box 5.02 8.95 0 0.02 1.25 4.67 3A6A8A lit
+    box 5.6 7.4 0 0.6 0.11 4.97 F4F4F0
+    box 6.14 7.95 0 0.06 0.45 4.97 A
+    repeat 3 0 0 4.9
+    box 5.6 8.95 -4.9 0.6 1.45 0.07 F4F4F0
+    box 5.02 12.05 0 0.02 1.25 4.67 3A6A8A lit
+    box 5.6 10.5 0 0.6 0.11 4.97 F4F4F0
+    box 6.14 11.05 0 0.06 0.45 4.97 A
+    repeat 3 0 0 4.9
+    box 5.6 12.05 -4.9 0.6 1.45 0.07 F4F4F0
+    box 5.02 15.15 0 0.02 1.25 4.67 3A6A8A lit
+    box 5.6 13.6 0 0.6 0.11 4.97 F4F4F0
+    box 6.14 14.15 0 0.06 0.45 4.97 A
+    repeat 3 0 0 4.9
+    box 5.6 15.15 -4.9 0.6 1.45 0.07 F4F4F0
+    box 5.6 16.75 0 0.7 0.15 4.97 F4F4F0
+    casements 4 4.6 4.93 -1 0 8 11.8 2 4 1.1 1.3 F4F4F0 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 11.8 2 4 1.1 1.3 F4F4F0 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 11.6
+    box 4.9 17.2 0 0.1 0.3 4.97 F4F4F0
+    box -4.9 17.2 0 0.1 0.3 4.97 F4F4F0
+    box 0 17.2 -4.87 5 0.3 0.1 F4F4F0
+    box 0 17.2 4.87 5 0.3 0.1 F4F4F0
+    cyl -2 16.9 2.2 0.8 0.8 1.4 8 4A6A80
+    box -1 17.6 -2.2 1.2 0.7 1 C8C0B0
+
+shape LBV_FIN_TOWER
+    # A narrow modern block with strips of glass, a coloured stair bay and a roof like a sail.
+    box 0 9.7 0 5 9.7 4.97 A
+    box 5.04 5.8 1.2 0.04 0.85 3.6 4A7A8A lit
+    box 5.4 4.75 1.2 0.4 0.1 3.75 F4F4F0
+    box 5.04 8.75 1.2 0.04 0.85 3.6 4A7A8A lit
+    box 5.4 7.7 1.2 0.4 0.1 3.75 F4F4F0
+    box 5.04 11.7 1.2 0.04 0.85 3.6 4A7A8A lit
+    box 5.4 10.65 1.2 0.4 0.1 3.75 F4F4F0
+    box 5.04 14.65 1.2 0.04 0.85 3.6 4A7A8A lit
+    box 5.4 13.6 1.2 0.4 0.1 3.75 F4F4F0
+    box 5.04 17.6 1.2 0.04 0.85 3.6 4A7A8A lit
+    box 5.4 16.55 1.2 0.4 0.1 3.75 F4F4F0
+    box 5.25 12.3 -3.6 0.25 7.9 1.1 B
+    repeat 8 0 1.8 0
+    box 5.53 5.4 -3.6 0.02 0.35 0.5 F4F4F0
+    quad 5.9 20.2 4.97 5.9 20.2 -4.97 -5 21.8 -4.97 -5 21.8 4.97 F4F4F0
+    tri -5 19.4 -4.97 5 19.4 -4.97 -5 21.8 -4.97 A
+    tri -5 19.4 4.97 5 19.4 4.97 -5 21.8 4.97 A
+    casements 4 4.6 4.93 -1 0 8 14.4 2 5 1.2 1.3 F4F4F0 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 14.4 2 5 1.2 1.3 F4F4F0 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 14.2
+
+shape LBV_PALM_VILLA
+    # An old villa on the sea road with a wooden veranda and a wide red roof.
+    box 0 3.5 0 5 3.5 4.97 A
+    box 5.75 4.3 0 0.75 0.09 4.97 C8B8A0
+    repeat 6 0 0 1.93
+    box 6.42 5.6 -4.82 0.07 1.3 0.07 F4F4F0
+    railing 6.46 4.39 -4.87 0 1 9.74 0.95 F4F4F0 30
+    quad 6.75 6.75 4.97 6.75 6.75 -4.97 5 7.4 -4.97 5 7.4 4.97 B
+    tri 5 7.4 -4.97 6.75 6.75 -4.97 5 6.75 -4.97 F4F4F0
+    tri 5 7.4 4.97 6.75 6.75 4.97 5 6.75 4.97 F4F4F0
+    casements 5.02 4.45 -4.77 0 1 9.54 2.2 5 1 1 1.9 F4F4F0 lit 0.3 shutters 2868A0
+    casements 4 4.4 4.93 -1 0 8 2.2 3 1 0.9 1.4 F4F4F0 lit 0.25 shutters 2868A0
+    casements -4 4.4 -4.93 1 0 8 2.2 3 1 0.9 1.4 F4F4F0 lit 0.25 shutters 2868A0
+    windows -5.02 4.4 4.67 0 -1 9.34 2
+    quad 6.6 7.2 4.97 6.6 7.2 -4.97 0 10.2 -1.77 0 10.2 1.77 B
+    quad -6.6 7.2 -4.97 -6.6 7.2 4.97 0 10.2 1.77 0 10.2 -1.77 B
+    tri -6.6 7.2 4.97 6.6 7.2 4.97 0 10.2 1.77 B
+    tri 6.6 7.2 -4.97 -6.6 7.2 -4.97 0 10.2 -1.77 B
+    box 6.57 7.15 0 0.05 0.1 4.97 F0ECE0
+
+shape STP_SOBRADO
+    # A pastel Portuguese house: tall windows in white stone frames, a small balcony, white corners and a tiled roof that kicks out.
+    box 0 3.9 0 5 3.9 4.97 A
+    casements 5.02 4.55 -4.77 0 1 9.54 2.6 4 1 1.1 2.1 FAF8F0 lit 0.3 head FAF8F0 bar
+    box 5.4 4.45 0 0.4 0.08 2.5 FAF8F0
+    railing 5.76 4.53 -2.5 0 1 5 0.9 24302C 18
+    box 5.08 5.95 -4.83 0.08 1.75 0.16 FAF8F0
+    box 5.08 5.95 4.83 0.08 1.75 0.16 FAF8F0
+    box 5.15 7.65 0 0.15 0.18 4.97 FAF8F0
+    box 0 7.65 4.97 5 0.18 0.03 FAF8F0
+    box 0 7.65 -4.97 5 0.18 0.02 FAF8F0
+    casements 4 4.5 4.93 -1 0 8 2.8 3 1 0.9 1.7 FAF8F0 lit 0.25 head FAF8F0
+    casements -4 4.5 -4.93 1 0 8 2.8 3 1 0.9 1.7 FAF8F0 lit 0.25 head FAF8F0
+    windows -5.02 4.4 4.67 0 -1 9.34 2.6
+    quad 5.7 7.9 4.97 5.7 7.9 -4.97 0 10.8 -1.97 0 10.8 1.97 B
+    quad -5.7 7.9 -4.97 -5.7 7.9 4.97 0 10.8 1.97 0 10.8 -1.97 B
+    tri -5.7 7.9 4.97 5.7 7.9 4.97 0 10.8 1.97 B
+    tri 5.7 7.9 -4.97 -5.7 7.9 -4.97 0 10.8 -1.97 B
+    box 5.67 7.85 0 0.05 0.1 4.97 F0ECE0
+
+shape STP_GABLE_HOUSE
+    # A low Portuguese house with a white framed gable and shutters.
+    box 0 2.9 0 5 2.9 4.97 A
+    casements 5.02 4.35 -4.77 0 1 9.54 1.3 4 1 1 1 FAF8F0 lit 0.3 shutters 2E6A8A
+    box 5.12 5.65 0 0.12 0.16 4.97 FAF8F0
+    box 0 5.65 4.97 5 0.16 0.03 FAF8F0
+    box 0 5.65 -4.97 5 0.16 0.02 FAF8F0
+    casements 4 3 4.93 -1 0 8 2.4 3 1 0.9 1.3 FAF8F0 lit 0.25 shutters 2E6A8A
+    casements -4 3 -4.93 1 0 8 2.4 3 1 0.9 1.3 FAF8F0 lit 0.25 shutters 2E6A8A
+    windows -5.02 4.4 4.67 0 -1 9.34 2.2
+    quad 5.5 5.8 4.97 5.5 5.8 -4.97 0 8.6 -4.97 0 8.6 4.97 B
+    quad -5.5 5.8 -4.97 -5.5 5.8 4.97 0 8.6 4.97 0 8.6 -4.97 B
+    tri -5 5.8 -4.94 5 5.8 -4.94 0 8.5 -4.94 A
+    box 0 6.78 -4.96 0.4 0.4 0.02 4A4038 lit
+    tri -5 5.8 4.94 5 5.8 4.94 0 8.5 4.94 A
+    box 0 6.78 4.96 0.4 0.4 0.02 4A4038 lit
+    tri 5.05 5.8 -0.2 5.05 5.8 3.8 5.05 7.8 1.8 A
+    quad 5.4 5.75 -0.45 5.4 7.92 1.8 0.5 7.92 1.8 0.5 5.75 -0.45 B
+    quad 5.4 5.75 4.05 5.4 7.92 1.8 0.5 7.92 1.8 0.5 5.75 4.05 B
+    box 5.08 6.5 1.8 0.03 0.35 0.35 4A4038 lit
+    box -1.5 8.2 -3 0.3 0.8 0.4 FAF8F0
+
+shape STP_WOOD_VERANDA
+    # A wooden house of the bay with an upper veranda on thin posts and a tin roof.
+    box 0 3.6 0 5 3.6 4.97 A
+    box 5.6 4.25 0 0.6 0.09 4.97 7A5A40
+    repeat 6 0 0 1.93
+    box 6.12 5.55 -4.82 0.07 1.3 0.07 FAF8F0
+    railing 6.16 4.34 -4.87 0 1 9.74 0.95 FAF8F0 34
+    quad 6.45 6.7 4.97 6.45 6.7 -4.97 5 7.35 -4.97 5 7.35 4.97 B
+    tri 5 7.35 -4.97 6.45 6.7 -4.97 5 6.7 -4.97 FAF8F0
+    tri 5 7.35 4.97 6.45 6.7 4.97 5 6.7 4.97 FAF8F0
+    casements 5.02 4.4 -4.77 0 1 9.54 2.2 4 1 1 2 FAF8F0 lit 0.3 shutters 8A3A30
+    casements 4 4.4 4.93 -1 0 8 2.4 2 1 1 1.4 FAF8F0 lit 0.25 shutters 8A3A30
+    casements -4 4.4 -4.93 1 0 8 2.4 2 1 1 1.4 FAF8F0 lit 0.25 shutters 8A3A30
+    windows -5.02 4.4 4.67 0 -1 9.34 2.2
+    quad 6.2 7.3 4.97 6.2 7.3 -4.97 0 9.9 -2.37 0 9.9 2.37 B
+    quad -6.2 7.3 -4.97 -6.2 7.3 4.97 0 9.9 2.37 0 9.9 -2.37 B
+    tri -6.2 7.3 4.97 6.2 7.3 4.97 0 9.9 2.37 B
+    tri 6.2 7.3 -4.97 -6.2 7.3 -4.97 0 9.9 -2.37 B
+    box 6.17 7.25 0 0.05 0.1 4.97 F0ECE0
+
+shape BZV_VILLA
+    # A colonial villa of brick corners and a deep arcaded veranda under a very tall hipped roof with dormers.
+    box 0 3.7 0 5 3.7 4.97 A
+    box 5.7 4.3 0 0.7 0.09 4.97 E8E0CC
+    repeat 4 0 0 3.21
+    box 6.32 5.67 -4.82 0.07 1.38 0.07 B05A40
+    railing 6.36 4.39 -4.87 0 1 9.74 0.95 F4EEDC 30
+    quad 6.65 6.9 4.97 6.65 6.9 -4.97 5 7.55 -4.97 5 7.55 4.97 B
+    tri 5 7.55 -4.97 6.65 6.9 -4.97 5 6.9 -4.97 B05A40
+    tri 5 7.55 4.97 6.65 6.9 4.97 5 6.9 4.97 B05A40
+    casements 5.02 4.55 -4.77 0 1 9.54 2.2 4 1 1.2 2 F4EEDC lit 0.3 shutters 2E5A48
+    casements 4 4.5 4.93 -1 0 8 2.4 3 1 0.9 1.5 F4EEDC lit 0.25 shutters 2E5A48
+    casements -4 4.5 -4.93 1 0 8 2.4 3 1 0.9 1.5 F4EEDC lit 0.25 shutters 2E5A48
+    windows -5.02 4.4 4.67 0 -1 9.34 2.2
+    quad 5.7 7.7 4.97 5.7 7.7 -4.97 0 11.5 -1.77 0 11.5 1.77 B
+    quad -5.7 7.7 -4.97 -5.7 7.7 4.97 0 11.5 1.77 0 11.5 -1.77 B
+    tri -5.7 7.7 4.97 5.7 7.7 4.97 0 11.5 1.77 B
+    tri 5.7 7.7 -4.97 -5.7 7.7 -4.97 0 11.5 -1.77 B
+    box 5.67 7.65 0 0.05 0.1 4.97 F0ECE0
+    box 3.4 9.3 -1.8 0.7 0.6 0.65 F4EEDC
+    box 4.12 9.3 -1.8 0.02 0.4 0.4 3A4048 lit
+    tri 4.15 9.9 -2.6 4.15 9.9 -1 4.15 10.5 -1.8 B
+    box 3.4 9.3 1.8 0.7 0.6 0.65 F4EEDC
+    box 4.12 9.3 1.8 0.02 0.4 0.4 3A4048 lit
+    tri 4.15 9.9 1 4.15 9.9 2.6 4.15 10.5 1.8 B
+
+shape BZV_LOGGIA_BLOCK
+    # A tropical office block with a honeycomb of sun breakers over the whole front.
+    box 0 6.9 0 5 6.9 4.97 A
+    box 5.02 9 0 0.02 4.3 4.77 31444C lit
+    box 5.35 4.6 0 0.35 0.09 4.97 F0EAD8
+    box 5.35 7.6 0 0.35 0.09 4.97 F0EAD8
+    box 5.35 10.6 0 0.35 0.09 4.97 F0EAD8
+    box 5.35 13.6 0 0.35 0.09 4.97 F0EAD8
+    repeat 8 0 0 1.4
+    box 5.45 9.1 -4.9 0.25 4.5 0.06 F0EAD8
+    repeat 7 0 0 1.4
+    box 5.3 5.6 -4.2 0.28 0.06 0.6 A
+    repeat 7 0 0 1.4
+    box 5.3 8.6 -4.2 0.28 0.06 0.6 A
+    repeat 7 0 0 1.4
+    box 5.3 11.6 -4.2 0.28 0.06 0.6 A
+    box 5.35 13.65 0 0.35 0.2 4.97 F0EAD8
+    box 0 13.65 4.97 5 0.2 0.03 F0EAD8
+    box 0 13.65 -4.97 5 0.2 0.02 F0EAD8
+    casements 4 4.6 4.93 -1 0 8 8.8 3 3 0.9 1.4 F0EAD8 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 8.8 3 3 0.9 1.4 F0EAD8 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 8.6
+    box 4.9 14.1 0 0.1 0.3 4.97 A:0.85
+    box -4.9 14.1 0 0.1 0.3 4.97 A:0.85
+    box 0 14.1 -4.87 5 0.3 0.1 A:0.85
+    box 0 14.1 4.87 5 0.3 0.1 A:0.85
+    cyl -2 13.8 2.2 0.8 0.8 1.4 8 4A6A80
+    box -1 14.5 -2.2 1.2 0.7 1 C8C0B0
+
+shape BZV_GABLE_SHOPS
+    # A two storey house with a stepped white gable and round windows above the shops.
+    box 0 4.2 0 5 4.2 4.97 A
+    casements 5.02 4.7 -4.77 0 1 9.54 2.4 3 1 1.4 2 F4EEDC lit 0.3 shutters 8A4A30
+    box 5.07 4.35 0 0.07 0.14 4.97 F4EEDC
+    box 0 4.35 4.97 5 0.14 0.03 F4EEDC
+    box 0 4.35 -4.97 5 0.14 0.02 F4EEDC
+    box 5.12 8.25 0 0.12 0.16 4.97 F4EEDC
+    box 0 8.25 4.97 5 0.16 0.03 F4EEDC
+    box 0 8.25 -4.97 5 0.16 0.02 F4EEDC
+    box 4.9 9 0 0.1 0.6 3.4 A
+    box 4.9 10.1 0 0.1 0.5 2 A
+    box 4.92 9.64 0 0.16 0.07 3.5 F4EEDC
+    box 4.92 10.64 0 0.16 0.07 2.1 F4EEDC
+    cyl 4.98 9.7 0 0.35 0.35 0.7 8 3A4048
+    casements 4 4.6 4.93 -1 0 8 2.8 3 1 0.9 1.5 F4EEDC lit 0.25 shutters 8A4A30
+    casements -4 4.6 -4.93 1 0 8 2.8 3 1 0.9 1.5 F4EEDC lit 0.25 shutters 8A4A30
+    windows -5.02 4.4 4.67 0 -1 9.34 2.6
+    quad 5.15 8.4 4.97 5.15 8.4 -4.97 0 10.8 -4.97 0 10.8 4.97 B
+    quad -5.15 8.4 -4.97 -5.15 8.4 4.97 0 10.8 4.97 0 10.8 -4.97 B
+    tri -5 8.4 -4.94 5 8.4 -4.94 0 10.7 -4.94 A
+    box 0 9.24 -4.96 0.4 0.4 0.02 4A4038 lit
+    tri -5 8.4 4.94 5 8.4 4.94 0 10.7 4.94 A
+    box 0 9.24 4.96 0.4 0.4 0.02 4A4038 lit
+
+shape JUB_TIN_SHOPS
+    # A low row of shops with a painted parapet and a lean roof of corrugated sheet on poles.
+    box 0 2.6 0 5 2.6 4.97 A
+    quad 6.6 4.25 4.97 6.6 4.25 -4.97 5 4.95 -4.97 5 4.95 4.97 B
+    repeat 4 0 0 3.21
+    box 6.5 2.12 -4.82 0.06 2.12 0.06 8A8A88
+    box 4.95 5.6 0 0.1 0.6 4.97 A
+    box 5.02 6.25 0 0.14 0.09 4.97 F0ECE0
+    box 5.08 5.6 0 0.02 0.35 3.4 F0ECE0
+    box 5.11 5.6 -1.6 0.02 0.18 1.2 B03828
+    box 5.11 5.6 1.5 0.02 0.18 1.3 1C5C98
+    casements 4 2 4.93 -1 0 8 2.2 3 1 0.9 1.2 F0ECE0 lit 0.25 shutters 2868A0
+    casements -4 2 -4.93 1 0 8 2.2 3 1 0.9 1.2 F0ECE0 lit 0.25 shutters 2868A0
+    windows -5.02 4.4 4.67 0 -1 9.34 2
+    quad 5 5.3 4.97 5 5.3 -4.97 -5 4.9 -4.97 -5 4.9 4.97 B
+    cyl -2 5 2.5 0.7 0.7 1.3 8 2878A0
+
+shape JUB_BRICK_VERANDA
+    # A new two storey house of red brick with white window bands, an open veranda above and a low green or blue tin roof.
+    box 0 3.9 0 5 3.9 4.97 A
+    box 5.65 4.3 0 0.65 0.09 4.97 D8D0C0
+    repeat 5 0 0 2.41
+    box 6.22 5.75 -4.82 0.07 1.45 0.07 F0ECE0
+    railing 6.26 4.39 -4.87 0 1 9.74 0.95 F0ECE0 24
+    box 5.65 7.4 0 0.75 0.12 4.97 F0ECE0
+    casements 5.02 4.5 -4.77 0 1 9.54 2.4 3 1 1.5 1.9 F0ECE0 lit 0.3 bar
+    box 5.07 4.38 0 0.07 0.14 4.97 F0ECE0
+    box 0 4.38 4.97 5 0.14 0.03 F0ECE0
+    box 0 4.38 -4.97 5 0.14 0.02 F0ECE0
+    casements 4 4.4 4.93 -1 0 8 2.8 3 1 1.1 1.3 F0ECE0 lit 0.25 bar
+    casements -4 4.4 -4.93 1 0 8 2.8 3 1 1.1 1.3 F0ECE0 lit 0.25 bar
+    windows -5.02 4.4 4.67 0 -1 9.34 2.6
+    quad 5.6 8 4.97 5.6 8 -4.97 0 9.7 -1.97 0 9.7 1.97 B
+    quad -5.6 8 -4.97 -5.6 8 4.97 0 9.7 1.97 0 9.7 -1.97 B
+    tri -5.6 8 4.97 5.6 8 4.97 0 9.7 1.97 B
+    tri 5.6 8 -4.97 -5.6 8 -4.97 0 9.7 -1.97 B
+    box 5.57 7.95 0 0.05 0.1 4.97 F0ECE0
+
+shape JUB_SHADE_HOUSE
+    # A one floor house with a high gabled tin roof that shades its plastered walls, a gable to the street.
+    box 0 2.4 0 5 2.4 4.97 A
+    casements 4 1.6 4.93 -1 0 8 2.4 3 1 0.9 1.3 F0ECE0 lit 0.25 shutters 2E6A58
+    casements -4 1.6 -4.93 1 0 8 2.4 3 1 0.9 1.3 F0ECE0 lit 0.25 shutters 2E6A58
+    windows -5.02 4.4 4.67 0 -1 9.34 2.2
+    box 5.07 4.55 0 0.07 0.14 4.97 B
+    box 0 4.55 4.97 5 0.14 0.03 B
+    box 0 4.55 -4.97 5 0.14 0.02 B
+    quad 6 4.9 4.97 6 4.9 -4.97 0 7.3 -4.97 0 7.3 4.97 B
+    quad -6 4.9 -4.97 -6 4.9 4.97 0 7.3 4.97 0 7.3 -4.97 B
+    tri -5 4.9 -4.94 5 4.9 -4.94 0 7.2 -4.94 A
+    box 0 5.74 -4.96 0.4 0.4 0.02 4A4038 lit
+    tri -5 4.9 4.94 5 4.9 4.94 0 7.2 4.94 A
+    box 0 5.74 4.96 0.4 0.4 0.02 4A4038 lit
+    tri 5.05 4.9 -3.2 5.05 4.9 3.2 5.05 7.3 0 A
+    quad 5.4 4.85 -3.45 5.4 7.42 0 0.5 7.42 0 0.5 4.85 -3.45 B
+    quad 5.4 4.85 3.45 5.4 7.42 0 0.5 7.42 0 0.5 4.85 3.45 B
+    box 5.08 5.74 0 0.03 0.35 0.35 4A4038 lit
+
+shape GIT_BRICK_GABLE
+    # A house of burnt brick with white framed windows and a steep roof of red tiles, a gable to the street.
+    box 0 3.5 0 5 3.5 4.97 A
+    casements 5.02 4.4 -4.77 0 1 9.54 2.2 3 1 1.2 1.6 EDE6D4 lit 0.3 head EDE6D4 bar
+    box 5.07 4.32 0 0.07 0.1 4.97 A:0.75
+    box 0 4.32 4.97 5 0.1 0.03 A:0.75
+    box 0 4.32 -4.97 5 0.1 0.02 A:0.75
+    casements 4 4.3 4.93 -1 0 8 2.3 3 1 0.9 1.3 EDE6D4 lit 0.25 head EDE6D4
+    casements -4 4.3 -4.93 1 0 8 2.3 3 1 0.9 1.3 EDE6D4 lit 0.25 head EDE6D4
+    windows -5.02 4.4 4.67 0 -1 9.34 2.1
+    quad 5.6 7 4.97 5.6 7 -4.97 0 10.2 -4.97 0 10.2 4.97 B
+    quad -5.6 7 -4.97 -5.6 7 4.97 0 10.2 4.97 0 10.2 -4.97 B
+    tri -5 7 -4.94 5 7 -4.94 0 10.1 -4.94 A
+    box 0 8.12 -4.96 0.4 0.4 0.02 4A4038 lit
+    tri -5 7 4.94 5 7 4.94 0 10.1 4.94 A
+    box 0 8.12 4.96 0.4 0.4 0.02 4A4038 lit
+    tri 5.05 7 -3 5.05 7 3 5.05 10 0 A
+    quad 5.4 6.95 -3.25 5.4 10.12 0 0.5 10.12 0 0.5 6.95 -3.25 B
+    quad 5.4 6.95 3.25 5.4 10.12 0 0.5 10.12 0 0.5 6.95 3.25 B
+    box 5.08 8.05 0 0.03 0.35 0.35 4A4038 lit
+    box -1.2 9.8 3.2 0.3 0.9 0.4 A:0.8
+
+shape GIT_BRICK_ARCHES
+    # A brick house with a row of brick arches above and a tiled hipped roof.
+    box 0 3.8 0 5 3.8 4.97 A
+    box 5.04 5.45 -3.9 0.03 0.9 0.55 3A3028 lit
+    tri 5.08 6.35 -4.45 5.08 6.35 -3.35 5.08 6.9 -3.9 3A3028
+    tube 5.12 6.35 -4.55 5.12 7.05 -3.9 0.1 3 D8A878
+    tube 5.12 7.05 -3.9 5.12 6.35 -3.25 0.1 3 D8A878
+    box 5.04 5.45 -1.95 0.03 0.9 0.55 3A3028 lit
+    tri 5.08 6.35 -2.5 5.08 6.35 -1.4 5.08 6.9 -1.95 3A3028
+    tube 5.12 6.35 -2.6 5.12 7.05 -1.95 0.1 3 D8A878
+    tube 5.12 7.05 -1.95 5.12 6.35 -1.3 0.1 3 D8A878
+    box 5.04 5.45 0 0.03 0.9 0.55 3A3028 lit
+    tri 5.08 6.35 -0.55 5.08 6.35 0.55 5.08 6.9 0 3A3028
+    tube 5.12 6.35 -0.65 5.12 7.05 0 0.1 3 D8A878
+    tube 5.12 7.05 0 5.12 6.35 0.65 0.1 3 D8A878
+    box 5.04 5.45 1.95 0.03 0.9 0.55 3A3028 lit
+    tri 5.08 6.35 1.4 5.08 6.35 2.5 5.08 6.9 1.95 3A3028
+    tube 5.12 6.35 1.3 5.12 7.05 1.95 0.1 3 D8A878
+    tube 5.12 7.05 1.95 5.12 6.35 2.6 0.1 3 D8A878
+    box 5.04 5.45 3.9 0.03 0.9 0.55 3A3028 lit
+    tri 5.08 6.35 3.35 5.08 6.35 4.45 5.08 6.9 3.9 3A3028
+    tube 5.12 6.35 3.25 5.12 7.05 3.9 0.1 3 D8A878
+    tube 5.12 7.05 3.9 5.12 6.35 4.55 0.1 3 D8A878
+    repeat 6 0 0 1.95
+    box 5.12 5.5 -4.85 0.12 1.3 0.1 A:0.85
+    box 5.15 4.3 0 0.15 0.12 4.97 D8A878
+    box 0 4.3 4.97 5 0.12 0.03 D8A878
+    box 0 4.3 -4.97 5 0.12 0.02 D8A878
+    box 5.15 7.45 0 0.15 0.14 4.97 D8A878
+    box 0 7.45 4.97 5 0.14 0.03 D8A878
+    box 0 7.45 -4.97 5 0.14 0.02 D8A878
+    casements 4 4.5 4.93 -1 0 8 2.4 3 1 0.9 1.5 D8A878 lit 0.25
+    casements -4 4.5 -4.93 1 0 8 2.4 3 1 0.9 1.5 D8A878 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 2.2
+    quad 5.7 7.7 4.97 5.7 7.7 -4.97 0 10.7 -1.97 0 10.7 1.97 B
+    quad -5.7 7.7 -4.97 -5.7 7.7 4.97 0 10.7 1.97 0 10.7 -1.97 B
+    tri -5.7 7.7 4.97 5.7 7.7 4.97 0 10.7 1.97 B
+    tri 5.7 7.7 -4.97 -5.7 7.7 -4.97 0 10.7 -1.97 B
+    box 5.67 7.65 0 0.05 0.1 4.97 F0ECE0
+
+shape GIT_PLASTER_PORCH
+    # A plastered house with a brick foot and corners, a porch roof on posts and a tiled gable roof.
+    box 0 3.3 0 5 3.3 4.97 F0E4C8
+    box 5.05 2 0 0.05 2 4.97 A
+    quad 6.3 4 4.97 6.3 4 -4.97 5 4.6 -4.97 5 4.6 4.97 B
+    repeat 4 0 0 3.21
+    box 6.2 2 -4.82 0.07 2 0.07 7A4A30
+    box 5.08 5.3 -4.77 0.08 1.3 0.22 A
+    box 5.08 5.3 4.77 0.08 1.3 0.22 A
+    casements 5.02 4.75 -4.77 0 1 9.54 1.5 4 1 1 1.2 A lit 0.3 shutters 3A6A40
+    casements 4 3 4.93 -1 0 8 2.8 3 1 0.9 1.3 A lit 0.25 shutters 3A6A40
+    casements -4 3 -4.93 1 0 8 2.8 3 1 0.9 1.3 A lit 0.25 shutters 3A6A40
+    windows -5.02 4.4 4.67 0 -1 9.34 2.6
+    tri -5 6.6 4.96 5 6.6 4.96 0 9.2 4.96 F0E4C8
+    quad 5.5 6.6 4.97 5.5 6.6 -4.97 0 9.3 -4.97 0 9.3 4.97 B
+    quad -5.5 6.6 -4.97 -5.5 6.6 4.97 0 9.3 4.97 0 9.3 -4.97 B
+    tri -5 6.6 -4.96 5 6.6 -4.96 0 9.2 -4.96 F0E4C8
+
+shape KGL_BRICK_NEW
+    # A new shop and office house of red brick: broad dark windows in white frames, a white roof slab with a sloping tile crown.
+    box 0 5.3 0 5 5.3 4.97 A
+    casements 5.02 4.5 -4.77 0 1 9.54 2.5 3 1 2.2 2 F4F4F0 lit 0.3 bar sill F4F4F0
+    casements 5.02 7.6 -4.77 0 1 9.54 2.5 3 1 2.2 2 F4F4F0 lit 0.3 bar sill F4F4F0
+    box 5.12 7.36 -4.85 0.12 3.1 0.12 A:0.82
+    box 5.12 7.36 -1.66 0.12 3.1 0.12 A:0.82
+    box 5.12 7.36 1.66 0.12 3.1 0.12 A:0.82
+    box 5.12 7.36 4.85 0.12 3.1 0.12 A:0.82
+    box 5.4 10.5 0 0.55 0.14 4.97 F4F4F0
+    casements 4 4.6 4.93 -1 0 8 5.8 3 2 1 1.5 F4F4F0 lit 0.25 bar
+    casements -4 4.6 -4.93 1 0 8 5.8 3 2 1 1.5 F4F4F0 lit 0.25 bar
+    windows -5.02 4.4 4.67 0 -1 9.34 5.6
+    quad 5.5 10.8 4.97 5.5 10.8 -4.97 0 12.7 -2.97 0 12.7 2.97 B
+    quad -5.5 10.8 -4.97 -5.5 10.8 4.97 0 12.7 2.97 0 12.7 -2.97 B
+    tri -5.5 10.8 4.97 5.5 10.8 4.97 0 12.7 2.97 B
+    tri 5.5 10.8 -4.97 -5.5 10.8 -4.97 0 12.7 -2.97 B
+    box 5.47 10.75 0 0.05 0.1 4.97 F0ECE0
+
+shape KGL_GLASS_CORNER
+    # A new block with a glass front held between a brick pier and white floor slabs, a shade roof on top.
+    box 0 7 0 5 7 4.97 A
+    box 5.04 5.85 0.9 0.04 1.3 3.8 3A7A8E glass
+    box 5.3 4.4 0.9 0.3 0.12 4 F4F4F0
+    repeat 5 0 0 1.55
+    box 5.1 5.9 -2.2 0.03 1.35 0.04 F4F4F0
+    box 5.04 8.95 0.9 0.04 1.3 3.8 3A7A8E glass
+    box 5.3 7.5 0.9 0.3 0.12 4 F4F4F0
+    repeat 5 0 0 1.55
+    box 5.1 9 -2.2 0.03 1.35 0.04 F4F4F0
+    box 5.04 12.05 0.9 0.04 1.3 3.8 3A7A8E glass
+    box 5.3 10.6 0.9 0.3 0.12 4 F4F4F0
+    repeat 5 0 0 1.55
+    box 5.1 12.1 -2.2 0.03 1.35 0.04 F4F4F0
+    box 5.35 9.42 -3.95 0.35 5.2 1 B
+    repeat 5 0 1.9 0
+    box 5.72 5.4 -3.95 0.02 0.6 0.5 F4F4F0
+    box 5.6 14.9 0 1 0.12 4.97 F4F4F0
+    repeat 4 0 0 3
+    box 4.7 14.4 -4.5 0.07 0.45 0.07 8A8A88
+    casements 4 4.6 4.93 -1 0 8 8.8 2 3 1.3 1.5 F4F4F0 lit 0.25
+    casements -4 4.6 -4.93 1 0 8 8.8 2 3 1.3 1.5 F4F4F0 lit 0.25
+    windows -5.02 4.4 4.67 0 -1 9.34 8.6
+
+shape KGL_HILL_HOUSE
+    # A clean white house of the hills with a brick veranda, a garden creeper and a red tiled roof.
+    box 0 3.5 0 5 3.5 4.97 A
+    box 5.55 4.3 0 0.55 0.09 4.97 F4F4F0
+    repeat 4 0 0 3.21
+    box 6.02 5.6 -4.82 0.07 1.3 0.07 A8503A
+    railing 6.06 4.39 -4.87 0 1 9.74 0.95 A8503A 20
+    quad 6.35 6.75 4.97 6.35 6.75 -4.97 5 7.4 -4.97 5 7.4 4.97 B
+    tri 5 7.4 -4.97 6.35 6.75 -4.97 5 6.75 -4.97 A8503A
+    tri 5 7.4 4.97 6.35 6.75 4.97 5 6.75 4.97 A8503A
+    casements 5.02 4.5 -4.77 0 1 9.54 2.1 3 1 1.5 1.7 8A5A40 lit 0.3 bar
+    casements 4 4.4 4.93 -1 0 8 2.2 3 1 1 1.3 8A5A40 lit 0.25 bar
+    casements -4 4.4 -4.93 1 0 8 2.2 3 1 1 1.3 8A5A40 lit 0.25 bar
+    windows -5.02 4.4 4.67 0 -1 9.34 2
+    quad 5.7 7 4.97 5.7 7 -4.97 0 9.8 -4.97 0 9.8 4.97 B
+    quad -5.7 7 -4.97 -5.7 7 4.97 0 9.8 4.97 0 9.8 -4.97 B
+    tri -5 7 -4.94 5 7 -4.94 0 9.7 -4.94 A
+    box 0 7.98 -4.96 0.4 0.4 0.02 4A4038 lit
+    tri -5 7 4.94 5 7 4.94 0 9.7 4.94 A
+    box 0 7.98 4.96 0.4 0.4 0.02 4A4038 lit
+    blob 5.9 5 4.3 0.35 0.6 0.5 C83878 lumpy 0.5
+    blob 5.6 6.6 4.4 0.3 0.5 0.5 D84888 lumpy 0.5
