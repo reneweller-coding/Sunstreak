@@ -1,0 +1,106 @@
+# National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-f.txt).
+
+place PLITVICE | PLITVICE LAKES | CROATIA | MORNING
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place DURMITOR | DURMITOR | MONTENEGRO | ALPINE
+    local Дурмитор
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place TRIGLAV | TRIGLAV | SLOVENIA | ALPINE
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place SUTJESKA | SUTJESKA | BOSNIA | MIST
+    local Сутјеска
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place RILA | RILA LAKES | BULGARIA | ALPINE
+    local Рила
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place RETEZAT | RETEZAT | ROMANIA | ALPINE
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place VIKOS | VIKOS GORGE | GREECE | GOLDEN
+    local Βίκος
+    land B8805A AC7450 C49068
+    hills 14 4 4
+    drive 2 0.2 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 7A8450
+    p ROCK 0.08 3 80
+
+place SLOVAK_PARADISE | SLOVAK PARADISE | SLOVAKIA | MORNING
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place TARA | MOUNT TARA | SERBIA | MIST
+    local Тара
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place THETH | THETH | ALBANIA | ALPINE
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60

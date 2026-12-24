@@ -1,0 +1,96 @@
+# National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-k.txt).
+
+place KHAO_YAI | KHAO YAI | THAILAND | MIST | NAKHON RATCHASIMA
+    local เขาใหญ่
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place PHONG_NHA | PHONG NHA | VIETNAM | MIST | QUANG BINH
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place NAM_HA | NAM HA | LAOS | MIST
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place CARDAMOMS | CARDAMOM MOUNTAINS | CAMBODIA | TROPICAL
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place TAMAN_NEGARA | TAMAN NEGARA | MALAYSIA | TROPICAL | PAHANG
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place KINABALU | MOUNT KINABALU | MALAYSIA | MORNING | SABAH
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place GUNUNG_LEUSER | GUNUNG LEUSER | INDONESIA | MIST | NORTH SUMATRA
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place ULU_TEMBURONG | ULU TEMBURONG | BRUNEI | MIST
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place MACRITCHIE | MACRITCHIE | SINGAPORE | TROPICAL
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place NINO_KONIS | NINO KONIS SANTANA | EAST TIMOR | MORNING
+    land 7A9A58 6E8E50 8A9A68
+    hills 14 4 4
+    drive 2 0.2 0.95 7
+    bends 0.45 0.4 0.35
+    posts 0
+    p SHRUB 0.2 2 80 0.5 1
+    c 5E7E48
+    p ROCK 0.08 3 60

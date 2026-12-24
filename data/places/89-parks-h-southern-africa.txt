@@ -1,0 +1,93 @@
+# National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-h.txt).
+
+place CHOBE | CHOBE | BOTSWANA | GOLDEN | NORTH-WEST
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place HWANGE | HWANGE | ZIMBABWE | HAZE | MATABELELAND NORTH
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place SOUTH_LUANGWA | SOUTH LUANGWA | ZAMBIA | GOLDEN | EASTERN PROVINCE
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place GORONGOSA | GORONGOSA | MOZAMBIQUE | HAZE | SOFALA
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place LIWONDE | LIWONDE | MALAWI | MORNING
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place KGALAGADI | KGALAGADI | SOUTH AFRICA | DESERT | NORTHERN CAPE
+    land C8A070 BC9464 D0AC80
+    hills 14 4 4
+    drive 2 0.12 0.97 6
+    bends 0.35 0.3 0.3
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 80
+
+place HLUHLUWE | HLUHLUWE | SOUTH AFRICA | MORNING | KWAZULU-NATAL
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place BLYDE_RIVER_CANYON | BLYDE RIVER CANYON | SOUTH AFRICA | GOLDEN | MPUMALANGA
+    land B8805A AC7450 C49068
+    hills 14 4 4
+    drive 2 0.2 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 7A8450
+    p ROCK 0.08 3 80
+
+place KISSAMA | KISSAMA | ANGOLA | HAZE | LUANDA
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place HLANE | HLANE | ESWATINI | GOLDEN
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50

@@ -1,0 +1,95 @@
+# National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-g.txt).
+
+place AMBOSELI | AMBOSELI | KENYA | MORNING | KAJIADO
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place TSAVO | TSAVO | KENYA | GOLDEN | TAITA TAVETA
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place SAMBURU | SAMBURU | KENYA | DESERT | SAMBURU
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place TARANGIRE | TARANGIRE | TANZANIA | GOLDEN | MANYARA
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place QUEEN_ELIZABETH | QUEEN ELIZABETH | UGANDA | HAZE
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place BWINDI | BWINDI | UGANDA | MIST
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place AKAGERA | AKAGERA | RWANDA | MORNING
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place RUVUBU | RUVUBU | BURUNDI | GOLDEN
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place SIMIEN | SIMIEN MOUNTAINS | ETHIOPIA | ALPINE | AMHARA
+    local ስሜን
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place BALE_MOUNTAINS | BALE MOUNTAINS | ETHIOPIA | MIST | OROMIA
+    local ባሌ
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60

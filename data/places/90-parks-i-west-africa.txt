@@ -1,0 +1,94 @@
+# National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-i.txt).
+
+place PENDJARI | PENDJARI | BENIN | HAZE
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place NIOKOLO_KOBA | NIOKOLO KOBA | SENEGAL | GOLDEN
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place TAI | TAI | IVORY COAST | MIST | BAS-SASSANDRA
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place MOLE | MOLE | GHANA | GOLDEN
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place YANKARI | YANKARI | NIGERIA | HAZE | BAUCHI
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place ZAKOUMA | ZAKOUMA | CHAD | GOLDEN | SALAMAT
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place ODZALA | ODZALA | CONGO | MIST | CUVETTE-OUEST
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place WAZA | WAZA | CAMEROON | DESERT | FAR NORTH
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place OUTAMBA | OUTAMBA | SIERRA LEONE | MIST
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place ICHKEUL | LAKE ICHKEUL | TUNISIA | MORNING
+    local إشكل
+    land 7A9A50 6E8E48 8A9A58
+    hills 3 0 0 0.3
+    drive 2 0.2 0.95 4
+    bends 0.3 0.3 0.1
+    posts 0
+    p REEDS 0.25 2 60
+    p BROADLEAF 0.06 10 150
+    c 5E8A44

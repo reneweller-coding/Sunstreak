@@ -1,0 +1,101 @@
+# National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-d.txt).
+
+place CAIRNGORMS | CAIRNGORMS | SCOTLAND | OVERCAST
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place KILLARNEY | KILLARNEY | IRELAND | RAIN
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place TEIDE | TEIDE | SPAIN | DESERT | CANARY ISLANDS
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place DONANA | DONANA | SPAIN | GOLDEN | ANDALUSIA
+    land 7A9A50 6E8E48 8A9A58
+    hills 3 0 0 0.3
+    drive 2 0.2 0.95 4
+    bends 0.3 0.3 0.1
+    posts 0
+    p REEDS 0.25 2 60
+    p BROADLEAF 0.06 10 150
+    c 5E8A44
+
+place MADRIU | MADRIU VALLEY | ANDORRA | ALPINE
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place PENEDA_GERES | PENEDA GERES | PORTUGAL | MORNING
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place ECRINS | ECRINS | FRANCE | ALPINE | PROVENCE
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place BERCHTESGADEN | BERCHTESGADEN | GERMANY | ALPINE | BAVARIA
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place SWISS_PARK | IL FUORN | SWITZERLAND | MORNING
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60
+
+place ETNA | MOUNT ETNA | ITALY | GOLDEN | SICILY
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60

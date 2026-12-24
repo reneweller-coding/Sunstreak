@@ -1,0 +1,101 @@
+# National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-a.txt).
+
+place ZION | ZION | USA | GOLDEN | UTAH
+    land B8805A AC7450 C49068
+    hills 14 4 4
+    drive 2 0.2 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 7A8450
+    p ROCK 0.08 3 80
+
+place BRYCE_CANYON | BRYCE CANYON | USA | MORNING | UTAH
+    land B8805A AC7450 C49068
+    hills 14 4 4
+    drive 2 0.2 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 7A8450
+    p ROCK 0.08 3 80
+
+place MONUMENT_VALLEY | MONUMENT VALLEY | USA | DUSK | ARIZONA
+    land C8A070 BC9464 D0AC80
+    hills 14 4 4
+    drive 2 0.12 0.97 6
+    bends 0.35 0.3 0.3
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 80
+
+place CANYONLANDS | CANYONLANDS | USA | GOLDEN | UTAH
+    land B8805A AC7450 C49068
+    hills 14 4 4
+    drive 2 0.2 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 7A8450
+    p ROCK 0.08 3 80
+
+place SEQUOIA | SEQUOIA | USA | MORNING | CALIFORNIA
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place OLYMPIC | OLYMPIC | USA | RAIN | WASHINGTON
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place BIG_BEND | BIG BEND | USA | DESERT | TEXAS
+    land C8A070 BC9464 D0AC80
+    hills 14 4 4
+    drive 2 0.12 0.97 6
+    bends 0.35 0.3 0.3
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 80
+
+place EVERGLADES | EVERGLADES | USA | TROPICAL | FLORIDA
+    land 7A9A50 6E8E48 8A9A58
+    hills 3 0 0 0.3
+    drive 2 0.2 0.95 4
+    bends 0.3 0.3 0.1
+    posts 0
+    p REEDS 0.25 2 60
+    p BROADLEAF 0.06 10 150
+    c 5E8A44
+
+place ACADIA | ACADIA | USA | MORNING | MAINE
+    land 7A9A58 6E8E50 8A9A68
+    hills 14 4 4
+    drive 2 0.2 0.95 7
+    bends 0.45 0.4 0.35
+    posts 0
+    p SHRUB 0.2 2 80 0.5 1
+    c 5E7E48
+    p ROCK 0.08 3 60
+
+place HAWAII_VOLCANOES | HAWAII VOLCANOES | USA | OVERCAST | HAWAII
+    land 7A9660 6E8A58 8A8A78
+    hills 40 20 20
+    ranges 7A8088 E0E4EA 14
+    drive 2 0.25 0.95 7
+    bends 0.6 0.55 0.6
+    posts 0
+    p SPRUCE 0.15 6 150
+    p ROCK 0.08 3 60

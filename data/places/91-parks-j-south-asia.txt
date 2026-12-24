@@ -1,0 +1,103 @@
+# National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-j.txt).
+
+place CHITWAN | CHITWAN | NEPAL | MIST
+    local चितवन
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place RANTHAMBORE | RANTHAMBORE | INDIA | GOLDEN | RAJASTHAN
+    local रणथम्भौर
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place KAZIRANGA | KAZIRANGA | INDIA | MIST | ASSAM
+    local কাজিৰঙা
+    land 7A9A50 6E8E48 8A9A58
+    hills 3 0 0 0.3
+    drive 2 0.2 0.95 4
+    bends 0.3 0.3 0.1
+    posts 0
+    p REEDS 0.25 2 60
+    p BROADLEAF 0.06 10 150
+    c 5E8A44
+
+place CORBETT | CORBETT | INDIA | MORNING | UTTARAKHAND
+    local कॉर्बेट
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
+
+place YALA | YALA | SRI LANKA | GOLDEN
+    local යාල
+    land B8A868 AC9C60 C0A870
+    hills 8 2 2
+    drive 2 0.15 0.95 4
+    bends 0.3 0.3 0.2
+    posts 0
+    p ACACIA 0.06 12 200
+    p GRASS_TUFT 0.3 1 50
+
+place MANAS | ROYAL MANAS | BHUTAN | MIST
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place HINGOL | HINGOL | PAKISTAN | DESERT | BALOCHISTAN
+    local ہنگول
+    land C8A070 BC9464 D0AC80
+    hills 14 4 4
+    drive 2 0.12 0.97 6
+    bends 0.35 0.3 0.3
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 80
+
+place ANDASIBE | ANDASIBE | MADAGASCAR | MIST | ALAOTRA-MANGORO
+    land 3E7A32 38702C 3E6A3A
+    hills 22 8 8
+    drive 2 0.2 0.92 6
+    bends 0.5 0.45 0.4
+    posts 0
+    p JUNGLE_TREE 0.4 5 150
+    p FERN 0.2 1 20
+
+place ISALO | ISALO | MADAGASCAR | GOLDEN | IHOROMBE
+    land B8805A AC7450 C49068
+    hills 14 4 4
+    drive 2 0.2 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p SHRUB 0.2 2 80 0.4 0.8
+    c 7A8450
+    p ROCK 0.08 3 80
+
+place BLACK_RIVER_GORGES | BLACK RIVER GORGES | MAURITIUS | TROPICAL
+    land 6A9A50 608E48 7A9060
+    hills 26 8 8
+    drive 2 0.3 0.97 7
+    bends 0.5 0.45 0.4
+    posts 0
+    p BROADLEAF 0.3 5 150
+    c 4E8440
+    p FERN 0.15 1 20
