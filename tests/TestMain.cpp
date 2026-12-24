@@ -651,7 +651,7 @@ int main()
             }
             std::printf( "      %d of the festivals dress the towns\n", static_cast<int>( dressed ) );
             check( known && dressed >= 25, "every decoration a festival names exists" );
-            check( light && FestiveMaxTriangles <= 3500, "the decorations stay within their triangles" );
+            check( light && FestiveMaxTriangles <= 4500, "the decorations stay within their triangles" );
             auto on = []( const char *place, const char *day, const char *name )
             {
                 const int f = festivalAt( static_cast<BiomeE>( biomeId( place ) ), dateFromText( day ) );

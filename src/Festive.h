@@ -20,11 +20,11 @@ namespace sunstreak
 
 /** @brief The most triangles each kind of decoration may add to one chunk; all together at most FestiveMaxTriangles. */
 constexpr size_t FestiveLampTriangles = 750;
-constexpr size_t FestiveTreeTriangles = 850;    ///< little lights in the trees
-constexpr size_t FestiveStreetTriangles = 750;  ///< curtains of lights over the street
+constexpr size_t FestiveTreeTriangles = 1400;   ///< little lights in the trees
+constexpr size_t FestiveStreetTriangles = 1100; ///< curtains of lights over the street
 constexpr size_t FestiveFrontTriangles = 800;   ///< on the houses
 constexpr size_t FestiveCentreTriangles = 800;  ///< the large piece
-constexpr size_t FestiveMaxTriangles = 3500;    ///< all of a chunk's decorations
+constexpr size_t FestiveMaxTriangles = 4500;    ///< all of a chunk's decorations
 
 constexpr float FestiveClearHeight = 5.5f;   ///< nothing hangs lower than this over the road (m)
 

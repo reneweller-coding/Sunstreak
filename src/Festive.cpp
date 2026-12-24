@@ -21,6 +21,7 @@ namespace
 {
 
 constexpr Color Wire = { 46, 46, 50, 255 };   ///< cables and arms
+constexpr size_t TreeLights = 38;               ///< at most so many lights in a tree
 
 /**
  * @brief A decoration's colour: the line's, else a warm light.
@@ -34,7 +35,7 @@ Color shade( const std::vector<Color> &paint, size_t k )
 }
 
 /**
- * @brief A little light: four glowing faces.
+ * @brief A little light: a glowing drop, pointed above and below.
  * @param[in,out] m  the mesh
  * @param[in]     p  its middle
  * @param[in]     r  its size
@@ -42,13 +43,14 @@ Color shade( const std::vector<Color> &paint, size_t k )
  */
 void bulb( MeshBuilder &m, Vector3 p, float r, Color c )
 {
-    const Vector3 a = { p.x, p.y + r, p.z }, b = { p.x + r, p.y - r * 0.5f, p.z },
-                  d = { p.x - r * 0.5f, p.y - r * 0.5f, p.z + r * 0.87f }, e = { p.x - r * 0.5f, p.y - r * 0.5f, p.z - r * 0.87f };
+    const Vector3 top = { p.x, p.y + r, p.z }, foot = { p.x, p.y - r, p.z },
+                  round[3] = { { p.x + r * 0.8f, p.y, p.z }, { p.x - r * 0.4f, p.y, p.z + r * 0.7f }, { p.x - r * 0.4f, p.y, p.z - r * 0.7f } };
     const Mat glow{ 1.0f, 0.0f };
-    m.tri( a, b, d, c, glow );
-    m.tri( a, d, e, c, glow );
-    m.tri( a, e, b, c, glow );
-    m.tri( b, e, d, c, glow );
+    for ( int k = 0; k < 3; ++k )
+    {
+        m.tri( top, round[k], round[( k + 1 ) % 3], c, glow );
+        m.tri( foot, round[( k + 1 ) % 3], round[k], c, glow );
+    }
 }
 
 /** @brief A shape of a dressing: its mesh and the colours it is painted with. */
@@ -134,28 +136,28 @@ void FestiveBake::lamp( const Festival &fest, MeshBuilder &near, const MeshBuild
 
 void FestiveBake::tree( const Festival &fest, MeshBuilder &near, size_t first, Vector3 foot )
 {
-    if ( fest.m_treelights.empty() || !room( m_tree, 26 * 4, FestiveTreeTriangles ) ) return;
+    if ( fest.m_treelights.empty() || !room( m_tree, TreeLights * 6, FestiveTreeTriangles ) ) return;
     const size_t end = near.vertexCount();
     // The lights sit on the crown's own triangles: they cannot hang in the air.
     std::vector<size_t> crown;
     for ( size_t v = first; v + 2 < end; v += 3 )
         if ( near.positions()[v * 3 + 1] - foot.y > 2.2f ) crown.push_back( v );
     if ( crown.empty() ) return;
-    const size_t       lights = std::min<size_t>( 26, crown.size() );
+    const size_t       lights = std::min<size_t>( TreeLights, crown.size() );
     std::vector<Vector3> at( lights );
     for ( size_t i = 0; i < lights; ++i )
     {
         const float *a = &near.positions()[crown[i * crown.size() / lights] * 3];
         at[i] = Vector3{ ( a[0] + a[3] + a[6] ) / 3.0f, ( a[1] + a[4] + a[7] ) / 3.0f, ( a[2] + a[5] + a[8] ) / 3.0f };
     }
-    for ( size_t i = 0; i < lights; ++i ) bulb( near, at[i], 0.125f, shade( fest.m_treelights, i ) );
-    m_tree += lights * 4;
+    for ( size_t i = 0; i < lights; ++i ) bulb( near, at[i], 0.17f, shade( fest.m_treelights, i ) );
+    m_tree += lights * 6;
 }
 
 bool FestiveBake::garland( const Festival &fest, MeshBuilder &near, const std::function<Vector3( float, float )> &at,
                            float half )
 {
-    constexpr size_t Cost = 185;
+    constexpr size_t Cost = 270;
     if ( fest.m_garlands.empty() || !room( m_street, Cost, FestiveStreetTriangles ) ) return false;
     const size_t before = near.triangleCount();
     for ( float x : { -half, half } ) near.cylinder( at( x, 0.0f ), 0.07f, 0.05f, 7.5f, 3, Wire );
@@ -172,7 +174,7 @@ bool FestiveBake::garland( const Festival &fest, MeshBuilder &near, const std::f
         if ( k == n || k == n / 2 ) continue;
         const float drop = k % 2 ? 0.72f : 0.42f;
         for ( float d = 0.12f; d <= drop + 0.01f; d += 0.3f )
-            bulb( near, at( u * half, height( u ) - d ), 0.13f, shade( fest.m_garlands, static_cast<size_t>( k ) ) );
+            bulb( near, at( u * half, height( u ) - d ), 0.12f, shade( fest.m_garlands, static_cast<size_t>( k ) ) );
     }
     // A star in the middle.
     const Color gold = shade( fest.m_garlands, 0 );
