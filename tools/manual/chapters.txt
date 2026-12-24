@@ -179,7 +179,7 @@ Where two places lie on different landmasses that no land joins (Africa and Asia
 
 [table legends]
 
-[shot hairpins] Tornante 25 on the way up the Stelvio.
+[shot hairpins] Tornante 43 on the way up the Stelvio.
 
 [shot aerial] The hairpins of the Grossglockner from above.
 
@@ -217,6 +217,8 @@ Bridges are built the way the region builds them: concrete beams, tall viaducts 
 
 The traffic drives the country's way, and as much of it as the country has: swarms of scooters in Vietnam, Indonesia and India; cars weaving across the lines and honking in India, Egypt or Nigeria; tractors on the country roads of Europe; road trains in the outback. Where two-wheelers are most common, riders also keep to the kerb; passing them scores no overtake. The vehicles are the region's own. Their number plates are the country's, at their true size, and in many countries most of them begin with the code of the town you drive through (HB in Bremen, W in Vienna, KR in Krakow), some with a neighbour's, a few come from abroad. There are yellow cabs and big rigs in North America, black cabs and double-deckers in Britain, painted chicken buses in Latin America, auto rickshaws and decorated trucks in South Asia, jeepneys and tuk-tuks in Southeast Asia, kei trucks in Japan, matatus in Africa. Many countries have vehicles of their own among them, taxis, shared minibuses, buses, three-wheelers and lorries, and the everyday cars and their paints differ from region to region and from country to country, on the road and parked beside it. Two-wheelers carry a second rider, crates, a basket or flowers, and touring motorcycles come in small groups. Where they drive on the left, the slow traffic keeps left and you start in the left lane. Out in the country the animals of the place cross the road: cattle, sheep, kangaroos, moose, camels, elephants, llamas, reindeer and more. An animal that is hit is shoved aside and runs off.
 
+[shot saigon] Scooters in Saigon.
+
 Every few kilometres an ambulance or a fire engine of the country comes along on a run, lights flashing and siren going. The traffic ahead of it pulls over; keep out of its way when it overtakes and you earn +1000. Sirens and horns are Doppler-shifted: higher as they come nearer, lower as they go.
 
 ## The police
@@ -231,13 +233,13 @@ Now and then someone waits by the road, thumb out. Slow down beside them and the
 - a paramedic with an organ for the hospital at the next checkpoint: hurry;
 - a police officer whose car was just stolen: catch the thief by staying close beside or behind it for a moment before it reaches the next checkpoint.
 
-[shot hitchhiker] A hitchhiker ahead.
+[shot hitchhiker] A hitchhiker ahead in Tuscany.
 
 ## Local heroes
 
 Now and then a local driver pulls up beside you before a checkpoint, in a car of your class, and challenges you to the next one in their language. Beat them there for +5000 and five seconds (and a grumble); let them win and they taunt you.
 
-[shot hero] Ewan of the Isle of Skye wants a race.
+[shot hero] Isla of the Isle of Skye wants a race.
 
 ## Fast trains
 
@@ -255,7 +257,9 @@ Now and then the sky has something to show: an airliner coming in to land low ac
 
 Towns are built as each country builds. Closed rows of town houses stand along the pavements: Haussmann fronts with iron balconies in Paris, painted wooden houses with bay windows in San Francisco, brick terraces in London, shophouses in Bangkok and Singapore, narrow tiled houses in Tokyo, chawls in Mumbai. The high-rises behind them differ as well: stepped stone towers in New York, cross-shaped blocks in Hong Kong, sails on the Gulf, tiered spires in Moscow. The street has the lamps, the cables, the trees and the letter boxes of the country, and the shops carry a word of its language in its own script, with awnings, doors and goods in front of the window. Between the shops there are front doors, shutters, curtains and pots of flowers, and behind lit windows you look into rooms. Side streets lead away between the houses, the end walls carry windows, murals, painted tiles or ivy, and before a landmark a square stays open, so that you see it coming.
 
-Eighty-six towns have houses and landmarks of their own, from New York and Paris to Sanaa, Jaipur, Quito and Lhasa. A town by the water has a waterfront: canals with houses on both banks and humped bridges in Amsterdam and Copenhagen, mooring poles and gondolas in Venice, sea walls, embankments, harbours with the boats of the region, promenades with palms and beaches. Out in the country most places have villages along the road, with the houses and the churches, mosques or temples of their region.
+Each of the 155 towns has houses and at least one landmark of its own, from New York and Paris to Sanaa, Jaipur, Quito and Lhasa. A town by the water has a waterfront: canals with houses on both banks and humped bridges in Amsterdam and Copenhagen, mooring poles and gondolas in Venice, sea walls, embankments, harbours with the boats of the region, promenades with palms and beaches. Out in the country most places have villages along the road, with the houses and the churches, mosques or temples of their region.
+
+[shot amsterdam] Along a canal in Amsterdam.
 
 Some places can be heard in passing: church and temple bells, gongs, a distant call to prayer, street musicians, markets, trains, ferries, animals, wind and surf, different from country to country and by the time of day. They follow the effects volume.
 

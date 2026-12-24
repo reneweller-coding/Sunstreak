@@ -1,6 +1,10 @@
 # Sunstreak release notes
 
-## Unreleased
+## 1.3.0
+
+The world tour looks different in every country now: the towns, the houses and shops, the cars, lorries and scooters, their
+number plates and the people belong to the place you drive through. Forty towns are new, everything that drives, walks or
+grazes has round shapes, and accidents look like accidents.
 
 - **Round instead of angular:** your car, the traffic, the police and the vehicles at the roadside have smooth bodies
   now, with wheel arches, glass, lamps and mirrors and with real wheels; every lorry, bus and van has windows and lamps,
@@ -86,7 +90,8 @@
   stalls and decorated trees, from the Christmas markets and the Lunar New Year to Diwali and the Feria.
 - **Smoother driving:** the program draws only what the camera sees, draws like things together and brings new stretches
   of road to the graphics card in small portions, so that a town with up to five times the triangles takes about as long
-  to draw as in 1.2.1: 2.1 to 2.4 ms a frame on a desktop PC in Paris, Mumbai, New York and Bangkok.
+  to draw as in 1.2.1: 2.1 to 2.4 ms a frame on a desktop PC in Paris, Mumbai, New York and Bangkok, and 2.2 to 3.1 ms on
+  a Steam Deck (75 % resolution, no shadows).
 - **Sounds of the places:** 49 sounds are heard in passing, different from country to country and by the time of day:
   church, temple and cow bells, gongs, a distant call to prayer, street musicians, markets, trains and ferries, animals,
   wind and surf. All of them are synthesised and follow the effects volume.

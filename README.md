@@ -24,12 +24,12 @@ compose their music as you listen. No textures, no samples, no recordings: the g
 
 ## Download
 
-**[Sunstreak-1.2.1-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.2.1/Sunstreak-1.2.1-windows-x64.zip)**
+**[Sunstreak-1.3.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.3.0/Sunstreak-1.3.0-windows-x64.zip)**
 for Windows 10 and 11: unpack it anywhere and start `Sunstreak.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.2.1/Sunstreak-1.2.1-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.3.0/Sunstreak-1.3.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included: on the Steam Deck copy it over and add
 `Sunstreak` to Steam as a non-Steam game. The
-**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.2.1/Sunstreak-Manual.pdf)** (also in
+**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.3.0/Sunstreak-Manual.pdf)** (also in
 both archives) shows every screen and mode with pictures the game took itself. The same packages are on
 **[itch.io](https://reneweller-coding.itch.io/sunstreak)**, where the itch app installs and updates them.
 
@@ -48,14 +48,20 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 | | |
 |:---:|:---:|
-| ![The hairpins of the Grossglockner from above](docs/screenshots/grossglockner-hairpins.jpg) | ![Tornante 25 on the way up the Stelvio](docs/screenshots/stelvio-tornante.jpg) |
-| The hairpins of the Grossglockner from above | Tornante 25 on the way up the Stelvio |
+| ![Along a canal in Amsterdam](docs/screenshots/amsterdam-canal.jpg) | ![New York by day](docs/screenshots/new-york.jpg) |
+| Along a canal in Amsterdam | New York by day |
+| ![Scooters in Saigon](docs/screenshots/saigon-scooters.jpg) | ![A painted lorry in Lahore](docs/screenshots/lahore-lorry.jpg) |
+| Scooters in Saigon | A painted lorry in Lahore |
+| ![The promenade of Rio](docs/screenshots/rio-promenade.jpg) | ![Taipei in the rain](docs/screenshots/taipei-rain.jpg) |
+| The promenade of Rio | Taipei in the rain |
+| ![The hairpins of the Grossglockner from above](docs/screenshots/grossglockner-hairpins.jpg) | ![Tornante 43 on the way up the Stelvio](docs/screenshots/stelvio-tornante.jpg) |
+| The hairpins of the Grossglockner from above | Tornante 43 on the way up the Stelvio |
 | ![In the glass tunnel under the North Atlantic](docs/screenshots/glass-tunnel.jpg) | ![The cockpit in Tokyo at night](docs/screenshots/cockpit-tokyo.jpg) |
 | Under the North Atlantic in a glass tunnel | The cockpit in Tokyo at night |
 | ![A local hero challenges you on the Isle of Skye](docs/screenshots/local-hero-duel.jpg) | ![Christmas lights on the Romantic Road](docs/screenshots/christmas-lights.jpg) |
-| A local hero's duel in the rain of Skye | Christmas lights on the Romantic Road |
-| ![An airliner landing across the road on Saint Lucia](docs/screenshots/pitons-landing.jpg) | ![The passport: the map of the tour](docs/screenshots/passport-map.jpg) |
-| An airliner lands across the road on Saint Lucia | The passport: every place driven, on the map |
+| A local hero's duel on the Isle of Skye | Christmas lights on the Romantic Road |
+| ![An airliner landing across the road on Antigua](docs/screenshots/pitons-landing.jpg) | ![The passport: the map of the tour](docs/screenshots/passport-map.jpg) |
+| An airliner lands across the road on Antigua | The passport: every place driven, on the map |
 
 ## Highlights
 
@@ -94,7 +100,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   close-standing trees, rock above the tree line and snow above the snow line, the shadows of drifting clouds,
   chimney smoke, flocks of birds, surf along the shore.
 - **Steam Deck ready:** Gaming Mode, gamepad glyphs and rumble, performance profiles; about 2 ms a frame on a
-  desktop PC.
+  desktop PC and about 3 ms on the Deck.
 
 Beside the endless run there is a championship against eleven rivals, a Track Lab that turns any setting into a
 shareable track code, a ghost of your best drive on every code and a top ten.
