@@ -592,7 +592,7 @@ shape ESPRESSO_HUT
     blob 0.06 3.4 0 0.01 0.15 0.15 6A3A1E
 
 shape LOGGING_TRUCK
-    drives 5 country truck pace 0.8
+    drives 3 lorry country pace 0.8
     home USA:OREGON, USA:WASHINGTON, USA:IDAHO, USA:MONTANA, CANADA:BRITISH COLUMBIA | 0.004 6 40 | country
     home FINLAND, SWEDEN, NORWAY
     # A logging truck parked at the pull-out, its trailer stacked with long fir logs chained down.

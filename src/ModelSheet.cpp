@@ -414,6 +414,37 @@ ModelSheet buildModelSheet( const std::string &name )
                                    1.15f } );
         return layout( items, 5, 3.0f, 3.2f );
     }
+    if ( name.rfind( "lorries", 0 ) == 0 )
+    {   // lorries1, lorries2: the lorries of data/landmarks/94-lorries.txt, fifteen a sheet; lorries3: the older shapes
+        // that are lorries too, then the town buses and taxis of that file.
+        const auto                         &all = signatureShapes();
+        std::vector<const SignatureShape *> shown, rest;
+        for ( const SignatureShape &sig : all )
+        {
+            const std::string &n = dataShapes()[static_cast<size_t>( sig.m_shape )].m_name;
+            if ( n.rfind( "LORRY_", 0 ) == 0 )
+                shown.push_back( &sig );
+            else if ( sig.m_lorry || n.rfind( "TOWNBUS_", 0 ) == 0 || n.rfind( "ROOFTAXI_", 0 ) == 0 )
+                rest.push_back( &sig );
+        }
+        const int  page = std::atoi( name.c_str() + 7 );
+        const bool last = page >= 3;
+        if ( last ) shown = rest;
+        const size_t first = last ? 0 : static_cast<size_t>( std::max( 0, page - 1 ) ) * 15;
+        for ( size_t k = first; k < shown.size() && k < first + ( last ? 20 : 15 ); ++k )
+        {
+            const SignatureShape &sig = *shown[k];
+            items.push_back( { [&sig]( MeshBuilder &mb )
+                               {
+                                   const DrivenShape d = buildDriven(
+                                       dataShapes()[static_cast<size_t>( sig.m_shape )], sig, 0, false, false );
+                                   mb.append( d.m_mesh, Vector3{ 0, 0, 0 }, 0.0f,
+                                              std::min( 1.0f, 10.5f / d.m_length ) );
+                               },
+                               k % 2 ? 0.8f : 2.35f } );
+        }
+        return layout( items, last ? 5 : 4, 9.0f, 9.0f );
+    }
     if ( name.rfind( "drives", 0 ) == 0 )
     {
         // drives1, drives2 ...: the data shapes that drive, up close as they do, twenty a sheet; those with a shape of

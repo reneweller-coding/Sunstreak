@@ -3,7 +3,7 @@
 # none is. Parked, they wait in the towns. Their lamps are found by colour (E82A2A red, 2A5AE8 blue).
 
 shape AMBULANCE_USA
-    home USA | 0.002 1 10 | town
+    home USA, HAWAII, ALASKA, MARSHALL ISLANDS, MICRONESIA, PALAU | 0.002 1 10 | town
     # An American ambulance: a white box on a truck cab, an orange stripe along its sides, the blue star of life, red lights.
     box 0 1.35 -0.6 0.9815 0.95 2.0 F2F2F2
     cabfront 0 0.95 1.9 0.95 0.55 0.62 F2F2F2 1
@@ -49,7 +49,7 @@ shape AMBULANCE_CANADA
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape AMBULANCE_UK
-    home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND, IRELAND, NEW ZEALAND | 0.002 1 10 | town
+    home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND, IRELAND, NEW ZEALAND, ANTIGUA AND BARBUDA, DOMINICA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, GRENADA, BAHAMAS, BARBADOS, JAMAICA, TRINIDAD AND TOBAGO, GUYANA, BELIZE | 0.002 1 10 | town
     # An ambulance in high-visibility checks: yellow with a band of green and yellow squares, blue lights.
     box 0 1.35 -0.6 0.9825 0.95 2.0 E8E01E
     cabfront 0 0.95 1.9 0.95 0.55 0.62 E8E01E 1
@@ -142,7 +142,7 @@ shape AMBULANCE_SWITZERLAND
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape AMBULANCE_FRANCE
-    home FRANCE, MONACO, LUXEMBOURG, ANDORRA, FRENCH POLYNESIA | 0.002 1 10 | town
+    home FRANCE, MONACO, LUXEMBOURG, ANDORRA, FRENCH POLYNESIA, HAITI | 0.002 1 10 | town
     # An emergency ambulance: white with a band of blue and an orange stripe below it, blue lights.
     box 0 1.35 -0.6 0.9815 0.95 2.0 F2F2F2
     cabfront 0 0.95 1.9 0.95 0.55 0.62 F2F2F2 1
@@ -166,7 +166,7 @@ shape AMBULANCE_FRANCE
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape AMBULANCE_BENELUX
-    home NETHERLANDS, BELGIUM | 0.002 1 10 | town
+    home NETHERLANDS, BELGIUM, SURINAME | 0.002 1 10 | town
     # An ambulance: yellow with a band of blue and yellow checks, blue lights.
     box 0 1.35 -0.6 0.9825 0.95 2.0 F2E01E
     cabfront 0 0.95 1.9 0.95 0.55 0.62 F2E01E 1
@@ -436,7 +436,7 @@ shape AMBULANCE_GULF
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape AMBULANCE_ARABIA
-    home EGYPT, MOROCCO, ALGERIA, TUNISIA, LIBYA, JORDAN, LEBANON, SYRIA, IRAQ, IRAN, YEMEN, PALESTINE, MAURITANIA, SUDAN | 0.002 1 10 | town
+    home EGYPT, MOROCCO, ALGERIA, TUNISIA, LIBYA, JORDAN, LEBANON, SYRIA, IRAQ, IRAN, YEMEN, PALESTINE, MAURITANIA, SUDAN, AFGHANISTAN | 0.002 1 10 | town
     # An ambulance: white with a red band along its sides and the red crescent, red and blue lights.
     box 0 1.35 -0.6 0.9815 0.95 2.0 F2F2F2
     cabfront 0 0.95 1.9 0.95 0.55 0.62 F2F2F2 1
@@ -498,7 +498,7 @@ shape AMBULANCE_KOREA
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape AMBULANCE_CHINA
-    home CHINA, MONGOLIA | 0.002 1 10 | town
+    home CHINA, MONGOLIA, NORTH KOREA | 0.002 1 10 | town
     # An ambulance: white with a blue and a red stripe along its sides, a red cross, red and blue lights.
     box 0 1.35 -0.6 0.9815 0.95 2.0 F2F2F2
     cabfront 0 0.95 1.9 0.95 0.55 0.62 F2F2F2 1
@@ -568,7 +568,7 @@ shape AMBULANCE_SOUTHEAST_ASIA
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape AMBULANCE_AUSTRALIA
-    home AUSTRALIA, FIJI, PAPUA NEW GUINEA | 0.002 1 10 | town
+    home AUSTRALIA, FIJI, PAPUA NEW GUINEA, KIRIBATI, NAURU, SAMOA, SOLOMON ISLANDS, TONGA, TUVALU, VANUATU | 0.002 1 10 | town
     # An ambulance: white with a band of red and white checks, red and blue lights.
     box 0 1.35 -0.6 0.9825 0.95 2.0 F2F2F2
     cabfront 0 0.95 1.9 0.95 0.55 0.62 F2F2F2 1
@@ -626,7 +626,7 @@ shape AMBULANCE_SOUTHERN_AFRICA
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape AMBULANCE_AFRICA
-    home KENYA, UGANDA, TANZANIA, RWANDA, BURUNDI, ETHIOPIA, NIGERIA, GHANA, CAMEROON, SENEGAL, IVORY COAST, MALI, BURKINA FASO, NIGER, CHAD, SOUTH SUDAN, GUINEA, SIERRA LEONE, LIBERIA, TOGO, BENIN, GABON, CONGO, DR CONGO, ANGOLA, MADAGASCAR, MAURITIUS | 0.002 1 10 | town
+    home KENYA, UGANDA, TANZANIA, RWANDA, BURUNDI, ETHIOPIA, NIGERIA, GHANA, CAMEROON, SENEGAL, IVORY COAST, MALI, BURKINA FASO, NIGER, CHAD, SOUTH SUDAN, GUINEA, SIERRA LEONE, LIBERIA, TOGO, BENIN, GABON, CONGO, DR CONGO, ANGOLA, MADAGASCAR, MAURITIUS, CAPE VERDE, CENTRAL AFRICAN REPUBLIC, COMOROS, DJIBOUTI, EQUATORIAL GUINEA, ERITREA, GAMBIA, GUINEA-BISSAU, SAO TOME AND PRINCIPE, SOMALIA, SEYCHELLES | 0.002 1 10 | town
     # An ambulance: a white four-wheel-drive van with a red cross and a red band, a light bar on the roof.
     box 0 1.35 -0.6 0.9815 0.95 2.0 F2F2F2
     cabfront 0 0.95 1.9 0.95 0.55 0.62 F2F2F2 1
@@ -744,7 +744,7 @@ shape AMBULANCE_PLATA
     tube 0.82 0.4 1.7 1.00 0.4 1.7 0.4 10 1E1E1E
 
 shape FIRE_ENGINE_USA
-    home USA, CANADA | 0.002 1 10 | town
+    home USA, CANADA, HAWAII, ALASKA, MARSHALL ISLANDS, MICRONESIA, PALAU | 0.002 1 10 | town
     # An American fire engine: a red pumper with a white cab roof, chrome lockers and red lights.
     box 0 1.45 -1.0 1.1815 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2
@@ -766,7 +766,7 @@ shape FIRE_ENGINE_USA
     tube 0.98 0.5 2.5 1.16 0.5 2.5 0.5 10 1E1E1E
 
 shape FIRE_ENGINE_UK
-    home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND, IRELAND, NEW ZEALAND | 0.002 1 10 | town
+    home ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND, IRELAND, NEW ZEALAND, ANTIGUA AND BARBUDA, DOMINICA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, GRENADA, BAHAMAS, BARBADOS, JAMAICA, TRINIDAD AND TOBAGO, GUYANA, BELIZE | 0.002 1 10 | town
     # A fire engine: red with a band of red and yellow checks along its sides and a white ladder on the roof, blue lights.
     box 0 1.45 -1.0 1.1825 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2
@@ -815,7 +815,7 @@ shape FIRE_ENGINE_GERMANY
     tube 0.98 0.5 2.5 1.16 0.5 2.5 0.5 10 1E1E1E
 
 shape FIRE_ENGINE_FRANCE
-    home FRANCE, MONACO, BELGIUM, ANDORRA, FRENCH POLYNESIA | 0.002 1 10 | town
+    home FRANCE, MONACO, BELGIUM, ANDORRA, FRENCH POLYNESIA, HAITI | 0.002 1 10 | town
     # A fire engine of the firefighters: red with a silver band along its sides, a ladder and blue lights.
     box 0 1.45 -1.0 1.1815 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2
@@ -834,7 +834,7 @@ shape FIRE_ENGINE_FRANCE
     tube 0.98 0.5 2.5 1.16 0.5 2.5 0.5 10 1E1E1E
 
 shape FIRE_ENGINE_NORDIC
-    home SWEDEN, NORWAY, DENMARK, FINLAND, ICELAND, ESTONIA, NETHERLANDS, GREENLAND | 0.002 1 10 | town
+    home SWEDEN, NORWAY, DENMARK, FINLAND, ICELAND, ESTONIA, NETHERLANDS, GREENLAND, SURINAME | 0.002 1 10 | town
     # A fire engine: red with a band of yellow and white checks along its sides, blue lights.
     box 0 1.45 -1.0 1.1825 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2
@@ -980,7 +980,7 @@ shape FIRE_ENGINE_KOREA
     tube 0.98 0.5 2.5 1.16 0.5 2.5 0.5 10 1E1E1E
 
 shape FIRE_ENGINE_CHINA
-    home CHINA, MONGOLIA | 0.002 1 10 | town
+    home CHINA, MONGOLIA, NORTH KOREA | 0.002 1 10 | town
     # A fire engine: red with a white band along its sides and the number 119, red and blue lights.
     box 0 1.45 -1.0 1.1815 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2
@@ -1021,7 +1021,7 @@ shape FIRE_ENGINE_ASIA
     tube 0.98 0.5 2.5 1.16 0.5 2.5 0.5 10 1E1E1E
 
 shape FIRE_ENGINE_AUSTRALIA
-    home AUSTRALIA, FIJI, PAPUA NEW GUINEA | 0.002 1 10 | town
+    home AUSTRALIA, FIJI, PAPUA NEW GUINEA, KIRIBATI, NAURU, SAMOA, SOLOMON ISLANDS, TONGA, TUVALU, VANUATU | 0.002 1 10 | town
     # A fire engine: red with a band of yellow and white checks, red and blue lights.
     box 0 1.45 -1.0 1.1825 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2
@@ -1050,7 +1050,7 @@ shape FIRE_ENGINE_AUSTRALIA
     tube 0.98 0.5 2.5 1.16 0.5 2.5 0.5 10 1E1E1E
 
 shape FIRE_ENGINE_ARABIA
-    home TURKEY, ISRAEL, UAE, SAUDI ARABIA, QATAR, KUWAIT, BAHRAIN, OMAN, EGYPT, MOROCCO, ALGERIA, TUNISIA, LIBYA, JORDAN, LEBANON, SYRIA, IRAQ, IRAN, YEMEN, PALESTINE, MAURITANIA, SUDAN | 0.002 1 10 | town
+    home TURKEY, ISRAEL, UAE, SAUDI ARABIA, QATAR, KUWAIT, BAHRAIN, OMAN, EGYPT, MOROCCO, ALGERIA, TUNISIA, LIBYA, JORDAN, LEBANON, SYRIA, IRAQ, IRAN, YEMEN, PALESTINE, MAURITANIA, SUDAN, AFGHANISTAN | 0.002 1 10 | town
     # A civil defence fire engine: red with a yellow band along its sides, red and blue lights.
     box 0 1.45 -1.0 1.1815 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2
@@ -1069,7 +1069,7 @@ shape FIRE_ENGINE_ARABIA
     tube 0.98 0.5 2.5 1.16 0.5 2.5 0.5 10 1E1E1E
 
 shape FIRE_ENGINE_AFRICA
-    home SOUTH AFRICA, NAMIBIA, BOTSWANA, ZIMBABWE, ZAMBIA, LESOTHO, ESWATINI, MALAWI, MOZAMBIQUE, KENYA, UGANDA, TANZANIA, RWANDA, BURUNDI, ETHIOPIA, NIGERIA, GHANA, CAMEROON, SENEGAL, IVORY COAST, MALI, BURKINA FASO, NIGER, CHAD, SOUTH SUDAN, GUINEA, SIERRA LEONE, LIBERIA, TOGO, BENIN, GABON, CONGO, DR CONGO, ANGOLA, MADAGASCAR, MAURITIUS | 0.002 1 10 | town
+    home SOUTH AFRICA, NAMIBIA, BOTSWANA, ZIMBABWE, ZAMBIA, LESOTHO, ESWATINI, MALAWI, MOZAMBIQUE, KENYA, UGANDA, TANZANIA, RWANDA, BURUNDI, ETHIOPIA, NIGERIA, GHANA, CAMEROON, SENEGAL, IVORY COAST, MALI, BURKINA FASO, NIGER, CHAD, SOUTH SUDAN, GUINEA, SIERRA LEONE, LIBERIA, TOGO, BENIN, GABON, CONGO, DR CONGO, ANGOLA, MADAGASCAR, MAURITIUS, CAPE VERDE, CENTRAL AFRICAN REPUBLIC, COMOROS, DJIBOUTI, EQUATORIAL GUINEA, ERITREA, GAMBIA, GUINEA-BISSAU, SAO TOME AND PRINCIPE, SOMALIA, SEYCHELLES | 0.002 1 10 | town
     # A fire engine: red with a white band along its sides and a red and blue light bar.
     box 0 1.45 -1.0 1.1815 1.0 2.6 C81E1E
     cabfront 0 1.4 2.55 1.15 0.95 0.95 C81E1E 2

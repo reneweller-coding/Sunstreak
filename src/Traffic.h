@@ -450,6 +450,15 @@ DrivePlace drivePlace( const BiomeDef &place, BiomeE id, bool wide );
  */
 int signaturePick( const Models &models, const DrivePlace &place, Rng &rng, bool always = false );
 
+/**
+ * @brief Draws which of the place's own lorries (lorryMix()) comes, when the traffic brings a lorry.
+ * @param[in]     models  the models (Models::m_signatureModel)
+ * @param[in]     place   the place
+ * @param[in,out] rng     the draw
+ * @return its traffic model, or -1 where the place has none
+ */
+int lorryPick( const Models &models, const DrivePlace &place, Rng &rng );
+
 /** @brief How far an ambulance's or a fire engine's siren carries (metres). */
 constexpr double SirenRange = 600.0;
 

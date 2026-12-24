@@ -60,8 +60,8 @@ shape BOXY_4X4
     car 0 0 0 0 jeep A
 
 shape SOVIET_TRUCK
-    drives 2 city truck pace 0.75
-    drives 6 country truck pace 0.75
+    drives 2 lorry city pace 0.75
+    drives 4 lorry country pace 0.75
     home RUSSIA, KAZAKHSTAN, MONGOLIA, UZBEKISTAN, KYRGYZSTAN, TAJIKISTAN, TURKMENISTAN, AFGHANISTAN | 0.003 6 40
     # An old Soviet lorry in army green: a long bonnet, round wings, a canvas over the load bed.
     vehicle

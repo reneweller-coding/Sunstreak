@@ -2,7 +2,7 @@
 # the world tour's chases take the one whose home is the country, and POLICE_CAR where none is.
 
 shape POLICE_CAR_USA
-    home USA | 0.003 1 10 | country
+    home USA, HAWAII, ALASKA, MARSHALL ISLANDS, MICRONESIA, PALAU | 0.003 1 10 | country
     # A patrol car: black with white doors, a light bar of red and blue on the roof, a push bar on the front.
     carbody saloon 1E1E1E
     mirrorx
@@ -188,7 +188,7 @@ shape POLICE_CAR_KOREA
     box -0.25 1.54 -0.2 0.23 0.05 0.11 2A5AE8 glow
 
 shape POLICE_CAR_CHINA
-    home CHINA, MONGOLIA, VIETNAM, LAOS | 0.003 1 10 | country
+    home CHINA, MONGOLIA, VIETNAM, LAOS, NORTH KOREA | 0.003 1 10 | country
     # A police car: white with a dark blue band along its sides and red and blue lights.
     carbody saloon F2F2F2
     mirrorx
@@ -198,7 +198,7 @@ shape POLICE_CAR_CHINA
     box -0.25 1.54 -0.2 0.23 0.05 0.11 2A5AE8 glow
 
 shape POLICE_CAR_INDIA
-    home INDIA, NEPAL, BANGLADESH, PAKISTAN, SRI LANKA, BHUTAN | 0.003 1 10 | country
+    home INDIA, NEPAL, BANGLADESH, PAKISTAN, SRI LANKA, BHUTAN, MALDIVES | 0.003 1 10 | country
     # A police jeep: a white open-backed four-wheel drive with a red and blue light on its roof and a wire guard on the windows.
     carbody estate F2F2F2
     mirrorx
@@ -228,7 +228,7 @@ shape POLICE_CAR_GULF
     box -0.25 1.54 -0.2 0.23 0.05 0.11 2A5AE8 glow
 
 shape POLICE_CAR_AUSTRALIA
-    home AUSTRALIA | 0.003 1 10 | country
+    home AUSTRALIA, FIJI, PAPUA NEW GUINEA, KIRIBATI, NAURU, SAMOA, SOLOMON ISLANDS, TONGA, TUVALU, VANUATU | 0.003 1 10 | country
     # A highway patrol car: white with a band of blue and white checks, red and blue lights.
     carbody saloon F2F2F2
     repeat 11 0 0 0.4
@@ -254,7 +254,7 @@ shape POLICE_CAR_SOUTH_AFRICA
     box -0.25 1.74 -1.1 0.23 0.05 0.11 2A5AE8 glow
 
 shape POLICE_CAR_AFRICA
-    home UGANDA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, CAMEROON, SENEGAL, IVORY COAST, ETHIOPIA, MOZAMBIQUE, ANGOLA, DR CONGO, MALI, BURKINA FASO, NIGER, CHAD, SUDAN, SOUTH SUDAN, GUINEA, SIERRA LEONE, LIBERIA, TOGO, BENIN, GABON, CONGO, MADAGASCAR | 0.003 1 10 | country
+    home UGANDA, TANZANIA, RWANDA, BURUNDI, NIGERIA, GHANA, CAMEROON, SENEGAL, IVORY COAST, ETHIOPIA, MOZAMBIQUE, ANGOLA, DR CONGO, MALI, BURKINA FASO, NIGER, CHAD, SUDAN, SOUTH SUDAN, GUINEA, SIERRA LEONE, LIBERIA, TOGO, BENIN, GABON, CONGO, MADAGASCAR, CAPE VERDE, CENTRAL AFRICAN REPUBLIC, COMOROS, DJIBOUTI, EQUATORIAL GUINEA, ERITREA, GAMBIA, GUINEA-BISSAU, SAO TOME AND PRINCIPE, SOMALIA | 0.003 1 10 | country
     # A police pickup: a dark blue double cab with a white band, a light bar and a bench in the back.
     carbody estate 2A3A6A
     mirrorx
@@ -265,7 +265,7 @@ shape POLICE_CAR_AFRICA
     box 0 1.0 1.3 0.8 0.04 0.9 6A6A6A
 
 shape POLICE_CAR_LATIN
-    home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, PANAMA, VENEZUELA, ECUADOR, PERU, BOLIVIA, DOMINICAN REPUBLIC, HAITI, JAMAICA, TRINIDAD AND TOBAGO, BAHAMAS, BARBADOS, GRENADA | 0.003 1 10 | country
+    home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, PANAMA, VENEZUELA, ECUADOR, PERU, BOLIVIA, DOMINICAN REPUBLIC, HAITI, JAMAICA, TRINIDAD AND TOBAGO, BAHAMAS, BARBADOS, GRENADA, ANTIGUA AND BARBUDA, DOMINICA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, GUYANA, SURINAME, BELIZE | 0.003 1 10 | country
     # A police pickup: a white double cab with a blue stripe, a light bar and officers riding in the back.
     carbody estate F2F2F2
     mirrorx
@@ -625,7 +625,7 @@ shape POLICE_CAR_URUGUAY
     box -0.25 1.54 -0.2 0.23 0.05 0.11 2A5AE8 glow
 
 shape POLICE_CAR_ARABIA
-    home ALGERIA, LIBYA, LEBANON, SYRIA, IRAQ, IRAN, ISRAEL, PALESTINE, YEMEN, MAURITANIA | 0.003 1 10 | country
+    home ALGERIA, LIBYA, LEBANON, SYRIA, IRAQ, IRAN, ISRAEL, PALESTINE, YEMEN, MAURITANIA, AFGHANISTAN | 0.003 1 10 | country
     # A police car: white with a dark blue band and a light bar of red and blue.
     carbody saloon F2F2F2
     mirrorx

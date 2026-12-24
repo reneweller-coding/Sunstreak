@@ -17,10 +17,8 @@ person 0 0.45 0.45 90 sit man seat 0.3 top shirt E8E0D0 bottom trousers 4A4A4A h
     car 0 0 0 0 tuktuk 3A8A3A F2C21E
 
 shape PAINTED_GOODS_TRUCK
-    drives 4 city truck pace 0.75 paint F2A21E,E8502A,2A9A8A
-    drives 9 country truck pace 0.75 paint F2A21E,E8502A,2A9A8A
-    drives 9 city truck pace 0.75 in BHUTAN
-    drives 11 country truck pace 0.75 in BHUTAN
+    drives 8 lorry city pace 0.75 paint F2A21E,E8502A,2A9A8A
+    drives 12 lorry country pace 0.75 paint F2A21E,E8502A,2A9A8A
     home INDIA, PAKISTAN, NEPAL, AFGHANISTAN, BANGLADESH | 0.006 3 25
     home BHUTAN
     # A painted goods truck: a snub-nosed cab in bright colours with a carved crown over the windscreen, the load under a blue tarpaulin, words painted across the tailboard.
