@@ -73,6 +73,9 @@ const std::vector<PlantLook> PlantTable = {
     { "leaves_fallen", PlantShapeE::LITTER, { 196, 110, 36, 255 }, { 216, 170, 40, 255 }, 0.05f, 0.0f },
     { "petals_pink", PlantShapeE::LITTER, { 240, 178, 200, 255 }, { 252, 226, 232, 255 }, 0.05f, 0.0f },
     { "petals_violet", PlantShapeE::LITTER, { 140, 108, 208, 255 }, { 174, 146, 228, 255 }, 0.05f, 0.0f },
+    { "bilberry", PlantShapeE::MOUND, { 54, 92, 46, 255 }, { 92, 132, 60, 255 }, 0.34f, 0.1f },
+    { "palmetto", PlantShapeE::FERN, { 58, 116, 52, 255 }, { 130, 168, 74, 255 }, 1.1f, 0.3f },
+    { "bracken", PlantShapeE::FERN, { 92, 134, 50, 255 }, { 160, 168, 76, 255 }, 0.95f, 0.3f },
     { "hyacinth", PlantShapeE::PAD, { 70, 138, 62, 255 }, { 164, 132, 214, 255 }, 0.05f, 0.0f },
 };
 

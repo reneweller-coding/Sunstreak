@@ -112,6 +112,13 @@ bool fieldWildHedges( const PlaceIs &place );
 bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, long segment, int side, int band, Field &out );
 
 /**
+ * @brief Whether something is grown or built on a field that wild flowers would stand in: any crop but a meadow, a farm.
+ * @param[in] field  the field
+ * @return true if it is (false too where there is no field)
+ */
+bool fieldTaken( const Field &field );
+
+/**
  * @brief The line of data/fields.txt that rules a place.
  * @param[in] place  the place
  * @return it (nullptr: none)

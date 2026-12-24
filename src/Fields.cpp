@@ -442,4 +442,10 @@ bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, lon
     return true;
 }
 
+bool fieldTaken( const Field &field )
+{
+    if ( !field.m_rule ) return false;
+    return field.m_farm || ( field.m_crop && cropLooks()[static_cast<size_t>( field.m_crop->m_look )].m_form != CropFormE::MEADOW );
+}
+
 }   // namespace sunstreak

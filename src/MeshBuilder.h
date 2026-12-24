@@ -484,6 +484,13 @@ public:
     size_t vertexCount() const { return m_pos.size() / 3; }
 
     /**
+     * @brief Where a vertex is.
+     * @param[in] i  the vertex
+     * @return its position
+     */
+    Vector3 vertexPosition( size_t i ) const { return { m_pos[i * 3], m_pos[i * 3 + 1], m_pos[i * 3 + 2] }; }
+
+    /**
      * @brief The box round every vertex so far.
      * @return the box (empty if there is none)
      */

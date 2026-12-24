@@ -796,8 +796,8 @@ bool buildOdd( PropKindE kind, int v, unsigned seed, MeshBuilder &m )
     {
         const float tall = 9.0f + 2.0f * fv;
         const Color trunk = rgb( 150, 128, 108 );
-        stem( m, { { 0, 0, 0 }, { 0, 0.8f, 0 }, { 0, tall * 0.4f, 0 }, { 0, tall * 0.75f, 0 }, { 0, tall, 0 } },
-              { 2.2f, 1.9f, 1.95f, 1.5f, 1.0f }, 9, trunk, scaleColor( trunk, 0.94f ), seed );
+        stem( m, { { 0, 0, 0 }, { 0, tall * 0.4f, 0 }, { 0, tall * 0.75f, 0 }, { 0, tall, 0 } },
+              { 2.15f, 1.85f, 1.5f, 1.1f }, 12, trunk, trunk, seed );
         for ( int i = 0; i < 6; ++i )
         {
             const float   a = Tau * static_cast<float>( i ) / 6.0f + 0.5f * fv;
