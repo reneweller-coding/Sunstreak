@@ -183,9 +183,10 @@ vec3 wornWall(vec3 base, vec3 n)
     float stain = mix(0.3, smoothstep(-0.1, 0.8, leafBlot(vec3(a * 2.3, vLeaf.y * 0.45, a * 0.9))), near);
     if (peel > 0.0)
     {
-        // Plaster come off, more near the foot: small ragged patches, brick or the old coat showing under it.
-        float p = 0.8 * leafBlot(vLeaf * 1.7 + 2.0) + 0.45 * leafBlot(vLeaf.zxy * 4.9 + 2.0) + 0.25 * leafBlot(vLeaf * 12.3);
-        float from = 1.1 - 0.36 * peel - 0.34 * (1.0 - smoothstep(0.4, 2.4, h));
+        // Plaster come off, more near the foot and under the eaves: ragged patches up to a storey high, brick or the old
+        // coat showing under it.
+        float p = 0.95 * leafBlot(vLeaf * 1.15 + 2.0) + 0.4 * leafBlot(vLeaf.zxy * 3.7 + 2.0) + 0.22 * leafBlot(vLeaf * 12.3);
+        float from = 0.98 - 0.42 * peel - 0.3 * (1.0 - smoothstep(0.4, 3.4, h)) - 0.15 * (1.0 - smoothstep(0.3, 2.5, below));
         float aa = max(fwidth(p), 0.01);
         float patchy = mix(0.07 * peel, smoothstep(from - aa, from + aa, p), near);
         vec3 under = leafBlot(vLeaf * 0.43 + 5.0) > 0.0 ? vec3(0.24, 0.1, 0.062) : vec3(0.34, 0.28, 0.19);
@@ -209,10 +210,10 @@ vec3 wornWall(vec3 base, vec3 n)
     }
     if (dust > 0.0)
     {
-        // The land's dust: a thin film all over, thick from the foot up to about two metres.
+        // The land's dust: a film all over, thick from the foot up to above the shop fronts, settled in drifts.
         vec3 land = tone < 0.5 ? vec3(0.33, 0.11, 0.045) : tone < 1.5 ? vec3(0.5, 0.29, 0.115) : vec3(0.27, 0.2, 0.125);
-        float up = 1.0 - smoothstep(0.3, 2.7, h + 0.55 * blot + 0.3 * sin(a * 3.1));
-        base = mix(base, land, dust * (0.22 + 0.7 * up));
+        float up = 1.0 - smoothstep(0.6, 5.2, h + 0.9 * blot + 0.4 * sin(a * 3.1));
+        base = mix(base, land, min(dust * (0.26 + 0.72 * up + 0.16 * stain), 0.9));
     }
     return base;
 }
@@ -377,8 +378,8 @@ void main()
     if (grime > 0.0 && vMat.x <= 0.0)
     {
         // A dirty car (not its lamps): most along its sills, less up to the roof.
-        float low = 1.0 - smoothstep(0.1, 1.05, vFlat.y - grimeBase);
-        base = mix(base, grimeColor, grime * (0.18 + 0.67 * low));
+        float low = 1.0 - smoothstep(0.3, 1.3, vFlat.y - grimeBase);
+        base = mix(base, grimeColor, min(grime * (0.3 + 1.1 * low), 0.8));
     }
     float gloss = pane ? (paneLit ? 0.0 : 0.95) : leaf ? 0.0 : vMat.y;
     vec2 paveWidth = fwidth(vPave);

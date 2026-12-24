@@ -1167,7 +1167,7 @@ void MeshBuilder::wear( size_t first, const MeshBuilder *src, float foot, const 
             Color c{ m_col[v * 4], m_col[v * 4 + 1], m_col[v * 4 + 2], 255 };
             c = lerpColor( c, Color{ 66, 64, 62, 255 }, 0.22f * soot );
             c = lerpColor( c, Color{ 52, 62, 48, 255 }, 0.14f * damp );
-            c = lerpColor( c, dusts[static_cast<size_t>( wear.m_tone )], 0.1f * dust );
+            c = lerpColor( c, dusts[static_cast<size_t>( wear.m_tone )], 0.24f * dust );
             m_col[v * 4] = c.r, m_col[v * 4 + 1] = c.g, m_col[v * 4 + 2] = c.b;
         }
 }
@@ -1180,8 +1180,8 @@ void MeshBuilder::grime( size_t first, float foot, Color color, float grime )
     {
         // What glows and the panes stay clean; the mix is in linear light, as the shader's.
         if ( m_uv[v * 2] > 0.0f || m_uv[v * 2 + 1] < 0.0f ) continue;
-        const float low = 1.0f - smoothstepf( 0.1f, 1.05f, m_pos[v * 3 + 1] - foot );
-        const float k = grime * ( 0.18f + 0.67f * low );
+        const float low = 1.0f - smoothstepf( 0.3f, 1.3f, m_pos[v * 3 + 1] - foot );
+        const float k = std::min( grime * ( 0.3f + 1.1f * low ), 0.8f );
         for ( int c = 0; c < 3; ++c )
         {
             const float was = std::pow( static_cast<float>( m_col[v * 4 + c] ) / 255.0f, 2.2f );
