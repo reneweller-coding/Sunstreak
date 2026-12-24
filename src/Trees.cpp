@@ -779,7 +779,7 @@ bool buildOdd( PropKindE kind, int v, unsigned seed, MeshBuilder &m )
             const Vector3 top = { base.x + std::cos( a ) * 0.8f, tall, base.z + std::sin( a ) * 0.8f };
             const Color   cane = i % 2 ? rgb( 120, 172, 70 ) : rgb( 104, 156, 60 );
             stem( m, { base, mid, top }, { 0.09f, 0.075f, 0.04f }, 5, cane, cane, seed );
-            const Lump spray{ Vector3Lerp( mid, top, 0.75f ), { 0.75f, 1.0f, 0.75f }, 0.9f + 0.2f * h( i ) };
+            const Lump spray{ Vector3Lerp( mid, top, 0.75f ), { 0.55f, 1.35f, 0.55f }, 0.9f + 0.2f * h( i ) };
             ball( m, spray, Crown{ spray.m_at, spray.m_radius }, Paint{ rgb( 92, 152, 60 ), false }, seed + static_cast<unsigned>( i ), 5, 3 );
         }
         return true;

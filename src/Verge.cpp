@@ -185,11 +185,11 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
         {   // Each blade bends over: two triangles.
             const float   ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 5.0f;
             const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
-            const float   wide = 0.09f * h + 0.03f, tall = h * ( 0.65f + 0.45f * j( 10 + i ) ), lean = h * ( 0.25f + 0.45f * j( 20 + i ) );
+            const float   wide = 0.06f * h + 0.022f, tall = h * ( 0.65f + 0.45f * j( 10 + i ) ), lean = h * ( 0.35f + 0.55f * j( 20 + i ) );
             const Vector3 side = { -dir.z * wide * 0.5f, 0.0f, dir.x * wide * 0.5f };
             const Vector3 foot = Vector3Scale( dir, 0.03f );
             const Vector3 left = Vector3Subtract( foot, side ), right = Vector3Add( foot, side );
-            const Vector3 knee = Vector3Add( Vector3Add( foot, Vector3Scale( side, 0.7f ) ), Vector3{ dir.x * lean * 0.3f, tall * 0.8f, dir.z * lean * 0.3f } );
+            const Vector3 knee = Vector3Add( Vector3Add( foot, Vector3Scale( side, 0.45f ) ), Vector3{ dir.x * lean * 0.3f, tall * 0.8f, dir.z * lean * 0.3f } );
             const Vector3 tip = Vector3Add( foot, Vector3{ dir.x * lean, tall * 0.88f, dir.z * lean } );
             const Color   low = shade( a, 0.8f ), up = lerpColor( a, b, 0.6f );
             m.tri3( left, right, knee, low, low, up );
@@ -246,10 +246,25 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
         pyramid( m, Vector3{ 0.0f, h * 0.22f, 0.0f }, 0.1f, h * 0.8f, 5, shade( b, 0.9f ), shade( b, 1.15f ), j( 9 ) * Tau );
         break;
     case PlantShapeE::MOUND:
-    {   // Two humps, the light running round them.
+    {   // A round cushion, the light running over it, and a smaller one beside it.
         const size_t first = m.vertexCount();
-        pyramid( m, Vector3{ 0.0f, 0.0f, 0.0f }, h * 0.8f, h, 7, shade( a, 0.9f ), b, j( 1 ) * Tau );
-        pyramid( m, Vector3{ h * 0.45f * ( j( 2 ) - 0.5f ), 0.0f, h * 0.45f * ( j( 3 ) - 0.5f ) }, h * 0.5f, h * 0.8f, 5, a,
+        const float  turn = j( 1 ) * Tau, r = h * 0.8f;
+        const Color  low = shade( a, 0.85f ), side = lerpColor( a, b, 0.5f );
+        auto         ring = [&]( int k, float radius, float y )
+        {
+            const float at = turn + Tau * static_cast<float>( k ) / 6.0f;
+            const float out = radius * ( 0.85f + 0.3f * j( 60 + k % 6 ) );
+            return Vector3{ std::cos( at ) * out, y, std::sin( at ) * out };
+        };
+        for ( int k = 0; k < 6; ++k )
+        {
+            const Vector3 p = ring( k, r * 0.8f, 0.0f ), q = ring( k + 1, r * 0.8f, 0.0f );
+            const Vector3 s = ring( k, r, h * 0.55f ), t = ring( k + 1, r, h * 0.55f );
+            m.tri3( p, t, q, low, side, low );
+            m.tri3( p, s, t, low, side, side );
+            m.tri3( s, Vector3{ 0.0f, h, 0.0f }, t, side, b, side );
+        }
+        pyramid( m, Vector3{ h * 0.9f * ( j( 2 ) - 0.5f ), 0.0f, h * 0.9f * ( j( 3 ) - 0.5f ) }, h * 0.4f, h * 0.7f, 4, a,
                  shade( b, 1.1f ), j( 4 ) * Tau );
         m.smoothNormals( first, 180.0f );
         m.leaves( first );

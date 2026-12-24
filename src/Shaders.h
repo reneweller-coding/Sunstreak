@@ -269,15 +269,15 @@ void main()
         vec3 toEye = camPos - vPos;
         float away = length(toEye);
         float pixel = away * 0.0016;   // the metres one pixel covers there
-        float fine = 1.0 - smoothstep(0.3, 0.8, pixel * 6.5);
-        float clump = 1.0 - smoothstep(0.3, 0.8, pixel * 2.4);
+        float fine = 1.0 - smoothstep(0.3, 0.8, pixel * 8.0);
+        float clump = 1.0 - smoothstep(0.3, 0.8, pixel * 3.2);
         vec3 q = vLeaf + 0.06 * sin(vLeaf.yzx * 9.0);
-        float hf = leafHash(floor(q * 6.5));
-        float hc = leafHash(floor(q * 2.4 + 0.5));
+        float hf = leafHash(floor(q * 8.0));
+        float hc = leafHash(floor(q * 3.2 + 0.5));
         if (vMat.x > -0.05)
         {
-            leafRim = 1.0 - smoothstep(0.08, 0.62, abs(dot(n, toEye / max(away, 0.001))));
-            if (hf < leafRim * 0.85 * fine || hc < (leafRim - 0.3) * 0.8 * clump) discard;
+            leafRim = 1.0 - smoothstep(0.1, 0.8, abs(dot(n, toEye / max(away, 0.001))));
+            if (hf < leafRim * 0.95 * fine || hc < (leafRim - 0.18) * 0.95 * clump) discard;
         }
         else
         {
@@ -286,7 +286,7 @@ void main()
             float slit = fract(along * 17.0 - across * 1.6);
             if (across > 0.2 && slit < across * 0.6 * (1.0 - smoothstep(0.3, 0.8, pixel * 5.0))) discard;
         }
-        base *= 1.0 + (hf - 0.5) * 0.7 * fine + (hc - 0.5) * 0.5 * clump;
+        base *= 1.0 + (hf - 0.5) * 0.6 * fine + (hc - 0.5) * 0.4 * clump;
     }
     float paved = step(vMat.x, -999.5);
     float cobbles = step(vMat.x, -1.5) * (1.0 - paved);
