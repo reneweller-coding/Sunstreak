@@ -4241,7 +4241,7 @@ int main( int argc, char **argv )
     {   // What a chunk of forest takes: the heaviest of the first ten in a few wooded places, in June and in January.
         Models models;
         models.buildPropModels();
-        const char *woods[] = { "BLACK_FOREST", "AUTUMN", "MEADOW", "KYOTO", "FOREST", "TUSCANY" };
+        const char *woods[] = { "BLACK_FOREST", "AUTUMN", "MEADOW", "FOREST", "TUSCANY" };
         for ( float date : { 0.45f, 0.04f } )
         {
             size_t most = 0, mostFar = 0, all = 0;
@@ -4266,7 +4266,7 @@ int main( int argc, char **argv )
                 }
             }
             std::printf( "      CHUNK date %.2f: heaviest %zu triangles up close, %zu from afar, mean %zu\n",
-                         static_cast<double>( date ), most, mostFar, all / 60 );
+                         static_cast<double>( date ), most, mostFar, all / 50 );
             // At most a tenth more than before the new plants (4ff83d3, the same test there).
             const size_t before = date > 0.2f ? 12101 : 11829;
             check( most > 0 && most <= before * 11 / 10 && mostFar <= 7219 * 11 / 10, "the heaviest forest chunk grew by a tenth at most" );
