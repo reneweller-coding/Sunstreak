@@ -842,3 +842,18 @@ furniture | place:GEORGE_TOWN | PARKED_SCOOTERS*2 PLANTER_FLOWERS*2 BLUE_JAR_BOU
 furniture | place:BRISBANE | BENCH_WOOD BIKE_HOOPS AUSTRALIAN_POST_BOX PLANTER_FLOWERS BIN_MESH
 furniture | place:PERTH | BENCH_WOOD*2 BIN_MESH AUSTRALIAN_POST_BOX PLANTER_FLOWERS STREET_CLOCK
 furniture | place:ADELAIDE | BENCH_IRON*2 BIN_IRON AUSTRALIAN_POST_BOX PLANTER_FLOWERS BOLLARDS_IRON
+
+# Capitals R
+lamp      | place:WINDHOEK, place:BLOEMFONTEIN, place:OTTAWA | LAMP_CANDELABRA | reach=0
+lamp      | place:DURBAN | LAMP_GLOBES | reach=0
+wires     | place:WINDHOEK, place:PRETORIA, place:GABORONE, place:OTTAWA, place:BLOEMFONTEIN | none
+wires     | place:DURBAN | tidy
+wires     | place:CALGARY | tram
+tree      | place:HARARE, place:PRETORIA | JACARANDA
+tree      | place:WINDHOEK | PALM*2 JACARANDA
+tree      | place:DURBAN | PALM*3 FLAMETREE
+tree      | place:MBABANE | JACARANDA FLAMETREE
+tree      | place:GABORONE | NEEM
+tree      | place:MASERU, place:CALGARY | POPLAR
+tree      | place:BLOEMFONTEIN | PLANE
+tree      | place:OTTAWA | none

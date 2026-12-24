@@ -23,6 +23,16 @@ SLABS    | place:BORDEAUX   | D4C4A0 B0A080 | size=0.7
 BRICK    | place:BIRMINGHAM | 9C6A58 806050 | size=0.25
 SETTS    | place:MANCHESTER, place:GOTHENBURG | 8A8A8E 686A6E | size=0.3
 SETTS    | place:GDANSK     | A89484 80705E | size=0.35
+# Capitals R
+SLABS    | place:HARARE       | BCB0A0 988C7C | size=0.6
+BRICK    | place:GABORONE     | B47C5C 946248 | size=0.25
+SETTS    | place:WINDHOEK     | C0A88C 9A8268 | size=0.3
+BRICK    | place:PRETORIA     | B8705C 985848 | size=0.25
+SLABS    | place:BLOEMFONTEIN | D0B888 AC946C | size=0.8
+EARTH    | place:MASERU       | B08C68 94704C | size=1.0
+SLABS    | place:MBABANE      | B0ACA0 8C8880 | size=1.2
+WAVES    | place:DURBAN       | E8DCC0 C8785C | size=1.6
+SLABS    | place:OTTAWA       | B8BCC4 949AA4 | size=0.9
 # World cities A
 SETTS    | place:BRUSSELS  | 8A8A90 66686E | size=0.3
 SLABS    | place:MILAN     | B8A8A0 968880 | size=0.6

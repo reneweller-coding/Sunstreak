@@ -17,6 +17,10 @@ tram_bell      | place:BERN, place:ZAGREB, place:BRATISLAVA, place:TURIN, place:
 church_bells   | place:BERN, place:GDANSK, place:BRATISLAVA | town | dawn,day,dusk | 0.30 | 0.70 | 600
 seagulls       | place:GOTHENBURG, place:GDANSK | town | dawn,day,dusk | 0.35 | 0.55 | 350
 ship_horn      | place:GOTHENBURG | town | any | 0.10 | 0.45 | 900
+# Capitals R
+church_bells   | place:WINDHOEK, place:BLOEMFONTEIN, place:OTTAWA | town | dawn,day,dusk | 0.25 | 0.70 | 600
+seagulls       | place:DURBAN | town | dawn,day,dusk | 0.35 | 0.55 | 350
+ship_horn      | place:DURBAN | town | any | 0.10 | 0.45 | 900
 # World cities A
 tram_bell      | place:MILAN, place:ZURICH, place:BRUSSELS, place:FRANKFURT, place:DRESDEN, place:ROTTERDAM | town | dawn,day,dusk,night | 0.45 | 0.55 | 250
 church_bells   | place:ZURICH, place:DRESDEN | town | dawn,day,dusk | 0.30 | 0.70 | 600
