@@ -30,7 +30,7 @@ AchievementProgress countriesWhere( const Records &records, const std::function<
     std::vector<std::string> all, seen;
     for ( int i = 0; i < biomeCount(); ++i )
     {
-        const char *c = biomeDef( static_cast<BiomeE>( i ) ).m_country;
+        const char *c = shownCountry( biomeDef( static_cast<BiomeE>( i ) ) );
         if ( !c || !in( c ) ) continue;
         if ( std::find( all.begin(), all.end(), c ) == all.end() ) all.push_back( c );
         if ( records.m_seen.test( static_cast<size_t>( i ) ) && std::find( seen.begin(), seen.end(), c ) == seen.end() )

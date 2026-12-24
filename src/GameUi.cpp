@@ -2125,7 +2125,7 @@ void Game::drawStamps( float x, float y, float w, float h )
     std::vector<std::pair<const char *, int>> countries;
     for ( BiomeE b : worldRoute() )
     {
-        const char *c = biomeDef( b ).m_country;
+        const char *c = shownCountry( biomeDef( b ) );
         if ( !c ) continue;
         auto it = std::find_if( countries.begin(), countries.end(),
                                 [c]( const auto &e ) { return std::strcmp( e.first, c ) == 0; } );
@@ -2234,8 +2234,8 @@ void Game::drawPostcards( float x, float y, float w, float h )
         const BiomeDef &d = biomeDef( static_cast<BiomeE>( biome ) );
         drawText( d.m_name, cx + 4.0f * u, cy + ph + 14.0f * u, 12.0f * u, Color{ 30, 34, 48, 255 }, AlignE::LEFT,
                   0.16f );
-        if ( d.m_country && std::strcmp( d.m_country, d.m_name ) != 0 )
-            drawText( d.m_country, cx + pw - 4.0f * u, cy + ph + 16.0f * u, 9.0f * u, Color{ 110, 70, 50, 255 },
+        if ( const char *country = shownCountry( d ); country && std::strcmp( country, d.m_name ) != 0 )
+            drawText( country, cx + pw - 4.0f * u, cy + ph + 16.0f * u, 9.0f * u, Color{ 110, 70, 50, 255 },
                       AlignE::RIGHT );
     }
     drawText( format( "%d %s   SHEET %d / %d", static_cast<int>( cards.size() ),
@@ -3546,9 +3546,10 @@ void Game::drawHud()
             const float  y = 150.0f * u, bh = 62.0f * u, gap = 14.0f * u;
             auto         whereOf = []( const BiomeDef &d )
             {
-                return d.m_region && d.m_country ? std::string( d.m_region ) + " - " + d.m_country
-                       : d.m_country             ? std::string( d.m_country )
-                                                 : std::string();
+                const char *country = shownCountry( d );
+                return d.m_region && country ? std::string( d.m_region ) + " - " + country
+                       : country             ? std::string( country )
+                                             : std::string();
             };
             // Wide enough for the longer place beside its arrow, and on the screen.
             float boardW = 300.0f * u;

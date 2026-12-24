@@ -3097,8 +3097,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float        driver = nation.m_left ? -1.0f : 1.0f;
                 const BiomeDef    *last =
                     stage > 0 ? &biomeDef( track.stageBiome( static_cast<int>( stage - 1 ) ) ) : nullptr;
-                const char *before = last ? last->m_country : nullptr;
-                const bool  border = place.m_country && before && std::strcmp( place.m_country, before ) != 0;
+                const char *before = last ? shownCountry( *last ) : nullptr;
+                const bool  border = shownCountry( place ) && before && std::strcmp( place.m_country, before ) != 0;
                 // A state or province line inside a country: its name on a board.
                 const bool regionBorder = !border && place.m_region && last &&
                                           ( !last->m_region || std::strcmp( place.m_region, last->m_region ) != 0 );

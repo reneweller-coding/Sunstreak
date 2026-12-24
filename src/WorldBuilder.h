@@ -871,10 +871,11 @@ public:
         const char       *name = m_d.m_name, *country = m_d.m_country, *region = m_d.m_region, *island = m_d.m_island;
         const Environment env = m_d.m_env;
         const ClimateE    climate = m_d.m_climate;
-        const bool        town = m_d.m_town, noHomes = m_d.m_noHomes;
+        const bool        town = m_d.m_town, noHomes = m_d.m_noHomes, nameAlone = m_d.m_nameAlone;
         m_d = src;
         m_d.m_town = town;   // only its own steps say so
         m_d.m_noHomes = noHomes;
+        m_d.m_nameAlone = nameAlone;
         m_d.m_name = name;
         m_d.m_country = country;
         m_d.m_region = region;
@@ -919,6 +920,15 @@ public:
     W &noHomes()
     {
         m_d.m_noHomes = true;
+        return *this;
+    }
+    /**
+     * @brief Shows the place without a country: for a town whose status is disputed.
+     * @return this
+     */
+    W &nameAlone()
+    {
+        m_d.m_nameAlone = true;
         return *this;
     }
 

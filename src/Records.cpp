@@ -626,7 +626,7 @@ int Records::countriesSeen() const
     std::vector<std::string> countries;
     for ( int i = 0; i < biomeCount(); ++i )
     {
-        const char *c = biomeDef( static_cast<BiomeE>( i ) ).m_country;
+        const char *c = shownCountry( biomeDef( static_cast<BiomeE>( i ) ) );
         if ( c && m_seen.test( static_cast<size_t>( i ) ) &&
              std::find( countries.begin(), countries.end(), c ) == countries.end() )
             countries.push_back( c );

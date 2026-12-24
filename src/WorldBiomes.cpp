@@ -134,7 +134,7 @@ std::string placeName( BiomeE biome )
     const BiomeDef &d = biomeDef( biome );
     std::string     s = d.m_name;
     if ( d.m_region && s != d.m_region ) s += std::string( "  -  " ) + d.m_region;
-    if ( d.m_country && s != d.m_country ) s += std::string( "  -  " ) + d.m_country;
+    if ( const char *country = shownCountry( d ); country && s != country ) s += std::string( "  -  " ) + country;
     return s;
 }
 

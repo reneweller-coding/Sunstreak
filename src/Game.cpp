@@ -1745,7 +1745,7 @@ void Game::progress( double ds )
         if ( m_records.countriesSeen() > countries )
         {
             earn( 5000 );
-            const char *country = biomeDef( here ).m_country;
+            const char *country = shownCountry( biomeDef( here ) );
             popup( "NEW STAMP", country ? country : "", Gold, 0.8f, 3.0f, true );
         }
         if ( !round && m_records.circumnavigated() )
@@ -2815,7 +2815,7 @@ void Game::timeAttackRules( float h )
         const BiomeDef &was = biomeDef( track.stageBiome( std::max( 0, stage - 1 ) ) );
         auto            differ = []( const char *a, const char *b )
         { return ( a == nullptr ) != ( b == nullptr ) || ( a && b && std::strcmp( a, b ) != 0 ); };
-        if ( stage > 0 && now.m_country && !m_demo &&
+        if ( stage > 0 && shownCountry( now ) && !m_demo &&
              ( differ( now.m_country, was.m_country ) || differ( now.m_region, was.m_region ) ) )
         {
             const int station = wantedStation();

@@ -971,6 +971,7 @@ const std::unordered_map<std::string, StepT> &steps()
         { "cobbles", []( W &w, const Args & ) { w.cobbles(); } },
         { "town", []( W &w, const Args & ) { w.town(); } },
         { "nohomes", []( W &w, const Args & ) { w.noHomes(); } },
+        { "namealone", []( W &w, const Args & ) { w.nameAlone(); } },
         { "railleft", []( W &w, const Args & ) { w.railLeft(); } },
         { "daylight",
           []( W &w, const Args &a )
