@@ -542,7 +542,7 @@ shape FLAME_TREE
     tube 0 2.3 0 2 3.6 0.5 0.15 4 8A8478
     tube 0 2.3 0 -2 3.7 -0.6 0.15 4 8A8478
     tube 0 2.3 0 0.4 3.7 2 0.15 4 8A8478
-    blob 0 4.1 0 4.5 1.0 4.2 D8301E 0.4
+    blob 0 4.1 0 4.5 1.0 4.2 D8301E 0.4 leafy
     blob 0.5 3.8 0.5 3.6 0.6 3.4 4A7A2A 0.4
 
 shape BOUGAINVILLEA_WALL

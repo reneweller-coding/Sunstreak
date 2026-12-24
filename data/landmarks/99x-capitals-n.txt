@@ -2214,11 +2214,9 @@ shape TUN_TAXI
 shape TRP_TAXI
     drives 14 city
     home place:TRIPOLI
-    # Tripoli: a white saloon with black corners.
-    carbody saloon F2F0EA
-    mirror
-    mirrorx
-    box 0.6 0.62 1.9 0.29 0.33 0.42 1E1E22
+    # Tripoli: a white and black saloon with its lamp on the roof.
+    carbody saloon F2F0EA 1E1E22
+    box 0 1.46 -0.2 0.3 0.09 0.16 F4F0E4
 
 shape RBT_TAXI
     drives 18 city

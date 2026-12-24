@@ -268,8 +268,8 @@ shape JAPANESE_MAPLE
     # A Japanese maple: a slender twisting trunk, its layered crown blazing red.
     tube 0 0 0 0.3 1.8 0.2 0.15 5 5A4A3A
     tube 0.3 1.8 0.2 -0.5 2.6 0.5 0.08 4 5A4A3A
-    blob 0 3 0 1.8 0.9 1.8 C82A1E 0.4
-    blob 0.6 2.5 0.8 1.1 0.5 1.1 D84A1E 0.4
+    blob 0 3 0 1.8 0.9 1.8 C82A1E 0.4 leafy
+    blob 0.6 2.5 0.8 1.1 0.5 1.1 D84A1E 0.4 leafy
 
 shape OYSTER_RAFTS
     home region:JAPAN/CHUGOKU, region:JAPAN/TOHOKU, region:JAPAN/KYUSHU, region:USA/WASHINGTON | 0.004 30 110 | water free

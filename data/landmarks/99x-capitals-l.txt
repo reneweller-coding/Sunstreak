@@ -1048,13 +1048,13 @@ shape SUB_HEROES_OBELISK
     cyl 0 37.6 0 1.7 2.1 0.9 10 E8E4DA
     spire 0 38.5 0 1.9 3.6 10 D8D4C8
     box 4 1.5 -13 0.3 1.5 0.3 5A4030
-    blob 4 4.4 -13 2.6 1.7 2.6 D84830 0.7
+    blob 4 4.4 -13 2.6 1.7 2.6 D84830 0.7 leafy
     box 4 1.5 13 0.3 1.5 0.3 5A4030
-    blob 4 4.4 13 2.6 1.7 2.6 D84830 0.7
+    blob 4 4.4 13 2.6 1.7 2.6 D84830 0.7 leafy
     box -9 1.5 -9 0.3 1.5 0.3 5A4030
-    blob -9 4.4 -9 2.6 1.7 2.6 D84830 0.7
+    blob -9 4.4 -9 2.6 1.7 2.6 D84830 0.7 leafy
     box -9 1.5 9 0.3 1.5 0.3 5A4030
-    blob -9 4.4 9 2.6 1.7 2.6 D84830 0.7
+    blob -9 4.4 9 2.6 1.7 2.6 D84830 0.7 leafy
 
 shape SUB_SHARK_CROC
     # Surabaya's sign of the town: a white shark and a crocodile of stone curled against each other over a round fountain basin.

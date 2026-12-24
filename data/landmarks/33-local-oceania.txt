@@ -176,7 +176,7 @@ shape POHUTUKAWA
     tube 1 2 0 2.5 3 0.8 0.25 5 6A5A48
     tube 1 2 0 0 3.2 -1 0.25 5 6A5A48
     blob 1.5 4 0 3.5 1.5 3 2E4A2A 0.3
-    blob 1.6 4.6 0.6 2.6 0.8 2.2 C82A2A 0.4
+    blob 1.6 4.6 0.6 2.6 0.8 2.2 C82A2A 0.4 leafy
 
 shape CORRUGATED_SHEEP
     home region:NEW ZEALAND/WAIKATO, region:NEW ZEALAND/CANTERBURY, region:NEW ZEALAND/OTAGO | 0.003 4 30

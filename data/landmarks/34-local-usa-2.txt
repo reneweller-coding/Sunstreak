@@ -149,17 +149,17 @@ shape NEW_ENGLAND_STONE_WALL
     repeat 12 0 0 1
     blob 0 0.4 -5.5 0.4 0.4 0.55 8A8680 0.5
     tube -3 0 -3 -3 3 -3 0.3 6 5A4A3A
-    blob -3 5 -3 2.4 2 2.4 D84A1E 0.3
+    blob -3 5 -3 2.4 2 2.4 D84A1E 0.3 leafy
     tube -4 0 3 -4 3 3 0.3 6 5A4A3A
-    blob -4 5 3 2.2 1.9 2.2 E8902A 0.3
+    blob -4 5 3 2.2 1.9 2.2 E8902A 0.3 leafy
 
 shape FALL_MAPLES
     home region:USA/NEW HAMPSHIRE, region:USA/MAINE, region:USA/MASSACHUSETTS, region:USA/CONNECTICUT, region:USA/NEW YORK, region:USA/PENNSYLVANIA, region:USA/MICHIGAN, region:USA/WISCONSIN, region:CANADA/QUEBEC, region:CANADA/ONTARIO, region:CANADA/NEW BRUNSWICK, region:CANADA/NOVA SCOTIA | 0.008 8 80 | country autumn
     # Sugar maples in autumn: one scarlet, one orange, one golden yellow.
     tube 0 0 -4 0 3 -4 0.3 6 5A4A3A
-    blob 0 5 -4 2.4 2.2 2.4 C82A1E 0.3
+    blob 0 5 -4 2.4 2.2 2.4 C82A1E 0.3 leafy
     tube 0 0 0 0 2.6 0 0.28 6 5A4A3A
-    blob 0 4.5 0 2.2 2 2.2 E8802A 0.3
+    blob 0 4.5 0 2.2 2 2.2 E8802A 0.3 leafy
     tube 0 0 4 0 2.8 4 0.28 6 5A4A3A
     blob 0 4.8 4 2.3 2.1 2.3 E8C02A 0.3
 

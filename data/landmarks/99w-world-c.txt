@@ -769,7 +769,7 @@ shape WC_TANA_COLUMN
     ring 14 23.2 8
     cyl 0 0.2 0 0.25 0.18 2.6 5 5A4438
     ring 14 23.2 8
-    blob 0 3.8 0 2.2 1.7 2.2 8A6AC0 0.5
+    blob 0 3.8 0 2.2 1.7 2.2 8A6AC0 0.5 leafy
 
 shape WC_BAGHDAD_SHAHEED
     # The split dome: the two halves of a pointed turquoise dome set apart from each other on a round white terrace.

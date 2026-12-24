@@ -775,6 +775,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
         if ( w.size() > 1 && shapeMat( w.back(), mat ) ) w.pop_back();
         bool plain = false;   // a blob that is no foliage, whatever its green
         if ( op == "blob" && w.back() == "plain" ) plain = true, w.pop_back();
+        bool leafy = false;   // a blob that is foliage or blossom, whatever its colour
+        if ( op == "blob" && w.back() == "leafy" ) leafy = true, w.pop_back();
         auto f = [&]( size_t i ) { return i < w.size() ? std::strtof( w[i].c_str(), nullptr ) : 0.0f; };
         auto need = [&]( size_t n )
         {
@@ -1118,8 +1120,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const float   lumpy = w.size() > 8 ? f( 8 ) : 0.0f;
                 // A green ball of a tree's or a bush's size is foliage: round to the light and broken into leaves.
                 const float widest = std::max( { r.x, r.y, r.z } ), least = std::min( { r.x, r.y, r.z } );
-                const bool  leafGreen = !plain && !vehicle && mat.m_emissive == 0.0f && mat.m_gloss == 0.0f &&
-                                       green.g > green.r + 8 && green.g > green.b + 8 && least >= 0.3f * widest;
+                const bool  leafGreen = leafy || ( !plain && !vehicle && mat.m_emissive == 0.0f && mat.m_gloss == 0.0f &&
+                                                   green.g > green.r + 8 && green.g > green.b + 8 && least >= 0.3f * widest );
                 // On a trunk it is the crown of a great tree, unless there are so many that they are a wood on a hill.
                 const bool great = leafGreen && widest > 3.0f && widest <= 7.5f && p( 1 ).y - r.y > 0.8f;
                 if ( great && !rounded && greatCrowns <= 3 )
