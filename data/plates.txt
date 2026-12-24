@@ -1418,3 +1418,12 @@ code place:IZMIR | 35:760 45:60 09:45 16:20 34:20
 code place:BURSA | 16:760 10:60 11:30 34:30 35:20
 code place:ANTALYA | 07:760 34:45 06:30 32:30 15:20
 code place:SHIRAZ | ۶۳:300 ۷۳:250 ۸۳:200 ۹۳:150 ۱۱:20
+
+# Capitals K
+code place:NANJING | 苏A:930 沪A:30 京A:10 粤A:10 川A:10 浙A:10
+code place:HANGZHOU | 浙A:930 沪A:30 京A:10 粤A:10 川A:10 苏A:10
+code place:QINGDAO | 鲁B:930 京A:30 沪A:10 粤A:10 川A:10 苏A:10
+code place:XIAMEN | 闽D:930 粤A:30 京A:10 沪A:10 川A:10 浙A:10
+code place:KUNMING | 云A:930 川A:30 京A:10 沪A:10 粤A:10 苏A:10
+code place:DALIAN | 辽B:930 京A:30 沪A:10 粤A:10 川A:10 苏A:10
+code place:CHANGSHA | 湘A:930 粤A:30 京A:10 沪A:10 川A:10 苏A:10

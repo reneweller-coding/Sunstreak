@@ -213,3 +213,12 @@ place:NUKUALOFA | promenade | rail=none tree=palm boats=OUTRIGGER_CANOE
 place:PORT_MORESBY | harbour | boats=PANGA_BOAT,OUTRIGGER_CANOE
 place:VICTORIA | harbour | rail=painted paint=F0F0EC tree=palm boats=PANGA_BOAT
 place:PORT_LOUIS | harbour | rail=balustrade boats=FISHING_GOZZO,CANAL_SLOOP
+
+# Capitals K
+place:HANGZHOU    | riverside | tree=cherry rail=balustrade boats=HARBOUR_SAMPAN,BLACK_AWNING_BOAT
+place:QINGDAO     | promenade | wall=A8A298 rail=painted paint=2A5A52 beach
+place:XIAMEN      | promenade | rail=balustrade tree=palm beach boats=HARBOUR_SAMPAN
+place:DALIAN      | harbour   | boats=SQUID_BOAT,HARBOUR_SAMPAN
+place:CHANGSHA    | riverside | rail=iron tree=plane
+place:KAOHSIUNG   | promenade | rail=painted paint=E8E8F0 width=8 tree=palm boats=SQUID_BOAT
+place:PYONGYANG   | riverside | rail=balustrade tree=linden

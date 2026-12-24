@@ -245,3 +245,15 @@ SLABS    | place:NGERULMUD | DCD8CC C0BCB0 | size=1.4
 EARTH    | place:PORT_MORESBY | C09A68 A88456
 BRICK    | place:VICTORIA | B87058 98584A | kerb=F0F0EC,2A2A2E
 SETTS    | place:PORT_LOUIS | 8A847C 6A645E | size=0.5
+
+# Capitals K
+SLABS    | place:NANJING   | 8C8E88 6E706C | size=0.6
+SLABS    | place:HANGZHOU  | 9A9C96 767872 | size=0.8
+SETTS    | place:QINGDAO   | B0A494 8A7E70 | size=0.3
+TILES    | place:XIAMEN    | C8A494 9A6456 | size=0.4
+SLABS    | place:KUNMING   | B8AC94 968A74 | size=0.7
+SETTS    | place:DALIAN    | 9A9690 74706A | size=0.4
+SLABS    | place:CHANGSHA  | 6A6668 4E4A4E | size=0.6
+TILES    | place:KAOHSIUNG | B8A8A0 8A6A62 | size=0.4
+SETTS    | place:DAEGU     | B08070 8A5E52 | size=0.3
+SLABS    | place:PYONGYANG | C8C6C0 ACAAA4 | size=1.4
