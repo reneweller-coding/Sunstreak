@@ -1924,18 +1924,34 @@ void Models::buildWorldProps()
     for ( int v = 0; v < 2; ++v )
     {   // Terraced hillside: steps of crop held by walls.
         MeshBuilder &m = keyed( PropKindE::TERRACES, 0.0f, FacingE::ALONG, rgb( 112, 162, 64 ), rgb( 126, 98, 70 ) );
-        for ( int s = 0; s < 6; ++s )
+        // A low hillock cut into rounded contour steps: a riser of earth with a lip of grass, a broad level tread.
+        constexpr int   Sides = 14, Steps = 5;
+        constexpr float High = 1.1f;
+        auto ring = [v]( int s, int i, float y )
         {
-            const float f = static_cast<float>( s ), w = 26.0f - 3.6f * f, d = 16.0f - 2.2f * f, top = 3.0f * f + 0.13f;
-            m.box( Vector3{ 2.0f * f, 3.0f * f, 0 }, Vector3{ w, 1.5f, d }, keyB( 0.9f + 0.02f * s ) );
-            m.box( Vector3{ 2.0f * f, top - 0.08f + 1.5f, 0 }, Vector3{ w - 0.4f, 0.08f, d - 0.4f },
-                   keyA( 0.9f + 0.03f * ( s % 3 ) ), s % 2 && v ? Water : Mat{} );
-            // Rows of the crop on the step, where it is not under water; a lip of stone round its front.
-            if ( !( s % 2 && v ) )
-                for ( float x = -w + 1.6f; x < w - 1.0f; x += 3.2f )
-                    m.tri( Vector3{ 2.0f * f + x - 0.7f, top + 1.5f, -d + 0.6f }, Vector3{ 2.0f * f + x + 0.7f, top + 1.5f, -d + 0.6f },
-                           Vector3{ 2.0f * f + x, top + 2.1f, -d + 1.6f }, keyA( 1.12f ) );
-            m.box( Vector3{ 2.0f * f, top + 1.6f, -d + 0.2f }, Vector3{ w, 0.14f, 0.22f }, keyB( 1.12f ) );
+            const float a = 6.2831853f * static_cast<float>( i % Sides ) / Sides;
+            const float wave = 1.0f + 0.1f * std::sin( 3.0f * a + static_cast<float>( v ) + 0.6f * static_cast<float>( s ) );
+            return Vector3{ 1.2f * static_cast<float>( s ) + std::cos( a ) * ( 25.0f - 4.2f * static_cast<float>( s ) ) * wave, y,
+                            std::sin( a ) * ( 17.0f - 3.0f * static_cast<float>( s ) ) * wave };
+        };
+        for ( int s = 0; s < Steps; ++s )
+        {
+            const float foot = s == 0 ? -5.0f : High * static_cast<float>( s ), top = High * static_cast<float>( s + 1 );
+            const bool  wet = s % 2 && v;
+            for ( int i = 0; i < Sides; ++i )
+            {
+                m.quad( ring( s, i, foot ), ring( s, i + 1, foot ), ring( s, i + 1, top - 0.25f ), ring( s, i, top - 0.25f ),
+                        keyB( 0.95f + 0.04f * static_cast<float>( ( i + s ) % 3 ) ) );
+                m.quad( ring( s, i, top - 0.25f ), ring( s, i + 1, top - 0.25f ), ring( s, i + 1, top + 0.1f ), ring( s, i, top + 0.1f ),
+                        keyA( 0.82f ) );
+                m.tri( ring( s, i, top ), Vector3{ 1.2f * static_cast<float>( s ), top, 0 }, ring( s, i + 1, top ),
+                       keyA( 0.95f + 0.05f * static_cast<float>( ( i + s ) % 3 ) ), wet ? Water : Mat{} );
+                // Plants along the step's front.
+                const Vector3 p = Vector3Lerp( ring( s, i, top ), ring( s, i + 1, top ), 0.5f );
+                const Vector3 q = { p.x * 0.93f + 0.08f * static_cast<float>( s ), top, p.z * 0.9f };
+                m.tri( Vector3{ q.x - 0.7f, top, q.z }, Vector3{ q.x + 0.7f, top, q.z }, Vector3{ q.x, top + 0.55f, q.z + 0.1f },
+                       keyA( 1.15f ) );
+            }
         }
     }
     for ( int v = 0; v < 2; ++v )

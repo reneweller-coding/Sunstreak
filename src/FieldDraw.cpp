@@ -22,7 +22,8 @@ namespace
 constexpr float FlowerSway = 0.35f;                         ///< how far the wind moves the tips on a crop
 constexpr Color FieldSnow = { 236, 240, 246, 255 };         ///< snow over the fields in winter
 constexpr Color FieldWater = { 120, 150, 172, 255 };        ///< the sky in a flooded paddy
-constexpr Color Earth = { 156, 118, 78, 255 };               ///< banks and risers of earth
+constexpr Color Earth = { 156, 118, 78, 255 };             ///< banks and risers of earth
+constexpr int   FieldStepBands = 4;                          ///< the farthest band whose terraces are real steps
 constexpr Color Stone = { 150, 142, 128, 255 };             ///< dry stone
 
 /**
@@ -603,10 +604,29 @@ void fieldGroundAppend( MeshBuilder &ground, MeshBuilder &near, MeshBuilder &far
     Color       gap;
     const Color top = groundColour( field, base, colours, gap );
     const float riseNear = q.m_p[0][1].y - q.m_p[0][0].y, riseFar = q.m_p[1][1].y - q.m_p[1][0].y;
+    if ( fieldTerraced( field, q ) && q.m_band > FieldStepBands )
+    {
+        // Far off the steps are only stripes along the slope: real risers would stand there as dark walls.
+        constexpr int Stripes = 6;
+        for ( int i = 0; i < Stripes; ++i )
+        {
+            const float f0 = static_cast<float>( i ) / Stripes, f1 = static_cast<float>( i + 1 ) / Stripes;
+            FieldQuad   strip = q;
+            for ( int e = 0; e < 2; ++e )
+            {
+                strip.m_p[e][0] = Vector3Lerp( q.m_p[e][0], q.m_p[e][1], f0 );
+                strip.m_p[e][1] = Vector3Lerp( q.m_p[e][0], q.m_p[e][1], f1 );
+            }
+            strip.m_width = q.m_width / Stripes;
+            const Color c = i % 2 ? top : lerpColor( top, field.m_edge == FieldEdgeE::WALL ? Stone : Earth, 0.4f );
+            surface( ground, field, strip, c, c, 0.0f );
+        }
+        return;
+    }
     if ( fieldTerraced( field, q ) )
     {
         const int   n = stepsOf( q );
-        const Color riser = field.m_edge == FieldEdgeE::WALL ? Stone : Earth;
+        const Color riser = lerpColor( field.m_edge == FieldEdgeE::WALL ? Stone : Earth, top, 0.3f );
         // The land under the steps, so that nothing gapes.
         surface( ground, field, q, top, gap, 0.0f );
         for ( int i = 0; i < n; ++i )
