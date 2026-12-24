@@ -646,6 +646,9 @@ void Game::replayStep( float dt )
         c.m_state = o.m_state;
         c.m_down = o.m_down;
         c.m_damage = o.m_damage;
+        c.m_xOff = o.m_xOff;
+        c.m_plate = o.m_plate;
+        c.m_plateAt = o.m_plateAt;
         m_traffic.m_cars.push_back( c );
     }
     for ( const ReplayFrame::Slide &s : a.m_slides )
@@ -2173,7 +2176,7 @@ void Game::simulate( float dt, bool autopilotOn )
                     f.m_slides.push_back( { f.m_traffic.size(), c.m_speed, c.m_vx, c.m_trail } );
                 }
                 f.m_traffic.push_back( { c.m_s, c.m_x, c.m_yaw, c.m_model, c.m_lift, c.m_roll, c.m_state, c.m_down,
-                                         c.m_oncoming, c.m_damage } );
+                                         c.m_oncoming, c.m_damage, c.m_xOff, c.m_plate, c.m_plateAt } );
             }
         f.m_riders = m_traffic.m_riders;
         f.m_debris = m_traffic.m_debris;
