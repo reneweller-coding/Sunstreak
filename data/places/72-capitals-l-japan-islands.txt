@@ -1,0 +1,135 @@
+# Capitals and big cities of the tour, each with houses and a building of its own (landmarks/99x-capitals-l.txt).
+
+place NAGOYA | NAGOYA | JAPAN | NIGHT | CHUBU
+    local 名古屋
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place FUKUOKA | FUKUOKA | JAPAN | DUSK | KYUSHU
+    local 福岡
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place SENDAI | SENDAI | JAPAN | MORNING | TOHOKU
+    local 仙台
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place HIROSHIMA | HIROSHIMA | JAPAN | GOLDEN | CHUGOKU
+    local 広島
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place CEBU | CEBU | PHILIPPINES | TROPICAL | CEBU
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place SURABAYA | SURABAYA | INDONESIA | HAZE | EAST JAVA
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place GEORGE_TOWN | GEORGE TOWN | MALAYSIA | TROPICAL | PENANG
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place BRISBANE | BRISBANE | AUSTRALIA | MORNING | QUEENSLAND
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place PERTH | PERTH | AUSTRALIA | NOON | WESTERN AUSTRALIA
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place ADELAIDE | ADELAIDE | AUSTRALIA | GOLDEN | SOUTH AUSTRALIA
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440

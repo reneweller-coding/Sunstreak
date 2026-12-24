@@ -1,0 +1,140 @@
+# Capitals and big cities of the tour, each with houses and a building of its own (landmarks/99x-capitals-j.txt).
+
+place CHENNAI | CHENNAI | INDIA | TROPICAL | TAMIL NADU
+    local சென்னை
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place AHMEDABAD | AHMEDABAD | INDIA | HAZE | GUJARAT
+    local અમદાવાદ
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place PUNE | PUNE | INDIA | GOLDEN | MAHARASHTRA
+    local पुणे
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place LUCKNOW | LUCKNOW | INDIA | HAZE | UTTAR PRADESH
+    local लखनऊ
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place MALE | MALE | MALDIVES | TROPICAL
+    local މާލެ
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place NAYPYIDAW | NAYPYIDAW | MYANMAR | MORNING | NAYPYIDAW
+    local နေပြည်တော်
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place MANDALAY | MANDALAY | MYANMAR | GOLDEN | MANDALAY
+    local မန္တလေး
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place VIENTIANE | VIENTIANE | LAOS | DUSK
+    local ວຽງຈັນ
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place CHIANG_MAI | CHIANG MAI | THAILAND | MORNING | CHIANG MAI
+    local เชียงใหม่
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place HUE | HUE | VIETNAM | MIST | THUA THIEN HUE
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
