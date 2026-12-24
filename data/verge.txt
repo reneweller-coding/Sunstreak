@@ -135,7 +135,7 @@ lawn | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, countr
 marram | country:NETHERLANDS, country:DENMARK, region:GERMANY/SCHLESWIG-HOLSTEIN, region:ENGLAND/EAST OF ENGLAND | all | marram | 0.30
 
 # --- Spring woods and summer lanes
-bluebells | country:ENGLAND, country:WALES, country:SCOTLAND, country:IRELAND, country:BELGIUM | 4-5 | bluebells | 0.60 | mild
+bluebells | country:ENGLAND, country:WALES, country:SCOTLAND, country:IRELAND, country:BELGIUM | 4-5 | bluebells | 1.00 | mild
 wild garlic | country:ENGLAND, country:GERMANY, country:AUSTRIA, country:FRANCE | 4-5 | ramsons | 0.15 | mild
 cow parsley | country:ENGLAND, country:IRELAND, country:GERMANY, country:NETHERLANDS, country:DENMARK, country:FRANCE | 5-6 | cow_parsley | 0.15 | mild
 foxgloves | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:GERMANY, country:NORWAY | 6-7 | foxglove | 0.10 | mild
@@ -147,10 +147,10 @@ fallen blossom | country:JAPAN, country:SOUTH KOREA | 4 | petals_pink | 0.30
 fallen jacaranda | country:SOUTH AFRICA, country:PARAGUAY | 10-11 | petals_violet | 0.25
 
 # --- The desert in bloom: only in its weeks
-namaqualand daisies | place:NAMAQUALAND | 8-9 | desert_orange | 0.60
-namaqualand yellow | place:NAMAQUALAND | 8-9 | desert_yellow | 0.30
-namaqualand vygies | place:NAMAQUALAND | 8-9 | desert_purple | 0.10
-desert in bloom | place:ATACAMA | 9-10 | desert_purple | 0.60
+namaqualand daisies | place:NAMAQUALAND | 8-9 | desert_orange | 1.00
+namaqualand yellow | place:NAMAQUALAND | 8-9 | desert_yellow | 0.50
+namaqualand vygies | place:NAMAQUALAND | 8-9 | desert_purple | 0.20
+desert in bloom | place:ATACAMA | 9-10 | desert_purple | 1.00
 desert gold | region:USA/CALIFORNIA | 3 | desert_yellow | 0.15 | dry
 
 water hyacinth | country:INDIA, country:BANGLADESH, country:THAILAND, country:VIETNAM, country:CAMBODIA, country:MYANMAR | all | hyacinth | 0.20

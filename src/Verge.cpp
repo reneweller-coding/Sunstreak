@@ -247,13 +247,15 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
             const float ang = Tau * ( static_cast<float>( i ) + j( i ) ) / 4.0f;
             blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.06f, h * 0.55f, h * 0.7f, shade( a, 0.8f ), a );
         }
-        for ( int i = 0; i < 8; ++i )
-        {   // Small heads, each two triangles.
-            const float   ang = 2.39996f * static_cast<float>( i ), out = 0.07f + 0.04f * static_cast<float>( i );
+        for ( int i = 0; i < 12; ++i )
+        {   // Heads over a patch of a metre or so, one triangle each.
+            const float   ang = 2.39996f * static_cast<float>( i ), out = 0.19f * std::sqrt( static_cast<float>( i ) + 0.3f );
+            const float   turn = j( 40 + i ) * Tau, r = 0.11f;
             const Vector3 c = { std::cos( ang ) * out, h * ( 0.55f + 0.45f * j( 20 + i ) ), std::sin( ang ) * out };
-            const Color   col = shade( b, 0.88f + 0.24f * j( 30 + i ) );
-            m.triSmooth( { c.x - 0.055f, c.y, c.z }, { c.x, c.y + 0.02f, c.z - 0.055f }, { c.x + 0.055f, c.y, c.z }, Up, Up, Up, col, col, col );
-            m.triSmooth( { c.x - 0.055f, c.y, c.z }, { c.x + 0.055f, c.y, c.z }, { c.x, c.y - 0.02f, c.z + 0.055f }, Up, Up, Up, col, col, col );
+            const Color   col = shade( b, 0.9f + 0.22f * j( 30 + i ) );
+            m.triSmooth( { c.x + std::cos( turn ) * r, c.y, c.z + std::sin( turn ) * r },
+                         { c.x + std::cos( turn + 4.2f ) * r, c.y + 0.02f, c.z + std::sin( turn + 4.2f ) * r },
+                         { c.x + std::cos( turn + 2.1f ) * r, c.y - 0.02f, c.z + std::sin( turn + 2.1f ) * r }, Up, Up, Up, col, col, col );
         }
         break;
     case PlantShapeE::LITTER:
@@ -754,6 +756,15 @@ int vergeScatter( const VergeCell &cell, MeshBuilder &out, int budget )
         const float yaw = leaning ? 0.9f + 0.6f * hashFloat( cell.m_seed + 7, k ) : hashFloat( cell.m_seed + 7, k ) * Tau;
         plantAppend( out, line->m_look, cell.m_ground( u, d ), yaw, scale, variant, cell.m_soil.a ? &cell.m_soil : nullptr );
         ++placed;
+        // Flowers of a carpet come in patches: two more beside the first.
+        for ( int n = 1; n <= 2 && PlantTable[static_cast<size_t>( line->m_look )].m_shape == PlantShapeE::CARPET && placed < budget; ++n )
+        {
+            const float u2 = u + ( n == 1 ? 1.1f : -0.9f ), d2 = d + 0.7f * static_cast<float>( n );
+            if ( u2 < 0.0f || u2 > cell.m_length || d2 > cell.m_reach || ( cell.m_free && !cell.m_free( u2, d2 ) ) ) continue;
+            plantAppend( out, line->m_look, cell.m_ground( u2, d2 ), yaw + 2.1f * static_cast<float>( n ), scale, variant + static_cast<uint64_t>( n ),
+                         cell.m_soil.a ? &cell.m_soil : nullptr );
+            ++placed;
+        }
     }
     return placed;
 }
