@@ -22,8 +22,6 @@ place ADDIS_ABABA | ADDIS ABABA | ETHIOPIA | MORNING | ADDIS ABABA
     p BROADLEAF 0.02 4 40
     c 4E8A38
     landmark WC_ADDIS_LION 24 36
-    landmark WC_ADDIS_LION 24 36
-    landmark WC_ADDIS_CATHEDRAL 44 60
     landmark WC_ADDIS_CATHEDRAL 44 60
     scatter BUNNA_CEREMONY 0.008 3 8
     scatter CORN_ROASTER 0.008 2 6
@@ -51,8 +49,6 @@ place ACCRA | ACCRA | GHANA | TROPICAL
     p BROADLEAF 0.02 5 50
     c 3E8034
     landmark WC_ACCRA_ARCH 16 22
-    landmark WC_ACCRA_ARCH 16 22
-    landmark WC_ACCRA_LIGHTHOUSE 14 26
     landmark WC_ACCRA_LIGHTHOUSE 14 26
     scatter BEACHED_PIROGUES 0.012 10 40
     scatter FANTASY_COFFINS 0.006 3 8
@@ -82,8 +78,7 @@ place KINSHASA | KINSHASA | DR CONGO | HAZE | KINSHASA
     p JUNGLE_TREE 0.02 20 120
     p BROADLEAF 0.04 4 40
     c 2E6E2A
-    landmark WC_KIN_TOWER 70 110
-    landmark WC_KIN_TOWER 70 110
+    landmark WC_KIN_TOWER 70 100 0.6
     landmark WC_KIN_STEAMER 40 70
     floating
     landmark WC_KIN_STEAMER 40 70
@@ -115,8 +110,6 @@ place LUANDA | LUANDA | ANGOLA | GOLDEN | LUANDA
     c C8D8E0
     p PALM 0.08 3 24
     landmark WC_LUANDA_FORT 60 80
-    landmark WC_LUANDA_FORT 60 80
-    landmark WC_LUANDA_MAUSOLEUM 80 130
     landmark WC_LUANDA_MAUSOLEUM 80 130
     scatter BEACHED_PIROGUES 0.008 10 40
     scatter HEAD_TRAY_SELLERS 0.01 2 6
@@ -143,7 +136,6 @@ place MAPUTO | MAPUTO | MOZAMBIQUE | NOON | MAPUTO
     p PALM 0.025 4 40
     p BROADLEAF 0.03 5 40
     c 8A68C0
-    landmark WC_MAPUTO_STATION 28 40
     landmark WC_MAPUTO_STATION 28 40
     landmark WC_MAPUTO_BRIDGE 90 140
     floating
@@ -174,8 +166,6 @@ place ANTANANARIVO | ANTANANARIVO | MADAGASCAR | GOLDEN | ANALAMANGA
     c 4E7A34
     p PINE 0.015 30 160
     landmark WC_TANA_ROVA 80 120
-    landmark WC_TANA_ROVA 80 120
-    landmark WC_TANA_COLUMN 34 50
     landmark WC_TANA_COLUMN 34 50
     scatter POUSSE_POUSSE 0.01 2 5
     scatter ZEBU_CART 0.006 2 6
@@ -204,8 +194,6 @@ place BAGHDAD | BAGHDAD | IRAQ | HAZE | BAGHDAD
     p GLASS_TOWER 0.004 80 220
     c D8CCB0
     landmark WC_BAGHDAD_SHAHEED 56 80
-    landmark WC_BAGHDAD_SHAHEED 56 80
-    landmark WC_BAGHDAD_GATE 26 40
     landmark WC_BAGHDAD_GATE 26 40
     scatter TANNUR_BAKER 0.006 2 6
     scatter SHISHA_CAFE 0.006 3 8
@@ -233,8 +221,6 @@ place DAMASCUS | DAMASCUS | SYRIA | GOLDEN
     p BROADLEAF 0.02 5 40
     c 5A7E38
     landmark WC_DAMASCUS_MOSQUE 44 62
-    landmark WC_DAMASCUS_MOSQUE 44 62
-    landmark WC_DAMASCUS_SOUQ 20 32
     landmark WC_DAMASCUS_SOUQ 20 32
     scatter SAJ_STALL 0.008 2 6
     scatter MINT_TEA_TERRACE 0.006 3 8
@@ -263,8 +249,6 @@ place AMMAN | AMMAN | JORDAN | DESERT
     p CYPRESS 0.012 6 60
     p OLIVE 0.015 10 70
     landmark WC_AMMAN_THEATRE 40 60
-    landmark WC_AMMAN_THEATRE 40 60
-    landmark WC_AMMAN_CITADEL 45 75
     landmark WC_AMMAN_CITADEL 45 75
     scatter FALAFEL_STAND 0.008 2 6
     scatter OLIVE_OIL_STALL 0.006 2 6
@@ -296,10 +280,7 @@ place MUSCAT | MUSCAT | OMAN | DESERT | MUSCAT
     c 74503C
     p DATE_PALM 0.02 4 30
     landmark WC_MUSCAT_JALALI 55 90
-    landmark WC_MUSCAT_JALALI 55 90
     landmark WC_MUSCAT_MIRANI 55 90
-    landmark WC_MUSCAT_MIRANI 55 90
-    landmark WC_MUSCAT_BURNER 30 55
     landmark WC_MUSCAT_BURNER 30 55
     scatter DHOW 0.008 40 140
     floating
