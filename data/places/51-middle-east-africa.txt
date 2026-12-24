@@ -18,6 +18,7 @@ place RIYADH | RIYADH | SAUDI ARABIA | DESERT | RIYADH
     landmark KINGDOM_CENTRE 200 300 0.7
     scatter TOWER_HOUSE 0.03 8 70
     c 9A6A44
+    landmark THIN_RIYADH_MASMAK 20 40
 
 place ALULA | ALULA | SAUDI ARABIA | GOLDEN | MEDINA
     local العلا
