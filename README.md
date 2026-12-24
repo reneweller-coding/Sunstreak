@@ -539,7 +539,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --model-sheet NAME            testing: a sheet of models up close instead of the game: cars, bodies, bikes,
                                   drives1.., traffic1|2, police, scooters, trucks, people1..3, heads, seated, hitch,
                                   scenes1.., regions1..4, towns1.., roadside1.., boats1.., trains, animals1..,
-                                  ornaments
+                                  ornaments, plates1.. (the number plates)
     --sound-test NAME FILE.wav    testing: write a sound of the places to a file and end; the names mix (several at
                                   once) and list (print the names, no file) are special
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any
@@ -638,6 +638,9 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `streetscape.txt`: the look of the streets: KIND | WHERE | WHAT. The kinds are `lamp` (a shape of
   `landmarks/97-street-lamps.txt`, with `reach=` for the place of its light), `wires` (tangle, tidy, loose, tram, none),
   `tree` (the street trees in pits at the kerb) and `furniture` (groups of shapes on the pavement).
+- `plates.txt`: the number plates: `plate | letters | code | visitors | never`, WHERE as in `life.txt`; the format is
+  described at its top. Signs beyond the Latin letters are traced into `plate-glyphs.txt` by
+  `tools/make_plate_glyphs.py`: run it after adding one.
 - `shops.txt`: the shops: the trades and the goods they put out, the words for them in each language, and how the shops of
   a country look (signs, colours, awnings, doors, shutters). `shop-words.txt` holds the words as filled letters; it is
   written by `tools/make_signs.py --shops`, run it after adding a word.

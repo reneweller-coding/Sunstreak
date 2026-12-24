@@ -1,0 +1,59 @@
+# Number plates of the world. A small working set; the full table replaces this file.
+# plate WHERE | PATTERN[:WEIGHT] ... | SHAPE | face RRGGBB [rear RRGGBB] ink RRGGBB [rim RRGGBB] [fade RRGGBB] | DECOR; ... | for KIND ... [share N]
+#   @ local code, A letter, 9 digit, 1 digit 1..9, ~ script letter, _ gap, * seal, / second line, $ region name
+# letters WHERE | LETTERS [| script X Y Z]
+# code WHERE | CODE:WEIGHT ...
+# visitors WHERE | COUNTRY:PERCENT ...
+# never | GROUPS
+
+plate all | AA_999 | long | face F0F0EC ink 18181C |
+plate fleet:NORTH_AMERICA | 1AAA999 | wide | face F0F0EC ink 1A2450 | sticker corner C8302A
+plate fleet:ARABIA | 99999 | long | face F0F0EC ink 18181C |
+
+plate country:GERMANY | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F0F0EC ink 141416 rim 141416 | band left 003399 D stars; seal C8302A E8C020; tuv
+plate country:GERMANY | @*AA_99 | small | face F0F0EC ink 141416 rim 141416 | band left 003399 D stars; seal C8302A E8C020; tuv | for two-wheeler
+code country:GERMANY | B:8 HH:5 M:5 K:4 F:3 S:3 H:2 D:2 L:2
+code place:BREMEN | HB:78 OHZ:7 VER:6 DEL:5 OL:4
+code region:GERMANY/BAVARIA | M:40 N:10 A:8 R:6 WÜ:5 RO:5 TÖL:4 FÜ:4
+visitors country:GERMANY | NETHERLANDS:1 POLAND:2 DENMARK:1
+
+plate country:FRANCE | AA-999-AA | long | face F0F0EC ink 141416 | band left 003399 F stars; band right 003399; code right
+code country:FRANCE | 75:20 69:10 13:10 59:8 33:6 31:6
+
+plate country:ITALY | AA_999AA | long | face F0F0EC ink 141416 | band left 003399 I stars; band right 003399; code right
+code country:ITALY | RM:25 MI:25 NA:10 TO:10 FI:8 BO:6
+visitors country:ITALY | GERMANY:2 AUSTRIA:1
+
+plate country:ENGLAND | AA99_AAA | long | face F0F0EC rear FACE1E ink 141416 |
+
+plate country:SWITZERLAND | @*999999:3 @*99999:2 | long | face F0F0EC ink 141416 | shield left D52B1E FFFFFF; shield right F0F0EC 1A4A9A D52B1E
+code country:SWITZERLAND | ZH:30 BE:20 VD:12 GE:10 LU:8 SG:8
+
+plate country:AUSTRIA | @*999_AA | long | face F0F0EC ink 141416 | line top C8102E; line bottom C8102E; band left 003399 A stars; shield right C8102E FFFFFF
+code country:AUSTRIA | W:30 G:12 L:12 S:10 I:10
+
+plate country:JAPAN | @_500/~_99-99 | half | face F0F0EC ink 146E3C |
+plate country:JAPAN | @_580/~_99-99 | half | face FACE1E ink 141416 | | for kei
+plate country:JAPAN | @_100/~_99-99 | half | face 146E3C ink F0F0EC | | for truck taxi bus
+letters country:JAPAN | ABCDE | script さ す せ そ た ち つ て と な に ぬ ね の は ひ ふ ほ ま み む め も や ゆ ら り る ろ
+code country:JAPAN | 品川:20 横浜:12 名古屋:8 大阪:10 京都:6 札幌:6
+
+plate country:CHINA | @·A9999 | cn | face 1D4FA8 ink F6F6F2 rim F6F6F2 |
+plate country:CHINA | @·A9999 | cn | face F0C020 ink 141416 rim 141416 | | for truck bus
+plate country:CHINA | @·D99999 | cn | face F0F0EC ink 141416 fade 5AC46A | | for electric share 30
+code country:CHINA | 京A:20 沪A:20 粤B:15 川A:10 浙A:10 苏A:10
+
+plate region:USA/CALIFORNIA | 1AAA999 | wide | face F0F0EC ink 1A2450 | band top F0F0EC CALIFORNIA ink C8302A; sticker corner C8302A
+plate country:USA | AAA_9999 | wide | face F0F0EC ink 1A2450 | band top 1A2450 $ ink F0F0EC; sticker corner C8302A
+
+plate country:INDIA | @_AA_9999 | long | face F0F0EC ink 141416 | band left 003399 IND
+plate country:INDIA | @_AA_9999 | long | face FACE1E ink 141416 | band left 003399 IND | for truck taxi bus
+code country:INDIA | DL-1C:20 MH-12:20 RJ-14:15 KA-05:15 UP-32:10
+
+plate country:BRAZIL | AAA9A99 | long | face F0F0EC ink 141416 | band top 003399 BRASIL; flag right H 009C3B FFDF00 009C3B
+
+plate country:RUSSIA | A999AA | long | face F0F0EC ink 141416 rim 141416 | code right; flag right H F0F0EC 0039A6 D52B1E
+letters country:RUSSIA | ABEKMHOPCTYX
+code country:RUSSIA | 77:25 78:15 16:6 116:6 23:6
+
+never | SS SA NS KZ HJ SD ASS SEX FUK

@@ -1133,7 +1133,7 @@ void Game::draw()
                                             Color{ 255, 30, 18, 120 }, 0.15f, height } );
             // An indicator: amber at the front and the back corner of its side, on and off.
             const bool hazard = c.hazard();
-            const float blink = m_time * 1.5f + static_cast<float>( c.m_plate ) * 0.37f + ( hazard ? m_hazardPhase : 0.0f );
+            const float blink = m_time * 1.5f + static_cast<float>( c.m_plate % 256u ) * 0.37f + ( hazard ? m_hazardPhase : 0.0f );
             if ( ( c.m_signal != 0 || hazard ) && blink - std::floor( blink ) < 0.5f )
                 for ( float side : { -1.0f, 1.0f } )
                 {

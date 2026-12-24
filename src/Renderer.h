@@ -16,6 +16,7 @@
 #include "Games.h"
 #include "Models.h"
 #include "Pedestrians.h"
+#include "PlateDraw.h"
 #include "Particles.h"
 #include "Profiler.h"
 #include "Traffic.h"
@@ -315,6 +316,8 @@ private:
     };
     std::unordered_map<uint64_t, Figure> m_figures;    ///< the figures of the people on foot, one per look, made as drawn
     uint32_t m_figureFrame = 0;       ///< counts the frames, to tell which figures are out of use
+    PlateCache m_plateCache;          ///< the number plates of the vehicles in view
+    int        m_plateYear = 2026;    ///< the computer's year, for the inspection discs
     double   m_figureMs = 0.0;        ///< milliseconds this frame has spent building figures (figureMesh)
     std::unordered_map<uint64_t, Mesh> m_ballMeshes;   ///< the balls of the games, one per colour and size, made as drawn
     std::unordered_map<uint64_t, Mesh> m_dogMeshes;    ///< the parts of the free dogs, one per coat and part, made as drawn

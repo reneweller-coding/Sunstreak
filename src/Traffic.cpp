@@ -1119,7 +1119,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         if ( laneClosedAhead( track, c.m_s - 40.0, lane, 80.0 ) || !laneFree( lane, c.m_s, nullptr ) ) continue;
         c.m_lane = lane;
         c.m_x = laneCenter( lane, seg.m_lanes, seg.m_halfWidth );
-        c.m_plate = static_cast<uint8_t>( roadCustoms( spawnPlace.m_country ).m_plate );
+        c.m_plate = static_cast<uint32_t>( hash64( static_cast<uint64_t>( c.m_s * 64.0 ) ) );
+        c.m_plateAt = spawnId;
         int swarm = 0;
         c.m_model = vehicle( m_rng, seg.m_lanes >= 3, swarm );
         const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
@@ -1196,7 +1197,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                         vm.m_pace;
                     c.m_speed = c.m_cruise;
                     c.m_yaw = Tau * 0.5f;
-                    c.m_plate = static_cast<uint8_t>( roadCustoms( spawnPlace.m_country ).m_plate );
+                    c.m_plate = static_cast<uint32_t>( hash64( static_cast<uint64_t>( ( c.m_s + 4096.0 ) * 64.0 ) ^
+                                                               ( static_cast<uint64_t>( lane ) << 40 ) ) );
+                    c.m_plateAt = spawnId;
                     // Dense traffic: now and then the last of a few is in a hurry and overtakes the others, out in
                     // the player's half while the way is clear there (below).
                     if ( m_oncoming >= 3 && k == count - 1 && k > 0 && ( test || m_rngOncoming.chance( 0.45f ) ) )
@@ -1246,7 +1249,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             c.m_cruise = cruise;
             c.m_speed = cruise;
             c.m_passed = behind;
-            c.m_plate = static_cast<uint8_t>( roadCustoms( place.m_country ).m_plate );
+            c.m_plate = static_cast<uint32_t>( hash64( static_cast<uint64_t>( c.m_s * 64.0 ) + 7u ) );
+            c.m_plateAt = track.stageBiome( track.stageAt( c.m_s ) );
             m_cars.push_back( c );
         }
     }

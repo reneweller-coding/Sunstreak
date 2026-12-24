@@ -10,6 +10,7 @@
 #pragma once
 
 #include "Local.h"
+#include "Plates.h"
 #include "Biome.h"
 #include "MeshBuilder.h"
 
@@ -180,6 +181,7 @@ struct ParkedModel
     float       m_length = 4.0f;   ///< metres
     float       m_width = 1.8f;    ///< metres
     uint32_t    m_fleets = 0;      ///< the regions it belongs to (a bit per FleetE; 0: everywhere)
+    Vector2     m_ends{};          ///< where its rear and its front plate sit (z)
 };
 
 /** @brief A traffic vehicle's mesh and size. */
@@ -214,6 +216,7 @@ struct VehicleModel
     Color     m_helmet2{};            ///< and helmet
     uint8_t   m_load = 0;             ///< what is on its rack (LoadE), which tumbles off in a crash (0: nothing)
     bool      m_group = false;        ///< comes in small groups (touring motorcycles)
+    PlateKindE m_plateKind = PlateKindE::CAR;   ///< whose plates it carries (lorries and two-wheelers by their flags)
 };
 
 /**
@@ -442,11 +445,10 @@ public:
 
     /**
      * @brief Builds the player's number plate (again if it changed).
-     * @param[in] style  the plate's style (its country's)
-     * @param[in] code   the country's letters in the EU band (empty: none)
-     * @param[in] text   what it says (empty: no plate)
+     * @param[in] country  the home country (empty: no plate)
+     * @param[in] text     what it says (empty: no plate)
      */
-    void buildPlayerPlate( PlateE style, const std::string &code, const std::string &text );
+    void buildPlayerPlate( const std::string &country, const std::string &text );
 
     std::array<MeshBuilder, 96>
         m_post;   ///< delineator post by style (postStyle() in Local.h: scheme * 8 + body) and side (the traffic's own 0, the other 1): style * 2 + side
@@ -475,6 +477,7 @@ public:
     std::vector<ParkedModel>  m_parked;   ///< what parks along a town's streets: everyday cars, and what each region drives
     std::vector<MeshBuilder> m_parkedBodies;   ///< the everyday bodies in key colours, per BodyE parked and from afar
     std::vector<Vector2>     m_parkedSizes;    ///< their width and length, per BodyE
+    std::vector<Vector2>     m_parkedEnds;     ///< where their rear and front plates sit (z), per BodyE
     std::vector<std::vector<int>>
         m_signatureModel;   ///< per signatureShapes(): its traffic models, one a paint
     std::vector<int>          m_creatureModel;       ///< per data shape: its traffic model if it swims (-1: none)
@@ -498,7 +501,6 @@ public:
     std::array<Mesh, 7>              m_debris{};   ///< pieces off a crash: a mirror, a hubcap, a strip of bumper, the loads
     std::array<Mesh, 2>              m_arrowBoard{};   ///< roadworks board, arrow left / right
     Mesh                             m_shadow{};       ///< unit blob shadow
-    std::array<Mesh, 7>              m_plates{};       ///< number plates by style (PlateE), facing -z
     MeshBuilder                      m_camera;         ///< a speed camera on its post, facing -z
 
 private:

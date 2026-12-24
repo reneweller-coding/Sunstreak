@@ -52,16 +52,11 @@ const CustomsMapT &customs()
                     ++g_roadErrors;
                     continue;
                 }
-                static const char *const plates[] = { "WHITE", "EU", "UK", "US", "YELLOW", "JP", "BLACK" };
                 static const char *const styles[] = { "SCOOTERS", "CHAOS", "TRACTORS", "ROADTRAINS" };
                 int                      style = -1;
                 if ( head[0] == "style" && head.size() == 2 )
                     for ( int k = 0; k < 4; ++k )
                         if ( head[1] == styles[k] ) style = k;
-                int plate = -1;
-                if ( head[0] == "plates" && head.size() == 2 )
-                    for ( int k = 0; k < static_cast<int>( PlateE::COUNT ); ++k )
-                        if ( head[1] == plates[k] ) plate = k;
                 int lamp = -1;
                 if ( head[0] == "lamps" && head.size() == 2 )
                 {
@@ -95,7 +90,7 @@ const CustomsMapT &customs()
                                     value > 0.0f && ( head.size() == 2 || ( key == "concrete" && head.size() == 3 ) );
                 const bool figure = ( key == "waters" || key == "plastic" ) && head.size() == 2;   // 0 is a figure
                 const bool kerbs = key == "kerbs" && head.size() == 3 && head[1].size() == 6 && head[2].size() == 6;
-                if ( !flag && !number && !figure && !kerbs && plate < 0 && style < 0 && lamp < 0 && post < 0 )
+                if ( !flag && !number && !figure && !kerbs && style < 0 && lamp < 0 && post < 0 )
                 {
                     ++g_roadErrors;
                     continue;
@@ -117,7 +112,6 @@ const CustomsMapT &customs()
                     if ( key == "board" ) c.m_board = true;
                     if ( key == "tolls" ) c.m_tolls = true;
                     if ( key == "cameras" ) c.m_cameras = true;
-                    if ( plate >= 0 ) c.m_plate = static_cast<PlateE>( plate );
                     if ( lamp >= 0 ) c.m_lamp = static_cast<uint8_t>( lamp );
                     if ( post >= 0 ) c.m_post = static_cast<uint8_t>( post );
                     if ( key == "quality" ) c.m_quality = value;
@@ -321,21 +315,6 @@ bool stagePolice( const Track &track, int stage, double &s, float &side )
         if ( clearAt( track, s ) && clearAt( track, s + 60.0 ) && gravelAt( track, s ) <= 0.0f ) return true;
     }
     return false;
-}
-
-std::string plateCode( const char *country )
-{
-    static const std::pair<const char *, const char *> codes[] = {
-        { "GERMANY", "D" },  { "AUSTRIA", "A" },   { "FRANCE", "F" },       { "ITALY", "I" },      { "SPAIN", "E" },
-        { "PORTUGAL", "P" }, { "BELGIUM", "B" },   { "NETHERLANDS", "NL" }, { "LUXEMBOURG", "L" }, { "IRELAND", "IRL" },
-        { "POLAND", "PL" },  { "CZECHIA", "CZ" },  { "SLOVAKIA", "SK" },    { "SLOVENIA", "SLO" }, { "CROATIA", "HR" },
-        { "HUNGARY", "H" },  { "ROMANIA", "RO" },  { "BULGARIA", "BG" },    { "GREECE", "GR" },    { "CYPRUS", "CY" },
-        { "MALTA", "M" },    { "ESTONIA", "EST" }, { "LATVIA", "LV" },      { "LITHUANIA", "LT" }, { "FINLAND", "FIN" },
-        { "SWEDEN", "S" },   { "DENMARK", "DK" },
-    };
-    for ( const auto &[name, code] : codes )
-        if ( country && std::string( country ) == name ) return code;
-    return {};
 }
 
 std::string countryFromLocale()

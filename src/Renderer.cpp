@@ -13,6 +13,7 @@
 
 #include "Shaders.h"
 
+#include <ctime>
 #include <rlgl.h>
 
 namespace sunstreak
@@ -31,6 +32,7 @@ constexpr int   ShadowSize = 2048;       ///< shadow map resolution
 constexpr float ShadowExtent = 160.0f;   ///< the shadow map's side (m)
 constexpr int   ShadowSlot = 10;         ///< texture unit of the shadow map
 constexpr double CarFar = 45.0;          ///< beyond this a vehicle is drawn with its far mesh
+constexpr double PlateNear = 60.0;       ///< beyond this a number plate is bars, not letters
 constexpr double FigureNear = 35.0;      ///< within this a person is drawn with all of their shape
 
 /**
@@ -249,6 +251,8 @@ void Renderer::drawMany( const Mesh &mesh, const std::vector<Matrix> &transforms
 
 void Renderer::init()
 {
+    const std::time_t now = std::time( nullptr );
+    if ( const std::tm *date = std::localtime( &now ) ) m_plateYear = 1900 + date->tm_year;
     m_gpu.init();
     g_uniforms.clear();   // the numbers of unloaded shaders are used again
     m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, ( std::string( shaders::WorldFs ) + PavingGlsl ).c_str() );
@@ -302,6 +306,7 @@ void Renderer::unload()
     m_keyedParts.clear();
     for ( auto &[key, figure] : m_figures ) UnloadMesh( figure.m_mesh );
     m_figures.clear();
+    m_plateCache.clear();
     for ( auto &[key, mesh] : m_dogMeshes ) UnloadMesh( mesh );
     m_dogMeshes.clear();
     for ( auto &[key, mesh] : m_ballMeshes ) UnloadMesh( mesh );
@@ -780,6 +785,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     const Shader      &s = m_world.m_shader;
     m_figureMs = 0.0;
     ++m_figureFrame;
+    m_plateCache.frame();
 
     Camera3D c3{};
     c3.position = Vector3{ 0, 0, 0 };
@@ -972,23 +978,30 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                     MatrixMultiply( MatrixTranslate( 0.0f, vm.m_light.y - 0.12f, -vm.m_length * 0.5f + 0.15f ), m ) );
             }
             const double ahead = c.m_s - playerS;
-            if ( !c.m_animal && !c.m_down && c.m_plate < models.m_plates.size() &&
-                 ( c.m_oncoming ? std::abs( ahead ) < 90.0 : ahead > -10.0 && ahead < 90.0 ) )
+            if ( !c.m_animal && !c.m_down && !c.m_swim && ahead > -10.0 && ahead < 90.0 )
             {
-                // Its number plate behind, in the country's style; what comes the other way shows the one at its front
-                // until it has gone by.
-                const bool front = c.m_oncoming && ahead > 0.0;
-                Pose       plate = p;
-                if ( front )
+                // Its number plates: behind, and on what comes the other way the one at its front until it has gone by.
+                const bool       two = model.m_twoWheeler;
+                const PlateKindE kind = two               ? PlateKindE::TWO_WHEELER
+                                        : model.m_truck && model.m_plateKind == PlateKindE::CAR ? PlateKindE::TRUCK
+                                                                                                : model.m_plateKind;
+                const bool       front = c.m_oncoming && ahead > 0.0 && !two;
+                // (A swarm's scooters share a number: where each rides in its lane tells them apart.)
+                const uint64_t number = c.m_plate + static_cast<uint64_t>( std::lround( c.m_xOff * 1000.0f ) ) * 4099u;
+                const Mesh    *mesh = m_plateCache.mesh( number, c.m_plateAt, kind, !front, std::abs( ahead ) < PlateNear,
+                                                         m_plateYear );
+                if ( mesh )
                 {
-                    plate = roadPose( track, c.m_s, c.m_x, c.m_yaw + wobble + Tau * 0.5f );
-                    plate.m_pos.m_y += static_cast<double>( c.m_lift );
+                    float up = front ? 0.42f : 0.5f, back = c.m_length * 0.5f + 0.02f;
+                    if ( two && model.m_tailLamp.z < 0.0f )
+                    {   // Under its one tail lamp.
+                        up = model.m_tailLamp.y - 0.17f;
+                        back = -model.m_tailLamp.z + 0.015f;
+                    }
+                    const Matrix local = front ? MatrixMultiply( MatrixRotateY( PI ), MatrixTranslate( 0.0f, up, back ) )
+                                               : MatrixTranslate( 0.0f, up, -back );
+                    DrawMesh( *mesh, m_material, MatrixMultiply( local, leanMatrix( c, p, origin ) ) );
                 }
-                const float back = c.m_length * 0.5f + 0.02f, up = front ? 0.42f : 0.5f;
-                plate.m_pos.m_x -= static_cast<double>( plate.m_forward.x * back - plate.m_up.x * up );
-                plate.m_pos.m_y -= static_cast<double>( plate.m_forward.y * back - plate.m_up.y * up );
-                plate.m_pos.m_z -= static_cast<double>( plate.m_forward.z * back - plate.m_up.z * up );
-                DrawMesh( models.m_plates[c.m_plate], m_material, poseMatrix( plate, origin ) );
             }
             if ( c.m_lift < 0.5f && !c.m_swim ) shadows.push_back( { p, c.m_width, c.m_length } );
         }
@@ -1181,6 +1194,14 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         if ( c.m_flash >= 0 )
             DrawMesh( models.m_policeFlash[static_cast<size_t>( flashMesh( vm.m_lamps, c.m_flash & 1 ) )], m_material,
                       MatrixMultiply( MatrixTranslate( vm.m_light.x, vm.m_light.y, vm.m_light.z ), m ) );
+        if ( std::abs( c.m_s - playerS ) < 90.0 )
+        {   // A patrol car's plate, the same all chase long while it stays at one place.
+            const BiomeE at = track.stageBiome( track.stageAt( c.m_s ) );
+            if ( const Mesh *mesh = m_plateCache.mesh( 0x90000u + static_cast<uint64_t>( c.m_model ), at, PlateKindE::CAR,
+                                                       true, std::abs( c.m_s - playerS ) < PlateNear, m_plateYear ) )
+                DrawMesh( *mesh, m_material,
+                          MatrixMultiply( MatrixTranslate( 0.0f, 0.5f, -( vm.m_length * 0.5f + 0.02f ) ), m ) );
+        }
         shadows.push_back( { p, vm.m_width, vm.m_length } );
     }
     for ( const CarDraw &c : in.m_cars )
