@@ -124,6 +124,7 @@ struct Accent
     MarkE    m_mark;   ///< its mark
 };
 
+/** @brief The letters the game puts marks on. */
 constexpr Accent Accents[] = {
     { 0xC0, 'A', MarkE::GRAVE },     { 0xC1, 'A', MarkE::ACUTE },      { 0xC2, 'A', MarkE::CIRCUMFLEX },
     { 0xC3, 'A', MarkE::TILDE },     { 0xC4, 'A', MarkE::DIAERESIS },  { 0xC5, 'A', MarkE::RING },
