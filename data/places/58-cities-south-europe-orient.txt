@@ -1,127 +1,267 @@
 # New towns of the world tour, each with a building of its own (landmarks/58-cities-south-europe-orient.txt).
 
 place FLORENCE | FLORENCE | ITALY | GOLDEN | TUSCANY
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    pollution 55
+    cobbles
+    sky 7AA8D8 F4DCB0
+    ranges 7A8A8A A8B4C0 6
+    land 7E9258 748850 8A9A64
+    hills 22 8 10
+    drive 2 1.0 0.97 3
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.15 ARCH B89C74
+    p ROW_HOUSES 0.17 4 32
+    c E0B878 A8583A
+    p CYPRESS 0.06 14 140
+    p UMBRELLA_PINE 0.012 30 160
+    p OLIVE 0.02 20 120
+    p BROADLEAF 0.03 6 60
+    c 5E8A40
+    p CHURCH 0.003 40 160
+    c D8C4A0 A8583A
+    landmark FLORENCE_DUOMO 55 90 0.85
+    landmark FLORENCE_PONTE_VECCHIO 30 55
+    scatter VESPA_SCOOTER 0.02 0.5 3
+    scatter CYPRESS_ALLEY 0.006 40 120
+    scatter ROMAN_DRINKING_FOUNTAIN 0.004 2 6
 
 place NAPLES | NAPLES | ITALY | NOON | CAMPANIA
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 60
+    cobbles
+    sky 4A90E0 D8E8F4
+    ranges 6A7A90 98ACC4 7
+    sea 0 1 -8
+    water 2266A0
+    land 8A9058 7E8450 9A9470
+    hills 16 9 -2
+    drive 2 1.1 0.97 3
+    bends 0.4 0.35 0.3
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 3 30
+    c E8A088 A85438
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p UMBRELLA_PINE 0.03 8 90
+    p PALM 0.02 2 20
+    p SAILBOAT 0.012 50 250
+    floating
+    p BOAT 0.02 20 120
+    c F0F0F0 2A5A9A
+    floating
+    landmark NAPLES_CASTEL_NUOVO 30 55
+    landmark VESUVIUS 380 450
+    scatter LAUNDRY_LINES 0.02 4 14
+    scatter VESPA_SCOOTER 0.05 0.5 3
+    scatter SCOOTER_ROW 0.006 1 4
 
 place SEVILLE | SEVILLE | SPAIN | GOLDEN | ANDALUSIA
-    land 7E9258 748850 88946A
+    pollution 45
+    cobbles
+    sky 4A8CE0 F8E0B0
+    land C0A468 B49A60 A8A474
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 32
+    c F4F0E4 B8623C
+    p PALM 0.04 3 40
+    p BROADLEAF 0.02 6 60
+    c 4E8A38
+    p CHURCH 0.003 40 160
+    c E8D0A0 B8623C
+    landmark SEVILLE_GIRALDA 35 60
+    landmark SEVILLE_TORRE_DEL_ORO 18 35
+    landmark SEVILLE_PLAZA_ESPANA 45 65
+    scatter ORANGE_TREE_ROW 0.03 1.5 6
+    scatter FIAKER_CARRIAGE 0.014 2 8
+    scatter PLAZA_FOUNTAIN 0.004 8 25
 
 place PORTO | PORTO | PORTUGAL | MORNING
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 30
+    cobbles
+    sky 8AB4DC F0E4D4
+    fog 0.0009 D8DCE0
+    ranges 68806A 98A8A8 5
+    sea 0 1 -12
+    fresh
+    water 33565A
+    land 6E8A50 648046 888A78
+    hills 28 22 -2
+    drive 2 1.0 0.96 9
+    bends 0.45 0.45 0.55
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 3 28
+    c D89058 A8503A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.03 10 80
+    c 4E8440
+    p CHURCH 0.004 30 140
+    c E8E4D8 A8503A
+    landmark PORTO_DOM_LUIS 60 100 0.9
+    floating
+    landmark PORTO_CLERIGOS 24 45
+    scatter RABELO_BOAT 0.02 40 120
+    scatter LISBON_TRAM 0.008 1 5
 
 place TBILISI | TBILISI | GEORGIA | GOLDEN
     local თბილისი
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
-    posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    pollution 55
+    sky 6A9CD4 F4D8A8
+    ranges 8A7A6A B0A8A8 9
+    land 9A8A58 8E8050 9A8A6A
+    hills 24 24 8
+    drive 2 1.1 0.96 6
+    bends 0.45 0.45 0.4
+    lamps 32
+    p ROW_HOUSES 0.17 4 30
+    c D89060 8A4A38
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 5A8A3A
+    p CYPRESS 0.012 20 100
+    p ROCK 0.02 30 140
+    c 8A7862
+    p CHURCH 0.003 40 150
+    c C8A070 8A5040
+    landmark TBILISI_NARIKALA 80 130
+    landmark TBILISI_METEKHI 30 55
+    landmark TBILISI_BATHS 18 35
+    scatter CHURCHKHELA_STALL 0.012 2 6
+    scatter POMEGRANATE_STALL 0.006 2 6
+    scatter URBAN_GONDOLA 0.006 20 70
 
 place BEIRUT | BEIRUT | LEBANON | MORNING
     local بيروت
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 80
+    sky 5A98E0 E8ECE8
+    ranges 8A90A0 B8C4D4 10
+    sea 0 1 -9
+    water 1E6A9A
+    land B0A078 A49670 B0A488
+    hills 14 8 -2
+    drive 3 1.2 0.95 3
+    bends 0.4 0.35 0.25
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.14 4 30
+    c E0D0AC B04830
+    p FLAT_HOUSE 0.04 8 60
+    c E0D4B4 B04830
+    p GLASS_TOWER 0.012 40 200
+    c E8E8E4
+    p PALM 0.07 2 20
+    p SAILBOAT 0.008 60 250
+    floating
+    landmark BEIRUT_RAOUCHE 55 80
+    floating
+    landmark BEIRUT_BLUE_MOSQUE 24 45
+    scatter SAJ_STALL 0.008 2 6
+    scatter SATELLITE_DISH_ROOFS 0.004 20 60
 
 place CAIRO | CAIRO | EGYPT | HAZE | CAIRO
     local القاهرة
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 97
+    sky 9AB4D0 E8D0A8
+    fog 0.0016 D8C4A0
+    sea 0 1 -5
+    fresh
+    water 6A6A48
+    land C8A878 BC9C6E B8A080
+    drive 3 1.3 0.95 0
+    bends 0.3 0.25 0.1
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.2 BEAM B8AC98
+    p ROW_HOUSES 0.17 4 30
+    c C0A880 8A7A60
+    p FLAT_HOUSE 0.04 8 60
+    c B86848 8A7A60
+    p DATE_PALM 0.05 2 25
+    p MOSQUE 0.004 40 200
+    c D8C4A0 8A9A8A
+    landmark CAIRO_CITADEL 70 120
+    landmark CAIRO_TOWER 90 150 0.8
+    scatter FELUCCA 0.02 40 140
+    scatter DONKEY_CART 0.012 1 5
+    scatter SATELLITE_DISH_ROOFS 0.006 20 60
 
 place FEZ | FEZ | MOROCCO | GOLDEN | FES-MEKNES
     local فاس
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 60
+    cobbles
+    sky 5A90D8 F4D8A8
+    ranges A89478 C8BCA8 7
+    land B89860 AC8E58 B49C74
+    hills 20 12 14
+    drive 2 0.6 0.96 8
+    bends 0.45 0.4 0.3
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 3 30
+    c D0A468 2E7A58
+    p FLAT_HOUSE 0.05 8 70
+    c C89860 2E7A58
+    p OLIVE 0.015 30 150
+    p DATE_PALM 0.008 6 60
+    p MOSQUE 0.004 30 160
+    c D8B480 2E7A58
+    landmark FEZ_BAB_BOUJELOUD 14 24
+    scatter TANNERY_VATS 0.012 8 30
+    scatter DONKEYS 0.014 1 6
+    scatter TAGINE_POTTERY_STALL 0.012 2 6
+    scatter ZELLIGE_FOUNTAIN 0.006 2 6
+    scatter SPICE_CONES_STALL 0.008 2 6
 
 place SANAA | SANAA | YEMEN | GOLDEN | SANAA
     local صنعاء
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 65
+    sky 3E7CD0 F0D4A8
+    ranges 8A6A58 B09488 14
+    land B8946A AC8860 A89070
+    hills 8 4 4
+    drive 2 0.8 0.95 3
+    bends 0.3 0.3 0.1
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    sand
+    p ROW_HOUSES 0.19 3 45
+    c A8623C F4F0E6
+    p FLAT_HOUSE 0.06 8 80
+    c B07048 F4F0E6
+    p DATE_PALM 0.012 8 60
+    p ROCK 0.012 60 200
+    c 9A7A60
+    landmark SANAA_BAB_AL_YEMEN 22 40
+    landmark SANAA_MINARET 14 40
+    scatter DONKEY_CART 0.008 1 5
+    scatter SPICE_CONES_STALL 0.012 2 6
+    scatter CLAY_POT_STALL 0.008 2 6
 
 place TEL_AVIV | TEL AVIV | ISRAEL | NOON
     local תל אביב
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 45
+    sky 4C96E8 DCEAF4
+    sea 1 0 -4
+    water 1A72A8
+    land C8B48C BCA882 C8B890
+    drive 3 1.2 0.96 0
+    bends 0.3 0.25 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.15 5 30
+    c F4F2EA D8D4C8
+    p FLAT_HOUSE 0.04 8 60
+    c F0ECE0 D8D4C8
+    p GLASS_TOWER 0.008 70 250
+    c 8AB0C8
+    p PALM 0.07 1.5 14
+    p BROADLEAF 0.03 4 40
+    c 3E7A34
+    p SAILBOAT 0.01 60 250
+    floating
+    landmark TEL_AVIV_AZRIELI 130 190 0.8
+    landmark TEL_AVIV_PROMENADE 2 6
+    scatter SURF_LIFESAVING_TOWER 0.008 10 30

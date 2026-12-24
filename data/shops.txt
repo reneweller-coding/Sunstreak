@@ -282,3 +282,9 @@ look | fleet:EASTERN | lang=ru signs=PAINTED,LIGHTBOX,ENAMEL colours=1C58A0/F8F6
 look | country:UKRAINE | lang=uk signs=PAINTED,LIGHTBOX,ENAMEL colours=1C58A0/F8E890,F0C828/1C3C8C,2A7050/F4F0E0,F0ECE0/1C2C5C awning=0.25 door=GLASS,WOOD goods=0.5 cross=1
 look | country:ESTONIA, country:LATVIA, country:LITHUANIA, country:GEORGIA, country:ARMENIA, country:AZERBAIJAN, country:TURKMENISTAN | lang=en signs=PAINTED,GILT colours=2A4A6A/F0EAD8,7A2A22/F0E6CC,2E4A38/EDE4C8 awning=0.25 door=WOOD,GLASS goods=0.4 cross=0.5
 look | country:MONGOLIA, country:KAZAKHSTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:UZBEKISTAN | lang=ru signs=PAINTED,LIGHTBOX,BANNER colours=1C78B8/F8F6EC,C83028/F8F4E8,2A8A58/F4F0E0 awning=0.3 door=GATE,GLASS goods=0.55 extra=CARPETS,SACKS,FRUIT cross=0.5
+
+# ---- Florence to Sanaa and Tel Aviv (package new-south) ----
+
+look | place:NAPLES | lang=it signs=PAINTED,ENAMEL,WALL colours=1E5A8A/F2E6C4,7E2A1C/F2E6C4,E6D9B8/5A2A1A awning=0.7 shade=PLAIN,STRIPE*2 door=WOOD,GLASS shutter=0.2 goods=0.85 extra=FRUIT,CAFE cross=1
+look | place:TBILISI | lang=en signs=PAINTED,GILT colours=6A2A2A/F0E6CC,2E5A5A/EDE4C8,5A3A22/F0E6CC awning=0.3 door=WOOD*2,GLASS goods=0.7 extra=CARPETS,POTTERY,FRUIT cross=0.5
+look | place:SANAA | lang=ar signs=PAINTED,WALL colours=F4F0E6/6A2A14,2A5A4A/F4F0E6,1E4E8C/F4F0E6 awning=0.15 shade=PLAIN door=WOOD*3,GATE shutter=0.15 goods=0.9 extra=SPICES,COPPER,POTTERY,SCARVES cross=0.3
