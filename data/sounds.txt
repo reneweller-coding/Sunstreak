@@ -11,6 +11,8 @@
 # how often a source stands beside a kilometre of road (at most 5), LOUDNESS 0 to 1, REACH the metres within which it
 # is heard (80 to 900). At most three sources sound at a time, the loudest.
 
+# Real cities H
+church_bells   | place:SANTORINI, place:ANDORRA, place:WINTER_VILLAGE | town | dawn,day,dusk | 0.35 | 0.70 | 600
 # Bells and gongs.
 church_bells   | fleet:EUROPE, fleet:BRITISH, -country:TURKEY, -country:GREENLAND | village,shape:CHURCH | day,dusk | 0.30 | 0.80 | 600
 church_bells   | fleet:EUROPE, fleet:BRITISH, -country:TURKEY | town | day,dusk | 0.15 | 0.70 | 500
