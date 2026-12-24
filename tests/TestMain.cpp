@@ -2746,13 +2746,13 @@ int main( int argc, char **argv )
             const int sweden = wearing( FleetE::EUROPE, "SWEDEN", nullptr, false, fair );
             const int haiti = wearing( FleetE::LATIN, "HAITI", nullptr, false, dark );
             const int argentina = wearing( FleetE::LATIN, "ARGENTINA", nullptr, false, dark );
-            auto sari = []( const Look &l ) { return l.m_full == FullE::SARI; };
+            auto inSari = []( const Look &l ) { return l.m_full == FullE::SARI; };
             auto conical = []( const Look &l ) { return l.m_head == HeadE::CONICAL; };
             auto fur = []( const Look &l ) { return l.m_head == HeadE::USHANKA; };
             auto robe = []( const Look &l ) { return !l.m_female && l.m_full == FullE::ROBE; };
             auto scarf = []( const Look &l ) { return l.m_female && l.m_head == HeadE::HEADSCARF; };
-            const int saris = wearing( FleetE::SOUTH_ASIA, "PAKISTAN", nullptr, false, sari ) +
-                              wearing( FleetE::SOUTH_ASIA, "BHUTAN", nullptr, false, sari );
+            const int saris = wearing( FleetE::SOUTH_ASIA, "PAKISTAN", nullptr, false, inSari ) +
+                              wearing( FleetE::SOUTH_ASIA, "BHUTAN", nullptr, false, inSari );
             const int hatsVietnam = wearing( FleetE::SOUTHEAST_ASIA, "VIETNAM", nullptr, false, conical );
             const int hatsThailand = wearing( FleetE::SOUTHEAST_ASIA, "THAILAND", nullptr, false, conical );
             const int furRomania = wearing( FleetE::EASTERN, "ROMANIA", nullptr, true, fur );

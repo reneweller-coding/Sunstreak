@@ -21,9 +21,12 @@ Every town now has a face of its own, and the country between the towns looks li
   road.
 - **Everyone in their own clothes:** all countries of the tour now have lines of their own for what people wear, 57 more
   than before, from the Comoros to Slovakia.
+- **Walls and cars show where you are:** soot in smoggy towns, streaks of damp in Kolkata, plaster coming off in Venice,
+  Naples and Havana, dust in Cairo and Agadez, dirty cars on dusty roads and road salt in a northern winter; Switzerland,
+  Japan and Singapore stay freshly painted.
 - **Weather keeps people in:** nobody sits outside a cafe in the rain any more, and hardly anybody in the frost.
 - **For tinkerers:** WHERE is written the same way in every data file (`data/README.txt`); new are `fields.txt`,
-  `farm.txt`, `fieldwork.txt`, `machines.txt` and `flora.txt`.
+  `farm.txt`, `fieldwork.txt`, `machines.txt`, `flora.txt` and `upkeep.txt`.
 - A photo is titled with the landmark's name alone, without the abbreviations of the data files.
 - **Repaired:** the daily challenges and the career points no longer overlap on the records screen.
 - **Speed:** on a Steam Deck (75 % resolution, no shadows) the places measured take 2.0 to 2.8 ms a frame by day, at night

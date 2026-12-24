@@ -716,6 +716,9 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   its top. An environment variable tries it out: `SUNSTREAK_LIFE=football` (or several kinds with commas) bakes those
   kinds in turn in every cell where they can stand, `SUNSTREAK_LIFE=off` bakes none, `SUNSTREAK_LIFE=list` prints where
   the data's own scenes stand.
+- `upkeep.txt`: how clean or worn a place is: `walls KIND AMOUNT | WHERE` for soot, damp, peeling plaster and dust on the
+  houses, `fresh PCT | WHERE` for the share of freshly painted ones, `cars PCT AMOUNT | WHERE` for the dirt on the cars.
+  Without a line the program derives it from the air, the climate and the roads of the place.
 - `roads.txt`: each country's road customs: miles per hour, speed limit boards, toll plazas, speed cameras, number
   plates; how its roads are built and kept: quality, lane width, shoulders, kerbs, road studs, concrete, gravel; and
   how its traffic drives: how much of it (Numbeo's traffic index) and its ways (scooters, chaos, tractors, road trains);
