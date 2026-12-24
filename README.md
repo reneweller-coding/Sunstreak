@@ -389,8 +389,8 @@ chicken buses in Latin America, auto rickshaws, scooters and decorated trucks in
 Southeast Asia, kei trucks in Japan, road trains in the outback, matatus and land cruisers in Africa and Arabia, boxy
 saloons and marshrutkas in the east, tractors on European country roads, all with the country's number plates (the
 EU's blue band, Britain's yellow, America's coloured top, Japan's small green). Which everyday cars make up the rest,
-and in which paints, is set for each region of the world and for 42 countries of their own (`data/traffic.txt`); the
-parked cars follow the same mix. Out in the country the animals of the
+and in which paints, is set for each region of the world and for every country (`data/traffic.txt`), and so is how many
+scooters and motorcycles are out; the parked cars follow the same mix. Out in the country the animals of the
 place cross the road, announced as they come: cattle and sheep (which like to stop in the middle), kangaroos, moose,
 camels, elephants, zebras, llamas, bison, reindeer and yaks. After each place sign the speed limit stands, in miles per
 hour in the United States and Britain and on a white board in North America; toll plazas cross the roads of France,
@@ -544,9 +544,10 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
                                   once) and list (print the names, no file) are special
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any
     --camera 0..4                 chase, far, bumper or cockpit camera; 4 from above (screenshots)
-    --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway|village
+    --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway|village|mark:NAME:METRES
                                  start just before the first tunnel, bridge, landmark (or the second), fork, undersea
-                                 portal (or inside, or before its far portal), ferry or crest
+                                 portal (or inside, or before its far portal), ferry or crest, or so many metres before
+                                 the first stage's landmark of that name
     --season spring|summer|autumn|winter   that season (testing)
     --date MM-DD                  that date, for the seasons and the festivals (testing)
     --weather clear|rain|storm|fog|snow|sand|monsoon   that weather all the way (testing)
@@ -598,7 +599,8 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   stay; the records keep places by their IDs.
 - `countries.txt`: each country's side of the road, vehicles, markings, signs, radio station, flag and landmass.
 - `traffic.txt`: the everyday cars of each region and country: the paints, and per `fleet:` or `country:` how often each
-  body and paint comes, the share of lorries and that of the region's own models; the format is described at its top.
+  body and paint comes, the share of lorries, that of the region's own models and that of the two-wheelers with their
+  kinds; the format is described at its top.
 - `animals.txt`: the animals, one `species` block each (spine, legs, tail, horns, colours, coat pattern), some as
   copies of others; the word `animal` of the shape language places them.
 - `route.txt`: the order of the world tour and where each place is; the forks are found from it (where the country or
@@ -626,8 +628,9 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   30-year climatology, made by `world_data.py` in the WorldData tools); places without a line keep the seasons of their
   latitude.
 - `people.txt`: what people wear: the everyday clothes of the twelve regions of the world, the traditional dress of some
-  fifty countries and of some of their regions (with the share of the people who wear it), skin and hair tones, the
-  headwear and loads; the format is described at its top. The pedestrians are dressed from it.
+  fifty countries and of some of their regions (with the share of the people who wear it), skin and hair for countries
+  and for regions of large ones, the headwear and loads; the format is described at its top. The pedestrians and the
+  riders of the two-wheelers are dressed from it.
 - `architecture.txt`: how the towns are built: KINDS | WHERE | SHAPES (| OPTION). It puts shapes of `landmarks/` in the
   place of the general buildings the places name (`ROW_HOUSES`, `FLAT_HOUSE`, `GLASS_TOWER`, `PANEL_BLOCK`,
   `SUPERTALL`), by country, region or place; WHERE is written as in `life.txt`, the most particular line counts. `lot=N`

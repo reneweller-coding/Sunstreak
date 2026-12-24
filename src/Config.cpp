@@ -294,7 +294,18 @@ LaunchOptions parseCommandLine( int argc, char **argv )
         }
         else if ( a == "--find" )
         {
-            const std::string what = next();
+            std::string what = next();
+            if ( what.rfind( "mark:", 0 ) == 0 )
+            {
+                // mark:NAME or mark:NAME:METRES: that far before the landmark of this name
+                o.m_findName = what.substr( 5 );
+                if ( const size_t colon = o.m_findName.find( ':' ); colon != std::string::npos )
+                {
+                    o.m_findBefore = static_cast<float>( std::atof( o.m_findName.c_str() + colon + 1 ) );
+                    o.m_findName.resize( colon );
+                }
+                what = "mark";
+            }
             o.m_find = what == "tunnel"       ? 1
                        : what == "bridge"     ? 2
                        : what == "landmark"   ? 3
@@ -314,6 +325,7 @@ LaunchOptions parseCommandLine( int argc, char **argv )
                        : what == "gallery"    ? 17
                        : what == "runway"     ? 18
                        : what == "village"    ? 19
+                       : what == "mark"       ? 20
                                               : 0;
         }
         else if ( a == "--camera" )

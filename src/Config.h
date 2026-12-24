@@ -99,6 +99,8 @@ struct LaunchOptions
     std::string m_soundTestFile;       ///< to this WAV
     int         m_find =
         0;   ///< start before the first 1 tunnel, 2 bridge, 3/4 landmark, 5 fork, 6 sea portal, 7 in it, 8 its far portal, 9 ferry (testing)
+    std::string m_findName;             ///< start before the landmark of this name (m_find 20, testing)
+    float       m_findBefore = 70.0f;   ///< that many metres before it
     int  m_weather = -1;     ///< a weather front all the way (WeatherE, testing; -1: as it comes)
     int  m_timeOfDay = -1;   ///< the time of day for this start (Settings::m_timeOfDay; -1: the settings')
     int  m_rally = -1;       ///< start this rally (0-based; -1: none)

@@ -1441,6 +1441,27 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             }
         m_options.m_find = 0;
     }
+    if ( m_options.m_find == 20 )
+    {
+        // Testing: start a few metres before the first stage's landmark of the given name.
+        Track           probe( setup.m_seed, params, m_options.m_startBiome );
+        const BiomeDef &def = biomeDef( probe.stageBiome( 0 ) );
+        bool            foundMark = false;
+        for ( size_t r = 0; r < def.m_props.size() && !foundMark; ++r )
+        {
+            const PropRule &pr = def.m_props[r];
+            if ( pr.m_kind != PropKindE::LANDMARK || pr.m_perStage <= 0 || pr.m_variant < 0 ||
+                 landmarkName( pr.m_variant ) != m_options.m_findName )
+                continue;
+            bool       right = false;
+            const long local = landmarkSpot( setup.m_seed, r, 0, 0, probe.stageSegments( 0 ), right );
+            startS = std::max( params.m_startLine - 9.0, static_cast<double>( local ) * SegmentLength -
+                                                             static_cast<double>( m_options.m_findBefore ) );
+            foundMark = true;
+        }
+        if ( !foundMark ) std::fprintf( stderr, "--find: no landmark %s at this place\n", m_options.m_findName.c_str() );
+        m_options.m_find = 0;
+    }
     if ( m_options.m_find != 0 )
     {
         // Testing: start shortly before the first tunnel, bridge, crest or pass summit.
