@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-i.txt).
 
 place PENDJARI | PENDJARI | BENIN | HAZE
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -10,6 +12,8 @@ place PENDJARI | PENDJARI | BENIN | HAZE
     p GRASS_TUFT 0.3 1 50
 
 place NIOKOLO_KOBA | NIOKOLO KOBA | SENEGAL | GOLDEN
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -19,6 +23,8 @@ place NIOKOLO_KOBA | NIOKOLO KOBA | SENEGAL | GOLDEN
     p GRASS_TUFT 0.3 1 50
 
 place TAI | TAI | IVORY COAST | MIST | BAS-SASSANDRA
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -28,6 +34,8 @@ place TAI | TAI | IVORY COAST | MIST | BAS-SASSANDRA
     p FERN 0.2 1 20
 
 place MOLE | MOLE | GHANA | GOLDEN
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -37,6 +45,8 @@ place MOLE | MOLE | GHANA | GOLDEN
     p GRASS_TUFT 0.3 1 50
 
 place YANKARI | YANKARI | NIGERIA | HAZE | BAUCHI
+park savanna
+parkname GAME RESERVE
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -46,6 +56,8 @@ place YANKARI | YANKARI | NIGERIA | HAZE | BAUCHI
     p GRASS_TUFT 0.3 1 50
 
 place ZAKOUMA | ZAKOUMA | CHAD | GOLDEN | SALAMAT
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -55,6 +67,8 @@ place ZAKOUMA | ZAKOUMA | CHAD | GOLDEN | SALAMAT
     p GRASS_TUFT 0.3 1 50
 
 place ODZALA | ODZALA | CONGO | MIST | CUVETTE-OUEST
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -64,6 +78,8 @@ place ODZALA | ODZALA | CONGO | MIST | CUVETTE-OUEST
     p FERN 0.2 1 20
 
 place WAZA | WAZA | CAMEROON | DESERT | FAR NORTH
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -73,6 +89,8 @@ place WAZA | WAZA | CAMEROON | DESERT | FAR NORTH
     p GRASS_TUFT 0.3 1 50
 
 place OUTAMBA | OUTAMBA | SIERRA LEONE | MIST
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -83,6 +101,8 @@ place OUTAMBA | OUTAMBA | SIERRA LEONE | MIST
     p FERN 0.15 1 20
 
 place ICHKEUL | LAKE ICHKEUL | TUNISIA | MORNING
+park wetland
+parkname NATIONAL PARK
     local إشكل
     land 7A9A50 6E8E48 8A9A58
     hills 3 0 0 0.3

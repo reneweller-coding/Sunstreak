@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-d.txt).
 
 place CAIRNGORMS | CAIRNGORMS | SCOTLAND | OVERCAST
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -11,6 +13,8 @@ place CAIRNGORMS | CAIRNGORMS | SCOTLAND | OVERCAST
     p ROCK 0.08 3 60
 
 place KILLARNEY | KILLARNEY | IRELAND | RAIN
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -21,6 +25,8 @@ place KILLARNEY | KILLARNEY | IRELAND | RAIN
     p FERN 0.15 1 20
 
 place TEIDE | TEIDE | SPAIN | DESERT | CANARY ISLANDS
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -31,6 +37,8 @@ place TEIDE | TEIDE | SPAIN | DESERT | CANARY ISLANDS
     p ROCK 0.08 3 60
 
 place DONANA | DONANA | SPAIN | GOLDEN | ANDALUSIA
+park wetland
+parkname NATIONAL PARK
     land 7A9A50 6E8E48 8A9A58
     hills 3 0 0 0.3
     drive 2 0.2 0.95 4
@@ -41,6 +49,8 @@ place DONANA | DONANA | SPAIN | GOLDEN | ANDALUSIA
     c 5E8A44
 
 place MADRIU | MADRIU VALLEY | ANDORRA | ALPINE
+park mountain
+parkname WORLD HERITAGE VALLEY
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -51,6 +61,8 @@ place MADRIU | MADRIU VALLEY | ANDORRA | ALPINE
     p ROCK 0.08 3 60
 
 place PENEDA_GERES | PENEDA GERES | PORTUGAL | MORNING
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -61,6 +73,8 @@ place PENEDA_GERES | PENEDA GERES | PORTUGAL | MORNING
     p ROCK 0.08 3 60
 
 place ECRINS | ECRINS | FRANCE | ALPINE | PROVENCE
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -71,6 +85,8 @@ place ECRINS | ECRINS | FRANCE | ALPINE | PROVENCE
     p ROCK 0.08 3 60
 
 place BERCHTESGADEN | BERCHTESGADEN | GERMANY | ALPINE | BAVARIA
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -81,6 +97,8 @@ place BERCHTESGADEN | BERCHTESGADEN | GERMANY | ALPINE | BAVARIA
     p ROCK 0.08 3 60
 
 place SWISS_PARK | IL FUORN | SWITZERLAND | MORNING
+park mountain
+parkname SWISS NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -91,6 +109,8 @@ place SWISS_PARK | IL FUORN | SWITZERLAND | MORNING
     p ROCK 0.08 3 60
 
 place ETNA | MOUNT ETNA | ITALY | GOLDEN | SICILY
+park mountain
+parkname REGIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14

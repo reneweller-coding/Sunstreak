@@ -14,7 +14,7 @@ shape CORN_MAZE
     box -1 0.3 -3 0.6 0.3 1 D8C070
 
 shape ROADRUNNER
-    home region:USA/ARIZONA, region:USA/NEW MEXICO, region:USA/TEXAS, region:USA/NEVADA, region:USA/CALIFORNIA, region:MEXICO/SONORA, region:MEXICO/CHIHUAHUA | 0.002 0.5 5 | arid free
+    home region:USA/ARIZONA, region:USA/NEW MEXICO, region:USA/TEXAS, region:USA/NEVADA, region:USA/CALIFORNIA, region:MEXICO/SONORA, region:MEXICO/CHIHUAHUA | 0.002 0.5 5 | arid free park
     # A roadrunner dashing along the verge: a long-legged streaky brown bird with a crest and a long tail held up behind.
     animal roadrunner 0 0 0 90 run scale 1.23 coat 8A7050
 
@@ -178,7 +178,7 @@ person 0.75 0 -0.7 180 stoop child top coat C82A2A bottom trousers 2A2A3A hat be
     blob -1.5 1.2 0 0.3 0.5 0.3 E8E8E8 glass
 
 shape SPANISH_MOSS_OAKS
-    home region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/LOUISIANA, region:USA/FLORIDA, region:USA/MISSISSIPPI, region:USA/ALABAMA | 0.004 3 30 | country
+    home region:USA/GEORGIA, region:USA/SOUTH CAROLINA, region:USA/LOUISIANA, region:USA/FLORIDA, region:USA/MISSISSIPPI, region:USA/ALABAMA | 0.004 3 30 | country park
     # Live oaks draped in Spanish moss: massive low trees with wide spreading limbs, long grey beards of moss hanging from every branch.
     tube 0 0 0 0 2.5 0 0.6 7 5A4A38
     tube 0 2.2 0 4 3.8 0.5 0.3 5 5A4A38
@@ -214,7 +214,7 @@ shape FLAMINGO_LAWN
     fronds 0.8 6 2.5 9 2.5 0.6 3E7A2A
 
 shape KUDZU_GHOSTS
-    home region:USA/GEORGIA, region:USA/ALABAMA, region:USA/MISSISSIPPI, region:USA/TENNESSEE, region:USA/SOUTH CAROLINA, region:USA/NORTH CAROLINA, region:USA/KENTUCKY | 0.004 3 30 | country
+    home region:USA/GEORGIA, region:USA/ALABAMA, region:USA/MISSISSIPPI, region:USA/TENNESSEE, region:USA/SOUTH CAROLINA, region:USA/NORTH CAROLINA, region:USA/KENTUCKY | 0.004 3 30 | country park
     # Kudzu swallowing the edge of the woods: trees, poles and an old shed all smothered under one green blanket of vines, like ghosts.
     blob -3 3 -6 2 3 2 4A8A2A 0.3
     blob -4 4 0 2.4 4 2.2 4A8A2A 0.3
@@ -373,7 +373,7 @@ shape MANATEE
     blob 0.8 0.05 2.8 0.25 0.22 0.25 7A7A74
 
 shape FRIGATEBIRDS
-    home BELIZE, region:MEXICO/YUCATAN, country:ECUADOR, PANAMA, BAHAMAS, ANTIGUA AND BARBUDA, KIRIBATI, SEYCHELLES, COSTA RICA | 0.002 4 40 | coast free
+    home BELIZE, region:MEXICO/YUCATAN, country:ECUADOR, PANAMA, BAHAMAS, ANTIGUA AND BARBUDA, KIRIBATI, SEYCHELLES, COSTA RICA | 0.002 4 40 | coast free park
     # Frigatebirds over a mangrove: black birds with long angled wings and forked tails hanging in the wind, a male puffing out his red throat on a branch.
     blob -3 1.5 0 2.5 1.5 4 2A5A3A 0.4
     animal frigatebird -2.6 3.02 0 0 fly scale 1.3
@@ -417,7 +417,7 @@ cyl -0.6 0 0 0.16 0.16 0.4 8 6A4A2A
     cyl 0.3 0.78 0.3 0.04 0.04 0.15 6 C82A2A
 
 shape SEA_TURTLES
-    home region:MEXICO/QUINTANA ROO, country:COSTA RICA, MALAYSIA, SRI LANKA, OMAN, region:AUSTRALIA/QUEENSLAND, country:SURINAME, NICARAGUA, region:BRAZIL/BAHIA, region:USA/HAWAII | 0.002 4 30 | coast
+    home region:MEXICO/QUINTANA ROO, country:COSTA RICA, MALAYSIA, SRI LANKA, OMAN, region:AUSTRALIA/QUEENSLAND, country:SURINAME, NICARAGUA, region:BRAZIL/BAHIA, region:USA/HAWAII | 0.002 4 30 | coast park
     # Sea turtles hauling up the beach at dawn: big shells dragging tracks through the sand towards the dunes, one digging her nest.
     blob 0 0.02 0 3 0.02 6 E8D8B0
     repeat 3 1.5 0 3
@@ -426,7 +426,7 @@ shape SEA_TURTLES
     box -2 0.03 -1 0.4 0.01 1.4 C8B890
 
 shape ORCA
-    home region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, country:NORWAY, ICELAND, NEW ZEALAND, region:ARGENTINA/CHUBUT, region:USA/ALASKA | 0.002 40 140 | water free
+    home region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, country:NORWAY, ICELAND, NEW ZEALAND, region:ARGENTINA/CHUBUT, region:USA/ALASKA | 0.002 40 140 | water free park
     # A pod of orcas surfacing: tall black dorsal fins slicing the water, a black and white back rolling over between them.
     repeat 4 0 0 6
     tri 0 0 -9 0 2 -9.3 0 0 -8 1E1E1E
@@ -435,14 +435,14 @@ shape ORCA
     blob 0.2 0.1 0 0.4 0.2 1.4 F2F2F2
 
 shape SEA_OTTERS
-    home region:USA/CALIFORNIA, region:USA/ALASKA, region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, region:RUSSIA/FAR EAST | 0.002 35 100 | water free
+    home region:USA/CALIFORNIA, region:USA/ALASKA, region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, region:RUSSIA/FAR EAST | 0.002 35 100 | water free park
     # Sea otters floating on their backs in the kelp, paws together, one cracking a shell on its chest.
     blob 0 0.02 0 4 0.02 6 3A5A3A
     repeat 5 0.8 0 1.6
     animal otter -2 0.08 -3 90 swim scale 1.3 coat 6A4A30
 
 shape BALD_EAGLE
-    home region:USA/ALASKA, region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, region:USA/MINNESOTA, region:USA/WISCONSIN, region:USA/MAINE, region:CANADA/NOVA SCOTIA, region:USA/MONTANA, region:USA/IDAHO | 0.002 3 25 | country free
+    home region:USA/ALASKA, region:CANADA/BRITISH COLUMBIA, region:USA/WASHINGTON, region:USA/MINNESOTA, region:USA/WISCONSIN, region:USA/MAINE, region:CANADA/NOVA SCOTIA, region:USA/MONTANA, region:USA/IDAHO | 0.002 3 25 | country free park
     # A bald eagle perched on a dead snag: dark brown body, snow-white head and tail, a hooked yellow beak watching the river.
     tube 0 0 0 0 7 0 0.3 5 9A9080
     tube 0 6 0 1 6.5 0 0.08 3 9A9080
@@ -458,12 +458,12 @@ shape OSPREY_NEST_PLATFORM
     blob 0.3 9.95 0.05 0.08 0.08 0.08 F2F2F2
 
 shape COYOTE
-    home USA, MEXICO, region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN | 0.002 1 15 | arid free
+    home USA, MEXICO, region:CANADA/ALBERTA, region:CANADA/SASKATCHEWAN | 0.002 1 15 | arid free park
     # A coyote trotting along the edge of the desert road: a lean tawny-grey dog with big ears and a bushy black-tipped tail.
     animal coyote 0 0 0 90 walk coat A8906A
 
 shape RACCOON
-    home USA, CANADA | 0.002 0.5 8 | country free
+    home USA, CANADA | 0.002 0.5 8 | country free park
     # A raccoon on the lid of a trash can at the end of a driveway: a grey bandit with a black mask and a ringed tail.
     cyl 0 0 0 0.3 0.28 0.9 12 6A6A6A
     animal raccoon 0 0.9 0 90 sit scale 0.79 coat 8A8680

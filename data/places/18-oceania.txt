@@ -88,6 +88,9 @@ place ROTORUA | ROTORUA | NEW ZEALAND | MIST | BAY OF PLENTY
     p HOUSE 0.01 8 60
 
 place FIORDLAND | FIORDLAND | NEW ZEALAND | RAIN | SOUTHLAND
+park forest
+parkname NATIONAL PARK
+roam deer 2 5 15 40 graze 1
     rain 0.5
     land 3E7A3A 387034 4A6A48
     hills 50 40 40

@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-k.txt).
 
 place KHAO_YAI | KHAO YAI | THAILAND | MIST | NAKHON RATCHASIMA
+park jungle
+parkname NATIONAL PARK
     local เขาใหญ่
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
@@ -11,6 +13,8 @@ place KHAO_YAI | KHAO YAI | THAILAND | MIST | NAKHON RATCHASIMA
     p FERN 0.2 1 20
 
 place PHONG_NHA | PHONG NHA | VIETNAM | MIST | QUANG BINH
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -20,6 +24,8 @@ place PHONG_NHA | PHONG NHA | VIETNAM | MIST | QUANG BINH
     p FERN 0.2 1 20
 
 place NAM_HA | NAM HA | LAOS | MIST
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -30,6 +36,8 @@ place NAM_HA | NAM HA | LAOS | MIST
     p FERN 0.15 1 20
 
 place CARDAMOMS | CARDAMOM MOUNTAINS | CAMBODIA | TROPICAL
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -39,6 +47,8 @@ place CARDAMOMS | CARDAMOM MOUNTAINS | CAMBODIA | TROPICAL
     p FERN 0.2 1 20
 
 place TAMAN_NEGARA | TAMAN NEGARA | MALAYSIA | TROPICAL | PAHANG
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -48,6 +58,8 @@ place TAMAN_NEGARA | TAMAN NEGARA | MALAYSIA | TROPICAL | PAHANG
     p FERN 0.2 1 20
 
 place KINABALU | MOUNT KINABALU | MALAYSIA | MORNING | SABAH
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -58,6 +70,8 @@ place KINABALU | MOUNT KINABALU | MALAYSIA | MORNING | SABAH
     p ROCK 0.08 3 60
 
 place GUNUNG_LEUSER | GUNUNG LEUSER | INDONESIA | MIST | NORTH SUMATRA
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -67,6 +81,8 @@ place GUNUNG_LEUSER | GUNUNG LEUSER | INDONESIA | MIST | NORTH SUMATRA
     p FERN 0.2 1 20
 
 place ULU_TEMBURONG | ULU TEMBURONG | BRUNEI | MIST
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -76,6 +92,8 @@ place ULU_TEMBURONG | ULU TEMBURONG | BRUNEI | MIST
     p FERN 0.2 1 20
 
 place MACRITCHIE | MACRITCHIE | SINGAPORE | TROPICAL
+park forest
+parkname NATURE RESERVE
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -86,6 +104,8 @@ place MACRITCHIE | MACRITCHIE | SINGAPORE | TROPICAL
     p FERN 0.15 1 20
 
 place NINO_KONIS | NINO KONIS SANTANA | EAST TIMOR | MORNING
+park coast
+parkname NATIONAL PARK
     land 7A9A58 6E8E50 8A9A68
     hills 14 4 4
     drive 2 0.2 0.95 7

@@ -87,7 +87,7 @@ shape ROUND_WATCHTOWER
     box 1.95 4 0 0.1 0.6 0.4 5A3A22
 
 shape IMPALA_HERD
-    home KENYA, TANZANIA, BOTSWANA, ZAMBIA, ZIMBABWE, SOUTH AFRICA, NAMIBIA, MOZAMBIQUE, UGANDA, MALAWI | 0.006 6 60 | country free
+    home KENYA, TANZANIA, BOTSWANA, ZAMBIA, ZIMBABWE, SOUTH AFRICA, NAMIBIA, MOZAMBIQUE, UGANDA, MALAWI | 0.006 6 60 | country free park
     # A herd of impala in the bush: slim red-brown antelopes with pale bellies, one ram with lyre-shaped horns, the rest grazing.
     repeat 6 0.8 0 1.1
     animal impala -2 0 -3 90 graze scale 1.06 coat A8683A

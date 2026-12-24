@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-a.txt).
 
 place ZION | ZION | USA | GOLDEN | UTAH
+park canyon
+parkname NATIONAL PARK
     land B8805A AC7450 C49068
     hills 14 4 4
     drive 2 0.2 0.97 7
@@ -11,6 +13,8 @@ place ZION | ZION | USA | GOLDEN | UTAH
     p ROCK 0.08 3 80
 
 place BRYCE_CANYON | BRYCE CANYON | USA | MORNING | UTAH
+park canyon
+parkname NATIONAL PARK
     land B8805A AC7450 C49068
     hills 14 4 4
     drive 2 0.2 0.97 7
@@ -21,6 +25,8 @@ place BRYCE_CANYON | BRYCE CANYON | USA | MORNING | UTAH
     p ROCK 0.08 3 80
 
 place MONUMENT_VALLEY | MONUMENT VALLEY | USA | DUSK | ARIZONA
+park desert
+parkname TRIBAL PARK
     land C8A070 BC9464 D0AC80
     hills 14 4 4
     drive 2 0.12 0.97 6
@@ -31,6 +37,8 @@ place MONUMENT_VALLEY | MONUMENT VALLEY | USA | DUSK | ARIZONA
     p ROCK 0.08 3 80
 
 place CANYONLANDS | CANYONLANDS | USA | GOLDEN | UTAH
+park canyon
+parkname NATIONAL PARK
     land B8805A AC7450 C49068
     hills 14 4 4
     drive 2 0.2 0.97 7
@@ -41,6 +49,8 @@ place CANYONLANDS | CANYONLANDS | USA | GOLDEN | UTAH
     p ROCK 0.08 3 80
 
 place SEQUOIA | SEQUOIA | USA | MORNING | CALIFORNIA
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -51,6 +61,8 @@ place SEQUOIA | SEQUOIA | USA | MORNING | CALIFORNIA
     p FERN 0.15 1 20
 
 place OLYMPIC | OLYMPIC | USA | RAIN | WASHINGTON
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -61,6 +73,8 @@ place OLYMPIC | OLYMPIC | USA | RAIN | WASHINGTON
     p FERN 0.15 1 20
 
 place BIG_BEND | BIG BEND | USA | DESERT | TEXAS
+park desert
+parkname NATIONAL PARK
     land C8A070 BC9464 D0AC80
     hills 14 4 4
     drive 2 0.12 0.97 6
@@ -71,6 +85,8 @@ place BIG_BEND | BIG BEND | USA | DESERT | TEXAS
     p ROCK 0.08 3 80
 
 place EVERGLADES | EVERGLADES | USA | TROPICAL | FLORIDA
+park wetland
+parkname NATIONAL PARK
     land 7A9A50 6E8E48 8A9A58
     hills 3 0 0 0.3
     drive 2 0.2 0.95 4
@@ -81,6 +97,8 @@ place EVERGLADES | EVERGLADES | USA | TROPICAL | FLORIDA
     c 5E8A44
 
 place ACADIA | ACADIA | USA | MORNING | MAINE
+park coast
+parkname NATIONAL PARK
     land 7A9A58 6E8E50 8A9A68
     hills 14 4 4
     drive 2 0.2 0.95 7
@@ -91,6 +109,8 @@ place ACADIA | ACADIA | USA | MORNING | MAINE
     p ROCK 0.08 3 60
 
 place HAWAII_VOLCANOES | HAWAII VOLCANOES | USA | OVERCAST | HAWAII
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14

@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-e.txt).
 
 place HOGE_VELUWE | HOGE VELUWE | NETHERLANDS | GOLDEN
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -11,6 +13,8 @@ place HOGE_VELUWE | HOGE VELUWE | NETHERLANDS | GOLDEN
     p FERN 0.15 1 20
 
 place MULLERTHAL | MULLERTHAL | LUXEMBOURG | MIST
+park forest
+parkname NATURE PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -21,6 +25,8 @@ place MULLERTHAL | MULLERTHAL | LUXEMBOURG | MIST
     p FERN 0.15 1 20
 
 place HIGH_FENS | HIGH FENS | BELGIUM | MIST
+park wetland
+parkname NATURE RESERVE
     land 7A9A50 6E8E48 8A9A58
     hills 3 0 0 0.3
     drive 2 0.2 0.95 4
@@ -31,6 +37,8 @@ place HIGH_FENS | HIGH FENS | BELGIUM | MIST
     c 5E8A44
 
 place MAJJISTRAL | MAJJISTRAL | MALTA | NOON
+park coast
+parkname NATURE PARK
     land 7A9A58 6E8E50 8A9A68
     hills 14 4 4
     drive 2 0.2 0.95 7
@@ -41,6 +49,8 @@ place MAJJISTRAL | MAJJISTRAL | MALTA | NOON
     p ROCK 0.08 3 60
 
 place THY | THY | DENMARK | MORNING
+park coast
+parkname NATIONAL PARK
     land 7A9A58 6E8E50 8A9A68
     hills 14 4 4
     drive 2 0.2 0.95 7
@@ -51,6 +61,8 @@ place THY | THY | DENMARK | MORNING
     p ROCK 0.08 3 60
 
 place JOTUNHEIMEN | JOTUNHEIMEN | NORWAY | ALPINE | INNLANDET
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -61,6 +73,8 @@ place JOTUNHEIMEN | JOTUNHEIMEN | NORWAY | ALPINE | INNLANDET
     p ROCK 0.08 3 60
 
 place SAREK | SAREK | SWEDEN | ARCTIC | NORRBOTTEN
+park tundra
+parkname NATIONAL PARK
     land 8A8A58 7E8250 94905E
     hills 24 8 8
     ranges 6A7078 E8ECF2 12
@@ -72,6 +86,8 @@ place SAREK | SAREK | SWEDEN | ARCTIC | NORRBOTTEN
     p ROCK 0.08 3 60
 
 place OULANKA | OULANKA | FINLAND | MORNING | NORTH OSTROBOTHNIA
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -82,6 +98,8 @@ place OULANKA | OULANKA | FINLAND | MORNING | NORTH OSTROBOTHNIA
     p FERN 0.15 1 20
 
 place SKAFTAFELL | SKAFTAFELL | ICELAND | OVERCAST
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -92,6 +110,8 @@ place SKAFTAFELL | SKAFTAFELL | ICELAND | OVERCAST
     p ROCK 0.08 3 60
 
 place SUMAVA | SUMAVA | CZECHIA | MIST
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7

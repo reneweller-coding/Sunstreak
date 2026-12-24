@@ -32,7 +32,7 @@ shape CATTLE_GRID
     tube 0 0 -3.2 0 1.8 -3.2 0.04 3 9A9A9A
 
 shape MAGNETIC_TERMITE_MOUNDS
-    home region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/QUEENSLAND | 0.008 6 60 | country free
+    home region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/QUEENSLAND | 0.008 6 60 | country free park
     # Magnetic termite mounds: thin grey slabs of earth taller than a man, all facing the same way like gravestones across the grass.
     tbox 0 0 0 0.3 1.2 0 3 0 0.1 0.6 9A9080
     tbox -3 0 -4 0.25 1.0 -3 2.5 -4 0.08 0.5 9A9080
@@ -86,7 +86,7 @@ shape PARK_BBQ_SHELTER
     blob -3.6 8.5 3.4 2.6 2 2.6 6A8A6A 0.4
 
 shape COCKATOOS
-    home AUSTRALIA | 0.006 3 30 | country free
+    home AUSTRALIA | 0.006 3 30 | country free park
     # A flock of white cockatoos in a dead gum tree, yellow crests raised, screeching at the passing cars.
     tube 0 0 0 0 4 0 0.3 5 D8D0C0
     tube 0 3.5 0 2.2 5.4 0.5 0.12 4 D8D0C0
@@ -99,7 +99,7 @@ shape COCKATOOS
     animal cockatoo 0.3 5.55 -1 130 perch scale 1.3
 
 shape KOOKABURRA_ON_POST
-    home region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/TASMANIA, region:AUSTRALIA/AUSTRALIAN CAPITAL TERRITORY | 0.006 0 6 | country
+    home region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/TASMANIA, region:AUSTRALIA/AUSTRALIAN CAPITAL TERRITORY | 0.006 0 6 | country park
     # A kookaburra on a fence post: a stocky brown and white kingfisher with a big bill and a dark eye stripe, about to laugh.
     repeat 5 0 0 3
     tube 0 0 -6 0 1.1 -6 0.07 4 8A7A60
@@ -197,7 +197,7 @@ shape EARTH_OVEN
     blob -1.8 0.35 -0.7 0.25 0.1 0.25 8AB860
 
 shape PANDANUS_TREE
-    home FIJI, SAMOA, TONGA, FRENCH POLYNESIA, KIRIBATI, MARSHALL ISLANDS, MICRONESIA, PALAU, TUVALU, NAURU, VANUATU, SOLOMON ISLANDS, PAPUA NEW GUINEA, region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NORTHERN TERRITORY, country:MALDIVES | 0.006 4 40 | tropical free
+    home FIJI, SAMOA, TONGA, FRENCH POLYNESIA, KIRIBATI, MARSHALL ISLANDS, MICRONESIA, PALAU, TUVALU, NAURU, VANUATU, SOLOMON ISLANDS, PAPUA NEW GUINEA, region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NORTHERN TERRITORY, country:MALDIVES | 0.006 4 40 | tropical free park
     # A pandanus tree on the beach: a leaning trunk propped on stilt roots, branches ending in spiky tufts, a big orange fruit hanging.
     ring 6 0.5
     tube 0 0 0 0 1.4 0 0.05 3 8A7A60

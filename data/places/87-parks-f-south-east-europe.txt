@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-f.txt).
 
 place PLITVICE | PLITVICE LAKES | CROATIA | MORNING
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -11,6 +13,8 @@ place PLITVICE | PLITVICE LAKES | CROATIA | MORNING
     p FERN 0.15 1 20
 
 place DURMITOR | DURMITOR | MONTENEGRO | ALPINE
+park mountain
+parkname NATIONAL PARK
     local Дурмитор
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
@@ -22,6 +26,8 @@ place DURMITOR | DURMITOR | MONTENEGRO | ALPINE
     p ROCK 0.08 3 60
 
 place TRIGLAV | TRIGLAV | SLOVENIA | ALPINE
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -32,6 +38,8 @@ place TRIGLAV | TRIGLAV | SLOVENIA | ALPINE
     p ROCK 0.08 3 60
 
 place SUTJESKA | SUTJESKA | BOSNIA | MIST
+park forest
+parkname NATIONAL PARK
     local Сутјеска
     land 6A9A50 608E48 7A9060
     hills 26 8 8
@@ -43,6 +51,8 @@ place SUTJESKA | SUTJESKA | BOSNIA | MIST
     p FERN 0.15 1 20
 
 place RILA | RILA LAKES | BULGARIA | ALPINE
+park mountain
+parkname NATIONAL PARK
     local Рила
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
@@ -54,6 +64,8 @@ place RILA | RILA LAKES | BULGARIA | ALPINE
     p ROCK 0.08 3 60
 
 place RETEZAT | RETEZAT | ROMANIA | ALPINE
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -64,6 +76,8 @@ place RETEZAT | RETEZAT | ROMANIA | ALPINE
     p ROCK 0.08 3 60
 
 place VIKOS | VIKOS GORGE | GREECE | GOLDEN
+park canyon
+parkname NATIONAL PARK
     local Βίκος
     land B8805A AC7450 C49068
     hills 14 4 4
@@ -75,6 +89,8 @@ place VIKOS | VIKOS GORGE | GREECE | GOLDEN
     p ROCK 0.08 3 80
 
 place SLOVAK_PARADISE | SLOVAK PARADISE | SLOVAKIA | MORNING
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -85,6 +101,8 @@ place SLOVAK_PARADISE | SLOVAK PARADISE | SLOVAKIA | MORNING
     p FERN 0.15 1 20
 
 place TARA | MOUNT TARA | SERBIA | MIST
+park forest
+parkname NATIONAL PARK
     local Тара
     land 6A9A50 608E48 7A9060
     hills 26 8 8
@@ -96,6 +114,8 @@ place TARA | MOUNT TARA | SERBIA | MIST
     p FERN 0.15 1 20
 
 place THETH | THETH | ALBANIA | ALPINE
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14

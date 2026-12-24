@@ -906,6 +906,44 @@ struct SwimRule
     bool  m_circle = false;    ///< circles over the tunnel (sharks)
 };
 
+/** @brief What kind of national park a place is ("park KIND"; data/README.txt). */
+enum class ParkE : uint8_t
+{
+    NONE,       ///< no park
+    SAVANNA,    ///< open grass with trees, the herds
+    FOREST,     ///< tall woods
+    JUNGLE,     ///< rainforest
+    MOUNTAIN,   ///< valleys under peaks
+    DESERT,     ///< sand and rock
+    CANYON,     ///< a gorge and its rim
+    WETLAND,    ///< channels, swamps, flood plains
+    COAST,      ///< the shore
+    STEPPE,     ///< treeless grass land
+    TUNDRA,     ///< the far north
+    ISLAND,     ///< a small island
+    COUNT       ///< number of kinds
+};
+
+/** @brief How a group of roaming animals moves ("roam"). */
+enum class GaitE : uint8_t
+{
+    GRAZE,   ///< stands with the head down, takes a few steps now and then
+    WALK,    ///< walks
+    RUN,     ///< runs
+};
+
+/** @brief One "roam" line of a park: animals that move about beside the road (Park.h). */
+struct RoamRule
+{
+    const char *m_species = "";        ///< a species of data/animals.txt
+    int         m_countMin = 1;        ///< a group of at least
+    int         m_countMax = 1;        ///< and at most
+    float       m_nearest = 15.0f;     ///< metres beyond the shoulder, at least
+    float       m_farthest = 60.0f;    ///< and at most
+    GaitE       m_gait = GaitE::WALK;  ///< how they move
+    float       m_weight = 1.0f;       ///< how often it comes, against the place's others
+};
+
 /** @brief How the world tour crosses a sea. */
 enum class CrossingE : uint8_t
 {
@@ -921,6 +959,7 @@ struct PlaceIs
     int m_country = -1;   ///< countryIndex()
     int m_region = -1;    ///< regionIndex()
     int m_key = -1;       ///< its biome number
+    bool m_park = false;  ///< a national park ("park"): wild land, whatever its country farms
 };
 
 /** @brief A biome: its look and the style of its roads. */
@@ -965,6 +1004,9 @@ struct BiomeDef
     const char *m_island = nullptr;                       ///< an island of its own (none: the country's landmass)
     bool        m_underwater = false;                     ///< a glass tunnel on the sea floor
     std::vector<SwimRule> m_swim;                         ///< what swims round the tunnel
+    ParkE                 m_park = ParkE::NONE;           ///< a national park and its kind ("park")
+    const char           *m_parkName = nullptr;           ///< the second line of its gate's board ("parkname")
+    std::vector<RoamRule> m_roam;                         ///< the animals that move about beside its road ("roam")
     CrossingE             m_crossing = CrossingE::NONE;   ///< a sea crossed aboard a ferry or a car train instead
     bool                  m_cobbles = false;              ///< the road is cobbled (old towns)
     bool                  m_kerbs = false;           ///< it paints its own kerbs (the rest take their country's edges)

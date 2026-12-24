@@ -22,6 +22,7 @@
 #include <atomic>
 #include <cstdint>
 #include <future>
+#include <map>
 #include <memory>
 #include <string>
 #include <string_view>
@@ -459,6 +460,13 @@ public:
     size_t variantIndex( PropKindE kind, uint64_t variant ) const;
 
     /**
+     * @brief The variant of the landmarks that is a data shape of this name.
+     * @param[in] name  e.g. "PARK_VAN"
+     * @return the variant, or -1
+     */
+    int shapeVariant( const std::string &name ) const;
+
+    /**
      * @brief One moving part by its numbers.
      * @param[in] kind     which prop
      * @param[in] index    variantIndex()
@@ -570,6 +578,7 @@ public:
     std::vector<std::vector<int>>
         m_signatureModel;   ///< per signatureShapes(): its traffic models, one a paint
     std::vector<int>          m_creatureModel;       ///< per data shape: its traffic model if it swims (-1: none)
+    std::map<std::string, int> m_roamModel;          ///< per species of a "roam" line: its traffic model when it crosses
     std::vector<std::vector<int>> m_everydayModel;   ///< per BodyE and paint (data/traffic.txt): its model, or -1
     std::future<LateMeshes>   m_signatureWork;       ///< what is built off the main thread after the start
     std::vector<MeshBuilder>  m_templates;           ///< the everyday bodies (near, far), until every paint is uploaded

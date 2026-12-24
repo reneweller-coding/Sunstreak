@@ -92,7 +92,7 @@ shape PAINTED_HORN_BULLOCK_CART
     wheel 1.0 0.8 -1.5 0.8 6A4A30
 
 shape BLACKBUCK
-    home region:INDIA/RAJASTHAN, region:INDIA/GUJARAT, region:INDIA/HARYANA, region:INDIA/PUNJAB, region:INDIA/MADHYA PRADESH, region:INDIA/MAHARASHTRA, region:INDIA/ANDHRA PRADESH, region:INDIA/KARNATAKA, country:PAKISTAN | 0.006 6 60 | country free
+    home region:INDIA/RAJASTHAN, region:INDIA/GUJARAT, region:INDIA/HARYANA, region:INDIA/PUNJAB, region:INDIA/MADHYA PRADESH, region:INDIA/MAHARASHTRA, region:INDIA/ANDHRA PRADESH, region:INDIA/KARNATAKA, country:PAKISTAN | 0.006 6 60 | country free park
     # Blackbuck on the dry grassland: a dark buck with long spiralled horns and a white belly, his tawny does around him.
     blob 0 0.8 0 0.17 0.2 0.45 2A2420
     blob 0 0.72 0 0.16 0.11 0.4 F2EEE2
@@ -121,7 +121,7 @@ shape BLACKBUCK
     tube 0.93 0.6 -2.3 0.93 0 -2.3 0.03 3 C8925A
 
 shape NILGAI
-    home region:INDIA/RAJASTHAN, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/MADHYA PRADESH, region:INDIA/GUJARAT, region:INDIA/BIHAR, region:INDIA/PUNJAB, country:NEPAL | 0.004 6 50 | country free
+    home region:INDIA/RAJASTHAN, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, region:INDIA/MADHYA PRADESH, region:INDIA/GUJARAT, region:INDIA/BIHAR, region:INDIA/PUNJAB, country:NEPAL | 0.004 6 50 | country free park
     # A nilgai bull in the fields: a big blue-grey antelope, high at the shoulder, with a dark beard tuft and short horns.
     animal nilgai 0 0 0 90 stand scale 1.18 coat 6A7080
     animal nilgai 1.5 0 2 90 graze coat B8885A
@@ -137,14 +137,14 @@ person 0 0 -0.2 90 ride man seat 3.05 top shirt F2F2F2 bottom wrap E8902A hat tu
     spire 0 4.3 0.6 0.8 0.5 10 C82A2A
 
 shape TIGER_IN_GRASS
-    home region:INDIA/MADHYA PRADESH, region:INDIA/RAJASTHAN, region:INDIA/UTTARAKHAND, region:INDIA/WEST BENGAL, region:INDIA/ASSAM, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, country:BANGLADESH, NEPAL, BHUTAN, region:RUSSIA/FAR EAST | 0.002 8 50 | country
+    home region:INDIA/MADHYA PRADESH, region:INDIA/RAJASTHAN, region:INDIA/UTTARAKHAND, region:INDIA/WEST BENGAL, region:INDIA/ASSAM, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, country:BANGLADESH, NEPAL, BHUTAN, region:RUSSIA/FAR EAST | 0.002 8 50 | country park
     # A tiger stepping out of the tall grass: orange with black stripes, a white muzzle, its long tail curled up at the tip.
     repeat 8 0 0 0.8
     blob -1.4 1.0 -3 0.3 1.0 0.4 B8A860 0.5
     animal tiger 0 0 0 90 walk scale 0.88
 
 shape SARUS_CRANES
-    home region:INDIA/UTTAR PRADESH, region:INDIA/GUJARAT, region:INDIA/RAJASTHAN, region:INDIA/HARYANA, region:INDIA/BIHAR, region:INDIA/MADHYA PRADESH, country:NEPAL, CAMBODIA, VIETNAM, MYANMAR | 0.004 6 40 | country free
+    home region:INDIA/UTTAR PRADESH, region:INDIA/GUJARAT, region:INDIA/RAJASTHAN, region:INDIA/HARYANA, region:INDIA/BIHAR, region:INDIA/MADHYA PRADESH, country:NEPAL, CAMBODIA, VIETNAM, MYANMAR | 0.004 6 40 | country free park
     # A pair of sarus cranes in a wet field: the tallest flying birds, grey with long legs and bare red heads.
     box 0 0.02 0 2.5 0.02 3 4A6A5A water
     repeat 2 0.8 0 1.4

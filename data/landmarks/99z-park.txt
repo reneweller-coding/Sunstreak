@@ -1,0 +1,214 @@
+# National parks ("park KIND", data/README.txt): their visitors' vehicles, the gate's pillars, kiosks and rangers, and
+# the furniture of the viewpoints. Where they stand is the program's business (src/Park.h, src/World.cpp). All original
+# designs.
+
+# ---- The visitors' vehicles ---------------------------------------------------------------------------------------
+
+shape PARK_VAN
+    home fleet:AFRICA
+    drives 16 park pace 0.85 paint E8E2D0,C8B080,8A9A6A,D8D8D0
+    # A closed safari van, its roof raised on four posts so that everybody can stand and look out.
+    vehicle
+    coach 0.94 4.7 1.95 0.55 0.37 A A
+    mirrorx
+    tube 0.78 1.95 0.8 0.78 2.42 0.8 0.04 4 3A3A3A
+    mirrorx
+    tube 0.78 1.95 -1.6 0.78 2.42 -1.6 0.04 4 3A3A3A
+    box 0 2.47 -0.4 0.88 0.06 1.4 A:0.9
+    person -0.3 1.1 -0.1 0 stand man hat cap 8A6A40 top shirt 2A6A9A skin E0B090 carry camera
+    person 0.3 1.1 -1.0 0 stand woman hat hat E8D8B0 top shirt C86A3A skin F0C8A8
+
+shape PARK_CAMPER
+    home all
+    drives 9 park pace 0.85 paint 3A6A9A,C85A2A,4A8A5A,B8302A
+    # A camper van: a white body with a stripe, a roof box and a rolled-up awning.
+    vehicle
+    coach 0.96 4.9 2.0 0.6 0.37 ECEAE2 ECEAE2
+    mirrorx
+    box 0.98 0.95 -0.2 0.02 0.1 1.9 A
+    box 0 2.16 -0.6 0.6 0.14 0.9 A
+    tube 1.03 1.85 -1.8 1.03 1.85 0.8 0.09 6 A:0.8
+
+shape PARK_MOTORHOME
+    home fleet:NORTH_AMERICA, fleet:OCEANIA
+    drives 9 park truck pace 0.75 paint 8A3A2A,2A5A8A,4A6A4A,7A6A50
+    # A big motorhome: the living box reaching out over the cab.
+    vehicle
+    cabfront 0 1.3 2.55 1.05 0.78 0.75 E8E6DE windows
+    busbody 0 2.05 -0.85 1.15 1.15 2.6 ECEAE2
+    box 0 2.75 2.15 1.15 0.45 0.65 ECEAE2
+    box 0 0.62 -0.3 0.95 0.16 3.3 3A3A3E
+    mirrorx
+    box 1.175 1.5 -0.85 0.02 0.12 2.55 A
+    mirrorx
+    box 1.175 1.3 -0.85 0.02 0.06 2.55 A:0.7
+    mirrorx
+    quad 1.175 2.05 -2.9 1.175 2.05 -1.8 1.175 2.6 -1.8 1.175 2.6 -2.9 2A3A4A glass
+    mirrorx
+    quad 1.175 2.05 -0.9 1.175 2.05 0.3 1.175 2.6 0.3 1.175 2.6 -0.9 2A3A4A glass
+    box 0 3.32 -1.2 0.5 0.1 0.6 C8C8C4
+    headlamps 0 0.95 3.32 0.7
+    taillamps 0 0.95 -3.47 0.85
+    mirrorx
+    tyre 0.98 0.44 2.2 0.44 0.3
+    mirrorx
+    tyre 0.98 0.44 -1.9 0.44 0.34
+
+shape PARK_ESTATE
+    home all
+    drives 14 park pace 0.95 paint B02C24,30589A,E8E8E2,3A6A4A,8A8E92,D0A040
+    # An estate car with a roof box, packed for the holidays.
+    vehicle
+    carbody estate A
+    box 0 1.44 -0.45 0.55 0.03 0.85 2A2A2E
+    box 0 1.61 -0.45 0.46 0.15 0.82 D8D8D4
+    box 0 1.62 0.42 0.4 0.1 0.08 D8D8D4
+
+shape PARK_PICKUP
+    home all
+    drives 6 park pace 0.9 paint 4A6A3A
+    # The ranger's pickup: green with a pale band, a light bar and a rolled hose in the back.
+    vehicle
+    carbody pickup A
+    mirrorx
+    box 0.88 0.78 0.0 0.02 0.09 2.0 E8E0C0
+    box 0 1.93 0.35 0.5 0.06 0.1 E89020 lit
+    tube -0.5 1.05 -1.7 0.5 1.05 -1.7 0.16 8 C8A050
+
+shape PARK_COACH
+    home all
+    drives 5 park truck pace 0.75 paint D8D0B8,3A7A8A,B8502A
+    # A tour coach: high windows, a band in its company's colour.
+    vehicle
+    coach 1.18 9.2 3.15 0 0.5 A E8E8E4 ECEAE2
+
+# ---- The gate: its two pillars (the beam and the boards are built by the program) -------------------------------
+
+shape PARK_PILLAR_LOG
+    # Three great logs bound together.
+    cyl 0 -1.5 0 0.36 0.3 10.8 8 70502E
+    cyl -0.45 -1.5 0.3 0.24 0.2 9.2 7 63462A
+    cyl -0.45 -1.5 -0.3 0.22 0.18 8.2 7 7A5834
+    box -0.2 1.2 0 0.62 0.09 0.55 3A2A1A
+    box -0.2 6.0 0 0.62 0.09 0.55 3A2A1A
+    cyl -0.5 -0.4 0 0.95 0.8 0.9 7 8A8070
+
+shape PARK_PILLAR_THATCH
+    # A round stone footing, a post of rough timber, a little thatched cap.
+    cyl 0 -1.5 0 0.85 0.72 3.6 10 A08866
+    cyl 0 2.1 0 0.62 0.55 0.5 10 B49C78
+    cyl 0 2.6 0 0.3 0.26 6.6 8 6A4A2C
+    cyl 0 9.0 0 1.25 0.75 0.6 12 B89850
+    spire 0 9.6 0 0.85 1.3 12 C4A45C
+
+shape PARK_PILLAR_TIMBER
+    # A squared post on a stone foot, with braces.
+    box 0 0.0 0 0.6 1.0 0.6 8A8478
+    box 0 5.2 0 0.3 4.2 0.3 7E5030
+    tube 0 6.8 0 -0.05 8.5 -1.2 0.1 4 6A4228
+    tube 0 6.8 0 -0.05 8.5 1.2 0.1 4 6A4228
+    box 0 9.6 0 0.42 0.12 0.42 4A3020
+
+shape PARK_PILLAR_STONE
+    # A pillar of dressed stone with a cap.
+    box 0 -0.3 0 0.7 1.2 0.7 8E887C
+    box 0 4.9 0 0.55 4.1 0.55 ACA698
+    repeat 4 0 1.9 0
+    box 0 1.9 0 0.58 0.06 0.58 8E887C
+    box 0 9.15 0 0.72 0.18 0.72 C4BEB0
+    blob 0 9.65 0 0.34 0.34 0.34 B4AEA0 plain
+
+shape PARK_PILLAR_BOARD
+    # A plain painted post.
+    box 0 3.85 0 0.24 5.35 0.24 4A603E
+    box 0 1.0 0 0.27 0.5 0.27 E8E4D4
+    box 0 9.3 0 0.3 0.1 0.3 E8E4D4
+
+# ---- The kiosks at the gate, their window to the road (+x) -----------------------------------------------------
+
+shape PARK_KIOSK_LOG
+    box 0 1.0 0 1.3 1.4 1.5 8A6238
+    quad 1.32 1.15 -0.9 1.32 1.15 0.9 1.32 2.05 0.9 1.32 2.05 -0.9 2A3A4A glass
+    box 1.42 1.08 0 0.16 0.05 1.0 5A3C22
+    gable 0 2.4 0 1.3 1.5 1.1 0.5 3E5A3A 7A5430
+    repeat 4 0 0.55 0
+    box 0 0.25 0 1.33 0.07 1.53 5A3C22
+
+shape PARK_KIOSK_THATCH
+    box 0 1.0 0 1.3 1.4 1.5 C8A878
+    quad 1.32 1.15 -0.9 1.32 1.15 0.9 1.32 2.05 0.9 1.32 2.05 -0.9 2A3A4A glass
+    box 1.42 1.08 0 0.16 0.05 1.0 6A4A2C
+    cyl 0 2.4 0 2.6 0.9 1.2 12 B89850
+    spire 0 3.6 0 0.95 0.9 12 C4A45C
+
+shape PARK_KIOSK_TIMBER
+    box 0 1.0 0 1.3 1.4 1.5 9A6A40
+    quad 1.32 1.15 -0.9 1.32 1.15 0.9 1.32 2.05 0.9 1.32 2.05 -0.9 2A3A4A glass
+    box 1.42 1.08 0 0.16 0.05 1.0 4A3020
+    hip 0 2.4 0 1.3 1.5 1.0 0.7 6A3A2A
+
+shape PARK_KIOSK_STONE
+    box 0 1.0 0 1.3 1.4 1.5 B0A896
+    quad 1.32 1.15 -0.9 1.32 1.15 0.9 1.32 2.05 0.9 1.32 2.05 -0.9 2A3A4A glass
+    box 1.42 1.08 0 0.16 0.05 1.0 6A6458
+    gable 0 2.4 0 1.3 1.5 1.0 0.3 5A5A62 A49C8A
+
+shape PARK_KIOSK_BOARD
+    box 0 1.0 0 1.3 1.4 1.5 E4DCC4
+    quad 1.32 1.15 -0.9 1.32 1.15 0.9 1.32 2.05 0.9 1.32 2.05 -0.9 2A3A4A glass
+    box 1.42 1.08 0 0.16 0.05 1.0 4A603E
+    box 0 2.52 0 1.6 0.12 1.8 4A603E
+
+# ---- The rangers ------------------------------------------------------------------------------------------------
+
+shape PARK_RANGER_A
+    person 0 0 0 0 wave man hat hat 8A7450 top shirt 8A8A5A bottom trousers 4A4A30 skin 4A3022 shoe 2A2018
+
+shape PARK_RANGER_B
+    person 0 0 0 0 wave man hat hat 8A7450 top shirt 8A8A5A bottom trousers 4A4A30 skin B07850 shoe 2A2018
+
+shape PARK_RANGER_C
+    person 0 0 0 0 wave man hat hat 8A7450 top shirt 8A8A5A bottom trousers 4A4A30 skin E4B896 shoe 2A2018
+
+# ---- The viewpoints: the middle of the lay-by at the origin, the view towards -x, the road at +x. Nothing that
+# stands is nearer to the shoulder than 5 m (x < 5.5 here: the origin is 10.5 m beyond it). ------------------------
+
+shape PARK_VIEW_RAIL
+    # A timber rail along the edge.
+    repeat 14 0 0 2.0
+    box -1.0 0.55 -13.0 0.09 0.55 0.09 6A4A2C
+    box -1.0 1.08 0 0.07 0.07 13.0 7E5A36
+    box -1.0 0.62 0 0.04 0.05 13.0 7E5A36
+
+shape PARK_VIEW_WALL
+    # A low wall of stones with a coping.
+    box -1.0 0.3 0 0.28 0.42 13.0 9A8E7A
+    box -1.0 0.77 0 0.36 0.07 13.1 C0B6A2
+    repeat 9 0 0 3.2
+    box -1.0 0.42 -12.8 0.31 0.45 0.35 8A7E6A
+
+shape PARK_VIEW_SCOPE
+    # A rail and a telescope on its post.
+    repeat 9 0 0 3.2
+    box -1.0 0.55 -12.8 0.09 0.55 0.09 4A4E54
+    box -1.0 1.08 0 0.05 0.05 13.0 5A5E66
+    box -1.0 0.6 0 0.03 0.03 13.0 5A5E66
+    cyl -0.35 0 -3.0 0.14 0.07 1.25 8 3A5A6A
+    tube -0.1 1.35 -3.0 -0.75 1.45 -3.0 0.13 8 3A5A6A
+    person 0.3 0 -3.0 180 bend man top shirt 8A2A2A bottom trousers 2A2A30 skin C89070
+
+shape PARK_VISITORS
+    # The visitors looking out and the information board: at the end of the lay-by the driver reaches first, the cars
+    # beyond them.
+    person 0.15 0 -3.2 180 stand man carry camera top shirt C8502A bottom shorts 6A6A4A skin E4B896 hat cap 2A4A7A
+    person 0.05 0 -2.2 170 watch woman top shirt 2A7AA8 bottom trousers 3A3A44 skin B07850 long hair 2A1A10
+    person 0.2 0 -0.9 195 stand child top tshirt E8B820 bottom shorts 3A5A8A skin F0C8A8
+    person 0.1 0 2.6 180 watch elder man top jacket 6A7A4A bottom trousers 5A4A3A skin 8A5A3A hat hat C8B080
+    # The information board, its face towards whoever comes from the cars.
+    mirror
+    tube 2.2 0 -0.7 2.2 1.0 -0.7 0.05 4 4A3020
+    box 2.2 1.35 0 0.05 0.5 0.95 6A4428
+    quad 2.26 0.95 -0.85 2.26 0.95 0.85 2.26 1.75 0.85 2.26 1.75 -0.85 E8DCB8
+    quad 2.27 1.05 -0.75 2.27 1.05 -0.05 2.27 1.55 -0.05 2.27 1.55 -0.75 5A8A5A
+    repeat 4 0 -0.14 0
+    quad 2.27 1.56 0.08 2.27 1.56 0.75 2.27 1.61 0.75 2.27 1.61 0.08 5A4A3A

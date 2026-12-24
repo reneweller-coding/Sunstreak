@@ -21,7 +21,7 @@ person -0.6 0 0.2 0 sit man top shirt F2F2EE bottom wrap 2A5A4A hat turban E86A2
     blob -1.2 0.12 -2.3 0.7 0.18 0.8 F2F6F8 0.7
 
 shape DOUM_PALM
-    home DJIBOUTI, ERITREA | 0.006 5 50 | country
+    home DJIBOUTI, ERITREA | 0.006 5 50 | country park
     # A doum palm, the one palm that forks: a trunk dividing twice, each arm ending in a tuft of fan leaves and brown fruit.
     tube 0 0 0 0 2.2 0 0.28 8 7A6A52
     tube 0 2.1 0 0.3 3.6 -1.3 0.18 7 7A6A52
@@ -106,7 +106,7 @@ person -0.9 0 1.45 0 drum woman full dress 5A2A8A hat scarf E86A2A seat 0.45
 person 0.9 0 0 180 armup woman top shirt F2F2F2 bottom longskirt 1E1E2A sash E8C02A hat scarf F2F2F2
 
 shape SALTWATER_HIPPO
-    home GUINEA-BISSAU | 0.005 4 30 | coast
+    home GUINEA-BISSAU | 0.005 4 30 | coast park
     # The sea going hippos of the islands: a mother and her calf wading up the beach out of the surf, egrets about them.
     animal hippo 0 0 0.4 8 walk scale 1.05
     animal hippo 0.6 0 -2.4 -6 walk scale 0.55
@@ -195,7 +195,7 @@ person 1.2 0 0.9 180 bend man top shirt 3A6AA8 bottom trousers 3A3A3A
     tube 0.3 0 -1.4 0.3 2.2 -1.4 0.06 5 6A4A2A
 
 shape FOREST_BONGO
-    home CENTRAL AFRICAN REPUBLIC | 0.004 4 25 | country free
+    home CENTRAL AFRICAN REPUBLIC | 0.004 4 25 | country free park
     # A bongo stepping out of the forest: a big chestnut antelope with thin white stripes and lyre shaped horns.
     animal bongo 0 0 0 20 stand
     repeat 3 0 0 1.6
@@ -224,7 +224,7 @@ shape MALABO_CATHEDRAL
     box 0.53 8.4 0 0.02 0.08 2.1 F2F2EE
 
 shape LEATHERBACK_TURTLE
-    home EQUATORIAL GUINEA | 0.006 2 20 | coast
+    home EQUATORIAL GUINEA | 0.006 2 20 | coast park
     # A giant leatherback hauling herself up the beach, ridged black shell and long flippers, her tracks behind in the sand.
     animal leatherback 0 0 0.3 0 walk
     repeat 6 0 0 -0.55
@@ -252,7 +252,7 @@ shape VICTORIA_CLOCK_TOWER
     cyl 0 0 0 0.09 0.07 0.7 8 2A2A2A
 
 shape ALDABRA_TORTOISES
-    home SEYCHELLES | 0.006 2 18 | country free
+    home SEYCHELLES | 0.006 2 18 | country free park
     # Giant tortoises grazing: high domed shells like boulders, long necks stretched out to the grass.
     animal aldabra -0.3 0 -1.4 70 graze scale 1.15
     animal aldabra 0.4 0 1.2 -100 walk
@@ -277,7 +277,7 @@ shape HIDMO_HOUSE
 person 0.8 0 -1.8 0 sit woman full dress F2F0E8 shawl F2F0E8 seat 0.4
 
 shape DARO_TREE
-    home ERITREA | 0.005 6 45 | country
+    home ERITREA | 0.005 6 45 | country park
     # The great sycamore fig where the village meets: a short massive trunk, a crown as wide as a house and elders in white beneath it.
     cyl 0 0 0 1.0 0.65 2.2 10 8A7A5A
     tube 0 2 0 0.8 4.2 -2.4 0.35 7 8A7A5A
@@ -330,7 +330,7 @@ shape ROCK_ART_SHELTER
 person 0.6 0 2.6 160 watch man top shirt E8E0D0 bottom wrap 3A5A4A hat turban F2F2EE
 
 shape LIVINGSTONE_BATS
-    home COMOROS | 0.005 6 35 | country
+    home COMOROS | 0.005 6 35 | country park
     # A roost of giant fruit bats: a tall tree hung with dark bundles wrapped in their wings, two more flapping overhead.
     tube 0 0 0 0 5 0 0.35 8 7A6A58
     tube 0 4 0 0.5 6.4 -2.6 0.16 6 7A6A58
@@ -408,7 +408,7 @@ person 0.9 0 1.0 0 sit man top shirt 2A6A8A bottom trousers 3A3A3A seat 0.4 hand
     cyl 1.25 0 1.05 0.2 0.18 0.42 10 6A4A2A
 
 shape BEACH_BUFFALO
-    home GABON | 0.004 6 45 | coast free
+    home GABON | 0.004 6 45 | coast free park
     # Forest buffalo on the beach: small rufous cattle with swept back horns and fringed ears, resting by the driftwood.
     animal forestbuffalo -0.4 0 -1.5 80 lie
     animal forestbuffalo 0.2 0 0.8 95 stand turn 25

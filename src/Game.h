@@ -864,6 +864,7 @@ private:
     Traffic                m_traffic;              ///< the others
     Pedestrians            m_pedestrians;          ///< the people on foot
     Critters               m_critters;             ///< the birds that fly up and the dogs that run along
+    Roamers                m_roamers;              ///< the animals that move about in a national park
     FieldHands             m_fieldHands;           ///< the machines and people at work on the fields
     Players                m_players;              ///< the players of the games beside the villages
     PedestrianEvents       m_pedEv;                ///< what happened between the car and them this step

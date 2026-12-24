@@ -27,6 +27,7 @@
 #include "Hero.h"
 #include "Life.h"
 #include "Pavement.h"
+#include "Park.h"
 #include "Passenger.h"
 #include "Pedestrians.h"
 #include "People.h"
@@ -1656,7 +1657,8 @@ int main( int argc, char **argv )
                     place.m_town = town;
                     float sum = 0.0f;
                     for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
-                    capped = capped && sum <= SignatureMost + 0.01f;
+                    // (A park's visitors are its own matter: the block "National parks".)
+                    capped = capped && ( place.m_park || sum <= SignatureMost + 0.01f );
                     if ( sum > 0.0f ) countries.insert( d.m_country ), fleets.insert( fleetName( static_cast<FleetE>( place.m_is.m_fleet ) ) );
                 }
             }
@@ -3817,6 +3819,97 @@ int main( int argc, char **argv )
         }
         check( shared, "two threads asking for a shape get the same one" );
         check( same, "a shape built on first use is the one its lines give" );
+    }
+    {   // National parks ("park KIND"): who is there and who is not, the gate, the lay-bys, the roaming animals.
+        Models models;
+        models.buildPropModels();
+        World world;
+        world.init( &models );
+        int  parks = 0;
+        int  lively = 0;
+        bool visitors = true, others = true;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            DrivePlace      place = drivePlace( d, static_cast<BiomeE>( b ), false );
+            float           sum = 0.0f;
+            for ( const SignaturePick &p : signatureMix( place ) ) sum += p.m_share;
+            if ( d.m_park == ParkE::NONE )
+            {
+                others = others && d.m_roam.empty() && !d.m_parkName;
+                continue;
+            }
+            ++parks;
+            lively += d.m_parkName && !d.m_roam.empty() ? 1 : 0;
+            visitors = visitors && fieldWild( d.m_is );
+            visitors = visitors && std::abs( sum - ParkShare ) < 0.5f;
+        }
+        check( parks >= 30 && lively >= 30 && others, "national parks are named and have animals that roam; no other place has" );
+        check( visitors, "a national park is wild land, and two thirds of its traffic are its visitors" );
+        check( models.shapeVariant( "PARK_VAN" ) >= 0 && models.shapeVariant( "PARK_VIEW_RAIL" ) >= 0 &&
+                   models.shapeVariant( "PARK_PILLAR_LOG" ) >= 0 && models.shapeVariant( "PARK_RANGER_A" ) >= 0,
+               "the parks' shapes are there" );
+
+        bool alone = true, gates = true, bays = true, spaced = true, beside = true, few = true;
+        int  found = 0, animals = 0, herds = 0;
+        for ( const char *id : { "KRUGER", "YOSEMITE", "SERENGETI", "MAASAI_MARA" } )
+        {
+            TrackParams params;
+            params.m_biome = biomeId( id );
+            Track track( 1234, params );
+            track.generateTo( 9000.0 );
+            const long gate = parkGate( track, 0 );
+            gates = gates && gate >= ParkGateAt && gate < ParkGateAt + 200;
+            bool posts = false;
+            for ( long q = 0; q < 30; ++q )
+            {
+                BakedChunk c;
+                c.m_index = q;
+                world.bake( track, c );
+                alone = alone && c.m_walkways.empty();
+                alone = alone && c.m_dogs.empty() && c.m_games.empty();
+                int pillars = 0;
+                for ( const Collider &k : c.m_colliders )
+                    pillars += std::abs( k.m_s - static_cast<double>( gate ) * SegmentLength ) < 0.1 && k.m_radius == 0.8f;
+                posts = posts || pillars == 2;
+            }
+            gates = gates && posts;
+            long last = -1;
+            for ( long j = 0; j < 1500; ++j )
+            {
+                ParkView view;
+                if ( !parkViewAt( track, j, view ) ) continue;
+                const Segment &seg = track.segment( j );
+                bays = bays && !( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) && ( view.m_side == 1 || view.m_side == -1 );
+                if ( view.m_from == last ) continue;
+                // 600 to 900 m apart, or a whole number of stretches more where one had no room.
+                if ( last >= 0 ) spaced = spaced && view.m_from - last >= ParkViewCell - ParkViewJitter;
+                last = view.m_from;
+                ++found;
+            }
+            Roamers roamers;
+            roamers.reset( 7, 0.0 );
+            for ( int k = 0; k < 60 * 100; ++k )
+            {
+                const double car = static_cast<double>( k ) * 0.6;   // 36 m/s
+                roamers.update( 1.0f / 60.0f, track, car );
+                few = few && roamers.count() <= RoamAnimals && static_cast<int>( roamers.m_groups.size() ) <= RoamGroups;
+                if ( k % 60 ) continue;
+                animals += roamers.count();
+                herds += static_cast<int>( roamers.m_groups.size() );
+                for ( const RoamGroup &g : roamers.m_groups )
+                    for ( const Roamer &a : g.m_animals )
+                    {
+                        const Segment &seg = track.segment( std::max( 0L, static_cast<long>( a.m_s / SegmentLength ) ) );
+                        beside = beside && std::abs( a.m_x ) >= seg.m_halfWidth + RumbleWidth + ShoulderWidth + RoamLeast - 0.6f;
+                    }
+            }
+        }
+        std::printf( "      %d parks; %d lay-bys on 4 x 7.5 km; %d animals in %d groups over 400 looks\n", parks, found, animals, herds );
+        check( alone, "in a national park nobody walks, and there is no village life" );
+        check( gates, "a park's gate stands where its stage begins" );
+        check( bays && spaced && found >= 16, "a park's lay-bys stand every 600 m or more, on plain road" );
+        check( beside && few && animals > 400, "roaming animals stay off the road, at most three groups and 40" );
     }
     if ( std::getenv( "SUNSTREAK_TRIS" ) )
     {   // Triangles of the chunks of every place, at midsummer and in spring (on request: it takes a while).

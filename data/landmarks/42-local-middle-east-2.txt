@@ -245,7 +245,7 @@ shape CAMEL_CARAVAN
 person 0.3 0 8.2 90 walk man full robe 2A3A8A hat turban 2A3A8A hand 0.05 1.1 8.0
 
 shape ORYX_HERD
-    home OMAN, UAE, SAUDI ARABIA, JORDAN, QATAR, NAMIBIA, BOTSWANA, region:SOUTH AFRICA/NORTHERN CAPE | 0.004 8 60 | arid free
+    home OMAN, UAE, SAUDI ARABIA, JORDAN, QATAR, NAMIBIA, BOTSWANA, region:SOUTH AFRICA/NORTHERN CAPE | 0.004 8 60 | arid free park
     # Oryx in the desert: white antelopes with dark markings on their faces and legs, their long straight horns like spears.
     repeat 3 1.4 0 1.6
     animal oryx -1 0 -2 90 walk scale 1.08

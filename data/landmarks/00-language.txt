@@ -9,15 +9,19 @@
 # the sea, boats), pastel (colour A changes per object), stand (a roadside stand: the car crashes into it, and its chance
 # is its region's own density), spring, summer, autumn, winter (only in these seasons of the place), away (the shape
 # brings its own water on its +x side: it turns its back to the road, the water behind it), shore (it stands where the
-# land meets the water, its front out over it), climb (it climbs the slope behind it), free (it turns as it will). A
+# land meets the water, its front out over it), climb (it climbs the slope behind it), free (it turns as it will), park
+# (wild nature: in national parks too), parkonly (only in national parks), parkonly=KIND (only in parks of that kind;
+# may be repeated). A national park ("park KIND", data/README.txt) takes only the lines with park or parkonly, and
+# those that name the place itself. A
 # coast shape stands by the sea on either side of the road, on the sea side as far as its land goes. A place takes at
 # most 0.05 of the others together; more are scaled down, so more shapes make more variety, not more clutter.
 #
-# A vehicle may drive: every line "drives SHARE [city|country] [pace P] [truck] [lorry] [two-wheeler] [group] [paint RRGGBB,...]
+# A vehicle may drive: every line "drives SHARE [city|country|park] [pace P] [truck] [lorry] [two-wheeler] [group] [paint RRGGBB,...]
 # [in WHERE, WHERE]" in its block puts it into the traffic of the places its "home" lines name. SHARE is its per cent of
 # the vehicles there; where the shapes of a place together take more than 35, they are scaled down to it, and the rest is
 # everyday traffic. city: only in towns (street lamps or cobbles) and on wide roads; country: only elsewhere; neither:
-# both. "in" (last on the line, the same kinds of WHERE as "home") gives another share there; of the lines that hold at a
+# both; park: only in national parks, where no line without it holds and the park lines together are two thirds of the
+# traffic. "in" (last on the line, the same kinds of WHERE as "home") gives another share there; of the lines that hold at a
 # place the one with the most particular "in" counts, else one without. pace: its speed against an ordinary car; truck:
 # slow and long, hardly moved in a crash; lorry: it is one of the lorries of its places (and a truck): when the
 # traffic brings a lorry ("trucks" in data/traffic.txt), it is picked among them, SHARE being its weight, not a per

@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-l.txt).
 
 place JIUZHAIGOU | JIUZHAIGOU | CHINA | MORNING | SICHUAN
+park forest
+parkname NATIONAL PARK
     local 九寨沟
     land 6A9A50 608E48 7A9060
     hills 26 8 8
@@ -12,6 +14,8 @@ place JIUZHAIGOU | JIUZHAIGOU | CHINA | MORNING | SICHUAN
     p FERN 0.15 1 20
 
 place SHIRETOKO | SHIRETOKO | JAPAN | OVERCAST | HOKKAIDO
+park mountain
+parkname NATIONAL PARK
     local 知床
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
@@ -23,6 +27,8 @@ place SHIRETOKO | SHIRETOKO | JAPAN | OVERCAST | HOKKAIDO
     p ROCK 0.08 3 60
 
 place SEORAKSAN | SEORAKSAN | SOUTH KOREA | MORNING
+park mountain
+parkname NATIONAL PARK
     local 설악산
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
@@ -34,6 +40,8 @@ place SEORAKSAN | SEORAKSAN | SOUTH KOREA | MORNING
     p ROCK 0.08 3 60
 
 place KHUSTAIN | KHUSTAIN | MONGOLIA | GOLDEN | TOV
+park steppe
+parkname NATIONAL PARK
     local Хустайн
     land A8A06A 9C9462 B0A878
     hills 18 4 4
@@ -44,6 +52,8 @@ place KHUSTAIN | KHUSTAIN | MONGOLIA | GOLDEN | TOV
     p GRASS_TUFT 0.35 1 60
 
 place ALA_ARCHA | ALA ARCHA | KYRGYZSTAN | ALPINE
+park mountain
+parkname NATIONAL PARK
     local Ала-Арча
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
@@ -55,6 +65,8 @@ place ALA_ARCHA | ALA ARCHA | KYRGYZSTAN | ALPINE
     p ROCK 0.08 3 60
 
 place ZAAMIN | ZAAMIN | UZBEKISTAN | ALPINE | JIZZAKH
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -65,6 +77,8 @@ place ZAAMIN | ZAAMIN | UZBEKISTAN | ALPINE | JIZZAKH
     p ROCK 0.08 3 60
 
 place GOLESTAN | GOLESTAN | IRAN | MORNING | GOLESTAN
+park forest
+parkname NATIONAL PARK
     local گلستان
     land 6A9A50 608E48 7A9060
     hills 26 8 8
@@ -76,6 +90,8 @@ place GOLESTAN | GOLESTAN | IRAN | MORNING | GOLESTAN
     p FERN 0.15 1 20
 
 place DILIJAN | DILIJAN | ARMENIA | MIST
+park forest
+parkname NATIONAL PARK
     local Դիլիջան
     land 6A9A50 608E48 7A9060
     hills 26 8 8
@@ -87,6 +103,8 @@ place DILIJAN | DILIJAN | ARMENIA | MIST
     p FERN 0.15 1 20
 
 place DANA | DANA | JORDAN | DESERT
+park canyon
+parkname BIOSPHERE RESERVE
     local ضانا
     land B8805A AC7450 C49068
     hills 14 4 4
@@ -98,6 +116,8 @@ place DANA | DANA | JORDAN | DESERT
     p ROCK 0.08 3 80
 
 place HATTA | HATTA MOUNTAINS | UAE | DESERT
+park desert
+parkname MOUNTAIN CONSERVATION RESERVE
     local حتا
     land C8A070 BC9464 D0AC80
     hills 14 4 4
@@ -109,6 +129,8 @@ place HATTA | HATTA MOUNTAINS | UAE | DESERT
     p ROCK 0.08 3 80
 
 place KHOR_AL_ADAID | KHOR AL ADAID | QATAR | DESERT
+park desert
+parkname NATURE RESERVE
     local خور العديد
     land C8A070 BC9464 D0AC80
     hills 14 4 4
@@ -120,6 +142,8 @@ place KHOR_AL_ADAID | KHOR AL ADAID | QATAR | DESERT
     p ROCK 0.08 3 80
 
 place JAL_AZ_ZOR | JAL AZ ZOR | KUWAIT | DESERT
+park desert
+parkname NATURE RESERVE
     local جال الزور
     land C8A070 BC9464 D0AC80
     hills 14 4 4

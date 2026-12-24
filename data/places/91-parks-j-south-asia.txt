@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-j.txt).
 
 place CHITWAN | CHITWAN | NEPAL | MIST
+park jungle
+parkname NATIONAL PARK
     local चितवन
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
@@ -11,6 +13,8 @@ place CHITWAN | CHITWAN | NEPAL | MIST
     p FERN 0.2 1 20
 
 place RANTHAMBORE | RANTHAMBORE | INDIA | GOLDEN | RAJASTHAN
+park forest
+parkname NATIONAL PARK
     local रणथम्भौर
     land 6A9A50 608E48 7A9060
     hills 26 8 8
@@ -22,6 +26,8 @@ place RANTHAMBORE | RANTHAMBORE | INDIA | GOLDEN | RAJASTHAN
     p FERN 0.15 1 20
 
 place KAZIRANGA | KAZIRANGA | INDIA | MIST | ASSAM
+park wetland
+parkname NATIONAL PARK
     local কাজিৰঙা
     land 7A9A50 6E8E48 8A9A58
     hills 3 0 0 0.3
@@ -33,6 +39,8 @@ place KAZIRANGA | KAZIRANGA | INDIA | MIST | ASSAM
     c 5E8A44
 
 place CORBETT | CORBETT | INDIA | MORNING | UTTARAKHAND
+park forest
+parkname NATIONAL PARK
     local कॉर्बेट
     land 6A9A50 608E48 7A9060
     hills 26 8 8
@@ -44,6 +52,8 @@ place CORBETT | CORBETT | INDIA | MORNING | UTTARAKHAND
     p FERN 0.15 1 20
 
 place YALA | YALA | SRI LANKA | GOLDEN
+park savanna
+parkname NATIONAL PARK
     local යාල
     land B8A868 AC9C60 C0A870
     hills 8 2 2
@@ -54,6 +64,8 @@ place YALA | YALA | SRI LANKA | GOLDEN
     p GRASS_TUFT 0.3 1 50
 
 place MANAS | ROYAL MANAS | BHUTAN | MIST
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -63,6 +75,8 @@ place MANAS | ROYAL MANAS | BHUTAN | MIST
     p FERN 0.2 1 20
 
 place HINGOL | HINGOL | PAKISTAN | DESERT | BALOCHISTAN
+park desert
+parkname NATIONAL PARK
     local ہنگول
     land C8A070 BC9464 D0AC80
     hills 14 4 4
@@ -74,6 +88,8 @@ place HINGOL | HINGOL | PAKISTAN | DESERT | BALOCHISTAN
     p ROCK 0.08 3 80
 
 place ANDASIBE | ANDASIBE | MADAGASCAR | MIST | ALAOTRA-MANGORO
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -83,6 +99,8 @@ place ANDASIBE | ANDASIBE | MADAGASCAR | MIST | ALAOTRA-MANGORO
     p FERN 0.2 1 20
 
 place ISALO | ISALO | MADAGASCAR | GOLDEN | IHOROMBE
+park canyon
+parkname NATIONAL PARK
     land B8805A AC7450 C49068
     hills 14 4 4
     drive 2 0.2 0.97 7
@@ -93,6 +111,8 @@ place ISALO | ISALO | MADAGASCAR | GOLDEN | IHOROMBE
     p ROCK 0.08 3 80
 
 place BLACK_RIVER_GORGES | BLACK RIVER GORGES | MAURITIUS | TROPICAL
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7

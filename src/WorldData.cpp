@@ -10,6 +10,7 @@
  *
  * @author Rene Weller
  */
+#include "Animals.h"
 #include "Biome.h"
 
 #include "Data.h"
@@ -726,6 +727,9 @@ static_assert( std::size( BiomeNames ) == static_cast<size_t>( BiomeE::COUNT ), 
 static_assert( std::size( PropNames ) == static_cast<size_t>( PropKindE::COUNT ), "PropNames follows PropKindE" );
 
 const char *const ClimateNames[] = { "NONE", "TEMPERATE", "TROPICAL", "ARID", "COLD" };   ///< ClimateE
+const char *const ParkNames[] = { "none",    "savanna", "forest", "jungle", "mountain", "desert",
+                                  "canyon",  "wetland", "coast",  "steppe", "tundra",   "island" };   ///< ParkE
+static_assert( std::size( ParkNames ) == static_cast<size_t>( ParkE::COUNT ), "ParkNames follows ParkE" );
 /** @brief The stations a country's countryside can play, by name. */
 const std::pair<const char *, int> StationNames[] = {
     { "CITYPOP", StationCityPop },   { "KOTO", StationKoto },        { "BOLLYWOOD", StationBollywood },
@@ -991,6 +995,39 @@ const std::unordered_map<std::string, StepT> &steps()
         { "cobbles", []( W &w, const Args & ) { w.cobbles(); } },
         { "town", []( W &w, const Args & ) { w.town(); } },
         { "nohomes", []( W &w, const Args & ) { w.noHomes(); } },
+        { "park",
+          []( W &w, const Args &a )
+          {
+              // park KIND
+              const int kind = indexOf( ParkNames, std::size( ParkNames ), a.s( 0 ) );
+              if ( kind <= 0 )
+                  ++g_errors;
+              else
+                  w.park( static_cast<ParkE>( kind ) );
+          } },
+        { "parkname", []( W &w, const Args &a ) { w.parkName( keep( a.rest( 0 ) ) ); } },
+        { "roam",
+          []( W &w, const Args &a )
+          {
+              // roam SPECIES COUNTMIN COUNTMAX NEAREST FARTHEST GAIT WEIGHT
+              static const char *const gaits[] = { "graze", "walk", "run" };
+              RoamRule                 r;
+              const int                gait = indexOf( gaits, std::size( gaits ), a.s( 5 ) );
+              r.m_species = keep( a.s( 0 ) );
+              r.m_countMin = static_cast<int>( a.f( 1 ) );
+              r.m_countMax = static_cast<int>( a.f( 2 ) );
+              r.m_nearest = a.f( 3 );
+              r.m_farthest = a.f( 4 );
+              r.m_gait = static_cast<GaitE>( std::max( 0, gait ) );
+              r.m_weight = a.f( 6, 1.0f );
+              if ( !animalKnown( a.s( 0 ) ) || gait < 0 || r.m_countMin < 1 || r.m_countMax < r.m_countMin ||
+                   r.m_farthest <= r.m_nearest || r.m_weight <= 0.0f )
+              {
+                  ++g_errors;
+                  return;
+              }
+              w.roam( r );
+          } },
         { "namealone", []( W &w, const Args & ) { w.nameAlone(); } },
         { "railleft", []( W &w, const Args & ) { w.railLeft(); } },
         { "daylight",
@@ -1333,6 +1370,8 @@ struct Home
     uint8_t m_climates = 0;       ///< ClimateE bits it keeps to (0: any)
     int8_t  m_coast = 0;          ///< 1 only beside the sea, -1 never
     int8_t  m_town = 0;           ///< 1 only where street lamps stand, -1 never
+    int8_t   m_park = 0;          ///< 0 not in parks, 1 also in parks ("park"), 2 only in parks ("parkonly")
+    uint16_t m_parkKinds = 0;     ///< bit (1 << ParkE) of "parkonly=KIND" (0: any kind)
     bool    m_water = false;      ///< on the sea (boats)
     bool    m_pastel = false;     ///< colour A changes per object
     bool m_stand = false;    ///< a roadside stand: the car crashes into it, its chance is its region's own (no budget)
@@ -1347,11 +1386,20 @@ struct Home
 /**
  * @brief Whether a place suits a home's tags.
  * @param[in] h  the home
- * @param[in] d  the place
+ * @param[in] d      the place
+ * @param[in] named  the home's line names this very place ("place:ID")
  * @return true if it may be strewn there
  */
-bool homeFits( const Home &h, const BiomeDef &d )
+bool homeFits( const Home &h, const BiomeDef &d, bool named )
 {
+    // A national park takes only what is tagged for it, and what names that very place.
+    if ( d.m_park != ParkE::NONE )
+    {
+        if ( h.m_park == 0 && !named ) return false;
+        if ( h.m_parkKinds && !( h.m_parkKinds & ( 1u << static_cast<unsigned>( d.m_park ) ) ) ) return false;
+    }
+    else if ( h.m_park == 2 )
+        return false;
     const bool sea = d.m_terrain.m_waterLeft > 0.5f || d.m_terrain.m_waterRight > 0.5f;
     const bool town = builtUp( d );
     if ( h.m_climates && !( h.m_climates & ( 1u << static_cast<unsigned>( d.m_climate ) ) ) ) return false;
@@ -1461,6 +1509,17 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
                     h.m_town = 1;
                 else if ( tag == "country" )
                     h.m_town = -1;
+                else if ( tag == "park" )
+                    h.m_park = 1;
+                else if ( tag == "parkonly" )
+                    h.m_park = 2;
+                else if ( tag.rfind( "parkonly=", 0 ) == 0 &&
+                          indexOf( ParkNames, std::size( ParkNames ), tag.substr( 9 ) ) > 0 )
+                {
+                    h.m_park = 2;
+                    h.m_parkKinds = static_cast<uint16_t>(
+                        h.m_parkKinds | ( 1u << indexOf( ParkNames, std::size( ParkNames ), tag.substr( 9 ) ) ) );
+                }
                 else if ( tag == "water" )
                     h.m_water = true;
                 else if ( tag == "pastel" )
@@ -1538,7 +1597,8 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
             const auto it = placesOf.find( key );
             if ( it == placesOf.end() ) continue;
             if ( std::none_of( it->second.begin(), it->second.end(),
-                               [&]( size_t i ) { return homeFits( h, table[static_cast<size_t>( ids[i] )] ); } ) )
+                               [&]( size_t i )
+                               { return homeFits( h, table[static_cast<size_t>( ids[i] )], key.rfind( "place:", 0 ) == 0 ); } ) )
                 h.m_town = 0;
         }
     std::vector<bool> strewn( shapes.size(), false );
@@ -1552,7 +1612,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
             const auto it = homes.find( key );
             if ( it == homes.end() ) continue;
             for ( const Home &h : it->second )
-                if ( homeFits( h, d ) && whereFits( h.m_barred, d.m_is ) && std::none_of( mine.begin(), mine.end(),
+                if ( homeFits( h, d, key.rfind( "place:", 0 ) == 0 ) && whereFits( h.m_barred, d.m_is ) && std::none_of( mine.begin(), mine.end(),
                                                        [&]( const Home *m ) { return m->m_variant == h.m_variant; } ) )
                     mine.push_back( &h );
         }
@@ -1772,6 +1832,7 @@ void addDataPlaces( std::vector<BiomeDef> &table )
         is = countryPlace( table[i].m_country );
         is.m_region = addRegion( is.m_country, table[i].m_region );
         is.m_key = static_cast<int>( i );
+        is.m_park = table[i].m_park != ParkE::NONE;
     }
     addHomes( table, places, ids );
 }

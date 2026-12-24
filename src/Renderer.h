@@ -13,6 +13,7 @@
 #include "Biome.h"
 #include "Car.h"
 #include "Critters.h"
+#include "Park.h"
 #include "FieldWork.h"
 #include "Games.h"
 #include "Models.h"
@@ -27,6 +28,8 @@
 #include <raylib.h>
 
 #include <deque>
+#include <map>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -125,6 +128,7 @@ struct SceneInput
     const Traffic          *m_traffic = nullptr;     ///< traffic and cones
     const Pedestrians      *m_pedestrians = nullptr; ///< the people on foot
     const Critters         *m_critters = nullptr;    ///< the birds that fly up and the dogs that run along
+    const Roamers          *m_roamers = nullptr;     ///< the animals that move about in a national park
     const FieldHands       *m_fieldWork = nullptr;   ///< the machines and people on the fields
     double                  m_workTime = 0.0;        ///< the run's time, by which they drive
     const Players          *m_players = nullptr;     ///< the players of the games beside the villages
@@ -251,6 +255,23 @@ private:
      */
     const Mesh &dogMesh( int coat, int part );
 
+    /** @brief A mesh of a roaming animal and what placing it needs. */
+    struct RoamMesh
+    {
+        Mesh  m_mesh{};          ///< on the GPU
+        float m_legZ = 0.0f;     ///< where a half's legs hang, ahead of the middle (at scale 1)
+        float m_width = 0.5f;    ///< of its shadow (m)
+        float m_length = 1.0f;   ///< of its shadow (m)
+    };
+
+    /**
+     * @brief A roaming animal's mesh, made when first drawn.
+     * @param[in] species  data/animals.txt
+     * @param[in] part     0 standing, 1 the front, 2 the rear, 3 grazing
+     * @return the mesh
+     */
+    const RoamMesh &roamMesh( const std::string &species, int part );
+
     /**
      * @brief A machine of the fields, made when first drawn.
      * @param[in] job    the work (its machine, implement, form and country)
@@ -353,6 +374,7 @@ private:
     double   m_figureMs = 0.0;        ///< milliseconds this frame has spent building figures (figureMesh)
     std::unordered_map<uint64_t, Mesh> m_ballMeshes;   ///< the balls of the games, one per colour and size, made as drawn
     std::unordered_map<uint64_t, Mesh> m_dogMeshes;    ///< the parts of the free dogs, one per coat and part, made as drawn
+    std::map<std::pair<std::string, int>, RoamMesh> m_roamMeshes;   ///< the roaming animals, per species and part
     std::unordered_map<uint64_t, Mesh> m_workMeshes;   ///< the machines, the turned earth and the gulls of the fields
     std::unordered_map<uint64_t, Mesh> m_keyedParts;   ///< moving parts painted with a prop's key colours, made as drawn
     float    m_windTime = 0.0f;       ///< seconds of wind: runs faster in a storm (what the wind drives turns by it)

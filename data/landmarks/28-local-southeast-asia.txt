@@ -139,7 +139,7 @@ shape KHMER_STILT_HOUSE
     tube 2.5 1.2 -2 2.5 1.0 0.8 0.15 6 C83A2A
 
 shape SUGAR_PALM
-    home CAMBODIA, THAILAND, region:INDIA/TAMIL NADU, region:INDIA/ANDHRA PRADESH, country:SRI LANKA | 0.006 8 70 | country
+    home CAMBODIA, THAILAND, region:INDIA/TAMIL NADU, region:INDIA/ANDHRA PRADESH, country:SRI LANKA | 0.006 8 70 | country park
     # Sugar palms over the rice fields: tall straight trunks, round heads of fan leaves, a bamboo ladder lashed to one.
     tube 0 0 0 0 11 0 0.25 6 6A5A48
     blob 0 11.6 0 1.8 1.4 1.8 4A7A3A 0.3
@@ -233,7 +233,7 @@ shape SHOPHOUSE_ROW
     box 4.04 2.8 0 0.02 0.25 5 C83A2A
 
 shape ORANGUTAN
-    home region:MALAYSIA/SABAH, region:INDONESIA/EAST KALIMANTAN, region:INDONESIA/NORTH SUMATRA | 0.004 6 40 | country free
+    home region:MALAYSIA/SABAH, region:INDONESIA/EAST KALIMANTAN, region:INDONESIA/NORTH SUMATRA | 0.004 6 40 | country free park
     # An orangutan in a tree: shaggy orange-red hair, long arms hanging from a branch.
     tube 0 0 0 0 7 0 0.3 6 5A4A3A
     tube 0 5 0 2 6 0 0.12 4 5A4A3A
@@ -241,7 +241,7 @@ shape ORANGUTAN
     animal orangutan 1.6 4.3 0 90 sit scale 1.3 coat C8602A
 
 shape RAFFLESIA
-    home region:MALAYSIA/SABAH, region:INDONESIA/NORTH SUMATRA | 0.003 3 20 | country free
+    home region:MALAYSIA/SABAH, region:INDONESIA/NORTH SUMATRA | 0.003 3 20 | country free park
     # A rafflesia: the biggest flower of all, five red warty petals around a deep cup, on the forest floor.
     ring 5 0.5
     blob 0 0.1 0 0.45 0.08 0.35 B83A2A 0.3
@@ -378,7 +378,7 @@ shape HONAI_HUT
     dome 4 1.4 2 2.2 1.9 8A7A50
 
 shape KOMODO_DRAGON
-    home region:INDONESIA/EAST NUSA TENGGARA | 0.008 6 50 | country free
+    home region:INDONESIA/EAST NUSA TENGGARA | 0.008 6 50 | country free park
     # A Komodo dragon: a huge grey-brown lizard, its forked tongue out, sprawled on the dry ground.
     animal monitor 0 0 0 -90 stand scale 1.3 coat 6A6250
 

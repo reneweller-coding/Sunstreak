@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-m.txt).
 
 place KAKADU | KAKADU | AUSTRALIA | HAZE | NORTHERN TERRITORY
+park wetland
+parkname NATIONAL PARK
     land 7A9A50 6E8E48 8A9A58
     hills 3 0 0 0.3
     drive 2 0.2 0.95 4
@@ -11,6 +13,8 @@ place KAKADU | KAKADU | AUSTRALIA | HAZE | NORTHERN TERRITORY
     c 5E8A44
 
 place KARIJINI | KARIJINI | AUSTRALIA | DESERT | WESTERN AUSTRALIA
+park canyon
+parkname NATIONAL PARK
     land B8805A AC7450 C49068
     hills 14 4 4
     drive 2 0.2 0.97 7
@@ -21,6 +25,8 @@ place KARIJINI | KARIJINI | AUSTRALIA | DESERT | WESTERN AUSTRALIA
     p ROCK 0.08 3 80
 
 place FREYCINET | FREYCINET | AUSTRALIA | MORNING | TASMANIA
+park coast
+parkname NATIONAL PARK
     land 7A9A58 6E8E50 8A9A68
     hills 14 4 4
     drive 2 0.2 0.95 7
@@ -31,6 +37,8 @@ place FREYCINET | FREYCINET | AUSTRALIA | MORNING | TASMANIA
     p ROCK 0.08 3 60
 
 place KOSCIUSZKO | KOSCIUSZKO | AUSTRALIA | ALPINE | NEW SOUTH WALES
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -41,6 +49,8 @@ place KOSCIUSZKO | KOSCIUSZKO | AUSTRALIA | ALPINE | NEW SOUTH WALES
     p ROCK 0.08 3 60
 
 place TONGARIRO | TONGARIRO | NEW ZEALAND | OVERCAST | MANAWATU-WHANGANUI
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -51,6 +61,8 @@ place TONGARIRO | TONGARIRO | NEW ZEALAND | OVERCAST | MANAWATU-WHANGANUI
     p ROCK 0.08 3 60
 
 place ABEL_TASMAN | ABEL TASMAN | NEW ZEALAND | MORNING | TASMAN
+park coast
+parkname NATIONAL PARK
     land 7A9A58 6E8E50 8A9A68
     hills 14 4 4
     drive 2 0.2 0.95 7
@@ -61,6 +73,8 @@ place ABEL_TASMAN | ABEL TASMAN | NEW ZEALAND | MORNING | TASMAN
     p ROCK 0.08 3 60
 
 place KIRITIMATI | KIRITIMATI | KIRIBATI | TROPICAL
+park island
+parkname WILDLIFE SANCTUARY
     land 7EA858 729C50 D8CFA8
     hills 2 0 0
     drive 2 0.1 0.95 3
@@ -71,6 +85,8 @@ place KIRITIMATI | KIRITIMATI | KIRIBATI | TROPICAL
     c 5E8E48
 
 place JALUIT | JALUIT ATOLL | MARSHALL ISLANDS | TROPICAL
+park island
+parkname CONSERVATION AREA
     land 7EA858 729C50 D8CFA8
     hills 2 0 0
     drive 2 0.1 0.95 3
@@ -81,6 +97,8 @@ place JALUIT | JALUIT ATOLL | MARSHALL ISLANDS | TROPICAL
     c 5E8E48
 
 place BOUMA | BOUMA | FIJI | TROPICAL
+park jungle
+parkname NATIONAL HERITAGE PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -90,6 +108,8 @@ place BOUMA | BOUMA | FIJI | TROPICAL
     p FERN 0.2 1 20
 
 place O_LE_PUPU_PUE | O LE PUPU PUE | SAMOA | TROPICAL
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6

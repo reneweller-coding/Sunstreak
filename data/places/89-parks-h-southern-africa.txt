@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-h.txt).
 
 place CHOBE | CHOBE | BOTSWANA | GOLDEN | NORTH-WEST
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -10,6 +12,8 @@ place CHOBE | CHOBE | BOTSWANA | GOLDEN | NORTH-WEST
     p GRASS_TUFT 0.3 1 50
 
 place HWANGE | HWANGE | ZIMBABWE | HAZE | MATABELELAND NORTH
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -19,6 +23,8 @@ place HWANGE | HWANGE | ZIMBABWE | HAZE | MATABELELAND NORTH
     p GRASS_TUFT 0.3 1 50
 
 place SOUTH_LUANGWA | SOUTH LUANGWA | ZAMBIA | GOLDEN | EASTERN PROVINCE
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -28,6 +34,8 @@ place SOUTH_LUANGWA | SOUTH LUANGWA | ZAMBIA | GOLDEN | EASTERN PROVINCE
     p GRASS_TUFT 0.3 1 50
 
 place GORONGOSA | GORONGOSA | MOZAMBIQUE | HAZE | SOFALA
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -37,6 +45,8 @@ place GORONGOSA | GORONGOSA | MOZAMBIQUE | HAZE | SOFALA
     p GRASS_TUFT 0.3 1 50
 
 place LIWONDE | LIWONDE | MALAWI | MORNING
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -46,6 +56,8 @@ place LIWONDE | LIWONDE | MALAWI | MORNING
     p GRASS_TUFT 0.3 1 50
 
 place KGALAGADI | KGALAGADI | SOUTH AFRICA | DESERT | NORTHERN CAPE
+park desert
+parkname TRANSFRONTIER PARK
     land C8A070 BC9464 D0AC80
     hills 14 4 4
     drive 2 0.12 0.97 6
@@ -56,6 +68,8 @@ place KGALAGADI | KGALAGADI | SOUTH AFRICA | DESERT | NORTHERN CAPE
     p ROCK 0.08 3 80
 
 place HLUHLUWE | HLUHLUWE | SOUTH AFRICA | MORNING | KWAZULU-NATAL
+park savanna
+parkname GAME RESERVE
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -65,6 +79,8 @@ place HLUHLUWE | HLUHLUWE | SOUTH AFRICA | MORNING | KWAZULU-NATAL
     p GRASS_TUFT 0.3 1 50
 
 place BLYDE_RIVER_CANYON | BLYDE RIVER CANYON | SOUTH AFRICA | GOLDEN | MPUMALANGA
+park canyon
+parkname NATURE RESERVE
     land B8805A AC7450 C49068
     hills 14 4 4
     drive 2 0.2 0.97 7
@@ -75,6 +91,8 @@ place BLYDE_RIVER_CANYON | BLYDE RIVER CANYON | SOUTH AFRICA | GOLDEN | MPUMALAN
     p ROCK 0.08 3 80
 
 place KISSAMA | KISSAMA | ANGOLA | HAZE | LUANDA
+park savanna
+parkname NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4
@@ -84,6 +102,8 @@ place KISSAMA | KISSAMA | ANGOLA | HAZE | LUANDA
     p GRASS_TUFT 0.3 1 50
 
 place HLANE | HLANE | ESWATINI | GOLDEN
+park savanna
+parkname ROYAL NATIONAL PARK
     land B8A868 AC9C60 C0A870
     hills 8 2 2
     drive 2 0.15 0.95 4

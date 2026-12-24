@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Models.h"
+#include "Animals.h"
 #include "Where.h"
 #include "PlateDraw.h"
 #include "Crash.h"
@@ -393,6 +394,16 @@ const std::vector<PartModel> &Models::parts( PropKindE kind, uint64_t variant ) 
     const auto                         &v = m_parts[static_cast<size_t>( kind )];
     const size_t                        i = variantIndex( kind, variant );
     return i < v.size() ? v[i] : none;
+}
+
+int Models::shapeVariant( const std::string &name ) const
+{
+    // The data shapes are the last of the landmarks' models, in their order.
+    const std::vector<DataShape> &all = dataShapes();
+    const size_t                  n = m_props[static_cast<size_t>( PropKindE::LANDMARK )].size();
+    for ( size_t i = 0; i < all.size() && n >= all.size(); ++i )
+        if ( all[i].m_name == name ) return static_cast<int>( n - all.size() + i );
+    return -1;
 }
 
 size_t Models::variantIndex( PropKindE kind, uint64_t variant ) const
@@ -1817,13 +1828,13 @@ void buildFlag( MeshBuilder &m, const char *spec )
 void buildPlaceSign( MeshBuilder &out, std::string_view text, int style, float cap, float lift, bool posts,
                      const ScriptName *local )
 {
-    static const Color boards[5] = { rgb( 244, 244, 240 ), rgb( 255, 204, 0 ), rgb( 244, 244, 240 ), rgb( 0, 72, 160 ),
-                                     rgb( 0, 112, 66 ) };
-    static const Color inks[5] = { rgb( 20, 20, 22 ), rgb( 20, 20, 22 ), rgb( 20, 20, 22 ), rgb( 250, 250, 250 ),
-                                   rgb( 250, 250, 250 ) };
-    static const Color frames[5] = { rgb( 20, 20, 22 ), rgb( 20, 20, 22 ), rgb( 214, 30, 36 ), rgb( 250, 250, 250 ),
-                                     rgb( 250, 250, 250 ) };
-    const int          s = std::clamp( style, 0, 4 );
+    static const Color boards[6] = { rgb( 244, 244, 240 ), rgb( 255, 204, 0 ), rgb( 244, 244, 240 ), rgb( 0, 72, 160 ),
+                                     rgb( 0, 112, 66 ),     rgb( 104, 68, 40 ) };   // the last: a park's
+    static const Color inks[6] = { rgb( 20, 20, 22 ),    rgb( 20, 20, 22 ),    rgb( 20, 20, 22 ), rgb( 250, 250, 250 ),
+                                   rgb( 250, 250, 250 ), rgb( 248, 232, 190 ) };
+    static const Color frames[6] = { rgb( 20, 20, 22 ),    rgb( 20, 20, 22 ),    rgb( 214, 30, 36 ), rgb( 250, 250, 250 ),
+                                     rgb( 250, 250, 250 ), rgb( 222, 196, 140 ) };
+    const int          s = std::clamp( style, 0, 5 );
     std::vector<std::pair<Vector2, Vector2>> lines;
     const float                              w = textStrokes( text, lines ) * cap;
     // A name in the country's own script stands above the Latin one, as on its bilingual signs, its letters a little
@@ -2127,6 +2138,29 @@ void Models::buildVehicles()
         vm.m_fleets = ~0u;
         m_traffic.push_back( vm );
     }
+
+    // ---- And the parks' roaming animals ("roam"), which cross like them ----------------------------------------
+    m_roamModel.clear();
+    for ( int b = 0; b < biomeCount(); ++b )
+        for ( const RoamRule &r : biomeDef( static_cast<BiomeE>( b ) ).m_roam )
+        {
+            if ( m_roamModel.count( r.m_species ) ) continue;
+            AnimalSpec spec;
+            spec.m_kind = r.m_species;
+            spec.m_pose = AnimalPoseE::WALK;
+            MeshBuilder mb;
+            if ( !buildAnimal( mb, spec, AnimalDetailE::NEAR ) ) continue;
+            const Vector3 e = mb.extent();
+            VehicleModel  vm;
+            vm.m_mesh = mb.upload();
+            vm.m_length = std::max( 0.5f, e.z * 2.0f );
+            vm.m_width = std::max( 0.4f, e.x * 2.0f );
+            vm.m_animal = PropKindE::LANDMARK;
+            vm.m_fleets = ~0u;
+            vm.m_pace = r.m_gait == GaitE::RUN ? 3.5f : 1.4f;
+            m_roamModel.emplace( r.m_species, static_cast<int>( m_traffic.size() ) );
+            m_traffic.push_back( vm );
+        }
 
     buildCreatures();
     for ( ParkedModel &pm : m_parked ) pm.m_ends = plateEnds( pm.m_full );

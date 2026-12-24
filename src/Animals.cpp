@@ -2137,6 +2137,14 @@ float animalBack( const std::string &kind )
     return s ? backOf( *s ) : 0.0f;
 }
 
+float animalLegZ( const std::string &kind, bool front )
+{
+    const Species *s = speciesOf( kind );
+    if ( !s ) return 0.0f;
+    const std::vector<Joint> &leg = front ? s->m_front : s->m_hind;
+    return leg.empty() ? 0.0f : leg.front().m_p.z;
+}
+
 int animalBudget( const AnimalSpec &spec )
 {
     if ( spec.m_budget > 0 ) return spec.m_budget;

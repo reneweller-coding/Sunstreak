@@ -234,7 +234,7 @@ shape RED_SAIL_JUNK
     tube 0.08 2.6 -4.05 0.08 2.6 -1.1 0.03 3 3A2A1E
 
 shape RED_CROWNED_CRANES
-    home region:CHINA/HEILONGJIANG, region:CHINA/JILIN, region:CHINA/LIAONING, region:CHINA/JIANGSU, region:JAPAN/HOKKAIDO, country:SOUTH KOREA, MONGOLIA | 0.004 6 40 | country free
+    home region:CHINA/HEILONGJIANG, region:CHINA/JILIN, region:CHINA/LIAONING, region:CHINA/JIANGSU, region:JAPAN/HOKKAIDO, country:SOUTH KOREA, MONGOLIA | 0.004 6 40 | country free park
     # Red-crowned cranes in the reeds: tall white birds with black necks and a red cap, one of the pair dancing with wings spread.
     repeat 8 0 0 0.8
     blob -2 0.8 -3 0.2 0.8 0.3 B8A870 0.5

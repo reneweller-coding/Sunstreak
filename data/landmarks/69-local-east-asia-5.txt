@@ -1,7 +1,7 @@
 # East and Southeast Asia, round five: shrines and festivals, street food, old houses and the fields.
 
 shape GOLDEN_MONKEYS
-    home region:CHINA/SICHUAN, region:CHINA/SHAANXI, region:CHINA/HUBEI, region:CHINA/GANSU | 0.002 3 25 | country free
+    home region:CHINA/SICHUAN, region:CHINA/SHAANXI, region:CHINA/HUBEI, region:CHINA/GANSU | 0.002 3 25 | country free park
     # Golden snub-nosed monkeys in a snowy forest: long golden fur, pale blue faces, huddled together on the branches.
     tube 0 0 0 0 5 0 0.3 6 5A4A3A
     tube 0 3 0 1.6 4 0 0.12 4 5A4A3A
@@ -294,7 +294,7 @@ shape RUMAH_GADANG
     box 3.01 2.6 0 0.01 1.0 6 C8A040
 
 shape SUMBA_HOUSE
-    home region:INDONESIA/EAST NUSA TENGGARA | 0.004 4 30 | country
+    home region:INDONESIA/EAST NUSA TENGGARA, place:KOMODO | 0.004 4 30 | country
     # Sumba clan houses: houses on stilts with tall thatched hats of roofs, buffalo horns over the door and megalithic stone tombs in the yard.
     repeat 3 0 0 7
     box 0 1.6 -7 2.5 0.6 2.5 8A6A48
@@ -308,7 +308,7 @@ shape SUMBA_HOUSE
     box 2.6 1.05 -4 1.1 0.06 1.2 8A8680
 
 shape WAE_REBO_HOUSES
-    home region:INDONESIA/EAST NUSA TENGGARA | 0.003 8 40 | country
+    home region:INDONESIA/EAST NUSA TENGGARA, place:KOMODO | 0.003 8 40 | country
     # The cone houses of a mountain village: tall drum-shaped houses under thatched cones reaching to the ground, set in a ring round a stone altar.
     ring 5 7
     cyl 0 0 0 3 3 1 14 6A5A40

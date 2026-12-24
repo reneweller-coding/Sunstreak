@@ -371,6 +371,8 @@ const FieldRule *fieldRule( const PlaceIs &place )
 
 bool fieldWild( const PlaceIs &place )
 {
+    // A national park is not farmed: like a wild place it has only the ground its "fields" step paints.
+    if ( place.m_park ) return true;
     for ( const Where &w : fieldTable().m_wild )
         if ( whereFits( w, place ) ) return true;
     return false;

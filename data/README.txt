@@ -38,3 +38,20 @@ An unknown fleet, country, region or place is an error: it is logged with the fi
 the unit tests want no errors.
 
 A few files have words of their own beside these: festivals.txt "north N" (every place at least that far north).
+
+National parks (words of a place block in data/places)
+------------------------------------------------------
+
+  park KIND        the place is a national park. KIND: savanna, forest, jungle, mountain, desert, canyon, wetland,
+                   coast, steppe, tundra, island
+  parkname TEXT    the second line of the board on its gate (NATIONAL PARK, GAME RESERVE, ...); none without it
+  roam SPECIES COUNTMIN COUNTMAX NEAREST FARTHEST GAIT WEIGHT
+                   animals that move about beside the road: a species of animals.txt, how many to a group, metres
+                   beyond the shoulder (nearer than 6 is taken as 6), GAIT graze, walk or run, and how often it comes
+                   against the place's other roam lines. They cross the road now and then, too.
+
+In a park nobody strolls or cycles along the road, there is no village or field life, nothing is farmed, few lorries
+and no scooters or tractors come, no feast is dressed for and no overhead line runs beside the road. It takes only the
+shapes of data/landmarks tagged "park" or "parkonly", and those whose "home" line names the place itself; two thirds
+of its traffic are the vehicles with a "drives ... park" line. A gate stands where the stage begins, and a lay-by with
+a view every 600 to 900 m (data/landmarks/99z-park.txt).

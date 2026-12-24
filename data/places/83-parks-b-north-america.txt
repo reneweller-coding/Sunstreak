@@ -1,6 +1,8 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-b.txt).
 
 place KENAI_FJORDS | KENAI FJORDS | USA | ARCTIC | ALASKA
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -11,6 +13,8 @@ place KENAI_FJORDS | KENAI FJORDS | USA | ARCTIC | ALASKA
     p ROCK 0.08 3 60
 
 place JASPER | JASPER | CANADA | ALPINE | ALBERTA
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -21,6 +25,8 @@ place JASPER | JASPER | CANADA | ALPINE | ALBERTA
     p ROCK 0.08 3 60
 
 place GROS_MORNE | GROS MORNE | CANADA | OVERCAST | NEWFOUNDLAND AND LABRADOR
+park mountain
+parkname NATIONAL PARK
     land 7A9660 6E8A58 8A8A78
     hills 40 20 20
     ranges 7A8088 E0E4EA 14
@@ -31,6 +37,8 @@ place GROS_MORNE | GROS MORNE | CANADA | OVERCAST | NEWFOUNDLAND AND LABRADOR
     p ROCK 0.08 3 60
 
 place MONARCH_FOREST | MONARCH FOREST | MEXICO | MORNING | MICHOACAN
+park forest
+parkname BIOSPHERE RESERVE
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -41,6 +49,8 @@ place MONARCH_FOREST | MONARCH FOREST | MEXICO | MORNING | MICHOACAN
     p FERN 0.15 1 20
 
 place ZAPATA | ZAPATA SWAMP | CUBA | TROPICAL
+park wetland
+parkname NATIONAL PARK
     land 7A9A50 6E8E48 8A9A58
     hills 3 0 0 0.3
     drive 2 0.2 0.95 4
@@ -51,6 +61,8 @@ place ZAPATA | ZAPATA SWAMP | CUBA | TROPICAL
     c 5E8A44
 
 place JOHN_CROW | JOHN CROW MOUNTAINS | JAMAICA | MIST
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -61,6 +73,8 @@ place JOHN_CROW | JOHN CROW MOUNTAINS | JAMAICA | MIST
     p FERN 0.15 1 20
 
 place LOS_HAITISES | LOS HAITISES | DOMINICAN REPUBLIC | TROPICAL
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -70,6 +84,8 @@ place LOS_HAITISES | LOS HAITISES | DOMINICAN REPUBLIC | TROPICAL
     p FERN 0.2 1 20
 
 place COCKSCOMB | COCKSCOMB BASIN | BELIZE | TROPICAL
+park jungle
+parkname JAGUAR RESERVE
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
@@ -79,6 +95,8 @@ place COCKSCOMB | COCKSCOMB BASIN | BELIZE | TROPICAL
     p FERN 0.2 1 20
 
 place EL_IMPOSIBLE | EL IMPOSIBLE | EL SALVADOR | HAZE
+park forest
+parkname NATIONAL PARK
     land 6A9A50 608E48 7A9060
     hills 26 8 8
     drive 2 0.3 0.97 7
@@ -89,6 +107,8 @@ place EL_IMPOSIBLE | EL IMPOSIBLE | EL SALVADOR | HAZE
     p FERN 0.15 1 20
 
 place PICO_BONITO | PICO BONITO | HONDURAS | TROPICAL
+park jungle
+parkname NATIONAL PARK
     land 3E7A32 38702C 3E6A3A
     hills 22 8 8
     drive 2 0.2 0.92 6
