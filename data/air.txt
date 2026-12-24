@@ -21,7 +21,8 @@ air | all | haze=1.0
 
 # By climate
 air | all | dry dust=D9B98C:0.22 sunwarm=0.4 skyblue=0.15 contrast=1.07 shadowtint=807C86 bounce=928070
-air | all | humid dust=BFD0C8:0.18 haze=1.2 contrast=0.95 glow=0.5 shadowtint=748A7C
+# (Places under the hazy light count as humid: the dry countries are left out.)
+air | all, -country:UAE, -country:QATAR, -country:BAHRAIN, -country:KUWAIT, -country:OMAN, -country:SAUDI ARABIA, -country:YEMEN, -country:IRAQ, -country:IRAN, -country:JORDAN, -country:ISRAEL, -country:EGYPT, -country:SUDAN, -country:LIBYA, -country:ALGERIA, -country:MOROCCO, -country:MAURITANIA, -country:MALI, -country:NIGER, -country:CHAD, -country:DJIBOUTI, -country:SOMALIA | humid dust=BFD0C8:0.18 haze=1.2 contrast=0.95 glow=0.5 shadowtint=748A7C
 air | all | cool skyblue=0.1 contrast=1.02 shadowtint=747F96
 
 # The parts of the world
@@ -52,8 +53,8 @@ air | place:RED CENTRE | dust=D89A74:0.2 sunwarm=0.25 shadowtint=827E84 bounce=A
 
 # Deserts, the Gulf, the Sahel
 air | country:MOROCCO, country:ALGERIA, country:LIBYA, country:EGYPT, country:MAURITANIA, country:SUDAN | dry dust=DDBB8A:0.3 shadowtint=827C88
-air | country:UAE, country:QATAR, country:BAHRAIN, country:KUWAIT, country:OMAN, country:SAUDI ARABIA | dust=E4CCA8:0.4 haze=1.25 sunwarm=0.2 skyblue=-0.25 contrast=0.98 glow=0.4
-air | country:MALI, country:NIGER, country:CHAD, country:BURKINA FASO, country:SENEGAL, country:NIGERIA, country:GAMBIA | dust=D8AE82:0.25 sunwarm=0.4
+air | country:UAE, country:QATAR, country:BAHRAIN, country:KUWAIT, country:OMAN, country:SAUDI ARABIA | dust=E4CCA8:0.4 haze=1.25 sunwarm=0.2 skyblue=-0.25 contrast=0.98 glow=0.4 shadowtint=827C86
+air | country:MALI, country:NIGER, country:CHAD, country:BURKINA FASO, country:SENEGAL, country:NIGERIA, country:GAMBIA | dust=D8AE82:0.25 sunwarm=0.3 shadowtint=827C84
 air | country:MALI, country:NIGER, country:CHAD, country:BURKINA FASO, country:SENEGAL, country:NIGERIA, country:GAMBIA, country:GHANA | months=12-02 dust=D6B48C:0.55 haze=1.4 sunwarm=0.6 skyblue=-0.6 contrast=0.9 saturation=0.9 glow=0.6
 air | country:MOROCCO, country:ALGERIA, country:SPAIN, country:CAPE VERDE | months=06-07 dust=DCC09A:0.3 haze=1.15 skyblue=-0.2
 
