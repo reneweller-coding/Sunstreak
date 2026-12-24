@@ -2769,12 +2769,35 @@ void Models::buildWorldProps()
         m.cylinder( Vector3{ 0, 2.1f, 0 }, 1.6f, 0.05f, 0.6f, 8, keyA( 1.0f ), {}, 0.2f * v );
         for ( float z : { -1.0f, 1.0f } ) m.box( Vector3{ 0.8f, 0.3f, z }, Vector3{ 0.9f, 0.08f, 0.35f }, white );
     }
-    {   // Hedgerow.
+    for ( int v = 0; v < 3; ++v )
+    {   // Hedgerow: one long body with an uneven top that joins its neighbours; in one of three a small tree.
         MeshBuilder &m = add( PropKindE::HEDGE, 0.0f, FacingE::ALONG );
-        m.box( Vector3{ 0, 0.8f, 0 }, Vector3{ 0.6f, 0.8f, 2.8f }, rgb( 60, 98, 48 ) );
-        for ( int i = 0; i < 4; ++i )
-            m.blob( Vector3{ 0, 1.6f, -2.1f + 1.4f * i }, Vector3{ 0.7f, 0.45f, 0.9f }, rgb( 66 + 4 * i, 108, 52 ),
-                    1371 + i, 0.5f );
+        constexpr int Parts = 6;
+        auto          top = [v]( int i ) { return i == 0 || i == Parts ? 1.3f : 1.1f + 0.2f * static_cast<float>( ( i * 3 + v * 2 ) % 4 ); };
+        auto          wide = [v]( int i ) { return i == 0 || i == Parts ? 0.55f : 0.45f + 0.1f * static_cast<float>( ( i + v ) % 3 ); };
+        for ( int i = 0; i < Parts; ++i )
+        {
+            const float z0 = -2.9f + 5.8f * static_cast<float>( i ) / Parts, z1 = -2.9f + 5.8f * static_cast<float>( i + 1 ) / Parts;
+            const Color c = rgb( 58 + 5 * ( ( i + v ) % 3 ), 100 + 7 * ( ( i * 2 + v ) % 3 ), 46 );
+            for ( float s : { -1.0f, 1.0f } )
+            {
+                m.quad( Vector3{ s * wide( i ), 0, z0 }, Vector3{ s * wide( i + 1 ), 0, z1 }, Vector3{ s * wide( i + 1 ), top( i + 1 ) * 0.75f, z1 },
+                        Vector3{ s * wide( i ), top( i ) * 0.75f, z0 }, c );
+                m.quad( Vector3{ s * wide( i ), top( i ) * 0.75f, z0 }, Vector3{ s * wide( i + 1 ), top( i + 1 ) * 0.75f, z1 },
+                        Vector3{ 0, top( i + 1 ), z1 }, Vector3{ 0, top( i ), z0 }, scaleColor( c, 1.18f ) );
+            }
+        }
+        for ( float z : { -2.9f, 2.9f } )
+        {
+            m.tri( Vector3{ -0.55f, 0, z }, Vector3{ -0.55f, 0.97f, z }, Vector3{ 0, 1.3f, z }, rgb( 56, 96, 44 ) );
+            m.tri( Vector3{ -0.55f, 0, z }, Vector3{ 0, 1.3f, z }, Vector3{ 0.55f, 0, z }, rgb( 56, 96, 44 ) );
+            m.tri( Vector3{ 0.55f, 0, z }, Vector3{ 0, 1.3f, z }, Vector3{ 0.55f, 0.97f, z }, rgb( 56, 96, 44 ) );
+        }
+        if ( v == 2 )
+        {
+            m.tube( Vector3{ 0, 0, 0.4f }, Vector3{ 0, 2.6f, 0.4f }, 0.14f, 4, rgb( 92, 72, 54 ) );
+            m.blob( Vector3{ 0, 3.3f, 0.4f }, Vector3{ 1.5f, 1.3f, 1.6f }, rgb( 70, 112, 48 ), 1371, 0.35f );
+        }
     }
     {   // White ranch fence.
         MeshBuilder &m = add( PropKindE::RANCH_FENCE, 0.0f, FacingE::ALONG );
