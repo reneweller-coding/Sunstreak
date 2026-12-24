@@ -553,6 +553,8 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
             if ( scenery.vertexCount ) DrawMesh( scenery, m_depthMaterial, MatrixTranslate( o.x, o.y, o.z ) );
             if ( c.m_life.vertexCount && c0 <= playerS + 60.0 && lifeVisible( c.m_index, in.m_lifePresence ) )
                 DrawMesh( c.m_life, m_depthMaterial, MatrixTranslate( o.x, o.y, o.z ) );
+            if ( c.m_lifeFair.vertexCount && c0 <= playerS + 60.0 && lifeVisible( c.m_index, in.m_lifeFair ) )
+                DrawMesh( c.m_lifeFair, m_depthMaterial, MatrixTranslate( o.x, o.y, o.z ) );
         }
     drawMovers( in, cam, origin, m_depthMaterial, true );
     for ( const ScenePiece &p : in.m_pieces )
@@ -975,6 +977,9 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             if ( c.m_life.vertexCount && upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) &&
                  lifeVisible( c.m_index, in.m_lifePresence ) )
                 DrawMesh( c.m_life, m_material, MatrixTranslate( o.x, o.y, o.z ) );
+            if ( c.m_lifeFair.vertexCount && upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) &&
+                 lifeVisible( c.m_index, in.m_lifeFair ) )
+                DrawMesh( c.m_lifeFair, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }
     // The moving parts of what stands near the road.
     drawMovers( in, cam, origin, m_material, false );

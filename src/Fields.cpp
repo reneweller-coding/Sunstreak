@@ -9,6 +9,7 @@
 #include "FarmPlace.h"
 #include "Life.h"
 #include "MathUtil.h"
+#include "Noise.h"
 #include "Rng.h"
 #include "Season.h"
 #include "Track.h"
@@ -199,6 +200,8 @@ bool blocked( const Track &track, uint64_t seed, long j, int side, int band, con
     if ( band < 5 && stageTrain( track, stage, rails ) && rails.m_side == static_cast<float>( side ) &&
          s >= rails.m_from - RailBefore - PortalLength && s < rails.m_to + RailAfter + PortalLength )
         return true;
+    // A wood stands there.
+    if ( woodClose( d, seed, j, side ) > 0.0f ) return true;
     // A village's plots reach some 100 m back.
     if ( LandOffsets[band] < 110.0f && placeHasHouses( d ) && inVillage( seed, j ) ) return true;
 
@@ -341,6 +344,16 @@ bool inVillage( uint64_t seed, long j )
     const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
                                               hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
     return at >= first && at < first + len;
+}
+
+float woodClose( const BiomeDef &place, uint64_t seed, long j, int side )
+{
+    if ( place.m_underwater || place.m_town || place.m_climate == ClimateE::ARID || placeTreeShare( place ) < 0.45f ) return 0.0f;
+    const float close = smoothstepf( 0.36f, 0.46f, valueNoise( static_cast<double>( j ) * 0.012, side * 5.7, seed + 77 ) );
+    if ( close > 0.0f && placeHasHouses( place ) )
+        for ( long d : { -16L, 0L, 16L } )
+            if ( j + d >= 0 && inVillage( seed, j + d ) ) return 0.0f;
+    return close;
 }
 
 const FieldRule *fieldRule( const PlaceIs &place )

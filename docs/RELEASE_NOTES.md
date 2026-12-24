@@ -11,12 +11,17 @@ Every town now has a face of its own, and the country between the towns looks li
 - **Trees with leaves:** 177 kinds of trees, palms and shrubs grow where they belong, with bark, blossom, fruit, autumn
   colours and bare crowns by the month. Avenues line the roads that have them, ferns and moss cover the ground of the
   woods, grass is finer, and flowers cover the land in their weeks, from bluebells to the desert of Namaqualand.
+- **Woods at the road:** in the Black Forest, Vermont, Karelia, the Smoky Mountains and some eighty other wooded places
+  the trees close in on both sides of the road for a few hundred metres at a time.
 - **Farmland by region:** fields of the size and shape of the region, with hedges, walls, ditches, terraces, paddies in
   steps or watered circles, and some 160 crops by country and month, from sowing to stubble; orchards, vineyards, hops,
   tea and greenhouses.
 - **Farms and machines:** 96 kinds of farmsteads and barns, herds of the region's breeds, twelve forms of tractors and
   thirty other machines and teams, from the combine harvester to the ox plough, on the fields and, the tractors, on the
   road.
+- **Everyone in their own clothes:** all countries of the tour now have lines of their own for what people wear, 57 more
+  than before, from the Comoros to Slovakia.
+- **Weather keeps people in:** nobody sits outside a cafe in the rain any more, and hardly anybody in the frost.
 - **For tinkerers:** WHERE is written the same way in every data file (`data/README.txt`); new are `fields.txt`,
   `farm.txt`, `fieldwork.txt`, `machines.txt` and `flora.txt`.
 - A photo is titled with the landmark's name alone, without the abbreviations of the data files.

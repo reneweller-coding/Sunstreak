@@ -122,6 +122,7 @@ struct LifeContext
     bool        m_left = false;             ///< the country drives on the left
     ClimateE    m_climate = ClimateE::TEMPERATE;   ///< the place's climate (BiomeDef::m_climate)
     float       m_altitude = 0.0f;          ///< how high its roads lie above the sea (m)
+    float       m_warmth = 18.0f;           ///< the month's mean temperature there (degrees Celsius)
 };
 
 /** @brief How much room a kind of scene needs. */
@@ -273,6 +274,21 @@ struct LifeWeather
  * @return 0..1 (a day without rain: 1; a tenth at night; none in a storm)
  */
 float lifePresence( const LifeWeather &w );
+
+/**
+ * @brief How many of the people are out who sit, play or rest outside for pleasure: as lifePresence(), but hardly any in
+ *        the rain or in falling snow.
+ * @param[in] w  the day and the weather
+ * @return 0..1
+ */
+float lifeFairPresence( const LifeWeather &w );
+
+/**
+ * @brief Whether the people of a kind of scene go home when it rains (a cafe's guests; not those at a bus stop).
+ * @param[in] kind  the kind
+ * @return true if they are out in fair weather only
+ */
+bool lifeFairWeather( LifeKindE kind );
 
 /**
  * @brief Whether the people of a chunk's scenes are out: each chunk by its own number against the presence.

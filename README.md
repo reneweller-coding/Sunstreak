@@ -107,7 +107,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   steer.
 - **A world that stands on its ground.** Houses on terraces where the land slopes, drives, hedges and gardens in the
   villages, pavements, parked cars, shops and traffic lights in the towns (each in its country's style), forests of
-  close-standing trees, rock above the tree line and snow above the snow line, the shadows of drifting clouds,
+  close-standing trees that come up to the roadside in the wooded regions, rock above the tree line and snow above the snow line, the shadows of drifting clouds,
   chimney smoke, flocks of birds, surf along the shore.
 - **Steam Deck ready:** Gaming Mode, gamepad glyphs and rumble, performance profiles; about 2 ms a frame on a
   desktop PC and about 3 ms on the Deck.
@@ -162,7 +162,8 @@ abayas in Arabia, ushankas in a Russian winter, and many more. They walk the pav
 threes at the shop fronts, wait at the kerb of a zebra crossing and cross while your car is far off or standing, and
 hurry to the kerb when it comes. On the country roads of Africa, South Asia, Southeast Asia, Latin America and Arabia
 they walk along the verge, some with loads on their heads, and rarely elsewhere. About a tenth are out at night, fewer
-in the rain (with umbrellas), nobody in a storm or a sandstorm. With ON nobody is ever hit: a car that leaves the road
+in the rain (with umbrellas), nobody in a storm or a sandstorm; in the rain the cafe tables, benches and food carts stay
+empty, and near freezing hardly anybody sits outside. With ON nobody is ever hit: a car that leaves the road
 onto a pavement or a verge makes them jump aside. With CAN BE HIT a car that reaches a person knocks them over: a dull
 thud, the combo gone and 2000 points off (never below zero), and with POLICE on a patrol car gives chase. Nothing
 rewards it. A child, or somebody with a pushchair, is never knocked over: they always get out of the way. The
@@ -559,7 +560,8 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --model-sheet NAME            testing: a sheet of models up close instead of the game: cars, bodies, bikes,
                                   drives1.., traffic1|2, police, scooters, trucks, people1..3, heads, seated, hitch,
                                   scenes1.., regions1..4, towns1.., roadside1.., boats1.., trains, animals1..,
-                                  ornaments, plates1.. (the number plates)
+                                  ornaments, plates1.. (the number plates), crowd:COUNTRY,COUNTRY (a row of
+                                  people for each country, _ for a space)
     --sound-test NAME FILE.wav    testing: write a sound of the places to a file and end; the names mix (several at
                                   once) and list (print the names, no file) are special
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any
@@ -647,8 +649,8 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `climate.txt`: the climate of each place: twelve monthly mean temperatures and twelve monthly rain sums (NASA POWER
   30-year climatology, made by `world_data.py` in the WorldData tools); places without a line keep the seasons of their
   latitude.
-- `people.txt`: what people wear: the everyday clothes of the twelve regions of the world, the traditional dress of some
-  fifty countries and of some of their regions (with the share of the people who wear it), skin and hair for countries
+- `people.txt`: what people wear: the everyday clothes of the twelve regions of the world and of every country, the
+  traditional dress of countries and of some of their regions (with the share of the people who wear it), skin and hair for countries
   and for regions of large ones, the headwear and loads; the format is described at its top. The pedestrians and the
   riders of the two-wheelers are dressed from it.
 - `architecture.txt`: how the towns are built: KINDS | WHERE | SHAPES (| OPTION). It puts shapes of `landmarks/` in the

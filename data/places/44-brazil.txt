@@ -36,8 +36,8 @@ place AMAPA | MARCO ZERO | BRAZIL | TROPICAL | AMAPA
     road A86A40 A86A40
     drive 2 0.2 0.85 13
     bends 0.3 0.3 0.2
-    p JUNGLE_TREE 0.3 4 150
-    p PALM 0.1 3 60
+    p JUNGLE_TREE 0.39 4 150
+    p PALM 0.13 3 60
     p HUT 0.01 8 60
     landmark OBELISK 30 50 0.2
 

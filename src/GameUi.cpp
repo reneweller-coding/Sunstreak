@@ -1221,6 +1221,7 @@ void Game::draw()
         lw.m_sand = in.m_env.m_dust > 0.35f;
         lw.m_off = ( m_options.m_pedestrians >= 0 ? m_options.m_pedestrians : m_settings.m_pedestrians ) == 0;
         in.m_lifePresence = lifePresence( lw );
+        in.m_lifeFair = lifeFairPresence( lw );
     }
     in.m_lensRain = m_settings.m_camera >= 2 && !m_demo ? in.m_env.m_rain : in.m_env.m_rain * 0.5f;
     in.m_slush = smoothstepf( 0.05f, 0.4f, in.m_env.m_snow );

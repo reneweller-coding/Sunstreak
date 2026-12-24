@@ -223,7 +223,7 @@ place ARUNACHAL | TAWANG | INDIA | MIST | ARUNACHAL PRADESH
     hills 50 30 -10
     drive 2 0.15 0.9 10
     bends 0.8 0.7 0.75
-    p SPRUCE 0.25 4 150
+    p SPRUCE 0.52 4 150
     p FORT 0.003 100 300
     v 1
     p PRAYER_FLAGS 0.03 4 30

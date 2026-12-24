@@ -30,7 +30,7 @@ place YAKUTIA | LENA PILLARS | RUSSIA | GOLDEN | FAR EAST
     bends 0.4 0.35 0.3
     p PILLAR 0.04 40 200 1.4 2.4
     c 9A7A5A
-    p SPRUCE 0.25 4 150
+    p SPRUCE 0.52 4 150
     p REINDEER 0.008 15 100
     p CABIN 0.01 8 60
 
@@ -94,8 +94,8 @@ place URAL | URAL MOUNTAINS | RUSSIA | MORNING | URALS
     hills 28 10 10
     drive 2 0.4 0.95 22
     bends 0.5 0.45 0.45
-    p SPRUCE 0.3 4 150
-    p BIRCH 0.15 3 100
+    p SPRUCE 0.347 4 150
+    p BIRCH 0.173 3 100
     landmark OBELISK 40 60 0.15
     p COTTAGE 0.008 10 60
     c 6A8A6A 4A4A50
@@ -147,8 +147,8 @@ place KARELIA | KIZHI | RUSSIA | MIST | NORTHWEST RUSSIA
     hills 8 2 2 0.4
     drive 2 0.2 0.95 23
     bends 0.4 0.35 0.3
-    p SPRUCE 0.3 4 150
-    p BIRCH 0.15 3 80
+    p SPRUCE 0.347 4 150
+    p BIRCH 0.173 3 80
     p COTTAGE 0.008 10 60
     c 7A5A3A 4A3A2A
     landmark KIZHI 60 100

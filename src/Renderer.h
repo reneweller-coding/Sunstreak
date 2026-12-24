@@ -151,6 +151,7 @@ struct SceneInput
     Color                       m_grimeColor{};      ///< the dirt's colour (dust, mud, slush)
     float                       m_windowGlow = 0.0f; ///< 0..1 how much the houses' windows are lit (dusk and night)
     float                       m_cloudShadow = 0.0f;   ///< 0..1 how dark the clouds' shadows fall on the land
+    float                       m_lifeFair = 1.0f;      ///< 0..1 and of those who are out in fair weather only
     float                       m_lifePresence = 1.0f;  ///< 0..1 how many of the street and village scenes' people are out (lifePresence())
     bool m_showcase = false;                     ///< lone models instead of the world (the landmark viewer, a crossing)
     std::vector<ScenePiece> m_pieces;            ///< those models
