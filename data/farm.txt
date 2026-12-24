@@ -198,3 +198,69 @@ IRRIGATION_CANAL | country:EGYPT, PAKISTAN, INDIA, IRAN, UZBEKISTAN, TURKMENISTA
 SHADOOF_WELL | country:UKRAINE, HUNGARY, BELARUS, EGYPT | all | any | 0.05 | edge
 MOLDOVAN_WELL | country:MOLDOVA, ROMANIA | all | any | 0.08 | edge
 WOODEN_WATERWHEELS | region:CHINA/GUANGXI, YUNNAN, GUIZHOU, country:VIETNAM | all | rice_flooded, rice | 0.06 | edge
+
+# --- Herds on the grazing land (data/landmarks/95-herds.txt): the region's breed, inside a field, only where nothing grows
+# that they would trample.
+HERD_FRIESIAN | country:NETHERLANDS, DENMARK, BELGIUM, ENGLAND, IRELAND, NORTHERN IRELAND, POLAND, ESTONIA, LATVIA, LITHUANIA, NEW ZEALAND, URUGUAY, region:GERMANY/SCHLESWIG-HOLSTEIN, LOWER SAXONY, region:USA/WISCONSIN, VERMONT, NEW YORK, region:CANADA/QUEBEC, ONTARIO, NOVA SCOTIA, PRINCE EDWARD ISLAND | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.14 | scatter
+HERD_BROWN_ALPINE | country:SWITZERLAND, AUSTRIA, LIECHTENSTEIN, ANDORRA, SLOVENIA, region:GERMANY/BAVARIA, BADEN-WURTTEMBERG, region:ITALY/TRENTINO, AOSTA VALLEY, LOMBARDY, FRIULI VENEZIA GIULIA, region:FRANCE/AUVERGNE-RHONE-ALPES | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.25 | scatter
+HERD_WHITE_CHAROLAIS | country:FRANCE, LUXEMBOURG, region:ITALY/TUSCANY, UMBRIA | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.16 | scatter
+HERD_RED_PIED | country:SWEDEN, NORWAY, FINLAND, ICELAND, CZECHIA, SLOVAKIA, BELARUS, RUSSIA, KAZAKHSTAN, region:GERMANY/HESSE, THURINGIA, SAXONY, BRANDENBURG | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.12 | scatter
+HERD_REINDEER | country:NORWAY, FINLAND | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.04 | scatter
+HERD_HIGHLAND | country:SCOTLAND | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.14 | scatter
+HERD_BLACKFACE_SHEEP | country:SCOTLAND, WALES, IRELAND, NORTHERN IRELAND, ENGLAND, ICELAND | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.22 | scatter
+HERD_MERINO | country:AUSTRALIA, NEW ZEALAND, SOUTH AFRICA, URUGUAY, SPAIN, PORTUGAL | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.14 | scatter
+HERD_BLACK_CATTLE | country:JAPAN, ARGENTINA, AUSTRALIA, region:USA/KANSAS, NEBRASKA, OKLAHOMA, SOUTH DAKOTA, NORTH DAKOTA, MONTANA, COLORADO, IOWA, region:CANADA/ALBERTA, SASKATCHEWAN, MANITOBA | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.14 | scatter
+HERD_HEREFORD | country:USA, CANADA, ARGENTINA, URUGUAY, AUSTRALIA, NEW ZEALAND | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.07 | scatter
+HERD_LONGHORN | region:USA/TEXAS, NEW MEXICO | all | any | 0.14 | scatter
+HERD_STUD_HORSES | region:USA/KENTUCKY, VIRGINIA | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.14 | scatter
+HERD_HORSES | country:MONGOLIA, KAZAKHSTAN, KYRGYZSTAN, ARGENTINA, USA, CANADA, POLAND, ENGLAND, GERMANY | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.04 | scatter
+HERD_WHITE_HORSES | place:CAMARGUE | all | any | 0.40 | scatter
+HERD_STEPPE_GREY | country:HUNGARY, UKRAINE, ROMANIA, BULGARIA, SERBIA, place:TUSCANY | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.10 | scatter
+HERD_GEESE | country:HUNGARY, POLAND, UKRAINE, MOLDOVA, ROMANIA | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.10 | scatter
+HERD_BLACKFACE_SHEEP | country:ROMANIA, MOLDOVA, BULGARIA, SERBIA, BOSNIA, MONTENEGRO, NORTH MACEDONIA, ALBANIA, KOSOVO, GREECE, CROATIA, GEORGIA, ARMENIA, AZERBAIJAN | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.12 | scatter
+HERD_GOATS | country:GREECE, CYPRUS, MALTA, ITALY, ALBANIA, NORTH MACEDONIA, MONTENEGRO, region:SPAIN/BALEARIC ISLANDS, MURCIA | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.12 | scatter
+HERD_IBERIAN_PIGS | region:SPAIN/EXTREMADURA, ANDALUSIA, country:PORTUGAL | all | any | 0.16 | scatter
+HERD_ANGORA | region:TURKEY/CENTRAL ANATOLIA | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.20 | scatter
+HERD_AWASSI | country:TURKEY, SYRIA, LEBANON, JORDAN, PALESTINE, ISRAEL, IRAQ, IRAN, SAUDI ARABIA, OMAN | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.12 | scatter
+HERD_CAMELS | country:SAUDI ARABIA, OMAN, BAHRAIN, IRAQ, LIBYA, ALGERIA, TUNISIA, MOROCCO, MAURITANIA, SUDAN, NIGER, CHAD | all | any | 0.08 | scatter
+HERD_KARAKUL | country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN, AFGHANISTAN | all | any | 0.14 | scatter
+HERD_YAK | region:CHINA/TIBET, QINGHAI, country:BHUTAN, NEPAL, region:INDIA/LADAKH, SIKKIM | all | any | 0.14 | scatter
+HERD_ZEBU | country:INDIA, PAKISTAN, BANGLADESH, NEPAL, SRI LANKA, MYANMAR, ETHIOPIA, ERITREA, SUDAN, MALI, NIGER, BURKINA FASO, CHAD, SENEGAL, NIGERIA, KENYA, TANZANIA, MADAGASCAR, MALAWI, ZAMBIA, ZIMBABWE, MOZAMBIQUE, ANGOLA, ESWATINI, LESOTHO | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare, stubble_straw, rice_stubble, millet, sorghum | 0.08 | scatter
+HERD_ANKOLE | country:UGANDA, RWANDA, BURUNDI, region:DR CONGO/NORTH KIVU | all | any | 0.14 | scatter
+HERD_WHITE_ZEBU | country:BRAZIL, PARAGUAY, COLOMBIA, VENEZUELA, COSTA RICA, PANAMA, NICARAGUA, HONDURAS, GUATEMALA, EL SALVADOR, CUBA, DOMINICAN REPUBLIC, MEXICO, region:AUSTRALIA/QUEENSLAND, NORTHERN TERRITORY | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.10 | scatter
+HERD_GOATS | fleet:AFRICA | all | any | 0.05 | scatter
+HERD_GOATS | country:HAITI, JAMAICA, ANTIGUA AND BARBUDA, BARBADOS, GRENADA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, DOMINICA, TRINIDAD AND TOBAGO, MEXICO, CAPE VERDE | all | any | 0.05 | scatter
+HERD_PIGS | fleet:ISLANDS, country:FIJI, SAMOA, TONGA, PALAU, MICRONESIA, MARSHALL ISLANDS, KIRIBATI, TUVALU, NAURU, SOLOMON ISLANDS, PAPUA NEW GUINEA | all | any | 0.05 | scatter
+HERD_BUFFALO | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, INDONESIA, EAST TIMOR, SRI LANKA, EGYPT, region:INDIA/KERALA, PUNJAB, HARYANA, UTTAR PRADESH, ASSAM, WEST BENGAL, region:CHINA/GUANGXI, GUIZHOU, YUNNAN | all | rice_stubble, rice_flooded, meadow, stubble, ploughed, alfalfa, stubble_straw | 0.08 | scatter
+HERD_DUCKS | country:VIETNAM, THAILAND, CAMBODIA, LAOS, PHILIPPINES, INDONESIA, BANGLADESH, region:CHINA/GUANGXI, JIANGXI, HUNAN | all | rice_flooded, rice_stubble | 0.06 | scatter
+HERD_YELLOW_CATTLE | country:CHINA, SOUTH KOREA, NORTH KOREA, TAIWAN | all | stubble, stubble_straw, ploughed, meadow, rice_stubble, maize_dry | 0.07 | scatter
+HERD_LLAMAS | region:PERU/CUSCO, PUNO, AREQUIPA, region:BOLIVIA/LA PAZ, ORURO, country:ECUADOR | all | any | 0.18 | scatter
+
+# --- Customs at the field's edge in their season (data/landmarks/95-field-customs.txt and older shapes)
+MATS_RICE | country:PHILIPPINES, VIETNAM, INDONESIA | 3-5, 9-11 | rice_gold, rice_stubble, rice | 0.16 | edge
+MATS_RICE | country:INDIA, BANGLADESH, NEPAL, SRI LANKA, MYANMAR, THAILAND, CAMBODIA, LAOS | 10-12, 4-5 | any | 0.14 | edge
+MATS_RICE | region:CHINA/ANHUI, JIANGXI, HUNAN, ZHEJIANG, FUJIAN, GUANGXI, SICHUAN, GUIZHOU | 9-11 | any | 0.16 | edge
+MATS_CHILLI | region:INDIA/ANDHRA PRADESH, TELANGANA, KARNATAKA, RAJASTHAN | 1-4 | any | 0.18 | edge
+MATS_CHILLI | country:BHUTAN, region:CHINA/GUIZHOU, HUNAN, XINJIANG, country:MEXICO | 9-11 | any | 0.08 | edge
+MATS_MAIZE | region:CHINA/SHANXI, SHAANXI, HEBEI, HENAN, SHANDONG, JILIN, LIAONING, YUNNAN, GUIZHOU | 9-11 | any | 0.18 | edge
+MATS_MAIZE | country:KENYA, TANZANIA, UGANDA, RWANDA, BURUNDI, MALAWI, ZAMBIA, ZIMBABWE, MOZAMBIQUE, GUATEMALA, HONDURAS | 6-8 | any | 0.10 | edge
+MATS_MILLET | country:MALI, NIGER, BURKINA FASO, SENEGAL, CHAD, NIGERIA, SUDAN | 10-12 | any | 0.16 | edge
+MATS_MILLET | country:ETHIOPIA, ERITREA | 11-1 | any | 0.10 | edge
+CACAO_DRYING | country:GHANA, IVORY COAST, CAMEROON, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, region:BRAZIL/BAHIA | 10-2 | any | 0.12 | edge
+COFFEE_DRYING_BEDS | country:ETHIOPIA, KENYA, RWANDA, BURUNDI | 11-2 | any | 0.10 | edge
+BALES_WHITE | country:ENGLAND, WALES, SCOTLAND, IRELAND, NORTHERN IRELAND, NORWAY, SWEDEN, FINLAND, ICELAND, DENMARK, GERMANY, NETHERLANDS, BELGIUM, FRANCE, NEW ZEALAND | 5-3 | meadow, alpine, ploughed, stubble, stubble_round | 0.10 | edge
+BALES_BLACK | country:IRELAND, NORTHERN IRELAND, SCOTLAND, WALES | 5-3 | meadow, ploughed, stubble | 0.10 | edge
+BALES_GREEN | country:SWITZERLAND, AUSTRIA, POLAND, LITHUANIA, LATVIA, ESTONIA, SLOVENIA | 5-10 | meadow, alpine, stubble, stubble_round | 0.10 | edge
+BALES_PINK | country:ENGLAND, IRELAND, NEW ZEALAND, NORWAY, SWEDEN | 6-9 | meadow, stubble, stubble_round | 0.02 | edge
+MANURE_HEAP | country:GERMANY, AUSTRIA, SWITZERLAND, FRANCE, BELGIUM, NETHERLANDS, DENMARK, POLAND, CZECHIA, SLOVAKIA, ROMANIA, MOLDOVA, UKRAINE, BELARUS, ENGLAND | 11-3 | ploughed, stubble, meadow | 0.12 | edge
+SUGAR_BEET_CLAMP | country:GERMANY, FRANCE, BELGIUM, NETHERLANDS, POLAND, CZECHIA, DENMARK, AUSTRIA, ENGLAND | 10-12 | stubble, ploughed, sugar_beet | 0.15 | edge
+STAND_PUMPKINS | country:AUSTRIA, SLOVENIA, GERMANY, SWITZERLAND, USA, CANADA | 9-10 | any | 0.04 | edge
+BEE_TRAILER | country:GERMANY, AUSTRIA, SLOVENIA, HUNGARY, ROMANIA, BULGARIA, SERBIA, UKRAINE, RUSSIA, KAZAKHSTAN, POLAND, SPAIN, GREECE, TURKEY | 4-8 | rapeseed, sunflowers, lavender, buckwheat, apple_blossom, cherry_blossom | 0.20 | edge
+IRRIGATION_GATE | country:SPAIN, ITALY, MOROCCO, EGYPT, IRAN, PAKISTAN, UZBEKISTAN, TURKMENISTAN, CHILE, PERU, region:USA/CALIFORNIA, IDAHO, ARIZONA, NEW MEXICO, region:ARGENTINA/MENDOZA, SAN JUAN, region:AUSTRALIA/VICTORIA | all | any | 0.07 | edge
+SCARECROW_KAKASHI | country:JAPAN | 6-10 | rice, rice_gold, rice_flooded, buckwheat, cabbages | 0.14 | scatter
+SCARECROW_POTS | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | all | any | 0.08 | scatter
+TOBACCO_RACKS | country:CUBA, MALAWI, ZIMBABWE, BULGARIA, NORTH MACEDONIA, ALBANIA, DOMINICAN REPUBLIC, region:INDONESIA/WEST NUSA TENGGARA, region:CHINA/YUNNAN, region:BRAZIL/RIO GRANDE DO SUL, SANTA CATARINA | all | any | 0.08 | edge
+PLAIT_FRAME | country:ROMANIA, HUNGARY, MOLDOVA, BULGARIA, SERBIA | 8-10 | any | 0.04 | edge
+PLAIT_FRAME | country:FRANCE, SPAIN, ITALY, GEORGIA, ARMENIA | 7-9 | any | 0.02 | edge
+HAYSTACK_POLE | country:BOSNIA, MONTENEGRO, NORTH MACEDONIA, ALBANIA, KOSOVO | 7-12 | meadow, stubble, stubble_haystacks, ploughed | 0.20 | scatter
+HAY_HESJER | country:NORWAY | 6-9 | meadow, stubble | 0.20 | scatter
