@@ -98,7 +98,7 @@ place ZANZIBAR | ZANZIBAR | TANZANIA | TROPICAL | ZANZIBAR
     verge E0D8C0
     drive 2 0.4 0.95 4
     bends 0.4 0.35 0.15
-    p PALM 0.3 2 40
+    p PALM 0.12 20 50
     p SAILBOAT 0.03 40 200
     c F4F0E4 8A6A4A
     v 1
@@ -109,6 +109,13 @@ place ZANZIBAR | ZANZIBAR | TANZANIA | TROPICAL | ZANZIBAR
     c 3A8AC8
     pastel
     floating
+    # Old towns F
+    town
+    lamps 30
+    p ROW_HOUSES 0.3 4 30
+    c E0D8C4 9A5A40
+    landmark OF_ZANZIBAR_PALACE 14 18
+    landmark OF_ZANZIBAR_DOOR 7 9
 
 place MURCHISON | MURCHISON FALLS | UGANDA | HAZE
     fields 0.3 98B060 C0B068 88A458

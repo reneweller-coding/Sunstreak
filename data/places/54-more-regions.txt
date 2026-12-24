@@ -342,7 +342,7 @@ place KONYA | KONYA | TURKEY | GOLDEN | CENTRAL ANATOLIA
     p FLAT_HOUSE 0.24 5 45
     c E8DCC0 A8583A
     p MOSQUE 0.003 60 200
-    landmark MEVLANA 28 44
+    landmark MEVLANA 13 18
     # Real cities B
     town
     lamps 35
@@ -364,9 +364,16 @@ place MARDIN | MARDIN | TURKEY | GOLDEN | SOUTHEASTERN ANATOLIA
     hills 30 16 -10
     drive 2 0.3 0.97 11
     bends 0.55 0.5 0.5
-    p FLAT_HOUSE 0.08 6 100
+    p FLAT_HOUSE 0.04 40 100
     c D8C098 B8A080
-    p MOSQUE 0.006 40 150
+    p MOSQUE 0.003 60 150
+    # Old towns F
+    town
+    cobbles
+    lamps 35
+    p ROW_HOUSES 0.28 4 30
+    c D8B478 B89A68
+    landmark OF_MARDIN_STACK 16 22
 
 place COLCA | COLCA CANYON | PERU | ALPINE | AREQUIPA
     land A89A70 9C8E68 9A9A80
@@ -472,7 +479,7 @@ place HARAR | HARAR | ETHIOPIA | GOLDEN | HARARI
     town
     cobbles
     lamps 35
-    landmark HARAR_GATE 14 19
+    landmark HARAR_GATE 12 16
 
 place MAASAI_MARA | MAASAI MARA | KENYA | GOLDEN | NAROK
     land B8A868 AC9C60 C0A870

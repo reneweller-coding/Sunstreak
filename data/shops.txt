@@ -628,3 +628,21 @@ home | place:PHILADELPHIA | doors=STEPS*6,PANEL windows=SILL*3,SHUTTER*2,CURTAIN
 # Real cities A
 look | place:KYOTO | lang=ja signs=PAINTED,BANNER colours=3A2618/F0E4C0,E8E0CC/1C1C20,5A2418/F4ECD8 awning=0.5 shade=NOREN door=WOOD shutter=0.1 goods=0.2 extra=PLANTS tall=0.3
 look | place:SHANXI | lang=zhs signs=PAINTED*3,BANNER colours=2A1C18/F0C850,7A1C18/F8E8B0,1C1C20/E8D8A8 awning=0.1 door=WOOD shutter=0.15 goods=0.5 extra=SACKS,HOUSEHOLD tall=0.4
+
+# Old towns F
+look | place:CHEFCHAOUEN | lang=ar+fr signs=PAINTED colours=1E5A9A/F4F8FC,F4F8FC/1E5A9A awning=0.15 shade=PLAIN door=WOOD shutter=0.05 goods=0.8 extra=SOUVENIRS,SCARVES,CARPETS,POTTERY
+look | place:ESSAOUIRA | lang=ar+fr signs=PAINTED colours=1C4E9A/F4F2EA,F4F2EA/1C4E9A awning=0.15 shade=PLAIN door=WOOD goods=0.7 extra=SOUVENIRS,CARPETS,POTTERY,FISH
+look | place:GHADAMES | lang=ar signs=PAINTED colours=F4F0E4/8A2A1A awning=0 shade=PLAIN door=WOOD*3,GATE shutter=0.1 goods=0.4 extra=POTTERY,CARPETS
+look | place:AGADEZ | lang=fr signs=WALL colours=D8AC78/3A2414,3A6A7A/F4ECD8 awning=0.1 shade=PLAIN door=GATE,WOOD shutter=0.1 goods=0.6 extra=SACKS,POTTERY
+look | place:DJENNE | lang=fr signs=WALL colours=D8A878/3A2414 awning=0 shade=PLAIN door=WOOD shutter=0.1 goods=0.6 extra=SACKS,POTTERY,FABRIC
+look | place:LAMU, place:ZANZIBAR | lang=sw,en signs=PAINTED colours=F0E8D4/3A2414,2E6A5A/F4ECD8 awning=0.1 shade=PLAIN door=WOOD shutter=0.15 goods=0.6 extra=SPICES,SACKS,FABRIC,SOUVENIRS
+look | place:ILHA_DE_MOCAMBIQUE | lang=pt signs=PAINTED colours=F4F0E4/1E5A6A,1E5A6A/F4F0E4 awning=0.1 shade=PLAIN door=WOOD goods=0.5 extra=FRUIT,HOUSEHOLD
+look | place:MARDIN | lang=tr signs=PAINTED colours=4A2E18/F0D8A0,F0D8A0/4A2E18 awning=0.1 shade=PLAIN door=WOOD goods=0.7 extra=SPICES,COPPER,POTTERY
+home | place:CHEFCHAOUEN | doors=STUDDED*4,PANEL windows=BARS,SHUTTER extras=LAMP,POTS*5 colours=1E5A9A/E4F0FA,14407A/E4F0FA,2870B8/F4F8FC stone=E4F0FA,9CC0EC plinth=0.3 arch=0.9
+home | place:ESSAOUIRA | doors=STUDDED*4,PANEL windows=BARS,SHUTTER*3 extras=LAMP,POTS,PLATE colours=1C4E9A/F4F2EA,2860B0/F4F2EA stone=D4B880,C8A870 plinth=0.6 arch=0.8
+home | place:GHADAMES | doors=STUDDED,PANEL windows=SILL,LATTICE extras=LAMP,BENCH colours=6A4A2A/FBFAF4 stone=FBFAF4,B03A28 plinth=0.4 arch=0.9
+home | place:AGADEZ | doors=STUDDED,STEEL,PANEL windows=SHUTTER,BARS extras=BENCH,POTS colours=3A6A7A/D8AC78,5A3A22/D8AC78 stone=D8AC78 plinth=0.5 arch=0.3
+home | place:DJENNE | doors=STUDDED*3,PANEL windows=LATTICE,SHUTTER extras=BENCH,POTS colours=5A3A20/D8A878 stone=D8A878 plinth=0.5 arch=0.6
+home | place:LAMU, place:ZANZIBAR | doors=STUDDED*6,PANEL windows=LATTICE*2,SHUTTER extras=LAMP,BENCH*4,POTS colours=5A2E14/C89858,6A3A1A/E0C890 stone=C8B898,E4DCC8 plinth=0.8 arch=0.7
+home | place:ILHA_DE_MOCAMBIQUE | doors=PANEL*3,STUDDED windows=SHUTTER*3,SILL extras=LAMP,PLATE,BENCH,POTS colours=1E6A70/F6F2E8,6A2A20/F6F2E8 stone=F6F2E8 plinth=0.6 arch=0.6
+home | place:MARDIN | doors=STUDDED*3,CARRIAGE*2,PANEL windows=BARS*2,SHUTTER extras=LAMP,PLATE,POTS*2 colours=5A3A1E/E8CC90 stone=EAD0A0,C89C60 plinth=0.8 arch=0.95

@@ -286,7 +286,12 @@ place DJENNE | DJENNE | MALI | HAZE | MOPTI
     p ADOBE 0.03 8 80
     c B8865A
     p DATE_PALM 0.04 4 60
-    landmark DJENNE_MOSQUE 50 90
+    landmark DJENNE_MOSQUE 34 46
+    # Old towns F
+    town
+    lamps 45
+    p ROW_HOUSES 0.26 4 30
+    c B8855A A87048
 
 place TENERE | TENERE | NIGER | DESERT | AGADEZ
     land F0C880 E4BC78 D8B078
@@ -334,10 +339,16 @@ place LALIBELA | LALIBELA | ETHIOPIA | MORNING | AMHARA
     hills 30 10 10
     drive 2 0.2 0.95 12
     bends 0.55 0.5 0.5
-    p ACACIA 0.04 6 120
-    p RONDAVEL 0.012 10 80
+    p ACACIA 0.04 24 120
+    p RONDAVEL 0.03 8 60
     c C8A070 6A5A40
-    landmark LALIBELA 20 30
+    landmark OF_LALIBELA_GIYORGIS 13 16
+    # Old towns F
+    town
+    cobbles
+    lamps 45
+    p ROW_HOUSES 0.12 6 30
+    c C09070 8A7040
 
 place OBUDU | OBUDU PLATEAU | NIGERIA | MIST | CROSS RIVER
     fog 0.003
@@ -356,12 +367,19 @@ place LAMU | LAMU | KENYA | TROPICAL | LAMU
     land E0D8C0 D4CCB4 6A9A5A
     drive 2 0.2 0.95 12
     bends 0.3 0.3 0.1
-    p PALM 0.2 2 40
-    p FLAT_HOUSE 0.04 6 40
+    p PALM 0.12 16 50
+    p FLAT_HOUSE 0.02 30 60
     c F2F0EA 6A5A40
     p SAILBOAT 0.02 30 150
     c F2F0EA F2F0EA
     floating
+    # Old towns F
+    town
+    lamps 35
+    p ROW_HOUSES 0.28 4 28
+    c E4DCC8 6A5A40
+    landmark OF_LAMU_QUAY 9 13
+    scatter OF_LAMU_DONKEY 0.07 1.6 2.6
 
 place NYIRAGONGO | NYIRAGONGO | DR CONGO | MIST | NORTH KIVU
     fog 0.003
@@ -407,9 +425,13 @@ place ILHA_DE_MOCAMBIQUE | ILHA DE MOCAMBIQUE | MOZAMBIQUE | TROPICAL | NAMPULA
     p FLAT_HOUSE 0.06 4 40
     c F0D8A0 C86A3A
     pastel
-    p FORT 0.004 40 150
-    c D8C8A8 8A7A60
-    p PALM 0.1 2 30
+    p PALM 0.08 20 40
+    # Old towns F
+    town
+    lamps 35
+    p ROW_HOUSES 0.26 4 30
+    c E8A890 9A5A40
+    landmark OF_ILHA_FORT 26 40
 
 place TSINGY | TSINGY DE BEMARAHA | MADAGASCAR | GOLDEN | MELAKY
     land 8A9A58 7E8E50 9A9A70

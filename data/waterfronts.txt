@@ -135,3 +135,10 @@ place:NEWPORT          | harbour   | boats=CANAL_SLOOP,FISHING_GOZZO tree=none
 place:MYSTIC           | harbour   | boats=CANAL_SLOOP tree=none
 place:ENGLISH_HARBOUR  | harbour   | wall=B8A888 coping=D0C0A0 boats=CANAL_SLOOP,PANGA_BOAT tree=palm
 place:CANBERRA         | promenade | rail=painted paint=4A5A60 tree=plane
+
+# Old towns F
+place:ESSAOUIRA          | harbour | wall=C8A470 coping=DCBC8C tree=none boats=OF_BLUE_BOAT,OF_BLUE_BOAT
+place:LAMU               | harbour | wall=C8BCA0 coping=E4DAC4 boats=OF_DHOW
+place:ZANZIBAR           | harbour | wall=D0C8B4 coping=ECE6D6 boats=OF_DHOW
+place:ILHA_DE_MOCAMBIQUE | promenade
+place:GANVIE             | harbour | rail=none tree=none width=4.5 wall=6A5038 coping=8A6A48 boats=OF_GANVIE_PIROGUE,OF_GANVIE_PIROGUE
