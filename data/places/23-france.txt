@@ -60,9 +60,7 @@ place VERDON | GORGES DU VERDON | FRANCE | NOON | PROVENCE
     fields 0.4 A890C0 D8C078 B0A468
     land 8E9E5A 84944E A0A070
     verge D8D2C2
-    sea 0 1 -90
     fresh
-    water 2ABAA8
     hills 40 30 -60
     drive 2 0.3 0.98 6
     bends 0.75 0.7 0.6
@@ -77,6 +75,9 @@ place VERDON | GORGES DU VERDON | FRANCE | NOON | PROVENCE
     c 8A6AC8
     p COTTAGE 0.004 20 100
     c E8D8B8 B0583A
+    fog 0.00045
+    gorge right 10 190 250 4 B4A486 6E6450 CCC0A0 565044 river 2ABAA8
+    cliffs left 22 170 limestone C4BCA8 76726A gap 0.25
 
 place COL_DE_TURINI | COL DE TURINI | FRANCE | NIGHT | PROVENCE
     serpentine 16

@@ -17,6 +17,7 @@
 #include "EndWall.h"
 #include "FieldDraw.h"
 #include "Fields.h"
+#include "Relief.h"
 #include "FarmPlace.h"
 #include "Waterfront.h"
 #include "StreetBake.h"
@@ -655,6 +656,12 @@ float placeTreeLine( BiomeE place )
 
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
 {
+    const float plain = plainHeight( track, index, lateral, terrain, edge );
+    return reliefHeight( track, index, lateral < 0.0f ? 0 : 1, std::max( 0.0f, std::abs( lateral ) - edge ), plain );
+}
+
+float World::plainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
+{
     const float    a = std::max( 0.0f, std::abs( lateral ) - edge );
     const bool     left = lateral < 0.0f;
     const double   s = static_cast<double>( index ) * SegmentLength;
@@ -979,6 +986,18 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
 {
     const long i0 = c.m_index * ChunkSegments;
     track.generateTo( static_cast<double>( i0 + ChunkSegments + GroundPad + 12 ) * SegmentLength );
+    // A canyon or a rock wall is laid along a smoothed line, so more of the road ahead must be known there.
+    for ( long j = std::max( 0L, i0 - GroundPad ); j <= i0 + ChunkSegments + GroundPad; j += 4 )
+    {
+        const Segment &seg = track.segment( j );
+        if ( hasRelief( biomeDef( static_cast<BiomeE>( seg.m_biome ) ) ) ||
+             hasRelief( biomeDef( static_cast<BiomeE>( seg.m_biomeTo ) ) ) )
+        {
+            track.generateTo( static_cast<double>( i0 + ChunkSegments + ReliefAhead ) * SegmentLength );
+            break;
+        }
+    }
+    const ReliefMemo memo;
     c.m_origin = track.segment( i0 ).m_pos;
     const uint64_t seed = track.seed();
     const Models  &models = *m_models;
@@ -1057,9 +1076,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const float reach = s == 0 ? xs.m_reachL : xs.m_reachR;
             const float squeeze =
                 reach > 0.0f ? clampf( ( reach - X.m_edge ) / LandOffsets[LandRows - 1], 0.0f, 1.0f ) : 1.0f;
+            // Where a canyon or a rock wall stands, the land's rows end at the rim or at its foot (Relief.h).
+            const float clip = reliefClip( reliefAt( track, X.m_index, s ) );
             for ( int k = 0; k < LandRows; ++k )
             {
-                w.m_lateral[s][k] = ( s == 0 ? -1.0f : 1.0f ) * ( X.m_edge + LandOffsets[k] * squeeze );
+                w.m_lateral[s][k] =
+                    ( s == 0 ? -1.0f : 1.0f ) * ( X.m_edge + std::min( LandOffsets[k] * squeeze, clip ) );
                 w.m_height[s][k] = terrainHeight( track, X.m_index, w.m_lateral[s][k], X.m_terrain, X.m_edge );
             }
             // A town's pavement: not in the sea, a tunnel or a gallery, on a bridge, in a pass's hairpins, or where a
@@ -1211,6 +1233,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     {
         const Cross &X = landRow( j ).m_cross;
         return X.m_terrain.m_ponds > 0.0f && k >= 1 && k <= 4 &&
+               !reliefTakes( track, j, s == 0 ? -( X.m_edge + LandOffsets[k + 1] ) : X.m_edge + LandOffsets[k + 1], X.m_edge ) &&
                hashFloat( seed + 99 + static_cast<uint64_t>( k + s * 7 ), static_cast<uint64_t>( j / 2 ) ) <
                    X.m_terrain.m_ponds * 0.3f;
     };
@@ -3624,7 +3647,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const float trees = treesOf( ruling( seg, 0.5f ), conifers );
             if ( trees >= 0.45f && ruling( seg, 0.5f ).m_climate != ClimateE::ARID && !built && !wet && !tunnel &&
                  !bridge && !viaduct && !hasRunway && !forkLand && seg.m_gallery == 0 &&
-                 !( reachHere > 0.0f && A.m_edge + forestAt( j ) + 34.0f > reachHere ) )
+                 !( reachHere > 0.0f && A.m_edge + forestAt( j ) + 34.0f > reachHere ) &&
+                 !reliefTakes( track, j, side * ( A.m_edge + forestAt( j ) + 34.0f ), A.m_edge ) )
             {
                 forest = smoothstepf( 0.3f, 0.52f, valueNoise( static_cast<double>( j ) * 0.02, side * 7.3, seed + 83 ) );
                 // Where it comes to the roadside (Fields.h) it stands dense.
@@ -3935,6 +3959,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         return false;
                     }
                     if ( railed && d < 2.0f ) return false;
+                    // Nothing in the air over a canyon or inside a rock wall (Relief.h).
+                    if ( reliefTakes( track, j, side * ( A.m_edge + d ), A.m_edge, 1.0f ) ) return false;
                     if ( ( tunnel && d < 7.0f ) || ( bridge && d < 4.0f ) ) return false;
                     const float lateral = side * ( A.m_edge + d );
                     if ( viaduct && std::abs( lateral - railL ) < 7.0f ) return false;
@@ -4226,6 +4252,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
                 }
                 const float  lateral = side * ( A.m_edge + d );
+                if ( reliefTakes( track, j, lateral, A.m_edge, 0.7f * std::max( ext.x, ext.z ) ) ) return;
+                // On the strip before a canyon's rim few trees stand: they would hide the view.
+                const ReliefAt brink = reliefAt( track, j, side < 0.0f ? 0 : 1 );
+                if ( brink.m_f > 0.5f && brink.m_side->m_type == ReliefE::GORGE && d < brink.m_side->m_start &&
+                     ( isTree( kind ) || building ) && hashFloat( key + 131, static_cast<uint64_t>( j ) ) < 0.8f )
+                    return;
                 const double ps = sj + h2 * SegmentLength;
                 Vector3      pos = Vector3Lerp( at( A, lateral, 0.0f ), at( B, lateral, 0.0f ), h2 );
                 // On ground that climbs under it a building stands on a terrace of earth, half in the slope; on ground
@@ -5120,7 +5152,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const LandRow &ra = landRow( j );
                 const float  fsd = side;
                 const bool   reserved = !lifePlans.empty();
-                auto         reservedAt = [&]( float along, float dist ) { return reserved && lifeReserved( si == 0 ? -1 : 1, sj + static_cast<double>( along ), dist ); };
+                auto         reservedAt = [&]( float along, float dist )
+                {
+                    return reliefTakes( track, j, fsd * ( A.m_edge + dist ), A.m_edge, 1.0f ) ||
+                           ( reserved && lifeReserved( si == 0 ? -1 : 1, sj + static_cast<double>( along ), dist ) );
+                };
                 const float alt = static_cast<float>( c.m_origin.m_y ) + groundY( j, 0.5f, fsd * ( A.m_edge + 4.0f ) );
                 const bool  bare = ( ra.m_treeLine < 1e8f && alt > ra.m_treeLine + 100.0f ) ||
                                   ( ra.m_snowLine < 1e8f && alt > ra.m_snowLine - 150.0f );
@@ -5574,6 +5610,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 off = landRow( ja ).m_pave[si] - rc.m_depth - keep;
             }
             const Cross &A0 = landRow( ja ).m_cross;
+            if ( sc.m_place == LifePlaceE::VILLAGE || sc.m_place == LifePlaceE::FIELD )
+                ok = ok && !reliefTakes( track, ja, fs * ( A0.m_edge + rc.m_near + rc.m_depth ), A0.m_edge );
             if ( ok && sc.m_place == LifePlaceE::WATER )
             {
                 // The shore: where the land meets the water; the anchor lies so far back from it that the scene's
@@ -5711,6 +5749,18 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                           scenery.triangleCount(), festive.shares().c_str() );
             std::fclose( out );
         }
+
+    // The canyon and the rock walls of the place (Relief.h).
+    {
+        ReliefLand land;
+        land.m_plain = [&]( long j, int s, float a )
+        {
+            const Cross &X = landRow( j ).m_cross;
+            return plainHeight( track, j, ( s == 0 ? -1.0f : 1.0f ) * ( X.m_edge + a ), X.m_terrain, X.m_edge );
+        };
+        land.m_colour = [&]( long j, int s, float a, float y ) { return landTone( j, s, a, y ); };
+        reliefBake( track, i0, ChunkSegments, c.m_origin, land, ground, props );
+    }
 
     // The goods in front of the shops' windows, where no scene of street life took the pavement.
     for ( const auto &[span, front] : shopBays ) buildShopGoods( front, scenery );

@@ -260,6 +260,17 @@ public:
     static float terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge );
 
     /**
+     * @brief The same without the canyon or the rock walls of the place (Relief.h): the ordinary land.
+     * @param[in] track    the track
+     * @param[in] index    the segment
+     * @param[in] lateral  signed metres from the centre line
+     * @param[in] terrain  the land's parameters there
+     * @param[in] edge     the distance from the centre to the shoulder's outer edge
+     * @return metres above the road's height at that segment
+     */
+    static float plainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge );
+
+    /**
      * @brief Bakes one chunk without the GPU, for the tests (their triangle counts).
      * @param[in,out] track  the track
      * @param[in,out] c      the chunk (m_index set by the caller)

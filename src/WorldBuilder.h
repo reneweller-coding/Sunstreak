@@ -904,6 +904,17 @@ public:
     }
 
     /**
+     * @brief Lays a canyon or a rock wall beside the road.
+     * @param[in] type   gorge or cliffs
+     * @param[in] words  the step's words (parseRelief)
+     * @return false for a wrong line
+     */
+    bool relief( ReliefE type, const std::vector<std::string> &words )
+    {
+        return parseRelief( type, words, m_d.m_relief );
+    }
+
+    /**
      * @brief Cobbles the road (an old town).
      * @return this
      */

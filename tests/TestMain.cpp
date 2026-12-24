@@ -37,6 +37,7 @@
 #include "Police.h"
 #include "Race.h"
 #include "Records.h"
+#include "Relief.h"
 #include "Regions.h"
 #include "Riders.h"
 #include "ScriptNames.h"
@@ -84,6 +85,79 @@ void check( bool ok, const char *what )
 }   // namespace
 
 /**
+ * @brief Bakes the first 24 chunks of places and prints a hash of all their vertex data, their triangles and the time,
+ *        to compare the world before and after a change.
+ * @param[in] n      how many places
+ * @param[in] names  their IDs
+ * @return 0, or 1 for an unknown place
+ */
+static int bakeReport( int n, char **names )
+{
+    using namespace sunstreak;
+    Models models;
+    models.buildPropModels();
+    for ( int i = 0; i < n; ++i )
+    {
+        const int id = biomeId( names[i] );
+        if ( id < 0 ) return 1;
+        TrackParams params;
+        params.m_biome = id;
+        uint64_t hash = 0;
+        size_t   ground = 0, all = 0, most = 0;
+        double   ms = 1e18;
+        for ( int round = 0; round < 3; ++round )
+        {
+            Track track( 3, params );
+            World world;
+            world.init( &models );
+            world.m_seasons.m_today = 0.45f;
+            hash = 1469598103934665603ull;
+            ground = all = most = 0;
+            const auto t0 = std::chrono::steady_clock::now();
+            for ( long q = 0; q < 24; ++q )
+            {
+                BakedChunk c;
+                c.m_index = q;
+                world.bake( track, c );
+                size_t tris = 0;
+                for ( const MeshBuilder *m : { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals,
+                                               &c.m_life, &c.m_lifeFair } )
+                {
+                    hash = m->contentHash( hash );
+                    tris += m->triangleCount();
+                }
+                ground += c.m_ground.triangleCount();
+                all += tris;
+                most = std::max( most, tris );
+            }
+            ms = std::min( ms, std::chrono::duration<double, std::milli>( std::chrono::steady_clock::now() - t0 ).count() );
+        }
+        std::printf( "%-20s hash %016llx ground %zu all %zu most %zu ms/chunk %.2f\n", names[i],
+                     static_cast<unsigned long long>( hash ), ground / 24, all / 24, most, ms / 24.0 );
+        // Where a canyon or a rock wall stands, every 100 m: its share 0..9 and its height 700 m out ('.' none, 'T' tunnel
+        // or bridge, '~' a bend).
+        if ( !hasRelief( biomeDef( static_cast<BiomeE>( id ) ) ) ) continue;
+        Track track( 3, params );
+        track.generateTo( 9000.0 );
+        for ( int s = 0; s < 2; ++s )
+        {
+            std::printf( "    %s ", s == 0 ? "left " : "right" );
+            for ( long j = 0; j < 640; j += 20 )
+            {
+                const Segment &g = track.segment( j );
+                const float    f = reliefAt( track, j, s ).m_f;
+                std::printf( "%c%c", g.m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK ) ? 'T'
+                                     : f <= 0.0f                                       ? '.'
+                                                  : static_cast<char>( '0' + static_cast<int>( f * 9.0f ) ),
+                             std::abs( g.m_curve ) > 0.002f ? '~' : ' ' );
+            }
+            std::printf( "\n" );
+        }
+    }
+    return 0;
+}
+
+/**
  * @brief Runs the tests; with "--regions FILE" it writes the dump of what the data decide instead, with
  *        "--regions-report FILE" the report of what is a place's own.
  * @param[in] argc  the number of arguments
@@ -95,6 +169,7 @@ int main( int argc, char **argv )
     using namespace sunstreak;
     if ( argc == 3 && std::strcmp( argv[1], "--regions" ) == 0 ) return dumpRegions( argv[2] ) ? 0 : 1;
     if ( argc == 3 && std::strcmp( argv[1], "--regions-report" ) == 0 ) return writeRegionReport( argv[2] ) ? 0 : 1;
+    if ( argc > 2 && std::strcmp( argv[1], "--bake-report" ) == 0 ) return bakeReport( argc - 2, argv + 2 );
 
     {   // Equal seeds give equal tracks, different seeds different ones.
         Track a( 12345 ), b( 12345 ), c( 54321 );
@@ -3653,6 +3728,74 @@ int main( int argc, char **argv )
         }
         std::printf( "      chunk triangles: most %zu (%s); farmland most %zu (%s), mean %zu\n", most, where.c_str(), mostFarm,
                      whereFarm.c_str(), sum / std::max<size_t>( n, 1 ) );
+    }
+    {   // Canyons and rock walls (Relief.h): the words, where they stand, that they keep off the road and join up.
+        ReliefSide two[2];
+        const bool read = parseRelief( ReliefE::GORGE, { "right", "16", "260", "700", "4", "C86A3C", "E0A070", "river", "4A7A78" }, two );
+        check( read && two[0].m_type == ReliefE::NONE && two[1].m_type == ReliefE::GORGE && two[1].m_river && two[1].m_colours == 2 &&
+                   parseRelief( ReliefE::CLIFFS, { "both", "30", "260", "granite", "B8B6B0", "6E6A66", "gap", "0.2", "falls", "0.5" }, two ) &&
+                   two[0].m_type == ReliefE::CLIFFS && two[1].m_falls == 0.5f &&
+                   !parseRelief( ReliefE::GORGE, { "up", "16", "260", "700", "4", "C86A3C", "E0A070" }, two ) &&
+                   !parseRelief( ReliefE::GORGE, { "left", "16", "260", "700", "4", "C86A3C" }, two ) &&
+                   !parseRelief( ReliefE::CLIFFS, { "left", "30", "260", "chalk", "B8B6B0", "6E6A66" }, two ),
+               "the words gorge and cliffs are read, wrong lines are not" );
+        int stands = 0, wrong = 0, onRoad = 0, seams = 0;
+        for ( const char *name : { "GRAND_CANYON", "YOSEMITE", "COPPER_CANYON", "FIORDLAND", "TAROKO", "VERDON", "DESERT", "CHIAPAS" } )
+        {
+            const int id = biomeId( name );
+            TrackParams p;
+            p.m_biome = id;
+            Track t( 3, p );
+            t.generateTo( 8000.0 );
+            for ( long j = 0; j < 1200; ++j )
+                for ( int s = 0; s < 2; ++s )
+                {
+                    const ReliefAt at = reliefAt( t, j, s );
+                    if ( at.m_f <= 0.0f ) continue;
+                    ++stands;
+                    if ( t.segment( j ).m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_FORK ) ) ++wrong;
+                    if ( j % 8 ) continue;
+                    // No point of it comes down on the road, however the road winds.
+                    const Vec3d zero{};
+                    for ( float a = at.m_side->m_start; a < 1000.0f; a += 60.0f )
+                    {
+                        const Vector3 q = reliefPoint( t, j, s, a, zero );
+                        for ( long k = std::max( 0L, j - 250 ); k < j + 250; k += 2 )
+                        {
+                            const Segment &o = t.segment( k );
+                            if ( std::hypot( q.x - static_cast<float>( o.m_pos.m_x ), q.z - static_cast<float>( o.m_pos.m_z ) ) <
+                                 o.m_halfWidth + 2.0f )
+                            {
+                                ++onRoad;
+                                break;
+                            }
+                        }
+                    }
+                    // Neighbouring chunks see the same point, also one that has forgotten the road far behind.
+                    Track later = t;
+                    later.discardBefore( static_cast<double>( j ) * SegmentLength - 400.0 );
+                    const Vec3d   there = t.segment( j + 16 ).m_pos;
+                    const Vector3 a = reliefPoint( t, j, s, 300.0f, zero ), b = reliefPoint( later, j, s, 300.0f, there );
+                    if ( std::hypot( a.x - ( b.x + static_cast<float>( there.m_x ) ), a.z - ( b.z + static_cast<float>( there.m_z ) ) ) > 0.05f )
+                        ++seams;
+                }
+        }
+        std::printf( "      relief: %d segment sides, %d in tunnels or on bridges, %d points near the road, %d seams\n", stands,
+                     wrong, onRoad, seams );
+        check( stands > 2000 && wrong == 0 && onRoad == 0 && seams == 0,
+               "canyons and walls stand in their places, never over the road, and chunks join up" );
+        TrackParams p;
+        p.m_biome = biomeId( "GRAND_CANYON" );
+        Track t( 3, p );
+        t.generateTo( 8000.0 );
+        long j = 100;
+        while ( j < 1200 && reliefAt( t, j, 1 ).m_f < 1.0f ) ++j;
+        const Terrain terrain = biomeDef( static_cast<BiomeE>( p.m_biome ) ).m_terrain;
+        const float   edge = t.segment( j ).m_halfWidth + RumbleWidth + ShoulderWidth;
+        check( reliefAt( t, j, 0 ).m_side == nullptr && World::terrainHeight( t, j, edge + 180.0f, terrain, edge ) < -200.0f &&
+                   reliefTakes( t, j, edge + 100.0f, edge ) && !reliefTakes( t, j, edge + 5.0f, edge ) &&
+                   !reliefTakes( t, j, -( edge + 100.0f ), edge ),
+               "the ground beside the Grand Canyon drops away on the right" );
     }
     {   // The farmland (data/fields.txt, Fields.h): the lines, the same field from every spot of it, sizes within the line.
         check( fieldErrors() == 0, "data/fields.txt reads without errors" );

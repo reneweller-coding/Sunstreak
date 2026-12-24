@@ -968,6 +968,16 @@ const std::unordered_map<std::string, StepT> &steps()
               }
               w.p( PropKindE::LANDMARK, a.f( 1 ), a.f( 2 ), a.f( 3 ), a.f( 4, 0.8f ), a.f( 5, 1.2f ) ).v( lm );
           } },
+        { "gorge",
+          []( W &w, const Args &a )
+          {
+              if ( !w.relief( ReliefE::GORGE, a.m_w ) ) ++g_errors;
+          } },
+        { "cliffs",
+          []( W &w, const Args &a )
+          {
+              if ( !w.relief( ReliefE::CLIFFS, a.m_w ) ) ++g_errors;
+          } },
         { "cobbles", []( W &w, const Args & ) { w.cobbles(); } },
         { "town", []( W &w, const Args & ) { w.town(); } },
         { "nohomes", []( W &w, const Args & ) { w.noHomes(); } },

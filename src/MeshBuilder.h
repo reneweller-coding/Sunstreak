@@ -495,6 +495,26 @@ public:
     Vector3 vertexPosition( size_t i ) const { return { m_pos[i * 3], m_pos[i * 3 + 1], m_pos[i * 3 + 2] }; }
 
     /**
+     * @brief Mixes all vertex data into a hash (to tell whether two bakes are the same).
+     * @param[in] h  the hash so far
+     * @return the new hash
+     */
+    uint64_t contentHash( uint64_t h ) const
+    {
+        auto mix = [&h]( const void *data, size_t bytes )
+        {
+            const unsigned char *p = static_cast<const unsigned char *>( data );
+            for ( size_t i = 0; i < bytes; ++i ) h = ( h ^ p[i] ) * 1099511628211ull;
+        };
+        mix( m_pos.data(), m_pos.size() * sizeof( float ) );
+        mix( m_nrm.data(), m_nrm.size() * sizeof( float ) );
+        mix( m_col.data(), m_col.size() );
+        mix( m_uv.data(), m_uv.size() * sizeof( float ) );
+        mix( m_uv2.data(), m_uv2.size() * sizeof( float ) );
+        return h;
+    }
+
+    /**
      * @brief The box round every vertex so far.
      * @return the box (empty if there is none)
      */

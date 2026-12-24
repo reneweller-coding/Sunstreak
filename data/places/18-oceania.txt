@@ -99,8 +99,8 @@ place FIORDLAND | FIORDLAND | NEW ZEALAND | RAIN | SOUTHLAND
     p FERN 0.3 1 20
     p BROADLEAF 0.2 4 100
     c 3E6A34
-    p TEPUI 0.002 200 400 0.6 0.8
-    c 3A4A44 3E6A3A
+    cliffs left 34 340 granite 6E7672 3E4A46 gap 0.2 falls 0.8
+    cliffs right 26 300 jungle 3A5C32 7A807A gap 0.15 falls 0.6
 
 place BORA_BORA | BORA BORA | FRENCH POLYNESIA | TROPICAL
     sea 1 0 -2

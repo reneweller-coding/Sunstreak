@@ -318,21 +318,22 @@ place FURANO | FURANO FIELDS | JAPAN | MORNING | HOKKAIDO
 
 place TAROKO | TAROKO GORGE | TAIWAN | MIST
     local 太魯閣
-    sea 0 1 -24
     fresh
-    water 5AB0B0
     land 4E8A3A 468034 4A7A44
     verge D8D8D0
     hills 60 70 -10
     drive 2 0.3 0.95 9
     bends 0.75 0.7 0.5
-    tunnels 0.45
-    bridges 0.25 SUSPENSION C83A2A
+    tunnels 0.1
+    bridges 0.1 SUSPENSION C83A2A
     p JUNGLE_TREE 0.2 6 150
     p PINE 0.1 6 100
     p BOULDER 0.06 4 60
     c E0E0D8
     p PAGODA 0.003 30 150
+    fog 0.0007
+    gorge right 14 110 190 3 C8C8C0 92968C DCDCD4 5A7A4A river 5AB0B0
+    cliffs left 16 230 limestone CACAC2 72786E falls 0.35
 
 place TIANMEN | TIANMEN MOUNTAIN | CHINA | MIST | HUNAN
     local 天门山
