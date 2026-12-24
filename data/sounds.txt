@@ -150,3 +150,10 @@ steelpan       | place:PANAMA_CITY | town | dusk,night | 0.08 | 0.40 | 200
 # World cities D
 ship_horn      | place:KARACHI, place:DHAKA, place:BUSAN, place:WELLINGTON | town | any | 0.10 | 0.45 | 900
 temple_bell    | place:ULAANBAATAR, place:CHENGDU | town | dawn,day,dusk | 0.20 | 0.55 | 400
+
+# Capitals M
+church_bells | place:APIA, place:NUKUALOFA | town | dawn,day | 0.12 | 0.45 | 700
+ship_horn | place:SUVA, place:PORT_LOUIS, place:PORT_VILA, place:VICTORIA | town | any | 0.08 | 0.40 | 900
+rooster | place:HONIARA, place:NUKUALOFA | town | dawn,day | 0.20 | 0.40 | 220
+frogs | place:PALIKIR | village,field | dusk,night | 0.30 | 0.45 | 200
+tropical_birds | place:NGERULMUD, place:PALIKIR | village,field | dawn,day | 0.30 | 0.45 | 220

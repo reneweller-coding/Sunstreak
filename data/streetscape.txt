@@ -509,3 +509,45 @@ lamp       | place:DRESDEN, place:FRANKFURT | LAMP_CANDELABRA | reach=0
 wires      | place:MILAN, place:ZURICH, place:BRUSSELS | tram
 tree       | place:LYON, place:MARSEILLE, place:MILAN, place:GLASGOW | PLANE
 tree       | place:ROTTERDAM, place:ZURICH, place:DRESDEN, place:FRANKFURT | LINDEN
+
+# Capitals M
+lamp      | place:APIA | LAMP_BRITISH | reach=0
+lamp      | place:SUVA | LAMP_CANDELABRA | reach=0
+lamp      | place:HONIARA | LAMP_SOLAR | reach=1.35
+lamp      | place:PORT_VILA | LAMP_GLOBES | reach=0
+lamp      | place:NUKUALOFA | LAMP_SOLAR | reach=1.35
+lamp      | place:PALIKIR | LAMP_SOLAR | reach=1.35
+lamp      | place:NGERULMUD | LAMP_SOLAR | reach=1.35
+lamp      | place:PORT_MORESBY | LAMP_SOLAR | reach=1.35
+lamp      | place:VICTORIA | LAMP_BRITISH | reach=0
+lamp      | place:PORT_LOUIS | LAMP_EAST_TWIN | reach=2.8
+wires     | place:APIA | loose
+wires     | place:SUVA | tidy
+wires     | place:HONIARA | tangle
+wires     | place:PORT_VILA | loose
+wires     | place:NUKUALOFA | loose
+wires     | place:PALIKIR | loose
+wires     | place:NGERULMUD | none
+wires     | place:PORT_MORESBY | tidy
+wires     | place:VICTORIA | loose
+wires     | place:PORT_LOUIS | tangle
+tree      | place:APIA | PALM*3 BANYAN
+tree      | place:SUVA | BANYAN PALM
+tree      | place:HONIARA | FLAMETREE PALM*2
+tree      | place:PORT_VILA | FLAMETREE*2 PALM
+tree      | place:NUKUALOFA | PALM
+tree      | place:PALIKIR | none
+tree      | place:NGERULMUD | PALM
+tree      | place:PORT_MORESBY | PALM NEEM
+tree      | place:VICTORIA | PALM FLAMETREE
+tree      | place:PORT_LOUIS | PALM*2 FLAMETREE
+furniture | place:APIA | BENCH_WOOD PLANTER_FLOWERS BUS_STOP_POLE BIN_POLE
+furniture | place:SUVA | PILLAR_BOX BENCH_IRON BIN_GREEN_HOOP BUS_STOP_POLE
+furniture | place:HONIARA | BIN_POLE BENCH_WOOD BUS_STOP_POLE CLAY_POT_STACK
+furniture | place:PORT_VILA | BLUE_JAR_BOUGAINVILLEA PLANTER_FLOWERS BENCH_WOOD CAFE_TABLE_SET
+furniture | place:NUKUALOFA | BENCH_WOOD BIN_POLE
+furniture | place:PALIKIR | BENCH_STONE BIN_POLE
+furniture | place:NGERULMUD | PLANTER_FLOWERS BOLLARDS_STONE
+furniture | place:PORT_MORESBY | BIN_MESH BUS_STOP_POLE BOLLARDS_STEEL ELECTRIC_CABINET
+furniture | place:VICTORIA | PILLAR_BOX BENCH_WOOD PLANTER_FLOWERS BIN_GREEN_HOOP
+furniture | place:PORT_LOUIS | BENCH_IRON BIN_IRON PARKED_SCOOTERS BOLLARDS_IRON BUS_STOP_POLE

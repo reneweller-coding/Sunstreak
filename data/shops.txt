@@ -649,3 +649,15 @@ home | place:MARDIN | doors=STUDDED*3,CARRIAGE*2,PANEL windows=BARS*2,SHUTTER ex
 
 # World cities E
 look | place:NASHVILLE | lang=usen signs=NEON*4,PAINTED,WALL colours=1A1420/FF4A9A,1A1420/38E8C0,7A1E22/F8E8B0,20242A/FFD040 awning=0.25 shade=PLAIN door=WOOD,GLASS goods=0.4 extra=SOUVENIRS
+
+# Capitals M
+look | place:APIA | lang=en signs=WALL,PAINTED colours=F4F0E4/1E4A8A,B83028/FFF8E8,1E7A5A/FFF4D0 awning=0.3 shade=PLAIN,TIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FRUIT,DRINKS
+look | place:SUVA | lang=en signs=PAINTED*2,ENAMEL colours=24543C/EDE4C8,781E28/EFE6D0,1C2C5A/EDE4C8 awning=0.7 shade=PLAIN,TIN*2 door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FABRIC,DRINKS
+look | place:HONIARA | lang=en signs=WALL*3,BANNER colours=E8C030/1C2C5A,2868A8/FFF8E0,C83028/FFF4D0,F4F2EA/2A6A3A awning=0.2 shade=TIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=SACKS,DRINKS,FRUIT
+look | place:PORT_VILA | lang=fr,en signs=PAINTED*2,ENAMEL colours=2858A8/FFF8E8,F4ECD8/1C3C8C,C84868/FFF4E8 awning=0.6 shade=STRIPE,PLAIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FLOWERS,CAFE,FRUIT
+look | place:NUKUALOFA | lang=en signs=PAINTED,WALL colours=F8F6F0/A83028,A83028/F8F6F0,F8F6F0/2A5A3A awning=0.2 shade=PLAIN,TIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FRUIT,SACKS
+look | place:PALIKIR | lang=en signs=PAINTED colours=3A5A48/F0EAD2,5A4430/F0E0B0,E8E0C8/2A2A2E awning=0.2 shade=TIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FRUIT,DRINKS
+look | place:NGERULMUD | lang=en signs=PAINTED colours=F4F2EA/8A2A1E awning=0.1 shade=PLAIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=DRINKS
+look | place:PORT_MORESBY | lang=en signs=WALL*2,PAINTED,LIGHTBOX colours=E87820/1A1410,C83028/F8E8B0,1A1410/F0B030,208878/FFF4D0 awning=0.3 shade=TIN,PLAIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=SACKS,DRINKS,FABRIC
+look | place:VICTORIA | lang=en,fr signs=PAINTED*2,WALL colours=F0C030/8A2010,30A8C0/FFF8E8,E8507A/FFF8E8,48A048/FFF4C0 awning=0.6 shade=STRIPE,TIN door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FRUIT,DRINKS,FLOWERS
+look | place:PORT_LOUIS | lang=fr,en signs=PAINTED*2,GILT,LIGHTBOX colours=A83028/F8E0A0,1E5A46/F0E0B0,F4ECD8/8A1C1C,1C2C5A/EDE4C8 awning=0.55 shade=STRIPE,PLAIN*2 door=WOOD,GLASS shutter=0.08 goods=0.6 extra=FABRIC,SACKS,FRUIT

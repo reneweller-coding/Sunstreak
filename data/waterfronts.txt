@@ -186,3 +186,12 @@ place:FRANKFURT      | riverside | rail=iron paint=2A2E30 tree=plane wall=A86A54
 place:DRESDEN        | riverside | rail=balustrade tree=linden wall=C8B488 boats=CANAL_BARGE
 place:LIVERPOOL      | harbour   | wall=8A4A3A boats=CANAL_BARGE
 place:GLASGOW        | riverside | rail=iron paint=1E2A34 wall=8A6A58
+
+# Capitals M
+place:APIA | promenade | rail=seawall tree=palm boats=OUTRIGGER_CANOE
+place:SUVA | harbour | rail=painted paint=2E5A48 boats=FISHING_GOZZO,PANGA_BOAT
+place:PORT_VILA | harbour | rail=iron tree=banyan boats=CANAL_SLOOP,PANGA_BOAT
+place:NUKUALOFA | promenade | rail=none tree=palm boats=OUTRIGGER_CANOE
+place:PORT_MORESBY | harbour | boats=PANGA_BOAT,OUTRIGGER_CANOE
+place:VICTORIA | harbour | rail=painted paint=F0F0EC tree=palm boats=PANGA_BOAT
+place:PORT_LOUIS | harbour | rail=balustrade boats=FISHING_GOZZO,CANAL_SLOOP

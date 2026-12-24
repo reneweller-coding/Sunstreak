@@ -2,130 +2,286 @@
 
 place APIA | APIA | SAMOA | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 3E8AE0 D4ECF4
+    land 4E9438 468830 5CA044
+    sea 0 1 -3
+    water 1E8AA8 0.7
+    hills 3 0 4
+    ranges 2C5A38 4A7A58 6
+    drive 2 1.1 0.97 0
+    bends 0.3 0.28 0.12
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 34
+    c F6F4EC B83C2C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.05 16 60
+    c F4F2EA 3A7A5A
+    p PALM 0.09 1.5 24
+    p BROADLEAF 0.09 4 44 1.0 1.6
+    c 2E6E2C
+    p FLOWER_BUSH 0.04 2 14
+    c E03858
+    scatter SAMOAN_FALE 0.008 12 40
+    scatter DRIVE_SAMOA_BUS 0.002 1 2
+    scatter STAND_COCONUTS 0.004 2 8
+    landmark APIA_CLOCK_TOWER 16 22
+    landmark APIA_WHITE_CHURCH 26 34
+    landmark APIA_GOVT_HOUSE 40 52
 
 place SUVA | SUVA | FIJI | RAIN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 8CA0B0 C8D0D4
+    fog 0.0018 B8C4C8
+    land 46803A 3E7434 528C42
+    sea 1 0 -3
+    water 406C78
+    hills 3 4 0
+    ranges 344E40 5A7468 6
+    drive 2 1.15 0.97 0
+    bends 0.35 0.3 0.15
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.24 4 36
+    c E8DCB8 A8342A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 16 55
+    c E0D8C0 8A9098
+    p PALM 0.05 2 22
+    p BROADLEAF 0.1 4 44 1.0 1.6
+    c 2A602E
+    scatter MARKET_STALL 0.008 2 8
+    scatter MARKET_UMBRELLAS 0.006 2 10
+    scatter TARO_PATCHES 0.001 14 40
+    landmark SUVA_GOVT_CLOCK 30 38
+    landmark SUVA_HARBOUR_HOTEL 32 40
 
 place HONIARA | HONIARA | SOLOMON ISLANDS | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 58A0D8 E0ECE8
+    land 6A8A3C 5E8034 78964A
+    sea 1 0 -4
+    water 247890
+    hills 0 7 0
+    ranges 3A6434 608458 7
+    drive 2 1.1 0.95 1
+    bends 0.4 0.35 0.18
+    lamps 34
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 5 34
+    c C8D8C0 9AA2A6
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.05 18 60
+    c D8C8A0 A85038
+    p PALM 0.09 3 40
+    p BROADLEAF 0.13 3 40 1.0 1.8
+    c 3A7A2C
+    p BANANA 0.05 5 30
+    p BUSH 0.07 3 30
+    c 4A8A30
+    scatter MARKET_STALL 0.008 2 10
+    scatter PLANTAIN_STALL 0.006 2 8
+    scatter COCONUT_HUSKING 0.002 8 30
+    scatter OUTRIGGER_CANOE 0.003 8 30
+    landmark HON_LEAF_HOUSES 24 32
+    landmark HON_CONE_PARLIAMENT 46 58
 
 place PORT_VILA | PORT VILA | VANUATU | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 4A96E4 E8F0F0
+    land 56943A 4C8834 649E46
+    sea 0 1 -2
+    water 18909C 0.65
+    hills 5 0 6
+    drive 2 1.1 0.95 0
+    bends 0.45 0.4 0.2
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 34
+    c F4F0E4 B8482C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.05 15 55
+    c F0D890 A83C30
+    p PALM 0.08 2 30
+    p BROADLEAF 0.08 4 40 1.0 1.5
+    c 367A30
+    p FLOWER_BUSH 0.09 1.5 16
+    c D82888
+    p SAILBOAT 0.012 22 90
+    p BOAT 0.014 14 60
+    scatter STAND_PACIFIC 0.005 2 8
+    scatter ISLAND_SKIFF 0.004 8 24
+    landmark VILA_MARKET_HALL 24 32
+    landmark VILA_NAKAMAL 30 40
 
 place NUKUALOFA | NUKUALOFA | TONGA | NOON
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 3C86E0 DCEEF8
+    land 68A040 5E943A 74AA4A
+    sea 0 1 -1.5
+    water 20A0B0 0.6
+    drive 2 1.05 0.97 0
+    bends 0.12 0.1 0.03
+    lamps 36
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.16 5 30
+    c F8F6F0 B83428
+    p FLAT_HOUSE 0.04 16 50
+    c F4F4EC 3A7050
+    p PALM 0.16 2 50
+    p BROADLEAF 0.05 8 50
+    c 4A8834
+    p BANANA 0.04 6 30
+    p FLOWER_BUSH 0.03 2 12
+    c E84860
+    scatter HERD_PIGS 0.004 4 18
+    scatter TONGA_CART 0.003 2 6
+    scatter STAND_COCONUTS 0.004 2 8
+    scatter ISLAND_GARDEN_HOUSE 0.004 18 50
+    landmark TON_THREE_STONE_GATE 18 24
+    landmark TON_ROYAL_PALACE 34 44
 
 place PALIKIR | PALIKIR | MICRONESIA | RAIN
-    town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 7E94A8 C0CCCC
+    fog 0.0022 AEBEBC
+    land 2E6A2A 286026 387632
+    hills 6 6 0
+    ranges 244030 4A6450 9
+    drive 2 1.05 0.95 1
+    bends 0.6 0.5 0.3
+    lamps 45
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.05 8 34
+    c C8B890 7A4A32
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 18 50
+    c A8C0A0 8A9098
+    p BROADLEAF 0.22 8 60 1.0 2.0
+    c 24562A
+    p PALM 0.08 4 50
+    p TREE_FERN 0.09 4 36
+    p BANANA 0.06 4 24
+    p BUSH 0.14 3 30
+    c 2E7030
+    scatter CANOE_HOUSE 0.001 20 50
+    scatter TARO_PATCH 0.004 6 20
+    landmark PAL_BASALT_GATE 20 26
+    landmark PAL_SOKEHS_ROCK 110 130
 
 place NGERULMUD | NGERULMUD | PALAU | TROPICAL
-    town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 3A82D8 D0E8F4
+    land 5CA03E 529436 68AA48
+    hills 6 6 2
+    ranges 2A5C38 4E8460 6
+    drive 2 1.2 0.95 0
+    bends 0.45 0.4 0.22
+    lamps 60
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.02 12 40
+    c F4F2EA A83828
+    p BROADLEAF 0.08 24 90 1.0 1.7
+    c 2A6A2C
+    p PALM 0.035 6 30
+    p BUSH 0.1 6 50
+    c 3A7E30
+    p FLOWER_BUSH 0.02 3 10
+    c E86030
+    scatter PALAU_STORYBOARD_CARVER 0.002 4 12
+    landmark NGR_BAI 22 30
+    landmark NGR_CAPITOL 56 66
 
 place PORT_MORESBY | PORT MORESBY | PAPUA NEW GUINEA | HAZE | PORT MORESBY
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 8AB0CC E8DCC0
+    fog 0.001 D8CCB0
+    land A89458 9C884E B4A064
+    sea 1 0 -3
+    water 2A6A84
+    hills 2 8 0
+    ranges 7A6A40 A09068 7
+    drive 3 1.15 0.95 0
+    bends 0.35 0.3 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 36
+    c E8B050 A83828
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.05 16 60
+    c 6AA8B8 9AA2A6
+    pastel
+    p GLASS_TOWER 0.006 80 220
+    c 6A98B0
+    p PALM 0.04 2 20
+    p BROADLEAF 0.04 6 50
+    c 5A7A34
+    p SHRUB 0.08 8 90
+    c 8A8440
+    p GRASS_TUFT 0.1 4 60
+    c C0A860
+    scatter BILUM_STALL 0.008 2 8
+    scatter MARKET_UMBRELLAS 0.003 2 10
+    landmark POM_STILT_VILLAGE 30 36
+    landmark POM_PARLIAMENT 44 54
 
 place VICTORIA | VICTORIA | SEYCHELLES | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 4A92DC DCECF0
+    land 3E8434 367A2E 4A9040
+    sea 1 0 -4
+    water 14949C 0.65
+    hills 0 7 0
+    ranges 2A5034 8A827A 10
+    drive 2 1.05 0.97 0
+    bends 0.45 0.4 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.23 4 32
+    c E8785A B83C30
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 15 45
+    c 68C0C8 2E7A58
+    pastel
+    p PALM 0.11 2 30
+    p BROADLEAF 0.12 3 44 1.0 1.6
+    c 24662A
+    p ROCK 0.02 24 90 1.5 3.5
+    c 948A82
+    p FLOWER_BUSH 0.04 1.5 12
+    c E82848
+    scatter STAND_COCONUTS 0.004 2 8
+    scatter MARKET_STALL 0.006 2 8
+    scatter COCO_DE_MER 0.002 4 14
+    landmark SEY_SILVER_CLOCK 11 15
+    landmark SEY_MARKET_HALL 22 28
+    landmark SEY_GRANITE_PEAK 105 125
 
 place PORT_LOUIS | PORT LOUIS | MAURITIUS | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 58A0E0 ECECE0
+    land 6E8E40 648438 7A9A4A
+    sea 0 1 -3
+    water 1E7090
+    hills 4 0 5
+    ranges 3A5436 6E6A5E 11
+    drive 3 1.15 0.97 1
+    bends 0.25 0.22 0.1
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.28 4 34
+    c F0E4C8 8A4A38
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.06 16 55
+    c E8D8B8 8A9098
+    p GLASS_TOWER 0.003 70 180
+    c 7098A8
+    p PALM 0.07 2 26
+    p BROADLEAF 0.05 5 40
+    c 3E7430
+    p FLOWER_BUSH 0.025 4 24
+    c E85830
+    scatter MARKET_STALL 0.008 2 8
+    scatter STAND_COCONUTS 0.004 2 8
+    scatter FLOWER_GARLAND_TABLE 0.002 2 6
+    landmark PLU_STONE_WINDMILL 22 30
+    landmark PLU_CITADEL 60 75
+    landmark PLU_THUMB_PEAK 115 130
