@@ -1086,6 +1086,13 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             }
             else if ( op == "tube" && need( 10 ) )
                 into->tube( p( 1 ), p( 4 ), f( 7 ), std::max( 3, static_cast<int>( f( 8 ) ) ), col( 9 ), mat, true );
+            else if ( op == "blob" && need( 8 ) && rounded )
+            {
+                // A load on a vehicle, seen close by: round, finer the larger it is.
+                const float widest = std::max( { f( 4 ), f( 5 ), f( 6 ) } );
+                into->ball( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ),
+                            std::max( 0, ( widest >= 2.4f ? 2 : widest >= 0.7f ? 1 : 0 ) - ( scenery ? 1 : 0 ) ), mat );
+            }
             else if ( op == "blob" && need( 8 ) )
                 into->blob( p( 1 ), Vector3{ f( 4 ), f( 5 ), f( 6 ) }, col( 7 ), static_cast<unsigned>( seed ),
                         w.size() > 8 ? f( 8 ) : 0.0f, mat );

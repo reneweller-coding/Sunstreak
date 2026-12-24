@@ -771,6 +771,12 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
         model = kind == 5 ? *std::min_element( own.begin(), own.end(), lighter )
                           : *std::max_element( own.begin(), own.end(), lighter );
     }
+    if ( kind == 2 && place.m_country )
+    {
+        // A lorry of the place.
+        Rng rng( static_cast<uint64_t>( player.m_s ) );
+        if ( const int lorry = lorryPick( models, drivePlace( place, id, seg.m_lanes >= 3 ), rng ); lorry >= 0 ) model = lorry;
+    }
     if ( model < 0 ) return;
     std::erase_if( m_cars, [&]( const TrafficCar &c )
                    { return c.m_s > player.m_s - 20.0 && c.m_s < player.m_s + 250.0; } );
@@ -791,6 +797,8 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
         c.m_speed = c.m_cruise = kind == 3 ? 12.0f : 7.0f;
         c.m_swarm = kind == 0;
         c.m_blind = true;
+        c.m_plate = static_cast<uint32_t>( hash64( static_cast<uint64_t>( c.m_s * 64.0 ) + 11u ) );
+        c.m_plateAt = id;
         c.m_oncoming = kind == 3;
         c.m_yaw = kind == 3 ? Tau * 0.5f : 0.0f;
         if ( kind == 4 )

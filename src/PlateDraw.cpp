@@ -255,8 +255,12 @@ bool itemsOf( const std::string &text, std::vector<Item> &items )
     auto latin = [&]( char c, MarkE mark )
     {
         Item it;
-        textStrokes( std::string_view( &c, 1 ), it.m_lines );
-        it.m_width = c == '-' || c == '.' || c == ':' || c == 'I' || c == '1' ? 0.66f : 0.9f;
+        // The display's zero is crossed out; a plate's is a narrow O.
+        const char drawn = c == '0' ? 'O' : c;
+        textStrokes( std::string_view( &drawn, 1 ), it.m_lines );
+        if ( c == '0' )
+            for ( SegmentT &s : it.m_lines ) s.first.x *= 0.84f, s.second.x *= 0.84f;
+        it.m_width = c == '0' ? 0.79f : c == '-' || c == '.' || c == ':' || c == 'I' || c == '1' ? 0.66f : 0.9f;
         if ( c == '.' || c == ':' )
         {
             for ( SegmentT &s : it.m_lines ) s.first.x -= 0.15f, s.second.x -= 0.15f;
