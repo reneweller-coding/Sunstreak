@@ -3,137 +3,292 @@
 place KARACHI | KARACHI | PAKISTAN | HAZE | SINDH
     local کراچی
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 8CB4D0 EAD8B8
+    fog 0.0012 DCCCB0
+    land B4A278 A8966E BCAA84
+    sea 1 0 -4
+    water 3E7080
+    drive 3 1.3 0.97 1
+    bends 0.3 0.25 0.1
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 36
+    c D8B478 9A5A3A
+    p FLAT_HOUSE 0.04 18 70
+    c E0CCA8 8A6A50
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 60 220
+    c 90A8B8
+    p PALM 0.1 2 20
+    p BROADLEAF 0.03 5 50
+    c 688A3C
+    scatter AUTO_RICKSHAW 0.012 1 6
+    scatter CHAI_STALL 0.008 2 10
+    scatter CLAY_POT_STALL 0.004 3 14
+    scatter MARKET_STALL 0.004 3 12
+    landmark KHI_CLOCK_MARKET 18 24
+    landmark KHI_WHITE_MAUSOLEUM 45 60
 
 place DHAKA | DHAKA | BANGLADESH | HAZE
     local ঢাকা
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 90AAC4 E4DCC8
+    fog 0.0015 D0CCBC
+    land 4E8440 46783A 5E904C
+    sea 0 0.25 -2.5
+    fresh
+    water 6A6A48 0.75
+    silt 0.5
+    drive 3 1.2 0.97 1
+    bends 0.35 0.3 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    bridges 0.15 BEAM
+    p ROW_HOUSES 0.18 4 34
+    c E8D8B0 A4503C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.06 16 60
+    c C8DCD0 9A4432
+    pastel
+    p PALM 0.05 4 40
+    p BANANA 0.03 8 40
+    p BROADLEAF 0.08 3 40
+    c 3E8034
+    scatter CYCLE_RICKSHAW 0.045 1 5
+    scatter CHAI_STALL 0.008 2 10
+    scatter NOUKA_BOAT 0.008 12 50
+    scatter PAAN_KIOSK 0.005 2 8
+    landmark DAC_PINK_PALACE 22 28
+    landmark DAC_ASSEMBLY 55 65
 
 place BANGALORE | BANGALORE | INDIA | MORNING | KARNATAKA
     local ಬೆಂಗಳೂರು
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 6CA0DC E8E4D8
+    land 5A8A3C 528036 689448
+    drive 3 1.15 0.97 1
+    bends 0.35 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.15 5 34
+    c F0E4C0 B0482C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.05 14 55
+    c E8C878 A43C28
+    pastel
+    p GLASS_TOWER 0.008 60 220
+    c 80A8B8
+    p BROADLEAF 0.2 1.5 30 1.1 1.6
+    c 3A7A30
+    p FLOWER_BUSH 0.05 2 20
+    c D8308A
+    p PALM 0.015 5 40
+    scatter AUTO_RICKSHAW 0.014 1 6
+    scatter CHAI_STALL 0.008 2 10
+    scatter FLOWER_GARLAND_TABLE 0.005 2 8
+    scatter BANYAN_TREE 0.003 10 40
+    landmark BLR_GLASS_HOUSE 24 30
+    landmark BLR_STATE_HOUSE 45 55
 
 place TASHKENT | TASHKENT | UZBEKISTAN | NOON
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 5A94DC E8E4D4
+    land 8A9A58 7E9050 9CA468
+    sea 0 0.35 -1.5
+    fresh
+    water 4A8A8A 0.8
+    ranges 8A90A0 B8C0CC 5
+    drive 4 1.5 0.97 3
+    bends 0.2 0.18 0.08
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.1 BEAM
+    p ROW_HOUSES 0.13 8 40
+    c E8DCC4 3A8A70
+    p PANEL_BLOCK 0.05 40 180
+    c E0D8C8
+    p GLASS_TOWER 0.012 60 240
+    c 70A0B0
+    p POPLAR 0.06 3 30
+    p BROADLEAF 0.09 2 30 1.0 1.3
+    c 558A3A
+    p FLOWER_BUSH 0.03 2 12
+    c D84858
+    scatter POMEGRANATE_STALL 0.006 2 10
+    scatter STAND_TEA_SAMOVAR 0.004 3 10
+    scatter WATERMELON_STALL 0.005 2 10
+    landmark TAS_TWIN_CLOCKS 20 26
+    landmark TAS_DOME_BAZAAR 32 40
 
 place ULAANBAATAR | ULAANBAATAR | MONGOLIA | WINTER | ULAANBAATAR
     local Улаанбаатар
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 4A88D8 D8E4EC
+    land A49468 988A60 B0A078
+    hills 3 2 2
+    ranges 8A7858 A49478 9
+    drive 3 1.3 0.97 6
+    bends 0.25 0.2 0.1
+    lamps 35
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.13 5 30
+    c E8C878 A84438
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.13 22 80
+    c 8A6A4A 5A5E60
+    p PANEL_BLOCK 0.03 45 160
+    c D8D4C8
+    p PINE 0.01 20 80
+    p ROCK 0.02 30 120
+    c 8A7C64
+    scatter SOLAR_GER 0.006 20 80
+    scatter YURT_BUS_STOP 0.003 2 6
+    scatter SMALL_SOVIET_BUS 0.004 2 8
+    landmark UB_GREAT_TEMPLE 26 34
+    landmark UB_STATE_FRONT 36 45
 
 place CHENGDU | CHENGDU | CHINA | MIST | SICHUAN
     local 成都
     town
-    land 7E9258 748850 88946A
+    sky 9AAAB8 D8DCD4
+    fog 0.0022 C8CCC4
+    land 52803C 4A7436 608C48
+    sea 0 0.45 -3
+    fresh
+    water 4A7A68 0.8
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.35 0.3 0.15
+    lamps 26
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.15 BEAM
+    p ROW_HOUSES 0.17 4 34
+    c E8E4D8 464C52
+    p FLAT_HOUSE 0.04 16 55
+    c DCD8CC 464C52
+    p GLASS_TOWER 0.015 60 240
+    c 80A0B0
+    p BAMBOO 0.09 2 30
+    p BROADLEAF 0.09 3 34
+    c 3E7436
+    scatter BAMBOO_TEAHOUSE 0.006 8 30
+    scatter RED_LANTERN_LINE 0.005 2 8
+    scatter PLASTIC_STOOL_STALL 0.01 2 9
+    scatter STEAMER_BASKET_STALL 0.008 1 6
+    landmark CTU_COVERED_BRIDGE 26 32
+    landmark CTU_TV_TOWER 140 170 0.6
 
 place SHENZHEN | SHENZHEN | CHINA | NIGHT | GUANGDONG
     local 深圳
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 0A1030 3A2A60
+    fog 0.0009 2A2450
+    land 24403A 1E3832 2C4A40
+    sea 0 0.4 -4
+    water 16244A
+    drive 4 1.5 1.0 1
+    bends 0.3 0.25 0.12
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    gantries 600
+    bridges 0.12 CABLE_STAYED E0E4E8
+    p ROW_HOUSES 0.22 4 26
+    c E8E0D0 30E0F0
+    p GLASS_TOWER 0.11 30 260
+    c 3A6AA0
+    v 0
+    p PANEL_BLOCK 0.06 40 200
+    c 4A5A7A
+    p SUPERTALL 0.006 150 420
+    p TV_TOWER 0.001 200 380
+    v 0
+    p PALM 0.08 1.5 10
+    p BROADLEAF 0.04 3 30
+    c 2E6A40
+    scatter SCOOTER_ROW 0.01 1 5
+    landmark SZ_PINNACLE_TOWER 150 180 0.6
+    landmark SZ_BAMBOO_TOWER 100 125 0.6
 
 place BUSAN | BUSAN | SOUTH KOREA | MORNING
     local 부산
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sky 6CA4E0 E8ECEC
+    land 4E7A44 46703E 5C8650
+    sea 1 0 -5
+    water 24608A
+    hills 4 0 9
+    ranges 3A5A48 6A8478 8
+    drive 3 1.2 0.97 1
+    bends 0.4 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    bridges 0.12 SUSPENSION D8E0E8
+    p ROW_HOUSES 0.19 4 40
+    c F0C8B0 A8D0D8
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.08 16 80
+    c A8D0D8 E89878
+    pastel
+    p PANEL_BLOCK 0.025 60 200
+    c F0EEE8
+    p PINE 0.04 8 60
+    p BOAT 0.012 20 90
+    scatter CONTAINER_SHOP 0.004 6 20
+    scatter SQUID_DRYING_LINE 0.008 2 10
+    landmark BSN_HILL_TOWER 75 90
+    landmark BSN_DIAMOND_BRIDGE 70 85
 
 place SAPPORO | SAPPORO | JAPAN | WINTER | HOKKAIDO
     local 札幌
     town
+    sky 88A8CC E4ECF4
     land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    ranges 6A7890 C8D4E0 7
+    drive 4 1.5 0.97 0
+    bends 0.15 0.12 0.06
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.3 4 34
+    c C8C0B0 B03830
+    p FLAT_HOUSE 0.07 16 60
+    c E8E4DA 2A5A8A
+    p PANEL_BLOCK 0.025 50 180
+    c D8D4CC
+    p GLASS_TOWER 0.012 70 240
+    c 7090A8
+    p BIRCH 0.04 3 40
+    p BROADLEAF 0.05 2 30
+    c 4E8444
+    p SPRUCE 0.02 10 60
+    p SNOWBANK 0.05 1 3
+    scatter JAPANESE_BUS_STOP 0.003 1 3
+    scatter SNOW_ARROW_POLES 0.004 1 2
+    landmark SPK_CLOCK_HALL 18 24
+    landmark SPK_RED_OFFICE 30 38
 
 place WELLINGTON | WELLINGTON | NEW ZEALAND | MORNING | WELLINGTON
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sky 5A98DC D8E8F0
+    land 4A7A34 42702E 58843E
+    sea 0 1 -5
+    water 2A6490
+    hills 7 8 0
+    ranges 2E5030 5A7A58 9
+    drive 2 1.1 0.95 1
+    bends 0.55 0.45 0.25
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 36
+    c F4F2EA B03C30
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.09 14 60
+    c E8C860 4A6A78
+    pastel
+    p GLASS_TOWER 0.008 70 220
+    c 80A8C0
+    p BROADLEAF 0.07 6 50
+    c 34602C
+    p TREE_FERN 0.03 6 40
+    p SAILBOAT 0.008 30 120
+    scatter BUS_SHELTER_GLASS 0.003 1 3
+    landmark WLG_RED_CABLE_CAR 36 42
+    landmark WLG_BEEHIVE 45 55

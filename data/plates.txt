@@ -1343,3 +1343,12 @@ code place:SAPA | 24:760 29:90 25:90 30:15 51:15 15:15 43:15
 code country:WALES | CA:250 CE:250 CP:250 CF:250
 code place:SNOWDONIA | CX:380 CY:380 CU:90 DK:90 CA:15 CE:15 CP:15 CF:15
 # END codes
+
+# World cities D
+code place:KARACHI | AKA:150 ALF:150 BAA:150 BFC:150 BGK:150 ASU:150 LE:15 ICT:15
+code place:DHAKA | ঢাকা:970 চট্টগ্রাম:30
+code place:BANGALORE | KA01:190 KA02:90 KA03:190 KA04:90 KA05:190 KA51:190 TN07:30 MH02:15 DL3C:15
+code place:TASHKENT | 01:900 10:60 40:20 60:20
+code place:CHENGDU | 川A:930 渝A:30 京A:10 粤A:10 沪A:10 苏A:10
+code place:SHENZHEN | 粤B:930 粤A:40 京A:10 沪A:10 川A:10
+code place:SAPPORO | 札幌:970 品川:10 横浜:10 大阪:10

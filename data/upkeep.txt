@@ -67,3 +67,6 @@ cars 80 0.45 | country:SUDAN, NIGER, CHAD, MALI
 walls soot 0.45 | place:LONDON
 fresh 72 | place:LONDON
 walls soot 0.4 | place:ISTANBUL, NEW_YORK
+
+# World cities D
+fresh 85 | place:SHENZHEN

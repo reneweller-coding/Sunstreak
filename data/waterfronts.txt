@@ -142,3 +142,12 @@ place:LAMU               | harbour | wall=C8BCA0 coping=E4DAC4 boats=OF_DHOW
 place:ZANZIBAR           | harbour | wall=D0C8B4 coping=ECE6D6 boats=OF_DHOW
 place:ILHA_DE_MOCAMBIQUE | promenade
 place:GANVIE             | harbour | rail=none tree=none width=4.5 wall=6A5038 coping=8A6A48 boats=OF_GANVIE_PIROGUE,OF_GANVIE_PIROGUE
+
+# World cities D
+place:KARACHI     | promenade | wall=C8B08A coping=E0D0AC boats=FISHING_GOZZO beach
+place:DHAKA       | riverside | tree=palm boats=NOUKA_BOAT,NOUKA_BOAT
+place:TASHKENT    | canal     | wall=C8C0B0 coping=E8E0D0 canal=22 tree=plane boats=none
+place:CHENGDU     | riverside | tree=ginkgo rail=balustrade boats=HARBOUR_SAMPAN
+place:SHENZHEN    | promenade | rail=iron width=8 tree=palm
+place:BUSAN       | promenade | rail=painted paint=2A6A9A beach tetrapods boats=SQUID_BOAT
+place:WELLINGTON  | harbour   | rail=painted boats=CANAL_SLOOP,FISHING_GOZZO

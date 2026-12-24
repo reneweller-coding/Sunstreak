@@ -126,3 +126,15 @@ SLABS    | place:ZANZIBAR | C4BCA8 9C9480 | size=0.45
 SLABS    | place:ILHA_DE_MOCAMBIQUE | D4C8AC B4A88C | size=0.7
 TIMBER   | place:GANVIE | 8A6A48 5A4430 | size=0.4
 SLABS    | place:MARDIN | D8BC88 B89C68 | size=0.6
+
+# World cities D
+TILES    | place:KARACHI      | C4A878 A08458 | size=0.6
+BRICK    | place:DHAKA        | A8604A 8A4A38 | size=0.25
+SLABS    | place:BANGALORE    | A8A498 8C887C | size=0.8
+HEX      | place:TASHKENT     | C0B4A0 9A8E7C | size=0.4
+CONCRETE | place:ULAANBAATAR  | A49E94 847E74 | size=1.4
+SLABS    | place:CHENGDU      | 7E827E 626662 | size=0.7
+TERRAZZO | place:SHENZHEN     | 6A6E78 8A8E98 | size=1.0
+SETTS    | place:BUSAN        | A8A29A 847E76 | size=0.3
+TACTILE  | place:SAPPORO      | A2A4A8 E8B824 | size=0.3
+CONCRETE | place:WELLINGTON   | B8B4AC 989488 | size=1.0
