@@ -726,7 +726,12 @@ float placeTreeShare( const BiomeDef &place )
 float placeTreeLine( BiomeE place )
 {
     const float snow = placeSnowLine( place, 0.0f );
-    return snow < 1e8f ? snow - 700.0f : 1e9f;
+    if ( snow > 1e8f ) return 1e9f;
+    // Where the data names woods they grow at the height of its road and well above: far from the sea the trees climb
+    // higher than the snow line tells (Yellowstone, the Tetons).
+    const BiomeDef &d = biomeDef( place );
+    const float     line = snow - 700.0f;
+    return placeTreeShare( d ) >= 0.15f ? std::max( line, d.m_altitude + 650.0f ) : line;
 }
 
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
@@ -1190,8 +1195,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
         }
         w.m_snowLine = snowLine( xs, X.m_season );
-        const float summer = snowLine( xs, SeasonLook{} );
-        w.m_treeLine = summer < 1e8f ? summer - 700.0f : 1e9f;
+        const float lineA = placeTreeLine( static_cast<BiomeE>( xs.m_biome ) );
+        const float lineB = placeTreeLine( static_cast<BiomeE>( xs.m_biomeTo ) );
+        w.m_treeLine = lineA > 1e8f || lineB > 1e8f ? ( xs.m_blend < 0.5f ? lineA : lineB ) : lerpf( lineA, lineB, xs.m_blend );
         // Where the place clears its road through deep snow, the land beside it lies under snow as well.
         if ( bridgeBiome( xs ).m_snowWalls > 0.0f && ( X.m_season.m_winter > 0.25f || X.m_season.m_spring > 0.35f ) )
             w.m_snowCover = 1.0f;
