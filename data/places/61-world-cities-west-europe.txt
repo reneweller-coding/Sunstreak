@@ -1,0 +1,131 @@
+# World cities of the tour, each with houses and a building of its own (landmarks/99w1-world-cities-west-europe.txt).
+
+place BRUSSELS | BRUSSELS | BELGIUM | OVERCAST
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place ROTTERDAM | ROTTERDAM | NETHERLANDS | MORNING
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place LYON | LYON | FRANCE | GOLDEN | AUVERGNE-RHONE-ALPES
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place MARSEILLE | MARSEILLE | FRANCE | NOON | PROVENCE
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place MILAN | MILAN | ITALY | HAZE | LOMBARDY
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place ZURICH | ZURICH | SWITZERLAND | MORNING
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place FRANKFURT | FRANKFURT | GERMANY | DUSK | HESSE
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place DRESDEN | DRESDEN | GERMANY | GOLDEN | SAXONY
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place LIVERPOOL | LIVERPOOL | ENGLAND | OVERCAST | NORTH WEST
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place GLASGOW | GLASGOW | SCOTLAND | RAIN
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
