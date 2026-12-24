@@ -59,6 +59,11 @@ place DEATH_VALLEY | DEATH VALLEY | USA | DESERT | CALIFORNIA
     p ROCK 0.08 3 60
     p SHRUB 0.05 3 60 0.4 0.6
     c 9A9A70
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_BIGHORN 0.013 10 30 1.1 1.3
+    scatter WL_PRONGHORNS 0.008 11 35 1.1 1.3
+    scatter WL_CONDORS_ROCK 0.007 13 40 1.1 1.3
+    scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place JOSHUA_TREE | JOSHUA TREE | USA | GOLDEN | CALIFORNIA
     land C8B08A BCA482 B8A888
@@ -69,6 +74,11 @@ place JOSHUA_TREE | JOSHUA TREE | USA | GOLDEN | CALIFORNIA
     p SHRUB 0.1 2 60
     c 9A9A70
     p ROCK 0.06 3 60
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_BIGHORN 0.013 10 30 1.1 1.3
+    scatter WL_PRAIRIE_DOGS 0.01 11 35 1.1 1.3
+    scatter WL_CONDORS_ROCK 0.007 13 40 1.1 1.3
+    scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place BIG_SUR | BIG SUR | USA | MORNING | CALIFORNIA
     legend HIGHWAY 1 ON THE CLIFFS OF BIG SUR
@@ -101,6 +111,12 @@ place YOSEMITE | YOSEMITE | USA | ALPINE | CALIFORNIA
     p PINE 0.39 4 150
     p SPRUCE 0.13 6 150
     p ROCK 0.05 3 50
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_BEARS_STREAM 0.013 10 30 1.1 1.3
+    scatter WL_BIGHORN 0.01 11 35 1.1 1.3
+    scatter WL_MINERAL_SPRING 0.008 13 40 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 10 30 1.1 1.3
+    scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place REDWOODS | REDWOODS | USA | MIST | CALIFORNIA
     rain 0.05
@@ -110,6 +126,11 @@ place REDWOODS | REDWOODS | USA | MIST | CALIFORNIA
     p REDWOOD 0.4 4 80 0.9 1.3
     p FERN 0.4 1 30
     p CABIN 0.01 8 60
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_ELK 0.015 10 30 1.1 1.3
+    scatter WL_BEARS_STREAM 0.011 11 35 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.014 13 40 1.1 1.3
+    scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place CASCADES | CASCADES | USA | RAIN | WASHINGTON
     rain 0.2
@@ -133,8 +154,16 @@ place YELLOWSTONE | YELLOWSTONE | USA | MORNING | WYOMING
     bends 0.45 0.4 0.35
     p GEYSER 0.015 30 250
     p SPRUCE 0.52 10 150
-    p BISON 0.05 10 120
+    p BISON 0.0167 25 120
     p DEAD_TREE 0.05 6 80
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_BISON 0.015 10 30 1.1 1.3
+    scatter WL_ELK 0.011 11 35 1.1 1.3
+    scatter WOLF_PACK 0.006 13 40 1.1 1.3
+    scatter WL_BEARS_STREAM 0.008 10 30 1.1 1.3
+    scatter WL_MINERAL_SPRING 0.008 11 35 1.1 1.3
+    scatter WL_MOOSE_POND 0.007 13 40 1.1 1.3
+    scatter WL_PRONGHORNS 0.007 10 30 1.1 1.3
 
 place GRAND_CANYON | GRAND CANYON | USA | GOLDEN | ARIZONA
     land C89A6A BC8E62 B0866A
@@ -148,6 +177,12 @@ place GRAND_CANYON | GRAND CANYON | USA | GOLDEN | ARIZONA
     p SHRUB 0.1 2 60
     c 8A9A6A
     p BUTTE 0.004 150 400
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_BIGHORN 0.014 10 30 1.1 1.3
+    scatter WL_CONDORS_ROCK 0.011 11 35 1.1 1.3
+    scatter WL_ELK 0.01 13 40 1.1 1.3
+    scatter WL_BISON 0.007 10 30 1.1 1.3
+    scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place ARCHES | ARCHES | USA | NOON | UTAH
     land D8865A CC7C52 D0906A
@@ -161,6 +196,11 @@ place ARCHES | ARCHES | USA | NOON | UTAH
     p SHRUB 0.08 2 60
     c 8A9A6A
     p PINE 0.03 4 60 0.4 0.6
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_BIGHORN 0.014 10 30 1.1 1.3
+    scatter WL_PRAIRIE_DOGS 0.01 11 35 1.1 1.3
+    scatter WL_PRONGHORNS 0.01 13 40 1.1 1.3
+    scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place BADLANDS | BADLANDS | USA | GOLDEN | SOUTH DAKOTA
     land C8B898 BCAC8E B8A888
@@ -168,7 +208,12 @@ place BADLANDS | BADLANDS | USA | GOLDEN | SOUTH DAKOTA
     bends 0.4 0.35 0.4
     p BADLAND 0.04 20 250 0.7 1.5
     p GRASS_TUFT 0.2 1 50
-    p BISON 0.02 30 150
+    p BISON 0.0067 30 150
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_BISON 0.017 10 30 1.1 1.3
+    scatter WL_PRAIRIE_DOGS 0.013 11 35 1.1 1.3
+    scatter WL_PRONGHORNS 0.011 13 40 1.1 1.3
+    scatter WL_BIGHORN 0.01 10 30 1.1 1.3
 
 place WEST_TEXAS | WEST TEXAS | USA | GOLDEN | TEXAS
     land B8A878 AC9C70 A89A78
@@ -238,6 +283,11 @@ place SMOKY_MOUNTAINS | SMOKY MOUNTAINS | USA | HAZE | TENNESSEE
     p SPRUCE 0.13 10 150
     p COTTAGE 0.01 10 80
     c 8A6A4A 4A4A50
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_BEARS_STREAM 0.014 10 30 1.1 1.3
+    scatter WL_ELK 0.011 11 35 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 13 40 1.1 1.3
+    scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place NEW_YORK | NEW YORK | USA | MORNING | NEW YORK
     town
@@ -326,8 +376,14 @@ place BANFF | BANFF | CANADA | ALPINE | ALBERTA
     p SPRUCE 0.5 3 150
     p PEAK 0.005 250 550 1.2 1.6
     c 8A8A90 F4F6FA
-    p MOOSE 0.01 10 80
+    p MOOSE 0.0033 25 80
     p CABIN 0.01 8 60
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_ELK 0.013 10 30 1.1 1.3
+    scatter WL_MOOSE_POND 0.01 11 35 1.1 1.3
+    scatter WL_BEARS_STREAM 0.01 13 40 1.1 1.3
+    scatter WL_GOATS 0.01 10 30 1.1 1.3
+    scatter WL_BIGHORN 0.008 11 35 1.1 1.3
 
 place DENALI | DENALI | USA | ARCTIC | ALASKA
     land 8A9A58 7E8E50 A08A5A
@@ -338,7 +394,13 @@ place DENALI | DENALI | USA | ARCTIC | ALASKA
     p PEAK 0.004 400 700 2.0 2.4
     c E8ECF2 F8F8FA
     p SPRUCE 0.15 4 150 0.5 0.8
-    p MOOSE 0.02 10 100
+    p MOOSE 0.0067 25 100
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_MOOSE_POND 0.013 10 30 1.1 1.3
+    scatter WL_REINDEER 0.013 11 35 1.1 1.3
+    scatter WL_BEARS_STREAM 0.01 13 40 1.1 1.3
+    scatter WOLF_PACK 0.007 10 30 1.1 1.3
+    scatter WL_GOATS 0.008 11 35 1.1 1.3
 
 place LA_FREEWAY | LOS ANGELES | USA | HAZE | CALIFORNIA
     town
@@ -472,6 +534,11 @@ place GOING_TO_THE_SUN | GOING TO THE SUN ROAD | USA | ALPINE | MONTANA
     c 6A5A50 F4F6FA
     p SPRUCE 0.2 10 150
     p ROCK 0.1 3 50
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_GOATS 0.015 10 30 1.1 1.3
+    scatter WL_BIGHORN 0.011 11 35 1.1 1.3
+    scatter WL_BEARS_STREAM 0.01 13 40 1.1 1.3
+    scatter WL_ELK 0.008 10 30 1.1 1.3
 
 place TETONS | GRAND TETON | USA | MORNING | WYOMING
     land 9AA068 8E9460 8A9468
@@ -737,9 +804,14 @@ place ICEFIELDS | ICEFIELDS PARKWAY | CANADA | ALPINE | ALBERTA
     p PEAK 0.01 150 450 1.3 1.8
     c 7A7C82 F4F6FA
     p SPRUCE 0.52 3 150
-    p MOOSE 0.01 10 80
+    p MOOSE 0.0033 25 80
     p WARNING_SIGN 0.003 1 1 1 1
     v 2
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_GOATS 0.014 10 30 1.1 1.3
+    scatter WL_BIGHORN 0.011 11 35 1.1 1.3
+    scatter WL_ELK 0.011 13 40 1.1 1.3
+    scatter WL_BEARS_STREAM 0.008 10 30 1.1 1.3
 
 place SEA_TO_SKY | SEA TO SKY HIGHWAY | CANADA | MIST | BRITISH COLUMBIA
     sea 0 1 -20

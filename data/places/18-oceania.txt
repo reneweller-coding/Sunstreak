@@ -101,6 +101,11 @@ place FIORDLAND | FIORDLAND | NEW ZEALAND | RAIN | SOUTHLAND
     c 3E6A34
     p TEPUI 0.002 200 400 0.6 0.8
     c 3A4A44 3E6A3A
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_SEALIONS 0.011 10 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.011 11 35 1.1 1.3
+    scatter RED_DEER_STAGS 0.011 13 40 1.1 1.3
+    scatter WL_NEST_TREE 0.006 10 30 1.1 1.3
 
 place BORA_BORA | BORA BORA | FRENCH POLYNESIA | TROPICAL
     sea 1 0 -2

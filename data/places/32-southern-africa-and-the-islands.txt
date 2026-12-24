@@ -170,15 +170,23 @@ place KRUGER | KRUGER | SOUTH AFRICA | GOLDEN | MPUMALANGA
     drive 2 0.2 0.97 12
     bends 0.3 0.3 0.2
     posts 0
-    p ELEPHANT 0.02 15 150
-    p GIRAFFE 0.02 15 150
-    p ZEBRA 0.05 10 150
+    p ELEPHANT 0.0067 25 150
+    p GIRAFFE 0.0067 25 150
+    p ZEBRA 0.0167 25 150
     p ACACIA 0.08 6 150
     p KOPJE 0.006 40 200
     p BAOBAB 0.008 15 150
     p GRASS_TUFT 0.3 1 40
     p WARNING_SIGN 0.004 1 1 1 1
     v 4
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_ELEPHANT_WATERHOLE 0.011 14 30 1.1 1.3
+    scatter WL_GIRAFFE_ACACIA 0.011 14 35 1.1 1.3
+    scatter WL_RHINO_CALF 0.01 13 40 1.1 1.3
+    scatter LEOPARD_IN_TREE 0.006 10 30 1.1 1.3
+    scatter WL_HYENA_WARTHOG 0.008 11 35 1.1 1.3
+    scatter WL_IMPALAS 0.013 13 40 1.1 1.3
+    scatter WL_RANGER_HUT_AFRICA 0.004 14 35 1 1
 
 place ETOSHA | ETOSHA | NAMIBIA | DESERT | OSHIKOTO
     land E8E4D8 DCD8CC E0DCD0
@@ -190,8 +198,16 @@ place ETOSHA | ETOSHA | NAMIBIA | DESERT | OSHIKOTO
     bends 0.2 0.25 0.05
     road C8C0B0 C8C0B0
     posts 0
-    p ZEBRA 0.05 10 150
-    p GIRAFFE 0.015 15 150
-    p ELEPHANT 0.015 20 150
+    p ZEBRA 0.0167 25 150
+    p GIRAFFE 0.005 25 150
+    p ELEPHANT 0.005 25 150
     p ACACIA 0.02 8 150
     p GRASS_TUFT 0.15 1 40
+    # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
+    scatter WL_WATERHOLE 0.015 14 30 1.1 1.3
+    scatter WL_ELEPHANT_FAMILY 0.008 11 35 1.1 1.3
+    scatter WL_GIRAFFE_ACACIA 0.008 14 40 1.1 1.3
+    scatter WL_ORYX_DUNE 0.01 10 30 1.1 1.3
+    scatter WL_OSTRICH_CHICKS 0.008 11 35 1.1 1.3
+    scatter WL_SPRINGBOK 0.01 13 40 1.1 1.3
+    scatter WL_LIONESS_CUBS 0.006 10 30 1.1 1.3
