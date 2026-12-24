@@ -64,24 +64,27 @@ place KOSOVO | RUGOVA GORGE | KOSOVO | MORNING
     p SHEEP 0.02 8 60
 
 place MOSTAR | MOSTAR | BOSNIA | GOLDEN
+    town
+    cobbles
+    lamps 28
     sea 0 1 -18
     fresh
     water 3AA890
     land 8A9A58 809050 8E9466
     verge D8D0C0
-    hills 30 20 -10
+    hills 30 2 -10
     drive 2 0.5 0.97 19
     bends 0.5 0.45 0.5
     bridges 0.4 ARCH D8D0C0
-    p MOSQUE 0.006 20 100
-    c E8E0D0 8A8A90
-    p ROW_HOUSES 0.06 6 40
+    p ROW_HOUSES 0.19 4 30
     c D8D0C0 6A6A6A
-    p CHURCH 0.003 30 120
-    c E8E0D0 6A6060
-    p FLAT_HOUSE 0.03 6 60
+    p MOSQUE 0.005 30 100
+    c E8E0D0 8A8A90
+    p FLAT_HOUSE 0.02 35 80
     c E8E0D0 B0583A
-    p CYPRESS 0.04 4 60
+    p CYPRESS 0.03 40 80
+    landmark MOSTAR_BRIDGE 28 36
+    scatter COPPER_STALL 0.07 1.2 2.6
 
 place LAKE_BLED | LAKE BLED | SLOVENIA | MORNING
     sea 0 1 -3
