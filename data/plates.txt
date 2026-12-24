@@ -410,33 +410,35 @@ plate country:NIGERIA | @-999AA | wide | face F2F2EC ink C8102E rim 00703C | fla
 
 # ---------------------------------------------------------------------------------------------- Central Africa (the CEMAC plates)
 plate country:CAMEROON | @_999_AA | long | face F77F00 ink 141414 rim 141414 | flag left V 007A5E CE1126 FCD116; emboss
-plate country:CAMEROON | @_999_AA | long | face F2F2EC ink 141414 rim 141414 | flag left V 007A5E CE1126 FCD116; emboss | for truck share 30
-plate country:CHAD | 99A9999B:5 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 TCH; emboss
 letters country:CHAD | ABCDE
-plate country:CENTRAL AFRICAN REPUBLIC | 9A_999_RCA | long | face F2F2EC ink 141414 rim 141414 | band left 00703C RCA; emboss
+plate country:CHAD | \18V9999A:6 \03V9999A:1 \08V9999A:1 | long | face F2F2EC ink 141414 rim 141414 | band right 003399 TCH; emboss
+plate country:CHAD | \18V9999A | long | face 0047AB ink F2F2EC rim F2F2EC | band right 003399 TCH; emboss | for taxi
+plate country:CENTRAL AFRICAN REPUBLIC | DA_999_BG:5 DB_999_BG:2 DA_999_MP:1 | long | face F2F2EC ink 141414 rim 141414 | band left 00703C RCA; emboss  # unconfirmed
 plate country:EQUATORIAL GUINEA | LT-999-A:3 BN-999-A:3 WN-999-A:1 | long | face F2F2EC ink 141414 rim 141414 | band left 0047AB GE; emboss
-plate country:GABON | AA-999-AA | long | face F7C800 ink 141414 rim 141414 | band left 00703C G; emboss
-plate country:GABON | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | band left 00703C G; emboss | for taxi
+plate country:GABON | AA-999-AA | long | face F7C800 ink 141414 rim 141414 | band right F7C800 RG ink 141414; emboss
+plate country:GABON | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC RG ink 141414; emboss | for taxi
 plate country:SAO TOME AND PRINCIPE | STP-99-99 | long | face 141414 ink F2F2EC rim F2F2EC | emboss  # from memory
-plate country:CONGO | 999_AA_4:5 | long | face F2F2EC ink 141414 rim 141414 | band left 00703C RC ink F77F00; emboss
-plate country:DR CONGO | 9999AA/\1\9:5 9999AA/\1\0:2 | long | face F2F2EC ink 141414 rim 141414 | band left 0085CA CD; emboss  # from memory
-plate country:DR CONGO | 9999AA/\1\9 | long | face F7C800 ink 141414 rim 141414 | band left 0085CA CD; emboss | for taxi truck bus  # from memory
-plate country:ANGOLA | @-99-99-AA | long | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:CONGO | 999_AA_4:6 999_AA_6:3 | long | face F2F2EC ink 141414 rim 141414 | band left 00703C RC ink F77F00; emboss
+plate country:DR CONGO | 9999AA_\0\1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 0085CA F7D618 CE1021; emboss  # unconfirmed
+plate country:ANGOLA | @-99-99-AA | long | face F2F2EC ink 141414 rim 141414 | flag left H CC092F 000000; emboss
 
 # ---------------------------------------------------------------------------------------------- The Horn and East Africa
 letters country:ETHIOPIA | ABCD
-plate country:ETHIOPIA | @_\2_A99999:5 @_\3_A99999:2 | long | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:ETHIOPIA | @_\1_A99999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for taxi  # from memory
-plate country:ETHIOPIA | @_\3_A99999 | long | face F2F2EC ink 00703C rim 00703C | emboss | for truck bus  # from memory
+plate country:ETHIOPIA | \2_@_A99999:5 \2_@_B99999:2 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:ETHIOPIA | \1_@_A99999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for taxi  # unconfirmed
+plate country:ETHIOPIA | \3_@_A99999 | long | face F2F2EC ink 00703C rim 00703C | emboss | for truck bus  # unconfirmed
 plate country:ERITREA | ER\1_A99999:3 ER2_A99999:1 | long | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
-plate country:DJIBOUTI | 999_D_99:5 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:DJIBOUTI | 999_D_99 | long | face F2F2EC ink 141414 rim 141414 | emboss | share 30  # unconfirmed
+plate country:DJIBOUTI | 999_D_99 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | share 70  # unconfirmed
 plate country:SOMALIA | SL_99999:3 AB_9999:1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 00703C F2F2EC C8102E; emboss  # from memory
-plate country:SOUTH SUDAN | SSD_999_AA | square | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:KENYA | KA\A_999A:1 KB\A_999A:2 KC\A_999A:3 KDA_999A:3 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
-plate country:KENYA | KC\A_999A | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus
+plate country:SOUTH SUDAN | SSD/999_AA | half | face F2F2EC ink 141414 rim 141414 | flag left H 141414 C8102E 00703C; emboss
+plate country:KENYA | KB\A_999A:2 KC\A_999A:3 KDA_999A:4 KEA_999A:1 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+plate country:KENYA | EVA_999A | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for electric share 2
+plate country:KENYA | KC\A_999A | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus  # unconfirmed
+plate country:KENYA | KMCA/999A | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
 plate country:UGANDA | UA\A_999A:1 UB\A_999A:3 | long | face F2F2EC ink 141414 rim 141414 | emboss
 plate country:TANZANIA | T_999_AAA | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
-plate country:TANZANIA | T_999_AAA | long | face F2F2EC ink 141414 rim 141414 | emboss | for taxi bus
+plate region:TANZANIA/ZANZIBAR | Z_999_AA | long | face F2F2EC ink 141414 rim 141414 | emboss
 plate country:RWANDA | RAA_999_A:2 RAC_999_A:3 RAD_999_A:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | flag right H 00A1DE 00A1DE FAD201 20603D; emboss
 plate country:BURUNDI | A9999A:3 AA_9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
 
@@ -752,9 +754,9 @@ code country:ALGERIA | 16:600 31:200 25:200
 code place:ALGIERS | 16:760 09:60 35:60 42:60 31:30 25:30
 code place:MZAB VALLEY | 47:760 30:90 03:90 16:36 31:12 25:12
 code place:TASSILI N AJJER | 33:760 11:90 30:90 16:36 31:12 25:12
-code country:ANGOLA | LD:1000
-code place:KALANDULA FALLS | MJ:820 LD:180
-code place:MIRADOURO DA LUA | LD:820 BO:180
+code country:ANGOLA | LDA:1000
+code place:KALANDULA FALLS | MJE:820 LDA:180
+code place:MIRADOURO DA LUA | LDA:820 BGO:180
 code country:AUSTRIA | W:444 G:111 L:111 S:111 I:111 K:111
 code place:GROSSGLOCKNER | ZE:760 SP:60 LZ:60 JO:60 W:27 G:7 L:7 S:7 I:7 K:7
 code place:SALZKAMMERGUT | GM:760 SL:45 VB:45 LI:45 BR:45 W:27 G:7 L:7 S:7 I:7 K:7

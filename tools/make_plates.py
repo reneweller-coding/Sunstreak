@@ -169,7 +169,7 @@ CODES = {
         'LAGOS': 'KJA,APP,LSD,EKY | AAA', 'OBUDU': 'BKW | CAL', 'ZUMA_ROCK': 'ABJ,RBC | SUL'}),
     'CAMEROON': ('CE*2 LT*2', {'MOUNT_CAMEROON': 'SW | LT CE'}),
     'SENEGAL': ('DK', {'DAKAR': 'DK | TH', 'PINK_LAKE': 'DK | TH'}),
-    'ANGOLA': ('LD', {'KALANDULA': 'MJ | LD', 'MOON_VIEWPOINT': 'LD | BO'}),
+    'ANGOLA': ('LDA', {'KALANDULA': 'MJE | LDA', 'MOON_VIEWPOINT': 'LDA | BGO'}),
     'MOZAMBIQUE': ('MC*3 MP', {'BAZARUTO': 'IB | MC', 'ILHA_DE_MOCAMBIQUE': 'NP | ZA'}),
     'MADAGASCAR': ('T*4 M H F', {'BAOBAB_AVENUE': 'M | T', 'TSINGY': 'H | M T'}),
     'ETHIOPIA': ('AA*3 OR', {'DANAKIL': 'AF | TG', 'ETHIOPIAN_HIGHLANDS': 'AM | AA', 'HARAR': 'HR | OR DR',
