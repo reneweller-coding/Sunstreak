@@ -45,6 +45,13 @@ const std::vector<PlantLook> PlantTable = {
     { "lavender_wild", PlantShapeE::MOUND, { 112, 122, 150, 255 }, { 132, 112, 192, 255 }, 0.45f, 0.15f },
     { "broom", PlantShapeE::MOUND, { 84, 122, 52, 255 }, { 246, 216, 32, 255 }, 0.95f, 0.15f },
     { "scrub", PlantShapeE::MOUND, { 128, 126, 94, 255 }, { 164, 160, 122, 255 }, 0.5f, 0.1f },
+    { "gorse", PlantShapeE::MOUND, { 58, 92, 46, 255 }, { 250, 204, 16, 255 }, 0.8f, 0.12f },
+    { "spinifex", PlantShapeE::TUFT, { 150, 156, 100, 255 }, { 222, 206, 138, 255 }, 0.55f, 0.3f },
+    { "pampas", PlantShapeE::PLUME, { 128, 142, 84, 255 }, { 242, 232, 208, 255 }, 1.8f, 0.6f },
+    { "bamboo_grass", PlantShapeE::LEAVES, { 82, 132, 52, 255 }, { 190, 196, 120, 255 }, 0.55f, 0.35f },
+    { "ginger", PlantShapeE::LEAVES, { 40, 112, 50, 255 }, { 224, 52, 44, 255 }, 0.9f, 0.3f },
+    { "protea", PlantShapeE::FLOWERS, { 96, 126, 100, 255 }, { 236, 120, 150, 255 }, 0.8f, 0.3f },
+    { "pads", PlantShapeE::PADS, { 92, 134, 72, 255 }, { 240, 190, 50, 255 }, 0.8f, 0.0f },
     { "fern", PlantShapeE::FERN, { 54, 120, 56, 255 }, { 90, 162, 72, 255 }, 0.75f, 0.3f },
     { "broadleaf", PlantShapeE::LEAVES, { 34, 108, 48, 255 }, { 72, 152, 62, 255 }, 1.0f, 0.35f },
     { "reeds", PlantShapeE::REEDS, { 116, 142, 70, 255 }, { 170, 174, 94, 255 }, 1.7f, 0.6f },
@@ -229,11 +236,46 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
     switch ( look.m_shape )
     {
     case PlantShapeE::TUFT:
+    case PlantShapeE::PLUME:
         for ( int i = 0; i < 5; ++i )
-        {
-            const float ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 5.0f;
-            blade( m, Vector3{ std::cos( ang ) * 0.03f, 0.0f, std::sin( ang ) * 0.03f }, ang, 0.09f * h + 0.03f,
-                   h * ( 0.65f + 0.45f * j( 10 + i ) ), h * ( 0.2f + 0.4f * j( 20 + i ) ), shade( a, 0.8f ), b );
+        {   // Each blade bends over: two triangles.
+            const float   ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 5.0f;
+            const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
+            const float   wide = 0.06f * h + 0.022f, tall = h * ( 0.65f + 0.45f * j( 10 + i ) ), lean = h * ( 0.35f + 0.55f * j( 20 + i ) );
+            const Vector3 side = { -dir.z * wide * 0.5f, 0.0f, dir.x * wide * 0.5f };
+            const Vector3 foot = Vector3Scale( dir, 0.03f );
+            const Vector3 left = Vector3Subtract( foot, side ), right = Vector3Add( foot, side );
+            const Vector3 knee = Vector3Add( Vector3Add( foot, Vector3Scale( side, 0.45f ) ), Vector3{ dir.x * lean * 0.3f, tall * 0.8f, dir.z * lean * 0.3f } );
+            const Vector3 tip = Vector3Add( foot, Vector3{ dir.x * lean, tall * 0.88f, dir.z * lean } );
+            const Color   low = shade( a, 0.8f ), up = lerpColor( a, b, 0.6f );
+            m.tri3( left, right, knee, low, low, up );
+            m.tri3( left, knee, tip, low, up, look.m_shape == PlantShapeE::PLUME ? a : b );
+        }
+        if ( look.m_shape == PlantShapeE::PLUME )
+            for ( int i = 0; i < 2; ++i )
+            {   // Tall feathery heads.
+                const float   ang = Tau * ( 0.5f * static_cast<float>( i ) + 0.4f * j( 30 + i ) );
+                const float   up = h * ( 1.0f + 0.3f * j( 40 + i ) );
+                const Vector3 at = { std::cos( ang ) * h * 0.18f, up * 0.72f, std::sin( ang ) * h * 0.18f };
+                blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.04f, up * 0.75f, h * 0.18f, a, a );
+                pyramid( m, at, 0.11f, h * 0.42f, 4, shade( b, 0.88f ), b, j( 50 + i ) * Tau );
+            }
+        break;
+    case PlantShapeE::PADS:
+        for ( int i = 0; i < 3; ++i )
+        {   // Flat round pads on one another, a flower or two.
+            const float   ang = j( i ) * Tau;
+            const float   r = h * ( 0.3f - 0.03f * static_cast<float>( i ) );
+            const Vector3 c = { std::cos( ang ) * r * 0.8f * static_cast<float>( i % 3 ), r + h * 0.26f * static_cast<float>( i ), std::sin( ang ) * r * 0.6f };
+            const Vector3 across = { std::cos( ang + 1.2f ), 0.0f, std::sin( ang + 1.2f ) };
+            for ( int k = 0; k < 6; ++k )
+            {
+                const float a0 = Tau * static_cast<float>( k ) / 6.0f, a1 = Tau * static_cast<float>( k + 1 ) / 6.0f;
+                m.tri( c, Vector3Add( c, Vector3Add( Vector3Scale( across, std::cos( a0 ) * r ), Vector3{ 0.0f, std::sin( a0 ) * r, 0.0f } ) ),
+                       Vector3Add( c, Vector3Add( Vector3Scale( across, std::cos( a1 ) * r ), Vector3{ 0.0f, std::sin( a1 ) * r, 0.0f } ) ),
+                       shade( a, 0.85f + 0.07f * static_cast<float>( i ) ) );
+            }
+            if ( i == 2 ) pyramid( m, Vector3{ c.x, c.y + r * 0.9f, c.z }, 0.05f, 0.08f, 4, b, b, 0.0f );
         }
         break;
     case PlantShapeE::FLOWERS:
@@ -260,10 +302,30 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
         pyramid( m, Vector3{ 0.0f, h * 0.22f, 0.0f }, 0.1f, h * 0.8f, 5, shade( b, 0.9f ), shade( b, 1.15f ), j( 9 ) * Tau );
         break;
     case PlantShapeE::MOUND:
-        pyramid( m, Vector3{ 0.0f, 0.0f, 0.0f }, h * 0.8f, h, 6, shade( a, 0.9f ), b, j( 1 ) * Tau );
-        pyramid( m, Vector3{ h * 0.45f * ( j( 2 ) - 0.5f ), 0.0f, h * 0.45f * ( j( 3 ) - 0.5f ) }, h * 0.5f, h * 0.8f, 4,
-                 a, shade( b, 1.1f ), j( 4 ) * Tau );
+    {   // A round cushion, the light running over it, and a smaller one beside it.
+        const size_t first = m.vertexCount();
+        const float  turn = j( 1 ) * Tau, r = h * 0.8f;
+        const Color  low = shade( a, 0.85f ), side = lerpColor( a, b, 0.5f );
+        auto         ring = [&]( int k, float radius, float y )
+        {
+            const float at = turn + Tau * static_cast<float>( k ) / 6.0f;
+            const float out = radius * ( 0.85f + 0.3f * j( 60 + k % 6 ) );
+            return Vector3{ std::cos( at ) * out, y, std::sin( at ) * out };
+        };
+        for ( int k = 0; k < 6; ++k )
+        {
+            const Vector3 p = ring( k, r * 0.8f, 0.0f ), q = ring( k + 1, r * 0.8f, 0.0f );
+            const Vector3 s = ring( k, r, h * 0.55f ), t = ring( k + 1, r, h * 0.55f );
+            m.tri3( p, t, q, low, side, low );
+            m.tri3( p, s, t, low, side, side );
+            m.tri3( s, Vector3{ 0.0f, h, 0.0f }, t, side, b, side );
+        }
+        pyramid( m, Vector3{ h * 0.9f * ( j( 2 ) - 0.5f ), 0.0f, h * 0.9f * ( j( 3 ) - 0.5f ) }, h * 0.4f, h * 0.7f, 4, a,
+                 shade( b, 1.1f ), j( 4 ) * Tau );
+        m.smoothNormals( first, 180.0f );
+        m.leaves( first );
         break;
+    }
     case PlantShapeE::FERN:
         for ( int i = 0; i < 7; ++i )
         {

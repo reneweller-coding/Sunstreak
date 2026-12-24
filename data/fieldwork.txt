@@ -3,56 +3,114 @@
 #   WORK | WHERE | MONTHS | CROPS | CHANCE | MACHINE[+IMPLEMENT][*COUNT] [RRGGBB ...]
 #
 # WORK is what a traveller calls it; of the lines with the same WORK the most particular one that holds counts, so a
-# country can do the same work its own way. WHERE is written as data/README.txt says. MONTHS are the calendar's (the
-# same in both hemispheres: a line for the south names its own). CROPS are looks of data/crops.txt, or any. CHANCE is
-# the share of such fields where the work is under way. MACHINE: tractor old_tractor walker combine rice_combine grape
-# cotton cane ox_plough buffalo donkey_cart planters reapers; only the first three draw an IMPLEMENT: plough harrow
-# drill sprayer mower tedder baler trailer lifter. *COUNT: so many side by side, staggered. The colours are the paints
-# (generic ones, no make's).
+# country does the same work its own way. WHERE is written as data/README.txt says. MONTHS are the calendar's (the same
+# in both hemispheres: a line for the south names its own). CROPS are looks of data/crops.txt, or any. CHANCE is the share
+# of such fields where the work is under way.
+#
+# MACHINE: tractor and old_tractor take the form and paint data/machines.txt gives the place; a form's own name (large
+# small prairie crawler boxy narrow alpine compact canopy tricycle veteran) takes that form. walker draws like them.
+# Others: combine rice_combine grape cotton cane straddle lavender olive telehandler quad rice_planter three_wheeler reel
+# thresher duster drone iron_buffalo ox_plough buffalo horse_plough horse_team yak_plough mule camel donkey_cart hay_wagon
+# cane_cart foot_plough hoeing pickers scythers planters reapers.
+# IMPLEMENT (tractors only): plough harrow drill sprayer mower tedder baler trailer lifter straw canetrain tubs graincart
+# beet. *COUNT: so many side by side, staggered. The colours are the paints of the machines that have no tractor's.
 
-# --- Machines: Europe, North America, the East, Japan, Australia, the Southern Cone
-ploughing | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA | 9-11,2-4 | ploughed, stubble | 0.45 | tractor+plough 3A7A3C
-ploughing | fleet:OCEANIA, country:ARGENTINA, URUGUAY, CHILE, SOUTH AFRICA | 3-5,8-9 | ploughed, stubble | 0.35 | tractor+plough B43A2C
-harrowing | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA | 3-5,9-10 | ploughed | 0.35 | tractor+harrow B43A2C
-drilling | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA | 3-4,9-10 | ploughed | 0.3 | tractor+drill 2C5C94
-spraying | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA, fleet:OCEANIA | 4-6 | wheat_green, maize_young, rapeseed, soya, potatoes | 0.25 | tractor+sprayer 3A7A3C
-mowing | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA | 5-8 | meadow | 0.35 | tractor+mower 3A7A3C
-tedding | fleet:EUROPE, fleet:BRITISH | 6-8 | meadow | 0.3 | old_tractor+tedder B43A2C
-combining | fleet:EUROPE, fleet:BRITISH | 7-8 | wheat, barley | 0.35 | combine C8A030 3A7A3C B43A2C
-combining | fleet:EASTERN, fleet:NORTH_AMERICA | 7-8 | wheat, barley | 0.4 | combine*2 B43A2C 3A7A3C
-combining | region:USA/KANSAS, NEBRASKA, OKLAHOMA, NORTH DAKOTA, SOUTH DAKOTA, MONTANA | 6-8 | wheat, barley | 0.55 | combine*3 B43A2C
-combining | country:UKRAINE, KAZAKHSTAN, RUSSIA | 7-8 | wheat, barley | 0.5 | combine*3 C8A030
-combining | country:AUSTRALIA, ARGENTINA | 11-1 | wheat, barley | 0.4 | combine*2 3A7A3C
-maize harvest | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA | 9-10 | maize_dry, maize | 0.35 | combine 3A7A3C
-baling | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:EASTERN | 7-9 | stubble, stubble_round, stubble_square, stubble_straw | 0.35 | tractor+baler 3A7A3C
-carting | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA | 7-10 | stubble, stubble_round, stubble_square | 0.2 | tractor+trailer B43A2C
-lifting potatoes | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA | 8-10 | potatoes | 0.45 | tractor+lifter B43A2C
-picking grapes | country:FRANCE, ITALY, SPAIN, GERMANY, AUSTRIA, PORTUGAL, AUSTRALIA, USA | 9-10 | vines, vines_autumn | 0.25 | grape 3A6AA0
-picking grapes | country:AUSTRALIA, ARGENTINA, CHILE, SOUTH AFRICA, NEW ZEALAND | 2-4 | vines, vines_autumn | 0.25 | grape 3A6AA0
-picking cotton | country:USA, AUSTRALIA, BRAZIL, TURKEY, GREECE, SPAIN, ISRAEL | 9-11 | cotton | 0.3 | cotton 3A7A3C
-cutting cane | country:BRAZIL, AUSTRALIA, USA, CUBA, THAILAND | 5-11 | sugar_cane | 0.3 | cane 3A7A3C
+# --- Ploughing, sowing, spraying
+ploughing | all | 9-11,2-4 | ploughed, stubble | 0.3 | old_tractor+plough
+ploughing | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA | 9-11,2-4 | ploughed, stubble | 0.45 | tractor+plough
+ploughing | fleet:OCEANIA, country:ARGENTINA, URUGUAY, CHILE, SOUTH AFRICA | 3-5,8-9 | ploughed, stubble | 0.35 | tractor+plough
+harrowing | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA | 3-5,9-10 | ploughed | 0.35 | tractor+harrow
+drilling | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:OCEANIA, country:ARGENTINA, BRAZIL, TURKEY | 3-4,9-10 | ploughed | 0.3 | tractor+drill
+spraying | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA, fleet:OCEANIA | 4-6 | wheat_green, maize_young, rapeseed, soya, potatoes | 0.25 | tractor+sprayer
+orchard work | country:FRANCE, ITALY, SPAIN, PORTUGAL, GREECE, AUSTRIA, SWITZERLAND, SLOVENIA, GERMANY, CHILE, ARGENTINA, SOUTH AFRICA, TURKEY | 4-8 | vines, apples, peaches, cherries | 0.25 | narrow+sprayer
+vineyard stilts | region:FRANCE/GRAND EST, BOURGOGNE-FRANCHE-COMTE, NOUVELLE-AQUITAINE | 4-8 | vines | 0.45 | straddle 4E6C8A 9A4A3C D8CCA4
 
-# --- Japan, Korea, China: small machines
-ploughing paddies | country:JAPAN, SOUTH KOREA | 4-5 | ploughed, rice_stubble | 0.3 | old_tractor+plough B43A2C
-walking tractor | country:CHINA, SOUTH KOREA, JAPAN, NORTH KOREA, TAIWAN | 3-6 | ploughed, rice_flooded, rice_stubble | 0.2 | walker+plough B43A2C
-rice harvest | country:JAPAN, SOUTH KOREA | 9-10 | rice_gold | 0.4 | rice_combine B43A2C C8A030
-rice harvest | country:CHINA, TAIWAN | 9-10 | rice_gold | 0.25 | rice_combine B43A2C
-planting rice | country:JAPAN, SOUTH KOREA, CHINA | 5-6 | rice_flooded | 0.15 | planters
+# --- Grass and hay
+mowing | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA | 5-8 | meadow | 0.35 | tractor+mower
+mowing | country:AUSTRIA, SWITZERLAND, LIECHTENSTEIN, SLOVENIA, region:ITALY/TRENTINO, AOSTA VALLEY | 6-8 | meadow, alpine | 0.3 | alpine
+steep meadows | country:AUSTRIA, SWITZERLAND, LIECHTENSTEIN, SLOVENIA, ROMANIA, SLOVAKIA, NORWAY, region:ITALY/TRENTINO, country:POLAND | 6-8 | meadow, alpine, stubble_haystacks | 0.25 | scythers
+tedding | fleet:EUROPE, fleet:BRITISH | 6-8 | meadow | 0.3 | old_tractor+tedder
+bale loader | country:ENGLAND, SCOTLAND, WALES, FRANCE, NETHERLANDS, IRELAND, DENMARK | 6-9 | stubble_square, stubble_round, meadow | 0.2 | telehandler C4A258 9A4A3C
+hay wagon | country:ROMANIA, MOLDOVA, UKRAINE | 6-10 | stubble, stubble_haystacks, meadow | 0.3 | hay_wagon
+hay wagon | region:GERMANY/BAVARIA | 6-9 | meadow | 0.12 | hay_wagon
+quad and sheep | country:NEW ZEALAND, AUSTRALIA, WALES, SCOTLAND | all | meadow, pasture | 0.3 | quad 9A4A3C 4E6C8A
 
-# --- Where hands and animals do the work
-ox plough | country:ETHIOPIA, ERITREA | 5-7,3-4 | ploughed | 0.5 | ox_plough
-ox plough | country:INDIA, MYANMAR, NEPAL, BANGLADESH, PAKISTAN | 5-7,10-11 | ploughed | 0.3 | ox_plough
-walking tractor | country:THAILAND, VIETNAM, CAMBODIA, LAOS, INDONESIA, PHILIPPINES, BANGLADESH, INDIA, SRI LANKA | all | ploughed, rice_flooded, rice_stubble | 0.15 | walker+plough B43A2C
-buffalo harrow | country:VIETNAM, CAMBODIA, LAOS, THAILAND, MYANMAR, INDONESIA, PHILIPPINES, NEPAL, SRI LANKA | 1-2,5-7,11-12 | rice_flooded, rice_stubble, ploughed | 0.3 | buffalo
+# --- Harvest of grain
+combining | fleet:EUROPE, fleet:BRITISH | 7-8 | wheat, barley | 0.35 | combine C4A258 35757A 9A4A3C
+combining | fleet:EASTERN, fleet:NORTH_AMERICA | 7-8 | wheat, barley | 0.4 | combine*2 9A4A3C 607A4E
+combining | region:USA/KANSAS, NEBRASKA, OKLAHOMA, NORTH DAKOTA, SOUTH DAKOTA, MONTANA | 6-8 | wheat, barley | 0.55 | combine*3 9A4A3C
+combining | country:UKRAINE, KAZAKHSTAN, RUSSIA | 7-8 | wheat, barley | 0.5 | combine*3 C4A258 6E8EA4
+combining | country:AUSTRALIA, ARGENTINA | 11-1 | wheat, barley | 0.4 | combine*2 607A4E D8CCA4
+combining | country:TURKEY, IRAN, SOUTH AFRICA, MOROCCO, SAUDI ARABIA | 5-8 | wheat, barley | 0.3 | combine C4A258 A25E55
+combining | country:INDIA, PAKISTAN, EGYPT | 4-5 | wheat | 0.2 | combine 9A4A3C
+grain carts | region:USA/KANSAS, NEBRASKA, NORTH DAKOTA, SOUTH DAKOTA, country:CANADA, AUSTRALIA, KAZAKHSTAN, UKRAINE | 6-9,11-1 | wheat, barley, stubble | 0.25 | tractor+graincart
+maize harvest | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA | 9-10 | maize_dry, maize | 0.35 | combine 607A4E C4A258
+harvest | country:BRAZIL, ARGENTINA, PARAGUAY, URUGUAY | 2-5 | soya_ripe, soya, maize_dry | 0.35 | combine*2 607A4E
+threshing | country:INDIA, PAKISTAN, NEPAL, BANGLADESH, EGYPT | 4-5,10-11 | wheat, stubble, rice_stubble | 0.25 | thresher 35757A 9A4A3C
+threshing | country:ETHIOPIA, ERITREA, AFGHANISTAN | 11-1 | wheat, barley, stubble | 0.2 | thresher 4E6C8A
+
+# --- Straw, bales, carts
+baling | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:EASTERN | 7-9 | stubble, stubble_round, stubble_square, stubble_straw | 0.35 | tractor+baler
+carting | fleet:EUROPE, fleet:BRITISH, fleet:NORTH_AMERICA | 7-10 | stubble, stubble_round, stubble_square | 0.2 | tractor+trailer
+straw trolley | country:INDIA, PAKISTAN, EGYPT, BANGLADESH | 4-6,10-11 | stubble, wheat, rice_stubble | 0.3 | tractor+straw
+grape tubs | country:FRANCE, GERMANY, AUSTRIA, SWITZERLAND, ITALY | 9-10 | vines, vines_autumn | 0.25 | narrow+tubs
+beet harvest | country:FRANCE, GERMANY, POLAND, NETHERLANDS, BELGIUM, UKRAINE, RUSSIA, ENGLAND, CZECHIA, DENMARK | 9-11 | potatoes, stubble, ploughed | 0.12 | tractor+beet
+lifting potatoes | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA | 8-10 | potatoes | 0.45 | tractor+lifter
+
+# --- Fruit, fibre, sugar
+picking grapes | country:FRANCE, ITALY, SPAIN, GERMANY, AUSTRIA, PORTUGAL, AUSTRALIA, USA | 9-10 | vines, vines_autumn | 0.2 | grape 4E6C8A 7E3A48
+picking grapes | country:AUSTRALIA, ARGENTINA, CHILE, SOUTH AFRICA, NEW ZEALAND | 2-4 | vines, vines_autumn | 0.25 | grape 35757A
+grape pickers | country:FRANCE, ITALY, SPAIN, PORTUGAL, GERMANY, GEORGIA, MOLDOVA | 9-10 | vines, vines_autumn | 0.3 | pickers 7E3A48
+lavender | region:FRANCE/PROVENCE | 7-8 | lavender | 0.5 | lavender 4E6C8A D8CCA4
+olives | region:SPAIN/ANDALUSIA, ITALY/APULIA, country:GREECE | 11-2 | any | 0.12 | olive 9A4A3C 607A4E
+picking cotton | country:USA, AUSTRALIA, BRAZIL, TURKEY, GREECE, SPAIN, ISRAEL | 9-11 | cotton | 0.3 | cotton 607A4E A25E55
+cotton by hand | country:INDIA, PAKISTAN, UZBEKISTAN, TAJIKISTAN, TURKMENISTAN, EGYPT, MALI, BURKINA FASO, BENIN, CHAD, TANZANIA | 9-12 | cotton | 0.35 | pickers D8CCA4
+coffee picking | country:BRAZIL, COLOMBIA, ETHIOPIA, KENYA, GUATEMALA, COSTA RICA, VIETNAM, HONDURAS, NICARAGUA, PERU, UGANDA, RWANDA, INDONESIA | 4-12 | coffee_bushes, coffee | 0.3 | pickers 9A4A3C
+tomatoes | country:ITALY, SPAIN, TURKEY, EGYPT, MOROCCO, MEXICO, NIGERIA | 7-9 | cabbages, lettuce, pumpkins, melons | 0.2 | pickers 9A4A3C
+cutting cane | country:BRAZIL, AUSTRALIA, USA, CUBA, THAILAND | 5-11 | sugar_cane | 0.3 | cane 607A4E A25E55
+cane carts | country:INDIA, PAKISTAN, CUBA, MYANMAR | 11-4 | sugar_cane | 0.35 | cane_cart 35757A
+cane road train | country:BRAZIL, AUSTRALIA, THAILAND, SOUTH AFRICA | 5-11 | sugar_cane | 0.25 | tractor+canetrain
+
+# --- Rice
+ploughing paddies | country:JAPAN, SOUTH KOREA, TAIWAN | 4-5 | ploughed, rice_stubble | 0.3 | compact
+walking tractor | country:CHINA, SOUTH KOREA, JAPAN, NORTH KOREA, TAIWAN | 3-6 | ploughed, rice_flooded, rice_stubble | 0.2 | walker+plough 9A4A3C
+planting by machine | country:JAPAN, SOUTH KOREA, TAIWAN | 4-6 | rice_flooded | 0.4 | rice_planter 35757A D8CCA4
+rice harvest | country:JAPAN, SOUTH KOREA | 9-10 | rice_gold | 0.4 | rice_combine 9A4A3C C4A258
+rice harvest | country:CHINA, TAIWAN, THAILAND, VIETNAM | 9-11,3-4 | rice_gold | 0.25 | rice_combine 9A4A3C
+spray drone | country:JAPAN, CHINA, SOUTH KOREA | 6-8 | rice, rice_flooded | 0.08 | drone 565A62
+planting rice | country:CHINA | 5-6 | rice_flooded | 0.2 | planters
+walking tractor | country:THAILAND, VIETNAM, CAMBODIA, LAOS, INDONESIA, PHILIPPINES, BANGLADESH, INDIA, SRI LANKA | all | ploughed, rice_flooded, rice_stubble | 0.15 | walker+plough 9A4A3C
+iron buffalo | country:THAILAND, LAOS, CAMBODIA, VIETNAM | all | rice_flooded, rice_stubble, rice_gold, ploughed | 0.15 | iron_buffalo 9A4A3C 35757A
+buffalo harrow | country:VIETNAM, CAMBODIA, LAOS, THAILAND, MYANMAR, INDONESIA, PHILIPPINES, NEPAL, SRI LANKA | 1-2,5-7,11-12 | rice_flooded, rice_stubble, ploughed | 0.25 | buffalo
 planting by hand | fleet:SOUTHEAST_ASIA, fleet:SOUTH_ASIA | 1-2,6-7,11-12 | rice_flooded | 0.25 | planters
 reaping by hand | fleet:SOUTHEAST_ASIA, fleet:SOUTH_ASIA | 3-5,9-11 | rice_gold, wheat | 0.25 | reapers
+
+# --- Beasts before the plough
+ox plough | country:ETHIOPIA, ERITREA | 3-7 | ploughed | 0.5 | ox_plough
+ox plough | country:INDIA, MYANMAR, BANGLADESH, PAKISTAN, MADAGASCAR, MALAWI | 5-7,10-11 | ploughed | 0.25 | ox_plough
+ox plough | fleet:AFRICA | 3-6,10-11 | ploughed | 0.15 | ox_plough
+horse plough | country:ROMANIA, POLAND, BULGARIA, SERBIA, BOSNIA, ALBANIA, NORTH MACEDONIA, KOSOVO, MOLDOVA | 3-5,9-10 | ploughed | 0.35 | horse_plough
+plain people | region:USA/PENNSYLVANIA, OHIO | 3-10 | ploughed, stubble, meadow | 0.2 | horse_team
+yak plough | country:BHUTAN, NEPAL, region:CHINA/TIBET, INDIA/LADAKH, INDIA/HIMACHAL PRADESH | 3-6 | ploughed, barley, wheat_green | 0.45 | yak_plough
+mule plough | country:MEXICO, MOROCCO, region:SPAIN/ANDALUSIA | 2-5,10-11 | ploughed | 0.2 | mule
+camel plough | region:INDIA/RAJASTHAN, country:TUNISIA | 3-7,10-11 | ploughed | 0.3 | camel
+donkey cart | country:EGYPT, MOROCCO, ETHIOPIA, TUNISIA, IRAN, PAKISTAN, SENEGAL, MALI, NIGER, SUDAN, AFGHANISTAN | all | any | 0.1 | donkey_cart 4E6C8A
+
+# --- Hands
+foot ploughs | country:PERU, BOLIVIA | 8-11 | ploughed, potatoes | 0.4 | foot_plough
+planting by hand | country:PERU, BOLIVIA, GUATEMALA | 9-12 | ploughed, potatoes, maize_young | 0.2 | planters
+reaping by hand | country:PERU, BOLIVIA, NEPAL, GUATEMALA | 4-6 | wheat, barley, quinoa, maize_dry, rice_gold | 0.25 | reapers
 reaping by hand | country:ETHIOPIA, ERITREA | 10-12 | wheat, barley, millet, sorghum, stubble | 0.35 | reapers
-planting by hand | fleet:AFRICA, country:PERU, BOLIVIA, GUATEMALA | 3-6,10-12 | ploughed, potatoes, maize_young, cassava | 0.15 | planters
-reaping by hand | country:PERU, BOLIVIA, NEPAL | 4-6 | wheat, barley, quinoa, maize_dry, rice_gold | 0.25 | reapers
-donkey cart | country:EGYPT, MOROCCO, ETHIOPIA, TUNISIA, IRAN, PAKISTAN, SENEGAL, MALI, NIGER, SUDAN | all | any | 0.12 | donkey_cart 2C6C9C
-donkey cart | country:ROMANIA, MOLDOVA | 6-10 | stubble, stubble_haystacks, meadow | 0.15 | donkey_cart 3A6A3A
+hoeing | fleet:AFRICA | 3-6,10-12 | maize_young, cassava, yams, sorghum, millet, ploughed | 0.3 | hoeing
+hoeing | country:HAITI, BOLIVIA, NEPAL, AFGHANISTAN | 4-7 | maize_young, potatoes, ploughed | 0.2 | hoeing
+pineapples and bananas | fleet:AFRICA, fleet:ISLANDS, fleet:LATIN | all | bananas, pineapples, peanuts, cocoa | 0.2 | pickers 607A4E
+
+# --- Small carriers and the air
+three-wheeler | country:CHINA | all | stubble, ploughed, wheat, rice_stubble, maize_dry | 0.2 | three_wheeler 4E6C8A 9A4A3C
+irrigation | country:GERMANY, FRANCE, NETHERLANDS, region:ITALY/LOMBARDY, EMILIA-ROMAGNA, VENETO, PIEDMONT | 5-8 | potatoes, maize_young, maize, lettuce, cabbages | 0.15 | reel 4E6C8A 607A4E
+crop duster | region:USA/KANSAS, NEBRASKA, TEXAS, CALIFORNIA, country:ARGENTINA, AUSTRALIA, UKRAINE | 5-7,11-1 | wheat_green, wheat, soya, maize_young, sunflowers, cotton | 0.04 | duster
 
 # --- Tractors elsewhere
-field work | fleet:LATIN, fleet:ARABIA, fleet:AFRICA | 2-5,9-11 | ploughed | 0.25 | old_tractor+plough 2C5C94 B43A2C
-field work | fleet:SOUTH_ASIA | 4-5,10-12 | ploughed, stubble | 0.3 | old_tractor+plough B43A2C 2C5C94
-harvest | country:BRAZIL, ARGENTINA, PARAGUAY, URUGUAY | 2-5 | soya_ripe, soya, maize_dry | 0.35 | combine*2 3A7A3C
+field work | fleet:LATIN, fleet:ARABIA, fleet:AFRICA, fleet:ISLANDS | 2-5,9-11 | ploughed | 0.25 | old_tractor+plough
+field work | fleet:SOUTH_ASIA | 4-5,10-12 | ploughed, stubble | 0.3 | old_tractor+plough
+fetching | all | all | stubble, meadow, ploughed, pasture | 0.06 | old_tractor+trailer

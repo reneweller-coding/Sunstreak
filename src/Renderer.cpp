@@ -256,7 +256,13 @@ void Renderer::init()
     if ( const std::tm *date = std::localtime( &now ) ) m_plateYear = 1900 + date->tm_year;
     m_gpu.init();
     g_uniforms.clear();   // the numbers of unloaded shaders are used again
-    m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, ( std::string( shaders::WorldFs ) + PavingGlsl ).c_str() );
+    // The world's shader twice: with the leaves' cut-outs for what stands, and without any discard for road and land, so
+    // that the depth test can still reject their hidden pixels early.
+    const std::string worldFs = std::string( shaders::WorldFs ) + PavingGlsl;
+    std::string       leafyFs = worldFs;
+    leafyFs.insert( leafyFs.find( '\n' ) + 1, "#define LEAVES 1\n" );
+    m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, leafyFs.c_str() );
+    m_ground.m_shader = LoadShaderFromMemory( shaders::WorldVs, worldFs.c_str() );
     m_sky.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::SkyFs );
     m_particle.m_shader = LoadShaderFromMemory( shaders::ParticleVs, shaders::ParticleFs );
     m_bright.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::BrightFs );
@@ -268,6 +274,8 @@ void Renderer::init()
     m_instanceAttrib = GetShaderLocationAttrib( m_world.m_shader, "instanceTransform" );
     m_material = LoadMaterialDefault();
     m_material.shader = m_world.m_shader;
+    m_groundMaterial = m_material;
+    m_groundMaterial.shader = m_ground.m_shader;
     m_depthMaterial = LoadMaterialDefault();
     m_depthMaterial.shader = m_depth.m_shader;
     // A depth-only target for the sun's view.
@@ -315,7 +323,7 @@ void Renderer::unload()
     for ( auto &[key, mesh] : m_ballMeshes ) UnloadMesh( mesh );
     m_ballMeshes.clear();
     for ( Program *p :
-          { &m_world, &m_sky, &m_particle, &m_bright, &m_blur, &m_composite, &m_fxaa, &m_depth, &m_mirror } )
+          { &m_world, &m_ground, &m_sky, &m_particle, &m_bright, &m_blur, &m_composite, &m_fxaa, &m_depth, &m_mirror } )
         UnloadShader( p->m_shader );
     MemFree( m_material.maps );
     m_material.maps = nullptr;
@@ -646,17 +654,34 @@ const Mesh &Renderer::dogMesh( int coat, int part )
     return m_dogMeshes.emplace( key, dogPart( lifeDogCoat( coat ), part ).upload() ).first->second;
 }
 
-const Mesh &Renderer::machineMesh( const WorkLine &line, int paint, bool far )
+const Mesh &Renderer::machineMesh( const WorkJob &job, int paint, bool far )
 {
-    const Color    col = line.m_colours[static_cast<size_t>( paint ) % line.m_colours.size()];
-    const uint64_t key = ( static_cast<uint64_t>( line.m_machine ) << 40 ) | ( static_cast<uint64_t>( line.m_implement ) << 32 ) |
-                         ( static_cast<uint64_t>( col.r ) << 24 ) | ( static_cast<uint64_t>( col.g ) << 16 ) |
-                         ( static_cast<uint64_t>( col.b ) << 8 ) | ( far ? 1u : 0u );
+    const WorkLine &line = job.m_line;
+    const Color     col = line.m_colours[static_cast<size_t>( paint ) % line.m_colours.size()];
+    // People are dressed as the country is; a tractor's driver alone does not tell countries apart.
+    const uint64_t land = job.m_country && line.m_machine >= MachineE::OLIVE
+                              ? static_cast<uint64_t>( countryIndex( job.m_country ) + 1 )
+                              : 0u;
+    const uint64_t key = ( land << 48 ) | ( static_cast<uint64_t>( line.m_machine ) << 40 ) |
+                         ( static_cast<uint64_t>( line.m_implement ) << 34 ) | ( static_cast<uint64_t>( job.m_form ) << 26 ) |
+                         ( static_cast<uint64_t>( col.r ) << 17 ) | ( static_cast<uint64_t>( col.g ) << 9 ) |
+                         ( static_cast<uint64_t>( col.b ) << 1 ) | ( far ? 1u : 0u );
     const auto found = m_workMeshes.find( key );
     if ( found != m_workMeshes.end() ) return found->second;
     MeshBuilder mb;
-    buildMachine( mb, line.m_machine, line.m_implement, col, far );
+    buildMachine( mb, line.m_machine, line.m_implement, col, far, job.m_form, job.m_country, far );
     mb.tagWheels();
+    return m_workMeshes.emplace( key, mb.upload() ).first->second;
+}
+
+const Mesh &Renderer::reelMesh( MachineE machine )
+{
+    const uint64_t key = 0x4000000000000000ull + static_cast<uint64_t>( machine );
+    const auto     found = m_workMeshes.find( key );
+    if ( found != m_workMeshes.end() ) return found->second;
+    MeshBuilder    mb;
+    const WorkReel reel = workReel( machine );
+    buildReel( mb, reel.m_radius, reel.m_half, false );
     return m_workMeshes.emplace( key, mb.upload() ).first->second;
 }
 
@@ -834,68 +859,74 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     BeginMode3D( c3 );
     rlDisableBackfaceCulling();
 
-    setV3( s, "camPos", Vector3{ 0, 0, 0 } );
-    setF( s, "bend", Bend );
-    setV3( s, "sunDir", sunDirection( e ) );
-    setV3( s, "sunColor", Vector3Scale( linearRgb( e.m_sunColor ), e.m_sunIntensity ) );
-    setV3( s, "ambTop", linearRgb( e.m_ambientTop ) );
-    setV3( s, "ambBottom", linearRgb( e.m_ambientBottom ) );
-    setV3( s, "fogColor", linearRgb( e.m_fogColor ) );
-    setF( s, "fogDensity", e.m_fogDensity );
-    setF( s, "viewDist", static_cast<float>( ViewDistance ) - 40.0f );
-    setV3( s, "skyColor", Vector3Lerp( linearRgb( e.m_skyHorizon ), linearRgb( e.m_skyZenith ), 0.3f ) );
-    setF( s, "wetness", std::max( e.m_rain, e.m_snow * 0.4f ) );
-    setF( s, "slush", in.m_slush );
-    setF( s, "groundFog", e.m_groundFog );
-    setF( s, "writeMirror", 0.0f );
-    setF( s, "flash", in.m_flash * 0.8f );
-    setF( s, "gridGlow", in.m_surface.m_gridGlow );
-    setF( s, "time", std::fmod( in.m_time, 1000.0f ) );
-    setF( s, "wind", 1.0f + in.m_env.m_rain * 1.5f + in.m_env.m_lightning * 0.8f + in.m_env.m_snow * 0.5f );
-    setV2( s, "swayOffset", static_cast<float>( std::fmod( origin.m_x, 450.0 ) ),
-           static_cast<float>( std::fmod( origin.m_z, 450.0 ) ) );
-    setF( s, "objectShade", 1.0f );
-    setF( s, "objectAlpha", 1.0f );
-    airSceneUniforms( s, e );
-    // The clouds' shadows drift with the wind; their pattern is placed by where the camera is (it repeats every 4096 m,
-    // as its noise does).
-    setF( s, "windowGlow", in.m_windowGlow );
-    setF( s, "wheelRoll", 0.0f );
-    setF( s, "pedStride", 0.0f );
-    setF( s, "grime", 0.0f );
-    setF( s, "cloudShadow", in.m_cloudShadow );
-    setV2( s, "cloudOffset", static_cast<float>( std::fmod( origin.m_x + static_cast<double>( in.m_time ) * 7.0, 4096.0 ) ),
-           static_cast<float>( std::fmod( origin.m_z + static_cast<double>( in.m_time ) * 3.0, 4096.0 ) ) );
-    setF( s, "shadowStrength", m_shadowStrength );
-    setF( s, "shadowTexel", 1.0f / static_cast<float>( ShadowSize ) );
-    SetShaderValueMatrix( s, uniformAt( s, "lightVP" ), m_lightVP );
-    {
-        const int slot = ShadowSlot;
-        rlActiveTextureSlot( ShadowSlot );
-        rlEnableTexture( m_shadowMap.depth.id );
-        rlActiveTextureSlot( 0 );
-        SetShaderValue( s, uniformAt( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
-    }
-    setV3( s, "gridColor", Vector3{ 0.02f, 0.75f, 1.0f } );
-    setV2( s, "gridOffset", static_cast<float>( std::fmod( origin.m_x, 12.0 ) ),
-           static_cast<float>( std::fmod( origin.m_z, 12.0 ) ) );
+    // The same for both of the world's shaders.
     Pose playerPose{};
-    if ( in.m_player )
+    auto uniforms = [&]( const Shader &s )
     {
-        playerPose = in.m_player->pose( track );
-        const Vector3 pos = relativeTo( playerPose.m_pos, origin );
-        setV3( s, "headPos",
-               Vector3Add( Vector3Add( pos, Vector3Scale( playerPose.m_forward, 2.3f ) ),
-                           Vector3Scale( playerPose.m_up, 0.7f ) ) );
-        setV3( s, "headDir",
-               Vector3Normalize( Vector3Subtract( playerPose.m_forward, Vector3Scale( playerPose.m_up, 0.07f ) ) ) );
-        setF( s, "headStrength",
-              std::max( { e.m_headlights, inTunnel( track, in.m_player->m_s ), 1.6f * in.m_headFlash } ) );
-    }
-    else
-    {
-        setF( s, "headStrength", 0.0f );
-    }
+        setV3( s, "camPos", Vector3{ 0, 0, 0 } );
+        setF( s, "bend", Bend );
+        setV3( s, "sunDir", sunDirection( e ) );
+        setV3( s, "sunColor", Vector3Scale( linearRgb( e.m_sunColor ), e.m_sunIntensity ) );
+        setV3( s, "ambTop", linearRgb( e.m_ambientTop ) );
+        setV3( s, "ambBottom", linearRgb( e.m_ambientBottom ) );
+        setV3( s, "fogColor", linearRgb( e.m_fogColor ) );
+        setF( s, "fogDensity", e.m_fogDensity );
+        setF( s, "viewDist", static_cast<float>( ViewDistance ) - 40.0f );
+        setV3( s, "skyColor", Vector3Lerp( linearRgb( e.m_skyHorizon ), linearRgb( e.m_skyZenith ), 0.3f ) );
+        setF( s, "wetness", std::max( e.m_rain, e.m_snow * 0.4f ) );
+        setF( s, "slush", in.m_slush );
+        setF( s, "groundFog", e.m_groundFog );
+        setF( s, "writeMirror", 0.0f );
+        setF( s, "flash", in.m_flash * 0.8f );
+        setF( s, "gridGlow", in.m_surface.m_gridGlow );
+        setF( s, "time", std::fmod( in.m_time, 1000.0f ) );
+        setF( s, "wind", 1.0f + in.m_env.m_rain * 1.5f + in.m_env.m_lightning * 0.8f + in.m_env.m_snow * 0.5f );
+        setV2( s, "swayOffset", static_cast<float>( std::fmod( origin.m_x, 450.0 ) ),
+               static_cast<float>( std::fmod( origin.m_z, 450.0 ) ) );
+        setF( s, "objectShade", 1.0f );
+        setF( s, "objectAlpha", 1.0f );
+        airSceneUniforms( s, e );
+        // The clouds' shadows drift with the wind; their pattern is placed by where the camera is (it repeats every 4096 m,
+        // as its noise does).
+        setF( s, "windowGlow", in.m_windowGlow );
+        setF( s, "wheelRoll", 0.0f );
+        setF( s, "pedStride", 0.0f );
+        setF( s, "grime", 0.0f );
+        setF( s, "cloudShadow", in.m_cloudShadow );
+        setV2( s, "cloudOffset", static_cast<float>( std::fmod( origin.m_x + static_cast<double>( in.m_time ) * 7.0, 4096.0 ) ),
+               static_cast<float>( std::fmod( origin.m_z + static_cast<double>( in.m_time ) * 3.0, 4096.0 ) ) );
+        setF( s, "shadowStrength", m_shadowStrength );
+        setF( s, "shadowTexel", 1.0f / static_cast<float>( ShadowSize ) );
+        SetShaderValueMatrix( s, uniformAt( s, "lightVP" ), m_lightVP );
+        {
+            const int slot = ShadowSlot;
+            rlActiveTextureSlot( ShadowSlot );
+            rlEnableTexture( m_shadowMap.depth.id );
+            rlActiveTextureSlot( 0 );
+            SetShaderValue( s, uniformAt( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
+        }
+        setV3( s, "gridColor", Vector3{ 0.02f, 0.75f, 1.0f } );
+        setV2( s, "gridOffset", static_cast<float>( std::fmod( origin.m_x, 12.0 ) ),
+               static_cast<float>( std::fmod( origin.m_z, 12.0 ) ) );
+        if ( in.m_player )
+        {
+            playerPose = in.m_player->pose( track );
+            const Vector3 pos = relativeTo( playerPose.m_pos, origin );
+            setV3( s, "headPos",
+                   Vector3Add( Vector3Add( pos, Vector3Scale( playerPose.m_forward, 2.3f ) ),
+                               Vector3Scale( playerPose.m_up, 0.7f ) ) );
+            setV3( s, "headDir",
+                   Vector3Normalize( Vector3Subtract( playerPose.m_forward, Vector3Scale( playerPose.m_up, 0.07f ) ) ) );
+            setF( s, "headStrength",
+                  std::max( { e.m_headlights, inTunnel( track, in.m_player->m_s ), 1.6f * in.m_headFlash } ) );
+        }
+        else
+        {
+            setF( s, "headStrength", 0.0f );
+        }
+    };
+    uniforms( m_ground.m_shader );
+    uniforms( s );
 
     // The chunks (those kept behind the car for looking back only when looking back). The ground first, unblended: its
     // alpha says how much it mirrors (the wet road, the puddles), for the mirror pass.
@@ -910,12 +941,13 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     rlDrawRenderBatchActive();
     rlDisableColorBlend();
     setF( s, "writeMirror", 1.0f );
+    setF( m_ground.m_shader, "writeMirror", 1.0f );
     if ( in.m_world )
         for ( const Chunk &c : in.m_world->chunks() )
         {
             const Vector3 o = relativeTo( c.m_origin, origin );
             if ( shown( c ) && c.m_ground.vertexCount && seen( c ) )
-                DrawMesh( c.m_ground, m_material, MatrixTranslate( o.x, o.y, o.z ) );
+                DrawMesh( c.m_ground, m_groundMaterial, MatrixTranslate( o.x, o.y, o.z ) );
         }
     if ( in.m_models && in.m_models->m_puddle.vertexCount )
     {
@@ -1231,14 +1263,21 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
                 Pose       p = roadPose( track, w.m_s, w.m_x, w.m_yaw );
                 p.m_pos.m_y = track.pointAt( w.m_s, 0.0f, 0.0f ).m_y + static_cast<double>( farmLift( track, segment, w.m_x ) );
                 const bool walks = job.m_line.m_machine >= MachineE::OX_PLOUGH;
+                p.m_pos.m_y += static_cast<double>( workLift( job.m_line.m_machine ) );
                 if ( walks )   // those on foot and hoof bob as they go
                     p.m_pos.m_y += 0.025 * std::abs( std::sin( static_cast<double>( w.m_driven ) * 4.0 + which ) );
                 const Matrix m = basisMatrix( p.m_left, p.m_up, p.m_forward, relativeTo( p.m_pos, origin ) );
                 const bool   far = std::abs( dist ) > 90.0;
                 shadows.push_back( { p, job.m_line.m_machine == MachineE::COMBINE ? 1.8f : 0.9f, 2.2f } );
                 setF( s, "wheelRoll", w.m_driven + 0.001f );
-                DrawMesh( machineMesh( job.m_line, which + static_cast<int>( job.m_area.m_hash % 7u ), far ), m_material, m );
+                DrawMesh( machineMesh( job, which + static_cast<int>( job.m_area.m_hash % 7u ), far ), m_material, m );
                 setF( s, "wheelRoll", 0.0f );
+                // A combine's reel turns.
+                if ( const WorkReel reel = workReel( job.m_line.m_machine ); reel.m_radius > 0.0f && !far )
+                    DrawMesh( reelMesh( job.m_line.m_machine ), m_material,
+                              MatrixMultiply( MatrixMultiply( MatrixRotateX( w.m_driven / reel.m_radius * 1.6f ),
+                                                              MatrixTranslate( reel.m_at.x, reel.m_at.y, reel.m_at.z ) ),
+                                              m ) );
                 const float earth = workEarthFrom( job.m_line.m_machine, job.m_line.m_implement );
                 const float done = std::min( 14.0f, w.m_straight );
                 if ( earth > 0.0f && done > 0.5f )

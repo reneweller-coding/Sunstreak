@@ -101,6 +101,34 @@ void MeshBuilder::triSmooth( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector
     for ( size_t i = 0; i < 3; ++i ) o.set( i, p[i], n[i], k[i], 0.0f, 0.0f, m_shade );
 }
 
+void MeshBuilder::leaves( size_t first )
+{
+    for ( size_t v = first; v < m_uv.size() / 2; ++v ) m_uv[v * 2] = LeafMat, m_uv[v * 2 + 1] = 0.0f;
+}
+
+void MeshBuilder::leavesByColour( bool warm )
+{
+    for ( size_t v = 0; v < m_uv.size() / 2; ++v )
+    {
+        const unsigned char *c = &m_col[v * 4];
+        const bool           keyed = c[1] == 1 && c[0] == c[2] && c[0] > 1;
+        const bool           green = c[1] > c[0] + 8 && c[1] > c[2];
+        const bool           bright = warm && std::max( { c[0], c[1], c[2] } ) > 150;
+        if ( m_uv[v * 2] <= 0.0f && ( keyed || green || bright ) ) m_uv[v * 2] = LeafMat;
+    }
+}
+
+void MeshBuilder::fronded( const float ( &along )[3], const float ( &across )[3] )
+{
+    const size_t n = m_uv.size() / 2;
+    if ( n < 3 ) return;
+    for ( size_t k = 0; k < 3; ++k )
+    {
+        m_uv[( n - 3 + k ) * 2] = -0.08f - 0.37f * std::clamp( along[k], 0.0f, 1.0f );
+        m_uv[( n - 3 + k ) * 2 + 1] = 0.09f * std::clamp( across[k], 0.0f, 1.0f );
+    }
+}
+
 void MeshBuilder::likenTo( const MeshBuilder &near )
 {
     // How high and how wide a mesh is, and the colour of what lies in its crown, by area: keyed leaves by their level.

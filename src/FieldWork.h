@@ -10,6 +10,7 @@
 
 #include "MeshBuilder.h"
 #include "Season.h"
+#include "Tractors.h"
 #include "Where.h"
 
 #include <cstdint>
@@ -28,39 +29,67 @@ constexpr int    FieldWorkMost = 4;        ///< machines in sight at once
 constexpr int    MachineNearBudget = 900;  ///< the most triangles of a machine close by
 constexpr int    MachineFarBudget = 200;   ///< and from afar
 
-/** @brief What works on a field. */
+/** @brief What works on a field: the machines first, then the beasts and the people (from OX_PLOUGH on). */
 enum class MachineE : uint8_t
 {
-    TRACTOR,        ///< a large modern tractor with a cab
-    OLD_TRACTOR,    ///< a small old one without
-    WALKER,         ///< a two-wheel walking tractor
-    COMBINE,        ///< a large combine harvester
-    RICE_COMBINE,   ///< a small one on tracks, for rice
-    GRAPE,          ///< a grape harvester straddling its row
-    COTTON,         ///< a cotton picker
-    CANE,           ///< a cane harvester
-    OX_PLOUGH,      ///< a pair of oxen before a plough
-    BUFFALO,        ///< a water buffalo drawing a harrow through the paddy
-    DONKEY_CART,    ///< a donkey cart
-    PLANTERS,       ///< people planting by hand
-    REAPERS,        ///< people reaping by hand
-    COUNT           ///< the number of them
+    TRACTOR,         ///< a tractor of the place's working kind, or of the form the line names
+    OLD_TRACTOR,     ///< one of the place's old and small ones
+    WALKER,          ///< a two-wheel walking tractor
+    COMBINE,         ///< a large combine harvester
+    RICE_COMBINE,    ///< a small one on tracks, for rice
+    GRAPE,           ///< a grape harvester straddling its row
+    COTTON,          ///< a cotton picker
+    CANE,            ///< a cane harvester
+    STRADDLE,        ///< a vineyard tractor on stilts
+    LAVENDER,        ///< a lavender harvester
+    OLIVE,           ///< a shaker with its upturned umbrella round an olive tree
+    TELEHANDLER,     ///< a loader with a long arm and a bale
+    QUAD,            ///< a quad bike with its dog, the sheep before it
+    RICE_PLANTER,    ///< a small rice planter with its rider
+    THREE_WHEELER,   ///< a farm three-wheeler with its load
+    REEL,            ///< an irrigation reel with its long jet
+    THRESHER,        ///< a standing thresher with its chaff heap
+    DUSTER,          ///< a crop duster low over the field
+    DRONE,           ///< a spray drone over the paddy
+    IRON_BUFFALO,    ///< long steering bars and a flat cart
+    OX_PLOUGH,       ///< a pair of oxen before a plough
+    BUFFALO,         ///< a water buffalo drawing a harrow through the paddy
+    HORSE_PLOUGH,    ///< one horse before a plough
+    HORSE_TEAM,      ///< four horses abreast
+    YAK_PLOUGH,      ///< a pair of yaks
+    MULE,            ///< a mule before a plough
+    CAMEL,           ///< a camel before a plough
+    DONKEY_CART,     ///< a donkey cart
+    HAY_WAGON,       ///< a wooden hay wagon behind a horse
+    CANE_CART,       ///< an ox cart of sugar cane
+    FOOT_PLOUGH,     ///< a row of people with foot ploughs
+    HOEING,          ///< a row of people hoeing
+    PICKERS,         ///< people picking into baskets
+    SCYTHERS,        ///< scythes and a hand rake on a steep meadow
+    PLANTERS,        ///< people planting by hand
+    REAPERS,         ///< people reaping by hand
+    COUNT            ///< the number of them
 };
 
 /** @brief What a tractor draws. */
 enum class ImplementE : uint8_t
 {
-    NONE,      ///< nothing
-    PLOUGH,    ///< a plough, turned earth behind it
-    HARROW,    ///< a harrow, gulls after it
-    DRILL,     ///< a seed drill
-    SPRAYER,   ///< a sprayer with wide booms
-    MOWER,     ///< a mower
-    TEDDER,    ///< a tedder
-    BALER,     ///< a round baler
-    TRAILER,   ///< a trailer
-    LIFTER,    ///< a potato or beet lifter
-    COUNT      ///< the number of them
+    NONE,         ///< nothing
+    PLOUGH,       ///< a plough, turned earth behind it
+    HARROW,       ///< a harrow, gulls after it
+    DRILL,        ///< a seed drill
+    SPRAYER,      ///< a sprayer with wide booms
+    MOWER,        ///< a mower
+    TEDDER,       ///< a tedder
+    BALER,        ///< a round baler
+    TRAILER,      ///< a trailer
+    LIFTER,       ///< a potato or beet lifter
+    STRAW,        ///< a trolley of straw far over its sides
+    CANE_TRAIN,   ///< two trailers of cane
+    TUBS,         ///< grape tubs on a trailer
+    GRAIN,        ///< a grain cart beside the combine
+    BEET,         ///< a trailer of beet
+    COUNT         ///< the number of them
 };
 
 /**
@@ -82,6 +111,7 @@ struct WorkLine
     MachineE                 m_machine = MachineE::TRACTOR;   ///< who does it
     ImplementE               m_implement = ImplementE::NONE;  ///< with what
     int                      m_count = 1;                     ///< how many side by side, staggered
+    int                      m_form = -1;                     ///< a tractor's form the line names (TractorE; -1: the place's)
     std::vector<Color>       m_colours;                       ///< the machines' paints
 };
 
@@ -163,8 +193,53 @@ bool workPose( const WorkArea &area, const WorkLine &line, int which, double tim
  * @param[in]  implement  what it draws (tractors only)
  * @param[in]  paint      its paint
  * @param[in]  far        the light model seen from afar
+ * @param[in]  form       a tractor's form
+ * @param[in]  country    whose people drive and work (nullptr: anybody)
+ * @param[in]  reel       a combine with its reel (false where the reel is drawn turning)
  */
-void buildMachine( MeshBuilder &mb, MachineE machine, ImplementE implement, Color paint, bool far );
+void buildMachine( MeshBuilder &mb, MachineE machine, ImplementE implement, Color paint, bool far,
+                   TractorE form = TractorE::LARGE, const char *country = nullptr, bool reel = true );
+
+/** @brief Where a combine's reel turns. */
+struct WorkReel
+{
+    Vector3 m_at{};            ///< its axle's middle in the machine's frame
+    float   m_radius = 0.0f;   ///< its radius (0: the machine has none)
+    float   m_half = 0.0f;     ///< half its width
+};
+
+/**
+ * @brief A machine's reel.
+ * @param[in] machine  the machine
+ * @return it, or one of radius 0
+ */
+WorkReel workReel( MachineE machine );
+
+/**
+ * @brief A reel round the x axis through the origin.
+ * @param[out] mb      where the triangles go
+ * @param[in]  radius  its radius
+ * @param[in]  half    half its width
+ * @param[in]  far     the light one
+ */
+void buildReel( MeshBuilder &mb, float radius, float half, bool far );
+
+/**
+ * @brief A machine's name as data/fieldwork.txt writes it.
+ * @param[in] machine  the machine
+ * @return the name
+ */
+const char *machineName( MachineE machine );
+
+/**
+ * @brief How high over the ground a machine goes: the duster and the drone fly.
+ * @param[in] machine  the machine
+ * @return metres
+ */
+inline float workLift( MachineE machine )
+{
+    return machine == MachineE::DUSTER ? 6.5f : machine == MachineE::DRONE ? 2.6f : 0.0f;
+}
 
 /**
  * @brief How far behind a machine's middle its work shows (turned earth begins there).
@@ -186,6 +261,8 @@ struct WorkJob
 {
     WorkArea m_area;   ///< where on it
     WorkLine m_line;   ///< what (a copy: the table may be read again)
+    TractorE    m_form = TractorE::LARGE;   ///< a tractor's form
+    const char *m_country = nullptr;        ///< whose people
 };
 
 /** @brief The work on the fields round the car. */

@@ -7,6 +7,7 @@
 #pragma once
 
 #include "Biome.h"
+#include "Flora.h"
 #include "MeshBuilder.h"
 #include "Streetscape.h"
 
@@ -36,5 +37,36 @@ MeshBuilder roundStreetTree( TreeE species, int variant );
  * @return false for props that have no round model (the mesh stays empty)
  */
 bool roundTree( PropKindE kind, int variant, MeshBuilder &m );
+
+/** @brief The three copies of a species (data/flora.txt): close by, further out, from afar. */
+enum class FloraLodE : uint8_t
+{
+    NEAR,   ///< within RoundReach, at most StreetTreeBudget triangles
+    MID,    ///< up to the far models, at most FloraMidBudget
+    FAR     ///< from afar, at most FloraFarBudget
+};
+
+constexpr size_t FloraMidBudget = 120;   ///< most triangles of a species further from the road
+constexpr size_t FloraFarBudget = 60;    ///< and seen from afar
+constexpr int    FloraVariants = 2;      ///< shapes of every species
+
+/**
+ * @brief The mesh of a species, standing on the origin; leaves in key colour A, flowers and fruit in key colour B. All
+ *        are built at the first call.
+ * @param[in] species  its number (floraSpecies())
+ * @param[in] variant  taken modulo FloraVariants
+ * @param[in] lod      which copy
+ * @return the mesh
+ */
+const MeshBuilder &floraMesh( int species, int variant, FloraLodE lod );
+
+/**
+ * @brief The same species with its leaves fallen (an evergreen: as floraMesh()).
+ * @param[in] species  its number (floraSpecies())
+ * @param[in] variant  taken modulo FloraVariants
+ * @param[in] lod      which copy
+ * @return the mesh
+ */
+const MeshBuilder &floraBare( int species, int variant, FloraLodE lod );
 
 }   // namespace sunstreak

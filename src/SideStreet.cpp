@@ -503,10 +503,13 @@ private:
             const int      variant = static_cast<int>( ( h >> 20 ) % 3 );
             const MeshBuilder &full = palm ? m_models.prop( PropKindE::PALM, h >> 40 ) : streetTree( species, variant, false );
             const MeshBuilder &light = palm ? m_models.propFar( PropKindE::PALM, h >> 40 ) : streetTree( species, variant, true );
-            const Color  keys[3] = { { 92, 128, 62, 255 }, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
+            Color      keys[3] = { { 92, 128, 62, 255 }, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
+            SeasonLook look = m_site.m_season;
+            if ( palm )
+                look.m_autumn = look.m_bare = look.m_spring = 0.0f;
+            else
+                keys[0] = streetLeaf( species, look, h >> 16, m_site.m_month, *m_site.m_rule );
             const Color *paint = palm ? m_models.keys( PropKindE::PALM ) : keys;
-            SeasonLook   look = m_site.m_season;
-            if ( palm ) look.m_autumn = look.m_bare = look.m_spring = 0.0f;
             if ( full.triangleCount() > nearFree() ) return;
             m_out.m_near.append( full, foot, yaw, 0.85f, 1.0f, paint, &look );
             if ( light.triangleCount() <= farFree() ) m_out.m_far.append( light, foot, yaw, 0.85f, 1.0f, paint, &look );

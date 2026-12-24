@@ -248,12 +248,19 @@ private:
 
     /**
      * @brief A machine of the fields, made when first drawn.
-     * @param[in] line   the work (its machine and implement)
+     * @param[in] job    the work (its machine, implement, form and country)
      * @param[in] paint  which of its colours
      * @param[in] far    the light model
      * @return the mesh
      */
-    const Mesh &machineMesh( const WorkLine &line, int paint, bool far );
+    const Mesh &machineMesh( const WorkJob &job, int paint, bool far );
+
+    /**
+     * @brief A machine's turning reel.
+     * @param[in] machine  whose
+     * @return the mesh
+     */
+    const Mesh &reelMesh( MachineE machine );
 
     /**
      * @brief The turned earth behind a plough, or a gull that follows it.
@@ -318,6 +325,7 @@ private:
     void drawMany( const Mesh &mesh, const std::vector<Matrix> &transforms );
 
     Program  m_world;                 ///< lit world
+    Program m_ground;   ///< the world's shader without the leaves' cut-outs, for road and land
     Program  m_sky;                   ///< sky
     Program  m_particle;              ///< sprites
     Program  m_bright;                ///< bloom bright pass
@@ -344,6 +352,7 @@ private:
     std::unordered_map<uint64_t, Mesh> m_keyedParts;   ///< moving parts painted with a prop's key colours, made as drawn
     float    m_windTime = 0.0f;       ///< seconds of wind: runs faster in a storm (what the wind drives turns by it)
     Material m_material{};            ///< carries the world shader
+    Material m_groundMaterial{};   ///< m_material with the ground's shader
     int      m_instanceAttrib = -1;   ///< the world shader's instanceTransform attribute
     Material m_depthMaterial{};       ///< carries the depth shader
 

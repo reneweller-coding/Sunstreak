@@ -771,132 +771,6 @@ void bicycle( MeshBuilder &mb, Color c, CarDetailE d )
 
 }   // namespace
 
-void buildWheelDisc( MeshBuilder &mb, Vector3 at, float r, float width, Color rim, bool far )
-{
-    // The tyre's colour is what MeshBuilder::tagWheels() knows a wheel by.
-    const Color tyre{ 20, 20, 22, 255 };
-    const float h = width * 0.5f;
-    mb.tube( Vector3{ at.x - h, at.y, at.z }, Vector3{ at.x + h, at.y, at.z }, r, far ? 5 : 9, tyre, {}, true );
-    if ( far ) return;
-    const float out = at.x < 0.0f ? -h - 0.015f : h + 0.015f;
-    mb.tube( Vector3{ at.x, at.y, at.z }, Vector3{ at.x + out, at.y, at.z }, r * 0.52f, 6, rim, {}, true );
-}
-
-namespace
-{
-
-/**
- * @brief Somebody at the wheel: a figure sitting with its hands forward.
- * @param[in,out] mb    where the triangles go
- * @param[in]     at    the ground under the seat
- * @param[in]     seat  the seat's height above it
- * @param[in]     key   what tells them from the next
- */
-void driver( MeshBuilder &mb, Vector3 at, float seat, uint64_t key )
-{
-    PersonSpec who;
-    who.m_key = key;
-    who.m_act = ActE::SIT;
-    who.m_pos = at;
-    who.m_seat = seat;
-    who.m_top = TopE::SHIRT;
-    who.m_head = HeadE::CAP;
-    buildPerson( mb, who, FigureDetailE::FAR );
-}
-
-}   // namespace
-
-void buildTractor( MeshBuilder &mb, TractorE form, Color body, CarDetailE d, bool manned, uint64_t key )
-{
-    const bool  far = d == CarDetailE::FAR;
-    const Color yellow = rgb( 226, 190, 56 ), steel = rgb( 60, 62, 66 );
-    if ( form == TractorE::WALKING )
-    {
-        // A two-wheel walking tractor: the engine in front of its axle, two long handles back to the walker.
-        for ( float side : { -1.0f, 1.0f } )
-            buildWheelDisc( mb, Vector3{ side * 0.34f, 0.34f, 0.2f }, 0.34f, 0.14f, yellow, far );
-        mb.box( Vector3{ 0.0f, 0.55f, 0.62f }, Vector3{ 0.19f, 0.17f, 0.3f }, body, Paint );
-        mb.box( Vector3{ 0.0f, 0.4f, 0.2f }, Vector3{ 0.24f, 0.08f, 0.1f }, steel );
-        for ( float side : { -1.0f, 1.0f } )
-            mb.tube( Vector3{ side * 0.1f, 0.55f, 0.15f }, Vector3{ side * 0.28f, 1.0f, -0.9f }, 0.025f, 4, steel );
-        if ( !far ) mb.tube( Vector3{ 0.1f, 0.72f, 0.6f }, Vector3{ 0.1f, 1.0f, 0.6f }, 0.03f, 5, steel );
-        if ( manned )
-        {
-            PersonSpec who;
-            who.m_key = key;
-            who.m_act = ActE::PUSH;
-            who.m_pos = Vector3{ 0.0f, 0.0f, -1.25f };
-            who.m_head = HeadE::STRAW;
-            buildPerson( mb, who, FigureDetailE::FAR );
-        }
-        return;
-    }
-    const bool small = form == TractorE::SMALL;
-    const float rear = small ? 0.62f : 0.86f, front = small ? 0.36f : 0.52f, track = small ? 0.68f : 0.87f;
-    const float zr = -0.75f, zf = small ? 1.15f : 1.4f;
-    for ( float side : { -1.0f, 1.0f } )
-    {
-        buildWheelDisc( mb, Vector3{ side * track, rear, zr }, rear, small ? 0.3f : 0.48f, yellow, far );
-        buildWheelDisc( mb, Vector3{ side * ( track - 0.1f ), front, zf }, front, small ? 0.18f : 0.32f, yellow, far );
-    }
-    // The bonnet, rounded towards the nose, on a dark chassis.
-    const float low = small ? 0.62f : 0.82f, top = small ? 1.2f : 1.6f, wide = small ? 0.26f : 0.4f;
-    block( mb, d, Vector3{ 0.0f, ( low + top ) * 0.5f, ( zf + 0.3f ) * 0.5f },
-           Vector3{ wide, ( top - low ) * 0.5f, ( zf - 0.3f ) * 0.5f + 0.2f }, small ? 0.1f : 0.16f, body, Paint );
-    mb.box( Vector3{ 0.0f, low - 0.1f, ( zf + zr ) * 0.5f }, Vector3{ 0.2f, 0.14f, ( zf - zr ) * 0.5f }, steel );
-    mb.tube( Vector3{ wide * 0.7f, top, zf - 0.25f }, Vector3{ wide * 0.7f, top + ( small ? 0.55f : 1.1f ), zf - 0.25f },
-             0.05f, far ? 3 : 6, steel );
-    // The mudguards over the rear wheels.
-    for ( float side : { -1.0f, 1.0f } )
-        mb.box( Vector3{ side * ( track - 0.06f ), rear * 2.0f + 0.06f, zr }, Vector3{ small ? 0.17f : 0.26f, 0.04f, rear * 0.72f },
-                body, Paint );
-    if ( small )
-    {
-        // An open seat, a steering wheel on its column.
-        mb.box( Vector3{ 0.0f, 0.98f, zr - 0.05f }, Vector3{ 0.2f, 0.04f, 0.18f }, steel );
-        mb.box( Vector3{ 0.0f, 1.18f, zr - 0.24f }, Vector3{ 0.2f, 0.2f, 0.03f }, steel );
-        mb.tube( Vector3{ 0.0f, 1.15f, 0.3f }, Vector3{ 0.0f, 1.5f, -0.2f }, 0.025f, 4, steel );
-        if ( !far ) mb.tube( Vector3{ -0.18f, 1.5f, -0.2f }, Vector3{ 0.18f, 1.5f, -0.2f }, 0.025f, 4, steel );
-    }
-    else
-    {
-        // A cab open to see in: its lower walls, four slim posts and the roof.
-        block( mb, d, Vector3{ 0.0f, 1.32f, -0.55f }, Vector3{ 0.62f, 0.24f, 0.72f }, 0.08f, body, Paint );
-        for ( float side : { -1.0f, 1.0f } )
-            for ( float z : { -1.22f, 0.12f } )
-                mb.tube( Vector3{ side * 0.58f, 1.55f, z }, Vector3{ side * 0.56f, 2.75f, z * 0.94f }, 0.035f,
-                         far ? 3 : 4, steel );
-        block( mb, d, Vector3{ 0.0f, 2.84f, -0.55f }, Vector3{ 0.72f, 0.09f, 0.82f }, 0.08f, body, Paint );
-        if ( !far ) mb.box( Vector3{ 0.0f, 2.96f, -0.5f }, Vector3{ 0.08f, 0.05f, 0.08f }, rgb( 244, 150, 30 ), Mat{ 0.5f, 0.4f } );
-    }
-    if ( manned ) driver( mb, Vector3{ 0.0f, small ? 0.55f : 1.0f, zr + 0.05f }, small ? 0.47f : 0.55f, key );
-    if ( far ) return;
-    for ( float side : { -1.0f, 1.0f } )
-    {
-        mb.box( Vector3{ side * wide * 0.6f, top - 0.2f, zf + 0.235f }, Vector3{ 0.08f, 0.06f, 0.012f }, HeadCol, Mat{ 0.7f, 0.3f } );
-        mb.box( Vector3{ side * track, rear * 2.0f + 0.02f, zr - rear * 0.72f - 0.03f }, Vector3{ 0.09f, 0.06f, 0.012f }, TailCol,
-                Mat{ 0.5f, 0.3f } );
-    }
-}
-
-void buildTrailer( MeshBuilder &mb, float z, Color body, Color load, float heap, CarDetailE d )
-{
-    const bool  far = d == CarDetailE::FAR;
-    const Color steel = rgb( 60, 62, 66 );
-    mb.tube( Vector3{ 0.0f, 0.62f, z }, Vector3{ 0.0f, 0.75f, z - 0.8f }, 0.05f, far ? 3 : 4, steel );
-    const float mid = z - 2.3f;
-    mb.box( Vector3{ 0.0f, 0.85f, mid }, Vector3{ 0.95f, 0.07f, 1.55f }, steel );
-    for ( float side : { -1.0f, 1.0f } )
-    {
-        mb.box( Vector3{ side * 0.99f, 1.25f, mid }, Vector3{ 0.05f, 0.36f, 1.55f }, body, Paint );
-        mb.box( Vector3{ 0.0f, 1.25f, mid + side * 1.53f }, Vector3{ 0.95f, 0.36f, 0.05f }, body, Paint );
-        buildWheelDisc( mb, Vector3{ side * 0.88f, 0.45f, mid - 0.3f }, 0.45f, 0.26f, rgb( 120, 122, 126 ), far );
-    }
-    if ( load.a && heap > 0.0f )
-        mb.taperedBox( Vector3{ 0.0f, 1.55f, mid }, Vector2{ 0.92f, 1.48f }, Vector3{ 0.0f, 1.55f + heap, mid },
-                       Vector2{ 0.45f, 0.9f }, load );
-}
-
 bool buildRoadsideModel( MeshBuilder &mb, const std::string &kind, Color a, Color b, CarDetailE d )
 {
     const CarDetailE cd = d;
@@ -1338,41 +1212,38 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
                 buildCar( mb, box, c, d );
             },
             4.6f, 1.62f, bit( FleetE::EASTERN ), 0, 0.85f, false );
-    for ( int v = 0; v < 2; ++v )
+    // The tractors: one for every form and paint of data/machines.txt, so that the one on the road is the one the fields
+    // round it would have (Tractors.h, tractorFor()); and each with a loaded trailer for harvest time.
+    for ( const TractorPick &t : everyTractor() )
+    {
+        if ( t.m_form == TractorE::CRAWLER ) continue;   // tracks stay off the road
+        const bool  walking = t.m_form == TractorE::WALKING, big = t.m_form == TractorE::PRAIRIE;
+        const float length = walking ? 5.0f : big ? 5.8f : 3.7f, width = walking ? 2.0f : big ? 2.9f : 2.3f;
         add(
             "tractor",
-            [v]( MeshBuilder &mb, CarDetailE d )
-            { buildTractor( mb, TractorE::LARGE, v ? rgb( 186, 44, 36 ) : rgb( 52, 122, 58 ), d, true, 11u + v ); },
-            3.7f, 2.3f, bit( FleetE::EUROPE ) | bit( FleetE::EASTERN ) | bit( FleetE::BRITISH ) | bit( FleetE::NORTH_AMERICA ),
-            2, 0.38f, false );
-    for ( int v = 0; v < 2; ++v )
-        add(
-            "old tractor",
-            [v]( MeshBuilder &mb, CarDetailE d )
-            { buildTractor( mb, TractorE::SMALL, v ? rgb( 58, 104, 150 ) : rgb( 180, 70, 44 ), d, true, 21u + v ); },
-            3.0f, 1.7f, bit( FleetE::EASTERN ) | bit( FleetE::SOUTH_ASIA ) | bit( FleetE::LATIN ) | bit( FleetE::AFRICA ), 2,
-            0.34f, false );
-    add(
-        "walking tractor",
-        []( MeshBuilder &mb, CarDetailE d )
-        {
-            buildTractor( mb, TractorE::WALKING, rgb( 176, 52, 40 ), d, true, 31u );
-            buildTrailer( mb, -1.5f, rgb( 70, 110, 90 ), rgb( 198, 170, 92 ), 0.35f, d );
-        },
-        5.0f, 2.0f, bit( FleetE::SOUTHEAST_ASIA ) | bit( FleetE::SOUTH_ASIA ), 2, 0.2f, false );
-    for ( int v = 0; v < 2; ++v )
+            [t, walking]( MeshBuilder &mb, CarDetailE d )
+            {
+                buildTractor( mb, t.m_form, t.m_paint, d, true, 11u + static_cast<uint64_t>( t.m_form ) );
+                if ( walking ) buildTrailer( mb, -1.5f, rgb( 70, 110, 90 ), rgb( 198, 170, 92 ), 0.35f, d );
+            },
+            length, width, 0u, 2, walking ? 0.2f : 0.36f, false );
+        out.back().m_tractor = static_cast<int8_t>( t.m_form );
+        out.back().m_paint = t.m_paint;
+        if ( walking ) continue;
         add(
             "harvest tractor",
-            [v]( MeshBuilder &mb, CarDetailE d )
+            [t]( MeshBuilder &mb, CarDetailE d )
             {
                 // Built about the middle of the pair.
                 MeshBuilder pair;
-                buildTractor( pair, TractorE::LARGE, v ? rgb( 52, 122, 58 ) : rgb( 186, 44, 36 ), d, true, 41u + v );
-                buildTrailer( pair, -1.3f, rgb( 90, 94, 100 ), v ? rgb( 204, 168, 80 ) : rgb( 150, 110, 70 ), 0.6f, d );
+                buildTractor( pair, t.m_form, t.m_paint, d, true, 41u );
+                buildTrailer( pair, tractorHitch( t.m_form ) + 0.2f, rgb( 90, 94, 100 ), rgb( 204, 168, 80 ), 0.6f, d );
                 mb.append( pair, Vector3{ 0.0f, 0.0f, 1.8f }, 0.0f, 1.0f );
             },
-            7.6f, 2.3f, bit( FleetE::EUROPE ) | bit( FleetE::EASTERN ) | bit( FleetE::BRITISH ) | bit( FleetE::NORTH_AMERICA ),
-            2, 0.32f, false );
+            length + 3.9f, width, 0u, 2, 0.32f, false );
+        out.back().m_tractor = static_cast<int8_t>( t.m_form );
+        out.back().m_paint = t.m_paint;
+    }
     for ( int v = 0; v < 2; ++v )
         add(
             "camper van",

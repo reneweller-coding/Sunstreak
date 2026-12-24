@@ -43,6 +43,8 @@ enum class PlantShapeE : uint8_t
     PAD,        ///< water lily: flat pads, a flower
     LOTUS,      ///< big round pads and a tall pink flower
     UMBEL,      ///< papyrus: tall stems with a fan of thin rays on top
+    PLUME,      ///< a tuft with tall feathery heads (pampas grass)
+    PADS,       ///< round flat pads (prickly pear)
     COUNT       ///< the number of shapes
 };
 
