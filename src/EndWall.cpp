@@ -942,21 +942,37 @@ void ivy( Painter &p, float u0, float u1, float top )
     const Color reds[3] = { { 168, 52, 34, 255 }, { 196, 96, 36, 255 }, { 132, 34, 36, 255 } };
     const float turned = std::min( 1.0f, p.m_site.m_autumn * 1.3f );
     const float w = u1 - u0;
-    const int   stems = 4;
     float       highest = 0.0f;
-    for ( int stem = 0; stem < stems; ++stem )
+    // A thick foot and three shoots that wander upwards; leaves as ragged clumps that overlap, thinning out.
+    constexpr int Clumps = 50, Shoots = 3;
+    float         shoot[Shoots], lean[Shoots], reach[Shoots];
+    for ( int i = 0; i < Shoots; ++i )
     {
-        float u = u0 + w * ( static_cast<float>( stem ) + 0.2f + 0.6f * p.m_dice.unit() ) / static_cast<float>( stems );
-        const float reach = top * ( 0.45f + 0.55f * p.m_dice.unit() );
-        for ( float v = 0.5f; v < reach; v += 0.85f )
+        shoot[i] = u0 + w * ( static_cast<float>( i ) + 0.2f + 0.6f * p.m_dice.unit() ) / static_cast<float>( Shoots );
+        lean[i] = ( p.m_dice.unit() - 0.5f ) * w * 0.3f;
+        reach[i] = top * ( 0.45f + 0.55f * p.m_dice.unit() );
+    }
+    for ( int n = 0; n < Clumps; ++n )
+    {
+        const int   i = n % Shoots;
+        const float t = std::pow( p.m_dice.unit(), 1.35f );   // most of them low down
+        const float v = 0.35f + t * reach[i];
+        const float spread = 0.35f + 1.5f * ( 1.0f - t ) * ( 1.0f - t );
+        const float size = ( 0.8f - 0.42f * t ) * ( 0.75f + 0.5f * p.m_dice.unit() );
+        const float u = std::clamp( shoot[i] + lean[i] * t + ( p.m_dice.unit() - 0.5f ) * 2.0f * spread, u0,
+                                    u1 );
+        const size_t which = p.m_dice.next() % 3;
+        Vector2      corner[6];
+        for ( int k = 0; k < 6; ++k )
         {
-            const float size = 0.95f * ( 1.0f - 0.55f * v / reach ) * ( 0.8f + 0.4f * p.m_dice.unit() );
-            u = std::clamp( u + ( p.m_dice.unit() - 0.5f ) * 0.9f, u0 + size, u1 - size );
-            const size_t which = p.m_dice.next() % 3;
-            if ( !p.free( u - size, u + size, v - 0.5f, v + 0.6f, false ) ) continue;
-            p.disc( u, v, size, 0.62f, 6, static_cast<int>( which ), lerpColor( greens[which], reds[which], turned ) );
-            highest = std::max( highest, v );
+            const float a = static_cast<float>( k ) * PI / 3.0f + static_cast<float>( n );
+            const float r = size * ( 0.6f + 0.6f * p.m_dice.unit() );
+            corner[k] = Vector2{ std::clamp( u + std::cos( a ) * r, u0, u1 ), std::max( 0.0f, v + std::sin( a ) * r ) };
         }
+        if ( !p.free( std::max( u0, u - size * 1.2f ), std::min( u1, u + size * 1.2f ), std::max( 0.0f, v - size * 1.2f ), v + size * 1.2f, false ) ) continue;
+        const Color leaf = lerpColor( greens[which], reds[which], turned );
+        for ( int k = 1; k < 5; ++k ) p.tri( corner[0], corner[k], corner[k + 1], static_cast<int>( which ), leaf );
+        highest = std::max( highest, v );
     }
     if ( highest <= 0.0f ) return;
     const Color body = lerpColor( greens[0], reds[0], turned );
