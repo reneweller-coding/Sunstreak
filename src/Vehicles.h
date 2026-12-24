@@ -18,6 +18,8 @@
 namespace sunstreak
 {
 
+struct Look;
+
 /** @brief One vehicle a region drives. */
 struct VehicleSpec
 {
@@ -86,6 +88,30 @@ ScooterRider scooterRider( int which );
  * @param[in]  rider   0..2 who rides it, below 0 nobody
  */
 void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider = -1 );
+
+constexpr float SeatLean = 10.0f * DEG2RAD;   ///< how far a scooter's rider leans forward
+
+/**
+ * @brief Seats a point of a standing figure (People.cpp) on a two-wheeler.
+ * @param[in] p     the point
+ * @param[in] limb  the limb it belongs to (-1: the trunk and head)
+ * @param[in] lean  how far the rider leans forward (radians)
+ * @return where it goes
+ */
+Vector3 astride( Vector3 p, int limb, float lean = SeatLean );
+
+/**
+ * @brief A rider on a two-wheeler's seat, with a helmet if one is said.
+ * @param[in,out] mb      where the triangles go
+ * @param[in]     look    who
+ * @param[in]     helmet  the helmet's colour (alpha 0: bare)
+ * @param[in]     shift   from the rider's seat (a passenger's sits behind)
+ * @param[in]     lean    how far they lean forward (radians)
+ * @param[in]     spread  how far the legs go apart (1: together on a footboard)
+ * @param[in]     detail  how finely
+ */
+void seatRider( MeshBuilder &mb, const Look &look, Color helmet, Vector3 shift, float lean, float spread,
+                CarDetailE detail );
 
 /** @brief What a two-wheeler carries on its rack. */
 enum class LoadE

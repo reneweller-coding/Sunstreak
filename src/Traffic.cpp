@@ -9,6 +9,7 @@
 #include "Drives.h"
 #include "Everyday.h"
 #include "Local.h"
+#include "Riders.h"
 
 #include <algorithm>
 
@@ -91,7 +92,8 @@ bool strappedOn( const DataShape *shape )
  */
 float twoWheelerMass( const VehicleModel &vm, const DataShape *shape )
 {
-    const float machine = hasLine( shape, "bicycle " )     ? 110.0f
+    const float machine = vm.m_ridden                      ? vm.m_mass   // an everyday one knows its own
+                          : hasLine( shape, "bicycle " )   ? 110.0f
                           : hasLine( shape, "motorbike " ) ? ( vm.m_group ? 320.0f : 220.0f )
                                                            : ScooterMass;
     return machine + ( vm.m_pillion ? 70.0f : 0.0f ) + ( vm.m_load ? 25.0f : 0.0f );
@@ -339,7 +341,7 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     };
     const DataShape *shape = shapeOf( models, c.m_model );
     Rider            r;
-    r.m_look = rider();
+    r.m_look = vm.m_ridden ? vm.m_rides[0] : rider();   // an everyday rider comes off as they sat on it
     if ( vm.m_shirt.a )
     {
         // The shirt they rode in.
@@ -368,7 +370,7 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     if ( vm.m_pillion )
     {   // The one behind comes off too, a little behind and to the other side.
         Rider second = r;
-        second.m_look = rider();
+        second.m_look = vm.m_ridden ? vm.m_rides[1] : rider();
         if ( vm.m_shirt2.a ) second.m_look.m_topColor = vm.m_shirt2;
         if ( shape ) dressAsRidden( *shape, 1, second.m_look );
         second.m_helmeted = vm.m_helmet2.a != 0;
@@ -710,6 +712,19 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
             const VehicleModel     &vm = models.m_traffic[static_cast<size_t>( m )];
             if ( vm.m_length > 0.0f && vm.m_twoWheeler == ( kind == 0 ) ) own.push_back( m );
         }
+    const EverydayMix *here = kind == 0 && place.m_country
+                                  ? everydayMix( everydayData(), place.m_country,
+                                                 countryInfo( place.m_country ).m_fleet )
+                                  : nullptr;
+    if ( here && here->m_two > 0.0f )
+    {
+        Rng rng( static_cast<uint64_t>( player.m_s ) );
+        for ( int v = 0; v < 3; ++v )
+        {
+            const int m = models.rideModel( pickTwo( *here, rng ), countryInfo( place.m_country ).m_fleet, v + 1 );
+            if ( m >= 0 ) own.push_back( m );
+        }
+    }
     if ( kind >= 5 && !own.empty() )
     {
         // The lightest of them, or the heaviest.
@@ -1040,14 +1055,35 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
     }
     // Everyday cars and lorries, and now and then what the region drives: tuk-tuks, yellow cabs, road trains.
-    auto vehicle = [&]( Rng &rng, bool city, int &swarm ) -> int
+    // The everyday two-wheelers (data/traffic.txt, "two"): one of the place's kinds, its riders its people.
+    const EverydayMix *here = spawnPlace.m_country
+                                  ? everydayMix( everydayData(), spawnPlace.m_country, spawnLand.m_fleet )
+                                  : nullptr;
+    auto twoWheeler = [&]( Rng &rng ) -> int
     {
-        std::vector<int> cars, trucks, local, scooters, tractors;
+        const TwoE kind = pickTwo( *here, rng );
+        return models.rideModel( kind, spawnLand.m_fleet, rng.rangeInt( 0, RideVariants - 1 ) );
+    };
+    auto vehicle = [&]( Rng &rng, bool city, int &swarm, bool flocks ) -> int
+    {
+        if ( here )
+        {
+            const int riders = twoSpawn( *here, drivePlace( spawnPlace, spawnId, city ).m_town, m_wintry,
+                                         flocks && ( styles & StyleScooters ), rng );
+            const int two = riders ? twoWheeler( rng ) : -1;
+            if ( two >= 0 )
+            {
+                swarm = riders > 1 ? riders : 0;
+                return two;
+            }
+        }
+        std::vector<int> cars, trucks, local, tractors;
         int              roadTrain = -1;
         for ( size_t i = 0; i < models.m_traffic.size(); ++i )
         {
             const VehicleModel &vm = models.m_traffic[i];
-            if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday ) continue;
+            if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday || vm.m_ridden )
+                continue;
             if ( vm.m_fleets != 0 && vm.m_pace < 0.5f && !vm.m_truck && vm.m_where != 1 )
                 tractors.push_back( static_cast<int>( i ) );
             if ( vm.m_fleets == 0 )
@@ -1056,7 +1092,6 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                       ( vm.m_where == 0 || ( vm.m_where == 1 ) == city ) )
             {
                 local.push_back( static_cast<int>( i ) );
-                if ( vm.m_width < 1.0f ) scooters.push_back( static_cast<int>( i ) );
                 if ( vm.m_truck &&
                      ( roadTrain < 0 || vm.m_length > models.m_traffic[static_cast<size_t>( roadTrain )].m_length ) )
                     roadTrain = static_cast<int>( i );
@@ -1080,16 +1115,11 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             const int own = models.m_everydayModel[static_cast<size_t>( body )][static_cast<size_t>( paint )];
             if ( own >= 0 ) model = own;
         }
-        // The country's way of driving: tractors on its country roads, road trains in the outback, swarms of scooters.
+        // The country's way of driving: tractors on its country roads, road trains in the outback.
         if ( ( styles & StyleTractors ) && !city && !tractors.empty() && rng.chance( 0.12f ) ) model = pick( tractors );
         if ( ( styles & StyleRoadTrains ) && !city && roadTrain >= 0 && rng.chance( 0.2f ) ) model = roadTrain;
-        if ( ( styles & StyleScooters ) && !scooters.empty() && rng.chance( 0.3f ) )
-        {
-            model = pick( scooters );
-            swarm = rng.rangeInt( 3, 7 );
-        }
-        // The vehicles the country is known for (the data shapes that drive) take their share; a swarm stays.
-        if ( swarm == 0 && spawnPlace.m_country && !models.m_signatureModel.empty() )
+        // The vehicles the country is known for (the data shapes that drive) take their share.
+        if ( spawnPlace.m_country && !models.m_signatureModel.empty() )
         {
             const int own = signaturePick( models, drivePlace( spawnPlace, spawnId, city ), rng, m_ownOnly );
             if ( own >= 0 ) model = own;
@@ -1121,7 +1151,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         c.m_x = laneCenter( lane, seg.m_lanes, seg.m_halfWidth );
         c.m_plate = static_cast<uint8_t>( roadCustoms( spawnPlace.m_country ).m_plate );
         int swarm = 0;
-        c.m_model = vehicle( m_rng, seg.m_lanes >= 3, swarm );
+        c.m_model = vehicle( m_rng, seg.m_lanes >= 3, swarm, true );
         const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
         c.m_length = vm.m_length;
         c.m_width = vm.m_width;
@@ -1150,6 +1180,15 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 b.m_cruise = c.m_cruise * m_rng.range( 0.96f, 1.04f );
                 b.m_speed = b.m_cruise;
                 b.m_weave = m_rng.range( 0.0f, Tau );
+                // A swarm of everyday riders is no row of twins: each their own machine.
+                const int other = k > 0 && vm.m_ridden && here ? twoWheeler( m_rng ) : -1;
+                if ( other >= 0 )
+                {
+                    const VehicleModel &om = models.m_traffic[static_cast<size_t>( other )];
+                    b.m_model = other;
+                    b.m_length = om.m_length;
+                    b.m_width = om.m_width;
+                }
             }
             m_cars.push_back( b );
         }
@@ -1183,7 +1222,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     TrafficCar c;
                     int        swarm = 0;
                     c.m_oncoming = true;
-                    c.m_model = vehicle( m_rngOncoming, seg.m_lanes >= 3, swarm );
+                    c.m_model = vehicle( m_rngOncoming, seg.m_lanes >= 3, swarm, false );
                     const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
                     c.m_s = s;
                     s += static_cast<double>( vm.m_length + m_rngOncoming.range( 12.0f, 30.0f ) );

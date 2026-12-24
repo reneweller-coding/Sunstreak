@@ -11,7 +11,9 @@
 
 #include "Local.h"
 #include "Biome.h"
+#include "Everyday.h"
 #include "MeshBuilder.h"
+#include "People.h"
 
 #include <raylib.h>
 
@@ -201,6 +203,8 @@ struct VehicleModel
     bool      m_twoWheeler = false;   ///< a scooter with its rider, who come apart in a crash
     bool      m_signature = false;    ///< a data shape that drives: spawned by its "drives" share only
     bool      m_everyday = false;     ///< a region's everyday car: spawned by data/traffic.txt's mix only
+    bool      m_ridden = false;       ///< an everyday two-wheeler: spawned by the mix's "two" only
+    Look      m_rides[2];             ///< who sits on it (the second a passenger), for when they come off
     Mesh      m_bare{};               ///< a two-wheeler without its rider
     Mesh      m_bareFar{};   ///< the same from afar
     Vector3   m_tailLamp{};   ///< a two-wheeler's one tail and brake lamp
@@ -294,6 +298,7 @@ struct LateMeshes
 {
     std::vector<DrivenShape> m_driven;     ///< every mesh of the shapes that drive
     std::vector<MeshBuilder> m_everyday;   ///< per BodyE its near and far template, in the key colours
+    std::vector<MeshBuilder> m_rides;      ///< the everyday two-wheelers: near, far, and both without riders
 };
 
 /** @brief All models: the cars, the traffic, the props and landmarks, the signs, built once on the CPU. */
@@ -316,12 +321,27 @@ public:
      */
     void finishSignature( bool wait );
 
+    /**
+     * @brief The model of an everyday two-wheeler.
+     * @param[in] kind     the machine
+     * @param[in] fleet    whose people ride it
+     * @param[in] variant  which of them (any number)
+     * @return its index in m_traffic, -1 while none is built or none of the kind rides there
+     */
+    int rideModel( TwoE kind, FleetE fleet, int variant ) const;
+
 private:
     /**
      * @brief Paints and uploads everyday cars from the templates.
      * @param[in] most  how many at most (the menu's frames take a few each)
      */
     void paintEveryday( size_t most );
+
+    /**
+     * @brief Uploads everyday two-wheelers from their triangles.
+     * @param[in] most  how many at most
+     */
+    void uploadRides( size_t most );
 
 public:
 
@@ -482,6 +502,10 @@ public:
     std::future<LateMeshes>   m_signatureWork;       ///< what is built off the main thread after the start
     std::vector<MeshBuilder>  m_templates;           ///< the everyday bodies (near, far), until every paint is uploaded
     size_t                    m_painted = 0;         ///< how many everyday paints are uploaded
+    std::vector<std::vector<int>> m_rideModel;       ///< per TwoE and fleet: the everyday two-wheelers' models
+    std::vector<MeshBuilder>      m_rideMeshes;      ///< their triangles until uploaded, four a model
+    size_t                        m_rideFirst = 0;   ///< the first of them in m_traffic
+    size_t                        m_rideDone = 0;    ///< how many are uploaded
     bool                                  m_signatureWanted = false;   ///< they are still to be started
     size_t                    m_creatureFirst = 0;   ///< the first creature in m_traffic (they come last)
     std::vector<int>

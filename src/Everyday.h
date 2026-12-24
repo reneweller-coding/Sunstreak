@@ -11,6 +11,7 @@
 
 #include <raylib.h>
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -40,6 +41,18 @@ enum class BodyE
     COUNT        ///< number of bodies
 };
 
+/** @brief The kinds of everyday two-wheelers (data/traffic.txt). */
+enum class TwoE : uint8_t
+{
+    SCOOTER,    ///< a step-through scooter
+    MOTO,       ///< a small upright motorcycle
+    TOURER,     ///< a bigger touring or sports motorcycle
+    ELECTRIC,   ///< an electric scooter without exhaust
+    COUNT       ///< number of kinds
+};
+
+constexpr float TwoMostData = 45.0f;   ///< the greatest per cent a line of data/traffic.txt may say
+
 /** @brief A paint of the traffic: the body and the roof (the same where it is one colour). */
 struct EverydayPaint
 {
@@ -55,6 +68,8 @@ struct EverydayMix
     std::vector<std::pair<int, float>>  m_paints;       ///< paint (everydayPaints()) and its weight
     float                               m_trucks = 14.0f;   ///< per cent of lorries
     float                               m_local = 38.0f;    ///< per cent of the fleet's own models (Traffic.cpp)
+    float                               m_two = 0.0f;       ///< per cent of the vehicles that are everyday two-wheelers
+    std::array<float, static_cast<size_t>( TwoE::COUNT )> m_kinds{};   ///< a weight per TwoE
 };
 
 /** @brief The whole of data/traffic.txt. */

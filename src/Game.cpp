@@ -2298,6 +2298,12 @@ void Game::step( float h, const CarInput &in )
     m_traffic.m_slideGrip = m_lastEnv.m_snow > 0.3f                                  ? 0.5f
                             : m_lastEnv.m_rain > 0.4f || m_car.m_weatherGrip < 0.93f ? 0.75f
                                                                                      : 1.0f;
+    {
+        const BiomeE        here = track.stageBiome( track.stageAt( m_car.m_s ) );
+        const PlaceClimate *real = m_world.m_seasons.phaseAt( m_car.m_s ) >= 0.0f ? placeClimate( here ) : nullptr;
+        m_traffic.m_wintry = m_lastEnv.m_snow > 0.3f ||
+                             ( real && climateTemperature( *real, m_world.m_seasons.dateAt( m_car.m_s ) ) < 3.0f );
+    }
     m_traffic.update( h, track, m_car, m_models, m_ev );
     {
         // The people on foot: the street of this moment, the car among them.

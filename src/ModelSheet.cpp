@@ -14,6 +14,7 @@
 #include "MathUtil.h"
 #include "Models.h"
 #include "People.h"
+#include "Riders.h"
 #include "Rng.h"
 #include "StreetBake.h"
 #include "Vehicles.h"
@@ -348,6 +349,22 @@ ModelSheet buildModelSheet( const std::string &name )
                                    v == 2 ? PI * 0.5f : 0.8f } );
             }
         return layout( items, 3, 2.3f, 2.5f );
+    }
+    if ( name == "riders" )
+    {   // The everyday two-wheelers: each kind with riders of four parts of the world, then without and from afar.
+        const std::pair<TwoE, FleetE> rows[] = { { TwoE::SCOOTER, FleetE::SOUTHEAST_ASIA },
+                                                 { TwoE::MOTO, FleetE::AFRICA },
+                                                 { TwoE::TOURER, FleetE::EUROPE },
+                                                 { TwoE::ELECTRIC, FleetE::EAST_ASIA } };
+        for ( const auto &[kind, fleet] : rows )
+            for ( int k = 0; k < 6; ++k )
+            {
+                const Ride ride = makeRide( kind, fleet, k < RideVariants ? k : 0 );
+                items.push_back( { [ride, k]( MeshBuilder &mb )
+                                   { buildRide( mb, ride, k == 5 ? CarDetailE::FAR : CarDetailE::NEAR, k != 4 ); },
+                                   k == 3 || k == 4 ? PI * 0.5f : 0.8f } );
+            }
+        return layout( items, 6, 2.5f, 2.6f );
     }
     // Data shapes beside the road, shrunk to their places: roadside1..N (vehicles of the new words), boats1..N, trains.
     if ( name.rfind( "roadside", 0 ) == 0 || name.rfind( "boats", 0 ) == 0 || name == "trains" )

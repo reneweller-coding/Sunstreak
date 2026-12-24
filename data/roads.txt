@@ -39,7 +39,8 @@
 #   traffic N | ...      Numbeo's traffic index (by country, October 2026): more of it, more cars on the road (the
 #                        square root of N / 130, 0.75 to 1.5 times the place's own); a country without a line keeps
 #                        its places' traffic
-#   style KIND | ...     SCOOTERS (swarms of scooters), CHAOS (cars weaving across the lines, changing lanes on a whim
+#   style KIND | ...     SCOOTERS (two-wheelers come in swarms; how many there are says
+#                        data/traffic.txt, "two"), CHAOS (cars weaving across the lines, changing lanes on a whim
 #                        and honking), TRACTORS (tractors on the country roads), ROADTRAINS (road trains in the outback)
 #
 # How dirty its air is:
