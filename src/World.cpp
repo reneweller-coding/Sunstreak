@@ -78,6 +78,9 @@ constexpr Mat   GroundMat = { -1.0f, 0.0f };          ///< marks land for the sh
 /** @brief The land's rows: metres beyond the shoulder's edge, closer where the slopes bend, the last on the horizon. */
 constexpr float LandOffsets[] = { 0.0f, 6.0f, 15.0f, 28.0f, 44.0f, 64.0f, 95.0f, 150.0f, 240.0f, 420.0f, 700.0f };
 constexpr int   LandRows = static_cast<int>( std::size( LandOffsets ) );   ///< how many
+constexpr float FrontWater = -1.4f;     ///< how high a waterfront's water may stand, above the road (m)
+constexpr float FrontLift = 3.5f;       ///< and how far above the place's own water at most (m)
+constexpr long  FrontRise = 6;          ///< segments over which it rises there (less than GroundPad)
 constexpr int   FrontPeople = 4;        ///< most people a chunk's waterfronts have beyond its walkers
 constexpr long  GroundPad = 8;          ///< segments beyond a chunk's ends whose ground is known (for what reaches across)
 constexpr float MaxSpread = 3.0f;       ///< the most the ground may climb under a building's walls (m); steeper, it moves or stays away
@@ -933,6 +936,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         float m_pave[2] = {};                ///< a town's pavement beyond the parking lane, left and right (m; 0: none)
         const FrontLook *m_front[2] = {};    ///< a town's waterfront at this cross-section, left and right (nullptr: none)
         bool  m_frontSeg[2] = {};            ///< and on the whole way to the next one
+        float m_frontWater[2] = {};          ///< the water's height there, above the road's (m)
         float m_snowCover = 0.0f;            ///< 0..1 the land lies under snow (where the road runs between banks of it)
         bool  m_paved[2] = {};               ///< the ground between a town's buildings is paved, left and right
     };
@@ -980,6 +984,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 const FrontLook &look = frontLook( town );
                 w.m_front[s] = &look;
+                w.m_frontWater[s] = level;
                 frontLand( look, X.m_edge, level, s == 0 ? -1.0f : 1.0f, w.m_lateral[s], w.m_height[s], LandRows );
             }
         }
@@ -990,6 +995,20 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         if ( bridgeBiome( xs ).m_snowWalls > 0.0f && ( X.m_season.m_winter > 0.25f || X.m_season.m_spring > 0.35f ) )
             w.m_snowCover = 1.0f;
     }
+    // At a quay the water stands high, so that a driver sees it and what floats on it over the edge. It rises to there
+    // over the first segments of a waterfront (the padding is wider than that, so every chunk sees the same).
+    for ( size_t r = 0; r < landRows.size(); ++r )
+        for ( int s = 0; s < 2; ++s )
+        {
+            if ( !landRows[r].m_front[s] ) continue;
+            long in = 0;
+            auto has = [&]( long q )
+            { return q < 0 || q >= static_cast<long>( landRows.size() ) || landRows[static_cast<size_t>( q )].m_front[s]; };
+            while ( in < FrontRise && has( static_cast<long>( r ) - in - 1 ) && has( static_cast<long>( r ) + in + 1 ) ) ++in;
+            const float level = landRows[r].m_frontWater[s];
+            landRows[r].m_frontWater[s] = level + clampf( FrontWater - level, 0.0f, FrontLift ) *
+                                                      static_cast<float>( in ) / static_cast<float>( FrontRise );
+        }
     // A waterfront's segment has it at both ends: its pavement lies there.
     for ( size_t r = 0; r + 1 < landRows.size(); ++r )
         for ( int s = 0; s < 2; ++s )
@@ -2067,8 +2086,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const float w = side < 0 ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight;
             if ( w <= 0.05f ) continue;
             const int   s = side < 0.0f ? 0 : 1;
-            const float y = A.m_terrain.m_seaLevel - ( 1.0f - w ) * 20.0f, ya = y + A.m_seg->m_trench,
-                        yb = y + B.m_seg->m_trench;
+            const float y = A.m_terrain.m_seaLevel - ( 1.0f - w ) * 20.0f;
+            const float ya = landRow( j ).m_front[s] ? landRow( j ).m_frontWater[s] : y + A.m_seg->m_trench,
+                        yb = landRow( j + 1 ).m_front[s] ? landRow( j + 1 ).m_frontWater[s] : y + B.m_seg->m_trench;
             // Where the land as drawn goes under the water, on either row (14 m out where it does not).
             auto shore = [&]( const LandRow &row, float level )
             {
@@ -3148,8 +3168,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 spot.m_j = j, spot.m_side = side, spot.m_seed = seed;
                 spot.m_look = landRow( j ).m_front[si];
                 spot.m_season = A.m_season;
-                const float deep = side < 0.0f ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight;
-                spot.m_water = A.m_terrain.m_seaLevel - ( 1.0f - deep ) * 20.0f + seg.m_trench;
+                spot.m_water = landRow( j ).m_frontWater[si];
                 spot.m_heading = A.m_heading, spot.m_edge = A.m_edge, spot.m_forward = A.m_forward;
                 spot.m_out = Vector3Scale( A.m_right, side );
                 spot.m_lamp = lampAt( j );

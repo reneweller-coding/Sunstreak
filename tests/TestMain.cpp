@@ -5054,7 +5054,7 @@ int main()
                     site.m_j = 100 + j;
                     site.m_seed = 3;
                     site.m_look = &look;
-                    site.m_water = -4.0f;
+                    site.m_water = -1.4f;
                     site.m_edge = 0.0f;
                     // The town's own houses on a canal's far quay.
                     const PlaceStyles &styles = placeStyles( *place );

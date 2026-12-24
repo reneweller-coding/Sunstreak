@@ -598,13 +598,16 @@ struct Builder
         if ( m_l.m_boats.empty() || !every( n, n / 3 ) || roll( 61 ) < 0.15f ) return;
         const uint64_t h = hash64( m_s.m_seed + 63 + static_cast<uint64_t>( m_s.m_j ) * 2 + ( m_s.m_side > 0.0f ) );
         const int      shape = m_l.m_boats[h % m_l.m_boats.size()];
-        afloat( shape, m_w + halfWidth( shape ) + 0.35f, 0.5f, ( h >> 8 ) & 1 ? Tau * 0.5f : 0.0f, 0.0f, h >> 16 );
+        // In a canal most lie at the far wall, where the driver sees them over the near one.
+        const float away = m_l.m_canal > 0.0f && ( h >> 40 ) % 3 ? m_w + m_l.m_canal - halfWidth( shape ) - 0.3f
+                                                                 : m_w + halfWidth( shape ) + 0.9f;
+        afloat( shape, away, 0.5f, ( h >> 8 ) & 1 ? Tau * 0.5f : 0.0f, 0.0f, h >> 16 );
     }
 
     /** @brief Stairs down the wall to the water. */
     void stairs() const
     {
-        const float depth = -m_s.m_water + 0.2f;
+        const float depth = -m_s.m_water + 0.3f;
         const int   steps = 7;
         for ( int i = 0; i < steps; ++i )
         {
