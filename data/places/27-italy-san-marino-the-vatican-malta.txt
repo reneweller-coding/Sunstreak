@@ -193,7 +193,7 @@ place MALTA | VALLETTA | MALTA | NOON
     posts 0
     p ROW_HOUSES 0.15 4 30
     c E0C890 8A7A5A
-    p FORT 0.006 20 100
+    p FORT 0.006 42 110
     c D8C08A C8B07A
     v 0
     p CHURCH 0.008 20 120

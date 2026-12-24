@@ -473,7 +473,7 @@ place CARTAGENA | CARTAGENA | COLOMBIA | TROPICAL | BOLIVAR
     bends 0.35 0.35 0.1
     lamps 35
     posts 0
-    p FORT 0.008 8 60
+    p FORT 0.008 44 90
     c D8C8A8 C8B898
     v 0
     p ROW_HOUSES 0.18 3 30

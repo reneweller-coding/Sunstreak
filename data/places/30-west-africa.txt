@@ -236,7 +236,7 @@ place KOUTAMMAKOU | KOUTAMMAKOU | TOGO | HAZE
     drive 2 0.12 0.9 12
     bends 0.45 0.4 0.45
     posts 0
-    p FORT 0.01 10 60 0.4 0.5
+    p FORT 0.01 20 60 0.4 0.5
     c A87A50 9A6A44
     v 0
     p HUT 0.03 8 60
