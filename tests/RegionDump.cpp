@@ -32,6 +32,7 @@
 #include "Train.h"
 #include "Verge.h"
 #include "Waterfront.h"
+#include "Upkeep.h"
 
 #include <cstdarg>
 #include <cstdio>
@@ -571,6 +572,21 @@ bool writeRegionReport( const char *file )
             std::fprintf( f, "%-11s %4d %4d %4d %4d %4d\n", topicName( static_cast<TopicE>( t ) ), count[5], count[4],
                           count[3], count[2], count[1] + count[0] );
         }
+    }
+    // How clean or worn each place is (data/upkeep.txt): a value's source is 0 derived, else how particular its line is.
+    std::fprintf( f, "\nUPKEEP (value:source; soot damp peel dust, share of fresh houses, share and amount of dirty cars)\n" );
+    for ( int i = 0; i < biomeCount(); ++i )
+    {
+        const BiomeE    b = static_cast<BiomeE>( i );
+        const BiomeDef &d = biomeDef( b );
+        if ( !d.m_country ) continue;
+        const Upkeep &u = upkeepOf( d );
+        std::fprintf( f, "%-28s %-22s", biomeKey( b ).c_str(), d.m_country );
+        for ( size_t k = 0; k < WearKinds; ++k ) std::fprintf( f, " %.2f:%d", static_cast<double>( u.m_wall[k] ), u.m_wallRank[k] );
+        std::fprintf( f, " | fresh %.2f:%d | cars %.2f %.2f:%d%s", static_cast<double>( u.m_fresh ), u.m_freshRank,
+                      static_cast<double>( u.m_carShare ), static_cast<double>( u.m_carAmount ), u.m_carRank,
+                      u.m_salt ? " salt" : "" );
+        std::fprintf( f, "    dust %s\n", u.m_tone == DustToneE::LATERITE ? "red" : u.m_tone == DustToneE::SAND ? "sand" : "earth" );
     }
     std::fclose( f );
     return true;

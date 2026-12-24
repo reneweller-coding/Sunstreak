@@ -9,6 +9,7 @@
 #include "MathUtil.h"
 #include "People.h"
 #include "StreetBake.h"
+#include "Upkeep.h"
 
 #include <raymath.h>
 
@@ -714,7 +715,13 @@ struct Builder
                 const float   yaw = m_s.m_heading + ( m_s.m_side > 0.0f ? 0.0f : Tau * 0.5f );
                 const float   bright = 0.92f + 0.16f * static_cast<float>( ( h >> 24 ) % 100 ) / 100.0f;
                 const Color  *k = painted ? keys : nullptr;
+                const size_t n0 = m_o.m_near.vertexCount();
                 m_o.m_near.append( light, pos, yaw, 1.0f, bright, k, &m_s.m_season );
+                if ( m_s.m_rule )
+                    m_o.m_near.wear( n0, &light, pos.y,
+                                     upkeepHouse( upkeepOf( *m_s.m_rule ), hash64( h + 101 ),
+                                                  upkeepPeels( PropKindE::LANDMARK, static_cast<uint64_t>( shape ) ) ),
+                                     true );
                 plainHouse( m_o.m_far, front, tc - half + 0.02f, tc + half - 0.02f, h );
                 return;
             }

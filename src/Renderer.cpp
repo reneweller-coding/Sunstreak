@@ -1017,6 +1017,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     std::vector<Shadow> shadows;
     if ( in.m_traffic )
     {
+        setV3( s, "grimeColor", linearRgb( in.m_carDirt.m_color ) );
         for ( const TrafficCar &c : in.m_traffic->m_cars )
         {
             if ( c.m_s - playerS > ViewDistance ) continue;
@@ -1029,11 +1030,19 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             const double rolled = std::fmod( c.m_s, 4096.0 );
             setF( s, "wheelRoll", static_cast<float>( c.m_oncoming ? 4096.0 - rolled : rolled ) + 0.001f );
             const VehicleModel &model = models.m_traffic[c.m_model];
+            // The dirt of the land it drives in: lorries and buses more, patrol cars little, two-wheelers and animals none.
+            if ( !c.m_animal && !c.m_swim && !model.m_twoWheeler )
+            {
+                const float kind = model.m_police ? 0.3f : model.m_truck || c.m_length > 6.0f ? 1.3f : 1.0f;
+                setF( s, "grime", upkeepCarGrime( in.m_carDirt, c.m_plate, kind, in.m_env.m_rain ) );
+                setF( s, "grimeBase", static_cast<float>( relativeTo( p.m_pos, origin ).y ) );
+            }
             DrawMesh( c.m_down ? ( std::abs( c.m_s - playerS ) > CarFar ? model.m_bareFar : model.m_bare )
                                : vehicleMesh( model, std::abs( c.m_s - playerS ) > CarFar ),
                       m_material,
                       leanMatrix( c, p, origin ) );
             setF( s, "wheelRoll", 0.0f );
+            setF( s, "grime", 0.0f );
             if ( c.m_siren )
             {
                 // On a run: the light bar flashes, and the lamps on the back answer it.

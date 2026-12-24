@@ -13,6 +13,7 @@
 #include "StreetBake.h"
 #include "Streetscape.h"
 #include "PlateDraw.h"
+#include "Upkeep.h"
 
 #include <raymath.h>
 
@@ -277,14 +278,32 @@ private:
         {
             const size_t n0 = m_out.m_near.vertexCount();
             m_out.m_near.append( *nearOne, pos, yaw, house.m_scale, bright, keys, &m_site.m_season );
+            m_out.m_near.wear( n0, nearOne, pos.y, wornHouse( house, pos ), true );
             m_out.m_near.shadeBelow( n0, pos.y + 0.05f, 0.8f );
         }
         else
             block( m_out.m_near, house, d, w, low, nearFree() );
         if ( light.triangleCount() && light.triangleCount() + 400 <= farFree() )
+        {
+            const size_t f0 = m_out.m_far.vertexCount();
             m_out.m_far.append( light, pos, yaw, house.m_scale, bright, keys, &m_site.m_season );
+            m_out.m_far.wear( f0, &light, pos.y, wornHouse( house, pos ), false );
+        }
         else
             block( m_out.m_far, house, d, w, low, farFree() );
+    }
+
+    /**
+     * @brief What a house of the side street carries (data/upkeep.txt).
+     * @param[in] house  it
+     * @param[in] pos    where it stands
+     * @return its wear
+     */
+    HouseWear wornHouse( const House &house, Vector3 pos ) const
+    {
+        const uint64_t at = m_site.m_seed + static_cast<uint64_t>( std::abs( pos.x * 13.0f + pos.z * 7.0f ) );
+        return m_site.m_rule ? upkeepHouse( upkeepOf( *m_site.m_rule ), hash64( at ), upkeepPeels( house.m_kind, house.m_variant ) )
+                             : HouseWear{};
     }
 
     /**
@@ -373,6 +392,21 @@ private:
     }
 
     /**
+     * @brief Films a standing vehicle in the place's road dirt, as dirty as the cars that drive there.
+     * @param[in,out] m       the mesh it was appended to
+     * @param[in]     first   its first vertex
+     * @param[in]     foot    the height of its wheels' foot
+     * @param[in]     hash    which
+     * @param[in]     length  its length (a two-wheeler stays as it is)
+     */
+    void soil( MeshBuilder &m, size_t first, float foot, uint64_t hash, float length ) const
+    {
+        if ( length <= 2.4f ) return;
+        const CarDirt dirt = upkeepCars( upkeepOf( *m_site.m_rule ), m_site.m_season.m_winter );
+        m.grime( first, foot, dirt.m_color, upkeepCarGrime( dirt, hash64( hash + 9 ), 0.9f, 0.0f ) );
+    }
+
+    /**
      * @brief Puts a standing vehicle of the region, if it fits the budget.
      * @param[in] hash   which
      * @param[in] d      metres from the road of its end nearer the road
@@ -403,18 +437,32 @@ private:
             const Color          keys[3] = { paint.m_body, paint.m_roof, paint.m_body };
             const Vector3        spot = at( d + length * 0.5f, w, 0.07f );
             if ( full.triangleCount() > nearFree() ) return 0.0f;
+            const size_t n0 = m_out.m_near.vertexCount();
             m_out.m_near.append( full, spot, yaw, 1.0f, 1.0f, keys );
+            soil( m_out.m_near, n0, spot.y, hash, length );
             plate( hash, way, m_models.m_parkedEnds[b], spot, yaw );
-            if ( light.triangleCount() <= farFree() ) m_out.m_far.append( light, spot, yaw, 1.0f, 1.0f, keys );
+            if ( light.triangleCount() <= farFree() )
+            {
+                const size_t f0 = m_out.m_far.vertexCount();
+                m_out.m_far.append( light, spot, yaw, 1.0f, 1.0f, keys );
+                soil( m_out.m_far, f0, spot.y, hash, length );
+            }
             return length;
         }
         if ( locals.empty() ) return 0.0f;
         const ParkedModel &car = m_models.m_parked[locals[( hash >> 8 ) % locals.size()]];
         const Vector3      spot = at( d + car.m_length * 0.5f, w, 0.07f );
         if ( car.m_full.triangleCount() > nearFree() ) return 0.0f;
+        const size_t n0 = m_out.m_near.vertexCount();
         m_out.m_near.append( car.m_full, spot, yaw, 1.0f );
+        soil( m_out.m_near, n0, spot.y, hash, car.m_length );
         plate( hash, way, car.m_ends, spot, yaw );
-        if ( car.m_far.triangleCount() <= farFree() ) m_out.m_far.append( car.m_far, spot, yaw, 1.0f );
+        if ( car.m_far.triangleCount() <= farFree() )
+        {
+            const size_t f0 = m_out.m_far.vertexCount();
+            m_out.m_far.append( car.m_far, spot, yaw, 1.0f );
+            soil( m_out.m_far, f0, spot.y, hash, car.m_length );
+        }
         return car.m_length;
     }
 

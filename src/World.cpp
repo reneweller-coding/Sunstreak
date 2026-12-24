@@ -5,6 +5,8 @@
  */
 #include "World.h"
 
+#include "Upkeep.h"
+
 #include "Architecture.h"
 #include "ScriptNames.h"
 #include "Homes.h"
@@ -3352,6 +3354,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const float   l = side * ( A.m_hw + RumbleWidth + 0.45f + width * 0.5f );
                 const float   yawP = A.m_heading + ( ( side > 0.0f ) != leftHand ? 0.0f : Tau * 0.5f );
                 const Vector3 spot = Vector3Lerp( at( A, l, 0.0f ), at( B, l, 0.0f ), 0.5f );
+                const size_t  p0 = scenery.vertexCount(), pf = sceneryFar.vertexCount();
                 if ( body >= 0 )
                 {
                     const EverydayPaint &col = traffic.m_paints[static_cast<size_t>( paint )];
@@ -3364,6 +3367,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     scenery.append( car.m_full, spot, yawP, 1.0f );
                     sceneryFar.append( car.m_far, spot, yawP, 1.0f );
+                }
+                // As dirty as the cars that pass it (a two-wheeler not at all).
+                if ( length > 2.4f )
+                {
+                    const CarDirt road = upkeepCars( upkeepOf( rule ), std::max( A.m_season.m_winter, landRow( j ).m_snowCover ) );
+                    const float   grime = upkeepCarGrime( road, hash64( pick + 9 ), 0.9f, 0.0f );
+                    scenery.grime( p0, spot.y, road.m_color, grime );
+                    sceneryFar.grime( pf, spot.y, road.m_color, grime );
                 }
                 {   // Its number plate, on the end that faces whoever comes along.
                     PlateContext home;
@@ -4305,6 +4316,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
                 if ( near.triangleCount() )
                     scenery.append( near, pos, yaw, scale, bright, keyed ? keys : nullptr, &look, pick );
+                // What weather, age and traffic have left on a house's walls (data/upkeep.txt); landmarks stay as built.
+                bool      towering = false;
+                const bool aHouse = building && ( style || ( !landmark && plotted( kind, towering ) ) );
+                HouseWear  worn;
+                if ( aHouse )
+                {
+                    worn = upkeepHouse( upkeepOf( rule ), hash64( key + 101 + static_cast<uint64_t>( j ) ),
+                                        upkeepPeels( model, variant ) );
+                    if ( near.triangleCount() ) scenery.wear( n0, &near, pos.y, worn, d <= LodLateral );
+                }
                 // Ivy up the trunk, lianas hanging from the crown (data/flora.txt, "floor").
                 if ( species >= 0 && ivyLeft > 0 && d <= LodLateral && near.triangleCount() )
                 {
@@ -4341,7 +4362,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
                 }
                 if ( far.triangleCount() )
+                {
                     sceneryFar.append( far, pos, yaw, scale, bright, keyed ? keys : nullptr, &look, pick );
+                    if ( aHouse ) sceneryFar.wear( f0, &far, pos.y, worn, false );
+                }
                 const std::vector<PartModel> &moving = models.parts( model, variant );
                 if ( !moving.empty() )
                 {
@@ -4555,7 +4579,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         site.m_shops = hashFloat( key + 23, static_cast<uint64_t>( j ) ) < 0.75f;
                         site.m_wall = endWallColour( face.m_wall, defaults ? keys : nullptr, bright );
                         site.m_autumn = look.m_autumn;
+                        const size_t e0 = scenery.vertexCount(), ef = sceneryFar.vertexCount();
                         buildEndWall( ends, end, site, scenery, sceneryFar );
+                        // The end wall wears as its house does, but what is painted on it does not peel.
+                        HouseWear gable = worn;
+                        gable.m_level[static_cast<size_t>( WearE::PEEL )] = 0;
+                        scenery.wear( e0, nullptr, pos.y, gable, true );
+                        sceneryFar.wear( ef, nullptr, pos.y, gable, false );
                     }
                 }
 

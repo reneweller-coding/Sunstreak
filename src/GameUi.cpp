@@ -3,6 +3,7 @@
  * @brief The game's screens: menus, settings, Track Lab, code and initials entry, records, results, standings, HUD.
  * @author Rene Weller
  */
+#include "Season.h"
 #include "Game.h"
 
 #include "ModelSheet.h"
@@ -1057,6 +1058,11 @@ void Game::draw()
     in.m_headFlash = m_headFlash > 0.0f && std::fmod( m_headFlash, 0.2f ) > 0.07f ? 1.0f : 0.0f;
     in.m_grime = m_dirt;
     in.m_grimeColor = m_dirtColor;
+    {
+        const BiomeE there = m_track->stageBiome( m_track->stageAt( m_car.m_s ) );
+        const float  phase = seasonClock().phaseAt( m_car.m_s );
+        in.m_carDirt = upkeepCars( upkeepOf( biomeDef( there ) ), phase >= 0.0f ? seasonAt( there, phase ).m_winter : 0.0f );
+    }
     // The windows' light comes on at dusk.
     in.m_windowGlow = std::max( in.m_env.m_headlights, 1.0f - smoothstepf( -2.0f, 9.0f, in.m_env.m_sunElevation ) );
     // The clouds' shadows: where some clouds stand in a sunny sky (none under a clear or an overcast one, nor at night).

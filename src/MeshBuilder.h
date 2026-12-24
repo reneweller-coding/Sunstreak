@@ -69,6 +69,10 @@ struct Mat
 };
 
 class MeshBuilder;
+struct HouseWear;
+
+/** @brief Where the emissive values of worn walls begin (MeshBuilder::wear()); nothing glows that bright. */
+constexpr float WornBase = 100.0f;
 
 /**
  * @brief Material of a leaf surface: an emissive value between -0.5 and 0, which the world shader breaks into leaves
@@ -538,6 +542,37 @@ public:
      * @param[in] k      their colour multiplier
      */
     void shadeBelow( size_t first, float y, float k );
+
+    /**
+     * @brief Wears the walls of the house appended last (Upkeep.h): its upright, dull faces that are wall paint or
+     *        large. Coded, the world shader draws the wear: the emissive value holds WornBase + 32 * the levels + the
+     *        height above the foot, the colour's alpha the depth below the top of the walls (10 a metre). Else (from
+     *        afar) only the colour takes the average tint. No triangle is added.
+     * @param[in] first  the first vertex of the house
+     * @param[in] src    the model it was appended from, vertex for vertex (nullptr: none, only large faces count)
+     * @param[in] foot   the height of its foot
+     * @param[in] wear   what it carries
+     * @param[in] coded  draw it, not only tint
+     */
+    void wear( size_t first, const MeshBuilder *src, float foot, const HouseWear &wear, bool coded );
+
+    /**
+     * @brief Films the low part of a parked car in road dirt, as the world shader does with a moving one's "grime".
+     * @param[in] first  the first vertex of the car
+     * @param[in] foot   the height of its wheels' foot
+     * @param[in] color  the dirt
+     * @param[in] grime  0..1 how much
+     */
+    void grime( size_t first, float foot, Color color, float grime );
+
+    /**
+     * @brief A vertex as it is, for tests.
+     * @param[in]  v         which
+     * @param[out] emissive  its emissive value
+     * @param[out] gloss     its gloss
+     * @param[out] color     its colour
+     */
+    void vertexLook( size_t v, float &emissive, float &gloss, Color &color ) const;
 
     /**
      * @brief Gives the vertices from one on new colours.

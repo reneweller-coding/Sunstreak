@@ -5,6 +5,8 @@
  */
 #include "MeshBuilder.h"
 
+#include "Upkeep.h"
+
 #include "MathUtil.h"
 #include "Rng.h"
 
@@ -1122,6 +1124,78 @@ void MeshBuilder::shadeBelow( size_t first, float y, float k )
         for ( int c = 0; c < 3; ++c )
             m_col[v * 4 + c] = static_cast<unsigned char>( static_cast<float>( m_col[v * 4 + c] ) * k );
     }
+}
+
+void MeshBuilder::wear( size_t first, const MeshBuilder *src, float foot, const HouseWear &wear, bool coded )
+{
+    const size_t rest = vertexCount() - std::min( first, vertexCount() );
+    const size_t n = src ? std::min( src->vertexCount(), rest ) : rest;
+    if ( wear.fresh() || n < 3 ) return;
+    // Which triangles are wall: upright, dull, neither glowing nor a pane nor swaying, and painted in the house's wall
+    // colour or too large for a door or a frame.
+    std::vector<size_t> walls;
+    float               top = foot;
+    for ( size_t t = 0; t + 2 < n; t += 3 )
+    {
+        const size_t v = first + t;
+        if ( std::abs( m_nrm[v * 3 + 1] ) > 0.35f || m_uv[v * 2] != 0.0f || m_uv[v * 2 + 1] < 0.0f ||
+             m_uv[v * 2 + 1] > 0.2f || m_uv2[v * 2 + 1] != 0.0f || m_col[v * 4 + 3] != 255 )
+            continue;
+        const unsigned char *s = src ? &src->m_col[t * 4] : nullptr;
+        const bool           painted = s && s[1] == 1 && s[0] == s[2] && s[0] > 1;
+        const float         *p = &m_pos[v * 3];
+        const Vector3        a{ p[3] - p[0], p[4] - p[1], p[5] - p[2] }, b{ p[6] - p[0], p[7] - p[1], p[8] - p[2] };
+        if ( !painted && 0.5f * Vector3Length( Vector3CrossProduct( a, b ) ) < 1.6f ) continue;
+        walls.push_back( v );
+        top = std::max( { top, p[1], p[4], p[7] } );
+    }
+    const float soot = 0.5f * static_cast<float>( wear.m_level[0] ), damp = 0.5f * static_cast<float>( wear.m_level[1] ),
+                dust = 0.5f * static_cast<float>( wear.m_level[3] );
+    const int code = wear.m_level[0] + 3 * wear.m_level[1] + 9 * wear.m_level[2] + 27 * wear.m_level[3] +
+                     81 * static_cast<int>( wear.m_tone );
+    static const Color dusts[] = { { 146, 90, 62, 255 }, { 188, 164, 122, 255 }, { 112, 98, 80, 255 } };
+    for ( size_t tri : walls )
+        for ( size_t v = tri; v < tri + 3; ++v )
+        {
+            const float y = m_pos[v * 3 + 1];
+            if ( coded )
+            {
+                m_uv[v * 2] = WornBase + 32.0f * static_cast<float>( code ) + clampf( y - foot, 0.0f, 31.0f );
+                m_col[v * 4 + 3] = static_cast<unsigned char>( clampf( ( top - y ) * 10.0f, 0.0f, 255.0f ) );
+                continue;
+            }
+            Color c{ m_col[v * 4], m_col[v * 4 + 1], m_col[v * 4 + 2], 255 };
+            c = lerpColor( c, Color{ 66, 64, 62, 255 }, 0.22f * soot );
+            c = lerpColor( c, Color{ 52, 62, 48, 255 }, 0.14f * damp );
+            c = lerpColor( c, dusts[static_cast<size_t>( wear.m_tone )], 0.1f * dust );
+            m_col[v * 4] = c.r, m_col[v * 4 + 1] = c.g, m_col[v * 4 + 2] = c.b;
+        }
+}
+
+void MeshBuilder::grime( size_t first, float foot, Color color, float grime )
+{
+    if ( grime <= 0.0f ) return;
+    const unsigned char to[3] = { color.r, color.g, color.b };
+    for ( size_t v = first; v < vertexCount(); ++v )
+    {
+        // What glows and the panes stay clean; the mix is in linear light, as the shader's.
+        if ( m_uv[v * 2] > 0.0f || m_uv[v * 2 + 1] < 0.0f ) continue;
+        const float low = 1.0f - smoothstepf( 0.1f, 1.05f, m_pos[v * 3 + 1] - foot );
+        const float k = grime * ( 0.18f + 0.67f * low );
+        for ( int c = 0; c < 3; ++c )
+        {
+            const float was = std::pow( static_cast<float>( m_col[v * 4 + c] ) / 255.0f, 2.2f );
+            const float dirt = std::pow( static_cast<float>( to[c] ) / 255.0f, 2.2f );
+            m_col[v * 4 + c] = static_cast<unsigned char>( 255.0f * std::pow( lerpf( was, dirt, k ), 1.0f / 2.2f ) + 0.5f );
+        }
+    }
+}
+
+void MeshBuilder::vertexLook( size_t v, float &emissive, float &gloss, Color &color ) const
+{
+    emissive = m_uv[v * 2];
+    gloss = m_uv[v * 2 + 1];
+    color = Color{ m_col[v * 4], m_col[v * 4 + 1], m_col[v * 4 + 2], m_col[v * 4 + 3] };
 }
 
 void MeshBuilder::shearSince( size_t first, Vector3 origin, Vector3 dir, float slope )

@@ -49,6 +49,7 @@
 #include "Trees.h"
 #include "Vehicles.h"
 #include "Train.h"
+#include "Upkeep.h"
 #include "Upload.h"
 #include "Verge.h"
 #include "World.h"
@@ -3950,6 +3951,56 @@ int main( int argc, char **argv )
         check( heaviest <= HomeNearBudget && farthest <= HomeFarBudget, "dwellings keep to their triangle budgets" );
         check( wallOut <= 0.36f && lowOut <= 0.6f && thingOut <= 0.6f && across <= 0.0f,
                "dwellings leave the pavement and their neighbours free" );
+    }
+
+    {   // Clean or worn (data/upkeep.txt): every place has values, and wear stays off panes and lamps.
+        check( upkeepErrors() == 0, "data/upkeep.txt reads without errors" );
+        bool ranged = true, shares = true;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const Upkeep &u = upkeepOf( biomeDef( static_cast<BiomeE>( b ) ) );
+            for ( float w : u.m_wall ) ranged = ranged && w >= 0.0f && w <= 1.0f;
+            ranged = ranged && u.m_fresh >= 0.4f && u.m_fresh <= 1.0f && u.m_carShare >= 0.0f && u.m_carShare <= 1.0f &&
+                     u.m_carAmount >= 0.0f && u.m_carAmount <= CarDirtMost;
+            // The fresh houses and the worn ones add up to all of them.
+            int fresh = 0;
+            for ( uint64_t h = 0; h < 400; ++h ) fresh += upkeepHouse( u, hash64( h ), true ).fresh();
+            shares = shares && static_cast<float>( fresh ) / 400.0f >= u.m_fresh - 0.09f;
+        }
+        check( ranged, "every place has its upkeep in range" );
+        check( shares, "as many houses stay fresh as a place says, or more" );
+        auto of = []( const char *id ) -> const Upkeep & { return upkeepOf( biomeDef( static_cast<BiomeE>( biomeId( id ) ) ) ); };
+        const auto wall = [&]( const char *id, WearE k ) { return of( id ).m_wall[static_cast<size_t>( k )]; };
+        check( wall( "SWISS_ALPS", WearE::DUST ) < wall( "CAIRO", WearE::DUST ), "Switzerland is cleaner than Cairo" );
+        check( wall( "VENICE", WearE::DAMP ) > wall( "MADRID", WearE::DAMP ), "Venice is damper than Madrid" );
+
+        const Color keys[3] = { { 220, 200, 160, 255 }, { 120, 60, 50, 255 }, { 240, 240, 240, 255 } };
+        MeshBuilder house;
+        house.quad( { 0, 0, 0 }, { 4, 0, 0 }, { 4, 3, 0 }, { 0, 3, 0 }, keyA() );   // the wall
+        house.pane( { 1, 1, 0.01f }, { 2, 1, 0.01f }, { 2, 2, 0.01f }, { 1, 2, 0.01f }, keyC(), true, 3 );
+        house.quad( { 3, 1, 0.01f }, { 3.5f, 1, 0.01f }, { 3.5f, 2, 0.01f }, { 3, 2, 0.01f }, keys[2], Mat{ 1.0f, 0.0f } );
+        MeshBuilder chunk;
+        chunk.append( house, Vector3{}, 0.0f, 1.0f, 1.0f, keys );
+        const size_t triangles = chunk.triangleCount();
+        HouseWear    worn;
+        worn.m_level[0] = worn.m_level[1] = worn.m_level[3] = 2;
+        chunk.wear( 0, &house, 0.0f, worn, true );
+        bool walls = true, clean = true;
+        for ( size_t v = 0; v < chunk.vertexCount(); ++v )
+        {
+            float emissive = 0.0f, gloss = 0.0f;
+            Color colour{};
+            chunk.vertexLook( v, emissive, gloss, colour );
+            if ( v < 6 )
+                walls = walls && emissive >= WornBase;
+            else
+                clean = clean && emissive < WornBase && colour.a == 255;
+        }
+        check( walls, "a wall's wear is coded into its vertices" );
+        check( clean, "no wear lies on a pane or a glowing face" );
+        check( chunk.triangleCount() == triangles, "wear adds no triangle" );
+        const CarDirt dirt = upkeepCars( of( "CAIRO" ), 0.0f );
+        check( upkeepCarGrime( dirt, 5, 9.0f, 0.0f ) <= CarDirtMost, "no car is dirtier than its paint can bear" );
     }
 
     {   // End walls: every place with a line, budgets, nothing further out than 0.35 m or beyond the face.

@@ -22,6 +22,7 @@
 #include "Profiler.h"
 #include "Traffic.h"
 #include "World.h"
+#include "Upkeep.h"
 
 #include <raylib.h>
 
@@ -149,6 +150,7 @@ struct SceneInput
     float                       m_headFlash = 0.0f;  ///< 0..1 the player flashes the headlights
     float                       m_grime = 0.0f;      ///< 0..1 how dirty the player's car is
     Color                       m_grimeColor{};      ///< the dirt's colour (dust, mud, slush)
+    CarDirt                     m_carDirt;           ///< how dirty the traffic is where the camera is (Upkeep.h)
     float                       m_windowGlow = 0.0f; ///< 0..1 how much the houses' windows are lit (dusk and night)
     float                       m_cloudShadow = 0.0f;   ///< 0..1 how dark the clouds' shadows fall on the land
     float                       m_lifePresence = 1.0f;  ///< 0..1 how many of the street and village scenes' people are out (lifePresence())

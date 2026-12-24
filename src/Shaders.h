@@ -161,6 +161,61 @@ float leafBlot(vec3 q)
     float d = sin(q.x + 1.7 * sin(q.y * 0.71)) * sin(q.y * 0.93 + 1.7 * sin(q.z * 0.67)) * sin(q.z * 1.07 + 1.7 * sin(q.x * 0.83));
     return clamp(d * 2.2, -1.0, 1.0);
 }
+// The wear of a house's wall: soot, damp streaks, peeled patches and dust. All of it is cheap bent waves that stay
+// with the wall; as they come down to pixels they give way to their average, so that nothing shimmers.
+vec3 wornWall(vec3 base, vec3 n)
+{
+    float x = vMat.x - 100.0 + 0.5;
+    float code = floor(x / 32.0);
+    float h = max(x - 32.0 * code - 0.5, 0.0);
+    float below = vColor.a * 25.5;
+    float soot = mod(code, 3.0) * 0.5;
+    float damp = mod(floor(code / 3.0), 3.0) * 0.5;
+    float peel = mod(floor(code / 9.0), 3.0) * 0.5;
+    float dust = mod(floor(code / 27.0), 3.0) * 0.5;
+    float tone = floor(code / 81.0);
+    float pixel = length(camPos - vPos) * 0.0016;
+    float near = 1.0 - smoothstep(0.2, 0.5, pixel / 0.5);
+    // Along the wall.
+    float a = dot(vLeaf.xz, normalize(vec2(-n.z, n.x) + vec2(0.00001, 0.0)));
+    float blot = leafBlot(vLeaf * 1.9);
+    // Long upright stains anywhere on the wall, for soot and damp.
+    float stain = mix(0.3, smoothstep(-0.1, 0.8, leafBlot(vec3(a * 2.3, vLeaf.y * 0.45, a * 0.9))), near);
+    if (peel > 0.0)
+    {
+        // Plaster come off, more near the foot: small ragged patches, brick or the old coat showing under it.
+        float p = 0.8 * leafBlot(vLeaf * 1.7 + 2.0) + 0.45 * leafBlot(vLeaf.zxy * 4.9 + 2.0) + 0.25 * leafBlot(vLeaf * 12.3);
+        float from = 1.1 - 0.36 * peel - 0.34 * (1.0 - smoothstep(0.4, 2.4, h));
+        float aa = max(fwidth(p), 0.01);
+        float patchy = mix(0.07 * peel, smoothstep(from - aa, from + aa, p), near);
+        vec3 under = leafBlot(vLeaf * 0.43 + 5.0) > 0.0 ? vec3(0.24, 0.1, 0.062) : vec3(0.34, 0.28, 0.19);
+        base = mix(base, mix(base, under, 0.85), patchy);
+    }
+    if (soot > 0.0)
+    {
+        float eaves = 1.0 - smoothstep(0.3, 4.0, below);
+        base = mix(base, vec3(0.07, 0.062, 0.055), soot * (0.2 + 0.32 * eaves + 0.26 * stain));
+    }
+    if (damp > 0.0)
+    {
+        // Streaks running down from the top, each as long as it happens to be, stains further down and a dark foot.
+        float s = sin(a * 5.3 + 2.0 * sin(a * 2.1)) * sin(a * 1.9 + 1.6 * sin(a * 0.8 + 4.0));
+        float len = 2.5 + 8.0 * (0.5 + 0.5 * sin(a * 1.2 + 1.5 * sin(a * 0.45)));
+        float fall = 1.0 - smoothstep(0.4 * len, len, below + 0.3 * blot);
+        float streak = mix(0.35, smoothstep(-0.05, 0.55, s), near) * fall;
+        float foot = 1.0 - smoothstep(0.5, 1.8, h + 0.5 * blot + 0.2 * sin(a * 2.3));
+        float wet = clamp(max(max(streak, foot), 0.65 * stain), 0.0, 1.0);
+        base = mix(base, base * vec3(0.16, 0.25, 0.17) + vec3(0.008, 0.017, 0.008), min(damp * 1.1, 1.0) * wet);
+    }
+    if (dust > 0.0)
+    {
+        // The land's dust: a thin film all over, thick from the foot up to about two metres.
+        vec3 land = tone < 0.5 ? vec3(0.33, 0.11, 0.045) : tone < 1.5 ? vec3(0.5, 0.29, 0.115) : vec3(0.27, 0.2, 0.125);
+        float up = 1.0 - smoothstep(0.3, 2.7, h + 0.55 * blot + 0.3 * sin(a * 3.1));
+        base = mix(base, land, dust * (0.22 + 0.7 * up));
+    }
+    return base;
+}
 float roomHash(float n)
 {
     return fract(sin(n * 12.9898 + 4.137) * 43758.5453);
@@ -262,6 +317,10 @@ void main()
     // (Leaves that stand out of a round crown carry its normal: seen from behind they keep its light.)
     if (!gl_FrontFacing && dot(n, camPos - vPos) < 0.0) n = -n;
     vec3 base = pow(vColor.rgb, vec3(2.2));
+    // A worn wall (MeshBuilder::wear): its emissive value holds what wears it and how high above the foot this is, the
+    // colour's alpha how far below the top. It does not glow and it is not see-through.
+    bool worn = vMat.x > 99.0;
+    if (worn) base = wornWall(base, n);
     // Leaves (MeshBuilder::leaves): dapples of leaf size, a rim that dissolves leaf by leaf so that no edge of a triangle
     // shows, a frond cut into leaflets. Both sizes of pattern fade out as they come down to pixels, so nothing shimmers.
     bool leaf = vMat.x < -0.01 && vMat.x > -0.49;
@@ -297,7 +356,7 @@ void main()
     float paved = step(vMat.x, -999.5);
     float cobbles = step(vMat.x, -1.5) * (1.0 - paved);
     float ground = step(vMat.x, -0.5) * (1.0 - cobbles) * (1.0 - paved);
-    float emissive = max(vMat.x, 0.0);
+    float emissive = worn ? 0.0 : max(vMat.x, 0.0);
     // A window pane (MeshBuilder::pane): its material holds the point on the window and which room lies behind.
     bool pane = vMat.y < -0.5;
     bool paneLit = pane && vMat.x > 0.5;
@@ -315,9 +374,9 @@ void main()
     }
     // A lit window (the material of 0.85): dim by day, bright from dusk on.
     if (abs(vMat.x - 0.85) < 0.01) emissive *= mix(0.15, 1.0, windowGlow);
-    if (grime > 0.0)
+    if (grime > 0.0 && vMat.x <= 0.0)
     {
-        // The player's car, dirty: most along its sills, less up to the roof.
+        // A dirty car (not its lamps): most along its sills, less up to the roof.
         float low = 1.0 - smoothstep(0.1, 1.05, vFlat.y - grimeBase);
         base = mix(base, grimeColor, grime * (0.18 + 0.67 * low));
     }
@@ -452,7 +511,7 @@ void main()
         col = mix(col, fogColor * 1.06, clamp(lf, 0.0, 0.92));
         fog = max(fog, lf);
     }
-    float alpha = (paved > 0.5 ? 1.0 : vColor.a) * objectAlpha;
+    float alpha = (paved > 0.5 || worn ? 1.0 : vColor.a) * objectAlpha;
     if (writeMirror > 0.5)
     {
         // The ground pass: alpha is 1 less how much the surface mirrors (the wet road, a puddle), for the mirror pass.

@@ -1,0 +1,69 @@
+# Clean or worn: what weather, age and traffic have left on the walls of the houses and on the cars (src/Upkeep.h).
+# Not poverty: at most 60 % of a place's houses show anything of it, and bright paint stays bright.
+#
+#   walls KIND AMOUNT | WHERE     KIND: soot (grey, more under the eaves), damp (dark streaks from the top, a dark
+#                                 foot), peel (patches where the plaster has come off; never stone, brick, timber or
+#                                 thatch), dust (the land's colour from the foot up). AMOUNT 0..1.
+#   fresh PCT | WHERE             40..100: the share of houses freshly painted, which carry none of it
+#   cars PCT AMOUNT | WHERE       PCT of the cars carry dirt, AMOUNT 0..0.55 of it
+#
+# WHERE is written as data/README.txt says; per kind the most particular line counts (of equals the later). Without a
+# line the program derives the value: soot from the air's pollution, damp from a warm and wet climate (peel with it),
+# dust from a dry climate and unpaved roads, cars from dust and unpaved roads (and road salt where the winter freezes).
+# "SunstreakTests --regions-report" lists every place's values and where they come from.
+
+# Tidy: fresh walls, washed cars
+fresh 95 | country:SWITZERLAND, LIECHTENSTEIN, SINGAPORE
+fresh 92 | country:JAPAN, AUSTRIA, LUXEMBOURG, MONACO
+fresh 90 | country:NORWAY, SWEDEN, FINLAND, DENMARK, ICELAND, NETHERLANDS, NEW ZEALAND
+fresh 93 | place:DUBAI
+walls dust 0.1 | place:DUBAI
+walls soot 0.05 | country:SWITZERLAND, LIECHTENSTEIN, SINGAPORE
+walls damp 0.1 | country:SINGAPORE
+walls peel 0 | country:SWITZERLAND, LIECHTENSTEIN, SINGAPORE, JAPAN
+cars 4 0.1 | country:SWITZERLAND, LIECHTENSTEIN, SINGAPORE, JAPAN
+cars 6 0.12 | place:DUBAI
+cars 8 0.14 | country:AUSTRIA, LUXEMBOURG, MONACO, QATAR
+
+# Old towns by the water and under the sea air: a damp foot, plaster off in places
+walls damp 0.85 | place:VENICE
+walls peel 0.55 | place:VENICE
+fresh 45 | place:VENICE
+walls peel 0.7 | place:HAVANA
+walls damp 0.45 | place:HAVANA
+fresh 42 | place:HAVANA
+walls peel 0.55 | place:NAPLES
+walls soot 0.35 | place:NAPLES
+fresh 48 | place:NAPLES
+walls peel 0.45 | place:SICILY
+walls dust 0.2 | place:SICILY
+fresh 52 | place:SICILY
+walls peel 0.35 | place:LISBON
+walls damp 0.25 | place:LISBON
+fresh 62 | place:LISBON
+
+# Where the rains draw streaks down the plaster
+walls damp 0.9 | place:KOLKATA
+walls peel 0.45 | place:KOLKATA
+walls soot 0.4 | place:KOLKATA
+fresh 42 | place:KOLKATA
+walls damp 0.9 | place:YANGON
+walls peel 0.35 | place:YANGON
+fresh 45 | place:YANGON
+walls damp 0.8 | country:BANGLADESH
+walls damp 0.55 | place:HANOI
+
+# Dry lands: dust from the foot up
+walls dust 0.85 | place:CAIRO
+walls soot 0.55 | place:CAIRO
+fresh 42 | place:CAIRO
+cars 80 0.45 | place:CAIRO
+walls dust 0.9 | country:SUDAN, NIGER, CHAD
+walls dust 0.75 | country:MALI, MAURITANIA
+fresh 45 | country:SUDAN, NIGER, CHAD, MALI
+cars 80 0.45 | country:SUDAN, NIGER, CHAD, MALI
+
+# Big towns' soot
+walls soot 0.45 | place:LONDON
+fresh 72 | place:LONDON
+walls soot 0.4 | place:ISTANBUL, NEW_YORK
