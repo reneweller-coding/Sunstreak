@@ -360,7 +360,7 @@ ModelSheet plateSheet( int page )
     const std::vector<SheetPlate> all = sheetPlates();
     const float                   W = Cols * CellW, H = Rows * CellH;
     sheet.m_mesh.quad( Vector3{ -W * 2, 0.0f, -0.06f }, Vector3{ W * 2, 0.0f, -0.06f }, Vector3{ W * 2, H + 3.0f, -0.06f },
-                       Vector3{ -W * 2, H + 3.0f, -0.06f }, Color{ 74, 84, 100, 255 }, Mat{ 0.5f, 0.0f } );
+                       Vector3{ -W * 2, H + 3.0f, -0.06f }, Color{ 34, 40, 52, 255 }, Mat{ 0.1f, 0.0f } );
     const size_t from = static_cast<size_t>( std::max( 1, page ) - 1 ) * Cols * Rows;
     for ( size_t i = from; i < all.size() && i < from + Cols * Rows; ++i )
     {
@@ -368,7 +368,7 @@ ModelSheet plateSheet( int page )
         const float x = ( static_cast<float>( col ) - 0.5f * ( Cols - 1 ) ) * CellW;
         const float y = Floor + ( static_cast<float>( Rows - 1 - row ) + 0.5f ) * CellH;
         MeshBuilder one;
-        buildPlate( one, all[i].m_plate, all[i].m_rear, 0.75f );
+        buildPlate( one, all[i].m_plate, all[i].m_rear, 0.3f );
         sheet.m_mesh.append( one, Vector3{ x, y + 0.025f, 0.0f }, PI, 1.0f );
         std::vector<std::pair<Vector2, Vector2>> lines;
         const float width = textStrokes( all[i].m_label, lines );
@@ -383,7 +383,7 @@ ModelSheet plateSheet( int page )
             const float nx = -dy / len * t * 0.5f, ny = dx / len * t * 0.5f;
             sheet.m_mesh.quad( Vector3{ p.x - nx, p.y - ny, 0.0f }, Vector3{ q.x - nx, q.y - ny, 0.0f },
                                Vector3{ q.x + nx, q.y + ny, 0.0f }, Vector3{ p.x + nx, p.y + ny, 0.0f },
-                               Color{ 240, 240, 240, 255 }, Mat{ 0.8f, 0.0f } );
+                               Color{ 220, 220, 220, 255 }, Mat{ 0.3f, 0.0f } );
         }
     }
     sheet.m_fovY = 18.0f;

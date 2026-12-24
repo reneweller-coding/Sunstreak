@@ -473,7 +473,7 @@ void writeText( const Painter &paint, const std::string &text, float u0, float u
     for ( const Item &it : items )
     {
         if ( it.m_seal && seal ) *seal = { pen + it.m_width * sx * 0.5f, mid };
-        const float thick = std::max( 0.0035f, sy * ( it.m_traced ? 0.09f : 0.135f ) );
+        const float thick = std::max( 0.0018f, std::min( sy * ( it.m_traced ? 0.09f : 0.135f ), sx * 0.15f ) );
         const float left = pen + ( it.m_width - ( it.m_traced ? it.m_width - 0.12f : 0.667f ) ) * 0.5f * sx;
         for ( const SegmentT &s : it.m_lines )
         {
@@ -641,6 +641,10 @@ void buildPlate( MeshBuilder &out, const Plate &plate, bool rear, float glow )
     const Vector2     band = bandSize( size );
     const PlateDecor *code = decorOf( style, PlateDecorE::CODE );
     bool              codeDrawn = false;
+    // A sticker in the corner keeps what is written along the top clear of it.
+    const PlateDecor *sticker = decorOf( style, PlateDecorE::STICKER );
+    const bool        corner = sticker && sticker->m_side == PlateSideE::CORNER;
+    const float       clear = corner ? hw - size.y * 0.17f - size.x * 0.05f : hw * 0.9f;
     for ( const PlateDecor &d : style.m_decor )
     {
         if ( d.m_type != PlateDecorE::BAND ) continue;
@@ -681,7 +685,7 @@ void buildPlate( MeshBuilder &out, const Plate &plate, bool rear, float glow )
             const std::string &text = holdsCode && d.m_text.empty() ? plate.m_code : d.m_text;
             codeDrawn = codeDrawn || holdsCode;
             if ( !text.empty() )
-                writeText( paint, text, -hw * 0.9f, hw * 0.9f, ( v0 + v1 ) * 0.5f, band.y * 0.68f, -0.0135f, d.m_ink, 110 );
+                writeText( paint, text, -clear, clear, ( v0 + v1 ) * 0.5f, band.y * 0.68f, -0.0135f, d.m_ink, 110 );
         }
     }
     if ( code && !codeDrawn && !plate.m_code.empty() )
@@ -807,19 +811,22 @@ void buildPlate( MeshBuilder &out, const Plate &plate, bool rear, float glow )
         const float cap = std::min( h * ( plate.m_lines == 1 ? 0.74f : 0.8f ), size.y * 0.66f );
         const int   used = static_cast<int>( out.triangleCount() - start );
         const int   budget = ( PlateTriangles - used - 24 ) / ( plate.m_lines - k );
-        writeText( paint, text, left, right, mid, cap, -0.014f, ink, budget, &seal );
-        if ( emboss && static_cast<int>( out.triangleCount() - start ) < PlateTriangles / 2 )
-        {   // A light edge below and to the right, behind the letters.
-            const Painter under{ out, glow };
-            writeText( under, text, left + 0.0016f, right + 0.0016f, mid - 0.0016f, cap, -0.0136f,
-                       mix( face, Color{ 255, 255, 255, 255 }, 0.7f ), PlateTriangles / 4 );
+        const size_t before = out.triangleCount();
+        const bool  under = corner && k == 0 && !text.empty() && text[0] == PlateSmall;
+        const float from = under ? std::max( left, -clear ) : left, to = under ? std::min( right, clear ) : right;
+        writeText( paint, text, from, to, mid, cap, -0.014f, ink, budget, &seal );
+        const int letters = static_cast<int>( out.triangleCount() - before );
+        if ( emboss && static_cast<int>( out.triangleCount() - start ) + letters * plate.m_lines + 24 <= PlateTriangles )
+        {   // A light edge below and to the right, behind the letters, where the plate can bear it.
+            writeText( paint, text, from + 0.0016f, to + 0.0016f, mid - 0.0016f, cap, -0.0136f,
+                       mix( face, Color{ 255, 255, 255, 255 }, 0.7f ), budget );
         }
     }
     if ( seal.x < 1e8f )
     {
         const PlateDecor *s = decorOf( style, PlateDecorE::SEAL );
         const bool        tuv = rear && decorOf( style, PlateDecorE::TUV ) != nullptr;
-        const float       r = std::min( size.y * 0.16f, size.x * 0.028f );
+        const float       r = std::min( size.y * 0.16f, size.x * 0.045f );
         const float       v0 = tuv ? seal.y - r * 1.15f : seal.y - ( s ? r * 0.6f : 0.0f );
         if ( s )
         {

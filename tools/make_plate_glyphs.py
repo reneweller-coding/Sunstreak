@@ -12,6 +12,7 @@ on its own is also traced by itself. The fonts are those of tools/make_signs.py 
 
 Usage: py -3 tools/make_plate_glyphs.py [FONT_DIR ...]     (run again after data/plates.txt changed)
 """
+import glob
 import os
 import re
 import sys
@@ -95,16 +96,33 @@ def clean(lines):
     return out
 
 
-def data_runs(path):
-    """The runs beyond ASCII in the data, outside comments, with the line's country (for the CJK face)."""
+def place_countries(data):
+    """The country of every place, by the name on its road signs."""
+    out = {}
+    for path in glob.glob(os.path.join(data, 'places', '*.txt')):
+        for line in open(path, encoding='utf-8'):
+            if line.startswith('place '):
+                parts = [s.strip() for s in line.split('|')]
+                if len(parts) > 2:
+                    out[parts[1]] = parts[2]
+    return out
+
+
+def data_runs(path, places):
+    """The runs beyond ASCII in the data, outside comments, with the line's country (for the CJK face). A run that
+    stands on a Japanese line anywhere keeps Japan's forms."""
     runs = {}
     for line in open(path, encoding='utf-8'):
         line = line.split('#', 1)[0]
-        country = re.search(r'(?:country|region):([A-Z ]+)', line)
+        where = line.split('|', 1)[0]
+        country = re.search(r'(?:country|region):([^,/]+)', where)
         country = country.group(1).strip() if country else ''
+        place = re.search(r'place:([^,]+)', where)
+        if place:
+            country = places.get(place.group(1).strip(), country)
         for word in re.split(r'[\x00-\x7f]+', line):
-            if word:
-                runs.setdefault(word, country)
+            if word and (word not in runs or country == 'JAPAN'):
+                runs[word] = country
     return runs
 
 
@@ -113,7 +131,7 @@ def main():
         sys.exit('Pillow lacks raqm (HarfBuzz): Arabic and the Indic scripts would not be shaped')
     dirs = sys.argv[1:] + FONT_DIRS
     data = os.path.join(ROOT, 'data')
-    runs = data_runs(os.path.join(data, 'plates.txt'))
+    runs = data_runs(os.path.join(data, 'plates.txt'), place_countries(data))
     wanted = {}
     for text in BASE:
         wanted.setdefault(text, '')
@@ -124,7 +142,8 @@ def main():
         wanted[text] = country
         for c in rest:
             if not unicodedata.combining(c) and unicodedata.category(c)[0] != 'M':
-                wanted.setdefault(c, country)
+                if country == 'JAPAN' or c not in wanted or not wanted[c]:
+                    wanted[c] = country
     rows = ['# Signs of the number plates, traced from the Noto fonts (SIL Open Font License 1.1, docs/OFL-Noto.txt)',
             '# by tools/make_plate_glyphs.py; do not edit.',
             '# TEXT|width|x,y x,y;x,y ...   in 64ths of an em, x from the left of the ink, y up from the baseline']

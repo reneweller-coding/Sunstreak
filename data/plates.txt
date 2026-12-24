@@ -664,11 +664,11 @@ plate country:USA | AAA-9999 | wide | face F2F2EC ink 1A2450 | band top F2F2EC U
 plate country:ALASKA | $/AAA_999 | wide | face FFB612 ink 0F204B | motif star 0F204B; sticker corner C8302A; nofront | share 60
 plate country:ALASKA | $/AAA_999 | wide | face B7A6D6 ink 141414 | motif mountain 4A3A6A; sticker corner C8302A; nofront | share 40
 plate country:HAWAII | $/AAA_999 | wide | face F2F2EC ink 141414 | motif wave 9AD0E8; sticker corner C8302A
-plate region:USA/ALABAMA | $/\1A99AAA:3 $/\1A9999A:2 $/\3A99AAA:1 | wide | face F2F2EC ink 141414 | band top F2F2EC ALABAMA ink 1D2A5B; motif wave 9FC8E8; sticker corner C8302A; nofront
+plate region:USA/ALABAMA | \1A99AAA:3 \1A9999A:2 \3A99AAA:1 | wide | face F2F2EC ink 141414 | band top F2F2EC ALABAMA ink 1D2A5B; motif wave 9FC8E8; sticker corner C8302A; nofront
 plate region:USA/ALASKA | $/AAA_999 | wide | face FFB612 ink 0F204B | motif star 0F204B; sticker corner C8302A; nofront | share 60
 plate region:USA/ALASKA | $/AAA_999 | wide | face B7A6D6 ink 141414 | motif mountain 4A3A6A; sticker corner C8302A; nofront | share 40
 plate region:USA/ARIZONA | $/AAA9AA:3 $/AAA9999:2 | wide | face E89A5A fade 9FD6E8 ink 0B4A32 | motif cactus 5A3A6A; sticker corner C8302A; nofront
-plate region:USA/ARKANSAS | $/AAA_99A:2 $/999_AAA:3 | wide | face F2F2EC fade 9FC8E8 ink 141414 | band top F2F2EC ARKANSAS ink 7A1F1F; motif star D8E0F0; sticker corner C8302A; nofront
+plate region:USA/ARKANSAS | AAA_99A:2 999_AAA:3 | wide | face F2F2EC fade 9FC8E8 ink 141414 | band top F2F2EC ARKANSAS ink 7A1F1F; motif star D8E0F0; sticker corner C8302A; nofront
 plate region:USA/CALIFORNIA | $/1AAA999:9 $/999AAA9:1 | wide | face F2F2EC ink 1A2450 | sticker corner C8302A
 plate region:USA/COLORADO | $/AAA-A99:2 $/AAA-999:1 | wide | face F2F2EC ink 0B5A3C | motif mountain 2E7D4F; sticker corner C8302A
 plate region:USA/CONNECTICUT | $/AA_99999 | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | sticker corner C8302A
@@ -712,7 +712,7 @@ plate region:USA/OKLAHOMA | $/AAA-999 | wide | face B22234 ink F2F2EC | sticker 
 plate region:USA/OKLAHOMA | $/AAA-999 | wide | face 1F6FA8 ink F2F2EC | sticker corner C8302A; nofront | share 30
 plate region:USA/OREGON | $/999_AAA | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | motif tree 3A6B45; sticker corner C8302A
 plate region:USA/PENNSYLVANIA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | line top 0A2A6C; line bottom F7C800; sticker corner C8302A; nofront | share 75
-plate region:USA/PENNSYLVANIA | $/AAA-9999 | wide | face F0E8D0 ink 0A2A6C | band top F0E8D0 PENNSYLVANIA ink C8102E; sticker corner C8302A; nofront | share 25
+plate region:USA/PENNSYLVANIA | AAA-9999 | wide | face F0E8D0 ink 0A2A6C | band top F0E8D0 PENNSYLVANIA ink C8102E; sticker corner C8302A; nofront | share 25
 plate region:USA/RHODE ISLAND | $/9AA_999 | wide | face BFE0F0 ink 0A2A6C | motif wave 4A80B0; sticker corner C8302A | share 60
 plate region:USA/RHODE ISLAND | $/AA-999 | wide | face F2F2EC ink 0A2A6C | motif wave A0A8B0; sticker corner C8302A | share 40
 plate region:USA/SOUTH CAROLINA | $/999AAA | wide | face F2F2EC ink 141414 | sticker corner C8302A; nofront | share 50
@@ -743,7 +743,7 @@ plate region:CANADA/PRINCE EDWARD ISLAND | $/999*AAA | wide | face F2F2EC ink 0B
 plate region:CANADA/PRINCE EDWARD ISLAND | $/99*9AA | wide | face F2F2EC ink 7A5A3A | sticker corner C8302A; seal 0B5A3C B04A3A; nofront | share 20
 plate region:CANADA/QUEBEC | $/AAA_99A:1 $/A99_AAA:4 | wide | face F2F2EC ink 0A3A8C | sticker corner C8302A; nofront
 plate region:CANADA/SASKATCHEWAN | $/999_AAA | wide | face F2F2EC ink 00572E | motif hills C8D890; sticker corner C8302A; nofront
-plate region:CANADA/YUKON | $/AAA99 | wide | face F2F2EC ink 141414 | band bottom 8FC8E8 YUKON ink C8102E; sticker corner C8302A; nofront
+plate region:CANADA/YUKON | AAA99 | wide | face F2F2EC ink 141414 | band bottom 8FC8E8 YUKON ink C8102E; sticker corner C8302A; nofront
 
 # ---------------------------------------------------------------------------------------------- Australia and New Zealand
 plate country:AUSTRALIA | AAA·999 | wide | face F2F2EC ink 141414 rim 141414 | emboss

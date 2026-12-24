@@ -509,23 +509,6 @@ bool forbidden( const std::string &group )
 }
 
 /**
- * @brief Whether a state of North America gives no plate for the front.
- * @param[in] region  its name
- * @return true if only the rear has one
- */
-bool rearOnly( const char *region )
-{
-    static const char *const list[] = {
-        "ALABAMA", "ARIZONA", "ARKANSAS", "DELAWARE", "FLORIDA", "GEORGIA", "INDIANA", "KANSAS", "KENTUCKY",
-        "LOUISIANA", "MICHIGAN", "MISSISSIPPI", "NEW MEXICO", "NORTH CAROLINA", "OKLAHOMA", "PENNSYLVANIA",
-        "SOUTH CAROLINA", "TENNESSEE", "WEST VIRGINIA", "ALBERTA", "SASKATCHEWAN", "NEW BRUNSWICK", "NOVA SCOTIA",
-        "PRINCE EDWARD ISLAND", "QUEBEC", "NORTHWEST TERRITORIES", "YUKON", "NUNAVUT"
-    };
-    return region && std::find_if( std::begin( list ), std::end( list ),
-                                   [&]( const char *s ) { return std::string( s ) == region; } ) != std::end( list );
-}
-
-/**
  * @brief Writes a pattern out.
  * @param[in]     pattern  the pattern
  * @param[in]     car      the car's home
@@ -622,7 +605,6 @@ Plate fill( int style, const PlateContext &car, PlateKindE kind, uint64_t seed, 
     p.m_country = car.m_country ? car.m_country : "";
     p.m_year = year + static_cast<int>( hash64( seed + 13 ) % 3 );
     p.m_month = 1 + static_cast<int>( hash64( seed + 14 ) % 12 );
-    p.m_frontless = rearOnly( car.m_region );
     for ( const PlateDecor &deco : s.m_decor ) p.m_frontless = p.m_frontless || deco.m_type == PlateDecorE::NOFRONT;
 
     // The local code: the line of its place, region or country; else the country's codes together.

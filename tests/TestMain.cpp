@@ -1019,6 +1019,17 @@ int main()
                     farOver += far.triangleCount() > static_cast<size_t>( PlateFarTriangles ) ? 1 : 0;
                 }
             }
+            // Some states give no plate for the front; an older series keeps its share beside the present one.
+            PlateContext florida = plateContextOf( "USA" ), california = florida;
+            florida.m_region = "FLORIDA";
+            california.m_region = "CALIFORNIA";
+            const PlateContext portugal = plateContextOf( "PORTUGAL" );
+            int                older = 0;
+            for ( uint64_t seed = 1; seed <= 1000; ++seed )
+                older += plateStyle( plateFor( portugal, PlateKindE::CAR, seed * 7919, 2026 ).m_style ).m_share == 45.0f ? 1 : 0;
+            check( plateFor( florida, PlateKindE::CAR, 5, 2026 ).m_frontless &&
+                       !plateFor( california, PlateKindE::CAR, 5, 2026 ).m_frontless && older > 370 && older < 530,
+                   "no front plate where a state gives none; the series keep their shares" );
             std::printf( "      plates: most %d triangles near\n", static_cast<int>( most ) );
             check( empty == 0 && over == 0 && farOver == 0, "every place has a plate, within its triangles" );
         }
