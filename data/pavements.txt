@@ -187,3 +187,15 @@ BRICK    | place:ANTANANARIVO | 9A6A50 7A4E3A | size=0.4
 SETTS    | place:DAMASCUS | B0A288 7A6C58 | size=0.3
 SLABS    | place:AMMAN | DCD4C0 B4AA94 | size=0.6
 TILES    | place:MUSCAT | E8E0D0 B8A890 | kerb=F2F2EC,C8102E | size=0.5
+
+# Capitals G
+SETTS    | place:SOFIA        | D8B43C B08C28 | size=0.3
+SLABS    | place:SKOPJE       | D4CCBC ACA494 | size=0.7
+HEX      | place:PRISTINA     | A89C94 847A74 | size=0.4
+CHECKER  | place:TIRANA       | C8BCAC A89480 | size=0.6
+SLABS    | place:PODGORICA    | DCD4C0 B4AA94 | size=0.6
+SLABS    | place:CHISINAU     | B8B4AC 969288 | size=0.6
+TILES    | place:MINSK        | B0B0B4 8A8C92 | size=0.5
+CHECKER  | place:THESSALONIKI | D8D0BC B8AC94 | size=0.5
+TILES    | place:YEREVAN      | D09C8C A87468 | size=0.6
+SETTS    | place:NICOSIA      | D0B488 A48C64 | size=0.3

@@ -551,3 +551,23 @@ lamp       | place:DRESDEN, place:FRANKFURT | LAMP_CANDELABRA | reach=0
 wires      | place:MILAN, place:ZURICH, place:BRUSSELS | tram
 tree       | place:LYON, place:MARSEILLE, place:MILAN, place:GLASGOW | PLANE
 tree       | place:ROTTERDAM, place:ZURICH, place:DRESDEN, place:FRANKFURT | LINDEN
+
+# Capitals G
+lamp      | place:SOFIA, place:CHISINAU, place:YEREVAN, place:MINSK | LAMP_CANDELABRA | reach=0
+lamp      | place:SKOPJE, place:TIRANA | LAMP_GLOBES | reach=0
+lamp      | place:PRISTINA, place:PODGORICA | PLAIN
+lamp      | place:NICOSIA | LAMP_WALL_LANTERN | reach=0.6
+wires     | place:SOFIA | tram
+wires     | place:CHISINAU, place:MINSK | tram
+wires     | place:SKOPJE, place:TIRANA, place:PODGORICA, place:YEREVAN | none
+wires     | place:PRISTINA, place:NICOSIA | loose
+tree      | place:SOFIA | LINDEN*2 MAPLE
+tree      | place:SKOPJE | PLANE LINDEN
+tree      | place:PRISTINA | PLANE*3 LINDEN
+tree      | place:TIRANA | PALM*2 PLANE
+tree      | place:PODGORICA | CYPRESS ORANGE PLANE
+tree      | place:CHISINAU | LINDEN
+tree      | place:MINSK | none
+tree      | place:THESSALONIKI | PALM PLANE ORANGE
+tree      | place:YEREVAN | PLANE*2 POPLAR
+tree      | place:NICOSIA | PALM*2 ORANGE CYPRESS

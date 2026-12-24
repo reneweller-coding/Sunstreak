@@ -154,3 +154,10 @@ temple_bell    | place:THIMPHU | town | dawn,day,dusk | 0.18 | 0.55 | 400
 # World cities D
 ship_horn      | place:KARACHI, place:DHAKA, place:BUSAN, place:WELLINGTON | town | any | 0.10 | 0.45 | 900
 temple_bell    | place:ULAANBAATAR, place:CHENGDU | town | dawn,day,dusk | 0.20 | 0.55 | 400
+
+# Capitals G
+tram_bell      | place:SOFIA, place:CHISINAU | town | dawn,day,dusk,night | 0.30 | 0.55 | 350
+church_bells   | place:SOFIA, place:NICOSIA | town | dawn,day,dusk | 0.20 | 0.60 | 500
+market         | place:SKOPJE | town | day,dusk | 0.30 | 0.50 | 200
+ship_horn      | place:THESSALONIKI | town | any | 0.10 | 0.45 | 900
+seagulls       | place:THESSALONIKI | town | dawn,day,dusk | 0.30 | 0.55 | 350
