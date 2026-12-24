@@ -536,37 +536,49 @@ plate country:CUBA | B_999_999 | long | face F2F2EC ink 141414 rim 141414 | band
 plate country:DOMINICAN REPUBLIC | A999999:5 G999999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC DOMINICANA ink 0A3A8C; emboss
 plate country:HAITI | AA-99999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC HAITI ink 00209F; emboss
 plate country:HAITI | AA-99999 | wide | face E06060 ink 141414 rim 141414 fade F2F2EC | band top F2F2EC HAITI ink 00209F; emboss | for taxi bus
-plate country:JAMAICA | 9999_AA:5 AA_9999:1 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
-plate country:JAMAICA | PP_9999 | long | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi bus
-plate country:BAHAMAS | AA_9999:5 99999:2 | wide | face F2F2EC ink 00778B rim 00778B | motif wave 8FD8E0; emboss
-plate country:BARBADOS | A\A999 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
-plate country:BARBADOS | Z_999:2 ZR_99:2 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for taxi bus
+plate country:JAMAICA | 9999_AA:5 AA_9999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:JAMAICA | PA_9999:3 9999_PA:1 | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi bus
+plate country:JAMAICA | CA_9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:BAHAMAS | AA_9999 | wide | face F2F2EC ink 00778B rim 00778B | motif wave 8FD8E0; line bottom 00778B; emboss
+plate country:BARBADOS | M_9999:3 M\A_999:2 X_9999:2 X\A_999:1 G_999:1 S_999:1 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:BARBADOS | Z_999:2 ZR_99:2 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for taxi
+plate country:BARBADOS | BM_999 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for bus
 plate country:TRINIDAD AND TOBAGO | PDA_9999:3 PCB_9999:2 PBA_9999:1 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:TRINIDAD AND TOBAGO | HCB_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi
-plate country:ANTIGUA AND BARBUDA | A_99999 | long | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:SAINT KITTS AND NEVIS | P_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:DOMINICA | AA999:3 99999:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:SAINT LUCIA | P\A_9999:3 PB_9999:2 PF_9999:1 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:SAINT VINCENT | P_A999:2 PA_999:3 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
-plate country:GRENADA | PAA999:2 PAB999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+plate country:TRINIDAD AND TOBAGO | HCB_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi bus
+plate country:TRINIDAD AND TOBAGO | TCA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:ANTIGUA AND BARBUDA | A_9999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:ANTIGUA AND BARBUDA | A_9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:SAINT KITTS AND NEVIS | P_9999:3 P\A_9999:2 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:DOMINICA | PA_999:3 P_9999:2 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:DOMINICA | PA_999:3 P_9999:2 | wide | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | share 30
+plate country:SAINT LUCIA | P\A_9999:3 PB_9999:2 PF_9999:1 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:SAINT LUCIA | TX_9999 | wide | face 0A3A8C ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:SAINT LUCIA | M_9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | for bus
+plate country:SAINT VINCENT | PA_999:3 P_9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+plate country:SAINT VINCENT | PA_999:3 P_9999:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | share 40
+plate country:GRENADA | PAA999:2 PAB999:2 | wide | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
 
 # ---------------------------------------------------------------------------------------------- The Pacific
-letters country:FIJI | ABCDEFGHJKLMNPRSTUVWXY
-plate country:FIJI | AA_999 | long | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:FIJI | L\T_9999 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi  # from memory
-plate country:FRENCH POLYNESIA | 999999_P | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
-plate country:PAPUA NEW GUINEA | B\AA_999:3 BCF_999:3 LAA_999:2 | long | face F2F2EC ink 141414 rim 141414 | emboss
-plate country:SAMOA | 99999:3 9999:1 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
-plate country:SOLOMON ISLANDS | M\A-9999:3 MB-9999:2 | long | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
-plate country:VANUATU | AAAA_9 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:TONGA | C_99999:4 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:TONGA | T_9999 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | for taxi  # from memory
+plate country:FIJI | AA_999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:FIJI | LT_9999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi  # unconfirmed
+plate country:FRENCH POLYNESIA | 999999_P | long | face F7C800 rear F2F2EC ink 141414 rim 141414 | emboss
+plate country:PAPUA NEW GUINEA | B\AA_999:3 BCF_999:3 LAA_999:2 | wide | face F2F2EC ink 141414 rim 141414 | emboss | share 60
+plate country:PAPUA NEW GUINEA | B\AA_999:3 BCF_999:3 LAA_999:2 | long | face F2F2EC ink 141414 rim 141414 | flag left H 000000 CE1126; emboss | share 40
+plate country:SAMOA | 9999:3 99999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:SOLOMON ISLANDS | M\A-9999:3 MB-9999:2 | wide | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:VANUATU | 99999:2 9999:2 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:TONGA | C_99999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:TONGA | T_9999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:TONGA | J_9999:2 L_9999:2 H_9999:1 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:TONGA | B_999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for bus
 plate country:KIRIBATI | AAA/999 | half | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:TUVALU | AA9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:NAURU | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
-plate country:MARSHALL ISLANDS | 9999 | wide | face F2F2EC ink 0A3A8C | motif wave 8FD8E0; emboss  # from memory
-plate country:MICRONESIA | 9999 | wide | face F2F2EC ink 0A3A8C | motif wave 8FD8E0; emboss  # from memory
-plate country:PALAU | 99999 | wide | face DDF2E0 ink 00572E rim 00572E | motif wave 9AD0C0; emboss
+plate country:TUVALU | AA9999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:NAURU | AAA_999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:MARSHALL ISLANDS | 9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss
+plate country:MICRONESIA | 9999 | wide | face F2F2EC ink 141414 rim 141414 | motif wave 8FD8E0; emboss | share 50
+plate country:MICRONESIA | 9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | share 25
+plate country:MICRONESIA | 9999 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | share 25
+plate country:PALAU | 99999 | wide | face DDF2E0 ink 00572E rim 00572E | motif wave 9AD0C0; emboss  # unconfirmed
 
 # ---------------------------------------------------------------------------------------------- North America and Mexico
 # The states' and provinces' present standard plates, as colours, a faint motif and the name; no slogans, no drawings
