@@ -35,7 +35,9 @@
 #include "Track.h"
 #include "Vehicles.h"
 #include "Train.h"
+#include "Upload.h"
 #include "Verge.h"
+#include "World.h"
 
 #include <tuple>
 #include <map>
@@ -4871,6 +4873,56 @@ int main()
             std::fprintf( out, "%s %zu %zu\n", sh.m_name.c_str(), m.triangleCount(), far.triangleCount() );
         }
         std::fclose( out );
+    }
+    {   // Out of view is not drawn, and only what is out of view: the box round a chunk holds all of its meshes.
+        BakedChunk c;
+        c.m_ground.tri( { -40, 0, 0 }, { 40, 0, 0 }, { 0, 0, 80 }, WHITE );
+        c.m_scenery.tri( { 200, 30, 10 }, { 210, 0, 10 }, { 200, 0, 20 }, WHITE );
+        c.m_glass.tri( { 0, -12, 5 }, { 1, -12, 5 }, { 0, -12, 6 }, WHITE );
+        boundChunk( c );
+        bool holds = true;
+        for ( const MeshBuilder *m : { &c.m_ground, &c.m_scenery, &c.m_glass } )
+            for ( size_t i = 0; i + 2 < m->positions().size(); i += 3 )
+            {
+                const float *p = &m->positions()[i];
+                holds = holds && p[0] >= c.m_bounds.m_min.x && p[0] <= c.m_bounds.m_max.x && p[1] >= c.m_bounds.m_min.y &&
+                        p[1] <= c.m_bounds.m_max.y && p[2] >= c.m_bounds.m_min.z && p[2] <= c.m_bounds.m_max.z;
+            }
+        check( holds, "a chunk's box holds everything of it" );
+        const ViewVolume view = ViewVolume::of( { 0, 0, 1 }, { 0, 1, 0 }, 60.0f, 16.0f / 9.0f, 0.3f, 2600.0f, 2.2e-5f );
+        auto             at = [&]( float x, float y, float z )
+        { return view.sees( Bounds{ { x - 1, y - 1, z - 1 }, { x + 1, y + 1, z + 1 } } ); };
+        check( at( 0, 0, 100 ) && at( 0, 0, 2000 - 100 ) && !at( 0, 0, -100 ) && !at( 500, 0, 100 ) &&
+                   !at( -500, 0, 100 ) && !at( 0, 300, 100 ) && !at( 0, 0, 3000 ),
+               "only what lies in the view's pyramid counts as seen" );
+        // Far off, the bend pulls a high thing down into view, and the test knows it.
+        check( at( 0, 595, 1000 ) && !at( 0, 700, 1000 ), "the planet bend is in the test of what is seen" );
+        const LightVolume sun{ { 0, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, 80.0f };
+        check( sun.sees( Bounds{ { 70, 0, 0 }, { 90, 5, 5 } } ) && !sun.sees( Bounds{ { 90, 0, 0 }, { 95, 5, 5 } } ) &&
+                   !sun.sees( Bounds{} ),
+               "the shadow map takes what reaches into its square" );
+    }
+    {   // A chunk's vertex data goes in slices: all of it, in order, never more than the budget at once.
+        const std::vector<size_t> sizes = { 2500, 0, 700, 1000 };
+        UploadCursor              at;
+        std::vector<size_t>       gone( sizes.size(), 0 );
+        bool                      ordered = true, done = false;
+        size_t                    last = 0;
+        int                       frames = 0;
+        for ( ; !done && frames < 20; ++frames )
+        {
+            size_t now = 0;
+            done = at.advance( sizes, 1024,
+                               [&]( size_t stream, size_t offset, size_t bytes )
+                               {
+                                   ordered = ordered && stream >= last && offset == gone[stream];
+                                   last = stream;
+                                   gone[stream] += bytes;
+                                   now += bytes;
+                               } );
+            ordered = ordered && now <= 1024;
+        }
+        check( done && ordered && gone == sizes && frames == 5, "a chunk's data is copied whole, in order, a budget at a time" );
     }
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;

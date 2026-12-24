@@ -30,6 +30,8 @@
 #include <cstring>
 #include <iterator>
 #include <mutex>
+#include <array>
+#include <cstdint>
 #include <unordered_map>
 
 namespace sunstreak
@@ -687,16 +689,9 @@ void World::clear()
         m_requested = -1;
     }
     m_ready.clear();
-    for ( Chunk &c : m_chunks )
-    {
-        UnloadMesh( c.m_ground );
-        UnloadMesh( c.m_props );
-        UnloadMesh( c.m_scenery );
-        UnloadMesh( c.m_sceneryFar );
-        UnloadMesh( c.m_glass );
-        UnloadMesh( c.m_decals );
-        UnloadMesh( c.m_life );
-    }
+    if ( m_pending ) unload( m_pending->m_chunk );
+    m_pending.reset();
+    for ( Chunk &c : m_chunks ) unload( c );
     m_chunks.clear();
 }
 
@@ -728,19 +723,72 @@ void World::work()
     }
 }
 
-void World::upload( BakedChunk &baked )
+namespace
 {
-    Chunk c;
-    c.m_index = baked.m_index;
-    c.m_origin = baked.m_origin;
-    c.m_bounds = baked.m_bounds;
-    c.m_ground = baked.m_ground.upload();
-    c.m_props = baked.m_props.upload();
-    c.m_scenery = baked.m_scenery.upload();
-    c.m_sceneryFar = baked.m_sceneryFar.upload();
-    c.m_glass = baked.m_glass.upload();
-    c.m_decals = baked.m_decals.upload();
-    c.m_life = baked.m_life.upload();
+
+/**
+ * @brief The seven meshes of a chunk, in the order their data is copied.
+ * @param[in] c  the chunk
+ * @return the meshes
+ */
+std::array<Mesh *, 7> meshesOf( Chunk &c )
+{
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
+}
+
+/**
+ * @brief Their triangles, in the same order.
+ * @param[in] c  the baked chunk
+ * @return the builders
+ */
+std::array<const MeshBuilder *, 7> buildersOf( const BakedChunk &c )
+{
+    return { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life };
+}
+
+/**
+ * @brief Frees a chunk's meshes.
+ * @param[in,out] c  the chunk
+ */
+void unload( Chunk &c )
+{
+    for ( Mesh *m : meshesOf( c ) ) UnloadMesh( *m );
+}
+
+}   // namespace
+
+void World::startUpload( BakedChunk &&baked )
+{
+    m_pending = std::make_unique<Pending>();
+    Pending &p = *m_pending;
+    p.m_baked = std::move( baked );
+    p.m_chunk.m_index = p.m_baked.m_index;
+    p.m_chunk.m_origin = p.m_baked.m_origin;
+    p.m_chunk.m_bounds = p.m_baked.m_bounds;
+    const auto meshes = meshesOf( p.m_chunk );
+    const auto builders = buildersOf( p.m_baked );
+    for ( size_t i = 0; i < meshes.size(); ++i )
+    {
+        *meshes[i] = builders[i]->reserve();
+        for ( size_t k = 0; k < MeshBuilder::Streams; ++k ) p.m_sizes.push_back( builders[i]->streamBytes( k ) );
+    }
+}
+
+bool World::finishUpload( size_t &budget )
+{
+    Pending   &p = *m_pending;
+    const auto meshes = meshesOf( p.m_chunk );
+    const auto builders = buildersOf( p.m_baked );
+    const bool whole = p.m_cursor.advance( p.m_sizes, budget,
+                                           [&]( size_t stream, size_t offset, size_t bytes )
+                                           {
+                                               const size_t i = stream / MeshBuilder::Streams;
+                                               builders[i]->fill( *meshes[i], stream % MeshBuilder::Streams, offset, bytes );
+                                               budget -= bytes;
+                                           } );
+    if ( !whole ) return false;
+    BakedChunk &baked = p.m_baked;
+    Chunk      &c = p.m_chunk;
     c.m_chimneys = std::move( baked.m_chimneys );
     c.m_movers = std::move( baked.m_movers );
     c.m_colliders = std::move( baked.m_colliders );
@@ -752,6 +800,8 @@ void World::upload( BakedChunk &baked )
     m_buildMaxMs = std::max( m_buildMaxMs, baked.m_ms );
     m_buildTotalMs += baked.m_ms;
     ++m_buildCount;
+    m_pending.reset();
+    return true;
 }
 
 double World::keptBehind( const Track &track, double s )
@@ -771,14 +821,14 @@ void World::update( Track &track, double s, int maxBuilds )
     const long lastWanted = static_cast<long>( std::floor( ( s + ViewDistance ) / ChunkLength ) );
     while ( !m_chunks.empty() && m_chunks.front().m_index < firstWanted )
     {
-        UnloadMesh( m_chunks.front().m_ground );
-        UnloadMesh( m_chunks.front().m_props );
-        UnloadMesh( m_chunks.front().m_scenery );
-        UnloadMesh( m_chunks.front().m_sceneryFar );
-        UnloadMesh( m_chunks.front().m_glass );
-        UnloadMesh( m_chunks.front().m_decals );
-        UnloadMesh( m_chunks.front().m_life );
+        unload( m_chunks.front() );
         m_chunks.pop_front();
+    }
+    // A chunk on its way that the car has left behind is dropped, too.
+    if ( m_pending && m_pending->m_chunk.m_index < firstWanted )
+    {
+        unload( m_pending->m_chunk );
+        m_pending.reset();
     }
     long next = m_chunks.empty() ? firstWanted : m_chunks.back().m_index + 1;
     // A chunk the car is about to reach is baked here if the worker has not delivered it (never in practice).
@@ -790,7 +840,9 @@ void World::update( Track &track, double s, int maxBuilds )
         buildChunk( track, baked );
         boundChunk( baked );
         baked.m_ms = std::chrono::duration<float, std::milli>( std::chrono::steady_clock::now() - b0 ).count();
-        upload( baked );
+        startUpload( std::move( baked ) );
+        size_t all = SIZE_MAX;
+        finishUpload( all );
     };
 
     bool hasWorker;
@@ -823,21 +875,36 @@ void World::update( Track &track, double s, int maxBuilds )
         m_wake.notify_one();
         for ( BakedChunk &b : arrived ) m_ready[b.m_index] = std::move( b );
         while ( !m_ready.empty() && m_ready.begin()->first < next ) m_ready.erase( m_ready.begin() );
-        for ( int uploaded = 0; uploaded < std::max( 1, maxBuilds ) && next <= lastWanted; ++next )
+        if ( m_pending && m_pending->m_chunk.m_index != next )
+        {   // Its place is taken (a jump along the road): it is of no use any more.
+            unload( m_pending->m_chunk );
+            m_pending.reset();
+        }
+        // Chunks arrive far ahead, so their data can go over several frames without anything popping up.
+        size_t budget = UploadBudget;
+        for ( int uploaded = 0; uploaded < std::max( 1, maxBuilds ) && next <= lastWanted; ++next, ++uploaded )
         {
-            auto it = m_ready.find( next );
-            if ( it != m_ready.end() )
+            // The car is close to the end of the world: no waiting, for the worker or for the budget.
+            const bool urgent = static_cast<double>( next ) * ChunkLength - s <= 250.0;
+            if ( !m_pending )
             {
-                upload( it->second );
-                m_ready.erase( it );
-                ++uploaded;
-                continue;
+                auto it = m_ready.find( next );
+                if ( it != m_ready.end() )
+                {
+                    startUpload( std::move( it->second ) );
+                    m_ready.erase( it );
+                }
+                else if ( urgent )
+                {
+                    bakeHere( next );
+                    ++m_syncBuilds;
+                    continue;
+                }
+                else
+                    break;
             }
-            // Not there yet: wait for it unless the car is close to the end of the world.
-            if ( static_cast<double>( next ) * ChunkLength - s > 250.0 ) break;
-            bakeHere( next );
-            ++m_syncBuilds;
-            ++uploaded;
+            size_t all = SIZE_MAX;
+            if ( !finishUpload( urgent ? all : budget ) ) break;
         }
     }
     m_buildMs = std::chrono::duration<float, std::milli>( std::chrono::steady_clock::now() - t0 ).count();

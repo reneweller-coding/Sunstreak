@@ -341,6 +341,32 @@ public:
      */
     Bounds bounds() const;
 
+    /** @brief The vertex buffers of a mesh: position, material, normal, colour, shade and sway. */
+    static constexpr size_t Streams = 5;
+
+    /**
+     * @brief The bytes of one of the vertex buffers.
+     * @param[in] stream  which, below Streams
+     * @return the bytes
+     */
+    size_t streamBytes( size_t stream ) const;
+
+    /**
+     * @brief The mesh with its vertex buffers made but not filled, and no copy of the data on the processor's side.
+     *        fill() brings the data over, in as many slices as wanted.
+     * @return the mesh (empty if there is no triangle)
+     */
+    Mesh reserve() const;
+
+    /**
+     * @brief Copies a slice of one vertex buffer's data to the GPU.
+     * @param[in] mesh    what reserve() returned
+     * @param[in] stream  which buffer
+     * @param[in] offset  the first byte
+     * @param[in] bytes   how many
+     */
+    void fill( const Mesh &mesh, size_t stream, size_t offset, size_t bytes ) const;
+
     /**
      * @brief Makes the vertices from one on larger or smaller about a point, and moves them (a head on its neck).
      * @param[in] first  the first vertex concerned

@@ -8,6 +8,8 @@
 #include "MathUtil.h"
 #include "Rng.h"
 
+#include <rlgl.h>
+
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -648,6 +650,66 @@ void MeshBuilder::clear()
     m_uv2.clear();
     m_stood.clear();
     m_afar.reset();
+}
+
+namespace
+{
+
+/** @brief Where each of the vertex buffers goes: raylib's attribute places, as UploadMesh uses them. */
+struct StreamLayout
+{
+    int  m_place;        ///< the attribute's place in the shader
+    int  m_components;   ///< values per vertex
+    int  m_type;         ///< RL_FLOAT or RL_UNSIGNED_BYTE
+    bool m_normalized;   ///< bytes read as 0..1
+};
+
+constexpr StreamLayout Layout[MeshBuilder::Streams] = {
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_POSITION, 3, RL_FLOAT, false },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD, 2, RL_FLOAT, false },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_NORMAL, 3, RL_FLOAT, false },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_COLOR, 4, RL_UNSIGNED_BYTE, true },
+    { RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD2, 2, RL_FLOAT, false },
+};
+
+constexpr int VertexBufferSlots = 9;   ///< at least raylib's MAX_MESH_VERTEX_BUFFERS: UnloadMesh walks that many
+
+}   // namespace
+
+size_t MeshBuilder::streamBytes( size_t stream ) const
+{
+    const size_t perVertex = static_cast<size_t>( Layout[stream].m_components ) *
+                             ( Layout[stream].m_type == RL_FLOAT ? sizeof( float ) : 1 );
+    return vertexCount() * perVertex;
+}
+
+Mesh MeshBuilder::reserve() const
+{
+    Mesh      mesh = { 0 };
+    const int n = static_cast<int>( vertexCount() );
+    if ( n == 0 ) return mesh;
+    mesh.vertexCount = n;
+    mesh.triangleCount = n / 3;
+    mesh.vboId = static_cast<unsigned *>( MemAlloc( VertexBufferSlots * sizeof( unsigned ) ) );
+    mesh.vaoId = rlLoadVertexArray();
+    rlEnableVertexArray( mesh.vaoId );
+    for ( size_t k = 0; k < Streams; ++k )
+    {
+        const StreamLayout &l = Layout[k];
+        mesh.vboId[l.m_place] = rlLoadVertexBuffer( nullptr, static_cast<int>( streamBytes( k ) ), false );
+        rlSetVertexAttribute( static_cast<unsigned>( l.m_place ), l.m_components, l.m_type, l.m_normalized, 0, 0 );
+        rlEnableVertexAttribute( static_cast<unsigned>( l.m_place ) );
+    }
+    rlDisableVertexArray();
+    rlDisableVertexBuffer();
+    return mesh;
+}
+
+void MeshBuilder::fill( const Mesh &mesh, size_t stream, size_t offset, size_t bytes ) const
+{
+    const void *data[Streams] = { m_pos.data(), m_uv.data(), m_nrm.data(), m_col.data(), m_uv2.data() };
+    rlUpdateVertexBuffer( mesh.vboId[Layout[stream].m_place], static_cast<const char *>( data[stream] ) + offset,
+                          static_cast<int>( bytes ), static_cast<int>( offset ) );
 }
 
 Bounds MeshBuilder::bounds() const
