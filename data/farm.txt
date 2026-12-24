@@ -1,0 +1,55 @@
+# What stands on the farmland (src/FarmPlace.h): the shapes of data/landmarks placed by the field (data/fields.txt).
+#
+#   SHAPE | WHERE | MONTHS | CROPS | CHANCE | SPOT
+#
+# WHERE is written as data/README.txt says, MONTHS as in data/crops.txt, CROPS are its looks or any. CHANCE is the share
+# of such fields that have it. SPOT: cover (the field is this: tiled over it, the crop gone), yard (a farmstead, once,
+# the crop gone), rows (tiled along the field over its crop), edge (once at the field's near edge), scatter (once
+# inside it). Of the cover, yard and rows lines a field takes one at most; of the edge and scatter lines one too.
+
+# --- Glass, plastic and foil
+GLASSHOUSE_FARM | country:NETHERLANDS | all | any | 0.25 | cover
+GLASSHOUSE_FARM | country:BELGIUM, DENMARK | all | any | 0.08 | cover
+PLASTIC_SHEDS | region:SPAIN/ANDALUSIA, MURCIA | all | any | 0.35 | cover
+PLASTIC_SHEDS | region:TURKEY/MEDITERRANEAN, country:MOROCCO, region:ITALY/SICILY | all | any | 0.20 | cover
+VINYL_GREENHOUSES | country:JAPAN, SOUTH KOREA, CHINA, KENYA, ECUADOR, COLOMBIA | all | any | 0.10 | cover
+VINYL_GREENHOUSES | country:ITALY | all | any | 0.05 | cover
+FOIL_TUNNELS | country:ENGLAND, SCOTLAND, WALES | 3-9 | strawberries, potatoes, wheat_green, cabbages, lettuce | 0.10 | cover
+
+# --- Hops: the poles over the hop fields, bare after harvest
+HOP_GARDEN | all | 5-9 | hops | 1.0 | rows
+HOP_POLES_BARE | all | 10-4 | hops | 1.0 | rows
+OAST_HOUSE | country:ENGLAND, region:AUSTRALIA/TASMANIA | all | hops | 0.4 | scatter
+
+# --- Farmsteads and barns beside the fields
+RED_BARN | country:USA, CANADA | all | any | 0.08 | yard
+DAIRY_BARN_SILO | region:USA/WISCONSIN, VERMONT, NEW YORK, MINNESOTA, PENNSYLVANIA, country:CANADA | all | any | 0.07 | yard
+GREY_SILOS_FARM | fleet:EASTERN | all | any | 0.05 | yard
+FLEMISH_SQUARE_FARM | country:BELGIUM, FRANCE | all | any | 0.04 | yard
+STOLP_FARMHOUSE | country:NETHERLANDS | all | any | 0.05 | yard
+MASSERIA | region:ITALY/APULIA, SICILY, BASILICATA | all | any | 0.07 | yard
+CORTIJO | region:SPAIN/ANDALUSIA, EXTREMADURA, CASTILE-LA MANCHA | all | any | 0.06 | yard
+ESTANCIA_HOUSE | country:ARGENTINA, URUGUAY | all | any | 0.05 | yard
+DANISH_HALF_TIMBER_FARM | country:DENMARK | all | any | 0.05 | yard
+TUSCAN_FARMHOUSE | region:ITALY/TUSCANY, UMBRIA | all | any | 0.07 | yard
+TOBACCO_BARN | region:USA/KENTUCKY, TENNESSEE, NORTH CAROLINA, VIRGINIA | all | any | 0.10 | yard
+PALM_TOBACCO_BARN | country:CUBA | all | any | 0.12 | yard
+COFFEE_DRYING_PATIO | country:BRAZIL, COLOMBIA, GUATEMALA, COSTA RICA | all | coffee_bushes | 0.15 | yard
+SASAK_RICE_BARN | country:INDONESIA | all | any | 0.06 | yard
+STILT_GRANARY | country:LAOS, CAMBODIA, THAILAND, MYANMAR, PHILIPPINES, ETHIOPIA, TANZANIA, MADAGASCAR, GHANA, NIGERIA, MALI, SENEGAL | all | any | 0.08 | yard
+SOLAR_GREENHOUSE_CN | region:CHINA/SHANDONG, HEBEI, LIAONING, HENAN, SHAANXI | all | any | 0.12 | cover
+
+# --- In the fields and at their edge
+HAY_STOOKS | fleet:EASTERN, country:ETHIOPIA, ROMANIA, POLAND, INDIA, NEPAL, PERU | 7-10 | stubble, stubble_haystacks, rice_stubble | 0.35 | scatter
+HAY_RACKS | country:AUSTRIA, SWITZERLAND, NORWAY, SLOVENIA | 6-9 | meadow, alpine | 0.30 | scatter
+SCARECROW | fleet:EUROPE, fleet:EAST_ASIA, fleet:SOUTH_ASIA, fleet:BRITISH | 3-9 | any | 0.10 | scatter
+BIRD_NET | country:JAPAN, SOUTH KOREA, ITALY, FRANCE | 7-10 | rice_gold, strawberries, cherries, vines | 0.12 | scatter
+CENTER_PIVOT | country:SAUDI ARABIA, region:USA/NEBRASKA, KANSAS, IDAHO, COLORADO | 4-9 | any | 0.10 | scatter
+BEEHIVE_BOXES | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:OCEANIA, country:TURKEY, ARGENTINA | 4-8 | rapeseed, lavender, sunflowers, apple_blossom, buckwheat, meadow | 0.30 | edge
+FRUIT_CRATES | fleet:EUROPE, fleet:NORTH_AMERICA, fleet:OCEANIA | 8-10 | apples, plums, peaches, orange | 0.40 | edge
+HONESTY_STALL | country:ENGLAND, SCOTLAND, WALES, NEW ZEALAND, SWITZERLAND, AUSTRIA, GERMANY, JAPAN | 5-10 | any | 0.05 | edge
+MILK_CHURN_STAND | country:IRELAND, SWITZERLAND, AUSTRIA, NORWAY, POLAND | all | meadow, alpine | 0.20 | edge
+IRRIGATION_CANAL | country:EGYPT, PAKISTAN, INDIA, IRAN, UZBEKISTAN, TURKMENISTAN, MOROCCO, PERU | all | any | 0.15 | edge
+SHADOOF_WELL | country:UKRAINE, HUNGARY, BELARUS, EGYPT | all | any | 0.05 | edge
+MOLDOVAN_WELL | country:MOLDOVA, ROMANIA | all | any | 0.08 | edge
+WOODEN_WATERWHEELS | region:CHINA/GUANGXI, YUNNAN, GUIZHOU, country:VIETNAM | all | rice_flooded, rice | 0.06 | edge

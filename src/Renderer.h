@@ -13,6 +13,7 @@
 #include "Biome.h"
 #include "Car.h"
 #include "Critters.h"
+#include "FieldWork.h"
 #include "Games.h"
 #include "Models.h"
 #include "Pedestrians.h"
@@ -121,6 +122,8 @@ struct SceneInput
     const Traffic          *m_traffic = nullptr;     ///< traffic and cones
     const Pedestrians      *m_pedestrians = nullptr; ///< the people on foot
     const Critters         *m_critters = nullptr;    ///< the birds that fly up and the dogs that run along
+    const FieldHands       *m_fieldWork = nullptr;   ///< the machines and people on the fields
+    double                  m_workTime = 0.0;        ///< the run's time, by which they drive
     const Players          *m_players = nullptr;     ///< the players of the games beside the villages
     const Particles        *m_particles = nullptr;   ///< smoke, dust, sparks
     Environment             m_env{};                 ///< light and air at the camera
@@ -244,6 +247,22 @@ private:
     const Mesh &dogMesh( int coat, int part );
 
     /**
+     * @brief A machine of the fields, made when first drawn.
+     * @param[in] line   the work (its machine and implement)
+     * @param[in] paint  which of its colours
+     * @param[in] far    the light model
+     * @return the mesh
+     */
+    const Mesh &machineMesh( const WorkLine &line, int paint, bool far );
+
+    /**
+     * @brief The turned earth behind a plough, or a gull that follows it.
+     * @param[in] width  the strip's width (0: the gull)
+     * @return the mesh
+     */
+    const Mesh &workExtraMesh( float width );
+
+    /**
      * @brief Draws the moving parts of the props near the camera (wind turbines' blades, a pumpjack's beam, wheels).
      * @param[in] in       the frame
      * @param[in] cam      the camera
@@ -321,6 +340,7 @@ private:
     double   m_figureMs = 0.0;        ///< milliseconds this frame has spent building figures (figureMesh)
     std::unordered_map<uint64_t, Mesh> m_ballMeshes;   ///< the balls of the games, one per colour and size, made as drawn
     std::unordered_map<uint64_t, Mesh> m_dogMeshes;    ///< the parts of the free dogs, one per coat and part, made as drawn
+    std::unordered_map<uint64_t, Mesh> m_workMeshes;   ///< the machines, the turned earth and the gulls of the fields
     std::unordered_map<uint64_t, Mesh> m_keyedParts;   ///< moving parts painted with a prop's key colours, made as drawn
     float    m_windTime = 0.0f;       ///< seconds of wind: runs faster in a storm (what the wind drives turns by it)
     Material m_material{};            ///< carries the world shader

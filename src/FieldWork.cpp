@@ -7,9 +7,13 @@
 
 #include "Animals.h"
 #include "Data.h"
+#include "FarmPlace.h"
+#include "Fields.h"
 #include "Life.h"
 #include "MathUtil.h"
 #include "Rng.h"
+#include "Track.h"
+#include "Verge.h"
 #include "Vehicles.h"
 
 #include <algorithm>
@@ -47,42 +51,6 @@ constexpr std::pair<const char *, float> Implements[static_cast<int>( ImplementE
     { "none", 0.0f },   { "plough", 2.6f }, { "harrow", 4.2f }, { "drill", 3.6f },   { "sprayer", 10.0f },
     { "mower", 3.4f },  { "tedder", 4.6f }, { "baler", 3.4f },  { "trailer", 3.2f }, { "lifter", 3.0f },
 };
-
-/**
- * @brief Reads months: "all", "5-8", "11-2" (round the year's end), "3,4,10".
- * @param[in]  text    the field
- * @param[out] months  the bits, January first
- * @return false if a word is wrong
- */
-bool readMonths( const std::string &text, uint16_t &months )
-{
-    months = 0;
-    for ( const std::string &w : splitLine( text, ',' ) )
-    {
-        if ( w == "all" )
-        {
-            months = 0xFFF;
-            continue;
-        }
-        char      *end = nullptr;
-        const long a = std::strtol( w.c_str(), &end, 10 );
-        long       b = a;
-        if ( end == w.c_str() || a < 1 || a > 12 ) return false;
-        if ( *end == '-' )
-        {
-            const char *rest = end + 1;
-            b = std::strtol( rest, &end, 10 );
-            if ( end == rest || b < 1 || b > 12 ) return false;
-        }
-        if ( *end != 0 ) return false;
-        for ( long m = a - 1;; m = ( m + 1 ) % 12 )
-        {
-            months = static_cast<uint16_t>( months | ( 1u << m ) );
-            if ( m == b - 1 ) break;
-        }
-    }
-    return months != 0;
-}
 
 /**
  * @brief Reads "tractor+plough*3".
@@ -548,6 +516,42 @@ void farMachine( MeshBuilder &mb, MachineE machine, ImplementE implement, Color 
 
 }   // namespace
 
+/**
+ * @brief Reads months: "all", "5-8", "11-2" (round the year's end), "3,4,10".
+ * @param[in]  text    the field
+ * @param[out] months  the bits, January first
+ * @return false if a word is wrong
+ */
+bool readMonths( const std::string &text, uint16_t &months )
+{
+    months = 0;
+    for ( const std::string &w : splitLine( text, ',' ) )
+    {
+        if ( w == "all" )
+        {
+            months = 0xFFF;
+            continue;
+        }
+        char      *end = nullptr;
+        const long a = std::strtol( w.c_str(), &end, 10 );
+        long       b = a;
+        if ( end == w.c_str() || a < 1 || a > 12 ) return false;
+        if ( *end == '-' )
+        {
+            const char *rest = end + 1;
+            b = std::strtol( rest, &end, 10 );
+            if ( end == rest || b < 1 || b > 12 ) return false;
+        }
+        if ( *end != 0 ) return false;
+        for ( long m = a - 1;; m = ( m + 1 ) % 12 )
+        {
+            months = static_cast<uint16_t>( months | ( 1u << m ) );
+            if ( m == b - 1 ) break;
+        }
+    }
+    return months != 0;
+}
+
 const std::vector<WorkLine> &workLines()
 {
     static DataCache<std::vector<WorkLine>> cache;
@@ -795,6 +799,64 @@ void buildTurnedEarth( MeshBuilder &mb, float width )
         mb.quad( Vector3{ m, 0.11f, 0.0f }, Vector3{ b, 0.02f, 0.0f }, Vector3{ b, 0.02f, -1.0f }, Vector3{ m, 0.11f, -1.0f },
                  Color{ 108, 78, 54, 255 } );
     }
+}
+
+void FieldHands::update( const Track &track, const SeasonClock &seasons, double s )
+{
+    if ( std::abs( s - m_at ) < 40.0 ) return;
+    m_at = s;
+    m_jobs.clear();
+    std::vector<uint64_t> seen;
+    int                   machines = 0;
+    const long            here = static_cast<long>( s / SegmentLength );
+    const long            last = static_cast<long>( ( s + FieldWorkSight + 40.0 ) / SegmentLength );
+    for ( long j = std::max( 0L, here - 8 ); j <= last && machines < FieldWorkMost; j += 6 )
+        for ( int side : { -1, 1 } )
+            for ( int band = FieldFirstBand; band <= 3; )
+            {
+                Field f;
+                if ( !fieldAt( track, seasons, track.seed(), j, side, band, f ) )
+                {
+                    ++band;
+                    continue;
+                }
+                band = f.m_band1 + 1;
+                if ( std::find( seen.begin(), seen.end(), f.m_hash ) != seen.end() ) continue;
+                seen.push_back( f.m_hash );
+                if ( f.m_farm && f.m_farm->m_spot != FarmSpotE::EDGE && f.m_farm->m_spot != FarmSpotE::SCATTER ) continue;
+                const BiomeDef &place = biomeDef( static_cast<BiomeE>( track.segment( j ).m_biome ) );
+                const std::string crop = f.m_crop ? cropLooks()[static_cast<size_t>( f.m_crop->m_look )].m_name : "";
+                const WorkLine   *line = workFor( place.m_is, f.m_month, crop, f.m_hash );
+                if ( !line || machines + line->m_count > FieldWorkMost ) continue;
+                // On terraces only those on foot and hoof, and the walking tractor.
+                if ( f.m_layout == FieldLayoutE::TERRACES && line->m_machine < MachineE::OX_PLOUGH &&
+                     line->m_machine != MachineE::WALKER )
+                    continue;
+                // The stretch round here where the field is whole.
+                auto whole = [&]( long at )
+                {
+                    Field o;
+                    return fieldAt( track, seasons, track.seed(), at, side, f.m_band0, o ) && o.m_hash == f.m_hash;
+                };
+                long from = j, to = j;
+                while ( from - 4 >= f.m_first && whole( from - 4 ) ) from -= 4;
+                while ( to + 4 <= f.m_last && whole( to + 4 ) ) to += 4;
+                const Segment &seg = track.segment( j );
+                WorkJob        job;
+                job.m_line = *line;
+                job.m_area.m_s0 = static_cast<double>( from ) * SegmentLength;
+                job.m_area.m_s1 = static_cast<double>( to + 1 ) * SegmentLength;
+                job.m_area.m_side = static_cast<float>( side );
+                job.m_area.m_edge = seg.m_halfWidth + RumbleWidth + ShoulderWidth;
+                job.m_area.m_in = job.m_area.m_edge + LandOffsets[f.m_band0] + 2.0f;
+                job.m_area.m_out = job.m_area.m_edge + LandOffsets[f.m_band1 + 1] - 2.0f;
+                job.m_area.m_hash = f.m_hash;
+                WorkPose probe;
+                if ( !workPose( job.m_area, job.m_line, 0, 0.0, probe ) ) continue;
+                machines += line->m_count;
+                m_jobs.push_back( std::move( job ) );
+                if ( machines >= FieldWorkMost ) return;
+            }
 }
 
 }   // namespace sunstreak

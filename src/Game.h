@@ -35,6 +35,7 @@
 #include "Train.h"
 #include "Passenger.h"
 #include "Critters.h"
+#include "FieldWork.h"
 #include "Games.h"
 #include "Pedestrians.h"
 #include "Police.h"
@@ -863,6 +864,7 @@ private:
     Traffic                m_traffic;              ///< the others
     Pedestrians            m_pedestrians;          ///< the people on foot
     Critters               m_critters;             ///< the birds that fly up and the dogs that run along
+    FieldHands             m_fieldHands;           ///< the machines and people at work on the fields
     Players                m_players;              ///< the players of the games beside the villages
     PedestrianEvents       m_pedEv;                ///< what happened between the car and them this step
     std::vector<CrashEvent> m_replayCrashes;   ///< the collisions not yet in a frame of the replay

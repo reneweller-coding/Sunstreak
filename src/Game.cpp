@@ -967,6 +967,7 @@ void Game::finishCrossing()
     m_traffic.m_density = density;
     m_pedestrians.reset( m_seed ^ static_cast<uint64_t>( s ), s );
     m_critters.reset( m_seed ^ static_cast<uint64_t>( s ), s );
+    m_fieldHands.reset();
     m_players.reset( m_seed ^ static_cast<uint64_t>( s ) );
     m_police.reset();
     m_passenger.reset();
@@ -1248,6 +1249,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_traffic.m_density = params.m_traffic < 0 ? 1.0f : static_cast<float>( params.m_traffic ) / 4.5f;
     m_pedestrians.reset( seed, startS );
     m_critters.reset( seed, startS );
+    m_fieldHands.reset();
     m_players.reset( seed );
     m_police.reset();
     m_passenger.reset();
@@ -2357,6 +2359,7 @@ void Game::step( float h, const CarInput &in )
             cw.m_dogs = ( m_options.m_pedestrians >= 0 ? m_options.m_pedestrians : m_settings.m_pedestrians ) != 0;
             m_critters.sync( m_world.chunks() );
             m_critters.update( h, track, m_car, cw );
+            m_fieldHands.update( track, m_world.m_seasons, m_car.m_s );
             // The games beside the villages are played while the street is busy (as the people of the scenes are out).
             LifeWeather lw;
             lw.m_dark = pw.m_dark;

@@ -17,6 +17,7 @@
 #include "Critters.h"
 #include "Games.h"
 #include "FieldWork.h"
+#include "FarmPlace.h"
 #include "Data.h"
 #include "Drives.h"
 #include "Fields.h"
@@ -2319,6 +2320,7 @@ int main( int argc, char **argv )
     {   // The work on the fields: every line reads, the machines stay in their part of the field and off the road, and
         // none has more triangles than its budget.
         check( fieldWorkErrors() == 0 && workLines().size() > 30, "data/fieldwork.txt reads" );
+        check( farmErrors() == 0 && farmLines().size() > 30, "data/farm.txt reads" );
         bool     inside = true, moves = true;
         WorkPose p, q;
         for ( const WorkLine &w : workLines() )

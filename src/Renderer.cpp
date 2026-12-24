@@ -5,6 +5,7 @@
  */
 #include "Renderer.h"
 
+#include "FarmPlace.h"
 #include "Air.h"
 #include "Animals.h"
 #include "Festival.h"
@@ -309,6 +310,8 @@ void Renderer::unload()
     m_plateCache.clear();
     for ( auto &[key, mesh] : m_dogMeshes ) UnloadMesh( mesh );
     m_dogMeshes.clear();
+    for ( auto &[key, mesh] : m_workMeshes ) UnloadMesh( mesh );
+    m_workMeshes.clear();
     for ( auto &[key, mesh] : m_ballMeshes ) UnloadMesh( mesh );
     m_ballMeshes.clear();
     for ( Program *p :
@@ -641,6 +644,40 @@ const Mesh &Renderer::dogMesh( int coat, int part )
     const auto     found = m_dogMeshes.find( key );
     if ( found != m_dogMeshes.end() ) return found->second;
     return m_dogMeshes.emplace( key, dogPart( lifeDogCoat( coat ), part ).upload() ).first->second;
+}
+
+const Mesh &Renderer::machineMesh( const WorkLine &line, int paint, bool far )
+{
+    const Color    col = line.m_colours[static_cast<size_t>( paint ) % line.m_colours.size()];
+    const uint64_t key = ( static_cast<uint64_t>( line.m_machine ) << 40 ) | ( static_cast<uint64_t>( line.m_implement ) << 32 ) |
+                         ( static_cast<uint64_t>( col.r ) << 24 ) | ( static_cast<uint64_t>( col.g ) << 16 ) |
+                         ( static_cast<uint64_t>( col.b ) << 8 ) | ( far ? 1u : 0u );
+    const auto found = m_workMeshes.find( key );
+    if ( found != m_workMeshes.end() ) return found->second;
+    MeshBuilder mb;
+    buildMachine( mb, line.m_machine, line.m_implement, col, far );
+    mb.tagWheels();
+    return m_workMeshes.emplace( key, mb.upload() ).first->second;
+}
+
+const Mesh &Renderer::workExtraMesh( float width )
+{
+    const uint64_t key = 0x8000000000000000ull + static_cast<uint64_t>( width * 100.0f );
+    const auto     found = m_workMeshes.find( key );
+    if ( found != m_workMeshes.end() ) return found->second;
+    MeshBuilder mb;
+    if ( width > 0.0f )
+        buildTurnedEarth( mb, width );
+    else
+    {
+        AnimalSpec gull;
+        gull.m_kind = "gull";
+        gull.m_pose = AnimalPoseE::FLY;
+        gull.m_herd = true;
+        gull.m_budget = 90;
+        buildAnimal( mb, gull, AnimalDetailE::NEAR );
+    }
+    return m_workMeshes.emplace( key, mb.upload() ).first->second;
 }
 
 void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Vec3d &origin, const Material &mat,
@@ -1178,6 +1215,50 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
             }
             setF( s, "pedStride", 0.0f );
         }
+    }
+    if ( in.m_fieldWork )
+    {
+        // The work on the fields: where each machine is follows from the time alone.
+        setF( s, "objectShade", 1.0f );
+        for ( const WorkJob &job : in.m_fieldWork->jobs() )
+            for ( int which = 0; which < job.m_line.m_count; ++which )
+            {
+                WorkPose w;
+                if ( !workPose( job.m_area, job.m_line, which, in.m_workTime, w ) ) continue;
+                const double dist = w.m_s - playerS;
+                if ( dist > FieldWorkSight || dist < -static_cast<double>( in.m_behind ) ) continue;
+                const long segment = static_cast<long>( w.m_s / SegmentLength );
+                Pose       p = roadPose( track, w.m_s, w.m_x, w.m_yaw );
+                p.m_pos.m_y = track.pointAt( w.m_s, 0.0f, 0.0f ).m_y + static_cast<double>( farmLift( track, segment, w.m_x ) );
+                const bool walks = job.m_line.m_machine >= MachineE::OX_PLOUGH;
+                if ( walks )   // those on foot and hoof bob as they go
+                    p.m_pos.m_y += 0.025 * std::abs( std::sin( static_cast<double>( w.m_driven ) * 4.0 + which ) );
+                const Matrix m = basisMatrix( p.m_left, p.m_up, p.m_forward, relativeTo( p.m_pos, origin ) );
+                const bool   far = std::abs( dist ) > 90.0;
+                shadows.push_back( { p, job.m_line.m_machine == MachineE::COMBINE ? 1.8f : 0.9f, 2.2f } );
+                setF( s, "wheelRoll", w.m_driven + 0.001f );
+                DrawMesh( machineMesh( job.m_line, which + static_cast<int>( job.m_area.m_hash % 7u ), far ), m_material, m );
+                setF( s, "wheelRoll", 0.0f );
+                const float earth = workEarthFrom( job.m_line.m_machine, job.m_line.m_implement );
+                const float done = std::min( 14.0f, w.m_straight );
+                if ( earth > 0.0f && done > 0.5f )
+                {
+                    const Vector3 back = Vector3Add( relativeTo( p.m_pos, origin ), Vector3Scale( p.m_forward, -earth ) );
+                    DrawMesh( workExtraMesh( workWidth( job.m_line.m_machine, job.m_line.m_implement ) ), m_material,
+                              basisMatrix( p.m_left, p.m_up, Vector3Scale( p.m_forward, done ), back ) );
+                }
+                // Gulls after the harrow and the plough: low over the turned earth.
+                if ( job.m_line.m_implement == ImplementE::HARROW || job.m_line.m_implement == ImplementE::PLOUGH )
+                    for ( int i = 0; i < 4; ++i )
+                    {
+                        const float t = static_cast<float>( in.m_workTime ) * ( 0.9f + 0.17f * i ) + 1.7f * i;
+                        Vector3     at = relativeTo( p.m_pos, origin );
+                        at = Vector3Add( at, Vector3Scale( p.m_forward, -5.0f - 1.6f * i + 1.5f * std::sin( t ) ) );
+                        at = Vector3Add( at, Vector3Scale( p.m_left, 1.8f * std::cos( t * 1.3f ) ) );
+                        at.y += 1.3f + 0.5f * std::sin( t * 2.1f );
+                        DrawMesh( workExtraMesh( 0.0f ), m_material, basisMatrix( p.m_left, p.m_up, p.m_forward, at ) );
+                    }
+            }
     }
     for ( const PoliceDraw &c : in.m_police )
     {

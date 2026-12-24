@@ -33,22 +33,22 @@ picking cotton | country:USA, AUSTRALIA, BRAZIL, TURKEY, GREECE, SPAIN, ISRAEL |
 cutting cane | country:BRAZIL, AUSTRALIA, USA, CUBA, THAILAND | 5-11 | sugar_cane | 0.3 | cane 3A7A3C
 
 # --- Japan, Korea, China: small machines
-ploughing paddies | country:JAPAN, SOUTH KOREA | 4-5 | any | 0.3 | old_tractor+plough B43A2C
-walking tractor | country:CHINA, SOUTH KOREA, JAPAN, NORTH KOREA, TAIWAN | 3-6 | any | 0.2 | walker+plough B43A2C
-rice harvest | country:JAPAN, SOUTH KOREA | 9-10 | any | 0.4 | rice_combine B43A2C C8A030
-rice harvest | country:CHINA, TAIWAN | 9-10 | any | 0.25 | rice_combine B43A2C
-planting rice | country:JAPAN, SOUTH KOREA, CHINA | 5-6 | any | 0.15 | planters
+ploughing paddies | country:JAPAN, SOUTH KOREA | 4-5 | ploughed, rice_stubble | 0.3 | old_tractor+plough B43A2C
+walking tractor | country:CHINA, SOUTH KOREA, JAPAN, NORTH KOREA, TAIWAN | 3-6 | ploughed, rice_flooded, rice_stubble | 0.2 | walker+plough B43A2C
+rice harvest | country:JAPAN, SOUTH KOREA | 9-10 | rice_gold | 0.4 | rice_combine B43A2C C8A030
+rice harvest | country:CHINA, TAIWAN | 9-10 | rice_gold | 0.25 | rice_combine B43A2C
+planting rice | country:JAPAN, SOUTH KOREA, CHINA | 5-6 | rice_flooded | 0.15 | planters
 
 # --- Where hands and animals do the work
 ox plough | country:ETHIOPIA, ERITREA | 5-7,3-4 | ploughed | 0.5 | ox_plough
 ox plough | country:INDIA, MYANMAR, NEPAL, BANGLADESH, PAKISTAN | 5-7,10-11 | ploughed | 0.3 | ox_plough
-walking tractor | country:THAILAND, VIETNAM, CAMBODIA, LAOS, INDONESIA, PHILIPPINES, BANGLADESH, INDIA, SRI LANKA | all | any | 0.15 | walker+plough B43A2C
-buffalo harrow | country:VIETNAM, CAMBODIA, LAOS, THAILAND, MYANMAR, INDONESIA, PHILIPPINES, NEPAL, SRI LANKA | 1-2,5-7,11-12 | any | 0.3 | buffalo
-planting by hand | fleet:SOUTHEAST_ASIA, fleet:SOUTH_ASIA | 1-2,6-7,11-12 | any | 0.25 | planters
-reaping by hand | fleet:SOUTHEAST_ASIA, fleet:SOUTH_ASIA | 3-5,9-11 | any | 0.25 | reapers
-reaping by hand | country:ETHIOPIA, ERITREA | 10-12 | any | 0.35 | reapers
-planting by hand | fleet:AFRICA, country:PERU, BOLIVIA, GUATEMALA | 3-6,10-12 | any | 0.15 | planters
-reaping by hand | country:PERU, BOLIVIA, NEPAL | 4-6 | any | 0.25 | reapers
+walking tractor | country:THAILAND, VIETNAM, CAMBODIA, LAOS, INDONESIA, PHILIPPINES, BANGLADESH, INDIA, SRI LANKA | all | ploughed, rice_flooded, rice_stubble | 0.15 | walker+plough B43A2C
+buffalo harrow | country:VIETNAM, CAMBODIA, LAOS, THAILAND, MYANMAR, INDONESIA, PHILIPPINES, NEPAL, SRI LANKA | 1-2,5-7,11-12 | rice_flooded, rice_stubble, ploughed | 0.3 | buffalo
+planting by hand | fleet:SOUTHEAST_ASIA, fleet:SOUTH_ASIA | 1-2,6-7,11-12 | rice_flooded | 0.25 | planters
+reaping by hand | fleet:SOUTHEAST_ASIA, fleet:SOUTH_ASIA | 3-5,9-11 | rice_gold, wheat | 0.25 | reapers
+reaping by hand | country:ETHIOPIA, ERITREA | 10-12 | wheat, barley, millet, sorghum, stubble | 0.35 | reapers
+planting by hand | fleet:AFRICA, country:PERU, BOLIVIA, GUATEMALA | 3-6,10-12 | ploughed, potatoes, maize_young, cassava | 0.15 | planters
+reaping by hand | country:PERU, BOLIVIA, NEPAL | 4-6 | wheat, barley, quinoa, maize_dry, rice_gold | 0.25 | reapers
 donkey cart | country:EGYPT, MOROCCO, ETHIOPIA, TUNISIA, IRAN, PAKISTAN, SENEGAL, MALI, NIGER, SUDAN | all | any | 0.12 | donkey_cart 2C6C9C
 donkey cart | country:ROMANIA, MOLDOVA | 6-10 | stubble, stubble_haystacks, meadow | 0.15 | donkey_cart 3A6A3A
 

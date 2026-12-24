@@ -6,6 +6,7 @@
 #include "Fields.h"
 
 #include "Data.h"
+#include "FarmPlace.h"
 #include "Life.h"
 #include "MathUtil.h"
 #include "Rng.h"
@@ -318,6 +319,9 @@ bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, lon
         ctx.m_fresh = d.m_fresh;
         const PlantChoice choice = plantsFor( cropLines(), ctx, out.m_month, false );
         out.m_crop = pickPlant( choice, hashFloat( own64, 2 ) );
+        // Greenhouses and farmsteads take the whole field: nothing grows on it.
+        out.m_farm = farmFor( d.m_is, out, true );
+        if ( out.m_farm && out.m_farm->m_spot != FarmSpotE::ROWS ) out.m_crop = nullptr;
     }
     return true;
 }

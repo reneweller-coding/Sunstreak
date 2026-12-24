@@ -14,6 +14,7 @@
 #include "SideStreet.h"
 #include "EndWall.h"
 #include "Fields.h"
+#include "FarmPlace.h"
 #include "Waterfront.h"
 #include "StreetBake.h"
 #include "Trees.h"
@@ -5203,6 +5204,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     c.m_glass = std::move( glass );
     c.m_decals = std::move( decals );
     c.m_life = std::move( lifeMesh );
+    placeFarm( track, m_seasons, models, c );
 }
 
 }   // namespace sunstreak

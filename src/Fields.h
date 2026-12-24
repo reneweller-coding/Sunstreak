@@ -22,6 +22,7 @@ namespace sunstreak
 class Track;
 struct SeasonClock;
 struct PlantLine;
+struct FarmLine;
 
 /** @brief The land's rows: metres beyond the shoulder's edge, closer where the slopes bend, the last on the horizon. */
 constexpr float LandOffsets[] = { 0.0f, 6.0f, 15.0f, 28.0f, 44.0f, 64.0f, 95.0f, 150.0f, 240.0f, 420.0f, 700.0f };
@@ -81,6 +82,7 @@ struct Field
     int              m_month = 0;                    ///< the month it is seen in, 0..11
     uint64_t         m_hash = 0;                     ///< a number of its own, for what varies
     const FieldRule *m_rule = nullptr;               ///< the line it comes from
+    const FarmLine  *m_farm = nullptr;               ///< what takes it (data/farm.txt: greenhouses, a yard, hop poles)
 };
 
 /**

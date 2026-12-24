@@ -9,6 +9,7 @@
 #pragma once
 
 #include "MeshBuilder.h"
+#include "Season.h"
 #include "Where.h"
 
 #include <cstdint>
@@ -17,6 +18,8 @@
 
 namespace sunstreak
 {
+
+class Track;
 
 constexpr float  FieldWorkClear = 12.0f;   ///< metres a machine keeps beyond the shoulder, at least
 constexpr float  FieldWorkDeep = 40.0f;    ///< metres of a field's depth a machine works (so that it stays to be seen)
@@ -59,6 +62,14 @@ enum class ImplementE : uint8_t
     LIFTER,    ///< a potato or beet lifter
     COUNT      ///< the number of them
 };
+
+/**
+ * @brief Reads months: "all", "5-8", "11-2" (round the year's end), "3,4,10".
+ * @param[in]  text    the field
+ * @param[out] months  the bits, January first
+ * @return false if a word is wrong
+ */
+bool readMonths( const std::string &text, uint16_t &months );
 
 /** @brief One line of data/fieldwork.txt. */
 struct WorkLine
@@ -169,5 +180,38 @@ float workEarthFrom( MachineE machine, ImplementE implement );
  * @param[in]  width  how wide
  */
 void buildTurnedEarth( MeshBuilder &mb, float width );
+
+/** @brief Work under way on a field near the car. */
+struct WorkJob
+{
+    WorkArea m_area;   ///< where on it
+    WorkLine m_line;   ///< what (a copy: the table may be read again)
+};
+
+/** @brief The work on the fields round the car. */
+class FieldHands
+{
+public:
+    /** @brief Forgets all (a new run). */
+    void reset() { m_jobs.clear(), m_at = -1e9; }
+
+    /**
+     * @brief Looks for the fields with work ahead, when the car has moved far enough.
+     * @param[in] track    the road
+     * @param[in] seasons  how the seasons run
+     * @param[in] s        the car's distance along the road
+     */
+    void update( const Track &track, const SeasonClock &seasons, double s );
+
+    /**
+     * @brief The jobs found, nearest first: at most FieldWorkMost machines together.
+     * @return them
+     */
+    const std::vector<WorkJob> &jobs() const { return m_jobs; }
+
+private:
+    std::vector<WorkJob> m_jobs;         ///< them
+    double               m_at = -1e9;    ///< where the car was when they were looked for
+};
 
 }   // namespace sunstreak
