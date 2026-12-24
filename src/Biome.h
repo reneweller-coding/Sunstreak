@@ -772,6 +772,9 @@ struct Environment
     int   m_festival = -1;       ///< that festival (festivals()), -1 none
     float m_groundFog = 0.0f;    ///< 0..1 fog lying low in the valleys (mornings and evenings, fog banks)
     float m_heat = 0.0f;         ///< 0..1 the air shimmering over the hot road
+    float m_airHaze = 0.0f;      ///< the region's air (data/air.txt): added to the haze's factor 1
+    float m_airContrast = 0.0f;  ///< harder (above 0) or softer light
+    float m_airGlow = 0.0f;      ///< 0..1 glow round the sun in moist air
 };
 
 /** @brief The vehicles a region adds to the everyday traffic. */

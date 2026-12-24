@@ -319,6 +319,17 @@ void MeshBuilder::quad( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col, M
     tri( a, c, d, col, mat );
 }
 
+void MeshBuilder::pane( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col, bool lit, int room, float u0, float u1 )
+{
+    const float base = ( lit ? 0.85f : 0.004f ), k = 1.0f + 2.0f * static_cast<float>( room & 63 );
+    const Mat   low0{ base - 0.004f, -( k + u0 ) }, low1{ base - 0.004f, -( k + u1 ) };
+    const Mat   high1{ base + 0.004f, -( k + u1 ) }, high0{ base + 0.004f, -( k + u0 ) };
+    const Vector3 p[4] = { a, b, c, d };
+    const Color   cols[4] = { col, col, col, col };
+    const Mat     mats[4] = { low0, low1, high1, high0 };
+    quadV( p, cols, mats );
+}
+
 void MeshBuilder::box( Vector3 center, Vector3 half, Color col, Mat mat )
 {
     taperedBox( Vector3{ center.x, center.y - half.y, center.z }, Vector2{ half.x, half.z },
@@ -467,6 +478,7 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
         afar.append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
     }
     m_pos.reserve( m_pos.size() + n * 3 );
+    const int rooms = static_cast<int>( std::fmod( std::abs( pos.x * 7.3f + pos.z * 3.1f ), 64.0f ) );
     for ( size_t i = 0; i < n; ++i )
     {
         const float x = src.m_pos[i * 3], y = src.m_pos[i * 3 + 1], z = src.m_pos[i * 3 + 2];
@@ -518,7 +530,14 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
         }
         for ( float v : rgb ) m_col.push_back( static_cast<unsigned char>( clampf( v * bright, 0.0f, 255.0f ) ) );
         m_col.push_back( s[3] );
-        m_uv.insert( m_uv.end(), { src.m_uv[i * 2], src.m_uv[i * 2 + 1] } );
+        float gloss = src.m_uv[i * 2 + 1];
+        if ( gloss < -0.5f )
+        {   // A window pane (pane()): each copy of a model has other rooms behind it.
+            const float code = -gloss - 1.0f, room = std::floor( code * 0.5f + 0.001f );
+            gloss = -( 1.0f + 2.0f * static_cast<float>( ( static_cast<int>( room ) + rooms ) & 63 ) +
+                       ( code - 2.0f * room ) );
+        }
+        m_uv.insert( m_uv.end(), { src.m_uv[i * 2], gloss } );
         m_uv2.insert( m_uv2.end(), { src.m_uv2[i * 2] * m_shade, scaledSway( src.m_uv2[i * 2 + 1], scale ) } );
     }
 }

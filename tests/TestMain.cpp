@@ -5,6 +5,7 @@
  * @author Rene Weller
  */
 #include "Achievements.h"
+#include "Air.h"
 #include "Animals.h"
 #include "Audio.h"
 #include "Architecture.h"
@@ -678,6 +679,39 @@ int main()
             check( smogProfileErrors() == 0 && air && winter > monsoon + 0.3f && plain == base &&
                        smogAt( BiomeE::BAVARIA, 0.5f, 12.0f ) <= 1.0f,
                    "the smog follows the month and the hour" );
+        }
+        {   // The air of the regions (data/air.txt): read cleanly, there for every place on the map, within its bounds.
+            int places = 0, bare = 0, outside = 0;
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeE at = static_cast<BiomeE>( b );
+                if ( !biomeDef( at ).m_country ) continue;
+                ++places;
+                for ( int month = -1; month < 12; ++month )
+                {
+                    const AirLook a = airOf( at, month < 0 ? -1.0f : ( static_cast<float>( month ) + 0.5f ) / 12.0f );
+                    if ( month < 0 && a.m_dustShare == 0.0f && a.m_haze == 1.0f && a.m_skyBlue == 0.0f &&
+                         a.m_contrast == 1.0f && a.m_sunWarm == 0.0f && a.m_saturation == 1.0f && a.m_glow == 0.0f )
+                        ++bare;
+                    if ( !( a.m_dustShare >= 0.0f && a.m_dustShare <= 0.6f && a.m_haze >= 0.6f && a.m_haze <= 1.5f &&
+                            std::abs( a.m_sunWarm ) <= 1.0f && std::abs( a.m_skyBlue ) <= 1.0f && a.m_contrast >= 0.85f &&
+                            a.m_contrast <= 1.2f && a.m_saturation >= 0.8f && a.m_saturation <= 1.2f && a.m_glow >= 0.0f &&
+                            a.m_glow <= 1.0f ) )
+                        ++outside;
+                }
+            }
+            bool clear = true;
+            for ( int d = 0; d <= 250; d += 10 )
+                clear = clear && airFogFactor( 1.5f, static_cast<float>( d ) ) <= 1.0f;
+            const BiomeE  sahel = static_cast<BiomeE>( biomeId( "SAHEL" ) );
+            const AirLook january = airOf( sahel, dateFromText( "01-15" ) ), july = airOf( sahel, dateFromText( "07-15" ) ),
+                          tibet = airOf( static_cast<BiomeE>( biomeId( "TIBET" ) ), -1.0f );
+            std::printf( "      air of %d places: %d bare, %d out of bounds, %d broken lines; Sahel dust %.2f in January, "
+                         "%.2f in July\n",
+                         places, bare, outside, airErrors(), january.m_dustShare, july.m_dustShare );
+            check( airErrors() == 0 && airLines().size() >= 30 && places > 500 && bare == 0 && outside == 0 && clear &&
+                       january.m_dustShare > july.m_dustShare + 0.2f && tibet.m_haze < 0.8f && tibet.m_skyBlue > 0.9f,
+                   "every place has its air, within bounds, and hides nothing near" );
         }
         {   // The tone of water: silt by season, pollution, the open sea, the clear upper Ganges, and where a river runs.
             auto biome = []( const char *id ) { return static_cast<BiomeE>( biomeId( id ) ); };

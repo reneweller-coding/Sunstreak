@@ -1,0 +1,73 @@
+# The light and air of the regions (read by src/Air.cpp).
+#
+#   air | WHERE | KEY=VALUE ...
+#
+# WHERE as in data/life.txt: fleet:NAME, country:NAME, region:COUNTRY/REGION, place:NAME, all, -country:NAME. A word
+# dry, humid, mild or cool keeps a line to places of that climate, above=N to places higher than N metres. Lines apply
+# from the general to the particular (all, climate, fleet, country, region, place, high ground), each setting only what
+# it names. A line with months=MM-MM (it may go round the year's end) holds only then, and only with the seasons on.
+#
+#   dust=RRGGBB:share   tints haze and horizon (share 0..0.6)
+#   haze=F              factor on the haze, 0.6..1.5 (above 1 only beyond 250 m, so no vehicle is hidden)
+#   sunwarm=            -1..1 the sun cooler or warmer
+#   skyblue=            -1..1 the sky paler or deeper
+#   contrast=           0.85..1.2 soft or hard light
+#   saturation=         0.8..1.2
+#   shadowtint=RRGGBB   the colour of the shade (808080 none)
+#   bounce=RRGGBB       the colour of the light thrown back by the ground (808080 none)
+#   glow=               0..1 the glow round the sun in moist air
+
+air | all | haze=1.0
+
+# By climate
+air | all | dry dust=D9B98C:0.22 sunwarm=0.4 skyblue=0.15 contrast=1.07 shadowtint=807C86 bounce=928070
+air | all | humid dust=BFD0C8:0.18 haze=1.2 contrast=0.95 glow=0.5 shadowtint=748A7C
+air | all | cool skyblue=0.1 contrast=1.02 shadowtint=747F96
+
+# The parts of the world
+air | fleet:EUROPE | dust=C8D2E0:0.08
+air | fleet:BRITISH | dust=BCC6CC:0.3 haze=1.12 sunwarm=-0.25 skyblue=-0.35 contrast=0.92 saturation=0.95 glow=0.25 shadowtint=7C848C
+air | fleet:EASTERN | dust=C4C8D0:0.14 sunwarm=-0.1 saturation=0.96
+air | fleet:NORTH_AMERICA | haze=0.9 skyblue=0.2 contrast=1.03
+air | fleet:LATIN | sunwarm=0.2 saturation=1.05 glow=0.2
+air | fleet:OCEANIA | haze=0.85 skyblue=0.3 contrast=1.08 saturation=1.04
+air | fleet:ISLANDS | dust=BFE0E8:0.12 skyblue=0.25 saturation=1.08 glow=0.35
+air | fleet:AFRICA | dust=D8B894:0.15 sunwarm=0.3 glow=0.2
+air | fleet:ARABIA | dust=E0C39A:0.3 sunwarm=0.25 glow=0.25
+air | fleet:SOUTH_ASIA | dust=D6BC9C:0.3 haze=1.2 sunwarm=0.3 saturation=0.97 glow=0.5
+air | fleet:SOUTHEAST_ASIA | dust=C6D4C4:0.2 haze=1.15 glow=0.55 shadowtint=728C78
+air | fleet:EAST_ASIA | dust=C8C8CC:0.14 haze=1.08 glow=0.2
+
+# The north: low, long and clear
+air | country:NORWAY, country:SWEDEN, country:FINLAND, country:ICELAND, country:GREENLAND, region:USA/ALASKA, country:ALASKA | dust=BCD4F0:0.12 haze=0.7 sunwarm=-0.2 skyblue=0.35 contrast=1.08 shadowtint=74829A
+air | country:NORWAY, country:SWEDEN, country:FINLAND, country:ICELAND, country:GREENLAND, country:ALASKA | months=11-02 dust=8CA8E0:0.25 sunwarm=-0.4 saturation=0.95 shadowtint=6A7AA4
+
+# The Mediterranean: white and crisp
+air | country:GREECE, country:ITALY, country:SPAIN, country:PORTUGAL, country:CROATIA, country:MALTA, country:CYPRUS, country:ALBANIA, country:MONTENEGRO, country:TURKEY | dust=E8E4DA:0.16 haze=0.8 sunwarm=0.15 skyblue=0.3 contrast=1.09 shadowtint=78809A
+
+# Japan and Korea: soft, pale blue; Australia: hard light, red bounce
+air | country:JAPAN, country:SOUTH KOREA | dust=C4D4E8:0.16 haze=1.0 skyblue=-0.15 saturation=0.97 glow=0.3 shadowtint=747E94
+air | country:AUSTRALIA | haze=0.78 skyblue=0.4 contrast=1.1 bounce=9C7866
+air | place:RED CENTRE | dust=D89A74:0.2 sunwarm=0.25 shadowtint=827E84 bounce=A87662
+
+# Deserts, the Gulf, the Sahel
+air | country:MOROCCO, country:ALGERIA, country:LIBYA, country:EGYPT, country:MAURITANIA, country:SUDAN | dry dust=DDBB8A:0.3 shadowtint=827C88
+air | country:UAE, country:QATAR, country:BAHRAIN, country:KUWAIT, country:OMAN, country:SAUDI ARABIA | dust=E4CCA8:0.4 haze=1.25 sunwarm=0.2 skyblue=-0.25 contrast=0.98 glow=0.4
+air | country:MALI, country:NIGER, country:CHAD, country:BURKINA FASO, country:SENEGAL, country:NIGERIA, country:GAMBIA | dust=D8AE82:0.25 sunwarm=0.4
+air | country:MALI, country:NIGER, country:CHAD, country:BURKINA FASO, country:SENEGAL, country:NIGERIA, country:GAMBIA, country:GHANA | months=12-02 dust=D6B48C:0.55 haze=1.4 sunwarm=0.6 skyblue=-0.6 contrast=0.9 saturation=0.9 glow=0.6
+air | country:MOROCCO, country:ALGERIA, country:SPAIN, country:CAPE VERDE | months=06-07 dust=DCC09A:0.3 haze=1.15 skyblue=-0.2
+
+# Monsoon coasts and the jungle
+air | country:INDIA, country:BANGLADESH, country:SRI LANKA, country:MYANMAR, country:THAILAND | months=06-09 dust=B4C0C4:0.3 haze=1.3 sunwarm=-0.1 skyblue=-0.4 contrast=0.93 glow=0.6 shadowtint=70867E
+air | country:BRAZIL, country:DR CONGO, country:CONGO, country:GABON, country:CAMEROON, country:PERU, country:COLOMBIA, country:ECUADOR, country:PAPUA NEW GUINEA, country:MALAYSIA, country:INDONESIA | humid dust=B8D0C0:0.25 haze=1.25 saturation=1.06 glow=0.55 shadowtint=74887A
+
+# High ground: thin air, a dark blue sky and hard light
+air | all | above=2500 dust=A8C0E8:0.08 haze=0.65 skyblue=0.8 contrast=1.12 glow=0.0 shadowtint=727C9A
+air | all | above=3500 skyblue=1.0 contrast=1.15 sunwarm=-0.1
+
+# Big cities under their own haze
+air | place:LONDON | dust=C0C4C4:0.34 saturation=0.93
+air | place:PARIS | dust=D4D0CC:0.22 haze=1.08 sunwarm=0.1
+air | place:MUMBAI, place:DELHI, place:KOLKATA | dust=D4B490:0.4 haze=1.35 saturation=0.93 glow=0.6
+air | place:HONG KONG, place:CHONGQING, place:BANGKOK | dust=C0C8CC:0.28 haze=1.2 glow=0.45
+air | place:NEW YORK | dust=C4CCD8:0.14 haze=0.95 skyblue=0.15 contrast=1.04
