@@ -51,7 +51,7 @@ place AMSTERDAM | AMSTERDAM | NETHERLANDS | OVERCAST
     pollution 27
     cobbles
     clouds 0.7
-    sea 0.6 0.6 -2
+    sea 0 1 -2
     fresh
     water 4A6A6A 0.85
     land 6E8A58 668250 707A68

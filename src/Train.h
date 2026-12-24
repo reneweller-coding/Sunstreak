@@ -32,6 +32,7 @@ struct TrainLine
     std::vector<std::string> m_countries;       ///< where it runs
     float                    m_speed = 80.0f;   ///< top speed (m/s)
     int                      m_coaches = 8;     ///< coaches behind the power car
+    bool                     m_towns = false;   ///< its viaduct runs through towns too
 };
 
 /**

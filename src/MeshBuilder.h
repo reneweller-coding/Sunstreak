@@ -14,9 +14,12 @@
  */
 #pragma once
 
+#include "Culling.h"
+
 #include <raylib.h>
 
 #include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <utility>
@@ -65,6 +68,51 @@ struct Mat
     float m_gloss = 0.0f;      ///< 0..1 shiny
 };
 
+class MeshBuilder;
+
+/**
+ * @brief The triangles of a mesh sorted into squares of the ground, so that asking what stands over a spot looks at the
+ *        few near it instead of at all of them (MeshBuilder::blocked() answers the same, far slower). The mesh must not
+ *        change while this is used.
+ */
+class BlockGrid
+{
+public:
+    /**
+     * @brief Sorts a mesh's triangles.
+     * @param[in] mesh  the mesh (must outlive this)
+     */
+    explicit BlockGrid( const MeshBuilder &mesh );
+
+    /**
+     * @brief As MeshBuilder::blocked().
+     * @param[in] x,z     the spot
+     * @param[in] radius  how near counts
+     * @param[in] y0,y1   the heights
+     * @return true if a triangle stands there
+     */
+    bool blocked( float x, float z, float radius, float y0, float y1 ) const;
+
+private:
+    /**
+     * @brief The squares a range of the ground touches.
+     * @param[in]  lo,hi  the range along one axis
+     * @param[in]  from   where the grid begins on it
+     * @param[in]  n      how many squares it has on it
+     * @param[out] a,b    first and last square (clamped into the grid)
+     */
+    static void span( float lo, float hi, float from, int n, int &a, int &b );
+
+    const MeshBuilder    &m_mesh;         ///< the triangles
+    float                 m_x0 = 0.0f;    ///< the grid's least x
+    float                 m_z0 = 0.0f;    ///< and z
+    int                   m_nx = 0;       ///< squares along x
+    int                   m_nz = 0;       ///< and along z
+    std::vector<uint32_t> m_start;        ///< where each square's triangles begin in m_in (and one past the last)
+    std::vector<uint32_t> m_in;           ///< triangle numbers, square by square
+    std::vector<uint32_t> m_wide;         ///< triangles too wide to sort (asked every time)
+};
+
 /** @brief What a season does to the models it reaches (Season.h decides it per place). */
 struct SeasonLook
 {
@@ -73,6 +121,16 @@ struct SeasonLook
     float m_bare = 0.0f;     ///< 0..1 the leaves fallen
     float m_spring = 0.0f;   ///< 0..1 fresh green and blossom
 };
+
+/**
+ * @brief Whether one triangle stands over a spot or reaches within a radius of it, seen from above, between two heights.
+ * @param[in] p       its nine coordinates
+ * @param[in] x,z     the spot
+ * @param[in] radius  how near counts
+ * @param[in] y0,y1   the heights
+ * @return true if it does
+ */
+bool triangleBlocks( const float *p, float x, float z, float radius, float y0, float y1 );
 
 /** @brief A growing list of triangles. */
 class MeshBuilder
@@ -109,6 +167,16 @@ public:
     void quadV( const Vector3 p[4], const Color col[4], const Mat mat[4] );
 
     /**
+     * @brief quadV() for a surface whose second texture coordinates are its own (the pavements: where each corner lies
+     *        along and across its street, in place of shade and sway).
+     * @param[in] p    the four corners
+     * @param[in] col  their colours
+     * @param[in] mat  their materials
+     * @param[in] uv2  their second coordinates
+     */
+    void quadSecond( const Vector3 p[4], const Color col[4], const Mat mat[4], const Vector2 uv2[4] );
+
+    /**
      * @brief Adds a quad as two triangles (a-b-c and a-c-d).
      * @param[in] a    first corner
      * @param[in] b    second corner
@@ -118,6 +186,23 @@ public:
      * @param[in] mat  its material
      */
     void quad( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col, Mat mat = {} );
+
+    /**
+     * @brief A window pane, for which the world shader draws the room behind it (or by day the sky in it). Its
+     *        material holds more than usual: the gloss is -(1 + 2 * room + u) and the emissive 0.85 (lit) or 0.004
+     *        (dark) + (v - 0.5) * 0.008, with u and v the point on the window.
+     * @param[in] a     lower left corner
+     * @param[in] b     lower right corner
+     * @param[in] c     upper right corner
+     * @param[in] d     upper left corner
+     * @param[in] col   the glass's colour
+     * @param[in] lit   a light burns in the room
+     * @param[in] room  which room (0..63)
+     * @param[in] u0    where its left edge lies across the window (0..1)
+     * @param[in] u1    where its right edge lies
+     */
+    void pane( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col, bool lit, int room, float u0 = 0.0f,
+               float u1 = 1.0f );
 
     /**
      * @brief Adds an axis-aligned box.
@@ -190,6 +275,45 @@ public:
      * @param[in] mat  its material
      */
     void triN( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color col, Mat mat = {} );
+
+    /**
+     * @brief Adds a triangle with a normal and a colour per corner (the leaves of a crown).
+     * @param[in] a    first corner
+     * @param[in] b    second corner
+     * @param[in] c    third corner
+     * @param[in] na   the surface's normal at a, pointing out of it
+     * @param[in] nb   at b
+     * @param[in] nc   at c
+     * @param[in] ca   colour at a
+     * @param[in] cb   at b
+     * @param[in] cc   at c
+     */
+    void triSmooth( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color ca, Color cb, Color cc );
+
+    /**
+     * @brief Draws everything in towards the upright axis through the origin, its height unchanged (a crown that would
+     *        reach too far).
+     * @param[in] k  what is left of every distance from the axis, a little below 1
+     */
+    void narrow( float k );
+
+    /**
+     * @brief Marks this mesh as foliage: a season takes every green of it for a leaf, however dark its shade is.
+     */
+    void foliage() { m_foliage = true; }
+
+    /**
+     * @brief Marks this mesh as a tree or a bush: snow lies on all of its upper side, white with blue where it turns
+     *        away, the green left under it (append()).
+     */
+    void snowsOver() { m_crown = true; }
+
+    /**
+     * @brief Makes a tree's far copy look like the close one: as high, as wide and its leaves as bright, so that nothing
+     *        jumps where one takes the other's place.
+     * @param[in] near  the close copy
+     */
+    void likenTo( const MeshBuilder &near );
 
     /**
      * @brief Rounds off the triangles from a vertex on: corners at the same place (to about half a millimetre) get the
@@ -332,6 +456,38 @@ public:
      * @return the count
      */
     size_t vertexCount() const { return m_pos.size() / 3; }
+
+    /**
+     * @brief The box round every vertex so far.
+     * @return the box (empty if there is none)
+     */
+    Bounds bounds() const;
+
+    /** @brief The vertex buffers of a mesh: position, material, normal, colour, shade and sway. */
+    static constexpr size_t Streams = 5;
+
+    /**
+     * @brief The bytes of one of the vertex buffers.
+     * @param[in] stream  which, below Streams
+     * @return the bytes
+     */
+    size_t streamBytes( size_t stream ) const;
+
+    /**
+     * @brief The mesh with its vertex buffers made but not filled, and no copy of the data on the processor's side.
+     *        fill() brings the data over, in as many slices as wanted.
+     * @return the mesh (empty if there is no triangle)
+     */
+    Mesh reserve() const;
+
+    /**
+     * @brief Copies a slice of one vertex buffer's data to the GPU.
+     * @param[in] mesh    what reserve() returned
+     * @param[in] stream  which buffer
+     * @param[in] offset  the first byte
+     * @param[in] bytes   how many
+     */
+    void fill( const Mesh &mesh, size_t stream, size_t offset, size_t bytes ) const;
 
     /**
      * @brief Makes the vertices from one on larger or smaller about a point, and moves them (a head on its neck).
@@ -484,6 +640,8 @@ private:
     std::vector<float>         m_uv2;            ///< shade, sway per vertex
     float                      m_shade = 1.0f;   ///< shade for new vertices
     bool                       m_nearOnly = false;   ///< append() takes no far figures along
+    bool                       m_foliage = false;    ///< leaves, dark ones too (see foliage())
+    bool                       m_crown = false;      ///< a tree or a bush (see snowsOver())
     /**
      * @brief The far figures' builder, this one's alone, to add to.
      * @return it

@@ -85,7 +85,7 @@ place FOUTA_DJALLON | FOUTA DJALLON | GUINEA | HAZE | LABE
 
 place BIJAGOS | BIJAGOS ISLANDS | GUINEA-BISSAU | TROPICAL
     island BIJAGOS
-    sea 1 1 -1.5
+    sea 0 1 -1.5
     water 2A9AA8
     land E0D4B0 D4C8A4 6A9A4A
     verge E0D8C0

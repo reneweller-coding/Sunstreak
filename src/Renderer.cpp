@@ -5,9 +5,11 @@
  */
 #include "Renderer.h"
 
+#include "Air.h"
 #include "Animals.h"
 #include "Festival.h"
 #include "Life.h"
+#include "Pavement.h"
 
 #include "Shaders.h"
 
@@ -67,6 +69,27 @@ RenderTexture2D loadTarget( int w, int h, bool hdr, bool depth )
     return t;
 }
 
+/** @brief The places of the uniforms asked for so far, by shader and name: the driver is asked once for each. */
+std::unordered_map<uint64_t, int> g_uniforms;
+
+/**
+ * @brief A uniform's place. Asking the driver by name at every call cost the processor time in every frame.
+ * @param[in] s     the shader
+ * @param[in] name  the uniform, a string literal (its address is the key)
+ * @return the place (-1 if unused)
+ */
+int uniformAt( const Shader &s, const char *name )
+{
+    // An address fits in 48 bits, a shader's number above it.
+    const uint64_t key = static_cast<uint64_t>( reinterpret_cast<uintptr_t>( name ) ) ^
+                         ( static_cast<uint64_t>( s.id ) << 48 );
+    const auto found = g_uniforms.find( key );
+    if ( found != g_uniforms.end() ) return found->second;
+    const int place = GetShaderLocation( s, name );
+    g_uniforms.emplace( key, place );
+    return place;
+}
+
 /**
  * @brief Sets a float uniform.
  * @param[in] s     the shader
@@ -75,7 +98,7 @@ RenderTexture2D loadTarget( int w, int h, bool hdr, bool depth )
  */
 void setF( const Shader &s, const char *name, float v )
 {
-    SetShaderValue( s, GetShaderLocation( s, name ), &v, SHADER_UNIFORM_FLOAT );
+    SetShaderValue( s, uniformAt( s, name ), &v, SHADER_UNIFORM_FLOAT );
 }
 
 /**
@@ -88,7 +111,7 @@ void setF( const Shader &s, const char *name, float v )
 void setV2( const Shader &s, const char *name, float x, float y )
 {
     const float v[2] = { x, y };
-    SetShaderValue( s, GetShaderLocation( s, name ), v, SHADER_UNIFORM_VEC2 );
+    SetShaderValue( s, uniformAt( s, name ), v, SHADER_UNIFORM_VEC2 );
 }
 
 /**
@@ -99,7 +122,7 @@ void setV2( const Shader &s, const char *name, float x, float y )
  */
 void setV3( const Shader &s, const char *name, Vector3 v )
 {
-    SetShaderValue( s, GetShaderLocation( s, name ), &v, SHADER_UNIFORM_VEC3 );
+    SetShaderValue( s, uniformAt( s, name ), &v, SHADER_UNIFORM_VEC3 );
 }
 
 /**
@@ -227,7 +250,8 @@ void Renderer::drawMany( const Mesh &mesh, const std::vector<Matrix> &transforms
 void Renderer::init()
 {
     m_gpu.init();
-    m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, shaders::WorldFs );
+    g_uniforms.clear();   // the numbers of unloaded shaders are used again
+    m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, ( std::string( shaders::WorldFs ) + PavingGlsl ).c_str() );
     m_sky.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::SkyFs );
     m_particle.m_shader = LoadShaderFromMemory( shaders::ParticleVs, shaders::ParticleFs );
     m_bright.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::BrightFs );
@@ -499,12 +523,14 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     rlDisableBackfaceCulling();
     const Track &track = *in.m_track;
     const double playerS = in.m_player ? in.m_player->m_s : 0.0;
+    const LightVolume lit{ center, lightRight, lightUp, ShadowExtent * 0.5f };
     if ( in.m_world )
         for ( const Chunk &c : in.m_world->chunks() )
         {
             const double c0 = static_cast<double>( c.m_index ) * ChunkLength;
             if ( c0 > playerS + ShadowExtent || c0 + ChunkLength < playerS - 60.0 ) continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
+            if ( !lit.sees( c.m_bounds.moved( o ) ) ) continue;
             if ( c.m_props.vertexCount ) DrawMesh( c.m_props, m_depthMaterial, MatrixTranslate( o.x, o.y, o.z ) );
             // Up close in full; what stands further ahead throws the shadow of its lighter model.
             const Mesh &scenery = c0 > playerS + 60.0 ? c.m_sceneryFar : c.m_scenery;
@@ -655,6 +681,14 @@ void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Ve
     const size_t n = std::min<size_t>( items.size(), MaxMovers );
     std::partial_sort( items.begin(), items.begin() + static_cast<long>( n ), items.end(),
                        []( const Item &a, const Item &b ) { return a.m_d2 < b.m_d2; } );
+    // Parts that share a mesh go to the card in one draw (a wind farm's blades, the wheels of a row of carts). The
+    // painted meshes are dropped here, before any is remembered for this frame.
+    if ( m_keyedParts.size() > 200 )
+    {
+        for ( auto &[k, mesh] : m_keyedParts ) UnloadMesh( mesh );
+        m_keyedParts.clear();
+    }
+    std::vector<std::pair<const Mesh *, std::vector<Matrix>>> groups;
     for ( size_t i = 0; i < n; ++i )
     {
         const Mover     &m = *items[i].m_mover;
@@ -669,11 +703,6 @@ void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Ve
             auto found = m_keyedParts.find( key );
             if ( found == m_keyedParts.end() )
             {
-                if ( m_keyedParts.size() > 200 )
-                {
-                    for ( auto &[k, mesh] : m_keyedParts ) UnloadMesh( mesh );
-                    m_keyedParts.clear();
-                }
                 MeshBuilder painted;
                 painted.append( part->m_mesh, Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1.0f, m.m_keys );
                 found = m_keyedParts.emplace( key, painted.upload() ).first;
@@ -685,8 +714,17 @@ void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Ve
         const Vector3 F = headingForward( m.m_yaw );
         mat4 = MatrixMultiply( mat4, MatrixRotateY( std::atan2( F.x, F.z ) ) );
         const Vector3 at = items[i].m_at;
-        DrawMesh( *gpu, mat, MatrixMultiply( mat4, MatrixTranslate( at.x, at.y, at.z ) ) );
+        mat4 = MatrixMultiply( mat4, MatrixTranslate( at.x, at.y, at.z ) );
+        if ( shadows )
+        {   // The shadow pass's shader takes no instances.
+            DrawMesh( *gpu, mat, mat4 );
+            continue;
+        }
+        auto group = std::find_if( groups.begin(), groups.end(), [gpu]( const auto &g ) { return g.first == gpu; } );
+        if ( group == groups.end() ) group = groups.insert( groups.end(), { gpu, {} } );
+        group->second.push_back( mat4 );
     }
+    for ( const auto &[mesh, matrices] : groups ) drawMany( *mesh, matrices );
 }
 
 void Renderer::drawSky( const SceneInput &in, const CameraView &cam )
@@ -719,6 +757,7 @@ void Renderer::drawSky( const SceneInput &in, const CameraView &cam )
     setF( s, "stars", e.m_stars );
     setF( s, "time", in.m_time );
     setF( s, "flash", in.m_flash );
+    airSkyUniforms( s, e );
     const float d = static_cast<float>( ViewDistance );
     setF( s, "horizonDrop", std::atan( ( Bend * d * d + 3.0f ) / d ) );
     setF( s, "aurora", e.m_aurora );
@@ -774,6 +813,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
            static_cast<float>( std::fmod( origin.m_z, 450.0 ) ) );
     setF( s, "objectShade", 1.0f );
     setF( s, "objectAlpha", 1.0f );
+    airSceneUniforms( s, e );
     // The clouds' shadows drift with the wind; their pattern is placed by where the camera is (it repeats every 4096 m,
     // as its noise does).
     setF( s, "windowGlow", in.m_windowGlow );
@@ -785,13 +825,13 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
            static_cast<float>( std::fmod( origin.m_z + static_cast<double>( in.m_time ) * 3.0, 4096.0 ) ) );
     setF( s, "shadowStrength", m_shadowStrength );
     setF( s, "shadowTexel", 1.0f / static_cast<float>( ShadowSize ) );
-    SetShaderValueMatrix( s, GetShaderLocation( s, "lightVP" ), m_lightVP );
+    SetShaderValueMatrix( s, uniformAt( s, "lightVP" ), m_lightVP );
     {
         const int slot = ShadowSlot;
         rlActiveTextureSlot( ShadowSlot );
         rlEnableTexture( m_shadowMap.depth.id );
         rlActiveTextureSlot( 0 );
-        SetShaderValue( s, GetShaderLocation( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
+        SetShaderValue( s, uniformAt( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
     }
     setV3( s, "gridColor", Vector3{ 0.02f, 0.75f, 1.0f } );
     setV2( s, "gridOffset", static_cast<float>( std::fmod( origin.m_x, 12.0 ) ),
@@ -818,6 +858,12 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     // alpha says how much it mirrors (the wet road, the puddles), for the mirror pass.
     auto shown = [&]( const Chunk &c )
     { return !in.m_player || static_cast<double>( c.m_index + 1 ) * ChunkLength >= in.m_player->m_s - in.m_behind; };
+    // Of those, only what can be on screen.
+    const ViewVolume view = ViewVolume::of( cam.m_forward, cam.m_up, cam.m_fovY,
+                                            static_cast<float>( m_targetW ) / static_cast<float>( m_targetH ), NearPlane,
+                                            FarPlane, Bend );
+    auto seen = [&]( const Chunk &c )
+    { return view.sees( c.m_bounds.moved( relativeTo( c.m_origin, origin ) ) ); };
     rlDrawRenderBatchActive();
     rlDisableColorBlend();
     setF( s, "writeMirror", 1.0f );
@@ -825,7 +871,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         for ( const Chunk &c : in.m_world->chunks() )
         {
             const Vector3 o = relativeTo( c.m_origin, origin );
-            if ( shown( c ) && c.m_ground.vertexCount )
+            if ( shown( c ) && c.m_ground.vertexCount && seen( c ) )
                 DrawMesh( c.m_ground, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }
     if ( in.m_models && in.m_models->m_puddle.vertexCount )
@@ -844,7 +890,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         for ( const Chunk &c : in.m_world->chunks() )
         {
             const Vector3 o = relativeTo( c.m_origin, origin );
-            if ( !shown( c ) ) continue;
+            if ( !shown( c ) || !seen( c ) ) continue;
             if ( c.m_props.vertexCount ) DrawMesh( c.m_props, m_material, MatrixTranslate( o.x, o.y, o.z ) );
             // The scenery from afar beyond LodDistance.
             const Mesh &scenery =
@@ -867,7 +913,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         BeginBlendMode( BLEND_CUSTOM_SEPARATE );
         for ( const Chunk &c : in.m_world->chunks() )
         {
-            if ( !shown( c ) || !c.m_decals.vertexCount ||
+            if ( !shown( c ) || !c.m_decals.vertexCount || !seen( c ) ||
                  !upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) )
                 continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
@@ -1233,7 +1279,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     if ( in.m_world )
         for ( const Chunk &c : in.m_world->chunks() )
         {
-            if ( !c.m_glass.vertexCount ) continue;
+            if ( !c.m_glass.vertexCount || !seen( c ) ) continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
             DrawMesh( c.m_glass, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }
@@ -1658,11 +1704,12 @@ void Renderer::post( const SceneInput &in )
     const Shader &c = m_composite.m_shader;
     BeginTextureMode( m_ldr );
     BeginShaderMode( c );
-    SetShaderValueTexture( c, GetShaderLocation( c, "bloom1" ), m_bloomA.texture );
-    SetShaderValueTexture( c, GetShaderLocation( c, "bloom2" ), m_bloomC.texture );
+    SetShaderValueTexture( c, uniformAt( c, "bloom1" ), m_bloomA.texture );
+    SetShaderValueTexture( c, uniformAt( c, "bloom2" ), m_bloomC.texture );
     setF( c, "bloomStrength", e.m_bloom * 0.45f );
     setF( c, "exposure", e.m_exposure );
     setF( c, "saturation", e.m_saturation );
+    airPostUniforms( c, e );
     setF( c, "vignette", 0.32f );
     setF( c, "blurAmount", in.m_speedBlur );
     setF( c, "aberration", in.m_aberration );
@@ -1676,7 +1723,7 @@ void Renderer::post( const SceneInput &in )
     if ( e.m_heat > 0.0f )
     {
         Texture2D depthTexture = m_scene.depth;   // the scene's distances, for the haze over the far land only
-        SetShaderValueTexture( c, GetShaderLocation( c, "sceneDepth" ), depthTexture );
+        SetShaderValueTexture( c, uniformAt( c, "sceneDepth" ), depthTexture );
     }
     setF( c, "speed", clampf( m_camVel.x * m_camVel.x + m_camVel.z * m_camVel.z, 0.0f, 6400.0f ) / 6400.0f );
     setF( c, "time", std::fmod( in.m_time, 100.0f ) );

@@ -29,6 +29,7 @@ place HUACACHINA | HUACACHINA | PERU | DESERT | ICA
     c F0C880
     p PALM 0.06 3 40
     p VINE_ROW 0.05 8 60 1 1
+    p ADOBE 0.01 8 60
 
 place CHILOE | CHILOE | CHILE | RAIN | LOS LAGOS
     island CHILOE
@@ -119,6 +120,7 @@ place CARPATHIANS_UA | CARPATHIANS | UKRAINE | MIST | ZAKARPATTIA
     p SHEEP 0.02 10 100
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    p COTTAGE 0.01 8 60
 
 place KYIV | KYIV | UKRAINE | MORNING | KYIV
     local КИЇВ
@@ -167,14 +169,14 @@ place LAPLAND_SE | KIRUNA | SWEDEN | ARCTIC | NORRBOTTEN
 
 place STOCKHOLM | STOCKHOLM | SWEDEN | MORNING | STOCKHOLM
     pollution 18
-    sea 1 1 -4
+    sea 1 0 -4
     water 2A5A7A
     land 6A9A50 609048 6A8A58
     drive 3 1.1 0.98 23
     bends 0.35 0.3 0.15
     lamps 35
     bridges 0.4 ARCH B8B0A0
-    p ROW_HOUSES 0.12 4 30
+    p ROW_HOUSES 0.15 4 40
     c E8B060 4A4A50
     pastel
     p CHURCH 0.004 30 120

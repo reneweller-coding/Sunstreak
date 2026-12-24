@@ -7,6 +7,7 @@
 
 #include "Data.h"
 #include "Rng.h"
+#include "Waterfront.h"
 
 #include <algorithm>
 #include <cmath>
@@ -108,6 +109,7 @@ bool stageSpectacle( const Track &track, int stage, SkyE &kind, double &at )
         // A ship needs water beside the road.
         if ( r.m_kind == SkyE::SHIP && place.m_terrain.m_waterLeft < 0.5f && place.m_terrain.m_waterRight < 0.5f )
             continue;
+        if ( r.m_kind == SkyE::SHIP && townPlace( place ) && frontLook( place ).m_canal > 0.0f ) continue;   // a canal
         kind = r.m_kind;
         at = track.stageStart( stage ) + 1500.0 +
              static_cast<double>( ( h >> 12 ) %

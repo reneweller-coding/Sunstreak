@@ -55,6 +55,7 @@ place GUILIN | GUILIN | CHINA | MIST | GUANGXI
     p BOAT 0.02 40 150
     c 6A5A3A D8C8A0
     floating
+    p HOUSE 0.01 8 60
 
 place ZHANGJIAJIE | ZHANGJIAJIE | CHINA | MIST | HUNAN
     local 张家界
@@ -66,6 +67,7 @@ place ZHANGJIAJIE | ZHANGJIAJIE | CHINA | MIST | HUNAN
     bridges 0.1 VIADUCT C8C4BC
     p PILLAR 0.05 30 300 0.8 1.5
     p PINE 0.2 4 80
+    p HOUSE 0.01 8 60
 
 place BAMBOO_SEA | BAMBOO SEA | CHINA | MIST | SICHUAN
     local 蜀南竹海
@@ -100,6 +102,7 @@ place TIBET | TIBET | CHINA | ALPINE | TIBET
     v 1
     scatter HUTONG_HOUSE 0.03 7 60
     c B02020 3A3A40
+    p HOUSE 0.01 8 60
 
 place ANHUI_VILLAGES | ANHUI VILLAGES | CHINA | MIST | ANHUI
     local 皖南古村落
@@ -148,6 +151,7 @@ place GREAT_WALL | GREAT WALL | CHINA | MORNING | HEBEI
     p BROADLEAF 0.1 3 80
     c D8A040
     p ROCK 0.05 3 60
+    p HOUSE 0.01 8 60
 
 place GOBI | GOBI DESERT | MONGOLIA | DESERT | OMNOGOVI
     local ГОВЬ
@@ -435,6 +439,7 @@ place KUMGANG | KUMGANG MOUNTAINS | NORTH KOREA | MORNING
     p BILLBOARD 0.003 5 12
     p WATERFALL 0.003 60 200 0.5 0.8
     v 1
+    p HOUSE 0.01 8 60
 
 place SEOUL | SEOUL | SOUTH KOREA | DUSK
     local 서울
@@ -472,6 +477,7 @@ place HAKONE | HAKONE TURNPIKE | JAPAN | MORNING | KANTO
     p TORII 0.003 6 20
     p CHERRY 0.04 4 60
     p LANTERN 0.01 3 8
+    p HOUSE 0.01 8 60
 
 place IROHAZAKA | IROHAZAKA | JAPAN | GOLDEN | KANTO
     local いろは坂
@@ -511,11 +517,12 @@ place MIYAJIMA | MIYAJIMA | JAPAN | MORNING | CHUGOKU
     v 4
     scatter MACHIYA 0.035 7 50
     c 6A4A32 3A3E44
+    p HOUSE 0.01 8 60
 
 place OKINAWA | OKINAWA | JAPAN | TROPICAL | KYUSHU
     local 沖縄
     island OKINAWA
-    sea 1 1 -2
+    sea 0 1 -2
     water 30C8D0
     land E8E0C8 DCD4BC 6A9A4A
     verge E8E0C8

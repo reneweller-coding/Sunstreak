@@ -24,6 +24,6 @@ place VARANASI | VARANASI | INDIA | HAZE | UTTAR PRADESH
     c 5E9440
     p COW 0.05 3 30
     v 0
-    p FLAT_HOUSE 0.04 6 50
+    p FLAT_HOUSE 0.08 5 50
     c E8C890 A8603A
     pastel

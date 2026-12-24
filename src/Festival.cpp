@@ -9,6 +9,7 @@
 
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 
 namespace sunstreak
 {
@@ -61,6 +62,42 @@ std::string trimmed( const std::string &s )
     return s.substr( a, s.find_last_not_of( " \t" ) - a + 1 );
 }
 
+/**
+ * @brief A decoration from a line: a shape's name and its colours.
+ * @param[in] words  the words, the first being the line's keyword
+ * @return it (its shape empty if the line names none)
+ */
+Dressing dressing( const std::vector<std::string> &words )
+{
+    Dressing out;
+    if ( words.size() < 2 ) return out;
+    out.m_shape = words[1];
+    out.m_paint = colours( std::vector<std::string>( words.begin() + 1, words.end() ) );
+    return out;
+}
+
+/**
+ * @brief The span of this year among "YYYY:MM-DD MM-DD; ...": a moving feast's days. Before the first of them the first
+ *        counts, after the last the last.
+ * @param[in] text  the days of a festival's line
+ * @return "MM-DD MM-DD"
+ */
+std::string thisYears( const std::string &text )
+{
+    if ( text.find( ':' ) == std::string::npos ) return text;
+    const std::time_t now = std::time( nullptr );
+    const std::tm    *local = std::localtime( &now );
+    const int         year = local ? local->tm_year + 1900 : 2027;
+    std::string       out;
+    for ( const std::string &part : splitLine( text, ';' ) )
+    {
+        const std::string span = trimmed( part );
+        if ( span.size() < 6 || span[4] != ':' ) return {};
+        if ( out.empty() || std::atoi( span.c_str() ) <= year ) out = span.substr( 5 );
+    }
+    return out;
+}
+
 }   // namespace
 
 const std::vector<Festival> &festivals()
@@ -85,7 +122,7 @@ const std::vector<Festival> &festivals()
                     Festival f;
                     f.m_name = trimmed( parts[0] );
                     f.m_what = trimmed( parts[1] );
-                    const std::vector<std::string> days = splitLine( trimmed( parts[2] ), ' ' );
+                    const std::vector<std::string> days = splitLine( thisYears( trimmed( parts[2] ) ), ' ' );
                     f.m_from = days.size() == 2 ? dayOfYear( days[0] ) : -1;
                     f.m_to = days.size() == 2 ? dayOfYear( days[1] ) : -1;
                     if ( f.m_from < 0 || f.m_to < 0 ) ++g_festivalErrors;
@@ -124,6 +161,16 @@ const std::vector<Festival> &festivals()
                     f.m_confetti = colours( words );
                 else if ( what == "fireworks" )
                     f.m_fireworks = colours( words );
+                else if ( what == "lampposts" )
+                    f.m_lampposts = dressing( words );
+                else if ( what == "treelights" )
+                    f.m_treelights = colours( words );
+                else if ( what == "garlands" )
+                    f.m_garlands = colours( words );
+                else if ( what == "fronts" )
+                    f.m_fronts.push_back( dressing( words ) );
+                else if ( what == "centre" )
+                    f.m_centre = dressing( words );
                 else if ( what == "trees" )
                     f.m_trees = true;
                 else if ( what == "aurora" )

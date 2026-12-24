@@ -39,12 +39,16 @@ out vec4 vColor;
 out vec2 vMat;
 out float vShade;
 out vec3 vFlat;
+out vec2 vPave;
 void main()
 {
     mat4 model = instanced > 0.5 ? instanceTransform : matModel;
     vec3 lp = vertexPosition;
     vec3 ln = vertexNormal;
-    float sway = vertexTexCoord2.y;
+    // A pavement (Pavement.h) keeps its place in the street in the second coordinates: no shade, no sway there.
+    bool paved = vertexTexCoord.x < -999.5;
+    vPave = vertexTexCoord2;
+    float sway = paved ? 0.0 : vertexTexCoord2.y;
     if (sway <= -100.0 && wheelRoll != 0.0)
     {
         // A wheel (MeshBuilder::tagWheels): it turns about its axle by the way the vehicle has rolled.
@@ -84,7 +88,7 @@ void main()
         vec2 wpos = wp.xz + swayOffset;
         wp.y -= sway * 0.2 * sin(time * 1.3 + dot(wpos, vec2(0.069813, 0.055851)));
     }
-    vShade = vertexTexCoord2.x * objectShade;
+    vShade = (paved ? 1.0 : vertexTexCoord2.x) * objectShade;
     vFlat = wp.xyz;
     vec2 d = wp.xz - camPos.xz;
     wp.y -= bend * dot(d, d);
@@ -104,6 +108,8 @@ in vec4 vColor;
 in vec2 vMat;
 in float vShade;
 in vec3 vFlat;
+in vec2 vPave;
+vec3 paving(vec3 a, vec2 mat, vec2 p, vec2 width);
 uniform mat4 lightVP;
 uniform sampler2D shadowMap;
 uniform float shadowStrength;
@@ -137,7 +143,70 @@ uniform vec2 swayOffset;
 uniform float grime;
 uniform vec3 grimeColor;
 uniform float grimeBase;
+uniform float airHaze;
 out vec4 finalColor;
+// The region's air on the haze (data/air.txt): clearer air is clearer everywhere, thicker air thickens only beyond
+// 250 m, so that nothing nearer is harder to see (airFogFactor() in Air.cpp is the same rule).
+float airThick(float dist)
+{
+    return 1.0 + (airHaze < 0.0 ? airHaze : airHaze * smoothstep(250.0, 600.0, dist));
+}
+float roomHash(float n)
+{
+    return fract(sin(n * 12.9898 + 4.137) * 43758.5453);
+}
+// The room behind a lit window (MeshBuilder::pane): what the glass's colour is multiplied by at (u, v) of the window.
+// From afar, where the details would shimmer, it is the plain colour again.
+vec3 roomLight(vec2 uv, float room, float near)
+{
+    float lamp = roomHash(room), dim = roomHash(room + 71.0), what = roomHash(room + 137.0), where = roomHash(room + 213.0);
+    // Warm, neutral and cool lamps; some rooms only dimly lit.
+    vec3 c = lamp < 0.5 ? vec3(1.05, 0.95, 0.8) : lamp < 0.78 ? vec3(1.0, 1.02, 1.0) : vec3(0.8, 0.94, 1.15);
+    c *= dim < 0.22 ? 0.42 : dim < 0.4 ? 0.72 : 1.0;
+    vec3 plain = mix(vec3(1.0), c, 0.6);
+    if (near <= 0.0) return plain;
+    // A bright ceiling, a darker floor.
+    vec3 d = c * mix(0.55, 1.25, smoothstep(0.05, 0.95, uv.y));
+    float side = 0.5 - abs(uv.x - 0.5);
+    if (what < 0.26)
+    {
+        // Curtains drawn to the sides, in folds.
+        float curtain = 1.0 - smoothstep(0.1 + 0.16 * where, 0.13 + 0.16 * where + 0.05 * uv.y, side);
+        vec3 cloth = where < 0.35 ? vec3(0.75, 0.22, 0.16) : where < 0.6 ? vec3(0.28, 0.45, 0.34)
+                   : where < 0.8 ? vec3(0.9, 0.7, 0.4) : vec3(0.3, 0.34, 0.6);
+        d = mix(d, c * cloth * (0.75 + 0.2 * sin(uv.x * 70.0)), curtain);
+    }
+    else if (what < 0.46)
+    {
+        // A blind half drawn, its slats.
+        float foot = 0.35 + 0.4 * where;
+        if (uv.y > foot) d = c * (0.42 + 0.2 * step(0.5, fract(uv.y * 11.0)));
+        else d *= 0.9;
+    }
+    else if (what < 0.55)
+    {
+        // The bluish flicker of a television in a darkened room.
+        float shot = roomHash(floor(time * 3.0 + where * 9.0) + room);
+        float screen = 1.0 - smoothstep(0.1, 0.75, length((uv - vec2(0.25 + 0.5 * where, 0.3)) * vec2(1.0, 1.3)));
+        d = vec3(0.3, 0.45, 0.85) * (0.25 + (0.55 + 0.35 * shot) * screen);
+    }
+    else if (what < 0.68)
+    {
+        // The dark shape of a plant on the sill.
+        vec2 p = (uv - vec2(0.2 + 0.6 * where, 0.24)) * vec2(1.0, 0.8);
+        float leaves = length(p) - 0.14 - 0.05 * sin(atan(p.y, p.x + 0.0001) * 7.0 + where * 20.0);
+        float pot = max(abs(p.x) - 0.08, abs(uv.y - 0.07) - 0.09);
+        d *= mix(0.3, 1.0, smoothstep(-0.02, 0.02, min(leaves, pot)));
+    }
+    else if (what < 0.8)
+    {
+        // A lamp's pool of light.
+        d *= 0.75 + 0.6 * (1.0 - smoothstep(0.05, 0.6, length(uv - vec2(0.2 + 0.6 * where, 0.62))));
+    }
+    // The dark edge of the frame.
+    d *= mix(0.45, 1.0, smoothstep(0.03, 0.09, side)) * mix(0.55, 1.0, smoothstep(0.02, 0.08, min(uv.y, 1.0 - uv.y)));
+    return mix(plain, d, near);
+}
 float cloudHash(vec2 i)
 {
     return fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
@@ -180,11 +249,28 @@ float sunShadow(vec3 n)
 void main()
 {
     vec3 n = normalize(vNormal);
-    if (!gl_FrontFacing) n = -n;
+    // (Leaves that stand out of a round crown carry its normal: seen from behind they keep its light.)
+    if (!gl_FrontFacing && dot(n, camPos - vPos) < 0.0) n = -n;
     vec3 base = pow(vColor.rgb, vec3(2.2));
-    float cobbles = step(vMat.x, -1.5);
-    float ground = step(vMat.x, -0.5) * (1.0 - cobbles);
+    float paved = step(vMat.x, -999.5);
+    float cobbles = step(vMat.x, -1.5) * (1.0 - paved);
+    float ground = step(vMat.x, -0.5) * (1.0 - cobbles) * (1.0 - paved);
     float emissive = max(vMat.x, 0.0);
+    // A window pane (MeshBuilder::pane): its material holds the point on the window and which room lies behind.
+    bool pane = vMat.y < -0.5;
+    bool paneLit = pane && vMat.x > 0.5;
+    vec2 paneUv = vec2(0.0);
+    float paneNear = 0.0;
+    if (pane)
+    {
+        float code = -vMat.y - 1.0;
+        float room = floor(code * 0.5 + 0.001);
+        paneUv = clamp(vec2(code - 2.0 * room, (vMat.x - (paneLit ? 0.85 : 0.004)) / 0.008 + 0.5), 0.0, 1.0);
+        // How many pixels the window covers: the details go as it shrinks to a few.
+        paneNear = 1.0 - smoothstep(0.07, 0.2, max(fwidth(paneUv.x), fwidth(paneUv.y)));
+        emissive = paneLit ? 0.85 : 0.0;
+        if (paneLit) base *= mix(vec3(1.0), roomLight(paneUv, room, paneNear), windowGlow);
+    }
     // A lit window (the material of 0.85): dim by day, bright from dusk on.
     if (abs(vMat.x - 0.85) < 0.01) emissive *= mix(0.15, 1.0, windowGlow);
     if (grime > 0.0)
@@ -193,7 +279,16 @@ void main()
         float low = 1.0 - smoothstep(0.1, 1.05, vFlat.y - grimeBase);
         base = mix(base, grimeColor, grime * (0.18 + 0.67 * low));
     }
-    float gloss = vMat.y;
+    float gloss = pane ? (paneLit ? 0.0 : 0.95) : vMat.y;
+    vec2 paveWidth = fwidth(vPave);
+    if (paved > 0.5)
+    {
+        // Its pattern, and the lamp light that fell on it (in the colour's alpha).
+        float lamp = 1.0 - vColor.a;
+        base = mix(paving(base, vMat, vPave, paveWidth), pow(vec3(1.0, 0.84, 0.63), vec3(2.2)), lamp * 0.4);
+        emissive = lamp * 0.15;
+        gloss = 0.05;
+    }
     float glitter = 0.0;
     if (gloss > 0.88 && n.y > 0.9 && vMat.x < 0.5)
     {
@@ -288,7 +383,16 @@ void main()
         emissive = max(emissive, line * gridGlow);
     }
 
-    float fog = 1.0 - exp(-pow(dist * fogDensity, 1.6));
+    if (pane && windowGlow < 1.0)
+    {
+        // By day the glass mirrors a little sky, brighter towards its head and one side, in a dark frame.
+        float up = smoothstep(0.15, 1.1, paneUv.y + 0.4 * paneUv.x - 0.2);
+        col = mix(col, skyColor * mix(0.35, 1.0, up), (paneLit ? 0.25 : 0.42) * (1.0 - windowGlow));
+        float edge = min(min(paneUv.x, 1.0 - paneUv.x), min(paneUv.y, 1.0 - paneUv.y));
+        col *= 1.0 - 0.35 * paneNear * (1.0 - smoothstep(0.03, 0.08, edge)) * (1.0 - windowGlow);
+    }
+
+    float fog = 1.0 - exp(-pow(dist * fogDensity * airThick(dist), 1.6));
     fog = max(fog, smoothstep(viewDist * 0.7, viewDist, dist));
     fog *= 1.0 - 0.55 * clamp(emissive, 0.0, 1.0) * (1.0 - smoothstep(viewDist * 0.5, viewDist, dist));
     col = mix(col, fogColor, clamp(fog, 0.0, 1.0));
@@ -300,7 +404,7 @@ void main()
         col = mix(col, fogColor * 1.06, clamp(lf, 0.0, 0.92));
         fog = max(fog, lf);
     }
-    float alpha = vColor.a * objectAlpha;
+    float alpha = (paved > 0.5 ? 1.0 : vColor.a) * objectAlpha;
     if (writeMirror > 0.5)
     {
         // The ground pass: alpha is 1 less how much the surface mirrors (the wet road, a puddle), for the mirror pass.
@@ -379,6 +483,7 @@ uniform float eclipse;
 uniform vec3 planetDir;
 uniform float planetRadius;
 uniform vec3 planetColor;
+uniform float airGlow;
 out vec4 finalColor;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -458,6 +563,9 @@ void main()
     }
     vec3 sunCol = sunColor * mix(vec3(1.0), mix(vec3(1.4, 0.35, 0.8), vec3(1.1, 1.25, 0.35), clamp(v * 0.5 + 0.5, 0.0, 1.0)), sunStripes);
     float glow = pow(max(sd, 0.0), 900.0) * 1.5 + pow(max(sd, 0.0), 60.0) * 0.35 + pow(max(sd, 0.0), 6.0) * 0.12;
+
+    // Moist and dusty air glows widely round the sun.
+    glow += airGlow * (0.3 * pow(max(sd, 0.0), 14.0) + 0.07 * pow(max(sd, 0.0), 3.0));
 
     if (clouds > 0.0 && dir.y > 0.0)
     {
@@ -671,6 +779,7 @@ uniform float speed;
 uniform float heat;
 uniform sampler2D sceneDepth;
 uniform vec2 depthRange;
+uniform float airContrast;
 out vec4 finalColor;
 // How far (m) the scene is at a point of the picture; the sky, which writes no depth, is the far plane.
 float sceneDistance(vec2 p)
@@ -773,6 +882,8 @@ void main()
     float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
     col = mix(vec3(l), col, saturation);
     col = pow(col, vec3(1.0 / 2.2));
+    // Hard or soft light: towards or away from an S curve, which keeps black and white where they are.
+    col = mix(col, col * col * (3.0 - 2.0 * col), airContrast);
     float v = smoothstep(1.0, 0.35, length(d * vec2(1.0, 0.9)));
     col *= mix(1.0 - vignette, 1.0, v);
     col += (fract(sin(dot(uv * 1000.0 + time, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.014;

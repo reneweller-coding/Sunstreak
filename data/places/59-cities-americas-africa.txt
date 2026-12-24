@@ -1,121 +1,187 @@
 # New towns of the world tour, each with a building of its own (landmarks/59-cities-americas-africa.txt).
 
 place HAVANA | HAVANA | CUBA | GOLDEN
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sea 0 1 -2
+    water 1E7A9A
+    land 7E9A58 748E50 7A9460
+    verge C0B49A
+    drive 3 1.0 0.97 8
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    landmark HAVANA_CAPITOL 45 55
+    floating
+    landmark MORRO_CASTLE 45 65
+    floating
+    p ROW_HOUSES 0.17 4 30
+    c E8C078 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.07 2 30
+    scatter ROYAL_PALMS 0.012 6 60
+    scatter CUBAN_CLASSIC_CAR 0.014 2 6
+    pastel
 
 place FRENCH_QUARTER | NEW ORLEANS | USA | DUSK | LOUISIANA
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 0 1 -2
+    fresh
+    water 5A5A48
+    silt 0.8
+    land 5E8448 567A40 5E7A50
+    verge 9A8A78
+    drive 3 0.9 0.97 6
+    bends 0.2 0.25 0.05
+    lamps 25
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    landmark ST_LOUIS_CATHEDRAL 22 34
+    landmark PADDLE_STEAMER 40 70
+    floating
+    p ROW_HOUSES 0.19 4 24
+    c C86A50 4A5058
+    p BROADLEAF 0.03 4 50
+    c 4E7A3A
+    scatter LIVE_OAK_MOSS 0.02 7 60
+    scatter NOLA_SHOTGUN 0.03 6 24
+    c F0C040 5A6066
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
 
 place MONTREAL | MONTREAL | CANADA | MORNING | QUEBEC
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 6E8A48 648040 70804C
+    verge 9C968A
+    ranges 6A7A6A 8A9AA8 5
+    drive 3 1.0 0.97 6
+    bends 0.3 0.3 0.25
+    lamps 35
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
+    landmark MONTREAL_BASILICA 22 34
+    landmark MOUNT_ROYAL_CROSS 120 150 2.2
+    p ROW_HOUSES 0.14 4 30
+    c A8A49A 1E5A3A
+    scatter MONTREAL_STAIR_HOUSE 0.08 4 14
+    c 9C4A38 2A3A6A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p AUTUMN_TREE 0.07 3 50
 
 place BOGOTA | BOGOTA | COLOMBIA | OVERCAST | BOGOTA
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 4E7A3A 467034 4A6E40
+    verge 9A8A7A
+    ranges 3A5A40 5A7468 13
+    hills 14 6 6
+    drive 3 1.2 0.97 8
+    bends 0.3 0.3 0.25
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    landmark MONSERRATE 160 190 1.6
+    landmark TORRES_BOGOTA 45 80
+    p ROW_HOUSES 0.18 4 40
+    c A8482E A4502E
+    p PANEL_BLOCK 0.012 30 120
+    c A8482E
+    p WAX_PALM 0.01 6 60
 
 place QUITO | QUITO | ECUADOR | MORNING | PICHINCHA
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 6A8A48 608040 68844C
+    verge 9C9488
+    ranges 4A6450 8098B0 12
+    hills 22 10 4
+    drive 2 1.0 0.97 8
+    bends 0.45 0.45 0.45
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    cobbles
+    landmark QUITO_BASILICA 30 55
+    landmark PANECILLO 120 150 1.7
+    p ROW_HOUSES 0.17 4 40
+    c F8F6F0 B05434
+    p VOLCANO_CONE 0.003 380 560 1.4 2.0
+    c 5A6478 F4F6FA
+    p EUCALYPTUS 0.015 30 90
 
 place CUSCO | CUSCO | PERU | MORNING | CUSCO
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 9A8A5A 8E8050 968660
+    verge 9A8A78
+    ranges 8A6A50 9A8A8A 11
+    hills 30 16 6
+    drive 2 0.8 0.97 6
+    bends 0.45 0.45 0.4
+    lamps 35
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    cobbles
+    landmark CUSCO_CATHEDRAL 18 26 1.3
+    p ROW_HOUSES 0.17 4 60
+    c F2EEE2 B85A34
+    scatter INCA_WALL 0.02 3 7
+    p EUCALYPTUS 0.01 40 110
 
 place CAPE_TOWN | CAPE TOWN | SOUTH AFRICA | MORNING | WESTERN CAPE
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 1 0 -4
+    water 1E5E8A
+    land 7A8A50 708048 76824E
+    verge B0A890
+    drive 3 1.1 0.97 6
+    bends 0.35 0.35 0.3
+    lamps 35
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    landmark TABLE_MOUNTAIN 300 340 2.2
+    floating
+    landmark CAPE_CLOCK_TOWER 38 48 1.3
+    floating
+    p ROW_HOUSES 0.17 4 40
+    c E8488A 8A8E90
+    p PALM 0.04 2 20
+    p SAILBOAT 0.01 40 180
+    floating
 
 place NAIROBI | NAIROBI | KENYA | NOON | NAIROBI
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 8A8A48 9A7A44 A0904E
+    verge B06A44
+    drive 3 1.2 0.97 8
+    bends 0.25 0.25 0.15
+    lamps 35
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    landmark KICC_TOWER 35 70
+    p ROW_HOUSES 0.11 4 30
+    c E8DCC0 B8482E
+    p GLASS_TOWER 0.025 30 150
+    c 6A8AA0
+    p ACACIA 0.03 14 160
+    scatter JACARANDA_TREES 0.02 6 40
+    p GIRAFFE 0.002 90 180
 
 place DAKAR | DAKAR | SENEGAL | HAZE
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    sea 0 1 -2
+    water 1A7A8A
+    land D0B078 C4A46C C8AE7A
+    verge D8BC88
+    drive 2 1.0 0.97 8
+    bends 0.3 0.3 0.15
+    lamps 35
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    landmark DAKAR_MOSQUE 42 55
+    floating
+    p ROW_HOUSES 0.14 4 30
+    c D8A458 2A7A6A
+    p BAOBAB 0.015 8 90
+    p PALM 0.03 3 30
+    scatter BEACHED_PIROGUES 0.03 8 40
+    scatter CAR_RAPIDE 0.008 2 10
 
 place MELBOURNE | MELBOURNE | AUSTRALIA | OVERCAST | VICTORIA
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    sea 1 0 -2
+    fresh
+    water 6A6448
+    silt 0.7
+    land 6A8248 607840 667A4C
+    verge 9A968E
+    drive 3 1.2 0.98 8
+    bends 0.2 0.2 0.05
     lamps 30
     posts 0
-    p ROW_HOUSES 0.15 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    landmark FLINDERS_STATION 38 44
+    floating
+    landmark ARTS_SPIRE 40 60
+    p ROW_HOUSES 0.17 4 30
+    c E8DCC0 8A8E90
+    p GLASS_TOWER 0.03 45 200
+    c 6A8AA8
+    p BROADLEAF 0.03 8 50
+    c 5A8040
