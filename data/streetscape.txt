@@ -53,6 +53,11 @@ lamp | place:MONTREAL | LAMP_CROOK_NY | reach=1.6
 lamp | place:CUSCO | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:MELBOURNE | LAMP_GLOBES | reach=0
 
+# Package N1: the new towns of northern and central Europe.
+lamp | place:PRAGUE, place:BUDAPEST, place:KRAKOW | LAMP_CANDELABRA | reach=0
+lamp | place:TALLINN, place:EDINBURGH | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MUNICH, place:DUBLIN | LAMP_CROWN_NL | reach=0
+
 # ---- Cables -----------------------------------------------------------------------------------------------------------
 wires | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | tangle
 wires | fleet:AFRICA | loose
@@ -75,6 +80,10 @@ wires | place:HAVANA | tangle
 wires | place:NEW ORLEANS, place:MELBOURNE | tram
 wires | place:MONTREAL, place:DAKAR | loose
 wires | place:CUSCO, place:CAPE TOWN | none
+
+# Package N1: the new towns of northern and central Europe.
+wires | place:VIENNA, place:PRAGUE, place:BUDAPEST, place:KRAKOW, place:MUNICH | tram
+wires | place:EDINBURGH, place:DUBLIN, place:BERGEN, place:TALLINN, place:COPENHAGEN | none
 
 # ---- Street trees -----------------------------------------------------------------------------------------------------
 tree | fleet:EUROPE | LINDEN*3 PLANE MAPLE
@@ -121,6 +130,13 @@ tree | place:BOGOTA, place:QUITO, place:CUSCO | none
 tree | place:NAIROBI | JACARANDA*4 PALM
 tree | place:DAKAR | PALM NEEM
 tree | place:MELBOURNE | PLANE
+
+# Package N1: the new towns of northern and central Europe.
+tree | place:VIENNA | LINDEN*3 MAPLE
+tree | place:MUNICH | MAPLE*3 LINDEN*2
+tree | place:DUBLIN | PLANE*2 LINDEN
+tree | place:KRAKOW, place:BUDAPEST | LINDEN*2 PLANE
+tree | place:PRAGUE, place:TALLINN, place:EDINBURGH, place:BERGEN | none
 
 # ---- Pavement furniture -----------------------------------------------------------------------------------------------
 furniture | all | BENCH_WOOD BIN_IRON ELECTRIC_CABINET PLANTER_FLOWERS
@@ -193,3 +209,13 @@ furniture | place:JAKARTA | PARKED_SCOOTERS*5 BIN_POLE FLOWER_GARLAND_TABLE PLAN
 furniture | place:SHANGHAI | BIKE_HOOPS*2 PARKED_SCOOTERS*2 BENCH_STONE BINS_SORTED PLANTER_FLOWERS
 furniture | place:SEOUL | DRINKS_MACHINE PARKED_SCOOTERS*2 BIKE_HOOPS BINS_SORTED BIN_POLE ELECTRIC_CABINET
 furniture | place:TIANJIN | BENCH_IRON BOLLARDS_IRON*2 PLANTER_FLOWERS STREET_CLOCK*0.5
+
+# Package N1: the new towns of northern and central Europe.
+furniture | place:VIENNA | CAFE_TABLE_SET*3 BENCH_IRON GERMAN_POST_BOX ADVERTISING_COLUMN STREET_CLOCK*0.5 BOLLARDS_IRON PLANTER_FLOWERS
+furniture | place:PRAGUE, place:KRAKOW | BENCH_IRON BOLLARDS_STONE*2 CAFE_TABLE_SET*2 BIN_IRON PLANTER_FLOWERS
+furniture | place:BUDAPEST | BENCH_IRON CAFE_TABLE_SET*2 BOLLARDS_IRON ADVERTISING_COLUMN*0.5 BIN_GREEN_HOOP
+furniture | place:MUNICH | BIKE_HOOPS*3 CAFE_TABLE_SET*2 GERMAN_POST_BOX BENCH_WOOD ADVERTISING_COLUMN YELLOW_PHONE_BOX*0.5 PLANTER_FLOWERS
+furniture | place:COPENHAGEN | BIKE_HOOPS*8 BIKE_HOOPS+BIKE_HOOPS*4 BENCH_WOOD CAFE_TABLE_SET BOLLARDS_IRON
+furniture | place:TALLINN | BENCH_WOOD BOLLARDS_STONE SAND_BOX_RED BIN_IRON CAFE_TABLE_SET*0.5
+furniture | place:DUBLIN | IRISH_POST_BOX*2 BOLLARDS_IRON*3 BIN_IRON BENCH_WOOD BUS_STOP_POLE
+furniture | place:EDINBURGH | RED_PHONE_BOX PILLAR_BOX BOLLARDS_IRON*2 BENCH_IRON BIN_IRON STREET_CLOCK*0.4

@@ -360,3 +360,10 @@ look | place:HAVANA | lang=es signs=WALL*2,PAINTED*2 colours=F4ECD8/1E5A7A,3A8A8
 look | place:NEW ORLEANS | lang=usen signs=PAINTED*2,GILT,NEON colours=1E3A2E/E8D8A8,5A1A20/F0E0B0,1A1A20/E8C060,F4ECD8/2A4A38 awning=0.05 shade=PLAIN door=WOOD*2,GLASS shutter=0.05 blade=0.4 goods=0.25 extra=PLANTS,SOUVENIRS
 look | place:MONTREAL | lang=fr signs=PAINTED*2,GILT,NEON colours=24543C/EDE4C8,781E28/EFE6D0,1C2C5A/EDE4C8,2A2A30/F0C040 awning=0.4 shade=STRIPE,PLAIN door=GLASS,WOOD shutter=0.02 goods=0.3 extra=PLANTS
 look | place:QUITO, place:CUSCO | lang=es signs=PAINTED*2,GILT colours=F6F2E8/1E3E78,1E3E78/F6F2E8,5A3420/F0E0B0 awning=0.05 shade=PLAIN door=WOOD*3 shutter=0.15 blade=0.3 goods=0.35 extra=SOUVENIRS,SCARVES
+
+# Package N1: the new towns of northern and central Europe.
+look | place:VIENNA | lang=de signs=GILT*3,PAINTED colours=2E3A2A/E4C470,5A1A20/F0E4C0,EFE7D2/3A2A1E,1C1C1E/D8B45A awning=0.65 shade=PLAIN*2,STRIPE door=WOOD*2,GLASS goods=0.6 blade=0.4 extra=CAFE,CAFE,FLOWERS cross=0.4
+look | place:MUNICH | lang=de signs=PAINTED*2,GILT colours=24543C/F0E8CC,EFE7D2/3A2A1E,2A3A5E/F0EAD8,6E1E22/F0E4C0 awning=0.4 shade=STRIPE,PLAIN door=WOOD,GLASS goods=0.55 blade=0.6 extra=CAFE,PLANTS,DRINKS cross=0.4
+look | place:DUBLIN | lang=uken signs=GILT*3,PAINTED colours=14402A/E4C470,7A1C20/E8D49A,16243C/E8D8A0,1C1C1E/D8B45A,1E5A40/F4F0E0 awning=0.08 door=WOOD goods=0.3 extra=DRINKS,PLANTS blade=0.45 cross=0.6
+look | place:EDINBURGH | lang=uken signs=GILT*2,PAINTED colours=16243C/E8D8A0,501820/E4C470,14241E/D8B45A,2A2A2E/E8E4D8 awning=0.05 door=WOOD goods=0.3 extra=MENU blade=0.35 cross=0.6
+look | place:TALLINN | lang=en signs=PAINTED,GILT colours=2A4A6A/F0EAD8,7A2A22/F0E6CC,3A2C22/E4C470 awning=0.05 door=WOOD goods=0.3 blade=0.7 cross=0.5
