@@ -137,13 +137,13 @@ shape SCARECROW_KAKASHI
     spire 0 1.76 2.5 0.42 0.24 9 D8C078
 
 shape SCARECROW_POTS
-    # A scarecrow of South and Southeast Asia: a painted pot for a head on a crossed stick, in an old shirt.
+    # A scarecrow of South and Southeast Asia: a clay pot under a straw hat on a crossed stick, in an old shirt.
     tube 0 0 0 0 1.5 0 0.04 3 7A5A3A
     tbox 0 0.8 0 0.14 0.34 0 1.45 0 0.1 0.28 D8D0B8
     tube 0 1.35 -0.75 0 1.35 0.75 0.05 4 D8D0B8
-    blob 0 1.72 0 0.24 0.22 0.24 2A2624
-    box 0.23 1.76 -0.08 0.02 0.035 0.035 F4F2EA
-    box 0.23 1.76 0.08 0.02 0.035 0.035 F4F2EA
+    blob 0 1.7 0 0.2 0.2 0.2 C08850
+    cyl 0 1.86 0 0.34 0.34 0.02 10 D8C078
+    cyl 0 1.86 0 0.16 0.1 0.16 10 D8C078
     tube 0.6 0 2 0.6 1.6 2 0.03 3 7A5A3A
     quad 0.6 1.6 2 0.6 1.6 2.8 0.6 1.25 2.7 0.6 1.3 2 F0F0F0
 
