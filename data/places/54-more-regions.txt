@@ -305,6 +305,7 @@ place KHABAROVSK | AMUR | RUSSIA | MORNING | FAR EAST
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
     landmark AMUR_RIVER_ARCH 20 30
+    landmark THIN_KHABAROVSK_CLIFF 20 45
 
 place SAKHALIN | SAKHALIN | RUSSIA | MIST | FAR EAST
     local САХАЛИН

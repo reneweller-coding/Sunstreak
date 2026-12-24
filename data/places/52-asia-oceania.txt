@@ -63,6 +63,7 @@ place INLE_LAKE | INLE LAKE | MYANMAR | MIST | SHAN
     hills 24 6 6
     drive 2 0.2 0.92 20
     bends 0.45 0.4 0.4
+    p HUT 0.006 10 80
     p HUT 0.03 10 100
     floating
     p BOAT 0.01 20 120
@@ -119,6 +120,7 @@ place MEKONG_DELTA | MEKONG DELTA | VIETNAM | TROPICAL | CAN THO
     p BOAT 0.02 10 80
     c 6A4A2A 3A6A3A
     floating
+    p HUT 0.008 10 60
     p HUT 0.02 8 60
     floating
 

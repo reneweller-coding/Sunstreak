@@ -263,6 +263,7 @@ place MANIPUR | LOKTAK LAKE | INDIA | MORNING | MANIPUR
     drive 2 0.3 0.95 10
     bends 0.4 0.35 0.3
     p REEDS 0.2 3 60
+    p HUT 0.006 12 70
     p HUT 0.01 15 80
     floating
     p BOAT 0.008 20 100

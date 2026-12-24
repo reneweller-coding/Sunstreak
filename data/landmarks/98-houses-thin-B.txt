@@ -1,0 +1,112 @@
+# Town houses of the thin towns B: a second house of their own for Moscow, Volgograd, Khabarovsk, Tianjin, Riyadh and
+# the Gold Coast. Closed rows: fronts on the road (+x), N * 5 m wide, plain below 4.2 m for the shops.
+
+shape THIN_MOSCOW_REVENUE
+    # A rental house of old Moscow, six floors: pilasters, a heavy cornice, two stepped bays and a little corner gable.
+    box -5 10 0 5 10 7.5 A
+    box 0.06 4.4 0 0.14 0.18 7.5 F4EEE0
+    casements 0.02 5 -7.2 0 1 14.4 9 6 3 1.1 1.9 F4EEE0 sill F4EEE0 head F4EEE0 bar lit 0.4
+    casements 0.02 15 -7.2 0 1 14.4 3.6 6 1 1.1 2.2 F4EEE0 head F4EEE0 bar lit 0.4
+    repeat 4 0 0 4.85
+    box 0.1 9.5 -7.3 0.1 4.9 0.2 F4EEE0
+    box 0.2 14.5 0 0.3 0.25 7.5 F4EEE0
+    mirror
+    box 0.35 11 3.7 0.35 3.3 1.3 A
+    mirror
+    casements 0.72 8.2 2.7 0 1 2 6 1 3 1.3 1.6 F4EEE0 bar lit 0.4
+    box 0.25 20.1 0 0.4 0.3 7.5 F4EEE0
+    box -5 20.7 0 4.8 0.45 7.4 5A6468
+    tri 0.05 20.4 -3 0.05 20.4 3 0.05 23 0 A
+    cyl 0.1 21.5 0 0.55 0.55 0.1 10 F4EEE0
+    box -6 21.5 -4.5 0.5 0.7 0.4 9A4434
+
+shape THIN_VOLGOGRAD_STALIN
+    # A block of the rebuilt city: a rusticated storey above the shops, arched top windows, a deep cornice and urns.
+    box -5 8.5 0 5 8.5 5 A
+    repeat 3 0 0.55 0
+    box 0.01 4.5 0 0.02 0.1 5 A:0.82
+    casements 0.02 6.2 -4.7 0 1 9.4 6.4 4 2 1 1.8 F4F0E4 head F4F0E4 lit 0.4
+    casements 0.02 13 -4.7 0 1 9.4 2.8 4 1 1 1.7 F4F0E4 bar lit 0.4
+    repeat 4 0 0 2.35
+    tri 0.07 15.1 -4.1 0.07 15.1 -2.95 0.07 15.6 -3.53 F4F0E4
+    box 0.45 9.6 0 0.5 0.12 2.6 F4F0E4
+    railing 0.92 9.72 -2.55 0 1 5.1 0.9 D8D0C0 12
+    mirror
+    box 0.12 11 4.7 0.14 4.6 0.24 F4F0E4
+    box 0.25 16.3 0 0.45 0.3 5 F4F0E4
+    box -0.1 17.3 0 0.15 0.45 5 A
+    repeat 3 0 0 4.4
+    cyl -0.1 17.75 -4.4 0.18 0.35 0.7 8 F4F0E4
+
+shape THIN_KHABAROVSK_BRICK
+    # A merchant's house of red brick on the Amur: white window hoods, a toothed cornice, a small tent roof.
+    box -5 6.5 0 5 6.5 5 A
+    box 0.04 4.35 0 0.1 0.12 5 F4EEE0
+    casements 0.02 5.1 -4.6 0 1 9.2 6 4 2 0.95 1.9 F4EEE0 sill F4EEE0 head F4EEE0 lit 0.4
+    repeat 4 0 0 2.3
+    tri 0.06 7.6 -4.1 0.06 7.6 -2.8 0.06 8.1 -3.45 F4EEE0
+    repeat 4 0 0 2.3
+    tri 0.06 10.6 -4.1 0.06 10.6 -2.8 0.06 11.1 -3.45 F4EEE0
+    mirror
+    box 0.1 8.6 4.75 0.12 4.3 0.25 A:0.85
+    repeat 7 0 0 1.4
+    box 0.14 12.4 -4.55 0.14 0.18 0.17 F4EEE0
+    box 0.2 12.85 0 0.35 0.25 5 F4EEE0
+    box -5 13.35 0 4.9 0.25 4.95 B
+    box -0.9 14.3 3 0.9 1 1.3 A
+    casements 0.02 13.6 2.2 0 1 1.6 1.4 1 1 0.8 1.1 F4EEE0 lit 0.4
+    spire -0.9 15.3 3 1.9 2.6 4 B
+    box -7 14.2 -3 0.4 0.9 0.4 A:0.8
+
+shape THIN_TIANJIN_ITALIAN
+    # A house of the old Italian quarter: warm stucco, arched windows, a loggia under a tiled roof.
+    box -5 5.6 0 5 5.6 2.5 A
+    box 0.04 4.4 0 0.1 0.15 2.5 E8E0CC
+    casements 0.02 5 -2.2 0 1 4.4 2.6 2 1 1 2 E8E0CC sill E8E0CC lit 0.4
+    mirror
+    tri 0.06 7.1 0.55 0.06 7.1 1.65 0.06 7.65 1.1 E8E0CC
+    box 0.1 8 0 0.2 0.12 2.5 E8E0CC
+    box 0.02 9.5 0 0.01 1.3 2.2 3A2E28
+    repeat 3 0 0 2.15
+    cyl 0.2 8.1 -2.15 0.18 0.15 2.3 6 E8E0CC
+    repeat 2 0 0 2.15
+    arch 0.2 10 -1.08 1.9 0.9 0.14 5 E8E0CC
+    railing 0.32 8.12 -2.2 0 1 4.4 0.9 E8E0CC 9
+    box 0.2 11.3 0 0.3 0.2 2.46 E8E0CC
+    hip -5 11.5 0 5 2.2 1.8 0.25 B
+    box -3 14 0.8 1.3 1.5 1.3 A
+    casements -1.68 13.4 -0.3 0 1 2.2 1.8 2 1 0.6 1.3 E8E0CC lit 0.4
+    hip -3 15.5 0.8 1.3 1.3 1.1 0.35 B
+
+shape THIN_RIYADH_NAJD
+    # A Najdi town house with its roof court: earth walls, a white-edged parapet of stepped teeth, slit windows and
+    # wooden balcony screens.
+    box -5 4.2 0 5 4.2 5 A
+    box 0.01 4.4 0 0.02 0.12 5 F0E8D8
+    casements 0.02 5 -4.5 0 1 9 2.4 5 1 0.6 1.1 8A5A30 head F0E8D8 lit 0.3
+    mirror
+    box 0.3 6.4 2.6 0.3 0.9 0.9 7A4A28
+    mirror
+    box 0.62 6.5 2.6 0.01 0.45 0.65 3A2418
+    repeat 9 0 0 1.05
+    tri 0.03 7.7 -4.55 0.03 7.7 -3.85 0.03 8.2 -4.2 3A2418
+    box -0.2 8.55 0 0.2 0.15 5 F0E8D8
+    merlons -0.2 8.7 -4.75 -0.2 8.7 4.75 0.2 F0E8D8
+    box -6.5 9.6 -2 3 1.2 2.8 A:1.05
+    merlons -3.5 10.8 -4.7 -3.5 10.8 0.7 0.15 F0E8D8
+    casements -3.47 9 -4.5 0 1 5 1.4 3 1 0.5 0.8 8A5A30 lit 0.3
+
+shape THIN_GOLDCOAST_WALKUP
+    # A holiday walk-up by the surf: white flats with deep balconies and glass rails, a curved roof sail.
+    box -6 6.4 0 4.5 6.4 7.5 A
+    repeat 3 0 3 0
+    box -0.75 4.45 0 0.75 0.12 7.5 F8F8F4
+    repeat 3 0 3 0
+    box -0.04 5.1 0 0.04 0.5 7.4 58A8B8 glass
+    casements -1.48 4.6 -7.2 0 1 14.4 8.4 4 3 2.4 2.1 E8ECEC lit 0.4
+    repeat 3 0 0 7.45
+    box -0.7 8.6 -7.45 0.7 4.2 0.05 B
+    box -0.75 13.4 0 0.75 0.12 7.5 F8F8F4
+    box -6.5 14 0 3 0.6 4 A
+    quad -1.5 14.2 -7.5 -1.5 14.2 7.5 -6 15.8 7.5 -6 15.8 -7.5 B
+    quad -6 15.8 -7.5 -6 15.8 7.5 -10.5 14.4 7.5 -10.5 14.4 -7.5 B:0.85
