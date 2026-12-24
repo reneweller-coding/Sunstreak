@@ -358,10 +358,10 @@ word | bo | GREENGROCER:ཚལ་ཚོང་ཁང་; FRUIT:ཤིང་ཏོ
 
 # Who writes in which language, where the look of the shops says otherwise:
 #   speak | WHERE | lang=...         counts where it is at least as particular as the look's own line
-speak | country:ESTONIA | lang=et
+speak | country:ESTONIA, place:TALLINN | lang=et
 speak | country:LATVIA | lang=lv
 speak | country:LITHUANIA | lang=lt
-speak | country:GEORGIA | lang=ka
+speak | country:GEORGIA, place:TBILISI | lang=ka
 speak | country:ARMENIA | lang=hy
 speak | country:AZERBAIJAN | lang=az
 speak | country:TURKMENISTAN | lang=tk
@@ -378,7 +378,7 @@ speak | country:KYRGYZSTAN | lang=ky+ru
 speak | country:TAJIKISTAN | lang=tg
 speak | country:UZBEKISTAN | lang=uz
 speak | country:MONGOLIA | lang=mn
-speak | country:AUSTRIA | lang=deat
+speak | country:AUSTRIA, place:VIENNA | lang=deat
 speak | country:SWITZERLAND | lang=dech,dech,fr
 speak | place:LAVAUX | lang=fr
 speak | place:QUEBEC CITY, place:MONTREAL | lang=frqc
@@ -415,7 +415,7 @@ speak | region:INDIA/ODISHA | lang=or+en
 speak | region:INDIA/WEST BENGAL | lang=bn+en
 speak | region:INDIA/SIKKIM | lang=ne+en
 speak | region:INDIA/ARUNACHAL PRADESH, region:INDIA/MANIPUR | lang=en
-speak | region:CHINA/TIBET | lang=bo+zhs
+speak | region:CHINA/TIBET, place:LHASA | lang=bo+zhs
 
 # Europe
 look | all | lang=en signs=PAINTED,LIGHTBOX colours=2A5C9A/F4F0E4,B83028/F4F0E4,2E7048/F4F0E4,E8E0C8/2A2A2E awning=0.3 shade=STRIPE,PLAIN door=GLASS,WOOD shutter=0.05 goods=0.6
