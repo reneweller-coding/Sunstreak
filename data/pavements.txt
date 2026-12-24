@@ -175,3 +175,15 @@ BRICK    | place:ANTANANARIVO | 9A6A50 7A4E3A | size=0.4
 SETTS    | place:DAMASCUS | B0A288 7A6C58 | size=0.3
 SLABS    | place:AMMAN | DCD4C0 B4AA94 | size=0.6
 TILES    | place:MUSCAT | E8E0D0 B8A890 | kerb=F2F2EC,C8102E | size=0.5
+
+# Capitals J
+TILES    | place:CHENNAI     | B8604A 9A4A3A | size=0.4
+SETTS    | place:AHMEDABAD   | B49A74 937C5C | size=0.3
+SLABS    | place:PUNE        | 8A847A 6E685E | size=0.7
+TILES    | place:LUCKNOW     | D0BC98 AC9874 | size=0.6
+HEX      | place:MALE        | C8B8A0 A89880 | size=0.3
+SLABS    | place:NAYPYIDAW   | C4C0B4 A8A498 | size=1.2
+CONCRETE | place:MANDALAY    | A89C88 8A7E6C | size=1.2
+TERRAZZO | place:VIENTIANE   | C0AC94 96604C | size=0.5
+BRICK    | place:CHIANG_MAI  | B06A4C 8C4E3A | size=0.25
+TILES    | place:HUE         | A87868 7C5C58 | size=0.4

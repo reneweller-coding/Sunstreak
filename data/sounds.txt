@@ -150,3 +150,10 @@ steelpan       | place:PANAMA_CITY | town | dusk,night | 0.08 | 0.40 | 200
 # World cities D
 ship_horn      | place:KARACHI, place:DHAKA, place:BUSAN, place:WELLINGTON | town | any | 0.10 | 0.45 | 900
 temple_bell    | place:ULAANBAATAR, place:CHENGDU | town | dawn,day,dusk | 0.20 | 0.55 | 400
+
+# Capitals J
+ship_horn      | place:CHENNAI, place:MALE | town | any | 0.10 | 0.45 | 900
+seagulls       | place:CHENNAI, place:MALE | town,coast | dawn,day,dusk | 0.35 | 0.50 | 300
+temple_bell    | place:MANDALAY, place:NAYPYIDAW, place:HUE | town | dawn,day,dusk | 0.20 | 0.55 | 400
+train_whistle  | place:CHENNAI | town | any | 0.08 | 0.45 | 900
+scooters       | place:MANDALAY, place:MALE, place:HUE | town | dawn,day,dusk,night | 0.50 | 0.45 | 180
