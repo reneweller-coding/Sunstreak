@@ -21,6 +21,7 @@
 #include "Game.h"
 #include "Hero.h"
 #include "Life.h"
+#include "Pavement.h"
 #include "Passenger.h"
 #include "Pedestrians.h"
 #include "People.h"
@@ -31,6 +32,7 @@
 #include "Records.h"
 #include "ScriptNames.h"
 #include "Shops.h"
+#include "SideStreet.h"
 #include "Spectacle.h"
 #include "Track.h"
 #include "Trees.h"
@@ -4895,6 +4897,56 @@ int main()
         }
         if ( !left.empty() ) std::printf( "      still blobs:%s\n", left.c_str() );
         check( left.empty(), "no animal is left as a heap of blobs" );
+    }
+    {   // Pavements (data/pavements.txt) and side streets (SideStreet.h).
+        check( pavementErrors() == 0, "data/pavements.txt reads without errors" );
+        auto kindOf = [&]( const char *name, PaveE kind )
+        {
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+                if ( d.m_name && std::string( d.m_name ) == name ) return pavementLook( d ).m_kind == kind;
+            }
+            return false;
+        };
+        check( kindOf( "NEW YORK", PaveE::CONCRETE ) && kindOf( "LISBON", PaveE::WAVES ) &&
+                   kindOf( "PARIS", PaveE::SLABS ) && kindOf( "TOKYO", PaveE::TACTILE ),
+               "the famous towns have their pavements" );
+        Models models;
+        models.buildScenery();
+        size_t       most = 0, mostFar = 0, towns = 0;
+        bool         clear = true;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            const PlaceStyles &styles = placeStyles( place );
+            if ( !place.m_country || !styles.m_any ) continue;
+            ++towns;
+            SideSite site;
+            site.m_seed = 977u * static_cast<uint64_t>( b );
+            site.m_edge = 9.0f;
+            site.m_rule = &place;
+            site.m_styles = &styles;
+            for ( size_t r = 0; r < place.m_props.size(); ++r )
+                if ( styles.m_ofRule[r] ) site.m_houses.emplace_back( r, static_cast<float>( site.m_houses.size() + 1 ) );
+            site.m_ground = []( float d, float w, float lift ) { return Vector3{ d, lift, w }; };
+            MeshBuilder           road, near, far;
+            std::vector<Collider> colliders;
+            buildSideStreet( site, models, SideMeshes{ road, near, far, colliders } );
+            most = std::max( most, road.triangleCount() + near.triangleCount() );
+            mostFar = std::max( mostFar, road.triangleCount() + far.triangleCount() );
+            // Behind the road's pavement everything that stands, and nothing but the roadway before it.
+            Vector3 lo{}, hi{};
+            if ( near.bounds( lo, hi ) ) clear = clear && lo.x >= site.m_pave - 0.05f;
+            if ( far.bounds( lo, hi ) ) clear = clear && lo.x >= site.m_pave - 0.05f;
+            for ( size_t v = 0; v * 3 < road.positions().size(); ++v )
+                clear = clear && road.positions()[v * 3] >= -0.01f &&
+                        ( road.positions()[v * 3 + 1] < 0.1f || road.positions()[v * 3] >= site.m_pave - 0.05f );
+            for ( const Collider &col : colliders ) clear = clear && col.m_x > site.m_edge + site.m_pave;
+        }
+        std::printf( "      side streets of %zu towns: up close at most %zu triangles, from afar %zu\n", towns, most, mostFar );
+        check( towns > 100 && most <= SideNearBudget && mostFar <= SideFarBudget, "side streets keep their budgets" );
+        check( clear, "nothing of a side street stands on the road or its pavement" );
     }
     if ( const char *dump = std::getenv( "SUNSTREAK_DUMP" ) )
     {

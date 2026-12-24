@@ -303,6 +303,9 @@ public:
     /** @brief Builds every model (needs a GL context for the uploads). */
     void build();
 
+    /** @brief Builds only the props, their far copies included, without a GL context (the tests). */
+    void buildScenery();
+
     /** @brief Frees the GPU meshes. */
     void unload();
 

@@ -39,12 +39,16 @@ out vec4 vColor;
 out vec2 vMat;
 out float vShade;
 out vec3 vFlat;
+out vec2 vPave;
 void main()
 {
     mat4 model = instanced > 0.5 ? instanceTransform : matModel;
     vec3 lp = vertexPosition;
     vec3 ln = vertexNormal;
-    float sway = vertexTexCoord2.y;
+    // A pavement (Pavement.h) keeps its place in the street in the second coordinates: no shade, no sway there.
+    bool paved = vertexTexCoord.x < -999.5;
+    vPave = vertexTexCoord2;
+    float sway = paved ? 0.0 : vertexTexCoord2.y;
     if (sway <= -100.0 && wheelRoll != 0.0)
     {
         // A wheel (MeshBuilder::tagWheels): it turns about its axle by the way the vehicle has rolled.
@@ -84,7 +88,7 @@ void main()
         vec2 wpos = wp.xz + swayOffset;
         wp.y -= sway * 0.2 * sin(time * 1.3 + dot(wpos, vec2(0.069813, 0.055851)));
     }
-    vShade = vertexTexCoord2.x * objectShade;
+    vShade = (paved ? 1.0 : vertexTexCoord2.x) * objectShade;
     vFlat = wp.xyz;
     vec2 d = wp.xz - camPos.xz;
     wp.y -= bend * dot(d, d);
@@ -104,6 +108,8 @@ in vec4 vColor;
 in vec2 vMat;
 in float vShade;
 in vec3 vFlat;
+in vec2 vPave;
+vec3 paving(vec3 a, vec2 mat, vec2 p, vec2 width);
 uniform mat4 lightVP;
 uniform sampler2D shadowMap;
 uniform float shadowStrength;
@@ -183,8 +189,9 @@ void main()
     // (Leaves that stand out of a round crown carry its normal: seen from behind they keep its light.)
     if (!gl_FrontFacing && dot(n, camPos - vPos) < 0.0) n = -n;
     vec3 base = pow(vColor.rgb, vec3(2.2));
-    float cobbles = step(vMat.x, -1.5);
-    float ground = step(vMat.x, -0.5) * (1.0 - cobbles);
+    float paved = step(vMat.x, -999.5);
+    float cobbles = step(vMat.x, -1.5) * (1.0 - paved);
+    float ground = step(vMat.x, -0.5) * (1.0 - cobbles) * (1.0 - paved);
     float emissive = max(vMat.x, 0.0);
     // A lit window (the material of 0.85): dim by day, bright from dusk on.
     if (abs(vMat.x - 0.85) < 0.01) emissive *= mix(0.15, 1.0, windowGlow);
@@ -195,6 +202,15 @@ void main()
         base = mix(base, grimeColor, grime * (0.18 + 0.67 * low));
     }
     float gloss = vMat.y;
+    vec2 paveWidth = fwidth(vPave);
+    if (paved > 0.5)
+    {
+        // Its pattern, and the lamp light that fell on it (in the colour's alpha).
+        float lamp = 1.0 - vColor.a;
+        base = mix(paving(base, vMat, vPave, paveWidth), pow(vec3(1.0, 0.84, 0.63), vec3(2.2)), lamp * 0.4);
+        emissive = lamp * 0.15;
+        gloss = 0.05;
+    }
     float glitter = 0.0;
     if (gloss > 0.88 && n.y > 0.9 && vMat.x < 0.5)
     {
@@ -301,7 +317,7 @@ void main()
         col = mix(col, fogColor * 1.06, clamp(lf, 0.0, 0.92));
         fog = max(fog, lf);
     }
-    float alpha = vColor.a * objectAlpha;
+    float alpha = (paved > 0.5 ? 1.0 : vColor.a) * objectAlpha;
     if (writeMirror > 0.5)
     {
         // The ground pass: alpha is 1 less how much the surface mirrors (the wet road, a puddle), for the mirror pass.

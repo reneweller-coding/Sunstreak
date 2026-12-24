@@ -324,6 +324,25 @@ void MeshBuilder::limb( Vector3 a, Vector3 b, float ra, float rb, int sides, Col
     }
 }
 
+void MeshBuilder::quadSecond( const Vector3 p[4], const Color col[4], const Mat mat[4], const Vector2 uv2[4] )
+{
+    for ( const int third : { 2, 3 } )
+    {
+        // One triangle at a time, so that a degenerate one (which adds nothing) cannot shift the corners.
+        const int    k[3] = { 0, third - 1, third };
+        const size_t first = vertexCount();
+        tri3( p[k[0]], p[k[1]], p[k[2]], col[k[0]], col[k[1]], col[k[2]], mat[0] );
+        for ( size_t v = first; v < vertexCount(); ++v )
+        {
+            const int c = k[v - first];
+            m_uv[v * 2] = mat[c].m_emissive;
+            m_uv[v * 2 + 1] = mat[c].m_gloss;
+            m_uv2[v * 2] = uv2[c].x;
+            m_uv2[v * 2 + 1] = uv2[c].y;
+        }
+    }
+}
+
 void MeshBuilder::quadV( const Vector3 p[4], const Color col[4], const Mat mat[4] )
 {
     static const int order[2][3] = { { 0, 1, 2 }, { 0, 2, 3 } };

@@ -400,6 +400,7 @@ void Models::unloadParts()
 void Models::uploadParts()
 {
     unloadParts();
+    if ( !IsWindowReady() ) return;   // the tests build the props without a window
     for ( auto &kind : m_parts )
         for ( auto &variant : kind )
             for ( PartModel &p : variant ) p.m_gpu = p.m_mesh.upload();
@@ -2600,6 +2601,12 @@ int serviceModel( const Models &models, const BiomeDef &place, std::string_view 
         }
     }
     return found >= 0 ? found : generic;
+}
+
+void Models::buildScenery()
+{
+    buildProps();
+    buildFarProps();
 }
 
 void Models::build()
