@@ -1375,6 +1375,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         return local % 240 == 48 && ( side > 0.0f ) == ( ( local / 240 ) % 2 == 0 );
     };
     int         plantBudget = VergeMaxPlants;   // the plants (tufts, flowers, reeds, single crop plants) this chunk may still bake
+    int         ivyLeft = 8;                   // the trees close by that may still wear ivy or lianas
     int         groveBudget = VergeMaxGrove;    // and the trees of groves (Verge.h)
     /** @brief Where one side of one segment may carry the roadside's plants (recorded while the props are placed). */
     struct VergeSpot
@@ -1382,6 +1383,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         bool m_land = false;   // tufts, flowers and the fields' crops
         bool m_lake = false;   // the plants of a lake or river bank
         bool m_pond = false;   // the plants of the ponds of a marsh
+        float m_woods = 0.0f;  // how much of a wood stands there (undergrowth, stumps, logs)
     };
     std::vector<VergeSpot> vergeSpots( static_cast<size_t>( ChunkSegments * 2 ) );
 
@@ -3602,7 +3604,25 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         if ( sides > 4 ) props.tri( low[k], low[n], Vector3{ at0.x, at0.y - down, at0.z }, under );   // (not seen further back)
                     }
                 };
-                for ( int row = 0; row < 5; ++row )
+                // Now and then a clearing: the front rows are missing there.
+                const bool clearing = valueNoise( static_cast<double>( j ) * 0.045, side * 2.1, seed + 91 ) > 0.72f;
+                // The edge: bushes of every height in front of the trunks.
+                if ( const float e = hashFloat( seed + 92 + sideKey, static_cast<uint64_t>( j ) ); e < 0.45f * forest && !clearing )
+                {
+                    const float t = std::fmod( e * 7.31f / 0.45f, 1.0f );
+                    const float l = side * ( lerpf( A.m_edge, B.m_edge, t ) + lerpf( forestAt( j ), forestAt( j + 1 ), t ) - 2.0f -
+                                             5.0f * std::fmod( e * 13.7f, 1.0f ) );
+                    Vector3     foot = Vector3Lerp( at( A, l, 0.0f ), at( B, l, 0.0f ), t );
+                    foot.y = groundY( j, t, l ) - 0.2f;
+                    const float  h = 1.4f + 3.4f * std::fmod( e * 29.3f, 1.0f );
+                    const Color  leaf = lerpColor( lerpColor( Color{ 56, 108, 46, 255 }, autumn[j % 3], 0.8f * A.m_season.m_autumn ), Snow, 0.6f * snowy );
+                    const size_t first = props.vertexCount();
+                    crown( Vector3{ foot.x, foot.y + h * 0.42f, foot.z }, h * 0.6f, h * 0.58f, h * 0.42f, scaleColor( leaf, 1.12f ),
+                           scaleColor( leaf, 0.72f ), e * 40.0f, 3 );
+                    props.smoothNormals( first, 180.0f );
+                    props.leaves( first );
+                }
+                for ( int row = clearing ? 2 : 0; row < 4; ++row )
                 {
                     const uint64_t g = static_cast<uint64_t>( j ) * 8 + static_cast<uint64_t>( row );
                     const float    h1 = hashFloat( seed + 81 + sideKey, g ), h2 = hashFloat( seed + 82 + sideKey, g ),
@@ -3610,7 +3630,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( h1 > 0.3f + 0.7f * forest ) continue;   // thinner where the forest begins and ends
                     const float t = std::fmod( h2 + 0.37f * static_cast<float>( row ), 1.0f );
                     const float l = side * ( lerpf( A.m_edge, B.m_edge, t ) + lerpf( forestAt( j ), forestAt( j + 1 ), t ) +
-                                             6.5f * static_cast<float>( row ) + 3.0f * ( h3 - 0.5f ) );
+                                             8.0f * static_cast<float>( row ) + 3.0f * ( h3 - 0.5f ) );
                     Vector3     foot = Vector3Lerp( at( A, l, 0.0f ), at( B, l, 0.0f ), t );
                     foot.y = groundY( j, t, l ) - 0.4f;
                     const bool  conifer = hashFloat( seed + 85 + sideKey, g ) < coniferShare;
@@ -3668,7 +3688,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         const Color tip = lerpColor( scaleColor( fir, 1.12f ), Snow, 0.75f * white );
                         const Color skirt = lerpColor( fir, Snow, 0.35f * white );
                         const float broad = form == CrownE::SPIRE ? 0.82f : form == CrownE::LARCH ? 0.9f : 1.08f;
-                        const int   tiers = row < 2 ? 3 : 2, sides = row < 2 ? 8 : 6;
+                        const int   tiers = row < 2 ? 3 : 2, sides = row < 1 ? 7 : row < 2 ? 6 : 4;
                         for ( int k = 0; k < tiers; ++k )
                         {   // Tiers of boughs, their ends uneven and hanging.
                             const float f = static_cast<float>( k ) / static_cast<float>( tiers );
@@ -3703,12 +3723,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         const float radius = tall * ( high ? 0.27f : 0.32f ) * spread;
                         // A round crown: two rings of corners, a low cap above and below (the front rows a corner more).
                         crown( Vector3{ foot.x, foot.y + tall * middle, foot.z }, radius, tall * ( high ? 0.2f : 0.4f ),
-                               tall * ( high ? 0.1f : 0.28f ), top, scaleColor( leaf, 0.74f ), h2 * Tau, row < 2 ? 6 : 4 );
+                               tall * ( high ? 0.1f : 0.28f ), top, scaleColor( leaf, 0.74f ), h2 * Tau, row < 1 ? 6 : row < 2 ? 5 : 3 );
                     }
                     // The light runs round the crowns, for no triangle more, and they are leaves.
                     if ( !bareHere ) props.smoothNormals( crownFirst, conifer && !high ? 75.0f : 180.0f );
                     if ( !bareHere ) props.leaves( crownFirst );
-                    if ( row < 2 && !bareHere )
+                    if ( row == 0 && !bareHere )
                         props.tube( foot, Vector3{ foot.x, foot.y + tall * ( high ? 0.72f : conifer ? 0.2f : 0.34f ), foot.z }, 0.26f, 3,
                                     bark );
                 }
@@ -4005,7 +4025,26 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         return;
                     if ( kind == KindT::LUPIN && ( snowed || northern < 4 || northern > 7 ) ) return;
                 }
-                const bool bare = !style && A.m_season.m_bare > 0.5f &&
+                // Autumn trees, cherries and snow pines follow the calendar, not their paint: green from May to early
+                // September, turned in late September and October, bare from November to April; snow on the pine only
+                // in the cold months or where it lies.
+                SeasonLook season = A.m_season;
+                bool       pineSnow = false;
+                if ( !style && ( kind == KindT::AUTUMN_TREE || kind == KindT::CHERRY || kind == KindT::SNOW_PINE ) )
+                {
+                    float p = m_seasons.dateAt( sj );
+                    if ( northern != month ) p = std::fmod( p + 0.5f, 1.0f );
+                    season.m_autumn = p < 0.835f ? smoothstepf( 0.695f, 0.735f, p ) : 0.0f;
+                    season.m_bare = p >= 0.835f || p < 0.33f ? 1.0f : 0.0f;
+                    season.m_spring = p >= 0.33f && p < 0.39f ? 0.6f : 0.0f;
+                    pineSnow = kind == KindT::SNOW_PINE && ( snowed || A.m_season.m_winter > 0.3f || p >= 0.835f || p < 0.21f );
+                    static const int maple = floraByName( "sugar maple" ), cherry = floraByName( "cherry" ),
+                                     spruce = floraByName( "norway spruce" );
+                    if ( kind == KindT::AUTUMN_TREE && species < 0 ) species = maple;
+                    if ( kind == KindT::CHERRY && species < 0 ) species = cherry;
+                    if ( kind == KindT::SNOW_PINE && species < 0 && !pineSnow ) species = spruce;
+                }
+                const bool bare = !style && season.m_bare > 0.5f &&
                                   ( species >= 0 ? !floraSpecies()[static_cast<size_t>( species )].m_evergreen &&
                                                        !floraBlooms( floraSpecies()[static_cast<size_t>( species )], month, rule )
                                                  : bareProxy( kind ) >= 0 );
@@ -4016,9 +4055,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                                          : models.prop( model, variant );
                 if ( species >= 0 )
                 {   // A species takes its colours from the month and the season itself.
-                    look = A.m_season;
+                    look = season;
                     floraColours( floraSpecies()[static_cast<size_t>( species )], month, rule, look, h, keys );
-                    if ( kind == KindT::SNOW_PINE ) look.m_winter = std::max( look.m_winter, 0.95f );
+                    if ( pineSnow ) look.m_winter = std::max( look.m_winter, 0.95f );
                 }
                 const Vector3      ext = Vector3Scale( extentOf( full ), scale );
                 // Nothing of it on the road: facing the road, its front (from some a walkway reaches far); turned as
@@ -4198,6 +4237,41 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
                 if ( near.triangleCount() )
                     scenery.append( near, pos, yaw, scale, bright, keyed ? keys : nullptr, &look, pick );
+                // Ivy up the trunk, lianas hanging from the crown (data/flora.txt, "floor").
+                if ( species >= 0 && ivyLeft > 0 && d <= LodLateral && near.triangleCount() )
+                {
+                    const FloraFloor   &floor = floraFloor( rule );
+                    const FloraSpecies &tree = floraSpecies()[static_cast<size_t>( species )];
+                    const uint64_t      vine = hash64( key + 7919 + static_cast<uint64_t>( j ) );
+                    const float         ivy = floor[FloorE::IVY], liana = floor[FloorE::LIANA];
+                    if ( tree.m_trunk > 1.0f && hashFloat( vine, 1 ) < std::max( ivy, liana ) && A.m_season.m_winter < 0.4f )
+                    {
+                        const float  girth = clampf( tree.m_height * 0.027f, 0.07f, 0.42f ) * scale;
+                        const float  top = tree.m_trunk * scale * 0.95f;
+                        const size_t first = scenery.vertexCount();
+                        const Color  dark = { 40, 88, 40, 255 }, light = { 74, 128, 52, 255 };
+                        for ( int k = 0; k < 6; ++k )
+                        {
+                            auto rim = [&]( int i, float y, float out )
+                            {
+                                const float a = Tau * static_cast<float>( i % 6 ) / 6.0f;
+                                return Vector3{ pos.x + std::cos( a ) * out, pos.y + y, pos.z + std::sin( a ) * out };
+                            };
+                            const float high = top * ( 0.6f + 0.45f * hashFloat( vine, static_cast<uint64_t>( 2 + k ) ) );
+                            scenery.tri3( rim( k + 1, 0.0f, girth * 1.9f ), rim( k, 0.0f, girth * 1.9f ), rim( k, high, girth * 1.25f ), dark, dark, light );
+                            scenery.tri3( rim( k + 1, 0.0f, girth * 1.9f ), rim( k, high, girth * 1.25f ), rim( k + 1, high * 0.8f, girth * 1.3f ), dark, light, light );
+                        }
+                        for ( int k = 0; liana > 0.0f && k < 4; ++k )
+                        {   // Strands from the crown.
+                            const float   a = Tau * hashFloat( vine, static_cast<uint64_t>( 20 + k ) ), out = tree.m_width * scale * 0.3f;
+                            const Vector3 up = { pos.x + std::cos( a ) * out, pos.y + top * 1.15f, pos.z + std::sin( a ) * out };
+                            const float   drop = top * ( 0.5f + 0.5f * hashFloat( vine, static_cast<uint64_t>( 30 + k ) ) );
+                            scenery.tri3( { up.x - 0.14f, up.y, up.z }, { up.x + 0.14f, up.y, up.z }, { up.x, up.y - drop, up.z }, light, light, dark );
+                        }
+                        scenery.leaves( first );
+                        --ivyLeft;
+                    }
+                }
                 if ( far.triangleCount() )
                     sceneryFar.append( far, pos, yaw, scale, bright, keyed ? keys : nullptr, &look, pick );
                 const std::vector<PartModel> &moving = models.parts( model, variant );
@@ -4697,6 +4771,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 vs.m_land = common && !wet && !railed && !street && !built && A.m_season.m_winter < 0.4f &&
                             landRow( j ).m_snowCover < 0.3f && !floraWhiteGround( rule );
                 vs.m_lake = common && wet && A.m_fresh > 0.5f && !landRow( j ).m_front[side < 0.0f ? 0 : 1];
+                vs.m_woods = forest > 0.0f ? forest : trees >= 0.3f && !built ? 0.6f : 0.0f;
                 vs.m_pond = common && !wet && !street && !built && A.m_terrain.m_ponds > 0.0f;
             }
         }
@@ -4886,6 +4961,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             if ( !lying ) lying.emplace( props );
             return standing->blocked( p.x, p.z, r, p.y + 2.2f, p.y + 16.0f ) || lying->blocked( p.x, p.z, r, p.y - 0.3f, p.y + 0.3f );
         };
+        int floorLeft = 40, cardsLeft = 80;   // undergrowth and flower carpets this chunk may still take
         for ( long j = i0; j < i0 + ChunkSegments; ++j )
             for ( float side : { -1.0f, 1.0f } )
             {
@@ -4959,6 +5035,182 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                 sceneryFar.append( floraMesh( avenue->m_species, v, FloraLodE::FAR ), foot, yaw, size, 1.0f, keys, &look );
                             }
                             c.m_colliders.push_back( { sj, l, 0.3f } );
+                        }
+                    }
+                }
+                // The woods' floor and the flower carpets of the open land (data/flora.txt, "floor" and "bloom").
+                if ( !wet && !bare && steep < 0.7f )
+                {
+                    const BiomeDef *here = nullptr;
+                    lifeContext( j, side, here );
+                    const uint64_t at0 = static_cast<uint64_t>( j ) * 2 + static_cast<uint64_t>( si );
+                    // A point d metres beyond the road's edge, a metres further on.
+                    auto spotAt = [&]( float a, float d, float lift ) { return onGround( j, 0.0f, fsd * ( A.m_edge + d ), a, lift ); };
+                    auto clearAt = [&]( float d, float r ) { return !reservedAt( 2.5f, d ) && !pondAt( j, si, 1 ) && !occupied( spotAt( 2.5f, d, 0.0f ), r ); };
+                    if ( here && spot.m_woods > 0.0f )
+                    {
+                        const FloraFloor &floor = floraFloor( *here );
+                        static const char *const LookNames[] = { "fern", "bilberry", "bamboo_grass", "palmetto", "broadleaf", "bracken" };
+                        float total = 0.0f;
+                        for ( int k = 0; k < 6; ++k ) total += floor.m_share[k];
+                        for ( int n = 0; n < 1 && total > 0.0f && floorLeft > 0; ++n )
+                        {
+                            const uint64_t h = hash64( seed + 6100 + at0 * 8 + static_cast<uint64_t>( n ) );
+                            if ( hashFloat( h, 1 ) > 0.6f * spot.m_woods * std::min( 1.0f, total ) ) continue;
+                            const float a = 5.0f * hashFloat( h, 2 ), d = 4.5f + 25.0f * std::pow( hashFloat( h, 3 ), 1.4f );
+                            float roll = hashFloat( h, 4 ) * total;
+                            int   kind = 0;
+                            while ( kind < 5 && roll >= floor.m_share[kind] ) roll -= floor.m_share[kind++];
+                            const Vector3 p = spotAt( a, d, -0.05f );
+                            if ( reservedAt( a, d ) || occupied( p, 0.7f ) ) continue;
+                            for ( size_t l = 0; l < plantLooks().size(); ++l )
+                                if ( std::string_view( plantLooks()[l].m_name ) == LookNames[kind] )
+                                    plantAppend( verge, static_cast<int>( l ), p, hashFloat( h, 5 ) * Tau, 1.2f + 0.9f * hashFloat( h, 6 ), h,
+                                                 &A.m_surface.m_groundA );
+                            --floorLeft;
+                        }
+                        const uint64_t h = hash64( seed + 6500 + at0 );
+                        if ( floorLeft > 0 && hashFloat( h, 1 ) < 0.3f * floor[FloorE::STUMP] && clearAt( 6.0f + 12.0f * hashFloat( h, 2 ), 0.8f ) )
+                        {
+                            const Vector3 p = spotAt( 2.5f, 6.0f + 12.0f * hashFloat( h, 2 ), -0.1f );
+                            verge.cylinder( p, 0.34f, 0.26f, 0.5f + 0.3f * hashFloat( h, 3 ), 6, Color{ 120, 92, 62, 255 } );
+                            --floorLeft;
+                        }
+                        if ( floorLeft > 0 && hashFloat( h, 4 ) < 0.25f * floor[FloorE::FALLEN_LOG] && clearAt( 8.0f + 10.0f * hashFloat( h, 5 ), 1.6f ) )
+                        {
+                            const float d = 8.0f + 10.0f * hashFloat( h, 5 );
+                            verge.tube( spotAt( 0.4f, d - 1.0f, 0.22f ), spotAt( 3.8f, d + 1.2f, 0.22f ), 0.27f, 6, Color{ 96, 78, 52, 255 }, Mat{}, true );
+                            --floorLeft;
+                        }
+                        // Stretches of 200 m: cut logs at the road, a high seat further in, a young plantation.
+                        const uint64_t stretch = hash64( seed + 6900 + static_cast<uint64_t>( j / 40 ) * 2 + static_cast<uint64_t>( si ) );
+                        if ( j % 40 == 7 && hashFloat( stretch, 1 ) < floor[FloorE::LOG_STACK] && clearAt( 4.2f, 1.5f ) )
+                        {
+                            for ( int layer = 0; layer < 3; ++layer )
+                                for ( int k = 0; k < 3 - layer; ++k )
+                                {
+                                    const float d = 3.4f + 0.56f * static_cast<float>( k ) + 0.28f * static_cast<float>( layer );
+                                    const float y = 0.27f + 0.47f * static_cast<float>( layer );
+                                    verge.tube( spotAt( 0.5f, d, y ), spotAt( 4.3f, d, y ), 0.27f, 7,
+                                                scaleColor( Color{ 150, 108, 66, 255 }, 0.9f + 0.1f * static_cast<float>( k ) ), Mat{}, true );
+                                }
+                            c.m_colliders.push_back( { sj + 2.5, fsd * ( A.m_edge + 4.0f ), 1.1f } );
+                        }
+                        if ( j % 40 == 23 && hashFloat( stretch, 2 ) < floor[FloorE::HIGH_SEAT] && clearAt( 11.0f, 1.8f ) )
+                        {
+                            const Vector3 p = spotAt( 2.5f, 11.0f, 0.0f );
+                            const Color   wood = { 128, 100, 66, 255 };
+                            for ( float x : { -0.8f, 0.8f } )
+                                for ( float z : { -0.8f, 0.8f } )
+                                    verge.tube( Vector3{ p.x + x, p.y - 0.3f, p.z + z }, Vector3{ p.x + x * 0.6f, p.y + 3.2f, p.z + z * 0.6f }, 0.08f, 4, wood );
+                            verge.box( Vector3{ p.x, p.y + 3.75f, p.z }, Vector3{ 0.7f, 0.55f, 0.7f }, wood );
+                            verge.box( Vector3{ p.x, p.y + 4.4f, p.z }, Vector3{ 0.95f, 0.08f, 0.95f }, scaleColor( wood, 0.6f ) );
+                        }
+                        if ( hashFloat( stretch, 3 ) < floor[FloorE::YOUNG_ROWS] && j % 40 < 14 )
+                            for ( float d : { 7.0f, 10.5f, 14.0f } )
+                            {
+                                if ( !clearAt( d, 0.9f ) ) continue;
+                                const Vector3 p = spotAt( 2.5f, d, -0.05f );
+                                const float   tall = 1.5f + 0.5f * hashFloat( h, static_cast<uint64_t>( d ) );
+                                const size_t  first = verge.vertexCount();
+                                for ( int k = 0; k < 5; ++k )
+                                {
+                                    const float a0 = Tau * static_cast<float>( k ) / 5.0f, a1 = Tau * static_cast<float>( k + 1 ) / 5.0f;
+                                    verge.tri( Vector3{ p.x + std::cos( a1 ) * 0.6f, p.y + 0.15f, p.z + std::sin( a1 ) * 0.6f },
+                                               Vector3{ p.x + std::cos( a0 ) * 0.6f, p.y + 0.15f, p.z + std::sin( a0 ) * 0.6f },
+                                               Vector3{ p.x, p.y + tall, p.z }, Color{ 52, 112, 56, 255 } );
+                                }
+                                verge.leaves( first );
+                            }
+                        // Kudzu: a green drape over whatever stood there, in its summer.
+                        const uint64_t v = hash64( seed + 7300 + at0 );
+                        if ( floorLeft > 0 && month >= 4 && month <= 9 && hashFloat( v, 1 ) < 0.5f * floor[FloorE::KUDZU] )
+                        {
+                            const float d = 7.0f + 12.0f * hashFloat( v, 2 ), r = 2.0f + 2.0f * hashFloat( v, 3 ),
+                                        tall = 1.8f + 3.0f * hashFloat( v, 4 );
+                            if ( !reservedAt( 2.5f, d ) )
+                            {
+                                const Vector3 p = spotAt( 2.5f, d, -0.1f ), top = { p.x, p.y + tall, p.z };
+                                const size_t  first = verge.vertexCount();
+                                auto          ring = [&]( int k, float out, float y )
+                                {
+                                    const float a = Tau * static_cast<float>( k % 7 ) / 7.0f;
+                                    const float w = out * ( 0.7f + 0.6f * hashFloat( v, static_cast<uint64_t>( 8 + k % 7 ) ) );
+                                    return Vector3{ p.x + std::cos( a ) * w, p.y + y * ( 0.7f + 0.6f * hashFloat( v, static_cast<uint64_t>( 20 + k % 7 ) ) ),
+                                                    p.z + std::sin( a ) * w };
+                                };
+                                const Color low = { 62, 118, 40, 255 }, high = { 124, 172, 60, 255 };
+                                for ( int k = 0; k < 7; ++k )
+                                {
+                                    const Vector3 a = ring( k, r, 0.0f ), b = ring( k + 1, r, 0.0f ), cc = ring( k, r * 0.6f, tall * 0.65f ),
+                                                  dd = ring( k + 1, r * 0.6f, tall * 0.65f );
+                                    verge.tri3( b, a, cc, low, low, high );
+                                    verge.tri3( cc, dd, b, high, high, low );
+                                    verge.tri3( dd, cc, top, high, high, high );
+                                }
+                                verge.smoothNormals( first, 180.0f );
+                                verge.leaves( first );
+                                floorLeft -= 2;
+                            }
+                        }
+                    }
+                    // Flower carpets: soft drifts, flat on the land where no field and no house is.
+                    const float winter = std::max( A.m_season.m_winter, landRow( j ).m_snowCover );
+                    if ( here && winter < 0.3f && cardsLeft > 0 )
+                    {
+                        const std::vector<FloraCarpet> &carpets = floraCarpets( *here );
+                        const FloraCarpet *now[8] = {};
+                        int                count = 0;
+                        float              cover = 0.0f;
+                        for ( const FloraCarpet &f : carpets )
+                            if ( count < 8 && ( f.m_months & ( 1u << month ) ) ) now[count++] = &f, cover += f.m_cover;
+                        for ( int n = 0; n < 3 && count > 0 && cardsLeft > 0; ++n )
+                        {
+                            const uint64_t h = hash64( seed + 7700 + at0 * 4 + static_cast<uint64_t>( n ) );
+                            if ( hashFloat( h, 1 ) > 0.35f * std::min( 1.0f, cover ) + ( n == 0 ? 0.15f * cover : 0.0f ) ) continue;
+                            // Neighbours share their colour, so that drifts form.
+                            float roll = hashFloat( seed + 7777 + static_cast<uint64_t>( j / 6 ) * 8 + static_cast<uint64_t>( n + 4 * si ), 1 ) * cover;
+                            int   pick = 0;
+                            while ( pick < count - 1 && roll >= now[pick]->m_cover ) roll -= now[pick++]->m_cover;
+                            const FloraCarpet &f = *now[pick];
+                            const float r = 2.0f + 2.0f * hashFloat( h, 2 ) + 0.7f * static_cast<float>( n );
+                            const float d = ( n == 0 ? 1.0f + 3.0f * hashFloat( h, 3 ) : n == 1 ? 7.0f + 8.0f * hashFloat( h, 3 ) : 17.0f + 12.0f * hashFloat( h, 3 ) ) + r;
+                            const float a = 5.0f * hashFloat( h, 4 );
+                            if ( reservedAt( a, d ) || pondAt( j, si, 1 ) ) continue;
+                            bool field = false;
+                            for ( int k = 1; k <= 3; ++k ) field = field || ( fieldOf( k, j ) >= 0 && d + r > LandOffsets[k] && d - r < LandOffsets[k + 1] );
+                            const Vector3 mid = spotAt( a, d, 0.13f );
+                            if ( field || ( f.m_trees ? !( standing && standing->blocked( mid.x, mid.z, 5.0f, mid.y + 2.2f, mid.y + 16.0f ) ) && !( spot.m_woods > 0.0f )
+                                                      : occupied( mid, r * 0.8f ) ) )
+                                continue;
+                            if ( f.m_trees ) occupied( mid, 0.1f );   // (sorts the grid for the next one)
+                            const Color  full = f.m_colour, edge = lerpColor( full, A.m_surface.m_groundA, 0.7f );
+                            const Vector3 nrm = Vector3Normalize( { -A.m_forward.x * 0.45f, 1.0f, -A.m_forward.z * 0.45f } );
+                            const size_t first = verge.vertexCount();
+                            Vector3      rim[8];
+                            for ( int k = 0; k < 8; ++k )
+                            {
+                                const float ang = Tau * static_cast<float>( k ) / 8.0f + hashFloat( h, 5 ) * Tau;
+                                const float out = r * ( 0.55f + 0.85f * hashFloat( h, static_cast<uint64_t>( 10 + k ) ) );
+                                // (longer along the road than across it)
+                                rim[k] = spotAt( a + std::cos( ang ) * out * 1.6f, std::max( 0.5f, d + std::sin( ang ) * out ),
+                                                 0.05f + 0.07f * hashFloat( h, static_cast<uint64_t>( 20 + k ) ) );
+                            }
+                            for ( int k = 0; k < 8; ++k )
+                                verge.triSmooth( mid, rim[( k + 1 ) % 8], rim[k], nrm, nrm, nrm,
+                                                 scaleColor( full, 0.9f + 0.2f * hashFloat( h, static_cast<uint64_t>( 30 + k / 2 ) ) ), edge, edge );
+                            verge.leaves( first );
+                            for ( size_t k = first; k < first + 24; k += 3 ) vergeFar.tri( verge.vertexPosition( k ), verge.vertexPosition( k + 1 ), verge.vertexPosition( k + 2 ), lerpColor( full, A.m_surface.m_groundA, 0.35f ) );
+                            // Single flowers stand out of the nearest.
+                            for ( int k = 0; n == 0 && k < 6; ++k )
+                            {
+                                const Vector3 p = spotAt( a + 4.0f * ( hashFloat( h, static_cast<uint64_t>( 40 + k ) ) - 0.5f ),
+                                                          std::max( 0.7f, d + r * ( hashFloat( h, static_cast<uint64_t>( 50 + k ) ) - 0.8f ) ), 0.0f );
+                                const float   up = 0.22f + 0.14f * hashFloat( h, static_cast<uint64_t>( 60 + k ) );
+                                verge.triSmooth( { p.x - 0.09f, p.y + up, p.z }, { p.x + 0.09f, p.y + up, p.z }, { p.x, p.y + up - 0.14f, p.z + 0.02f },
+                                                 nrm, nrm, nrm, full, full, scaleColor( full, 0.8f ) );
+                            }
+                            --cardsLeft;
                         }
                     }
                 }

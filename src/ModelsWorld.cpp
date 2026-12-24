@@ -1466,7 +1466,25 @@ void Models::buildWorldProps()
         MeshBuilder &m = add( PropKindE::BAOBAB, 1.8f );
         const float  h = 9.0f + 2.0f * static_cast<float>( v );
         const Color  trunk = rgb( 150, 128, 108 );
-        m.cylinder( Vector3{ 0, 0, 0 }, 1.9f, 1.4f, h, 9, trunk );
+        // The swollen trunk: sixteen sides in soft folds, a smooth taper, lit as round.
+        const float heights[] = { 0.0f, 0.12f, 0.4f, 0.7f, 0.9f, 1.0f }, radii[] = { 2.05f, 1.86f, 1.8f, 1.6f, 1.38f, 1.15f };
+        for ( int ring = 0; ring < 5; ++ring )
+            for ( int k = 0; k < 16; ++k )
+            {
+                auto point = [&]( int i, int r, Vector3 &n )
+                {
+                    const float a = Tau * static_cast<float>( i % 16 ) / 16.0f;
+                    const float out = radii[r] * ( 1.0f + 0.055f * std::sin( a * 5.0f + static_cast<float>( v ) ) );
+                    n = Vector3{ std::cos( a ), 0.12f, std::sin( a ) };
+                    return Vector3{ std::cos( a ) * out, h * heights[r], std::sin( a ) * out };
+                };
+                Vector3       na, nb, nc, nd;
+                const Vector3 a = point( k, ring, na ), b = point( k + 1, ring, nb ), cc = point( k + 1, ring + 1, nc ),
+                              dd = point( k, ring + 1, nd );
+                const Color fold = scaleColor( trunk, 1.0f + 0.05f * std::sin( Tau * static_cast<float>( k ) * 5.0f / 16.0f ) );
+                m.triSmooth( a, dd, cc, na, nd, nc, fold, fold, fold );
+                m.triSmooth( a, cc, b, na, nc, nb, fold, fold, fold );
+            }
         for ( int i = 0; i < 6; ++i )
         {
             const float   a = Tau * static_cast<float>( i ) / 6.0f + 0.5f * v;

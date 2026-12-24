@@ -771,3 +771,49 @@ avenue | country:CUBA, DOMINICAN REPUBLIC | royal palm | 15 | 0.15
 avenue | country:AUSTRALIA | blue gum | 10 | 0.08
 avenue | country:MADAGASCAR | travellers palm | 15 | 0.08
 avenue | country:PAKISTAN | blue gum | 10 | 0.15
+
+# --- Under the trees and on them: floor | WHERE | KIND | share (every line that fits counts)
+# Kinds: fern bilberry bamboo_grass palmetto broadleaf bracken fallen_log log_stack young_rows high_seat stump ivy kudzu liana
+floor | country:NORWAY, SWEDEN, FINLAND, RUSSIA, ESTONIA, LATVIA, LITHUANIA, GERMANY, AUSTRIA, CZECHIA, POLAND, SWITZERLAND, CANADA | bilberry | 0.5
+floor | country:NORWAY, SWEDEN, FINLAND, GERMANY, AUSTRIA, CZECHIA, POLAND, SWITZERLAND, CANADA, SLOVENIA, ROMANIA | fern | 0.3
+floor | country:ENGLAND, SCOTLAND, WALES, IRELAND, NORTHERN IRELAND | bracken | 0.6
+floor | country:ENGLAND, SCOTLAND, WALES, IRELAND, FRANCE, BELGIUM, NETHERLANDS, GERMANY | ivy | 0.35
+floor | country:JAPAN, SOUTH KOREA | bamboo_grass | 0.8
+floor | country:JAPAN, TAIWAN | fern | 0.3
+floor | region:USA/WASHINGTON, OREGON | fern | 0.7
+floor | region:CANADA/BRITISH COLUMBIA | fern | 0.7
+floor | region:USA/GEORGIA, FLORIDA, SOUTH CAROLINA, LOUISIANA, ALABAMA, MISSISSIPPI | palmetto | 0.7
+floor | region:USA/GEORGIA, ALABAMA, MISSISSIPPI, SOUTH CAROLINA, TENNESSEE | kudzu | 0.6
+floor | country:BRAZIL, COLOMBIA, ECUADOR, PERU, COSTA RICA, PANAMA, VENEZUELA, INDONESIA, MALAYSIA, PAPUA NEW GUINEA, CONGO, DR CONGO, GABON, CAMEROON, MADAGASCAR | broadleaf | 0.7
+floor | country:BRAZIL, COLOMBIA, ECUADOR, PERU, COSTA RICA, PANAMA, VENEZUELA, INDONESIA, MALAYSIA, PAPUA NEW GUINEA, CONGO, DR CONGO, GABON, CAMEROON | liana | 0.5
+floor | country:BRAZIL, COLOMBIA, ECUADOR, PERU, COSTA RICA, INDONESIA, MALAYSIA, DR CONGO, GABON | fallen_log | 0.6
+floor | country:NORWAY, SWEDEN, FINLAND, CANADA, GERMANY, AUSTRIA, POLAND, ESTONIA, LATVIA | fallen_log | 0.3
+floor | country:NORWAY, SWEDEN, FINLAND, CANADA, GERMANY, AUSTRIA, ESTONIA, LATVIA | log_stack | 0.5
+floor | region:USA/OREGON, WASHINGTON, IDAHO, MAINE | log_stack | 0.5
+floor | country:NORWAY, SWEDEN, FINLAND, CANADA, GERMANY, AUSTRIA, POLAND, CZECHIA, SWITZERLAND | stump | 0.6
+floor | region:USA/OREGON, WASHINGTON | stump | 0.6
+floor | country:GERMANY, SWEDEN, FINLAND, NEW ZEALAND, SCOTLAND | young_rows | 0.2
+floor | region:USA/OREGON, WASHINGTON | young_rows | 0.2
+floor | country:GERMANY, AUSTRIA | high_seat | 0.5
+
+# --- Carpets of flowers on the open land: bloom | WHERE | RRGGBB@months | cover [| trees]
+bloom | place:NAMAQUALAND | f8901c@8-9 | 0.6
+bloom | place:NAMAQUALAND | f4f2e8@8-9 | 0.25
+bloom | place:NAMAQUALAND | b848b8@8-9 | 0.15
+bloom | place:ATACAMA | b860c0@9-10 | 0.5
+bloom | place:ATACAMA | f0d8ec@9-10 | 0.2
+bloom | region:USA/CALIFORNIA | f8c818@3-3 | 0.25
+bloom | country:ENGLAND, WALES, SCOTLAND, IRELAND, BELGIUM | 5c5cd8@4-5 | 0.5 | trees
+bloom | country:ENGLAND, WALES, IRELAND | 5c5cd8@5-5 | 0.2
+bloom | country:GERMANY, AUSTRIA, DENMARK | f2f4ea@4-5 | 0.3 | trees
+bloom | country:ICELAND | 6858c8@6-7 | 0.45
+bloom | country:NEW ZEALAND | 7a5cc8@11-12 | 0.3
+bloom | country:NEW ZEALAND | e474b0@11-12 | 0.15
+bloom | region:ITALY/UMBRIA | d8281c@5-6 | 0.4
+bloom | region:USA/CALIFORNIA | f88a10@4-4 | 0.3
+bloom | country:SCOTLAND | 9a4e96@8-9 | 0.6
+bloom | region:GERMANY/LOWER SAXONY | 9a4e96@8-9 | 0.35
+bloom | country:SWITZERLAND, AUSTRIA | b890e8@4-4 | 0.3 | above=900
+bloom | country:SWITZERLAND, AUSTRIA | 2a48c8@6-7 | 0.2 | above=900
+bloom | country:KAZAKHSTAN | d83028@4-4 | 0.3
+bloom | country:KAZAKHSTAN | f0c820@4-4 | 0.2

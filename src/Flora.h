@@ -80,6 +80,58 @@ struct FloraSpecies
  */
 const std::vector<FloraSpecies> &floraSpecies();
 
+/** @brief What lies and grows under the trees, and what climbs on them ("floor" lines of data/flora.txt). */
+enum class FloorE
+{
+    FERN,           ///< fern clumps
+    BILBERRY,       ///< low bushes of the northern wood
+    BAMBOO_GRASS,   ///< Japan's dwarf bamboo
+    PALMETTO,       ///< fan leaves of the American South
+    BROADLEAF,      ///< big leaves of the rainforest
+    BRACKEN,        ///< tall pale fern
+    FALLEN_LOG,     ///< a trunk lying
+    LOG_STACK,      ///< cut logs piled at the road
+    YOUNG_ROWS,     ///< a young plantation in rows
+    HIGH_SEAT,      ///< a hunter's high seat
+    STUMP,          ///< a stump
+    IVY,            ///< ivy up the trunks
+    KUDZU,          ///< kudzu draped over everything
+    LIANA,          ///< lianas and epiphytes
+    COUNT           ///< the number of kinds
+};
+
+/** @brief A place's share of each FloorE (0: none). */
+struct FloraFloor
+{
+    float m_share[static_cast<int>( FloorE::COUNT )] = {};   ///< 0..1 by kind
+
+    /** @brief One share. @param[in] f the kind @return 0..1 */
+    float operator[]( FloorE f ) const { return m_share[static_cast<int>( f )]; }
+};
+
+/**
+ * @brief What a place's woods have under and on their trees.
+ * @param[in] place  the place
+ * @return the shares
+ */
+const FloraFloor &floraFloor( const BiomeDef &place );
+
+/** @brief A carpet of flowers on the open land ("bloom" lines of data/flora.txt). */
+struct FloraCarpet
+{
+    Color    m_colour{};      ///< the flowers
+    uint16_t m_months = 0;    ///< calendar months, bit 0 January
+    float    m_cover = 0.0f;  ///< share of the ground's patches
+    bool     m_trees = false; ///< only under tree crowns
+};
+
+/**
+ * @brief The carpets of a place.
+ * @param[in] place  the place
+ * @return them (often none)
+ */
+const std::vector<FloraCarpet> &floraCarpets( const BiomeDef &place );
+
 /** @brief An avenue of one species along the country road (an "avenue" line of data/flora.txt). */
 struct FloraAvenue
 {

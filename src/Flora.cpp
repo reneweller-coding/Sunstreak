@@ -68,6 +68,8 @@ struct Flora
     std::vector<FloraSpecies> m_species;   ///< the species
     std::vector<bool>         m_used;      ///< planted by some line
     std::unordered_map<const BiomeDef *, std::vector<FloraAvenue>> m_avenues;   ///< the avenues of every place
+    std::unordered_map<const BiomeDef *, FloraFloor>               m_floors;   ///< under the trees, per place
+    std::unordered_map<const BiomeDef *, std::vector<FloraCarpet>> m_carpets;  ///< the flower carpets of every place
     /** @brief Per place and prop: species and the running sum of their shares. */
     std::unordered_map<const BiomeDef *, std::array<std::vector<std::pair<int, float>>, PropCount>> m_places;
     std::unordered_map<const BiomeDef *, bool> m_south;   ///< places south of the equator
@@ -219,6 +221,54 @@ bool readAvenue( const std::vector<std::string> &f, const std::string &line, con
     return out.m_avenue.m_species >= 0 && spacing >= 5.0f && spacing <= 40.0f && out.m_avenue.m_chance > 0.0f && out.m_avenue.m_chance <= 1.0f;
 }
 
+/** @brief A "floor" or "bloom" line. */
+struct Cover
+{
+    LifeScene   m_where;          ///< where it counts
+    int         m_floor = -1;     ///< a FloorE, or -1 for a carpet
+    float       m_share = 0.0f;   ///< of a floor kind
+    FloraCarpet m_carpet;         ///< of a carpet
+};
+
+/** @brief The floor kinds as data/flora.txt names them. */
+constexpr const char *FloorNames[static_cast<int>( FloorE::COUNT )] = {
+    "fern",      "bilberry",  "bamboo_grass", "palmetto", "broadleaf", "bracken", "fallen_log",
+    "log_stack", "young_rows", "high_seat",   "stump",    "ivy",       "kudzu",   "liana" };
+
+/**
+ * @brief floor | WHERE | KIND | share [| option]  or  bloom | WHERE | RRGGBB\@M-M | cover [| trees] [| option]
+ * @param[in]  f     the fields
+ * @param[in]  line  the line, for the log
+ * @param[out] out   the cover
+ * @return false if it is wrong
+ */
+bool readCover( const std::vector<std::string> &f, const std::string &line, Cover &out )
+{
+    if ( f.size() < 4 || !lifeParseWhere( f[1], out.m_where, "flora.txt", line ) ) return false;
+    const float share = std::strtof( f[3].c_str(), nullptr );
+    if ( !( share > 0.0f && share <= 1.0f ) ) return false;
+    if ( f[0] == "floor" )
+    {
+        for ( int k = 0; k < static_cast<int>( FloorE::COUNT ); ++k )
+            if ( f[2] == FloorNames[k] ) out.m_floor = k;
+        out.m_share = share;
+        if ( out.m_floor < 0 ) return false;
+    }
+    else
+    {
+        if ( !readWhen( f[2], out.m_carpet.m_colour, out.m_carpet.m_months ) ) return false;
+        out.m_carpet.m_cover = share;
+    }
+    for ( size_t k = 4; k < f.size(); ++k )
+    {
+        if ( f[k] == "trees" )
+            out.m_carpet.m_trees = true;
+        else if ( !lifeParseOption( f[k], out.m_where ) )
+            return false;
+    }
+    return true;
+}
+
 /**
  * @brief Reads the file and works out every place's choice.
  * @return it
@@ -228,18 +278,22 @@ Flora readFlora()
     Flora                 out;
     std::vector<Planting> plantings;
     std::vector<Avenue>   avenues;
+    std::vector<Cover>    covers;
     for ( const std::string &line : dataLines( dataText( "flora.txt" ) ) )
     {
         const std::vector<std::string> f = splitLine( line, '|' );
         FloraSpecies                   s;
         Planting                       p;
         Avenue                         a;
+        Cover                          g;
         if ( !f.empty() && f[0] == "species" && readSpecies( f, s ) )
             out.m_species.push_back( std::move( s ) );
         else if ( !f.empty() && f[0] == "p" && readPlanting( f, line, out.m_species, p ) )
             plantings.push_back( std::move( p ) );
         else if ( !f.empty() && f[0] == "avenue" && readAvenue( f, line, out.m_species, a ) )
             avenues.push_back( std::move( a ) );
+        else if ( !f.empty() && ( f[0] == "floor" || f[0] == "bloom" ) && readCover( f, line, g ) )
+            covers.push_back( std::move( g ) );
         else
             ++out.m_errors;
     }
@@ -281,6 +335,15 @@ Flora readFlora()
             for ( const Planting *p : fit ) mine[prop].emplace_back( p->m_species, sum += p->m_share );
             for ( const Planting *p : also ) mine[prop].emplace_back( p->m_species, sum += p->m_share );
         }
+        // The floor of the woods and the carpets: every line that fits counts.
+        for ( const Cover &g : covers )
+        {
+            if ( lifeParticular( g.m_where, ctx ) < 1 ) continue;
+            if ( g.m_floor >= 0 )
+                out.m_floors[&place].m_share[g.m_floor] = std::max( out.m_floors[&place].m_share[g.m_floor], g.m_share );
+            else
+                out.m_carpets[&place].push_back( g.m_carpet );
+        }
         // The avenues: of those that fit, the most particular.
         int best = 0;
         for ( const Avenue &a : avenues )
@@ -310,6 +373,20 @@ const Flora &flora()
 }
 
 }   // namespace
+
+const FloraFloor &floraFloor( const BiomeDef &place )
+{
+    static const FloraFloor none;
+    const auto              found = flora().m_floors.find( &place );
+    return found == flora().m_floors.end() ? none : found->second;
+}
+
+const std::vector<FloraCarpet> &floraCarpets( const BiomeDef &place )
+{
+    static const std::vector<FloraCarpet> none;
+    const auto                            found = flora().m_carpets.find( &place );
+    return found == flora().m_carpets.end() ? none : found->second;
+}
 
 const std::vector<FloraAvenue> &floraAvenues( const BiomeDef &place )
 {
