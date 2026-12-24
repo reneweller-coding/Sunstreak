@@ -303,6 +303,7 @@ place MONTERREY | MONTERREY | MEXICO | NOON | NUEVO LEON
     p FLAT_HOUSE 0.04 6 40
     pastel
     landmark CERRO_DE_LA_SILLA 400 600 0.8
+    landmark MONTERREY_HILL_PALACE 50 80
     scatter CASITA 0.05 7 60
     c E8A040 2A6A9A
     pastel

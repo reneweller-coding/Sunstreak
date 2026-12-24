@@ -147,6 +147,7 @@ place NAIROBI | NAIROBI | KENYA | NOON | NAIROBI
     lamps 35
     posts 0
     landmark KICC_TOWER 35 70
+    landmark NAIROBI_OLD_STATION 40 70
     p ROW_HOUSES 0.11 4 30
     c E8DCC0 B8482E
     p GLASS_TOWER 0.025 30 150

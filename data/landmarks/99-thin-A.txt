@@ -1,0 +1,381 @@
+# A second landmark for each of the thin towns, A. Fronts to +x.
+
+shape PISA_BAPTISTERY_DOME
+    # The baptistery of Pisa: a round hall of white marble with blind arcades, a gallery of little gables and pinnacles,
+    # and the tall dome, half red tile, half lead, under its small cupola.
+    cyl 0 0 0 18 18 1.2 24 D8D0C0
+    cyl 0 1.2 0 17 17 11 24 F0EBDC
+    ring 20 17.2 0
+    cyl 0 1.2 0 0.35 0.3 8.6 6 E4DCC8
+    ring 20 17.15 9
+    arch 0 9.8 0 5.2 2.2 0.3 6 C8C0AC
+    cyl 0 12.2 0 17.4 17.4 0.6 24 D8D0C0
+    cyl 0 12.8 0 15.6 15.6 7 24 F0EBDC
+    ring 24 16.2 0
+    cyl 0 12.8 0 0.25 0.22 4.2 5 E4DCC8
+    ring 16 16.0 0
+    spire 0 18.2 0 1.6 4.6 4 F0EBDC
+    ring 16 16.0 11
+    spire 0 19.4 0 0.4 4 4 D8D0C0
+    cyl 0 19.8 0 16 16 0.5 24 D8D0C0
+    dome 0 20.3 0 15 18 B05A3C
+    dome -0.5 20.3 0 14.9 18.15 9A9C98
+    cyl 0 37.2 0 3.2 3 3 10 F0EBDC
+    dome 0 40.2 0 3.1 3.4 9A9C98
+    cyl 0 43.4 0 0.4 0.2 3 6 C8A850
+    box 17.3 3.5 0 0.3 3.2 2.0 D8D0C0
+    box 17.65 3.2 0 0.05 2.8 1.3 6A5038
+    ring 6 17.12 30
+    box 0 5.2 0 0.06 2.2 0.6 3A3A40
+
+shape ROME_DRUM_CASTLE
+    # The round castle on the Tiber: a huge brick drum on a square bastion wall with corner towers, a loggia, the upper
+    # palace and on top the bronze angel with its wings.
+    box 0 5 0 22 5 22 B08058
+    box 0 10.5 0 22.4 0.5 22.4 D8C8A8
+    mirror
+    mirrorx
+    cyl 21 0 21 5 4.6 13 10 A87850
+    mirror
+    mirrorx
+    cyl 21 13 21 5.2 5.2 0.8 10 D8C8A8
+    cyl 0 11 0 17 16 16 20 C09068
+    cyl 0 27 0 17 17 1.2 20 D8C8A8
+    ring 28 16.6 0
+    box 0 28.9 0 0.5 0.9 0.9 A87850
+    ring 20 16.3 0
+    box 0 21 0 0.15 0.8 0.5 3A2A20
+    box 4 32 0 8 3.8 11 C89870
+    hip 4 35.8 0 8 11 1.8 0.4 9A5A40
+    casements 12 31 -10 0 1 20 3 5 1 1.6 2.0 F0E8D4 lit 0.35 head D8C8A8
+    box -7 33 0 4 5 7 B88860
+    box -7 38.3 0 4.3 0.3 7.3 D8C8A8
+    cyl -7 38.6 0 1.6 1.2 1.6 8 D8C8A8
+    person -7 40.2 0 0 armup scale 2.6 statue 4A5A48
+    tri -7.2 43.6 0.3 -7.6 46.4 3.0 -7.4 42.4 0.6 4A5A48
+    tri -7.2 43.6 -0.3 -7.4 42.4 -0.6 -7.6 46.4 -3.0 4A5A48
+    box 22.05 3.4 0 0.2 3.4 2.6 D8C8A8
+    box 22.3 3 0 0.05 3 1.7 3A2A20
+    casements 22 6 -18 0 1 12 2.6 3 1 1.0 1.4 F0E8D4 lit 0.3
+    casements 22 6 6 0 1 12 2.6 3 1 1.0 1.4 F0E8D4 lit 0.3
+
+shape ATHENS_WIND_TOWER
+    # The Tower of the Winds: an eight-sided marble clock tower on its steps, a frieze of carved panels under the cornice,
+    # two porches with columns, a shallow stone roof and the bronze weather figure.
+    cyl 0 0 0 6.4 6.4 0.5 8 D8D0C0
+    cyl 0 0.5 0 5.6 5.6 0.5 8 E0D8C8
+    cyl 0 1 0 4.6 4.5 8 8 E8DCC0
+    cyl 0 9 0 4.75 4.75 0.4 8 F0E8D4
+    cyl 0 9.4 0 4.45 4.45 1.8 8 D8C8A8
+    ring 8 4.3 22.5
+    box 0 10.3 0 0.12 0.55 1.1 B8A480
+    cyl 0 11.2 0 4.9 4.9 0.45 8 F0E8D4
+    cyl 0 11.65 0 4.8 0.6 2.2 8 C8BCA4
+    cyl 0 13.85 0 0.6 0.5 0.6 8 F0E8D4
+    person 0 14.45 0 0 armup scale 0.75 statue 4A6A58
+    tube 0 15.4 0 1.3 15.4 0.4 0.05 3 4A6A58
+    box 4.3 3.2 0 0.15 2.2 1.1 4A3A2C
+    cyl 6.0 1 -1.7 0.35 0.3 4.6 7 F0EBDC
+    cyl 6.0 1 1.7 0.35 0.3 4.6 7 F0EBDC
+    box 5.2 5.8 0 1.2 0.3 2.3 F0E8D4
+    tri 6.45 6.1 2.3 6.45 6.1 -2.3 6.45 7.3 0 E8DCC0
+    quad 6.5 6.1 2.4 6.5 7.4 0 4 7.4 0 4 6.1 2.4 C8BCA4
+    quad 6.5 7.4 0 6.5 6.1 -2.4 4 6.1 -2.4 4 7.4 0 B8AC94
+    cyl 8 0 -6 0.5 0.45 4.2 8 E8E0CC
+    cyl 8 0 -9 0.5 0.45 4.2 8 E8E0CC
+    box 8 4.45 -7.5 0.6 0.25 2.2 E8E0CC
+    cyl 7 0 7 0.5 0.48 2.2 8 E8E0CC
+    cyl 9 0 9.5 0.5 0.48 1.1 8 E8E0CC
+
+shape HAMBURG_HARBOUR_TOWER
+    # The great baroque church tower of Hamburg harbour: a dark brick shaft with clock faces, the green copper lantern of
+    # open columns and the onion-and-needle spire, the copper roof of the nave behind.
+    box -16 9 0 12 9 11 8E4434
+    gable -16 18 0 12 11 8 0.3 5A8A78 8E4434
+    casements -4.01 4 -10 0 1 6 10 2 1 1.6 6 E8E0CC lit 0.35 head C8B89C
+    casements -28 4 -11 1 0 24 10 5 1 1.6 6 E8E0CC lit 0.3 head C8B89C
+    box 0 26 0 6 26 6 7C3A2C
+    box 0 52.5 0 6.6 0.6 6.6 E8E0CC
+    box 0 36 0 6.15 0.3 6.15 D8CCB0
+    box 6.1 46 0 0.1 3.6 3.6 F0ECE0
+    box 6.24 47.2 0 0.04 1.5 0.14 2A2A2E
+    box 6.24 46 0.9 0.04 0.14 0.9 2A2A2E
+    box 0 46 6.1 3.6 3.6 0.1 F0ECE0
+    box 0 46 -6.1 3.6 3.6 0.1 F0ECE0
+    casements 6 24 -3 0 1 6 8 1 1 2.2 5 E8E0CC lit 0.3 head D8CCB0
+    casements 6 6 -2 0 1 4 8 1 1 2.6 6 E8E0CC lit 0.2 head D8CCB0
+    cyl 0 53 0 6.2 5.4 7 8 5A9A84
+    ring 8 4.6 22.5
+    cyl 0 60 0 0.55 0.55 9 6 E8E0CC
+    cyl 0 69 0 5.4 5.4 0.8 8 5A9A84
+    dome 0 69.8 0 5.2 5 5A9A84
+    ring 8 2.6 22.5
+    cyl 0 73.6 0 0.4 0.4 5 5 E8E0CC
+    cyl 0 78.6 0 3.2 3.2 0.6 8 5A9A84
+    cyl 0 79.2 0 3.0 1.2 6 8 5A9A84
+    spire 0 85.2 0 1.4 16 8 5A9A84
+    blob 0 101.8 0 0.8 0.8 0.8 D8B040 plain
+    halo 0 54.2 0 6.6 0.15 16 2A2A2E
+
+shape DC_RED_CASTLE
+    # The red sandstone castle on the Washington mall: a long Romanesque hall with slate roofs, round-arched windows and a
+    # crowd of towers of different heights, square and round, with their spires and battlements.
+    box 0 6 0 7 6 24 9C4A3A
+    gable 0 12 0 7 24 4.5 0.3 4A505C 9C4A3A
+    casements 7 2 -22 0 1 15 4 5 1 1.3 2.6 E8D8C0 lit 0.35 head B86850
+    casements 7 2 7 0 1 15 4 5 1 1.3 2.6 E8D8C0 lit 0.35 head B86850
+    casements 7 7.5 -22 0 1 15 3.5 5 1 1.0 2.0 E8D8C0 lit 0.3 head B86850
+    casements 7 7.5 7 0 1 15 3.5 5 1 1.0 2.0 E8D8C0 lit 0.3 head B86850
+    box 7.6 8 0 2 8 6 A45040
+    casements 9.6 3 -5 0 1 10 5 3 2 1.3 3 E8D8C0 lit 0.35 head C87858
+    tri 9.6 16 6 9.6 16 -6 9.6 21 0 A45040
+    quad 10 15.8 6.3 10 21.2 0 4 21.2 0 4 15.8 6.3 4A505C
+    quad 10 21.2 0 10 15.8 -6.3 4 15.8 -6.3 4 21.2 0 3E444E
+    box 9.7 2.5 0 0.1 2.5 1.6 3A2418
+    box 10 14 7 2.2 14 2.2 9C4A3A
+    spire 10 28 7 2.9 8 4 4A505C
+    box 10 9.5 -7 1.8 9.5 1.8 9C4A3A
+    merlons 11.8 19 -8.8 11.8 19 -5.2 0.45 9C4A3A
+    casements 12.21 18 5.4 0 1 3.2 6 1 1 1.1 3 E8D8C0 lit 0.4 head C87858
+    casements 11.81 11 -8.6 0 1 3.2 5 1 1 1.1 2.6 E8D8C0 lit 0.35 head C87858
+    cyl 6 0 -24 3.4 3.4 20 8 A45040
+    spire 6 20 -24 4 9 8 4A505C
+    box -4 18 14 2.6 18 2.6 9C4A3A
+    merlons -1.4 36 11.4 -1.4 36 16.6 0.6 9C4A3A
+    merlons -6.6 36 11.4 -6.6 36 16.6 0.6 9C4A3A
+    cyl -4 36 14 1.2 1.2 3 8 A45040
+    spire -4 39 14 1.5 4 8 4A505C
+    cyl 5 0 24 2.6 2.6 17 8 A45040
+    spire 5 17 24 3.1 6 8 4A505C
+    box -2 8 33 6 8 9 A45040
+    gable -2 16 33 6 9 4 0.3 4A505C A45040
+    casements 4 3 25 0 1 16 8 4 2 1.2 2.6 E8D8C0 lit 0.35 head C87858
+    box -2 7 -32 5.5 7 7 9C4A3A
+    gable -2 14 -32 5.5 7 3.5 0.3 4A505C 9C4A3A
+    casements 3.5 3 -38 0 1 12 7 3 2 1.2 2.4 E8D8C0 lit 0.35 head C87858
+
+shape JERSEY_BARNEGAT_LIGHT
+    # The old lighthouse of the Jersey shore: a tall tapering tower, the lower half white, the upper half deep red, a black
+    # gallery and lantern, the keeper's house and a plank walk through the dune grass.
+    cyl 0 0 0 4.4 3.55 22 12 F4F2EA
+    cyl 0 22 0 3.55 2.7 22 12 A83028
+    cyl 0 44 0 3.5 3.5 0.5 12 2A2A2E
+    halo 0 45.6 0 3.45 0.1 16 2A2A2E
+    ring 8 3.4 0
+    tube 0 44.5 0 0 45.6 0 0.08 3 2A2A2E
+    cyl 0 44.5 0 2.2 2.2 1.4 10 2A2A2E
+    cyl 0 45.9 0 2.0 2.0 2.6 10 C lit
+    ring 8 2.02 22.5
+    tube 0 45.9 0 0 48.5 0 0.1 3 2A2A2E
+    cyl 0 48.5 0 2.4 0.3 2.2 10 A83028
+    spire 0 50.6 0 0.25 1.6 5 2A2A2E
+    box 4.3 1.4 0 0.3 1.4 0.8 5A4030
+    repeat 4 0 9 0
+    box 4.1 7 0 0.3 0.55 0.35 3A3A40
+    box -3 2.2 11 4 2.2 5 E8E4D8
+    gable -3 4.4 11 4 5 2.2 0.3 6A4A40 E8E4D8
+    casements 1 1.2 7 0 1 8 2 3 1 1 1.2 F4F2EA lit 0.4 shutters 3A5A70
+    box 8 0.2 0 4 0.12 1.2 9A8A70
+    repeat 7 0 0 2
+    blob 7 0.3 -13 0.9 0.6 0.9 A8A868 plain
+    repeat 6 1.5 0 0.8
+    tube 11 0 -8 11 1.1 -8 0.1 4 8A7A60
+
+shape CURITIBA_WIRE_OPERA
+    # The wire opera house of Curitiba: a round theatre of steel tubes and glass in a green quarry, its ribbed domed roof,
+    # and the tube footbridge leading to the door over the water.
+    cyl 0 0 0 22 22 0.6 20 6A7A80
+    cyl 0 0.6 0 16 16 12 20 8AB8C0 glass
+    ring 24 16.4 0
+    cyl 0 0.6 0 0.3 0.3 12.4 5 D8DCDC
+    halo 0 5 0 16.45 0.22 24 D8DCDC
+    halo 0 9 0 16.45 0.22 24 D8DCDC
+    halo 0 13 0 17 0.45 24 E8ECEC
+    ring 12 9 0
+    tube 8 13 0 -2 19.6 0 0.2 4 E8ECEC
+    ring 24 8 7
+    tube 8.6 13 0 -5 18.3 0 0.12 3 D8DCDC
+    dome 0 13 0 15.6 6 7A9AA0
+    halo 0 17 0 11 0.2 20 E8ECEC
+    cyl 0 18.8 0 4 4 1.4 12 8AB8C0 glass
+    dome 0 20.2 0 4.2 2 E8ECEC
+    box 24 0.9 0 8 0.25 2.6 6A7A80
+    repeat 5 3.6 0 0
+    arch 17 1.1 -2.5 0.1 3.2 0.14 8 E8ECEC
+    repeat 5 3.6 0 0
+    arch 17 1.1 2.5 0.1 3.2 0.14 8 E8ECEC
+    repeat 5 3.6 0 0
+    tube 17 4.3 -2.5 17 4.3 2.5 0.14 4 E8ECEC
+    mirror
+    tube 16 4.3 2.5 32 4.3 2.5 0.14 4 E8ECEC
+    mirror
+    railing 16 1.15 2.5 1 0 16 1.1 D8DCDC 20
+    box 16.2 2.6 0 0.2 2 1.8 3A4A50
+    mirror
+    blob -10 4 22 7 5 6 3A6A34
+    mirror
+    blob 12 3 24 5 4 5 4A7A3A
+    blob -24 7 0 8 8 14 6A6A60 0.5
+    mirror
+    blob -20 6 16 7 6 7 3A6A34
+
+shape OURO_PRETO_TOWN_HALL
+    # The old town hall and prison of Ouro Preto, now its museum: whitewash framed in stone, a great double stair to the
+    # door, a clock tower over the middle, carved figures on the parapet and the stone column in the square before it.
+    box 0 7 0 8 7 17 F4F0E4
+    repeat 6 0 0 6.6
+    box 8.05 7 -16.5 0.14 7 0.45 A8987C
+    box 8.2 7.2 0 0.3 0.25 17 A8987C
+    box 8.2 14.1 0 0.35 0.3 17 A8987C
+    casements 8 8.3 -16 0 1 13 4 4 1 1.3 3 8A2E28 lit 0.3 head A8987C sill A8987C bar
+    casements 8 8.3 3 0 1 13 4 4 1 1.3 3 8A2E28 lit 0.3 head A8987C sill A8987C bar
+    casements 8 2 -16 0 1 13 3.5 4 1 1.2 2 4A3A2C lit 0.25 head A8987C
+    casements 8 2 3 0 1 13 3.5 4 1 1.2 2 4A3A2C lit 0.25 head A8987C
+    box 8.1 10.4 0 0.15 2.6 2.0 A8987C
+    box 8.3 10 0 0.05 2.2 1.3 8A2E28
+    mirror
+    cyl 9.6 0 5 0.55 0.45 6.8 8 A8987C
+    mirror
+    cyl 9.6 0 1.8 0.55 0.45 6.8 8 A8987C
+    box 9 7.2 0 1.4 0.3 5.8 A8987C
+    railing 10.3 7.5 -5.6 0 1 11.2 1.1 3A3A3E 30
+    mirror
+    quad 12.5 0.2 10 12.5 0.2 8 9.2 6.9 1.6 9.2 6.9 3.6 A8987C
+    mirror
+    box 12.6 0.6 9 0.4 0.6 1.3 A8987C
+    hip 0 14.4 0 8 17 2.6 0.4 A85438
+    box 3 19.5 0 3.4 4.5 3.4 F4F0E4
+    box 3 24.2 0 3.7 0.3 3.7 A8987C
+    box 6.45 21.6 0 0.05 1.4 1.4 F0ECE0
+    box 6.54 22 0 0.04 0.9 0.12 2A2A2E
+    box 6.54 21.6 0.4 0.04 0.12 0.4 2A2A2E
+    hip 3 24.5 0 3.5 3.5 3 0.3 A85438
+    spire 3 27.2 0 0.4 2.6 6 A8987C
+    mirror
+    spire 7.8 14.4 16.4 0.5 2.4 6 A8987C
+    mirror
+    person 7.8 14.4 9 0 stand scale 1.4 statue 9A8E78
+    mirror
+    person 7.8 14.4 4.5 0 stand scale 1.4 statue 9A8E78
+    box 20 0.6 -10 2 0.6 2 A8987C
+    box 20 1.8 -10 1.2 0.6 1.2 A8987C
+    tbox 20 2.4 -10 0.6 0.6 20 12 -10 0.35 0.35 B8AC94
+    spire 20 12 -10 0.5 1.6 4 8A7E68
+
+shape MONTERREY_HILL_PALACE
+    # The old bishop's palace on its hill above Monterrey: ochre walls, a carved stone portal, an octagonal dome, battered
+    # ramparts round the terrace and the flag on its mast.
+    tbox 0 0 0 24 30 0 8 0 18 24 8A8A5A
+    box 0 9 0 16 1 22 B89A70
+    merlons 16 10.6 -22 16 10.6 22 0.6 B89A70
+    merlons -16 10.6 -22 -16 10.6 22 0.6 B89A70
+    box -2 14.5 0 8 4.5 16 D89858
+    box -2 19.2 0 8.4 0.3 16.4 E8D8B8
+    merlons 6 19.9 -16 6 19.9 16 0.5 D89858
+    box 6.3 15 0 0.5 5.5 4 E8D8B8
+    tri 6.8 20.5 4 6.8 20.5 -4 6.8 23 0 E8D8B8
+    box 6.85 13.2 0 0.05 3 1.7 5A3A28
+    arch 6.9 16.2 0 3.4 1.7 0.3 8 B89A70
+    mirror
+    cyl 7 10 2.8 0.4 0.35 7.5 7 E8D8B8
+    box 6.9 18.5 0 0.06 0.9 0.9 4A3A2C
+    casements 6 12 -15 0 1 10 4 3 1 1.4 2.4 E8D8B8 lit 0.35 head E8D8B8 sill B89A70
+    casements 6 12 5 0 1 10 4 3 1 1.4 2.4 E8D8B8 lit 0.35 head E8D8B8 sill B89A70
+    cyl -3 19.5 0 5.2 5.2 3.6 8 D89858
+    cyl -3 23.1 0 5.5 5.5 0.4 8 E8D8B8
+    dome -3 23.5 0 5 4.6 A86840
+    cyl -3 27.9 0 0.9 0.8 2 8 E8D8B8
+    dome -3 29.9 0 0.95 0.9 A86840
+    tube -3 30.6 0 -3 32.4 0 0.07 3 3A3A40
+    mirror
+    cyl -2 10 15.8 2.4 2.4 11 8 D89858
+    mirror
+    dome -2 21 15.8 2.5 1.8 A86840
+    tube 10 10 -18 10 28 -18 0.22 6 D8D8D8
+    quad 10 28 -18 10 28 -24 10 24.6 -24 10 24.6 -18 2E7A48
+    quad 10.02 28 -20 10.02 28 -22 10.02 24.6 -22 10.02 24.6 -20 F0F0E8
+    quad 10.04 28 -22 10.04 28 -24 10.04 24.6 -24 10.04 24.6 -22 B83028
+    box 20 5 8 3 0.2 1.6 C8B490
+    mirror
+    blob 18 8 20 3 2.4 3 4A6A30
+    mirror
+    blob 21 4 12 2.4 2 2.4 5A7A38
+
+shape NAIROBI_OLD_STATION
+    # The old Nairobi railway station: a long single-storey range of grey-buff stone with a deep red tin roof, a
+    # colonnaded veranda, a square clock tower over the entrance and a steam engine on its plinth in the forecourt.
+    box -2 3.4 0 6 3.4 26 C8B496
+    hip -2 6.8 0 6 26 3.4 0.8 A83C30
+    repeat 14 0 0 3.9
+    cyl 6 0 -25.4 0.24 0.22 4.4 6 E8E0CC
+    quad 6.4 4.4 26.4 6.4 4.4 -26.4 4 5.4 -26.4 4 5.4 26.4 9A3428
+    casements 4 0.8 -25 0 1 20 3.4 7 1 1.2 2.4 E8E0CC lit 0.35 head A89878
+    casements 4 0.8 5 0 1 20 3.4 7 1 1.2 2.4 E8E0CC lit 0.35 head A89878
+    box 5 6.5 0 2.6 6.5 3.6 C8B496
+    box 7.65 2.4 0 0.05 2.4 1.7 3A2A20
+    arch 7.7 3.2 0 3.6 1.8 0.3 8 E8E0CC
+    box 5 13.2 0 2.9 0.3 3.9 E8E0CC
+    box 5 15.6 0 2.2 2.1 2.6 C8B496
+    box 7.25 15.6 0 0.05 1.5 1.5 F4F2EA
+    box 7.34 16.1 0 0.04 0.9 0.11 2A2A2E
+    box 7.34 15.6 0.35 0.04 0.11 0.35 2A2A2E
+    box 5 17.9 0 2.5 0.25 2.9 E8E0CC
+    hip 5 18.1 0 2.3 2.7 2.4 0.3 A83C30
+    tube 5 20.4 0 5 23.6 0 0.06 3 D8D8D8
+    quad 5 23.6 0 5 23.6 2.4 5 22 2.4 5 22 0 2E5A34
+    box 14 0.5 -16 2 0.5 6 9A9082
+    cyl 14 2.4 -18.6 0.01 0.01 0.01 3 222226
+    tube 14 2.7 -20 14 2.7 -14.6 1.0 10 2A2A2E
+    tube 14 2.7 -20.3 14 2.7 -20 0.8 10 8A2A20
+    box 14 3.0 -13.2 1.1 1.3 1.3 2A2A2E
+    box 14 4.45 -13.2 1.25 0.14 1.5 8A2A20
+    cyl 14 3.6 -19 0.3 0.42 1.3 8 1A1A1E
+    dome 14 3.65 -17 0.45 0.5 C8A040
+    box 14 1.55 -16 0.9 0.2 4.4 8A2A20
+    repeat 3 0 0 1.9
+    cyl 14.95 1.0 -18.4 0.01 0.01 0.01 3 222226
+    repeat 3 0 0 1.9
+    tube 14.85 1.75 -18.4 15.1 1.75 -18.4 0.75 10 1A1A1E
+    repeat 3 0 0 1.9
+    tube 13.15 1.75 -18.4 12.9 1.75 -18.4 0.75 10 1A1A1E
+
+shape ALGIERS_GRAND_POST
+    # The great post office of Algiers: a white neo-Moorish front with three tall horseshoe portals, carved bands,
+    # crenellations, two slender corner turrets and a low white dome with a green finial.
+    box -3 9 0 7 9 19 F6F4EC
+    box 4.3 9.8 0 0.6 10 10 FAF8F0
+    mirror
+    box 4.95 5 6.2 0.1 5 2.1 3A4A50
+    box 4.95 6 0 0.1 6 2.6 3A4A50
+    arch 5.1 9.2 0 6.4 3.8 0.5 12 D8C8A8
+    mirror
+    arch 5.1 8.8 6.2 5.2 3.2 0.45 10 D8C8A8
+    mirror
+    cyl 5.3 0 3.3 0.35 0.3 9.4 8 E8E0CC
+    mirror
+    cyl 5.3 0 9 0.35 0.3 9 8 E8E0CC
+    box 5 15.3 0 0.08 0.5 10 2E7A68
+    box 5 16.2 0 0.08 0.15 10 C8A060
+    repeat 7 0 0 2.6
+    box 5 17.6 -7.8 0.1 0.8 0.6 3A4A50
+    box 4.3 19.95 0 0.75 0.25 10.3 E8E0CC
+    merlons 4.9 20.6 -10 4.9 20.6 10 0.45 FAF8F0
+    casements 4 3 -19 0 1 8.5 6 3 2 1.1 2.0 2E6A88 lit 0.35 head D8C8A8
+    casements 4 3 10.5 0 1 8.5 6 3 2 1.1 2.0 2E6A88 lit 0.35 head D8C8A8
+    merlons 4 18.6 -19 4 18.6 -10 0.45 F6F4EC
+    merlons 4 18.6 10 4 18.6 19 0.45 F6F4EC
+    mirror
+    cyl 2.5 0 18.5 2.0 1.9 23 8 FAF8F0
+    mirror
+    cyl 2.5 23 18.5 2.3 2.3 0.5 8 D8C8A8
+    mirror
+    cyl 2.5 23.5 18.5 1.3 1.3 3 8 FAF8F0
+    mirror
+    dome 2.5 26.5 18.5 1.5 1.8 FAF8F0
+    mirror
+    tube 2.5 28.2 18.5 2.5 30 18.5 0.09 4 2E7A68
+    cyl -3 18 0 6.2 6.2 3 12 F6F4EC
+    dome -3 21 0 6 5.4 FAF8F0
+    cyl -3 26.3 0 0.3 0.15 2.2 6 2E7A68
+    box 6 0.3 0 1.2 0.3 10.5 C8C0B0
+    box 7.6 0.15 0 0.5 0.15 10.5 B8B0A0

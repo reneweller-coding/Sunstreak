@@ -1,0 +1,316 @@
+# Town houses of the thin towns, A: a second house of its own for each (data/architecture.txt). Fronts to +x, the front
+# below 4.2 m plain wall for the shops; lot=2 rows are exactly 10 m wide along z. Key A: walls, key B: roof.
+
+shape PISA_LUNGARNO_HOUSE
+    # A tall house of the Pisan riverside: ochre plaster (key A), white stone frames, grey-green shutters, a blind
+    # medieval arch left in the wall, an open roof loggia under wide tiled eaves (key B).
+    box 0 6.3 0 5 6.3 5 A
+    box 5.04 4.35 0 0.05 0.12 5 E8E0CC
+    casements 5 5.3 -5 0 1 10 2.2 3 1 1.15 1.9 F0ECE0 lit 0.35 shutters 5A7A68 head E8E0CC sill E8E0CC
+    casements 5 8.4 -5 0 1 10 2 3 1 1.15 1.7 F0ECE0 lit 0.35 shutters 5A7A68 sill E8E0CC
+    arch 5.08 7.2 0 3.6 3.4 0.11 9 C8B89C
+    box 5.1 10.75 0 0.12 0.12 5 E8E0CC
+    box 4.4 11.7 0 0.5 0.9 5 4A3C30
+    repeat 5 0 0 2.4
+    box 5 11.7 -4.8 0.2 0.9 0.18 A
+    box 5 12.72 0 0.3 0.12 5 E8E0CC
+    box 5.55 12.95 0 0.45 0.09 5 6A4A30
+    quad 6.1 13.05 5 6.1 13.05 -5 0 14.9 -5 0 14.9 5 B
+    quad 0 14.9 5 0 14.9 -5 -5.3 13 -5 -5.3 13 5 B:0.84
+    tri -5 12.6 -5 0 14.9 -5 5 12.6 -5 A
+    tri 5 12.6 5 0 14.9 5 -5 12.6 5 A
+    box -2 14.6 2.8 0.35 0.8 0.35 A:0.85
+    casements -5 4.8 5 0 -1 10 6 4 3 0.9 1.3 F0ECE0 lit 0.25
+
+shape ROME_ALTANA_HOUSE
+    # A Roman tenement with an altana: burnt-orange plaster (key A), rusticated corners, small top-floor windows under a
+    # deep cornice, and on the flat roof the little loggia tower with its own tiled roof (key B), pots and an aerial.
+    box 0 7.2 0 5 7.2 5 A
+    repeat 14 0 0.72 0
+    box 5.05 4.6 -4.6 0.06 0.28 0.4 E4D8C0
+    repeat 14 0 0.72 0
+    box 5.05 4.6 4.6 0.06 0.28 0.4 E4D8C0
+    casements 5 5.1 -4.1 0 1 8.2 2.3 3 1 1.1 1.8 F0ECE0 lit 0.35 shutters 4A6A50 head E4D8C0 sill E4D8C0
+    casements 5 8.2 -4.1 0 1 8.2 2.3 3 1 1.1 1.8 F0ECE0 lit 0.35 shutters 4A6A50 sill E4D8C0
+    casements 5 11.3 -4.1 0 1 8.2 1.4 3 1 0.9 0.9 F0ECE0 lit 0.3 sill E4D8C0
+    box 5.2 13.3 0 0.28 0.14 5 E4D8C0
+    box 5.55 14.2 0 0.65 0.18 5 E4D8C0
+    box 0 14.45 0 4.95 0.08 4.95 9A7A64
+    railing 4.9 14.5 -4.9 0 1 5 0.9 2A2A2E 10
+    box -1.6 16.1 2.2 2.2 1.6 2.3 A:0.95
+    casements 0.6 15.3 0 0 1 4.4 1.8 3 1 0.8 1.5 4A3A2C lit 0.3 head E4D8C0
+    hip -1.6 17.7 2.2 2.2 2.3 1.1 0.55 B
+    cyl 3.6 14.5 -3.2 0.35 0.45 0.6 7 A86040
+    blob 3.6 15.5 -3.2 0.55 0.6 0.55 4A6A38
+    cyl 3.6 14.5 -1.6 0.3 0.4 0.55 7 A86040
+    blob 3.6 15.25 -1.6 0.4 0.4 0.4 5A7A40
+    tube -3 14.5 -3 -3 17.4 -3 0.04 3 6A6A6E
+    tube -3 16.9 -3.7 -3 16.9 -2.3 0.03 3 6A6A6E
+    casements -5 4.6 5 0 -1 10 8 4 3 0.9 1.3 F0ECE0 lit 0.25
+
+shape ATHENS_NEOCLASSIC
+    # A neoclassical house of old Athens: pale painted stucco (key A), pilasters, tall French windows behind iron
+    # balconies on marble brackets, a pediment over the middle, clay ridge ornaments along a low tiled roof (key B).
+    box 0 5 0 5 5 5 A
+    box 5.04 4.4 0 0.05 0.14 5 F4F2EA
+    repeat 4 0 0 3.2
+    box 5.06 6.9 -4.8 0.07 2.4 0.2 F4F2EA
+    casements 5 5.0 -4.6 0 1 9.2 2.9 3 1 1.15 2.5 F4F2EA lit 0.35 shutters 6A7A60 head F4F2EA bar
+    box 5.5 4.75 0 0.5 0.09 1.6 E8E6E0
+    box 5.35 4.5 -1.2 0.3 0.16 0.14 E8E6E0
+    box 5.35 4.5 1.2 0.3 0.16 0.14 E8E6E0
+    railing 5.95 4.84 -1.55 0 1 3.1 1 2A2A2E 12
+    box 5.15 9.45 0 0.2 0.14 5 F4F2EA
+    box 5.3 9.8 0 0.35 0.12 5 F4F2EA
+    box 0 10.1 0 5.05 0.18 5 A
+    tri 5.35 10.28 2.4 5.35 10.28 -2.4 5.35 11.7 0 A
+    tube 5.38 10.28 -2.5 5.38 11.75 0 0.1 4 F4F2EA
+    tube 5.38 11.75 0 5.38 10.28 2.5 0.1 4 F4F2EA
+    tube 5.38 10.3 -2.5 5.38 10.3 2.5 0.09 4 F4F2EA
+    repeat 4 0 0 0.75
+    box 5.3 10.45 -4.8 0.08 0.2 0.14 B
+    repeat 4 0 0 0.75
+    box 5.3 10.45 2.55 0.08 0.2 0.14 B
+    spire 5.35 11.8 0 0.22 0.55 5 B
+    hip -0.4 10.28 0 4.6 5 1.3 0 B:0.9
+    casements -5 1.4 5 0 -1 10 8 4 3 0.9 1.5 F4F2EA lit 0.25
+
+shape HAMBURG_SPEICHER
+    # A warehouse of the Hamburg canals: dark red brick (key A) with white glazed bands, rows of small arched loading
+    # windows, a stack of wooden hatches under a hoist beam, a stepped gable with little copper turrets (key B).
+    box 0 7 0 5 7 5 A
+    box 5.03 4.35 0 0.04 0.1 5 E8E4D8
+    box 5.03 10.3 0 0.04 0.1 5 E8E4D8
+    casements 5 5.0 -5 0 1 3.9 2.2 2 1 0.9 1.5 E8E4D8 lit 0.3 head C8BCA8 bar
+    casements 5 5.0 1.1 0 1 3.9 2.2 2 1 0.9 1.5 E8E4D8 lit 0.3 head C8BCA8 bar
+    casements 5 7.7 -5 0 1 3.9 2.2 2 1 0.9 1.5 E8E4D8 lit 0.3 head C8BCA8 bar
+    casements 5 7.7 1.1 0 1 3.9 2.2 2 1 0.9 1.5 E8E4D8 lit 0.3 head C8BCA8 bar
+    casements 5 11 -5 0 1 3.9 2 2 1 0.8 1.3 E8E4D8 lit 0.3 bar
+    casements 5 11 1.1 0 1 3.9 2 2 1 0.8 1.3 E8E4D8 lit 0.3 bar
+    repeat 4 0 2.75 0
+    box 5.03 6.0 0 0.03 1.1 0.8 3A6A58
+    repeat 4 0 2.75 0
+    box 5.06 6.0 0 0.02 1.1 0.04 2A3A34
+    box 5 15 0 0.3 1 3.3 A
+    box 5 16.6 0 0.3 0.6 2.0 A
+    box 5 17.75 0 0.3 0.55 0.9 A
+    box 5.04 16.05 0 0.34 0.08 3.35 E8E4D8
+    box 5.04 17.25 0 0.34 0.08 2.05 E8E4D8
+    box 5.04 18.35 0 0.34 0.08 0.95 E8E4D8
+    box 5.3 14.6 0 0.06 0.75 0.7 3A6A58
+    box 5.9 16.0 0 0.7 0.09 0.1 3A3430
+    tube 6.45 15.9 0 6.45 14.9 0 0.03 3 2A2A2E
+    cyl 5 14 -4.65 0.35 0.35 2.2 6 A
+    spire 5 16.2 -4.65 0.42 1.6 6 B
+    cyl 5 14 4.65 0.35 0.35 2.2 6 A
+    spire 5 16.2 4.65 0.42 1.6 6 B
+    quad 4.8 14 5 4.8 17.6 0 -5 17.6 0 -5 14 5 4A4A50
+    quad 4.8 17.6 0 4.8 14 -5 -5 14 -5 -5 17.6 0 3C3C42
+    tri -5 14 -5 -5 17.6 0 -5 14 5 A:0.85
+    casements -5 1.6 5 0 -1 10 11 4 4 0.8 1.4 E8E4D8 lit 0.2
+
+shape DC_TURRET_ROWHOUSE
+    # A Washington row house of the 1890s, one bay wide: red brick (key A), a half-round oriel climbing into a conical
+    # slate turret (key B), stone lintels and band courses, a bracketed cornice and a dormer in the mansard.
+    box 0 5.6 0 5 5.6 2.5 A
+    box 5.03 4.35 0 0.04 0.14 2.5 D8CCB0
+    box 5.03 7.75 0 0.04 0.1 2.5 D8CCB0
+    cyl 4.6 4.5 -0.7 1.6 1.6 7.6 10 A
+    cyl 4.6 4.35 -0.7 1.72 1.72 0.18 10 D8CCB0
+    cyl 4.6 7.7 -0.7 1.68 1.68 0.16 10 D8CCB0
+    cyl 4.6 12.1 -0.7 1.75 1.75 0.3 10 D8CCB0
+    spire 4.6 12.4 -0.7 1.75 3.8 10 B
+    spire 4.6 16 -0.7 0.12 0.9 4 8A9A8A
+    repeat 2 0 3.3 0
+    box 6.22 6.2 -0.7 0.03 0.8 0.42 F0ECE0
+    repeat 2 0 3.3 0
+    box 6.24 6.2 -0.7 0.02 0.68 0.32 3A4450
+    repeat 2 0 3.3 0
+    box 5.7 6.2 -1.85 0.3 0.8 0.25 3A4450
+    repeat 2 0 3.3 0
+    box 5.7 6.2 0.45 0.3 0.8 0.25 3A4450
+    casements 5 5.2 1 0 1 1.5 2.2 1 1 0.95 1.7 F0ECE0 lit 0.35 head D8CCB0 sill D8CCB0 bar
+    casements 5 8.4 1 0 1 1.5 2.2 1 1 0.95 1.7 F0ECE0 lit 0.35 head D8CCB0 sill D8CCB0 bar
+    box 5.25 11.35 1.75 0.25 0.28 0.75 D8CCB0
+    repeat 3 0 0 0.6
+    box 5.22 10.9 1.15 0.18 0.18 0.08 D8CCB0
+    quad 5.1 11.6 2.45 5.1 11.6 1.0 4 13.6 1.0 4 13.6 2.45 B
+    box 4.7 12.4 1.75 0.4 0.7 0.55 A
+    tri 5.12 13.05 2.4 5.12 13.05 1.1 5.12 13.9 1.75 B
+    casements 5.1 11.8 1.35 0 1 0.8 1.2 1 1 0.55 0.9 F0ECE0 lit 0.35
+    box 0 11.4 0 5 0.2 2.5 A:0.85
+    box 4 12.5 0 0.15 1.1 2.5 A:0.9
+    box -2 12.6 1.9 0.6 1.4 0.35 A:0.85
+    casements -5 1.4 2.5 0 -1 5 9 2 3 1 1.5 F0ECE0 lit 0.25
+
+shape JERSEY_VICTORIAN_HOUSE
+    # A Victorian summer house of the Jersey shore: painted clapboard (key A), two storeys of porches with white posts and
+    # railings, a front gable with shingles and a little corner tower, a striped awning, roof (key B).
+    box -1 3.6 0 3.2 3.6 4.2 A
+    gable -1 7.2 0 3.2 4.2 2.2 0.3 B A
+    box 2.25 3.9 0 1.3 0.1 4.4 F4F2EA
+    box 2.25 0.3 0 1.3 0.3 4.4 A:0.75
+    quad 3.8 6.6 4.5 3.8 6.6 -4.5 2.2 7.3 -4.5 2.2 7.3 4.5 B:0.9
+    repeat 4 0 0 2.73
+    tube 3.45 0.6 -4.1 3.45 3.8 -4.1 0.08 4 F4F2EA
+    repeat 4 0 0 2.73
+    tube 3.45 4.0 -4.1 3.45 6.65 -4.1 0.08 4 F4F2EA
+    railing 3.5 4.0 -4.2 0 1 8.4 0.85 F4F2EA 20
+    railing 3.5 0.6 -4.2 0 1 3.2 0.85 F4F2EA 8
+    railing 3.5 0.6 1.0 0 1 3.2 0.85 F4F2EA 8
+    casements 2.2 1.1 -3.8 0 1 7.6 2 3 1 1 1.7 F4F2EA lit 0.35 bar shutters B:0.8
+    casements 2.2 4.4 -3.8 0 1 7.6 2 3 1 1 1.7 F4F2EA lit 0.35 bar
+    tri 2.6 7.3 2.6 2.6 7.3 -0.6 2.6 9.9 1 A:0.92
+    quad 2.9 7.2 2.9 2.9 10.15 1 -0.5 10.15 1 -0.5 7.2 2.9 B
+    quad 2.9 10.15 1 2.9 7.2 -0.9 -0.5 7.2 -0.9 -0.5 10.15 1 B:0.82
+    casements 2.6 7.7 0.4 0 1 1.2 1.1 1 1 0.8 0.9 F4F2EA lit 0.3
+    cyl 1.4 6.8 -3.4 1.15 1.15 2.6 8 A
+    cyl 1.4 9.4 -3.4 1.3 1.3 0.15 8 F4F2EA
+    spire 1.4 9.5 -3.4 1.35 2.6 8 B
+    casements 2.54 7.6 -3.9 0 1 1 1.2 1 1 0.6 0.9 F4F2EA lit 0.3
+    casements -4.2 1.2 4.2 0 -1 8.4 5 3 2 0.9 1.3 F4F2EA lit 0.25
+    box 3.9 0.15 0 0.3 0.15 0.9 8A7A68
+
+shape CURITIBA_ENXAIMEL_HOUSE
+    # A house of Curitiba in the manner of the German settlers: a plain ground floor (key A), above it a great gable to
+    # the street in white panels and dark timbers, a flower-box balcony, a steep red tiled roof (key B).
+    box 0 2.2 0 5 2.2 5 A
+    box 5.03 4.35 0 0.04 0.14 5 4A2E20
+    box 0 5.4 0 5 1.1 5 F0EBDC
+    tri 5 6.5 5 5 6.5 -5 5 11.6 0 F0EBDC
+    tri -5 6.5 -5 -5 6.5 5 -5 11.6 0 F0EBDC
+    quad 5.5 6.3 5.0 5.5 11.9 0 -5.2 11.9 0 -5.2 6.3 5.0 B
+    quad 5.5 11.9 0 5.5 6.3 -5.0 -5.2 6.3 -5.0 -5.2 11.9 0 B:0.83
+    tube 5.52 6.3 4.95 5.52 11.95 0 0.14 4 4A2E20
+    tube 5.52 11.95 0 5.52 6.3 -4.95 0.14 4 4A2E20
+    box 5.04 6.5 0 0.05 0.12 4.9 4A2E20
+    box 5.04 8.7 0 0.05 0.1 2.5 4A2E20
+    repeat 5 0 0 2.45
+    box 5.04 5.45 -4.9 0.05 1.05 0.09 4A2E20
+    box 5.04 7.6 -2.4 0.05 1.1 0.09 4A2E20
+    box 5.04 7.6 2.4 0.05 1.1 0.09 4A2E20
+    box 5.04 9.9 0 0.05 1.2 0.09 4A2E20
+    tube 5.06 4.5 -4.85 5.06 6.45 -3.3 0.08 3 4A2E20
+    tube 5.06 4.5 4.85 5.06 6.45 3.3 0.08 3 4A2E20
+    tube 5.06 6.6 -3.6 5.06 8.6 -2.5 0.08 3 4A2E20
+    tube 5.06 6.6 3.6 5.06 8.6 2.5 0.08 3 4A2E20
+    casements 5 5.0 -3.6 0 1 7.2 1.5 3 1 1.0 1.25 FAF8F0 lit 0.35 bar shutters 2E5A44
+    casements 5 7.2 -1.9 0 1 3.8 1.4 2 1 0.9 1.15 FAF8F0 lit 0.35 bar
+    casements 5 9.2 -0.45 0 1 0.9 0.9 1 1 0.6 0.7 FAF8F0 lit 0.3
+    box 5.45 4.75 0 0.42 0.07 3.5 4A2E20
+    railing 5.85 4.82 -3.5 0 1 7 0.75 4A2E20 18
+    box 5.7 5.62 0 0.14 0.1 3.4 6A3A28
+    repeat 9 0 0 0.8
+    blob 5.72 5.82 -3.2 0.2 0.16 0.3 D83048 plain
+    casements -5 1.4 5 0 -1 10 4 3 2 0.9 1.4 FAF8F0 lit 0.25
+
+shape OURO_PRETO_BALCAO
+    # A mining town house of Ouro Preto with its long balcony: whitewash, stone frames, French doors in the owner's
+    # colour (key A) over a single iron-railed balcony, a wooden grille window, red tiles (key B) on painted eaves.
+    box 0 4.0 0 5 4.0 5 F4F0E4
+    box 5.04 4.35 -4.85 0.05 4.0 0.15 9A8E7C
+    box 5.04 4.35 4.85 0.05 4.0 0.15 9A8E7C
+    repeat 4 0 0 2.4
+    box 5.04 5.95 -3.6 0.05 1.45 0.72 9A8E7C
+    repeat 4 0 0 2.4
+    box 5.08 5.9 -3.6 0.03 1.35 0.55 A
+    repeat 4 0 0 2.4
+    box 5.11 6.35 -3.6 0.02 0.7 0.4 C lit
+    repeat 4 0 0 2.4
+    arch 5.1 7.35 -3.6 1.45 0.3 0.09 5 9A8E7C
+    box 5.55 4.5 0 0.55 0.07 4.75 9A8E7C
+    repeat 6 0 0 1.8
+    box 5.3 4.33 -4.5 0.25 0.1 0.12 9A8E7C
+    railing 6.05 4.57 -4.7 0 1 9.4 1.05 2A2A2E 34
+    box 5.25 8.05 0 0.3 0.12 5 A
+    box 5.55 8.3 0 0.6 0.09 5 F4F0E4
+    quad 6.3 8.35 5 6.3 8.35 -5 0 11.4 -5 0 11.4 5 B
+    quad 0 11.4 5 0 11.4 -5 -5.6 8.3 -5 -5.6 8.3 5 B:0.84
+    tri -5 8 -5 0 11.4 -5 5 8 -5 F4F0E4
+    tri 5 8 5 0 11.4 5 -5 8 5 F4F0E4
+    repeat 12 0 0 0.9
+    tube 6.3 8.42 -4.95 6.6 8.3 -4.95 0.09 4 B:0.8
+    casements -5 1.4 5 0 -1 10 6 4 2 0.9 1.6 A lit 0.25
+
+shape MONTERREY_SILLAR_HOUSE
+    # A nineteenth-century house of Monterrey in sillar, the pale limestone blocks of the north (key A): one tall storey
+    # and a low upper one, tall shuttered windows in raised frames, a heavy stone cornice, stone spouts, a flat roof.
+    box 0 3.8 0 5 3.8 5 A
+    repeat 8 0 0.5 0
+    box 5.01 0.5 0 0.012 0.012 5 A:0.8
+    box 5.04 4.45 0 0.05 0.16 5 E8DCC0
+    casements 5 4.8 -5 0 1 10 2.4 3 1 1.15 2.0 E8DCC0 lit 0.35 head E8DCC0 sill E8DCC0 shutters 6A3A28
+    box 5.1 5.9 -3.33 0.04 0.04 0.55 2A2A2E
+    box 5.1 5.9 0 0.04 0.04 0.55 2A2A2E
+    box 5.1 5.9 3.33 0.04 0.04 0.55 2A2A2E
+    box 5.2 7.35 0 0.25 0.14 5 E8DCC0
+    box 5.32 7.62 0 0.38 0.12 5 E8DCC0
+    box 5 8.2 0 0.18 0.5 5 A
+    box 5.04 8.75 0 0.24 0.08 5 E8DCC0
+    repeat 3 0 0 3.6
+    tube 5.1 7.95 -3.6 5.85 7.85 -3.6 0.09 5 B
+    repeat 4 0 0 3.2
+    box 5.05 9.0 -4.8 0.14 0.2 0.14 E8DCC0
+    box 0 7.66 0 4.85 0.04 4.9 9A8A74
+    box -4.9 8.1 0 0.1 0.5 5 A
+    box -2 8.2 -3 0.7 0.55 0.6 2A2A2E
+    casements -5 1.4 5 0 -1 10 5.6 4 2 0.9 1.6 E8DCC0 lit 0.25
+
+shape NAIROBI_STONE_FLATS
+    # A block of flats of Nairobi's older streets: dressed grey-buff stone, open corridors with painted rails (key A) on
+    # every floor, washing lines and water tanks under a red sheet roof (key B).
+    box -0.6 7 0 4.4 7 5 C8B496
+    repeat 4 0 2.8 0
+    box 4.4 4.3 0 0.8 0.12 5 A
+    repeat 4 0 2.8 0
+    box 5.1 4.9 0 0.07 0.45 5 A
+    repeat 3 0 0 3.2
+    box 5.05 9.2 -3.2 0.1 4.8 0.14 B8A488
+    repeat 4 0 2.8 0
+    casements 3.8 4.5 -5 0 1 10 2.2 4 1 1.1 1.4 6A6A70 lit 0.35
+    repeat 4 0 2.8 0
+    box 3.83 5.4 -1.9 0.03 0.95 0.4 5A3A28
+    tube 4.7 6.9 -4.8 4.7 6.9 -0.4 0.02 3 4A4A4A
+    box 4.7 6.45 -3.9 0.02 0.42 0.35 E85030
+    box 4.7 6.5 -2.9 0.02 0.38 0.3 3888C8
+    box 4.7 6.45 -1.8 0.02 0.42 0.4 F0F0E8
+    box 4.7 9.25 2.2 0.02 0.45 0.45 F0C030
+    box 4.7 9.3 3.4 0.02 0.4 0.35 48A060
+    tube 4.7 9.72 0.8 4.7 9.72 4.6 0.02 3 4A4A4A
+    quad 5.3 14.0 5 5.3 14.0 -5 -0.6 15.6 -5 -0.6 15.6 5 B
+    quad -0.6 15.6 5 -0.6 15.6 -5 -5 14 -5 -5 14 5 B:0.82
+    tri -5 14 -5 -0.6 15.6 -5 3.8 14.45 -5 C8B496
+    tri 3.8 14.45 5 -0.6 15.6 5 -5 14 5 C8B496
+    cyl -2.6 15.0 -2.8 0.85 0.85 1.7 9 2A2A2E
+    cyl -2.6 15.0 2.6 0.85 0.85 1.7 9 2A2A2E
+    casements -5 1.4 5 0 -1 10 11.5 4 4 1 1.3 6A6A70 lit 0.3
+
+shape ALGIERS_CORBEL_HOUSE
+    # A house of the Casbah of Algiers: whitewashed walls, the upper floor pushed out over slanting thuya-wood props, a
+    # few small barred windows in blue frames (key A), a green tiled drip eave (key B) and a flat terrace.
+    box 0 2.2 0 4.6 2.2 5 F4F2EA
+    box 4.62 1.35 0 0.02 1.35 0.75 D8CCB0
+    box 4.65 1.2 0 0.02 1.2 0.55 A
+    repeat 8 0 0 1.3
+    tube 4.55 3.55 -4.55 5.85 4.85 -4.55 0.09 4 6A4A30
+    box 0.75 7.35 0 5.2 2.55 5 F8F6F0
+    box 5.3 4.82 0 0.7 0.08 5 6A4A30
+    casements 5.95 6.1 -4.5 0 1 3 1.6 1 1 0.9 1.15 A lit 0.35 bar head A sill D8CCB0
+    casements 5.95 6.1 1.2 0 1 3 1.6 1 1 0.9 1.15 A lit 0.35 bar head A sill D8CCB0
+    casements 5.95 8.3 -1.2 0 1 2.4 1 2 1 0.5 0.6 A lit 0.3
+    repeat 3 0 0 0.3
+    box 6.02 6.7 -3.3 0.03 0.58 0.02 2A3A4A
+    repeat 3 0 0 0.3
+    box 6.02 6.7 2.4 0.03 0.58 0.02 2A3A4A
+    quad 6.55 9.7 5 6.55 9.7 -5 5.95 10.1 -5 5.95 10.1 5 B
+    box 5.8 10.3 0 0.2 0.4 5 F4F2EA
+    box -4.3 10.3 0 0.2 0.4 5 F4F2EA
+    box 0.6 9.95 0 5 0.06 4.95 C8B8A0
+    box -2.4 11.0 -2.6 1.6 1.1 1.7 F4F2EA
+    casements -0.8 10.3 -3.8 0 1 2.4 1.3 1 1 0.7 1 A lit 0.3
+    tube -0.5 10.4 1 -0.5 11.9 1 0.04 3 6A4A30
+    tube -0.5 10.4 4 -0.5 11.9 4 0.04 3 6A4A30
+    tube -0.5 11.85 1 -0.5 11.85 4 0.015 3 4A4A4A
+    box -0.5 11.4 1.9 0.02 0.42 0.4 3878B8
+    box -0.5 11.45 3.0 0.02 0.38 0.35 D8A040
+    casements -4.6 1.4 5 0 -1 10 8 3 3 0.6 0.8 A lit 0.25
