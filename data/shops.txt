@@ -295,3 +295,20 @@ look | place:LA PAZ | lang=es signs=WALL*3,BANNER*2,PAINTED colours=E03868/FFF8E
 look | place:BRASILIA | lang=pt signs=LIGHTBOX*3,PAINTED colours=F4F4F0/1C3C8C,F4F4F0/1E7A48,1868B8/FFF8E8 awning=0.15 shade=PLAIN door=GLASS shutter=0.08 goods=0.2
 look | place:CURITIBA | lang=pt signs=PAINTED*2,LIGHTBOX colours=F4F0E4/1E5A40,7A2420/F4EBD0,1E4E8C/F4F2E8 awning=0.3 shade=PLAIN,STRIPE door=WOOD,GLASS shutter=0.08 goods=0.4 extra=PLANTS,CAFE cross=1
 look | place:GOLD COAST | lang=aus signs=LIGHTBOX*2,NEON,PAINTED colours=18A0A8/FFF8E8,F4F4F0/1868B8,F07040/FFF8E8,F8D040/1C3C8C awning=0.6 shade=STRIPE,TIN,PLAIN door=GLASS goods=0.6 extra=DRINKS,SOUVENIRS,CAFE
+
+
+# Further towns of Africa, Arabia and Asia.
+look | place:GIZA PLATEAU | lang=ar signs=PAINTED,BANNER*2 colours=1E64A8/F6F2E2,A82820/F8F0D8,E8C870/3A2010 awning=0.6 shade=TIN,PLAIN door=GATE,WOOD shutter=0.2 goods=0.85 extra=SOUVENIRS,SOUVENIRS,CARPETS,SACKS
+look | place:SIDI BOU SAID | lang=ar+fr signs=PAINTED colours=1E6AB0/F8F8F4,F8F8F4/1E5AA0 awning=0.15 shade=PLAIN door=WOOD goods=0.8 extra=POTTERY,POTTERY,SOUVENIRS,CARPETS
+look | place:KHARTOUM | lang=ar signs=PAINTED*2,WALL colours=1C7A52/F6F2E2,F4EFE0/14603E,8A3A20/F4E4BC awning=0.6 shade=TIN,PLAIN door=GATE,WOOD shutter=0.15 goods=0.7 extra=SACKS,SPICES,POTTERY
+look | place:TEHRAN | lang=fa signs=LIGHTBOX*3,PAINTED colours=F4F2EA/1C3C8C,1E5CA8/F8F6EC,F4F2EA/B01820,1C7848/FFF8E8 awning=0.15 door=GLASS*3,GATE shutter=0.15 goods=0.4 extra=PLANTS cross=0.8
+look | place:ISFAHAN | lang=fa signs=ENAMEL*2,PAINTED colours=1E7A90/F6F2E2,F2ECDC/185A70,18485A/E8C870 awning=0.45 shade=PLAIN,STRIPE door=WOOD*3,GLASS shutter=0.08 goods=0.85 extra=CARPETS,CARPETS,COPPER,COPPER,POTTERY
+look | place:ASTANA | lang=ru signs=LIGHTBOX*2,GILT colours=1890A8/F8F6EC,F4F2EA/1C58A0,1C2C5C/E8C870 awning=0.05 door=GLASS shutter=0 goods=0.1 cross=1
+look | place:ISLAMABAD | lang=ur+en signs=LIGHTBOX,PAINTED colours=F6F4EC/14603E,1C8050/FFF8E0,F4F0E0/1C3C9C awning=0.25 shade=PLAIN door=GLASS*2,WOOD shutter=0.1 goods=0.4 extra=PLANTS cross=0.5
+look | place:DELHI | lang=hi+en signs=LIGHTBOX,PAINTED*2,BANNER colours=F4F2EA/B01820,1C58B0/FFF8E8,F8D028/A01418,F4F0E0/1C3C9C,208848/FFF8E8 awning=0.4 shade=PLAIN,TIN door=GLASS,GATE*2 shutter=0.2 goods=0.65 extra=FABRIC,CLOTHES,STOOLS
+look | place:HYDERABAD | lang=ur+en signs=PAINTED*2,LIGHTBOX,WALL colours=1C8050/FFF8E0,8A1438/F8E8C0,1C3C8C/F8F6EC,F4F0E0/14603E awning=0.55 shade=PLAIN,STRIPE,TIN door=GATE*2,WOOD shutter=0.2 goods=0.85 extra=SPICES,SCARVES,FABRIC,POTTERY
+look | place:CHANDIGARH | lang=hi+en signs=ENAMEL,PAINTED colours=F4F2EA/1C2C5C,A83028/F4F0E4,2A2A2E/F4F0E4 awning=0.15 shade=PLAIN door=GLASS shutter=0.15 goods=0.3 extra=PLANTS
+look | place:SHANGHAI | lang=zhs signs=NEON*2,LIGHTBOX*2,GILT colours=1A1A22/FF4060,1A1A22/F8D040,F4F2EA/C01018,2A1C18/F0C850 awning=0.3 shade=PLAIN,STRIPE door=GLASS*3,WOOD shutter=0.05 goods=0.3 extra=PLANTS,CLOTHES tall=0.55
+look | place:XIAN | lang=zhs signs=GILT*2,PAINTED,BANNER colours=2A1C18/F0C850,6A1A18/F0C850,18140F/D8B45A awning=0.1 door=WOOD*3,GATE shutter=0.05 goods=0.8 extra=STOOLS,JARS,POTTERY tall=0.25
+look | place:TIANJIN | lang=zhs signs=GILT,PAINTED*2 colours=24342C/E4C878,4A1A20/E8D090,E9E1CC/2A2A34 awning=0.45 shade=STRIPE,PLAIN door=WOOD,GLASS shutter=0.05 goods=0.35 extra=CAFE,PLANTS tall=0.1
+look | place:SEOUL | lang=ko signs=LIGHTBOX*4,NEON*2 colours=F4F4F0/1C3C8C,C82428/F8F4E8,1C58B0/F8F6EC,F8D028/1C1C20,208848/F8F6E8,E86820/F8F4E8 awning=0.1 door=GLASS shutter=0.05 goods=0.3 extra=DRINKS,MENU blade=0.5 tall=0.9

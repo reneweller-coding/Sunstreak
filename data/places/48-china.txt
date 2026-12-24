@@ -239,7 +239,7 @@ place SHAANXI | XIAN | CHINA | HAZE | SHAANXI
     bends 0.25 0.25 0.1
     lamps 35
     p PAGODA 0.004 60 200
-    p FLAT_HOUSE 0.03 8 60
+    p FLAT_HOUSE 0.1 5 60
     c B8A890 4A4A50
     p FORT 0.002 40 100
     landmark TERRACOTTA_ARMY 60 100
