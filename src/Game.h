@@ -199,6 +199,9 @@ struct ReplayFrame
         bool   m_down = false;             ///< a two-wheeler without its rider
         bool   m_oncoming = false;         ///< comes the other way
         float  m_damage = 0.0f;            ///< how badly it was hit (its smoke)
+        float    m_xOff = 0.0f;            ///< TrafficCar::m_xOff (part of its plates' number)
+        uint32_t m_plate = 0;              ///< TrafficCar::m_plate
+        BiomeE   m_plateAt{};              ///< TrafficCar::m_plateAt
     };
     /** @brief What a vehicle that was hit needs besides, for its marks, sparks and smoke. */
     struct Slide
