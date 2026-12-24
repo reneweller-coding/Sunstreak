@@ -85,3 +85,11 @@ SETTS    | place:CAMPECHE | B8B0A0 8E867A | size=0.5
 BRICK    | place:SANTA_FE | B47050 925A40 | size=0.3
 WAVES    | place:VERACRUZ | E8E0D0 9A9088 | size=1.6
 TILES    | place:LAS_VEGAS | C8B8A8 8A7A88 | size=0.8
+
+# Old towns G
+SETTS    | place:GUATAPE, place:MICHOACAN | B0A494 8A7E70 | size=0.6
+BRICK    | place:PUEBLA | B0604A 8A4638 | size=0.25
+SETTS    | place:RIO_NEGRO, place:NEWPORT | 9A948C 746E66 | size=0.7
+TIMBER   | place:MYSTIC, place:TIERRA_DEL_FUEGO | 9A7A58 75593E | size=0.25
+BRICK    | place:ENGLISH_HARBOUR, place:HARBOR | A86048 84463A | size=0.22
+SLABS    | place:BAJA_SUR | E0CCA8 BCA480 | size=0.7

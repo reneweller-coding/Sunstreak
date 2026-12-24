@@ -596,7 +596,7 @@ shape SPEED_TRAP_CRUISER
     tube -2 0 2.5 -2 2 2.5 0.12 4 6A5A48
 
 shape TALL_POLE_SIGN
-    home USA | 0.004 6 30
+    home USA, -place:SANTA_FE | 0.004 6 30
     # A tall pole sign at the interstate exit: a lit sign high on a steel mast, food, fuel and lodging.
     tube 0 0 0 0 18 0 0.3 6 9A9A9A
     box 0 19.5 0 0.4 1.5 3 C82A2A

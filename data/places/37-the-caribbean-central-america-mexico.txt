@@ -115,20 +115,21 @@ place ENGLISH_HARBOUR | ENGLISH HARBOUR | ANTIGUA AND BARBUDA | TROPICAL
     land 7A9A50 709048 8A9A5A
     hills 20 10 -2
     drive 2 0.3 0.96 16
-    bends 0.45 0.4 0.35
-    p COTTAGE 0.04 4 40
-    c C8B898 8A5A4A
     p SAILBOAT 0.06 36 150
     floating
     p FORT 0.004 30 150
     c C8B898 B8A888
     v 0
-    p PALM 0.15 2 40
-    p SHRUB 0.15 2 60
+    town
+    bends 0.35 0.3 0.3
+    lamps 36
+    posts 0
+    p ROW_HOUSES 0.2 3 24
+    c C8B898 8A4A3A
+    p PALM 0.08 3 40
+    p SHRUB 0.08 30 60
     c 6A8A48
-    scatter SHOTGUN_HOUSE 0.04 7 50
-    c 8AC8B0 3A4A5A
-    pastel
+    landmark ENGLISH_DOCKYARD_PILLARS 18 28
 
 place BRIMSTONE_HILL | BRIMSTONE HILL | SAINT KITTS AND NEVIS | TROPICAL
     sea 0 1 -6

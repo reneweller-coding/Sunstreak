@@ -345,9 +345,30 @@ tree | place:LAS_VEGAS, place:GUERRERO, place:VERACRUZ | PALM
 tree | place:AGUASCALIENTES | JACARANDA PALM
 tree | place:QUERETARO | ORANGE
 tree | place:CAMPECHE, place:SANTA_FE | none
-tree | place:CANBERRA | PLANE*2 MAPLE
+tree | place:CANBERRA | PLANE
 tree | place:CHARLESTON | PALM
 wires | place:LAS_VEGAS, place:CANBERRA, place:SANTA_FE, place:CHARLESTON, place:CAMPECHE | none
 furniture | place:CHARLESTON | BENCH_IRON PLANTER_FLOWERS*2 BOLLARDS_IRON WATER_FOUNTAIN_POST
 furniture | place:SANTA_FE | BENCH_WOOD CLAY_POT_STACK*2 PLANTER_FLOWERS WATER_JARS
 furniture | place:QUERETARO, place:AGUASCALIENTES, place:CAMPECHE | BENCH_IRON*2 PLANTER_FLOWERS*2 BIN_GREEN_HOOP BOLLARDS_STONE
+
+# Old towns G
+lamp | place:GUATAPE, place:PUEBLA, place:MICHOACAN, place:ENGLISH_HARBOUR | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:RIO_NEGRO, place:NEWPORT, place:MYSTIC, place:TIERRA_DEL_FUEGO | LAMP_BRITISH | reach=0
+lamp | place:BAJA_SUR, place:CANBERRA | LAMP_GLOBES | reach=0
+lamp | place:HARBOR | LAMP_EAST_TWIN | reach=2.8
+lamp | place:SUBURB | LAMP_COBRA_WOOD
+lamp | place:MAJURO, place:TARAWA | LAMP_SOLAR | reach=1.35
+tree | place:GUATAPE, place:PUEBLA | none
+tree | place:MICHOACAN, place:RIO_NEGRO, place:HARBOR, place:TIERRA_DEL_FUEGO | none
+tree | place:BAJA_SUR, place:ENGLISH_HARBOUR, place:MAJURO, place:TARAWA | PALM
+tree | place:NEWPORT, place:MYSTIC, place:SUBURB | MAPLE*2 PLANE
+wires | place:GUATAPE, place:NEWPORT, place:BAJA_SUR | none
+wires | place:SUBURB, place:MYSTIC, place:TIERRA_DEL_FUEGO, place:MAJURO | loose
+wires | place:PUEBLA, place:MICHOACAN, place:RIO_NEGRO | loose
+furniture | place:GUATAPE, place:PUEBLA, place:MICHOACAN | BENCH_IRON*2 PLANTER_FLOWERS*3 CLAY_POT_STACK BOLLARDS_STONE
+furniture | place:BAJA_SUR, place:ENGLISH_HARBOUR | BENCH_WOOD PLANTER_FLOWERS*2 CLAY_POT_STACK CAFE_TABLE_SET
+furniture | place:RIO_NEGRO, place:TIERRA_DEL_FUEGO | BENCH_WOOD*2 PLANTER_FLOWERS BIN_GREEN_HOOP
+furniture | place:NEWPORT, place:MYSTIC | BENCH_WOOD PLANTER_FLOWERS*2 BOLLARDS_IRON STREET_CLOCK
+furniture | place:HARBOR | BOLLARDS_IRON*3 BIN_IRON ELECTRIC_CABINET BENCH_WOOD
+furniture | place:SUBURB | US_FIRE_HYDRANT US_BLUE_MAILBOX BIN_MESH

@@ -93,15 +93,14 @@ place PUEBLA | CHOLULA | MEXICO | MORNING | PUEBLA
     fields 0.4 8AB04A D8C060 C8A050
     hills 12 3 3
     drive 2 0.5 0.98 17
-    bends 0.4 0.35 0.3
-    p FLAT_HOUSE 0.03 8 60
-    pastel
-    p CHURCH 0.006 30 150
-    c F0C040 C84A3A
-    landmark CHOLULA 150 230 0.8
-    scatter CASITA 0.05 7 60
-    c E8A040 2A6A9A
-    pastel
+    town
+    cobbles
+    bends 0.3 0.25 0.25
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.24 3 24
+    c B0503C B0603C
+    landmark CHOLULA_PYRAMID 70 95
 
 place TLAXCALA | TLAXCALA | MEXICO | MORNING | TLAXCALA
     land 8AA058 7E9450 8A9A68
@@ -201,18 +200,24 @@ place MICHOACAN | PATZCUARO | MEXICO | MIST | MICHOACAN
     fresh
     water 4A6A6A
     land 5E9A48 549040 5E8A50
-    hills 24 6 6
     drive 2 0.3 0.97 17
-    bends 0.55 0.45 0.5
-    p PINE 0.2 4 150
-    p FLAT_HOUSE 0.02 8 60
-    c F2F0EA A8402A
-    p BOAT 0.01 30 150
+    town
+    cobbles
+    hills 18 6 6
+    bends 0.4 0.35 0.35
+    lamps 28
+    posts 0
+    p ROW_HOUSES 0.24 3 24
+    c F4F0E6 A8462C
+    p PINE 0.12 45 150
+    p BOAT 0.01 40 150
     c 6A4A2A 6A4A2A
     floating
-    scatter CASITA 0.05 7 60
-    c E8A040 2A6A9A
-    pastel
+    landmark PATZCUARO_PORTALES 18 24
+    landmark MARIPOSA_CANOE 10 30
+    floating
+    landmark MARIPOSA_CANOE 20 50
+    floating
 
 place COLIMA | VOLCAN DE COLIMA | MEXICO | MORNING | COLIMA
     land 5E9A48 549040 5E8A50
@@ -362,12 +367,13 @@ place BAJA_SUR | CABO SAN LUCAS | MEXICO | NOON | BAJA CALIFORNIA SUR
     land C8B088 BCA480 B0A07A
     hills 16 0 10
     drive 2 0.4 1.0 17
-    bends 0.45 0.4 0.35
-    p CACTUS 0.06 4 100
-    p PALM 0.06 3 40
-    p FLAT_HOUSE 0.02 8 60
-    pastel
     landmark EL_ARCO 60 100
-    scatter CASITA 0.05 7 60
-    c E8A040 2A6A9A
-    pastel
+    town
+    bends 0.3 0.3 0.25
+    lamps 34
+    posts 0
+    p ROW_HOUSES 0.2 3 24
+    c F4EAD8 C0704A
+    p PALM 0.07 3 30
+    p CACTUS 0.05 32 100
+    landmark CABO_OLD_LIGHTHOUSE 34 55
