@@ -25,49 +25,6 @@ void addWorldBiomes( std::vector<BiomeDef> &b )
 {
     using BiomeT = BiomeE;
 
-    // The first biomes, where they are on the map.
-    using ClimateT = ClimateE;
-    struct Placed
-    {
-        BiomeE      m_biome;
-        const char *m_country;
-        ClimateE    m_climate;
-        const char *m_region = nullptr;
-    };
-    const Placed places[] = { { BiomeT::MEADOW, "GERMANY", ClimateT::TEMPERATE, "HESSE" },
-                              { BiomeT::FOREST, "SWITZERLAND", ClimateT::TEMPERATE },
-                              { BiomeT::DESERT, "USA", ClimateT::ARID, "ARIZONA" },
-                              { BiomeT::SNOW, "CANADA", ClimateT::COLD, "NORTHWEST TERRITORIES" },
-                              { BiomeT::COAST, "USA", ClimateT::TEMPERATE, "CALIFORNIA" },
-                              { BiomeT::AUTUMN, "USA", ClimateT::TEMPERATE, "VERMONT" },
-                              { BiomeT::SAKURA, "JAPAN", ClimateT::TEMPERATE, "KANSAI" },
-                              { BiomeT::JUNGLE, "BRAZIL", ClimateT::TROPICAL, "ACRE" },
-                              { BiomeT::SAVANNA, "KENYA", ClimateT::ARID },
-                              { BiomeT::VOLCANO, "USA", ClimateT::TROPICAL, "HAWAII" },
-                              { BiomeT::AURORA, "FINLAND", ClimateT::COLD, "LAPLAND" },
-                              { BiomeT::LAVENDER, "FRANCE", ClimateT::TEMPERATE },
-                              { BiomeT::TULIPS, "NETHERLANDS", ClimateT::TEMPERATE },
-                              { BiomeT::HIGHLANDS, "SCOTLAND", ClimateT::TEMPERATE },
-                              { BiomeT::FJORD, "NORWAY", ClimateT::TEMPERATE, "MORE OG ROMSDAL" },
-                              { BiomeT::RICE, "VIETNAM", ClimateT::TROPICAL },
-                              { BiomeT::SALT_FLATS, "BOLIVIA", ClimateT::ARID, "POTOSI" },
-                              { BiomeT::MESA_SUNSET, "USA", ClimateT::ARID, "UTAH" },
-                              { BiomeT::SUBURB, "USA", ClimateT::TEMPERATE, "NEW JERSEY" },
-                              { BiomeT::HARBOR, "NETHERLANDS", ClimateT::TEMPERATE },
-                              { BiomeT::ICEBERGS, "GREENLAND", ClimateT::COLD },
-                              { BiomeT::BAYOU, "USA", ClimateT::TROPICAL, "LOUISIANA" },
-                              { BiomeT::WHEAT, "USA", ClimateT::TEMPERATE, "KANSAS" },
-                              { BiomeT::CLIFFS, "ENGLAND", ClimateT::TEMPERATE, "SOUTH EAST" },
-                              { BiomeT::WINTER_VILLAGE, "AUSTRIA", ClimateT::COLD },
-                              { BiomeT::RAINBOW, "IRELAND", ClimateT::TEMPERATE } };
-    for ( const Placed &p : places )
-    {
-        b[static_cast<size_t>( p.m_biome )].m_country = p.m_country;
-        b[static_cast<size_t>( p.m_biome )].m_climate = p.m_climate;
-        b[static_cast<size_t>( p.m_biome )].m_region = p.m_region;
-    }
-    b[static_cast<size_t>( BiomeT::VOLCANO )].m_island = "HAWAII";
-
     addDataPlaces( b );
     applyAltitudes( b );
     applyRoadCustoms( b );

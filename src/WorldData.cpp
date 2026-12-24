@@ -970,6 +970,46 @@ const std::unordered_map<std::string, StepT> &steps()
           } },
         { "cobbles", []( W &w, const Args & ) { w.cobbles(); } },
         { "town", []( W &w, const Args & ) { w.town(); } },
+        { "nohomes", []( W &w, const Args & ) { w.noHomes(); } },
+        { "railleft", []( W &w, const Args & ) { w.railLeft(); } },
+        { "daylight",
+          []( W &w, const Args &a )
+          {
+              // daylight ZENITH HORIZON SUN INTENSITY ELEVATION AZIMUTH ABOVE BELOW FOG DENSITY NEAR FAR HEIGHT
+              w.daylight( a.c( 0 ), a.c( 1 ), a.c( 2 ), a.f( 3 ), a.f( 4 ), a.f( 5 ), a.c( 6 ), a.c( 7 ), a.c( 8 ), a.f( 9 ),
+                          a.c( 10 ), a.c( 11 ), a.f( 12 ) );
+          } },
+        { "env",
+          []( W &w, const Args &a )
+          {
+              if ( !w.env( a.s( 0 ), a.f( 1 ), a.c( 1 ) ) ) ++g_errors;
+          } },
+        { "ground",
+          []( W &w, const Args &a )
+          {
+              // ground A B FAR ROAD ROAD2 KERB KERB2 LINE SHOULDER WATER
+              std::array<uint32_t, 10> colours{};
+              for ( size_t i = 0; i < colours.size(); ++i ) colours[i] = a.c( i );
+              w.ground( colours );
+          } },
+        { "surface",
+          []( W &w, const Args &a )
+          {
+              if ( !w.surface( a.s( 0 ), a.f( 1 ) ) ) ++g_errors;
+          } },
+        { "terrain",
+          []( W &w, const Args &a )
+          {
+              // terrain HILLS WALL_LEFT WALL_RIGHT SEA_LEFT PONDS SEA_RIGHT SEA_LEVEL
+              w.terrain( Terrain{ a.f( 0 ), a.f( 1 ), a.f( 2 ), a.f( 3 ), a.f( 4 ), a.f( 5 ), a.f( 6, -4.5f ) } );
+          } },
+        { "character",
+          []( W &w, const Args &a )
+          {
+              // character GRIP BENDS SHARPNESS HILLS LANES TRAFFIC STATION
+              w.drive( static_cast<int>( a.f( 4 ) ), a.f( 5 ), a.f( 0 ), static_cast<int>( a.f( 6 ) ) );
+              w.bends( a.f( 1 ), a.f( 2 ), a.f( 3 ) );
+          } },
         { "crossing",
           []( W &w, const Args &a )
           {
@@ -1459,7 +1499,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
     {
         const Header &place = places[i];
         if ( ids[i] >= MaxBiomes || place.m_country.empty() || place.m_country == "-" ||
-             table[static_cast<size_t>( ids[i] )].m_underwater )
+             table[static_cast<size_t>( ids[i] )].m_underwater || table[static_cast<size_t>( ids[i] )].m_noHomes )
             continue;
         keysOf[i].push_back( "place:" + place.m_key );
         if ( !place.m_region.empty() ) keysOf[i].push_back( place.m_country + ":" + place.m_region );

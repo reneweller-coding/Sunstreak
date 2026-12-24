@@ -8,6 +8,7 @@
  */
 #pragma once
 
+#include <array>
 #include "Biome.h"
 
 #include "MathUtil.h"
@@ -870,9 +871,10 @@ public:
         const char       *name = m_d.m_name, *country = m_d.m_country, *region = m_d.m_region, *island = m_d.m_island;
         const Environment env = m_d.m_env;
         const ClimateE    climate = m_d.m_climate;
-        const bool        town = m_d.m_town;
+        const bool        town = m_d.m_town, noHomes = m_d.m_noHomes;
         m_d = src;
-        m_d.m_town = town;   // only its own "town" step says so
+        m_d.m_town = town;   // only its own steps say so
+        m_d.m_noHomes = noHomes;
         m_d.m_name = name;
         m_d.m_country = country;
         m_d.m_region = region;
@@ -907,6 +909,145 @@ public:
     W &cobbles()
     {
         m_d.m_cobbles = true;
+        return *this;
+    }
+
+    /**
+     * @brief Keeps the landmarks of data/landmarks away: none is strewn here.
+     * @return this
+     */
+    W &noHomes()
+    {
+        m_d.m_noHomes = true;
+        return *this;
+    }
+
+    /**
+     * @brief Sets a guard rail on the left only.
+     * @return this
+     */
+    W &railLeft()
+    {
+        m_d.m_railLeft = true;
+        return *this;
+    }
+
+    /**
+     * @brief Sets the whole daylight, the rest of light and air as most places have it (baseEnvironment()).
+     * @param[in] zenith     sky straight up
+     * @param[in] horizon    sky at the horizon
+     * @param[in] sun        sun colour
+     * @param[in] intensity  sun strength
+     * @param[in] elevation  sun height (degrees)
+     * @param[in] azimuth    sun direction (degrees)
+     * @param[in] above      light from above
+     * @param[in] below      light from below
+     * @param[in] fog        haze colour
+     * @param[in] density    haze per metre
+     * @param[in] nearRange  nearer mountains
+     * @param[in] farRange   farther mountains
+     * @param[in] height     mountain height (degrees)
+     * @return this
+     */
+    W &daylight( uint32_t zenith, uint32_t horizon, uint32_t sun, float intensity, float elevation, float azimuth,
+                 uint32_t above, uint32_t below, uint32_t fog, float density, uint32_t nearRange, uint32_t farRange,
+                 float height )
+    {
+        Environment &e = m_d.m_env;
+        e = baseEnvironment();
+        e.m_skyZenith = hx( zenith );
+        e.m_skyHorizon = hx( horizon );
+        e.m_sunColor = hx( sun );
+        e.m_sunIntensity = intensity;
+        e.m_sunElevation = elevation;
+        e.m_sunAzimuth = azimuth;
+        e.m_ambientTop = hx( above );
+        e.m_ambientBottom = hx( below );
+        e.m_fogColor = hx( fog );
+        e.m_fogDensity = density;
+        e.m_mountainNear = hx( nearRange );
+        e.m_mountainFar = hx( farRange );
+        e.m_mountainHeight = height;
+        return *this;
+    }
+
+    /**
+     * @brief Sets one more value of light and air (after daylight()).
+     * @param[in] name    Environment's member without "m_"
+     * @param[in] value   for a number
+     * @param[in] colour  for a colour (0xRRGGBB)
+     * @return false if there is no such value
+     */
+    bool env( const std::string &name, float value, uint32_t colour )
+    {
+        Environment &e = m_d.m_env;
+        if ( name == "cloudColor" )
+        {
+            e.m_cloudColor = hx( colour );
+            return true;
+        }
+        const std::pair<const char *, float Environment::*> numbers[] = {
+            { "sunSize", &Environment::m_sunSize },         { "sunStripes", &Environment::m_sunStripes },
+            { "cloudAmount", &Environment::m_cloudAmount }, { "stars", &Environment::m_stars },
+            { "headlights", &Environment::m_headlights },   { "rain", &Environment::m_rain },
+            { "snow", &Environment::m_snow },               { "lightning", &Environment::m_lightning },
+            { "exposure", &Environment::m_exposure },       { "saturation", &Environment::m_saturation },
+            { "bloom", &Environment::m_bloom },             { "aurora", &Environment::m_aurora },
+            { "rainbow", &Environment::m_rainbow }
+        };
+        for ( const auto &[key, member] : numbers )
+            if ( name == key )
+            {
+                e.*member = value;
+                return true;
+            }
+        return false;
+    }
+
+    /**
+     * @brief Sets every colour of road and ground.
+     * @param[in] c  ground stripes, far ground, road and its other bands, both kerbs, line, shoulder, water
+     * @return this
+     */
+    W &ground( const std::array<uint32_t, 10> &c )
+    {
+        Surface     &s = m_d.m_surface;
+        Color *const to[] = { &s.m_groundA, &s.m_groundB, &s.m_groundFar, &s.m_road,     &s.m_roadAlt,
+                              &s.m_rumbleA, &s.m_rumbleB, &s.m_line,      &s.m_shoulder, &s.m_water };
+        for ( size_t i = 0; i < c.size(); ++i ) *to[i] = hx( c[i] );
+        return *this;
+    }
+
+    /**
+     * @brief Sets one value of the surface.
+     * @param[in] name   waterSet, waterGlow, waterGloss or groundGloss
+     * @param[in] value  it
+     * @return false if there is no such value
+     */
+    bool surface( const std::string &name, float value )
+    {
+        Surface &s = m_d.m_surface;
+        if ( name == "waterSet" )
+            s.m_waterSet = value > 0.0f;
+        else if ( name == "waterGlow" )
+            s.m_waterGlow = value;
+        else if ( name == "waterGloss" )
+            s.m_waterGloss = value;
+        else if ( name == "groundGloss" )
+            s.m_groundGloss = value;
+        else
+            return false;
+        return true;
+    }
+
+    /**
+     * @brief Sets the land beside the road.
+     * @param[in] t  all of it
+     * @return this
+     */
+    W &terrain( const Terrain &t )
+    {
+        m_d.m_terrain = t;
         return *this;
     }
 

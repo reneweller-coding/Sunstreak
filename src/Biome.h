@@ -927,6 +927,7 @@ struct BiomeDef
     const char           *m_name;                     ///< shown when the stage begins
     PlaceIs               m_is;                       ///< its numbers, for the words of the data files
     bool                  m_town = false;             ///< its houses make a town or a city (the "town" step)
+    bool                  m_noHomes = false;          ///< no landmark of data/landmarks is strewn here ("nohomes")
     Environment           m_env;                      ///< light and air
     Surface               m_surface;                  ///< colours
     Terrain               m_terrain;                  ///< land shape
@@ -985,6 +986,12 @@ struct BiomeDef
     float       m_taint = 1.0f;       ///< 0..1 how much of the water pollution shows in its inland water (0: none)
     float       m_waterPollution = -1.0f;   ///< its own water pollution 0..100 (-1: as its country says, else the air's)
 };
+
+/**
+ * @brief The light and air most places share, before they set their own.
+ * @return it
+ */
+Environment baseEnvironment();
 
 /**
  * @brief Whether street lamps stand at a place.
