@@ -148,17 +148,17 @@ void FestiveBake::tree( const Festival &fest, MeshBuilder &near, size_t first, V
         const float *a = &near.positions()[crown[i * crown.size() / lights] * 3];
         at[i] = Vector3{ ( a[0] + a[3] + a[6] ) / 3.0f, ( a[1] + a[4] + a[7] ) / 3.0f, ( a[2] + a[5] + a[8] ) / 3.0f };
     }
-    for ( size_t i = 0; i < lights; ++i ) bulb( near, at[i], 0.085f, shade( fest.m_treelights, i ) );
+    for ( size_t i = 0; i < lights; ++i ) bulb( near, at[i], 0.125f, shade( fest.m_treelights, i ) );
     m_tree += lights * 4;
 }
 
 bool FestiveBake::garland( const Festival &fest, MeshBuilder &near, const std::function<Vector3( float, float )> &at,
                            float half )
 {
-    constexpr size_t Cost = 170;
+    constexpr size_t Cost = 185;
     if ( fest.m_garlands.empty() || !room( m_street, Cost, FestiveStreetTriangles ) ) return false;
     const size_t before = near.triangleCount();
-    for ( float x : { -half, half } ) near.cylinder( at( x, 0.0f ), 0.07f, 0.05f, 7.5f, 4, Wire );
+    for ( float x : { -half, half } ) near.cylinder( at( x, 0.0f ), 0.07f, 0.05f, 7.5f, 3, Wire );
     // The cable sags from 7.4 to 6.6 m; the drops under it end above FestiveClearHeight.
     auto height = []( float u ) { return 7.4f - 0.8f * ( 1.0f - u * u ); };
     constexpr int n = 14;
@@ -167,12 +167,12 @@ bool FestiveBake::garland( const Festival &fest, MeshBuilder &near, const std::f
     {
         const float u = -1.0f + 2.0f * static_cast<float>( k ) / n;
         const Vector3 p = at( u * half, height( u ) );
-        near.tube( last, p, 0.02f, 3, Wire );
+        near.quad( last, p, Vector3{ p.x, p.y - 0.03f, p.z }, Vector3{ last.x, last.y - 0.03f, last.z }, Wire );
         last = p;
         if ( k == n || k == n / 2 ) continue;
-        const float drop = k % 2 ? 0.75f : 0.4f;
+        const float drop = k % 2 ? 0.72f : 0.42f;
         for ( float d = 0.12f; d <= drop + 0.01f; d += 0.3f )
-            bulb( near, at( u * half, height( u ) - d ), 0.07f, shade( fest.m_garlands, static_cast<size_t>( k ) ) );
+            bulb( near, at( u * half, height( u ) - d ), 0.13f, shade( fest.m_garlands, static_cast<size_t>( k ) ) );
     }
     // A star in the middle.
     const Color gold = shade( fest.m_garlands, 0 );
@@ -315,6 +315,12 @@ void FestiveBake::arch( const Festival &fest, MeshBuilder &near, const std::func
 size_t FestiveBake::triangles() const
 {
     return m_lamp + m_tree + m_street + m_front + m_centre;
+}
+
+std::string FestiveBake::shares() const
+{
+    return "lamps " + std::to_string( m_lamp ) + ", trees " + std::to_string( m_tree ) + ", street " +
+           std::to_string( m_street ) + ", fronts " + std::to_string( m_front ) + ", centre " + std::to_string( m_centre );
 }
 
 }   // namespace sunstreak

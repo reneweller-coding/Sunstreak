@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <string>
 #include <vector>
 
 namespace sunstreak
@@ -118,6 +119,12 @@ public:
      * @return the count
      */
     size_t triangles() const;
+
+    /**
+     * @brief What each kind has added, for the log.
+     * @return "lamps N, trees N, street N, fronts N, centre N"
+     */
+    std::string shares() const;
 
 private:
     /**
