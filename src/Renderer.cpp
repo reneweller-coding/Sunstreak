@@ -679,6 +679,14 @@ void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Ve
     const size_t n = std::min<size_t>( items.size(), MaxMovers );
     std::partial_sort( items.begin(), items.begin() + static_cast<long>( n ), items.end(),
                        []( const Item &a, const Item &b ) { return a.m_d2 < b.m_d2; } );
+    // Parts that share a mesh go to the card in one draw (a wind farm's blades, the wheels of a row of carts). The
+    // painted meshes are dropped here, before any is remembered for this frame.
+    if ( m_keyedParts.size() > 200 )
+    {
+        for ( auto &[k, mesh] : m_keyedParts ) UnloadMesh( mesh );
+        m_keyedParts.clear();
+    }
+    std::vector<std::pair<const Mesh *, std::vector<Matrix>>> groups;
     for ( size_t i = 0; i < n; ++i )
     {
         const Mover     &m = *items[i].m_mover;
@@ -693,11 +701,6 @@ void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Ve
             auto found = m_keyedParts.find( key );
             if ( found == m_keyedParts.end() )
             {
-                if ( m_keyedParts.size() > 200 )
-                {
-                    for ( auto &[k, mesh] : m_keyedParts ) UnloadMesh( mesh );
-                    m_keyedParts.clear();
-                }
                 MeshBuilder painted;
                 painted.append( part->m_mesh, Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1.0f, m.m_keys );
                 found = m_keyedParts.emplace( key, painted.upload() ).first;
@@ -709,8 +712,17 @@ void Renderer::drawMovers( const SceneInput &in, const CameraView &cam, const Ve
         const Vector3 F = headingForward( m.m_yaw );
         mat4 = MatrixMultiply( mat4, MatrixRotateY( std::atan2( F.x, F.z ) ) );
         const Vector3 at = items[i].m_at;
-        DrawMesh( *gpu, mat, MatrixMultiply( mat4, MatrixTranslate( at.x, at.y, at.z ) ) );
+        mat4 = MatrixMultiply( mat4, MatrixTranslate( at.x, at.y, at.z ) );
+        if ( shadows )
+        {   // The shadow pass's shader takes no instances.
+            DrawMesh( *gpu, mat, mat4 );
+            continue;
+        }
+        auto group = std::find_if( groups.begin(), groups.end(), [gpu]( const auto &g ) { return g.first == gpu; } );
+        if ( group == groups.end() ) group = groups.insert( groups.end(), { gpu, {} } );
+        group->second.push_back( mat4 );
     }
+    for ( const auto &[mesh, matrices] : groups ) drawMany( *mesh, matrices );
 }
 
 void Renderer::drawSky( const SceneInput &in, const CameraView &cam )
