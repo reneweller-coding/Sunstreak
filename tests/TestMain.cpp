@@ -3317,6 +3317,45 @@ int main()
         check( deepest < 1.45f, "goods and posts leave the pavement free" );
     }
 
+    {   // Shop signs are in the language of the country: who had a neighbour's words has its own now.
+        std::map<std::string, std::set<std::string>> heard;   // per country and per place: the words and languages seen
+        std::map<std::string, std::set<std::string>> words;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !place.m_country ) continue;
+            for ( uint64_t i = 0; i < 60; ++i )
+            {
+                ShopFront shop;
+                shop.m_seed = i * 7919 + static_cast<uint64_t>( b );
+                shop.m_place = &place;
+                const ShopChoice choice = shopChoice( shop );
+                for ( const std::string &key : { std::string( place.m_country ), std::string( place.m_name ) } )
+                {
+                    heard[key].insert( choice.m_lang );
+                    words[key].insert( choice.m_word );
+                }
+            }
+        }
+        const std::pair<const char *, const char *> expected[] = {
+            { "ESTONIA", "et" }, { "LATVIA", "lv" },   { "LITHUANIA", "lt" }, { "GEORGIA", "ka" }, { "ARMENIA", "hy" },
+            { "AZERBAIJAN", "az" }, { "ICELAND", "is" }, { "MEXICO", "mx" }, { "BRAZIL", "ptbr" }, { "AUSTRIA", "deat" },
+            { "BARCELONA", "ca" }, { "MADRID", "eses" }, { "VALENCIA", "eses" }, { "BRASILIA", "ptbr" },
+            { "CONNEMARA", "ga" }, { "VALLETTA", "mt" }, { "MUMBAI", "mr" }, { "TIBET", "bo" }, { "DARJEELING", "ne" },
+            { "DUBLIN", "uken" }, { "PARIS", "fr" }, { "LISBON", "pt" } };
+        bool own = true;
+        for ( const auto &[key, lang] : expected )
+        {
+            const bool right = heard[key] == std::set<std::string>{ lang };
+            if ( !right ) std::printf( "      %s does not write %s\n", key, lang );
+            own = own && right;
+        }
+        check( own, "the shops of a country write its own language" );
+        check( words["SPAIN"].count( "ABARROTES" ) == 0 && words["SPAIN"].count( "TAQUERÍA" ) == 0 &&
+                   words["ARGENTINA"].count( "ABARROTES" ) == 0 && words["BRAZIL"].count( "TALHO" ) == 0,
+               "no shop carries a word of another country" );
+    }
+
     {   // Dwellings' ground floors: every place has a line, a house is of one piece, budgets and reach.
         check( homeErrors() == 0, "the home lines of data/shops.txt read without errors" );
         size_t heaviest = 0, farthest = 0;

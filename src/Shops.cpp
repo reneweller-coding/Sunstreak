@@ -83,6 +83,13 @@ struct Look
     float                                m_goods = 0.0f;     ///< with goods in front
 };
 
+/** @brief A line "speak": the language of the signs of a part of the world, apart from how its shops look. */
+struct Speak
+{
+    LifeScene                             m_where;   ///< where
+    std::vector<std::vector<std::string>> m_langs;   ///< the choices of language, as of a look
+};
+
 /** @brief All that is read. */
 struct Shops
 {
@@ -91,6 +98,8 @@ struct Shops
     std::unordered_map<std::string, Letters>             m_letters;   ///< "lang|word"
     std::vector<Look>                                    m_looks;     ///< in the file's order
     std::unordered_map<const BiomeDef *, const Look *>   m_places;    ///< the look of every place
+    std::vector<Speak>                                   m_speaks;    ///< in the file's order
+    std::unordered_map<const BiomeDef *, const Speak *>  m_spoken;    ///< where a "speak" line beats the look's language
     size_t                                               m_wordCount = 0;   ///< words
     int                                                  m_errors = 0;      ///< wrong lines
 };
@@ -209,6 +218,18 @@ void readLetters( Shops &out )
     for ( const std::string &line : dataLines( dataText( "shop-words.txt" ) ) )
     {
         const std::vector<std::string> f = splitLine( line, '|' );
+        if ( f.size() == 3 && f[2].size() > 1 && f[2][0] == '=' )
+        {   // The same letters as in another language: written once.
+            const auto at = out.m_letters.find( f[2].substr( 1 ) + "|" + f[1] );
+            if ( at == out.m_letters.end() )
+                ++out.m_errors;
+            else
+            {
+                const Letters same = at->second;
+                out.m_letters.emplace( f[0] + "|" + f[1], same );
+            }
+            continue;
+        }
         if ( f.size() != 7 )
         {
             ++out.m_errors;
@@ -291,6 +312,18 @@ bool readLine( const std::string &line, Shops &out )
         return good;
     }
     if ( f[0] == "home" ) return true;   // the dwellings' ground floors (Homes.h)
+    if ( f[0] == "speak" )
+    {
+        Speak speak;
+        Look  langs;
+        if ( !lifeParseWhere( f[1], speak.m_where ) || f[2].rfind( "lang=", 0 ) != 0 || !readOption( f[2], langs ) ) return false;
+        for ( const std::vector<std::string> &choice : langs.m_langs )
+            for ( const std::string &lang : choice )
+                if ( !out.m_words.count( lang ) ) return false;
+        speak.m_langs = std::move( langs.m_langs );
+        out.m_speaks.push_back( std::move( speak ) );
+        return true;
+    }
     if ( f[0] != "look" ) return false;
     Look look;
     if ( !lifeParseWhere( f[1], look.m_where ) ) return false;
@@ -344,6 +377,16 @@ const Shops &shops()
                     best = fits;
                     out.m_places[&place] = &look;
                 }
+                // A "speak" line counts where it is at least as particular as the look: a town with a look of its own
+                // keeps its language against a line for its whole country.
+                int said = std::max( best, 1 ) - 1;
+                for ( const Speak &speak : out.m_speaks )
+                {
+                    const int fits = lifeParticular( speak.m_where, ctx );
+                    if ( fits <= said ) continue;
+                    said = fits;
+                    out.m_spoken[&place] = &speak;
+                }
             }
             return out;
         } );
@@ -386,7 +429,8 @@ bool plan( const ShopFront &shop, Plan &p )
     p.m_look = at == s.m_places.end() ? &s.m_looks.front() : at->second;
     const Look &look = *p.m_look;
     Dice        dice{ shop.m_seed ^ 0x5140905ull };
-    const std::vector<std::string> &langs = dice.of( look.m_langs );
+    const auto                      spoken = s.m_spoken.find( shop.m_place );
+    const std::vector<std::string> &langs = dice.of( spoken == s.m_spoken.end() ? look.m_langs : spoken->second->m_langs );
     const auto                      words = s.m_words.find( langs[0] );
     if ( words == s.m_words.end() ) return false;
     p.m_lang = langs[0];
@@ -1255,7 +1299,8 @@ const Letters *shopWord( const BiomeDef &place, uint64_t seed, size_t maxTris )
     const auto   at = s.m_places.find( &place );
     if ( at == s.m_places.end() ) return nullptr;
     Dice                            dice{ seed ^ 0x3A11D0Aull };
-    const std::vector<std::string> &langs = dice.of( at->second->m_langs );
+    const auto                      spoken = s.m_spoken.find( &place );
+    const std::vector<std::string> &langs = dice.of( spoken == s.m_spoken.end() ? at->second->m_langs : spoken->second->m_langs );
     const auto                      words = s.m_words.find( langs[0] );
     if ( words == s.m_words.end() ) return nullptr;
     for ( int tries = 0; tries < 8; ++tries )

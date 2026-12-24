@@ -6,7 +6,8 @@ with the holes bridged in. data/shop-words.txt:
 
     LANG|WORD|width|low|high|x,y x,y ...|a b c a b c ...
 
-in 64ths of an em, x from the left of the ink, y up from the baseline, then the triangles as vertex numbers. A language
+in 64ths of an em, x from the left of the ink, y up from the baseline, then the triangles as vertex numbers. A word that
+another language writes alike in the same font stands once: its other lines are LANG|WORD|=THE_OTHER. A language
 ending in ^ is the same word with its characters stacked, for the tall signs of East Asia.
 """
 import os
@@ -25,11 +26,16 @@ FONTS = {
     'he': 'NotoSansHebrew-Bold.ttf', 'hi': 'NotoSansDevanagari-VF.ttf', 'ne': 'NotoSansDevanagari-VF.ttf',
     'bn': 'NotoSansBengali-VF.ttf', 'ta': 'NotoSansTamil-VF.ttf', 'si': 'NotoSansSinhala-VF.ttf',
     'th': 'NotoSansThai-Bold.ttf', 'lo': 'NotoSansLao-Bold.ttf', 'my': 'NotoSansMyanmar-Bold.otf',
-    'km': 'NotoSansKhmer-VF.ttf', 'am': 'NotoSansEthiopic-VF.ttf',
+    'km': 'NotoSansKhmer-VF.ttf', 'am': 'NotoSansEthiopic-VF.ttf', 'prs': 'NotoNaskhArabic-Bold.ttf',
+    'dv': 'NotoSansThaana-Bold.ttf', 'ka': 'NotoSansGeorgian-VF.ttf', 'hy': 'NotoSansArmenian-VF.ttf',
+    'mr': 'NotoSansDevanagari-VF.ttf', 'pa': 'NotoSansGurmukhi-VF.ttf', 'gu': 'NotoSansGujarati-Bold.ttf',
+    'or': 'NotoSansOriya-Bold.ttf', 'te': 'NotoSansTelugu-VF.ttf', 'kn': 'NotoSansKannada-VF.ttf',
+    'ml': 'NotoSansMalayalam-VF.ttf', 'bo': 'NotoSerifTibetan-VF.ttf',
 }
 FALLBACK = 'NotoSans-Regular.ttf'
 # Pixels the letters are thickened by on every side: signs are lettered bold.
-BOLD = {'zhs': 2, 'zht': 1, 'ja': 2, 'ko': 2, 'ar': 1, 'fa': 1, 'ur': 1, 'he': 1, 'th': 1, 'lo': 1, 'my': 1}
+BOLD = {'zhs': 2, 'zht': 1, 'ja': 2, 'ko': 2, 'ar': 1, 'fa': 1, 'ur': 1, 'he': 1, 'th': 1, 'lo': 1, 'my': 1, 'prs': 1,
+        'dv': 1, 'bo': 1, 'ka': 2, 'hy': 2, 'mr': 2, 'pa': 2, 'gu': 1, 'or': 1, 'te': 1, 'kn': 1, 'ml': 1}
 
 
 def shop_words(path):
@@ -284,6 +290,8 @@ def write_shop_words(data, find_font, cjk_index, dirs, run):
             '# License 1.1, docs/OFL-Noto.txt) by tools/make_signs.py; do not edit.',
             '# LANG|WORD|width|low|high|x,y ...|a b c ...   in 64ths of an em; triangles as vertex numbers']
     fonts, worst, heavy, off, torn = {}, 0, [], [], []
+    faces = {}
+    done, same = {}, 0   # (word, font, face, bold, stacked) -> the language that has its letters
     for lang, word in shop_words(os.path.join(data, 'shops.txt')):
         if lang not in fonts:
             if lang in CJK:
@@ -294,9 +302,16 @@ def write_shop_words(data, find_font, cjk_index, dirs, run):
             if not path:
                 raise SystemExit('no font for ' + lang)
             fonts[lang] = ImageFont.truetype(path, EM, index=index, layout_engine=ImageFont.Layout.RAQM)
+            faces[lang] = (path, index)
         bold = BOLD.get(lang, 3)
         jobs = [(lang, render)] + ([(lang + '^', stacked)] if lang in VERTICAL else [])
         for key, draw in jobs:
+            alike = (word, faces[lang], bold, draw is stacked)
+            if alike in done:
+                rows.append('|'.join([key, word, '=' + done[alike]]))
+                same += 1
+                continue
+            done[alike] = key
             pts, tris, cover, bad = traced(*draw(word, fonts[lang], bold), run)
             for thin in range(bold - 1, -1, -1):
                 if not bad:
@@ -315,5 +330,5 @@ def write_shop_words(data, find_font, cjk_index, dirs, run):
             rows.append('|'.join([key, word, str(max(xs)), str(min(ys)), str(max(ys)),
                                   ' '.join(f'{x},{y}' for x, y in pts), ' '.join(f'{a} {b} {c}' for a, b, c in tris)]))
     open(os.path.join(data, 'shop-words.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(rows) + '\n')
-    print(len(rows) - 3, 'shop words traced, at most', worst, 'triangles; over 160:', ascii(heavy),
+    print(len(rows) - 3 - same, 'shop words traced,', same, 'shared, at most', worst, 'triangles; over 160:', ascii(heavy),
           '; badly covered:', ascii(off), '; with flaws:', ascii(torn))
