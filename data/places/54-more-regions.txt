@@ -279,10 +279,11 @@ place KHABAROVSK | AMUR | RUSSIA | MORNING | FAR EAST
     water 5A6A70
     land 6A9A50 609048 6A8A58
     drive 3 0.8 0.95 22
+    lamps 40
     bends 0.3 0.3 0.15
     bridges 0.4 TRUSS 4A6A7A
     p BIRCH 0.12 3 80
-    p PANEL_BLOCK 0.04 20 150
+    p PANEL_BLOCK 0.1 6 150
     p ONION_CHURCH 0.003 40 150
     c F2F0EA D8B040
     scatter IZBA 0.03 8 80

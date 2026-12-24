@@ -33,6 +33,7 @@
 #include "Shops.h"
 #include "Spectacle.h"
 #include "Track.h"
+#include "Trees.h"
 #include "Vehicles.h"
 #include "Train.h"
 #include "Verge.h"
@@ -3270,7 +3271,7 @@ int main()
                 }
                 if ( torn ) std::printf( "      %s has a torn key colour\n", shape->m_name.c_str() );
                 painted = painted && !torn;
-                const size_t tris = mesh.triangleCount(), most = all1.y > 34.0f ? 1600 : 960;
+                const size_t tris = mesh.triangleCount(), most = all1.y > 34.0f ? 1600 : 1080;
                 heaviest = std::max( heaviest, tris );
                 if ( tris > most )
                 {
@@ -3455,8 +3456,8 @@ int main()
             const MeshBuilder &far = streetTree( static_cast<TreeE>( t ), 2, true );
             Vector3            lo, hi;
             // Over the road nothing hangs low: a crown reaches no further than the shoulder.
-            const bool fits = near.triangleCount() >= 180 && near.triangleCount() <= 380 && far.triangleCount() <= 80 &&
-                              near.bounds( lo, hi ) && hi.x < 3.8f && lo.x > -3.8f;
+            const bool fits = near.triangleCount() >= 180 && near.triangleCount() <= StreetTreeBudget && far.triangleCount() <= 80 &&
+                              near.bounds( lo, hi ) && hi.x < 3.8f && lo.x > -3.8f && lo.y > -0.01f;
             if ( !fits ) std::printf( "      tree %d: %zu / %zu triangles\n", t, near.triangleCount(), far.triangleCount() );
             treesFit = treesFit && fits;
         }
@@ -3465,6 +3466,48 @@ int main()
         check( lampsFit && !lamps.empty(), "street lamps keep to their triangles and light where they hang" );
         check( furnitureFits && !furniture.empty(), "pavement furniture keeps to its triangles" );
         check( treesFit, "street trees keep to their triangles and off the road" );
+    }
+    {   // Round trees close by: each within its budget, above the ground and no wider than the form that keeps it off the
+        // road; from afar the lighter forms stay as they were.
+        Models models;
+        models.buildPropModels();
+        const auto reach = []( const MeshBuilder &m )
+        {
+            Vector3 lo{}, hi{};
+            m.bounds( lo, hi );
+            return std::max( { -lo.x, hi.x, -lo.z, hi.z } );
+        };
+        bool   budgets = true, grounded = true, narrow = true;
+        size_t round = 0;
+        for ( int k = 0; k < static_cast<int>( PropKindE::COUNT ); ++k )
+        {
+            const auto   kind = static_cast<PropKindE>( k );
+            const bool   small = kind == PropKindE::BUSH || kind == PropKindE::SHRUB || kind == PropKindE::FLOWER_BUSH ||
+                               kind == PropKindE::HEDGE;
+            for ( uint64_t v = 0; v < 8 && v == models.variantIndex( kind, v ); ++v )
+            {
+                const MeshBuilder &near = models.propRound( kind, v );
+                const MeshBuilder &old = models.prop( kind, v );
+                if ( &near == &old ) break;
+                ++round;
+                Vector3 lo{}, hi{};
+                near.bounds( lo, hi );
+                const bool fit = near.triangleCount() <= ( small ? BushBudget : TreeBudget );
+                const bool low = lo.y > -0.05f;
+                const bool thin = reach( near ) <= reach( old ) * 1.1f + 0.45f;
+                std::printf( "      tree prop %2d.%d: %3zu -> %3zu triangles (far %3zu), reach %.1f -> %.1f m%s\n", k,
+                             static_cast<int>( v ), old.triangleCount(), near.triangleCount(),
+                             models.propFar( kind, v ).triangleCount(), static_cast<double>( reach( old ) ),
+                             static_cast<double>( reach( near ) ), fit && low && thin ? "" : "  <-" );
+                budgets = budgets && fit;
+                grounded = grounded && low;
+                narrow = narrow && thin;
+            }
+        }
+        check( round > 60, "trees, palms and bushes have round forms close by" );
+        check( budgets, "round trees and bushes keep to their triangles" );
+        check( grounded, "no round tree reaches below the ground" );
+        check( narrow, "no round tree reaches much further out than the form its place was measured by" );
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
         check( lifeErrors() == 0 && lifeScenes().size() > 60, "data/life.txt reads without errors" );

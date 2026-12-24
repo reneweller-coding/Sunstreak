@@ -45,7 +45,7 @@ place HAINAN | SANYA | CHINA | TROPICAL | HAINAN
     drive 3 0.8 0.98 9
     bends 0.3 0.3 0.15
     p PALM 0.3 2 40
-    p GLASS_TOWER 0.02 40 200
+    p GLASS_TOWER 0.07 12 200
     c F2F0EA
     p PARASOL 0.03 3 20
     pastel

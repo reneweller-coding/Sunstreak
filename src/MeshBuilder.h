@@ -192,6 +192,32 @@ public:
     void triN( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color col, Mat mat = {} );
 
     /**
+     * @brief Adds a triangle with a normal and a colour per corner (the leaves of a crown).
+     * @param[in] a    first corner
+     * @param[in] b    second corner
+     * @param[in] c    third corner
+     * @param[in] na   the surface's normal at a, pointing out of it
+     * @param[in] nb   at b
+     * @param[in] nc   at c
+     * @param[in] ca   colour at a
+     * @param[in] cb   at b
+     * @param[in] cc   at c
+     */
+    void triSmooth( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Color ca, Color cb, Color cc );
+
+    /**
+     * @brief Draws everything in towards the upright axis through the origin, its height unchanged (a crown that would
+     *        reach too far).
+     * @param[in] k  what is left of every distance from the axis, a little below 1
+     */
+    void narrow( float k );
+
+    /**
+     * @brief Marks this mesh as foliage: a season takes every green of it for a leaf, however dark its shade is.
+     */
+    void foliage() { m_foliage = true; }
+
+    /**
      * @brief Rounds off the triangles from a vertex on: corners at the same place (to about half a millimetre) get the
      *        mean of their faces' normals, weighted by the corner's angle, over the faces within the crease angle. No
      *        vertex is added.
@@ -484,6 +510,7 @@ private:
     std::vector<float>         m_uv2;            ///< shade, sway per vertex
     float                      m_shade = 1.0f;   ///< shade for new vertices
     bool                       m_nearOnly = false;   ///< append() takes no far figures along
+    bool                       m_foliage = false;    ///< leaves, dark ones too (see foliage())
     /**
      * @brief The far figures' builder, this one's alone, to add to.
      * @return it

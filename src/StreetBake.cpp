@@ -7,6 +7,7 @@
 
 #include "MathUtil.h"
 #include "Track.h"
+#include "Trees.h"
 
 #include <raymath.h>
 
@@ -24,15 +25,14 @@ constexpr long TreeStep = 4;        ///< segments between two street trees (20 m
 constexpr long FurnitureStep = 3;   ///< segments between two groups of furniture (15 m)
 
 /**
- * @brief A tree's crown part: a lumpy ball with smooth normals, darker below.
+ * @brief A tree's crown part seen from afar: a lumpy ball of twenty faces with smooth normals, darker below.
  * @param[in,out] m       the tree
  * @param[in]     centre  its middle
  * @param[in]     radius  its radii
  * @param[in]     shade   level of the key colour
  * @param[in]     seed    its lumps
- * @param[in]     fine    80 triangles, else 20
  */
-void crownBlob( MeshBuilder &m, Vector3 centre, Vector3 radius, float shade, unsigned seed, bool fine )
+void crownBlob( MeshBuilder &m, Vector3 centre, Vector3 radius, float shade, unsigned seed )
 {
     const float   t = 1.6180339887f;
     const Vector3 v[12] = { { -1, t, 0 }, { 1, t, 0 },  { -1, -t, 0 }, { 1, -t, 0 }, { 0, -1, t },  { 0, 1, t },
@@ -58,21 +58,7 @@ void crownBlob( MeshBuilder &m, Vector3 centre, Vector3 radius, float shade, uns
         const Vector3 pa = corner( a, ca ), pb = corner( b, cb ), pc = corner( c, cc );
         m.tri3( pa, pb, pc, ca, cb, cc );
     };
-    for ( const auto &tri : f )
-    {
-        const Vector3 a = Vector3Normalize( v[tri[0]] ), b = Vector3Normalize( v[tri[1]] ), c = Vector3Normalize( v[tri[2]] );
-        if ( !fine )
-        {
-            face( a, b, c );
-            continue;
-        }
-        const Vector3 ab = Vector3Normalize( Vector3Add( a, b ) ), bc = Vector3Normalize( Vector3Add( b, c ) ),
-                      ca = Vector3Normalize( Vector3Add( c, a ) );
-        face( a, ab, ca );
-        face( ab, b, bc );
-        face( ca, bc, c );
-        face( ab, bc, ca );
-    }
+    for ( const auto &tri : f ) face( v[tri[0]], v[tri[1]], v[tri[2]] );
 }
 
 /** @brief A crown part of a species. */
@@ -84,13 +70,12 @@ struct Puff
 };
 
 /**
- * @brief Builds one street tree.
+ * @brief Builds the far copy of one street tree (the close one is roundStreetTree()'s).
  * @param[in] species  which
  * @param[in] variant  0 to 2: its own lumps, a little bigger or smaller
- * @param[in] far      the light copy
  * @return its mesh
  */
-MeshBuilder buildTree( TreeE species, int variant, bool far )
+MeshBuilder buildTree( TreeE species, int variant )
 {
     MeshBuilder       m;
     const float       s = 0.9f + 0.1f * static_cast<float>( variant );
@@ -166,40 +151,16 @@ MeshBuilder buildTree( TreeE species, int variant, bool far )
                   { { -0.4f, 4.0f, -1.0f }, { 1.5f, 1.1f, 1.5f }, 0.82f } };
         break;
     }
-    m.tube( Vector3{ 0, 0, 0 }, Vector3{ 0, trunk * s, 0 }, girth, far ? 3 : 6, bark );
-    if ( !far )
-    {
-        for ( const Puff &p : puffs )   // a limb into every part of the crown
-            if ( species != TreeE::CYPRESS )
-                m.tube( Vector3{ 0, ( trunk - 0.5f ) * s, 0 },
-                        Vector3{ p.m_at.x * 0.7f * s, p.m_at.y * s, p.m_at.z * 0.7f * s }, girth * 0.4f, 3, bark );
-        if ( species == TreeE::BANYAN )   // aerial roots
-            for ( float a : { 0.4f, 2.0f, 3.6f, 5.1f } )
-                m.tube( Vector3{ std::cos( a ) * 0.85f, 0, std::sin( a ) * 0.85f },
-                        Vector3{ std::cos( a ) * 0.55f, 4.4f * s, std::sin( a ) * 0.55f }, 0.055f, 3,
-                        Color{ 150, 128, 102, 255 } );
-    }
+    m.tube( Vector3{ 0, 0, 0 }, Vector3{ 0, trunk * s, 0 }, girth, 3, bark );
     const size_t first = m.vertexCount();
-    for ( size_t i = 0; i < puffs.size() && i < ( far ? size_t{ 2 } : puffs.size() ); ++i )
+    for ( size_t i = 0; i < puffs.size() && i < 2; ++i )
     {
         const Puff &p = puffs[i];
-        const float grow = far ? 1.15f : 1.0f;
-        crownBlob( m, Vector3Scale( p.m_at, s ), Vector3Scale( p.m_radius, s * grow ), p.m_shade,
-                   static_cast<unsigned>( 3000 + static_cast<int>( species ) * 30 + variant * 7 + static_cast<int>( i ) ),
-                   !far );
+        crownBlob( m, Vector3Scale( p.m_at, s ), Vector3Scale( p.m_radius, s * 1.15f ), p.m_shade,
+                   static_cast<unsigned>( 3000 + static_cast<int>( species ) * 30 + variant * 7 + static_cast<int>( i ) ) );
     }
     m.smoothNormals( first, 180.0f );
     m.swayFrom( first, 2.5f, 8.0f, 0.1f );
-    if ( species == TreeE::CITRUS && !far )
-        for ( int k = 0; k < 9; ++k )
-        {
-            const float a = 2.4f * static_cast<float>( k ), y = 2.3f + 0.16f * static_cast<float>( k );
-            const float r = 1.18f - 0.07f * static_cast<float>( k );
-            const Vector3 c = { std::cos( a ) * r * s, y * s, std::sin( a ) * r * s };
-            // A small diamond of an orange.
-            m.tri( Vector3{ c.x - 0.09f, c.y, c.z }, Vector3{ c.x, c.y + 0.09f, c.z }, Vector3{ c.x + 0.09f, c.y, c.z }, keyB() );
-            m.tri( Vector3{ c.x, c.y, c.z - 0.09f }, Vector3{ c.x, c.y - 0.09f, c.z }, Vector3{ c.x, c.y, c.z + 0.09f }, keyB() );
-        }
     return m;
 }
 
@@ -399,7 +360,7 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
     {
         look.m_autumn = look.m_bare = look.m_spring = 0.0f;
         const uint64_t v = h >> 40;
-        near.append( models.prop( PropKindE::PALM, v ), foot, yaw, 0.85f, bright, models.keys( PropKindE::PALM ), &look );
+        near.append( models.propRound( PropKindE::PALM, v ), foot, yaw, 0.85f, bright, models.keys( PropKindE::PALM ), &look );
         far.append( models.propFar( PropKindE::PALM, v ), foot, yaw, 0.85f, bright, models.keys( PropKindE::PALM ), &look );
     }
     else
@@ -479,7 +440,8 @@ const MeshBuilder &streetTree( TreeE species, int variant, bool far )
         for ( size_t s = 0; s < Species; ++s )
             for ( int v = 0; v < 3; ++v )
                 for ( int f = 0; f < 2; ++f )
-                    out[s * 6 + static_cast<size_t>( v * 2 + f )] = buildTree( static_cast<TreeE>( s ), v, f != 0 );
+                    out[s * 6 + static_cast<size_t>( v * 2 + f )] =
+                        f != 0 ? buildTree( static_cast<TreeE>( s ), v ) : roundStreetTree( static_cast<TreeE>( s ), v );
         return out;
     }();
     return trees[static_cast<size_t>( species ) * 6 + static_cast<size_t>( std::clamp( variant, 0, 2 ) * 2 + far )];

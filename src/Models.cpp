@@ -18,6 +18,7 @@
 #include "Rng.h"
 #include "Spectacle.h"
 #include "Train.h"
+#include "Trees.h"
 #include "VectorFont.h"
 
 #include <atomic>
@@ -309,6 +310,44 @@ const MeshBuilder &Models::propFar( PropKindE kind, uint64_t variant ) const
     static const MeshBuilder none;
     const auto              &v = m_propsFar[static_cast<size_t>( kind )];
     return v.empty() ? none : v[static_cast<size_t>( variant % v.size() )];
+}
+
+const MeshBuilder &Models::propRound( PropKindE kind, uint64_t variant ) const
+{
+    const auto &v = m_propsRound[static_cast<size_t>( kind )];
+    return v.empty() ? prop( kind, variant ) : v[static_cast<size_t>( variant % v.size() )];
+}
+
+void Models::buildRoundProps()
+{
+    for ( size_t k = 0; k < m_props.size(); ++k )
+    {
+        m_propsRound[k].clear();
+        for ( size_t v = 0; v < m_props[k].size(); ++v )
+        {
+            MeshBuilder m;
+            if ( !roundTree( static_cast<PropKindE>( k ), static_cast<int>( v ), m ) ) break;
+            // The older model measures how far from the road it stands: the round one reaches little further.
+            auto reach = []( const MeshBuilder &mesh )
+            {
+                Vector3 lo{}, hi{};
+                mesh.bounds( lo, hi );
+                return std::max( { -lo.x, hi.x, -lo.z, hi.z } );
+            };
+            const float limit = reach( m_props[k][v] ) * 1.08f + 0.3f, wide = reach( m );
+            if ( wide > limit ) m.narrow( limit / wide );
+            m_propsRound[k].push_back( std::move( m ) );
+            // Further out the older model stands: rounded off too, which costs no triangle.
+            m_props[k][v].smoothNormals( 0, 75.0f );
+        }
+    }
+}
+
+void Models::buildPropModels()
+{
+    buildProps();
+    buildFarProps();
+    buildRoundProps();
 }
 
 const std::vector<PartModel> &Models::parts( PropKindE kind, uint64_t variant ) const
@@ -2565,8 +2604,7 @@ int serviceModel( const Models &models, const BiomeDef &place, std::string_view 
 
 void Models::build()
 {
-    buildProps();
-    buildFarProps();
+    buildPropModels();
     const double began = GetTime();
     buildVehicles();
     for ( VehicleModel &vm : m_traffic )

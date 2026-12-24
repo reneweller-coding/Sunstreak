@@ -180,7 +180,8 @@ float sunShadow(vec3 n)
 void main()
 {
     vec3 n = normalize(vNormal);
-    if (!gl_FrontFacing) n = -n;
+    // (Leaves that stand out of a round crown carry its normal: seen from behind they keep its light.)
+    if (!gl_FrontFacing && dot(n, camPos - vPos) < 0.0) n = -n;
     vec3 base = pow(vColor.rgb, vec3(2.2));
     float cobbles = step(vMat.x, -1.5);
     float ground = step(vMat.x, -0.5) * (1.0 - cobbles);

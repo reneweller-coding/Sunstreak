@@ -346,6 +346,17 @@ public:
     const MeshBuilder &propFar( PropKindE kind, uint64_t variant ) const;
 
     /**
+     * @brief A tree or bush as seen close by, round and full (Trees.h).
+     * @param[in] kind     which prop
+     * @param[in] variant  the same number as for prop()
+     * @return its round model; prop()'s for everything else
+     */
+    const MeshBuilder &propRound( PropKindE kind, uint64_t variant ) const;
+
+    /** @brief Builds the props and their far and round models only, no vehicles and no meshes (tests, model sheets). */
+    void buildPropModels();
+
+    /**
      * @brief A prop's moving parts (its prop() model has none of them; propFar() has them at rest).
      * @param[in] kind     which prop
      * @param[in] variant  the same number as for prop()
@@ -503,6 +514,9 @@ private:
     /** @brief Derives the far models and the footprints of all props. */
     void buildFarProps();
 
+    /** @brief Builds the close-by models of the trees and bushes (after the far ones, which stay as they are). */
+    void buildRoundProps();
+
     /** @brief Uploads the moving parts (frees the old ones first). */
     void uploadParts();
 
@@ -522,6 +536,7 @@ private:
 
     std::array<std::vector<MeshBuilder>, static_cast<size_t>( PropKindE::COUNT )> m_props;      ///< variants per kind
     std::array<std::vector<MeshBuilder>, static_cast<size_t>( PropKindE::COUNT )> m_propsFar;   ///< the same from afar
+    std::array<std::vector<MeshBuilder>, static_cast<size_t>( PropKindE::COUNT )> m_propsRound;   ///< trees close by (empty: none)
     std::array<std::vector<std::vector<PartModel>>, static_cast<size_t>( PropKindE::COUNT )>
         m_parts;   ///< per kind and variant: the moving parts (shorter than the variants: none for the last ones)
     std::array<float, static_cast<size_t>( PropKindE::COUNT )>                m_footprint{};   ///< widths on the ground
