@@ -1002,6 +1002,16 @@ inline bool hasRelief( const BiomeDef &d )
 }
 
 /**
+ * @brief Whether a place has a canyon beside the road.
+ * @param[in] d  the place
+ * @return true if it has
+ */
+inline bool hasGorge( const BiomeDef &d )
+{
+    return d.m_relief[0].m_type == ReliefE::GORGE || d.m_relief[1].m_type == ReliefE::GORGE;
+}
+
+/**
  * @brief The light and air most places share, before they set their own.
  * @return it
  */

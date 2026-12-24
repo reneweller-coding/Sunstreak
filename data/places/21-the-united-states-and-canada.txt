@@ -173,7 +173,7 @@ place GRAND_CANYON | GRAND CANYON | USA | GOLDEN | ARIZONA
     p SHRUB 0.1 2 60
     c 8A9A6A
     fog 0.00042
-    gorge right 11 240 340 4 B04A28 EAC290 7A3222 D8844A river 3A8A80
+    gorge right 7 240 340 4 B04A28 EAC290 7A3222 D8844A river 3A8A80
     p PINE 0.04 4 60 0.5 0.8
     # The park's animals (data/landmarks/99y-wildlife.txt and the older shapes).
     scatter WL_BIGHORN 0.014 10 30 1.1 1.3

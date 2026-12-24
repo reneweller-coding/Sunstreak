@@ -436,6 +436,9 @@ Environment Game::sceneEnvironment( double s ) const
     const float    elevation = e.m_sunElevation;
     if ( climate == ClimateE::TEMPERATE || climate == ClimateE::COLD )
         e.m_groundFog = 0.7f * smoothstepf( -6.0f, 0.0f, elevation ) * ( 1.0f - smoothstepf( 8.0f, 16.0f, elevation ) );
+    // Beside a canyon it would lie over the whole view, all of which is below the road.
+    const float gorge = lerpf( hasGorge( biomeDef( mix.m_from ) ) ? 1.0f : 0.0f, hasGorge( biomeDef( mix.m_to ) ) ? 1.0f : 0.0f, mix.m_t );
+    e.m_groundFog *= 1.0f - 0.88f * gorge;
     if ( climate == ClimateE::ARID || climate == ClimateE::TROPICAL )
         e.m_heat = smoothstepf( 25.0f, 50.0f, elevation ) * ( climate == ClimateE::ARID ? 1.0f : 0.6f ) *
                    ( 1.0f - e.m_rain ) * ( 1.0f - e.m_dust );
