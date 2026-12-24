@@ -212,3 +212,19 @@ market         | place:YAOUNDE, place:BANGUI, place:DOUALA | town | day,dusk | 0
 ship_horn      | place:DOUALA, place:LIBREVILLE, place:MALABO | town | any | 0.10 | 0.45 | 900
 seagulls       | place:SAO_TOME, place:MALABO | town,coast | dawn,day,dusk | 0.30 | 0.50 | 350
 church_bells   | place:MALABO, place:SAO_TOME, place:BRAZZAVILLE | town | dawn,day,dusk | 0.20 | 0.60 | 500
+
+
+
+
+
+
+
+
+# Capitals L
+tram_bell      | place:HIROSHIMA, place:ADELAIDE | town | dawn,day,dusk,night | 0.40 | 0.55 | 250
+temple_bell    | place:NAGOYA, place:FUKUOKA, place:SENDAI | town | dawn,dusk | 0.15 | 0.55 | 400
+seagulls       | place:CEBU, place:GEORGE_TOWN, place:PERTH | town,coast | dawn,day,dusk | 0.25 | 0.50 | 300
+ship_horn      | place:CEBU, place:SURABAYA, place:GEORGE_TOWN | town | any | 0.10 | 0.45 | 900
+scooters       | place:GEORGE_TOWN, place:CEBU | town | dawn,day,dusk,night | 0.40 | 0.40 | 180
+parrots        | place:BRISBANE, place:PERTH, place:ADELAIDE | town | dawn,dusk | 0.20 | 0.45 | 250
+church_bells   | place:ADELAIDE | town | day,dusk | 0.20 | 0.65 | 600

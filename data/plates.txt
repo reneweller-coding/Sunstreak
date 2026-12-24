@@ -1431,3 +1431,18 @@ code place:XIAMEN | 闽D:930 粤A:30 京A:10 沪A:10 川A:10 浙A:10
 code place:KUNMING | 云A:930 川A:30 京A:10 沪A:10 粤A:10 苏A:10
 code place:DALIAN | 辽B:930 京A:30 沪A:10 粤A:10 川A:10 苏A:10
 code place:CHANGSHA | 湘A:930 粤A:30 京A:10 沪A:10 川A:10 苏A:10
+
+
+
+
+
+
+
+
+# Capitals L
+code place:NAGOYA | 名古屋:760 岐阜:30 品川:10 大阪:10
+code place:FUKUOKA | 福岡:790 北九州:90 佐賀:30 品川:10
+code place:SENDAI | 仙台:850 宮城:90 福島:20 品川:10
+code place:HIROSHIMA | 広島:850 福山:90 山口:30 岡山:20 品川:10
+code place:SURABAYA | L:760 W:150 N:30 S:30 AG:30
+code place:GEORGE_TOWN | P:850 W:50 K:50 A:50

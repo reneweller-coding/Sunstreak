@@ -293,3 +293,22 @@ HEX      | place:BRAZZAVILLE | C0988C 9A7468 | size=0.4
 EARTH    | place:JUBA        | BC8A58 A07040 | size=1.0
 BRICK    | place:GITEGA      | B06844 8E5034 | size=0.25
 TILES    | place:KIGALI      | B8ACA0 988C80 | size=0.4
+
+
+
+
+
+
+
+
+# Capitals L
+SLABS    | place:NAGOYA      | B4B0A8 8C8880 | size=0.6
+BRICK    | place:FUKUOKA     | A8705A 80503E | size=0.3
+HEX      | place:SENDAI      | B8B0A0 948C7C | size=0.4
+SETTS    | place:HIROSHIMA   | ACA89E 888278 | size=0.3
+CONCRETE | place:CEBU        | C0B8A4 9A9280 | size=1.2
+TILES    | place:SURABAYA    | C87858 98503C | size=0.4
+TERRAZZO | place:GEORGE_TOWN | B8705A E0C8B0 | size=0.6
+SLABS    | place:BRISBANE    | C8B8A0 A09078 | size=0.8
+BRICK    | place:PERTH       | B86A4A 8A4A34 | size=0.3
+SLABS    | place:ADELAIDE    | A8A4A0 807C78 | size=0.7
