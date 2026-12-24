@@ -10,16 +10,16 @@ shape VIENNA_GIANT_WHEEL
     tube 4.65 15 -8.9 4.65 15 8.9 0.35 4 3A3E46
     box 0 0.5 0 8 0.5 19 B8B0A0
     at 0 34 0
-    vring 20 0
-    tube -1.6 29.63 -4.69 -1.6 29.63 4.69 0.45 3 4A505A
-    vring 20 0
-    tube -1.6 26.67 -4.22 -1.6 26.67 4.22 0.22 3 4A505A
+    vring 18 0
+    tube -1.6 29.54 -5.21 -1.6 29.54 5.21 0.45 3 4A505A
+    vring 18 0
+    tube -1.6 26.59 -4.69 -1.6 26.59 4.69 0.22 3 4A505A
     at 0 0 0
     at 0 34 0
-    vring 20 0
-    tube 1.6 29.63 -4.69 1.6 29.63 4.69 0.45 3 4A505A
-    vring 20 0
-    tube 1.6 26.67 -4.22 1.6 26.67 4.22 0.22 3 4A505A
+    vring 18 0
+    tube 1.6 29.54 -5.21 1.6 29.54 5.21 0.45 3 4A505A
+    vring 18 0
+    tube 1.6 26.59 -4.69 1.6 26.59 4.69 0.22 3 4A505A
     at 0 0 0
     part turn 0 34 0 1 0 0 0.8
     tube -3.4 34 0 3.4 34 0 1.1 8 2A2E36
@@ -732,10 +732,6 @@ shape KRAKOW_BASILICA
     spire 3.6 46.8 -8.9 0.25 2.4 4 3E6458
     dome 3.6 45.6 -16.1 1.1 1.4 3E6458
     spire 3.6 46.8 -16.1 0.25 2.4 4 3E6458
-    dome -3.6 45.6 -8.9 1.1 1.4 3E6458
-    spire -3.6 46.8 -8.9 0.25 2.4 4 3E6458
-    dome -3.6 45.6 -16.1 1.1 1.4 3E6458
-    spire -3.6 46.8 -16.1 0.25 2.4 4 3E6458
 
 shape KRAKOW_CLOTH_HALL
     # The cloth hall in the middle of the square: a long hall of warm stucco with a pointed arcade below, a renaissance attic crested with volutes and carved heads.
