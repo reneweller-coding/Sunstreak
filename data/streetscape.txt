@@ -509,3 +509,12 @@ lamp       | place:DRESDEN, place:FRANKFURT | LAMP_CANDELABRA | reach=0
 wires      | place:MILAN, place:ZURICH, place:BRUSSELS | tram
 tree       | place:LYON, place:MARSEILLE, place:MILAN, place:GLASGOW | PLANE
 tree       | place:ROTTERDAM, place:ZURICH, place:DRESDEN, place:FRANKFURT | LINDEN
+
+# Capitals F
+lamp       | place:BERN, place:VADUZ | LAMP_WALL_LANTERN | reach=0.6
+lamp       | place:GDANSK, place:ZAGREB, place:BRATISLAVA | LAMP_CANDELABRA | reach=0
+wires      | place:BERN, place:ZAGREB, place:BRATISLAVA, place:TURIN, place:GOTHENBURG, place:GDANSK, place:MANCHESTER | tram
+wires      | place:VADUZ, place:BORDEAUX | none
+tree       | place:BERN, place:GDANSK | none
+tree       | place:ZAGREB, place:BRATISLAVA, place:GOTHENBURG, place:VADUZ | LINDEN
+tree       | place:TURIN, place:BORDEAUX, place:BIRMINGHAM, place:MANCHESTER | PLANE
