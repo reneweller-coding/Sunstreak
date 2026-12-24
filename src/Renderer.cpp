@@ -67,6 +67,27 @@ RenderTexture2D loadTarget( int w, int h, bool hdr, bool depth )
     return t;
 }
 
+/** @brief The places of the uniforms asked for so far, by shader and name: the driver is asked once for each. */
+std::unordered_map<uint64_t, int> g_uniforms;
+
+/**
+ * @brief A uniform's place. Asking the driver by name at every call cost the processor time in every frame.
+ * @param[in] s     the shader
+ * @param[in] name  the uniform, a string literal (its address is the key)
+ * @return the place (-1 if unused)
+ */
+int uniformAt( const Shader &s, const char *name )
+{
+    // An address fits in 48 bits, a shader's number above it.
+    const uint64_t key = static_cast<uint64_t>( reinterpret_cast<uintptr_t>( name ) ) ^
+                         ( static_cast<uint64_t>( s.id ) << 48 );
+    const auto found = g_uniforms.find( key );
+    if ( found != g_uniforms.end() ) return found->second;
+    const int place = GetShaderLocation( s, name );
+    g_uniforms.emplace( key, place );
+    return place;
+}
+
 /**
  * @brief Sets a float uniform.
  * @param[in] s     the shader
@@ -75,7 +96,7 @@ RenderTexture2D loadTarget( int w, int h, bool hdr, bool depth )
  */
 void setF( const Shader &s, const char *name, float v )
 {
-    SetShaderValue( s, GetShaderLocation( s, name ), &v, SHADER_UNIFORM_FLOAT );
+    SetShaderValue( s, uniformAt( s, name ), &v, SHADER_UNIFORM_FLOAT );
 }
 
 /**
@@ -88,7 +109,7 @@ void setF( const Shader &s, const char *name, float v )
 void setV2( const Shader &s, const char *name, float x, float y )
 {
     const float v[2] = { x, y };
-    SetShaderValue( s, GetShaderLocation( s, name ), v, SHADER_UNIFORM_VEC2 );
+    SetShaderValue( s, uniformAt( s, name ), v, SHADER_UNIFORM_VEC2 );
 }
 
 /**
@@ -99,7 +120,7 @@ void setV2( const Shader &s, const char *name, float x, float y )
  */
 void setV3( const Shader &s, const char *name, Vector3 v )
 {
-    SetShaderValue( s, GetShaderLocation( s, name ), &v, SHADER_UNIFORM_VEC3 );
+    SetShaderValue( s, uniformAt( s, name ), &v, SHADER_UNIFORM_VEC3 );
 }
 
 /**
@@ -227,6 +248,7 @@ void Renderer::drawMany( const Mesh &mesh, const std::vector<Matrix> &transforms
 void Renderer::init()
 {
     m_gpu.init();
+    g_uniforms.clear();   // the numbers of unloaded shaders are used again
     m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, shaders::WorldFs );
     m_sky.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::SkyFs );
     m_particle.m_shader = LoadShaderFromMemory( shaders::ParticleVs, shaders::ParticleFs );
@@ -785,13 +807,13 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
            static_cast<float>( std::fmod( origin.m_z + static_cast<double>( in.m_time ) * 3.0, 4096.0 ) ) );
     setF( s, "shadowStrength", m_shadowStrength );
     setF( s, "shadowTexel", 1.0f / static_cast<float>( ShadowSize ) );
-    SetShaderValueMatrix( s, GetShaderLocation( s, "lightVP" ), m_lightVP );
+    SetShaderValueMatrix( s, uniformAt( s, "lightVP" ), m_lightVP );
     {
         const int slot = ShadowSlot;
         rlActiveTextureSlot( ShadowSlot );
         rlEnableTexture( m_shadowMap.depth.id );
         rlActiveTextureSlot( 0 );
-        SetShaderValue( s, GetShaderLocation( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
+        SetShaderValue( s, uniformAt( s, "shadowMap" ), &slot, SHADER_UNIFORM_INT );
     }
     setV3( s, "gridColor", Vector3{ 0.02f, 0.75f, 1.0f } );
     setV2( s, "gridOffset", static_cast<float>( std::fmod( origin.m_x, 12.0 ) ),
@@ -1658,8 +1680,8 @@ void Renderer::post( const SceneInput &in )
     const Shader &c = m_composite.m_shader;
     BeginTextureMode( m_ldr );
     BeginShaderMode( c );
-    SetShaderValueTexture( c, GetShaderLocation( c, "bloom1" ), m_bloomA.texture );
-    SetShaderValueTexture( c, GetShaderLocation( c, "bloom2" ), m_bloomC.texture );
+    SetShaderValueTexture( c, uniformAt( c, "bloom1" ), m_bloomA.texture );
+    SetShaderValueTexture( c, uniformAt( c, "bloom2" ), m_bloomC.texture );
     setF( c, "bloomStrength", e.m_bloom * 0.45f );
     setF( c, "exposure", e.m_exposure );
     setF( c, "saturation", e.m_saturation );
@@ -1676,7 +1698,7 @@ void Renderer::post( const SceneInput &in )
     if ( e.m_heat > 0.0f )
     {
         Texture2D depthTexture = m_scene.depth;   // the scene's distances, for the haze over the far land only
-        SetShaderValueTexture( c, GetShaderLocation( c, "sceneDepth" ), depthTexture );
+        SetShaderValueTexture( c, uniformAt( c, "sceneDepth" ), depthTexture );
     }
     setF( c, "speed", clampf( m_camVel.x * m_camVel.x + m_camVel.z * m_camVel.z, 0.0f, 6400.0f ) / 6400.0f );
     setF( c, "time", std::fmod( in.m_time, 100.0f ) );
