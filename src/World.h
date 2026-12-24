@@ -169,6 +169,14 @@ inline bool upClose( const Chunk &c, double s )
  */
 long landmarkSpot( uint64_t seed, size_t rule, int k, long stage, long segments, bool &right );
 
+/**
+ * @brief Whether a segment lies in a village: one stretch of 250 to 550 m in roughly every other 800 m of the country.
+ * @param[in] seed  the track's seed
+ * @param[in] j     the segment
+ * @return true in a village
+ */
+bool inVillage( uint64_t seed, long j );
+
 /** @brief The chunks around the car. */
 class World
 {

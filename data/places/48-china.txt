@@ -45,7 +45,7 @@ place HAINAN | SANYA | CHINA | TROPICAL | HAINAN
     drive 3 0.8 0.98 9
     bends 0.3 0.3 0.15
     p PALM 0.3 2 40
-    p GLASS_TOWER 0.02 40 200
+    p GLASS_TOWER 0.07 12 200
     c F2F0EA
     p PARASOL 0.03 3 20
     pastel
@@ -239,7 +239,7 @@ place SHAANXI | XIAN | CHINA | HAZE | SHAANXI
     bends 0.25 0.25 0.1
     lamps 35
     p PAGODA 0.004 60 200
-    p FLAT_HOUSE 0.03 8 60
+    p FLAT_HOUSE 0.1 5 60
     c B8A890 4A4A50
     p FORT 0.002 40 100
     landmark TERRACOTTA_ARMY 60 100

@@ -53,6 +53,12 @@ didgeridoo     | country:AUSTRALIA, -place:SYDNEY, -place:CANBERRA | village,fie
 tuktuks        | country:THAILAND, country:CAMBODIA, country:LAOS, country:SRI LANKA, country:INDIA, country:BANGLADESH, country:PAKISTAN | town,village | dawn,day,dusk | 0.35 | 0.45 | 180
 scooters       | country:VIETNAM, country:TAIWAN, country:INDONESIA, country:THAILAND, country:ITALY | town | dawn,day,dusk,night | 0.45 | 0.45 | 180
 tram_bell      | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:SAN FRANCISCO, place:HONG KONG, place:ISTANBUL, place:SAINT PETERSBURG, place:MOSCOW, place:BREMEN, place:COLOGNE, place:TORONTO, place:NOVOSIBIRSK, place:VALENCIA | any | dawn,day,dusk,night | 0.50 | 0.55 | 250
+# More towns of the west (package C1)
+tram_bell      | place:HELSINKI, place:KYIV, place:VOLGOGRAD, place:LUXEMBOURG | town | dawn,day,dusk,night | 0.45 | 0.55 | 250
+church_bells   | place:VATICAN CITY, place:VALLETTA | town | dawn,day,dusk | 0.35 | 0.75 | 600
+ship_horn      | place:SEATTLE, place:VLADIVOSTOK, place:STOCKHOLM, place:SOCHI | town | any | 0.10 | 0.45 | 900
+seagulls       | place:VLADIVOSTOK, place:JERSEY SHORE, place:STOCKHOLM, place:HELSINKI | town | dawn,day,dusk | 0.30 | 0.50 | 350
+mariachi       | place:GUANAJUATO | town | day,dusk,night | 0.30 | 0.60 | 300
 train_horn     | fleet:NORTH_AMERICA, -country:HAWAII | field,village | any | 0.10 | 0.55 | 900
 train_whistle  | country:INDIA, country:CHINA, country:RUSSIA, country:KAZAKHSTAN, country:AUSTRALIA, country:SOUTH AFRICA, country:ARGENTINA, country:POLAND, country:GERMANY, country:FRANCE, country:CZECHIA, country:HUNGARY, country:MONGOLIA | field,village | any | 0.07 | 0.45 | 900
 ship_horn      | all | coast | any | 0.08 | 0.50 | 900
@@ -76,3 +82,9 @@ dogs           | all | village | dawn,day,dusk,night | 0.15 | 0.45 | 220
 wind_chimes    | country:JAPAN, country:CHINA, country:VIETNAM, country:NEPAL, country:USA, country:NEW ZEALAND | village | day,dusk,night | 0.20 | 0.45 | 130
 woodpecker     | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:BRITISH | field | dawn,day | 0.18 | 0.45 | 160
 desert_wind    | place:SAHARA DUNES, place:EMPTY QUARTER, place:WADI RUM, place:WHITE DESERT, place:NAMIB DESERT, place:ADRAR, place:TASSILI N AJJER, place:ATACAMA, place:DEATH VALLEY, place:GOBI DESERT, place:DANAKIL DESERT, place:PERSIAN DESERT, place:DARVAZA, place:NINGXIA DESERT, place:RED CENTRE, place:NULLARBOR PLAIN, place:WHITE SANDS, place:MEROE, place:GHADAMES | any | any | 0.50 | 0.40 | 400
+
+# Further towns of Africa, Arabia and Asia.
+ship_horn      | place:SHANGHAI, place:WUHAN | town | any | 0.10 | 0.45 | 900
+temple_bell    | place:XIAN | town,village | dawn,day,dusk | 0.20 | 0.65 | 500
+church_bells   | place:YAMOUSSOUKRO, place:TIANJIN | town | day,dusk | 0.18 | 0.65 | 600
+market         | place:GIZA PLATEAU | town,village,field | day,dusk | 0.40 | 0.55 | 250

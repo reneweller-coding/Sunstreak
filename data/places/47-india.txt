@@ -16,7 +16,6 @@ place KASHMIR | DAL LAKE | INDIA | MORNING | JAMMU AND KASHMIR
     p HOUSEBOAT 0.02 20 120
     floating
     p MOSQUE 0.002 60 200
-    v 0
 
 place HARYANA | KURUKSHETRA | INDIA | HAZE | HARYANA
     local कुरुक्षेत्र
@@ -46,7 +45,6 @@ place DELHI | DELHI | INDIA | HAZE | DELHI
     p BROADLEAF 0.1 2 20
     c 4E8A3E
     p MOSQUE 0.002 100 300
-    v 1
     landmark INDIA_GATE 50 90
     landmark LOTUS_TEMPLE 120 200
 
@@ -276,7 +274,6 @@ place TRIPURA | AGARTALA | INDIA | HAZE | TRIPURA
     p FLAT_HOUSE 0.03 6 50
     pastel
     p MOSQUE 0.003 60 200
-    v 0
 
 place ANDAMAN | ANDAMAN ISLANDS | INDIA | TROPICAL | ANDAMAN AND NICOBAR
     local अंडमान

@@ -79,7 +79,7 @@ place AGRA | AGRA | INDIA | HAZE | UTTAR PRADESH
     c 5E9440
     p COW 0.03 4 40
     v 0
-    p FLAT_HOUSE 0.03 8 60
+    p FLAT_HOUSE 0.08 5 60
     c E8C890 A8603A
     pastel
     landmark TAJ_MAHAL 160 240 0.9

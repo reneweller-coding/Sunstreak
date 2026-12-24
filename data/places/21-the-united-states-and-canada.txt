@@ -740,7 +740,7 @@ place NIAGARA | NIAGARA FALLS | CANADA | MORNING | ONTARIO
     once 2
     floating
     p CASINO 0.01 20 120
-    p GLASS_TOWER 0.04 20 150
+    p GLASS_TOWER 0.09 6 150
     c 7A9AB0
     p TV_TOWER 0.002 60 200 0.6 0.7
     v 0

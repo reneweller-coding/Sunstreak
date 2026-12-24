@@ -102,9 +102,8 @@ place ISFAHAN | ISFAHAN | IRAN | GOLDEN | ISFAHAN
     lamps 40
     bridges 0.4 ARCH C8A878
     p MOSQUE 0.01 40 200
-    v 0
     p POPLAR 0.08 4 60
-    p FLAT_HOUSE 0.04 6 40
+    p FLAT_HOUSE 0.1 5 40
     c D8C098 B08A60
 
 place GILAN | MASULEH | IRAN | MIST | GILAN
@@ -219,7 +218,6 @@ place MZAB | MZAB VALLEY | ALGERIA | DESERT | GHARDAIA
     c E8C8A0 B8A080
     pastel
     p MOSQUE 0.004 40 150
-    v 1
     p DATE_PALM 0.08 4 80
 
 place LEPTIS_MAGNA | LEPTIS MAGNA | LIBYA | NOON | MURQUB
@@ -236,14 +234,15 @@ place LEPTIS_MAGNA | LEPTIS MAGNA | LIBYA | NOON | MURQUB
 
 place KHARTOUM | KHARTOUM | SUDAN | DESERT | KHARTOUM
     local الخرطوم
-    sea 1 1 -4
+    sea 1 0 -4
     fresh
     water 6A7A6A
     land D8C08A CCB482 C8B088
     drive 3 0.9 0.98 11
+    lamps 40
     bends 0.25 0.25 0.05
     bridges 0.3 TRUSS 5A6A7A
-    p FLAT_HOUSE 0.05 6 50
+    p FLAT_HOUSE 0.09 5 50
     c E8D8B8 8A7A60
     p DATE_PALM 0.06 3 40
     p ACACIA 0.03 6 100

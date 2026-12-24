@@ -1458,12 +1458,15 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             probe.generateTo( s + 1000.0 );
             for ( long i = static_cast<long>( s / SegmentLength );
                   i < static_cast<long>( ( s + 1000.0 ) / SegmentLength ); ++i )
-                if ( m_options.m_find == 17
+                if ( m_options.m_find == 19
+                         ? inVillage( probe.seed(), i ) && inVillage( probe.seed(), i - 12 ) && inVillage( probe.seed(), i + 25 ) &&
+                               !( probe.segment( i ).m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) )
+                     : m_options.m_find == 17
                          ? probe.segment( i ).m_gallery != 0
                          : ( probe.segment( i ).m_flags & want ) && probe.segment( i ).m_grade > steep )
                 {
                     startS = std::max( params.m_startLine - 9.0,
-                                       static_cast<double>( i ) * SegmentLength - ( want == SEG_JUMP ? 30.0 : 160.0 ) );
+                                       static_cast<double>( i ) * SegmentLength - ( m_options.m_find == 19 ? 0.0 : want == SEG_JUMP ? 30.0 : 160.0 ) );
                     foundSpot = true;
                     s = 1e9;
                     break;

@@ -6,6 +6,7 @@
 #include "Renderer.h"
 
 #include "Air.h"
+#include "Pavement.h"
 #include "Animals.h"
 #include "Festival.h"
 #include "Life.h"
@@ -228,7 +229,7 @@ void Renderer::drawMany( const Mesh &mesh, const std::vector<Matrix> &transforms
 void Renderer::init()
 {
     m_gpu.init();
-    m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, shaders::WorldFs );
+    m_world.m_shader = LoadShaderFromMemory( shaders::WorldVs, ( std::string( shaders::WorldFs ) + PavingGlsl ).c_str() );
     m_sky.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::SkyFs );
     m_particle.m_shader = LoadShaderFromMemory( shaders::ParticleVs, shaders::ParticleFs );
     m_bright.m_shader = LoadShaderFromMemory( shaders::ScreenVs, shaders::BrightFs );

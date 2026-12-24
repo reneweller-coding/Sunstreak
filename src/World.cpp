@@ -7,9 +7,13 @@
 
 #include "Architecture.h"
 #include "ScriptNames.h"
+#include "Homes.h"
 #include "Shops.h"
 #include "Spectacle.h"
+#include "Pavement.h"
+#include "SideStreet.h"
 #include "StreetBake.h"
+#include "Trees.h"
 #include "Streetscape.h"
 
 #include "Festival.h"
@@ -374,23 +378,6 @@ Plots plotsOf( const BiomeDef &rule, const Models &models )
 }
 
 /**
- * @brief Whether a segment lies in a village: one stretch of 250 to 550 m in roughly every other 800 m of the country.
- * @param[in] seed  the track's seed
- * @param[in] j     the segment
- * @return true in a village
- */
-bool inVillage( uint64_t seed, long j )
-{
-    const long     block = 160, b = j / block, at = j % block;
-    const uint64_t key = seed ^ 0x5157A6Eull;
-    if ( hashFloat( key, static_cast<uint64_t>( b ) ) >= 0.45f ) return false;
-    const long len = 50 + static_cast<long>( 60.0f * hashFloat( key + 1, static_cast<uint64_t>( b ) ) );
-    const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
-                                              hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
-    return at >= first && at < first + len;
-}
-
-/**
  * @brief The biome definition that rules a segment's discrete choices (rails, lamps, props).
  * @param[in] seg  the segment
  * @param[in] h    a random number 0..1 (props pick either side of a crossfade)
@@ -597,6 +584,17 @@ SellerSpot sellerSpotOf( const std::string &name, const MeshBuilder &shape )
 }
 
 }   // namespace
+
+bool inVillage( uint64_t seed, long j )
+{
+    const long     block = 160, b = j / block, at = j % block;
+    const uint64_t key = seed ^ 0x5157A6Eull;
+    if ( hashFloat( key, static_cast<uint64_t>( b ) ) >= 0.45f ) return false;
+    const long len = 50 + static_cast<long>( 60.0f * hashFloat( key + 1, static_cast<uint64_t>( b ) ) );
+    const long first = 5 + static_cast<long>( static_cast<float>( block - 10 - len ) *
+                                              hashFloat( key + 2, static_cast<uint64_t>( b ) ) );
+    return at >= first && at < first + len;
+}
 
 float World::terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge )
 {
@@ -1445,6 +1443,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     std::vector<ShopSpan> shopFronts;
     // The single shops of those fronts, for their goods (which wait until the life scenes are placed).
     std::vector<std::pair<ShopSpan, ShopFront>> shopBays;
+    std::vector<std::pair<ShopSpan, HomeFront>> homeBays;   // and the dwellings' bays, for what stands before them
 
     // Street and village life (Life.h): the scenes of this chunk and of its neighbours that reach into it. A cell of the
     // road on one side holds at most one, picked by the place, the country and the season; what a village's or a field's
@@ -1908,6 +1907,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 };
                 // The kerb in the country's paint: black and yellow in South Asia and Arabia, black and white in
                 // Southeast Asia and Africa, yellow in Latin America, bare stone elsewhere.
+                const PavementLook &look = pavementLook( ruling( seg, hashFloat( seed ^ ( side < 0.0f ? 0x1111ull : 0x2222ull ),
+                                                                                  static_cast<uint64_t>( j ) ) ) );
                 const FleetE kerbRegion = countryInfo( ruling( seg, 0.5f ).m_country ).m_fleet;
                 const bool   kerbCountry = ruling( seg, 0.5f ).m_country != nullptr;
                 Color        kerbStone = { 168, 166, 160, 255 };
@@ -1917,17 +1918,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     kerbStone = j % 2 ? Color{ 236, 236, 230, 255 } : Color{ 30, 30, 32, 255 };
                 else if ( kerbCountry && kerbRegion == FleetE::LATIN )
                     kerbStone = Color{ 232, 196, 60, 255 };
-                const Color paving = scaleColor( Color{ 184, 180, 172, 255 }, band ? 1.0f : 0.95f );
+                else if ( look.m_kerb[0].a )
+                    kerbStone = look.m_kerb[j % 2 != 0];
                 ground.quad( foot( A, j, l2a ), foot( B, j + 1, l2b ), top( B, j + 1, l2b ), top( A, j, l2a ), kerbStone );
                 const Vector3 slab[4] = { top( A, j, l2a ), top( A, j, l3a ), top( B, j + 1, l3b ), top( B, j + 1, l2b ) };
                 const float   lp[4] = { lampLight( j, l2a, 0 ), lampLight( j, l3a, 0 ), lampLight( j, l3b, 1 ),
                                         lampLight( j, l2b, 1 ) };
-                for ( int v = 0; v < 4; ++v )
-                {
-                    col[v] = lerpColor( paving, WarmLight, lp[v] * 0.4f );
-                    mat[v] = Mat{ lp[v] * 0.15f, 0.05f };
-                }
-                ground.quadV( slab, col, mat );
+                // Where its corners lie along the street and from the kerb: the shader draws the pattern there.
+                const float   paveU = std::fmod( static_cast<float>( j % 48 ) * SegmentLength, PaveWrap );
+                const Vector2 st[4] = { { paveU, 0.0f }, { paveU, paveWidth }, { paveU + SegmentLength, paveWidth },
+                                        { paveU + SegmentLength, 0.0f } };
+                paveQuad( ground, slab, st, lp, look );
                 ground.quad( top( A, j, l3a ), top( B, j + 1, l3b ), foot( B, j + 1, l3b ), foot( A, j, l3a ),
                              scaleColor( kerbStone, 0.85f ) );
                 continue;
@@ -3076,8 +3077,34 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
             if ( street && pave.m_crossing )
             {
-                const float l0 = side * A.m_edge, l1 = side * ( A.m_edge + pave.m_width + 60.0f );
-                groundStrip( props, j, 0.0f, 2.5f, l0, l1, 6.0f, scaleColor( sf.m_road, 1.02f ), Mat{ 0.0f, 0.16f } );
+                {
+                    // The side street itself, with its houses and its life (SideStreet.h).
+                    SideSite street2;
+                    street2.m_seed = hash64( seed + sideKey * 131 + static_cast<uint64_t>( j ) );
+                    street2.m_s = sj + 2.5;
+                    street2.m_side = side;
+                    street2.m_edge = A.m_edge;
+                    street2.m_pave = pave.m_width;
+                    street2.m_rule = &rule;
+                    street2.m_styles = plots.m_styles;
+                    street2.m_season = A.m_season;
+                    street2.m_roadColour = scaleColor( sf.m_road, 1.02f );
+                    street2.m_out = Vector3Scale( A.m_right, side );
+                    street2.m_along = A.m_forward;
+                    for ( int i = 0; i < plots.m_count; ++i )
+                    {
+                        const size_t r = plots.m_rule[static_cast<size_t>( i )];
+                        bool         towers = false;
+                        // (A rule with a style of its own is a house of the place whatever the general kind it replaces.)
+                        const bool styled = plots.m_styles->m_any && plots.m_styles->m_ofRule[r];
+                        if ( !plotted( rule.m_props[r].m_kind, towers ) || ( towers && !styled ) ) continue;
+                        const float before = street2.m_houses.empty() ? 0.0f : street2.m_houses.back().second;
+                        street2.m_houses.emplace_back( r, before + std::max( 0.001f, rule.m_props[r].m_chance ) );
+                    }
+                    street2.m_ground = [&, j, side]( float d, float w, float lift )
+                    { return onGround( j, 0.0f, side * ( A.m_edge + d ), 2.5f + w, lift ); };
+                    buildSideStreet( street2, models, SideMeshes{ ground, scenery, sceneryFar, c.m_colliders } );
+                }
                 const bool driver = ( side > 0.0f ) != signs.m_left;
                 {
                     // The way on across the cross street, and where people cross the road.
@@ -3247,6 +3274,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const bool  conifer = hashFloat( seed + 85 + sideKey, g ) < coniferShare;
                     const float tall = ( conifer ? 14.0f : 10.5f ) * ( 0.75f + 0.5f * h3 ) * ( 0.75f + 0.25f * forest );
                     const float shade = 0.84f + 0.3f * h4;
+                    const size_t crownFirst = props.vertexCount();
                     if ( conifer )
                     {
                         const Color fir = scaleColor( Color{ 30, 84, 46, 255 }, shade );
@@ -3268,6 +3296,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         crown( Vector3{ foot.x, foot.y + tall * 0.5f, foot.z }, tall * 0.34f, tall * 0.5f, tall * 0.24f, top,
                                scaleColor( leaf, 0.72f ), h2 * Tau );
                     }
+                    // The light runs round the crowns, for no triangle more.
+                    props.smoothNormals( crownFirst, conifer ? 75.0f : 180.0f );
                     if ( row < 2 )
                         props.tube( foot, Vector3{ foot.x, foot.y + tall * ( conifer ? 0.2f : 0.34f ), foot.z }, 0.26f, 3,
                                     bark );
@@ -3303,6 +3333,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 if ( pr.m_perStage == 0 && !lifePlans.empty() &&
                      lifeReserved( side < 0.0f ? -1 : 1, sj + static_cast<double>( h2 * SegmentLength ), dist ) )
                     return;   // a scene of village or field life has the spot
+                // Nothing scattered stands in the way of a side street (SideStreet.h).
+                if ( plots.m_city && !onPlot && pr.m_perStage == 0 && dist < SideDepth )
+                {
+                    const long   first = plot - ( plot % 4 );
+                    const double here2 = sj + static_cast<double>( h2 * SegmentLength );
+                    for ( long p : { first, first + 4 } )
+                        if ( std::abs( here2 - ( static_cast<double>( p * plotSegs + plotSegs / 2 ) * SegmentLength + 2.5 ) ) <
+                             SideHalfTaken )
+                            return;
+                }
                 const float h3 = hashFloat( key + 3, static_cast<uint64_t>( j ) );
                 const float h4 = hashFloat( key + 4, static_cast<uint64_t>( j ) );
                 const float waterSide = side < 0 ? A.m_terrain.m_waterLeft : A.m_terrain.m_waterRight;
@@ -3637,7 +3677,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
 
                 // Up close in full; from afar (and deep beside the road) lighter; landmarks always in full.
                 const MeshBuilder &far = pr.m_perStage > 0 ? full : models.propFar( model, variant );
-                const MeshBuilder &near = d > LodLateral ? far : full;
+                // Trees and bushes close by are round; further out the lighter forms do, so that a forest stays cheap.
+                const MeshBuilder &near = d > LodLateral ? far : d <= RoundReach ? models.propRound( model, variant ) : full;
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
                 if ( near.triangleCount() )
                     scenery.append( near, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
@@ -3836,9 +3877,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
 
                 // A town's first row: a shop on the ground floor of the front to the street, its window lit, its sign
-                // above.
-                if ( onPlot && plots.m_city && plotRow == 0 && building && d < LodLateral &&
-                     hashFloat( key + 23, static_cast<uint64_t>( inRow ? j : plot ) ) < 0.75f )
+                // above; a bay without one has the door and the windows of a dwelling (Homes.h).
+                if ( onPlot && plots.m_city && plotRow == 0 && building && d < LodLateral )
                 {
                     const Vector3 toRoad = Vector3Scale( A.m_right, -side );
                     const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
@@ -3851,20 +3891,34 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const Vector3 wall = Vector3Add( Vector3Add( pos, Vector3Scale( L, mid.x ) ), Vector3Scale( F, mid.z ) );
                     if ( width > 2.0f )
                     {
-                        shopFronts.push_back( { ps, side < 0.0f ? -1 : 1, width } );
-                        // Shops side by side, each some six metres wide, now and then a plain front between them (Shops.h).
+                        const auto lot = static_cast<uint64_t>( inRow ? j : plot );
+                        const bool shops = hashFloat( key + 23, lot ) < 0.75f;
+                        if ( shops ) shopFronts.push_back( { ps, side < 0.0f ? -1 : 1, width } );
+                        // Shops side by side, each some six metres wide, now and then a dwelling between them (Shops.h).
                         const int   bays = std::max( 1, static_cast<int>( 2.0f * width / 6.5f ) );
                         const float bay = 2.0f * width / static_cast<float>( bays );
+                        const auto  trades = [&]( int b ) { return shops && hash64( key + 25 + lot * 16 + static_cast<uint64_t>( b ) ) % 5 != 0; };
+                        bool        traded = false;
+                        for ( int b = 0; b < bays; ++b ) traded = traded || trades( b );
                         for ( int b = 0; b < bays; ++b )
                         {
-                            const uint64_t shop = hash64( key + 25 + static_cast<uint64_t>( inRow ? j : plot ) * 16 + static_cast<uint64_t>( b ) );
-                            if ( shop % 5 == 0 ) continue;
-                            const float   along = -width + bay * ( static_cast<float>( b ) + 0.5f );
-                            const Vector3 face = Vector3Add( Vector3Add( wall, Vector3Scale( n, depth ) ), Vector3Scale( t, along ) );
+                            const uint64_t shop = hash64( key + 25 + lot * 16 + static_cast<uint64_t>( b ) );
+                            const float    along = -width + bay * ( static_cast<float>( b ) + 0.5f );
+                            const Vector3  face = Vector3Add( Vector3Add( wall, Vector3Scale( n, depth ) ), Vector3Scale( t, along ) );
                             const ShopFront front{ Vector3{ face.x, pos.y, face.z }, n, bay, 3.05f, shop, &rule };
-                            buildShop( front, scenery, sceneryFar );
-                            const float ahead = Vector3DotProduct( Vector3Scale( t, along ), A.m_forward );
-                            shopBays.push_back( { ShopSpan{ ps + ahead, side < 0.0f ? -1 : 1, bay * 0.5f }, front } );
+                            const float     ahead = Vector3DotProduct( Vector3Scale( t, along ), A.m_forward );
+                            const ShopSpan  span{ ps + ahead, side < 0.0f ? -1 : 1, bay * 0.5f };
+                            if ( trades( b ) )
+                            {
+                                buildShop( front, scenery, sceneryFar );
+                                shopBays.push_back( { span, front } );
+                                continue;
+                            }
+                            // A house without any shop has its one door in the middle.
+                            const HomeBayE role = traded ? HomeBayE::BESIDE : b == bays / 2 ? HomeBayE::MAIN : HomeBayE::SIDE;
+                            const HomeFront home{ front, hash64( key + 24 + lot * 16 ), role };
+                            buildHome( home, scenery, sceneryFar );
+                            homeBays.push_back( { span, home } );
                         }
                     }
                 }
@@ -4051,6 +4105,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
                     const float dist = plots.m_nearest + plots.m_half + plots.m_across * static_cast<float>( row ) +
                                        ( hashFloat( key + 15, static_cast<uint64_t>( plot ) ) - 0.5f ) * 3.0f;
+                    // Behind the first row, the plots beside a cross street give way to the houses along it.
+                    if ( plots.m_city && row >= 1 && dist < SideDepth + 15.0f && ( plot % 4 == 1 || plot % 4 == 3 ) )
+                        continue;
                     place( rule.m_props[r], key, dist, row, -1.0f, style );
                 }
 
@@ -4670,13 +4727,14 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 // The people who walk there keep to the pavement's inner part.
                 const double mid = static_cast<double>( ja ) * SegmentLength + static_cast<double>( ua );
-                // Where the scene stands, the shops put nothing out.
-                std::erase_if( shopBays,
-                               [&]( const std::pair<ShopSpan, ShopFront> &b )
-                               {
-                                   return b.first.m_side == p.m_side &&
-                                          std::abs( b.first.m_s - mid ) < static_cast<double>( rc.m_along * 0.5f + b.first.m_half );
-                               } );
+                // Where the scene stands, the shops and the dwellings put nothing out.
+                const auto taken = [&]( const auto &b )
+                {
+                    return b.first.m_side == p.m_side &&
+                           std::abs( b.first.m_s - mid ) < static_cast<double>( rc.m_along * 0.5f + b.first.m_half );
+                };
+                std::erase_if( shopBays, taken );
+                std::erase_if( homeBays, taken );
                 for ( Walkway &w : c.m_walkways )
                     if ( w.m_kind == WalkwayE::PAVEMENT && w.m_side == p.m_side &&
                          std::abs( ( static_cast<double>( w.m_seg ) + 0.5 ) * SegmentLength - mid ) < static_cast<double>( rc.m_along * 0.5f ) )
@@ -4687,6 +4745,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
 
     // The goods in front of the shops' windows, where no scene of street life took the pavement.
     for ( const auto &[span, front] : shopBays ) buildShopGoods( front, scenery );
+    for ( const auto &[span, home] : homeBays ) buildHomeThings( home, scenery );
 
     // People stand at the shops: the pavements in front of one.
     for ( Walkway &w : c.m_walkways )
