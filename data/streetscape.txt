@@ -411,3 +411,10 @@ tree | place:AGADEZ, place:DJENNE | NEEM
 tree | place:LALIBELA | none
 tree | place:MARDIN | CYPRESS
 furniture | place:CHEFCHAOUEN, place:GHADAMES, place:DJENNE, place:LAMU, place:AGADEZ, place:GANVIE | CLAY_POT_STACK WATER_JARS BENCH_WOOD
+
+# World cities A
+lamp       | place:MILAN, place:ZURICH | HUNG
+lamp       | place:DRESDEN, place:FRANKFURT | LAMP_CANDELABRA | reach=0
+wires      | place:MILAN, place:ZURICH, place:BRUSSELS | tram
+tree       | place:LYON, place:MARSEILLE, place:MILAN, place:GLASGOW | PLANE
+tree       | place:ROTTERDAM, place:ZURICH, place:DRESDEN, place:FRANKFURT | LINDEN

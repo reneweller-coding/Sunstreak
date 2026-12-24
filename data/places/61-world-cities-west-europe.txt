@@ -1,131 +1,264 @@
-# World cities of the tour, each with houses and a building of its own (landmarks/99w1-world-cities-west-europe.txt).
+# World cities of the tour, each with houses and a building of its own (landmarks/99w-world-a.txt).
 
 place BRUSSELS | BRUSSELS | BELGIUM | OVERCAST
     town
-    land 7E9258 748850 88946A
+    rain 0.1
+    land 7A8A5E 708058 8A8880
+    cobbles
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.19 4 30
+    c E0CCA0 5A5E66
+    p CHURCH 0.004 30 150
+    c C8BCA4 4A5058
     p BROADLEAF 0.05 3 40
     c 5E9440
+    scatter CAFE_TERRACE 0.014 3 4
+    scatter CITY_KIOSK 0.005 3 4
+    scatter TULIP_STALL 0.008 3 5
+    landmark BRU_TOWN_HALL 24 46
+    landmark BRU_ATOM_MODEL 80 120
 
 place ROTTERDAM | ROTTERDAM | NETHERLANDS | MORNING
     town
-    land 7E9258 748850 88946A
+    land 72905A 6A8652 7E8880
+    sea 0 1 -3
+    fresh
+    water 4A6670
+    bridges 0.3 CAUSEWAY B8BCC0
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.3 0.05
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.13 5 30
+    c B06A50 4A4A52
+    p GLASS_TOWER 0.05 45 190
+    c 8AB0C8
+    p GLASS_TOWER 0.012 40 160
+    c E8ECF0
+    p CRANE 0.004 80 260
     p BROADLEAF 0.05 3 40
     c 5E9440
+    scatter BIKE_RACK_ROW 0.02 3 4
+    scatter TULIP_STALL 0.008 3 6
+    scatter CAFE_TERRACE 0.008 3 4
+    p BOAT 0.012 30 150
+    c E8E4DC 2A4A6A
+    floating
+    landmark ROT_CUBE_HOUSES 16 28
+    landmark ROT_SWAN_BRIDGE 45 70
 
 place LYON | LYON | FRANCE | GOLDEN | AUVERGNE-RHONE-ALPES
     town
-    land 7E9258 748850 88946A
+    land 7A8E54 728650 948A70
+    hills 26 12 -5
+    sea 1 0 -3
+    fresh
+    water 4E6E5A
+    bridges 0.4 ARCH C8BCA0
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c E0A458 A8583A
+    p CHURCH 0.004 30 140
+    c E4D8C0 8A5040
+    p BROADLEAF 0.07 3 40
+    c 62903E
+    scatter CAFE_TERRACE 0.012 3 4
+    scatter MARKET_STALL 0.012 3 5
+    scatter CITY_KIOSK 0.004 3 4
+    landmark LYON_FOURVIERE 75 140
+    landmark LYON_SAINT_JEAN 30 55
 
 place MARSEILLE | MARSEILLE | FRANCE | NOON | PROVENCE
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land B0A888 A49C7C BEB49C
+    hills 34 10 -3
+    ranges B8B0A0 D0CABC 10
+    sea 0 1 -2
+    water 1E6A96
+    drive 3 1.1 0.98 2
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c F0E4CC B8603C
+    p UMBRELLA_PINE 0.03 12 60
+    c 4E6E3A
+    p BROADLEAF 0.03 3 40
+    c 6A8A44
+    scatter FISH_MARKET_TABLES 0.008 3 6
+    scatter CAFE_TERRACE 0.01 3 4
+    p BOAT 0.09 14 60 0.7 1.0
+    c F4F4F0 2A6AA8
+    floating
+    p BOAT 0.04 20 80 0.7 1.0
+    c 2A78B8 E8E4D8
+    floating
+    p SAILBOAT 0.04 25 120
+    floating
+    scatter FISHING_GOZZO 0.006 6 16
+    landmark MARS_BASILICA 60 100
+    landmark MARS_HARBOUR_FORT 34 60
 
 place MILAN | MILAN | ITALY | HAZE | LOMBARDY
     town
-    land 7E9258 748850 88946A
+    land 8A9060 808858 948C7C
+    pollution 62
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.25 0.25 0.05
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.2 4 30
+    c D8A048 A8583A
+    p GLASS_TOWER 0.006 120 260
+    c 90A8B8
+    p CHURCH 0.004 40 150
+    c D89878 9A5A40
     p BROADLEAF 0.05 3 40
     c 5E9440
+    scatter BUDAPEST_TRAM 0.016 3 4
+    scatter EDICOLA_KIOSK 0.006 3 4
+    scatter CAFE_TERRACE 0.012 3 4
+    landmark MIL_DUOMO 45 80
+    landmark MIL_GALLERIA 22 40
+    landmark MIL_GREEN_TOWER 70 140
 
 place ZURICH | ZURICH | SWITZERLAND | MORNING
     town
-    land 7E9258 748850 88946A
+    land 6E9248 668A44 8A9078
+    hills 30 14 4
+    ranges 6A7A94 C8D4E4 11
+    sea 1 0 -3
+    fresh
+    water 3A7A78
+    bridges 0.4 ARCH C0B8A8
+    cobbles
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c E8E0D0 9A4A34
+    p BROADLEAF 0.07 3 40
+    c 4E8E3C
+    scatter TROUGH_FOUNTAIN 0.006 3 5
+    scatter CAFE_TERRACE 0.01 3 4
+    scatter SWISS_FLAG_POLE 0.008 3 8
+    p BOAT 0.01 20 90 0.8 1.0
+    c F4F4F0 2A4A8A
+    floating
+    landmark ZUR_GROSSMUNSTER 20 32
+    landmark ZUR_GREEN_SPIRE 20 34
 
 place FRANKFURT | FRANKFURT | GERMANY | DUSK | HESSE
     town
-    land 7E9258 748850 88946A
+    land 748A52 6C824C 8C8878
+    sea 1 0 -4
+    fresh
+    water 4A6458
+    bridges 0.3 ARCH B06A50
+    cobbles
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.17 4 26
+    c F0E8D8 4A4E58
+    p GLASS_TOWER 0.075 60 230
+    c 6A90B0
+    p GLASS_TOWER 0.02 90 260
+    c A8B8C4
     p BROADLEAF 0.05 3 40
     c 5E9440
+    scatter CAFE_TERRACE 0.012 3 4
+    scatter CITY_KIOSK 0.005 3 4
+    scatter MARKET_STALL 0.008 3 5
+    landmark FFM_CATHEDRAL_TOWER 24 34
+    landmark FFM_ROUND_TOWER 75 130
 
 place DRESDEN | DRESDEN | GERMANY | GOLDEN | SAXONY
     town
-    land 7E9258 748850 88946A
+    land 788C52 70844C 90886E
+    hills 14 8 -4
+    sea 0 1 -4
+    fresh
+    water 4E6A6A
+    bridges 0.4 ARCH C0AC80
+    cobbles
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.18 4 30
+    c E8D8B0 7A4A3A
+    p BROADLEAF 0.08 3 40
+    c 5E9040
+    scatter CAFE_TERRACE 0.01 3 4
+    scatter PLAZA_FOUNTAIN 0.003 6 16
+    scatter SAXON_POST_PILLAR 0.005 3 5
+    p BOAT 0.008 20 90 0.9 1.1
+    c F4F4F0 8A2A2A
+    floating
+    landmark DRE_FRAUENKIRCHE 32 44
+    landmark DRE_CROWN_GATE 22 40
 
 place LIVERPOOL | LIVERPOOL | ENGLAND | OVERCAST | NORTH WEST
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    rain 0.12
+    land 6E8A58 668250 7A7C74
+    sea 0 1 -5
+    water 4A5A5C
+    drive 3 1.2 0.95 1
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.19 5 30
+    c 9A4434 4A4E56
+    p CRANE 0.004 90 260
+    p CHURCH 0.004 40 150
+    c B89078 4A4E56
     p BROADLEAF 0.05 3 40
     c 5E9440
+    scatter CITY_KIOSK 0.005 3 4
+    scatter CANAL_SLOOP 0.004 8 20
+    p SHIP 0.004 80 220
+    floating
+    p BOAT 0.008 30 120
+    c C8382C F0ECE0
+    floating
+    landmark LIV_WATERFRONT 26 40
+    landmark LIV_DOCK_WAREHOUSE 24 45
 
 place GLASGOW | GLASGOW | SCOTLAND | RAIN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    rain 0.25
+    land 5E8248 567A42 6E7468
+    hills 22 8 5
+    ranges 56646E 8894A0 8
+    sea 1 0 -4
+    fresh
+    water 3E4E54
+    bridges 0.35 TRUSS 4A5A5E
+    drive 3 1.2 0.95 4
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    p ROW_HOUSES 0.19 5 30
+    c A8503C 4A4E58
+    p CHURCH 0.004 40 150
+    c A86050 4A4E58
     p BROADLEAF 0.05 3 40
     c 5E9440
+    scatter CITY_KIOSK 0.005 3 4
+    scatter FISH_AND_CHIPS_SHOP 0.004 7 14
+    p CRANE 0.003 90 260
+    p BOAT 0.008 30 100
+    c 2A4A6A E0DCD0
+    floating
+    landmark GLA_UNIVERSITY 30 48
+    landmark GLA_TITAN_CRANE 45 85

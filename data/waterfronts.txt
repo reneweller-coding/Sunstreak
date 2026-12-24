@@ -142,3 +142,13 @@ place:LAMU               | harbour | wall=C8BCA0 coping=E4DAC4 boats=OF_DHOW
 place:ZANZIBAR           | harbour | wall=D0C8B4 coping=ECE6D6 boats=OF_DHOW
 place:ILHA_DE_MOCAMBIQUE | promenade
 place:GANVIE             | harbour | rail=none tree=none width=4.5 wall=6A5038 coping=8A6A48 boats=OF_GANVIE_PIROGUE,OF_GANVIE_PIROGUE
+
+# World cities A
+place:ROTTERDAM      | harbour   | rail=painted paint=E8ECF0 wall=8A8A88 boats=CANAL_BARGE,CANAL_SLOOP
+place:LYON           | riverside | rail=iron paint=2A3A30 tree=plane wall=C8B898
+place:MARSEILLE      | harbour   | wall=D8CCB0 boats=FISHING_GOZZO,CANAL_SLOOP
+place:ZURICH         | riverside | rail=iron paint=2A2E34 tree=linden wall=B0AA9C
+place:FRANKFURT      | riverside | rail=iron paint=2A2E30 tree=plane wall=A86A54 boats=CANAL_BARGE
+place:DRESDEN        | riverside | rail=balustrade tree=linden wall=C8B488 boats=CANAL_BARGE
+place:LIVERPOOL      | harbour   | wall=8A4A3A boats=CANAL_BARGE
+place:GLASGOW        | riverside | rail=iron paint=1E2A34 wall=8A6A58
