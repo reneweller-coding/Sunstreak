@@ -84,7 +84,16 @@ struct Field
     int              m_month = 0;                    ///< the month it is seen in, 0..11
     uint64_t         m_hash = 0;                     ///< a number of its own, for what varies
     const FieldRule *m_rule = nullptr;               ///< the line it comes from
+    int              m_side = 1;                     ///< -1 left of the road, 1 right
+    bool             m_wildHedge = false;            ///< its hedges grow wild and blossom (fieldWildHedges())
 };
+
+/**
+ * @brief Whether a place's hedges grow wild with blossom in them (Ireland, Brittany) instead of being clipped.
+ * @param[in] place  the place
+ * @return true if so
+ */
+bool fieldWildHedges( const PlaceIs &place );
 
 /**
  * @brief The field a spot belongs to.
