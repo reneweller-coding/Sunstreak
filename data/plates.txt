@@ -655,18 +655,20 @@ plate region:USA/WYOMING | $/\1-99999 | wide | face F2C070 fade 8FB8E8 ink 14141
 
 # Canada
 plate country:CANADA | AAAA_999 | wide | face F2F2EC ink 0A2A6C | band top F2F2EC CANADA ink C8102E; sticker corner C8302A
-plate region:CANADA/ALBERTA | $/AAA-9999 | wide | face F2F2EC ink A3151A | motif mountain C8D0E0; sticker corner C8302A
-plate region:CANADA/BRITISH COLUMBIA | $/AA999A:1 $/AA9_99A:1 | wide | face F2F2EC ink 0A2A6C | motif mountain A8C0E0; sticker corner C8302A
+plate region:CANADA/ALBERTA | $/AAA-9999 | wide | face F2F2EC ink A3151A | motif mountain C8D0E0; sticker corner C8302A; nofront | share 85
+plate region:CANADA/ALBERTA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | motif mountain 3AA0B0; sticker corner C8302A; nofront | share 15
+plate region:CANADA/BRITISH COLUMBIA | $/A99_9AA:1 $/AA9_99A:2 | wide | face F2F2EC ink 0A2A6C | motif mountain A8C0E0; sticker corner C8302A
 plate region:CANADA/MANITOBA | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif hills B0C8A0; sticker corner C8302A
-plate region:CANADA/NEW BRUNSWICK | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif wave A8C0E0; sticker corner C8302A
-plate region:CANADA/NEWFOUNDLAND AND LABRADOR | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif wave 7FA6D8; sticker corner C8302A
-plate region:CANADA/NOVA SCOTIA | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif wave 9FC8E8; sticker corner C8302A
-plate region:CANADA/NUNAVUT | $/999_999 | wide | face F2F2EC ink 0A2A6C fade 9FC8E8 | motif star F2D58A; sticker corner C8302A
-plate region:CANADA/ONTARIO | $/AAAA_999 | wide | face F2F2EC ink 0A2A6C | sticker corner C8302A
-plate region:CANADA/PRINCE EDWARD ISLAND | $/999_999:1 $/AA_999:1 | wide | face F2F2EC ink 7A1F1F | motif wave E0A890; sticker corner C8302A
-plate region:CANADA/QUEBEC | $/A99_AAA | wide | face F2F2EC ink 0A3A8C | sticker corner C8302A
-plate region:CANADA/SASKATCHEWAN | $/999_AAA | wide | face F2F2EC ink 00572E | motif hills C8D890; sticker corner C8302A
-plate region:CANADA/YUKON | $/AAA99 | wide | face F2F2EC ink 0A2A6C | motif mountain D8B048; sticker corner C8302A
+plate region:CANADA/NEW BRUNSWICK | $/AAA_999 | wide | face F2F2EC ink A3151A | line top E8B800; sticker corner C8302A; nofront
+plate region:CANADA/NEWFOUNDLAND AND LABRADOR | $/AAA_999 | wide | face F2F2EC ink 141414 | motif wave 7FA6D8; sticker corner C8302A; nofront
+plate region:CANADA/NOVA SCOTIA | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif wave 9FC8E8; sticker corner C8302A; nofront
+plate region:CANADA/NUNAVUT | $/999_999 | wide | face F2F2EC ink 0A2A6C | motif star F2D58A; line top E8B800; line bottom E8B800; sticker corner C8302A; nofront
+plate region:CANADA/ONTARIO | $/AAAA-999 | wide | face F2F2EC ink 0A2A6C | sticker corner C8302A
+plate region:CANADA/PRINCE EDWARD ISLAND | $/999*AAA | wide | face F2F2EC ink 0B5A3C | sticker corner C8302A; seal 0B5A3C B04A3A; nofront | share 80
+plate region:CANADA/PRINCE EDWARD ISLAND | $/99*9AA | wide | face F2F2EC ink 7A5A3A | sticker corner C8302A; seal 0B5A3C B04A3A; nofront | share 20
+plate region:CANADA/QUEBEC | $/AAA_99A:1 $/A99_AAA:4 | wide | face F2F2EC ink 0A3A8C | sticker corner C8302A; nofront
+plate region:CANADA/SASKATCHEWAN | $/999_AAA | wide | face F2F2EC ink 00572E | motif hills C8D890; sticker corner C8302A; nofront
+plate region:CANADA/YUKON | $/AAA99 | wide | face F2F2EC ink 141414 | band bottom 8FC8E8 YUKON ink C8102E; sticker corner C8302A; nofront
 
 # ---------------------------------------------------------------------------------------------- Australia and New Zealand
 plate country:AUSTRALIA | AAA-999 | long | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
