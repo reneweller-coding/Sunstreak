@@ -1809,7 +1809,7 @@ void Game::drawRecords()
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = unit();
     DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 150 } );
-    const float w = 760.0f * u, h = 600.0f * u;
+    const float w = 760.0f * u, h = 630.0f * u;
     const float x = W * 0.5f - w * 0.5f, y = std::max( 10.0f, H * 0.5f - h * 0.5f );
     panel( x, y, w, h );
     drawTextFx( "RECORDS", W * 0.5f, y + 18.0f * u, 30.0f * u, Accent, AlignE::CENTER, 0.8f );
@@ -1848,9 +1848,9 @@ void Game::drawRecords()
               sy + 156.0f * u, 14.0f * u, Ink );
     int rallied = 0;
     for ( double best : m_records.m_rallyBest ) rallied += best > 0.0 ? 1 : 0;
-    drawText( format( "RALLIES  %d / %d     DAILY CHALLENGES  %d", rallied, static_cast<int>( rallies().size() ),
-                      m_records.m_dailyDays ),
-              x + 30.0f * u, sy + 182.0f * u, 14.0f * u, Ink );
+    drawText( format( "RALLIES  %d / %d", rallied, static_cast<int>( rallies().size() ) ), x + 30.0f * u, sy + 182.0f * u,
+              14.0f * u, Ink );
+    drawText( format( "DAILY CHALLENGES  %d", m_records.m_dailyDays ), x + 30.0f * u, sy + 208.0f * u, 14.0f * u, Ink );
     drawText( "UNLOCKS", x + 430.0f * u, sy, 13.0f * u, Dim );
     float uy = sy + 24.0f * u;
     for ( int c = 1; c < CarCount; ++c, uy += 22.0f * u )

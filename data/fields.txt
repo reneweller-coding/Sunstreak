@@ -185,6 +185,8 @@ region:BRAZIL/PARA, AMAZONAS, ACRE, AMAPA, RORAIMA | patchwork | 80-200 | 100-25
 region:MEXICO/SONORA, SINALOA, TAMAULIPAS | open | 250-500 | 250-500 | 0.55 | track
 region:MEXICO/YUCATAN, CAMPECHE, CHIAPAS | patchwork | 40-90 | 60-150 | 0.30 | wall
 
+place:FURANO                       | strips    | 20-45   | 120-260 | 0.80 | none
+
 # --- No farmland
 # (Namaqualand is sheep pasture and wild veld: the flowers of August and September lie on the land, data/flora.txt.)
 wild | place:NAMAQUALAND

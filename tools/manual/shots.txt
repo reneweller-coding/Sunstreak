@@ -16,12 +16,12 @@ city        | --play --autopilot --travel --biome NEW_YORK --time night --seed 3
 oncoming    | --play --autopilot --biome BLACK_FOREST --time night --seed 3 --oncoming 2 --action oncoming 4 --quit-after 9.7
 saigon      | --play --autopilot --biome SAIGON --time day --weather clear --seed 3 --distance 300 --quit-after 30
 amsterdam   | --play --autopilot --travel --biome AMSTERDAM --time day --weather clear --season summer --seed 3 --distance 400 --quit-after 9
-village     | --play --autopilot --travel --biome BLACK_FOREST --season summer --time day --seed 3 --quit-after 12
-stands      | --play --autopilot --travel --biome FURANO --time day --weather clear --date 07-15 --seed 3 --quit-after 30
+village     | --play --autopilot --travel --biome BLACK_FOREST --season summer --time day --weather clear --seed 3 --distance 300 --quit-after 9
+furano      | --play --autopilot --travel --biome FURANO --time day --weather clear --date 07-15 --seed 3 --distance 900 --quit-after 9
 rain        | --play --autopilot --travel --biome GLENCOE --weather rain --time day --seed 3 --quit-after 18
 snow        | --play --autopilot --travel --biome AOMORI --season winter --weather snow --time day --seed 3 --quit-after 20
 monsoon     | --play --autopilot --travel --biome KERALA --weather monsoon --time day --seed 3 --quit-after 25
-christmas   | --play --autopilot --travel --biome ROMANTIC_ROAD --date 12-12 --time night --seed 3 --quit-after 14
+christmas   | --play --autopilot --biome ROMANTIC_ROAD --date 12-12 --time dusk --weather snow --seed 3 --find mark:RR_PLOENLEIN:75 --quit-after 6
 hitchhiker  | --play --autopilot --travel --find hitchhiker --biome TUSCANY --time day --weather clear --season summer --seed 7 --quit-after 9
 hero        | --play --autopilot --travel --find hero --biome ISLE_OF_SKYE --time day --weather clear --season summer --seed 3 --quit-after 19
 train       | --play --autopilot --travel --find train --biome PIEDMONT --time day --weather clear --season summer --seed 3 --quit-after 14
@@ -37,6 +37,9 @@ records     | --screen records --quit-after 4
 lab         | --screen lab --quit-after 4
 settings    | --screen settings --quit-after 4
 rallies     | --screen rallies --quit-after 4
-cricket     | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome PUNJAB --distance 130 --quit-after 8
+cricket     | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome PUNJAB --distance 130 --quit-after 9.2
 paddy       | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome MEKONG_DELTA --distance 130 --quit-after 8
 fields      | --play --autopilot --travel --season summer --time day --weather clear --seed 3 --biome SUNFLOWER_STEPPE --date 08-28 --distance 780 --quit-after 8
+oldtown     | --play --autopilot --travel --biome CHEFCHAOUEN --time day --weather clear --date 05-10 --seed 3 --distance 300 --quit-after 9
+terraces    | --play --autopilot --travel --biome BALI --time day --weather clear --date 07-10 --seed 3 --distance 700 --quit-after 9
+maples      | --play --autopilot --travel --biome AUTUMN --time day --weather clear --date 10-10 --seed 3 --distance 500 --quit-after 9

@@ -197,8 +197,6 @@ Cities stand on plots in rows some 300 m back from the road, cross streets betwe
 
 Where a region sells by the road, its stands stand there, built its way, as many as it has and in their season: honesty boxes at farm gates, strawberry kiosks in early summer, pumpkins in an American autumn, melon cages in Russia, chai stalls and dhabas in India, fruit stalls on bamboo in Thailand, unmanned vegetable shelves and vending machines in Japan, charcoal sacks in East Africa, fruit carts under parasols in Latin America, sixty kinds in all. Wind farms turn where the wind blows; there are landmarks once per stage (Big Ben, the Colosseum, the Statue of Liberty, the Taj Mahal, Machu Picchu and over two hundred more), and the Hill of Crosses, the towers of Svaneti, Bhutan's dzongs, Bali's meru towers, funfairs, Dutch lift bridges, truck stops and refineries along the way.
 
-[shot stands] Vending machines by a road in Hokkaido.
-
 Things move. The sails of the windmills and wind pumps turn, faster in a storm, a pumpjack's beam nods, and the big wheels and carousels of the funfairs, water mills, norias, prayer wheels, swings, hammocks, lanterns and carp streamers all have a moving part. They move within about 400 metres of the car; further off they stand still.
 
 ## Water and rivers
@@ -261,13 +259,15 @@ Each of the 256 towns has a house shape and at least one landmark of its own, fr
 
 [shot amsterdam] Along a canal in Amsterdam.
 
+[shot oldtown] The blue old town of Chefchaouen in Morocco.
+
 Some places can be heard in passing: church and temple bells, gongs, a distant call to prayer, street musicians, markets, trains, ferries, animals, wind and surf, different from country to country and by the time of day. They follow the effects volume.
 
 The roadside shows what people do in each country. In a town they sit at the cafe tables in front of the shops (a French or Italian street, a Latin American plaza), on low stools round a street food cart in Vietnam, Thailand or China, with tea glasses at the tea houses of Turkey, Arabia and Uzbekistan; they wait at bus shelters, and many a roadside stand has a seller behind it in the dress of the country. Beside a village children and youths play the country's game on a patch of their own: football almost everywhere, cricket in India, Pakistan, England and the Caribbean, baseball in the USA, Japan and Korea, kites in Afghanistan and India, petanque in France, tai chi and table tennis in China, hurling in Ireland, and ice hockey on a frozen pond in Canada, Russia and Scandinavia.
 
 The games are played: within about 250 metres the players of football, cricket, baseball, basketball, hurling, sepak takraw and ice hockey run about their patch, jog, sprint, stop and turn, and a ball is passed between them or flies now and then, while the goalkeepers, the batter and the umpire stay where they stand. Swimmers, the boat being pushed out and the cattle in the water rise and fall with the swell, children's kites sway on their strings, and laundry hangs on washing lines in the villages of the Mediterranean, Latin America, Africa and Asia, a national flag flies in many a garden of the north, and strings of pennants wave at a village fete; all of it moves in the wind.
 
-[shot cricket] A cricket match beside a village in the Punjab.
+[shot cricket] A village in the Punjab.
 
 At the water anglers sit with their rods, women wash clothes at the edge, children swim in summer and buffalo stand in the water with a herd boy on the bank. In the fields people bend over the paddies of Vietnam, China and India, pick tea in Sri Lanka and Kenya, harvest grapes in autumn, make hay in Europe, cut sugar cane in Cuba and Brazil and pick cotton in Texas; others stand with their sheep, goats, cows, camels, llamas or yaks. Hens scratch about the yards and storks nest on the roofs of Poland, Spain and Portugal in spring and summer. On the verge of country roads cyclists ride in the Netherlands, Denmark, China and Vietnam, and rickshaws in Bangladesh and India, at their own pace and never on the tarmac. Fewer people are out at night and in the rain, none in a storm or with PEDESTRIANS off.
 
@@ -286,6 +286,12 @@ The trees are those of the place, 177 kinds of trees, palms and shrubs: spruce a
 The land beside the road is farmed as it is there. The fields have the size and shape of the region: walls in Ireland, hedges in Normandy, narrow strips in Poland, ditches in the Netherlands, stone terraces round the Mediterranean, flooded paddies in steps on Bali and in the Philippines, watered circles in Texas and in the deserts, wheat to the horizon in Saskatchewan. Some 160 crops grow on them by country and month, from sowing through flowering and ripening to stubble with bales, haystacks or rice straw: hops in Bavaria, tea in Assam, cotton in Uzbekistan, saffron in Iran, quinoa in Bolivia, orchards in blossom in spring.
 
 Farms, barns, greenhouses, drying mats and herds of the region's breeds stand among the fields, and people work there with what the country uses: large tractors in the American Midwest, narrow ones between the vines, small ones in the paddies of Japan, square old ones in the east, combine harvesters, cotton pickers and cane cutters in their season, and oxen, buffalo, horses, yaks and camels before the plough where they still do that work. Tractors of the same kinds drive on the road.
+
+[shot terraces] Rice terraces on Bali.
+
+[shot furano] Lavender and rows of flowers beside a farm at Furano in Hokkaido in July.
+
+[shot maples] Sugar maples in Vermont in October.
 
 # Weather, light and seasons
 

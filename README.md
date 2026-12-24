@@ -18,18 +18,18 @@ train under the Channel.
 
 **Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. Everything you see and hear is made by
 the program itself: the low-poly world, the sky, the stroke font, the engines and thirty-one radio stations that
-compose their music as you listen. No textures, no samples, no recordings: the game is one file of 18 MB.
+compose their music as you listen. No textures, no samples, no recordings: the game is one file of 19 MB.
 
 ![Tokyo at night: stage one of a world tour](docs/screenshots/tokyo-night.jpg)
 
 ## Download
 
-**[Sunstreak-1.3.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.3.0/Sunstreak-1.3.0-windows-x64.zip)**
+**[Sunstreak-1.4.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.4.0/Sunstreak-1.4.0-windows-x64.zip)**
 for Windows 10 and 11: unpack it anywhere and start `Sunstreak.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.3.0/Sunstreak-1.3.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.4.0/Sunstreak-1.4.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included: on the Steam Deck copy it over and add
 `Sunstreak` to Steam as a non-Steam game. The
-**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.3.0/Sunstreak-Manual.pdf)** (also in
+**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.4.0/Sunstreak-Manual.pdf)** (also in
 both archives) shows every screen and mode with pictures the game took itself. The same packages are on
 **[itch.io](https://reneweller-coding.itch.io/sunstreak)**, where the itch app installs and updates them.
 
@@ -50,6 +50,10 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 |:---:|:---:|
 | ![Along a canal in Amsterdam](docs/screenshots/amsterdam-canal.jpg) | ![New York by day](docs/screenshots/new-york.jpg) |
 | Along a canal in Amsterdam | New York by day |
+| ![The blue old town of Chefchaouen](docs/screenshots/chefchaouen.jpg) | ![Kyoto in cherry blossom](docs/screenshots/kyoto-blossom.jpg) |
+| The blue old town of Chefchaouen | Kyoto in cherry blossom |
+| ![Flower fields at Furano in July](docs/screenshots/furano-july.jpg) | ![Vermont in October](docs/screenshots/vermont-october.jpg) |
+| Flower fields at Furano in July | Vermont in October |
 | ![Scooters in Saigon](docs/screenshots/saigon-scooters.jpg) | ![A painted lorry in Lahore](docs/screenshots/lahore-lorry.jpg) |
 | Scooters in Saigon | A painted lorry in Lahore |
 | ![The promenade of Rio](docs/screenshots/rio-promenade.jpg) | ![Taipei in the rain](docs/screenshots/taipei-rain.jpg) |

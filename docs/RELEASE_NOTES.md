@@ -1,6 +1,6 @@
 # Sunstreak release notes
 
-## Unreleased
+## 1.4.0
 
 Every town now has a face of its own, and the country between the towns looks like the country it is.
 
@@ -20,6 +20,10 @@ Every town now has a face of its own, and the country between the towns looks li
 - **For tinkerers:** WHERE is written the same way in every data file (`data/README.txt`); new are `fields.txt`,
   `farm.txt`, `fieldwork.txt`, `machines.txt` and `flora.txt`.
 - A photo is titled with the landmark's name alone, without the abbreviations of the data files.
+- **Repaired:** the daily challenges and the career points no longer overlap on the records screen.
+- **Speed:** on a Steam Deck (75 % resolution, no shadows) the places measured take 2.0 to 2.8 ms a frame by day, at night
+  and in the rain. Most open country is about as fast as in 1.3.0; the vineyards of Champagne take about 0.4 ms longer,
+  a place that has become a town about 0.7 ms longer than it did as open country.
 - `--quit-after` runs without a window and without sound.
 
 ## 1.3.0
