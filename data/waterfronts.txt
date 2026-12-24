@@ -176,3 +176,13 @@ place:LUANDA         | promenade | rail=balustrade tree=palm boats=PANGA_BOAT
 place:MAPUTO         | promenade | rail=painted tree=palm boats=DHOW
 place:BAGHDAD        | riverside | rail=parapet wall=B48A5C coping=D0AC7C boats=ABRA_BOAT
 place:MUSCAT         | harbour   | rail=iron wall=C8B090 coping=E8DCC0 boats=DHOW,OF_DHOW
+
+# World cities A
+place:ROTTERDAM      | harbour   | rail=painted paint=E8ECF0 wall=8A8A88 boats=CANAL_BARGE,CANAL_SLOOP
+place:LYON           | riverside | rail=iron paint=2A3A30 tree=plane wall=C8B898
+place:MARSEILLE      | harbour   | wall=D8CCB0 boats=FISHING_GOZZO,CANAL_SLOOP
+place:ZURICH         | riverside | rail=iron paint=2A2E34 tree=linden wall=B0AA9C
+place:FRANKFURT      | riverside | rail=iron paint=2A2E30 tree=plane wall=A86A54 boats=CANAL_BARGE
+place:DRESDEN        | riverside | rail=balustrade tree=linden wall=C8B488 boats=CANAL_BARGE
+place:LIVERPOOL      | harbour   | wall=8A4A3A boats=CANAL_BARGE
+place:GLASGOW        | riverside | rail=iron paint=1E2A34 wall=8A6A58

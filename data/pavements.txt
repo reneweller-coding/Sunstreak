@@ -13,6 +13,13 @@
 
 # ---- Everywhere and the parts of the world ----------------------------------------------------------------------------
 # Real cities H
+# World cities A
+SETTS    | place:BRUSSELS  | 8A8A90 66686E | size=0.3
+SLABS    | place:MILAN     | B8A8A0 968880 | size=0.6
+SETTS    | place:ZURICH    | A8A4A0 807C78 | size=0.4
+SLABS    | place:MARSEILLE | D8CCB4 B4A890 | size=0.7
+SLABS    | place:DRESDEN   | CCBC9C A8987C | size=0.8
+SLABS    | place:LIVERPOOL, place:GLASGOW | A8A49C 84807A | size=0.6
 SLABS    | place:SANTORINI | D8D4CA B0ACA2 | size=0.8
 SLABS    | place:ALBEROBELLO | DCD4C0 B0A890 | size=0.7
 SETTS    | place:CALABRIA | B8A890 8A7A66 | size=0.3
