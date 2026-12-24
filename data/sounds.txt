@@ -76,3 +76,8 @@ dogs           | all | village | dawn,day,dusk,night | 0.15 | 0.45 | 220
 wind_chimes    | country:JAPAN, country:CHINA, country:VIETNAM, country:NEPAL, country:USA, country:NEW ZEALAND | village | day,dusk,night | 0.20 | 0.45 | 130
 woodpecker     | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, fleet:BRITISH | field | dawn,day | 0.18 | 0.45 | 160
 desert_wind    | place:SAHARA DUNES, place:EMPTY QUARTER, place:WADI RUM, place:WHITE DESERT, place:NAMIB DESERT, place:ADRAR, place:TASSILI N AJJER, place:ATACAMA, place:DEATH VALLEY, place:GOBI DESERT, place:DANAKIL DESERT, place:PERSIAN DESERT, place:DARVAZA, place:NINGXIA DESERT, place:RED CENTRE, place:NULLARBOR PLAIN, place:WHITE SANDS, place:MEROE, place:GHADAMES | any | any | 0.50 | 0.40 | 400
+
+# Package N1: the new towns of northern and central Europe.
+tram_bell      | place:VIENNA, place:PRAGUE, place:BUDAPEST, place:KRAKOW, place:MUNICH | any | dawn,day,dusk,night | 0.50 | 0.55 | 250
+seagulls       | place:COPENHAGEN, place:BERGEN, place:TALLINN, place:DUBLIN | town,coast | dawn,day,dusk | 0.30 | 0.55 | 300
+church_bells   | place:KRAKOW, place:PRAGUE, place:TALLINN | town | dawn,day,dusk | 0.20 | 0.70 | 500
