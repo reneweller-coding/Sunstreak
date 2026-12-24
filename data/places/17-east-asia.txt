@@ -62,6 +62,10 @@ place GUILIN | GUILIN | CHINA | MIST | GUANGXI
     p COTTAGE 0.01 8 60
 
 place ZHANGJIAJIE | ZHANGJIAJIE | CHINA | MIST | HUNAN
+park forest
+parkname NATIONAL FOREST PARK
+roam macaque 3 8 9 30 walk 3
+roam deer 2 5 18 50 graze 1
     local 张家界
     fog 0.004
     land 4E8A44 467E3E 4A7A48
@@ -71,7 +75,8 @@ place ZHANGJIAJIE | ZHANGJIAJIE | CHINA | MIST | HUNAN
     bridges 0.1 VIADUCT C8C4BC
     p PILLAR 0.05 30 300 0.8 1.5
     p PINE 0.2 4 80
-    p COTTAGE 0.01 8 60
+    scatter WL_FALLEN_GIANT 0.014 10 30 1.1 1.3
+    scatter WL_NEST_TREE 0.012 11 35 1.1 1.3
 
 place BAMBOO_SEA | BAMBOO SEA | CHINA | MIST | SICHUAN
     local 蜀南竹海
@@ -317,6 +322,10 @@ place FURANO | FURANO FIELDS | JAPAN | MORNING | HOKKAIDO
     c 6A4A32 3A3E44
 
 place TAROKO | TAROKO GORGE | TAIWAN | MIST
+park jungle
+parkname NATIONAL PARK
+roam macaque 3 7 9 30 walk 3
+roam boar 1 4 15 45 walk 1
     local 太魯閣
     fresh
     land 4E8A3A 468034 4A7A44
@@ -334,6 +343,8 @@ place TAROKO | TAROKO GORGE | TAIWAN | MIST
     fog 0.0007
     gorge right 8 110 180 3 B4B4AA 7E8278 CACAC0 5A7A4A river 5AB0B0
     cliffs left 16 230 limestone CACAC2 72786E falls 0.35
+    scatter WL_FALLEN_GIANT 0.014 10 30 1.1 1.3
+    scatter WL_DEER_LANGURS 0.012 11 35 1.1 1.3
 
 place TIANMEN | TIANMEN MOUNTAIN | CHINA | MIST | HUNAN
     local 天门山

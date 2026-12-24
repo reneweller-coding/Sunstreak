@@ -644,6 +644,11 @@ place SEDONA | SEDONA | USA | GOLDEN | ARIZONA
     c C8806A 8A5A44
 
 place WHITE_SANDS | WHITE SANDS | USA | NOON | NEW MEXICO
+park desert
+parkname NATIONAL PARK
+roam oryx 1 4 18 60 walk 2
+roam coyote 1 2 15 45 walk 1
+roam roadrunner 1 2 8 20 run 2
     land F4F2EC EAE8E0 EEECE6
     verge F4F2EC
     shine 0.15
@@ -657,6 +662,7 @@ place WHITE_SANDS | WHITE SANDS | USA | NOON | NEW MEXICO
     p DUNE 0.08 35 300 0.6 1.6
     c F6F4EE
     p AGAVE 0.03 3 60 0.6 0.9
+    scatter WL_PRONGHORNS 0.014 10 30 1.1 1.3
 
 place PIKES_PEAK | PIKES PEAK | USA | ALPINE | COLORADO
     serpentine 16

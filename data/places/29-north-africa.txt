@@ -58,6 +58,11 @@ place SIDI_BOU_SAID | SIDI BOU SAID | TUNISIA | NOON
     landmark SIDI_BOU_CAFE_STAIRS 17 26
 
 place TASSILI | TASSILI N AJJER | ALGERIA | DESERT | ILLIZI
+park desert
+parkname N'AJJER NATIONAL PARK
+roam goat 3 7 14 45 walk 2
+roam fox 1 2 12 35 run 2
+roam cheetah 1 1 30 70 walk 1
     local طاسيلي ناجر
     land D89A5E CC9056 C8885A
     verge 6A4A3A
@@ -75,6 +80,7 @@ place TASSILI | TASSILI N AJJER | ALGERIA | DESERT | ILLIZI
     p ROCK 0.1 3 60
     p CAMEL 0.01 15 120
     p ACACIA 0.006 10 100 0.5 0.8
+    scatter WL_GOATS 0.014 10 30 1.1 1.3
 
 place GHADAMES | GHADAMES | LIBYA | DESERT | NALUT
     local غدامس

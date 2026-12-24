@@ -207,6 +207,11 @@ place BALI | BALI | INDONESIA | TROPICAL | BALI
     p COTTAGE 0.01 8 60
 
 place BROMO | MOUNT BROMO | INDONESIA | GOLDEN | EAST JAVA
+park mountain
+parkname TENGGER SEMERU NATIONAL PARK
+roam deer 3 7 16 50 graze 2
+roam macaque 2 6 9 28 walk 2
+roam pony 2 5 14 45 walk 1
     sun 6 30
     fog 0.002 B8B0A8
     land 7A7470 6E6A66 5A5A58
@@ -220,7 +225,8 @@ place BROMO | MOUNT BROMO | INDONESIA | GOLDEN | EAST JAVA
     p SHRUB 0.05 3 60
     c 8A9A6A
     p HORSE 0.02 10 80
-    p COTTAGE 0.01 8 60
+    scatter WL_WATER_BUFFALO 0.014 10 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.012 11 35 1.1 1.3
 
 place CHOCOLATE_HILLS | CHOCOLATE HILLS | PHILIPPINES | TROPICAL | BOHOL
     island BOHOL

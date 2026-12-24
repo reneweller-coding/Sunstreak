@@ -21,6 +21,7 @@
 #include "WorldBuilder.h"
 
 #include <algorithm>
+#include <cstdio>
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
@@ -1646,6 +1647,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
     for ( size_t s = 0; s < shapes.size(); ++s )
         if ( !shapes[s].m_homes.empty() && !strewn[s] && !drivesOnly( s ) )
         {
+            std::fprintf( stderr, "data/landmarks, %s: its home line fits no place\n", shapes[s].m_name.c_str() );
             ++g_errors;
             TraceLog( LOG_WARNING, "SUNSTREAK: %s is at home in no place", shapes[s].m_name.c_str() );
         }
@@ -1793,6 +1795,21 @@ void addDataPlaces( std::vector<BiomeDef> &table )
         if ( !h.m_region.empty() ) target[slot].m_region = keep( h.m_region );
         for ( const auto &[name, args] : h.m_steps )
         {
+            const int before = g_errors;
+            const struct Tell
+            {   // Names the line that is wrong, for whoever writes the data.
+                const int                &m_before;
+                const std::string        &m_name;
+                const Args               &m_args;
+                const std::string        &m_key;
+                ~Tell()
+                {
+                    if ( g_errors == m_before ) return;
+                    std::string line = m_name;
+                    for ( const std::string &word : m_args.m_w ) line += " " + word;
+                    std::fprintf( stderr, "data/places, %s: \"%s\" is wrong\n", m_key.c_str(), line.c_str() );
+                }
+            } tell{ before, name, args, h.m_key };
             if ( name == "like" )
             {
                 const std::string &src = args.s( 0 );

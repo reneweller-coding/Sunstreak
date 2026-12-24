@@ -1984,13 +1984,21 @@ void Models::buildWorldProps()
     {   // Geyser: a sinter mound and a column of steam.
         MeshBuilder &m = add( PropKindE::GEYSER, 0.0f );
         m.blob( Vector3{ 0, 0, 0 }, Vector3{ 5.0f, 1.2f, 4.5f }, rgb( 222, 212, 186 ), 1081 + v, 0.3f );
-        const float h = 18.0f + 10.0f * v;
-        for ( int i = 0; i < 5; ++i )
+        const float  h = 18.0f + 10.0f * v;
+        const size_t steam = m.vertexCount();
+        // The jet, then puffs that swell and lean with the wind as they rise.
+        m.cylinder( Vector3{ 0, 0.6f, 0 }, 0.9f, 0.5f, h * 0.45f, 8, rgb( 236, 242, 246 ), Mat{ 0.18f, 0.0f } );
+        constexpr int Puffs = 11;
+        for ( int i = 0; i < Puffs; ++i )
         {
-            const float f = static_cast<float>( i ) / 4.0f;
-            m.blob( Vector3{ 0.8f * f, h * f + 2.0f, 0 }, Vector3{ 1.2f + 3.0f * f, h * 0.16f, 1.2f + 3.0f * f },
-                    rgb( 244, 246, 248 ), 1091 + i, 0.35f, Mat{ 0.18f, 0.0f } );
+            const float f = static_cast<float>( i ) / ( Puffs - 1 );
+            const float turn = 2.4f * static_cast<float>( i ), aside = 0.3f + 1.6f * f;
+            const float size = 1.1f + 3.6f * f * ( 1.15f - 0.35f * f );
+            m.blob( Vector3{ 5.0f * f * f + aside * std::cos( turn ), h * ( 0.1f + 0.92f * f ) + 1.0f, aside * std::sin( turn ) },
+                    Vector3{ size, size * 0.95f, size }, rgb( 240 + 8 * ( i % 2 ), 244 + 4 * ( i % 2 ), 248 ), 1091 + i, 0.12f,
+                    Mat{ 0.18f, 0.0f } );
         }
+        m.smoothNormals( steam, 80.0f );
     }
     for ( int v = 0; v < 2; ++v )
     {   // Terraced hillside: steps of crop held by walls.
@@ -2026,16 +2034,49 @@ void Models::buildWorldProps()
         }
     }
     for ( int v = 0; v < 2; ++v )
-    {   // A rock spire with snow (Fitz Roy, the Matterhorn).
-        MeshBuilder &m = keyed( PropKindE::PEAK, 0.0f, FacingE::FREE, rgb( 120, 118, 120 ), rgb( 244, 246, 250 ) );
-        const float  h = 130.0f + 30.0f * v, r = 60.0f;
-        m.cylinder( Vector3{ 0, -10.0f, 0 }, r, r * 0.35f, h * 0.55f, 6, keyA( 0.9f ), {}, 0.3f * v );
-        m.cylinder( Vector3{ 0, h * 0.55f - 10.0f, 0 }, r * 0.35f, 2.0f, h * 0.45f, 5, keyA( 1.0f ), {},
-                    0.5f + 0.3f * v );
-        m.cylinder( Vector3{ 0, h * 0.42f - 10.0f, 0 }, r * 0.52f, r * 0.3f, h * 0.16f, 6, keyB( 1.0f ), {}, 0.3f * v );
-        m.cylinder( Vector3{ 0, h * 0.82f - 10.0f, 0 }, r * 0.12f, 1.0f, h * 0.18f, 5, keyB( 0.95f ), {},
-                    0.5f + 0.3f * v );
-        m.cylinder( Vector3{ r * 0.7f, -10.0f, 0 }, r * 0.5f, 3.0f, h * 0.55f, 5, keyA( 0.85f ), {}, 0.2f );
+    {   // A rock massif with snow (Fitz Roy, the Matterhorn): ridges run down from the summit and from a lower one beside
+        // it, gullies between them; snow lies where it is high and not too steep.
+        MeshBuilder  &m = keyed( PropKindE::PEAK, 0.0f, FacingE::FREE, rgb( 120, 118, 120 ), rgb( 244, 246, 250 ) );
+        constexpr int Sides = 24, Rings = 9;
+        const float   h = 130.0f + 30.0f * v, r = 66.0f;
+        auto          chance = [v]( int i, int k )
+        {
+            const float x = std::sin( static_cast<float>( i ) * 127.1f + static_cast<float>( k ) * 311.7f + static_cast<float>( v ) * 74.7f ) * 4375.85f;
+            return x - std::floor( x );
+        };
+        auto summit = [h]( float x, float z, float high, float wide, int ridges, float turn )
+        {
+            const float d = std::min( 1.0f, std::sqrt( x * x + z * z ) / wide );
+            const float ridge = 0.5f + 0.5f * std::cos( static_cast<float>( ridges ) * ( std::atan2( z, x ) + turn + 0.5f * d ) );
+            return h * high * std::pow( 1.0f - d, 2.5f - 1.1f * ridge );
+        };
+        auto at = [&]( int k, int i )
+        {
+            i %= Sides;
+            if ( k == Rings ) return Vector3{ 0.0f, h - 10.0f, 0.0f };
+            const float a = 6.2831853f * ( static_cast<float>( i ) + 0.5f * ( chance( i, k ) - 0.5f ) ) / Sides;
+            const float d = r * ( 1.0f - static_cast<float>( k ) / Rings ) * ( k == 0 ? 0.88f + 0.24f * chance( i, 40 ) : 1.0f );
+            const float x = std::cos( a ) * d, z = std::sin( a ) * d;
+            if ( k == 0 ) return Vector3{ x, -10.0f, z };
+            const float main = summit( x, z, 1.0f, r, 4, 0.4f + static_cast<float>( v ) );
+            const float side = summit( x - 0.40f * r, z - 0.14f * r, v ? 0.6f : 0.72f, 0.6f * r, 3, 1.1f );
+            const float back = summit( x + 0.28f * r, z - 0.36f * r, 0.5f, 0.55f * r, 3, 0.2f );
+            return Vector3{ x, std::max( { main, side, back } ) + h * 0.1f * ( chance( i, k + 7 ) - 0.4f ) - 10.0f, z };
+        };
+        auto face = [&]( Vector3 a, Vector3 b, Vector3 c, float shade )
+        {
+            const Vector3 n = Vector3Normalize( Vector3CrossProduct( Vector3Subtract( b, a ), Vector3Subtract( c, a ) ) );
+            const float   up = std::abs( n.y ), high = ( a.y + b.y + c.y ) / 3.0f / h;
+            // The higher, the steeper the snow holds.
+            const bool snow = up > 0.86f - 0.72f * high && high > 0.22f;
+            m.tri( a, b, c, snow ? keyB( 0.95f + 0.06f * shade ) : keyA( 0.78f + 0.3f * shade ) );
+        };
+        for ( int k = 0; k < Rings; ++k )
+            for ( int i = 0; i < Sides; ++i )
+            {
+                face( at( k, i ), at( k, i + 1 ), at( k + 1, i + 1 ), chance( i, k + 20 ) );
+                if ( k + 1 < Rings ) face( at( k, i ), at( k + 1, i + 1 ), at( k + 1, i ), chance( i, k + 30 ) );
+            }
     }
 
     // ---- Houses -----------------------------------------------------------------------------------------------------

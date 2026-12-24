@@ -4074,7 +4074,8 @@ int main( int argc, char **argv )
         {
             const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
             if ( !d.m_country || d.m_underwater ) continue;
-            const bool woods = placeTreeShare( d ) >= 0.45f && d.m_climate != ClimateE::ARID && !d.m_town;
+            const bool deep = d.m_park == ParkE::FOREST || d.m_park == ParkE::JUNGLE;   // wood nearly everywhere
+            const bool woods = placeTreeShare( d ) >= ( deep ? 0.3f : 0.45f ) && d.m_climate != ClimateE::ARID && !d.m_town;
             long       close = 0;
             for ( long j = 0; j < 4000; j += 5 )
                 for ( int side : { -1, 1 } )
@@ -4084,7 +4085,7 @@ int main( int argc, char **argv )
                     if ( w > 0.0f && placeHasHouses( d ) && inVillage( 1234, j ) ) ++inHouses;
                 }
             if ( !woods && close > 0 ) ++thin;
-            wooded += woods && close > 1600 * 15 / 100 && close < 1600 * 70 / 100 ? 1 : 0;
+            wooded += woods && close > 1600 * 15 / 100 && close < 1600 * ( deep ? 97 : 70 ) / 100 ? 1 : 0;
         }
         for ( const char *name : { "BLACK_FOREST", "FINNISH_LAKELAND", "OREGON_COAST", "CONGO_BASIN", "SMOKY_MOUNTAINS" } )
         {   // Where to look at it in the game's own seed 3.

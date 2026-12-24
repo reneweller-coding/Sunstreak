@@ -6,6 +6,12 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place WADI_RUM | WADI RUM | JORDAN | GOLDEN
+park desert
+parkname PROTECTED AREA
+roam camel 3 8 16 60 walk 3
+roam oryx 2 6 18 60 walk 2
+roam ibex 2 5 16 50 walk 1
+roam fox 1 1 12 35 run 1
     local وادي رم
     land D87A48 CC7042 D89060
     verge C87048
@@ -20,6 +26,7 @@ place WADI_RUM | WADI RUM | JORDAN | GOLDEN
     v 0
     p ROCK 0.08 3 60
     landmark PETRA_TREASURY 60 100
+    scatter WL_GOATS 0.014 10 30 1.1 1.3
 
 place DEAD_SEA | DEAD SEA | JORDAN | HAZE
     local البحر الميت

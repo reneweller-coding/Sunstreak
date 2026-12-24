@@ -70,6 +70,11 @@ roam ostrich 2 4 15 60 run 2
     scatter WL_CHEETAH_MOUND 0.007 13 40 1.1 1.3
 
 place NAMIB | NAMIB DESERT | NAMIBIA | DESERT | HARDAP
+park desert
+parkname NAMIB-NAUKLUFT PARK
+roam oryx 2 7 18 65 walk 3
+roam springbok 5 12 16 60 run 2
+roam ostrich 2 5 20 65 run 2
     sky 2A6ACC E8C8A0
     land D07040 C46638 E0A070
     verge C86A3A
@@ -80,6 +85,10 @@ place NAMIB | NAMIB DESERT | NAMIBIA | DESERT | HARDAP
     p DUNE 0.04 30 250 1.5 3.0
     c D86A38
     p DEAD_TREE 0.03 10 80
+    scatter WL_ORYX_DUNE 0.014 10 30 1.1 1.3
+    scatter WL_SPRINGBOK 0.012 11 35 1.1 1.3
+    scatter WL_MEERKATS 0.01 13 40 1.1 1.3
+    scatter WL_OSTRICH_CHICKS 0.009 10 30 1.1 1.3
 
 place SKELETON_COAST | SKELETON COAST | NAMIBIA | MIST | KUNENE
     fog 0.004 D8D4C8

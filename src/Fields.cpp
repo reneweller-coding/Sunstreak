@@ -349,8 +349,13 @@ bool inVillage( uint64_t seed, long j )
 
 float woodClose( const BiomeDef &place, uint64_t seed, long j, int side )
 {
-    if ( place.m_underwater || place.m_town || place.m_climate == ClimateE::ARID || placeTreeShare( place ) < 0.45f ) return 0.0f;
-    const float close = smoothstepf( 0.36f, 0.46f, valueNoise( static_cast<double>( j ) * 0.012, side * 5.7, seed + 77 ) );
+    // A forest or a rainforest that is a national park is wood nearly everywhere, with a clearing now and then.
+    const bool deep = place.m_park == ParkE::FOREST || place.m_park == ParkE::JUNGLE;
+    if ( place.m_underwater || place.m_town || place.m_climate == ClimateE::ARID ||
+         placeTreeShare( place ) < ( deep ? 0.3f : 0.45f ) )
+        return 0.0f;
+    const float edge = deep ? 0.24f : 0.36f;
+    const float close = smoothstepf( edge, edge + 0.1f, valueNoise( static_cast<double>( j ) * 0.012, side * 5.7, seed + 77 ) );
     if ( close > 0.0f && placeHasHouses( place ) )
         for ( long d : { -16L, 0L, 16L } )
             if ( j + d >= 0 && inVillage( seed, j + d ) ) return 0.0f;

@@ -216,6 +216,11 @@ place ARKHANGELSK | WHITE SEA | RUSSIA | OVERCAST | NORTHWEST RUSSIA
     c 7A5A3A 4A6A5A
 
 place MANPUPUNER | MAN-PUPU-NYOR | RUSSIA | ALPINE | NORTHWEST RUSSIA
+park tundra
+parkname PECHORO-ILYCH RESERVE
+roam reindeer 5 14 18 65 walk 3
+roam moose 1 2 22 60 walk 1
+roam bear 1 1 30 75 walk 1
     local МАНЬПУПУНЁР
     land 8A9A68 7E8E60 8A8A78
     ranges 7A7A70 E8ECF2 9
@@ -228,8 +233,16 @@ place MANPUPUNER | MAN-PUPU-NYOR | RUSSIA | ALPINE | NORTHWEST RUSSIA
     c 8A8478
     p SPRUCE 0.1 4 150
     p REINDEER 0.008 15 120
+    scatter WL_REINDEER 0.014 10 30 1.1 1.3
+    scatter WL_MOOSE_POND 0.012 11 35 1.1 1.3
+    scatter WL_BEARS_STREAM 0.01 13 40 1.1 1.3
 
 place ELBRUS | ELBRUS | RUSSIA | ALPINE | NORTH CAUCASUS
+park mountain
+parkname NATIONAL PARK
+roam ibex 3 8 15 50 walk 3
+roam boar 2 5 18 50 walk 1
+roam bear 1 2 30 70 walk 1
     local ЭЛЬБРУС
     land 6AA048 609440 6A8A58
     ranges 7A8090 F4F6FA 16
@@ -240,6 +253,8 @@ place ELBRUS | ELBRUS | RUSSIA | ALPINE | NORTH CAUCASUS
     c 7A7E86 F4F6FA
     p PINE 0.15 4 150
     p HORSE 0.01 10 100
+    scatter WL_GOATS 0.014 10 30 1.1 1.3
+    scatter WL_BEARS_STREAM 0.012 11 35 1.1 1.3
 
 place VOLGA_DELTA | VOLGA DELTA | RUSSIA | HAZE | SOUTHERN RUSSIA
     local ДЕЛЬТА ВОЛГИ
@@ -377,6 +392,11 @@ place MARDIN | MARDIN | TURKEY | GOLDEN | SOUTHEASTERN ANATOLIA
     landmark OF_MARDIN_STACK 16 22
 
 place COLCA | COLCA CANYON | PERU | ALPINE | AREQUIPA
+park canyon
+parkname NATIONAL RESERVE
+roam vicuna 4 10 15 50 graze 3
+roam alpaca 4 9 14 45 graze 2
+roam llama 2 5 14 45 walk 1
     land A89A70 9C8E68 9A9A80
     ranges 8A8070 F4F6FA 14
     hills 50 -40 30
@@ -391,6 +411,7 @@ place COLCA | COLCA CANYON | PERU | ALPINE | AREQUIPA
     p ADOBE 0.01 8 60
     fog 0.00045
     gorge right 7 250 320 4 8A7A5A A89870 6A5E48 788050 river 5A8A88
+    scatter WL_CONDORS_ROCK 0.014 10 30 1.1 1.3
 
 place KUELAP | KUELAP | PERU | MIST | AMAZONAS
     fog 0.003
@@ -426,6 +447,10 @@ place GUATAPE | GUATAPE | COLOMBIA | MORNING | ANTIOQUIA
     landmark GUATAPE_CHURCH 24 34
 
 place TAYRONA | TAYRONA | COLOMBIA | TROPICAL | MAGDALENA
+park coast
+parkname NATIONAL PARK
+roam capuchin 3 7 9 28 run 3
+roam iguana 1 3 7 18 walk 2
     sea 1 0 -6
     water 2A9AB8
     land 4E8A3A 46803A 5E8A48
@@ -435,10 +460,9 @@ place TAYRONA | TAYRONA | COLOMBIA | TROPICAL | MAGDALENA
     p PALM 0.25 2 60
     p JUNGLE_TREE 0.2 6 150
     p BOULDER 0.03 10 80
-    p HUT 0.006 10 50
-    scatter CASITA 0.05 7 60
-    c E8A040 2A6A9A
-    pastel
+    scatter WL_MACAW_CLAY 0.014 10 30 1.1 1.3
+    scatter WL_CAIMANS 0.012 11 35 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 13 40 1.1 1.3
 
 place ELQUI | ELQUI VALLEY | CHILE | NIGHT | COQUIMBO
     land 6A6A50 5E5E48 5A5A50

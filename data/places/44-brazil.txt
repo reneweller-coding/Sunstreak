@@ -85,6 +85,11 @@ place MATO_GROSSO | CHAPADA DOS GUIMARAES | BRAZIL | GOLDEN | MATO GROSSO
     p COTTAGE 0.01 8 60
 
 place VEADEIROS | CHAPADA DOS VEADEIROS | BRAZIL | GOLDEN | GOIAS
+park savanna
+parkname NATIONAL PARK
+roam rhea 2 5 18 60 run 3
+roam deer 2 4 18 55 graze 2
+roam anteater 1 2 14 45 walk 2
     land A8A060 9C9458 A89A6A
     hills 22 8 8
     drive 2 0.2 0.98 13
@@ -95,7 +100,9 @@ place VEADEIROS | CHAPADA DOS VEADEIROS | BRAZIL | GOLDEN | GOIAS
     p ROCK 0.08 3 80
     p WATERFALL 0.003 40 160
     p CRYSTAL 0.002 20 80
-    p COTTAGE 0.01 8 60
+    scatter WL_ANTEATER 0.014 10 30 1.1 1.3
+    scatter WL_TERMITE_CITY 0.012 11 35 1.1 1.3
+    scatter WL_TAPIRS 0.01 13 40 1.1 1.3
 
 place BRASILIA | BRASILIA | BRAZIL | NOON | FEDERAL DISTRICT
     town
@@ -117,6 +124,11 @@ place BRASILIA | BRASILIA | BRAZIL | NOON | FEDERAL DISTRICT
     landmark BRASILIA_CONGRESS 80 130
 
 place JALAPAO | JALAPAO | BRAZIL | DESERT | TOCANTINS
+park savanna
+parkname STATE PARK
+roam rhea 2 6 18 60 run 3
+roam deer 2 4 18 55 graze 2
+roam anteater 1 2 14 45 walk 1
     land E0B068 D4A460 C8A868
     verge D8A868
     road B8703E B8703E
@@ -130,7 +142,9 @@ place JALAPAO | JALAPAO | BRAZIL | DESERT | TOCANTINS
     p GRASS_TUFT 0.2 1 40
     p BUTTE 0.003 200 400
     c C8703A
-    p HUT 0.01 8 60
+    scatter WL_ANTEATER 0.014 10 30 1.1 1.3
+    scatter WL_TERMITE_CITY 0.012 11 35 1.1 1.3
+    scatter WL_MACAW_CLAY 0.01 13 40 1.1 1.3
 
 place OURO_PRETO | OURO PRETO | BRAZIL | MIST | MINAS GERAIS
     town
@@ -264,6 +278,12 @@ place JERICOACOARA | JERICOACOARA | BRAZIL | GOLDEN | CEARA
     p HUT 0.01 8 60
 
 place CAPIVARA | SERRA DA CAPIVARA | BRAZIL | DESERT | PIAUI
+park canyon
+parkname NATIONAL PARK
+roam rhea 2 5 18 55 run 2
+roam armadillo 1 2 9 25 walk 2
+roam anteater 1 1 14 40 walk 1
+roam mara 2 5 10 30 run 1
     land B8A070 AC9468 A89A70
     verge B8803E
     hills 20 10 10
@@ -274,4 +294,6 @@ place CAPIVARA | SERRA DA CAPIVARA | BRAZIL | DESERT | PIAUI
     p SHRUB 0.2 2 80
     c 7A8050
     p CACTUS 0.03 4 80
-    p COTTAGE 0.01 8 60
+    scatter WL_ANTEATER 0.014 10 30 1.1 1.3
+    scatter WL_NEST_TREE 0.012 11 35 1.1 1.3
+    scatter WL_TERMITE_CITY 0.01 13 40 1.1 1.3

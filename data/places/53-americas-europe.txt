@@ -67,6 +67,11 @@ place LAS_LAJAS | LAS LAJAS | COLOMBIA | MIST | NARINO
     pastel
 
 place CANO_CRISTALES | CANO CRISTALES | COLOMBIA | NOON | META
+park jungle
+parkname LA MACARENA NATIONAL PARK
+roam capybara 3 8 12 35 graze 2
+roam tapir 1 2 16 45 walk 2
+roam howler 2 5 10 28 walk 1
     sea 0 1 -4
     fresh
     silt 0
@@ -82,6 +87,9 @@ place CANO_CRISTALES | CANO CRISTALES | COLOMBIA | NOON | META
     p SHRUB 0.15 2 60
     c E04A6A
     p WAX_PALM 0.02 6 100
+    scatter WL_CAPYBARAS 0.014 10 30 1.1 1.3
+    scatter WL_MACAW_CLAY 0.012 11 35 1.1 1.3
+    scatter WL_JAGUAR_LOG 0.01 13 40 1.1 1.3
 
 place LA_PAZ | LA PAZ | BOLIVIA | ALPINE | LA PAZ
     town
@@ -101,6 +109,11 @@ place LA_PAZ | LA PAZ | BOLIVIA | ALPINE | LA PAZ
     landmark LAPAZ_PLAZA_CHURCH 32 48
 
 place ANGEL_FALLS | ANGEL FALLS | VENEZUELA | MIST | BOLIVAR
+park jungle
+parkname CANAIMA NATIONAL PARK
+roam tapir 1 2 15 40 walk 2
+roam capuchin 3 7 9 25 run 2
+roam anteater 1 1 12 35 walk 1
     fog 0.0024
     land 4E8A3A 46803A 5E8A48
     hills 20 6 6
@@ -111,6 +124,10 @@ place ANGEL_FALLS | ANGEL FALLS | VENEZUELA | MIST | BOLIVAR
     p WATERFALL 0.006 60 200
     v 1
     p JUNGLE_TREE 0.2 6 150
+    scatter WL_MACAW_CLAY 0.014 10 30 1.1 1.3
+    scatter WL_TAPIRS 0.012 11 35 1.1 1.3
+    scatter WL_JAGUAR_LOG 0.01 13 40 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.009 10 30 1.1 1.3
 
 place CARPATHIANS_UA | CARPATHIANS | UKRAINE | MIST | ZAKARPATTIA
     local КАРПАТИ

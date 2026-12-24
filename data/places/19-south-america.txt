@@ -173,6 +173,10 @@ place COCORA_VALLEY | COCORA VALLEY | COLOMBIA | MIST | QUINDIO
     pastel
 
 place GRAN_SABANA | GRAN SABANA | VENEZUELA | HAZE | BOLIVAR
+park steppe
+parkname CANAIMA NATIONAL PARK
+roam anteater 1 2 14 45 walk 2
+roam deer 2 5 18 55 graze 2
     land 8AA050 7E9448 9AA068
     hills 10 3 3 0.1
     water 7A4A2A
@@ -181,7 +185,9 @@ place GRAN_SABANA | GRAN SABANA | VENEZUELA | HAZE | BOLIVAR
     p TEPUI 0.006 250 600 0.9 1.3
     p PALM 0.04 6 100
     p GRASS_TUFT 0.2 1 50
-    p HUT 0.01 8 60
+    scatter WL_ANTEATER 0.014 10 30 1.1 1.3
+    scatter WL_TERMITE_CITY 0.012 11 35 1.1 1.3
+    scatter WL_CAPYBARAS 0.01 13 40 1.1 1.3
 
 place AMAZON_RIVER | AMAZON RIVER | BRAZIL | HAZE | AMAZONAS
     rain 0.15
@@ -200,6 +206,12 @@ place AMAZON_RIVER | AMAZON RIVER | BRAZIL | HAZE | AMAZONAS
     p PALM 0.1 3 60
 
 place PANTANAL | PANTANAL | BRAZIL | GOLDEN | MATO GROSSO DO SUL
+park wetland
+parkname NATIONAL PARK
+roam capybara 4 10 10 35 graze 3
+roam jabiru 2 5 14 45 walk 2
+roam caiman 1 4 9 25 walk 1
+roam tapir 1 2 16 45 walk 1
     hills 2 1 1 0.55
     water 5A7A5A
     land 7AA050 6E9448 8A9A60
@@ -210,12 +222,19 @@ place PANTANAL | PANTANAL | BRAZIL | GOLDEN | MATO GROSSO DO SUL
     p BROADLEAF 0.05 6 100
     c E89AC8
     p REEDS 0.2 2 30
-    p COW 0.04 10 120
-    v 1
     p FLAMINGO 0.01 6 60
-    p HUT 0.01 8 60
+    scatter WL_CAPYBARAS 0.014 10 30 1.1 1.3
+    scatter WL_CAIMANS 0.012 11 35 1.1 1.3
+    scatter WL_JAGUAR_LOG 0.01 13 40 1.1 1.3
+    scatter WL_MACAW_CLAY 0.009 10 30 1.1 1.3
+    scatter WL_NEST_TREE 0.008 11 35 1.1 1.3
 
 place LENCOIS | LENCOIS MARANHENSES | BRAZIL | TROPICAL | MARANHAO
+park desert
+parkname NATIONAL PARK
+roam fox 1 2 14 40 run 1
+roam ibis 4 10 12 35 walk 2
+roam goat 4 9 14 45 walk 2
     land F2EEE2 E8E4D8 E6E0D2
     hills 10 2 2 0.5
     water 2A98C8
@@ -225,6 +244,7 @@ place LENCOIS | LENCOIS MARANHENSES | BRAZIL | TROPICAL | MARANHAO
     bends 0.35 0.3 0.35
     p DUNE 0.05 20 250 1.5 2.5
     c F4F0E6
+    scatter WL_FLAMINGOS 0.014 10 30 1.1 1.3
 
 place RIO | RIO DE JANEIRO | BRAZIL | TROPICAL | RIO DE JANEIRO
     town
@@ -283,6 +303,11 @@ roam rhea 2 5 15 60 run 1
     scatter WL_RANGER_HUT_AMERICA 0.004 14 35 1 1
 
 place PERITO_MORENO | PERITO MORENO | ARGENTINA | ALPINE | SANTA CRUZ
+park mountain
+parkname LOS GLACIARES NATIONAL PARK
+roam guanaco 3 8 16 55 graze 3
+roam rhea 2 5 18 55 walk 1
+roam fox 1 2 14 40 walk 1
     sea 0 1 -4
     fresh
     taint 0.2
@@ -300,6 +325,9 @@ place PERITO_MORENO | PERITO MORENO | ARGENTINA | ALPINE | SANTA CRUZ
     c 4A7A3A
     p PEAK 0.004 250 500 1.2 1.5
     c 6A6A70 F4F6FA
+    scatter WL_GUANACOS 0.014 10 30 1.1 1.3
+    scatter WL_CONDORS_ROCK 0.012 11 35 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 13 40 1.1 1.3
 
 place RUTA_40 | RUTA 40 | ARGENTINA | DESERT | SALTA
     clouds 0.25
@@ -460,6 +488,11 @@ place NAZCA | NAZCA DESERT | PERU | DESERT | ICA
     p ADOBE 0.01 8 60
 
 place GALAPAGOS | GALAPAGOS | ECUADOR | NOON | GALAPAGOS
+park island
+parkname NATIONAL PARK
+roam aldabra 1 3 8 25 walk 3
+roam marineiguana 2 6 7 20 walk 2
+roam sealion 1 4 9 25 walk 1
     island GALAPAGOS
     sea 0 1 -3
     water 1E7AA0
@@ -474,6 +507,8 @@ place GALAPAGOS | GALAPAGOS | ECUADOR | NOON | GALAPAGOS
     p SHRUB 0.15 2 60
     c 7A8A48
     p FLAMINGO 0.006 8 11
+    scatter WL_SEALIONS 0.014 10 30 1.1 1.3
+    scatter WL_FLAMINGOS 0.012 11 35 1.1 1.3
 
 place CARTAGENA | CARTAGENA | COLOMBIA | TROPICAL | BOLIVAR
     town
@@ -503,6 +538,11 @@ place CARTAGENA | CARTAGENA | COLOMBIA | TROPICAL | BOLIVAR
     landmark CARTAGENA_WALL_TURRET 10 16
 
 place KAIETEUR | KAIETEUR FALLS | GUYANA | MIST
+park jungle
+parkname NATIONAL PARK
+roam tapir 1 2 15 40 walk 2
+roam howler 2 5 10 28 walk 2
+roam capybara 3 7 12 35 graze 1
     land 3E7A32 38702C 3E6A3A
     verge 9A5A3A
     road 9A5A3A 9A5A3A
@@ -517,6 +557,10 @@ place KAIETEUR | KAIETEUR FALLS | GUYANA | MIST
     c 6A5A4A 3E7A32
     p JUNGLE_TREE 0.52 3 150
     p FERN 0.2 1 20
+    scatter WL_MACAW_CLAY 0.014 10 30 1.1 1.3
+    scatter WL_CAPYBARAS 0.012 11 35 1.1 1.3
+    scatter WL_JAGUAR_LOG 0.01 13 40 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.009 10 30 1.1 1.3
 
 place SURINAME_RIVER | SURINAME RIVER | SURINAME | HAZE
     sea 0 1 -3
