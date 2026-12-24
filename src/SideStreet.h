@@ -41,6 +41,7 @@ struct SideSite
     const BiomeDef    *m_rule = nullptr;    ///< the place
     const PlaceStyles *m_styles = nullptr;  ///< its houses
     SeasonLook         m_season{};          ///< what the season does here
+    int                m_month = 5;         ///< 0..11, for what blossoms
     Color              m_roadColour{ 70, 70, 74, 255 };   ///< the asphalt
     Vector3            m_out{ 1.0f, 0.0f, 0.0f };     ///< unit vector of growing d
     Vector3            m_along{ 0.0f, 0.0f, 1.0f };   ///< unit vector of growing w

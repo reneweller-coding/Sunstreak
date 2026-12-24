@@ -352,8 +352,18 @@ void Models::buildRoundProps()
             m.snowsOver();
             m_props[k][v].snowsOver();
             m_propsRound[k].push_back( std::move( m ) );
-            // Further out the older model stands: rounded off too, which costs no triangle.
+            // Further out the older model stands: rounded off too, which costs no triangle, and its leaves are leaves.
+            const auto kind = static_cast<PropKindE>( k );
+            const bool warm = kind == PropKindE::CHERRY || kind == PropKindE::AUTUMN_TREE;
+            const bool leafy = kind != PropKindE::CACTUS && kind != PropKindE::AGAVE && kind != PropKindE::PRICKLY_PEAR &&
+                               kind != PropKindE::DEAD_TREE && kind != PropKindE::LUPIN && kind != PropKindE::REEDS &&
+                               kind != PropKindE::GRASS_TUFT && kind != PropKindE::BAMBOO;
             m_props[k][v].smoothNormals( 0, 75.0f );
+            if ( leafy )
+            {
+                m_props[k][v].leavesByColour( warm );
+                if ( v < m_propsFar[k].size() ) m_propsFar[k][v].leavesByColour( warm );
+            }
             // And the far copy takes the close one's height, width and colour.
             if ( v < m_propsFar[k].size() )
             {
@@ -883,14 +893,14 @@ void Models::buildProps()
     {   // Dry grass.
         MeshBuilder &m = add( PropKindE::GRASS_TUFT, 0.0f );
         Rng          r( 1100 + v );
-        for ( int i = 0; i < 8; ++i )
-        {
+        for ( int i = 0; i < 9; ++i )
+        {   // Slim blades from a tight foot.
             const float   a = r.range( 0.0f, Tau );
-            const Vector3 base = { std::cos( a ) * r.range( 0.0f, 0.4f ), 0, std::sin( a ) * r.range( 0.0f, 0.4f ) };
-            const Vector3 tip = { base.x + r.range( -0.5f, 0.5f ), r.range( 0.5f, 1.0f ),
-                                  base.z + r.range( -0.5f, 0.5f ) };
-            m.tri( Vector3Subtract( base, Vector3{ 0.06f, 0, 0.04f } ), Vector3Add( base, Vector3{ 0.06f, 0, 0.04f } ),
-                   tip, i % 2 ? rgb( 206, 184, 104 ) : rgb( 180, 160, 90 ) );
+            const Vector3 base = { std::cos( a ) * r.range( 0.0f, 0.16f ), 0, std::sin( a ) * r.range( 0.0f, 0.16f ) };
+            const Vector3 tip = { base.x * 2.4f + r.range( -0.12f, 0.12f ), r.range( 0.25f, 0.6f ),
+                                  base.z * 2.4f + r.range( -0.12f, 0.12f ) };
+            m.tri( Vector3Subtract( base, Vector3{ 0.03f, 0, 0.02f } ), Vector3Add( base, Vector3{ 0.03f, 0, 0.02f } ),
+                   tip, i % 2 ? rgb( 210, 190, 116 ) : rgb( 182, 164, 98 ) );
         }
     }
     for ( int v = 0; v < 2; ++v )
@@ -981,17 +991,21 @@ void Models::buildProps()
         MeshBuilder &m = add( PropKindE::BAMBOO, 0.0f );
         Rng          r( 1400 + v );
         for ( int i = 0; i < 9; ++i )
-        {
-            const Vector3 base = { r.range( -1.0f, 1.0f ), 0, r.range( -1.0f, 1.0f ) };
-            const float   h = r.range( 6.0f, 9.5f );
-            const Vector3 top = { base.x + r.range( -0.6f, 0.6f ), h, base.z + r.range( -0.6f, 0.6f ) };
-            m.tube( base, top, 0.08f, 5, i % 2 ? rgb( 120, 172, 70 ) : rgb( 104, 156, 60 ) );
-            for ( int k = 0; k < 3; ++k )
+        {   // A dense clump of slim culms leaning out, feathery at the top (close by: src/Trees.cpp).
+            const float   a = 2.39996f * static_cast<float>( i ) + r.range( 0.0f, 1.0f );
+            const float   out = r.range( 0.1f, 0.6f ), lean = r.range( 0.5f, 1.7f ), h = r.range( 6.0f, 9.4f );
+            const Vector3 base = { std::cos( a ) * out, 0, std::sin( a ) * out };
+            const Vector3 top = { base.x + std::cos( a ) * lean, h, base.z + std::sin( a ) * lean };
+            m.tube( base, top, 0.05f, 3, i % 2 ? rgb( 132, 176, 74 ) : rgb( 112, 158, 62 ) );
+            for ( int k = 0; k < 4; ++k )
             {
-                const Vector3 p = Vector3Lerp( base, top, 0.75f + 0.08f * k );
-                m.tri( p, Vector3Add( p, Vector3{ r.range( -1.2f, 1.2f ), -0.3f, r.range( -1.2f, 1.2f ) } ),
-                       Vector3Add( p, Vector3{ r.range( -0.4f, 0.4f ), 0.2f, r.range( -0.4f, 0.4f ) } ),
-                       rgb( 90, 150, 60 ) );
+                const Vector3 p = Vector3Lerp( base, top, 0.62f + 0.12f * static_cast<float>( k ) );
+                const float   q = 2.39996f * static_cast<float>( k ) + a;
+                const Vector3 d = { std::cos( q ), 0, std::sin( q ) }, side = { -d.z * 0.2f, 0, d.x * 0.2f };
+                const Vector3 knee = { p.x + d.x * 0.3f, p.y + 0.3f, p.z + d.z * 0.3f };
+                const Vector3 tip = { p.x + d.x * 0.95f, p.y - 0.4f, p.z + d.z * 0.95f };
+                m.tri( Vector3Subtract( knee, side ), Vector3Add( knee, side ), tip, rgb( 112, 166, 66 ) );
+                m.tri( Vector3Add( knee, side ), Vector3Subtract( knee, side ), p, rgb( 92, 144, 58 ) );
             }
         }
     }

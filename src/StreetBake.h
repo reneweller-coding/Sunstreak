@@ -34,6 +34,7 @@ struct StreetSite
     bool            m_reserved = false;   ///< a scene of street life has the pavement
     const BiomeDef *m_rule = nullptr;   ///< the place of this side
     SeasonLook      m_season{};         ///< what the season does here
+    int             m_month = 5;        ///< 0..11, for the species of data/flora.txt that blossom or bear
     const Festival *m_festival = nullptr;   ///< the festival whose lights the trees wear (with m_festive)
     FestiveBake    *m_festive = nullptr;    ///< who puts them up
 
@@ -43,6 +44,17 @@ struct StreetSite
     std::function<bool( long )> m_streetAt;     ///< that segment of this side is a town's street
     std::function<bool( long )> m_crossingAt;   ///< a cross street meets the road there on this side
 };
+
+/**
+ * @brief The colour of a street tree's leaves at a place and month, blossom included.
+ * @param[in]     species  the tree
+ * @param[in,out] look     the season; what the colour already says is taken out of it
+ * @param[in]     hash     the tree's number
+ * @param[in]     month    0..11 by the calendar
+ * @param[in]     place    where
+ * @return the colour
+ */
+Color streetLeaf( TreeE species, SeasonLook &look, uint64_t hash, int month, const BiomeDef &place );
 
 /**
  * @brief Puts up the street lamp of a segment's side as the place builds it.
@@ -65,6 +77,23 @@ void bakeStreetLamp( const StreetSite &site, const Models &models, uint8_t tone,
  */
 void bakeStreet( const StreetSite &site, const Models &models, MeshBuilder &near, MeshBuilder &far,
                  std::vector<Collider> &colliders );
+
+/**
+ * @brief Plants a street tree as the month and the place have it: in leaf, in blossom or bare.
+ * @param[in,out] near    what is drawn close by
+ * @param[in,out] far     what stands for it from afar
+ * @param[in]     species which tree (not PALM)
+ * @param[in]     h       its hash (shape and shade)
+ * @param[in]     month   0..11
+ * @param[in]     place   where
+ * @param[in]     look    what the season does here
+ * @param[in]     foot    where it stands
+ * @param[in]     yaw     its turn
+ * @param[in]     scale   its size
+ * @param[in]     bright  its brightness
+ */
+void appendStreetTree( MeshBuilder &near, MeshBuilder &far, TreeE species, uint64_t h, int month, const BiomeDef &place,
+                       SeasonLook look, Vector3 foot, float yaw, float scale, float bright );
 
 /**
  * @brief A street tree's mesh, standing on the origin; its leaves in key colour A, fruit in key colour B.

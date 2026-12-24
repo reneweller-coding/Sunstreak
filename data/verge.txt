@@ -13,25 +13,25 @@
 # in both hemispheres, so a line for the southern hemisphere names its own months. LOOK is a name of the table in
 # src/Verge.cpp: grass_green grass_lush grass_dry grass_brown grass_gold tuft_dry cotton_grass flowers_red flowers_blue
 # flowers_white flowers_yellow flowers_orange flowers_pink flowers_purple lupin_blue lupin_pink heather lavender_wild broom
-# scrub fern broadleaf (and, for fresh water) reeds cattails lilies lilies_pink lotus papyrus. SHARE is 0..1 how thickly
+# gorse spinifex pampas grass_lawn marram bluebells ramsons desert_orange desert_yellow desert_purple cow_parsley foxglove mushrooms leaves_fallen petals_pink petals_violet hyacinth bamboo_grass ginger protea pads scrub fern broadleaf (and, for fresh water) reeds cattails lilies lilies_pink lotus papyrus. SHARE is 0..1 how thickly
 # it grows (the shares of the lines that fit a place and month add up: one is a full verge, a desert has 0.4); the plants
 # of the lines of a place are picked by their shares. OPTIONs: wet (not in an arid climate), above=N and below=N (metres
 # above the sea), and the climate words dry (arid only), humid (tropical only), mild (temperate only), cool (cold only).
 
 # --- Everywhere: the grass of the season
-grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 3-5 | grass_lush | 0.55 | mild
-grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 6-8 | grass_green | 0.50 | mild
-grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 9-11 | grass_brown | 0.45 | mild
-grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 12,1,2 | grass_brown | 0.30 | mild
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO, -country:ENGLAND, -country:SCOTLAND, -country:WALES, -country:IRELAND, -country:NORTHERN IRELAND, -country:JAPAN, -country:SWITZERLAND | 3-5 | grass_lush | 0.55 | mild
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO, -country:ENGLAND, -country:SCOTLAND, -country:WALES, -country:IRELAND, -country:NORTHERN IRELAND, -country:JAPAN, -country:SWITZERLAND | 6-8 | grass_green | 0.50 | mild
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO, -country:ENGLAND, -country:SCOTLAND, -country:WALES, -country:IRELAND, -country:NORTHERN IRELAND, -country:JAPAN, -country:SWITZERLAND | 9-11 | grass_brown | 0.45 | mild
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO, -country:ENGLAND, -country:SCOTLAND, -country:WALES, -country:IRELAND, -country:NORTHERN IRELAND, -country:JAPAN, -country:SWITZERLAND | 12,1,2 | grass_brown | 0.30 | mild
 grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 9-11 | grass_lush | 0.55 | mild
 grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 12,1,2 | grass_green | 0.50 | mild
 grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 3-5 | grass_brown | 0.45 | mild
 grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 6-8 | grass_brown | 0.30 | mild
-grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 6-9 | grass_green | 0.40 | cool
-grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO | 10-5 | grass_brown | 0.25 | cool
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO, -country:ENGLAND, -country:SCOTLAND, -country:WALES, -country:IRELAND, -country:NORTHERN IRELAND, -country:JAPAN, -country:SWITZERLAND | 6-9 | grass_green | 0.40 | cool
+grass | all, -country:AUSTRALIA, -country:NEW ZEALAND, -country:ARGENTINA, -country:CHILE, -country:URUGUAY, -country:SOUTH AFRICA, -country:LESOTHO, -country:ENGLAND, -country:SCOTLAND, -country:WALES, -country:IRELAND, -country:NORTHERN IRELAND, -country:JAPAN, -country:SWITZERLAND | 10-5 | grass_brown | 0.25 | cool
 grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 12-3 | grass_green | 0.40 | cool
 grass | country:AUSTRALIA, country:NEW ZEALAND, country:ARGENTINA, country:CHILE, country:URUGUAY, country:SOUTH AFRICA, country:LESOTHO | 4-11 | grass_brown | 0.25 | cool
-grass | all | all | grass_lush | 0.50 | humid
+grass | all, -country:ENGLAND, -country:SCOTLAND, -country:WALES, -country:IRELAND, -country:NORTHERN IRELAND, -country:JAPAN, -country:SWITZERLAND | all | grass_lush | 0.50 | humid
 dry tufts | all | all | tuft_dry | 0.35 | dry
 scrub | all | all | scrub | 0.12 | dry
 dry grass | all | all | grass_dry | 0.12 | dry
@@ -103,6 +103,18 @@ bracken | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, cou
 cotton grass | country:ICELAND, country:NORWAY, country:SWEDEN, country:FINLAND, country:RUSSIA, country:GREENLAND, country:ALASKA, country:CANADA, country:SCOTLAND, country:MONGOLIA | 6-8 | cotton_grass | 0.35 | cool
 cotton grass | region:USA/ALASKA, region:CANADA/YUKON, region:CANADA/NUNAVUT, region:CANADA/NEWFOUNDLAND AND LABRADOR | 6-8 | cotton_grass | 0.40
 
+# --- What is a land's own
+
+gorse | country:SCOTLAND, country:IRELAND, country:WALES, country:ENGLAND, country:NORTHERN IRELAND | 3-6 | gorse | 0.18
+gorse | region:FRANCE/BRITTANY, country:PORTUGAL, region:SPAIN/GALICIA | 1-5 | gorse | 0.20
+spinifex | region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/SOUTH AUSTRALIA, region:AUSTRALIA/QUEENSLAND | all | spinifex | 0.35 | dry
+pampas grass | country:ARGENTINA, country:URUGUAY, country:CHILE | all | pampas | 0.15 | mild
+pampas grass | region:USA/CALIFORNIA, country:NEW ZEALAND | 8-12 | pampas | 0.05 | mild
+bamboo grass | country:JAPAN, country:SOUTH KOREA, country:TAIWAN, region:CHINA/SICHUAN, region:CHINA/YUNNAN | all | bamboo_grass | 0.20
+wild ginger | country:MALAYSIA, country:INDONESIA, country:THAILAND, country:PAPUA NEW GUINEA, country:HAWAII, region:USA/HAWAII, region:INDIA/KERALA, country:SRI LANKA, country:COSTA RICA, country:FIJI | all | ginger | 0.10 | humid
+proteas | country:SOUTH AFRICA, country:LESOTHO | all | protea | 0.10
+prickly pear | country:MEXICO, country:MOROCCO, country:TUNISIA, country:MALTA, region:ITALY/SICILY, region:SPAIN/ANDALUSIA, region:USA/ARIZONA, region:USA/TEXAS, region:USA/NEW MEXICO, country:PERU, country:BOLIVIA, country:ERITREA, country:ETHIOPIA | all | pads | 0.07
+
 # --- At fresh water: reeds, cattails, water lilies, lotus, papyrus (lakes, rivers, ponds, the rivers under bridges)
 
 reeds | all | all | reeds | 0.55
@@ -116,3 +128,29 @@ lotus | fleet:EAST_ASIA | 6-9 | lotus | 0.40
 lotus | country:AUSTRALIA | 11-3 | lotus | 0.15 | humid
 papyrus | country:EGYPT | all | papyrus | 0.50
 papyrus | country:KENYA, country:UGANDA, country:TANZANIA, country:ETHIOPIA, country:RWANDA, country:BURUNDI, country:SUDAN, country:SOUTH SUDAN, country:ZAMBIA, country:DR CONGO, country:MALAWI | all | papyrus | 0.45
+
+# --- Short, mown verges
+lawn | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND, country:JAPAN, country:SWITZERLAND | 3-11 | grass_lawn | 0.70
+lawn | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:NORTHERN IRELAND, country:JAPAN, country:SWITZERLAND | 12,1,2 | grass_brown | 0.30
+marram | country:NETHERLANDS, country:DENMARK, region:GERMANY/SCHLESWIG-HOLSTEIN, region:ENGLAND/EAST OF ENGLAND | all | marram | 0.30
+
+# --- Spring woods and summer lanes
+bluebells | country:ENGLAND, country:WALES, country:SCOTLAND, country:IRELAND, country:BELGIUM | 4-5 | bluebells | 1.00 | mild
+wild garlic | country:ENGLAND, country:GERMANY, country:AUSTRIA, country:FRANCE | 4-5 | ramsons | 0.15 | mild
+cow parsley | country:ENGLAND, country:IRELAND, country:GERMANY, country:NETHERLANDS, country:DENMARK, country:FRANCE | 5-6 | cow_parsley | 0.15 | mild
+foxgloves | country:ENGLAND, country:SCOTLAND, country:WALES, country:IRELAND, country:GERMANY, country:NORWAY | 6-7 | foxglove | 0.10 | mild
+mushrooms | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN | 9-10 | mushrooms | 0.05 | mild | wet
+
+# --- What has fallen
+autumn leaves | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA, country:JAPAN, country:SOUTH KOREA | 10-11 | leaves_fallen | 0.25 | mild
+fallen blossom | country:JAPAN, country:SOUTH KOREA | 4 | petals_pink | 0.30
+fallen jacaranda | country:SOUTH AFRICA, country:PARAGUAY | 10-11 | petals_violet | 0.25
+
+# --- The desert in bloom: only in its weeks
+namaqualand daisies | place:NAMAQUALAND | 8-9 | desert_orange | 1.00
+namaqualand yellow | place:NAMAQUALAND | 8-9 | desert_yellow | 0.50
+namaqualand vygies | place:NAMAQUALAND | 8-9 | desert_purple | 0.20
+desert in bloom | place:ATACAMA | 9-10 | desert_purple | 1.00
+desert gold | region:USA/CALIFORNIA | 3 | desert_yellow | 0.15 | dry
+
+water hyacinth | country:INDIA, country:BANGLADESH, country:THAILAND, country:VIETNAM, country:CAMBODIA, country:MYANMAR | all | hyacinth | 0.20

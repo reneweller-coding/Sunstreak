@@ -32,7 +32,7 @@ enum class TreeE : uint8_t
     FLAMETREE,   ///< flame tree: a flat umbrella, red-orange in bloom
     POPLAR,      ///< tall columnar poplar
     WILLOW,      ///< weeping willow
-    COUNT        ///< the number of species
+    COUNT        ///< the number of species; above it stand those of data/flora.txt (COUNT + their number)
 };
 
 constexpr uint8_t WiresTangle = 1;   ///< thick bundles, tangles and coils

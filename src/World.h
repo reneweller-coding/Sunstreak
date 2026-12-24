@@ -257,7 +257,6 @@ public:
      */
     static float terrainHeight( const Track &track, long index, float lateral, const Terrain &terrain, float edge );
 
-private:
     /**
      * @brief Bakes one chunk (thread-safe: reads only the models and the given track).
      * @param[in,out] track  the track (generated further when needed)
@@ -265,7 +264,6 @@ private:
      */
     void buildChunk( Track &track, BakedChunk &c ) const;
 
-public:
     SeasonClock
         m_seasons;   ///< how the seasons run (set while the worker stands still: before building, after clear())
 

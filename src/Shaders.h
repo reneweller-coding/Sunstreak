@@ -40,6 +40,7 @@ out vec2 vMat;
 out float vShade;
 out vec3 vFlat;
 out vec2 vPave;
+out vec3 vLeaf;
 void main()
 {
     mat4 model = instanced > 0.5 ? instanceTransform : matModel;
@@ -96,6 +97,8 @@ void main()
     vNormal = mat3(model) * ln;
     vColor = vertexColor;
     vMat = vertexTexCoord;
+    // Where a leaf lies on its mesh, before wind and bend: its pattern stays with it.
+    vLeaf = vertexPosition;
     gl_Position = matProjection * matView * wp;
 }
 )";
@@ -109,6 +112,7 @@ in vec2 vMat;
 in float vShade;
 in vec3 vFlat;
 in vec2 vPave;
+in vec3 vLeaf;
 vec3 paving(vec3 a, vec2 mat, vec2 p, vec2 width);
 uniform mat4 lightVP;
 uniform sampler2D shadowMap;
@@ -150,6 +154,12 @@ out vec4 finalColor;
 float airThick(float dist)
 {
     return 1.0 + (airHaze < 0.0 ? airHaze : airHaze * smoothstep(250.0, 600.0, dist));
+}
+// A soft blot between -1 and 1 that runs smoothly over a surface: bent waves multiplied.
+float leafBlot(vec3 q)
+{
+    float d = sin(q.x + 1.7 * sin(q.y * 0.71)) * sin(q.y * 0.93 + 1.7 * sin(q.z * 0.67)) * sin(q.z * 1.07 + 1.7 * sin(q.x * 0.83));
+    return clamp(d * 2.2, -1.0, 1.0);
 }
 float roomHash(float n)
 {
@@ -252,6 +262,38 @@ void main()
     // (Leaves that stand out of a round crown carry its normal: seen from behind they keep its light.)
     if (!gl_FrontFacing && dot(n, camPos - vPos) < 0.0) n = -n;
     vec3 base = pow(vColor.rgb, vec3(2.2));
+    // Leaves (MeshBuilder::leaves): dapples of leaf size, a rim that dissolves leaf by leaf so that no edge of a triangle
+    // shows, a frond cut into leaflets. Both sizes of pattern fade out as they come down to pixels, so nothing shimmers.
+    bool leaf = vMat.x < -0.01 && vMat.x > -0.49;
+    float leafRim = 0.0;
+#ifdef LEAVES
+    if (leaf)
+    {
+        vec3 toEye = camPos - vPos;
+        float away = length(toEye);
+        float pixel = away * 0.0016;   // the metres one pixel covers there
+        // Two sizes of soft round blots lying over each other (periods of 0.17 and 0.45 m); no straight edge.
+        float fine = 1.0 - smoothstep(0.2, 0.45, pixel / 0.17);
+        float clump = 1.0 - smoothstep(0.2, 0.45, pixel / 0.45);
+        float df = leafBlot(vLeaf * 37.0);
+        float dc = leafBlot(vLeaf.zxy * 14.0 + 1.7);
+        if (vMat.x > -0.05)
+        {
+            leafRim = 1.0 - smoothstep(0.1, 0.85, abs(dot(n, toEye / max(away, 0.001))));
+            // (The underside is as ragged as the top.)
+            float rag = leafRim + 0.2 * clamp(-n.y, 0.0, 1.0) * step(0.3, leafRim);
+            if (0.5 + 0.5 * df < (rag - 0.12) * 0.85 * fine || 0.5 + 0.5 * dc < (rag - 0.34) * clump) discard;
+        }
+        else
+        {
+            float along = (-vMat.x - 0.08) / 0.37;
+            float across = vMat.y / 0.09;
+            float slit = fract(along * 17.0 - across * 1.6);
+            if (across > 0.2 && slit < across * 0.6 * (1.0 - smoothstep(0.3, 0.8, pixel * 5.0))) discard;
+        }
+        base *= 1.0 + 0.17 * df * fine + 0.13 * dc * clump;
+    }
+#endif
     float paved = step(vMat.x, -999.5);
     float cobbles = step(vMat.x, -1.5) * (1.0 - paved);
     float ground = step(vMat.x, -0.5) * (1.0 - cobbles) * (1.0 - paved);
@@ -279,7 +321,7 @@ void main()
         float low = 1.0 - smoothstep(0.1, 1.05, vFlat.y - grimeBase);
         base = mix(base, grimeColor, grime * (0.18 + 0.67 * low));
     }
-    float gloss = pane ? (paneLit ? 0.0 : 0.95) : vMat.y;
+    float gloss = pane ? (paneLit ? 0.0 : 0.95) : leaf ? 0.0 : vMat.y;
     vec2 paveWidth = fwidth(vPave);
     if (paved > 0.5)
     {
@@ -358,6 +400,12 @@ void main()
     col = mix(col, skyColor, clamp(fres, 0.0, 0.85));
     col += vec3(1.0, 0.9, 0.75) * hl * g * 0.6;
     col += base * emissive * 3.5;
+    if (leaf)
+    {
+        // The sun shines through the leaves seen against it, most through the thin rim.
+        float through = pow(max(dot(-V, sunDir), 0.0), 4.0);
+        col += base * vec3(1.15, 1.1, 0.6) * sunColor * through * (0.7 + 1.1 * leafRim) * clouded * shade;
+    }
 
     if (cobbles > 0.5)
     {
