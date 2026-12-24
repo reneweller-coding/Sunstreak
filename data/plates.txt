@@ -1,59 +1,1345 @@
-# Number plates of the world. A small working set; the full table replaces this file.
-# plate WHERE | PATTERN[:WEIGHT] ... | SHAPE | face RRGGBB [rear RRGGBB] ink RRGGBB [rim RRGGBB] [fade RRGGBB] | DECOR; ... | for KIND ... [share N]
-#   @ local code, A letter, 9 digit, 1 digit 1..9, ~ script letter, _ gap, * seal, / second line, $ region name
-# letters WHERE | LETTERS [| script X Y Z]
-# code WHERE | CODE:WEIGHT ...
-# visitors WHERE | COUNTRY:PERCENT ...
-# never | GROUPS
+# The number plates of the world.
+#
+#   plate WHERE | PATTERN[:WEIGHT] ... | SHAPE | face RRGGBB [rear RRGGBB] ink RRGGBB [rim RRGGBB] [fade RRGGBB] | DECOR; DECOR | for KIND ... [share N]
+#   letters WHERE | LETTERS [| script X Y Z ...]
+#   code WHERE | CODE:WEIGHT ...
+#   visitors WHERE | COUNTRY:PERCENT ...
+#   never | GROUP ...
+#
+# WHERE: the most particular line wins, of equals the first. KIND (none: private cars and the rest): car truck taxi
+# bus kei electric two-wheeler. PATTERN, without spaces: @ the local code, A a letter, 9 a digit, 1 a digit 1 to 9,
+# ~ a letter of the script list, _ a gap, * the seal's place, / a second line, $ the region's name, \X the letter X
+# itself; every other character stands for itself. SHAPE: long wide half cn square small.
+#
+# The formats are the present standard series, simplified; facts after the English Wikipedia's articles on each
+# country's vehicle registration plates and from general knowledge. "# from memory": not checked against a source; "# unconfirmed": the article gave no
+# answer for what the comment names.
+# Original drawings only: no coats of arms, no slogans.
 
-plate all | AA_999 | long | face F0F0EC ink 18181C |
-plate fleet:NORTH_AMERICA | 1AAA999 | wide | face F0F0EC ink 1A2450 | sticker corner C8302A
-plate fleet:ARABIA | 99999 | long | face F0F0EC ink 18181C |
+letters all | ABCDEFGHJKLMNPRSTUVWXYZ
 
-plate country:GERMANY | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F0F0EC ink 141416 rim 141416 | band left 003399 D stars; seal C8302A E8C020; tuv
-plate country:GERMANY | @*AA_99 | small | face F0F0EC ink 141416 rim 141416 | band left 003399 D stars; seal C8302A E8C020; tuv | for two-wheeler
-code country:GERMANY | B:8 HH:5 M:5 K:4 F:3 S:3 H:2 D:2 L:2
-code place:BREMEN | HB:78 OHZ:7 VER:6 DEL:5 OL:4
-code region:GERMANY/BAVARIA | M:40 N:10 A:8 R:6 WÜ:5 RO:5 TÖL:4 FÜ:4
-visitors country:GERMANY | NETHERLANDS:1 POLAND:2 DENMARK:1
+# ---------------------------------------------------------------------------------------------- Europe
 
-plate country:FRANCE | AA-999-AA | long | face F0F0EC ink 141416 | band left 003399 F stars; band right 003399; code right
-code country:FRANCE | 75:20 69:10 13:10 59:8 33:6 31:6
+# Germany: EU band, inspection disc and state seal behind, the district first; electric cars end in E.
+letters country:GERMANY | ABCDEFGHJKLMNPRSTUVWXYZ
+plate country:GERMANY | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal F2F2EC 2E5AA8; tuv; emboss
+plate country:GERMANY | @*AA_999E:5 @*A_999E:2 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal F2F2EC 2E5AA8; tuv; emboss | for electric share 5
+plate country:GERMANY | @*/AA_99:5 @*/A_999:3 | small | face F2F2EC ink 141414 rim 141414 | seal F2F2EC 2E5AA8; tuv; emboss | for two-wheeler
+plate region:GERMANY/BREMEN | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal F2F2EC C8102E; tuv; emboss
+plate region:GERMANY/HAMBURG | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal C8102E F2F2EC; tuv; emboss
+plate region:GERMANY/BERLIN | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal F2F2EC C8102E; tuv; emboss
+plate region:GERMANY/BAVARIA | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal F2F2EC 0098D4; tuv; emboss
+plate region:GERMANY/BADEN-WURTTEMBERG | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal 141414 F7C800; tuv; emboss
+plate region:GERMANY/LOWER SAXONY | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal C8102E F7C800; tuv; emboss
+plate region:GERMANY/NORTH RHINE-WESTPHALIA | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal 00703C F2F2EC; tuv; emboss
+plate region:GERMANY/RHINELAND-PALATINATE | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal 141414 C8102E; tuv; emboss
+plate region:GERMANY/SCHLESWIG-HOLSTEIN | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal 003399 C8102E; tuv; emboss
+plate region:GERMANY/MECKLENBURG-VORPOMMERN | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal 003399 F7C800; tuv; emboss
+plate region:GERMANY/SAARLAND | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal 141414 C8102E; tuv; emboss
+plate region:GERMANY/SAXONY | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal F2F2EC 00703C; tuv; emboss
+plate region:GERMANY/SAXONY-ANHALT | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal F7C800 141414; tuv; emboss
+plate region:GERMANY/BRANDENBURG | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal C8102E F2F2EC; tuv; emboss
+plate region:GERMANY/THURINGIA | @*AA_999:5 @*A_9999:3 @*AA_99:2 @*AA_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 D stars; seal F2F2EC C8102E; tuv; emboss
 
-plate country:ITALY | AA_999AA | long | face F0F0EC ink 141416 | band left 003399 I stars; band right 003399; code right
-code country:ITALY | RM:25 MI:25 NA:10 TO:10 FI:8 BO:6
-visitors country:ITALY | GERMANY:2 AUSTRIA:1
+# Austria: red-white-red lines, district, the state's colours in a shield, black letters.
+plate country:AUSTRIA | @*999_AA:6 @*9999_A:3 @*99_AAA:1 | long | face F2F2EC ink 141414 | band left 003399 A stars; line top C8102E; line bottom C8102E; shield right C8102E F2F2EC C8102E; emboss
+plate place:VIENNA | @*99999_A:5 @*9999_AA:3 | long | face F2F2EC ink 141414 | band left 003399 A stars; line top C8102E; line bottom C8102E; shield right C8102E F2F2EC; emboss
+plate place:GROSSGLOCKNER | @*999_AA:6 @*99_AAA:2 | long | face F2F2EC ink 141414 | band left 003399 A stars; line top C8102E; line bottom C8102E; shield right C8102E F2F2EC; emboss
+plate country:AUSTRIA | @*999_AA | long | face F2F2EC ink 00703C | band left 003399 A stars; line top C8102E; line bottom C8102E; emboss | for electric share 6
+plate country:AUSTRIA | @*/999_AA | small | face F2F2EC ink 141414 | line top C8102E; line bottom C8102E | for two-wheeler
 
-plate country:ENGLAND | AA99_AAA | long | face F0F0EC rear FACE1E ink 141416 |
+# Switzerland: canton letters and a number, the white cross behind at the left, the canton's colours at the right.
+plate country:SWITZERLAND | @*_999999:4 @*_99999:4 @*_9999:1 | long | face F2F2EC ink 141414 | shield left C8102E F2F2EC; shield right 003399 F2F2EC; emboss
+plate place:FURKA PASS | @*_99999:2 @*_9999:1 | long | face F2F2EC ink 141414 | shield left C8102E F2F2EC; shield right F7C800 141414; emboss
+plate place:LAVAUX | @*_999999:3 @*_99999:2 | long | face F2F2EC ink 141414 | shield left C8102E F2F2EC; shield right F2F2EC 00703C; emboss
+plate place:SWISS ALPS | @*_999999:3 @*_99999:2 | long | face F2F2EC ink 141414 | shield left C8102E F2F2EC; shield right C8102E F7C800; emboss
+plate country:SWITZERLAND | @/99999 | small | face F2F2EC ink 141414 | shield left C8102E F2F2EC | for two-wheeler
+plate country:LIECHTENSTEIN | FL*99999:4 FL*9999:2 | long | face 141414 ink F2F2EC | seal 003399 C8102E
 
-plate country:SWITZERLAND | @*999999:3 @*99999:2 | long | face F0F0EC ink 141416 | shield left D52B1E FFFFFF; shield right F0F0EC 1A4A9A D52B1E
-code country:SWITZERLAND | ZH:30 BE:20 VD:12 GE:10 LU:8 SG:8
+# France: the same AA-999-AA all over the country, blue bands both sides, the department chosen by the owner.
+letters country:FRANCE | ABCDEFGHJKLMNPQRSTVWXYZ
+plate country:FRANCE | AA-999-AA | long | face F2F2EC ink 141414 | band left 003399 F stars; band right 003399; code right; emboss
+plate country:FRANCE | AA/999AA | small | face F2F2EC ink 141414 | band left 003399 F stars; code right | for two-wheeler
+plate country:MONACO | A999:2 9999:6 999A:1 | long | face F2F2EC ink 3A7BD5 rim 3A7BD5 | shield left C8102E F2F2EC; emboss
+plate country:ANDORRA | A9999 | long | face F2F2EC ink 141414 | band left F2F2EC AND ink 141414; shield left 0047AB F7C800 C8102E; band bottom F2F2EC ANDORRA ink 0047AB; emboss
 
-plate country:AUSTRIA | @*999_AA | long | face F0F0EC ink 141416 | line top C8102E; line bottom C8102E; band left 003399 A stars; shield right C8102E FFFFFF
-code country:AUSTRIA | W:30 G:12 L:12 S:10 I:10
+# Italy: AA 000 AA between two blue bands, the province at the right.
+letters country:ITALY | ABCDEFGHJKLMNPRSTVWXYZ
+plate country:ITALY | AA_999_AA | long | face F2F2EC ink 141414 | band left 003399 I stars; band right 003399; code right; emboss
+plate country:ITALY | AA/99999 | small | face F2F2EC ink 141414 | band left 003399 I stars; band right 003399 | for two-wheeler
+plate country:SAN MARINO | A9999 | long | face F2F2EC ink 0063B0 | shield left 0063B0 F2F2EC; emboss | share 60
+plate country:SAN MARINO | A9999 | long | face F2F2EC ink 4FA8E0 | band left 4FA8E0 RSM; shield right 4FA8E0 F2F2EC; emboss | share 40
+plate country:VATICAN | CV_99999:6 SCV_99999:2 | long | face F2F2EC ink 141414 | shield left F7C800 F2F2EC; emboss
+plate country:MALTA | AAA_999 | long | face F2F2EC ink 141414 | band left 003399 M stars; emboss
+plate country:MALTA | T\AXI_999M | long | face F2F2EC ink 141414 | band left 003399 M stars; emboss | for taxi
 
-plate country:JAPAN | @_500/~_99-99 | half | face F0F0EC ink 146E3C |
-plate country:JAPAN | @_580/~_99-99 | half | face FACE1E ink 141416 | | for kei
-plate country:JAPAN | @_100/~_99-99 | half | face 146E3C ink F0F0EC | | for truck taxi bus
-letters country:JAPAN | ABCDE | script さ す せ そ た ち つ て と な に ぬ ね の は ひ ふ ほ ま み む め も や ゆ ら り る ろ
-code country:JAPAN | 品川:20 横浜:12 名古屋:8 大阪:10 京都:6 札幌:6
+# Spain and Portugal: no place in the number.
+letters country:SPAIN | BCDFGHJKLMNPRSTVWXYZ
+plate country:SPAIN | 9999_AAA | long | face F2F2EC ink 141414 | band left 003399 E stars; emboss
+plate country:SPAIN | 9999_AAA | long | face 0057B7 ink F2F2EC | band left 003399 E stars; emboss | for taxi
+plate country:SPAIN | 9999/AAA | small | face F2F2EC ink 141414 | band left 003399 E stars | for two-wheeler
+plate country:PORTUGAL | AA_99_AA | long | face F2F2EC ink 141414 | band left 003399 P stars; emboss | share 45
+plate country:PORTUGAL | 99-AA-99 | long | face F2F2EC ink 141414 | band left 003399 P stars; band right F7C800; emboss | share 55
 
-plate country:CHINA | @·A9999 | cn | face 1D4FA8 ink F6F6F2 rim F6F6F2 |
-plate country:CHINA | @·A9999 | cn | face F0C020 ink 141416 rim 141416 | | for truck bus
-plate country:CHINA | @·D99999 | cn | face F0F0EC ink 141416 fade 5AC46A | | for electric share 30
-code country:CHINA | 京A:20 沪A:20 粤B:15 川A:10 浙A:10 苏A:10
+# The Low Countries: yellow in the Netherlands and Luxembourg, red letters in Belgium.
+letters country:NETHERLANDS | BDFGHJKLNPRSTVXZ
+plate country:NETHERLANDS | AA-999-A:3 A-999-AA:2 99-AAA-9:2 AAA-99-A:2 9-AAA-99:2 99-AA-AA:4 | long | face F7C800 ink 141414 | band left 003399 NL stars; emboss
+plate country:NETHERLANDS | AAA-99-A:1 A-999-AA:1 | long | face 8FD0F0 ink 141414 | band left 003399 NL stars; emboss | for taxi
+plate country:NETHERLANDS | AA/99AA | small | face F7C800 ink 141414 | band left 003399 NL stars | for two-wheeler
+plate country:BELGIUM | 1-AAA-999:6 2-AAA-999:4 | long | face F2F2EC ink A3151A rim A3151A | band left 003399 B stars; emboss
+plate country:BELGIUM | 1-TXA-999 | long | face F2F2EC ink A3151A rim A3151A | band left 003399 B stars; emboss | for taxi
+plate country:BELGIUM | 1-MAA/999 | small | face F2F2EC ink A3151A rim A3151A | band left 003399 B stars | for two-wheeler
+plate country:LUXEMBOURG | AA_9999 | long | face F7C800 ink 141414 | band left 003399 L stars; emboss
 
-plate region:USA/CALIFORNIA | 1AAA999 | wide | face F0F0EC ink 1A2450 | band top F0F0EC CALIFORNIA ink C8302A; sticker corner C8302A
-plate country:USA | AAA_9999 | wide | face F0F0EC ink 1A2450 | band top 1A2450 $ ink F0F0EC; sticker corner C8302A
+# The north: Denmark's red rim, plain white elsewhere.
+plate country:DENMARK | AA_99_999 | long | face F2F2EC ink 141414 rim C8102E | emboss | share 60
+plate country:DENMARK | AA_99_999 | long | face F2F2EC ink 141414 rim C8102E | band left 003399 DK stars; emboss | share 40
+plate country:DENMARK | AA_99_999 | long | face F7C800 ink 141414 rim 141414 | band left 003399 DK stars; emboss | for truck share 100
+plate country:DENMARK | AA/99999 | small | face F2F2EC ink 141414 rim C8102E | emboss | for two-wheeler
+letters country:SWEDEN | ABCDEFGHJKLMNPRSTUWXYZ
+plate country:SWEDEN | AAA_999:4 AAA_99A:3 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 S stars; emboss
+plate country:SWEDEN | AAA_999 | long | face F7C800 ink 141414 rim 141414 | band left 003399 S stars; emboss | for taxi
+plate country:NORWAY | @_99999 | long | face F2F2EC ink 141414 | band left 003399 N; emboss
+plate country:NORWAY | EL_99999:5 EK_99999:3 EV_99999:1 | long | face F2F2EC ink 141414 | band left 003399 N; emboss | for electric share 30
+plate country:NORWAY | @_99999 | long | face 00703C ink 141414 | band left 003399 N; emboss | for truck share 30
+plate country:NORWAY | @_99999 | long | face F2F2EC ink 141414 | band left 003399 N; emboss | for truck share 70
+plate country:NORWAY | @/9999 | small | face F2F2EC ink 141414 | emboss | for two-wheeler
+plate country:FINLAND | AAA-999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 FIN stars; emboss
+plate country:ICELAND | AA_A99:5 AA_999:3 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | flag left H 02529C FFFFFF DC1E35 FFFFFF 02529C; emboss
+plate country:ICELAND | AA_A99:5 AA_999:3 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | flag left H 02529C FFFFFF DC1E35 FFFFFF 02529C; emboss | for truck share 60
+plate country:ICELAND | AA_A99:5 AA_999:3 | long | face F2F2EC ink C8102E rim C8102E | flag left H 02529C FFFFFF DC1E35 FFFFFF 02529C; emboss | for truck share 40
+plate country:GREENLAND | GR_99_999:1 GL_99_999:1 | long | face F2F2EC ink 141414 rim C8102E | emboss
 
-plate country:INDIA | @_AA_9999 | long | face F0F0EC ink 141416 | band left 003399 IND
-plate country:INDIA | @_AA_9999 | long | face FACE1E ink 141416 | band left 003399 IND | for truck taxi bus
-code country:INDIA | DL-1C:20 MH-12:20 RJ-14:15 KA-05:15 UP-32:10
+# The Baltics.
+plate country:ESTONIA | 999_AAA | long | face F2F2EC ink 141414 | band left 003399 EST stars; emboss
+plate country:LATVIA | AA-9999 | long | face F2F2EC ink 141414 | band left 003399 LV stars; emboss
+plate country:LATVIA | TX-9999 | long | face F7C800 ink 141414 | band left 003399 LV stars; emboss | for taxi
+plate country:LITHUANIA | AAA_999 | long | face F2F2EC ink 141414 | band left 003399 LT stars; emboss
+plate country:LITHUANIA | T99999 | long | face F2F2EC ink 141414 | band left 003399 LT stars; emboss | for taxi share 85
+plate country:LITHUANIA | AAA_999 | long | face F7C800 ink 141414 | band left 003399 LT stars; emboss | for taxi share 15
+plate country:LITHUANIA | E\A9999 | long | face F2F2EC ink 141414 | band left 003399 LT stars; emboss | for electric share 4
 
-plate country:BRAZIL | AAA9A99 | long | face F0F0EC ink 141416 | band top 003399 BRASIL; flag right H 009C3B FFDF00 009C3B
+# Britain and Ireland: white in front, yellow behind; the first two letters tell the office.
+letters country:ENGLAND | ABCDEFGHJKLMNOPRSTUVWXYZ
+plate country:ENGLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | emboss | share 80
+plate country:ENGLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 GB stars; emboss | share 20
+plate country:ENGLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | band left 00A651; emboss | for electric share 12
+plate country:ENGLAND | @99/AAA | small | face F7C800 ink 141414 | emboss | for two-wheeler
+letters country:SCOTLAND | ABCDEFGHJKLMNOPRSTUVWXYZ
+plate country:SCOTLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | emboss | share 80
+plate country:SCOTLAND | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 GB stars; emboss | share 20
+letters country:WALES | ABCDEFGHJKLMNOPRSTUVWXYZ
+plate country:WALES | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | emboss | share 80
+plate country:WALES | @\19_AAA:4 @\69_AAA:4 @\22_AAA:1 @\72_AAA:1 @\23_AAA:1 @\24_AAA:1 @\74_AAA:1 | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 GB stars; emboss | share 20
+plate country:NORTHERN IRELAND | A@_9999:6 @_9999:3 | long | face F2F2EC rear F7C800 ink 141414 | emboss
+plate country:IRELAND | 26\1-@-9999:2 26\2-@-9999:1 25\1-@-9999:2 25\2-@-9999:2 24\1-@-9999:2 2\32-@-9999:2 22\1-@-999:1 \1\92-@-9999:2 0\9-@-9999:1 | long | face F2F2EC ink 141414 | band left 003399 IRL stars; emboss
 
-plate country:RUSSIA | A999AA | long | face F0F0EC ink 141416 rim 141416 | code right; flag right H F0F0EC 0039A6 D52B1E
+# Central and eastern Europe.
+letters country:POLAND | ACEFGHJKLMNPRSTUVWXY
+plate country:POLAND | @_99999:4 @_9999A:4 @_9A999:2 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 PL stars; emboss
+plate country:POLAND | @_99999 | long | face 8FD98A ink 141414 rim 141414 | band left 003399 PL stars; emboss | for electric share 2
+plate country:CZECHIA | 1@9_9999:6 1@A_9999:3 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CZ stars; sticker left C8102E; sticker left 00703C; emboss  # unconfirmed: the inspection stickers
+letters country:SLOVAKIA | ABCDEFGHIJKLMNOPRSTUVXYZ
+plate country:SLOVAKIA | @*999AA:6 AA*999AA:3 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 SK stars; seal C8102E 003399; emboss
+plate country:SLOVAKIA | EL*999AA:1 EV*999AA:1 | long | face F2F2EC ink 00703C rim 00703C | band left 003399 SK stars; seal C8102E 003399; emboss | for electric share 3
+plate country:HUNGARY | AAA-999:8 AA*AA-999:2 | long | face F2F2EC ink 141414 | band left 003399 H stars; emboss
+plate country:HUNGARY | TXAA-999 | long | face F7C800 ink 141414 | band left 003399 H stars; emboss | for taxi  # unconfirmed: yellow for taxis
+plate country:SLOVENIA | @*_AA-999:5 @*_99-AAA:4 | long | face F2F2EC ink 141414 rim 00703C | band left 003399 SLO stars; shield left F2F2EC 0047AB C8102E; emboss  # unconfirmed: the serial format
+letters country:CROATIA | ABCDEFGHIJKLMNOPRSTUVZ
+plate country:CROATIA | @*999-AA:5 @*9999-A:3 @*999-A:1 @*9999-AA:1 | long | face F2F2EC ink 141414 | band left 003399 HR stars; shield left C8102E F2F2EC C8102E; emboss
+plate country:CROATIA | @*999-AA:5 @*9999-A:3 | long | face F2F2EC ink 141414 | band left 003399 HR stars; shield left C8102E F2F2EC C8102E; emboss | for truck share 80
+plate country:CROATIA | @*999-AA:5 @*9999-A:3 | long | face F2F2EC ink C8102E | band left 003399 HR stars; shield left C8102E F2F2EC C8102E; emboss | for truck share 20
+letters country:SERBIA | ABCDEFGHIJKLMNOPRSTUVXZ
+plate country:SERBIA | @*999-AA:6 @*9999-AA:3 | long | face F2F2EC ink 141414 | band left 003399 SRB; shield left C8102E 0047AB F2F2EC; emboss
+plate country:SERBIA | @*9999-TX | long | face F2F2EC ink 141414 | band left 003399 SRB; shield left C8102E 0047AB F2F2EC; emboss | for taxi
+plate country:SERBIA | @*/999-AA | small | face F2F2EC ink 141414 | emboss | for two-wheeler
+letters country:BOSNIA | AEJKMOT
+plate country:BOSNIA | A99-A-999 | long | face F2F2EC ink 141414 | band left 003399 BIH; emboss
+plate country:BOSNIA | T\A-999999 | long | face F2F2EC ink 141414 | band left 003399 BIH; emboss | for taxi
+letters country:MONTENEGRO | ABCDEFGHJKLMNPRSTUVZ
+plate country:MONTENEGRO | @*_AA_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 MNE; emboss
+plate country:MONTENEGRO | @*_TX_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 MNE; emboss | for taxi
+plate country:MONTENEGRO | @*_AA_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 MNE; emboss | for truck share 90
+plate country:MONTENEGRO | @*_AA_999 | long | face C8102E ink F2F2EC rim F2F2EC | band left 003399 MNE; emboss | for truck share 10
+plate country:KOSOVO | @*999-AA | long | face F2F2EC ink 141414 | band left 003399 RKS; emboss
+letters country:NORTH MACEDONIA | ABCDEFGHIJKLMNOPRSTUVZ
+plate country:NORTH MACEDONIA | @*9999_AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 NMK; seal C8102E F7C800; emboss
+plate country:NORTH MACEDONIA | @*9999_AA | long | face F7C800 ink 141414 rim 141414 | band left 003399 NMK; seal C8102E F7C800; emboss | for taxi
+plate country:ALBANIA | AA*_999AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 AL; band right 003399; seal C8102E 141414; emboss
+plate country:ALBANIA | AA_999_T | long | face F7C800 ink C8102E rim C8102E | band left 003399 AL; emboss | for taxi
+plate country:ALBANIA | AA/999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+letters country:GREECE | ABEHIKMNOPTXYZ
+plate country:GREECE | @A-9999:5 AAA-9999:1 | long | face F2F2EC ink 141414 | band left 003399 GR stars; emboss
+plate country:GREECE | TAA-9999 | long | face F7C800 ink 141414 | band left 003399 GR stars; emboss | for taxi
+plate country:GREECE | AAA/999 | square | face F2F2EC ink 141414 | band left 003399 GR stars | for two-wheeler
+letters country:CYPRUS | ABEHKMNPTXYZ
+plate country:CYPRUS | AAA_999 | long | face F2F2EC ink 141414 | band left 003399 CY stars; emboss | share 65
+plate country:CYPRUS | AAA_999 | long | face F2F2EC rear F7C800 ink 141414 | band left 003399 CY stars; emboss | share 35
+plate country:CYPRUS | AAA_999 | long | face F7C800 ink 141414 | band left 003399 CY stars; emboss | for taxi truck
+letters country:BULGARIA | ABEKMHOPCTYX
+plate country:BULGARIA | @_9999_AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 BG stars; emboss
+plate country:BULGARIA | E\A_9999_AA | long | face F2F2EC ink 00703C rim 141414 | band left 003399 BG stars; emboss | for electric share 3
+letters country:ROMANIA | ABCDEFGHJKLMNPRSTUVXYZ
+plate country:ROMANIA | @_99_AAA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 RO stars; emboss
+plate country:ROMANIA | @_99_AAA | long | face F2F2EC ink 00703C rim 00703C | band left 003399 RO stars; emboss | for electric share 3
+plate country:MOLDOVA | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 MD; emboss
+letters country:UKRAINE | ABCEHIKMOPTX
+plate country:UKRAINE | @_9999_AA | long | face F2F2EC ink 141414 rim 141414 | band left 0057B7 UA; flag left H 0057B7 FFD700; emboss
+letters country:BELARUS | ABEIKHOPCTX
+plate country:BELARUS | 9999_AA-@ | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss
+plate country:BELARUS | AA_9999-@ | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss | for truck
+plate country:BELARUS | E999_AA-@ | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss | for electric share 3
+plate country:BELARUS | 9T\AX9999 | long | face F2F2EC ink 141414 rim 141414 | flag left H C8313E C8313E 4AA657; emboss | for taxi  # unconfirmed: the taxi series
+
+# Russia: letter, three digits, two letters and the region in its own box with the flag.
 letters country:RUSSIA | ABEKMHOPCTYX
-code country:RUSSIA | 77:25 78:15 16:6 116:6 23:6
+plate country:RUSSIA | A999AA_@ | long | face F2F2EC ink 141414 rim 141414 | flag right H FFFFFF 0039A6 D52B1E; emboss
+plate country:RUSSIA | AA999_@ | long | face F7C800 ink 141414 rim 141414 | flag right H FFFFFF 0039A6 D52B1E; emboss | for taxi bus
+plate country:RUSSIA | 9999AA_@ | square | face F2F2EC ink 141414 rim 141414 | flag right H FFFFFF 0039A6 D52B1E; emboss | for two-wheeler
 
-never | SS SA NS KZ HJ SD ASS SEX FUK
+# Turkey: the province's number, letters, digits.
+letters country:TURKEY | ABCDEFGHIJKLMNOPRSTUVYZ
+plate country:TURKEY | @_AA_999:5 @_A_9999:3 @_AAA_99:2 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 TR; emboss
+plate country:TURKEY | @_T_9999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 TR; emboss | for taxi  # unconfirmed: white for taxis
+plate place:ISTANBUL | @_TAA_99 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 TR; emboss | for taxi  # unconfirmed: white for taxis
+
+# ---------------------------------------------------------------------------------------------- The Caucasus and central Asia
+plate country:GEORGIA | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | band left 003399 GE; flag left H F2F2EC C8102E F2F2EC; emboss | share 75
+plate country:GEORGIA | AAA-999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 GE; flag left H F2F2EC C8102E F2F2EC; emboss | share 25
+plate country:ARMENIA | 99_AA_999 | long | face F2F2EC ink 141414 rim 141414 | flag left H D90012 0033A0 F2A800; emboss
+plate country:AZERBAIJAN | @-AA-999 | long | face F2F2EC ink 141414 rim 141414 | flag left H 00B5E2 EF3340 509E2F; emboss
+plate country:AZERBAIJAN | @-AA-999 | long | face 0057B7 ink F2F2EC rim F2F2EC | flag left H 00B5E2 EF3340 509E2F; emboss | for bus
+plate country:AZERBAIJAN | 99_A/999 | small | face F2F2EC ink 141414 rim 141414 | flag left H 00B5E2 EF3340 509E2F; emboss | for two-wheeler
+plate country:KAZAKHSTAN | 999_AAA_@ | long | face F2F2EC ink 141414 rim 141414 | flag left H 00AFCA FEC50C 00AFCA; emboss
+plate country:KYRGYZSTAN | @_999_AAA | long | face F2F2EC ink 141414 rim 141414 | flag left H E8112D FFEF00 E8112D; emboss
+plate country:UZBEKISTAN | @_A_999_AA:6 @_999_AAA:2 | long | face F2F2EC ink 141414 rim 141414 | flag right H 0099B5 F2F2EC 1EB53A; emboss
+letters country:TAJIKISTAN | ABCDEHJKMOPTXYZ
+plate country:TAJIKISTAN | 9999_AA_@ | long | face F2F2EC ink 141414 rim 141414 | flag left H CC0000 F2F2EC 006600; emboss
+plate country:TAJIKISTAN | 9999_TT_@ | long | face F7862B ink 141414 rim 141414 | flag left H CC0000 F2F2EC 006600; emboss | for taxi bus
+plate country:TURKMENISTAN | AA_9999_@ | long | face F2F2EC ink 141414 rim 141414 | flag left H 00843D 00843D 00843D; emboss
+
+# Mongolia: the province's two letters end the number.
+letters country:MONGOLIA | ABCDEHKMNOPTX | script А Б В Г Д Е К М Н О Р С Т У Х
+plate country:MONGOLIA | 9999_@~ | long | face F2F2EC ink 141414 rim 141414 | shield left C8102E F7C800; emboss
+
+# ---------------------------------------------------------------------------------------------- Western Asia
+# Israel: yellow, black digits, the blue strip.
+plate country:ISRAEL | 999-99-999:7 99-999-99:3 | long | face F7C800 ink 141414 rim 141414 | band left 003399 IL; emboss
+plate country:ISRAEL | 99-999-2\5:3 99-999-2\6:1 | long | face F7C800 ink 141414 rim 141414 | band left 003399 IL; emboss | for taxi
+plate country:ISRAEL | 999-99/999 | square | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+letters country:PALESTINE | ABCDEFGHJKLMN
+plate country:PALESTINE | 9-9999-A | long | face F2F2EC ink 00703C rim 00703C | band right F2F2EC P ink 00703C; emboss | share 40
+plate country:PALESTINE | \6-9999-\92:1 \9-9999-\94:1 \7-9999-\97:1 | long | face F2F2EC ink 00703C rim 00703C | band right F2F2EC P ink 00703C; emboss | share 60
+plate country:PALESTINE | \6-9999-30:1 \9-9999-30:1 | long | face 00703C ink F2F2EC rim F2F2EC | band right 00703C P; emboss | for taxi bus
+
+# Jordan: a small series number, then the running number; public vehicles green.
+letters country:JORDAN | ABDGHJKLMNRSTUY | script ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩
+plate country:JORDAN | \19-99999:5 \29-99999:3 | long | face F2F2EC ink 141414 rim 141414 | band top F2F2EC JORDAN ink 141414; emboss
+plate country:JORDAN | 5\1-9999 | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:JORDAN | 5\6-9999:1 5\8-9999:1 | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for bus
+plate country:JORDAN | 4\1-9999 | long | face F2F2EC ink 141414 rim 141414 | band top F2F2EC JORDAN ink 141414; emboss | for truck share 60
+plate country:JORDAN | 60-9999 | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for truck share 40
+
+letters country:LEBANON | BGKMNOPSTYZ
+plate country:LEBANON | @_999999:4 @_99999:3 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 RL; emboss
+plate country:LEBANON | P_999999 | long | face F2F2EC ink 141414 rim 141414 | band left C8102E RL; emboss | for taxi bus
+
+plate country:SYRIA | 999999 | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC SYR ink 141414; emboss | share 60
+plate country:SYRIA | \29_99999:4 \39_99999:3 \1\2_99999:1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 007A3D F2F2EC 141414; emboss | share 40
+plate country:SYRIA | 5\1_99999 | long | face F2F2EC ink C8102E rim C8102E | flag left H 007A3D F2F2EC 141414; emboss | for taxi bus
+plate country:SYRIA | 8\19_99999 | long | face F2F2EC ink C8102E rim C8102E | flag left H 007A3D F2F2EC 141414; emboss | for truck
+
+# Iraq: the province's number, a letter, the number; taxis red, lorries yellow.
+plate country:IRAQ | @_A_99999:5 @_A_9999:2 | long | face F2F2EC ink 141414 rim 141414 | band left F2F2EC IRQ ink 141414; emboss
+plate country:IRAQ | @_A_99999 | long | face C8102E ink F2F2EC rim F2F2EC | band left C8102E IRQ; emboss | for taxi bus  # unconfirmed: whether the whole plate or only the band is coloured
+plate country:IRAQ | @_A_99999 | long | face F7C800 ink 141414 rim 141414 | band left F7C800 IRQ ink 141414; emboss | for truck  # unconfirmed: whether the whole plate or only the band is coloured
+
+# Iran: two Persian digits, a letter, three digits, the province's number boxed at the right.
+letters country:IRAN | ABDJLMNSTVY | script ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹
+plate country:IRAN | ~~_ب_~~~_@:3 ~~_د_~~~_@:2 ~~_س_~~~_@:2 ~~_ج_~~~_@:1 ~~_م_~~~_@:2 ~~_ن_~~~_@:1 ~~_ی_~~~_@:1 ~~_ص_~~~_@:1 ~~_ط_~~~_@:1 ~~_ق_~~~_@:1 ~~_ل_~~~_@:1 ~~_و_~~~_@:1 ~~_هـ_~~~_@:1 | long | face F2F2EC ink 141414 rim 141414 | band left 0047AB IR; emboss
+plate country:IRAN | ~~_ت_~~~_@ | long | face F7C800 ink 141414 rim 141414 | band left 0047AB IR; emboss | for taxi
+plate country:IRAN | ~~_ع_~~~_@ | long | face F7C800 ink 141414 rim 141414 | band left 0047AB IR; emboss | for truck bus
+
+# ---------------------------------------------------------------------------------------------- Arabia: Arabic and Latin
+letters country:SAUDI ARABIA | ABDEGHJKLNRSTUVXZ | script ا ب ح د ر س ص ط ع ق ك ل م ن ه و ى
+plate country:SAUDI ARABIA | 9999_AAA/~_~_~ | wide | face F2F2EC ink 141414 rim 141414 | band right F2F2EC KSA ink 141414; emboss
+plate country:SAUDI ARABIA | 9999_AAA/~_~_~ | wide | face F2F2EC ink 141414 rim 141414 | band right F7C800 KSA ink 141414; emboss | for taxi bus
+plate country:SAUDI ARABIA | 9999_AAA/~_~_~ | wide | face F2F2EC ink 141414 rim 141414 | band right 0057B7 KSA; emboss | for truck
+plate country:UAE | A_99999:5 A_9999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC UAE ink 141414; emboss | share 60
+plate country:UAE | \19_99999:4 \5_99999:1 | long | face F2F2EC ink 141414 rim 141414 | band left C8102E UAE; emboss | share 40
+plate place:DUBAI | A_99999:5 A_9999:2 | long | face F2F2EC ink 141414 rim 141414 | band left F2F2EC DUBAI ink 141414; emboss
+plate place:DUBAI | 9999 | long | face F7C800 ink 141414 rim 141414 | band left F7C800 DUBAI ink 141414; emboss | for taxi
+plate country:QATAR | 999999:5 99999:2 | long | face F2F2EC ink 141414 rim 141414 | band left 8A1538 QATAR; emboss  # unconfirmed: the band
+plate country:BAHRAIN | 999999:5 99999:2 | long | face F2F2EC ink 1F3F8F rim 1F3F8F | flag left V F2F2EC C8102E C8102E; emboss
+plate country:KUWAIT | 1\1-99999:5 2\1-99999:2 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:KUWAIT | 9\3-99999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:KUWAIT | 9\2-99999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for bus
+plate country:OMAN | 99999_AA:5 9999_A:2 | long | face F7C800 ink 141414 rim 141414 | band left F7C800 OMAN ink 141414; emboss
+plate country:OMAN | 99999_AA | long | face C8102E ink F2F2EC rim F2F2EC | band left C8102E OMAN; emboss | for taxi truck bus
+letters country:YEMEN | ABDHJKMNRSY | script ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩
+plate country:YEMEN | \1/~~~~~ | wide | face F2F2EC ink 141414 rim 141414 | band top 5AB4E6 YEMEN; emboss  # unconfirmed: the colours
+plate country:YEMEN | \1/~~~~~ | wide | face F2F2EC ink 141414 rim 141414 | band top F7C800 YEMEN ink 141414; emboss | for taxi  # unconfirmed: the colours
+plate place:SOCOTRA | \2\2/~~~~ | wide | face F2F2EC ink 141414 rim 141414 | band top 5AB4E6 YEMEN; emboss  # unconfirmed: the colours
+
+# Egypt: Arabic only; the colour of the upper band tells the kind.
+letters country:EGYPT | ABDEGHJKLMNRSTWY | script ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩
+plate country:EGYPT | ~~~~/ق_ط_ب:2 ~~~~/س_ج_ر:2 ~~~/م_ن_و:2 ~~~~/ه_د_ع:1 ~~~/ص_ل_أ:1 | wide | face F2F2EC ink 141414 rim 141414 | band top 5AB4E6 EGYPT ink 141414; emboss
+plate country:EGYPT | ~~~~/ط_ر_ق:1 ~~~~/ر_ص_ب:1 | wide | face F2F2EC ink 141414 rim 141414 | band top F7862B EGYPT ink 141414; emboss | for taxi
+plate country:EGYPT | ~~~~/ن_ق_ل | wide | face F2F2EC ink 141414 rim 141414 | band top C8102E EGYPT; emboss | for truck
+plate country:EGYPT | ~~~~/ر_ح_ل | wide | face F2F2EC ink 141414 rim 141414 | band top 8A8F94 EGYPT ink 141414; emboss | for bus
+
+# Afghanistan: the province in Arabic script, the number; black plate characters on white.
+letters country:AFGHANISTAN | ABCDEFGHJKLMNPRST | script ۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹
+plate country:AFGHANISTAN | @_99999_PRV/~~~~~_ش | half | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:AFGHANISTAN | @_99999_T/~~~~~_ت | half | face F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:AFGHANISTAN | @_99999_B/~~~~~_ب | half | face F7C800 ink 141414 rim 141414 | emboss | for bus
+plate country:AFGHANISTAN | @_99999_L/~~~~~_ل | half | face F2F2EC ink 141414 rim 141414 | emboss | for truck
+
+# ---------------------------------------------------------------------------------------------- South Asia
+# India: white private, yellow commercial, green electric; the state and office first; a blue IND strip.
+letters country:INDIA | ABCDEFGHJKLMNPQRSTUVWXYZ
+plate country:INDIA | @_AA_9999:6 @_A_9999:2 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 IND; emboss
+plate country:INDIA | @_AA_9999 | long | face F7C800 ink 141414 rim 141414 | band left 003399 IND; emboss | for taxi truck bus
+plate country:INDIA | @_AA_9999 | long | face 00703C ink F2F2EC rim F2F2EC | band left 003399 IND; emboss | for electric share 4
+plate country:INDIA | @/AA_9999 | small | face F2F2EC ink 141414 rim 141414 | band left 003399 IND; emboss | for two-wheeler
+
+plate country:PAKISTAN | @-999:5 @-9999:2 | wide | face F2F2EC ink 141414 rim 141414 | line top 00703C; emboss
+plate country:PAKISTAN | @-999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
+plate country:PAKISTAN | @/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate region:PAKISTAN/PUNJAB | @-999:5 @-9999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PUNJAB ink 141414; emboss
+plate region:PAKISTAN/PUNJAB | @-999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PUNJAB ink 141414; emboss | for taxi truck bus
+plate region:PAKISTAN/PUNJAB | @/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate region:PAKISTAN/ISLAMABAD | @-999 | wide | face F2F2EC ink 141414 rim 141414 | band left 0A2A6C ICT; emboss
+plate region:PAKISTAN/GILGIT-BALTISTAN | @-99 | wide | face 141414 ink F2F2EC rim F2F2EC | band left 003399 GB; emboss
+letters country:BANGLADESH | ABCDEFGH | script ০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯
+plate country:BANGLADESH | @_মেট্রো-গ/~~-~~~~:5 @_মেট্রো-খ/~~-~~~~:3 @_মেট্রো-ঘ/~~-~~~~:2 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:BANGLADESH | @_মেট্রো-গ/~~-~~~~ | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | for electric share 1
+plate country:BANGLADESH | @_মেট্রো-ট/~~-~~~~:3 @_মেট্রো-ব/~~-~~~~:2 | wide | face 00703C ink 141414 rim 141414 | emboss | for truck bus taxi
+plate country:BANGLADESH | @_মেট্রো-হ/~~-~~~~ | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+
+# Nepal: the old red plate in Devanagari and the newer white embossed one.
+letters country:NEPAL | ABCDEFGHJKLMNPRSTUVXYZ | script ० १ २ ३ ४ ५ ६ ७ ८ ९
+plate country:NEPAL | @_~~_च/~~~~ | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for car share 70
+plate country:NEPAL | B_AA_9999 | long | face F2F2EC ink 141414 rim 141414 | band left F2F2EC NEP ink 003399; emboss | for car share 30
+plate country:NEPAL | @_~~_प/~~~~ | small | face C8102E ink F2F2EC rim F2F2EC | emboss | for two-wheeler
+plate country:NEPAL | @_~_ज/~~~~ | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:NEPAL | @_~_ख/~~~~ | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck bus
+letters country:BHUTAN | ABCDFGHKLMNPRSTY
+plate country:BHUTAN | BP-\1-A9999:5 BP-2-A9999:2 BP-3-A9999:1 | long | face C8102E ink F2F2EC rim F2F2EC | emboss
+plate country:BHUTAN | BT-\1-A9999 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:SRI LANKA | @_AAA-9999:4 @_AA-9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | shield left C8102E F7C800; emboss
+plate country:SRI LANKA | @/AAA_9999 | small | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:MALDIVES | P_\B1_AA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:MALDIVES | T_\B1_AA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi  # unconfirmed
+plate country:MALDIVES | P_\A0_AA_9999 | small | face 141414 ink F2F2EC rim F2F2EC | emboss | for two-wheeler
+
+# ---------------------------------------------------------------------------------------------- South-East Asia
+# Thailand: letters, number, the province below; taxis yellow, pick-ups green letters.
+letters country:THAILAND | ABCDEFGHJKLMNPRSTUVWXYZ | script ก ข ค ฆ ง จ ฉ ช ฌ ญ ฎ ฐ ณ ด ต ถ ท ธ น บ ป พ ฟ ภ ม ย ร ล ว ศ ษ ส ห ฬ อ ฮ
+plate country:THAILAND | 1~~_9999/$:6 ~~_9999/$:3 | half | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:THAILAND | ท~_9999/$ | half | face F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:THAILAND | 99-9999/$ | half | face F7C800 ink 141414 rim 141414 | emboss | for truck bus
+plate country:THAILAND | 1~~_999/$ | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+# Laos: yellow plate, the province in Lao above, two letters and four digits.
+letters country:LAOS | ABCDEFGHJKLMNPRSTUVWXYZ | script ກ ຂ ຄ ງ ຈ ສ ຊ ຍ ດ ຕ ຖ ທ ນ ບ ປ ຜ ຝ ພ ຟ ມ ຢ ຣ ລ ວ ຫ ອ ຮ
+plate country:LAOS | ກຳແພງນະຄອນ/~~_9999:6 ວຽງຈັນ/~~_9999:2 ຫຼວງພະບາງ/~~_9999:2 | half | face F7B500 ink 141414 rim 141414 | emboss
+plate country:LAOS | ກຳແພງນະຄອນ/ຈ~_9999:6 ວຽງຈັນ/ຈ~_9999:2 ຫຼວງພະບາງ/ຈ~_9999:2 | small | face F7B500 ink 141414 rim 141414 | emboss | for two-wheeler
+# Cambodia: white, blue figures, the province in Khmer below.
+plate country:CAMBODIA | @/2A-9999:5 @/2AA-9999:2 | half | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:CAMBODIA | @/3A-9999 | half | face 0A3A8C ink F2F2EC rim F2F2EC | emboss | for truck bus
+plate country:CAMBODIA | @/1AA-9999 | small | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for two-wheeler
+# Vietnam: province number and series; yellow for commercial vehicles.
+letters country:VIETNAM | ABCDEFGHKLMNPSTUVXYZ
+plate country:VIETNAM | @A-999.99 | long | face F2F2EC ink 141414 rim 141414 | emboss | for car share 65
+plate country:VIETNAM | @A/999.99 | half | face F2F2EC ink 141414 rim 141414 | emboss | for car share 35
+plate country:VIETNAM | @A-999.99 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
+plate country:VIETNAM | @-AA/999.99 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+# Myanmar: region code over the number; black for private cars.
+plate country:MYANMAR | @-99/9A-9999 | half | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:MYANMAR | @-99/AA-9999 | half | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:MYANMAR | @-99/9A-9999 | half | face C8102E ink F2F2EC rim F2F2EC | emboss | for truck bus
+# Malaysia: white on black, the state letter first.
+letters country:MALAYSIA | ABCDEFGHJKLMNPQRSTUVWXY
+plate country:MALAYSIA | @AA_9999:5 @AA_999:2 @A_9999:2 | long | face 141414 ink F2F2EC | emboss
+plate country:MALAYSIA | H@A_9999 | long | face F2F2EC ink 141414 rim 141414 | emboss | for taxi
+plate region:MALAYSIA/SABAH | @A\A_9999:3 @A\B_9999:2 | long | face 141414 ink F2F2EC | emboss
+plate country:SINGAPORE | S\B\A_9999_A:1 SM\A_9999_A:1 SL\A_9999_A:1 SN\A_9999_A:1 | long | face 141414 ink F2F2EC | emboss | for car share 45
+plate country:SINGAPORE | S\B\A_9999_A:2 SM\A_9999_A:2 SL\A_9999_A:2 SN\A_9999_A:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | for car share 55
+plate country:SINGAPORE | SH\A_9999_A | long | face 141414 ink F2F2EC | emboss | for taxi
+plate country:SINGAPORE | F\B\A/9999_A | small | face 141414 ink F2F2EC | emboss | for two-wheeler
+# Indonesia: white with black figures, the area letters first, the validity month below; public yellow.
+plate country:INDONESIA | @_9999_AA:5 @_999_AAA:2 @_9999_AAA:3 | long | face F2F2EC ink 141414 rim 141414 | emboss | share 75
+plate country:INDONESIA | @_9999_AA:5 @_999_AAA:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | share 25
+plate country:INDONESIA | @_9999_AA | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus truck
+plate country:INDONESIA | @_9999_AA | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:PHILIPPINES | AAA_9999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:PHILIPPINES | AAA_9999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus truck
+plate country:PHILIPPINES | 999_AAA | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:EAST TIMOR | 99-999/TLS | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:EAST TIMOR | 99-999/TLS | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus truck  # unconfirmed
+letters country:BRUNEI | ABCDEFGHJKLMNPRSTUVXY
+plate country:BRUNEI | @AA_9999:4 @A_9999:2 | long | face 141414 ink F2F2EC | emboss
+plate country:BRUNEI | @AA_9999 | long | face 00703C ink F2F2EC | emboss | for taxi bus
+
+# ---------------------------------------------------------------------------------------------- East Asia
+# China: blue with white, the province's sign and a city letter; lorries and buses yellow, electric cars green.
+letters country:CHINA | ABCDEFGHJKLMNPQRSTUVWXYZ
+plate country:CHINA | @_99999:5 @_A9999:3 @_999A9:2 | cn | face 0A4BB0 ink F2F2EC rim F2F2EC | emboss
+plate country:CHINA | @_D99999:4 @_F99999:2 | cn | face 8FD98A ink 141414 rim 141414 fade F2F2EC | emboss | for electric share 30
+plate country:CHINA | @_99999:5 @_A9999:3 | cn | face F7C800 ink 141414 rim 141414 | emboss | for truck bus
+plate country:CHINA | @/99999 | small | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+letters region:CHINA/HONG KONG | ABCDEFGHJKLMNPRSTUVWXYZ
+plate region:CHINA/HONG KONG | AA_9999:8 AA_999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+plate region:CHINA/HONG KONG | AA_9999:8 AA_999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | for truck taxi bus
+plate region:CHINA/HONG KONG | AA_9999:8 AA_999:2 | square | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+plate region:CHINA/HONG KONG | AA_9999:8 AA_999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | for electric share 1
+plate region:CHINA/MACAU | M\A-99-99:4 MB-99-99:2 AA-99-99:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate region:CHINA/MACAU | M\A-99-99:4 MB-99-99:2 AA-99-99:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi
+plate region:CHINA/MACAU | M\A-99-99:4 MB-99-99:2 AA-99-99:2 | long | face 141414 ink F7C800 rim F7C800 | emboss | for truck bus
+plate region:CHINA/MACAU | M\A-99-99:4 MB-99-99:2 AA-99-99:2 | square | face 141414 ink F2F2EC rim F2F2EC | emboss | for two-wheeler
+plate region:CHINA/MACAU | M\A-99-99:4 MB-99-99:2 AA-99-99:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for electric share 1
+
+# Japan: office name and class above, a hiragana and four figures below; kei cars yellow, commercial green.
+letters country:JAPAN | ABCDEFGHJKLMNPRSTUVWXYZ | script さ す せ そ た ち つ て と な に ぬ ね の は ひ ふ ほ ま み む め も や ゆ よ ら り る ろ
+plate country:JAPAN | @_399/~_99-99:4 @_599/~_99-99:4 @_300/~_1-99:1 | half | face F2F2EC ink 0B5A3C rim 0B5A3C | emboss
+plate country:JAPAN | @_581/~_99-99:4 @_50/~_99-99:1 | half | face F7C800 ink 141414 rim 141414 | emboss | for kei
+plate country:JAPAN | @_300/あ_99-99:2 @_500/い_99-99:1 @_500/か_99-99:1 | half | face 0B5A3C ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:JAPAN | @_100/あ_99-99:2 @_100/う_99-99:1 @_800/え_99-99:1 | half | face 0B5A3C ink F2F2EC rim F2F2EC | emboss | for truck bus
+plate country:JAPAN | @/~_99-99 | small | face F2F2EC ink 0B5A3C rim 0B5A3C | emboss | for two-wheeler
+
+# South Korea: digits, a hangul syllable, four digits; white, electric light blue, commercial yellow.
+letters country:SOUTH KOREA | ABCDEFGHJKLMNPRSTUVWXYZ | script 가 나 다 라 마 거 너 더 러 머 버 서 어 저 고 노 도 로 모 보 소 오 조 구 누 두 루 무 부 수 우 주
+plate country:SOUTH KOREA | 999~_9999:6 99~_9999:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 KOR; emboss | share 97
+plate country:SOUTH KOREA | 999~_9999 | long | face C8F23C ink 141414 rim 141414 | band left 003399 KOR; emboss | share 3
+plate country:SOUTH KOREA | 999~_9999 | long | face 9FD3EE ink 141414 rim 141414 | emboss | for electric share 6  # unconfirmed: light blue for electric cars
+plate country:SOUTH KOREA | 서울_3\1_아_9999:3 서울_3\2_사_9999:2 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus  # unconfirmed: yellow for commercial vehicles
+plate country:SOUTH KOREA | 서울_89_배_9999 | long | face F7C800 ink 141414 rim 141414 | emboss | for truck  # unconfirmed: yellow for commercial vehicles
+plate country:SOUTH KOREA | 서울/~_9999 | small | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for two-wheeler
+# North Korea: few private cars; blue for state enterprises, black for the army and offices.
+plate country:NORTH KOREA | @_\29-999:5 | long | face 0A4BB0 ink F2F2EC rim F2F2EC | emboss | share 85
+plate country:NORTH KOREA | @_99-999 | long | face F7C800 ink 141414 rim 141414 | emboss | share 15
+plate country:NORTH KOREA | @_\2-999 | long | face 0A4BB0 ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:NORTH KOREA | @_39-999 | long | face 0A4BB0 ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:NORTH KOREA | @_\19-999 | long | face 0A4BB0 ink F2F2EC rim F2F2EC | emboss | for bus
+plate country:TAIWAN | AAA-9999 | long | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:TAIWAN | EAA-9999 | long | face F2F2EC ink 141414 rim 141414 | band top 00703C 電動車; emboss | for electric share 8
+plate country:TAIWAN | TAA-999:1 TAA-9999:2 | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi  # unconfirmed: yellow for taxis
+plate country:TAIWAN | KAA-9999:2 KAA-999:1 | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for truck bus  # unconfirmed: green for trucks and buses
+plate country:TAIWAN | MAA-9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+
+# ---------------------------------------------------------------------------------------------- North Africa
+# Algeria: white in front, yellow behind, serial, type and year, province.
+plate country:ALGERIA | 99999_\1\19_@:5 99999_\1\21_@:3 99999_\1\09_@:2 999999_\1\19_@:1 | long | face F2F2EC rear F7C800 ink 141414 | emboss
+plate country:ALGERIA | 99999_\2\19_@ | long | face F2F2EC rear F7C800 ink 141414 | emboss | for truck
+plate country:ALGERIA | 99999_\4\19_@ | long | face F2F2EC rear F7C800 ink 141414 | emboss | for bus
+plate country:ALGERIA | 9999_\9\19/@ | small | face F2F2EC rear F7C800 ink 141414 | emboss | for two-wheeler
+letters country:MOROCCO | ABDH | script أ ب د ه و ط ي
+plate country:MOROCCO | 99999_-_~_-_@:5 9999_-_~_-_@:2 | long | face F2F2EC ink 141414 rim 141414 | emboss | share 95
+plate country:MOROCCO | 99999_-_~_-_@ | long | face F2F2EC ink 141414 rim 141414 | band left F2F2EC MA ink 141414; emboss | share 5
+# Morocco: number, an Arabic letter and the region's number between two bars.
+# Tunisia: white on black with the country's name in Arabic in the middle.
+plate country:TUNISIA | \199_تونس_9999:3 \2\19_تونس_9999:2 \2\29_تونس_9999:2 \2\39_تونس_9999:2 \2\49_تونس_9999:2 \2\59_تونس_9999:1 | long | face 141414 ink F2F2EC | emboss | share 95
+plate country:TUNISIA | \199_تونس_9999:3 \2\19_تونس_9999:2 \2\29_تونس_9999:2 \2\39_تونس_9999:2 \2\49_تونس_9999:2 \2\59_تونس_9999:1 | long | face 0047AB ink F2F2EC | emboss | share 5
+plate country:LIBYA | @-999999_ليبيا | long | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:LIBYA | ر_@-999999_ليبيا | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi
+plate country:LIBYA | ن_@-999999_ليبيا | long | face F7C800 ink 141414 rim 141414 | emboss | for truck bus
+code country:LIBYA | 5:6 8:3 2:1
+plate country:MAURITANIA | 9999_AA_\0\0:7 9999_AA_\0\8:1 9999_AA_\0\6:1 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | band right 0047AB RIM; emboss
+plate country:SUDAN | 1_KH_9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC SUDAN ink 141414; emboss  # unconfirmed: the colours and the band
+
+# ---------------------------------------------------------------------------------------------- West Africa
+plate country:CAPE VERDE | ST-99-AA:5 SV-99-AA:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:SENEGAL | AA-999-AA:4 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 SN; emboss | share 65
+plate country:SENEGAL | @-9999-A:4 | long | face 0A3A8C ink F2F2EC rim F2F2EC | emboss | share 35
+plate country:SENEGAL | AA-999-AA | small | face F2F2EC ink 141414 rim 141414 | band left 003399 SN; emboss | for two-wheeler
+plate country:GAMBIA | BJL-9999-A:4 KM-9999-A:3 WCR-9999-A:2 | long | face F2F2EC ink 141414 rim 141414 | flag left H CE1126 0C1C8C 3A7728; emboss
+plate country:GAMBIA | BJL-9999-A:4 KM-9999-A:3 WCR-9999-A:2 | long | face F7C800 ink 141414 rim 141414 | flag left H CE1126 0C1C8C 3A7728; emboss | for taxi truck bus
+plate country:GUINEA | AA-999/02 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | band left F2F2EC RG ink 0A3A8C; emboss | share 40
+plate country:GUINEA | RC-999-AA | long | face C8102E ink F2F2EC rim F2F2EC | band right 141414 RG ink F2F2EC; emboss | share 60
+plate country:GUINEA | RC-999-A | long | face 141414 ink F2F2EC rim F2F2EC | band right 141414 RG ink F2F2EC; emboss | for taxi truck
+plate country:GUINEA-BISSAU | BD-99-99:5 BF-99-99:2 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:SIERRA LEONE | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | flag left H 1EB53A F2F2EC 0072C6; band right F2F2EC PRV ink 141414; emboss
+plate country:SIERRA LEONE | AAA_999 | long | face F2F2EC ink C8102E rim C8102E | flag left H 1EB53A F2F2EC 0072C6; band right F2F2EC COM ink C8102E; emboss | for taxi truck bus
+plate country:LIBERIA | \A-9999:5 \B-9999:2 | wide | face F2F2EC ink 0A3A8C rim C8102E | line top C8102E; emboss  # unconfirmed
+plate country:LIBERIA | TP-99999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi  # unconfirmed
+plate country:IVORY COAST | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | emboss | share 45
+plate country:IVORY COAST | 9999_AA_\0\1 | long | face 0A3A8C ink F2F2EC rim F2F2EC | band right F77F00 CI ink F2F2EC; emboss | share 55  # unconfirmed
+plate country:IVORY COAST | 9999_AA_\0\1 | long | face F77F00 ink 141414 rim 141414 | emboss | for taxi  # unconfirmed
+letters country:GHANA | ABCDEFGHJKLMNPRSTUVWXYZ
+plate country:GHANA | @_9999-2\1:2 @_9999-2\2:2 @_9999-2\3:3 @_9999-2\4:3 @_9999-2\5:2 | long | face F2F2EC ink 141414 rim 141414 | flag right H CE1126 FCD116 006B3F; emboss
+plate country:GHANA | @_9999-2\3:1 @_9999-2\4:1 | long | face F7C800 ink 141414 rim 141414 | flag right H CE1126 FCD116 006B3F; emboss | for taxi truck bus
+plate country:GHANA | @/9999-2\4 | small | face 0047AB ink F2F2EC rim F2F2EC | emboss | for two-wheeler
+plate country:TOGO | 9999-AA:5 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | flag left H 006A4E FFCE00 006A4E; emboss
+plate country:TOGO | 9999-AA | long | face F7C800 ink C8102E rim C8102E | emboss | for taxi truck
+plate country:BENIN | AA_9999 | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC RB ink 008751; emboss
+plate country:BENIN | AA_9999 | long | face F77F00 ink C8102E rim C8102E | band right F77F00 RB ink 141414; emboss | for taxi truck bus
+plate country:BENIN | 1A/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:BURKINA FASO | 99_AA_9999 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:BURKINA FASO | 99-A-9999 | long | face 0047AB ink F2F2EC rim F2F2EC | emboss | for taxi truck bus
+plate country:MALI | AA_9999_MD:6 AA_9999_MA:2 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 RMM; emboss
+plate country:NIGER | 8A_9999:6 1A_9999:1 4A_9999:1 7A_9999:1 | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC RN ink 141414; emboss
+plate country:NIGER | 8A_9999 | long | face F77F00 ink C8102E rim C8102E | band right F77F00 RN ink 141414; emboss | for taxi truck bus
+letters country:NIGERIA | ABCDEFGHJKLMNPRSTUVXYZ
+plate country:NIGERIA | @-999AA | wide | face F2F2EC ink 0A3A8C rim 00703C | flag left V 00703C F2F2EC 00703C; band top F2F2EC NIGERIA ink 00703C; emboss
+plate country:NIGERIA | @-999AA | wide | face F2F2EC ink C8102E rim 00703C | flag left V 00703C F2F2EC 00703C; band top F2F2EC NIGERIA ink 00703C; emboss | for taxi truck bus
+
+# ---------------------------------------------------------------------------------------------- Central Africa (the CEMAC plates)
+plate country:CAMEROON | @_999_AA | long | face F77F00 ink 141414 rim 141414 | flag left V 007A5E CE1126 FCD116; emboss
+letters country:CHAD | ABCDE
+plate country:CHAD | \18V9999A:6 \03V9999A:1 \08V9999A:1 | long | face F2F2EC ink 141414 rim 141414 | band right 003399 TCH; emboss
+plate country:CHAD | \18V9999A | long | face 0047AB ink F2F2EC rim F2F2EC | band right 003399 TCH; emboss | for taxi
+plate country:CENTRAL AFRICAN REPUBLIC | DA_999_BG:5 DB_999_BG:2 DA_999_MP:1 | long | face F2F2EC ink 141414 rim 141414 | band left 00703C RCA; emboss  # unconfirmed
+plate country:EQUATORIAL GUINEA | LT-999-A:3 BN-999-A:3 WN-999-A:1 | long | face F2F2EC ink 141414 rim 141414 | band left 0047AB GE; emboss
+plate country:GABON | AA-999-AA | long | face F7C800 ink 141414 rim 141414 | band right F7C800 RG ink 141414; emboss
+plate country:GABON | AA-999-AA | long | face F2F2EC ink 141414 rim 141414 | band right F2F2EC RG ink 141414; emboss | for taxi
+plate country:SAO TOME AND PRINCIPE | STP-99-99AA | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:CONGO | 999_AA_4:6 999_AA_6:3 | long | face F2F2EC ink 141414 rim 141414 | band left 00703C RC ink F77F00; emboss
+plate country:DR CONGO | 9999AA_\0\1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 0085CA F7D618 CE1021; emboss  # unconfirmed
+plate country:ANGOLA | @-99-99-AA | long | face F2F2EC ink 141414 rim 141414 | flag left H CC092F 000000; emboss
+
+# ---------------------------------------------------------------------------------------------- The Horn and East Africa
+letters country:ETHIOPIA | ABCD
+plate country:ETHIOPIA | \2_@_A99999:5 \2_@_B99999:2 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:ETHIOPIA | \1_@_A99999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for taxi  # unconfirmed
+plate country:ETHIOPIA | \3_@_A99999 | long | face F2F2EC ink 00703C rim 00703C | emboss | for truck bus  # unconfirmed
+plate country:ERITREA | ER\1_A99999:3 ER2_A99999:1 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:DJIBOUTI | 999_D_99 | long | face F2F2EC ink 141414 rim 141414 | emboss | share 30  # unconfirmed
+plate country:DJIBOUTI | 999_D_99 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | share 70  # unconfirmed
+plate country:SOMALIA | SL_99999:3 AB_9999:1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 00703C F2F2EC C8102E; emboss  # unconfirmed
+plate country:SOUTH SUDAN | SSD/999_AA | half | face F2F2EC ink 141414 rim 141414 | flag left H 141414 C8102E 00703C; emboss
+plate country:KENYA | KB\A_999A:2 KC\A_999A:3 KDA_999A:4 KEA_999A:1 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+plate country:KENYA | EVA_999A | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for electric share 2
+plate country:KENYA | KC\A_999A | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus  # unconfirmed
+plate country:KENYA | KMCA/999A | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:UGANDA | UA\A_999A:1 UB\A_999A:3 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:TANZANIA | T_999_AAA | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+plate region:TANZANIA/ZANZIBAR | Z_999_AA | long | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:RWANDA | RAA_999_A:2 RAC_999_A:3 RAD_999_A:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | flag right H 00A1DE 00A1DE FAD201 20603D; emboss
+plate country:BURUNDI | A9999A:3 AA_9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+
+# ---------------------------------------------------------------------------------------------- Southern Africa
+# South Africa: every province its own letters and colours; the Western Cape names the town first.
+letters country:SOUTH AFRICA | BCDFGHJKLMNPRSTVWXYZ
+plate country:SOUTH AFRICA | @_999-999:4 @_999-99:2 | long | face F2F2EC ink 141414 rim 141414 | emboss
+plate region:SOUTH AFRICA/GAUTENG | AA_99_AA_GP | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate region:SOUTH AFRICA/MPUMALANGA | AAA_999_MP | long | face F2F2EC ink 141414 rim 141414 | motif sun F7C89A; emboss
+plate region:SOUTH AFRICA/LIMPOPO | AAA_999_L | long | face F2F2EC ink 141414 rim 141414 | motif tree D8C08A; emboss
+plate region:SOUTH AFRICA/NORTH WEST | AAA_999_NW | long | face F2F2EC ink 141414 rim 141414 | motif sun F2D58A; emboss
+plate region:SOUTH AFRICA/FREE STATE | AAA_999_FS | long | face F2F2EC ink 141414 rim 141414 | motif hills B7D89A; emboss
+plate region:SOUTH AFRICA/NORTHERN CAPE | AAA_999_NC | long | face F2F2EC ink 00703C rim 00703C | motif sun F7C89A; emboss
+plate region:SOUTH AFRICA/EASTERN CAPE | AAA_999_EC | long | face F2F2EC ink 141414 rim 141414 | motif palm B7D89A; emboss
+plate region:SOUTH AFRICA/KWAZULU-NATAL | AA_99_AA_ZN | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+# Namibia: yellow, the N, the number and the town.
+plate country:NAMIBIA | N_99999_@:5 N_9999_@:2 | long | face F7C800 ink 141414 rim 141414 | emboss
+plate country:BOTSWANA | B_999_AAA | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+plate country:BOTSWANA | B_999_AAA | long | face 0047AB ink F2F2EC rim F2F2EC | emboss | for taxi bus
+plate country:ZIMBABWE | AAA_9999 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | flag left H 006400 FFD200 D40000; emboss
+plate country:ZIMBABWE | AAA_9999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for truck bus
+plate country:ZAMBIA | A\AA_9999:3 BA\A_9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:MALAWI | @_9999:5 @_999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:MOZAMBIQUE | AAA_999_@ | long | face 9FD3EE ink 141414 rim 141414 fade F2F2EC | emboss
+plate country:ESWATINI | ASD_999_AM:4 JSD_999_AM:2 HSD_999_AH:2 | long | face F2F2EC ink 141414 rim 141414 | motif hills B7D89A; emboss
+plate country:LESOTHO | A_9999:3 AA_9999:2 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+
+# ---------------------------------------------------------------------------------------------- African islands
+letters country:MADAGASCAR | ABCDEFGHJKLMNPRSTUVXYZ
+plate country:MADAGASCAR | 9999_@AA | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:MAURITIUS | 9999_AA_1\9:3 9999_AA_2\3:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:SEYCHELLES | S9999:4 S99999:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:COMOROS | 9999_A_7\3:2 9999_A_7\2:1 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+
+# ---------------------------------------------------------------------------------------------- South America
+# Mercosur: white with a blue band on top naming the country; red letters on commercial vehicles.
+letters country:BRAZIL | ABCDEFGHIJKLMNOPQRSTUVWXYZ
+plate country:BRAZIL | @9A99 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 BRASIL; emboss | share 60
+plate country:BRAZIL | @-9999 | long | face B8BCC0 ink 141414 rim 141414 | band top B8BCC0 BRASIL ink 141414; emboss | share 40
+plate country:BRAZIL | @9A99 | long | face F2F2EC ink C8102E rim C8102E | band top 003399 BRASIL; emboss | for taxi truck bus
+plate country:BRAZIL | @9A/99 | small | face F2F2EC ink 141414 rim 141414 | band top 003399 BRASIL | for two-wheeler
+plate country:ARGENTINA | AA_999_AA | long | face F2F2EC ink 141414 rim 141414 | band top 003399 ARGENTINA; emboss | share 50
+plate country:ARGENTINA | AAA_999 | long | face 141414 ink F2F2EC rim F2F2EC | band top 141414 ARGENTINA ink 75AADB; emboss | share 50
+plate country:URUGUAY | @AA_9999 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 URUGUAY; emboss
+plate country:URUGUAY | @AA_9999 | long | face F2F2EC ink C8102E rim C8102E | band top 003399 URUGUAY; emboss | for taxi truck bus
+plate country:PARAGUAY | AAAA_999 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 PARAGUAY; emboss | share 45
+plate country:PARAGUAY | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | line top C8102E; emboss | share 55
+plate country:PARAGUAY | 999/AAAA | small | face F2F2EC ink 141414 rim 141414 | band top 003399 PARAGUAY | for two-wheeler
+plate country:BOLIVIA | 9999_AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top F2F2EC BOLIVIA ink 0A3A8C; emboss
+plate country:BOLIVIA | 9999_AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top F2F2EC BOLIVIA ink 0A3A8C; band right C8102E | for taxi bus
+letters country:CHILE | BCDFGHJKLPRSTVWXYZ
+plate country:CHILE | AAAA_99 | long | face F2F2EC ink 141414 rim 141414 | band bottom F2F2EC CHILE ink 141414; emboss | share 80
+plate country:CHILE | AA_99-99 | long | face F2F2EC ink 141414 rim 141414 | band bottom F2F2EC CHILE ink 141414; emboss | share 20
+plate country:CHILE | AAAA_99 | long | face F77F00 ink 141414 rim 141414 | band bottom F77F00 CHILE ink 141414; emboss | for taxi  # unconfirmed
+plate country:CHILE | AAA_99 | small | face F2F2EC ink 141414 rim 141414 | band top F2F2EC CHILE ink 141414 | for two-wheeler
+# Colombia: yellow for private cars, white for public transport.
+plate country:COLOMBIA | AAA_999/$ | half | face F7C800 ink 141414 rim 141414 | emboss
+plate country:COLOMBIA | AAA_999/$ | half | face F2F2EC ink 141414 rim 141414 | emboss | for taxi truck bus
+plate country:COLOMBIA | AAA/99A | small | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:PERU | @AA-999:6 @\1A-999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PERU ink C8102E; emboss
+plate country:PERU | @AA-999 | wide | face F2F2EC ink 141414 rim 141414 | band top F7C800 PERU ink 141414; emboss | for taxi  # unconfirmed
+plate country:PERU | 9999-AA | small | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PERU ink C8102E | for two-wheeler
+letters country:ECUADOR | ABCDEFGHJKLMNPRSTUVWXYZ
+plate country:ECUADOR | @AA-9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC ECUADOR ink 141414; emboss
+plate country:ECUADOR | @AA-9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F77F00 ECUADOR ink 141414; emboss | for taxi
+plate country:ECUADOR | A-9999 | small | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:VENEZUELA | AA999AA/$ | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC VENEZUELA ink 0A3A8C; line bottom C8102E; emboss
+plate country:GUYANA | PAB_9999:4 PAC_9999:2 PZZ_999:1 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:GUYANA | HC_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:GUYANA | GAA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:GUYANA | BAA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for bus
+plate country:SURINAME | PA_99-99:5 PB_99-99:2 | wide | face F7C800 ink 141414 rim 141414 | emboss
+
+# ---------------------------------------------------------------------------------------------- Central America
+plate country:PANAMA | AA9999:5 999999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PANAMA ink 0A3A8C; emboss; nofront
+plate country:PANAMA | TA9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PANAMA ink 0A3A8C; emboss; nofront | for taxi
+plate country:PANAMA | BA9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PANAMA ink 0A3A8C; emboss; nofront | for bus
+plate country:COSTA RICA | AAA-999:5 999999:2 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top F2F2EC COSTA RICA ink 0A3A8C; emboss
+plate country:COSTA RICA | TSJ_999999 | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi  # unconfirmed
+plate country:NICARAGUA | M_999-999:5 MT_99-999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0067C6 NICARAGUA; emboss  # unconfirmed
+plate country:HONDURAS | AAA_9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC HONDURAS ink 0073CF; emboss
+plate country:EL SALVADOR | P999-999 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0047AB EL SALVADOR; emboss  # unconfirmed
+letters country:GUATEMALA | BCDFGHJKLMNPQRSTVWXYZ
+plate country:GUATEMALA | P-999AAA | wide | face F2F2EC ink 141414 rim 141414 | band top 4997D0 GUATEMALA; emboss | share 60
+plate country:GUATEMALA | P-999AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 4997D0 GUATEMALA; emboss | share 40
+plate country:GUATEMALA | C-999AAA | wide | face F2F2EC ink 141414 rim 141414 | band top 4997D0 GUATEMALA; emboss | for truck bus taxi
+plate country:BELIZE | BZ_C-99999:3 CY_C-9999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC BELIZE ink 0A3A8C; emboss
+plate country:BELIZE | A-99999 | wide | face 00572E ink F2F2EC rim F2F2EC | emboss | for taxi bus
+plate country:BELIZE | A-99999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck
+
+# ---------------------------------------------------------------------------------------------- The Caribbean
+plate country:CUBA | P_999_999 | long | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:CUBA | T_999_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CUB; emboss | for taxi
+plate country:CUBA | B_999_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CUB; emboss | for truck bus
+plate country:DOMINICAN REPUBLIC | A999999:5 G999999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC DOMINICANA ink 0A3A8C; emboss
+plate country:HAITI | AA-99999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC HAITI ink 00209F; emboss
+plate country:HAITI | AA-99999 | wide | face E06060 ink 141414 rim 141414 fade F2F2EC | band top F2F2EC HAITI ink 00209F; emboss | for taxi bus
+plate country:JAMAICA | 9999_AA:5 AA_9999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:JAMAICA | PA_9999:3 9999_PA:1 | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi bus
+plate country:JAMAICA | CA_9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:BAHAMAS | AA_9999 | wide | face F2F2EC ink 00778B rim 00778B | motif wave 8FD8E0; line bottom 00778B; emboss
+plate country:BARBADOS | M_9999:3 M\A_999:2 X_9999:2 X\A_999:1 G_999:1 S_999:1 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:BARBADOS | Z_999:2 ZR_99:2 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for taxi
+plate country:BARBADOS | BM_999 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | for bus
+plate country:TRINIDAD AND TOBAGO | PDA_9999:3 PCB_9999:2 PBA_9999:1 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:TRINIDAD AND TOBAGO | HCB_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi bus
+plate country:TRINIDAD AND TOBAGO | TCA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:ANTIGUA AND BARBUDA | A_9999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:ANTIGUA AND BARBUDA | A_9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:SAINT KITTS AND NEVIS | P_9999:3 P\A_9999:2 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:DOMINICA | PA_999:3 P_9999:2 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:DOMINICA | PA_999:3 P_9999:2 | wide | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss | share 30
+plate country:SAINT LUCIA | P\A_9999:3 PB_9999:2 PF_9999:1 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:SAINT LUCIA | TX_9999 | wide | face 0A3A8C ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:SAINT LUCIA | M_9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | for bus
+plate country:SAINT VINCENT | PA_999:3 P_9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+plate country:SAINT VINCENT | PA_999:3 P_9999:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | share 40
+plate country:GRENADA | PAA999:2 PAB999:2 | wide | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
+
+# ---------------------------------------------------------------------------------------------- The Pacific
+plate country:FIJI | AA_999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:FIJI | LT_9999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi  # unconfirmed
+plate country:FRENCH POLYNESIA | 999999_P | long | face F7C800 rear F2F2EC ink 141414 rim 141414 | emboss
+plate country:PAPUA NEW GUINEA | B\AA_999:3 BCF_999:3 LAA_999:2 | wide | face F2F2EC ink 141414 rim 141414 | emboss | share 60
+plate country:PAPUA NEW GUINEA | B\AA_999:3 BCF_999:3 LAA_999:2 | long | face F2F2EC ink 141414 rim 141414 | flag left H 000000 CE1126; emboss | share 40
+plate country:SAMOA | 9999:3 99999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
+plate country:SOLOMON ISLANDS | M\A-9999:3 MB-9999:2 | wide | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:VANUATU | 99999:2 9999:2 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:TONGA | C_99999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:TONGA | T_9999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:TONGA | J_9999:2 L_9999:2 H_9999:1 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:TONGA | B_999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for bus
+plate country:KIRIBATI | AAA/999 | half | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:TUVALU | AA9999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss
+plate country:NAURU | AAA_999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:MARSHALL ISLANDS | 9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss
+plate country:MICRONESIA | 9999 | wide | face F2F2EC ink 141414 rim 141414 | motif wave 8FD8E0; emboss | share 50
+plate country:MICRONESIA | 9999 | wide | face 00703C ink F2F2EC rim F2F2EC | emboss | share 25
+plate country:MICRONESIA | 9999 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss | share 25
+plate country:PALAU | 99999 | wide | face DDF2E0 ink 00572E rim 00572E | motif wave 9AD0C0; emboss  # unconfirmed
+
+# ---------------------------------------------------------------------------------------------- North America and Mexico
+# The states' and provinces' present standard plates (and the older ones still common), as colours, a faint motif
+# and the name; no slogans, no drawings of others. Formats and dates after the articles of each state; the exact
+# shades and motifs are simplified.
+letters country:USA | ABCDEFGHJKLMNPRSTUVWXYZ
+plate country:USA | AAA-9999 | wide | face F2F2EC ink 1A2450 | band top F2F2EC USA ink B22234; sticker corner C8302A
+plate country:ALASKA | $/AAA_999 | wide | face FFB612 ink 0F204B | motif star 0F204B; sticker corner C8302A; nofront | share 60
+plate country:ALASKA | $/AAA_999 | wide | face B7A6D6 ink 141414 | motif mountain 4A3A6A; sticker corner C8302A; nofront | share 40
+plate country:HAWAII | $/AAA_999 | wide | face F2F2EC ink 141414 | motif wave 9AD0E8; sticker corner C8302A
+plate region:USA/ALABAMA | $/\1A99AAA:3 $/\1A9999A:2 $/\3A99AAA:1 | wide | face F2F2EC ink 141414 | band top F2F2EC ALABAMA ink 1D2A5B; motif wave 9FC8E8; sticker corner C8302A; nofront
+plate region:USA/ALASKA | $/AAA_999 | wide | face FFB612 ink 0F204B | motif star 0F204B; sticker corner C8302A; nofront | share 60
+plate region:USA/ALASKA | $/AAA_999 | wide | face B7A6D6 ink 141414 | motif mountain 4A3A6A; sticker corner C8302A; nofront | share 40
+plate region:USA/ARIZONA | $/AAA9AA:3 $/AAA9999:2 | wide | face E89A5A fade 9FD6E8 ink 0B4A32 | motif cactus 5A3A6A; sticker corner C8302A; nofront
+plate region:USA/ARKANSAS | $/AAA_99A:2 $/999_AAA:3 | wide | face F2F2EC fade 9FC8E8 ink 141414 | band top F2F2EC ARKANSAS ink 7A1F1F; motif star D8E0F0; sticker corner C8302A; nofront
+plate region:USA/CALIFORNIA | $/1AAA999:9 $/999AAA9:1 | wide | face F2F2EC ink 1A2450 | sticker corner C8302A
+plate region:USA/COLORADO | $/AAA-A99:2 $/AAA-999:1 | wide | face F2F2EC ink 0B5A3C | motif mountain 2E7D4F; sticker corner C8302A
+plate region:USA/CONNECTICUT | $/AA_99999 | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | sticker corner C8302A
+plate region:USA/DELAWARE | $/999999 | wide | face 0A1E4C ink E8C060 | sticker corner C8302A; nofront
+plate region:USA/DISTRICT OF COLUMBIA | $/AA-9999 | wide | face F2F2EC ink 0A2A6C | line top C8102E; sticker corner C8302A
+plate region:USA/FLORIDA | $/AA9_9AA:6 $/A99_9AA:3 | wide | face F2F2EC ink 0B5A3C | motif sun F7A23D; sticker corner C8302A; nofront | share 70
+plate region:USA/FLORIDA | $/UAA_999 | wide | face F2F2EC ink 0A2A6C | motif star C8102E; sticker corner C8302A; nofront | share 30
+plate region:USA/GEORGIA | $/AAA9999 | wide | face F2F2EC ink 141414 | motif sun F4B08A; sticker corner C8302A; nofront | share 80
+plate region:USA/GEORGIA | $/AAA9AA:2 $/AA9AAA:1 | wide | face E8D8B8 ink 141414 | sticker corner C8302A; nofront | share 20
+plate region:USA/HAWAII | $/AAA_999 | wide | face F2F2EC ink 141414 | motif wave 9AD0E8; sticker corner C8302A
+plate region:USA/IDAHO | $/\1A_9999A:3 $/\1A_A999A:2 | wide | face F2F2EC fade 9FC8E8 ink 141414 | motif mountain 7A8FA8; sticker corner C8302A
+plate region:USA/ILLINOIS | $/AA_99999 | wide | face F2F2EC fade 9FC8E8 ink 7A1F1F | sticker corner C8302A
+plate region:USA/INDIANA | $/999AAA:3 $/999AA:1 | wide | face F2F2EC ink 0A2A6C | motif hills 9FC8A8; sticker corner C8302A; nofront
+plate region:USA/IOWA | $/AAA_999 | wide | face F2F2EC fade 9FC8E8 ink 141414 | motif hills 9FC8A8; sticker corner C8302A
+plate region:USA/KENTUCKY | $/A9A999:3 $/AAA999:2 | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | sticker corner C8302A; nofront
+plate region:USA/LOUISIANA | $/999_AAA | wide | face F2F2EC ink 0A2A6C | motif wave F2D58A; sticker corner C8302A; nofront
+plate region:USA/MAINE | $/999-AAA | wide | face F2F2EC ink 0A2A6C | motif tree 3A6B45; motif star D8B048; sticker corner C8302A | share 60
+plate region:USA/MAINE | $/9999_AA | wide | face EFE8D0 ink 141414 | motif tree 3A6B45; sticker corner C8302A | share 40
+plate region:USA/MARYLAND | $/9AA9999 | wide | face F2F2EC ink 141414 | line bottom C8102E; sticker corner C8302A
+plate region:USA/MASSACHUSETTS | $/9AAA99 | wide | face F2F2EC ink A3151A | sticker corner C8302A
+plate region:USA/MICHIGAN | $/AAA_9999 | wide | face F2F2EC ink 0A2A6C | motif wave 7FA6D8; line bottom 0A4A8C; sticker corner C8302A; nofront
+plate region:USA/MINNESOTA | $/AAA-999 | wide | face F2F2EC ink 0A2A6C | motif wave 9FC8E8; sticker corner C8302A
+plate region:USA/MISSISSIPPI | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif star D8B048; sticker corner C8302A; nofront | share 70
+plate region:USA/MISSISSIPPI | $/AAA_9999 | wide | face E8C870 fade F2F2EC ink 0A2A6C | sticker corner C8302A; nofront | share 30
+plate region:USA/MISSOURI | $/AA9_A9A | wide | face F2F2EC ink 0A2A6C | line top C8102E; line bottom 0A2A6C; sticker corner C8302A
+plate region:USA/MONTANA | $/\1-99999A | wide | face 1A3A7A ink F2F2EC | motif mountain 6A90C8; sticker corner C8302A
+plate region:USA/NEBRASKA | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif sun F2D58A; sticker corner C8302A
+plate region:USA/NEVADA | $/999_9A9:1 $/99A-999:1 | wide | face F2F2EC fade 9FD0F0 ink 0A2A6C | motif mountain 6A5A8A; line bottom F2B060; sticker corner C8302A | share 60
+plate region:USA/NEVADA | $/999-A99 | wide | face F2B060 fade 9FD0F0 ink 0A2A6C | motif mountain 6A5A8A; sticker corner C8302A | share 40
+plate region:USA/NEW HAMPSHIRE | $/999_9999 | wide | face F2F2EC ink 0B5A3C | motif mountain 9AB8A8; sticker corner C8302A
+plate region:USA/NEW JERSEY | $/A99-AAA | wide | face F7D860 fade F2F2EC ink 141414 | sticker corner C8302A
+plate region:USA/NEW MEXICO | $/AAA-999 | wide | face F7C800 ink A3151A | motif sun E8702A; sticker corner C8302A; nofront | share 75
+plate region:USA/NEW MEXICO | $/AAAA99 | wide | face 141414 ink F7C800 | motif star C8102E; sticker corner C8302A; nofront | share 25
+plate region:USA/NEW YORK | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | line top 0A2A6C; line bottom F7A800; sticker corner C8302A | share 70
+plate region:USA/NEW YORK | $/AAA-9999 | wide | face F2B020 ink 0A2A6C | line bottom 0A2A6C; sticker corner C8302A | share 30
+plate region:USA/NEW YORK | T999999C | wide | face F7C800 ink 141414 | band top F7C800 NEW YORK ink 141414 | for taxi
+plate region:USA/NORTH CAROLINA | $/AAA-9999 | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | sticker corner C8302A; nofront
+plate region:USA/NORTH DAKOTA | $/999_AAA | wide | face F2A050 fade 9FC8E8 ink 141414 | motif hills 6A4A3A; sticker corner C8302A
+plate region:USA/OHIO | $/AAA_9999 | wide | face F2F2EC fade F4B080 ink 0A2A6C | sticker corner C8302A; nofront
+plate region:USA/OKLAHOMA | $/AAA-999 | wide | face B22234 ink F2F2EC | sticker corner C8302A; nofront | share 70
+plate region:USA/OKLAHOMA | $/AAA-999 | wide | face 1F6FA8 ink F2F2EC | sticker corner C8302A; nofront | share 30
+plate region:USA/OREGON | $/999_AAA | wide | face F2F2EC fade 9FC8E8 ink 0A2A6C | motif tree 3A6B45; sticker corner C8302A
+plate region:USA/PENNSYLVANIA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | line top 0A2A6C; line bottom F7C800; sticker corner C8302A; nofront | share 75
+plate region:USA/PENNSYLVANIA | $/AAA-9999 | wide | face F0E8D0 ink 0A2A6C | band top F0E8D0 PENNSYLVANIA ink C8102E; sticker corner C8302A; nofront | share 25
+plate region:USA/RHODE ISLAND | $/9AA_999 | wide | face BFE0F0 ink 0A2A6C | motif wave 4A80B0; sticker corner C8302A | share 60
+plate region:USA/RHODE ISLAND | $/AA-999 | wide | face F2F2EC ink 0A2A6C | motif wave A0A8B0; sticker corner C8302A | share 40
+plate region:USA/SOUTH CAROLINA | $/999AAA | wide | face F2F2EC ink 141414 | sticker corner C8302A; nofront | share 50
+plate region:USA/SOUTH CAROLINA | $/AAA_999 | wide | face F2F2EC fade 9FC8E8 ink 141414 | motif palm 9FB8D8; sticker corner C8302A; nofront | share 50
+plate region:USA/SOUTH DAKOTA | $/\1A_9999:2 $/\1AA_999:1 | wide | face F2F2EC fade 9FC8E8 ink 141414 | motif mountain B8B0A0; sticker corner C8302A
+plate region:USA/TENNESSEE | $/AAA-9999:3 $/999-AAAA:1 | wide | face 0A1E4C ink F2F2EC | motif star 3A5A9A; sticker corner C8302A; nofront
+plate region:USA/TEXAS | $/AAA-9999 | wide | face F2F2EC ink 141414 | motif star 9AA0A8; sticker corner C8302A
+plate region:USA/UTAH | $/A999A:2 $/9AAA9:1 | wide | face F2F2EC fade 9FD0F0 ink 141414 | motif mountain E0804A; sticker corner C8302A; nofront
+plate region:USA/VIRGINIA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | sticker corner C8302A
+plate region:USA/WASHINGTON | $/AAA9999 | wide | face F2F2EC ink 0A2A6C | motif mountain 9FB8D8; sticker corner C8302A
+plate region:USA/WEST VIRGINIA | $/A99_999A | wide | face F2F2EC ink 0A2A6C | band top 0A2A6C WV ink E8B800; line bottom E8B800; sticker corner C8302A; nofront
+plate region:USA/WISCONSIN | $/AAA-9999 | wide | face F2F2EC ink 141414 | sticker corner C8302A
+plate region:USA/WYOMING | $/\1A-999A | wide | face 1E2F5A ink F2F2EC | line top C8102E; line bottom C8102E; sticker corner C8302A | share 60
+plate region:USA/WYOMING | $/\1-99999 | wide | face F2C070 fade 8FB8E8 ink 141414 | motif mountain 5A4A6A; sticker corner C8302A | share 40
+
+# Canada
+plate country:CANADA | AAAA_999 | wide | face F2F2EC ink 0A2A6C | band top F2F2EC CANADA ink C8102E; sticker corner C8302A
+plate region:CANADA/ALBERTA | $/AAA-9999 | wide | face F2F2EC ink A3151A | motif mountain C8D0E0; sticker corner C8302A; nofront | share 85
+plate region:CANADA/ALBERTA | $/AAA-9999 | wide | face F2F2EC ink 0A2A6C | motif mountain 3AA0B0; sticker corner C8302A; nofront | share 15
+plate region:CANADA/BRITISH COLUMBIA | $/A99_9AA:1 $/AA9_99A:2 | wide | face F2F2EC ink 0A2A6C | motif mountain A8C0E0; sticker corner C8302A
+plate region:CANADA/MANITOBA | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif hills B0C8A0; sticker corner C8302A
+plate region:CANADA/NEW BRUNSWICK | $/AAA_999 | wide | face F2F2EC ink A3151A | line top E8B800; sticker corner C8302A; nofront
+plate region:CANADA/NEWFOUNDLAND AND LABRADOR | $/AAA_999 | wide | face F2F2EC ink 141414 | motif wave 7FA6D8; sticker corner C8302A; nofront
+plate region:CANADA/NOVA SCOTIA | $/AAA_999 | wide | face F2F2EC ink 0A2A6C | motif wave 9FC8E8; sticker corner C8302A; nofront
+plate region:CANADA/NUNAVUT | $/999_999 | wide | face F2F2EC ink 0A2A6C | motif star F2D58A; line top E8B800; line bottom E8B800; sticker corner C8302A; nofront
+plate region:CANADA/ONTARIO | $/AAAA-999 | wide | face F2F2EC ink 0A2A6C | sticker corner C8302A
+plate region:CANADA/PRINCE EDWARD ISLAND | $/999*AAA | wide | face F2F2EC ink 0B5A3C | sticker corner C8302A; seal 0B5A3C B04A3A; nofront | share 80
+plate region:CANADA/PRINCE EDWARD ISLAND | $/99*9AA | wide | face F2F2EC ink 7A5A3A | sticker corner C8302A; seal 0B5A3C B04A3A; nofront | share 20
+plate region:CANADA/QUEBEC | $/AAA_99A:1 $/A99_AAA:4 | wide | face F2F2EC ink 0A3A8C | sticker corner C8302A; nofront
+plate region:CANADA/SASKATCHEWAN | $/999_AAA | wide | face F2F2EC ink 00572E | motif hills C8D890; sticker corner C8302A; nofront
+plate region:CANADA/YUKON | $/AAA99 | wide | face F2F2EC ink 141414 | band bottom 8FC8E8 YUKON ink C8102E; sticker corner C8302A; nofront
+
+# ---------------------------------------------------------------------------------------------- Australia and New Zealand
+plate country:AUSTRALIA | AAA·999 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+plate region:AUSTRALIA/NEW SOUTH WALES | AA·99·AA:3 AAA·99A:1 | wide | face F7C800 ink 141414 | band bottom F7C800 NSW ink 141414; emboss
+plate region:AUSTRALIA/VICTORIA | 9AA·9AA:1 AAA·999:1 | wide | face F2F2EC ink 0A2A6C | band bottom F2F2EC VIC ink 0A2A6C; emboss
+plate region:AUSTRALIA/QUEENSLAND | 999·AA9:2 999·AAA:3 | wide | face F2F2EC ink 6E1232 | band bottom F2F2EC QLD ink 6E1232; emboss
+plate region:AUSTRALIA/SOUTH AUSTRALIA | S999·AAA:3 WAA·999:1 | wide | face F2F2EC ink 141414 | band bottom F2F2EC SA ink 141414; emboss
+plate region:AUSTRALIA/WESTERN AUSTRALIA | 1AAA·999 | wide | face F2F2EC ink 0A2A6C | band bottom F2F2EC WA ink 0A2A6C; emboss
+plate region:AUSTRALIA/TASMANIA | A·99·AA:3 AA·9999:1 | wide | face F2F2EC ink 0A2A6C | band bottom F2F2EC TAS ink 0A2A6C; emboss
+plate region:AUSTRALIA/NORTHERN TERRITORY | C\A·99·AA:1 CB·99·AA:1 CC·99·AA:1 | wide | face F2F2EC ink 8A3A1A | band bottom F2F2EC NT ink 8A3A1A; emboss
+plate region:AUSTRALIA/AUSTRALIAN CAPITAL TERRITORY | YAA·99A | wide | face F2F2EC ink 0A2A6C | band bottom F2F2EC ACT ink 0A2A6C; emboss
+plate country:NEW ZEALAND | AAA999:4 AA9999:1 | wide | face F2F2EC ink 141414 rim 141414 | emboss
+
+# ---------------------------------------------------------------------------------------------- Mexico: the state under the number
+letters country:MEXICO | ABCDEFGHJKLMNPRSTUVWXYZ
+plate country:MEXICO | AAA-999-A:4 AAA-99-99:1 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC MEXICO ink 00703C; emboss
+plate country:MEXICO | AA-9999-A | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC MEXICO ink 00703C; emboss | for truck
+plate country:MEXICO | A-999-AAA | wide | face F2F2EC ink 141414 rim 141414 | line top 00703C; line bottom 00703C | for taxi  # unconfirmed
+plate region:MEXICO/AGUASCALIENTES | \AAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif sun CAA3AF; emboss  # unconfirmed
+plate region:MEXICO/BAJA CALIFORNIA | BAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif wave D3A3A5; emboss  # unconfirmed
+plate region:MEXICO/BAJA CALIFORNIA SUR | CAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0067A8 | line top 0067A8; motif cactus 9CBFD4; emboss  # unconfirmed
+plate region:MEXICO/CAMPECHE | DAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif wave C1A2AD; emboss  # unconfirmed
+plate region:MEXICO/COAHUILA | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif cactus A0BAB0; emboss  # unconfirmed
+plate region:MEXICO/COLIMA | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 00703C | line top 00703C; motif palm 9CC2B0; emboss  # unconfirmed
+plate region:MEXICO/CHIAPAS | DAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif tree A0BAB0; emboss  # unconfirmed
+plate region:MEXICO/CHIHUAHUA | EAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A3A1A | line top 8A3A1A; motif mountain CAB0A5; emboss  # unconfirmed
+plate region:MEXICO/MEXICO CITY | \A99-AAA/$:3 999-AAA/$:2 | wide | face F2F2EC ink 141414 rim C8467A | line top C8467A; motif star DFB4C5; emboss  # unconfirmed
+plate region:MEXICO/DURANGO | FAA-999-A/$ | wide | face F2F2EC ink 141414 rim 7A1F1F | line top 7A1F1F; motif hills C5A7A7; emboss  # unconfirmed
+plate region:MEXICO/GUANAJUATO | GAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif hills A0AAC0; emboss  # unconfirmed
+plate region:MEXICO/GUERRERO | HAA-999-A/$ | wide | face F2F2EC ink 141414 rim C8702A | line top C8702A; motif palm DFC2AA; emboss  # unconfirmed
+plate region:MEXICO/HIDALGO | HAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif mountain C1A2AD; emboss  # unconfirmed
+plate region:MEXICO/JALISCO | JAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A4A8C | line top 0A4A8C; motif cactus A0B5CB; emboss  # unconfirmed
+plate region:MEXICO/MEXICO STATE | LAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif hills CAA3AF; emboss  # unconfirmed
+plate region:MEXICO/MICHOACAN | PAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif tree C1A2AD; emboss  # unconfirmed
+plate region:MEXICO/MORELOS | PAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif sun A0BAB0; emboss  # unconfirmed
+plate region:MEXICO/NAYARIT | RAA-999-A/$ | wide | face F2F2EC ink 141414 rim C8702A | line top C8702A; motif wave DFC2AA; emboss  # unconfirmed
+plate region:MEXICO/NUEVO LEON | SAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif mountain A0AAC0; emboss  # unconfirmed
+plate region:MEXICO/OAXACA | TAA-999-A/$ | wide | face F2F2EC ink 141414 rim 7A1F5A | line top 7A1F5A; motif mountain C5A7BA; emboss  # unconfirmed
+plate region:MEXICO/PUEBLA | TAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A3A8C | line top 0A3A8C; motif mountain A0B0CB; emboss  # unconfirmed
+plate region:MEXICO/QUERETARO | UAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A4A8C | line top 0A4A8C; motif hills A0B5CB; emboss  # unconfirmed
+plate region:MEXICO/QUINTANA ROO | UAA-999-A/$ | wide | face F2F2EC ink 141414 rim 007A8A | line top 007A8A; motif wave 9CC5CA; emboss  # unconfirmed
+plate region:MEXICO/SAN LUIS POTOSI | VAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif hills A0AAC0; emboss  # unconfirmed
+plate region:MEXICO/SINALOA | VAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif sun CAA3AF; emboss  # unconfirmed
+plate region:MEXICO/SONORA | WAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif cactus D3A3A5; emboss  # unconfirmed
+plate region:MEXICO/TABASCO | WAA-999-A/$ | wide | face F2F2EC ink 141414 rim 00703C | line top 00703C; motif palm 9CC2B0; emboss  # unconfirmed
+plate region:MEXICO/TAMAULIPAS | XAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0A2A6C | line top 0A2A6C; motif wave A0AAC0; emboss  # unconfirmed
+plate region:MEXICO/TLAXCALA | XAA-999-A/$ | wide | face F2F2EC ink 141414 rim 6E1232 | line top 6E1232; motif sun C1A2AD; emboss  # unconfirmed
+plate region:MEXICO/VERACRUZ | YAA-999-A/$ | wide | face F2F2EC ink 141414 rim A3151A | line top A3151A; motif palm D3A3A5; emboss  # unconfirmed
+plate region:MEXICO/YUCATAN | YAA-999-A/$ | wide | face F2F2EC ink 141414 rim 0B5A3C | line top 0B5A3C; motif sun A0BAB0; emboss  # unconfirmed
+plate region:MEXICO/ZACATECAS | ZAA-999-A/$ | wide | face F2F2EC ink 141414 rim 8A1538 | line top 8A1538; motif hills CAA3AF; emboss  # unconfirmed
+
+# ---------------------------------------------------------------------------------------------- Foreign cars from next door (per cent)
+visitors country:GERMANY | NETHERLANDS:1 POLAND:2 DENMARK:1
+visitors region:GERMANY/BAVARIA | AUSTRIA:4 CZECHIA:1 ITALY:1
+visitors region:GERMANY/BADEN-WURTTEMBERG | SWITZERLAND:3 FRANCE:3
+visitors region:GERMANY/SAARLAND | FRANCE:5 LUXEMBOURG:2
+visitors region:GERMANY/RHINELAND-PALATINATE | LUXEMBOURG:2 NETHERLANDS:2 BELGIUM:2
+visitors region:GERMANY/SCHLESWIG-HOLSTEIN | DENMARK:5
+visitors country:AUSTRIA | GERMANY:12 ITALY:2 SWITZERLAND:2 NETHERLANDS:2
+visitors country:SWITZERLAND | GERMANY:6 FRANCE:3 ITALY:3
+visitors country:LIECHTENSTEIN | SWITZERLAND:15 AUSTRIA:8
+visitors country:FRANCE | BELGIUM:2 GERMANY:1 SWITZERLAND:1 SPAIN:1
+visitors place:COTE D AZUR | ITALY:6 SWITZERLAND:2 GERMANY:2
+visitors country:MONACO | FRANCE:20 ITALY:8
+visitors country:ANDORRA | SPAIN:15 FRANCE:12
+visitors country:ITALY | GERMANY:2 AUSTRIA:1 SWITZERLAND:1 FRANCE:1
+visitors place:DOLOMITES | GERMANY:8 AUSTRIA:6
+visitors country:SAN MARINO | ITALY:25
+visitors country:VATICAN | ITALY:30
+visitors country:SPAIN | FRANCE:2 PORTUGAL:1 GERMANY:1
+visitors country:PORTUGAL | SPAIN:4 FRANCE:2
+visitors country:NETHERLANDS | GERMANY:4 BELGIUM:3
+visitors country:BELGIUM | NETHERLANDS:4 FRANCE:3 GERMANY:1
+visitors country:LUXEMBOURG | FRANCE:10 BELGIUM:8 GERMANY:7
+visitors country:DENMARK | GERMANY:7 SWEDEN:2
+visitors country:SWEDEN | NORWAY:3 DENMARK:2
+visitors country:NORWAY | SWEDEN:4 GERMANY:1
+visitors country:FINLAND | SWEDEN:1 ESTONIA:2
+visitors country:POLAND | GERMANY:2 LITHUANIA:1 CZECHIA:1 UKRAINE:2
+visitors country:LITHUANIA | POLAND:3 LATVIA:3
+visitors country:LATVIA | LITHUANIA:4 ESTONIA:3
+visitors country:ESTONIA | LATVIA:3 FINLAND:2
+visitors country:CZECHIA | GERMANY:3 SLOVAKIA:3 POLAND:2 AUSTRIA:1
+visitors country:SLOVAKIA | CZECHIA:4 POLAND:2 HUNGARY:2
+visitors country:HUNGARY | AUSTRIA:2 SLOVAKIA:2 ROMANIA:2
+visitors country:SLOVENIA | AUSTRIA:4 ITALY:4 CROATIA:3 GERMANY:3
+visitors country:CROATIA | GERMANY:5 SLOVENIA:5 AUSTRIA:4 BOSNIA:2
+visitors country:BOSNIA | CROATIA:4 SERBIA:3
+visitors country:SERBIA | BOSNIA:2 NORTH MACEDONIA:1 BULGARIA:1
+visitors country:MONTENEGRO | SERBIA:8 BOSNIA:4 ALBANIA:2
+visitors country:ALBANIA | KOSOVO:5 NORTH MACEDONIA:2 ITALY:2
+visitors country:KOSOVO | ALBANIA:4 SERBIA:2
+visitors country:NORTH MACEDONIA | ALBANIA:2 SERBIA:2 GREECE:2
+visitors country:GREECE | BULGARIA:2 NORTH MACEDONIA:1 ITALY:1
+visitors country:BULGARIA | ROMANIA:3 GREECE:2 TURKEY:2
+visitors country:ROMANIA | BULGARIA:2 HUNGARY:1 MOLDOVA:1
+visitors country:ENGLAND | SCOTLAND:2 WALES:3
+visitors country:SCOTLAND | ENGLAND:12
+visitors country:WALES | ENGLAND:20
+visitors country:NORTHERN IRELAND | IRELAND:6
+visitors country:IRELAND | NORTHERN IRELAND:3
+visitors country:BELARUS | RUSSIA:5
+visitors country:GEORGIA | ARMENIA:3 AZERBAIJAN:2 RUSSIA:2
+visitors country:KUWAIT | SAUDI ARABIA:3
+visitors country:BAHRAIN | SAUDI ARABIA:8
+visitors country:OMAN | UAE:5
+visitors country:SINGAPORE | MALAYSIA:5
+visitors country:BRUNEI | MALAYSIA:5
+visitors country:BOTSWANA | SOUTH AFRICA:5
+visitors country:NAMIBIA | SOUTH AFRICA:5
+visitors country:LESOTHO | SOUTH AFRICA:8
+visitors country:ESWATINI | SOUTH AFRICA:8 MOZAMBIQUE:2
+visitors country:USA | CANADA:1
+visitors country:CANADA | USA:3
+visitors country:PARAGUAY | BRAZIL:3 ARGENTINA:3
+visitors country:URUGUAY | ARGENTINA:8 BRAZIL:3
+
+# Letter groups that are not given out: Germany's forbidden ones and insults in common languages.
+never | SS SA NS KZ HJ SD ASS SEX FUK FUC KKK WC NAZI GAY CUL PUT
+
+# ---------------------------------------------------------------------------------------------- Local codes
+# BEGIN codes (written by tools/make_plates.py, do not edit by hand)
+code country:AFGHANISTAN | KBL:750 HRT:250
+code place:BAND-E AMIR | BMN:760 KBL:180 HRT:60
+code place:BAMIYAN | BMN:760 KBL:180 HRT:60
+code country:ALGERIA | 16:600 31:200 25:200
+code place:ALGIERS | 16:760 09:60 35:60 42:60 31:30 25:30
+code place:MZAB VALLEY | 47:760 30:90 03:90 16:36 31:12 25:12
+code place:TASSILI N AJJER | 33:760 11:90 30:90 16:36 31:12 25:12
+code country:ANGOLA | LDA:1000
+code place:KALANDULA FALLS | MJE:820 LDA:180
+code place:MIRADOURO DA LUA | LDA:820 BGO:180
+code country:AUSTRIA | W:444 G:111 L:111 S:111 I:111 K:111
+code place:GROSSGLOCKNER | ZE:760 SP:60 LZ:60 JO:60 W:27 G:7 L:7 S:7 I:7 K:7
+code place:SALZKAMMERGUT | GM:760 SL:45 VB:45 LI:45 BR:45 W:27 G:7 L:7 S:7 I:7 K:7
+code place:VIENNA | W:760 MD:45 KO:45 BN:45 TU:45 G:12 L:12 S:12 I:12 K:12
+code country:AZERBAIJAN | 10:250 90:250 77:250 99:250
+code place:CASPIAN COAST | 10:380 90:380 50:90 42:90 77:30 99:30
+code country:BANGLADESH | ঢাকা:750 চট্টগ্রাম:250
+code place:SUNDARBANS | খুলনা:760 যশোর:90 ঢাকা:90 চট্টগ্রাম:60
+code country:BELARUS | 7:500 5:167 4:167 2:167
+code place:BELOVEZHSKAYA PUSHCHA | 1:760 4:180 7:36 5:12 2:12
+code country:BRAZIL | BFA:125 CKP:125 DMV:125 FHT:125 EBZ:125 KNA:125 LMS:125 HAA:125
+code place:MARCO ZERO | NEI:313 NEP:313 QLN:313 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:AMAZON RIVER | JWF:190 JXA:190 OAB:190 PHA:190 NEI:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:BRASILIA | JDP:190 JFM:190 JHT:190 PAB:190 NFD:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:CABO BRANCO | MMN:190 MNB:190 MOA:190 QFA:190 KGF:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:SERRA DA CAPIVARA | LVF:253 LVX:253 LWA:253 HPA:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:PEDRA AZUL | MPA:190 MQD:190 MSB:190 PPA:190 KNB:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:JALAPAO | MVL:253 MWB:253 MXA:253 NKA:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:JERICOACOARA | HTX:190 HUB:190 HYC:190 OCA:190 LVM:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:LENCOIS MARANHENSES | HOL:253 HPF:253 NHB:253 LVG:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:MARAGOGI | MUA:253 MUP:253 MVD:253 KHD:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:CHAPADA DOS GUIMARAES | JYA:190 KAA:190 NJB:190 QBA:190 HQH:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:GENIPABU DUNES | MXH:253 MYA:253 NNK:253 MNA:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:OLINDA | KFD:190 KGB:190 KIA:190 PDA:190 MMS:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:OURO PRETO | GKJ:190 GVA:190 HAA:190 HGB:190 LKA:180 BFA:9 CKP:9 DMV:9 FHT:9 EBZ:9 KNA:9 LMS:9
+code place:PANTANAL | HQF:190 HRB:190 HSA:190 NRA:190 JZA:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:SERRA DO RIO DO RASTRO | LWR:190 LYA:190 MDA:190 MKA:190 IKA:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:RIO DE JANEIRO | KNA:190 KPX:190 LAB:190 LMS:190 MPB:180 BFA:10 CKP:10 DMV:10 FHT:10 EBZ:10 HAA:10
+code place:MADEIRA RIVER | NBB:253 NCD:253 NDE:253 MZP:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:MOUNT RORAIMA | NAH:253 NAO:253 NAV:253 JWK:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:SALVADOR | JKS:190 JMA:190 JPB:190 NTF:190 HZC:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:SAO FRANCISCO RIVER | HZB:253 IAA:253 IAK:253 JLC:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:SAO PAULO | BFA:152 CKP:152 DMV:152 FHT:152 EBZ:152 ALM:180 KNA:20 LMS:20 HAA:20
+code place:SERRA GAUCHA | IAQ:190 IKF:190 IOB:190 IVA:190 LXA:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:TRANSAMAZONICA | JTA:190 JUB:190 JVC:190 NSB:190 HPB:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:CHAPADA DOS VEADEIROS | KAV:190 KCB:190 NFD:190 NGA:190 JDR:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code place:CURITIBA | AAB:190 ALM:190 AUE:190 BAB:190 LWT:180 BFA:8 CKP:8 DMV:8 FHT:8 EBZ:8 KNA:8 LMS:8 HAA:8
+code country:BRUNEI | B:800 K:200
+code place:BANDAR SERI BEGAWAN | B:820 T:90 K:90
+code country:BULGARIA | CB:375 C:125 PB:250 B:125 A:125
+code place:ROSE VALLEY | CT:760 PB:90 EB:90 CB:30 C:10 B:10 A:10
+code country:CAMBODIA | ភ្នំពេញ:1000
+code place:ANGKOR | សៀមរាប:820 ភ្នំពេញ:180
+code place:PHNOM PENH | ភ្នំពេញ:820 កណ្ដាល:180
+code country:CAMEROON | CE:500 LT:500
+code place:MOUNT CAMEROON | SW:820 LT:90 CE:90
+code country:CHINA | 京A:167 沪A:167 粤A:167 川A:167 浙A:167 苏A:167
+code place:ANHUI VILLAGES | 皖J:760 皖A:90 浙A:90 京A:12 沪A:12 粤A:12 川A:12 苏A:12
+code place:BAMBOO SEA | 川Q:760 川A:90 川E:90 京A:12 沪A:12 粤A:12 浙A:12 苏A:12
+code place:BEIJING | 京A:253 京N:253 京Q:253 冀R:90 津A:90 沪A:12 粤A:12 川A:12 浙A:12 苏A:12
+code place:CHONGQING | 渝A:380 渝B:380 渝C:90 川A:90 京A:12 沪A:12 粤A:12 浙A:12 苏A:12
+code place:HAKKA TULOU | 闽F:760 闽D:90 闽E:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:GREAT WALL | 冀H:760 京A:90 京N:90 沪A:12 粤A:12 川A:12 浙A:12 苏A:12
+code place:GUANGZHOU | 粤A:760 粤E:90 粤S:90 京A:12 沪A:12 川A:12 浙A:12 苏A:12
+code place:GUILIN | 桂C:760 桂A:90 桂B:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:HUANGGUOSHU | 贵G:760 贵A:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:GUOLIANG TUNNEL | 豫G:760 豫A:90 晋E:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:SANYA | 琼B:760 琼A:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:HARBIN | 黑A:760 黑E:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:HUANGSHAN | 皖J:760 皖A:90 浙A:90 京A:12 沪A:12 粤A:12 川A:12 苏A:12
+code place:WUHAN | 鄂A:760 鄂F:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:HULUNBUIR | 蒙E:760 蒙A:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:SUZHOU | 苏E:760 苏B:90 沪A:90 京A:12 粤A:12 川A:12 浙A:12 苏A:12
+code place:WUYUAN | 赣E:760 赣A:90 皖J:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:CHANGBAI SHAN | 吉F:760 吉H:90 吉A:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:LHASA | 藏A:760 藏C:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:RED BEACH | 辽L:760 辽A:90 辽H:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:NINGXIA DESERT | 宁E:760 宁A:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:QINGHAI LAKE | 青A:760 青C:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:XIAN | 陕A:760 陕D:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:MOUNT TAI | 鲁J:760 鲁A:90 鲁H:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:SHANGHAI | 沪A:190 沪B:190 沪C:190 沪D:190 苏E:90 浙F:90 京A:12 粤A:12 川A:12 浙A:12 苏A:12
+code place:PINGYAO | 晋K:760 晋A:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:TIANJIN | 津A:380 津N:380 京A:90 冀B:90 沪A:12 粤A:12 川A:12 浙A:12 苏A:12
+code place:TIANMEN MOUNTAIN | 湘G:760 湘A:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:TIBET | 藏D:380 藏A:380 藏C:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:KARAKUL LAKE | 新Q:760 新A:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:STONE FOREST | 云A:760 云F:180 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:ZHANGJIAJIE | 湘G:760 湘J:90 鄂Q:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:RAINBOW MOUNTAINS | 甘G:760 甘A:90 甘F:90 京A:10 沪A:10 粤A:10 川A:10 浙A:10 苏A:10
+code place:WEST LAKE | 浙A:760 浙D:90 沪A:90 京A:15 粤A:15 川A:15 苏A:15
+code country:CROATIA | ZG:444 ST:111 RI:111 OS:111 VŽ:111 PU:111
+code place:DALMATIAN COAST | ST:760 ŠI:45 DU:45 ZD:45 MA:45 ZG:30 RI:8 OS:8 VŽ:8 PU:8
+code country:CZECHIA | A:333 S:222 B:111 T:111 P:111 U:111
+code place:BOHEMIA | C:760 S:60 P:60 U:60 A:36 B:12 T:12
+code place:PRAGUE | A:760 S:180 B:15 T:15 P:15 U:15
+code country:ECUADOR | P:400 G:400 A:200
+code place:GALAPAGOS | W:760 G:180 P:40 A:20
+code place:QUITO | P:760 I:90 X:90 G:40 A:20
+code place:AVENUE OF VOLCANOES | X:760 P:60 T:60 H:60 G:40 A:20
+code country:ENGLAND | LA:111 LB:111 LD:111 LF:111 LM:111 BD:111 MA:111 YA:111 WM:111
+code place:CORNWALL | WK:380 WL:380 WA:90 WM:90 LA:8 LB:8 LD:8 LF:8 LM:8 BD:8 MA:8 YA:8
+code place:COTSWOLDS | WP:380 VA:380 OU:60 OV:60 VX:60 LA:7 LB:7 LD:7 LF:7 LM:7 BD:7 MA:7 YA:7 WM:7
+code place:HADRIANS WALL | NA:380 NC:380 PX:90 NK:90 LA:7 LB:7 LD:7 LF:7 LM:7 BD:7 MA:7 YA:7 WM:7
+code place:IRONBRIDGE GORGE | DL:380 DX:380 BV:60 VO:60 DA:60 LA:7 LB:7 LD:7 LF:7 LM:7 BD:7 MA:7 YA:7 WM:7
+code place:LAKE DISTRICT | PX:380 PU:380 PF:90 PN:90 LA:7 LB:7 LD:7 LF:7 LM:7 BD:7 MA:7 YA:7 WM:7
+code place:LONDON | LA:127 LB:127 LD:127 LF:127 LM:127 LS:127 KX:60 EA:60 GU:60 BD:15 MA:15 YA:15 WM:15
+code place:NORFOLK BROADS | AO:380 AU:380 EF:90 AY:90 LA:7 LB:7 LD:7 LF:7 LM:7 BD:7 MA:7 YA:7 WM:7
+code place:PEAK DISTRICT | FD:380 FE:380 YN:60 MK:60 DE:60 LA:7 LB:7 LD:7 LF:7 LM:7 BD:7 MA:7 YA:7 WM:7
+code place:SALISBURY PLAIN | WU:380 WV:380 HF:90 HJ:90 LA:7 LB:7 LD:7 LF:7 LM:7 BD:7 MA:7 YA:7 WM:7
+code place:YORKSHIRE DALES | YC:380 YD:380 PN:90 YA:90 LA:8 LB:8 LD:8 LF:8 LM:8 BD:8 MA:8 WM:8
+code country:ETHIOPIA | AA:750 OR:250
+code place:DANAKIL DESERT | AF:760 TG:180 AA:45 OR:15
+code place:ETHIOPIAN HIGHLANDS | AM:760 AA:180 OR:60
+code place:HARAR | HR:760 OR:90 DR:90 AA:60
+code place:LALIBELA | AM:760 AA:180 OR:60
+code country:FRANCE | 75:273 13:91 69:91 59:91 31:91 33:91 44:91 92:91 78:91
+code place:ALPE D HUEZ | 38:760 73:90 05:90 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:BRITTANY | 22:760 29:60 56:60 35:60 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:BURGUNDY | 21:760 71:60 89:60 58:60 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:CAMARGUE | 13:760 30:90 34:90 75:18 69:6 59:6 31:6 33:6 44:6 92:6 78:6
+code place:CARCASSONNE | 11:760 31:45 66:45 34:45 81:45 75:18 13:6 69:6 59:6 33:6 44:6 92:6 78:6
+code place:CHAMONIX | 74:760 73:90 01:90 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:CHAMPAGNE | 51:760 02:60 08:60 10:60 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:COL DE TURINI | 06:760 83:180 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:CORSICA | 2B:380 2A:380 13:180 75:18 69:6 59:6 31:6 33:6 44:6 92:6 78:6
+code place:COTE D AZUR | 06:760 83:90 13:90 75:18 69:6 59:6 31:6 33:6 44:6 92:6 78:6
+code place:DUNE DU PILAT | 33:760 40:90 47:90 75:18 13:6 69:6 59:6 31:6 44:6 92:6 78:6
+code place:LOIRE VALLEY | 37:760 41:60 49:60 45:60 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:MONT SAINT-MICHEL | 50:760 35:90 14:90 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:NORMANDY | 14:760 50:45 61:45 76:45 27:45 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code place:OPAL COAST | 62:760 59:90 80:90 75:18 13:6 69:6 31:6 33:6 44:6 92:6 78:6
+code place:PARIS | 75:760 92:36 93:36 94:36 78:36 91:36 13:10 69:10 59:10 31:10 33:10 44:10
+code place:PONT DU GARD | 30:760 84:60 13:60 34:60 75:18 69:6 59:6 31:6 33:6 44:6 92:6 78:6
+code place:GORGES DU VERDON | 04:760 83:90 06:90 75:16 13:5 69:5 59:5 31:5 33:5 44:5 92:5 78:5
+code country:GERMANY | B:286 HH:143 M:143 K:71 F:71 S:71 D:71 L:71 H:71
+code place:AUTOBAHN | ES:760 GP:36 WN:36 AA:36 S:36 LB:36 B:18 HH:9 M:9 K:5 F:5 D:5 L:5 H:5
+code place:BAVARIA | TÖL:760 WOR:30 WM:30 MB:30 GAP:30 STA:30 M:30 B:20 HH:10 K:5 F:5 S:5 D:5 L:5 H:5
+code place:BERLIN | B:760 P:30 LDS:30 BAR:30 OHV:30 TF:30 PM:30 HH:12 M:12 K:6 F:6 S:6 D:6 L:6 H:6
+code place:BLACK FOREST | FR:760 VS:30 EM:30 OG:30 WT:30 RW:30 LÖ:30 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:BREMEN | HB:760 OHZ:36 VER:36 DH:36 DEL:36 OL:36 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:COLOGNE | K:760 BM:30 LEV:30 GL:30 SU:30 BN:30 NE:30 B:18 HH:9 M:9 F:5 S:5 D:5 L:5 H:5
+code place:HAMBURG | HH:760 PI:36 OD:36 WL:36 SE:36 STD:36 B:20 M:10 K:5 F:5 S:5 D:5 L:5 H:5
+code place:HARZ | HZ:380 GS:380 NDH:45 OHA:45 WF:45 SGH:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:LUNEBURG HEATH | HK:760 LG:36 WL:36 ROW:36 UE:36 CE:36 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:MUNICH | M:760 FS:30 EBE:30 DAH:30 STA:30 FFB:30 ED:30 B:20 HH:10 K:5 F:5 S:5 D:5 L:5 H:5
+code place:NECKAR VALLEY | HD:760 HN:36 MOS:36 MA:36 HP:36 SNH:36 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:NORDSCHLEIFE | AW:760 MYK:45 DAU:45 COC:45 EU:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:NORTH FRISIA | NF:760 SL:45 HEI:45 FL:45 RD:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:RHINE VALLEY | SIM:380 KO:380 MZ:45 KH:45 MYK:45 EMS:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:ROMANTIC ROAD | AN:760 DON:36 NEA:36 WÜ:36 TBB:36 AA:36 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:RUGEN | VR:380 RÜG:380 HST:45 GMN:45 NVP:45 HGW:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:SAAR LOOP | MZG:760 SLS:36 TR:36 SAB:36 NK:36 SB:36 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:SAXON SWITZERLAND | PIR:760 DD:45 BZ:45 FTL:45 DW:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:SPREEWALD | LDS:380 OSL:380 SPN:45 LN:45 CB:45 KW:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:SWABIAN ALB | RT:760 TÜ:36 BL:36 SIG:36 UL:36 ES:36 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code place:THURINGIAN FOREST | EA:380 WAK:380 GTH:45 SM:45 UH:45 SLZ:45 B:17 HH:9 M:9 K:4 F:4 S:4 D:4 L:4 H:4
+code country:GHANA | GR:375 GT:250 GW:125 GE:125 AS:125
+code place:GOLD COAST | CR:760 WR:90 GR:90 GT:24 GW:12 GE:12 AS:12
+code country:GREECE | YZ:250 YX:125 ZM:125 IK:125 NI:250 AX:125
+code place:ATHENS | YZ:190 ZM:190 IK:190 YX:190 NI:180 AX:60
+code place:METEORA | TK:760 KB:90 PI:90 YZ:15 YX:8 ZM:8 IK:8 NI:15 AX:8
+code place:PELOPONNESE | TP:760 AP:60 KM:60 KP:60 YZ:15 YX:8 ZM:8 IK:8 NI:15 AX:8
+code place:SANTORINI | EM:760 YZ:180 YX:10 ZM:10 IK:10 NI:20 AX:10
+code country:INDIA | DL3C:200 MH02:200 KA01:200 TN07:200 UP32:200
+code place:AGRA | UP80:760 UP83:90 UP85:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:ANDAMAN ISLANDS | AN01:940 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:ARAKU VALLEY | AP31:760 AP30:90 AP35:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:TAWANG | AR04:760 AR01:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:ASSAM TEA GARDENS | AS06:380 AS03:380 AS01:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:BODH GAYA | BR02:760 BR01:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:CHANDIGARH | CH01:760 PB65:90 HR03:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:CHITRAKOTE FALLS | CG17:760 CG04:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:DARJEELING | WB76:760 WB74:90 SK01:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:DELHI | DL1C:190 DL3C:190 DL4C:190 DL8C:190 HR26:90 UP16:90 MH02:15 KA01:15 TN07:15 UP32:15
+code place:GOA | GA01:190 GA03:190 GA07:190 GA08:190 MH07:90 KA22:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:RANN OF KUTCH | GJ12:760 GJ01:90 GJ03:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:HAMPI | KA35:760 KA37:90 KA36:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:KURUKSHETRA | HR07:760 HR65:90 HR05:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:JAIPUR | RJ14:380 RJ45:380 RJ29:90 RJ02:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:JHARKHAND FORESTS | JH01:760 JH05:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:DAL LAKE | JK01:760 JK04:90 JK05:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:KERALA BACKWATERS | KL04:760 KL05:90 KL07:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:KOLKATA | WB02:380 WB06:380 WB20:90 WB26:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:LADAKH | LA02:760 LA01:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:KHAJURAHO | MP16:760 MP35:90 MP09:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:MANALI HIGHWAY | HP58:760 HP34:90 HP66:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:LOKTAK LAKE | MN01:470 MN04:470 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:MEGHALAYA | ML05:760 ML04:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:MIZO HILLS | MZ01:940 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:MUMBAI | MH01:190 MH02:190 MH03:190 MH47:190 MH04:90 MH43:90 DL3C:15 KA01:15 TN07:15 UP32:15
+code place:NAGA HILLS | NL01:760 NL07:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:KONARK | OD13:760 OD02:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:PUDUCHERRY | PY01:760 TN32:90 TN31:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:PUNJAB | PB02:760 PB08:90 PB46:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:RAJASTHAN | RJ19:760 RJ14:90 RJ27:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:KANGCHENJUNGA | SK01:760 WB74:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:SPITI VALLEY | HP41:760 HP25:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:MADURAI | TN58:380 TN59:380 TN64:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:HYDERABAD | TG09:380 TG10:380 TG07:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:AGARTALA | TR01:940 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:RISHIKESH | UK07:380 UK14:380 UK08:180 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code place:VARANASI | UP65:760 UP67:90 UP61:90 DL3C:12 MH02:12 KA01:12 TN07:12 UP32:12
+code country:INDONESIA | B:571 L:143 D:143 BK:143
+code place:BALIEM VALLEY | PA:940 B:34 L:9 D:9 BK:9
+code place:BALI | DK:760 L:180 B:40 D:10 BK:10
+code place:BANDA ISLANDS | DE:940 B:34 L:9 D:9 BK:9
+code place:BOROBUDUR | AA:760 AB:90 H:90 B:34 L:9 D:9 BK:9
+code place:MOUNT BROMO | N:760 L:90 W:90 B:40 D:10 BK:10
+code place:JAKARTA | B:760 D:90 F:90 L:30 BK:30
+code place:KALIMANTAN | KT:760 KU:90 DA:90 B:34 L:9 D:9 BK:9
+code place:KOMODO | EB:760 DK:180 B:34 L:9 D:9 BK:9
+code place:MOUNT RINJANI | DR:760 DK:180 B:34 L:9 D:9 BK:9
+code place:RAJA AMPAT | PB:940 B:34 L:9 D:9 BK:9
+code place:TANA TORAJA | DP:760 DD:180 B:34 L:9 D:9 BK:9
+code place:LAKE TOBA | BK:760 BB:180 B:40 L:10 D:10
+code place:PRAMBANAN | AB:760 AA:90 AD:90 B:34 L:9 D:9 BK:9
+code country:IRAN | ۱۱:400 ۲۲:200 ۳۳:200 ۴۴:200
+code place:MASULEH | ۴۶:380 ۵۶:380 ۸۷:90 ۷۹:90 ۱۱:24 ۲۲:12 ۳۳:12 ۴۴:12
+code place:ISFAHAN | ۱۳:253 ۲۳:253 ۵۳:253 ۷۱:180 ۱۱:24 ۲۲:12 ۳۳:12 ۴۴:12
+code place:PERSEPOLIS | ۶۳:380 ۷۳:380 ۹۳:90 ۸۳:90 ۱۱:24 ۲۲:12 ۳۳:12 ۴۴:12
+code place:TEHRAN | ۱۱:205 ۲۲:205 ۳۳:205 ۴۴:205 ۲۱:90 ۳۸:90
+code place:PERSIAN DESERT | ۵۴:380 ۶۴:380 ۶۵:180 ۱۱:24 ۲۲:12 ۳۳:12 ۴۴:12
+code country:IRAQ | 11:600 21:200 22:200
+code place:MESOPOTAMIAN MARSHES | 27:760 21:90 25:90 11:45 22:15
+code country:IRELAND | D:500 C:250 G:125 L:125
+code place:CONNEMARA | G:760 MO:90 CE:90 D:34 C:17 L:9
+code place:DUBLIN | D:760 KE:60 WW:60 MH:60 C:30 G:15 L:15
+code place:WILD ATLANTIC WAY | KY:760 CE:60 C:60 L:60 D:48 G:12
+code country:ITALY | RM:300 MI:300 NA:100 TO:100 BS:100 BA:100
+code place:GRAN SASSO | TE:380 AQ:380 PE:60 RI:60 CH:60 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:ALBEROBELLO | BA:760 BR:90 TA:90 RM:20 MI:20 NA:7 TO:7 BS:7
+code place:AMALFI COAST | SA:760 NA:90 AV:90 RM:20 MI:20 TO:7 BS:7 BA:7
+code place:AOSTA VALLEY | AO:760 TO:90 BI:90 RM:20 MI:20 NA:7 BS:7 BA:7
+code place:MATERA | MT:760 BA:60 PZ:60 TA:60 RM:20 MI:20 NA:7 TO:7 BS:7
+code place:TROPEA | VV:760 RC:60 CZ:60 CS:60 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:CINQUE TERRE | SP:760 GE:90 MS:90 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:DOLOMITES | TN:760 BZ:90 BL:90 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:BOLOGNA | BO:760 MO:60 FE:60 RA:60 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:FLORENCE | FI:760 PO:45 PT:45 AR:45 SI:45 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:TRIESTE | TS:760 GO:60 UD:60 PN:60 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:LAKE COMO | CO:380 LC:380 MI:45 SO:45 MB:45 VA:45 RM:26 NA:9 TO:9 BS:9 BA:9
+code place:MARCHE HILLS | AN:760 PU:90 MC:90 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:MOLISE | CB:760 IS:60 CE:60 FG:60 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:NAPLES | NA:760 CE:60 SA:60 AV:60 RM:20 MI:20 TO:7 BS:7 BA:7
+code place:LANGHE | CN:760 AT:60 TO:60 AL:60 RM:20 MI:20 NA:7 BS:7 BA:7
+code place:PISA | PI:760 LI:60 LU:60 FI:60 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:ROME | RM:760 VT:45 RI:45 LT:45 FR:45 MI:26 NA:9 TO:9 BS:9 BA:9
+code place:SARDINIA | NU:760 SS:45 OR:45 CA:45 OT:45 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:SICILY | EN:760 PA:45 CL:45 CT:45 ME:45 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:STELVIO PASS | SO:760 BZ:90 BS:90 RM:20 MI:20 NA:7 TO:7 BA:7
+code place:TUSCANY | SI:760 FI:60 AR:60 GR:60 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:ASSISI | PG:760 TR:60 AN:60 AR:60 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:VENICE | VE:760 TV:90 PD:90 RM:18 MI:18 NA:6 TO:6 BS:6 BA:6
+code place:VIA APPIA | RM:760 LT:90 FR:90 MI:26 NA:9 TO:9 BS:9 BA:9
+code country:JAPAN | 品川:286 横浜:143 大阪:143 名古屋:143 福岡:143 札幌:143
+code place:AOMORI | 青森:760 八戸:90 弘前:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:MOUNT ASO | 熊本:760 大分:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:BEPPU | 大分:760 北九州:90 熊本:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:FUJI FIVE LAKES | 富士山:760 山梨:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:FURANO FIELDS | 旭川:760 札幌:90 帯広:90 品川:20 横浜:10 大阪:10 名古屋:10 福岡:10
+code place:HAKONE TURNPIKE | 湘南:380 相模:380 沼津:90 伊豆:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:HIMEJI | 姫路:760 神戸:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:HIRAIZUMI | 平泉:760 岩手:90 仙台:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:HITACHI SEASIDE PARK | 水戸:760 土浦:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:IROHAZAKA | 宇都宮:760 とちぎ:90 群馬:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:IZUMO | 出雲:760 島根:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:KANAZAWA | 金沢:760 石川:90 富山:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:KURASHIKI | 倉敷:760 岡山:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:KYOTO | 京都:760 滋賀:90 大阪:90 品川:20 横浜:10 名古屋:10 福岡:10 札幌:10
+code place:LAKE BIWA | 滋賀:760 京都:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:MATSUSHIMA BAY | 仙台:760 宮城:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:MIYAJIMA | 広島:760 山口:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:MOUNT FUJI | 富士山:760 沼津:90 山梨:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:NACHI FALLS | 和歌山:760 三重:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:MATSUMOTO | 松本:760 長野:90 諏訪:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:NAGASAKI | 長崎:760 佐世保:90 佐賀:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:OKINAWA | 沖縄:940 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:OSAKA | 大阪:253 なにわ:253 和泉:253 神戸:90 奈良:90 品川:20 横浜:10 名古屋:10 福岡:10 札幌:10
+code place:OUCHI JUKU | 会津:760 福島:90 郡山:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:SAKURAJIMA | 鹿児島:760 宮崎:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:SHIMANAMI KAIDO | 愛媛:760 福山:90 尾道:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:SHIMANTO RIVER | 高知:760 愛媛:180 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:SHIRAKAWA-GO | 飛騨:760 岐阜:90 富山:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:TAKACHIHO GORGE | 宮崎:760 熊本:90 大分:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code place:TOKYO | 品川:253 足立:253 練馬:253 多摩:60 横浜:60 大宮:60 大阪:15 名古屋:15 福岡:15 札幌:15
+code place:TOTTORI DUNES | 鳥取:760 岡山:90 姫路:90 品川:17 横浜:9 大阪:9 名古屋:9 福岡:9 札幌:9
+code country:KAZAKHSTAN | 02:500 01:333 13:167
+code place:ASTANA | 01:760 03:180 02:45 13:15
+code place:BAIKONUR | 11:760 04:180 02:30 01:20 13:10
+code place:CHARYN CANYON | 05:760 02:180 01:40 13:20
+code place:KAZAKH STEPPE | 09:760 01:90 14:90 02:45 13:15
+code place:BOZZHYRA | 12:760 06:180 02:30 01:20 13:10
+code country:KOSOVO | 01:429 02:143 04:143 05:143 06:143
+code place:RUGOVA GORGE | 03:760 01:90 07:90 02:15 04:15 05:15 06:15
+code country:KYRGYZSTAN | 01:600 02:200 06:200
+code place:TIAN SHAN | 09:380 05:380 08:90 01:90 02:30 06:30
+code country:LEBANON | B:429 G:143 Y:143 S:143 T:143
+code place:BEIRUT | B:760 G:90 Y:90 S:30 T:30
+code place:CEDAR MOUNTAINS | T:760 B:90 G:90 Y:30 S:30
+code country:LIECHTENSTEIN | FL:1000
+code country:MADAGASCAR | T:571 M:143 F:143 A:143
+code place:AVENUE OF BAOBABS | U:760 T:180 M:20 F:20 A:20
+code place:TSINGY DE BEMARAHA | M:760 U:90 T:90 F:30 A:30
+code country:MALAWI | BT:333 LL:333 MZ:333
+code place:LAKE MALAWI | MH:760 BT:90 LL:90 MZ:60
+code country:MALAYSIA | W:200 V:200 B:200 J:200 P:200
+code place:BORNEO | S:760 QA:180 W:12 V:12 B:12 J:12 P:12
+code place:CAMERON HIGHLANDS | C:760 A:180 W:12 V:12 B:12 J:12 P:12
+code place:KUALA LUMPUR | W:380 V:380 B:180 J:30 P:30
+code country:MONGOLIA | УБ:1000
+code place:GOBI DESERT | ӨМ:820 УБ:90 ДГ:90
+code place:MONGOLIAN STEPPE | АР:820 УБ:90 ӨВ:90
+code place:TSONJIN BOLDOG | ТӨ:820 УБ:180
+code country:MONTENEGRO | PG:600 NK:200 BR:200
+code place:BAY OF KOTOR | KO:760 TV:45 HN:45 BD:45 CT:45 PG:36 NK:12 BR:12
+code country:MOROCCO | 6:500 1:167 15:167 26:167
+code place:CASABLANCA | 6:253 7:253 8:253 1:90 2:90 15:30 26:30
+code place:CHEFCHAOUEN | 43:760 44:90 40:90 6:30 1:10 15:10 26:10
+code place:ESSAOUIRA | 32:760 26:90 54:90 6:36 1:12 15:12
+code place:FEZ | 15:760 17:90 20:90 6:36 1:12 26:12
+code place:HIGH ATLAS | 29:760 38:90 26:90 6:36 1:12 15:12
+code place:MARRAKECH | 26:760 29:90 31:90 6:36 1:12 15:12
+code place:SAHARA DUNES | 25:760 39:90 38:90 6:30 1:10 15:10 26:10
+code country:MOZAMBIQUE | MC:750 MP:250
+code place:BAZARUTO | IB:760 MC:180 MP:60
+code place:ILHA DE MOCAMBIQUE | NP:760 ZA:180 MC:45 MP:15
+code country:MYANMAR | YGN:750 MDY:250
+code place:BAGAN | MDY:820 YGN:90 MGY:90
+code place:INLE LAKE | SHN:760 MDY:180 YGN:60
+code place:YANGON | YGN:760 BGO:180 MDY:60
+code country:NAMIBIA | W:600 WB:200 S:200
+code place:ETOSHA | T:760 SH:90 W:90 WB:30 S:30
+code place:FISH RIVER CANYON | K:760 L:90 W:90 WB:30 S:30
+code place:NAMIB DESERT | M:760 R:90 W:90 WB:30 S:30
+code place:SKELETON COAST | S:760 WB:90 OM:90 W:60
+code country:NEPAL | बा:600 ग:200 लु:200
+code place:HIMALAYA | ग:760 बा:180 लु:60
+code place:KATHMANDU VALLEY | बा:760 ग:90 ना:90 लु:60
+code country:NIGERIA | LSD:200 KJA:200 APP:200 ABJ:200 KAN:200
+code place:LAGOS | KJA:190 APP:190 LSD:190 EKY:190 AAA:180 ABJ:30 KAN:30
+code place:OBUDU PLATEAU | BKW:760 CAL:180 LSD:12 KJA:12 APP:12 ABJ:12 KAN:12
+code place:ZUMA ROCK | ABJ:380 RBC:380 SUL:180 LSD:15 KJA:15 APP:15 KAN:15
+code country:NORTH KOREA | 평양:1000
+code place:KUMGANG MOUNTAINS | 강원:820 평양:180
+code country:NORTH MACEDONIA | SK:500 BT:167 KU:167 TE:167
+code place:LAKE OHRID | OH:760 SU:60 BT:60 KI:60 SK:36 KU:12 TE:12
+code country:NORTHERN IRELAND | AZ:400 XZ:200 IB:200 GZ:200
+code place:CAUSEWAY COAST | IW:380 UI:380 YZ:60 KZ:60 IA:60 AZ:24 XZ:12 IB:12 GZ:12
+code country:NORWAY | DK:250 DL:250 DN:250 DP:250
+code place:ATLANTIC ROAD | UX:253 UY:253 UR:253 US:90 UN:90 DK:15 DL:15 DN:15 DP:15
+code place:BERGEN | SN:253 SP:253 SR:253 SU:90 TV:90 DK:15 DL:15 DN:15 DP:15
+code place:LOFOTEN | YT:380 YY:380 YU:90 YV:90 DK:15 DL:15 DN:15 DP:15
+code place:NORTH CAPE | ZX:760 ZT:90 ZS:90 DK:15 DL:15 DN:15 DP:15
+code place:PREIKESTOLEN | RE:380 RF:380 RH:90 SC:90 DK:15 DL:15 DN:15 DP:15
+code place:SVALBARD | ZN:940 DK:15 DL:15 DN:15 DP:15
+code place:TROLLSTIGEN | UR:380 US:380 UE:90 UN:90 DK:15 DL:15 DN:15 DP:15
+code country:PAKISTAN | LE:600 LZ:200 ICT:200
+code place:ISLAMABAD | ICT:760 RIA:90 LE:90 LZ:60
+code place:KARAKORAM HIGHWAY | GLT:380 HNZ:380 ICT:180 LE:45 LZ:15
+code place:LAHORE | LE:152 LEA:152 LEB:152 LEC:152 LED:152 FDA:90 GAA:90 LZ:30 ICT:30
+code country:PERU | A:600 B:200 C:200
+code place:COLCA CANYON | V:760 A:180 B:30 C:30
+code place:CUSCO | X:760 A:180 B:30 C:30
+code place:HUACACHINA | Y:760 A:180 B:30 C:30
+code place:KUELAP | M:760 P:180 A:36 B:12 C:12
+code place:LIMA COAST | A:200 B:200 C:200 D:200 F:200
+code place:NAZCA DESERT | Y:760 A:180 B:30 C:30
+code place:VINICUNCA | X:760 Z:180 A:36 B:12 C:12
+code place:SACRED VALLEY | X:760 A:180 B:30 C:30
+code place:LAKE TITICACA | Z:760 V:90 X:90 A:36 B:12 C:12
+code country:POLAND | WA:100 WE:100 WI:100 WX:100 PO:100 KR:100 DW:100 GD:100 LU:100 LZ:100
+code place:KRAKOW | KR:760 KRA:60 KWI:60 KMY:60 WA:7 WE:7 WI:7 WX:7 PO:7 DW:7 GD:7 LU:7 LZ:7
+code place:MALBORK | GMB:760 GD:60 GTC:60 GSZ:60 WA:7 WE:7 WI:7 WX:7 PO:7 KR:7 DW:7 LU:7 LZ:7
+code place:MASURIA | NMR:760 NGI:45 NPI:45 NKE:45 NOL:45 WA:6 WE:6 WI:6 WX:6 PO:6 KR:6 DW:6 GD:6 LU:6 LZ:6
+code place:TATRA MOUNTAINS | KTT:760 KNT:60 KNS:60 KR:60 WA:7 WE:7 WI:7 WX:7 PO:7 DW:7 GD:7 LU:7 LZ:7
+code country:ROMANIA | B:444 CJ:111 TM:111 IS:111 CT:111 DJ:111
+code place:DANUBE DELTA | TL:760 CT:60 GL:60 BR:60 B:30 CJ:8 TM:8 IS:8 DJ:8
+code place:TRANSFAGARASAN | SB:380 AG:380 BV:90 VL:90 B:27 CJ:7 TM:7 IS:7 CT:7 DJ:7
+code place:TRANSYLVANIA | BV:760 SB:45 MS:45 CJ:45 HR:45 B:30 TM:8 IS:8 CT:8 DJ:8
+code country:RUSSIA | 77:333 777:111 799:111 99:111 78:111 50:111 750:111
+code place:WHITE SEA | 29:760 35:90 11:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:BASHKIR URALS | 02:253 102:253 702:253 74:90 16:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:WHALE BONE ALLEY | 87:760 49:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:CHUYSKY TRAKT | 04:760 22:90 154:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:SULAK CANYON | 05:760 26:90 15:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:ELBRUS | 07:760 26:60 09:60 15:60 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:GOLDEN RING | 33:380 76:380 44:60 37:60 50:60 77:22 777:8 799:8 99:8 78:8 750:8
+code place:AMBER COAST | 39:380 91:380 78:180 77:22 777:8 799:8 99:8 50:8 750:8
+code place:KAMCHATKA | 41:760 49:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:KIZHI | 10:760 78:90 47:90 77:22 777:8 799:8 99:8 50:8 750:8
+code place:KAZAN | 16:253 116:253 716:253 21:60 12:60 73:60 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:AMUR | 27:760 25:90 79:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:LAKE BAIKAL | 38:380 03:380 75:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:MAN-PUPU-NYOR | 11:760 59:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:MOSCOW | 77:127 777:127 799:127 97:127 99:127 197:127 50:45 150:45 750:45 790:45 78:60
+code place:TERIBERKA | 51:760 10:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:NOVOSIBIRSK | 54:380 154:380 22:90 70:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:VLADIVOSTOK | 25:380 125:380 27:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:ROAD OF BONES | 14:380 49:380 27:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:SAKHALIN | 65:760 27:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:SIBERIA | 24:380 124:380 19:90 38:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:SOCHI | 23:253 123:253 93:253 01:180 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:SAINT PETERSBURG | 78:190 178:190 98:190 198:190 47:90 147:90 77:22 777:8 799:8 99:8 50:8 750:8
+code place:TOMSK | 70:760 54:90 42:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:TUVA STEPPE | 17:760 19:90 24:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:URAL MOUNTAINS | 66:253 96:253 196:253 74:90 45:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:VOLGA DELTA | 30:760 08:90 34:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:VOLGOGRAD | 34:380 134:380 30:90 64:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code place:LENA PILLARS | 14:760 28:90 38:90 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+code country:SCOTLAND | SA:125 SB:125 SD:125 SF:125 SK:125 SL:125 SP:125 SV:125
+code place:APPLECROSS PASS | SX:380 SY:380 SV:90 SP:90 SA:10 SB:10 SD:10 SF:10 SK:10 SL:10
+code place:EDINBURGH | SK:253 SL:253 SM:253 SP:90 SF:90 SA:15 SB:15 SD:15 SV:15
+code place:GLENCOE | SB:380 SC:380 SX:90 SF:90 SA:10 SD:10 SK:10 SL:10 SP:10 SV:10
+code place:ISLE OF SKYE | SX:380 SY:380 SF:90 SV:90 SA:10 SB:10 SD:10 SK:10 SL:10 SP:10
+code country:SENEGAL | DK:1000
+code place:DAKAR | DK:820 TH:180
+code place:LAC ROSE | DK:820 TH:180
+code country:SERBIA | BG:500 NS:125 NI:125 KG:125 SU:125
+code place:IRON GATES | BO:760 NG:60 PO:60 ZA:60 BG:30 NS:8 NI:8 KG:8 SU:8
+code country:SLOVAKIA | BA:333 KE:111 PO:111 ZA:111 NR:111 BB:111 TT:111
+code place:SPIS CASTLE | SN:380 LE:380 PP:60 KE:60 PO:60 BA:26 ZA:9 NR:9 BB:9 TT:9
+code country:SLOVENIA | LJ:429 MB:143 CE:143 KP:143 NM:143
+code place:LAKE BLED | KR:760 LJ:90 GO:90 MB:15 CE:15 KP:15 NM:15
+code country:SOUTH AFRICA | CA:1000
+code place:CAPE PENINSULA | CA:820 CY:90 CF:90
+code place:CAPE TOWN | CA:820 CY:90 CF:90
+code place:CAPE WINELANDS | CL:410 CJ:410 CA:60 CY:60 CEM:60
+code place:CHAPMANS PEAK | CA:820 CY:180
+code place:GARDEN ROUTE | CAW:760 CX:90 CBS:90 CA:60
+code country:SRI LANKA | WP:571 CP:143 SP:143 NW:143
+code place:COLOMBO | WP:760 SP:180 CP:30 NW:30
+code place:SIGIRIYA | CP:380 NC:380 NW:90 WP:90 SP:60
+code place:SOUTH COAST | SP:760 WP:180 CP:30 NW:30
+code country:SWITZERLAND | ZH:273 BE:182 VD:91 GE:91 AG:91 SG:91 LU:91 BS:91
+code place:FURKA PASS | UR:380 VS:380 BE:60 TI:60 OW:60 ZH:20 VD:7 GE:7 AG:7 SG:7 LU:7 BS:7
+code place:LAVAUX | VD:760 GE:45 FR:45 VS:45 NE:45 ZH:20 BE:13 AG:7 SG:7 LU:7 BS:7
+code place:SWISS ALPS | BE:760 VS:60 OW:60 LU:60 ZH:22 VD:8 GE:8 AG:8 SG:8 BS:8
+code country:TAJIKISTAN | 01:750 02:250
+code place:PAMIR HIGHWAY | 04:760 01:180 02:60
+code country:TURKEY | 34:400 06:200 35:100 16:100 07:100 01:100
+code place:ANKARA | 06:760 71:90 18:90 34:30 35:8 16:8 07:8 01:8
+code place:CAPPADOCIA | 50:760 38:60 68:60 51:60 34:24 06:12 35:6 16:6 07:6 01:6
+code place:EPHESUS | 35:760 09:180 34:27 06:13 16:7 07:7 01:7
+code place:GOBEKLI TEPE | 63:760 21:60 27:60 02:60 34:24 06:12 35:6 16:6 07:6 01:6
+code place:ISTANBUL | 34:760 41:90 59:90 06:20 35:10 16:10 07:10 01:10
+code place:KONYA | 42:760 70:90 68:90 34:24 06:12 35:6 16:6 07:6 01:6
+code place:LAKE VAN | 65:760 13:90 04:90 34:24 06:12 35:6 16:6 07:6 01:6
+code place:LYCIAN COAST | 07:380 48:380 15:180 34:27 06:13 35:7 16:7 01:7
+code place:MARDIN | 47:760 21:60 73:60 56:60 34:24 06:12 35:6 16:6 07:6 01:6
+code place:MOUNT NEMRUT | 02:760 44:90 63:90 34:24 06:12 35:6 16:6 07:6 01:6
+code place:PAMUKKALE | 20:760 09:90 48:90 34:24 06:12 35:6 16:6 07:6 01:6
+code place:SUMELA | 61:760 53:60 28:60 29:60 34:24 06:12 35:6 16:6 07:6 01:6
+code country:TURKMENISTAN | AG:500 MR:167 LB:167 DZ:167
+code place:DARVAZA | AH:760 AG:90 DZ:90 MR:30 LB:30
+code country:UKRAINE | AA:429 KA:143 BH:143 AE:143 BC:143
+code place:CARPATHIANS | AO:380 KO:380 AT:90 BC:90 AA:30 KA:10 BH:10 AE:10
+code place:KYIV | AA:380 KA:380 AI:90 KI:90 BH:20 AE:20 BC:20
+code place:SUNFLOWER STEPPE | BI:380 HI:380 AX:90 CB:90 AA:26 KA:9 BH:9 AE:9 BC:9
+code country:URUGUAY | S:800 A:200
+code place:PUNTA DEL ESTE | B:760 S:180 A:60
+code country:UZBEKISTAN | 01:500 10:167 40:167 60:167
+code place:BUKHARA | 80:760 85:90 30:90 01:30 10:10 40:10 60:10
+code place:SAMARKAND | 30:760 25:90 75:90 01:30 10:10 40:10 60:10
+code country:VIETNAM | 29:200 30:200 51:200 15:200 43:200
+code place:BA NA HILLS | 43:760 92:90 75:90 29:15 30:15 51:15 15:15
+code place:HAI VAN PASS | 75:380 43:380 92:180 29:15 30:15 51:15 15:15
+code place:HANOI | 29:380 30:380 99:90 88:90 51:20 15:20 43:20
+code place:HA GIANG LOOP | 23:760 22:90 24:90 29:12 30:12 51:12 15:12 43:12
+code place:HA LONG BAY | 14:760 15:180 29:15 30:15 51:15 43:15
+code place:HOI AN | 92:760 43:180 29:15 30:15 51:15 15:15
+code place:MEKONG DELTA | 65:760 64:90 95:90 29:12 30:12 51:12 15:12 43:12
+code place:SAIGON | 51:253 50:253 59:253 61:90 60:90 29:15 30:15 15:15 43:15
+code place:SAPA TERRACES | 24:760 29:90 25:90 30:15 51:15 15:15 43:15
+code country:WALES | CA:250 CE:250 CP:250 CF:250
+code place:SNOWDONIA | CX:380 CY:380 CU:90 DK:90 CA:15 CE:15 CP:15 CF:15
+# END codes
