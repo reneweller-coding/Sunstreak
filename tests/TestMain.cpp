@@ -3605,6 +3605,46 @@ int main( int argc, char **argv )
         check( found > asked / 20 && wrong == 0, "the same field from every segment and band of it" );
         check( sizes * 50 < found, "fields as long as their line says" );
     }
+    {   // Crops of the farmland: every country with fields grows at least three things, rice where there are paddies.
+        std::map<std::string, std::set<int>> grown;
+        int dryPaddies = 0, paddies = 0;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !d.m_country || d.m_underwater || d.m_town || fieldWild( d.m_is ) ) continue;
+            LifeContext ctx;
+            lifeHere( ctx, d );
+            ctx.m_climate = d.m_climate;
+            ctx.m_altitude = d.m_altitude;
+            const FieldRule *rule = fieldRule( d.m_is );
+            const bool       wet = rule && rule->m_layout == FieldLayoutE::PADDIES;
+            if ( wet ) ++paddies;
+            for ( int m = 0; m < 12; ++m )
+            {
+                bool rice = false;
+                for ( const PlantLine *l : plantsFor( cropLines(), ctx, m, false ).m_lines )
+                {
+                    const std::string name = cropLooks()[static_cast<size_t>( l->m_look )].m_name;
+                    // (Bare ground, stubble and plain meadow are no crop of a country's own.)
+                    if ( name != "ploughed" && name != "meadow" && name != "orchard_bare" && name.rfind( "stubble", 0 ) != 0 )
+                        grown[d.m_country].insert( l->m_look );
+                    rice = rice || std::string( cropLooks()[static_cast<size_t>( l->m_look )].m_name ).rfind( "rice", 0 ) == 0;
+                }
+                if ( wet && !rice ) ++dryPaddies;
+            }
+        }
+        int few = 0;
+        for ( const auto &[country, looks] : grown )
+            if ( looks.size() < 3 )
+            {
+                ++few;
+                std::printf( "      fewer than three crops: %s\n", country.c_str() );
+            }
+        std::printf( "      %zu countries with fields, %d with little; %d places with paddies, %d place-months without rice\n", grown.size(), few,
+                     paddies, dryPaddies );
+        check( few == 0, "every country with farmland has crops of its own" );
+        check( dryPaddies == 0, "rice in the paddies all year" );
+    }
     {   // The roadside's plants and crops: data/verge.txt and data/crops.txt, where each grows, the caps.
         check( cropErrors() == 0 && vergeErrors() == 0 && cropLines().size() > 60 && vergeLines().size() > 60,
                "data/crops.txt and data/verge.txt read without errors" );

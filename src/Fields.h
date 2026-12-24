@@ -26,6 +26,9 @@ struct FarmLine;
 
 /** @brief The land's rows: metres beyond the shoulder's edge, closer where the slopes bend, the last on the horizon. */
 constexpr float LandOffsets[] = { 0.0f, 6.0f, 15.0f, 28.0f, 44.0f, 64.0f, 95.0f, 150.0f, 240.0f, 420.0f, 700.0f };
+/** @brief Hops (the crop look "hops") stand in rows 5.5 m high that run away from the road, one in the middle of every
+ *  segment of the field: the poles and wires belong along them. */
+constexpr float HopRowAt = 0.5f;      ///< where along its segment a row stands (0..1)
 constexpr int   FieldFirstBand = 1;   ///< band k lies between LandOffsets[k] and [k + 1]; the first is the verge's
 constexpr int   FieldLastBand = 9;    ///< the last band a field may reach (its far side is LandOffsets[10])
 
