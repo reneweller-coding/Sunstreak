@@ -468,7 +468,6 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
         afar.m_shade = m_shade;
         afar.append( *src.m_afar, pos, yaw, scale, bright, keys, season, pick );
     }
-    m_pos.reserve( m_pos.size() + n * 3 );
     for ( size_t i = 0; i < n; ++i )
     {
         const float x = src.m_pos[i * 3], y = src.m_pos[i * 3 + 1], z = src.m_pos[i * 3 + 2];
