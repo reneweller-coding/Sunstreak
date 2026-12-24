@@ -2,130 +2,206 @@
 
 place HARARE | HARARE | ZIMBABWE | MORNING | HARARE
     town
-    land 7E9258 748850 88946A
+    land 869250 7C8848 9A8660
+    verge B0785A
+    hills 8 8 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c E8DCC0 9A5A3A
+    p GLASS_TOWER 0.015 45 160
+    c B8C8D4 5A6470
+    p PALM 0.01 4 30
+    p BROADLEAF 0.05 20 60
+    c 4E8E3C
+    scatter HAR_FLOWER_SELLER 0.02 3 4
+    landmark HAR_TOWN_HOUSE 24 36
+    landmark HAR_RESERVE_TOWER 75 110 0.6
 
 place GABORONE | GABORONE | BOTSWANA | NOON | SOUTH-EAST
     town
-    land 7E9258 748850 88946A
+    land B8A470 AC9866 B89468
+    verge B87C58
+    hills 6 10 3
+    ranges 7A6A4A B8A488 5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.15 4 30
+    c B06848 8A5A40
+    p ACACIA 0.09 4 80
+    p SHRUB 0.05 4 60
+    p GRASS_TUFT 0.08 3 40
+    landmark GAB_THREE_DIKGOSI 22 32
+    landmark GAB_DIAMOND_BUILDING 28 42
 
 place WINDHOEK | WINDHOEK | NAMIBIA | GOLDEN | KHOMAS
     town
-    land 7E9258 748850 88946A
+    land B89C68 AC9060 BC9A6C
+    verge C0946C
+    hills 30 16 5
+    ranges 8A6248 C4A888 7
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 30
+    c E8C890 A84830
+    p ACACIA 0.05 25 100
+    p SHRUB 0.08 12 90
+    p ROCK 0.02 40 140
+    c 9A7458 8A6448
+    p PALM 0.008 4 20
+    landmark WHK_CHRIST_CHURCH 24 38
+    landmark WHK_ALTE_FESTE 30 46
+    landmark WHK_MUSEUM 42 60
 
 place PRETORIA | PRETORIA | SOUTH AFRICA | MORNING | GAUTENG
     town
-    land 7E9258 748850 88946A
+    land 7A8E48 708440 92886A
+    hills 14 10 4
+    ranges 6A7A58 A8B49C 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 30
+    c D8B47C A8482C
+    scatter PTA_JACARANDA 0.06 3 24
+    p BROADLEAF 0.04 20 60
+    c 4E8E3C
+    landmark PTA_UNION_BUILDINGS 55 80
+    landmark PTA_GRANITE_MONUMENT 80 115
 
 place BLOEMFONTEIN | BLOEMFONTEIN | SOUTH AFRICA | GOLDEN | FREE STATE
     town
-    land 7E9258 748850 88946A
+    land AC9E62 A0925A B4A078
+    verge B89870
+    hills 0 0 0
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.18 4 30
+    c DCB878 4A7A58
+    p BROADLEAF 0.03 6 50
+    c 6A8A3A
+    p GRASS_TUFT 0.08 8 70
+    scatter BFN_ROSE_BED 0.03 3 4
+    landmark BFN_APPEAL_COURT 28 42
+    landmark BFN_TWIN_SPIRES 45 65 0.85
+    landmark BFN_NAVAL_HILL 130 170
 
 place MASERU | MASERU | LESOTHO | ALPINE
     town
-    land 7E9258 748850 88946A
+    land 8E8C58 848050 9A8868
+    verge A88A68
+    hills 30 18 6
+    ranges 586A70 C8D0D8 15
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.15 4 30
+    c C8A878 A8382A
+    p BROADLEAF 0.03 20 60
+    c 6A8440
+    p ROCK 0.02 30 120
+    c 9A8468 8A745C
+    p PINE 0.02 30 90
+    scatter MSU_BLANKET_STALL 0.012 3 5
+    scatter BASOTHO_HORSEMAN 0.006 3 10
+    landmark MSU_HAT_HOUSE 24 36
+    landmark MSU_PATTERN_HUTS 20 30
 
 place MBABANE | MBABANE | ESWATINI | MIST
     town
-    land 7E9258 748850 88946A
+    land 5C8840 527E3A 7A8660
+    verge A8745A
+    hills 34 18 6
+    ranges 40644A 90A8A0 10
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.14 4 30
+    c F0E8D8 3A7A58
+    p EUCALYPTUS 0.06 20 90
+    p PINE 0.06 40 140
+    p BANANA 0.02 6 30
+    p BROADLEAF 0.06 4 60
+    c 3E7A34
+    p FLOWER_BUSH 0.04 3 14
+    landmark MBA_CANDLE_MARKET 20 30
+    landmark MBA_BEEHIVE_VILLAGE 22 34
+    landmark MBA_GRANITE_DOME 80 110 0.8
 
 place DURBAN | DURBAN | SOUTH AFRICA | TROPICAL | KWAZULU-NATAL
     town
-    land 7E9258 748850 88946A
+    land 8A9A58 7C8C50 D8C49C
+    verge D8C49C
+    hills 0 0 0
+    sea 0 1 -3
+    water 1E7A9A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.18 4 30
+    c F4F0E4 2A8A9A
+    p GLASS_TOWER 0.012 45 160
+    c C8D4D8 5A6470
+    p PALM 0.06 3 24
+    p BROADLEAF 0.03 20 60
+    c 3E8A3A
+    p SAILBOAT 0.004 40 200
+    floating
+    scatter DUR_RICKSHAW 0.012 2 3
+    scatter SUGAR_PALM 0.006 8 30
+    landmark DUR_CITY_HALL 34 52
+    landmark DUR_ARCH_STADIUM 90 130 0.7
 
 place OTTAWA | OTTAWA | CANADA | WINTER | ONTARIO
     town
-    land 7E9258 748850 88946A
+    snow 0.35
+    land E2E6EC D8DCE4 CCD2DA
+    verge C8CCD2
+    hills 8 10 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 30
+    c 9A4434 4A4E54
+    p GLASS_TOWER 0.008 60 170
+    c A8B8C4 4A5460
+    p SNOWBANK 0.14 0.6 2.5 0.8 1.3
+    p SPRUCE 0.04 25 90
+    p BIRCH 0.02 20 70
+    landmark OTT_SKATEWAY 12 16
+    landmark OTT_PEACE_TOWER 75 110 0.65
+    landmark OTT_CASTLE_HOTEL 45 65 0.8
 
 place CALGARY | CALGARY | CANADA | MORNING | ALBERTA
     town
-    land 7E9258 748850 88946A
+    land A89C60 9C9258 A89C80
+    verge B0A478
+    hills 6 8 2
+    ranges 6A7A94 F0F4FA 15
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 30
+    c D8B888 5A5E66
+    p GLASS_TOWER 0.035 40 170
+    c 7A9AB8 4A5460
+    p BROADLEAF 0.02 25 60
+    c 6A8A3A
+    p SPRUCE 0.02 25 80
+    landmark CGY_PEACE_BRIDGE 18 26
+    landmark CGY_SADDLE_ARENA 65 90 0.8
+    landmark CGY_TOWER 75 110 0.6

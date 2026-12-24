@@ -634,3 +634,18 @@ tree       | place:ALEPPO, place:JERUSALEM | CYPRESS
 tree       | place:RAMALLAH | none
 tree       | place:ADEN | NEEM
 tree       | place:SHIRAZ | CYPRESS PLANE
+
+# Capitals R
+lamp      | place:WINDHOEK, place:BLOEMFONTEIN, place:OTTAWA | LAMP_CANDELABRA | reach=0
+lamp      | place:DURBAN | LAMP_GLOBES | reach=0
+wires     | place:WINDHOEK, place:PRETORIA, place:GABORONE, place:OTTAWA, place:BLOEMFONTEIN | none
+wires     | place:DURBAN | tidy
+wires     | place:CALGARY | tram
+tree      | place:HARARE, place:PRETORIA | JACARANDA
+tree      | place:WINDHOEK | PALM*2 JACARANDA
+tree      | place:DURBAN | PALM*3 FLAMETREE
+tree      | place:MBABANE | JACARANDA FLAMETREE
+tree      | place:GABORONE | NEEM
+tree      | place:MASERU, place:CALGARY | POPLAR
+tree      | place:BLOEMFONTEIN | PLANE
+tree      | place:OTTAWA | none

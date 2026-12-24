@@ -1,0 +1,648 @@
+# Town houses of the capitals and big cities of southern Africa and Canada (package Capitals R), placed by
+# data/architecture.txt. Closed rows lot=2 (10 m); front at +x, plain below 4.2 m.
+
+shape HAR_ARCADE_OFFICE
+    # Harare: a low commercial block of the 1950s, cream walls, deep concrete eyebrows over the window rows, a flat roof with its parapet.
+    box 0 6.4 0 6 6.4 5 A
+    casements 6 5 -5 0 1 10 1.7 5 1 1.45 1.55 F4F2EA lit 0.3
+    box 6.35 6.9 0 0.35 0.09 4.95 F2EEE0
+    casements 6 7.7 -5 0 1 10 1.7 5 1 1.45 1.55 F4F2EA lit 0.3
+    box 6.35 9.6 0 0.35 0.09 4.95 F2EEE0
+    casements 6 10.4 -5 0 1 10 1.7 5 1 1.45 1.55 F4F2EA lit 0.3
+    box 6.35 12.3 0 0.35 0.09 4.95 F2EEE0
+    box 6.12 8.4 -4.85 0.12 4 0.14 A:0.82
+    box 6.12 8.4 -1.67 0.12 4 0.14 A:0.82
+    box 6.12 8.4 1.67 0.12 4 0.14 A:0.82
+    box 6.12 8.4 4.85 0.12 4 0.14 A:0.82
+    box 6.3 4.45 0 0.3 0.14 5 B
+    box 5.95 13.15 0 0.12 0.35 5 A:1.1
+    box -5.95 13.15 0 0.12 0.35 5 A:1.1
+    box -1 13.3 -2 1.2 0.5 1.2 A:0.85
+    cyl -2.5 12.8 2.5 0.9 0.9 1.3 8 8A8E90
+    casements 4.4 5 4.96 -1 0 8.8 6.8 3 3 1.1 1.3 F4F2EA lit 0.3 sill D8D0C0
+    casements -4.4 5 -4.96 1 0 8.8 6.8 3 3 1.1 1.3 F4F2EA lit 0.3 sill D8D0C0
+    windows -6 4.5 4.4 0 -1 8.8 7.8 0.3
+
+shape HAR_FLATS
+    # Harare: a block of flats with long balconies, their fronts in a warm colour, pierced screen walls and a roof slab on posts.
+    box 0 7.6 0 6 7.6 5 A
+    box 6.55 4.6 0 0.55 0.09 5 F0ECE0
+    box 7.05 5.15 0.9 0.05 0.45 4 B
+    casements 6 4.75 -3.4 0 1 8.4 2.3 3 1 1.3 2 E8E4D8 lit 0.3
+    box 6.55 7.6 0 0.55 0.09 5 F0ECE0
+    box 7.05 8.15 0.9 0.05 0.45 4 B
+    casements 6 7.75 -3.4 0 1 8.4 2.3 3 1 1.3 2 E8E4D8 lit 0.3
+    box 6.55 10.6 0 0.55 0.09 5 F0ECE0
+    box 7.05 11.15 0.9 0.05 0.45 4 B
+    casements 6 10.75 -3.4 0 1 8.4 2.3 3 1 1.3 2 E8E4D8 lit 0.3
+    box 6.55 13.4 0 0.55 0.09 5 F0ECE0
+    box 7.05 13.95 0.9 0.05 0.45 4 B
+    casements 6 13.55 -3.4 0 1 8.4 2.3 3 1 1.3 2 E8E4D8 lit 0.3
+    box 6.2 4.9 -4.2 0.2 0.09 0.8 E8E0C8
+    box 6.2 6.23 -4.2 0.2 0.09 0.8 E8E0C8
+    box 6.2 7.56 -4.2 0.2 0.09 0.8 E8E0C8
+    box 6.2 8.89 -4.2 0.2 0.09 0.8 E8E0C8
+    box 6.2 10.22 -4.2 0.2 0.09 0.8 E8E0C8
+    box 6.2 11.55 -4.2 0.2 0.09 0.8 E8E0C8
+    box 6.2 12.88 -4.2 0.2 0.09 0.8 E8E0C8
+    box 6.2 14.21 -4.2 0.2 0.09 0.8 E8E0C8
+    box 6.2 9.8 -4.95 0.2 5.4 0.06 E8E0C8
+    box 6.2 9.8 -4.2 0.2 5.4 0.06 E8E0C8
+    box 6.2 9.8 -3.45 0.2 5.4 0.06 E8E0C8
+    box 0 16.6 0 5 0.14 4.2 F0ECE0
+    box -4 15.9 -3.5 0.15 0.7 0.15 D8D0C0
+    box -4 15.9 3.5 0.15 0.7 0.15 D8D0C0
+    box 4 15.9 -3.5 0.15 0.7 0.15 D8D0C0
+    box 4 15.9 3.5 0.15 0.7 0.15 D8D0C0
+    box 5.95 15.42 0 0.12 0.23 5 A:1.1
+    box -5.95 15.42 0 0.12 0.23 5 A:1.1
+    casements 4.4 4.8 4.96 -1 0 8.8 9.4 2 3 1.1 1.4 F4F2EA lit 0.3 sill D8D0C0
+    casements -4.4 4.8 -4.96 1 0 8.8 9.4 2 3 1.1 1.4 F4F2EA lit 0.3 sill D8D0C0
+    windows -6 4.5 4.4 0 -1 8.8 10 0.3
+
+shape GAB_MALL_SHOPS
+    # Gaborone: a mall block of two floors, brown face brick with a deep flat canopy on posts round the upper floor and a broad flat roof.
+    box 0 4.6 0 6 4.6 5 A
+    casements 6 5 -5 0 1 10 2.6 4 1 1.7 2 E8E4D8 lit 0.3 sill D8D0C0
+    box 6.7 4.45 0 0.7 0.18 5 B
+    box 6.8 8 0 0.8 0.16 5 B
+    box 7.3 6.2 -4.9 0.09 1.7 0.09 E8E4D8
+    box 7.3 6.2 -1.65 0.09 1.7 0.09 E8E4D8
+    box 7.3 6.2 1.65 0.09 1.7 0.09 E8E4D8
+    box 7.3 6.2 4.9 0.09 1.7 0.09 E8E4D8
+    box 5.6 9.7 0 0.5 0.55 5 E8DCC4
+    box 6.12 9.7 0 0.02 0.18 4.4 B
+    box 6.02 8.4 0 0.03 0.03 5 A:0.75
+    box 6.02 8.6 0 0.03 0.03 5 A:0.75
+    box -1.5 9.7 1.5 1.4 0.5 1.4 C8C4BC
+    casements 4.4 5 4.96 -1 0 8.8 2.6 3 1 1.4 1.7 E8E4D8 lit 0.3 sill D8D0C0
+    casements -4.4 5 -4.96 1 0 8.8 2.6 3 1 1.4 1.7 E8E4D8 lit 0.3 sill D8D0C0
+    casements 4.4 1.2 4.96 -1 0 8.8 2.4 2 1 1.2 1.4 E8E4D8 lit 0.3
+    casements -4.4 1.2 -4.96 1 0 8.8 2.4 2 1 1.2 1.4 E8E4D8 lit 0.3
+    windows -6 4.6 4.4 0 -1 8.8 3.6 0.3
+
+shape GAB_BRICK_OFFICE
+    # Gaborone: an office of three floors in red-brown brick, deep slot windows between brick fins and a pale concrete band.
+    box 0 6.8 0 6 6.8 5 A
+    casements 6 5 -5 0 1 10 7.2 4 3 1.1 1.8 4A4038 lit 0.3
+    box 6.3 8.8 -4.8 0.3 4.4 0.18 A:1.15
+    box 6.3 8.8 -2.5 0.3 4.4 0.18 A:1.15
+    box 6.3 8.8 0 0.3 4.4 0.18 A:1.15
+    box 6.3 8.8 2.5 0.3 4.4 0.18 A:1.15
+    box 6.3 8.8 4.8 0.3 4.4 0.18 A:1.15
+    box 6.35 13.4 0 0.35 0.35 5 E8DCC4
+    box 6.2 4.5 0 0.2 0.18 5 E8DCC4
+    box 5.95 13.92 0 0.12 0.23 5 A:0.85
+    box -5.95 13.92 0 0.12 0.23 5 A:0.85
+    box -1 14.2 -2 1.2 0.5 1.2 A:0.85
+    cyl -2.5 13.7 2.5 0.9 0.9 1.3 8 8A8E90
+    casements 4.4 5 4.96 -1 0 8.8 7.2 3 3 1 1.4 4A4038 lit 0.3 sill E8DCC4
+    casements -4.4 5 -4.96 1 0 8.8 7.2 3 3 1 1.4 4A4038 lit 0.3 sill E8DCC4
+    windows -6 4.5 4.4 0 -1 8.8 8 0.3
+
+shape WHK_GABLE_HOUSE
+    # Windhoek: a German house of the colonial years, a curved gable with white edging towards the street, a steep red corrugated roof, a tin awning.
+    box 0 3.9 0 6 3.9 5 A
+    casements 6 4.9 -5 0 1 10 2.4 3 1 1.2 1.9 F8F4EA lit 0.3 shutters 3A5A4A sill F8F4EA head F8F4EA
+    box 6.1 7.7 0 0.1 0.16 5 F8F4EA
+    quad 6.02 7.8 -4 6.02 7.8 -3.6 6.02 9.2 -3.6 6.02 7.8 -4 A
+    tube 6.08 7.8 -4 6.08 9.2 -3.6 0.13 4 F8F4EA
+    quad 6.02 7.8 -3.6 6.02 7.8 -2.4 6.02 9.6 -2.4 6.02 9.2 -3.6 A
+    tube 6.08 9.2 -3.6 6.08 9.6 -2.4 0.13 4 F8F4EA
+    quad 6.02 7.8 -2.4 6.02 7.8 -2 6.02 11.2 -2 6.02 9.6 -2.4 A
+    tube 6.08 9.6 -2.4 6.08 11.2 -2 0.13 4 F8F4EA
+    quad 6.02 7.8 -2 6.02 7.8 -1 6.02 12.2 -1 6.02 11.2 -2 A
+    tube 6.08 11.2 -2 6.08 12.2 -1 0.13 4 F8F4EA
+    quad 6.02 7.8 -1 6.02 7.8 0 6.02 12.6 0 6.02 12.2 -1 A
+    tube 6.08 12.2 -1 6.08 12.6 0 0.13 4 F8F4EA
+    quad 6.02 7.8 0 6.02 7.8 1 6.02 12.2 1 6.02 12.6 0 A
+    tube 6.08 12.6 0 6.08 12.2 1 0.13 4 F8F4EA
+    quad 6.02 7.8 1 6.02 7.8 2 6.02 11.2 2 6.02 12.2 1 A
+    tube 6.08 12.2 1 6.08 11.2 2 0.13 4 F8F4EA
+    quad 6.02 7.8 2 6.02 7.8 2.4 6.02 9.6 2.4 6.02 11.2 2 A
+    tube 6.08 11.2 2 6.08 9.6 2.4 0.13 4 F8F4EA
+    quad 6.02 7.8 2.4 6.02 7.8 3.6 6.02 9.2 3.6 6.02 9.6 2.4 A
+    tube 6.08 9.6 2.4 6.08 9.2 3.6 0.13 4 F8F4EA
+    quad 6.02 7.8 3.6 6.02 7.8 4 6.02 7.8 4 6.02 9.2 3.6 A
+    tube 6.08 9.2 3.6 6.08 7.8 4 0.13 4 F8F4EA
+    casements 6.03 8.6 -1.1 0 1 2.2 1.8 2 1 0.8 1.4 F8F4EA lit 0.4 head F8F4EA
+    cyl 6.05 12.6 0 0.16 0.05 0.9 5 F8F4EA
+    quad 6.5 7.8 5 6.5 7.8 -5 0 11.4 -5 0 11.4 5 B
+    quad 0 11.4 -5 -6 7.8 -5 -6 7.8 5 0 11.4 5 B:0.85
+    tri -6 7.8 -5 0 11.4 -5 6 7.8 -5 A:0.9
+    tri -6 7.8 5 6 7.8 5 0 11.4 5 A:0.9
+    quad 6.5 7.83 -4.43 6.5 7.83 -4.57 0 11.43 -4.57 0 11.43 -4.43 B:0.75
+    quad 6.5 7.83 -2.63 6.5 7.83 -2.77 0 11.43 -2.77 0 11.43 -2.63 B:0.75
+    quad 6.5 7.83 -0.83 6.5 7.83 -0.97 0 11.43 -0.97 0 11.43 -0.83 B:0.75
+    quad 6.5 7.83 0.97 6.5 7.83 0.83 0 11.43 0.83 0 11.43 0.97 B:0.75
+    quad 6.5 7.83 2.77 6.5 7.83 2.63 0 11.43 2.63 0 11.43 2.77 B:0.75
+    quad 6.5 7.83 4.57 6.5 7.83 4.43 0 11.43 4.43 0 11.43 4.57 B:0.75
+    quad 6 4.6 5 7.4 4.25 5 7.4 4.25 -5 6 4.6 -5 B:0.85
+    box -2 10.5 -3.4 0.5 0.9 0.28 A:0.8
+    cyl -2 11.4 -3.4 0.14 0.11 0.4 5 B8603E
+    box -2 10.5 3.4 0.5 0.9 0.28 A:0.8
+    cyl -2 11.4 3.4 0.14 0.11 0.4 5 B8603E
+    casements 4.4 4.6 4.96 -1 0 8.8 2.4 3 1 1 1.6 F8F4EA lit 0.3 shutters 3A5A4A sill F8F4EA
+    casements -4.4 4.6 -4.96 1 0 8.8 2.4 3 1 1 1.6 F8F4EA lit 0.3 shutters 3A5A4A sill F8F4EA
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.5 F8F4EA lit 0.3 sill F8F4EA
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.5 F8F4EA lit 0.3 sill F8F4EA
+    windows -6 4.4 4.4 0 -1 8.8 3 0.3
+    casements 3 8.3 4.96 -1 0 6 1.4 2 1 0.8 1.1 F8F4EA lit 0.3
+    casements -3 8.3 -4.96 1 0 6 1.4 2 1 0.8 1.1 F8F4EA lit 0.3
+
+shape WHK_VERANDA_HOUSE
+    # Windhoek: a house with a two-storey iron veranda, fretted posts, a corrugated roof and a small corner turret with a pointed cap.
+    box 0 4.3 0 6 4.3 5 A
+    casements 6 5 -5 0 1 10 2.5 4 1 1 2 F8F4EA lit 0.3 shutters 6A3A2A head F8F4EA
+    box 6.8 4.4 0 0.8 0.1 5 8A7A68
+    box 7.5 6 -4.9 0.07 1.55 0.07 F4F2EA
+    tri 7.5 7.55 -4.9 7.5 6.9 -4.9 7.5 7.55 -4.35 F4F2EA
+    box 7.5 6 -2.45 0.07 1.55 0.07 F4F2EA
+    tri 7.5 7.55 -2.45 7.5 6.9 -2.45 7.5 7.55 -1.9 F4F2EA
+    box 7.5 6 0 0.07 1.55 0.07 F4F2EA
+    tri 7.5 7.55 0 7.5 6.9 0 7.5 7.55 0.55 F4F2EA
+    box 7.5 6 2.45 0.07 1.55 0.07 F4F2EA
+    tri 7.5 7.55 2.45 7.5 6.9 2.45 7.5 7.55 3 F4F2EA
+    box 7.5 6 4.9 0.07 1.55 0.07 F4F2EA
+    tri 7.5 7.55 4.9 7.5 6.9 4.9 7.5 7.55 4.35 F4F2EA
+    railing 7.55 4.5 -4.9 0 1 9.8 0.9 F4F2EA 16
+    quad 6 8.5 5 7.9 7.55 5 7.9 7.55 -5 6 8.5 -5 B
+    quad 6.2 8.6 5 6.2 8.6 -5 0 11 -5 0 11 5 B
+    quad 0 11 -5 -6 8.6 -5 -6 8.6 5 0 11 5 B:0.85
+    tri -6 8.6 -5 0 11 -5 6 8.6 -5 A:0.9
+    tri -6 8.6 5 6 8.6 5 0 11 5 A:0.9
+    quad 6.2 8.63 -4.43 6.2 8.63 -4.57 0 11.03 -4.57 0 11.03 -4.43 B:0.75
+    quad 6.2 8.63 -2.63 6.2 8.63 -2.77 0 11.03 -2.77 0 11.03 -2.63 B:0.75
+    quad 6.2 8.63 -0.83 6.2 8.63 -0.97 0 11.03 -0.97 0 11.03 -0.83 B:0.75
+    quad 6.2 8.63 0.97 6.2 8.63 0.83 0 11.03 0.83 0 11.03 0.97 B:0.75
+    quad 6.2 8.63 2.77 6.2 8.63 2.63 0 11.03 2.63 0 11.03 2.77 B:0.75
+    quad 6.2 8.63 4.57 6.2 8.63 4.43 0 11.03 4.43 0 11.03 4.57 B:0.75
+    cyl 5 8.4 -3.7 1 1 2.4 8 A
+    windows 6.02 9.2 -4.2 0 1 1 1.2 0.4
+    spire 5 10.8 -3.7 1.25 2.8 8 B:0.9
+    box -2.5 10.4 3 0.5 0.8 0.28 A:0.8
+    cyl -2.5 11.2 3 0.14 0.11 0.4 5 B8603E
+    casements 4.4 4.9 4.96 -1 0 8.8 2.6 3 1 1 1.7 F8F4EA lit 0.3 shutters 6A3A2A
+    casements -4.4 4.9 -4.96 1 0 8.8 2.6 3 1 1 1.7 F8F4EA lit 0.3 shutters 6A3A2A
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.5 F8F4EA lit 0.3 sill F8F4EA
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.5 F8F4EA lit 0.3 sill F8F4EA
+    windows -6 4.5 4.4 0 -1 8.8 3.2 0.3
+
+shape PTA_SANDSTONE_HOUSE
+    # Pretoria: warm sandstone of three floors with arched heads over tall windows, a white cornice and a red hipped roof with a small pediment.
+    box 0 6.2 0 6 6.2 5 A
+    casements 6 5 -5 0 1 10 2.5 4 1 1.15 2.1 F4F0E4 lit 0.3 sill E8E0CC head F4F0E4 bar
+    casements 6 8.5 -5 0 1 10 2.4 4 1 1.15 2 F4F0E4 lit 0.3 sill E8E0CC bar
+    arch 6.05 10.6 -3.75 1.4 0.55 0.11 5 F4F0E4
+    arch 6.05 10.6 -1.25 1.4 0.55 0.11 5 F4F0E4
+    arch 6.05 10.6 1.25 1.4 0.55 0.11 5 F4F0E4
+    arch 6.05 10.6 3.75 1.4 0.55 0.11 5 F4F0E4
+    box 6.12 7.85 0 0.14 0.14 5 E8E0CC
+    box 6.2 12 0 0.22 0.22 5 E8E0CC
+    box 6.04 5 0 0.03 0.03 5 A:0.82
+    box 6.04 6.6 0 0.03 0.03 5 A:0.82
+    box 6.04 9 0 0.03 0.03 5 A:0.82
+    box 6.04 10.6 0 0.03 0.03 5 A:0.82
+    box 6.08 8.2 -4.75 0.08 3.6 0.24 A:1.2
+    box 6.08 8.2 4.75 0.08 3.6 0.24 A:1.2
+    tri 6.15 12.2 2 6.15 12.2 -2 6.15 13.6 0 E8E0CC
+    hip 0 12.2 0 6.3 5 2.6 0 B
+    box -1 14.3 -3.2 0.5 0.9 0.28 A:0.9
+    cyl -1 15.2 -3.2 0.14 0.11 0.4 5 B8603E
+    box -1 14.3 3.2 0.5 0.9 0.28 A:0.9
+    cyl -1 15.2 3.2 0.14 0.11 0.4 5 B8603E
+    casements 4.4 5 4.96 -1 0 8.8 6 3 2 1 1.7 F4F0E4 lit 0.3 sill E8E0CC head F4F0E4
+    casements -4.4 5 -4.96 1 0 8.8 6 3 2 1 1.7 F4F0E4 lit 0.3 sill E8E0CC head F4F0E4
+    windows -6 4.5 4.4 0 -1 8.8 7 0.3
+
+shape PTA_VERANDA_SHOP
+    # Pretoria: an old double-storey house with a curved iron veranda roof, white lacework, red brick and sandstone quoins.
+    box 0 4.4 0 6 4.4 5 A
+    casements 6 5 -5 0 1 10 2.5 3 1 1.5 2 F8F6EE lit 0.3 sill E8E0CC head E8E0CC
+    box 7.6 5.9 -4.85 0.06 1.55 0.06 F4F2EA
+    tri 7.6 7.4 -4.85 7.6 6.85 -4.85 7.6 7.4 -4.45 F4F2EA
+    box 7.6 5.9 -1.67 0.06 1.55 0.06 F4F2EA
+    tri 7.6 7.4 -1.67 7.6 6.85 -1.67 7.6 7.4 -2.07 F4F2EA
+    tri 7.6 7.4 -1.67 7.6 6.85 -1.67 7.6 7.4 -1.27 F4F2EA
+    box 7.6 5.9 1.67 0.06 1.55 0.06 F4F2EA
+    tri 7.6 7.4 1.67 7.6 6.85 1.67 7.6 7.4 1.27 F4F2EA
+    tri 7.6 7.4 1.67 7.6 6.85 1.67 7.6 7.4 2.07 F4F2EA
+    box 7.6 5.9 4.85 0.06 1.55 0.06 F4F2EA
+    tri 7.6 7.4 4.85 7.6 6.85 4.85 7.6 7.4 4.45 F4F2EA
+    box 6.8 4.4 0 0.8 0.1 5 C8C0B0
+    railing 7.65 4.5 -4.9 0 1 9.8 0.85 F4F2EA 18
+    quad 6 8.3 5 6.9 8.2 5 6.9 8.2 -5 6 8.3 -5 B
+    quad 6.9 8.2 5 7.9 7.4 5 7.9 7.4 -5 6.9 8.2 -5 B:0.85
+    box 6.08 5 -4.72 0.08 0.17 0.18 E8D8B0
+    box 6.08 5 4.72 0.08 0.17 0.18 E8D8B0
+    box 6.08 5.45 -4.72 0.08 0.17 0.28 E8D8B0
+    box 6.08 5.45 4.72 0.08 0.17 0.28 E8D8B0
+    box 6.08 5.9 -4.72 0.08 0.17 0.18 E8D8B0
+    box 6.08 5.9 4.72 0.08 0.17 0.18 E8D8B0
+    box 6.08 6.35 -4.72 0.08 0.17 0.28 E8D8B0
+    box 6.08 6.35 4.72 0.08 0.17 0.28 E8D8B0
+    box 6.08 6.8 -4.72 0.08 0.17 0.18 E8D8B0
+    box 6.08 6.8 4.72 0.08 0.17 0.18 E8D8B0
+    box 6.08 7.25 -4.72 0.08 0.17 0.28 E8D8B0
+    box 6.08 7.25 4.72 0.08 0.17 0.28 E8D8B0
+    box 6.08 7.7 -4.72 0.08 0.17 0.18 E8D8B0
+    box 6.08 7.7 4.72 0.08 0.17 0.18 E8D8B0
+    box 6.08 8.15 -4.72 0.08 0.17 0.28 E8D8B0
+    box 6.08 8.15 4.72 0.08 0.17 0.28 E8D8B0
+    quad 6.3 8.9 5 6.3 8.9 -5 0 11.6 -5 0 11.6 5 B
+    quad 0 11.6 -5 -6 8.9 -5 -6 8.9 5 0 11.6 5 B:0.85
+    tri -6 8.9 -5 0 11.6 -5 6 8.9 -5 A:0.9
+    tri -6 8.9 5 6 8.9 5 0 11.6 5 A:0.9
+    box 6.02 8.75 0 0.1 0.2 5 E8E0CC
+    box 5.9 9.6 0 0.14 0.75 1.5 A
+    tri 6.05 10.35 1.5 6.05 10.35 -1.5 6.05 11.4 0 E8E0CC
+    text 6.1 9.6 0 0.55 F8F4E0 1906
+    box -1.5 11.4 -3.4 0.5 0.8 0.28 A:0.8
+    cyl -1.5 12.2 -3.4 0.14 0.11 0.4 5 B8603E
+    casements 4.4 5 4.96 -1 0 8.8 2.5 3 1 1 1.7 F8F6EE lit 0.3 sill E8E0CC
+    casements -4.4 5 -4.96 1 0 8.8 2.5 3 1 1 1.7 F8F6EE lit 0.3 sill E8E0CC
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.5 F8F6EE lit 0.3 sill E8E0CC
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.5 F8F6EE lit 0.3 sill E8E0CC
+    windows -6 4.5 4.4 0 -1 8.8 3.2 0.3
+
+shape BFN_SANDSTONE_HOUSE
+    # Bloemfontein: yellow Free State sandstone in courses, two floors, a stepped parapet with a date stone and a green tin roof behind.
+    box 0 4.6 0 6 4.6 5 A
+    casements 6 5 -5 0 1 10 2.6 3 1 1.4 2.1 F4F0E4 lit 0.3 sill F0E4C0 head F0E4C0 bar
+    box 6.02 4.5 0 0.01 0.03 5 A:0.8
+    box 6.02 5.05 0 0.01 0.03 5 A:0.8
+    box 6.02 5.6 0 0.01 0.03 5 A:0.8
+    box 6.02 6.15 0 0.01 0.03 5 A:0.8
+    box 6.02 6.7 0 0.01 0.03 5 A:0.8
+    box 6.02 7.25 0 0.01 0.03 5 A:0.8
+    box 6.02 7.8 0 0.01 0.03 5 A:0.8
+    box 6.02 8.35 0 0.01 0.03 5 A:0.8
+    box 6.02 8.9 0 0.01 0.03 5 A:0.8
+    box 6.17 8 0 0.19 0.18 5 F0E4C0
+    box 5.9 8.9 0 0.14 0.75 5 A
+    box 5.9 9.95 0 0.14 0.3 2.2 A
+    tri 6.04 10.25 2.2 6.04 10.25 -2.2 6.04 11.4 0 A
+    tube 6.1 10.25 2.2 6.1 11.4 0 0.1 4 F0E4C0
+    tube 6.1 11.4 0 6.1 10.25 -2.2 0.1 4 F0E4C0
+    text 6.1 10.55 0 0.45 6A4A2A 1893
+    cyl 5.9 9.65 -4.6 0.28 0.1 0.9 5 F0E4C0
+    cyl 5.9 9.65 4.6 0.28 0.1 0.9 5 F0E4C0
+    quad 5.7 8.7 5 5.7 8.7 -5 0 10.9 -5 0 10.9 5 B
+    quad 0 10.9 -5 -6 8.7 -5 -6 8.7 5 0 10.9 5 B:0.85
+    tri -6 8.7 -5 0 10.9 -5 6 8.7 -5 A:0.9
+    tri -6 8.7 5 6 8.7 5 0 10.9 5 A:0.9
+    box -2 10.4 -3.2 0.5 0.9 0.28 A:0.85
+    cyl -2 11.3 -3.2 0.14 0.11 0.4 5 B8603E
+    box -2 10.4 3.2 0.5 0.9 0.28 A:0.85
+    cyl -2 11.3 3.2 0.14 0.11 0.4 5 B8603E
+    casements 4.4 5 4.96 -1 0 8.8 2.6 3 1 1 1.7 F4F0E4 lit 0.3 sill F0E4C0 head F0E4C0
+    casements -4.4 5 -4.96 1 0 8.8 2.6 3 1 1 1.7 F4F0E4 lit 0.3 sill F0E4C0 head F0E4C0
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.5 F4F0E4 lit 0.3 sill F0E4C0
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.5 F4F0E4 lit 0.3 sill F0E4C0
+    windows -6 4.5 4.4 0 -1 8.8 3.4 0.3
+
+shape BFN_GABLE_HOUSE
+    # Bloemfontein: a tall sandstone house with two sharp gables, white bargeboards, a red roof and shuttered windows.
+    box 0 4.7 0 6 4.7 5 A
+    casements 6 5 -5 0 1 10 3.4 4 1 1 2.2 F8F4E8 lit 0.3 shutters 4A6A5A sill F0E4C0
+    box 6.1 9.3 0 0.12 0.14 5 F0E4C0
+    tri 6 9.4 0 6 9.4 -5 6 12.8 -2.5 A
+    quad 6.3 9.4 0 -6 9.4 0 -6 12.8 -2.5 6.3 12.8 -2.5 B:0.85
+    quad 6.3 12.8 -2.5 -6 12.8 -2.5 -6 9.4 -5 6.3 9.4 -5 B
+    tri -6 9.4 -5 -6 9.4 0 -6 12.8 -2.5 A:0.9
+    tube 6.34 9.4 -0.14 6.34 12.8 -2.5 0.12 4 F8F4E8
+    tube 6.34 12.8 -2.5 6.34 9.4 -4.86 0.12 4 F8F4E8
+    casements 6.02 9.8 -3.1 0 1 1.2 1.4 1 1 0.8 1.2 F8F4E8 lit 0.4 head F8F4E8
+    cyl 6.3 12.8 -2.5 0.1 0.03 0.8 4 F8F4E8
+    tri 6 9.4 5 6 9.4 0 6 12.8 2.5 A
+    quad 6.3 9.4 5 -6 9.4 5 -6 12.8 2.5 6.3 12.8 2.5 B:0.85
+    quad 6.3 12.8 2.5 -6 12.8 2.5 -6 9.4 0 6.3 9.4 0 B
+    tri -6 9.4 0 -6 9.4 5 -6 12.8 2.5 A:0.9
+    tube 6.34 9.4 4.86 6.34 12.8 2.5 0.12 4 F8F4E8
+    tube 6.34 12.8 2.5 6.34 9.4 0.14 0.12 4 F8F4E8
+    casements 6.02 9.8 1.9 0 1 1.2 1.4 1 1 0.8 1.2 F8F4E8 lit 0.4 head F8F4E8
+    cyl 6.3 12.8 2.5 0.1 0.03 0.8 4 F8F4E8
+    box -2.5 12.1 0 0.5 1.1 0.28 A:0.85
+    cyl -2.5 13.2 0 0.14 0.11 0.4 5 B8603E
+    casements 4.4 5 4.96 -1 0 8.8 3.4 3 1 1 2 F8F4E8 lit 0.3 shutters 4A6A5A sill F0E4C0
+    casements -4.4 5 -4.96 1 0 8.8 3.4 3 1 1 2 F8F4E8 lit 0.3 shutters 4A6A5A sill F0E4C0
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.5 F8F4E8 lit 0.3 sill F0E4C0
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.5 F8F4E8 lit 0.3 sill F0E4C0
+    windows -6 4.5 4.4 0 -1 8.8 3.6 0.3
+
+shape MSU_STONE_SHOP
+    # Maseru: a trading house of dressed sandstone with a painted tin veranda on thin posts and a tin roof.
+    box 0 4 0 6 4 5 A
+    box 6.02 4.6 0 0.01 0.03 5 A:0.8
+    box 6.02 5.1 0 0.01 0.03 5 A:0.8
+    box 6.02 5.6 0 0.01 0.03 5 A:0.8
+    box 6.02 6.1 0 0.01 0.03 5 A:0.8
+    box 6.02 6.6 0 0.01 0.03 5 A:0.8
+    box 6.02 7.1 0 0.01 0.03 5 A:0.8
+    box 6.02 7.6 0 0.01 0.03 5 A:0.8
+    casements 6 5 -5 0 1 10 2.4 3 1 1.3 1.8 F4F0E4 lit 0.3 sill D8C8A8 head 8A6A4A
+    quad 6 4.8 5 8 4.3 5 8 4.3 -5 6 4.8 -5 B
+    quad 8 4.33 -4.54 8 4.33 -4.66 6 4.83 -4.66 6 4.83 -4.54 B:0.7
+    quad 8 4.33 -3.52 8 4.33 -3.64 6 4.83 -3.64 6 4.83 -3.52 B:0.7
+    quad 8 4.33 -2.5 8 4.33 -2.62 6 4.83 -2.62 6 4.83 -2.5 B:0.7
+    quad 8 4.33 -1.47 8 4.33 -1.59 6 4.83 -1.59 6 4.83 -1.47 B:0.7
+    quad 8 4.33 -0.45 8 4.33 -0.57 6 4.83 -0.57 6 4.83 -0.45 B:0.7
+    quad 8 4.33 0.57 8 4.33 0.45 6 4.83 0.45 6 4.83 0.57 B:0.7
+    quad 8 4.33 1.59 8 4.33 1.47 6 4.83 1.47 6 4.83 1.59 B:0.7
+    quad 8 4.33 2.62 8 4.33 2.5 6 4.83 2.5 6 4.83 2.62 B:0.7
+    quad 8 4.33 3.64 8 4.33 3.52 6 4.83 3.52 6 4.83 3.64 B:0.7
+    quad 8 4.33 4.66 8 4.33 4.54 6 4.83 4.54 6 4.83 4.66 B:0.7
+    box 6.12 8 0 0.12 0.14 5 D8C8A8
+    quad 6.6 8 5 6.6 8 -5 0 10.6 -5 0 10.6 5 B
+    quad 0 10.6 -5 -6 8 -5 -6 8 5 0 10.6 5 B:0.85
+    tri -6 8 -5 0 10.6 -5 6 8 -5 A:0.9
+    tri -6 8 5 6 8 5 0 10.6 5 A:0.9
+    quad 6.6 8.03 -4.43 6.6 8.03 -4.57 0 10.63 -4.57 0 10.63 -4.43 B:0.7
+    quad 6.6 8.03 -3.14 6.6 8.03 -3.28 0 10.63 -3.28 0 10.63 -3.14 B:0.7
+    quad 6.6 8.03 -1.86 6.6 8.03 -2 0 10.63 -2 0 10.63 -1.86 B:0.7
+    quad 6.6 8.03 -0.57 6.6 8.03 -0.71 0 10.63 -0.71 0 10.63 -0.57 B:0.7
+    quad 6.6 8.03 0.71 6.6 8.03 0.57 0 10.63 0.57 0 10.63 0.71 B:0.7
+    quad 6.6 8.03 2 6.6 8.03 1.86 0 10.63 1.86 0 10.63 2 B:0.7
+    quad 6.6 8.03 3.28 6.6 8.03 3.14 0 10.63 3.14 0 10.63 3.28 B:0.7
+    quad 6.6 8.03 4.57 6.6 8.03 4.43 0 10.63 4.43 0 10.63 4.57 B:0.7
+    box -2 9.8 -3 0.5 0.8 0.28 A:0.85
+    cyl -2 10.6 -3 0.14 0.11 0.4 5 B8603E
+    casements 4.4 4.9 4.96 -1 0 8.8 2.4 3 1 1 1.4 F4F0E4 lit 0.3 sill D8C8A8 head 8A6A4A
+    casements -4.4 4.9 -4.96 1 0 8.8 2.4 3 1 1 1.4 F4F0E4 lit 0.3 sill D8C8A8 head 8A6A4A
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.4 F4F0E4 lit 0.3 sill D8C8A8
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.4 F4F0E4 lit 0.3 sill D8C8A8
+    windows -6 4.4 4.4 0 -1 8.8 3 0.3
+
+shape MSU_GABLE_HOUSE
+    # Maseru: a sandstone house with a front gable under a tin roof, a small round vent and painted window frames.
+    box 0 3.7 0 6 3.7 5 A
+    box 6.02 4.5 0 0.01 0.03 5 A:0.8
+    box 6.02 5 0 0.01 0.03 5 A:0.8
+    box 6.02 5.5 0 0.01 0.03 5 A:0.8
+    box 6.02 6 0 0.01 0.03 5 A:0.8
+    box 6.02 6.5 0 0.01 0.03 5 A:0.8
+    box 6.02 7 0 0.01 0.03 5 A:0.8
+    casements 6 4.8 -5 0 1 10 2.4 3 1 1.2 1.7 2A6A8A lit 0.3 sill D8C8A8 head D8C8A8 bar
+    tri 6 7.4 5 6 7.4 -5 6 11.2 0 A
+    quad 6.5 7.4 4.98 -6 7.4 4.98 -6 11.3 0 6.5 11.3 0 B:0.85
+    quad 6.5 11.3 0 -6 11.3 0 -6 7.4 -4.98 6.5 7.4 -4.98 B
+    tri -6 7.4 -5 -6 7.4 5 -6 11.2 0 A:0.9
+    tube 6.5 7.45 4.86 6.5 11.35 0 0.12 4 F4F0E4
+    tube 6.5 11.35 0 6.5 7.45 -4.86 0.12 4 F4F0E4
+    hoop 6.08 9 0 0.6 0.09 8 F4F0E4
+    quad 6 4.55 5 7 4.25 5 7 4.25 -5 6 4.55 -5 B:0.8
+    box -2 10.4 2 0.5 0.9 0.28 A:0.85
+    cyl -2 11.3 2 0.14 0.11 0.4 5 B8603E
+    casements 4.4 4.8 4.96 -1 0 8.8 2 3 1 1 1.4 2A6A8A lit 0.3 sill D8C8A8
+    casements -4.4 4.8 -4.96 1 0 8.8 2 3 1 1 1.4 2A6A8A lit 0.3 sill D8C8A8
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.4 2A6A8A lit 0.3 sill D8C8A8
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.4 2A6A8A lit 0.3 sill D8C8A8
+    windows -6 4.3 4.4 0 -1 8.8 2.8 0.3
+
+shape MBA_TIN_HOUSE
+    # Mbabane: a plastered house under a wide tin roof with a little front dormer, a veranda roof and creepers with red flowers.
+    box 0 3.8 0 6 3.8 5 A
+    casements 6 4.8 -5 0 1 10 2.2 3 1 1.5 1.6 F8F6EE lit 0.3 sill E8E0D0
+    quad 6 4.8 5 7.6 4.25 5 7.6 4.25 -5 6 4.8 -5 B:0.85
+    quad 7 7.4 5 7 7.4 -5 0 10.4 -5 0 10.4 5 B
+    quad 0 10.4 -5 -6 7.4 -5 -6 7.4 5 0 10.4 5 B:0.85
+    tri -6 7.4 -5 0 10.4 -5 6 7.4 -5 A:0.9
+    tri -6 7.4 5 6 7.4 5 0 10.4 5 A:0.9
+    quad 7 7.43 -4.43 7 7.43 -4.57 0 10.43 -4.57 0 10.43 -4.43 B:0.72
+    quad 7 7.43 -3.14 7 7.43 -3.28 0 10.43 -3.28 0 10.43 -3.14 B:0.72
+    quad 7 7.43 -1.86 7 7.43 -2 0 10.43 -2 0 10.43 -1.86 B:0.72
+    quad 7 7.43 -0.57 7 7.43 -0.71 0 10.43 -0.71 0 10.43 -0.57 B:0.72
+    quad 7 7.43 0.71 7 7.43 0.57 0 10.43 0.57 0 10.43 0.71 B:0.72
+    quad 7 7.43 2 7 7.43 1.86 0 10.43 1.86 0 10.43 2 B:0.72
+    quad 7 7.43 3.28 7 7.43 3.14 0 10.43 3.14 0 10.43 3.28 B:0.72
+    quad 7 7.43 4.57 7 7.43 4.43 0 10.43 4.43 0 10.43 4.57 B:0.72
+    box 4.2 9.1 0 1 0.7 1.2 A
+    casements 5.2 8.6 -0.9 0 1 1.8 1 2 1 0.7 0.8 F8F6EE lit 0.4
+    quad 5.7 9.8 1.5 5.7 9.8 -1.5 3 10.7 -1.5 3 10.7 1.5 B:0.9
+    blob 6.1 5.4 -4.4 0.25 0.9 0.5 3A7A3A 0.5
+    blob 6.15 6 -4.3 0.2 0.4 0.4 D83A3A 0.6
+    blob 6.15 7 -4.7 0.2 0.4 0.3 D83A3A 0.6
+    box -2 9.8 -3 0.5 0.8 0.28 A:0.8
+    cyl -2 10.6 -3 0.14 0.11 0.4 5 B8603E
+    casements 4.4 4.6 4.96 -1 0 8.8 2.2 3 1 1 1.4 F8F6EE lit 0.3 sill E8E0D0
+    casements -4.4 4.6 -4.96 1 0 8.8 2.2 3 1 1 1.4 F8F6EE lit 0.3 sill E8E0D0
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.4 F8F6EE lit 0.3 sill E8E0D0
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.4 F8F6EE lit 0.3 sill E8E0D0
+    windows -6 4.3 4.4 0 -1 8.8 2.8 0.3
+
+shape MBA_SHOP_BLOCK
+    # Mbabane: a three-storey shop house with open galleries behind painted bars, a coloured roof with a raised middle.
+    box 0 5.6 0 6 5.6 5 A
+    box 6.6 4.5 0 0.6 0.11 5 E8E4D8
+    railing 7.2 4.6 -5 0 1 10 1 B 20
+    casements 6 4.7 -5 0 1 10 2.5 3 1 1.4 2.1 F0ECE0 lit 0.3
+    box 7.15 6.2 -4.95 0.07 1.5 0.07 E8E4D8
+    box 7.15 6.2 0 0.07 1.5 0.07 E8E4D8
+    box 7.15 6.2 4.95 0.07 1.5 0.07 E8E4D8
+    box 6.6 7.8 0 0.6 0.11 5 E8E4D8
+    railing 7.2 7.9 -5 0 1 10 1 B 20
+    casements 6 8 -5 0 1 10 2.5 3 1 1.4 2.1 F0ECE0 lit 0.3
+    box 7.15 9.5 -4.95 0.07 1.5 0.07 E8E4D8
+    box 7.15 9.5 0 0.07 1.5 0.07 E8E4D8
+    box 7.15 9.5 4.95 0.07 1.5 0.07 E8E4D8
+    box 6.7 11.15 0 0.7 0.14 5 B
+    quad 6.3 11.2 5 6.3 11.2 -5 0 13 -5 0 13 5 B
+    quad 0 13 -5 -6 11.2 -5 -6 11.2 5 0 13 5 B:0.85
+    tri -6 11.2 -5 0 13 -5 6 11.2 -5 A:0.9
+    tri -6 11.2 5 6 11.2 5 0 13 5 A:0.9
+    box 5.6 12 0 0.3 0.9 1.8 A:1.1
+    tri 5.95 12.9 1.8 5.95 12.9 -1.8 5.95 13.9 0 B
+    casements 4.4 4.8 4.96 -1 0 8.8 5.8 3 2 1 1.4 F0ECE0 lit 0.3 sill E8E4D8
+    casements -4.4 4.8 -4.96 1 0 8.8 5.8 3 2 1 1.4 F0ECE0 lit 0.3 sill E8E4D8
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.4 F0ECE0 lit 0.3 sill E8E4D8
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.4 F0ECE0 lit 0.3 sill E8E4D8
+    windows -6 4.5 4.4 0 -1 8.8 6 0.3
+
+shape DUR_DECO_FLATS
+    # Durban: an art deco block on the beach front, curved balcony ends, coloured speed lines and a stepped crown with a flag-like fin.
+    box 0 8.6 0 6 8.6 5 A
+    box 6.45 4.6 -0.6 0.45 0.14 3.6 F8F6F0
+    cyl 6.45 4.46 3 0.9 0.9 0.28 8 F8F6F0
+    box 6.85 5.2 -0.6 0.05 0.45 3.6 F8F6F0
+    cyl 6.45 4.75 3 0.88 0.88 0.9 8 F8F6F0
+    box 6.9 5.55 -0.6 0.05 0.08 3.6 B
+    casements 6 4.9 -4.2 0 1 6.6 2.3 3 1 1.5 1.8 F8F6F0 lit 0.3
+    box 6.45 7.8 -0.6 0.45 0.14 3.6 F8F6F0
+    cyl 6.45 7.66 3 0.9 0.9 0.28 8 F8F6F0
+    box 6.85 8.4 -0.6 0.05 0.45 3.6 F8F6F0
+    cyl 6.45 7.95 3 0.88 0.88 0.9 8 F8F6F0
+    box 6.9 8.75 -0.6 0.05 0.08 3.6 B
+    casements 6 8.1 -4.2 0 1 6.6 2.3 3 1 1.5 1.8 F8F6F0 lit 0.3
+    box 6.45 11 -0.6 0.45 0.14 3.6 F8F6F0
+    cyl 6.45 10.86 3 0.9 0.9 0.28 8 F8F6F0
+    box 6.85 11.6 -0.6 0.05 0.45 3.6 F8F6F0
+    cyl 6.45 11.15 3 0.88 0.88 0.9 8 F8F6F0
+    box 6.9 11.95 -0.6 0.05 0.08 3.6 B
+    casements 6 11.3 -4.2 0 1 6.6 2.3 3 1 1.5 1.8 F8F6F0 lit 0.3
+    box 6.45 14.2 -0.6 0.45 0.14 3.6 F8F6F0
+    cyl 6.45 14.06 3 0.9 0.9 0.28 8 F8F6F0
+    box 6.85 14.8 -0.6 0.05 0.45 3.6 F8F6F0
+    cyl 6.45 14.35 3 0.88 0.88 0.9 8 F8F6F0
+    box 6.9 15.15 -0.6 0.05 0.08 3.6 B
+    casements 6 14.5 -4.2 0 1 6.6 2.3 3 1 1.5 1.8 F8F6F0 lit 0.3
+    box 6.2 10.8 -4.6 0.2 6.6 0.22 B
+    box 6.1 17.45 -1.5 0.1 0.25 3.5 B
+    box 5.8 17.9 0 0.3 0.7 2.6 A
+    box 5.8 19 0 0.3 0.5 1.4 F8F6F0
+    box 5.8 20.3 0 0.12 0.9 0.15 B
+    box 5.95 17.43 0 0.12 0.23 5 F8F6F0
+    box -5.95 17.43 0 0.12 0.23 5 F8F6F0
+    casements 4.4 4.8 4.96 -1 0 8.8 11.6 2 4 1.2 1.4 F8F6F0 lit 0.3 head B
+    casements -4.4 4.8 -4.96 1 0 8.8 11.6 2 4 1.2 1.4 F8F6F0 lit 0.3 head B
+    windows -6 4.5 4.4 0 -1 8.8 11 0.3
+
+shape DUR_DECO_CORNER
+    # Durban: a low deco house with a tall central fin, bands round the windows and a stepped parapet.
+    box 0 5.8 0 6 5.8 5 A
+    casements 6 5 -4.8 0 1 3.8 2 1 1 3.2 1.6 F8F6F0 lit 0.3
+    casements 6 5 1 0 1 3.8 2 1 1 3.2 1.6 F8F6F0 lit 0.3 bar
+    box 6.2 7.15 -2.9 0.2 0.09 2.1 B
+    box 6.2 7.15 2.9 0.2 0.09 2.1 B
+    box 6.2 4.8 -2.9 0.2 0.07 2.1 F8F6F0
+    box 6.2 4.8 2.9 0.2 0.07 2.1 F8F6F0
+    casements 6 8.4 -4.8 0 1 3.8 2 1 1 3.2 1.6 F8F6F0 lit 0.3
+    casements 6 8.4 1 0 1 3.8 2 1 1 3.2 1.6 F8F6F0 lit 0.3 bar
+    box 6.2 10.55 -2.9 0.2 0.09 2.1 B
+    box 6.2 10.55 2.9 0.2 0.09 2.1 B
+    box 6.2 8.2 -2.9 0.2 0.07 2.1 F8F6F0
+    box 6.2 8.2 2.9 0.2 0.07 2.1 F8F6F0
+    box 6.15 9.6 0 0.18 4.8 0.7 B
+    box 6.25 9.9 -0.3 0.14 5.1 0.09 F8F6F0
+    box 6.25 9.9 0.3 0.14 5.1 0.09 F8F6F0
+    box 6.2 15.2 0 0.25 0.5 0.45 F8F6F0
+    box 5.9 12.2 0 0.14 0.6 3.4 A
+    box 5.9 13 0 0.14 0.25 2.2 A
+    box 5.95 11.82 0 0.12 0.23 5 F8F6F0
+    box -5.95 11.82 0 0.12 0.23 5 F8F6F0
+    casements 4.4 4.8 4.96 -1 0 8.8 5.6 3 2 1.2 1.4 F8F6F0 lit 0.3 head B
+    casements -4.4 4.8 -4.96 1 0 8.8 5.6 3 2 1.2 1.4 F8F6F0 lit 0.3 head B
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1.1 1.4 F8F6F0 lit 0.3 head B
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1.1 1.4 F8F6F0 lit 0.3 head B
+    windows -6 4.5 4.4 0 -1 8.8 6.2 0.3
+
+shape OTT_BRICK_ROW
+    # Ottawa: a red brick row house with a bay, a steep front gable with white bargeboards, snow on the roof and its chimneys.
+    box 0 4.4 0 6 4.4 5 A
+    casements 6 5 0.2 0 1 4.8 2.4 2 1 1.1 1.9 F4F2EA lit 0.3 sill E8E4D8 head E8DCC0
+    box 6.35 6.2 -2.5 0.35 1.9 1.6 A:1.08
+    casements 6.7 5 -3.9 0 1 2.8 2.4 2 1 1 1.9 F4F2EA lit 0.4 sill E8E4D8
+    box 6.45 8.25 -2.5 0.5 0.16 1.8 F4F2EA
+    box 6.1 4.55 0 0.1 0.14 5 E8DCC0
+    tri 6 8.8 -0.2 6 8.8 -4.8 6 12.6 -2.5 A
+    quad 6.4 8.8 0 1 8.8 0 1 12.7 -2.5 6.4 12.7 -2.5 F0F4F8
+    quad 6.4 12.7 -2.5 1 12.7 -2.5 1 8.8 -5 6.4 8.8 -5 E4EAF2
+    tube 6.42 8.8 0 6.42 12.7 -2.5 0.12 4 F4F2EA
+    tube 6.42 12.7 -2.5 6.42 8.8 -4.9 0.12 4 F4F2EA
+    casements 6.03 9.3 -3.1 0 1 1.2 1.4 1 1 0.8 1.2 F4F2EA lit 0.4 head E8DCC0
+    quad 6.5 8.8 5 6.5 8.8 -5 0 11.6 -5 0 11.6 5 B
+    quad 0 11.6 -5 -6 8.8 -5 -6 8.8 5 0 11.6 5 B:0.85
+    tri -6 8.8 -5 0 11.6 -5 6 8.8 -5 A:0.9
+    tri -6 8.8 5 6 8.8 5 0 11.6 5 A:0.9
+    box 6.62 8.86 2.5 0.08 0.1 2.5 F8FAFC
+    quad 5 9.35 4.9 5 9.35 0.4 0.2 11.62 0.4 0.2 11.62 4.9 F4F7FA
+    box -2 11.2 4.4 0.5 1.2 0.28 A:0.85
+    cyl -2 12.4 4.4 0.14 0.11 0.4 5 B8603E
+    box -2 11.2 -4.4 0.5 1.2 0.28 A:0.85
+    cyl -2 12.4 -4.4 0.14 0.11 0.4 5 B8603E
+    casements 4.4 5 4.96 -1 0 8.8 2.6 3 1 1 1.7 F4F2EA lit 0.3 sill E8E4D8
+    casements -4.4 5 -4.96 1 0 8.8 2.6 3 1 1 1.7 F4F2EA lit 0.3 sill E8E4D8
+    casements 4.4 1.1 4.96 -1 0 8.8 2.4 2 1 1 1.5 F4F2EA lit 0.3 sill E8E4D8
+    casements -4.4 1.1 -4.96 1 0 8.8 2.4 2 1 1 1.5 F4F2EA lit 0.3 sill E8E4D8
+    windows -6 4.5 4.4 0 -1 8.8 3.4 0.3
+
+shape OTT_STONE_COPPER
+    # Ottawa: grey limestone of three floors under a steep copper-green roof with stone dormers.
+    box 0 6.2 0 6 6.2 5 A
+    casements 6 5 -5 0 1 10 6.6 4 2 1.15 2.2 F0ECDC lit 0.3 sill D8D4C8 head D8D4C8 bar
+    box 6.01 4.5 0 0.01 0.02 5 A:0.82
+    box 6.01 5.1 0 0.01 0.02 5 A:0.82
+    box 6.01 5.7 0 0.01 0.02 5 A:0.82
+    box 6.01 6.3 0 0.01 0.02 5 A:0.82
+    box 6.01 6.9 0 0.01 0.02 5 A:0.82
+    box 6.01 7.5 0 0.01 0.02 5 A:0.82
+    box 6.01 8.1 0 0.01 0.02 5 A:0.82
+    box 6.01 8.7 0 0.01 0.02 5 A:0.82
+    box 6.01 9.3 0 0.01 0.02 5 A:0.82
+    box 6.01 9.9 0 0.01 0.02 5 A:0.82
+    box 6.01 10.5 0 0.01 0.02 5 A:0.82
+    box 6.01 11.1 0 0.01 0.02 5 A:0.82
+    box 6.01 11.7 0 0.01 0.02 5 A:0.82
+    box 6.1 8.4 -4.75 0.1 3.9 0.2 A:1.15
+    box 6.1 8.4 0 0.1 3.9 0.2 A:1.15
+    box 6.1 8.4 4.75 0.1 3.9 0.2 A:1.15
+    box 6.2 12.5 0 0.22 0.2 5 D8D4C8
+    quad 6.3 12.6 5 6.3 12.6 -5 3.6 16.6 -5 3.6 16.6 5 B
+    quad 3.6 16.6 5 3.6 16.6 -5 -3.6 16.6 -5 -3.6 16.6 5 B:1.1
+    quad -3.6 16.6 5 -3.6 16.6 -5 -6 12.6 -5 -6 12.6 5 B:0.85
+    quad -6 12.6 5 6 12.6 5 3.6 16.6 5 -3.6 16.6 5 A:0.9
+    quad -6 12.6 -5 6 12.6 -5 3.6 16.6 -5 -3.6 16.6 -5 A:0.9
+    box 5.3 13.9 -2.5 0.6 1 0.85 A
+    casements 5.9 13 -3.1 0 1 1.2 1.7 1 1 0.9 1.4 F0ECDC lit 0.4
+    tri 5.95 14.9 -1.45 5.95 14.9 -3.55 5.95 16.4 -2.5 B:0.8
+    cyl 5.95 16.3 -2.5 0.08 0.02 0.8 4 B
+    box 5.3 13.9 2.5 0.6 1 0.85 A
+    casements 5.9 13 1.9 0 1 1.2 1.7 1 1 0.9 1.4 F0ECDC lit 0.4
+    tri 5.95 14.9 3.55 5.95 14.9 1.45 5.95 16.4 2.5 B:0.8
+    cyl 5.95 16.3 2.5 0.08 0.02 0.8 4 B
+    box 3.6 16.75 0 0.1 0.15 5 F4F7FA
+    box -1 17.5 -4.6 0.5 0.9 0.28 A:0.9
+    cyl -1 18.4 -4.6 0.14 0.11 0.4 5 B8603E
+    box -1 17.5 4.6 0.5 0.9 0.28 A:0.9
+    cyl -1 18.4 4.6 0.14 0.11 0.4 5 B8603E
+    casements 4.4 5 4.96 -1 0 8.8 6.6 3 2 1 1.8 F0ECDC lit 0.3 sill D8D4C8 head D8D4C8
+    casements -4.4 5 -4.96 1 0 8.8 6.6 3 2 1 1.8 F0ECDC lit 0.3 sill D8D4C8 head D8D4C8
+    windows -6 4.5 4.4 0 -1 8.8 7.4 0.3
+
+shape CGY_SANDSTONE_BLOCK
+    # Calgary: a sandstone commercial block of the boom years, tall windows under round heads, a heavy cornice and a named parapet.
+    box 0 6.4 0 6 6.4 5 A
+    casements 6 5 -5 0 1 10 2.6 4 1 1.5 2.2 3A3430 lit 0.3 sill E8D8B0 head E8D8B0 bar
+    casements 6 8.6 -5 0 1 10 2.2 4 1 1.3 1.9 3A3430 lit 0.3 sill E8D8B0
+    arch 6.06 10.5 -3.75 1.6 0.7 0.13 6 E8D8B0
+    arch 6.06 10.5 -1.25 1.6 0.7 0.13 6 E8D8B0
+    arch 6.06 10.5 1.25 1.6 0.7 0.13 6 E8D8B0
+    arch 6.06 10.5 3.75 1.6 0.7 0.13 6 E8D8B0
+    box 6.12 8 -4.8 0.12 3.6 0.16 A:1.12
+    box 6.12 8 -2.5 0.12 3.6 0.16 A:1.12
+    box 6.12 8 0 0.12 3.6 0.16 A:1.12
+    box 6.12 8 2.5 0.12 3.6 0.16 A:1.12
+    box 6.12 8 4.8 0.12 3.6 0.16 A:1.12
+    box 6.15 8 0 0.17 0.14 5 E8D8B0
+    box 6.28 11.8 0 0.3 0.24 5 E8D8B0
+    box 6.25 11.4 -4 0.25 0.18 0.14 A:0.85
+    box 6.25 11.4 -2 0.25 0.18 0.14 A:0.85
+    box 6.25 11.4 0 0.25 0.18 0.14 A:0.85
+    box 6.25 11.4 2 0.25 0.18 0.14 A:0.85
+    box 6.25 11.4 4 0.25 0.18 0.14 A:0.85
+    box 5.9 12.9 0 0.14 0.8 5 A
+    box 5.9 13.95 0 0.14 0.3 1.8 E8D8B0
+    text 6.08 12.9 0 0.75 6A4A2A 1912
+    casements 4.4 5 4.96 -1 0 8.8 5.8 3 2 1.1 1.8 3A3430 lit 0.3 sill E8D8B0 head E8D8B0
+    casements -4.4 5 -4.96 1 0 8.8 5.8 3 2 1.1 1.8 3A3430 lit 0.3 sill E8D8B0 head E8D8B0
+    windows -6 4.5 4.4 0 -1 8.8 7 0.3
+
+shape CGY_BRICK_LOFT
+    # Calgary: a brick warehouse turned to lofts, big steel windows, a wooden water tank and a roof deck with its rail.
+    box 0 5.8 0 6 5.8 5 A
+    casements 6 4.8 -5 0 1 10 6.2 3 2 2.4 2.4 2A2C30 lit 0.3 sill C8B89C head C8B89C bar
+    box 6.14 7.8 -4.85 0.14 3.6 0.16 A:1.1
+    box 6.14 7.8 -1.67 0.14 3.6 0.16 A:1.1
+    box 6.14 7.8 1.67 0.14 3.6 0.16 A:1.1
+    box 6.14 7.8 4.85 0.14 3.6 0.16 A:1.1
+    box 6.2 11.55 0 0.2 0.22 5 C8B89C
+    railing 6 11.8 -4.9 0 1 9.8 1 3A3E44 14
+    box -1 12.7 -3.2 0.09 1 0.09 3A3E44
+    box -1 12.7 -1.2 0.09 1 0.09 3A3E44
+    box 1 12.7 -3.2 0.09 1 0.09 3A3E44
+    box 1 12.7 -1.2 0.09 1 0.09 3A3E44
+    cyl 0 13.6 -2.2 1.4 1.4 2 10 7A5A3A
+    spire 0 15.6 -2.2 1.55 0.8 10 4A4440
+    box -0.5 12.6 2.4 1.6 0.8 1.6 B
+    casements 4.4 4.8 4.96 -1 0 8.8 6 3 2 1.4 1.9 2A2C30 lit 0.3 sill C8B89C head C8B89C
+    casements -4.4 4.8 -4.96 1 0 8.8 6 3 2 1.4 1.9 2A2C30 lit 0.3 sill C8B89C head C8B89C
+    windows -6 4.5 4.4 0 -1 8.8 6.6 0.3

@@ -204,3 +204,6 @@ place:ANTALYA        | harbour   | rail=iron wall=B8A484 coping=D8C8A8 tree=palm
 place:MANAMA         | promenade | rail=painted paint=F0F0EC tree=palm boats=DHOW,OF_DHOW
 place:ABU_DHABI      | promenade | rail=balustrade tree=palm wall=D8D0BC boats=DHOW
 place:ADEN           | harbour   | rail=iron wall=6A5A50 coping=C8B89C boats=DHOW,PANGA_BOAT
+
+# Capitals R
+place:DURBAN         | promenade | rail=painted paint=F0F0EC tree=palm wall=D8C49C
