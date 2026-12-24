@@ -43,14 +43,16 @@ shape GREY_SILOS_FARM
     repeat 3 0 0 4.6
     spire -2 11 -13 2.2 1.2 10 8A8A86
     tube -2 12.4 -13 -2 12.4 -3.8 0.18 4 6A6A68
-    gable -3 0 5 3.4 7.5 1.6 0.3 9C9A94 D8D4C8
-    gable -12 0 2 3.4 9 1.6 0.3 8E8C86 CCC8BC
+    box -3 1.2 5 3.4 1.2 7.5 D8D4C8
+    gable -3 2.4 5 3.4 7.5 1.6 0.3 9C9A94 D8D4C8
+    box -12 1.2 2 3.4 1.2 9 CCC8BC
+    gable -12 2.4 2 3.4 9 1.6 0.3 8E8C86 CCC8BC
     repeat 4 0 0 3.4
     box 0.42 1.2 0 0.03 0.7 0.7 3A3A38
 
 # A red barn with white trim, a round silo beside it.
 shape RED_BARN
-    gable -2 0 0 4 6 1.2 0.3 5A4A44 9E3428
+    box -2 1.8 0 4 1.8 6 9E3428
     gable -2 3.6 0 3 6.05 1.9 0.15 5A4A44 9E3428
     box 2.03 1.6 0 0.02 1.6 1.5 7A281E
     repeat 2 0 0 3
