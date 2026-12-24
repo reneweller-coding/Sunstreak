@@ -75,7 +75,7 @@ TILES    | place:BARCELONA      | AEA89E 8C867C | size=0.3
 TILES    | place:HAVANA         | C4A888 7A6258 | size=0.4
 TERRAZZO | place:VENICE         | B4A89C 6E6660 | size=0.8
 CHECKER  | place:PRAGUE         | BEB8AE 6A6866 | size=0.25
-TERRAZZO | place:HOI_AN, place:ZANZIBAR | C0A070 8C6A48 | size=0.5
+TERRAZZO | place:HOI_AN | C0A070 8C6A48 | size=0.5
 TIMBER   | place:ATLANTIC_ROAD, place:BATHSHEBA | 8E7A64 6A5844 | size=0.25
 EARTH    | place:MARRAKECH, place:JAIPUR | B8785A 96583E | size=1.0
 BRICK    | place:CHARLESTON, place:SAVANNAH | A8624A 86493A | size=0.2
@@ -105,3 +105,16 @@ SETTS | place:GILAN | A89878 76684E | size=0.4
 EARTH    | place:YAMOUSSOUKRO | B0603C 8A4228 | size=1.0
 SLABS    | place:DUBAI, place:DOHA | D8CCB0 BCAE90 | size=0.6
 SETTS    | place:HARAR, place:KATHMANDU_VALLEY | A08068 7A6050 | size=0.6
+
+# Old towns F
+SETTS    | place:CHEFCHAOUEN | B8CCE4 6C90C0 | size=0.3 | kerb=E4EEF8,5A8CC8
+SETTS    | place:ESSAOUIRA | C8B898 A89878 | size=0.35
+EARTH    | place:GHADAMES | DCCCA8 C4B08C | size=1.0
+EARTH    | place:AGADEZ | C89864 AC7C4C | size=1.0
+EARTH    | place:DJENNE | B88C60 9C7048 | size=1.0
+SETTS    | place:LALIBELA | 9A6A52 7A4E3C | size=0.4
+SLABS    | place:LAMU | DCD0B4 BCAE90 | size=0.5
+SLABS    | place:ZANZIBAR | C4BCA8 9C9480 | size=0.45
+SLABS    | place:ILHA_DE_MOCAMBIQUE | D4C8AC B4A88C | size=0.7
+TIMBER   | place:GANVIE | 8A6A48 5A4430 | size=0.4
+SLABS    | place:MARDIN | D8BC88 B89C68 | size=0.6

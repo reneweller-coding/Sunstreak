@@ -379,3 +379,14 @@ furniture | place:GILAN | CLAY_POT_STACK PLANTER_FLOWERS*3
 lamp | place:HARAR | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:LUXOR, place:KONYA | LAMP_CANDELABRA | reach=0
 tree | place:LUXOR, place:JEDDAH | PALM
+
+# Old towns F
+lamp | place:CHEFCHAOUEN, place:ESSAOUIRA, place:GHADAMES, place:LAMU, place:ZANZIBAR, place:ILHA_DE_MOCAMBIQUE, place:MARDIN, place:DJENNE, place:AGADEZ | LAMP_WALL_LANTERN | reach=0.6
+wires | place:CHEFCHAOUEN, place:GHADAMES, place:DJENNE, place:LALIBELA, place:LAMU, place:AGADEZ, place:GANVIE | none
+wires | place:ESSAOUIRA, place:ZANZIBAR, place:ILHA_DE_MOCAMBIQUE, place:MARDIN | loose
+tree | place:ESSAOUIRA, place:GHADAMES, place:LAMU, place:ILHA_DE_MOCAMBIQUE, place:ZANZIBAR | PALM
+tree | place:CHEFCHAOUEN | ORANGE
+tree | place:AGADEZ, place:DJENNE | NEEM
+tree | place:LALIBELA | JACARANDA
+tree | place:MARDIN | CYPRESS
+furniture | place:CHEFCHAOUEN, place:GHADAMES, place:DJENNE, place:LAMU, place:AGADEZ, place:GANVIE | CLAY_POT_STACK WATER_JARS BENCH_WOOD
