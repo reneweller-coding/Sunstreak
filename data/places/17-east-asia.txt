@@ -36,6 +36,9 @@ place HONG_KONG | HONG KONG | CHINA | HAZE | HONG KONG
     floating
     scatter HUTONG_HOUSE 0.03 7 60
     c B02020 3A3A40
+    landmark HK_CLOCK_TOWER 18 24
+    landmark HK_PEAK_TOWER 130 180 0.8
+    p ROW_HOUSES 0.14 4 34
 
 place GUILIN | GUILIN | CHINA | MIST | GUANGXI
     local 桂林
@@ -136,6 +139,8 @@ place SHANGHAI | SHANGHAI | CHINA | NIGHT | SHANGHAI
     p GLASS_TOWER 0.15 20 250
     c 4A6A8A
     p SUPERTALL 0.002 200 400
+    landmark SH_CLOCK_HOUSE 30 40
+    landmark SH_SPHERE_TOWER 180 260 0.6
 
 place GREAT_WALL | GREAT WALL | CHINA | MORNING | HEBEI
     local 长城
@@ -405,6 +410,7 @@ place BEIJING | BEIJING | CHINA | HAZE | BEIJING
     c 5A8A40
     scatter HUTONG_HOUSE 0.03 7 60
     c B02020 3A3A40
+    landmark BJ_ROUND_HALL 50 70
 
 place HARBIN | HARBIN | CHINA | NIGHT | HEILONGJIANG
     local 哈尔滨
@@ -423,6 +429,8 @@ place HARBIN | HARBIN | CHINA | NIGHT | HEILONGJIANG
     p LANTERN 0.03 3 8
     scatter HUTONG_HOUSE 0.03 7 60
     c B02020 3A3A40
+    p ROW_HOUSES 0.14 4 34
+    landmark HB_BRICK_CATHEDRAL 30 40
 
 place KUMGANG | KUMGANG MOUNTAINS | NORTH KOREA | MORNING
     local 금강산
@@ -462,6 +470,8 @@ place SEOUL | SEOUL | SOUTH KOREA | DUSK
     v 0
     p HANOK 0.01 8 40
     p NEON_PILLAR 0.01 4 20
+    landmark SL_CITY_GATE 20 26
+    landmark SL_HILL_TOWER 170 250 0.8
 
 place HAKONE | HAKONE TURNPIKE | JAPAN | MORNING | KANTO
     local 箱根ターンパイク

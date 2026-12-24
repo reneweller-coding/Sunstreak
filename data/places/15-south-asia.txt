@@ -83,6 +83,7 @@ place AGRA | AGRA | INDIA | HAZE | UTTAR PRADESH
     c E8C890 A8603A
     pastel
     landmark TAJ_MAHAL 160 240 0.9
+    p ROW_HOUSES 0.12 4 30
 
 place MUMBAI | MUMBAI | INDIA | DUSK | MAHARASHTRA
     local मुंबई
