@@ -6,7 +6,7 @@ place YAOUNDE | YAOUNDE | CAMEROON | MIST | CENTRE
     land 5E8A3A 9A5A3A 70964A
     verge A8623C
     ranges 3E6A3A 7AA088 11
-    hills 30 16 8
+    hills 36 4 2
     drive 3 1.1 0.97 0
     bends 0.45 0.4 0.25
     lamps 30
@@ -128,7 +128,7 @@ place LIBREVILLE | LIBREVILLE | GABON | DUSK | ESTUAIRE
     p PALM 0.08 3 30
     p JUNGLE_TREE 0.015 50 160
     landmark LBV_CARVED_CHURCH 24 34
-    landmark LBV_BROKEN_CHAIN 18 26
+    landmark LBV_BROKEN_CHAIN 17 22 1.3
     scatter BEACHED_PIROGUES 0.006 10 40
     scatter HEAD_TRAY_SELLERS 0.006 2 6
     scatter ROYAL_PALMS 0.008 4 30
@@ -219,7 +219,7 @@ place GITEGA | GITEGA | BURUNDI | MORNING
     land 5E8A34 9A4A2C 76983E
     verge A8542E
     ranges 3A6438 86A890 12
-    hills 34 18 10
+    hills 34 5 3
     drive 2 1.0 0.96 3
     bends 0.55 0.5 0.3
     lamps 38
@@ -244,7 +244,7 @@ place KIGALI | KIGALI | RWANDA | MIST
     land 4A8A34 9A5030 66983E
     verge 58903A
     ranges 2E5A38 82A898 11
-    hills 34 18 10
+    hills 34 5 3
     drive 3 1.1 0.97 3
     bends 0.55 0.45 0.3
     lamps 24
