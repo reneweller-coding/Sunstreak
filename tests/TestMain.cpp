@@ -132,6 +132,19 @@ int main( int argc, char **argv )
             }
             t.discardBefore( s );
         }
+        // Crests are for hilly country only: a single tour may meet hardly any, so three more are asked.
+        for ( uint64_t seed = 778; seed < 781; ++seed )
+        {
+            Track more( seed );
+            for ( double s = 0.0; s < 100000.0; s += 5000.0 )
+            {
+                more.generateTo( s + 5000.0 );
+                for ( long i = static_cast<long>( s / SegmentLength );
+                      i < static_cast<long>( ( s + 5000.0 ) / SegmentLength ); ++i )
+                    if ( more.segment( i ).m_flags & SEG_JUMP ) ++jumps;
+                more.discardBefore( s );
+            }
+        }
         std::printf(
             "      heading %.2f rad, grade %.3f, height %.0f..%.0f m, %d checkpoints, %d jumps, %d roadworks\n",
             maxHeading, maxGrade, minY, maxY, checkpoints, jumps, works );
@@ -1294,6 +1307,7 @@ int main( int argc, char **argv )
             {
                 double s = 0.0;
                 float  side = 0.0f;
+                tour.generateTo( tour.stageStart( st + 1 ) );   // (whether a spot is clear needs its road)
                 waiting += stageHitchhiker( tour, st, s, side ) ? 1 : 0;
             }
             auto ride = [&]( float pace, bool &picked, bool &delivered, bool &late )
