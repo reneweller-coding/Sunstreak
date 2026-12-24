@@ -382,7 +382,7 @@ plate country:GAMBIA | BJL-9999-A:4 KM-9999-A:3 WCR-9999-A:2 | long | face F7C80
 plate country:GUINEA | AA-999/02 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | band left F2F2EC RG ink 0A3A8C; emboss | share 40
 plate country:GUINEA | RC-999-AA | long | face C8102E ink F2F2EC rim F2F2EC | band right 141414 RG ink F2F2EC; emboss | share 60
 plate country:GUINEA | RC-999-A | long | face 141414 ink F2F2EC rim F2F2EC | band right 141414 RG ink F2F2EC; emboss | for taxi truck
-plate country:GUINEA-BISSAU | BD-99-99:5 BF-99-99:2 | long | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
+plate country:GUINEA-BISSAU | BD-99-99:5 BF-99-99:2 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
 plate country:SIERRA LEONE | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | flag left H 1EB53A F2F2EC 0072C6; band right F2F2EC PRV ink 141414; emboss
 plate country:SIERRA LEONE | AAA_999 | long | face F2F2EC ink C8102E rim C8102E | flag left H 1EB53A F2F2EC 0072C6; band right F2F2EC COM ink C8102E; emboss | for taxi truck bus
 plate country:LIBERIA | \A-9999:5 \B-9999:2 | wide | face F2F2EC ink 0A3A8C rim C8102E | line top C8102E; emboss  # unconfirmed
@@ -427,16 +427,16 @@ letters country:ETHIOPIA | ABCD
 plate country:ETHIOPIA | \2_@_A99999:5 \2_@_B99999:2 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
 plate country:ETHIOPIA | \1_@_A99999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for taxi  # unconfirmed
 plate country:ETHIOPIA | \3_@_A99999 | long | face F2F2EC ink 00703C rim 00703C | emboss | for truck bus  # unconfirmed
-plate country:ERITREA | ER\1_A99999:3 ER2_A99999:1 | long | face F2F2EC ink 141414 rim 141414 | emboss  # from memory
+plate country:ERITREA | ER\1_A99999:3 ER2_A99999:1 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
 plate country:DJIBOUTI | 999_D_99 | long | face F2F2EC ink 141414 rim 141414 | emboss | share 30  # unconfirmed
 plate country:DJIBOUTI | 999_D_99 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | share 70  # unconfirmed
-plate country:SOMALIA | SL_99999:3 AB_9999:1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 00703C F2F2EC C8102E; emboss  # from memory
+plate country:SOMALIA | SL_99999:3 AB_9999:1 | long | face F2F2EC ink 141414 rim 141414 | flag left H 00703C F2F2EC C8102E; emboss  # unconfirmed
 plate country:SOUTH SUDAN | SSD/999_AA | half | face F2F2EC ink 141414 rim 141414 | flag left H 141414 C8102E 00703C; emboss
 plate country:KENYA | KB\A_999A:2 KC\A_999A:3 KDA_999A:4 KEA_999A:1 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
 plate country:KENYA | EVA_999A | long | face 00703C ink F2F2EC rim F2F2EC | emboss | for electric share 2
 plate country:KENYA | KC\A_999A | long | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus  # unconfirmed
 plate country:KENYA | KMCA/999A | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
-plate country:UGANDA | UA\A_999A:1 UB\A_999A:3 | long | face F2F2EC ink 141414 rim 141414 | emboss
+plate country:UGANDA | UA\A_999A:1 UB\A_999A:3 | long | face F2F2EC ink 141414 rim 141414 | emboss  # unconfirmed
 plate country:TANZANIA | T_999_AAA | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss
 plate region:TANZANIA/ZANZIBAR | Z_999_AA | long | face F2F2EC ink 141414 rim 141414 | emboss
 plate country:RWANDA | RAA_999_A:2 RAC_999_A:3 RAD_999_A:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | flag right H 00A1DE 00A1DE FAD201 20603D; emboss
@@ -460,8 +460,8 @@ plate country:BOTSWANA | B_999_AAA | long | face F2F2EC rear F7C800 ink 141414 r
 plate country:BOTSWANA | B_999_AAA | long | face 0047AB ink F2F2EC rim F2F2EC | emboss | for taxi bus
 plate country:ZIMBABWE | AAA_9999 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | flag left H 006400 FFD200 D40000; emboss
 plate country:ZIMBABWE | AAA_9999 | long | face F2F2EC ink C8102E rim C8102E | emboss | for truck bus
-plate country:ZAMBIA | A\AA_9999:3 BA\A_9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # from memory
-plate country:MALAWI | @_9999:5 @_999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # from memory
+plate country:ZAMBIA | A\AA_9999:3 BA\A_9999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # unconfirmed
+plate country:MALAWI | @_9999:5 @_999:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # unconfirmed
 plate country:MOZAMBIQUE | AAA_999_@ | long | face 9FD3EE ink 141414 rim 141414 fade F2F2EC | emboss
 plate country:ESWATINI | ASD_999_AM:4 JSD_999_AM:2 HSD_999_AH:2 | long | face F2F2EC ink 141414 rim 141414 | motif hills B7D89A; emboss
 plate country:LESOTHO | A_9999:3 AA_9999:2 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
@@ -469,7 +469,7 @@ plate country:LESOTHO | A_9999:3 AA_9999:2 | long | face F2F2EC ink 0A3A8C rim 0
 # ---------------------------------------------------------------------------------------------- African islands
 letters country:MADAGASCAR | ABCDEFGHJKLMNPRSTUVXYZ
 plate country:MADAGASCAR | 9999_@AA | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:MAURITIUS | 9999_AA_1\9:3 9999_AA_2\3:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # from memory
+plate country:MAURITIUS | 9999_AA_1\9:3 9999_AA_2\3:2 | long | face F2F2EC rear F7C800 ink 141414 rim 141414 | emboss  # unconfirmed
 plate country:SEYCHELLES | S9999:4 S99999:2 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
 plate country:COMOROS | 9999_A_7\3:2 9999_A_7\2:1 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
 
@@ -518,9 +518,9 @@ plate country:PANAMA | TA9999 | wide | face F2F2EC ink 141414 rim 141414 | band 
 plate country:PANAMA | BA9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PANAMA ink 0A3A8C; emboss; nofront | for bus
 plate country:COSTA RICA | AAA-999:5 999999:2 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top F2F2EC COSTA RICA ink 0A3A8C; emboss
 plate country:COSTA RICA | TSJ_999999 | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi  # unconfirmed
-plate country:NICARAGUA | M_999-999:5 MT_99-999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0067C6 NICARAGUA; emboss
+plate country:NICARAGUA | M_999-999:5 MT_99-999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0067C6 NICARAGUA; emboss  # unconfirmed
 plate country:HONDURAS | AAA_9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC HONDURAS ink 0073CF; emboss
-plate country:EL SALVADOR | P999-999 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0047AB EL SALVADOR; emboss
+plate country:EL SALVADOR | P999-999 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0047AB EL SALVADOR; emboss  # unconfirmed
 letters country:GUATEMALA | BCDFGHJKLMNPQRSTVWXYZ
 plate country:GUATEMALA | P-999AAA | wide | face F2F2EC ink 141414 rim 141414 | band top 4997D0 GUATEMALA; emboss | share 60
 plate country:GUATEMALA | P-999AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 4997D0 GUATEMALA; emboss | share 40
