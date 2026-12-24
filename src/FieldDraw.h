@@ -55,6 +55,16 @@ void fieldGroundAppend( MeshBuilder &ground, MeshBuilder &near, MeshBuilder &far
 bool fieldTerraced( const Field &field, const FieldQuad &quad );
 
 /**
+ * @brief How far a terrace's step stands above the land at a point of a quad, so that what stands there is set on it.
+ * @param[in] field  the field
+ * @param[in] quad   the quad
+ * @param[in] u      0..1 from the quad's near end to its far end
+ * @param[in] f      0..1 from the road's side away
+ * @return metres (0 off the steps)
+ */
+float fieldTerraceLift( const Field &field, const FieldQuad &quad, float u, float f );
+
+/**
  * @brief The crop standing on a quad near the road (up to FieldBodyBands).
  * @param[in,out] near   what stands near the road
  * @param[in,out] far    and its plain shapes seen from afar

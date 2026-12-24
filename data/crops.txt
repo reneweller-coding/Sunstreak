@@ -304,3 +304,10 @@ cotton | country:AFGHANISTAN | 8-10 | cotton | 0.20
 apricot orchard | country:AFGHANISTAN | 6-7 | peaches | 0.10
 maize | country:CUBA, COSTA RICA | 5-10 | maize | 0.20
 cassava | country:CUBA, COSTA RICA | all | cassava | 0.10
+hop gardens | place:BAVARIA | 5-9 | hops | 0.9
+hop gardens | place:BOHEMIA | 5-9 | hops | 0.6
+hop gardens | place:FLANDERS | 5-9 | hops | 0.5
+hop gardens | place:CLIFFS | 5-9 | hops | 0.45
+apple blossom | region:FRANCE/NORMANDY | 4-5 | apple_blossom | 0.20
+lavender fields | place:LAVENDER | 6-8 | lavender | 1.0
+sunflowers | place:PUSZTA | 7-8 | sunflowers | 1.0

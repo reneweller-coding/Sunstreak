@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <vector>
 
 namespace sunstreak
@@ -22,7 +23,10 @@ namespace
 constexpr float FlowerSway = 0.35f;                         ///< how far the wind moves the tips on a crop
 constexpr Color FieldSnow = { 236, 240, 246, 255 };         ///< snow over the fields in winter
 constexpr Color FieldWater = { 120, 150, 172, 255 };        ///< the sky in a flooded paddy
-constexpr Color Earth = { 156, 118, 78, 255 };               ///< banks and risers of earth
+constexpr Color Earth = { 156, 118, 78, 255 };             ///< banks and risers of earth
+constexpr int   FieldStepBands = 4;                          ///< the farthest band whose terraces are real steps
+constexpr int   FieldFarRows = 6;                            ///< the farthest band that shows rows and borders (150 m)
+constexpr float StepSoft = 0.35f;                            ///< how far a step's tread leans with the slope
 constexpr Color Stone = { 150, 142, 128, 255 };             ///< dry stone
 
 /**
@@ -101,6 +105,8 @@ bool rowsAcross( const Field &field )
 {
     if ( field.m_layout == FieldLayoutE::TERRACES ) return false;
     if ( field.m_layout == FieldLayoutE::STRIPS ) return true;
+    // Hops climb their wires in rows that run away from the road.
+    if ( field.m_crop && cropLooks()[static_cast<size_t>( field.m_crop->m_look )].m_height > 3.0f ) return true;
     return hashFloat( field.m_hash, 7 ) < 0.45f;
 }
 
@@ -169,11 +175,11 @@ void buildTree( MeshBuilder &m, MeshBuilder &far, const CropLook &look, uint64_t
         crown( far, top, 2.0f, 0.6f, 0.4f, 5, look.m_top, look.m_top, h( 9 ) );
         return;
     }
-    const float r = tall * 0.42f, trunk = tall * 0.3f;
+    const float r = tall * 0.42f, trunk = tall * 0.18f;
     m.tube( Vector3{ 0, 0, 0 }, Vector3{ 0, trunk + 0.3f, 0 }, 0.09f + 0.02f * tall, 4, bark );
-    const Vector3 c = { 0, trunk + r * 0.8f, 0 };
-    m.blob( c, Vector3{ r, r * 0.86f, r }, look.m_top, static_cast<unsigned>( 911 + variant ), 0.2f );
-    m.blob( Vector3{ r * 0.35f * ( h( 5 ) - 0.5f ), c.y + r * 0.45f, r * 0.35f * ( h( 6 ) - 0.5f ) }, Vector3{ r * 0.68f, r * 0.6f, r * 0.68f },
+    const Vector3 c = { 0, trunk + r * 0.72f, 0 };
+    m.blob( c, Vector3{ r * 1.15f, r * 0.76f, r * 1.1f }, look.m_top, static_cast<unsigned>( 911 + variant ), 0.2f );
+    m.blob( Vector3{ r * 0.9f * ( h( 5 ) - 0.5f ), c.y + r * 0.4f, r * 0.9f * ( h( 6 ) - 0.5f ) }, Vector3{ r * 0.68f, r * 0.6f, r * 0.68f },
             scaleColor( look.m_top, 1.1f ), static_cast<unsigned>( 921 + variant ), 0.25f );
     // Blossom or fruit: little points all over the crown (a look whose second colour is its crown's has none).
     if ( look.m_alt.r != look.m_top.r || look.m_alt.g != look.m_top.g )
@@ -298,10 +304,14 @@ void surface( MeshBuilder &ground, const Field &field, const FieldQuad &q, Color
                          point( q, 0.5f * ( i + 1 ), 0.0f, lift ), broken( i ? gap : top, key + i, 0.1f, q.m_snowy ), mat );
         return;
     }
-    const int n = q.m_band <= FieldBodyBands ? 1 : q.m_band <= 6 ? 4 : 3;
+    // Meadows are mown in strips; far off the rows and mown lanes are drawn stronger, or the land looks empty.
+    const bool meadow = look && look->m_form == CropFormE::MEADOW;
+    const bool far = q.m_band > FieldBodyBands && q.m_band <= FieldFarRows;
+    const int  n = far ? 4 : q.m_band > FieldFarRows ? 3 : meadow ? 3 : 1;
+    const Color other = far ? lerpColor( gap, scaleColor( top, 0.78f ), 0.65f ) : meadow ? scaleColor( top, 0.9f ) : gap;
     for ( int i = 0; i < n; ++i )
         strip( ground, q, static_cast<float>( i ) / n, static_cast<float>( i + 1 ) / n, lift, lift,
-               broken( n == 1 || i % 2 == 0 ? top : gap, key * 5 + i, 0.09f, q.m_snowy ), mat );
+               broken( i % 2 == 0 ? top : other, key * 5 + i, 0.09f, q.m_snowy ), mat );
 }
 
 /**
@@ -337,7 +347,8 @@ void block( MeshBuilder &near, MeshBuilder &far, const Field &field, const Field
         near.quadV( p, c, m );
     }
     far.quad( point( q, 0, 0, up[0][0] ), point( q, 0, 1, up[0][3] ), point( q, 1, 1, up[1][3] ), point( q, 1, 0, up[1][0] ), col[0][1] );
-    const Color flank = broken( look.m_side, corner( q, 0, 1 ), 0.16f, q.m_snowy );
+    // (A little of the top's colour in it: a flank in the shade must not stand there as a dark wall.)
+    const Color flank = broken( lerpColor( look.m_side, look.m_top, 0.3f ), corner( q, 0, 1 ), 0.16f, q.m_snowy );
     auto        both = [&]( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color k )
     {
         near.quad( a, b, c, d, k );
@@ -394,6 +405,54 @@ void row( MeshBuilder &m, Vector3 a, Vector3 b, Vector3 half, float foot, float 
 }
 
 /**
+ * @brief One row of hops: green columns up their wires, narrow at the foot and the tip, with the wire along their tops;
+ *        none closer than 12 m to the shoulder.
+ * @param[in,out] near   near
+ * @param[in,out] far    far
+ * @param[in]     q      the quad
+ * @param[in]     look   the crop
+ */
+void hops( MeshBuilder &near, MeshBuilder &far, const FieldQuad &q, const CropLook &look )
+{
+    const float from = LandOffsets[q.m_band], to = LandOffsets[q.m_band + 1];
+    const float f0 = clampf( ( 12.0f - from ) / std::max( 1.0f, to - from ), 0.0f, 1.0f );
+    if ( f0 >= 1.0f ) return;
+    const float    u = 0.5f, deep = ( 1.0f - f0 ) * q.m_width;
+    const int      n = std::max( 1, static_cast<int>( deep / 2.4f + 0.5f ) );
+    const uint64_t key = corner( q, 0, 1 );
+    const Color    top = broken( look.m_top, key, 0.14f, q.m_snowy ), side = broken( look.m_side, key + 1, 0.14f, q.m_snowy );
+    const Vector3  along = Vector3Normalize( Vector3Subtract( point( q, 1, 0 ), point( q, 0, 0 ) ) );
+    const Vector3  across = Vector3Normalize( Vector3Subtract( point( q, u, 1 ), point( q, u, 0 ) ) );
+    if ( q.m_band <= FieldBodyBands )
+        for ( int i = 0; i < n; ++i )
+        {
+            const Vector3 p = point( q, u, f0 + ( 1.0f - f0 ) * ( static_cast<float>( i ) + 0.5f ) / n, -0.05f );
+            const float   h = look.m_height * ( 0.92f + 0.12f * hashFloat( 0x409ull, key * 32 + i ) );
+            auto          ring = [&]( int k, float r, float y )
+            {
+                const Vector3 d = Vector3Scale( k % 2 ? across : along, k < 2 ? r : -r );
+                return Vector3{ p.x + d.x, p.y + y, p.z + d.z };
+            };
+            for ( int k = 0; k < 4; ++k )
+            {
+                const Color c = k % 2 ? top : side;
+                near.quad( ring( k, 0.35f, 0.0f ), ring( ( k + 1 ) % 4, 0.35f, 0.0f ), ring( ( k + 1 ) % 4, 0.75f, h * 0.62f ),
+                           ring( k, 0.75f, h * 0.62f ), c );
+                near.tri( ring( k, 0.75f, h * 0.62f ), ring( ( k + 1 ) % 4, 0.75f, h * 0.62f ), Vector3{ p.x, p.y + h, p.z }, scaleColor( c, 1.14f ) );
+            }
+            far.tri( ring( 0, 0.7f, 0.0f ), ring( 2, 0.7f, 0.0f ), Vector3{ p.x, p.y + h, p.z }, side );
+            far.tri( ring( 1, 0.7f, 0.0f ), ring( 3, 0.7f, 0.0f ), Vector3{ p.x, p.y + h, p.z }, top );
+        }
+    else
+        for ( MeshBuilder *m : { &near, &far } )
+            m->quad( point( q, u, f0 ), point( q, u, 1.0f ), point( q, u, 1.0f, look.m_height * 0.9f ), point( q, u, f0, look.m_height * 0.9f ), side );
+    // The wire they hang from.
+    if ( q.m_band <= 2 )
+        near.quad( point( q, u, f0, look.m_height ), point( q, u, 1.0f, look.m_height ), point( q, u, 1.0f, look.m_height + 0.05f ),
+                   point( q, u, f0, look.m_height + 0.05f ), { 120, 108, 96, 255 } );
+}
+
+/**
  * @brief Rows of a crop (potatoes, beet, vines, tea, lavender...): along the road or up the field; vines on posts and wires.
  * @param[in,out] near   near
  * @param[in,out] far    far
@@ -403,7 +462,12 @@ void row( MeshBuilder &m, Vector3 a, Vector3 b, Vector3 half, float foot, float 
  */
 void rows( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &q, const CropLook &look )
 {
-    const bool  across = rowsAcross( field ) || look.m_height > 3.0f;
+    if ( look.m_height > 3.0f )
+    {
+        hops( near, far, q, look );
+        return;
+    }
+    const bool  across = rowsAcross( field );
     const float pitch = std::max( 0.8f, look.m_pitch );
     const bool  posts = look.m_post && look.m_height <= 3.0f && q.m_band <= 2;
     const float foot = posts ? look.m_height * 0.3f : 0.0f;
@@ -603,10 +667,33 @@ void fieldGroundAppend( MeshBuilder &ground, MeshBuilder &near, MeshBuilder &far
     Color       gap;
     const Color top = groundColour( field, base, colours, gap );
     const float riseNear = q.m_p[0][1].y - q.m_p[0][0].y, riseFar = q.m_p[1][1].y - q.m_p[1][0].y;
+    if ( fieldTerraced( field, q ) && q.m_band > FieldStepBands )
+    {
+        // Far off the steps are only stripes along the slope: real risers would stand there as dark walls.
+        constexpr int Stripes = 6;
+        for ( int i = 0; i < Stripes; ++i )
+        {
+            const float f0 = static_cast<float>( i ) / Stripes, f1 = static_cast<float>( i + 1 ) / Stripes;
+            FieldQuad   strip = q;
+            for ( int e = 0; e < 2; ++e )
+            {
+                strip.m_p[e][0] = Vector3Lerp( q.m_p[e][0], q.m_p[e][1], f0 );
+                strip.m_p[e][1] = Vector3Lerp( q.m_p[e][0], q.m_p[e][1], f1 );
+            }
+            strip.m_width = q.m_width / Stripes;
+            const Color c = i % 2 ? top : lerpColor( top, field.m_edge == FieldEdgeE::WALL ? Stone : Earth, 0.4f );
+            surface( ground, field, strip, c, c, 0.0f );
+        }
+        return;
+    }
     if ( fieldTerraced( field, q ) )
     {
         const int   n = stepsOf( q );
-        const Color riser = field.m_edge == FieldEdgeE::WALL ? Stone : Earth;
+        const bool  wall = field.m_edge == FieldEdgeE::WALL;
+        // Light earth or stone with a little of the crop in it: a face in the shade must not read as black.
+        const Color riser = scaleColor( lerpColor( wall ? Stone : Earth, top, 0.25f ), 1.25f );
+        const bool  rising = riseNear + riseFar > 0.0f;
+        const int   v = rising ? 0 : 1;   // the step's low side
         // The land under the steps, so that nothing gapes.
         surface( ground, field, q, top, gap, 0.0f );
         for ( int i = 0; i < n; ++i )
@@ -617,24 +704,28 @@ void fieldGroundAppend( MeshBuilder &ground, MeshBuilder &near, MeshBuilder &far
             {
                 const Vector3 a = Vector3Lerp( q.m_p[e][0], q.m_p[e][1], f0 ), b = Vector3Lerp( q.m_p[e][0], q.m_p[e][1], f1 );
                 const float   level = std::max( a.y, b.y ) + 0.05f;
-                step.m_p[e][0] = { a.x, level, a.z };
-                step.m_p[e][1] = { b.x, level, b.z };
+                step.m_p[e][0] = { a.x, lerpf( level, a.y, StepSoft ), a.z };
+                step.m_p[e][1] = { b.x, lerpf( level, b.y, StepSoft ), b.z };
+                // The riser leans back: its top set into the step, so that it takes the light of the sky.
+                const float low = step.m_p[e][v].y;
+                step.m_p[e][v] = Vector3Lerp( step.m_p[e][v], step.m_p[e][1 - v], 0.22f );
+                step.m_p[e][v].y = low;
             }
             step.m_width = q.m_width / n;
-            // The riser on the low side of the step.
-            const bool  rising = riseNear + riseFar > 0.0f;
-            const float at = rising ? f0 : f1;
-            const int   v = rising ? 0 : 1;
-            Vector3     l0 = Vector3Lerp( q.m_p[0][0], q.m_p[0][1], at ), l1 = Vector3Lerp( q.m_p[1][0], q.m_p[1][1], at );
-            l0.y -= 0.1f;
-            l1.y -= 0.1f;
+            const float    at = rising ? f0 : f1;
+            const Vector3  l0 = Vector3Lerp( q.m_p[0][0], q.m_p[0][1], at ), l1 = Vector3Lerp( q.m_p[1][0], q.m_p[1][1], at );
             const uint64_t key = corner( q, 0, 0 ) * 8 + static_cast<uint64_t>( i );
-            ground.quad( l0, l1, step.m_p[1][v], step.m_p[0][v], broken( riser, key, 0.2f, q.m_snowy * 0.6f ) );
-            // A lip of grass or stone along the riser's top.
-            const float lip = rising ? 0.12f : 0.88f;
-            ground.quad( step.m_p[0][v], step.m_p[1][v], Vector3Add( Vector3Lerp( step.m_p[1][0], step.m_p[1][1], lip ), { 0, 0.14f, 0 } ),
-                         Vector3Add( Vector3Lerp( step.m_p[0][0], step.m_p[0][1], lip ), { 0, 0.14f, 0 } ),
-                         broken( field.m_edge == FieldEdgeE::WALL ? Stone : Color{ 96, 140, 58, 255 }, key + 1, 0.14f, q.m_snowy ) );
+            ground.quad( l0, l1, step.m_p[1][v], step.m_p[0][v], broken( riser, key, 0.14f, q.m_snowy * 0.6f ) );
+            // Grass (on a stone wall a coping) along the riser's top.
+            const float lip = rising ? 0.2f : 0.8f;
+            ground.quad( step.m_p[0][v], step.m_p[1][v], Vector3Add( Vector3Lerp( step.m_p[1][0], step.m_p[1][1], lip ), { 0, 0.08f, 0 } ),
+                         Vector3Add( Vector3Lerp( step.m_p[0][0], step.m_p[0][1], lip ), { 0, 0.08f, 0 } ),
+                         broken( wall ? scaleColor( Stone, 1.3f ) : Color{ 116, 166, 64, 255 }, key + 1, 0.12f, q.m_snowy ) );
+            // Where the field ends along the road the step's side is closed down to the land.
+            for ( int e = 0; e < 2; ++e )
+                if ( q.m_segment == ( e == 0 ? field.m_first : field.m_last ) )
+                    ground.quad( Vector3Lerp( q.m_p[e][0], q.m_p[e][1], f0 ), Vector3Lerp( q.m_p[e][0], q.m_p[e][1], f1 ), step.m_p[e][1],
+                                 step.m_p[e][0], broken( riser, key + 2 + e, 0.14f, q.m_snowy * 0.6f ) );
             surface( ground, field, step, i % 2 ? scaleColor( top, 0.93f ) : top, gap, 0.02f );
             if ( q.m_band <= FieldBodyBands && crop )
             {
@@ -662,11 +753,38 @@ void fieldGroundAppend( MeshBuilder &ground, MeshBuilder &near, MeshBuilder &far
         }
     }
     surface( ground, field, q, top, gap, 0.0f );
+    // Where one field ends the next begins: a line of rough grass, stone or hedge along its front and its first end.
+    if ( q.m_band > FieldFarRows ) return;
+    const Color line = broken( field.m_edge == FieldEdgeE::HEDGE ? Color{ 62, 104, 46, 255 }
+                               : field.m_edge == FieldEdgeE::WALL ? Stone : scaleColor( base, 0.7f ),
+                               corner( q, 0, 0 ), 0.12f, q.m_snowy );
+    if ( q.m_band == field.m_band0 ) strip( ground, q, 0.0f, std::min( 0.3f, 1.3f / q.m_width ), 0.05f, 0.05f, line );
+    if ( q.m_segment == field.m_first )
+        ground.quad( point( q, 0.0f, 0.0f, 0.06f ), point( q, 0.0f, 1.0f, 0.06f ), point( q, 0.22f, 1.0f, 0.06f ),
+                     point( q, 0.22f, 0.0f, 0.06f ), line );
+}
+
+float fieldTerraceLift( const Field &field, const FieldQuad &q, float u, float f )
+{
+    if ( !fieldTerraced( field, q ) || q.m_band > FieldStepBands ) return 0.0f;
+    const int   n = stepsOf( q );
+    const int   i = std::clamp( static_cast<int>( f * static_cast<float>( n ) ), 0, n - 1 );
+    const float part = clampf( f * static_cast<float>( n ) - static_cast<float>( i ), 0.0f, 1.0f );
+    float       y[2];
+    for ( int e = 0; e < 2; ++e )
+    {
+        const float a = lerpf( q.m_p[e][0].y, q.m_p[e][1].y, static_cast<float>( i ) / n ),
+                    b = lerpf( q.m_p[e][0].y, q.m_p[e][1].y, static_cast<float>( i + 1 ) / n ), level = std::max( a, b ) + 0.05f;
+        y[e] = lerpf( lerpf( level, a, StepSoft ), lerpf( level, b, StepSoft ), part );
+    }
+    return std::max( 0.0f, lerpf( y[0], y[1], u ) - point( q, u, f ).y );
 }
 
 void fieldCropAppend( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &q )
 {
-    if ( q.m_band > FieldBodyBands ) return;
+    const CropLook *look = lookOf( field );
+    const bool      tall = look && look->m_form == CropFormE::ROWS && look->m_height > 3.0f;
+    if ( q.m_band > ( tall ? FieldEdgeBands : FieldBodyBands ) ) return;
     body( near, far, field, q );
 }
 
@@ -699,16 +817,31 @@ void fieldEdgeAppend( MeshBuilder &near, MeshBuilder &far, const Field &field, c
         case FieldEdgeE::HEDGE:
         case FieldEdgeE::WALL:
         {
+            // One long body: its height comes from the spot, so that neighbours join without a step.
             const bool wall = field.m_edge == FieldEdgeE::WALL;
-            const int  n = std::clamp( static_cast<int>( length / 2.5f ), 1, 8 );
+            const int  n = std::clamp( static_cast<int>( length / ( wall ? 1.3f : 2.0f ) ), 1, wall ? 8 : 6 );
+            auto       high = [&]( Vector3 p )
+            {
+                const uint64_t spot = static_cast<uint64_t>( static_cast<int64_t>( std::lround( p.x * 2.0f ) ) * 7919 +
+                                                             static_cast<int64_t>( std::lround( p.z * 2.0f ) ) );
+                return ( wall ? 0.5f : 0.9f ) + ( wall ? 0.25f : 0.6f ) * hashFloat( 0xED1ull, spot );
+            };
             for ( int i = 0; i < n; ++i )
             {
-                const float t0 = static_cast<float>( i ) / n, t1 = static_cast<float>( i + 1 ) / n;
-                const float h = wall ? 0.6f + 0.2f * hashFloat( 0xED1ull, key * 16 + i ) : 0.85f + 0.55f * hashFloat( 0xED1ull, key * 16 + i );
-                const Color c = broken( wall ? Stone : Color{ 58, 100, 44, 255 }, key * 16 + i, wall ? 0.3f : 0.24f, q.m_snowy * 0.7f );
-                row( near, at( t0, 0, 0 ), at( t1, 0, 0 ), Vector3Scale( side, wall ? 0.28f : 0.6f ), 0.0f, h, h, scaleColor( c, 1.12f ), c );
+                const Vector3 p0 = at( static_cast<float>( i ) / n, 0, 0 ), p1 = at( static_cast<float>( i + 1 ) / n, 0, 0 );
+                const Color   c = broken( wall ? Stone : Color{ 58, 100, 44, 255 }, key * 16 + i, wall ? 0.34f : 0.22f, q.m_snowy * 0.7f );
+                const float   h0 = high( p0 ), h1 = high( p1 );
+                row( near, p0, p1, Vector3Scale( side, wall ? 0.18f : 0.55f ), 0.0f, h0, h1, scaleColor( c, 1.12f ), c );
                 if ( q.m_band <= 3 )
-                    far.quad( at( t0, 0, 0 ), at( t1, 0, 0 ), at( t1, 0, h ), at( t0, 0, h ), c );
+                    far.quad( p0, p1, Vector3{ p1.x, p1.y + h1, p1.z }, Vector3{ p0.x, p0.y + h0, p0.z }, c );
+                // A tree grown up in a hedge here and there.
+                if ( !wall && hashFloat( 0xED5ull, key * 16 + i ) < 0.05f && q.m_band >= 2 )
+                {
+                    const Color leaf = broken( { 70, 112, 48, 255 }, key, 0.2f, q.m_snowy * 0.6f );
+                    near.tube( p0, Vector3{ p0.x, p0.y + 2.6f, p0.z }, 0.16f, 4, { 92, 72, 54, 255 } );
+                    near.blob( Vector3{ p0.x, p0.y + 3.6f, p0.z }, Vector3{ 1.7f, 1.6f, 1.7f }, leaf, static_cast<unsigned>( i ), 0.3f );
+                    crown( far, Vector3{ p0.x, p0.y + 3.6f, p0.z }, 1.7f, 1.6f, 1.4f, 5, leaf, scaleColor( leaf, 0.8f ), 0.3f );
+                }
             }
             break;
         }

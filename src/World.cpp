@@ -3812,6 +3812,22 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     dist = std::max( 1.0f, edge - A.m_edge - 1.0f );
                 }
                 if ( !clear( dist ) ) return;
+                // The terrace hill is for places without real terraces, and only for ground that is nearly level
+                // under all of it: on a slope its slabs would stick out into the air.
+                if ( pr.m_kind == PropKindE::TERRACES )
+                {
+                    const FieldRule *fields = fieldRule( rule.m_is );
+                    if ( fields && ( fields->m_layout == FieldLayoutE::TERRACES || fields->m_layout == FieldLayoutE::PADDIES ) ) return;
+                    float low = 1e9f, high = -1e9f;
+                    for ( long along = -4; along <= 4; along += 2 )
+                        for ( float out : { -26.0f, -13.0f, 0.0f, 13.0f, 26.0f } )
+                        {
+                            const long  at4 = std::clamp( j + along, i0, i0 + ChunkSegments - 1 );
+                            const float y = groundY( at4, 0.5f, side * ( A.m_edge + std::max( 0.0f, dist + out ) ) );
+                            low = std::min( low, y ), high = std::max( high, y );
+                        }
+                    if ( high - low > 1.5f ) return;
+                }
                 // Where the town plants trees at its kerbs, none of the scattered ones stands on the pavement.
                 if ( isTree( pr.m_kind ) && plots.m_city && dist < landRow( j ).m_pave[side < 0.0f ? 0 : 1] + 1.0f &&
                      !streetStyle( rule ).m_trees.empty() )
@@ -4067,10 +4083,29 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     pos.y = groundY( j, h2, lateral ) - std::min( 0.6f, 0.4f * slope + 0.03f );
                 }
 
+                // In a terraced field what stands there stands on the step, not inside it.
+                if ( !pr.m_onWater && !pr.m_shore && !pr.m_climb && !inRow )
+                {
+                    const int      si = side < 0.0f ? 0 : 1;
+                    const LandRow &row = landRow( j );
+                    for ( int k = FieldFirstBand; k <= FieldLastBand && k + 1 < LandRows; ++k )
+                    {
+                        const float l0 = std::abs( row.m_lateral[si][k] ), l1 = std::abs( row.m_lateral[si][k + 1] ),
+                                    l = std::abs( lateral );
+                        if ( l < l0 || l >= l1 ) continue;
+                        const Field &there = fieldOfChunk( j, si, k );
+                        if ( there.m_rule )
+                            pos.y += fieldTerraceLift( there, fieldQuad( j, si, k ), h2, ( l - l0 ) / ( l1 - l0 ) );
+                        break;
+                    }
+                }
+
                 // Up close in full; from afar (and deep beside the road) lighter; landmarks always in full.
                 const MeshBuilder &far = pr.m_perStage > 0 ? full : models.propFar( model, variant );
                 // Trees and bushes close by are round; further out the lighter forms do, so that a forest stays cheap.
-                const MeshBuilder &near = d > LodLateral ? far : d <= RoundReach ? models.propRound( model, variant ) : full;
+                // (A hedge is one long body: the round form, a row of balls, is not taken.)
+                const bool         round = d <= RoundReach && kind != PropKindE::HEDGE;
+                const MeshBuilder &near = d > LodLateral ? far : round ? models.propRound( model, variant ) : full;
                 const size_t       n0 = scenery.vertexCount(), f0 = sceneryFar.vertexCount();
                 if ( near.triangleCount() )
                     scenery.append( near, pos, yaw, scale, bright, defaults ? keys : nullptr, &look, pick );
