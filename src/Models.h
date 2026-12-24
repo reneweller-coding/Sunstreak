@@ -19,8 +19,11 @@
 #include <raylib.h>
 
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <future>
+#include <memory>
+#include <string>
 #include <string_view>
 #include <vector>
 
@@ -175,6 +178,54 @@ float partAngle( const PartModel &part, float time, float phase );
  */
 Matrix partMatrix( const PartModel &part, float angle );
 
+/** @brief The meshes of a data shape without moving parts. */
+struct ShapeMeshes
+{
+    MeshBuilder m_near;               ///< up close
+    MeshBuilder m_far;                ///< from afar
+    float       m_footprint = 0.0f;   ///< its larger side on the ground (m)
+};
+
+/**
+ * @brief The meshes of the data shapes, each built when first asked for: thousands of them, of which a drive sees only
+ *        those of the places it passes. Threads may share it (the world's worker and the main thread): a shape is
+ *        published once and then stays where it is until reset().
+ */
+class ShapeCache
+{
+public:
+    ShapeCache() = default;
+    ShapeCache( const ShapeCache & ) = delete;
+    ShapeCache &operator=( const ShapeCache & ) = delete;
+
+    /** @brief Frees what was built. */
+    ~ShapeCache() { reset( 0 ); }
+
+    /**
+     * @brief Forgets what was built. Nothing may be asking meanwhile.
+     * @param[in] size  how many shapes there are
+     */
+    void reset( size_t size );
+
+    /**
+     * @brief A shape's meshes, built now if this is the first time.
+     * @param[in] i  its index in dataShapes()
+     * @return them
+     */
+    const ShapeMeshes &get( size_t i ) const;
+
+    /**
+     * @brief How much is built (tests, the memory report).
+     * @param[out] bytes  what the meshes take
+     * @return how many shapes
+     */
+    size_t built( size_t &bytes ) const;
+
+private:
+    std::unique_ptr<std::atomic<const ShapeMeshes *>[]> m_slots;      ///< per shape, null until built
+    size_t                                              m_size = 0;   ///< how many slots
+};
+
 /** @brief A vehicle to park along a town's streets. */
 struct ParkedModel
 {
@@ -306,6 +357,12 @@ struct LateMeshes
     std::vector<MeshBuilder> m_everyday;   ///< per BodyE its near and far template, in the key colours
     std::vector<MeshBuilder> m_rides;      ///< the everyday two-wheelers: near, far, and both without riders
 };
+
+/**
+ * @brief What the models take in memory, part by part, as text (needs no GL context: it builds what the game builds).
+ * @return the report
+ */
+std::string modelMemoryReport();
 
 /** @brief All models: the cars, the traffic, the props and landmarks, the signs, built once on the CPU. */
 class Models
@@ -439,8 +496,17 @@ public:
     float landmarkFootprint( int variant ) const
     {
         const size_t v = static_cast<size_t>( variant );
+        if ( const size_t shape = lazyShape( PropKindE::LANDMARK, v ); shape != NotLazy )
+            return m_shapeCache.get( shape ).m_footprint;
         return v < m_landmarkFootprint.size() ? m_landmarkFootprint[v] : 0.0f;
     }
+
+    /**
+     * @brief How many data shapes are built so far (those with moving parts are not counted: they are built at once).
+     * @param[out] bytes  what their meshes take
+     * @return how many
+     */
+    size_t shapesBuilt( size_t &bytes ) const { return m_shapeCache.built( bytes ); }
 
     /**
      * @brief The default colours of a prop with key colours.
@@ -543,7 +609,17 @@ private:
     /** @brief Appends the landmarks of the data files to the compiled ones. */
     void buildDataLandmarks();
 
-    /** @brief Derives the far models and the footprints of all props. */
+    static constexpr size_t NotLazy = SIZE_MAX;   ///< lazyShape(): built with the others
+
+    /**
+     * @brief Whether a variant is built on first use.
+     * @param[in] kind   which prop
+     * @param[in] index  variantIndex()
+     * @return its index in dataShapes(), NotLazy if it is in m_props
+     */
+    size_t lazyShape( PropKindE kind, size_t index ) const;
+
+    /** @brief Derives the far models and the footprints of all props that are built at the start. */
     void buildFarProps();
 
     /** @brief Builds the close-by models of the trees and bushes (after the far ones, which stay as they are). */
@@ -572,7 +648,9 @@ private:
     std::array<std::vector<std::vector<PartModel>>, static_cast<size_t>( PropKindE::COUNT )>
         m_parts;   ///< per kind and variant: the moving parts (shorter than the variants: none for the last ones)
     std::array<float, static_cast<size_t>( PropKindE::COUNT )>                m_footprint{};   ///< widths on the ground
-    std::vector<float> m_landmarkFootprint;   ///< per LANDMARK variant, its larger side on the ground
+    std::vector<float> m_landmarkFootprint;   ///< per LANDMARK variant built at the start, its larger side on the ground
+    ShapeCache        m_shapeCache;          ///< the data shapes built on first use
+    std::vector<bool> m_lazy;                ///< per data shape: built on first use (no moving parts)
     std::array<float, static_cast<size_t>( PropKindE::COUNT )>                m_radius{};      ///< collision radii
     std::array<std::array<Color, 3>, static_cast<size_t>( PropKindE::COUNT )> m_keys{};        ///< default key colours
     std::array<FacingE, static_cast<size_t>( PropKindE::COUNT )>              m_facing{};      ///< which way they turn

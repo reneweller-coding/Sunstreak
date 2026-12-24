@@ -700,6 +700,27 @@ public:
     /** @brief From now on append() leaves the far figures behind: for a mesh that is only drawn, never simplified(). */
     void nearOnly() { m_nearOnly = true; }
 
+    /** @brief Gives back the room the lists grew beyond their triangles: for a model that is kept. */
+    void shrink()
+    {
+        m_pos.shrink_to_fit();
+        m_nrm.shrink_to_fit();
+        m_col.shrink_to_fit();
+        m_uv.shrink_to_fit();
+        m_uv2.shrink_to_fit();
+        m_stood.shrink_to_fit();
+    }
+
+    /**
+     * @brief The memory its triangles take.
+     * @return bytes, the figures' far forms included
+     */
+    size_t bytes() const
+    {
+        return ( m_pos.capacity() + m_nrm.capacity() + m_uv.capacity() + m_uv2.capacity() ) * sizeof( float ) +
+               m_col.capacity() + m_stood.capacity() * sizeof( m_stood[0] ) + ( m_afar ? m_afar->bytes() : 0 );
+    }
+
 private:
     std::vector<float>         m_pos;            ///< xyz per vertex
     std::vector<float>         m_nrm;            ///< normal per vertex
