@@ -169,8 +169,9 @@ void placeFarm( const Track &track, const SeasonClock &seasons, const Models &mo
                         pos.z += right.z * lateral;
                         pos.y += farmLift( track, j, middle ) - 0.05f;
                         const float yaw = g.m_heading + ( side < 0 ? Tau * 0.5f : 0.0f );
-                        c.m_scenery.append( model, pos, yaw, 1.0f, 1.0f, nullptr, &look );
-                        c.m_sceneryFar.append( model, pos, yaw, 1.0f, 1.0f, nullptr, &look );
+                        const Color *keys = models.keys( PropKindE::LANDMARK );
+                        c.m_scenery.append( model, pos, yaw, 1.0f, 1.0f, keys, &look );
+                        c.m_sceneryFar.append( model, pos, yaw, 1.0f, 1.0f, keys, &look );
                     };
                     const float spread = hashFloat( f.m_hash, big ? 51u : 53u );
                     switch ( line->m_spot )
