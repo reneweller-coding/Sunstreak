@@ -225,6 +225,8 @@ place LAGOS | LAGOS | NIGERIA | HAZE | LAGOS
     c 2A8A4A E8C040
     pastel
     floating
+    landmark LAGOS_THEATRE_CAP 46 70
+    landmark LAGOS_BRIDGE_TOLL 30 48
 
 place KOUTAMMAKOU | KOUTAMMAKOU | TOGO | HAZE
     land 9A9A56 908E4E 8A9A5A

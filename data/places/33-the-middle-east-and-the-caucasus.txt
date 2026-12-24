@@ -25,6 +25,7 @@ place DOHA | DOHA | QATAR | DUSK
     p BOAT 0.03 40 150
     c 8A5A3A E8E0D0
     floating
+    landmark DOHA_STACKED_MUSEUM 36 60
 
 place KING_FAHD | KING FAHD CAUSEWAY | BAHRAIN | DESERT
     local جسر الملك فهد

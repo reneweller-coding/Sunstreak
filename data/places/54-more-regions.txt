@@ -275,6 +275,8 @@ place TOMSK | TOMSK | RUSSIA | WINTER | SIBERIA
     p SNOWBANK 0.2 0.5 3 0.8 1.4
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    landmark TOMSK_LACE_HOUSE 12 20
+    landmark TOMSK_FORT_TOWER 16 30
 
 place KHABAROVSK | AMUR | RUSSIA | MORNING | FAR EAST
     local АМУР
@@ -292,6 +294,7 @@ place KHABAROVSK | AMUR | RUSSIA | MORNING | FAR EAST
     c F2F0EA D8B040
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    landmark AMUR_RIVER_ARCH 20 30
 
 place SAKHALIN | SAKHALIN | RUSSIA | MIST | FAR EAST
     local САХАЛИН

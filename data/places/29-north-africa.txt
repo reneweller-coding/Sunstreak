@@ -47,6 +47,7 @@ place SIDI_BOU_SAID | SIDI BOU SAID | TUNISIA | NOON
     p OLIVE 0.06 6 60
     p SAILBOAT 0.01 60 250
     floating
+    landmark SIDI_BOU_CAFE_STAIRS 17 26
 
 place TASSILI | TASSILI N AJJER | ALGERIA | DESERT | ILLIZI
     local طاسيلي ناجر
