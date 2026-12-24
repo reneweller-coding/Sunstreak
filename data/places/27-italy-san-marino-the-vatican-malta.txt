@@ -27,7 +27,7 @@ place STELVIO | STELVIO PASS | ITALY | ALPINE | LOMBARDY
     c E8E0D0 6A4A3A
 
 place VENICE | VENICE | ITALY | HAZE | VENETO
-    sea 1 1 -1.5
+    sea 0 1 -1.5
     water 4A7E76 0.9
     land B89A7A AC8E70 A89A80
     hills 0 0 0

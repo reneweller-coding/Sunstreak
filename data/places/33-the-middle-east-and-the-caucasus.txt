@@ -130,6 +130,7 @@ place PALMYRA | PALMYRA | SYRIA | DESERT
     p WATCHTOWER 0.004 30 150
     c D8B888
     v 1
+    p ADOBE 0.01 8 60
 
 place CYPRUS | TROODOS | CYPRUS | NOON
     local ΤΡΟΟΔΟΣ

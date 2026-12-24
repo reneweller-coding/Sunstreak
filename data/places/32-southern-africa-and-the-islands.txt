@@ -7,7 +7,7 @@
 
 place BAZARUTO | BAZARUTO | MOZAMBIQUE | TROPICAL | INHAMBANE
     island BAZARUTO
-    sea 1 1 -2
+    sea 0 1 -2
     water 30C0C8
     land F0E8D8 E6DECE 7AA058
     verge F0E8D8

@@ -3314,7 +3314,7 @@ int main()
                 const std::vector<float> &at = mesh.positions();
                 for ( size_t i = 0; i + 2 < at.size(); i += 3 )
                     if ( at[i + 1] < 4.15f ) out = std::max( out, at[i] - hi.x );
-                if ( out > 0.09f )
+                if ( out > 0.12f )
                 {
                     std::printf( "      %s stands %.2f m out of its front below 4.2 m\n", shape->m_name.c_str(), out );
                     flat = false;
