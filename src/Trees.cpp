@@ -302,7 +302,7 @@ void broadleaf( MeshBuilder &m, const Broadleaf &tree, size_t budget )
 }
 
 /**
- * @brief A soft hanging curtain of leaves: a sheet cut into strands, the further down the thinner.
+ * @brief A soft hanging curtain of leaves: two feathery strands of uneven length, widest at the middle. 4 triangles.
  * @param[in,out] m       the mesh
  * @param[in]     around  where on the crown it hangs
  * @param[in]     out     how far from the middle at its top
@@ -312,16 +312,25 @@ void broadleaf( MeshBuilder &m, const Broadleaf &tree, size_t budget )
  */
 void curtain( MeshBuilder &m, float around, float out, float wide, float from, float to )
 {
-    const Vector3 o = { std::cos( around ), 0, std::sin( around ) }, al = { -o.z * wide * 0.5f, 0, o.x * wide * 0.5f };
-    const Vector3 n = Vector3Normalize( { o.x, 0.5f, o.z } );
-    const Vector3 top = { o.x * out, from, o.z * out }, low = { o.x * out * 1.1f, to, o.z * out * 1.1f };
-    const Vector3 a = Vector3Subtract( top, al ), b = Vector3Add( top, al ), c = Vector3Add( low, al ), d = Vector3Subtract( low, al );
-    const Color   dark = keyA( 0.8f ), light = keyA( 0.98f );
-    // (One side is enough: the world is drawn without culling.)
-    m.triSmooth( a, b, c, n, n, n, dark, dark, light );
-    m.fronded( { 0.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 1.0f } );
-    m.triSmooth( a, c, d, n, n, n, dark, light, light );
-    m.fronded( { 0.0f, 1.0f, 0.0f }, { 0.0f, 1.0f, 1.0f } );
+    const Vector3 o = { std::cos( around ), 0, std::sin( around ) }, al = { -o.z * wide, 0, o.x * wide };
+    const Vector3 n = Vector3Normalize( { o.x, 0.6f, o.z } );
+    const Color   dark = keyA( 0.82f ), light = keyA( 0.98f );
+    for ( int k = 0; k < 2; ++k )
+    {
+        const float   side = k ? 0.27f : -0.27f;
+        const float   hem = k ? to + ( from - to ) * 0.22f : to;
+        const float   reach = k ? out * 0.93f : out;
+        const Vector3 top = { o.x * reach + al.x * side * 0.4f, from, o.z * reach + al.z * side * 0.4f };
+        const Vector3 end = { o.x * reach * 1.12f + al.x * side * 1.3f, hem, o.z * reach * 1.12f + al.z * side * 1.3f };
+        const Vector3 mid = { ( top.x + end.x ) * 0.5f + o.x * 0.05f * wide, from + ( hem - from ) * 0.55f,
+                              ( top.z + end.z ) * 0.5f + o.z * 0.05f * wide };
+        const Vector3 left = Vector3Subtract( mid, Vector3Scale( al, 0.3f ) ), right = Vector3Add( mid, Vector3Scale( al, 0.3f ) );
+        // (One side is enough: the world is drawn without culling.)
+        m.triSmooth( top, right, end, n, n, n, dark, dark, light );
+        m.fronded( { 0.0f, 0.5f, 1.0f }, { 0.5f, 1.0f, 0.5f } );
+        m.triSmooth( top, end, left, n, n, n, dark, light, dark );
+        m.fronded( { 0.0f, 1.0f, 0.5f }, { 0.5f, 0.5f, 0.0f } );
+    }
 }
 
 /**

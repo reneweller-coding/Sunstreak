@@ -231,6 +231,7 @@ int bareProxy( PropKindE k )
     switch ( k )
     {
     case PropKindE::OAK: return oak;
+    case PropKindE::AUTUMN_TREE: { static const int maple = floraByName( "sugar maple" ); return maple; }
     case PropKindE::BROADLEAF: return lime;
     case PropKindE::BIRCH: return birch;
     case PropKindE::POPLAR: return poplar;
