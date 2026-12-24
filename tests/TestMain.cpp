@@ -2512,7 +2512,35 @@ int main( int argc, char **argv )
         std::printf( "      squat %.1f degrees, dive %.1f degrees; top speed %.0f km/h, in a slipstream %.0f km/h\n",
                      squat * 57.2958f, dive * 57.2958f, alone * 3.6f, behind * 3.6f );
         check( squat > 0.005f && dive < -0.02f && car.m_braking, "the body squats and dips, the brake lights go on" );
-        check( behind > alone * 1.02f && behind < alone * 1.12f, "a slipstream adds a little speed" );
+        // How much it adds is a matter of the road as well: measured on four of them, as the middle of what each gives.
+        std::vector<float> gains;
+        for ( uint32_t seed : { 4242u, 77u, 1234u, 9001u } )
+        {
+            Track     road( seed );
+            PlayerCar cars[2];
+            float     best[2] = { 0.0f, 0.0f };
+            for ( int k = 0; k < 2; ++k ) cars[k].reset( carSpec( 0 ), StartLine, 0.0f, road );
+            cars[1].m_draft = 1.0f;
+            CarInput full;
+            full.m_throttle = 1.0f;
+            for ( int i = 0; i < 120 * 30; ++i )
+            {
+                road.generateTo( std::max( cars[0].m_s, cars[1].m_s ) + 500.0 );
+                for ( int k = 0; k < 2; ++k )
+                {
+                    PlayerCar &c = cars[k];
+                    full.m_steer = clampf( -c.m_x * 0.3f + c.m_drift / std::max( 1.0f, steerLimit( c.m_speed, c.m_spec.m_topSpeed ) ),
+                                           -1.0f, 1.0f );
+                    c.update( full, road, 1.0f / 120.0f, false );
+                    best[k] = std::max( best[k], c.m_speed );
+                }
+            }
+            gains.push_back( best[1] / best[0] );
+        }
+        std::sort( gains.begin(), gains.end() );
+        const float gain = 0.5f * ( gains[1] + gains[2] );
+        std::printf( "      a slipstream gives %.1f to %.1f %% of speed\n", ( gains[0] - 1.0f ) * 100.0f, ( gains[3] - 1.0f ) * 100.0f );
+        check( gain > 1.02f && gain < 1.12f, "a slipstream adds a little speed" );
     }
     {   // The metres drifted and the slipstream passes are kept, and earn their awards.
         Records r;
