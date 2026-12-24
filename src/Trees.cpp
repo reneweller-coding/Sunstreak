@@ -1998,6 +1998,28 @@ const MeshBuilder &floraBare( int species, int variant, FloraLodE lod )
     return meshes[( static_cast<size_t>( species ) * FloraVariants + v ) * 3 + static_cast<size_t>( lod )];
 }
 
+void leafyCrown( MeshBuilder &m, Vector3 at, Vector3 radius, Color green, unsigned seed )
+{
+    constexpr int     Around = 6;
+    std::vector<Lump> lumps{ { at, { radius.x * 0.74f, radius.y * 0.88f, radius.z * 0.74f }, 0.95f } };
+    for ( int i = 0; i < Around; ++i )
+    {
+        const float h = hashFloat( seed + 5, static_cast<uint64_t>( i ) );
+        const float a = Tau * ( static_cast<float>( i ) + 0.6f * h ) / static_cast<float>( Around );
+        const float k = 0.46f + 0.1f * h;
+        lumps.push_back( { { at.x + std::cos( a ) * radius.x * 0.52f, at.y + radius.y * ( i % 2 ? 0.2f : -0.2f ),
+                             at.z + std::sin( a ) * radius.z * 0.52f },
+                           { radius.x * k, radius.y * ( k + 0.08f ), radius.z * k },
+                           0.94f + 0.12f * h } );
+    }
+    const Crown crown = crownOf( lumps );
+    Paint       paint;
+    paint.m_base = green;
+    for ( size_t i = 0; i < lumps.size(); ++i )
+        ball( m, lumps[i], crown, paint, seed + static_cast<unsigned>( i ) * 13u, i ? 7 : 8, i ? 4 : 5 );
+    tufts( m, lumps, crown, paint, 63, clampf( std::max( radius.x, radius.z ) * 0.2f, 0.5f, 1.1f ), seed + 99u );
+}
+
 bool roundTree( PropKindE kind, int variant, MeshBuilder &m )
 {
     if ( !buildProp( kind, variant, m ) ) return false;

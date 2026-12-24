@@ -20,6 +20,7 @@
 
 #include "MathUtil.h"
 #include "Rng.h"
+#include "Trees.h"
 #include "VectorFont.h"
 #include "Vehicles.h"
 
@@ -756,6 +757,15 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     // Three animals or more are a herd: lighter, and each a little different.
     int animals = 0;
     for ( const std::string &line : shape.m_lines ) animals += line.rfind( "animal ", 0 ) == 0 ? 1 : 0;
+    // The great crowns: green balls more than 3 m wide that stand free of the ground.
+    int greatCrowns = 0;
+    for ( const std::string &line : shape.m_lines )
+    {
+        const std::vector<std::string> w = splitLine( line, ' ' );
+        if ( w.size() < 8 || w[0] != "blob" ) continue;
+        auto f = [&]( size_t i ) { return std::strtof( w[i].c_str(), nullptr ); };
+        greatCrowns += std::max( { f( 4 ), f( 5 ), f( 6 ) } ) > 3.0f && f( 2 ) - f( 5 ) > 0.8f ? 1 : 0;
+    }
     for ( const std::string &line : shape.m_lines )
     {
         std::vector<std::string> w = splitLine( line, ' ' );
@@ -1108,9 +1118,17 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 const float   lumpy = w.size() > 8 ? f( 8 ) : 0.0f;
                 // A green ball of a tree's or a bush's size is foliage: round to the light and broken into leaves.
                 const float widest = std::max( { r.x, r.y, r.z } ), least = std::min( { r.x, r.y, r.z } );
-                const bool  foliage = !plain && !vehicle && mat.m_emissive == 0.0f && mat.m_gloss == 0.0f && green.g > green.r + 8 &&
-                                     green.g > green.b + 8 && widest >= 0.35f && widest <= 3.0f && least >= 0.3f * widest &&
-                                     ( p( 1 ).y > 1.2f || lumpy > 0.2f );
+                const bool  leafGreen = !plain && !vehicle && mat.m_emissive == 0.0f && mat.m_gloss == 0.0f &&
+                                       green.g > green.r + 8 && green.g > green.b + 8 && least >= 0.3f * widest;
+                // On a trunk it is the crown of a great tree, unless there are so many that they are a wood on a hill.
+                const bool great = leafGreen && widest > 3.0f && widest <= 7.5f && p( 1 ).y - r.y > 0.8f;
+                if ( great && !rounded && greatCrowns <= 3 )
+                {
+                    leafyCrown( *into, p( 1 ), r, green, static_cast<unsigned>( seed ) );
+                    continue;
+                }
+                const bool foliage = great || ( leafGreen && widest >= 0.35f && widest <= 3.0f &&
+                                                ( p( 1 ).y > 1.2f || lumpy > 0.2f ) );
                 if ( rounded )
                 {
                     // A load on a vehicle, seen close by: round, finer the larger it is.

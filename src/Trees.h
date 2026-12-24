@@ -38,6 +38,16 @@ MeshBuilder roundStreetTree( TreeE species, int variant );
  */
 bool roundTree( PropKindE kind, int variant, MeshBuilder &m );
 
+/**
+ * @brief The crown of a big tree of the shape language: a round heap of leafy lumps with sprigs standing out.
+ * @param[in,out] m       the mesh
+ * @param[in]     at      its middle
+ * @param[in]     radius  its radii
+ * @param[in]     green   the leaves' colour
+ * @param[in]     seed    its form
+ */
+void leafyCrown( MeshBuilder &m, Vector3 at, Vector3 radius, Color green, unsigned seed );
+
 /** @brief The three copies of a species (data/flora.txt): close by, further out, from afar. */
 enum class FloraLodE : uint8_t
 {
