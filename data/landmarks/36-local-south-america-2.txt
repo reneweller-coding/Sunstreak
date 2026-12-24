@@ -23,7 +23,7 @@ shape ARAUCARIA_TREE
     at 0 0 0
 
 shape IPE_TREES
-    home BRAZIL, PARAGUAY, region:ARGENTINA/CORRIENTES, region:ARGENTINA/MISIONES, region:ARGENTINA/SALTA, region:ARGENTINA/TUCUMAN, country:BOLIVIA | 0.006 6 50 | country
+    home BRAZIL, PARAGUAY, region:ARGENTINA/CORRIENTES, region:ARGENTINA/MISIONES, region:ARGENTINA/SALTA, region:ARGENTINA/TUCUMAN, country:BOLIVIA | 0.006 6 50 | country winter spring
     # Flowering ipe trees at the end of the dry season: one a ball of golden yellow, one bright pink, bare of leaves.
     tube 0 0 -3 0 3 -3 0.25 6 5A4A40
     tube 0 2.6 -3 1.4 4 -2.6 0.1 4 5A4A40

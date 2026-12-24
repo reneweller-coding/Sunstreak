@@ -25,13 +25,13 @@ int g_cropErrors = 0;    ///< lines of data/crops.txt that did not parse
 
 /** @brief The plant looks of the verge and the water (leaf, bloom, height, sway). */
 const std::vector<PlantLook> PlantTable = {
-    { "grass_green", PlantShapeE::TUFT, { 86, 140, 58, 255 }, { 124, 176, 76, 255 }, 0.45f, 0.5f },
-    { "grass_lush", PlantShapeE::TUFT, { 70, 152, 60, 255 }, { 132, 192, 82, 255 }, 0.55f, 0.5f },
-    { "grass_dry", PlantShapeE::TUFT, { 170, 150, 82, 255 }, { 206, 186, 112, 255 }, 0.45f, 0.5f },
-    { "grass_brown", PlantShapeE::TUFT, { 138, 106, 64, 255 }, { 174, 140, 86, 255 }, 0.4f, 0.5f },
-    { "grass_gold", PlantShapeE::TUFT, { 196, 160, 72, 255 }, { 232, 200, 108, 255 }, 0.95f, 0.7f },
-    { "tuft_dry", PlantShapeE::TUFT, { 150, 128, 88, 255 }, { 186, 162, 114, 255 }, 0.28f, 0.35f },
-    { "cotton_grass", PlantShapeE::TUFT, { 108, 128, 82, 255 }, { 248, 248, 240, 255 }, 0.35f, 0.5f },
+    { "grass_green", PlantShapeE::TUFT, { 86, 140, 58, 255 }, { 124, 176, 76, 255 }, 0.26f, 0.5f },
+    { "grass_lush", PlantShapeE::TUFT, { 70, 152, 60, 255 }, { 132, 192, 82, 255 }, 0.32f, 0.5f },
+    { "grass_dry", PlantShapeE::TUFT, { 170, 150, 82, 255 }, { 206, 186, 112, 255 }, 0.26f, 0.5f },
+    { "grass_brown", PlantShapeE::TUFT, { 138, 106, 64, 255 }, { 174, 140, 86, 255 }, 0.23f, 0.5f },
+    { "grass_gold", PlantShapeE::SEEDGRASS, { 196, 166, 88, 255 }, { 236, 212, 140, 255 }, 0.8f, 0.7f },
+    { "tuft_dry", PlantShapeE::TUFT, { 150, 128, 88, 255 }, { 186, 162, 114, 255 }, 0.18f, 0.35f },
+    { "cotton_grass", PlantShapeE::TUFT, { 108, 128, 82, 255 }, { 248, 248, 240, 255 }, 0.26f, 0.5f },
     { "flowers_red", PlantShapeE::FLOWERS, { 84, 138, 56, 255 }, { 218, 38, 30, 255 }, 0.5f, 0.6f },
     { "flowers_blue", PlantShapeE::FLOWERS, { 84, 134, 60, 255 }, { 70, 100, 216, 255 }, 0.5f, 0.6f },
     { "flowers_white", PlantShapeE::FLOWERS, { 84, 138, 56, 255 }, { 242, 242, 234, 255 }, 0.45f, 0.6f },
@@ -46,7 +46,7 @@ const std::vector<PlantLook> PlantTable = {
     { "broom", PlantShapeE::MOUND, { 84, 122, 52, 255 }, { 246, 216, 32, 255 }, 0.95f, 0.15f },
     { "scrub", PlantShapeE::MOUND, { 128, 126, 94, 255 }, { 164, 160, 122, 255 }, 0.5f, 0.1f },
     { "gorse", PlantShapeE::MOUND, { 58, 92, 46, 255 }, { 250, 204, 16, 255 }, 0.8f, 0.12f },
-    { "spinifex", PlantShapeE::TUFT, { 150, 156, 100, 255 }, { 222, 206, 138, 255 }, 0.55f, 0.3f },
+    { "spinifex", PlantShapeE::CUSHION, { 132, 142, 92, 255 }, { 216, 202, 138, 255 }, 0.4f, 0.15f },
     { "pampas", PlantShapeE::PLUME, { 128, 142, 84, 255 }, { 242, 232, 208, 255 }, 1.8f, 0.6f },
     { "bamboo_grass", PlantShapeE::LEAVES, { 82, 132, 52, 255 }, { 190, 196, 120, 255 }, 0.55f, 0.35f },
     { "ginger", PlantShapeE::LEAVES, { 40, 112, 50, 255 }, { 224, 52, 44, 255 }, 0.9f, 0.3f },
@@ -60,6 +60,20 @@ const std::vector<PlantLook> PlantTable = {
     { "lilies_pink", PlantShapeE::PAD, { 54, 122, 70, 255 }, { 240, 150, 190, 255 }, 0.05f, 0.0f },
     { "lotus", PlantShapeE::LOTUS, { 72, 142, 84, 255 }, { 244, 150, 192, 255 }, 1.3f, 0.3f },
     { "papyrus", PlantShapeE::UMBEL, { 94, 142, 64, 255 }, { 126, 166, 82, 255 }, 2.7f, 0.6f },
+    { "grass_lawn", PlantShapeE::TUFT, { 78, 146, 58, 255 }, { 126, 182, 76, 255 }, 0.12f, 0.2f },
+    { "marram", PlantShapeE::TUFT, { 138, 152, 108, 255 }, { 210, 204, 152, 255 }, 0.55f, 0.8f },
+    { "bluebells", PlantShapeE::CARPET, { 66, 124, 56, 255 }, { 98, 96, 214, 255 }, 0.3f, 0.3f },
+    { "ramsons", PlantShapeE::CARPET, { 58, 128, 52, 255 }, { 244, 246, 236, 255 }, 0.25f, 0.2f },
+    { "desert_orange", PlantShapeE::CARPET, { 110, 138, 72, 255 }, { 252, 150, 20, 255 }, 0.2f, 0.25f },
+    { "desert_yellow", PlantShapeE::CARPET, { 110, 138, 72, 255 }, { 250, 214, 30, 255 }, 0.2f, 0.25f },
+    { "desert_purple", PlantShapeE::CARPET, { 110, 132, 80, 255 }, { 190, 80, 190, 255 }, 0.2f, 0.25f },
+    { "cow_parsley", PlantShapeE::FLOWERS, { 88, 134, 62, 255 }, { 244, 246, 232, 255 }, 0.9f, 0.6f },
+    { "foxglove", PlantShapeE::SPIKE, { 80, 126, 62, 255 }, { 196, 78, 158, 255 }, 1.0f, 0.4f },
+    { "mushrooms", PlantShapeE::MOUND, { 226, 214, 190, 255 }, { 184, 72, 40, 255 }, 0.14f, 0.0f },
+    { "leaves_fallen", PlantShapeE::LITTER, { 196, 110, 36, 255 }, { 216, 170, 40, 255 }, 0.05f, 0.0f },
+    { "petals_pink", PlantShapeE::LITTER, { 240, 178, 200, 255 }, { 252, 226, 232, 255 }, 0.05f, 0.0f },
+    { "petals_violet", PlantShapeE::LITTER, { 140, 108, 208, 255 }, { 174, 146, 228, 255 }, 0.05f, 0.0f },
+    { "hyacinth", PlantShapeE::PAD, { 70, 138, 62, 255 }, { 164, 132, 214, 255 }, 0.05f, 0.0f },
 };
 
 /**
@@ -177,33 +191,98 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
     auto  j = [&]( uint64_t i ) { return hashFloat( seed * 977 + 13, i ); };
     const float h = look.m_height;
     const Color a = look.m_leaf, b = look.m_bloom;
+    const Vector3 Up = { 0.0f, 1.0f, 0.0f };
     switch ( look.m_shape )
     {
     case PlantShapeE::TUFT:
-    case PlantShapeE::PLUME:
-        for ( int i = 0; i < 5; ++i )
-        {   // Each blade bends over: two triangles.
-            const float   ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 5.0f;
+    case PlantShapeE::SEEDGRASS:
+    {   // Many thin blades of every length, from the ground's colour to the tip; the outer ones lean far and low.
+        const bool seeds = look.m_shape == PlantShapeE::SEEDGRASS;
+        const int  blades = seeds ? 10 : 14;
+        for ( int i = 0; i < blades; ++i )
+        {
+            const float   ang = 2.39996f * static_cast<float>( i ) + j( i );
             const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
-            const float   wide = 0.06f * h + 0.022f, tall = h * ( 0.65f + 0.45f * j( 10 + i ) ), lean = h * ( 0.35f + 0.55f * j( 20 + i ) );
+            const float   out = ( static_cast<float>( i ) + 0.5f ) / static_cast<float>( blades );
+            const float   tall = h * ( 1.15f - 0.55f * out + 0.3f * j( 10 + i ) );
+            float         lean = h * ( 0.15f + 0.8f * out * ( 0.6f + 0.8f * j( 20 + i ) ) );
+            const float   wide = 0.022f + 0.022f * h;
             const Vector3 side = { -dir.z * wide * 0.5f, 0.0f, dir.x * wide * 0.5f };
-            const Vector3 foot = Vector3Scale( dir, 0.03f );
-            const Vector3 left = Vector3Subtract( foot, side ), right = Vector3Add( foot, side );
-            const Vector3 knee = Vector3Add( Vector3Add( foot, Vector3Scale( side, 0.45f ) ), Vector3{ dir.x * lean * 0.3f, tall * 0.8f, dir.z * lean * 0.3f } );
-            const Vector3 tip = Vector3Add( foot, Vector3{ dir.x * lean, tall * 0.88f, dir.z * lean } );
-            const Color   low = shade( a, 0.8f ), up = lerpColor( a, b, 0.6f );
-            m.tri3( left, right, knee, low, low, up );
-            m.tri3( left, knee, tip, low, up, look.m_shape == PlantShapeE::PLUME ? a : b );
+            const Vector3 foot = Vector3Scale( dir, 0.14f * out );
+            Vector3       tip = Vector3Add( foot, Vector3{ dir.x * lean, tall, dir.z * lean } );
+            if ( seeds ) tip.x += h * 0.3f;   // (the wind: all one way)
+            const Color up = lerpColor( a, b, 0.5f + 0.5f * j( 30 + i ) );
+            m.triSmooth( Vector3Subtract( foot, side ), Vector3Add( foot, side ), tip, Up, Up, Up, keyA( 0.95f ), keyA( 0.95f ), up );
         }
-        if ( look.m_shape == PlantShapeE::PLUME )
-            for ( int i = 0; i < 2; ++i )
-            {   // Tall feathery heads.
-                const float   ang = Tau * ( 0.5f * static_cast<float>( i ) + 0.4f * j( 30 + i ) );
-                const float   up = h * ( 1.0f + 0.3f * j( 40 + i ) );
-                const Vector3 at = { std::cos( ang ) * h * 0.18f, up * 0.72f, std::sin( ang ) * h * 0.18f };
-                blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.04f, up * 0.75f, h * 0.18f, a, a );
-                pyramid( m, at, 0.11f, h * 0.42f, 4, shade( b, 0.88f ), b, j( 50 + i ) * Tau );
-            }
+        for ( int i = 0; seeds && i < 4; ++i )
+        {   // Stalks with a small head of seeds, nodding downwind.
+            const float   ang = Tau * ( static_cast<float>( i ) + j( 40 + i ) ) / 4.0f;
+            const float   tall = h * ( 1.15f + 0.3f * j( 50 + i ) );
+            const Vector3 foot = { std::cos( ang ) * 0.07f, 0.0f, std::sin( ang ) * 0.07f };
+            const Vector3 top = { foot.x + h * 0.32f, tall, foot.z + std::sin( ang ) * h * 0.12f };
+            m.triSmooth( { foot.x, 0.0f, foot.z - 0.012f }, { foot.x, 0.0f, foot.z + 0.012f }, top, Up, Up, Up, a, a, b );
+            m.triSmooth( top, { top.x + 0.07f, top.y + 0.03f, top.z - 0.025f }, { top.x + 0.17f, top.y - 0.07f, top.z }, Up, Up, Up, b, b, b );
+            m.triSmooth( top, { top.x + 0.17f, top.y - 0.07f, top.z }, { top.x + 0.07f, top.y + 0.03f, top.z + 0.025f }, Up, Up, Up, b, b, b );
+        }
+        break;
+    }
+    case PlantShapeE::CUSHION:
+    {   // A round cushion bristling with stiff spikes.
+        for ( int i = 0; i < 22; ++i )
+        {
+            const float   ang = 2.39996f * static_cast<float>( i );
+            const float   up = 1.0f - ( static_cast<float>( i ) + 0.5f ) / 22.0f;
+            const float   flat = std::sqrt( 1.0f - up * up );
+            const Vector3 dir = { std::cos( ang ) * flat, up, std::sin( ang ) * flat };
+            const Vector3 side = { -std::sin( ang ) * 0.045f, 0.0f, std::cos( ang ) * 0.045f };
+            const Vector3 tip = { dir.x * h * 1.25f, std::max( 0.04f, dir.y * h * ( 0.9f + 0.3f * j( i ) ) ), dir.z * h * 1.25f };
+            m.triSmooth( Vector3Subtract( { 0.0f, 0.03f, 0.0f }, side ), Vector3Add( { 0.0f, 0.03f, 0.0f }, side ), tip, Up, Up, Up, a, a,
+                         lerpColor( a, b, 0.4f + 0.6f * j( 30 + i ) ) );
+        }
+        break;
+    }
+    case PlantShapeE::CARPET:
+        for ( int i = 0; i < 4; ++i )
+        {
+            const float ang = Tau * ( static_cast<float>( i ) + j( i ) ) / 4.0f;
+            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.06f, h * 0.55f, h * 0.7f, shade( a, 0.8f ), a );
+        }
+        for ( int i = 0; i < 8; ++i )
+        {   // Small heads, each two triangles.
+            const float   ang = 2.39996f * static_cast<float>( i ), out = 0.07f + 0.04f * static_cast<float>( i );
+            const Vector3 c = { std::cos( ang ) * out, h * ( 0.55f + 0.45f * j( 20 + i ) ), std::sin( ang ) * out };
+            const Color   col = shade( b, 0.88f + 0.24f * j( 30 + i ) );
+            m.triSmooth( { c.x - 0.055f, c.y, c.z }, { c.x, c.y + 0.02f, c.z - 0.055f }, { c.x + 0.055f, c.y, c.z }, Up, Up, Up, col, col, col );
+            m.triSmooth( { c.x - 0.055f, c.y, c.z }, { c.x + 0.055f, c.y, c.z }, { c.x, c.y - 0.02f, c.z + 0.055f }, Up, Up, Up, col, col, col );
+        }
+        break;
+    case PlantShapeE::LITTER:
+        for ( int i = 0; i < 14; ++i )
+        {
+            const float   ang = 2.39996f * static_cast<float>( i ), out = 0.12f * std::sqrt( static_cast<float>( i ) + j( i ) ) * 1.6f;
+            const float   turn = j( 20 + i ) * Tau, r = 0.05f + 0.03f * j( 40 + i ), y = 0.045f + 0.001f * static_cast<float>( i );
+            const Vector3 c = { std::cos( ang ) * out, y, std::sin( ang ) * out };
+            const Color   col = i % 2 ? a : b;
+            m.triSmooth( { c.x + std::cos( turn ) * r, y, c.z + std::sin( turn ) * r },
+                         { c.x + std::cos( turn + 4.2f ) * r, y, c.z + std::sin( turn + 4.2f ) * r },
+                         { c.x + std::cos( turn + 2.1f ) * r, y, c.z + std::sin( turn + 2.1f ) * r }, Up, Up, Up, col, col, col );
+        }
+        break;
+    case PlantShapeE::PLUME:
+        for ( int i = 0; i < 9; ++i )
+        {   // Long arching blades.
+            const float   ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 9.0f;
+            const float   tall = h * ( 0.5f + 0.35f * j( 10 + i ) ), lean = h * ( 0.3f + 0.3f * j( 20 + i ) );
+            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.05f, tall, lean, shade( a, 0.8f ), a );
+        }
+        for ( int i = 0; i < 2; ++i )
+        {   // Tall feathery heads.
+            const float   ang = Tau * ( 0.5f * static_cast<float>( i ) + 0.4f * j( 30 + i ) );
+            const float   up = h * ( 1.0f + 0.3f * j( 40 + i ) );
+            const Vector3 at = { std::cos( ang ) * h * 0.18f, up * 0.72f, std::sin( ang ) * h * 0.18f };
+            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.04f, up * 0.75f, h * 0.18f, a, a );
+            pyramid( m, at, 0.09f, h * 0.42f, 4, shade( b, 0.88f ), b, j( 50 + i ) * Tau );
+        }
         break;
     case PlantShapeE::PADS:
         for ( int i = 0; i < 3; ++i )
@@ -272,27 +351,34 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
     }
     case PlantShapeE::FERN:
         for ( int i = 0; i < 7; ++i )
-        {
-            const float ang = Tau * ( static_cast<float>( i ) + 0.5f * j( i ) ) / 7.0f;
-            const float reach = h * ( 0.8f + 0.3f * j( 10 + i ) );
+        {   // Fronds rising in an arc and hanging over at the tip.
+            const float   ang = Tau * ( static_cast<float>( i ) + 0.5f * j( i ) ) / 7.0f;
+            const float   reach = h * ( 0.65f + 0.3f * j( 10 + i ) ), rise = h * ( 0.75f + 0.45f * j( 20 + i ) );
             const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
-            const Vector3 side = { -dir.z * 0.07f, 0.0f, dir.x * 0.07f };
-            m.tri3( Vector3Subtract( Vector3{ 0.0f, 0.02f, 0.0f }, side ), Vector3Add( Vector3{ 0.0f, 0.02f, 0.0f }, side ),
-                    Vector3{ dir.x * reach, h * ( 0.35f + 0.3f * j( 20 + i ) ), dir.z * reach }, shade( a, 0.85f ), shade( a, 0.85f ), b );
+            const Vector3 side = { -dir.z * h * 0.14f, 0.0f, dir.x * h * 0.14f };
+            const Vector3 foot = { 0.0f, 0.02f, 0.0f }, mid = { dir.x * reach * 0.55f, rise, dir.z * reach * 0.55f };
+            const Vector3 tip = { dir.x * reach * 1.15f, rise * 0.62f, dir.z * reach * 1.15f };
+            const Color   green = lerpColor( a, b, j( 30 + i ) );
+            m.triSmooth( foot, Vector3Add( mid, side ), Vector3Subtract( mid, side ), Up, Up, Up, shade( a, 0.8f ), green, green );
+            m.triSmooth( Vector3Subtract( mid, side ), Vector3Add( mid, side ), tip, Up, Up, Up, green, green, b );
         }
         break;
     case PlantShapeE::LEAVES:
-        for ( int i = 0; i < 3; ++i )
-        {
-            const float ang = Tau * ( static_cast<float>( i ) + 0.4f * j( i ) ) / 3.0f;
+        for ( int i = 0; i < 6; ++i )
+        {   // Broad leaves standing up, their tips bending out.
+            const float   ang = 2.39996f * static_cast<float>( i ) + j( i );
             const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
-            const Vector3 side = { -dir.z * h * 0.3f, 0.0f, dir.x * h * 0.3f };
-            const Vector3 mid = { dir.x * h * 0.45f, h * 0.7f, dir.z * h * 0.45f };
-            const Vector3 tip = { dir.x * h * 0.95f, h * 0.45f, dir.z * h * 0.95f };
-            const Vector3 foot = { 0.0f, 0.05f, 0.0f };
-            m.tri3( foot, Vector3Add( mid, side ), tip, shade( a, 0.8f ), a, b );
-            m.tri3( foot, Vector3Subtract( mid, side ), tip, shade( a, 0.8f ), a, b );
+            const float   tall = h * ( 0.75f + 0.5f * j( 10 + i ) ), out = h * ( 0.2f + 0.3f * j( 20 + i ) );
+            const Vector3 side = { -dir.z * h * 0.16f, 0.0f, dir.x * h * 0.16f };
+            const Vector3 foot = { dir.x * 0.04f, 0.02f, dir.z * 0.04f };
+            const Vector3 mid = { dir.x * out * 0.6f, tall * 0.65f, dir.z * out * 0.6f };
+            const Vector3 tip = { dir.x * out * 1.5f, tall, dir.z * out * 1.5f };
+            const Color   green = lerpColor( a, shade( a, 1.35f ), j( 30 + i ) );
+            m.triSmooth( foot, Vector3Add( mid, side ), Vector3Subtract( mid, side ), Up, Up, Up, shade( a, 0.8f ), green, green );
+            m.triSmooth( Vector3Subtract( mid, side ), Vector3Add( mid, side ), tip, Up, Up, Up, green, green, shade( green, 1.15f ) );
         }
+        if ( b.r > b.g )   // (a red flower spike: wild ginger)
+            pyramid( m, Vector3{ 0.0f, h * 0.55f, 0.0f }, 0.06f, h * 0.35f, 5, shade( b, 0.9f ), b, 0.0f );
         break;
     case PlantShapeE::REEDS:
     case PlantShapeE::CATTAILS:
@@ -555,10 +641,12 @@ const PlantLine *pickPlant( const PlantChoice &choice, float roll )
     return nullptr;
 }
 
-void plantAppend( MeshBuilder &out, int look, Vector3 pos, float yaw, float scale, uint64_t seed )
+void plantAppend( MeshBuilder &out, int look, Vector3 pos, float yaw, float scale, uint64_t seed, const Color *soil )
 {
     if ( look < 0 || look >= static_cast<int>( PlantTable.size() ) ) return;
-    out.append( plantProtos()[static_cast<size_t>( look ) * 3 + seed % 3], pos, yaw, scale );
+    const Color own = scaleColor( PlantTable[static_cast<size_t>( look )].m_leaf, 0.9f );
+    const Color keys[3] = { soil ? lerpColor( *soil, own, 0.3f ) : own, own, own };
+    out.append( plantProtos()[static_cast<size_t>( look ) * 3 + seed % 3], pos, yaw, scale, 1.0f, keys );
 }
 
 void cropPlantAppend( MeshBuilder &out, const CropLook &crop, Vector3 pos, float yaw, uint64_t seed )
@@ -639,7 +727,13 @@ void baleAppend( MeshBuilder &out, CropExtraE extra, Vector3 pos, float yaw, uin
 int vergeScatter( const VergeCell &cell, MeshBuilder &out, int budget )
 {
     if ( cell.m_choice.m_total <= 0.0f || cell.m_choice.m_lines.empty() || budget <= 0 || !cell.m_ground ) return 0;
-    const float density = std::min( 1.0f, cell.m_choice.m_total );
+    // In drifts: thick here, thin a few metres on.
+    const float along = static_cast<float>( cell.m_segment ) / 3.0f;
+    const long  whole = static_cast<long>( std::floor( along ) );
+    const float t = along - static_cast<float>( whole );
+    const float drift = 0.4f + 1.2f * lerpf( hashFloat( cell.m_seed + 9, static_cast<uint64_t>( whole ) ),
+                                             hashFloat( cell.m_seed + 9, static_cast<uint64_t>( whole + 1 ) ), t * t * ( 3.0f - 2.0f * t ) );
+    const float density = std::min( 1.0f, cell.m_choice.m_total * drift );
     const int   tries = VergePerSegment;
     int         placed = 0;
     for ( int i = 0; i < tries && placed < budget; ++i )
@@ -653,9 +747,12 @@ int vergeScatter( const VergeCell &cell, MeshBuilder &out, int budget )
         if ( cell.m_free && !cell.m_free( u, d ) ) continue;
         const PlantLine *line = pickPlant( cell.m_choice, hashFloat( cell.m_seed + 5, k ) * std::min( 1.0f, cell.m_choice.m_total ) );
         if ( !line ) continue;
-        const float    scale = 0.9f + 0.6f * hashFloat( cell.m_seed + 6, k );
+        const float    scale = 0.75f + 0.6f * hashFloat( cell.m_seed + 6, k );
         const uint64_t variant = hash64( cell.m_seed + k );
-        plantAppend( out, line->m_look, cell.m_ground( u, d ), hashFloat( cell.m_seed + 7, k ) * Tau, scale, variant );
+        // Grass with seed heads leans downwind, everything else stands any way.
+        const bool  leaning = PlantTable[static_cast<size_t>( line->m_look )].m_shape == PlantShapeE::SEEDGRASS;
+        const float yaw = leaning ? 0.9f + 0.6f * hashFloat( cell.m_seed + 7, k ) : hashFloat( cell.m_seed + 7, k ) * Tau;
+        plantAppend( out, line->m_look, cell.m_ground( u, d ), yaw, scale, variant, cell.m_soil.a ? &cell.m_soil : nullptr );
         ++placed;
     }
     return placed;

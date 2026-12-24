@@ -52,6 +52,14 @@ struct Planting
     size_t    m_prop = 0;        ///< an index into Props
     int       m_species = -1;    ///< what grows
     float     m_share = 0.1f;    ///< how much of that prop
+    bool    m_also = false;   ///< joins the mix of the most particular lines instead of taking part in the ranking
+};
+
+/** @brief One "avenue" line. */
+struct Avenue
+{
+    LifeScene   m_where;    ///< where it counts
+    FloraAvenue m_avenue;   ///< what is planted
 };
 
 /** @brief The file as read. */
@@ -59,6 +67,7 @@ struct Flora
 {
     std::vector<FloraSpecies> m_species;   ///< the species
     std::vector<bool>         m_used;      ///< planted by some line
+    std::unordered_map<const BiomeDef *, std::vector<FloraAvenue>> m_avenues;   ///< the avenues of every place
     /** @brief Per place and prop: species and the running sum of their shares. */
     std::unordered_map<const BiomeDef *, std::array<std::vector<std::pair<int, float>>, PropCount>> m_places;
     std::unordered_map<const BiomeDef *, bool> m_south;   ///< places south of the equator
@@ -182,10 +191,32 @@ bool readPlanting( const std::vector<std::string> &f, const std::string &line, c
             climate( ClimateE::COLD );
         else if ( f[k] == "mild" )
             climate( ClimateE::TEMPERATE );
+        else if ( f[k] == "also" )
+            out.m_also = true;
         else if ( !lifeParseOption( f[k], out.m_where ) )
             return false;
     }
     return true;
+}
+
+/**
+ * @brief avenue | WHERE | SPECIES | spacing (m) | chance
+ * @param[in]  f     the fields
+ * @param[in]  line  the line, for the log
+ * @param[in]  all   the species read so far
+ * @param[out] out   the avenue
+ * @return false if it is wrong
+ */
+bool readAvenue( const std::vector<std::string> &f, const std::string &line, const std::vector<FloraSpecies> &all, Avenue &out )
+{
+    if ( f.size() != 5 || !lifeParseWhere( f[1], out.m_where, "flora.txt", line ) ) return false;
+    out.m_avenue.m_species = -1;
+    for ( size_t i = 0; i < all.size(); ++i )
+        if ( all[i].m_name == f[2] ) out.m_avenue.m_species = static_cast<int>( i );
+    const float spacing = std::strtof( f[3].c_str(), nullptr );
+    out.m_avenue.m_every = static_cast<int>( spacing / 5.0f + 0.5f );
+    out.m_avenue.m_chance = std::strtof( f[4].c_str(), nullptr );
+    return out.m_avenue.m_species >= 0 && spacing >= 5.0f && spacing <= 40.0f && out.m_avenue.m_chance > 0.0f && out.m_avenue.m_chance <= 1.0f;
 }
 
 /**
@@ -196,20 +227,25 @@ Flora readFlora()
 {
     Flora                 out;
     std::vector<Planting> plantings;
+    std::vector<Avenue>   avenues;
     for ( const std::string &line : dataLines( dataText( "flora.txt" ) ) )
     {
         const std::vector<std::string> f = splitLine( line, '|' );
         FloraSpecies                   s;
         Planting                       p;
+        Avenue                         a;
         if ( !f.empty() && f[0] == "species" && readSpecies( f, s ) )
             out.m_species.push_back( std::move( s ) );
         else if ( !f.empty() && f[0] == "p" && readPlanting( f, line, out.m_species, p ) )
             plantings.push_back( std::move( p ) );
+        else if ( !f.empty() && f[0] == "avenue" && readAvenue( f, line, out.m_species, a ) )
+            avenues.push_back( std::move( a ) );
         else
             ++out.m_errors;
     }
     out.m_used.assign( out.m_species.size(), false );
     for ( const Planting &p : plantings ) out.m_used[static_cast<size_t>( p.m_species )] = true;
+    for ( const Avenue &a : avenues ) out.m_used[static_cast<size_t>( a.m_avenue.m_species )] = true;
     for ( int b = 0; b < biomeCount(); ++b )   // (the places of data/places too)
     {
         const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
@@ -225,18 +261,34 @@ Flora readFlora()
         {
             // Of the lines that belong here the most particular count, and they share the prop among them.
             int                           best = 0;
-            std::vector<const Planting *> fit;
+            std::vector<const Planting *> fit, also;
             for ( const Planting &p : plantings )
             {
                 if ( p.m_prop != prop ) continue;
                 if ( p.m_climates && !( p.m_climates & ( 1u << static_cast<unsigned>( ctx.m_climate ) ) ) ) continue;
                 const int rank = lifeParticular( p.m_where, ctx );
-                if ( rank < 1 || rank < best ) continue;
+                if ( rank < 1 ) continue;
+                if ( p.m_also )
+                {
+                    also.push_back( &p );
+                    continue;
+                }
+                if ( rank < best ) continue;
                 if ( rank > best ) fit.clear(), best = rank;
                 fit.push_back( &p );
             }
             float sum = 0.0f;
             for ( const Planting *p : fit ) mine[prop].emplace_back( p->m_species, sum += p->m_share );
+            for ( const Planting *p : also ) mine[prop].emplace_back( p->m_species, sum += p->m_share );
+        }
+        // The avenues: of those that fit, the most particular.
+        int best = 0;
+        for ( const Avenue &a : avenues )
+        {
+            const int rank = lifeParticular( a.m_where, ctx );
+            if ( rank < 1 || rank < best ) continue;
+            if ( rank > best ) out.m_avenues[&place].clear(), best = rank;
+            out.m_avenues[&place].push_back( a.m_avenue );
         }
     }
     return out;
@@ -258,6 +310,13 @@ const Flora &flora()
 }
 
 }   // namespace
+
+const std::vector<FloraAvenue> &floraAvenues( const BiomeDef &place )
+{
+    static const std::vector<FloraAvenue> none;
+    const auto                            found = flora().m_avenues.find( &place );
+    return found == flora().m_avenues.end() ? none : found->second;
+}
 
 const std::vector<FloraSpecies> &floraSpecies()
 {

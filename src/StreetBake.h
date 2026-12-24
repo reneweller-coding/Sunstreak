@@ -79,6 +79,23 @@ void bakeStreet( const StreetSite &site, const Models &models, MeshBuilder &near
                  std::vector<Collider> &colliders );
 
 /**
+ * @brief Plants a street tree as the month and the place have it: in leaf, in blossom or bare.
+ * @param[in,out] near    what is drawn close by
+ * @param[in,out] far     what stands for it from afar
+ * @param[in]     species which tree (not PALM)
+ * @param[in]     h       its hash (shape and shade)
+ * @param[in]     month   0..11
+ * @param[in]     place   where
+ * @param[in]     look    what the season does here
+ * @param[in]     foot    where it stands
+ * @param[in]     yaw     its turn
+ * @param[in]     scale   its size
+ * @param[in]     bright  its brightness
+ */
+void appendStreetTree( MeshBuilder &near, MeshBuilder &far, TreeE species, uint64_t h, int month, const BiomeDef &place,
+                       SeasonLook look, Vector3 foot, float yaw, float scale, float bright );
+
+/**
  * @brief A street tree's mesh, standing on the origin; its leaves in key colour A, fruit in key colour B.
  * @param[in] species  which tree (not PALM, which is the scattered props' one)
  * @param[in] variant  0 to 2

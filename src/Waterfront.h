@@ -114,6 +114,8 @@ struct FrontSite
     uint64_t           m_seed = 0;         ///< the track's seed
     const FrontLook   *m_look = nullptr;   ///< what it looks like
     SeasonLook         m_season{};         ///< what the season does here
+    int                m_month = 5;        ///< 0..11, for blossom and bare boughs
+    const BiomeDef    *m_rule = nullptr;   ///< the place
     float              m_water = -4.0f;    ///< the water's height above the road's (m, below 0)
     float              m_heading = 0.0f;   ///< the road's heading
     float              m_edge = 6.0f;      ///< the road's centre to its outer edge (m)

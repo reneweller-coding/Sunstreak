@@ -80,6 +80,21 @@ struct FloraSpecies
  */
 const std::vector<FloraSpecies> &floraSpecies();
 
+/** @brief An avenue of one species along the country road (an "avenue" line of data/flora.txt). */
+struct FloraAvenue
+{
+    int   m_species = -1;    ///< index into floraSpecies()
+    int   m_every = 3;       ///< segments from tree to tree
+    float m_chance = 0.0f;   ///< share of the road's stretches that have it
+};
+
+/**
+ * @brief The avenues of a place.
+ * @param[in] place  the place
+ * @return them (often none)
+ */
+const std::vector<FloraAvenue> &floraAvenues( const BiomeDef &place );
+
 /**
  * @brief The species of a name.
  * @param[in] name  as the data file writes it

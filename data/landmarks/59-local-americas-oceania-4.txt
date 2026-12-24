@@ -20,7 +20,7 @@ shape CRAWFISH_PONDS
     box 2.2 0.35 0 0.2 0.35 8 6A5A40
 
 shape ASPEN_GROVE
-    home region:USA/COLORADO, region:USA/UTAH, region:USA/WYOMING, region:USA/MONTANA, region:USA/IDAHO, region:USA/NEW MEXICO, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | 0.008 6 60 | country free
+    home region:USA/COLORADO, region:USA/UTAH, region:USA/WYOMING, region:USA/MONTANA, region:USA/IDAHO, region:USA/NEW MEXICO, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | 0.008 6 60 | country free autumn
     # A grove of quaking aspens in autumn: slender white trunks with black marks, their small crowns turned bright gold.
     repeat 5 1.3 0 1.6
     tube -3 0 -4 -3 6 -4 0.14 5 E8E8E0

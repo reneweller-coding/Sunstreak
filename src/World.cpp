@@ -3377,6 +3377,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 spot.m_j = j, spot.m_side = side, spot.m_seed = seed;
                 spot.m_look = landRow( j ).m_front[si];
                 spot.m_season = A.m_season;
+                spot.m_month = monthOf( m_seasons.dateAt( static_cast<double>( j ) * SegmentLength ) );
+                spot.m_rule = &rule;
                 spot.m_water = landRow( j ).m_frontWater[si];
                 spot.m_heading = A.m_heading, spot.m_edge = A.m_edge, spot.m_forward = A.m_forward;
                 spot.m_out = Vector3Scale( A.m_right, side );
@@ -4921,6 +4923,45 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const bool  bare = ( ra.m_treeLine < 1e8f && alt > ra.m_treeLine + 100.0f ) ||
                                   ( ra.m_snowLine < 1e8f && alt > ra.m_snowLine - 150.0f );
                 const float steep = std::abs( ra.m_height[si][1] - ra.m_height[si][0] ) / ( LandOffsets[1] - LandOffsets[0] );
+                // An avenue along the country road: stretches of 200 m, a tree on either side every few metres, its
+                // trunk well beyond the shoulder; not where street lamps stand (towns) and not on a waterfront.
+                if ( !wet && !bare && steep < 0.6f && !landRow( j ).m_frontSeg[si] )
+                {
+                    const BiomeDef *here = nullptr;
+                    lifeContext( j, side, here );
+                    const std::vector<FloraAvenue> *lines = here && here->m_lampSpacing <= 0.0f ? &floraAvenues( *here ) : nullptr;
+                    const uint64_t                  stretch = hash64( seed + 4242 + static_cast<uint64_t>( j / 40 ) );
+                    const FloraAvenue *avenue = lines && !lines->empty() ? &( *lines )[stretch % lines->size()] : nullptr;
+                    if ( avenue && hashFloat( stretch, 3 ) < avenue->m_chance && j % avenue->m_every == 0 && !pondAt( j, si, 1 ) &&
+                         !reservedAt( 0.0f, 3.2f ) )
+                    {
+                        const float   l = fsd * ( A.m_edge + 3.2f );
+                        const Vector3 foot = onGround( j, 0.0f, l, 0.0f, -0.05f );
+                        if ( !occupied( foot, 1.8f ) )
+                        {
+                            const FloraSpecies &tree = floraSpecies()[static_cast<size_t>( avenue->m_species )];
+                            const uint64_t      h = hash64( stretch + static_cast<uint64_t>( j ) * 2 + static_cast<uint64_t>( si ) );
+                            const int           v = static_cast<int>( h & 1u );
+                            const float         yaw = hashFloat( h, 1 ) * Tau, size = 0.9f + 0.2f * hashFloat( h, 2 );
+                            SeasonLook          look = A.m_season;
+                            if ( look.m_bare > 0.5f && !tree.m_evergreen && !floraBlooms( tree, month, *here ) )
+                            {
+                                SeasonLook snowOn{};
+                                snowOn.m_winter = look.m_winter;
+                                scenery.append( floraBare( avenue->m_species, v, FloraLodE::MID ), foot, yaw, size, 1.0f, nullptr, &snowOn );
+                                sceneryFar.append( floraBare( avenue->m_species, v, FloraLodE::FAR ), foot, yaw, size, 1.0f, nullptr, &snowOn );
+                            }
+                            else
+                            {
+                                Color keys[3] = {};
+                                floraColours( tree, month, *here, look, hashFloat( h, 4 ), keys );
+                                scenery.append( floraMesh( avenue->m_species, v, FloraLodE::MID ), foot, yaw, size, 1.0f, keys, &look );
+                                sceneryFar.append( floraMesh( avenue->m_species, v, FloraLodE::FAR ), foot, yaw, size, 1.0f, keys, &look );
+                            }
+                            c.m_colliders.push_back( { sj, l, 0.3f } );
+                        }
+                    }
+                }
                 // The crops of the fields nearest the road, to about 40 m (bands 1 to 3 of the land).
                 if ( !wet && !bare )
                 {
@@ -5056,6 +5097,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         cell.m_choice = plantsFor( vergeLines(), vc, month, false );
                         const bool crop = fieldOf( 1, j ) >= 0;
                         cell.m_reach = crop ? LandOffsets[1] - 0.6f : VergeReach;
+                        cell.m_soil = A.m_surface.m_groundA;
                         cell.m_ground = [&]( float along, float dist )
                         {
                             const float t = along / SegmentLength;

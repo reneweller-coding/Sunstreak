@@ -382,30 +382,7 @@ void bakeTree( const StreetSite &site, const StreetStyle &style, const Models &m
     }
     else
     {
-        const int   variant = static_cast<int>( ( h >> 40 ) % 3 );
-        const float pick = static_cast<float>( ( h >> 44 ) % 100 ) / 100.0f;
-        Color       keys[3] = { {}, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
-        const bool  winter = look.m_bare > 0.5f;
-        if ( species >= TreeE::COUNT )
-            floraColours( floraSpecies()[static_cast<size_t>( species ) - static_cast<size_t>( TreeE::COUNT )], site.m_month,
-                          *site.m_rule, look, pick, keys );
-        else
-            keys[0] = streetLeaf( species, look, h >> 16, site.m_month, *site.m_rule );
-        // A deciduous tree of winter stands bare: boughs and twigs, no crown.
-        const int bare = winter ? bareSpecies( species, site.m_month, *site.m_rule ) : -1;
-        if ( bare >= 0 )
-        {
-            SeasonLook snowOn{};
-            snowOn.m_winter = look.m_winter;
-            const float size = std::min( 1.0f, 8.0f / floraSpecies()[static_cast<size_t>( bare )].m_height );
-            near.append( floraBare( bare, variant, FloraLodE::NEAR ), foot, yaw, size, bright, nullptr, &snowOn, pick );
-            far.append( floraBare( bare, variant, FloraLodE::FAR ), foot, yaw, size, bright, nullptr, &snowOn, pick );
-        }
-        else
-        {
-            near.append( streetTree( species, variant, false ), foot, yaw, 1.0f, bright, keys, &look, pick );
-            far.append( streetTree( species, variant, true ), foot, yaw, 1.0f, bright, keys, &look, pick );
-        }
+        appendStreetTree( near, far, species, h, site.m_month, *site.m_rule, look, foot, yaw, 1.0f, bright );
     }
     if ( site.m_festive && site.m_festival ) site.m_festive->tree( *site.m_festival, near, first, foot );
     colliders.push_back( { ( static_cast<double>( j ) + t ) * SegmentLength, l, 0.25f, true } );
@@ -503,6 +480,35 @@ Color streetLeaf( TreeE species, SeasonLook &look, uint64_t hash, int month, con
     if ( species == TreeE::CYPRESS || species == TreeE::CITRUS || species == TreeE::NEEM || species == TreeE::BANYAN )
         look.m_autumn = look.m_bare = 0.0f;
     return c;
+}
+
+void appendStreetTree( MeshBuilder &near, MeshBuilder &far, TreeE species, uint64_t h, int month, const BiomeDef &place,
+                       SeasonLook look, Vector3 foot, float yaw, float scale, float bright )
+{
+    const int   variant = static_cast<int>( ( h >> 40 ) % 3 );
+    const float pick = static_cast<float>( ( h >> 44 ) % 100 ) / 100.0f;
+    Color       keys[3] = { {}, { 244, 150, 30, 255 }, { 255, 255, 255, 255 } };
+    const bool  winter = look.m_bare > 0.5f;
+    if ( species >= TreeE::COUNT )
+        floraColours( floraSpecies()[static_cast<size_t>( species ) - static_cast<size_t>( TreeE::COUNT )], month, place, look, pick,
+                      keys );
+    else
+        keys[0] = streetLeaf( species, look, h >> 16, month, place );
+    // A deciduous tree of winter stands bare: boughs and twigs, no crown.
+    const int bare = winter ? bareSpecies( species, month, place ) : -1;
+    if ( bare >= 0 )
+    {
+        SeasonLook snowOn{};
+        snowOn.m_winter = look.m_winter;
+        const float size = scale * std::min( 1.0f, 8.0f / floraSpecies()[static_cast<size_t>( bare )].m_height );
+        near.append( floraBare( bare, variant, FloraLodE::NEAR ), foot, yaw, size, bright, nullptr, &snowOn, pick );
+        far.append( floraBare( bare, variant, FloraLodE::FAR ), foot, yaw, size, bright, nullptr, &snowOn, pick );
+    }
+    else
+    {
+        near.append( streetTree( species, variant, false ), foot, yaw, scale, bright, keys, &look, pick );
+        far.append( streetTree( species, variant, true ), foot, yaw, scale, bright, keys, &look, pick );
+    }
 }
 
 const MeshBuilder &streetTree( TreeE species, int variant, bool far )

@@ -24,7 +24,7 @@ namespace sunstreak
 
 constexpr int   VergeMaxPlants = 300;     ///< plants (tufts, flowers, reeds, single crop plants) one chunk bakes at most
 constexpr int   VergeMaxGrove = 36;       ///< trees of groves (olives, oil palms, bananas) one chunk bakes at most
-constexpr int   VergePerSegment = 8;      ///< plants of a full verge on one side of one 5 m segment
+constexpr int   VergePerSegment = 11;     ///< plants of a full verge on one side of one 5 m segment
 constexpr float VergeNear = 0.7f;         ///< metres beyond the shoulder's outer edge where the plants begin
 constexpr float VergeReach = 10.0f;       ///< and where they end
 constexpr float CropReach = 40.0f;        ///< fields nearer than this (beyond the shoulder) carry crops
@@ -45,6 +45,10 @@ enum class PlantShapeE : uint8_t
     UMBEL,      ///< papyrus: tall stems with a fan of thin rays on top
     PLUME,      ///< a tuft with tall feathery heads (pampas grass)
     PADS,       ///< round flat pads (prickly pear)
+    CUSHION,    ///< a low round cushion of stiff spikes (spinifex)
+    SEEDGRASS,  ///< tall pale grass with seed heads, all leaning one way
+    CARPET,     ///< many small flowers close to the ground (bluebells, desert bloom)
+    LITTER,     ///< fallen leaves or petals lying on the ground
     COUNT       ///< the number of shapes
 };
 
@@ -199,8 +203,9 @@ bool plantInWater( int look );
  * @param[in]     yaw    turned by this
  * @param[in]     scale  larger or smaller
  * @param[in]     seed   which of its variants
+ * @param[in]     soil  the ground's colour for the feet of the blades (nullptr: the plant's own)
  */
-void plantAppend( MeshBuilder &out, int look, Vector3 pos, float yaw, float scale, uint64_t seed );
+void plantAppend( MeshBuilder &out, int look, Vector3 pos, float yaw, float scale, uint64_t seed, const Color *soil = nullptr );
 
 /**
  * @brief Appends a single plant of a crop's road side (a stalk, a sunflower).
@@ -229,6 +234,7 @@ struct VergeCell
     long                                       m_segment = 0;    ///< the segment (a number to hash with)
     float                                      m_length = 5.0f;  ///< its length (m)
     float                                      m_reach = VergeReach;   ///< the plants end this far beyond the shoulder
+    Color                                      m_soil{};   ///< the ground's colour, where the blades of grass start (black: none given)
     PlantChoice                                m_choice;         ///< what grows here now
     std::function<bool( float, float )>        m_free;           ///< whether a spot (u metres along, d metres beyond the shoulder) is open ground
     std::function<Vector3( float, float )>     m_ground;         ///< the point on the ground there

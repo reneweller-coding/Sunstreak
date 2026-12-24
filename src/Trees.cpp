@@ -846,13 +846,13 @@ bool buildOdd( PropKindE kind, int v, unsigned seed, MeshBuilder &m )
     case PropKindE::GRASS_TUFT:
     {
         const bool reeds = kind == PropKindE::REEDS;
-        for ( int i = 0; i < 26; ++i )
+        for ( int i = 0; i < ( reeds ? 26 : 18 ); ++i )
         {
-            const float r = ( reeds ? 0.7f : 0.45f ) * h( i * 3 ), a = Tau * h( i * 3 + 1 ), tall = h( i * 3 + 2 );
+            const float r = ( reeds ? 0.7f : 0.22f ) * h( i * 3 ), a = Tau * h( i * 3 + 1 ), tall = h( i * 3 + 2 );
             const Color tip = reeds ? ( i % 3 ? rgb( 138, 148, 76 ) : rgb( 162, 150, 94 ) )
                                     : ( i % 2 ? rgb( 210, 188, 108 ) : rgb( 184, 164, 92 ) );
-            bentBlade( m, { std::cos( a ) * r, 0, std::sin( a ) * r }, a + h( i + 90 ) - 0.5f, reeds ? 0.09f : 0.08f,
-                       reeds ? 1.2f + 0.8f * tall : 0.55f + 0.5f * tall, reeds ? 0.15f + 0.35f * h( i + 60 ) : 0.2f + 0.45f * h( i + 60 ),
+            bentBlade( m, { std::cos( a ) * r, 0, std::sin( a ) * r }, a + h( i + 90 ) - 0.5f, reeds ? 0.09f : 0.035f,
+                       reeds ? 1.2f + 0.8f * tall : 0.25f + 0.4f * tall, reeds ? 0.15f + 0.35f * h( i + 60 ) : 0.08f + 0.3f * h( i + 60 ),
                        scaleColor( tip, 0.72f ), tip );
         }
         return true;

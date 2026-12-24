@@ -535,19 +535,8 @@ shape CITY_MICROBUS
     tube 0.85 0.4 -2.0 1.02 0.4 -2.0 0.4 10 1E1E1E
     box 1.008 0.75 0 0.0375 0.25 2.85 3A9A4A
 
-shape JACARANDA_TREES
-    home region:MEXICO/MEXICO CITY, region:MEXICO/JALISCO, region:MEXICO/PUEBLA, region:MEXICO/MORELOS, country:SOUTH AFRICA, ZIMBABWE, AUSTRALIA, ARGENTINA, PORTUGAL | 0.006 6 50
-    # Jacarandas in bloom: spreading crowns of lavender blue over the avenue, the fallen petals on the ground.
-    tube 0 0 -3 0 3 -3 0.25 6 5A4A40
-    tube 0 2.6 -3 1.5 4.2 -2.5 0.12 4 5A4A40
-    tube 0 2.6 -3 -1.2 4.4 -3.6 0.12 4 5A4A40
-    blob 0 5 -3 3 1.6 3 8A6AC8 0.4
-    tube 0 0 4 0 2.8 4 0.22 6 5A4A40
-    blob 0 4.6 4 2.6 1.4 2.6 9A7AD0 0.4
-    box 0 0.02 0.5 3 0.02 7 9A7AC8
-
 shape FLAME_TREE
-    home region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/VERACRUZ, region:MEXICO/GUERRERO, region:MEXICO/OAXACA, region:MEXICO/COLIMA, country:CUBA, JAMAICA, DOMINICAN REPUBLIC, BAHAMAS, MADAGASCAR, INDIA, AUSTRALIA, MAURITIUS | 0.004 6 50 | tropical free
+    home region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/VERACRUZ, region:MEXICO/GUERRERO, region:MEXICO/OAXACA, region:MEXICO/COLIMA, country:CUBA, JAMAICA, DOMINICAN REPUBLIC, BAHAMAS, MADAGASCAR, INDIA, AUSTRALIA, MAURITIUS | 0.004 6 50 | tropical free spring summer
     # A flame tree: a wide flat umbrella of a crown ablaze with scarlet flowers over a short grey trunk.
     tube 0 0 0 0 2.5 0 0.35 6 8A8478
     tube 0 2.3 0 2 3.6 0.5 0.15 4 8A8478

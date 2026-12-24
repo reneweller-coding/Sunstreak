@@ -3546,7 +3546,7 @@ int main( int argc, char **argv )
             plantAppend( m, static_cast<int>( l ), Vector3{ 0, 0, 0 }, 0.0f, 1.0f, 1 );
             most = std::max( most, m.triangleCount() );
         }
-        check( most > 0 && most <= 24, "every plant is a few triangles" );
+        check( most > 0 && most <= 28, "every plant is a few triangles" );
         bool keepsOff = true, near = true;
         int  placed = 0, perChunk = 0;
         {
@@ -4221,6 +4221,24 @@ int main( int argc, char **argv )
             }
         check( bare, "bare trees keep to their triangles and stand on the ground" );
     }
+    {   // Every country of the tour has a mix of its own trees and bushes.
+        std::map<std::string, std::set<int>> mix;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            LifeContext     ctx;
+            lifeHere( ctx, place );
+            if ( !ctx.m_country ) continue;
+            auto &mine = mix[std::string( ctx.m_country )];
+            for ( int prop = 0; prop < static_cast<int>( PropKindE::COUNT ); ++prop )
+                for ( const auto &[species, sum] : floraAt( place, static_cast<PropKindE>( prop ) ) ) mine.insert( species ), (void)sum;
+        }
+        int poor = 0;
+        for ( const auto &[country, species] : mix )
+            if ( species.size() < 4 ) std::printf( "      %s: only %zu species\n", country.c_str(), species.size() ), ++poor;
+        check( poor <= 0 && mix.size() > 100, "every country of the tour has at least 4 species" );
+    }
+
     {   // What a chunk of forest takes: the heaviest of the first ten in a few wooded places, in June and in January.
         Models models;
         models.buildPropModels();

@@ -23,15 +23,39 @@ shape SOLAR_GREENHOUSE_CN
 
 shape CEDAR_AVENUE_JP
     home region:JAPAN/KANTO, region:JAPAN/CHUBU, region:JAPAN/KANSAI, region:JAPAN/TOHOKU, region:JAPAN/KYUSHU | 0.004 6 50 | country
-    # An avenue of giant cedars leading to a shrine: towering straight red-brown trunks in two rows, a stone lantern between them.
-    repeat 6 0 0 4
-    tube 0 0 -10 0 22 -10 0.7 8 7A4A30
-    repeat 6 0 0 4
-    spire 0 12 -10 3 14 8 2A4A2A
-    repeat 6 0 0 4
-    tube -6 0 -10 -6 22 -10 0.7 8 7A4A30
-    repeat 6 0 0 4
-    spire -6 12 -10 3 14 8 2A4A2A
+    # An avenue of old cedars leading to a shrine: tall, slender reddish trunks in two rows, ragged dark crowns high up, a stone lantern between them.
+    repeat 3 0 0 8
+    tube 0 0 -10 0.25 19 -10 0.38 6 8A4E36
+    repeat 3 0 0 8
+    spire 0.45 10.4 -9.8 2.1 4.5 7 2F5034
+    repeat 3 0 0 8
+    spire -0.1 13.2 -10.2 1.7 4.5 6 36593A
+    repeat 3 0 0 8
+    spire 0.25 16 -10 1.2 5 6 2A482E
+    repeat 3 0 0 8
+    tube 0 0 -6 -0.3 16 -6 0.38 6 8A4E36
+    repeat 3 0 0 8
+    spire 0.12 8.84 -5.8 2.1 4.5 7 2F5034
+    repeat 3 0 0 8
+    spire -0.54 11.22 -6.2 1.7 4.5 6 36593A
+    repeat 3 0 0 8
+    spire -0.3 13.6 -6 1.2 5 6 2A482E
+    repeat 3 0 0 8
+    tube -6 0 -9 -6.2 17 -9 0.38 6 8A4E36
+    repeat 3 0 0 8
+    spire -5.82 9.36 -8.8 2.1 4.5 7 2F5034
+    repeat 3 0 0 8
+    spire -6.46 11.88 -9.2 1.7 4.5 6 36593A
+    repeat 3 0 0 8
+    spire -6.2 14.4 -9 1.2 5 6 2A482E
+    repeat 3 0 0 8
+    tube -6 0 -5 -5.7 20 -5 0.38 6 8A4E36
+    repeat 3 0 0 8
+    spire -5.52 10.92 -4.8 2.1 4.5 7 2F5034
+    repeat 3 0 0 8
+    spire -6.06 13.86 -5.2 1.7 4.5 6 36593A
+    repeat 3 0 0 8
+    spire -5.7 16.8 -5 1.2 5 6 2A482E
     box -3 0.02 0 1.2 0.02 12 A8A090
     cyl -3 0 -6 0.15 0.15 1 6 9A9690
     box -3 1.15 -6 0.35 0.2 0.35 9A9690
