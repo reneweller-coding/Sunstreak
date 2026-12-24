@@ -17,6 +17,7 @@
 #include "Streetscape.h"
 
 #include "Festival.h"
+#include "Festive.h"
 #include "Data.h"
 #include "Everyday.h"
 #include "Life.h"
@@ -1260,6 +1261,22 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     MeshBuilder decals;
     MeshBuilder lifeMesh;   // the people of the street and village scenes (Life.h)
     lifeMesh.nearOnly();
+    FestiveBake festive( models );   // a town dressed for its festival (Festive.h)
+    // The festival of a segment, or nullptr: none in a tunnel, on a bridge, at a fork or a crossing.
+    auto festivalHere = [&]( long jj ) -> const Festival *
+    {
+        const Segment &s = track.segment( jj );
+        if ( s.m_flags & SEG_FORK ) return nullptr;
+        const int f = festivalAt( static_cast<BiomeE>( s.m_blend < 0.5f ? s.m_biome : s.m_biomeTo ),
+                                  m_seasons.dateAt( static_cast<double>( jj ) * SegmentLength ) );
+        return f < 0 ? nullptr : &festivals()[static_cast<size_t>( f )];
+    };
+    // A town's large piece: every 1.2 km, away from the stage's signs; on one side of the road or the other.
+    auto centreAt = [&]( long jj, float side )
+    {
+        const long local = jj - track.stageSegment( track.stageAt( static_cast<double>( jj ) * SegmentLength ) );
+        return local % 240 == 48 && ( side > 0.0f ) == ( ( local / 240 ) % 2 == 0 );
+    };
     int         plantBudget = VergeMaxPlants;   // the plants (tufts, flowers, reeds, single crop plants) this chunk may still bake
     int         groveBudget = VergeMaxGrove;    // and the trees of groves (Verge.h)
     /** @brief Where one side of one segment may carry the roadside's plants (recorded while the props are placed). */
@@ -2725,8 +2742,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         }
 
         // A festival: strings of flags, lanterns or lights across the road, little lamps along it, stalls, tents and
-        // Christmas trees beside it.
-        const int fest = tunnel || bridge || fork.m_exists || xc.m_type != CrossingE::NONE
+        // Christmas trees beside it. Not at a fork, from the first of its signs on (most stages end in one: not along
+        // the whole stage).
+        const bool forkNear = fork.m_exists && u > -800.0 && u < ForkMedian + ForkPeel;
+        const int  fest = tunnel || bridge || forkNear || xc.m_type != CrossingE::NONE
                              ? -1
                              : festivalAt( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ),
                                            m_seasons.dateAt( sj ) );
@@ -2736,7 +2755,38 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const std::vector<Color> &string = !f.m_lanterns.empty()  ? f.m_lanterns
                                                : !f.m_bunting.empty() ? f.m_bunting
                                                                       : f.m_lights;
-            if ( !string.empty() && j % 14 == 0 )
+            // In a town the curtains of lights take the place of the strings, where there are any.
+            const bool town = pavementAt( track, models, seed, j, -1.0f ).m_width > 0.0f ||
+                              pavementAt( track, models, seed, j, 1.0f ).m_width > 0.0f;
+            const bool curtains = town && !f.m_garlands.empty();
+            // Not where they would hang before a traffic light or the stage's signs.
+            const long local = j - track.stageSegment( track.stageAt( sj ) );
+            bool       lights = false;
+            for ( long d = -2; d <= 2; ++d )
+                for ( float side : { -1.0f, 1.0f } )
+                    lights = lights || pavementAt( track, models, seed, j + d, side ).m_crossing;
+            if ( curtains && j % 4 == 0 && local > 12 && !lights &&
+                 festive.garland(
+                     f, scenery, [&]( float x, float y ) { return at( A, x, y ); }, A.m_edge + 0.35f ) )
+                for ( float side : { -1.0f, 1.0f } ) c.m_colliders.push_back( { sj, side * ( A.m_edge + 0.35f ), 0.2f } );
+            // A town's large piece.
+            for ( float side : { -1.0f, 1.0f } )
+            {
+                const float pave = pavementAt( track, models, seed, j, side ).m_width;
+                if ( f.m_centre.m_shape.empty() || !centreAt( j, side ) || !town ) continue;
+                if ( f.m_centre.m_shape == "ARCH" )
+                {
+                    if ( lights ) continue;
+                    festive.arch( f, scenery, [&]( float x, float y ) { return at( A, x, y ); }, A.m_edge + 0.5f );
+                    for ( float s2 : { -1.0f, 1.0f } ) c.m_colliders.push_back( { sj, s2 * ( A.m_edge + 0.5f ), 0.25f } );
+                    continue;
+                }
+                const float   l = side * ( A.m_edge + std::max( pave, 1.0f ) + 1.0f );
+                const Vector3 foot = onGround( j, 0.0f, l, 0.0f, 0.0f );
+                const float   radius = festive.centre( f, scenery, foot, Vector3Scale( A.m_right, side ) );
+                if ( radius > 0.0f ) c.m_colliders.push_back( { sj, l + side * radius, radius } );
+            }
+            if ( !string.empty() && !curtains && j % 14 == 0 )
             {
                 const float w = A.m_edge + 1.5f;
                 for ( float side : { -1.0f, 1.0f } )
@@ -2773,7 +2823,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 const int v = landmarkByName( shape );
                 if ( v < 0 || j % every != 0 ) return;
-                const float side = ( j / every ) % 2 ? 1.0f : -1.0f, l = side * ( A.m_edge + away );
+                const float side = ( j / every ) % 2 ? 1.0f : -1.0f;
+                // In a town only a stall has room, against the houses on a wide enough pavement.
+                const float pave = pavementAt( track, models, seed, j, side ).m_width;
+                if ( pave > 0.0f && ( radius > 2.5f || pave < 3.6f || std::strcmp( shape, "MARKET_STALL" ) != 0 ) ) return;
+                const float l = side * ( A.m_edge + ( pave > 0.0f ? pave - 1.2f : away ) );
                 const Color keys[3] = { paint.size() > 0 ? paint[0] : Color{ 176, 32, 32, 255 },
                                         paint.size() > 1 ? paint[1] : Color{ 242, 238, 228, 255 },
                                         !f.m_lights.empty() ? f.m_lights[0] : Color{ 255, 224, 160, 255 } };
@@ -2782,7 +2836,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 snow.m_autumn = snow.m_bare = snow.m_spring = 0.0f;
                 props.append( models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( v ) ), at( A, l, h ),
                               A.m_heading + ( side > 0.0f ? 0.0f : Tau * 0.5f ), 1.0f, 1.0f, keys, &snow );
-                c.m_colliders.push_back( { sj, l, radius } );
+                c.m_colliders.push_back( { sj, l, pave > 0.0f ? 1.1f : radius } );
             };
             if ( !f.m_stalls.empty() ) beside( "MARKET_STALL", f.m_stalls, 7, 5.0f, 2.0f );
             if ( !f.m_tents.empty() ) beside( "BEER_TENT", f.m_tents, 31, 16.0f, 8.0f );
@@ -2989,7 +3043,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     StreetSite at0;
                     at0.m_j = j, at0.m_side = side, at0.m_hw = A.m_hw, at0.m_heading = A.m_heading, at0.m_rule = &rule;
                     at0.m_ground = [&]( float t, float l, float lift ) { return onGround( j, t, l, 0.0f, lift ); };
+                    const size_t first = props.vertexCount();
                     bakeStreetLamp( at0, models, rule.m_lampTone, props, c.m_colliders );
+                    if ( const Festival *f = festivalHere( j ); f && !streetStyle( rule ).m_hung )
+                        festive.lamp( *f, scenery, props, first,
+                                      onGround( j, 0.0f, side * ( A.m_hw + RumbleWidth + 1.0f ), 0.0f, 0.0f ),
+                                      A.m_heading + ( side < 0.0f ? Tau * 0.5f : 0.0f ) );
                 }
             }
             // The poles of the overhead lines beside the country road (data/roadside.txt), every 60 m on the right.
@@ -3152,6 +3211,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 spot.m_lampAt = lampAt;
                 spot.m_streetAt = [&]( long jj ) { return pavementAt( track, models, seed, jj, side ).m_width > 0.0f; };
                 spot.m_crossingAt = [&]( long jj ) { return pavementAt( track, models, seed, jj, side ).m_crossing; };
+                spot.m_festival = festivalHere( j );
+                spot.m_festive = &festive;
                 bakeStreet( spot, models, scenery, sceneryFar, c.m_colliders );
             }
             if ( street && pave.m_crossing )
@@ -3407,6 +3468,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 const bool onPlot = plotRow >= 0;
                 const bool inRow = style && onPlot && plotRow == 0 && plots.m_city;   // its front at the pavement
+                // Room for the town's large piece.
+                for ( long d = -5; d <= 5 && pr.m_perStage == 0 && dist < 26.0f; ++d )
+                    if ( centreAt( j + d, side ) )
+                        if ( const Festival *f = festivalHere( j + d );
+                             f && !f->m_centre.m_shape.empty() && f->m_centre.m_shape != "ARCH" )
+                            return;
                 if ( pr.m_seasons && !( pr.m_seasons & seasonBit( A.m_season ) ) ) return;   // a stand out of season
                 const float h2 = inSegment >= 0.0f ? inSegment : hashFloat( key + 2, static_cast<uint64_t>( j ) );
                 if ( pr.m_perStage == 0 && !lifePlans.empty() &&
@@ -4001,6 +4068,33 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         }
                     }
                 }
+
+                // The house's front dressed for the festival: a city's first row, a village's houses near the road.
+                if ( onPlot && plotRow == 0 && building && d < 40.0f )
+                    if ( const Festival *f = festivalHere( j ); f && !f->m_fronts.empty() )
+                    {
+                        const Vector3 toRoad = Vector3Scale( A.m_right, -side );
+                        const Vector3 L = Vector3Negate( headingRight( yaw ) ), F = headingForward( yaw );
+                        const float   dl = Vector3DotProduct( toRoad, L ), df = Vector3DotProduct( toRoad, F );
+                        const bool    byX = std::abs( dl ) > std::abs( df );
+                        HouseFront    house;
+                        house.m_centre = Vector3Add( Vector3Add( pos, Vector3Scale( L, mid.x ) ), Vector3Scale( F, mid.z ) );
+                        house.m_out = Vector3Scale( byX ? L : F, ( byX ? dl : df ) > 0.0f ? 1.0f : -1.0f );
+                        house.m_along = byX ? F : L;
+                        house.m_depth = byX ? base.x : base.z;
+                        house.m_half = byX ? base.z : base.x;
+                        house.m_shops = plots.m_city;
+                        festive.front(
+                            *f, scenery, n0, house,
+                            [&]( Vector3 p )
+                            {
+                                const Vector3 rel = Vector3Subtract( p, at( A, 0.0f, 0.0f ) );
+                                const float   l = Vector3DotProduct( rel, A.m_right );
+                                const float   t = Vector3DotProduct( rel, A.m_forward ) / SegmentLength;
+                                return onGround( j, t, l, 0.0f, 0.0f ).y;
+                            },
+                            hash64( key + 41 + static_cast<uint64_t>( j ) ) );
+                    }
 
                 // A house of a village: smoke from its chimney where it is cold (the game lets it rise), a drive from
                 // the road to it (in the first row), a hedge, a fence or a wall round its plot, a bush or two in its garden.
@@ -4827,6 +4921,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
         }
     }
+
+    // Testing: how much of a chunk's scenery the festival is, into the file the variable names.
+    if ( const char *path = std::getenv( "SUNSTREAK_FESTIVE_LOG" ); path && festive.triangles() > 0 )
+        if ( std::FILE *out = std::fopen( path, "a" ) )
+        {
+            std::fprintf( out, "chunk %ld: festive %zu of %zu scenery triangles; %s\n", c.m_index, festive.triangles(),
+                          scenery.triangleCount(), festive.shares().c_str() );
+            std::fclose( out );
+        }
 
     // The goods in front of the shops' windows, where no scene of street life took the pavement.
     for ( const auto &[span, front] : shopBays ) buildShopGoods( front, scenery );

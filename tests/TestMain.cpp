@@ -625,6 +625,60 @@ int main()
                        festivals()[static_cast<size_t>( wiesn )].m_name == "OKTOBERFEST" && none < 0,
                    "festivals on their dates" );
         }
+        {   // Towns dressed for the season: every shape named is there, fits its budget and keeps clear of the road, the
+            // days of the new festivals, the shares of triangles.
+            bool   known = true, light = true;
+            size_t dressed = 0;
+            for ( const Festival &f : festivals() )
+            {
+                std::vector<std::pair<const Dressing *, size_t>> pieces = { { &f.m_lampposts, size_t{ 160 } },
+                                                                         { &f.m_centre, FestiveCentreTriangles } };
+                for ( const Dressing &d : f.m_fronts ) pieces.push_back( { &d, size_t{ 230 } } );
+                dressed += f.m_fronts.empty() && f.m_lampposts.m_shape.empty() ? 0 : 1;
+                for ( const auto &[d, most] : pieces )
+                {
+                    if ( d->m_shape.empty() || festiveBuiltIn( d->m_shape ) ) continue;
+                    const int v = landmarkByName( d->m_shape );
+                    bool      found = false;
+                    for ( const DataShape &shape : dataShapes() )
+                    {
+                        if ( shape.m_name != d->m_shape ) continue;
+                        found = true;
+                        MeshBuilder m;
+                        buildDataShape( m, shape );
+                        if ( m.triangleCount() > most )
+                        {
+                            light = false;
+                            std::printf( "      %s: %zu triangles, at most %zu\n", d->m_shape.c_str(), m.triangleCount(), most );
+                        }
+                    }
+                    if ( v < 0 || !found ) std::printf( "      no shape %s\n", d->m_shape.c_str() );
+                    known = known && v >= 0 && found;
+                }
+            }
+            std::printf( "      %d of the festivals dress the towns\n", static_cast<int>( dressed ) );
+            check( known && dressed >= 25, "every decoration a festival names exists" );
+            check( light && FestiveMaxTriangles <= 4500, "the decorations stay within their triangles" );
+            auto on = []( const char *place, const char *day, const char *name )
+            {
+                const int f = festivalAt( static_cast<BiomeE>( biomeId( place ) ), dateFromText( day ) );
+                const bool is = f >= 0 && festivals()[static_cast<size_t>( f )].m_name == name;
+                if ( !is ) std::printf( "      %s on %s: not %s\n", place, day, name );
+                return is;
+            };
+            const bool days = on( "MUNICH", "12-20", "CHRISTMAS MARKET" ) && on( "STOCKHOLM", "12-13", "CHRISTMAS" ) &&
+                              on( "MANILA", "12-10", "CHRISTMAS" ) && on( "BEIJING", "02-05", "LUNAR NEW YEAR" ) &&
+                              on( "MUMBAI", "11-01", "DIWALI" ) && on( "MEXICO_CITY", "11-02", "DAY OF THE DEAD" ) &&
+                              on( "ISTANBUL", "02-20", "RAMADAN EVENINGS" ) && on( "TOKYO", "01-02", "NEW YEAR IN JAPAN" ) &&
+                              on( "NEW_YORK", "12-20", "CHRISTMAS" ) && on( "TOKYO", "12-31", "NEW YEAR" );
+            check( days, "the towns' festivals come on their days" );
+            // Rays find the wall of a box and miss beside it.
+            MeshBuilder wall;
+            wall.quad( { 2.0f, 0.0f, -1.0f }, { 2.0f, 0.0f, 1.0f }, { 2.0f, 3.0f, 1.0f }, { 2.0f, 3.0f, -1.0f }, WHITE );
+            check( std::abs( rayHit( wall, 0, { 5.0f, 1.0f, 0.0f }, { -1.0f, 0.0f, 0.0f } ) - 3.0f ) < 0.001f &&
+                       rayHit( wall, 0, { 5.0f, 1.0f, 4.0f }, { -1.0f, 0.0f, 0.0f } ) < 0.0f,
+                   "a ray finds the wall it hangs a decoration on" );
+        }
         {   // The real climate: snow and bare trees in Bavaria in January but not in July, autumn and spring there, the seasons
             // of Patagonia turned round, none in Agra, the monsoon of Mumbai.
             auto look = []( const char *place, const char *day )
