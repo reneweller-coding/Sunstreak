@@ -121,6 +121,7 @@ CODES = {
         'TELANGANA': 'TG09,TG10 | TG07', 'TRIPURA': 'TR01', 'UTTARAKHAND': 'UK07,UK14 | UK08', 'VARANASI': 'UP65 | UP67 UP61'}),
     'PAKISTAN': ('LE*3 LZ ICT', {
         'ISLAMABAD': 'ICT | RIA LE', 'KARAKORAM': 'GLT,HNZ | ICT', 'LAHORE': 'LE,LEA,LEB,LEC,LED | FDA GAA'}),
+    'AFGHANISTAN': ('KBL*3 HRT', {'BAND_E_AMIR': 'BMN | KBL', 'BAMIYAN_VALLEY': 'BMN | KBL'}),
     'BANGLADESH': ('ঢাকা*3 চট্টগ্রাম', {'SUNDARBANS': 'খুলনা | যশোর ঢাকা'}),
     'NEPAL': ('बा*3 ग लु', {'HIMALAYA': 'ग | बा', 'KATHMANDU_VALLEY': 'बा | ग ना'}),
     'SRI LANKA': ('WP*4 CP SP NW', {'COLOMBO': 'WP | SP', 'SIGIRIYA': 'CP,NC | NW WP', 'SRI_LANKA': 'SP | WP'}),
@@ -163,14 +164,14 @@ CODES = {
         'CHAPMANS_PEAK': 'CA | CY', 'GARDEN_ROUTE': 'CAW | CX CBS'}),
     'NAMIBIA': ('W*3 WB S', {
         'ETOSHA': 'T | SH W', 'FISH_RIVER': 'K | L W', 'NAMIB': 'M | R W', 'SKELETON_COAST': 'S | WB OM'}),
-    'GHANA': ('GR*3 AS', {'GOLD_COAST': 'CR | WR GR'}),
+    'GHANA': ('GR*3 GT*2 GW GE AS', {'GOLD_COAST': 'CR | WR GR'}),
     'NIGERIA': ('LSD KJA APP ABJ KAN', {
         'LAGOS': 'KJA,APP,LSD,EKY | AAA', 'OBUDU': 'BKW | CAL', 'ZUMA_ROCK': 'ABJ,RBC | SUL'}),
     'CAMEROON': ('CE*2 LT*2', {'MOUNT_CAMEROON': 'SW | LT CE'}),
     'SENEGAL': ('DK', {'DAKAR': 'DK | TH', 'PINK_LAKE': 'DK | TH'}),
-    'ANGOLA': ('LD', {'KALANDULA': 'MJ | LD', 'MOON_VIEWPOINT': 'LD | BO'}),
+    'ANGOLA': ('LDA', {'KALANDULA': 'MJE | LDA', 'MOON_VIEWPOINT': 'LDA | BGO'}),
     'MOZAMBIQUE': ('MC*3 MP', {'BAZARUTO': 'IB | MC', 'ILHA_DE_MOCAMBIQUE': 'NP | ZA'}),
-    'MADAGASCAR': ('T*4 M H F', {'BAOBAB_AVENUE': 'M | T', 'TSINGY': 'H | M T'}),
+    'MADAGASCAR': ('T*4 M F A', {'BAOBAB_AVENUE': 'U | T', 'TSINGY': 'M | U T'}),
     'ETHIOPIA': ('AA*3 OR', {'DANAKIL': 'AF | TG', 'ETHIOPIAN_HIGHLANDS': 'AM | AA', 'HARAR': 'HR | OR DR',
                              'LALIBELA': 'AM | AA'}),
     'MALAWI': ('BT LL MZ', {'LAKE_MALAWI': 'MH | BT LL'}),
