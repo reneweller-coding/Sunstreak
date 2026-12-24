@@ -65,3 +65,13 @@ place DUBAI | DUBAI | UAE | HAZE
     p GLASS_TOWER 0.04 30 250
     c C8C8C0
     p DATE_PALM 0.2 3 12
+    # Real cities B
+    town
+    sea 1 0 -3
+    water 1E86A8
+    p FLAT_HOUSE 0.22 4 40
+    c E0CCA4 8A6A48
+    landmark DUBAI_NEEDLE 100 130 0.55
+    floating
+    landmark DUBAI_SAIL_HOTEL 80 120 0.4
+    floating

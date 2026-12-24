@@ -100,3 +100,8 @@ SLABS | place:MIYAJIMA | A8A094 7E776C | size=0.7
 SETTS | place:NAGANO | A09C94 706C66 | size=0.4
 SLABS | place:HANOK_VILLAGE | B0A490 857A68 | size=0.6
 SETTS | place:GILAN | A89878 76684E | size=0.4
+
+# Real cities B
+EARTH    | place:YAMOUSSOUKRO | B0603C 8A4228 | size=1.0
+SLABS    | place:DUBAI, place:DOHA | D8CCB0 BCAE90 | size=0.6
+SETTS    | place:HARAR, place:KATHMANDU_VALLEY | A08068 7A6050 | size=0.6
