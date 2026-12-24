@@ -109,6 +109,16 @@ public:
     void quadV( const Vector3 p[4], const Color col[4], const Mat mat[4] );
 
     /**
+     * @brief quadV() for a surface whose second texture coordinates are its own (the pavements: where each corner lies
+     *        along and across its street, in place of shade and sway).
+     * @param[in] p    the four corners
+     * @param[in] col  their colours
+     * @param[in] mat  their materials
+     * @param[in] uv2  their second coordinates
+     */
+    void quadSecond( const Vector3 p[4], const Color col[4], const Mat mat[4], const Vector2 uv2[4] );
+
+    /**
      * @brief Adds a quad as two triangles (a-b-c and a-c-d).
      * @param[in] a    first corner
      * @param[in] b    second corner
