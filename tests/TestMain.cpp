@@ -4510,7 +4510,7 @@ int main( int argc, char **argv )
             // beside some of these woods (src/Fields.h) what its fields add: up to 2500 triangles up close, 700 from afar.
             const size_t before = date > 0.2f ? 12101 : 11829;
             check( most > 0 && most <= before * 11 / 10 + 2500 && mostFar <= 7219 * 11 / 10 + 700,
-                   "the heaviest forest chunk grew by a tenth at most" );
+                   "the heaviest forest chunk grew by a tenth and its fields at most" );
         }
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.
