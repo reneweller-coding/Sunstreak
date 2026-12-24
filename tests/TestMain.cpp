@@ -4489,9 +4489,11 @@ int main( int argc, char **argv )
             }
             std::printf( "      CHUNK date %.2f: heaviest %zu triangles up close, %zu from afar, mean %zu\n",
                          static_cast<double>( date ), most, mostFar, all / 60 );
-            // At most a tenth more than before the new plants (4ff83d3, the same test there).
+            // At most a tenth more than before the new plants (4ff83d3, the same test there), and since the farmland
+            // beside some of these woods (src/Fields.h) what its fields add: up to 2500 triangles up close, 700 from afar.
             const size_t before = date > 0.2f ? 12101 : 11829;
-            check( most > 0 && most <= before * 11 / 10 && mostFar <= 7219 * 11 / 10, "the heaviest forest chunk grew by a tenth at most" );
+            check( most > 0 && most <= before * 11 / 10 + 2500 && mostFar <= 7219 * 11 / 10 + 700,
+                   "the heaviest forest chunk grew by a tenth at most" );
         }
     }
     {   // Street and village life: where each scene belongs, that it keeps off the road, the caps.

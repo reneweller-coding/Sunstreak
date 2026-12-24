@@ -966,23 +966,38 @@ void Models::buildProps()
         m.blob( Vector3{ 4.0f, 0.3f, 1.0f }, Vector3{ 1.0f, 0.6f, 0.8f }, stone, 231, 0.5f );
     }
     for ( int v = 0; v < 2; ++v )
-    {   // Dry stone wall, 5 m along the road: low, narrow, stone by stone of uneven height, leaning in to its top.
-        MeshBuilder &m = add( PropKindE::STONE_WALL, 0.0f );
-        float        z = -2.55f;
-        for ( int i = 0; z < 2.5f; ++i )
+    {   // Dry stone wall along the road: one closed body, its top a zigzag of stones, each length of it its own shade.
+        MeshBuilder  &m = add( PropKindE::STONE_WALL, 0.0f );
+        constexpr int Parts = 9;
+        auto          high = [v]( int i )
+        { return i == 0 || i == Parts ? 0.6f : ( i % 2 ? 0.64f : 0.55f ) + 0.02f * static_cast<float>( ( i * 5 + v ) % 3 ); };
+        for ( int i = 0; i < Parts; ++i )
         {
+            const float z0 = -2.75f + 5.5f * static_cast<float>( i ) / Parts, z1 = -2.75f + 5.5f * static_cast<float>( i + 1 ) / Parts;
             const int   k = i * 7 + v * 3;
-            const float end = std::min( 2.55f, z + 0.45f + 0.09f * static_cast<float>( k % 5 ) );
-            const float high = 0.4f + 0.055f * static_cast<float>( ( k * 3 ) % 5 ), lean = 0.03f * static_cast<float>( k % 3 - 1 );
-            const Color c = rgb( 146 + 6 * ( k % 5 ), 140 + 6 * ( k % 4 ), 118 + 5 * ( k % 3 ) );
-            const Vector3 f[4] = { { -0.2f + lean, 0, z }, { 0.2f + lean, 0, z }, { 0.2f + lean, 0, end }, { -0.2f + lean, 0, end } };
-            const Vector3 t[4] = { { -0.11f, high, z + 0.09f }, { 0.11f, high - 0.04f, z + 0.09f }, { 0.11f, high, end - 0.09f },
-                                   { -0.11f, high + 0.04f, end - 0.09f } };
-            for ( int s = 0; s < 4; ++s )
-                m.quad( f[s], f[( s + 1 ) % 4], t[( s + 1 ) % 4], t[s], scaleColor( c, s % 2 ? 1.0f : 0.92f ) );
-            m.quad( t[0], t[1], t[2], t[3], scaleColor( c, 1.14f ) );
-            z = end;
+            const Color c = rgb( 150 + 2 * ( k % 4 ), 142 + 2 * ( k % 3 ), 118 + 2 * ( k % 5 ) );
+            for ( float s : { -1.0f, 1.0f } )
+            {
+                // Two courses of stones, the upper one shaded apart from the lower.
+                m.quad( Vector3{ s * 0.22f, 0, z0 }, Vector3{ s * 0.22f, 0, z1 }, Vector3{ s * 0.18f, 0.3f, z1 }, Vector3{ s * 0.18f, 0.3f, z0 },
+                        scaleColor( c, 0.94f ) );
+                m.quad( Vector3{ s * 0.18f, 0.3f, z0 }, Vector3{ s * 0.18f, 0.3f, z1 }, Vector3{ s * 0.13f, high( i + 1 ), z1 },
+                        Vector3{ s * 0.13f, high( i ), z0 }, c );
+                // The joints between the stones: dark, slanting, not above one another in the two courses.
+                const float a = lerpf( z0, z1, 0.2f + 0.1f * static_cast<float>( k % 3 ) ), b = lerpf( z0, z1, 0.65f + 0.1f * static_cast<float>( k % 2 ) );
+                const Color joint = scaleColor( c, 0.55f );
+                m.quad( Vector3{ s * 0.225f, 0, a }, Vector3{ s * 0.225f, 0, a + 0.04f }, Vector3{ s * 0.186f, 0.3f, a + 0.1f },
+                        Vector3{ s * 0.186f, 0.3f, a + 0.06f }, joint );
+                m.quad( Vector3{ s * 0.186f, 0.3f, b }, Vector3{ s * 0.186f, 0.3f, b + 0.04f }, Vector3{ s * 0.14f, 0.52f, b - 0.04f },
+                        Vector3{ s * 0.14f, 0.52f, b - 0.08f }, joint );
+                m.quad( Vector3{ s * 0.186f, 0.29f, z0 }, Vector3{ s * 0.186f, 0.29f, z1 }, Vector3{ s * 0.184f, 0.32f, z1 },
+                        Vector3{ s * 0.184f, 0.32f, z0 }, joint );
+            }
+            m.quad( Vector3{ -0.13f, high( i ), z0 }, Vector3{ -0.13f, high( i + 1 ), z1 }, Vector3{ 0.13f, high( i + 1 ), z1 },
+                    Vector3{ 0.13f, high( i ), z0 }, scaleColor( c, 1.16f ) );
         }
+        for ( float z : { -2.75f, 2.75f } )
+            m.quad( Vector3{ -0.22f, 0, z }, Vector3{ 0.22f, 0, z }, Vector3{ 0.13f, 0.6f, z }, Vector3{ -0.13f, 0.6f, z }, rgb( 140, 134, 114 ) );
     }
     for ( int v = 0; v < 2; ++v )
     {   // Red cabins.

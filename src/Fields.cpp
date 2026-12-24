@@ -19,6 +19,7 @@
 #include "raylib.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
@@ -238,7 +239,98 @@ void onlyRice( PlantChoice &choice )
     choice = rice;
 }
 
+/**
+ * @brief The line that grows grass where nothing is ploughed.
+ * @param[in] alpine  an alpine meadow with flowers, else a plain one
+ * @return it
+ */
+const PlantLine *grassLine( bool alpine )
+{
+    static const std::array<PlantLine, 2> lines = []
+    {
+        std::array<PlantLine, 2> made;
+        for ( size_t k = 0; k < 2; ++k )
+        {
+            const char *name = k ? "alpine" : "meadow";
+            made[k].m_name = name;
+            made[k].m_crop = true;
+            for ( size_t l = 0; l < cropLooks().size(); ++l )
+                if ( std::strcmp( cropLooks()[l].m_name, name ) == 0 ) made[k].m_look = static_cast<int>( l );
+        }
+        return made;
+    }();
+    return &lines[alpine ? 1 : 0];
+}
+
+/**
+ * @brief Whether a crop wants the plough (what stays on a slope does not: grass, orchards, vines, tea, olives, rice).
+ * @param[in] look  the crop
+ * @return true if it does
+ */
+bool arable( const CropLook &look )
+{
+    if ( look.m_form == CropFormE::MEADOW || look.m_form == CropFormE::ORCHARD || look.m_form == CropFormE::PALMS ||
+         look.m_form == CropFormE::FLOODED || look.m_form == CropFormE::CUSHIONS )
+        return false;
+    for ( const char *stays : { "vines", "tea", "olives", "agave", "rice", "lavender", "coffee", "bananas", "oil_palms", "cranberry",
+                               "vanilla", "cardamom", "wasabi", "taro", "dragon" } )
+        if ( std::strncmp( look.m_name, stays, std::strlen( stays ) ) == 0 ) return false;
+    return true;
+}
+
+/**
+ * @brief Takes the plough off land too steep or too high for it: slopes beyond 12 percent everywhere (terraces
+ *        excepted), and above 900 m in the mountains of Europe all but a few potato and rye strips near the road.
+ * @param[in]     track  the road
+ * @param[in]     d      the place
+ * @param[in,out] field  the field, with its crop picked
+ */
+void leaveUnploughed( const Track &track, const BiomeDef &d, Field &field )
+{
+    if ( !field.m_crop || field.m_layout == FieldLayoutE::TERRACES || field.m_layout == FieldLayoutE::PADDIES ) return;
+    const CropLook &look = cropLooks()[static_cast<size_t>( field.m_crop->m_look )];
+    if ( !arable( look ) ) return;
+    // The steepest of its bands, at its first segment and a little further on: the same from every spot of the field.
+    float steep = 0.0f;
+    for ( long j : { field.m_first, std::min( field.m_last, field.m_first + 12 ) } )
+    {
+        const Segment &seg = track.segment( j );
+        const Terrain &terrain = d.m_terrain;
+        const float    edge = seg.m_halfWidth + RumbleWidth + ShoulderWidth, side = field.m_side < 0 ? -1.0f : 1.0f;
+        float          before = World::terrainHeight( track, j, side * ( edge + LandOffsets[field.m_band0] ), terrain, edge );
+        for ( int k = field.m_band0; k <= field.m_band1; ++k )
+        {
+            const float after = World::terrainHeight( track, j, side * ( edge + LandOffsets[k + 1] ), terrain, edge );
+            steep = std::max( steep, std::abs( after - before ) / ( LandOffsets[k + 1] - LandOffsets[k] ) );
+            before = after;
+        }
+    }
+    static const Where mountains = []
+    {
+        Where w;
+        parseWhere( "country:SWITZERLAND, AUSTRIA, LIECHTENSTEIN, NORWAY, SCOTLAND, ANDORRA, SLOVENIA", w );
+        return w;
+    }();
+    const bool highLand = field.m_layout == FieldLayoutE::ALPINE || whereFits( mountains, d.m_is );
+    const bool high = highLand && ( track.segment( field.m_first ).m_pos.m_y > 900.0 || d.m_altitude > 900.0f );
+    const bool strip = field.m_band0 == FieldFirstBand && field.m_hash % 6 == 0 &&
+                       ( std::strncmp( look.m_name, "potatoes", 8 ) == 0 || std::strcmp( look.m_name, "rye" ) == 0 );
+    if ( steep <= 0.12f && ( !high || strip ) ) return;
+    field.m_crop = d.m_climate == ClimateE::ARID ? nullptr : grassLine( highLand );
+}
+
 }   // namespace
+
+bool fieldWildHedges( const PlaceIs &place )
+{
+    static const Where wild = []
+    {
+        Where w;
+        parseWhere( "country:IRELAND, NORTHERN IRELAND, region:FRANCE/BRITTANY", w );
+        return w;
+    }();
+    return whereFits( wild, place );
+}
 
 bool inVillage( uint64_t seed, long j )
 {
@@ -328,6 +420,8 @@ bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, lon
     out.m_edge = rule->m_edge;
     out.m_hash = own64;
     out.m_rule = rule;
+    out.m_side = side;
+    out.m_wildHedge = fieldWildHedges( d.m_is );
     out.m_month = monthOf( seasons.dateAt( static_cast<double>( out.m_first ) * SegmentLength ) );
     if ( !wild && d.m_country )
     {
@@ -340,6 +434,7 @@ bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, lon
         // Paddies grow rice where the month has any.
         if ( out.m_layout == FieldLayoutE::PADDIES ) onlyRice( choice );
         out.m_crop = pickPlant( choice, hashFloat( own64, 2 ) );
+        leaveUnploughed( track, d, out );
         // Greenhouses and farmsteads take the whole field: nothing grows on it.
         out.m_farm = out.m_layout == FieldLayoutE::TERRACES ? nullptr : farmFor( d.m_is, out, true );
         if ( out.m_farm && out.m_farm->m_spot != FarmSpotE::ROWS ) out.m_crop = nullptr;

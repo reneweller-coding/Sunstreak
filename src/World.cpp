@@ -4018,6 +4018,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
                 uint64_t variant = pr.m_variant >= 0 ? static_cast<uint64_t>( pr.m_variant )
                                                      : hash64( key + 6 + static_cast<uint64_t>( j ) );
+                // Hedges clipped, or wild with blossom where the country lets them grow (the fourth and fifth form).
+                if ( kind == PropKindE::HEDGE ) variant = fieldWildHedges( rule.m_is ) ? 3 + variant % 2 : variant % 3;
                 // Warning signs in the country's shape: a yellow diamond, a white or a yellow triangle bordered red, a yellow
                 // one bordered black.
                 static const uint64_t warnShape[] = { 5, 10, 0, 15 };
@@ -4678,7 +4680,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const PropRule &pr = rule.m_props[r];
                 if ( built && plots.has( r ) ) continue;
                 const uint64_t key = seed ^ ( sideKey * 31 + r * 7919 );
-                const float    h0 = hashFloat( key, static_cast<uint64_t>( j ) );
+                // (Walls and hedges are drawn for by runs of eight segments, so that they stand unbroken.)
+                const bool     run = pr.m_kind == PropKindE::STONE_WALL || pr.m_kind == PropKindE::HEDGE;
+                const float    h0 = hashFloat( key, static_cast<uint64_t>( run ? j / 8 : j ) );
                 if ( pr.m_perStage > 0 )
                 {   // A landmark stands at a few fixed spots per stage, not by chance.
                     bool spot = false;
@@ -5000,7 +5004,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const float     la0 = ra.m_lateral[si][k], la1 = ra.m_lateral[si][k + 1], lb0 = rb.m_lateral[si][k];
                     const float     nominal = LandOffsets[k + 1] - LandOffsets[k];
                     // The road side of a tall crop shows single plants.
-                    if ( look.m_edge != CropEdgeE::NONE && k == field.m_band0 && k == 1 )
+                    // (Sunflowers bring their own front row, fieldCropAppend().)
+                    if ( look.m_edge == CropEdgeE::STALKS && k == field.m_band0 && k == 1 )
                         for ( int i = 0; i < 3 && plantBudget > 0; ++i )
                         {
                             const uint64_t key = static_cast<uint64_t>( j ) * 16 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 7919;

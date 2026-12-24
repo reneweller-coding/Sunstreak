@@ -1632,6 +1632,7 @@ void Models::buildWorldProps()
     // lengths that rise and fall a little.
     auto roundRow = []( MeshBuilder &m, float x, float half, float foot, float high, Color top, Color side, int seed )
     {
+        const size_t first = m.vertexCount();
         for ( int i = 0; i < 4; ++i )
         {
             const float z0 = -2.9f + 1.45f * static_cast<float>( i ), z1 = z0 + 1.45f;
@@ -1652,6 +1653,9 @@ void Models::buildWorldProps()
                 m.tri( Vector3{ x + half, foot, z }, Vector3{ x, h, z }, Vector3{ x + half * 0.8f, h * 0.78f, z }, side );
             }
         }
+        // Rounded off and broken into leaves.
+        m.smoothNormals( first, 75.0f );
+        m.leaves( first );
     };
     for ( int v = 0; v < 2; ++v )
     {   // Vineyard: four rows on posts and wires, parallel to the road.
@@ -2769,35 +2773,57 @@ void Models::buildWorldProps()
         m.cylinder( Vector3{ 0, 2.1f, 0 }, 1.6f, 0.05f, 0.6f, 8, keyA( 1.0f ), {}, 0.2f * v );
         for ( float z : { -1.0f, 1.0f } ) m.box( Vector3{ 0.8f, 0.3f, z }, Vector3{ 0.9f, 0.08f, 0.35f }, white );
     }
-    for ( int v = 0; v < 3; ++v )
-    {   // Hedgerow: one long body with an uneven top that joins its neighbours; in one of three a small tree.
+    for ( int v = 0; v < 5; ++v )
+    {   // Hedgerow: one long leafy body with a rounded top that joins its neighbours. Forms 0 to 2 are clipped (the third
+        // with a small tree), 3 and 4 grow wild and blossom.
         MeshBuilder &m = add( PropKindE::HEDGE, 0.0f, FacingE::ALONG );
-        constexpr int Parts = 6;
-        auto          top = [v]( int i ) { return i == 0 || i == Parts ? 1.3f : 1.1f + 0.2f * static_cast<float>( ( i * 3 + v * 2 ) % 4 ); };
-        auto          wide = [v]( int i ) { return i == 0 || i == Parts ? 0.55f : 0.45f + 0.1f * static_cast<float>( ( i + v ) % 3 ); };
-        for ( int i = 0; i < Parts; ++i )
+        constexpr int Parts = 5;
+        const bool    wild = v >= 3;
+        // (Its ends slope down and draw in, so that no flat end wall shows where one meets the next.)
+        auto          top = [v, wild]( int i )
+        { return !wild ? ( i == 0 || i == Parts ? 0.95f : 1.3f ) : i == 0 || i == Parts ? 1.0f : 1.15f + 0.28f * static_cast<float>( ( i * 3 + v ) % 4 ); };
+        auto wide = [v, wild]( int i ) { return i == 0 || i == Parts ? 0.34f : !wild ? 0.58f : 0.55f + 0.14f * static_cast<float>( ( i + v ) % 3 ); };
+        static const float across[5] = { 1.0f, 0.95f, 0.0f, -0.95f, -1.0f }, up[5] = { 0.0f, 0.78f, 1.0f, 0.78f, 0.0f };
+        const size_t       first = m.vertexCount();
+        // The flanks first: dappled but whole, so that looking along a hedge one does not see through it.
+        for ( int crown = 0; crown < 2; ++crown )
         {
-            const float z0 = -2.9f + 5.8f * static_cast<float>( i ) / Parts, z1 = -2.9f + 5.8f * static_cast<float>( i + 1 ) / Parts;
-            const Color c = rgb( 58 + 5 * ( ( i + v ) % 3 ), 100 + 7 * ( ( i * 2 + v ) % 3 ), 46 );
-            for ( float s : { -1.0f, 1.0f } )
+            const size_t from = m.vertexCount();
+            for ( int i = 0; i < Parts; ++i )
             {
-                m.quad( Vector3{ s * wide( i ), 0, z0 }, Vector3{ s * wide( i + 1 ), 0, z1 }, Vector3{ s * wide( i + 1 ), top( i + 1 ) * 0.75f, z1 },
-                        Vector3{ s * wide( i ), top( i ) * 0.75f, z0 }, c );
-                m.quad( Vector3{ s * wide( i ), top( i ) * 0.75f, z0 }, Vector3{ s * wide( i + 1 ), top( i + 1 ) * 0.75f, z1 },
-                        Vector3{ 0, top( i + 1 ), z1 }, Vector3{ 0, top( i ), z0 }, scaleColor( c, 1.18f ) );
+                const float z0 = -2.9f + 5.8f * static_cast<float>( i ) / Parts, z1 = -2.9f + 5.8f * static_cast<float>( i + 1 ) / Parts;
+                const Color c = rgb( 60 + 4 * ( ( i + v ) % 3 ), 104 + 5 * ( ( i * 2 + v ) % 3 ), 46 );
+                for ( int k = crown ? 1 : 0; k < 4; k += crown ? 1 : 3 )
+                {
+                    if ( crown && k == 3 ) break;
+                    m.quad( Vector3{ across[k] * wide( i ), up[k] * top( i ), z0 }, Vector3{ across[k] * wide( i + 1 ), up[k] * top( i + 1 ), z1 },
+                            Vector3{ across[k + 1] * wide( i + 1 ), up[k + 1] * top( i + 1 ), z1 },
+                            Vector3{ across[k + 1] * wide( i ), up[k + 1] * top( i ), z0 }, scaleColor( c, crown ? 1.16f : 1.0f ),
+                            crown ? Mat{} : Mat{ -0.09f, 0.0f } );
+                }
             }
+            if ( crown ) m.leaves( from );
         }
         for ( float z : { -2.9f, 2.9f } )
-        {
-            m.tri( Vector3{ -0.55f, 0, z }, Vector3{ -0.55f, 0.97f, z }, Vector3{ 0, 1.3f, z }, rgb( 56, 96, 44 ) );
-            m.tri( Vector3{ -0.55f, 0, z }, Vector3{ 0, 1.3f, z }, Vector3{ 0.55f, 0, z }, rgb( 56, 96, 44 ) );
-            m.tri( Vector3{ 0.55f, 0, z }, Vector3{ 0, 1.3f, z }, Vector3{ 0.55f, 0.97f, z }, rgb( 56, 96, 44 ) );
-        }
+            for ( int k = 1; k < 4; ++k )
+                m.tri( Vector3{ across[0] * 0.34f, 0, z }, Vector3{ across[k] * 0.34f, up[k] * top( 0 ), z },
+                       Vector3{ across[k + 1] * 0.34f, up[k + 1] * top( 0 ), z }, rgb( 66, 112, 50 ), Mat{ -0.09f, 0.0f } );
         if ( v == 2 )
         {
             m.tube( Vector3{ 0, 0, 0.4f }, Vector3{ 0, 2.6f, 0.4f }, 0.14f, 4, rgb( 92, 72, 54 ) );
             m.blob( Vector3{ 0, 3.3f, 0.4f }, Vector3{ 1.5f, 1.3f, 1.6f }, rgb( 70, 112, 48 ), 1371, 0.35f );
+            m.leaves( m.vertexCount() - 60 );
         }
+        m.smoothNormals( first, 80.0f );
+        if ( wild )
+            for ( int i = 0; i < 14; ++i )
+            {
+                const float   z = -2.6f + 0.39f * static_cast<float>( i ), x = 0.45f * static_cast<float>( ( i * 5 + v ) % 3 - 1 );
+                const float   y = 1.2f + 0.14f * static_cast<float>( ( i * 7 ) % 3 ) - std::abs( x ) * 0.45f;
+                const Color   bloom = ( i + v ) % 3 == 0 ? rgb( 236, 140, 170 ) : rgb( 244, 244, 232 );
+                const Vector3 p = { x * 1.1f, y, z };
+                m.tri( Vector3{ p.x, p.y, p.z - 0.11f }, Vector3{ p.x, p.y + 0.13f, p.z }, Vector3{ p.x, p.y, p.z + 0.11f }, bloom );
+            }
     }
     {   // White ranch fence.
         MeshBuilder &m = add( PropKindE::RANCH_FENCE, 0.0f, FacingE::ALONG );
