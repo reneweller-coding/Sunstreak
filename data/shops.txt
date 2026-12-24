@@ -646,3 +646,6 @@ home | place:DJENNE | doors=STUDDED*3,PANEL windows=LATTICE,SHUTTER extras=BENCH
 home | place:LAMU, place:ZANZIBAR | doors=STUDDED*6,PANEL windows=LATTICE*2,SHUTTER extras=LAMP,BENCH*4,POTS colours=5A2E14/C89858,6A3A1A/E0C890 stone=C8B898,E4DCC8 plinth=0.8 arch=0.7
 home | place:ILHA_DE_MOCAMBIQUE | doors=PANEL*3,STUDDED windows=SHUTTER*3,SILL extras=LAMP,PLATE,BENCH,POTS colours=1E6A70/F6F2E8,6A2A20/F6F2E8 stone=F6F2E8 plinth=0.6 arch=0.6
 home | place:MARDIN | doors=STUDDED*3,CARRIAGE*2,PANEL windows=BARS*2,SHUTTER extras=LAMP,PLATE,POTS*2 colours=5A3A1E/E8CC90 stone=EAD0A0,C89C60 plinth=0.8 arch=0.95
+
+# World cities E
+look | place:NASHVILLE | lang=usen signs=NEON*4,PAINTED,WALL colours=1A1420/FF4A9A,1A1420/38E8C0,7A1E22/F8E8B0,20242A/FFD040 awning=0.25 shade=PLAIN door=WOOD,GLASS goods=0.4 extra=SOUVENIRS

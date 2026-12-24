@@ -135,3 +135,15 @@ SLABS    | place:LJUBLJANA | D4CCBA ACA490 | size=0.8
 SLABS    | place:BELGRADE, place:BUCHAREST | B8B2A8 969088 | size=0.5
 SETTS    | place:SARAJEVO | B4A890 887C68 | size=0.3
 CHECKER  | place:BAKU | D8C8A4 BCA884 | size=0.6
+
+# World cities E
+BRICK    | place:BOSTON        | A85A44 7A3C30 | size=0.45
+CONCRETE | place:HOUSTON       | BEBAB0 A29E94 | size=1.8
+CONCRETE | place:DETROIT       | A8A49A 86827A | size=1.5
+BRICK    | place:NASHVILLE     | 9C5844 723828 | size=0.5
+CONCRETE | place:VANCOUVER     | B4B4AE 8C8E8A | size=1.2
+SLABS    | place:GUADALAJARA   | D0A088 A87C68 | size=0.6
+SLABS    | place:PANAMA_CITY   | C8BCA4 A09480 | size=0.6
+SETTS    | place:SANTO_DOMINGO | BCA888 908064 | size=0.4
+HEX      | place:MEDELLIN      | B48870 8A6450 | size=0.4
+CHECKER  | place:MONTEVIDEO    | C4C0B4 9C988C | size=0.5

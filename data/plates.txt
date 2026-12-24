@@ -1349,3 +1349,6 @@ code place:WARSAW | WA:300 WB:200 WE:150 WI:200 WX:150
 code place:BELGRADE | BG:1000
 code place:LJUBLJANA | LJ:1000
 code place:BUCHAREST | B:1000
+
+# World cities E
+code place:MONTEVIDEO | S

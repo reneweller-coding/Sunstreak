@@ -2,130 +2,250 @@
 
 place BOSTON | BOSTON | USA | GOLDEN | MASSACHUSETTS
     town
-    land 7E9258 748850 88946A
+    pollution 35
+    sea 0 1 -3
+    water 33586E
+    land 62804A 58764A 707A70
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.35 0.35 0.3
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.2 BEAM 8A8478
+    p ROW_HOUSES 0.22 4 40
+    c A04A38 4A4E54
+    p GLASS_TOWER 0.015 70 220
+    p BROADLEAF 0.07 3 40
+    c 5E8A3C
+    landmark BOSTON_STATE_HOUSE 40 60
+    landmark BOSTON_WHITE_STEEPLE 26 40
+    landmark BOSTON_HARBOUR_SHIP 24 40
+    floating
+    p SAILBOAT 0.008 60 250
+    floating
+    scatter HOT_DOG_CART 0.008 5 9
+    scatter US_FIRE_HYDRANT 0.01 3 6
+    scatter STREET_CLOCK 0.005 4 8
+    scatter BENCH_IRON 0.012 4 10
 
 place HOUSTON | HOUSTON | USA | HAZE | TEXAS
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 48
+    land 6A8A46 60803E 8A9066
+    drive 4 1.5 0.98 1
+    bends 0.2 0.2 0.05
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.08 4 30
+    c C8A080 7A6A60
+    p FLAT_HOUSE 0.1 12 70
+    c E4E0D4 5A5E64
+    p GLASS_TOWER 0.09 30 220
+    c 7A9AB0
+    p OAK 0.14 3 40
+    c 4A6A32
+    landmark HOUSTON_GREAT_DOME 65 80
+    landmark HOUSTON_MOON_ROCKET 35 55
+    scatter LIVE_OAK_MOSS 0.02 8 30
+    scatter SPANISH_MOSS_OAKS 0.008 12 40
+    scatter FOOD_TRUCK_POD 0.006 9 18
+    scatter US_RURAL_MAILBOXES 0.01 4 7
 
 place DETROIT | DETROIT | USA | DUSK | MICHIGAN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 45
+    sea 0 1 -4
+    fresh
+    water 3A5E6E
+    land 66824A 5E7846 747A70
+    drive 4 1.5 0.98 1
+    bends 0.2 0.25 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 40
+    c 9A4A38 4A4448
+    p GLASS_TOWER 0.04 40 220
+    p BROADLEAF 0.07 3 40
+    c 6A8A38
+    landmark DETROIT_GLASS_TOWERS 50 70
+    landmark DETROIT_RIVER_BRIDGE 70 110
+    floating
+    landmark DETROIT_RING_FOUNTAIN 28 40
+    scatter HOT_DOG_CART 0.008 5 9
+    scatter SCHOOL_BUS 0.004 7 12
+    scatter US_FIRE_HYDRANT 0.012 3 6
+    scatter STREET_CLOCK 0.005 4 8
 
 place NASHVILLE | NASHVILLE | USA | NIGHT | TENNESSEE
     town
-    land 7E9258 748850 88946A
+    pollution 35
+    land 5E8044 54763E 747A60
+    ranges 1E2A40 34425E 3
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.35 0.35 0.3
+    hills 12 3 3
+    lamps 24
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    c A0503C 3A3438
+    p FLAT_HOUSE 0.04 16 60
+    c 5A6A78 3A3C42
+    p GLASS_TOWER 0.025 70 220
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 4A7034
+    landmark NASHVILLE_PARTHENON 45 70
+    landmark NASHVILLE_HORNED_TOWER 70 110
+    scatter FOOD_TRUCK_POD 0.006 9 16
+    scatter HOT_DOG_CART 0.008 5 9
+    scatter US_FIRE_HYDRANT 0.01 3 6
+    scatter STREET_CLOCK 0.004 4 8
 
 place VANCOUVER | VANCOUVER | CANADA | MORNING | BRITISH COLUMBIA
     town
-    land 7E9258 748850 88946A
+    pollution 20
+    sea 0 1 -3
+    water 2E5E70
+    land 4E7444 466C40 6E7A70
+    ranges 3A5266 EEF3F8 13
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.35 0.35 0.3
+    hills 14 5 -2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    bridges 0.2 BEAM 9A9A94
+    p GLASS_TOWER 0.14 14 120
+    c 5CA898
+    p FLAT_HOUSE 0.1 9 45
+    c 5A7A8A 4A4E54
+    p PINE 0.08 8 60
+    p BROADLEAF 0.08 3 40
+    c 4E8A3C
+    landmark VANCOUVER_SAILS 40 60
+    floating
+    landmark VANCOUVER_LIONS_BRIDGE 100 150
+    floating
+    p SAILBOAT 0.012 40 220
+    floating
+    scatter FOOD_TRUCK_POD 0.004 9 16
+    scatter BENCH_WOOD 0.015 4 10
+    scatter STREET_CLOCK 0.004 4 8
 
 place GUADALAJARA | GUADALAJARA | MEXICO | GOLDEN | JALISCO
     town
-    land 7E9258 748850 88946A
+    cobbles
+    pollution 45
+    land 8A8A50 807E48 9A8A70
+    ranges 6A6470 9A94A0 5
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.25 0.3 0.2
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.22 4 40
+    c D89C80 A8503C
+    p BROADLEAF 0.05 3 30
+    c 5E8A34
+    p PALM 0.03 3 30
+    landmark GUADALAJARA_CATHEDRAL 35 55
+    landmark GUADALAJARA_HOSPICE_DOME 30 48
+    scatter PLAZA_FOUNTAIN 0.006 8 16
+    scatter ELOTES_CART 0.01 4 8
+    scatter PALETA_CART 0.008 4 8
+    scatter MARIACHI_BAND 0.008 5 10
 
 place PANAMA_CITY | PANAMA CITY | PANAMA | TROPICAL
     town
-    land 7E9258 748850 88946A
+    pollution 30
+    sea 0 1 -3
+    water 2A7A88
+    land 4E8A3C 468036 8A8A6A
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.35 0.25
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.18 4 30
+    c F0E0C0 A8503C
+    p GLASS_TOWER 0.07 40 250
+    c 6A9AB8
+    p PALM 0.08 2 25
+    landmark PANAMA_TWISTED_TOWER 70 120
+    landmark PANAMA_OLD_TOWER 28 42
+    p SHIP 0.004 150 350
+    floating
+    scatter FRUIT_CUP_CART 0.008 4 8
+    scatter STRAW_HAT_STALL 0.008 5 9
+    scatter DIABLO_ROJO_BUS 0.004 7 12
+    scatter ROYAL_PALMS 0.008 8 24
 
 place SANTO_DOMINGO | SANTO DOMINGO | DOMINICAN REPUBLIC | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    cobbles
+    pollution 35
+    sea 0 1 -5
+    water 1E86A0
+    land 5A8C3C 508036 9A9070
+    drive 2 1.0 0.97 0
+    bends 0.3 0.35 0.25
+    lamps 28
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.22 4 40
+    c D8B888 A8503C
+    p PALM 0.09 2 25
+    p BROADLEAF 0.03 4 40
+    c 4E8A34
+    landmark SANTO_DOMINGO_CATHEDRAL 26 40
+    landmark SANTO_DOMINGO_RIVER_FORT 30 48
+    p SAILBOAT 0.006 60 250
+    floating
+    scatter EMPANADA_STALL 0.008 4 8
+    scatter FRUIT_CUP_CART 0.008 4 8
+    scatter CARIBBEAN_MINIBUS 0.004 7 12
+    scatter BREADFRUIT_TREE 0.01 8 28
 
 place MEDELLIN | MEDELLIN | COLOMBIA | MORNING | ANTIOQUIA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 50
+    land 4A8038 427432 6A7A50
+    ranges 3A5A48 6E8C86 14
+    drive 3 1.1 0.97 4
+    bends 0.45 0.45 0.45
+    hills 50 24 14
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.22 4 90
+    c B05C3C 8A4A34
+    p PANEL_BLOCK 0.04 24 160
+    c B05C3C
+    p BROADLEAF 0.08 3 60
+    c 3E7A30
+    p PALM 0.03 3 30
+    landmark MEDELLIN_CABLE_CARS 24 34
+    landmark MEDELLIN_HILL_VILLAGE 60 90
+    scatter CHIVA_BUS 0.004 7 12
+    scatter EMPANADA_STALL 0.008 4 8
+    scatter FRUIT_CUP_CART 0.008 4 8
+    scatter ROYAL_PALMS 0.006 10 30
 
 place MONTEVIDEO | MONTEVIDEO | URUGUAY | OVERCAST
     town
-    land 7E9258 748850 88946A
+    pollution 25
+    sea 0 1 -3
+    fresh
+    silt 0.25
+    water 6A7468
+    land 6A804A 627846 7A7C70
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.3 0.3 0.15
+    lamps 28
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c DCD0B4 7A746A
+    p PANEL_BLOCK 0.015 30 160
+    c D8D0C0
+    p BROADLEAF 0.09 3 30
+    c 6A8A40
+    p PALM 0.02 4 20
+    landmark MONTEVIDEO_PALACE 40 65
+    landmark MONTEVIDEO_FORTRESS 70 110
+    scatter PARRILLA_GRILL 0.008 5 9
+    scatter BENCH_IRON 0.014 4 9
+    scatter STREET_CLOCK 0.005 4 8
+    scatter LIDO_UMBRELLA_ROWS 0.004 12 30

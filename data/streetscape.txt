@@ -425,3 +425,22 @@ tree       | place:LJUBLJANA | WILLOW*2 LINDEN PLANE
 tree       | place:BUCHAREST, place:BELGRADE | PLANE*2 LINDEN*2
 tree       | place:BAKU | PLANE PALM CYPRESS
 tree       | place:SARAJEVO | LINDEN POPLAR
+
+# World cities E
+lamp | place:BOSTON | BOSTON_GAS_LAMP | reach=0.3
+lamp | place:GUADALAJARA, place:SANTO_DOMINGO, place:PANAMA_CITY | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MONTEVIDEO | LAMP_GLOBES | reach=0
+wires | place:BOSTON, place:HOUSTON, place:DETROIT, place:NASHVILLE | loose
+wires | place:VANCOUVER | tram
+wires | place:GUADALAJARA, place:PANAMA_CITY, place:SANTO_DOMINGO, place:MEDELLIN | loose
+wires | place:MONTEVIDEO | none
+tree | place:BOSTON | LINDEN*2 MAPLE
+tree | place:HOUSTON | PLANE MAPLE
+tree | place:DETROIT | MAPLE*2 PLANE
+tree | place:NASHVILLE | MAPLE PLANE
+tree | place:VANCOUVER | CHERRY*2 MAPLE*2
+tree | place:GUADALAJARA | JACARANDA ORANGE*2
+tree | place:PANAMA_CITY | PALM
+tree | place:SANTO_DOMINGO | PALM*2 FLAMETREE
+tree | place:MEDELLIN | FLAMETREE JACARANDA PALM
+tree | place:MONTEVIDEO | PLANE*4 PALM

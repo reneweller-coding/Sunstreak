@@ -151,3 +151,11 @@ place:RIGA           | promenade  | rail=iron tree=linden
 place:LJUBLJANA      | riverside  | rail=balustrade tree=plane coping=E0D8C4
 place:BELGRADE       | riverside  | tree=plane boats=CANAL_BARGE
 place:BAKU           | promenade  | rail=balustrade tree=palm width=9
+
+# World cities E
+place:BOSTON         | harbour    | rail=iron paint=1E2226 wall=8A8478 boats=CANAL_SLOOP
+place:DETROIT        | riverside  | rail=painted paint=2F6A8A tree=maple width=7
+place:VANCOUVER      | promenade  | rail=painted paint=404A4A tree=maple width=7
+place:PANAMA_CITY    | malecon    | tree=palm width=7 boats=PANGA_BOAT
+place:SANTO_DOMINGO  | malecon    | wall=C0A87C coping=D8C498 tree=palm
+place:MONTEVIDEO     | malecon    | wall=B8A890 coping=D0C4AC tree=palm width=8
