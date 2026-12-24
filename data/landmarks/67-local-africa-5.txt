@@ -145,7 +145,7 @@ shape CORN_ROASTER
     box 0 0.5 0 0.32 0.01 0.32 E8501E glow
     repeat 5 0 0 0.12
     blob 0 0.56 -0.25 0.2 0.05 0.05 E8C040
-    blob -0.6 0.25 0.5 0.4 0.25 0.35 8AB060 0.3
+    blob -0.6 0.25 0.5 0.4 0.25 0.35 8AB060 0.3 plain
 person -0.4 0 -0.8 20 squat woman full dress E83A6A skin 8A5A3C hat scarf E8C02A
     blob 0 0.9 0 0.2 0.35 0.2 B8B8B8 glass
 

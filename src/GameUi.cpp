@@ -2284,9 +2284,7 @@ void Game::drawAlbum( float x, float y, float w, float h )
         else
             DrawRectangle( static_cast<int>( cx ), static_cast<int>( cy + 6.0f * u ), static_cast<int>( pw ),
                            static_cast<int>( ph ), Color{ 70, 80, 100, 255 } );
-        std::string shown = name;
-        std::replace( shown.begin(), shown.end(), '_', ' ' );
-        drawText( shown, cx + pw * 0.5f, cy + ph + 14.0f * u, 12.0f * u, Color{ 30, 34, 48, 255 }, AlignE::CENTER,
+        drawText( landmarkTitle( name ), cx + pw * 0.5f, cy + ph + 14.0f * u, 12.0f * u, Color{ 30, 34, 48, 255 }, AlignE::CENTER,
                   0.16f );
     }
     drawText( format( "%d OF %d LANDMARKS   SHEET %d / %d", static_cast<int>( photos.size() ),
@@ -2504,8 +2502,7 @@ void Game::drawViewer()
     const int   shape = m_viewerIndex - compiledLandmarks();
     const bool  data = shape >= 0 && shape < static_cast<int>( dataShapes().size() );
     const bool  creature = data && dataShapes()[static_cast<size_t>( shape )].m_creature;
-    std::string name = landmarkName( m_viewerIndex );
-    std::replace( name.begin(), name.end(), '_', ' ' );
+    const std::string name = landmarkTitle( landmarkName( m_viewerIndex ) );
     DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( 128.0f * u ), Color{ 0, 0, 0, 120 } );
     DrawRectangle( 0, static_cast<int>( H - 52.0f * u ), static_cast<int>( W ), static_cast<int>( 52.0f * u ),
                    Color{ 0, 0, 0, 120 } );

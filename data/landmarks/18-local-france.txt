@@ -18,8 +18,8 @@ shape MORRIS_COLUMN
     quad 0 1.9 -0.28 0 1.9 0.28 0 3.0 0.28 0 3.0 -0.28 3A5AA8
     cyl 0 3.2 0 0.78 0.85 0.3 16 2E4A34
     ring 12 0.86
-    blob 0 3.42 0 0.06 0.08 0.06 2E4A34
-    blob 0 3.75 0 0.7 0.45 0.7 2E4A34
+    blob 0 3.42 0 0.06 0.08 0.06 2E4A34 plain
+    blob 0 3.75 0 0.7 0.45 0.7 2E4A34 plain
     spire 0 4.1 0 0.15 0.5 8 2E4A34
 
 shape WALLACE_FOUNTAIN

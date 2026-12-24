@@ -870,9 +870,7 @@ void Game::takeAlbumPhoto()
                                     ExportImage( img, file.c_str() );
                                     UnloadImage( img );
                                 } );
-    std::string shown = name;
-    std::replace( shown.begin(), shown.end(), '_', ' ' );
-    popup( "PHOTO", shown, Cyan, 0.7f, 2.6f, true );
+    popup( "PHOTO", landmarkTitle( name ), Cyan, 0.7f, 2.6f, true );
 }
 
 void Game::startJourney( int index )

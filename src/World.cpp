@@ -5050,7 +5050,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             {
                 const int    si = side < 0.0f ? 0 : 1;
                 const int    month = monthOf( m_seasons.dateAt( sj ) );
-                const LandRow &ra = landRow( j ), &rb = landRow( j + 1 );
+                const LandRow &ra = landRow( j );
                 const float  fsd = side;
                 const bool   reserved = !lifePlans.empty();
                 auto         reservedAt = [&]( float along, float dist ) { return reserved && lifeReserved( si == 0 ? -1 : 1, sj + static_cast<double>( along ), dist ); };
@@ -5181,7 +5181,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                 }
                                 verge.leaves( first );
                             }
-                        // Kudzu: a green drape over whatever stood there, in its summer.
+                        // Kudzu: a ragged green drape over a dead tree, whose top and bare limbs stick out of it, in its summer.
                         const uint64_t v = hash64( seed + 7300 + at0 );
                         if ( floorLeft > 0 && month >= 4 && month <= 9 && hashFloat( v, 1 ) < 0.5f * floor[FloorE::KUDZU] )
                         {
@@ -5190,7 +5190,6 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                             if ( !reservedAt( 2.5f, d ) )
                             {
                                 const Vector3 p = spotAt( 2.5f, d, -0.1f ), top = { p.x, p.y + tall, p.z };
-                                const size_t  first = verge.vertexCount();
                                 auto          ring = [&]( int k, float out, float y )
                                 {
                                     const float a = Tau * static_cast<float>( k % 7 ) / 7.0f;
@@ -5198,24 +5197,41 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                     return Vector3{ p.x + std::cos( a ) * w, p.y + y * ( 0.7f + 0.6f * hashFloat( v, static_cast<uint64_t>( 20 + k % 7 ) ) ),
                                                     p.z + std::sin( a ) * w };
                                 };
-                                const Color low = { 62, 118, 40, 255 }, high = { 124, 172, 60, 255 };
+                                const Color low = { 52, 100, 36, 255 }, high = { 118, 164, 56, 255 }, snag = { 112, 100, 86, 255 };
+                                // The snag it swallowed, and the hump it hangs in: off the middle, towards the snag's limb.
+                                const Vector3 head = { p.x + 0.35f, p.y + tall + 1.4f, p.z }, arm = { p.x - r * 0.8f, p.y + tall * 0.95f, p.z + 0.3f };
+                                verge.tube( p, head, 0.13f, 4, snag );
+                                verge.tube( Vector3{ p.x + 0.2f, p.y + tall * 0.8f, p.z }, arm, 0.07f, 3, snag );
+                                const size_t drape = verge.vertexCount();
                                 for ( int k = 0; k < 7; ++k )
                                 {
-                                    const Vector3 a = ring( k, r, 0.0f ), b = ring( k + 1, r, 0.0f ), cc = ring( k, r * 0.6f, tall * 0.65f ),
-                                                  dd = ring( k + 1, r * 0.6f, tall * 0.65f );
+                                    const Vector3 a = ring( k, r, 0.0f ), b = ring( k + 1, r, 0.0f ), cc = ring( k, r * 0.92f, tall * 0.5f ),
+                                                  dd = ring( k + 1, r * 0.92f, tall * 0.5f ), ee = ring( k, r * 0.5f, tall * 0.88f ),
+                                                  ff = ring( k + 1, r * 0.5f, tall * 0.88f );
                                     verge.tri3( b, a, cc, low, low, high );
-                                    verge.tri3( cc, dd, b, high, high, low );
-                                    verge.tri3( dd, cc, top, high, high, high );
+                                    verge.tri3( cc, dd, b, high, low, low );
+                                    verge.tri3( dd, cc, ee, low, high, high );
+                                    verge.tri3( ee, ff, dd, high, high, low );
+                                    verge.tri3( ff, ee, top, k % 2 ? high : low, high, high );
+                                    // Tongues hanging from the limb and creeping out over the ground.
+                                    if ( k % 2 == 0 )
+                                    {
+                                        const Vector3 away = ring( k, r * 1.8f, 0.0f );
+                                        verge.tri3( a, b, Vector3{ away.x, p.y + 0.15f, away.z }, low, low, high );
+                                    }
+                                    else
+                                        verge.tri3( Vector3Lerp( top, arm, static_cast<float>( k ) / 8.0f ), Vector3Lerp( top, arm, static_cast<float>( k + 2 ) / 8.0f ),
+                                                    Vector3Lerp( cc, arm, 0.6f ), high, high, low );
                                 }
-                                verge.smoothNormals( first, 180.0f );
-                                verge.leaves( first );
+                                verge.smoothNormals( drape, 75.0f );
+                                verge.leaves( drape );
                                 floorLeft -= 2;
                             }
                         }
                     }
                     // Flower carpets: soft drifts, flat on the land where no field and no house is.
                     const float winter = std::max( A.m_season.m_winter, landRow( j ).m_snowCover );
-                    if ( here && winter < 0.3f && cardsLeft > 0 )
+                    if ( here && winter < 0.3f && cardsLeft > -60 )
                     {
                         const std::vector<FloraCarpet> &carpets = floraCarpets( *here );
                         const FloraCarpet *now[8] = {};
@@ -5223,16 +5239,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         float              cover = 0.0f;
                         for ( const FloraCarpet &f : carpets )
                             if ( count < 8 && ( f.m_months & ( 1u << month ) ) ) now[count++] = &f, cover += f.m_cover;
-                        for ( int n = 0; n < 3 && count > 0 && cardsLeft > 0; ++n )
+                        // Where the flowers cover most of the land (Namaqualand, the Atacama) the drifts are wider and closer.
+                        const bool sheet = cover > 0.65f;
+                        for ( int n = 0; n < 3 && count > 0 && cardsLeft > ( sheet ? -60 : 0 ); ++n )
                         {
                             const uint64_t h = hash64( seed + 7700 + at0 * 4 + static_cast<uint64_t>( n ) );
-                            if ( hashFloat( h, 1 ) > 0.35f * std::min( 1.0f, cover ) + ( n == 0 ? 0.15f * cover : 0.0f ) ) continue;
+                            if ( hashFloat( h, 1 ) > ( sheet ? 0.85f : 0.35f * std::min( 1.0f, cover ) + ( n == 0 ? 0.15f * cover : 0.0f ) ) )
+                                continue;
                             // Neighbours share their colour, so that drifts form.
                             float roll = hashFloat( seed + 7777 + static_cast<uint64_t>( j / 6 ) * 8 + static_cast<uint64_t>( n + 4 * si ), 1 ) * cover;
                             int   pick = 0;
                             while ( pick < count - 1 && roll >= now[pick]->m_cover ) roll -= now[pick++]->m_cover;
                             const FloraCarpet &f = *now[pick];
-                            const float r = 2.0f + 2.0f * hashFloat( h, 2 ) + 0.7f * static_cast<float>( n );
+                            const float r = ( 2.0f + 2.0f * hashFloat( h, 2 ) + 0.7f * static_cast<float>( n ) ) * ( sheet ? 1.7f : 1.0f );
                             const float d = ( n == 0 ? 1.0f + 3.0f * hashFloat( h, 3 ) : n == 1 ? 7.0f + 8.0f * hashFloat( h, 3 ) : 17.0f + 12.0f * hashFloat( h, 3 ) ) + r;
                             const float a = 5.0f * hashFloat( h, 4 );
                             if ( reservedAt( a, d ) || pondAt( j, si, 1 ) ) continue;
@@ -5296,20 +5315,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     fieldEdgeAppend( verge, vergeFar, field, q );
                     if ( terraced || !field.m_crop || k > FieldBodyBands ) continue;
                     const CropLook &look = cropLooks()[static_cast<size_t>( field.m_crop->m_look )];
-                    const float     la0 = ra.m_lateral[si][k], la1 = ra.m_lateral[si][k + 1], lb0 = rb.m_lateral[si][k];
+                    const float     la0 = ra.m_lateral[si][k], la1 = ra.m_lateral[si][k + 1];
                     const float     nominal = LandOffsets[k + 1] - LandOffsets[k];
-                    // The road side of a tall crop shows single plants.
-                    // (Sunflowers bring their own front row, fieldCropAppend().)
-                    if ( look.m_edge == CropEdgeE::STALKS && k == field.m_band0 && k == 1 )
-                        for ( int i = 0; i < 3 && plantBudget > 0; ++i )
-                        {
-                            const uint64_t key = static_cast<uint64_t>( j ) * 16 + static_cast<uint64_t>( i ) + static_cast<uint64_t>( si ) * 7919;
-                            const float    ua = 0.9f + 1.6f * static_cast<float>( i ) + 0.5f * hashFloat( seed + 880, key );
-                            const float    l = lerpf( la0, lb0, ua / SegmentLength ) + fsd * ( 0.5f + 0.4f * hashFloat( seed + 881, key ) );
-                            cropPlantAppend( verge, look, onGround( j, 0.0f, l, ua, -0.02f ),
-                                             A.m_heading + ( side < 0 ? Tau * 0.5f : 0.0f ) + 0.3f * ( hashFloat( seed + 882, key ) - 0.5f ), key );
-                            --plantBudget;
-                        }
                     // Groves of trees stand in a grid some ten metres apart.
                     if ( ( look.m_extra == CropExtraE::OLIVES || look.m_extra == CropExtraE::OIL_PALMS || look.m_extra == CropExtraE::BANANAS ) &&
                          k <= 2 && j % 2 == 0 )

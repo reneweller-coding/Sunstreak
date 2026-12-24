@@ -1773,6 +1773,18 @@ std::string landmarkName( int variant )
     return variant >= compiledLandmarks() && i < shapes.size() ? shapes[i].m_name : std::string();
 }
 
+std::string landmarkTitle( const std::string &name )
+{
+    // Short words that belong to the name; any other two letters before an underscore are a code of the data files.
+    static const char *const words[] = { "CN", "DC", "EL", "EV", "HK", "LA", "NY", "NZ", "OX", "PO", "RV", "SF", "ST", "TV", "UK", "US" };
+    std::string              title = name;
+    if ( title.size() > 4 && title[2] == '_' &&
+         std::none_of( std::begin( words ), std::end( words ), [&]( const char *w ) { return title.compare( 0, 2, w ) == 0; } ) )
+        title.erase( 0, 3 );
+    std::replace( title.begin(), title.end(), '_', ' ' );
+    return title;
+}
+
 int landmarkByName( const std::string &name )
 {
     return landmarkVariant( name );

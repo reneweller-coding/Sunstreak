@@ -118,7 +118,7 @@ const std::vector<CropLook> CropTable = {
     { "oats", { 204, 200, 132, 255 }, { 170, 166, 100, 255 }, { 234, 228, 172, 255 }, 0.85f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false, CropFormE::BLOCK },
     { "sugar_beet", { 74, 140, 54, 255 }, { 52, 104, 40, 255 }, { 110, 84, 60, 255 }, 0.4f, 1.0f, CropEdgeE::NONE, CropExtraE::NONE, false, CropFormE::ROWS },
     { "cotton", { 150, 160, 120, 255 }, { 92, 108, 62, 255 }, { 250, 250, 246, 255 }, 0.9f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false, CropFormE::BLOCK },
-    { "sugar_cane", { 136, 172, 72, 255 }, { 112, 132, 60, 255 }, { 212, 204, 156, 255 }, 2.5f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false, CropFormE::BLOCK },
+    { "sugar_cane", { 136, 172, 72, 255 }, { 112, 132, 60, 255 }, { 212, 204, 156, 255 }, 2.5f, 0.0f, CropEdgeE::STALKS, CropExtraE::NONE, false, CropFormE::BLOCK },
     { "tobacco", { 104, 156, 62, 255 }, { 76, 120, 48, 255 }, { 116, 88, 60, 255 }, 1.4f, 1.3f, CropEdgeE::NONE, CropExtraE::NONE, false, CropFormE::ROWS },
     { "hops", { 98, 146, 50, 255 }, { 70, 112, 40, 255 }, { 128, 100, 70, 255 }, 5.5f, 3.0f, CropEdgeE::NONE, CropExtraE::NONE, false, CropFormE::ROWS, true },
     { "flax", { 118, 142, 206, 255 }, { 96, 140, 70, 255 }, { 150, 172, 244, 255 }, 0.7f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false, CropFormE::BLOCK },
@@ -260,6 +260,42 @@ void disc( MeshBuilder &m, Vector3 centre, float radius, int sides, Color col, f
 }
 
 /**
+ * @brief A flower spike: a thin leaning stem and small separate blossoms round it, smaller towards the tip, with gaps.
+ * @param[in,out] m     the mesh
+ * @param[in]     foot  where the stem stands
+ * @param[in]     top   its tip
+ * @param[in]     from  0..1 up the stem where the blossoms begin
+ * @param[in]     size  the lowest blossom's reach (m)
+ * @param[in]     stem  the stem's colour
+ * @param[in]     col   the blossoms' colour (two more tones are made of it)
+ * @param[in]     seed  which gaps, which tones
+ */
+void spike( MeshBuilder &m, Vector3 foot, Vector3 top, float from, float size, Color stem, Color col, uint64_t seed )
+{
+    const Vector3 Up = { 0.0f, 1.0f, 0.0f };
+    m.triSmooth( { foot.x - 0.016f, foot.y, foot.z }, { foot.x + 0.016f, foot.y, foot.z }, top, Up, Up, Up, stem, stem, stem );
+    const Color tones[3] = { shade( col, 0.82f ), col, lerpColor( col, Color{ 255, 255, 255, 255 }, 0.4f ) };
+    const float turn = hashFloat( seed, 1 ) * Tau;
+    constexpr int Blossoms = 12;
+    for ( int i = 0; i < Blossoms; ++i )
+    {
+        if ( i > 1 && i < Blossoms - 2 && hashFloat( seed, static_cast<uint64_t>( 10 + i ) ) < 0.14f ) continue;   // a gap
+        const float   t = static_cast<float>( i ) / ( Blossoms - 1 );
+        const float   a = turn + 2.39996f * static_cast<float>( i ), r = size * ( 1.0f - 0.65f * t );
+        const Vector3 at = Vector3Lerp( foot, top, from + ( 1.0f - from ) * t );
+        const Vector3 out = { std::cos( a ), 0.0f, std::sin( a ) }, side = { -out.z * r * 0.6f, 0.0f, out.x * r * 0.6f };
+        // Tilted: held at the stem, its mouth out and down.
+        const Vector3 tip = { at.x + out.x * r * 1.25f, at.y - r * 0.35f, at.z + out.z * r * 1.25f };
+        const Color   c = tones[hash64( seed + static_cast<uint64_t>( i ) * 977 ) % 3];
+        if ( i == Blossoms - 1 )   // the bud at the tip
+            m.triSmooth( { at.x - r * 0.5f, at.y, at.z }, { at.x + r * 0.5f, at.y, at.z }, { at.x, at.y + r * 2.0f, at.z }, Up, Up, Up, c, c, c );
+        else
+            m.triSmooth( Vector3{ at.x + side.x, at.y + r * 0.45f, at.z + side.z }, Vector3{ at.x - side.x, at.y + r * 0.45f, at.z - side.z },
+                         tip, Up, Up, Up, tones[0], tones[0], c );
+    }
+}
+
+/**
  * @brief Builds one variant of a plant look at the origin.
  * @param[in,out] m     the mesh (empty)
  * @param[in]     look  the look
@@ -350,19 +386,35 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
         }
         break;
     case PlantShapeE::PLUME:
-        for ( int i = 0; i < 9; ++i )
-        {   // Long arching blades.
-            const float   ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 9.0f;
-            const float   tall = h * ( 0.5f + 0.35f * j( 10 + i ) ), lean = h * ( 0.3f + 0.3f * j( 20 + i ) );
-            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.05f, tall, lean, shade( a, 0.8f ), a );
+        for ( int i = 0; i < 6; ++i )
+        {   // Fine blades arching up and over.
+            const float   ang = Tau * ( static_cast<float>( i ) + 0.7f * j( i ) ) / 6.0f;
+            const float   tall = h * ( 0.45f + 0.3f * j( 10 + i ) ), lean = h * ( 0.35f + 0.3f * j( 20 + i ) );
+            const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) }, side = { -dir.z * 0.022f, 0.0f, dir.x * 0.022f };
+            const Vector3 mid = { dir.x * lean * 0.55f, tall, dir.z * lean * 0.55f };
+            const Vector3 tip = { dir.x * lean * 1.2f, tall * 0.62f, dir.z * lean * 1.2f };
+            m.triSmooth( Vector3Negate( side ), side, mid, Up, Up, Up, shade( a, 0.8f ), shade( a, 0.8f ), a );
+            m.triSmooth( Vector3Subtract( mid, side ), Vector3Add( mid, side ), tip, Up, Up, Up, a, a, shade( a, 1.2f ) );
         }
-        for ( int i = 0; i < 2; ++i )
-        {   // Tall feathery heads.
-            const float   ang = Tau * ( 0.5f * static_cast<float>( i ) + 0.4f * j( 30 + i ) );
-            const float   up = h * ( 1.0f + 0.3f * j( 40 + i ) );
-            const Vector3 at = { std::cos( ang ) * h * 0.18f, up * 0.72f, std::sin( ang ) * h * 0.18f };
-            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.04f, up * 0.75f, h * 0.18f, a, a );
-            pyramid( m, at, 0.09f, h * 0.42f, 4, shade( b, 0.88f ), b, j( 50 + i ) * Tau );
+        for ( int i = 0; i < 3; ++i )
+        {   // Tall stalks with loose feathery plumes, nodding a little.
+            const float   ang = Tau * ( static_cast<float>( i ) + 0.6f * j( 30 + i ) ) / 3.0f;
+            const float   up = h * ( 0.95f + 0.4f * j( 40 + i ) );
+            const Vector3 dir = { std::cos( ang ), 0.0f, std::sin( ang ) };
+            const Vector3 neck = { dir.x * h * 0.14f, up * 0.74f, dir.z * h * 0.14f };
+            const Vector3 head = { dir.x * h * 0.24f, up, dir.z * h * 0.24f };
+            m.triSmooth( { -0.012f, 0.0f, 0.0f }, { 0.012f, 0.0f, 0.0f }, neck, Up, Up, Up, a, a, shade( a, 1.2f ) );
+            const size_t first = m.vertexCount();
+            for ( int k = 0; k < 4; ++k )
+            {   // Feathers hanging off the stalk's end to all sides.
+                const float   t = static_cast<float>( k ) / 4.0f, round = ang + 2.39996f * static_cast<float>( k );
+                const Vector3 at = Vector3Lerp( neck, head, t );
+                const float   wide = h * 0.11f * ( 1.0f - 0.5f * t ), rise = ( up - neck.y ) * 0.42f;
+                const Vector3 out = { std::cos( round ) * wide, 0.0f, std::sin( round ) * wide };
+                m.triSmooth( at, Vector3{ at.x + out.x, at.y + rise * 0.35f, at.z + out.z }, Vector3{ at.x + out.x * 0.15f, at.y + rise, at.z + out.z * 0.15f },
+                             Up, Up, Up, shade( b, 0.86f ), shade( b, 0.95f ), b );
+            }
+            m.leaves( first );
         }
         break;
     case PlantShapeE::PADS:
@@ -398,13 +450,16 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
         }
         break;
     case PlantShapeE::SPIKE:
+    {   // Leaves at the foot, a slight lean and the blossoms; the three variants are three heights.
         for ( int i = 0; i < 3; ++i )
         {
             const float ang = Tau * ( static_cast<float>( i ) + 0.5f * j( i ) ) / 3.0f;
-            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.12f, h * 0.3f, h * 0.3f, shade( a, 0.8f ), a );
+            blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, ang, 0.13f, h * 0.24f, h * 0.3f, shade( a, 0.8f ), a );
         }
-        pyramid( m, Vector3{ 0.0f, h * 0.22f, 0.0f }, 0.1f, h * 0.8f, 5, shade( b, 0.9f ), shade( b, 1.15f ), j( 9 ) * Tau );
+        const float tall = h * ( 0.8f + 0.25f * static_cast<float>( seed % 3 ) ), ang = j( 9 ) * Tau, lean = tall * 0.12f;
+        spike( m, { 0.0f, 0.0f, 0.0f }, { std::cos( ang ) * lean, tall, std::sin( ang ) * lean }, 0.34f, 0.11f, shade( a, 0.9f ), b, seed * 131 );
         break;
+    }
     case PlantShapeE::MOUND:
     {   // A round cushion, the light running over it, and a smaller one beside it.
         const size_t first = m.vertexCount();
@@ -459,7 +514,7 @@ void buildPlant( MeshBuilder &m, const PlantLook &look, uint64_t seed )
             m.triSmooth( Vector3Subtract( mid, side ), Vector3Add( mid, side ), tip, Up, Up, Up, green, green, shade( green, 1.15f ) );
         }
         if ( b.r > b.g )   // (a red flower spike: wild ginger)
-            pyramid( m, Vector3{ 0.0f, h * 0.55f, 0.0f }, 0.06f, h * 0.35f, 5, shade( b, 0.9f ), b, 0.0f );
+            spike( m, { 0.0f, 0.0f, 0.0f }, { 0.05f, h * 0.95f, 0.03f }, 0.55f, 0.09f, a, b, seed * 131 );
         break;
     case PlantShapeE::REEDS:
     case PlantShapeE::CATTAILS:
@@ -728,45 +783,6 @@ void plantAppend( MeshBuilder &out, int look, Vector3 pos, float yaw, float scal
     const Color own = scaleColor( PlantTable[static_cast<size_t>( look )].m_leaf, 0.9f );
     const Color keys[3] = { soil ? lerpColor( *soil, own, 0.3f ) : own, own, own };
     out.append( plantProtos()[static_cast<size_t>( look ) * 3 + seed % 3], pos, yaw, scale, 1.0f, keys );
-}
-
-void cropPlantAppend( MeshBuilder &out, const CropLook &crop, Vector3 pos, float yaw, uint64_t seed )
-{
-    MeshBuilder m;
-    const float h = crop.m_height;
-    auto        j = [&]( uint64_t i ) { return hashFloat( seed * 31 + 5, i ); };
-    if ( crop.m_edge == CropEdgeE::SUNFLOWERS )
-    {
-        blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 0.07f, h, 0.0f, shade( crop.m_top, 0.8f ), crop.m_top );
-        blade( m, Vector3{ 0.0f, h * 0.35f, 0.0f }, 1.2f, 0.18f, h * 0.15f, 0.3f, crop.m_top, crop.m_top );
-        // The head faces +x (the road, after the caller's turn): petals round a dark middle.
-        const Vector3 c = { 0.05f, h, 0.0f };
-        for ( int i = 0; i < 7; ++i )
-        {
-            const float a0 = Tau * static_cast<float>( i ) / 7.0f, a1 = Tau * static_cast<float>( i + 1 ) / 7.0f;
-            m.tri( Vector3{ c.x, c.y + std::cos( a0 ) * 0.3f, c.z + std::sin( a0 ) * 0.3f },
-                   Vector3{ c.x, c.y + std::cos( a1 ) * 0.3f, c.z + std::sin( a1 ) * 0.3f }, Vector3{ c.x + 0.02f, c.y, c.z },
-                   crop.m_alt );
-        }
-        for ( int i = 0; i < 5; ++i )
-        {
-            const float a0 = Tau * static_cast<float>( i ) / 5.0f, a1 = Tau * static_cast<float>( i + 1 ) / 5.0f;
-            m.tri( Vector3{ c.x + 0.04f, c.y + std::cos( a0 ) * 0.14f, c.z + std::sin( a0 ) * 0.14f },
-                   Vector3{ c.x + 0.04f, c.y + std::cos( a1 ) * 0.14f, c.z + std::sin( a1 ) * 0.14f },
-                   Vector3{ c.x + 0.045f, c.y, c.z }, Color{ 74, 52, 30, 255 } );
-        }
-    }
-    else
-    {
-        // A stalk with long blades drooping from it and a tassel or a head.
-        blade( m, Vector3{ 0.0f, 0.0f, 0.0f }, 0.0f, 0.08f, h, 0.0f, shade( crop.m_top, 0.8f ), crop.m_top );
-        for ( int i = 0; i < 3; ++i )
-            blade( m, Vector3{ 0.0f, h * ( 0.35f + 0.18f * static_cast<float>( i ) ), 0.0f }, Tau * ( 0.33f * static_cast<float>( i ) + 0.2f * j( i ) ),
-                   0.14f, h * 0.05f, h * 0.38f, crop.m_top, shade( crop.m_side, 0.9f ) );
-        pyramid( m, Vector3{ 0.0f, h * 0.98f, 0.0f }, 0.06f, 0.28f, 4, crop.m_alt, shade( crop.m_alt, 1.1f ), 0.0f );
-    }
-    m.applySway( 0.45f );
-    out.append( m, pos, yaw, 0.85f + 0.3f * j( 9 ) );
 }
 
 void baleAppend( MeshBuilder &out, CropExtraE extra, Vector3 pos, float yaw, uint64_t seed )

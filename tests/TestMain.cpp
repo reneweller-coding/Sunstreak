@@ -1126,6 +1126,9 @@ int main( int argc, char **argv )
             std::printf( "      %d towns; without a house: %s\n", towns, empty.c_str() );
             check( towns >= 163 && empty.empty(), "every town has houses or high-rises" );
         }
+        check( landmarkTitle( "OF_AGADEZ_TOWER" ) == "AGADEZ TOWER" && landmarkTitle( "EL_ARCO" ) == "EL ARCO" &&
+                   landmarkTitle( "TOWER_BRIDGE" ) == "TOWER BRIDGE",
+               "a landmark's title leaves the code of the data out" );
         {   // Regions (src/Regions.h): every town has a house shape and a landmark no other place has, every country of
             // the tour its own roads, waters, air, vehicles, plates and shop signs.
             const RegionReport report = regionReport();

@@ -252,15 +252,15 @@ shape PINEAPPLE_FIELD
     # A pineapple field: long rows of spiky grey-green plants on red earth, golden fruits sitting in the middle of each.
     box -6 0.02 0 5 0.02 10 9A4A2A
     repeat 8 0 0 2.5
-    blob -2 0.35 -9 0.5 0.35 0.5 6A8A6A 0.6
+    blob -2 0.35 -9 0.5 0.35 0.5 6A8A6A 0.6 plain
     repeat 8 0 0 2.5
     blob -2 0.55 -9 0.1 0.15 0.1 D8A030
     repeat 8 0 0 2.5
-    blob -4 0.35 -8 0.5 0.35 0.5 6A8A6A 0.6
+    blob -4 0.35 -8 0.5 0.35 0.5 6A8A6A 0.6 plain
     repeat 8 0 0 2.5
-    blob -6 0.35 -9 0.5 0.35 0.5 6A8A6A 0.6
+    blob -6 0.35 -9 0.5 0.35 0.5 6A8A6A 0.6 plain
     repeat 8 0 0 2.5
-    blob -8 0.35 -8 0.5 0.35 0.5 6A8A6A 0.6
+    blob -8 0.35 -8 0.5 0.35 0.5 6A8A6A 0.6 plain
 
 shape CUBAN_BOHIO
     home CUBA, DOMINICAN REPUBLIC | 0.004 4 25 | country

@@ -1131,6 +1131,14 @@ int landmarkCount();
 std::string landmarkName( int variant );
 
 /**
+ * @brief A landmark's name as the player reads it: words instead of underscores, without the code of two letters that
+ *        some shapes of the data carry in front (OF_AGADEZ_TOWER: AGADEZ TOWER).
+ * @param[in] name  its name in the data
+ * @return the title
+ */
+std::string landmarkTitle( const std::string &name );
+
+/**
  * @brief A landmark by its name.
  * @param[in] name  as the places call it
  * @return its LANDMARK variant, or -1

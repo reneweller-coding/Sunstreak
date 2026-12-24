@@ -134,6 +134,7 @@ country:INDIA                      | patchwork | 15-40   | 20-60   | 0.70 | bund
 region:INDIA/PUNJAB, HARYANA       | patchwork | 60-100  | 80-160  | 0.85 | bund
 region:INDIA/KERALA, ASSAM, ODISHA, CHHATTISGARH, TRIPURA, MANIPUR, WEST BENGAL | paddies | 15-40 | 20-45 | 0.65 | bund
 place:DARJEELING, SIKKIM, UTTARAKHAND, ARUNACHAL, NAGALAND, MIZORAM, MEGHALAYA | terraces | 20-40 | 20-40 | 0.45 | wall
+place:DARJEELING                   | open      | 100-200 | 60-200  | 0.92  | none
 country:PAKISTAN                   | patchwork | 50-100  | 60-150  | 0.55 | bund
 country:BANGLADESH                 | paddies   | 15-40   | 20-45   | 0.80 | bund
 country:SRI LANKA                  | paddies   | 20-40   | 25-50   | 0.55 | bund
@@ -185,6 +186,8 @@ region:MEXICO/SONORA, SINALOA, TAMAULIPAS | open | 250-500 | 250-500 | 0.55 | tr
 region:MEXICO/YUCATAN, CAMPECHE, CHIAPAS | patchwork | 40-90 | 60-150 | 0.30 | wall
 
 # --- No farmland
+# (Namaqualand is sheep pasture and wild veld: the flowers of August and September lie on the land, data/flora.txt.)
+wild | place:NAMAQUALAND
 wild | place:DESERT, VOLCANO, MESA_SUNSET, BAYOU, DEATH_VALLEY, JOSHUA_TREE, BIG_SUR, YOSEMITE, REDWOODS, CASCADES, YELLOWSTONE
 wild | place:GRAND_CANYON, ARCHES, BADLANDS, FLORIDA_KEYS, SMOKY_MOUNTAINS, MAINE_COAST, DENALI, OREGON_COAST, GOING_TO_THE_SUN
 wild | place:TETONS, BONNEVILLE, SEDONA, WHITE_SANDS, PIKES_PEAK, MILLION_DOLLAR, MOUNT_RUSHMORE, DALTON, CRATER_LAKE, BEAR_LODGE

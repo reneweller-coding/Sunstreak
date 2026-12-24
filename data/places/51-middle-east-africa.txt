@@ -342,7 +342,7 @@ place LALIBELA | LALIBELA | ETHIOPIA | MORNING | AMHARA
     p ACACIA 0.04 24 120
     p RONDAVEL 0.03 8 60
     c C8A070 6A5A40
-    landmark OF_LALIBELA_GIYORGIS 13 16
+    landmark OF_LALIBELA_GIYORGIS 12 15
     # Old towns F
     town
     cobbles

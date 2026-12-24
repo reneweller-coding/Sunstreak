@@ -363,7 +363,7 @@ shape CHILE_ROASTER_DRUM
     box 0 0.5 0 0.5 0.5 1 6A6A6A
     tube 0 1.4 -1 0 1.4 1 0.6 12 4A4A44
     box 0 0.9 0 0.4 0.05 0.9 E8701E glow
-    blob 0 1.4 0 0.5 0.45 0.9 4A8A2A 0.5
+    blob 0 1.4 0 0.5 0.45 0.9 4A8A2A 0.5 plain
     repeat 4 0 0 0.6
     cyl 1.1 0 -0.9 0.25 0.25 0.6 8 C8B890
     blob 0 2.4 0 0.5 0.6 0.8 C8C8C8 glass

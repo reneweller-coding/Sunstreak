@@ -281,17 +281,17 @@ place GANVIE | GANVIE | BENIN | HAZE
     c 8A6A48 9A8250
     pastel
     floating
-    once 60
+    once 170
     scatter OF_GANVIE_HOUSE 0.1 20 55
     c 3A7AA0 8A7244
     pastel
     floating
-    once 60
+    once 230
     scatter OF_GANVIE_PIROGUE 0.1 10 16
     c D86030 D86030
     pastel
     floating
-    once 30
+    once 110
     landmark OF_GANVIE_MARKET 11 15
     floating
 

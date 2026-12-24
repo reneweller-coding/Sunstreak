@@ -236,7 +236,7 @@ shape FALLAS_NINOT
     blob 0.7 6 0.3 0.18 0.18 0.1 F2F2F2
     cyl 0 6.6 0 0.9 0.6 0.9 10 2A6AC8
     tube 0.5 4.5 1 1.8 6.5 2 0.25 5 F2C8A0
-    blob 1.8 1.6 -1.5 0.5 0.6 0.4 3AC86A
+    blob 1.8 1.6 -1.5 0.5 0.6 0.4 3AC86A plain
 
 shape STECCI
     home BOSNIA, MONTENEGRO, CROATIA, SERBIA | 0.004 3 25 | country

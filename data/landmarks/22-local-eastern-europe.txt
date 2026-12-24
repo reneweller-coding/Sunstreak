@@ -319,7 +319,7 @@ shape CZECH_VILLAGE_CHAPEL
     box 2.18 2 1.25 0.02 2 0.12 D8B060
     box 2.18 1.1 0 0.02 1.1 0.5 5A3A22
     box 0 6 0 0.4 0.5 0.4 F2EEE2
-    blob 0 6.8 0 0.45 0.4 0.45 4A7A68
+    blob 0 6.8 0 0.45 0.4 0.45 4A7A68 plain
     spire 0 7.1 0 0.1 0.6 6 4A7A68
 
 shape WEEKEND_CHATA

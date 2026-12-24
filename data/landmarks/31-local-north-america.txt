@@ -27,12 +27,12 @@ shape DRIVE_IN_SCREEN
 shape ROADSIDE_DINOSAUR
     home region:USA/ARIZONA, region:USA/UTAH, region:USA/CALIFORNIA, region:USA/TEXAS, region:USA/SOUTH DAKOTA, region:USA/WYOMING, region:USA/NEW MEXICO, region:USA/COLORADO | 0.002 6 40
     # A concrete dinosaur by a roadside attraction: a long-necked giant painted green, its tail curling on the ground.
-    blob 0 3 0 1.4 1.6 3 5A8A4A
+    blob 0 3 0 1.4 1.6 3 5A8A4A plain
     mirror
     mirrorx
     tube 0.8 2 1.6 0.8 0 1.6 0.45 8 5A8A4A
     tube 0 3.8 2.4 0 7.5 4.5 0.45 8 5A8A4A
-    blob 0 7.8 4.9 0.45 0.4 0.8 5A8A4A
+    blob 0 7.8 4.9 0.45 0.4 0.8 5A8A4A plain
     tube 0 2.5 -2.8 0 0.4 -6.5 0.4 8 5A8A4A
 
 shape GIANT_COWBOY
@@ -370,8 +370,8 @@ shape ALIEN_STATUE
     home region:USA/NEVADA, region:USA/NEW MEXICO | 0.004 4 25
     # A roadside alien outside a diner on the lonely highway: green, big black eyes, waving a hand at passing cars.
     box 0 0.4 0 0.6 0.4 0.6 C8C8C8
-    blob 0 1.6 0 0.35 0.8 0.3 6AC86A
-    blob 0 2.8 0 0.45 0.55 0.4 6AC86A
+    blob 0 1.6 0 0.35 0.8 0.3 6AC86A plain
+    blob 0 2.8 0 0.45 0.55 0.4 6AC86A plain
     mirror
     blob 0.33 2.85 0.18 0.06 0.2 0.12 1E1E1E
     tube 0 1.9 0.3 0 2.8 0.8 0.08 4 6AC86A

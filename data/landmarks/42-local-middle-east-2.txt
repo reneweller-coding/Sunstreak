@@ -138,13 +138,13 @@ shape PRICKLY_PEAR_HEDGE
     home ISRAEL, PALESTINE, LEBANON, JORDAN, SYRIA, MOROCCO, TUNISIA, ALGERIA, MALTA, region:ITALY/SICILY, region:SPAIN/ANDALUSIA, region:SPAIN/CANARY ISLANDS, country:ERITREA, ETHIOPIA | 0.008 2 25 | country
     # A hedge of prickly pear along the field: a wall of fat spiny pads, crowned with red and yellow fruit in late summer.
     repeat 10 0 0 1
-    blob 0 0.5 -4.5 0.12 0.5 0.4 6A9A5A
+    blob 0 0.5 -4.5 0.12 0.5 0.4 6A9A5A plain
     repeat 10 0 0 1
-    blob 0.05 1.25 -4.2 0.12 0.42 0.35 7AAA60
+    blob 0.05 1.25 -4.2 0.12 0.42 0.35 7AAA60 plain
     repeat 10 0 0 1
-    blob -0.05 1.2 -4.8 0.12 0.4 0.32 6A9A5A
+    blob -0.05 1.2 -4.8 0.12 0.4 0.32 6A9A5A plain
     repeat 10 0 0 1
-    blob 0 1.95 -4.4 0.11 0.35 0.3 7AAA60
+    blob 0 1.95 -4.4 0.11 0.35 0.3 7AAA60 plain
     repeat 10 0 0 1
     blob 0.1 2.3 -4.3 0.06 0.07 0.05 E85A2A
     repeat 10 0 0 1

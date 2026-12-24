@@ -82,4 +82,18 @@ void fieldCropAppend( MeshBuilder &near, MeshBuilder &far, const Field &field, c
  */
 void fieldEdgeAppend( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &quad );
 
+/**
+ * @brief A row of plucked tea: one continuous carpet of low cushions, flat on top and rounded at the shoulders.
+ * @param[in,out] m        the mesh
+ * @param[in]     a        its foot at one end
+ * @param[in]     b        and at the other
+ * @param[in]     half     half its width, as an offset across it
+ * @param[in]     high     its height
+ * @param[in]     cushions how many swells along it (0: a plain run)
+ * @param[in]     top      colour above
+ * @param[in]     side     colour of the flanks
+ * @param[in]     key      which heights
+ */
+void teaRow( MeshBuilder &m, Vector3 a, Vector3 b, Vector3 half, float high, int cushions, Color top, Color side, uint64_t key );
+
 }   // namespace sunstreak
