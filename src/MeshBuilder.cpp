@@ -650,6 +650,13 @@ void MeshBuilder::clear()
     m_afar.reset();
 }
 
+Bounds MeshBuilder::bounds() const
+{
+    Bounds b;
+    for ( size_t i = 0; i + 2 < m_pos.size(); i += 3 ) b.add( m_pos[i], m_pos[i + 1], m_pos[i + 2] );
+    return b;
+}
+
 Vector3 MeshBuilder::extent() const
 {
     Vector3 e = { 0, 0, 0 };

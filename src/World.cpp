@@ -656,6 +656,14 @@ long landmarkSpot( uint64_t seed, size_t rule, int k, long stage, long segments,
     return 60 + static_cast<long>( h % static_cast<uint64_t>( std::max( 1L, segments - 120 ) ) );
 }
 
+void boundChunk( BakedChunk &c )
+{
+    c.m_bounds = Bounds{};
+    for ( const MeshBuilder *m :
+          { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals, &c.m_life } )
+        c.m_bounds.add( m->bounds() );
+}
+
 World::~World()
 {
     {
@@ -709,6 +717,7 @@ void World::work()
 
         const auto t0 = std::chrono::steady_clock::now();
         buildChunk( track, baked );
+        boundChunk( baked );
         baked.m_ms = std::chrono::duration<float, std::milli>( std::chrono::steady_clock::now() - t0 ).count();
         track.discardBefore( static_cast<double>( baked.m_index ) * ChunkLength - 2500.0 );
 
@@ -724,6 +733,7 @@ void World::upload( BakedChunk &baked )
     Chunk c;
     c.m_index = baked.m_index;
     c.m_origin = baked.m_origin;
+    c.m_bounds = baked.m_bounds;
     c.m_ground = baked.m_ground.upload();
     c.m_props = baked.m_props.upload();
     c.m_scenery = baked.m_scenery.upload();
@@ -778,6 +788,7 @@ void World::update( Track &track, double s, int maxBuilds )
         baked.m_index = index;
         const auto b0 = std::chrono::steady_clock::now();
         buildChunk( track, baked );
+        boundChunk( baked );
         baked.m_ms = std::chrono::duration<float, std::milli>( std::chrono::steady_clock::now() - b0 ).count();
         upload( baked );
     };

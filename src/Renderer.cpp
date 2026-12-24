@@ -521,12 +521,14 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
     rlDisableBackfaceCulling();
     const Track &track = *in.m_track;
     const double playerS = in.m_player ? in.m_player->m_s : 0.0;
+    const LightVolume lit{ center, lightRight, lightUp, ShadowExtent * 0.5f };
     if ( in.m_world )
         for ( const Chunk &c : in.m_world->chunks() )
         {
             const double c0 = static_cast<double>( c.m_index ) * ChunkLength;
             if ( c0 > playerS + ShadowExtent || c0 + ChunkLength < playerS - 60.0 ) continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
+            if ( !lit.sees( c.m_bounds.moved( o ) ) ) continue;
             if ( c.m_props.vertexCount ) DrawMesh( c.m_props, m_depthMaterial, MatrixTranslate( o.x, o.y, o.z ) );
             // Up close in full; what stands further ahead throws the shadow of its lighter model.
             const Mesh &scenery = c0 > playerS + 60.0 ? c.m_sceneryFar : c.m_scenery;
@@ -840,6 +842,12 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     // alpha says how much it mirrors (the wet road, the puddles), for the mirror pass.
     auto shown = [&]( const Chunk &c )
     { return !in.m_player || static_cast<double>( c.m_index + 1 ) * ChunkLength >= in.m_player->m_s - in.m_behind; };
+    // Of those, only what can be on screen.
+    const ViewVolume view = ViewVolume::of( cam.m_forward, cam.m_up, cam.m_fovY,
+                                            static_cast<float>( m_targetW ) / static_cast<float>( m_targetH ), NearPlane,
+                                            FarPlane, Bend );
+    auto seen = [&]( const Chunk &c )
+    { return view.sees( c.m_bounds.moved( relativeTo( c.m_origin, origin ) ) ); };
     rlDrawRenderBatchActive();
     rlDisableColorBlend();
     setF( s, "writeMirror", 1.0f );
@@ -847,7 +855,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         for ( const Chunk &c : in.m_world->chunks() )
         {
             const Vector3 o = relativeTo( c.m_origin, origin );
-            if ( shown( c ) && c.m_ground.vertexCount )
+            if ( shown( c ) && c.m_ground.vertexCount && seen( c ) )
                 DrawMesh( c.m_ground, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }
     if ( in.m_models && in.m_models->m_puddle.vertexCount )
@@ -866,7 +874,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         for ( const Chunk &c : in.m_world->chunks() )
         {
             const Vector3 o = relativeTo( c.m_origin, origin );
-            if ( !shown( c ) ) continue;
+            if ( !shown( c ) || !seen( c ) ) continue;
             if ( c.m_props.vertexCount ) DrawMesh( c.m_props, m_material, MatrixTranslate( o.x, o.y, o.z ) );
             // The scenery from afar beyond LodDistance.
             const Mesh &scenery =
@@ -889,7 +897,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         BeginBlendMode( BLEND_CUSTOM_SEPARATE );
         for ( const Chunk &c : in.m_world->chunks() )
         {
-            if ( !shown( c ) || !c.m_decals.vertexCount ||
+            if ( !shown( c ) || !c.m_decals.vertexCount || !seen( c ) ||
                  !upClose( c, in.m_player ? in.m_player->m_s : cam.m_pos.m_z ) )
                 continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
@@ -1255,7 +1263,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
     if ( in.m_world )
         for ( const Chunk &c : in.m_world->chunks() )
         {
-            if ( !c.m_glass.vertexCount ) continue;
+            if ( !c.m_glass.vertexCount || !seen( c ) ) continue;
             const Vector3 o = relativeTo( c.m_origin, origin );
             DrawMesh( c.m_glass, m_material, MatrixTranslate( o.x, o.y, o.z ) );
         }

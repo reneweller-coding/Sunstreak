@@ -14,6 +14,8 @@
  */
 #pragma once
 
+#include "Culling.h"
+
 #include <raylib.h>
 
 #include <cstddef>
@@ -332,6 +334,12 @@ public:
      * @return the count
      */
     size_t vertexCount() const { return m_pos.size() / 3; }
+
+    /**
+     * @brief The box round every vertex so far.
+     * @return the box (empty if there is none)
+     */
+    Bounds bounds() const;
 
     /**
      * @brief Makes the vertices from one on larger or smaller about a point, and moves them (a head on its neck).

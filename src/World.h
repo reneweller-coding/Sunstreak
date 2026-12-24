@@ -108,6 +108,7 @@ struct Chunk
 {
     long                  m_index = 0;      ///< chunk number (first segment / ChunkSegments)
     Vec3d                 m_origin;         ///< world position of the first segment's centre
+    Bounds                m_bounds;         ///< round all of its meshes, relative to the origin (what is out of view is not drawn)
     Mesh                  m_ground{};       ///< road and land
     Mesh                  m_props{};        ///< everything standing that belongs to the road (signs, gantries, bridges)
     Mesh                  m_scenery{};      ///< the scattered props: trees, rocks, houses, towers
@@ -143,6 +144,7 @@ struct BakedChunk
     std::vector<Zebra>    m_zebras;       ///< the zebra crossings
     std::vector<DogSpot>  m_dogs;         ///< the free dogs of its villages
     std::vector<PlayPatch> m_games;       ///< the patches where games are played
+    Bounds                m_bounds;         ///< round all of its meshes, relative to the origin
     float                 m_ms = 0.0f;    ///< how long the baking took
 };
 
@@ -156,6 +158,12 @@ inline bool upClose( const Chunk &c, double s )
 {
     return static_cast<double>( c.m_index ) * ChunkLength < s + LodDistance;
 }
+
+/**
+ * @brief Sets the box round all of a baked chunk's meshes.
+ * @param[in,out] c  the chunk
+ */
+void boundChunk( BakedChunk &c );
 
 /**
  * @brief Where one of a stage's landmarks stands (a prop rule with PropRule::m_perStage).
