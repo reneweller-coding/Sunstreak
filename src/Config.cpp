@@ -377,6 +377,8 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             char               x = 0;
             s >> o.m_width >> x >> o.m_height;
         }
+        else if ( a.rfind( "--", 0 ) == 0 && o.m_unknown.empty() )
+            o.m_unknown = a;
     }
     return o;
 }

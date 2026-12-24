@@ -16,17 +16,23 @@
 #include <raylib.h>
 
 #include <algorithm>
+#include <cstdio>
 
 /**
  * @brief Starts the game.
  * @param[in] argc  argument count
  * @param[in] argv  arguments
- * @return 0
+ * @return 0, or 2 for a switch it does not know
  */
 int main( int argc, char **argv )
 {
     using namespace sunstreak;
-    const LaunchOptions options = parseCommandLine( argc, argv );
+    LaunchOptions options = parseCommandLine( argc, argv );
+    if ( !options.m_unknown.empty() )
+    {   // Whoever mistypes a switch wants no window with sound, but to hear of it.
+        std::fprintf( stderr, "Sunstreak: unknown switch %s\n", options.m_unknown.c_str() );
+        return 2;
+    }
     if ( !options.m_soundTest.empty() ) return Audio::soundTest( options.m_soundTest, options.m_soundTestFile ) ? 0 : 1;
     if ( !options.m_audioTest.empty() )
     {
@@ -70,6 +76,7 @@ int main( int argc, char **argv )
     const bool hidden = false;   // the Deck measures with its window on the screen
 #endif
     if ( hidden ) flags |= FLAG_WINDOW_HIDDEN | FLAG_WINDOW_UNFOCUSED;
+    if ( hidden ) options.m_mute = true;   // nor any sound from a window nobody sees
     SetConfigFlags( flags );
     int w = options.m_width ? options.m_width : settings.m_windowWidth;
     int h = options.m_height ? options.m_height : settings.m_windowHeight;

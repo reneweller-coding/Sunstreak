@@ -1168,6 +1168,13 @@ int main( int argc, char **argv )
                        !parseWhere( "region:USA/NOWHERE", odd ),
                    "one notation says where, the most particular word ranks" );
         }
+        {   // The command line: a switch the game does not know is noted, so that it ends instead of opening its window.
+            char  game[] = "Sunstreak", mute[] = "--mute", odd[] = "--regions-report", out[] = "report.txt";
+            char *good[] = { game, mute }, *bad[] = { game, mute, odd, out };
+            check( parseCommandLine( 2, good ).m_unknown.empty() && parseCommandLine( 2, good ).m_mute &&
+                       parseCommandLine( 4, bad ).m_unknown == "--regions-report",
+                   "an unknown switch does not start the game" );
+        }
         {   // Fast trains: half of Japan's stages; flat out the car beats the train, dawdling it loses.
             TrackParams p;
             p.m_biome = biomeId( "TOKYO" );

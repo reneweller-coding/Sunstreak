@@ -569,7 +569,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --oncoming N                  ONCOMING TRAFFIC for this run: 0 off, 1 light, 2 normal, 3 dense
     --pedestrians N               PEDESTRIANS for this run: 0 off, 1 on, 2 can be hit
     --size WxH                    window size for this start
-    --quit-after S --screenshot F quit after S seconds, saving a screenshot; on Windows without showing a window
+    --quit-after S --screenshot F quit after S seconds, saving a screenshot; on Windows without a window and without sound
     --show-window                 with --quit-after: show the window all the same (recordings)
     --mute                        no sound (test runs)
     --stats                       start with the F3 performance overlay (CPU and GPU milliseconds per part of the frame)
