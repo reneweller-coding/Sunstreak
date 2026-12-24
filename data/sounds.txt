@@ -195,3 +195,10 @@ tram_bell      | place:DALIAN, place:PYONGYANG | town | dawn,day,dusk,night | 0.
 temple_bell    | place:HANGZHOU, place:NANJING | town | dawn,day,dusk | 0.15 | 0.50 | 450
 market         | place:CHANGSHA, place:DAEGU, place:KUNMING | town | day,dusk,night | 0.25 | 0.45 | 200
 church_bells   | place:DAEGU, place:QINGDAO | town | day,dusk | 0.15 | 0.55 | 500
+
+# Capitals T
+church_bells | place:GUATEMALA_CITY, place:TEGUCIGALPA, place:PARAMARIBO, place:GEORGETOWN | town | dawn,day | 0.12 | 0.45 | 700
+rooster | place:PORT_AU_PRINCE, place:MANAGUA, place:BELMOPAN | town | dawn,day | 0.20 | 0.40 | 220
+tropical_birds | place:BELMOPAN, place:GEORGETOWN, place:PARAMARIBO, place:SAN_JOSE | town,village | dawn,day | 0.25 | 0.40 | 220
+frogs | place:GEORGETOWN | town | dusk,night | 0.30 | 0.45 | 200
+seagulls | place:PARAMARIBO, place:PORT_AU_PRINCE | town | dawn,day | 0.10 | 0.35 | 300

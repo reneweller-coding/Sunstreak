@@ -222,3 +222,7 @@ place:DALIAN      | harbour   | boats=SQUID_BOAT,HARBOUR_SAMPAN
 place:CHANGSHA    | riverside | rail=iron tree=plane
 place:KAOHSIUNG   | promenade | rail=painted paint=E8E8F0 width=8 tree=palm boats=SQUID_BOAT
 place:PYONGYANG   | riverside | rail=balustrade tree=linden
+
+# Capitals T
+place:MANAGUA    | malecon | rail=painted paint=F0F0E8 tree=palm boats=PANGA_BOAT
+place:GEORGETOWN | canal   | wall=8A6A58 coping=E8E4D8 canal=20 tree=palm boats=GIANT_WATER_LILIES

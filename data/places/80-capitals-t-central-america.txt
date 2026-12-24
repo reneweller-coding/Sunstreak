@@ -2,130 +2,223 @@
 
 place PORT_AU_PRINCE | PORT-AU-PRINCE | HAITI | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 8E9258 7E8A48 848A5C
+    ranges 46684A 80989C 13
+    hills 36 18 10
+    drive 2 1.2 0.97 0
+    bends 0.4 0.4 0.3
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.2 4 36
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 30 110
+    p PALM 0.04 4 40
+    p BROADLEAF 0.07 14 110
+    c 4E8838
+    scatter MARKET_UMBRELLAS 0.012 3 6
+    scatter PLANTAIN_STALL 0.01 3 6
+    scatter FRUIT_CUP_CART 0.008 3 5
+    scatter TAP_TAP_BUS 0.005 5 9
+    landmark PAP_IRON_MARKET 24 36
+    landmark PAP_PALACE 36 52
 
 place BELMOPAN | BELMOPAN | BELIZE | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    land 5E9A40 528A38 9A9478
+    verge 62A044
+    ranges 2E5A34 5E8478 6
+    hills 12 6 4
+    drive 2 0.55 0.97 0
+    bends 0.3 0.3 0.2
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.11 7 55
+    c F0E8D0 8A9AA4
+    p BROADLEAF 0.14 6 70
+    c 3E7E30
+    p PALM 0.07 4 40
+    p BROADLEAF 0.2 60 200 1 1.8
+    c 2E6A2A
+    scatter MANGO_SHADE_TREE 0.012 6 20
+    scatter ROYAL_PALMS 0.008 6 18
+    scatter FRUIT_CUP_CART 0.006 3 5
+    scatter TOUCANS 0.004 6 14
+    landmark BMP_ASSEMBLY 34 50
+    landmark BMP_MARKET 14 24
 
 place GUATEMALA_CITY | GUATEMALA CITY | GUATEMALA | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land 8A8A68 7A8450 A0968A
+    ranges 3E5448 7C90A4 19
+    hills 24 10 8
+    drive 3 1.2 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.018 50 250
+    c A8BCC8 8A9AA0
+    p PALM 0.02 3 30
+    p BROADLEAF 0.05 20 120
+    c 4E8A3A
+    scatter GUATEMALAN_TEXTILE_STALL 0.01 3 6
+    scatter FRUIT_CUP_CART 0.008 3 5
+    scatter FLOWER_GARLAND_TABLE 0.004 3 5
+    landmark GUA_PALACE 30 46
+    landmark GUA_TORRE 70 100 0.9
 
 place SAN_SALVADOR | SAN SALVADOR | EL SALVADOR | GOLDEN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 82904E 748240 7A8652
+    ranges 3A5638 76908C 17
+    hills 28 12 10
+    drive 3 1.15 0.97 0
+    bends 0.4 0.4 0.3
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.03 3 30
+    p BROADLEAF 0.07 14 120
+    c 46883A
+    scatter PUPUSA_STAND 0.018 3 6
+    scatter FRUIT_CUP_CART 0.008 3 5
+    scatter ROYAL_PALMS 0.006 8 24
+    landmark SSV_ROSARIO 30 46
+    landmark SSV_PALACE 30 46
 
 place TEGUCIGALPA | TEGUCIGALPA | HONDURAS | HAZE
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 768A48 66783C 80864E
+    ranges 56684A 8A9CA0 12
+    hills 58 26 18
+    cobbles
+    drive 2 1.0 0.97 0
+    bends 0.5 0.5 0.5
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
+    p ROW_HOUSES 0.2 4 90
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p SPRUCE 0.04 60 180
+    p BROADLEAF 0.06 20 100
+    c 527A32
+    scatter PASTEL_HILLSIDE_HOUSES 0.02 28 80
+    scatter FRUIT_CUP_CART 0.008 3 5
+    scatter EMPANADA_STALL 0.008 3 5
+    landmark TGU_CATHEDRAL 18 28
+    landmark TGU_PICACHO 62 90
 
 place MANAGUA | MANAGUA | NICARAGUA | DUSK
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 86984A 768A3C A89C80
+    ranges 4A5A50 8A8CA8 9
+    sea 1 0 -2.5
+    fresh
+    water 5E7E82 0.9
+    hills 6 0 0
+    drive 3 0.9 0.97 0
+    bends 0.3 0.3 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.16 5 50
+    c E8D8A8 2868A0
+    p ROW_HOUSES 0.05 4 30
+    c E8D8A8 2868A0
+    p BROADLEAF 0.13 6 70
+    c 4A8A30
+    p PALM 0.04 4 40
+    scatter FRUIT_CUP_CART 0.006 3 5
+    scatter MANGO_SHADE_TREE 0.008 8 24
+    landmark MGA_OLD_CATHEDRAL 30 44
+    landmark MGA_NEW_CATHEDRAL 34 50
 
 place SAN_JOSE | SAN JOSE | COSTA RICA | RAIN
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 5C8C44 50803A 8E9088
+    ranges 38584A 7A94A0 15
+    hills 28 14 8
+    drive 2 1.1 0.97 0
+    bends 0.4 0.4 0.35
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.08 16 120
+    c 2E7238
+    p PALM 0.02 4 30
+    scatter COFFEE_FINCA 0.004 45 90
+    scatter FRUIT_CUP_CART 0.008 3 5
+    scatter FLOWER_GARLAND_TABLE 0.004 3 5
+    scatter ROYAL_PALMS 0.005 8 24
+    landmark SJO_METAL_SCHOOL 24 34
+    landmark SJO_THEATRE 30 44
+    landmark SJO_FORTRESS 28 42
 
 place CARACAS | CARACAS | VENEZUELA | MORNING | CARACAS
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land 6E8A48 5E7C3A 667E4C
+    ranges 2C4E32 56786A 24
+    hills 22 6 20
+    drive 4 1.4 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 30
+    c E8E0D0 D84830
+    p GLASS_TOWER 0.03 40 260
+    c 9CB4C4 8A9AA0
+    p PANEL_BLOCK 0.035 34 220
+    c E0D4BC D84830
+    p PALM 0.03 3 30
+    p BROADLEAF 0.06 20 140
+    c 3E7A32
+    scatter AREPA_GRILL 0.01 3 6
+    scatter FRUIT_CUP_CART 0.008 3 5
+    scatter ROYAL_PALMS 0.008 6 20
+    landmark CCS_PARQUE_CENTRAL 75 110 0.55
+    landmark CCS_HUMBOLDT 90 130 0.8
 
 place GEORGETOWN | GEORGETOWN | GUYANA | OVERCAST
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 5E9844 52883A 9A9078
+    sea 0 1 -1.5
+    fresh
+    water 5A5238 0.9
+    hills 0 0 0
+    drive 2 0.9 0.97 0
+    bends 0.2 0.2 0.0
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.15 5 45
+    c F6F6F0 B84030
+    p PALM 0.06 3 40
+    p BROADLEAF 0.07 14 100
+    c 3A7A30
+    scatter FRUIT_CRATES 0.006 3 5
+    scatter FRUIT_CUP_CART 0.006 3 5
+    scatter ROYAL_PALMS 0.012 4 14
+    landmark GEO_CATHEDRAL 30 46
+    landmark GEO_STABROEK 22 34
 
 place PARAMARIBO | PARAMARIBO | SURINAME | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 60984A 548A40 A49080
+    verge 66A048
+    hills 0 0 0
+    drive 2 0.9 0.97 0
+    bends 0.25 0.25 0.0
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 34
+    c F8F6F0 2E6A48
+    p PALM 0.05 3 30
+    p BROADLEAF 0.09 16 110
+    c 3A7C34
+    scatter ROYAL_PALMS 0.02 3 8
+    scatter FRUIT_CUP_CART 0.006 3 5
+    scatter FLOWER_GARLAND_TABLE 0.004 3 5
+    landmark PBM_CATHEDRAL 28 42
+    landmark PBM_FORT 26 40
+    landmark PBM_PALACE 30 46
