@@ -318,6 +318,7 @@ private:
     void drawMany( const Mesh &mesh, const std::vector<Matrix> &transforms );
 
     Program  m_world;                 ///< lit world
+    Program m_ground;   ///< the world's shader without the leaves' cut-outs, for road and land
     Program  m_sky;                   ///< sky
     Program  m_particle;              ///< sprites
     Program  m_bright;                ///< bloom bright pass
@@ -344,6 +345,7 @@ private:
     std::unordered_map<uint64_t, Mesh> m_keyedParts;   ///< moving parts painted with a prop's key colours, made as drawn
     float    m_windTime = 0.0f;       ///< seconds of wind: runs faster in a storm (what the wind drives turns by it)
     Material m_material{};            ///< carries the world shader
+    Material m_groundMaterial{};   ///< m_material with the ground's shader
     int      m_instanceAttrib = -1;   ///< the world shader's instanceTransform attribute
     Material m_depthMaterial{};       ///< carries the depth shader
 

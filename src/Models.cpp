@@ -352,8 +352,18 @@ void Models::buildRoundProps()
             m.snowsOver();
             m_props[k][v].snowsOver();
             m_propsRound[k].push_back( std::move( m ) );
-            // Further out the older model stands: rounded off too, which costs no triangle.
+            // Further out the older model stands: rounded off too, which costs no triangle, and its leaves are leaves.
+            const auto kind = static_cast<PropKindE>( k );
+            const bool warm = kind == PropKindE::CHERRY || kind == PropKindE::AUTUMN_TREE;
+            const bool leafy = kind != PropKindE::CACTUS && kind != PropKindE::AGAVE && kind != PropKindE::PRICKLY_PEAR &&
+                               kind != PropKindE::DEAD_TREE && kind != PropKindE::LUPIN && kind != PropKindE::REEDS &&
+                               kind != PropKindE::GRASS_TUFT && kind != PropKindE::BAMBOO;
             m_props[k][v].smoothNormals( 0, 75.0f );
+            if ( leafy )
+            {
+                m_props[k][v].leavesByColour( warm );
+                if ( v < m_propsFar[k].size() ) m_propsFar[k][v].leavesByColour( warm );
+            }
             // And the far copy takes the close one's height, width and colour.
             if ( v < m_propsFar[k].size() )
             {
@@ -955,13 +965,24 @@ void Models::buildProps()
                 Vector3{ -0.4f, 6.4f, -3.05f }, rgb( 20, 20, 22 ) );
         m.blob( Vector3{ 4.0f, 0.3f, 1.0f }, Vector3{ 1.0f, 0.6f, 0.8f }, stone, 231, 0.5f );
     }
-    {   // Dry stone wall, 5 m along the road.
+    for ( int v = 0; v < 2; ++v )
+    {   // Dry stone wall, 5 m along the road: low, narrow, stone by stone of uneven height, leaning in to its top.
         MeshBuilder &m = add( PropKindE::STONE_WALL, 0.0f );
-        const Color  stone = rgb( 132, 128, 120 );
-        m.box( Vector3{ 0, 0.42f, 0 }, Vector3{ 0.35f, 0.42f, 2.5f }, stone );
-        for ( int i = 0; i < 3; ++i )
-            m.box( Vector3{ 0, 0.9f, -1.7f + 1.7f * i }, Vector3{ 0.3f, 0.08f + 0.04f * i, 0.8f },
-                   scaleColor( stone, 0.9f + 0.08f * i ) );
+        float        z = -2.55f;
+        for ( int i = 0; z < 2.5f; ++i )
+        {
+            const int   k = i * 7 + v * 3;
+            const float end = std::min( 2.55f, z + 0.45f + 0.09f * static_cast<float>( k % 5 ) );
+            const float high = 0.4f + 0.055f * static_cast<float>( ( k * 3 ) % 5 ), lean = 0.03f * static_cast<float>( k % 3 - 1 );
+            const Color c = rgb( 146 + 6 * ( k % 5 ), 140 + 6 * ( k % 4 ), 118 + 5 * ( k % 3 ) );
+            const Vector3 f[4] = { { -0.2f + lean, 0, z }, { 0.2f + lean, 0, z }, { 0.2f + lean, 0, end }, { -0.2f + lean, 0, end } };
+            const Vector3 t[4] = { { -0.11f, high, z + 0.09f }, { 0.11f, high - 0.04f, z + 0.09f }, { 0.11f, high, end - 0.09f },
+                                   { -0.11f, high + 0.04f, end - 0.09f } };
+            for ( int s = 0; s < 4; ++s )
+                m.quad( f[s], f[( s + 1 ) % 4], t[( s + 1 ) % 4], t[s], scaleColor( c, s % 2 ? 1.0f : 0.92f ) );
+            m.quad( t[0], t[1], t[2], t[3], scaleColor( c, 1.14f ) );
+            z = end;
+        }
     }
     for ( int v = 0; v < 2; ++v )
     {   // Red cabins.
@@ -981,17 +1002,21 @@ void Models::buildProps()
         MeshBuilder &m = add( PropKindE::BAMBOO, 0.0f );
         Rng          r( 1400 + v );
         for ( int i = 0; i < 9; ++i )
-        {
-            const Vector3 base = { r.range( -1.0f, 1.0f ), 0, r.range( -1.0f, 1.0f ) };
-            const float   h = r.range( 6.0f, 9.5f );
-            const Vector3 top = { base.x + r.range( -0.6f, 0.6f ), h, base.z + r.range( -0.6f, 0.6f ) };
-            m.tube( base, top, 0.08f, 5, i % 2 ? rgb( 120, 172, 70 ) : rgb( 104, 156, 60 ) );
-            for ( int k = 0; k < 3; ++k )
+        {   // A dense clump of slim culms leaning out, feathery at the top (close by: src/Trees.cpp).
+            const float   a = 2.39996f * static_cast<float>( i ) + r.range( 0.0f, 1.0f );
+            const float   out = r.range( 0.1f, 0.6f ), lean = r.range( 0.5f, 1.7f ), h = r.range( 6.0f, 9.4f );
+            const Vector3 base = { std::cos( a ) * out, 0, std::sin( a ) * out };
+            const Vector3 top = { base.x + std::cos( a ) * lean, h, base.z + std::sin( a ) * lean };
+            m.tube( base, top, 0.05f, 3, i % 2 ? rgb( 132, 176, 74 ) : rgb( 112, 158, 62 ) );
+            for ( int k = 0; k < 4; ++k )
             {
-                const Vector3 p = Vector3Lerp( base, top, 0.75f + 0.08f * k );
-                m.tri( p, Vector3Add( p, Vector3{ r.range( -1.2f, 1.2f ), -0.3f, r.range( -1.2f, 1.2f ) } ),
-                       Vector3Add( p, Vector3{ r.range( -0.4f, 0.4f ), 0.2f, r.range( -0.4f, 0.4f ) } ),
-                       rgb( 90, 150, 60 ) );
+                const Vector3 p = Vector3Lerp( base, top, 0.62f + 0.12f * static_cast<float>( k ) );
+                const float   q = 2.39996f * static_cast<float>( k ) + a;
+                const Vector3 d = { std::cos( q ), 0, std::sin( q ) }, side = { -d.z * 0.2f, 0, d.x * 0.2f };
+                const Vector3 knee = { p.x + d.x * 0.3f, p.y + 0.3f, p.z + d.z * 0.3f };
+                const Vector3 tip = { p.x + d.x * 0.95f, p.y - 0.4f, p.z + d.z * 0.95f };
+                m.tri( Vector3Subtract( knee, side ), Vector3Add( knee, side ), tip, rgb( 112, 166, 66 ) );
+                m.tri( Vector3Add( knee, side ), Vector3Subtract( knee, side ), p, rgb( 92, 144, 58 ) );
             }
         }
     }

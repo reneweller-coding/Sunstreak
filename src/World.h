@@ -264,7 +264,6 @@ public:
      */
     void bake( Track &track, BakedChunk &c ) const { buildChunk( track, c ); }
 
-private:
     /**
      * @brief Bakes one chunk (thread-safe: reads only the models and the given track).
      * @param[in,out] track  the track (generated further when needed)
@@ -272,7 +271,6 @@ private:
      */
     void buildChunk( Track &track, BakedChunk &c ) const;
 
-public:
     SeasonClock
         m_seasons;   ///< how the seasons run (set while the worker stands still: before building, after clear())
 

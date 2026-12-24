@@ -17,7 +17,9 @@
 #include "People.h"
 #include "Riders.h"
 #include "Rng.h"
+#include "Flora.h"
 #include "StreetBake.h"
+#include "Trees.h"
 #include "Vehicles.h"
 #include "PlateDraw.h"
 #include "VectorFont.h"
@@ -784,6 +786,25 @@ ModelSheet buildModelSheet( const std::string &name )
                                0.45f } );
         }
         return layout( items, 7, 1.0f, 1.6f );
+    }
+    if ( name.rfind( "flora", 0 ) == 0 )
+    {   // flora1, flora2 ...: the species of data/flora.txt close by, 28 a sheet in the file's order, in summer (in May, so
+        // that what blossoms late shows its leaves).
+        const size_t skip = static_cast<size_t>( std::max( 1, std::atoi( name.c_str() + 5 ) ) - 1 ) * 28;
+        for ( size_t i = skip; i < std::min( floraSpecies().size(), skip + 28 ); ++i )
+            items.push_back( { [i]( MeshBuilder &mb )
+                               {
+                                   SeasonLook look;
+                                   Color      keys[3] = {};
+                                   floraColours( floraSpecies()[i], 5, biomeDef( BiomeE::MEADOW ), look, 0.5f, keys );
+                                   const MeshBuilder &one = floraMesh( static_cast<int>( i ), 0, FloraLodE::NEAR );
+                                   Vector3            lo{}, hi{};
+                                   if ( !one.bounds( lo, hi ) ) return;
+                                   const float k = std::min( { 1.6f, 6.0f / std::max( hi.x - lo.x, hi.z - lo.z ), 8.5f / hi.y } );
+                                   mb.append( one, Vector3{ 0, 0, 0 }, 0.0f, k, 1.0f, keys );
+                               },
+                               0.5f } );
+        return layout( items, 7, 7.0f, 9.0f );
     }
     if ( name.rfind( "trees", 0 ) == 0 )
     {   // trees1: every street tree close by and as seen from afar; trees2: the trees and bushes of the countryside close by

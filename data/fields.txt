@@ -48,7 +48,7 @@ region:FRANCE/PROVENCE, OCCITANIE, CORSICA | patchwork | 60-140 | 80-200 | 0.50 
 
 # --- Germany and the middle of Europe
 country:GERMANY                    | open      | 100-220 | 120-300 | 0.60 | track
-region:GERMANY/BAVARIA, BADEN-WURTTEMBERG | patchwork | 80-180 | 80-180 | 0.65 | track
+region:GERMANY/BAVARIA, BADEN-WURTTEMBERG | patchwork | 80-180 | 80-180 | 0.85 | track
 region:GERMANY/SCHLESWIG-HOLSTEIN, NORTH RHINE-WESTPHALIA | hedged | 80-180 | 100-200 | 0.65 | hedge
 region:GERMANY/MECKLENBURG-VORPOMMERN, BRANDENBURG, SAXONY, SAXONY-ANHALT, THURINGIA | open | 250-500 | 250-500 | 0.70 | trees
 place:RHINE_VALLEY, NECKAR_VALLEY  | terraces  | 60-150  | 60-150  | 0.60 | none
@@ -61,7 +61,7 @@ country:LITHUANIA, LATVIA, ESTONIA, BELARUS | open | 200-400 | 200-400 | 0.45 | 
 country:UKRAINE                    | open      | 500-900 | 400-700 | 0.75 | trees
 country:RUSSIA                     | open      | 300-600 | 300-600 | 0.35 | trees
 region:RUSSIA/SOUTHERN RUSSIA, VOLGA | open    | 500-900 | 400-700 | 0.60 | trees
-country:SWITZERLAND, AUSTRIA, LIECHTENSTEIN | alpine | 80-160 | 80-200 | 0.60 | fence
+country:SWITZERLAND, AUSTRIA, LIECHTENSTEIN | alpine | 80-160 | 80-200 | 0.80 | fence
 place:LAVAUX                       | terraces  | 40-100  | 40-90   | 0.80 | wall
 region:ITALY/TRENTINO, AOSTA VALLEY | alpine   | 80-160  | 80-200  | 0.55 | fence
 region:FRANCE/AUVERGNE-RHONE-ALPES | alpine    | 80-160  | 80-200  | 0.55 | fence

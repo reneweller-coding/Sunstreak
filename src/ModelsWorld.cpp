@@ -1924,18 +1924,34 @@ void Models::buildWorldProps()
     for ( int v = 0; v < 2; ++v )
     {   // Terraced hillside: steps of crop held by walls.
         MeshBuilder &m = keyed( PropKindE::TERRACES, 0.0f, FacingE::ALONG, rgb( 112, 162, 64 ), rgb( 126, 98, 70 ) );
-        for ( int s = 0; s < 6; ++s )
+        // A low hillock cut into rounded contour steps: a riser of earth with a lip of grass, a broad level tread.
+        constexpr int   Sides = 14, Steps = 5;
+        constexpr float High = 1.1f;
+        auto ring = [v]( int s, int i, float y )
         {
-            const float f = static_cast<float>( s ), w = 26.0f - 3.6f * f, d = 16.0f - 2.2f * f, top = 3.0f * f + 0.13f;
-            m.box( Vector3{ 2.0f * f, 3.0f * f, 0 }, Vector3{ w, 1.5f, d }, keyB( 0.9f + 0.02f * s ) );
-            m.box( Vector3{ 2.0f * f, top - 0.08f + 1.5f, 0 }, Vector3{ w - 0.4f, 0.08f, d - 0.4f },
-                   keyA( 0.9f + 0.03f * ( s % 3 ) ), s % 2 && v ? Water : Mat{} );
-            // Rows of the crop on the step, where it is not under water; a lip of stone round its front.
-            if ( !( s % 2 && v ) )
-                for ( float x = -w + 1.6f; x < w - 1.0f; x += 3.2f )
-                    m.tri( Vector3{ 2.0f * f + x - 0.7f, top + 1.5f, -d + 0.6f }, Vector3{ 2.0f * f + x + 0.7f, top + 1.5f, -d + 0.6f },
-                           Vector3{ 2.0f * f + x, top + 2.1f, -d + 1.6f }, keyA( 1.12f ) );
-            m.box( Vector3{ 2.0f * f, top + 1.6f, -d + 0.2f }, Vector3{ w, 0.14f, 0.22f }, keyB( 1.12f ) );
+            const float a = 6.2831853f * static_cast<float>( i % Sides ) / Sides;
+            const float wave = 1.0f + 0.1f * std::sin( 3.0f * a + static_cast<float>( v ) + 0.6f * static_cast<float>( s ) );
+            return Vector3{ 1.2f * static_cast<float>( s ) + std::cos( a ) * ( 25.0f - 4.2f * static_cast<float>( s ) ) * wave, y,
+                            std::sin( a ) * ( 17.0f - 3.0f * static_cast<float>( s ) ) * wave };
+        };
+        for ( int s = 0; s < Steps; ++s )
+        {
+            const float foot = s == 0 ? -5.0f : High * static_cast<float>( s ), top = High * static_cast<float>( s + 1 );
+            const bool  wet = s % 2 && v;
+            for ( int i = 0; i < Sides; ++i )
+            {
+                m.quad( ring( s, i, foot ), ring( s, i + 1, foot ), ring( s, i + 1, top - 0.25f ), ring( s, i, top - 0.25f ),
+                        keyB( 0.95f + 0.04f * static_cast<float>( ( i + s ) % 3 ) ) );
+                m.quad( ring( s, i, top - 0.25f ), ring( s, i + 1, top - 0.25f ), ring( s, i + 1, top + 0.1f ), ring( s, i, top + 0.1f ),
+                        keyA( 0.82f ) );
+                m.tri( ring( s, i, top ), Vector3{ 1.2f * static_cast<float>( s ), top, 0 }, ring( s, i + 1, top ),
+                       keyA( 0.95f + 0.05f * static_cast<float>( ( i + s ) % 3 ) ), wet ? Water : Mat{} );
+                // Plants along the step's front.
+                const Vector3 p = Vector3Lerp( ring( s, i, top ), ring( s, i + 1, top ), 0.5f );
+                const Vector3 q = { p.x * 0.93f + 0.08f * static_cast<float>( s ), top, p.z * 0.9f };
+                m.tri( Vector3{ q.x - 0.7f, top, q.z }, Vector3{ q.x + 0.7f, top, q.z }, Vector3{ q.x, top + 0.55f, q.z + 0.1f },
+                       keyA( 1.15f ) );
+            }
         }
     }
     for ( int v = 0; v < 2; ++v )
@@ -2753,12 +2769,35 @@ void Models::buildWorldProps()
         m.cylinder( Vector3{ 0, 2.1f, 0 }, 1.6f, 0.05f, 0.6f, 8, keyA( 1.0f ), {}, 0.2f * v );
         for ( float z : { -1.0f, 1.0f } ) m.box( Vector3{ 0.8f, 0.3f, z }, Vector3{ 0.9f, 0.08f, 0.35f }, white );
     }
-    {   // Hedgerow.
+    for ( int v = 0; v < 3; ++v )
+    {   // Hedgerow: one long body with an uneven top that joins its neighbours; in one of three a small tree.
         MeshBuilder &m = add( PropKindE::HEDGE, 0.0f, FacingE::ALONG );
-        m.box( Vector3{ 0, 0.8f, 0 }, Vector3{ 0.6f, 0.8f, 2.8f }, rgb( 60, 98, 48 ) );
-        for ( int i = 0; i < 4; ++i )
-            m.blob( Vector3{ 0, 1.6f, -2.1f + 1.4f * i }, Vector3{ 0.7f, 0.45f, 0.9f }, rgb( 66 + 4 * i, 108, 52 ),
-                    1371 + i, 0.5f );
+        constexpr int Parts = 6;
+        auto          top = [v]( int i ) { return i == 0 || i == Parts ? 1.3f : 1.1f + 0.2f * static_cast<float>( ( i * 3 + v * 2 ) % 4 ); };
+        auto          wide = [v]( int i ) { return i == 0 || i == Parts ? 0.55f : 0.45f + 0.1f * static_cast<float>( ( i + v ) % 3 ); };
+        for ( int i = 0; i < Parts; ++i )
+        {
+            const float z0 = -2.9f + 5.8f * static_cast<float>( i ) / Parts, z1 = -2.9f + 5.8f * static_cast<float>( i + 1 ) / Parts;
+            const Color c = rgb( 58 + 5 * ( ( i + v ) % 3 ), 100 + 7 * ( ( i * 2 + v ) % 3 ), 46 );
+            for ( float s : { -1.0f, 1.0f } )
+            {
+                m.quad( Vector3{ s * wide( i ), 0, z0 }, Vector3{ s * wide( i + 1 ), 0, z1 }, Vector3{ s * wide( i + 1 ), top( i + 1 ) * 0.75f, z1 },
+                        Vector3{ s * wide( i ), top( i ) * 0.75f, z0 }, c );
+                m.quad( Vector3{ s * wide( i ), top( i ) * 0.75f, z0 }, Vector3{ s * wide( i + 1 ), top( i + 1 ) * 0.75f, z1 },
+                        Vector3{ 0, top( i + 1 ), z1 }, Vector3{ 0, top( i ), z0 }, scaleColor( c, 1.18f ) );
+            }
+        }
+        for ( float z : { -2.9f, 2.9f } )
+        {
+            m.tri( Vector3{ -0.55f, 0, z }, Vector3{ -0.55f, 0.97f, z }, Vector3{ 0, 1.3f, z }, rgb( 56, 96, 44 ) );
+            m.tri( Vector3{ -0.55f, 0, z }, Vector3{ 0, 1.3f, z }, Vector3{ 0.55f, 0, z }, rgb( 56, 96, 44 ) );
+            m.tri( Vector3{ 0.55f, 0, z }, Vector3{ 0, 1.3f, z }, Vector3{ 0.55f, 0.97f, z }, rgb( 56, 96, 44 ) );
+        }
+        if ( v == 2 )
+        {
+            m.tube( Vector3{ 0, 0, 0.4f }, Vector3{ 0, 2.6f, 0.4f }, 0.14f, 4, rgb( 92, 72, 54 ) );
+            m.blob( Vector3{ 0, 3.3f, 0.4f }, Vector3{ 1.5f, 1.3f, 1.6f }, rgb( 70, 112, 48 ), 1371, 0.35f );
+        }
     }
     {   // White ranch fence.
         MeshBuilder &m = add( PropKindE::RANCH_FENCE, 0.0f, FacingE::ALONG );
