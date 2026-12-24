@@ -349,8 +349,8 @@ place LA_FREEWAY | LOS ANGELES | USA | HAZE | CALIFORNIA
     pastel
     p SHRUB 0.1 2 60
     c 7A8A50
-    landmark LA_CITY_HALL 100 150
-    landmark LA_OBSERVATORY 90 140
+    landmark LA_CITY_HALL 60 80
+    landmark LA_OBSERVATORY 50 65
 
 place HOLLYWOOD | HOLLYWOOD HILLS | USA | GOLDEN | CALIFORNIA
     land 9A9A58 909050 A0986A
@@ -750,7 +750,7 @@ place NIAGARA | NIAGARA FALLS | CANADA | MORNING | ONTARIO
     bends 0.3 0.3 0.15
     lamps 35
     posts 0
-    p WATERFALL 0.0 50 100 1.2 1.2
+    p WATERFALL 0.0 110 140 1.2 1.2
     v 0
     once 2
     floating

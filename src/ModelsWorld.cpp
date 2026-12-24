@@ -3364,15 +3364,71 @@ void Models::buildWorldProps()
     for ( int v = 0; v < 2; ++v )
     {   // Waterfall: wide and low (Niagara, Iguazu) or a tall thread (Kaieteur, Trollstigen).
         MeshBuilder &m = keyed( PropKindE::WATERFALL, 0.0f, FacingE::ROAD, rgb( 96, 92, 88 ), rgb( 236, 244, 248 ) );
-        const float  w = v ? 14.0f : 60.0f, h = v ? 90.0f : 30.0f;
+        if ( v == 0 )
+        {
+            // The wide one: a horseshoe of cliff open to the road, the river lying on it up to the brink, the water coming
+            // down in strips of changing white, spray along its foot; a rock island parts it.
+            constexpr int   Strips = 34;
+            constexpr float High = 30.0f, Half = 92.0f, Bay = 34.0f;
+            const Color     river = rgb( 70, 140, 140 ), brink = rgb( 150, 205, 200 ), turf = rgb( 78, 112, 58 );
+            auto            edge = [&]( float t, float out )
+            {
+                const float bay = 1.0f - t * t;
+                return Vector3{ out - Bay * bay * std::sqrt( std::max( 0.0f, bay ) ), 0.0f, Half * t };
+            };
+            for ( int i = 0; i < Strips; ++i )
+            {
+                const float   t0 = -1.0f + 2.0f * i / Strips, t1 = t0 + 2.0f / Strips, t = 0.5f * ( t0 + t1 );
+                const bool    water = std::abs( t ) < 0.86f && !( t > 0.34f && t < 0.47f );
+                const float   tone = hashFloat( 2241, static_cast<uint64_t>( i ) ), lip = water ? High - 0.8f : High + 1.5f * tone,
+                              foot = water ? 3.0f + 2.0f * tone : 1.0f;
+                const Vector3 a = edge( t0, 0.0f ), c = edge( t1, 0.0f ), a1 = edge( t0, foot ), c1 = edge( t1, foot );
+                if ( water )
+                {
+                    // Green where it bends over the edge, white below.
+                    const Vector3 at[4] = { { a.x, lip, a.z }, { c.x, lip, c.z }, { c.x + 1.6f, lip - 5.0f, c.z }, { a.x + 1.6f, lip - 5.0f, a.z } };
+                    const Color   top[4] = { brink, brink, keyB( 0.9f ), keyB( 0.9f ) };
+                    const Mat     wet[4] = { { 0.25f, 0.4f }, { 0.25f, 0.4f }, { 0.25f, 0.4f }, { 0.25f, 0.4f } };
+                    m.quadV( at, top, wet );
+                    m.quad( at[3], at[2], Vector3{ c1.x, 0.0f, c1.z }, Vector3{ a1.x, 0.0f, a1.z }, keyB( 0.84f + 0.16f * tone ),
+                            Mat{ 0.25f, 0.4f } );
+                }
+                else
+                    m.quad( Vector3{ a.x, lip, a.z }, Vector3{ c.x, lip, c.z }, Vector3{ c1.x, 0.0f, c1.z }, Vector3{ a1.x, 0.0f, a1.z },
+                            keyA( 0.8f + 0.25f * tone ) );
+                // The river or the turf behind the brink.
+                m.quad( Vector3{ -Bay - 26.0f, lip, a.z }, Vector3{ -Bay - 26.0f, lip, c.z }, Vector3{ c.x, lip, c.z },
+                        Vector3{ a.x, lip, a.z }, water ? river : turf, water ? Mat{ 0.5f, 0.6f } : Mat{} );
+            }
+            for ( float side : { -1.0f, 1.0f } )
+            {
+                // The ends of the cliff and the wooded land beside it.
+                m.taperedBox( Vector3{ -Bay * 0.5f - 13.0f, 0.0f, side * ( Half + 9.0f ) }, Vector2{ Bay * 0.5f + 13.5f, 10.0f },
+                              Vector3{ -Bay * 0.5f - 13.0f, High, side * ( Half + 7.0f ) }, Vector2{ Bay * 0.5f + 12.0f, 7.5f },
+                              keyA( 0.92f ) );
+                for ( int i = 0; i < 5; ++i )
+                    m.ball( Vector3{ -6.0f - 9.0f * i, High + 1.5f, side * ( Half + 5.0f + 2.0f * ( i % 2 ) ) },
+                            Vector3{ 6.5f, 5.0f + ( i % 2 ), 6.5f }, rgb( 62 + 6 * ( i % 3 ), 100, 52 ), 1 );
+            }
+            for ( int i = 0; i < 4; ++i )
+                m.ball( Vector3{ edge( 0.405f, 0.0f ).x - 5.0f * i, High + 2.0f, Half * 0.405f }, Vector3{ 5.0f, 4.5f, 5.0f },
+                        rgb( 66, 104, 54 ), 1 );
+            for ( int i = 0; i < 9; ++i )
+            {
+                // Spray, highest in the bend.
+                const float t = -0.8f + 0.2f * i, tall = 3.5f + 6.0f * ( 1.0f - std::abs( t ) );
+                m.ball( Vector3{ edge( t, 7.0f ).x, 0.5f, Half * t }, Vector3{ 6.5f, tall, 11.0f }, keyB( 0.97f ), 1, Mat{ 0.15f, 0.0f } );
+            }
+            continue;
+        }
+        const float w = 14.0f, h = 90.0f;
         m.box( Vector3{ -10.0f, h * 0.5f, 0 }, Vector3{ 10.0f, h * 0.5f, w + 30.0f }, keyA( 0.9f ) );
         m.blob( Vector3{ -14.0f, h, 0 }, Vector3{ 14.0f, 6.0f, w + 30.0f }, rgb( 70, 110, 56 ), 2241 + v, 0.4f );
-        for ( int i = 0; i < ( v ? 1 : 4 ); ++i )
         {
-            const float z = v ? 0.0f : -w + w * 0.5f * i + w * 0.25f, hw = v ? w * 0.5f : w * 0.22f;
+            const float z = 0.0f, hw = w * 0.5f;
             m.quad( Vector3{ 0.2f, h, z - hw }, Vector3{ 0.2f, h, z + hw }, Vector3{ 4.0f, 0, z + hw * 1.2f },
                     Vector3{ 4.0f, 0, z - hw * 1.2f }, keyB( 1.0f ), Mat{ 0.25f, 0.4f } );
-            m.blob( Vector3{ 6.0f, 2.0f, z }, Vector3{ 6.0f, 5.0f, hw * 1.4f }, keyB( 0.95f ), 2245 + i, 0.4f,
+            m.blob( Vector3{ 6.0f, 2.0f, z }, Vector3{ 6.0f, 5.0f, hw * 1.4f }, keyB( 0.95f ), 2245, 0.4f,
                     Mat{ 0.15f, 0.0f } );
         }
     }
