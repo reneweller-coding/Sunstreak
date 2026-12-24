@@ -114,3 +114,9 @@ place:COLOMBO        | promenade | rail=none tree=palm width=9 beach
 place:NAGASAKI | harbour | rail=seawall
 place:BRUNEI | lagoon | rail=painted
 place:DILI | promenade | rail=parapet tree=banyan
+
+# Real cities C
+place:VERACRUZ       | malecon   | wall=C8B89C coping=E0D4BC boats=PANGA_BOAT,FISHING_GOZZO
+place:CAMPECHE       | malecon   | wall=B8A484 coping=D8C8A4 boats=PANGA_BOAT
+place:GUERRERO       | malecon   | boats=PANGA_BOAT beach
+place:CANBERRA       | promenade | rail=painted paint=4A5A60 tree=plane

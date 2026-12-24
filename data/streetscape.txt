@@ -335,3 +335,19 @@ tree | place:BRUNEI | PALM
 tree | place:DILI | BANYAN*2 PALM
 tree | place:AYUTTHAYA | FLAMETREE PALM
 tree | place:SHANXI | none
+
+# Real cities C
+lamp | place:LAS_VEGAS | LAMP_GLOBES | reach=0
+lamp | place:QUERETARO, place:AGUASCALIENTES, place:CAMPECHE, place:SANTA_FE | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:CHARLESTON | LAMP_BRITISH | reach=0
+lamp | place:VERACRUZ, place:GUERRERO | LAMP_GLOBES | reach=0
+tree | place:LAS_VEGAS, place:GUERRERO, place:VERACRUZ | PALM
+tree | place:AGUASCALIENTES | JACARANDA PALM
+tree | place:QUERETARO | ORANGE
+tree | place:CAMPECHE, place:SANTA_FE | none
+tree | place:CANBERRA | PLANE*2 MAPLE
+tree | place:CHARLESTON | PALM
+wires | place:LAS_VEGAS, place:CANBERRA, place:SANTA_FE, place:CHARLESTON, place:CAMPECHE | none
+furniture | place:CHARLESTON | BENCH_IRON PLANTER_FLOWERS*2 BOLLARDS_IRON WATER_FOUNTAIN_POST
+furniture | place:SANTA_FE | BENCH_WOOD CLAY_POT_STACK*2 PLANTER_FLOWERS WATER_JARS
+furniture | place:QUERETARO, place:AGUASCALIENTES, place:CAMPECHE | BENCH_IRON*2 PLANTER_FLOWERS*2 BIN_GREEN_HOOP BOLLARDS_STONE

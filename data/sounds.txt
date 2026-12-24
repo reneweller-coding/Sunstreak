@@ -55,6 +55,8 @@ tram_bell      | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:
 # More towns of the west (package C1)
 tram_bell      | place:HELSINKI, place:KYIV, place:VOLGOGRAD, place:LUXEMBOURG | town | dawn,day,dusk,night | 0.45 | 0.55 | 250
 church_bells   | place:VATICAN, place:MALTA | town | dawn,day,dusk | 0.35 | 0.75 | 600
+# Real cities C
+seagulls       | place:VERACRUZ, place:GUERRERO, place:CAMPECHE, place:CHARLESTON | town,coast | dawn,day,dusk | 0.30 | 0.50 | 300
 ship_horn      | place:SEATTLE, place:PRIMORSKY, place:STOCKHOLM, place:SOCHI | town | any | 0.10 | 0.45 | 900
 seagulls       | place:PRIMORSKY, place:JERSEY_SHORE, place:STOCKHOLM, place:HELSINKI | town | dawn,day,dusk | 0.30 | 0.50 | 350
 mariachi       | place:GUANAJUATO | town | day,dusk,night | 0.30 | 0.60 | 300
