@@ -41,6 +41,10 @@ lamp | country:PHILIPPINES, country:VIETNAM, country:INDONESIA, country:MALAYSIA
 lamp | place:NEW YORK | LAMP_CROOK_NY | reach=1.6
 lamp | place:PARIS | LAMP_CANDELABRA | reach=0
 lamp | place:BEIJING, place:SHANGHAI, place:CHONGQING | LAMP_LOTUS | reach=0
+# More towns of the west (package C1)
+lamp | place:VATICAN CITY | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:MONTE CARLO, place:LUXEMBOURG | LAMP_CANDELABRA | reach=0
+lamp | place:GUANAJUATO | LAMP_WALL_LANTERN | reach=0.6
 
 # ---- Cables -----------------------------------------------------------------------------------------------------------
 wires | fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | tangle
@@ -52,6 +56,12 @@ wires | place:BANGKOK, place:MUMBAI, place:DELHI, place:KATHMANDU VALLEY, place:
 wires | place:SAN FRANCISCO, place:TORONTO, place:PHILADELPHIA, place:MEXICO CITY | loose tram
 wires | place:LISBON, place:AMSTERDAM, place:BERLIN, place:ROME, place:HELSINKI, place:COLOGNE, place:MOSCOW, place:KYIV, place:ISTANBUL, place:ALEXANDRIA | tram
 wires | place:HONG KONG | tidy tram
+# More towns of the west (package C1)
+wires | place:NOVOSIBIRSK, place:VOLGOGRAD | tram
+wires | place:SEATTLE | loose tram
+wires | place:VLADIVOSTOK, place:JERSEY SHORE | loose
+wires | place:LA PAZ | tangle
+wires | place:BRASILIA, place:GOLD COAST, place:MONTE CARLO | none
 
 # ---- Street trees -----------------------------------------------------------------------------------------------------
 tree | fleet:EUROPE | LINDEN*3 PLANE MAPLE
@@ -78,6 +88,17 @@ tree | place:LOS ANGELES, place:MIAMI BEACH, place:DUBAI, place:DOHA | PALM
 tree | place:BUENOS AIRES, country:SOUTH AFRICA | JACARANDA*4 PLANE
 tree | place:BANGKOK | BANYAN NEEM PALM
 tree | place:MUMBAI | BANYAN NEEM*2 PALM
+# More towns of the west (package C1)
+tree | place:MONTE CARLO, place:GOLD COAST | PALM
+tree | place:VATICAN CITY, place:VALLETTA, place:GUANAJUATO, place:LA PAZ | none
+tree | place:KYIV | PLANE*2 LINDEN*2 MAPLE
+tree | place:SOCHI | PALM*3 CYPRESS
+tree | place:VLADIVOSTOK, place:AMUR | LINDEN*2 MAPLE
+tree | place:SEATTLE | MAPLE*3 CYPRESS
+tree | place:LIMA COAST | PALM*3 JACARANDA
+tree | place:MONTERREY | PALM*2 JACARANDA
+tree | place:CURITIBA | JACARANDA*2 PLANE
+tree | place:BRASILIA | PALM*2 BANYAN
 
 # ---- Pavement furniture -----------------------------------------------------------------------------------------------
 furniture | all | BENCH_WOOD BIN_IRON ELECTRIC_CABINET PLANTER_FLOWERS
@@ -110,3 +131,9 @@ furniture | country:CHINA | CHINESE_POST_BOX BIKE_HOOPS*2 BINS_SORTED*2 BENCH_ST
 furniture | country:JAPAN | DRINKS_MACHINE*3 DRINKS_MACHINE+DRINKS_MACHINE*2 JAPANESE_POST_BOX BIKE_HOOPS BINS_SORTED ELECTRIC_CABINET PLANTER_FLOWERS
 furniture | country:VIETNAM, country:TAIWAN | PARKED_SCOOTERS*5 BIN_POLE FLOWER_GARLAND_TABLE CAFE_TABLE_SET PLANTER_FLOWERS
 furniture | country:THAILAND | SPIRIT_HOUSE*2 PARKED_SCOOTERS*2 WATER_JARS FLOWER_GARLAND_TABLE*2 BIN_POLE
+# More towns of the west (package C1)
+furniture | place:MONTE CARLO | BENCH_IRON PLANTER_FLOWERS*3 BOLLARDS_IRON*2 CAFE_TABLE_SET BIN_GREEN_HOOP
+furniture | place:VALLETTA | BENCH_STONE BOLLARDS_STONE*2 CAFE_TABLE_SET*2 PILLAR_BOX RED_PHONE_BOX
+furniture | place:LUXEMBOURG | BENCH_IRON BIN_GREEN_HOOP BOLLARDS_IRON*2 PLANTER_FLOWERS*2 BIKE_HOOPS
+furniture | place:GUANAJUATO | BENCH_IRON*3 PLANTER_FLOWERS*2 SHOE_SHINE_CHAIR BIN_GREEN_HOOP
+furniture | place:CURITIBA | CURITIBA_TUBE_STOP BRAZILIAN_POST_BOX BENCH_IRON BIN_POLE*2 PLANTER_FLOWERS
