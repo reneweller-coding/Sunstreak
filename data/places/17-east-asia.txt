@@ -234,21 +234,26 @@ place MOUNT_FUJI | MOUNT FUJI | JAPAN | MORNING | CHUBU
     c 6A4A32 3A3E44
 
 place KYOTO | KYOTO | JAPAN | GOLDEN | KANSAI
+    town
     local 京都
     land 7A9A58 6E8E50 7A8A62
     hills 20 6 6
     drive 2 0.6 0.98 0
-    bends 0.5 0.4 0.35
-    p BAMBOO 0.2 2 30
-    p BROADLEAF 0.12 3 60
+    bends 0.35 0.35 0.2
+    cobbles
+    lamps 30
+    p ROW_HOUSES 0.22 4 34
+    c 5A3A28 4A5058
+    p FLAT_HOUSE 0.06 4 34
+    c 6A4430 4A5058
+    p LANTERN 0.03 2 5
+    p BAMBOO 0.03 45 90
+    p BROADLEAF 0.04 42 90
     c D8402A
-    p PAGODA 0.005 30 150
-    p TORII 0.006 8 30
-    p LANTERN 0.02 2 8
-    p COTTAGE 0.02 8 60
-    c 8A6A4A 3A3E48
-    scatter MACHIYA 0.035 7 50
-    c 6A4A32 3A3E44
+    landmark RA_KYOTO_PAGODA 36 50
+    landmark RA_KYOTO_VERMILION_GATE 13 17
+    landmark RA_KYOTO_TORII_ROW 7 9
+    landmark RA_KYOTO_KAWADOKO 17 22
 
 place SHIRAKAWA_GO | SHIRAKAWA-GO | JAPAN | WINTER | CHUBU
     local 白川郷

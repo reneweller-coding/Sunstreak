@@ -112,3 +112,8 @@ church_bells   | place:MONTREAL, place:QUITO, place:CUSCO | town | dawn,day,dusk
 tram_bell      | place:VIENNA, place:PRAGUE, place:BUDAPEST, place:KRAKOW, place:MUNICH | any | dawn,day,dusk,night | 0.50 | 0.55 | 250
 seagulls       | place:COPENHAGEN, place:BERGEN, place:TALLINN, place:DUBLIN | town,coast | dawn,day,dusk | 0.30 | 0.55 | 300
 church_bells   | place:KRAKOW, place:PRAGUE, place:TALLINN | town | dawn,day,dusk | 0.20 | 0.70 | 500
+
+# Real cities A
+tram_bell      | place:NAGASAKI | town | dawn,day,dusk,night | 0.35 | 0.55 | 250
+ship_horn      | place:NAGASAKI | coast,town | any | 0.08 | 0.50 | 900
+temple_bell    | place:KYOTO | town | any | 0.30 | 0.75 | 600

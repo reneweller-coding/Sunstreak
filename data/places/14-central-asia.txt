@@ -6,16 +6,20 @@
 # Colours are RRGGBB. New places go at the end of the last file (their numbers follow the order).
 
 place SAMARKAND | SAMARKAND | UZBEKISTAN | NOON | SAMARQAND
+    town
     land B8A880 AC9C78 A8A080
     drive 3 0.8 1.0 3
-    bends 0.35 0.3 0.2
-    p MOSQUE 0.015 30 150
+    bends 0.25 0.2 0.1
+    lamps 35
+    p ROW_HOUSES 0.12 5 40
+    c C89A64 7A6A58
+    p FLAT_HOUSE 0.13 5 40
+    c C8A474 7A6A58
+    p MOSQUE 0.003 70 160
     c D8C8A8 2AA0C0
-    p POPLAR 0.15 3 50
-    p ADOBE 0.02 10 80
-    c C8A880 B89A70
-    p BROADLEAF 0.04 4 60
+    p BROADLEAF 0.03 45 90
     c 6A9A44
+    landmark RA_SAMARKAND_REGISTAN 16 22
 
 place KAZAKH_STEPPE | KAZAKH STEPPE | KAZAKHSTAN | GOLDEN | KARAGANDA
     local САРЫАРҚА

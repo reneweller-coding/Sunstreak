@@ -316,3 +316,13 @@ tree | place:HOLLYWOOD | PALM*2 CYPRESS*2
 furniture | place:CHICAGO | US_FIRE_HYDRANT*2 US_BLUE_MAILBOX NEWS_BOXES BIN_IRON PARKING_METER*2 BIKE_HOOPS
 furniture | place:SAVANNAH | BENCH_IRON*3 PLANTER_FLOWERS*2 BIN_GREEN_HOOP BOLLARDS_IRON
 
+# Real cities A
+lamp | place:KYOTO | LAMP_WALL_LANTERN | reach=0.6
+wires | place:NAGASAKI | tram
+wires | place:SHANXI | loose
+tree | place:HIMEJI | CHERRY
+tree | place:SAMARKAND | PLANE*3 LINDEN*2
+tree | place:BRUNEI | PALM
+tree | place:DILI | BANYAN*2 PALM
+tree | place:AYUTTHAYA | FLAMETREE PALM
+tree | place:SHANXI | none

@@ -620,3 +620,6 @@ look | place:TALLINN | lang=en signs=PAINTED,GILT colours=2A4A6A/F0EAD8,7A2A22/F
 # Package B, the Americas: the doorsteps of Philadelphia are white marble
 home | place:PHILADELPHIA | doors=STEPS*6,PANEL windows=SILL*3,SHUTTER*2,CURTAIN extras=LAMP,PLATE,LETTERS,PIPE,POTS,BELL colours=1E3A2C/F4F2EC,1C1E22/F4F2EC,7A1C20/F4F2EC stone=F4F2EC,ECEAE4 plinth=0.9 arch=0.2
 
+# Real cities A
+look | place:KYOTO | lang=ja signs=PAINTED,BANNER colours=3A2618/F0E4C0,E8E0CC/1C1C20,5A2418/F4ECD8 awning=0.5 shade=NOREN door=WOOD shutter=0.1 goods=0.2 extra=PLANTS tall=0.3
+look | place:SHANXI | lang=zhs signs=PAINTED*3,BANNER colours=2A1C18/F0C850,7A1C18/F8E8B0,1C1C20/E8D8A8 awning=0.1 door=WOOD shutter=0.15 goods=0.5 extra=SACKS,HOUSEHOLD tall=0.4

@@ -107,6 +107,7 @@ place SHIMANTO | SHIMANTO RIVER | JAPAN | MORNING | SHIKOKU
     c 6A4A32 3A3E44
 
 place BEPPU | BEPPU | JAPAN | MIST | KYUSHU
+    town
     local 別府
     island KYUSHU
     fog 0.003 E0E0E0
@@ -114,12 +115,16 @@ place BEPPU | BEPPU | JAPAN | MIST | KYUSHU
     hills 24 8 8
     drive 2 0.5 0.97 9
     bends 0.45 0.4 0.4
-    p GEYSER 0.02 10 150
-    p HOUSE 0.04 6 50
-    c F2F0EA 3A3A40
-    p CHIMNEY 0.006 30 150
-    scatter MACHIYA 0.035 7 50
-    c 6A4A32 3A3E44
+    lamps 35
+    p ROW_HOUSES 0.16 4 34
+    c 6A4A32 4A5058
+    p FLAT_HOUSE 0.08 4 36
+    c E8DCC0 4A5058
+    p CHIMNEY 0.003 60 160
+    scatter RA_BEPPU_STEAM_VENTS 0.025 9 60
+    landmark RA_BEPPU_STEAM_VENTS 8 10
+    landmark RA_BEPPU_BATH_HOUSE 13 17 1.5
+    landmark RA_BEPPU_STEAM_VENTS 9 12
 
 place TAKACHIHO | TAKACHIHO GORGE | JAPAN | MIST | KYUSHU
     local 高千穂峡

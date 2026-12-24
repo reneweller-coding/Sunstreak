@@ -73,20 +73,30 @@ place INLE_LAKE | INLE LAKE | MYANMAR | MIST | SHAN
     c 7A5A3A 6A5030
 
 place AYUTTHAYA | AYUTTHAYA | THAILAND | GOLDEN | AYUTTHAYA
+    town
     local อยุธยา
     land 6A9A48 609040 6A8A58
     hills 2 0 0 0.3
     water 5A7A6A
     drive 2 0.4 0.95 20
     bends 0.25 0.25 0.1
-    p STUPA 0.02 20 150
+    sea 0 1 -2
+    fresh
+    lamps 30
+    p ROW_HOUSES 0.14 4 36
+    c A87850 8A8E90
+    p FLAT_HOUSE 0.09 4 36
+    c 7A4A30 8A3A2A
+    p PALM 0.04 3 40
+    p STUPA 0.006 45 150
     c B88A6A
-    p RUIN 0.01 20 120
-    p PALM 0.08 3 60
-    p WAT 0.004 30 150
-    scatter STILT_HOUSE 0.03 8 80
-    c 7A5A3A 6A5030
-    p HUT 0.01 8 60
+    p RUIN 0.006 45 120
+    p ELEPHANT 0.008 7 22
+    p BOAT 0.02 30 120
+    c 6A4A2A D04A30
+    floating
+    landmark RA_AYUTTHAYA_PRANGS 22 30
+    landmark RA_AYUTTHAYA_CHEDIS 10 14
 
 place BA_NA_HILLS | BA NA HILLS | VIETNAM | MIST | DA NANG
     fog 0.003
