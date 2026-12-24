@@ -315,6 +315,7 @@ public:
      */
     void crashNow( int kind, const PlayerCar &player, const Track &track, const Models &models );
 
+    bool  m_wintry = false;   ///< snow or near freezing: hardly anyone rides a two-wheeler
     float m_slideGrip = 1.0f;   ///< what slides goes farther below 1: 0.75 on a wet road, 0.5 on snow and ice
     std::vector<Rider>      m_riders;           ///< riders off their two-wheelers
     std::vector<Debris>     m_debris;           ///< pieces that flew off

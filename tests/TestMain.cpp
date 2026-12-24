@@ -31,6 +31,7 @@
 #include "Police.h"
 #include "Race.h"
 #include "Records.h"
+#include "Riders.h"
 #include "ScriptNames.h"
 #include "EndWall.h"
 #include "Homes.h"
@@ -1473,6 +1474,77 @@ int main()
                        2.0f * wide >= 0.6f && 2.0f * wide <= 2.65f && wheels == 4 && lo.y > -0.04f && lo.y < 0.06f;
             }
             check( fits, "every everyday body stands on four wheels, in size and triangles" );
+        }
+        {   // The everyday two-wheelers (data/traffic.txt, "two").
+            const EverydayData &data = everydayData();
+            const EverydayData  made = parseEveryday(
+                "paint a FFFFFF\nmix fleet:EUROPE | hatch:1 | a:1 | two 4 tourer:3 scooter:1\n"
+                "mix country:ITALY | hatch:1 | a:1 | two 12\nmix country:FRANCE | hatch:1 | a:1\n"
+                "mix country:SPAIN | hatch:1 | a:1 | two 46\nmix country:SPAIN | hatch:1 | a:1 | two 4 boat:1\n" );
+            const EverydayMix *italy = everydayMix( made, "ITALY", FleetE::EUROPE ),
+                              *france = everydayMix( made, "FRANCE", FleetE::EUROPE );
+            check( made.m_errors == 2 && italy && france && italy->m_two == 12.0f && italy->m_kinds[2] == 3.0f &&
+                       france->m_two == 4.0f && france->m_kinds == italy->m_kinds,
+                   "two-wheeler fields read, and a country without one takes its fleet's" );
+
+            auto share = [&]( const char *country, FleetE fleet, bool town, bool wintry, bool flocks )
+            {   // Of all the vehicles of many spawns, the per cent on two wheels.
+                const EverydayMix *mix = everydayMix( data, country, fleet );
+                long               two = 0, all = 0;
+                for ( uint64_t seed = 1; seed <= 100 && mix; ++seed )
+                {
+                    Rng rng( hash64( seed ) );
+                    for ( int k = 0; k < 2000; ++k )
+                    {
+                        const int n = twoSpawn( *mix, town, wintry, flocks, rng );
+                        two += n;
+                        all += n ? n : 1;
+                    }
+                }
+                return all ? 100.0f * static_cast<float>( two ) / static_cast<float>( all ) : -1.0f;
+            };
+            const float vietnam = share( "VIETNAM", FleetE::SOUTHEAST_ASIA, true, false, true ),
+                        rural = share( "VIETNAM", FleetE::SOUTHEAST_ASIA, false, false, true ),
+                        rome = share( "ITALY", FleetE::EUROPE, true, false, false ),
+                        germany = share( "GERMANY", FleetE::EUROPE, true, false, false ),
+                        snow = share( "ITALY", FleetE::EUROPE, true, true, false );
+            std::printf( "      two-wheelers: Vietnam %.1f town %.1f country, Italy %.1f, Germany %.1f, snow %.1f\n",
+                         static_cast<double>( vietnam ), static_cast<double>( rural ), static_cast<double>( rome ),
+                         static_cast<double>( germany ), static_cast<double>( snow ) );
+            check( std::abs( vietnam - 45.0f ) < 1.0f && std::abs( rural - 31.5f ) < 1.0f &&
+                       std::abs( rome - 15.6f ) < 0.5f && std::abs( germany - 2.6f ) < 0.3f &&
+                       std::abs( snow - 1.56f ) < 0.3f,
+                   "so many of the vehicles are two-wheelers as the country has, in swarms or single" );
+
+            bool lines = true;
+            for ( int c = 0; c < countryTableSize(); ++c )
+                lines = lines && std::any_of( data.m_mixes.begin(), data.m_mixes.end(), [&]( const auto &m )
+                                              { return m.first == std::string( "country:" ) + countryAt( c ).m_name; } );
+            check( lines, "every country of the tour has a line of its own" );
+
+            const auto combos = rideCombos( data );
+            bool       adults = !combos.empty(), stands = true;
+            size_t     nearMost = 0, farMost = 0;
+            for ( const auto &[kind, fleet] : combos )
+                for ( int v = 0; v < RideVariants; ++v )
+                {
+                    const Ride ride = makeRide( kind, fleet, v );
+                    adults = adults && !ride.m_look[0].m_child && ( !ride.m_pillion || !ride.m_look[1].m_child );
+                    if ( v != 3 ) continue;
+                    MeshBuilder near, far;
+                    buildRide( near, ride, CarDetailE::NEAR, true );
+                    buildRide( far, ride, CarDetailE::FAR, true );
+                    nearMost = std::max( nearMost, near.triangleCount() );
+                    farMost = std::max( farMost, far.triangleCount() );
+                    float low = 1e9f;
+                    for ( size_t i = 1; i < near.positions().size(); i += 3 ) low = std::min( low, near.positions()[i] );
+                    const int wheels = near.tagWheels();   // a wheel in the middle counts once a side
+                    stands = stands && wheels >= 2 && wheels <= 4 && low > -0.04f && low < 0.06f;
+                }
+            std::printf( "      %zu kinds and parts of the world, two on one: near %zu far %zu triangles\n",
+                         combos.size(), nearMost, farMost );
+            check( adults, "only grown-ups ride" );
+            check( stands && nearMost <= 9000 && farMost <= 2500, "every two-wheeler stands on two wheels, in triangles" );
         }
         {   // Parked cars show the region, and the same spot the same car.
             const EverydayData &data = everydayData();

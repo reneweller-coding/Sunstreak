@@ -91,7 +91,7 @@ constexpr uint8_t LampWarm = 0;     ///< warm white LEDs
 constexpr uint8_t LampSodium = 1;   ///< orange sodium vapour
 constexpr uint8_t LampCool = 2;     ///< cool white LEDs and tubes
 
-constexpr uint8_t StyleScooters = 1;     ///< swarms of scooters
+constexpr uint8_t StyleScooters = 1;     ///< two-wheelers come in swarms
 constexpr uint8_t StyleChaos = 2;        ///< weaving, lanes changed on a whim, horns
 constexpr uint8_t StyleTractors = 4;     ///< tractors on the country roads
 constexpr uint8_t StyleRoadTrains = 8;   ///< road trains in the outback

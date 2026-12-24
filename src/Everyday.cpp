@@ -21,6 +21,8 @@ namespace
 constexpr const char *BodyNames[] = { "hatch",   "saloon", "estate",    "suv",    "mpv",      "keicar",  "keivan",
                                       "coupe",   "oldsaloon", "pickup", "fullsize", "flatbed", "van" };   ///< BodyE
 
+constexpr const char *TwoNames[] = { "scooter", "moto", "tourer", "electric" };   ///< TwoE
+
 const Color Dark{ 34, 34, 38, 255 };      ///< bumpers, beds, undersides
 const Color Tail{ 255, 24, 24, 255 };     ///< tail lights
 const Color Rim{ 170, 172, 178, 255 };    ///< rims
@@ -317,12 +319,33 @@ EverydayData parseEveryday( const std::string &text )
             else
                 mix.m_paints.push_back( { static_cast<int>( at - out.m_paints.begin() ), weight } );
         }
+        mix.m_two = -1.0f;   // not said: the fleet's (below)
         for ( size_t i = 3; i < f.size(); ++i )
         {
             const std::vector<std::string> w = splitLine( f[i], ' ' );
             std::vector<std::string>       v;
             for ( const std::string &s : w )
                 if ( !s.empty() ) v.push_back( s );
+            if ( !v.empty() && v[0] == "two" )
+            {   // two N [KIND:WEIGHT ...]
+                char *end = nullptr;
+                mix.m_two = v.size() > 1 ? std::strtof( v[1].c_str(), &end ) : -1.0f;
+                good = good && end && *end == 0 && mix.m_two >= 0.0f && mix.m_two <= TwoMostData;
+                std::string rest;
+                for ( size_t k = 2; k < v.size(); ++k ) rest += v[k] + " ";
+                std::vector<std::pair<std::string, float>> kinds;
+                if ( !rest.empty() ) good = good && weights( rest, kinds );
+                for ( const auto &[name, weight] : kinds )
+                {
+                    const auto at = std::find_if( std::begin( TwoNames ), std::end( TwoNames ),
+                                                  [&]( const char *n ) { return name == n; } );
+                    if ( at == std::end( TwoNames ) )
+                        good = false;
+                    else
+                        mix.m_kinds[static_cast<size_t>( at - std::begin( TwoNames ) )] = weight;
+                }
+                continue;
+            }
             float *to = v.size() == 2 && v[0] == "trucks" ? &mix.m_trucks : v.size() == 2 && v[0] == "local" ? &mix.m_local
                                                                                                           : nullptr;
             char *end = nullptr;
@@ -352,6 +375,20 @@ EverydayData parseEveryday( const std::string &text )
                 ++out.m_errors;
         }
     }
+    // A country that says nothing of two-wheelers, or not of their kinds, has its fleet's.
+    auto unsaid = []( const EverydayMix &m )
+    { return std::all_of( m.m_kinds.begin(), m.m_kinds.end(), []( float w ) { return w <= 0.0f; } ); };
+    for ( const bool countries : { false, true } )
+        for ( auto &[scope, mix] : out.m_mixes )
+        {
+            if ( ( scope.rfind( "country:", 0 ) == 0 ) != countries ) continue;
+            const EverydayMix *fleet = nullptr;
+            if ( countries )
+                fleet = everydayMix( out, nullptr, countryInfo( scope.c_str() + 8 ).m_fleet );
+            if ( mix.m_two < 0.0f ) mix.m_two = fleet ? fleet->m_two : 0.0f;
+            if ( unsaid( mix ) && fleet ) mix.m_kinds = fleet->m_kinds;
+            if ( mix.m_two > 0.0f && unsaid( mix ) ) mix.m_kinds[static_cast<size_t>( TwoE::SCOOTER )] = 1.0f;
+        }
     return out;
 }
 

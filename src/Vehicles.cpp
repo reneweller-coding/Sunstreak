@@ -1253,17 +1253,13 @@ std::vector<VehicleSpec> regionalVehicles( bool second )
 namespace
 {
 
-/**
- * @brief Puts a standing figure into the saddle: thighs forward, feet on the board, hands at the grips.
- * @param[in] p     a vertex of the standing figure
- * @param[in] limb  -1 body, 0 and 1 the legs, 2 and 3 the arms, 4 and 5 the legs under a long skirt
- * @return where it goes
- */
-Vector3 astride( Vector3 p, int limb )
+}   // namespace
+
+Vector3 astride( Vector3 p, int limb, float lean )
 {
     // The heights of the figure's joints (People.cpp), and the seated pose.
     constexpr float HipY = 0.90f, KneeY = 0.43f, ShoulderY = 1.41f, ElbowY = 1.12f;
-    constexpr float Drop = 0.05f, Back = 0.22f, Lean = 10.0f * DEG2RAD, Thigh = 80.0f * DEG2RAD,
+    constexpr float Drop = 0.05f, Back = 0.22f, Thigh = 80.0f * DEG2RAD,
                     Knee = 72.0f * DEG2RAD, Arm = 66.0f * DEG2RAD, Elbow = 14.0f * DEG2RAD;
     auto turn = []( Vector3 q, float y0, float a )
     {
@@ -1278,16 +1274,36 @@ Vector3 astride( Vector3 p, int limb )
     else if ( limb == 2 || limb == 3 )
     {
         if ( p.y < ElbowY ) p = turn( p, ElbowY, -Elbow );
-        p = turn( turn( p, ShoulderY, -Arm ), HipY, Lean );
+        p = turn( turn( p, ShoulderY, -Arm ), HipY, lean );
     }
     else if ( p.y > HipY )
-        p = turn( p, HipY, Lean );
+        p = turn( p, HipY, lean );
     p.y -= Drop;
     p.z -= Back;
     return p;
 }
 
-}   // namespace
+void seatRider( MeshBuilder &mb, const Look &look, Color helmet, Vector3 shift, float lean, float spread,
+                CarDetailE detail )
+{
+    const bool  far = detail == CarDetailE::FAR;
+    MeshBuilder figure;
+    buildFigure( look, figure, far ? FigureDetailE::FAR : FigureDetailE::NEAR );
+    mb.appendPosed( figure,
+                    [&]( Vector3 p, int limb, float )
+                    {   // The legs go round a motorcycle's tank and engine.
+                        if ( limb == 0 || limb == 1 || limb == 4 || limb == 5 ) p.x *= spread;
+                        return astride( p, limb, lean );
+                    },
+                    shift, 0.0f, 1.0f );
+    if ( helmet.a == 0 ) return;
+    // The helmet where the head went, and its visor.
+    const Vector3 head = Vector3Add( astride( Vector3{ 0.0f, 1.675f, 0.0f }, -1, lean ), shift );
+    mb.ball( { head.x, head.y + 0.015f, head.z - 0.005f }, { 0.14f, 0.14f, 0.155f }, helmet, far ? 0 : 1,
+             Mat{ 0.0f, 0.55f } );
+    if ( !far )
+        mb.ball( { head.x, head.y, head.z + 0.1f }, { 0.11f, 0.055f, 0.07f }, rgb( 24, 30, 42 ), 1, Mat{ 0.0f, 0.95f } );
+}
 
 void fitSignals( MeshBuilder &mb, float length, float width, float height )
 {
@@ -1542,15 +1558,7 @@ void buildScooter( MeshBuilder &mb, Color paint, CarDetailE detail, int rider )
     look.m_carry = CarryE::NONE;
     look.m_umbrella = false;
     look.m_topColor = who.m_shirt;
-    MeshBuilder figure;
-    buildFigure( look, figure, far ? FigureDetailE::FAR : FigureDetailE::NEAR );
-    mb.appendPosed( figure, []( Vector3 p, int limb, float ) { return astride( p, limb ); }, Vector3{ 0, 0, 0 }, 0.0f,
-                    1.0f );
-    // The helmet where the head went, and its visor.
-    const Vector3 head = astride( Vector3{ 0.0f, 1.675f, 0.0f }, -1 );
-    mb.ball( { head.x, head.y + 0.015f, head.z - 0.005f }, { 0.14f, 0.14f, 0.155f }, who.m_helmet, far ? 0 : 1, gloss );
-    if ( !far )
-        mb.ball( { head.x, head.y, head.z + 0.1f }, { 0.11f, 0.055f, 0.07f }, rgb( 24, 30, 42 ), 1, Mat{ 0.0f, 0.95f } );
+    seatRider( mb, look, who.m_helmet, Vector3{ 0, 0, 0 }, SeatLean, 1.0f, detail );
 }
 
 }   // namespace sunstreak

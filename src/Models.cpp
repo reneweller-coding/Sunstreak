@@ -13,6 +13,7 @@
 #include "Data.h"
 #include "Drives.h"
 #include "Everyday.h"
+#include "Riders.h"
 
 #include "MathUtil.h"
 #include "Rng.h"
@@ -1683,16 +1684,6 @@ void buildFlag( MeshBuilder &m, const char *spec )
     m.blob( Vector3{ X0 + 0.05f, Y0 + H + 0.35f, 0 }, Vector3{ 0.08f, 0.08f, 0.08f }, rgb( 214, 170, 60 ), 31, 0.0f );
 }
 
-/**
- * @brief The fleet bit of a region.
- * @param[in] f  the fleet
- * @return its bit
- */
-constexpr uint32_t bit( FleetE f )
-{
-    return 1u << static_cast<unsigned>( f );
-}
-
 }   // namespace
 
 void buildPlaceSign( MeshBuilder &out, std::string_view text, int style, float cap, float lift, bool posts,
@@ -1975,31 +1966,6 @@ void Models::buildVehicles()
         }
     };
     addRegional( false );
-    const Color scooters[3] = { rgb( 220, 40, 40 ), rgb( 240, 240, 236 ), rgb( 50, 120, 200 ) };
-    for ( int v = 0; v < 3; ++v )
-    {   // Scooter with its rider, and without for when the rider has been thrown off.
-        MeshBuilder mb, far, bare, bareFar;
-        buildScooter( mb, scooters[v], CarDetailE::NEAR, v );
-        buildScooter( far, scooters[v], CarDetailE::FAR, v );
-        buildScooter( bare, scooters[v], CarDetailE::NEAR );
-        buildScooter( bareFar, scooters[v], CarDetailE::FAR );
-        addVehicle( mb, 1.9f, 0.8f,
-                    bit( FleetE::SOUTHEAST_ASIA ) | bit( FleetE::EAST_ASIA ) | bit( FleetE::SOUTH_ASIA ), 0, 0.7f,
-                    false, &far );
-        VehicleModel &two = m_traffic.back();
-        two.m_twoWheeler = true;
-        two.m_tailLamp = ScooterTailLamp;
-        two.m_turnRear = ScooterTurnRear;
-        two.m_turnFront = ScooterTurnFront;
-        two.m_headLamp = ScooterHeadLamp;
-        bare.tagWheels();
-        bareFar.tagWheels();
-        two.m_bare = bare.upload();
-        two.m_bareFar = bareFar.upload();
-        const ScooterRider who = scooterRider( v );
-        two.m_shirt = who.m_shirt;
-        two.m_helmet = who.m_helmet;
-    }
     addRegional( true );
 
     // ---- Animals that cross the road ---------------------------------------------------------------------------
@@ -2258,6 +2224,15 @@ void twoWheelerOf( const DataShape &shape, Vector3 shift, VehicleModel &vm )
     vm.m_headLamp = moved( scooter ? ScooterHeadLamp : Vector3{ 0.0f, 0.94f, 0.62f } );
 }
 
+/** @return every everyday two-wheeler the data's countries ask for: each kind and part of the world, its riders */
+std::vector<Ride> allRides()
+{
+    std::vector<Ride> out;
+    for ( const auto &[kind, fleet] : rideCombos( everydayData() ) )
+        for ( int v = 0; v < RideVariants; ++v ) out.push_back( makeRide( kind, fleet, v ) );
+    return out;
+}
+
 /** @brief One mesh of a shape that drives: which shape, which paint, far or near, with or without its rider. */
 struct SignatureJob
 {
@@ -2310,7 +2285,18 @@ LateMeshes buildLate()
             bodies[i].tagWheels();
         },
         2 );
-    return { std::move( made ), std::move( bodies ) };
+    // The everyday two-wheelers: near, far, and both again without their riders.
+    const std::vector<Ride>  rides = allRides();
+    std::vector<MeshBuilder> ridden( rides.size() * 4 );
+    inParallel(
+        ridden.size(),
+        [&]( size_t i )
+        {
+            buildRide( ridden[i], rides[i / 4], i & 1 ? CarDetailE::FAR : CarDetailE::NEAR, ( i & 2 ) == 0 );
+            ridden[i].tagWheels();
+        },
+        2 );
+    return { std::move( made ), std::move( bodies ), std::move( ridden ) };
 }
 
 }   // namespace
@@ -2331,6 +2317,8 @@ void Models::finishSignature( bool wait )
     LateMeshes late = m_signatureWork.get();
     m_templates = std::move( late.m_everyday );
     m_painted = 0;
+    m_rideMeshes = std::move( late.m_rides );
+    m_rideDone = 0;
     std::vector<DrivenShape>       &made = late.m_driven;
     const std::vector<SignatureJob> wanted = signatureJobs();
     const auto                     &signatures = signatureShapes();
@@ -2359,8 +2347,38 @@ void Models::finishSignature( bool wait )
     paintEveryday( wait ? SIZE_MAX : 6 );
 }
 
+void Models::uploadRides( size_t most )
+{
+    const size_t count = m_rideMeshes.size() / 4;
+    if ( count == 0 ) return;
+    for ( ; m_rideDone < count && most > 0; ++m_rideDone, --most )
+    {
+        VehicleModel &vm = m_traffic[m_rideFirst + m_rideDone];
+        vm.m_mesh = m_rideMeshes[m_rideDone * 4].upload();
+        vm.m_far = m_rideMeshes[m_rideDone * 4 + 1].upload();
+        vm.m_bare = m_rideMeshes[m_rideDone * 4 + 2].upload();
+        vm.m_bareFar = m_rideMeshes[m_rideDone * 4 + 3].upload();
+    }
+    if ( m_rideDone < count ) return;
+    m_rideMeshes.clear();
+    const std::vector<Ride> rides = allRides();
+    m_rideModel.assign( static_cast<size_t>( TwoE::COUNT ) * static_cast<size_t>( FleetE::COUNT ), {} );
+    for ( size_t i = 0; i < rides.size() && i < count; ++i )
+        m_rideModel[static_cast<size_t>( rides[i].m_kind ) * static_cast<size_t>( FleetE::COUNT ) +
+                    static_cast<size_t>( rides[i].m_fleet )]
+            .push_back( static_cast<int>( m_rideFirst + i ) );
+}
+
+int Models::rideModel( TwoE kind, FleetE fleet, int variant ) const
+{
+    const size_t at = static_cast<size_t>( kind ) * static_cast<size_t>( FleetE::COUNT ) + static_cast<size_t>( fleet );
+    if ( at >= m_rideModel.size() || m_rideModel[at].empty() ) return -1;
+    return m_rideModel[at][static_cast<size_t>( variant ) % m_rideModel[at].size()];
+}
+
 void Models::paintEveryday( size_t most )
 {
+    uploadRides( most );
     if ( m_templates.empty() ) return;
     const EverydayData &data = everydayData();
     const auto          combos = everydayCombos( data );
@@ -2480,6 +2498,33 @@ void Models::buildCreatures()
     }
     // ---- The data shapes that drive: their places in the traffic; the meshes are built later (finishSignature()) -----
     {
+        // The everyday two-wheelers stand before the everyday cars.
+        m_rideFirst = m_traffic.size();
+        m_rideModel.clear();
+        m_rideMeshes.clear();
+        for ( const Ride &ride : allRides() )
+        {
+            const TwoShape &s = twoShape( ride.m_kind );
+            VehicleModel    vm;
+            vm.m_ridden = true;
+            vm.m_twoWheeler = true;
+            vm.m_length = s.m_length;
+            vm.m_width = s.m_width;
+            vm.m_pace = s.m_pace;
+            vm.m_mass = s.m_mass;
+            vm.m_tailLamp = s.m_tail;
+            vm.m_turnRear = s.m_turnRear;
+            vm.m_turnFront = s.m_turnFront;
+            vm.m_headLamp = s.m_head;
+            vm.m_rides[0] = ride.m_look[0];
+            vm.m_rides[1] = ride.m_look[1];
+            vm.m_shirt = ride.m_look[0].m_topColor;
+            vm.m_helmet = ride.m_helmet[0];
+            vm.m_pillion = ride.m_pillion;
+            vm.m_shirt2 = ride.m_look[1].m_topColor;
+            vm.m_helmet2 = ride.m_helmet[1];
+            m_traffic.push_back( vm );
+        }
         for ( const auto &[body, paint] : everydayCombos( everydayData() ) )
         {
             VehicleModel vm;
@@ -2624,7 +2669,8 @@ void Models::build()
     const double began = GetTime();
     buildVehicles();
     for ( VehicleModel &vm : m_traffic )
-        vm.m_mass = vm.m_animal != PropKindE::COUNT ? animalMass( vm.m_animal )
+        if ( !vm.m_ridden )   // the two-wheelers know theirs
+            vm.m_mass = vm.m_animal != PropKindE::COUNT ? animalMass( vm.m_animal )
                                                     : crashMass( vm.m_length, vm.m_width, vm.m_truck, vm.m_twoWheeler );
     // What flies off in a crash: the car's bits, then the loads of the two-wheelers.
     for ( int k = 0; k < static_cast<int>( m_debris.size() ); ++k )
