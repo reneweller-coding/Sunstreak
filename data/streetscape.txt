@@ -12,7 +12,7 @@
 #   wires      overhead cables in towns: tangle (thick bundles, coils), tidy (neat lines, many transformers), loose
 #              (a modest bundle), tram (contact wires over the road), none.
 #   tree       street trees in pits at the kerb, NAME or NAME*WEIGHT: PLANE LINDEN CHERRY GINKGO PALM BANYAN NEEM
-#              JACARANDA ORANGE CYPRESS MAPLE, or none.
+#              JACARANDA ORANGE CYPRESS MAPLE FLAMETREE POPLAR WILLOW, or none.
 #   furniture  what stands on the pavement: groups NAME[+NAME[+NAME]][*WEIGHT] of shapes of data/landmarks, the shapes
 #              of a group side by side, or none.
 #
@@ -65,19 +65,19 @@ wires | place:BRASILIA, place:GOLD COAST, place:MONTE CARLO | none
 
 # ---- Street trees -----------------------------------------------------------------------------------------------------
 tree | fleet:EUROPE | LINDEN*3 PLANE MAPLE
-tree | fleet:EASTERN | LINDEN*3 MAPLE
+tree | fleet:EASTERN | LINDEN*3 MAPLE POPLAR
 tree | fleet:BRITISH | PLANE*2 LINDEN CHERRY
 tree | fleet:NORTH_AMERICA | MAPLE*2 PLANE GINKGO
-tree | fleet:LATIN | JACARANDA*2 PALM PLANE
-tree | fleet:SOUTH_ASIA | NEEM*3 BANYAN
-tree | fleet:SOUTHEAST_ASIA | BANYAN*2 PALM NEEM
-tree | fleet:EAST_ASIA | GINKGO*2 PLANE CHERRY
+tree | fleet:LATIN | JACARANDA*2 PALM PLANE FLAMETREE
+tree | fleet:SOUTH_ASIA | NEEM*3 BANYAN FLAMETREE
+tree | fleet:SOUTHEAST_ASIA | BANYAN*2 PALM NEEM FLAMETREE*2
+tree | fleet:EAST_ASIA | GINKGO*2 PLANE CHERRY WILLOW
 tree | fleet:ARABIA | PALM*4 NEEM
 tree | fleet:AFRICA | NEEM*2 PALM JACARANDA
 tree | fleet:OCEANIA | PLANE JACARANDA PALM
 tree | fleet:ISLANDS | PALM*3 BANYAN
 tree | country:FRANCE, place:MADRID, place:LONDON | PLANE*5 LINDEN
-tree | country:ITALY, country:GREECE | PLANE CYPRESS ORANGE*2
+tree | country:ITALY, country:GREECE | PLANE CYPRESS ORANGE*2 POPLAR
 tree | place:ANDALUSIA, place:VALENCIA, country:MOROCCO, country:PORTUGAL | ORANGE*4 PALM
 tree | country:JAPAN | CHERRY*2 GINKGO
 tree | place:TOKYO | GINKGO*3 CHERRY
@@ -151,7 +151,8 @@ wires | place:TEHRAN, place:CHANDIGARH, place:XIAN, place:TIANJIN | tidy
 wires | place:ISFAHAN, place:ISLAMABAD, place:SHANGHAI, place:WUHAN | loose
 tree | place:SIDI BOU SAID | ORANGE*2 PALM CYPRESS
 tree | place:YAMOUSSOUKRO, place:KUWAIT CITY | PALM
-tree | place:TEHRAN, place:SHANGHAI, place:WUHAN | PLANE
+tree | place:TEHRAN | PLANE*3 POPLAR
+tree | place:SHANGHAI, place:WUHAN | PLANE*2 WILLOW
 tree | place:ISFAHAN | PLANE*3 CYPRESS
 tree | place:ASTANA | LINDEN
 tree | place:ISLAMABAD | JACARANDA*2 NEEM PLANE

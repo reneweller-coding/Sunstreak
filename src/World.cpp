@@ -1124,6 +1124,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                           Vector3{ ( hi.x - lo.x ) * 0.5f, 0.0f, ( hi.z - lo.z ) * 0.5f } ) )
             .first->second;
     };
+    // How far the ground lies under snow at a segment and a height above the sea, 0..1, as the land's colour has it.
+    auto snowAt = [&]( long jj, float alt )
+    {
+        const float line = landRow( jj ).m_snowLine;
+        return line < 1e8f ? smoothstepf( line - 80.0f, line + 120.0f, alt ) : 0.0f;
+    };
     // Where each shape of a row's houses is wall on its ends.
     std::unordered_map<const MeshBuilder *, HouseEnds> houseEnds;
     auto endsOfShape = [&]( const MeshBuilder &m ) -> const HouseEnds &
@@ -3067,6 +3073,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 StreetSite spot;
                 spot.m_j = j, spot.m_side = side, spot.m_seed = seed, spot.m_hw = A.m_hw, spot.m_edge = A.m_edge;
                 spot.m_heading = A.m_heading, spot.m_street = street, spot.m_rule = &rule, spot.m_season = A.m_season;
+                spot.m_season.m_winter = std::max( { A.m_season.m_winter, 0.85f * landRow( j ).m_snowCover,
+                                                     snowAt( j, static_cast<float>( c.m_origin.m_y ) + A.m_center.y ) } );
                 spot.m_pave = street ? landRow( j ).m_pave[side < 0.0f ? 0 : 1] : 0.0f;
                 spot.m_reserved = !lifePlans.empty() && lifeReserved( side < 0.0f ? -1 : 1, sj + 2.5, 0.8f );
                 // A town's scene stands against the houses; a deep one (a cafe, a stall) reaches to the kerb.
@@ -3283,12 +3291,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const bool  conifer = hashFloat( seed + 85 + sideKey, g ) < coniferShare;
                     const float tall = ( conifer ? 14.0f : 10.5f ) * ( 0.75f + 0.5f * h3 ) * ( 0.75f + 0.25f * forest );
                     const float shade = 0.84f + 0.3f * h4;
+                    const float white = std::max( snowy, snowAt( j, static_cast<float>( c.m_origin.m_y ) + foot.y ) );
                     const size_t crownFirst = props.vertexCount();
                     if ( conifer )
                     {
                         const Color fir = scaleColor( Color{ 30, 84, 46, 255 }, shade );
-                        const Color tip = lerpColor( scaleColor( fir, 1.12f ), Snow, 0.75f * snowy );
-                        const Color skirt = lerpColor( fir, Snow, 0.35f * snowy );
+                        const Color tip = lerpColor( scaleColor( fir, 1.12f ), Snow, 0.75f * white );
+                        const Color skirt = lerpColor( fir, Snow, 0.35f * white );
                         props.cylinder( Vector3{ foot.x, foot.y + tall * ( row < 2 ? 0.14f : 0.0f ), foot.z }, tall * 0.25f,
                                         0.0f, tall * 0.56f, 5, skirt, Mat{}, h2 * Tau );
                         if ( row < 3 )
@@ -3301,7 +3310,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         leaf = lerpColor( leaf, autumn[g % 3], 0.85f * A.m_season.m_autumn );
                         leaf = lerpColor( leaf, Color{ 116, 104, 92, 255 }, 0.7f * A.m_season.m_bare );
                         leaf = lerpColor( leaf, Color{ 132, 196, 96, 255 }, 0.3f * A.m_season.m_spring );
-                        const Color top = lerpColor( scaleColor( leaf, 1.1f ), Snow, 0.6f * snowy );
+                        const Color top = lerpColor( scaleColor( leaf, 1.1f ), Snow, 0.6f * white );
                         crown( Vector3{ foot.x, foot.y + tall * 0.5f, foot.z }, tall * 0.34f, tall * 0.5f, tall * 0.24f, top,
                                scaleColor( leaf, 0.72f ), h2 * Tau );
                     }
@@ -3591,8 +3600,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( pr.m_shore || !clear( reach + 1.0f ) ) return;
                     dist = reach + 1.0f;
                 }
-                // Where the road runs between banks of snow, snow lies on the roofs and the trees as well.
+                // Where the road runs between banks of snow, snow lies on the roofs and the trees as well; and a tree or a
+                // bush stands in it wherever the ground's own cover does (above the season's snow line).
                 look.m_winter = std::max( look.m_winter, 0.85f * landRow( j ).m_snowCover );
+                if ( isTree( kind ) || blooms || turns )
+                    look.m_winter = std::max( look.m_winter, snowAt( j, static_cast<float>( c.m_origin.m_y ) +
+                                                                            groundY( j, h2, side * ( A.m_edge + dist ) ) ) );
                 // A building's walls where they meet the ground: the middle of their box and its half sizes.
                 Vector3 mid{}, base = ext;
                 if ( building )

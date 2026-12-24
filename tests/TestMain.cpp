@@ -3592,6 +3592,37 @@ int main()
         check( lampsFit && !lamps.empty(), "street lamps keep to their triangles and light where they hang" );
         check( furnitureFits && !furniture.empty(), "pavement furniture keeps to its triangles" );
         check( treesFit, "street trees keep to their triangles and off the road" );
+        // The far copy of a street tree is as high and as wide as the close one; under snow a crown turns white on top and
+        // keeps its green underneath.
+        bool alike = true, white = true;
+        for ( int t = 0; t < static_cast<int>( TreeE::COUNT ); ++t )
+        {
+            if ( static_cast<TreeE>( t ) == TreeE::PALM ) continue;
+            for ( int v = 0; v < 3; ++v )
+            {
+                Vector3 nl{}, nh{}, fl{}, fh{};
+                streetTree( static_cast<TreeE>( t ), v, false ).bounds( nl, nh );
+                streetTree( static_cast<TreeE>( t ), v, true ).bounds( fl, fh );
+                alike = alike && std::abs( fh.y - nh.y ) < 0.08f * nh.y && std::abs( ( fh.x - fl.x ) - ( nh.x - nl.x ) ) < 0.25f * ( nh.x - nl.x );
+            }
+            SeasonLook winter;
+            winter.m_winter = 1.0f;
+            const Color keys[3] = { { 80, 130, 50, 255 }, { 240, 150, 30, 255 }, { 255, 255, 255, 255 } };
+            MeshBuilder snowed;
+            snowed.append( streetTree( static_cast<TreeE>( t ), 1, false ), Vector3{}, 0.0f, 1.0f, 1.0f, keys, &winter );
+            size_t pale = 0, green = 0;
+            for ( size_t i = 0; i + 3 < snowed.colors().size(); i += 4 )
+            {
+                const int r = snowed.colors()[i], g = snowed.colors()[i + 1], b = snowed.colors()[i + 2];
+                pale += r > 140 && g > 160 && b > 140 && b * 10 > g * 8;
+                green += g > r + 12 && g > b + 12;
+            }
+            const size_t all = snowed.vertexCount();
+            white = white && pale > all / 8 && green > all / 10;
+            if ( !( pale > all / 8 && green > all / 10 ) ) std::printf( "      tree %d in snow: %zu white, %zu green of %zu\n", t, pale, green, all );
+        }
+        check( alike, "a street tree does not change its size where the far copy takes over" );
+        check( white, "snow lies on top of the crowns and leaves them green underneath" );
     }
     {   // Round trees close by: each within its budget, above the ground and no wider than the form that keeps it off the
         // road; from afar the lighter forms stay as they were.

@@ -89,6 +89,78 @@ void MeshBuilder::triSmooth( Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector
     }
 }
 
+void MeshBuilder::likenTo( const MeshBuilder &near )
+{
+    // How high and how wide a mesh is, and the colour of what lies in its crown, by area: keyed leaves by their level.
+    struct Measure
+    {
+        float m_top = 0.0f, m_reach = 0.0f;
+        float m_rgb[3] = {}, m_area = 0.0f;
+        float m_level = 0.0f, m_keyed = 0.0f;
+    };
+    auto keyed = []( const unsigned char *c ) { return c[1] == 1 && c[0] == c[2] && c[0] > 1; };
+    auto measure = [&]( const MeshBuilder &m )
+    {
+        Measure out;
+        for ( size_t v = 0; v + 2 < m.m_pos.size(); v += 3 )
+        {
+            out.m_top = std::max( out.m_top, m.m_pos[v + 1] );
+            out.m_reach = std::max( { out.m_reach, std::abs( m.m_pos[v] ), std::abs( m.m_pos[v + 2] ) } );
+        }
+        for ( size_t t = 0; t + 8 < m.m_pos.size(); t += 9 )
+        {
+            const float *p = &m.m_pos[t];
+            if ( std::max( { p[1], p[4], p[7] } ) < out.m_top * 0.45f ) continue;
+            const Vector3 a = { p[0], p[1], p[2] }, b = { p[3], p[4], p[5] }, c = { p[6], p[7], p[8] };
+            const float   area = Vector3Length( Vector3CrossProduct( Vector3Subtract( b, a ), Vector3Subtract( c, a ) ) );
+            for ( size_t k = 0; k < 3; ++k )
+            {
+                const unsigned char *col = &m.m_col[( t / 3 + k ) * 4];
+                if ( keyed( col ) )
+                {
+                    out.m_level += area * static_cast<float>( col[0] );
+                    out.m_keyed += area;
+                    continue;
+                }
+                for ( int i = 0; i < 3; ++i ) out.m_rgb[i] += area * static_cast<float>( col[i] );
+                out.m_area += area;
+            }
+        }
+        return out;
+    };
+    const Measure mine = measure( *this ), like = measure( near );
+    if ( mine.m_top <= 0.0f || mine.m_reach <= 0.0f ) return;
+    const float tall = std::clamp( like.m_top / mine.m_top, 0.75f, 1.3f );
+    // (The close crown's sprigs reach a little beyond the body of it.)
+    const float wide = std::clamp( 0.96f * like.m_reach / mine.m_reach, 0.75f, 1.3f );
+    for ( size_t v = 0; v + 2 < m_pos.size(); v += 3 )
+    {
+        m_pos[v] *= wide;
+        m_pos[v + 1] *= tall;
+        m_pos[v + 2] *= wide;
+        const Vector3 n = Vector3Normalize( { m_nrm[v] / wide, m_nrm[v + 1] / tall, m_nrm[v + 2] / wide } );
+        m_nrm[v] = n.x, m_nrm[v + 1] = n.y, m_nrm[v + 2] = n.z;
+    }
+    for ( size_t v = 0; v * 3 + 2 < m_pos.size(); ++v )
+    {
+        if ( m_pos[v * 3 + 1] < like.m_top * 0.4f ) continue;
+        unsigned char *col = &m_col[v * 4];
+        if ( keyed( col ) )
+        {
+            if ( mine.m_keyed <= 0.0f || like.m_keyed <= 0.0f ) continue;
+            const float gain = ( like.m_level / like.m_keyed ) / ( mine.m_level / mine.m_keyed );
+            col[0] = col[2] = static_cast<unsigned char>( clampf( static_cast<float>( col[0] ) * gain, 2.0f, 250.0f ) );
+            continue;
+        }
+        if ( mine.m_area <= 0.0f || like.m_area <= 0.0f ) continue;
+        for ( int i = 0; i < 3; ++i )
+        {
+            const float gain = ( like.m_rgb[i] / like.m_area ) / std::max( 1.0f, mine.m_rgb[i] / mine.m_area );
+            col[i] = static_cast<unsigned char>( clampf( static_cast<float>( col[i] ) * clampf( gain, 0.7f, 1.4f ), 2.0f, 255.0f ) );
+        }
+    }
+}
+
 void MeshBuilder::narrow( float k )
 {
     for ( size_t v = 0; v + 2 < m_pos.size(); v += 3 )
@@ -563,7 +635,15 @@ void MeshBuilder::append( const MeshBuilder &src, Vector3 pos, float yaw, float 
                             ( pick < 0.3f ? 0.85f : 0.35f ) * season->m_spring );
                 if ( season->m_bare > 0.0f ) toward( Color{ 112, 100, 88, 255 }, 0.65f * season->m_bare );
             }
-            if ( season->m_winter > 0.0f )
+            if ( season->m_winter > 0.0f && src.m_crown && src.m_uv[i * 2] < 0.5f )
+            {   // A crown holds snow on all that looks up at all: white on top, blue where it turns away, none under it.
+                // (A crown's faces are seen from both sides, so a normal may point inward: out is away from its axis.)
+                const float away = src.m_nrm[i * 3] * x + src.m_nrm[i * 3 + 2] * z;
+                const float up = away < -1e-4f ? -ny : away > 1e-4f ? ny : std::abs( ny );
+                const Color lies = lerpColor( Color{ 188, 208, 236, 255 }, Color{ 242, 246, 252, 255 }, smoothstepf( 0.35f, 0.9f, up ) );
+                toward( lies, 0.94f * season->m_winter * smoothstepf( 0.02f, 0.55f, up ) );
+            }
+            else if ( season->m_winter > 0.0f )
                 toward( Color{ 236, 240, 248, 255 }, 0.9f * season->m_winter * smoothstepf( 0.45f, 0.85f, ny ) );
         }
         for ( float v : rgb ) m_col.push_back( static_cast<unsigned char>( clampf( v * bright, 0.0f, 255.0f ) ) );
