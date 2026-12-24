@@ -5,6 +5,7 @@
  */
 #include "Game.h"
 
+#include "Air.h"
 #include "Achievements.h"
 #include "Climate.h"
 #include "Life.h"
@@ -407,6 +408,9 @@ Environment Game::sceneEnvironment( double s ) const
     // with the sky on the clock).
     const float phase = seasonClock().phaseAt( s );
     e = withSmog( e, lerpf( smogAt( mix.m_from, phase, m_hour ), smogAt( mix.m_to, phase, m_hour ), mix.m_t ) );
+    // The region's own light and air (data/air.txt); on the sea floor the sea keeps its own.
+    e = withAir( e, mixAir( mixAir( airOf( mix.m_from, phase ), airOf( mix.m_to, phase ), mix.m_t ), AirLook{},
+                            e.m_underwater ) );
     // The season: snow falling in winter, leaves in autumn, petals in spring.
     const SeasonLook la = seasonAt( mix.m_from, phase ), lb = seasonAt( mix.m_to, phase );
     const bool       cold = biomeDef( mix.m_t < 0.5f ? mix.m_from : mix.m_to ).m_climate == ClimateE::COLD;

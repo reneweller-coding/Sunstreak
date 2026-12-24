@@ -5,11 +5,11 @@
  */
 #include "Renderer.h"
 
-#include "Pavement.h"
-
+#include "Air.h"
 #include "Animals.h"
 #include "Festival.h"
 #include "Life.h"
+#include "Pavement.h"
 
 #include "Shaders.h"
 
@@ -721,6 +721,7 @@ void Renderer::drawSky( const SceneInput &in, const CameraView &cam )
     setF( s, "stars", e.m_stars );
     setF( s, "time", in.m_time );
     setF( s, "flash", in.m_flash );
+    airSkyUniforms( s, e );
     const float d = static_cast<float>( ViewDistance );
     setF( s, "horizonDrop", std::atan( ( Bend * d * d + 3.0f ) / d ) );
     setF( s, "aurora", e.m_aurora );
@@ -776,6 +777,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
            static_cast<float>( std::fmod( origin.m_z, 450.0 ) ) );
     setF( s, "objectShade", 1.0f );
     setF( s, "objectAlpha", 1.0f );
+    airSceneUniforms( s, e );
     // The clouds' shadows drift with the wind; their pattern is placed by where the camera is (it repeats every 4096 m,
     // as its noise does).
     setF( s, "windowGlow", in.m_windowGlow );
@@ -1665,6 +1667,7 @@ void Renderer::post( const SceneInput &in )
     setF( c, "bloomStrength", e.m_bloom * 0.45f );
     setF( c, "exposure", e.m_exposure );
     setF( c, "saturation", e.m_saturation );
+    airPostUniforms( c, e );
     setF( c, "vignette", 0.32f );
     setF( c, "blurAmount", in.m_speedBlur );
     setF( c, "aberration", in.m_aberration );

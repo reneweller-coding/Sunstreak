@@ -140,7 +140,8 @@ void windows( MeshBuilder &mb, Vector3 origin, Vector3 across, Vector3 out, floa
                 lit ? ( hashFloat( seed + 5, static_cast<uint64_t>( r * 31 + c ) ) < 0.3f ? rgb( 170, 220, 255 )
                                                                                           : rgb( 255, 214, 150 ) )
                     : rgb( 30, 38, 54 );
-            mb.quad( p( x0, y0 ), p( x1, y0 ), p( x1, y1 ), p( x0, y1 ), col, lit ? Mat{ 0.85f, 0.0f } : Glass );
+            mb.pane( p( x0, y0 ), p( x1, y0 ), p( x1, y1 ), p( x0, y1 ), col, lit,
+                     static_cast<int>( hash64( seed * 131 + static_cast<uint64_t>( r * 97 + c ) ) & 63 ) );
         }
     }
 }

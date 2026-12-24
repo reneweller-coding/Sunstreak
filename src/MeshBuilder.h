@@ -130,6 +130,23 @@ public:
     void quad( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col, Mat mat = {} );
 
     /**
+     * @brief A window pane, for which the world shader draws the room behind it (or by day the sky in it). Its
+     *        material holds more than usual: the gloss is -(1 + 2 * room + u) and the emissive 0.85 (lit) or 0.004
+     *        (dark) + (v - 0.5) * 0.008, with u and v the point on the window.
+     * @param[in] a     lower left corner
+     * @param[in] b     lower right corner
+     * @param[in] c     upper right corner
+     * @param[in] d     upper left corner
+     * @param[in] col   the glass's colour
+     * @param[in] lit   a light burns in the room
+     * @param[in] room  which room (0..63)
+     * @param[in] u0    where its left edge lies across the window (0..1)
+     * @param[in] u1    where its right edge lies
+     */
+    void pane( Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color col, bool lit, int room, float u0 = 0.0f,
+               float u1 = 1.0f );
+
+    /**
      * @brief Adds an axis-aligned box.
      * @param[in] center  its centre
      * @param[in] half    half its size per axis
