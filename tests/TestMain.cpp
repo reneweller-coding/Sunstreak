@@ -55,6 +55,7 @@
 #include "World.h"
 #include "Waterfront.h"
 
+#include <thread>
 #include <tuple>
 #include <map>
 #include <cstdio>
@@ -84,8 +85,91 @@ void check( bool ok, const char *what )
 }   // namespace
 
 /**
+ * @brief Prints a hash over the triangles of the first chunks of five places, seed 1234: what is baked from the same
+ *        data and seed must not depend on how or when the models were built.
+ * @return 0
+ */
+int printBakeHashes()
+{
+    using namespace sunstreak;
+    Models models;
+    models.buildPropModels();
+    World world;
+    world.init( &models );
+    TrackParams params;
+    params.m_biome = SceneryWorld;
+    for ( const char *want : { "PARIS", "BLACK_FOREST", "CAIRO", "KRUGER", "TOKYO" } )
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            if ( std::string( biomeKey( static_cast<BiomeE>( b ) ) ) != want ) continue;
+            Track track( 1234, params, b );
+            track.generateTo( 4000.0 );
+            uint64_t h = 1469598103934665603ull;
+            size_t   triangles = 0;
+            auto     mix = [&h]( const void *data, size_t size )
+            {
+                for ( size_t i = 0; i < size; ++i ) h = ( h ^ static_cast<const unsigned char *>( data )[i] ) * 1099511628211ull;
+            };
+            for ( long q = 0; q < 10; ++q )
+            {
+                BakedChunk c;
+                c.m_index = q;
+                world.bake( track, c );
+                for ( const MeshBuilder *m : { &c.m_ground, &c.m_props, &c.m_scenery, &c.m_sceneryFar, &c.m_glass, &c.m_decals,
+                                               &c.m_life, &c.m_lifeFair } )
+                {
+                    triangles += m->triangleCount();
+                    mix( m->positions().data(), m->positions().size() * sizeof( float ) );
+                    mix( m->normals().data(), m->normals().size() * sizeof( float ) );
+                    mix( m->colors().data(), m->colors().size() );
+                    mix( m->materials().data(), m->materials().size() * sizeof( float ) );
+                }
+                const size_t counts[2] = { c.m_movers.size(), c.m_colliders.size() };
+                mix( counts, sizeof( counts ) );
+            }
+            std::printf( "%-14s %zu triangles  hash %016llx\n", want, triangles, static_cast<unsigned long long>( h ) );
+        }
+    return 0;
+}
+
+/**
+ * @brief Prints what the models take in memory, and how the data shapes pile up over a long drive round the world (they
+ *        are built on first use and kept).
+ * @return 0
+ */
+int printMemory()
+{
+    using namespace sunstreak;
+    std::fputs( modelMemoryReport().c_str(), stdout );
+    Models models;
+    models.buildPropModels();
+    World world;
+    world.init( &models );
+    TrackParams params;
+    params.m_biome = SceneryWorld;
+    Track track( 1234, params, 0 );
+    long  q = 0;
+    for ( const int km : { 5, 20, 50, 100, 200 } )
+    {
+        const long last = static_cast<long>( km * 1000.0 / ChunkLength );
+        track.generateTo( km * 1000.0 + 2000.0 );
+        for ( ; q < last; ++q )
+        {
+            BakedChunk c;
+            c.m_index = q;
+            world.bake( track, c );
+        }
+        size_t       bytes = 0;
+        const size_t n = models.shapesBuilt( bytes );
+        std::printf( "after %3d km: %zu data shapes built, %.1f MB\n", km, n, static_cast<double>( bytes ) / 1048576.0 );
+    }
+    return 0;
+}
+
+/**
  * @brief Runs the tests; with "--regions FILE" it writes the dump of what the data decide instead, with
- *        "--regions-report FILE" the report of what is a place's own.
+ *        "--regions-report FILE" the report of what is a place's own, with "--memory" what the models take and with
+ *        "--hashes" a hash of the triangles of five places.
  * @param[in] argc  the number of arguments
  * @param[in] argv  the arguments
  * @return the number of failures
@@ -93,6 +177,8 @@ void check( bool ok, const char *what )
 int main( int argc, char **argv )
 {
     using namespace sunstreak;
+    if ( argc == 2 && std::strcmp( argv[1], "--memory" ) == 0 ) return printMemory();
+    if ( argc == 2 && std::strcmp( argv[1], "--hashes" ) == 0 ) return printBakeHashes();
     if ( argc == 3 && std::strcmp( argv[1], "--regions" ) == 0 ) return dumpRegions( argv[2] ) ? 0 : 1;
     if ( argc == 3 && std::strcmp( argv[1], "--regions-report" ) == 0 ) return writeRegionReport( argv[2] ) ? 0 : 1;
 
@@ -3618,6 +3704,31 @@ int main( int argc, char **argv )
             std::printf( "      car on the pavement: %d jump(s) with ON, %d knocked over with CAN BE HIT\n", jumps, knocked );
             check( jumps > 0 && alive == 1 && knocked == 1, "a hit happens only with CAN BE HIT" );
         }
+    }
+    {   // Data shapes are built when first asked for (ShapeCache): none at the start, the same meshes whoever asks first.
+        Models models;
+        models.buildScenery();
+        size_t bytes = 0;
+        check( models.shapesBuilt( bytes ) == 0, "no data shape without moving parts is built at the start" );
+        const uint64_t first = static_cast<uint64_t>( compiledLandmarks() );
+        bool           same = true, shared = true;
+        for ( uint64_t i = 0; i < dataShapes().size(); i += 97 )
+        {
+            const DataShape &shape = dataShapes()[i];
+            const MeshBuilder *seen[2] = {};
+            std::thread        other( [&] { seen[0] = &models.prop( PropKindE::LANDMARK, first + i ); } );
+            seen[1] = &models.prop( PropKindE::LANDMARK, first + i );
+            other.join();
+            shared = shared && seen[0] == seen[1];
+            MeshBuilder            direct;
+            std::vector<PartModel> parts;
+            buildDataShape( direct, shape, &parts );
+            same = same && direct.positions() == seen[0]->positions() && direct.colors() == seen[0]->colors();
+            const Vector3 e = direct.extent();
+            same = same && models.landmarkFootprint( static_cast<int>( first + i ) ) == 2.0f * std::max( e.x, e.z );
+        }
+        check( shared, "two threads asking for a shape get the same one" );
+        check( same, "a shape built on first use is the one its lines give" );
     }
     if ( std::getenv( "SUNSTREAK_TRIS" ) )
     {   // Triangles of the chunks of every place, at midsummer and in spring (on request: it takes a while).
