@@ -208,6 +208,7 @@ struct Walls
 {
     std::vector<WallLine>                                  m_lines;        ///< in the file's order
     std::unordered_map<const BiomeDef *, const WallLine *> m_places;       ///< the line of every place
+    std::unordered_map<const BiomeDef *, int> m_ranks;   ///< how particular its line is
     int                                                    m_errors = 0;   ///< wrong lines
 };
 
@@ -272,6 +273,7 @@ const Walls &walls()
                     if ( fits <= best ) continue;
                     best = fits;
                     out.m_places[&place] = &line;
+                    out.m_ranks[&place] = fits;
                 }
             }
             return out;
@@ -1096,6 +1098,13 @@ Color endWallColour( Color c, const Color *keys, float bright )
     const float k = which < 0 ? 0.0f : static_cast<float>( which == 1 ? c.g : c.r ) / 250.0f;
     const Color raw = which < 0 || !keys ? c : tone( keys[which], k );
     return tone( raw, bright );
+}
+
+int wallRank( const BiomeDef &place )
+{
+    const auto &ranks = walls().m_ranks;
+    const auto  it = ranks.find( &place );
+    return it == ranks.end() ? 0 : it->second;
 }
 
 EndKindE buildEndWall( const HouseEnds &house, int end, const EndSite &site, MeshBuilder &near, MeshBuilder &far )

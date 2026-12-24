@@ -67,6 +67,13 @@ void buildShopGoods( const ShopFront &shop, MeshBuilder &near );
 ShopChoice shopChoice( const ShopFront &shop );
 
 /**
+ * @brief How particular the line is that says which language a place's shop signs are in.
+ * @param[in] place  the place (a reference into the table of biomeDef())
+ * @return how particular the line is (whereRank()), 0 without one
+ */
+int shopLanguageRank( const BiomeDef &place );
+
+/**
  * @brief The lines of data/shops.txt and data/shop-words.txt that could not be read, and the words without letters.
  * @return their number
  */

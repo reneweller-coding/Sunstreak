@@ -130,6 +130,13 @@ struct Plate
 };
 
 /**
+ * @brief How particular the line of data/plates.txt is that gives an ordinary car's plate at a place.
+ * @param[in] car  the place (plateContext())
+ * @return how particular the line is (whereRank()), 0 without one
+ */
+int plateRank( const PlateContext &car );
+
+/**
  * @brief Where a place's cars come from.
  * @param[in] place  the place
  * @return its country, region, numbers and fleet

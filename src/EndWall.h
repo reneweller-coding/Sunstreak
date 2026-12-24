@@ -135,6 +135,13 @@ std::vector<int> endKinds( const BiomeDef &place );
 Color endWallColour( Color c, const Color *keys, float bright );
 
 /**
+ * @brief How particular the line of data/walls.txt is that a place has.
+ * @param[in] place  the place (a reference into the table of biomeDef())
+ * @return how particular the line is (whereRank()), 0 without one
+ */
+int wallRank( const BiomeDef &place );
+
+/**
  * @brief The lines of data/walls.txt that could not be read.
  * @return their number
  */

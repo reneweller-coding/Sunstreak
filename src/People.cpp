@@ -459,6 +459,19 @@ int peopleErrors()
     return ( people(), g_peopleErrors );
 }
 
+int peopleRank( const char *country, const char *region )
+{
+    LookContext ctx;
+    ctx.m_country = country;
+    ctx.m_region = region;
+    ctx.m_fleet = countryInfo( country ).m_fleet;
+    const PeopleScope *scopes[3];
+    scopesOf( people(), ctx, scopes );
+    for ( int k = 0; k < 3; ++k )
+        if ( scopes[k] ) return 4 - k;
+    return 0;
+}
+
 int peopleOutfitCount()
 {
     return static_cast<int>( people().m_outfits.size() );

@@ -33,6 +33,7 @@ struct Architecture
 {
     std::list<StyleLine>                              m_lines;        ///< (a list: the places point into it)
     std::unordered_map<const BiomeDef *, PlaceStyles> m_places;       ///< the places that have a style
+    std::unordered_map<const BiomeDef *, int> m_ranks;   ///< how particular its line is
     int                                               m_errors = 0;   ///< wrong lines
 };
 
@@ -139,6 +140,7 @@ const Architecture &architecture()
                         const int    fits = lifeParticular( s.m_where, ctx );
                         if ( fits <= best[front] ) continue;
                         best[front] = fits;
+                        out.m_ranks[&place] = std::max( out.m_ranks[&place], fits );
                         ( front ? styles.m_front : styles.m_ofRule )[r] = &s.m_style;
                     }
                     for ( const BuildingStyle *s : { styles.m_ofRule[r], styles.m_front[r] } )
@@ -181,6 +183,13 @@ std::vector<const BuildingStyle *> buildingStyles()
 int architectureErrors()
 {
     return architecture().m_errors;
+}
+
+int houseRank( const BiomeDef &place )
+{
+    const auto &ranks = architecture().m_ranks;
+    const auto  it = ranks.find( &place );
+    return it == ranks.end() ? 0 : it->second;
 }
 
 }   // namespace sunstreak

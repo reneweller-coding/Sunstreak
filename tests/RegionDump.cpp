@@ -5,6 +5,8 @@
  */
 #include "RegionDump.h"
 
+#include "Regions.h"
+
 #include "Air.h"
 #include "Architecture.h"
 #include "Data.h"
@@ -512,7 +514,58 @@ void dumpTown( Out &out, const BiomeDef &d )
               int( d.m_lanes >= 3 || lamps || d.m_cobbles ), int( d.m_fresh || lamps || d.m_cobbles ) );
 }
 
+/**
+ * @brief The rows of one part of the report.
+ * @param[in,out] f     the file
+ * @param[in]     rows  places or countries
+ */
+void reportRows( std::FILE *f, const std::vector<RegionEntry> &rows )
+{
+    for ( const RegionEntry &e : rows )
+    {
+        std::fprintf( f, "%-28s %-22s", e.m_name.c_str(), e.m_country.c_str() );
+        for ( int rank : e.m_rank ) std::fprintf( f, " %d", rank );
+        std::fprintf( f, " | %d %d %d %d %d\n", e.m_shapes, e.m_landmarks, e.m_things, e.m_vehicles, e.m_named );
+    }
+}
+
 }   // namespace
+
+bool writeRegionReport( const char *file )
+{
+    std::FILE *f = nullptr;
+#ifdef _MSC_VER
+    if ( fopen_s( &f, file, "wb" ) != 0 ) f = nullptr;
+#else
+    f = std::fopen( file, "wb" );
+#endif
+    if ( !f ) return false;
+    const RegionReport       report = regionReport();
+    std::vector<RegionEntry> towns, others;
+    for ( const RegionEntry &e : report.m_places ) ( e.m_town ? towns : others ).push_back( e );
+    std::fprintf( f, "Columns: 5 the place, 4 its region, 3 its country, 2 its part of the world, 1 all, 0 none;\nthen" );
+    for ( size_t t = 0; t < TopicCount; ++t ) std::fprintf( f, " %s", topicName( static_cast<TopicE>( t ) ) );
+    std::fprintf( f, " | house shapes, landmarks, street things only it has; countries: vehicles that\ndrive there, and of them at home by its name\n\nTOWNS\n" );
+    reportRows( f, towns );
+    std::fprintf( f, "\nOTHER PLACES\n" );
+    reportRows( f, others );
+    std::fprintf( f, "\nCOUNTRIES\n" );
+    reportRows( f, report.m_countries );
+    for ( const auto *rows : { &towns, &others } )
+    {
+        std::fprintf( f, "\n%s (%d): topic, by place, region, country, part of world, none\n",
+                      rows == &towns ? "TOWNS" : "OTHER PLACES", static_cast<int>( rows->size() ) );
+        for ( size_t t = 0; t < TopicCount; ++t )
+        {
+            int count[6] = {};
+            for ( const RegionEntry &e : *rows ) ++count[e.m_rank[t]];
+            std::fprintf( f, "%-11s %4d %4d %4d %4d %4d\n", topicName( static_cast<TopicE>( t ) ), count[5], count[4],
+                          count[3], count[2], count[1] + count[0] );
+        }
+    }
+    std::fclose( f );
+    return true;
+}
 
 bool dumpRegions( const char *file )
 {

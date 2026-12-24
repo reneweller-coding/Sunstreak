@@ -33,6 +33,7 @@
 #include "Police.h"
 #include "Race.h"
 #include "Records.h"
+#include "Regions.h"
 #include "Riders.h"
 #include "ScriptNames.h"
 #include "EndWall.h"
@@ -78,7 +79,8 @@ void check( bool ok, const char *what )
 }   // namespace
 
 /**
- * @brief Runs the tests; with "--regions FILE" it writes the dump of what the data decide instead.
+ * @brief Runs the tests; with "--regions FILE" it writes the dump of what the data decide instead, with
+ *        "--regions-report FILE" the report of what is a place's own.
  * @param[in] argc  the number of arguments
  * @param[in] argv  the arguments
  * @return the number of failures
@@ -87,6 +89,7 @@ int main( int argc, char **argv )
 {
     using namespace sunstreak;
     if ( argc == 3 && std::strcmp( argv[1], "--regions" ) == 0 ) return dumpRegions( argv[2] ) ? 0 : 1;
+    if ( argc == 3 && std::strcmp( argv[1], "--regions-report" ) == 0 ) return writeRegionReport( argv[2] ) ? 0 : 1;
 
     {   // Equal seeds give equal tracks, different seeds different ones.
         Track a( 12345 ), b( 12345 ), c( 54321 );
@@ -1119,11 +1122,46 @@ int main( int argc, char **argv )
             std::printf( "      %d towns; without a house: %s\n", towns, empty.c_str() );
             check( towns >= 163 && empty.empty(), "every town has houses or high-rises" );
         }
+        {   // Regions (src/Regions.h): every town has a house shape and a landmark no other place has, every country of
+            // the tour its own roads, waters, air, vehicles, plates and shop signs.
+            const RegionReport report = regionReport();
+            // The gaps there are today. Whoever closes one takes it out of the list; no new one comes in.
+            const std::set<std::string> gaps = { "SUBURB",      "HARBOR",        "WINTER_VILLAGE", "DUBAI",  "DOHA",
+                                                 "RIO",         "SYDNEY",        "MEXICO_CITY",    "TORONTO",
+                                                 "CASABLANCA",  "SAN_FRANCISCO", "AUCKLAND",       "TOMSK",  "ANKARA" };
+            std::set<std::string> found;
+            std::string           news;
+            for ( const RegionEntry &e : report.m_places )
+                if ( e.m_town && ( e.m_shapes == 0 || e.m_landmarks == 0 ) )
+                {
+                    found.insert( e.m_name );
+                    if ( !gaps.count( e.m_name ) ) news += e.m_name + " ";
+                }
+            for ( const std::string &name : gaps )
+                if ( !found.count( name ) ) news += name + "(has no gap any more) ";
+            if ( !news.empty() ) std::printf( "      towns: %s\n", news.c_str() );
+            check( news.empty(), "every town has a house shape and a landmark of its own" );
+            // Per topic the least rank a country must reach at all its places (whereRank()).
+            const std::pair<TopicE, int> wanted[] = { { TopicE::QUALITY, 3 }, { TopicE::WATERS, 3 },
+                                                      { TopicE::PLASTIC, 3 }, { TopicE::AIR, 2 },
+                                                      { TopicE::CARS, 3 },    { TopicE::PLATES, 3 },
+                                                      { TopicE::LANGUAGE, 2 } };
+            std::string lacking;
+            for ( const RegionEntry &e : report.m_countries )
+            {
+                for ( const auto &[topic, rank] : wanted )
+                    if ( e.m_rank[static_cast<size_t>( topic )] < rank )
+                        lacking += e.m_name + " (" + topicName( topic ) + ") ";
+                if ( e.m_vehicles < 3 ) lacking += e.m_name + " (vehicles) ";
+            }
+            if ( !lacking.empty() ) std::printf( "      countries: %s\n", lacking.c_str() );
+            check( report.m_countries.size() >= 200 && lacking.empty(), "every country of the tour has its own things" );
+        }
         {   // The notation of the data files (data/README.txt): a bare word goes on, a minus leaves out.
             Where      w;
-            const bool read = parseWhere( "USA, CANADA, region:CHINA/TIBET, QINGHAI, fleet:ARABIA, -country:OMAN", w );
+            const bool good = parseWhere( "USA, CANADA, region:CHINA/TIBET, QINGHAI, fleet:ARABIA, -country:OMAN", w );
             Where      odd;
-            check( read && w.m_in.m_countries.size() == 2 && w.m_in.m_regions.size() == 2 && w.m_out.m_countries.size() == 1 &&
+            check( good && w.m_in.m_countries.size() == 2 && w.m_in.m_regions.size() == 2 && w.m_out.m_countries.size() == 1 &&
                        whereRank( w, countryPlace( "USA" ) ) == 3 && whereRank( w, countryPlace( "CHINA", "QINGHAI" ) ) == 4 &&
                        whereRank( w, countryPlace( "UAE" ) ) == 2 && whereRank( w, countryPlace( "OMAN" ) ) == 0 &&
                        !parseWhere( "country:ATLANTIS", odd ) && !parseWhere( "fleet:MARS", odd ) &&

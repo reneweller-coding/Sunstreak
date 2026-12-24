@@ -55,6 +55,13 @@ constexpr float PaveWrap = 240.0f;
 const PavementLook &pavementLook( const BiomeDef &place );
 
 /**
+ * @brief How particular the line of data/pavements.txt is that a place has.
+ * @param[in] place  the place (a reference into the table of biomeDef())
+ * @return how particular the line is (whereRank()), 0 without one
+ */
+int pavementRank( const BiomeDef &place );
+
+/**
  * @brief How many lines of data/pavements.txt were wrong.
  * @return the number
  */

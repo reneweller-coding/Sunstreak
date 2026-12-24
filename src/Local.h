@@ -88,6 +88,14 @@ constexpr double TollAt = 1300.0;     ///< where in its stage a toll plaza stand
 constexpr double PoliceAt = 2500.0;   ///< a stage's patrol car waits somewhere from here on (if it has one)
 
 /**
+ * @brief How particular the line of data/roads.txt is that sets something at a place.
+ * @param[in] key    the keyword of the line (quality, plastic ...)
+ * @param[in] place  the place
+ * @return how particular the line is (whereRank()), 0 without one
+ */
+int customsRank( const char *key, const PlaceIs &place );
+
+/**
  * @brief A country's road customs.
  * @param[in] country  its name (nullptr: none)
  * @return them (the plain ones for none)

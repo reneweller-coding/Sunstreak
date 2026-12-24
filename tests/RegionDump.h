@@ -13,3 +13,11 @@
  * @return false if it cannot be written
  */
 bool dumpRegions( const char *file );
+
+/**
+ * @brief Writes the report of src/Regions.h: a table, towns first, and per topic how many places a line of their own,
+ *        of their region, country or part of the world counts for, and how many none.
+ * @param[in] file  where the text goes
+ * @return false if it cannot be written
+ */
+bool writeRegionReport( const char *file );

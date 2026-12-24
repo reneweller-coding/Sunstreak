@@ -36,6 +36,7 @@ struct PaveLine
 struct Pavements
 {
     std::unordered_map<const BiomeDef *, PavementLook> m_places;       ///< the places' pavements
+    std::unordered_map<const BiomeDef *, int> m_ranks;   ///< how particular its line is
     int                                                m_errors = 0;   ///< wrong lines
 };
 
@@ -125,6 +126,7 @@ const Pavements &pavements()
                     if ( fits <= best ) continue;
                     best = fits;
                     out.m_places[&place] = p.m_look;
+                    out.m_ranks[&place] = fits;
                 }
             }
             return out;
@@ -154,6 +156,13 @@ const PavementLook &pavementLook( const BiomeDef &place )
 int pavementErrors()
 {
     return pavements().m_errors;
+}
+
+int pavementRank( const BiomeDef &place )
+{
+    const auto &ranks = pavements().m_ranks;
+    const auto  it = ranks.find( &place );
+    return it == ranks.end() ? 0 : it->second;
 }
 
 void paveQuad( MeshBuilder &ground, const Vector3 p[4], const Vector2 at[4], const float lamp[4], const PavementLook &look )

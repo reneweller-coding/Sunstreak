@@ -55,6 +55,13 @@ const PlaceStyles &placeStyles( const BiomeDef &place );
 std::vector<const BuildingStyle *> buildingStyles();
 
 /**
+ * @brief How particular the most particular line of data/architecture.txt is that shapes a house of a place.
+ * @param[in] place  the place (a reference into the table of biomeDef())
+ * @return how particular the line is (whereRank()), 0 without one
+ */
+int houseRank( const BiomeDef &place );
+
+/**
  * @brief How many lines of data/architecture.txt were wrong.
  * @return the number
  */

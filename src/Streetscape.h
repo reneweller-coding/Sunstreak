@@ -93,6 +93,22 @@ struct LampLine
  */
 void streetShapes( std::vector<LampLine> &lamps, std::vector<int> &furniture );
 
+/** @brief How particular the lines of data/streetscape.txt are that a place has (whereRank(), 0 without one). */
+struct StreetRanks
+{
+    int m_lamp = 0;        ///< its lamp
+    int m_trees = 0;       ///< its trees
+    int m_wires = 0;       ///< its wires
+    int m_furniture = 0;   ///< what stands on its pavements
+};
+
+/**
+ * @brief How particular the street of a place is.
+ * @param[in] place  the place (a reference into the table of biomeDef())
+ * @return the ranks
+ */
+StreetRanks streetRanks( const BiomeDef &place );
+
 /**
  * @brief How many lines of data/streetscape.txt were wrong.
  * @return the number

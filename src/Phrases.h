@@ -31,6 +31,13 @@ struct Phrases
 const Phrases &phrasesOf( const char *country );
 
 /**
+ * @brief How particular the line of data/phrases.txt is that a country has.
+ * @param[in] country  its name (may be nullptr)
+ * @return 3 its own, 2 its part of the world's, 1 the one for all
+ */
+int phraseRank( const char *country );
+
+/**
  * @brief How many lines of data/phrases.txt were wrong.
  * @return the count
  */

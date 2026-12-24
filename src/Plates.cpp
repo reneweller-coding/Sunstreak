@@ -753,6 +753,15 @@ int plateErrors()
     return g_errors;
 }
 
+int plateRank( const PlateContext &car )
+{
+    int top = 0;
+    for ( const PlateStyle &s : data().m_styles )
+        if ( s.m_kinds == 0 || ( s.m_kinds & ( 1u << static_cast<unsigned>( PlateKindE::CAR ) ) ) )
+            top = std::max( top, rank( s.m_where, car ) );
+    return top;
+}
+
 std::vector<std::string> plateForeignWords()
 {
     std::vector<std::string> out;

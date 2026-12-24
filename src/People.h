@@ -263,6 +263,14 @@ struct Look
 };
 
 /**
+ * @brief How particular the most particular scope of data/people.txt is that a place has.
+ * @param[in] country  the place's country
+ * @param[in] region   its region (may be nullptr)
+ * @return 4 its region, 3 its country, 2 its part of the world, 0 none
+ */
+int peopleRank( const char *country, const char *region );
+
+/**
  * @brief How many lines of data/people.txt were wrong (a line that does not parse, a country or a region that is none).
  * @return the number
  */

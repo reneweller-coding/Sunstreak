@@ -47,6 +47,7 @@ struct Streetscape
 {
     std::vector<StreetLine>                          m_lines;        ///< the lines
     std::unordered_map<const BiomeDef *, StreetStyle> m_places;      ///< the places' looks
+    std::unordered_map<const BiomeDef *, StreetRanks>  m_ranks;   ///< how particular their lines are
     int                                              m_errors = 0;   ///< wrong lines
 };
 
@@ -193,6 +194,9 @@ const Streetscape &streetscape()
                     }
                 }
                 out.m_places.emplace( &place, std::move( style ) );
+                out.m_ranks[&place] = { best[static_cast<size_t>( LineE::LAMP )], best[static_cast<size_t>( LineE::TREE )],
+                                        best[static_cast<size_t>( LineE::WIRES )],
+                                        best[static_cast<size_t>( LineE::FURNITURE )] };
             }
             return out;
         } );
@@ -237,6 +241,13 @@ void streetShapes( std::vector<LampLine> &lamps, std::vector<int> &furniture )
 int streetscapeErrors()
 {
     return streetscape().m_errors;
+}
+
+StreetRanks streetRanks( const BiomeDef &place )
+{
+    const auto &ranks = streetscape().m_ranks;
+    const auto  it = ranks.find( &place );
+    return it == ranks.end() ? StreetRanks{} : it->second;
 }
 
 }   // namespace sunstreak

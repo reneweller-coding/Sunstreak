@@ -100,6 +100,7 @@ struct Shops
     std::unordered_map<const BiomeDef *, const Look *>   m_places;    ///< the look of every place
     std::vector<Speak>                                   m_speaks;    ///< in the file's order
     std::unordered_map<const BiomeDef *, const Speak *>  m_spoken;    ///< where a "speak" line beats the look's language
+    std::unordered_map<const BiomeDef *, int> m_ranks;   ///< how particular its line is
     size_t                                               m_wordCount = 0;   ///< words
     int                                                  m_errors = 0;      ///< wrong lines
 };
@@ -384,6 +385,7 @@ const Shops &shops()
                     said = fits;
                     out.m_spoken[&place] = &speak;
                 }
+                out.m_ranks[&place] = out.m_spoken.count( &place ) ? said : best;
             }
             return out;
         } );
@@ -1311,6 +1313,13 @@ const Letters *shopWord( const BiomeDef &place, uint64_t seed, size_t maxTris )
 int shopErrors()
 {
     return shops().m_errors;
+}
+
+int shopLanguageRank( const BiomeDef &place )
+{
+    const auto &ranks = shops().m_ranks;
+    const auto  it = ranks.find( &place );
+    return it == ranks.end() ? 0 : it->second;
 }
 
 size_t shopWordCount()

@@ -85,4 +85,12 @@ int phraseErrors()
     return g_phraseErrors;
 }
 
+int phraseRank( const char *country )
+{
+    const PhraseMapT &all = phrases();
+    if ( !country ) return 1;
+    if ( all.count( country ) ) return 3;
+    return all.count( std::string( "fleet:" ) + fleetName( countryInfo( country ).m_fleet ) ) ? 2 : 1;
+}
+
 }   // namespace sunstreak

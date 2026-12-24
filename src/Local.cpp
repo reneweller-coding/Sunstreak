@@ -36,6 +36,7 @@ using CustomsMapT = std::map<std::string, RoadCustoms>;
 struct CustomsLine
 {
     Where                                m_where;   ///< where it counts
+    std::string                          m_key;     ///< what it sets
     std::function<void( RoadCustoms & )> m_set;     ///< what it sets there
 };
 
@@ -175,6 +176,7 @@ const CustomsData &customs()
                         c.m_kerbB = colour( head[2] );
                     }
                 };
+                set.m_key = key;
                 out.m_lines.push_back( std::move( set ) );
             }
             for ( int i = 0; i < countryTableSize(); ++i )
@@ -309,6 +311,14 @@ int roadErrors()
 {
     customs();
     return g_roadErrors;
+}
+
+int customsRank( const char *key, const PlaceIs &place )
+{
+    int rank = 0;
+    for ( const CustomsLine &line : customs().m_lines )
+        if ( line.m_key == key ) rank = std::max( rank, whereRank( line.m_where, place ) );
+    return rank;
 }
 
 int speedLimit( const Segment &seg, bool mph )
