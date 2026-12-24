@@ -5,8 +5,11 @@ place FLORENCE | FLORENCE | ITALY | GOLDEN | TUSCANY
     cobbles
     sky 7AA8D8 F4DCB0
     ranges 7A8A8A A8B4C0 6
+    sea 0 1 -3
+    fresh
+    water 566E52
     land 7E9258 748850 8A9A64
-    hills 22 8 10
+    hills 22 8 -2
     drive 2 1.0 0.97 3
     bends 0.35 0.35 0.2
     lamps 30
@@ -21,8 +24,18 @@ place FLORENCE | FLORENCE | ITALY | GOLDEN | TUSCANY
     c 5E8A40
     p CHURCH 0.003 40 160
     c D8C4A0 A8583A
-    landmark FLORENCE_DUOMO 55 90 0.85
-    landmark FLORENCE_PONTE_VECCHIO 30 55
+    landmark FLORENCE_DUOMO 70 95 0.85
+    floating
+    landmark FLORENCE_DUOMO 70 95 0.85
+    floating
+    landmark FLORENCE_DUOMO 70 95 0.85
+    floating
+    landmark FLORENCE_PONTE_VECCHIO 38 55
+    floating
+    landmark FLORENCE_PONTE_VECCHIO 38 55
+    floating
+    landmark FLORENCE_PONTE_VECCHIO 38 55
+    floating
     scatter VESPA_SCOOTER 0.02 0.5 3
     scatter CYPRESS_ALLEY 0.006 40 120
     scatter ROMAN_DRINKING_FOUNTAIN 0.004 2 6
@@ -50,9 +63,14 @@ place NAPLES | NAPLES | ITALY | NOON | CAMPANIA
     p BOAT 0.02 20 120
     c F0F0F0 2A5A9A
     floating
-    landmark NAPLES_CASTEL_NUOVO 30 55
-    landmark VESUVIUS 380 450
-    scatter LAUNDRY_LINES 0.02 4 14
+    landmark NAPLES_CASTEL_NUOVO 40 60
+    floating
+    landmark NAPLES_CASTEL_NUOVO 40 60
+    floating
+    landmark NAPLES_CASTEL_NUOVO 40 60
+    floating
+    landmark VESUVIUS 420 500
+    floating
     scatter VESPA_SCOOTER 0.05 0.5 3
     scatter SCOOTER_ROW 0.006 1 4
 
@@ -60,6 +78,9 @@ place SEVILLE | SEVILLE | SPAIN | GOLDEN | ANDALUSIA
     pollution 45
     cobbles
     sky 4A8CE0 F8E0B0
+    sea 0 1 -3
+    fresh
+    water 5A6A46
     land C0A468 B49A60 A8A474
     drive 3 1.1 0.97 0
     bends 0.3 0.3 0.15
@@ -72,8 +93,18 @@ place SEVILLE | SEVILLE | SPAIN | GOLDEN | ANDALUSIA
     c 4E8A38
     p CHURCH 0.003 40 160
     c E8D0A0 B8623C
-    landmark SEVILLE_GIRALDA 35 60
-    landmark SEVILLE_TORRE_DEL_ORO 18 35
+    landmark SEVILLE_GIRALDA 45 70
+    floating
+    landmark SEVILLE_GIRALDA 45 70
+    floating
+    landmark SEVILLE_GIRALDA 45 70
+    floating
+    landmark SEVILLE_TORRE_DEL_ORO 36 50
+    floating
+    landmark SEVILLE_TORRE_DEL_ORO 36 50
+    floating
+    landmark SEVILLE_TORRE_DEL_ORO 36 50
+    floating
     landmark SEVILLE_PLAZA_ESPANA 45 65
     scatter ORANGE_TREE_ROW 0.03 1.5 6
     scatter FIAKER_CARRIAGE 0.014 2 8
@@ -101,9 +132,18 @@ place PORTO | PORTO | PORTUGAL | MORNING
     c 4E8440
     p CHURCH 0.004 30 140
     c E8E4D8 A8503A
-    landmark PORTO_DOM_LUIS 60 100 0.9
+    landmark PORTO_DOM_LUIS 80 105 0.9
     floating
-    landmark PORTO_CLERIGOS 24 45
+    landmark PORTO_DOM_LUIS 80 105 0.9
+    floating
+    landmark PORTO_DOM_LUIS 80 105 0.9
+    floating
+    landmark PORTO_CLERIGOS 40 70
+    floating
+    landmark PORTO_CLERIGOS 40 70
+    floating
+    landmark PORTO_CLERIGOS 40 70
+    floating
     scatter RABELO_BOAT 0.02 40 120
     scatter LISBON_TRAM 0.008 1 5
 
@@ -112,8 +152,11 @@ place TBILISI | TBILISI | GEORGIA | GOLDEN
     pollution 55
     sky 6A9CD4 F4D8A8
     ranges 8A7A6A B0A8A8 9
+    sea 0 1 -4
+    fresh
+    water 6A6448
     land 9A8A58 8E8050 9A8A6A
-    hills 24 24 8
+    hills 24 24 -2
     drive 2 1.1 0.96 6
     bends 0.45 0.45 0.4
     lamps 32
@@ -126,8 +169,20 @@ place TBILISI | TBILISI | GEORGIA | GOLDEN
     c 8A7862
     p CHURCH 0.003 40 150
     c C8A070 8A5040
-    landmark TBILISI_NARIKALA 80 130
-    landmark TBILISI_METEKHI 30 55
+    landmark TBILISI_NARIKALA 90 130
+    floating
+    landmark TBILISI_NARIKALA 90 130
+    floating
+    landmark TBILISI_NARIKALA 90 130
+    floating
+    landmark TBILISI_METEKHI 40 60
+    floating
+    landmark TBILISI_METEKHI 40 60
+    floating
+    landmark TBILISI_METEKHI 40 60
+    floating
+    landmark TBILISI_BATHS 18 35
+    landmark TBILISI_BATHS 18 35
     landmark TBILISI_BATHS 18 35
     scatter CHURCHKHELA_STALL 0.012 2 6
     scatter POMEGRANATE_STALL 0.006 2 6
@@ -157,7 +212,16 @@ place BEIRUT | BEIRUT | LEBANON | MORNING
     floating
     landmark BEIRUT_RAOUCHE 55 80
     floating
-    landmark BEIRUT_BLUE_MOSQUE 24 45
+    landmark BEIRUT_RAOUCHE 55 80
+    floating
+    landmark BEIRUT_RAOUCHE 55 80
+    floating
+    landmark BEIRUT_BLUE_MOSQUE 40 60
+    floating
+    landmark BEIRUT_BLUE_MOSQUE 40 60
+    floating
+    landmark BEIRUT_BLUE_MOSQUE 40 60
+    floating
     scatter SAJ_STALL 0.008 2 6
     scatter SATELLITE_DISH_ROOFS 0.004 20 60
 
@@ -182,8 +246,14 @@ place CAIRO | CAIRO | EGYPT | HAZE | CAIRO
     p DATE_PALM 0.05 2 25
     p MOSQUE 0.004 40 200
     c D8C4A0 8A9A8A
-    landmark CAIRO_CITADEL 70 120
-    landmark CAIRO_TOWER 90 150 0.8
+    landmark CAIRO_CITADEL 80 120
+    floating
+    landmark CAIRO_CITADEL 80 120
+    floating
+    landmark CAIRO_CITADEL 80 120
+    floating
+    landmark CAIRO_TOWER 60 110 0.8
+    floating
     scatter FELUCCA 0.02 40 140
     scatter DONKEY_CART 0.012 1 5
     scatter SATELLITE_DISH_ROOFS 0.006 20 60
@@ -208,6 +278,8 @@ place FEZ | FEZ | MOROCCO | GOLDEN | FES-MEKNES
     p DATE_PALM 0.008 6 60
     p MOSQUE 0.004 30 160
     c D8B480 2E7A58
+    landmark FEZ_BAB_BOUJELOUD 14 24
+    landmark FEZ_BAB_BOUJELOUD 14 24
     landmark FEZ_BAB_BOUJELOUD 14 24
     scatter TANNERY_VATS 0.012 8 30
     scatter DONKEYS 0.014 1 6
@@ -235,7 +307,11 @@ place SANAA | SANAA | YEMEN | GOLDEN | SANAA
     p ROCK 0.012 60 200
     c 9A7A60
     landmark SANAA_BAB_AL_YEMEN 22 40
-    landmark SANAA_MINARET 14 40
+    landmark SANAA_BAB_AL_YEMEN 22 40
+    landmark SANAA_BAB_AL_YEMEN 22 40
+    landmark SANAA_MINARET 14 30
+    landmark SANAA_MINARET 14 30
+    landmark SANAA_MINARET 14 30
     scatter DONKEY_CART 0.008 1 5
     scatter SPICE_CONES_STALL 0.012 2 6
     scatter CLAY_POT_STALL 0.008 2 6
@@ -263,5 +339,7 @@ place TEL_AVIV | TEL AVIV | ISRAEL | NOON
     p SAILBOAT 0.01 60 250
     floating
     landmark TEL_AVIV_AZRIELI 130 190 0.8
+    landmark TEL_AVIV_PROMENADE 2 6
+    landmark TEL_AVIV_PROMENADE 2 6
     landmark TEL_AVIV_PROMENADE 2 6
     scatter SURF_LIFESAVING_TOWER 0.008 10 30
