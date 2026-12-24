@@ -281,3 +281,15 @@ EARTH    | place:DODOMA | B87A50 9A6440
 SETTS    | place:MORONI | 8A8480 4A4644 | size=0.3
 CONCRETE | place:LILONGWE | B8B0A2 908878 | size=1.2
 SLABS    | place:LUSAKA | BCB4A6 98907E | size=0.8
+
+# Capitals P
+SLABS    | place:YAOUNDE     | C8A890 A8886C | size=0.6
+CONCRETE | place:DOUALA      | B0ACA0 8E8A80 | size=1.0
+EARTH    | place:BANGUI      | B86A40 9A5432 | size=1.0
+TILES    | place:MALABO      | D0BCA0 A89478 | size=0.4
+SLABS    | place:LIBREVILLE  | DCD4C0 B4AA94 | size=0.7
+SETTS    | place:SAO_TOME    | C8BCA8 9C9080 | size=0.25
+HEX      | place:BRAZZAVILLE | C0988C 9A7468 | size=0.4
+EARTH    | place:JUBA        | BC8A58 A07040 | size=1.0
+BRICK    | place:GITEGA      | B06844 8E5034 | size=0.25
+TILES    | place:KIGALI      | B8ACA0 988C80 | size=0.4

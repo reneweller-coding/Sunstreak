@@ -742,3 +742,20 @@ tree | place:KAMPALA | PALM FLAMETREE*2 JACARANDA
 tree | place:DODOMA | NEEM*2 FLAMETREE
 tree | place:LILONGWE | FLAMETREE JACARANDA NEEM
 tree | place:LUSAKA | JACARANDA*4 FLAMETREE
+
+# Capitals P
+lamp      | place:MALABO, place:SAO_TOME | LAMP_WALL_LANTERN | reach=0.6
+lamp      | place:LIBREVILLE, place:BRAZZAVILLE | LAMP_GLOBES | reach=0
+lamp      | place:BANGUI, place:JUBA, place:GITEGA | PLAIN
+wires     | place:KIGALI, place:SAO_TOME, place:LIBREVILLE | none
+wires     | place:MALABO, place:BRAZZAVILLE, place:YAOUNDE, place:DOUALA | loose
+tree      | place:YAOUNDE | FLAMETREE*2 PALM
+tree      | place:DOUALA | PALM*2 FLAMETREE
+tree      | place:BANGUI | FLAMETREE BANYAN
+tree      | place:MALABO | PALM
+tree      | place:LIBREVILLE | PALM*3 FLAMETREE
+tree      | place:SAO_TOME | PALM BANYAN
+tree      | place:BRAZZAVILLE | FLAMETREE*2 PALM
+tree      | place:JUBA | NEEM
+tree      | place:GITEGA | none
+tree      | place:KIGALI | PALM*2 JACARANDA

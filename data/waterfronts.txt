@@ -236,3 +236,11 @@ place:MOGADISHU      | promenade | rail=painted paint=F4F0E4 tree=palm boats=PAN
 place:MOMBASA        | harbour   | boats=DHOW,OF_DHOW rail=iron wall=B8805A coping=D8A878
 place:DAR_ES_SALAAM  | promenade | rail=painted tree=palm boats=OF_DHOW,DHOW
 place:MORONI         | harbour   | boats=OF_DHOW,DHOW rail=none wall=3E3A3A coping=5A5654
+
+# Capitals P
+place:LIBREVILLE  | promenade | rail=balustrade tree=palm boats=PANGA_BOAT
+place:SAO_TOME    | promenade | rail=seawall tree=palm boats=PANGA_BOAT,PANGA_BOAT
+place:MALABO      | harbour   | tree=palm boats=PANGA_BOAT
+place:DOUALA      | harbour   | tree=palm boats=PANGA_BOAT
+place:BANGUI      | riverside | tree=none boats=BASKET_BOAT
+place:BRAZZAVILLE | riverside | tree=palm boats=PANGA_BOAT

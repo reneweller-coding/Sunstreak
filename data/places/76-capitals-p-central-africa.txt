@@ -2,130 +2,266 @@
 
 place YAOUNDE | YAOUNDE | CAMEROON | MIST | CENTRE
     town
-    land 7E9258 748850 88946A
+    pollution 55
+    land 5E8A3A 9A5A3A 70964A
+    verge A8623C
+    ranges 3E6A3A 7AA088 11
+    hills 36 4 2
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.4 0.25
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E0C8A0 9A4A34
+    p FLAT_HOUSE 0.08 8 60
+    c E8D4AC 9A4A34
+    p GLASS_TOWER 0.008 40 200
+    c D8D0C0
+    p BROADLEAF 0.06 4 50
+    c 3E8030
+    p PALM 0.02 4 40
+    landmark YAO_SPIRAL_TOWER 24 34
+    landmark YAO_MINISTRY 55 75
+    scatter MANGO_SHADE_TREE 0.006 5 16
+    scatter PLANTAIN_STALL 0.008 2 6
+    scatter HEAD_TRAY_SELLERS 0.008 2 6
+    scatter MARKET_UMBRELLAS 0.006 3 10
 
 place DOUALA | DOUALA | CAMEROON | RAIN | LITTORAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 70
+    sea 0 1 -3
+    water 5A6A50
+    land 4E8038 8A5A3A 5E8A44
+    verge 9A6A48
+    drive 3 1.15 0.97 0
+    bends 0.3 0.3 0.1
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c E8DCC0 9A9A98
+    p FLAT_HOUSE 0.08 8 60
+    c E0D4B8 9A9A98
+    p GLASS_TOWER 0.006 50 200
+    c D0D4D8
+    p PALM 0.05 4 40
+    p BROADLEAF 0.04 4 40
+    c 2E6E2A
+    landmark DLA_PAGODA 22 32
+    landmark DLA_NEW_LIBERTY 18 28
+    scatter BEACHED_PIROGUES 0.008 10 40
+    scatter HEAD_TRAY_SELLERS 0.01 2 6
+    scatter BODA_BODA_RANK 0.006 2 6
+    scatter MARKET_UMBRELLAS 0.006 3 10
 
 place BANGUI | BANGUI | CENTRAL AFRICAN REPUBLIC | HAZE | BANGUI
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 45
+    sea 0 1 -5
+    fresh
+    water 7A6446
+    land 6A8A3A A8582E 7E9048
+    road 6E5248
+    verge B05A30
+    ranges 3E5A38 7C9A80 5
+    drive 2 1.1 0.96 2
+    bends 0.3 0.25 0.15
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.17 4 32
+    c E8C888 A84030
+    p FLAT_HOUSE 0.1 8 70
+    c E0C090 A84030
+    p BROADLEAF 0.04 4 50
+    c 3A7A2E
+    p PALM 0.02 6 60
+    landmark BGF_ARCH 20 30
+    landmark BGF_CATHEDRAL 30 42
+    scatter MANGO_SHADE_TREE 0.02 3 14
+    scatter HEAD_TRAY_SELLERS 0.01 2 6
+    scatter CASSAVA_DRYING 0.006 3 10
+    scatter CHARCOAL_SACKS 0.006 2 5
 
 place MALABO | MALABO | EQUATORIAL GUINEA | TROPICAL
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 30
+    sea 0 1 -3
+    water 1E6E86
+    land 3E7A30 6A5A44 4E8A38
+    verge 8A6A48
+    ranges 1E4230 5E8478 18
+    drive 2 1.0 0.96 0
+    bends 0.4 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c F0D8A8 A8503A
+    p FLAT_HOUSE 0.08 8 60
+    c E8C0A0 A8503A
+    p PALM 0.07 4 40
+    p BROADLEAF 0.03 6 60
+    c 2A6428
+    landmark MAL_CATHEDRAL 34 48
+    landmark MAL_PALACE 26 38
+    scatter CACAO_DRYING 0.006 4 14
+    scatter PLANTAIN_STALL 0.006 2 6
+    scatter BEACHED_PIROGUES 0.008 10 40
+    scatter ROYAL_PALMS 0.008 4 30
 
 place LIBREVILLE | LIBREVILLE | GABON | DUSK | ESTUAIRE
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 40
+    sea 0 1 -3
+    water 1F7488
+    land 3E7832 B89868 558A3E
+    verge C0A070
+    drive 3 1.15 0.97 0
+    bends 0.35 0.3 0.15
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.19 4 32
+    c F4F0E4 9A4A34
+    p FLAT_HOUSE 0.06 8 60
+    c F0E8D8 9A4A34
+    p GLASS_TOWER 0.02 40 180
+    c C8DCE4
+    p PALM 0.08 3 30
+    p JUNGLE_TREE 0.015 50 160
+    landmark LBV_CARVED_CHURCH 24 34
+    landmark LBV_BROKEN_CHAIN 17 22 1.3
+    scatter BEACHED_PIROGUES 0.006 10 40
+    scatter HEAD_TRAY_SELLERS 0.006 2 6
+    scatter ROYAL_PALMS 0.008 4 30
 
 place SAO_TOME | SAO TOME | SAO TOME AND PRINCIPE | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    pollution 20
+    sea 0 1 -2
+    water 1A8098
+    land 488438 A87C54 5E9444
+    verge B89468
+    ranges 24503A 6A9484 13
+    cobbles
+    drive 2 0.95 0.96 0
+    bends 0.55 0.45 0.3
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 28
+    c F0C890 B8583A
+    p FLAT_HOUSE 0.1 8 60
+    c E8D8B0 B8583A
+    p PALM 0.06 3 30
+    p BROADLEAF 0.05 2 30
+    c 3A7A34
+    landmark STP_FORT 30 42
+    landmark STP_PINK_PALACE 26 36
+    landmark STP_CATHEDRAL 26 36
+    scatter BEACHED_PIROGUES 0.016 8 30
+    scatter CACAO_DRYING 0.006 4 14
+    scatter FISH_MARKET_TABLES 0.006 3 10
+    scatter HEAD_TRAY_SELLERS 0.006 2 6
 
 place BRAZZAVILLE | BRAZZAVILLE | CONGO | GOLDEN | BRAZZAVILLE
     town
-    land 7E9258 748850 88946A
+    pollution 45
+    sea 0 1 -5
+    fresh
+    water 6E5C40
+    land 4A8034 9A5E38 62903E
+    verge A86C42
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    bends 0.3 0.3 0.15
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 32
+    c ECD8B0 A8442E
+    p FLAT_HOUSE 0.08 8 60
+    c E8D0A8 A8442E
+    p BROADLEAF 0.08 3 40
+    c 2E702A
+    p PALM 0.025 5 40
+    landmark BZV_NABEMBA 75 110 0.6
+    landmark BZV_SAINTE_ANNE 34 46
+    landmark BZV_MAUSOLEUM 24 34
+    scatter MANGO_SHADE_TREE 0.012 4 16
+    scatter HEAD_TRAY_SELLERS 0.008 2 6
+    scatter AIRTIME_KIOSK 0.006 2 6
+    scatter PLANTAIN_STALL 0.006 2 6
 
 place JUBA | JUBA | SOUTH SUDAN | NOON | CENTRAL EQUATORIA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 55
+    sky 74A8DC ECDCC0
+    land B08050 A87040 9A8A50
+    road 8A6448
+    verge B87A48
+    drive 2 1.3 0.95 2
+    bends 0.2 0.2 0.1
+    lamps 44
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.15 4 34
+    c D8B888 8A9AA0
+    p FLAT_HOUSE 0.08 8 60
+    c D0A878 8A9AA0
+    p BROADLEAF 0.035 3 40
+    c 6A8A38
+    landmark JUB_NILE_BRIDGE 30 44
+    landmark JUB_MEMORIAL 20 30
+    scatter VE_TUKUL 0.012 16 60
+    scatter BODA_BODA_RANK 0.008 2 6
+    scatter CHARCOAL_SACKS 0.006 2 5
+    scatter GOAT_HERD 0.006 6 30
+    scatter WATER_CARRIERS 0.006 2 8
 
 place GITEGA | GITEGA | BURUNDI | MORNING
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 25
+    land 5E8A34 9A4A2C 76983E
+    verge A8542E
+    ranges 3A6438 86A890 12
+    hills 34 5 3
+    drive 2 1.0 0.96 3
+    bends 0.55 0.5 0.3
+    lamps 38
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.16 4 30
+    c A8503A A04030
+    p FLAT_HOUSE 0.12 8 80
+    c B05838 A04030
+    p BROADLEAF 0.03 6 60
+    c 3E7A2C
+    p EUCALYPTUS 0.02 25 150
+    landmark GIT_DRUM_SANCTUARY 18 28
+    landmark GIT_OLD_FORT 24 34
+    scatter BANANA_PLANTATION 0.02 14 70
+    scatter BANANA_BICYCLE 0.008 2 6
+    scatter ANKOLE_CATTLE 0.005 8 40
+    scatter BURUNDI_DRUMMERS 0.003 4 12
 
 place KIGALI | KIGALI | RWANDA | MIST
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 25
+    land 4A8A34 9A5030 66983E
+    verge 58903A
+    ranges 2E5A38 82A898 11
+    hills 34 5 3
+    drive 3 1.1 0.97 3
+    bends 0.55 0.45 0.3
+    lamps 24
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROW_HOUSES 0.2 4 30
+    c B0543A 9A3E2C
+    p FLAT_HOUSE 0.08 8 70
+    c F0E8DC A8402C
+    p GLASS_TOWER 0.008 50 200
+    c C0DCE4
+    p BROADLEAF 0.05 3 50
+    c 3A8030
+    p PALM 0.02 4 30
+    p FLOWER_BUSH 0.02 2 12
+    c C83878
+    landmark KGL_DOME_HALL 36 52
+    landmark KGL_RIDGE_TOWERS 75 110 0.6
+    scatter BODA_BODA_RANK 0.014 2 5
+    scatter BANANA_PLANTATION 0.005 30 90
+    scatter PLANTAIN_STALL 0.004 2 6
