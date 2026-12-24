@@ -28,6 +28,37 @@ shape MEDINA_GRILLE
     dome -2.5 9.6 2.6 0.55 0.2 D0D0CC
     casements -6 4.6 5 0 -1 10 4 4 1 0.6 0.9 E8D8C0
 
+shape MARRAKECH_RIAD_TERRACE
+    # The red town's own house: a carved plaster band under a row of merlons, a lattice bay of cedar with a green tiled
+    # hood, a bougainvillea hanging down the wall, and on the roof a terrace shaded with reeds.
+    box -0.5 5.0 0 5.5 5.0 5 A
+    casements 5 5.0 -5 0 1 10 3.4 3 1 0.7 1.3 E8D0B0 shutters 6A4228 sill E8D0B0 lit 0.3
+    box 5.02 8.95 0 0.08 0.3 5 A:1.16
+    repeat 10 0 0 1.0
+    box 5.1 8.95 -4.5 0.04 0.18 0.28 A:0.82
+    box 4.9 10.15 0 0.18 0.15 5 A:1.08
+    repeat 9 0 0 1.15
+    box 4.9 10.6 -4.6 0.18 0.3 0.34 A:1.08
+    repeat 9 0 0 1.15
+    box 4.9 10.98 -4.6 0.18 0.1 0.17 A:1.08
+    box 5.5 6.7 0 0.5 1.15 1.05 5A3820
+    repeat 6 0 0.36 0
+    box 6.01 5.8 0 0.02 0.05 0.98 A07040
+    repeat 5 0 0 0.46
+    box 6.01 6.7 -0.92 0.02 1.05 0.05 A07040
+    box 5.55 7.92 0 0.62 0.08 1.2 2E7A58
+    box 5.5 5.48 0 0.4 0.1 0.8 4A2C18
+    blob 5.12 8.3 3.7 0.32 1.5 1.1 C8307A 0.5 leafy
+    blob 5.05 9.9 3.5 0.4 0.55 1.4 5A8A3A 0.5
+    repeat 2 0 0 4.0
+    tube 3.8 10 -3.4 3.8 12.5 -3.4 0.06 4 6A4A2A
+    repeat 2 0 0 4.0
+    tube 0.6 10 -3.4 0.6 12.5 -3.4 0.06 4 6A4A2A
+    box 2.2 12.55 -1.4 2.0 0.06 2.4 BE9C5C
+    box 2.2 10.45 -1.4 1.1 0.25 1.4 C85A2A
+    dome 2.4 10.0 3.4 0.6 0.25 D4D4D0
+    casements -6 4.6 5 0 -1 10 4.6 4 1 0.6 0.9 E8D0B0
+
 shape MEDINA_SHUTTERS
     # Its neighbour, a floor higher: green shutters, a tiled green hood over the middle window, rainspouts and
     # satellite dishes over the terrace.

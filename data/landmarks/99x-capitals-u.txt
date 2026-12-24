@@ -1877,10 +1877,10 @@ shape DAL_ARCH_BRIDGE
 shape ASU_LAPACHO
     # Asuncion: a young lapacho in full pink bloom at the kerb.
     cyl 0 0 0 0.14 0.1 2.8 5 6A4A34
-    blob 0 3.9 0 1.25 1 1.25 E86AAE 0.3 plain
-    blob 0.3 3.5 0.95 0.85 0.68 0.85 E86AAE 0.3 plain
-    blob -0.25 3.45 -0.95 0.9 0.72 0.9 E86AAE 0.3 plain
-    blob 0.1 4.8 -0.2 0.8 0.64 0.8 F48AC4 0.3 plain
+    blob 0 3.9 0 1.25 1 1.25 E86AAE 0.3 leafy
+    blob 0.3 3.5 0.95 0.85 0.68 0.85 E86AAE 0.3 leafy
+    blob -0.25 3.45 -0.95 0.9 0.72 0.9 E86AAE 0.3 leafy
+    blob 0.1 4.8 -0.2 0.8 0.64 0.8 F48AC4 0.3 leafy
 
 shape PHX_SAGUARO
     # Phoenix: a saguaro of two arms in a bed of gravel on the pavement.

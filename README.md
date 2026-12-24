@@ -10,7 +10,7 @@
 
 An arcade racer in the spirit of *Lotus III: The Ultimate Challenge*, round the whole world: a low camera, a road that
 bends, climbs and throws you over crests, traffic to slice through and a clock that only checkpoints refill. The road
-is generated as you drive, five metres at a time, and it carries you through 822 places in all 202 countries and
+is generated as you drive, five metres at a time, and it carries you through 1,032 places in all 202 countries and
 territories, every member of the United Nations among them, the big countries state by state and province by
 province, through the seasons and their festivals. At the borders the road forks and you choose where to go next;
 between continents and to the islands you drive along the sea floor in a glass tunnel, or onto a ferry or the car
@@ -69,15 +69,15 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 ## Highlights
 
-- **The whole world.** 822 places, from the white cliffs of Dover to the moai, each with its own landscape,
+- **The whole world.** 1,032 places, from the white cliffs of Dover to the moai, each with its own landscape,
   landmarks, houses, roadside stands and wildlife, its weather from thirty years of real climate (NASA POWER), its
   sun where it really stands, and its smog through the year.
 - **Every country drives its own way:** the side of the road, the markings, the signs (place names in their own
   scripts too), the speed cameras and tolls, the police in its livery, the ambulances, the traffic
   (Numbeo's index: scooter swarms, chaos, tractors, road trains), the road quality, and from OpenStreetMap the poles,
   lamps and guard rails of each place.
-- **Every town has a face of its own.** 233 towns, from Manhattan to Chefchaouen, each with a house shape and a landmark
-  of its own, shops with signs in the language of the place, its pavements, lamps and waterfront; in the country the
+- **Every town has a face of its own.** 444 towns, from Manhattan to Chefchaouen and nearly every capital
+  among them, each with a house shape and a landmark of its own, shops with signs in the language of the place, its pavements, lamps and waterfront; in the country the
   villages of the region.
 - **Farmland as it is farmed there.** Walled pastures in Ireland, terraced paddies on Bali, watered circles in Texas,
   hops in Bavaria, tea in Assam: some 160 crops by country and month on fields of the region's size and shape, with
@@ -615,8 +615,8 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   `gantries`, `rails`, `tunnels`, `bridges`), the things beside it (`p KIND chance nearest farthest`, painted with `c`,
   varied with `v`, `pastel`, `floating`, `once`; `landmark NAME nearest farthest [scale]`; `scatter NAME ...` strews a
   landmark shape), `like ID` to start from another place or a `template`, `drop KIND` to take a rule away, `island NAME`
-  for a place on an island of its own, `cobbles` for an old town, and for the seas `underwater`, `swim NAME weight
-  liftMin liftMax [min max] [circle]` (circle: round over the tube, as sharks do) and `crossing ferry|train`.
+  for a place on an island of its own, `cobbles` for an old town, `namealone` for a town whose status is disputed (it is shown without a country), and for
+  the seas `underwater`, `swim NAME weight liftMin liftMax [min max] [circle]` (circle: round over the tube, as sharks do) and `crossing ferry|train`.
   New places go into new files after the last one, so the numbers of the old ones (and the track codes that use them)
   stay; the records keep places by their IDs.
 - `countries.txt`: each country's side of the road, vehicles, markings, signs, radio station, flag and landmass.

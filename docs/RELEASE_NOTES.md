@@ -4,10 +4,22 @@
 
 Every town now has a face of its own, and the country between the towns looks like the country it is.
 
-- **Every town individual:** all 233 towns have a house shape and a landmark that stand nowhere else. Many places with the
+- **Every town individual:** all 444 towns have a house shape and a landmark that stand nowhere else. Many places with the
   names of towns were open country until now; they are towns, among them Dubai, Doha, Luxor, Kathmandu, Canberra and Kyoto.
   Old towns have their lanes and gates: Rothenburg, San Marino, Chefchaouen, Agadez, Djenne, Mardin, Zanzibar, Lalibela
   and the stilt houses of Ganvie. (The notes of 1.3.0 said so of 155 towns; for some of them it was not true yet.)
+- **Fifty new cities:** Brussels, Rotterdam, Lyon, Marseille, Milan, Zurich, Frankfurt, Dresden, Liverpool and Glasgow;
+  Oslo, Reykjavik, Warsaw, Riga, Vilnius, Ljubljana, Belgrade, Sarajevo, Bucharest and Baku; Addis Ababa, Accra,
+  Kinshasa, Luanda, Maputo, Antananarivo, Baghdad, Damascus, Amman and Muscat; Karachi, Dhaka, Bangalore, Tashkent,
+  Ulaanbaatar, Chengdu, Shenzhen, Busan, Sapporo and Wellington; Boston, Houston, Detroit, Nashville, Vancouver,
+  Guadalajara, Panama City, Santo Domingo, Medellin and Montevideo.
+- **A hundred and sixty more:** the capitals that were still missing, from Tallinn and Tunis to Suva and Paramaribo, and
+  sixty big cities, among them Manchester, Naples, Hamburg, Izmir, Wuhan, Hyderabad, Fukuoka, Surabaya, Abidjan, Kano,
+  Mombasa, Durban, Perth, Calgary, San Antonio, Cali and Manaus. Every country now has its capital on the tour, except
+  Nauru and Tuvalu, which are one place each. The tour has 1,032 places, and a journey right across it takes more stages
+  than before, so its old best times do not compare.
+- **Villages of the land:** farmhouses, cottages, cabins and huts in the country are built as their own country or region
+  builds them, not merely as their part of the world does.
 - **Trees with leaves:** 177 kinds of trees, palms and shrubs grow where they belong, with bark, blossom, fruit, autumn
   colours and bare crowns by the month. Avenues line the roads that have them, ferns and moss cover the ground of the
   woods, grass is finer, and flowers cover the land in their weeks, from bluebells to the desert of Namaqualand.
