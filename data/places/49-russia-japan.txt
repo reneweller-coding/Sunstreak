@@ -221,7 +221,6 @@ place NAGASAKI | NAGASAKI | JAPAN | MORNING | KYUSHU
     town
     local 長崎
     island KYUSHU
-    sea 1 0 -8
     water 2A6A8A
     land 5E9A48 549040 5E8A50
     hills 24 8 8
@@ -236,8 +235,10 @@ place NAGASAKI | NAGASAKI | JAPAN | MORNING | KYUSHU
     p FLAT_HOUSE 0.14 4 38
     c D8E4DC 5A6068
     scatter RA_NAGASAKI_TERRACE 0.012 34 90
-    landmark RA_NAGASAKI_SPECTACLES 26 30
     landmark RA_NAGASAKI_TERRACE 30 45
+    sea 1 0 -3
+    landmark RA_NAGASAKI_SPECTACLES 23 25
+    floating
 
 place SAKURAJIMA | SAKURAJIMA | JAPAN | HAZE | KYUSHU
     local 桜島
@@ -336,19 +337,21 @@ place KANAZAWA | KANAZAWA | JAPAN | RAIN | CHUBU
     landmark KANAZAWA_DRUM_GATE 14 18
 
 place NAGANO | MATSUMOTO | JAPAN | ALPINE | CHUBU
+    town
     local 松本
     land 6AA048 609440 6A8A58
     ranges 6A7080 F2F4F8 13
     hills 30 10 10
     drive 2 0.4 0.97 9
-    bends 0.55 0.45 0.5
-    p SPRUCE 0.2 4 150
-    p HOUSE 0.02 8 50
-    c 6A4A3A 3A3A40
-    landmark JAPANESE_CASTLE 90 140 0.8
-    c 2A2A2E 3A3A40
-    scatter MACHIYA 0.035 7 50
-    c 6A4A32 3A3E44
+    bends 0.3 0.3 0.2
+    cobbles
+    lamps 30
+    p ROW_HOUSES 0.2 4 34
+    c F2F0E8 2E3238
+    p FLAT_HOUSE 0.04 4 34
+    c E8E4D8 3A424C
+    p SPRUCE 0.05 50 150
+    landmark RE_MATSUMOTO_CASTLE 34 46
 
 place MATSUSHIMA | MATSUSHIMA BAY | JAPAN | MORNING | TOHOKU
     local 松島

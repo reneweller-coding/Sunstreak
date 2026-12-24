@@ -186,18 +186,24 @@ place MONGOLIAN_STEPPE | MONGOLIAN STEPPE | MONGOLIA | MORNING | ARKHANGAI
     p YAK 0.02 10 150
 
 place HANOK_VILLAGE | HANOK VILLAGE | SOUTH KOREA | GOLDEN
+    town
     local 한옥마을
     land 8A9A58 7E8E50 8A8A62
     ranges 6A7A70 9AA8A8 8
     drive 2 0.5 0.98 1
-    bends 0.5 0.4 0.4
-    p HANOK 0.04 10 80
-    p BROADLEAF 0.12 3 60
+    bends 0.35 0.35 0.2
+    cobbles
+    lamps 30
+    p ROW_HOUSES 0.2 4 34
+    c 7A4A2C 4A4E56
+    p FLAT_HOUSE 0.05 4 34
+    c 8A5A38 4A4E56
+    p BROADLEAF 0.05 42 90
     c D8A03A
-    p BROADLEAF 0.06 3 60
+    p BROADLEAF 0.03 42 90
     c C8402A
-    p STONE_WALL 0.2 3 3 1 1
-    p PINE 0.05 10 100
+    p PINE 0.04 45 110
+    landmark RE_HANOK_GATE 12 15
 
 place JEJU | JEJU | SOUTH KOREA | MORNING
     local 제주
@@ -520,25 +526,30 @@ place IROHAZAKA | IROHAZAKA | JAPAN | GOLDEN | KANTO
     c 6A4A32 3A3E44
 
 place MIYAJIMA | MIYAJIMA | JAPAN | MORNING | CHUGOKU
+    town
     local 宮島
     sea 0 1 -2
     water 3A7A8A
     land 5E9446 568A40 5E8450
     hills 30 20 0
     drive 2 0.4 0.98 8
-    bends 0.45 0.4 0.3
-    lamps 40
+    bends 0.3 0.3 0.2
     landmark SEA_TORII 60 100
     floating
-    p LANTERN 0.04 2 6
-    p PAGODA 0.003 30 120
-    p CHERRY 0.08 3 60
-    p PINE 0.1 4 80
-    p WARNING_SIGN 0.004 1 1 1 1
-    v 4
-    scatter MACHIYA 0.035 7 50
-    c 6A4A32 3A3E44
-    p HOUSE 0.01 8 60
+    cobbles
+    lamps 30
+    p ROW_HOUSES 0.2 4 34
+    c 6A4830 3A3E44
+    p FLAT_HOUSE 0.05 4 34
+    c 7A5438 3A3E44
+    p LANTERN 0.02 2 5
+    p CHERRY 0.02 45 90
+    p PINE 0.08 45 110
+    scatter RE_MIYAJIMA_DEER 0.012 2 14
+    landmark RE_MIYAJIMA_PAGODA 20 30
+    landmark RE_MIYAJIMA_DEER 2 4
+    landmark RE_MIYAJIMA_SHRINE 10 14
+    floating
 
 place OKINAWA | OKINAWA | JAPAN | TROPICAL | KYUSHU
     local 沖縄

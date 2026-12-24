@@ -120,3 +120,7 @@ place:VERACRUZ       | malecon   | wall=C8B89C coping=E0D4BC boats=PANGA_BOAT,FI
 place:CAMPECHE       | malecon   | wall=B8A484 coping=D8C8A4 boats=PANGA_BOAT
 place:GUERRERO       | malecon   | boats=PANGA_BOAT beach
 place:CANBERRA       | promenade | rail=painted paint=4A5A60 tree=plane
+
+# Real cities E
+place:MIYAJIMA | promenade | rail=balustrade tree=none
+place:UTTARAKHAND | riverside | wall=C8A880 coping=E0CCA8 tree=neem boats=HARBOUR_SAMPAN
