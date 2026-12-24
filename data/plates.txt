@@ -476,50 +476,66 @@ plate country:COMOROS | 9999_A_7\3:2 9999_A_7\2:1 | long | face 141414 ink F2F2E
 # ---------------------------------------------------------------------------------------------- South America
 # Mercosur: white with a blue band on top naming the country; red letters on commercial vehicles.
 letters country:BRAZIL | ABCDEFGHIJKLMNOPQRSTUVWXYZ
-plate country:BRAZIL | @9A99 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 BRASIL; emboss
+plate country:BRAZIL | @9A99 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 BRASIL; emboss | share 60
+plate country:BRAZIL | @-9999 | long | face B8BCC0 ink 141414 rim 141414 | band top B8BCC0 BRASIL ink 141414; emboss | share 40
 plate country:BRAZIL | @9A99 | long | face F2F2EC ink C8102E rim C8102E | band top 003399 BRASIL; emboss | for taxi truck bus
 plate country:BRAZIL | @9A/99 | small | face F2F2EC ink 141414 rim 141414 | band top 003399 BRASIL | for two-wheeler
-plate country:ARGENTINA | AA_999_AA:6 AAA_999:4 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 ARGENTINA; emboss
+plate country:ARGENTINA | AA_999_AA | long | face F2F2EC ink 141414 rim 141414 | band top 003399 ARGENTINA; emboss | share 50
+plate country:ARGENTINA | AAA_999 | long | face 141414 ink F2F2EC rim F2F2EC | band top 141414 ARGENTINA ink 75AADB; emboss | share 50
 plate country:URUGUAY | @AA_9999 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 URUGUAY; emboss
 plate country:URUGUAY | @AA_9999 | long | face F2F2EC ink C8102E rim C8102E | band top 003399 URUGUAY; emboss | for taxi truck bus
-plate country:PARAGUAY | AAAA_999 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 PARAGUAY; emboss
+plate country:PARAGUAY | AAAA_999 | long | face F2F2EC ink 141414 rim 141414 | band top 003399 PARAGUAY; emboss | share 45
+plate country:PARAGUAY | AAA_999 | long | face F2F2EC ink 141414 rim 141414 | line top C8102E; emboss | share 55
+plate country:PARAGUAY | 999/AAAA | small | face F2F2EC ink 141414 rim 141414 | band top 003399 PARAGUAY | for two-wheeler
 plate country:BOLIVIA | 9999_AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top F2F2EC BOLIVIA ink 0A3A8C; emboss
-plate country:BOLIVIA | 9999_AAA | wide | face C8102E ink F2F2EC rim F2F2EC | band top C8102E BOLIVIA; emboss | for taxi bus
-plate country:CHILE | AAAA_99 | long | face F2F2EC ink 141414 rim 141414 | band bottom F2F2EC CHILE ink 141414; emboss
-plate country:CHILE | AAAA_99 | long | face F2F2EC ink 141414 rim 141414 | band bottom F77F00 CHILE ink 141414; emboss | for taxi
+plate country:BOLIVIA | 9999_AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top F2F2EC BOLIVIA ink 0A3A8C; band right C8102E | for taxi bus
 letters country:CHILE | BCDFGHJKLPRSTVWXYZ
+plate country:CHILE | AAAA_99 | long | face F2F2EC ink 141414 rim 141414 | band bottom F2F2EC CHILE ink 141414; emboss | share 80
+plate country:CHILE | AA_99-99 | long | face F2F2EC ink 141414 rim 141414 | band bottom F2F2EC CHILE ink 141414; emboss | share 20
+plate country:CHILE | AAAA_99 | long | face F77F00 ink 141414 rim 141414 | band bottom F77F00 CHILE ink 141414; emboss | for taxi  # unconfirmed
+plate country:CHILE | AAA_99 | small | face F2F2EC ink 141414 rim 141414 | band top F2F2EC CHILE ink 141414 | for two-wheeler
 # Colombia: yellow for private cars, white for public transport.
 plate country:COLOMBIA | AAA_999/$ | half | face F7C800 ink 141414 rim 141414 | emboss
 plate country:COLOMBIA | AAA_999/$ | half | face F2F2EC ink 141414 rim 141414 | emboss | for taxi truck bus
-plate country:PERU | @AA-999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PERU ink C8102E; emboss
-plate country:PERU | @AA-999 | wide | face F2F2EC ink 141414 rim 141414 | band top F7C800 PERU ink 141414; emboss | for taxi
+plate country:COLOMBIA | AAA/99A | small | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:PERU | @AA-999:6 @\1A-999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PERU ink C8102E; emboss
+plate country:PERU | @AA-999 | wide | face F2F2EC ink 141414 rim 141414 | band top F7C800 PERU ink 141414; emboss | for taxi  # unconfirmed
+plate country:PERU | 9999-AA | small | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PERU ink C8102E | for two-wheeler
 letters country:ECUADOR | ABCDEFGHJKLMNPRSTUVWXYZ
 plate country:ECUADOR | @AA-9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC ECUADOR ink 141414; emboss
 plate country:ECUADOR | @AA-9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F77F00 ECUADOR ink 141414; emboss | for taxi
-plate country:VENEZUELA | AA999AA/$ | wide | face F2F2EC ink 141414 rim 141414 | line top F7C800; line bottom C8102E; emboss
-plate country:VENEZUELA | AA999AA/$ | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi bus
+plate country:ECUADOR | A-9999 | small | face F7C800 ink 141414 rim 141414 | emboss | for two-wheeler
+plate country:VENEZUELA | AA999AA/$ | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC VENEZUELA ink 0A3A8C; line bottom C8102E; emboss
 plate country:GUYANA | PAB_9999:4 PAC_9999:2 PZZ_999:1 | long | face 141414 ink F2F2EC rim F2F2EC | emboss
-plate country:GUYANA | HC_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi  # from memory
-plate country:SURINAME | PA_99-99:5 PB_99-99:2 | long | face F7C800 ink 141414 rim 141414 | emboss
+plate country:GUYANA | HC_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for taxi
+plate country:GUYANA | GAA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck
+plate country:GUYANA | BAA_9999 | long | face 141414 ink F2F2EC rim F2F2EC | emboss | for bus
+plate country:SURINAME | PA_99-99:5 PB_99-99:2 | wide | face F7C800 ink 141414 rim 141414 | emboss
 
 # ---------------------------------------------------------------------------------------------- Central America
-plate country:PANAMA | AA9999:5 999999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PANAMA ink 0A3A8C; emboss
+plate country:PANAMA | AA9999:5 999999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PANAMA ink 0A3A8C; emboss; nofront
+plate country:PANAMA | TA9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PANAMA ink 0A3A8C; emboss; nofront | for taxi
+plate country:PANAMA | BA9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC PANAMA ink 0A3A8C; emboss; nofront | for bus
 plate country:COSTA RICA | AAA-999:5 999999:2 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top F2F2EC COSTA RICA ink 0A3A8C; emboss
-plate country:COSTA RICA | TSJ_999999 | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi  # from memory
+plate country:COSTA RICA | TSJ_999999 | wide | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi  # unconfirmed
 plate country:NICARAGUA | M_999-999:5 MT_99-999:1 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0067C6 NICARAGUA; emboss
 plate country:HONDURAS | AAA_9999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC HONDURAS ink 0073CF; emboss
 plate country:EL SALVADOR | P999-999 | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 0047AB EL SALVADOR; emboss
-plate country:GUATEMALA | P-999AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 4997D0 GUATEMALA; emboss
-plate country:GUATEMALA | A-999AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 4997D0 GUATEMALA; emboss | for taxi  # from memory
 letters country:GUATEMALA | BCDFGHJKLMNPQRSTVWXYZ
+plate country:GUATEMALA | P-999AAA | wide | face F2F2EC ink 141414 rim 141414 | band top 4997D0 GUATEMALA; emboss | share 60
+plate country:GUATEMALA | P-999AAA | wide | face F2F2EC ink 0A3A8C rim 0A3A8C | band top 4997D0 GUATEMALA; emboss | share 40
+plate country:GUATEMALA | C-999AAA | wide | face F2F2EC ink 141414 rim 141414 | band top 4997D0 GUATEMALA; emboss | for truck bus taxi
 plate country:BELIZE | BZ_C-99999:3 CY_C-9999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC BELIZE ink 0A3A8C; emboss
+plate country:BELIZE | A-99999 | wide | face 00572E ink F2F2EC rim F2F2EC | emboss | for taxi bus
+plate country:BELIZE | A-99999 | wide | face 141414 ink F2F2EC rim F2F2EC | emboss | for truck
 
 # ---------------------------------------------------------------------------------------------- The Caribbean
-plate country:CUBA | P_999_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CUB; emboss
+plate country:CUBA | P_999_999 | long | face F2F2EC ink 141414 rim 141414 | emboss
 plate country:CUBA | T_999_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CUB; emboss | for taxi
-plate country:CUBA | B_999_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CUB; emboss | for truck bus  # from memory
+plate country:CUBA | B_999_999 | long | face F2F2EC ink 141414 rim 141414 | band left 003399 CUB; emboss | for truck bus
 plate country:DOMINICAN REPUBLIC | A999999:5 G999999:2 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC DOMINICANA ink 0A3A8C; emboss
-plate country:HAITI | AA-99999 | wide | face F2F2EC ink 141414 rim 141414 | band top 00209F HAITI; emboss
+plate country:HAITI | AA-99999 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC HAITI ink 00209F; emboss
+plate country:HAITI | AA-99999 | wide | face E06060 ink 141414 rim 141414 fade F2F2EC | band top F2F2EC HAITI ink 00209F; emboss | for taxi bus
 plate country:JAMAICA | 9999_AA:5 AA_9999:1 | long | face F2F2EC ink 0A3A8C rim 0A3A8C | emboss
 plate country:JAMAICA | PP_9999 | long | face C8102E ink F2F2EC rim F2F2EC | emboss | for taxi bus
 plate country:BAHAMAS | AA_9999:5 99999:2 | wide | face F2F2EC ink 00778B rim 00778B | motif wave 8FD8E0; emboss
