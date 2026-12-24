@@ -337,9 +337,17 @@ void Models::buildRoundProps()
             };
             const float limit = reach( m_props[k][v] ) * 1.08f + 0.3f, wide = reach( m );
             if ( wide > limit ) m.narrow( limit / wide );
+            m.snowsOver();
+            m_props[k][v].snowsOver();
             m_propsRound[k].push_back( std::move( m ) );
             // Further out the older model stands: rounded off too, which costs no triangle.
             m_props[k][v].smoothNormals( 0, 75.0f );
+            // And the far copy takes the close one's height, width and colour.
+            if ( v < m_propsFar[k].size() )
+            {
+                m_propsFar[k][v].snowsOver();
+                m_propsFar[k][v].likenTo( m_propsRound[k].back() );
+            }
         }
     }
 }

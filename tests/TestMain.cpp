@@ -32,6 +32,7 @@
 #include "Race.h"
 #include "Records.h"
 #include "ScriptNames.h"
+#include "EndWall.h"
 #include "Homes.h"
 #include "Shops.h"
 #include "SideStreet.h"
@@ -3370,6 +3371,73 @@ int main()
                "dwellings leave the pavement and their neighbours free" );
     }
 
+    {   // End walls: every place with a line, budgets, nothing further out than 0.35 m or beyond the face.
+        check( endWallErrors() == 0, "data/walls.txt reads without errors" );
+        std::vector<const BiomeDef *> towns;
+        bool                          everywhere = true;
+        for ( int b = 0; b < biomeCount(); ++b )
+        {
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+            if ( !place.m_country ) continue;
+            int sum = 0;
+            for ( int w : endKinds( place ) ) sum += w;
+            everywhere = everywhere && sum > 0;
+            if ( placeStyles( place ).m_any ) towns.push_back( &place );
+        }
+        size_t heaviest = 0, farthest = 0, walled = 0, ends = 0;
+        float  out = 0.0f, past = 0.0f;
+        std::set<EndKindE> kinds;
+        std::set<const DataShape *> seen;
+        for ( const BuildingStyle *style : buildingStyles() )
+            for ( const auto &which : style->m_shapes )
+            {
+                const DataShape *shape = nullptr;
+                for ( const DataShape &d : dataShapes() )
+                    if ( d.m_name == landmarkName( which.first ) ) shape = &d;
+                if ( !shape || style->m_lot == 0 || !seen.insert( shape ).second ) continue;
+                MeshBuilder            mesh;
+                std::vector<PartModel> parts;
+                buildDataShape( mesh, *shape, &parts );
+                const HouseEnds house = endsOf( mesh );
+                for ( int end = 0; end < 2; ++end )
+                {
+                    const EndFace &face = house.m_end[end];
+                    ++ends;
+                    if ( face.m_columns == 0 ) continue;
+                    ++walled;
+                    const float left = face.m_left, right = left + static_cast<float>( face.m_columns ) * EndCell;
+                    const float height = static_cast<float>( face.m_rows ) * EndCell;
+                    for ( size_t t = static_cast<size_t>( end ); t < towns.size(); t += 3 )
+                    {
+                        EndSite site;
+                        site.m_origin = Vector3{ 0.0f, 0.0f, face.m_side * face.m_plane };
+                        site.m_out = Vector3{ 0.0f, 0.0f, face.m_side };
+                        site.m_place = towns[t];
+                        site.m_seed = hash64( t * 977 + ends );
+                        site.m_shops = ( t & 1 ) != 0;
+                        MeshBuilder    near, far;
+                        const EndKindE kind = buildEndWall( house, end, site, near, far );
+                        if ( kind != EndKindE::COUNT ) kinds.insert( kind );
+                        heaviest = std::max( heaviest, near.triangleCount() );
+                        farthest = std::max( farthest, far.triangleCount() );
+                        for ( const MeshBuilder *m : { &near, &far } )
+                            for ( size_t i = 0; i + 2 < m->positions().size(); i += 3 )
+                            {
+                                const float x = m->positions()[i], y = m->positions()[i + 1], z = m->positions()[i + 2];
+                                out = std::max( out, face.m_side * z - face.m_plane );
+                                past = std::max( { past, left - x, x - right, y - height, -y - 0.45f } );   // (a plinth goes into the ground)
+                            }
+                    }
+                }
+            }
+        std::printf( "      end walls: %zu of %zu ends, near %zu triangles at most, far %zu; out %.2f m, past the face %.2f, %zu kinds\n",
+                     walled, ends, heaviest, farthest, out, past, kinds.size() );
+        check( everywhere, "every place has a wall line" );
+        check( walled > ends / 2 && kinds.size() >= 10, "house ends are found and dressed in many ways" );
+        check( heaviest <= EndNearBudget && farthest <= EndFarBudget, "end walls keep to their triangle budgets" );
+        check( out <= 0.36f && past <= 0.05f, "end walls stay on their own face" );
+    }
+
     {   // How the towns are built: the lines read, the houses of closed rows fit their lots, their fronts leave the shops room.
         check( architectureErrors() == 0 && !buildingStyles().empty(), "data/architecture.txt reads without errors" );
         bool   fits = true, flat = true, light = true, painted = true;
@@ -3614,6 +3682,37 @@ int main()
         check( lampsFit && !lamps.empty(), "street lamps keep to their triangles and light where they hang" );
         check( furnitureFits && !furniture.empty(), "pavement furniture keeps to its triangles" );
         check( treesFit, "street trees keep to their triangles and off the road" );
+        // The far copy of a street tree is as high and as wide as the close one; under snow a crown turns white on top and
+        // keeps its green underneath.
+        bool alike = true, white = true;
+        for ( int t = 0; t < static_cast<int>( TreeE::COUNT ); ++t )
+        {
+            if ( static_cast<TreeE>( t ) == TreeE::PALM ) continue;
+            for ( int v = 0; v < 3; ++v )
+            {
+                Vector3 nl{}, nh{}, fl{}, fh{};
+                streetTree( static_cast<TreeE>( t ), v, false ).bounds( nl, nh );
+                streetTree( static_cast<TreeE>( t ), v, true ).bounds( fl, fh );
+                alike = alike && std::abs( fh.y - nh.y ) < 0.08f * nh.y && std::abs( ( fh.x - fl.x ) - ( nh.x - nl.x ) ) < 0.25f * ( nh.x - nl.x );
+            }
+            SeasonLook winter;
+            winter.m_winter = 1.0f;
+            const Color keys[3] = { { 80, 130, 50, 255 }, { 240, 150, 30, 255 }, { 255, 255, 255, 255 } };
+            MeshBuilder snowed;
+            snowed.append( streetTree( static_cast<TreeE>( t ), 1, false ), Vector3{}, 0.0f, 1.0f, 1.0f, keys, &winter );
+            size_t pale = 0, green = 0;
+            for ( size_t i = 0; i + 3 < snowed.colors().size(); i += 4 )
+            {
+                const int r = snowed.colors()[i], g = snowed.colors()[i + 1], b = snowed.colors()[i + 2];
+                pale += r > 140 && g > 160 && b > 140 && b * 10 > g * 8;
+                green += g > r + 12 && g > b + 12;
+            }
+            const size_t all = snowed.vertexCount();
+            white = white && pale > all / 8 && green > all / 10;
+            if ( !( pale > all / 8 && green > all / 10 ) ) std::printf( "      tree %d in snow: %zu white, %zu green of %zu\n", t, pale, green, all );
+        }
+        check( alike, "a street tree does not change its size where the far copy takes over" );
+        check( white, "snow lies on top of the crowns and leaves them green underneath" );
     }
     {   // Round trees close by: each within its budget, above the ground and no wider than the form that keeps it off the
         // road; from afar the lighter forms stay as they were.

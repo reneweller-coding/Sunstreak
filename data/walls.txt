@@ -1,0 +1,37 @@
+# What a town house's end wall is given where it shows: at a cross street, at a gap in the row, at the row's end
+# (EndWall.h). One line per part of the world:
+#
+#   wall | WHERE | KIND=N ...
+#
+# WHERE is written as in data/life.txt (fleet:, country:, place:, all ...); the most particular line counts (a place
+# before a country, a country before a fleet), of equals the first. N is how often, against the others of the line.
+# KIND is WINDOWS (windows as the front has them, a door or a shop window at the foot), PLAIN (pipes, a patch of other
+# plaster), GHOST (a faded painted advertisement), FIREWALL (big painted forms), ADVERT (an old panel with a bottle or a
+# sun), TILES (a picture in glazed tiles), FLOWERS (folk flowers), STAIRS (staircases of colour), FIGURES (large
+# abstract figures), BOARD (a hand-painted board), WAVES (waves and cranes), IVY (ivy or creeper), GARDEN (planting).
+# Words on the walls are those of the place's shops (data/shop-words.txt).
+
+wall | all | WINDOWS=6 PLAIN=3 GHOST=1
+wall | fleet:EUROPE | WINDOWS=5 PLAIN=2 GHOST=1 IVY=1 FIREWALL=1
+wall | fleet:EASTERN | WINDOWS=5 PLAIN=3 FIREWALL=3 IVY=1
+wall | fleet:BRITISH | WINDOWS=4 IVY=3 GHOST=2 PLAIN=1
+wall | fleet:NORTH_AMERICA | WINDOWS=5 GHOST=3 PLAIN=1 FIGURES=1
+wall | fleet:LATIN | WINDOWS=4 FLOWERS=3 ADVERT=1 PLAIN=2 FIREWALL=1
+wall | fleet:SOUTH_ASIA | WINDOWS=4 BOARD=5 PLAIN=2
+wall | fleet:SOUTHEAST_ASIA | WINDOWS=5 BOARD=2 GARDEN=2 PLAIN=2
+wall | fleet:EAST_ASIA | WINDOWS=6 PLAIN=2 BOARD=2 GARDEN=1
+wall | fleet:AFRICA | WINDOWS=4 BOARD=4 FLOWERS=2 PLAIN=2
+wall | fleet:ARABIA | WINDOWS=6 PLAIN=3 TILES=1
+wall | fleet:OCEANIA | WINDOWS=5 FIREWALL=2 IVY=1 GHOST=2
+
+wall | place:NEW YORK, place:CHICAGO | WINDOWS=4 GHOST=6 PLAIN=1 FIGURES=1
+wall | country:GERMANY | WINDOWS=4 IVY=3 FIREWALL=2 PLAIN=1
+wall | place:BERLIN | WINDOWS=2 FIREWALL=6 IVY=2 PLAIN=1
+wall | country:FRANCE | WINDOWS=4 ADVERT=5 PLAIN=2 IVY=1
+wall | country:PORTUGAL | TILES=5 WINDOWS=4 PLAIN=1
+wall | country:MEXICO | FLOWERS=5 WINDOWS=4 ADVERT=1
+wall | place:VALPARAISO | STAIRS=6 FLOWERS=2 WINDOWS=2
+wall | place:PHILADELPHIA | FIGURES=6 GHOST=2 WINDOWS=3
+wall | country:JAPAN | WINDOWS=5 WAVES=4 PLAIN=1
+wall | place:SINGAPORE | GARDEN=6 WINDOWS=3
+wall | country:ITALY | WINDOWS=5 GARDEN=2 PLAIN=2 ADVERT=1

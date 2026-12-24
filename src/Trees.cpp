@@ -330,7 +330,7 @@ void conifer( MeshBuilder &m, float foot, float top, float radius, int tiers, in
             const bool  out = j % 2 == 0;
             const float rr = ring ? r * ( out ? 0.95f + 0.2f * h : 0.6f + 0.12f * h ) : r * 0.52f;
             const float yy = ring ? y + step * ( out ? -0.28f - 0.25f * h : 0.22f ) : y + ( apex - y ) * 0.42f;
-            n = Vector3Normalize( { std::cos( a ), 0.75f, std::sin( a ) } );
+            n = Vector3Normalize( { std::cos( a ), ring ? 0.3f : 0.75f, std::sin( a ) } );
             return Vector3{ std::cos( a ) * rr, std::max( 0.0f, yy ), std::sin( a ) * rr };
         };
         auto needles = [&]( float k ) { return snow >= 1.0f ? white : lerpColor( paint.at( light * k ), white, snow ); };
@@ -971,22 +971,22 @@ MeshBuilder roundStreetTree( TreeE species, int variant )
     t.m_trunk = 3.4f, t.m_girth = 0.17f;
     switch ( species )
     {
-    case TreeE::PLANE:   // wide and high, its bark in pale patches
-        t.m_bark = { 170, 162, 134, 255 }, t.m_patch = { 118, 112, 88, 255 };
-        t.m_trunk = 4.4f, t.m_girth = 0.25f;
-        t.m_lumps = { { { 0, 6.4f, 0 }, { 2.1f, 1.7f, 2.1f }, 0.9f },
-                      { { 1.2f, 7.5f, 0.9f }, { 1.5f, 1.2f, 1.5f }, 0.98f },
-                      { { -1.5f, 6.0f, -1.1f }, { 1.5f, 1.15f, 1.5f }, 0.86f },
-                      { { -1.3f, 6.9f, 1.3f }, { 1.4f, 1.1f, 1.4f }, 0.94f },
-                      { { 1.4f, 5.7f, -1.0f }, { 1.45f, 1.1f, 1.45f }, 0.88f } };
+    case TreeE::PLANE:   // broad and high, its bark in pale patches
+        t.m_bark = { 188, 180, 150, 255 }, t.m_patch = { 112, 108, 80, 255 };
+        t.m_trunk = 4.4f, t.m_girth = 0.26f;
+        t.m_lumps = { { { 0, 6.3f, 0 }, { 2.4f, 1.5f, 2.4f }, 0.9f },
+                      { { 1.0f, 7.4f, 1.4f }, { 1.6f, 1.1f, 1.6f }, 1.02f },
+                      { { -1.6f, 5.9f, -1.6f }, { 1.6f, 1.05f, 1.6f }, 0.84f },
+                      { { -1.7f, 6.9f, 1.5f }, { 1.5f, 1.0f, 1.5f }, 0.96f },
+                      { { 1.8f, 5.6f, -1.4f }, { 1.55f, 1.0f, 1.55f }, 0.86f } };
         break;
-    case TreeE::LINDEN:   // a dense egg
-        t.m_trunk = 2.9f, t.m_tuft = 0.38f, t.m_lean = 0.12f;
-        t.m_lumps = { { { 0, 5.0f, 0 }, { 1.95f, 2.2f, 1.95f }, 0.9f },
-                      { { 0.2f, 6.7f, 0.15f }, { 1.25f, 1.35f, 1.25f }, 0.98f },
-                      { { 0.9f, 4.3f, 0.5f }, { 1.25f, 1.15f, 1.25f }, 0.86f },
-                      { { -0.95f, 4.5f, -0.3f }, { 1.25f, 1.2f, 1.25f }, 0.84f },
-                      { { -0.3f, 5.7f, 0.9f }, { 1.2f, 1.2f, 1.2f }, 0.94f } };
+    case TreeE::LINDEN:   // a tall oval
+        t.m_trunk = 2.9f, t.m_tuft = 0.36f, t.m_lean = 0.08f;
+        t.m_lumps = { { { 0, 5.4f, 0 }, { 1.6f, 2.5f, 1.6f }, 0.9f },
+                      { { 0.1f, 7.4f, 0.1f }, { 1.1f, 1.6f, 1.1f }, 1.0f },
+                      { { 0.55f, 4.4f, 0.4f }, { 1.05f, 1.3f, 1.05f }, 0.86f },
+                      { { -0.6f, 4.8f, -0.25f }, { 1.05f, 1.4f, 1.05f }, 0.84f },
+                      { { -0.2f, 6.3f, 0.55f }, { 1.0f, 1.3f, 1.0f }, 0.94f } };
         break;
     case TreeE::CHERRY:   // low, spreading to both sides
         t.m_bark = t.m_patch = { 92, 60, 52, 255 };
@@ -1024,15 +1024,40 @@ MeshBuilder roundStreetTree( TreeE species, int variant )
                       { { 1.2f, 4.5f, -0.9f }, { 1.0f, 0.75f, 1.0f }, 0.9f },
                       { { -1.2f, 5.9f, 0.9f }, { 1.05f, 0.75f, 1.05f }, 0.96f } };
         break;
-    case TreeE::JACARANDA:   // a wide, shallow umbrella
+    case TreeE::JACARANDA:   // loose plumes on spreading boughs
         t.m_bark = t.m_patch = { 110, 92, 76, 255 };
-        t.m_trunk = 3.6f, t.m_lean = 0.35f;
-        t.m_lumps = { { { 0, 6.0f, 0 }, { 2.2f, 1.1f, 2.2f }, 0.94f },
-                      { { 0.6f, 6.6f, 1.4f }, { 1.5f, 0.85f, 1.5f }, 1.0f },
-                      { { -0.7f, 5.5f, -1.8f }, { 1.5f, 0.8f, 1.4f }, 0.86f },
-                      { { -1.5f, 6.1f, 0.9f }, { 1.4f, 0.8f, 1.4f }, 0.96f },
-                      { { 1.6f, 5.6f, -0.8f }, { 1.4f, 0.8f, 1.4f }, 0.9f } };
+        t.m_trunk = 3.4f, t.m_lean = 0.35f, t.m_boughs = 4, t.m_tuft = 0.7f;
+        t.m_lumps = { { { 0, 7.0f, -0.3f }, { 1.1f, 1.5f, 1.1f }, 0.98f },
+                      { { 1.8f, 6.0f, 0.7f }, { 1.0f, 1.45f, 1.0f }, 1.02f },
+                      { { -1.9f, 5.6f, -0.6f }, { 1.05f, 1.35f, 1.05f }, 0.86f },
+                      { { -0.5f, 5.8f, 1.9f }, { 0.95f, 1.2f, 0.95f }, 0.96f },
+                      { { 0.6f, 5.2f, -1.9f }, { 0.95f, 1.15f, 0.95f }, 0.9f } };
         break;
+    case TreeE::FLAMETREE:   // a flat umbrella
+        t.m_bark = t.m_patch = { 116, 100, 84, 255 };
+        t.m_trunk = 3.0f, t.m_girth = 0.26f, t.m_lean = 0.2f, t.m_boughs = 4, t.m_tuft = 0.5f;
+        t.m_lumps = { { { 0, 5.2f, 0 }, { 2.3f, 0.72f, 2.3f }, 0.96f },
+                      { { 2.0f, 4.9f, 0.6f }, { 1.5f, 0.6f, 1.5f }, 1.02f },
+                      { { -2.0f, 4.8f, -0.5f }, { 1.5f, 0.6f, 1.5f }, 0.86f },
+                      { { -0.5f, 4.9f, 2.0f }, { 1.45f, 0.58f, 1.45f }, 0.9f },
+                      { { 0.5f, 5.0f, -2.0f }, { 1.45f, 0.58f, 1.45f }, 0.94f } };
+        break;
+    case TreeE::WILLOW:   // a dome, its twigs hanging all round
+        t.m_bark = t.m_patch = { 112, 98, 72, 255 };
+        t.m_trunk = 3.0f, t.m_girth = 0.24f, t.m_tuft = 0.34f;
+        t.m_lumps = { { { 0, 5.6f, 0 }, { 2.1f, 1.45f, 2.1f }, 0.96f },
+                      { { 0.9f, 5.2f, 0.9f }, { 1.35f, 1.1f, 1.35f }, 1.04f },
+                      { { -1.1f, 5.0f, -0.5f }, { 1.35f, 1.1f, 1.35f }, 0.88f },
+                      { { -0.3f, 6.4f, -0.3f }, { 1.3f, 0.95f, 1.3f }, 1.08f } };
+        break;
+    case TreeE::POPLAR:
+        stem( m, { { 0, 0, 0 }, { 0, 2.6f * s, 0 } }, { 0.18f, 0.12f }, 7, t.m_bark, t.m_bark, 1 );
+        column( m, 1.9f * s, 10.6f * s, 1.05f * s, 9, 14, Paint{ {}, true }, t.m_seed );
+        tufts( m, { { { 0, 5.4f * s, 0 }, { 0.9f * s, 3.0f * s, 0.9f * s }, 0.95f } },
+               Crown{ { 0, 6.2f * s, 0 }, { 1.05f * s, 4.4f * s, 1.05f * s } }, Paint{ {}, true }, 60, 0.34f, t.m_seed );
+        m.swayFrom( 0, 2.5f, 10.0f, 0.12f );
+        m.foliage();
+        return m;
     case TreeE::CITRUS:   // a small clipped ball
         t.m_trunk = 1.7f, t.m_girth = 0.11f, t.m_tuft = 0.24f, t.m_lean = 0.06f;
         t.m_lumps = { { { 0, 2.9f, 0 }, { 1.15f, 1.05f, 1.15f }, 0.9f },
@@ -1048,19 +1073,36 @@ MeshBuilder roundStreetTree( TreeE species, int variant )
         m.swayFrom( 0, 2.5f, 8.0f, 0.1f );
         m.foliage();
         return m;
-    default:   // MAPLE: a broad dome
-        t.m_trunk = 2.8f, t.m_tuft = 0.52f;
-        t.m_lumps = { { { 0, 4.7f, 0 }, { 2.05f, 1.6f, 2.05f }, 0.92f },
-                      { { 0.3f, 6.0f, 0.4f }, { 1.45f, 1.15f, 1.45f }, 1.0f },
-                      { { -0.4f, 4.1f, -1.5f }, { 1.35f, 0.95f, 1.35f }, 0.84f },
-                      { { 1.3f, 4.3f, 0.7f }, { 1.3f, 1.0f, 1.3f }, 0.88f },
-                      { { -1.3f, 4.8f, 0.8f }, { 1.3f, 1.0f, 1.3f }, 0.94f } };
+    default:   // MAPLE: a round ball
+        t.m_trunk = 2.6f, t.m_tuft = 0.42f;
+        t.m_lumps = { { { 0, 4.9f, 0 }, { 2.35f, 2.2f, 2.35f }, 0.92f },
+                      { { 0.5f, 6.1f, 0.5f }, { 1.35f, 1.15f, 1.35f }, 1.04f },
+                      { { -0.6f, 4.4f, -1.2f }, { 1.3f, 1.2f, 1.3f }, 0.86f },
+                      { { 1.2f, 4.5f, -0.4f }, { 1.25f, 1.15f, 1.25f }, 0.9f },
+                      { { -1.1f, 5.2f, 0.9f }, { 1.25f, 1.15f, 1.25f }, 0.96f } };
         break;
     }
     t.m_trunk *= s, t.m_girth *= s, t.m_tuft *= s;
     for ( Lump &l : t.m_lumps ) l.m_at = Vector3Scale( l.m_at, s ), l.m_radius = Vector3Scale( l.m_radius, s );
     // Aerial roots and oranges come on top of the crown: their triangles are kept free.
-    broadleaf( m, t, StreetTreeBudget - ( species == TreeE::BANYAN ? 24 : species == TreeE::CITRUS ? 24 : 0 ) );
+    broadleaf( m, t, StreetTreeBudget - ( species == TreeE::BANYAN || species == TreeE::CITRUS ? 24
+                                          : species == TreeE::WILLOW                              ? 96
+                                                                                                  : 0 ) );
+    if ( species == TreeE::WILLOW )
+        for ( int i = 0; i < 48; ++i )
+        {   // A hanging twig: two narrow leaves' worth, the lower one thinner and lighter.
+            const float   a = 2.39996f * static_cast<float>( i ), h = hashFloat( t.m_seed + 3, static_cast<uint64_t>( i ) );
+            const float   r = ( 1.7f + 1.1f * h ) * s, from = ( 5.3f - 0.7f * h ) * s, to = ( 2.6f + 1.2f * hashFloat( t.m_seed + 4, static_cast<uint64_t>( i ) ) ) * s;
+            const Vector3 out = { std::cos( a ), 0.0f, std::sin( a ) }, along = { -out.z, 0.0f, out.x };
+            const Vector3 n = Vector3Normalize( { out.x, 0.35f, out.z } );
+            auto          at = [&]( float u, float y, float deep )
+            { return Vector3{ out.x * deep + along.x * u, y, out.z * deep + along.z * u }; };
+            const float mid = from + ( to - from ) * 0.6f;
+            m.triSmooth( at( -0.2f * s, from, r * 0.9f ), at( 0.2f * s, from, r * 0.9f ), at( 0.0f, mid, r * 1.06f ), n, n, n,
+                         keyA( 0.82f ), keyA( 0.82f ), keyA( 0.94f ) );
+            m.triSmooth( at( -0.1f * s, mid + 0.3f, r * 1.04f ), at( 0.1f * s, mid + 0.3f, r * 1.04f ), at( 0.0f, to, r * 1.02f ), n, n, n,
+                         keyA( 0.9f ), keyA( 0.9f ), keyA( 1.0f ) );
+        }
     if ( species == TreeE::BANYAN )
         for ( float a : { 0.4f, 2.0f, 3.6f, 5.1f } )
             stem( m, { { std::cos( a ) * 0.85f, 0, std::sin( a ) * 0.85f }, { std::cos( a ) * 0.55f, 4.4f * s, std::sin( a ) * 0.55f } },

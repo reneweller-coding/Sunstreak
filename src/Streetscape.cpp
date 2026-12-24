@@ -20,7 +20,8 @@ namespace
 
 /** @brief The names of the trees in the file, in the order of TreeE. */
 constexpr const char *TreeNames[] = { "PLANE", "LINDEN", "CHERRY",    "GINKGO", "PALM",    "BANYAN",
-                                      "NEEM",  "JACARANDA", "ORANGE", "CYPRESS", "MAPLE" };
+                                      "NEEM",  "JACARANDA", "ORANGE", "CYPRESS", "MAPLE",
+                                      "FLAMETREE", "POPLAR",  "WILLOW" };
 static_assert( std::size( TreeNames ) == static_cast<size_t>( TreeE::COUNT ) );
 
 /** @brief The kinds of lines. */

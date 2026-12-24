@@ -303,6 +303,19 @@ public:
     void foliage() { m_foliage = true; }
 
     /**
+     * @brief Marks this mesh as a tree or a bush: snow lies on all of its upper side, white with blue where it turns
+     *        away, the green left under it (append()).
+     */
+    void snowsOver() { m_crown = true; }
+
+    /**
+     * @brief Makes a tree's far copy look like the close one: as high, as wide and its leaves as bright, so that nothing
+     *        jumps where one takes the other's place.
+     * @param[in] near  the close copy
+     */
+    void likenTo( const MeshBuilder &near );
+
+    /**
      * @brief Rounds off the triangles from a vertex on: corners at the same place (to about half a millimetre) get the
      *        mean of their faces' normals, weighted by the corner's angle, over the faces within the crease angle. No
      *        vertex is added.
@@ -628,6 +641,7 @@ private:
     float                      m_shade = 1.0f;   ///< shade for new vertices
     bool                       m_nearOnly = false;   ///< append() takes no far figures along
     bool                       m_foliage = false;    ///< leaves, dark ones too (see foliage())
+    bool                       m_crown = false;      ///< a tree or a bush (see snowsOver())
     /**
      * @brief The far figures' builder, this one's alone, to add to.
      * @return it
