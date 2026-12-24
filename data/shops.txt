@@ -404,6 +404,7 @@ speak | country:MAURITANIA | lang=ar+fr
 speak | country:RWANDA | lang=en,fr
 speak | region:CAMEROON/SOUTHWEST | lang=en
 speak | region:SOUTH AFRICA/WESTERN CAPE, region:SOUTH AFRICA/NORTHERN CAPE, region:SOUTH AFRICA/FREE STATE | lang=en+af,en
+speak | region:INDIA/JAMMU AND KASHMIR | lang=ur+en
 speak | region:INDIA/PUNJAB | lang=pa+en
 speak | region:INDIA/GUJARAT | lang=gu+en
 speak | region:INDIA/MAHARASHTRA | lang=mr+en
