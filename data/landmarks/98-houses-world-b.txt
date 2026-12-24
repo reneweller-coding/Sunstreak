@@ -1,0 +1,790 @@
+# Town houses of the world cities of northern and eastern Europe (World cities B).
+
+shape OSLO_GARD
+    # An apartment house of old Christiania: brick or stucco, white window frames, a shallow turreted bay over two storeys, a black roof with dormers.
+    box 0 8.5 0 6 8.5 5 A
+    casements 6 5 -5 0 1 10 11.4 4 3 1.05 2.2 F2EEE4 lit 0.3 head E4D8C0 bar
+    box 6.1 4.35 0 0.1 0.15 5 D8CCB0
+    box 6.07 8.75 0 0.07 0.1 5 A:0.8
+    box 6.07 12.55 0 0.07 0.1 5 A:0.8
+    box 6.25 17 0 0.3 0.25 5 E4D8C0
+    box 6.5 10.9 0 0.5 5.4 1.35 A
+    box 7.02 7 0 0.03 1.05 0.95 F2EEE4
+    box 7.06 7 0 0.03 0.9 0.8 C lit
+    box 7.1 7 0 0.02 0.9 0.05 F2EEE4
+    box 7.02 10.8 0 0.03 1.05 0.95 F2EEE4
+    box 7.06 10.8 0 0.03 0.9 0.8 C lit
+    box 7.1 10.8 0 0.02 0.9 0.05 F2EEE4
+    box 7.02 14.4 0 0.03 1.05 0.95 F2EEE4
+    box 7.06 14.4 0 0.03 0.9 0.8 C lit
+    box 7.1 14.4 0 0.02 0.9 0.05 F2EEE4
+    tbox 6.5 5 0 0.1 0.4 6.5 5.5 0 0.5 1.35 E4D8C0
+    box 6.55 16.4 0 0.62 0.12 1.5 E4D8C0
+    spire 6.3 16.5 0 1.15 4.6 8 3E6A5E
+    quad 6 17.2 5 6 17.2 -5 0 20.6 -5 0 20.6 5 B
+    quad -6 17.2 -5 -6 17.2 5 0 20.6 5 0 20.6 -5 B
+    tri 6 17.2 5 0 20.6 5 -6 17.2 5 A:0.85
+    tri -6 17.2 -5 0 20.6 -5 6 17.2 -5 A:0.85
+    box 4.6 18.15 -3.2 0.55 0.75 0.6 E8E2D4
+    box 5.16 18.15 -3.2 0.03 0.55 0.38 C lit
+    tbox 4.6 18.9 -3.2 0.7 0.72 4.6 19.4 -3.2 0.7 0.05 B
+    box 4.6 18.15 3.2 0.55 0.75 0.6 E8E2D4
+    box 5.16 18.15 3.2 0.03 0.55 0.38 C lit
+    tbox 4.6 18.9 3.2 0.7 0.72 4.6 19.4 3.2 0.7 0.05 B
+    box -1.5 20.4 -2.8 0.3 0.8 0.55 8A5040
+    box -1.5 21.28 -2.8 0.38 0.08 0.63 6A6660
+    box -1.5 20.4 2.8 0.3 0.8 0.55 8A5040
+    box -1.5 21.28 2.8 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 11
+
+shape OSLO_GABLE_GARD
+    # The same street's gabled neighbour: a broad stepped brick gable with round headed niches, stone bands.
+    box 0 7.8 0 6 7.8 5 A
+    casements 6 5 -5 0 1 10 10.4 4 3 1.05 2.1 F2EEE4 lit 0.3 sill D8CCB0 bar
+    box 6.08 4.35 0 0.08 0.12 5 D8CCB0
+    box 6.08 8.6 0 0.08 0.12 5 D8CCB0
+    box 6.08 12.1 0 0.08 0.12 5 D8CCB0
+    box 6.22 15.6 0 0.25 0.2 5 D8CCB0
+    box 5.65 16.5 0 0.35 0.7 3.2 A
+    box 5.65 17.26 0 0.45 0.08 3.32 D8CCB0
+    box 5.65 17.9 0 0.35 0.7 2.2 A
+    box 5.65 18.66 0 0.45 0.08 2.32 D8CCB0
+    box 5.65 19.3 0 0.35 0.7 1.1 A
+    box 5.65 20.06 0 0.45 0.08 1.22 D8CCB0
+    box 6.02 16.5 -1 0.02 0.55 0.35 C lit
+    box 6.02 16.5 1 0.02 0.55 0.35 C lit
+    box 6.02 18 0 0.02 0.4 0.4 3A3430
+    spire 5.65 20.1 0 0.25 1.4 4 3E6A5E
+    quad 6 15.8 5 6 15.8 -5 0 18.8 -5 0 18.8 5 B
+    quad -6 15.8 -5 -6 15.8 5 0 18.8 5 0 18.8 -5 B
+    tri 6 15.8 5 0 18.8 5 -6 15.8 5 A:0.85
+    tri -6 15.8 -5 0 18.8 -5 6 15.8 -5 A:0.85
+    box 4.6 16.75 -3.7 0.55 0.75 0.6 E8E2D4
+    box 5.16 16.75 -3.7 0.03 0.55 0.38 C lit
+    tbox 4.6 17.5 -3.7 0.7 0.72 4.6 18 -3.7 0.7 0.05 B
+    box 4.6 16.75 3.7 0.55 0.75 0.6 E8E2D4
+    box 5.16 16.75 3.7 0.03 0.55 0.38 C lit
+    tbox 4.6 17.5 3.7 0.7 0.72 4.6 18 3.7 0.7 0.05 B
+    box -1.5 18.6 -2.8 0.3 0.8 0.55 8A5040
+    box -1.5 19.48 -2.8 0.38 0.08 0.63 6A6660
+    box -1.5 18.6 2.8 0.3 0.8 0.55 8A5040
+    box -1.5 19.48 2.8 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 10
+
+shape OSLO_QUAY_HOUSE
+    # A new brick house on the quay: deep window bands, steel balconies with glass, a glass top floor set back.
+    box 0 7.5 0 6 7.5 5 A
+    casements 6 4.7 -5 0 1 10 9.8 4 3 1.7 2.2 2E3236 lit 0.35
+    box 6.55 7.9 -2.5 0.55 0.08 1.7 3A3E42
+    railing 7.08 7.98 -4.15 0 1 3.3 0.95 4A5054
+    box 6.55 7.9 2.5 0.55 0.08 1.7 3A3E42
+    railing 7.08 7.98 0.85 0 1 3.3 0.95 4A5054
+    box 6.55 11.2 -2.5 0.55 0.08 1.7 3A3E42
+    railing 7.08 11.28 -4.15 0 1 3.3 0.95 4A5054
+    box 6.55 11.2 2.5 0.55 0.08 1.7 3A3E42
+    railing 7.08 11.28 0.85 0 1 3.3 0.95 4A5054
+    box 6.1 15 0 0.14 0.2 5 3A3E42
+    box -0.8 16.5 0 4.6 1.3 5 6A8894 glass
+    repeat 6 0 0 1.6
+    box 3.83 16.5 -4 0.03 1.3 0.06 2E3236
+    box -0.4 17.95 0 5.6 0.14 5 B8BCC0
+    box -3 18.5 2 0.8 0.45 1 8A9096
+    windows -6 4 5 0 -1 10 9
+
+shape REYK_GABLE_HOUSE
+    # A corrugated iron house of Reykjavik: a steep gable to the street, ribbed walls in a bright colour, white framed windows.
+    box 0 3.3 0 6 3.3 5 A
+    repeat 17 0 0 0.55
+    box 6.03 5.4 -4.7 0.03 1.2 0.07 A:0.82
+    tri 6 6.6 5 6 6.6 -5 6 11.8 0 A
+    tri -6 6.6 -5 -6 6.6 5 -6 11.8 0 A:0.85
+    quad 6.4 6.55 5 -6.4 6.55 5 -6.4 11.95 0 6.4 11.95 0 B
+    quad -6.4 6.55 -5 6.4 6.55 -5 6.4 11.95 0 -6.4 11.95 0 B
+    tube 6.35 6.6 4.9 6.35 11.95 0 0.12 4 F6F6F2
+    tube 6.35 6.6 -4.9 6.35 11.95 0 0.12 4 F6F6F2
+    casements 6 4.45 -5 0 1 10 1.9 4 1 1 1.35 F6F6F2 lit 0.35 bar
+    casements 6 7 -3 0 1 6 2 2 1 1.1 1.45 F6F6F2 lit 0.35 bar
+    box 6.03 9.8 0 0.03 0.42 0.42 F6F6F2
+    box 6.07 9.8 0 0.03 0.3 0.3 C lit
+    box 6.06 6.62 0 0.06 0.09 5 F6F6F2
+    box -1 11.05 1 0.3 0.85 0.55 D8D8D4
+    box -1 11.98 1 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 1.6
+
+shape REYK_EAVES_HOUSE
+    # An iron-clad house with its eaves to the street, a gabled dormer in the middle of a coloured roof.
+    box 0 3.6 0 6 3.6 5 A
+    repeat 17 0 0 0.55
+    box 6.03 5.6 -4.7 0.03 1.4 0.07 A:0.82
+    casements 6 4.45 -5 0 1 10 2.4 4 1 1.05 1.5 F6F6F2 lit 0.35 head F6F6F2 bar
+    box 6.1 7.15 0 0.14 0.13 5 F6F6F2
+    quad 6 7.2 5 6 7.2 -5 0 11.4 -5 0 11.4 5 B
+    quad -6 7.2 -5 -6 7.2 5 0 11.4 5 0 11.4 -5 B
+    tri 6 7.2 5 0 11.4 5 -6 7.2 5 A:0.85
+    tri -6 7.2 -5 0 11.4 -5 6 7.2 -5 A:0.85
+    box 4.6 8.9 0 1 1 1.6 A
+    box 5.62 8.95 -0.65 0.03 0.65 0.45 F6F6F2
+    box 5.66 8.95 -0.65 0.02 0.52 0.33 C lit
+    box 5.62 8.95 0.65 0.03 0.65 0.45 F6F6F2
+    box 5.66 8.95 0.65 0.02 0.52 0.33 C lit
+    tri 5.6 9.9 1.6 5.6 9.9 -1.6 5.6 11.5 0 A
+    quad 5.8 9.85 1.85 2 9.85 1.85 2 11.6 0 5.8 11.6 0 B
+    quad 2 9.85 -1.85 5.8 9.85 -1.85 5.8 11.6 0 2 11.6 0 B
+    box -1 11.2 -3.2 0.3 0.8 0.55 D8D8D4
+    box -1 12.08 -3.2 0.38 0.08 0.63 6A6660
+    box -1 11.2 3.2 0.3 0.8 0.55 D8D8D4
+    box -1 12.08 3.2 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 2
+
+shape REYK_TWIN_GABLES
+    # Two narrow timber houses in one: a pair of small sharp gables, ribbed iron, carved white barge boards.
+    box 0 3.9 0 6 3.9 5 A
+    repeat 17 0 0 0.55
+    box 6.03 6 -4.7 0.03 1.8 0.07 A:0.82
+    casements 6 4.45 -5 0 1 10 3 4 1 1 1.7 F6F6F2 lit 0.35 sill F6F6F2 bar
+    tri 6 7.8 0 6 7.8 -5 6 11.4 -2.5 A
+    tri -6 7.8 -5 -6 7.8 0 -6 11.4 -2.5 A:0.85
+    quad 6.3 7.8 0 -6.3 7.8 0 -6.3 11.55 -2.5 6.3 11.55 -2.5 B
+    quad -6.3 7.8 -5 6.3 7.8 -5 6.3 11.55 -2.5 -6.3 11.55 -2.5 B
+    tube 6.28 7.85 -0.08 6.28 11.55 -2.5 0.1 4 F6F6F2
+    tube 6.28 7.85 -4.92 6.28 11.55 -2.5 0.1 4 F6F6F2
+    box 6.03 9 -2.5 0.03 0.62 0.5 F6F6F2
+    box 6.07 9 -2.5 0.03 0.5 0.38 C lit
+    tri 6 7.8 5 6 7.8 0 6 11.4 2.5 A
+    tri -6 7.8 0 -6 7.8 5 -6 11.4 2.5 A:0.85
+    quad 6.3 7.8 5 -6.3 7.8 5 -6.3 11.55 2.5 6.3 11.55 2.5 B
+    quad -6.3 7.8 0 6.3 7.8 0 6.3 11.55 2.5 -6.3 11.55 2.5 B
+    tube 6.28 7.85 4.92 6.28 11.55 2.5 0.1 4 F6F6F2
+    tube 6.28 7.85 0.08 6.28 11.55 2.5 0.1 4 F6F6F2
+    box 6.03 9 2.5 0.03 0.62 0.5 F6F6F2
+    box 6.07 9 2.5 0.03 0.5 0.38 C lit
+    box 6.06 7.8 0 0.06 0.09 5 F6F6F2
+    box -1.5 10.9 0 0.3 0.9 0.55 D8D8D4
+    box -1.5 11.88 0 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 2.8
+
+shape WARSAW_PEDIMENT
+    # A narrow old-town house of Warsaw: painted panels between the floors, a curved gable with a painted field.
+    box 0 6.3 0 6 6.3 2.5 A
+    casements 6 4.8 -2.5 0 1 5 7.6 2 3 0.95 1.75 F4EEDC lit 0.3 head E8DCC0 bar
+    box 6.07 4.35 0 0.07 0.14 2.5 E8DCC0
+    box 6.03 7.35 0 0.02 0.24 2.2 E8D4A0
+    repeat 5 0 0 0.9
+    box 6.06 7.35 -1.8 0.01 0.15 0.15 7A3426
+    box 6.03 9.9 0 0.02 0.24 2.2 E8D4A0
+    repeat 5 0 0 0.9
+    box 6.06 9.9 -1.8 0.01 0.15 0.15 7A3426
+    box 6.2 12.6 0 0.22 0.2 2.5 F0E8D4
+    tbox 5.8 12.8 0 0.22 2.3 5.8 14.4 0 0.22 1.5 A
+    box 5.8 14.5 0 0.3 0.1 1.65 F0E8D4
+    tbox 5.8 14.6 0 0.22 1.4 5.8 16 0 0.22 0.05 A
+    box 6.02 13.5 0 0.02 0.67 0.52 F0E8D4
+    box 6.05 13.5 0 0.02 0.55 0.4 C lit
+    box 6.08 13.5 0 0.01 0.55 0.04 F0E8D4
+    box 6.03 15.05 0 0.02 0.3 0.3 D8A848
+    quad 6 12.8 2.5 6 12.8 -2.5 0 15.8 -2.5 0 15.8 2.5 B
+    quad -6 12.8 -2.5 -6 12.8 2.5 0 15.8 2.5 0 15.8 -2.5 B
+    tri 6 12.8 2.5 0 15.8 2.5 -6 12.8 2.5 A:0.85
+    tri -6 12.8 -2.5 0 15.8 -2.5 6 12.8 -2.5 A:0.85
+    box -2 15.4 1.6 0.3 0.8 0.55 8A5040
+    box -2 16.28 1.6 0.38 0.08 0.63 6A6660
+    windows -6 4 2.5 0 -1 5 7
+
+shape WARSAW_ATTIC
+    # A rebuilt burgher house with a high attic wall: blind arches, little obelisks and a clock-like sundial.
+    box 0 6.7 0 6 6.7 2.5 A
+    casements 6 4.8 -2.5 0 1 5 8.2 3 3 0.8 1.7 F4EEDC lit 0.3 sill E8DCC0
+    box 6.07 4.35 0 0.07 0.14 2.5 E8DCC0
+    box 6.25 13.3 0 0.28 0.2 2.5 F0E8D4
+    box 5.8 14.6 0 0.25 1.15 2.5 A
+    box 6.06 14.45 -1.6 0.02 0.6 0.45 A:0.7
+    box 6.09 14.45 -1.6 0.01 0.5 0.34 E8D4A0
+    box 6.06 14.45 0 0.02 0.6 0.45 A:0.7
+    box 6.09 14.45 0 0.01 0.5 0.34 E8D4A0
+    box 6.06 14.45 1.6 0.02 0.6 0.45 A:0.7
+    box 6.09 14.45 1.6 0.01 0.5 0.34 E8D4A0
+    box 5.8 15.85 0 0.36 0.12 2.5 F0E8D4
+    spire 5.8 15.95 -2.2 0.24 1 4 F0E8D4
+    spire 5.8 15.95 -0.8 0.24 1 4 F0E8D4
+    spire 5.8 15.95 0.8 0.24 1 4 F0E8D4
+    spire 5.8 15.95 2.2 0.24 1 4 F0E8D4
+    box 6.03 10 0 0.02 0.45 0.45 2E4A7A
+    box 6.06 10 0 0.01 0.06 0.4 D8A848
+    quad 4.5 13.4 2.5 4.5 13.4 -2.5 0 15.6 -2.5 0 15.6 2.5 B
+    quad -4.5 13.4 -2.5 -4.5 13.4 2.5 0 15.6 2.5 0 15.6 -2.5 B
+    tri 4.5 13.4 2.5 0 15.6 2.5 -4.5 13.4 2.5 A:0.85
+    tri -4.5 13.4 -2.5 0 15.6 -2.5 4.5 13.4 -2.5 A:0.85
+    box -2 15.2 -1.6 0.3 0.8 0.55 8A5040
+    box -2 16.08 -1.6 0.38 0.08 0.63 6A6660
+    windows -6 4 2.5 0 -1 5 7.8
+
+shape WARSAW_ROOF_HOUSE
+    # A broader old-town house under a tall red tiled roof with two rows of small dormers.
+    box 0 5.7 0 6 5.7 5 A
+    casements 6 4.8 -5 0 1 10 6.3 5 2 0.95 2 F4EEDC lit 0.3 head E8DCC0 bar
+    box 6.07 4.35 0 0.07 0.14 5 E8DCC0
+    box 6.2 11.4 0 0.24 0.2 5 F0E8D4
+    box 6.06 7.8 -4.85 0.06 3.4 0.14 F0E8D4
+    box 6.06 7.8 -1.7 0.06 3.4 0.14 F0E8D4
+    box 6.06 7.8 1.7 0.06 3.4 0.14 F0E8D4
+    box 6.06 7.8 4.85 0.06 3.4 0.14 F0E8D4
+    quad 6 11.6 5 6 11.6 -5 0 18.6 -5 0 18.6 5 B
+    quad -6 11.6 -5 -6 11.6 5 0 18.6 5 0 18.6 -5 B
+    tri 6 11.6 5 0 18.6 5 -6 11.6 5 A:0.85
+    tri -6 11.6 -5 0 18.6 -5 6 11.6 -5 A:0.85
+    box 4.7 12.75 -2.6 0.55 0.75 0.6 E8E2D4
+    box 5.26 12.75 -2.6 0.03 0.55 0.38 C lit
+    tbox 4.7 13.5 -2.6 0.7 0.72 4.7 14 -2.6 0.7 0.05 B
+    box 4.7 12.75 0 0.55 0.75 0.6 E8E2D4
+    box 5.26 12.75 0 0.03 0.55 0.38 C lit
+    tbox 4.7 13.5 0 0.7 0.72 4.7 14 0 0.7 0.05 B
+    box 4.7 12.75 2.6 0.55 0.75 0.6 E8E2D4
+    box 5.26 12.75 2.6 0.03 0.55 0.38 C lit
+    tbox 4.7 13.5 2.6 0.7 0.72 4.7 14 2.6 0.7 0.05 B
+    box 2.5 15.35 -1.3 0.55 0.75 0.6 E8E2D4
+    box 3.06 15.35 -1.3 0.03 0.55 0.38 C lit
+    tbox 2.5 16.1 -1.3 0.7 0.72 2.5 16.6 -1.3 0.7 0.05 B
+    box 2.5 15.35 1.3 0.55 0.75 0.6 E8E2D4
+    box 3.06 15.35 1.3 0.03 0.55 0.38 C lit
+    tbox 2.5 16.1 1.3 0.7 0.72 2.5 16.6 1.3 0.7 0.05 B
+    box -1.5 17 -3.5 0.3 0.8 0.55 8A5040
+    box -1.5 17.88 -3.5 0.38 0.08 0.63 6A6660
+    box -1.5 17 3.5 0.3 0.8 0.55 8A5040
+    box -1.5 17.88 3.5 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 6
+
+shape RIGA_NOUVEAU
+    # An art nouveau house of Riga: a tall middle bay ending in a round headed gable, stone masks, curved balconies.
+    box 0 8.6 0 6 8.6 5 A
+    casements 6 5 -5 0 1 3.3 11 2 3 0.9 2.3 F2EEE2 lit 0.3 head E8E2D2 bar
+    casements 6 5 1.7 0 1 3.3 11 2 3 0.9 2.3 F2EEE2 lit 0.3 head E8E2D2 bar
+    box 6.25 10.8 0 0.25 6.4 1.6 A:0.94
+    box 6.52 6.6 0 0.02 1.17 0.97 F2EEE2
+    box 6.55 6.6 0 0.02 1.05 0.85 C lit
+    box 6.58 6.6 0 0.01 1.05 0.04 F2EEE2
+    blob 6.08 8.35 0 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 8.73 0 0.1 0.09 0.42 E8E2D2
+    box 6.52 10.2 0 0.02 1.17 0.97 F2EEE2
+    box 6.55 10.2 0 0.02 1.05 0.85 C lit
+    box 6.58 10.2 0 0.01 1.05 0.04 F2EEE2
+    blob 6.08 11.95 0 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 12.33 0 0.1 0.09 0.42 E8E2D2
+    box 6.52 13.8 0 0.02 1.17 0.97 F2EEE2
+    box 6.55 13.8 0 0.02 1.05 0.85 C lit
+    box 6.58 13.8 0 0.01 1.05 0.04 F2EEE2
+    box 6.1 4.4 0 0.1 0.18 5 E8E2D2
+    box 6.22 17.2 0 0.3 0.2 5 E8E2D2
+    tbox 6.1 17.4 0 0.4 1.9 6.1 19 0 0.4 1.55 A:0.94
+    tbox 6.1 19 0 0.4 1.55 6.1 20.2 0 0.4 0.4 A:0.94
+    hoop 6.55 18.5 0 0.75 0.12 14 E8E2D2
+    box 6.52 18.5 0 0.02 0.52 0.52 C lit
+    blob 6.08 19.6 0 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 19.98 0 0.1 0.09 0.42 E8E2D2
+    box 6.3 17.8 -1.75 0.28 1 0.28 E8E2D2
+    blob 6.3 19 -1.75 0.3 0.42 0.3 E8E2D2 plain
+    box 6.3 17.8 1.75 0.28 1 0.28 E8E2D2
+    blob 6.3 19 1.75 0.3 0.42 0.3 E8E2D2 plain
+    box 6.45 8.45 -3.35 0.45 0.1 1.4 E8E2D2
+    railing 6.88 8.55 -4.7 0 1 2.7 0.9 2E3230
+    blob 6.08 12.1 -3.35 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 12.48 -3.35 0.1 0.09 0.42 E8E2D2
+    tbox 5.9 17.4 -3.35 0.2 1.45 5.9 18.3 -3.35 0.2 0.5 A
+    box 6.45 8.45 3.35 0.45 0.1 1.4 E8E2D2
+    railing 6.88 8.55 2 0 1 2.7 0.9 2E3230
+    blob 6.08 12.1 3.35 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 12.48 3.35 0.1 0.09 0.42 E8E2D2
+    tbox 5.9 17.4 3.35 0.2 1.45 5.9 18.3 3.35 0.2 0.5 A
+    quad 5.6 17.4 5 5.6 17.4 -5 0 19.8 -5 0 19.8 5 B
+    quad -5.6 17.4 -5 -5.6 17.4 5 0 19.8 5 0 19.8 -5 B
+    tri 5.6 17.4 5 0 19.8 5 -5.6 17.4 5 A:0.85
+    tri -5.6 17.4 -5 0 19.8 -5 5.6 17.4 -5 A:0.85
+    windows -6 4 5 0 -1 10 11.5
+
+shape RIGA_PINNACLE
+    # A vertical art nouveau front: tall pilasters running past the eaves into tapered stone pinnacles, oval top windows.
+    box 0 8.2 0 6 8.2 5 A
+    casements 6 5 -5 0 1 10 8.6 4 2 1.15 2.7 F2EEE2 lit 0.3 sill E8E2D2 bar
+    casements 6 13.9 -5 0 1 10 1.9 4 1 1.1 1.2 F2EEE2 lit 0.3
+    box 6.1 4.4 0 0.1 0.18 5 E8E2D2
+    box 6.14 10.8 -4.82 0.14 6.2 0.17 A:0.85
+    tbox 6.14 17 -4.82 0.16 0.17 6.14 18.4 -4.82 0.07 0.07 E8E2D2
+    blob 6.14 18.55 -4.82 0.18 0.22 0.18 E8E2D2 plain
+    box 6.14 10.8 -2.5 0.14 6.2 0.17 A:0.85
+    tbox 6.14 17 -2.5 0.16 0.17 6.14 18.4 -2.5 0.07 0.07 E8E2D2
+    blob 6.14 18.55 -2.5 0.18 0.22 0.18 E8E2D2 plain
+    box 6.14 10.8 0 0.14 6.2 0.17 A:0.85
+    tbox 6.14 17 0 0.16 0.17 6.14 18.4 0 0.07 0.07 E8E2D2
+    blob 6.14 18.55 0 0.18 0.22 0.18 E8E2D2 plain
+    box 6.14 10.8 2.5 0.14 6.2 0.17 A:0.85
+    tbox 6.14 17 2.5 0.16 0.17 6.14 18.4 2.5 0.07 0.07 E8E2D2
+    blob 6.14 18.55 2.5 0.18 0.22 0.18 E8E2D2 plain
+    box 6.14 10.8 4.82 0.14 6.2 0.17 A:0.85
+    tbox 6.14 17 4.82 0.16 0.17 6.14 18.4 4.82 0.07 0.07 E8E2D2
+    blob 6.14 18.55 4.82 0.18 0.22 0.18 E8E2D2 plain
+    blob 6.08 13.35 -3.75 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 13.73 -3.75 0.1 0.09 0.42 E8E2D2
+    blob 6.08 13.35 -1.25 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 13.73 -1.25 0.1 0.09 0.42 E8E2D2
+    blob 6.08 13.35 1.25 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 13.73 1.25 0.1 0.09 0.42 E8E2D2
+    blob 6.08 13.35 3.75 0.18 0.36 0.28 E8E2D2 plain
+    box 6.1 13.73 3.75 0.1 0.09 0.42 E8E2D2
+    box 6.18 16.4 0 0.2 0.16 5 E8E2D2
+    box 6.4 8.7 0 0.4 0.1 1.9 E8E2D2
+    railing 6.78 8.8 -1.85 0 1 3.7 0.95 2E3230
+    quad 5.6 16.6 5 5.6 16.6 -5 0 19.2 -5 0 19.2 5 B
+    quad -5.6 16.6 -5 -5.6 16.6 5 0 19.2 5 0 19.2 -5 B
+    tri 5.6 16.6 5 0 19.2 5 -5.6 16.6 5 A:0.85
+    tri -5.6 16.6 -5 0 19.2 -5 5.6 16.6 -5 A:0.85
+    box -1.5 18.5 -2.8 0.3 0.9 0.55 8A5040
+    box -1.5 19.48 -2.8 0.38 0.08 0.63 6A6660
+    box -1.5 18.5 2.8 0.3 0.9 0.55 8A5040
+    box -1.5 19.48 2.8 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 10.8
+
+shape RIGA_MERCHANT
+    # A narrow old merchant's house of Riga's old town: a sharp gable with a hoist beam and attic hatches, red tiles behind.
+    box 0 5.1 0 6 5.1 2.5 A
+    casements 6 4.7 -2.5 0 1 5 5.4 2 2 0.95 1.6 F2EEE2 lit 0.3 bar
+    tri 6 10.2 2.5 6 10.2 -2.5 6 15.8 0 A
+    tube 6.08 10.2 2.42 6.08 15.9 0 0.12 4 E8E2D2
+    tube 6.08 10.2 -2.42 6.08 15.9 0 0.12 4 E8E2D2
+    box 6.03 11.1 0 0.03 0.65 0.5 6A3A28
+    box 6.03 12.9 0 0.03 0.5 0.4 6A3A28
+    box 6.45 14.2 0 0.45 0.09 0.09 3A2A20
+    quad 6 10.2 2.5 -6 10.2 2.5 -6 15.8 0 6 15.8 0 B
+    quad -6 10.2 -2.5 6 10.2 -2.5 6 15.8 0 -6 15.8 0 B
+    tri -6 10.2 -2.5 -6 10.2 2.5 -6 15.8 0 A:0.85
+    windows -6 4 2.5 0 -1 5 5
+
+shape VILNIUS_CURLED_GABLE
+    # A Vilnius baroque house: a pastel front with white pilasters and a great wavy gable with urns.
+    box 0 5.3 0 6 5.3 5 A
+    casements 6 4.8 -5 0 1 10 5.5 4 2 1 1.75 FBF8EE lit 0.3 head FBF8EE bar
+    box 6.08 7.5 -4.85 0.08 3.1 0.15 FBF8EE
+    box 6.08 7.5 -1.6 0.08 3.1 0.15 FBF8EE
+    box 6.08 7.5 1.6 0.08 3.1 0.15 FBF8EE
+    box 6.08 7.5 4.85 0.08 3.1 0.15 FBF8EE
+    box 6.08 4.35 0 0.08 0.13 5 FBF8EE
+    box 6.22 10.6 0 0.3 0.2 5 FBF8EE
+    tbox 5.8 10.8 0 0.25 3.4 5.8 12.6 0 0.25 1.6 A
+    box 5.8 12.75 0 0.35 0.15 1.9 FBF8EE
+    tbox 5.8 12.9 0 0.22 1.5 5.8 14.3 0 0.22 1 A
+    tbox 5.8 14.3 0 0.3 1.25 5.8 15.3 0 0.3 0.05 FBF8EE
+    blob 6 11.25 -2.84 0.2 0.55 0.55 FBF8EE plain
+    blob 6 11.25 2.84 0.2 0.55 0.55 FBF8EE plain
+    cyl 5.9 10.8 -4.6 0.3 0.12 0.6 6 FBF8EE
+    blob 5.9 11.65 -4.6 0.28 0.32 0.28 FBF8EE plain
+    cyl 5.9 10.8 4.6 0.3 0.12 0.6 6 FBF8EE
+    blob 5.9 11.65 4.6 0.28 0.32 0.28 FBF8EE plain
+    hoop 6.1 12 0 0.52 0.11 12 FBF8EE
+    box 6.06 12 0 0.02 0.36 0.36 C lit
+    box 6.02 13.6 0 0.02 0.52 0.42 FBF8EE
+    box 6.05 13.6 0 0.02 0.4 0.3 C lit
+    box 6.08 13.6 0 0.01 0.4 0.04 FBF8EE
+    quad 6 10.8 5 6 10.8 -5 0 15 -5 0 15 5 B
+    quad -6 10.8 -5 -6 10.8 5 0 15 5 0 15 -5 B
+    tri 6 10.8 5 0 15 5 -6 10.8 5 A:0.85
+    tri -6 10.8 -5 0 15 -5 6 10.8 -5 A:0.85
+    box -1.5 14 -3 0.3 0.8 0.55 8A5040
+    box -1.5 14.88 -3 0.38 0.08 0.63 6A6660
+    box -1.5 14 3 0.3 0.8 0.55 8A5040
+    box -1.5 14.88 3 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 5.4
+
+shape VILNIUS_DORMER_HOUSE
+    # A lower old-town house: white window frames on pastel plaster under a high red roof with round headed dormers.
+    box 0 4.4 0 6 4.4 5 A
+    casements 6 4.7 -5 0 1 10 3.9 5 1 1.05 2 FBF8EE lit 0.3 head FBF8EE sill FBF8EE bar
+    box 6.08 4.35 0 0.08 0.13 5 FBF8EE
+    box 6.2 8.85 0 0.24 0.18 5 FBF8EE
+    quad 6 9 5 6 9 -5 0 14.6 -5 0 14.6 5 B
+    quad -6 9 -5 -6 9 5 0 14.6 5 0 14.6 -5 B
+    tri 6 9 5 0 14.6 5 -6 9 5 A:0.85
+    tri -6 9 -5 0 14.6 -5 6 9 -5 A:0.85
+    box 4.5 10.25 -2.8 0.55 0.75 0.6 FBF8EE
+    box 5.06 10.25 -2.8 0.03 0.55 0.38 C lit
+    tbox 4.5 11 -2.8 0.7 0.72 4.5 11.5 -2.8 0.7 0.05 B
+    blob 5.08 11 -2.8 0.55 0.3 0.62 FBF8EE plain
+    box 4.5 10.25 0 0.55 0.75 0.6 FBF8EE
+    box 5.06 10.25 0 0.03 0.55 0.38 C lit
+    tbox 4.5 11 0 0.7 0.72 4.5 11.5 0 0.7 0.05 B
+    blob 5.08 11 0 0.55 0.3 0.62 FBF8EE plain
+    box 4.5 10.25 2.8 0.55 0.75 0.6 FBF8EE
+    box 5.06 10.25 2.8 0.03 0.55 0.38 C lit
+    tbox 4.5 11 2.8 0.7 0.72 4.5 11.5 2.8 0.7 0.05 B
+    blob 5.08 11 2.8 0.55 0.3 0.62 FBF8EE plain
+    box -1.5 13.1 -3.4 0.3 1.1 0.55 E8E0CC
+    box -1.5 14.28 -3.4 0.38 0.08 0.63 6A6660
+    box -1.5 13.1 3.4 0.3 1.1 0.55 E8E0CC
+    box -1.5 14.28 3.4 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 3.6
+
+shape LJUB_BAROQUE
+    # A narrow baroque house at the Ljubljanica: stone window frames, shutters, a moulded eave and a red roof.
+    box 0 6.1 0 6 6.1 2.5 A
+    casements 6 4.7 -2.5 0 1 5 7.3 2 3 0.95 1.6 E8E0CC lit 0.3 shutters 5A6E5A head E8E0CC
+    box 6.06 4.35 0 0.06 0.12 2.5 E8E0CC
+    box 6.4 12.2 0 0.45 0.15 2.5 E8E0CC
+    box 6.18 11.85 0 0.2 0.18 2.5 D8CCB0
+    box 6.18 5.9 -1.25 0.14 0.1 0.55 8A5A3A
+    box 6.18 6.04 -1.25 0.12 0.07 0.5 C8303A
+    box 6.18 8.3 -1.25 0.14 0.1 0.55 8A5A3A
+    box 6.18 8.44 -1.25 0.12 0.07 0.5 C8303A
+    quad 6.4 12.3 2.5 6.4 12.3 -2.5 0 16.9 -2.5 0 16.9 2.5 B
+    quad -6.4 12.3 -2.5 -6.4 12.3 2.5 0 16.9 2.5 0 16.9 -2.5 B
+    tri 6.4 12.3 2.5 0 16.9 2.5 -6.4 12.3 2.5 A:0.85
+    tri -6.4 12.3 -2.5 0 16.9 -2.5 6.4 12.3 -2.5 A:0.85
+    box 4.4 13.55 0 0.55 0.75 0.6 E8E2D4
+    box 4.96 13.55 0 0.03 0.55 0.38 C lit
+    tbox 4.4 14.3 0 0.7 0.72 4.4 14.8 0 0.7 0.05 B
+    box -2 15.6 1.4 0.3 0.8 0.55 8A5040
+    box -2 16.48 1.4 0.38 0.08 0.63 6A6660
+    windows -6 4 2.5 0 -1 5 7
+
+shape LJUB_ORIEL
+    # A baroque house with a stone oriel on consoles over two floors, its little roof under a broad red one.
+    box 0 6.5 0 6 6.5 5 A
+    casements 6 4.8 -5 0 1 3.2 7.8 2 3 0.85 1.6 E8E0CC lit 0.3 head E8E0CC sill E8E0CC
+    casements 6 4.8 1.8 0 1 3.2 7.8 2 3 0.85 1.6 E8E0CC lit 0.3 head E8E0CC sill E8E0CC
+    box 6.45 9.8 0 0.45 2.7 1.6 A
+    tbox 6.2 6 0 0.2 0.9 6.45 7.1 0 0.45 1.6 D8CCB0
+    box 6.92 8.4 -0.7 0.02 0.97 0.54 E8E0CC
+    box 6.95 8.4 -0.7 0.02 0.85 0.42 C lit
+    box 6.98 8.4 -0.7 0.01 0.85 0.04 E8E0CC
+    box 6.92 8.4 0.7 0.02 0.97 0.54 E8E0CC
+    box 6.95 8.4 0.7 0.02 0.85 0.42 C lit
+    box 6.98 8.4 0.7 0.01 0.85 0.04 E8E0CC
+    box 6.92 11.1 -0.7 0.02 0.97 0.54 E8E0CC
+    box 6.95 11.1 -0.7 0.02 0.85 0.42 C lit
+    box 6.98 11.1 -0.7 0.01 0.85 0.04 E8E0CC
+    box 6.92 11.1 0.7 0.02 0.97 0.54 E8E0CC
+    box 6.95 11.1 0.7 0.02 0.85 0.42 C lit
+    box 6.98 11.1 0.7 0.01 0.85 0.04 E8E0CC
+    tbox 6.45 12.5 0 0.62 1.8 6.2 13.3 0 0.05 0.9 B
+    box 6.08 4.35 0 0.08 0.13 5 E8E0CC
+    box 6.4 13 0 0.45 0.15 5 E8E0CC
+    quad 6.4 13.1 5 6.4 13.1 -5 0 17.5 -5 0 17.5 5 B
+    quad -6.4 13.1 -5 -6.4 13.1 5 0 17.5 5 0 17.5 -5 B
+    tri 6.4 13.1 5 0 17.5 5 -6.4 13.1 5 A:0.85
+    tri -6.4 13.1 -5 0 17.5 -5 6.4 13.1 -5 A:0.85
+    box 4.4 14.25 -3.2 0.55 0.75 0.6 E8E2D4
+    box 4.96 14.25 -3.2 0.03 0.55 0.38 C lit
+    tbox 4.4 15 -3.2 0.7 0.72 4.4 15.5 -3.2 0.7 0.05 B
+    box 4.4 14.25 3.2 0.55 0.75 0.6 E8E2D4
+    box 4.96 14.25 3.2 0.03 0.55 0.38 C lit
+    tbox 4.4 15 3.2 0.7 0.72 4.4 15.5 3.2 0.7 0.05 B
+    box -2 16.6 -2.6 0.3 0.8 0.55 8A5040
+    box -2 17.48 -2.6 0.38 0.08 0.63 6A6660
+    box -2 16.6 2.6 0.3 0.8 0.55 8A5040
+    box -2 17.48 2.6 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 7.6
+
+shape LJUB_LOGGIA
+    # A riverside house with an open top gallery of slim stone columns, as the city's great architect liked them.
+    box 0 5.9 0 6 5.9 5 A
+    casements 6 4.7 -5 0 1 10 6.7 4 2 1.05 2.1 E8E0CC lit 0.3 shutters 6A5A48 head E8E0CC
+    box 6.3 11.8 0 0.35 0.16 5 E8E0CC
+    box 4.9 13.3 0 0.3 1.35 5 A:0.55
+    repeat 7 0 0 1.5
+    cyl 6 11.95 -4.5 0.2 0.15 2.7 8 EDE7D8
+    railing 6.25 11.95 -5 0 1 10 0.85 3A3A38
+    box 6.1 14.8 0 0.3 0.18 5 E8E0CC
+    quad 6.4 15 5 6.4 15 -5 0 18.2 -5 0 18.2 5 B
+    quad -6.4 15 -5 -6.4 15 5 0 18.2 5 0 18.2 -5 B
+    tri 6.4 15 5 0 18.2 5 -6.4 15 5 A:0.85
+    tri -6.4 15 -5 0 18.2 -5 6.4 15 -5 A:0.85
+    box -2 17.2 -2.6 0.3 0.8 0.55 8A5040
+    box -2 18.08 -2.6 0.38 0.08 0.63 6A6660
+    box -2 17.2 2.6 0.3 0.8 0.55 8A5040
+    box -2 18.08 2.6 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 6.4
+
+shape BELGRADE_INTERWAR
+    # A modern house of the thirties: a rounded bay of balconies running up the middle, ribbon windows, a flat roof.
+    box 0 9 0 6 9 5 A
+    casements 6 4.8 -5 0 1 3 12.4 1 4 2.1 1.7 6A5E50 lit 0.3 sill E8E4D8
+    casements 6 4.8 2 0 1 3 12.4 1 4 2.1 1.7 6A5E50 lit 0.3 sill E8E4D8
+    cyl 5.4 4.4 0 2 2 13.6 14 A:0.95
+    cyl 5.4 6 0 2.1 2.1 1.5 14 5A6A74
+    cyl 5.4 5.75 0 2.28 2.28 0.25 14 E8E4D8
+    cyl 5.4 9.2 0 2.1 2.1 1.5 14 5A6A74
+    cyl 5.4 8.95 0 2.28 2.28 0.25 14 E8E4D8
+    cyl 5.4 12.4 0 2.1 2.1 1.5 14 5A6A74
+    cyl 5.4 12.15 0 2.28 2.28 0.25 14 E8E4D8
+    cyl 5.4 15.6 0 2.1 2.1 1.5 14 5A6A74
+    cyl 5.4 15.35 0 2.28 2.28 0.25 14 E8E4D8
+    cyl 5.4 18 0 2.35 2.35 0.3 14 E8E4D8
+    box 6.06 7.9 0 0.06 0.1 5 E8E4D8
+    box 6.06 11.1 0 0.06 0.1 5 E8E4D8
+    box 6.06 14.3 0 0.06 0.1 5 E8E4D8
+    box 6.15 18.1 0 0.2 0.3 5 E8E4D8
+    box -2 19.2 0 2.4 0.9 2.4 A:0.85
+    tube -2 20.1 1.2 -2 22.4 1.2 0.05 4 6A6E72
+    windows -6 4 5 0 -1 10 12
+
+shape BELGRADE_ACADEMIC
+    # An older Belgrade corner-style house: cream stucco with heavy cornices, pedimented windows, a dark mansard with a little dome.
+    box 0 7.3 0 6 7.3 5 A
+    casements 6 4.8 -5 0 1 10 9.2 5 3 0.95 1.9 F4F0E4 lit 0.3 head F4F0E4 sill F4F0E4
+    box 6.12 4.4 0 0.12 0.16 5 F4F0E4
+    box 6.1 7.85 0 0.1 0.14 5 F4F0E4
+    box 6.35 14.6 0 0.4 0.3 5 F4F0E4
+    box 6.12 11.2 -2 0.12 3.2 0.22 F4F0E4
+    box 6.12 11.2 2 0.12 3.2 0.22 F4F0E4
+    box 5.9 15.7 0 0.25 0.9 2 A
+    box 6.17 15.65 0 0.02 0.67 0.67 F4F0E4
+    box 6.2 15.65 0 0.02 0.55 0.55 C lit
+    box 6.23 15.65 0 0.01 0.55 0.04 F4F0E4
+    tri 6.1 16.6 2.2 6.1 16.6 -2.2 6.1 17.6 0 F4F0E4
+    tbox 0 14.9 0 6 5 0 17.7 0 4.5 5 B
+    box 0 17.8 0 4.3 0.1 5 B:0.8
+    box 4.9 15.95 -3.6 0.55 0.75 0.6 F4F0E4
+    box 5.46 15.95 -3.6 0.03 0.55 0.38 C lit
+    tbox 4.9 16.7 -3.6 0.7 0.72 4.9 17.2 -3.6 0.7 0.05 F4F0E4
+    box 4.9 15.95 3.6 0.55 0.75 0.6 F4F0E4
+    box 5.46 15.95 3.6 0.03 0.55 0.38 C lit
+    tbox 4.9 16.7 3.6 0.7 0.72 4.9 17.2 3.6 0.7 0.05 F4F0E4
+    cyl 2.2 17.7 0 1.4 1.4 1 8 F4F0E4
+    dome 2.2 18.7 0 1.55 1.8 5A6A62
+    tube 2.2 20.4 0 2.2 22 0 0.08 4 C8A048
+    windows -6 4 5 0 -1 10 8.8
+
+shape SARAJEVO_DUCAN
+    # A shop of the old bazaar: one low storey of dark timber and stone, a deep hipped roof of old tiles reaching out over the lane.
+    box 0 2.35 0 5 2.35 2.5 A
+    box 5.2 4.55 0 0.3 0.18 2.5 5A3A24
+    quad 7 4.45 2.5 7 4.45 -2.5 0 7.6 -2.5 0 7.6 2.5 B
+    quad -5.6 4.5 -2.5 -5.6 4.5 2.5 0 7.6 2.5 0 7.6 -2.5 B
+    tri 7 4.45 2.5 0 7.6 2.5 -5.6 4.5 2.5 B:0.7
+    tri -5.6 4.5 -2.5 0 7.6 -2.5 7 4.45 -2.5 B:0.7
+    repeat 6 0 0 0.9
+    tube 5 4.35 -2.25 6.95 4.42 -2.25 0.07 4 4A3020
+    tube 7 4.47 2.5 7 4.47 -2.5 0.09 4 B:0.7
+    box -1.5 7.1 1.2 0.3 0.7 0.55 C8BCA4
+    box -1.5 7.88 1.2 0.38 0.08 0.63 6A6660
+    cyl -1.5 8 1.2 0.3 0.02 0.45 6 8A5040
+
+shape SARAJEVO_BAZAAR_ROW
+    # Two bazaar shops with a small upper floor jutting out on timber struts, shuttered windows, one roof.
+    box 0 3.7 0 5 3.7 5 A
+    box 5.45 6 -2.3 0.45 1.35 1.9 A
+    casements 5.9 4.95 -4.1 0 1 3.6 2.1 3 1 0.72 1.35 5A3A24 lit 0.3 bar
+    tube 5 3.6 -3.9 5.9 4.65 -3.9 0.09 4 5A3A24
+    tube 5 3.6 -0.7 5.9 4.65 -0.7 0.09 4 5A3A24
+    box 5.45 4.6 -2.3 0.5 0.1 1.95 5A3A24
+    casements 5 4.9 0.6 0 1 4.2 2.1 2 1 0.95 1.3 5A3A24 lit 0.3 shutters 6A4428
+    box 5.1 4.4 0 0.1 0.13 5 5A3A24
+    quad 6.7 7.3 5 6.7 7.3 -5 0 10.2 -5 0 10.2 5 B
+    quad -5.6 7.3 -5 -5.6 7.3 5 0 10.2 5 0 10.2 -5 B
+    tri 6.7 7.3 5 0 10.2 5 -5.6 7.3 5 B:0.7
+    tri -5.6 7.3 -5 0 10.2 -5 6.7 7.3 -5 B:0.7
+    tube 6.7 7.33 5 6.7 7.33 -5 0.1 4 B:0.7
+    box -1.5 9.75 -2.5 0.3 0.75 0.55 C8BCA4
+    box -1.5 10.58 -2.5 0.38 0.08 0.63 6A6660
+    box -1.5 9.75 2.5 0.3 0.75 0.55 C8BCA4
+    box -1.5 10.58 2.5 0.38 0.08 0.63 6A6660
+    windows -5 4 5 0 -1 10 2.2
+
+shape SARAJEVO_AUSTRIAN
+    # A house of the Austrian years on the main street: banded stucco, round headed top windows, a shallow red hipped roof.
+    box 0 6.9 0 6 6.9 5 A
+    casements 6 4.8 -5 0 1 10 5.6 4 2 1.05 1.9 F2EEE0 lit 0.3 head F2EEE0 sill F2EEE0
+    casements 6 10.6 -5 0 1 10 2.4 4 1 1.05 1.8 F2EEE0 lit 0.3
+    blob 6.05 12.75 -3.75 0.1 0.38 0.62 F2EEE0 plain
+    blob 6.05 12.75 -1.25 0.1 0.38 0.62 F2EEE0 plain
+    blob 6.05 12.75 1.25 0.1 0.38 0.62 F2EEE0 plain
+    blob 6.05 12.75 3.75 0.1 0.38 0.62 F2EEE0 plain
+    box 6.1 4.35 0 0.1 0.15 5 F2EEE0
+    box 6.1 10.45 0 0.1 0.13 5 F2EEE0
+    box 6.35 13.8 0 0.4 0.25 5 F2EEE0
+    box 6.55 7.9 0 0.55 0.1 1.5 D8CCB0
+    railing 7.08 8 -1.45 0 1 2.9 0.95 2E2E30
+    quad 6.3 14.05 5 6.3 14.05 -5 0 16.65 -5 0 16.65 5 B
+    quad -6.3 14.05 -5 -6.3 14.05 5 0 16.65 5 0 16.65 -5 B
+    tri 6.3 14.05 5 0 16.65 5 -6.3 14.05 5 A:0.85
+    tri -6.3 14.05 -5 0 16.65 -5 6.3 14.05 -5 A:0.85
+    box -2 15.8 -2.6 0.3 0.8 0.55 8A5040
+    box -2 16.68 -2.6 0.38 0.08 0.63 6A6660
+    box -2 15.8 2.6 0.3 0.8 0.55 8A5040
+    box -2 16.68 2.6 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 8.2
+
+shape BUCHAREST_PALAT
+    # A French-looking house of little Paris: pale stone, tall arched windows, a stone balcony, a glass awning and a slate mansard with round windows.
+    box 0 6.7 0 6 6.7 5 A
+    casements 6 5.2 -5 0 1 10 7.8 4 2 1.15 2.6 F6F2E6 lit 0.3 head F6F2E6 bar
+    blob 6.05 11.85 -3.75 0.1 0.4 0.68 F6F2E6 plain
+    blob 6.05 11.85 -1.25 0.1 0.4 0.68 F6F2E6 plain
+    blob 6.05 11.85 1.25 0.1 0.4 0.68 F6F2E6 plain
+    blob 6.05 11.85 3.75 0.1 0.4 0.68 F6F2E6 plain
+    box 6.45 8.5 0 0.45 0.14 2.7 F6F2E6
+    repeat 9 0 0 0.6
+    box 6.78 9 -2.4 0.08 0.4 0.08 F6F2E6
+    box 6.8 9.45 0 0.14 0.08 2.7 F6F2E6
+    box 6.08 9 -4.85 0.08 4.2 0.15 F6F2E6
+    box 6.08 9 4.85 0.08 4.2 0.15 F6F2E6
+    box 6.35 13.4 0 0.4 0.28 5 F6F2E6
+    quad 6 4.85 1.5 6 4.85 -1.5 7.3 4.3 -1.88 7.3 4.3 1.88 A8C8D0 glass
+    tube 6 4.87 -1.5 7.32 4.33 -1.88 0.05 4 26282A
+    tube 6 4.87 0 7.32 4.33 0 0.05 4 26282A
+    tube 6 4.87 1.5 7.32 4.33 1.88 0.05 4 26282A
+    tube 7.32 4.3 -1.88 7.32 4.3 1.88 0.05 4 26282A
+    tbox 0 13.65 0 6 5 0 16.65 0 4.3 5 B
+    box 0 16.75 0 4.1 0.1 5 B:0.8
+    box 5 15 -2.8 0.5 0.8 0.8 F6F2E6
+    hoop 5.55 15 -2.8 0.55 0.12 12 F6F2E6
+    box 5.52 15 -2.8 0.02 0.38 0.38 C lit
+    box 5 15 2.8 0.5 0.8 0.8 F6F2E6
+    hoop 5.55 15 2.8 0.55 0.12 12 F6F2E6
+    box 5.52 15 2.8 0.02 0.38 0.38 C lit
+    box 4.9 15.3 0 0.6 1.1 0.95 F6F2E6
+    box 5.52 15.2 0 0.02 0.8 0.5 C lit
+    tri 5.55 16.4 1.1 5.55 16.4 -1.1 5.55 17.3 0 F6F2E6
+    box -1.5 17.3 -3.8 0.3 0.7 0.55 E0D8C8
+    box -1.5 18.08 -3.8 0.38 0.08 0.63 6A6660
+    box -1.5 17.3 3.8 0.3 0.7 0.55 E0D8C8
+    box -1.5 18.08 3.8 0.38 0.08 0.63 6A6660
+    windows -6 4 5 0 -1 10 7.8
+
+shape BUCHAREST_CUPOLA
+    # A palace front with a corner-like tower: a tall slate cupola with a lantern over the middle bay.
+    box 0 6.5 0 6 6.5 5 A
+    casements 6 4.9 -5 0 1 3.2 7.6 2 2 0.95 2.4 F6F2E6 lit 0.3 head F6F2E6 sill F6F2E6
+    casements 6 4.9 1.8 0 1 3.2 7.6 2 2 0.95 2.4 F6F2E6 lit 0.3 head F6F2E6 sill F6F2E6
+    box 6.3 9 0 0.3 4.6 1.75 A
+    box 6.62 6.4 0 0.02 1.37 0.97 F6F2E6
+    box 6.65 6.4 0 0.02 1.25 0.85 C lit
+    box 6.68 6.4 0 0.01 1.25 0.04 F6F2E6
+    box 6.62 10 0 0.02 1.37 0.97 F6F2E6
+    box 6.65 10 0 0.02 1.25 0.85 C lit
+    box 6.68 10 0 0.01 1.25 0.04 F6F2E6
+    box 6.5 8.2 0 0.55 0.12 2 F6F2E6
+    railing 7.03 8.32 -1.95 0 1 3.9 0.95 26282A
+    box 6.35 13 0 0.4 0.28 5 F6F2E6
+    box 6.35 13.6 0 0.45 0.3 1.95 F6F2E6
+    tbox 0 13.25 0 6 5 0 15.65 0 4.4 5 B
+    box 0 15.75 0 4.2 0.1 5 B:0.8
+    cyl 4.8 13.8 0 1.75 1.75 1.9 8 F6F2E6
+    box 6.45 14.75 -0.6 0.03 0.6 0.3 C lit
+    box 6.45 14.75 0.6 0.03 0.6 0.3 C lit
+    dome 4.8 15.7 0 1.9 2.9 4A5660
+    cyl 4.8 18.4 0 0.45 0.45 0.9 6 F6F2E6
+    spire 4.8 19.3 0 0.5 1.8 6 4A5660
+    quad 6 4.85 -2.4 6 4.85 -4.4 7.3 4.3 -4.65 7.3 4.3 -2.15 A8C8D0 glass
+    tube 6 4.87 -4.4 7.32 4.33 -4.65 0.05 4 26282A
+    tube 6 4.87 -3.4 7.32 4.33 -3.4 0.05 4 26282A
+    tube 6 4.87 -2.4 7.32 4.33 -2.15 0.05 4 26282A
+    tube 7.32 4.3 -4.65 7.32 4.3 -2.15 0.05 4 26282A
+    windows -6 4 5 0 -1 10 7.4
+
+shape BUCHAREST_BLOCK
+    # A thirties apartment block of the boulevards: white balcony bands curving round a jutting middle, a stepped top.
+    box 0 10.5 0 6 10.5 5 A
+    casements 6 4.8 -5 0 1 10 15.6 4 5 1.6 1.7 8A8478 lit 0.3
+    box 6.55 7.75 0 0.55 0.3 2.6 F2EEE0
+    cyl 6.55 7.45 -2.6 0.55 0.55 0.6 8 F2EEE0
+    cyl 6.55 7.45 2.6 0.55 0.55 0.6 8 F2EEE0
+    box 6.55 10.85 0 0.55 0.3 2.6 F2EEE0
+    cyl 6.55 10.55 -2.6 0.55 0.55 0.6 8 F2EEE0
+    cyl 6.55 10.55 2.6 0.55 0.55 0.6 8 F2EEE0
+    box 6.55 13.95 0 0.55 0.3 2.6 F2EEE0
+    cyl 6.55 13.65 -2.6 0.55 0.55 0.6 8 F2EEE0
+    cyl 6.55 13.65 2.6 0.55 0.55 0.6 8 F2EEE0
+    box 6.55 17.05 0 0.55 0.3 2.6 F2EEE0
+    cyl 6.55 16.75 -2.6 0.55 0.55 0.6 8 F2EEE0
+    cyl 6.55 16.75 2.6 0.55 0.55 0.6 8 F2EEE0
+    box 6.2 4.4 0 0.22 0.14 5 F2EEE0
+    box 6.1 21 0 0.14 0.25 5 F2EEE0
+    box -0.6 22.3 0 4.6 1.1 3.6 A
+    windows 4 21.6 -3.6 0 1 7.2 1.4
+    box -0.6 23.55 0 4.9 0.14 3.9 F2EEE0
+    windows -6 4 5 0 -1 10 15
+
+shape BAKU_STONE_BALCONY
+    # A sandstone mansion of the oil years: arched windows in carved frames, deep stone balconies on corbels, a crested parapet.
+    box 0 7.2 0 6 7.2 5 A
+    casements 6 4.9 -5 0 1 10 8.8 4 2 1.1 2.7 E8D4AC lit 0.3 bar
+    blob 6.02 8.65 -3.75 0.12 0.45 0.75 E8D4AC plain
+    blob 6.02 8.65 -1.25 0.12 0.45 0.75 E8D4AC plain
+    blob 6.02 8.65 1.25 0.12 0.45 0.75 E8D4AC plain
+    blob 6.02 8.65 3.75 0.12 0.45 0.75 E8D4AC plain
+    blob 6.02 13.1 -3.75 0.12 0.45 0.75 E8D4AC plain
+    blob 6.02 13.1 -1.25 0.12 0.45 0.75 E8D4AC plain
+    blob 6.02 13.1 1.25 0.12 0.45 0.75 E8D4AC plain
+    blob 6.02 13.1 3.75 0.12 0.45 0.75 E8D4AC plain
+    box 6.6 9 -2.5 0.6 0.14 1.9 E8D4AC
+    tbox 6.1 8 -3.9 0.1 0.14 6.5 8.86 -3.9 0.5 0.16 D8BC8C
+    tbox 6.1 8 -2.5 0.1 0.14 6.5 8.86 -2.5 0.5 0.16 D8BC8C
+    tbox 6.1 8 -1.1 0.1 0.14 6.5 8.86 -1.1 0.5 0.16 D8BC8C
+    box 7.12 9.6 -2.5 0.07 0.46 1.9 D8BC8C
+    repeat 6 0 0 0.6
+    box 7.2 9.6 -4 0.02 0.3 0.14 8A6E48
+    box 7.12 10.14 -2.5 0.14 0.08 2 E8D4AC
+    box 6.6 9 2.5 0.6 0.14 1.9 E8D4AC
+    tbox 6.1 8 1.1 0.1 0.14 6.5 8.86 1.1 0.5 0.16 D8BC8C
+    tbox 6.1 8 2.5 0.1 0.14 6.5 8.86 2.5 0.5 0.16 D8BC8C
+    tbox 6.1 8 3.9 0.1 0.14 6.5 8.86 3.9 0.5 0.16 D8BC8C
+    box 7.12 9.6 2.5 0.07 0.46 1.9 D8BC8C
+    repeat 6 0 0 0.6
+    box 7.2 9.6 1 0.02 0.3 0.14 8A6E48
+    box 7.12 10.14 2.5 0.14 0.08 2 E8D4AC
+    box 6.09 9.3 -4.85 0.09 5 0.15 E8D4AC
+    box 6.09 9.3 0 0.09 5 0.15 E8D4AC
+    box 6.09 9.3 4.85 0.09 5 0.15 E8D4AC
+    box 6.08 4.4 0 0.08 0.15 5 E8D4AC
+    box 6.2 14.5 0 0.3 0.18 5 E8D4AC
+    box 5.8 15.1 0 0.2 0.5 5 A
+    repeat 7 0 0 1.6
+    tbox 5.8 15.6 -4.8 0.24 0.18 5.8 16.15 -4.8 0.05 0.05 E8D4AC
+    tri 6.05 15.5 2.2 6.05 15.5 -2.2 6.05 17 0 A
+    hoop 6.1 15.95 0 0.45 0.09 10 E8D4AC
+    windows -6 4 5 0 -1 10 8.8
+
+shape BAKU_WOOD_BAY
+    # A stone house with a long carved wooden gallery closed with glass, the old city's way of catching the sea wind.
+    box 0 5.6 0 6 5.6 5 A
+    casements 6 4.9 -5 0 1 1.6 5.6 1 2 0.85 1.9 E8D4AC lit 0.3 head E8D4AC
+    casements 6 4.9 3.4 0 1 1.6 5.6 1 2 0.85 1.9 E8D4AC lit 0.3 head E8D4AC
+    box 6.6 8.3 0 0.6 2 3.3 8A5A30
+    repeat 7 0 0 0.9
+    box 7.22 7.5 -2.7 0.02 0.62 0.33 C lit
+    repeat 7 0 0 0.9
+    box 7.22 9.35 -2.7 0.02 0.55 0.33 C lit
+    box 7.23 8.4 0 0.05 0.12 3.3 C89458
+    repeat 8 0 0 0.9
+    box 7.24 8.35 -3.15 0.06 1.9 0.07 C89458
+    tbox 6.1 5.4 -2.7 0.1 0.12 6.55 6.3 -2.7 0.55 0.14 6A4426
+    tbox 6.1 5.4 -0.9 0.1 0.12 6.55 6.3 -0.9 0.55 0.14 6A4426
+    tbox 6.1 5.4 0.9 0.1 0.12 6.55 6.3 0.9 0.55 0.14 6A4426
+    tbox 6.1 5.4 2.7 0.1 0.12 6.55 6.3 2.7 0.55 0.14 6A4426
+    tbox 6.6 10.3 0 0.8 3.5 6.1 11.1 0 0.1 3.3 6A4426
+    box 6.2 11.3 0 0.3 0.18 5 E8D4AC
+    box 5.8 11.9 0 0.2 0.5 5 A
+    repeat 7 0 0 1.6
+    tbox 5.8 12.4 -4.8 0.24 0.18 5.8 12.95 -4.8 0.05 0.05 E8D4AC
+    windows -6 4 5 0 -1 10 5.8
+
+shape BAKU_PALACE_FRONT
+    # A grand sandstone front: tall pilasters, a row of pointed niches and two small stone turrets at the roof.
+    box 0 8.1 0 6 8.1 5 A
+    casements 6 4.9 -5 0 1 10 10.6 5 3 0.95 2.3 E8D4AC lit 0.3 head E8D4AC sill E8D4AC
+    box 6.14 10.3 -4.82 0.14 6 0.18 E8D4AC
+    box 6.14 10.3 -3 0.14 6 0.18 E8D4AC
+    box 6.14 10.3 3 0.14 6 0.18 E8D4AC
+    box 6.14 10.3 4.82 0.14 6 0.18 E8D4AC
+    box 6.1 4.4 0 0.1 0.16 5 E8D4AC
+    box 6.45 8.2 0 0.45 0.12 2.6 E8D4AC
+    box 6.85 8.75 0 0.06 0.45 2.6 D8BC8C
+    box 6.2 16.3 0 0.3 0.2 5 E8D4AC
+    box 5.8 17 0 0.2 0.6 5 A
+    cyl 5.6 16.4 -3.9 0.85 0.85 2.8 8 A
+    cyl 5.6 19.2 -3.9 1 1 0.2 8 E8D4AC
+    dome 5.6 19.4 -3.9 0.85 1.3 D8BC8C
+    spire 5.6 20.6 -3.9 0.14 1 4 8A6E48
+    cyl 5.6 16.4 3.9 0.85 0.85 2.8 8 A
+    cyl 5.6 19.2 3.9 1 1 0.2 8 E8D4AC
+    dome 5.6 19.4 3.9 0.85 1.3 D8BC8C
+    spire 5.6 20.6 3.9 0.14 1 4 8A6E48
+    tri 6.05 17.5 1.8 6.05 17.5 -1.8 6.05 19.3 0 E8D4AC
+    windows -6 4 5 0 -1 10 10.6

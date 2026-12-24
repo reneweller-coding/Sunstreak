@@ -126,3 +126,12 @@ SLABS    | place:ZANZIBAR | C4BCA8 9C9480 | size=0.45
 SLABS    | place:ILHA_DE_MOCAMBIQUE | D4C8AC B4A88C | size=0.7
 TIMBER   | place:GANVIE | 8A6A48 5A4430 | size=0.4
 SLABS    | place:MARDIN | D8BC88 B89C68 | size=0.6
+
+# World cities B
+SLABS    | place:OSLO | ACA49C 8A827A | size=0.7
+SLABS    | place:REYKJAVIK | 9A9A98 7A7A7A | size=0.6
+SETTS    | place:WARSAW, place:RIGA, place:VILNIUS | A8A098 807870 | size=0.35
+SLABS    | place:LJUBLJANA | D4CCBA ACA490 | size=0.8
+SLABS    | place:BELGRADE, place:BUCHAREST | B8B2A8 969088 | size=0.5
+SETTS    | place:SARAJEVO | B4A890 887C68 | size=0.3
+CHECKER  | place:BAKU | D8C8A4 BCA884 | size=0.6

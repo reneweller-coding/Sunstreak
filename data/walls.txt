@@ -38,3 +38,8 @@ wall | country:ITALY | WINDOWS=5 GARDEN=2 PLAIN=2 ADVERT=1
 
 # Old towns G
 wall | place:RIO_NEGRO, place:TIERRA_DEL_FUEGO, place:NEWPORT, place:MYSTIC | WINDOWS=6 PLAIN=2
+
+# World cities B
+wall | place:REYKJAVIK | WINDOWS=4 FIGURES=2 WAVES=1 PLAIN=2
+wall | place:SARAJEVO | WINDOWS=5 PLAIN=3 IVY=2
+wall | place:BAKU | WINDOWS=6 PLAIN=2

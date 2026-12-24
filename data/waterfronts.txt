@@ -142,3 +142,12 @@ place:LAMU               | harbour | wall=C8BCA0 coping=E4DAC4 boats=OF_DHOW
 place:ZANZIBAR           | harbour | wall=D0C8B4 coping=ECE6D6 boats=OF_DHOW
 place:ILHA_DE_MOCAMBIQUE | promenade
 place:GANVIE             | harbour | rail=none tree=none width=4.5 wall=6A5038 coping=8A6A48 boats=OF_GANVIE_PIROGUE,OF_GANVIE_PIROGUE
+
+# World cities B
+place:OSLO           | harbour    | wall=8A4A38 coping=B8B0A0 boats=CANAL_SLOOP,CANAL_SLOOP,CANAL_BARGE
+place:REYKJAVIK      | harbour    | rail=painted paint=2A5A8A boats=BLUE_FISHING_TRAWLER
+place:WARSAW         | riverside  | tree=linden boats=CANAL_SLOOP
+place:RIGA           | promenade  | rail=iron tree=linden
+place:LJUBLJANA      | riverside  | rail=balustrade tree=plane coping=E0D8C4
+place:BELGRADE       | riverside  | tree=plane boats=CANAL_BARGE
+place:BAKU           | promenade  | rail=balustrade tree=palm width=9
