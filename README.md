@@ -174,7 +174,16 @@ Haussmann fronts in Paris, painted wooden houses in San Francisco, terraces in L
 Singapore, narrow tiled houses in Tokyo, chawls in Mumbai, and behind them high-rises of their own, stepped stone towers
 in New York, cross-shaped ones in Hong Kong, sails on the Gulf. The streets have the lamps, the cables, the trees and
 the pavement furniture of the country (`data/streetscape.txt`), and the shops on the ground floors carry a word of the
-country's language in its script, with awnings, doors and goods in front of the window (`data/shops.txt`).
+country's language in its script, with awnings, doors and goods in front of the window (`data/shops.txt`). Between the
+shops there are front doors, shutters, curtains and pots, behind lit windows there are rooms, and the end walls carry
+windows, murals or ivy (`data/walls.txt`). The pavements are laid as the country lays them (`data/pavements.txt`), side
+streets lead away between the houses, and before a landmark a square stays open. Eighty-six towns have houses and
+landmarks of their own, and most places in the country have villages along the road, built as their region builds.
+
+A town by the water has a waterfront (`data/waterfronts.txt`): canals with a second row of houses and humped bridges in
+Amsterdam and Copenhagen, mooring poles in Venice, sea walls, embankments, harbours with the boats of the region, and
+promenades with palms and beaches. The light and the haze differ between the parts of the world (`data/air.txt`), and on
+the dates of their festivals the towns hang out lights, flags and lanterns (`data/festivals.txt`).
 
 Places can be heard in passing (`data/sounds.txt`): bells, gongs and a distant call to prayer, street musicians, markets,
 vehicles and animals, different from country to country and by the time of day. All of it is synthesised and follows the
@@ -632,6 +641,14 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
 - `shops.txt`: the shops: the trades and the goods they put out, the words for them in each language, and how the shops of
   a country look (signs, colours, awnings, doors, shutters). `shop-words.txt` holds the words as filled letters; it is
   written by `tools/make_signs.py --shops`, run it after adding a word.
+- `pavements.txt`: what the pavements of the towns are laid with: KIND | WHERE | COLOUR COLOUR (| `kerb=`, `size=`), from
+  granite slabs and clinker to black and white waves, cement tiles and bare earth.
+- `walls.txt`: what a town house's end wall carries where it shows: windows, plain plaster, faded advertisements, murals,
+  painted tiles, ivy, with the shares of each by part of the world, country or place.
+- `waterfronts.txt`: the water side of the towns: WHERE | KIND | WORDS. The kinds are promenade, canal, lagoon, malecon,
+  riverside and harbour; the words set the railing, the trees, the width, the colours of the wall and the moored boats.
+- `air.txt`: the light and air of the regions: the tint and strength of the haze, how warm the sun and how deep the sky
+  is, how hard the light, by part of the world, climate, country, place, height and month.
 - `sounds.txt`: what can be heard in passing: SOUND | WHERE | PLACE | TIME | PER KM | LOUDNESS | REACH. The sounds are
   synthesised in `src/PlaceSynth.cpp` and `src/PlacePhrases.cpp`; `--sound-test` writes one to a file.
 - `verge.txt`: the plants of the verge and the water: grass tufts, wild flowers, heather, ferns, reeds, lilies, lotus,

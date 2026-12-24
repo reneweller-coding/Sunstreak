@@ -253,7 +253,9 @@ Now and then the sky has something to show: an airliner coming in to land low ac
 
 ## A living roadside
 
-Towns are built as each country builds. Closed rows of town houses stand along the pavements: Haussmann fronts with iron balconies in Paris, painted wooden houses with bay windows in San Francisco, brick terraces in London, shophouses in Bangkok and Singapore, narrow tiled houses in Tokyo, chawls in Mumbai. The high-rises behind them differ as well: stepped stone towers in New York, cross-shaped blocks in Hong Kong, sails on the Gulf, tiered spires in Moscow. The street has the lamps, the cables, the trees and the letter boxes of the country, and the shops carry a word of its language in its own script, with awnings, doors and goods in front of the window.
+Towns are built as each country builds. Closed rows of town houses stand along the pavements: Haussmann fronts with iron balconies in Paris, painted wooden houses with bay windows in San Francisco, brick terraces in London, shophouses in Bangkok and Singapore, narrow tiled houses in Tokyo, chawls in Mumbai. The high-rises behind them differ as well: stepped stone towers in New York, cross-shaped blocks in Hong Kong, sails on the Gulf, tiered spires in Moscow. The street has the lamps, the cables, the trees and the letter boxes of the country, and the shops carry a word of its language in its own script, with awnings, doors and goods in front of the window. Between the shops there are front doors, shutters, curtains and pots of flowers, and behind lit windows you look into rooms. Side streets lead away between the houses, the end walls carry windows, murals, painted tiles or ivy, and before a landmark a square stays open, so that you see it coming.
+
+Eighty-six towns have houses and landmarks of their own, from New York and Paris to Sanaa, Jaipur, Quito and Lhasa. A town by the water has a waterfront: canals with houses on both banks and humped bridges in Amsterdam and Copenhagen, mooring poles and gondolas in Venice, sea walls, embankments, harbours with the boats of the region, promenades with palms and beaches. Out in the country most places have villages along the road, with the houses and the churches, mosques or temples of their region.
 
 Some places can be heard in passing: church and temple bells, gongs, a distant call to prayer, street musicians, markets, trains, ferries, animals, wind and surf, different from country to country and by the time of day. They follow the effects volume.
 
@@ -293,7 +295,7 @@ SEASONS follows today's date (AS TODAY), turns a year every 400 km (AS YOU TRAVE
 
 [shot snow] Between the walls of snow in Aomori.
 
-On their dates, the festivals come:
+On their dates, the festivals come, and the towns dress for them with strings of lights, stars, flags, lanterns, stalls and decorated trees:
 
 [table festivals]
 
@@ -356,7 +358,7 @@ The settings and the records live in `%APPDATA%\Sunstreak\settings.ini` on Windo
 
 ## The data files
 
-The world lives in the folder `data` as plain text, built into the program: every place with its light, land, road and what stands beside it; the countries with their road customs; the route of the tour; the seas; the landmarks and creatures in a small shape language; the festivals, the climate, the roadside. `data/people.txt` dresses the pedestrians by country and region, `data/traffic.txt` says which everyday cars and paints are common where, `data/animals.txt` describes the animals, `data/architecture.txt` says how each country builds its towns, `data/streetscape.txt` how its streets look, `data/shops.txt` what its shops are called, `data/sounds.txt` what can be heard, `data/life.txt` says where the street and village life belongs and how often, `data/verge.txt` what grows beside the road by climate and season, and `data/crops.txt` the fields by country and month. Set the environment variable `SUNSTREAK_DATA` to a copy of the folder to try changes without building; F5 reads the files again while the game runs, F6 opens the landmark viewer, every landmark and creature alone under its place's sky.
+The world lives in the folder `data` as plain text, built into the program: every place with its light, land, road and what stands beside it; the countries with their road customs; the route of the tour; the seas; the landmarks and creatures in a small shape language; the festivals, the climate, the roadside. `data/people.txt` dresses the pedestrians by country and region, `data/traffic.txt` says which everyday cars and paints are common where, `data/animals.txt` describes the animals, `data/architecture.txt` says how each country builds its towns, `data/streetscape.txt` how its streets look, `data/shops.txt` what its shops are called, `data/pavements.txt` what the pavements are laid with, `data/walls.txt` what the end walls carry, `data/waterfronts.txt` how the towns meet the water, `data/air.txt` how the light and the haze of the regions differ, `data/sounds.txt` what can be heard, `data/life.txt` says where the street and village life belongs and how often, `data/verge.txt` what grows beside the road by climate and season, and `data/crops.txt` the fields by country and month. Set the environment variable `SUNSTREAK_DATA` to a copy of the folder to try changes without building; F5 reads the files again while the game runs, F6 opens the landmark viewer, every landmark and creature alone under its place's sky.
 
 ## The command line
 
