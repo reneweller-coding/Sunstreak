@@ -59,6 +59,12 @@ const std::vector<TrainLine> &trainLines()
         } );
 }
 
+bool trainRunsIn( const TrainLine &line, const BiomeDef &place )
+{
+    return place.m_country &&
+           std::find( line.m_countries.begin(), line.m_countries.end(), place.m_country ) != line.m_countries.end();
+}
+
 int trainErrors()
 {
     trainLines();
@@ -78,8 +84,7 @@ bool stageTrain( const Track &track, int stage, TrainStretch &out )
     const auto &lines = trainLines();
     int         line = -1;
     for ( size_t i = 0; i < lines.size() && line < 0; ++i )
-        if ( std::find( lines[i].m_countries.begin(), lines[i].m_countries.end(), place.m_country ) !=
-             lines[i].m_countries.end() )
+        if ( trainRunsIn( lines[i], place ) )
             line = static_cast<int>( i );
     if ( line < 0 ) return false;
     // A viaduct takes a row of a town's houses away: only where the trains run high through the towns.

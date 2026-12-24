@@ -86,6 +86,12 @@ const std::vector<SkyRule> &skyRules()
         } );
 }
 
+bool skyAt( const SkyRule &rule, BiomeE biome )
+{
+    return std::any_of( rule.m_where.begin(), rule.m_where.end(),
+                        [&]( const std::string &w ) { return placeIs( w, biome ); } );
+}
+
 int skyErrors()
 {
     skyRules();
@@ -100,9 +106,7 @@ bool stageSpectacle( const Track &track, int stage, SkyE &kind, double &at )
     if ( place.m_underwater || place.m_crossing != CrossingE::NONE ) return false;
     for ( const SkyRule &r : skyRules() )
     {
-        if ( std::none_of( r.m_where.begin(), r.m_where.end(),
-                           [&]( const std::string &w ) { return placeIs( w, biome ); } ) )
-            continue;
+        if ( !skyAt( r, biome ) ) continue;
         const uint64_t h =
             hash64( track.seed() * 8191 + static_cast<uint64_t>( stage ) * 29 + static_cast<uint64_t>( r.m_kind ) );
         if ( static_cast<float>( h % 1000 ) >= r.m_share * 1000.0f ) continue;

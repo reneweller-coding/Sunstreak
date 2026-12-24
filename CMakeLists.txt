@@ -94,8 +94,12 @@ if( SUNSTREAK_BIN_DIR )
 endif()
 
 enable_testing()
-add_executable( SunstreakTests tests/TestMain.cpp )
+add_executable( SunstreakTests tests/TestMain.cpp tests/RegionDump.cpp )
 target_link_libraries( SunstreakTests PRIVATE sunstreak_core )
+if( MSVC )
+    # The tests are one long main; what it calls needs more than the usual megabyte beside it.
+    target_link_options( SunstreakTests PRIVATE /STACK:16777216 )
+endif()
 add_test( NAME core COMMAND SunstreakTests )
 
 # Every file, class, function and member documented after the CGVR template (docs/STYLE.md), where Doxygen is found.

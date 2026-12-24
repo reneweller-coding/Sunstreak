@@ -42,6 +42,14 @@ struct TrainLine
 const std::vector<TrainLine> &trainLines();
 
 /**
+ * @brief Whether a line runs where a place lies.
+ * @param[in] line   the line
+ * @param[in] place  the place
+ * @return true if it does
+ */
+bool trainRunsIn( const TrainLine &line, const BiomeDef &place );
+
+/**
  * @brief How many lines of data/trains.txt were wrong.
  * @return the count
  */

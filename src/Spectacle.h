@@ -42,6 +42,14 @@ struct SkyRule
 const std::vector<SkyRule> &skyRules();
 
 /**
+ * @brief Whether a rule names a place.
+ * @param[in] rule   the rule
+ * @param[in] biome  the place
+ * @return true if it may happen there
+ */
+bool skyAt( const SkyRule &rule, BiomeE biome );
+
+/**
  * @brief How many lines of data/spectacles.txt were wrong (an unknown kind, country, region or place).
  * @return the count
  */

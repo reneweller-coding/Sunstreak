@@ -29,6 +29,7 @@
 #include "Phrases.h"
 #include "PlaceSounds.h"
 #include "PlateDraw.h"
+#include "RegionDump.h"
 #include "Police.h"
 #include "Race.h"
 #include "Records.h"
@@ -77,12 +78,15 @@ void check( bool ok, const char *what )
 }   // namespace
 
 /**
- * @brief Runs the tests.
+ * @brief Runs the tests; with "--regions FILE" it writes the dump of what the data decide instead.
+ * @param[in] argc  the number of arguments
+ * @param[in] argv  the arguments
  * @return the number of failures
  */
-int main()
+int main( int argc, char **argv )
 {
     using namespace sunstreak;
+    if ( argc == 3 && std::strcmp( argv[1], "--regions" ) == 0 ) return dumpRegions( argv[2] ) ? 0 : 1;
 
     {   // Equal seeds give equal tracks, different seeds different ones.
         Track a( 12345 ), b( 12345 ), c( 54321 );
