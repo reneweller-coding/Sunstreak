@@ -18,7 +18,7 @@ train under the Channel.
 
 **Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. Everything you see and hear is made by
 the program itself: the low-poly world, the sky, the stroke font, the engines and thirty-one radio stations that
-compose their music as you listen. No textures, no samples, no recordings: the game is one file of 10 MB.
+compose their music as you listen. No textures, no samples, no recordings: the game is one file of 18 MB.
 
 ![Tokyo at night: stage one of a world tour](docs/screenshots/tokyo-night.jpg)
 
@@ -63,17 +63,21 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   landmarks, houses, roadside stands and wildlife, its weather from thirty years of real climate (NASA POWER), its
   sun where it really stands, and its smog through the year.
 - **Every country drives its own way:** the side of the road, the markings, the signs (place names in their own
-  scripts too), the number plates, the speed cameras and tolls, the police in its livery, the ambulances, the traffic
+  scripts too), the speed cameras and tolls, the police in its livery, the ambulances, the traffic
   (Numbeo's index: scooter swarms, chaos, tractors, road trains), the road quality, and from OpenStreetMap the poles,
   lamps and guard rails of each place.
+- **Every town has a face of its own.** 155 towns with houses and landmarks that stand nowhere else, shops with signs in
+  the language of the place, its pavements, lamps and waterfront; in the country the villages of the region.
+- **Number plates** of the country, with its colours, bands and mixture of letters and digits, most of them with the code
+  of the town you drive through, at their true size.
 - **Real heights.** The road climbs and falls between the places to how high they really lie, from the Dead Sea
   400 m below the sea to the Himalaya above 5000 m. Twenty-eight legendary roads, from the Stelvio to the Road of
   Bones, each with its signature: the passes climb in numbered hairpins to the height on their sign.
 - **Two ways round the world.** The world tour follows the map from neighbour to neighbour; the random tour leaps to
   another part of the world after every stage, each country once a round. Between landmasses: a glass tunnel on the
   sea floor, a ferry, the car train.
-- **Traffic with mass.** Each country's everyday mix of cars and paints, and in many countries vehicles of their own
-  among them: taxis, minibuses, tuk-tuks, lorries, two-wheelers with a second rider or a load. In a crash scooters fall
+- **Traffic with mass.** Each country's everyday mix of cars and paints, its lorries, buses, taxis and tuk-tuks, and as
+  many two-wheelers as belong there, some with a second rider or a load. In a crash scooters fall
   and their riders come off, cars spin and stop with their hazard lights on, and the traffic brakes or goes round.
 - **Life on the road.** Hitchhikers and courier jobs, local heroes who challenge you in their own language, patrol
   cars that give chase, fast trains to race along their viaducts, airliners landing across the road, festivals from

@@ -572,6 +572,7 @@ shape LORRY_COTTON
 shape LORRY_SEA_FRUIT
     home fleet:SOUTHEAST_ASIA, fleet:SOUTH_ASIA
     drives 10 lorry pace 0.75 paint 2A6AC8,2A8A5A,D84A2A
+    drives 5 lorry pace 0.75 in fleet:SOUTH_ASIA
     # A six-wheeler with wooden sides, heaped with fruit.
     vehicle
     cabfront 0 1.6 2.45 1.05 0.85 0.7 A
@@ -851,8 +852,8 @@ shape LORRY_AF_LOGS
     tube 0.6 2 -6.2 0.6 2 2.6 0.6 10 8A4A32
     tube 0 2.95 -5.9 0 2.95 2.3 0.58 10 7A3E28
     mirrorx
-    tbox 0.6 1.6 -6.23 0.4 0.015 0.6 2.4 -6.23 0.4 0.015 C88A58
-    tbox 0 2.57 -5.93 0.38 0.015 0 3.33 -5.93 0.38 0.015 C88A58
+    tube 0.6 2 -6.23 0.6 2 -6.18 0.54 10 C88A58
+    tube 0 2.95 -5.93 0 2.95 -5.88 0.52 10 C88A58
     repeat 2 0 0 7.4
     tbox 0 1.18 -5.4 1.22 0.14 0 1.42 -5.4 1.22 0.14 3A3A3A
     mirrorx

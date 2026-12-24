@@ -774,7 +774,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
     if ( kind == 2 && place.m_country )
     {
         // A lorry of the place.
-        Rng rng( static_cast<uint64_t>( player.m_s ) );
+        Rng rng( static_cast<uint64_t>( player.m_s ) * 131 + static_cast<uint64_t>( id ) );
         if ( const int lorry = lorryPick( models, drivePlace( place, id, seg.m_lanes >= 3 ), rng ); lorry >= 0 ) model = lorry;
     }
     if ( model < 0 ) return;
