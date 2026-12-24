@@ -23,9 +23,9 @@ place HANOI | HANOI | VIETNAM | MIST | HANOI
     scatter PLASTIC_STOOL_STALL 0.012 2 10
     scatter SCOOTER_ROW 0.03 1 6
     scatter VIET_FLAG_POLE 0.006 3 14
-    landmark HANOI_RED_BRIDGE 16 22 1.2
+    landmark HANOI_RED_BRIDGE 36 40 1.6
     floating
-    landmark HANOI_LAKE_TOWER 18 28 1.7
+    landmark HANOI_LAKE_TOWER 36 42 2
     floating
     landmark HANOI_FLAG_TOWER 14 15 1.0
 
@@ -151,7 +151,7 @@ place KOLKATA | KOLKATA | INDIA | HAZE | WEST BENGAL
     scatter KOLKATA_TRAM 0.008 2 10
     scatter CHAI_STALL 0.008 1 7
     landmark KOLKATA_MEMORIAL 24 26 1.0
-    landmark KOLKATA_STEEL_BRIDGE 30 45 1.0
+    landmark KOLKATA_STEEL_BRIDGE 40 55 1.0
     floating
 
 place JAIPUR | JAIPUR | INDIA | GOLDEN | RAJASTHAN
