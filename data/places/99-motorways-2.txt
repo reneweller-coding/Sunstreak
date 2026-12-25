@@ -9,7 +9,6 @@ place MW_US_NJTP | NEW JERSEY TURNPIKE | USA | HAZE | NEW JERSEY
     drive 4 1.7 1.0 0
     bends 0.15 0.12 0.1
     gantries 900
-    lamps 45
     posts 0
     bridges 0.14 BEAM
     p BROADLEAF 0.09 18 120
@@ -92,7 +91,6 @@ place MW_US_I405 | INTERSTATE 405 | USA | HAZE | CALIFORNIA
     drive 4 1.8 1.0 0
     bends 0.2 0.2 0.15
     gantries 700
-    lamps 40
     posts 0
     bridges 0.12 BEAM
     p WAX_PALM 0.14 20 60
@@ -201,7 +199,6 @@ place MW_US_I35 | INTERSTATE 35 | USA | GOLDEN | TEXAS
     drive 4 1.5 1.0 0
     bends 0.1 0.1 0.08
     gantries 1100
-    lamps 50
     posts 0
     bridges 0.1 BEAM
     p BROADLEAF 0.08 26 160 0.7 1.1
@@ -233,7 +230,6 @@ place MW_CA_401 | HIGHWAY 401 | CANADA | MORNING | ONTARIO
     drive 4 1.8 0.98 1
     bends 0.12 0.12 0.08
     gantries 1100
-    lamps 50
     posts 0
     bridges 0.1 BEAM
     p BROADLEAF 0.09 18 140
@@ -676,7 +672,6 @@ place MW_JP_SHUTO | SHUTO EXPRESSWAY | JAPAN | HAZE | KANTO
     drive 4 1.8 1.0 1
     bends 0.35 0.35 0.15
     gantries 700
-    lamps 30
     posts 0
     bridges 0.3 SUSPENSION E8E8E8
     tunnels 0.12
@@ -754,7 +749,6 @@ place MW_TW_FWY1 | FREEWAY 1 | TAIWAN | DUSK
     drive 4 1.7 0.98 1
     bends 0.15 0.12 0.1
     gantries 900
-    lamps 40
     posts 0
     bridges 0.2 BEAM
     p PALM 0.05 18 90
@@ -1032,7 +1026,6 @@ place MW_TH_M7 | MOTORWAY 7 | THAILAND | TROPICAL | CHONBURI
     drive 4 1.6 0.96 9
     bends 0.1 0.08 0.08
     gantries 900
-    lamps 40
     posts 0
     bridges 0.12 BEAM
     p PALM 0.07 18 130
@@ -1177,7 +1170,6 @@ place MW_AU_PAC | PACIFIC MOTORWAY | AUSTRALIA | NOON | QUEENSLAND
     drive 4 1.7 0.98 6
     bends 0.2 0.18 0.15
     gantries 1000
-    lamps 45
     posts 0
     bridges 0.1 BEAM
     p EUCALYPTUS 0.16 18 130

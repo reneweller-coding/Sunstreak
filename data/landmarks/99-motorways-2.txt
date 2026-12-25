@@ -57,7 +57,7 @@ shape AM_US_STRIP
     text -11.55 3.6 10 0.9 2A6A3A PAWN
     car -9 0 -9 90 estate C8C8CC
     car -9 0 -3 90 pickup 8A2A20
-    car -9 0 6 90 saloon 2A4A7A
+    car -9 0 6 90 hatch 2A4A7A
     tube -6 0 20 -6 11 20 0.3 6 8A8E94
     box -6 12 20 0.35 1.6 2.6 F2E8C8
     text -5.6 12.4 20 1 C8281E DINER
@@ -65,9 +65,9 @@ shape AM_US_STRIP
 
 shape AM_US_REST_AREA
     # A state rest area: a brick house with a low roof, picnic shelters, a lorry and cars in the bays.
-    box 0 0.05 0 3 0.05 26 5A5A60
+    box 0 0.05 0 3 0.03 26 5A5A60
     box -12 1.8 -4 3.5 1.8 6 A85A40
-    hip -12 3.6 -4 4 6.6 1.4 0.6 5A4A3A
+    hip -12 3.64 -4 4 6.6 1.4 0.6 5A4A3A
     box -8.45 1.4 -4 0.04 1.3 0.9 2A3A4A glass
     text -8.4 3 -4 0.5 F2F2F2 REST AREA
     repeat 2 0 0 7
@@ -88,7 +88,7 @@ shape AM_US_FIREWORKS
     box -6 2.6 0 5 2.6 10 F2C81E
     gable -6 5.2 0 5 10 1.6 0.4 C8281E F2C81E
     text -0.96 3.4 0 1.9 C8281E FIREWORKS
-    box -0.96 1.2 0 0.04 1.2 1.2 3A2A1A
+    box -0.94 1.2 0 0.04 1.2 1.2 3A2A1A
     car 2 0 -7 0 pickup 2A4A7A
 
 shape AM_WAREHOUSE
@@ -287,7 +287,7 @@ shape AM_LATIN_TOLL
 
 shape AM_LATIN_POSTO
     # A lorry stop: fuel under a high roof, the tyre repair man, lorries nose to tail on the red earth.
-    box -4 0.05 0 5 0.05 24 A8603A
+    box -4 0.05 0 5 0.03 24 A8603A
     box -8 5.6 -6 4.5 0.4 7 E8C02A
     box -8 5.1 -6 4.4 0.1 6.9 2A6A3A
     tube -10 0 -11 -10 5.2 -11 0.25 6 8A8E94
@@ -301,8 +301,8 @@ shape AM_LATIN_POSTO
     text -13.9 3.2 -6 0.7 C8281E LANCHONETE
     box -13 1.4 12 2.5 1.4 3 5A7A8A
     text -10.4 2.4 12 0.55 F2F2F2 BORRACHARIA
-    repeat 4 0 0.34 0
-    tyre -9 0.45 15.5 0.55 0.3 10
+    repeat 3 0.34 0 0
+    tyre -9 0.57 15.5 0.55 0.3 10
     car -2 0 10 0 semi C8281E E8E4DC
     car -5.5 0 11 0 semi 2A5AB0 B8B8B0
     person -9 0 13 0 crouch man top tshirt 2A2A2A
@@ -321,9 +321,9 @@ shape AM_LATIN_BOARD
 
 shape AM_CN_SERVICE
     # A service area: a long hall under a dark tiled roof with red posts, coaches and lorries before it.
-    box -4 0.05 0 6 0.05 30 6A6A70
+    box -4 0.05 0 6 0.03 30 6A6A70
     box -18 3 0 5 3 16 E8E0D0
-    hip -18 6 0 6 17 2.6 1 3A4450
+    hip -18 6.04 0 6 17 2.6 1 3A4450
     box -12.9 2.2 0 0.05 1.6 15 2A3A4A glass
     repeat 9 0 0 3.8
     tube -12 0 -15.2 -12 6 -15.2 0.2 6 B02A20
@@ -340,7 +340,7 @@ shape AM_CN_SERVICE
 
 shape AM_JP_SERVICE
     # A Japanese service area: one great sweeping roof over the food hall, banners, vending machines.
-    box -3 0.05 0 5 0.05 28 5A5A62
+    box -3 0.05 0 5 0.03 28 5A5A62
     box -17 2.6 0 5 2.6 14 D8D4CC
     box -11.9 2.2 0 0.05 1.8 13 2A3A4A glass
     quad -8 5.4 -17 -8 5.4 17 -16 8.6 17 -16 8.6 -17 7A8A90
@@ -369,7 +369,7 @@ shape AM_JP_DECK
     repeat 5 0 0 30
     box -6 5.2 -60 1.1 5.2 1.4 90949A
     repeat 5 0 0 30
-    box -6 10 -60 4 0.45 1.6 90949A
+    box -6 9.96 -60 4 0.45 1.6 90949A
     car -4 11.55 -30 0 hatch C8C8CC
     car -4 11.55 8 0 saloon 1E1E1E
     car -8 11.55 30 180 minibus E8E8EC
@@ -380,7 +380,7 @@ shape AM_JP_DECK
 
 shape AM_KR_REST
     # A Korean rest area: a low house under a blue curved roof, snack stalls under its eaves, coaches.
-    box -3 0.05 0 5 0.05 26 62626A
+    box -3 0.05 0 5 0.03 26 62626A
     box -16 2.2 0 4 2.2 13 F2F0EA
     gable -16 4.4 0 4.6 13.6 2 0.7 2A5A9A F2F0EA
     repeat 4 0 0 5.6
@@ -395,7 +395,7 @@ shape AM_KR_REST
 
 shape AM_IN_DHABA
     # A dhaba behind the rail: a painted front, cots and tables, a tea pot on the fire, a lorry parked.
-    box -9 0.06 0 4 0.06 14 B89A72
+    box -9 0.05 0 4 0.03 14 B89A72
     box -14 1.7 0 2.5 1.7 8 F2C84A
     box -14 3.55 0 3 0.15 8.6 2A8A8A
     text -11.45 2.8 0 0.9 C8281E SHER DHABA
@@ -410,7 +410,7 @@ shape AM_IN_DHABA
     person -9.6 0 0 0 sit man top shirt 4A7AA8 hat turban E86A2A
     person -9 0 6 -30 crouch man top tshirt 8A2A20
     cyl -8.2 0 6.2 0.35 0.3 0.5 8 3A3A3C
-    car -4 0 16 0 decotruck E86A2A 2A8A4A
+    car -4 0 16 0 semi E86A2A F2C84A
 
 shape AM_IN_BOARD_TEA
     # A tall hoarding on bamboo-thin steel: a tea garden, a glass of chai.
@@ -433,7 +433,7 @@ shape AM_IN_BOARD_CEMENT
 
 shape AM_TOLL_PLAZA_END
     # A weigh and patrol post: a booth with a striped roof, cones, a tow truck waiting.
-    box 0 0.05 0 3 0.05 14 6A6A70
+    box 0 0.05 0 3 0.03 14 6A6A70
     box -2 1.4 0 1.4 1.4 2.2 F2F2EE
     box -0.55 1.7 0 0.02 0.5 1.8 2A3A4A glass
     box -1 3.1 0 3 0.18 3.4 E8C02A
@@ -445,7 +445,7 @@ shape AM_TOLL_PLAZA_END
 
 shape AM_GULF_STATION
     # A desert station: fuel under a flat white roof, a small mosque with its minaret, date palms round it.
-    box -6 0.05 0 7 0.05 22 8A8078
+    box -6 0.05 0 7 0.03 22 8A8078
     box -7 5 -8 4.5 0.45 7 F2F2EE
     box -7 4.5 -8 4.4 0.05 6.9 FFF4D8 glow
     box -2.45 5 -8 0.04 0.3 7 2A8A5A
@@ -500,7 +500,7 @@ shape AM_CARAVANSERAI
 
 shape AM_SEA_REST
     # A tropical rest stop: an open food hall under a wide tiled roof, plastic chairs, a small prayer house.
-    box -4 0.05 0 5 0.05 24 6A6A70
+    box -4 0.05 0 5 0.03 24 6A6A70
     repeat 6 0 0 4.4
     tube -10 0 -11 -10 3.6 -11 0.14 6 F2EAD8
     repeat 6 0 0 4.4
@@ -515,14 +515,14 @@ shape AM_SEA_REST
     person -12 0 -2.4 0 sit woman top shirt E8A0B0
     person -12 0 2.2 0 sit man top tshirt 2A5AB0
     box -13 1.6 19 2.6 1.6 2.8 F2F2EE
-    hip -13 3.2 19 3.2 3.4 1.6 0.4 2A7A5A
+    hip -13 3.24 19 3.2 3.4 1.6 0.4 2A7A5A
     dome -13 4.4 19 0.9 0.9 E8C02A
     car -3 0 -17 0 minibus C8C8CC
     car -3 0 10 0 pickup 8A2A20
 
 shape AM_AU_REST
     # An outback-style rest bay: a tin shelter, a rain water tank, a road train pulled off.
-    box -4 0.05 0 5 0.05 30 A87048
+    box -4 0.05 0 5 0.03 30 A87048
     repeat 2 0 0 4
     tube -10 0 8 -10 2.6 8 0.1 6 6A6E74
     repeat 2 0 0 4
@@ -540,7 +540,7 @@ shape AM_AU_REST
 
 shape AM_CA_CENTRE
     # A service centre of the big highway: a glass hall with a timber roof that rises to the road, pumps, the flag.
-    box -4 0.05 0 6 0.05 26 62626A
+    box -4 0.05 0 6 0.03 26 62626A
     box -18 2.6 0 5 2.6 12 C8CCD0
     box -12.9 2.4 0 0.05 2.2 11 2A4A5A glass
     quad -11 6.6 -13 -11 6.6 13 -24 5 13 -24 5 -13 9A6A3A
