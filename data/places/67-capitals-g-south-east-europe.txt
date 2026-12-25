@@ -53,6 +53,9 @@ place SKOPJE | SKOPJE | NORTH MACEDONIA | HAZE
     c 5A8A3A
     p CYPRESS 0.008 10 80
     c 2E4A30
+    landmark OW_SKOPJE_PORTA 30 48
+    landmark OW_SKOPJE_HAMAM 24 38
+    landmark OW_SKOPJE_WARRIOR 26 40
     scatter MARKET_STALL 0.012 2.5 5
     scatter COPPER_STALL 0.006 2.5 4
     scatter CAFE_TABLE_SET 0.01 2 4

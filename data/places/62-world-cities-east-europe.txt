@@ -27,6 +27,9 @@ place OSLO | OSLO | NORWAY | MORNING | OSLO
     c 2E5238
     p SAILBOAT 0.012 45 160
     floating
+    landmark OW_OSLO_PALACE 55 80
+    landmark OW_OSLO_AKERSHUS 50 75
+    landmark OW_OSLO_HOLMENKOLLEN 130 170
     scatter CAFE_TERRACE 0.012 2 4
     scatter STREET_CLOCK 0.004 1.5 3
     scatter BIKE_RACK_ROW 0.008 2 5
