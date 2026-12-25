@@ -562,3 +562,23 @@ napier grass | place:MOUNT_KENYA | all | sugar_cane | 0.35
 sisal | place:KILIFI_COAST | all | sisal | 0.8
 roses | place:NAIVASHA | all | roses | 0.6
 alfalfa | place:NAIVASHA | all | alfalfa | 0.3
+
+# --- Regions B
+potatoes and vegetables | place:ANTSIRABE | 6-10 | potatoes | 0.3
+cabbages | place:ANTSIRABE | 6-10 | cabbages | 0.2
+vines | place:BETSILEO | all | vines | 0.15
+cassava | place:ANDROY | all | cassava | 0.8
+millet | place:ANDROY | 2-5 | millet | 0.5
+vanilla | place:VANILLA_COAST | all | coffee_bushes | 0.5
+coffee | place:NOSY_BE | all | coffee_bushes | 0.2
+cane | place:NOSY_BE | all | sugar_cane | 0.5
+bananas | place:VANILLA_COAST, place:NOSY_BE, place:PANGALANES | all | bananas | 0.3
+sorghum | place:KARAMOJA | 6-10 | sorghum | 1.0
+bananas | place:BUGANDA | all | bananas | 1.0
+coffee | place:BUGANDA | all | coffee_bushes | 0.5
+cassava | place:BUGANDA, place:WEST_NILE | all | cassava | 0.5
+tobacco | place:WEST_NILE | 6-9 | tobacco | 0.8
+millet | place:WEST_NILE | 7-10 | millet | 0.6
+simsim | place:WEST_NILE | 9-11 | flax | 0.4
+tea | place:MULANJE | all | tea | 1.0
+pineapples | place:MULANJE | all | pineapples | 0.2

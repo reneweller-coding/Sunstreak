@@ -1,102 +1,227 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-b.txt).
 
 place ANTSIRABE | MERINA HIGHLANDS | MADAGASCAR | MORNING | VAKINANKARATRA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land A85430 6A8A3C 96602E
+    verge A84A28
+    water 8A8A6A
+    hills 34 14 10
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.65
+    p EUCALYPTUS 0.09 10 160
+    p PINE 0.02 20 180
+    p HOUSE 0.045 8 80
+    p CHURCH 0.002 30 90
+    p TERRACES 0.01 30 180
+    landmark RG_HOTEL_THERMES 70 130
+    landmark RG_BRICK_KILN 12 40
+    once 4
+    landmark RG_TEMPLE_MG 40 90
+    once 3
+    landmark RG_RICE_HEAP 10 30
+    once 4
 
 place BETSILEO | BETSILEO | MADAGASCAR | GOLDEN | FIANARANTSOA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 7A9A3C B07838 8A8A42
+    verge B06A34
+    water 8A9AA0
+    hills 46 22 14
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.65 0.6 0.55
+    fields 0.8
+    p TERRACES 0.03 20 180
+    p GRANITE_DOME 0.006 120 350
+    p PINE 0.02 30 180
+    p EUCALYPTUS 0.03 10 140
+    p HOUSE 0.025 8 80
+    p CHURCH 0.0015 30 90
+    landmark RG_GRANITE_BETSILEO 90 160
+    once 3
+    landmark RG_TEMPLE_MG 40 90
+    once 2
+    landmark RG_RICE_HEAP 10 30
+    once 4
+    landmark RG_WINE_STALL 8 12
+    once 3
 
 place ANDROY | ANDROY SPINY FOREST | MADAGASCAR | GOLDEN | ANDROY
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land C08050 B0743E D09C68
+    verge C87C48
+    hills 5 1 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.15
+    p SHRUB 0.22 3 90 0.5 1.2
+    c 6E7A52
+    p CACTUS 0.02 8 70
+    c 6A8A58
+    p BAOBAB 0.004 25 160 0.5 0.7
+    p HUT 0.035 8 70
+    landmark RG_TANDROY_TOMB 60 90
+    once 4
+    scatter RG_OCTOPUS_TREES 0.12 3 70
+    scatter RG_PEAR_HEDGE 0.03 4 16
+    landmark RG_WATER_DRUMS 8 18
+    once 3
+    landmark RG_ZEBU_WAGON 8 20
+    once 3
 
 place VANILLA_COAST | VANILLA COAST | MADAGASCAR | TROPICAL | SAVA
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    water 2A9AA8
+    land 2E7A34 3A8A2E A86A3E
+    verge B06438
+    hills 24 8 8
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
+    bends 0.55 0.5 0.4
     fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    p PALM 0.1 4 90
+    p JUNGLE_TREE 0.1 14 160
+    c 2E6A2A
+    p BANANA 0.08 4 50
+    p HUT 0.049 6 60
+    p CHURCH 0.001 30 90
+    p PEAK 0.004 500 800 1.4 2.2
+    c 2E5A42 4A7A52
+    landmark RG_VANILLA_SHED 60 90
+    once 3
+    scatter RG_VANILLA_VINES 0.03 4 25
+    scatter TRAVELLERS_PALM 0.015 6 50
+    landmark RG_CLOVE_MATS 8 16
+    once 4
+    landmark RG_SPICE_TABLE 8 12
+    once 3
 
 place NOSY_BE | NOSY BE | MADAGASCAR | TROPICAL | DIANA
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    water 18C0C8
+    land 6A9A3A 8A7A34 B85A30
+    verge C88850
+    hills 16 5 4
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    bends 0.55 0.5 0.3
+    fields 0.15
+    p PALM 0.12 4 90
+    p BROADLEAF 0.07 8 120
+    c 3E7A2E
+    p MANGROVE 0.012 40 160
+    p HUT 0.042 6 60
+    p MOSQUE 0.001 30 90
+    p SAILBOAT 0.02 50 250
+    c E8E0C8 2A6A9A
+    landmark RG_YLANG_STILL 60 100
+    once 3
+    scatter RG_YLANG_TREES 0.07 5 50
+    landmark RG_OUTRIGGER 10 40
+    once 4
+    landmark RG_SPICE_TABLE 8 12
+    once 3
 
 place PANGALANES | PANGALANES CANAL | MADAGASCAR | HAZE | ATSINANANA
-    land 6E9A48 62903E 82A452
+    sea 0 1 -1
+    fresh
+    water 6A5A3A
+    land 6E9A48 D0BC8A 82A452
+    verge D8C494
     hills 1 0 0 0.4
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
+    fields 0.3
     p REEDS 0.2 2 60
-    p PALM 0.07 6 120
+    p PALM 0.12 5 100
     p BROADLEAF 0.04 10 140
     c 4E8440
+    p HUT 0.049 6 50
+    p CHURCH 0.001 30 90
+    landmark RG_CANAL_LANDING 60 90
+    once 4
+    landmark RG_FISH_TRAPS 9 22
+    once 4
+    landmark RG_DUGOUTS 9 30
+    once 4
 
 place KARAMOJA | KARAMOJA | UGANDA | GOLDEN | MOROTO
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land C8AC64 B89A58 A87A48
+    verge B8804E
+    hills 8 2 3
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.12
+    p ACACIA 0.035 10 180
+    p SHRUB 0.12 3 80 0.4 0.9
+    c 8A8A54
+    p GRASS_TUFT 0.3 1 60
+    p HUT 0.031 12 100
+    p VOLCANO_CONE 0.004 500 800 0.7 1.1
+    c 5A6A7A 6A7A88
+    landmark RG_MANYATTA 60 100
+    once 4
+    landmark RG_ELDERS 9 20
+    once 3
+    landmark RG_WN_GRANARY 10 35
+    once 3
 
 place BUGANDA | BUGANDA | UGANDA | HAZE | MASAKA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4A9034 A8482A 58A038
+    verge B04A2A
+    hills 18 7 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.35
+    p BANANA 0.3 3 60
+    p BANANA 0.22 3 22
+    p BROADLEAF 0.08 7 150
+    c 34742C
+    p HOUSE 0.04 8 60
+    p CHURCH 0.0015 30 90
+    p MOSQUE 0.0008 30 90
+    landmark RG_EQUATOR_RINGS 60 62
+    landmark RG_MATOOKE_STALL 8 12
+    once 4
+    landmark RG_ROAST_STAND 8 10
+    once 3
+    landmark RG_TOMATO_STALL 8 12
+    once 3
 
 place WEST_NILE | WEST NILE | UGANDA | GOLDEN | ARUA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land A8A24C B4904E 8A9A40
+    verge A8603A
+    hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.55
+    p BROADLEAF 0.08 7 130
+    c 2E6428
+    p GRASS_TUFT 0.2 1 50
+    p HUT 0.063 7 70
+    p CHURCH 0.001 30 90
+    landmark RG_WN_BARN 60 90
+    once 4
+    landmark RG_TOBACCO_RACK 10 30
+    once 4
+    landmark RG_WN_GRANARY 10 30
+    once 4
 
 place MULANJE | MULANJE | MALAWI | MORNING | MULANJE
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 4E9234 62A23A 9A5A34
+    verge A8542E
+    hills 14 5 4
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.4 0.4 0.35
+    fields 0.75 3E8A2C 4A9A30 8A7A3A
+    p PEAK 0.01 500 800 0.9 1.5
+    c 6A6660 8A867C
+    p TEA_ROW 0.05 6 60
+    p BANANA 0.04 4 50
+    p EUCALYPTUS 0.04 15 150
+    p CEDAR 0.012 40 180
+    p HUT 0.042 7 60
+    p CHURCH 0.001 30 90
+    landmark RG_TEA_FACTORY 80 140
+    once 3
+    landmark RG_TEA_BUYING 9 20
+    once 3
+    landmark RG_CEDAR_STALL 8 12
+    once 3
+    landmark RG_PINEAPPLE_STALL 8 12
+    once 4

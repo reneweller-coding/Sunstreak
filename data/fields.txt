@@ -222,3 +222,15 @@ place:KERICHO                      | open      | 80-160  | 100-250 | 0.90 | trac
 place:MOUNT_KENYA                  | terraces  | 25-60   | 30-70   | 0.70 | none
 place:KILIFI_COAST                 | patchwork | 25-60   | 30-80   | 0.35 | trees
 place:NAIVASHA                     | patchwork | 40-80   | 60-120  | 0.55 | fence
+
+# --- Regions B
+place:ANTSIRABE                    | paddies   | 20-35   | 25-45   | 0.65 | bund
+place:BETSILEO                     | terraces  | 20-40   | 20-40   | 0.85 | bund
+place:ANDROY                       | patchwork | 20-40   | 25-50   | 0.15 | hedge
+place:VANILLA_COAST                | paddies   | 25-50   | 30-60   | 0.25 | trees
+place:NOSY_BE                      | patchwork | 30-60   | 40-80   | 0.20 | trees
+place:PANGALANES                   | paddies   | 20-40   | 25-50   | 0.25 | trees
+place:KARAMOJA                     | open      | 40-90   | 50-120  | 0.12 | none
+place:BUGANDA                      | patchwork | 20-40   | 25-50   | 0.35 | trees
+place:WEST_NILE                    | patchwork | 30-60   | 40-80   | 0.55 | none
+place:MULANJE                      | open      | 80-160  | 100-220 | 0.80 | track

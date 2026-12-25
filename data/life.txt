@@ -157,3 +157,12 @@ tea_picking | place:KERICHO | field | any | 0.3
 shepherd | place:MAASAI_STEPPE, place:TURKANA | field | any | 0.14 | animal=goat
 cattle_bath | place:NAIVASHA, place:KAGERA | water | any | 0.04 | fresh | animal=cow
 anglers | place:NAIVASHA, place:KAGERA, place:TURKANA, place:KILWA_COAST | water | any | 0.08
+
+# --- Regions B
+paddy | place:ANTSIRABE, place:BETSILEO | field | any | 0.25
+shepherd | place:KARAMOJA, place:ANDROY | field | any | 0.16 | animal=goat
+tea_picking | place:MULANJE | field | any | 0.25
+washing | place:PANGALANES | water | any | 0.14 | fresh
+anglers | place:PANGALANES, place:NOSY_BE | water | any | 0.10
+boat_launch | place:NOSY_BE, place:VANILLA_COAST | water | any | 0.06
+riders | place:MULANJE, place:WEST_NILE | field | any | 0.5 | option=bicycle

@@ -82,3 +82,6 @@ fresh 85 | place:SHENZHEN
 
 # --- Regions A
 walls dust 0.5 | place:MAASAI_STEPPE, place:TURKANA, place:SUKUMALAND, place:MBEYA_HIGHLANDS, place:MOUNT_KENYA
+
+# --- Regions B
+walls dust 0.5 | place:ANDROY, place:KARAMOJA, place:WEST_NILE, place:BUGANDA
