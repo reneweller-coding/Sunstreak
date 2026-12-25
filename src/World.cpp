@@ -3702,7 +3702,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 // Where data/traffic.txt speaks, the everyday cars are the region's, and so is its own models' share.
                 const EverydayData &traffic = everydayData();
                 const EverydayMix  *mix = rule.m_country && !models.m_parkedSizes.empty()
-                                              ? everydayMix( traffic, rule.m_country, signs.m_fleet )
+                                              ? everydayMix( traffic, rule.m_is )
                                               : nullptr;
                 const bool regional = locals > 0 && rule.m_country &&
                                       ( mix ? static_cast<float>( ( pick >> 20 ) % 100 ) < mix->m_local

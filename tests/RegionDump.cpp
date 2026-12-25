@@ -379,8 +379,7 @@ void dumpLand( Out &out, const BiomeDef &d, BiomeE b )
  */
 void dumpTraffic( Out &out, const BiomeDef &d, BiomeE b, const Models &models )
 {
-    const CountryInfo &country = countryInfo( d.m_country );
-    const EverydayMix *mix = everydayMix( everydayData(), d.m_country, country.m_fleet );
+    const EverydayMix *mix = everydayMix( everydayData(), d.m_is );
     if ( mix )
     {
         std::string text;

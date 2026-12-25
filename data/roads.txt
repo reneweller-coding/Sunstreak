@@ -309,3 +309,361 @@ plastic 15 | BELARUS
 plastic 10 | CZECHIA, FINLAND, SAN MARINO, SEYCHELLES
 plastic 5 | AUSTRIA, BAHRAIN, MONACO
 plastic 0 | ANDORRA, LIECHTENSTEIN, LUXEMBOURG, QATAR, SWITZERLAND
+
+# ---- Regions and places of the large countries (sources: research/clean-traffic.md) ----
+# The roads by state or province, never more than 1.5 steps from the country's.
+# India: MoRTH's road statistics (surfaced share) and what the drive shows
+quality 5.2 | region:INDIA/GUJARAT, DELHI, CHANDIGARH
+quality 5.0 | region:INDIA/TAMIL NADU, MAHARASHTRA, PUNJAB, HARYANA, GOA, PUDUCHERRY
+quality 3.8 | region:INDIA/BIHAR, JHARKHAND, LADAKH, SIKKIM
+quality 3.4 | region:INDIA/ARUNACHAL PRADESH, MANIPUR, MEGHALAYA, MIZORAM, NAGALAND, TRIPURA
+gravel 22 | region:INDIA/ARUNACHAL PRADESH, MANIPUR, MEGHALAYA, MIZORAM, NAGALAND, LADAKH
+# China: the densest expressway nets on the coast (MoT yearbook), thinner in the high west
+quality 5.6 | region:CHINA/JIANGSU, ZHEJIANG, GUANGDONG, SHANGHAI, BEIJING, TIANJIN, SHANDONG, HONG KONG, MACAU
+quality 4.2 | region:CHINA/GANSU, HEILONGJIANG, SHANXI, NINGXIA
+quality 3.8 | region:CHINA/TIBET, QINGHAI
+# USA: FHWA Highway Statistics HM-64 (roughness by state)
+quality 6.0 | region:USA/ALABAMA, GEORGIA, FLORIDA, IDAHO, INDIANA, WYOMING, NORTH DAKOTA, NEVADA, KANSAS, TENNESSEE, UTAH
+quality 4.5 | region:USA/RHODE ISLAND, CALIFORNIA, MASSACHUSETTS, HAWAII, NEW MEXICO
+quality 4.9 | region:USA/NEW YORK, NEW JERSEY, WISCONSIN, MICHIGAN, LOUISIANA, WEST VIRGINIA, MISSISSIPPI
+quality 4.2 | region:USA/PUERTO RICO
+# Brazil: CNT Pesquisa de Rodovias (general condition by state)
+quality 4.3 | region:BRAZIL/SAO PAULO
+quality 3.6 | region:BRAZIL/PARANA, SANTA CATARINA, RIO DE JANEIRO, ALAGOAS, FEDERAL DISTRICT, MATO GROSSO DO SUL
+quality 2.4 | region:BRAZIL/PARA, MARANHAO, PIAUI, RONDONIA, TOCANTINS, RORAIMA
+quality 1.9 | region:BRAZIL/ACRE, AMAZONAS, AMAPA
+gravel 30 | region:BRAZIL/ACRE, AMAZONAS, AMAPA, RORAIMA, PARA, TOCANTINS
+gravel 8 | region:BRAZIL/SAO PAULO, PARANA, SANTA CATARINA, RIO DE JANEIRO
+# Mexico: IMT's condition of the federal network
+quality 5.2 | region:MEXICO/AGUASCALIENTES, QUERETARO, NUEVO LEON, QUINTANA ROO, YUCATAN, SONORA, BAJA CALIFORNIA SUR, GUANAJUATO
+quality 3.5 | region:MEXICO/CHIAPAS, OAXACA, GUERRERO, TABASCO
+gravel 28 | region:MEXICO/CHIAPAS, OAXACA, GUERRERO
+# Russia: Rosstat, share of regional roads meeting the norm
+quality 4.0 | region:RUSSIA/CENTRAL RUSSIA
+quality 3.0 | region:RUSSIA/SIBERIA
+quality 2.6 | region:RUSSIA/FAR EAST
+gravel 35 | region:RUSSIA/FAR EAST
+gravel 22 | region:RUSSIA/SIBERIA
+# Indonesia: BPS, share of roads in steady condition by province
+quality 4.9 | region:INDONESIA/BALI, JAKARTA, YOGYAKARTA, CENTRAL JAVA, EAST JAVA
+quality 3.5 | region:INDONESIA/EAST NUSA TENGGARA, MALUKU, EAST KALIMANTAN, LAMPUNG, NGADA
+quality 2.8 | region:INDONESIA/HIGHLAND PAPUA, WEST PAPUA
+gravel 30 | region:INDONESIA/HIGHLAND PAPUA, WEST PAPUA, MALUKU, EAST NUSA TENGGARA, NGADA
+# Italy: ISTAT and ACI on road upkeep, north against south
+quality 5.2 | region:ITALY/TRENTINO, AOSTA VALLEY, FRIULI VENEZIA GIULIA
+quality 4.8 | region:ITALY/LOMBARDY, VENETO, EMILIA-ROMAGNA
+quality 3.6 | region:ITALY/SICILY, CALABRIA, BASILICATA, MOLISE
+quality 3.9 | region:ITALY/CAMPANIA, LAZIO, SARDINIA
+# Spain: AEC's road condition audit
+quality 6.1 | region:SPAIN/BASQUE COUNTRY, NAVARRE, MADRID
+quality 5.3 | region:SPAIN/EXTREMADURA, GALICIA, CASTILE-LA MANCHA, CANARY ISLANDS
+# Nigeria: FERMA and NBS road statistics, what every traveller sees
+quality 3.6 | region:NIGERIA/FEDERAL CAPITAL TERRITORY
+quality 2.0 | region:NIGERIA/BAYELSA, RIVERS, BORNO, TARABA, BENUE, ABIA
+# South Africa: SANRAL and the provinces' road condition reports
+quality 5.2 | region:SOUTH AFRICA/WESTERN CAPE, GAUTENG
+quality 3.6 | region:SOUTH AFRICA/EASTERN CAPE, FREE STATE, NORTH WEST
+gravel 22 | region:SOUTH AFRICA/EASTERN CAPE, NORTH WEST, LIMPOPO
+# Pakistan: NHA's and the provinces' road figures
+quality 5.0 | region:PAKISTAN/ISLAMABAD
+quality 4.4 | region:PAKISTAN/PUNJAB
+quality 2.9 | region:PAKISTAN/BALOCHISTAN, ZIARAT, GILGIT-BALTISTAN
+gravel 30 | region:PAKISTAN/BALOCHISTAN, ZIARAT, GILGIT-BALTISTAN
+# Turkey: KGM, more divided road in the west
+quality 5.6 | region:TURKEY/MARMARA
+quality 4.4 | region:TURKEY/EASTERN ANATOLIA, SOUTHEASTERN ANATOLIA
+# Iran: RMTO's network figures
+quality 4.5 | region:IRAN/TEHRAN, ISFAHAN, QOM
+quality 3.2 | region:IRAN/SISTAN AND BALUCHESTAN, KURDISTAN, LORESTAN, BAKHTIARI
+# Argentina: FADEEAC and the federal road council, condition by province
+quality 4.5 | region:ARGENTINA/BUENOS AIRES CITY, SAN LUIS, CORDOBA, MENDOZA
+quality 3.0 | region:ARGENTINA/CHACO, FORMOSA, SANTIAGO DEL ESTERO, SANTA CRUZ, CHUBUT
+# Colombia: INVIAS state of the network
+quality 3.9 | region:COLOMBIA/ANTIOQUIA, QUINDIO, BOGOTA
+quality 2.5 | region:COLOMBIA/CHOCO, LA GUAJIRA, NARINO, CASANARE
+gravel 35 | region:COLOMBIA/CHOCO, LA GUAJIRA, CASANARE, META
+# Peru: MTC, paved share by region
+quality 3.6 | region:PERU/LIMA, ICA, LA LIBERTAD, AREQUIPA
+quality 2.4 | region:PERU/LORETO, MADRE DE DIOS, AMAZONAS, AYACUCHO
+gravel 40 | region:PERU/LORETO, MADRE DE DIOS, AMAZONAS
+# Vietnam: the deltas and cities against the far northern mountains
+quality 4.0 | region:VIETNAM/HANOI, HO CHI MINH, DA NANG, HAI PHONG, QUANG NINH
+quality 2.8 | region:VIETNAM/HA GIANG, LAO CAI, GIA LAI
+# Thailand: Department of Highways, little between them
+quality 4.9 | region:THAILAND/BANGKOK, CHONBURI
+quality 3.9 | region:THAILAND/PATTANI, BURIRAM
+# Philippines: DPWH road condition by region
+quality 4.1 | region:PHILIPPINES/CEBU, DAVAO, METRO MANILA, PAMPANGA, ILOCOS
+quality 3.0 | region:PHILIPPINES/SAMAR, IFUGAO, SURIGAO
+gravel 25 | region:PHILIPPINES/SAMAR, IFUGAO, BUKIDNON
+# Egypt: GARBLT's new desert highways against the delta's lanes
+quality 5.5 | region:EGYPT/SOUTH SINAI, CAIRO, GIZA
+quality 4.4 | region:EGYPT/TANTA, MINYA, NEW VALLEY
+# Morocco: the motorway coast and the mountains
+quality 5.2 | region:MOROCCO/RABAT-SALE, CASABLANCA, TANGIER-TETOUAN
+quality 4.1 | region:MOROCCO/CHEFCHAOUEN, ZAGORA, DRAA-TAFILALET
+# Germany: BASt's condition survey of the federal roads by Land
+quality 4.8 | region:GERMANY/NORTH RHINE-WESTPHALIA, BERLIN, BREMEN, RHINELAND-PALATINATE, SAARLAND
+quality 5.6 | region:GERMANY/BAVARIA, BRANDENBURG, THURINGIA, MECKLENBURG-VORPOMMERN
+# France: the national road observatory, little between them
+quality 5.0 | region:FRANCE/CORSICA, HAUTS-DE-FRANCE
+quality 5.6 | region:FRANCE/OCCITANIE, NOUVELLE-AQUITAINE, BRITTANY
+# England: the Department for Transport's road condition by region
+quality 5.1 | region:ENGLAND/NORTH EAST
+quality 4.6 | region:ENGLAND/LONDON, SOUTH WEST, EAST OF ENGLAND
+# Canada: frost and permafrost (CAA's worst roads)
+quality 4.5 | region:CANADA/QUEBEC, MANITOBA, NEWFOUNDLAND AND LABRADOR, NOVA SCOTIA
+quality 4.0 | region:CANADA/NORTHWEST TERRITORIES, NUNAVUT, YUKON
+quality 5.4 | region:CANADA/ALBERTA, BRITISH COLUMBIA
+gravel 35 | region:CANADA/NORTHWEST TERRITORIES, NUNAVUT, YUKON
+# Australia: the outback's unsealed share
+quality 5.3 | region:AUSTRALIA/AUSTRALIAN CAPITAL TERRITORY, VICTORIA
+quality 4.4 | region:AUSTRALIA/NORTHERN TERRITORY, TASMANIA
+gravel 28 | region:AUSTRALIA/NORTHERN TERRITORY
+# Kazakhstan: share of local roads in good repair
+quality 4.2 | region:KAZAKHSTAN/ASTANA, ALMATY, SHYMKENT
+quality 2.9 | region:KAZAKHSTAN/ATYRAU, MANGYSTAU, KYZYLORDA, ZHETYSU
+# Bangladesh: the delta and the hills
+quality 2.7 | region:BANGLADESH/BANDARBAN, BARISAL, SIRAJGANJ
+# Tanzania and Kenya: the trunk roads against the far districts
+quality 4.4 | region:TANZANIA/DAR ES SALAAM, ARUSHA, KILIMANJARO
+quality 3.2 | region:TANZANIA/LINDI, BUKOBA, MARA, MANYARA
+quality 4.6 | region:KENYA/NAIROBI, NAKURU, NYERI, KERICHO
+quality 2.8 | region:KENYA/LODWAR, SAMBURU, LAMU
+gravel 55 | region:KENYA/LODWAR, SAMBURU, NAROK
+# Ethiopia
+quality 3.8 | region:ETHIOPIA/ADDIS ABABA
+quality 2.4 | region:ETHIOPIA/SOMALI, AFAR, JINKA, SOUTH WEST ETHIOPIA
+# DR Congo: paved road is found mostly round the capital and the mines
+quality 3.0 | region:DR CONGO/KINSHASA, KONGO CENTRAL
+quality 2.6 | region:DR CONGO/HAUT-KATANGA, LUALABA
+quality 1.6 | region:DR CONGO/EQUATEUR, TSHOPO, KWILU, ITURI, KASAI-CENTRAL, KASAI ORIENTAL
+# Saudi Arabia: the plains' motorways, the mountains of the south west
+quality 5.6 | region:SAUDI ARABIA/RIYADH, EASTERN PROVINCE, QASSIM
+quality 4.6 | region:SAUDI ARABIA/ASIR, JAZAN
+# Iraq: the Kurdistan highlands keep their roads better
+quality 3.4 | region:IRAQ/ERBIL, RAWANDUZ
+quality 2.3 | region:IRAQ/BASRA, ANBAR, DHI QAR, NINEVEH
+# Malaysia: the peninsula against Borneo
+quality 5.6 | region:MALAYSIA/KUALA LUMPUR, PENANG
+quality 4.2 | region:MALAYSIA/SABAH, SIBU
+# Myanmar, Venezuela, Bolivia, Chile
+quality 3.6 | region:MYANMAR/NAYPYIDAW
+quality 3.0 | region:MYANMAR/YANGON, MANDALAY
+quality 1.8 | region:MYANMAR/KACHIN, MINDAT, RAKHINE
+quality 3.0 | region:VENEZUELA/CARACAS, ARAGUA, CARABOBO
+quality 2.1 | region:VENEZUELA/BARINAS, BOLIVAR, SUCRE
+quality 3.9 | region:BOLIVIA/SANTA CRUZ, COCHABAMBA
+quality 2.8 | region:BOLIVIA/POTOSI, ORURO
+quality 5.6 | region:CHILE/SANTIAGO, VALPARAISO, O'HIGGINS
+quality 4.2 | region:CHILE/AYSEN, MAGALLANES
+gravel 40 | region:CHILE/AYSEN
+# The other countries with regions: where the capital's roads and the far districts' differ plainly
+quality 4.7 | region:POLAND/SILESIA, GREATER POLAND, LESSER POLAND, MASOVIA
+quality 3.9 | region:POLAND/WARMIA-MASURIA, LUBLIN, BIALYSTOK
+quality 2.6 | region:MADAGASCAR/ANALAMANGA, VAKINANKARATRA
+quality 1.5 | region:MADAGASCAR/ANDROY, MELAKY, SAVA
+quality 4.0 | region:UKRAINE/KYIV, ZAKARPATTIA
+quality 3.1 | region:UKRAINE/KHERSON, ZHYTOMYR
+quality 3.8 | region:UZBEKISTAN/SAMARQAND, BUKHARA
+quality 3.0 | region:UZBEKISTAN/SURKHANDARYA, MOYNAQ
+quality 4.4 | region:MONGOLIA/ULAANBAATAR
+quality 2.4 | region:MONGOLIA/BAYAN-OLGII, KHATGAL, ARKHANGAI
+quality 3.4 | region:ANGOLA/LUANDA, BENGUELA
+quality 1.8 | region:ANGOLA/LUNDA SUL, MALANJE
+quality 3.6 | region:IVORY COAST/ABIDJAN, YAMOUSSOUKRO
+quality 2.3 | region:IVORY COAST/MONTAGNES, KORHOGO
+quality 3.2 | region:CAMEROON/LITTORAL, CENTRE
+quality 1.9 | region:CAMEROON/RHUMSIKI, FAR NORTH, SOUTHWEST
+quality 2.9 | region:MOZAMBIQUE/MAPUTO, GAZA
+quality 1.9 | region:MOZAMBIQUE/NIASSA, CABO DELGADO, ZAMBEZIA
+quality 4.6 | region:ZAMBIA/LUSAKA, SOUTHERN
+quality 3.4 | region:ZAMBIA/LUAPULA, MONGU, NORTHERN
+quality 3.0 | region:SUDAN/KHARTOUM
+quality 1.8 | region:SUDAN/CENTRAL DARFUR, NORTH KORDOFAN
+quality 3.2 | region:MALI/BAMAKO
+quality 2.0 | region:MALI/KIDAL, TIMBUKTU, BANDIAGARA
+quality 2.6 | region:CHAD/NDJAMENA
+quality 1.4 | region:CHAD/TIBESTI, ENNEDI, SALAMAT
+quality 3.0 | region:NIGER/NIAMEY
+quality 3.6 | region:BURKINA FASO/CENTRE
+quality 2.3 | region:BURKINA FASO/SAHEL, CASCADES
+quality 2.6 | region:AFGHANISTAN/KABUL, HERAT
+quality 1.5 | region:AFGHANISTAN/BADAKHSHAN, NURISTAN, BAMIYAN
+quality 4.6 | region:ALGERIA/ALGIERS, ORAN
+quality 3.4 | region:ALGERIA/ILLIZI, TAMANRASSET, BECHAR
+quality 4.0 | region:ECUADOR/PICHINCHA, GUAYAS
+quality 3.0 | region:ECUADOR/NAPO, ORELLANA
+quality 4.6 | region:UGANDA/MASAKA, KABALE
+quality 2.8 | region:UGANDA/MOROTO, ARUA
+quality 3.4 | region:CONGO/BRAZZAVILLE, POINTE-NOIRE
+quality 4.0 | region:ZIMBABWE/HARARE
+quality 2.6 | region:PARAGUAY/BOQUERON
+quality 3.2 | region:PARAGUAY/ASUNCION, ALTO PARANA
+quality 2.4 | region:GUINEA/CONAKRY
+quality 1.8 | region:GUINEA/NZEREKORE, LABE
+quality 2.5 | region:YEMEN/ADEN, SANAA
+quality 1.5 | region:YEMEN/SOCOTRA
+quality 3.0 | region:PAPUA NEW GUINEA/PORT MORESBY
+quality 1.5 | region:PAPUA NEW GUINEA/WESTERN, WEWAK
+
+# ---- How busy: the big cities against the open land (TomTom and Numbeo city traffic indices) ----
+traffic 270 | place:DELHI, MUMBAI, BANGALORE, KOLKATA, PUNE
+traffic 120 | region:INDIA/LADAKH, SIKKIM, ARUNACHAL PRADESH, MIZORAM, NAGALAND, ANDAMAN AND NICOBAR, HIMACHAL PRADESH
+traffic 190 | place:BEIJING, SHANGHAI, SHENZHEN, CHONGQING
+traffic 90 | region:CHINA/TIBET, QINGHAI, GANSU, INNER MONGOLIA, XINJIANG
+traffic 210 | place:NEW_YORK, LA_FREEWAY, HOUSTON, CHICAGO, ATLANTA, MIAMI
+traffic 100 | region:USA/WYOMING, MONTANA, NORTH DAKOTA, SOUTH DAKOTA, VERMONT, MAINE, IDAHO, NEBRASKA, WEST VIRGINIA, ALASKA
+traffic 230 | place:SAO_PAULO
+traffic 110 | region:BRAZIL/ACRE, RORAIMA, AMAPA, TOCANTINS, RONDONIA
+traffic 240 | place:MEXICO_CITY
+traffic 220 | place:MOSCOW
+traffic 110 | region:RUSSIA/FAR EAST
+traffic 270 | place:JAKARTA
+traffic 110 | region:INDONESIA/HIGHLAND PAPUA, WEST PAPUA, MALUKU, EAST NUSA TENGGARA, NGADA
+traffic 170 | place:ROME, NAPLES, MILAN
+traffic 80 | region:ITALY/BASILICATA, MOLISE, SARDINIA
+traffic 130 | place:MADRID, BARCELONA
+traffic 70 | region:SPAIN/EXTREMADURA, CASTILE AND LEON, CASTILE-LA MANCHA
+traffic 390 | place:LAGOS
+traffic 160 | region:NIGERIA/TARABA, SOKOTO, KATSINA, BAUCHI
+traffic 120 | region:SOUTH AFRICA/NORTHERN CAPE, FREE STATE, LIMPOPO
+traffic 230 | place:KARACHI, LAHORE
+traffic 90 | region:PAKISTAN/GILGIT-BALTISTAN, BALOCHISTAN, ZIARAT
+traffic 280 | place:ISTANBUL
+traffic 260 | place:TEHRAN
+traffic 250 | place:BOGOTA
+traffic 260 | place:LIMA
+traffic 270 | place:BANGKOK, MANILA, CAIRO, NAIROBI
+traffic 80 | region:GERMANY/MECKLENBURG-VORPOMMERN, THURINGIA, SAXONY-ANHALT
+traffic 180 | place:PARIS, LONDON
+traffic 80 | region:FRANCE/CORSICA, BOURGOGNE-FRANCHE-COMTE
+traffic 90 | region:CANADA/NORTHWEST TERRITORIES, NUNAVUT, YUKON, PRINCE EDWARD ISLAND, SASKATCHEWAN, NEWFOUNDLAND AND LABRADOR
+traffic 90 | region:AUSTRALIA/NORTHERN TERRITORY, TASMANIA
+traffic 90 | region:JAPAN/SHIKOKU, HOKKAIDO
+traffic 170 | place:TOKYO
+traffic 190 | place:ALMATY
+traffic 90 | region:KAZAKHSTAN/MANGYSTAU, KYZYLORDA, KOSTANAY, KATON-KARAGAY
+traffic 100 | region:MONGOLIA/BAYAN-OLGII, KHATGAL, ARKHANGAI, OMNOGOVI
+traffic 260 | place:ULAANBAATAR
+traffic 80 | region:CHILE/AYSEN, MAGALLANES
+
+# ---- Dirty air and litter: CPCB, China's MEE, US EPA, ISPRA/Legambiente, and Numbeo's city indices ----
+# India: CPCB's air and the Swachh Survekshan city ranking (collection and sweeping)
+pollution 88 | region:INDIA/BIHAR, UTTAR PRADESH, DELHI
+pollution 80 | region:INDIA/HARYANA, PUNJAB, WEST BENGAL, JHARKHAND
+pollution 65 | region:INDIA/KARNATAKA, TAMIL NADU, ANDHRA PRADESH, TELANGANA, MADHYA PRADESH, GUJARAT, CHHATTISGARH
+pollution 50 | region:INDIA/KERALA, GOA, PUDUCHERRY, HIMACHAL PRADESH, MEGHALAYA, CHANDIGARH
+pollution 35 | region:INDIA/SIKKIM, MIZORAM, LADAKH, ANDAMAN AND NICOBAR, ARUNACHAL PRADESH
+pollution 45 | place:INDORE, MYSURU
+pollution 50 | place:SURAT, BHOPAL
+pollution 90 | place:PATNA
+# China: MEE's yearly air ranking of the provinces
+pollution 83 | region:CHINA/HEBEI, SHANXI, HENAN, SHANDONG, SHAANXI, TIANJIN
+pollution 62 | region:CHINA/FUJIAN, YUNNAN, GUIZHOU, GUANGDONG, GUANGXI, ZHEJIANG
+pollution 40 | region:CHINA/HAINAN, TIBET
+# USA: EPA's air trends
+pollution 45 | region:USA/CALIFORNIA, NEW YORK, NEW JERSEY, LOUISIANA, TEXAS, PUERTO RICO
+pollution 22 | region:USA/VERMONT, MAINE, NEW HAMPSHIRE, MONTANA, WYOMING, SOUTH DAKOTA, NORTH DAKOTA, IDAHO
+# Brazil: CETESB and IBGE's sanitation survey
+pollution 65 | region:BRAZIL/SAO PAULO, RIO DE JANEIRO, PARA, AMAZONAS, MARANHAO
+pollution 42 | region:BRAZIL/SANTA CATARINA, PARANA, RIO GRANDE DO SUL, FEDERAL DISTRICT, TOCANTINS
+pollution 70 | region:MEXICO/MEXICO CITY, MEXICO STATE, NUEVO LEON
+pollution 45 | region:MEXICO/YUCATAN, CAMPECHE, BAJA CALIFORNIA SUR, NAYARIT, COLIMA
+pollution 70 | region:RUSSIA/URALS, SIBERIA
+pollution 48 | region:RUSSIA/FAR EAST, NORTHWEST RUSSIA, NORTH CAUCASUS
+# Indonesia: KLHK's environmental quality index and the Adipura clean city awards
+pollution 74 | region:INDONESIA/JAKARTA, WEST JAVA, BANTEN
+pollution 52 | region:INDONESIA/BALI, ACEH, WEST SUMATRA, SOUTH SULAWESI
+pollution 40 | region:INDONESIA/MALUKU, WEST PAPUA, HIGHLAND PAPUA, EAST NUSA TENGGARA, NGADA
+pollution 55 | place:SURABAYA
+# Italy: ISPRA's air (the Po valley's haze) and Legambiente's Ecosistema Urbano
+pollution 58 | region:ITALY/LOMBARDY, VENETO, EMILIA-ROMAGNA, PIEDMONT, CAMPANIA
+pollution 28 | region:ITALY/TRENTINO, AOSTA VALLEY, SARDINIA
+pollution 36 | region:ITALY/UMBRIA, MARCHE, ABRUZZO, MOLISE, BASILICATA
+pollution 24 | region:SPAIN/GALICIA, CANTABRIA, EXTREMADURA, NAVARRE, CANARY ISLANDS, BALEARIC ISLANDS
+pollution 40 | region:SPAIN/CATALONIA, MADRID
+pollution 90 | region:NIGERIA/LAGOS, RIVERS, ANAMBRA, ABIA, KANO
+pollution 70 | region:NIGERIA/FEDERAL CAPITAL TERRITORY, PLATEAU, TARABA, BAUCHI
+pollution 68 | region:SOUTH AFRICA/MPUMALANGA, GAUTENG
+pollution 40 | region:SOUTH AFRICA/WESTERN CAPE, NORTHERN CAPE, EASTERN CAPE
+pollution 85 | region:PAKISTAN/PUNJAB
+pollution 50 | region:PAKISTAN/ISLAMABAD
+pollution 35 | region:PAKISTAN/GILGIT-BALTISTAN
+pollution 75 | region:TURKEY/MARMARA
+pollution 50 | region:TURKEY/BLACK SEA
+pollution 85 | region:IRAN/TEHRAN, KHUZESTAN, ISFAHAN
+pollution 60 | region:IRAN/GILAN, GOLESTAN, KURDISTAN, LORESTAN, BAKHTIARI
+pollution 62 | region:ARGENTINA/BUENOS AIRES CITY, BUENOS AIRES
+pollution 28 | region:ARGENTINA/CHUBUT, SANTA CRUZ, TIERRA DEL FUEGO, NEUQUEN, LA PAMPA
+pollution 70 | region:COLOMBIA/BOGOTA, VALLE DEL CAUCA, ANTIOQUIA
+pollution 45 | region:COLOMBIA/QUINDIO, BOYACA, CASANARE, META, CHOCO
+pollution 88 | region:PERU/LIMA
+pollution 55 | region:PERU/ANCASH, CAJAMARCA, MADRE DE DIOS
+pollution 60 | region:VIETNAM/DA NANG, THUA THIEN HUE, QUANG NAM, QUANG BINH, HA GIANG
+pollution 55 | region:THAILAND/PHANG NGA, SURAT THANI, CHIANG RAI
+pollution 45 | region:PHILIPPINES/PALAWAN, BASCO, SURIGAO
+pollution 85 | region:PHILIPPINES/METRO MANILA
+pollution 45 | region:EGYPT/SOUTH SINAI, MATROUH, NEW VALLEY
+pollution 45 | region:MOROCCO/IFRANE, CHEFCHAOUEN, ZAGORA, DRAA-TAFILALET
+pollution 18 | region:GERMANY/MECKLENBURG-VORPOMMERN, SCHLESWIG-HOLSTEIN
+pollution 33 | region:GERMANY/NORTH RHINE-WESTPHALIA, BERLIN
+pollution 24 | region:FRANCE/BRITTANY, CORSICA, NORMANDY
+pollution 48 | region:FRANCE/ILE-DE-FRANCE
+pollution 55 | region:ENGLAND/LONDON
+pollution 30 | region:ENGLAND/SOUTH WEST, NORTH EAST
+pollution 18 | region:CANADA/NORTHWEST TERRITORIES, NUNAVUT, YUKON, PRINCE EDWARD ISLAND, NEWFOUNDLAND AND LABRADOR
+pollution 22 | region:AUSTRALIA/TASMANIA, NORTHERN TERRITORY
+pollution 45 | region:JAPAN/KANTO, KANSAI
+pollution 25 | region:JAPAN/HOKKAIDO, SHIKOKU, TOHOKU
+pollution 85 | region:KAZAKHSTAN/KARAGANDA, ALMATY
+pollution 45 | region:KAZAKHSTAN/KATON-KARAGAY, AKMOLA
+pollution 60 | region:BANGLADESH/BANDARBAN, SYLHET, BARISAL
+pollution 45 | region:TANZANIA/KILIMANJARO, BUKOBA, LINDI
+pollution 50 | region:KENYA/NYERI, LAMU, SAMBURU, KERICHO
+pollution 55 | region:ETHIOPIA/SOUTH WEST ETHIOPIA, JINKA, AFAR, BAHIR DAR
+pollution 65 | region:DR CONGO/EQUATEUR, TSHOPO, ITURI
+pollution 45 | region:SAUDI ARABIA/ASIR, TABUK
+pollution 85 | region:IRAQ/BAGHDAD, BASRA
+pollution 45 | region:IRAQ/RAWANDUZ
+pollution 45 | region:MALAYSIA/SABAH, SIBU
+pollution 65 | region:MYANMAR/KACHIN, MINDAT, NAYPYIDAW
+pollution 55 | region:VENEZUELA/MERIDA, BOLIVAR
+pollution 55 | region:BOLIVIA/TARIJA, CHUQUISACA
+pollution 40 | region:CHILE/AYSEN, MAGALLANES, ARICA, IQUIQUE
+pollution 80 | region:CHILE/SANTIAGO, VILLARRICA
+pollution 70 | region:POLAND/SILESIA, LESSER POLAND
+pollution 28 | region:POLAND/WARMIA-MASURIA, POMERANIA, SLUPSK
+pollution 72 | region:UKRAINE/DONETSK, DNIPRO
+pollution 38 | region:UKRAINE/ZAKARPATTIA
+pollution 30 | region:NEW ZEALAND/SOUTHLAND, TASMAN, OTAGO
+pollution 25 | region:NORWAY/FINNMARK, SVALBARD, MORE OG ROMSDAL
+pollution 92 | region:MONGOLIA/ULAANBAATAR
+pollution 55 | region:MONGOLIA/BAYAN-OLGII, KHATGAL, ARKHANGAI
+
+# ---- Rivers and lakes (CPCB's polluted stretches, China's MEE surface water, EPA, national water reports) ----
+waters 85 | region:INDIA/DELHI, UTTAR PRADESH, BIHAR, HARYANA
+waters 50 | region:INDIA/KERALA, HIMACHAL PRADESH, MEGHALAYA, MIZORAM
+waters 25 | region:INDIA/LADAKH, SIKKIM, ARUNACHAL PRADESH, ANDAMAN AND NICOBAR
+waters 55 | region:CHINA/HEBEI, HENAN, SHANXI, TIANJIN
+waters 15 | region:CHINA/TIBET, QINGHAI, HAINAN
+waters 30 | region:USA/LOUISIANA, IOWA, MISSISSIPPI
+waters 70 | region:BRAZIL/RIO DE JANEIRO, PARA, MARANHAO
+waters 35 | region:BRAZIL/MATO GROSSO DO SUL, TOCANTINS, SANTA CATARINA
+waters 85 | region:INDONESIA/JAKARTA, WEST JAVA, BANTEN
+waters 35 | region:INDONESIA/WEST PAPUA, HIGHLAND PAPUA, MALUKU
+waters 45 | region:ITALY/CAMPANIA, LAZIO
+waters 10 | region:ITALY/TRENTINO, AOSTA VALLEY
+waters 40 | region:PAKISTAN/GILGIT-BALTISTAN, ISLAMABAD
+waters 80 | region:PAKISTAN/PUNJAB, SINDH
+waters 90 | region:SOUTH AFRICA/GAUTENG, FREE STATE
+waters 55 | region:SOUTH AFRICA/WESTERN CAPE, EASTERN CAPE
+
+# ---- Plastic afloat: the dense, rainy lowlands carry more of it to the sea than dry or high country ----
+plastic 45 | region:INDIA/LADAKH, SIKKIM
+plastic 60 | region:INDIA/HIMACHAL PRADESH, ARUNACHAL PRADESH, MIZORAM
+plastic 55 | region:CHINA/TIBET, QINGHAI, INNER MONGOLIA, XINJIANG, GANSU
+plastic 50 | region:USA/VERMONT, MAINE, MONTANA, WYOMING, IDAHO, NORTH DAKOTA, SOUTH DAKOTA
+plastic 70 | region:BRAZIL/SANTA CATARINA, PARANA, FEDERAL DISTRICT, MATO GROSSO DO SUL
+plastic 65 | region:INDONESIA/WEST PAPUA, HIGHLAND PAPUA
+plastic 25 | region:ITALY/TRENTINO, AOSTA VALLEY

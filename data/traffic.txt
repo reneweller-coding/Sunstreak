@@ -4,8 +4,12 @@
 #   paint NAME RRGGBB [RRGGBB]            a paint, the second colour the roof's and pillars' (two-tone)
 #   mix SCOPE | BODY:WEIGHT ... | PAINT:WEIGHT ... [| trucks N] [| local N] [| two N [KIND:WEIGHT ...]]
 #
-# SCOPE is fleet:NAME (the twelve regions of data/countries.txt) or country:NAME, several names after one colon separated
-# by commas. A country's line goes before its fleet's; where neither speaks, the old mix stays. BODY: hatch saloon estate
+# SCOPE is written as data/README.txt says: fleet:NAME (the twelve parts of the world of data/countries.txt),
+# country:NAME, region:COUNTRY/REGION, place:ID, several after one prefix separated by commas. A country's line goes
+# before its fleet's; where neither speaks, the old mix stays. Over that the lines of a region, then of a place, change
+# what they say, part by part: "-" for the bodies or the paints leaves them to the next wider line, and so does a
+# "trucks", "local" or "two" not written (or "two N" without kinds, for the kinds). So a region's line may change only
+# its two-wheelers ("mix region:ITALY/LIGURIA | - | - | two 30") and keep its country's cars and paints. BODY: hatch saloon estate
 # suv mpv keicar (small and boxy) keivan coupe oldsaloon (older, angular) pickup (big, open bed) fullsize (long, wide
 # saloon) flatbed (small lorry, open bed) van. trucks: per cent of the vehicles that are lorries (else 14); local: per
 # cent that are the fleet's own models (else 38). Weights are relative. Colours stay muted except where a country's cars
@@ -208,3 +212,154 @@ mix country:FRENCH POLYNESIA | hatch:40 pickup:34 suv:22 van:4 | white:40 silver
 # ---- America's far states ----
 mix country:ALASKA | pickup:46 suv:40 fullsize:4 hatch:4 van:6 | white:28 silver:18 grey:20 charcoal:10 black:12 red:6 blue:6 | trucks 16 | local 28 | two 1
 mix country:HAWAII | pickup:28 suv:34 saloon:22 hatch:12 coupe:4 | white:32 silver:20 grey:18 black:14 red:8 blue:8 | local 28 | two 3 scooter:60 tourer:40
+
+# ---- regions and places of the large countries: only what differs from their country (research/clean-traffic.md) ----
+# India: VAHAN registrations (two-wheelers' share) and NFHS-5 (households with a car)
+mix region:INDIA/GOA, PUDUCHERRY | - | - | two 42 moto:35 scooter:65
+mix region:INDIA/TAMIL NADU | - | - | two 36 moto:55 scooter:45
+mix region:INDIA/GUJARAT, KARNATAKA, MAHARASHTRA | - | - | two 33 moto:50 scooter:50
+mix region:INDIA/BIHAR, JHARKHAND, UTTAR PRADESH | hatch:54 suv:22 saloon:8 keivan:4 flatbed:12 | - | two 30 moto:88 scooter:12
+mix region:INDIA/PUNJAB, HARYANA | hatch:52 suv:28 saloon:16 flatbed:4 | - | two 25 moto:65 scooter:35
+mix region:INDIA/DELHI, CHANDIGARH | hatch:54 suv:24 saloon:18 keivan:4 | - | trucks 12 | two 22 moto:45 scooter:55
+mix region:INDIA/KERALA | hatch:62 suv:22 saloon:14 keivan:2 | - | two 26 moto:35 scooter:65
+mix region:INDIA/NAGALAND, MANIPUR, MIZORAM | hatch:50 suv:36 pickup:10 keivan:4 | - | two 30 moto:30 scooter:70
+mix region:INDIA/LADAKH, SIKKIM, HIMACHAL PRADESH, ARUNACHAL PRADESH, MEGHALAYA | hatch:36 suv:46 pickup:14 keivan:4 | - | two 6 moto:80 scooter:20
+# China: most big cities ban or cap petrol motorcycles; the south west and the west still ride them
+mix region:CHINA/BEIJING, SHANGHAI | - | - | two 10 electric:100
+mix place:SHENZHEN | - | - | two 3 electric:100
+mix region:CHINA/GUANGXI, HAINAN | - | - | two 30 electric:80 moto:20
+mix region:CHINA/HENAN, HEBEI, SHANDONG, ANHUI, JIANGSU | - | - | two 18 electric:92 moto:8
+mix region:CHINA/CHONGQING | - | - | two 6 electric:30 moto:70
+mix region:CHINA/YUNNAN, GUIZHOU | - | - | two 14 electric:50 moto:50
+mix region:CHINA/TIBET, QINGHAI | saloon:14 suv:54 pickup:12 mpv:14 van:6 | - | two 6 moto:80 electric:20
+mix region:CHINA/XINJIANG, INNER MONGOLIA, GANSU, HEILONGJIANG, JILIN | saloon:36 suv:40 mpv:12 hatch:8 keivan:4 | - | two 5 electric:70 moto:30
+mix region:CHINA/SHANXI | - | - | trucks 30
+mix region:CHINA/HONG KONG, MACAU | saloon:34 suv:24 mpv:30 van:12 | - | two 4 scooter:80 tourer:20
+# USA: FHWA and state registrations (pickups lead in the plains and mountains, SUVs and cars on the coasts)
+mix region:USA/WYOMING, MONTANA, NORTH DAKOTA, SOUTH DAKOTA, IDAHO, NEBRASKA | pickup:46 suv:34 fullsize:10 saloon:8 van:2 | - | trucks 20 | two 2
+mix region:USA/OKLAHOMA, KANSAS, ARKANSAS, MISSISSIPPI, ALABAMA, IOWA, WEST VIRGINIA, KENTUCKY | pickup:42 suv:36 fullsize:12 saloon:8 van:2 | -
+mix region:USA/TEXAS | pickup:42 suv:38 fullsize:10 saloon:8 coupe:2 | white:36 silver:16 grey:18 charcoal:6 black:12 red:6 blue:6 | trucks 18
+mix region:USA/NEW YORK, NEW JERSEY, MASSACHUSETTS, CONNECTICUT, RHODE ISLAND, MARYLAND, DISTRICT OF COLUMBIA | pickup:12 suv:52 fullsize:8 saloon:20 hatch:6 mpv:2 | - | trucks 12
+mix region:USA/CALIFORNIA | pickup:18 suv:42 fullsize:4 saloon:24 hatch:10 coupe:2 | - | two 2
+mix region:USA/WASHINGTON, OREGON, COLORADO, VERMONT, NEW HAMPSHIRE, MAINE | pickup:26 suv:44 estate:10 hatch:12 saloon:8 | -
+mix region:USA/FLORIDA | pickup:22 suv:42 fullsize:12 saloon:18 coupe:4 mpv:2 | white:36 silver:18 grey:16 black:14 red:8 blue:8 | two 2
+mix region:USA/ARIZONA, NEVADA, NEW MEXICO | - | white:36 silver:20 grey:14 charcoal:6 black:8 red:8 blue:4 beige:4 | trucks 20
+# Brazil: Senatran's fleet by state (motorcycles over half in Maranhao, Piaui and Para)
+mix region:BRAZIL/MARANHAO, PIAUI, PARA | - | - | two 30 moto:90 scooter:10
+mix region:BRAZIL/CEARA, RONDONIA, ACRE, RORAIMA, TOCANTINS | - | - | two 24
+mix region:BRAZIL/RIO GRANDE DO NORTE, PARAIBA, PERNAMBUCO, ALAGOAS, SERGIPE, BAHIA, AMAPA | - | - | two 18
+mix region:BRAZIL/SAO PAULO, RIO DE JANEIRO, RIO GRANDE DO SUL, SANTA CATARINA, FEDERAL DISTRICT | - | - | two 6
+mix region:BRAZIL/MATO GROSSO, MATO GROSSO DO SUL, GOIAS | hatch:40 pickup:34 suv:16 saloon:8 van:2 | - | trucks 24
+# Mexico: INEGI's vehicles by state
+mix region:MEXICO/CHIHUAHUA, SONORA, SINALOA, DURANGO, COAHUILA, TAMAULIPAS, ZACATECAS, BAJA CALIFORNIA SUR | pickup:38 suv:20 saloon:22 hatch:14 oldsaloon:4 flatbed:2 | - | two 2
+mix region:MEXICO/YUCATAN, CAMPECHE, TABASCO, QUINTANA ROO | - | - | two 18 moto:75 scooter:25
+mix region:MEXICO/MEXICO CITY | hatch:40 saloon:36 suv:18 pickup:4 van:2 | - | two 6 moto:60 scooter:40
+# Russia: Avtostat (the far east drives Japanese vans and estates, the south more older saloons)
+mix region:RUSSIA/FAR EAST | saloon:14 estate:14 suv:42 mpv:18 hatch:6 pickup:4 van:2 | -
+mix region:RUSSIA/CENTRAL RUSSIA, NORTHWEST RUSSIA | saloon:30 suv:34 hatch:20 oldsaloon:10 van:6 | -
+mix region:RUSSIA/NORTH CAUCASUS | saloon:36 oldsaloon:36 hatch:12 suv:12 van:4 | white:36 silver:24 black:22 grey:14 fadedred:4
+mix region:RUSSIA/SIBERIA, URALS | - | - | trucks 25
+# Indonesia: police registrations (Korlantas)
+mix region:INDONESIA/BALI, YOGYAKARTA | - | - | two 45 scooter:90 moto:10
+mix region:INDONESIA/JAKARTA | mpv:44 hatch:22 suv:24 saloon:8 keivan:2 | - | two 40 scooter:92 moto:8
+mix region:INDONESIA/EAST KALIMANTAN, HIGHLAND PAPUA, WEST PAPUA | mpv:28 suv:26 pickup:28 hatch:14 flatbed:4 | - | two 30 scooter:60 moto:40
+mix region:INDONESIA/EAST NUSA TENGGARA, NGADA, MALUKU | mpv:34 pickup:20 suv:14 hatch:12 keivan:12 flatbed:8 | - | two 34 scooter:55 moto:45
+# Italy: ACI's fleet (scooters by the steep coasts and in the southern cities, few in the Alps)
+mix region:ITALY/LIGURIA | - | - | two 28 scooter:80 tourer:20
+mix region:ITALY/CAMPANIA, SICILY, TUSCANY | - | - | two 18 scooter:80 tourer:20
+mix region:ITALY/TRENTINO, AOSTA VALLEY | estate:24 hatch:40 suv:28 van:8 | - | two 7 tourer:75 scooter:25
+mix region:ITALY/BASILICATA, MOLISE, UMBRIA, ABRUZZO | - | - | two 6
+# Spain: DGT's fleet by province
+mix region:SPAIN/CATALONIA | - | - | two 18 scooter:70 tourer:30
+mix region:SPAIN/ANDALUSIA, VALENCIA, BALEARIC ISLANDS | - | - | two 14 scooter:65 tourer:35
+mix region:SPAIN/CASTILE AND LEON, CASTILE-LA MANCHA, ARAGON, LA RIOJA, GALICIA | - | - | two 3 tourer:65 scooter:35
+# Nigeria: Lagos and Abuja bar motorcycle taxis, Kano too; the towns of the middle belt and north ride them
+mix region:NIGERIA/LAGOS, FEDERAL CAPITAL TERRITORY | - | - | two 2
+mix region:NIGERIA/KANO, ENUGU, RIVERS, ANAMBRA | - | - | two 6
+mix region:NIGERIA/SOKOTO, KATSINA, TARABA, BENUE, KWARA, BAUCHI | - | - | two 24
+# South Africa: eNaTIS registrations (bakkies lead in the farm provinces); coal lorries in Mpumalanga
+mix region:SOUTH AFRICA/LIMPOPO, NORTH WEST, FREE STATE, NORTHERN CAPE | pickup:42 hatch:28 suv:18 saloon:10 van:2 | -
+mix region:SOUTH AFRICA/GAUTENG, WESTERN CAPE | pickup:20 hatch:40 suv:26 saloon:10 van:4 | -
+mix region:SOUTH AFRICA/MPUMALANGA | - | - | trucks 26
+# Pakistan, Turkey, Iran
+mix region:PAKISTAN/PUNJAB | - | - | two 36
+mix region:PAKISTAN/GILGIT-BALTISTAN, BALOCHISTAN, ZIARAT | saloon:30 hatch:22 suv:32 flatbed:16 | - | two 14
+mix region:PAKISTAN/ISLAMABAD | saloon:40 hatch:42 suv:16 keivan:2 | - | trucks 10 | two 18
+mix region:TURKEY/MEDITERRANEAN, AEGEAN | - | - | two 9 moto:50 scooter:50
+mix region:TURKEY/CENTRAL ANATOLIA, EASTERN ANATOLIA | - | - | two 2
+mix region:TURKEY/SOUTHEASTERN ANATOLIA, EASTERN ANATOLIA | saloon:44 hatch:22 suv:10 oldsaloon:14 van:10 | -
+mix region:IRAN/GILAN, KURDISTAN | - | - | two 4
+mix region:IRAN/HORMOZGAN, KHUZESTAN, SISTAN AND BALUCHESTAN, YAZD, ISFAHAN | - | - | two 12
+# Argentina, Colombia, Peru: motorcycles ride the warm lowlands, pickups the south
+mix region:ARGENTINA/CHACO, FORMOSA, CORRIENTES, SANTIAGO DEL ESTERO, TUCUMAN, CATAMARCA, LA RIOJA | - | - | two 22
+mix region:ARGENTINA/CHUBUT, SANTA CRUZ, TIERRA DEL FUEGO, NEUQUEN, RIO NEGRO, LA PAMPA | pickup:36 hatch:30 saloon:18 suv:16 | - | two 2
+mix region:ARGENTINA/BUENOS AIRES CITY | hatch:46 saloon:26 suv:20 pickup:8 | - | two 8
+mix region:COLOMBIA/ATLANTICO, MAGDALENA, NORTE DE SANTANDER, CASANARE, META, LA GUAJIRA | - | - | two 32 moto:90 scooter:10
+mix region:COLOMBIA/BOGOTA, BOYACA, NARINO | - | - | two 11
+mix region:PERU/LORETO, MADRE DE DIOS | - | - | two 40
+mix region:PERU/PIURA, AMAZONAS | - | - | two 22
+mix region:PERU/LIMA, AREQUIPA, CUSCO, PUNO, ANCASH | - | - | two 4
+# Vietnam, Thailand, Philippines
+mix region:VIETNAM/HA GIANG, LAO CAI, GIA LAI | - | - | two 45 scooter:40 moto:60
+mix region:VIETNAM/DA NANG, THUA THIEN HUE | - | - | two 45 scooter:85 moto:7 electric:8
+mix region:THAILAND/BURIRAM, NAKHON RATCHASIMA, SUPHAN BURI | pickup:54 saloon:18 suv:12 hatch:12 mpv:4 | -
+mix region:THAILAND/BANGKOK | pickup:26 saloon:32 suv:20 hatch:16 mpv:6 | - | two 20
+mix region:PHILIPPINES/DAVAO, BOHOL, SURIGAO, SAMAR, BUKIDNON | - | - | two 32
+mix region:PHILIPPINES/BASCO, IFUGAO | - | - | two 12
+# Egypt, Morocco
+mix region:EGYPT/TANTA, MINYA | - | - | two 14
+mix region:EGYPT/SOUTH SINAI, MATROUH | pickup:28 saloon:24 oldsaloon:18 hatch:16 suv:14 | - | two 2
+mix region:MOROCCO/MARRAKESH-SAFI | - | - | two 30 moto:25 scooter:75
+mix region:MOROCCO/SOUSS-MASSA, TAROUDANT | - | - | two 18
+mix region:MOROCCO/CHEFCHAOUEN, IFRANE | - | - | two 3
+# Germany, France, England: small differences (KBA, SDES, DVLA fleets)
+mix region:GERMANY/BRANDENBURG, MECKLENBURG-VORPOMMERN, SAXONY, SAXONY-ANHALT, THURINGIA | estate:30 hatch:34 suv:18 saloon:10 van:8 | - | two 3 tourer:50 scooter:50
+mix region:GERMANY/NORTH RHINE-WESTPHALIA, HAMBURG, BREMEN | - | - | trucks 18
+mix region:FRANCE/PROVENCE | - | - | two 12 scooter:75 tourer:25
+mix region:FRANCE/CORSICA | hatch:56 suv:16 pickup:8 estate:8 van:12 | - | two 8
+mix region:ENGLAND/LONDON | hatch:46 suv:26 saloon:16 mpv:6 van:6 | - | two 3 scooter:75 tourer:25
+mix region:ENGLAND/SOUTH WEST, EAST OF ENGLAND | hatch:46 suv:22 estate:18 saloon:6 van:8 | -
+# Canada and Australia: registrations by province and state
+mix region:CANADA/ALBERTA, SASKATCHEWAN, MANITOBA, YUKON, NORTHWEST TERRITORIES, NUNAVUT | pickup:46 suv:38 fullsize:6 saloon:6 van:4 | -
+mix region:CANADA/QUEBEC | pickup:20 suv:40 hatch:22 saloon:12 van:6 | - | two 2
+mix region:AUSTRALIA/NORTHERN TERRITORY, WESTERN AUSTRALIA, QUEENSLAND | pickup:40 suv:34 hatch:12 estate:8 saloon:6 | - | trucks 20
+mix region:AUSTRALIA/AUSTRALIAN CAPITAL TERRITORY, VICTORIA | pickup:18 suv:40 hatch:24 estate:8 saloon:10 | -
+# Japan: kei cars lead in the countryside prefectures, not in the Tokyo and Osaka plains (JMVIA)
+mix region:JAPAN/SHIKOKU, CHUGOKU, KYUSHU, TOHOKU | keicar:44 keivan:20 hatch:16 mpv:14 saloon:4 suv:2 | - | two 4
+mix region:JAPAN/KANTO, KANSAI | keicar:26 keivan:8 hatch:26 mpv:24 saloon:10 suv:6 | -
+mix region:JAPAN/HOKKAIDO | keicar:28 keivan:10 hatch:22 mpv:20 saloon:6 suv:14 | - | two 1 tourer:80 scooter:20
+# Kazakhstan, Bangladesh
+mix region:KAZAKHSTAN/ATYRAU, MANGYSTAU, KYZYLORDA, TURKISTAN | saloon:44 suv:30 oldsaloon:14 van:12 | -
+mix region:BANGLADESH/RAJSHAHI, RANGPUR, KHULNA | - | - | two 32
+mix region:BANGLADESH/BANDARBAN | suv:40 saloon:20 pickup:24 flatbed:16 | - | two 14
+# East and central Africa: motorcycle taxis where they are the town's transport
+mix region:TANZANIA/DAR ES SALAAM, MWANZA | - | - | two 22
+mix region:TANZANIA/ZANZIBAR | - | - | two 30 moto:45 scooter:55
+mix region:TANZANIA/MARA, MANYARA | pickup:30 suv:36 saloon:14 estate:8 flatbed:6 van:6 | - | two 8
+mix region:KENYA/KILIFI, LAMU, MOMBASA | - | - | two 24
+mix region:KENYA/LODWAR, SAMBURU, NAROK | pickup:34 suv:40 saloon:10 estate:8 flatbed:8 | - | two 8
+mix region:ETHIOPIA/ADDIS ABABA | - | - | two 1
+mix region:ETHIOPIA/BAHIR DAR, MEKELE, HAWASSA | - | - | two 8
+mix region:DR CONGO/NORTH KIVU, SOUTH KIVU, TSHOPO, ITURI | - | - | two 34 moto:100
+mix region:DR CONGO/LUALABA, HAUT-KATANGA | pickup:34 suv:30 saloon:18 van:8 flatbed:10 | - | trucks 26
+# Saudi Arabia, Iraq, Malaysia, Myanmar
+mix region:SAUDI ARABIA/QASSIM, HAIL, JAZAN, TABUK, ASIR | suv:40 pickup:32 saloon:22 fullsize:6 | -
+mix region:IRAQ/NAJAF, KARBALA, DHI QAR, BASRA | - | - | two 8
+mix region:MALAYSIA/ALOR SETAR, KELANTAN | - | - | two 28
+mix region:MALAYSIA/SABAH, SIBU | hatch:26 saloon:22 pickup:28 suv:18 mpv:6 | - | two 6
+# Yangon keeps motorcycles off its streets; Mandalay rides them
+mix region:MYANMAR/YANGON | - | - | two 1
+mix region:MYANMAR/MANDALAY, MINDAT, NAYPYIDAW | - | - | two 42
+# Venezuela, Bolivia, Chile
+mix region:VENEZUELA/ZULIA, BARINAS, FALCON | - | - | two 22
+mix region:VENEZUELA/MERIDA | - | - | two 7
+mix region:BOLIVIA/SANTA CRUZ, TARIJA | - | - | two 18
+mix region:BOLIVIA/LA PAZ, ORURO, POTOSI | - | - | two 3
+mix region:CHILE/AYSEN, MAGALLANES | pickup:42 suv:24 saloon:16 hatch:14 flatbed:4 | - | two 1
+# The other countries, where it shows
+mix region:NEW ZEALAND/NORTHLAND, SOUTHLAND, STRATFORD | pickup:38 suv:28 hatch:18 estate:10 saloon:6 | -
+mix region:ECUADOR/GUAYAS, MANABI, ORELLANA | - | - | two 20
+mix region:CAMEROON/RHUMSIKI, FAR NORTH, NGAOUNDERE, LITTORAL | - | - | two 30
+mix region:UGANDA/MOROTO | pickup:36 suv:40 saloon:8 estate:8 flatbed:8 | - | two 16
+mix region:GREECE/NAXOS, RETHYMNO, IONIAN ISLANDS | - | - | two 14 scooter:75 moto:25
+mix region:BURKINA FASO/CENTRE, HAUTS-BASSINS | - | - | two 42 moto:60 scooter:40

@@ -418,7 +418,7 @@ private:
     {
         const EverydayData &traffic = everydayData();
         const EverydayMix  *mix = m_site.m_rule->m_country && !m_models.m_parkedSizes.empty()
-                                      ? everydayMix( traffic, m_site.m_rule->m_country, m_fleet )
+                                      ? everydayMix( traffic, m_site.m_rule->m_is )
                                       : nullptr;
         const uint32_t      bit = 1u << static_cast<int>( m_fleet );
         std::vector<size_t> locals;

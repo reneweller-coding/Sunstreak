@@ -422,3 +422,66 @@ walls damp 0.35 | place:RIAS_BAIXAS
 walls damp 0.2 | place:MOLDAVIAN_HILLS, place:KRAJINA
 walls dust 0.3 | place:MAESTRAZGO
 fresh 85 | place:ALSACE, place:MOLDAVIAN_HILLS
+
+# ---- Regions of the large countries: what weather, mills and collection leave (research/clean-traffic.md) ----
+# India: monsoon coasts and the delta damp, the dry west dusty, mill and coal country sooty
+walls damp 0.7 | region:INDIA/KERALA, GOA, WEST BENGAL, ASSAM, MEGHALAYA, TRIPURA, ANDAMAN AND NICOBAR
+walls dust 0.5 | region:INDIA/RAJASTHAN, HARYANA
+walls soot 0.35 | region:INDIA/JHARKHAND, CHHATTISGARH
+fresh 80 | region:INDIA/SIKKIM, MIZORAM, CHANDIGARH, GOA
+# China: coal provinces and the loess
+walls soot 0.45 | region:CHINA/SHANXI, HEBEI
+walls dust 0.3 | region:CHINA/GANSU, NINGXIA, INNER MONGOLIA, XINJIANG
+walls damp 0.55 | region:CHINA/GUANGXI, HAINAN
+# USA: the humid Gulf, the dry south west
+walls damp 0.35 | region:USA/LOUISIANA, MISSISSIPPI, ALABAMA
+walls dust 0.3 | region:USA/ARIZONA, NEW MEXICO, NEVADA
+# Brazil: the humid north, the dry backlands, red earth of the centre west
+walls damp 0.55 | region:BRAZIL/AMAZONAS, PARA, AMAPA, MARANHAO
+walls dust 0.45 | region:BRAZIL/PIAUI, TOCANTINS, MATO GROSSO
+cars 40 0.3 | region:BRAZIL/TOCANTINS, MATO GROSSO, RONDONIA, ACRE, RORAIMA
+fresh 80 | region:BRAZIL/SANTA CATARINA, PARANA
+# Mexico
+walls dust 0.45 | region:MEXICO/SONORA, CHIHUAHUA, DURANGO, ZACATECAS, BAJA CALIFORNIA, BAJA CALIFORNIA SUR
+walls damp 0.55 | region:MEXICO/TABASCO, CHIAPAS, CAMPECHE, VERACRUZ
+# Russia: the thaw's mud on the cars in Siberia and the east
+cars 55 0.35 | region:RUSSIA/SIBERIA, FAR EAST
+# Italy and Spain: the north washes and paints, the sea air peels the south
+fresh 85 | region:ITALY/TRENTINO, AOSTA VALLEY, FRIULI VENEZIA GIULIA
+cars 6 0.12 | region:ITALY/TRENTINO, AOSTA VALLEY
+walls peel 0.35 | region:ITALY/CALABRIA, CAMPANIA
+walls damp 0.35 | region:SPAIN/GALICIA, ASTURIAS, CANTABRIA, BASQUE COUNTRY
+walls dust 0.35 | region:SPAIN/MURCIA, EXTREMADURA, CASTILE-LA MANCHA
+# Nigeria: the harmattan's dust in the north, the delta's damp
+walls dust 0.7 | region:NIGERIA/SOKOTO, KATSINA, KANO, BORNO, BAUCHI
+walls damp 0.7 | region:NIGERIA/BAYELSA, RIVERS, CROSS RIVER
+# South Africa, Pakistan, Turkey, Iran
+walls dust 0.35 | region:SOUTH AFRICA/NORTH WEST, NORTHERN CAPE, FREE STATE
+walls dust 0.55 | region:PAKISTAN/BALOCHISTAN, SINDH
+walls damp 0.45 | region:TURKEY/BLACK SEA
+walls dust 0.45 | region:IRAN/YAZD, KERMAN, SISTAN AND BALUCHESTAN, QOM
+walls damp 0.45 | region:IRAN/GILAN, GOLESTAN
+# South America
+walls dust 0.4 | region:ARGENTINA/CATAMARCA, LA RIOJA, SAN JUAN, SANTIAGO DEL ESTERO
+walls damp 0.6 | region:COLOMBIA/CHOCO, BOLIVAR, ATLANTICO
+walls dust 0.45 | region:PERU/ICA, LA LIBERTAD
+walls damp 0.55 | region:PERU/LORETO, MADRE DE DIOS
+walls dust 0.45 | region:BOLIVIA/ORURO, POTOSI
+walls dust 0.4 | region:CHILE/ARICA, IQUIQUE, ANTOFAGASTA
+walls soot 0.3 | region:CHILE/VILLARRICA
+# Asia and Africa
+walls damp 0.6 | region:VIETNAM/QUANG BINH, NINH BINH, CAN THO
+walls damp 0.55 | region:PHILIPPINES/SAMAR, SURIGAO, ALBAY
+walls dust 0.5 | region:EGYPT/MINYA, NEW VALLEY, LUXOR, ASWAN
+walls dust 0.45 | region:MOROCCO/ZAGORA, DRAA-TAFILALET, MARRAKESH-SAFI
+fresh 90 | region:MOROCCO/IFRANE
+walls dust 0.5 | region:KAZAKHSTAN/KYZYLORDA, MANGYSTAU, TURKISTAN
+walls soot 0.35 | region:KAZAKHSTAN/KARAGANDA
+walls dust 0.45 | region:TANZANIA/DODOMA, MANYARA
+walls dust 0.55 | region:KENYA/LODWAR, SAMBURU
+walls dust 0.55 | region:ETHIOPIA/AFAR, SOMALI
+walls dust 0.5 | region:SAUDI ARABIA/RIYADH, QASSIM, HAIL
+walls damp 0.55 | region:MYANMAR/RAKHINE, PATHEIN, HPA-AN
+walls dust 0.4 | region:MYANMAR/MANDALAY, NAYPYIDAW
+walls damp 0.5 | region:MALAYSIA/KELANTAN, SIBU
+walls dust 0.45 | region:VENEZUELA/FALCON, LARA

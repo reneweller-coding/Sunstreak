@@ -11,7 +11,9 @@
 #include "Vehicles.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdlib>
+#include <map>
 
 namespace sunstreak
 {
@@ -265,6 +267,132 @@ bool hex( const std::string &word, Color &col )
     return true;
 }
 
+/**
+ * @brief Whether a mix names no kind of two-wheeler.
+ * @param[in] m  the mix
+ * @return true if it names none
+ */
+bool noKinds( const EverydayMix &m )
+{
+    return std::all_of( m.m_kinds.begin(), m.m_kinds.end(), []( float w ) { return w <= 0.0f; } );
+}
+
+/**
+ * @brief The line of the whole country, or of its part of the world, that holds at a place.
+ * @param[in] data   the lines
+ * @param[in] place  the place
+ * @return the most particular of them that names no region and no place, of equals the first; nullptr without one
+ */
+const EverydayLine *wideLine( const EverydayData &data, const PlaceIs &place )
+{
+    const EverydayLine *found = nullptr;
+    int                 best = 0;
+    for ( const EverydayLine &line : data.m_lines )
+    {
+        const int rank = whereRank( line.m_where, place );
+        if ( rank <= 3 && rank > best ) best = rank, found = &line;
+    }
+    return found;
+}
+
+/**
+ * @brief Resolves a place: the wide line's mix, then part by part what its region's and its own lines say.
+ * @param[in,out] data   the data; its m_mixes grow
+ * @param[in]     place  the place, a country or a fleet
+ * @param[in,out] seen   the mixes made so far, by the lines they came from
+ * @return its mix in data.m_mixes, or -1 where no wide line holds
+ */
+int resolve( EverydayData &data, const PlaceIs &place, std::map<std::array<const EverydayLine *, 7>, int> &seen )
+{
+    std::array<const EverydayLine *, 7> from{};   // the wide line, then who says each part over it
+    from[0] = wideLine( data, place );
+    if ( !from[0] ) return -1;
+    for ( size_t part = 0; part < 6; ++part )
+    {
+        int best = 3;
+        for ( const EverydayLine &line : data.m_lines )
+        {
+            const int rank = whereRank( line.m_where, place );
+            if ( rank > best && ( line.m_said & ( 1u << part ) ) ) best = rank, from[part + 1] = &line;
+        }
+    }
+    const auto [it, fresh] = seen.emplace( from, static_cast<int>( data.m_mixes.size() ) );
+    if ( !fresh ) return it->second;
+    EverydayResolved out;
+    out.m_fleet = static_cast<FleetE>( std::max( 0, place.m_fleet ) );
+    out.m_mix = from[0]->m_mix;
+    EverydayMix &m = out.m_mix;
+    if ( from[1] ) m.m_bodies = from[1]->m_mix.m_bodies;
+    if ( from[2] ) m.m_paints = from[2]->m_mix.m_paints;
+    if ( from[3] ) m.m_trucks = from[3]->m_mix.m_trucks;
+    if ( from[4] ) m.m_local = from[4]->m_mix.m_local;
+    if ( from[5] ) m.m_two = from[5]->m_mix.m_two;
+    if ( from[6] ) m.m_kinds = from[6]->m_mix.m_kinds;
+    if ( m.m_two > 0.0f && noKinds( m ) ) m.m_kinds[static_cast<size_t>( TwoE::SCOOTER )] = 1.0f;
+    data.m_mixes.push_back( std::move( out ) );
+    return it->second;
+}
+
+/**
+ * @brief Gives the lines of countries what they leave to their fleets, then makes the mix of every fleet, country and
+ *        place.
+ * @param[in,out] data  the data, its lines read
+ */
+void settle( EverydayData &data )
+{
+    // A country that says nothing of two-wheelers, or not of their kinds (or "-" for its cars), has its fleet's.
+    for ( EverydayLine &line : data.m_lines )
+    {
+        const WhereList &in = line.m_where.m_in;
+        if ( !in.m_regions.empty() || !in.m_places.empty() ) continue;
+        const EverydayLine *fleet = nullptr;
+        if ( !in.m_countries.empty() )
+        {
+            PlaceIs abroad = countryPlace( countryAt( in.m_countries.front() ).m_name );
+            abroad.m_country = -1;
+            fleet = wideLine( data, abroad );
+        }
+        if ( !fleet ) continue;
+        if ( !( line.m_said & PartBodies ) ) line.m_mix.m_bodies = fleet->m_mix.m_bodies;
+        if ( !( line.m_said & PartPaints ) ) line.m_mix.m_paints = fleet->m_mix.m_paints;
+        if ( !( line.m_said & PartTwo ) ) line.m_mix.m_two = fleet->m_mix.m_two;
+        if ( !( line.m_said & PartKinds ) ) line.m_mix.m_kinds = fleet->m_mix.m_kinds;
+    }
+    std::map<std::array<const EverydayLine *, 7>, int> seen;
+    for ( int f = 0; f < static_cast<int>( FleetE::COUNT ); ++f )
+    {
+        PlaceIs is;
+        is.m_fleet = f;
+        data.m_ofFleet.push_back( resolve( data, is, seen ) );
+    }
+    for ( int i = 0; i < countryTableSize(); ++i )
+        data.m_ofCountry.push_back( resolve( data, countryPlace( countryAt( i ).m_name ), seen ) );
+    for ( int i = 0; i < biomeCount(); ++i )
+    {
+        const BiomeDef &d = biomeDef( static_cast<BiomeE>( i ) );
+        data.m_ofPlace.push_back( d.m_country ? resolve( data, d.m_is, seen ) : -1 );
+        if ( d.m_country && d.m_is.m_region >= 0 && !data.m_ofRegion.count( d.m_is.m_region ) )
+        {
+            PlaceIs region = countryPlace( d.m_country );
+            region.m_region = d.m_is.m_region;
+            data.m_ofRegion[region.m_region] = resolve( data, region, seen );
+        }
+    }
+}
+
+/**
+ * @brief The mix at a number of a table.
+ * @param[in] data  the data
+ * @param[in] of    m_ofPlace, m_ofCountry or m_ofFleet
+ * @param[in] i     the number
+ * @return the mix, or nullptr
+ */
+const EverydayMix *mixAt( const EverydayData &data, const std::vector<int> &of, int i )
+{
+    if ( i < 0 || i >= static_cast<int>( of.size() ) || of[static_cast<size_t>( i )] < 0 ) return nullptr;
+    return &data.m_mixes[static_cast<size_t>( of[static_cast<size_t>( i )] )].m_mix;
+}
+
 }   // namespace
 
 const char *bodyName( BodyE body )
@@ -298,10 +426,18 @@ EverydayData parseEveryday( const std::string &text )
             continue;
         }
         const std::vector<std::string> f = splitLine( line.substr( 4 ), '|' );
-        EverydayMix                    mix;
+        EverydayLine                   read;
+        EverydayMix                   &mix = read.m_mix;
         mix.m_bodies.assign( static_cast<size_t>( BodyE::COUNT ), 0.0f );
         std::vector<std::pair<std::string, float>> bodies, paints;
-        bool good = f.size() >= 3 && weights( f[1], bodies ) && weights( f[2], paints );
+        // A "-" leaves a part to the next wider line.
+        auto part = [&]( size_t i, std::vector<std::pair<std::string, float>> &to, EverydayPartE said )
+        {
+            if ( splitLine( f[i], ' ' ) == std::vector<std::string>{ "-" } ) return true;
+            read.m_said |= said;
+            return weights( f[i], to );
+        };
+        bool good = f.size() >= 3 && part( 1, bodies, PartBodies ) && part( 2, paints, PartPaints );
         for ( const auto &[name, weight] : bodies )
         {
             const auto at = std::find_if( std::begin( BodyNames ), std::end( BodyNames ),
@@ -320,7 +456,6 @@ EverydayData parseEveryday( const std::string &text )
             else
                 mix.m_paints.push_back( { static_cast<int>( at - out.m_paints.begin() ), weight } );
         }
-        mix.m_two = -1.0f;   // not said: the fleet's (below)
         for ( size_t i = 3; i < f.size(); ++i )
         {
             const std::vector<std::string> w = splitLine( f[i], ' ' );
@@ -332,10 +467,12 @@ EverydayData parseEveryday( const std::string &text )
                 char *end = nullptr;
                 mix.m_two = v.size() > 1 ? std::strtof( v[1].c_str(), &end ) : -1.0f;
                 good = good && end && *end == 0 && mix.m_two >= 0.0f && mix.m_two <= TwoMostData;
+                read.m_said |= PartTwo;
                 std::string rest;
                 for ( size_t k = 2; k < v.size(); ++k ) rest += v[k] + " ";
                 std::vector<std::pair<std::string, float>> kinds;
                 if ( !rest.empty() ) good = good && weights( rest, kinds );
+                if ( !rest.empty() ) read.m_said |= PartKinds;
                 for ( const auto &[name, weight] : kinds )
                 {
                     const auto at = std::find_if( std::begin( TwoNames ), std::end( TwoNames ),
@@ -351,40 +488,18 @@ EverydayData parseEveryday( const std::string &text )
                                                                                                           : nullptr;
             char *end = nullptr;
             if ( to ) *to = std::strtof( v[1].c_str(), &end );
+            if ( to ) read.m_said |= to == &mix.m_trucks ? PartTrucks : PartLocal;
             good = good && to && end && *end == 0 && *to >= 0.0f && *to <= 60.0f;
         }
-        // Scopes: fleets and countries, one mix for each name (data/README.txt).
-        const std::vector<WhereWord> words = f.empty() ? std::vector<WhereWord>() : whereWords( f[0] );
-        if ( !good || words.empty() )
+        // Where it belongs, as every table writes it (data/README.txt).
+        if ( !good || !parseWhere( f[0], read.m_where, "traffic.txt", line ) )
         {
             ++out.m_errors;
             continue;
         }
-        for ( const WhereWord &w : words )
-        {
-            const bool fleet = w.m_kind == WhereKindE::FLEET;
-            const bool known = !w.m_not && ( fleet ? fleetByName( w.m_name ) >= 0
-                                                   : w.m_kind == WhereKindE::COUNTRY && countryIndex( w.m_name.c_str() ) >= 0 );
-            if ( known )
-                out.m_mixes.push_back( { ( fleet ? "fleet:" : "country:" ) + w.m_name, mix } );
-            else
-                ++out.m_errors;
-        }
+        out.m_lines.push_back( std::move( read ) );
     }
-    // A country that says nothing of two-wheelers, or not of their kinds, has its fleet's.
-    auto unsaid = []( const EverydayMix &m )
-    { return std::all_of( m.m_kinds.begin(), m.m_kinds.end(), []( float w ) { return w <= 0.0f; } ); };
-    for ( const bool countries : { false, true } )
-        for ( auto &[scope, mix] : out.m_mixes )
-        {
-            if ( ( scope.rfind( "country:", 0 ) == 0 ) != countries ) continue;
-            const EverydayMix *fleet = nullptr;
-            if ( countries )
-                fleet = everydayMix( out, nullptr, countryInfo( scope.c_str() + 8 ).m_fleet );
-            if ( mix.m_two < 0.0f ) mix.m_two = fleet ? fleet->m_two : 0.0f;
-            if ( unsaid( mix ) && fleet ) mix.m_kinds = fleet->m_kinds;
-            if ( mix.m_two > 0.0f && unsaid( mix ) ) mix.m_kinds[static_cast<size_t>( TwoE::SCOOTER )] = 1.0f;
-        }
+    settle( out );
     return out;
 }
 
@@ -394,19 +509,32 @@ const EverydayData &everydayData()
     return cache.get( [] { return parseEveryday( dataText( "traffic.txt" ) ); } );
 }
 
+const EverydayMix *everydayMix( const EverydayData &data, const PlaceIs &place )
+{
+    if ( place.m_key >= 0 ) return mixAt( data, data.m_ofPlace, place.m_key );
+    if ( const auto at = data.m_ofRegion.find( place.m_region ); at != data.m_ofRegion.end() && at->second >= 0 )
+        return &data.m_mixes[static_cast<size_t>( at->second )].m_mix;
+    if ( place.m_country >= 0 ) return mixAt( data, data.m_ofCountry, place.m_country );
+    return mixAt( data, data.m_ofFleet, place.m_fleet );
+}
+
+int everydayRank( const EverydayData &data, const PlaceIs &place )
+{
+    int top = 0;
+    for ( const EverydayLine &line : data.m_lines ) top = std::max( top, whereRank( line.m_where, place ) );
+    return top;
+}
+
 const EverydayMix *everydayMix( const EverydayData &data, const char *country, FleetE fleet )
 {
-    for ( const std::string &want :
-          { country ? "country:" + std::string( country ) : std::string(), std::string( "fleet:" ) + fleetName( fleet ) } )
-        for ( const auto &[scope, mix] : data.m_mixes )
-            if ( scope == want ) return &mix;
-    return nullptr;
+    const EverydayMix *mix = country ? mixAt( data, data.m_ofCountry, countryIndex( country ) ) : nullptr;
+    return mix ? mix : mixAt( data, data.m_ofFleet, static_cast<int>( fleet ) );
 }
 
 std::vector<std::pair<BodyE, int>> everydayCombos( const EverydayData &data )
 {
     std::vector<std::pair<BodyE, int>> out;
-    for ( const auto &[scope, mix] : data.m_mixes )
+    for ( const auto &[fleet, mix] : data.m_mixes )
         for ( int b = 0; b < static_cast<int>( BodyE::COUNT ); ++b )
             for ( const auto &[paint, weight] : mix.m_paints )
             {

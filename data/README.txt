@@ -33,6 +33,7 @@ How particular a line is for a place:
 
 What a file does with that is its own business and written in its header: most take the most particular line
 (of equals mostly the later or the first), some add up every line that fits, people.txt goes scope by scope.
+traffic.txt takes the most particular line for each part of a mix on its own: a region or a place says only what differs there.
 
 An unknown fleet, country, region or place is an error: it is logged with the file and the line and counted, and
 the unit tests want no errors.

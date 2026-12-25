@@ -118,10 +118,7 @@ std::array<int, TopicCount> ranksOf( BiomeE b )
     set( TopicE::AIR, rankOf( airLines(), ctx, []( const AirLine &l ) -> const LifeScene & { return l.m_where; } ) );
     set( TopicE::CLIMATE, placeClimate( b ) ? 5 : 0 );
     set( TopicE::SMOG, placeSmog( b ) ? 5 : 0 );
-    const CountryInfo &country = countryInfo( d.m_country );
-    const EverydayMix *mix = everydayMix( everydayData(), d.m_country, country.m_fleet );
-    const EverydayMix *fleets = everydayMix( everydayData(), nullptr, country.m_fleet );
-    set( TopicE::CARS, !mix ? 0 : mix == fleets ? 2 : 3 );
+    set( TopicE::CARS, everydayRank( everydayData(), d.m_is ) );
     set( TopicE::VEHICLES, vehicleRank( d.m_is ) );
     set( TopicE::PLATES, plateRank( plateContext( b ) ) );
     set( TopicE::LANGUAGE, shopLanguageRank( d ) );
