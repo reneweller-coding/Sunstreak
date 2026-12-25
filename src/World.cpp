@@ -3845,15 +3845,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const bool  green = sf.m_groundA.g > sf.m_groundA.r + 10;
 
             // A landmark on a town's land stands on an open square: the closed rows would hide it, so the plots before it
-            // stay free as far as the driver looks at it past the houses, more on the side the car comes from.
+            // stay free as far as the driver looks at it past the houses, more on the side the car comes from. In a village
+            // only the broad ones close to the road (an inn, a roadhouse, a market hall) get theirs, and a smaller one.
             auto squareDepth = [&]( long jn )
             {
                 float deep = 0.0f;
-                if ( !plots.m_city ) return deep;
+                if ( !built ) return deep;
                 for ( size_t q = 0; q < rule.m_props.size(); ++q )
                 {
                     const PropRule &lm = rule.m_props[q];
-                    if ( lm.m_perStage == 0 || lm.m_onWater || lm.m_nearest > 130.0f ) continue;
+                    if ( lm.m_perStage == 0 || lm.m_onWater || lm.m_nearest > ( plots.m_city ? 130.0f : 40.0f ) ) continue;
                     for ( int k = 0; k < lm.m_perStage; ++k )
                     {
                         bool       right = false;
@@ -3872,7 +3873,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                        away = static_cast<float>( before ) * SegmentLength;
                         // The look goes past the houses to it from twice its distance from the road on, till it leaves the
                         // picture at the side: one and a half to three seconds at speed.
-                        if ( away < clampf( 2.0f * far, 70.0f, 230.0f ) && away > -std::min( half + 8.0f, 45.0f ) )
+                        if ( !plots.m_city && half < 10.0f ) continue;
+                        if ( away < ( plots.m_city ? clampf( 2.0f * far, 70.0f, 230.0f ) : half + 40.0f ) &&
+                             away > -std::min( half + 8.0f, 45.0f ) )
                             deep = std::max( deep, far + half );
                     }
                 }
