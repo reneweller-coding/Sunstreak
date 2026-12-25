@@ -16,7 +16,7 @@ place KEDAH | KEDAH RICE BOWL | MALAYSIA | HAZE | ALOR SETAR
     p MOSQUE 0.001 50 160
     scatter RG_KEDAH_BARN 0.008 10 24
     scatter RG_NANAS_STALL 0.008 4 8
-    landmark RG_KERIANG 250 450
+    landmark RG_KERIANG 110 200
     once 3
     landmark RG_KEDAH_BARN 10 22
     once 4

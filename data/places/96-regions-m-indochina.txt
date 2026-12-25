@@ -89,7 +89,7 @@ place KAYIN | KAYIN KARST | MYANMAR | MORNING | HPA-AN
     v 0
     scatter RG_BETEL_STALL 0.01 4 8
     scatter HERD_BUFFALO 0.004 10 30
-    landmark RG_ZWEGABIN 350 600
+    landmark RG_ZWEGABIN 190 300
     once 4
     landmark RG_KYAUK_KALAT 60 90
     landmark VE_GOLD_STUPA 35 70
