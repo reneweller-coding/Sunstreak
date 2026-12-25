@@ -181,3 +181,9 @@ walls damp 0.3 | place:SAHARANPUR, place:NASHIK
 # --- Fill M09
 fresh 85 | place:AREQUIPA, MENDOZA_CITY
 walls dust 0.1 | place:MENDOZA_CITY
+# --- Fill M07
+walls dust 0.45 | place:TORREON
+walls dust 0.3 | place:CHIHUAHUA, place:SALTILLO
+walls soot 0.2 | place:LEON
+walls damp 0.3 | place:CANCUN, place:CUERNAVACA
+fresh 78 | place:MERIDA, place:SAN_LUIS_POTOSI

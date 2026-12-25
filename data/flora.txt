@@ -873,3 +873,13 @@ p | ACACIA | place:SANTIAGO_DEL_ESTERO, CHACO_PROVINCE, TALAMPAYA | algarrobo | 
 p | ACACIA | place:LA_PAMPA, SAN_LUIS_AR | calden | 1
 # --- Own L13: no saguaro grows as far north or as high as the red rock country
 p | CACTUS | place:DESERT | cholla | 1
+# --- Fill M07
+p | BROADLEAF | place:TOLUCA | willow | 0.5
+p | BROADLEAF | place:TOLUCA | ash | 0.5
+p | BROADLEAF | place:CHIHUAHUA, place:TORREON, place:SALTILLO | mesquite | 0.8
+p | BROADLEAF | place:CHIHUAHUA, place:TORREON, place:SALTILLO | willow | 0.2
+p | BROADLEAF | place:SAN_LUIS_POTOSI | mesquite | 0.6
+p | BROADLEAF | place:SAN_LUIS_POTOSI | jacaranda | 0.4
+p | BROADLEAF | place:CUERNAVACA | jacaranda | 0.45
+p | BROADLEAF | place:CUERNAVACA | flame tree | 0.35
+p | BROADLEAF | place:CUERNAVACA | ceiba | 0.2

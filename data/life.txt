@@ -365,3 +365,5 @@ anglers | place:BAREILLY, place:MORADABAD | water | any | 0.08
 boat_launch | place:PRAYAGRAJ | water | any | 0.10
 bathing | place:PRAYAGRAJ, place:NASHIK | water | any | 0.14
 kites | place:MORADABAD, place:BAREILLY | town | any | 0.08
+# --- Fill M07
+anglers | place:CANCUN | water | any | 0.06
