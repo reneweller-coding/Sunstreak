@@ -1211,3 +1211,33 @@ sugar beet | place:ZHETYSU | 6-10 | sugar_beet | 0.20
 wheat | place:KOSTANAY | 7-8 | wheat | 0.55
 flax in flower | place:KOSTANAY | 7 | flax | 0.12
 sunflowers | place:KOSTANAY | 8 | sunflowers | 0.08
+# --- Fill R08 and R09
+cotton | place:MERV | 8-10 | cotton | 0.60
+young cotton | place:MERV | 5-7 | potatoes | 0.45
+melons | place:MERV | 6-9 | melons | 0.25
+wheat | place:KOPET_DAG | 4-6 | wheat | 0.40
+vines | place:KOPET_DAG | 5-9 | vines | 0.20
+wheat stubble | place:SURKHANDARYA | 7-9 | stubble_straw | 0.30
+vegetables | place:SURKHANDARYA | 4-9 | onions | 0.25
+barley | place:NURATA | 6-7 | barley | 0.30
+rice | place:OSH | 6-8 | rice | 0.35
+ripe rice | place:OSH | 9-10 | rice_gold | 0.40
+sunflowers | place:OSH | 7-8 | sunflowers | 0.15
+maize | place:OSH | 7-9 | maize | 0.20
+cotton | place:VAKHSH | 8-10 | cotton | 0.55
+young cotton | place:VAKHSH | 5-7 | potatoes | 0.45
+lemon grove | place:VAKHSH | all | lemons | 0.12
+saffron | place:HERAT | 10-11 | saffron | 0.45
+wheat | place:HERAT | 4-6 | wheat | 0.35
+vines | place:HERAT | 5-9 | vines | 0.20
+pistachios | place:HERAT | 6-9 | pistachios | 0.10
+melons | place:HELMAND | 5-9 | melons | 0.40
+wheat | place:HELMAND | 3-5 | wheat | 0.45
+maize | place:HELMAND | 7-9 | maize | 0.30
+dates | place:HELMAND | 8-10 | dates | 0.15
+maize | place:NURISTAN | 6-9 | maize | 0.45
+wheat | place:NURISTAN | 4-6 | wheat_green | 0.30
+almond blossom | place:BALKH | 3-4 | almond_blossom | 0.35
+almonds | place:BALKH | 5-9 | almonds | 0.20
+melons | place:BALKH | 6-9 | melons | 0.30
+wheat stubble | place:BALKH | 7-10 | stubble_haystacks | 0.25

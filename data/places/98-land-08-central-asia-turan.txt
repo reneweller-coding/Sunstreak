@@ -1,61 +1,151 @@
 # Regions of countries that had too few, skeletons of the tenth round.
 
 place KARAKUM | KARAKUM DESERT | TURKMENISTAN | DESERT | DASHOGUZ
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land C9A266 BC945A D4B078
+    verge B89460
+    hills 10 3 3
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    fields 0
+    p DUNE 0.01 45 220
+    p SHRUB 0.07 2 80 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 90
+    p BUSH 0.02 6 70
+    p HOUSE 0.01 12 80
+    c E0DACA 8A8E90
+    landmark FL_KKM_CARAVANSERAI 40 90
+    landmark FL_KKM_DOMED_CISTERN 16 45
+    once 3
+    scatter FL_KKM_SAXAUL_THICKET 0.007 8 26 1 1
+    scatter FL_KKM_CLAY_FLAT 0.006 8 18 1 1
+    scatter FL_KKM_CAMELS 0.006 10 26 1 1
+    scatter FL_KKM_CAMEL_WELL 0.005 9 18 1 1
+    scatter FL_KKM_TAMDYR_YARD 0.004 8 18 1 1
+    scatter FL_KKM_WOOD_TRACTOR 0.004 8 18 1 1
 
 place MERV | MERV OASIS | TURKMENISTAN | GOLDEN | MARY
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land B89A62 A88C56 C6A870
+    verge 958250
+    hills 3 1 1
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    bends 0.25 0.25 0.1
+    fields 0.6
+    p POPLAR 0.035 9 70
+    p SHRUB 0.06 2 60 0.4 0.8
     c 8A8A58
+    p BROADLEAF 0.025 10 90
+    c 5A8034
+    p HOUSE 0.012 12 80
+    c D8C490 7A766C
+    landmark FL_MRV_SANJAR_TOMB 60 130
+    landmark FL_MRV_MAIDEN_FORT 40 90
+    once 2
+    landmark FL_MRV_ICE_HOUSE 25 55
+    once 3
+    scatter FL_MRV_COTTON_PICKERS 0.007 9 18 1 1
+    scatter FL_MRV_CANAL_PUMP 0.006 8 16 1 1
+    scatter FL_MRV_COTTON_TRACTOR 0.006 8 18 1 1
+    scatter FL_MRV_COTTON_HEAP 0.005 10 26 1 1
+    scatter FL_MRV_BREAD_STALL 0.004 8 14 1 1
+    scatter FL_MRV_ICE_HOUSE 0.004 18 34 1 1
 
 place KOPET_DAG | KOPET DAG | TURKMENISTAN | MORNING | AHAL
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land A8966A 9A885E 8E925A
+    verge 8A8254
+    hills 34 14 11
+    ranges 7A6E66 C8BCA8 11
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
+    fields 0.2
+    p SHRUB 0.16 2 80 0.5 1
     c 7E8452
-    p ROCK 0.06 3 80
+    p ROCK 0.08 3 80
+    p BROADLEAF 0.05 8 100
+    c 6A8A42
+    p HOUSE 0.011 12 80
+    c 8E7A62 8A7458
+    landmark FL_KPD_STUD_GATE 30 70
+    once 2
+    landmark FL_KPD_ANCIENT_PLANE 16 35
+    once 2
+    scatter FL_KPD_HORSE_PADDOCK 0.007 9 18 1 1
+    scatter FL_KPD_PISTACHIOS 0.006 9 26 1 1
+    scatter FL_KPD_GOATS 0.006 8 18 1 1
+    scatter FL_KPD_CARPET_RAIL 0.005 8 16 1 1
+    scatter FL_KPD_PISTACHIO_STALL 0.004 8 12 1 1
+    scatter FL_KPD_SPRING_TROUGH 0.004 8 16 1 1
 
 place SURKHANDARYA | SURKHANDARYA | UZBEKISTAN | GOLDEN | SURKHANDARYA
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land B8865A A87850 C29466
+    verge 987048
+    hills 20 7 5
+    ranges 9A6A58 C89A80 8
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    bends 0.4 0.35 0.3
+    fields 0.35
+    p BUSH 0.06 5 60
+    p POPLAR 0.025 10 80
+    p SHRUB 0.07 2 60 0.4 0.8
     c 8A8A58
+    p ROCK 0.02 6 80
+    p HOUSE 0.014 12 80
+    c C89058 A8402E
+    landmark FL_SUR_FLUTED_MINARET 28 70
+    once 2
+    landmark FL_SUR_OLD_STUPA 30 75
+    once 2
+    scatter FL_SUR_FELT_RACK 0.007 8 16 1 1
+    scatter FL_SUR_POMEGRANATE_ROW 0.006 8 18 1 1
+    scatter FL_SUR_FELT_YARD 0.006 8 18 1 1
+    scatter FL_SUR_POMEGRANATE_TABLE 0.005 8 11 1 1
+    scatter FL_SUR_HAY_DONKEY 0.004 8 18 1 1
+    scatter FL_SUR_PEPPER_STRINGS 0.004 8 18 1 1
 
 place NURATA | NURATA MOUNTAINS | UZBEKISTAN | GOLDEN | NAVOIY
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land A89C66 968C5A B4A872
+    verge 8E8652
+    hills 40 16 13
+    ranges 7E7468 B8AC9C 16
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
+    bends 0.55 0.5 0.45
     fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    p GRASS_TUFT 0.25 1 60
+    p ROCK 0.09 4 80
+    p BROADLEAF 0.04 9 110
+    c 4A7A2C
+    p HOUSE 0.012 12 80
+    c D8D2C2 8A7050
+    landmark FL_NRT_HOLY_SPRING 16 34
+    once 2
+    landmark FL_NRT_FORTRESS_HILL 60 150
+    scatter FL_NRT_WALNUT_TREE 0.007 8 26 1 1
+    scatter FL_NRT_STONE_TERRACE 0.006 8 18 1 1
+    scatter FL_NRT_SHEEP_FOLD 0.006 9 18 1 1
+    scatter FL_NRT_SUZANI_STALL 0.005 8 13 1 1
+    scatter FL_NRT_WELL 0.004 8 18 1 1
+    scatter FL_NRT_WALNUT_TREE 0.004 10 26 1 1
 
 place OSH | OSH VALLEYS | KYRGYZSTAN | GOLDEN | OSH
     local ОШ
     land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
+    verge 5C8C38
+    hills 26 10 7
+    ranges 5A6E80 F4F8FC 20
+    drive 2 0.2 0.95 5
     bends 0.45 0.4 0.35
     fields 0.55
-    p BROADLEAF 0.14 6 150
+    p BROADLEAF 0.09 9 120
     c 4E8440
+    p POPLAR 0.045 9 70
+    p HOUSE 0.014 12 80
+    c F2EEE2 2A64A8
+    landmark FL_OSH_UZGEN_MINARET 30 80
+    once 2
+    landmark FL_OSH_UZGEN_TOMBS 28 60
+    once 2
+    scatter FL_OSH_WHITE_YURT 0.007 10 26 1 1
+    scatter FL_OSH_KALPAK_STALL 0.006 8 11 1 1
+    scatter FL_OSH_RICE_DRYING 0.006 8 18 1 1
+    scatter FL_OSH_BAZAAR_ROW 0.005 8 14 1 1
+    scatter FL_OSH_FELT_RUGS 0.004 8 18 1 1
+    scatter FL_OSH_KUMIS_STAND 0.004 8 14 1 1

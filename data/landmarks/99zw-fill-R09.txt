@@ -1,0 +1,680 @@
+# The new regions of Tajikistan and Afghanistan (package R09 of work/colour/99-fill.md): their village houses, landmarks
+# and roadside things. The places name them; see data/places/98-land-09-central-asia-turan.txt.
+
+# ---- Vakhsh valley -------------------------------------------------------------------------------------------------
+shape FL_VKH_HOUSE
+    # A Khatlon village house: rose or blue wash with a white band, a red sheet hip roof and a tall painted iron gate.
+    box -0.4 1.6 0 2.4 1.6 4.2 A
+    box -0.4 2.95 0 2.45 0.12 4.25 F4F0E8
+    hip -0.4 3.2 0 2.5 4.3 1.4 0.4 B
+    casements 2.02 1.0 -3.8 0 1 7.6 1.5 3 1 1.1 1.2 F4F0E8 head F4F0E8 sill F4F0E8
+    mirror
+    box 2.4 1.2 6.4 0.12 1.2 0.12 E8E4D8
+    box 2.4 1.05 5.4 0.05 1.05 0.88 2A7A8A
+    box 2.4 1.05 7.2 0.05 1.05 0.68 2A7A8A
+    box 2.47 1.2 5.4 0.01 0.35 0.35 E8C040
+    box 2.47 1.2 7.2 0.01 0.3 0.3 E8C040
+
+shape FL_VKH_GREAT_DAM
+    # The great rockfill dam of Nurek: a high sloping bank of rubble with its berm roads between two rock shoulders,
+    # the blue reservoir behind its crest and white spray below.
+    blob -6 4 -72 24 34 22 8A7458 0.5 plain
+    blob -6 4 72 24 34 22 7E6A50 0.5 plain
+    tbox -4 -2 0 24 56  -8 14 0 15 64 9A8A70
+    tbox -8 14 0 13 64  -11 30 0 5 70 A8987C
+    box 6 14.2 0 2.2 0.35 62 C8BCA0
+    box -6 30.2 0 5.4 0.3 70 D8D0BC
+    box -17 29.0 0 6 0.2 66 1E8AA0 water
+    box 21 1.5 -30 3 3 7 C8C4B8
+    blob 25 0.5 -30 4 2.6 4 E8F0F4 0.6 plain
+    box 21 0.05 12 8 0.05 44 3A8A8A water
+
+shape FL_VKH_HULBUK_CITADEL
+    # The citadel of Hulbuk as rebuilt: a long mud brick wall with rounded bastions and a tall gate on a low mound.
+    tbox 0 -2 0 9 24  0 2 0 7 22 A8906A
+    box 0 5 -13 3 3 8 C8A878
+    box 0 5 13 3 3 8 C8A878
+    box 0.6 6.5 0 3.4 4.5 5 D0B080
+    box 4.05 4.6 0 0.03 2.4 1.8 4A3424
+    tri 4.1 7 -1.8 4.1 7 1.8 4.1 8.6 0 4A3424
+    mirror
+    cyl 1.6 2 5.6 2.2 1.9 10 12 C8A878
+    mirror
+    cyl 1.6 2 21 2.8 2.3 8 12 C09E70
+    merlons 3.8 11 -4.5 3.8 11 4.5 0.4 B89868
+    merlons 2.8 8 -20 2.8 8 -7 0.4 B89868
+    merlons 2.8 8 7 2.8 8 20 0.4 B89868
+
+shape FL_VKH_WATER_FLUME
+    # An open concrete flume carried on short legs across the fields, water brimming in it.
+    repeat 5 0 0 2.6
+    box 0 0.65 -5.2 0.18 0.65 0.18 A8A498
+    box 0 1.42 0 0.45 0.12 6.2 B8B4A8
+    mirrorx
+    box 0.42 1.62 0 0.06 0.14 6.2 C4C0B4
+    box 0 1.58 0 0.36 0.02 6.2 3A8A8A water
+    blob -1.2 0.3 2 0.8 0.55 1.4 5A8A34 0.8 leafy
+
+shape FL_VKH_LEMON_HOUSE
+    # A lemon trench under arched glazing: low earth walls, pale panes, lemon boughs at the open end and yellow crates.
+    box 0 0.45 0 1.8 0.45 4 C0A074
+    quad 1.8 0.9 -4 0 2.5 -4 0 2.5 4 1.8 0.9 4 A8D0D0 glass
+    quad -1.8 0.9 4 0 2.5 4 0 2.5 -4 -1.8 0.9 -4 98C0C4 glass
+    repeat 5 0 0 2
+    tube 1.8 0.9 -4 0 2.52 -4 0.05 4 E8E4D8
+    blob 0 1.3 4.3 0.9 0.8 0.5 2E6A24 0.7 leafy
+    repeat 3 0.5 0.15 0
+    blob -0.5 1.1 4.8 0.11 0.13 0.11 F4D820 plain
+    repeat 3 0 0 0.9
+    box 2.5 0.25 -1 0.35 0.25 0.35 8A6A44
+    repeat 3 0 0 0.9
+    blob 2.5 0.55 -1 0.3 0.14 0.3 F4D820 0.8 plain
+
+shape FL_VKH_TEA_BED
+    # Women in zigzag silk dresses on a wooden tea bed under a vine, a teapot between them.
+    box 0 0.55 0 1.2 0.07 1.5 8A5A38
+    mirrorx
+    mirror
+    box 1.1 0.25 1.4 0.07 0.25 0.07 6A4228
+    box 0 0.63 0 1.1 0.02 1.4 7A1E5A
+    cyl 0 0.66 0 0.14 0.1 0.2 7 E8E4D8
+    person -0.2 0.64 -0.95 90 ground woman full longdress D8207A hat scarf E8E4D8
+    person -0.2 0.64 0.95 -90 ground woman full longdress 1AA870 hat scarf E8C040
+    mirror
+    tube -1.3 0 1.7 -1.3 2.4 1.7 0.06 4 6A5238
+    box -0.4 2.42 0 1.0 0.04 1.8 6A5238
+    blob -0.4 2.6 -0.8 1.1 0.3 1.0 4E8A36 0.6 leafy
+    blob -0.4 2.6 0.9 1.1 0.3 1.0 5A9640 0.6 leafy
+
+shape FL_VKH_MELON_BARROW
+    # A heap of long yellow melons on straw by the road, the grower squatting by it.
+    box 0 0.05 0 0.8 0.04 1.8 C8B060
+    repeat 5 0 0 0.6
+    blob 0.25 0.3 -1.2 0.24 0.24 0.3 E0C030 plain
+    repeat 4 0 0 0.6
+    blob -0.25 0.3 -0.9 0.24 0.24 0.3 C8C850 plain
+    repeat 4 0 0 0.6
+    blob 0 0.62 -0.9 0.22 0.22 0.3 E8B828 plain
+    person -1.2 0 0.4 0 crouch man top shirt 4A6A8A bottom trousers 2A2A30 hat kufi 141418
+
+shape FL_VKH_COTTON_SCALE
+    # The field scales: a tripod and beam, fat white sacks and women waiting to have their picking weighed.
+    mirror
+    tube 0 0 0.9 0 2.2 0 0.05 4 4A4A4E
+    tube -1 0 0 0 2.2 0 0.05 4 4A4A4E
+    tube 0 2.0 -0.8 0 2.0 1.1 0.04 4 2A2A2E
+    blob 0 1.1 1.0 0.35 0.45 0.35 ECE8DC 0.4 plain
+    repeat 3 0 0 0.8
+    blob -1.2 0.4 -2.4 0.45 0.42 0.4 E4E0D4 0.4 plain
+    person 0.8 0 1.2 200 stand man top shirt ECE8DC bottom trousers 2A2A30 hat kufi 141418
+    person 0.6 0 -1.6 120 stand woman full longdress E8602A hat scarf 2A8A8A
+    person 0.8 0 -2.7 140 stand woman full longdress 6A2AA8 hat scarf E8E4D8
+
+shape FL_VKH_FODDER_CART
+    # A donkey cart piled high with green maize stalks.
+    animal donkey 0 0 1.9 0 walk coat 7A7068
+    box 0 0.75 -0.5 0.75 0.06 1.2 7A5A38
+    mirrorx
+    wheel 0.9 0.55 -0.7 0.55 3A2E24
+    mirrorx
+    tube 0.4 0.75 0.7 0.35 0.85 2.1 0.05 4 6A4A30
+    blob 0 1.35 -0.6 0.95 0.65 1.4 6A9A30 0.8 leafy
+    blob 0 1.9 -0.8 0.7 0.4 1.0 7AA838 0.8 leafy
+    person 0.9 0 1.2 0 walk man top coat 3A3A5A bottom trousers 2A2A30 hat kufi 141418 carry stick
+
+# ---- Herat ----------------------------------------------------------------------------------------------------------
+shape FL_HRT_HOUSE
+    # A Herat village house: sun-dried brick rooms each under its own low vault, arched doorways and a wind scoop.
+    box 0 1.4 0 2.4 1.4 4.5 A
+    repeat 3 0 0 3
+    tube -2.4 2.6 -3 2.4 2.6 -3 1.35 10 A:0.93
+    repeat 3 0 0 3
+    box 2.42 0.95 -3 0.03 0.95 0.5 3A6A8A
+    repeat 3 0 0 3
+    tri 2.44 1.9 -3.5 2.44 1.9 -2.5 2.44 2.45 -3 3A6A8A
+    box -1.4 4.2 0 0.5 0.9 0.6 A:1.08
+    box -0.88 4.5 0 0.03 0.45 0.45 4A3424
+    box 3.6 0.8 -5.2 0.12 0.8 0.8 A:0.85
+
+shape FL_HRT_TALL_MINARETS
+    # The tall minarets of the Musalla at Herat: slender tapering brick shafts of some fifty metres with traces of blue
+    # tile, one of them leaning a little.
+    box 0 -0.8 0 8 1.2 30 B89C74
+    cyl 0 0 -22 3.0 1.6 46 14 B8946C
+    cyl 0 0 -22 3.06 2.9 4 14 9A7A56
+    cyl 0 20 -22 2.42 2.34 2.6 14 2A6A9A
+    cyl 0 36 -22 1.95 1.9 1.6 14 2A8AA8
+    cyl 0 46 -22 2.0 2.3 1.2 14 8A6A4A
+    cyl 0 47.2 -22 1.4 1.3 3.4 12 B8946C
+    tube 0 0 2 1.4 44 3 2.3 12 BC9870
+    cyl 0.5 14 2.3 2.45 2.42 2.4 14 2A6A9A
+    cyl 0 0 24 2.9 1.5 42 14 B8946C
+    cyl 0 18 24 2.34 2.26 2.6 14 2A6A9A
+    cyl 0 42 24 1.9 2.2 1.1 14 8A6A4A
+
+shape FL_HRT_WIND_MILLS
+    # The clay windmills of the Herat plain: a high mud wall with open slots, behind each a standing shaft of wooden
+    # vanes turning about its axis.
+    box -2 -0.8 0 2.6 1.2 14 A8845C
+    box -2 2.2 0 2.0 2.0 13.5 BC9A70
+    repeat 5 0 0 6.5
+    box -2 8 -13 1.9 4 0.35 C4A278
+    box -3.8 8 0 0.2 4 13.3 B89668
+    box -2 12.3 0 2.1 0.3 13.5 A8845C
+    repeat 4 0 0 6.5
+    box -0.1 8 -10.6 0.15 4 1.3 C4A278
+    part turn -2 8 -8.6 0 1 0 9 wind
+    at -2 8 -8.6
+    tube 0 -3.9 0 0 3.9 0 0.14 5 5A4630
+    ring 6 0.9
+    box 0 0 0 0.75 3.5 0.04 8A6A44
+    at 0 0 0
+    end
+    part turn -2 8 -2.1 0 1 0 8 wind
+    at -2 8 -2.1
+    tube 0 -3.9 0 0 3.9 0 0.14 5 5A4630
+    ring 6 0.9 0.4
+    box 0 0 0 0.75 3.5 0.04 94744C
+    at 0 0 0
+    end
+    part turn -2 8 4.4 0 1 0 9 wind
+    at -2 8 4.4
+    tube 0 -3.9 0 0 3.9 0 0.14 5 5A4630
+    ring 6 0.9 0.2
+    box 0 0 0 0.75 3.5 0.04 8A6A44
+    at 0 0 0
+    end
+    part turn -2 8 10.9 0 1 0 8 wind
+    at -2 8 10.9
+    tube 0 -3.9 0 0 3.9 0 0.14 5 5A4630
+    ring 6 0.9 0.7
+    box 0 0 0 0.75 3.5 0.04 94744C
+    at 0 0 0
+    end
+
+shape FL_HRT_SAFFRON_PICKERS
+    # Women kneeling in rows of purple saffron crocus with their baskets.
+    box -0.8 0.02 0 2.2 0.02 3.6 B08A60
+    repeat 4 1.0 0 0
+    box -2.3 0.14 0 0.2 0.1 3.4 6A7A3A
+    repeat 4 1.0 0 0
+    box -2.3 0.27 0 0.16 0.05 3.4 8A4AB8
+    person -0.8 0 -1.6 180 crouch woman full longdress 1E2A5A hat scarf E8E4D8
+    person -1.8 0 1.2 180 crouch woman full longdress 7A1E3A hat scarf 1A1A1E
+    cyl 0.3 0 0.2 0.28 0.34 0.32 9 C8A060
+    blob 0.3 0.36 0.2 0.28 0.1 0.28 9A5AC8 0.9 plain
+    cyl 0.4 0 -2.8 0.28 0.34 0.32 9 C8A060
+
+shape FL_HRT_BLUE_GLASS
+    # A glass blower's stall: tiers of hand-blown blue and green glasses and jugs catching the sun.
+    box 0 0.55 0 0.5 0.04 1.4 8A6A44
+    box -0.35 0.95 0 0.2 0.04 1.4 8A6A44
+    mirrorx
+    mirror
+    box 0.45 0.27 1.3 0.05 0.27 0.05 6A4A30
+    repeat 8 0 0 0.34
+    cyl 0.15 0.6 -1.2 0.08 0.12 0.26 7 1E6AC8 shiny
+    repeat 6 0 0 0.45
+    cyl -0.35 1.0 -1.15 0.13 0.07 0.36 7 1AA8A0 shiny
+    repeat 3 0 0 0.6
+    cyl 0.75 0 -0.6 0.14 0.22 0.45 8 2A50B0 shiny
+    person -1.1 0 0 0 sit man top tunic 5A6A8A bottom trousers 5A6A8A hat turban E8E4D8
+    text 0.52 0.35 0 0.18 F0ECE0 GLASS
+
+shape FL_HRT_HORSE_GIG
+    # A horse gig with red tassels and a painted two-wheeled body, the driver up with a switch.
+    animal horse 0 0 2.0 0 stand coat 7A3A22
+    blob 0 2.25 2.85 0.1 0.18 0.1 E02028 plain
+    box 0 0.95 -0.4 0.7 0.3 0.8 1E6A8A
+    box 0 1.27 -0.4 0.73 0.03 0.83 E8C040
+    box 0 1.55 -1.15 0.7 0.3 0.05 B8242A
+    mirrorx
+    wheel 0.85 0.7 -0.4 0.7 8A2A1E
+    mirrorx
+    tube 0.4 0.9 0.4 0.35 1.0 2.4 0.04 4 6A4A30
+    person 0.2 0 -0.1 90 sit man top tunic E8E4D8 bottom trousers E8E4D8 hat turban 2A2A30 seat 1.25
+    person -0.3 0 -0.9 -90 sit man top tunic 6A7A5A bottom trousers 6A7A5A hat flatcap 8A7A60 seat 1.25
+
+shape FL_HRT_CARPET_LOOM
+    # A ground loom with a half woven red carpet and two weavers, finished rugs rolled beside it.
+    box 0 0.25 0 0.9 0.03 2.2 D8C8A0
+    box 0 0.29 -0.8 0.85 0.02 1.3 8A1A1E
+    box 0 0.31 -0.8 0.55 0.01 1.0 1E2A4A
+    box 0 0.33 -0.8 0.25 0.01 0.55 E8D8B0
+    mirror
+    tube -1.1 0.35 2.3 1.1 0.35 2.3 0.09 6 6A4A30
+    person 0 0 0.9 -90 cross woman full longdress 2A5A4A hat scarf C8302A
+    tube 1.6 0.2 -1.6 1.6 0.2 0.8 0.2 8 9A2A22
+    tube 1.7 0.55 -1.4 1.7 0.55 0.6 0.18 8 7A1E28
+
+shape FL_HRT_DRIED_FRUIT
+    # Sacks of pistachios, raisins and dried figs set open before a mud wall.
+    box -0.9 1.1 0 0.2 1.1 2.2 B89064
+    repeat 6 0 0 0.6
+    cyl 0 0 -1.5 0.25 0.27 0.5 8 D8CCA8
+    blob 0 0.52 -1.5 0.23 0.12 0.23 A8B070 0.8 plain
+    blob 0 0.55 -0.9 0.24 0.13 0.24 5A2A28 0.8 plain
+    blob 0 0.55 0.3 0.24 0.13 0.24 C89048 0.8 plain
+    blob 0 0.55 1.5 0.24 0.13 0.24 E8A830 0.8 plain
+    person 0.9 0 1.0 0 crouch man top tunic C8B890 bottom trousers C8B890 hat turban 1A1A1E
+    text -0.68 1.6 0 0.28 2A4A8A MEVA
+
+shape FL_HRT_WATER_WHEEL
+    # A shallow channel with a mill hut and its turning wooden wheel.
+    box 0 0.05 0 0.7 0.04 4 4A8A88 water
+    mirrorx
+    box 0.9 0.15 0 0.2 0.15 4 A8865C
+    box -2.2 1.2 0 1.2 1.2 1.6 C09C70
+    box -2.2 2.48 0 1.35 0.1 1.75 8A6A48
+    part turn 0 1.0 0 1 0 0 8
+    at 0 1.0 0
+    vring 8 0
+    box 0 0.55 0 0.35 0.55 0.04 7A5A38
+    vring 8 1.08
+    box 0 0 0 0.36 0.06 0.2 6A4A30
+    at 0 0 0
+    end
+    tube -1.0 1.0 0 0.45 1.0 0 0.08 5 4A3424
+
+# ---- Helmand valley ------------------------------------------------------------------------------------------------
+shape FL_HLM_HOUSE
+    # A Helmand farm compound: a high blank wall of brown mud with buttressed corners, one great wooden door, domed
+    # rooms showing above.
+    box 0 1.6 0 2.6 1.6 5.0 A
+    mirror
+    cyl 2.4 0 4.8 0.75 0.55 3.9 8 A:0.9
+    box 0 3.28 0 2.7 0.08 5.1 A:0.85
+    box 2.62 1.25 -1.2 0.05 1.25 0.95 5A3A22
+    box 2.68 1.25 -1.2 0.01 1.2 0.04 2A1C10
+    box 2.63 2.65 -1.2 0.1 0.15 1.15 8A6A48
+    repeat 3 0 0 2.9
+    dome -0.6 3.3 -2.9 1.4 1.2 A:1.08
+    box 2.62 2.5 2.4 0.02 0.18 0.14 2A1C10
+
+shape FL_HLM_BOST_ARCH
+    # The great arch of Qala-e-Bost: a single pointed brick arch of some twenty five metres between two piers, worked
+    # with patterns.
+    box 0 -1 0 4 1.4 19 A89068
+    mirror
+    tbox 0 0 12 2.6 3.6  0 13 11.6 2.2 3.0 C09C6C
+    mirror
+    tube 0 12.5 11.6 0 19 8.6 2.0 6 C8A474
+    mirror
+    tube 0 19 8.6 0 23.4 4.4 1.8 6 C8A474
+    mirror
+    tube 0 23.4 4.4 0 25.2 0 1.6 6 C8A474
+    box 0 26.4 0 1.6 0.6 4 B08C60
+    mirror
+    box 2.62 6 12 0.04 5 1.8 9A7850
+    mirror
+    box 2.66 6 12 0.02 3.6 0.9 D0AC7C
+
+shape FL_HLM_BOST_CITADEL
+    # The citadel mound of old Bost above the river: a steep hill of mud with worn towers on top.
+    tbox 0 -2 0 18 30  -2 11 0 11 22 9A7C56
+    tbox -3 11 -10 6 7  -3 19 -10 5 6 B09068
+    tbox -3 11 9 5 9  -3 16 9 4 8 A88860
+    cyl 3 11 -19 3 2.4 7 10 B09068
+    cyl 3 11 17 3 2.4 6 10 A88860
+    box 2.0 15 -10 0.05 1.2 0.7 3A2A1C
+    merlons -3 19 -15 -3 19 -5 0.6 8A6A48
+
+shape FL_HLM_MELON_STALL
+    # Great dark watermelons and netted yellow melons stacked in a pyramid under a reed shade.
+    repeat 6 0 0 0.62
+    blob 0.45 0.32 -1.55 0.3 0.3 0.32 24501E plain
+    repeat 6 0 0 0.62
+    blob -0.15 0.32 -1.55 0.3 0.3 0.32 2E5A24 plain
+    repeat 5 0 0 0.62
+    blob 0.15 0.82 -1.24 0.28 0.27 0.3 D8B848 plain
+    repeat 3 0 0 0.62
+    blob 0.15 1.3 -0.62 0.27 0.26 0.3 C8A838 plain
+    mirrorx
+    mirror
+    tube 1.0 0 2.1 1.0 2.3 2.1 0.06 4 6A5238
+    box 0 2.38 0 1.3 0.08 2.4 C4A860
+    person -1.3 0 0.3 0 sit man top tunic 2A2A30 bottom trousers 2A2A30 hat turban E8E4D8
+
+shape FL_HLM_DATE_GARDEN
+    # Young date palms in a walled garden patch, clusters of amber fruit and a ladder.
+    repeat 3 0 0 4
+    tube 0 0 -4 0 4.2 -4 0.24 6 7C6248
+    repeat 3 0 0 4
+    fronds 0 4.3 -4 9 2.4 1.2 6A8A4A
+    repeat 3 0 0 4
+    blob 0.45 3.7 -4 0.28 0.45 0.28 C8761C 0.8 plain
+    box 2.0 0.45 0 0.2 0.45 6 A87C54
+    mirror
+    tube 0.3 0 0.25 0.3 3.6 0.12 0.04 4 8A6A44
+    repeat 8 0 0.4 0
+    box 0.3 0.4 0 0.03 0.03 0.22 8A6A44
+    cyl 1.2 0 1.8 0.25 0.32 0.35 8 C8A060
+    blob 1.2 0.4 1.8 0.27 0.12 0.27 A8561C 0.9 plain
+
+shape FL_HLM_PAINTED_LORRY
+    # A lorry painted all over in bright panels, a tall crown board over its cab and chains along the bumper.
+    vehicle
+    box 0 1.0 -0.6 1.1 0.14 2.9 4A3A2A
+    box 0 1.95 -1.2 1.15 0.82 2.25 C8382A
+    repeat 4 0 0 1.1
+    box 1.18 2.0 -2.85 0.02 0.55 0.4 1E7A5A
+    repeat 4 0 0 1.1
+    box 1.21 2.0 -2.85 0.01 0.3 0.22 E8C040
+    box 0 2.82 -1.2 1.2 0.07 2.3 E8C040
+    cabfront 0 1.85 1.95 1.1 0.75 0.85 1E6A9A
+    windscreen 0 2.15 2.82 0.95 0.3 0.05
+    box 0 2.95 2.1 1.15 0.35 0.7 E86A20
+    box 0 3.36 2.6 0.8 0.14 0.1 1E7A5A
+    box 0 1.05 2.95 1.15 0.14 0.08 D8D8D0
+    headlamps 0 1.45 2.82 0.75
+    taillamps 0 1.2 -3.52 0.8
+    mirrorx
+    tyre 1.0 0.55 1.9 0.55 0.3
+    mirrorx
+    tyre 1.0 0.55 -1.6 0.55 0.3
+    mirrorx
+    tyre 1.0 0.55 -2.8 0.55 0.3
+
+shape FL_HLM_BLACK_TENT
+    # A herders' black goat hair tent pitched low, a camel and children's mother with a water skin.
+    quad 1.6 1.2 -2.6 -0.2 2.1 -2.6 -0.2 2.1 2.6 1.6 1.2 2.6 1E1A18
+    quad -0.2 2.1 -2.6 -2.2 0.4 -2.6 -2.2 0.4 2.6 -0.2 2.1 2.6 2A2420
+    repeat 3 0 0 2.5
+    tube 1.6 0 -2.5 1.6 1.2 -2.5 0.05 4 6A5238
+    box -0.8 0.5 0 0.5 0.5 1.6 5A2A22
+    animal camel 0.4 0 4.8 110 lie coat B08858
+    person 2.4 0 -1 0 stand woman full longdress 8A1A2A hat scarf 1A1A1E carry jar
+
+shape FL_HLM_SOLAR_PUMP
+    # A row of blue solar panels and a gushing pipe into a square basin beside the field.
+    repeat 3 0 0 1.9
+    quad 0.3 0.6 -2.7 -0.9 1.5 -2.7 -0.9 1.5 -1.1 0.3 0.6 -1.1 1E2A6A shiny
+    repeat 3 0 0 1.9
+    tube -0.5 0 -1.9 -0.5 1.1 -1.9 0.05 4 8A8E90
+    box 1.6 0.25 2.2 1.0 0.25 1.2 A89878
+    box 1.6 0.51 2.2 0.85 0.01 1.05 3A8A98 water
+    tube 0 0 2.2 0 1.1 2.2 0.09 6 5A6A72
+    tube 0 1.1 2.2 0.8 1.0 2.2 0.09 6 5A6A72
+    tube 0.8 1.0 2.2 1.0 0.5 2.2 0.07 5 D8ECF0
+    person 2.8 0 2.6 180 bend man top tunic C8B890 bottom trousers C8B890 hat turban 3A4A5A
+
+shape FL_HLM_WHEAT_TRACTOR
+    # A red tractor with a trailer of sacks, men riding on top of the load.
+    car 0 0 2.6 0 tractor C02A1E
+    box 0 0.85 -1.3 1.0 0.1 1.8 1E7A5A
+    mirrorx
+    tyre 1.0 0.45 -1.5 0.45 0.25
+    mirrorx
+    box 0.98 1.2 -1.3 0.04 0.28 1.8 E8B830
+    blob -0.4 1.35 -2.3 0.5 0.4 0.6 D8CCA8 0.3 plain
+    blob 0.4 1.35 -1.4 0.5 0.4 0.6 CCC098 0.3 plain
+    blob -0.3 1.35 -0.4 0.5 0.4 0.6 D8CCA8 0.3 plain
+    person 0.2 0.6 -1.8 0 sit man top tunic E8E4D8 bottom trousers E8E4D8 hat turban E8E4D8 seat 1.0
+
+# ---- Nuristan -------------------------------------------------------------------------------------------------------
+shape FL_NUR_HOUSE
+    # A Nuristani house: dark timber framing with stone infill, three storeys stepping up the slope, each roof the
+    # porch of the one above, carved posts.
+    box 0.4 1.2 0 1.9 1.2 3.8 8A8070
+    box -1.6 3.6 0.3 1.7 1.2 3.5 A
+    box -3.4 5.9 -0.2 1.5 1.1 3.0 A:1.1
+    box 0.4 2.46 0 2.0 0.08 4.0 9A8260
+    box -1.6 4.86 0.3 1.9 0.08 3.7 9A8260
+    box -3.4 7.06 -0.2 1.7 0.08 3.2 9A8260
+    repeat 3 0 0.7 0
+    box 2.32 0.5 0 0.02 0.05 3.8 A
+    repeat 5 0 0 1.6
+    cyl 2.0 2.5 -2.9 0.1 0.09 2.3 6 B0804A
+    repeat 5 0 0 1.6
+    box 2.0 4.7 -2.9 0.15 0.1 0.35 B0804A
+    box 2.33 1.0 0.6 0.03 1.0 0.55 3A2416
+    casements 0.12 3.2 -2.6 0 1 5.8 1.3 3 1 0.7 0.9 B0804A
+    casements -1.88 5.4 -2.6 0 1 4.8 1.2 2 1 0.7 0.8 B0804A
+
+shape FL_NUR_HANGING_VILLAGE
+    # A Nuristan village on its spur: many timber houses stacked one above the other up a steep rocky slope.
+    blob -20 2 0 20 20 28 6A665C 0.45 plain
+    blob -26 16 -6 14 16 18 726E62 0.45 plain
+    box -2 2.5 -12 3 2.5 6 6A4830
+    box -1 2.2 2 3 2.2 6 7A5638
+    box -3 3.0 16 3 3.0 6 5E3E28
+    box -7 8 -7 3 2.4 6 74502E
+    box -6.5 7.6 8 3 2.4 6 62422A
+    box -11 13 -2 3 2.4 6 6A4830
+    box -12 13.5 13 3 2.2 5 7A5638
+    box -15 18 -8 3 2.3 5.5 5E3E28
+    box -17 22.6 4 3 2.2 5 74502E
+    box -2 5.1 -12 3.4 0.15 6.3 A89068
+    box -1 4.5 2 3.4 0.15 6.3 A89068
+    box -3 6.1 16 3.4 0.15 6.3 A89068
+    box -7 10.5 -7 3.4 0.15 6.3 A89068
+    box -6.5 10.1 8 3.4 0.15 6.3 A89068
+    box -11 15.5 -2 3.4 0.15 6.3 A89068
+    box -12 15.8 13 3.4 0.15 5.3 A89068
+    box -15 20.4 -8 3.4 0.15 5.8 A89068
+    box -17 24.9 4 3.4 0.15 5.3 A89068
+    casements 1.02 1.6 -17 0 1 10 2 5 1 0.9 1.2 C8A060
+    casements 2.02 1.4 -3 0 1 10 2 5 1 0.9 1.2 C8A060
+    casements 0.02 2.0 11 0 1 10 2 5 1 0.9 1.2 C8A060
+    casements -3.98 7.2 -12 0 1 10 1.8 4 1 0.9 1.1 C8A060
+    casements -3.48 6.8 3 0 1 10 1.8 4 1 0.9 1.1 C8A060
+    casements -7.98 12.2 -7 0 1 10 1.8 4 1 0.9 1.1 C8A060
+    spire -8 4 26 2.6 11 7 2A4A32
+    spire -12 8 -24 2.8 12 7 2E5036
+
+shape FL_NUR_TIMBER_BRIDGE
+    # A cantilever bridge of logs over the mountain torrent, its beams stepping out from two stone piers.
+    box 0 0.05 0 14 0.05 5 4A8AA0 water
+    mirror
+    tbox 0 -1 10 2.6 3  0 3 10 2.0 2.4 8A8274
+    mirror
+    box 0 3.25 8 1.5 0.2 2.6 6A4830
+    mirror
+    box 0 3.65 6.6 1.4 0.2 3.0 7A5638
+    box 0 4.05 0 1.3 0.18 9.6 8A6440
+    mirrorx
+    box 1.2 5.0 0 0.06 0.06 9.6 6A4830
+    mirrorx
+    repeat 9 0 0 2.3
+    box 1.2 4.55 -9.2 0.07 0.5 0.07 6A4830
+    blob 3 0.3 -3 1.6 0.9 1.8 9A968C 0.7 plain
+    blob -4 0.3 3 1.8 1.0 1.6 8A867C 0.7 plain
+
+shape FL_NUR_CARVED_POSTS
+    # A porch of carved wooden pillars with their curled capitals, a low chair and an elder on it.
+    box -0.6 0.12 0 1.4 0.12 2.6 8A8070
+    repeat 3 0 0 2.2
+    cyl 0.3 0.24 -2.2 0.18 0.14 2.3 8 7A4E2A
+    repeat 3 0 0 2.2
+    box 0.3 2.65 -2.2 0.2 0.13 0.55 9A6A38
+    repeat 3 0 0 2.2
+    cyl 0.3 1.2 -2.2 0.23 0.23 0.2 8 B8884A
+    box -0.3 2.9 0 1.1 0.12 2.9 6A4830
+    box -0.5 0.45 0.9 0.35 0.05 0.35 6A4426
+    box -0.83 0.85 0.9 0.04 0.4 0.35 8A5A30
+    person -0.5 0.24 0.9 0 sit elder man top tunic 8A7A5A bottom trousers 5A4A3A hat beret C8B890 seat 0.26
+
+shape FL_NUR_BASKET_WOMEN
+    # Women climbing the path with tall conical baskets of green fodder on their backs.
+    person 0 0 -1.2 90 walk woman full longdress 1A1A20 hat scarf B8242A lean 14
+    spire -0.0 1.75 -1.65 0.32 -0.95 8 A8804A
+    blob 0 1.85 -1.65 0.42 0.3 0.42 5A9A34 0.8 leafy
+    person 0.2 0 1.1 90 walk woman full longdress 2A2A3A hat scarf E8E4D8 lean 14
+    spire 0.2 1.75 0.65 0.32 -0.95 8 9A7440
+    blob 0.2 1.85 0.65 0.42 0.3 0.42 6AA838 0.8 leafy
+    blob -1.4 0.2 0 0.8 0.6 1.4 8A8478 0.7 plain
+
+shape FL_NUR_GOAT_PATH
+    # Shaggy goats coming down between boulders with their herdsman in a soft wool cap.
+    blob -1.6 0.4 -1.6 1.2 1.0 1.4 7E7A70 0.7 plain
+    animal goat 0 0 -2.6 90 walk coat 1E1A18
+    animal goat -0.5 0 -1.2 70 walk coat D8D0C4
+    animal goat 0.5 0 0.1 100 walk coat 6A4A30
+    animal goat -1.6 1.0 -1.6 40 stand coat 2A2420
+    animal goat 0.1 0 1.5 90 graze coat A89880
+    person 0.2 0 3.0 90 walk man top tunic 6A6A52 bottom trousers 4A4032 hat beret 8A7A60 carry stick
+
+shape FL_NUR_MAIZE_TERRACE
+    # Narrow terraces of tall maize held by stone walls, one above the other.
+    box 0.2 0.45 0 0.25 0.45 4 8A8478
+    box -2.0 1.25 0 0.25 1.25 4 7E786C
+    box -0.9 0.92 0 0.95 0.04 4 6A5438
+    repeat 7 0 0 1.15
+    spire -0.5 0.95 -3.5 0.3 1.8 5 5A9030
+    repeat 7 0 0 1.15
+    spire -1.3 0.95 -3.0 0.3 2.0 5 6AA036
+    repeat 7 0 0 1.15
+    blob -0.3 1.8 -3.5 0.09 0.22 0.09 E0B830 plain
+    box -3.1 2.52 0 0.9 0.04 4 6A5438
+    repeat 6 0 0 1.3
+    spire -3.0 2.55 -3.2 0.34 1.7 5 5A9030
+
+shape FL_NUR_LOG_STACK
+    # Squared cedar beams and round logs stacked to season, a man with an adze.
+    repeat 4 0.42 0 0
+    tube -0.6 0.22 -2.4 -0.6 0.22 2.4 0.21 7 9A5A34
+    repeat 3 0.42 0 0
+    tube -0.39 0.6 -2.5 -0.39 0.6 2.3 0.2 7 A86A3C
+    repeat 2 0.42 0 0
+    tube -0.18 0.96 -2.3 -0.18 0.96 2.5 0.2 7 8E5230
+    box 1.5 0.18 0.4 0.18 0.18 2.0 C89058
+    person 2.2 0 -0.6 180 bend man top tunic 5A5A6A bottom trousers 3A3434 hat beret C8B890 carry stick
+
+shape FL_NUR_WATER_MILL
+    # A small stone mill hut with its log chute bringing the stream down onto it.
+    box 0 1.1 0 1.6 1.1 2.0 8A8478
+    box 0 2.3 0 1.85 0.12 2.25 6A4830
+    box 1.62 0.8 0.6 0.03 0.8 0.45 2A1C10
+    tube -4.2 3.2 -1.6 -1.0 1.4 -1.0 0.2 6 6A4426
+    tube -4.2 3.36 -1.6 -1.0 1.56 -1.0 0.09 4 C8E4EC
+    box -4.2 1.6 -1.6 0.12 1.6 0.12 6A4830
+    box 0.8 0.04 -2.6 1.8 0.03 0.5 5A9AB0 water
+    cyl 2.3 0 0 0.45 0.45 0.22 10 A8A49A
+    cyl 2.2 0 1.4 0.3 0.24 0.6 8 C8B890
+
+# ---- Balkh ----------------------------------------------------------------------------------------------------------
+shape FL_BLK_HOUSE
+    # A domed house of the Balkh plain: thick straw-clay walls and a row of smooth round domes, small arched doors.
+    box 0 1.3 0 2.3 1.3 4.6 A
+    repeat 3 0 0 3.0
+    dome 0 2.6 -3.0 1.55 1.6 A:1.06
+    repeat 3 0 0 3.0
+    cyl 0 4.15 -3.0 0.14 0.12 0.22 6 A:0.8
+    repeat 2 0 0 3.6
+    box 2.32 0.9 -1.8 0.03 0.9 0.48 6A8A4A
+    repeat 2 0 0 3.6
+    tri 2.34 1.8 -2.28 2.34 1.8 -1.32 2.34 2.3 -1.8 6A8A4A
+    casements 2.32 1.3 -4.5 0 1 1.4 0.8 1 1 0.55 0.6 4A3020
+    casements 2.32 1.3 3.1 0 1 1.4 0.8 1 1 0.55 0.6 4A3020
+    box 3.4 0.7 5.4 0.14 0.7 1.0 A:0.88
+
+shape FL_BLK_GREEN_MOSQUE
+    # The Green Mosque of Balkh: an eight sided shrine with a tall tiled portal between two twisted columns, and a high
+    # ribbed turquoise dome on a drum behind it.
+    box -4 -0.8 0 12 1.2 14 B8A888
+    cyl -6 0 0 9 9 11 8 B89870
+    cyl -6 11 0 6.4 6.4 7 16 2A8A90
+    cyl -6 12.5 0 6.5 6.5 1.0 16 E8E4D8
+    cyl -6 17 0 6.55 6.55 0.8 16 1E4A8A
+    dome -6 17.8 0 7.0 10.5 17A0A0
+    at -6 17.8 0
+    ring 16 0
+    tube 7.05 0 0 6.1 5.6 0 0.22 3 0E7A80
+    ring 16 0
+    tube 6.1 5.6 0 3.6 9.2 0 0.2 3 0E7A80
+    at 0 0 0
+    cyl -6 28 0 0.25 0.12 2.6 5 D8B040
+    box 3.6 8.5 0 1.6 8.5 7 C0A078
+    box 5.22 8.5 0 0.03 8.2 6.6 1E7A8A
+    box 5.28 6 0 0.03 6 3.6 3A2E2A
+    tri 5.33 12 -3.6 5.33 12 3.6 5.33 15.4 0 3A2E2A
+    box 5.3 16.4 0 0.03 0.4 6.4 E8E4D8
+    mirror
+    cyl 5.6 0 7.6 1.0 0.8 18 10 1E8A98
+    mirror
+    cyl 5.6 18 7.6 1.2 1.2 0.8 10 1E4A8A
+    casements 2.6 2 -13 0 1 5 6 2 2 1.4 2.2 1E7A8A
+    casements 2.6 2 8 0 1 5 6 2 2 1.4 2.2 1E7A8A
+
+shape FL_BLK_CITY_RAMPART
+    # The old earthen ramparts of Balkh: a high rounded bank of clay with worn bastions, sloping to the ground at both
+    # ends.
+    tbox 0 -1 0 8 34  -1 8 0 3 30 B09468
+    tbox 0 -1 40 6 8  0 1 40 2 5 A88C60
+    tbox 0 -1 -40 6 8  0 1 -40 2 5 A88C60
+    repeat 4 0 0 17
+    blob 3 2.5 -25 6 6.5 5 BC9E70 0.35 plain
+    repeat 6 0 0 11
+    blob -1 8 -27 2.6 1.8 4 A8885C 0.6 plain
+    repeat 7 0 0 9.5
+    blob 6 0.4 -29 1.4 0.9 1.8 C0A478 0.8 plain
+
+shape FL_BLK_ALMOND_BLOSSOM
+    # Almond trees in full white and pink blossom over a low mud wall.
+    box 1.8 0.4 0 0.2 0.4 4 C0A070
+    repeat 3 0 0 3
+    tube 0 0 -3 0.1 1.5 -3 0.14 5 4A3428
+    repeat 3 0 0 3
+    blob 0 2.3 -3 1.4 1.1 1.4 F6E0E6 0.7 leafy
+    repeat 3 0 0 3
+    blob 0.5 2.8 -2.4 0.9 0.7 0.9 FAF4F4 0.7 leafy
+
+shape FL_BLK_MELON_LOFT
+    # A shady frame where long winter melons hang in slings of dry grass.
+    mirrorx
+    mirror
+    tube 0.9 0 2.6 0.9 2.5 2.6 0.08 4 6A5238
+    box 0 2.55 0 1.1 0.07 2.8 A89058
+    repeat 8 0 0 0.65
+    tube 0.9 2.5 -2.3 0.9 1.85 -2.3 0.02 3 C8B060
+    repeat 8 0 0 0.65
+    blob 0.9 1.55 -2.3 0.2 0.36 0.2 C8B838 plain
+    repeat 6 0 0 0.85
+    blob -0.3 1.6 -2.1 0.2 0.34 0.2 A8A830 plain
+    person 1.8 0 0.6 0 stand man top tunic 5A6A8A bottom trousers 5A6A8A hat turban 2A2A30
+
+shape FL_BLK_KARAKUL_FLOCK
+    # Black karakul sheep crossing the dry grass behind a herder in a striped cloak.
+    animal brownsheep 0 0 -2.6 30 graze coat 141210
+    animal brownsheep -1.2 0 -1.2 -40 graze coat 1E1A18
+    animal brownsheep 0.6 0 0 80 stand coat 6A6460
+    animal brownsheep -0.6 0 1.4 10 graze coat 141210
+    animal brownsheep 1.0 0 2.6 -80 walk coat 2A2420
+    animal lamb -1.4 0 2.8 0 stand coat 100E0C
+    person -2.6 0 0.4 0 stand man top coat 2A6A4A bottom trousers 2A2A30 hat turban E8E4D8 carry stick
+
+shape FL_BLK_BREAD_YARD
+    # A domed clay oven by a mud wall, a man lifting out flat loaves, more of them stacked on a cloth.
+    box -1.2 0.9 0 0.2 0.9 2.0 C8A468
+    dome 0 0.5 -0.6 0.8 0.9 B89458
+    cyl 0 0 -0.6 0.8 0.8 0.5 10 A88450
+    box 0.55 1.0 -0.6 0.12 0.2 0.22 2A1A10
+    person 1.3 0 -0.4 180 bend man top tunic E8E4D8 bottom trousers E8E4D8 hat turban C8B890
+    box 0.3 0.3 1.2 0.5 0.04 0.7 B8242A
+    repeat 3 0 0.07 0
+    cyl 0.3 0.34 1.0 0.22 0.22 0.05 10 D89C48
+    repeat 3 0 0.07 0
+    cyl 0.3 0.34 1.5 0.22 0.22 0.05 10 E0A854
+
+shape FL_BLK_ALMOND_SACKS
+    # A spread cloth of almonds in their shells and open sacks of them, a woman cracking nuts.
+    box 0 0.03 0 0.9 0.02 1.6 2A5A8A
+    box 0 0.09 -0.3 0.6 0.06 0.9 C8A070
+    repeat 4 0 0 0.6
+    cyl -1.0 0 -0.9 0.24 0.26 0.5 8 D8CCA8
+    repeat 4 0 0 0.6
+    blob -1.0 0.52 -0.9 0.22 0.11 0.22 B88A58 0.9 plain
+    person 0.3 0 1.1 -90 cross woman full longdress 2A5A8A hat scarf E8E4D8
+
+shape FL_BLK_HORSE_PAIR
+    # Two strong horses in bright saddle cloths tied to a rail, their riders drinking tea.
+    mirror
+    tube 0.9 0 2.4 0.9 1.0 2.4 0.07 4 6A5238
+    tube 0.9 0.95 -2.4 0.9 0.95 2.4 0.06 4 6A5238
+    animal horse -0.4 0 -1.2 90 stand coat 3A2418 scale 1.05
+    animal horse -0.3 0 1.5 -100 stand coat B8A890 scale 1.05
+    box -0.4 1.45 -1.2 0.35 0.05 0.4 B8242A
+    box -0.3 1.45 1.5 0.35 0.05 0.4 1E5A8A
+    person -2.4 0 -0.4 0 cross man top coat 6A2A2A bottom trousers 2A2A30 hat turban 2A2A30
+    person -2.4 0 0.9 -20 cross man top coat 2A3A6A bottom trousers 2A2A30 hat turban E8E4D8
+    cyl -1.8 0 0.25 0.14 0.1 0.22 7 E8E4D8
