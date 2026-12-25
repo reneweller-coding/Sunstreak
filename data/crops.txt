@@ -1580,3 +1580,8 @@ lagoon coconuts | place:LAGOON_COAST | all | coconuts | 0.6
 baoule cotton | place:BAOULE | 10-12 | cotton | 1.0
 baoule cotton plants | place:BAOULE | 7-9 | soya | 0.5
 baoule yams | place:BAOULE | 5-11 | yams | 0.4
+# --- Country (package 101)
+potatoes | region:AFGHANISTAN/BAMIYAN | 6-9 | potatoes | 0.45
+rapeseed | region:CHINA/INNER MONGOLIA | 7-8 | rapeseed | 0.30
+peanuts | region:MYANMAR/MANDALAY | 7-11 | peanuts | 0.20
+cotton | region:TURKEY/AEGEAN | 9-10 | cotton | 0.25

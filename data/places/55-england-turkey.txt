@@ -100,3 +100,11 @@ place LAKE_VAN | LAKE VAN | TURKEY | ALPINE | EASTERN ANATOLIA
     landmark OW_AHLAT_KUMBET 40 90
     once 2
     landmark OW_VAN_ROCK 120 200
+    # --- Country (package 101)
+    fields 0.25
+    p BROADLEAF 0.025 10 80
+    p POPLAR 0.035 9 60
+    p GRASS_TUFT 0.06 1 40
+    p ROCK 0.04 3 70
+    p STONE_WALL 0.02 5 30 1 1
+    scatter CO_LAKE_VAN_TUFF_ROCKS 0.012 5 50 1 1

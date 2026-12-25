@@ -30,6 +30,11 @@ place KARAKORAM | KARAKORAM HIGHWAY | PAKISTAN | MORNING | GILGIT-BALTISTAN
     c B8A888 8A7A60
     landmark OW_KK_BALTIT 70 160
     landmark OW_KK_PASSU 140 240
+    # --- Country (package 101)
+    fields 0.2
+    p ROCK 0.04 3 70
+    p BOULDER 0.012 10 140
+    scatter CO_KARAKORAM_ROCKFALL 0.014 5 50 1 1
 
 place LADAKH | LADAKH | INDIA | ALPINE | LADAKH
     peak massif -16 24 10 7E6458 F4F6FA 0.72
@@ -52,6 +57,14 @@ place LADAKH | LADAKH | INDIA | ALPINE | LADAKH
     landmark OW_LD_MAITREYA 55 100
     landmark OW_LD_GOMPA 70 150
     once 2
+    # --- Country (package 101)
+    fields 0.15
+    p ROCK 0.05 3 80
+    p SHRUB 0.025 3 50 1.0 1.8
+    c 60683F
+    p BROADLEAF 0.01 9 40 0.5 0.8
+    p STONE_WALL 0.025 5 30 1 1
+    scatter CO_LADAKH_SCREE 0.02 5 60 1 1
 
 place RAJASTHAN | RAJASTHAN | INDIA | DESERT | RAJASTHAN
     local राजस्थान
@@ -69,6 +82,14 @@ place RAJASTHAN | RAJASTHAN | INDIA | DESERT | RAJASTHAN
     c 6AA0D8 E8A040
     pastel
     landmark OW_RJ_CENOTAPHS 55 120
+    # --- Country (package 101)
+    fields 0.3
+    p BROADLEAF 0.015 10 90 0.6 0.9
+    p SHRUB 0.035 3 60 1.0 1.8
+    c 767644
+    p GRASS_TUFT 0.02 2 40
+    p ROCK 0.015 4 60
+    scatter CO_RAJASTHAN_THORN_FENCE 0.02 6 30 1 1
 
 place AGRA | AGRA | INDIA | HAZE | UTTAR PRADESH
     town
@@ -205,6 +226,13 @@ place DARJEELING | DARJEELING | INDIA | MIST | WEST BENGAL
     p COTTAGE 0.01 10 80
     c F0EAE0 B8403A
     p PRAYER_FLAGS 0.01 4 30
+    # --- Country (package 101)
+    fields 0.45
+    p TEA_ROW 0.09 5 45
+    p BROADLEAF 0.04 9 70
+    p FERN 0.07 1 18
+    p BAMBOO 0.02 8 40
+    p STONE_WALL 0.015 4 20 1 1
 
 place HIMALAYA | HIMALAYA | NEPAL | ALPINE
     peak horn -10 20 14 58587A F6F8FC 0.46
@@ -226,6 +254,13 @@ place HIMALAYA | HIMALAYA | NEPAL | ALPINE
     p FLAT_HOUSE 0.01 10 80
     c E8E0D0 6A4A3A
     p YAK 0.02 10 100
+    # --- Country (package 101)
+    fields 0.15
+    p PINE 0.06 12 120
+    p ROCK 0.05 3 70
+    p BUSH 0.03 3 40 1.0 1.6
+    p STONE_WALL 0.025 5 25 1 1
+    scatter CO_HIMALAYA_BOULDERS 0.012 6 50 1 1
 
 place KATHMANDU_VALLEY | KATHMANDU VALLEY | NEPAL | HAZE
     peak massif 12 30 8 6872A0 F6F8FC 0.46

@@ -55,6 +55,12 @@ place DEAD_SEA | DEAD SEA | JORDAN | HAZE
     scatter OW_BANANA_PLOT 0.0144 11 30
     scatter OW_GHOR_TOMATOES 0.009 8 11
     scatter OW_MUD_BATHERS 0.0072 10 18
+    # --- Country (package 101)
+    p SHRUB 0.02 3 50 1.0 1.8
+    c 73734B
+    p REEDS 0.012 6 30 0.6 0.9
+    scatter CO_DEAD_SEA_SALT_CRUST 0.02 4 30 1 1
+    scatter CO_DEAD_SEA_MARL 0.012 8 70 1 1
 
 place GIZA | GIZA PLATEAU | EGYPT | DESERT | GIZA
     local الجيزة

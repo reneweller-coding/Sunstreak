@@ -11,6 +11,8 @@ place CHUREITO | FUJI FIVE LAKES | JAPAN | MORNING | CHUBU
     hills 16 4 4
     drive 2 0.4 0.98 9
     bends 0.45 0.4 0.4
+    p BROADLEAF 0.16 9 130
+    p PINE 0.12 14 150
     p CHERRY 0.15 3 80
     p HOUSE 0.02 8 50
     c F2F0EA 3A3A40
@@ -19,6 +21,11 @@ place CHUREITO | FUJI FIVE LAKES | JAPAN | MORNING | CHUBU
     scatter MACHIYA 0.035 7 50
     c 6A4A32 3A3E44
     landmark OW_ARAKURA_STAIRS 30 60
+    # --- Country (package 101)
+    fields 0.15
+    p PINE 0.08 12 160
+    p BUSH 0.04 4 40 1.0 1.6
+    scatter CO_CHUREITO_SUSUKI 0.01 4 40 1 1
 
 place NACHI | NACHI FALLS | JAPAN | MIST | KANSAI
     local 那智の滝
@@ -44,6 +51,8 @@ place IZUMO | IZUMO | JAPAN | OVERCAST | CHUGOKU
     hills 20 6 6
     drive 2 0.3 0.97 9
     bends 0.5 0.45 0.45
+    p BROADLEAF 0.2 8 120
+    p PINE 0.12 9 110
     p TORII 0.01 6 30
     p TEMPLE_GATE 0.006 20 80
     p PINE 0.12 4 80
@@ -53,6 +62,12 @@ place IZUMO | IZUMO | JAPAN | OVERCAST | CHUGOKU
     c 6A4A32 3A3E44
     landmark OW_IZUMO_KAGURADEN 20 40
     landmark OW_HINOMISAKI_LIGHT 50 110
+    # --- Country (package 101)
+    fields 0.35
+    p BROADLEAF 0.04 10 90
+    p BAMBOO 0.03 9 60
+    p BUSH 0.04 3 40 1.0 1.6
+    p CYPRESS 0.012 10 50
 
 place TOTTORI_DUNES | TOTTORI DUNES | JAPAN | NOON | CHUGOKU
     peak cone -20 18 7 52607A F2F5FA 0.82
@@ -70,6 +85,10 @@ place TOTTORI_DUNES | TOTTORI DUNES | JAPAN | NOON | CHUGOKU
     p HOUSE 0.01 8 60
     landmark OW_SAND_MUSEUM 30 60
     landmark OW_DUNE_OASIS 40 80
+    # --- Country (package 101)
+    p GRASS_TUFT 0.04 2 50
+    scatter CO_TOTTORI_WIND_FENCE 0.014 7 35 1 1
+    scatter CO_TOTTORI_BEACH_GRASS 0.02 3 45 1 1
 
 place KURASHIKI | KURASHIKI | JAPAN | MORNING | CHUGOKU
     town
@@ -203,6 +222,13 @@ place HITACHI_SEASIDE | HITACHI SEASIDE PARK | JAPAN | MORNING | KANTO
     landmark OW_MIHARASHI_HILL 45 80
     once 2
     landmark OW_IBARAKI_KOMINKA 24 45
+    # --- Country (package 101)
+    p PINE 0.07 25 180
+    p FLOWER_BUSH 0.09 3 50 0.6 0.9
+    p BUSH 0.05 4 60 1.0 1.6
+    p GRASS_TUFT 0.04 1 30
+    p FENCE 0.04 5 20 1 1
+    scatter CO_HITACHI_KOCHIA 0.03 4 35 1 1
 
 place LAKE_BIWA | LAKE BIWA | JAPAN | MIST | KANSAI
     local 琵琶湖
@@ -214,6 +240,8 @@ place LAKE_BIWA | LAKE BIWA | JAPAN | MIST | KANSAI
     land 5E9A48 549040 5E8A50
     drive 2 0.4 0.98 9
     bends 0.35 0.3 0.2
+    p BROADLEAF 0.22 8 120
+    p PINE 0.1 10 110
     p PINE 0.1 4 60
     p HOUSE 0.02 8 50
     c 6A4A3A 3A3A40
@@ -222,6 +250,12 @@ place LAKE_BIWA | LAKE BIWA | JAPAN | MIST | KANSAI
     c 6A4A32 3A3E44
     landmark OW_UKIMIDO 25 50
     landmark OW_HIKONE_KEEP 90 170
+    # --- Country (package 101)
+    fields 0.45
+    p BROADLEAF 0.05 9 80
+    p REEDS 0.09 3 35
+    p BAMBOO 0.02 9 50
+    p BUSH 0.03 3 40 1.0 1.6
 
 place ARKHANGELSK | WHITE SEA | RUSSIA | OVERCAST | NORTHWEST RUSSIA
     local БЕЛОЕ МОРЕ
@@ -426,6 +460,13 @@ place GOBEKLI_TEPE | GOBEKLI TEPE | TURKEY | DESERT | SOUTHEASTERN ANATOLIA
     p ROCK 0.06 3 60
     landmark GOBEKLI_TEPE 30 50
     p FLAT_HOUSE 0.01 8 60
+    # --- Country (package 101)
+    fields 0.5
+    p ROCK 0.03 3 60
+    p GRASS_TUFT 0.04 1 40
+    p SHRUB 0.02 3 50 1.0 1.8
+    c 796C3E
+    scatter CO_GOBEKLI_TEPE_FIELD_STONES 0.015 5 50 1 1
 
 place MARDIN | MARDIN | TURKEY | GOLDEN | SOUTHEASTERN ANATOLIA
     land C8B088 BCA47E B8A080
@@ -747,6 +788,12 @@ place YOGYAKARTA | PRAMBANAN | INDONESIA | MORNING | YOGYAKARTA
     scatter RICE_DRYING_RACKS 0.004 10 40 1 1
     landmark OW_PLAOSAN_TEMPLE 55 110
     once 1
+    # --- Country (package 101)
+    p BANANA 0.05 8 45
+    p BROADLEAF 0.04 9 90
+    p BAMBOO 0.03 9 60
+    p FLOWER_BUSH 0.03 3 25
+    scatter CO_YOGYAKARTA_VOLCANIC_BLOCKS 0.01 5 30 1 1
 
 place BALIEM | BALIEM VALLEY | INDONESIA | MIST | HIGHLAND PAPUA
     island NEW GUINEA
@@ -802,6 +849,12 @@ place MANGYSTAU | BOZZHYRA | KAZAKHSTAN | DESERT | MANGYSTAU
     c E8E0D0
     landmark OW_BOZZHYRA_FANGS 130 220
     landmark OW_UNDERGROUND_MAZAR 60 110
+    # --- Country (package 101)
+    p SHRUB 0.03 3 70 1.0 1.8
+    c 8B896C
+    p GRASS_TUFT 0.02 2 50
+    p ROCK 0.02 4 60
+    scatter CO_MANGYSTAU_CHALK 0.025 4 60 1 1
 
 place SVALBARD_ARCTIC | SVALBARD | NORWAY | ARCTIC | SVALBARD
     island SVALBARD

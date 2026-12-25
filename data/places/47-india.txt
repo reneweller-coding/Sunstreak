@@ -10,12 +10,20 @@ place KASHMIR | DAL LAKE | INDIA | MORNING | JAMMU AND KASHMIR
     hills 24 6 6
     drive 2 0.4 0.95 10
     bends 0.45 0.4 0.4
+    p BROADLEAF 0.12 8 120
+    p SPRUCE 0.08 40 190
     p POPLAR 0.12 4 80
     p CHALET 0.012 8 60
     c B88A5A 4A4A50
     p HOUSEBOAT 0.02 20 120
     floating
     p MOSQUE 0.002 60 200
+    # --- Country (package 101)
+    fields 0.4
+    p BROADLEAF 0.07 10 90
+    p FLOWER_BUSH 0.04 3 30
+    p REEDS 0.05 3 30
+    scatter CO_KASHMIR_WILLOW_STUMPS 0.01 7 30 1 1
 
 place HARYANA | KURUKSHETRA | INDIA | HAZE | HARYANA
     local कुरुक्षेत्र
@@ -89,6 +97,14 @@ place GUJARAT | RANN OF KUTCH | INDIA | DESERT | GUJARAT
     c F2F0EA 8A6A4A
     p CAMEL 0.008 10 100
     landmark STATUE_OF_UNITY 300 450 0.8
+    # --- Country (package 101)
+    p SHRUB 0.03 4 90 1.0 1.8
+    c 8A8A60
+    p GRASS_TUFT 0.035 3 80
+    p DEAD_TREE 0.004 10 120 0.5 0.8
+    p ACACIA 0.006 14 120 0.5 0.7
+    scatter CO_GUJARAT_SALT_CRUST 0.035 3 60 1 1
+    scatter CO_GUJARAT_CRACKED_MUD 0.02 4 40 1 1
 
 place MADHYA_PRADESH | KHAJURAHO | INDIA | GOLDEN | MADHYA PRADESH
     local खजुराहो
@@ -103,6 +119,13 @@ place MADHYA_PRADESH | KHAJURAHO | INDIA | GOLDEN | MADHYA PRADESH
     v 0
     p COTTAGE 0.01 8 60
     landmark OW_MP_RANEH 50 110
+    # --- Country (package 101)
+    fields 0.5
+    p BROADLEAF 0.1 9 110
+    p BUSH 0.04 3 50 1.0 1.6
+    p GRASS_TUFT 0.04 1 30
+    p PALM 0.01 14 100
+    p STONE_WALL 0.015 5 30 1 1
 
 place TAMIL_NADU | MADURAI | INDIA | NOON | TAMIL NADU
     town
@@ -180,6 +203,13 @@ place ODISHA | KONARK | INDIA | NOON | ODISHA
     c E8D8B8 8A6A4A
     landmark OW_OD_WHEEL 20 45
     once 2
+    # --- Country (package 101)
+    fields 0.55
+    p BROADLEAF 0.06 9 90
+    p BANANA 0.03 8 40
+    p BAMBOO 0.02 9 60
+    p GRASS_TUFT 0.03 1 25
+    scatter CO_ODISHA_LOTUS_TANK 0.006 10 40 1 1
 
 place JHARKHAND | JHARKHAND FORESTS | INDIA | MIST | JHARKHAND
     local झारखंड
