@@ -210,3 +210,15 @@ wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAY
 wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
 wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
 wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR
+
+# --- Regions G
+place:CASAMANCE      | paddies   | 30-70   | 30-80   | 0.55 | bund
+place:SALOUM         | patchwork | 40-90   | 60-120  | 0.25 | none
+place:FERLO          | open      | 200-400 | 200-400 | 0.12 | none
+place:GUINEA_FOREST  | patchwork | 30-70   | 40-90   | 0.25 | trees
+place:COCOA_BELT     | patchwork | 50-100  | 80-160  | 0.55 | trees
+place:SENOUFO        | patchwork | 60-120  | 80-160  | 0.45 | trees
+place:ASHANTI        | patchwork | 30-80   | 40-100  | 0.35 | trees
+place:NORTHERN_GHANA | patchwork | 50-120  | 60-150  | 0.55 | none
+place:ATACORA        | patchwork | 40-100  | 60-120  | 0.45 | none
+place:KPALIME        | patchwork | 30-70   | 40-90   | 0.35 | trees

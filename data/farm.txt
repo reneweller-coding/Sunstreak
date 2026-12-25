@@ -264,3 +264,9 @@ PLAIT_FRAME | country:ROMANIA, HUNGARY, MOLDOVA, BULGARIA, SERBIA | 8-10 | any |
 PLAIT_FRAME | country:FRANCE, SPAIN, ITALY, GEORGIA, ARMENIA | 7-9 | any | 0.02 | edge
 HAYSTACK_POLE | country:BOSNIA, MONTENEGRO, NORTH MACEDONIA, ALBANIA, KOSOVO | 7-12 | meadow, stubble, stubble_haystacks, ploughed | 0.20 | scatter
 HAY_HESJER | country:NORWAY | 6-9 | meadow, stubble | 0.20 | scatter
+
+# --- Regions G
+CACAO_DRYING | place:ASHANTI, place:COCOA_BELT, place:KPALIME | 10-3 | any | 0.2 | edge
+BANCO_GRANARIES | place:NORTHERN_GHANA | all | any | 0.012 | yard
+HERD_ZEBU | place:FERLO | all | any | 0.6 | scatter
+HERD_GOATS | place:FERLO, place:NORTHERN_GHANA | all | any | 0.15 | scatter

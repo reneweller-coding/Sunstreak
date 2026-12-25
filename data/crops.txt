@@ -95,7 +95,7 @@ ripe maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, co
 young maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, country:BURUNDI, country:MALAWI, country:ZAMBIA, country:ZIMBABWE, country:ESWATINI, country:MOZAMBIQUE, country:ETHIOPIA, country:SOUTH AFRICA, country:LESOTHO, country:NAMIBIA | 11-12 | maize_young | 0.30
 
 # --- The tropics: oil palms, bananas, agave
-oil palms | country:MALAYSIA, country:INDONESIA, country:THAILAND, country:PAPUA NEW GUINEA, country:NIGERIA, country:GHANA, country:IVORY COAST, country:COLOMBIA, country:ECUADOR, country:COSTA RICA, country:CAMEROON, country:DR CONGO, country:CONGO, country:GABON, country:HONDURAS, country:GUATEMALA, country:SIERRA LEONE, country:LIBERIA, country:BENIN | all | oil_palms | 0.35 | humid | wet
+oil palms | country:MALAYSIA, country:INDONESIA, country:THAILAND, country:PAPUA NEW GUINEA, country:NIGERIA, country:GHANA, country:IVORY COAST, country:COLOMBIA, country:ECUADOR, country:COSTA RICA, country:CAMEROON, country:DR CONGO, country:CONGO, country:GABON, country:HONDURAS, country:GUATEMALA, country:SIERRA LEONE, country:LIBERIA, country:BENIN, -place:NORTHERN_GHANA, -place:SENOUFO, -place:FERLO | all | oil_palms | 0.35 | humid | wet
 bananas | country:ECUADOR, country:COSTA RICA, country:COLOMBIA, country:PHILIPPINES, country:UGANDA, country:RWANDA, country:BURUNDI, country:TANZANIA, country:BRAZIL, country:DOMINICAN REPUBLIC, country:JAMAICA, country:HONDURAS, country:GUATEMALA, country:PANAMA, country:CAMEROON, country:MAURITIUS, country:FIJI, country:SAINT LUCIA, country:SAINT VINCENT, country:DOMINICA, country:HAITI, country:CUBA, country:NICARAGUA, country:MADAGASCAR, country:SRI LANKA, country:VIETNAM, country:LAOS, country:THAILAND, country:INDONESIA | all | bananas | 0.30 | humid | wet
 bananas | region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/KARNATAKA, region:INDIA/MAHARASHTRA | all | bananas | 0.25 | wet
 blue agave | region:MEXICO/JALISCO, place:AGAVE_FIELDS | all | agave | 0.70
@@ -251,7 +251,7 @@ date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, M
 date palms | country:MOROCCO | all | dates | 0.12
 coconut grove | country:PHILIPPINES, SRI LANKA, MALDIVES, FIJI, SAMOA, TONGA, KIRIBATI, TUVALU, MICRONESIA, PALAU, MARSHALL ISLANDS, NAURU, COMOROS, VANUATU | all | coconuts | 0.30
 coconut grove | region:INDIA/KERALA, GOA | all | coconuts | 0.25
-cocoa | country:IVORY COAST, GHANA, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, CAMEROON, DOMINICAN REPUBLIC, EQUATORIAL GUINEA, SOLOMON ISLANDS | all | cocoa | 0.30
+cocoa | country:IVORY COAST, GHANA, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, CAMEROON, DOMINICAN REPUBLIC, EQUATORIAL GUINEA, SOLOMON ISLANDS, -place:NORTHERN_GHANA, -place:SENOUFO | all | cocoa | 0.30
 coffee | country:BRAZIL, COLOMBIA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, ETHIOPIA, KENYA, RWANDA, BURUNDI, PAPUA NEW GUINEA | all | coffee_bushes | 0.14
 coffee | country:VIETNAM, LAOS, UGANDA, MEXICO, JAMAICA | all | coffee_bushes | 0.05
 tea | country:KENYA, SRI LANKA, RWANDA, MALAWI | all | tea | 0.22
@@ -537,3 +537,34 @@ rice | country:SURINAME | 1-3,7-9 | rice | 0.40
 ripe rice | country:SURINAME | 4,10 | rice_gold | 0.45
 bananas | country:SURINAME | all | bananas | 0.15
 cassava | country:SURINAME | all | cassava | 0.12
+
+# --- Regions G
+young rice | place:CASAMANCE | 7-9 | rice_flooded | 0.70
+rice | place:CASAMANCE | 9-10 | rice | 0.70
+ripe rice | place:CASAMANCE | 11-1 | rice_gold | 0.65
+rice stubble | place:CASAMANCE | 2-6 | rice_stubble | 0.60
+millet | place:SALOUM, place:FERLO | 8-10 | millet | 0.40
+peanuts | place:SALOUM | 8-10 | peanuts | 0.30
+stubble | place:SALOUM, place:FERLO | 11-6 | stubble | 0.30
+upland rice | place:GUINEA_FOREST | 6-9 | rice | 0.45
+ripe upland rice | place:GUINEA_FOREST | 10-11 | rice_gold | 0.50
+cassava | place:GUINEA_FOREST | all | cassava | 0.20
+coffee | place:GUINEA_FOREST | all | coffee_bushes | 0.20
+cocoa | place:COCOA_BELT | all | cocoa | 0.75
+cotton | place:SENOUFO | 10-12 | cotton | 0.40
+cotton plants | place:SENOUFO | 7-9 | soya | 0.25
+yams | place:SENOUFO, place:ATACORA | 5-11 | yams | 0.20
+maize | place:SENOUFO | 7-9 | maize | 0.20
+ploughed yam mounds | place:SENOUFO, place:ATACORA, place:NORTHERN_GHANA | 1-5 | ploughed | 0.40
+cocoa | place:ASHANTI | all | cocoa | 0.40
+plantains | place:ASHANTI | all | bananas | 0.30
+cassava | place:ASHANTI | all | cassava | 0.20
+guinea corn | place:NORTHERN_GHANA | 8-11 | sorghum | 0.45
+millet | place:NORTHERN_GHANA | 7-9 | millet | 0.40
+peanuts | place:NORTHERN_GHANA | 7-10 | peanuts | 0.25
+stubble | place:NORTHERN_GHANA, place:ATACORA | 11-2 | stubble | 0.45
+sorghum | place:ATACORA | 8-11 | sorghum | 0.45
+millet | place:ATACORA | 8-10 | millet | 0.30
+coffee | place:KPALIME | all | coffee_bushes | 0.40
+cocoa | place:KPALIME | all | cocoa | 0.35
+maize | place:KPALIME | 5-8 | maize | 0.20
