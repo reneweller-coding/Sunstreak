@@ -292,3 +292,17 @@ oud            | country:IRAQ, country:SYRIA, country:LEBANON | town | dusk,nigh
 market         | country:BAHRAIN, country:KUWAIT, country:OMAN, country:QATAR | town | dusk,night | 0.15 | 0.45 | 200
 ice_cream      | country:ISRAEL | town | day | 0.06 | 0.45 | 220
 playground     | country:PALESTINE | town | day,dusk | 0.10 | 0.45 | 220
+# --- Detail 1
+loons          | country:FINLAND                  | lake          | dawn,day,dusk | 0.30 | 0.55 | 600
+seagulls       | country:NORWAY                   | coast,lake    | dawn,day,dusk | 0.40 | 0.50 | 300
+seagulls       | country:NETHERLANDS              | town          | day,dusk      | 0.25 | 0.40 | 250
+dogs           | country:GREENLAND                | town,village  | any           | 0.60 | 0.70 | 500
+rooster        | country:PORTUGAL                 | village       | dawn,day      | 0.20 | 0.55 | 350
+seagulls       | country:CROATIA                  | coast,town    | dawn,day,dusk | 0.20 | 0.40 | 250
+desert_wind    | country:ICELAND                  | field         | any           | 0.30 | 0.55 | 500
+sheep_bells    | country:NORTHERN IRELAND         | field         | dawn,day,dusk | 0.20 | 0.45 | 200
+ship_horn      | country:MONACO                   | coast,town    | day,dusk      | 0.08 | 0.55 | 700
+sheep_bells    | country:ANDORRA                  | field,village | dawn,day,dusk | 0.30 | 0.55 | 300
+church_bells   | country:SAN MARINO, MALTA        | town          | day,dusk      | 0.35 | 0.80 | 700
+call           | country:BOSNIA                   | town,village  | prayer        | 0.25 | 0.55 | 600
+rooster        | country:SLOVAKIA                 | village       | dawn,day      | 0.20 | 0.55 | 350

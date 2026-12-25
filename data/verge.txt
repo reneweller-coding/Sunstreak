@@ -179,3 +179,12 @@ lantana | country:CAPE VERDE, country:COMOROS, country:MAURITIUS, country:SAO TO
 wild ginger | country:SEYCHELLES, country:MAURITIUS, country:COMOROS, country:SAO TOME AND PRINCIPE, country:EQUATORIAL GUINEA | all | ginger | 0.15
 tree ferns and fronds | country:SEYCHELLES, country:EQUATORIAL GUINEA, country:SAO TOME AND PRINCIPE | all | fern | 0.20
 elephant grass | country:GUINEA-BISSAU, country:EQUATORIAL GUINEA | all | pampas | 0.10
+# --- Detail 1
+poppies | country:HUNGARY, SERBIA, NORTH MACEDONIA, KOSOVO | 5-7 | flowers_red | 0.18
+chicory | country:HUNGARY, SERBIA, NORTH MACEDONIA, KOSOVO, BOSNIA | 7-9 | flowers_blue | 0.12
+meadow sage | country:CZECHIA, SLOVAKIA | 5-7 | flowers_purple | 0.15
+yarrow | country:CZECHIA, SLOVAKIA, BOSNIA | 6-9 | flowers_white | 0.15
+oleander | country:MONACO | 6-9 | flowers_pink | 0.25
+gentian | country:ANDORRA | 6-8 | flowers_blue | 0.15 | above=900
+broom | country:LUXEMBOURG | 5-6 | broom | 0.20
+poppies | country:SAN MARINO, VATICAN | 4-6 | flowers_red | 0.15
