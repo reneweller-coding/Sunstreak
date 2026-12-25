@@ -1,0 +1,1384 @@
+# Detail 10: one thing in the street for each of 55 towns of Africa, the Maghreb and the Near East, strewn close behind
+# the kerb so that it comes by every few hundred metres. +x faces the road.
+
+shape DT_BAMAKO_DJEMBES
+    home place:BAMAKO | 0.026 1 2.8 | town
+    # The drum maker's row: djembes with their skins roped tight, stood out for sale.
+    cyl 0.05 0 -0.9 0.13 0.08 0.3 8 7A4A24
+    cyl 0.05 0.3 -0.9 0.08 0.2 0.32 8 8A5428
+    cyl 0.05 0.62 -0.9 0.21 0.21 0.05 8 E8DCC0
+    halo 0.05 0.55 -0.9 0.2 0.01 8 1E1E22
+    cyl 0.15 0 -0.38 0.13 0.08 0.3 8 7A4A24
+    cyl 0.15 0.3 -0.38 0.08 0.2 0.32 8 8A5428
+    cyl 0.15 0.62 -0.38 0.21 0.21 0.05 8 E8DCC0
+    halo 0.15 0.55 -0.38 0.2 0.01 8 1E1E22
+    cyl -0.05 0 0.12 0.13 0.08 0.3 8 7A4A24
+    cyl -0.05 0.3 0.12 0.08 0.2 0.32 8 8A5428
+    cyl -0.05 0.62 0.12 0.21 0.21 0.05 8 E8DCC0
+    halo -0.05 0.55 0.12 0.2 0.01 8 1E1E22
+    cyl 0.1 0 0.62 0.13 0.08 0.3 8 7A4A24
+    cyl 0.1 0.3 0.62 0.08 0.2 0.32 8 8A5428
+    cyl 0.1 0.62 0.62 0.21 0.21 0.05 8 E8DCC0
+    halo 0.1 0.55 0.62 0.2 0.01 8 1E1E22
+    person -0.55 0 0.2 0 sit man top shirt C87820 bottom trousers 3A3A4A hat kufi F0E8D0 hand -0.1 0.65 0.12 hand -0.1 0.65 0.3
+
+shape DT_PORT_LOUIS_DHOLL_PURI
+    home place:PORT_LOUIS | 0.02 1 2.8 | town
+    # A bicycle with its glass box of dholl puri, the seller beside it under a small umbrella.
+    bicycle 0 0 0 0 2A5A3A
+    box 0 1.12 -0.55 0.27 0.2 0.28 C8E0E4 glass
+    box 0 0.9 -0.55 0.29 0.03 0.3 B8302A
+    box 0 1.34 -0.55 0.29 0.03 0.3 B8302A
+    cyl 0.02 0.94 -0.55 0.17 0.17 0.04 8 E8C050
+    cyl 0.02 1 -0.55 0.17 0.17 0.04 8 E8C050
+    cyl 0.02 1.06 -0.55 0.17 0.17 0.04 8 E8C050
+    person -0.55 0 -0.4 0 stand man top shirt F4F0E4 bottom trousers 3A4A6A hat cap 2A2A30
+    tube -0.2 0 -0.95 -0.2 2.2 -0.95 0.03 4 6A6A6A
+    spire -0.2 2 -0.95 0.8 0.42 8 E8A020
+
+shape DT_ILHA_DE_MOCAMBIQUE_CAPULANA
+    home place:ILHA_DE_MOCAMBIQUE | 0.024 1 2.4 | town
+    # Capulanas in their bright printed borders, hung and folded for sale against a coral coloured wall.
+    box -0.45 1 0 0.12 1 1.15 D8987A
+    box -0.31 1.25 -0.68 0.02 0.6 0.28 1A8A8A
+    box -0.29 0.75 -0.68 0 0.08 0.27 F0C030
+    box -0.29 1.7 -0.68 0 0.08 0.27 F0C030
+    box -0.29 1.25 -0.68 0 0.18 0.14 F4F0E4
+    box -0.31 1.25 0 0.02 0.6 0.28 C8303A
+    box -0.29 0.75 0 0 0.08 0.27 1E1E3A
+    box -0.29 1.7 0 0 0.08 0.27 1E1E3A
+    box -0.29 1.25 0 0 0.18 0.14 F0C030
+    box -0.31 1.25 0.68 0.02 0.6 0.28 E88A18
+    box -0.29 0.75 0.68 0 0.08 0.27 2A6A3A
+    box -0.29 1.7 0.68 0 0.08 0.27 2A6A3A
+    box -0.29 1.25 0.68 0 0.18 0.14 6A2A6A
+    box 0.1 0.22 0.55 0.25 0.22 0.45 8A6A48
+    box 0.1 0.47 0.55 0.22 0.03 0.36 2A5AA8
+    box 0.1 0.54 0.55 0.22 0.03 0.36 F0C030
+    box 0.1 0.61 0.55 0.22 0.03 0.36 B8302A
+    person 0.05 0 -0.45 0 sit woman full dress 6A2A8A hat scarf F0C030
+
+shape DT_MAPUTO_CASHEW_STALL
+    home place:MAPUTO | 0.024 1 2.8 | town
+    # Little bags of roasted cashews in rows on a table, strings of them hung above, their seller on a crate.
+    box 0.1 0.75 0 0.3 0.03 0.7 8A6A44
+    mirror
+    box 0.1 0.38 0.64 0.25 0.38 0.03 5A4430
+    box -0.05 0.86 -0.55 0.06 0.09 0.07 D8B070
+    box -0.05 0.86 -0.25 0.06 0.09 0.07 D8B070
+    box -0.05 0.86 0.05 0.06 0.09 0.07 D8B070
+    box -0.05 0.86 0.35 0.06 0.09 0.07 D8B070
+    box 0.22 0.86 -0.55 0.06 0.09 0.07 D8B070
+    box 0.22 0.86 -0.25 0.06 0.09 0.07 D8B070
+    box 0.22 0.86 0.05 0.06 0.09 0.07 D8B070
+    box 0.22 0.86 0.35 0.06 0.09 0.07 D8B070
+    dome 0.1 0.78 0.57 0.14 0.11 C89048
+    tube -0.25 0 -0.75 -0.25 1.75 -0.75 0.04 4 5A4430
+    tube -0.25 0 0.75 -0.25 1.75 0.75 0.04 4 5A4430
+    tube -0.25 1.75 -0.8 -0.25 1.75 0.8 0.03 4 5A4430
+    tube -0.25 1.72 -0.5 -0.25 1.3 -0.5 0.05 5 D8B070
+    tube -0.25 1.72 -0.2 -0.25 1.3 -0.2 0.05 5 D8B070
+    tube -0.25 1.72 0.1 -0.25 1.3 0.1 0.05 5 D8B070
+    tube -0.25 1.72 0.4 -0.25 1.3 0.4 0.05 5 D8B070
+    person -0.15 0 -1.05 0 sit woman full dress C85A28 hat scarf 2A7A5A
+    tube -0.2 0 -0.9 -0.2 2.25 -0.9 0.03 4 6A6A6A
+    spire -0.2 2.05 -0.9 0.9 0.42 8 1A7A4A
+
+shape DT_WINDHOEK_KAPANA
+    home place:WINDHOEK | 0.028 1.6 3 | town
+    # A kapana stand: beef strips on an open grill, a board to chop them, a tin of spice and bread rolls.
+    box 0 0.7 -0.35 0.3 0.1 0.65 2A2A2E
+    tube -0.24 0 -0.9 -0.24 0.6 -0.9 0.03 4 3A3A3E
+    tube -0.24 0 0.2 -0.24 0.6 0.2 0.03 4 3A3A3E
+    tube 0.24 0 -0.9 0.24 0.6 -0.9 0.03 4 3A3A3E
+    tube 0.24 0 0.2 0.24 0.6 0.2 0.03 4 3A3A3E
+    box -0.15 0.83 -0.75 0.05 0.02 0.09 8A3A20
+    box -0.15 0.83 -0.5 0.05 0.02 0.09 8A3A20
+    box -0.15 0.83 -0.25 0.05 0.02 0.09 8A3A20
+    box -0.15 0.83 0 0.05 0.02 0.09 8A3A20
+    box 0 0.83 -0.75 0.05 0.02 0.09 8A3A20
+    box 0 0.83 -0.5 0.05 0.02 0.09 8A3A20
+    box 0 0.83 -0.25 0.05 0.02 0.09 8A3A20
+    box 0 0.83 0 0.05 0.02 0.09 8A3A20
+    box 0.15 0.83 -0.75 0.05 0.02 0.09 8A3A20
+    box 0.15 0.83 -0.5 0.05 0.02 0.09 8A3A20
+    box 0.15 0.83 -0.25 0.05 0.02 0.09 8A3A20
+    box 0.15 0.83 0 0.05 0.02 0.09 8A3A20
+    box 0.05 0.75 0.75 0.3 0.03 0.35 B89060
+    box 0.05 0.38 0.46 0.25 0.38 0.03 5A4430
+    box 0.05 0.38 1.04 0.25 0.38 0.03 5A4430
+    cyl 0.1 0.78 0.65 0.09 0.09 0.14 8 D8382A
+    dome 0 0.78 0.92 0.12 0.1 D8A860
+    blob -0.05 1.45 -0.4 0.13 0.2 0.2 C8C8C4 plain
+    person -0.55 0 -0.3 0 stand man top tshirt 2A6A9A bottom trousers 2A2A30 apron F0ECE0
+    person 0.75 0 0.2 180 stand woman top tshirt E8B020 bottom trousers 3A3A4A
+    tube -0.4 0 0.45 -0.4 2.4 0.45 0.03 4 6A6A6A
+    spire -0.4 2.2 0.45 1 0.42 8 C8302A
+
+shape DT_AGADEZ_SILVERSMITH
+    home place:AGADEZ | 0.021 1 2.8 | town
+    # A Tuareg silversmith on his mat, the crosses of Agadez laid out and hung on a dark cloth.
+    box 0.05 0.02 0 0.45 0.02 0.95 A8783A
+    box 0.1 0.12 0.2 0.25 0.08 0.55 1A2A5A
+    box 0 0.21 -0.2 0.05 0.01 0.02 D8DCE0 shiny
+    box 0 0.21 -0.2 0.01 0.01 0.06 D8DCE0 shiny
+    box 0 0.21 0.05 0.05 0.01 0.02 D8DCE0 shiny
+    box 0 0.21 0.05 0.01 0.01 0.06 D8DCE0 shiny
+    box 0 0.21 0.3 0.05 0.01 0.02 D8DCE0 shiny
+    box 0 0.21 0.3 0.01 0.01 0.06 D8DCE0 shiny
+    box 0 0.21 0.55 0.05 0.01 0.02 D8DCE0 shiny
+    box 0 0.21 0.55 0.01 0.01 0.06 D8DCE0 shiny
+    box 0.2 0.21 -0.2 0.05 0.01 0.02 D8DCE0 shiny
+    box 0.2 0.21 -0.2 0.01 0.01 0.06 D8DCE0 shiny
+    box 0.2 0.21 0.05 0.05 0.01 0.02 D8DCE0 shiny
+    box 0.2 0.21 0.05 0.01 0.01 0.06 D8DCE0 shiny
+    box 0.2 0.21 0.3 0.05 0.01 0.02 D8DCE0 shiny
+    box 0.2 0.21 0.3 0.01 0.01 0.06 D8DCE0 shiny
+    box 0.2 0.21 0.55 0.05 0.01 0.02 D8DCE0 shiny
+    box 0.2 0.21 0.55 0.01 0.01 0.06 D8DCE0 shiny
+    box -0.45 0.95 0.35 0.03 0.65 0.55 141830
+    tube -0.47 0 -0.2 -0.47 1.65 -0.2 0.04 4 5A4430
+    tube -0.47 0 0.9 -0.47 1.65 0.9 0.04 4 5A4430
+    tube -0.47 1.65 -0.25 -0.47 1.65 0.95 0.03 4 5A4430
+    hoop -0.41 0.87 0.05 0.05 0.01 8 D8DCE0 shiny
+    box -0.41 0.75 0.05 0.01 0.1 0.02 D8DCE0 shiny
+    box -0.41 0.73 0.05 0.01 0.02 0.09 D8DCE0 shiny
+    hoop -0.41 0.87 0.35 0.05 0.01 8 D8DCE0 shiny
+    box -0.41 0.75 0.35 0.01 0.1 0.02 D8DCE0 shiny
+    box -0.41 0.73 0.35 0.01 0.02 0.09 D8DCE0 shiny
+    hoop -0.41 0.87 0.65 0.05 0.01 8 D8DCE0 shiny
+    box -0.41 0.75 0.65 0.01 0.1 0.02 D8DCE0 shiny
+    box -0.41 0.73 0.65 0.01 0.02 0.09 D8DCE0 shiny
+    hoop -0.41 1.37 0.05 0.05 0.01 8 D8DCE0 shiny
+    box -0.41 1.25 0.05 0.01 0.1 0.02 D8DCE0 shiny
+    box -0.41 1.23 0.05 0.01 0.02 0.09 D8DCE0 shiny
+    hoop -0.41 1.37 0.35 0.05 0.01 8 D8DCE0 shiny
+    box -0.41 1.25 0.35 0.01 0.1 0.02 D8DCE0 shiny
+    box -0.41 1.23 0.35 0.01 0.02 0.09 D8DCE0 shiny
+    hoop -0.41 1.37 0.65 0.05 0.01 8 D8DCE0 shiny
+    box -0.41 1.25 0.65 0.01 0.1 0.02 D8DCE0 shiny
+    box -0.41 1.23 0.65 0.01 0.02 0.09 D8DCE0 shiny
+    person -0.1 0 -0.55 30 ground man full robe 2A3A7A hat turban 1A2250
+
+shape DT_NIAMEY_KILISHI
+    home place:NIAMEY | 0.021 1 2.8 | town
+    # Thin sheets of spiced meat drying on mats on racks, the kilishi of the Sahel.
+    tube -0.35 0 -1 -0.35 1.05 -1 0.04 4 6A4A30
+    tube -0.35 0 0.45 -0.35 1.05 0.45 0.04 4 6A4A30
+    tube 0.3 0 -1 0.3 1.05 -1 0.04 4 6A4A30
+    tube 0.3 0 0.45 0.3 1.05 0.45 0.04 4 6A4A30
+    box -0.02 1.07 -0.28 0.38 0.02 0.8 C8A868
+    box -0.19 1.1 -0.85 0.14 0.01 0.15 8A3A20
+    box -0.19 1.1 -0.5 0.14 0.01 0.15 8A3A20
+    box -0.19 1.1 -0.15 0.14 0.01 0.15 8A3A20
+    box -0.19 1.1 0.2 0.14 0.01 0.15 8A3A20
+    box 0.15 1.1 -0.85 0.14 0.01 0.15 9A4A24
+    box 0.15 1.1 -0.5 0.14 0.01 0.15 9A4A24
+    box 0.15 1.1 -0.15 0.14 0.01 0.15 9A4A24
+    box 0.15 1.1 0.2 0.14 0.01 0.15 9A4A24
+    box -0.5 1.5 -0.28 0.02 0.35 0.75 C8A868
+    box -0.47 1.5 -0.75 0.01 0.28 0.15 7A3018
+    box -0.47 1.5 -0.3 0.01 0.28 0.15 7A3018
+    box -0.47 1.5 0.15 0.01 0.28 0.15 7A3018
+    person -0.1 0 0.95 -40 stand man full robe E8E4D8 hat kufi 2A4A6A
+    tube -0.45 0 0.85 -0.45 2.3 0.85 0.03 4 6A6A6A
+    spire -0.45 2.1 0.85 0.9 0.42 8 2A7A4A
+
+shape DT_LAGOS_BREAD_STAND
+    home place:LAGOS | 0.058 1 2.8 | town
+    # Long soft loaves of Agege bread stacked in a glazed stand, a tray of them on a stool beside it.
+    box 0 0.45 -0.2 0.3 0.45 0.65 2A6AB0
+    box 0.31 0.6 -0.2 0.01 0.14 0.55 F4F0E4
+    text 0.325 0.6 -0.2 0.16 1A3A7A AGEGE BREAD
+    box 0 1.25 -0.2 0.27 0.34 0.62 C8E0E8 glass
+    box 0 1.62 -0.2 0.31 0.03 0.66 2A6AB0
+    blob 0.05 0.98 -0.6 0.11 0.07 0.17 C88A3A plain
+    blob 0.05 0.98 -0.2 0.11 0.07 0.17 C88A3A plain
+    blob 0.05 0.98 0.2 0.11 0.07 0.17 C88A3A plain
+    blob 0.05 1.13 -0.4 0.11 0.07 0.17 C88A3A plain
+    blob 0.05 1.13 0 0.11 0.07 0.17 C88A3A plain
+    blob 0.05 1.28 -0.2 0.11 0.07 0.17 C88A3A plain
+    person -0.2 0 0.85 0 sit woman full dress C8308A hat scarf 2A8A5A
+    tube -0.3 0 0.7 -0.3 2.3 0.7 0.03 4 6A6A6A
+    spire -0.3 2.1 0.7 1 0.42 8 F0C020
+
+shape DT_ABUJA_FLOWER_POTS
+    home place:ABUJA | 0.058 1.1 3 | town
+    # A potter's roadside display of great painted planters with young palms and flowering shrubs in some.
+    cyl -0.15 0 -0.95 0.18 0.3 0.7 10 B8603A
+    cyl -0.15 0.7 -0.95 0.32 0.32 0.06 10 B8603A
+    cyl 0.2 0 -0.4 0.13 0.22 0.42 10 E8E0CC
+    cyl 0.2 0.42 -0.4 0.24 0.24 0.06 10 E8E0CC
+    cyl -0.2 0 0.15 0.16 0.27 0.55 10 2A6A5A
+    cyl -0.2 0.55 0.15 0.29 0.29 0.06 10 2A6A5A
+    cyl 0.2 0 0.65 0.12 0.2 0.35 10 B8603A
+    cyl 0.2 0.35 0.65 0.22 0.22 0.06 10 B8603A
+    cyl -0.15 0 1.15 0.17 0.28 0.65 10 8A3A2A
+    cyl -0.15 0.65 1.15 0.3 0.3 0.06 10 8A3A2A
+    blob -0.15 1.1 -0.95 0.3 0.35 0.3 3A7A2A leafy
+    blob -0.2 0.85 0.15 0.3 0.26 0.3 D83A7A leafy
+    fronds -0.15 1.3 1.15 7 0.65 0.35 4A8A30
+    tube -0.15 0.6 1.15 -0.15 1.3 1.15 0.04 5 7A5A3A
+    person 0.2 0 1.7 -30 stand man top shirt 8A2A4A bottom trousers 2A2A30
+
+shape DT_KANO_CAP_TABLE
+    home place:KANO | 0.058 1 2.8 | town
+    # The embroidered caps of Kano on their blocks, rows of them in blue, cream and brown.
+    box 0.05 0.7 0 0.3 0.03 0.8 7A5A38
+    mirror
+    box 0.05 0.35 0.74 0.25 0.35 0.03 5A4430
+    box -0.25 0.86 0 0.1 0.14 0.8 8A6A48
+    cyl 0.15 0.73 -0.6 0.11 0.1 0.12 10 F0E8D0
+    cyl 0.15 0.78 -0.6 0.12 0.11 0.03 10 6A3A20
+    cyl 0.15 0.73 -0.3 0.11 0.1 0.12 10 2A4A9A
+    cyl 0.15 0.78 -0.3 0.12 0.11 0.03 10 E8E0C8
+    cyl 0.15 0.73 0 0.11 0.1 0.12 10 7A4A28
+    cyl 0.15 0.78 0 0.12 0.11 0.03 10 E8C060
+    cyl 0.15 0.73 0.3 0.11 0.1 0.12 10 E8E4D8
+    cyl 0.15 0.78 0.3 0.12 0.11 0.03 10 2A6A4A
+    cyl 0.15 0.73 0.6 0.11 0.1 0.12 10 1E2A5A
+    cyl 0.15 0.78 0.6 0.12 0.11 0.03 10 C8A050
+    cyl -0.23 1 -0.6 0.11 0.1 0.12 10 F0E8D0
+    cyl -0.23 1.04 -0.6 0.12 0.11 0.03 10 6A3A20
+    cyl -0.23 1 -0.3 0.11 0.1 0.12 10 2A4A9A
+    cyl -0.23 1.04 -0.3 0.12 0.11 0.03 10 E8E0C8
+    cyl -0.23 1 0 0.11 0.1 0.12 10 7A4A28
+    cyl -0.23 1.04 0 0.12 0.11 0.03 10 E8C060
+    cyl -0.23 1 0.3 0.11 0.1 0.12 10 E8E4D8
+    cyl -0.23 1.04 0.3 0.12 0.11 0.03 10 2A6A4A
+    cyl -0.23 1 0.6 0.11 0.1 0.12 10 1E2A5A
+    cyl -0.23 1.04 0.6 0.12 0.11 0.03 10 C8A050
+    person -0.65 0 0.2 0 sit man full robe 6A8AB8 hat kufi F4F0E0
+    tube -0.45 0 -0.95 -0.45 2.3 -0.95 0.03 4 6A6A6A
+    spire -0.45 2.1 -0.95 0.9 0.42 8 2A7A6A
+
+shape DT_KIGALI_MILK_KIOSK
+    home place:KIGALI | 0.028 0.9 2.3 | town
+    # A milk bar kiosk: a blue and white booth with its counter, cans and cups, where one drinks fresh or soured milk.
+    box -0.4 1.15 0 0.25 1.15 0.85 F4F4F0
+    box -0.4 2.33 0 0.3 0.05 0.92 2A6AB8
+    box -0.14 1.45 0 0.01 0.4 0.6 2A3A4A
+    box -0.02 1.02 0 0.14 0.04 0.68 2A6AB8
+    box -0.13 2.08 0 0.01 0.17 0.75 2A6AB8
+    text -0.11 2.08 0 0.18 F4F4F0 AMATA MILK
+    cyl -0.02 1.06 -0.4 0.04 0.05 0.13 8 F4F4EC
+    cyl -0.02 1.06 -0.2 0.04 0.05 0.13 8 F4F4EC
+    cyl 0.15 0 0.95 0.15 0.15 0.55 10 B8BCC0 shiny
+    cyl 0.15 0 1.3 0.15 0.15 0.55 10 B8BCC0 shiny
+    cyl 0.15 0.55 0.95 0.1 0.08 0.14 8 B8BCC0 shiny
+    cyl 0.15 0.55 1.3 0.1 0.08 0.14 8 B8BCC0 shiny
+    box 0.2 0.45 -0.45 0.2 0.03 0.5 8A6440
+    box 0.2 0.23 -0.87 0.16 0.23 0.04 8A6440
+    box 0.2 0.23 -0.03 0.16 0.23 0.04 8A6440
+    person 0.2 0 -0.45 180 sit man top jacket 3A7A5A bottom trousers 2A2A38
+
+shape DT_SAO_TOME_BREADFRUIT_GRILL
+    home place:SAO_TOME | 0.02 1 2.8 | town
+    # Breadfruit roasting whole on the coals and sliced on a board, bananas beside.
+    cyl 0.05 0 -0.45 0.32 0.36 0.42 10 5A3A2A
+    cyl 0.05 0.42 -0.45 0.33 0.33 0.03 10 1E1E22
+    dome -0.08 0.45 -0.55 0.14 0.23 4A3A20
+    dome 0.18 0.45 -0.47 0.14 0.23 6A8A28
+    dome 0 0.45 -0.28 0.14 0.23 5A4A20
+    box 0.1 0.65 0.55 0.3 0.03 0.45 A87A48
+    box 0.1 0.33 0.16 0.25 0.33 0.03 5A4430
+    box 0.1 0.33 0.94 0.25 0.33 0.03 5A4430
+    box 0.1 0.71 0.3 0.14 0.03 0.05 E8D8A0
+    box 0.1 0.71 0.45 0.14 0.03 0.05 E8D8A0
+    blob 0.1 0.78 0.8 0.14 0.12 0.16 7A9A2A plain
+    blob 0.1 0.12 1.25 0.2 0.13 0.25 C8C028 plain
+    person -0.5 0 0.1 0 sit woman full dress 2A7AB0 hat scarf E86A2A
+    tube -0.4 0 0.65 -0.4 2.3 0.65 0.03 4 6A6A6A
+    spire -0.4 2.1 0.65 0.95 0.42 8 D8382A
+
+shape DT_DAKAR_TOUBA_CART
+    home place:DAKAR | 0.045 1 2.8 | town
+    # A coffee cart painted bright, with its urn of spiced cafe Touba and rows of little cups.
+    box 0 0.62 0 0.3 0.3 0.55 1A8A5A
+    box 0.3 0.72 0 0 0.11 0.46 F4E8C0
+    text 0.32 0.72 0 0.14 7A2A1A CAFE TOUBA
+    box 0.3 0.48 0 0 0.05 0.55 F0C030
+    mirrorx
+    wheel 0.34 0.3 -0.2 0.3 2A2A2E
+    tube 0 0 0.45 0 0.35 0.45 0.03 4 5A5A5E
+    mirrorx
+    tube 0.24 0.85 -0.55 0.24 1 -0.8 0.02 4 5A5A5E
+    cyl 0 0.92 -0.2 0.16 0.16 0.34 10 B8BCC0 shiny
+    cyl 0 1.26 -0.2 0.16 0.05 0.08 10 B8BCC0 shiny
+    cyl -0.1 0.92 0.12 0.03 0.04 0.07 6 F4F4F0
+    cyl -0.1 0.92 0.26 0.03 0.04 0.07 6 F4F4F0
+    cyl -0.1 0.92 0.4 0.03 0.04 0.07 6 F4F4F0
+    cyl 0.12 0.92 0.12 0.03 0.04 0.07 6 F4F4F0
+    cyl 0.12 0.92 0.26 0.03 0.04 0.07 6 F4F4F0
+    cyl 0.12 0.92 0.4 0.03 0.04 0.07 6 F4F4F0
+    person -0.55 0 -0.2 0 stand man top tshirt E87820 bottom trousers 2A3A5A hat cap 1A6A4A
+    tube -0.15 0 0.3 -0.15 2.35 0.3 0.03 4 6A6A6A
+    spire -0.15 2.15 0.3 0.9 0.42 8 F4F0E4
+
+shape DT_VICTORIA_TAKAMAKA_SEAT
+    home place:VICTORIA | 0.02 1.8 3.2 | town
+    # A spreading takamaka with a round seat of wood, where the town sits out the noon.
+    tube 0 0 0 0.1 1.5 0.1 0.17 7 6A5444
+    tube 0.1 1.4 0.1 0.6 2.6 -0.8 0.08 5 6A5444
+    tube 0.1 1.4 0.1 -0.6 2.6 -0.1 0.08 5 6A5444
+    tube 0.1 1.4 0.1 0.3 2.6 1 0.08 5 6A5444
+    blob 0.3 3 -0.8 1.1 0.55 1 2A5A30 leafy
+    blob -0.4 3.2 0.1 1 0.65 1.1 2A5A30 leafy
+    blob 0.3 2.9 1 1.1 0.5 1 2A5A30 leafy
+    cyl 0 0.42 0 0.75 0.75 0.07 12 9A6A40
+    cyl 0 0 0 0.55 0.55 0.42 10 C8C0B0
+    person 0.45 0 -0.4 40 sit man seat 0.5 top shirt 2A8AB8 bottom shorts D8CCA8 hat straw D8BC78
+
+shape DT_FREETOWN_GARA_LINE
+    home place:FREETOWN | 0.026 1.2 2.8 | town
+    # Gara cloth, tie dyed in indigo, kola brown and green with rings, hung out for sale.
+    tube 0 0 -1.15 0 2.05 -1.15 0.04 4 5A4430
+    tube 0 0 1.15 0 2.05 1.15 0.04 4 5A4430
+    tube 0 2.05 -1.2 0 2.05 1.2 0.03 4 5A4430
+    box 0 1.32 -0.75 0.02 0.7 0.3 1E2A6A
+    tube 0.02 1.55 -0.75 0.03 1.55 -0.75 0.2 10 A8C0E8
+    tube 0.02 1.55 -0.75 0.03 1.55 -0.75 0.11 10 1E2A6A
+    tube 0.02 0.92 -0.75 0.03 0.92 -0.75 0.2 10 A8C0E8
+    tube 0.02 0.92 -0.75 0.03 0.92 -0.75 0.11 10 1E2A6A
+    box 0 1.32 0 0.02 0.7 0.3 6A3A20
+    tube 0.02 1.55 0 0.03 1.55 0 0.2 10 E8C898
+    tube 0.02 1.55 0 0.03 1.55 0 0.11 10 6A3A20
+    tube 0.02 0.92 0 0.03 0.92 0 0.2 10 E8C898
+    tube 0.02 0.92 0 0.03 0.92 0 0.11 10 6A3A20
+    box 0 1.32 0.75 0.02 0.7 0.3 1A5A4A
+    tube 0.02 1.55 0.75 0.03 1.55 0.75 0.2 10 B8E0C8
+    tube 0.02 1.55 0.75 0.03 1.55 0.75 0.11 10 1A5A4A
+    tube 0.02 0.92 0.75 0.03 0.92 0.75 0.2 10 B8E0C8
+    tube 0.02 0.92 0.75 0.03 0.92 0.75 0.11 10 1A5A4A
+    tube -0.02 1.55 -0.75 -0.03 1.55 -0.75 0.2 10 A8C0E8
+    tube -0.02 0.92 -0.75 -0.03 0.92 -0.75 0.2 10 A8C0E8
+    tube -0.02 1.55 0 -0.03 1.55 0 0.2 10 E8C898
+    tube -0.02 0.92 0 -0.03 0.92 0 0.2 10 E8C898
+    tube -0.02 1.55 0.75 -0.03 1.55 0.75 0.2 10 B8E0C8
+    tube -0.02 0.92 0.75 -0.03 0.92 0.75 0.2 10 B8E0C8
+    person 0 0 1.45 0 stand woman full dress 2A3A8A hat scarf C8A0E0
+
+shape DT_MOGADISHU_MUUFO_OVEN
+    home place:MOGADISHU | 0.02 1 2.8 | town
+    # A round clay oven for muufo flat bread, a stack of fresh rounds on a tray beside it.
+    cyl 0 0 -0.5 0.45 0.34 0.75 10 A8704A
+    cyl 0 0.75 -0.5 0.36 0.24 0.1 10 8A5838
+    cyl 0 0.85 -0.5 0.2 0.2 0.01 10 E86A18 glow
+    box 0.1 0.55 0.55 0.3 0.03 0.45 2A6A9A
+    box 0.1 0.28 0.16 0.25 0.28 0.03 5A4430
+    box 0.1 0.28 0.94 0.25 0.28 0.03 5A4430
+    cyl 0.1 0.58 0.35 0.16 0.16 0.04 10 E0B868
+    cyl 0.1 0.62 0.35 0.16 0.16 0.04 10 E0B868
+    cyl 0.1 0.67 0.35 0.16 0.16 0.04 10 E0B868
+    cyl 0.1 0.58 0.72 0.16 0.16 0.04 10 E0B868
+    cyl 0.1 0.62 0.72 0.16 0.16 0.04 10 E0B868
+    cyl 0.1 0.67 0.72 0.16 0.16 0.04 10 E0B868
+    person -0.6 0 -0.05 0 sit woman full longdress 1A7A6A hat scarf E8A030
+    tube -0.95 0 -1.1 -0.95 2.1 -1.1 0.04 4 6A4A30
+    tube -0.95 0 1.1 -0.95 2.1 1.1 0.04 4 6A4A30
+    tube 0.45 0 -1.1 0.45 2.1 -1.1 0.04 4 6A4A30
+    tube 0.45 0 1.1 0.45 2.1 1.1 0.04 4 6A4A30
+    box -0.25 2.14 0 0.82 0.04 1.25 D8B878
+
+shape DT_JOHANNESBURG_BARBER_GAZEBO
+    home place:JOHANNESBURG | 0.027 1.3 2.8 | town
+    # A street barber under his little gazebo, a chart of haircuts on the pole, a customer in the chair.
+    tube -0.8 0 -0.85 -0.8 2.1 -0.85 0.03 4 C8C8CC
+    tube -0.8 0 0.85 -0.8 2.1 0.85 0.03 4 C8C8CC
+    tube 0.45 0 -0.85 0.45 2.1 -0.85 0.03 4 C8C8CC
+    tube 0.45 0 0.85 0.45 2.1 0.85 0.03 4 C8C8CC
+    hip -0.17 2.1 0 0.75 1 0.4 0.05 2A5AA8
+    person -0.15 0 0 0 sit man top tshirt F4F4F0 bottom trousers 2A2A38 seat 0.55
+    box -0.15 0.28 0 0.2 0.28 0.22 8A2A2A
+    person -0.6 0 0.1 0 stand man top shirt 1A1A1E bottom trousers 4A4A55 hand -0.2 1.3 0.05
+    box -0.75 1.4 -0.85 0.03 0.45 0.35 F4F0E4
+    blob -0.7 1.25 -1.02 0.02 0.09 0.07 6A4028 plain
+    blob -0.7 1.32 -1.02 0.03 0.04 0.09 14100E plain
+    blob -0.7 1.25 -0.85 0.02 0.09 0.07 6A4028 plain
+    blob -0.7 1.32 -0.85 0.03 0.04 0.09 14100E plain
+    blob -0.7 1.25 -0.68 0.02 0.09 0.07 6A4028 plain
+    blob -0.7 1.32 -0.68 0.03 0.04 0.09 14100E plain
+    blob -0.7 1.6 -1.02 0.02 0.09 0.07 6A4028 plain
+    blob -0.7 1.67 -1.02 0.03 0.04 0.09 14100E plain
+    blob -0.7 1.6 -0.85 0.02 0.09 0.07 6A4028 plain
+    blob -0.7 1.67 -0.85 0.03 0.04 0.09 14100E plain
+    blob -0.7 1.6 -0.68 0.02 0.09 0.07 6A4028 plain
+    blob -0.7 1.67 -0.68 0.03 0.04 0.09 14100E plain
+
+shape DT_CAPE_TOWN_FLOWER_SELLERS
+    home place:CAPE_TOWN | 0.027 1 2.8 | town
+    # A flower seller's pavement pitch: proteas and bright bunches standing in buckets in tiers, under a wide umbrella.
+    box -0.25 0.2 0 0.2 0.2 0.95 5A4A3A
+    cyl 0.2 0 -0.7 0.1 0.13 0.32 8 2A3A30
+    blob 0.2 0.42 -0.7 0.16 0.13 0.16 4A7A34 leafy
+    spire 0.2 0.45 -0.7 0.1 0.18 8 E86A8A
+    spire 0.28 0.42 -0.62 0.07 0.14 6 E86A8A
+    cyl 0.22 0 -0.2 0.1 0.13 0.32 8 2A3A30
+    blob 0.22 0.42 -0.2 0.16 0.13 0.16 4A7A34 leafy
+    spire 0.22 0.45 -0.2 0.1 0.18 8 F4C0C8
+    spire 0.3 0.42 -0.12 0.07 0.14 6 F4C0C8
+    cyl 0.2 0 0.3 0.1 0.13 0.32 8 2A3A30
+    blob 0.2 0.42 0.3 0.16 0.13 0.16 4A7A34 leafy
+    spire 0.2 0.45 0.3 0.1 0.18 8 C82A3A
+    spire 0.28 0.42 0.38 0.07 0.14 6 C82A3A
+    cyl 0.22 0 0.8 0.1 0.13 0.32 8 2A3A30
+    blob 0.22 0.42 0.8 0.16 0.13 0.16 4A7A34 leafy
+    spire 0.22 0.45 0.8 0.1 0.18 8 F0A020
+    spire 0.3 0.42 0.88 0.07 0.14 6 F0A020
+    cyl -0.25 0.4 -0.45 0.1 0.13 0.32 8 2A3A30
+    blob -0.25 0.82 -0.45 0.16 0.13 0.16 4A7A34 leafy
+    spire -0.25 0.85 -0.45 0.1 0.18 8 F4F4EC
+    spire -0.17 0.82 -0.37 0.07 0.14 6 F4F4EC
+    cyl -0.25 0.4 0.1 0.1 0.13 0.32 8 2A3A30
+    blob -0.25 0.82 0.1 0.16 0.13 0.16 4A7A34 leafy
+    spire -0.25 0.85 0.1 0.1 0.18 8 E86A8A
+    spire -0.17 0.82 0.18 0.07 0.14 6 E86A8A
+    cyl -0.25 0.4 0.6 0.1 0.13 0.32 8 2A3A30
+    blob -0.25 0.82 0.6 0.16 0.13 0.16 4A7A34 leafy
+    spire -0.25 0.85 0.6 0.1 0.18 8 9A6AC8
+    spire -0.17 0.82 0.68 0.07 0.14 6 9A6AC8
+    person -0.3 0 -1.15 0 sit woman full dress C8383A hat scarf F0C030
+    tube -0.55 0 -0.4 -0.55 2.45 -0.4 0.03 4 6A6A6A
+    spire -0.55 2.25 -0.4 1.15 0.42 8 2A8A6A
+
+shape DT_PRETORIA_PETAL_SEAT
+    home place:PRETORIA | 0.027 1.3 2.6 | town
+    # A wooden seat in the lilac carpet of fallen jacaranda blossom.
+    cyl 0 0 0 1.15 1.2 0.01 14 9A7AC8
+    cyl 0.5 0 -1.2 0.22 0.25 0.01 7 B090D8
+    cyl -0.3 0 1.3 0.22 0.25 0.01 7 B090D8
+    cyl 0.2 0 1.55 0.22 0.25 0.01 7 B090D8
+    box -0.1 0.45 0 0.22 0.03 0.85 6A4A30
+    box -0.34 0.8 0 0.03 0.2 0.85 6A4A30
+    box -0.1 0.22 -0.75 0.2 0.22 0.04 2A2E2A
+    box -0.1 0.22 0.75 0.2 0.22 0.04 2A2E2A
+    box -0.33 0.6 -0.75 0.03 0.18 0.03 2A2E2A
+    box -0.33 0.6 0.75 0.03 0.18 0.03 2A2E2A
+    box -0.05 0.49 -0.6 0.05 0.01 0.06 9A7AC8
+    box -0.2 0.49 -0.1 0.05 0.01 0.06 9A7AC8
+    box 0 0.49 0.45 0.05 0.01 0.06 9A7AC8
+    box -0.15 0.49 0.7 0.05 0.01 0.06 9A7AC8
+
+shape DT_BLOEMFONTEIN_ROSE_ARCH
+    home place:BLOEMFONTEIN | 0.027 1.2 2.6 | town
+    # An arch of climbing roses over a seat, for the city of roses.
+    arch -0.4 0 0 2.2 2.4 0.03 10 3A4A3A
+    arch 0.15 0 0 2.2 2.4 0.03 10 3A4A3A
+    blob -0.12 0.5 -1.05 0.38 0.22 0.2 3A6A2A leafy
+    blob -0.12 1.25 -0.95 0.38 0.22 0.2 3A6A2A leafy
+    blob -0.12 1.95 -0.65 0.38 0.22 0.2 3A6A2A leafy
+    blob -0.12 2.35 0 0.38 0.22 0.2 3A6A2A leafy
+    blob -0.12 1.95 0.65 0.38 0.22 0.2 3A6A2A leafy
+    blob -0.12 1.25 0.95 0.38 0.22 0.2 3A6A2A leafy
+    blob -0.12 0.5 1.05 0.38 0.22 0.2 3A6A2A leafy
+    blob 0.27 0.55 -1.02 0.07 0.09 0.09 C8202A plain
+    blob 0.27 1.2 -0.9 0.07 0.09 0.09 F06A8A plain
+    blob 0.27 1.5 -1 0.07 0.09 0.09 C8202A plain
+    blob 0.27 2 -0.6 0.07 0.09 0.09 F4D0D8 plain
+    blob 0.27 2.45 -0.1 0.07 0.09 0.09 C8202A plain
+    blob 0.27 2.3 0.35 0.07 0.09 0.09 F06A8A plain
+    blob 0.27 1.9 0.75 0.07 0.09 0.09 C8202A plain
+    blob 0.27 1.3 0.9 0.07 0.09 0.09 F4D0D8 plain
+    blob 0.27 0.8 1.05 0.07 0.09 0.09 F06A8A plain
+    blob 0.27 0.4 1 0.07 0.09 0.09 C8202A plain
+    box -0.15 0.45 0 0.2 0.03 0.65 F0ECE0
+    box -0.15 0.23 -0.57 0.16 0.23 0.04 F0ECE0
+    box -0.15 0.23 0.57 0.16 0.23 0.04 F0ECE0
+
+shape DT_DURBAN_BEAD_STALL
+    home place:DURBAN | 0.027 1.1 2.6 | town
+    # A beadwork stall of the beachfront: collars, bangles and strings in bright blocks of colour.
+    box 0.1 0.7 0 0.3 0.03 0.8 E8E0D0
+    mirror
+    box 0.1 0.35 0.74 0.25 0.35 0.03 5A4430
+    halo 0.15 0.75 -0.6 0.11 0.03 10 D8202A
+    halo 0.15 0.75 -0.3 0.11 0.03 10 F4F4F0
+    halo 0.15 0.75 0 0.11 0.03 10 1A5AB8
+    halo 0.15 0.75 0.3 0.11 0.03 10 F0C020
+    halo 0.15 0.75 0.6 0.11 0.03 10 1A8A4A
+    tube -0.25 0 -0.85 -0.25 1.85 -0.85 0.04 4 5A4430
+    tube -0.25 0 0.85 -0.25 1.85 0.85 0.04 4 5A4430
+    tube -0.25 1.85 -0.9 -0.25 1.85 0.9 0.03 4 5A4430
+    tube -0.25 1.82 -0.66 -0.25 1.42 -0.66 0.02 3 D8202A
+    tube -0.26 1.32 -0.66 -0.23 1.32 -0.66 0.07 8 F4F4F0
+    tube -0.25 1.82 -0.44 -0.25 1.27 -0.44 0.02 3 F4F4F0
+    tube -0.26 1.17 -0.44 -0.23 1.17 -0.44 0.07 8 1A5AB8
+    tube -0.25 1.82 -0.22 -0.25 1.47 -0.22 0.02 3 1A5AB8
+    tube -0.26 1.37 -0.22 -0.23 1.37 -0.22 0.07 8 F0C020
+    tube -0.25 1.82 0 -0.25 1.22 0 0.02 3 F0C020
+    tube -0.26 1.12 0 -0.23 1.12 0 0.07 8 1A8A4A
+    tube -0.25 1.82 0.22 -0.25 1.37 0.22 0.02 3 1A8A4A
+    tube -0.26 1.27 0.22 -0.23 1.27 0.22 0.07 8 D8202A
+    tube -0.25 1.82 0.44 -0.25 1.27 0.44 0.02 3 141416
+    tube -0.26 1.17 0.44 -0.23 1.17 0.44 0.07 8 F4F4F0
+    tube -0.25 1.82 0.66 -0.25 1.44 0.66 0.02 3 D8202A
+    tube -0.26 1.34 0.66 -0.23 1.34 0.66 0.07 8 F0C020
+    person -0.1 0 1.2 0 sit woman full dress D8382A hat scarf 1A3A8A
+
+shape DT_JUBA_TEA_PLACE
+    home place:JUBA | 0.02 1.2 2.8 | town
+    # A tea lady's place under a tree: her charcoal stove, glasses and jars, low stools round her.
+    tube -0.8 0 0 -0.75 2.4 0 0.11 6 5A4636
+    blob -0.6 2.9 0 1 0.55 1.4 4A6A2A leafy
+    cyl 0.1 0 -0.1 0.13 0.17 0.3 8 3A3A3E
+    blob 0.1 0.42 -0.1 0.13 0.12 0.13 B8BCC0 plain
+    box 0.15 0.45 0.55 0.3 0.03 0.35 2A6AA8
+    box 0.15 0.23 0.26 0.25 0.23 0.03 5A4430
+    box 0.15 0.23 0.84 0.25 0.23 0.03 5A4430
+    cyl 0.15 0.48 0.3 0.06 0.06 0.2 8 C85A20
+    cyl 0.15 0.48 0.48 0.06 0.06 0.16 8 8AB858
+    cyl 0.15 0.48 0.66 0.06 0.06 0.22 8 E8D8B0
+    cyl 0.15 0.48 0.82 0.06 0.06 0.1 8 C8881E
+    person -0.45 0 -0.1 0 sit woman full longdress E83A6A hat scarf F0A020
+    cyl 0.25 0 -0.85 0.14 0.17 0.3 7 A87A48
+    cyl -0.35 0 -1 0.14 0.17 0.3 7 A87A48
+    cyl -0.3 0 1.25 0.14 0.17 0.3 7 A87A48
+    person -0.35 0 -1.0 40 sit man seat 0.3 top shirt F0ECE0 bottom trousers 3A3A44
+
+shape DT_ZANZIBAR_CANE_PRESS
+    home place:ZANZIBAR | 0.052 1 2.8 | town
+    # A sugarcane press with its iron rollers and great wheel, a bundle of cane and glasses of juice with lime and ginger.
+    box 0 0.45 0 0.28 0.45 0.6 1A7A8A
+    box 0.28 0.55 0 0 0.14 0.5 F4E8C0
+    text 0.3 0.55 0 0.17 7A2A1A MIWA JUICE
+    box 0 1.15 -0.3 0.1 0.27 0.05 3A3E44
+    box 0 1.15 0.15 0.1 0.27 0.05 3A3E44
+    tube 0 1.02 -0.3 0 1.02 0.15 0.08 8 8A8E92 shiny
+    tube 0 1.24 -0.3 0 1.24 0.15 0.08 8 8A8E92 shiny
+    hoop 0.15 1.15 0.3 0.35 0.035 14 C8282A
+    tube 0.15 1.15 0.3 0.15 1.5 0.3 0.02 3 C8282A
+    tube 0.15 1.15 0.3 0.15 0.8 0.3 0.02 3 C8282A
+    tube 0.15 1.15 0.3 0.15 1.15 0.65 0.02 3 C8282A
+    tube 0.15 1.15 0.3 0.15 1.15 -0.05 0.02 3 C8282A
+    cyl 0.15 0.9 0.3 0.04 0.05 0.12 6 D8E078 glass
+    cyl 0.15 0.9 0.45 0.04 0.05 0.12 6 D8E078 glass
+    tube -0.2 0.05 -0.75 -0.45 1.9 -0.8 0.03 4 8AA048
+    tube -0.2 0.05 -0.82 -0.45 1.9 -0.87 0.03 4 9A8A40
+    tube -0.2 0.05 -0.89 -0.45 1.9 -0.94 0.03 4 7A9A40
+    tube -0.2 0.05 -0.96 -0.45 1.9 -1.01 0.03 4 A89A48
+    tube -0.2 0.05 -1.03 -0.45 1.9 -1.08 0.03 4 8AA048
+    person -0.55 0 0.15 0 stand man top tshirt F4F4F0 bottom trousers 2A4A6A hat kufi F4F0E0
+
+shape DT_DAR_ES_SALAAM_KANGA_STALL
+    home place:DAR_ES_SALAAM | 0.052 1 2.8 | town
+    # Kangas in their printed borders and mottoes of flowers, hung in pairs for sale.
+    tube 0 0 -1.1 0 2 -1.1 0.04 4 5A4430
+    tube 0 0 1.1 0 2 1.1 0.04 4 5A4430
+    tube 0 2 -1.15 0 2 1.15 0.03 4 5A4430
+    box 0 1.44 -0.73 0.02 0.53 0.31 E8A020
+    box 0.02 1 -0.73 0 0.07 0.3 1A1A3A
+    box 0.02 1.88 -0.73 0 0.07 0.3 1A1A3A
+    tube 0.02 1.45 -0.73 0.03 1.45 -0.73 0.17 10 8A2A1A
+    box 0.03 1.07 -0.73 0 0.04 0.23 F4F0E4
+    box 0 1.44 0 0.02 0.53 0.31 1A6AB0
+    box 0.02 1 0 0 0.07 0.3 F4F0E4
+    box 0.02 1.88 0 0 0.07 0.3 F4F0E4
+    tube 0.02 1.45 0 0.03 1.45 0 0.17 10 F0D040
+    box 0.03 1.07 0 0 0.04 0.23 F4F0E4
+    box 0 1.44 0.73 0.02 0.53 0.31 C8285A
+    box 0.02 1 0.73 0 0.07 0.3 14141A
+    box 0.02 1.88 0.73 0 0.07 0.3 14141A
+    tube 0.02 1.45 0.73 0.03 1.45 0.73 0.17 10 F4D0D8
+    box 0.03 1.07 0.73 0 0.04 0.23 F4F0E4
+    box 0.15 0.5 0 0.3 0.03 0.6 7A5A38
+    mirror
+    box 0.15 0.25 0.54 0.25 0.25 0.03 5A4430
+    box 0.15 0.56 -0.35 0.22 0.02 0.18 2A8A5A
+    box 0.15 0.61 -0.35 0.22 0.02 0.18 2A8A5A
+    box 0.15 0.56 0.1 0.22 0.02 0.18 D84828
+    box 0.15 0.61 0.1 0.22 0.02 0.18 D84828
+    person -0.1 0 1.45 0 sit woman full dress 4A2A7A hat scarf E8A020
+
+shape DT_DODOMA_GRAPE_TABLE
+    home place:DODOMA | 0.052 1 2.8 | town
+    # The grapes of the Dodoma vineyards heaped in crates and basins, bunches hung from a pole.
+    box 0.1 0.65 0 0.3 0.03 0.75 8A6A44
+    mirror
+    box 0.1 0.33 0.69 0.25 0.33 0.03 5A4430
+    box 0.1 0.75 -0.5 0.24 0.07 0.19 A87A48
+    blob -0.02 0.86 -0.58 0.08 0.07 0.08 4A1E4A plain
+    blob -0.02 0.86 -0.41 0.08 0.07 0.08 4A1E4A plain
+    blob 0.2 0.86 -0.58 0.08 0.07 0.08 4A1E4A plain
+    blob 0.2 0.86 -0.41 0.08 0.07 0.08 4A1E4A plain
+    box 0.1 0.75 0 0.24 0.07 0.19 A87A48
+    blob -0.02 0.86 -0.08 0.08 0.07 0.08 5A2A5A plain
+    blob -0.02 0.86 0.09 0.08 0.07 0.08 5A2A5A plain
+    blob 0.2 0.86 -0.08 0.08 0.07 0.08 5A2A5A plain
+    blob 0.2 0.86 0.09 0.08 0.07 0.08 5A2A5A plain
+    box 0.1 0.75 0.5 0.24 0.07 0.19 A87A48
+    blob -0.02 0.86 0.42 0.08 0.07 0.08 8AA848 plain
+    blob -0.02 0.86 0.59 0.08 0.07 0.08 8AA848 plain
+    blob 0.2 0.86 0.42 0.08 0.07 0.08 8AA848 plain
+    blob 0.2 0.86 0.59 0.08 0.07 0.08 8AA848 plain
+    tube -0.25 0 -0.8 -0.25 1.75 -0.8 0.04 4 5A4430
+    tube -0.25 0 0.8 -0.25 1.75 0.8 0.04 4 5A4430
+    tube -0.25 1.75 -0.85 -0.25 1.75 0.85 0.03 4 5A4430
+    tbox -0.25 1.38 -0.5 0.02 0.02 -0.25 1.65 -0.5 0.09 0.09 4A1E4A
+    tbox -0.25 1.38 -0.15 0.02 0.02 -0.25 1.65 -0.15 0.09 0.09 4A1E4A
+    tbox -0.25 1.38 0.2 0.02 0.02 -0.25 1.65 0.2 0.09 0.09 4A1E4A
+    tbox -0.25 1.38 0.55 0.02 0.02 -0.25 1.65 0.55 0.09 0.09 4A1E4A
+    person -0.2 0 1.15 0 sit woman full dress 2A7A5A hat scarf F0C030
+
+shape DT_LOME_WAX_STALL
+    home place:LOME | 0.028 1 2.8 | town
+    # A cloth trader of the great market: bolts of wax print stacked and draped, the trader in matching cloth.
+    box 0 0.6 0 0.3 0.03 0.9 6A4A30
+    mirror
+    box 0 0.3 0.84 0.25 0.3 0.03 5A4430
+    box -0.12 0.68 -0.6 0.16 0.05 0.26 1A5AB0
+    box -0.12 0.68 -0.6 0.16 0.02 0.07 F0C020
+    box -0.12 0.78 -0.6 0.16 0.05 0.26 D83828
+    box -0.12 0.78 -0.6 0.16 0.02 0.07 1A1A3A
+    box -0.12 0.88 -0.6 0.16 0.05 0.26 1A8A5A
+    box -0.12 0.88 -0.6 0.16 0.02 0.07 F4F0E4
+    box -0.12 0.68 0 0.16 0.05 0.26 F0A020
+    box -0.12 0.68 0 0.16 0.02 0.07 6A1A5A
+    box -0.12 0.78 0 0.16 0.05 0.26 6A2A8A
+    box -0.12 0.78 0 0.16 0.02 0.07 F0D040
+    box -0.12 0.68 0.6 0.16 0.05 0.26 C8205A
+    box -0.12 0.68 0.6 0.16 0.02 0.07 F4D0A0
+    box -0.12 0.78 0.6 0.16 0.05 0.26 14706A
+    box -0.12 0.78 0.6 0.16 0.02 0.07 E87820
+    box 0.31 0.39 -0.45 0.02 0.28 0.18 1A5AB0
+    box 0.31 0.39 0.05 0.02 0.28 0.18 F0A020
+    box 0.31 0.39 0.55 0.02 0.28 0.18 C8205A
+    person -0.35 0 1.3 0 sit woman full dress D8782A hat turban D8782A
+    tube -0.45 0 0.8 -0.45 2.4 0.8 0.03 4 6A6A6A
+    spire -0.45 2.2 0.8 1.1 0.42 8 F4F0E4
+    tube -0.45 0 -0.8 -0.45 2.35 -0.8 0.03 4 6A6A6A
+    spire -0.45 2.15 -0.8 1 0.42 8 2A6AB8
+
+shape DT_KAMPALA_CHAPATI_STAND
+    home place:KAMPALA | 0.047 1 2.8 | town
+    # A chapati stand: the round iron plate on its stove, a stack of chapati, eggs and tomatoes under the glass.
+    box 0 0.45 0 0.3 0.45 0.7 D8381E
+    box 0.3 0.55 0 0 0.13 0.6 F4F0E4
+    text 0.32 0.55 0 0.17 1E1E1E CHAPATI EGGS
+    cyl 0 0.9 -0.35 0.28 0.28 0.05 12 1E1E22
+    cyl 0 0.95 -0.35 0.22 0.22 0.01 12 E0B050
+    cyl 0 0.9 0.15 0.17 0.17 0.03 10 D8A850
+    cyl 0 0.93 0.15 0.17 0.17 0.03 10 D8A850
+    cyl 0 0.96 0.15 0.17 0.17 0.03 10 D8A850
+    cyl 0 0.99 0.15 0.17 0.17 0.03 10 D8A850
+    box 0 1.07 0.5 0.2 0.17 0.17 C8E0E4 glass
+    blob -0.08 0.96 0.43 0.04 0.05 0.04 D8282A plain
+    blob 0.06 0.96 0.55 0.04 0.05 0.04 D8282A plain
+    blob 0.05 0.96 0.42 0.04 0.05 0.04 E8D8B8 plain
+    blob -0.07 0.96 0.57 0.04 0.05 0.04 E8D8B8 plain
+    person -0.55 0 -0.2 0 stand man top tshirt 2A8A4A bottom trousers 2A2A30 apron F0ECE0
+    tube -0.35 0 0.3 -0.35 2.35 0.3 0.03 4 6A6A6A
+    spire -0.35 2.15 0.3 1.05 0.42 8 F0C020
+
+shape DT_LUSAKA_KANTEMBA
+    home place:LUSAKA | 0.042 1 2.8 | town
+    # A kantemba, the little wooden stall of the roadside, with sweets, soap, onions and charcoal by the handful.
+    box -0.45 0.95 0 0.06 0.95 0.8 7A5A3A
+    box -0.2 0.55 0 0.22 0.03 0.8 9A7A52
+    box -0.2 0.95 0 0.22 0.03 0.8 9A7A52
+    box -0.2 1.35 0 0.22 0.03 0.8 9A7A52
+    box -0.15 0.3 -0.77 0.27 0.3 0.03 6A4A30
+    box -0.15 0.3 0.77 0.27 0.3 0.03 6A4A30
+    quad -0.6 2.05 -0.95 -0.6 2.05 0.95 0.35 1.8 0.95 0.35 1.8 -0.95 8A9098
+    tube 0.15 0.55 -0.77 0.15 1.83 -0.77 0.03 4 6A4A30
+    tube 0.15 0.55 0.77 0.15 1.83 0.77 0.03 4 6A4A30
+    cyl -0.15 1.38 -0.55 0.07 0.07 0.17 8 D83A6A
+    cyl -0.15 1.38 -0.3 0.07 0.07 0.17 8 F0C030
+    cyl -0.15 1.38 -0.05 0.07 0.07 0.17 8 2A8AB8
+    cyl -0.15 1.38 0.2 0.07 0.07 0.17 8 8AB838
+    cyl -0.15 1.38 0.45 0.07 0.07 0.17 8 E86A20
+    box -0.12 1.05 -0.5 0.08 0.06 0.1 3A9A5A
+    box -0.12 1.05 -0.2 0.08 0.06 0.1 E8E0C8
+    box -0.12 1.05 0.15 0.08 0.06 0.1 2A5AB8
+    box -0.12 1.05 0.5 0.08 0.06 0.1 D8382A
+    dome -0.05 0.58 -0.45 0.12 0.1 B05A78
+    dome -0.05 0.58 0 0.12 0.1 D8382A
+    dome -0.05 0.58 0.45 0.12 0.1 E8C838
+    person -0.1 0 1.15 0 sit woman full dress 8A2A6A hat scarf 2A8A7A
+
+shape DT_HARARE_STONE_SCULPTURE
+    home place:HARARE | 0.02 1.1 2.8 | town
+    # Shona stone sculpture set out on blocks by the carvers: smooth dark heads, a mother and child, a bird.
+    box 0 0.28 -0.95 0.16 0.28 0.16 8A8278
+    box 0.1 0.4 -0.3 0.16 0.4 0.16 9A8A70
+    box -0.1 0.23 0.35 0.16 0.23 0.16 8A8278
+    box 0.1 0.33 0.95 0.16 0.33 0.16 9A8A70
+    blob 0 0.8 -0.95 0.15 0.27 0.13 3A4038 plain
+    tbox 0.1 0.8 -0.3 0.14 0.12 0.1 1.45 -0.3 0.05 0.08 2A3A30 shiny
+    dome 0.1 1.45 -0.3 0.09 0.17 2A3A30
+    dome 0.18 1.12 -0.22 0.08 0.16 2A3A30
+    blob -0.1 0.62 0.35 0.14 0.17 0.22 6A4A40 plain
+    tube -0.1 0.7 0.5 -0.1 1.1 0.68 0.04 5 6A4A40
+    blob 0.1 0.92 0.95 0.13 0.28 0.15 1E2422 plain
+    dome 0.14 1.16 0.95 0.1 0.19 1E2422
+    person -0.55 0 -0.6 0 sit man top shirt 6A7A5A bottom trousers 4A4038 hat cap 8A6A48 seat 0.4 hand 0 0.7 -0.95
+
+shape DT_ALGIERS_BAY_SEAT
+    home place:ALGIERS | 0.034 1.3 2.6 | town
+    # A white and blue bench with a scrolled blue railing behind it, as above the bay.
+    box -0.45 0.2 0 0.1 0.2 1.3 F0EDE4
+    tube -0.45 0.4 -1.2 -0.45 1.15 -1.2 0.02 4 1A5AB8
+    tube -0.45 0.4 -0.72 -0.45 1.15 -0.72 0.02 4 1A5AB8
+    tube -0.45 0.4 -0.24 -0.45 1.15 -0.24 0.02 4 1A5AB8
+    tube -0.45 0.4 0.24 -0.45 1.15 0.24 0.02 4 1A5AB8
+    tube -0.45 0.4 0.72 -0.45 1.15 0.72 0.02 4 1A5AB8
+    tube -0.45 0.4 1.2 -0.45 1.15 1.2 0.02 4 1A5AB8
+    tube -0.45 1.15 -1.25 -0.45 1.15 1.25 0.03 4 1A5AB8
+    hoop -0.45 0.82 -0.96 0.15 0.01 10 1A5AB8
+    hoop -0.45 0.82 -0.48 0.15 0.01 10 1A5AB8
+    hoop -0.45 0.82 0 0.15 0.01 10 1A5AB8
+    hoop -0.45 0.82 0.48 0.15 0.01 10 1A5AB8
+    hoop -0.45 0.82 0.96 0.15 0.01 10 1A5AB8
+    box 0 0.45 0 0.22 0.04 0.9 1A5AB8
+    box 0 0.21 -0.8 0.2 0.21 0.06 F0EDE4
+    box 0 0.21 0.8 0.2 0.21 0.06 F0EDE4
+    person 0 0 0.3 0 sit man elder seat 0.48 top jacket 4A4A52 bottom trousers 3A3A3E hat flatcap 6A5A48
+
+shape DT_MANAMA_HALWA_STALL
+    home place:MANAMA | 0.029 1 2.8 | town
+    # A sweet seller's counter: trays of red, gold and green halwa studded with nuts, a great copper pot beside.
+    box 0 0.45 0 0.3 0.45 0.75 6A3A22
+    box 0.3 0.55 0 0 0.13 0.65 F0E0B0
+    text 0.32 0.55 0 0.18 7A1A1A HALWA
+    cyl 0 0.9 -0.5 0.2 0.23 0.06 12 C8C8CC shiny
+    cyl 0 0.96 -0.5 0.18 0.18 0.04 12 B8382A
+    box 0.06 1 -0.45 0.02 0.01 0.03 F0E8C8
+    box -0.07 1 -0.53 0.02 0.01 0.03 F0E8C8
+    box 0.02 1 -0.59 0.02 0.01 0.03 F0E8C8
+    cyl 0 0.9 -0.03 0.2 0.23 0.06 12 C8C8CC shiny
+    cyl 0 0.96 -0.03 0.18 0.18 0.04 12 D89018
+    box 0.06 1 0.02 0.02 0.01 0.03 F0E8C8
+    box -0.07 1 -0.06 0.02 0.01 0.03 F0E8C8
+    box 0.02 1 -0.12 0.02 0.01 0.03 F0E8C8
+    cyl 0 0.9 0.44 0.2 0.23 0.06 12 C8C8CC shiny
+    cyl 0 0.96 0.44 0.18 0.18 0.04 12 5A8A28
+    box 0.06 1 0.49 0.02 0.01 0.03 F0E8C8
+    box -0.07 1 0.41 0.02 0.01 0.03 F0E8C8
+    box 0.02 1 0.35 0.02 0.01 0.03 F0E8C8
+    cyl 0.05 0 1.15 0.2 0.3 0.45 10 B86A30 shiny
+    cyl 0.05 0.45 1.15 0.33 0.33 0.04 10 B86A30 shiny
+    person -0.55 0 0.1 0 stand man full robe F4F4F0 hat keffiyeh F4F4F0
+    tube -0.85 0 -0.95 -0.85 2.15 -0.95 0.04 4 6A4A30
+    tube -0.85 0 0.95 -0.85 2.15 0.95 0.04 4 6A4A30
+    tube 0.35 0 -0.95 0.35 2.15 -0.95 0.04 4 6A4A30
+    tube 0.35 0 0.95 0.35 2.15 0.95 0.04 4 6A4A30
+    box -0.25 2.19 0 0.72 0.04 1.1 7A2A2A
+
+shape DT_LUXOR_ALABASTER
+    home place:LUXOR | 0.054 1 2.8 | town
+    # An alabaster carver's display: pale vases and bowls that glow on steps, one still being turned.
+    box -0.3 0.45 0 0.18 0.45 0.95 C8A878
+    box 0.05 0.2 0 0.18 0.2 0.95 D8B888
+    cyl -0.3 0.9 -0.7 0.05 0.12 0.27 10 F4EAD0
+    cyl -0.3 1.17 -0.7 0.12 0.06 0.11 10 F4EAD0
+    cyl -0.3 1.28 -0.7 0.06 0.09 0.07 10 F4EAD0
+    cyl -0.3 0.9 -0.25 0.05 0.12 0.36 10 E8D4A8
+    cyl -0.3 1.26 -0.25 0.12 0.06 0.15 10 E8D4A8
+    cyl -0.3 1.41 -0.25 0.06 0.09 0.09 10 E8D4A8
+    cyl -0.3 0.9 0.2 0.05 0.12 0.24 10 F4F0E0
+    cyl -0.3 1.14 0.2 0.12 0.06 0.1 10 F4F0E0
+    cyl -0.3 1.24 0.2 0.06 0.09 0.06 10 F4F0E0
+    cyl -0.3 0.9 0.65 0.05 0.12 0.31 10 D8E0D0
+    cyl -0.3 1.21 0.65 0.12 0.06 0.13 10 D8E0D0
+    cyl -0.3 1.34 0.65 0.06 0.09 0.08 10 D8E0D0
+    cyl 0.05 0.4 -0.5 0.05 0.12 0.17 10 E8D4A8
+    cyl 0.05 0.57 -0.5 0.12 0.06 0.07 10 E8D4A8
+    cyl 0.05 0.64 -0.5 0.06 0.09 0.04 10 E8D4A8
+    cyl 0.05 0.4 0 0.05 0.12 0.13 10 F4EAD0
+    cyl 0.05 0.53 0 0.12 0.06 0.06 10 F4EAD0
+    cyl 0.05 0.59 0 0.06 0.09 0.03 10 F4EAD0
+    cyl 0.05 0.4 0.5 0.05 0.12 0.18 10 F4F0E0
+    cyl 0.05 0.58 0.5 0.12 0.06 0.07 10 F4F0E0
+    cyl 0.05 0.66 0.5 0.06 0.09 0.04 10 F4F0E0
+    person -0.1 0 1.35 -60 sit man full robe 6A7A9A hat turban F4F0E4 seat 0.3
+    cyl 0.05 0 1.75 0.14 0.11 0.3 8 F0E6C8
+
+shape DT_ALEXANDRIA_BATATA_CART
+    home place:ALEXANDRIA | 0.054 1 2.6 | town
+    # The sweet potato cart of the corniche: a drum oven with its chimney on a hand cart, potatoes baked on top.
+    box 0 0.55 0 0.34 0.05 0.75 2A5A8A
+    mirrorx
+    wheel 0.4 0.35 0.1 0.35 7A3A22
+    tube 0 0 -0.6 0 0.52 -0.6 0.03 4 5A4430
+    mirrorx
+    tube 0.26 0.55 0.75 0.26 0.8 1.15 0.02 4 5A4430
+    tube 0 0.9 -0.5 0 0.9 0.3 0.3 12 3A3A3E
+    tube 0 1.15 0.15 0 1.85 0.15 0.06 8 2A2A2E
+    box 0.31 0.85 -0.1 0.01 0.12 0.16 E86A18 glow
+    blob -0.1 1.23 -0.4 0.07 0.06 0.12 8A4A3A plain
+    blob 0.08 1.23 -0.35 0.07 0.06 0.12 A8583A plain
+    blob -0.02 1.23 -0.15 0.07 0.06 0.12 7A3A30 plain
+    blob 0 2.1 0.2 0.14 0.2 0.17 C8C8C4 plain
+    person 0 0 1.3 180 stand man top jacket 3A5A4A bottom trousers 2A2A30 hat beanie 7A2A2A
+
+shape DT_CAIRO_FUL_CART
+    home place:CAIRO | 0.054 1 2.6 | town
+    # A painted ful cart with its round pot, bowls, bread and pickles, stools on the pavement.
+    box -0.1 0.65 0 0.32 0.28 0.85 1A8AB0
+    box 0.23 0.42 0 0 0.04 0.85 D8282A
+    box 0.23 0.89 0 0 0.04 0.85 F0C020
+    text 0.24 0.66 0 0.2 FFF4D0 FUL
+    mirrorx
+    wheel 0.3 0.34 0.4 0.34 C8282A
+    tube -0.1 0 -0.65 -0.1 0.38 -0.65 0.03 4 5A4430
+    cyl -0.1 0.93 -0.35 0.2 0.28 0.2 10 B87838 shiny
+    cyl -0.1 1.13 -0.35 0.28 0.1 0.16 10 B87838 shiny
+    cyl 0.05 0.93 0.1 0.08 0.11 0.06 8 F4F4F0
+    cyl 0.05 0.93 0.35 0.08 0.11 0.06 8 F4F4F0
+    cyl -0.2 0.93 0.45 0.09 0.09 0.24 8 C8388A
+    cyl -0.2 0.93 0.66 0.09 0.09 0.24 8 8AA828
+    person -0.75 0 -0.2 0 stand man full robe 8A9AB0 hat turban F4F0E4
+    cyl 0.55 0 -1.15 0.15 0.18 0.32 7 8A5A32
+    cyl 0.55 0 1.15 0.15 0.18 0.32 7 8A5A32
+
+shape DT_TEHRAN_BOOK_SPREAD
+    home place:TEHRAN | 0.027 1.1 2.6 | town
+    # Second hand books spread on a cloth and stacked on boards, as before the bookshops by the university.
+    box 0.1 0.01 0 0.45 0.01 1.2 2A3A5A
+    box 0.38 0.05 -1.02 0.13 0.03 0.11 B8302A
+    box 0.38 0.05 -0.73 0.13 0.03 0.11 E8E0C8
+    box 0.38 0.05 -0.44 0.13 0.03 0.11 1A6A5A
+    box 0.38 0.05 -0.15 0.13 0.03 0.11 D89828
+    box 0.38 0.05 0.14 0.13 0.03 0.11 6A2A5A
+    box 0.38 0.05 0.43 0.13 0.03 0.11 2A5AA8
+    box 0.38 0.05 0.72 0.13 0.03 0.11 E8E0C8
+    box 0.38 0.05 1.01 0.13 0.03 0.11 8A3A20
+    box 0.06 0.05 -1.02 0.13 0.03 0.11 B8302A
+    box 0.06 0.05 -0.73 0.13 0.03 0.11 E8E0C8
+    box 0.06 0.05 -0.44 0.13 0.03 0.11 1A6A5A
+    box 0.06 0.05 -0.15 0.13 0.03 0.11 D89828
+    box 0.06 0.05 0.14 0.13 0.03 0.11 6A2A5A
+    box 0.06 0.05 0.43 0.13 0.03 0.11 2A5AA8
+    box 0.06 0.05 0.72 0.13 0.03 0.11 E8E0C8
+    box 0.06 0.05 1.01 0.13 0.03 0.11 8A3A20
+    box -0.4 0.3 0 0.14 0.3 1 7A5A38
+    box -0.4 0.63 -0.75 0.11 0.03 0.1 2A5AA8
+    box -0.4 0.7 -0.75 0.1 0.03 0.1 E8E0C8
+    box -0.4 0.76 -0.75 0.09 0.03 0.1 B8302A
+    box -0.4 0.82 -0.75 0.09 0.03 0.1 1A6A5A
+    box -0.4 0.63 -0.25 0.11 0.03 0.1 D89828
+    box -0.4 0.7 -0.25 0.1 0.03 0.1 6A2A5A
+    box -0.4 0.63 0.25 0.11 0.03 0.1 8A3A20
+    box -0.4 0.7 0.25 0.1 0.03 0.1 2A5AA8
+    box -0.4 0.76 0.25 0.09 0.03 0.1 E8E0C8
+    box -0.4 0.63 0.75 0.11 0.03 0.1 1A6A5A
+    box -0.4 0.7 0.75 0.1 0.03 0.1 B8302A
+    box -0.4 0.76 0.75 0.09 0.03 0.1 D89828
+    box -0.4 0.82 0.75 0.09 0.03 0.1 E8E0C8
+    box -0.4 0.89 0.75 0.08 0.03 0.1 6A2A5A
+    person -0.75 0 0.1 0 sit man top jacket 5A5248 bottom trousers 2A2A30 seat 0.35
+
+shape DT_ISFAHAN_ENAMEL_PLATES
+    home place:ISFAHAN | 0.027 1 2.8 | town
+    # The enamel and engraved copper of the square: turquoise plates on stands, vases of blue.
+    box 0.05 0.65 0 0.3 0.03 0.85 5A3A28
+    mirror
+    box 0.05 0.33 0.79 0.25 0.33 0.03 5A4430
+    box -0.35 1.25 0 0.03 0.5 0.9 7A2A2A
+    tube -0.31 1.45 -0.55 -0.28 1.45 -0.55 0.24 14 C87838 shiny
+    tube -0.28 1.45 -0.55 -0.27 1.45 -0.55 0.2 14 1AA0B0
+    tube -0.27 1.45 -0.55 -0.26 1.45 -0.55 0.1 10 1A3A8A
+    tube -0.31 1.45 0 -0.28 1.45 0 0.29 14 C87838 shiny
+    tube -0.28 1.45 0 -0.27 1.45 0 0.24 14 1AA0B0
+    tube -0.27 1.45 0 -0.26 1.45 0 0.12 10 1A3A8A
+    tube -0.31 1.45 0.55 -0.28 1.45 0.55 0.24 14 C87838 shiny
+    tube -0.28 1.45 0.55 -0.27 1.45 0.55 0.2 14 1AA0B0
+    tube -0.27 1.45 0.55 -0.26 1.45 0.55 0.1 10 1A3A8A
+    tube -0.31 0.93 -0.28 -0.28 0.93 -0.28 0.17 14 C87838 shiny
+    tube -0.28 0.93 -0.28 -0.27 0.93 -0.28 0.14 14 1AA0B0
+    tube -0.27 0.93 -0.28 -0.26 0.93 -0.28 0.07 10 1A3A8A
+    tube -0.31 0.93 0.28 -0.28 0.93 0.28 0.17 14 C87838 shiny
+    tube -0.28 0.93 0.28 -0.27 0.93 0.28 0.14 14 1AA0B0
+    tube -0.27 0.93 0.28 -0.26 0.93 0.28 0.07 10 1A3A8A
+    cyl 0.15 0.68 -0.6 0.07 0.12 0.16 10 1A90A8
+    cyl 0.15 0.84 -0.6 0.12 0.03 0.1 10 1A90A8
+    cyl 0.15 0.94 -0.6 0.03 0.06 0.1 8 1A3A8A
+    cyl 0.15 0.68 0 0.07 0.12 0.16 10 1A90A8
+    cyl 0.15 0.84 0 0.12 0.03 0.1 10 1A90A8
+    cyl 0.15 0.94 0 0.03 0.06 0.1 8 1A3A8A
+    cyl 0.15 0.68 0.6 0.07 0.12 0.16 10 1A90A8
+    cyl 0.15 0.84 0.6 0.12 0.03 0.1 10 1A90A8
+    cyl 0.15 0.94 0.6 0.03 0.06 0.1 8 1A3A8A
+    person -0.3 0 1.3 -40 sit man top shirt E8E4D8 bottom trousers 3A3A44 seat 0.45
+
+shape DT_GILAN_GARLIC_STALL
+    home place:GILAN | 0.027 1 2.8 | town
+    # A roadside stall of the Caspian lowland: braids of garlic hung up, sacks of rice, jars of pickles.
+    tube -0.3 0 -1 -0.3 1.95 -1 0.04 4 5A4430
+    tube -0.3 0 1 -0.3 1.95 1 0.04 4 5A4430
+    tube -0.3 1.95 -1.05 -0.3 1.95 1.05 0.03 4 5A4430
+    spire -0.27 1.76 -0.75 0.1 0.15 7 F0E8DC
+    spire -0.27 1.62 -0.75 0.1 0.15 7 F0E8DC
+    spire -0.27 1.48 -0.75 0.1 0.15 7 F0E8DC
+    spire -0.27 1.34 -0.75 0.1 0.15 7 F0E8DC
+    spire -0.27 1.2 -0.75 0.1 0.15 7 F0E8DC
+    spire -0.27 1.76 -0.45 0.1 0.15 7 F0E8DC
+    spire -0.27 1.62 -0.45 0.1 0.15 7 F0E8DC
+    spire -0.27 1.48 -0.45 0.1 0.15 7 F0E8DC
+    spire -0.27 1.34 -0.45 0.1 0.15 7 F0E8DC
+    spire -0.27 1.2 -0.45 0.1 0.15 7 F0E8DC
+    spire -0.27 1.76 -0.15 0.1 0.15 7 F0E8DC
+    spire -0.27 1.62 -0.15 0.1 0.15 7 F0E8DC
+    spire -0.27 1.48 -0.15 0.1 0.15 7 F0E8DC
+    spire -0.27 1.34 -0.15 0.1 0.15 7 F0E8DC
+    spire -0.27 1.2 -0.15 0.1 0.15 7 F0E8DC
+    tube -0.28 1.9 0.2 -0.28 1.35 0.2 0.02 3 8A7A48
+    tbox -0.28 0.95 0.2 0.09 0.09 -0.28 1.35 0.2 0.02 0.02 C89048
+    tube -0.28 1.9 0.45 -0.28 1.35 0.45 0.02 3 8A7A48
+    tbox -0.28 0.95 0.45 0.09 0.09 -0.28 1.35 0.45 0.02 0.02 C89048
+    cyl 0.1 0 -0.6 0.2 0.23 0.45 10 D8C8A0
+    dome 0.1 0.45 -0.6 0.2 0.08 F4F1E4
+    cyl 0.1 0 -0.1 0.2 0.23 0.45 10 D8C8A0
+    dome 0.1 0.45 -0.1 0.2 0.08 F4F1E4
+    box 0.05 0.55 0.55 0.3 0.03 0.4 6A4A30
+    box 0.05 0.28 0.21 0.25 0.28 0.03 5A4430
+    box 0.05 0.28 0.89 0.25 0.28 0.03 5A4430
+    cyl 0.05 0.58 0.28 0.08 0.08 0.2 8 8A2A2A
+    cyl 0.05 0.58 0.48 0.08 0.08 0.2 8 6A7A28
+    cyl 0.05 0.58 0.68 0.08 0.08 0.2 8 C87820
+    cyl 0.05 0.58 0.85 0.08 0.08 0.2 8 4A1E3A
+    person -0.35 0 1.35 0 sit woman full longdress 3A6A7A hat scarf C8383A
+
+shape DT_SHIRAZ_ROSEWATER
+    home place:SHIRAZ | 0.027 1 2.8 | town
+    # Bottles of rose water and fruit essences on tiled steps, a bowl of damask roses.
+    box -0.2 0.55 0 0.14 0.55 0.8 2A7AA0
+    box 0.1 0.28 0 0.17 0.28 0.8 2A8AB0
+    box 0.28 0.28 -0.55 0 0.12 0.1 F0E0B0
+    box 0.28 0.28 -0.18 0 0.12 0.1 F0E0B0
+    box 0.28 0.28 0.18 0 0.12 0.1 F0E0B0
+    box 0.28 0.28 0.55 0 0.12 0.1 F0E0B0
+    cyl -0.2 1.1 -0.6 0.07 0.07 0.22 8 F4D0D8 glass
+    cyl -0.2 1.32 -0.6 0.07 0.03 0.07 8 F4D0D8 glass
+    cyl -0.2 1.39 -0.6 0.03 0.03 0.07 6 F4D0D8 glass
+    cyl -0.2 1.1 -0.35 0.07 0.07 0.22 8 D8E8C0 glass
+    cyl -0.2 1.32 -0.35 0.07 0.03 0.07 8 D8E8C0 glass
+    cyl -0.2 1.39 -0.35 0.03 0.03 0.07 6 D8E8C0 glass
+    cyl -0.2 1.1 -0.1 0.07 0.07 0.22 8 F4E090 glass
+    cyl -0.2 1.32 -0.1 0.07 0.03 0.07 8 F4E090 glass
+    cyl -0.2 1.39 -0.1 0.03 0.03 0.07 6 F4E090 glass
+    cyl -0.2 1.1 0.15 0.07 0.07 0.22 8 F4D0D8 glass
+    cyl -0.2 1.32 0.15 0.07 0.03 0.07 8 F4D0D8 glass
+    cyl -0.2 1.39 0.15 0.03 0.03 0.07 6 F4D0D8 glass
+    cyl 0.1 0.56 -0.55 0.07 0.07 0.22 8 C8E0E8 glass
+    cyl 0.1 0.78 -0.55 0.07 0.03 0.07 8 C8E0E8 glass
+    cyl 0.1 0.85 -0.55 0.03 0.03 0.07 6 C8E0E8 glass
+    cyl 0.1 0.56 -0.25 0.07 0.07 0.22 8 F4D0D8 glass
+    cyl 0.1 0.78 -0.25 0.07 0.03 0.07 8 F4D0D8 glass
+    cyl 0.1 0.85 -0.25 0.03 0.03 0.07 6 F4D0D8 glass
+    cyl 0.1 0.56 0.05 0.07 0.07 0.22 8 F0B860 glass
+    cyl 0.1 0.78 0.05 0.07 0.03 0.07 8 F0B860 glass
+    cyl 0.1 0.85 0.05 0.03 0.03 0.07 6 F0B860 glass
+    cyl 0.1 0.56 0.5 0.13 0.22 0.12 10 C89848 shiny
+    blob 0.1 0.71 0.5 0.07 0.05 0.07 E8688A plain
+    blob 0.2 0.71 0.56 0.07 0.05 0.07 E8688A plain
+    blob 0.01 0.71 0.57 0.07 0.05 0.07 E8688A plain
+    blob 0.14 0.71 0.39 0.07 0.05 0.07 E8688A plain
+    blob 0.03 0.71 0.42 0.07 0.05 0.07 E8688A plain
+    person -0.6 0 0.6 0 stand man top shirt F4F0E4 bottom trousers 2A2A30
+    tube -0.35 0 -0.85 -0.35 2.2 -0.85 0.03 4 6A6A6A
+    spire -0.35 2 -0.85 0.8 0.42 8 C8385A
+
+shape DT_MASHHAD_SAFFRON_STALL
+    home place:MASHHAD | 0.027 1 2.8 | town
+    # A saffron seller's glass counter: small tins and open heaps of the red threads, purple crocus in a pot.
+    box 0 0.4 0 0.3 0.4 0.75 3A2A4A
+    box 0.3 0.48 0 0 0.13 0.65 F0E0B0
+    text 0.32 0.48 0 0.18 7A1A2A SAFFRON
+    box 0 1 0 0.26 0.18 0.7 C8E0E8 glass
+    dome 0 0.83 -0.45 0.13 0.09 B8200E
+    dome 0 0.83 0 0.13 0.09 B8200E
+    dome 0 0.83 0.45 0.13 0.09 B8200E
+    cyl 0 1.19 -0.5 0.05 0.05 0.09 8 D8A020
+    cyl 0.1 1.19 -0.35 0.05 0.05 0.09 8 B8201E
+    cyl -0.1 1.19 -0.2 0.05 0.05 0.09 8 D8A020
+    cyl 0.05 1.19 0.3 0.05 0.05 0.09 8 B8201E
+    cyl 0.05 0 1 0.14 0.19 0.3 8 B8603A
+    spire 0.05 0.3 1 0.06 0.22 6 8A4AC0
+    spire 0.15 0.3 1.07 0.06 0.22 6 8A4AC0
+    spire -0.03 0.3 1.08 0.06 0.22 6 8A4AC0
+    spire 0.07 0.3 0.89 0.06 0.22 6 8A4AC0
+    person -0.55 0 0 0 stand man top shirt 8A9AA8 bottom trousers 2A2A30
+    tube -0.85 0 -0.95 -0.85 2.15 -0.95 0.04 4 6A4A30
+    tube -0.85 0 0.95 -0.85 2.15 0.95 0.04 4 6A4A30
+    tube 0.35 0 -0.95 0.35 2.15 -0.95 0.04 4 6A4A30
+    tube 0.35 0 0.95 0.35 2.15 0.95 0.04 4 6A4A30
+    box -0.25 2.19 0 0.72 0.04 1.1 2A6A5A
+
+shape DT_BAGHDAD_MASGOUF
+    home place:BAGHDAD | 0.025 1.4 3 | town
+    # Masgouf: river fish split open and stood on stakes round a wood fire.
+    cyl 0 0 0 0.3 0.3 0.06 10 3A2A20
+    spire 0 0.05 0 0.11 0.55 6 E86A14 glow
+    spire 0.08 0.05 0.1 0.11 0.4 6 F0B020 glow
+    spire -0.1 0.05 -0.08 0.11 0.35 6 F0901A glow
+    cyl 0 0 0 0.75 0.75 0.04 12 8A7A68
+    tube 0.55 0 -0.25 0.55 1 -0.25 0.02 4 5A4430
+    tbox 0.55 0.28 -0.25 0.04 0.05 0.55 0.68 -0.25 0.05 0.2 C87828
+    tbox 0.55 0.68 -0.25 0.05 0.2 0.55 0.95 -0.25 0.02 0.03 A85A1E
+    tube 0.55 0 0.25 0.55 1 0.25 0.02 4 5A4430
+    tbox 0.55 0.28 0.25 0.04 0.05 0.55 0.68 0.25 0.05 0.2 C87828
+    tbox 0.55 0.68 0.25 0.05 0.2 0.55 0.95 0.25 0.02 0.03 A85A1E
+    tube -0.55 0 -0.25 -0.55 1 -0.25 0.02 4 5A4430
+    tbox -0.55 0.28 -0.25 0.04 0.05 -0.55 0.68 -0.25 0.05 0.2 C87828
+    tbox -0.55 0.68 -0.25 0.05 0.2 -0.55 0.95 -0.25 0.02 0.03 A85A1E
+    tube -0.55 0 0.25 -0.55 1 0.25 0.02 4 5A4430
+    tbox -0.55 0.28 0.25 0.04 0.05 -0.55 0.68 0.25 0.05 0.2 C87828
+    tbox -0.55 0.68 0.25 0.05 0.2 -0.55 0.95 0.25 0.02 0.03 A85A1E
+    tube 0 0 -0.65 0 1 -0.65 0.02 4 5A4430
+    tbox 0 0.28 -0.65 0.04 0.05 0 0.68 -0.65 0.05 0.2 C87828
+    tbox 0 0.68 -0.65 0.05 0.2 0 0.95 -0.65 0.02 0.03 A85A1E
+    tube 0 0 0.65 0 1 0.65 0.02 4 5A4430
+    tbox 0 0.28 0.65 0.04 0.05 0 0.68 0.65 0.05 0.2 C87828
+    tbox 0 0.68 0.65 0.05 0.2 0 0.95 0.65 0.02 0.03 A85A1E
+    blob 0 1.35 0 0.16 0.25 0.18 B8B8B4 plain
+    person -0.55 0 -0.95 40 crouch man top shirt 4A6A8A bottom trousers 3A3430
+    person -0.2 0 1.3 -70 stand man top shirt F0ECE0 bottom trousers 2A2A30 apron 8A2A2A
+
+shape DT_TEL_AVIV_JUICE_KIOSK
+    home place:TEL_AVIV | 0.02 1.4 2.4 | town
+    # A boulevard kiosk of the white city: a little rounded booth with a wide flat roof, oranges and pomegranates heaped on its counter.
+    cyl -0.3 0 0 0.62 0.62 2.1 14 F4F2EA
+    cyl -0.3 2.1 0 0.98 0.98 0.12 14 F4F2EA
+    cyl -0.3 1 0 0.64 0.64 0.82 14 2A3A44 glass
+    cyl -0.3 1.82 0 0.65 0.65 0.16 14 1A9AA0
+    box 0.36 1 0 0.14 0.04 0.6 D8D4C8
+    dome 0.4 1.03 -0.45 0.1 0.13 E88A18
+    dome 0.4 1.03 -0.22 0.1 0.13 E88A18
+    dome 0.4 1.03 0.02 0.1 0.13 B82038
+    dome 0.4 1.03 0.26 0.1 0.13 E8D020
+    dome 0.4 1.03 0.46 0.1 0.13 E88A18
+    text 0.38 1.9 0 0.14 F4F2EA JUICE
+    person 0.9 0 0.5 180 stand woman top tshirt E8583A bottom shorts 3A5A8A carry bag
+
+shape DT_JERUSALEM_KAAK_CART
+    home place:JERUSALEM | 0.02 1 2.8 | town
+    # A hand cart of long sesame bread rings, stacked and hung, a twist of zaatar beside.
+    box 0 0.7 0 0.34 0.05 0.8 2A6A4A
+    mirrorx
+    wheel 0.4 0.4 0.25 0.4 5A3A22
+    tube 0 0 -0.65 0 0.66 -0.65 0.03 4 5A4430
+    mirrorx
+    tube 0.27 0.72 0.8 0.27 0.95 1.2 0.02 4 5A4430
+    halo 0.1 0.79 -0.5 0.14 0.04 10 C88A3A
+    halo 0.1 0.86 -0.5 0.14 0.04 10 C88A3A
+    halo 0.1 0.94 -0.5 0.14 0.04 10 C88A3A
+    halo 0.1 0.79 -0.12 0.14 0.04 10 C88A3A
+    halo 0.1 0.86 -0.12 0.14 0.04 10 C88A3A
+    halo 0.1 0.94 -0.12 0.14 0.04 10 C88A3A
+    halo -0.14 0.79 -0.32 0.14 0.04 10 C88A3A
+    halo -0.14 0.86 -0.32 0.14 0.04 10 C88A3A
+    halo -0.14 0.94 -0.32 0.14 0.04 10 C88A3A
+    tube -0.15 0 0.1 -0.15 1.6 0.1 0.04 4 5A4430
+    tube -0.15 0 0.75 -0.15 1.6 0.75 0.04 4 5A4430
+    tube -0.15 1.6 0.05 -0.15 1.6 0.8 0.03 4 5A4430
+    hoop -0.13 1.4 0.25 0.13 0.04 10 C88A3A
+    hoop -0.13 1.4 0.55 0.13 0.04 10 C88A3A
+    cyl 0.1 0.75 0.55 0.12 0.13 0.1 10 6A7A30
+    person -0.6 0 1.0 -20 stand man elder top jacket 5A5A60 bottom trousers 2A2A30 hat flatcap 3A3A40
+
+shape DT_AMMAN_SAHLAB_CART
+    home place:AMMAN | 0.033 1 2.8 | town
+    # A cart with a great shining urn of hot sahlab, cups, cinnamon and a little roof.
+    box 0 0.6 0 0.32 0.32 0.65 7A2A22
+    box 0.33 0.6 0 0 0.12 0.55 F0E0B0
+    text 0.34 0.6 0 0.18 7A2A1A SAHLAB
+    mirrorx
+    wheel 0.37 0.28 0.3 0.28 2A2A2E
+    tube 0 0 -0.55 0 0.3 -0.55 0.03 4 5A5A5E
+    cyl 0 0.92 -0.2 0.2 0.22 0.45 12 D8A848 shiny
+    cyl 0 1.37 -0.2 0.22 0.08 0.14 12 D8A848 shiny
+    spire 0 1.5 -0.2 0.05 0.18 8 D8A848 shiny
+    cyl -0.1 0.92 0.15 0.04 0.05 0.1 8 F4F4F0
+    cyl -0.1 0.92 0.32 0.04 0.05 0.1 8 F4F4F0
+    cyl 0.12 0.92 0.15 0.04 0.05 0.1 8 F4F4F0
+    cyl 0.12 0.92 0.32 0.04 0.05 0.1 8 F4F4F0
+    cyl 0 0.92 0.5 0.07 0.07 0.14 8 8A4A22
+    tube -0.27 0.92 -0.6 -0.27 2 -0.6 0.02 4 5A5A5E
+    tube -0.27 0.92 0.6 -0.27 2 0.6 0.02 4 5A5A5E
+    tube 0.27 0.92 -0.6 0.27 2 -0.6 0.02 4 5A5A5E
+    tube 0.27 0.92 0.6 0.27 2 0.6 0.02 4 5A5A5E
+    hip 0 2 0 0.35 0.68 0.22 0.05 1A6A5A
+    person -0.6 0 0 0 stand man top jacket 3A3A44 bottom trousers 2A2A30 hat keffiyeh E8E4E0
+
+shape DT_KUWAIT_CITY_BOOM_MODEL
+    home place:KUWAIT_CITY | 0.031 1.4 2.8 | town
+    # A wooden boom, the old trading ship of the Gulf, built small and set on a stone plinth.
+    box 0 0.28 0 0.35 0.28 1.15 D8CCB0
+    box 0 0.6 0 0.4 0.04 1.2 C8BCA0
+    box 0 0.7 -0.6 0.1 0.07 0.08 5A3A22
+    box 0 0.7 0.6 0.1 0.07 0.08 5A3A22
+    hull 0 0.75 0 0.18 0.9 0 1.15 0 0.3 1.3 8A5A30
+    box 0 1.17 -0.85 0.24 0.1 0.22 7A4A28
+    tube 0 1.1 1.2 0 1.45 1.65 0.03 5 5A3A22
+    tube 0 1.1 0.25 0 2.55 0.3 0.03 6 6A4A28
+    tube 0 1.1 -0.65 0 2.05 -0.62 0.03 6 6A4A28
+    tube 0 2 1.15 0 3 -0.45 0.02 5 6A4A28
+    tri 0.01 2 1.1 0.01 2.95 -0.4 0.01 1.35 -0.3 F0E8D4
+    tri -0.01 2 1.1 -0.01 1.35 -0.3 -0.01 2.95 -0.4 F0E8D4
+
+shape DT_BEIRUT_KAAK_BIKE
+    home place:BEIRUT | 0.03 1 2.4 | town
+    # A bicycle hung all over with the handbag shaped sesame kaak of Beirut.
+    bicycle 0 0 0 0 1E3A5A
+    tube 0 0 -0.95 0 1.65 -0.95 0.04 4 5A4430
+    tube 0 0 -0.25 0 1.65 -0.25 0.04 4 5A4430
+    tube 0 1.65 -1 0 1.65 -0.2 0.03 4 5A4430
+    tube 0 0 0.35 0 1.55 0.35 0.04 4 5A4430
+    tube 0 0 1 0 1.55 1 0.04 4 5A4430
+    tube 0 1.55 0.3 0 1.55 1.05 0.03 4 5A4430
+    tbox 0.03 1.25 -0.8 0.04 0.14 0.03 1.42 -0.8 0.04 0.09 C8883A
+    hoop 0.03 1.48 -0.8 0.06 0.03 8 C8883A
+    tbox 0.03 1.22 -0.45 0.04 0.14 0.03 1.39 -0.45 0.04 0.09 C8883A
+    hoop 0.03 1.45 -0.45 0.06 0.03 8 C8883A
+    tbox 0.03 0.9 -0.62 0.04 0.14 0.03 1.07 -0.62 0.04 0.09 C8883A
+    hoop 0.03 1.13 -0.62 0.06 0.03 8 C8883A
+    tbox 0.03 1.15 0.5 0.04 0.14 0.03 1.32 0.5 0.04 0.09 C8883A
+    hoop 0.03 1.38 0.5 0.06 0.03 8 C8883A
+    tbox 0.03 1.12 0.85 0.04 0.14 0.03 1.29 0.85 0.04 0.09 C8883A
+    hoop 0.03 1.35 0.85 0.06 0.03 8 C8883A
+    tbox 0.03 0.8 0.68 0.04 0.14 0.03 0.97 0.68 0.04 0.09 C8883A
+    hoop 0.03 1.03 0.68 0.06 0.03 8 C8883A
+    box 0 1.05 -0.6 0.18 0.07 0.3 8A5A30
+    person -0.55 0 0.1 0 stand man top shirt 8A2A2A bottom trousers 2A2A30 hat cap 1E2A4A
+
+shape DT_GHADAMES_LEATHER_CRAFTS
+    home place:GHADAMES | 0.028 1 2.8 | town
+    # The crafts of the oasis: red and yellow leather slippers, bright palm leaf trays and tall baskets before a white wall.
+    box -0.45 0.9 0 0.1 0.9 1.1 F0EBDD
+    tri -0.45 1.8 -1.03 -0.45 1.8 -0.67 -0.45 2.1 -0.85 F0EBDD
+    tri -0.45 1.8 0.67 -0.45 1.8 1.03 -0.45 2.1 0.85 F0EBDD
+    tube -0.35 1.35 -0.62 -0.31 1.35 -0.62 0.23 12 C8302A
+    tube -0.31 1.35 -0.62 -0.3 1.35 -0.62 0.15 10 E8D498
+    tube -0.3 1.35 -0.62 -0.29 1.35 -0.62 0.06 8 C8302A
+    tube -0.35 1.35 0 -0.31 1.35 0 0.23 12 2A8A4A
+    tube -0.31 1.35 0 -0.3 1.35 0 0.15 10 E8D498
+    tube -0.3 1.35 0 -0.29 1.35 0 0.06 8 2A8A4A
+    tube -0.35 1.35 0.62 -0.31 1.35 0.62 0.23 12 E88A20
+    tube -0.31 1.35 0.62 -0.3 1.35 0.62 0.15 10 7A2A6A
+    tube -0.3 1.35 0.62 -0.29 1.35 0.62 0.06 8 E88A20
+    box 0.05 0.2 0 0.25 0.2 0.8 8A6A48
+    box 0.1 0.44 -0.6 0.09 0.04 0.04 C8201E
+    box 0.04 0.49 -0.6 0.05 0.02 0.05 C8201E
+    box 0.1 0.44 -0.3 0.09 0.04 0.04 E8B018
+    box 0.04 0.49 -0.3 0.05 0.02 0.05 E8B018
+    box 0.1 0.44 0 0.09 0.04 0.04 C8201E
+    box 0.04 0.49 0 0.05 0.02 0.05 C8201E
+    box 0.1 0.44 0.3 0.09 0.04 0.04 2A7A4A
+    box 0.04 0.49 0.3 0.05 0.02 0.05 2A7A4A
+    box 0.1 0.44 0.6 0.09 0.04 0.04 E8B018
+    box 0.04 0.49 0.6 0.05 0.02 0.05 E8B018
+    cyl 0.05 0 -1.15 0.17 0.2 0.55 10 C8A860
+    cyl 0.05 0.3 -1.15 0.2 0.2 0.08 10 B8282A
+    spire 0.05 0.55 -1.15 0.2 0.2 10 C8A860
+    cyl 0.05 0 1.15 0.17 0.2 0.55 10 C8A860
+    cyl 0.05 0.3 1.15 0.2 0.2 0.08 10 B8282A
+    spire 0.05 0.55 1.15 0.2 0.2 10 C8A860
+
+shape DT_TRIPOLI_SFINZ_STALL
+    home place:TRIPOLI | 0.028 1 2.8 | town
+    # A sfinz stall of the old town: a wide pan of hot oil, golden rings of dough on a tray, glasses of tea.
+    box 0 0.45 0 0.3 0.45 0.75 2A8A8A
+    box 0.3 0.55 0 0 0.04 0.75 F4F0E4
+    cyl 0 0.9 -0.35 0.22 0.32 0.14 12 2A2A2E
+    cyl 0 1.04 -0.35 0.29 0.29 0.01 12 D89818
+    cyl 0 0.9 0.3 0.26 0.29 0.04 12 B8BCC0 shiny
+    halo -0.1 0.97 0.2 0.07 0.03 9 C87820
+    halo 0.11 0.97 0.23 0.07 0.03 9 C87820
+    halo -0.06 0.97 0.42 0.07 0.03 9 C87820
+    halo 0.1 0.97 0.41 0.07 0.03 9 C87820
+    halo 0 1.02 0.3 0.07 0.03 9 C87820
+    cyl 0.15 0.9 0.6 0.03 0.04 0.09 6 C8781E
+    cyl 0.15 0.9 0.7 0.03 0.04 0.09 6 C8781E
+    person -0.55 0 -0.3 0 stand man top shirt F4F0E4 bottom trousers 4A4A55 hat fez A81E1E apron E8E4D8
+    tube -0.85 0 -0.95 -0.85 2.15 -0.95 0.04 4 6A4A30
+    tube -0.85 0 0.95 -0.85 2.15 0.95 0.04 4 6A4A30
+    tube 0.4 0 -0.95 0.4 2.15 -0.95 0.04 4 6A4A30
+    tube 0.4 0 0.95 0.4 2.15 0.95 0.04 4 6A4A30
+    box -0.22 2.19 0 0.74 0.04 1.1 D8D0B8
+
+shape DT_NOUAKCHOTT_MELHFA_LINE
+    home place:NOUAKCHOTT | 0.028 1.4 3 | town
+    # Long veils of melhfa cloth, dyed in clouds of colour, hung out on a line to move in the wind.
+    tube 0 0 -1.5 0 2.1 -1.5 0.04 4 5A4430
+    tube 0 0 1.5 0 2.1 1.5 0.04 4 5A4430
+    tube 0 2.1 -1.55 0 2.1 1.55 0.03 4 5A4430
+    box 0 1.24 -1.1 0.02 0.82 0.33 1A3A9A
+    blob 0 1.65 -1.17 0.03 0.17 0.2 4A7AD8 plain
+    blob 0 1.05 -1.01 0.03 0.17 0.2 4A7AD8 plain
+    box 0 1.19 -0.37 0.02 0.88 0.33 C83A78
+    blob 0 1.65 -0.44 0.03 0.17 0.2 E87AA8 plain
+    blob 0 1.05 -0.28 0.03 0.17 0.2 E87AA8 plain
+    box 0 1.27 0.37 0.02 0.8 0.33 E89A18
+    blob 0 1.65 0.3 0.03 0.17 0.2 F4C860 plain
+    blob 0 1.05 0.46 0.03 0.17 0.2 F4C860 plain
+    box 0 1.22 1.1 0.02 0.85 0.33 14707A
+    blob 0 1.65 1.03 0.03 0.17 0.2 4AB0B0 plain
+    blob 0 1.05 1.19 0.03 0.17 0.2 4AB0B0 plain
+    person -0.1 0 1.85 0 sit woman full longdress 3A2A8A hat scarf 3A2A8A
+
+shape DT_CHEFCHAOUEN_BLUE_POTS
+    home place:CHEFCHAOUEN | 0.044 0.9 2.2 | town
+    # A wall washed blue with rows of bright flower pots and a painted step below.
+    box -0.35 1 0 0.12 1 1.15 4A8AD0
+    box -0.21 0.35 0 0.02 0.35 1.15 2A6AB8
+    box -0.03 0.12 0 0.2 0.12 0.9 7AAAE0
+    cyl -0.14 1.55 -0.75 0.06 0.1 0.15 8 D8381E
+    blob -0.12 1.75 -0.75 0.11 0.09 0.11 3A7A34 leafy
+    blob -0.05 1.8 -0.75 0.06 0.05 0.06 E83A6A plain
+    cyl -0.14 1.55 -0.15 0.06 0.1 0.15 8 F0C020
+    blob -0.12 1.75 -0.15 0.11 0.09 0.11 3A7A34 leafy
+    blob -0.05 1.8 -0.15 0.06 0.05 0.06 D8282A plain
+    cyl -0.14 1.55 0.45 0.06 0.1 0.15 8 1A3A8A
+    blob -0.12 1.75 0.45 0.11 0.09 0.11 3A7A34 leafy
+    blob -0.05 1.8 0.45 0.06 0.05 0.06 F4F4F0 plain
+    cyl -0.14 1 -0.5 0.06 0.1 0.15 8 1A8A5A
+    blob -0.12 1.2 -0.5 0.11 0.09 0.11 3A7A34 leafy
+    blob -0.05 1.25 -0.5 0.06 0.05 0.06 F0A020 plain
+    cyl -0.14 1 0.15 0.06 0.1 0.15 8 D8381E
+    blob -0.12 1.2 0.15 0.11 0.09 0.11 3A7A34 leafy
+    blob -0.05 1.25 0.15 0.06 0.05 0.06 E83A6A plain
+    cyl -0.14 1 0.8 0.06 0.1 0.15 8 F4F0E4
+    blob -0.12 1.2 0.8 0.11 0.09 0.11 3A7A34 leafy
+    blob -0.05 1.25 0.8 0.06 0.05 0.06 D8282A plain
+    animal cat 0.05 0.24 -0.55 30 sit
+
+shape DT_MARRAKECH_WATER_SELLER
+    home place:MARRAKECH | 0.044 1 2.4 | town
+    # A water seller of the square in his red coat and wide fringed hat, with his goatskin and brass cups.
+    person 0 0 0 0 stand man full robe C8201E hat straw D83028
+    halo 0 1.74 0 0.34 0.04 12 D83028
+    box 0.33 1.66 0 0.01 0.06 0.01 F0C020
+    box 0.23 1.66 0.23 0.01 0.06 0.01 1A8A4A
+    box 0.23 1.66 -0.23 0.01 0.06 0.01 2A5AB8
+    box 0 1.66 0.33 0.01 0.06 0.01 F4F0E4
+    box 0 1.66 -0.33 0.01 0.06 0.01 F0C020
+    blob -0.02 0.95 0.3 0.14 0.2 0.19 3A2418 plain
+    tube 0.05 1.45 -0.15 0.1 0.95 0.28 0.02 3 6A3A20
+    cyl 0.2 1.15 -0.16 0.04 0.07 0.07 8 D8A838 shiny
+    cyl 0.2 1 -0.1 0.04 0.07 0.07 8 D8A838 shiny
+    cyl 0.2 1.22 0.02 0.04 0.07 0.07 8 D8A838 shiny
+    cyl 0.2 0.92 0.04 0.04 0.07 0.07 8 D8A838 shiny
+    cyl 0.2 1.08 0.14 0.04 0.07 0.07 8 D8A838 shiny
+    cyl -0.35 0 -0.8 0.2 0.26 0.55 10 A8603A
+    cyl -0.35 0.55 -0.8 0.27 0.05 0.14 10 A8603A
+
+shape DT_ESSAOUIRA_THUYA_STALL
+    home place:ESSAOUIRA | 0.044 1 2.8 | town
+    # A woodworker's stall of thuya: boxes, bowls and drums of the burl wood, dark and glossy.
+    box 0.05 0.65 0 0.3 0.03 0.85 2A5AA8
+    mirror
+    box 0.05 0.33 0.79 0.25 0.33 0.03 5A4430
+    box 0.1 0.77 -0.65 0.15 0.09 0.14 7A3418 shiny
+    box 0.1 0.74 -0.33 0.15 0.06 0.14 7A3418 shiny
+    box 0.1 0.79 0 0.15 0.11 0.14 7A3418 shiny
+    box 0.1 0.87 -0.65 0.11 0.01 0.1 9A5424 shiny
+    box 0.1 0.81 -0.33 0.11 0.01 0.1 9A5424 shiny
+    box 0.1 0.91 0 0.11 0.01 0.1 9A5424 shiny
+    cyl 0.12 0.68 0.33 0.07 0.14 0.11 12 8A3C1C shiny
+    cyl 0.12 0.68 0.65 0.07 0.14 0.11 12 8A3C1C shiny
+    box -0.35 1.3 0 0.03 0.55 0.9 F0ECE0
+    tube -0.31 1.1 -0.6 -0.29 1.1 -0.6 0.15 12 7A3418
+    tube -0.29 1.1 -0.6 -0.28 1.1 -0.6 0.1 10 C89050
+    tube -0.31 1.1 -0.2 -0.29 1.1 -0.2 0.15 12 7A3418
+    tube -0.29 1.1 -0.2 -0.28 1.1 -0.2 0.1 10 C89050
+    tube -0.31 1.1 0.2 -0.29 1.1 0.2 0.15 12 7A3418
+    tube -0.29 1.1 0.2 -0.28 1.1 0.2 0.1 10 C89050
+    tube -0.31 1.1 0.6 -0.29 1.1 0.6 0.15 12 7A3418
+    tube -0.29 1.1 0.6 -0.28 1.1 0.6 0.1 10 C89050
+    tube -0.31 1.55 -0.6 -0.29 1.55 -0.6 0.15 12 7A3418
+    tube -0.29 1.55 -0.6 -0.28 1.55 -0.6 0.1 10 C89050
+    tube -0.31 1.55 -0.2 -0.29 1.55 -0.2 0.15 12 7A3418
+    tube -0.29 1.55 -0.2 -0.28 1.55 -0.2 0.1 10 C89050
+    tube -0.31 1.55 0.2 -0.29 1.55 0.2 0.15 12 7A3418
+    tube -0.29 1.55 0.2 -0.28 1.55 0.2 0.1 10 C89050
+    tube -0.31 1.55 0.6 -0.29 1.55 0.6 0.15 12 7A3418
+    tube -0.29 1.55 0.6 -0.28 1.55 0.6 0.1 10 C89050
+    person -0.2 0 1.25 -30 sit man full robe 8A8A6A hat fez 8A2A20 seat 0.45
+
+shape DT_CASABLANCA_DECO_KIOSK
+    home place:CASABLANCA | 0.044 1.2 2.4 | town
+    # A flower kiosk in the curving style of the old boulevards: cream, stepped, with a green canopy.
+    box -0.4 1.1 0 0.3 1.1 0.7 F0E4C8
+    tube -0.4 0 -0.7 -0.4 2.2 -0.7 0.3 12 F0E4C8
+    tube -0.4 0 0.7 -0.4 2.2 0.7 0.3 12 F0E4C8
+    box -0.4 2.26 0 0.36 0.06 0.95 D8C8A0
+    box -0.4 2.38 0 0.29 0.06 0.73 F0E4C8
+    box -0.4 2.5 0 0.22 0.06 0.51 D8C8A0
+    box -0.09 1.3 0 0.01 0.5 0.55 1E3A30
+    box 0.1 1.95 0 0.28 0.03 0.75 1A6A4A
+    text -0.06 2.12 0 0.2 1A5A3A FLEURS
+    box 0.02 0.2 0 0.14 0.2 0.7 8A7A60
+    cyl 0.05 0.4 -0.45 0.07 0.1 0.24 8 3A4A44
+    blob 0.05 0.73 -0.45 0.13 0.11 0.13 D8283A leafy
+    cyl 0.05 0.4 0 0.07 0.1 0.24 8 3A4A44
+    blob 0.05 0.73 0 0.13 0.11 0.13 F4C020 leafy
+    cyl 0.05 0.4 0.45 0.07 0.1 0.24 8 3A4A44
+    blob 0.05 0.73 0.45 0.13 0.11 0.13 F4F4EC leafy
+    cyl 0.3 0 -0.25 0.07 0.1 0.24 8 3A4A44
+    blob 0.3 0.33 -0.25 0.13 0.11 0.13 E86A9A leafy
+    cyl 0.3 0 0.3 0.07 0.1 0.24 8 3A4A44
+    blob 0.3 0.33 0.3 0.13 0.11 0.13 9A5AC0 leafy
+    person 0.3 0 1.15 -30 stand man top jacket 2A3A5A bottom trousers 2A2A30
+
+shape DT_FEZ_BRASS_TRAYS
+    home place:FEZ | 0.044 1 2.8 | town
+    # The coppersmiths' square: hammered brass trays stacked and leaning, great kettles, a smith at work.
+    box -0.45 0.85 -0.2 0.08 0.85 0.85 C8A070
+    tube -0.32 0.42 -0.65 -0.31 0.42 -0.65 0.4 14 D8A838 shiny
+    tube -0.31 0.42 -0.65 -0.3 0.42 -0.65 0.28 12 B8882A shiny
+    tube -0.3 0.42 -0.65 -0.29 0.42 -0.65 0.1 8 E8C058 shiny
+    tube -0.32 0.38 0.15 -0.31 0.38 0.15 0.36 14 D8A838 shiny
+    tube -0.31 0.38 0.15 -0.3 0.38 0.15 0.25 12 B8882A shiny
+    tube -0.3 0.38 0.15 -0.29 0.38 0.15 0.09 8 E8C058 shiny
+    tube -0.32 1.15 -0.3 -0.31 1.15 -0.3 0.3 14 D8A838 shiny
+    tube -0.31 1.15 -0.3 -0.3 1.15 -0.3 0.21 12 B8882A shiny
+    tube -0.3 1.15 -0.3 -0.29 1.15 -0.3 0.07 8 E8C058 shiny
+    tube -0.32 1.25 0.35 -0.31 1.25 0.35 0.24 14 D8A838 shiny
+    tube -0.31 1.25 0.35 -0.3 1.25 0.35 0.17 12 B8882A shiny
+    tube -0.3 1.25 0.35 -0.29 1.25 0.35 0.06 8 E8C058 shiny
+    cyl 0.15 0 -0.55 0.14 0.2 0.2 10 B87038 shiny
+    cyl 0.15 0.2 -0.55 0.2 0.07 0.18 10 B87038 shiny
+    tube 0.3 0.2 -0.55 0.42 0.4 -0.55 0.02 4 B87038 shiny
+    cyl 0.15 0 0 0.14 0.2 0.2 10 B87038 shiny
+    cyl 0.15 0.2 0 0.2 0.07 0.18 10 B87038 shiny
+    tube 0.3 0.2 0 0.42 0.4 0 0.02 4 B87038 shiny
+    person -0.1 0 0.95 -60 sit man top tunic 6A6A52 bottom trousers 4A4438 hat fez A81E1E seat 0.3
+    cyl 0.05 0 0.6 0.16 0.2 0.12 10 D8A838 shiny
+
+shape DT_RABAT_CARPETS
+    home place:RABAT | 0.044 1 2.8 | town
+    # Rabat carpets of deep red with their framed medallions, hung over a rail and rolled.
+    tube -0.3 0 -1.25 -0.3 1.9 -1.25 0.04 4 5A4430
+    tube -0.3 0 1.25 -0.3 1.9 1.25 0.04 4 5A4430
+    tube -0.3 1.9 -1.3 -0.3 1.9 1.3 0.03 4 5A4430
+    box -0.28 1.15 -0.62 0.03 0.72 0.55 A81E22
+    box -0.24 1.15 -0.62 0 0.6 0.46 F0E0C0
+    box -0.24 1.15 -0.62 0 0.52 0.39 A81E22
+    quad -0.23 1.45 -0.62 -0.23 1.15 -0.46 -0.23 0.85 -0.62 -0.23 1.15 -0.78 1E2A5A
+    box -0.28 1.15 0.62 0.03 0.72 0.55 8A1A2A
+    box -0.24 1.15 0.62 0 0.6 0.46 E8C878
+    box -0.24 1.15 0.62 0 0.52 0.39 8A1A2A
+    quad -0.23 1.45 0.62 -0.23 1.15 0.78 -0.23 0.85 0.62 -0.23 1.15 0.46 F0E0C0
+    tube 0.15 0.11 -0.85 0.15 0.11 0.75 0.11 8 B8301E
+    tube 0.15 0.33 -0.85 0.15 0.33 0.75 0.11 8 1E3A6A
+    person 0.1 0 1.45 -40 stand man full robe C8B890 hat fez A81E1E
+
+shape DT_TANGIER_RIF_SELLER
+    home place:TANGIER | 0.044 1 2.8 | town
+    # A woman of the Rif in her red and white striped wrap and broad straw hat with dark pompoms, selling fresh cheese and herbs.
+    box 0.15 0.02 0 0.35 0.02 0.8 C8B070
+    person -0.35 0 -0.1 0 sit woman full dress F4F0E8 shawl C8282A hat straw E0C478
+    blob -0.13 1.22 -0.1 0.04 0.05 0.04 2A3A7A plain
+    blob -0.25 1.22 0.1 0.04 0.05 0.04 2A3A7A plain
+    blob -0.25 1.22 -0.3 0.04 0.05 0.04 2A3A7A plain
+    box -0.14 0.28 -0.1 0.01 0.03 0.17 C8282A
+    box -0.14 0.38 -0.1 0.01 0.03 0.17 C8282A
+    box -0.14 0.48 -0.1 0.01 0.03 0.17 C8282A
+    cyl 0.2 0.04 -0.55 0.12 0.12 0.09 10 F4F4EC
+    cyl 0.2 0.04 -0.27 0.12 0.12 0.09 10 F4F4EC
+    cyl 0.2 0.13 -0.55 0.12 0.12 0.01 10 5A8A38
+    cyl 0.2 0.13 -0.27 0.12 0.12 0.01 10 5A8A38
+    blob 0.2 0.12 0.2 0.14 0.09 0.16 3A7A2A leafy
+    blob 0.2 0.12 0.5 0.14 0.09 0.16 5A9A3A leafy
+    blob 0.2 0.12 0.75 0.14 0.09 0.16 2A6A34 leafy
+    cyl -0.3 0 0.75 0.16 0.24 0.35 10 A88450
