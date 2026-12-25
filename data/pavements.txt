@@ -794,3 +794,14 @@ WAVES    | place:YUEYANG | 9AB0B8 6A8490 | size=1.5
 HEX      | place:CHANGDE | B0A890 807866 | size=0.5
 SLABS    | place:BAOJI | C0A87C 94805C | size=0.5
 CONCRETE | place:WANZHOU | A8A49A 8A867E | size=2.0
+# --- Fill M40
+SLABS    | place:LIANYUNGANG | C4A8A0 8A706A | size=0.8
+BRICK    | place:NINGBO | 8E908C 62645E | size=0.3
+TERRAZZO | place:WENZHOU | C8B89A 8A7A62 | size=0.8
+SLABS    | place:SHAOXING | 7A868A 4E585C | size=0.55
+SETTS    | place:TAIZHOU_ZHEJIANG | ACA294 746C60 | size=0.3
+CHECKER  | place:YIWU | C8B4A8 A87C70 | size=0.6
+HEX      | place:CIXI | A8B4A8 6E7A70 | size=0.4
+BRICK    | place:JIAXING | 7A6A62 54463E | size=0.4
+WAVES    | place:HUZHOU | C0C4BC 7E8A80 | size=1.4
+TILES    | place:JINHUA | B87458 8A503C | size=0.4

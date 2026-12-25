@@ -511,3 +511,13 @@ place:YUEYANG  | harbour   | rail=none boats=HARBOUR_SAMPAN
 place:CHANGDE  | riverside | rail=seawall tree=none
 place:BAOJI    | promenade | rail=iron tree=cypress
 place:WANZHOU  | harbour   | rail=iron boats=CANAL_BARGE,HARBOUR_SAMPAN
+# --- Fill M40
+place:LIANYUNGANG | harbour | boats=HARBOUR_SAMPAN,SQUID_BOAT tetrapods
+place:NINGBO | riverside | rail=iron tree=linden boats=JUNK_MOORED,SQUID_BOAT
+place:WENZHOU | promenade | rail=balustrade tree=banyan boats=HARBOUR_SAMPAN
+place:SHAOXING | canal | rail=balustrade canal=20 boats=FL_SX_BLACK_AWNING,FL_SX_BLACK_AWNING
+place:TAIZHOU_ZHEJIANG | riverside | rail=parapet tree=linden boats=HARBOUR_SAMPAN
+place:CIXI | riverside | rail=seawall tree=maple
+place:JIAXING | promenade | rail=iron tree=linden boats=LAKE_ROWBOAT,LAKE_ROWBOAT
+place:HUZHOU | promenade | rail=painted tree=ginkgo boats=HARBOUR_SAMPAN
+place:JINHUA | riverside | rail=balustrade tree=cherry

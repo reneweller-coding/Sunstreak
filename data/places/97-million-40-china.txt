@@ -3,21 +3,46 @@
 place LIANYUNGANG | LIANYUNGANG | CHINA | MORNING | JIANGSU
     local 连云港
     town
-    land 7E9258 748850 88946A
+    land 748450 8A7E62 86966A
+    hills 10 0 12
+    ranges 566A50 8CA0A8 8
+    peak massif -20 24 8 6A7460 FFFFFF 1
+    sea 0 1 -4
+    water 4E7482
+    bridges 0.06 BEAM
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.5 0.4 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.025 40 180
+    c C8C4BC
+    p BROADLEAF 0.035 3 30
+    c D0B830
+    p PINE 0.035 4 40
+    c 34543A
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    landmark FL_LYG_HAIQING_PAGODA 32 52
+    once 3
+    landmark FL_LYG_FLOWER_FRUIT_CRAG 34 70
+    once 3
+    landmark FL_LYG_SALT_PANS 14 26
+    once 2
+    landmark FL_LYG_SEA_WINDS 80 115
+    once 2
 
 place NINGBO | NINGBO | CHINA | GOLDEN | ZHEJIANG
     local 宁波
     town
-    land 7E9258 748850 88946A
+    land 708654 6E7A52 82946A
+    sea 1 0 -2
+    fresh
+    water 6E7260 0.9
+    bridges 0.1 ARCH B8B4AA
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +50,29 @@ place NINGBO | NINGBO | CHINA | GOLDEN | ZHEJIANG
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.035 30 180
+    c 5A86B0
+    p PANEL_BLOCK 0.02 40 180
+    c C8C4BC
+    p BROADLEAF 0.06 3 40
+    c 3E6A30
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    landmark FL_NB_TIANYI_PAVILION 22 36
+    once 3
+    landmark FL_NB_DRUM_TOWER 24 36
+    once 3
+    landmark FL_NB_TIANFENG_PAGODA 30 52
+    once 3
 
 place WENZHOU | WENZHOU | CHINA | HAZE | ZHEJIANG
     local 温州
     town
-    land 7E9258 748850 88946A
+    land 5E8448 66804E 76985C
+    hills 14 0 10
+    ranges 4A7050 86A49C 8
+    sea 0 1 -3
+    fresh
+    water 8A7A58 0.95
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,13 +80,31 @@ place WENZHOU | WENZHOU | CHINA | HAZE | ZHEJIANG
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.02 30 180
+    c 7A9AA8
+    p PANEL_BLOCK 0.04 40 180
+    c D0C8B8
+    p BROADLEAF 0.06 3 40
+    c 3A7430
+    p PALM 0.015 2 16
+    c 4A7A34
+    scatter BANYAN_TREE 0.0015 8 30
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    landmark FL_WZ_TWIN_PAGODAS 34 56
+    once 3
+    landmark FL_WZ_RIVER_TEMPLE 20 30
+    once 2
+    landmark FL_WZ_GREAT_BANYAN 14 24
+    once 4
 
 place SHAOXING | SHAOXING | CHINA | NOON | ZHEJIANG
     local 绍兴
     town
-    land 7E9258 748850 88946A
+    land 6E8A50 646E4C 80946A
+    ranges 56765A 94AAA8 5
+    sea 0 1 -1.2
+    fresh
+    water 4E6A54 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -53,69 +112,136 @@ place SHAOXING | SHAOXING | CHINA | NOON | ZHEJIANG
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.03 3 24
+    c 4E7E3A
+    landmark FL_SX_BAZI_BRIDGE 12 18
+    once 3
+    landmark FL_SX_HILL_PAGODA 34 60
+    once 3
+    landmark FL_SX_WINE_YARD 9 16
+    once 4
 
 place TAIZHOU_ZHEJIANG | TAIZHOU ZHEJIANG | CHINA | DUSK | ZHEJIANG
     local 台州
     town
-    land 7E9258 748850 88946A
+    land 5C7E42 7A7050 72925A
+    hills 18 8 10
+    ranges 48684C 80989C 10
+    sea 1 0 -3
+    fresh
+    water 5A7A70 0.85
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.55 0.45 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p PANEL_BLOCK 0.02 40 180
+    c C0B8A8
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 2E5E30
+    p BROADLEAF 0.04 4 30
+    c 3A6A24
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    landmark FL_TZ_HILL_WALL 30 44
+    once 3
+    landmark FL_TZ_STONE_VILLAGE 18 34
+    once 3
+    landmark FL_TZ_TANGERINE_GROVE 9 18
+    once 4
 
 place YIWU | YIWU | CHINA | MORNING | ZHEJIANG
     local 义乌
     town
-    land 7E9258 748850 88946A
+    land 80864E 8E7450 98965C
+    hills 8 0 8
+    ranges 6A7452 9AA4A4 6
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.25 0.25 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.04 30 180
+    c B89858
+    p PANEL_BLOCK 0.035 40 180
+    c D8B8A0
+    p BROADLEAF 0.035 3 40
+    c 5A8A38
+    scatter PARKED_SCOOTERS 0.01 0.8 3
+    landmark FL_YW_MARKET_HALL 20 34
+    once 3
+    landmark FL_YW_SUGAR_SHED 12 22
+    once 3
+    landmark FL_YW_GUYUE_BRIDGE 14 22
+    once 2
 
 place CIXI | CIXI | CHINA | GOLDEN | ZHEJIANG
     local 慈溪
     town
-    land 7E9258 748850 88946A
+    land 849456 8A7A5A 96A468
+    sea 0 1 -3
+    water 8C8664 1.0
+    bridges 0.14 CABLE_STAYED E8E4D8
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.2 0.2 0.1
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.012 40 180
+    c C8C4BC
+    p BROADLEAF 0.045 3 36
+    c 24502C
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    landmark FL_CX_DRAGON_KILN 20 36
+    once 3
+    landmark FL_CX_CELADON_YARD 9 16
+    once 3
+    landmark FL_CX_BAYBERRY_ORCHARD 9 20
+    once 4
 
 place JIAXING | JIAXING | CHINA | NIGHT | ZHEJIANG
     local 嘉兴
     town
-    land 7E9258 748850 88946A
+    land 648850 5E7A52 78986A
+    sea 1 0 -1.2
+    fresh
+    water 45625E 0.85
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.25 0.25 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.02 40 180
+    c C8C4BC
+    p BROADLEAF 0.04 3 40
+    c 4A7A40
+    p BROADLEAF 0.012 4 30
+    c C8B038
+    landmark FL_JX_MISTY_RAIN_TOWER 26 44
+    once 3
+    landmark FL_JX_ZICHENG_GATE 22 34
+    once 3
+    landmark FL_JX_CANAL_CORRIDOR 9 14
+    once 4
 
 place HUZHOU | HUZHOU | CHINA | MORNING | ZHEJIANG
     local 湖州
     town
-    land 7E9258 748850 88946A
+    land 6C9446 748A48 86AA58
+    hills 8 6 0
+    ranges 5C8A3E 9CBC94 7
+    sea 0 1 -1.5
+    fresh
+    water 6A8A84 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,13 +249,28 @@ place HUZHOU | HUZHOU | CHINA | MORNING | ZHEJIANG
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.012 40 180
+    c C8C4BC
+    p BROADLEAF 0.04 4 40
+    c 8AB83C
+    p POPLAR 0.02 6 40
+    c 7AA838
+    landmark FL_HZ_FEIYING_PAGODA 30 50
+    once 3
+    landmark FL_HZ_BAMBOO_HILL 14 30
+    once 4
+    landmark FL_HZ_MULBERRY_POND 10 18
+    once 4
 
 place JINHUA | JINHUA | CHINA | GOLDEN | ZHEJIANG
     local 金华
     town
-    land 7E9258 748850 88946A
+    land 8C7E46 9C5A38 9A8E54
+    hills 12 6 10
+    ranges 9A5A3A B89C90 9
+    sea 1 0 -3
+    fresh
+    water 647A60 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -137,5 +278,18 @@ place JINHUA | JINHUA | CHINA | GOLDEN | ZHEJIANG
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.025 40 180
+    c C8C4BC
+    p BROADLEAF 0.04 3 40
+    c 3A6430
+    p PINE 0.02 6 40
+    c 30502E
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    landmark FL_JH_BAYONG_TOWER 24 38
+    once 3
+    landmark FL_JH_RED_HILLS 36 80
+    once 3
+    landmark FL_JH_HAM_YARD 9 16
+    once 4
+    landmark FL_JH_BENCH_DRAGON 8 12
+    once 2
