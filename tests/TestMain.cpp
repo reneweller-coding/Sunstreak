@@ -1349,7 +1349,7 @@ int main( int argc, char **argv )
         {   // Where snow lies: by a place's own climate, not only by its latitude.
             auto above = []( const char *place, float winter )
             {
-                const BiomeE b = biomeId( place );
+                const BiomeE b = static_cast<BiomeE>( biomeId( place ) );
                 return placeSnowLine( b, winter ) - biomeDef( b ).m_altitude;
             };
             check( above( "TIBET", 0.0f ) > 500.0f && above( "TIBET", 1.0f ) > 100.0f && above( "CUSCO", 1.0f ) > 300.0f &&
