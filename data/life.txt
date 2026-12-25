@@ -402,3 +402,8 @@ chickens | place:XIANGXI, place:WUYI, place:SICHUAN_BASIN, place:LEIZHOU | villa
 shepherd | place:KHAM | field | any | 0.08 | animal=yak
 shepherd | place:XIANGXI | field | any | 0.05 | animal=goat
 washing | place:THREE_GORGES | water | any | 0.1 | fresh
+
+# --- Fill M21
+anglers | place:AHVAZ, place:ADANA, place:MERSIN | water | any | 0.08
+boat_launch | place:AHVAZ, place:MERSIN | water | any | 0.06
+cafe | place:IRBID | town | any | 0.10

@@ -1,10 +1,12 @@
 # Cities of a million, skeletons of the tenth round.
 
 place TABRIZ | TABRIZ | IRAN | MORNING | EAST AZERBAIJAN
-    peak broad -14 28 7 7A6E68 F4F6FA 0.7
     local تبریز
     town
-    land 7E9258 748850 88946A
+    peak broad -14 28 7 7A6E68 F4F6FA 0.7
+    land 9A8A58 8A7A50 A49466
+    hills 14 6 8
+    ranges A2583E B08878 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -12,13 +14,30 @@ place TABRIZ | TABRIZ | IRAN | MORNING | EAST AZERBAIJAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.008 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.015 40 180
+    c D0C8B8
+    p POPLAR 0.035 3 40
+    c 5A8A3A
+    p BROADLEAF 0.02 3 40
+    c 6A8C40
+    scatter CARPET_DISPLAY 0.002 2 12
+    scatter FL_TBZ_CARPET_STAND 0.002 1.5 6
+    landmark FL_TBZ_ARG_ARCH 30 50
+    once 4
+    landmark FL_TBZ_BLUE_MOSQUE 28 42
+    once 3
+    landmark FL_TBZ_SAAT_CLOCK 26 40
+    once 3
 
 place AHVAZ | AHVAZ | IRAN | DESERT | KHUZESTAN
     local اهواز
     town
-    land C2A574 B89A68 CCB080
+    land C8A870 B89A62 D2B47C
+    sea 0 1 -1.5
+    fresh
+    water 6A7A58 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -26,13 +45,26 @@ place AHVAZ | AHVAZ | IRAN | DESERT | KHUZESTAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.008 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.025 40 180
+    c D0C8B8
+    p DATE_PALM 0.06 3 40
+    c 4A7A34
+    p BROADLEAF 0.012 3 40
+    c 58803A
+    scatter STAND_DATES 0.003 1.5 6
+    landmark FL_AHV_WHITE_BRIDGE 34 50
+    once 4
+    landmark FL_AHV_MOIN_HOUSE 24 36
+    once 3
+    landmark FL_AHV_CABLE_BRIDGE 55 85
 
 place QOM | QOM | IRAN | DESERT | QOM
     local قم
     town
-    land C2A574 B89A68 CCB080
+    land CCB488 BCA478 D4BE94
+    ranges B8906E C8B4A0 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -40,14 +72,30 @@ place QOM | QOM | IRAN | DESERT | QOM
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.006 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.012 40 180
+    c D0C8B8
+    p DATE_PALM 0.008 3 40
+    c 5A7A34
+    p CYPRESS 0.015 3 40
+    c 3A5A34
+    p BROADLEAF 0.012 3 40
+    c 6A8440
+    scatter FL_QOM_SOHAN_TABLE 0.003 1.5 6
+    landmark FL_QOM_GOLDEN_SHRINE 45 75
+    once 4
+    landmark FL_QOM_TIMCHE 26 40
+    once 3
+    landmark FL_QOM_KHEZR_HILL 60 100
 
 place KERMANSHAH | KERMANSHAH | IRAN | MORNING | KERMANSHAH
-    peak ridge -16 36 9 8A7460 F4F6FA 0.85
     local کرمانشاه
     town
-    land 7E9258 748850 88946A
+    peak ridge -16 36 9 8A7460 F4F6FA 0.85
+    land 80904C 70804A 8E9858
+    hills 16 6 8
+    ranges 8A8682 A0A6B0 11
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -55,13 +103,28 @@ place KERMANSHAH | KERMANSHAH | IRAN | MORNING | KERMANSHAH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.006 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.014 40 180
+    c D0C8B8
+    p BROADLEAF 0.04 3 40
+    c 5A8A38
+    p POPLAR 0.025 3 40
+    c 6A9040
+    p CYPRESS 0.008 3 40
+    c 2E5232
+    scatter SKEWER_GRILL 0.003 1.5 6
+    landmark FL_KSH_TAQ_BOSTAN 30 48
+    once 4
+    landmark FL_KSH_TEKYEH 24 36
+    once 3
+    landmark FL_KSH_BAZAAR_CARAVANSERAI 24 36
 
 place KIRKUK | KIRKUK | IRAQ | GOLDEN | KIRKUK
     local كركوك
     town
-    land 7E9258 748850 88946A
+    land B0985C A28A52 BCA468
+    hills 8 5 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -69,13 +132,27 @@ place KIRKUK | KIRKUK | IRAQ | GOLDEN | KIRKUK
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.004 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.012 40 180
+    c D0C8B8
+    p DATE_PALM 0.025 3 40
+    c 4E7A34
+    p BROADLEAF 0.015 3 40
+    c 6A8440
+    scatter FL_KRK_KLECHA_STAND 0.002 1.5 6
+    landmark FL_KRK_CITADEL 55 80
+    once 4
+    landmark FL_KRK_BLUE_TOMB 24 36
+    once 3
+    landmark FL_KRK_QAYSARI 24 34
 
 place IRBID | IRBID | JORDAN | HAZE
     local إربد
     town
-    land 7E9258 748850 88946A
+    land 868A52 7A6E4A 949660
+    hills 18 6 8
+    ranges 767C56 96A0A8 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -83,5 +160,20 @@ place IRBID | IRBID | JORDAN | HAZE
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.005 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.02 40 180
+    c D0C8B8
+    p OLIVE 0.04 3 40
+    c 6E8450
+    p CYPRESS 0.015 3 40
+    c 2E5232
+    p PINE 0.012 3 40
+    c 3A5A38
+    scatter OLIVE_OIL_STALL 0.0015 2 10
+    scatter FL_IRB_STUDENT_CAFE 0.002 2 8
+    landmark FL_IRB_SARAYA 30 46
+    once 3
+    landmark FL_IRB_BEIT_ARAR 26 38
+    once 3
+    landmark FL_IRB_CAMPUS_GATE 30 45

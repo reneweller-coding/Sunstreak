@@ -1359,3 +1359,16 @@ tree      | place:TERESINA, place:CUIABA | BANYAN*2 FLAMETREE
 tree      | place:FLORIANOPOLIS | BANYAN PALM
 tree      | place:SAO_LUIS | none
 wires     | place:SAO_LUIS, place:CUIABA, place:TERESINA | tangle
+
+# --- Fill M21
+tree | place:TABRIZ | PLANE*3 POPLAR
+tree | place:AHVAZ | PALM
+tree | place:QOM | CYPRESS*2 PALM
+tree | place:KERMANSHAH | PLANE*3 POPLAR
+tree | place:KIRKUK | PALM*2 CYPRESS
+tree | place:IRBID | CYPRESS*3 PALM
+tree | place:ADANA | ORANGE*3 PALM
+tree | place:MERSIN | PALM*4 ORANGE
+tree | place:GAZIANTEP | PLANE*2 CYPRESS
+tree | place:DIYARBAKIR | PLANE POPLAR
+tree | place:KAYSERI | POPLAR*2 MAPLE
