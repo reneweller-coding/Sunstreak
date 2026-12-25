@@ -120,3 +120,8 @@ fresh 65 | place:KHARKIV, place:DNIPRO, place:ODESA
 
 # --- Fill M44
 fresh 70 | place:DONETSK, place:GAZA
+# --- Fill M33
+fresh 85 | place:DONGGUAN
+fresh 85 | place:ZHONGSHAN
+walls damp 0.45 | place:SHANTOU
+walls peel 0.3 | place:SHANTOU

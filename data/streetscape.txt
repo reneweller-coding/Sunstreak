@@ -1195,3 +1195,11 @@ wires | place:DONETSK | tram
 wires | place:GAZA | loose
 tree | place:DONETSK | POPLAR LINDEN*2 MAPLE
 tree | place:GAZA | PALM*3 ORANGE FLAMETREE
+# --- Fill M33
+tree | place:DONGGUAN | BANYAN*2 FLAMETREE
+tree | place:ZHONGSHAN | BANYAN PALM
+tree | place:ZHANJIANG | PALM
+tree | place:HUIZHOU | BANYAN WILLOW
+tree | place:ZHAOQING | WILLOW BANYAN
+lamp | place:ZHANJIANG | LAMP_SOLAR | reach=1.35
+lamp | place:DONGGUAN | PLAIN

@@ -1473,3 +1473,14 @@ code place:ODESA | BH:1
 code place:DONETSK | AH:1
 plate place:GAZA | 3-9999-99 | long | face F2F2EC ink 00703C rim 00703C | band right F2F2EC P ink 00703C; emboss
 plate place:GAZA | 3-9999-30 | long | face 00703C ink F2F2EC rim F2F2EC | band right 00703C P; emboss | for taxi bus
+# --- Fill M33
+code place:DONGGUAN | 粤S:940 粤A:30 粤B:30
+code place:ZHONGSHAN | 粤T:940 粤A:30 粤B:30
+code place:SHANTOU | 粤D:940 粤A:30 粤B:30
+code place:HUIZHOU | 粤L:940 粤A:30 粤B:30
+code place:JIANGMEN | 粤J:940 粤A:30 粤B:30
+code place:ZHANJIANG | 粤G:940 粤A:30 粤B:30
+code place:MAOMING | 粤K:940 粤A:30 粤B:30
+code place:CHAOZHOU | 粤U:940 粤A:30 粤B:30
+code place:QINGYUAN | 粤R:940 粤A:30 粤B:30
+code place:ZHAOQING | 粤H:940 粤A:30 粤B:30
