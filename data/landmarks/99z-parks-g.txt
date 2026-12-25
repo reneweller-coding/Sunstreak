@@ -1,0 +1,538 @@
+# Natural and historic landmarks, plants and animal groups of the national parks of East Africa (data/places/88-parks-g-east-africa.txt).
+# The places put them with "landmark" and "scatter"; +x faces the road.
+
+shape AMBO_SWAMP
+    # Amboseli's swamp: elephants up to their bellies in the green, egrets on their backs, papyrus behind.
+    cyl 0 0 0 9 9 0.06 16 4A6A62 water
+    cyl 0 0 0 11 11 0.03 16 4E8A30
+    animal elephant -2 -0.7 -4 70 graze scale 1.2
+    animal elephant 1 -0.8 1 110 stand scale 1.05
+    animal elephant 2.5 -0.5 4 90 walk scale 0.55
+    animal egret -2 2.6 -4.3 90 stand scale 1.0
+    animal egret 4 0 -5 30 graze scale 1.2
+    spire -5.7 0 -7.4 0.14 1.59 3 6AA83A
+    spire -6.71 0 -5.86 0.14 1.38 3 6AA83A
+    spire -6.77 0 -5.97 0.14 1.15 3 6AA83A
+    spire -5.27 0 -7.72 0.14 1.19 3 6AA83A
+    spire -5.3 0 -4.69 0.14 1.21 3 6AA83A
+    spire -6.11 0 -5.49 0.14 1.8 3 6AA83A
+    spire -4.69 0 -6.41 0.14 1.82 3 6AA83A
+    spire -6.81 0 -4.57 0.14 1.33 3 6AA83A
+    spire -6.42 0 -7.53 0.14 1.34 3 6AA83A
+    spire -3.74 0 -7.28 0.14 1.54 3 6AA83A
+    spire -4.44 0 -6.51 0.14 1.51 3 6AA83A
+    spire -6.75 0 -7.76 0.14 1.27 3 6AA83A
+    spire -4.28 0 -6.29 0.14 1.35 3 6AA83A
+    spire -4.66 0 -6.19 0.14 1.34 3 6AA83A
+    spire -4.82 0 2.8 0.14 1.46 3 7AB042
+    spire -5.7 0 2.1 0.14 1.97 3 7AB042
+    spire -5.08 0 1.15 0.14 2.05 3 7AB042
+    spire -7.53 0 1.67 0.14 1.87 3 7AB042
+    spire -7.39 0 1.96 0.14 1.29 3 7AB042
+    spire -5.33 0 3.06 0.14 1.72 3 7AB042
+    spire -4.5 0 1.25 0.14 1.82 3 7AB042
+    spire -5.62 0 2.32 0.14 1.63 3 7AB042
+    spire -4.64 0 3.78 0.14 1.64 3 7AB042
+    spire -5.34 0 0.24 0.14 1.83 3 7AB042
+    spire -5.41 0 3.97 0.14 1.93 3 7AB042
+    spire -6.86 0 1.54 0.14 1.8 3 7AB042
+    spire -7.91 0 1.85 0.14 1.4 3 7AB042
+    spire -7.53 0 0.24 0.14 1.88 3 7AB042
+    spire 1.52 0 6.99 0.14 1.23 3 6AA83A
+    spire 4.49 0 6.32 0.14 1.26 3 6AA83A
+    spire 3.2 0 9.53 0.14 1.5 3 6AA83A
+    spire 4.46 0 7.11 0.14 1.24 3 6AA83A
+    spire 2.44 0 9.54 0.14 1.58 3 6AA83A
+    spire 1.6 0 6.7 0.14 1.13 3 6AA83A
+    spire 1.93 0 7.94 0.14 1.35 3 6AA83A
+    spire 2.05 0 6.02 0.14 1.24 3 6AA83A
+    spire 2.48 0 8.27 0.14 1.58 3 6AA83A
+    spire 3.76 0 8.06 0.14 1.37 3 6AA83A
+    tube -8.33 0 -1.57 -8.23 1.83 -1.57 0.03 3 6A8A3A
+    blob -8.23 1.98 -1.57 0.45 0.3 0.45 8AA84A 0.5
+    tube -8.21 0 -1.88 -8.11 2.57 -1.88 0.03 3 6A8A3A
+    blob -8.11 2.72 -1.88 0.45 0.3 0.45 8AA84A 0.5
+    tube -9.1 0 -4.67 -9 1.86 -4.67 0.03 3 6A8A3A
+    blob -9 2.01 -4.67 0.45 0.3 0.45 8AA84A 0.5
+    tube -6.99 0 -3.87 -6.89 2.55 -3.87 0.03 3 6A8A3A
+    blob -6.89 2.7 -3.87 0.45 0.3 0.45 8AA84A 0.5
+    tube -7.04 0 -3.58 -6.94 2.07 -3.58 0.03 3 6A8A3A
+    blob -6.94 2.22 -3.58 0.45 0.3 0.45 8AA84A 0.5
+    tube -6.9 0 -2.58 -6.8 2.06 -2.58 0.03 3 6A8A3A
+    blob -6.8 2.21 -2.58 0.45 0.3 0.45 8AA84A 0.5
+    tube -7.48 0 -3.66 -7.38 2.08 -3.66 0.03 3 6A8A3A
+    blob -7.38 2.23 -3.66 0.45 0.3 0.45 8AA84A 0.5
+    tube -9.19 0 -2.08 -9.09 2.72 -2.08 0.03 3 6A8A3A
+    blob -9.09 2.87 -2.08 0.45 0.3 0.45 8AA84A 0.5
+    tube -8.18 0 5.6 -8.08 1.82 5.6 0.03 3 6A8A3A
+    blob -8.08 1.97 5.6 0.45 0.3 0.45 8AA84A 0.5
+    tube -9.14 0 3.91 -9.04 2.76 3.91 0.03 3 6A8A3A
+    blob -9.04 2.91 3.91 0.45 0.3 0.45 8AA84A 0.5
+    tube -7.41 0 3.59 -7.31 2.05 3.59 0.03 3 6A8A3A
+    blob -7.31 2.2 3.59 0.45 0.3 0.45 8AA84A 0.5
+    tube -8.67 0 3.98 -8.57 2.73 3.98 0.03 3 6A8A3A
+    blob -8.57 2.88 3.98 0.45 0.3 0.45 8AA84A 0.5
+    tube -9.26 0 5.09 -9.16 2.54 5.09 0.03 3 6A8A3A
+    blob -9.16 2.69 5.09 0.45 0.3 0.45 8AA84A 0.5
+    tube -7.73 0 4.98 -7.63 2.41 4.98 0.03 3 6A8A3A
+    blob -7.63 2.56 4.98 0.45 0.3 0.45 8AA84A 0.5
+    tube -8.91 0 3.35 -8.81 2.16 3.35 0.03 3 6A8A3A
+    blob -8.81 2.31 3.35 0.45 0.3 0.45 8AA84A 0.5
+    tube -7.82 0 2.48 -7.72 2 2.48 0.03 3 6A8A3A
+    blob -7.72 2.15 2.48 0.45 0.3 0.45 8AA84A 0.5
+
+shape AMBO_LOOKOUT
+    # Observation Hill: the one little volcanic hill of the plain, a shade roof on top.
+    blob 0 0 0 26 15 34 6A5440 0.25
+    blob 4 -2 16 18 11 20 7A6448 0.3
+    cyl -2 14 -2 0.15 0.15 3 5 5A4030
+    cyl 2 14 -2 0.15 0.15 3 5 5A4030
+    cyl -2 14 2 0.15 0.15 3 5 5A4030
+    cyl 2 14 2 0.15 0.15 3 5 5A4030
+    hip 0 17 0 3 3 1.6 0.5 B89A58
+
+shape TSAVO_RED_ELEPHANTS
+    # Tsavo's elephants, red from dusting themselves with the earth.
+    cyl 0 0 0 5 5 0.04 14 A04A28
+    animal elephant -1 0 -4 75 stand scale 1.15 coat A4573A
+    animal elephant 1.2 0 0.5 100 walk scale 1.05 coat AE6244
+    animal elephant 2.4 0 3.5 80 walk scale 0.55 coat A4573A
+    animal elephant -2.4 0 5 -60 graze scale 0.95 coat 9C5036
+
+shape MUDANDA_ROCK
+    # Mudanda Rock: a long whale's back of bare rock with a pool at its foot.
+    blob 0 0 0 22 17 62 7E5E50 0.18
+    blob -6 0 -34 17 13 30 72564A 0.25
+    blob 3 0 38 15 12 28 846452 0.25
+    blob -4 10 8 12 9 30 6E5244 0.2
+    cyl 27 0 6 9 9 0.08 14 5A6A5A water
+    cyl 27 0 6 12 12 0.04 14 B06A40
+    animal elephant 27 0 2 -90 drink scale 1.05 coat A4573A
+    animal elephant 30 0 12 -120 stand scale 0.8 coat AE6244
+
+shape YATTA_PLATEAU
+    # The Yatta Plateau: the long, dead level wall of old lava along Tsavo's horizon.
+    tbox 0 -3 0 34 190  0 30 0 18 180 6A3A2A
+    tbox 0 30 0 18 180  0 42 0 15 178 3E302C
+    blob 16 4 -90 14 10 40 7A4A30 0.4
+    blob 16 4 70 16 12 46 72442E 0.4
+
+shape OLOLOKWE
+    # Ololokwe: the flat-topped mountain over Samburu, sheer all round.
+    tbox 0 -3 0 70 95  0 40 0 34 62 6A6A48
+    tbox 0 40 0 33 60  0 98 0 31.5 58 8A5A44
+    tbox 0 98 0 31.5 58  0 103 0 29 55 4E6A36
+    tbox 16 40 30 16 14  18 88 30 12 10 7A4E3A
+    tbox 14 40 -34 18 14  14 80 -34 13 10 7E5240
+    box 0 78 0 31 0.8 58 6E4434
+    box 0 60 0 33 0.8 60 A27058
+
+shape RETIC_GIRAFFES
+    # Reticulated giraffes: chestnut patches in a net of white lines.
+    animal giraffe -1 0 -3 75 stand scale 1.1 coat F2E6CC 8A3A18
+    animal giraffe 1.5 0 1 100 graze scale 0.98 coat F2E6CC 9A4420
+    animal giraffe -0.5 0 5 60 walk scale 0.72 coat F2E6CC 9A4420
+
+shape TARANGIRE_BAOBAB
+    # Tarangire's old baobabs, the trunk torn open low down where elephants have dug for water.
+    cyl 0 0 0 2.99 2.6 7.65 9 9A7E70
+    cyl 0 7.65 0 2.6 1.82 5.1 9 92766A
+    tube 0 12.24 0 5.51 14.79 1.53 0.57 5 8A6E62
+    tube 5.51 14.79 1.53 8.02 16.09 2.22 0.23 4 8A6E62
+    blob 8.02 16.61 2.22 1.82 0.91 1.82 7A8A3A 0.5
+    tube 0 12.24 0 1.75 17.14 5.45 0.57 5 8A6E62
+    tube 1.75 17.14 5.45 2.55 18.44 7.92 0.23 4 8A6E62
+    tube 0 12.24 0 -3.13 17.2 4.79 0.57 5 8A6E62
+    tube -3.13 17.2 4.79 -4.55 18.5 6.96 0.23 4 8A6E62
+    blob -4.55 19.02 6.96 1.82 0.91 1.82 7A8A3A 0.5
+    tube 0 12.24 0 -5.49 15.91 1.61 0.57 5 8A6E62
+    tube -5.49 15.91 1.61 -7.99 17.21 2.34 0.23 4 8A6E62
+    tube 0 12.24 0 -5.02 16.67 -2.74 0.57 5 8A6E62
+    tube -5.02 16.67 -2.74 -7.3 17.97 -3.99 0.23 4 8A6E62
+    blob -7.3 18.49 -3.99 1.82 0.91 1.82 7A8A3A 0.5
+    tube 0 12.24 0 -1.07 14.84 -5.62 0.57 5 8A6E62
+    tube -1.07 14.84 -5.62 -1.55 16.14 -8.17 0.23 4 8A6E62
+    tube 0 12.24 0 3.99 15.14 -4.1 0.57 5 8A6E62
+    tube 3.99 15.14 -4.1 5.8 16.44 -5.97 0.23 4 8A6E62
+    blob 5.8 16.96 -5.97 1.82 0.91 1.82 7A8A3A 0.5
+    blob 2.4 2 0 0.5 1.3 1.1 C8A890 0.4
+
+shape BAOBAB_ELEPHANTS
+    # Elephants under a baobab.
+    cyl -6 0 0 2.53 2.2 6.3 9 9A7E70
+    cyl -6 6.3 0 2.2 1.54 4.2 9 92766A
+    tube -6 10.08 0 -1.2 12.18 0.66 0.48 5 8A6E62
+    tube -1.2 12.18 0.66 0.97 13.28 0.95 0.2 4 8A6E62
+    blob 0.97 13.72 0.95 1.54 0.77 1.54 7A8A3A 0.5
+    tube -6 10.08 0 -2.99 12.44 3.79 0.48 5 8A6E62
+    tube -2.99 12.44 3.79 -1.62 13.54 5.52 0.2 4 8A6E62
+    tube -6 10.08 0 -7.29 13.01 4.66 0.48 5 8A6E62
+    tube -7.29 13.01 4.66 -7.88 14.11 6.79 0.2 4 8A6E62
+    blob -7.88 14.55 6.79 1.54 0.77 1.54 7A8A3A 0.5
+    tube -6 10.08 0 -10.4 14.37 2.02 0.48 5 8A6E62
+    tube -10.4 14.37 2.02 -12.4 15.47 2.94 0.2 4 8A6E62
+    tube -6 10.08 0 -9.69 12.44 -3.13 0.48 5 8A6E62
+    tube -9.69 12.44 -3.13 -11.37 13.54 -4.56 0.2 4 8A6E62
+    blob -11.37 13.98 -4.56 1.54 0.77 1.54 7A8A3A 0.5
+    tube -6 10.08 0 -6.54 12.96 -4.81 0.48 5 8A6E62
+    tube -6.54 12.96 -4.81 -6.78 14.06 -7 0.2 4 8A6E62
+    tube -6 10.08 0 -2.42 12.37 -3.25 0.48 5 8A6E62
+    tube -2.42 12.37 -3.25 -0.79 13.47 -4.73 0.2 4 8A6E62
+    blob -0.79 13.91 -4.73 1.54 0.77 1.54 7A8A3A 0.5
+    animal elephant 0 0 -2.5 40 stand scale 1.15
+    animal elephant 1 0 2.5 120 graze scale 0.95
+    animal elephant 2.6 0 5 90 walk scale 0.5
+
+shape ISHASHA_LIONS
+    # The tree-climbing lions of Ishasha, draped over the limbs of a great fig.
+    tube 0 0 0 -0.3 2.6 0 0.65 8 6A5240
+    tube -0.3 2.4 0 1.8 3.6 3.4 0.34 6 6A5240
+    tube -0.3 2.4 0 1.2 3.9 -3.6 0.32 6 6A5240
+    tube -0.3 2.6 0 -2 5.5 0.5 0.3 6 6A5240
+    blob -2 6.4 0 4.2 1.43 4.2 4E7230 0.45
+    blob -1 5.8 3.8 2.8 0.95 2.8 4E7230 0.45
+    blob -1.2 6 -3.8 3 1.02 3 4E7230 0.45
+    blob -3 5.6 2 2.6 0.88 2.6 4E7230 0.45
+    animal lioness 1.0 3.45 2.1 30 lie scale 1.2
+    animal lioness 0.6 3.65 -2.2 150 lie scale 1.15
+    animal lion 2.4 0 -0.5 60 lie scale 1.2 coat C89A50
+
+shape CANDELABRA_EUPHORBIA
+    # A candelabra tree: a short trunk and a crowd of green arms.
+    cyl 0 0 0 0.34 0.28 2.8 7 7A6A52
+    tube 0 2.66 0 0.5 4.2 0 0.16 4 3E6A34
+    tube 0.5 4.2 0 0.5 6.51 0 0.2 5 4A7A3A
+    tube 0 2.66 0 0.8 4.2 0.68 0.16 4 3E6A34
+    tube 0.8 4.2 0.68 0.8 7 0.68 0.2 5 4A7A3A
+    tube 0 2.66 0 0.27 4.2 1.58 0.16 4 3E6A34
+    tube 0.27 4.2 1.58 0.27 6.51 1.58 0.2 5 4A7A3A
+    tube 0 2.66 0 -0.25 4.2 0.43 0.16 4 3E6A34
+    tube -0.25 4.2 0.43 -0.25 7 0.43 0.2 5 4A7A3A
+    tube 0 2.66 0 -0.99 4.2 0.35 0.16 4 3E6A34
+    tube -0.99 4.2 0.35 -0.99 6.51 0.35 0.2 5 4A7A3A
+    tube 0 2.66 0 -1.5 4.2 -0.56 0.16 4 3E6A34
+    tube -1.5 4.2 -0.56 -1.5 7 -0.56 0.2 5 4A7A3A
+    tube 0 2.66 0 -0.25 4.2 -0.44 0.16 4 3E6A34
+    tube -0.25 4.2 -0.44 -0.25 6.51 -0.44 0.2 5 4A7A3A
+    tube 0 2.66 0 0.2 4.2 -1.03 0.16 4 3E6A34
+    tube 0.2 4.2 -1.03 0.2 7 -1.03 0.2 5 4A7A3A
+    tube 0 2.66 0 1.24 4.2 -1.01 0.16 4 3E6A34
+    tube 1.24 4.2 -1.01 1.24 6.51 -1.01 0.2 5 4A7A3A
+
+shape KATWE_CRATER
+    # A crater lake of the Katwe explosion field, green water in a ring of low walls.
+    blob 42 -1 0 17 13.4 17 667840 0.25
+    blob 37.84 -1 18.22 17 13.97 17 58703A 0.25
+    blob 26.19 -1 32.84 17 11.86 17 667840 0.25
+    blob 9.35 -1 40.95 17 11.94 17 58703A 0.25
+    blob -9.35 -1 40.95 17 10.34 17 667840 0.25
+    blob -26.19 -1 32.84 17 10.41 17 58703A 0.25
+    blob -37.84 -1 18.22 17 11.37 17 667840 0.25
+    blob -42 -1 0 17 11.06 17 58703A 0.25
+    blob -37.84 -1 -18.22 17 13.32 17 667840 0.25
+    blob -26.19 -1 -32.84 17 10.65 17 58703A 0.25
+    blob -9.35 -1 -40.95 17 10.09 17 667840 0.25
+    blob 9.35 -1 -40.95 17 13.8 17 58703A 0.25
+    blob 26.19 -1 -32.84 17 12.11 17 667840 0.25
+    blob 37.84 -1 -18.22 17 10.59 17 58703A 0.25
+    cyl 0 0 0 34 34 1.5 16 4A9A8A water
+
+shape BWINDI_GIANT
+    # A great buttressed tree of the old forest, hung with vines.
+    tube 0 0 0 0 22 0 1.1 9 8A7A64
+    tube 3.2 0 0 0.6 4.5 0 0.32 4 7A6A54
+    tube 1.6 0 2.77 0.3 4.5 0.52 0.32 4 7A6A54
+    tube -1.6 0 2.77 -0.3 4.5 0.52 0.32 4 7A6A54
+    tube -3.2 0 0 -0.6 4.5 0 0.32 4 7A6A54
+    tube -1.6 0 -2.77 -0.3 4.5 -0.52 0.32 4 7A6A54
+    tube 1.6 0 -2.77 0.3 4.5 -0.52 0.32 4 7A6A54
+    blob 0 27 0 8 4.4 8 24521E 0.45
+    blob 5 23 3 5 2.75 5 24521E 0.45
+    blob -4 24 -5 5.5 3.03 5.5 24521E 0.45
+    blob -3 22 5 4.5 2.48 4.5 24521E 0.45
+    tube 0.9 20 0.6 1.6 6 1.4 0.05 3 4A6A2A
+    tube -1 19 -0.5 -1.9 8 -1.2 0.05 3 4A6A2A
+    blob 0.3 12 0.9 1.1 0.7 0.8 4A8A2A 0.6
+
+shape BWINDI_FALLS
+    # A stream falling down a mossy step in the forest.
+    tbox -6 -3 0 6 14  -8 15 0 3 11 3A4A2E
+    quad -3.2 14 -1.2  -3.2 14 1.2  0.4 0 2.2  0.4 0 -2.2 D8EEF2 water
+    cyl 2.5 0 0 4 4 0.08 14 5A8A86 water
+    blob 0.5 0.5 -3 1.8 1.2 1.6 4A6A3A 0.5
+    blob 1.5 0.4 3.4 1.5 1 1.8 55604A 0.5
+    blob -6 15 -5 4 3 5 24521E 0.4
+    blob -7 14 6 4 3 5 2E6226 0.4
+    blob -3 8 -8 2.5 3 3 3A7A2E 0.5
+    blob -3 7 9 2.5 3 3 2E6226 0.5
+
+shape SHOEBILL_PAPYRUS
+    # The shoebill standing stock still at the edge of the papyrus.
+    cyl 1 0 0 3.6 3.6 0.06 14 5A7A70 water
+    cyl 1 0 0 4.5 4.5 0.03 14 4A6A30
+    tube -2.4 0 -3.2 -2.3 2.33 -3.2 0.03 3 6A8A3A
+    blob -2.3 2.48 -3.2 0.45 0.3 0.45 8AA84A 0.5
+    tube -1.35 0 -0.19 -1.25 2.5 -0.19 0.03 3 6A8A3A
+    blob -1.25 2.65 -0.19 0.45 0.3 0.45 8AA84A 0.5
+    tube -3.07 0 -1.98 -2.97 1.97 -1.98 0.03 3 6A8A3A
+    blob -2.97 2.12 -1.98 0.45 0.3 0.45 8AA84A 0.5
+    tube -1.85 0 -1.38 -1.75 2.58 -1.38 0.03 3 6A8A3A
+    blob -1.75 2.73 -1.38 0.45 0.3 0.45 8AA84A 0.5
+    tube -2.91 0 -2.5 -2.81 2.61 -2.5 0.03 3 6A8A3A
+    blob -2.81 2.76 -2.5 0.45 0.3 0.45 8AA84A 0.5
+    tube -1.34 0 -0.23 -1.24 2.61 -0.23 0.03 3 6A8A3A
+    blob -1.24 2.76 -0.23 0.45 0.3 0.45 8AA84A 0.5
+    tube -1.74 0 -0.64 -1.64 2.03 -0.64 0.03 3 6A8A3A
+    blob -1.64 2.18 -0.64 0.45 0.3 0.45 8AA84A 0.5
+    tube -2.46 0 -2.02 -2.36 1.83 -2.02 0.03 3 6A8A3A
+    blob -2.36 1.98 -2.02 0.45 0.3 0.45 8AA84A 0.5
+    tube -3.63 0 -2.29 -3.53 2.06 -2.29 0.03 3 6A8A3A
+    blob -3.53 2.21 -2.29 0.45 0.3 0.45 8AA84A 0.5
+    tube -2.34 0 4.14 -2.24 2.25 4.14 0.03 3 6A8A3A
+    blob -2.24 2.4 4.14 0.45 0.3 0.45 8AA84A 0.5
+    tube -1.75 0 4.26 -1.65 2.76 4.26 0.03 3 6A8A3A
+    blob -1.65 2.91 4.26 0.45 0.3 0.45 8AA84A 0.5
+    tube -3.12 0 1.49 -3.02 2.03 1.49 0.03 3 6A8A3A
+    blob -3.02 2.18 1.49 0.45 0.3 0.45 8AA84A 0.5
+    tube -3.53 0 1.44 -3.43 2.42 1.44 0.03 3 6A8A3A
+    blob -3.43 2.57 1.44 0.45 0.3 0.45 8AA84A 0.5
+    tube -1.84 0 3.73 -1.74 2.28 3.73 0.03 3 6A8A3A
+    blob -1.74 2.43 3.73 0.45 0.3 0.45 8AA84A 0.5
+    tube -2.43 0 3.58 -2.33 1.88 3.58 0.03 3 6A8A3A
+    blob -2.33 2.03 3.58 0.45 0.3 0.45 8AA84A 0.5
+    tube -2.41 0 3.98 -2.31 2.58 3.98 0.03 3 6A8A3A
+    blob -2.31 2.73 3.98 0.45 0.3 0.45 8AA84A 0.5
+    tube -2.2 0 2.42 -2.1 1.98 2.42 0.03 3 6A8A3A
+    blob -2.1 2.13 2.42 0.45 0.3 0.45 8AA84A 0.5
+    animal shoebill 0.8 0 0 80 stand scale 1.5
+    animal crowncrane 2 0 3.6 40 stand scale 1.2
+
+shape PAPYRUS_STAND
+    # A stand of papyrus.
+    tube 0.69 0 -0.6 0.79 2.6 -0.6 0.03 3 6A8A3A
+    blob 0.79 2.75 -0.6 0.45 0.3 0.45 8AA84A 0.5
+    tube 1.13 0 -0.37 1.23 2.2 -0.37 0.03 3 6A8A3A
+    blob 1.23 2.35 -0.37 0.45 0.3 0.45 8AA84A 0.5
+    tube 1.07 0 0.81 1.17 1.97 0.81 0.03 3 6A8A3A
+    blob 1.17 2.12 0.81 0.45 0.3 0.45 8AA84A 0.5
+    tube -0.9 0 -1.26 -0.8 2.7 -1.26 0.03 3 6A8A3A
+    blob -0.8 2.85 -1.26 0.45 0.3 0.45 8AA84A 0.5
+    tube 0.74 0 -1.27 0.84 2.63 -1.27 0.03 3 6A8A3A
+    blob 0.84 2.78 -1.27 0.45 0.3 0.45 8AA84A 0.5
+    tube 1.15 0 0.57 1.25 2.15 0.57 0.03 3 6A8A3A
+    blob 1.25 2.3 0.57 0.45 0.3 0.45 8AA84A 0.5
+    tube 0.12 0 -1.33 0.22 1.81 -1.33 0.03 3 6A8A3A
+    blob 0.22 1.96 -1.33 0.45 0.3 0.45 8AA84A 0.5
+    tube 1.13 0 0.54 1.23 2.33 0.54 0.03 3 6A8A3A
+    blob 1.23 2.48 0.54 0.45 0.3 0.45 8AA84A 0.5
+    tube 1.04 0 -0.24 1.14 2.67 -0.24 0.03 3 6A8A3A
+    blob 1.14 2.82 -0.24 0.45 0.3 0.45 8AA84A 0.5
+    tube 0.78 0 -1.04 0.88 2.05 -1.04 0.03 3 6A8A3A
+    blob 0.88 2.2 -1.04 0.45 0.3 0.45 8AA84A 0.5
+    tube -0.5 0 -0.93 -0.4 2.39 -0.93 0.03 3 6A8A3A
+    blob -0.4 2.54 -0.93 0.45 0.3 0.45 8AA84A 0.5
+    tube -0.58 0 -0.29 -0.48 1.93 -0.29 0.03 3 6A8A3A
+    blob -0.48 2.08 -0.29 0.45 0.3 0.45 8AA84A 0.5
+
+shape AKAGERA_HIDE
+    # A boat stage and hide on stilts above a lake of the Kagera.
+    cyl 3 0 0 7 7 0.06 14 4A7286 water
+    repeat 3 0 0 2
+    cyl 0 0 -2 0.14 0.14 2.2 5 5A4030
+    repeat 3 0 0 2
+    cyl -2.4 0 -2 0.14 0.14 2.2 5 5A4030
+    box -1.2 2.25 0 1.6 0.08 2.6 8A6A44
+    box -2.7 2.95 0 0.08 0.65 2.6 7A5A3A
+    repeat 2 0 0 5
+    cyl -2.7 2.3 -2.5 0.08 0.08 2.2 4 5A4030
+    repeat 2 0 0 5
+    cyl 0.3 2.3 -2.5 0.08 0.08 2.2 4 5A4030
+    hip -1.2 4.5 0 1.8 2.8 1.1 0.3 A8884A
+    tube 5.98 0 -5.53 6.08 2.26 -5.53 0.03 3 6A8A3A
+    blob 6.08 2.41 -5.53 0.45 0.3 0.45 8AA84A 0.5
+    tube 5.2 0 -3.54 5.3 2.22 -3.54 0.03 3 6A8A3A
+    blob 5.3 2.37 -3.54 0.45 0.3 0.45 8AA84A 0.5
+    tube 6 0 -4.99 6.1 2.33 -4.99 0.03 3 6A8A3A
+    blob 6.1 2.48 -4.99 0.45 0.3 0.45 8AA84A 0.5
+    tube 5.06 0 -6.73 5.16 2.24 -6.73 0.03 3 6A8A3A
+    blob 5.16 2.39 -6.73 0.45 0.3 0.45 8AA84A 0.5
+    tube 4.24 0 -6.79 4.34 2.6 -6.79 0.03 3 6A8A3A
+    blob 4.34 2.75 -6.79 0.45 0.3 0.45 8AA84A 0.5
+    tube 4.21 0 -5.1 4.31 2.53 -5.1 0.03 3 6A8A3A
+    blob 4.31 2.68 -5.1 0.45 0.3 0.45 8AA84A 0.5
+    tube 5.14 0 -5.63 5.24 2.32 -5.63 0.03 3 6A8A3A
+    blob 5.24 2.47 -5.63 0.45 0.3 0.45 8AA84A 0.5
+    animal hippo 5 0.05 2 40 swim scale 1.1
+    animal pelican 6 0.05 -2 120 swim scale 1.2
+
+shape RUVUBU_FIG
+    # A fig of the gallery forest along the Ruvubu, baboons at its foot.
+    tube 0 0 0 -0.3 2.6 0 0.65 8 6A5240
+    tube -0.3 2.4 0 1.8 3.6 3.4 0.34 6 6A5240
+    tube -0.3 2.4 0 1.2 3.9 -3.6 0.32 6 6A5240
+    tube -0.3 2.6 0 -2 5.5 0.5 0.3 6 6A5240
+    blob -2 6.4 0 4.2 1.43 4.2 4E7230 0.45
+    blob -1 5.8 3.8 2.8 0.95 2.8 4E7230 0.45
+    blob -1.2 6 -3.8 3 1.02 3 4E7230 0.45
+    blob -3 5.6 2 2.6 0.88 2.6 4E7230 0.45
+    animal baboon 1.5 0 1 40 sit scale 1.2 coat 8A7A60
+    animal baboon 2 0 -2 110 walk scale 1.2 coat 7A6A50
+    animal baboon 0.9 3.2 2.2 70 sit scale 0.8 coat 8A7A60
+
+shape RUVUBU_BEND
+    # A brown bend of the Ruvubu: a sandbank with crocodiles, hippos in the stream.
+    cyl -1 0 0 8 8 0.06 16 7A6440 water
+    cyl -1 0 0 10 10 0.03 16 5A7A30
+    blob 3 0 -2 2.6 0.35 4 C8AA78 0.15
+    animal crocodile 3 0.33 -2.5 40 lie scale 1.2
+    animal crocodile 3.4 0.3 0.4 150 lie scale 1.0
+    animal hippo -3 0.05 -1 70 swim scale 1.2
+    animal hippo -2 0.05 3.5 110 swim scale 1.0
+    tube -5.87 0 -4.98 -5.77 1.91 -4.98 0.03 3 6A8A3A
+    blob -5.77 2.06 -4.98 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.86 0 -6.91 -5.76 2.08 -6.91 0.03 3 6A8A3A
+    blob -5.76 2.23 -6.91 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.35 0 -5.97 -5.25 2.36 -5.97 0.03 3 6A8A3A
+    blob -5.25 2.51 -5.97 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.38 0 -4.52 -5.28 2.24 -4.52 0.03 3 6A8A3A
+    blob -5.28 2.39 -4.52 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.73 0 -5.98 -5.63 2.31 -5.98 0.03 3 6A8A3A
+    blob -5.63 2.46 -5.98 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.54 0 -6.17 -5.44 2.33 -6.17 0.03 3 6A8A3A
+    blob -5.44 2.48 -6.17 0.45 0.3 0.45 8AA84A 0.5
+    tube -6.05 0 -4.41 -5.95 2.5 -4.41 0.03 3 6A8A3A
+    blob -5.95 2.65 -4.41 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.1 0 -4.41 -5 2.06 -4.41 0.03 3 6A8A3A
+    blob -5 2.21 -4.41 0.45 0.3 0.45 8AA84A 0.5
+    tube -4.86 0 8.6 -4.76 2.64 8.6 0.03 3 6A8A3A
+    blob -4.76 2.79 8.6 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.87 0 5.64 -5.77 2.24 5.64 0.03 3 6A8A3A
+    blob -5.77 2.39 5.64 0.45 0.3 0.45 8AA84A 0.5
+    tube -6.03 0 6.07 -5.93 1.87 6.07 0.03 3 6A8A3A
+    blob -5.93 2.02 6.07 0.45 0.3 0.45 8AA84A 0.5
+    tube -4.59 0 8.02 -4.49 2.7 8.02 0.03 3 6A8A3A
+    blob -4.49 2.85 8.02 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.83 0 7.78 -5.73 2.46 7.78 0.03 3 6A8A3A
+    blob -5.73 2.61 7.78 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.86 0 8.38 -5.76 2.77 8.38 0.03 3 6A8A3A
+    blob -5.76 2.92 8.38 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.67 0 8.63 -5.57 2.2 8.63 0.03 3 6A8A3A
+    blob -5.57 2.35 8.63 0.45 0.3 0.45 8AA84A 0.5
+    tube -5.03 0 8.76 -4.93 2.63 8.76 0.03 3 6A8A3A
+    blob -4.93 2.78 8.76 0.45 0.3 0.45 8AA84A 0.5
+
+shape TARANGIRE_SANDRIVER
+    # The Tarangire in the dry months: a bed of sand where elephants dig for the water under it.
+    blob 0 -0.2 0 8 0.45 26 D0B078 0.08
+    cyl 1.5 0.2 -2 1.6 1.6 0.06 10 6A5A40 water
+    cyl -1 0.2 9 1 1 0.06 10 6A5A40 water
+    blob 2.8 0.3 -3.4 1 0.4 0.9 C8A468 0.3
+    animal elephant -0.4 0.1 -2.5 80 drink scale 1.15
+    animal elephant 3.4 0.1 0.6 -110 drink scale 1.0
+    animal elephant -0.8 0.1 7.5 100 drink scale 0.6
+    blob -8 0.2 -12 2.5 1.6 4 8A6A40 0.4
+    blob -8 0.2 14 2.5 1.8 5 7A5E38 0.4
+
+shape GIANT_LOBELIA
+    # A giant lobelia: a rosette on a bare stem and a woolly spike as tall as a man and more.
+    cyl 0 0 0 0.2 0.16 1.6 7 6A5A40
+    tube 0 1.6 0 0.85 1.7 0 0.07 3 6A8A48
+    tube 0 1.6 0 0.69 2.05 0.5 0.07 3 6A8A48
+    tube 0 1.6 0 0.26 1.7 0.81 0.07 3 6A8A48
+    tube 0 1.6 0 -0.26 2.05 0.81 0.07 3 6A8A48
+    tube 0 1.6 0 -0.69 1.7 0.5 0.07 3 6A8A48
+    tube 0 1.6 0 -0.85 2.05 0 0.07 3 6A8A48
+    tube 0 1.6 0 -0.69 1.7 -0.5 0.07 3 6A8A48
+    tube 0 1.6 0 -0.26 2.05 -0.81 0.07 3 6A8A48
+    tube 0 1.6 0 0.26 1.7 -0.81 0.07 3 6A8A48
+    tube 0 1.6 0 0.69 2.05 -0.5 0.07 3 6A8A48
+    cyl 0 1.6 0 0.34 0.26 1.29 8 9AAA78
+    spire 0 2.89 0 0.26 0.91 8 A8B488
+
+shape HEATHER_TREE
+    # A tree heather, crooked and bearded with lichen.
+    tube 0 0 0 0.4 1.8 0.3 0.24 6 5A4A3A
+    tube 0.4 1.8 0.3 -0.5 3.4 0.9 0.15 5 5A4A3A
+    tube 0.4 1.8 0.3 0.7 3.2 -0.9 0.14 5 5A4A3A
+    blob -0.6 3.8 1 1.2 0.84 1.2 3E5638 0.6
+    blob 0.8 3.6 -1 1.1 0.77 1.1 3E5638 0.6
+    blob 0.1 4.4 0 1 0.7 1 3E5638 0.6
+    blob -0.9 2.9 0.6 0.18 0.5 0.18 B8C098 0.5 plain
+    blob 0.9 2.7 -0.6 0.15 0.45 0.15 B8C098 0.5 plain
+
+shape EVERLASTING_CUSHIONS
+    # Silver cushions of everlasting flowers on the high heath.
+    blob -1.08 0.2 -0.22 0.5 0.32 0.5 C8CCC0 0.5 plain
+    blob -0.51 0.2 -0.97 0.5 0.32 0.5 C8CCC0 0.5 plain
+    blob 0.71 0.2 -1.54 0.5 0.32 0.5 C8CCC0 0.5 plain
+    blob -0.19 0.2 -1.54 0.5 0.32 0.5 C8CCC0 0.5 plain
+    blob 0.4 0.2 0.04 0.5 0.32 0.5 C8CCC0 0.5 plain
+    blob 1.55 0.2 0.92 0.5 0.32 0.5 AAB09A 0.5 plain
+    blob -1.26 0.2 -0.75 0.5 0.32 0.5 C8CCC0 0.5 plain
+    blob 0.89 0.2 -0.73 0.5 0.32 0.5 C8CCC0 0.5 plain
+    blob -0.25 0.2 1.32 0.5 0.32 0.5 AAB09A 0.5 plain
+
+shape GELADA_TROOP
+    # A troop of geladas grazing, the male's mane and red chest.
+    animal gelada 0.5 0 -2 70 sit scale 1.6 coat 7A5630
+    animal gelada -0.8 0 -3.4 20 sit scale 1.15
+    animal gelada 1.2 0 0 110 sit scale 1.2
+    animal gelada -0.5 0 0.8 -40 walk scale 1.15
+    animal gelada 0.6 0 2.4 90 sit scale 1.15
+    animal gelada 1.4 0 2.9 130 sit scale 0.65
+    animal gelada -1 0 3.6 60 walk scale 1.1
+
+shape IMET_GOGO
+    # A pinnacle of the Simien escarpment: a tooth of dark basalt standing off on its own.
+    tbox 0 -3 0 20 26 0 49.5 0 12.4 16 5A463C
+    tbox 0 49.5 0 12.4 16 1.6 90 0 4.4 6 6A5446
+    blob 0 49.5 0 15 2.8 18 5A7A40 0.4
+    tbox -6 -3 26 13 16.9 -6 34.1 26 8.06 10.4 4E3E36
+    tbox -6 34.1 26 8.06 10.4 -4.96 62 26 2.86 3.9 665044
+    blob -6 34.1 26 9.75 1.82 11.7 5A7A40 0.4
+    tbox 4 -3 -22 11 14.3 4 24.2 -22 6.82 8.8 564438
+    tbox 4 24.2 -22 6.82 8.8 4.88 44 -22 2.42 3.3 604C40
+    blob 4 24.2 -22 8.25 1.54 9.9 5A7A40 0.4
+
+shape WALIA_IBEX
+    # Walia ibex on a ledge, the great curved horns.
+    blob -1.5 0.4 0 2.6 1.8 4 5E4E42 0.45
+    blob -2.2 1.8 -1.4 1.4 1.2 1.6 6A584A 0.45
+    animal ibex -2.1 2.9 -1.4 70 stand scale 1.3 coat 7A4E30
+    animal ibex -0.9 1.75 1.2 110 stand scale 1.1 coat 8A5E3C
+    animal ibex 2 0 0 60 graze scale 1.2 coat 7A4E30
+
+shape ETHIOPIAN_WOLVES
+    # Ethiopian wolves hunting mole rats on the heath: rusty red, white throat.
+    animal wolf 0.5 0 -2 60 stand scale 1.05 coat B4521E F0E4D0
+    animal wolf 1.5 0 1.5 100 walk scale 1.0 coat BA5A24 F0E4D0
+    animal wolf -1 0 3.5 30 sit scale 0.95 coat A84C1C F0E4D0
+    blob 2.2 0.05 -2.6 0.6 0.2 0.6 6A5A40 0.4
+    blob -1.6 0.05 0 0.7 0.22 0.7 6A5A40 0.4
+    animal rabbit 2.6 0 -2.6 -90 sit scale 1.1 coat 8A7A58
+
+shape RAFU_PILLARS
+    # The Rafu: a crowd of lava columns standing up out of the plateau.
+    cyl -5.79 -3 -21.04 3 2.4 28.3 6 5A4C44
+    cyl 4.81 -3 -24.63 3.16 2.53 10.21 6 4A403C
+    cyl -1.79 -3 -25.66 3.09 2.47 28.71 6 5A4C44
+    cyl 7.24 -3 -24.98 2.29 1.83 26.98 6 4A403C
+    cyl 8.71 -3 -2.77 2.97 2.38 16.12 6 5A4C44
+    cyl 10.24 -3 -13.93 2.94 2.35 11.71 6 4A403C
+    cyl -6.28 -3 -23.43 2.27 1.82 12.39 6 5A4C44
+    cyl -7.16 -3 -11.28 3.26 2.61 15.41 6 4A403C
+    cyl -5.04 -3 0.01 2.69 2.15 12.74 6 5A4C44
+    cyl -11.56 -3 -14.97 3.23 2.58 9.32 6 4A403C
+    cyl 1.23 -3 -18.63 3.51 2.81 18.97 6 5A4C44
+    cyl -9.45 -3 19.14 2.89 2.31 18.08 6 4A403C
+    cyl 8.03 -3 -6.41 3.16 2.53 19.64 6 5A4C44
+    cyl 11.58 -3 -9.44 3.19 2.55 26.48 6 4A403C
+    cyl 3.26 -3 -5.72 2.28 1.82 16.3 6 5A4C44
+    cyl -8.88 -3 -25.76 2.56 2.05 24.56 6 4A403C
+    cyl -8.08 -3 -24.93 3.42 2.74 26.67 6 5A4C44
+    cyl 4.09 -3 -13.08 2.61 2.09 14.09 6 4A403C
+    cyl -0.97 -3 -20.55 2.57 2.05 18.36 6 5A4C44
+    cyl 11.08 -3 28.36 2.54 2.03 20.49 6 4A403C
+    cyl 11.18 -3 -11.43 2.2 1.76 16.49 6 5A4C44
+    cyl -2.84 -3 -1.52 2.48 1.99 19.56 6 4A403C
+    blob 0 0 0 18 7 36 6A6048 0.4

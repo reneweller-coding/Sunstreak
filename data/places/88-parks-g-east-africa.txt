@@ -3,113 +3,275 @@
 place AMBOSELI | AMBOSELI | KENYA | MORNING | KAJIADO
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
+roam elephant 3 8 16 60 walk 4
+roam zebra 4 10 15 55 graze 2
+roam wildebeest 5 12 16 60 walk 2
+roam giraffe 1 3 20 60 walk 1
+    land C4B478 B8A86C D0C490
+    water 5A7A70
+    hills 3 1 1 0.5
+    ranges 8A90A8 A8B0C4 3
     drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+    bends 0.25 0.25 0.15
     posts 0
-    p ACACIA 0.06 12 200
+    p VOLCANO_CONE 0.004 520 650 1.5 1.8
+    c 66708E FFFFFF
+    p ACACIA 0.025 14 200
+    p PALM 0.012 14 120
     p GRASS_TUFT 0.3 1 50
+    c B8A860
+    p REEDS 0.05 12 60
+    scatter WL_ELEPHANT_FAMILY 0.014 14 40 1.1 1.3
+    scatter AMBO_SWAMP 0.016 13 36 1 1.2
+    scatter WL_ZEBRA_GNU 0.01 12 40 1.1 1.3
+    scatter WL_OSTRICH_CHICKS 0.008 10 30 1.1 1.3
+    landmark AMBO_LOOKOUT 90 160
+    pollution 30
 
 place TSAVO | TSAVO | KENYA | GOLDEN | TAITA TAVETA
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam zebra 4 10 15 55 graze 2
+roam buffalo 4 10 18 60 walk 2
+roam giraffe 1 4 18 60 walk 1
+roam ostrich 1 3 12 40 walk 1
+    land A85634 9A4C2E B46440
+    verge B8603A
+    hills 9 2 2
+    ranges 6A4A48 8A7A90 4
+    drive 2 0.15 0.93 4
+    bends 0.3 0.3 0.25
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p ACACIA 0.04 12 200
+    p SHRUB 0.16 3 90 0.6 1.2
+    c 8A8A58
+    p GRASS_TUFT 0.2 1 40
+    c C8A860
+    p TERMITE_MOUND 0.012 9 80
+    c A8482A
+    scatter TSAVO_RED_ELEPHANTS 0.016 13 40 1.1 1.3
+    scatter WL_LION_THORN 0.009 12 35 1.1 1.3
+    scatter WL_BUFFALO_BIRDS 0.008 12 35 1.1 1.3
+    scatter TARANGIRE_BAOBAB 0.006 20 90 0.7 1
+    landmark MUDANDA_ROCK 80 130
+    landmark YATTA_PLATEAU 230 260
+    pollution 30
 
 place SAMBURU | SAMBURU | KENYA | DESERT | SAMBURU
 park savanna
 parkname NATIONAL RESERVE
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam elephant 2 5 16 55 walk 2
+roam oryx 4 9 14 50 walk 3
+roam ostrich 1 3 12 40 walk 1
+roam giraffe 1 4 18 55 walk 2
+    land C89A68 BC8E5C D4A874
+    water 8A6A44
+    hills 9 2 2
+    sea 0 1 -3
+    fresh
+    ranges 8A5A50 9A8098 5
+    drive 2 0.15 0.93 4
+    bends 0.45 0.4 0.3
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p ACACIA 0.05 12 160
+    p SHRUB 0.14 3 80 0.5 1
+    c 8A8450
+    p PALM 0.06 14 45
+    p ROCK 0.02 8 80
+    c 9A6A50
+    scatter DOUM_PALM 0.05 9 40 1.2 1.7
+    scatter RETIC_GIRAFFES 0.014 12 34 1.1 1.3
+    scatter WL_CROCODILES 0.008 20 40 1.1 1.3
+    scatter WL_ELEPHANT_FAMILY 0.01 13 35 1.1 1.3
+    scatter WL_CHEETAH_MOUND 0.007 11 30 1.1 1.3
+    landmark OLOLOKWE 220 260
+    pollution 30
 
 place TARANGIRE | TARANGIRE | TANZANIA | GOLDEN | MANYARA
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
+roam elephant 4 9 16 55 walk 4
+roam zebra 4 10 15 55 graze 2
+roam wildebeest 4 10 16 60 walk 1
+roam giraffe 2 4 18 60 graze 1
+    land C8A854 BA9A48 D4B868
+    water 7A6A48
+    hills 14 3 3 0.2
+    ranges 8A7868 A8A0A8 4
     drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+    bends 0.45 0.4 0.4
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p BAOBAB 0.035 11 160 1.0 1.6
+    p ACACIA 0.035 14 160
+    p GRASS_TUFT 0.4 1 50
+    c D0B058
+    p TERMITE_MOUND 0.008 10 70
+    scatter TARANGIRE_BAOBAB 0.014 14 60 1 1.2
+    scatter TARANGIRE_SANDRIVER 0.01 14 34 1 1.1
+    scatter BAOBAB_ELEPHANTS 0.013 16 40 1 1.2
+    scatter WL_ELEPHANT_WATERHOLE 0.01 14 40 1.1 1.3
+    scatter WL_LIONESS_CUBS 0.008 11 30 1.1 1.3
+    scatter WL_TERMITE_CITY 0.006 12 35
+    pollution 30
 
 place QUEEN_ELIZABETH | QUEEN ELIZABETH | UGANDA | HAZE
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam elephant 2 6 18 60 walk 2
+roam buffalo 4 10 16 55 graze 3
+roam hippo 1 3 20 45 walk 1
+roam warthog 2 5 10 30 run 1
+    land 7A9E40 6E9038 8AAA4C
+    water 4A6E72
+    hills 8 2 2 0.3
+    sea 1 0 -4
+    fresh
+    ranges 4A6488 DCE6F2 9
+    drive 2 0.15 0.96 4
+    bends 0.35 0.35 0.3
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p ACACIA 0.03 12 160
+    p GRASS_TUFT 0.4 1 45
+    c 9AB048
+    p BUSH 0.07 6 90
+    scatter CANDELABRA_EUPHORBIA 0.03 9 90 0.9 1.4
+    scatter ISHASHA_LIONS 0.012 13 30 1.1 1.3
+    scatter WL_HIPPOS 0.012 16 40 1.1 1.3
+    scatter WL_BUFFALO_BIRDS 0.01 12 35 1.1 1.3
+    landmark KATWE_CRATER 140 220
+    pollution 30
 
 place BWINDI | BWINDI | UGANDA | MIST
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam gorilla 2 4 11 26 graze 4
+roam vervet 2 5 10 26 run 1
+roam elephant 1 2 25 50 walk 1
+    land 2E6A28 285E24 366E30
+    verge 3A5A26
+    hills 26 10 10
+    ranges 3A5A52 6A8A8A 9
     drive 2 0.2 0.92 6
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.45
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.45 6 150
+    p TREE_FERN 0.12 4 40
+    p FERN 0.35 1 25
+    p BAMBOO 0.04 7 50
+    scatter WL_GORILLA_BAMBOO 0.014 10 24 1.1 1.3
+    scatter MOUNTAIN_GORILLAS 0.012 10 22 1.1 1.3
+    scatter BWINDI_GIANT 0.012 11 45 0.9 1.2
+    scatter WL_FALLEN_GIANT 0.008 10 25 1.1 1.3
+    scatter BWINDI_FALLS 0.006 12 30
+    pollution 30
 
 place AKAGERA | AKAGERA | RWANDA | MORNING
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam zebra 4 10 15 55 graze 2
+roam giraffe 2 4 18 60 walk 2
+roam impala 6 12 15 50 run 2
+roam buffalo 3 8 18 60 walk 1
+roam elephant 2 5 20 65 walk 1
+    land 8AA848 7E9A40 98B254
+    water 3E6A8A
+    hills 24 5 5 0.6
+    sea 0 1 -5
+    fresh
+    ranges 4A6A6A 7A98A8 6
+    drive 2 0.15 0.96 4
+    bends 0.45 0.4 0.45
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p ACACIA 0.07 10 180
+    p GRASS_TUFT 0.35 1 45
+    c A8B050
+    p BUSH 0.08 6 90
+    p REEDS 0.06 14 60
+    scatter SHOEBILL_PAPYRUS 0.012 12 30 1.1 1.3
+    scatter PAPYRUS_STAND 0.02 12 45 1 1.3
+    scatter WL_RHINO_CALF 0.009 12 35 1.1 1.3
+    scatter WL_ZEBRA_GNU 0.008 14 40 1.1 1.3
+    landmark AKAGERA_HIDE 60 90
+    pollution 30
 
 place RUVUBU | RUVUBU | BURUNDI | GOLDEN
 park savanna
 parkname NATIONAL PARK
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
-    drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+roam buffalo 3 8 16 55 graze 2
+roam baboon 3 8 10 28 walk 2
+roam hippo 1 2 22 45 walk 1
+roam warthog 2 4 10 30 run 1
+    land 5E8A32 527E2C 6C963C
+    verge A8603A
+    water 6E5A38
+    hills 34 9 -5
+    ranges 3E5A50 728E98 10
+    drive 2 0.15 0.94 4
+    bends 0.6 0.55 0.5
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p BROADLEAF 0.2 9 120 0.8 1.2
+    p PALM 0.03 10 80
+    p GRASS_TUFT 0.4 1 40
+    c 8AA840
+    p REEDS 0.08 9 35
+    scatter RUVUBU_BEND 0.014 14 36 1 1.2
+    scatter RUVUBU_FIG 0.012 12 34 1.1 1.3
+    scatter PAPYRUS_STAND 0.02 10 40 1 1.3
+    scatter WL_HIPPOS 0.008 16 40 1.1 1.3
+    pollution 30
 
 place SIMIEN | SIMIEN MOUNTAINS | ETHIOPIA | ALPINE | AMHARA
 park mountain
 parkname NATIONAL PARK
+roam gelada 5 12 9 30 graze 5
+roam ibex 2 5 14 40 walk 2
+roam vulture 1 3 16 40 walk 1
     local ስሜን
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+    land 8A9450 7E8848 8A8264
+    verge 6A5A44
+    hills 26 6 6
+    ranges 6A5A58 9A98B0 12
+    gorge right 8 250 330 4 3A2820 563C2A 2A1E18 483222
+    fog 0.0005
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
+    p GRASS_TUFT 0.45 1 45
+    c B0A85C
     p ROCK 0.08 3 60
+    c 6A5A4C
+    scatter GIANT_LOBELIA 0.06 7 45 1 1.5
+    scatter EVERLASTING_CUSHIONS 0.035 6 40 0.8 1.2
+    scatter HEATHER_TREE 0.03 9 60 0.9 1.4
+    scatter GELADA_TROOP 0.022 9 26 1.1 1.3
+    scatter WALIA_IBEX 0.009 11 35 1.1 1.3
+    landmark IMET_GOGO 110 170
+    landmark IMET_GOGO 180 250 1.2
+    pollution 30
 
 place BALE_MOUNTAINS | BALE MOUNTAINS | ETHIOPIA | MIST | OROMIA
 park mountain
 parkname NATIONAL PARK
+roam wolf 1 3 12 40 run 3
+roam warthog 2 4 12 35 graze 1
+roam baboon 3 7 14 40 walk 1
+roam goose 3 6 9 25 walk 1
     local ባሌ
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    land 8A8658 7C7A50 928A6A
+    water 4A6A88
+    hills 18 5 5 0.8
+    ranges 5A5460 8A8AA0 8
+    fog 0.0007
+    drive 2 0.25 0.94 7
+    bends 0.5 0.45 0.5
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p GRASS_TUFT 0.4 1 45
+    c B8AC68
+    p ROCK 0.09 3 70
+    c 5E5450
+    scatter EVERLASTING_CUSHIONS 0.07 6 50 0.8 1.3
+    scatter GIANT_LOBELIA 0.04 8 70 0.9 1.3
+    scatter HEATHER_TREE 0.035 14 90 0.8 1.3
+    scatter ETHIOPIAN_WOLVES 0.018 10 30 1.1 1.3
+    landmark RAFU_PILLARS 90 150
+    pollution 30
