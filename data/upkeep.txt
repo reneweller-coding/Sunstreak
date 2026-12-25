@@ -390,3 +390,13 @@ fresh 82 | place:GRASSFIELDS, place:KRIBI, place:ITURI
 cars 15 0.15 | place:KRIBI
 cars 30 0.2 | place:GRASSFIELDS, place:ITURI
 cars 60 0.4 | place:VAKAGA, place:LUALABA
+
+# --- Fill R26
+walls damp 0.3 | place:NEW_BRITAIN, place:HALMAHERA, place:SABAH, place:FLY_RIVER
+walls dust 0.25 | place:SUMBA
+cars 40 0.3 | place:SUMBA, place:NEW_BRITAIN
+
+# --- Fill R27
+walls damp 0.3 | place:RAKHINE, place:SAMAR, place:KACHIN
+walls dust 0.35 | place:CENTRAL_HIGHLANDS_VN, place:BUKIDNON
+cars 50 0.35 | place:CENTRAL_HIGHLANDS_VN

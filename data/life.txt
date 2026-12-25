@@ -135,7 +135,7 @@ bathing | place:VARANASI | water | any | 0.27 | fresh
 cattle_bath | fleet:AFRICA, fleet:LATIN, country:ETHIOPIA | water | any | 0.04 | fresh | animal=cow
 
 # --- Fields, by crop, country and season ---
-paddy | fleet:SOUTHEAST_ASIA, country:CHINA, country:TAIWAN | field | warm | 0.14 | option=conical | wet | below=2300
+paddy | fleet:SOUTHEAST_ASIA, country:CHINA, country:TAIWAN, -place:SUMBA, -place:BUKIDNON, -place:CENTRAL_HIGHLANDS_VN, -place:FLY_RIVER | field | warm | 0.14 | option=conical | wet | below=2300
 paddy | country:JAPAN, country:SOUTH KOREA, country:NORTH KOREA | field | spring, summer | 0.13 | option=straw | wet | below=2300
 paddy | country:INDIA, country:BANGLADESH, country:SRI LANKA, country:NEPAL, country:MADAGASCAR | field | warm | 0.12 | wet | below=2300
 tea_picking | country:SRI LANKA, country:KENYA | field | any | 0.16 | wet | above=500

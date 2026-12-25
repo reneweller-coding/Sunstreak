@@ -2,77 +2,253 @@
 
 place NEW_BRITAIN | NEW BRITAIN | PAPUA NEW GUINEA | TROPICAL | EAST NEW BRITAIN
     sea 1 0 -2
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    water 1E6A80
+    peak cone 16 11 9 6E665C FFFFFF 1 smoke
+    land 4E7A38 446C30 76746A
+    verge 8E8A82
+    hills 18 6 5
+    ranges 3A5A40 8AA0A0 9
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.1
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.1 3 80
-    p FERN 0.12 1 20
+    fields 0.3
+    p JUNGLE_TREE 0.14 12 120
+    p PALM 0.16 6 110
+    p JUNGLE_TREE 0.08 16 150
+    p BANANA 0.07 4 40
+    p FLOWER_BUSH 0.04 4 30
+    c C83A4A
+    p FERN 0.1 2 20
+    p HOUSE 0.016 9 60
+    c D8D4C0 8A9298
+    p CHURCH 0.001 30 90
+    p PALM 0.12 3 30
+    p BANANA 0.05 3 20
+    scatter FL_NBR_COCOA_DRYER 0.0075 9 16 1 1
+    scatter FL_NBR_COCOA_POD_HEAP 0.0075 9 16 1 1
+    scatter FL_NBR_PUMICE_BANK 0.0075 8 14 1 1
+    scatter FL_NBR_HARBOUR_CANOES 0.0075 9 18 1 1
+    scatter FL_NBR_MARKET_TABLE 0.0075 8 12 1 1
+    landmark FL_NBR_SMOKING_CONE 150 210
+    once 2
+    landmark FL_NBR_PUMICE_CLIFF 22 45
+    once 4
+    landmark FL_NBR_HARBOUR_WHARF 16 26
+    once 3
 
 place FLY_RIVER | FLY RIVER | PAPUA NEW GUINEA | HAZE | WESTERN
-    land 6E9A48 62903E 82A452
-    hills 1 0 0 0.4
+    sea 0 1 -3
+    fresh
+    water 8A7248 0.6
+    land 9AA84E 86983E 6C8A62
+    verge 7E7A46
+    hills 0.5 0 0 0.2
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    fields 0.3
+    p REEDS 0.22 2 70
+    p GRASS_TUFT 0.3 1 60
+    c B8B058
+    p EUCALYPTUS 0.015 30 200
+    p PALM 0.03 14 160
+    p BUSH 0.03 6 90
+    c 5E8438
+    p BUSH 0.07 3 30
+    c 6A9A3A
+    p PALM 0.05 5 50
+    p REEDS 0.2 1 25
+    scatter FL_FLY_SAGO_PALMS 0.0062 10 22 1 1
+    scatter FL_FLY_SAGO_WASHING 0.0062 9 16 1 1
+    scatter FL_FLY_CANOE_LANDING 0.0062 8 14 1 1
+    scatter FL_FLY_FISH_SMOKING 0.0062 8 14 1 1
+    scatter FL_FLY_WALLABIES 0.0062 9 20 1 1
+    scatter FL_FLY_RUSA_HERD 0.0062 12 22 1 1
+    landmark FL_FLY_BIG_STILT_VILLAGE 35 70
+    once 3
+    landmark FL_FLY_SAGO_GROVE 22 50
+    once 5
+    landmark FL_FLY_TERMITE_MOUND_FIELD 16 40
+    once 4
+    landmark FL_FLY_RIVER_BOAT 14 24
+    once 3
 
 place ACEH | ACEH | INDONESIA | TROPICAL | ACEH
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    land 5E9E44 52903A B0AC64
+    verge 9A905C
+    hills 8 2 1
+    ranges 3E6448 7E98A0 12
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    fields 0.6
+    p JUNGLE_TREE 0.12 12 130
+    p PALM 0.09 6 120
+    p BROADLEAF 0.05 12 140
+    c 3E7E34
+    p BANANA 0.03 5 40
+    p FLOWER_BUSH 0.03 4 25
+    c E0508A
+    p HOUSE 0.014 10 60
+    c 3E8A8A 9A3A2A
+    p MOSQUE 0.0012 25 90
+    p PALM 0.11 4 35
+    p BANANA 0.05 3 25
+    p BROADLEAF 0.04 5 40
+    c 4A8E36
+    p FENCE 0.05 3 8
+    p PALM 0.07 2 9
+    p SHRUB 0.08 2 9
+    c 3E8A34
+    scatter FL_ACH_COFFEE_DRYING 0.007 9 15 1 1
+    scatter FL_ACH_KUPI_STALL 0.007 8 12 1 1
+    scatter FL_ACH_NET_MENDING 0.007 9 16 1 1
+    scatter FL_ACH_KERBAU_WALLOW 0.007 10 20 1 1
+    scatter FL_ACH_NEW_VILLAGE_HOUSES 0.007 12 20 1 1
+    landmark FL_ACH_GRAND_MOSQUE 40 75
+    once 2
+    landmark FL_ACH_COFFEE_HILL 20 45
+    once 4
+    landmark FL_ACH_CARVED_GABLE_HOUSE 16 28
+    once 5
 
 place HALMAHERA | MALUKU SPICE ISLANDS | INDONESIA | TROPICAL | MALUKU
     sea 1 0 -2
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
-    drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.1
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.1 3 80
-    p FERN 0.12 1 20
-
-place SUMBA | SUMBA | INDONESIA | GOLDEN | EAST NUSA TENGGARA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
-
-place KELANTAN | KELANTAN | MALAYSIA | TROPICAL | KELANTAN
-    sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
-    drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
-
-place SABAH | SABAH EAST COAST | MALAYSIA | TROPICAL | SABAH
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    water 1A7A90
+    peak cone -12 13 12 3E5A40 FFFFFF 1 smoke
+    land 2E6A34 367240 58664A
+    verge 564C40
+    hills 18 6 4
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
     fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    p JUNGLE_TREE 0.12 10 120
+    p PALM 0.12 4 100
+    p JUNGLE_TREE 0.1 14 150
+    p BROADLEAF 0.06 10 90
+    c 1E5A2A
+    p FERN 0.1 2 20
+    p SHRUB 0.05 3 30
+    c 2E6A34
+    p HOUSE 0.016 9 60
+    c F0EEE4 7A5A34
+    p MOSQUE 0.0008 30 90
+    p CHURCH 0.0006 30 90
+    p PALM 0.1 3 30
+    p JUNGLE_TREE 0.07 8 40
+    scatter FL_MLK_CLOVE_MATS 0.0062 8 12 1 1
+    scatter FL_MLK_NUTMEG_TREE 0.0062 9 18 1 1
+    scatter FL_MLK_OUTRIGGERS 0.0062 10 18 1 1
+    scatter FL_MLK_SPICE_HAULERS 0.0062 8 12 1 1
+    scatter FL_MLK_BLACK_ROCKS 0.0062 9 18 1 1
+    scatter FL_MLK_STILT_JETTY 0.0062 10 18 1 1
+    landmark FL_MLK_CORAL_FORT 22 40
+    once 3
+    landmark FL_MLK_CLOVE_GROVE 11 24
+    once 6
+    landmark FL_MLK_VOLCANO_ISLET 170 230
+    once 2
+
+place SUMBA | SUMBA | INDONESIA | GOLDEN | EAST NUSA TENGGARA
+    land C6A64E B6964A CCB468
+    verge BC9A5C
+    hills 14 5 3
+    ranges A8904E 9AA0A8 7
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.15
+    p GRASS_TUFT 0.3 1 70
+    c D4B858
+    p ACACIA 0.012 20 180
+    p PALM 0.012 14 130
+    p SHRUB 0.035 4 90
+    c 7E8A3E
+    p HOUSE 0.006 14 60
+    c 8A6A44 8A7444
+    p HORSE 0.012 12 90
+    p ACACIA 0.02 7 60
+    p RANCH_FENCE 0.06 3 9
+    p SHRUB 0.04 3 30
+    c 8A8A40
+    p PALM 0.012 7 40
+    p ACACIA 0.02 4 16
+    scatter FL_SMB_STONE_SLABS 0.0065 9 16 1 1
+    scatter FL_SMB_IKAT_FRAME 0.0065 8 13 1 1
+    scatter FL_SMB_SANDAL_PONIES 0.0065 10 20 1 1
+    scatter FL_SMB_STONE_WALL_GATE 0.0065 8 12 1 1
+    scatter FL_SMB_WATER_CARRIERS 0.0065 8 12 1 1
+    scatter FL_SMB_LONTAR_PALMS 0.0065 10 22 1 1
+    landmark FL_SMB_PEAK_VILLAGE 24 45
+    once 3
+    landmark FL_SMB_GOLD_HILL 28 55
+    once 6
+    landmark FL_SMB_WHITE_SCARPS 18 36
+    once 4
+
+place KELANTAN | KELANTAN | MALAYSIA | TROPICAL | KELANTAN
+    sea 1 0 -2
+    land 7CB446 A4C25C DCCA92
+    verge D0BA8A
+    hills 1 0 0 0.3
+    drive 2 0.2 0.95 5
+    bends 0.25 0.25 0.1
+    fields 0.7
+    p PALM 0.1 5 120
+    p BROADLEAF 0.03 14 130
+    c 4E8E36
+    p BANANA 0.03 5 40
+    p SHRUB 0.06 3 30
+    c 5E9A3A
+    p HOUSE 0.018 9 60
+    c A86A3A B0482E
+    p MOSQUE 0.001 30 90
+    p PALM 0.13 4 35
+    p BANANA 0.04 3 25
+    p FENCE 0.05 3 8
+    p PALM 0.07 2 9
+    p FLOWER_BUSH 0.05 2 9
+    c D8405A
+    scatter FL_KEL_MOON_KITE_STAND 0.0062 9 14 1 1
+    scatter FL_KEL_GIANT_TOPS 0.0062 9 14 1 1
+    scatter FL_KEL_PROW_BOATS 0.0062 10 18 1 1
+    scatter FL_KEL_BATIK_YARD 0.0062 9 14 1 1
+    scatter FL_KEL_KUIH_STALL 0.0062 8 12 1 1
+    scatter FL_KEL_GELUGA_JARS 0.0062 10 18 1 1
+    landmark FL_KEL_KITE_FIELD 20 38
+    once 4
+    landmark FL_KEL_TIERED_ROOF_MOSQUE 22 40
+    once 3
+    landmark FL_KEL_PANEL_GABLE_HOUSE 13 22
+    once 5
+
+place SABAH | SABAH EAST COAST | MALAYSIA | TROPICAL | SABAH
+    sea 1 0 -2
+    water 1E9AA0
+    land 3A7030 4A8238 A86A3C
+    verge B06234
+    hills 14 5 3
+    ranges 2E5A3A 7A98A0 10
+    drive 2 0.2 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.6
+    p JUNGLE_TREE 0.2 9 130
+    p PALM 0.09 6 90
+    p JUNGLE_TREE 0.09 18 170
+    p BANANA 0.03 5 40
+    p MANGROVE 0.03 8 40
+    p FERN 0.08 2 20
+    p HOUSE 0.012 10 60
+    c 3A8AB0 9A5A3A
+    p MOSQUE 0.0008 30 90
+    p PALM 0.13 4 35
+    p BANANA 0.04 3 25
+    scatter FL_SBH_PALM_BUNCHES 0.0062 8 13 1 1
+    scatter FL_SBH_PROBOSCIS_TREE 0.0062 10 20 1 1
+    scatter FL_SBH_SEAWEED_RACKS 0.0062 9 14 1 1
+    scatter FL_SBH_LEPA_SAILS 0.0062 10 18 1 1
+    scatter FL_SBH_TEA_SLOPE_BED 0.0062 9 16 1 1
+    scatter FL_SBH_FRUIT_STALL 0.0062 8 12 1 1
+    landmark FL_SBH_WATER_VILLAGE 24 45
+    once 3
+    landmark FL_SBH_KINABATANGAN_TREES 22 55
+    once 5
+    landmark FL_SBH_LIMESTONE_CAVE_HILL 80 150
+    once 2

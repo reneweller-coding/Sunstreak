@@ -1,0 +1,2093 @@
+# The new regions of Papua New Guinea, Indonesia and Malaysia (package R26 of work/colour/99-fill.md): their village houses,
+# landmarks, roadside things and vehicles. The places name them; see data/places/98-land-26-islands-southeast-asia.txt.
+
+# ---- New Britain ---------------------------------------------------------------------------------------------
+
+shape FL_NBR_PUMICE_HOUSE
+    # A village house of East New Britain on short posts: walls of painted boards over a woven bamboo apron, a tin roof, a rain tank at the corner.
+    tube -2.4 0 -3.4 -2.4 0.7 -3.4 0.11 5 6A5A48
+    tube -2.4 0 0 -2.4 0.7 0 0.11 5 6A5A48
+    tube -2.4 0 3.4 -2.4 0.7 3.4 0.11 5 6A5A48
+    tube 2.4 0 -3.4 2.4 0.7 -3.4 0.11 5 6A5A48
+    tube 2.4 0 0 2.4 0.7 0 0.11 5 6A5A48
+    tube 2.4 0 3.4 2.4 0.7 3.4 0.11 5 6A5A48
+    box 0 0.78 0 2.7 0.09 3.8 8A7458
+    box 0 1.2 0 2.55 0.38 3.6 B89A64
+    box 0 2.25 0 2.55 0.68 3.6 A
+    gable 0 2.93 0 2.55 3.6 1.4 0.55 B A
+    box 2.58 2.15 -2.2 0.03 0.53 0.63 F0ECE0
+    box 2.6 2.15 -2.2 0.03 0.45 0.55 34444C
+    box 2.58 2.15 2.2 0.03 0.53 0.63 F0ECE0
+    box 2.6 2.15 2.2 0.03 0.45 0.55 34444C
+    box 2.58 1.85 0 0.03 1 0.55 5A4030
+    box 3.6 0.09 0 0.12 0.04 0.5 7A6248
+    box 3.4 0.26 0 0.12 0.04 0.5 7A6248
+    box 3.2 0.42 0 0.12 0.04 0.5 7A6248
+    box 3 0.59 0 0.12 0.04 0.5 7A6248
+    box 2.8 0.77 0 0.12 0.04 0.5 7A6248
+    tube 3.7 0 -0.5 2.7 0.85 -0.5 0.05 4 7A6248
+    tube 3.7 0 0.5 2.7 0.85 0.5 0.05 4 7A6248
+    cyl 1.4 0 4.7 0.75 0.75 1.7 10 4A7A5A
+    cyl 1.4 1.7 4.7 0.78 0.3 0.25 10 5A8A6A
+    blob 2.8 0.24 -3.64 0.35 0.3 0.35 C83A4A 0.6 leafy
+    blob 2.95 0.22 -2.71 0.31 0.27 0.31 C83A4A 0.6 leafy
+    blob 2.86 0.32 -1.96 0.45 0.39 0.45 C83A4A 0.6 leafy
+    blob 2.8 0.23 -1.33 0.33 0.28 0.33 C83A4A 0.6 leafy
+
+shape FL_NBR_COCOA_DRYER
+    # A village cocoa and copra dryer: a long shed with a rusty tin roof, a firebox with a tall smoke pipe, trays of beans pulled out on rails.
+    tube -1.5 0 -2.6 -1.5 2.4 -2.6 0.11 5 6A5038
+    tube -1.5 0 0 -1.5 2.4 0 0.11 5 6A5038
+    tube -1.5 0 2.6 -1.5 2.4 2.6 0.11 5 6A5038
+    tube 1.5 0 -2.6 1.5 2.4 -2.6 0.11 5 6A5038
+    tube 1.5 0 0 1.5 2.4 0 0.11 5 6A5038
+    tube 1.5 0 2.6 1.5 2.4 2.6 0.11 5 6A5038
+    box 0 1 0 1.5 0.5 2.6 8A6A48
+    gable 0 2.4 0 1.6 2.7 0.8 0.4 9A5A3A 8A6A48
+    box -0.6 0.35 -2.9 0.7 0.35 0.35 4A3A34
+    tube -0.6 0.5 -3.1 -0.6 4.2 -3.1 0.18 7 3A3430
+    tube 1.5 0.75 -1.8 3.6 0.75 -1.8 0.05 4 5A4030
+    tube 1.5 0.75 1.8 3.6 0.75 1.8 0.05 4 5A4030
+    box 2.6 0.85 0 0.95 0.07 1.9 A8845A
+    box 2.6 0.95 0 0.85 0.03 1.8 6A3418
+    tube 3.5 0 -1.8 3.5 0.75 -1.8 0.06 4 5A4030
+    tube 3.5 0 1.8 3.5 0.75 1.8 0.06 4 5A4030
+    person 3.9 0 0.4 180 stoop man top tshirt B8403A bottom shorts 3A3A4A
+    cyl 2.2 0 3.3 0.32 0.28 0.7 7 C8B48A
+    cyl 2.9 0 3 0.3 0.26 0.62 7 B8A078
+
+shape FL_NBR_COCOA_POD_HEAP
+    # Cacao under shade trees beside the road: red, orange and yellow pods heaped on leaves, two growers splitting them.
+    box 0 0.03 0 1.2 0.03 1.8 4A6A2A
+    blob -0.4 0.2 -0.6 0.2 0.18 0.3 B8401E 0.2 plain
+    blob 0 0.2 -0.3 0.2 0.18 0.3 E08A1E 0.2 plain
+    blob 0.45 0.2 -0.5 0.2 0.18 0.3 D8B428 0.2 plain
+    blob -0.2 0.2 0.2 0.2 0.18 0.3 C8501E 0.2 plain
+    blob 0.3 0.2 0.3 0.2 0.18 0.3 A8321E 0.2 plain
+    blob -0.5 0.22 0.6 0.2 0.18 0.3 E0A020 0.2 plain
+    blob 0.05 0.45 -0.3 0.2 0.18 0.3 C8421E 0.2 plain
+    blob 0.1 0.2 0.8 0.2 0.18 0.3 D8B428 0.2 plain
+    blob -0.15 0.45 0.15 0.2 0.18 0.3 E08A1E 0.2 plain
+    tube -2.2 0 -2.2 -2.2 2.6 -2.2 0.15 5 5A4030
+    blob -2.2 3.22 -2.2 1.4 1.12 1.4 2E6A2A 0.6 leafy
+    tube -2.4 0 2.4 -2.4 2.3 2.4 0.14 5 5A4030
+    blob -2.4 2.87 2.4 1.3 1.04 1.3 3A7A2C 0.6 leafy
+    blob -2.1 1.4 -2 0.14 0.22 0.14 D87A1E 0.2 plain
+    blob -2.3 1.7 2.6 0.14 0.22 0.14 B8401E 0.2 plain
+    blob -2 0.9 2.3 0.14 0.22 0.14 D8B428 0.2 plain
+    person 1.2 0 -0.6 180 crouch woman top shirt 2A8AC8 bottom longskirt 8A2A4A
+    person -1 0 1.5 30 sit man top tshirt E8E4D8 bottom shorts 2A2A34 seat 0.3
+
+shape FL_NBR_PUMICE_BANK
+    # A cutting of pale grey pumice and ash beds, young ferns and vines creeping over the top.
+    blob -1.44 0.28 -2.7 1.06 0.46 1.04 A8A298 0.45 plain
+    blob -1.54 0.28 -1.62 1.21 0.42 0.97 8E8880 0.45 plain
+    blob -1.03 0.28 -0.02 1.21 0.45 1.05 8E8880 0.45 plain
+    blob -1.49 0.28 1.43 1.22 0.45 1.07 A8A298 0.45 plain
+    blob -1.21 0.28 2.48 1.19 0.46 0.98 8E8880 0.45 plain
+    blob -1.8 0.83 -2.29 1.09 0.48 0.99 7A746C 0.45 plain
+    blob -1.42 0.83 -1.03 1.07 0.48 0.92 A8A298 0.45 plain
+    blob -1.3 0.83 0.19 0.97 0.41 0.88 A8A298 0.45 plain
+    blob -1.29 0.83 1.21 1.14 0.43 0.93 7A746C 0.45 plain
+    blob -1.6 0.83 2.4 1.13 0.46 1 A8A298 0.45 plain
+    blob -1.68 1.38 -2.04 1.22 0.51 0.86 B4AEA2 0.45 plain
+    blob -1.97 1.38 -0.95 1.25 0.5 0.85 7A746C 0.45 plain
+    blob -1.67 1.38 -0.13 1.21 0.46 0.8 7A746C 0.45 plain
+    blob -2.02 1.38 1.27 1.26 0.41 0.88 B4AEA2 0.45 plain
+    blob -1.83 1.38 2.07 1.03 0.48 0.89 7A746C 0.45 plain
+    blob -2.28 1.93 -1.94 0.95 0.48 0.72 8E8880 0.45 plain
+    blob -1.82 1.93 -0.8 1.1 0.51 0.72 B4AEA2 0.45 plain
+    blob -2.26 1.93 0.04 0.95 0.42 0.73 B4AEA2 0.45 plain
+    blob -1.97 1.93 0.86 0.95 0.49 0.72 8E8880 0.45 plain
+    blob -1.77 1.93 2.14 1.06 0.45 0.75 B4AEA2 0.45 plain
+    blob 0.4 0.27 -2.6 0.6 0.39 0.66 9A948A 0.9 plain
+    blob -0.22 0.08 -2.82 0.22 0.16 0.22 9A948A 0.9 plain
+    blob -0.28 0.07 -2.81 0.21 0.15 0.21 B0AA9E 0.9 plain
+    blob 0.87 0.12 -2.03 0.35 0.24 0.35 9A948A 0.9 plain
+    blob 0.46 0.08 -3.08 0.22 0.15 0.22 B0AA9E 0.9 plain
+    blob 0.5 0.23 2.4 0.5 0.33 0.55 8A847C 0.9 plain
+    blob 0.34 0.08 1.75 0.22 0.15 0.22 8A847C 0.9 plain
+    blob -0.14 0.1 2.41 0.28 0.2 0.28 A8A298 0.9 plain
+    blob -0.04 0.1 2.5 0.28 0.2 0.28 8A847C 0.9 plain
+    blob -0.1 0.08 2.18 0.24 0.17 0.24 A8A298 0.9 plain
+    blob -1.58 2.35 -2.48 0.58 0.5 0.58 3E7A2E 0.6 leafy
+    blob -1.49 2.35 -1.49 0.62 0.52 0.62 3E7A2E 0.6 leafy
+    blob -1.63 2.35 -0.03 0.67 0.57 0.67 3E7A2E 0.6 leafy
+    blob -1.83 2.35 0.81 0.54 0.46 0.54 3E7A2E 0.6 leafy
+    blob -1.84 2.35 1.86 0.42 0.35 0.42 3E7A2E 0.6 leafy
+
+shape FL_NBR_HARBOUR_CANOES
+    # Outrigger canoes drawn up on grey volcanic sand, nets and paddles by a fisher.
+    box 0 0.02 0 2.6 0.02 4.5 6E6862
+    hull -0.6 0.1 -0.4 0.23 2.32 -0.6 0.55 -0.4 0.38 2.9 2A6A9A
+    box -0.6 0.54 -0.5 0.27 0.02 2.03 4A3424
+    hull 1.4 0.1 0.8 0.2 1.92 1.4 0.55 0.8 0.34 2.4 B8402E
+    box 1.4 0.54 0.7 0.24 0.02 1.68 4A3424
+    tube -0.6 0.5 -1.3 -2.2 0.3 -1.3 0.05 4 6A5038
+    tube -0.6 0.5 0.7 -2.2 0.3 0.7 0.05 4 6A5038
+    tube -2.2 0.25 -2 -2.2 0.25 1.6 0.1 5 8A7458
+    person 0.4 0 -3.2 40 stoop man top sleeveless E8C040 bottom shorts 3A4A5A
+    blob 0.8 0.2 -3.6 0.45 0.2 0.45 3A8A8A 0.7 plain
+    tube -2.4 0 3.8 -2.4 2.8 3.8 0.17 5 5A4030
+    blob -2.4 3.46 3.8 1.5 1.2 1.5 2E6A30 0.6 leafy
+
+shape FL_NBR_MARKET_TABLE
+    # A roadside table under a blue tarpaulin: piles of bananas, green drinking coconuts, betel and leafy greens.
+    tube -0.9 0 -1.5 -0.9 2.2 -1.5 0.05 4 7A6248
+    tube -0.9 0 1.5 -0.9 2.2 1.5 0.05 4 7A6248
+    tube 0.9 0 -1.5 0.9 2.2 -1.5 0.05 4 7A6248
+    tube 0.9 0 1.5 0.9 2.2 1.5 0.05 4 7A6248
+    box 0 2.25 0 1.2 0.04 1.8 2A6AB0
+    box 0 0.75 0 0.55 0.05 1.4 8A6A40
+    box 0 0.37 -1.2 0.4 0.37 0.06 5A4028
+    box 0 0.37 1.2 0.4 0.37 0.06 5A4028
+    blob 0.1 0.95 -1 0.18 0.14 0.2 8AAA30 0.2 plain
+    blob 0.1 0.95 -0.7 0.18 0.14 0.2 8AAA30 0.2 plain
+    blob 0.1 0.95 -0.4 0.18 0.14 0.2 8AAA30 0.2 plain
+    blob 0 0.95 0.2 0.35 0.16 0.3 E0C030 0.5 plain
+    blob 0 0.93 0.95 0.32 0.14 0.35 3A7A2A 0.7 plain
+    person -0.9 0 0.2 0 sit woman top shirt D85A8A bottom longskirt 2A5A7A seat 0.45
+    person 1.3 0 -0.6 180 stand man top shirt 5A8A4A bottom shorts 2A2A30 carry bag
+
+shape FL_NBR_COCOA_UTE
+    # A white utility truck loaded with sacks of dry cocoa beans, two men riding on top.
+    home place:NEW_BRITAIN
+    carbody pickup D8D8D0
+    blob -0.35 1.2 -1.1 0.34 0.28 0.45 C0A474 0.25 plain
+    blob 0.35 1.2 -1.2 0.34 0.28 0.45 B0945E 0.25 plain
+    blob 0 1.2 -1.8 0.34 0.28 0.45 C8AE80 0.25 plain
+    blob 0 1.6 -1.5 0.4 0.26 0.5 B89C6A 0.25 plain
+    person -0.4 1 -2 180 sit man top tshirt C83A2A bottom shorts 2A2A34 seat 0.7
+    drives 9 country pace 0.6
+
+shape FL_NBR_SMOKING_CONE
+    # A young volcano of the harbour: a bare grey and rust cone with a ragged crater, ash gullies and green bush creeping up its foot, a thin cloud of steam.
+    cyl 0 -3 0 34 20 14 13 6E685E
+    cyl 0 11 0 20 9 12 13 7E766C
+    cyl 0 23 0 9 6 3 11 8A6A50
+    cyl 0 25.6 0 4.2 4.6 0.6 11 3A342E
+    tube 29.4 1 5.96 8.6 22 2.66 0.8 3 5A544C
+    tube 8.02 1 28.91 1.53 22 8.87 0.8 3 5A544C
+    tube -24.03 1 17.95 -7.71 22 4.64 0.8 3 5A544C
+    tube -21.78 1 -20.63 -5.88 22 -6.81 0.8 3 5A544C
+    tube 14.06 1 -26.5 4.99 22 -7.49 0.8 3 5A544C
+    blob 6.58 24.5 3.6 2.4 1.6 2.4 8A6A50 0.8 plain
+    blob -4.41 24.5 6.06 2.4 1.6 2.4 8A6A50 0.8 plain
+    blob -3.01 24.5 -6.87 2.4 1.6 2.4 8A6A50 0.8 plain
+    blob 1 29 0 3.2 2.6 3.2 D8D8D4 0.8 plain
+    blob 3 33 1 4.4 3 4.4 E4E4E0 0.8 plain
+    blob 7 37 2 5.6 3 5.6 ECECE8 0.8 plain
+    blob 31.37 2.37 -5.27 4.31 3.23 4.31 2E6A2A 0.8 leafy
+    blob 27.28 1.71 11.75 3.11 2.33 3.11 2E6A2A 0.8 leafy
+    blob 34.15 1.94 12.05 3.53 2.65 3.53 2E6A2A 0.8 leafy
+    blob 18.68 2.28 25.04 4.14 3.11 4.14 2E6A2A 0.8 leafy
+    blob 14.13 2.82 31.38 5.13 3.85 5.13 2E6A2A 0.8 leafy
+    blob 5.52 1.71 33.11 3.1 2.33 3.1 2E6A2A 0.8 leafy
+    blob 4.25 1.66 32.35 3.02 2.26 3.02 2E6A2A 0.8 leafy
+    blob -13.22 2.84 33.41 5.15 3.87 5.15 2E6A2A 0.8 leafy
+    blob -14.38 2.73 32.5 4.96 3.72 4.96 2E6A2A 0.8 leafy
+    blob -25.35 1.75 16.17 3.19 2.39 3.19 2E6A2A 0.8 leafy
+    blob -32.81 2.22 7.55 4.04 3.03 4.04 2E6A2A 0.8 leafy
+    blob -30.57 2.15 8.52 3.91 2.93 3.91 2E6A2A 0.8 leafy
+    blob -34.21 2.87 -1.83 5.22 3.91 5.22 2E6A2A 0.8 leafy
+    blob -30.38 2.99 -13.79 5.44 4.08 5.44 2E6A2A 0.8 leafy
+    blob -26.61 2.95 -22.49 5.37 4.03 5.37 2E6A2A 0.8 leafy
+    blob -21.66 1.91 -26.44 3.47 2.6 3.47 2E6A2A 0.8 leafy
+    blob -21.64 1.7 -29.17 3.1 2.32 3.1 2E6A2A 0.8 leafy
+    blob -15.63 2.73 -26.21 4.96 3.72 4.96 2E6A2A 0.8 leafy
+    blob -4.41 2.68 -28.93 4.88 3.66 4.88 2E6A2A 0.8 leafy
+    blob 11.21 1.68 -29.75 3.05 2.29 3.05 2E6A2A 0.8 leafy
+    blob 22.44 2.98 -26.86 5.41 4.06 5.41 2E6A2A 0.8 leafy
+    blob 20.9 1.72 -22.75 3.13 2.35 3.13 2E6A2A 0.8 leafy
+    blob 25.65 2.18 -19.48 3.97 2.98 3.97 2E6A2A 0.8 leafy
+    blob 26.91 2.82 -18.64 5.13 3.85 5.13 2E6A2A 0.8 leafy
+    blob 24.82 2.11 -4.74 3.83 2.87 3.83 3A7A30 0.8 leafy
+    blob 30.43 1.4 5.11 2.55 1.91 2.55 3A7A30 0.8 leafy
+    blob 15.18 1.61 23 2.93 2.19 2.93 3A7A30 0.8 leafy
+    blob 9.91 1.98 23.75 3.59 2.7 3.59 3A7A30 0.8 leafy
+    blob 1.72 1.42 30.33 2.58 1.94 2.58 3A7A30 0.8 leafy
+    blob -14.72 1.27 25.57 2.3 1.73 2.3 3A7A30 0.8 leafy
+    blob -20.34 1.77 18.77 3.22 2.41 3.22 3A7A30 0.8 leafy
+    blob -27.53 1.84 2.78 3.34 2.51 3.34 3A7A30 0.8 leafy
+    blob -19.49 1.73 -15.74 3.15 2.36 3.15 3A7A30 0.8 leafy
+    blob -10.1 1.64 -28.2 2.98 2.23 2.98 3A7A30 0.8 leafy
+    blob -5.33 1.88 -25.82 3.41 2.56 3.41 3A7A30 0.8 leafy
+    blob 3.48 2.02 -29.18 3.68 2.76 3.68 3A7A30 0.8 leafy
+    blob 12.15 1.84 -27.89 3.34 2.51 3.34 3A7A30 0.8 leafy
+    blob 24.88 1.65 -6.08 3.01 2.25 3.01 3A7A30 0.8 leafy
+
+shape FL_NBR_PUMICE_CLIFF
+    # Cliffs of layered grey pumice the eruptions laid down, cut by gullies, with jungle on their backs.
+    blob -2.55 1.05 -9.44 3.55 1.81 3.6 9E988C 0.45 plain
+    blob -2.51 1.05 -4.16 3.65 1.78 3.87 7E786E 0.45 plain
+    blob -2.09 1.05 -0.01 3.63 1.86 3.6 7E786E 0.45 plain
+    blob -2.53 1.05 4.2 3.72 1.68 4.19 9E988C 0.45 plain
+    blob -2.24 1.05 9.6 3.71 1.93 3.58 7E786E 0.45 plain
+    blob -2.64 3.15 -9.7 4.19 1.65 3.68 6E685E 0.45 plain
+    blob -2.88 3.15 -4.45 4.48 1.76 3.31 9E988C 0.45 plain
+    blob -3.75 3.15 0.84 3.99 1.59 3.84 9E988C 0.45 plain
+    blob -2.72 3.15 5.17 4.46 1.63 3.45 6E685E 0.45 plain
+    blob -2.12 3.15 8.77 4.32 1.55 3.67 9E988C 0.45 plain
+    blob -3.36 5.25 -7.76 4.41 1.72 3.02 A8A296 0.45 plain
+    blob -4.46 5.25 -4.22 4.01 1.54 3.44 6E685E 0.45 plain
+    blob -3.75 5.25 0.34 3.66 1.61 2.91 6E685E 0.45 plain
+    blob -4.07 5.25 3.87 3.91 1.67 3.4 A8A296 0.45 plain
+    blob -2.98 5.25 7.97 3.88 1.58 3.3 6E685E 0.45 plain
+    blob -3.69 7.35 -8.04 4.32 1.64 2.59 8E887C 0.45 plain
+    blob -4.11 7.35 -4.04 3.6 1.69 2.7 A8A296 0.45 plain
+    blob -4.82 7.35 -0.08 3.9 1.76 2.73 A8A296 0.45 plain
+    blob -5.45 7.35 3.17 3.53 1.73 2.77 8E887C 0.45 plain
+    blob -4.02 7.35 7.6 4.25 1.92 2.61 A8A296 0.45 plain
+    blob -6.49 9.45 -7.13 3.86 1.75 2.61 7E786E 0.45 plain
+    blob -5.82 9.45 -2.71 3.4 1.86 2.36 8E887C 0.45 plain
+    blob -4.77 9.45 -0.62 4.56 1.83 2.72 8E887C 0.45 plain
+    blob -5.36 9.45 2.9 4.56 1.7 2.3 7E786E 0.45 plain
+    blob -5.31 9.45 6.65 3.97 1.58 2.32 8E887C 0.45 plain
+    blob 1.6 1.6 -10 1.6 2.6 1.3 948E82 0.6 plain
+    blob 1.6 1.6 -3.5 1.6 2.6 1.3 948E82 0.6 plain
+    blob 1.6 1.6 4 1.6 2.6 1.3 948E82 0.6 plain
+    blob 1.6 1.6 10.5 1.6 2.6 1.3 948E82 0.6 plain
+    blob -4.17 10.6 -7.94 1.55 1.32 1.55 2E6A2A 0.6 leafy
+    blob -4.07 10.6 -6.08 1.73 1.47 1.73 2E6A2A 0.6 leafy
+    blob -4.03 10.6 -3.6 1.31 1.11 1.31 2E6A2A 0.6 leafy
+    blob -3.84 10.6 -1.47 1.64 1.39 1.64 2E6A2A 0.6 leafy
+    blob -3.78 10.6 0.94 1.81 1.54 1.81 2E6A2A 0.6 leafy
+    blob -4.23 10.6 3.43 2.1 1.79 2.1 2E6A2A 0.6 leafy
+    blob -4.19 10.6 5.49 1.4 1.19 1.4 2E6A2A 0.6 leafy
+    blob 2.34 0.62 -12.14 0.88 0.75 0.88 3E7A30 0.6 leafy
+    blob 2.4 0.47 -8.38 0.68 0.58 0.68 3E7A30 0.6 leafy
+    blob 2.46 0.65 -6.09 0.92 0.79 0.92 3E7A30 0.6 leafy
+    blob 2.38 0.69 -2.87 0.99 0.84 0.99 3E7A30 0.6 leafy
+    blob 2.21 0.55 -0.24 0.78 0.66 0.78 3E7A30 0.6 leafy
+    blob 2.54 0.66 3.23 0.94 0.8 0.94 3E7A30 0.6 leafy
+    blob 2.3 0.5 6.68 0.72 0.61 0.72 3E7A30 0.6 leafy
+    blob 2.19 0.61 9.83 0.86 0.74 0.86 3E7A30 0.6 leafy
+    tube -6 0 5 -5.6 13 5 0.17 5 8A7458
+    fronds -5.6 13 5 9 4.42 1 3A7A2C
+    tube -5 0 -7 -4.6 12 -7 0.17 5 8A7458
+    fronds -4.6 12 -7 9 4.08 1 34702A
+
+shape FL_NBR_HARBOUR_WHARF
+    # A timber wharf of the harbour: a jetty on black piles, a small white and blue work boat tied up, stacked sacks and drums.
+    box 2 0.02 0 7 0.02 11 2E7A8A water
+    tube 0 0 -7 0 1.2 -7 0.22 6 3A2E24
+    tube 0 0 -3.5 0 1.2 -3.5 0.22 6 3A2E24
+    tube 0 0 0 0 1.2 0 0.22 6 3A2E24
+    tube 0 0 3.5 0 1.2 3.5 0.22 6 3A2E24
+    tube 0 0 7 0 1.2 7 0.22 6 3A2E24
+    tube 3 0 -7 3 1.2 -7 0.22 6 3A2E24
+    tube 3 0 -3.5 3 1.2 -3.5 0.22 6 3A2E24
+    tube 3 0 0 3 1.2 0 0.22 6 3A2E24
+    tube 3 0 3.5 3 1.2 3.5 0.22 6 3A2E24
+    tube 3 0 7 3 1.2 7 0.22 6 3A2E24
+    box 1.5 1.3 0 1.9 0.14 7.8 8A7458
+    hull 6 0.1 0 1.3 4.2 6 1.6 0 1.7 5.4 2A5A9A
+    box 6 1.6 0 1.6 0.06 4.4 C8C0B0
+    box 6 2.5 -2 1.2 0.9 1.6 E8E8E0
+    box 6 3.5 -2 1.4 0.1 1.8 2A5A9A
+    tube 6 1.6 1.5 6 5.2 1.5 0.07 4 5A4030
+    cyl 0.6 1.44 -5 0.35 0.35 0.9 8 B8402E
+    cyl 0.6 1.44 -4.2 0.35 0.35 0.9 8 2A6A4A
+    cyl 0.6 1.44 4 0.35 0.35 0.9 8 3A5A8A
+    blob 1.8 1.8 2.2 0.7 0.4 1.1 C0A474 0.3 plain
+    person 0.8 1.44 0.6 90 walk man top tshirt E8A030 bottom shorts 2A2A30 carry bundle
+    tube -3 0 -9 -2.6 9 -9 0.17 5 8A7458
+    fronds -2.6 9 -9 9 3.06 1 3A7A2C
+    tube -3.5 0 9 -3.1 8 9 0.17 5 8A7458
+    fronds -3.1 8 9 9 2.72 1 34702A
+
+# ---- Fly River -----------------------------------------------------------------------------------------------
+
+shape FL_FLY_LONG_HOUSE
+    # A long house of the middle Fly on tall posts: walls of sago leaf stalks, a long low roof of sago thatch, a ladder to the porch.
+    tube -2 0 -4 -2 1.9 -4 0.11 5 5A4636
+    tube -2 0 -2 -2 1.9 -2 0.11 5 5A4636
+    tube -2 0 0 -2 1.9 0 0.11 5 5A4636
+    tube -2 0 2 -2 1.9 2 0.11 5 5A4636
+    tube -2 0 4 -2 1.9 4 0.11 5 5A4636
+    tube 2 0 -4 2 1.9 -4 0.11 5 5A4636
+    tube 2 0 -2 2 1.9 -2 0.11 5 5A4636
+    tube 2 0 0 2 1.9 0 0.11 5 5A4636
+    tube 2 0 2 2 1.9 2 0.11 5 5A4636
+    tube 2 0 4 2 1.9 4 0.11 5 5A4636
+    box 0 1.95 0 2.4 0.09 4.5 8A7050
+    box 0 2.75 -0.6 2 0.72 3.6 A
+    box 2.02 2.75 -3.8 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 -3.25 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 -2.7 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 -2.15 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 -1.6 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 -1.05 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 -0.5 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 0.05 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 0.6 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 1.15 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 1.7 0.02 0.72 0.04 6A5034
+    box 2.02 2.75 2.25 0.02 0.72 0.04 6A5034
+    gable 0 3.47 0 2.3 4.4 1.5 0.6 B A
+    box 0 5.02 0 0.14 0.08 4.6 5A4830
+    box 2.04 2.6 -0.6 0.03 0.55 0.5 2A2018
+    box 3.57 0.2 3.2 0.16 0.04 0.5 6A5236
+    box 3.31 0.6 3.2 0.16 0.04 0.5 6A5236
+    box 3.05 1 3.2 0.16 0.04 0.5 6A5236
+    box 2.79 1.4 3.2 0.16 0.04 0.5 6A5236
+    box 2.53 1.8 3.2 0.16 0.04 0.5 6A5236
+    tube 3.7 0 2.7 2.4 2 2.7 0.05 4 6A5236
+    tube 3.7 0 3.7 2.4 2 3.7 0.05 4 6A5236
+    tube 2.3 2 1.2 2.3 3.4 1.2 0.06 4 5A4636
+    tube 2.3 2 4.3 2.3 3.4 4.3 0.06 4 5A4636
+
+shape FL_FLY_SAGO_PALMS
+    # A stand of sago palms in the wet ground: thick trunks and great upright fronds.
+    tube 0 0 -2.2 0.2 4.6 -2.2 0.17 5 6A5A44
+    fronds 0.2 4.6 -2.2 9 1.56 1 5A8A2E
+    tube -1.2 0 0.3 -1.5 6 0.3 0.17 5 5E5040
+    fronds -1.5 6 0.3 9 2.04 1 4E7E2A
+    tube 0.4 0 2.4 0.7 3.6 2.4 0.17 5 6A5A44
+    fronds 0.7 3.6 2.4 9 1.22 1 6A9634
+    blob 0.6 0.6 -1.2 0.9 0.8 0.9 5E8A2C 0.8 leafy
+    blob -0.8 0.6 1.6 0.9 0.8 0.9 5E8A2C 0.8 leafy
+    blob 0.9 0.6 3.2 0.9 0.8 0.9 5E8A2C 0.8 leafy
+    blob -1.4 0.6 -2.8 0.9 0.8 0.9 5E8A2C 0.8 leafy
+
+shape FL_FLY_SAGO_WASHING
+    # Sago being made: a split trunk, a trough of palm bases where the pith is washed, a woman kneading it.
+    tube -1.2 0.35 -2.6 -1.2 0.35 1.2 0.38 9 6A5238
+    box -1.2 0.72 -0.7 0.24 0.04 1.8 E8D8B0
+    tube 0.2 1.1 -0.4 0.6 0.55 1.8 0.22 7 7A8A34
+    tube 0.6 0.5 1.8 1 0.25 3 0.26 7 8A6A3A
+    tube 0.2 0 -0.4 0.2 1.1 -0.4 0.05 4 5A4636
+    tube 0.6 0 1.8 0.6 0.55 1.8 0.05 4 5A4636
+    blob 1 0.45 3 0.28 0.12 0.5 F0E8D8 0.3 plain
+    person -0.4 0 0.2 0 stoop woman top shirt C85A3A bottom longskirt 3A5A4A
+    person -2 0 -1.2 0 bend man top sleeveless 5A6A4A bottom shorts 2A2A30
+    tube -2.8 0 2.6 -2.4 4 2.6 0.17 5 8A7458
+    fronds -2.4 4 2.6 9 1.36 1 5A8A2E
+
+shape FL_FLY_CANOE_LANDING
+    # Long dugout canoes poled up to a landing of logs among the reeds, a paddler standing in the stern.
+    box 0.4 0.03 0 2.2 0.03 5 6E6040 water
+    hull -0.3 0.05 -0.5 0.2 3.52 -0.3 0.5 -0.5 0.34 4.4 5E4A34
+    box -0.3 0.49 -0.6 0.24 0.02 3.08 3A2A1E
+    hull 1.4 0.05 0.6 0.18 3.04 1.4 0.5 0.6 0.3 3.8 6E563A
+    box 1.4 0.49 0.5 0.21 0.02 2.66 3A2A1E
+    tube -2 0.15 -3 -2 0.15 3 0.16 6 6A5034
+    person -0.3 0.45 -3.2 90 stand man top tshirt D8402A bottom shorts 2A2A34 hand 0.3 2.2 -3.0
+    tube 0.3 2.3 -3 -0.8 0.1 -3.4 0.03 3 8A7050
+    blob -2.3 0.5 -4.2 0.35 0.7 0.35 8AA040 0.9 leafy
+    blob -2.6 0.5 4 0.35 0.7 0.35 8AA040 0.9 leafy
+    blob 2.4 0.5 -3.6 0.35 0.7 0.35 8AA040 0.9 leafy
+    blob 2.6 0.5 3.4 0.35 0.7 0.35 8AA040 0.9 leafy
+    blob -1.9 0.5 5 0.35 0.7 0.35 8AA040 0.9 leafy
+
+shape FL_FLY_FISH_SMOKING
+    # Fish of the floodplain smoking on a rack of sticks over a low fire under a thatch cover.
+    tube -0.8 0 -1.3 -0.8 2.1 -1.3 0.06 4 5A4636
+    tube -0.8 0 1.3 -0.8 2.1 1.3 0.06 4 5A4636
+    tube 0.8 0 -1.3 0.8 2.1 -1.3 0.06 4 5A4636
+    tube 0.8 0 1.3 0.8 2.1 1.3 0.06 4 5A4636
+    gable 0 2.1 0 1 1.6 0.7 0.2 9A8450 8A7444
+    box 0 1 0 0.8 0.03 1.3 6A5034
+    tube -0.6 1.1 -0.9 0.6 1.1 -0.9 0.07 5 B8884A
+    tube -0.6 1.1 -0.5 0.6 1.1 -0.5 0.07 5 B8884A
+    tube -0.6 1.1 -0.1 0.6 1.1 -0.1 0.07 5 B8884A
+    tube -0.6 1.1 0.3 0.6 1.1 0.3 0.07 5 B8884A
+    tube -0.6 1.1 0.7 0.6 1.1 0.7 0.07 5 B8884A
+    tube -0.6 1.1 1.05 0.6 1.1 1.05 0.07 5 B8884A
+    box 0 0.1 0 0.4 0.1 0.65 3A3430
+    spire 0 0.18 0.1 0.18 0.45 6 E87020
+    person 1.6 0 -0.4 180 squat woman top shirt 2A7A9A bottom longskirt 8A3A2A
+    person 1.5 0 1.5 200 sit child top tshirt E8C040 bottom shorts 3A3A44 seat 0.3
+
+shape FL_FLY_WALLABIES
+    # Wallabies of the grassland sitting up and grazing among tussocks.
+    animal wallaby 0 0 -2.2 20 sit
+    animal wallaby 0.8 0 0.6 -60 graze
+    animal wallaby -1.2 0 2.6 100 stand
+    blob 1.4 0.25 -1 0.45 0.35 0.45 B8A85A 0.9 leafy
+    blob -1 0.25 -0.6 0.45 0.35 0.45 B8A85A 0.9 leafy
+    blob 0.4 0.25 3.4 0.45 0.35 0.45 B8A85A 0.9 leafy
+    blob -1.8 0.25 1.4 0.45 0.35 0.45 B8A85A 0.9 leafy
+    blob 1.2 0.25 2 0.45 0.35 0.45 B8A85A 0.9 leafy
+
+shape FL_FLY_RUSA_HERD
+    # A herd of rusa deer standing in the flooded grass, egrets beside them.
+    animal stag 0 0 0 30 stand coat 6A5238
+    animal deer -1.6 0 -2.8 -20 graze coat 75583A
+    animal deer 0.9 0 3 80 graze coat 6E5436
+    animal egret 1.8 0 -1.4 10 stand
+    animal egret -0.6 0 4.6 -40 graze
+    blob 1.5 0.3 1.2 0.5 0.45 0.5 8EA040 0.9 leafy
+    blob -2.2 0.3 0.4 0.5 0.45 0.5 8EA040 0.9 leafy
+    blob -0.8 0.3 -4.2 0.5 0.45 0.5 8EA040 0.9 leafy
+    blob 1.6 0.3 -3.4 0.5 0.45 0.5 8EA040 0.9 leafy
+    blob -1.8 0.3 3.6 0.5 0.45 0.5 8EA040 0.9 leafy
+
+shape FL_FLY_STORE_SHELTER
+    # A landing shelter on posts where people wait for the boat with fuel drums and net bags.
+    tube -1.3 0 -2.4 -1.3 2.3 -2.4 0.11 5 5A4636
+    tube -1.3 0 2.4 -1.3 2.3 2.4 0.11 5 5A4636
+    tube 1.3 0 -2.4 1.3 2.3 -2.4 0.11 5 5A4636
+    tube 1.3 0 2.4 1.3 2.3 2.4 0.11 5 5A4636
+    box 0 0.45 0 1.4 0.07 2.5 8A7050
+    tube -1.3 0 -2.4 -1.3 0.45 -2.4 0.11 5 5A4636
+    tube -1.3 0 0 -1.3 0.45 0 0.11 5 5A4636
+    tube -1.3 0 2.4 -1.3 0.45 2.4 0.11 5 5A4636
+    tube 1.3 0 -2.4 1.3 0.45 -2.4 0.11 5 5A4636
+    tube 1.3 0 0 1.3 0.45 0 0.11 5 5A4636
+    tube 1.3 0 2.4 1.3 0.45 2.4 0.11 5 5A4636
+    gable 0 2.3 0 1.5 2.6 0.9 0.4 A49058 8A7444
+    cyl 0.6 0.52 -1.6 0.33 0.33 0.85 8 2A5A9A
+    cyl 0.6 0.52 -0.8 0.33 0.33 0.85 8 B8402E
+    blob 0.3 0.8 1.4 0.4 0.3 0.45 B89A60 0.5 plain
+    person -0.4 0.52 0.4 0 sit woman full longdress 8A2A6A seat 0.35
+    person 1.9 0 0.2 200 stand man top shirt 6A8AA8 bottom shorts 3A3A34 carry stick
+
+shape FL_FLY_BIG_STILT_VILLAGE
+    # A great communal house of the river standing high on a forest of posts, its long thatch roof rising at both ends, canoes beneath.
+    tube -4.5 0 -13 -4.5 3.4 -13 0.22 5 4E3E30
+    tube -4.5 0 -9.75 -4.5 3.4 -9.75 0.22 5 4E3E30
+    tube -4.5 0 -6.5 -4.5 3.4 -6.5 0.22 5 4E3E30
+    tube -4.5 0 -3.25 -4.5 3.4 -3.25 0.22 5 4E3E30
+    tube -4.5 0 0 -4.5 3.4 0 0.22 5 4E3E30
+    tube -4.5 0 3.25 -4.5 3.4 3.25 0.22 5 4E3E30
+    tube -4.5 0 6.5 -4.5 3.4 6.5 0.22 5 4E3E30
+    tube -4.5 0 9.75 -4.5 3.4 9.75 0.22 5 4E3E30
+    tube -4.5 0 13 -4.5 3.4 13 0.22 5 4E3E30
+    tube 0 0 -13 0 3.4 -13 0.22 5 4E3E30
+    tube 0 0 -9.75 0 3.4 -9.75 0.22 5 4E3E30
+    tube 0 0 -6.5 0 3.4 -6.5 0.22 5 4E3E30
+    tube 0 0 -3.25 0 3.4 -3.25 0.22 5 4E3E30
+    tube 0 0 0 0 3.4 0 0.22 5 4E3E30
+    tube 0 0 3.25 0 3.4 3.25 0.22 5 4E3E30
+    tube 0 0 6.5 0 3.4 6.5 0.22 5 4E3E30
+    tube 0 0 9.75 0 3.4 9.75 0.22 5 4E3E30
+    tube 0 0 13 0 3.4 13 0.22 5 4E3E30
+    tube 4.5 0 -13 4.5 3.4 -13 0.22 5 4E3E30
+    tube 4.5 0 -9.75 4.5 3.4 -9.75 0.22 5 4E3E30
+    tube 4.5 0 -6.5 4.5 3.4 -6.5 0.22 5 4E3E30
+    tube 4.5 0 -3.25 4.5 3.4 -3.25 0.22 5 4E3E30
+    tube 4.5 0 0 4.5 3.4 0 0.22 5 4E3E30
+    tube 4.5 0 3.25 4.5 3.4 3.25 0.22 5 4E3E30
+    tube 4.5 0 6.5 4.5 3.4 6.5 0.22 5 4E3E30
+    tube 4.5 0 9.75 4.5 3.4 9.75 0.22 5 4E3E30
+    tube 4.5 0 13 4.5 3.4 13 0.22 5 4E3E30
+    box 0 3.5 0 5 0.16 13.8 8A7050
+    box 0 5 0 4.4 1.4 12.6 9A8058
+    box 4.42 5 -12 0.03 1.4 0.09 6A5034
+    box 4.42 5 -10 0.03 1.4 0.09 6A5034
+    box 4.42 5 -8 0.03 1.4 0.09 6A5034
+    box 4.42 5 -6 0.03 1.4 0.09 6A5034
+    box 4.42 5 -4 0.03 1.4 0.09 6A5034
+    box 4.42 5 -2 0.03 1.4 0.09 6A5034
+    box 4.42 5 0 0.03 1.4 0.09 6A5034
+    box 4.42 5 2 0.03 1.4 0.09 6A5034
+    box 4.42 5 4 0.03 1.4 0.09 6A5034
+    box 4.42 5 6 0.03 1.4 0.09 6A5034
+    box 4.42 5 8 0.03 1.4 0.09 6A5034
+    box 4.42 5 10 0.03 1.4 0.09 6A5034
+    box 4.42 5 12 0.03 1.4 0.09 6A5034
+    box 4.44 4.9 -8 0.03 1 0.6 2A2018
+    box 4.44 4.9 0 0.03 1 0.6 2A2018
+    box 4.44 4.9 8 0.03 1 0.6 2A2018
+    gable 0 6.4 0 5 13.4 4.2 1 8A7444 9A8058
+    tbox 0 10.3 -11.6 0.5 2.2 0 13 -13.8 0.1 0.3 7E6A3E
+    tbox 0 10.3 11.6 0.5 2.2 0 13 13.8 0.1 0.3 7E6A3E
+    box 0 10.65 0 0.3 0.16 12 5A4830
+    box 7.25 0.23 4 0.18 0.04 0.9 6A5236
+    box 6.95 0.68 4 0.18 0.04 0.9 6A5236
+    box 6.65 1.12 4 0.18 0.04 0.9 6A5236
+    box 6.35 1.57 4 0.18 0.04 0.9 6A5236
+    box 6.05 2.02 4 0.18 0.04 0.9 6A5236
+    box 5.75 2.48 4 0.18 0.04 0.9 6A5236
+    box 5.45 2.93 4 0.18 0.04 0.9 6A5236
+    box 5.15 3.38 4 0.18 0.04 0.9 6A5236
+    tube 7.4 0 3.1 5 3.6 3.1 0.05 4 6A5236
+    tube 7.4 0 4.9 5 3.6 4.9 0.05 4 6A5236
+    hull 6.5 0.1 -5 0.24 4 6.5 0.55 -5 0.4 5 5E4A34
+    box 6.5 0.54 -5.1 0.28 0.02 3.5 4A3424
+    hull 2 0.1 -1 0.22 3.36 2 0.55 -1 0.36 4.2 6E563A
+    box 2 0.54 -1.1 0.25 0.02 2.94 4A3424
+    person 5 3.66 -2 0 stand man top tshirt E8E4D8 bottom shorts 2A2A30
+    person 5 3.66 1 0 sit woman full longdress C83A6A seat 0.3
+    tube -6 0 -15 -5.6 10 -15 0.17 5 8A7458
+    fronds -5.6 10 -15 9 3.4 1 4E7E2A
+    tube -5 0 15 -4.6 8 15 0.17 5 8A7458
+    fronds -4.6 8 15 9 2.72 1 5A8A2E
+
+shape FL_FLY_SAGO_GROVE
+    # A sago swamp: a dense grove of tall sago palms standing in brown water.
+    box 0 0.02 0 8 0.02 13 6E6040 water
+    tube -3 0 -10 -2.4 11 -10 0.17 5 5E5040
+    fronds -2.4 11 -10 9 3.74 1 4E7E2A
+    tube 2 0 -7 1.6 8 -7 0.17 5 5E5040
+    fronds 1.6 8 -7 9 2.72 1 5A8A2E
+    tube -4 0 -3 -3.7 13 -3 0.17 5 5E5040
+    fronds -3.7 13 -3 9 4.42 1 467424
+    tube 1 0 1 1.5 9 1 0.17 5 5E5040
+    fronds 1.5 9 1 9 3.06 1 5A8A2E
+    tube -2 0 5 -2.6 12 5 0.17 5 5E5040
+    fronds -2.6 12 5 9 4.08 1 4E7E2A
+    tube 3 0 9 3.4 7 9 0.17 5 5E5040
+    fronds 3.4 7 9 9 2.38 1 6A9634
+    tube -5 0 11 -4.8 10 11 0.17 5 5E5040
+    fronds -4.8 10 11 9 3.4 1 467424
+    blob 0 0.9 -12 1.8 1.3 1.8 5E8A2C 0.8 leafy
+    blob 3 0.9 -3 1.8 1.3 1.8 5E8A2C 0.8 leafy
+    blob -6 0.9 1 1.8 1.3 1.8 5E8A2C 0.8 leafy
+    blob 2 0.9 5 1.8 1.3 1.8 5E8A2C 0.8 leafy
+    blob -1 0.9 12 1.8 1.3 1.8 5E8A2C 0.8 leafy
+    blob -5 0.9 -7 1.8 1.3 1.8 5E8A2C 0.8 leafy
+
+shape FL_FLY_TERMITE_MOUND_FIELD
+    # Tall clay termite mounds standing out of the grassland.
+    cyl 0 0 -6 0.9 0.41 2.38 7 9A6A48
+    spire 0 2.38 -6 0.41 1.02 7 9A6A48
+    cyl 0.72 0 -5.8 0.36 0.14 1.36 6 9A6A48
+    cyl -3 0 0 1.1 0.5 2.94 7 8A5E40
+    spire -3 2.94 0 0.5 1.26 7 8A5E40
+    cyl -2.12 0 0.2 0.44 0.17 1.68 6 8A5E40
+    cyl 1 0 5 0.7 0.32 1.68 7 A87650
+    spire 1 1.68 5 0.32 0.72 7 A87650
+    cyl 1.56 0 5.2 0.28 0.1 0.96 6 A87650
+    blob -0.88 0.41 -8.88 0.58 0.5 0.58 B0A452 0.6 leafy
+    blob -0.79 0.43 -6.36 0.62 0.52 0.62 B0A452 0.6 leafy
+    blob -0.93 0.47 -3.58 0.67 0.57 0.67 B0A452 0.6 leafy
+    blob -1.13 0.38 -1.58 0.54 0.46 0.54 B0A452 0.6 leafy
+    blob -1.14 0.29 0.83 0.42 0.35 0.42 B0A452 0.6 leafy
+    blob -1.17 0.44 3.85 0.62 0.53 0.62 B0A452 0.6 leafy
+    blob -1.19 0.41 5.69 0.58 0.49 0.58 B0A452 0.6 leafy
+    blob -1.14 0.33 8.85 0.47 0.4 0.47 B0A452 0.6 leafy
+
+shape FL_FLY_RIVER_BOAT
+    # An open aluminium banana boat with an outboard, drums and passengers, on the brown river.
+    hull 0 0.1 0 0.7 2.8 0 0.9 0 1 3.6 C8CCD0
+    box 0 0.88 -0.2 0.8 0.03 2.8 5A6064
+    box 0 1 -3.5 0.18 0.35 0.22 2A2A30
+    cyl 0.3 0.9 -2.2 0.3 0.3 0.7 8 B8402E
+    person -0.3 0.9 -2.6 90 sit man top tshirt E8A030 bottom shorts 2A2A34 seat 0.35
+    person 0.2 0.9 -0.6 90 sit woman full longdress 3A8A5A seat 0.35
+    person -0.2 0.9 0.8 90 sit man top shirt 4A6A9A bottom shorts 3A3A30 seat 0.35
+    box 0 0.02 0 2.2 0.02 5 7A6A48 water
+
+# ---- Aceh ----------------------------------------------------------------------------------------------------
+
+shape FL_ACH_CARVED_GABLE_HOUSE
+    # An Acehnese house: a long timber house high on posts, the gables carved and painted, a stair to the door in the middle.
+    tube -1.9 0 -3.6 -1.9 1.9 -3.6 0.13 5 8A8478
+    tube -1.9 0 -1.8 -1.9 1.9 -1.8 0.13 5 8A8478
+    tube -1.9 0 0 -1.9 1.9 0 0.13 5 8A8478
+    tube -1.9 0 1.8 -1.9 1.9 1.8 0.13 5 8A8478
+    tube -1.9 0 3.6 -1.9 1.9 3.6 0.13 5 8A8478
+    tube 0 0 -3.6 0 1.9 -3.6 0.13 5 8A8478
+    tube 0 0 -1.8 0 1.9 -1.8 0.13 5 8A8478
+    tube 0 0 0 0 1.9 0 0.13 5 8A8478
+    tube 0 0 1.8 0 1.9 1.8 0.13 5 8A8478
+    tube 0 0 3.6 0 1.9 3.6 0.13 5 8A8478
+    tube 1.9 0 -3.6 1.9 1.9 -3.6 0.13 5 8A8478
+    tube 1.9 0 -1.8 1.9 1.9 -1.8 0.13 5 8A8478
+    tube 1.9 0 0 1.9 1.9 0 0.13 5 8A8478
+    tube 1.9 0 1.8 1.9 1.9 1.8 0.13 5 8A8478
+    tube 1.9 0 3.6 1.9 1.9 3.6 0.13 5 8A8478
+    box 0 1.98 0 2.2 0.09 4 6A4A30
+    box 0 3 0 2.1 0.95 3.9 A
+    box 2.12 2.3 0 0.03 0.1 3.9 C89A30
+    box 2.12 3.75 0 0.03 0.1 3.9 C89A30
+    box 2.12 3 -2.8 0.03 0.53 0.38 E0B040
+    box 2.14 3 -2.8 0.03 0.45 0.3 2A2620
+    box 2.12 3 -1.4 0.03 0.53 0.38 E0B040
+    box 2.14 3 -1.4 0.03 0.45 0.3 2A2620
+    box 2.12 3 1.4 0.03 0.53 0.38 E0B040
+    box 2.14 3 1.4 0.03 0.45 0.3 2A2620
+    box 2.12 3 2.8 0.03 0.53 0.38 E0B040
+    box 2.14 3 2.8 0.03 0.45 0.3 2A2620
+    box 2.12 2.85 0 0.03 0.8 0.42 3A2A1C
+    gable 0 3.95 0 2.1 3.9 2.1 0.5 B A
+    box 0 4.35 -3.93 1.35 0.12 0.04 C89A30
+    box 0 4.85 -3.93 0.85 0.1 0.04 8A2A1E
+    box 0 5.3 -3.93 0.42 0.09 0.04 C89A30
+    tube 0 3.95 -3.95 0 5.9 -3.95 0.05 4 E0B040
+    box 0 4.35 3.93 1.35 0.12 0.04 C89A30
+    box 0 4.85 3.93 0.85 0.1 0.04 8A2A1E
+    box 0 5.3 3.93 0.42 0.09 0.04 C89A30
+    tube 0 3.95 3.95 0 5.9 3.95 0.05 4 E0B040
+    box 3.69 0.14 0 0.14 0.04 0.55 6A4A30
+    box 3.46 0.43 0 0.14 0.04 0.55 6A4A30
+    box 3.23 0.71 0 0.14 0.04 0.55 6A4A30
+    box 3 1 0 0.14 0.04 0.55 6A4A30
+    box 2.77 1.29 0 0.14 0.04 0.55 6A4A30
+    box 2.54 1.57 0 0.14 0.04 0.55 6A4A30
+    box 2.31 1.86 0 0.14 0.04 0.55 6A4A30
+    tube 3.8 0 -0.55 2.2 2 -0.55 0.05 4 6A4A30
+    tube 3.8 0 0.55 2.2 2 0.55 0.05 4 6A4A30
+
+shape FL_ACH_BLACK_DOME_SURAU
+    # A village prayer house: white walls with tall arched windows, a black dome over the porch roof, a slim white minaret.
+    box 0 0.2 0 3.4 0.2 4.2 C8C4BA
+    box 0 2 0 2.9 1.6 3.6 F4F4EE
+    box 2.92 1.9 -2.3 0.03 0.85 0.34 2E3C40
+    cyl 2.92 2.75 -2.3 0.34 0.02 0.3 4 2E3C40
+    box 2.92 1.9 1.1 0.03 0.85 0.34 2E3C40
+    cyl 2.92 2.75 1.1 0.34 0.02 0.3 4 2E3C40
+    box 2.92 1.9 2.4 0.03 0.85 0.34 2E3C40
+    cyl 2.92 2.75 2.4 0.34 0.02 0.3 4 2E3C40
+    box 2.92 1.5 0 0.03 1.1 0.55 3A2A1C
+    box 0 3.75 0 3.15 0.15 3.85 E0DED6
+    cyl 0 3.9 0 1.75 1.75 0.7 12 F4F4EE
+    dome 0 4.6 0 1.9 2.2 1E2024
+    tube 0 6.7 0 0 7.6 0 0.05 4 C8A030
+    dome 2.3 3.9 -3 0.55 0.7 1E2024
+    dome 2.3 3.9 3 0.55 0.7 1E2024
+    cyl -2.4 0 -4.6 0.5 0.4 7.5 8 F4F4EE
+    cyl -2.4 7.5 -4.6 0.65 0.65 0.25 8 E0DED6
+    dome -2.4 7.75 -4.6 0.45 0.85 1E2024
+
+shape FL_ACH_GRAND_MOSQUE
+    # The great mosque of Banda Aceh in its plain shape: brilliant white walls and arcades, black domes, slender white minarets, a pool before it.
+    box 3 0.25 0 11 0.25 17 D8D4CA
+    box 10 0.56 0 3.4 0.03 10 4A9AAA water
+    box -4 3.6 0 5 3.1 14 F6F6F0
+    box 1.02 2.7 -12 0.03 2 0.75 3A4A4E
+    cyl 1.05 4.7 -12 0.75 0.05 0.75 7 3A4A4E
+    box 1.02 2.7 -9.4 0.03 2 0.75 3A4A4E
+    cyl 1.05 4.7 -9.4 0.75 0.05 0.75 7 3A4A4E
+    box 1.02 2.7 -6.8 0.03 2 0.75 3A4A4E
+    cyl 1.05 4.7 -6.8 0.75 0.05 0.75 7 3A4A4E
+    box 1.02 2.7 -4.2 0.03 2 0.75 3A4A4E
+    cyl 1.05 4.7 -4.2 0.75 0.05 0.75 7 3A4A4E
+    box 1.02 2.7 3.6 0.03 2 0.75 3A4A4E
+    cyl 1.05 4.7 3.6 0.75 0.05 0.75 7 3A4A4E
+    box 1.02 2.7 6.2 0.03 2 0.75 3A4A4E
+    cyl 1.05 4.7 6.2 0.75 0.05 0.75 7 3A4A4E
+    box 1.02 2.7 8.8 0.03 2 0.75 3A4A4E
+    cyl 1.05 4.7 8.8 0.75 0.05 0.75 7 3A4A4E
+    box 1.02 2.7 11.4 0.03 2 0.75 3A4A4E
+    cyl 1.05 4.7 11.4 0.75 0.05 0.75 7 3A4A4E
+    box 2 3.2 0 1.2 2.7 3.4 F6F6F0
+    box 3.22 2.4 -1.9 0.03 1.6 0.7 2E3C40
+    cyl 3.22 4 -1.9 0.7 0.05 0.8 7 2E3C40
+    box 3.22 2.4 0 0.03 1.6 0.7 2E3C40
+    cyl 3.22 4 0 0.7 0.05 0.8 7 2E3C40
+    box 3.22 2.4 1.9 0.03 1.6 0.7 2E3C40
+    cyl 3.22 4 1.9 0.7 0.05 0.8 7 2E3C40
+    gable 2 5.9 0 1.3 3.5 1.8 0.2 E8E8E0 F6F6F0
+    box -4 6.9 0 5.3 0.2 14.3 E4E2DA
+    cyl -4 7.1 0 3.6 3.6 2 14 F6F6F0
+    dome -4 9.1 0 3.9 4.6 17191E
+    tube -4 13.6 0 -4 15.6 0 0.1 5 D0A830
+    cyl -4 7.1 -9 2.3 2.3 1.2 12 F6F6F0
+    dome -4 8.3 -9 2.5 3 17191E
+    tube -4 11.2 -9 -4 12.4 -9 0.07 4 D0A830
+    cyl -4 7.1 9 2.3 2.3 1.2 12 F6F6F0
+    dome -4 8.3 9 2.5 3 17191E
+    tube -4 11.2 9 -4 12.4 9 0.07 4 D0A830
+    dome 2 6.2 -5 1 1.3 17191E
+    dome 2 6.2 5 1 1.3 17191E
+    cyl -8 0.5 -16.5 0.95 0.7 19 8 F6F6F0
+    cyl -8 12.28 -16.5 1.2 1.2 0.3 8 DEDCD4
+    cyl -8 19.5 -16.5 1 1 0.3 8 DEDCD4
+    cyl -8 19.8 -16.5 0.5 0.5 1.4 8 F6F6F0
+    dome -8 21.2 -16.5 0.75 1.4 17191E
+    cyl -8 0.5 16.5 0.95 0.7 19 8 F6F6F0
+    cyl -8 12.28 16.5 1.2 1.2 0.3 8 DEDCD4
+    cyl -8 19.5 16.5 1 1 0.3 8 DEDCD4
+    cyl -8 19.8 16.5 0.5 0.5 1.4 8 F6F6F0
+    dome -8 21.2 16.5 0.75 1.4 17191E
+    cyl 6 0.5 -15.5 0.95 0.7 13 8 F6F6F0
+    cyl 6 8.56 -15.5 1.2 1.2 0.3 8 DEDCD4
+    cyl 6 13.5 -15.5 1 1 0.3 8 DEDCD4
+    cyl 6 13.8 -15.5 0.5 0.5 1.4 8 F6F6F0
+    dome 6 15.2 -15.5 0.75 1.4 17191E
+    cyl 6 0.5 15.5 0.95 0.7 13 8 F6F6F0
+    cyl 6 8.56 15.5 1.2 1.2 0.3 8 DEDCD4
+    cyl 6 13.5 15.5 1 1 0.3 8 DEDCD4
+    cyl 6 13.8 15.5 0.5 0.5 1.4 8 F6F6F0
+    dome 6 15.2 15.5 0.75 1.4 17191E
+    tube 12 0 -13 12.4 7 -13 0.17 5 8A7458
+    fronds 12.4 7 -13 9 2.38 1 3A7A2C
+    tube 12 0 13 12.4 7 13 0.17 5 8A7458
+    fronds 12.4 7 13 9 2.38 1 3A7A2C
+
+shape FL_ACH_NEW_VILLAGE_HOUSES
+    # A rebuilt coast village on higher ground: a row of neat pastel houses and a sign post pointing the way to safety up the hill.
+    box -2 0.3 -7 2.4 0.3 2.6 9A968C
+    box -2 1.7 -7 2.2 1.1 2.4 E8C0A0
+    gable -2 2.8 -7 2.2 2.4 1.1 0.4 9A3A2A E8C0A0
+    box 0.22 1.7 -8.4 0.03 0.5 0.48 F4F4EE
+    box 0.24 1.7 -8.4 0.03 0.42 0.4 34444C
+    box 0.22 1.7 -5.6 0.03 0.5 0.48 F4F4EE
+    box 0.24 1.7 -5.6 0.03 0.42 0.4 34444C
+    box 0.22 1.45 -7 0.03 0.85 0.4 5A3A24
+    cyl -4.9 0 -5.4 0.5 0.5 1.2 9 D87A2A
+    box -2 0.3 0 2.4 0.3 2.6 9A968C
+    box -2 1.7 0 2.2 1.1 2.4 A8D0C8
+    gable -2 2.8 0 2.2 2.4 1.1 0.4 2A5A8A A8D0C8
+    box 0.22 1.7 -1.4 0.03 0.5 0.48 F4F4EE
+    box 0.24 1.7 -1.4 0.03 0.42 0.4 34444C
+    box 0.22 1.7 1.4 0.03 0.5 0.48 F4F4EE
+    box 0.24 1.7 1.4 0.03 0.42 0.4 34444C
+    box 0.22 1.45 0 0.03 0.85 0.4 5A3A24
+    cyl -4.9 0 1.6 0.5 0.5 1.2 9 D87A2A
+    box -2 0.3 7 2.4 0.3 2.6 9A968C
+    box -2 1.7 7 2.2 1.1 2.4 F0E0A0
+    gable -2 2.8 7 2.2 2.4 1.1 0.4 3A6A4A F0E0A0
+    box 0.22 1.7 5.6 0.03 0.5 0.48 F4F4EE
+    box 0.24 1.7 5.6 0.03 0.42 0.4 34444C
+    box 0.22 1.7 8.4 0.03 0.5 0.48 F4F4EE
+    box 0.24 1.7 8.4 0.03 0.42 0.4 34444C
+    box 0.22 1.45 7 0.03 0.85 0.4 5A3A24
+    cyl -4.9 0 8.6 0.5 0.5 1.2 9 D87A2A
+    tube 2.4 0 3.5 2.4 2.6 3.5 0.07 6 D8D8D0
+    box 2.46 2.3 3.5 0.04 0.35 0.6 2A8A4A
+    tube 2.52 2.3 3.1 2.52 2.3 3.85 0.05 3 F0F0E8
+    tube 2.52 2.5 3.6 2.52 2.3 3.85 0.05 3 F0F0E8
+    tube 2.52 2.1 3.6 2.52 2.3 3.85 0.05 3 F0F0E8
+    blob 1.36 0.4 -9.01 0.57 0.49 0.57 4A8A34 0.6 leafy
+    blob 1.28 0.26 -7.98 0.38 0.32 0.38 4A8A34 0.6 leafy
+    blob 1.34 0.33 -6.83 0.47 0.4 0.47 4A8A34 0.6 leafy
+    blob 1.16 0.39 -5.48 0.56 0.47 0.56 4A8A34 0.6 leafy
+    blob 1.23 0.3 -4.17 0.42 0.36 0.42 4A8A34 0.6 leafy
+    blob 1.43 0.3 4.85 0.43 0.37 0.43 C8408A 0.6 leafy
+    blob 1.07 0.28 6.52 0.4 0.34 0.4 C8408A 0.6 leafy
+    blob 1.18 0.37 7.41 0.54 0.46 0.54 C8408A 0.6 leafy
+    blob 1.37 0.3 8.49 0.42 0.36 0.42 C8408A 0.6 leafy
+    tube -4 0 -3.5 -3.6 7 -3.5 0.17 5 8A7458
+    fronds -3.6 7 -3.5 9 2.38 1 3A7A2C
+    tube -5 0 3.5 -4.6 8 3.5 0.17 5 8A7458
+    fronds -4.6 8 3.5 9 2.72 1 3A7A2C
+
+shape FL_ACH_COFFEE_HILL
+    # A hill of the Gayo coffee highlands: round bushes in loose rows under tall shade trees, pickers with baskets.
+    blob -6 -1 0 13 6 18 4E8A34 0.3 plain
+    blob 3.96 0.5 -13 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 4.16 0.93 -9.9 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 4.49 1.96 -6.8 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 3.94 2.42 -3.7 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 4.54 2.6 -0.6 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 4.66 2.52 2.5 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 4.32 2.18 5.6 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 3.93 1.44 8.7 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 4.15 0.5 11.8 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob 1.34 1.96 -11.6 0.9 0.8 0.9 356C28 0.6 leafy
+    blob 1.23 2.8 -8.5 0.9 0.8 0.9 356C28 0.6 leafy
+    blob 2.06 3.27 -5.4 0.9 0.8 0.9 356C28 0.6 leafy
+    blob 1.72 3.51 -2.3 0.9 0.8 0.9 356C28 0.6 leafy
+    blob 1.42 3.55 0.8 0.9 0.8 0.9 356C28 0.6 leafy
+    blob 1.67 3.41 3.9 0.9 0.8 0.9 356C28 0.6 leafy
+    blob 1.21 3.06 7 0.9 0.8 0.9 356C28 0.6 leafy
+    blob 1.62 2.43 10.1 0.9 0.8 0.9 356C28 0.6 leafy
+    blob 2.01 1.24 13.2 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -1.57 2.42 -13 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -1.08 3.25 -9.9 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -1.47 3.75 -6.8 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -1.25 4.03 -3.7 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -1.59 4.14 -0.6 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -1.34 4.09 2.5 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -1.02 3.88 5.6 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -0.74 3.47 8.7 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -1.32 2.79 11.8 0.9 0.8 0.9 2E6224 0.6 leafy
+    blob -4.13 3.26 -11.6 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -4.44 3.85 -8.5 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -4.34 4.22 -5.4 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -4.02 4.41 -2.3 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -4.54 4.45 0.8 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -3.99 4.33 3.9 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -4.59 4.05 7 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -4.69 3.58 10.1 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -4.17 2.83 13.2 0.9 0.8 0.9 2A5A22 0.6 leafy
+    blob -7.03 2.91 -13 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -7.32 3.64 -9.9 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -7.04 4.09 -6.8 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -7.62 4.36 -3.7 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -7.89 4.46 -0.6 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -7.46 4.42 2.5 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -7.43 4.22 5.6 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -7.67 3.84 8.7 0.9 0.8 0.9 356C28 0.6 leafy
+    blob -7.79 3.23 11.8 0.9 0.8 0.9 356C28 0.6 leafy
+    tube 0 0 -9 0 8 -9 0.2 5 7A6A58
+    blob 0 8.79 -9 1.8 1.44 1.8 3E7E30 0.6 leafy
+    tube -5 0 2 -5 11 2 0.2 5 7A6A58
+    blob -5 11.79 2 1.8 1.44 1.8 3E7E30 0.6 leafy
+    tube 1 0 10 1 7.5 10 0.2 5 7A6A58
+    blob 1 8.29 10 1.8 1.44 1.8 3E7E30 0.6 leafy
+    tube -9 0 -5 -9 9.5 -5 0.2 5 7A6A58
+    blob -9 10.29 -5 1.8 1.44 1.8 3E7E30 0.6 leafy
+    person 5.4 0.7 -3 0 bend woman top tunic B83A5A bottom longskirt 2A2A34 hat scarf E8C040 carry basket
+    person 5.3 0.7 4 20 stand man top shirt 4A6A8A bottom trousers 2A2A30 hat conical D8C890 carry basket
+
+shape FL_ACH_COFFEE_DRYING
+    # Coffee drying on a blue sheet before a house, a man raking it.
+    box 0 0.03 0 1.5 0.03 2.6 2A5AA8
+    blob 0.1 0.07 -0.2 1.25 0.12 2.1 9A6A3A 0.5 plain
+    blob -0.3 0.1 0.8 0.7 0.1 0.8 6A3E20 0.5 plain
+    tube -1.6 0.9 1 0.2 0.15 0.3 0.03 3 6A4A2A
+    person -1.9 0 1.3 30 bend man top shirt E8E4D8 bottom wrap 3A5A4A hat kufi 1E1E24
+    cyl -0.4 0 3.2 0.34 0.3 0.75 7 D8CCA8
+    cyl 0.4 0 3.4 0.34 0.3 0.75 7 D8CCA8
+    blob -2.38 0.33 -3.05 0.48 0.41 0.48 2E6224 0.6 leafy
+    blob -2.62 0.41 -2.13 0.58 0.5 0.58 2E6224 0.6 leafy
+
+shape FL_ACH_KUPI_STALL
+    # A roadside coffee stall of boards with benches: the coffee poured in a long stream through a cloth strainer.
+    tube -1.1 0 -1.9 -1.1 2.4 -1.9 0.11 5 6A4A30
+    tube -1.1 0 1.9 -1.1 2.4 1.9 0.11 5 6A4A30
+    tube 1.1 0 -1.9 1.1 2.4 -1.9 0.11 5 6A4A30
+    tube 1.1 0 1.9 1.1 2.4 1.9 0.11 5 6A4A30
+    gable 0 2.4 0 1.4 2.2 0.8 0.3 8A2A1E 6A4A30
+    box -0.6 0.55 0 0.35 0.55 1.7 2A6A5A
+    box -0.2 1.14 0 0.5 0.05 1.8 8A6A40
+    cyl -0.3 1.2 -0.9 0.22 0.18 0.45 9 B0B4B8
+    cyl -0.1 1.2 0.2 0.07 0.08 0.14 6 E8E4D8
+    cyl -0.1 1.2 0.5 0.07 0.08 0.14 6 E8E4D8
+    cyl -0.1 1.2 0.8 0.07 0.08 0.14 6 E8E4D8
+    person -1.3 0 -0.6 0 stand man top tshirt 2A2A34 bottom trousers 3A3A44 hat kufi E8E4D8 hand -0.4 2.0 -0.7 hand -0.3 1.45 -0.9
+    box 1 0.45 0 0.2 0.04 1.6 6A4A30
+    box 1 0.22 -1.4 0.16 0.22 0.05 5A3A24
+    box 1 0.22 1.4 0.16 0.22 0.05 5A3A24
+    person 1.05 0 -0.6 180 sit man top shirt 8A9A6A bottom wrap 5A3A2A hat kufi 1E1E24 seat 0.48
+    person 1.05 0 0.7 160 sit man top tshirt C85A3A bottom trousers 2A2A30 seat 0.48
+
+shape FL_ACH_NET_MENDING
+    # Fishers mending a great blue net on the grass, floats beside it, a painted boat drawn up.
+    blob 0 0.18 0 1 0.2 1.9 2A6A8A 0.8 plain
+    blob 0.9 0.22 -1.4 0.16 0.16 0.16 E87A2A 0.2 plain
+    blob 0.9 0.22 -0.6 0.16 0.16 0.16 E87A2A 0.2 plain
+    blob 0.9 0.22 0.9 0.16 0.16 0.16 E87A2A 0.2 plain
+    blob 0.9 0.22 1.5 0.16 0.16 0.16 E87A2A 0.2 plain
+    person 0.9 0 -2.2 140 sit man top shirt E8E4D8 bottom wrap 6A2A3A seat 0.2
+    person -1.2 0 0.6 0 sit man top tshirt 3A8A5A bottom shorts 2A2A30 seat 0.2
+    hull -2.6 0.1 0.2 0.36 2.56 -2.6 0.55 0.2 0.6 3.2 2A8A7A
+    box -2.6 0.54 0.1 0.42 0.02 2.24 4A3424
+    box -2.6 0.6 0.2 0.62 0.06 2.6 D8402A
+    tube -2 0 4.2 -1.6 6.5 4.2 0.17 5 8A7458
+    fronds -1.6 6.5 4.2 9 2.21 1 3A7A2C
+
+shape FL_ACH_KERBAU_WALLOW
+    # Water buffaloes resting by a muddy pool with egrets.
+    box 0 0.03 0 1.8 0.03 3 8A7A50 water
+    animal buffalo 0 -0.5 -1.2 30 stand
+    animal buffalo -1.6 0 1.8 -40 graze
+    animal egret 1.6 0 1 0 stand
+    blob -2.66 0.41 -3.14 0.59 0.5 0.59 5A8A34 0.6 leafy
+    blob -2.6 0.32 -1.23 0.45 0.38 0.45 5A8A34 0.6 leafy
+    blob -2.54 0.43 -0.34 0.62 0.52 0.62 5A8A34 0.6 leafy
+    blob -2.62 0.46 1.31 0.66 0.56 0.66 5A8A34 0.6 leafy
+    blob -2.79 0.36 2.49 0.52 0.44 0.52 5A8A34 0.6 leafy
+
+shape FL_ACH_LABI_BECAK
+    # An Acehnese motor becak: a motorbike with a roofed sidecar, a passenger riding in it.
+    home place:ACEH
+    motorbike -0.35 0 0 0 B8302A
+    box 0.5 0.55 0 0.4 0.22 0.75 2A6AA8
+    box 0.5 0.95 -0.62 0.4 0.3 0.1 2A6AA8
+    box 0.5 1.95 -0.05 0.48 0.05 0.85 E8C040
+    tube 0.14 0.75 -0.65 0.14 1.92 -0.65 0.03 3 C8CCD0
+    tube 0.14 0.75 0.55 0.14 1.92 0.55 0.03 3 C8CCD0
+    tube 0.86 0.75 -0.65 0.86 1.92 -0.65 0.03 3 C8CCD0
+    tube 0.86 0.75 0.55 0.86 1.92 0.55 0.03 3 C8CCD0
+    tyre 0.95 0.3 -0.1 0.3 0.1
+    person -0.35 0 -0.05 90 ride man top jacket 2A3A5A bottom trousers 2A2A30 helmet 2A2A34 seat 0.8
+    person 0.5 0.2 -0.1 90 sit woman top tunic C85A8A bottom longskirt 3A3A5A hat scarf E8E4D8 seat 0.6
+    drives 12 pace 0.55
+
+# ---- Maluku Spice Islands ------------------------------------------------------------------------------------
+
+shape FL_MLK_SAGO_ROOF_HOUSE
+    # A Moluccan village house: white boarded walls on a coral stone base, a porch on posts, a steep hip roof of brown sago thatch.
+    box 0 0.25 0 3.1 0.25 4 B8AE9A
+    box 0.25 0.04 0 3.3 0.04 4 8A8274
+    box -0.4 1.6 0 2.3 1.1 3.7 A
+    box 1.92 1.6 -2.3 0.03 0.63 0.63 2A7A6A
+    box 1.94 1.6 -2.3 0.03 0.55 0.55 2E3A40
+    box 1.92 1.6 2.3 0.03 0.63 0.63 2A7A6A
+    box 1.94 1.6 2.3 0.03 0.55 0.55 2E3A40
+    box 1.92 1.35 0 0.03 0.85 0.5 2A7A6A
+    tube 2.8 0.5 -3.4 2.8 2.55 -3.4 0.08 6 E8E4D8
+    tube 2.8 0.5 -1.2 2.8 2.55 -1.2 0.08 6 E8E4D8
+    tube 2.8 0.5 1.2 2.8 2.55 1.2 0.08 6 E8E4D8
+    tube 2.8 0.5 3.4 2.8 2.55 3.4 0.08 6 E8E4D8
+    box 2.8 0.95 -2.3 0.04 0.05 1 E8E4D8
+    box 2.8 0.95 2.3 0.04 0.05 1 E8E4D8
+    hip 0 2.7 0 3 3.9 2.4 0.5 B
+    box 0 5.1 0 0.14 0.1 1.2 3A2E20
+
+shape FL_MLK_CLOVE_MATS
+    # Cloves and red mace drying on woven mats along the road, a woman turning them.
+    box 0 0.03 -2.1 1 0.03 0.95 C8B478
+    box 0 0.03 0 1 0.03 0.95 C8B478
+    box 0 0.03 2.1 1 0.03 0.95 C8B478
+    blob 0 0.07 -2.1 0.82 0.1 0.78 6A3418 0.6 plain
+    blob 0 0.07 0 0.82 0.1 0.78 B8281E 0.6 plain
+    blob 0 0.07 2.1 0.82 0.1 0.78 7A5A26 0.6 plain
+    person -1.4 0 0.8 0 bend woman top shirt 2A8A9A bottom wrap 7A2A3A hat scarf E8C040 hand -0.3 0.15 0.5
+    cyl -1.6 0 -2.6 0.3 0.34 0.55 8 B89A60
+    tube -3 0 1.8 -3 2.6 1.8 0.17 5 5A4030
+    blob -3 3.26 1.8 1.5 1.2 1.5 2E6A30 0.6 leafy
+
+shape FL_MLK_NUTMEG_TREE
+    # A nutmeg tree hung with yellow fruit, a picker with a long hooked basket pole.
+    tube 0 0 0 0 2.8 0 0.23 5 6A5440
+    blob 0 3.9 0 2.1 1.99 2.1 1E5A2A 0.6 leafy
+    blob 1.9 3.6 0.4 0.16 0.18 0.16 E8C040 0.2 plain
+    blob 1.6 4.6 -0.9 0.16 0.18 0.16 E8C040 0.2 plain
+    blob 1.8 3 -0.5 0.16 0.18 0.16 E8C040 0.2 plain
+    blob 1.2 5.2 0.8 0.16 0.18 0.16 E8C040 0.2 plain
+    blob 2 4.1 -0.1 0.16 0.18 0.16 E8C040 0.2 plain
+    blob 0.8 2.9 1.7 0.16 0.18 0.16 E8C040 0.2 plain
+    person 2.6 0 0.8 190 stand man top tshirt D8602A bottom shorts 2A3A4A hat cap 3A3A44 hand 2.0 1.6 0.6
+    tube 2.4 1.2 0.7 1.7 4.2 0.2 0.03 3 B8A060
+    cyl 1.5 3.9 0.2 0.1 0.22 0.35 6 8A6A34
+    cyl 2.2 0 -1.2 0.28 0.34 0.5 8 B89A60
+    blob 2.2 0.52 -1.2 0.28 0.12 0.28 D8B030 0.5 plain
+    blob -0.78 0.43 -3.18 0.61 0.52 0.61 2E6A30 0.6 leafy
+    blob -0.88 0.41 -2.14 0.58 0.5 0.58 2E6A30 0.6 leafy
+
+shape FL_MLK_OUTRIGGERS
+    # Narrow outrigger canoes on the shore, their twin floats of bamboo, a sail furled.
+    hull 0 0.25 0 0.24 2.88 0 0.7 0 0.4 3.6 F0ECE0
+    box 0 0.69 -0.1 0.28 0.02 2.52 4A3424
+    box 0 0.62 0 0.41 0.05 3 2A8AC8
+    tube -1.7 0.25 -3 -1.7 0.25 3 0.1 5 C8AA60
+    tube 0 0.75 -1.6 -1.7 0.3 -1.6 0.05 4 6A5038
+    tube 0 0.75 1.6 -1.7 0.3 1.6 0.05 4 6A5038
+    tube 1.7 0.25 -3 1.7 0.25 3 0.1 5 C8AA60
+    tube 0 0.75 -1.6 1.7 0.3 -1.6 0.05 4 6A5038
+    tube 0 0.75 1.6 1.7 0.3 1.6 0.05 4 6A5038
+    tube 0 0.6 0.4 0 3.4 0.4 0.05 4 6A5038
+    blob 0 2 0.4 0.14 1.1 0.14 E8E0C8 0.2 plain
+    person 2.4 0 1 180 squat man top sleeveless 3A6A9A bottom shorts 2A2A30
+    tube -2.6 0 -3.6 -2.2 6 -3.6 0.17 5 8A7458
+    fronds -2.2 6 -3.6 9 2.04 1 3A7A2C
+    blob -2.2 0.27 3.2 0.6 0.39 0.66 3A3634 0.9 plain
+    blob -1.7 0.11 3.17 0.32 0.23 0.32 3A3634 0.9 plain
+    blob -2.98 0.08 3.55 0.23 0.16 0.23 4E4844 0.9 plain
+    blob -1.79 0.09 2.93 0.26 0.19 0.26 3A3634 0.9 plain
+    blob -2.55 0.11 3.85 0.32 0.22 0.32 4E4844 0.9 plain
+
+shape FL_MLK_BENTOR
+    # A motor tricycle with a painted bench in front under a canopy, taking a woman home from market.
+    home place:HALMAHERA
+    motorbike 0 0 -0.6 0 2A6A9A
+    box 0 0.55 0.65 0.62 0.22 0.5 D8402A
+    box 0 0.95 0.2 0.62 0.3 0.08 E8C040
+    box 0 1.9 0.35 0.7 0.05 0.75 E8E4D8
+    tube -0.6 0.75 0.2 -0.6 1.88 0.2 0.03 3 C8CCD0
+    tube -0.6 0.75 1 -0.6 1.88 1 0.03 3 C8CCD0
+    tube 0.6 0.75 0.2 0.6 1.88 0.2 0.03 3 C8CCD0
+    tube 0.6 0.75 1 0.6 1.88 1 0.03 3 C8CCD0
+    tyre -0.66 0.3 0.75 0.3 0.12
+    tyre 0.66 0.3 0.75 0.3 0.12
+    person 0 0 -0.65 90 ride man top tshirt E8A030 bottom trousers 2A2A30 helmet C83A2A seat 0.8
+    person 0 0.2 0.65 90 sit woman top shirt 8A3A8A bottom longskirt 2A4A3A seat 0.55
+    drives 11 pace 0.45
+
+shape FL_MLK_BLACK_ROCKS
+    # Black lava boulders from the island volcano with ferns among them.
+    blob 0 0.59 0 1.3 0.85 1.43 2E2A28 0.9 plain
+    blob 0.53 0.2 0.78 0.58 0.4 0.58 2E2A28 0.9 plain
+    blob -1.65 0.16 -0.59 0.45 0.31 0.45 46403C 0.9 plain
+    blob 1.05 0.17 0.89 0.5 0.35 0.5 2E2A28 0.9 plain
+    blob 0.2 0.22 0.75 0.62 0.44 0.62 46403C 0.9 plain
+    blob -0.2 0.16 -1.58 0.45 0.31 0.45 2E2A28 0.9 plain
+    blob -1.49 0.26 1.49 0.74 0.52 0.74 46403C 0.9 plain
+    blob -1.3 0.5 -1.6 0.6 0.55 0.6 2E7030 0.8 leafy
+    blob 0.9 0.5 1.8 0.6 0.55 0.6 2E7030 0.8 leafy
+    blob -1 0.5 1.2 0.6 0.55 0.6 2E7030 0.8 leafy
+    tube -1.8 0 2.6 -1.4 5.5 2.6 0.17 5 8A7458
+    fronds -1.4 5.5 2.6 9 1.87 1 3A7A2C
+
+shape FL_MLK_SPICE_HAULERS
+    # Two farmers walking home with sacks of cloves and a bamboo pole of fruit.
+    person 0 0 -1 90 walk man top shirt 6A8A4A bottom shorts 3A3A34 hat straw D8C890 carry bundle
+    person 0.1 0 1 90 walk woman top shirt E86A5A bottom wrap 2A3A6A carry basket
+    blob -1.11 0.37 -2.43 0.53 0.45 0.53 2A6434 0.6 leafy
+    blob -1.33 0.35 -1.49 0.51 0.43 0.51 2A6434 0.6 leafy
+    blob -1.38 0.47 -0.41 0.67 0.57 0.67 2A6434 0.6 leafy
+    blob -1.23 0.38 0.64 0.54 0.46 0.54 2A6434 0.6 leafy
+    blob -1.31 0.32 1.42 0.45 0.39 0.45 2A6434 0.6 leafy
+    tube -2.6 0 0.5 -2.6 3 0.5 0.18 5 5A4030
+    blob -2.6 3.7 0.5 1.6 1.28 1.6 1E5A2A 0.6 leafy
+
+shape FL_MLK_CORAL_FORT
+    # A small old fort of dark coral stone on the shore: sloping walls, round bastions at two corners, an arched gate, grass on top.
+    tbox 0 -1 0 6 9 0 4.2 0 5.2 8.2 8A847A
+    box 0 4.3 0 5.3 0.14 8.3 5A7A3A
+    cyl 3.5 -1 -8 3.6 3 6 11 7E786E
+    cyl 3.5 5 -8 3.2 3.2 0.3 11 96907E
+    halo 3.5 5.8 -8 2.8 0.25 11 8A847A
+    box 6.3 5.5 -8 0.45 0.5 0.45 8A847A
+    box 5.48 5.5 -6.02 0.45 0.5 0.45 8A847A
+    box 3.5 5.5 -5.2 0.45 0.5 0.45 8A847A
+    box 1.52 5.5 -6.02 0.45 0.5 0.45 8A847A
+    box 0.7 5.5 -8 0.45 0.5 0.45 8A847A
+    box 1.52 5.5 -9.98 0.45 0.5 0.45 8A847A
+    box 3.5 5.5 -10.8 0.45 0.5 0.45 8A847A
+    box 5.48 5.5 -9.98 0.45 0.5 0.45 8A847A
+    cyl -3.5 -1 8 3.6 3 6 11 7E786E
+    cyl -3.5 5 8 3.2 3.2 0.3 11 96907E
+    halo -3.5 5.8 8 2.8 0.25 11 8A847A
+    box -0.7 5.5 8 0.45 0.5 0.45 8A847A
+    box -1.52 5.5 9.98 0.45 0.5 0.45 8A847A
+    box -3.5 5.5 10.8 0.45 0.5 0.45 8A847A
+    box -5.48 5.5 9.98 0.45 0.5 0.45 8A847A
+    box -6.3 5.5 8 0.45 0.5 0.45 8A847A
+    box -5.48 5.5 6.02 0.45 0.5 0.45 8A847A
+    box -3.5 5.5 5.2 0.45 0.5 0.45 8A847A
+    box -1.52 5.5 6.02 0.45 0.5 0.45 8A847A
+    box 5.2 4.85 -4 0.3 0.45 0.55 8A847A
+    box 5.2 4.85 -2.3 0.3 0.45 0.55 8A847A
+    box 5.2 4.85 2.3 0.3 0.45 0.55 8A847A
+    box 5.2 4.85 4 0.3 0.45 0.55 8A847A
+    box 5.2 4.85 5.7 0.3 0.45 0.55 8A847A
+    box 5.75 1.6 0 0.12 1.5 1.1 1E1A18
+    cyl 5.8 3.1 0 1.1 0.05 0.8 8 1E1A18
+    box 5.8 4 0 0.2 0.2 1.7 B0A894
+    box 6.1 0.5 -5 0.1 0.28 0.55 6E685E
+    box 6.1 1.8 3.6 0.1 0.28 0.55 A09A8C
+    box 6.1 0.8 6.2 0.1 0.28 0.55 6E685E
+    box 6.1 2.6 -3.2 0.1 0.28 0.55 A09A8C
+    tube -7 0 -6 -6.6 9 -6 0.17 5 8A7458
+    fronds -6.6 9 -6 9 3.06 1 3A7A2C
+    tube 7 0 10 7.4 8 10 0.17 5 8A7458
+    fronds 7.4 8 10 9 2.72 1 34702A
+    blob 7.5 0.54 -10 1.2 0.78 1.32 3A3634 0.9 plain
+    blob 7.64 0.16 -10.56 0.45 0.31 0.45 3A3634 0.9 plain
+    blob 7.89 0.2 -11.88 0.58 0.4 0.58 4E4844 0.9 plain
+    blob 8.55 0.13 -11.04 0.36 0.26 0.36 3A3634 0.9 plain
+    blob 9.05 0.16 -10.13 0.44 0.31 0.44 4E4844 0.9 plain
+    blob 7.43 0.23 -9.4 0.66 0.46 0.66 3A3634 0.9 plain
+    blob 13.15 0.88 1 1.6 1.2 1.6 2E6A2A 0.8 leafy
+    blob 7.25 0.97 9.1 1.75 1.32 1.75 2E6A2A 0.8 leafy
+    blob -1.23 0.84 11.09 1.53 1.14 1.53 2E6A2A 0.8 leafy
+    blob -6.01 0.65 10.96 1.19 0.89 1.19 2E6A2A 0.8 leafy
+    blob -9.33 0.64 8.1 1.16 0.87 1.16 2E6A2A 0.8 leafy
+    blob -11.52 0.61 -5.46 1.11 0.84 1.11 2E6A2A 0.8 leafy
+    blob -4.73 0.6 -12.06 1.09 0.81 1.09 2E6A2A 0.8 leafy
+    blob 0 0.64 -13.42 1.16 0.87 1.16 2E6A2A 0.8 leafy
+    blob 8.43 0.98 -9.42 1.79 1.34 1.79 2E6A2A 0.8 leafy
+
+shape FL_MLK_VOLCANO_ISLET
+    # A wooded volcano island standing out of the sea, its bare summit in a wisp of cloud.
+    cyl 0 -4 0 30 19 11 13 2E5E30
+    cyl 0 7 0 19 9 12 13 35683A
+    cyl 0 19 0 9 2.5 8 11 4A5A40
+    cyl 0 26.5 0 2.6 1.6 1.2 9 5A4E46
+    blob 28.01 2.45 -5.5 4.46 3.34 4.46 2A5A2C 0.8 leafy
+    blob 29.45 2.59 3.98 4.7 3.53 4.7 2A5A2C 0.8 leafy
+    blob 19.63 1.85 15.82 3.37 2.52 3.37 2A5A2C 0.8 leafy
+    blob 16.18 1.63 21.68 2.97 2.22 2.97 2A5A2C 0.8 leafy
+    blob 14.18 1.6 26.05 2.9 2.18 2.9 2A5A2C 0.8 leafy
+    blob -5.47 2.35 25.85 4.28 3.21 4.28 2A5A2C 0.8 leafy
+    blob -9.45 1.69 25.49 3.08 2.31 3.08 2A5A2C 0.8 leafy
+    blob -10.28 2.62 27.89 4.76 3.57 4.76 2A5A2C 0.8 leafy
+    blob -21.08 2.27 16.83 4.12 3.09 4.12 2A5A2C 0.8 leafy
+    blob -26.43 1.59 12.46 2.89 2.17 2.89 2A5A2C 0.8 leafy
+    blob -30.4 1.82 -5.08 3.3 2.48 3.3 2A5A2C 0.8 leafy
+    blob -25.2 2.55 -13.16 4.63 3.47 4.63 2A5A2C 0.8 leafy
+    blob -27.5 2.17 -10.03 3.94 2.96 3.94 2A5A2C 0.8 leafy
+    blob -9.9 2.71 -24.91 4.93 3.7 4.93 2A5A2C 0.8 leafy
+    blob -10.44 2.05 -25.34 3.73 2.79 3.73 2A5A2C 0.8 leafy
+    blob -8.16 1.66 -29.76 3.02 2.27 3.02 2A5A2C 0.8 leafy
+    blob 8.59 2.19 -27.94 3.98 2.98 3.98 2A5A2C 0.8 leafy
+    blob 12.49 2.34 -25.52 4.26 3.2 4.26 2A5A2C 0.8 leafy
+    blob 18.18 1.76 -22.34 3.21 2.41 3.21 2A5A2C 0.8 leafy
+    blob 24.22 2.33 -9.88 4.23 3.18 4.23 2A5A2C 0.8 leafy
+    blob 19.12 1.44 -6.18 2.61 1.96 2.61 3A6E34 0.8 leafy
+    blob 18.26 1.44 6.58 2.61 1.96 2.61 3A6E34 0.8 leafy
+    blob 14.29 2.14 13.86 3.89 2.92 3.89 3A6E34 0.8 leafy
+    blob -0.43 1.81 22.98 3.29 2.47 3.29 3A6E34 0.8 leafy
+    blob -6.26 1.33 19.24 2.42 1.82 2.42 3A6E34 0.8 leafy
+    blob -15.1 1.68 14.75 3.05 2.29 3.05 3A6E34 0.8 leafy
+    blob -20.61 1.55 3.59 2.82 2.12 2.82 3A6E34 0.8 leafy
+    blob -13.84 2.25 -13.59 4.09 3.07 4.09 3A6E34 0.8 leafy
+    blob -5.74 2.42 -20.56 4.4 3.3 4.4 3A6E34 0.8 leafy
+    blob 4.19 2.04 -21.45 3.71 2.78 3.71 3A6E34 0.8 leafy
+    blob 13.03 1.53 -15.07 2.78 2.08 2.78 3A6E34 0.8 leafy
+    blob 13.72 1.69 -14.32 3.07 2.3 3.07 3A6E34 0.8 leafy
+    blob 13.15 1.29 -1.13 2.35 1.76 2.35 2E6230 0.8 leafy
+    blob 10.69 1.72 9.45 3.12 2.34 3.12 2E6230 0.8 leafy
+    blob 0.55 1.61 14.91 2.93 2.2 2.93 2E6230 0.8 leafy
+    blob -8.74 1.48 9.8 2.7 2.02 2.7 2E6230 0.8 leafy
+    blob -14.55 1.23 3.15 2.24 1.68 2.24 2E6230 0.8 leafy
+    blob -12.67 1.8 -1.32 3.28 2.46 3.28 2E6230 0.8 leafy
+    blob -4.75 1.28 -14.4 2.32 1.74 2.32 2E6230 0.8 leafy
+    blob -0.66 1.7 -15.78 3.09 2.31 3.09 2E6230 0.8 leafy
+    blob 10.66 1.98 -7.57 3.61 2.7 3.61 2E6230 0.8 leafy
+    blob 2 31 1 4.5 1.6 6 E8ECEC 0.8 plain
+
+shape FL_MLK_STILT_JETTY
+    # A fishing jetty on stilts with a little thatched hut at its end, canoes tied below.
+    box 1 0.02 0 6 0.02 8 1E6A7A water
+    tube 0 0 -0.8 0 1.4 -0.8 0.14 5 4E3E30
+    tube 0 0 0.8 0 1.4 0.8 0.14 5 4E3E30
+    tube 2.4 0 -0.8 2.4 1.4 -0.8 0.14 5 4E3E30
+    tube 2.4 0 0.8 2.4 1.4 0.8 0.14 5 4E3E30
+    tube 4.8 0 -0.8 4.8 1.4 -0.8 0.14 5 4E3E30
+    tube 4.8 0 0.8 4.8 1.4 0.8 0.14 5 4E3E30
+    box 2.4 1.46 0 3 0.07 1 8A7050
+    tube -1.4 0 -1.6 -1.4 1.4 -1.6 0.11 5 4E3E30
+    tube -1.4 0 1.6 -1.4 1.4 1.6 0.11 5 4E3E30
+    tube 1.4 0 -1.6 1.4 1.4 -1.6 0.11 5 4E3E30
+    tube 1.4 0 1.6 1.4 1.4 1.6 0.11 5 4E3E30
+    box 5.6 1.46 0 1.5 0.07 1.8 8A7050
+    tube 4.6 0 -1.5 4.6 1.46 -1.5 0.14 5 4E3E30
+    tube 4.6 0 1.5 4.6 1.46 1.5 0.14 5 4E3E30
+    tube 6.6 0 -1.5 6.6 1.46 -1.5 0.14 5 4E3E30
+    tube 6.6 0 1.5 6.6 1.46 1.5 0.14 5 4E3E30
+    box 5.8 2.3 0 1 0.8 1.2 B89A64
+    hip 5.8 3.1 0 1.2 1.5 1 0.3 6A5434
+    hull 2 0.05 2.8 0.2 2.08 2 0.5 2.8 0.34 2.6 D8602A
+    box 2 0.49 2.7 0.24 0.02 1.82 4A3424
+    hull 3.6 0.05 -3 0.2 2.24 3.6 0.5 -3 0.34 2.8 2A8A5A
+    box 3.6 0.49 -3.1 0.24 0.02 1.96 4A3424
+    person 3.2 1.53 0.2 90 sit man top tshirt E8E4D8 bottom shorts 2A2A34 seat 0.15
+    tube -3 0 -6 -2.6 8 -6 0.17 5 8A7458
+    fronds -2.6 8 -6 9 2.72 1 3A7A2C
+    tube -3.4 0 6 -3 7 6 0.17 5 8A7458
+    fronds -3 7 6 9 2.38 1 3A7A2C
+
+shape FL_MLK_CLOVE_GROVE
+    # Tall slender clove trees, dense dark cones of leaf flushed pink with buds, ladders against them.
+    tube 0 0 -7 0 3.4 -7 0.16 5 8A8070
+    blob 0 3.83 -7 1.7 1.7 1.7 25562C 0.6 leafy
+    blob 0 5.61 -7 1.35 1.61 1.35 2E6434 0.6 leafy
+    blob 0 7.22 -7 0.85 1.27 0.85 9A5A3A 0.7 leafy
+    tube -2.5 0 -2 -2.5 4 -2 0.16 5 8A8070
+    blob -2.5 4.5 -2 1.7 2 1.7 25562C 0.6 leafy
+    blob -2.5 6.6 -2 1.35 1.9 1.35 2E6434 0.6 leafy
+    blob -2.5 8.5 -2 0.85 1.5 0.85 3A6E34 0.7 leafy
+    tube 0.5 0 3 0.5 3.6 3 0.16 5 8A8070
+    blob 0.5 4.05 3 1.7 1.8 1.7 25562C 0.6 leafy
+    blob 0.5 5.94 3 1.35 1.71 1.35 2E6434 0.6 leafy
+    blob 0.5 7.65 3 0.85 1.35 0.85 A86040 0.7 leafy
+    tube -3 0 8 -3 3 8 0.16 5 8A8070
+    blob -3 3.38 8 1.7 1.5 1.7 25562C 0.6 leafy
+    blob -3 4.95 8 1.35 1.43 1.35 2E6434 0.6 leafy
+    blob -3 6.38 8 0.85 1.12 0.85 3A6E34 0.7 leafy
+    tube 2.2 0 2.7 0.9 4.6 3.27 0.05 4 B8A060
+    tube 2.2 0 3.5 0.9 4.6 3.35 0.05 4 B8A060
+    tube 1.94 0.92 2.75 1.94 0.92 3.35 0.03 3 B8A060
+    tube 1.68 1.84 2.75 1.68 1.84 3.35 0.03 3 B8A060
+    tube 1.42 2.76 2.75 1.42 2.76 3.35 0.03 3 B8A060
+    tube 1.16 3.68 2.75 1.16 3.68 3.35 0.03 3 B8A060
+    person 1.45 2.2 3.05 180 stand man top tshirt B8403A bottom trousers 2A2A30 scale 0.95
+    person 2.6 0 -4 200 stoop woman top shirt E8A040 bottom wrap 3A4A7A
+
+# ---- Sumba ---------------------------------------------------------------------------------------------------
+
+shape FL_SMB_TALL_PEAK_HOUSE
+    # A Sumbanese house: a veranda on posts, a low skirt of thatch and a steep tall peak rising from its middle.
+    box 0 0.04 0 3.25 0.04 3.4 A89860
+    tube -2.2 0 -2.6 -2.2 0.9 -2.6 0.14 5 5A4636
+    tube -2.2 0 0 -2.2 0.9 0 0.14 5 5A4636
+    tube -2.2 0 2.6 -2.2 0.9 2.6 0.14 5 5A4636
+    tube 2.2 0 -2.6 2.2 0.9 -2.6 0.14 5 5A4636
+    tube 2.2 0 0 2.2 0.9 0 0.14 5 5A4636
+    tube 2.2 0 2.6 2.2 0.9 2.6 0.14 5 5A4636
+    box 0 0.95 0 2.6 0.08 3 6A5034
+    box 0 1.7 0 1.9 0.7 2.3 A
+    box 1.92 1.55 0 0.03 0.55 0.4 2A1E14
+    hip 0 2.35 0 2.9 3.3 1.3 0.3 B
+    tbox 0 3.35 0 1.55 1.7 0 6.4 0 0.4 0.75 B
+    tube 0 6.3 -0.6 0 7.5 -0.95 0.07 4 5A4830
+    tube 0 6.3 0.6 0 7.5 0.95 0.07 4 5A4830
+
+shape FL_SMB_STONE_SLABS
+    # Great flat stones of the village resting on short stone legs, a child sitting in their shade.
+    box -0.63 0.3 -2.58 0.16 0.3 0.16 6E6A62
+    box -0.63 0.3 -0.62 0.16 0.3 0.16 6E6A62
+    box 0.63 0.3 -2.58 0.16 0.3 0.16 6E6A62
+    box 0.63 0.3 -0.62 0.16 0.3 0.16 6E6A62
+    tbox 0 0.6 -1.6 0.9 1.4 0 0.92 -1.6 0.83 1.3 8A867C
+    box -0.92 0.3 1.03 0.16 0.3 0.16 6E6A62
+    box -0.92 0.3 2.57 0.16 0.3 0.16 6E6A62
+    box 0.12 0.3 1.03 0.16 0.3 0.16 6E6A62
+    box 0.12 0.3 2.57 0.16 0.3 0.16 6E6A62
+    tbox -0.4 0.6 1.8 0.75 1.1 -0.4 0.92 1.8 0.69 1.02 7A766C
+    tbox -1.6 0 0.2 0.28 0.45 -1.6 1.9 0.2 0.2 0.34 86827A
+    person 1.3 0 1.6 180 sit child top tshirt D8402A bottom shorts 2A2A30 seat 0.25
+    animal dog 1.4 0 -0.4 40 lie
+    blob -2.38 0.27 -3.05 0.39 0.33 0.39 8A9A44 0.6 leafy
+    blob -2.62 0.33 -1.5 0.48 0.41 0.48 8A9A44 0.6 leafy
+    blob -2.53 0.28 0.73 0.4 0.34 0.4 8A9A44 0.6 leafy
+    blob -2.41 0.37 2.21 0.53 0.45 0.53 8A9A44 0.6 leafy
+
+shape FL_SMB_IKAT_FRAME
+    # Indigo and red ikat cloths hung over bamboo poles, a weaver at a backstrap loom beneath.
+    tube -1 0 -2.2 -1 2.3 -2.2 0.06 4 B8A060
+    tube -1 0 0 -1 2.3 0 0.06 4 B8A060
+    tube -1 0 2.2 -1 2.3 2.2 0.06 4 B8A060
+    tube -1 2.3 -2.4 -1 2.3 2.4 0.05 4 B8A060
+    box -0.95 1.5 -1.65 0.02 0.82 0.45 1E2A5A
+    box -0.92 1.9 -1.65 0.02 0.07 0.45 E8D8B8
+    box -0.92 1.1 -1.65 0.02 0.07 0.45 E8D8B8
+    box -0.92 1.5 -1.65 0.02 0.14 0.45 8A2A1E
+    box -0.95 1.5 -0.55 0.02 0.82 0.45 8A2A1E
+    box -0.92 1.9 -0.55 0.02 0.07 0.45 E8D8B8
+    box -0.92 1.1 -0.55 0.02 0.07 0.45 E8D8B8
+    box -0.92 1.5 -0.55 0.02 0.14 0.45 1E2A5A
+    box -0.95 1.5 0.55 0.02 0.82 0.45 24346A
+    box -0.92 1.9 0.55 0.02 0.07 0.45 E8D8B8
+    box -0.92 1.1 0.55 0.02 0.07 0.45 E8D8B8
+    box -0.92 1.5 0.55 0.02 0.14 0.45 C8702A
+    box -0.95 1.5 1.65 0.02 0.82 0.45 6A1E1A
+    box -0.92 1.9 1.65 0.02 0.07 0.45 E8D8B8
+    box -0.92 1.1 1.65 0.02 0.07 0.45 E8D8B8
+    box -0.92 1.5 1.65 0.02 0.14 0.45 E8D8B8
+    box 0.7 0.3 0 0.55 0.02 0.4 8A2A1E
+    tube 1.25 0.35 -0.45 1.25 0.35 0.45 0.04 4 5A3A24
+    tube 0.15 0.55 -0.45 0.15 0.3 0.45 0.04 4 5A3A24
+    person 0 0 0 0 sit woman top shirt 2A2A3A bottom wrap 8A2A1E seat 0.15 hand 0.6 0.35 -0.2 hand 0.6 0.35 0.2
+
+shape FL_SMB_SANDAL_PONIES
+    # Small Sumba ponies grazing on the yellow slope, a boy on one without a saddle.
+    animal pony 0 0 -2 20 stand coat 8A5A30
+    animal pony -1.4 0 1.2 -30 graze coat 3A2A20
+    animal pony 0.4 0 3.6 100 graze coat C8A878
+    person 0 0 -2.15 70 ride child top tshirt E8E4D8 bottom shorts 3A3A34 seat 1.05
+    blob 1.4 0.2 -0.6 0.45 0.3 0.45 C8AC50 0.9 leafy
+    blob -1.8 0.2 -2.6 0.45 0.3 0.45 C8AC50 0.9 leafy
+    blob 1.2 0.2 2 0.45 0.3 0.45 C8AC50 0.9 leafy
+    blob -1 0.2 4.8 0.45 0.3 0.45 C8AC50 0.9 leafy
+
+shape FL_SMB_STONE_WALL_GATE
+    # A low wall of piled white limestone round a garden, with a gap closed by poles.
+    blob 0.08 0.28 -3.4 0.3 0.24 0.34 C8C0A8 0.9 plain
+    blob -0.09 0.56 -3.02 0.3 0.24 0.34 B4AC94 0.9 plain
+    blob 0.11 0.28 -2.64 0.3 0.24 0.34 D4CCB4 0.9 plain
+    blob -0.06 0.56 -2.26 0.3 0.24 0.34 C8C0A8 0.9 plain
+    blob -0.06 0.28 -1.88 0.3 0.24 0.34 B4AC94 0.9 plain
+    blob 0.03 0.56 -1.5 0.3 0.24 0.34 D4CCB4 0.9 plain
+    blob 0.07 0.28 -1.12 0.3 0.24 0.34 C8C0A8 0.9 plain
+    blob -0.04 0.56 -0.74 0.3 0.24 0.34 B4AC94 0.9 plain
+    blob -0.01 0.56 0.78 0.3 0.24 0.34 D4CCB4 0.9 plain
+    blob -0.01 0.28 1.16 0.3 0.24 0.34 C8C0A8 0.9 plain
+    blob -0.06 0.56 1.54 0.3 0.24 0.34 B4AC94 0.9 plain
+    blob -0.09 0.28 1.92 0.3 0.24 0.34 D4CCB4 0.9 plain
+    blob 0.11 0.56 2.3 0.3 0.24 0.34 C8C0A8 0.9 plain
+    blob -0.03 0.28 2.68 0.3 0.24 0.34 B4AC94 0.9 plain
+    blob 0.01 0.56 3.06 0.3 0.24 0.34 D4CCB4 0.9 plain
+    blob -0.08 0.28 3.44 0.3 0.24 0.34 C8C0A8 0.9 plain
+    tube 0 0.35 -0.5 0 0.38 0.9 0.05 4 7A5A3A
+    tube 0 0.62 -0.5 0 0.65 0.9 0.05 4 7A5A3A
+    tube 0 0 -0.45 0 0.9 -0.45 0.07 4 6A4A30
+    tube -1.8 0 2.4 -1.8 2.2 2.4 0.15 5 7A6A54
+    blob -1.8 2.58 2.4 1.4 0.7 1.4 7A8A3A 0.6 leafy
+    animal goat -1 0 -1.6 30 graze coat 4A3A2A
+    animal hen 0.9 0 1.6 0 graze
+
+shape FL_SMB_WATER_CARRIERS
+    # Women walking home along the track with water jars and firewood.
+    person 0 0 -1.3 90 walk woman top shirt 2A2A3A bottom wrap 1E2A5A carry jar
+    person 0.2 0 0.4 90 walk woman top shirt 8A2A2A bottom wrap 3A2A1E carry bundle
+    person -0.2 0 1.9 90 walk man top shirt E8E4D8 bottom wrap 6A1E1A hat turban 8A2A1E carry stick
+    animal pig -1.4 0 0 70 walk coat 2E2A26
+
+shape FL_SMB_LONTAR_PALMS
+    # Fan palms of the dry east standing over golden grass.
+    tube 0 0 -2 0 7 -2 0.22 6 8A7A64
+    fronds 0 7.3 -2 14 1.9 0.5 6A8A3A
+    fronds 0 7.8 -2 7 1.3 -0.3 7A9A44
+    blob 0 7.3 -2 0.6 0.55 0.6 6A8A3A 0.6 leafy
+    blob 0 6.6 -2 0.8 0.5 0.8 9A8A4A 0.8 plain
+    tube -1.6 0 1.4 -1.6 8.6 1.4 0.22 6 8A7A64
+    fronds -1.6 8.9 1.4 14 1.9 0.5 6A8A3A
+    fronds -1.6 9.4 1.4 7 1.3 -0.3 7A9A44
+    blob -1.6 8.9 1.4 0.6 0.55 0.6 6A8A3A 0.6 leafy
+    blob -1.6 8.2 1.4 0.8 0.5 0.8 9A8A4A 0.8 plain
+    tube 0.6 0 3.6 0.6 5.8 3.6 0.22 6 8A7A64
+    fronds 0.6 6.1 3.6 14 1.9 0.5 6A8A3A
+    fronds 0.6 6.6 3.6 7 1.3 -0.3 7A9A44
+    blob 0.6 6.1 3.6 0.6 0.55 0.6 6A8A3A 0.6 leafy
+    blob 0.6 5.4 3.6 0.8 0.5 0.8 9A8A4A 0.8 plain
+    blob 1 0.25 -0.4 0.6 0.4 0.6 CCB054 0.9 leafy
+    blob -0.6 0.25 -3.4 0.6 0.4 0.6 CCB054 0.9 leafy
+    blob 1.2 0.25 2.2 0.6 0.4 0.6 CCB054 0.9 leafy
+    blob -2.2 0.25 3 0.6 0.4 0.6 CCB054 0.9 leafy
+    blob 0.2 0.25 0.8 0.6 0.4 0.6 CCB054 0.9 leafy
+
+shape FL_SMB_PEAK_VILLAGE
+    # A hilltop village of tall peaked houses round a ground of great stone slabs.
+    tube -8.86 0 -14.38 -8.86 1.17 -14.38 0.14 5 5A4636
+    tube -8.86 0 -11 -8.86 1.17 -11 0.14 5 5A4636
+    tube -8.86 0 -7.62 -8.86 1.17 -7.62 0.14 5 5A4636
+    tube -3.14 0 -14.38 -3.14 1.17 -14.38 0.14 5 5A4636
+    tube -3.14 0 -11 -3.14 1.17 -11 0.14 5 5A4636
+    tube -3.14 0 -7.62 -3.14 1.17 -7.62 0.14 5 5A4636
+    box -6 1.23 -11 3.38 0.08 3.9 6A5034
+    box -6 2.21 -11 2.47 0.91 2.99 7A5A3A
+    box -3.5 2.02 -11 0.03 0.72 0.52 2A1E14
+    hip -6 3.06 -11 3.77 4.29 1.69 0.3 8A7444
+    tbox -6 4.36 -11 2.02 2.21 -6 8.32 -11 0.52 0.98 8A7444
+    tube -6 8.19 -11.78 -6 9.75 -12.23 0.09 4 5A4830
+    tube -6 8.19 -10.22 -6 9.75 -9.77 0.09 4 5A4830
+    tube -12.74 0 -4.42 -12.74 1.53 -4.42 0.14 5 5A4636
+    tube -12.74 0 0 -12.74 1.53 0 0.14 5 5A4636
+    tube -12.74 0 4.42 -12.74 1.53 4.42 0.14 5 5A4636
+    tube -5.26 0 -4.42 -5.26 1.53 -4.42 0.14 5 5A4636
+    tube -5.26 0 0 -5.26 1.53 0 0.14 5 5A4636
+    tube -5.26 0 4.42 -5.26 1.53 4.42 0.14 5 5A4636
+    box -9 1.61 0 4.42 0.08 5.1 6A5034
+    box -9 2.89 0 3.23 1.19 3.91 8A6A44
+    box -5.74 2.63 0 0.03 0.94 0.68 2A1E14
+    hip -9 4 0 4.93 5.61 2.21 0.3 96804C
+    tbox -9 5.7 0 2.63 2.89 -9 10.88 0 0.68 1.27 96804C
+    tube -9 10.71 -1.02 -9 12.75 -1.61 0.12 4 5A4830
+    tube -9 10.71 1.02 -9 12.75 1.61 0.12 4 5A4830
+    tube -8.64 0 7.88 -8.64 1.08 7.88 0.14 5 5A4636
+    tube -8.64 0 11 -8.64 1.08 11 0.14 5 5A4636
+    tube -8.64 0 14.12 -8.64 1.08 14.12 0.14 5 5A4636
+    tube -3.36 0 7.88 -3.36 1.08 7.88 0.14 5 5A4636
+    tube -3.36 0 11 -3.36 1.08 11 0.14 5 5A4636
+    tube -3.36 0 14.12 -3.36 1.08 14.12 0.14 5 5A4636
+    box -6 1.14 11 3.12 0.08 3.6 6A5034
+    box -6 2.04 11 2.28 0.84 2.76 6A4E34
+    box -3.7 1.86 11 0.03 0.66 0.48 2A1E14
+    hip -6 2.82 11 3.48 3.96 1.56 0.3 806C40
+    tbox -6 4.02 11 1.86 2.04 -6 7.68 11 0.48 0.9 806C40
+    tube -6 7.56 10.28 -6 9 9.86 0.08 4 5A4830
+    tube -6 7.56 11.72 -6 9 12.14 0.08 4 5A4830
+    box 0.09 0.3 -7.4 0.16 0.3 0.16 6E6A62
+    box 0.09 0.3 -4.6 0.16 0.3 0.16 6E6A62
+    box 1.91 0.3 -7.4 0.16 0.3 0.16 6E6A62
+    box 1.91 0.3 -4.6 0.16 0.3 0.16 6E6A62
+    tbox 1 0.6 -6 1.3 2 1 0.92 -6 1.2 1.86 8A867C
+    box 1.23 0.3 -0.19 0.16 0.3 0.16 6E6A62
+    box 1.23 0.3 2.19 0.16 0.3 0.16 6E6A62
+    box 2.77 0.3 -0.19 0.16 0.3 0.16 6E6A62
+    box 2.77 0.3 2.19 0.16 0.3 0.16 6E6A62
+    tbox 2 0.6 1 1.1 1.7 2 0.92 1 1.01 1.58 7A766C
+    box -0.98 0.3 5.67 0.16 0.3 0.16 6E6A62
+    box -0.98 0.3 8.33 0.16 0.3 0.16 6E6A62
+    box 0.98 0.3 5.67 0.16 0.3 0.16 6E6A62
+    box 0.98 0.3 8.33 0.16 0.3 0.16 6E6A62
+    tbox 0 0.6 7 1.4 1.9 0 0.92 7 1.29 1.77 96928A
+    tbox 3.6 0 -2 0.3 0.55 3.6 2.6 -2 0.22 0.4 86827A
+    person 3 0 4 0 stand man top shirt 2A2A34 bottom wrap 6A1E1A hat turban 8A2A1E
+    person 1.5 0 3.4 30 sit woman top shirt E8E4D8 bottom wrap 1E2A5A seat 0.3
+    animal pony 5 0 9 40 stand coat 5A3A24
+    tube -2 0 15 -2 3.5 15 0.26 5 7A6A54
+    blob -2 4.23 15 2.4 1.32 2.4 6A8038 0.6 leafy
+
+shape FL_SMB_GOLD_HILL
+    # Bare rounded grass hills folding into each other, golden in the dry season, darker in the gullies.
+    blob -4 -2 -12 16 11 13 C4A84E 0 plain
+    blob -8 -2 3 18 15 15 B89C46 0 plain
+    blob -2 -3 18 14 9 12 CEB25A 0 plain
+    blob 4 -3 -3 9 6 8 BCA04A 0 plain
+    blob 7 1.4 9 1.3 0.8 1.3 6A7A34 0.8 leafy
+    blob 9 1 -8 1.3 0.8 1.3 6A7A34 0.8 leafy
+    blob 6 0.8 -15 1.3 0.8 1.3 6A7A34 0.8 leafy
+    blob 11 0.3 3 1.3 0.8 1.3 6A7A34 0.8 leafy
+    blob 5 3.2 -5 1.3 0.8 1.3 6A7A34 0.8 leafy
+    blob 8 0.6 16 1.3 0.8 1.3 6A7A34 0.8 leafy
+    tube 9 0 12 9 3 12 0.15 5 7A6A54
+    blob 9 3.4 12 2 0.8 2 7A8A3A 0.8 leafy
+    animal pony 12 0 -3 30 graze coat 6A4428
+    animal pony 11 0 -6 -50 stand coat 8A6038
+
+shape FL_SMB_WHITE_SCARPS
+    # Pale limestone ledges breaking out of a dry hillside.
+    blob -6 -2 0 11 9 17 B49A4A 0 plain
+    blob 2.5 2.4 -9 2.6 1.6 4 D8D0B4 0.8 plain
+    blob 1.5 4.4 -2 3 1.4 4.6 C4BCA0 0.8 plain
+    blob 3.6 1.6 4 2.2 1.5 3.4 CCC4A8 0.8 plain
+    blob 1 5.2 6 2 1 3 E0D8BC 0.8 plain
+    blob 4.4 0.6 11 1.6 1.1 2.4 B8B098 0.8 plain
+    blob 5 0.4 -3 1 0.8 1.6 C4BCA0 0.8 plain
+    blob 2.6 4.6 -6 1.1 0.7 1.1 75843A 0.8 leafy
+    blob 3 3.4 2 1.1 0.7 1.1 75843A 0.8 leafy
+    blob 5.4 0.6 8 1.1 0.7 1.1 75843A 0.8 leafy
+    blob 1 6.4 0 1.1 0.7 1.1 75843A 0.8 leafy
+    blob 5.6 0.5 -12 1.1 0.7 1.1 75843A 0.8 leafy
+
+shape FL_SMB_PEOPLE_TRUCK
+    # A painted village truck with a canvas roof and benches in the back, full of passengers and sacks.
+    home place:SUMBA
+    vehicle
+    box 0 0.85 -0.2 1.05 0.14 2.9 3A3A40
+    busbody 0 1.75 2.0 1.05 0.8 0.85 E8C030 D8402A
+    box 0 2.1 2.9 0.9 0.36 0.02 2E3C48 glass
+    box 0 1.3 -1.1 1.1 0.32 1.9 2A6AB0
+    box 0 3 -1.1 1.15 0.07 2 D8402A
+    tube -1.05 1.6 -2.95 -1.05 2.98 -2.95 0.04 4 C8CCD0
+    tube -1.05 1.6 -1.1 -1.05 2.98 -1.1 0.04 4 C8CCD0
+    tube -1.05 1.6 0.75 -1.05 2.98 0.75 0.04 4 C8CCD0
+    tube 1.05 1.6 -2.95 1.05 2.98 -2.95 0.04 4 C8CCD0
+    tube 1.05 1.6 -1.1 1.05 2.98 -1.1 0.04 4 C8CCD0
+    tube 1.05 1.6 0.75 1.05 2.98 0.75 0.04 4 C8CCD0
+    person -0.6 1 -2.4 0 sit man top shirt 8A2A2A bottom wrap 1E2A5A hat turban 3A2A1E seat 0.55
+    person 0.6 1 -1.4 180 sit woman top shirt 2A6A4A bottom wrap 6A1E1A seat 0.55
+    person -0.6 1 -0.2 0 sit woman top shirt E8E4D8 bottom wrap 1E2A5A seat 0.55
+    blob 0 3.25 -1.6 0.6 0.25 0.7 C8AE80 0.3 plain
+    tyre -0.95 0.48 1.9 0.48 0.3 10
+    tyre -0.95 0.48 -1.9 0.48 0.3 10
+    tyre 0.95 0.48 1.9 0.48 0.3 10
+    tyre 0.95 0.48 -1.9 0.48 0.3 10
+    headlamps 0 1.2 2.9 0.7
+    taillamps 0 1.0 -3.12 0.8
+    drives 6 pace 0.6 truck lorry
+
+# ---- Kelantan ------------------------------------------------------------------------------------------------
+
+shape FL_KEL_PANEL_GABLE_HOUSE
+    # A Kelantan kampung house on low posts: warm timber panels, carved vents, a tall gable roof of terracotta tiles with wooden gable ends.
+    box -2.2 0.35 -3.4 0.18 0.35 0.18 B0A898
+    box -2.2 0.35 0 0.18 0.35 0.18 B0A898
+    box -2.2 0.35 3.4 0.18 0.35 0.18 B0A898
+    box 0 0.35 -3.4 0.18 0.35 0.18 B0A898
+    box 0 0.35 0 0.18 0.35 0.18 B0A898
+    box 0 0.35 3.4 0.18 0.35 0.18 B0A898
+    box 2.2 0.35 -3.4 0.18 0.35 0.18 B0A898
+    box 2.2 0.35 0 0.18 0.35 0.18 B0A898
+    box 2.2 0.35 3.4 0.18 0.35 0.18 B0A898
+    box 0 0.75 0 2.5 0.08 3.8 6A4A30
+    box 0 1.85 0 2.35 1.02 3.6 A
+    box 2.37 1.85 -3.5 0.02 1.02 0.05 5A3A22
+    box 2.37 1.85 -2.62 0.02 1.02 0.05 5A3A22
+    box 2.37 1.85 -1.75 0.02 1.02 0.05 5A3A22
+    box 2.37 1.85 -0.88 0.02 1.02 0.05 5A3A22
+    box 2.37 1.85 0 0.02 1.02 0.05 5A3A22
+    box 2.37 1.85 0.88 0.02 1.02 0.05 5A3A22
+    box 2.37 1.85 1.75 0.02 1.02 0.05 5A3A22
+    box 2.37 1.85 2.62 0.02 1.02 0.05 5A3A22
+    box 2.37 1.85 3.5 0.02 1.02 0.05 5A3A22
+    box 2.38 1.75 -2.6 0.03 0.63 0.33 2A7A8A
+    box 2.4 1.75 -2.6 0.03 0.55 0.25 28201A
+    box 2.38 1.75 -1.75 0.03 0.63 0.33 2A7A8A
+    box 2.4 1.75 -1.75 0.03 0.55 0.25 28201A
+    box 2.38 1.75 1.75 0.03 0.63 0.33 2A7A8A
+    box 2.4 1.75 1.75 0.03 0.55 0.25 28201A
+    box 2.38 1.75 2.6 0.03 0.63 0.33 2A7A8A
+    box 2.4 1.75 2.6 0.03 0.55 0.25 28201A
+    box 2.38 1.65 0 0.03 0.85 0.45 3A2416
+    gable 0 2.87 0 2.35 3.6 2.2 0.65 B A
+    box 0 3.6 -3.63 1.1 0.06 0.03 D8C8A0
+    box 0 4.2 -3.63 0.6 0.06 0.03 D8C8A0
+    tube 0 5 -4.2 0 5.7 -4.35 0.05 4 5A3A22
+    box 0 3.6 3.63 1.1 0.06 0.03 D8C8A0
+    box 0 4.2 3.63 0.6 0.06 0.03 D8C8A0
+    tube 0 5 4.2 0 5.7 4.35 0.05 4 5A3A22
+    box 3.29 0.1 0 0.14 0.04 0.6 8A6A48
+    box 3.06 0.3 0 0.14 0.04 0.6 8A6A48
+    box 2.84 0.5 0 0.14 0.04 0.6 8A6A48
+    box 2.61 0.7 0 0.14 0.04 0.6 8A6A48
+    tube 3.4 0 -0.6 2.5 0.8 -0.6 0.05 4 8A6A48
+    tube 3.4 0 0.6 2.5 0.8 0.6 0.05 4 8A6A48
+    cyl 2.9 0 1.3 0.3 0.38 0.55 8 A85A34
+
+shape FL_KEL_MOON_KITE_STAND
+    # A great moon kite of Kelantan leaning on its frame, painted in bright leaf patterns, the maker trimming it.
+    quad 0 1.9 0 0 2.4 -1.6 0 3 0 0 2.4 1.6 E8C030
+    tube 0.05 0.8 0 0.05 3.8 0 0.05 4 8A2A1E
+    quad 0.03 2.25 0 0.03 2.45 -0.7 0.03 2.7 0 0.03 2.45 0.7 2A8A4A
+    tube 0 1.65 -1.45 0 1.32 -1.09 0.16 5 D8402A
+    tube 0 1.32 -1.09 0 1.09 -0.72 0.16 5 D8402A
+    tube 0 1.09 -0.72 0 0.95 -0.36 0.16 5 D8402A
+    tube 0 0.95 -0.36 0 0.9 0 0.16 5 D8402A
+    tube 0 0.9 0 0 0.95 0.36 0.16 5 D8402A
+    tube 0 0.95 0.36 0 1.09 0.72 0.16 5 D8402A
+    tube 0 1.09 0.72 0 1.32 1.09 0.16 5 D8402A
+    tube 0 1.32 1.09 0 1.65 1.45 0.16 5 D8402A
+    blob 0.05 3.35 0 0.05 0.28 0.28 2A5AA8 0.1 plain
+    blob 0.05 1.7 0 0.06 0.3 0.3 D8402A 0.1 plain
+    tube -0.8 0 -0.7 0 2.6 -0.21 0.05 4 B8A060
+    tube -0.8 0 0.7 0 2.6 0.21 0.05 4 B8A060
+    person 1.1 0 1.4 200 squat man top shirt 6A8AB0 bottom wrap 5A2A3A hat kufi 1E1E24
+    blob -1.8 0.27 -2.44 0.39 0.33 0.39 5A9A3A 0.6 leafy
+    blob -1.65 0.25 -1.24 0.35 0.3 0.35 5A9A3A 0.6 leafy
+    blob -1.74 0.36 -0.15 0.51 0.43 0.51 5A9A3A 0.6 leafy
+    blob -1.8 0.26 0.77 0.38 0.32 0.38 5A9A3A 0.6 leafy
+    blob -1.45 0.37 2.29 0.52 0.45 0.52 5A9A3A 0.6 leafy
+    tube -2.6 0 2.8 -2.2 7 2.8 0.17 5 8A7458
+    fronds -2.2 7 2.8 9 2.38 1 3A7A2C
+
+shape FL_KEL_GIANT_TOPS
+    # Men at the giant spinning tops: broad bright discs on their wooden stands, one winding the thick cord.
+    box 0 0.02 0 2 0.02 3 C8B080
+    cyl 0.6 0 -1.4 0.18 0.14 0.5 7 6A4A30
+    cyl 0.6 0.5 -1.4 0.1 0.55 0.22 12 B8302A
+    cyl 0.6 0.72 -1.4 0.55 0.5 0.1 12 E8C040
+    cyl 0.6 0.82 -1.4 0.34 0.06 0.16 12 B8302A
+    cyl 0.6 0.98 -1.4 0.06 0.04 0.16 6 C8CCD0
+    cyl -0.3 0 0.2 0.18 0.14 0.5 7 6A4A30
+    cyl -0.3 0.5 0.2 0.1 0.55 0.22 12 2A6A4A
+    cyl -0.3 0.72 0.2 0.55 0.5 0.1 12 E8C040
+    cyl -0.3 0.82 0.2 0.34 0.06 0.16 12 2A6A4A
+    cyl -0.3 0.98 0.2 0.06 0.04 0.16 6 C8CCD0
+    cyl 0.7 0 1.7 0.18 0.14 0.5 7 6A4A30
+    cyl 0.7 0.5 1.7 0.1 0.55 0.22 12 2A4A8A
+    cyl 0.7 0.72 1.7 0.55 0.5 0.1 12 E8C040
+    cyl 0.7 0.82 1.7 0.34 0.06 0.16 12 2A4A8A
+    cyl 0.7 0.98 1.7 0.06 0.04 0.16 6 C8CCD0
+    person -1.3 0 -1 0 bend man top tshirt 2A2A34 bottom trousers 3A3A44 hat cap C83A2A hand -0.2 0.9 0.1
+    person -1.2 0 1.4 -20 crouch man top shirt E8E4D8 bottom wrap 2A5A4A hat kufi E8E4D8
+    person 1.6 0 0.4 180 stand child top tshirt E8A030 bottom shorts 2A3A5A
+    tube -2.8 0 -2.6 -2.4 8 -2.6 0.17 5 8A7458
+    fronds -2.4 8 -2.6 9 2.72 1 3A7A2C
+
+shape FL_KEL_PROW_BOATS
+    # Kelantan fishing boats on the sand: deep hulls striped in many colours with a tall carved bird figurehead post at the bow.
+    hull -1.1 0.15 0 0.51 2.96 -1.1 0.6 0 0.85 3.7 2A6AB0
+    box -1.1 0.59 -0.1 0.59 0.02 2.59 4A3424
+    box -1.1 0.72 0 0.87 0.08 2.7 E8C030
+    box -1.1 0.9 0 0.86 0.06 2.6 D8402A
+    tube -1.1 0.5 3.4 -1.1 2.3 3.9 0.12 5 E8C030
+    blob -1.1 2.45 4 0.2 0.22 0.34 D8402A 0.2 plain
+    tube -1.1 2.45 4.2 -1.1 2.35 4.7 0.06 4 E8C040
+    tube -1.1 0.5 -3.3 -1.1 1.8 -3.7 0.1 5 D8402A
+    hull 1.3 0.15 0 0.51 2.96 1.3 0.6 0 0.85 3.7 2A8A5A
+    box 1.3 0.59 -0.1 0.59 0.02 2.59 4A3424
+    box 1.3 0.72 0 0.87 0.08 2.7 D8402A
+    box 1.3 0.9 0 0.86 0.06 2.6 F0ECE0
+    tube 1.3 0.5 3.4 1.3 2.3 3.9 0.12 5 D8402A
+    blob 1.3 2.45 4 0.2 0.22 0.34 F0ECE0 0.2 plain
+    tube 1.3 2.45 4.2 1.3 2.35 4.7 0.06 4 E8C040
+    tube 1.3 0.5 -3.3 1.3 1.8 -3.7 0.1 5 F0ECE0
+    person 3 0 -1.4 180 bend man top shirt 7A5A8A bottom wrap 3A3A5A hat straw D8C890
+    tube -3.2 0 -3.4 -2.8 8 -3.4 0.17 5 8A7458
+    fronds -2.8 8 -3.4 9 2.72 1 3A7A2C
+
+shape FL_KEL_BATIK_YARD
+    # A batik yard: long lengths of dyed cloth in flower patterns stretched to dry, a painter at a frame with the wax pen.
+    tube -1.2 0 -2.8 -1.2 2.2 -2.8 0.05 4 B8A060
+    tube 0.2 0 -2.8 0.2 2.2 -2.8 0.05 4 B8A060
+    tube -1.2 0 2.8 -1.2 2.2 2.8 0.05 4 B8A060
+    tube 0.2 0 2.8 0.2 2.2 2.8 0.05 4 B8A060
+    box -1.2 1.45 0 0.02 0.62 2.75 1E6A8A
+    blob -1.16 1.45 -2.3 0.03 0.16 0.18 E8C040 0.3 plain
+    blob -1.16 1.73 -1.64 0.03 0.16 0.18 E8C040 0.3 plain
+    blob -1.16 1.38 -0.98 0.03 0.16 0.18 E8C040 0.3 plain
+    blob -1.16 1.19 -0.32 0.03 0.16 0.18 E8C040 0.3 plain
+    blob -1.16 1.59 0.34 0.03 0.16 0.18 E8C040 0.3 plain
+    blob -1.16 1.67 1 0.03 0.16 0.18 E8C040 0.3 plain
+    blob -1.16 1.25 1.66 0.03 0.16 0.18 E8C040 0.3 plain
+    blob -1.16 1.28 2.32 0.03 0.16 0.18 E8C040 0.3 plain
+    box 0.2 1.45 0 0.02 0.62 2.75 B8305A
+    blob 0.24 1.45 -2.3 0.03 0.16 0.18 F0E8D0 0.3 plain
+    blob 0.24 1.73 -1.64 0.03 0.16 0.18 F0E8D0 0.3 plain
+    blob 0.24 1.38 -0.98 0.03 0.16 0.18 F0E8D0 0.3 plain
+    blob 0.24 1.19 -0.32 0.03 0.16 0.18 F0E8D0 0.3 plain
+    blob 0.24 1.59 0.34 0.03 0.16 0.18 F0E8D0 0.3 plain
+    blob 0.24 1.67 1 0.03 0.16 0.18 F0E8D0 0.3 plain
+    blob 0.24 1.25 1.66 0.03 0.16 0.18 F0E8D0 0.3 plain
+    blob 0.24 1.28 2.32 0.03 0.16 0.18 F0E8D0 0.3 plain
+    box 1.5 0.55 -1.2 0.5 0.04 0.9 F0E8D0
+    tube 1.05 0 -2 1.05 0.55 -2 0.03 3 6A4A30
+    tube 1.05 0 -0.4 1.05 0.55 -0.4 0.03 3 6A4A30
+    tube 1.95 0 -2 1.95 0.55 -2 0.03 3 6A4A30
+    tube 1.95 0 -0.4 1.95 0.55 -0.4 0.03 3 6A4A30
+    blob 1.5 0.6 -1.1 0.3 0.02 0.6 3A8A5A 0.4 plain
+    person 2.3 0 -1.2 180 sit woman top tunic E87AA0 bottom longskirt 2A4A7A hat scarf 2A8A7A seat 0.35
+
+shape FL_KEL_KUIH_STALL
+    # A road stall of sweet cakes and blue rice wrapped in leaf under a gay umbrella.
+    box 0 0.75 0 0.55 0.05 1.3 8A6A40
+    box 0 0.37 -1.1 0.45 0.37 0.06 5A4028
+    box 0 0.37 1.1 0.45 0.37 0.06 5A4028
+    blob 0 0.9 -0.9 0.28 0.11 0.24 3A8A3A 0.5 plain
+    blob 0 0.9 -0.3 0.28 0.11 0.24 3A4AA8 0.5 plain
+    blob 0 0.9 0.3 0.28 0.11 0.24 E8C050 0.5 plain
+    blob 0 0.9 0.9 0.28 0.11 0.24 C8602A 0.5 plain
+    tube -0.5 0 0.3 -0.5 2.4 0.3 0.04 4 C8CCD0
+    cyl -0.5 2.3 0.3 1.5 0.06 0.55 10 D8402A
+    person -1 0 -0.4 0 sit woman top tunic 8A4AC8 bottom longskirt 8A4AC8 hat scarf F0C0D0 seat 0.45
+    person 1.3 0 0.6 180 stand woman top tunic 2A9A8A bottom longskirt 2A9A8A hat scarf E8E4D8 carry shopping
+
+shape FL_KEL_GELUGA_JARS
+    # Big glazed water jars and a little roofed rest platform at the field edge.
+    tube -1.2 0 -1.5 -1.2 0.7 -1.5 0.11 5 6A4A30
+    tube -1.2 0 1.5 -1.2 0.7 1.5 0.11 5 6A4A30
+    tube 1.2 0 -1.5 1.2 0.7 -1.5 0.11 5 6A4A30
+    tube 1.2 0 1.5 1.2 0.7 1.5 0.11 5 6A4A30
+    box 0 0.75 0 1.35 0.06 1.7 8A6A40
+    tube -1.2 0.75 -1.5 -1.2 2.3 -1.5 0.06 4 6A4A30
+    tube -1.2 0.75 1.5 -1.2 2.3 1.5 0.06 4 6A4A30
+    tube 1.2 0.75 -1.5 1.2 2.3 -1.5 0.06 4 6A4A30
+    tube 1.2 0.75 1.5 1.2 2.3 1.5 0.06 4 6A4A30
+    gable 0 2.3 0 1.35 1.7 0.9 0.35 A8482E 6A4A30
+    blob 1 0.4 2.3 0.36 0.44 0.36 7A4A26 0.1 plain
+    blob 1 0.4 3.1 0.36 0.44 0.36 7A4A26 0.1 plain
+    person 0 0.8 0.3 0 cross man top shirt 9AB0C8 bottom wrap 4A3A2A hat kufi 1E1E24
+    animal cow -2.2 0 -1.8 30 graze coat C89458
+    animal egret 1.6 0 -2.4 0 stand
+
+shape FL_KEL_KITE_FIELD
+    # Harvested paddies where moon kites fly high on long lines, the flyers looking up.
+    quad -3 16 -6 -3 16.85 -8.72 -3 17.87 -6 -3 16.85 -3.28 E8C030
+    tube -2.95 14.13 -6 -2.95 19.23 -6 0.09 4 8A2A1E
+    quad -2.97 16.59 -6 -2.97 16.93 -7.19 -2.97 17.36 -6 -2.97 16.93 -4.81 2A8A4A
+    tube -3 15.58 -8.46 -3 15.02 -7.85 0.27 5 D8402A
+    tube -3 15.02 -7.85 -3 14.62 -7.23 0.27 5 D8402A
+    tube -3 14.62 -7.23 -3 14.38 -6.62 0.27 5 D8402A
+    tube -3 14.38 -6.62 -3 14.3 -6 0.27 5 D8402A
+    tube -3 14.3 -6 -3 14.38 -5.38 0.27 5 D8402A
+    tube -3 14.38 -5.38 -3 14.62 -4.77 0.27 5 D8402A
+    tube -3 14.62 -4.77 -3 15.02 -4.15 0.27 5 D8402A
+    tube -3 15.02 -4.15 -3 15.58 -3.54 0.27 5 D8402A
+    blob -2.95 18.46 -6 0.05 0.48 0.48 2A5AA8 0.1 plain
+    blob -2.95 15.66 -6 0.06 0.51 0.51 D8402A 0.1 plain
+    quad -5 22 7 -5 22.7 4.76 -5 23.54 7 -5 22.7 9.24 E8C030
+    tube -4.95 20.46 7 -4.95 24.66 7 0.07 4 8A2A1E
+    quad -4.97 22.49 7 -4.97 22.77 6.02 -4.97 23.12 7 -4.97 22.77 7.98 2A8A4A
+    tube -5 21.65 4.97 -5 21.19 5.48 0.22 5 D8402A
+    tube -5 21.19 5.48 -5 20.86 5.99 0.22 5 D8402A
+    tube -5 20.86 5.99 -5 20.67 6.49 0.22 5 D8402A
+    tube -5 20.67 6.49 -5 20.6 7 0.22 5 D8402A
+    tube -5 20.6 7 -5 20.67 7.51 0.22 5 D8402A
+    tube -5 20.67 7.51 -5 20.86 8.02 0.22 5 D8402A
+    tube -5 20.86 8.02 -5 21.19 8.52 0.22 5 D8402A
+    tube -5 21.19 8.52 -5 21.65 9.03 0.22 5 D8402A
+    blob -4.95 24.03 7 0.05 0.39 0.39 2A5AA8 0.1 plain
+    blob -4.95 21.72 7 0.06 0.42 0.42 D8402A 0.1 plain
+    quad -1 12 13 -1 12.5 11.4 -1 13.1 13 -1 12.5 14.6 E8C030
+    tube -0.95 10.9 13 -0.95 13.9 13 0.05 4 8A2A1E
+    quad -0.97 12.35 13 -0.97 12.55 12.3 -0.97 12.8 13 -0.97 12.55 13.7 2A8A4A
+    tube -1 11.75 11.55 -1 11.42 11.91 0.16 5 D8402A
+    tube -1 11.42 11.91 -1 11.19 12.28 0.16 5 D8402A
+    tube -1 11.19 12.28 -1 11.05 12.64 0.16 5 D8402A
+    tube -1 11.05 12.64 -1 11 13 0.16 5 D8402A
+    tube -1 11 13 -1 11.05 13.36 0.16 5 D8402A
+    tube -1 11.05 13.36 -1 11.19 13.72 0.16 5 D8402A
+    tube -1 11.19 13.72 -1 11.42 14.09 0.16 5 D8402A
+    tube -1 11.42 14.09 -1 11.75 14.45 0.16 5 D8402A
+    blob -0.95 13.45 13 0.05 0.28 0.28 2A5AA8 0.1 plain
+    blob -0.95 11.8 13 0.06 0.3 0.3 D8402A 0.1 plain
+    tube 3 1.3 -4 -3 14.5 -6 0.01 3 D8D8D0
+    tube 3 1.3 5 -5 20.6 7 0.01 3 D8D8D0
+    tube 3 1.3 11 -1 11 13 0.01 3 D8D8D0
+    person 3 0 -4 180 armup man top shirt E8E4D8 bottom wrap 2A5A7A hat cap 2A2A30
+    person 3 0 5 180 armup man top tshirt D8402A bottom trousers 2A2A30 hat cap E8C040
+    person 3 0 11 180 armup man top tshirt 2A8A5A bottom shorts 3A3A44 hat cap F0F0E8
+    person 4 0 0 200 sit woman top tunic C86A9A bottom longskirt 3A3A6A hat scarf E8E4D8 seat 0.2
+    person 4.2 0 1.2 160 stand child top tshirt E8A030 bottom shorts 2A3A5A
+    tube -7 0 -13 -6.6 9 -13 0.17 5 8A7458
+    fronds -6.6 9 -13 9 3.06 1 3A7A2C
+    tube -8 0 16 -7.6 10 16 0.17 5 8A7458
+    fronds -7.6 10 16 9 3.4 1 3A7A2C
+
+shape FL_KEL_TIERED_ROOF_MOSQUE
+    # A timber village mosque of the east coast: stacked pyramid roofs of red tile, one above the other, a carved finial.
+    box 0 0.4 0 6.4 0.4 6.4 C8C0B0
+    box 0 2.6 0 4.6 1.8 4.6 8A5A34
+    box 4.62 2.3 -3 0.03 1.3 0.55 3A2416
+    box 4.64 3.8 -3 0.02 0.2 0.6 D8C8A0
+    box 4.62 2.3 -1 0.03 1.3 0.55 3A2416
+    box 4.64 3.8 -1 0.02 0.2 0.6 D8C8A0
+    box 4.62 2.3 1 0.03 1.3 0.55 3A2416
+    box 4.64 3.8 1 0.02 0.2 0.6 D8C8A0
+    box 4.62 2.3 3 0.03 1.3 0.55 3A2416
+    box 4.64 3.8 3 0.02 0.2 0.6 D8C8A0
+    tube -5.8 0.8 -5.8 -5.8 3.7 -5.8 0.14 6 6A4428
+    tube -5.8 0.8 -2 -5.8 3.7 -2 0.14 6 6A4428
+    tube -5.8 0.8 2 -5.8 3.7 2 0.14 6 6A4428
+    tube -5.8 0.8 5.8 -5.8 3.7 5.8 0.14 6 6A4428
+    tube 5.8 0.8 -5.8 5.8 3.7 -5.8 0.14 6 6A4428
+    tube 5.8 0.8 -2 5.8 3.7 -2 0.14 6 6A4428
+    tube 5.8 0.8 2 5.8 3.7 2 0.14 6 6A4428
+    tube 5.8 0.8 5.8 5.8 3.7 5.8 0.14 6 6A4428
+    hip 0 3.7 0 6.3 6.3 1.8 0.4 A8442C
+    box 0 5.3 0 2.9 0.6 2.9 8A5A34
+    hip 0 5.9 0 4.1 4.1 1.9 0.3 A8442C
+    box 0 7.5 0 1.6 0.5 1.6 8A5A34
+    hip 0 8 0 2.3 2.3 2 0.2 9A3E28
+    cyl 0 9.8 0 0.35 0.1 1.2 6 D8B040
+    tube -8 0 -8 -7.6 10 -8 0.17 5 8A7458
+    fronds -7.6 10 -8 9 3.4 1 3A7A2C
+    tube -7 0 9 -6.6 9 9 0.17 5 8A7458
+    fronds -6.6 9 9 9 3.06 1 3A7A2C
+    blob 7.62 0.43 -6.18 0.61 0.52 0.61 4A8A34 0.6 leafy
+    blob 7.52 0.41 -4.96 0.58 0.5 0.58 4A8A34 0.6 leafy
+    blob 7.45 0.37 -3.95 0.53 0.45 0.53 4A8A34 0.6 leafy
+    blob 7.35 0.34 -2.89 0.48 0.41 0.48 4A8A34 0.6 leafy
+    blob 7.42 0.3 1.95 0.43 0.37 0.43 C8406A 0.6 leafy
+    blob 7.18 0.37 2.97 0.53 0.45 0.53 C8406A 0.6 leafy
+    blob 7.27 0.31 4.62 0.44 0.37 0.44 C8406A 0.6 leafy
+    blob 7.39 0.41 5.6 0.58 0.5 0.58 C8406A 0.6 leafy
+
+# ---- Sabah East Coast ----------------------------------------------------------------------------------------
+
+shape FL_SBH_BOARD_STILT_HOUSE
+    # A Sabah coast house on stilts: painted plank walls in bright colours, a rusty tin roof, a plank walk in front.
+    tube -2.2 0 -3.2 -2.2 1.5 -3.2 0.11 5 4E3E30
+    tube -2.2 0 -1.07 -2.2 1.5 -1.07 0.11 5 4E3E30
+    tube -2.2 0 1.07 -2.2 1.5 1.07 0.11 5 4E3E30
+    tube -2.2 0 3.2 -2.2 1.5 3.2 0.11 5 4E3E30
+    tube 0 0 -3.2 0 1.5 -3.2 0.11 5 4E3E30
+    tube 0 0 -1.07 0 1.5 -1.07 0.11 5 4E3E30
+    tube 0 0 1.07 0 1.5 1.07 0.11 5 4E3E30
+    tube 0 0 3.2 0 1.5 3.2 0.11 5 4E3E30
+    tube 2.2 0 -3.2 2.2 1.5 -3.2 0.11 5 4E3E30
+    tube 2.2 0 -1.07 2.2 1.5 -1.07 0.11 5 4E3E30
+    tube 2.2 0 1.07 2.2 1.5 1.07 0.11 5 4E3E30
+    tube 2.2 0 3.2 2.2 1.5 3.2 0.11 5 4E3E30
+    box 0 1.56 0 2.5 0.07 3.6 8A7458
+    box -0.3 2.5 0 2 0.9 3.3 A
+    box 1.72 2.5 -2.2 0.03 0.48 0.48 F0ECE0
+    box 1.74 2.5 -2.2 0.03 0.4 0.4 2A3A44
+    box 1.72 2.5 -0.9 0.03 0.48 0.48 F0ECE0
+    box 1.74 2.5 -0.9 0.03 0.4 0.4 2A3A44
+    box 1.72 2.5 2 0.03 0.48 0.48 F0ECE0
+    box 1.74 2.5 2 0.03 0.4 0.4 2A3A44
+    box 1.72 2.3 0.6 0.03 0.75 0.4 3A2A1C
+    gable -0.3 3.4 0 2.1 3.4 1.2 0.55 B A
+    tube 2.4 1.6 -3.4 2.4 2.4 -3.4 0.05 4 6A5038
+    tube 2.4 1.6 -1.7 2.4 2.4 -1.7 0.05 4 6A5038
+    tube 2.4 1.6 0 2.4 2.4 0 0.05 4 6A5038
+    tube 2.4 1.6 1.7 2.4 2.4 1.7 0.05 4 6A5038
+    box 2.4 2.4 -0.85 0.04 0.04 2.6 6A5038
+    box 2.3 2 -2.8 0.02 0.35 0.2 D8402A
+    box 2.3 2 -2.2 0.02 0.35 0.2 2A8AC8
+    box 2.3 2 -1.6 0.02 0.35 0.2 E8C040
+    box 3.49 0.16 2.8 0.13 0.04 0.5 6A5038
+    box 3.27 0.48 2.8 0.13 0.04 0.5 6A5038
+    box 3.05 0.8 2.8 0.13 0.04 0.5 6A5038
+    box 2.83 1.12 2.8 0.13 0.04 0.5 6A5038
+    box 2.61 1.44 2.8 0.13 0.04 0.5 6A5038
+    tube 3.6 0 2.3 2.5 1.6 2.3 0.05 4 6A5038
+    tube 3.6 0 3.3 2.5 1.6 3.3 0.05 4 6A5038
+
+shape FL_SBH_LEPA_SAILS
+    # Carved wooden boats of the sea people with their tall striped sails set, drawn up in the shallows.
+    box 0 0.02 0 3.4 0.02 6 2AA8A8 water
+    hull -1.2 0.15 -0.8 0.42 2.88 -1.2 0.6 -0.8 0.7 3.6 8A4A2A
+    box -1.2 0.59 -0.9 0.49 0.02 2.52 6A3A1E
+    box -1.2 0.68 -0.8 0.72 0.06 2.8 E8C878
+    tube -1.2 0.6 -0.2 -1.2 6 -0.2 0.08 4 6A5038
+    tri -1.2 5.9 -0.2 -1.2 1.6 -0.2 -1.2 1.9 -3.4 D8302A
+    tri -1.17 4.6 -0.2 -1.17 2.6 -0.2 -1.17 2.75 -2.2 E8C030
+    tri -1.15 3.6 -0.2 -1.15 2.8 -0.2 -1.15 2.9 -1.4 2A6AB0
+    tri -1.2 6 -0.2 -1.2 5.6 0.8 -1.2 5.4 -0.2 E8C030
+    hull 1.4 0.15 1.6 0.34 2.36 1.4 0.6 1.6 0.57 2.95 8A4A2A
+    box 1.4 0.59 1.5 0.4 0.02 2.07 6A3A1E
+    box 1.4 0.68 1.6 0.59 0.06 2.3 E8C878
+    tube 1.4 0.6 2.09 1.4 4.92 2.09 0.08 4 6A5038
+    tri 1.4 4.84 2.09 1.4 1.31 2.09 1.4 1.56 -0.53 2A8A4A
+    tri 1.43 3.77 2.09 1.43 2.13 2.09 1.43 2.25 0.45 F0ECE0
+    tri 1.45 2.95 2.09 1.45 2.3 2.09 1.45 2.38 1.11 8A3A9A
+    tri 1.4 4.92 2.09 1.4 4.59 2.91 1.4 4.43 2.09 F0ECE0
+    person 1.4 0.75 0.6 0 sit man top tshirt E8E4D8 bottom wrap 2A5A8A seat 0.2 hat straw D8C890
+    tube -3.6 0 4.8 -3.2 7 4.8 0.17 5 8A7458
+    fronds -3.2 7 4.8 9 2.38 1 3A7A2C
+
+shape FL_SBH_PALM_BUNCHES
+    # Heavy orange and black bunches of oil palm fruit stacked at the roadside for the lorry, a cutter with a long sickle pole.
+    blob 0 0.34 -1.2 0.42 0.36 0.42 3A1E16 0.8 plain
+    blob 0.3 0.34 -0.4 0.42 0.36 0.42 A83A16 0.8 plain
+    blob -0.2 0.34 0.4 0.42 0.36 0.42 4A2418 0.8 plain
+    blob 0.15 0.34 1.2 0.42 0.36 0.42 C8521A 0.8 plain
+    blob 0 0.88 -0.8 0.42 0.36 0.42 8A2A14 0.8 plain
+    blob 0.05 0.88 0.1 0.42 0.36 0.42 B8461A 0.8 plain
+    blob 0 0.86 0.9 0.42 0.36 0.42 3A1E16 0.8 plain
+    person -1.3 0 1.6 0 stand man top shirt 6A7A4A bottom trousers 3A3A34 hat hardhat E8C040 hand -1.0 1.4 1.8
+    tube -1 0 1.8 -1 4.6 2.3 0.04 4 8A8E92
+    tube -1 4.6 2.3 -0.6 4.5 2.6 0.04 3 8A8E92
+    tube -2.8 0 -2 -2.6 5 -2 0.17 5 6A5434
+    fronds -2.6 5 -2 9 1.7 1 2E6A28
+    tube -3 0 3.4 -3.2 6 3.4 0.17 5 6A5434
+    fronds -3.2 6 3.4 9 2.04 1 34702A
+
+shape FL_SBH_PROBOSCIS_TREE
+    # Long nosed monkeys with pale tails in a mangrove tree on its stilt roots.
+    tube 1.34 0 0.41 0 1.6 0 0.1 4 6A5A4A
+    tube -0.04 0 1.4 0 1.6 0 0.1 4 6A5A4A
+    tube -1.36 0 0.33 0 1.6 0 0.1 4 6A5A4A
+    tube -0.8 0 -1.15 0 1.6 0 0.1 4 6A5A4A
+    tube 0.89 0 -1.08 0 1.6 0 0.1 4 6A5A4A
+    tube 0 1.4 0 0.2 5.6 0 0.26 6 6A5A4A
+    tube 0.1 3.4 0 1.9 4 -1.4 0.11 5 6A5A4A
+    tube 0.15 4.2 0 1.6 4.9 1.7 0.1 5 6A5A4A
+    blob -0.2 6.4 0 2.2 1.5 2.4 3A7A34 0.8 leafy
+    blob -0.8 5.2 1.6 1.2 0.9 1.2 2E6A2E 0.8 leafy
+    animal proboscis 1.7 3.95 -1.25 0 sit
+    animal proboscis 1.4 4.85 1.5 30 sit
+    animal proboscis 1.2 3.75 -0.7 -60 perch scale 0.7
+    blob -0.97 0.45 -2.54 0.64 0.54 0.64 2E6A2E 0.6 leafy
+    blob -0.87 0.5 -1.64 0.71 0.61 0.71 2E6A2E 0.6 leafy
+    blob -0.83 0.38 -0.3 0.54 0.46 0.54 2E6A2E 0.6 leafy
+    blob -0.64 0.47 0.87 0.67 0.57 0.67 2E6A2E 0.6 leafy
+    blob -0.58 0.52 2.26 0.74 0.63 0.74 2E6A2E 0.6 leafy
+
+shape FL_SBH_SEAWEED_RACKS
+    # Green and brown seaweed from the reef farms drying on plank racks, floats and coils of line.
+    tube -0.8 0 -2.4 -0.8 0.9 -2.4 0.06 4 5A4636
+    tube -0.8 0 0 -0.8 0.9 0 0.06 4 5A4636
+    tube -0.8 0 2.4 -0.8 0.9 2.4 0.06 4 5A4636
+    tube 0.8 0 -2.4 0.8 0.9 -2.4 0.06 4 5A4636
+    tube 0.8 0 0 0.8 0.9 0 0.06 4 5A4636
+    tube 0.8 0 2.4 0.8 0.9 2.4 0.06 4 5A4636
+    box 0 0.92 0 0.95 0.04 2.6 8A7050
+    blob -0.2 1.06 -1.8 0.55 0.16 0.6 7A8A26 0.9 plain
+    blob 0.2 1.06 -0.6 0.55 0.16 0.6 8A5A2A 0.9 plain
+    blob -0.1 1.06 0.6 0.55 0.16 0.6 A89A34 0.9 plain
+    blob 0.15 1.06 1.8 0.55 0.16 0.6 6A7A22 0.9 plain
+    blob 1.3 0.2 -1.6 0.2 0.2 0.2 E8E8E0 0.1 plain
+    blob 1.3 0.2 -1.2 0.2 0.2 0.2 E8E8E0 0.1 plain
+    blob 1.3 0.2 -0.8 0.2 0.2 0.2 E8E8E0 0.1 plain
+    person 1.6 0 0.8 180 stoop woman top shirt E87A3A bottom wrap 2A5A4A hat conical D8C890
+    tube -2.4 0 -3 -2 6 -3 0.17 5 8A7458
+    fronds -2 6 -3 9 2.04 1 3A7A2C
+
+shape FL_SBH_TEA_SLOPE_BED
+    # A bed of clipped tea bushes with pickers in broad hats.
+    blob 0.98 0.43 -3.11 0.62 0.53 0.62 3E8A34 0.6 leafy
+    blob 1.15 0.43 -2.27 0.61 0.52 0.61 3E8A34 0.6 leafy
+    blob 1.16 0.44 -1.88 0.62 0.53 0.62 3E8A34 0.6 leafy
+    blob 0.97 0.37 -1.07 0.53 0.45 0.53 3E8A34 0.6 leafy
+    blob 1.04 0.27 -0.5 0.39 0.33 0.39 3E8A34 0.6 leafy
+    blob 1.16 0.4 0.47 0.57 0.48 0.57 3E8A34 0.6 leafy
+    blob 1.42 0.42 1.23 0.6 0.51 0.6 3E8A34 0.6 leafy
+    blob 1.22 0.42 1.87 0.6 0.51 0.6 3E8A34 0.6 leafy
+    blob 1.04 0.36 2.62 0.51 0.43 0.51 3E8A34 0.6 leafy
+    blob -0.24 0.37 -3.11 0.53 0.45 0.53 357A2E 0.6 leafy
+    blob -0.26 0.38 -2.5 0.55 0.47 0.55 357A2E 0.6 leafy
+    blob -0.32 0.32 -1.93 0.46 0.39 0.46 357A2E 0.6 leafy
+    blob 0.03 0.35 -1 0.49 0.42 0.49 357A2E 0.6 leafy
+    blob -0.19 0.37 -0.48 0.53 0.45 0.53 357A2E 0.6 leafy
+    blob -0.26 0.26 0.45 0.38 0.32 0.38 357A2E 0.6 leafy
+    blob -0.14 0.43 1.06 0.61 0.52 0.61 357A2E 0.6 leafy
+    blob -0.08 0.31 2.17 0.44 0.37 0.44 357A2E 0.6 leafy
+    blob -0.3 0.4 2.55 0.57 0.48 0.57 357A2E 0.6 leafy
+    blob -1.43 0.39 -3.33 0.55 0.47 0.55 468E36 0.6 leafy
+    blob -1.51 0.3 -2.46 0.42 0.36 0.42 468E36 0.6 leafy
+    blob -1.5 0.29 -1.37 0.41 0.35 0.41 468E36 0.6 leafy
+    blob -1.42 0.34 -0.43 0.49 0.41 0.49 468E36 0.6 leafy
+    blob -1.37 0.35 0.14 0.5 0.43 0.5 468E36 0.6 leafy
+    blob -1.37 0.32 0.63 0.45 0.38 0.45 468E36 0.6 leafy
+    blob -1.77 0.41 1.56 0.59 0.5 0.59 468E36 0.6 leafy
+    blob -1.67 0.36 2.51 0.51 0.43 0.51 468E36 0.6 leafy
+    person 0.5 0 -1 0 bend woman top shirt C83A6A bottom trousers 2A2A34 hat conical D8C890 carry basket
+    person -0.9 0 1.4 20 stand woman top shirt 2A6AA8 bottom trousers 2A2A34 hat straw D8C890 carry basket
+
+shape FL_SBH_FRUIT_STALL
+    # A plank stall of spiky durians, red rambutans and pineapples by the road.
+    tube -0.8 0 -1.6 -0.8 2.3 -1.6 0.11 5 6A5038
+    tube -0.8 0 1.6 -0.8 2.3 1.6 0.11 5 6A5038
+    tube 0.8 0 -1.6 0.8 2.3 -1.6 0.11 5 6A5038
+    tube 0.8 0 1.6 0.8 2.3 1.6 0.11 5 6A5038
+    gable 0 2.3 0 1.1 1.9 0.6 0.3 9A5A3A 6A5038
+    box 0 0.8 0 0.6 0.05 1.6 8A7050
+    box 0 0.4 -1.4 0.5 0.4 0.05 5A4028
+    box 0 0.4 1.4 0.5 0.4 0.05 5A4028
+    blob 0 1.05 -1.2 0.2 0.2 0.2 9AA030 0.9 plain
+    blob 0 1.05 -0.8 0.2 0.2 0.2 9AA030 0.9 plain
+    blob 0.1 0.97 -0.1 0.34 0.14 0.34 C8202A 0.8 plain
+    cyl 0 0.85 0.7 0.14 0.11 0.34 7 D89A20
+    cyl 0 0.85 1.1 0.14 0.11 0.34 7 D89A20
+    person -1 0 0 0 sit woman top tunic 3A8A9A bottom longskirt 8A3A6A hat scarf E8E4D8 seat 0.45
+    tube -2.2 0 2.6 -1.8 6 2.6 0.17 5 8A7458
+    fronds -1.8 6 2.6 9 2.04 1 3A7A2C
+
+shape FL_SBH_WATER_VILLAGE
+    # A water village: houses on stilts over the turquoise shallows joined by crooked plank walks, boats moored between.
+    box 0 0.02 0 13 0.02 20 25A0A8 water
+    tube -0.2 0 -15.6 -0.2 2 -15.6 0.14 5 4E3E30
+    tube -0.2 0 -13 -0.2 2 -13 0.14 5 4E3E30
+    tube -0.2 0 -10.4 -0.2 2 -10.4 0.14 5 4E3E30
+    tube 4.2 0 -15.6 4.2 2 -15.6 0.14 5 4E3E30
+    tube 4.2 0 -13 4.2 2 -13 0.14 5 4E3E30
+    tube 4.2 0 -10.4 4.2 2 -10.4 0.14 5 4E3E30
+    box 2 2.05 -13 2.8 0.1 3.2 8A7458
+    box 1.7 3.2 -13 2.1 1.1 2.7 2A8AC8
+    gable 1.7 4.3 -13 2.2 2.8 1.3 0.45 9A5A3A 2A8AC8
+    box 3.86 3.3 -14.5 0.03 0.53 0.48 F4F4EE
+    box 3.88 3.3 -14.5 0.03 0.45 0.4 2A3A44
+    box 3.86 3.3 -11.5 0.03 0.53 0.48 F4F4EE
+    box 3.88 3.3 -11.5 0.03 0.45 0.4 2A3A44
+    box 3.86 3.01 -13 0.03 0.83 0.4 3A2A1C
+    tube -8.2 0 -8.6 -8.2 2 -8.6 0.14 5 4E3E30
+    tube -8.2 0 -6 -8.2 2 -6 0.14 5 4E3E30
+    tube -8.2 0 -3.4 -8.2 2 -3.4 0.14 5 4E3E30
+    tube -3.8 0 -8.6 -3.8 2 -8.6 0.14 5 4E3E30
+    tube -3.8 0 -6 -3.8 2 -6 0.14 5 4E3E30
+    tube -3.8 0 -3.4 -3.8 2 -3.4 0.14 5 4E3E30
+    box -6 2.05 -6 2.8 0.1 3.2 8A7458
+    box -6.3 3.2 -6 2.1 1.1 2.7 E8C040
+    gable -6.3 4.3 -6 2.2 2.8 1.3 0.45 8A8E92 E8C040
+    box -4.14 3.3 -7.5 0.03 0.53 0.48 F4F4EE
+    box -4.12 3.3 -7.5 0.03 0.45 0.4 2A3A44
+    box -4.14 3.3 -4.5 0.03 0.53 0.48 F4F4EE
+    box -4.12 3.3 -4.5 0.03 0.45 0.4 2A3A44
+    box -4.14 3.01 -6 0.03 0.83 0.4 3A2A1C
+    tube 0.8 0 -2.6 0.8 2 -2.6 0.14 5 4E3E30
+    tube 0.8 0 0 0.8 2 0 0.14 5 4E3E30
+    tube 0.8 0 2.6 0.8 2 2.6 0.14 5 4E3E30
+    tube 5.2 0 -2.6 5.2 2 -2.6 0.14 5 4E3E30
+    tube 5.2 0 0 5.2 2 0 0.14 5 4E3E30
+    tube 5.2 0 2.6 5.2 2 2.6 0.14 5 4E3E30
+    box 3 2.05 0 2.8 0.1 3.2 8A7458
+    box 2.7 3.2 0 2.1 1.1 2.7 F0ECE0
+    gable 2.7 4.3 0 2.2 2.8 1.3 0.45 B8402E F0ECE0
+    box 4.86 3.3 -1.5 0.03 0.53 0.48 F4F4EE
+    box 4.88 3.3 -1.5 0.03 0.45 0.4 2A3A44
+    box 4.86 3.3 1.5 0.03 0.53 0.48 F4F4EE
+    box 4.88 3.3 1.5 0.03 0.45 0.4 2A3A44
+    box 4.86 3.01 0 0.03 0.83 0.4 3A2A1C
+    tube -7.2 0 5.4 -7.2 2 5.4 0.14 5 4E3E30
+    tube -7.2 0 8 -7.2 2 8 0.14 5 4E3E30
+    tube -7.2 0 10.6 -7.2 2 10.6 0.14 5 4E3E30
+    tube -2.8 0 5.4 -2.8 2 5.4 0.14 5 4E3E30
+    tube -2.8 0 8 -2.8 2 8 0.14 5 4E3E30
+    tube -2.8 0 10.6 -2.8 2 10.6 0.14 5 4E3E30
+    box -5 2.05 8 2.8 0.1 3.2 8A7458
+    box -5.3 3.2 8 2.1 1.1 2.7 3AA878
+    gable -5.3 4.3 8 2.2 2.8 1.3 0.45 9A5A3A 3AA878
+    box -3.14 3.3 6.5 0.03 0.53 0.48 F4F4EE
+    box -3.12 3.3 6.5 0.03 0.45 0.4 2A3A44
+    box -3.14 3.3 9.5 0.03 0.53 0.48 F4F4EE
+    box -3.12 3.3 9.5 0.03 0.45 0.4 2A3A44
+    box -3.14 3.01 8 0.03 0.83 0.4 3A2A1C
+    tube -1.2 0 11.4 -1.2 2 11.4 0.14 5 4E3E30
+    tube -1.2 0 14 -1.2 2 14 0.14 5 4E3E30
+    tube -1.2 0 16.6 -1.2 2 16.6 0.14 5 4E3E30
+    tube 3.2 0 11.4 3.2 2 11.4 0.14 5 4E3E30
+    tube 3.2 0 14 3.2 2 14 0.14 5 4E3E30
+    tube 3.2 0 16.6 3.2 2 16.6 0.14 5 4E3E30
+    box 1 2.05 14 2.8 0.1 3.2 8A7458
+    box 0.7 3.2 14 2.1 1.1 2.7 D86A8A
+    gable 0.7 4.3 14 2.2 2.8 1.3 0.45 8A8E92 D86A8A
+    box 2.86 3.3 12.5 0.03 0.53 0.48 F4F4EE
+    box 2.88 3.3 12.5 0.03 0.45 0.4 2A3A44
+    box 2.86 3.3 15.5 0.03 0.53 0.48 F4F4EE
+    box 2.88 3.3 15.5 0.03 0.45 0.4 2A3A44
+    box 2.86 3.01 14 0.03 0.83 0.4 3A2A1C
+    tube 4 2.1 -13 -4 2.1 -6 0.35 4 7A6248
+    tube -4 2.1 -6 4.5 2.1 0 0.35 4 7A6248
+    tube 4.5 2.1 0 -3 2.1 8 0.35 4 7A6248
+    tube -3 2.1 8 3 2.1 14 0.35 4 7A6248
+    tube 4.5 2.1 0 9 2.1 0 0.35 4 7A6248
+    tube 0 0 -9.5 0 2.1 -9.5 0.1 4 4E3E30
+    tube 0 0 -3 0 2.1 -3 0.1 4 4E3E30
+    tube 7 0 0 7 2.1 0 0.1 4 4E3E30
+    tube 1 0 4 1 2.1 4 0.1 4 4E3E30
+    tube 0 0 11 0 2.1 11 0.1 4 4E3E30
+    hull 8 0.05 -6 0.3 2.24 8 0.5 -6 0.5 2.8 D8402A
+    box 8 0.49 -6.1 0.35 0.02 1.96 4A3424
+    hull 7 0.05 8 0.3 2.4 7 0.5 8 0.5 3 2A8A5A
+    box 7 0.49 7.9 0.35 0.02 2.1 4A3424
+    hull -1 0.05 -17 0.27 2.08 -1 0.5 -17 0.45 2.6 2A5AA8
+    box -1 0.49 -17.1 0.32 0.02 1.82 4A3424
+    person 5 2.2 0.3 90 walk woman top tunic C83A8A bottom longskirt 3A3A6A hat scarf E8E4D8
+    person 9 2.2 0.2 0 sit child top tshirt E8A030 bottom shorts 2A2A30 seat 0.1
+    tube -11 0 -16 -10.6 9 -16 0.17 5 8A7458
+    fronds -10.6 9 -16 9 3.06 1 3A7A2C
+    tube -12 0 16 -11.6 10 16 0.17 5 8A7458
+    fronds -11.6 10 16 9 3.4 1 3A7A2C
+
+shape FL_SBH_KINABATANGAN_TREES
+    # The river forest of the east: huge pale trunked trees rising over a tangle of vines, hornbills and monkeys in them.
+    tube 0 0 -9 0 22 -9 0.7 7 B8B0A0
+    tube 2.46 0 -7.66 0 3.08 -9 0.35 4 A8A090
+    tube -2.4 0 -7.56 0 3.08 -9 0.35 4 A8A090
+    tube -0.03 0 -11.8 0 3.08 -9 0.35 4 A8A090
+    blob 0 24 -9 6 3.3 6 2E6A30 0.8 leafy
+    blob 3 22.6 -6.6 3.3 2.1 3.3 2E6A30 0.8 leafy
+    tube -3 0 2 -3 28 2 0.9 7 B8B0A0
+    tube 0.16 0 3.73 -3 3.92 2 0.45 4 A8A090
+    tube -6.08 0 3.86 -3 3.92 2 0.45 4 A8A090
+    tube -3.04 0 -1.6 -3 3.92 2 0.45 4 A8A090
+    blob -3 30 2 7 3.85 7 265E2A 0.8 leafy
+    blob 0.5 28.6 4.8 3.85 2.45 3.85 265E2A 0.8 leafy
+    tube 1 0 12 1 18 12 0.6 7 B8B0A0
+    tube 3.11 0 13.15 1 2.52 12 0.3 4 A8A090
+    tube -1.06 0 13.24 1 2.52 12 0.3 4 A8A090
+    tube 0.97 0 9.6 1 2.52 12 0.3 4 A8A090
+    blob 1 20 12 5 2.75 5 3A7A34 0.8 leafy
+    blob 3.5 18.6 14 2.75 1.75 2.75 3A7A34 0.8 leafy
+    blob 2 2.2 -3 2.4 2.2 2.4 2E6A28 0.8 leafy
+    blob -2 3.4 7 2.4 3.4 2.4 2E6A28 0.8 leafy
+    blob 3 1.6 5 2.4 1.6 2.4 2E6A28 0.8 leafy
+    blob -4 3 -6 2.4 3 2.4 2E6A28 0.8 leafy
+    blob 2 1.8 17 2.4 1.8 2.4 2E6A28 0.8 leafy
+    blob 0 1.5 -15 2.4 1.5 2.4 2E6A28 0.8 leafy
+    animal toucan 0.7 14 -9 0 perch scale 2.0
+    animal proboscis -2 17 2 20 sit
+
+shape FL_SBH_LIMESTONE_CAVE_HILL
+    # A steep limestone hill honeycombed with caves where swiftlets nest, forest over its crown.
+    blob -1.41 1.47 -6.32 8.88 4.2 7.53 A8A294 0.55 plain
+    blob -1.39 5.15 -5.91 8.13 4.2 8.16 8E887A 0.55 plain
+    blob 1.9 7.46 -0.78 3.41 1.79 3.66 2E6A2A 0.8 leafy
+    blob -0.75 8.83 -7.47 7.35 4.2 7.44 A8A294 0.55 plain
+    blob 3.75 11.14 -10.64 3.09 1.62 3.31 2E6A2A 0.8 leafy
+    blob -0.78 12.51 -5.97 5.38 4.2 5.71 8E887A 0.55 plain
+    blob 1.93 14.82 -2.98 2.26 1.18 2.42 2E6A2A 0.8 leafy
+    blob 1.22 16.19 -6.97 4.66 4.2 4.05 A8A294 0.55 plain
+    blob 4.69 18.5 -7.4 1.96 1.03 2.1 2E6A2A 0.8 leafy
+    blob 0 19 -7 4.8 3.36 5.2 2E6A2A 0.8 leafy
+    blob 2.4 17.2 -9.4 3.6 2.4 3.6 2E6A2A 0.8 leafy
+    blob 7.03 0.96 -10.81 2.8 2.4 2.8 2E6A2A 0.8 leafy
+    blob -6.9 0.96 -11.05 2.8 2.4 2.8 2E6A2A 0.8 leafy
+    blob 7.37 0.96 -3.88 2.8 2.4 2.8 2E6A2A 0.8 leafy
+    blob 5.17 0.96 -13.11 2.8 2.4 2.8 2E6A2A 0.8 leafy
+    blob 7.27 0.96 -3.65 2.8 2.4 2.8 2E6A2A 0.8 leafy
+    blob -1.54 1.65 7.17 9.04 4.73 7.81 9A9486 0.55 plain
+    blob -2.53 5.79 4.43 9.54 4.73 10.36 B0AA9C 0.55 plain
+    blob 3.01 8.39 -0.09 4.01 2.1 4.29 35702E 0.8 leafy
+    blob -3.26 9.93 6.3 7.53 4.73 6.31 9A9486 0.55 plain
+    blob 1.63 12.53 9.12 3.16 1.66 3.39 35702E 0.8 leafy
+    blob -2.96 14.07 7.01 7.91 4.73 7.81 B0AA9C 0.55 plain
+    blob 0.69 16.67 11.69 3.32 1.74 3.56 35702E 0.8 leafy
+    blob -3.48 18.21 5.9 5.98 4.73 4.97 9A9486 0.55 plain
+    blob -2.39 20.81 10.24 2.51 1.32 2.69 35702E 0.8 leafy
+    blob -4.37 22.35 6.28 6.07 4.73 5.61 B0AA9C 0.55 plain
+    blob -1.44 24.95 2.81 2.55 1.33 2.73 35702E 0.8 leafy
+    blob -3 25.65 6 5.7 3.99 6.17 35702E 0.8 leafy
+    blob -0.15 23.22 3.15 4.28 2.85 4.28 35702E 0.8 leafy
+    blob -7.81 1.14 -2.19 3.32 2.85 3.32 35702E 0.8 leafy
+    blob 6.22 1.14 3.71 3.32 2.85 3.32 35702E 0.8 leafy
+    blob -11.44 1.14 1.63 3.32 2.85 3.32 35702E 0.8 leafy
+    blob 5.78 1.14 9.62 3.32 2.85 3.32 35702E 0.8 leafy
+    blob 6.46 1.14 6.88 3.32 2.85 3.32 35702E 0.8 leafy
+    blob 7.4 2.6 5 1.5 3 2.8 16120E 0.3 plain
+    blob 7 2 -7 1.2 2.2 2 1E1812 0.3 plain
+    tube 8.5 0 10 8.3 3 10 0.07 4 6A5038
+    tube 8.5 0 12 8.3 3 12 0.07 4 6A5038
+    box 8.4 3 11 1 0.06 1.2 8A7458
+    gable 8.4 3.9 11 1 1.2 0.6 0.2 9A5A3A 8A7458
+    tube 7.5 3 10 7.5 3.9 10 0.05 4 6A5038
+    tube 7.5 3 12 7.5 3.9 12 0.05 4 6A5038
+    tube 9.3 3 10 9.3 3.9 10 0.05 4 6A5038
+    tube 9.3 3 12 9.3 3.9 12 0.05 4 6A5038
+    blob 11.84 0.75 -1.78 1.37 1.03 1.37 2E6A2A 0.8 leafy
+    blob 13.31 0.93 2.48 1.69 1.27 1.69 2E6A2A 0.8 leafy
+    blob 6.1 0.82 10.13 1.5 1.12 1.5 2E6A2A 0.8 leafy
+    blob 4.67 0.76 12.4 1.37 1.03 1.37 2E6A2A 0.8 leafy
+    blob -5.4 1.17 10.38 2.13 1.6 2.13 2E6A2A 0.8 leafy
+    blob -6.89 1.07 11.33 1.94 1.45 1.94 2E6A2A 0.8 leafy
+    blob -12.31 0.74 2.81 1.35 1.02 1.35 2E6A2A 0.8 leafy
+    blob -12.22 0.8 -0.04 1.45 1.09 1.45 2E6A2A 0.8 leafy
+    blob -9.44 1.21 -7.62 2.19 1.65 2.19 2E6A2A 0.8 leafy
+    blob -5.58 1.03 -12.14 1.88 1.41 1.88 2E6A2A 0.8 leafy
+    blob -2.74 0.94 -11.8 1.71 1.28 1.71 2E6A2A 0.8 leafy
+    blob 0.28 0.87 -10.93 1.59 1.19 1.59 2E6A2A 0.8 leafy
+    blob 4.54 1.07 -11.42 1.94 1.45 1.94 2E6A2A 0.8 leafy
+    blob 12.32 0.9 -5.12 1.63 1.22 1.63 2E6A2A 0.8 leafy
+
+shape FL_SBH_FRUIT_LORRY
+    # A lorry with a slatted cage heaped with oil palm bunches.
+    home place:SABAH
+    vehicle
+    box 0 0.9 -0.6 0.95 0.14 3.3 2A2A2E
+    cabfront 0 1.85 2.3 1.15 0.95 0.9 E8E8E0 windows
+    box -1.15 1.85 -1.4 0.07 0.75 2.4 2A6A4A
+    box 1.15 1.85 -1.4 0.07 0.75 2.4 2A6A4A
+    box 0 1.85 -3.85 1.15 0.75 0.07 2A6A4A
+    box 0 1.15 -1.4 1.1 0.1 2.4 3A3A40
+    blob -0.55 2.5 -3 0.44 0.38 0.44 3A1E16 0.8 plain
+    blob 0.55 2.55 -2.7 0.44 0.38 0.44 A83A16 0.8 plain
+    blob 0 2.75 -2 0.44 0.38 0.44 C8521A 0.8 plain
+    blob -0.5 2.55 -1.4 0.44 0.38 0.44 8A2A14 0.8 plain
+    blob 0.55 2.6 -0.8 0.44 0.38 0.44 4A2418 0.8 plain
+    blob 0 2.75 -0.1 0.44 0.38 0.44 B8461A 0.8 plain
+    blob -0.5 2.5 0.4 0.44 0.38 0.44 3A1E16 0.8 plain
+    blob 0 2.95 -1.2 0.44 0.38 0.44 A83A16 0.8 plain
+    tyre -1.05 0.52 2.2 0.52 0.34 10
+    tyre -1.05 0.52 -1.6 0.52 0.34 10
+    tyre -1.05 0.52 -2.8 0.52 0.34 10
+    tyre 1.05 0.52 2.2 0.52 0.34 10
+    tyre 1.05 0.52 -1.6 0.52 0.34 10
+    tyre 1.05 0.52 -2.8 0.52 0.34 10
+    headlamps 0 1.2 3.22 0.8
+    taillamps 0 0.9 -3.92 0.8
+    drives 14 pace 0.55 truck lorry
