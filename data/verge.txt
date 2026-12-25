@@ -291,3 +291,10 @@ wormwood | place:KHAKASSIA | all | tuft_dry | 0.25
 meadow flowers | place:BURYATIA | 6-8 | flowers_purple | 0.2
 meadow lilies | place:AMUR | 6-8 | flowers_orange | 0.2
 taiga ferns | place:SIKHOTE_ALIN | 5-9 | fern | 0.5
+
+# --- Fill R17
+rainy season grass | place:DAMAGARAM, place:OUADDAI, place:LIPTAKO | 7-10 | grass_green | 0.35
+dry grass | place:IFOGHAS, place:TAGANT | all | tuft_dry | 0.15
+river reeds | place:KAYES, place:UPPER_GUINEA | all | reeds | 0.4 | wet
+pond lilies | place:LIPTAKO | all | lilies | 0.4
+elephant grass | place:UPPER_GUINEA | 8-2 | pampas | 0.15

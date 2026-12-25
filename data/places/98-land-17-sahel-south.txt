@@ -1,104 +1,305 @@
-# Regions of countries that had too few, skeletons of the tenth round.
+# Regions of countries that had too few, skeletons of the tenth round, filled by package R17 (data/landmarks/99zw-fill-R17.txt).
 
 place DAMAGARAM | DAMAGARAM | NIGER | GOLDEN | ZINDER
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+    land C6A878 BC9C6C D0B486
+    verge B89060
+    hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    fields 0.4 C0B060 A8A048 B08A58
+    p GRANITE_DOME 0.004 90 260 0.2 0.4
+    c 92725E
+    p ACACIA 0.025 10 160
+    p SHRUB 0.07 3 80 0.4 0.8
     c 8A8A50
+    p HUT 0.022 10 60
+    scatter FL_DMG_BOULDER_HOUSES 0.008 12 22
+    scatter FL_DMG_GRANARIES 0.007 9 18
+    scatter FL_DMG_MILLET_POUNDING 0.006 8 14
+    scatter FL_DMG_ONION_STALL 0.005 8 11
+    scatter FL_DMG_CAMEL_STALKS 0.005 8 16
+    scatter FL_DMG_ROUND_BOULDERS 0.007 10 22
+    landmark FL_DMG_GRANITE_TOR 26 55
+    once 4
+    landmark FL_DMG_PAINTED_GATE 14 24
+    once 3
+    landmark FL_DMG_BOULDER_HOUSES 12 18
+    once 3
+    landmark FL_DMG_ONION_STALL 8 11
+    once 2
 
 place ADER | ADER VALLEYS | NIGER | HAZE | TAHOUA
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land B0663E A45A36 BC7448
+    verge A0522E
+    hills 26 12 9
+    ranges 964A30 C89478 7
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    fields 0.45 4A8A4A 6A9A50 8A5034
+    p SHRUB 0.12 3 80 0.4 0.9
+    c 6E7A40
+    p PALM 0.008 14 100
+    p ACACIA 0.012 10 140
+    p HUT 0.018 10 60
+    scatter FL_ADR_ONION_GARDEN 0.008 9 20
+    scatter FL_ADR_EGG_GRANARIES 0.007 9 18
+    scatter FL_ADR_ONION_SACKS 0.007 8 12
+    scatter FL_ADR_GULLY 0.006 11 22
+    scatter FL_ADR_HOUSE 0.007 11 22
+    c A8522E B87048 FFD890
+    landmark FL_ADR_RED_PLATEAU 30 75
+    once 5
+    landmark FL_ADR_ONION_GARDEN 8 14
+    once 4
+    landmark FL_ADR_EGG_GRANARIES 9 13
+    once 3
+    landmark FL_ADR_ONION_SACKS 8 10
+    once 2
 
 place TIBESTI | TIBESTI | CHAD | DESERT | TIBESTI
-    peak broad 8 30 6 5A4A48 F4F6FA 1
     local تيبستي
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    peak broad 8 30 6 5A4A48 F4F6FA 1
+    land A8906E 9A8264 B49C7A
+    verge 6E5E50
+    hills 18 8 6
+    ranges 3A322E 8A7A74 9
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    bends 0.4 0.35 0.35
+    fields 0.04
+    p PILLAR 0.004 60 250 0.5 0.9
+    c 4A3C36
+    p SHRUB 0.04 3 80 0.3 0.6
     c 8A8A58
-    p ROCK 0.08 3 90
+    p HUT 0.014 10 60
+    scatter FL_TIB_DATE_BASKETS 0.006 8 12
+    scatter FL_TIB_CAMEL_SALT 0.006 8 18
+    scatter FL_TIB_PALM_GARDEN 0.007 10 22
+    scatter FL_TIB_HOUSE 0.007 10 22
+    c 5A4A40 A8925A FFD890
+    scatter FL_TIB_BLACK_BLOCKS 0.005 9 22
+    scatter FL_TIB_STEAM_SPRINGS 0.004 10 20
+    scatter FL_TIB_ROCK_NEEDLES 0.005 18 22
+    landmark FL_TIB_ROCK_NEEDLES 22 60
+    once 5
+    landmark FL_TIB_BLACK_CLIFF 35 80
+    once 3
+    landmark FL_TIB_SODA_CRATER 28 50
+    once 2
+    landmark FL_TIB_PALM_GARDEN 9 14
+    once 3
+    landmark FL_TIB_STEAM_SPRINGS 9 14
+    once 2
 
 place OUADDAI | OUADDAI | CHAD | GOLDEN | OUADDAI
     local وداي
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+    land B89258 AC864E C29C62
+    verge 9A6A42
+    hills 16 6 4
+    ranges 7E5E48 B49C8A 6
     drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
-    c 8A8A50
+    bends 0.35 0.3 0.25
+    fields 0.3 B87040 C8A850 9A7044
+    p ACACIA 0.03 9 150
+    p GRASS_TUFT 0.2 1 45
+    p HUT 0.02 10 60
+    scatter FL_OUA_COMPOUND 0.007 9 18
+    scatter FL_OUA_DONKEY_WATER 0.007 8 14
+    scatter FL_OUA_ROPE_WELL 0.006 10 20
+    scatter FL_OUA_SORGHUM 0.006 9 18
+    scatter FL_OUA_BROWN_BLOCKS 0.008 9 22
+    landmark FL_OUA_STONY_HILL 30 70
+    once 5
+    landmark FL_OUA_PALACE_WALLS 22 40
+    once 3
+    landmark FL_OUA_ROPE_WELL 9 14
+    once 3
+    landmark FL_OUA_DONKEY_WATER 8 10
+    once 2
 
 place IFOGHAS | ADRAR DES IFOGHAS | MALI | DESERT | KIDAL
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land BC9C74 B0906A C6A87E
+    verge 8E7258
+    hills 10 3 3
+    ranges 8A6458 BEA098 6
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.35 0.3 0.3
+    fields 0.03
+    p GRANITE_DOME 0.004 80 240 0.2 0.45
+    c 8E6A5A
+    p ACACIA 0.018 8 130
+    p GRASS_TUFT 0.12 1 60
+    c C0A868
+    scatter FL_IFO_TENT 0.009 10 22
+    c 8A4A30 7A3E28 FFD890
+    scatter FL_IFO_WADI_ACACIA 0.008 9 20
+    scatter FL_IFO_GRANITE_BLOCKS 0.008 10 22
+    scatter FL_IFO_CAMEL_RIDER 0.006 8 16
+    scatter FL_IFO_GUELTA 0.004 12 22
+    landmark FL_IFO_GRANITE_TOR 26 65
+    once 6
+    landmark FL_IFO_GUELTA 10 18
+    once 3
+    landmark FL_IFO_TENT 10 14
+    c 8A4A30 7A3E28 FFD890
+    once 4
+    landmark FL_IFO_CAMEL_RIDER 8 10
+    once 2
 
 place KAYES | KAYES | MALI | HAZE | KAYES
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land 9E9048 92843E A89A52
+    verge A8522E
+    water 5A6E54 0.6
+    hills 14 5 3
+    ranges 70503A B09484 6
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
+    bends 0.35 0.3 0.2
+    fields 0.3 7A9A38 C0A850 9A5A34
+    p BAOBAB 0.014 10 140
+    p ACACIA 0.035 8 160
+    p BROADLEAF 0.04 9 140
+    c 55763A
     p GRASS_TUFT 0.25 1 50
+    c B8A450
+    p HUT 0.02 10 60
+    scatter FL_KYS_INDIGO_CLOTHS 0.007 8 14
+    scatter FL_KYS_BAOBAB_MARKET 0.008 10 20
+    scatter FL_KYS_MANGO_STALL 0.006 8 11
+    scatter FL_KYS_GALLERY_HOUSE 0.005 12 22
+    scatter FL_KYS_HOUSE 0.008 11 22
+    c B47C4C A8904E FFD890
+    landmark FL_KYS_GOUINA_FALLS 24 40
+    once 3
+    landmark FL_KYS_MEDINE_FORT 18 34
+    once 2
+    landmark FL_KYS_GALLERY_HOUSE 12 18
+    once 4
+    landmark FL_KYS_BAOBAB_MARKET 9 14
+    once 3
+    landmark FL_KYS_INDIGO_CLOTHS 8 11
+    once 2
 
-place LIPTAKO | LIPTAKO SAHEL | BURKINA FASO | HAZE | DORI
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+place LIPTAKO | LIPTAKO SAHEL | BURKINA FASO | HAZE | SAHEL
+    land D4A464 CA985A DCB072
+    verge C08C54
+    hills 4 1 1
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    fields 0.2 B8A858 C89A58
+    p DUNE 0.012 45 180 0.5 0.9
+    p ACACIA 0.03 9 160
+    p SHRUB 0.09 3 80 0.4 0.8
     c 8A8A50
+    p GRASS_TUFT 0.12 1 50
+    c C8B060
+    p HUT 0.012 10 60
+    scatter FL_LPT_HOUSE 0.009 10 22
+    c BEA05C 6A5230 FFD890
+    scatter FL_LPT_MAT_DOMES 0.006 12 22
+    scatter FL_LPT_ZEBU_HERD 0.008 9 20
+    scatter FL_LPT_MILK_SELLERS 0.006 8 11
+    scatter FL_LPT_LILY_POND 0.006 11 22
+    landmark FL_LPT_LILY_POND 11 20
+    once 4
+    landmark FL_LPT_BANI_MOSQUE 24 45
+    once 3
+    landmark FL_LPT_DUNE 24 55
+    once 5
+    landmark FL_LPT_ZEBU_HERD 9 14
+    once 3
+    landmark FL_LPT_MAT_DOMES 10 14
+    once 2
 
-place MARITIME_GUINEA | MARITIME GUINEA | GUINEA | RAIN | BOFFA
+place MARITIME_GUINEA | MARITIME GUINEA | GUINEA | RAIN | BOKE
     sea 1 0 -2
+    water 6A7A62 0.6
     land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    verge 7A4A30
+    hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.1
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.1 3 80
+    fields 0.45 7AC040 9AC850 6A5A44
+    p PALM 0.09 7 130
+    p MANGROVE 0.07 16 150
+    p JUNGLE_TREE 0.07 14 150
+    p BANANA 0.03 9 80
     p FERN 0.12 1 20
+    p HUT 0.02 10 60
+    scatter FL_MGU_RICE_PLANTING 0.008 9 18
+    scatter FL_MGU_SALT_WORKS 0.007 10 18
+    scatter FL_MGU_PALM_FRUIT 0.006 8 11
+    scatter FL_MGU_FISH_SMOKING 0.006 8 16
+    scatter FL_MGU_OIL_PALM_CLIMBER 0.006 9 20
+    scatter FL_MGU_HOUSE 0.008 11 22
+    c C89A70 8A7A40 FFD890
+    landmark FL_MGU_MANGROVE_CREEK 18 30
+    once 4
+    landmark FL_MGU_RICE_PLANTING 9 14
+    once 4
+    landmark FL_MGU_SALT_WORKS 10 15
+    once 3
+    landmark FL_MGU_OIL_PALM_CLIMBER 9 13
+    once 3
 
 place UPPER_GUINEA | UPPER GUINEA | GUINEA | GOLDEN | KANKAN
-    land AE9E5C A09250 B8A868
+    land 8E9440 828838 9AA04A
+    verge B0522E
+    road 7A605A 7A605A
+    water 5A7A82 0.6
     hills 10 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.4 7A9A38 E4E2D4 A85A30
+    p BROADLEAF 0.07 9 160
+    c 4E7830
+    p GRASS_TUFT 0.3 1 50
+    c B8B048
+    p TERMITE_MOUND 0.008 8 70
+    c A85A34
+    p PALM 0.01 14 120
+    p HUT 0.022 10 60
+    scatter FL_UGU_GRANARY 0.008 9 18
+    scatter FL_UGU_GOLD_WASHING 0.007 10 20
+    scatter FL_UGU_COTTON_HEAP 0.008 9 16
+    scatter FL_UGU_DRUMMERS 0.004 8 12
+    scatter FL_UGU_HOUSE 0.01 10 22
+    c B86838 B8A058 FFD890
+    landmark FL_UGU_NIGER_PIROGUES 24 36
+    once 3
+    landmark FL_UGU_GOLD_WASHING 9 14
+    once 3
+    landmark FL_UGU_COTTON_HEAP 9 13
+    once 3
+    landmark FL_UGU_DRUMMERS 8 11
+    once 2
+    landmark FL_UGU_HOUSE 10 16
+    c B86838 B8A058 FFD890
+    once 3
 
 place TAGANT | TAGANT | MAURITANIA | DESERT | TAGANT
     local تكانت
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land C09868 B48C5E CAA472
+    verge 7E5E48
+    hills 16 7 5
+    ranges 4E3A30 9A8074 8
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    bends 0.4 0.35 0.35
+    fields 0.04
+    p DUNE 0.006 60 200 0.4 0.8
+    p SHRUB 0.05 3 80 0.3 0.7
     c 8A8A58
-    p ROCK 0.08 3 90
+    p HUT 0.014 10 60
+    scatter FL_TGT_DARK_BLOCKS 0.008 9 22
+    scatter FL_TGT_DATE_SELLERS 0.006 8 11
+    scatter FL_TGT_GOAT_FOLD 0.007 9 18
+    scatter FL_TGT_PALM_VALLEY 0.009 14 22
+    scatter FL_IFO_WADI_ACACIA 0.006 10 22
+    landmark FL_TGT_DARK_PLATEAU 30 75
+    once 5
+    landmark FL_TGT_CROCODILE_POOL 12 20
+    once 3
+    landmark FL_TGT_OLD_TOWN 24 45
+    once 3
+    landmark FL_TGT_PALM_VALLEY 14 22
+    once 4
+    landmark FL_TGT_DATE_SELLERS 8 10
+    once 2

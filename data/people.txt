@@ -1269,3 +1269,17 @@ outfit region:JORDAN/AJLOUN | traditional | 25 | m | robe | keffiyeh:0.9 | - | t
 outfit region:JORDAN/AJLOUN | traditional | 25 | f | longdress shawl | headscarf:0.95 | bag:0.1 | top=2A1A22,3A2A3A,1E2438 accent=A8282A head=E8E4D8,D8D0C0
 outfit region:AZERBAIJAN/LANKARAN | traditional | 25 | f | shirt longskirt vest | headscarf:0.95 | basket:0.3 | top=B8384A,3A6A8A,E8D8A0 bottom=2A3A6A,6A2A3A,3A5A3A accent=17151A,8A2A2A head=F0E8D0,D8402A,2A8A9A
 outfit region:AZERBAIJAN/LANKARAN | traditional | 20 | m | jacket trousers | flatcap:0.7 | - | top=3A3A42,5A4A3A,4A5A4A bottom=2A2A30,3A4A6A head=4A4238,2A2A30
+
+# --- Fill R17
+outfit region:NIGER/ZINDER | traditional | 50 | m | widerobe | kufi:0.6 turban:0.3 | - | top=F0ECE0,E8E4D8,8AB0D8,2A3A7A,C8B890 accent=8A6A3A,2A5A8A head=E8E4D8,2A5A8A,8A2A2A
+outfit region:NIGER/ZINDER | traditional | 55 | f | shirt wrap | headscarf:0.95 | basket:0.2 jar:0.05 | top=D8402A,E8A030,2A8AC8,8A4AC8,C83A8A bottom=2A3A7A,C83A2A,3A8A5A,D8A030 accent=E8E4D8 head=D8A030,2A8AC8,C83A2A,3A8A5A
+outfit region:CHAD/TIBESTI | traditional | 70 | m | widerobe | turban:1 | - | top=F2F0E8,E8E4D8,C8D0D8,8A8A70 accent=8A7A5A head=F2F0E8,E8E4D8,2A3A6A
+outfit region:CHAD/TIBESTI | traditional | 65 | f | sari | headscarf:1.0 | - | top=D8402A,2A3A8A,E8A030,6A2A6A accent=E8E4D8 head=D8402A,2A3A8A,E8A030,6A2A6A
+outfit region:CHAD/OUADDAI | traditional | 55 | m | widerobe | turban:0.7 kufi:0.2 | - | top=F4F2EC,E8E4D8,D8E0E8 accent=C8B890 head=F4F2EC,E8E4D8
+outfit region:CHAD/OUADDAI | traditional | 60 | f | sari | headscarf:1.0 | basket:0.1 bundle:0.1 | top=E87820,C83A8A,3AA860,2A8AC8,F0D040 accent=E8E4D8 head=E87820,C83A8A,3AA860,2A8AC8,F0D040
+outfit region:MALI/KIDAL | traditional | 70 | m | widerobe | turban:1 | - | top=1E2450,2A3A8A,F0ECE0,3A4A6A accent=8AA8C8 head=1E2450,2A3A8A,E8E4D8,101428
+outfit region:MALI/KIDAL | traditional | 60 | f | longdress shawl | headscarf:0.95 | - | top=1E2450,16182A,2A3A6A,4A2A4A accent=C8C8D0 head=1E2450,16182A
+outfit region:MALI/KAYES | traditional | 45 | m | widerobe | kufi:0.6 | - | top=1E2A60,3A5AA0,F0ECE0,8AA8D8 accent=C8A030 head=E8E4D8,1E2A60
+outfit region:MALI/KAYES | traditional | 55 | f | longdress shawl | headscarf:0.9 | basket:0.15 bag:0.05 | top=1E2A60,243A7A,3A5AA0,18204A accent=9AB0D8 head=1E2A60,3A5AA0,9AB0D8
+outfit region:BURKINA FASO/SAHEL | traditional | 50 | m | widerobe | straw:0.5 turban:0.5 | stick:0.2 | top=2A3A6A,E8E4D8,5A7A9A,3A3A30 accent=8A6A3A head=C8A858,E8E4D8,1E2450
+outfit region:BURKINA FASO/SAHEL | traditional | 55 | f | shirt wrap | headscarf:0.9 | jar:0.2 basket:0.1 | top=D8402A,2A2A60,E8A030,1E4A6A bottom=2A2A60,1E2450,8A2A3A,1E4A6A accent=D8D0C0 head=2A3A8A,D8402A,1E2450

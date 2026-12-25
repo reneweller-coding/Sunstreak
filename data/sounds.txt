@@ -457,3 +457,11 @@ desert_wind    | place:CHOLISTAN, place:SISTAN | field,village | any | 0.5 | 0.5
 sheep_bells    | place:LORESTAN, place:KALASH, place:AJLOUN | village,field | dawn,day,dusk | 0.4 | 0.45 | 180
 market         | place:MINAB | village | day | 0.35 | 0.45 | 200
 frogs          | place:LANKARAN, place:KHUZESTAN | village,field | dusk,night | 0.5 | 0.4 | 180
+
+# --- Fill R17
+desert_wind    | place:IFOGHAS, place:TIBESTI, place:TAGANT | field | day,dusk,night | 0.45 | 0.45 | 500
+sheep_bells    | place:IFOGHAS, place:LIPTAKO, place:ADER | village,field | dawn,day,dusk | 0.25 | 0.45 | 220
+kora           | place:KAYES, place:UPPER_GUINEA | village | dusk,night | 0.25 | 0.55 | 200
+frogs          | place:MARITIME_GUINEA | village,field | dusk,night | 0.6 | 0.45 | 300
+tropical_birds | place:MARITIME_GUINEA | village,field | dawn,day | 0.5 | 0.45 | 250
+rooster        | place:DAMAGARAM, place:OUADDAI, place:UPPER_GUINEA | village | dawn | 0.4 | 0.5 | 300

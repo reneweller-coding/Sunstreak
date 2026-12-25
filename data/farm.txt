@@ -346,3 +346,7 @@ MATS_CHILLI | place:MALWA, place:VIDARBHA | 1-4 | any | 0.08 | edge
 # --- Fill R10
 HERD_BUFFALO | place:KHUZESTAN | all | any | 0.07 | edge
 HERD_AWASSI | place:LORESTAN | all | any | 0.07 | edge
+
+# --- Fill R17
+HERD_ZEBU | place:LIPTAKO | all | any | 0.08 | edge
+HERD_CAMELS | place:IFOGHAS, place:TIBESTI, place:TAGANT | all | any | 0.06 | edge

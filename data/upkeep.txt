@@ -197,3 +197,10 @@ walls dust 0.12 | place:MINAB, place:KHUZESTAN
 walls damp 0.4 | place:LANKARAN
 walls dust 0.05 | place:KALASH, place:AJLOUN
 fresh 85 | place:AJLOUN
+
+# --- Fill R17
+walls dust 0.9 | place:LIPTAKO, place:IFOGHAS
+walls damp 0.5 | place:MARITIME_GUINEA
+fresh 75 | place:DAMAGARAM, place:KAYES
+fresh 70 | place:TAGANT
+cars 85 0.5 | place:TIBESTI, place:IFOGHAS
