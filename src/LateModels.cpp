@@ -335,9 +335,17 @@ void Models::layoutTraffic()
         twin.m_greets = true;
         late.m_rides.push_back( twin );
     }
+    // And the clubs' members once more, shaking a fist at whoever knocked one of them down.
+    for ( size_t i = 0; i < plain; ++i )
+        if ( late.m_rides[i].m_club >= 0 )
+        {
+            Ride twin = late.m_rides[i];
+            twin.m_fist = true;
+            late.m_rides.push_back( twin );
+        }
     m_rideModel.assign( static_cast<size_t>( TwoE::COUNT ) * static_cast<size_t>( FleetE::COUNT ), {} );
     m_clubModel.assign( clubs().size() * static_cast<size_t>( FleetE::COUNT ), {} );
-    size_t greeted = 0;   // the plain ride the next twin belongs to
+    size_t greeted = 0, shaken = 0;   // the plain rides the next twins belong to
     for ( const Ride &ride : late.m_rides )
     {
         const TwoShape &s = twoShape( ride.m_kind );
@@ -365,6 +373,11 @@ void Models::layoutTraffic()
             while ( late.m_rides[greeted].m_kind == TwoE::SCOOTER || late.m_rides[greeted].m_kind == TwoE::ELECTRIC )
                 ++greeted;
             m_traffic[m_rideFirst + greeted++].m_greetModel = slot;
+        }
+        else if ( ride.m_fist )
+        {
+            while ( late.m_rides[shaken].m_club < 0 ) ++shaken;
+            m_traffic[m_rideFirst + shaken++].m_fistModel = slot;
         }
         else if ( ride.m_club >= 0 )
             m_clubModel[static_cast<size_t>( ride.m_club ) * static_cast<size_t>( FleetE::COUNT ) +

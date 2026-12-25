@@ -300,6 +300,7 @@ struct VehicleModel
     bool      m_everyday = false;     ///< a region's everyday car: spawned by data/traffic.txt's mix only
     bool      m_ridden = false;       ///< an everyday two-wheeler: spawned by the mix's "two" only
     int       m_greetModel = -1;      ///< a motorcycle's twin whose rider greets (-1: none, a scooter or a car)
+    int       m_fistModel = -1;       ///< a club member's twin who shakes a fist (-1: none)
     Look      m_rides[2];             ///< who sits on it (the second a passenger), for when they come off
     Mesh      m_bare{};               ///< a two-wheeler without its rider
     Mesh      m_bareFar{};   ///< the same from afar

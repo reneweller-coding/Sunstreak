@@ -747,12 +747,14 @@ void packTests()
     {
         Models models;
         models.layoutTraffic();
-        int  members = 0, greeting = 0, scooters = 0;
+        int  members = 0, greeting = 0, scooters = 0, fists = 0;
         for ( int v = 0; v < ClubVariants; ++v ) members += models.clubModel( 0, FleetE::NORTH_AMERICA, v ) >= 0 ? 1 : 0;
-        for ( const VehicleModel &vm : models.m_traffic ) greeting += vm.m_greetModel >= 0 ? 1 : 0;
+        for ( const VehicleModel &vm : models.m_traffic ) greeting += vm.m_greetModel >= 0 ? 1 : 0, fists += vm.m_fistModel >= 0 ? 1 : 0;
         const int scooter = models.rideModel( TwoE::SCOOTER, FleetE::EUROPE, 0 );
         scooters = scooter >= 0 && models.m_traffic[static_cast<size_t>( scooter )].m_greetModel >= 0 ? 1 : 0;
-        check( members == ClubVariants && greeting > 40 && scooters == 0,
+        const int member = models.clubModel( 0, FleetE::NORTH_AMERICA, 1 );
+        check( members == ClubVariants && greeting > 40 && scooters == 0 && fists >= ClubVariants * static_cast<int>( clubs().size() ) &&
+                   models.m_traffic[static_cast<size_t>( member )].m_fistModel >= 0,
                "clubs have their machines and motorcyclists, but no scooters, a greeting twin" );
     }
     {

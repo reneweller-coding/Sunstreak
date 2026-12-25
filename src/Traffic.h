@@ -293,6 +293,7 @@ struct TrafficEvents
     int   m_packRespect = -1;     ///< a car passed a whole pack cleanly: the club (-1: none)
     int   m_packWronged = -1;     ///< one of a pack was knocked down: the club (-1: none)
     int   m_greetings = 0;        ///< motorcyclists that began to greet the player
+    int   m_fists = 0;            ///< club members that raised a fist at the player
 };
 
 /** @brief Traffic and roadworks. */

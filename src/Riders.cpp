@@ -2253,13 +2253,20 @@ void mount( MeshBuilder &mb, const Ride &ride, int seat, LevelE lvl )
     const Bend legs[2] = { leg( -1.0f ), leg( 1.0f ) };
     // Motorcyclists greet each other with the hand away from the oncoming side's throttle: held out low, two fingers
     // down. +x is the rider's left.
-    const bool    greets = ride.m_greets && seat == 0;
+    const bool    greets = ride.m_greets && seat == 0, fist = ride.m_fist && seat == 0;
     const float   free = fleetKeepsLeft( ride.m_fleet ) ? -1.0f : 1.0f;
     const Vector3 wave{ free * 0.56f, pose.m_hip.y + 0.22f, pose.m_hip.z + 0.14f };
     if ( greets )
         arms[free < 0.0f ? 0 : 1] = Bend( { free * armX, ShoulderY, 0.0f }, { free * ( armX + 0.018f + clear * 0.5f ), ElbowY, 0.0f },
                                           { free * handX, 0.80f, 0.064f }, seated( { free * armX, ShoulderY, 0.0f }, pose ), wave,
                                           { free * 0.5f, -1.0f, -0.2f } );
+    if ( fist )
+    {   // A fist, held up high beside the head.
+        const Vector3 root = seated( { free * armX, ShoulderY, 0.0f }, pose );
+        arms[free < 0.0f ? 0 : 1] = Bend( { free * armX, ShoulderY, 0.0f }, { free * ( armX + 0.018f + clear * 0.5f ), ElbowY, 0.0f },
+                                          { free * handX, 0.80f, 0.064f }, root,
+                                          { root.x + free * 0.17f, root.y + 0.44f, root.z + 0.12f }, { free, -0.5f, -0.1f } );
+    }
     mb.appendPosed( figure,
                     [&]( Vector3 p, int limb, float )
                     {

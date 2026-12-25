@@ -98,6 +98,8 @@ struct Synth
     std::atomic<float>    m_aPackPitch{ 1.0f };   ///< its Doppler shift
     float                 m_twinAge = 1.0f;       ///< seconds since the twin's last firing
     float                 m_twinAmp = 1.0f;       ///< and its strength
+    float                 m_twinLast = 0.0f;      ///< the sound of its firings a sample ago
+    float                 m_twinRest = 0.0f;      ///< what is left of the firing before
     Svf                   m_twinBark;             ///< the band of its dry bark
     float                 m_ambPack = 0.0f;       ///< the pack's loudness, smoothed
     float                 m_ambPackPan = 0.0f;    ///< where it is, smoothed
@@ -826,17 +828,29 @@ struct Synth
         float       twin = 0.0f;
         if ( vtwin )
         {
+            // Each firing is a clap of the exhaust: the thump of the pipe and three partials above it that die the sooner
+            // the higher they are (they carry it where a speaker has no bass), then the bark of the throttle.
             const float t = m_twinAge;
             m_twinAge += 1.0f / SampleRate;
-            const float thumpf = 68.0f * depth * ( 1.0f + 0.35f * m_engRpm );
-            twin = std::sin( Pi2 * thumpf * t ) * std::exp( -t * 34.0f * depth ) * m_twinAmp * ( 0.55f - 0.2f * m_engRpm );
+            const float f0 = 68.0f * depth * ( 1.0f + 0.35f * m_engRpm ), open = 0.5f + 0.5f * load;
+            float       clap = std::sin( Pi2 * f0 * t ) * std::exp( -t * 30.0f * depth ) * 0.6f;
+            clap += std::sin( Pi2 * f0 * 2.27f * t ) * std::exp( -t * 48.0f * depth ) * 0.95f;
+            clap += std::sin( Pi2 * f0 * 4.3f * t ) * std::exp( -t * 80.0f ) * 1.05f * open;
+            clap += std::sin( Pi2 * f0 * 7.9f * t ) * std::exp( -t * 130.0f ) * 0.85f * open;
             if ( ( m_engCoef & 31 ) == 1 ) m_twinBark.set( 1150.0f * depth, 1.6f );
-            twin += m_twinBark.band( m_engN.next() ) * std::exp( -t * 240.0f ) * m_twinAmp * ( 0.12f + 0.75f * m_engThr );
+            clap += m_twinBark.band( m_engN.next() ) * std::exp( -t * 160.0f ) * ( 0.25f + 1.3f * m_engThr );
+            // What is left of the clap before dies away under the next one instead of breaking off.
+            twin = clap * m_twinAmp;
+            if ( t == 0.0f ) m_twinRest = m_twinLast;
+            m_twinRest *= 0.988f;
+            twin += m_twinRest;
+            m_twinLast = twin;
+            twin = std::tanh( twin * ( 1.1f + 1.3f * load ) ) * ( 0.4f + 0.28f * load );
         }
         m_engIntake.process( x, ilo, ibd );
         float y = lo + ibd * ( cyl <= 4 ? 0.55f : 0.3f ) * ( 0.3f + load );
         y = std::tanh( y * ( 1.2f + 2.5f * load ) ) * ( 0.35f + 0.35f * load + 0.15f * m_engRpm );
-        if ( vtwin ) y = ( y * 0.85f + twin ) * m_loud.load( std::memory_order_relaxed );
+        if ( vtwin ) y = ( y * 0.35f + twin ) * m_loud.load( std::memory_order_relaxed );
         if ( m_engPop > 0.001f )
         {
             y += ( m_engN.next() * 0.8f + 0.4f ) * m_engPop * 0.6f;

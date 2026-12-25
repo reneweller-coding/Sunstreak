@@ -499,6 +499,7 @@ ModelSheet buildModelSheet( const std::string &name )
                                {
                                    Ride two = ride;
                                    two.m_greets = i == 4 || i == 7;
+                                   two.m_fist = i == 5;
                                    buildRide( mb, two, CarDetailE::NEAR, true );
                                },
                                name == "rockers-back" ? PI + 0.12f : 0.4f } );

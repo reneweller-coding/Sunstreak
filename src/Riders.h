@@ -57,6 +57,7 @@ struct Ride
     Color  m_helmet[2]{};                ///< their helmets (alpha 0: bare)
     int    m_club = -1;                  ///< the club whose patch is on their waistcoats: its number in clubs() (-1: none)
     bool   m_greets = false;             ///< the rider greets another motorcyclist: the free hand low, two fingers down
+    bool   m_fist = false;               ///< the rider shakes a fist: the free hand high (a club whose member went down)
 };
 
 /**

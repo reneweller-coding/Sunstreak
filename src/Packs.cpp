@@ -562,6 +562,24 @@ void Traffic::greetStep( float dt, const PlayerCar &player, const Models &models
             c.m_greetFrom = -1;
             continue;
         }
+        // Those of a club whose member went down shake a fist when they are close by, not all at the same moment.
+        const auto pack = std::find_if( m_packs.begin(), m_packs.end(),
+                                        [&c]( const Pack &q ) { return c.m_pack != 0 && q.m_id == c.m_pack && q.m_angry > 0.0f; } );
+        if ( pack != m_packs.end() )
+        {
+            const int fist = models.m_traffic[static_cast<size_t>( c.m_model )].m_fistModel;
+            if ( fist < 0 || c.m_state != WreckE::DRIVES || std::abs( c.m_s - player.m_s ) > 60.0 ) continue;
+            if ( !models.ready( fist ) )
+                m_wanted.push_back( fist );
+            else if ( std::fmod( pack->m_angry + 0.7f * static_cast<float>( c.m_model % 4 ), 2.8f ) < 1.0f )
+            {
+                c.m_greetFrom = c.m_model;
+                c.m_model = fist;
+                c.m_greetTime = 1.4f;
+                ++ev.m_fists;
+            }
+            continue;
+        }
         if ( !riding || c.m_greeted || c.m_animal || c.m_swim || c.m_state != WreckE::DRIVES ) continue;
         const int twin = models.m_traffic[static_cast<size_t>( c.m_model )].m_greetModel;
         if ( twin < 0 ) continue;   // a scooter, a car
