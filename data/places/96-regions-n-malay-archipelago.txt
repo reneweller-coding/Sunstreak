@@ -1,109 +1,268 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-n.txt).
 
 place KEDAH | KEDAH RICE BOWL | MALAYSIA | HAZE | ALOR SETAR
-    land 82A44E 769844 94AC58
-    hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    land 5EA63E 72B444 A8B850
+    verge 9A7448
+    hills 0 0 0 0.2
+    drive 2 0.3 0.97 5
+    bends 0.15 0.1 0.02
+    fields 0.9
+    p PALM 0.05 7 110
+    p BANANA 0.04 5 40
+    p BROADLEAF 0.025 10 160
+    c 3E7A34
+    p HUT 0.02 8 55
+    p HOUSE 0.012 8 55
+    p MOSQUE 0.001 50 160
+    scatter RG_KEDAH_BARN 0.008 10 24
+    scatter RG_NANAS_STALL 0.008 4 8
+    landmark RG_KERIANG 170 230
+    landmark RG_KEDAH_BARN 10 22
+    once 4
+    landmark RG_KEDAH_HOUSE 15 28
+    once 3
+    landmark RG_NANAS_STALL 4 7
+    once 3
 
 place SARAWAK | SARAWAK | MALAYSIA | MIST | SIBU
-    land 3E7E34 38742E 4A863C
+    land 2E6E2C 387830 4A863C
+    verge 9E4E2A
+    water 8A6A3A
     hills 16 6 4
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
+    fog 0.0009 C8D8D0
     fields 0.2
-    p JUNGLE_TREE 0.25 8 150
+    p JUNGLE_TREE 0.2 9 150
     p PALM 0.06 5 80
     p BANANA 0.05 4 40
     p FERN 0.12 1 20
+    p BAMBOO 0.03 6 50
+    p HOUSE 0.012 12 60
+    scatter OIL_PALM_PLANTATION 0.012 12 80
+    scatter RG_PEPPER_POSTS 0.012 8 20
+    scatter RG_PEPPER_MATS 0.01 5 10
+    scatter RG_LONGHOUSE 0.004 18 40
+    landmark RG_LONGHOUSE 20 36
+    once 4
+    landmark RG_PEPPER_POSTS 9 18
+    once 4
+    landmark RG_PEPPER_MATS 5 9
+    once 4
 
 place MINANGKABAU | MINANGKABAU | INDONESIA | MORNING | WEST SUMATRA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 4E9038 66A044 8A8E50
+    verge 8A4A30
+    hills 42 18 12
+    ranges 3E5E4A 7A9AA0 14
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.65 0.6 0.55
+    fields 0.65
+    p BROADLEAF 0.07 8 150
+    c 2E6E30
+    p PALM 0.04 6 80
+    p BANANA 0.05 5 50
+    p BAMBOO 0.04 7 70
+    p HOUSE 0.022 9 60
+    p MOSQUE 0.0015 35 100
+    p VOLCANO_CONE 0.003 500 800 2.0 2.8
+    c 4A6A58 6A8278
+    scatter RG_RANGKIANG 0.01 10 22
+    scatter RG_CINNAMON 0.01 5 10
+    landmark RG_GADANG 22 38
+    once 3
+    landmark RG_SURAU 35 60
+    once 3
+    landmark RG_RANGKIANG 11 22
+    once 4
+    landmark RG_CINNAMON 5 9
+    once 4
 
 place FLORES | FLORES | INDONESIA | GOLDEN | NGADA
-    land 6A9448 5E883E 8A8E50
+    land 8A9A3E 6E8A38 A8924A
+    verge 8A5A38
     hills 40 18 12
-    drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    ranges 4A6A4A 90A4A0 9
+    drive 2 0.2 0.95 5
+    bends 0.7 0.65 0.6
+    fields 0.45
+    p BROADLEAF 0.06 8 140
+    c 4E7A34
+    p BAMBOO 0.07 6 80
+    p PALM 0.04 8 100
+    p BANANA 0.04 5 40
+    p GRASS_TUFT 0.2 1 30
+    p HUT 0.028 8 45
+    scatter RG_IKAT_RACK 0.01 5 10
+    scatter RG_CANDLENUT 0.01 5 11
+    landmark RG_INERIE 300 360
+    landmark RG_NGADHU 24 40
+    once 3
+    landmark RG_NGADA_HOUSE 14 28
+    once 3
+    landmark RG_IKAT_RACK 5 9
+    once 4
 
 place MADURA | MADURA | INDONESIA | HAZE | EAST JAVA
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
-    drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    land A8A452 98964A D8C08A
+    verge B89468
+    hills 4 2 1
+    drive 2 0.25 0.96 5
+    bends 0.3 0.25 0.1
+    fields 0.55
+    p PALM 0.07 5 90
+    p SHRUB 0.1 2 60 0.5 1
+    c 6E7E3A
+    p BROADLEAF 0.025 10 130
+    c 5A7A34
+    p HOUSE 0.02 9 50
+    p HUT 0.012 8 50
+    p MOSQUE 0.001 45 120
+    scatter RG_MADURA_SALT 0.006 8 60
+    scatter RG_TOBACCO_RACK 0.012 6 14
+    scatter RG_BULL_RACE 0.003 9 24
+    landmark RG_SUMENEP 35 60
+    landmark RG_BULL_RACE 12 22
+    once 3
+    landmark RG_MADURA_SALT 10 28
+    once 4
+    landmark RG_TOBACCO_RACK 6 12
+    once 4
 
 place ILOCOS | ILOCOS | PHILIPPINES | GOLDEN | ILOCOS
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
-    drive 2 0.2 0.95 5
+    land 9AA048 8A983E D8C490
+    verge B8905A
+    hills 6 3 2
+    ranges 5A6A5A 9AAAB0 8
+    drive 2 0.25 0.96 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    fields 0.6
+    p PALM 0.06 5 90
+    p BAMBOO 0.035 7 70
+    p BROADLEAF 0.04 9 130
+    c 4E7A34
+    p SHRUB 0.08 2 50 0.5 1
+    c 6A7E3A
+    p HOUSE 0.024 9 50
+    p CHURCH 0.0015 30 90
+    scatter RG_TOBACCO_RACK 0.012 6 14
+    scatter RG_GARLIC_STALL 0.008 4 8
+    scatter RG_KALESA 0.004 5 9
+    landmark RG_ILOCOS_CHURCH 30 50
+    once 3
+    landmark RG_PAOAY_TOWER 26 44
+    landmark RG_TOBACCO_RACK 6 12
+    once 4
+    landmark RG_GARLIC_STALL 4 7
+    once 3
 
 place NEGROS | NEGROS | PHILIPPINES | HAZE | BACOLOD
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 6AAA3C 7AB444 A88A50
+    verge 7A4E34
+    hills 2 0 0 0.3
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.15 0.05
+    fields 0.92
+    p PALM 0.04 8 120
+    p BANANA 0.04 5 40
+    p BROADLEAF 0.025 12 160
+    c 3E7A34
+    p HUT 0.018 8 50
+    p HOUSE 0.01 8 50
+    p CHURCH 0.0008 40 120
+    scatter RG_CARABAO_CART 0.01 6 14
+    landmark RG_SUGAR_MILL 70 120
+    once 2
+    landmark RG_KANLAON 420 480
+    landmark RG_CARABAO_CART 6 14
+    once 4
+    landmark RG_NEGROS_HOUSE 14 30
+    once 3
 
 place BATANES | BATANES | PHILIPPINES | OVERCAST | BASCO
-    sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    sea 1 0 -16
+    land 5EA440 6EB048 7AAA54
+    verge 6E7A40
+    water 2E6A8A
+    hills 18 8 5
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
+    bends 0.55 0.5 0.4
+    fields 0.25
     p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    c 4E7E38
+    p BROADLEAF 0.02 10 140
+    c 3E6E34
+    p BANANA 0.012 6 40
+    p PALM 0.008 8 90
+    p GRASS_TUFT 0.35 1 40
+    p HEDGE 0.05 12 90
+    p HOUSE 0.022 9 55
+    p CHURCH 0.0007 40 120
+    p ROCK 0.02 10 120
+    scatter RG_IVATAN_WALL 0.04 6 30
+    scatter RG_BATANES_CATTLE 0.008 9 30
+    landmark RG_NAIDI_LIGHT 55 90
+    once 2
+    landmark RG_IVATAN_HOUSE 14 30
+    once 3
+    landmark RG_IVATAN_WALL 6 12
+    once 4
+    landmark RG_BATANES_CATTLE 10 28
+    once 3
 
 place SIARGAO | SIARGAO | PHILIPPINES | TROPICAL | SURIGAO
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    land 4E9A3A 5EAA42 E8D8AA
+    verge C8B080
+    water 1EA0A8
+    hills 1 0 0 0.3
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    bends 0.3 0.25 0.1
+    fields 0.0
+    p PALM 0.9 6 60
+    p PALM 0.6 30 200
+    p BANANA 0.05 4 30
+    p FERN 0.1 1 20
+    p SHRUB 0.08 2 40 0.5 1
+    c 4E8E38
+    p HOUSE 0.012 8 40
+    p HUT 0.01 7 40
+    p BOAT 0.012 30 120
+    c ECE8E0 2A6AA8
+    floating
+    scatter RG_SURF_RACK 0.012 5 10
+    scatter RG_COCONUT_PILE 0.008 5 12
+    landmark RG_SURF_RACK 5 9
+    once 4
+    landmark RG_SIARGAO_HOUSE 12 26
+    once 3
+    landmark RG_COCONUT_PILE 5 11
+    once 4
 
 place SEPIK | SEPIK RIVER | PAPUA NEW GUINEA | HAZE | WEWAK
-    land 6E9A48 62903E 82A452
-    hills 1 0 0 0.4
-    drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    sea 0 1 -6
+    fresh
+    water 7A6238 0.6
+    land 4E9238 5EA040 7A9A48
+    verge 7A5A3A
+    hills 0 0 0 0.3
+    drive 2 0.15 0.92 5
+    bends 0.35 0.3 0.15
+    fields 0.15
+    p REEDS 0.25 2 70
+    p PALM 0.1 6 120
+    p JUNGLE_TREE 0.09 20 170
+    p BANANA 0.05 5 40
+    p BROADLEAF 0.05 9 130
+    c 3E7A34
+    p HUT 0.035 8 50
+    scatter RG_SAGO 0.012 5 12
+    scatter RG_BILUM_STALL 0.008 4 8
+    landmark RG_HAUS_TAMBARAN 30 55
+    once 3
+    landmark RG_SAGO 5 11
+    once 4
+    landmark RG_BILUM_STALL 4 7
+    once 3

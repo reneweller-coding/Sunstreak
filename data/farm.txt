@@ -271,3 +271,7 @@ HERD_ZEBU | place:ISAN, place:TONLE_SAP, place:KAMPOT | all | rice_stubble, plou
 HERD_DUCKS | place:CENTRAL_PLAINS | all | rice_flooded, rice_stubble, rice | 0.12 | edge
 MATS_RICE | place:PLAIN_OF_JARS | 11-1 | any | 0.15 | edge
 
+# --- Regions N
+HERD_BUFFALO | place:MINANGKABAU, place:FLORES, place:ILOCOS | all | any | 0.05 | edge
+HERD_ZEBU | place:MADURA | all | any | 0.08 | edge
+HERD_DUCKS | place:KEDAH | all | rice_flooded, rice_stubble | 0.08 | edge

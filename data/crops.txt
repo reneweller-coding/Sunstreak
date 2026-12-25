@@ -564,3 +564,28 @@ flood recession rice | place:TONLE_SAP | 1-2 | rice | 0.6
 ripe recession rice | place:TONLE_SAP | 3-4 | rice_gold | 0.6
 rice stubble | place:KAMPOT | 12-5 | rice_stubble | 0.6
 
+# --- Regions N
+young paddy | place:KEDAH | 4-5,10-11 | rice_flooded | 0.8
+green paddy | place:KEDAH | 6,12,1 | rice | 0.8
+ripe paddy | place:KEDAH | 7-8,2-3 | rice_gold | 0.8
+pepper vines | place:SARAWAK | all | coffee_bushes | 0.4
+hill rice | place:SARAWAK | 12-3 | rice_gold | 0.3
+paddy terraces | place:MINANGKABAU | 1-4,7-10 | rice | 0.6
+ripe terraces | place:MINANGKABAU | 5-6,11-12 | rice_gold | 0.6
+chillies | place:MINANGKABAU | all | chillies | 0.15
+wet season paddy | place:FLORES | 12-3 | rice | 0.6
+ripe paddy | place:FLORES | 4-5 | rice_gold | 0.6
+maize | place:FLORES | 12-3 | maize | 0.3
+coffee | place:FLORES | all | coffee_bushes | 0.2
+tobacco | place:MADURA | 5-9 | tobacco | 0.6
+maize | place:MADURA | 11-3 | maize | 0.5
+chillies | place:MADURA | all | chillies | 0.15
+tobacco | place:ILOCOS | 12-4 | tobacco | 0.5
+garlic and onions | place:ILOCOS | 11-3 | onions | 0.4
+paddy | place:ILOCOS | 6-10 | rice | 0.6
+sugar cane | place:NEGROS | all | sugar_cane | 1.0
+sweet potatoes | place:BATANES | all | potatoes | 0.3
+maize | place:BATANES | 4-8 | maize | 0.2
+garlic | place:BATANES | 11-3 | onions | 0.2
+bananas | place:SEPIK | all | bananas | 0.6
+yams | place:SEPIK | all | yams | 0.4

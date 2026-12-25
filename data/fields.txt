@@ -223,3 +223,14 @@ place:PLAIN_OF_JARS                | paddies   | 20-45   | 25-60   | 0.30 | bund
 place:TONLE_SAP                    | paddies   | 40-90   | 50-120  | 0.45 | bund
 place:KAMPOT                       | paddies   | 25-50   | 30-70   | 0.45 | bund
 
+# --- Regions N
+place:KEDAH                        | paddies   | 80-200  | 100-260 | 0.90 | ditch
+place:SARAWAK                      | patchwork | 30-70   | 40-90   | 0.20 | trees
+place:MINANGKABAU                  | terraces  | 20-45   | 20-45   | 0.70 | bund
+place:FLORES                       | paddies   | 20-40   | 25-60   | 0.45 | bund
+place:MADURA                       | patchwork | 25-60   | 30-80   | 0.55 | bund
+place:ILOCOS                       | paddies   | 25-55   | 30-70   | 0.60 | bund
+place:NEGROS                       | open      | 100-250 | 150-350 | 0.92 | track
+place:BATANES                      | hedged    | 30-60   | 30-70   | 0.30 | hedge
+place:SIARGAO                      | paddies   | 30-60   | 40-80   | 0.10 | trees
+place:SEPIK                        | patchwork | 25-50   | 30-60   | 0.15 | trees

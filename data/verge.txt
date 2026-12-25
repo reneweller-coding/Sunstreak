@@ -162,3 +162,8 @@ tall upland grass | place:PLAIN_OF_JARS | all | grass_gold | 0.4
 mountain ferns | place:CHIN_HILLS | all | fern | 0.3
 dry verge grass | place:ISAN | 11-5 | grass_dry | 0.4
 
+# --- Regions N
+cogon grass | place:BATANES | all | grass_green | 0.5
+wind-blown marram | place:BATANES, place:SIARGAO | all | marram | 0.15
+hibiscus by the road | place:SIARGAO, place:KEDAH | all | flowers_red | 0.12
+river grass | place:SEPIK | all | reeds | 0.25

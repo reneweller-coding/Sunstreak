@@ -1076,3 +1076,10 @@ outfit region:THAILAND/BURIRAM | traditional | 25 | f | shirt wrap shawl | - | b
 outfit region:LAOS/XIENGKHOUANG | traditional | 30 | f | jacket longskirt apron | turban:0.4 | basket:0.35 | top=1E1E24,2A2A3A bottom=1E1E24,2A3A6A accent=E84A8A,3AA860,E8C040 head=2A2A30,8A2A5A
 outfit region:LAOS/PAKSE | traditional | 20 | f | shirt wrap | headscarf:0.2 | basket:0.4 | top=2A2A30,3A4A6A,6A2A3A bottom=1E1E24,2A2A4A accent=C8302A,E8E4D8 head=6A2A2A
 
+# --- Regions N
+outfit region:INDONESIA/WEST SUMATRA | traditional | 25 | f | tunic longskirt | headscarf:0.9 | bag:0.15 | top=7A1E2A,D8A030,2E6A48,C83A6A accent=D8A030 head=E8E4D8,7A1E2A,D8A030
+outfit region:INDONESIA/NGADA | traditional | 25 | m | shirt wrap shawl | headscarf:0.2 | bag:0.1 | top=E8E4D8,2A2A30 bottom=1E2040,14142A accent=A8402A,E8E0CC head=A8402A
+outfit region:INDONESIA/NGADA | traditional | 30 | f | shirt wrap shawl | - | basket:0.3 | top=2A2A40,6A2A2A,E8E4D8 bottom=1E2040,14142A accent=A8402A,E8E0CC
+outfit region:INDONESIA/EAST JAVA | traditional | 20 | m | jacket trousers scarf | turban:0.5 | - | top=1E1E22 bottom=1E1E22 accent=C8302A head=2A2A2A,8A2A1A
+outfit region:INDONESIA/EAST JAVA | traditional | 18 | f | tunic wrap | headscarf:0.4 | basket:0.2 bundle:0.1 | top=D8302A,E83A6A,2E8A5A,E8B830 bottom=6A4A2A,3A2A3A accent=E8C040 head=D8302A,E8E4D8
+outfit region:PHILIPPINES/BASCO | farmer | 1 | any | shirt trousers | straw:0.9 | basket:0.3 | top=5A6A7A,8A4A3A,4A5A3A bottom=2A2A30 head=B89A58,A88C4A

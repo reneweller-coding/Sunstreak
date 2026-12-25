@@ -159,3 +159,9 @@ anglers | place:TONLE_SAP, place:CENTRAL_PLAINS, place:IRRAWADDY_DELTA | water |
 washing | place:IRRAWADDY_DELTA | water | any | 0.08 | fresh
 shepherd | place:PLAIN_OF_JARS | field | any | 0.10 | animal=cow
 
+# --- Regions N
+paddy | place:KEDAH, place:MINANGKABAU, place:FLORES, place:ILOCOS | field | any | 0.14
+anglers | place:SEPIK, place:SIARGAO, place:BATANES | water | any | 0.08
+boat_launch | place:SEPIK, place:SIARGAO | water | any | 0.10
+washing | place:SEPIK | water | any | 0.10 | fresh
+swimmers | place:SIARGAO | water | any | 0.08
