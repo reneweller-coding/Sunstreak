@@ -14,7 +14,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
-#include <unordered_map>
 #include <vector>
 
 namespace sunstreak
@@ -57,17 +56,15 @@ void findGroundLines( const BiomeDef &place, std::vector<int> &out )
  */
 void groundLines( const BiomeDef &place, std::vector<int> &out )
 {
-    thread_local int                                       generation = -1;
-    thread_local std::unordered_map<int, std::vector<int>> known;   // by the place's number
+    thread_local PlaceMemo<std::vector<int>> known;
     if ( place.m_is.m_key < 0 ) return findGroundLines( place, out );
-    if ( generation != dataGeneration() )
-    {
-        known.clear();
-        generation = dataGeneration();
-    }
-    const auto [at, fresh] = known.try_emplace( place.m_is.m_key );
-    if ( fresh ) findGroundLines( place, at->second );
-    out = at->second;
+    out = known.get( place.m_is.m_key,
+                     [&]
+                     {
+                         std::vector<int> found;
+                         findGroundLines( place, found );
+                         return found;
+                     } );
 }
 
 }   // namespace

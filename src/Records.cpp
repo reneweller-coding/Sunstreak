@@ -5,6 +5,7 @@
  */
 #include "Records.h"
 
+#include "Data.h"
 #include "Rng.h"
 
 #include <algorithm>
@@ -14,6 +15,8 @@
 #include <filesystem>
 #include <fstream>
 #include <sstream>
+#include <string_view>
+#include <unordered_set>
 
 namespace sunstreak
 {
@@ -604,16 +607,26 @@ std::string Records::pointsText( int64_t points )
     return groupedPoints( points );
 }
 
-int Records::sectorsSeen() const
+const Records::Counted &Records::counted() const
 {
-    std::bitset<LongitudeSectors> sectors;
+    if ( m_counted.m_generation == dataGeneration() && m_counted.m_of == m_seen ) return m_counted;
+    std::bitset<LongitudeSectors>        sectors;
+    std::unordered_set<std::string_view> countries;
     for ( int i = 0; i < biomeCount(); ++i )
     {
+        if ( !m_seen.test( static_cast<size_t>( i ) ) ) continue;
         GeoPoint where;
-        if ( m_seen.test( static_cast<size_t>( i ) ) && placeLocation( static_cast<BiomeE>( i ), where ) )
+        if ( placeLocation( static_cast<BiomeE>( i ), where ) )
             sectors.set( static_cast<size_t>( longitudeSector( where.m_lon ) ) );
+        if ( const char *c = shownCountry( biomeDef( static_cast<BiomeE>( i ) ) ) ) countries.insert( c );
     }
-    return static_cast<int>( sectors.count() );
+    m_counted = { m_seen, dataGeneration(), static_cast<int>( sectors.count() ), static_cast<int>( countries.size() ) };
+    return m_counted;
+}
+
+int Records::sectorsSeen() const
+{
+    return counted().m_sectors;
 }
 
 int Records::seenCount() const
@@ -623,15 +636,7 @@ int Records::seenCount() const
 
 int Records::countriesSeen() const
 {
-    std::vector<std::string> countries;
-    for ( int i = 0; i < biomeCount(); ++i )
-    {
-        const char *c = shownCountry( biomeDef( static_cast<BiomeE>( i ) ) );
-        if ( c && m_seen.test( static_cast<size_t>( i ) ) &&
-             std::find( countries.begin(), countries.end(), c ) == countries.end() )
-            countries.push_back( c );
-    }
-    return static_cast<int>( countries.size() );
+    return counted().m_countries;
 }
 
 void Ghost::startRecording()

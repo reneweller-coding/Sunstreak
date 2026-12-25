@@ -209,6 +209,24 @@ struct Records
      * @return the number
      */
     int countriesSeen() const;
+
+private:
+    /** @brief What sectorsSeen() and countriesSeen() counted, and of which places (they are asked in every frame). */
+    struct Counted
+    {
+        std::bitset<MaxBiomes> m_of;                ///< the places driven through when it was counted
+        int                    m_generation = -1;   ///< the data generation (none yet)
+        int                    m_sectors = 0;       ///< the slices of the globe
+        int                    m_countries = 0;     ///< the countries
+    };
+
+    /**
+     * @brief The counts for the places of now.
+     * @return them
+     */
+    const Counted &counted() const;
+
+    mutable Counted m_counted;   ///< the last count
 };
 
 /** @brief One sample of a recorded drive. */

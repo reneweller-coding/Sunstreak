@@ -14,6 +14,7 @@
 #include <mutex>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace sunstreak
@@ -240,6 +241,37 @@ private:
     T                m_value{};            ///< the value
     std::atomic<int> m_generation{ -1 };   ///< the data generation it was built from
     std::mutex       m_mutex;              ///< one builder at a time
+};
+
+/**
+ * @brief What a table says of each place, found once and remembered until reloadData(). For lookups that run in every
+ *        step or for every strip of land; each thread keeps its own (declare it thread_local).
+ */
+template <typename T>
+class PlaceMemo
+{
+public:
+    /**
+     * @brief The value of a place.
+     * @param[in] place  its number (PlaceIs::m_key, not negative)
+     * @param[in] find   finds it the first time
+     * @return it, valid until reloadData()
+     */
+    template <typename FindT>
+    const T &get( int place, FindT find )
+    {
+        if ( const int g = dataGeneration(); m_generation != g )
+        {
+            m_known.clear();
+            m_generation = g;
+        }
+        if ( const auto at = m_known.find( place ); at != m_known.end() ) return at->second;
+        return m_known.emplace( place, find() ).first->second;
+    }
+
+private:
+    std::unordered_map<int, T> m_known;             ///< by the place's number
+    int                        m_generation = -1;   ///< the data generation they were read from
 };
 
 }   // namespace sunstreak

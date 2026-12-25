@@ -302,9 +302,14 @@ RoadCustoms roadCustoms( const BiomeDef &place )
 {
     const CustomsData &data = customs();
     if ( !place.m_country || !data.m_ofPlaces ) return roadCustoms( place.m_country );
-    RoadCustoms c;
-    setCustoms( data, place.m_is, c );
-    return c;
+    auto find = [&]
+    {
+        RoadCustoms c;
+        setCustoms( data, place.m_is, c );
+        return c;
+    };
+    thread_local PlaceMemo<RoadCustoms> known;   // (the traffic asks in every step)
+    return place.m_is.m_key >= 0 ? known.get( place.m_is.m_key, find ) : find();
 }
 
 int roadErrors()
