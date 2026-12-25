@@ -1,0 +1,584 @@
+# Package 112: what stands beside the road in the open country of Yucatan, Sinaloa, Nayarit, Tamaulipas and Huacachina,
+# big and clear enough to be known at speed. +x faces the road; long things run along z.
+
+shape CO_LIMESTONE_ALBARRADA
+    # A long loose-stone wall of white limestone, the low grey-green forest behind it.
+    repeat 10 0 0 1.1
+    blob 0 0.28 -5 0.45 0.32 0.62 E8E2D0 0.55 plain
+    repeat 9 0 0 1.1
+    blob 0 0.74 -4.45 0.45 0.28 0.62 D4CCB6 0.55 plain
+    cyl 0 0 -5.6 0.3 0.24 1.5 6 F0ECE0
+    cyl 0 0 5.6 0.3 0.24 1.5 6 F0ECE0
+    tube -2.2 0 -3 -1.9 2.31 -2.8 0.18 5 8A8070
+    blob -2.2 3.02 -3.59 1.7 1.18 1.7 728458 0.45
+    blob -1.7 3.44 -2.15 1.44 0.92 1.44 86946A 0.45
+    tube -2.6 0 3 -2.3 2.31 3.2 0.18 5 8A8070
+    blob -2.6 3.02 2.41 1.7 1.18 1.7 728458 0.45
+    blob -2.1 3.44 3.85 1.44 0.92 1.44 86946A 0.45
+
+shape CO_HENEQUEN_ROWS
+    # Rows of blue-grey henequen on red-brown earth.
+    fronds 2.4 0.55 -5 9 1.5 -0.9 8AA8A0
+    cyl 2.4 0 -5 0.3 0.18 0.6 6 A8A078
+    fronds 2.4 0.55 -2 9 1.5 -0.9 7C9C98
+    cyl 2.4 0 -2 0.3 0.18 0.6 6 A8A078
+    fronds 2.4 0.55 1 9 1.5 -0.9 8AA8A0
+    cyl 2.4 0 1 0.3 0.18 0.6 6 A8A078
+    fronds 2.4 0.55 4 9 1.5 -0.9 7C9C98
+    cyl 2.4 0 4 0.3 0.18 0.6 6 A8A078
+    fronds 0 0.55 -3.8 9 1.5 -0.9 8AA8A0
+    cyl 0 0 -3.8 0.3 0.18 0.6 6 A8A078
+    fronds 0 0.55 -0.8 9 1.5 -0.9 7C9C98
+    cyl 0 0 -0.8 0.3 0.18 0.6 6 A8A078
+    fronds 0 0.55 2.2 9 1.5 -0.9 8AA8A0
+    cyl 0 0 2.2 0.3 0.18 0.6 6 A8A078
+    fronds 0 0.55 5.2 9 1.5 -0.9 7C9C98
+    cyl 0 0 5.2 0.3 0.18 0.6 6 A8A078
+    fronds -2.4 0.6 -5 7 1.4 -1 7E9A94
+    fronds -2.4 0.6 -2 7 1.4 -1 7E9A94
+    fronds -2.4 0.6 1 7 1.4 -1 7E9A94
+    fronds -2.4 0.6 4 7 1.4 -1 7E9A94
+    fronds -4.8 0.6 -3.8 7 1.4 -1 7E9A94
+    fronds -4.8 0.6 -0.8 7 1.4 -1 7E9A94
+    fronds -4.8 0.6 2.2 7 1.4 -1 7E9A94
+    fronds -4.8 0.6 5.2 7 1.4 -1 7E9A94
+    box -1 0.02 0 4.6 0.02 6 A87450
+
+shape CO_DRY_FOREST_THICKET
+    # The low dry forest: thin pale trunks and a closed grey-green canopy.
+    tube 0 0 -7 0.3 2.75 -6.8 0.18 5 9A9080
+    blob 0 3.6 -7.7 2 1.4 2 7A8A5C 0.45
+    blob 0.5 4.1 -6 1.7 1.1 1.7 8A9668 0.45
+    tube -2.5 0 -3.5 -2.2 3.3 -3.3 0.18 5 9A9080
+    blob -2.5 4.32 -4.2 2 1.68 2 7A8A5C 0.45
+    blob -2 4.92 -2.5 1.7 1.32 1.7 8A9668 0.45
+    tube 0.5 0 0 0.8 2.53 0.2 0.18 5 9A9080
+    blob 0.5 3.31 -0.7 2 1.29 2 6C7E52 0.45
+    blob 1 3.77 1 1.7 1.01 1.7 8A9668 0.45
+    tube -2 0 3.5 -1.7 3.08 3.7 0.18 5 9A9080
+    blob -2 4.03 2.8 2 1.57 2 7A8A5C 0.45
+    blob -1.5 4.59 4.5 1.7 1.23 1.7 8A9668 0.45
+    tube 0 0 7 0.3 2.86 7.2 0.18 5 9A9080
+    blob 0 3.74 6.3 2 1.46 2 6C7E52 0.45
+    blob 0.5 4.26 8 1.7 1.14 1.7 8A9668 0.45
+    tube -4 0 0.5 -3.7 3.52 0.7 0.18 5 9A9080
+    blob -4 4.61 -0.2 2 1.79 2 6C7E52 0.45
+    blob -3.5 5.25 1.5 1.7 1.41 1.7 647648 0.45
+
+shape CO_YELLOW_VILLAGE_CHAPEL
+    # A small yellow church with white trim and an open bell gable.
+    box -1.5 2.1 0 2.6 2.1 3.4 E8B028
+    box 1.2 3 0 0.25 3 3.6 F0BC34
+    box 1.2 6.1 0 0.35 0.14 3.8 F8F4E8
+    box 1.2 6.9 0 0.22 0.7 1.5 F0BC34
+    box 1.2 7.7 0 0.3 0.12 1.7 F8F4E8
+    box 1.46 6.9 -0.6 0.02 0.45 0.3 3A3028
+    box 1.46 6.9 0.6 0.02 0.45 0.3 3A3028
+    box 1.46 1.3 0 0.03 1.3 0.85 6A4A30
+    box 1.48 2.75 0 0.05 0.12 1.1 F8F4E8
+    box 1.46 4.3 0 0.03 0.45 0.45 3A3028
+    mirror
+    box 1.45 3 3.45 0.07 3 0.16 F8F4E8
+    cyl 1.2 6.2 3.2 0.16 0.02 0.8 6 F8F4E8
+
+shape CO_CENOTE_SIGN_POST
+    # A tall painted board that shows the way to a cenote: blue water in a ring of white rock.
+    cyl 0 0 -1.3 0.12 0.12 3.6 6 7A5A3A
+    cyl 0 0 1.3 0.12 0.12 3.6 6 7A5A3A
+    box 0 2.8 0 0.1 1.1 1.7 F0ECE0
+    box 0.12 2.95 0 0.02 0.75 1.25 D8CCB0
+    box 0.15 2.7 0 0.02 0.42 1.0 1A9AB8
+    box 0.17 2.78 0 0.02 0.28 0.7 3AC0D0
+    box 0.14 3.55 -0.8 0.02 0.2 0.45 4A8A3A
+    box 0.14 3.55 0.6 0.02 0.25 0.55 4A8A3A
+    tri 0.15 2.1 -1.2 0.15 1.75 -1.6 0.15 1.75 -0.8 C8402A
+    tube -2 0 2.5 -1.7 2.48 2.7 0.18 5 9A9080
+    blob -2 3.24 1.94 1.6 1.26 1.6 6C7E52 0.45
+    blob -1.5 3.69 3.3 1.36 0.99 1.36 8A9668 0.45
+
+shape CO_STAKED_TOMATO_ROWS
+    # Tomatoes tied up on stakes, red with fruit, on dark watered soil.
+    box -0.5 0.03 0 4.4 0.03 5.8 5A4030
+    repeat 5 0 0 2.6
+    cyl 2.6 0 -5.2 0.05 0.05 2.1 4 D8C090
+    tube 2.6 1.95 -5.2 2.6 1.95 5.2 0.02 3 C8C0A8
+    box 2.6 0.85 0 0.28 0.62 5.3 3A7A2A
+    repeat 10 0 0 1.07
+    box 2.91 0.75 -4.9 0.05 0.12 0.14 E03018
+    repeat 9 0 0 1.21
+    box 2.91 1.18 -4.7 0.05 0.11 0.13 D82818
+    repeat 5 0 0 2.6
+    cyl 0.6 0 -5.2 0.05 0.05 2.1 4 D8C090
+    tube 0.6 1.95 -5.2 0.6 1.95 5.2 0.02 3 C8C0A8
+    box 0.6 0.85 0 0.28 0.62 5.3 3A7A2A
+    repeat 10 0 0 1.07
+    box 0.91 0.75 -4.9 0.05 0.12 0.14 E03018
+    repeat 9 0 0 1.21
+    box 0.91 1.18 -4.7 0.05 0.11 0.13 D82818
+    repeat 5 0 0 2.6
+    cyl -1.4 0 -5.2 0.05 0.05 2.1 4 D8C090
+    tube -1.4 1.95 -5.2 -1.4 1.95 5.2 0.02 3 C8C0A8
+    box -1.4 0.85 0 0.28 0.62 5.3 3A7A2A
+    repeat 10 0 0 1.07
+    box -1.09 0.75 -4.9 0.05 0.12 0.14 E03018
+    repeat 9 0 0 1.21
+    box -1.09 1.18 -4.7 0.05 0.11 0.13 D82818
+    repeat 5 0 0 2.6
+    cyl -3.4 0 -5.2 0.05 0.05 2.1 4 D8C090
+    tube -3.4 1.95 -5.2 -3.4 1.95 5.2 0.02 3 C8C0A8
+    box -3.4 0.85 0 0.28 0.62 5.3 3A7A2A
+    repeat 10 0 0 1.07
+    box -3.09 0.75 -4.9 0.05 0.12 0.14 E03018
+    repeat 9 0 0 1.21
+    box -3.09 1.18 -4.7 0.05 0.11 0.13 D82818
+    person 4.1 0 -3 200 bend woman top tshirt F2F0E8 bottom trousers 3A4A6A hat cap C8302A
+
+shape CO_CANAL_SLUICE_GATE
+    # An irrigation canal along the field with its small concrete gate and red wheel.
+    box 0 0.25 0 2.2 0.25 6 8A7050
+    box 0 0.52 0 1.35 0.02 6 4AA0B8 water
+    box 2 0.55 0 0.3 0.12 6 7A6040
+    box -2 0.55 0 0.3 0.12 6 7A6040
+    box 0 1.1 -5 0.2 1.1 0.22 D8D4C8
+    box 0 1.1 -2.6 0.2 1.1 0.22 D8D4C8
+    box 0 2.3 -3.8 0.3 0.16 1.5 D8D4C8
+    box 0 1 -3.8 0.08 0.7 1.0 C8402A
+    tube 0 1.7 -3.8 0 3 -3.8 0.06 5 4A4A50
+    hoop 0 3.1 -3.8 0.55 0.07 10 C8402A
+    animal egret 1.9 0.65 2 0 stand
+
+shape CO_PRODUCE_PACKING_SHED
+    # A long packing shed with a green roof, stacks of crates and a loaded pickup.
+    box -3 2.2 0 2.6 2.2 7.5 E8E4D8
+    gable -3 4.4 0 3 7.8 1.4 0.4 3A8A5A E8E4D8
+    quad -0.4 4.1 -7.8 2.4 3.4 -7.8 2.4 3.4 7.8 -0.4 4.1 7.8 A8B0B4
+    repeat 4 0 0 4.6
+    cyl 2.2 0 -6.9 0.11 0.11 3.4 6 6A6A70
+    repeat 3 0 0 4.6
+    box -0.38 1.4 -4.6 0.04 1.4 1.2 3A3A40
+    repeat 3 0 0 0.62
+    box 0.6 0.22 -5 0.4 0.18 0.28 E8B820
+    repeat 3 0 0 0.62
+    box 0.6 0.62 -5 0.4 0.18 0.28 C8301E
+    repeat 3 0 0 0.62
+    box 0.6 1.02 -5 0.4 0.18 0.28 E8B820
+    repeat 3 0 0 0.62
+    box 0.9 0.22 0.2 0.4 0.18 0.28 E8B820
+    repeat 3 0 0 0.62
+    box 0.9 0.62 0.2 0.4 0.18 0.28 C8301E
+    repeat 3 0 0 0.62
+    box 0.9 1.02 0.2 0.4 0.18 0.28 E8B820
+    repeat 3 0 0 0.62
+    box 0.5 0.22 4.8 0.4 0.18 0.28 E8B820
+    repeat 3 0 0 0.62
+    box 0.5 0.62 4.8 0.4 0.18 0.28 C8301E
+    repeat 3 0 0 0.62
+    box 0.5 1.02 4.8 0.4 0.18 0.28 E8B820
+    car 4.4 0 3 0 pickup 2A5AB8
+    box 4.4 1.25 1.8 0.7 0.28 0.9 C8301E
+    person 1.8 0 -2 0 walk carry basket man hat cap F2F0E8
+
+shape CO_FIELD_PALM_ROW
+    # A row of royal palms along the field track, their feet whitewashed.
+    cyl 0 0 -12 0.34 0.2 8.2 8 C8C0AC
+    cyl 0 8.2 -12 0.22 0.16 1.2 7 6A9A3A
+    fronds 0 9.5 -12 11 2.9 1.7 3E7A30
+    cyl 0 0 -12 0.37 0.36 1.1 8 F4F2EA
+    cyl 0 0 -6 0.34 0.2 8.6 8 C8C0AC
+    cyl 0 8.6 -6 0.22 0.16 1.2 7 6A9A3A
+    fronds 0 9.9 -6 11 2.9 1.7 3E7A30
+    cyl 0 0 -6 0.37 0.36 1.1 8 F4F2EA
+    cyl 0 0 0 0.34 0.2 8.2 8 C8C0AC
+    cyl 0 8.2 0 0.22 0.16 1.2 7 6A9A3A
+    fronds 0 9.5 0 11 2.9 1.7 3E7A30
+    cyl 0 0 0 0.37 0.36 1.1 8 F4F2EA
+    cyl 0 0 6 0.34 0.2 8.6 8 C8C0AC
+    cyl 0 8.6 6 0.22 0.16 1.2 7 6A9A3A
+    fronds 0 9.9 6 11 2.9 1.7 3E7A30
+    cyl 0 0 6 0.37 0.36 1.1 8 F4F2EA
+    cyl 0 0 12 0.34 0.2 8.2 8 C8C0AC
+    cyl 0 8.2 12 0.22 0.16 1.2 7 6A9A3A
+    fronds 0 9.5 12 11 2.9 1.7 3E7A30
+    cyl 0 0 12 0.37 0.36 1.1 8 F4F2EA
+
+shape CO_TALL_MAIZE_STAND
+    # Maize higher than a car, in rows with pale tassels.
+    box -1 0.03 0 3.2 0.03 5.5 6A5030
+    box 1.6 1.0 0 0.5 1.0 5 4E8A2E
+    repeat 10 0 0 1
+    spire 1.8 1.9 -4.5 0.32 0.8 4 D8C060
+    repeat 9 0 0 1.04
+    tri 2.1 1.2 -4.6 2.6 1.6 -4.3 2.1 1.5 -4.0 6AA040
+    repeat 7 0 0 1.27
+    tri 2.1 0.6 -4.0 2.6 0.9 -4.3 2.1 0.95 -4.6 7AAA48
+    box -0.4 1.0 0 0.5 1.0 5 4E8A2E
+    repeat 10 0 0 1
+    spire -0.2 1.9 -4.5 0.32 0.8 4 D8C060
+    repeat 9 0 0 1.04
+    tri 0.1 1.2 -4.6 0.6 1.6 -4.3 0.1 1.5 -4.0 6AA040
+    repeat 7 0 0 1.27
+    tri 0.1 0.6 -4.0 0.6 0.9 -4.3 0.1 0.95 -4.6 7AAA48
+    box -2.4 1.0 0 0.5 1.0 5 4E8A2E
+    repeat 10 0 0 1
+    spire -2.2 1.9 -4.5 0.32 0.8 4 D8C060
+    repeat 9 0 0 1.04
+    tri -1.9 1.2 -4.6 -1.4 1.6 -4.3 -1.9 1.5 -4.0 6AA040
+    repeat 7 0 0 1.27
+    tri -1.9 0.6 -4.0 -1.4 0.9 -4.3 -1.9 0.95 -4.6 7AAA48
+
+shape CO_TOBACCO_DRYING_BARN
+    # An open shed under palm thatch where tobacco hangs brown to dry, young plants before it.
+    box -0.5 0.03 0 4.6 0.03 9 8A4A30
+    fronds 3 0.55 -8.2 6 0.75 0.1 74A840
+    fronds 3 0.55 -6.7 6 0.75 0.1 8AB448
+    fronds 3 0.55 -5.2 6 0.75 0.1 74A840
+    fronds 3 0.55 -3.7 6 0.75 0.1 8AB448
+    fronds 3 0.55 -2.2 6 0.75 0.1 74A840
+    fronds 3 0.55 -0.7 6 0.75 0.1 8AB448
+    fronds 3 0.55 0.8 6 0.75 0.1 74A840
+    fronds 3 0.55 2.3 6 0.75 0.1 8AB448
+    fronds 3 0.55 3.8 6 0.75 0.1 74A840
+    fronds 3 0.55 5.3 6 0.75 0.1 8AB448
+    fronds 3 0.55 6.8 6 0.75 0.1 74A840
+    fronds 3 0.55 8.3 6 0.75 0.1 8AB448
+    fronds 1.6 0.55 -8.2 6 0.75 0.1 74A840
+    fronds 1.6 0.55 -6.7 6 0.75 0.1 8AB448
+    fronds 1.6 0.55 -5.2 6 0.75 0.1 74A840
+    fronds 1.6 0.55 -3.7 6 0.75 0.1 8AB448
+    fronds 1.6 0.55 -2.2 6 0.75 0.1 74A840
+    fronds 1.6 0.55 -0.7 6 0.75 0.1 8AB448
+    fronds 1.6 0.55 0.8 6 0.75 0.1 74A840
+    fronds 1.6 0.55 2.3 6 0.75 0.1 8AB448
+    fronds 1.6 0.55 3.8 6 0.75 0.1 74A840
+    fronds 1.6 0.55 5.3 6 0.75 0.1 8AB448
+    fronds 1.6 0.55 6.8 6 0.75 0.1 74A840
+    fronds 1.6 0.55 8.3 6 0.75 0.1 8AB448
+    repeat 5 0 0 3.6
+    cyl -4.2 0 -7.2 0.12 0.12 3.8 5 6A5034
+    repeat 5 0 0 3.6
+    cyl -0.8 0 -7.2 0.12 0.12 3.8 5 6A5034
+    gable -2.5 3.8 0 2.4 8 1.8 0.5 B09450 A88848
+    repeat 16 0 0 0.95
+    box -0.75 2.5 -7.1 0.06 0.95 0.34 A8741C
+    repeat 15 0 0 0.95
+    box -0.7 2.35 -6.65 0.05 0.8 0.28 8A8A28
+    person 0.6 0 -2 0 stand man hat straw D8C080
+
+shape CO_PALAPA_BEACH_EATERY
+    # Two round roofs of palm thatch over tables, surfboards in the sand.
+    cyl -1.6 0 -7 0.12 0.1 2.7 6 8A6A44
+    cyl -1.6 0 -3 0.12 0.1 2.7 6 8A6A44
+    cyl 1.6 0 -7 0.12 0.1 2.7 6 8A6A44
+    cyl 1.6 0 -3 0.12 0.1 2.7 6 8A6A44
+    spire 0 2.6 -5 3.6 2.0 12 B89850
+    spire 0 3.5 -5 2.4 1.6 12 C8A860
+    box 0.4 0.75 -5 0.6 0.06 1.0 E8603A
+    box 0.4 0.37 -5 0.08 0.37 0.08 6A5034
+    person -0.5 0 -5.7 0 sit top tshirt E8603A
+    cyl -1.6 0 2.5 0.12 0.1 2.7 6 8A6A44
+    cyl -1.6 0 6.5 0.12 0.1 2.7 6 8A6A44
+    cyl 1.6 0 2.5 0.12 0.1 2.7 6 8A6A44
+    cyl 1.6 0 6.5 0.12 0.1 2.7 6 8A6A44
+    spire 0 2.6 4.5 3.6 2.0 12 B89850
+    spire 0 3.5 4.5 2.4 1.6 12 C8A860
+    box 0.4 0.75 4.5 0.6 0.06 1.0 2AA0A8
+    box 0.4 0.37 4.5 0.08 0.37 0.08 6A5034
+    person -0.5 0 3.8 0 sit top tshirt 2AA0A8
+    box 2.4 1.05 0 0.07 1.05 0.34 F0C040
+    box 2.4 0.95 0.9 0.07 0.95 0.3 E84878
+    tube -3 0 0 -2.1 6.5 0 0.2 6 8A7050
+    fronds -2.1 6.5 0 9 2.6 1.56 3E8A34
+
+shape CO_COCONUT_GROVE
+    # A grove of leaning coconut palms.
+    tube 0 0 -6 1.2 6.5 -6 0.22 6 9A8460
+    fronds 1.2 6.5 -6 10 3 1.8 52982E
+    blob 1.2 6.2 -6 0.42 0.36 0.42 9A7A28 plain
+    tube -2.5 0 -2 -3.1 8 -2 0.22 6 9A8460
+    fronds -3.1 8 -2 10 3 1.8 3A8A30
+    blob -3.1 7.7 -2 0.42 0.36 0.42 9A7A28 plain
+    tube 0.5 0 2.5 1.9 7.2 2.5 0.22 6 9A8460
+    fronds 1.9 7.2 2.5 10 3 1.8 3A8A30
+    blob 1.9 6.9 2.5 0.42 0.36 0.42 9A7A28 plain
+    tube -2 0 6.5 -1.5 6 6.5 0.22 6 9A8460
+    fronds -1.5 6 6.5 10 3 1.8 3A8A30
+    blob -1.5 5.7 6.5 0.42 0.36 0.42 9A7A28 plain
+    tube -4.5 0 1 -3.7 9 1 0.22 6 9A8460
+    fronds -3.7 9 1 10 3 1.8 52982E
+    blob -3.7 8.7 1 0.42 0.36 0.42 9A7A28 plain
+
+shape CO_DEEP_JUNGLE_CLUMP
+    # A dense piece of jungle: tall dark crowns, ferny palms and undergrowth.
+    tube -1 0 -6 -0.7 4.4 -5.8 0.18 5 5A4A38
+    blob -1 5.76 -7.12 3.2 2.24 3.2 1E5A2A 0.45
+    blob -0.5 6.56 -4.4 2.72 1.76 2.72 2E7030 0.45
+    tube -4 0 0 -3.7 6.05 0.2 0.18 5 5A4A38
+    blob -4 7.92 -1.4 4 3.08 4 1E5A2A 0.45
+    blob -3.5 9.02 2 3.4 2.42 3.4 2E7030 0.45
+    tube -0.5 0 5.5 -0.2 3.85 5.7 0.18 5 5A4A38
+    blob -0.5 5.04 4.52 2.8 1.96 2.8 1E5A2A 0.45
+    blob 0 5.74 6.9 2.38 1.54 2.38 2E7030 0.45
+    fronds 0.8 1.6 -3 9 2.2 1.2 4A9A38
+    cyl 0.8 0 -3 0.22 0.18 1.6 6 7A6040
+    fronds 0.8 1.6 2.5 9 2.2 1.2 4A9A38
+    cyl 0.8 0 2.5 0.22 0.18 1.6 6 7A6040
+    fronds 0.8 1.6 8 9 2.2 1.2 4A9A38
+    cyl 0.8 0 8 0.22 0.18 1.6 6 7A6040
+    blob 0 0.7 -1 1.6 1.1 2 2A6A2E 0.45
+    blob -1 0.8 4 1.8 1.2 2 357A30 0.45
+
+shape CO_RED_EARTH_BANK
+    # A cut bank of red-brown earth with the jungle hanging over its edge.
+    cliff -2 -0.5 0 3 4.2 18 B05A34 strata 3 c2 C87848 top 2E6A2C seed 11
+    tube -3.5 0 -4 -3.2 3.85 -3.8 0.18 5 5A4A38
+    blob -3.5 5.04 -4.84 2.4 1.96 2.4 1E5A2A 0.45
+    blob -3 5.74 -2.8 2.04 1.54 2.04 2E7030 0.45
+    tube -3.5 0 5 -3.2 4.4 5.2 0.18 5 5A4A38
+    blob -3.5 5.76 4.09 2.6 2.24 2.6 2A662C 0.45
+    blob -3 6.56 6.3 2.21 1.76 2.21 1E5A2A 0.45
+    blob -0.8 4 -1 1.6 0.9 2.6 2E7030 0.45
+    blob -0.8 3.8 5.5 1.4 0.8 2.2 3A7A32 0.45
+
+shape CO_RIPE_SORGHUM_BLOCK
+    # Sorghum ripe and red-brown, head by head.
+    box -0.5 0.03 0 4 0.03 5.8 8A6438
+    box 2.2 0.53 0 0.7 0.53 5.5 8A8A40
+    repeat 12 0 0 0.9
+    tbox 2.5 1.05 -5.1 0.3 0.3 2.5 1.65 -5.1 0.14 0.16 9A4A2A
+    repeat 11 0 0 0.9
+    tbox 1.9 1.05 -4.7 0.3 0.3 1.9 1.5 -4.7 0.14 0.16 B8663A
+    box -0.2 0.57 0 0.7 0.57 5.5 8A8A40
+    repeat 12 0 0 0.9
+    tbox 0.1 1.15 -5.1 0.3 0.3 0.1 1.75 -5.1 0.14 0.16 A85430
+    repeat 11 0 0 0.9
+    tbox -0.5 1.15 -4.7 0.3 0.3 -0.5 1.6 -4.7 0.14 0.16 B8663A
+    box -2.6 0.62 0 0.7 0.62 5.5 8A8A40
+    repeat 12 0 0 0.9
+    tbox -2.3 1.25 -5.1 0.3 0.3 -2.3 1.85 -5.1 0.14 0.16 8E4226
+    repeat 11 0 0 0.9
+    tbox -2.9 1.25 -4.7 0.3 0.3 -2.9 1.7 -4.7 0.14 0.16 B8663A
+
+shape CO_GULF_WIND_TURBINE
+    # A white wind turbine of the Gulf wind farms, turning.
+    cyl 0 0 0 1.1 0.55 38 10 E8ECEC
+    box 0.5 38.4 0 1.6 0.7 0.7 F0F2F2
+    cyl 0 37 0 0.1 0.1 0.1 4 F0F2F2
+    part turn 2.3 38.4 0 1 0 0 11 wind
+    at 2.3 38.4 0
+    blob 0 0 0 0.5 0.55 0.55 D8DCDC plain
+    tri 0 0.6 0 0 3.2 -1 0 17 0 F4F6F6
+    tri 0 17 0 0 3.2 -1 0 0.6 0 F4F6F6
+    tri 0 -0.3 -0.52 0 -2.47 -2.27 0 -8.5 -14.72 F4F6F6
+    tri 0 -8.5 -14.72 0 -2.47 -2.27 0 -0.3 -0.52 F4F6F6
+    tri 0 -0.3 0.52 0 -0.73 3.27 0 -8.5 14.72 F4F6F6
+    tri 0 -8.5 14.72 0 -0.73 3.27 0 -0.3 0.52 F4F6F6
+    end
+    at 0 0 0
+
+shape CO_RANCH_WINDMILL_PUMP
+    # A steel windmill pump with its round water tank and thirsty cattle.
+    tube -1.3 0 -1.3 -0.26 8 -0.26 0.09 4 8A8E94
+    tube -1.3 0 1.3 -0.26 8 0.26 0.09 4 8A8E94
+    tube 1.3 0 -1.3 0.26 8 -0.26 0.09 4 8A8E94
+    tube 1.3 0 1.3 0.26 8 0.26 0.09 4 8A8E94
+    box 0 3.2 0 0.85 0.06 0.85 8A8E94
+    box 0 5.6 0 0.55 0.06 0.55 8A8E94
+    box -1.1 8.4 0 0.9 0.6 0.05 C8402A
+    part turn 0.4 8.4 0 1 0 0 14 wind
+    at 0.4 8.4 0
+    vring 12 0.35
+    box 0 0.55 0 0.03 0.55 0.2 D8DCE0
+    vring 14 1.4
+    box 0 0 0 0.04 0.05 0.34 B8BCC0
+    end
+    at 0 0 0
+    cyl -0.5 0 4.6 2.2 2.2 1.3 14 A8ACB0
+    cyl -0.5 1.32 4.6 2.0 2.0 0.02 14 3A8AA0 water
+    animal cow 2 0 3.6 180 drink coat 8A4A2A F2EEE0
+    animal cow 1.6 0 6.4 200 stand coat E8E0D0
+
+shape CO_MESQUITE_CATTLE_PEN
+    # Thorny mesquite with cattle in its shade behind a wire fence.
+    tube -2.5 0 -6 -2.2 2.53 -5.8 0.18 5 4A3828
+    blob -2.5 3.31 -6.77 2.2 1.29 2.2 6C7B3A 0.45
+    blob -2 3.77 -4.9 1.87 1.01 1.87 7E8A48 0.45
+    tube -4 0 2 -3.7 2.97 2.2 0.18 5 4A3828
+    blob -4 3.89 1.23 2.2 1.51 2.2 6C7B3A 0.45
+    blob -3.5 4.43 3.1 1.87 1.19 1.87 7E8A48 0.45
+    tube -1.8 0 7.5 -1.5 2.2 7.7 0.18 5 4A3828
+    blob -1.8 2.88 6.73 2.2 1.12 2.2 6C7B3A 0.45
+    blob -1.3 3.28 8.6 1.87 0.88 1.87 7E8A48 0.45
+    repeat 8 0 0 2.8
+    cyl 1.8 0 -9.8 0.08 0.07 1.5 5 8A7050
+    tube 1.8 0.55 -9.8 1.8 0.55 9.8 0.02 3 9A948A
+    tube 1.8 0.95 -9.8 1.8 0.95 9.8 0.02 3 9A948A
+    tube 1.8 1.35 -9.8 1.8 1.35 9.8 0.02 3 9A948A
+    animal cow 0 0 -2.5 40 graze coat 6A3A22
+    animal cow -0.8 0 3.5 150 stand coat E8E0D0 3A2A20
+
+shape CO_ORANGE_GROVE_ROWS
+    # A grove of round orange trees full of fruit, a crate at the gate.
+    box -1.5 0.03 0 4.4 0.03 9 A07848
+    cyl 1.4 0 -6.6 0.2 0.16 1 6 6A4A30
+    blob 1.4 2.2 -6.6 1.6 1.45 1.6 2A6A2A 0.2
+    box 2.9 2.1 -6.6 0.1 0.15 0.15 F08A18
+    box 2.9 2.73 -6 0.1 0.15 0.15 F08A18
+    box 2.9 1.54 -6.9 0.1 0.15 0.15 F08A18
+    cyl 1.4 0 -2.2 0.2 0.16 1 6 6A4A30
+    blob 1.4 2.2 -2.2 1.6 1.45 1.6 2A6A2A 0.2
+    box 2.9 2.1 -2.2 0.1 0.15 0.15 F08A18
+    box 2.9 2.73 -1.6 0.1 0.15 0.15 F08A18
+    box 2.9 1.54 -2.5 0.1 0.15 0.15 F08A18
+    cyl 1.4 0 2.2 0.2 0.16 1 6 6A4A30
+    blob 1.4 2.2 2.2 1.6 1.45 1.6 2A6A2A 0.2
+    box 2.9 2.1 2.2 0.1 0.15 0.15 F08A18
+    box 2.9 2.73 2.8 0.1 0.15 0.15 F08A18
+    box 2.9 1.54 1.9 0.1 0.15 0.15 F08A18
+    cyl 1.4 0 6.6 0.2 0.16 1 6 6A4A30
+    blob 1.4 2.2 6.6 1.6 1.45 1.6 2A6A2A 0.2
+    box 2.9 2.1 6.6 0.1 0.15 0.15 F08A18
+    box 2.9 2.73 7.2 0.1 0.15 0.15 F08A18
+    box 2.9 1.54 6.3 0.1 0.15 0.15 F08A18
+    cyl -2.2 0 -5.1 0.2 0.16 1 6 6A4A30
+    blob -2.2 2.2 -5.1 1.6 1.45 1.6 2A6A2A 0.2
+    box -0.7 2.1 -5.1 0.1 0.15 0.15 F08A18
+    box -0.7 2.73 -4.5 0.1 0.15 0.15 F08A18
+    box -0.7 1.54 -5.4 0.1 0.15 0.15 F08A18
+    cyl -2.2 0 -0.7 0.2 0.16 1 6 6A4A30
+    blob -2.2 2.2 -0.7 1.6 1.45 1.6 2A6A2A 0.2
+    box -0.7 2.1 -0.7 0.1 0.15 0.15 F08A18
+    box -0.7 2.73 -0.1 0.1 0.15 0.15 F08A18
+    box -0.7 1.54 -1 0.1 0.15 0.15 F08A18
+    cyl -2.2 0 3.7 0.2 0.16 1 6 6A4A30
+    blob -2.2 2.2 3.7 1.6 1.45 1.6 2A6A2A 0.2
+    box -0.7 2.1 3.7 0.1 0.15 0.15 F08A18
+    box -0.7 2.73 4.3 0.1 0.15 0.15 F08A18
+    box -0.7 1.54 3.4 0.1 0.15 0.15 F08A18
+    cyl -2.2 0 8.1 0.2 0.16 1 6 6A4A30
+    blob -2.2 2.2 8.1 1.6 1.45 1.6 2A6A2A 0.2
+    box -0.7 2.1 8.1 0.1 0.15 0.15 F08A18
+    box -0.7 2.73 8.7 0.1 0.15 0.15 F08A18
+    box -0.7 1.54 7.8 0.1 0.15 0.15 F08A18
+    box 3.6 0.3 -1 0.45 0.3 0.6 E8A018
+    box 3.6 0.75 -1 0.4 0.15 0.55 F08A18
+
+shape CO_HIGH_DUNE_FLANK
+    # A high dune whose flank comes down to the road.
+    dune -6 -3 0 30 17 56 F0C478 c2 D09858 seed 5
+
+shape CO_TWIN_DUNE_CREST
+    # Two sharp dune crests, one behind the other.
+    dune 4 -3 -10 24 11 40 F2CA80 c2 D4A060 seed 21
+    dune -12 -3 14 30 22 52 E8B86C c2 C48C50 seed 33
+
+shape CO_OASIS_DATE_GROVE
+    # Date palms and wide huarangos on the floor of the oasis.
+    tube 0 0 -6 0 8 -6 0.3 6 8A6A44
+    fronds 0 8 -6 12 3.2 1.92 5A8A40
+    blob 0.4 7.4 -5.7 0.3 0.6 0.3 C87820 plain
+    tube -2 0 0.5 -2 9.5 0.5 0.3 6 8A6A44
+    fronds -2 9.5 0.5 12 3.2 1.92 5A8A40
+    blob -1.6 8.9 0.8 0.3 0.6 0.3 C87820 plain
+    tube 0.5 0 6 0.5 7 6 0.3 6 8A6A44
+    fronds 0.5 7 6 12 3.2 1.92 5A8A40
+    blob 0.9 6.4 6.3 0.3 0.6 0.3 C87820 plain
+    tube -4.5 0 -2 -4.2 3.3 -1.8 0.18 5 6A4A30
+    blob -4.5 4.32 -2.98 2.8 1.68 2.8 6A8A38 0.45
+    blob -4 4.92 -0.6 2.38 1.32 2.38 7A9A40 0.45
+    tube -3 0 8.5 -2.7 2.75 8.7 0.18 5 6A4A30
+    blob -3 3.6 7.66 2.4 1.4 2.4 5A7A30 0.45
+    blob -2.5 4.1 9.7 2.04 1.1 2.04 6A8A38 0.45
+
+shape CO_ADOBE_WALLED_VINEYARD
+    # An adobe wall with the vine arbour of a pisco grower behind it.
+    box 1.6 0.9 0 0.3 0.9 9 C89058
+    box 1.6 1.86 0 0.4 0.08 9.1 D8A870
+    repeat 7 0 0 3
+    box 1.62 1.0 -9 0.38 1.1 0.3 B87C48
+    repeat 7 0 0 2.9
+    cyl -0.6 0 -8.7 0.07 0.07 2.4 5 7A5A3A
+    box -0.6 2.35 0 0.75 0.28 9 5A8A30
+    repeat 9 0 0 2.1
+    blob 0 2.0 -8.4 0.2 0.32 0.2 5A2A6A plain
+    repeat 7 0 0 2.9
+    cyl -2.6 0 -8.7 0.07 0.07 2.4 5 7A5A3A
+    box -2.6 2.35 0 0.75 0.28 9 5A8A30
+    repeat 9 0 0 2.1
+    blob -2 2.0 -8.4 0.2 0.32 0.2 5A2A6A plain
+
+shape CO_DUNE_BUGGY_RIDE
+    # Two sand buggies with flags climbing a dune.
+    dune -4 -2.5 0 20 9 30 F0C478 c2 D09858 seed 8
+    box -1.0 5.15 -4 0.8 0.3 1.5 D82818
+    box -1.0 5.6 -2.8 0.6 0.18 0.4 D82818
+    tyre -1.95 4.4 -5.1 0.55 0.4 9
+    tyre -1.95 4.4 -2.9 0.55 0.4 9
+    tube -1.71 5.4 -4.9 -1.57 6.6 -4.4 0.06 4 2A2A30
+    tube -1.57 6.6 -4.4 -1.57 6.6 -3.5 0.06 4 2A2A30
+    tyre -0.05 4.4 -5.1 0.55 0.4 9
+    tyre -0.05 4.4 -2.9 0.55 0.4 9
+    tube -0.29 5.4 -4.9 -0.43 6.6 -4.4 0.06 4 2A2A30
+    tube -0.43 6.6 -4.4 -0.43 6.6 -3.5 0.06 4 2A2A30
+    person -1 5 -4 90 sit seat 0.4 helmet F4F4F0
+    tube -1 5.5 -5.4 -1 8.2 -5.7 0.03 3 4A4A50
+    tri -1 8.2 -5.7 -1 7.7 -5.65 -1 7.95 -6.6 E86A18
+    box -1.0 3.35 6 0.8 0.3 1.5 F0B010
+    box -1.0 3.8 7.2 0.6 0.18 0.4 F0B010
+    tyre -1.95 2.6 4.9 0.55 0.4 9
+    tyre -1.95 2.6 7.1 0.55 0.4 9
+    tube -1.71 3.6 5.1 -1.57 4.8 5.6 0.06 4 2A2A30
+    tube -1.57 4.8 5.6 -1.57 4.8 6.5 0.06 4 2A2A30
+    tyre -0.05 2.6 4.9 0.55 0.4 9
+    tyre -0.05 2.6 7.1 0.55 0.4 9
+    tube -0.29 3.6 5.1 -0.43 4.8 5.6 0.06 4 2A2A30
+    tube -0.43 4.8 5.6 -0.43 4.8 6.5 0.06 4 2A2A30
+    person -1 3.2 6 90 sit seat 0.4 helmet F4F4F0
+    tube -1 3.7 4.6 -1 6.4 4.3 0.03 3 4A4A50
+    tri -1 6.4 4.3 -1 5.9 4.35 -1 6.15 3.4 E86A18
+
+shape CO_ROYAL_PALM_PAIR
+    # Two royal palms with whitewashed feet at the end of a field.
+    tube 0 0 -1.2 0 8.6 -1.2 0.3 6 C8C0AC
+    fronds 0 8.6 -1.2 11 2.9 1.74 3E7A30
+    tube -0.6 0 1.4 -0.6 7.4 1.4 0.28 6 C8C0AC
+    fronds -0.6 7.4 1.4 11 2.6 1.56 4A8A34
+    cyl 0 0 -1.2 0.34 0.33 1.1 8 F4F2EA
+    cyl -0.6 0 1.4 0.32 0.31 1.1 8 F4F2EA
+
+shape CO_TOMATO_CRATE_PICKUP
+    # A pickup loaded high with crates at the field gate.
+    car 0 0 0 0 pickup D8402A
+    box 0 1.15 -1.2 0.75 0.16 0.9 E8B820
+    box 0 1.5 -1.2 0.75 0.16 0.9 C8301E
+    box 0 1.85 -1.2 0.75 0.16 0.9 E8B820
+    person 1.6 0 -1.6 -90 stand man top tshirt F2F0E8 hat cap 2A6A3A
+    box 1.5 0.2 0.6 0.4 0.2 0.3 E8B820
+    box 1.5 0.6 0.6 0.4 0.18 0.3 C8301E
+
+shape CO_LEANING_COCONUT_PAIR
+    # Two leaning coconut palms over the undergrowth.
+    tube 0 0 -1 0.9 7.5 -1 0.22 6 9A8460
+    fronds 0.9 7.5 -1 10 3 1.8 3A8A30
+    tube -0.8 0 1 -1.5 6 1 0.2 6 9A8460
+    fronds -1.5 6 1 10 2.7 1.62 52982E
+    blob 0.9 7.2 -1 0.42 0.36 0.42 9A7A28 plain
+    blob 0.4 0.6 0.6 1.0 0.8 1.2 2A6A2E 0.45
+
+shape CO_TOBACCO_LEAF_RACK
+    # A roofed rack of poles hung with tobacco leaves.
+    cyl 0 0 -2.2 0.11 0.11 3.2 6 6A5034
+    cyl 0 0 2.2 0.11 0.11 3.2 6 6A5034
+    tube 0 3.1 -2.3 0 3.1 2.3 0.07 5 6A5034
+    tube 0 1.9 -2.3 0 1.9 2.3 0.05 4 6A5034
+    repeat 11 0 0 0.4
+    box 0.02 2.55 -2 0.04 0.52 0.14 A8741C
+    repeat 10 0 0 0.4
+    box 0.06 1.4 -1.8 0.04 0.46 0.14 8A8A28
+    gable 0 3.3 0 0.9 2.5 0.8 0.2 B09450 A88848
+
+shape CO_SHADE_MESQUITE
+    # A spreading mesquite with a cow in its shade.
+    tube 0 0 0 0.3 2.64 0.2 0.18 5 4A3828
+    blob 0 3.46 -0.8 2.3 1.34 2.3 6C7B3A 0.45
+    blob 0.5 3.94 1.15 1.95 1.06 1.95 7E8A48 0.45
+    animal cow 1.0 0 -0.6 100 stand coat 6A3A22

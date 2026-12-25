@@ -1826,3 +1826,5 @@ stony barley | place:MAESTRAZGO | 5-7 | barley | 0.3
 stubble of the hill fields | place:MAESTRAZGO | 8-10 | stubble | 0.3
 ploughed red earth | place:MAESTRAZGO | 11-4 | ploughed | 0.3
 hill almonds | place:MAESTRAZGO | 2-3 | almond_blossom | 0.15
+# --- Open country (package 112)
+henequen | place:YUCATAN | all | sisal | 0.6
