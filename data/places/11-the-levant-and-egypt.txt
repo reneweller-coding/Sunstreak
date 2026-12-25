@@ -48,6 +48,13 @@ place DEAD_SEA | DEAD SEA | JORDAN | HAZE
     p COTTAGE 0.006 14 90
     c E4DCC8 8A8478
     scatter LAUNDRY_LINES 0.003 8 30 1 1
+    # --- Own L5
+    landmark OW_POTASH_WORKS 80 140
+    landmark OW_SALT_PILLAR 60 100
+    scatter OW_SALT_MUSHROOMS 0.0216 10 35
+    scatter OW_BANANA_PLOT 0.0144 11 30
+    scatter OW_GHOR_TOMATOES 0.009 8 11
+    scatter OW_MUD_BATHERS 0.0072 10 18
 
 place GIZA | GIZA PLATEAU | EGYPT | DESERT | GIZA
     local الجيزة
@@ -62,6 +69,15 @@ place GIZA | GIZA PLATEAU | EGYPT | DESERT | GIZA
     p FLAT_HOUSE 0.01 10 80
     c C8B090 8A6A4A
     landmark SPHINX 40 80
+    # --- Own L5
+    landmark OW_CAP_PYRAMID 190 260
+    landmark OW_MASTABAS 45 90
+    once 2
+    landmark OW_QUEENS_PYRAMIDS 70 130
+    once 2
+    scatter OW_SADDLED_CAMEL 0.018 9 25
+    scatter OW_CALECHE 0.009 8 10
+    scatter OW_PYRAMID_STALL 0.0108 8 12
 
 place NILE_VALLEY | NILE VALLEY | EGYPT | NOON | MINYA
     local وادي النيل
@@ -82,6 +98,15 @@ place NILE_VALLEY | NILE VALLEY | EGYPT | NOON | MINYA
     c C8A880 6A6A70
     p COW 0.02 8 60
     v 2
+    # --- Own L5
+    landmark OW_BENI_HASAN 130 200
+    landmark OW_DOMED_CEMETERY 90 150
+    once 2
+    landmark OW_SUGAR_MILL 100 170
+    scatter OW_CANE_CART 0.0108 8 11
+    scatter OW_GAMOUSA 0.0126 10 30
+    scatter OW_NILE_FERRY 0.0054 16 30
+    scatter OW_CLAMP_KILN 0.009 14 50
 
 place WHITE_DESERT | WHITE DESERT | EGYPT | DESERT | NEW VALLEY
     local الصحراء البيضاء
@@ -94,6 +119,13 @@ place WHITE_DESERT | WHITE DESERT | EGYPT | DESERT | NEW VALLEY
     p ROCK 0.03 3 60
     p DUNE 0.01 30 200
     c E8D8B8
+    # --- Own L5
+    landmark OW_MUSHROOM_ROCKS 25 55
+    once 3
+    landmark OW_CRYSTAL_ARCH 60 110
+    scatter OW_CHALK_TENTS 0.03 12 90
+    scatter OW_SAFARI_NIGHT 0.0072 14 40
+    scatter OW_LONE_ACACIA 0.009 12 50
 
 place CEDARS | CEDAR MOUNTAINS | LEBANON | ALPINE
     local الأرز
@@ -109,3 +141,11 @@ place CEDARS | CEDAR MOUNTAINS | LEBANON | ALPINE
     c E0D8C0 A8583A
     p CHURCH 0.003 30 150
     c D8CCB0 8A6A50
+    # --- Own L5
+    landmark OW_ANCIENT_CEDAR 18 60
+    once 6
+    landmark OW_BSHARRI_CHURCH 60 120
+    landmark OW_CLIFF_CONVENT 100 160
+    scatter OW_APPLE_ORCHARD 0.018 10 35
+    scatter OW_APPLE_STALL 0.009 8 11
+    scatter OW_SKI_SIGN_POSTS 0.0126 8 14

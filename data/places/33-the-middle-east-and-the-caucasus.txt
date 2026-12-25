@@ -123,6 +123,15 @@ place BETHLEHEM | BETHLEHEM HILLS | PALESTINE | GOLDEN
     p CHURCH 0.004 30 150
     c E8DCC0 6A6A6A
     p CYPRESS 0.04 4 60
+    # --- Own L5
+    landmark OW_HERODIUM 160 220
+    landmark OW_DESERT_MONASTERY 90 150
+    landmark OW_SOLOMON_POOL 35 70
+    once 2
+    scatter OW_BATTIR_SPRING 0.009 10 25
+    scatter OW_VINE_STONES 0.0216 9 30
+    scatter OW_OLIVEWOOD_STALL 0.0072 8 11
+    scatter OW_OLD_OLIVE 0.018 9 40
 
 place PALMYRA | PALMYRA | SYRIA | DESERT
     local تدمر
@@ -249,6 +258,14 @@ place DARVAZA | DARVAZA | TURKMENISTAN | NIGHT | AHAL
     p SHRUB 0.12 2 60
     c 5A5A40
     p CAMEL 0.006 10 80
+    # --- Own L5
+    landmark OW_WATER_CRATER 70 120
+    landmark OW_SMALL_FLAME_CRATER 50 100
+    once 2
+    scatter OW_SAXAUL 0.03 9 70
+    scatter OW_TURKMEN_OY 0.0108 14 55
+    scatter OW_KARAKUM_WELL 0.009 12 40
+    scatter OW_BRUSH_PEN 0.009 14 45
 
 place BAND_E_AMIR | BAND-E AMIR | AFGHANISTAN | ALPINE | BAMIYAN
     local بند امیر

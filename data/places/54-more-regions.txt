@@ -216,6 +216,15 @@ place ARKHANGELSK | WHITE SEA | RUSSIA | OVERCAST | NORTHWEST RUSSIA
     c 6A5A40 3A3A30
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    # --- Own L5
+    landmark OW_POMOR_WINDMILL 60 110
+    once 3
+    landmark OW_NORTH_HOUSE 40 90
+    once 4
+    scatter OW_KOSOY_FENCE 0.03 8 14
+    scatter OW_RAISED_BARN 0.0144 12 40
+    scatter OW_TIMBER_STACKS 0.0108 12 45
+    scatter OW_KARBAS 0.0108 9 30
 
 place MANPUPUNER | MAN-PUPU-NYOR | RUSSIA | ALPINE | NORTHWEST RUSSIA
 park tundra
@@ -619,6 +628,14 @@ place SIWA | SIWA OASIS | EGYPT | DESERT | MATROUH
     c C8A070
     p DUNE 0.02 40 250
     c E8C078
+    # --- Own L5
+    landmark OW_SHALI_FORT 80 140
+    landmark OW_MOUNTAIN_OF_DEAD 100 160
+    landmark OW_SALT_LAKE 20 50
+    once 4
+    scatter OW_KERSHEF_WALL 0.0216 9 18
+    scatter OW_SIWA_KARETTA 0.009 8 11
+    scatter OW_SALT_BRICKS 0.0144 9 25
 
 place PUDUCHERRY | PUDUCHERRY | INDIA | NOON | PUDUCHERRY
     town

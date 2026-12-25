@@ -145,6 +145,15 @@ place CARPATHIANS_UA | CARPATHIANS | UKRAINE | MIST | ZAKARPATTIA
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
     p COTTAGE 0.01 8 60
+    # --- Own L5
+    landmark OW_HUTSUL_GRAZHDA 35 80
+    once 3
+    landmark OW_HUTSUL_BELLTOWER 50 110
+    once 3
+    scatter OW_OBORIH 0.0162 10 40
+    scatter OW_TALL_HAYSTACKS 0.0144 12 55
+    scatter OW_VORYNNIA 0.0288 8 14
+    scatter OW_TREMBITA 0.0054 9 16
 
 place KYIV | KYIV | UKRAINE | MORNING | KYIV
     town

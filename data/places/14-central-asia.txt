@@ -72,3 +72,12 @@ place PAMIR_HIGHWAY | PAMIR HIGHWAY | TAJIKISTAN | ALPINE
     p YAK 0.02 10 100
     p ADOBE 0.006 15 80
     c B8A080 9A8A70
+    # --- Own L5
+    landmark OW_BASH_GUMBEZ 60 110
+    once 2
+    landmark OW_KYRGYZ_MAZARS 40 90
+    once 3
+    scatter OW_PAMIR_YURT 0.0162 14 50
+    scatter OW_HORN_CAIRN 0.0108 9 18
+    scatter OW_TERESKEN_STACK 0.0144 10 30
+    scatter OW_CONTAINER_SHOPS 0.0054 11 18

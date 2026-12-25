@@ -169,6 +169,15 @@ place KARELIA | KIZHI | RUSSIA | MIST | NORTHWEST RUSSIA
     landmark KIZHI 60 100
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    # --- Own L5
+    landmark OW_ZAONEZHYE_CHAPEL 40 90
+    once 3
+    landmark OW_POMOR_WINDMILL 60 120
+    once 2
+    scatter OW_HAY_PRJASLO 0.0216 9 35
+    scatter OW_LOG_BOATSHED 0.0144 10 30
+    scatter OW_WASH_JETTY 0.0144 9 24
+    scatter OW_KOSOY_FENCE 0.0252 8 14
 
 place MURMANSK | TERIBERKA | RUSSIA | ARCTIC | NORTHWEST RUSSIA
     local ТЕРИБЕРКА
@@ -184,6 +193,15 @@ place MURMANSK | TERIBERKA | RUSSIA | ARCTIC | NORTHWEST RUSSIA
     p SHIP 0.003 30 150
     p REINDEER 0.01 15 100
     p CABIN 0.01 8 60
+    # --- Own L5
+    landmark OW_STEEL_WRECKS 40 90
+    once 3
+    landmark OW_DINO_EGGS 30 70
+    once 3
+    scatter OW_STOCKFISH_RACK 0.018 10 35
+    scatter OW_SNOW_FENCE 0.0216 8 20
+    scatter OW_SEID 0.0126 12 50
+    scatter OW_KARBAS 0.0108 10 30
 
 place KALININGRAD | AMBER COAST | RUSSIA | OVERCAST | NORTHWEST RUSSIA
     local КАЛИНИНГРАД
@@ -200,6 +218,15 @@ place KALININGRAD | AMBER COAST | RUSSIA | OVERCAST | NORTHWEST RUSSIA
     c E8E0D0 8A4A3A
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    # --- Own L5
+    landmark OW_PRUSSIAN_WATERTOWER 80 140
+    once 2
+    landmark OW_ORDER_RUIN 70 130
+    landmark OW_DANCING_PINES 20 50
+    once 4
+    scatter OW_LIME_ALLEY 0.0288 8 9
+    scatter OW_BRUSH_FENCES 0.0144 12 40
+    scatter OW_AMBER_STALL 0.009 8 11
 
 place SOCHI | SOCHI | RUSSIA | NOON | SOUTHERN RUSSIA
     town

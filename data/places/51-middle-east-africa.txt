@@ -34,6 +34,13 @@ place ALULA | ALULA | SAUDI ARABIA | GOLDEN | MEDINA
     p DATE_PALM 0.04 4 60
     landmark HEGRA_TOMB 60 100
     p ADOBE 0.01 8 60
+    # --- Own L5
+    landmark OW_JABAL_ALFIL 110 180
+    landmark OW_MARAYA 100 160
+    landmark OW_DADAN_TOMBS 80 130
+    landmark OW_OLD_TOWN_FORT 50 100
+    scatter OW_ORANGE_GROVE 0.0162 11 35
+    scatter OW_INSCRIPTION_ROCK 0.0126 10 30
 
 place ASIR | ASIR MOUNTAINS | SAUDI ARABIA | MIST | ASIR
     local عسير
@@ -85,6 +92,12 @@ place PERSEPOLIS | PERSEPOLIS | IRAN | DESERT | FARS
     c 8A8A60
     landmark PERSEPOLIS 60 100
     p ADOBE 0.01 8 60
+    # --- Own L5
+    landmark OW_NAQSH_TOMBS 110 180
+    landmark OW_KABA_ZARTOSHT 50 100
+    scatter OW_QASHQAI_CAMP 0.0108 16 55
+    scatter OW_DOUBLE_CAPITAL 0.0108 10 25
+    scatter OW_COLUMN_DRUMS 0.0216 9 30
 
 place TEHRAN | TEHRAN | IRAN | HAZE | TEHRAN
     peak cone 20 16 9 5E5E80 F4F6FA 0.55
@@ -204,6 +217,13 @@ place SINAI | MOUNT SINAI | EGYPT | GOLDEN | SOUTH SINAI
     p FORT 0.002 100 250
     c C8A880 8A7A60
     p HUT 0.003 15 80
+    # --- Own L5
+    landmark OW_ST_CATHERINE 80 130
+    landmark OW_NAWAMIS 40 90
+    once 2
+    scatter OW_WALLED_GARDEN 0.0108 14 40
+    scatter OW_GRANITE_HEAP 0.0288 10 60
+    scatter OW_CRYSTAL_STALL 0.0072 8 11
 
 place ALEXANDRIA | ALEXANDRIA | EGYPT | NOON | ALEXANDRIA
     town
@@ -253,6 +273,15 @@ place MZAB | MZAB VALLEY | ALGERIA | DESERT | GHARDAIA
     pastel
     p MOSQUE 0.004 40 150
     p DATE_PALM 0.08 4 80
+    # --- Own L5
+    landmark OW_MZAB_KSAR 130 200
+    once 2
+    landmark OW_MZAB_MINARET 60 110
+    once 2
+    scatter OW_DRAW_RAMP_WELL 0.0126 13 40
+    scatter OW_CARPET_WALL 0.0108 8 14
+    scatter OW_MZAB_GRAVES 0.0072 14 40
+    scatter OW_WATER_COMB 0.0126 10 25
 
 place LEPTIS_MAGNA | LEPTIS MAGNA | LIBYA | NOON | MURQUB
     local لبدة
@@ -266,6 +295,15 @@ place LEPTIS_MAGNA | LEPTIS MAGNA | LIBYA | NOON | MURQUB
     p DATE_PALM 0.03 4 60
     landmark TRIUMPHAL_ARCH 40 70 0.6
     p ADOBE 0.01 8 60
+    # --- Own L5
+    landmark OW_ROMAN_THEATRE 60 110
+    landmark OW_ROMAN_MARKET 40 80
+    once 2
+    landmark OW_ROMAN_PHAROS 80 140
+    scatter OW_FALLEN_MARBLE 0.0216 9 30
+    scatter OW_GORGON_BLOCK 0.0072 9 18
+    scatter OW_AMPHORAE 0.0144 8 16
+    scatter OW_OLD_OLIVE 0.018 10 45
 
 place KHARTOUM | KHARTOUM | SUDAN | DESERT | KHARTOUM
     town
@@ -345,6 +383,15 @@ place RICHAT | EYE OF THE SAHARA | MAURITANIA | DESERT | ADRAR
     c B88A5A
     p DUNE 0.02 30 250
     c E8C080
+    # --- Own L5
+    landmark OW_RING_RIDGE 90 170
+    once 4
+    landmark OW_OUADANE_KSOUR 80 140
+    landmark OW_TUMULI 20 60
+    once 4
+    scatter OW_QUARTZITE_PLATES 0.03 9 60
+    scatter OW_STONE_CIRCLES 0.0108 10 35
+    scatter OW_KHAIMA 0.0072 14 45
 
 place LALIBELA | LALIBELA | ETHIOPIA | MORNING | AMHARA
     local ላሊበላ
