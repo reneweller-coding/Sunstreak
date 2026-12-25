@@ -17,13 +17,16 @@ place BAZARUTO | BAZARUTO | MOZAMBIQUE | TROPICAL | INHAMBANE
     road C8B898 C8B898
     sand
     posts 0
-    p DUNE 0.05 3 11 0.6 1.0
-    c F4ECDC
+    p DUNE 0.03 14 60 0.3 0.5
+    c E8D4AC
     p PALM 0.2 2 11
     p SAILBOAT 0.03 40 200
     c F0ECE0 F0ECE0
     floating
     p HUT 0.01 3 11
+    landmark OW_BZ_GREAT_DUNE 80 180
+    once 3
+    landmark OW_BZ_LIGHTHOUSE 60 120
 
 place LAKE_MALAWI | LAKE MALAWI | MALAWI | TROPICAL
     sea 1 0 -3
@@ -105,8 +108,6 @@ place CHAMAREL | CHAMAREL | MAURITIUS | TROPICAL
     hills 30 14 -10
     drive 2 0.4 0.95 12
     bends 0.65 0.55 0.6
-    p BADLAND 0.01 20 80 0.4 0.6
-    c C87850 8A5A8A
     p WATERFALL 0.003 60 200 0.6 0.8
     v 1
     p PALM 0.1 3 60
@@ -114,6 +115,9 @@ place CHAMAREL | CHAMAREL | MAURITIUS | TROPICAL
     c E8C890 C83A2A
     pastel
     p JUNGLE_TREE 0.08 10 150
+    landmark OW_SEVEN_EARTHS 60 100
+    once 2
+    landmark OW_MU_RUM_HOUSE 60 130
 
 place KARTHALA | GRANDE COMORE | COMOROS | TROPICAL
     peak broad -10 30 10 423E46 FFFFFF 1 smoke
@@ -149,6 +153,7 @@ place CHAPMANS_PEAK | CHAPMANS PEAK | SOUTH AFRICA | NOON | WESTERN CAPE
     p PEAK 0.006 150 350 0.7 1.0
     c 8A8070 8A8070
     p ROCK 0.1 3 40
+    landmark OW_CK_LEOPARD 60 66
 
 place GARDEN_ROUTE | GARDEN ROUTE | SOUTH AFRICA | MORNING | WESTERN CAPE
     sea 0 1 -20
@@ -166,6 +171,9 @@ place GARDEN_ROUTE | GARDEN ROUTE | SOUTH AFRICA | MORNING | WESTERN CAPE
     p LIGHTHOUSE 0.003 30 120
     p SAILBOAT 0.01 60 250
     floating
+    landmark OW_GR_BIG_TREE 60 80
+    once 2
+    landmark OW_GR_HANGING_BRIDGE 60 80
 
 place KRUGER | KRUGER | SOUTH AFRICA | GOLDEN | MPUMALANGA
 park savanna
@@ -228,3 +236,5 @@ roam oryx 3 7 18 65 graze 2
     scatter WL_OSTRICH_CHICKS 0.008 11 35 1.1 1.3
     scatter WL_SPRINGBOK 0.01 13 40 1.1 1.3
     scatter WL_LIONESS_CUBS 0.006 10 30 1.1 1.3
+landmark OW_ET_NAMUTONI 70 130
+landmark OW_ET_STONE_TOWER 60 110

@@ -19,6 +19,9 @@ place RWANDA_HILLS | THOUSAND HILLS | RWANDA | MIST
     p TEA_ROW 0.2 6 30 1 1
     p COTTAGE 0.015 10 70
     c C08A60 8A8A90
+    landmark OW_RW_ROYAL_HOUSE 60 90
+    landmark OW_RW_WASHING_STATION 60 110
+    once 3
 
 place ETHIOPIAN_HIGHLANDS | ETHIOPIAN HIGHLANDS | ETHIOPIA | MORNING | AMHARA
     land 8AA050 7E944A 9A9A62
@@ -134,6 +137,7 @@ roam impala 5 12 15 55 run 1
     scatter WL_BUFFALO_BIRDS 0.008 13 40 1.1 1.3
     scatter WL_ZEBRA_GNU 0.011 10 30 1.1 1.3
     scatter WL_OSTRICH_CHICKS 0.007 11 35 1.1 1.3
+    landmark OW_KM_GATE 60 68
 
 place ZANZIBAR | ZANZIBAR | TANZANIA | TROPICAL | ZANZIBAR
     island ZANZIBAR
@@ -200,6 +204,8 @@ roam warthog 2 5 15 45 run 1
     scatter WL_GIRAFFE_ACACIA 0.01 14 30 1.1 1.3
     scatter WL_BUFFALO_BIRDS 0.008 11 35 1.1 1.3
     scatter WL_BABOONS_ROCK 0.008 13 40 1.1 1.3
+landmark OW_MF_FERRY 60 100
+landmark OW_MF_TOP_RAIL 60 90
 
 place TANGANYIKA | LAKE TANGANYIKA | BURUNDI | HAZE
     sea 0 1 -6
@@ -236,6 +242,8 @@ place SUDD | SUDD | SOUTH SUDAN | HAZE | JONGLEI
     p HUT 0.02 8 60
     p ACACIA 0.02 10 120
     p PALM 0.03 6 80
+    landmark OW_SD_CATTLE_CAMP 60 90
+    once 3
 
 place ERITREAN_HIGHLANDS | ASMARA ROAD | ERITREA | ALPINE
     local ኣስመራ
@@ -325,3 +333,6 @@ roam ostrich 2 4 15 60 run 1
     scatter WL_BUFFALO_BIRDS 0.011 10 30 1.1 1.3
     scatter WL_LIONESS_CUBS 0.008 11 35 1.1 1.3
     scatter WL_OSTRICH_CHICKS 0.008 13 40 1.1 1.3
+landmark OW_NG_LERAI 60 110
+once 3
+landmark OW_NG_OLDUPAI 60 80
