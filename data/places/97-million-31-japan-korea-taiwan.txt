@@ -3,7 +3,11 @@
 place HAMAMATSU | HAMAMATSU | JAPAN | NIGHT | CHUBU
     local 浜松
     town
-    land 7E9258 748850 88946A
+    land 8A9A5A 7E8A50 98A468
+    sea 1 0 -2
+    fresh
+    water 4A8AA0 0.85
+    ranges 4A6456 8496AC 5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,14 +15,24 @@ place HAMAMATSU | HAMAMATSU | JAPAN | NIGHT | CHUBU
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
+    p GLASS_TOWER 0.008 40 200
+    c 8AA0B8
+    p PINE 0.022 3 40
+    c 2E5438
+    p BROADLEAF 0.03 3 40
     c 5E9440
+    landmark FL_HAMAMATSU_CASTLE 34 52
+    once 3
+    landmark FL_HAMAMATSU_GIANT_KITE 14 30
+    once 5
 
 place SHIZUOKA | SHIZUOKA | JAPAN | MORNING | CHUBU
     peak cone 14 18 10 5A6480 F4F6FA 0.45
     local 静岡
     town
-    land 7E9258 748850 88946A
+    land 6E8E46 5E7E3C 7E9C50
+    hills 6 6 6
+    ranges 3E5E3C 7A90A0 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -26,13 +40,26 @@ place SHIZUOKA | SHIZUOKA | JAPAN | MORNING | CHUBU
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.03 3 40
+    c 3E7A2E
+    p PINE 0.012 3 40
+    c 2E5436
+    scatter TEA_FROST_FANS 0.001 14 50
+    landmark FL_SHIZUOKA_TEA_HILL 20 34
+    once 5
+    landmark FL_SHIZUOKA_TOSHOGU 26 44
+    once 3
+    landmark FL_SHIZUOKA_TORO_STOREHOUSE 18 34
+    once 3
 
 place KITAKYUSHU | KITAKYUSHU | JAPAN | GOLDEN | KYUSHU
     local 北九州
     town
-    land 7E9258 748850 88946A
+    land 848E6A 747C5C 90987A
+    sea 0 1 -2
+    water 2E5E7A 0.9
+    hills 6 6 8
+    ranges 46584C 7A8AA0 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -40,14 +67,23 @@ place KITAKYUSHU | KITAKYUSHU | JAPAN | GOLDEN | KYUSHU
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.02 40 180
+    c C8C4BC
+    p BROADLEAF 0.025 3 40
+    c 527A38
+    landmark FL_KITAKYUSHU_BLAST_FURNACE 30 50
+    once 4
+    landmark FL_KITAKYUSHU_OLD_CUSTOMS 20 34
+    once 3
+    landmark FL_KITAKYUSHU_STREAM_MARKET 9 16
+    once 4
 
 place KUMAMOTO | KUMAMOTO | JAPAN | HAZE | KYUSHU
     peak massif 16 22 7 5E6658 F4F6FA 1 smoke
     local 熊本
     town
-    land 7E9258 748850 88946A
+    land 7A9048 6A8040 8A9C54
+    ranges 4E6450 8696A8 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -56,26 +92,49 @@ place KUMAMOTO | KUMAMOTO | JAPAN | HAZE | KYUSHU
     c E0C8A0 9A5A3A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 2E6A2C
+    p PINE 0.008 3 40
+    c 2E5236
+    landmark FL_KUMAMOTO_CASTLE 38 56
+    once 5
+    landmark FL_KUMAMOTO_SUIZENJI_GARDEN 18 32
+    once 3
+    landmark FL_KUMAMOTO_UTO_TURRET 24 40
+    once 3
 
 place NAHA | NAHA | JAPAN | NOON | KYUSHU
     local 那覇
     town
-    land 7E9258 748850 88946A
+    land A8A070 8E9458 BCAC80
+    sea 1 0 -2
+    water 2AA0B0 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8E0D0 B8503A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.012 40 180
+    c E0DCD0
+    p PALM 0.025 3 40
+    c 3E8A34
+    p BROADLEAF 0.02 3 40
+    c 2E6A2A
+    scatter SHISA_GATE 0.002 3 10
+    landmark FL_NAHA_SHURI_PALACE 34 48
+    once 3
+    landmark FL_NAHA_SHUREI_GATE 12 20
+    once 3
+    landmark FL_NAHA_CORAL_WALL 8 16
+    once 5
 
 place GWANGJU | GWANGJU | SOUTH KOREA | DUSK
     local 광주
     town
-    land 7E9258 748850 88946A
+    land 8E9850 7C8844 9CA45C
+    hills 10 6 8
+    ranges 46603E 7E8EA4 10
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -83,5 +142,14 @@ place GWANGJU | GWANGJU | SOUTH KOREA | DUSK
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.03 40 180
+    c E8E4DC
+    p BROADLEAF 0.04 3 40
+    c 668C30
+    scatter ONGGI_JARS 0.0015 4 14
+    landmark FL_GWANGJU_STONE_COLUMNS 40 70
+    once 4
+    landmark FL_GWANGJU_MISSION_HALL 18 30
+    once 3
+    landmark FL_GWANGJU_HYANGGYO 18 32
+    once 3

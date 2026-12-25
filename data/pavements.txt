@@ -622,3 +622,16 @@ SLABS    | place:PERM | 9A9A9A 767676 | size=0.6
 BRICK    | place:SARATOV | A87460 86584A | size=0.3
 SLABS    | place:CHELYABINSK | ACA4A0 867E7C | size=0.9
 TILES    | place:KRASNODAR | C8A488 A07E66 | size=0.3
+# --- Fill M31/M32
+TILES    | place:HAMAMATSU  | B8B4AC 6A7A8A | size=0.4
+TILES    | place:SHIZUOKA   | B4B09C 6A8A5A | size=0.4
+BRICK    | place:KITAKYUSHU | A8604A 7A3E30 | size=0.25
+SETTS    | place:KUMAMOTO   | 9A968C 6A665E | size=0.3
+CHECKER  | place:NAHA       | E0D4C0 C08A70 | size=0.4
+SLABS    | place:GWANGJU    | B0A898 7A8A70 | size=0.6
+HEX      | place:DAEJEON    | C0B4A4 9A8A78 | size=0.35
+WAVES    | place:ULSAN      | C4CCD0 5A7A9A | size=0.8
+BRICK    | place:CHEONGJU   | B8906C 94684A | size=0.25
+TERRAZZO | place:CHANGWON   | D8D0D0 B4949A | size=0.9
+CHECKER  | place:TAICHUNG   | C8B8A0 9A8468 | size=0.5
+TILES    | place:TAINAN     | B8785C 8A4A38 | size=0.3
