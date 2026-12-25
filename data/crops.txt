@@ -56,6 +56,8 @@ soya | country:USA, country:CANADA | 6-8 | soya | 0.20
 ripe soya | country:USA, country:CANADA | 9-10 | soya_ripe | 0.25
 soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:CONCEPCION_PARAGUAY | 12-3 | soya | 0.45
 ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:CONCEPCION_PARAGUAY | 3-5 | soya_ripe | 0.40
+soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:SERTAO, -place:RECONCAVO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:SANTA_CATARINA, -place:MINAS_COFFEE, -place:GOIAS | 12-3 | soya | 0.45
+ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:SERTAO, -place:RECONCAVO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:SANTA_CATARINA, -place:MINAS_COFFEE, -place:GOIAS | 3-5 | soya_ripe | 0.40
 soya | country:CHINA | 6-9 | soya | 0.15
 potatoes | country:IRELAND, country:NORTHERN IRELAND, country:ENGLAND, country:SCOTLAND, country:GERMANY, country:POLAND, country:BELARUS, country:RUSSIA, country:NETHERLANDS, country:BELGIUM, country:DENMARK, country:LITHUANIA, country:LATVIA, country:ESTONIA | 6-9 | potatoes | 0.20
 potatoes | region:CANADA/PRINCE EDWARD ISLAND, region:USA/IDAHO, region:USA/MAINE | 6-9 | potatoes | 0.35
@@ -122,9 +124,9 @@ barley | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AF
 stubble with round bales | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 12-3 | stubble_round | 0.30
 stubble | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 1-4 | stubble | 0.25
 ploughed land | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, country:BRAZIL, country:PARAGUAY, country:NEW ZEALAND | 4-5 | ploughed | 0.40
-maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, country:BOLIVIA, country:PERU, country:COLOMBIA, country:ECUADOR | 1-3 | maize | 0.30
-ripe maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, country:BOLIVIA, country:PERU, country:COLOMBIA, country:ECUADOR | 4-5 | maize_dry | 0.25
-young maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY | 11-12 | maize_young | 0.20
+maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, country:BOLIVIA, country:PERU, country:COLOMBIA, country:ECUADOR, -place:PAMPA_GAUCHO, -place:MARAJO, -place:SERTAO, -place:MINAS_COFFEE | 1-3 | maize | 0.30
+ripe maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, country:BOLIVIA, country:PERU, country:COLOMBIA, country:ECUADOR, -place:PAMPA_GAUCHO, -place:MARAJO, -place:SERTAO, -place:MINAS_COFFEE | 4-5 | maize_dry | 0.25
+young maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, -place:PAMPA_GAUCHO, -place:MARAJO, -place:SERTAO, -place:MINAS_COFFEE | 11-12 | maize_young | 0.20
 
 # --- Everywhere: what a field is when nothing else of its country fits
 ploughed land | all | all | ploughed | 0.20
@@ -258,7 +260,7 @@ date palms | country:MOROCCO | all | dates | 0.12
 coconut grove | country:PHILIPPINES, SRI LANKA, MALDIVES, FIJI, SAMOA, TONGA, KIRIBATI, TUVALU, MICRONESIA, PALAU, MARSHALL ISLANDS, NAURU, COMOROS, VANUATU | all | coconuts | 0.30
 coconut grove | region:INDIA/KERALA, GOA | all | coconuts | 0.25
 cocoa | country:IVORY COAST, GHANA, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, CAMEROON, DOMINICAN REPUBLIC, EQUATORIAL GUINEA, SOLOMON ISLANDS, -place:NORTHERN_GHANA, -place:SENOUFO, -place:PUNTA_CANA | all | cocoa | 0.30
-coffee | country:BRAZIL, COLOMBIA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, ETHIOPIA, KENYA, RWANDA, BURUNDI, PAPUA NEW GUINEA | all | coffee_bushes | 0.14
+coffee | country:BRAZIL, COLOMBIA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, ETHIOPIA, KENYA, RWANDA, BURUNDI, PAPUA NEW GUINEA, -place:SERTAO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:SANTA_CATARINA, -place:RECONCAVO, -place:GOIAS | all | coffee_bushes | 0.14
 coffee | country:VIETNAM, LAOS, UGANDA, MEXICO, JAMAICA | all | coffee_bushes | 0.05
 tea | country:KENYA, SRI LANKA, RWANDA, MALAWI | all | tea | 0.22
 tea | region:INDIA/ASSAM, WEST BENGAL, KERALA | all | tea | 0.18
@@ -267,7 +269,7 @@ tea | region:MALAYSIA/PAHANG | all | tea | 0.60
 tea | region:TURKEY/BLACK SEA | all | tea | 0.20
 
 # --- The tropics and the Americas
-sugar cane | country:BRAZIL, CUBA, MAURITIUS, DOMINICAN REPUBLIC, BARBADOS, FIJI, GUATEMALA, ESWATINI, BELIZE | all | sugar_cane | 0.20
+sugar cane | country:BRAZIL, CUBA, MAURITIUS, DOMINICAN REPUBLIC, BARBADOS, FIJI, GUATEMALA, ESWATINI, BELIZE, -place:SERTAO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:GOIAS | all | sugar_cane | 0.20
 sugar cane | country:PAKISTAN, THAILAND, MEXICO, PHILIPPINES, HAITI, EL SALVADOR, NICARAGUA, SAINT KITTS AND NEVIS, ANTIGUA AND BARBUDA | all | sugar_cane | 0.10
 sugar cane | region:AUSTRALIA/QUEENSLAND | all | sugar_cane | 0.50
 sugar cane | region:INDIA/UTTAR PRADESH, MAHARASHTRA | all | sugar_cane | 0.10
@@ -414,15 +416,15 @@ melons | region:RUSSIA/SOUTHERN RUSSIA | 7-9 | melons | 0.12
 rice | region:RUSSIA/NORTH CAUCASUS, SOUTHERN RUSSIA | 6-8 | rice | 0.06
 
 # --- Brazil
-soya | region:BRAZIL/MATO GROSSO, MATO GROSSO DO SUL, GOIAS, PARANA, RIO GRANDE DO SUL, RONDONIA | 12-2 | soya | 0.60
+soya | region:BRAZIL/MATO GROSSO, MATO GROSSO DO SUL, GOIAS, PARANA, RIO GRANDE DO SUL, RONDONIA, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:GOIAS | 12-2 | soya | 0.60
 second maize | region:BRAZIL/MATO GROSSO, MATO GROSSO DO SUL, GOIAS, PARANA | 5-7 | maize_dry | 0.45
 cotton | region:BRAZIL/MATO GROSSO, BAHIA | 6-8 | cotton | 0.30
 coffee | region:BRAZIL/MINAS GERAIS, SAO PAULO, ESPIRITO SANTO | all | coffee_bushes | 0.40
-sugar cane | region:BRAZIL/SAO PAULO, PERNAMBUCO, ALAGOAS, PARAIBA | all | sugar_cane | 0.50
+sugar cane | region:BRAZIL/SAO PAULO, PERNAMBUCO, ALAGOAS, PARAIBA, -place:SERTAO | all | sugar_cane | 0.50
 orange groves | region:BRAZIL/SAO PAULO | 4-10 | oranges | 0.15
-vines | region:BRAZIL/RIO GRANDE DO SUL | 11-2 | vines | 0.25
-tobacco | region:BRAZIL/RIO GRANDE DO SUL, SANTA CATARINA | 11-1 | tobacco | 0.12
-rice | region:BRAZIL/RIO GRANDE DO SUL, SANTA CATARINA, TOCANTINS, MARANHAO | 12-2 | rice | 0.20
+vines | region:BRAZIL/RIO GRANDE DO SUL, -place:PAMPA_GAUCHO | 11-2 | vines | 0.25
+tobacco | region:BRAZIL/RIO GRANDE DO SUL, SANTA CATARINA, -place:PAMPA_GAUCHO, -place:SANTA_CATARINA | 11-1 | tobacco | 0.12
+rice | region:BRAZIL/RIO GRANDE DO SUL, SANTA CATARINA, TOCANTINS, MARANHAO, -place:PAMPA_GAUCHO, -place:SANTA_CATARINA | 12-2 | rice | 0.20
 cassava | region:BRAZIL/PARA, AMAZONAS, MARANHAO, BAHIA, CEARA, PIAUI, RORAIMA, AMAPA, ACRE | all | cassava | 0.35
 cocoa groves | region:BRAZIL/BAHIA, PARA | all | cocoa | 0.15
 melons | region:BRAZIL/CEARA, RIO GRANDE DO NORTE | 8-12 | melons | 0.20
@@ -1611,3 +1613,30 @@ maize stubble | place:MAIZE_TRIANGLE | 7-10 | stubble_round | 0.40
 Zululand sugar | place:ZULULAND | all | sugar_cane | 0.65
 homestead maize | place:ZULULAND | 12-4 | maize | 0.20
 banana patches | place:ZULULAND | all | bananas | 0.10
+
+# --- Fill R23
+thorn pasture | place:SERTAO | all | meadow | 0.3
+ploughed patch | place:SERTAO | all | ploughed | 0.2
+forage cactus | place:SERTAO | all | agave | 0.1
+dry maize | place:SERTAO | all | maize_dry | 0.2
+coffee terraces | place:MINAS_COFFEE | all | coffee_bushes | 1.0
+hill pasture | place:MINAS_COFFEE | all | meadow | 0.2
+mate rows | place:PARANA_PINES | all | tea | 0.35
+linseed in bloom | place:PARANA_PINES | all | flax | 0.35
+black oats | place:PARANA_PINES | all | oats | 0.3
+tobacco | place:RECONCAVO | all | tobacco | 0.45
+cane | place:RECONCAVO | all | sugar_cane | 0.25
+dark beds | place:RECONCAVO | all | ploughed | 0.2
+cassava | place:RECONCAVO | all | cassava | 0.2
+cattle pasture | place:ACRE | all | meadow | 0.8
+manioc | place:ACRE | all | cassava | 0.15
+flooded grass | place:MARAJO | all | rice_flooded | 0.3
+buffalo pasture | place:MARAJO | all | meadow | 0.7
+plateau soya | place:GOIAS | all | soya | 0.8
+ripe soya | place:GOIAS | 3-5 | soya_ripe | 0.3
+irrigated rice | place:SANTA_CATARINA | 9-2 | rice | 0.6
+ripe rice | place:SANTA_CATARINA | 3-4 | rice_gold | 0.6
+rice beds | place:SANTA_CATARINA | 5-8 | rice_flooded | 0.4
+tobacco | place:SANTA_CATARINA | all | tobacco | 0.15
+kitchen maize | place:SANTA_CATARINA | all | maize | 0.2
+open campo | place:PAMPA_GAUCHO | all | meadow | 1.0

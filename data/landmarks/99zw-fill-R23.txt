@@ -1,0 +1,1687 @@
+# Package R23: the nine new regions of Brazil that stood as bare skeletons (the sertao, the coffee hills of southern
+# Minas, the araucaria forest, the Reconcavo, Acre, Marajo island, Goias, the valleys of Santa Catarina and the gaucho
+# pampa): a village house each, what stands beside the road, carts and lorries, and landmarks. The places name them;
+# see data/places/98-land-23-brazil.txt.
+
+# ---- Sertao --------------------------------------------------------------------------------------------------------
+
+shape FL_SRT_HOUSE
+    # A backland house of wattle and daub: earth walls with the laths bare where the clay fell, a low tile roof drawn
+    # out over a porch on crooked posts, a half door and a blue shutter.
+    box -0.6 1.3 0 2.1 1.3 3.8 A
+    gable -0.6 2.6 0 2.3 4.0 1.1 0.3 B A:0.9
+    quad 1.5 2.75 -4.2 1.5 2.75 4.2 3.15 2.18 4.2 3.15 2.18 -4.2 B:0.9
+    repeat 4 0 0 2.55
+    tube 3.1 0 -3.85 3.14 2.2 -3.75 0.07 5 6A4A2E
+    box 1.52 1.05 0.2 0.04 1.05 0.5 3A5A8A
+    box 1.52 1.5 -2.4 0.04 0.45 0.45 3A5A8A
+    box 1.52 1.5 2.4 0.04 0.45 0.45 3A5A8A
+    repeat 4 0 0 0.32
+    box 1.52 0.55 -1.75 0.02 0.55 0.035 6A4630
+    box 1.53 0.75 -1.27 0.015 0.03 0.55 6A4630
+
+shape FL_SRT_GOAT_PEN
+    # A goat pen of crooked dry branches laid slanting, a herd of mottled goats inside.
+    repeat 12 0 0 0.52
+    tube 2.2 -0.1 -3.0 2.3 1.2 -2.5 0.05 4 8A8074
+    repeat 12 0 0 0.52
+    tube -2.2 -0.1 -3.0 -2.35 1.15 -2.55 0.05 4 7A7064
+    repeat 8 0.55 0 0
+    tube -2.2 -0.1 -3.0 -1.7 1.15 -3.05 0.05 4 80766A
+    repeat 8 0.55 0 0
+    tube -2.2 -0.1 3.0 -1.7 1.2 3.1 0.05 4 8A8074
+    mirrorx
+    box 2.24 0.55 0 0.05 0.05 3.1 6A6054
+    animal goat -0.6 0 -1.2 30 stand coat E4DCC8 8A5A3A
+    animal goat 0.8 0 0.4 -110 stand coat 3A2E28
+    animal goat -1.0 0 1.5 160 graze coat A87048
+    animal goat 0.7 0 2.0 60 lie coat D8CCB4
+    animal goat 0.9 0 -2.0 200 stand coat 8A6A50
+
+shape FL_SRT_CISTERN_LID
+    # A plate cistern of the dry country: a low round tank limed white with its white cone lid, the gutter pipe from
+    # the house and a woman drawing water in a tin.
+    cyl 0 -0.1 0 1.75 1.72 1.0 14 F2F0EA
+    cyl 0 0.9 0 1.8 0.25 0.6 14 FBFAF6
+    box 0.55 1.34 0 0.3 0.06 0.3 8A8E92
+    tube -0.3 1.4 0 -2.6 2.1 0 0.07 5 E8E4DC
+    cyl -2.6 0 0 0.06 0.06 2.15 5 6A5A48
+    cyl 1.95 0 1.1 0.2 0.2 0.34 8 9AA0A6 shiny
+    person 2.2 0 0.4 180 bend woman top shirt D8486A bottom skirt 3A4A6A hat scarf E8E0D0
+
+shape FL_SRT_VAQUEIROS
+    # Two vaqueiros at a rail, leather from the hat to the boots, one of their horses tied beside them.
+    repeat 3 0 0 1.3
+    cyl 0 0 -1.3 0.07 0.06 1.15 5 7A6650
+    box 0 1.1 0 0.05 0.05 1.45 8A745A
+    animal horse -0.9 0 0.3 90 stand coat 6A4A32
+    box -0.9 1.5 0.2 0.34 0.1 0.38 8A5A30
+    person 0.9 0 -0.8 10 stand man top jacket 9A6430 bottom trousers 8A5628 hat hat 7A4A22 shoe 5A3418
+    person 0.8 0 0.9 -30 watch man top jacket 8A582C bottom trousers 9A6834 hat hat 8A5A2A shoe 4A2A14
+
+shape FL_SRT_DRY_BRUSH
+    # Grey thorn scrub of the caatinga: bare crooked stems, pale as ash, with a few crown-of-thorn pads.
+    tube 0 -0.2 0 0.5 1.6 0.3 0.07 4 B4ACA0
+    tube 0 -0.2 0 -0.6 1.5 -0.2 0.06 4 A8A094
+    tube 0 -0.2 0 0.1 1.9 -0.7 0.05 4 BCB4A8
+    tube 0.3 1.0 0.18 0.9 1.5 -0.2 0.035 3 B4ACA0
+    tube -0.35 0.9 -0.12 -0.5 1.6 0.5 0.035 3 A8A094
+    tube 0.05 1.1 -0.4 -0.3 1.7 -0.9 0.03 3 BCB4A8
+    tube 1.2 -0.2 1.6 1.5 1.1 1.9 0.05 4 9C9488
+    tube 1.2 -0.2 1.6 0.7 1.0 1.9 0.04 4 ACA498
+    tube 1.4 0.6 1.8 1.9 0.9 1.4 0.03 3 9C9488
+    blob -0.9 0.18 1.0 0.5 0.3 0.45 7C8466 lumpy plain
+    blob 0.9 0.14 -1.3 0.4 0.22 0.5 8A8A6A lumpy plain
+
+shape FL_SRT_DONKEY_WATER
+    home place:SERTAO
+    drives 6 country pace 0.3 truck
+    # A donkey cart with blue water drums from the reservoir, the driver sitting on the shaft end.
+    box 0 0.8 -0.7 0.75 0.07 1.1 7A5A38
+    mirrorx
+    box 0.74 1.0 -0.7 0.04 0.14 1.1 2A7A9A
+    mirrorx
+    tyre 0.86 0.6 -0.8 0.55 0.14
+    cyl -0.36 0.87 -1.25 0.32 0.32 0.8 10 2A62B8
+    cyl 0.36 0.87 -1.25 0.32 0.32 0.8 10 2A62B8
+    cyl 0 0.87 -0.4 0.32 0.32 0.8 10 3A74C4
+    mirrorx
+    tube 0.4 0.8 0.4 0.32 0.9 2.2 0.035 4 5A3A22
+    animal donkey 0 0 2.0 90 walk coat 8A8078
+    person 0.45 0.3 0.25 90 sit man seat 0.55 top shirt C8B890 bottom trousers 4A4A52 hat hat 7A5030
+
+shape FL_SRT_GRANITE
+    # The backland's bare granite: a great rounded whaleback with split blocks lying on it, dark streaks and a
+    # cactus in a crack.
+    blob 0 0.4 0 6.5 4.6 10 8C7C6C 0.22 plain
+    blob 1.5 0.2 9.5 4.0 3.0 4.5 98887A 0.3 plain
+    blob -0.5 0.1 -10 4.6 2.4 5.0 847464 0.3 plain
+    blob -0.8 5.4 -2.0 2.2 1.7 2.6 A09080 0.4 plain
+    blob 0.6 5.0 2.6 1.5 1.3 1.6 968676 0.45 plain
+    blob 1.6 4.4 4.6 0.9 0.8 1.0 8A7A6A 0.5 plain
+    blob 5.6 0.2 -4.5 1.7 1.3 1.9 928272 0.45 plain
+    blob 6.6 0.0 3.5 1.1 0.9 1.3 9A8A7C 0.5 plain
+    blob 4.4 2.6 0.5 1.6 1.5 3.2 74665A 0.3 plain
+    cyl 1.6 4.0 -6.2 0.2 0.18 2.2 7 4E7A5E
+    tube 1.6 4.9 -6.2 1.6 5.4 -5.5 0.14 5 4E7A5E
+    cyl 1.6 5.4 -5.5 0.14 0.13 1.1 6 4E7A5E
+
+shape FL_SRT_CATAVENTO
+    # A wind pump over a tube well, its many-bladed wheel turning, the round stone trough where the cattle drink.
+    mirrorx
+    mirror
+    tube 1.3 -0.2 1.3 0.2 8.0 0.2 0.08 4 8A8E94
+    mirrorx
+    tube 0.95 2.0 -0.95 0.7 4.0 0.7 0.04 3 8A8E94
+    at 0.45 8.4 0
+    part turn 0 0 0 1 0 0 14 wind
+    ring 1 0
+    vring 12 0 0
+    tube 0 0.2 0 0 1.75 0 0.035 3 6A6E74
+    vring 12 0 0
+    quad 0.05 0.8 -0.1 0.05 0.8 0.1 0.05 1.75 0.3 0.05 1.75 -0.3 D8DCE0
+    end
+    at 0 0 0
+    box -0.8 8.4 0 0.9 0.04 0.04 6A6E74
+    quad -1.5 7.9 0 -2.6 7.7 0 -2.6 9.1 0 -1.5 8.9 0 C8402A
+    cyl 3.0 -0.1 2.4 1.9 1.9 0.7 12 9A8A78
+    cyl 3.0 0.56 2.4 1.6 1.6 0.06 12 4A7A72 water
+    animal goat 5.4 0 2.0 180 drink coat E4DCC8 8A5A3A
+    animal cow 3.2 0 5.0 -90 drink coat C8A880
+
+shape FL_SRT_CHAPEL
+    # A lone white chapel of the backlands on a slab of rock, a blue door and a plain wooden cross before it.
+    blob 0 -0.4 0 4.6 1.1 6.0 8A7A6C 0.3 plain
+    box -0.5 2.3 0 2.4 1.9 3.4 F4F2EC
+    gable -0.5 4.2 0 2.5 3.5 1.6 0.2 B0583A F4F2EC
+    box 1.95 2.9 0 0.12 2.4 2.0 FBFAF5
+    tri 2.0 5.3 -2.0 2.0 7.0 0 2.0 5.3 2.0 FBFAF5
+    box 2.09 1.8 0 0.04 1.3 0.6 2A5AA8
+    box 2.09 4.2 0 0.04 0.4 0.4 2A5AA8
+    box 2.09 1.8 -1.4 0.04 0.4 0.3 2A5AA8
+    box 2.09 1.8 1.4 0.04 0.4 0.3 2A5AA8
+    box 2.0 7.5 0 0.06 0.55 0.06 4A3A2A
+    box 2.0 7.65 0 0.06 0.06 0.32 4A3A2A
+    box 4.2 1.6 2.6 0.09 1.4 0.09 5A4028
+    box 4.2 2.45 2.6 0.09 0.09 0.6 5A4028
+
+# ---- Coffee hills ----------------------------------------------------------------------------------------------------
+
+shape FL_COF_HOUSE
+    # A farm workers' house of southern Minas: white plaster, a painted skirting and window frames, a tile hip roof
+    # over a porch on slim posts.
+    box -0.8 0.35 0 2.4 0.35 4.4 9A5A44
+    box -0.8 2.0 0 2.2 1.35 4.2 A
+    box -0.8 0.95 0 2.23 0.3 4.23 2A6A9A
+    hip -0.8 3.35 0 2.4 4.4 1.5 0.5 B
+    quad 1.6 3.4 -4.6 1.6 3.4 4.6 3.1 2.85 4.6 3.1 2.85 -4.6 B:0.9
+    box 2.1 0.33 0 0.9 0.33 4.3 B08A6A
+    repeat 5 0 0 2.1
+    cyl 2.85 0.65 -4.2 0.07 0.07 2.25 6 2A6A9A
+    box 1.43 1.75 0 0.04 1.1 0.55 2A6A9A
+    casements 1.42 1.5 -3.7 0 1 2.8 1.2 2 1 0.8 1.1 2A6A9A lit 0.4 bar
+    casements 1.42 1.5 0.9 0 1 2.8 1.2 2 1 0.8 1.1 2A6A9A lit 0.4 bar
+    repeat 3 0 0 0.5
+    blob 2.6 1.0 2.4 0.2 0.22 0.2 D8303A plain
+
+shape FL_COF_BUSH_ROWS
+    # Coffee bushes in their rows, dark and glossy with red cherries, a picker in a straw hat stripping a branch.
+    box -1.5 0.03 0 4.2 0.03 4.5 9A4A2A
+    repeat 7 0 0 1.3
+    blob 0.9 0.75 -3.9 0.6 0.75 0.62 245A28 leafy
+    repeat 7 0 0 1.3
+    blob -1.0 0.78 -3.7 0.62 0.8 0.6 2A662C leafy
+    repeat 7 0 0 1.3
+    blob -2.9 0.72 -4.0 0.6 0.72 0.62 1F5224 leafy
+    repeat 6 0 0 1.45
+    blob 1.45 0.95 -3.6 0.09 0.09 0.09 C8262A plain
+    repeat 5 0 0 1.7
+    blob 1.4 0.6 -3.0 0.08 0.08 0.08 D83A2A plain
+    person 2.2 0 0.6 180 stand woman top shirt 3A7AB8 bottom trousers 4A4A52 hat straw D8B860
+    cyl 2.2 0 1.6 0.3 0.36 0.4 8 A8844A
+    blob 2.2 0.4 1.6 0.3 0.1 0.3 B8302A plain
+
+shape FL_COF_SACKS
+    # Sacks of coffee beans stacked on a pallet by the farm gate, a man shouldering one.
+    box 0 0.07 0 0.8 0.07 1.4 7A5A38
+    repeat 3 0 0 0.85
+    blob 0 0.42 -0.85 0.55 0.3 0.4 C8AC78 plain
+    repeat 2 0 0 0.85
+    blob 0 0.92 -0.42 0.55 0.28 0.4 BC9E68 plain
+    blob 0 1.38 0 0.52 0.26 0.4 D0B480 plain
+    repeat 2 0 0 0.85
+    box 0.52 0.42 -0.6 0.02 0.04 0.2 6A4A2A
+    person 1.0 0 1.6 -90 shoulder man top tshirt D8D4C8 bottom trousers 3A4A6A hat cap B8302A
+
+shape FL_COF_CHEESE_STALL
+    # Farm cheese and guava paste sold from a plank table under a little tile roof.
+    mirrorx
+    mirror
+    cyl 0.6 0 1.3 0.07 0.07 2.2 5 6A4A2E
+    quad -0.9 2.5 -1.6 -0.9 2.5 1.6 0.9 2.15 1.6 0.9 2.15 -1.6 B0583A
+    box 0.3 0.8 0 0.45 0.05 1.25 8A6A44
+    box 0.3 0.38 0 0.35 0.38 0.06 6A4A2A
+    repeat 4 0 0 0.45
+    cyl 0.45 0.85 -0.95 0.17 0.17 0.13 10 F4E6B0
+    repeat 3 0 0 0.45
+    cyl 0.15 0.85 -0.7 0.15 0.15 0.12 10 ECD890
+    repeat 3 0 0 0.3
+    box 0.35 0.92 0.6 0.16 0.07 0.11 9A2030
+    person -0.5 0 0 0 stand woman top shirt E8E0D0 bottom longskirt 7A3A4A apron F4F2EA
+
+shape FL_COF_GATE
+    # The gate of a fazenda: two whitewashed pillars, a cattle grid's rail fence and a plank gate painted blue.
+    mirror
+    box 0 1.0 2.2 0.3 1.1 0.3 F0ECE2
+    mirror
+    box 0 2.18 2.2 0.38 0.08 0.38 B0583A
+    repeat 4 0 0.3 0
+    box 0 0.4 0 0.05 0.06 1.9 2A5A9A
+    mirror
+    box 0 0.85 1.0 0.06 0.55 0.05 2A5A9A
+    tube 0.02 0.35 -1.85 0.02 1.35 1.85 0.04 4 2A5A9A
+    repeat 3 0 0 1.4
+    cyl 0 0 2.9 0.08 0.07 1.2 5 7A5A38
+    box 0 0.6 4.3 0.03 0.05 1.8 8A6A44
+    box 0 0.95 4.3 0.03 0.05 1.8 8A6A44
+
+shape FL_COF_COFFEE_TRUCK
+    home place:MINAS_COFFEE
+    drives 6 lorry
+    # An old lorry with a blue cab and a wooden body full of coffee sacks under a tied tarpaulin's end.
+    vehicle
+    cabfront 0 1.55 2.0 1.05 0.8 0.75 2A62A8 windows
+    bonnet 0 1.2 3.25 0.75 0.42 0.55 2A62A8
+    box 0 0.75 0 0.95 0.14 3.4 2A2A2E
+    box 0 1.05 -1.3 1.19 0.08 2.2 8A6440
+    mirrorx
+    box 1.18 1.5 -1.3 0.05 0.38 2.2 9A7048
+    box 0 1.5 -3.5 1.15 0.38 0.05 9A7048
+    repeat 5 0 0 0.82
+    blob -0.55 1.55 -3.0 0.5 0.34 0.4 C4A874 plain
+    repeat 5 0 0 0.82
+    blob 0.55 1.55 -3.0 0.5 0.34 0.4 B89C68 plain
+    repeat 4 0 0 0.82
+    blob 0 2.05 -2.6 0.55 0.34 0.4 D0B480 plain
+    box 0 2.2 0.3 1.1 0.35 0.55 3A7A4A
+    headlamps 0 1.2 3.82 0.55
+    taillamps 0 1.0 -3.56 0.8
+    windscreen 0 1.95 2.77 0.85 0.3 0.05
+    mirrorx
+    tyre 0.95 0.55 2.5 0.55 0.28 10
+    mirrorx
+    tyre 0.95 0.55 -2.2 0.55 0.4 10
+
+shape FL_COF_FAZENDA
+    # A great coffee fazenda house: a high stone ground floor, a long upper veranda on a row of white posts, blue
+    # shuttered windows, a broad tile roof and a double stair.
+    box -1.5 1.4 0 4.0 1.5 11 A89884
+    box -1.5 4.6 0 3.8 1.7 10.8 F6F3EA
+    hip -1.5 6.3 0 4.6 11.4 3.0 0.7 B0563A
+    box 3.0 2.95 0 1.0 0.14 11 8A6A48
+    repeat 10 0 0 2.38
+    box 3.85 4.5 -10.7 0.09 1.45 0.09 F6F3EA
+    quad 2.2 6.4 -11.4 2.2 6.4 11.4 4.4 5.8 11.4 4.4 5.8 -11.4 A04E34
+    box 3.9 3.9 -6.4 0.04 0.05 4.4 2A5A9A
+    box 3.9 3.9 6.4 0.04 0.05 4.4 2A5A9A
+    repeat 16 0 0 0.55
+    box 3.9 3.5 -10.6 0.025 0.4 0.03 2A5A9A
+    repeat 16 0 0 0.55
+    box 3.9 3.5 2.3 0.025 0.4 0.03 2A5A9A
+    casements 2.31 3.6 -10.2 0 1 8.2 2.0 4 1 1.0 1.8 2A5A9A lit 0.4 bar
+    casements 2.31 3.6 2.0 0 1 8.2 2.0 4 1 1.0 1.8 2A5A9A lit 0.4 bar
+    box 2.32 4.15 0 0.05 1.05 0.75 2A5A9A
+    casements 2.51 0.8 -10 0 1 20 1.2 7 1 0.8 0.9 2A5A9A lit 0.3
+    repeat 9 0.32 -0.33 0
+    box 4.2 2.8 -1.6 0.3 0.12 0.9 C4B8A4
+    repeat 9 0.32 -0.33 0
+    box 4.2 2.8 1.6 0.3 0.12 0.9 C4B8A4
+
+shape FL_COF_DRYING_YARD
+    # The drying yard: a brick-edged floor with the coffee raked into long ridges, red new and brown dried, men with
+    # wooden rakes, a heap covered for the night.
+    box 0 0.06 0 7 0.08 13 B8785A
+    mirrorx
+    box 7 0.18 0 0.2 0.2 13.2 9A5A40
+    mirror
+    box 0 0.18 13 7.2 0.2 0.2 9A5A40
+    tbox -4.6 0.14 -1 0.9 10.5  -4.6 0.34 -1 0.2 10.5 8A3A28
+    tbox -2.2 0.14 0.5 0.9 11  -2.2 0.34 0.5 0.2 11 A8482C
+    tbox 0.2 0.14 -0.5 0.9 11.5  0.2 0.34 -0.5 0.2 11.5 6A4430
+    tbox 2.6 0.14 1.2 0.9 10  2.6 0.34 1.2 0.2 10 B8583A
+    tbox 4.9 0.14 -4 0.9 7.5  4.9 0.34 -4 0.2 7.5 7A5238
+    blob 4.8 0.3 8.5 1.6 0.9 2.0 4A6A5A plain
+    person 3.8 0.14 -2 180 bend man top shirt 4A8AB8 bottom trousers 4A4A52 hat straw D8B860 hand 2.8 0.5 -2
+    tube 3.5 0.9 -2.0 2.2 0.25 -2.0 0.035 3 7A5A38
+    person 1.2 0.14 5 180 stand man top shirt D8D0B8 bottom trousers 5A4A3A hat straw C8A858 hand 0.6 1.0 5
+    tube 0.7 1.0 5 -0.8 0.2 5.4 0.035 3 7A5A38
+
+shape FL_COF_SLOPE
+    # A striped hillside: one of the round hills of the coffee country, the dark rows of bushes following its contours
+    # between grass and red earth.
+    quad 16.27 -1 0 14.73 -1 12.77 13.84 1.4 11.88 15.3 1.4 -0.12 6A9440
+    quad 14.73 -1 12.77 10.09 -1 22.77 9.48 1.4 21.28 13.84 1.4 11.88 A8502C
+    quad 10.09 -1 22.77 3.06 -1 24.13 2.88 1.4 22.56 9.48 1.4 21.28 6A9440
+    quad 3.06 -1 24.13 -3.4 -1 26.81 -3.2 1.4 25.08 2.88 1.4 22.56 6A9440
+    quad -3.4 -1 26.81 -9.21 -1 20.79 -8.66 1.4 19.42 -3.2 1.4 25.08 6A9440
+    quad -9.21 -1 20.79 -13.6 -1 11.79 -12.78 1.4 10.96 -8.66 1.4 19.42 6A9440
+    quad -13.6 -1 11.79 -13.89 -1 0 -13.06 1.4 -0.12 -12.78 1.4 10.96 6A9440
+    quad -13.89 -1 0 -12.68 -1 -10.99 -11.92 1.4 -10.45 -13.06 1.4 -0.12 6A9440
+    quad -12.68 -1 -10.99 -9.25 -1 -20.88 -8.69 1.4 -19.74 -11.92 1.4 -10.45 6A9440
+    quad -9.25 -1 -20.88 -3.15 -1 -24.85 -2.96 1.4 -23.48 -8.69 1.4 -19.74 6A9440
+    quad -3.15 -1 -24.85 3.31 -1 -26.09 3.11 1.4 -24.64 -2.96 1.4 -23.48 6A9440
+    quad 3.31 -1 -26.09 8.46 -1 -19.1 7.96 1.4 -18.08 3.11 1.4 -24.64 6A9440
+    quad 8.46 -1 -19.1 12.39 -1 -10.74 11.65 1.4 -10.22 7.96 1.4 -18.08 6A9440
+    quad 12.39 -1 -10.74 16.27 -1 0 15.3 1.4 -0.12 11.65 1.4 -10.22 6A9440
+    quad 15.3 1.4 -0.12 13.84 1.4 11.88 13.11 2.4 11.14 14.48 2.4 -0.22 22502A
+    quad 13.84 1.4 11.88 9.48 1.4 21.28 8.98 2.4 20.04 13.11 2.4 11.14 A8502C
+    quad 9.48 1.4 21.28 2.88 1.4 22.56 2.72 2.4 21.26 8.98 2.4 20.04 22502A
+    quad 2.88 1.4 22.56 -3.2 1.4 25.08 -3.03 2.4 23.64 2.72 2.4 21.26 22502A
+    quad -3.2 1.4 25.08 -8.66 1.4 19.42 -8.2 2.4 18.28 -3.03 2.4 23.64 22502A
+    quad -8.66 1.4 19.42 -12.78 1.4 10.96 -12.1 2.4 10.27 -8.2 2.4 18.28 22502A
+    quad -12.78 1.4 10.96 -13.06 1.4 -0.12 -12.36 2.4 -0.22 -12.1 2.4 10.27 22502A
+    quad -13.06 1.4 -0.12 -11.92 1.4 -10.45 -11.29 2.4 -10 -12.36 2.4 -0.22 22502A
+    quad -11.92 1.4 -10.45 -8.69 1.4 -19.74 -8.23 2.4 -18.8 -11.29 2.4 -10 22502A
+    quad -8.69 1.4 -19.74 -2.96 1.4 -23.48 -2.8 2.4 -22.34 -8.23 2.4 -18.8 22502A
+    quad -2.96 1.4 -23.48 3.11 1.4 -24.64 2.94 2.4 -23.44 -2.8 2.4 -22.34 22502A
+    quad 3.11 1.4 -24.64 7.96 1.4 -18.08 7.53 2.4 -17.22 2.94 2.4 -23.44 22502A
+    quad 7.96 1.4 -18.08 11.65 1.4 -10.22 11.03 2.4 -9.78 7.53 2.4 -17.22 22502A
+    quad 11.65 1.4 -10.22 15.3 1.4 -0.12 14.48 2.4 -0.22 11.03 2.4 -9.78 22502A
+    quad 14.48 2.4 -0.22 13.11 2.4 11.14 11.78 3.9 9.81 13.02 3.9 -0.4 8A9E48
+    quad 13.11 2.4 11.14 8.98 2.4 20.04 8.07 3.9 17.81 11.78 3.9 9.81 A8502C
+    quad 8.98 2.4 20.04 2.72 2.4 21.26 2.45 3.9 18.9 8.07 3.9 17.81 8A9E48
+    quad 2.72 2.4 21.26 -3.03 2.4 23.64 -2.72 3.9 21.05 2.45 3.9 18.9 8A9E48
+    quad -3.03 2.4 23.64 -8.2 2.4 18.28 -7.37 3.9 16.23 -2.72 3.9 21.05 8A9E48
+    quad -8.2 2.4 18.28 -12.1 2.4 10.27 -10.88 3.9 9.03 -7.37 3.9 16.23 8A9E48
+    quad -12.1 2.4 10.27 -12.36 2.4 -0.22 -11.11 3.9 -0.4 -10.88 3.9 9.03 8A9E48
+    quad -12.36 2.4 -0.22 -11.29 2.4 -10 -10.15 3.9 -9.19 -11.11 3.9 -0.4 8A9E48
+    quad -11.29 2.4 -10 -8.23 2.4 -18.8 -7.4 3.9 -17.1 -10.15 3.9 -9.19 8A9E48
+    quad -8.23 2.4 -18.8 -2.8 2.4 -22.34 -2.52 3.9 -20.28 -7.4 3.9 -17.1 8A9E48
+    quad -2.8 2.4 -22.34 2.94 2.4 -23.44 2.65 3.9 -21.27 -2.52 3.9 -20.28 8A9E48
+    quad 2.94 2.4 -23.44 7.53 2.4 -17.22 6.77 3.9 -15.68 2.65 3.9 -21.27 8A9E48
+    quad 7.53 2.4 -17.22 11.03 2.4 -9.78 9.92 3.9 -9 6.77 3.9 -15.68 8A9E48
+    quad 11.03 2.4 -9.78 14.48 2.4 -0.22 13.02 3.9 -0.4 9.92 3.9 -9 8A9E48
+    quad 13.02 3.9 -0.4 11.78 3.9 9.81 10.9 4.8 8.93 12.04 4.8 -0.52 22502A
+    quad 11.78 3.9 9.81 8.07 3.9 17.81 7.46 4.8 16.33 10.9 4.8 8.93 A8502C
+    quad 8.07 3.9 17.81 2.45 3.9 18.9 2.26 4.8 17.34 7.46 4.8 16.33 22502A
+    quad 2.45 3.9 18.9 -2.72 3.9 21.05 -2.52 4.8 19.32 2.26 4.8 17.34 22502A
+    quad -2.72 3.9 21.05 -7.37 3.9 16.23 -6.82 4.8 14.86 -2.52 4.8 19.32 22502A
+    quad -7.37 3.9 16.23 -10.88 3.9 9.03 -10.06 4.8 8.2 -6.82 4.8 14.86 22502A
+    quad -10.88 3.9 9.03 -11.11 3.9 -0.4 -10.28 4.8 -0.52 -10.06 4.8 8.2 22502A
+    quad -11.11 3.9 -0.4 -10.15 3.9 -9.19 -9.38 4.8 -8.65 -10.28 4.8 -0.52 22502A
+    quad -10.15 3.9 -9.19 -7.4 3.9 -17.1 -6.84 4.8 -15.97 -9.38 4.8 -8.65 22502A
+    quad -7.4 3.9 -17.1 -2.52 3.9 -20.28 -2.33 4.8 -18.91 -6.84 4.8 -15.97 22502A
+    quad -2.52 3.9 -20.28 2.65 3.9 -21.27 2.45 4.8 -19.82 -2.33 4.8 -18.91 22502A
+    quad 2.65 3.9 -21.27 6.77 3.9 -15.68 6.26 4.8 -14.66 2.45 4.8 -19.82 22502A
+    quad 6.77 3.9 -15.68 9.92 3.9 -9 9.17 4.8 -8.47 6.26 4.8 -14.66 22502A
+    quad 9.92 3.9 -9 13.02 3.9 -0.4 12.04 4.8 -0.52 9.17 4.8 -8.47 22502A
+    quad 12.04 4.8 -0.52 10.9 4.8 8.93 9.13 6.3 7.15 10.09 6.3 -0.76 9A5A32
+    quad 10.9 4.8 8.93 7.46 4.8 16.33 6.25 6.3 13.36 9.13 6.3 7.15 A8502C
+    quad 7.46 4.8 16.33 2.26 4.8 17.34 1.9 6.3 14.2 6.25 6.3 13.36 9A5A32
+    quad 2.26 4.8 17.34 -2.52 4.8 19.32 -2.11 6.3 15.86 1.9 6.3 14.2 9A5A32
+    quad -2.52 4.8 19.32 -6.82 4.8 14.86 -5.71 6.3 12.13 -2.11 6.3 15.86 9A5A32
+    quad -6.82 4.8 14.86 -10.06 4.8 8.2 -8.43 6.3 6.55 -5.71 6.3 12.13 9A5A32
+    quad -10.06 4.8 8.2 -10.28 4.8 -0.52 -8.61 6.3 -0.76 -8.43 6.3 6.55 9A5A32
+    quad -10.28 4.8 -0.52 -9.38 4.8 -8.65 -7.86 6.3 -7.58 -8.61 6.3 -0.76 9A5A32
+    quad -9.38 4.8 -8.65 -6.84 4.8 -15.97 -5.73 6.3 -13.7 -7.86 6.3 -7.58 9A5A32
+    quad -6.84 4.8 -15.97 -2.33 4.8 -18.91 -1.95 6.3 -16.17 -5.73 6.3 -13.7 9A5A32
+    quad -2.33 4.8 -18.91 2.45 4.8 -19.82 2.05 6.3 -16.93 -1.95 6.3 -16.17 9A5A32
+    quad 2.45 4.8 -19.82 6.26 4.8 -14.66 5.25 6.3 -12.6 2.05 6.3 -16.93 9A5A32
+    quad 6.26 4.8 -14.66 9.17 4.8 -8.47 7.68 6.3 -7.42 5.25 6.3 -12.6 9A5A32
+    quad 9.17 4.8 -8.47 12.04 4.8 -0.52 10.09 6.3 -0.76 7.68 6.3 -7.42 9A5A32
+    quad 10.09 6.3 -0.76 9.13 6.3 7.15 7.95 7.1 5.97 8.79 7.1 -0.92 1F4A26
+    quad 9.13 6.3 7.15 6.25 6.3 13.36 5.45 7.1 11.37 7.95 7.1 5.97 A8502C
+    quad 6.25 6.3 13.36 1.9 6.3 14.2 1.65 7.1 12.11 5.45 7.1 11.37 1F4A26
+    quad 1.9 6.3 14.2 -2.11 6.3 15.86 -1.84 7.1 13.56 1.65 7.1 12.11 1F4A26
+    quad -2.11 6.3 15.86 -5.71 6.3 12.13 -4.97 7.1 10.31 -1.84 7.1 13.56 1F4A26
+    quad -5.71 6.3 12.13 -8.43 6.3 6.55 -7.34 7.1 5.44 -4.97 7.1 10.31 1F4A26
+    quad -8.43 6.3 6.55 -8.61 6.3 -0.76 -7.5 7.1 -0.92 -7.34 7.1 5.44 1F4A26
+    quad -8.61 6.3 -0.76 -7.86 6.3 -7.58 -6.85 7.1 -6.86 -7.5 7.1 -0.92 1F4A26
+    quad -7.86 6.3 -7.58 -5.73 6.3 -13.7 -4.99 7.1 -12.19 -6.85 7.1 -6.86 1F4A26
+    quad -5.73 6.3 -13.7 -1.95 6.3 -16.17 -1.7 7.1 -14.34 -4.99 7.1 -12.19 1F4A26
+    quad -1.95 6.3 -16.17 2.05 6.3 -16.93 1.79 7.1 -15.01 -1.7 7.1 -14.34 1F4A26
+    quad 2.05 6.3 -16.93 5.25 6.3 -12.6 4.57 7.1 -11.24 1.79 7.1 -15.01 1F4A26
+    quad 5.25 6.3 -12.6 7.68 6.3 -7.42 6.69 7.1 -6.72 4.57 7.1 -11.24 1F4A26
+    quad 7.68 6.3 -7.42 10.09 6.3 -0.76 8.79 7.1 -0.92 6.69 7.1 -6.72 1F4A26
+    quad 8.79 7.1 -0.92 7.95 7.1 5.97 5.74 8.5 3.76 6.35 8.5 -1.22 7A9A44
+    quad 7.95 7.1 5.97 5.45 7.1 11.37 3.93 8.5 7.66 5.74 8.5 3.76 A8502C
+    quad 5.45 7.1 11.37 1.65 7.1 12.11 1.19 8.5 8.19 3.93 8.5 7.66 7A9A44
+    quad 1.65 7.1 12.11 -1.84 7.1 13.56 -1.33 8.5 9.23 1.19 8.5 8.19 7A9A44
+    quad -1.84 7.1 13.56 -4.97 7.1 10.31 -3.59 8.5 6.89 -1.33 8.5 9.23 7A9A44
+    quad -4.97 7.1 10.31 -7.34 7.1 5.44 -5.3 8.5 3.38 -3.59 8.5 6.89 7A9A44
+    quad -7.34 7.1 5.44 -7.5 7.1 -0.92 -5.42 8.5 -1.22 -5.3 8.5 3.38 7A9A44
+    quad -7.5 7.1 -0.92 -6.85 7.1 -6.86 -4.95 8.5 -5.51 -5.42 8.5 -1.22 7A9A44
+    quad -6.85 7.1 -6.86 -4.99 7.1 -12.19 -3.61 8.5 -9.36 -4.95 8.5 -5.51 7A9A44
+    quad -4.99 7.1 -12.19 -1.7 7.1 -14.34 -1.23 8.5 -10.91 -3.61 8.5 -9.36 7A9A44
+    quad -1.7 7.1 -14.34 1.79 7.1 -15.01 1.29 8.5 -11.39 -1.23 8.5 -10.91 7A9A44
+    quad 1.79 7.1 -15.01 4.57 7.1 -11.24 3.3 8.5 -8.67 1.29 8.5 -11.39 7A9A44
+    quad 4.57 7.1 -11.24 6.69 7.1 -6.72 4.83 8.5 -5.41 3.3 8.5 -8.67 7A9A44
+    quad 6.69 7.1 -6.72 8.79 7.1 -0.92 6.35 8.5 -1.22 4.83 8.5 -5.41 7A9A44
+    quad 6.35 8.5 -1.22 5.74 8.5 3.76 4.42 9.2 2.43 4.88 9.2 -1.4 22502A
+    quad 5.74 8.5 3.76 3.93 8.5 7.66 3.03 9.2 5.43 4.42 9.2 2.43 A8502C
+    quad 3.93 8.5 7.66 1.19 8.5 8.19 0.92 9.2 5.84 3.03 9.2 5.43 22502A
+    quad 1.19 8.5 8.19 -1.33 8.5 9.23 -1.02 9.2 6.64 0.92 9.2 5.84 22502A
+    quad -1.33 8.5 9.23 -3.59 8.5 6.89 -2.76 9.2 4.84 -1.02 9.2 6.64 22502A
+    quad -3.59 8.5 6.89 -5.3 8.5 3.38 -4.08 9.2 2.14 -2.76 9.2 4.84 22502A
+    quad -5.3 8.5 3.38 -5.42 8.5 -1.22 -4.17 9.2 -1.4 -4.08 9.2 2.14 22502A
+    quad -5.42 8.5 -1.22 -4.95 8.5 -5.51 -3.8 9.2 -4.7 -4.17 9.2 -1.4 22502A
+    quad -4.95 8.5 -5.51 -3.61 8.5 -9.36 -2.77 9.2 -7.66 -3.8 9.2 -4.7 22502A
+    quad -3.61 8.5 -9.36 -1.23 8.5 -10.91 -0.95 9.2 -8.86 -2.77 9.2 -7.66 22502A
+    quad -1.23 8.5 -10.91 1.29 8.5 -11.39 0.99 9.2 -9.23 -0.95 9.2 -8.86 22502A
+    quad 1.29 8.5 -11.39 3.3 8.5 -8.67 2.54 9.2 -7.13 0.99 9.2 -9.23 22502A
+    quad 3.3 8.5 -8.67 4.83 8.5 -5.41 3.72 9.2 -4.62 2.54 9.2 -7.13 22502A
+    quad 4.83 8.5 -5.41 6.35 8.5 -1.22 4.88 9.2 -1.4 3.72 9.2 -4.62 22502A
+    quad 4.88 9.2 -1.4 4.42 9.2 2.43 1.18 10.4 -0.82 1.3 10.4 -1.84 6A9440
+    quad 4.42 9.2 2.43 3.03 9.2 5.43 0.81 10.4 -0.02 1.18 10.4 -0.82 6A9440
+    quad 3.03 9.2 5.43 0.92 9.2 5.84 0.24 10.4 0.09 0.81 10.4 -0.02 6A9440
+    quad 0.92 9.2 5.84 -1.02 9.2 6.64 -0.27 10.4 0.3 0.24 10.4 0.09 6A9440
+    quad -1.02 9.2 6.64 -2.76 9.2 4.84 -0.74 10.4 -0.18 -0.27 10.4 0.3 6A9440
+    quad -2.76 9.2 4.84 -4.08 9.2 2.14 -1.09 10.4 -0.9 -0.74 10.4 -0.18 6A9440
+    quad -4.08 9.2 2.14 -4.17 9.2 -1.4 -1.11 10.4 -1.84 -1.09 10.4 -0.9 6A9440
+    quad -4.17 9.2 -1.4 -3.8 9.2 -4.7 -1.01 10.4 -2.72 -1.11 10.4 -1.84 6A9440
+    quad -3.8 9.2 -4.7 -2.77 9.2 -7.66 -0.74 10.4 -3.51 -1.01 10.4 -2.72 6A9440
+    quad -2.77 9.2 -7.66 -0.95 9.2 -8.86 -0.25 10.4 -3.83 -0.74 10.4 -3.51 6A9440
+    quad -0.95 9.2 -8.86 0.99 9.2 -9.23 0.26 10.4 -3.93 -0.25 10.4 -3.83 6A9440
+    quad 0.99 9.2 -9.23 2.54 9.2 -7.13 0.68 10.4 -3.37 0.26 10.4 -3.93 6A9440
+    quad 2.54 9.2 -7.13 3.72 9.2 -4.62 0.99 10.4 -2.7 0.68 10.4 -3.37 6A9440
+    quad 3.72 9.2 -4.62 4.88 9.2 -1.4 1.3 10.4 -1.84 0.99 10.4 -2.7 6A9440
+    tri 1.3 10.4 -1.84 1.18 10.4 -0.82 0 10.9 -2 4A7A34
+    tri 1.18 10.4 -0.82 0.81 10.4 -0.02 0 10.9 -2 4A7A34
+    tri 0.81 10.4 -0.02 0.24 10.4 0.09 0 10.9 -2 4A7A34
+    tri 0.24 10.4 0.09 -0.27 10.4 0.3 0 10.9 -2 4A7A34
+    tri -0.27 10.4 0.3 -0.74 10.4 -0.18 0 10.9 -2 4A7A34
+    tri -0.74 10.4 -0.18 -1.09 10.4 -0.9 0 10.9 -2 4A7A34
+    tri -1.09 10.4 -0.9 -1.11 10.4 -1.84 0 10.9 -2 4A7A34
+    tri -1.11 10.4 -1.84 -1.01 10.4 -2.72 0 10.9 -2 4A7A34
+    tri -1.01 10.4 -2.72 -0.74 10.4 -3.51 0 10.9 -2 4A7A34
+    tri -0.74 10.4 -3.51 -0.25 10.4 -3.83 0 10.9 -2 4A7A34
+    tri -0.25 10.4 -3.83 0.26 10.4 -3.93 0 10.9 -2 4A7A34
+    tri 0.26 10.4 -3.93 0.68 10.4 -3.37 0 10.9 -2 4A7A34
+    tri 0.68 10.4 -3.37 0.99 10.4 -2.7 0 10.9 -2 4A7A34
+    tri 0.99 10.4 -2.7 1.3 10.4 -1.84 0 10.9 -2 4A7A34
+    cyl 0 10.2 -2 0.3 0.22 1.8 6 6A5040
+    blob 0 12.9 -2 2.4 1.6 2.6 2E5A2A leafy
+
+shape FL_COF_TULHA
+    # The fazenda's coffee barn of dark timber and brick, a water wheel at its end turning in a stone race.
+    box 0 0.8 0 3.2 0.9 6 9A5A44
+    box 0 3.0 0 3.1 1.4 5.9 7A5436
+    gable 0 4.4 0 3.3 6.1 1.9 0.4 A85438 6A482E
+    repeat 5 0 0 2.4
+    box 3.13 3.0 -4.8 0.03 0.7 0.45 3A2A1C
+    box 3.15 1.1 0 0.04 1.1 0.9 4A3020
+    box 0 0.15 8.2 1.0 0.3 2.0 8A8278
+    box 0 0.5 8.2 0.6 0.04 1.9 5A8A9A water
+    mirrorx
+    box 0.9 1.3 8.2 0.2 1.4 0.25 8A8278
+    part turn 0 2.5 8.2 1 0 0 6
+    at 0 2.5 8.2
+    vring 14 0 0
+    tube -0.4 2.0 -0.46 -0.4 2.0 0.46 0.08 4 5A3E26
+    vring 14 0 0
+    tube 0.4 2.0 -0.46 0.4 2.0 0.46 0.08 4 5A3E26
+    vring 8 0 0
+    tube 0 0.1 0 0 2.0 0 0.07 4 6A4A2E
+    vring 12 0 0
+    box 0 2.0 0 0.45 0.05 0.3 5A3E26
+    at 0 0 0
+    end
+
+# ---- Araucaria forest ----------------------------------------------------------------------------------------------
+
+shape FL_ARA_HOUSE
+    # A settlers' house of Parana: upright painted boards with battens, a steep shingled roof with fretted eaves
+    # hanging like lace, a porch and an attic window in the gable.
+    box -0.4 0.3 0 2.4 0.3 3.8 8A8278
+    box -0.4 1.95 0 2.3 1.35 3.7 A
+    repeat 11 0 0 0.7
+    box 1.91 1.95 -3.5 0.02 1.35 0.03 A:0.75
+    gable -0.4 3.3 0 2.35 3.9 2.4 0.1 B A
+    repeat 18 0 0 0.45
+    tri 2.0 3.22 -4.0 2.0 3.22 -3.6 2.0 2.88 -3.8 F4F0E4
+    box 1.99 3.26 0 0.03 0.07 4.0 F4F0E4
+    mirror
+    tube -0.4 5.75 4.03 2.0 3.3 4.03 0.07 4 F4F0E4
+    mirror
+    tube -0.4 5.75 4.03 -2.8 3.3 4.03 0.07 4 F4F0E4
+    mirror
+    box -0.4 4.2 3.82 0.5 0.45 0.04 F4F0E4
+    mirror
+    box -0.4 4.2 3.86 0.36 0.32 0.03 2A3A4A
+    box 1.93 1.55 0 0.04 1.0 0.5 6A3A2A
+    casements 1.92 1.35 -3.3 0 1 2.5 1.2 2 1 0.75 1.0 F4F0E4 lit 0.45 bar
+    casements 1.92 1.35 0.8 0 1 2.5 1.2 2 1 0.75 1.0 F4F0E4 lit 0.45 bar
+    box -1.2 5.3 -1.8 0.25 0.6 0.25 8A4A34
+
+shape FL_ARA_WOODPILE
+    # Split firewood stacked for the wood stove under a plank cover, a chopping block and axe.
+    repeat 3 0 0.34 0
+    box 0 0.18 0 0.42 0.16 1.7 9A6A40
+    repeat 11 0 0 0.31
+    cyl 0.43 0.06 -1.55 0.13 0.13 0.02 6 D8B078
+    repeat 10 0 0 0.33
+    blob 0.43 0.52 -1.5 0.05 0.13 0.14 D0A870 plain
+    repeat 10 0 0 0.33
+    blob 0.43 0.86 -1.45 0.05 0.13 0.14 C8A068 plain
+    quad -0.6 1.35 -1.9 -0.6 1.35 1.9 0.65 1.1 1.9 0.65 1.1 -1.9 6A6258
+    cyl 1.3 0 1.2 0.3 0.27 0.5 8 8A6040
+    tube 1.3 0.5 1.2 1.55 1.05 1.0 0.03 4 A8884A
+    box 1.3 0.55 1.2 0.05 0.08 0.14 6A6E74
+
+shape FL_ARA_PINHAO_STALL
+    # Araucaria nuts sold hot at the roadside: a cauldron on a wood fire, sacks and heaps of the long brown nuts.
+    box 0 0.7 -0.6 0.45 0.05 0.9 8A6A44
+    box 0 0.34 -0.6 0.35 0.34 0.06 6A4A2A
+    blob 0 0.82 -0.9 0.3 0.14 0.34 8A4A22 lumpy plain
+    blob 0 0.82 -0.2 0.28 0.13 0.3 9A5A2A lumpy plain
+    cyl 0.2 0 1.0 0.36 0.4 0.3 8 4A3A30
+    cyl 0.2 0.32 1.0 0.28 0.34 0.4 10 2A2A2E
+    blob 0.2 0.7 1.0 0.3 0.09 0.3 7A3E1E plain
+    repeat 2 0 0 0.6
+    blob -0.6 0.3 -1.2 0.3 0.34 0.28 C8AC78 plain
+    person -0.6 0 0.5 0 stand man top poncho 3A4A6A bottom trousers 4A3A2A hat flatcap 3A3A3A
+    mirror
+    cyl -0.6 0 1.7 0.05 0.05 2.2 5 6A4A2A
+    box -0.6 2.15 0 0.05 0.22 1.75 E8E0C8
+    text -0.53 2.15 0 0.26 6A3A1A PINHAO
+
+shape FL_ARA_MATE_BUNDLES
+    # Bundles of fresh mate branches stacked for the drying shed, a worker tying the next with fibre.
+    box 0 0.03 0 0.9 0.03 2.0 6A7A3A
+    repeat 3 0 0 1.05
+    blob 0 0.38 -1.05 0.55 0.35 0.45 3E6A34 lumpy leafy
+    repeat 2 0 0 1.05
+    blob 0 0.92 -0.52 0.52 0.33 0.45 56763C lumpy leafy
+    repeat 3 0 0 1.05
+    box 0 0.4 -1.05 0.57 0.36 0.03 C8B078
+    person 1.1 0 1.6 180 bend man top shirt 8A3A32 bottom trousers 3A3A42 hat straw C8A858
+
+shape FL_ARA_PICKET
+    # A picket fence of weathered pointed laths, hydrangeas in blue bloom behind it.
+    repeat 17 0 0 0.3
+    box 0 0.5 -2.4 0.025 0.5 0.09 B8B0A0
+    repeat 17 0 0 0.3
+    tri 0.02 1.0 -2.49 0.02 1.15 -2.4 0.02 1.0 -2.31 B8B0A0
+    box -0.04 0.35 0 0.02 0.04 2.55 8A8478
+    box -0.04 0.8 0 0.02 0.04 2.55 8A8478
+    blob -0.7 0.6 -1.5 0.6 0.6 0.7 3A6A3A leafy
+    blob -0.55 1.05 -1.6 0.32 0.24 0.35 6A8AD8 plain
+    blob -0.4 0.85 -0.95 0.26 0.2 0.28 7A9AE0 plain
+    blob -0.8 0.55 1.1 0.7 0.55 0.7 34602E leafy
+    blob -0.55 0.95 1.3 0.3 0.22 0.32 8A7AD0 plain
+    blob -0.75 1.05 0.7 0.28 0.2 0.3 6A8AD8 plain
+
+shape FL_ARA_POLISH_WAGON
+    home place:PARANA_PINES
+    drives 6 country pace 0.3 truck
+    # The long wagon of the Polish settlers, high slanting plank sides, two horses, the driver on a board.
+    tbox 0 0.95 -0.9 0.55 1.7  0 1.65 -0.9 0.9 1.9 5A7A5A
+    box 0 1.66 -0.9 0.92 0.04 1.92 8A6A44
+    blob 0 1.75 -1.6 0.7 0.4 0.9 C4A874 plain
+    mirrorx
+    tyre 0.95 0.6 -2.2 0.55 0.12
+    mirrorx
+    tyre 0.85 0.5 0.5 0.45 0.12
+    tube 0 0.9 0.8 0 0.9 3.0 0.05 4 5A3A22
+    animal horse -0.55 0 2.5 90 walk coat 8A5A30
+    animal horse 0.55 0 2.5 90 walk coat 6A4428
+    person 0 1.0 0.75 90 sit man seat 0.75 top coat 3A4A5A bottom trousers 3A3028 hat hat 3A3430
+
+shape FL_ARA_CANDELABRA
+    # A stand of old araucarias: tall grey bare trunks, each crown a flat candelabra of upswept arms with dark tufts.
+    cyl 0 -0.3 0 0.55 0.32 17 8 7A6252
+    at 0 14.2 0
+    ring 7 0 0
+    tube 0 0 0 3.2 0.6 0 0.14 4 6A5444
+    ring 7 0 0
+    tube 3.2 0.6 0 4.4 2.2 0 0.1 4 6A5444
+    ring 7 0 0
+    blob 4.5 2.4 0 1.1 0.55 1.1 1F4A2C leafy
+    at 0 16.6 0
+    ring 6 0 26
+    tube 0 0 0 2.3 1.1 0 0.1 4 6A5444
+    ring 6 0 26
+    blob 2.5 1.3 0 0.95 0.5 0.95 27542F leafy
+    blob 0 0.9 0 1.3 0.6 1.3 1F4A2C leafy
+    at 2.5 0 8
+    cyl 0 -0.3 0 0.4 0.24 12.5 7 80685A
+    at 2.5 10.6 8
+    ring 6 0 15
+    tube 0 0 0 2.4 0.5 0 0.11 4 6A5444
+    ring 6 0 15
+    tube 2.4 0.5 0 3.2 1.9 0 0.08 4 6A5444
+    ring 6 0 15
+    blob 3.3 2.0 0 0.9 0.45 0.9 27542F leafy
+    blob 0 2.0 0 1.0 0.6 1.0 1F4A2C leafy
+    at -2 0 -9
+    cyl 0 -0.3 0 0.46 0.27 14.5 7 70584A
+    at -2 12.5 -9
+    ring 6 0 40
+    tube 0 0 0 2.8 0.5 0 0.12 4 6A5444
+    ring 6 0 40
+    tube 2.8 0.5 0 3.8 2.1 0 0.09 4 6A5444
+    ring 6 0 40
+    blob 3.9 2.2 0 1.0 0.5 1.0 1C442A leafy
+    blob 0 2.2 0 1.2 0.6 1.2 27542F leafy
+    at 0 0 0
+
+shape FL_ARA_WOOD_CHURCH
+    # The wooden church of the Ukrainian settlers: a cross plan of painted boards, shingled roofs and three silver
+    # onion domes on eight-sided drums.
+    box 0 -0.2 0 4.2 0.7 8 8A8278
+    box 0 2.9 0 3.2 2.4 7.2 E8C868
+    box 0 2.9 0 4.6 2.4 2.6 E8C868
+    gable 0 5.3 0 3.4 7.4 2.0 0.35 8A3E30 E8C868
+    box 0 6.0 0 4.6 0.9 2.3 E8C868
+    quad -4.9 6.8 -2.7 4.9 6.8 -2.7 4.0 8.0 0 -4.0 8.0 0 8A3E30
+    quad -4.9 6.8 2.7 4.9 6.8 2.7 4.0 8.0 0 -4.0 8.0 0 7A3428
+    cyl 0 6.8 0 2.0 2.0 2.6 8 F0ECE0
+    blob 0 10.4 0 2.2 1.6 2.2 B8C4CC plain shiny
+    cyl 0 11.6 0 0.9 0.1 1.6 8 B8C4CC shiny
+    box 0 13.6 0 0.05 0.6 0.05 D8B040
+    box 0 13.8 0 0.05 0.05 0.3 D8B040
+    mirror
+    cyl 0 6.4 5.8 1.0 1.0 2.0 8 F0ECE0
+    mirror
+    blob 0 9.0 5.8 1.15 0.85 1.15 B8C4CC plain shiny
+    mirror
+    cyl 0 9.6 5.8 0.5 0.06 0.9 8 B8C4CC shiny
+    mirror
+    box 0 10.75 5.8 0.04 0.35 0.04 D8B040
+    box 4.63 1.9 0 0.04 1.45 0.8 6A3A22
+    casements 4.62 3.2 -2.4 0 1 1.4 1.2 1 1 0.6 1.1 2A5A8A lit 0.4 bar
+    casements 4.62 3.2 1.0 0 1 1.4 1.2 1 1 0.6 1.1 2A5A8A lit 0.4 bar
+    casements 3.22 2.0 -6.8 0 1 3.8 1.6 2 1 0.7 1.4 2A5A8A lit 0.4 bar
+    casements 3.22 2.0 3.0 0 1 3.8 1.6 2 1 0.7 1.4 2A5A8A lit 0.4 bar
+
+shape FL_ARA_BARBAQUA
+    # The mate drying shed: a long board barn with open slatted upper walls, smoke from the flue of its fire pit
+    # outside, green branches waiting at the door.
+    box 0 1.3 0 3.4 1.5 7 7A5A3C
+    repeat 14 0 0 1.0
+    box 3.45 1.3 -6.5 0.03 1.5 0.05 5A3E28
+    repeat 13 0 0 1.05
+    box 3.0 3.6 -6.3 0.05 0.8 0.14 6A4C32
+    repeat 13 0 0 1.05
+    box -3.0 3.6 -6.3 0.05 0.8 0.14 6A4C32
+    box 0 3.55 0 2.4 0.75 6.6 4A6A30
+    gable 0 4.4 0 3.6 7.2 1.9 0.6 6A6660 7A5A3C
+    box 3.45 1.0 0 0.06 1.15 1.1 2A1E14
+    box 2.0 0.2 -10 0.9 0.4 1.0 9A5A40
+    cyl 2.0 0.55 -10 0.3 0.26 1.6 8 8A4A34
+    blob 2.0 2.9 -10.2 0.55 0.6 0.55 C8C8C4 plain
+    blob 1.8 4.0 -10.7 0.8 0.75 0.8 D8D8D4 plain
+    tube 2.0 0.1 -9.2 1.0 0.1 -6.8 0.3 5 8A4A34
+    repeat 3 0 0 1.3
+    blob 4.6 0.4 2.2 0.8 0.5 0.6 3E6A34 lumpy leafy
+
+# ---- Reconcavo ------------------------------------------------------------------------------------------------------
+
+shape FL_REC_HOUSE
+    # A town house of the Bay's hinterland: a painted front with a stepped cornice hiding the tiles, tall arched door
+    # and windows framed in white.
+    box -0.8 2.0 0 2.4 2.2 3.3 A
+    box 1.62 3.9 0 0.14 0.75 3.4 A
+    box 1.7 4.7 0 0.2 0.1 3.5 F6F2E8
+    box 1.72 3.45 0 0.1 0.1 3.45 F6F2E8
+    mirror
+    box 1.7 2.3 3.25 0.1 2.35 0.14 F6F2E8
+    gable -1.0 4.2 0 2.1 3.3 1.1 0.1 B A
+    repeat 3 0 0 2.1
+    box 1.64 1.5 -2.1 0.04 1.35 0.62 F6F2E8
+    repeat 3 0 0 2.1
+    cyl 1.6 2.85 -2.1 0.62 0.05 0.55 8 F6F2E8
+    box 1.69 1.3 0 0.03 1.15 0.45 2A6A5A
+    mirror
+    box 1.69 1.75 2.1 0.03 0.9 0.45 3A4A6A
+    mirror
+    box 1.73 1.75 2.1 0.01 0.9 0.03 F6F2E8
+    mirror
+    box 1.73 1.75 2.1 0.01 0.03 0.45 F6F2E8
+    box 1.9 0.12 0 0.3 0.14 3.4 A89A8A
+
+shape FL_REC_TOBACCO_LINES
+    # Tobacco leaves drying on poles under a palm-thatch shed, turning from green to deep brown, a woman tying hands.
+    mirrorx
+    mirror
+    cyl 1.0 0 2.2 0.08 0.08 2.5 5 6A4A2E
+    quad -1.4 3.2 -2.6 -1.4 3.2 2.6 0 3.75 2.6 0 3.75 -2.6 A89050
+    quad 1.4 3.0 -2.6 1.4 3.0 2.6 0 3.75 2.6 0 3.75 -2.6 B89C58
+    repeat 8 0 0 0.56
+    box 0.9 1.85 -1.96 0.05 0.55 0.2 6A4A1E
+    repeat 8 0 0 0.56
+    box 0 1.9 -1.9 0.05 0.55 0.2 8A7A2A
+    repeat 7 0 0 0.62
+    box -0.9 1.85 -1.9 0.05 0.55 0.2 5A3A18
+    mirrorx
+    box 0.9 2.45 0 0.04 0.04 2.3 5A3A22
+    box 0 2.45 0 0.04 0.04 2.3 5A3A22
+    person 1.9 0 0.6 0 sit woman seat 0.45 top shirt ECE8DC bottom longskirt ECE8DC hat scarf D8402A
+
+shape FL_REC_DENDE_SELLER
+    # Palm fruit and palm oil: heaps of red dende bunches and bottles of orange oil on a table, the seller in white.
+    repeat 3 0 0 0.75
+    blob 0.4 0.28 -1.4 0.36 0.3 0.34 C8401E lumpy plain
+    repeat 3 0 0 0.75
+    blob 0.42 0.45 -1.45 0.18 0.14 0.18 3A1A10 plain
+    box -0.1 0.75 1.1 0.4 0.05 0.7 8A6A44
+    box -0.1 0.36 1.1 0.3 0.36 0.05 6A4A2A
+    repeat 4 0 0 0.3
+    cyl 0.05 0.8 0.65 0.1 0.08 0.36 8 E86A14 shiny
+    repeat 3 0 0 0.35
+    cyl -0.25 0.8 0.75 0.09 0.07 0.3 8 D85A10 shiny
+    person -0.8 0 0.9 0 stand woman top shirt F4F2EA bottom longskirt F4F2EA hat turban F4F2EA sash C8302A
+
+shape FL_REC_CLAY_POTS
+    # The potters' wares of the river villages: brown jars, bowls and water coolers set out on the dark earth.
+    box 0 0.02 0 0.9 0.02 1.8 4A3222
+    blob 0 0.42 -1.2 0.4 0.42 0.4 9A4A28 plain
+    cyl 0 0.76 -1.2 0.14 0.19 0.24 10 9A4A28
+    blob 0.35 0.3 -0.35 0.3 0.3 0.3 B45C30 plain
+    cyl 0.35 0.54 -0.35 0.1 0.14 0.16 8 B45C30
+    blob -0.35 0.5 0.1 0.45 0.5 0.45 844020 plain
+    cyl -0.35 0.94 0.1 0.18 0.22 0.22 10 844020
+    repeat 4 0 0 0.34
+    cyl 0.45 0.05 0.45 0.1 0.19 0.14 10 A8542C
+    repeat 3 0 0 0.45
+    blob -0.3 0.22 0.8 0.2 0.22 0.2 B86434 plain
+    person -1.1 0 -0.5 0 ground man top shirt D8C8A0 bottom shorts 4A4A52 hat straw C8A858
+
+shape FL_REC_CANE_BULLOCKS
+    home place:RECONCAVO
+    drives 5 country pace 0.25 truck
+    # A two-wheeled bullock cart of cane on its way to the old mill.
+    box 0 1.05 -0.8 0.85 0.08 1.3 6A4428
+    mirrorx
+    tyre 0.98 0.8 -0.9 0.75 0.14
+    repeat 4 0 0.2 0
+    tube -0.45 1.2 -2.6 -0.45 1.25 0.7 0.11 5 8A9A48
+    repeat 4 0 0.2 0
+    tube 0.05 1.2 -2.4 0.05 1.25 0.6 0.11 5 A8A050
+    repeat 3 0 0.2 0
+    tube 0.55 1.2 -2.7 0.55 1.3 0.6 0.11 5 7A8A3A
+    tube 0 1.0 0.4 0 1.1 2.9 0.07 4 5A3A22
+    animal ox -0.55 0.03 2.5 90 walk coat 8A5A34
+    animal ox 0.55 0.03 2.5 90 walk coat C8B89A
+    box 0 1.4 2.9 0.85 0.07 0.08 5A3A22
+    person 1.15 0.03 2.2 90 walk man top shirt E8E4D8 bottom trousers 7A6A52 hat straw C8A858 carry stick
+
+shape FL_REC_STILL_CHIMNEY
+    # The brick chimney and roofless boiling house of an old sugar mill, a fig taking hold on its wall.
+    tbox 0 -0.5 0 1.3 1.3  0 14 0 0.75 0.75 A8583C
+    box 0 14.2 0 0.95 0.25 0.95 8A4430
+    box 0 4.5 0 1.25 0.12 1.25 8A4430
+    box -0.5 1.6 7 2.6 2.0 0.3 B07058
+    box -3.1 1.6 10.5 0.3 2.0 3.8 B07058
+    box -0.5 1.6 14 2.6 2.0 0.3 A86850
+    repeat 3 0 0 2.4
+    box 2.0 1.2 8.0 0.3 1.6 0.45 B87860
+    box 2.0 3.0 10.4 0.32 0.3 3.0 B87860
+    blob -2.6 3.9 11.5 1.0 0.8 1.4 34642A leafy
+    tube -2.9 0 11.8 -2.7 3.6 11.5 0.1 4 8A7A64
+
+shape FL_REC_CONVENT
+    # The Franciscan convent on the river at Paraguacu: a white church front with a curling gable framed in dark
+    # stone, one bell tower with a tiled cap, the long wing of arched windows, the steps down to the landing.
+    box 0 -0.5 0 5 0.9 17 9A8E7C
+    box -1 5 -6 3.2 4.8 6 F4F0E4
+    gable -1 9.8 -6 3.2 5.9 2.0 0.2 A8583A F4F0E4
+    box 2.35 5.1 -6 0.1 4.9 6 F8F5EC
+    tri 2.4 10 -10 2.4 13.2 -6 2.4 10 -2 F8F5EC
+    blob 2.35 10.6 -9.6 0.2 0.7 0.9 8A7A64 plain
+    blob 2.35 10.6 -2.4 0.2 0.7 0.9 8A7A64 plain
+    tube 2.5 10.2 -10 2.5 13.3 -6 0.14 4 8A7A64
+    tube 2.5 13.3 -6 2.5 10.2 -2 0.14 4 8A7A64
+    box 2.5 10.0 -6 0.12 0.16 6.0 8A7A64
+    box 2.45 13.9 -6 0.08 0.55 0.08 8A7A64
+    box 2.45 14.05 -6 0.08 0.08 0.34 8A7A64
+    repeat 3 0 0 3.4
+    box 2.5 2.4 -9.4 0.06 2.0 0.95 8A7A64
+    repeat 3 0 0 3.4
+    box 2.55 2.2 -9.4 0.04 1.8 0.7 4A3A2A
+    casements 2.47 6.2 -11 0 1 10 2.4 3 1 1.0 1.8 8A7A64 lit 0.4 bar
+    box 0.4 6.5 2.4 2.3 7.0 2.3 F4F0E4
+    box 0.4 10.0 2.4 2.45 0.18 2.45 8A7A64
+    box 0.4 13.5 2.4 2.5 0.2 2.5 8A7A64
+    box 2.72 11.7 2.4 0.04 1.0 0.6 2A2018
+    box 0.4 11.7 4.72 0.6 1.0 0.04 2A2018
+    dome 0.4 13.6 2.4 2.0 2.2 C8C0B0
+    box 0.4 16.3 2.4 0.08 0.6 0.08 4A4038
+    box -1.2 3.4 11 2.8 3.0 6.4 F4F0E4
+    gable -1.2 6.4 11 2.9 6.5 1.7 0.3 A8583A F4F0E4
+    casements 1.62 1.2 5.0 0 1 12 4.6 5 2 0.8 1.3 8A7A64 lit 0.3 bar
+    repeat 5 0.4 -0.22 0
+    box 5.0 0.25 -6 0.3 0.14 5.0 B4A894
+
+shape FL_REC_TOBACCO_BARN
+    # A long tobacco warehouse of the Reconcavo: ochre walls, a row of tall louvred windows, a steep tile roof with a
+    # raised ventilating ridge, bales at the doors.
+    box 0 2.7 0 4.2 2.9 13 D8A858
+    box 0 0.3 0 4.25 0.6 13.05 8A6448
+    gable 0 5.6 0 4.4 13.2 2.6 0.45 A8543A D8A858
+    box 0 8.4 0 1.0 0.45 9 6A4A32
+    gable 0 8.85 0 1.3 9.3 0.8 0.2 9A4A34 6A4A32
+    repeat 9 0 0 2.8
+    box 4.23 3.2 -11.2 0.04 1.5 0.65 F0ECE0
+    repeat 9 0 0 2.8
+    box 4.28 3.2 -11.2 0.02 1.35 0.5 5A3A22
+    mirror
+    box 4.3 1.6 6.8 0.05 1.6 1.0 4A2E1A
+    repeat 4 0 0 1.1
+    box 5.4 0.45 4.6 0.55 0.45 0.45 8A6A3A
+    repeat 3 0 0 1.1
+    box 5.4 1.3 5.1 0.5 0.4 0.45 9A7A44
+    person 5.6 0 -5 0 stand man top shirt 3A6A8A bottom trousers 4A3A2A hat cap 2A2A2A
+
+shape FL_REC_SAVEIRO
+    home place:RECONCAVO | 0.008 8 80 | water free
+    # A saveiro at its mooring: the broad wooden sailing boat of the Bay, a red-brown sail on a raking mast, a load of
+    # pots and sacks amidships. It floats.
+    hull 0 -0.15 -0.3 1.3 4.6  0 1.1 -0.3 1.9 5.8 2A5A8A
+    hull 0 0.85 -0.3 1.82 5.65  0 1.2 -0.3 1.92 5.85 E8E0C8
+    box 0 1.2 -0.8 1.4 0.06 4.0 8A6440
+    tube 0 1.2 1.2 0 10.5 0.2 0.13 5 6A4A2E
+    tri 0.02 9.9 0.25 0.02 2.3 0.9 0.02 2.5 -5.0 B8603A
+    tri -0.02 9.9 0.25 -0.02 2.3 0.9 -0.02 2.5 -5.0 A8502E
+    tube 0 2.3 0.95 0 2.5 -5.1 0.07 4 6A4A2E
+    tri 0 8.6 0.45 0 1.9 4.6 0 2.0 1.6 D8C8A0
+    repeat 3 0 0 0.9
+    blob 0.6 1.6 -2.6 0.45 0.42 0.45 9A4A28 plain
+    repeat 2 0 0 1.0
+    blob -0.6 1.55 -2.2 0.5 0.34 0.45 C8AC78 plain
+    person -0.4 1.25 -3.9 0 stand man top shirt E8E4D8 bottom shorts 3A4A6A hat straw C8A858
+
+# ---- Acre ------------------------------------------------------------------------------------------------------------
+
+shape FL_ACR_HOUSE
+    # A forest settler's house: raw grey-brown planks on stilts, a wide palm-thatch roof, an open porch with a
+    # hammock and a ladder of steps down to the red ground.
+    repeat 3 0 0 2.9
+    cyl 1.8 -0.2 -2.9 0.13 0.11 1.5 6 5A4434
+    repeat 3 0 0 2.9
+    cyl -2.2 -0.2 -2.9 0.13 0.11 1.5 6 5A4434
+    box -0.2 1.35 0 2.3 0.1 3.4 7A5E44
+    box -0.9 2.5 0 1.6 1.05 3.2 A
+    repeat 9 0 0 0.72
+    box 0.71 2.5 -2.9 0.015 1.05 0.025 A:0.7
+    hip -0.3 3.55 0 2.6 3.6 1.9 0.6 B
+    repeat 3 0 0 3.0
+    cyl 1.95 1.4 -3.0 0.07 0.07 2.2 5 6A5038
+    box 1.95 2.3 -1.7 0.03 0.04 1.5 6A5038
+    box 0.73 2.35 0.6 0.03 0.9 0.45 3A2A1C
+    box 0.73 2.7 -1.6 0.03 0.45 0.5 3A2A1C
+    tube 1.6 2.3 0.8 1.7 2.0 1.8 0.06 4 C8402A
+    tube 1.7 2.0 1.8 1.6 2.3 2.8 0.06 4 E8B040
+    repeat 5 0.24 -0.27 0
+    box 2.3 1.3 -0.6 0.14 0.05 0.55 8A6A4A
+
+shape FL_ACR_NUT_PILE
+    # Brazil-nut gatherers at their heap: the round brown pods, one split open, sacks and a carrying basket.
+    repeat 4 0 0 0.3
+    blob 0.2 0.14 -0.5 0.16 0.15 0.16 5A3A22 plain
+    repeat 3 0 0 0.3
+    blob -0.1 0.14 -0.35 0.16 0.15 0.16 6A4428 plain
+    repeat 2 0 0 0.3
+    blob 0.05 0.36 -0.2 0.15 0.14 0.15 4A2E1A plain
+    repeat 2 0 0 0.55
+    blob -0.6 0.32 0.8 0.34 0.36 0.3 B89C68 plain
+    cyl 0.3 0 1.0 0.2 0.3 0.6 8 8A6A3A
+    person 0.9 0 -0.8 120 squat man top shirt 3A6A4A bottom trousers 4A3A2A hat cap 8A2A1A
+    person -0.8 0 -1.4 0 stand woman top tshirt D8A030 bottom trousers 3A4A6A hat scarf A83A2A
+
+shape FL_ACR_RUBBER_TREE
+    # A rubber tree on its trail: a pale trunk cut in slanting lines with a cup, the tapper reaching with a knife.
+    cyl 0 -0.3 0 0.32 0.22 7.5 9 B8B0A0
+    tube 0.3 1.9 -0.2 0.22 1.3 0.18 0.035 4 F4F2EA
+    tube 0.3 1.55 -0.2 0.25 1.05 0.14 0.03 4 6A4A32
+    cyl 0.34 0.82 0.18 0.06 0.1 0.14 8 8A8E94
+    tube 0 6.2 0 1.2 8.6 0.8 0.09 4 A8A090
+    tube 0 6.6 0 -1.1 8.8 -0.6 0.09 4 A8A090
+    blob 0 9.2 0 2.6 1.8 2.6 2A5E2A leafy
+    blob 1.4 8.4 1.2 1.5 1.1 1.5 356A2E leafy
+    blob -1.3 8.6 -1.1 1.6 1.2 1.6 255224 leafy
+    person 1.0 0 0.1 180 stand man top shirt C8B890 bottom trousers 4A4A3A hat hat 6A5030 carry bag hand 0.35 1.5 0.05
+
+shape FL_ACR_MANIOC_FLOUR
+    # A flour house: a thatched open shed over a clay oven with its wide copper pan, a man turning the manioc meal.
+    mirrorx
+    mirror
+    cyl 1.6 0 2.0 0.08 0.08 2.3 5 6A4A2E
+    quad -2.1 2.3 -2.5 -2.1 2.3 2.5 0 3.3 2.5 0 3.3 -2.5 A89050
+    quad 2.1 2.3 -2.5 2.1 2.3 2.5 0 3.3 2.5 0 3.3 -2.5 B89C58
+    box -0.3 0.4 0 0.9 0.4 1.1 B0603C
+    cyl -0.3 0.8 0 0.9 0.95 0.14 14 7A4A2A
+    cyl -0.3 0.93 0 0.82 0.82 0.03 14 F0DCA0
+    box 0.63 0.25 0 0.04 0.2 0.3 2A1A10
+    person 1.1 0 0.3 180 stand man top sleeveless E8E4D8 bottom shorts 5A4A3A hat cap 2A4A6A hand 0.1 1.0 0.2
+    tube 0.65 1.2 0.2 -0.4 0.95 0.1 0.03 4 8A6A3A
+    blob -0.9 0.3 1.8 0.3 0.34 0.3 E8E0C8 plain
+
+shape FL_ACR_STUMP_LOGS
+    # A fallen giant sawn into squared beams and boards, stacked to season at the roadside.
+    repeat 3 0 0 0.75
+    box 0 0.22 -0.75 0.28 0.2 2.4 B8683C
+    repeat 2 0 0 0.75
+    box 0 0.62 -0.4 0.28 0.2 2.2 A85A34
+    cyl 1.4 0 1.9 0.7 0.6 0.9 10 7A5438
+    cyl 1.4 0.9 1.9 0.55 0.55 0.04 10 D8A868
+    blob 1.0 0.15 2.6 0.5 0.18 0.3 8A5A38 lumpy plain
+
+shape FL_ACR_MOTO_TAXI
+    home place:ACRE
+    drives 12 two-wheeler
+    # A red trail motorbike bound for town with a passenger riding behind.
+    motorbike 0 0 0 0 C8302A
+    person 0 0 0.1 90 ride man seat 0.85 top shirt 2A6AB8 bottom trousers 3A3A42 helmet E8B020
+    person 0 0 -0.45 90 ride woman seat 0.9 top tshirt D8487A bottom trousers 4A5A7A helmet F0ECE0
+
+shape FL_ACR_MUD_PICKUP
+    home place:ACRE
+    drives 8
+    # A high pickup caked red to the windows, drums and sacks in the bed.
+    carbody pickup E8E4DC
+    box 0.91 0.6 0 0.01 0.28 1.9 A8482A
+    box -0.91 0.6 0 0.01 0.28 1.9 A8482A
+    box 0 0.62 -2.3 0.8 0.22 0.02 A04426
+    cyl -0.35 0.95 -1.5 0.3 0.3 0.75 10 2A62B8
+    blob 0.35 1.2 -1.6 0.35 0.3 0.45 C4A874 plain
+
+shape FL_ACR_NUT_GIANT
+    # A Brazil-nut tree left standing alone in cleared pasture: a column of a trunk without a branch for thirty
+    # metres and a compact crown high on top, white cattle grazing at its foot.
+    cyl 0 -0.5 0 1.3 0.85 8 10 8A7A68
+    cyl 0 7.4 0 0.85 0.65 20 10 968674
+    tube 0 26 0 3.8 31 2.4 0.3 5 8A7A68
+    tube 0 27 0 -3.6 31.5 -2.0 0.3 5 8A7A68
+    tube 0 27 0 -1.2 33 3.2 0.25 5 8A7A68
+    tube 0 27 0 1.8 33.5 -3.0 0.25 5 8A7A68
+    tube 0 27 0 0 34 0 0.3 5 8A7A68
+    blob 0 34.5 0 5.0 3.4 5.0 2A5A28 leafy
+    blob 3.8 31.8 2.4 3.0 2.2 3.0 35682E leafy
+    blob -3.6 32.2 -2.0 3.2 2.3 3.2 244E22 leafy
+    blob -1.2 33.4 3.4 2.6 2.0 2.6 2F6230 leafy
+    blob 1.9 34.0 -3.2 2.7 2.1 2.7 2A5A28 leafy
+    mirror
+    tbox 0 -0.5 1.4 0.3 1.1  0 2.6 0.7 0.2 0.3 80705E
+    animal zebu 5 0 -4 30 graze coat E8E4D8
+    animal zebu 7 0 3 140 graze coat D8D4C8
+    animal zebu -4 0 7 -70 lie coat E0DCD0
+
+shape FL_ACR_STILT_SCHOOL
+    # A plank school on stilts at a clearing's edge, painted blue and white, a long walkway and children coming out.
+    repeat 7 0 0 2.6
+    cyl 2.6 -0.2 -7.8 0.14 0.12 1.7 6 5A4434
+    repeat 7 0 0 2.6
+    cyl -2.6 -0.2 -7.8 0.14 0.12 1.7 6 5A4434
+    box 0 1.6 0 3.2 0.12 8.4 8A6A4A
+    box -0.6 3.0 0 2.4 1.3 8.0 E8ECF0
+    box -0.6 2.15 0 2.43 0.45 8.03 2A6AB8
+    gable -0.6 4.3 0 2.9 8.5 1.7 0.6 9AA2AA E8ECF0
+    casements 1.82 2.7 -7.6 0 1 15.2 1.3 5 1 1.3 1.1 2A6AB8 lit 0.3 bar
+    repeat 12 0 0 1.5
+    box 3.1 2.2 -8.2 0.04 0.45 0.04 2A6AB8
+    box 3.1 2.65 0 0.05 0.04 8.3 2A6AB8
+    repeat 6 0.3 -0.28 0
+    box 3.4 1.55 0 0.18 0.05 0.9 8A6A4A
+    person 2.5 1.72 -2 0 stand child top tshirt F4F2EA bottom shorts 2A4A8A carry backpack
+    person 2.6 1.72 -0.9 20 walk child top tshirt F4F2EA bottom skirt 2A4A8A carry backpack
+    person 5.6 0 0.6 0 walk child top tshirt F4F2EA bottom shorts 2A4A8A carry backpack
+
+shape FL_ACR_GEOGLYPH_TOWER
+    # A timber lookout over an ancient earthwork: the ditch and bank of a great square drawn in the pasture, the
+    # red soil showing, and a plank tower with stairs to see it from.
+    box -10 0.05 -11 9 0.07 0.9 8A4A2C
+    box -10 0.05 11 9 0.07 0.9 8A4A2C
+    box -19 0.05 0 0.9 0.07 11 8A4A2C
+    box -1 0.05 0 0.9 0.07 11 8A4A2C
+    tbox -10 0 -13 10 1.0  -10 0.7 -13 10 0.3 78964A
+    tbox -10 0 13 10 1.0  -10 0.7 13 10 0.3 78964A
+    tbox -21 0 0 1.0 13  -21 0.7 0 0.3 13 78964A
+    mirror
+    tube 4 -0.3 1.8 3.2 9 1.3 0.16 5 6A4A2E
+    mirror
+    tube 0.6 -0.3 1.8 1.4 9 1.3 0.16 5 6A4A2E
+    mirror
+    tube 3.8 2 1.7 1.2 5 1.5 0.07 4 6A4A2E
+    box 2.3 9.1 0 1.7 0.12 2.0 8A6A4A
+    box 2.3 10.1 0 1.75 0.04 2.05 6A4A2E
+    mirrorx
+    mirror
+    box 3.6 10.0 1.8 0.06 1.0 0.06 6A4A2E
+    hip 2.3 11.3 0 1.8 2.1 1.0 0.3 A89050
+    tube 4.6 0 4.5 3.0 9 2.2 0.08 4 8A6A4A
+    person 3.4 9.22 -0.6 0 watch woman top shirt D8A030 bottom trousers 3A4A6A hat cap F0ECE0
+
+# ---- Marajo island ----------------------------------------------------------------------------------------------------
+
+shape FL_MRJ_HOUSE
+    # A house of the flooded island: painted boards on tall stilts, a gallery with a white rail, a steep roof, the
+    # plank walk down to dry ground.
+    repeat 4 0 0 2.1
+    cyl 1.9 -0.3 -3.15 0.12 0.11 2.2 6 4A3A2C
+    repeat 4 0 0 2.1
+    cyl -2.0 -0.3 -3.15 0.12 0.11 2.2 6 4A3A2C
+    box 0 1.95 0 2.4 0.1 3.6 7A6048
+    box -0.7 3.15 0 1.6 1.1 3.3 A
+    box -0.7 3.95 0 1.63 0.14 3.33 F4F2EA
+    gable -0.5 4.25 0 2.4 3.7 1.8 0.45 B A
+    repeat 4 0 0 2.2
+    cyl 2.2 2.0 -3.3 0.07 0.07 2.3 5 F4F2EA
+    box 2.3 2.85 -2.1 0.04 0.05 1.4 F4F2EA
+    box 2.3 2.85 2.1 0.04 0.05 1.4 F4F2EA
+    repeat 8 0 0 0.35
+    box 2.3 2.45 -3.4 0.02 0.4 0.025 F4F2EA
+    repeat 8 0 0 0.35
+    box 2.3 2.45 0.95 0.02 0.4 0.025 F4F2EA
+    box 0.93 3.0 0 0.03 0.95 0.45 3A2A1C
+    box 0.93 3.2 -2.0 0.03 0.55 0.55 F4F2EA
+    box 0.96 3.2 -2.0 0.01 0.42 0.42 2A3A4A
+    box 0.93 3.2 2.0 0.03 0.55 0.55 F4F2EA
+    box 0.96 3.2 2.0 0.01 0.42 0.42 2A3A4A
+    repeat 7 0.36 -0.3 0
+    box 2.55 1.92 0 0.2 0.05 0.6 8A7054
+
+shape FL_MRJ_FLOODED_MEADOW
+    # Flooded grassland: shallow brown-green water in uneven reaches with tufts of grass standing up through it and
+    # white egrets wading.
+    quad -3.0 0.05 -5.5 1.8 0.05 -4.0 2.4 0.05 0.5 -3.8 0.05 -0.6 5E7A6A water
+    quad -3.8 0.06 -0.6 2.4 0.06 0.5 1.2 0.06 4.8 -2.2 0.06 5.8 66806A water
+    quad 1.8 0.04 -4.0 3.6 0.04 -1.8 3.2 0.04 0.0 2.4 0.04 0.5 708A70 water
+    cyl -2.6 0 -4.6 0.28 0.05 0.8 5 8AAA3A
+    cyl -1.0 0 -2.2 0.22 0.04 0.65 5 9AB446
+    cyl 1.5 0 -3.2 0.3 0.05 0.9 5 7A9A34
+    cyl -3.1 0 0.9 0.32 0.05 0.95 5 8AAA3A
+    cyl 0.6 0 0.9 0.2 0.04 0.55 5 A0B850
+    cyl -1.4 0 3.1 0.26 0.05 0.75 5 7A9A34
+    cyl 1.9 0 2.4 0.3 0.05 0.85 5 8AAA3A
+    cyl 2.9 0 -0.9 0.2 0.04 0.55 5 9AB446
+    cyl -2.0 0 4.6 0.22 0.04 0.7 5 8AAA3A
+    animal egret 0.2 0 -1.0 40 stand
+    animal egret -1.6 0 1.9 -80 graze
+
+shape FL_MRJ_IBISES
+    # Scarlet ibises feeding on a mud bank at the water's edge.
+    blob 0 -0.15 0 2.0 0.3 3.4 7A6A52 lumpy plain
+    animal ibis 0.5 0.12 -2.0 20 graze coat E8201A
+    animal ibis -0.4 0.15 -0.9 -60 stand coat F03018
+    animal ibis 0.7 0.12 0.2 140 graze coat D81814
+    animal ibis -0.2 0.15 1.3 70 stand coat E8201A
+    animal ibis 0.4 0.12 2.3 -150 graze coat F03018
+    animal ibis -0.9 2.4 0.4 30 fly coat E8201A
+
+shape FL_MRJ_BUFFALO_HERD
+    # Water buffaloes of the island, black and heavy, some lying in a wallow with egrets about.
+    quad -3.2 0.03 -3.6 2.0 0.03 -2.4 2.6 0.03 2.8 -2.4 0.03 3.4 5A5E46 water
+    animal buffalo -1.0 -0.55 -1.6 30 lie
+    animal buffalo 1.0 0 0.4 -100 graze
+    animal buffalo -1.4 -0.3 2.0 160 stand
+    animal buffalo 2.6 0 -3.2 70 graze scale 0.8
+    animal egret 2.2 0 2.6 -40 stand
+
+shape FL_MRJ_BUFFALO_RIDER
+    # A herdsman riding a saddled buffalo along the verge.
+    animal buffalo 0 0 0 90 walk back 1.45
+    box 0 1.5 -0.1 0.4 0.06 0.45 8A2A1E
+    person 0 0 0 90 ride man seat 1.45 top shirt E8E4D8 bottom trousers 4A4A52 hat straw D8B860
+
+shape FL_MRJ_MARAJOARA_STALL
+    # Marajoara pottery: big round urns and jars painted in red and black lines on cream, on stepped shelves.
+    box 0 0.3 0 0.6 0.3 1.6 8A6A44
+    box -0.35 0.85 0 0.3 0.25 1.6 7A5A38
+    repeat 3 0 0 1.15
+    blob 0.2 1.0 -1.15 0.38 0.42 0.38 E4CCA0 plain
+    repeat 3 0 0 1.15
+    cyl 0.2 1.33 -1.15 0.16 0.24 0.26 10 E4CCA0
+    repeat 3 0 0 1.15
+    cyl 0.2 1.0 -1.15 0.392 0.392 0.07 12 9A2A1A
+    repeat 3 0 0 1.15
+    cyl 0.2 0.82 -1.15 0.36 0.36 0.05 12 1E1A18
+    repeat 3 0 0 1.15
+    cyl 0.2 1.2 -1.15 0.33 0.33 0.05 12 1E1A18
+    repeat 4 0 0 0.75
+    blob -0.35 1.28 -1.1 0.2 0.18 0.2 B8583A plain
+    person -1.0 0 0.6 0 stand woman top shirt 2A8A6A bottom longskirt 8A3A2A hat straw D8B860
+
+shape FL_MRJ_BUFFALO_CART
+    home place:MARAJO
+    drives 6 pace 0.25 truck
+    # A cart drawn by a buffalo with a load of milk churns and cheese for the port.
+    box 0 0.95 -0.8 0.8 0.07 1.1 6A4428
+    mirrorx
+    box 0.8 1.2 -0.8 0.04 0.2 1.1 2A7A5A
+    mirrorx
+    tyre 0.95 0.55 -0.9 0.55 0.2
+    cyl -0.35 1.02 -1.4 0.24 0.18 0.62 10 B8BEC4 shiny
+    cyl 0.35 1.02 -1.3 0.24 0.18 0.62 10 B8BEC4 shiny
+    cyl 0 1.02 -0.6 0.24 0.18 0.62 10 A8AEB4 shiny
+    mirrorx
+    tube 0.55 0.95 0.3 0.5 1.1 2.4 0.04 4 5A3A22
+    animal buffalo 0 0 2.2 90 walk
+    person 0.3 0.3 0.1 90 sit man seat 0.75 top tshirt D8402A bottom shorts 3A4A5A hat straw D8B860
+
+shape FL_MRJ_CORRAL_STILTS
+    # A ranch above the flood: a raised plank cattle race and a high house for the herdsmen with buffaloes standing
+    # in the water around it.
+    quad -9 0.04 -13 6 0.04 -11 7 0.04 10 -8 0.04 13 5E7466 water
+    repeat 5 0 0 3.2
+    cyl 0.5 -0.3 -6.4 0.18 0.16 2.7 6 4A3A2C
+    repeat 5 0 0 3.2
+    cyl -5 -0.3 -6.4 0.18 0.16 2.7 6 4A3A2C
+    box -2.2 2.45 0 3.4 0.14 7.2 7A6048
+    box -2.6 4.0 0 2.4 1.45 5.6 3A7A9A
+    hip -2.4 5.45 0 3.2 6.4 2.2 0.5 9A5A3A
+    casements -0.19 3.3 -5 0 1 10 1.3 4 1 1.0 1.1 F4F2EA lit 0.3 bar
+    repeat 9 0 0 1.75
+    box 1.1 3.1 -7 0.05 0.55 0.05 F4F2EA
+    box 1.1 3.65 0 0.06 0.05 7.1 F4F2EA
+    repeat 8 0 0 1.5
+    box 3.6 0.7 -5.4 0.08 0.8 0.08 6A5038
+    box 3.6 1.3 -0.2 0.05 0.07 5.4 8A6A4A
+    box 3.6 0.8 -0.2 0.05 0.07 5.4 8A6A4A
+    animal buffalo 5.6 -0.3 -3 30 stand
+    animal buffalo 6.2 -0.4 2 -60 drink
+    animal buffalo 2.2 -0.3 9 120 stand
+
+shape FL_MRJ_JOANES_RUIN
+    # The ruin of the old mission church at Joanes: a thick bell wall of reddish iron stone with its arched openings
+    # and the broken side walls, above the shore.
+    blob 0 -0.8 0 6 1.6 12 8A7A5A 0.3 plain
+    box 0 3.6 -5.5 0.8 3.4 1.2 9A5A40
+    box 0 3.6 -1.1 0.8 3.4 1.2 9A5A40
+    box 0 7.4 -3.3 0.8 0.5 3.4 A86446
+    tri 0 7.9 -6.4 0 10.2 -3.3 0 7.9 -0.2 9A5A40
+    box 0 1.0 -3.3 0.75 0.8 1.0 8A5038
+    box -3 1.8 3.0 0.5 1.4 2.6 8A5038
+    box -3 1.3 8.2 0.5 0.9 2.0 9A5A40
+    box -6.5 1.5 -1 0.5 1.1 3.6 84503A
+    blob 1.4 0.6 1.2 1.0 0.6 1.2 8A5A44 0.6 plain
+    blob -1.4 0.6 6.4 0.8 0.5 0.9 9A6A50 0.6 plain
+    blob -0.3 8.0 -0.3 0.7 0.5 0.6 3A6A2A leafy
+
+shape FL_MRJ_FISH_WEIR
+    # A river quay: a plank jetty on posts with a painted river boat tied up, baskets of the catch.
+    repeat 6 0 0 1.8
+    cyl -0.9 -1.6 -4.5 0.14 0.12 2.5 6 4A3A2C
+    repeat 6 0 0 1.8
+    cyl 0.9 -1.6 -4.5 0.14 0.12 2.5 6 4A3A2C
+    box 0 0.9 0 1.2 0.08 5.4 8A6A4A
+    hull 3.4 -0.3 0 1.0 3.6  3.4 0.8 0 1.5 4.6 C8402A
+    box 3.4 1.55 -0.8 1.1 0.75 2.4 F0ECE0
+    box 3.4 2.35 -0.8 1.25 0.07 2.7 2A6AB8
+    repeat 5 0 0 0.9
+    box 4.53 1.6 -2.6 0.02 0.35 0.3 2A3A4A
+    repeat 3 0 0 0.6
+    cyl 0.4 0.98 -0.8 0.24 0.3 0.36 8 A8844A
+    repeat 3 0 0 0.6
+    blob 0.4 1.34 -0.8 0.24 0.08 0.24 A8B4BC plain shiny
+    person -0.4 0.98 1.6 0 stand man top tshirt 2A8A5A bottom shorts 4A3A2A hat cap F0ECE0
+
+# ---- Goias ------------------------------------------------------------------------------------------------------------
+
+shape FL_GOI_HOUSE
+    # A colonial house of the gold towns: low and wide, whitewash over a dark stone plinth, tall windows framed in
+    # bright paint with arched heads, a deep tile roof.
+    box -0.6 0.3 0 2.5 0.3 4.8 7A6A5A
+    box -0.6 1.95 0 2.4 1.35 4.7 A
+    gable -0.6 3.3 0 2.5 4.8 1.6 0.55 B A
+    box 1.9 3.22 0 0.14 0.09 4.95 F4F0E4
+    mirror
+    box 1.83 1.95 4.62 0.05 1.35 0.12 2A5AA0
+    repeat 2 0 0 2.0
+    box 1.83 1.9 -3.5 0.04 0.8 0.55 E8B020
+    repeat 2 0 0 2.0
+    box 1.87 1.9 -3.5 0.02 0.68 0.43 2A5AA0
+    repeat 2 0 0 2.0
+    box 1.83 1.9 1.5 0.04 0.8 0.55 E8B020
+    repeat 2 0 0 2.0
+    box 1.87 1.9 1.5 0.02 0.68 0.43 2A5AA0
+    repeat 2 0 0 2.0
+    cyl 1.83 2.7 -3.5 0.55 0.05 0.3 8 E8B020
+    repeat 2 0 0 2.0
+    cyl 1.83 2.7 1.5 0.55 0.05 0.3 8 E8B020
+    box 1.84 1.45 0 0.05 1.15 0.55 2A5AA0
+    box 2.1 0.12 0 0.3 0.14 0.8 9A8A78
+
+shape FL_GOI_TERMITES
+    # Termite mounds of the cerrado: knobbly clay towers of different height in the dry grass.
+    tbox 0 -0.2 0 0.75 0.7  0.1 1.3 0.05 0.35 0.3 A8623C
+    blob 0.1 1.35 0.05 0.38 0.45 0.35 B06A42 0.5 plain
+    blob 0.4 0.5 0.35 0.35 0.45 0.3 9C5A36 0.5 plain
+    tbox -0.8 -0.2 2.0 0.45 0.45  -0.8 0.75 2.0 0.18 0.18 9A6A48
+    blob -0.8 0.75 2.0 0.22 0.28 0.22 A47450 0.5 plain
+    tbox 0.5 -0.2 -2.2 0.55 0.6  0.4 1.0 -2.3 0.22 0.25 8A5A40
+    blob 0.4 1.0 -2.3 0.28 0.35 0.3 946248 0.5 plain
+    cyl -0.6 0 -0.9 0.25 0.02 0.55 5 C8B058
+    cyl 1.0 0 1.3 0.22 0.02 0.5 5 B8A04A
+
+shape FL_GOI_PEQUI_STALL
+    # Pequi in season: basins of the yellow fruit, jars of preserve and a sun umbrella at the lay-by.
+    cyl -0.5 0 0 0.04 0.04 2.5 5 8A8E92
+    cyl -0.5 2.3 0 1.6 0.05 0.5 10 E85A2A
+    box 0.1 0.7 0 0.5 0.05 1.2 8A6A44
+    box 0.1 0.32 0 0.4 0.32 0.06 6A4A2A
+    repeat 3 0 0 0.75
+    cyl 0.2 0.75 -0.75 0.2 0.32 0.16 10 2A7AC8
+    repeat 3 0 0 0.75
+    blob 0.2 0.93 -0.75 0.27 0.13 0.27 F0C020 0.4 plain
+    repeat 4 0 0 0.3
+    cyl -0.22 0.75 -0.45 0.09 0.08 0.26 8 D89A20 shiny
+    person -0.8 0 0.8 0 sit woman seat 0.45 top tshirt 2A9A8A bottom skirt 5A3A6A hat straw D8B860
+
+shape FL_GOI_SEED_SACKS
+    # Big white bags of seed and fertiliser at the field's edge beside a blue planter.
+    repeat 3 0 0 1.3
+    box -0.6 0.55 -1.3 0.55 0.55 0.55 E8E8E4
+    repeat 3 0 0 1.3
+    box -0.6 1.14 -1.3 0.42 0.05 0.42 C8C8C4
+    box 0.8 0.85 1.4 0.25 0.12 1.7 2A5AB8
+    repeat 6 0 0 0.6
+    cyl 0.8 0.95 -0.1 0.18 0.28 0.5 8 E8B020
+    repeat 6 0 0 0.6
+    box 0.8 0.3 -0.1 0.05 0.22 0.2 3A3A3E
+    repeat 6 0 0 0.6
+    tube 0.8 0.3 -0.1 0.8 0.85 -0.1 0.04 3 3A3A3E
+    tube 0.8 0.85 3.0 0.8 0.5 4.0 0.07 4 2A5AB8
+
+shape FL_GOI_HORSE_CART
+    home place:GOIAS
+    drives 4 country pace 0.35 truck
+    # A light horse cart with rubber wheels carrying milk churns from the small farm to the collecting point.
+    box 0 0.85 -0.6 0.75 0.06 0.95 2A6A4A
+    mirrorx
+    box 0.75 1.05 -0.6 0.03 0.15 0.95 E8B020
+    mirrorx
+    tyre 0.88 0.5 -0.7 0.5 0.16
+    cyl -0.3 0.9 -1.0 0.22 0.17 0.6 10 B8BEC4 shiny
+    cyl 0.3 0.9 -0.9 0.22 0.17 0.6 10 B8BEC4 shiny
+    mirrorx
+    tube 0.4 0.85 0.3 0.36 1.0 2.0 0.035 4 5A3A22
+    animal horse 0 0 1.9 90 walk coat 9A6A40
+    person 0 0.3 0.0 90 sit man seat 0.65 top shirt 4A7AB8 bottom trousers 5A4A3A hat hat C8A870
+
+shape FL_GOI_GRAIN_LORRY
+    home place:GOIAS
+    drives 8 lorry
+    # A long soya lorry: a red cab and a high-sided tipping body with a green sheet over the load.
+    vehicle
+    cabfront 0 1.9 4.6 1.2 1.15 0.95 B8302A windows
+    box 0 0.8 0 1.0 0.14 6.0 2A2A2E
+    box 0 2.0 -1.6 1.22 0.95 4.6 D8D4CC
+    repeat 7 0 0 1.45
+    box 1.25 2.0 -5.9 0.02 0.95 0.06 8A8E92
+    repeat 7 0 0 1.45
+    box -1.25 2.0 -5.9 0.02 0.95 0.06 8A8E92
+    tbox 0 2.95 -1.6 1.22 4.6  0 3.3 -1.6 0.7 4.3 2A6A4A
+    headlamps 0 1.2 5.57 0.8
+    taillamps 0 1.0 -6.25 0.9
+    windscreen 0 2.45 5.56 1.0 0.4 0.05
+    mirrorx
+    tyre 1.05 0.55 4.6 0.55 0.32 10
+    mirrorx
+    tyre 1.05 0.55 2.2 0.55 0.45 10
+    mirrorx
+    tyre 1.05 0.55 -3.4 0.55 0.45 10
+    mirrorx
+    tyre 1.05 0.55 -4.8 0.55 0.45 10
+
+shape FL_GOI_CERRADO_GROVE
+    # Twisted trees of the cerrado: crooked corky trunks with elbows, small crowns of leathery leaves.
+    tube 0 -0.3 0 0.6 1.5 0.2 0.26 6 6A4E3A
+    tube 0.6 1.5 0.2 -0.1 2.6 -0.3 0.2 5 6A4E3A
+    tube -0.1 2.6 -0.3 0.9 3.6 -0.9 0.13 4 6A4E3A
+    tube 0.6 1.5 0.2 1.4 2.7 1.1 0.13 4 6A4E3A
+    blob 0.9 4.0 -1.0 1.5 0.75 1.4 6A7A32 leafy
+    blob 1.5 3.1 1.3 1.1 0.6 1.0 7A8A38 leafy
+    tube -1.0 -0.3 3.8 -1.6 1.2 4.4 0.22 6 5E4432
+    tube -1.6 1.2 4.4 -0.8 2.3 5.0 0.16 5 5E4432
+    tube -0.8 2.3 5.0 -1.5 3.1 4.6 0.1 4 5E4432
+    blob -1.4 3.4 4.8 1.3 0.7 1.3 5E702C leafy
+    tube 0.2 -0.3 -4.0 -0.2 1.8 -3.6 0.18 6 70543E
+    tube -0.2 1.8 -3.6 0.6 2.5 -4.4 0.12 4 70543E
+    tube -0.2 1.8 -3.6 -0.9 2.6 -3.0 0.1 4 70543E
+    blob 0.7 2.8 -4.5 0.9 0.55 0.9 76843A leafy
+    blob -1.0 2.9 -2.9 0.8 0.5 0.8 687832 leafy
+
+shape FL_GOI_VEREDA
+    # A vereda: a damp green hollow with a clear stream and a line of tall buriti palms, macaws on one.
+    quad -2.5 0.04 -12 1.0 0.04 -11 2.0 0.04 2 -1.0 0.04 1 4A7A72 water
+    quad -1.0 0.05 1 2.0 0.05 2 1.0 0.05 12 -2.6 0.05 11 54847A water
+    cyl 3.0 -0.3 -8 0.35 0.26 11 8 8C7C68
+    fronds 3.0 10.8 -8 14 3.4 1.3 4E8A34
+    cyl -4.0 -0.3 -3 0.35 0.26 13.5 8 80705E
+    fronds -4.0 13.3 -3 14 3.6 1.4 58923A
+    cyl 2.6 -0.3 3 0.32 0.24 9 8 8C7C68
+    fronds 2.6 8.8 3 13 3.2 1.2 468030
+    cyl -3.4 -0.3 8 0.34 0.25 12 8 867664
+    fronds -3.4 11.8 8 14 3.4 1.3 4E8A34
+    blob 3.0 9.8 -8 0.5 1.0 0.5 8A5A2A plain
+    blob -3.8 0.4 -9 1.2 0.6 1.4 6AA040 leafy
+    blob 3.6 0.35 8 1.0 0.5 1.6 7AAA48 leafy
+    animal bluemacaw -3.9 14.4 -2.8 20 stand
+    animal bluemacaw -3.0 14.0 -2.2 -60 fly
+
+shape FL_GOI_ROSARIO_CHURCH
+    # A whitewashed church of a gold town: a tall front between two square towers with tiled pointed caps, a
+    # triangular gable, blue and ochre frames.
+    box 0 -0.3 0 5.6 0.6 9 8A7A68
+    box -1 4.6 0 3.8 4.4 7.6 F4F0E4
+    gable -1 9.0 0 3.9 7.7 2.8 0.35 A8583A F4F0E4
+    mirror
+    box 2.6 6.0 6.0 2.2 5.8 2.0 F8F5EC
+    mirror
+    hip 2.6 11.8 6.0 2.25 2.05 2.6 0.25 A04E34
+    mirror
+    box 4.82 9.8 6.0 0.04 0.9 0.6 2A2018
+    mirror
+    box 4.82 9.8 6.0 0.02 1.05 0.08 E8B020
+    box 3.0 4.8 0 0.2 4.6 4.0 F8F5EC
+    tri 3.22 9.4 -4.0 3.22 12.4 0 3.22 9.4 4.0 F8F5EC
+    box 3.25 9.4 0 0.12 0.14 4.1 2A5AA0
+    box 3.24 14.0 -0.0 0.06 0.55 0.06 5A4A38
+    box 3.24 12.9 0 0.06 0.55 0.06 5A4A38
+    box 3.22 1.9 0 0.08 1.9 1.1 2A5AA0
+    cyl 3.22 3.8 0 1.1 0.1 0.6 8 E8B020
+    casements 3.23 5.6 -3.4 0 1 6.8 1.9 3 1 0.9 1.6 2A5AA0 lit 0.4 head E8B020 bar
+
+shape FL_GOI_SILOS
+    # The soya's silos on the plateau: a row of ribbed steel bins with cone roofs, a tall leg elevator and a low dryer.
+    repeat 3 0 0 8.6
+    cyl 0 -0.3 -8.6 3.8 3.8 10 14 C8CCD0
+    repeat 3 0 0 8.6
+    cyl 0 9.7 -8.6 4.0 0.4 2.4 14 A8AEB4
+    repeat 3 0 0 8.6
+    cyl 0 3.0 -8.6 3.86 3.86 0.16 14 8A9096
+    repeat 3 0 0 8.6
+    cyl 0 6.4 -8.6 3.86 3.86 0.16 14 8A9096
+    box 2.0 9 14.2 0.55 9.3 0.55 D8402A
+    box 2.0 18.6 14.2 1.0 0.6 1.0 8A9096
+    tube 2.0 18.4 14.2 0 12.2 8.6 0.18 5 8A9096
+    tube 2.0 18.4 14.2 0 12.2 0 0.14 5 8A9096
+    box -1 3.0 19 2.4 3.3 2.2 9AA0A6
+    gable -1 6.3 19 2.5 2.3 1.0 0.2 2A6A4A 9AA0A6
+
+# ---- Santa Catarina valleys ----------------------------------------------------------------------------------------------
+
+shape FL_SCV_HOUSE
+    # A half-timbered house of the valley settlers: red brick panels between dark posts, braces and rails, a steep
+    # tiled roof with an attic window in the gable, a porch with flower boxes.
+    box -0.4 0.25 0 2.5 0.25 4.0 8A8278
+    box -0.4 1.9 0 2.4 1.4 3.9 A
+    repeat 6 0 0 1.55
+    box 2.02 1.9 -3.87 0.03 1.4 0.07 3A2618
+    box 2.02 0.55 0 0.03 0.07 3.9 3A2618
+    box 2.02 1.55 0 0.025 0.05 3.9 3A2618
+    box 2.02 3.25 0 0.04 0.09 3.95 3A2618
+    mirror
+    tube 2.03 0.55 3.85 2.03 1.55 2.35 0.05 4 3A2618
+    mirror
+    tube 2.03 3.2 3.85 2.03 1.6 2.35 0.05 4 3A2618
+    gable -0.4 3.3 0 2.45 4.0 2.9 0.1 B A
+    mirror
+    box -0.4 3.4 4.03 2.45 0.08 0.03 3A2618
+    mirror
+    box -0.4 4.8 4.03 0.07 1.3 0.03 3A2618
+    mirror
+    box -0.4 4.7 4.05 0.45 0.45 0.02 F4F0E4
+    mirror
+    box -0.4 4.7 4.08 0.32 0.32 0.02 2A3A4A
+    mirror
+    tube -0.4 6.1 4.03 1.3 3.45 4.03 0.05 4 3A2618
+    mirror
+    tube -0.4 6.1 4.03 -2.1 3.45 4.03 0.05 4 3A2618
+    box 2.04 1.35 0 0.04 1.05 0.5 2A5A44
+    casements 2.04 1.5 -3.5 0 1 2.6 1.1 2 1 0.7 0.95 F4F0E4 lit 0.45 bar shutters 2A6A4A
+    casements 2.04 1.5 0.9 0 1 2.6 1.1 2 1 0.7 0.95 F4F0E4 lit 0.45 bar shutters 2A6A4A
+    repeat 2 0 0 4.4
+    box 2.06 1.38 -2.2 0.06 0.08 0.85 6A3A22
+    repeat 8 0 0 0.19
+    blob 2.09 1.52 -2.86 0.07 0.08 0.09 D8283A plain
+    repeat 8 0 0 0.19
+    blob 2.09 1.52 1.54 0.07 0.08 0.09 D8283A plain
+
+shape FL_SCV_CHURCH
+    # A country church of the valleys in painted boards: butter yellow with white trim, a porch tower with a slender
+    # steep spire, pointed windows.
+    box -0.6 0.3 0 3.2 0.4 6.2 8A8278
+    box -0.6 3.0 -0.6 3.0 2.4 5.2 F0D070
+    gable -0.6 5.4 -0.6 3.05 5.3 3.2 0.05 7A3A30 F0D070
+    box 0 4.2 5.6 1.5 3.6 1.4 F0D070
+    box 0 7.9 5.6 1.65 0.14 1.55 F6F3EA
+    tbox 0 8.0 5.6 1.5 1.4  0 9.0 5.6 0.9 0.85 7A3A30
+    spire 0 9.0 5.6 1.0 4.8 8 6A3028
+    box 0 14.3 5.6 0.05 0.55 0.05 3A3430
+    box 0 14.45 5.6 0.05 0.05 0.28 3A3430
+    box 1.52 1.9 5.6 0.04 1.25 0.6 2A6A5A
+    tri 1.55 3.15 5.0 1.55 3.8 5.6 1.55 3.15 6.2 2A6A5A
+    box 1.52 5.8 5.6 0.04 0.55 0.3 2A3A4A
+    repeat 4 0 0 2.4
+    box 2.42 3.0 -4.4 0.04 1.1 0.38 F6F3EA
+    repeat 4 0 0 2.4
+    box 2.46 3.0 -4.4 0.02 0.95 0.26 2A4A6A
+    repeat 4 0 0 2.4
+    tri 2.46 4.1 -4.78 2.46 4.7 -4.4 2.46 4.1 -4.02 F6F3EA
+    box 2.41 3.0 -5.8 0.03 2.4 0.05 F6F3EA
+    box -3.61 3.0 -5.8 0.03 2.4 0.05 F6F3EA
+
+shape FL_SCV_FLOWER_GARDEN
+    # A front garden of the valleys: a clipped lawn, mounds of hydrangea, roses and marigolds behind a low white
+    # fence.
+    box -0.8 0.03 0 1.6 0.03 2.6 4A8A34
+    repeat 14 0 0 0.37
+    box 0.9 0.35 -2.4 0.02 0.35 0.05 F6F4EC
+    box 0.9 0.5 0 0.02 0.03 2.55 F6F4EC
+    blob -1.3 0.55 -1.7 0.65 0.55 0.65 3A6A34 leafy
+    blob -1.0 0.95 -1.6 0.36 0.28 0.36 5A7AD8 plain
+    blob -1.6 0.9 -2.1 0.28 0.22 0.3 E07AB0 plain
+    blob 0.2 0.3 -0.8 0.3 0.3 0.34 D82838 plain
+    blob 0.0 0.25 0.1 0.28 0.25 0.3 F0A020 plain
+    blob 0.25 0.22 0.9 0.24 0.22 0.3 F4E040 plain
+    blob -1.2 0.6 1.6 0.7 0.6 0.75 356030 leafy
+    blob -0.9 1.0 1.9 0.36 0.28 0.36 D860A0 plain
+    blob -1.4 1.1 1.2 0.34 0.26 0.34 8A6AD0 plain
+    blob -1.9 0.3 0.2 0.3 0.3 0.34 F4F2EA plain
+
+shape FL_SCV_PRESERVE_STALL
+    # Jams, honey and smoked sausage from the colonial farm, on a painted stand with a little pitched roof.
+    mirrorx
+    mirror
+    box 0.6 1.1 1.2 0.06 1.1 0.06 F4F0E4
+    gable 0 2.2 0 0.85 1.4 0.6 0.2 B0402E F4F0E4
+    box 0.2 0.8 0 0.5 0.05 1.2 2A6A4A
+    box 0.62 0.45 0 0.04 0.35 1.15 F0D070
+    repeat 6 0 0 0.34
+    cyl 0.4 0.85 -0.85 0.11 0.11 0.24 8 A8203A shiny
+    repeat 6 0 0 0.34
+    cyl 0.4 1.09 -0.85 0.12 0.12 0.05 8 F4F0E4
+    repeat 5 0 0 0.4
+    cyl 0.1 0.85 -0.8 0.1 0.1 0.3 8 E8A820 shiny
+    repeat 5 0 0 0.3
+    tube 0.6 2.1 -0.6 0.6 1.7 -0.6 0.05 5 7A2A1E
+    person -0.5 0 0 0 stand woman top shirt F4F0E4 bottom longskirt 2A4A8A apron D8283A
+
+shape FL_SCV_BIKE_FARMER
+    home place:SANTA_CATARINA
+    drives 3 country pace 0.2 truck
+    # A farmer pushing home: a handcart of green fodder and tins with a dog trotting alongside.
+    box 0 0.7 -0.2 0.55 0.06 0.8 2A6AB8
+    mirrorx
+    box 0.55 0.9 -0.2 0.03 0.15 0.8 2A6AB8
+    mirrorx
+    tyre 0.65 0.43 -0.2 0.38 0.12
+    blob 0 1.15 -0.3 0.55 0.4 0.75 6AA038 0.4 plain
+    mirrorx
+    tube 0.4 0.7 -0.9 0.3 0.95 -1.6 0.03 4 5A3A22
+    person 0 0.03 -1.7 90 walk man top shirt C8402A bottom trousers 4A4A52 hat straw D8B860 hand 0.3 0.95 -1.5 hand -0.3 0.95 -1.5
+    animal dog 0.9 0.03 0.6 90 walk
+
+shape FL_SCV_MAILBOX_SHELTER
+    # A painted wooden bus shelter with a shingle roof and milk churns waiting on a stand.
+    box -0.5 1.2 0 0.08 1.2 1.6 F0D070
+    mirror
+    box 0 1.2 1.55 0.55 1.2 0.06 F0D070
+    quad -0.75 2.75 -1.85 -0.75 2.75 1.85 0.85 2.35 1.85 0.85 2.35 -1.85 7A3A30
+    box -0.15 0.45 0 0.25 0.05 1.4 6A3A22
+    box -0.15 0.22 0 0.2 0.22 0.06 6A3A22
+    box 0.3 0.5 2.6 0.45 0.05 0.6 8A6A44
+    box 0.3 0.25 2.6 0.35 0.25 0.05 6A4A2A
+    repeat 2 0 0 0.5
+    cyl 0.3 0.55 2.35 0.19 0.14 0.55 10 B8BEC4 shiny
+    person -0.1 0 -0.5 0 sit woman elder seat 0.5 top jacket 5A3A6A bottom skirt 3A3A4A hat scarf D8D0C8
+
+shape FL_SCV_HALF_TIMBER_FARM
+    # A great farmstead of half timber and brick with its barn: two steep roofs, dark frames in crosses, a tobacco
+    # curing house at the side.
+    box 0 0.3 0 3.8 0.6 8.4 8A8278
+    box 0 2.9 0 3.6 2.1 8 A85038
+    repeat 9 0 0 2.0
+    box 3.62 2.9 -8 0.04 2.1 0.1 3A2618
+    box 3.62 1.0 0 0.04 0.1 8 3A2618
+    box 3.62 2.9 0 0.04 0.08 8 3A2618
+    box 3.62 4.95 0 0.05 0.12 8.05 3A2618
+    repeat 4 0 0 4.0
+    tube 3.63 1.0 -8 3.63 2.9 -6 0.08 4 3A2618
+    repeat 4 0 0 4.0
+    tube 3.63 2.9 -4 3.63 4.9 -6 0.08 4 3A2618
+    casements 3.65 1.5 -7 0 1 14 3.2 4 2 0.85 1.0 F4F0E4 lit 0.4 bar
+    gable 0 5.0 0 3.8 8.2 4.2 0.5 9A4A32 A85038
+    mirror
+    box 0 5.2 8.22 3.6 0.1 0.04 3A2618
+    mirror
+    box 0 7.0 8.22 0.1 1.9 0.04 3A2618
+    mirror
+    tube 0 9.0 8.24 2.6 5.3 8.24 0.08 4 3A2618
+    mirror
+    tube 0 9.0 8.24 -2.6 5.3 8.24 0.08 4 3A2618
+    box -1 2.2 15 3.0 2.5 3.4 7A5230
+    gable -1 4.7 15 3.2 3.6 2.4 0.4 6A6660 7A5230
+    repeat 6 0 0 1.1
+    box 2.03 2.2 12.2 0.03 2.5 0.05 5A3A20
+
+shape FL_SCV_COVERED_BRIDGE
+    # A covered timber footbridge over a mill brook, painted red with white posts and a shingled roof, on stone piers.
+    quad -3 0.04 -3.6 5 0.04 -3.0 5 0.04 3.2 -3 0.04 3.6 4A7A80 water
+    mirror
+    box 0 0.4 5.6 2.0 0.9 1.0 8A8278
+    box 0 1.5 0 1.6 0.18 6.6 7A5A3A
+    repeat 7 0 0 2.1
+    box 1.45 2.9 -6.3 0.11 1.3 0.11 F4F0E4
+    repeat 7 0 0 2.1
+    box -1.45 2.9 -6.3 0.11 1.3 0.11 F4F0E4
+    mirrorx
+    box 1.5 2.2 0 0.05 0.55 6.5 A8382A
+    mirrorx
+    box 1.5 3.9 0 0.07 0.3 6.5 A8382A
+    gable 0 4.2 0 1.75 6.7 1.5 0.35 6A4A38 A8382A
+    repeat 6 0 0 2.1
+    tube 1.55 2.75 -6.2 1.55 3.6 -4.3 0.06 4 F4F0E4
+
+# ---- Gaucho pampa -----------------------------------------------------------------------------------------------------
+
+shape FL_GAU_HOUSE
+    # An estancia's rancho: thick limed walls, small deep windows with green shutters, a heavy thatch of santa-fe
+    # grass and a porch on forked posts.
+    box -0.7 1.4 0 2.2 1.4 5.0 A
+    hip -0.7 2.8 0 2.4 5.2 1.8 0.55 B
+    box -0.7 2.82 0 2.95 0.1 5.75 B:0.85
+    quad 1.6 3.0 -5.2 1.6 3.0 5.2 3.3 2.35 5.2 3.3 2.35 -5.2 B:0.9
+    repeat 4 0 0 3.3
+    cyl 3.1 0 -4.95 0.09 0.08 2.45 5 6A4A2E
+    box 1.52 1.1 0 0.04 1.1 0.55 2A5A3A
+    casements 1.51 1.3 -4.4 0 1 3.2 0.9 2 1 0.7 0.85 2A5A3A lit 0.4 shutters 2A6A44
+    casements 1.51 1.3 1.2 0 1 3.2 0.9 2 1 0.7 0.85 2A5A3A lit 0.4 shutters 2A6A44
+    box -1.8 4.4 -2.6 0.3 0.7 0.3 E8E0D0
+
+shape FL_GAU_HORSEMAN
+    # A gaucho on horseback in a long poncho, wide hat and bombachas, his dog at heel.
+    animal horse 0 0 0 90 walk coat 6A3A22
+    box 0 1.5 0 0.36 0.1 0.45 E8E0CC
+    person 0 0 0 90 ride man seat 1.52 top poncho 7A2A22 bottom trousers 2A2A32 hat hat 1E1A18 neckscarf D8302A shoe 2A1A10
+    animal dog 0.9 0 -1.2 90 walk
+
+shape FL_GAU_MATE_CIRCLE
+    # Meat roasting on stakes around a ground fire, two men with their mate gourd on low stools.
+    blob 0 0.04 0 0.9 0.1 0.9 3A2E28 lumpy plain
+    blob 0 0.22 0 0.25 0.22 0.25 E8701A plain glow
+    repeat 3 0 0 0.6
+    tube 0.6 0 -0.6 0.25 1.3 -0.6 0.03 4 5A4A3A
+    repeat 3 0 0 0.6
+    box 0.4 0.85 -0.6 0.07 0.32 0.2 9A3A22
+    person -1.1 0 -0.6 0 sit man seat 0.35 top shirt E8E4D8 bottom trousers 3A3A42 hat beret 1E1A18 neckscarf D8302A
+    person -0.3 0 1.3 -70 sit man elder seat 0.35 top poncho 8A6A4A bottom trousers 2A2A32 hat hat 3A2A1E
+    cyl -0.9 0 0.5 0.12 0.12 0.4 8 B8BEC4 shiny
+
+shape FL_GAU_SHEEP
+    # A flock of woolly sheep bunched on the short grass with a black dog.
+    animal sheep 0 0 -2.2 20 graze coat E8E0CC
+    animal sheep -1.1 0 -0.8 120 graze coat DCD4C0
+    animal sheep 0.7 0 -0.3 -40 stand coat E4DCC8
+    animal sheep -0.3 0 0.9 80 graze coat E8E0CC
+    animal sheep -1.7 0 1.8 200 stand coat D4CCB8
+    animal sheep 0.9 0 2.0 150 graze coat E0D8C4
+    animal dog 1.9 0 0.6 180 sit coat 1E1C1A
+
+shape FL_GAU_RHEAS
+    # Rheas striding in the grass, grey-brown with long necks.
+    animal rhea 0 0 -2.0 70 walk
+    animal rhea -1.4 0 0.2 110 graze
+    animal rhea 0.6 0 1.8 40 stand
+    animal rhea -0.8 0 3.2 -30 graze scale 0.6
+
+shape FL_GAU_SADDLE_RAIL
+    # A hitching rail with sheepskin saddles, braided reins and a wool poncho hung to air.
+    mirror
+    cyl 0 0 1.8 0.09 0.08 1.25 5 6A4A2E
+    box 0 1.2 0 0.07 0.07 2.0 7A5A38
+    repeat 2 0 0 1.1
+    box 0 1.3 -1.2 0.34 0.12 0.3 6A3A1E
+    repeat 2 0 0 1.1
+    blob 0 1.45 -1.2 0.36 0.1 0.34 E8E0CC 0.4 plain
+    box 0.09 0.82 0.9 0.02 0.46 0.55 8A2A22
+    box 0.115 0.62 0.9 0.01 0.05 0.55 E8D8B0
+    box 0.115 0.95 0.9 0.01 0.05 0.55 2A2A32
+    tube 0.08 1.2 1.6 0.1 0.45 1.65 0.02 3 3A2A1A
+
+shape FL_GAU_OMBU
+    # The ombu of the plains: a huge swollen root mound, several thick pale trunks and a wide, dense, rounded crown.
+    blob 0 0.3 0 3.0 1.0 3.0 8A7A62 0.5 plain
+    blob 1.8 0.1 1.2 1.6 0.6 1.0 807058 0.5 plain
+    blob -1.5 0.15 -1.6 1.4 0.6 1.4 94846A 0.5 plain
+    tube 0.6 0.4 0.4 1.8 4.2 1.4 0.75 7 988870
+    tube -0.5 0.4 0.1 -1.8 4.4 0.4 0.65 7 8A7A64
+    tube 0 0.4 -0.6 0.3 4.6 -1.8 0.7 7 A0907A
+    blob 0 6.6 0 6.4 3.0 6.4 3E6A2C leafy
+    blob 3.8 5.4 2.6 3.0 2.0 3.0 4A7832 leafy
+    blob -3.9 5.6 0.8 3.2 2.2 3.2 345E28 leafy
+    blob 0.8 5.3 -4.0 3.0 2.0 3.0 436E2E leafy
+    blob -1.0 8.6 -0.8 3.4 1.7 3.4 4A7832 leafy
+
+shape FL_GAU_STONE_CORRAL
+    # A mangueira of dry stone: a wide round wall of rough blocks built by hand, a gap with wooden bars, cattle and
+    # sheep inside.
+    ring 26 9.0 8
+    blob 0 0.35 0 0.75 0.6 1.15 7E7668 0.55 plain
+    ring 25 9.0 14
+    blob 0 0.98 0 0.55 0.42 0.95 8E8678 0.6 plain
+    ring 23 9.05 3
+    blob 0 1.4 0 0.38 0.26 0.7 746C60 0.6 plain
+    repeat 3 0 0.4 0
+    tube 9.1 0.3 -1.6 9.1 0.3 1.6 0.07 4 7A5A38
+    animal cow -3 0 -2 40 stand coat 8A4A2A
+    animal cow 1.5 0 3 -100 graze coat 2A2420
+    animal sheep 3 0 -3 130 stand coat E8E0CC
+    animal sheep 2 0 -4.5 60 graze coat DCD4C0
+    animal horse -4 0 3.5 10 stand coat 9A8A78
+
+shape FL_GAU_ESTANCIA
+    # An estancia's main house: a long white front under tile roofs, a tower room with a lookout, a deep arcade and
+    # the flagstone yard.
+    box -1.5 2.5 0 3.6 2.6 12 F4F0E4
+    hip -1.5 5.1 0 4.0 12.4 2.0 0.5 A8543A
+    box -1.5 7.0 -8 2.8 2.8 2.8 F4F0E4
+    hip -1.5 9.8 -8 3.0 3.0 1.8 0.4 A04E34
+    casements 1.32 8.0 -9.8 0 1 3.6 1.3 2 1 0.8 1.1 2A5A3A lit 0.4 bar
+    repeat 9 0 0 2.6
+    box 3.6 1.5 -10.4 0.22 1.55 0.22 F8F5EC
+    repeat 8 0 0 2.6
+    box 3.6 3.0 -9.1 0.2 0.25 1.1 F8F5EC
+    box 3.6 3.4 0 0.26 0.2 10.8 F8F5EC
+    quad 2.1 4.3 -10.9 2.1 4.3 10.9 3.9 3.55 10.9 3.9 3.55 -10.9 9A4A32
+    casements 2.12 1.0 -11 0 1 22 1.8 8 1 0.9 1.6 2A5A3A lit 0.4 bar
+    box 2.5 0.06 0 2.4 0.08 12 9A8E80
+
+shape FL_GAU_SHEARING_SHED
+    # A shearing shed of boards and tin, pens of rails before it, bales of wool stacked at the door.
+    box -1 2.0 0 3.6 2.1 9 8A6A48
+    gable -1 4.1 0 3.8 9.2 1.8 0.5 A8AEB4 8A6A48
+    repeat 15 0 0 1.25
+    box 2.63 2.0 -8.75 0.03 2.1 0.05 6A4E34
+    box 2.65 1.6 2.5 0.05 1.6 1.3 2A1E14
+    repeat 3 0 0 1.1
+    box 3.6 0.55 4.6 0.55 0.55 0.48 E8E0CC
+    repeat 2 0 0 1.1
+    box 3.6 1.6 5.1 0.5 0.45 0.48 DCD4C0
+    repeat 7 0 0 1.5
+    cyl 6.2 0 -9 0.08 0.07 1.1 5 6A4A2E
+    repeat 2 0 0.4 0
+    box 6.2 0.55 -4.5 0.04 0.05 4.5 8A6A48
+    animal sheep 4.6 0 -7 90 stand coat E8E0CC
+    animal sheep 4.4 0 -5.6 130 stand coat DCD4C0
+    animal sheep 5.0 0 -3.8 40 stand coat E4DCC8
+    person 4.4 0 0.5 0 stand man top shirt 3A5A8A bottom trousers 2A2A32 hat beret 1E1A18
+
+# ---- One more thing beside the road ------------------------------------------------------------------------------------
+
+shape FL_COF_PACK_MULE
+    # A farm hand leading a mule with two big panniers of fresh cherries down from the slope.
+    animal mule 0 0 0 90 walk coat 6A4A34
+    mirrorx
+    cyl 0.46 0.8 -0.1 0.24 0.32 0.55 8 A8844A
+    mirrorx
+    blob 0.46 1.38 -0.1 0.28 0.12 0.28 B8302A plain
+    box 0 1.36 -0.1 0.36 0.05 0.3 6A3A22
+    person 0.7 0 1.3 90 walk man top shirt E8E4D8 bottom trousers 4A5A6A hat straw D8B860
+
+shape FL_REC_SAMBA_RING
+    # A round of samba of the Bay: women in wide white skirts clapping and turning, a drummer on a box.
+    person 0 0 -1.3 40 wave woman top shirt F4F2EA bottom longskirt F4F2EA hat turban F4F2EA sash E8A030
+    person -0.9 0 -0.2 0 stand woman top shirt F4F2EA bottom longskirt E8E0F0 hat turban F4F2EA sash C8302A
+    person 0 0 1.2 -50 armup woman top shirt F8F4E8 bottom longskirt F8F4E8 hat turban E8E0D0 sash 2A6AB8
+    person 0.3 0 0 20 swim woman top shirt F4F2EA bottom longskirt F4F2EA hat turban F4F2EA sash D8A030
+    box -1.0 0.25 1.0 0.22 0.25 0.22 7A5030
+    person -1.0 0 1.0 -20 drum man seat 0.5 top shirt F4F2EA bottom trousers F4F2EA hat hat E8E0C8
+
+shape FL_SCV_WOOD_OVEN
+    # The farm's brick oven under its own little roof, a woman drawing out the loaves.
+    box 0 0.45 0 0.8 0.45 0.9 A8543A
+    dome 0 0.9 0 0.8 0.65 B86848
+    box 0.78 1.1 0 0.05 0.22 0.25 2A1A10
+    cyl -0.4 1.3 -0.4 0.14 0.12 0.9 6 8A4A34
+    mirror
+    cyl -0.9 0 1.3 0.07 0.07 2.2 5 6A4A2E
+    quad -1.1 2.4 -1.6 -1.1 2.4 1.6 0.7 2.1 1.6 0.7 2.1 -1.6 7A3A30
+    box 1.5 0.75 0.9 0.35 0.04 0.55 8A6A44
+    box 1.5 0.37 0.9 0.25 0.37 0.05 6A4A2A
+    repeat 3 0 0 0.3
+    blob 1.5 0.87 0.6 0.18 0.1 0.13 C8862A plain
+    person 1.6 0 -0.3 180 bend woman top shirt F4F0E4 bottom longskirt 4A6A9A apron F4F2EA hat scarf D8283A hand 0.9 1.1 0
+    tube 1.4 1.05 -0.2 0.85 1.05 0 0.03 4 8A6A3A

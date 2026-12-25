@@ -377,3 +377,17 @@ white cosmos | place:MAIZE_TRIANGLE | 2-5 | flowers_white | 0.20
 flowering aloes of the hills | place:ZULULAND | 5-8 | flowers_orange | 0.12
 Kalahari tufts | place:GHANZI | all | tuft_dry | 0.25
 Karoo bushes | place:KAROO | all | tuft_dry | 0.15
+
+# --- Fill R23
+dry tufts | place:SERTAO | all | tuft_dry | 0.3
+red flowers of the thorn | place:SERTAO | all | flowers_red | 0.04
+road grass | place:MINAS_COFFEE | all | grass_green | 0.35
+araucaria ferns | place:PARANA_PINES | all | fern | 0.3
+winter blue | place:PARANA_PINES | all | flowers_blue | 0.12
+wet reeds | place:MARAJO | all | reeds | 0.35
+lilies of the flood | place:MARAJO | all | lilies | 0.3
+cerrado grass | place:GOIAS | all | grass_gold | 0.5
+garden edge | place:SANTA_CATARINA | all | flowers_pink | 0.1
+valley lilies | place:SANTA_CATARINA | all | flowers_white | 0.08
+campo grass | place:PAMPA_GAUCHO | all | grass_green | 0.5
+campo flowers | place:PAMPA_GAUCHO | all | flowers_yellow | 0.05

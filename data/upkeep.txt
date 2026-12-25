@@ -345,3 +345,8 @@ cars 35 0.3 | place:GHANZI, place:MAKGADIKGADI
 walls damp 0.25 | place:PALEMBANG, place:MAKASSAR
 walls dust 0.3 | place:ANGELES
 fresh 80 | place:BATAM, place:PEKANBARU, place:DENPASAR, place:MALANG
+
+# --- Fill R23
+walls dust 0.7 | place:SERTAO
+walls damp 0.4 | place:MARAJO, place:ACRE
+fresh 85 | place:SANTA_CATARINA

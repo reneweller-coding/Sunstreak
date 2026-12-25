@@ -156,7 +156,7 @@ CHILEAN_RODEO_FARM | country:CHILE | all | any | 0.142 | yard
 PAMPA_GALPON | country:ARGENTINA, URUGUAY | all | any | 0.217 | yard
 ESTANCIA_HOUSE | country:ARGENTINA, URUGUAY | all | any | 0.108 | yard
 PAMPA_GALPON | country:PARAGUAY | all | any | 0.325 | yard
-COFFEE_FINCA | country:BRAZIL | all | any | 0.139 | yard
+COFFEE_FINCA | country:BRAZIL, -place:SERTAO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:SANTA_CATARINA, -place:RECONCAVO, -place:GOIAS | all | any | 0.139 | yard
 PAMPA_GALPON | country:BRAZIL | all | any | 0.139 | yard
 QUEENSLAND_HOMESTEAD | region:AUSTRALIA/QUEENSLAND, NORTHERN TERRITORY | all | any | 0.506 | yard
 QUEENSLAND_HOMESTEAD | country:AUSTRALIA, -region:AUSTRALIA/QUEENSLAND | all | any | 0.060 | yard
@@ -227,7 +227,7 @@ HERD_KARAKUL | country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN, AFGHANISTAN | all |
 HERD_YAK | region:CHINA/TIBET, QINGHAI, country:BHUTAN, NEPAL, region:INDIA/LADAKH, SIKKIM | all | any | 0.14 | edge
 HERD_ZEBU | country:INDIA, PAKISTAN, BANGLADESH, NEPAL, SRI LANKA, MYANMAR, ETHIOPIA, ERITREA, SUDAN, MALI, NIGER, BURKINA FASO, CHAD, SENEGAL, NIGERIA, KENYA, TANZANIA, MADAGASCAR, MALAWI, ZAMBIA, ZIMBABWE, MOZAMBIQUE, ANGOLA, ESWATINI, LESOTHO | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare, stubble_straw, rice_stubble, millet, sorghum | 0.08 | edge
 HERD_ANKOLE | country:UGANDA, RWANDA, BURUNDI, region:DR CONGO/NORTH KIVU | all | any | 0.14 | edge
-HERD_WHITE_ZEBU | country:BRAZIL, PARAGUAY, COLOMBIA, VENEZUELA, COSTA RICA, PANAMA, NICARAGUA, HONDURAS, GUATEMALA, EL SALVADOR, CUBA, DOMINICAN REPUBLIC, MEXICO, region:AUSTRALIA/QUEENSLAND, NORTHERN TERRITORY | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.10 | edge
+HERD_WHITE_ZEBU | country:BRAZIL, PARAGUAY, COLOMBIA, VENEZUELA, COSTA RICA, PANAMA, NICARAGUA, HONDURAS, GUATEMALA, EL SALVADOR, CUBA, DOMINICAN REPUBLIC, MEXICO, region:AUSTRALIA/QUEENSLAND, NORTHERN TERRITORY, -place:SERTAO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:SANTA_CATARINA, -place:PARANA_PINES | all | meadow, alpine, stubble, stubble_round, stubble_square, stubble_haystacks, ploughed, alfalfa, olives, orchard_bare | 0.10 | edge
 HERD_GOATS | fleet:AFRICA | all | any | 0.05 | edge
 HERD_GOATS | country:HAITI, JAMAICA, ANTIGUA AND BARBUDA, BARBADOS, GRENADA, SAINT KITTS AND NEVIS, SAINT LUCIA, SAINT VINCENT, DOMINICA, TRINIDAD AND TOBAGO, MEXICO, CAPE VERDE | all | any | 0.05 | edge
 HERD_PIGS | fleet:ISLANDS, country:FIJI, SAMOA, TONGA, PALAU, MICRONESIA, MARSHALL ISLANDS, KIRIBATI, TUVALU, NAURU, SOLOMON ISLANDS, PAPUA NEW GUINEA | all | any | 0.05 | edge
@@ -368,3 +368,12 @@ HERD_ZEBU | place:LIPTAKO | all | any | 0.08 | edge
 HERD_CAMELS | place:IFOGHAS, place:TIBESTI, place:TAGANT | all | any | 0.06 | edge
 # --- Fill R18
 CACAO_DRYING | place:YORUBALAND | 10-2 | any | 0.14 | edge
+
+# --- Fill R23
+HERD_GOATS | place:SERTAO | all | any | 0.14 | edge
+HERD_WHITE_ZEBU | place:ACRE | all | meadow | 0.14 | edge
+HERD_BUFFALO | place:MARAJO | all | meadow | 0.22 | edge
+HERD_MERINO | place:PAMPA_GAUCHO | all | meadow | 0.08 | edge
+HERD_HEREFORD | place:PAMPA_GAUCHO | all | meadow | 0.10 | edge
+HERD_HORSES | place:PAMPA_GAUCHO | all | meadow | 0.04 | edge
+FL_COF_DRYING_YARD | place:MINAS_COFFEE | all | coffee_bushes | 0.03 | yard

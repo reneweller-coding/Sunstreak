@@ -575,3 +575,9 @@ market         | place:PALEMBANG, place:DAVAO, place:ANGELES | town | day | 0.20
 elephants      | place:BANDAR_LAMPUNG | shape:FL_BDL_ELEPHANT_PARK | dawn,day,dusk | 1.0 | 0.50 | 200
 tropical_birds | place:DAVAO | town | dawn,day | 0.25 | 0.40 | 200
 church_bells   | place:ANGELES | shape:FL_ANG_HOLY_ROSARY | dawn,day,dusk | 1.0 | 0.55 | 450
+# --- Fill R23
+sheep_bells    | place:SERTAO, place:PAMPA_GAUCHO | village,field | dawn,day,dusk | 0.25 | 0.45 | 220
+frogs          | place:MARAJO | village,field | dusk,night | 0.6 | 0.45 | 300
+tropical_birds | place:ACRE, place:MARAJO, place:RECONCAVO | village,field | dawn,day | 0.5 | 0.45 | 250
+rooster        | place:SERTAO, place:MINAS_COFFEE, place:SANTA_CATARINA | village | dawn | 0.35 | 0.5 | 300
+desert_wind    | place:PAMPA_GAUCHO | field | day,dusk | 0.25 | 0.4 | 500
