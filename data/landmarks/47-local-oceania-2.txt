@@ -172,7 +172,7 @@ shape PATAKA
     box 1.21 2.6 0 0.01 0.4 0.4 3A2A1E
 
 shape KIWIFRUIT_PERGOLA
-    home region:NEW ZEALAND/BAY OF PLENTY, region:NEW ZEALAND/WAIKATO, region:ITALY/LAZIO, country:CHILE, region:CHINA/SHAANXI, -place:ATACAMA, -place:CARRETERA_AUSTRAL, -place:LAUCA, -place:TARAPACA, -place:TORRES_DEL_PAINE | 0.006 6 60 | country
+    home region:NEW ZEALAND/BAY OF PLENTY, region:NEW ZEALAND/WAIKATO, region:ITALY/LAZIO, country:CHILE, region:CHINA/SHAANXI, -place:ATACAMA, -place:CARRETERA_AUSTRAL, -place:LAUCA, -place:TARAPACA, -place:TORRES_DEL_PAINE, -place:LOESS_PLATEAU | 0.006 6 60 | country
     # A kiwifruit orchard: a flat green roof of vines on a grid of posts and wires, tall shelter hedges standing around it.
     box -5 2 0 5 0.12 10 4A7A2A
     repeat 5 -2.5 0 0
@@ -182,8 +182,10 @@ shape KIWIFRUIT_PERGOLA
     tube 0 0 0 0 1.95 0 0.06 4 8A7A60
     repeat 8 0 0 2.5
     blob -2 1.75 -8.75 0.06 0.06 0.06 8A6A40
-    box -5 3.5 11 5.5 3.5 0.6 2A4A2A
-    box -11 3.5 0 0.6 3.5 11 2A4A2A
+    repeat 4 -3 0 0
+    blob -0.6 2.7 11.4 1.8 2.9 1 3E6E34 0.35 leafy
+    repeat 7 0 0 3.4
+    blob -11.4 2.8 -10.2 1.1 3 2 3A6830 0.35 leafy
 
 shape EARTH_OVEN
     home SAMOA, TONGA, FIJI, FRENCH POLYNESIA, NEW ZEALAND | 0.006 3 25 | country
