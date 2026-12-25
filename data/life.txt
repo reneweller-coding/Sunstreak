@@ -379,3 +379,9 @@ paddy | place:LANKARAN | field | any | 0.06
 chickens | place:LANKARAN, place:POTOHAR, place:KALASH | village | any | 0.05
 anglers | place:KHUZESTAN | water | any | 0.1
 washing_line | place:KALASH, place:LANKARAN | village | any | 0.04
+# --- Fill M17
+anglers | place:AGADIR, place:ORAN, place:SOUSSE | water | any | 0.07
+swimmers | place:AGADIR, place:SOUSSE | water | warm | 0.08
+boat_launch | place:PORT_HARCOURT | water | any | 0.12
+anglers | place:KADUNA | water | any | 0.08
+cafe | place:ORAN, place:SOUSSE | town | any | 0.04

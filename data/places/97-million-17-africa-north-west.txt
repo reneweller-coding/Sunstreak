@@ -1,121 +1,260 @@
-# Cities of a million, skeletons of the tenth round.
+# Cities of a million of the tenth round: Morocco, Algeria, Tunisia, Senegal, Nigeria.
 
-place AGADIR | AGADIR | MOROCCO | DESERT | SOUSS-MASSA
+place AGADIR | AGADIR | MOROCCO | NOON | SOUSS-MASSA
     local أكادير
     town
-    land C2A574 B89A68 CCB080
+    pollution 45
+    sea 0 1 -3
+    water 1F6E8E
+    land CDB079 BFA06A D6BC88
+    verge DCC08A
+    ranges A89070 B8A488 6
+    hills 10 4 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F4F2EA 2A6A9A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.05 3 30
+    p BROADLEAF 0.02 4 40
+    c 6E8A44
+    scatter BLUE_FISHING_TRAWLER 0.006 14 60
+    scatter ORANGE_JUICE_CARTS 0.004 2 7
+    scatter MARKET_UMBRELLAS 0.004 3 10
+    scatter TAGINE_POTTERY_STALL 0.003 3 10
+    landmark FL_AGA_OUFELLA_KASBAH 80 120
+    once 4
+    landmark FL_AGA_SOUK_GATE 24 34
+    once 4
+    landmark FL_AGA_BEACH 14 24
+    once 4
 
-place ORAN | ORAN | ALGERIA | HAZE | ORAN
+place ORAN | ORAN | ALGERIA | NOON | ORAN
     local وهران
     town
-    land 7E9258 748850 88946A
+    pollution 60
+    sea 0 1 -7
+    water 25627E
+    land 8E9460 828A56 A09A6C
+    verge B4A078
+    ranges 8A8260 9C9678 7
+    hills 25 8 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.22 4 40
+    c EFE4C8 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.004 50 180
+    c D8D4C8
+    p PALM 0.03 3 30
+    p BROADLEAF 0.03 3 40
+    c 5E8440
+    scatter BLUE_FISHING_TRAWLER 0.005 20 70
+    scatter MINT_TEA_TERRACE 0.004 2 7
+    scatter BREAD_CART 0.004 2 7
+    landmark FL_ORN_STATION 34 46
+    once 4
+    landmark FL_ORN_THEATRE 30 44
+    once 4
+    landmark FL_ORN_SANTA_CRUZ 90 130
+    once 4
 
 place SOUSSE | SOUSSE | TUNISIA | NOON | SOUSSE
     local سوسة
     town
-    land 7E9258 748850 88946A
+    pollution 45
+    sea 0 1 -2
+    water 1C7A94
+    land C4AC74 B8A068 9C9A64
+    verge D8C08C
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F6F4EC 1E5FA8
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.05 3 30
+    p OLIVE 0.03 12 70
+    scatter OLIVE_OIL_STALL 0.004 2 8
+    scatter MINT_TEA_TERRACE 0.006 2 7
+    scatter TAGINE_POTTERY_STALL 0.003 3 9
+    scatter OW_CALECHE 0.004 2 6
+    scatter BLUE_FISHING_TRAWLER 0.004 20 60
+    landmark FL_SOU_RIBAT 36 50
+    once 4
+    landmark FL_SOU_MEDINA_WALL 20 30
+    once 4
+    landmark FL_SOU_KHALEF_TOWER 34 60
+    once 3
 
 place TOUBA | TOUBA | SENEGAL | DESERT | DIOURBEL
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 50
+    land D2B47C C6A870 DCC08E
+    verge E0C490
+    drive 3 1.0 0.96 0
+    bends 0.25 0.25 0.1
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c EDE4CC 2E7A5A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 4 30
+    c 5A7A38
+    p BAOBAB 0.012 14 120
+    scatter DT_TOUBA_CART 0.005 2 7
+    scatter DT_BASIN_STALL 0.006 2 8
+    scatter MARKET_UMBRELLAS 0.005 3 12
+    scatter DONKEY_CART 0.004 2 6
+    landmark FL_TBA_GREAT_MOSQUE 75 120
+    once 7
+    landmark FL_TBA_LIBRARY 30 46
+    once 3
+    landmark FL_TBA_OCASS_MARKET 16 26
+    once 4
 
 place IBADAN | IBADAN | NIGERIA | HAZE | OYO
     town
-    land 7E9258 748850 88946A
+    pollution 68
+    land 6E8A46 647E40 8A7A50
+    verge A86C44
+    ranges 7A6A58 8A7E6C 7
+    hills 45 12 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.22 4 40
+    c E8D8B0 8A4A2C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 40
+    c 4E7E32
+    p PALM 0.02 5 40
+    scatter HEAD_TRAY_SELLERS 0.006 2 7
+    scatter MARKET_UMBRELLAS 0.005 3 10
+    scatter RG_YAM_HEAPS 0.004 2 8
+    scatter PLANTAIN_STALL 0.003 2 8
+    landmark FL_IBD_COCOA_HOUSE 80 120
+    once 4
+    landmark FL_IBD_MAPO_HALL 40 56
+    once 4
+    landmark FL_IBD_BOWERS_TOWER 40 70
+    once 3
 
 place PORT_HARCOURT | PORT HARCOURT | NIGERIA | MORNING | RIVERS
     town
-    land 7E9258 748850 88946A
+    pollution 70
+    sea 0 1 -2
+    fresh
+    water 56603E 0.6
+    silt 0.5
+    land 4E8038 45742F 5E8A40
+    verge 8A6A48
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F2EAD4 2E7A78
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.06 3 40
+    p BROADLEAF 0.07 3 40
+    c 3C7A2E
+    scatter PANGA_BOAT 0.008 12 40
+    scatter BEACHED_PIROGUES 0.004 6 14
+    scatter PLANTAIN_STALL 0.004 2 8
+    scatter HEAD_TRAY_SELLERS 0.005 2 7
+    landmark FL_PHC_BRICK_HOUSE 30 44
+    once 4
+    landmark FL_PHC_MARKET_HALL 20 30
+    once 4
+    landmark FL_PHC_GARDEN_BANDSTAND 16 26
+    once 4
 
 place KADUNA | KADUNA | NIGERIA | TROPICAL | KADUNA
     town
-    land 7E9258 748850 88946A
+    pollution 62
+    sea 1 0 -4
+    fresh
+    water 6A6444 0.7
+    silt 0.6
+    land 849A50 788C46 A08A58
+    verge B47A4A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 40
+    c EDE4CC A84C34
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.08 3 40
+    c 4A7A30
+    scatter HEAD_TRAY_SELLERS 0.004 2 7
+    scatter CLAY_POT_STALL 0.003 3 9
+    scatter KEKE_TRICYCLE 0.006 1 5
+    scatter RG_YAM_HEAPS 0.003 2 8
+    landmark FL_KAD_LUGARD_HALL 34 48
+    once 4
+    landmark FL_KAD_FOOTBRIDGE 20 30
+    once 3
+    landmark FL_KAD_MUSEUM 26 40
+    once 3
 
 place ZARIA | ZARIA | NIGERIA | GOLDEN | KADUNA
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
-    lamps 30
+    pollution 58
+    land B8A058 AA8E4C C0A462
+    verge C08854
+    ranges 98806A A89480 4
+    drive 3 1.0 0.97 0
+    bends 0.3 0.3 0.15
+    lamps 40
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 40
+    c BC7C4A 2A5A8A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.05 4 40
+    c 6A7E34
+    p BAOBAB 0.01 12 100
+    scatter DONKEY_CART 0.005 2 6
+    scatter HERD_GOATS 0.004 4 14
+    scatter CALABASH_STALL 0.004 2 8
+    scatter SORGHUM_FIELD 0.006 30 90
+    scatter HEAD_TRAY_SELLERS 0.004 2 7
+    landmark FL_ZAR_PALACE_GATE 20 28
+    once 4
+    landmark FL_ZAR_CITY_WALL 18 28
+    once 4
+    landmark FL_ZAR_KUFENA_HILL 150 230
+    once 5
 
 place BENIN_CITY | BENIN CITY | NIGERIA | TROPICAL | EDO
     town
-    land 7E9258 748850 88946A
+    pollution 62
+    land 5E8A38 547E30 92603C
+    verge B05C38
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c A85030 8A8E90
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.08 3 40
+    c 3A742C
+    p PALM 0.03 4 40
+    scatter HEAD_TRAY_SELLERS 0.005 2 7
+    scatter PLANTAIN_STALL 0.004 2 8
+    scatter CLAY_POT_STALL 0.003 3 9
+    scatter MARKET_UMBRELLAS 0.004 3 10
+    landmark FL_BEN_PALACE_GATE 24 36
+    once 4
+    landmark FL_BEN_MUSEUM 30 44
+    once 4
+    landmark FL_BEN_MOAT 14 24
+    once 4

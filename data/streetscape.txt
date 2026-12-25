@@ -1330,3 +1330,16 @@ tree      | place:CANCUN | PALM
 wires     | place:CHIHUAHUA, place:TORREON, place:MERIDA | loose
 wires     | place:SAN_LUIS_POTOSI, place:CUERNAVACA | tangle
 wires     | place:CANCUN | tidy
+# --- Fill M17
+wires     | place:AGADIR | none
+wires     | place:ORAN, place:SOUSSE | loose
+wires     | place:IBADAN, place:PORT_HARCOURT, place:KADUNA, place:ZARIA, place:BENIN_CITY | tangle
+wires     | place:TOUBA | loose
+tree      | place:AGADIR | PALM*3 FLAMETREE
+tree      | place:SOUSSE | PALM*3 ORANGE
+tree      | place:TOUBA | NEEM
+tree      | place:IBADAN | FLAMETREE NEEM PALM
+tree      | place:PORT_HARCOURT | PALM*2 FLAMETREE*2
+tree      | place:KADUNA | NEEM
+tree      | place:ZARIA | NEEM*4 PALM
+tree      | place:BENIN_CITY | PALM FLAMETREE NEEM

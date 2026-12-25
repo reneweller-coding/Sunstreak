@@ -131,6 +131,7 @@ shape CAIRO_TAXI
 
 shape PETIT_TAXI
     drives 18 city
+    drives 2 city in place:AGADIR
     drives 4 country
     home MOROCCO | 0.005 0.5 8 | town
     # A petit taxi: a small red hatchback with a roof rack sign, squeezing through the medina gate.

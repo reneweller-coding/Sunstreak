@@ -197,3 +197,9 @@ walls dust 0.12 | place:MINAB, place:KHUZESTAN
 walls damp 0.4 | place:LANKARAN
 walls dust 0.05 | place:KALASH, place:AJLOUN
 fresh 85 | place:AJLOUN
+# --- Fill M17
+fresh 85 | place:AGADIR, SOUSSE, TOUBA
+walls dust 0.35 | place:ZARIA
+walls dust 0.2 | place:TOUBA
+walls damp 0.3 | place:PORT_HARCOURT, BENIN_CITY
+walls peel 0.15 | place:IBADAN, ORAN

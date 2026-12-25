@@ -566,3 +566,7 @@ SLABS    | place:SAN_LUIS_POTOSI | C89C8C A87C70 | size=0.7
 TILES    | place:MERIDA | E4DCC8 B8AC94 | size=0.5
 SETTS    | place:CUERNAVACA | 9A8878 766458 | size=0.35
 CONCRETE | place:CANCUN | DCD6C6 B8B0A0 | size=1.4
+# --- Fill M17
+TILES    | place:AGADIR | D8C0A0 B89C7A | size=0.4
+EARTH    | place:ZARIA | C08C5C A87448 | size=1.0
+BRICK    | place:BENIN_CITY | B8684A 8E4A34 | size=0.25
