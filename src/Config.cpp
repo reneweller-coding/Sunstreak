@@ -193,6 +193,8 @@ bool loadSettings( Settings &settings )
                 settings.m_oncoming = std::clamp( std::stoi( val ), 0, 3 );
             else if ( key == "pedestrians" )
                 settings.m_pedestrians = std::clamp( std::stoi( val ), 0, 2 );
+            else if ( key == "guide" )
+                settings.m_guide = val == "1";
             else if ( key == "colour_blind" )
                 settings.m_colourBlind = val == "1";
             else if ( key == "text_size" )
@@ -262,6 +264,7 @@ bool saveSettings( const Settings &settings )
     out << "drift=" << settings.m_drift << "\n";
     out << "oncoming_traffic=" << settings.m_oncoming << "\n";
     out << "pedestrians=" << settings.m_pedestrians << "\n";
+    out << "guide=" << ( settings.m_guide ? 1 : 0 ) << "\n";
     out << "colour_blind=" << ( settings.m_colourBlind ? 1 : 0 ) << "\n";
     out << "text_size=" << settings.m_textSize << "\n";
     out << "profile=" << settings.m_profile << "\n";

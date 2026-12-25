@@ -19,6 +19,7 @@
 #include "Crash.h"
 #include "Critters.h"
 #include "Games.h"
+#include "Guide.h"
 #include "FieldWork.h"
 #include "FarmPlace.h"
 #include "Data.h"
@@ -56,6 +57,7 @@
 #include "Track.h"
 #include "Trees.h"
 #include "Vehicles.h"
+#include "VectorFont.h"
 #include "Train.h"
 #include "Upkeep.h"
 #include "Upload.h"
@@ -4098,6 +4100,64 @@ int main( int argc, char **argv )
             }
         std::printf( "      %d places in their own script, %d traced\n", locals, traced );
         check( locals > 200 && traced == locals && scriptNameErrors() == 0, "place names in their own script" );
+    }
+
+    {   // The travel guide (data/guide/): the reader, every sentence in its box, the card on the road screen.
+        check( guideErrors() == 0, "data/guide reads without errors" );
+        const std::string long110( 111, 'a' );
+        check( guideLineErrors( "NEON | A sentence.\n# a comment\n" ) == 0 && guideLineErrors( "NOWHERE | A sentence.\n" ) == 1 &&
+                   guideLineErrors( "NEON | One.\nNEON | Two.\n" ) == 1 && guideLineErrors( "NEON | " + long110 + "\n" ) == 1 &&
+                   guideLineErrors( "NEON | Caf\xc3\xa9.\n" ) == 1 && guideLineErrors( "NEON |\nNEON\n" ) == 2,
+               "the guide's reader counts wrong lines" );
+        // The widest a sentence can be: the most characters, in words of ordinary length (every glyph is as wide).
+        std::string full;
+        while ( full.size() < GuideMost ) full += "mountains ";
+        full.resize( GuideMost );
+        int   sentences = 0, high = 0;
+        float scales[] = { 1.0f, 1.15f, 1.3f };
+        for ( float scale : scales )
+        {
+            setTextScale( scale );
+            for ( const float screen : { 720.0f, 800.0f } )
+            {
+                const float unit = std::min( screen / 720.0f, 1280.0f / 1150.0f );
+                const auto  fits = [&]( const std::string &text )
+                {
+                    const std::vector<std::string> lines = guideLines( text, unit, 1280.0f );
+                    bool                           ok = !lines.empty() && lines.size() <= 2;
+                    for ( const std::string &l : lines ) ok = ok && textWidth( l, GuideSize * unit ) <= 1280.0f - 80.0f * unit;
+                    return ok;
+                };
+                high += fits( full ) ? 0 : 1;
+                for ( int b = 0; b < biomeCount(); ++b )
+                {
+                    const std::string &said = guideOf( static_cast<BiomeE>( b ) );
+                    if ( said.empty() ) continue;
+                    ++sentences;
+                    high += fits( said ) ? 0 : 1;
+                }
+            }
+        }
+        setTextScale( 1.0f );
+        std::printf( "      %d sentences of the guide\n", sentences / 6 );
+        check( sentences >= 60 && high == 0, "every sentence of the guide takes two lines at most, at every text size" );
+        const BiomeE said = static_cast<BiomeE>( biomeId( "NEON" ) );
+        BiomeE       silent = said;
+        for ( int b = 0; b < biomeCount(); ++b )
+            if ( guideOf( static_cast<BiomeE>( b ) ).empty() ) silent = static_cast<BiomeE>( b );
+        GuideCard card;
+        card.arrive( silent );
+        check( silent == said || ( !card.due() && card.alpha() == 0.0f ), "a place without a sentence shows nothing" );
+        card.arrive( said );
+        card.update( 10.0f, true );
+        const bool waits = card.due() && card.alpha() == 0.0f;
+        card.update( 3.0f, false );
+        const bool shows = card.due() && card.alpha() > 0.99f;
+        card.update( GuideShown, false );
+        const bool gone = !card.due();
+        card.arrive( said );
+        card.update( GuideGivesUp + 1.0f, true );
+        check( waits && shows && gone && !card.due(), "the guide's card waits, shows for a while and goes" );
     }
 
     {   // People on foot: the dress of the world, the figures, the street, the car among them.

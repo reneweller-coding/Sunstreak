@@ -1369,6 +1369,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_world.update( *m_track, startS, 1000 );
     m_camInit = false;
     m_popups.clear();
+    m_guideCard.arrive( m_track->stageBiome( m_track->stageAt( startS ) ) );
     m_lastS = startS;
     m_startS = startS;
 }
@@ -2031,6 +2032,30 @@ void Game::frame( float dt )
             if ( m_options.m_action == "overtaker" ) m_traffic.oncomingNow( 900.0 );
             if ( m_options.m_action == "garage" ) m_state = StateE::GARAGE;
             if ( m_options.m_action == "records" ) m_state = StateE::RECORDS;
+            if ( m_options.m_action == "pause" )
+            {
+                m_pauseReturn = StateE::RACE;
+                m_state = StateE::PAUSED;
+                m_menuIndex = 0;
+            }
+            if ( m_options.m_action == "passport" )
+            {   // The regions page with the present country opened and the present place picked.
+                const BiomeE    b = m_track->stageBiome( m_track->stageAt( m_car.m_s ) );
+                const BiomeDef &d = biomeDef( b );
+                const auto      rows = regionRows();
+                m_state = StateE::PASSPORT;
+                m_passportPage = static_cast<int>( PassportE::REGIONS );
+                for ( size_t i = 0; d.m_country && d.m_region && i < rows.size(); ++i )
+                {
+                    if ( std::strcmp( rows[i].m_country, d.m_country ) != 0 ) continue;
+                    m_passportPick = m_passportCountry = static_cast<int>( i );
+                    for ( size_t r = 0; r < rows[i].m_regions.size(); ++r )
+                        if ( std::strcmp( rows[i].m_regions[r], d.m_region ) == 0 )
+                            m_passportRegion = static_cast<int>( r );
+                    const std::vector<BiomeE> here = guidePlaces( d.m_country, d.m_region );
+                    m_passportPlace = static_cast<int>( std::find( here.begin(), here.end(), b ) - here.begin() );
+                }
+            }
             if ( m_options.m_action == "swap" )
             {   // Into the garage, out on the cruiser and on.
                 openGarage();
@@ -2180,6 +2205,7 @@ void Game::frame( float dt )
     m_greetBack = std::max( 0.0f, m_greetBack - dt );
     m_greetRest = std::max( 0.0f, m_greetRest - dt );
     for ( Popup &p : m_popups ) p.m_age += dt;
+    if ( m_state == StateE::RACE ) m_guideCard.update( dt, guideHeld() );
     std::erase_if( m_popups, []( const Popup &p ) { return p.m_age > p.m_life; } );
     updateAudio();
     m_audio.update();
@@ -3048,6 +3074,8 @@ void Game::timeAttackRules( float h )
             checkAchievements();
         }
         m_legendStage = -1;
+        if ( stage > 0 && track.stageBiome( stage ) != track.stageBiome( stage - 1 ) )
+            m_guideCard.arrive( track.stageBiome( stage ) );
         const BiomeDef &place = biomeDef( track.stageBiome( stage ) );
         if ( place.m_legend )
         {

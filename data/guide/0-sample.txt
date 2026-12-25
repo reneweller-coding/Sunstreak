@@ -1,0 +1,13 @@
+# The travel guide: one sentence about a place, shown on arrival and read again in the passport.
+# PLACE_ID | SENTENCE    ASCII, at most 110 characters, each place once over all files of this folder.
+# This file: places without a country, and a few motorways.
+NEON | A road that exists on no map, under a sun that never quite goes down.
+NEON_RAIN | It always rains here, and every puddle holds a second city of coloured light.
+MOON | No air, no sound, and tracks in the dust that no wind will ever wipe away.
+IRISH_SEA | Ferries have long carried people, cattle and goods between Ireland and Britain across these waters.
+NORTH_SEA | Much of this shallow seabed was dry land when the ice age held back the ocean.
+ENGLISH_CHANNEL | A rail tunnel under the seabed now joins England and France, and its trains carry cars as well.
+GREAT_BARRIER_REEF | Tiny coral animals built this reef, which follows the coast of Queensland for a very long way.
+GIBRALTAR | Only a narrow strait parts Europe from Africa here; on a clear day one shore shows the other.
+MW_DE_A8 | Past Stuttgart and Munich towards the Alps, climbing over the Swabian Jura on the way.
+MW_AU_HUME | The road between Sydney and Melbourne runs past sheep paddocks and fields of wheat.

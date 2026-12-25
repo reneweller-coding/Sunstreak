@@ -153,7 +153,8 @@ const char *Game::settingLabel( SettingE item ) const
     static const char *labels[] = { "PROFILE",        "DISPLAY",    "3D RESOLUTION", "SHADOWS",      "VSYNC",
                                     "FRAME LIMIT",    "DIFFICULTY", "SCENERY",       "TIME OF DAY",  "WEATHER",
                                     "SEASONS",        "POLICE",     "STEER ASSIST",  "BRAKE ASSIST", "DRIFT",
-                                    "ONCOMING TRAFFIC", "PEDESTRIANS", "COLOUR BLIND",
+                                    "ONCOMING TRAFFIC", "PEDESTRIANS", "GUIDE",
+                                    "COLOUR BLIND",
                                     "TEXT SIZE",      "GEARS",      "SPEEDOMETER",   "CAMERA",       "SPEED BLUR",
                                     "VIBRATION",      "MUSIC",      "EFFECTS",       "RADIO",        "RESET SETTINGS",
                                     "ERASE PROGRESS", "BACK" };
@@ -220,6 +221,7 @@ std::string Game::settingValue( SettingE item ) const
         static const char *modes[] = { "OFF", "ON", "CAN BE HIT" };
         return modes[std::clamp( m_settings.m_pedestrians, 0, 2 )];
     }
+    case SettingE::GUIDE: return m_settings.m_guide ? "ON" : "OFF";
     case SettingE::COLOUR_BLIND: return m_settings.m_colourBlind ? "ON" : "OFF";
     case SettingE::TEXT_SIZE:
     {
@@ -323,6 +325,7 @@ void Game::changeSetting( SettingE item, int dir )
     case SettingE::DRIFT: m_settings.m_drift = ( m_settings.m_drift + 3 + dir ) % 3; break;
     case SettingE::ONCOMING: m_settings.m_oncoming = ( m_settings.m_oncoming + 4 + dir ) % 4; break;
     case SettingE::PEDESTRIANS: m_settings.m_pedestrians = ( m_settings.m_pedestrians + 3 + dir ) % 3; break;
+    case SettingE::GUIDE: m_settings.m_guide = !m_settings.m_guide; break;
     case SettingE::COLOUR_BLIND:
         m_settings.m_colourBlind = !m_settings.m_colourBlind;
         setColourBlind( m_settings.m_colourBlind );
@@ -827,13 +830,19 @@ void Game::menus( const MenuInput &m )
         const bool regions = m_passportPage == static_cast<int>( PassportE::REGIONS );
         if ( regions && m_passportCountry >= 0 )
         {
-            // A country opened: up and down turn its sheets, anything else goes back to the list.
+            // A country opened: up and down pick a region, left and right a place of it, anything else goes back.
             if ( m.m_down || m.m_up )
             {
-                m_passportSheet = std::max( 0, m_passportSheet + ( m.m_down ? 1 : -1 ) );
+                m_passportRegion = std::max( 0, m_passportRegion + ( m.m_down ? 1 : -1 ) );   // (the page clamps)
+                m_passportPlace = 0;
                 m_audio.play( SfxE::TICK );
             }
-            if ( m.m_back || m.m_accept || change != 0 )
+            if ( change != 0 )
+            {
+                m_passportPlace += change;   // (round and round: the page takes it modulo)
+                m_audio.play( SfxE::TICK );
+            }
+            if ( m.m_back || m.m_accept )
             {
                 m_passportCountry = -1;
                 m_passportSheet = 0;
@@ -863,6 +872,8 @@ void Game::menus( const MenuInput &m )
         {
             m_passportCountry = m_passportPick;
             m_passportSheet = 0;
+            m_passportRegion = 0;
+            m_passportPlace = 0;
             m_audio.play( SfxE::SELECT );
         }
         else if ( m.m_back || m.m_accept )
@@ -1506,7 +1517,7 @@ void Game::draw()
     case StateE::PAUSED:
         drawHud();
         DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 120 } );
-        drawMenu( "PAUSE", pauseItems(), {}, H * 0.24f );
+        drawPauseMenu();
         break;
     case StateE::GAMEOVER: drawResults(); break;
     case StateE::RESULTS: drawRaceResults(); break;
@@ -2840,7 +2851,14 @@ void Game::drawCrossing()
     const BiomeDef &dest = biomeDef( m_track->stageBiome( m_track->stageAt( m_crossing.m_land ) ) );
     const BiomeDef &sea = biomeDef( m_crossing.m_sea );
     const std::string to = dest.m_name ? dest.m_name : "", over = sea.m_name ? sea.m_name : "";
-    DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( 130.0f * u ), Color{ 0, 0, 0, 90 } );
+    // The sea's own sentence of the guide, the only time it can be read on the way.
+    const std::vector<std::string> said =
+        m_settings.m_guide ? guideLines( guideOf( m_crossing.m_sea ), u, W ) : std::vector<std::string>{};
+    const float step = GuideStep * textScale() * u;
+    const float band = 130.0f * u + ( said.empty() ? 0.0f : step * static_cast<float>( said.size() ) + 12.0f * u );
+    DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( band ), Color{ 0, 0, 0, 90 } );
+    for ( size_t i = 0; i < said.size(); ++i )
+        drawText( said[i], W * 0.5f, 130.0f * u + step * static_cast<float>( i ), GuideSize * u, Ink, AlignE::CENTER );
     drawTextFx( std::string( ferry ? "FERRY TO " : "CAR TRAIN TO " ) + to, W * 0.5f, 34.0f * u, 30.0f * u, Ink,
                 AlignE::CENTER, 0.6f );
     drawText( std::string( ferry ? "ACROSS THE " : "UNDER THE " ) + over, W * 0.5f, 78.0f * u, 14.0f * u, Accent,
@@ -2903,11 +2921,13 @@ void Game::drawCountry( const RegionRow &row, float x, float y, float w, float h
                 0.4f );
     drawText( format( "%d OF %d REGIONS   %d OF %d PLACES", seen, regions, placesSeen, places ), x + w - 8.0f * u,
               y + 10.0f * u, 12.0f * u, Dim, AlignE::RIGHT );
-    // Its regions in three columns: a tick where you have been, the places seen of each.
+    // Its regions in three columns: a tick where you have been, the places seen of each. Under them the place picked.
     const float top = y + 44.0f * u, rowH = 28.0f * u, colW = w / 3.0f;
-    const int   perColumn = std::max( 1, static_cast<int>( ( h - 44.0f * u ) / rowH ) ), perSheet = perColumn * 3;
+    const float step = GuideStep * textScale() * u, foot = 34.0f * u + 2.0f * step;
+    const int   perColumn = std::max( 1, static_cast<int>( ( h - 44.0f * u - foot ) / rowH ) ), perSheet = perColumn * 3;
     const int   sheets = std::max( 1, ( regions + perSheet - 1 ) / perSheet );
-    m_passportSheet = std::clamp( m_passportSheet, 0, sheets - 1 );
+    m_passportRegion = std::clamp( m_passportRegion, 0, regions - 1 );
+    m_passportSheet = std::clamp( m_passportRegion / perSheet, 0, sheets - 1 );
     for ( int i = 0; i < perSheet; ++i )
     {
         const int idx = m_passportSheet * perSheet + i;
@@ -2917,6 +2937,9 @@ void Game::drawCountry( const RegionRow &row, float x, float y, float w, float h
         const float rx = x + static_cast<float>( i / perColumn ) * colW + 8.0f * u,
                     ry = top + static_cast<float>( i % perColumn ) * rowH;
         const float box = 14.0f * u;
+        if ( idx == m_passportRegion )
+            DrawRectangleRounded( Rectangle{ rx - 6.0f * u, ry - 3.0f * u, colW - 10.0f * u, rowH - 3.0f * u }, 0.3f, 6,
+                                  Color{ 255, 150, 40, 70 } );
         if ( been )
         {
             DrawRectangleRounded( Rectangle{ rx, ry + 2.0f * u, box, box }, 0.25f, 4, all ? Gold : Accent );
@@ -2936,6 +2959,26 @@ void Game::drawCountry( const RegionRow &row, float x, float y, float w, float h
     }
     drawText( format( "SHEET %d / %d", m_passportSheet + 1, sheets ), x + w, y + h + 8.0f * u, 11.0f * u, Dim,
               AlignE::RIGHT );
+    // The place picked: its name, and what the guide says of it once you have been there.
+    const std::vector<BiomeE> here = guidePlaces( row.m_country, row.m_regions[static_cast<size_t>( m_passportRegion )] );
+    if ( here.empty() ) return;
+    const int count = static_cast<int>( here.size() );
+    m_passportPlace = ( m_passportPlace % count + count ) % count;
+    const BiomeE place = here[static_cast<size_t>( m_passportPlace )];
+    const bool   been = m_records.m_seen.test( static_cast<size_t>( place ) );
+    const float  fy = y + h - foot + 8.0f * u;
+    DrawRectangle( static_cast<int>( x ), static_cast<int>( fy - 8.0f * u ), static_cast<int>( w ),
+                   static_cast<int>( 1.0f * u + 0.5f ), Color{ 255, 255, 255, 40 } );
+    drawText( placeName( place ), x + 8.0f * u, fy, 14.0f * u, been ? Accent : Dim );
+    drawText( format( "PLACE %d / %d", m_passportPlace + 1, count ), x + w - 8.0f * u, fy + 2.0f * u, 11.0f * u, Dim,
+              AlignE::RIGHT );
+    if ( been )
+    {
+        const std::vector<std::string> said =
+            guideLines( guideOf( place ), u, static_cast<float>( GetScreenWidth() ) );
+        for ( size_t i = 0; i < said.size(); ++i )
+            drawText( said[i], x + 8.0f * u, fy + 26.0f * u + step * static_cast<float>( i ), GuideSize * u, Ink );
+    }
 }
 
 void Game::drawRegions( float x, float y, float w, float h )
@@ -3026,8 +3069,8 @@ void Game::drawPassport()
     const char *hint =
         m_input.m_gamepad ? "[DPAD] PAGE AND SHEET     [B] BACK" : "[ARROWS] PAGE AND SHEET     [ESC] BACK";
     if ( regions && m_passportCountry >= 0 )
-        hint = m_input.m_gamepad ? "[DPAD] SHEET     [A] [B] ALL COUNTRIES"
-                                 : "[UP] [DOWN] SHEET     [ENTER] [ESC] ALL COUNTRIES";
+        hint = m_input.m_gamepad ? "[DPAD] REGION AND PLACE     [A] [B] ALL COUNTRIES"
+                                 : "[UP] [DOWN] REGION     [LEFT] [RIGHT] PLACE     [ENTER] [ESC] ALL COUNTRIES";
     else if ( regions )
         hint = m_input.m_gamepad ? "[DPAD] COUNTRY AND PAGE     [A] ITS REGIONS     [B] BACK"
                                  : "[UP] [DOWN] COUNTRY     [ENTER] ITS REGIONS     [LEFT] [RIGHT] PAGE     [ESC] BACK";
@@ -3771,7 +3814,69 @@ void Game::drawHud()
     }
 
     drawPackRing();
+    drawGuide();
     drawPopups();
+}
+
+bool Game::guideHeld() const
+{
+    if ( !m_settings.m_guide || m_demo || m_state != StateE::RACE || m_timeUp || m_finishedTrack ||
+         ( m_mode != ModeE::ENDLESS && m_mode != ModeE::TRAVEL ) )
+        return true;
+    const Fork fork = m_track->fork( m_track->stageAt( m_car.m_s ) );
+    if ( fork.m_exists && fork.m_chosen == 0 && m_car.m_s > fork.m_at - 1900.0 ) return true;   // its boards are up
+    // The message that names the place may stand above the sentence; any other has the middle to itself.
+    const std::string name = placeName( m_guideCard.place() );
+    return std::any_of( m_popups.begin(), m_popups.end(),
+                        [&]( const Popup &p ) { return !p.m_minor && p.m_sub.rfind( name, 0 ) != 0; } );
+}
+
+void Game::drawGuide()
+{
+    if ( !m_guideCard.due() || guideHeld() ) return;
+    const float W = static_cast<float>( GetScreenWidth() ), u = unit(), k = m_guideCard.alpha();
+    const float step = GuideStep * textScale() * u, size = GuideSize * u;
+    const std::vector<std::string> said = guideLines( guideOf( m_guideCard.place() ), u, W );
+    if ( said.empty() || k <= 0.0f ) return;
+    // Where the stage's message writes the place's name; once that has gone, the card keeps the name there itself.
+    const float nameY = 186.0f * u, top = 212.0f * u;
+    const bool  named = std::any_of( m_popups.begin(), m_popups.end(), []( const Popup &p ) { return !p.m_minor; } );
+    const std::string name = placeName( m_guideCard.place() );
+    float             wide = 0.0f;
+    for ( const std::string &line : said ) wide = std::max( wide, textWidth( line, size ) );
+    Color ink = Ink;
+    ink.a = static_cast<unsigned char>( 255.0f * k );
+    DrawRectangleRounded( Rectangle{ W * 0.5f - wide * 0.5f - 14.0f * u, top - 7.0f * u, wide + 28.0f * u,
+                                     step * static_cast<float>( said.size() ) + 6.0f * u },
+                          0.25f, 6, Color{ 0, 0, 0, static_cast<unsigned char>( 105.0f * k ) } );
+    if ( !named ) drawTextFx( name, W * 0.5f, nameY, 13.5f * u, ink, AlignE::CENTER, 0.0f );
+    for ( size_t i = 0; i < said.size(); ++i )
+        drawText( said[i], W * 0.5f, top + step * static_cast<float>( i ), size, ink, AlignE::CENTER );
+}
+
+void Game::drawPauseMenu()
+{
+    const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() ), u = unit();
+    const std::vector<std::string> items = pauseItems();
+    const BiomeE                   place = m_track->stageBiome( m_track->stageAt( m_car.m_s ) );
+    const std::vector<std::string> said =
+        m_settings.m_guide ? guideLines( guideOf( place ), u, W ) : std::vector<std::string>{};
+    // The menu moves up to make room for the sentence under it and its key hints, above the radio's line.
+    const float step = GuideStep * textScale() * u, size = GuideSize * u;
+    const float menu = ( 90.0f + 40.0f * static_cast<float>( items.size() ) ) * u;
+    const float block = 24.0f * u + step * static_cast<float>( said.size() );
+    const float fits = H - 66.0f * u - block - 44.0f * u - menu;
+    const bool  room = !said.empty() && fits >= 40.0f * u;
+    const float y = room ? std::min( H * 0.24f, fits ) : H * 0.24f;
+    drawMenu( "PAUSE", items, {}, y );
+    if ( !room ) return;
+    const float top = y + menu + 44.0f * u;
+    float       wide = textWidth( placeName( place ), 13.0f * u );
+    for ( const std::string &line : said ) wide = std::max( wide, textWidth( line, size ) );
+    panel( W * 0.5f - wide * 0.5f - 16.0f * u, top - 8.0f * u, wide + 32.0f * u, block + 6.0f * u );
+    drawText( placeName( place ), W * 0.5f, top, 13.0f * u, Accent, AlignE::CENTER );
+    for ( size_t i = 0; i < said.size(); ++i )
+        drawText( said[i], W * 0.5f, top + 24.0f * u + step * static_cast<float>( i ), size, Ink, AlignE::CENTER );
 }
 
 void Game::drawPopups()

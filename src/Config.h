@@ -60,6 +60,7 @@ struct Settings
     int          m_drift = 2;              ///< 0 no drift, 1 only its look, 2 its look and its feel
     int          m_oncoming = 2;           ///< traffic the other way on roads of two directions: 0 off .. 3 dense
     int          m_pedestrians = 1;        ///< people on foot: 0 off, 1 on (never hit), 2 can be hit
+    bool         m_guide = true;           ///< the travel guide's sentence on arrival and in the pause menu
     bool         m_colourBlind = false;    ///< the HUD's red and green become orange and blue
     int          m_textSize = 0;           ///< 0 100 %, 1 115 %, 2 130 %
     int          m_profile = 0;            ///< 0 custom, 1 battery, 2 balanced, 3 quality

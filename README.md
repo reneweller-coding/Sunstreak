@@ -238,6 +238,11 @@ Places can be heard in passing (`data/sounds.txt`): bells, gongs and a distant c
 vehicles and animals, different from country to country and by the time of day. All of it is synthesised and follows the
 effects volume.
 
+A travel guide says a sentence about each place (`data/guide/`, lines `PLACE_ID | SENTENCE`, ASCII, at most 110
+characters): it shows under the place's name when an endless run or a journey arrives there, in the pause menu, and in
+the passport's regions for the places you have been to (up and down pick a region, left and right a place). Settings:
+GUIDE on or off.
+
 Gamepads rumble on hits, crashes, landings, boosts and gear changes and buzz on kerbs and gravel (Settings >
 VIBRATION; on the Deck through Steam Input).
 
