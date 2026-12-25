@@ -1,0 +1,1313 @@
+# What stands beside the motorways of Europe and Africa (data/places/99-motorways-1.txt puts them there; no
+# "home" lines, so no other road shows them). No real firms, names or marks on any board.
+
+shape MW_RASTHOF_DE
+    # A German Autobahn service area: a long low restaurant under a red roof, fuel under its canopy,
+    # the tall blue sign and lorries waiting at the far end.
+    box -6 0.03 0 10 0.03 26 55565A
+    box -17 1.9 -6 5 1.9 12 E8E2D4
+    gable -17 3.8 -6 5 12 2.6 0.7 A84632 E8E2D4
+    casements -11.98 0.7 -17 0 1 22 2.6 8 1 1.9 1.8 3A4048 lit 0.5
+    box -11.6 3.35 -6 0.5 0.3 11 8A3A28
+    text -11.05 3.35 -6 0.45 F4F0E4 RASTHOF
+    cyl -1 0 -15.5 0.28 0.28 4.6 8 C8CCD0
+    cyl -1 0 -0.5 0.28 0.28 4.6 8 C8CCD0
+    box -1 4.95 -8 3.6 0.38 9 F2F2F2
+    box 2.62 4.95 -8 0.04 0.24 9 1E4E9A
+    box -1 4.55 -8 3.4 0.02 8.7 FFF4D8 glow
+    box -1 0.08 -15 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -15 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -15 0.02 0.22 0.34 1A2A3A
+    box -1 0.08 -8 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -8 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -8 0.02 0.22 0.34 1A2A3A
+    box -1 0.08 -1 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -1 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -1 0.02 0.22 0.34 1A2A3A
+    cyl 3 0 8 0.22 0.2 9.6 8 8A8E94
+    box 3 11 8 0.25 1.6 1.7 1E4E9A
+    text 3.27 11.45 8 0.75 F4F4F4 TANK
+    text 3.27 10.25 8 0.55 F4E060 24 H
+    car -16 0 20 0 semi 1E4AA8 E8E8EC
+    car -11.4 0 20 0 semi C8281E E8E8EC
+    car -6.8 0 20 0 semi E8E8E4 E8E8EC
+    car -9 0 -23 90 hatch C82A2A
+    car -9 0 -20.4 90 estate 2A4A8A
+    car -9 0 -17.8 90 saloon E8E8E4
+    car -9 0 -15.2 90 van 2A2A2E
+    cyl -22 0 10 0.22 0.16 3.85 6 6A5236
+    blob -22 5.04 10 2.1 2.1 2.1 4A7A34 0.3
+    cyl -24 0 -20 0.22 0.16 4.4 6 6A5236
+    blob -24 5.76 -20 2.4 2.4 2.4 3E6A30 0.3
+
+shape MW_PARKPLATZ_DE
+    # A lay-by of the Autobahn: lorries nose to tail on their rest break, a grey toilet house, picnic tables
+    # and a blue P sign.
+    box -2 0.03 0 4.5 0.03 40 55565A
+    car 0 0 -30 0 semi C8281E E8E8EC
+    car 0 0 -12.5 0 semi E8E8E4 2A5AA8
+    car 0 0 5 0 semi D8A020 B8BCC0
+    car 0 0 22.5 0 semi 1E4AA8 E8E8EC
+    box -10 1.4 24 1.4 1.4 2.3 A8AEB4
+    box -10 2.9 24 1.7 0.1 2.6 4A525A
+    box -8.58 1.05 23.2 0.02 1.05 0.45 2A6AB0
+    box -8.58 1.05 24.8 0.02 1.05 0.45 2A6AB0
+    text -8.54 2.4 24 0.42 1A1A1A WC
+    box -10 0.72 -4 0.55 0.05 1 A07A4A
+    box -10 0.36 -4 0.08 0.36 0.08 6A5236
+    box -10.85 0.45 -4 0.18 0.04 1 A07A4A
+    box -9.15 0.45 -4 0.18 0.04 1 A07A4A
+    box -10 0.72 -12 0.55 0.05 1 A07A4A
+    box -10 0.36 -12 0.08 0.36 0.08 6A5236
+    box -10.85 0.45 -12 0.18 0.04 1 A07A4A
+    box -9.15 0.45 -12 0.18 0.04 1 A07A4A
+    blob -13 0.96 -8 1.2 1.02 1.2 3E6A34 0.3
+    cyl -14 0 2 0.22 0.16 3.3 6 6A5236
+    blob -14 4.32 2 1.8 1.8 1.8 4A7A34 0.3
+    cyl -15 0 -22 0.22 0.16 3.85 6 6A5236
+    blob -15 5.04 -22 2.1 2.1 2.1 3A6A30 0.3
+    cyl 3.4 0 -38 0.08 0.08 1.9 6 8A8E94
+    box 3.4 2.45 -38 0.06 0.6 0.6 1E4E9A
+    text 3.49 2.45 -38 0.7 F4F4F4 P
+
+shape MW_AIRE_PICNIC
+    # A French aire de repos: picnic tables under young plane trees on mown grass, a little stone toilet house,
+    # cars pulled up and a blue sign with a table.
+    box 1 0.03 0 2.6 0.03 24 55565A
+    box -10 0.03 0 8 0.03 24 7A9A4E
+    car 1 0 -16 0 hatch C82A2A
+    car 1 0 -9.5 0 estate 2A4A8A
+    car 1 0 -3 0 saloon E8E8E4
+    car 1 0 3.5 0 van 2A2A2E
+    box -7 0.72 -14 0.55 0.05 1 A07A4A
+    box -7 0.36 -14 0.08 0.36 0.08 6A5236
+    box -7.85 0.45 -14 0.18 0.04 1 A07A4A
+    box -6.15 0.45 -14 0.18 0.04 1 A07A4A
+    box -9 0.72 -3 0.55 0.05 1 A07A4A
+    box -9 0.36 -3 0.08 0.36 0.08 6A5236
+    box -9.85 0.45 -3 0.18 0.04 1 A07A4A
+    box -8.15 0.45 -3 0.18 0.04 1 A07A4A
+    box -7 0.72 8 0.55 0.05 1 A07A4A
+    box -7 0.36 8 0.08 0.36 0.08 6A5236
+    box -7.85 0.45 8 0.18 0.04 1 A07A4A
+    box -6.15 0.45 8 0.18 0.04 1 A07A4A
+    box -12 0.72 15 0.55 0.05 1 A07A4A
+    box -12 0.36 15 0.08 0.36 0.08 6A5236
+    box -12.85 0.45 15 0.18 0.04 1 A07A4A
+    box -11.15 0.45 15 0.18 0.04 1 A07A4A
+    cyl -10 0 -18 0.22 0.16 3.85 6 C8C0A8
+    blob -10 5.04 -18 2.1 2.1 2.1 6A9444 0.3
+    cyl -13 0 -8 0.22 0.16 4.4 6 C8C0A8
+    blob -13 5.76 -8 2.4 2.4 2.4 6A9444 0.3
+    cyl -10 0 2 0.22 0.16 3.85 6 C8C0A8
+    blob -10 5.04 2 2.1 2.1 2.1 6A9444 0.3
+    cyl -14 0 8 0.22 0.16 3.58 6 C8C0A8
+    blob -14 4.68 8 1.95 1.95 1.95 6A9444 0.3
+    cyl -9 0 20 0.22 0.16 3.85 6 C8C0A8
+    blob -9 5.04 20 2.1 2.1 2.1 6A9444 0.3
+    box -16 1.4 -20 1.4 1.4 2.3 D8CCB0
+    box -16 2.9 -20 1.7 0.1 2.6 8A5A48
+    box -14.58 1.05 -20.8 0.02 1.05 0.45 2A6AB0
+    box -14.58 1.05 -19.2 0.02 1.05 0.45 2A6AB0
+    text -14.54 2.4 -20 0.42 1A1A1A WC
+    blob -4 0.64 22 0.8 0.68 0.8 3E6A34 0.3
+    cyl 4 0 -24 0.08 0.08 1.9 6 8A8E94
+    box 4 2.45 -24 0.06 0.6 0.6 1E4E9A
+    text 4.09 2.45 -24 0.7 F4F4F4 P
+
+shape MW_AIRE_SERVICES
+    # A French motorway service area: a pale pavilion under a wavy green roof, fuel under a white canopy,
+    # cars in front and a tall sign.
+    box -5 0.03 0 10 0.03 24 55565A
+    box -16 1.8 0 4.5 1.8 13 E4DCC8
+    tbox -16 3.6 -10.4 5.6 2.6 -16 5.4 -10.4 5.2 2.6 3A7A6A
+    tbox -16 4.1 -5.2 5.6 2.6 -16 4.8 -5.2 5.2 2.6 3A7A6A
+    tbox -16 3.6 0 5.6 2.6 -16 5.4 0 5.2 2.6 3A7A6A
+    tbox -16 4.1 5.2 5.6 2.6 -16 4.8 5.2 5.2 2.6 3A7A6A
+    tbox -16 3.6 10.4 5.6 2.6 -16 5.4 10.4 5.2 2.6 3A7A6A
+    box -11.45 1.5 0 0.05 1.2 11 8AB0C0 glass
+    text -11.3 3.15 0 0.55 2A4A3A AIRE
+    cyl -1 0 -5.5 0.28 0.28 4.6 8 C8CCD0
+    cyl -1 0 9.5 0.28 0.28 4.6 8 C8CCD0
+    box -1 4.95 2 3.6 0.38 9 F4F4F0
+    box 2.62 4.95 2 0.04 0.24 9 2A8A5A
+    box -1 4.55 2 3.4 0.02 8.7 FFF4D8 glow
+    box -1 0.08 -5 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -5 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -5 0.02 0.22 0.34 1A2A3A
+    box -1 0.08 2 0.7 0.08 1.2 8A8A86
+    box -1 0.95 2 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 2 0.02 0.22 0.34 1A2A3A
+    box -1 0.08 9 0.7 0.08 1.2 8A8A86
+    box -1 0.95 9 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 9 0.02 0.22 0.34 1A2A3A
+    cyl 3.5 0 -16 0.22 0.2 8.6 8 8A8E94
+    box 3.5 10 -16 0.25 1.6 1.7 1E4E9A
+    text 3.77 10.45 -16 0.75 F4F4F4 AIRE
+    text 3.77 9.25 -16 0.55 F4E060 24/24
+    car -9 0 -20 90 hatch C82A2A
+    car -9 0 -17.2 90 estate 2A4A8A
+    car -9 0 -14.4 90 saloon E8E8E4
+    car -9 0 17 90 hatch C82A2A
+    car -9 0 19.8 90 estate 2A4A8A
+    car -9 0 22.6 90 saloon E8E8E4
+    cyl -23 0 -12 0.22 0.16 4.4 6 6A5236
+    blob -23 5.76 -12 2.4 2.4 2.4 6A9444 0.3
+    cyl -23 0 14 0.22 0.16 4.4 6 6A5236
+    blob -23 5.76 14 2.4 2.4 2.4 6A9444 0.3
+
+shape MW_SIGN_CASTLE
+    # A brown picture board for a sight ahead: a castle with two pointed towers.
+    cyl 0 0 -2.6 0.12 0.12 2.4 6 8A8E94
+    cyl 0 0 2.6 0.12 0.12 2.4 6 8A8E94
+    box 0 4.3 0 0.08 2.2 3.4 6A3E22
+    box 0.09 4.3 0 0.01 2.05 3.25 F0E8D8
+    box 0.1 4.3 0 0.01 1.95 3.15 7A4A28
+    box 0.11 4.2 0 0.01 0.55 1.5 F0E8D8
+    box 0.11 4.5 -1.7 0.01 0.9 0.42 F0E8D8
+    tri 0.12 5.4 -2.25 0.12 6.1 -1.7 0.12 5.4 -1.15 F0E8D8
+    box 0.11 4.5 1.7 0.01 0.9 0.42 F0E8D8
+    tri 0.12 5.4 1.15 0.12 6.1 1.7 0.12 5.4 2.25 F0E8D8
+    box 0.11 4.9 -0.9 0.01 0.17 0.18 F0E8D8
+    box 0.11 4.9 -0.3 0.01 0.17 0.18 F0E8D8
+    box 0.11 4.9 0.3 0.01 0.17 0.18 F0E8D8
+    box 0.11 4.9 0.9 0.01 0.17 0.18 F0E8D8
+    box 0.12 3.95 0 0.01 0.3 0.3 7A4A28
+    text 0.13 2.85 0 0.55 F4ECDC CHATEAU
+
+shape MW_SIGN_VINES
+    # A brown picture board for the wine country: a bunch of grapes and its leaves.
+    cyl 0 0 -2.6 0.12 0.12 2.4 6 8A8E94
+    cyl 0 0 2.6 0.12 0.12 2.4 6 8A8E94
+    box 0 4.3 0 0.08 2.2 3.4 6A3E22
+    box 0.09 4.3 0 0.01 2.05 3.25 F0E8D8
+    box 0.1 4.3 0 0.01 1.95 3.15 7A4A28
+    blob 0.12 4.85 -0.83 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 4.85 -0.28 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 4.85 0.28 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 4.85 0.83 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 4.47 -0.55 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 4.47 0 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 4.47 0.55 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 4.09 -0.28 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 4.09 0.28 0.04 0.25 0.25 F0E8D8 plain
+    blob 0.12 3.71 0 0.04 0.25 0.25 F0E8D8 plain
+    tube 0.11 5 0 0.11 5.8 0.2 0.06 4 F0E8D8
+    tri 0.12 5.4 0.1 0.12 6 1 0.12 5.1 1.2 F0E8D8
+    tri 0.12 5.4 0 0.12 5.9 -0.9 0.12 5.1 -0.8 F0E8D8
+    text 0.13 2.85 0 0.55 F4ECDC VIGNOBLES
+
+shape MW_SIGN_PEAK
+    # A brown picture board for the mountains: two peaks, one with snow.
+    cyl 0 0 -2.6 0.12 0.12 2.4 6 8A8E94
+    cyl 0 0 2.6 0.12 0.12 2.4 6 8A8E94
+    box 0 4.3 0 0.08 2.2 3.4 6A3E22
+    box 0.09 4.3 0 0.01 2.05 3.25 F0E8D8
+    box 0.1 4.3 0 0.01 1.95 3.15 7A4A28
+    tri 0.16 3.5 -2.6 0.16 5.7 -0.8 0.16 3.5 1.1 F0E8D8
+    tri 0.21 3.5 -0.3 0.21 6 1.1 0.21 3.5 2.6 F0E8D8
+    tri 0.26 5.25 0.68 0.26 6 1.1 0.26 5.25 1.55 A8C8E0
+    text 0.13 2.85 0 0.55 F4ECDC MONTAGNE
+
+shape MW_AUTOGRILL_IT
+    # An Italian motorway grill: a brick-red pavilion with a long glass front under a deep flat roof, fuel pumps,
+    # oleanders in a row and a tall round sign.
+    box -5 0.03 0 10 0.03 24 55565A
+    box -16 2.2 0 4.5 2.2 11 C8765A
+    box -16 4.6 0 5.8 0.25 12.5 E8E0D0
+    box -11.45 1.9 0 0.05 1.5 9.5 6A90A8 glass
+    box -10.3 3.6 0 0.1 0.4 7 B82A2A
+    text -10.15 3.6 0 0.55 F8F0E0 RISTORO
+    cyl -1 0 -10.5 0.28 0.28 4.6 8 C8CCD0
+    cyl -1 0 2.5 0.28 0.28 4.6 8 C8CCD0
+    box -1 4.95 -4 3.6 0.38 8 E8E8E4
+    box 2.62 4.95 -4 0.04 0.24 8 B82A2A
+    box -1 4.55 -4 3.4 0.02 7.7 FFF4D8 glow
+    box -1 0.08 -10 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -10 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -10 0.02 0.22 0.34 1A2A3A
+    box -1 0.08 2 0.7 0.08 1.2 8A8A86
+    box -1 0.95 2 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 2 0.02 0.22 0.34 1A2A3A
+    cyl 3 0 14 0.2 0.2 9 8 8A8E94
+    cyl 3 9 14 0.4 0.4 0.4 8 8A8E94
+    blob 3 10.6 14 0.25 1.8 1.8 B82A2A plain
+    text 3.3 10.6 14 0.8 F8F0E0 24H
+    blob 5 0.56 -20 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -20 0.3 0.3 0.4 E86A9A leafy
+    blob 5 0.56 -17.6 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -17.6 0.3 0.3 0.4 E86A9A leafy
+    blob 5 0.56 -15.2 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -15.2 0.3 0.3 0.4 E86A9A leafy
+    blob 5 0.56 -12.8 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -12.8 0.3 0.3 0.4 E86A9A leafy
+    blob 5 0.56 -10.4 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -10.4 0.3 0.3 0.4 E86A9A leafy
+    blob 5 0.56 -8 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -8 0.3 0.3 0.4 E86A9A leafy
+    blob 5 0.56 -5.6 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -5.6 0.3 0.3 0.4 E86A9A leafy
+    blob 5 0.56 -3.2 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -3.2 0.3 0.3 0.4 E86A9A leafy
+    blob 5 0.56 -0.8 0.7 0.59 0.7 3E7A3A 0.3
+    blob 5.3 1.1 -0.8 0.3 0.3 0.4 E86A9A leafy
+    car -9 0 14 90 hatch C82A2A
+    car -9 0 16.6 90 estate 2A4A8A
+    car -9 0 19.2 90 saloon E8E8E4
+    car -9 0 21.8 90 van 2A2A2E
+    cyl -23 0 -14 0.22 0.16 4.95 6 6A5236
+    blob -23 6.48 -14 2.7 2.7 2.7 2E5A2E 0.3
+    cyl -23 0 14 0.22 0.16 4.95 6 6A5236
+    blob -23 6.48 14 2.7 2.7 2.7 2E5A2E 0.3
+
+shape MW_AREA_ES
+    # A Spanish area de servicio in the old venta's manner: a white house with an arcade of round arches under
+    # a terracotta roof, fuel in front and a dusty lorry park.
+    box -5 0.03 0 10 0.03 24 8A7A68
+    box -17 2.2 0 4 2.2 11 F4F0E6
+    hip -17 4.4 0 4 11 1.8 0.6 B8603A
+    box -12.2 1.2 -10.97 0.25 1.2 0.25 F4F0E6
+    arch -12.2 2.2 -9.6 2.5 0.9 0.16 6 F4F0E6
+    box -12.98 1 -9.6 0.02 1 0.8 4A3424
+    box -12.2 1.2 -8.23 0.25 1.2 0.25 F4F0E6
+    arch -12.2 2.2 -6.86 2.5 0.9 0.16 6 F4F0E6
+    box -12.98 1 -6.86 0.02 1 0.8 4A3424
+    box -12.2 1.2 -5.49 0.25 1.2 0.25 F4F0E6
+    arch -12.2 2.2 -4.12 2.5 0.9 0.16 6 F4F0E6
+    box -12.98 1 -4.12 0.02 1 0.8 4A3424
+    box -12.2 1.2 -2.75 0.25 1.2 0.25 F4F0E6
+    arch -12.2 2.2 -1.38 2.5 0.9 0.16 6 F4F0E6
+    box -12.98 1 -1.38 0.02 1 0.8 4A3424
+    box -12.2 1.2 -0.01 0.25 1.2 0.25 F4F0E6
+    arch -12.2 2.2 1.36 2.5 0.9 0.16 6 F4F0E6
+    box -12.98 1 1.36 0.02 1 0.8 4A3424
+    box -12.2 1.2 2.73 0.25 1.2 0.25 F4F0E6
+    arch -12.2 2.2 4.1 2.5 0.9 0.16 6 F4F0E6
+    box -12.98 1 4.1 0.02 1 0.8 4A3424
+    box -12.2 1.2 5.47 0.25 1.2 0.25 F4F0E6
+    arch -12.2 2.2 6.84 2.5 0.9 0.16 6 F4F0E6
+    box -12.98 1 6.84 0.02 1 0.8 4A3424
+    box -12.2 1.2 8.21 0.25 1.2 0.25 F4F0E6
+    arch -12.2 2.2 9.58 2.5 0.9 0.16 6 F4F0E6
+    box -12.98 1 9.58 0.02 1 0.8 4A3424
+    box -12.2 1.2 12.3 0.25 1.2 0.25 F4F0E6
+    box -12.6 3.45 0 0.6 0.35 11 F4F0E6
+    text -11.95 3.45 0 0.5 8A2A1E VENTA
+    box -17 5.4 -10.5 1.8 2.4 1.8 F4F0E6
+    hip -17 7.8 -10.5 1.8 1.8 1 0.4 B8603A
+    cyl -2 0 -5.5 0.28 0.28 4.6 8 C8CCD0
+    cyl -2 0 5.5 0.28 0.28 4.6 8 C8CCD0
+    box -2 4.95 0 3.6 0.38 7 F4F4F0
+    box 1.62 4.95 0 0.04 0.24 7 D88A1E
+    box -2 4.55 0 3.4 0.02 6.7 FFF4D8 glow
+    box -2 0.08 -5 0.7 0.08 1.2 8A8A86
+    box -2 0.95 -5 0.35 0.85 0.5 D8DADC
+    box -1.63 1.35 -5 0.02 0.22 0.34 1A2A3A
+    box -2 0.08 5 0.7 0.08 1.2 8A8A86
+    box -2 0.95 5 0.35 0.85 0.5 D8DADC
+    box -1.63 1.35 5 0.02 0.22 0.34 1A2A3A
+    cyl 3.5 0 13 0.22 0.2 8.6 8 8A8E94
+    box 3.5 10 13 0.25 1.6 1.7 1E4E9A
+    text 3.77 10.45 13 0.75 F4F4F4 AREA
+    text 3.77 9.25 13 0.55 F4E060 24 H
+    car -6 0 -19 0 semi D8A020 E8E8EC
+    car -10.5 0 19 0 semi E8E8E4 C8281E
+
+shape MW_SERVICES_GB
+    # British motorway services: a long brick pavilion with a glazed pitched roof, rows of parked cars,
+    # flag poles and a blue sign.
+    box -4 0.03 0 9 0.03 24 55565A
+    box -17 1.7 0 5 1.7 14 9A5440
+    gable -17 3.4 0 5 14 2.4 0.5 7A9AA8 9A5440
+    box -11.95 1.4 0 0.05 1.1 10 8AB0C0 glass
+    text -11.85 2.95 0 0.55 F4F0E4 SERVICES
+    box -10.6 2.75 0 1.4 0.08 3 3A424A
+    car -6 0 -20 90 hatch C82A2A
+    car -6 0 -17.3 90 estate 2A4A8A
+    car -6 0 -14.6 90 saloon E8E8E4
+    car -6 0 -11.9 90 van 2A2A2E
+    car -6 0 -9.2 90 hatch 8A9AA8
+    car -6 0 -6.5 90 estate D8A020
+    car -6 0 -3.8 90 saloon C82A2A
+    car -6 0 -1.1 90 van 2A4A8A
+    car -6 0 3 90 hatch C82A2A
+    car -6 0 5.7 90 estate 2A4A8A
+    car -6 0 8.4 90 saloon E8E8E4
+    car -6 0 11.1 90 van 2A2A2E
+    car -6 0 13.8 90 hatch 8A9AA8
+    car -6 0 16.5 90 estate D8A020
+    car -6 0 19.2 90 saloon C82A2A
+    car 0.5 0 -20 90 hatch C82A2A
+    car 0.5 0 -17.3 90 estate 2A4A8A
+    car 0.5 0 -14.6 90 saloon E8E8E4
+    car 0.5 0 -11.9 90 van 2A2A2E
+    car 0.5 0 -9.2 90 hatch 8A9AA8
+    car 0.5 0 -6.5 90 estate D8A020
+    car 0.5 0 6 90 hatch C82A2A
+    car 0.5 0 8.7 90 estate 2A4A8A
+    car 0.5 0 11.4 90 saloon E8E8E4
+    car 0.5 0 14.1 90 van 2A2A2E
+    car 0.5 0 16.8 90 hatch 8A9AA8
+    car 0.5 0 19.5 90 estate D8A020
+    cyl -9.5 0 22 0.07 0.05 8 6 E8E8E8
+    box -9.5 7.3 22.6 0.03 0.5 0.55 2A4A9A
+    cyl -9.5 0 24 0.07 0.05 8 6 E8E8E8
+    box -9.5 7.3 24.6 0.03 0.5 0.55 2A4A9A
+    cyl -9.5 0 26 0.07 0.05 8 6 E8E8E8
+    box -9.5 7.3 26.6 0.03 0.5 0.55 2A4A9A
+    cyl 3.5 0 -23 0.22 0.2 5.6 8 8A8E94
+    box 3.5 7 -23 0.25 1.6 1.7 1E4E9A
+    text 3.77 7.45 -23 0.75 F4F4F4 REST
+    cyl -24 0 -10 0.22 0.16 4.4 6 6A5236
+    blob -24 5.76 -10 2.4 2.4 2.4 3A6A34 0.3
+    cyl -24 0 8 0.22 0.16 3.85 6 6A5236
+    blob -24 5.04 8 2.1 2.1 2.1 3A6A34 0.3
+
+shape MW_LOGISTICS
+    # A distribution warehouse beside the motorway: a long grey shed with a coloured band, dock doors with
+    # trailers backed into them and lamp masts over the yard.
+    box -18 5 0 9 5 38 C4C8CC
+    box -18 10.15 0 9.2 0.15 38.2 8A9096
+    box -8.95 8.6 0 0.05 0.8 38 2A6AA0
+    box -8.96 2.1 -33 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 -33 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 -27 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 -27 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 -21 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 -21 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 -15 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 -15 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 -9 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 -9 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 -3 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 -3 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 3 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 3 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 9 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 9 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 15 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 15 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 21 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 21 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 27 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 27 0.3 0.12 1.8 E8C02A
+    box -8.96 2.1 33 0.04 1.6 1.7 4A5058
+    box -8.7 0.5 33 0.3 0.12 1.8 E8C02A
+    car -2.2 0 -27 90 semi E8E8E4 C8281E
+    car -2.2 0 -21 90 semi E8E8E4 E8E8E4
+    car -2.2 0 -9 90 semi E8E8E4 2A5AA8
+    car -2.2 0 9 90 semi E8E8E4 E8E8E4
+    car -2.2 0 15 90 semi E8E8E4 2A6A3A
+    car -2.2 0 27 90 semi E8E8E4 D8A020
+    box 0 0.03 0 9 0.03 38 66686C
+    cyl 6 0 -25 0.14 0.1 11 6 8A8E94
+    box 6 11 -25 0.3 0.12 0.8 E8E8E0
+    cyl 6 0 5 0.14 0.1 11 6 8A8E94
+    box 6 11 5 0.3 0.12 0.8 E8E8E0
+    cyl 6 0 33 0.14 0.1 11 6 8A8E94
+    box 6 11 33 0.3 0.12 0.8 E8E8E0
+
+shape MW_HOARDING_SUN
+    # A great roadside hoarding for an invented holiday coast: sun, sea and a white sail.
+    cyl -0.25 0 -3.6 0.16 0.14 6.4 6 6A6E74
+    cyl -0.25 0 3.6 0.16 0.14 6.4 6 6A6E74
+    box 0 8.6 0 0.18 2.6 6.2 3A3E44
+    box 0.2 8.6 0 0.01 2.45 6 F0A030
+    blob 0.23 8.9 -3.2 0.03 1.4 1.4 FFF0A0 plain
+    box 0.21 7.05 0 0.01 0.9 6 1E78A8
+    box 0.23 7.6 -4.6 0.01 0.07 0.7 C8ECF8
+    box 0.23 7.3 -2.3 0.01 0.07 0.7 C8ECF8
+    box 0.23 7.6 0 0.01 0.07 0.7 C8ECF8
+    box 0.23 7.3 2.3 0.01 0.07 0.7 C8ECF8
+    box 0.23 7.6 4.6 0.01 0.07 0.7 C8ECF8
+    text 0.26 9.6 1.9 1.25 7A2A10 SOLMAR
+    tri 0.25 7.8 3 0.25 8.7 3.4 0.25 7.8 4.2 F8F4E8
+
+shape MW_HOARDING_DRINK
+    # A great hoarding for an invented lemon drink, its bottle taller than a lorry.
+    cyl -0.25 0 -3.6 0.16 0.14 6.4 6 6A6E74
+    cyl -0.25 0 3.6 0.16 0.14 6.4 6 6A6E74
+    box 0 8.6 0 0.18 2.6 6.2 3A3E44
+    box 0.2 8.6 0 0.01 2.45 6 12705A
+    box 0.23 8 -3.6 0.02 1.4 0.75 F4B820
+    tbox 0.23 9.4 -3.6 0.02 0.75 0.23 10 -3.6 0.02 0.28 F4B820
+    box 0.23 10.35 -3.6 0.02 0.35 0.28 F4B820
+    box 0.23 10.78 -3.6 0.03 0.1 0.33 E8E8E0
+    box 0.26 8 -3.6 0.01 0.45 0.76 F8F4E8
+    text 0.24 9.05 1.5 2 F8F4E8 ZOLA
+    text 0.24 7.25 1.5 0.7 F4B820 FRESH LEMON
+
+shape MW_HOARDING_PHONE
+    # A hoarding on one tall steel post for an invented telephone.
+    cyl -0.45 0 0 0.45 0.4 10.4 10 8A8E94
+    box 0 12.6 0 0.18 2.6 6.2 3A3E44
+    box 0.2 12.6 0 0.01 2.45 6 3A1E78
+    box 0.24 12.6 3.7 0.03 2.1 1.05 14141A
+    box 0.28 12.6 3.7 0.01 1.85 0.9 40C8E8 glow
+    blob 0.3 13.1 3.7 0.01 0.45 0.45 F860A0 plain
+    text 0.23 13.15 -1.8 1.7 F8F4E8 NOVA
+    text 0.23 11.4 -1.8 0.65 40C8E8 ALWAYS ON
+    box 0.22 12.2 -1.8 0.01 0.08 2.8 F860A0
+
+shape MW_CITY_FAR
+    # The towers of a great city on the horizon: glass and stone, the tallest in the middle with masts.
+    box 0.83 23.02 -112.38 6.1 23.02 6.1 8AA0B8
+    windows 6.98 3 -116.95 0 1 9.1 38 lit 4
+    box 9.11 31.66 -90.72 5.18 31.66 5.18 7890AA
+    windows 14.34 3 -94.6 0 1 7.8 55.3 lit 4
+    box -17.1 21.4 -74.78 6.53 21.4 6.53 6A84A0
+    windows -10.51 3 -79.68 0 1 9.8 34.8 lit 4
+    box 0.18 38.95 -56.31 7.06 38.95 7.06 B8BCC4
+    windows 7.29 3 -61.61 0 1 10.6 69.9 lit 4
+    box -18.51 27.93 -30.02 7.11 27.93 7.11 7890AA
+    windows -11.35 3 -35.35 0 1 10.7 47.9 lit 4
+    box 6.12 47.36 -11.1 5.38 47.36 5.38 7890AA
+    box 6.12 98.71 -11.1 3.36 4 3.36 7890AA:0.8
+    tube 6.12 102.71 -11.1 6.12 116.71 -11.1 0.5 4 8A8E94
+    windows 11.54 3 -15.13 0 1 8.1 86.7 lit 4
+    box 2.79 48.76 6.31 7.08 48.76 7.08 B8BCC4
+    box 2.79 101.51 6.31 4.43 4 4.43 B8BCC4:0.8
+    tube 2.79 105.51 6.31 2.79 119.51 6.31 0.5 4 8A8E94
+    windows 9.92 3 0.99 0 1 10.6 89.5 lit 4
+    box -9.95 58.61 23.67 5.62 58.61 5.62 B8BCC4
+    box -9.95 121.22 23.67 3.51 4 3.51 B8BCC4:0.8
+    tube -9.95 125.22 23.67 -9.95 139.22 23.67 0.5 4 8A8E94
+    windows -4.27 3 19.45 0 1 8.4 109.2 lit 4
+    box 4.95 49.97 46.89 6.25 49.97 6.25 8AA0B8
+    box 4.95 103.94 46.89 3.9 4 3.9 8AA0B8:0.8
+    tube 4.95 107.94 46.89 4.95 121.94 46.89 0.5 4 8A8E94
+    windows 11.25 3 42.21 0 1 9.4 91.9 lit 4
+    box 3.34 37.5 68.92 6.9 37.5 6.9 A0AEBC
+    windows 10.29 3 63.75 0 1 10.4 67 lit 4
+    box -14.72 30.24 89.79 5.09 30.24 5.09 A0AEBC
+    windows -9.58 3 85.97 0 1 7.6 52.5 lit 4
+    box 1.38 20.78 106.81 6.76 20.78 6.76 B8BCC4
+    windows 8.19 3 101.75 0 1 10.1 33.6 lit 4
+
+shape MW_OLD_TOWN_FAR
+    # An old European town far off: a huddle of red roofs, two church spires and a castle keep on a low hill.
+    blob -6 0 0 40 14 100 5A7440 0.2
+    box 13.97 5.2 -80.52 3 2.74 3 C8A888
+    gable 13.97 7.94 -80.52 3 3 2.6 0.3 B8603A E8DCC4
+    box 15.32 6.91 -76.34 3 3.82 3 C8A888
+    gable 15.32 10.72 -76.34 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 6.22 7.73 -72.9 3 3.43 3 C8A888
+    gable 6.22 11.17 -72.9 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 5.31 8.26 -69.22 3 3.27 3 C8A888
+    gable 5.31 11.53 -69.22 3 3 2.6 0.3 B8603A E8DCC4
+    box 19.1 6.4 -66.97 3 2.32 3 E8DCC4
+    gable 19.1 8.72 -66.97 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 20.12 7.11 -61.94 3 2.54 3 C8A888
+    gable 20.12 9.65 -61.94 3 3 2.6 0.3 B8603A E8DCC4
+    box 11.39 9.67 -58.42 3 3.46 3 C8A888
+    gable 11.39 13.12 -58.42 3 3 2.6 0.3 A84632 E8DCC4
+    box 4.14 9.58 -54.74 3 2.27 3 D8C8A8
+    gable 4.14 11.85 -54.74 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 11.6 10.38 -51.07 3 3.25 3 F0E8D8
+    gable 11.6 13.64 -51.07 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 10.49 10.26 -48.49 3 2.7 3 C8A888
+    gable 10.49 12.96 -48.49 3 3 2.6 0.3 B8603A E8DCC4
+    box 9.41 11.84 -45.54 3 3.83 3 E8DCC4
+    gable 9.41 15.67 -45.54 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 16.77 9.76 -40.52 3 2.33 3 F0E8D8
+    gable 16.77 12.09 -40.52 3 3 2.6 0.3 B8603A E8DCC4
+    box 14.52 11.54 -37.19 3 3.43 3 D8C8A8
+    gable 14.52 14.97 -37.19 3 3 2.6 0.3 B8603A E8DCC4
+    box 14.62 10.93 -33.84 3 2.57 3 E8DCC4
+    gable 14.62 13.5 -33.84 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 23.78 8.56 -30.29 3 2.18 3 E8DCC4
+    gable 23.78 10.74 -30.29 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 2.44 13.16 -26.71 3 2.85 3 C8A888
+    gable 2.44 16.01 -26.71 3 3 2.6 0.3 A84632 E8DCC4
+    box 15.52 10.87 -24.91 3 2.09 3 F0E8D8
+    gable 15.52 12.96 -24.91 3 3 2.6 0.3 B8603A E8DCC4
+    box 23.57 9.92 -19.74 3 3.01 3 E8DCC4
+    gable 23.57 12.93 -19.74 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 4.38 13.72 -17.99 3 3.07 3 D8C8A8
+    gable 4.38 16.79 -17.99 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 7.79 13.85 -13.92 3 3.38 3 F0E8D8
+    gable 7.79 17.23 -13.92 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 5.04 14.59 -10.28 3 3.72 3 C8A888
+    gable 5.04 18.31 -10.28 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 10.5 14.04 -5.76 3 3.73 3 E8DCC4
+    gable 10.5 17.77 -5.76 3 3 2.6 0.3 B8603A E8DCC4
+    box 19.85 10.96 -2.05 3 2.54 3 D8C8A8
+    gable 19.85 13.5 -2.05 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 7.68 13.32 0.37 3 2.61 3 F0E8D8
+    gable 7.68 15.93 0.37 3 3 2.6 0.3 A84632 E8DCC4
+    box 23.72 9.81 4.58 3 2.63 3 C8A888
+    gable 23.72 12.44 4.58 3 3 2.6 0.3 B8603A E8DCC4
+    box 4.93 14.2 7.68 3 3.27 3 F0E8D8
+    gable 4.93 17.47 7.68 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 22.18 10.84 10.71 3 3.22 3 F0E8D8
+    gable 22.18 14.06 10.71 3 3 2.6 0.3 B8603A E8DCC4
+    box 14.97 13.25 14.48 3 3.91 3 E8DCC4
+    gable 14.97 17.16 14.48 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 12.04 12.93 17.5 3 3.19 3 F0E8D8
+    gable 12.04 16.12 17.5 3 3 2.6 0.3 A84632 E8DCC4
+    box 8.88 12.76 21.23 3 2.74 3 F0E8D8
+    gable 8.88 15.5 21.23 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 4.31 13.87 25.57 3 3.63 3 D8C8A8
+    gable 4.31 17.49 25.57 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 16.38 10.94 28.5 3 2.54 3 F0E8D8
+    gable 16.38 13.48 28.5 3 3 2.6 0.3 A84632 E8DCC4
+    box 16.29 10.36 32.36 3 2.19 3 F0E8D8
+    gable 16.29 12.55 32.36 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 6.94 12.84 35.85 3 3.62 3 D8C8A8
+    gable 6.94 16.46 35.85 3 3 2.6 0.3 A84632 E8DCC4
+    box 16.31 11.45 38.67 3 3.77 3 C8A888
+    gable 16.31 15.22 38.67 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 4.66 11.88 41.95 3 3.06 3 D8C8A8
+    gable 4.66 14.94 41.95 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 20.45 8.5 46.61 3 2.37 3 F0E8D8
+    gable 20.45 10.87 46.61 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 16.12 10.22 50.11 3 3.61 3 F0E8D8
+    gable 16.12 13.84 50.11 3 3 2.6 0.3 B8603A E8DCC4
+    box 8.42 10.9 52.26 3 3.59 3 F0E8D8
+    gable 8.42 14.49 52.26 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 11.17 9.37 56.19 3 2.84 3 C8A888
+    gable 11.17 12.21 56.19 3 3 2.6 0.3 A84632 E8DCC4
+    box 5.43 8.36 60.84 3 2.01 3 C8A888
+    gable 5.43 10.36 60.84 3 3 2.6 0.3 B8603A E8DCC4
+    box 22.4 6.3 64.4 3 2.44 3 C8A888
+    gable 22.4 8.75 64.4 3 3 2.6 0.3 B8603A E8DCC4
+    box 23.19 6.43 67.5 3 3.09 3 D8C8A8
+    gable 23.19 9.51 67.5 3 3 2.6 0.3 A84632 E8DCC4
+    box 23.36 5.09 71.22 3 2.24 3 D8C8A8
+    gable 23.36 7.33 71.22 3 3 2.6 0.3 A84632 E8DCC4
+    box 19.66 6.17 73.07 3 3.02 3 D8C8A8
+    gable 19.66 9.2 73.07 3 3 2.6 0.3 8A3A2A E8DCC4
+    box 2.29 7.04 77.65 3 3.49 3 D8C8A8
+    gable 2.29 10.53 77.65 3 3 2.6 0.3 B8603A E8DCC4
+    box 6 32 -18 3.2 20 3.2 C8B898
+    spire 6 52 -18 4.2 18 8 4A6A64
+    box 6 28 30 3.2 16 3.2 C8B898
+    spire 6 44 30 4.2 18 8 4A6A64
+    box -10 24 4 9 12 12 B8A888
+    box -10 42 -10 4.5 16 4.5 A89878
+    merlons -5.5 58 -14.5 -5.5 58 -5.5 0.4 A89878
+    merlons -5.5 36 -8 -5.5 36 16 0.4 B8A888
+
+shape MW_MINARET_CITY_FAR
+    # A city of the eastern Mediterranean or the Maghreb far off: pale flat-roofed blocks, a great domed mosque
+    # with slender minarets and new towers behind.
+    box 11.67 10.47 -110.1 4 10.47 3.6 C8B898
+    windows 15.72 2 -113.1 0 1 6 17.9 lit 3.2
+    box 19.94 5.33 -105.8 4 5.33 3.6 DCC0A0
+    windows 23.99 2 -108.8 0 1 6 7.7 lit 3.2
+    box 13.19 5.3 -101.45 4 5.3 3.6 C8B898
+    windows 17.24 2 -104.45 0 1 6 7.6 lit 3.2
+    box -1.46 9.67 -97.49 4 9.67 3.6 E8E0CC
+    windows 2.59 2 -100.49 0 1 6 16.3 lit 3.2
+    box 7.09 7.17 -92.61 4 7.17 3.6 DCC0A0
+    windows 11.14 2 -95.61 0 1 6 11.3 lit 3.2
+    box 13.45 9.82 -88.2 4 9.82 3.6 E8E0CC
+    windows 17.5 2 -91.2 0 1 6 16.6 lit 3.2
+    box 1.33 5.69 -85.08 4 5.69 3.6 E8E0CC
+    windows 5.38 2 -88.08 0 1 6 8.4 lit 3.2
+    box 5.14 8.14 -79.34 4 8.14 3.6 D8CCB0
+    windows 9.19 2 -82.34 0 1 6 13.3 lit 3.2
+    box 13.93 7.5 -75.56 4 7.5 3.6 E8E0CC
+    windows 17.98 2 -78.56 0 1 6 12 lit 3.2
+    box 3.79 10.98 -71.39 4 10.98 3.6 E8E0CC
+    windows 7.84 2 -74.39 0 1 6 19 lit 3.2
+    box 4.83 5.61 -66.58 4 5.61 3.6 F0ECE0
+    windows 8.88 2 -69.58 0 1 6 8.2 lit 3.2
+    box 11.77 4.76 -63.64 4 4.76 3.6 E8E0CC
+    windows 15.82 2 -66.64 0 1 6 6.5 lit 3.2
+    box 6.82 10.71 -57.71 4 10.71 3.6 E8E0CC
+    windows 10.87 2 -60.71 0 1 6 18.4 lit 3.2
+    box 21.96 4.37 -54.67 4 4.37 3.6 C8B898
+    windows 26.01 2 -57.67 0 1 6 5.7 lit 3.2
+    box 7.13 4.51 -48.84 4 4.51 3.6 D8CCB0
+    windows 11.18 2 -51.84 0 1 6 6 lit 3.2
+    box 3.55 4.61 -44.94 4 4.61 3.6 F0ECE0
+    windows 7.6 2 -47.94 0 1 6 6.2 lit 3.2
+    box 7.48 10.46 -42.17 4 10.46 3.6 D8CCB0
+    windows 11.53 2 -45.17 0 1 6 17.9 lit 3.2
+    box -1.17 4.42 -37.41 4 4.42 3.6 C8B898
+    windows 2.88 2 -40.41 0 1 6 5.8 lit 3.2
+    box 11.66 7.13 -33.24 4 7.13 3.6 D8CCB0
+    windows 15.71 2 -36.24 0 1 6 11.3 lit 3.2
+    box 17.55 6.93 -27.33 4 6.93 3.6 C8B898
+    windows 21.6 2 -30.33 0 1 6 10.9 lit 3.2
+    box 7.78 5.49 -24.77 4 5.49 3.6 F0ECE0
+    windows 11.83 2 -27.77 0 1 6 8 lit 3.2
+    box 23.3 8.15 -18.97 4 8.15 3.6 E8E0CC
+    windows 27.35 2 -21.97 0 1 6 13.3 lit 3.2
+    box 7.04 9.98 -15.98 4 9.98 3.6 DCC0A0
+    windows 11.09 2 -18.98 0 1 6 17 lit 3.2
+    box 23.7 5.49 -11.9 4 5.49 3.6 F0ECE0
+    windows 27.75 2 -14.9 0 1 6 8 lit 3.2
+    box 13.09 9.81 -7.78 4 9.81 3.6 C8B898
+    windows 17.14 2 -10.78 0 1 6 16.6 lit 3.2
+    box -1.48 8.08 -3.35 4 8.08 3.6 D8CCB0
+    windows 2.57 2 -6.35 0 1 6 13.2 lit 3.2
+    box 6.32 8.36 0.83 4 8.36 3.6 D8CCB0
+    windows 10.37 2 -2.17 0 1 6 13.7 lit 3.2
+    box 9.54 8.02 7.02 4 8.02 3.6 C8B898
+    windows 13.59 2 4.02 0 1 6 13 lit 3.2
+    box 0.32 10.36 9.77 4 10.36 3.6 DCC0A0
+    windows 4.37 2 6.77 0 1 6 17.7 lit 3.2
+    box 1.31 9.18 14.2 4 9.18 3.6 DCC0A0
+    windows 5.36 2 11.2 0 1 6 15.4 lit 3.2
+    box 22.6 10.18 18.39 4 10.18 3.6 DCC0A0
+    windows 26.65 2 15.39 0 1 6 17.4 lit 3.2
+    box -2.67 4.76 22.46 4 4.76 3.6 DCC0A0
+    windows 1.38 2 19.46 0 1 6 6.5 lit 3.2
+    box 2.68 8.93 28.53 4 8.93 3.6 F0ECE0
+    windows 6.73 2 25.53 0 1 6 14.9 lit 3.2
+    box 21.34 7.44 31.74 4 7.44 3.6 DCC0A0
+    windows 25.39 2 28.74 0 1 6 11.9 lit 3.2
+    box 16.17 4.48 35.55 4 4.48 3.6 D8CCB0
+    windows 20.22 2 32.55 0 1 6 6 lit 3.2
+    box 14.3 8.31 40.46 4 8.31 3.6 E8E0CC
+    windows 18.35 2 37.46 0 1 6 13.6 lit 3.2
+    box 21.69 5.43 44.36 4 5.43 3.6 E8E0CC
+    windows 25.74 2 41.36 0 1 6 7.9 lit 3.2
+    box 7.52 5.74 48.24 4 5.74 3.6 E8E0CC
+    windows 11.57 2 45.24 0 1 6 8.5 lit 3.2
+    box 6.33 8.01 52.75 4 8.01 3.6 D8CCB0
+    windows 10.38 2 49.75 0 1 6 13 lit 3.2
+    box -0.12 7.15 56.88 4 7.15 3.6 F0ECE0
+    windows 3.93 2 53.88 0 1 6 11.3 lit 3.2
+    box 15.35 8.09 62.31 4 8.09 3.6 D8CCB0
+    windows 19.4 2 59.31 0 1 6 13.2 lit 3.2
+    box 21.86 7.32 66.48 4 7.32 3.6 F0ECE0
+    windows 25.91 2 63.48 0 1 6 11.6 lit 3.2
+    box 22.96 4.15 71 4 4.15 3.6 E8E0CC
+    windows 27.01 2 68 0 1 6 5.3 lit 3.2
+    box 16.45 6.23 74.86 4 6.23 3.6 E8E0CC
+    windows 20.5 2 71.86 0 1 6 9.5 lit 3.2
+    box 11.29 9.16 78.35 4 9.16 3.6 D8CCB0
+    windows 15.34 2 75.35 0 1 6 15.3 lit 3.2
+    box 21.62 6.46 84.09 4 6.46 3.6 C8B898
+    windows 25.67 2 81.09 0 1 6 9.9 lit 3.2
+    box 20.39 6.92 88.6 4 6.92 3.6 E8E0CC
+    windows 24.44 2 85.6 0 1 6 10.8 lit 3.2
+    box 12.04 8.37 92.83 4 8.37 3.6 C8B898
+    windows 16.09 2 89.83 0 1 6 13.7 lit 3.2
+    box -3.65 4.51 96.16 4 4.51 3.6 E8E0CC
+    windows 0.4 2 93.16 0 1 6 6 lit 3.2
+    box 23.81 10.16 100.98 4 10.16 3.6 F0ECE0
+    windows 27.86 2 97.98 0 1 6 17.3 lit 3.2
+    box 16.58 8.07 104.78 4 8.07 3.6 C8B898
+    windows 20.63 2 101.78 0 1 6 13.1 lit 3.2
+    box 11.16 7.63 109.23 4 7.63 3.6 DCC0A0
+    windows 15.21 2 106.23 0 1 6 12.3 lit 3.2
+    box -16 11 0 14 11 16 D8CCB4
+    dome -16 22 0 13 14 8A9AA0
+    dome -6 22 -13 5 5 8A9AA0
+    dome -6 22 13 5 5 8A9AA0
+    cyl -4 0 -22 1.8 1.5 52 10 E8E0CC
+    cyl -4 38 -22 2.8 2.8 1.6 10 C8B898
+    spire -4 52 -22 2 12 10 5A6A70
+    cyl -4 0 22 1.8 1.5 52 10 E8E0CC
+    cyl -4 38 22 2.8 2.8 1.6 10 C8B898
+    spire -4 52 22 2 12 10 5A6A70
+    box -30 30 -90 6 30 6 9AAAB8
+    windows -23.95 4 -95 0 1 10 52 lit 4
+    box -30 23 -72 6 23 6 9AAAB8
+    windows -23.95 4 -77 0 1 10 38 lit 4
+    box -30 34 80 6 34 6 9AAAB8
+    windows -23.95 4 75 0 1 10 60 lit 4
+    box -30 25 100 6 25 6 9AAAB8
+    windows -23.95 4 95 0 1 10 42 lit 4
+
+shape MW_PANEL_CITY_FAR
+    # A Russian or Belarusian town far off: ranks of tall panel blocks, a white church with a golden dome and a
+    # chimney in red and white.
+    box 3.45 13.5 -113.2 4.5 13.5 6.8 B8C4C0
+    windows 8 2 -119.5 0 1 12.6 24 lit 3
+    box -1.23 13.5 -97.04 4.5 13.5 6.1 C8CCD4
+    windows 3.32 2 -102.63 0 1 11.2 24 lit 3
+    box -9.82 13.5 -80.81 4.5 13.5 6.11 D8D8D4
+    windows -5.27 2 -86.42 0 1 11.2 24 lit 3
+    box -8.94 13.5 -62.48 4.5 13.5 4.06 C8CCD4
+    windows -4.39 2 -66.04 0 1 7.1 24 lit 3
+    box 2.38 13.5 -39.73 4.5 13.5 7.45 D8D8D4
+    windows 6.93 2 -46.67 0 1 13.9 24 lit 3
+    box -17.77 13.5 -21.25 4.5 13.5 6.78 D8D8D4
+    windows -13.22 2 -27.53 0 1 12.6 24 lit 3
+    box 5.92 13.5 -4.62 4.5 13.5 4.97 E0D4C0
+    windows 10.47 2 -9.09 0 1 8.9 24 lit 3
+    box -16.19 13.5 11.07 4.5 13.5 4.9 C8CCD4
+    windows -11.64 2 6.67 0 1 8.8 24 lit 3
+    box -21.31 13.5 35.68 4.5 13.5 8.02 D8B8A0
+    windows -16.76 2 28.16 0 1 15 24 lit 3
+    box -11.38 9 52.86 4.5 9 4.66 B8C4C0
+    windows -6.83 2 48.7 0 1 8.3 15 lit 3
+    box -19.89 13.5 72.47 4.5 13.5 6.68 E0D4C0
+    windows -15.34 2 66.29 0 1 12.4 24 lit 3
+    box -16.09 13.5 95.68 4.5 13.5 6.16 D8B8A0
+    windows -11.54 2 90.02 0 1 11.3 24 lit 3
+    box 8.38 9 115.44 4.5 9 4.26 E0D4C0
+    windows 12.93 2 111.69 0 1 7.5 15 lit 3
+    box 22 8 -20 6 8 8 F0EEE6
+    cyl 22 16 -20 3.4 3.4 6 10 F0EEE6
+    blob 22 25 -20 4.4 4.6 4.4 E8B830 plain
+    spire 22 28.5 -20 1.6 6 8 E8B830
+    cyl -30 0 60 2.6 2.4 14 10 B83A2A
+    cyl -30 14 60 2.4 2.2 14 10 E8E8E4
+    cyl -30 28 60 2.2 2 14 10 B83A2A
+    cyl -30 42 60 2 1.8 14 10 E8E8E4
+    cyl -30 56 60 1.8 1.6 14 10 B83A2A
+    blob -30 76 63 6 4 7 E8E8EC glass
+
+shape MW_POWER_LINE
+    # A high-voltage line marching along beside the road: two lattice pylons and the sagging wires between them.
+    tube -4 0 -59 -0.9 30 -55.9 0.16 4 9AA0A6
+    tube -0.9 30 -55.9 0 40 -55 0.12 4 9AA0A6
+    tube -4 0 -51 -0.9 30 -54.1 0.16 4 9AA0A6
+    tube -0.9 30 -54.1 0 40 -55 0.12 4 9AA0A6
+    tube 4 0 -59 0.9 30 -55.9 0.16 4 9AA0A6
+    tube 0.9 30 -55.9 0 40 -55 0.12 4 9AA0A6
+    tube 4 0 -51 0.9 30 -54.1 0.16 4 9AA0A6
+    tube 0.9 30 -54.1 0 40 -55 0.12 4 9AA0A6
+    tube 3.17 8 -58.17 3.17 8 -51.83 0.08 4 9AA0A6
+    tube -3.17 8 -58.17 -3.17 8 -51.83 0.08 4 9AA0A6
+    tube -3.17 8 -58.17 3.17 14 -58.47 0.07 4 9AA0A6
+    tube -3.17 8 -51.83 3.17 14 -51.53 0.07 4 9AA0A6
+    tube 2.14 18 -57.14 2.14 18 -52.86 0.08 4 9AA0A6
+    tube -2.14 18 -57.14 -2.14 18 -52.86 0.08 4 9AA0A6
+    tube -2.14 18 -57.14 2.14 24 -57.44 0.07 4 9AA0A6
+    tube -2.14 18 -52.86 2.14 24 -52.56 0.07 4 9AA0A6
+    tube 1.21 27 -56.21 1.21 27 -53.79 0.08 4 9AA0A6
+    tube -1.21 27 -56.21 -1.21 27 -53.79 0.08 4 9AA0A6
+    tube -1.21 27 -56.21 1.21 33 -56.51 0.07 4 9AA0A6
+    tube -1.21 27 -53.79 1.21 33 -53.49 0.07 4 9AA0A6
+    box 0 31 -55 9 0.18 0.18 9AA0A6
+    box -8.7 30.3 -55 0.08 0.6 0.08 3A4A3A
+    box 8.7 30.3 -55 0.08 0.6 0.08 3A4A3A
+    box 0 36 -55 7 0.18 0.18 9AA0A6
+    box -6.7 35.3 -55 0.08 0.6 0.08 3A4A3A
+    box 6.7 35.3 -55 0.08 0.6 0.08 3A4A3A
+    tube -4 0 51 -0.9 30 54.1 0.16 4 9AA0A6
+    tube -0.9 30 54.1 0 40 55 0.12 4 9AA0A6
+    tube -4 0 59 -0.9 30 55.9 0.16 4 9AA0A6
+    tube -0.9 30 55.9 0 40 55 0.12 4 9AA0A6
+    tube 4 0 51 0.9 30 54.1 0.16 4 9AA0A6
+    tube 0.9 30 54.1 0 40 55 0.12 4 9AA0A6
+    tube 4 0 59 0.9 30 55.9 0.16 4 9AA0A6
+    tube 0.9 30 55.9 0 40 55 0.12 4 9AA0A6
+    tube 3.17 8 51.83 3.17 8 58.17 0.08 4 9AA0A6
+    tube -3.17 8 51.83 -3.17 8 58.17 0.08 4 9AA0A6
+    tube -3.17 8 51.83 3.17 14 51.53 0.07 4 9AA0A6
+    tube -3.17 8 58.17 3.17 14 58.47 0.07 4 9AA0A6
+    tube 2.14 18 52.86 2.14 18 57.14 0.08 4 9AA0A6
+    tube -2.14 18 52.86 -2.14 18 57.14 0.08 4 9AA0A6
+    tube -2.14 18 52.86 2.14 24 52.56 0.07 4 9AA0A6
+    tube -2.14 18 57.14 2.14 24 57.44 0.07 4 9AA0A6
+    tube 1.21 27 53.79 1.21 27 56.21 0.08 4 9AA0A6
+    tube -1.21 27 53.79 -1.21 27 56.21 0.08 4 9AA0A6
+    tube -1.21 27 53.79 1.21 33 53.49 0.07 4 9AA0A6
+    tube -1.21 27 56.21 1.21 33 56.51 0.07 4 9AA0A6
+    box 0 31 55 9 0.18 0.18 9AA0A6
+    box -8.7 30.3 55 0.08 0.6 0.08 3A4A3A
+    box 8.7 30.3 55 0.08 0.6 0.08 3A4A3A
+    box 0 36 55 7 0.18 0.18 9AA0A6
+    box -6.7 35.3 55 0.08 0.6 0.08 3A4A3A
+    box 6.7 35.3 55 0.08 0.6 0.08 3A4A3A
+    arch -8.7 29.7 0 110 -3.5 0.05 10 4A4E54
+    arch 8.7 29.7 0 110 -3.5 0.05 10 4A4E54
+    arch -6.7 34.7 0 110 -3.5 0.05 10 4A4E54
+    arch 6.7 34.7 0 110 -3.5 0.05 10 4A4E54
+
+shape MW_WILD_FENCE
+    # A wildlife fence along the motorway: tall wooden posts, wire mesh and a top rail.
+    cyl 0 0 -48 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 -42 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 -36 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 -30 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 -24 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 -18 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 -12 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 -6 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 0 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 6 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 12 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 18 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 24 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 30 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 36 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 42 0.09 0.08 2.4 5 8A6E4E
+    cyl 0 0 48 0.09 0.08 2.4 5 8A6E4E
+    tube 0 0.5 -48 0 0.5 48 0.02 3 9AA0A4
+    tube 0 0.95 -48 0 0.95 48 0.02 3 9AA0A4
+    tube 0 1.4 -48 0 1.4 48 0.02 3 9AA0A4
+    tube 0 1.85 -48 0 1.85 48 0.02 3 9AA0A4
+    tube 0 2.3 -48 0 2.3 48 0.02 3 9AA0A4
+
+shape MW_RETENTION_POND
+    # A basin that catches the road's rain water: a still pond in a grassy bank, reeds round it and a low fence.
+    box 0 0.08 0 9 0.08 16 6E8448
+    box 0 0.19 0 7.4 0.02 14 3E6A7A water
+    tbox 7.6 0 0 0.35 0.5 7.7 1.37 0 0.05 0.08 A89A58
+    tbox 7.47 0 2.65 0.35 0.5 7.57 0.76 2.65 0.05 0.08 7A8A44
+    tbox 7.09 0 5.2 0.35 0.5 7.19 1.28 5.2 0.05 0.08 C0AA6A
+    tbox 6.46 0 7.58 0.35 0.5 6.56 1.27 7.58 0.05 0.08 7A8A44
+    tbox 5.62 0 9.7 0.35 0.5 5.72 0.88 9.7 0.05 0.08 A89A58
+    tbox 4.58 0 11.49 0.35 0.5 4.68 1.12 11.49 0.05 0.08 C0AA6A
+    tbox 3.39 0 12.89 0.35 0.5 3.49 1.18 12.89 0.05 0.08 7A8A44
+    tbox 2.08 0 13.85 0.35 0.5 2.18 1.15 13.85 0.05 0.08 C0AA6A
+    tbox 0.7 0 14.34 0.35 0.5 0.8 1.3 14.34 0.05 0.08 C0AA6A
+    tbox -0.7 0 14.34 0.35 0.5 -0.6 1.36 14.34 0.05 0.08 C0AA6A
+    tbox -2.08 0 13.85 0.35 0.5 -1.98 1.35 13.85 0.05 0.08 C0AA6A
+    tbox -3.39 0 12.89 0.35 0.5 -3.29 0.89 12.89 0.05 0.08 A89A58
+    tbox -4.58 0 11.49 0.35 0.5 -4.48 1.31 11.49 0.05 0.08 7A8A44
+    tbox -5.62 0 9.7 0.35 0.5 -5.52 1.03 9.7 0.05 0.08 7A8A44
+    tbox -6.46 0 7.58 0.35 0.5 -6.36 1.34 7.58 0.05 0.08 7A8A44
+    tbox -7.09 0 5.2 0.35 0.5 -6.99 1.32 5.2 0.05 0.08 C0AA6A
+    tbox -7.47 0 2.65 0.35 0.5 -7.37 0.82 2.65 0.05 0.08 A89A58
+    tbox -7.6 0 0 0.35 0.5 -7.5 0.87 0 0.05 0.08 A89A58
+    tbox -7.47 0 -2.65 0.35 0.5 -7.37 0.82 -2.65 0.05 0.08 A89A58
+    tbox -7.09 0 -5.2 0.35 0.5 -6.99 0.8 -5.2 0.05 0.08 C0AA6A
+    tbox -6.46 0 -7.58 0.35 0.5 -6.36 0.95 -7.58 0.05 0.08 C0AA6A
+    tbox -5.62 0 -9.7 0.35 0.5 -5.52 1.17 -9.7 0.05 0.08 A89A58
+    tbox -4.58 0 -11.49 0.35 0.5 -4.48 1.4 -11.49 0.05 0.08 7A8A44
+    tbox -3.39 0 -12.89 0.35 0.5 -3.29 1.26 -12.89 0.05 0.08 C0AA6A
+    tbox -2.08 0 -13.85 0.35 0.5 -1.98 1.07 -13.85 0.05 0.08 7A8A44
+    tbox -0.7 0 -14.34 0.35 0.5 -0.6 1.25 -14.34 0.05 0.08 7A8A44
+    tbox 0.7 0 -14.34 0.35 0.5 0.8 0.95 -14.34 0.05 0.08 7A8A44
+    tbox 2.08 0 -13.85 0.35 0.5 2.18 0.81 -13.85 0.05 0.08 7A8A44
+    tbox 3.39 0 -12.89 0.35 0.5 3.49 1.2 -12.89 0.05 0.08 7A8A44
+    tbox 4.58 0 -11.49 0.35 0.5 4.68 1.16 -11.49 0.05 0.08 A89A58
+    tbox 5.62 0 -9.7 0.35 0.5 5.72 1.04 -9.7 0.05 0.08 7A8A44
+    tbox 6.46 0 -7.58 0.35 0.5 6.56 1.05 -7.58 0.05 0.08 7A8A44
+    tbox 7.09 0 -5.2 0.35 0.5 7.19 1.16 -5.2 0.05 0.08 7A8A44
+    tbox 7.47 0 -2.65 0.35 0.5 7.57 1.33 -2.65 0.05 0.08 7A8A44
+    box 9.3 0.6 -16 0.06 0.6 0.06 7A8088
+    box 9.3 0.6 -12 0.06 0.6 0.06 7A8088
+    box 9.3 0.6 -8 0.06 0.6 0.06 7A8088
+    box 9.3 0.6 -4 0.06 0.6 0.06 7A8088
+    box 9.3 0.6 0 0.06 0.6 0.06 7A8088
+    box 9.3 0.6 4 0.06 0.6 0.06 7A8088
+    box 9.3 0.6 8 0.06 0.6 0.06 7A8088
+    box 9.3 0.6 12 0.06 0.6 0.06 7A8088
+    box 9.3 0.6 16 0.06 0.6 0.06 7A8088
+    tube 9.3 1.1 -16 9.3 1.1 16 0.04 4 7A8088
+
+shape MW_ROAD_DEPOT
+    # A motorway maintenance depot: a timber salt silo standing high on its legs, a long vehicle shed with
+    # orange doors, and orange trucks with their ploughs off.
+    box -4 0.03 0 9 0.03 22 66686C
+    box -12.2 2.5 -15.2 0.25 2.5 0.25 6A4A30
+    box -12.2 2.5 -10.8 0.25 2.5 0.25 6A4A30
+    box -7.8 2.5 -15.2 0.25 2.5 0.25 6A4A30
+    box -7.8 2.5 -10.8 0.25 2.5 0.25 6A4A30
+    cyl -10 4.6 -13 3.2 3.2 6.4 12 A87A4A
+    cyl -10 6.2 -13 3.26 3.26 0.18 12 6A4A30
+    cyl -10 8.2 -13 3.26 3.26 0.18 12 6A4A30
+    cyl -10 10.2 -13 3.26 3.26 0.18 12 6A4A30
+    spire -10 11 -13 3.7 2.8 12 8A3A28
+    box -14 2.4 6 4 2.4 11 D8D4C8
+    gable -14 4.8 6 4 11 1.4 0.4 5A626A D8D4C8
+    box -9.96 1.7 -1.5 0.04 1.7 2 E87818
+    box -9.96 1.7 3.5 0.04 1.7 2 E87818
+    box -9.96 1.7 8.5 0.04 1.7 2 E87818
+    box -9.96 1.7 13.5 0.04 1.7 2 E87818
+    car -3.5 0 -1 90 pickup F07818
+    car -3.5 0 9 90 pickup F07818
+    car -2 0 17 0 semi F07818 F0A040
+    spire -3 0 -18 3 2.4 10 D8D4CC
+
+shape MW_VIADUCT_FAR
+    # A long motorway viaduct crossing a side valley far off: slender concrete piers of different heights
+    # under a thin deck with tiny lorries on it.
+    box 0 34 0 3 1.1 120 C0BCB0
+    box 0 35.5 0 3.05 0.4 120 A8A498
+    tbox 0 13.34 -104 2.6 2.2 0 33 -104 2 1.4 B8B4A8
+    tbox 0 6.19 -78 2.6 2.2 0 33 -78 2 1.4 B8B4A8
+    tbox 0 1.09 -52 2.6 2.2 0 33 -52 2 1.4 B8B4A8
+    tbox 0 -1.98 -26 2.6 2.2 0 33 -26 2 1.4 B8B4A8
+    tbox 0 -3 0 2.6 2.2 0 33 0 2 1.4 B8B4A8
+    tbox 0 -1.98 26 2.6 2.2 0 33 26 2 1.4 B8B4A8
+    tbox 0 1.09 52 2.6 2.2 0 33 52 2 1.4 B8B4A8
+    tbox 0 6.19 78 2.6 2.2 0 33 78 2 1.4 B8B4A8
+    tbox 0 13.34 104 2.6 2.2 0 33 104 2 1.4 B8B4A8
+    box 1 37.6 -70 1.2 1.4 6 C8281E
+    box 1 37.2 -62.6 1.2 1.1 1.1 3A3E44
+    box 1 37.6 -20 1.2 1.4 6 E8E8E4
+    box 1 37.2 -12.6 1.2 1.1 1.1 3A3E44
+    box 1 37.6 48 1.2 1.4 6 2A5AA8
+    box 1 37.2 55.4 1.2 1.1 1.1 3A3E44
+
+shape MW_RAIL_EMBANKMENT
+    # A high-speed line that runs beside the motorway on its low bank: masts, wire and a long white train.
+    tbox 0 0 0 5 70 0 2.4 0 3 70 8A8478
+    box 0 2.5 0 2.2 0.1 70 5A544C
+    cyl -2.6 2.4 -62 0.12 0.1 6 6 8A8E94
+    tube -2.6 8 -62 0 8 -62 0.05 4 8A8E94
+    cyl -2.6 2.4 -37 0.12 0.1 6 6 8A8E94
+    tube -2.6 8 -37 0 8 -37 0.05 4 8A8E94
+    cyl -2.6 2.4 -12 0.12 0.1 6 6 8A8E94
+    tube -2.6 8 -12 0 8 -12 0.05 4 8A8E94
+    cyl -2.6 2.4 13 0.12 0.1 6 6 8A8E94
+    tube -2.6 8 13 0 8 13 0.05 4 8A8E94
+    cyl -2.6 2.4 38 0.12 0.1 6 6 8A8E94
+    tube -2.6 8 38 0 8 38 0.05 4 8A8E94
+    cyl -2.6 2.4 63 0.12 0.1 6 6 8A8E94
+    tube -2.6 8 63 0 8 63 0.05 4 8A8E94
+    tube 0 7.8 -68 0 7.8 68 0.02 3 3A3A3A
+    box 0 4.6 -36 1.5 1.4 10 F0F0F2
+    box 1.52 5 -36 0.01 0.35 9.4 24303C glass
+    box 1.52 4.1 -36 0.01 0.12 10 B8283A
+    box 0 3 -36 1.2 0.3 8.5 3A3E44
+    box 0 4.6 -15.6 1.5 1.4 10 F0F0F2
+    box 1.52 5 -15.6 0.01 0.35 9.4 24303C glass
+    box 1.52 4.1 -15.6 0.01 0.12 10 B8283A
+    box 0 3 -15.6 1.2 0.3 8.5 3A3E44
+    box 0 4.6 4.8 1.5 1.4 10 F0F0F2
+    box 1.52 5 4.8 0.01 0.35 9.4 24303C glass
+    box 1.52 4.1 4.8 0.01 0.12 10 B8283A
+    box 0 3 4.8 1.2 0.3 8.5 3A3E44
+    box 0 4.6 25.2 1.5 1.4 10 F0F0F2
+    box 1.52 5 25.2 0.01 0.35 9.4 24303C glass
+    box 1.52 4.1 25.2 0.01 0.12 10 B8283A
+    box 0 3 25.2 1.2 0.3 8.5 3A3E44
+    blob 0 4.5 35.2 1.5 1.35 5.5 F0F0F2 plain
+    blob 0 4.5 -46.4 1.5 1.35 5.5 F0F0F2 plain
+
+shape MW_SILO_TOWER
+    # A farmers' co-operative on the plain: a tall square grain tower, steel bins beside it and a long barn.
+    box -6 16 -6 4.5 16 5 D8D4C8
+    box -6 34 -4 4.7 2 3 B8B4A8
+    windows -1.45 6 -8 0 1 4 24 lit 6
+    cyl -6 0 3 3.1 3.1 14 12 B8C0C4
+    spire -6 14 3 3.3 2.2 12 8A949A
+    cyl -6 0 9.6 3.1 3.1 14 12 B8C0C4
+    spire -6 14 9.6 3.3 2.2 12 8A949A
+    cyl -6 0 16.2 3.1 3.1 14 12 B8C0C4
+    spire -6 14 16.2 3.3 2.2 12 8A949A
+    tube -6 36 -4 -6 16.4 16.2 0.35 6 9AA0A6
+    box -10 3 -20 7 3 9 A85A40
+    gable -10 6 -20 7 9 2.4 0.5 6A6E74 A85A40
+
+shape MW_AZS_RU
+    # A filling station of the Russian federal roads: a red and white canopy, a log-brown cafe with a blue roof,
+    # and a wide lot of long haul lorries.
+    box -6 0.03 0 11 0.03 30 62605C
+    cyl 0 0 -18.5 0.28 0.28 4.6 8 C8CCD0
+    cyl 0 0 -5.5 0.28 0.28 4.6 8 C8CCD0
+    box 0 4.95 -12 3.6 0.38 8 F4F4F0
+    box 3.62 4.95 -12 0.04 0.24 8 C82A2A
+    box 0 4.55 -12 3.4 0.02 7.7 FFF4D8 glow
+    box 0 0.08 -18 0.7 0.08 1.2 8A8A86
+    box 0 0.95 -18 0.35 0.85 0.5 D8DADC
+    box 0.37 1.35 -18 0.02 0.22 0.34 1A2A3A
+    box 0 0.08 -6 0.7 0.08 1.2 8A8A86
+    box 0 0.95 -6 0.35 0.85 0.5 D8DADC
+    box 0.37 1.35 -6 0.02 0.22 0.34 1A2A3A
+    box -15 1.8 0 4 1.8 8 A87A50
+    gable -15 3.6 0 4 8 2.4 0.6 2A5A9A A87A50
+    casements -10.98 0.8 -7 0 1 14 2.2 5 1 1.4 1.4 F4F0E4 lit 0.6
+    box -10.7 3.2 0 0.1 0.45 3.4 F4F0E4
+    text -10.55 3.2 0 0.55 B82A2A KAFE
+    cyl 4 0 4 0.22 0.2 9.6 8 8A8E94
+    box 4 11 4 0.25 1.6 1.7 C82A2A
+    text 4.27 11.45 4 0.75 F4F4F4 AZS
+    text 4.27 10.25 4 0.55 F4E060 24
+    car -4 0 19 0 semi 2A5AA8 E8E8EC
+    car -8.4 0 19 0 semi E8E8E4 C8281E
+    car -12.8 0 19 0 semi C8281E B8BCC0
+    car -17.2 0 19 0 semi 2A6A3A E8E8EC
+    car -18 0 -20 0 semi E87818 E8E8EC
+    cyl -21 0 -8 0.22 0.16 4.95 6 E8E8E0
+    blob -21 6.48 -8 2.7 2.7 2.7 7A9A4A 0.3
+    cyl -22 0 8 0.22 0.16 4.95 6 E8E8E0
+    blob -22 6.48 8 2.7 2.7 2.7 7A9A4A 0.3
+    cyl -20 0 -28 0.22 0.16 4.95 6 E8E8E0
+    blob -20 6.48 -28 2.7 2.7 2.7 7A9A4A 0.3
+
+shape MW_STATION_MINARET
+    # A road station of North Africa or Anatolia: fuel under a canopy, a white arcaded cafe and a small mosque
+    # with one minaret beside it.
+    box -5 0.03 0 10 0.03 26 8A7E6A
+    cyl -1 0 -16.5 0.28 0.28 4.6 8 C8CCD0
+    cyl -1 0 -3.5 0.28 0.28 4.6 8 C8CCD0
+    box -1 4.95 -10 3.6 0.38 8 F4F4F0
+    box 2.62 4.95 -10 0.04 0.24 8 1E8A6A
+    box -1 4.55 -10 3.4 0.02 7.7 FFF4D8 glow
+    box -1 0.08 -16 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -16 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -16 0.02 0.22 0.34 1A2A3A
+    box -1 0.08 -4 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -4 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -4 0.02 0.22 0.34 1A2A3A
+    box -15 1.8 -4 4 1.8 9 F0E8D6
+    box -15 3.75 -4 4.2 0.2 9.2 C8A878
+    arch -10.9 0 -11 2.6 2.7 0.14 8 1E7A6A
+    box -10.98 0.9 -11 0.02 0.9 0.9 3A2A1E
+    arch -10.9 0 -7.5 2.6 2.7 0.14 8 1E7A6A
+    box -10.98 0.9 -7.5 0.02 0.9 0.9 3A2A1E
+    arch -10.9 0 -4 2.6 2.7 0.14 8 1E7A6A
+    box -10.98 0.9 -4 0.02 0.9 0.9 3A2A1E
+    arch -10.9 0 -0.5 2.6 2.7 0.14 8 1E7A6A
+    box -10.98 0.9 -0.5 0.02 0.9 0.9 3A2A1E
+    arch -10.9 0 3 2.6 2.7 0.14 8 1E7A6A
+    box -10.98 0.9 3 0.02 0.9 0.9 3A2A1E
+    box -14 2.2 13 4 2.2 4 F4EEE0
+    dome -14 4.4 13 2.8 2.8 2A8A6A
+    box -12 6.5 19 1 6.5 1 F4EEE0
+    box -12 13.3 19 1.4 0.25 1.4 C8A878
+    box -12 14.6 19 0.75 1.1 0.75 F4EEE0
+    spire -12 15.7 19 1 2.6 8 2A8A6A
+    cyl 4 0 4 0.22 0.2 7.6 8 8A8E94
+    box 4 9 4 0.25 1.6 1.7 1E8A6A
+    text 4.27 9.45 4 0.75 F4F4F4 CAFE
+    text 4.27 8.25 4 0.55 F4E060 24 H
+    car -6 0 -23 0 semi C8281E D8C8A0
+    car -7 0 5 90 hatch C82A2A
+    car -7 0 7.8 90 estate 2A4A8A
+    car -7 0 10.6 90 saloon E8E8E4
+
+shape MW_ONESTOP_ZA
+    # A South African one-stop: fuel under a canopy and a farm stall and diner under a steep thatched roof,
+    # with shade-net car ports.
+    box -5 0.03 0 10 0.03 26 6E6258
+    cyl -1 0 -15.5 0.28 0.28 4.6 8 C8CCD0
+    cyl -1 0 -2.5 0.28 0.28 4.6 8 C8CCD0
+    box -1 4.95 -9 3.6 0.38 8 F4F4F0
+    box 2.62 4.95 -9 0.04 0.24 8 D83A2A
+    box -1 4.55 -9 3.4 0.02 7.7 FFF4D8 glow
+    box -1 0.08 -15 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -15 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -15 0.02 0.22 0.34 1A2A3A
+    box -1 0.08 -3 0.7 0.08 1.2 8A8A86
+    box -1 0.95 -3 0.35 0.85 0.5 D8DADC
+    box -0.63 1.35 -3 0.02 0.22 0.34 1A2A3A
+    box -17 1.6 -2 5 1.6 10 F0ECE0
+    gable -17 3.2 -2 5.2 10 4.4 1 9A7A48 F0ECE0
+    box -11.95 1.3 -2 0.05 1.2 8 6A90A8 glass
+    box -10.9 2.9 -2 0.12 0.4 4.5 2A5A3A
+    text -10.74 2.9 -2 0.55 F4ECD0 PADSTAL
+    cyl -10 0 9.3 0.08 0.08 2.4 5 8A8E94
+    cyl -5 0 9.3 0.08 0.08 2.4 5 8A8E94
+    quad -10.3 2.4 9.3 -10.3 2.4 12.7 -4.7 2.7 12.7 -4.7 2.7 9.3 3A4A3A
+    car -7.5 0 11 90 pickup E8E8E4
+    cyl -10 0 12.8 0.08 0.08 2.4 5 8A8E94
+    cyl -5 0 12.8 0.08 0.08 2.4 5 8A8E94
+    quad -10.3 2.4 12.8 -10.3 2.4 16.2 -4.7 2.7 16.2 -4.7 2.7 12.8 3A4A3A
+    car -7.5 0 14.5 90 estate E8E8E4
+    cyl -10 0 16.3 0.08 0.08 2.4 5 8A8E94
+    cyl -5 0 16.3 0.08 0.08 2.4 5 8A8E94
+    quad -10.3 2.4 16.3 -10.3 2.4 19.7 -4.7 2.7 19.7 -4.7 2.7 16.3 3A4A3A
+    car -7.5 0 18 90 estate E8E8E4
+    cyl -10 0 19.8 0.08 0.08 2.4 5 8A8E94
+    cyl -5 0 19.8 0.08 0.08 2.4 5 8A8E94
+    quad -10.3 2.4 19.8 -10.3 2.4 23.2 -4.7 2.7 23.2 -4.7 2.7 19.8 3A4A3A
+    car -7.5 0 21.5 90 pickup E8E8E4
+    cyl 4 0 8 0.22 0.2 12.6 8 8A8E94
+    box 4 14 8 0.25 1.6 1.7 D83A2A
+    text 4.27 14.45 8 0.75 F4F4F4 STOP
+    text 4.27 13.25 8 0.55 F4E060 24 H
+    cyl -24 0 8 0.22 0.16 4.4 6 6A5236
+    blob -24 5.76 8 2.4 2.4 2.4 5A7A3A 0.3
+    cyl -24 0 -18 0.25 0.2 9 6 8A8E94
+    cyl -24 9 -18 2.4 2.4 2.6 12 B8C0C4
+
+shape MW_PITHEAD_POWER
+    # A coal power station of the highveld with its mine: two tall striped chimneys, a boiler house, a covered
+    # conveyor climbing from long black coal heaps.
+    box -10 18 0 12 18 26 A8A49C
+    box -10 38 -8 9 2 14 8A867E
+    windows 2.05 4 -24 0 1 48 28 lit 7
+    cyl -16 0 38 3.2 3 15 10 D8D4CC
+    cyl -16 15 38 3 2.8 15 10 D8D4CC
+    cyl -16 30 38 2.8 2.6 15 10 D8D4CC
+    cyl -16 45 38 2.6 2.4 15 10 D8D4CC
+    cyl -16 60 38 2.4 2.2 15 10 B83A2A
+    cyl -16 75 38 2.2 2 15 10 D8D4CC
+    cyl -16 0 58 3.2 3 15 10 D8D4CC
+    cyl -16 15 58 3 2.8 15 10 D8D4CC
+    cyl -16 30 58 2.8 2.6 15 10 D8D4CC
+    cyl -16 45 58 2.6 2.4 15 10 D8D4CC
+    cyl -16 60 58 2.4 2.2 15 10 B83A2A
+    cyl -16 75 58 2.2 2 15 10 D8D4CC
+    blob -16 98 44 10 7 14 C8C8CC glass
+    tbox 2 0 -52 9 12 2 8 -52 1 3 26262A
+    tbox 2 0 -74 9 12 2 8 -74 1 3 26262A
+    tbox 2 0 -96 9 12 2 8 -96 1 3 26262A
+    tube 2 8 -74 -4 30 -26 1.1 6 7A8088
+    box 0.5 7 -54 0.3 7 0.3 6A6E74
+    box -1.8 11 -40 0.3 11 0.3 6A6E74
+
+shape MW_TANKER_PARK_NG
+    # Where the tankers and lorries of a West African expressway wait: a red earth yard full of them,
+    # tin-roofed food sheds under parasols behind.
+    box -6 0.03 0 11 0.03 30 A0603C
+    car 0 0 -20 0 semi D8A020 B8BCC0
+    car -4.6 0 -16 0 semi E8E8E4 C8A060
+    car 0 0 -2 0 semi 2A5AA8 B8BCC0
+    car -4.6 0 2 0 semi 2A6A3A C8A060
+    car 0 0 16 0 semi C8281E E8E8EC
+    car -4.6 0 20 0 semi 2A6A3A C8A060
+    box -15 1.2 -16 2.2 1.2 3.4 2A8A8A
+    gable -15 2.4 -16 2.6 3.8 1 0.4 9A9EA4 8A8E94
+    box -15 1.2 -5 2.2 1.2 3.4 E8C02A
+    gable -15 2.4 -5 2.6 3.8 1 0.4 9A9EA4 8A8E94
+    box -15 1.2 6 2.2 1.2 3.4 C8502A
+    gable -15 2.4 6 2.6 3.8 1 0.4 9A9EA4 8A8E94
+    box -15 1.2 17 2.2 1.2 3.4 E8E0CC
+    gable -15 2.4 17 2.6 3.8 1 0.4 9A9EA4 8A8E94
+    cyl -11 0 -10 0.05 0.05 2.2 5 8A8E94
+    spire -11 2.2 -10 1.6 0.6 8 D83A2A
+    cyl -11 0 1 0.05 0.05 2.2 5 8A8E94
+    spire -11 2.2 1 1.6 0.6 8 E8C02A
+    cyl -11 0 12 0.05 0.05 2.2 5 8A8E94
+    spire -11 2.2 12 1.6 0.6 8 2A6AC8
+    cyl -21 0 -24 0.22 0.16 4.95 6 6A5236
+    blob -21 6.48 -24 2.7 2.7 2.7 3E7A2E 0.3
+    cyl -22 0 0 0.22 0.16 4.95 6 6A5236
+    blob -22 6.48 0 2.7 2.7 2.7 3E7A2E 0.3
+    cyl -20 0 24 0.22 0.16 4.95 6 6A5236
+    blob -20 6.48 24 2.7 2.7 2.7 3E7A2E 0.3
+
+shape MW_CAMP_HALL_NG
+    # A vast open prayer hall of the camp grounds along the Nigerian expressway: a long white tin roof on many
+    # posts, rows of white chairs, coloured pennants and a tall lettered arch.
+    box -18 0.15 0 14 0.15 42 B8B0A0
+    cyl -31 0 -40 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 -40 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 -40 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 -32 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 -32 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 -32 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 -24 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 -24 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 -24 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 -16 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 -16 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 -16 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 -8 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 -8 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 -8 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 0 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 0 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 0 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 8 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 8 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 8 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 16 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 16 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 16 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 24 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 24 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 24 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 32 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 32 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 32 0.2 0.2 6 6 E8E8E4
+    cyl -31 0 40 0.2 0.2 6 6 E8E8E4
+    cyl -18 0 40 0.2 0.2 6 6 E8E8E4
+    cyl -5 0 40 0.2 0.2 6 6 E8E8E4
+    gable -18 6 0 14 42 3.4 0.8 D8DCE0 E8E8E4
+    box -29 0.75 0 0.3 0.45 38 F4F4F0
+    box -23.6 0.75 0 0.3 0.45 38 F4F4F0
+    box -18.2 0.75 0 0.3 0.45 38 F4F4F0
+    box -12.8 0.75 0 0.3 0.45 38 F4F4F0
+    box -7.4 0.75 0 0.3 0.45 38 F4F4F0
+    cyl 2 0 -37 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 -37 2 3.6 -35.4 2 3.4 -37 D83A2A
+    cyl 2 0 -32 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 -32 2 3.6 -30.4 2 3.4 -32 E8C02A
+    cyl 2 0 -27 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 -27 2 3.6 -25.4 2 3.4 -27 2A6AC8
+    cyl 2 0 -22 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 -22 2 3.6 -20.4 2 3.4 -22 2A9A4A
+    cyl 2 0 -17 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 -17 2 3.6 -15.4 2 3.4 -17 D83A2A
+    cyl 2 0 -12 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 -12 2 3.6 -10.4 2 3.4 -12 E8C02A
+    cyl 2 0 -7 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 -7 2 3.6 -5.4 2 3.4 -7 2A6AC8
+    cyl 2 0 -2 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 -2 2 3.6 -0.4 2 3.4 -2 2A9A4A
+    cyl 2 0 3 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 3 2 3.6 4.6 2 3.4 3 D83A2A
+    cyl 2 0 8 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 8 2 3.6 9.6 2 3.4 8 E8C02A
+    cyl 2 0 13 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 13 2 3.6 14.6 2 3.4 13 2A6AC8
+    cyl 2 0 18 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 18 2 3.6 19.6 2 3.4 18 2A9A4A
+    cyl 2 0 23 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 23 2 3.6 24.6 2 3.4 23 D83A2A
+    cyl 2 0 28 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 28 2 3.6 29.6 2 3.4 28 E8C02A
+    cyl 2 0 33 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 33 2 3.6 34.6 2 3.4 33 2A6AC8
+    cyl 2 0 38 0.05 0.05 4.5 4 8A8E94
+    tri 2 4.5 38 2 3.6 39.6 2 3.4 38 2A9A4A
+    box 0 4 -48 0.5 4 0.5 F4F4F0
+    box 0 4 -40 0.5 4 0.5 F4F4F0
+    box 0 8.6 -44 0.55 0.9 4.8 2A4A9A
+    text 0.6 8.6 -44 0.9 F4E060 WELCOME
+
+shape MW_MALL_KE
+    # A new shopping mall beside the Nairobi superhighway: stepped glass and ochre blocks, a tall lettered
+    # fin and a row of parked cars and painted minibuses.
+    box -2 0.03 0 7 0.03 28 55565A
+    box -18 5 0 9 5 22 D89A50
+    box -18 12.5 -6 8 2.5 13 E8E4D8
+    box -8.95 4.2 0 0.05 2.8 20 5A90A8 glass
+    windows -9.95 10.6 -18 0 1 24 3.6 lit 3.6
+    box -8.6 8.4 0 0.4 0.3 22 F4F0E4
+    box -9 10 18 0.8 10 1.6 B8402A
+    text -8.14 15 18 1 F8F0E0 MALL
+    car -4 0 -22 90 hatch C82A2A
+    car -4 0 -19.2 90 estate 2A4A8A
+    car -4 0 -16.4 90 saloon E8E8E4
+    car -4 0 -13.6 90 van 2A2A2E
+    car -4 0 -10.8 90 hatch 8A9AA8
+    car -4 0 -8 90 estate D8A020
+    car -4 0 -5.2 90 saloon C82A2A
+    car 1.5 0 4 0 minibus 2A2A8A
+    car 1.5 0 11 0 minibus C82A6A
+    car 1.5 0 18 0 minibus E8C02A
+    cyl -6 0 -26 0.22 0.16 4.4 6 6A5236
+    blob -6 5.76 -26 2.4 2.4 2.4 3E7A2E 0.3
+    cyl -6 0 26 0.22 0.16 4.4 6 6A5236
+    blob -6 5.76 26 2.4 2.4 2.4 3E7A2E 0.3
+
+shape MW_GLASS_HOUSES_NL
+    # The glass of the Westland beside the motorway: long rows of pitched glasshouses lit from within, a tall
+    # chimney and a canal ditch in front.
+    box 2 0.05 0 2.2 0.05 48 3E6A7A water
+    box -5 2.1 0 3 2.1 46 B8D0D4 glass
+    gable -5 4.2 0 3 46 1.5 0.05 D0E4E8 B8D0D4
+    box -1.98 0.5 0 0.02 0.5 46 E8E8E4
+    box -11.4 2.1 0 3 2.1 46 B8D0D4 glass
+    gable -11.4 4.2 0 3 46 1.5 0.05 D0E4E8 B8D0D4
+    box -8.38 0.5 0 0.02 0.5 46 E8E8E4
+    box -17.8 2.1 0 3 2.1 46 B8D0D4 glass
+    gable -17.8 4.2 0 3 46 1.5 0.05 D0E4E8 B8D0D4
+    box -14.78 0.5 0 0.02 0.5 46 E8E8E4
+    box -24.2 2.1 0 3 2.1 46 B8D0D4 glass
+    gable -24.2 4.2 0 3 46 1.5 0.05 D0E4E8 B8D0D4
+    box -21.18 0.5 0 0.02 0.5 46 E8E8E4
+    box -1.95 2.1 -46 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -42 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -38 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -34 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -30 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -26 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -22 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -18 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -14 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -10 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -6 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 -2 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 2 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 6 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 10 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 14 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 18 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 22 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 26 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 30 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 34 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 38 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 42 0.03 2.1 0.06 F0F0F0
+    box -1.95 2.1 46 0.03 2.1 0.06 F0F0F0
+    box -1.98 1.4 0 0.01 0.6 46 F0C860 lit
+    cyl -28 0 40 0.9 0.7 20 10 8A8E94

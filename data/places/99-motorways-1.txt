@@ -1,15 +1,1184 @@
-# Motorways beside the route (data/motorways.txt), first part.
-
-place MW_DE_A8 | AUTOBAHN A8 | GERMANY | MORNING | BADEN-WURTTEMBERG
-    like AUTOBAHN
-    hills 30 20 0
-    drive 4 1.6 1.0 1
-    bends 0.3 0.2 0.45
-    gantries 900
-    bridges 0.12 BEAM
+# Motorways beside the route (data/motorways.txt): Europe and Africa. Written out rather than "like" a place: a
+# copied place would bring its cottages and cows to the edge of the carriageway. "nohomes": only what a motorway has.
 
 place MW_US_I80 | INTERSTATE 80 | USA | GOLDEN | NEBRASKA
     like CORN_BELT
     drive 4 1.1 1.0 0
     bends 0.15 0.12 0.15
     gantries 2400
+
+place MW_DE_A8 | AUTOBAHN A8 | GERMANY | MORNING | BADEN-WURTTEMBERG
+    nohomes
+    land 7AAA4E 70A048 82A05A
+    fields 0.4 D8C060 8AB050 C8A858
+    hills 30 14 10
+    drive 4 1.7 1 6
+    bends 0.3 0.21 0.3
+    gantries 900
+    posts 50
+    bridges 0.12 BEAM
+    p BROADLEAF 0.2 18 120
+    p SPRUCE 0.2 22 130
+    p CHALK_ROCK 0.01 25 120
+    p SHEEP 0.015 35 110
+    p COTTAGE 0.005 60 200
+    c F4F0E4 A04C36
+    p CHURCH 0.0015 100 280
+    landmark MW_RASTHOF_DE 26 34
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 2
+    landmark MW_VIADUCT_FAR 110 200
+    once 1
+    landmark MW_OLD_TOWN_FAR 220 340
+    once 1
+    landmark WIND_FARM 180 400
+    once 1
+    landmark MW_ROAD_DEPOT 34 50
+    once 1
+    p GRASS_TUFT 0.15 10 50
+
+place MW_DE_A7 | AUTOBAHN A7 | GERMANY | GOLDEN | LOWER SAXONY
+    nohomes
+    land 8A6A8A 7E6080 8A8A6A
+    fields 0.5 9A5A9A 8A4A8A 6A8A4A
+    hills 8 3 3
+    drive 4 1.6 1 6
+    bends 0.1 0.07 0.1
+    gantries 1200
+    posts 50
+    p PINE 0.42 18 110
+    p BIRCH 0.12 18 90
+    p SHRUB 0.06 18 70
+    c 8A4A8A
+    landmark MW_RASTHOF_DE 26 34
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 2
+    landmark WIND_FARM 160 380
+    once 2
+    landmark MW_LOGISTICS 45 80
+    once 1
+    landmark MW_POWER_LINE 70 140
+    once 1
+    landmark MW_ROAD_DEPOT 34 50
+    once 1
+    p GRASS_TUFT 0.15 10 50
+
+place MW_DE_A3 | AUTOBAHN A3 | GERMANY | MORNING | RHINELAND-PALATINATE
+    nohomes
+    climate TEMPERATE
+    daylight 3A78D6 BAD6F0 FFF2D6 1.25 32 20 7896BE 5A6446 BAD2E8 0.00100000005 608278 8CAAC8 3.5
+    ground 62A43E 549436 6A9646 5C5E68 565862 D62828 F0F0F0 ECECEC 9E9476 3C6EA0
+    hills 30 9 9
+    drive 4 1.7 1 6
+    bends 0.25 0.175 0.25
+    gantries 900
+    posts 50
+    bridges 0.08 BEAM
+    p SPRUCE 0.35 18 120
+    p OAK 0.1 18 90
+    p COTTAGE 0.006 60 200
+    c F4F0E4 6A3A30
+    p CHURCH 0.0015 110 280
+    c E8E0CC 4A5058
+    landmark MW_RASTHOF_DE 26 34
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 2
+    landmark MW_RAIL_EMBANKMENT 32 50
+    once 1
+    landmark MW_VIADUCT_FAR 130 220
+    once 1
+    landmark MW_OLD_TOWN_FAR 220 340
+    once 1
+    p GRASS_TUFT 0.15 10 50
+
+place MW_DE_A9 | AUTOBAHN A9 | GERMANY | MORNING | SAXONY-ANHALT
+    nohomes
+    climate TEMPERATE
+    daylight 3A78D6 BAD6F0 FFF2D6 1.25 32 20 7896BE 5A6446 BAD2E8 0.00100000005 608278 8CAAC8 3.5
+    ground 62A43E 549436 6A9646 5C5E68 565862 D62828 F0F0F0 ECECEC 9E9476 3C6EA0
+    land 8AA050 7E9448 9AA460
+    fields 0.85 E8D030 B8A858 6A8A3A
+    hills 5 1.5 1.5
+    drive 4 1.5 1 6
+    bends 0.08 0.056 0.08
+    gantries 1300
+    posts 50
+    p POPLAR 0.015 22 160
+    p BROADLEAF 0.05 25 180
+    landmark MW_RASTHOF_DE 26 34
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 2
+    landmark COOLING_TOWERS 240 340
+    once 1
+    landmark WIND_FARM 120 380
+    once 2
+    landmark MW_LOGISTICS 40 90
+    once 2
+    landmark SOLAR_FARM 26 50
+    once 2
+    landmark MW_POWER_LINE 55 120
+    once 2
+    p GRASS_TUFT 0.2 8 50
+
+place MW_FR_A6 | AUTOROUTE A6 | FRANCE | GOLDEN | BOURGOGNE-FRANCHE-COMTE
+    nohomes
+    land 8AA850 7E9C48 8A9A60
+    fields 0.4 8AA04A C8B070 6A8A3A
+    hills 24 6 6
+    drive 4 1.2 1 6
+    bends 0.2 0.14 0.2
+    gantries 1600
+    posts 50
+    p BROADLEAF 0.06 20 160
+    p VINE_ROW 0.3 22 80
+    p COW 0.008 35 110
+    p CHURCH 0.002 120 260
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_AIRE_PICNIC 26 32
+    once 2
+    landmark MW_AIRE_SERVICES 28 36
+    once 1
+    landmark MW_SIGN_VINES 20 24
+    once 2
+    landmark MW_SIGN_CASTLE 20 24
+    once 1
+    landmark MW_OLD_TOWN_FAR 220 340
+    once 1
+    p GRASS_TUFT 0.15 10 50
+
+place MW_FR_A7 | AUTOROUTE A7 | FRANCE | NOON | AUVERGNE-RHONE-ALPES
+    nohomes
+    climate TEMPERATE
+    daylight 3C78D2 D2D7EB FFF0D7 1.29999995 40 30 8C8CB4 6E5A6E D2CDE6 0.00100000005 8278A0 B4AAD2 3.5
+    env cloudAmount 0.25
+    env saturation 1.14999998
+    ground 789646 6E8C40 827896 64626A 5D5B62 E6E6E6 965AC8 F5F5F5 C8B496 5078AA
+    surface waterSet 1
+    fields 0.850000024 8C64C8 7854B4 96AA50
+    ranges 6A7488 B8C0D0 11
+    land 9A9C58 8E9050 A8A468
+    hills 34 6 14
+    drive 4 1.5 1 6
+    bends 0.2 0.14 0.2
+    gantries 1100
+    posts 50
+    p CYPRESS 0.08 20 110
+    p OAK 0.05 20 120
+    p POPLAR 0.02 25 90
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_AIRE_PICNIC 26 32
+    once 2
+    landmark MW_AIRE_SERVICES 28 36
+    once 1
+    landmark COOLING_TOWERS 230 330
+    once 1
+    landmark MW_SIGN_CASTLE 20 24
+    once 1
+    landmark MW_RAIL_EMBANKMENT 34 60
+    once 1
+    landmark MW_POWER_LINE 70 140
+    once 1
+    p BUSH 0.04 18 60
+    p GRASS_TUFT 0.12 10 50
+
+place MW_FR_A10 | AUTOROUTE A10 | FRANCE | MORNING | NOUVELLE-AQUITAINE
+    nohomes
+    land 86903E 9A9446 72823A
+    verge B08C50
+    fields 0.8 E8C850 8AA048 C8B060
+    hills 8 1.5 1.5
+    drive 4 1.1 1 5
+    bends 0.1 0.07 0.1
+    gantries 1700
+    posts 50
+    p BROADLEAF 0.04 25 180
+    p POPLAR 0.012 30 120
+    p HAYBALE 0.012 22 90
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_AIRE_PICNIC 26 32
+    once 2
+    landmark MW_AIRE_SERVICES 28 36
+    once 1
+    landmark WIND_FARM 130 400
+    once 2
+    landmark MW_SILO_TOWER 80 200
+    once 1
+    landmark MW_SIGN_CASTLE 20 24
+    once 2
+    p CHURCH 0.002 100 260
+    p GRASS_TUFT 0.15 10 50
+
+place MW_FR_A1 | AUTOROUTE A1 | FRANCE | OVERCAST | HAUTS-DE-FRANCE
+    nohomes
+    land 8CB25A 80A452 B8B07A
+    fields 0.9 C8B45A 6A8A40 8A6A48
+    hills 7 2 2
+    drive 4 1.7 1 6
+    bends 0.08 0.056 0.08
+    gantries 1200
+    posts 50
+    p BROADLEAF 0.015 30 200
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_AIRE_PICNIC 26 32
+    once 2
+    landmark MW_AIRE_SERVICES 28 36
+    once 1
+    landmark MW_LOGISTICS 40 80
+    once 2
+    landmark MW_RAIL_EMBANKMENT 30 45
+    once 2
+    landmark WIND_FARM 120 380
+    once 1
+    landmark MW_SILO_TOWER 90 220
+    once 1
+    landmark MW_SIGN_CASTLE 20 24
+    once 1
+    p CHURCH 0.002 130 280
+    p GRASS_TUFT 0.15 10 50
+
+place MW_IT_A1 | AUTOSTRADA DEL SOLE A1 | ITALY | GOLDEN | TUSCANY
+    nohomes
+    land 9AA65A 8E9A52 A8A060
+    fields 0.6 D8B860 8AA050 A88A58
+    hills 34 9 9
+    drive 4 1.6 1 6
+    bends 0.3 0.21 0.3
+    gantries 1100
+    posts 50
+    tunnels 0.1
+    bridges 0.18 BEAM
+    p CYPRESS 0.07 20 140
+    p OLIVE 0.09 20 90
+    p UMBRELLA_PINE 0.02 20 90
+    p FLOWER_BUSH 0.1 18 24 0.8 1.2
+    c E86A9A
+    landmark HILL_TOWN 90 150
+    once 2
+    landmark MW_AUTOGRILL_IT 28 36
+    once 2
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_VIADUCT_FAR 120 200
+    once 1
+    p GRASS_TUFT 0.12 10 50
+
+place MW_IT_A22 | AUTOSTRADA A22 | ITALY | ALPINE | TRENTINO
+    nohomes
+    peak massif 14 26 13 B08474 F4F6FA 0.90
+    land 6AAE4A 60A042 7AA25E
+    ranges B8B0A4 E6E2DC 12
+    hills 46 16 14
+    drive 4 1.3 1 3
+    bends 0.45 0.315 0.45
+    gantries 1200
+    posts 50
+    tunnels 0.12
+    bridges 0.25 BEAM
+    p SPRUCE 0.22 22 150
+    p CHALET 0.008 50 160
+    p VINE_ROW 0.3 20 60
+    landmark MW_VIADUCT_FAR 100 180
+    once 2
+    landmark MW_AUTOGRILL_IT 28 36
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    p CHURCH 0.0015 80 200
+    p GRASS_TUFT 0.12 10 50
+
+place MW_IT_A2 | AUTOSTRADA A2 | ITALY | NOON | CALABRIA
+    nohomes
+    land 7A9A50 709048 7A8A58
+    ranges 5A6A68 98A8B0 12
+    hills 48 14 12
+    drive 4 0.7 1 6
+    bends 0.4 0.28 0.4
+    gantries 1500
+    posts 50
+    tunnels 0.25
+    bridges 0.35 BEAM
+    p OLIVE 0.1 20 120
+    p UMBRELLA_PINE 0.03 22 110
+    p PRICKLY_PEAR 0.03 20 60
+    p BROADLEAF 0.1 30 160
+    p FLOWER_BUSH 0.1 18 24 0.8 1.2
+    c E86A9A
+    landmark HILL_TOWN 100 180
+    once 1
+    landmark MW_VIADUCT_FAR 80 170
+    once 2
+    landmark MW_AUTOGRILL_IT 28 36
+    once 1
+    p GRASS_TUFT 0.12 10 50
+
+place MW_ES_A2 | AUTOVIA A-2 | SPAIN | NOON | ARAGON
+    nohomes
+    land 8A9A58 7E8E50 9A8A68
+    ranges 8A6A5A C8B0A0 9
+    fields 0.3 D0B058 B8A048 B06A44
+    hills 16 5 5
+    drive 4 0.8 1 6
+    bends 0.15 0.105 0.15
+    gantries 2000
+    posts 50
+    p PINE 0.02 25 150
+    p SHRUB 0.09 18 90
+    p ROCK 0.02 20 80
+    landmark MW_AREA_ES 28 36
+    once 2
+    landmark BLACK_BULL_BILLBOARD 60 120
+    once 1
+    landmark WIND_FARM 140 400
+    once 2
+    landmark SOLAR_FARM 26 60
+    once 2
+    p GRASS_TUFT 0.14 8 50
+
+place MW_ES_A4 | AUTOVIA A-4 | SPAIN | GOLDEN | CASTILE-LA MANCHA
+    nohomes
+    land B8A26A AC9660 C0A878
+    fields 0.5 C8A860 8A9A4A A87A50
+    hills 8 2 2
+    drive 4 0.9 1 6
+    bends 0.1 0.07 0.1
+    gantries 2000
+    posts 50
+    p VINE_ROW 0.35 20 80
+    p OLIVE 0.05 25 140
+    p ROUND_MILL 0.006 80 260
+    landmark MW_AREA_ES 28 36
+    once 2
+    landmark BLACK_BULL_BILLBOARD 60 120
+    once 1
+    landmark MW_SIGN_CASTLE 20 24
+    once 1
+    p CASTLE 0.0015 180 350
+    landmark MW_SILO_TOWER 90 200
+    once 1
+    p GRASS_TUFT 0.14 8 50
+
+place MW_ES_AP7 | AUTOPISTA AP-7 | SPAIN | NOON | VALENCIA
+    nohomes
+    pollution 29
+    water 2A8AB8
+    land 7A9A50 709048 8A9A60
+    fields 0.3 F09A30 6A9A3A E8C060
+    ranges 7A7A80 B8BCC8 10
+    hills 30 0 14
+    drive 4 1.3 1 6
+    bends 0.2 0.14 0.2
+    gantries 1200
+    posts 50
+    bridges 0.08 BEAM
+    p PALM 0.03 20 90
+    p BROADLEAF 0.16 18 90
+    c 3E6A2A
+    p FLOWER_BUSH 0.06 18 26
+    c E86A9A
+    p FLAT_HOUSE 0.015 60 220
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_AREA_ES 28 36
+    once 2
+    landmark MW_HOARDING_SUN 22 30
+    once 2
+    landmark MW_HOARDING_DRINK 24 34
+    once 1
+    p GRASS_TUFT 0.08 10 40
+
+place MW_PT_A2 | AUTOESTRADA A2 | PORTUGAL | GOLDEN | EVORA
+    nohomes
+    land BCA454 B0944A AE9E58
+    verge B8885A
+    fields 0.6
+    hills 14 5 3
+    drive 4 0.7 1 6
+    bends 0.15 0.105 0.15
+    gantries 2200
+    posts 50
+    p OAK 0.07 20 160
+    c 4E6A34
+    p SHRUB 0.04 18 80
+    p COW 0.005 40 130
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_AREA_ES 28 36
+    once 1
+    landmark MW_AIRE_PICNIC 26 32
+    once 1
+    scatter MW_WILD_FENCE 0.035 20 21 1 1
+    landmark MW_HOARDING_SUN 22 30
+    once 1
+    landmark WIND_FARM 160 400
+    once 1
+    p GRASS_TUFT 0.2 8 50
+
+place MW_GB_M6 | M6 | ENGLAND | OVERCAST | NORTH WEST
+    nohomes
+    clouds 0.5
+    land 6A9E4C 5E9244 76905A
+    ranges 56686E 8A9AA4 8
+    hills 34 10 10
+    drive 4 1.5 1 6
+    bends 0.25 0.175 0.25
+    gantries 900
+    posts 50
+    p SHEEP 0.06 24 100
+    p BROADLEAF 0.04 22 140
+    p STONE_WALL 0.3 19 19
+    p COTTAGE 0.004 60 180
+    landmark MW_SERVICES_GB 30 40
+    once 2
+    landmark MW_LOGISTICS 45 90
+    once 1
+    landmark WIND_FARM 160 400
+    once 1
+    landmark MW_HOARDING_PHONE 45 80
+    once 1
+    p GRASS_TUFT 0.2 8 50
+
+place MW_GB_M74 | M74 | SCOTLAND | MORNING
+    nohomes
+    climate TEMPERATE
+    daylight 6E7D8C B4BEC3 E6E6E1 0.699999988 20 50 8C96A0 5A5A50 AAB2B6 0.00260000001 505A5F 828C94 7
+    env sunSize 2.5
+    env cloudAmount 0.850000024
+    env cloudColor BEC3C8
+    env rain 0.200000003
+    ground 5A6E3C 6E6446 6E5A64 54545A 4E4E53 DC2828 F0F0F0 F0F0F0 827D6E 465A64
+    surface waterSet 1
+    land 7A8A4A 6E7E42 8A8450
+    ranges 5A6A68 96A6B0 9
+    hills 38 8 8
+    drive 4 0.9 1 6
+    bends 0.25 0.175 0.25
+    gantries 1600
+    posts 50
+    p SPRUCE 0.25 22 150
+    c 2E4A30
+    p SHEEP 0.05 24 110
+    p BUSH 0.04 18 60
+    landmark WIND_FARM 110 380
+    once 3
+    landmark MW_SERVICES_GB 30 40
+    once 1
+    landmark MW_POWER_LINE 60 130
+    once 1
+    scatter MW_WILD_FENCE 0.035 20 21 1 1
+    p GRASS_TUFT 0.3 6 50
+
+place MW_NL_A4 | A4 | NETHERLANDS | OVERCAST
+    nohomes
+    climate TEMPERATE
+    daylight 4682DC C8DCF5 FFF5E1 1.25 35 -20 8CA0C8 646E50 C8D7EB 0.00109999999 7896AA AAC3DC 1.20000005
+    env cloudAmount 0.550000012
+    env saturation 1.20000005
+    ground 64AA46 5A9E40 64A050 606068 595960 E6781E F0F0F0 F5F5F5 A09678 466EA0
+    surface waterSet 1
+    fields 0.899999976 E6283C FAD228 F078B4
+    land 6A9E48 5E9240 7AA250
+    hills 1 0 0
+    drive 4 1.8 1 6
+    bends 0.08 0.056 0.08
+    gantries 800
+    posts 50
+    bridges 0.12 BEAM
+    landmark MW_GLASS_HOUSES_NL 30 45
+    once 3
+    landmark MW_RAIL_EMBANKMENT 30 45
+    once 1
+    p DUTCH_MILL 0.004 90 280
+    p BIRCH 0.04 20 60
+    p COW 0.015 24 100
+    landmark WIND_FARM 120 400
+    once 2
+    landmark MW_CITY_FAR 260 380
+    once 1
+    landmark MW_LOGISTICS 40 80
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    p GRASS_TUFT 0.18 8 50
+
+place MW_BE_E411 | E411 | BELGIUM | MIST | WALLONIA
+    nohomes
+    land 4E8436 447A30 5C9240
+    ranges 2E4A3A 5A7464 10
+    verge 6A5844
+    fields 0.25
+    hills 36 10 10
+    drive 4 0.9 1 5
+    bends 0.3 0.21 0.3
+    gantries 1100
+    posts 50
+    lamps 45
+    bridges 0.1 BEAM
+    p SPRUCE 0.38 18 150
+    p BROADLEAF 0.1 18 110
+    p FERN 0.05 16 34
+    landmark MW_AIRE_PICNIC 26 32
+    once 2
+    landmark MW_AIRE_SERVICES 28 36
+    once 1
+    landmark MW_VIADUCT_FAR 120 220
+    once 1
+    p COTTAGE 0.004 60 180
+    p GRASS_TUFT 0.12 10 40
+
+place MW_CH_A2 | AUTOBAHN A2 | SWITZERLAND | NOON | TICINO
+    nohomes
+    land 5C8A3C 508034 6A9646
+    ranges 5E6E64 98A49C 17
+    verge 8A7458
+    fields 0.2
+    hills 50 24 16
+    drive 4 1.2 1 6
+    bends 0.45 0.315 0.45
+    gantries 800
+    posts 50
+    tunnels 0.3
+    bridges 0.25 BEAM
+    p BROADLEAF 0.3 20 130
+    p BOULDER 0.015 22 80
+    p COTTAGE 0.008 55 160
+    c D8CCB8 5A5A60
+    p CHURCH 0.002 70 180
+    landmark MW_VIADUCT_FAR 80 160
+    once 2
+    landmark MW_RAIL_EMBANKMENT 32 50
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    landmark MW_AUTOGRILL_IT 28 36
+    once 1
+    p GRASS_TUFT 0.1 10 40
+
+place MW_AT_A10 | TAUERN AUTOBAHN A10 | AUSTRIA | MORNING
+    nohomes
+    peak massif 12 28 11 6E707A F4F6FA 0.72
+    clouds 0.5
+    land 5E9E46 56923E 6A8C5A
+    ranges 5A6878 C8D2E0 10
+    hills 44 16 16
+    drive 4 1.1 1 6
+    bends 0.4 0.28 0.4
+    gantries 1100
+    posts 50
+    tunnels 0.25
+    bridges 0.2 BEAM
+    p SPRUCE 0.35 18 140
+    p CHALET 0.012 50 150
+    p CHURCH 0.002 70 200
+    p COW 0.02 30 100
+    landmark MW_RASTHOF_DE 26 34
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    landmark MW_VIADUCT_FAR 90 180
+    once 2
+    landmark MW_OLD_TOWN_FAR 240 340
+    once 1
+    p GRASS_TUFT 0.15 10 40
+
+place MW_PL_A2 | AUTOSTRADA A2 | POLAND | MORNING | GREATER POLAND
+    nohomes
+    land 5C9A36 6CA83C 4E8A34
+    verge 6E5238
+    fields 0.85 D8BC58 4E8A40 8AB088 6A4A30
+    hills 3 0 0
+    drive 4 1.3 1 5
+    bends 0.07 0.049 0.07
+    gantries 1800
+    posts 50
+    p PINE 0.2 22 140
+    p BROADLEAF 0.04 22 160
+    p BIRCH 0.05 20 90
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 2
+    landmark MW_LOGISTICS 40 90
+    once 2
+    landmark MW_HOARDING_DRINK 24 36
+    once 1
+    landmark MW_HOARDING_PHONE 30 60
+    once 1
+    landmark WIND_FARM 160 400
+    once 1
+    scatter MW_WILD_FENCE 0.035 20 21 1 1
+    p GRASS_TUFT 0.15 10 50
+
+place MW_CZ_D1 | DALNICE D1 | CZECHIA | OVERCAST
+    nohomes
+    land 6EA24A 649644 7A9A5A
+    fields 0.6 F0D830 7AAA48 A88A5A
+    hills 24 7 7
+    drive 4 1.6 1 1
+    bends 0.3 0.21 0.3
+    gantries 1300
+    posts 50
+    bridges 0.08 BEAM
+    p SPRUCE 0.25 18 130
+    p BROADLEAF 0.06 20 120
+    p CHURCH 0.002 100 260
+    p COTTAGE 0.006 55 180
+    p CASTLE 0.0015 160 320
+    landmark MW_PARKPLATZ_DE 24 28
+    once 2
+    landmark MW_RASTHOF_DE 26 34
+    once 1
+    landmark MW_HOARDING_DRINK 24 36
+    once 1
+    landmark MW_HOARDING_PHONE 30 60
+    once 1
+    landmark MW_ROAD_DEPOT 34 50
+    once 1
+    p GRASS_TUFT 0.15 10 50
+
+place MW_HU_M1 | M1 | HUNGARY | GOLDEN
+    nohomes
+    land 9AAA5A 8E9E52 A8A86A
+    fields 0.85 F0C818 C8B058 6A8A38
+    hills 3 0 0
+    drive 4 1.3 1 6
+    bends 0.07 0.049 0.07
+    gantries 1800
+    posts 50
+    p POPLAR 0.035 22 150
+    p BROADLEAF 0.04 22 120
+    landmark WIND_FARM 120 400
+    once 2
+    landmark MW_SILO_TOWER 80 200
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 2
+    landmark MW_LOGISTICS 40 90
+    once 1
+    landmark MW_HOARDING_SUN 24 36
+    once 1
+    landmark MW_HOARDING_PHONE 30 60
+    once 1
+    scatter MW_WILD_FENCE 0.035 20 21 1 1
+    p GRASS_TUFT 0.2 8 50
+
+place MW_RO_A2 | AUTOSTRADA SOARELUI A2 | ROMANIA | GOLDEN | IALOMITA
+    nohomes
+    land 7C7838 6C6830 8E8440
+    verge 30261C
+    fields 0.96 2E241C D8B850 3A2E22 7A8A30
+    hills 0 0 0
+    drive 4 0.9 1 3
+    bends 0.05 0.035 0.05
+    gantries 2300
+    posts 50
+    p POPLAR 0.008 30 160
+    p SHEEP 0.004 35 90
+    landmark MW_AZS_RU 30 40
+    once 1
+    landmark MW_SILO_TOWER 60 180
+    once 2
+    landmark WIND_FARM 120 400
+    once 2
+    landmark MW_POWER_LINE 60 140
+    once 2
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    landmark MW_HOARDING_SUN 24 36
+    once 2
+    p GRASS_TUFT 0.25 6 50
+
+place MW_HR_A1 | AUTOCESTA A1 | CROATIA | NOON
+    nohomes
+    land 5A9440 4E8436 8A9A60
+    ranges 7A8490 D0D4D8 11
+    hills 34 10 10
+    drive 4 0.9 1 6
+    bends 0.3 0.21 0.3
+    gantries 1500
+    posts 50
+    tunnels 0.15
+    bridges 0.15 BEAM
+    p BROADLEAF 0.2 18 130
+    p ROCK 0.1 18 80
+    c C8C4B8
+    p BOULDER 0.02 20 70
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_AREA_ES 28 36
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    landmark MW_VIADUCT_FAR 100 200
+    once 2
+    scatter MW_WILD_FENCE 0.05 20 21 1 1
+    landmark MW_HOARDING_SUN 24 36
+    once 1
+    p GRASS_TUFT 0.14 8 40
+
+place MW_GR_A2 | EGNATIA ODOS A2 | GREECE | MORNING
+    nohomes
+    land 7A9A58 6E8E50 8A9468
+    fields 0.25 D0B858 9AA048 A87850
+    ranges 6A7080 C8D0DC 13
+    hills 46 12 12
+    drive 4 0.6 1 6
+    bends 0.4 0.28 0.4
+    gantries 1700
+    posts 50
+    tunnels 0.3
+    bridges 0.35 BEAM
+    p PINE 0.12 20 140
+    p BROADLEAF 0.08 20 100
+    p SHRUB 0.08 18 70
+    p PILLAR 0.006 120 300
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_VIADUCT_FAR 80 180
+    once 3
+    landmark MW_AREA_ES 30 40
+    once 1
+    scatter MW_WILD_FENCE 0.035 20 21 1 1
+    p GRASS_TUFT 0.12 8 40
+
+place MW_SE_E4 | E4 | SWEDEN | MORNING | KRONOBERG
+    nohomes
+    fields 0.4 C8B868 88A858 A89A58
+    land 5E9A46 56903E 4E8048
+    water 3A5A7A
+    hills 12 4 4
+    drive 4 0.8 1 3
+    bends 0.15 0.105 0.15
+    gantries 2000
+    posts 50
+    p SPRUCE 0.45 22 150
+    p BIRCH 0.14 22 90
+    p ROCK 0.03 19 70
+    p COTTAGE 0.006 55 160
+    c 8A2A1E 3A3A40
+    scatter MW_WILD_FENCE 0.08 20 21 1 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 2
+    landmark MW_LOGISTICS 45 90
+    once 1
+    landmark WIND_FARM 180 400
+    once 1
+    landmark MW_RETENTION_POND 28 50
+    once 1
+    p GRASS_TUFT 0.15 10 45
+
+place MW_DK_E45 | E45 | DENMARK | OVERCAST
+    nohomes
+    clouds 0.7
+    land 7AAA50 6E9E48 86A05E
+    fields 0.5 F0D830 8AB04A C8B060
+    hills 10 2 2
+    drive 4 1.2 1 3
+    bends 0.1 0.07 0.1
+    gantries 1800
+    posts 50
+    p BROADLEAF 0.04 20 120
+    p COTTAGE 0.006 60 180
+    p CHURCH 0.0025 90 260
+    c F4F2EC 8A3A2A
+    landmark WIND_FARM 80 380
+    once 3
+    landmark MW_RASTHOF_DE 28 36
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    landmark MW_SILO_TOWER 80 180
+    once 1
+    landmark MW_RETENTION_POND 26 45
+    once 2
+    p GRASS_TUFT 0.2 8 50
+
+place MW_TR_O4 | OTOYOL O-4 | TURKEY | MIST | BLACK SEA
+    nohomes
+    land 5E9A46 56903E 4E8048
+    ranges 4A6058 8AA0A0 12
+    hills 46 14 14
+    drive 4 1.4 1 3
+    bends 0.35 0.245 0.35
+    gantries 1200
+    posts 50
+    tunnels 0.15
+    bridges 0.2 BEAM
+    p PINE 0.3 18 150
+    p BROADLEAF 0.15 20 120
+    p HOUSE 0.006 55 170
+    p MOSQUE 0.0015 100 260
+    landmark MW_STATION_MINARET 28 36
+    once 2
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_VIADUCT_FAR 100 200
+    once 2
+    landmark MW_HOARDING_DRINK 24 36
+    once 1
+    p GRASS_TUFT 0.12 8 40
+
+place MW_TR_O21 | OTOYOL O-21 | TURKEY | GOLDEN | MEDITERRANEAN
+    nohomes
+    sun 10 20
+    land B0A078 A49470 9A9668
+    ranges 6A6A7A F0F4F8 15
+    hills 42 14 14
+    drive 4 0.9 1 6
+    bends 0.3 0.21 0.3
+    gantries 1500
+    posts 50
+    tunnels 0.1
+    bridges 0.15 BEAM
+    p PINE 0.08 20 140
+    p ROCK 0.07 18 90
+    p BOULDER 0.02 22 90
+    p SHRUB 0.06 18 70
+    landmark MW_STATION_MINARET 28 36
+    once 2
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_VIADUCT_FAR 90 200
+    once 2
+    landmark MW_POWER_LINE 70 150
+    once 1
+    p GRASS_TUFT 0.14 8 40
+
+place MW_RU_M4 | M-4 DON | RUSSIA | GOLDEN | SOUTHERN RUSSIA
+    nohomes
+    land B4A45C A6964E C8B872
+    verge 8A7648
+    fields 0.8 F0C414 C8A84A 3A2E22
+    hills 14 5 5
+    drive 4 1.2 1 5
+    bends 0.1 0.07 0.1
+    gantries 1800
+    posts 50
+    p BIRCH 0.01 30 120
+    p POPLAR 0.03 24 60
+    landmark MW_AZS_RU 28 38
+    once 2
+    landmark MW_PANEL_CITY_FAR 260 380
+    once 1
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_SILO_TOWER 80 200
+    once 1
+    landmark MW_HOARDING_SUN 24 36
+    once 2
+    landmark MW_POWER_LINE 60 140
+    once 2
+    p SHRUB 0.02 20 90
+    p GRASS_TUFT 0.3 6 60
+
+place MW_RU_M11 | M-11 NEVA | RUSSIA | OVERCAST | NORTHWEST RUSSIA
+    nohomes
+    land 7AA04E 6E9448 8A9A5E
+    hills 6 1.5 1.5
+    drive 4 0.8 1 3
+    bends 0.07 0.049 0.07
+    gantries 2200
+    posts 50
+    p BIRCH 0.3 22 120
+    c 7A9A44
+    p SPRUCE 0.3 24 150
+    scatter MW_WILD_FENCE 0.08 20 21 1 1
+    landmark MW_AZS_RU 28 38
+    once 2
+    landmark MW_PANEL_CITY_FAR 260 380
+    once 1
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_RETENTION_POND 28 50
+    once 2
+    landmark MW_POWER_LINE 70 140
+    once 1
+    p GRASS_TUFT 0.2 8 45
+
+place MW_RU_M12 | M-12 VOSTOK | RUSSIA | MORNING | VOLGA
+    nohomes
+    land 5E8A30 3A3028 8A9A40
+    verge 2E261E
+    fields 0.85
+    hills 12 3 3
+    drive 4 0.9 1 5
+    bends 0.12 0.084 0.12
+    gantries 2000
+    posts 50
+    p OAK 0.03 25 180
+    p BIRCH 0.08 22 100
+    p ONION_CHURCH 0.0015 120 300
+    scatter MW_WILD_FENCE 0.035 20 21 1 1
+    landmark MW_AZS_RU 28 38
+    once 2
+    landmark MW_PANEL_CITY_FAR 260 380
+    once 1
+    landmark MW_VIADUCT_FAR 150 240
+    once 1
+    landmark MW_LOGISTICS 45 90
+    once 1
+    landmark MW_HOARDING_PHONE 30 60
+    once 1
+    landmark MW_SILO_TOWER 90 220
+    once 1
+    p GRASS_TUFT 0.2 8 50
+
+place MW_BY_M1 | M1 | BELARUS | MORNING
+    nohomes
+    fields 0.4 C8B868 88A858 A89A58
+    land 5E9A46 56903E 4E8048
+    hills 7 1.5 1.5
+    drive 4 0.7 1 3
+    bends 0.08 0.056 0.08
+    gantries 2400
+    posts 50
+    p PINE 0.3 22 150
+    p BIRCH 0.14 22 100
+    scatter MW_WILD_FENCE 0.06 20 21 1 1
+    landmark MW_AZS_RU 28 38
+    once 2
+    landmark MW_SILO_TOWER 70 180
+    once 1
+    landmark MW_PANEL_CITY_FAR 260 380
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    p HAYBALE 0.01 24 90
+    p GRASS_TUFT 0.2 8 50
+
+place MW_MA_A7 | AUTOROUTE A7 | MOROCCO | GOLDEN | MARRAKESH-SAFI
+    nohomes
+    land BC8E60 B08458 C89A6A
+    verge AE7A50
+    fields 0.35
+    ranges 8A5A4A D8C0B8 18
+    hills 30 9 9
+    drive 4 0.6 1 5
+    bends 0.25 0.175 0.25
+    gantries 2000
+    posts 50
+    p OLIVE 0.09 20 130
+    p SHRUB 0.08 18 80
+    p ROCK 0.04 18 80
+    c A8704A
+    p HUT 0.006 60 200
+    p MOSQUE 0.001 100 250
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_STATION_MINARET 28 36
+    once 2
+    landmark MW_HOARDING_PHONE 30 60
+    once 1
+    p GRASS_TUFT 0.06 8 40
+
+place MW_DZ_EO | AUTOROUTE EST-OUEST | ALGERIA | MORNING | TLEMCEN
+    nohomes
+    land 7E9440 A05A36 8CA04C
+    verge 8A6A3A
+    ranges 5A7280 8A9AA8 10
+    fields 0.7
+    hills 30 10 10
+    drive 4 0.9 1 6
+    bends 0.25 0.175 0.25
+    gantries 1700
+    posts 50
+    bridges 0.12 BEAM
+    p OLIVE 0.07 20 120
+    p PINE 0.07 22 150
+    p CYPRESS 0.015 22 100
+    p HOUSE 0.008 55 170
+    p MOSQUE 0.0012 90 240
+    landmark MW_STATION_MINARET 28 36
+    once 2
+    landmark MW_MINARET_CITY_FAR 250 380
+    once 1
+    landmark MW_VIADUCT_FAR 120 220
+    once 1
+    landmark MW_ROAD_DEPOT 34 50
+    once 1
+    p GRASS_TUFT 0.12 8 40
+
+place MW_EG_CAI | CAIRO-ALEX DESERT ROAD | EGYPT | DESERT | GIZA
+    nohomes
+    land D8C090 CCB484 C8B078
+    verge D0B888
+    hills 4 1 1
+    drive 4 1.4 1 2
+    bends 0.06 0.042 0.06
+    gantries 1200
+    posts 50
+    p PALM 0.06 20 90
+    p DUNE 0.008 80 250
+    c D8C08A
+    p SHRUB 0.02 18 60
+    landmark MW_STATION_MINARET 28 36
+    once 2
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_HOARDING_DRINK 22 32
+    once 3
+    landmark MW_HOARDING_PHONE 24 40
+    once 3
+    landmark MW_HOARDING_SUN 22 32
+    once 2
+    landmark MW_POWER_LINE 60 140
+    once 2
+    landmark MW_MINARET_CITY_FAR 260 380
+    once 1
+    p GRASS_TUFT 0.015 10 40
+
+place MW_ZA_N1 | N1 | SOUTH AFRICA | GOLDEN | WESTERN CAPE
+    nohomes
+    land 7AA050 6E9448 86985E
+    ranges 4A5A78 8A98B8 16
+    hills 20 5 5
+    drive 4 1.2 1 6
+    bends 0.2 0.14 0.2
+    gantries 1600
+    posts 50
+    p VINE_ROW 0.5 20 70
+    p OAK 0.04 22 110
+    p PINE 0.02 30 120
+    p CAPE_DUTCH 0.003 60 180
+    scatter MW_WILD_FENCE 0.035 20 21 1 1
+    landmark MW_ONESTOP_ZA 30 40
+    once 2
+    landmark MW_CITY_FAR 280 390
+    once 1
+    landmark MW_HOARDING_PHONE 30 60
+    once 1
+    p GRASS_TUFT 0.14 8 40
+
+place MW_ZA_N3 | N3 | SOUTH AFRICA | MORNING | KWAZULU-NATAL
+    nohomes
+    peak table -6 36 11 66625E F4F6FA 0.94
+    land 6AA048 609440 7A9A5A
+    ranges 5A6A5A 8A9AA0 12
+    fields 0.15 8A9A3A B8A458 9A6A40
+    clouds 0.6 8A90A0
+    hills 30 7 7
+    drive 4 1.3 1 4
+    bends 0.3 0.21 0.3
+    gantries 1800
+    posts 50
+    p COW 0.015 28 110
+    p EUCALYPTUS 0.04 25 150
+    p RONDAVEL 0.006 70 200
+    scatter MW_WILD_FENCE 0.06 20 21 1 1
+    landmark MW_ONESTOP_ZA 30 40
+    once 2
+    landmark MW_SILO_TOWER 90 200
+    once 1
+    landmark MW_PARKPLATZ_DE 24 28
+    once 1
+    p GRASS_TUFT 0.3 6 60
+
+place MW_ZA_N4 | N4 | SOUTH AFRICA | GOLDEN | MPUMALANGA
+    nohomes
+    land BCA454 B09848 C8B264
+    verge 8A6844
+    fields 0.9
+    clouds 0.5 9098A8
+    hills 8 2 2
+    drive 4 1.1 1 5
+    bends 0.1 0.07 0.1
+    gantries 2000
+    posts 50
+    p EUCALYPTUS 0.015 30 150
+    p COW 0.008 30 120
+    landmark MW_PITHEAD_POWER 140 300
+    once 2
+    landmark MINE_DUMP 80 220
+    once 2
+    landmark COOLING_TOWERS 240 340
+    once 1
+    landmark MW_POWER_LINE 55 130
+    once 3
+    scatter MW_WILD_FENCE 0.05 20 21 1 1
+    landmark MW_ONESTOP_ZA 30 40
+    once 1
+    p GRASS_TUFT 0.3 6 60
+
+place MW_NG_LAGIB | LAGOS-IBADAN EXPRESSWAY | NIGERIA | HAZE | OYO
+    nohomes
+    land 4E8A34 649638 8A6A3A
+    verge A86748
+    ranges 4A6A48 98A8A0 8
+    fields 0.55
+    hills 16 5 5
+    drive 4 1.8 1 5
+    bends 0.15 0.105 0.15
+    gantries 1600
+    posts 50
+    p BROADLEAF 0.2 18 140
+    p PALM 0.06 20 110
+    p BANANA 0.02 20 50
+    landmark MW_TANKER_PARK_NG 30 38
+    once 2
+    landmark MW_CAMP_HALL_NG 40 80
+    once 2
+    landmark MW_HOARDING_DRINK 22 32
+    once 3
+    landmark MW_HOARDING_PHONE 22 36
+    once 2
+    landmark MW_HOARDING_SUN 24 34
+    once 1
+    p GRASS_TUFT 0.2 8 40
+
+place MW_KE_THIKA | THIKA SUPERHIGHWAY | KENYA | MORNING | NAIROBI
+    nohomes
+    land 4E8A34 6A8A3A 8A5030
+    verge A05841
+    fields 0.25
+    hills 12 3 3
+    drive 4 1.8 1 6
+    bends 0.1 0.07 0.1
+    gantries 900
+    posts 50
+    lamps 40
+    p EUCALYPTUS 0.02 25 100
+    p BROADLEAF 0.04 20 90
+    c 7A5AB0
+    p FLAT_HOUSE 0.05 50 180
+    landmark MW_MALL_KE 34 55
+    once 2
+    landmark MW_HOARDING_PHONE 22 36
+    once 2
+    landmark MW_HOARDING_DRINK 22 32
+    once 2
+    landmark MW_CITY_FAR 240 360
+    once 1
+    p GRASS_TUFT 0.14 8 40
+
+place MW_CI_NORD | AUTOROUTE DU NORD | IVORY COAST | GOLDEN | YAMOUSSOUKRO
+    nohomes
+    land BCA64E AA9844 8E9440
+    verge B0704D
+    fields 0.45
+    hills 10 3 3
+    drive 4 0.7 1 5
+    bends 0.12 0.084 0.12
+    gantries 2300
+    posts 50
+    p PALM 0.12 20 150
+    p BROADLEAF 0.2 22 150
+    c 2E6A28
+    p BANANA 0.02 20 60
+    p TERMITE_MOUND 0.006 18 60
+    p HUT 0.006 60 160
+    landmark AUTOROUTE_TOLL 15 18
+    once 1
+    landmark MW_TANKER_PARK_NG 30 38
+    once 1
+    landmark MW_HOARDING_DRINK 24 36
+    once 1
+    landmark MW_HOARDING_PHONE 30 60
+    once 1
+    p GRASS_TUFT 0.3 6 50
