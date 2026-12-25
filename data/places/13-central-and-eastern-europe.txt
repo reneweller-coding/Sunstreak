@@ -35,6 +35,9 @@ place BOHEMIA | BOHEMIA | CZECHIA | MORNING
     p BROADLEAF 0.25 2.5 3 0.7 0.9
     c 5E9440
     scatter BENCH_WOOD 0.008 8 16 1 1
+    # --- Own L1
+    landmark OW_BOH_ROTUNDA 45 100
+    landmark OW_BOH_CARP_POND 16 30
 
 place TATRA | TATRA MOUNTAINS | POLAND | ALPINE | LESSER POLAND
     peak massif -8 30 12 5A5E70 F4F6FA 0.68

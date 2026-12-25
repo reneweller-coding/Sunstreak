@@ -103,8 +103,10 @@ place PELOPONNESE | PELOPONNESE | GREECE | NOON
     c F2EEE4 3A6A9A
     p STONE_WALL 0.15 3 3 1 1
     p SHEEP 0.02 8 60
-    scatter CYCLADIC_HOUSE 0.04 7 60
-    c 2A5AA8
+    # --- Own L1
+    landmark OW_PEL_MANI_TOWERS 70 140
+    landmark OW_PEL_MONEMVASIA 120 200
+    landmark OW_PEL_THEATRE 60 120
 
 place METEORA | METEORA | GREECE | MORNING
     local ΜΕΤΕΩΡΑ
@@ -119,9 +121,12 @@ place METEORA | METEORA | GREECE | MORNING
     c 5A8A40
     p CHURCH 0.004 30 150
     c C8A880 A8583A
-    scatter CYCLADIC_HOUSE 0.04 7 60
-    c 2A5AA8
     p COTTAGE 0.01 8 60
+    # --- Own L1
+    landmark OW_MET_MONASTERY 90 180
+    once 3
+    landmark OW_MET_PINNACLES 45 110
+    once 3
 
 place KOTOR | BAY OF KOTOR | MONTENEGRO | MORNING
     sea 1 0 -6
@@ -161,6 +166,11 @@ place DALMATIA | DALMATIAN COAST | CROATIA | NOON
     c E8E2D4 B8603E
     p SAILBOAT 0.02 40 200
     floating
+    # --- Own L1
+    landmark OW_DALM_CAMPANILE 70 150
+    landmark OW_DALM_BUNJA 12 22
+    scatter OW_DALM_HOUSE 0.006 14 45 1 1
+    once 3
 
 place ROSE_VALLEY | ROSE VALLEY | BULGARIA | MORNING
     local РОЗОВАТА ДОЛИНА

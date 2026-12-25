@@ -22,6 +22,10 @@ place ALBANIAN_RIVIERA | ALBANIAN RIVIERA | ALBANIA | NOON
     c 6A7A48
     p SAILBOAT 0.008 60 250
     floating
+    # --- Own L1
+    landmark OW_ALB_PALERMO_FORT 60 130
+    landmark OW_ALB_STONE_CHURCH 40 100
+    once 2
 
 place LAKE_OHRID | LAKE OHRID | NORTH MACEDONIA | GOLDEN
     local ОХРИДСКО ЕЗЕРО
