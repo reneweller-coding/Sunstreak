@@ -3,139 +3,252 @@
 place NANTONG | NANTONG | CHINA | NIGHT | JIANGSU
     local 南通
     town
-    land 7E9258 748850 88946A
+    land 6E8E50 627E48 7E9A5E
+    sea 0 1 -4
+    fresh
+    water 4A6E66 0.85
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c A04A38 4A4C52
+    p BROADLEAF 0.06 3 40
+    c 48703A
+    p REEDS 0.02 8 30
+    scatter FL_NTG_DRYING_YARD 0.0004 14 30
+    scatter HARBOUR_SAMPAN 0.002 8 30
+    landmark FL_NTG_DASHENG_CLOCK 16 24
+    once 4
+    landmark FL_NTG_LANGSHAN 55 90
+    once 3
+    landmark FL_NTG_DRYING_YARD 12 18
+    once 4
 
 place XUZHOU | XUZHOU | CHINA | MORNING | JIANGSU
     local 徐州
     town
-    land 7E9258 748850 88946A
+    land 9A9468 8E8660 A89E76
+    hills 26 4 9
+    ranges 7C7A62 A4A89C 11
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.4 0.4 0.3
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 8C8E8C 454A52
+    p CYPRESS 0.05 4 60
+    c 36522E
+    p BOULDER 0.02 8 60
+    c 9A968A
+    p GRASS_TUFT 0.05 3 30
+    c C8B060
+    landmark FL_XZH_XIMATAI 24 34
+    once 3
+    landmark FL_XZH_CRANE_HILL 34 55
+    once 4
+    landmark FL_XZH_HAN_RELIEF 12 18
+    once 4
 
 place YANGZHOU | YANGZHOU | CHINA | GOLDEN | JIANGSU
     local 扬州
     town
-    land 7E9258 748850 88946A
+    land 6E944E 628646 80A25E
+    sea 1 0 -4
+    fresh
+    water 4E7E6A 0.85
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.35 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    c 9A9E9C 3E4248
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 6A9A3C
+    p BAMBOO 0.02 12 40
+    p FLOWER_BUSH 0.02 3 20
+    c E0608A
+    scatter MOON_GATE_WALL 0.0008 6 16
+    scatter LOTUS_POND 0.001 14 30
+    landmark FL_YZH_FIVE_PAVILION 24 36
+    once 3
+    landmark FL_YZH_WHITE_DAGOBA 26 40
+    once 3
+    landmark FL_YZH_WENCHANG 16 24
+    once 4
 
 place HUAIAN | HUAI'AN | CHINA | HAZE | JIANGSU
     local 淮安
     town
-    land 7E9258 748850 88946A
+    land 768A54 6A7E4C 869660
+    sea 0 1 -4
+    fresh
+    water 6A7A58 0.8
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.25 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    c 6E4628 484C54
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 547A38
+    p REEDS 0.03 8 30
+    scatter LOTUS_POND 0.001 12 30
+    landmark FL_HUA_ZHENHUAI 16 24
+    once 4
+    landmark FL_HUA_CANAL_LOCK 16 24
+    once 4
+    landmark FL_HUA_CAOYUN_GATE 16 24
+    once 3
 
 place KUNSHAN | KUNSHAN | CHINA | NOON | JIANGSU
     local 昆山
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 62964A 568844 74A45A
+    sea 1 0 -4
+    fresh
+    water 4E7468 0.85
+    drive 2 1.0 0.97 0
+    bends 0.5 0.45 0.15
     lamps 30
     posts 0
+    cobbles
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
+    c F6F6F2 1E2228
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 72A23C
+    p REEDS 0.03 8 30
+    scatter HARBOUR_SAMPAN 0.003 8 30
+    scatter LOTUS_POND 0.001 12 30
+    landmark FL_KSH_TWIN_BRIDGES 18 28
+    once 3
+    landmark FL_KSH_OPERA_STAGE 16 24
+    once 4
+    landmark FL_KSH_QINFENG 28 45
+    once 4
 
 place YANCHENG | YANCHENG | CHINA | DUSK | JIANGSU
     local 盐城
     town
-    land 7E9258 748850 88946A
+    land A89A72 9A8C68 B4A880
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.2 0.2 0.1
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c F0E0B4 C8462A
+    p REEDS 0.09 6 80
+    p GRASS_TUFT 0.04 3 30
+    c B8483A
+    p BROADLEAF 0.012 8 60
+    c 7A8A50
+    scatter WIND_TURBINE 0.0009 70 160
+    scatter HAYSTACK_POLE 0.0004 16 40
+    landmark FL_YCG_SALT_PANS 13 17
+    once 4
+    landmark FL_YCG_CRANE_FLATS 11 15
+    once 4
+    landmark FL_YCG_MILU_MARSH 11 16
+    once 3
+    landmark FL_YCG_HAICHUN 30 45
+    once 3
 
 place TAIZHOU_JIANGSU | TAIZHOU | CHINA | MORNING | JIANGSU
     local 泰州
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 74A048 68923E 86AE56
+    sea 0 1 -4
+    fresh
+    water 587A6A 0.85
+    drive 2 1.0 0.97 0
+    bends 0.4 0.3 0.1
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c B0743C 4C4A4E
+    p BROADLEAF 0.03 3 40
+    c C8B432
+    p CYPRESS 0.04 10 60
+    c 8A6A34
+    p FLOWER_BUSH 0.07 4 50
+    c F4D418
+    landmark FL_TZJ_WANGHAI 22 32
+    once 3
+    landmark FL_TZJ_REDWOODS 14 22
+    once 4
+    landmark FL_TZJ_FLOWER_ISLETS 16 26
+    once 4
 
 place JIANGYIN | JIANGYIN | CHINA | GOLDEN | JIANGSU
     local 江阴
     town
-    land 7E9258 748850 88946A
+    land 6A9446 5E8640 7CA254
+    sea 0 1 -5
+    fresh
+    water 8A8660 0.75
+    hills 8 3 4
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.35 0.4 0.25
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c F0A482 C8583A
+    p BROADLEAF 0.04 3 40
+    c 4A8238
+    p BROADLEAF 0.035 6 30
+    c E88AA8
+    scatter HARBOUR_SAMPAN 0.002 10 40
+    landmark FL_JYN_RIVER_BRIDGE 70 100
+    once 3
+    landmark FL_JYN_SHIPYARD 24 36
+    once 3
+    landmark FL_JYN_XINGGUO 22 34
+    once 4
 
 place CHANGSHU | CHANGSHU | CHINA | NIGHT | JIANGSU
     local 常熟
     town
-    land 7E9258 748850 88946A
+    land 62884A 567A42 749858
+    hills 14 4 6
+    peak ridge 20 34 7 34503A 34503A 1
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.35 0.3
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c F2E2BC 41484E
+    p PINE 0.06 6 60
+    c 2C4A30
+    p BROADLEAF 0.04 3 40
+    c 5A8A38
+    landmark FL_CSU_FANG_PAGODA 28 42
+    once 4
+    landmark FL_CSU_YUSHAN 30 45
+    once 4
+    landmark FL_CSU_LUTE_PAVILION 12 18
+    once 3
 
 place SUQIAN | SUQIAN | CHINA | MORNING | JIANGSU
     local 宿迁
     town
-    land 7E9258 748850 88946A
+    land 809A4C 748C44 92A85A
+    sea 1 0 -4
+    fresh
+    water 5A8690 0.85
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.25 0.1
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c C86034 B8402A
+    p POPLAR 0.14 5 80
+    c 74A040
+    p BROADLEAF 0.02 3 30
+    c 5E8A3C
+    scatter LOTUS_POND 0.0015 12 30
+    landmark FL_SUQ_DRAGON_PALACE 22 32
+    once 3
+    landmark FL_SUQ_BRICK_KILN 20 34
+    once 4
+    landmark FL_SUQ_LOTUS_LAKE 14 22
+    once 4

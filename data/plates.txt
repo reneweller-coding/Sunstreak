@@ -1716,3 +1716,14 @@ code place:LANZHOU | 甘A:940 甘D:30 甘G:30
 code place:HOHHOT | 蒙A:940 蒙B:30 蒙J:30
 code place:BAOTOU | 蒙B:940 蒙A:30 蒙K:30
 code place:CHIFENG | 蒙D:940 蒙A:30 蒙G:30
+# --- Fill M39
+code place:NANTONG | 苏F:940 苏A:30 苏E:30
+code place:XUZHOU | 苏C:940 苏A:30 苏E:30
+code place:YANGZHOU | 苏K:940 苏A:30 苏E:30
+code place:HUAIAN | 苏H:940 苏A:30 苏E:30
+code place:KUNSHAN | 苏E:940 苏A:30 苏B:30
+code place:YANCHENG | 苏J:940 苏A:30 苏E:30
+code place:TAIZHOU_JIANGSU | 苏M:940 苏A:30 苏E:30
+code place:JIANGYIN | 苏B:940 苏A:30 苏E:30
+code place:CHANGSHU | 苏E:940 苏A:30 苏B:30
+code place:SUQIAN | 苏N:940 苏A:30 苏E:30

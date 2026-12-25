@@ -62,6 +62,11 @@ street_food | country:JAPAN, fleet:ISLANDS | town | any | 0.06
 tea_house | fleet:ARABIA, country:TURKEY, country:AZERBAIJAN, country:GEORGIA, country:ARMENIA | town | any | 0.16
 tea_house | country:UZBEKISTAN, country:KAZAKHSTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:TURKMENISTAN, country:AFGHANISTAN | town | any | 0.16
 tea_house | fleet:SOUTH_ASIA | town | any | 0.12
+# --- Fill M39
+kites       | place:NANTONG | town | any | 0.08
+tea_house   | place:TAIZHOU_JIANGSU, YANGZHOU | town | any | 0.22
+street_food | place:XUZHOU, HUAIAN | town | any | 0.20
+anglers     | place:SUQIAN, KUNSHAN | water | warm | 0.15
 # --- Fill M33
 tea_house | place:CHAOZHOU, SHANTOU | town | any | 0.20
 tea_house | country:CHINA | town | any | 0.06

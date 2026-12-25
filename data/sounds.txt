@@ -606,3 +606,11 @@ ship_horn      | place:FUZHOU, place:NANCHANG | town | any | 0.10 | 0.45 | 900
 seagulls       | place:PUTIAN, place:QUANZHOU | town | dawn,day | 0.30 | 0.45 | 300
 desert_wind    | place:CHIFENG | field | any | 0.20 | 0.35 | 300
 wind_chimes    | place:HOHHOT, place:QUANZHOU | town | day,dusk | 0.12 | 0.40 | 130
+# --- Fill M39
+wind_chimes   | place:NANTONG | town | day,dusk,night | 1.00 | 0.45 | 160
+market        | place:XUZHOU, CHANGSHU | town | day,dusk | 0.80 | 0.55 | 200
+koto          | place:CHANGSHU | town | day,dusk,night | 0.60 | 0.50 | 200
+erhu          | place:YANGZHOU, KUNSHAN | town | day,dusk | 0.80 | 0.55 | 200
+ship_horn     | place:HUAIAN, JIANGYIN | lake | any | 0.40 | 0.50 | 700
+seagulls      | place:YANCHENG | town,field | dawn,day,dusk | 0.80 | 0.40 | 300
+frogs         | place:KUNSHAN, TAIZHOU_JIANGSU, SUQIAN | town,lake | dusk,night | 1.00 | 0.45 | 180

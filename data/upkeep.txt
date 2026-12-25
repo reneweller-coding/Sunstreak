@@ -363,3 +363,8 @@ cars 60 0.35 | place:FLINDERS, place:ARNHEM_LAND
 walls dust 0.8 | place:PILBARA, place:GOLDFIELDS
 walls damp 0.3 | place:ARNHEM_LAND
 fresh 85 | place:NEW_BRUNSWICK, place:HUNTER
+# --- Fill M39
+fresh 88 | place:KUNSHAN, JIANGYIN, CHANGSHU
+fresh 82 | place:NANTONG, YANGZHOU, TAIZHOU_JIANGSU, YANCHENG
+walls dust 0.3 | place:XUZHOU
+walls damp 0.2 | place:HUAIAN

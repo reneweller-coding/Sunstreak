@@ -478,3 +478,11 @@ place:NANCHANG | promenade | rail=iron tree=linden
 place:GANZHOU  | riverside | rail=parapet tree=banyan boats=HARBOUR_SAMPAN
 place:LANZHOU  | riverside | rail=iron tree=linden
 place:BAOTOU   | riverside | rail=none tree=linden
+# --- Fill M39
+place:NANTONG | riverside | rail=balustrade tree=linden boats=HARBOUR_SAMPAN
+place:YANGZHOU | promenade | rail=balustrade tree=none boats=LAKE_ROWBOAT,LAKE_ROWBOAT
+place:HUAIAN | canal | wall=8A867C coping=B4B0A4 canal=34 tree=plane boats=RIVER_CARGO_BARGE
+place:KUNSHAN | canal | wall=9A9A94 coping=D8D6CC canal=20 boats=HARBOUR_SAMPAN
+place:TAIZHOU_JIANGSU | canal | wall=7E8A7E coping=B8BCB0 canal=24 boats=HARBOUR_SAMPAN
+place:JIANGYIN | harbour | boats=RIVER_CARGO_BARGE,HARBOUR_SAMPAN
+place:SUQIAN | promenade | rail=painted paint=2A6A5A tree=none boats=LAKE_ROWBOAT

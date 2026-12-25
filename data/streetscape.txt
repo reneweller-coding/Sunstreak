@@ -1615,3 +1615,23 @@ lamp | place:LANZHOU | LAMP_CANDELABRA | reach=0
 lamp | place:HOHHOT | LAMP_GILDED | reach=0
 lamp | place:BAOTOU | LAMP_GULF_DOUBLE | reach=2.8
 lamp | place:CHIFENG | LAMP_EAST_TWIN
+# --- Fill M39
+tree | place:NANTONG | LINDEN
+tree | place:XUZHOU | CYPRESS
+tree | place:YANGZHOU | WILLOW
+tree | place:HUAIAN | PLANE
+tree | place:KUNSHAN | CHERRY*1 WILLOW*2
+tree | place:YANCHENG | none
+tree | place:TAIZHOU_JIANGSU | GINKGO
+tree | place:JIANGYIN | CHERRY*2 PLANE
+tree | place:CHANGSHU | MAPLE
+tree | place:SUQIAN | POPLAR
+lamp | place:YANGZHOU, KUNSHAN | LAMP_GLOBES | reach=0
+lamp | place:JIANGYIN, YANCHENG, NANTONG, XUZHOU | PLAIN
+lamp | place:HUAIAN, TAIZHOU_JIANGSU | LAMP_GLOBES | reach=0
+lamp | place:SUQIAN | LAMP_SOLAR | reach=1.35
+wires | place:XUZHOU, HUAIAN, SUQIAN | loose
+wires | place:NANTONG, YANGZHOU, KUNSHAN, YANCHENG, TAIZHOU_JIANGSU, JIANGYIN, CHANGSHU | none
+furniture | place:NANTONG, JIANGYIN | BENCH_WOOD PLANTER_FLOWERS BINS_SORTED
+furniture | place:YANGZHOU, CHANGSHU | BENCH_STONE*2 PLANTER_FLOWERS*2 BINS_SORTED
+furniture | place:HUAIAN, TAIZHOU_JIANGSU, KUNSHAN | BENCH_STONE BOLLARDS_STONE BINS_SORTED

@@ -750,3 +750,14 @@ BRICK    | place:LANZHOU | C4A47A 927A58 | size=0.3
 SLABS    | place:HOHHOT | B0A8A0 807870 | size=0.45
 TILES    | place:BAOTOU | B8A49C 8A7468 | size=0.5
 BRICK    | place:CHIFENG | B47460 885444 | size=0.25
+# --- Fill M39
+SLABS    | place:NANTONG | 74787C 505458 | size=0.6
+SETTS    | place:XUZHOU | B4A078 80704E | size=0.4
+BRICK    | place:YANGZHOU | 7E8486 54585C | size=0.3
+SLABS    | place:HUAIAN | 8A867C 5E5A52 | size=1.0
+SETTS    | place:KUNSHAN | C4C0B4 8E8A80 | size=0.3
+CONCRETE | place:YANCHENG | C8C0AC 9A9280 | size=1.6
+TILES    | place:TAIZHOU_JIANGSU | 9AA290 6E7866 | size=0.4
+HEX      | place:JIANGYIN | D8B8A0 A8846C | size=0.4
+CHECKER  | place:CHANGSHU | B8B0A0 989080 | size=0.6
+BRICK    | place:SUQIAN | B8684A 844430 | size=0.35
