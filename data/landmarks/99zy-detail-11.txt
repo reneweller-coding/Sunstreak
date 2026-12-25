@@ -247,7 +247,7 @@ shape DT_DUBAI_ABRA_ON_CRADLE
     tube 0.4 0.84 -1.1 0.4 1.82 -1.1 0.022 4 6A4428
     tube 0.4 0.84 0.7 0.4 1.82 0.7 0.022 4 6A4428
     box 0 1.86 -0.2 0.55 0.035 1.15 2E6AA0
-    box 0.56 1.8 -0.2 0.006 0.09 1.15 F2EEE4
+    box 0.585 1.8 -0.2 0.006 0.09 1.15 F2EEE4
 
 shape DT_ABU_DHABI_ROSEWATER_SPRINKLER
     home place:ABU_DHABI | 0.043 0.8 3 | town
@@ -1192,7 +1192,7 @@ shape DT_COLOMBO_KING_COCONUT_CART
     cyl 0.22 1.16 0.72 0.06 0.06 0.015 8 F4F0E0
     tube 0.22 1.16 0.72 0.3 1.38 0.72 0.008 3 D8304A
 
-shape DT_BRUNEI_WATER_TAXI
+shape DT_BRUNEI_RIVER_BOAT
     home place:BRUNEI | 0.016 0.8 3.5 | town
     # A river water taxi of the stilt village pulled up for paint: a slim long boat with a sharp bow, bright bands down its side, an outboard at the stern.
     box 0 0.16 -0.8 0.28 0.16 0.07 6A6A6E
