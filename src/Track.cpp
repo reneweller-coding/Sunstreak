@@ -299,6 +299,7 @@ Divided Track::divided( int stage ) const
     out.m_carriage = here.m_carriage;
     out.m_side = keepsLeft( here ) ? -1 : 1;
     out.m_median = here.m_median;
+    out.m_road = here.m_road;
     out.m_half = here.m_road == RoadE::MOTORWAY ? BarrierHalf : IslandHalf;
     const double begin = stageStart( stage ), end = stageStart( stage + 1 );
     out.m_from = begin - DividedRamp;
@@ -831,6 +832,7 @@ void Track::appendSegment()
                                                      static_cast<float>( ( way.m_to - s ) / DividedRamp ) ) );
         seg.m_wide = smoothstepf( 0.0f, 1.0f, wide );
         seg.m_ownSide = static_cast<int8_t>( way.m_side );
+        seg.m_road = way.m_road;
         seg.m_medianHalf = way.m_half * seg.m_wide;
         seg.m_halfWidth =
             lerpf( seg.m_halfWidth, static_cast<float>( way.m_carriage ) * laneWidth + way.m_half, seg.m_wide );

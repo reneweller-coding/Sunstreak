@@ -27,9 +27,12 @@ bool stageHitchhiker( const Track &track, int stage, double &s, float &side )
     {
         s = base + 120.0 * k;
         bool clear = track.crossingAt( s ).m_type == CrossingE::NONE && !track.inForkZone( s, 150.0 );
+        // (Nobody waits at a motorway.)
         for ( double d = -60.0; d <= 60.0 && clear; d += SegmentLength )
-            clear = !( track.segment( static_cast<long>( ( s + d ) / SegmentLength ) ).m_flags &
-                       ( SEG_TUNNEL | SEG_BRIDGE | SEG_JUMP | SEG_ROADWORKS ) );
+        {
+            const Segment &seg = track.segment( static_cast<long>( ( s + d ) / SegmentLength ) );
+            clear = !seg.motorway() && !( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE | SEG_JUMP | SEG_ROADWORKS ) );
+        }
         if ( clear ) return true;
     }
     return false;
