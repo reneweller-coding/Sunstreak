@@ -1535,3 +1535,13 @@ code place:RAYALASEEMA | AP02:5 AP21:3
 
 # --- Fill M04
 plate place:SAN_JUAN | $/AAA-999 | wide | face F2F2EC ink 141414 | band top F2F2EC PUERTO RICO ink 1A3A8A; sticker corner C8302A; nofront
+# --- Fill M25
+code place:BAREILLY | UP25:900 UP32:100
+code place:MORADABAD | UP21:900 UP32:100
+code place:ALIGARH | UP81:900 UP32:100
+code place:SAHARANPUR | UP11:900 UP32:100
+code place:PRAYAGRAJ | UP70:900 UP32:100
+code place:NAGPUR | MH31:900 MH49:100
+code place:NASHIK | MH15:900 MH12:100
+code place:AURANGABAD | MH20:900 MH12:100
+code place:SOLAPUR | MH13:900 MH12:100

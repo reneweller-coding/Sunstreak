@@ -1292,3 +1292,15 @@ tree | place:RICHMOND, place:LOUISVILLE | PLANE*2 GINKGO MAPLE
 tree | place:HARTFORD | MAPLE*3 LINDEN
 wires | place:SAN_JUAN, place:MCALLEN | tangle
 wires | place:MEMPHIS, place:LOUISVILLE, place:MILWAUKEE | loose
+# --- Fill M25
+wires     | place:BAREILLY, place:MORADABAD, place:SAHARANPUR, place:SOLAPUR | tangle
+wires     | place:ALIGARH, place:PRAYAGRAJ, place:NAGPUR, place:NASHIK, place:AURANGABAD | loose
+tree      | place:BAREILLY | NEEM*2 PALM
+tree      | place:MORADABAD | NEEM
+tree      | place:ALIGARH | NEEM*2 PALM
+tree      | place:SAHARANPUR | MANGO*3 NEEM
+tree      | place:PRAYAGRAJ | NEEM BANYAN*2
+tree      | place:NAGPUR | NEEM FLAMETREE BANYAN
+tree      | place:NASHIK | BANYAN*3 NEEM
+tree      | place:AURANGABAD | NEEM*2 BANYAN
+tree      | place:SOLAPUR | NEEM
