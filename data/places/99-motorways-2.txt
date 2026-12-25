@@ -1,0 +1,1220 @@
+# Motorways beside the route (data/motorways.txt): the Americas, Asia and Oceania. Each block is written out: on a
+# motorway only its own furniture stands near the carriageways, and nohomes keeps the roadside life of the land away.
+
+place MW_US_NJTP | NEW JERSEY TURNPIKE | USA | HAZE | NEW JERSEY
+    nohomes
+    pollution 46
+    land 6A8A50 5E7E48 7A8A60
+    hills 3 1 1
+    drive 4 1.7 1.0 0
+    bends 0.15 0.12 0.1
+    gantries 900
+    lamps 45
+    posts 0
+    bridges 0.14 BEAM
+    p BROADLEAF 0.09 18 120
+    c 5A8A40
+    p REEDS 0.05 19 60
+    c B0A060
+    landmark AM_REFINERY 90 170
+    once 3
+    landmark AM_WAREHOUSE 26 50
+    once 6
+    scatter AM_POWER_LINE 0.004 45 120 1 1
+    landmark AM_SKYLINE 260 360
+    once 1
+    landmark AM_US_REST_AREA 20 22
+    once 2
+    landmark AM_US_BOARD_INN 24 40
+    once 2
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 4
+
+place MW_US_I75 | INTERSTATE 75 | USA | TROPICAL | FLORIDA
+    nohomes
+    land 9A9A48 8E8E40 A8A454
+    water 3A5A50
+    hills 1 0 0
+    drive 4 0.7 1.0 0
+    bends 0.05 0.05 0.05
+    gantries 2500
+    posts 40
+    scatter AM_FENCE_WILD 0.17 5 5.3 1 1
+    scatter AM_CANAL 0.06 9 9.5 1 1
+    p GRASS_TUFT 0.5 18 90 1.2 2
+    c A8A040
+    p REEDS 0.15 18 70
+    p PALM 0.02 22 140
+    p BROADLEAF 0.02 30 180 0.8 1.3
+    scatter EVG_CYPRESS_DOME 0.008 60 220 0.8 1.2
+    scatter EVG_WADERS 0.006 20 40 1 1.2
+    landmark AM_US_REST_AREA 20 22
+    once 1
+    landmark AM_US_BOARD_CAVE 30 45
+    once 2
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 2
+
+place MW_US_I10 | INTERSTATE 10 | USA | DESERT | ARIZONA
+    nohomes
+    land D0A870 C49860 B8A488
+    verge C8A070
+    ranges A8684A C8906C 8
+    peak horn 16 8 5 8A5A48 F4F6FA 1
+    hills 3 1 1
+    drive 4 0.8 1.0 0
+    bends 0.08 0.06 0.05
+    gantries 2200
+    posts 50
+    p CACTUS 0.07 18 160 1.0 1.6
+    p SHRUB 0.14 18 90 1.9 1.9
+    c 8A9060
+    p MESA 0.003 220 400
+    c A8704A
+    scatter ORGAN_PIPE_CACTUS 0.008 20 80
+    landmark TRUCK_STOP_US 30 40
+    once 2
+    landmark AM_US_BOARD_PIE 24 40
+    once 3
+    landmark AM_US_FIREWORKS 28 45
+    once 1
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 3
+    scatter AM_POWER_LINE 0.003 60 150 1 1
+
+place MW_US_I405 | INTERSTATE 405 | USA | HAZE | CALIFORNIA
+    nohomes
+    pollution 68
+    fog 0.0022 D8C8B0
+    land 8A9A60 809058 9A9470
+    ranges 7A6A50 9A8E80 7
+    hills 10 3 3
+    drive 4 1.8 1.0 0
+    bends 0.2 0.2 0.15
+    gantries 700
+    lamps 40
+    posts 0
+    bridges 0.12 BEAM
+    p WAX_PALM 0.14 20 60
+    p FLAT_HOUSE 0.09 45 160
+    c F0E0C8 C85A3A
+    pastel
+    p SHRUB 0.16 18 50 1.9 1.9
+    c 647242
+    p GLASS_TOWER 0.008 140 320
+    c 7A9AB0
+    p BILLBOARD 0.012 22 34
+    landmark AM_SKYLINE 280 380
+    once 2
+    landmark AM_US_STRIP 22 26
+    once 3
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 4
+
+place MW_US_I70 | INTERSTATE 70 | USA | MORNING | COLORADO
+    nohomes
+    peak massif -10 40 12 6C6880 F4F6FA 0.45
+    land 6A8A4A 5E7E42 8A8A68
+    verge 9A8A68
+    ranges 4A5A50 8A9AB0 13
+    hills 40 16 16
+    drive 4 0.9 0.98 0
+    bends 0.5 0.45 0.45
+    gantries 2000
+    tunnels 0.14
+    bridges 0.12 BEAM
+    posts 40
+    p SPRUCE 0.45 18 200
+    p PINE 0.12 18 120
+    p ROCK 0.06 18 60
+    p BOULDER 0.02 24 100
+    landmark TRUCK_ESCAPE_RAMP 9 10
+    once 1
+    landmark AM_US_REST_AREA 20 22
+    once 1
+    landmark AM_SIGN_PEAKS 9 11
+    once 3
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 2
+
+place MW_US_I5 | INTERSTATE 5 | USA | RAIN | WASHINGTON
+    nohomes
+    peak cone 12 16 9 6A7488 F4F6FA 0.3
+    rain 0.15
+    land 4E8A44 467E3E 4A7A48
+    ranges 2E4A38 6A8494 9
+    hills 16 6 6
+    drive 4 1.3 0.95 0
+    bends 0.2 0.18 0.15
+    gantries 1500
+    bridges 0.1 TRUSS 4A6A5A
+    posts 40
+    p SPRUCE 0.6 18 190
+    p BROADLEAF 0.06 18 90
+    c 5A8A40
+    p BARN 0.003 50 160
+    p CABIN 0.002 50 120
+    landmark TRUCK_STOP_US 30 40
+    once 1
+    landmark AM_US_REST_AREA 20 22
+    once 1
+    landmark AM_WAREHOUSE 30 60
+    once 2
+    landmark AM_US_BOARD_INN 24 40
+    once 2
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 3
+
+place MW_US_I94 | INTERSTATE 94 | USA | MORNING | WISCONSIN
+    nohomes
+    land 6AA048 609440 6E9658
+    fields 0.7 8AB050 D8C060 6A9A40
+    hills 8 3 3 0.1
+    drive 4 1.0 1.0 0
+    bends 0.12 0.1 0.1
+    gantries 2000
+    posts 40
+    p BARN 0.008 50 180
+    c B03A2A
+    p SILO 0.007 50 180
+    p COW 0.02 25 150
+    p BROADLEAF 0.08 18 130
+    c 5A8A40
+    p SPRUCE 0.02 18 80
+    p WATER_TOWER 0.0015 60 200
+    c D8D8D8
+    landmark AM_US_BOARD_CAVE 26 42
+    once 2
+    landmark AM_US_BOARD_PIE 26 42
+    once 1
+    landmark TRUCK_STOP_US 30 40
+    once 1
+    landmark AM_US_REST_AREA 20 22
+    once 1
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 3
+
+place MW_US_I35 | INTERSTATE 35 | USA | GOLDEN | TEXAS
+    nohomes
+    land A8A868 9C9C60 A89A70
+    hills 9 3 3
+    drive 4 1.5 1.0 0
+    bends 0.1 0.1 0.08
+    gantries 1100
+    lamps 50
+    posts 0
+    bridges 0.1 BEAM
+    p BROADLEAF 0.08 26 160 0.7 1.1
+    c 5A7A38
+    p GRASS_TUFT 0.25 18 60 1 1.6
+    c B8B070
+    p WATER_TOWER 0.002 60 200
+    c D8D8D8
+    p COW 0.012 40 180
+    landmark AM_US_STRIP 22 25
+    once 5
+    landmark TALL_POLE_SIGN 24 36
+    once 3
+    landmark AM_US_FIREWORKS 30 45
+    once 1
+    landmark AM_US_BOARD_INN 24 38
+    once 2
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 4
+    landmark AM_SKYLINE 280 380
+    once 1
+
+place MW_CA_401 | HIGHWAY 401 | CANADA | MORNING | ONTARIO
+    nohomes
+    pollution 34
+    land 6A9048 5E8440 7A9458
+    fields 0.5 8AB050 D8C060 6A9A40
+    hills 6 2 2
+    drive 4 1.8 0.98 1
+    bends 0.12 0.12 0.08
+    gantries 1100
+    lamps 50
+    posts 0
+    bridges 0.1 BEAM
+    p BROADLEAF 0.09 18 140
+    c 4E8A38
+    p SPRUCE 0.05 18 120
+    p BARN 0.003 60 180
+    c B03A2A
+    landmark AM_CA_CENTRE 22 24
+    once 2
+    landmark AM_WAREHOUSE 26 55
+    once 4
+    scatter AM_POWER_LINE 0.003 50 140 1 1
+    landmark COOLING_TOWERS 200 320
+    once 1
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 3
+
+place MW_CA_TCH | TRANS-CANADA HIGHWAY | CANADA | NOON | SASKATCHEWAN
+    nohomes
+    land 8AAA50 7E9E48 9AAA60
+    fields 0.95 F0D830 8AB04A C8B060
+    hills 2 0 0
+    drive 4 0.6 1.0 3
+    bends 0.05 0.05 0.05
+    gantries 2500
+    posts 50
+    p GRAIN_ELEVATOR 0.003 70 220
+    c A83A30 3A3A40
+    p SILO 0.004 60 180
+    p HAYBALE 0.02 18 80
+    p GRASS_TUFT 0.18 18 50 0.8 1.4
+    c C8B458
+    p COTTAGE 0.001 80 200
+    c F2F0EA 4A4A50
+    landmark OW_SK_POTASH 180 260
+    once 1
+    landmark TRUCK_STOP_US 30 40
+    once 1
+    landmark AM_RETENTION_POND 22 40
+    once 4
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 2
+    scatter AM_POWER_LINE 0.003 60 150 1 1
+
+place MW_MX_57D | AUTOPISTA 57D | MEXICO | GOLDEN | QUERETARO
+    nohomes
+    land A8A060 9C9458 A89A6A
+    verge B0805A
+    ranges 8A7458 A09AA0 9
+    hills 16 5 5
+    drive 4 1.6 0.98 17
+    bends 0.25 0.22 0.2
+    gantries 1400
+    posts 30
+    bridges 0.08 BEAM
+    p PRICKLY_PEAR 0.07 18 70
+    p AGAVE 0.06 18 90
+    p SHRUB 0.1 18 70 1.9 1.9
+    c 8A9060
+    p BROADLEAF 0.02 22 120
+    c 6A8A3A
+    p ADOBE 0.004 50 140
+    landmark AM_LATIN_TOLL 9 10
+    once 1
+    landmark AM_LATIN_BOARD 24 40
+    once 3
+    landmark AM_WAREHOUSE 30 60
+    once 3
+    landmark AM_LATIN_POSTO 22 24
+    once 2
+
+place MW_MX_95D | AUTOPISTA DEL SOL | MEXICO | NOON | GUERRERO
+    nohomes
+    land 8A9A48 A08A50 7A8A40
+    verge A86A40
+    ranges 5A6A40 8A9AA8 12
+    hills 36 14 14
+    drive 4 0.7 0.98 17
+    bends 0.5 0.45 0.4
+    gantries 2400
+    posts 30
+    bridges 0.22 SUSPENSION E8E8E8
+    tunnels 0.04
+    p BROADLEAF 0.14 18 180 0.8 1.2
+    c 6A7A30
+    p CACTUS 0.02 18 80
+    p PALM 0.015 20 100
+    p ROCK 0.05 18 50
+    p BOULDER 0.012 24 100
+    landmark AM_LATIN_TOLL 9 10
+    once 1
+    landmark AM_SIGN_TEMPLE 9 11
+    once 2
+    landmark AM_SIGN_PEAKS 9 11
+    once 1
+    landmark AM_LATIN_BOARD 24 40
+    once 1
+
+place MW_BR_BAND | RODOVIA BANDEIRANTES | BRAZIL | HAZE | SAO PAULO
+    nohomes
+    pollution 40
+    land 6E9A44 A0603A 7A9A50
+    verge A8502E
+    hills 14 5 5
+    drive 4 1.7 0.98 13
+    bends 0.2 0.18 0.15
+    gantries 800
+    posts 0
+    lamps 0
+    bridges 0.1 BEAM
+    p BROADLEAF 0.06 20 150
+    c 4A7A30
+    p PALM 0.015 22 80
+    p EUCALYPTUS 0.09 24 140
+    scatter SUGAR_CANE_FIELD 0.02 30 90 1 1
+    landmark AM_LATIN_POSTO 22 24
+    once 2
+    landmark AM_WAREHOUSE 28 60
+    once 4
+    landmark AM_LATIN_BOARD 22 36
+    once 4
+    landmark AM_LATIN_TOLL 9 10
+    once 1
+    landmark AM_SKYLINE 280 380
+    once 1
+
+place MW_BR_116 | RODOVIA BR-116 | BRAZIL | MIST | PARANA
+    nohomes
+    fog 0.0011
+    land 5A8A52 4E7E4A 7E9480
+    verge 8A5A40
+    ranges 3A5A44 8A9CA8 9
+    hills 24 9 8
+    drive 4 1.4 0.95 5
+    bends 0.45 0.4 0.35
+    gantries 2000
+    posts 30
+    bridges 0.12 BEAM
+    p PINE 0.22 18 170 0.8 1.3
+    p BROADLEAF 0.16 18 130
+    p BANANA 0.012 18 50
+    p COTTAGE 0.004 50 110
+    landmark AM_LATIN_POSTO 22 24
+    once 3
+    landmark AM_LATIN_BOARD 22 36
+    once 2
+    landmark AM_LATIN_TOLL 9 10
+    once 1
+    landmark TRUCK_ESCAPE_RAMP 9 10
+    once 1
+
+place MW_BR_101 | RODOVIA BR-101 | BRAZIL | TROPICAL | PERNAMBUCO
+    nohomes
+    sea 0 1 -5
+    land 4E8A38 A85A34 5E963E
+    verge A8502E
+    hills 14 5 4
+    drive 4 1.2 0.95 13
+    bends 0.25 0.22 0.2
+    gantries 2400
+    posts 30
+    p PALM 0.07 18 140
+    p BROADLEAF 0.05 20 150
+    p BANANA 0.02 20 60
+    scatter SUGAR_CANE_FIELD 0.05 26 90 1 1
+    landmark AM_LATIN_POSTO 22 24
+    once 2
+    landmark AM_LATIN_BOARD 22 36
+    once 2
+    landmark AM_POWER_LINE 50 110
+    once 3
+
+place MW_AR_RN9 | AUTOPISTA RN9 | ARGENTINA | GOLDEN | SANTA FE
+    nohomes
+    land 8AAA50 7E9E48 9AA860
+    fields 0.85 C8B060 8AB04A 6A9A40
+    hills 2 0 0
+    drive 4 0.9 1.0 6
+    bends 0.06 0.05 0.05
+    gantries 2300
+    posts 50
+    p COW 0.04 20 160
+    v 1
+    p HORSE 0.01 20 130
+    p EUCALYPTUS 0.04 22 150
+    p WIND_PUMP 0.006 30 140
+    p BROADLEAF 0.008 30 150 1.5 1.8
+    c 4E8A3A
+    scatter OW_SILO_BAGS 0.006 22 80 1 1
+    scatter AM_POWER_LINE 0.003 60 150 1 1
+    landmark AM_LATIN_POSTO 22 24
+    once 2
+    landmark AM_LATIN_TOLL 9 10
+    once 1
+    landmark AM_LATIN_BOARD 24 40
+    once 2
+
+place MW_CL_RUTA5 | RUTA 5 SUR | CHILE | GOLDEN | O'HIGGINS
+    nohomes
+    peak ridge 20 38 10 6C6880 F4F6FA 0.55
+    land A89A5C 9C8E52 8E9A50
+    verge B09266
+    ranges 6A7458 9AA0B4 11
+    hills 12 5 4
+    drive 4 1.1 0.98 6
+    bends 0.15 0.12 0.1
+    gantries 1500
+    posts 40
+    bridges 0.06 BEAM
+    fields 0.6 A8985A 8A9A4C B4A462
+    p VINE_ROW 0.14 20 80 1 1
+    p POPLAR 0.07 20 70
+    p BROADLEAF 0.02 24 140
+    c 4E7A38
+    landmark RG_BODEGA 60 100
+    once 2
+    landmark AM_LATIN_TOLL 9 10
+    once 1
+    landmark AM_LATIN_BOARD 24 40
+    once 2
+    landmark AM_LATIN_POSTO 22 24
+    once 2
+
+place MW_CO_55 | RUTA 55 | COLOMBIA | MORNING | BOYACA
+    nohomes
+    land 6A8E48 5E823E 8A8A50
+    verge 8A6A48
+    ranges 4A6A40 8A9AB0 10
+    hills 28 11 9
+    drive 4 0.9 0.96 6
+    bends 0.45 0.4 0.4
+    gantries 2400
+    posts 30
+    fields 0.6 6E9444 8A7A4A 80A04C
+    p EUCALYPTUS 0.06 18 140
+    p BROADLEAF 0.04 18 140
+    c 4E8040
+    p SHEEP 0.008 25 80
+    p COW 0.01 25 90
+    p COTTAGE 0.005 50 120
+    landmark AM_LATIN_TOLL 9 10
+    once 1
+    landmark AM_LATIN_BOARD 22 36
+    once 2
+    landmark AM_LATIN_POSTO 22 24
+    once 1
+    landmark AM_SIGN_TEMPLE 9 11
+    once 1
+
+place MW_CN_G2 | G2 JINGHU EXPRESSWAY | CHINA | HAZE | JIANGSU
+    nohomes
+    pollution 66
+    fog 0.0018
+    fresh
+    water 4A6A6A
+    land 6A9A50 609048 6A8A58
+    hills 1 0 0
+    drive 4 1.7 0.98 9
+    bends 0.08 0.08 0.05
+    gantries 700
+    posts 40
+    bridges 0.2 BEAM
+    p BROADLEAF 0.1 18 40
+    c 4E8040
+    p PANEL_BLOCK 0.006 120 300
+    c E0DCD4
+    p HUIZHOU_HOUSE 0.02 50 120
+    p REEDS 0.04 19 50
+    scatter AM_POWER_LINE 0.006 45 140 1 1
+    landmark AM_CN_NEW_BLOCKS 120 200
+    once 4
+    landmark BULLET_TRAIN_VIADUCT 55 90
+    once 5
+    landmark AM_CN_SERVICE 24 26
+    once 1
+    landmark AM_WAREHOUSE 30 60
+    once 3
+
+place MW_CN_G4 | G4 JINGGANGAO EXPWY | CHINA | HAZE | HENAN
+    nohomes
+    pollution 70
+    fog 0.0022 C8C0B0
+    land B4A45A A89850 BEAE66
+    verge 7E8A46
+    hills 1 0 0
+    drive 4 1.6 0.98 5
+    bends 0.06 0.05 0.05
+    gantries 800
+    posts 40
+    fields 0.9
+    p POPLAR 0.22 18 40
+    p BROADLEAF 0.02 20 130
+    c 4E8440
+    p HOUSE 0.004 60 160
+    c E4D8C4 9A2A20
+    landmark AM_CN_NEW_BLOCKS 140 240
+    once 3
+    landmark AM_CN_SERVICE 24 26
+    once 2
+    landmark BULLET_TRAIN_VIADUCT 70 110
+    once 2
+    landmark COOLING_TOWERS 190 300
+    once 2
+    scatter AM_POWER_LINE 0.005 45 140 1 1
+
+place MW_CN_G30 | G30 LIANHUO EXPRESSWAY | CHINA | DESERT | GANSU
+    nohomes
+    peak ridge -24 38 8 7A6A68 F4F6FA 0.45
+    land C8AA80 BC9E74 C0A884
+    verge B89A70
+    ranges 8A7060 A8A0B0 9
+    hills 3 1 1
+    drive 4 0.6 1.0 9
+    bends 0.06 0.05 0.05
+    gantries 1800
+    posts 50
+    p SHRUB 0.08 18 100 1.2 1.6
+    c 8A8A58
+    p ROCK 0.04 18 80 0.4 0.8
+    landmark WIND_FARM 90 300
+    once 8
+    landmark AM_CN_SERVICE 24 26
+    once 1
+    landmark SOLAR_FARM 40 80
+    once 4
+    landmark AM_CARAVANSERAI 60 120
+    once 1
+    scatter AM_POWER_LINE 0.006 50 160 1 1
+
+place MW_CN_G60 | G60 HUKUN EXPRESSWAY | CHINA | MIST | GUIZHOU
+    nohomes
+    fog 0.0022
+    land 4E8A3A 46803A 5E8A48
+    ranges 3A5A40 8A9CA0 12
+    hills 40 20 -14
+    drive 4 0.9 0.95 9
+    bends 0.45 0.4 0.4
+    gantries 1100
+    tunnels 0.25
+    bridges 0.35 CABLE_STAYED E8E8E8
+    posts 40
+    p KARST 0.02 80 300
+    c 5A7A50
+    p BAMBOO 0.1 18 70
+    p BROADLEAF 0.12 18 120
+    p TEA_ROW 0.04 20 60 1 1
+    p HOUSE 0.003 60 130
+    c E4D8C4 3A3A40
+    landmark AM_CN_SERVICE 24 26
+    once 1
+    landmark AM_CN_NEW_BLOCKS 160 260
+    once 1
+
+place MW_CN_G1 | G1 JINGHA EXPRESSWAY | CHINA | WINTER | LIAONING
+    nohomes
+    snow 0.12
+    land C8C4B8 B8B4A8 D4D2CC
+    verge A89C80
+    hills 4 1 1
+    drive 4 1.1 0.92 9
+    bends 0.08 0.06 0.05
+    gantries 1100
+    posts 40
+    fields 0.8 C8B888 B8A878 D8D4C8
+    p POPLAR 0.14 18 50
+    p BIRCH 0.03 20 90
+    p HOUSE 0.004 60 160
+    c C86A4A 8A2A20
+    landmark AM_CN_SERVICE 24 26
+    once 2
+    landmark COOLING_TOWERS 180 300
+    once 3
+    landmark AM_CN_NEW_BLOCKS 130 220
+    once 2
+    landmark ROAD_SALT_DOME 24 40
+    once 2
+    scatter AM_POWER_LINE 0.005 45 140 1 1
+
+place MW_CN_G15 | G15 SHENHAI EXPRESSWAY | CHINA | TROPICAL | FUJIAN
+    nohomes
+    sea 0 1 -10
+    land 5E9A48 A86A44 5E8A50
+    verge A86A44
+    ranges 3E6A48 7E9AA8 10
+    hills 24 10 8
+    drive 4 1.3 0.96 9
+    bends 0.3 0.28 0.25
+    gantries 800
+    tunnels 0.14
+    bridges 0.2 BEAM
+    posts 40
+    p BROADLEAF 0.14 18 120
+    p BANANA 0.03 18 60
+    p PALM 0.03 18 80
+    p BOULDER 0.012 24 90
+    p HOUSE 0.008 50 130
+    c E8D8C0 B03A28
+    landmark AM_CN_SERVICE 24 26
+    once 1
+    landmark AM_CN_NEW_BLOCKS 110 200
+    once 3
+    landmark AM_WAREHOUSE 30 60
+    once 2
+    landmark WIND_FARM 150 300
+    once 2
+
+place MW_JP_TOMEI | TOMEI EXPRESSWAY | JAPAN | MORNING | CHUBU
+    nohomes
+    peak cone 14 18 12 5A6480 F4F6FA 0.45
+    sea 0 1 -14
+    land 6E8E46 5E7E3C 7E9C50
+    ranges 3E5E3C 7A90A0 8
+    hills 16 7 6
+    drive 4 1.6 0.98 1
+    bends 0.3 0.28 0.25
+    gantries 700
+    tunnels 0.16
+    bridges 0.18 BEAM
+    posts 40
+    p CEDAR 0.14 18 140
+    p TEA_ROW 0.1 19 70 1 1
+    p BAMBOO 0.04 18 80
+    p HOUSE 0.006 45 120
+    c E8E0D0 4A5A6A
+    landmark AM_JP_SERVICE 22 24
+    once 2
+    landmark AM_WAREHOUSE 30 60
+    once 2
+    landmark BULLET_TRAIN_VIADUCT 55 100
+    once 3
+    scatter AM_POWER_LINE 0.004 50 150 1 1
+
+place MW_JP_SHUTO | SHUTO EXPRESSWAY | JAPAN | HAZE | KANTO
+    nohomes
+    pollution 42
+    fresh
+    water 3A4A58
+    land 6A6A6A 62625E 72726E
+    hills 2 0 0
+    drive 4 1.8 1.0 1
+    bends 0.35 0.35 0.15
+    gantries 700
+    lamps 30
+    posts 0
+    bridges 0.3 SUSPENSION E8E8E8
+    tunnels 0.12
+    p GLASS_TOWER 0.09 45 200
+    c 5A7090
+    p PANEL_BLOCK 0.09 30 150
+    c D8D4CC
+    p GLASS_TOWER 0.04 26 60
+    c 8A8A90
+    scatter TOKYO_SIGNS 0.03 22 45 1 1
+    scatter AM_JP_DECK 0.02 12 13 1 1
+    scatter TWR_TOKYO_SIGNS 0.012 24 60 1 1
+    landmark AM_SKYLINE 250 360
+    once 2
+
+place MW_JP_TOHOKU | TOHOKU EXPRESSWAY | JAPAN | MORNING | TOHOKU
+    nohomes
+    peak cone -18 14 8 4A5A78 F4F6FA 0.4
+    land 7AAA4E 70A048 7AA05A
+    fields 0.8 8AB04A 6AA040 D8C060
+    ranges 3E5A48 7A90A8 8
+    hills 12 4 4
+    drive 4 0.8 0.96 9
+    bends 0.2 0.18 0.15
+    gantries 1500
+    tunnels 0.06
+    bridges 0.1 BEAM
+    posts 40
+    p CEDAR 0.18 18 150
+    p BROADLEAF 0.04 18 100
+    p HOUSE 0.006 50 160
+    c 6A4A3A 3A3A40
+    landmark AM_JP_SERVICE 22 24
+    once 2
+    landmark OW_MOTSUJI_POND 40 80
+    once 1
+    landmark ROAD_SALT_DOME 24 40
+    once 1
+    landmark AM_SIGN_TEMPLE 9 11
+    once 2
+
+place MW_KR_GYEONGBU | GYEONGBU EXPRESSWAY | SOUTH KOREA | MORNING
+    nohomes
+    land 86946A 76845A 94A276
+    ranges 4A604A 8494AA 10
+    hills 20 8 7
+    drive 4 1.7 0.98 1
+    bends 0.25 0.22 0.2
+    gantries 800
+    tunnels 0.12
+    bridges 0.12 BEAM
+    posts 40
+    fields 0.55 8AB04A 6AA040 C8C070
+    p PINE 0.16 18 140
+    p BROADLEAF 0.05 18 100
+    p PANEL_BLOCK 0.006 120 300
+    c E8E4DC
+    p HOUSE 0.004 50 120
+    c E0C8A0 2A5A9A
+    landmark AM_KR_REST 22 24
+    once 2
+    landmark AM_WAREHOUSE 30 60
+    once 3
+    landmark AM_CN_NEW_BLOCKS 160 280
+    once 2
+    landmark GLASSHOUSE_FARM 40 80
+    once 3
+
+place MW_TW_FWY1 | FREEWAY 1 | TAIWAN | DUSK
+    nohomes
+    pollution 45
+    land 7A9A4C 6A8A40 8AA258
+    ranges 3E5A48 7488A0 11
+    hills 4 2 2
+    drive 4 1.7 0.98 1
+    bends 0.15 0.12 0.1
+    gantries 900
+    lamps 40
+    posts 0
+    bridges 0.2 BEAM
+    p PALM 0.05 18 90
+    p BANANA 0.04 20 70
+    p BROADLEAF 0.07 18 120
+    p ROW_HOUSES 0.02 45 130
+    c E0C8A0 9A5A3A
+    p GLASS_TOWER 0.006 120 280
+    c 7AA0A8
+    landmark AM_SEA_REST 22 24
+    once 2
+    landmark AM_WAREHOUSE 28 60
+    once 4
+    landmark BULLET_TRAIN_VIADUCT 55 100
+    once 3
+    landmark AM_SIGN_PEAKS 9 11
+    once 1
+
+place MW_IN_YAMUNA | YAMUNA EXPRESSWAY | INDIA | HAZE | UTTAR PRADESH
+    nohomes
+    pollution 80
+    fog 0.0026 D0C4A8
+    land A8A058 9A9450 B8A868
+    verge B89A70
+    hills 1 0 0
+    drive 4 0.9 0.97 9
+    bends 0.05 0.05 0.05
+    gantries 1800
+    posts 40
+    fields 0.95 C8B040 7AA040 A8B050
+    p BROADLEAF 0.04 18 130
+    c 4E7A38
+    p ACACIA 0.01 20 100
+    p CHIMNEY 0.003 120 300
+    scatter SUGAR_CANE_FIELD 0.025 24 80 1 1
+    landmark AM_IN_BOARD_CEMENT 22 34
+    once 3
+    landmark AM_IN_BOARD_TEA 22 34
+    once 3
+    landmark AM_IN_DHABA 20 22
+    once 2
+    landmark AM_TOLL_PLAZA_END 9 10
+    once 1
+    scatter AM_POWER_LINE 0.004 50 140 1 1
+
+place MW_IN_MUMPUNE | MUMBAI-PUNE EXPRESSWAY | INDIA | RAIN | MAHARASHTRA
+    nohomes
+    rain 0.2
+    fog 0.0016
+    land 4E8A40 5E7A3A 6A9048
+    verge 8A4A34
+    ranges 3A5A40 8494A0 12
+    hills 34 14 13
+    drive 4 1.6 0.92 9
+    bends 0.45 0.4 0.4
+    gantries 900
+    tunnels 0.16
+    bridges 0.14 BEAM
+    posts 40
+    p BROADLEAF 0.22 18 140
+    p BOULDER 0.03 20 70
+    p ROCK 0.05 18 40
+    p WATERFALL 0.006 60 160
+    v 1
+    landmark AM_IN_BOARD_CEMENT 22 34
+    once 2
+    landmark AM_IN_BOARD_TEA 22 34
+    once 1
+    landmark AM_IN_DHABA 20 22
+    once 2
+    landmark TRUCK_ESCAPE_RAMP 9 10
+    once 1
+
+place MW_IN_NH44 | NH44 | INDIA | NOON | TAMIL NADU
+    nohomes
+    land A89A50 B87A48 8A9A48
+    verge B8603A
+    ranges 6A6A48 9AA0B0 10
+    hills 12 6 5
+    drive 4 1.3 0.95 9
+    bends 0.2 0.18 0.18
+    gantries 2000
+    posts 40
+    fields 0.6 6A9A38 B8A850 A8603A
+    p PALM 0.06 18 150
+    p BANANA 0.03 20 70
+    p BOULDER 0.02 24 120
+    p BROADLEAF 0.04 18 100
+    c 4E7A38
+    scatter SUGAR_CANE_FIELD 0.02 24 80 1 1
+    landmark AM_IN_DHABA 20 22
+    once 4
+    landmark AM_IN_BOARD_CEMENT 22 34
+    once 2
+    landmark AM_IN_BOARD_TEA 22 34
+    once 2
+    landmark AM_TOLL_PLAZA_END 9 10
+    once 1
+    landmark WIND_FARM 100 300
+    once 3
+
+place MW_PK_M2 | M-2 MOTORWAY | PAKISTAN | HAZE | PUNJAB
+    nohomes
+    pollution 75
+    fog 0.002 D8CCB0
+    land 9AA048 8A9440 A8A458
+    verge B89A70
+    hills 2 0 0
+    drive 4 0.6 0.98 9
+    bends 0.06 0.05 0.05
+    gantries 2200
+    posts 40
+    fields 0.95 C8C040 6A9A38 A89858
+    p EUCALYPTUS 0.06 18 60
+    p BROADLEAF 0.02 24 140
+    c 4E7A38
+    p CHIMNEY 0.004 120 300
+    p HOUSE 0.003 70 160
+    c C88A60 A8704A
+    landmark AM_GULF_STATION 24 26
+    once 2
+    landmark AM_IN_BOARD_TEA 24 36
+    once 1
+    landmark AM_TOLL_PLAZA_END 9 10
+    once 1
+    scatter AM_POWER_LINE 0.003 60 150 1 1
+
+place MW_IR_QOM | TEHRAN-QOM FREEWAY | IRAN | DESERT | QOM
+    nohomes
+    peak ridge -26 30 7 8A6A60 F4F6FA 0.7
+    land C0A480 B49874 BCA888
+    verge AC9070
+    ranges 8A6A58 B0A0A8 10
+    hills 8 4 4
+    drive 4 1.4 1.0 9
+    bends 0.12 0.1 0.08
+    gantries 1400
+    posts 50
+    p ROCK 0.05 18 90 0.5 1.0
+    p SHRUB 0.06 18 90 1.0 1.4
+    c 8A8A60
+    landmark AM_SALT_FLAT 30 70
+    once 5
+    landmark AM_CARAVANSERAI 45 100
+    once 2
+    landmark AM_GULF_STATION 24 26
+    once 2
+    scatter AM_POWER_LINE 0.006 50 160 1 1
+
+place MW_SA_H40 | HIGHWAY 40 | SAUDI ARABIA | DESERT | RIYADH
+    nohomes
+    land D8A868 CC9C5C C8A878
+    verge C89860
+    hills 6 3 3
+    drive 4 0.9 1.0 9
+    bends 0.08 0.06 0.05
+    gantries 2000
+    posts 50
+    scatter AM_CAMEL_FENCE 0.09 9 10 1 1
+    p DUNE 0.006 80 250
+    p SHRUB 0.05 18 80 0.8 1.2
+    c 8A8A50
+    p ACACIA 0.003 30 120
+    landmark AM_GULF_STATION 24 26
+    once 3
+    landmark CAMEL_WARNING_SIGN 6 7
+    once 4
+    scatter AM_POWER_LINE 0.006 50 160 1 1
+
+place MW_AE_E11 | E11 SHEIKH ZAYED ROAD | UAE | HAZE
+    nohomes
+    pollution 45
+    fog 0.0018 E0D0B0
+    land D8B078 CCA46C D0B488
+    verge C8A470
+    hills 3 1 1
+    drive 4 1.8 1.0 9
+    bends 0.08 0.06 0.05
+    gantries 800
+    lamps 35
+    posts 0
+    bridges 0.12 BEAM
+    p DATE_PALM 0.14 18 30
+    p DUNE 0.004 80 200
+    p GLASS_TOWER 0.02 120 300
+    c 7AA0C0
+    landmark AM_SKYLINE_GULF 200 320
+    once 5
+    landmark AM_WAREHOUSE 30 70
+    once 4
+    landmark AM_GULF_STATION 24 26
+    once 1
+    scatter AM_POWER_LINE 0.004 60 150 1 1
+
+place MW_OM_BATINAH | BATINAH EXPRESSWAY | OMAN | DESERT | BATINAH
+    nohomes
+    peak massif -38 40 9 7A5A50 F4F6FA 1
+    land C0A078 B4946C B8A084
+    verge B09470
+    ranges 6A4A40 A89098 12
+    hills 5 2 2
+    drive 4 0.8 1.0 9
+    bends 0.12 0.1 0.08
+    gantries 1800
+    lamps 45
+    posts 0
+    bridges 0.1 ARCH E8D8B8
+    p ROCK 0.06 18 100 0.5 1.2
+    p ACACIA 0.02 20 120
+    p DATE_PALM 0.02 22 100
+    p HOUSE 0.003 80 200
+    c F2EEE4 D8C8A8
+    landmark AM_GULF_STATION 24 26
+    once 2
+    scatter AM_CAMEL_FENCE 0.05 9 10 1 1
+    landmark CAMEL_WARNING_SIGN 6 7
+    once 2
+
+place MW_IL_HWY6 | HIGHWAY 6 | ISRAEL | GOLDEN
+    nohomes
+    land A89A60 9A9058 AAA070
+    verge B0966A
+    ranges 8A8060 A8A8B8 7
+    hills 14 6 5
+    drive 4 1.4 1.0 9
+    bends 0.2 0.18 0.15
+    gantries 1200
+    posts 40
+    tunnels 0.03
+    bridges 0.08 BEAM
+    fields 0.5 C8B060 7A9A40 A89058
+    p OLIVE 0.1 18 130
+    p CYPRESS 0.025 20 100
+    p UMBRELLA_PINE 0.02 20 120
+    p ROCK 0.04 18 70
+    p HOUSE 0.003 100 260
+    c F0E8D8 C85A3A
+    landmark AM_SEA_REST 22 24
+    once 1
+    landmark SOLAR_FARM 40 80
+    once 2
+    landmark AM_SIGN_TEMPLE 9 11
+    once 2
+    scatter AM_POWER_LINE 0.004 50 150 1 1
+
+place MW_KZ_A1 | A1 ASTANA-BURABAY | KAZAKHSTAN | NOON | AKMOLA
+    nohomes
+    land A8A860 9A9C58 B4AC70
+    fields 0.6 C8B058 9AA050 B8A868
+    hills 6 2 2
+    drive 4 0.6 0.95 3
+    bends 0.06 0.05 0.05
+    gantries 2500
+    posts 50
+    p BIRCH 0.07 22 140
+    p GRASS_TUFT 0.3 18 70 1 1.6
+    c C8B868
+    p HORSE 0.01 30 150
+    landmark AM_GULF_STATION 24 26
+    once 1
+    landmark FL_ELEVATOR_KZ 90 180
+    once 1
+    scatter AM_POWER_LINE 0.005 45 140 1 1
+    landmark AM_SIGN_PEAKS 9 11
+    once 2
+    landmark AM_RETENTION_POND 24 50
+    once 3
+
+place MW_TH_M7 | MOTORWAY 7 | THAILAND | TROPICAL | CHONBURI
+    nohomes
+    pollution 40
+    land 5E9A3C A8704A 6AA04A
+    water 6A6A48
+    hills 3 1 1
+    drive 4 1.6 0.96 9
+    bends 0.1 0.08 0.08
+    gantries 900
+    lamps 40
+    posts 0
+    bridges 0.12 BEAM
+    p PALM 0.07 18 130
+    p BANANA 0.04 20 80
+    p BROADLEAF 0.05 18 120
+    landmark AM_WAREHOUSE 28 60
+    once 6
+    landmark AM_SEA_REST 22 24
+    once 2
+    landmark AM_SIGN_TEMPLE 9 11
+    once 2
+    landmark FL_BTM_CONTAINER_CRANES 180 300
+    once 1
+    scatter AM_POWER_LINE 0.005 40 110 1 1
+
+place MW_MY_E1 | E1 NORTH-SOUTH EXPWY | MALAYSIA | TROPICAL | KUALA LUMPUR
+    nohomes
+    rain 0.15
+    land 4E8A34 A8603A 5E963E
+    verge A86038
+    ranges 2E5A38 7A9AA0 10
+    hills 18 7 6
+    drive 4 1.4 0.95 9
+    bends 0.3 0.28 0.25
+    gantries 1100
+    bridges 0.1 BEAM
+    posts 40
+    p PALM 0.4 20 160 0.9 1.2
+    p JUNGLE_TREE 0.04 30 180
+    p FERN 0.08 18 40
+    landmark AM_SEA_REST 22 24
+    once 2
+    landmark AM_WAREHOUSE 30 60
+    once 1
+    landmark AM_SIGN_PEAKS 9 11
+    once 1
+    scatter AM_POWER_LINE 0.003 50 140 1 1
+
+place MW_ID_TRANSJAVA | TRANS-JAVA TOLL ROAD | INDONESIA | HAZE | CENTRAL JAVA
+    nohomes
+    peak cone -20 14 11 4A5A78 F4F6FA 1 smoke
+    pollution 45
+    land 5A9A3C 4E8E34 6AA048
+    verge A87048
+    hills 8 3 3
+    drive 4 1.2 0.95 9
+    bends 0.15 0.12 0.1
+    gantries 2000
+    posts 30
+    bridges 0.14 BEAM
+    fields 0.9 7AB840 9AC848 5A8A50
+    p PALM 0.07 18 150
+    p BANANA 0.04 20 70
+    p BROADLEAF 0.03 20 130
+    p HOUSE 0.006 60 160
+    c E8D8C0 A84A2A
+    landmark AM_SEA_REST 22 24
+    once 3
+    scatter AM_POWER_LINE 0.004 50 140 1 1
+    landmark AM_LATIN_TOLL 9 10
+    once 1
+
+place MW_VN_CT01 | CT.01 NORTH-SOUTH | VIETNAM | MIST | NINH BINH
+    nohomes
+    fog 0.002
+    fresh
+    water 5A6A50
+    land 6AA044 5E943C 72A850
+    verge 9A6A48
+    hills 2 0 0
+    drive 4 1.3 0.94 9
+    bends 0.1 0.08 0.08
+    gantries 1800
+    posts 30
+    bridges 0.2 BEAM
+    fields 0.95 8AC040 A8C850 6A9A58
+    p KARST 0.008 140 300
+    c 5A7A50
+    p BAMBOO 0.04 19 60
+    p PALM 0.02 20 90
+    p ROW_HOUSES 0.012 50 130
+    c F0D860 B0482E
+    pastel
+    landmark AM_SEA_REST 22 24
+    once 2
+    landmark AM_CN_NEW_BLOCKS 180 300
+    once 1
+    scatter AM_POWER_LINE 0.006 40 130 1 1
+
+place MW_PH_NLEX | NORTH LUZON EXPRESSWAY | PHILIPPINES | TROPICAL | PAMPANGA
+    nohomes
+    peak cone -18 12 9 4A5A70 F4F6FA 1
+    land 6A9A40 5E8E38 7AA04C
+    verge A87048
+    hills 2 0 0
+    drive 4 1.7 0.95 9
+    bends 0.08 0.06 0.06
+    gantries 900
+    posts 30
+    bridges 0.12 BEAM
+    fields 0.85 8AB840 C8B850 5A9048
+    p PALM 0.04 18 130
+    p BROADLEAF 0.04 18 110
+    p HOUSE 0.006 50 130
+    c F2E8D0 2A7A5A
+    p BILLBOARD 0.02 20 30
+    landmark AM_SEA_REST 22 24
+    once 2
+    landmark AM_WAREHOUSE 28 60
+    once 3
+    scatter AM_POWER_LINE 0.005 40 120 1 1
+
+place MW_AU_HUME | HUME HIGHWAY | AUSTRALIA | GOLDEN | NEW SOUTH WALES
+    nohomes
+    land B8A860 A89A54 BCA870
+    verge B87A4A
+    ranges 6A7058 98A0B8 7
+    hills 16 6 5
+    drive 4 0.6 1.0 6
+    bends 0.2 0.18 0.18
+    gantries 2500
+    posts 30
+    bridges 0.05 BEAM
+    scatter AM_FENCE_WILD 0.12 7 7.3 1 1
+    p EUCALYPTUS 0.08 18 180 0.8 1.3
+    p SHEEP 0.02 22 140
+    p GRASS_TUFT 0.3 18 70 1 1.6
+    c C8B460
+    p BOULDER 0.012 24 130
+    p WIND_PUMP 0.004 40 160
+    p HAYBALE 0.008 22 90
+    landmark AM_AU_REST 20 22
+    once 3
+    landmark WIND_FARM 160 320
+    once 2
+
+place MW_AU_PAC | PACIFIC MOTORWAY | AUSTRALIA | NOON | QUEENSLAND
+    nohomes
+    land 5E9A40 8A6A3A 6AA04A
+    ranges 3A6A48 7A9AB0 9
+    hills 10 4 4
+    drive 4 1.7 0.98 6
+    bends 0.2 0.18 0.15
+    gantries 1000
+    lamps 45
+    posts 0
+    bridges 0.1 BEAM
+    p EUCALYPTUS 0.16 18 130
+    p PALM 0.03 18 80
+    p HOUSE 0.012 45 140
+    c F2F0E8 7A3A30
+    p GLASS_TOWER 0.008 180 320
+    c 8AB0C0
+    landmark AM_AU_REST 20 22
+    once 1
+    landmark AM_WAREHOUSE 30 60
+    once 3
+    landmark AM_SKYLINE 280 380
+    once 1
+
+place MW_NZ_SOUTHERN | SOUTHERN MOTORWAY | NEW ZEALAND | RAIN | AUCKLAND
+    nohomes
+    island NORTH ISLAND
+    rain 0.12
+    land 5AA040 4E9438 66A84C
+    ranges 3A6A48 7A90A8 8
+    hills 22 9 8
+    drive 4 1.5 0.95 6
+    bends 0.3 0.28 0.22
+    gantries 1100
+    posts 30
+    bridges 0.1 BEAM
+    scatter AM_FENCE_WILD 0.1 7 7.3 1 1
+    p SHEEP 0.04 22 140
+    p COW 0.015 24 140
+    p TREE_FERN 0.05 18 80
+    p BROADLEAF 0.04 20 140
+    c 3A6A34
+    p CYPRESS 0.012 30 140
+    p HOUSE 0.006 50 140
+    c F2F0E8 9A3A30
+    landmark AM_AU_REST 20 22
+    once 1
+    landmark AM_WAREHOUSE 30 60
+    once 2
