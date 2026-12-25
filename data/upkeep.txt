@@ -191,3 +191,9 @@ fresh 78 | place:MERIDA, place:SAN_LUIS_POTOSI
 # The red earth roads of the frontier and the sand tracks of the dunes
 cars 60 0.4 | place:RONDONIA, JALAPAO
 cars 45 0.3 | place:JERICOACOARA, NATAL_DUNES, LENCOIS, CAPIVARA
+# --- Fill R10
+walls dust 0.3 | place:CHOLISTAN, place:SISTAN
+walls dust 0.12 | place:MINAB, place:KHUZESTAN
+walls damp 0.4 | place:LANKARAN
+walls dust 0.05 | place:KALASH, place:AJLOUN
+fresh 85 | place:AJLOUN

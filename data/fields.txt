@@ -543,3 +543,12 @@ place:BURYATIA | open | 150-300 | 150-300 | 0.2 | none
 place:AMUR | open | 300-600 | 300-600 | 0.75 | trees
 place:SIKHOTE_ALIN | patchwork | 40-90 | 60-140 | 0.2 | trees
 wild | place:KHAKASSIA
+
+# --- Fill R10
+place:POTOHAR                      | patchwork | 30-70   | 40-90   | 0.70 | bund
+place:KALASH                       | terraces  | 15-40   | 10-22   | 0.55 | wall
+place:KHUZESTAN                    | open      | 80-200  | 100-220 | 0.80 | ditch
+place:LORESTAN                     | patchwork | 40-90   | 50-120  | 0.45 | none
+place:MINAB                        | oasis     | 20-45   | 25-50   | 0.55 | wall
+place:AJLOUN                       | terraces  | 20-60   | 14-35   | 0.55 | wall
+place:LANKARAN                     | patchwork | 25-55   | 30-70   | 0.75 | trees

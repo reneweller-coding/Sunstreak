@@ -1258,3 +1258,14 @@ outfit region:BOLIVIA/SANTA CRUZ | traditional | 8 | f | longdress | hat:0.3 | b
 # --- Fill M07
 outfit region:MEXICO/CHIHUAHUA,COAHUILA | traditional | 30 | m | shirt trousers | cowboy:0.85 cap:0.1 | - | top=E8E4D8,5A8AA8,8A3A2A,3A3A44,C8A878 bottom=3A4A6A,2E3A52,8A7A5A head=E8D8B0,C8A870,4A3426
 outfit region:MEXICO/CHIHUAHUA,COAHUILA | traditional | 6 | f | shirt trousers | cowboy:0.5 | bag:0.15 | top=E8E4D8,C8302A,5A8AA8 bottom=3A4A6A,2E3A52 head=E8D8B0,C8A870
+# --- Fill R10
+outfit region:IRAN/KHUZESTAN | traditional | 45 | m | robe | keffiyeh:0.8 | - | top=ECE8DC,8A8A90,6A5A4A accent=2A2A30 head=E8E4D8,2A2A30
+outfit region:IRAN/KHUZESTAN | traditional | 60 | f | longdress shawl | headscarf:1.0 | basket:0.15 | top=1E1E24,2A1A2A,3A2A4A accent=17151A head=17151A
+outfit region:IRAN/LORESTAN | traditional | 45 | m | coat trousers sash | fez:0.8 | stick:0.2 | top=E8E0CC,8A8070,3A3430 bottom=17151A,1E1C22 accent=8A3A2A,D8A030 head=2A2420,6A5030
+outfit region:IRAN/LORESTAN | traditional | 60 | f | longdress vest | headscarf:1.0 | bundle:0.1 | top=8A1E3A,1A6A5A,2A3A8A,6A2A6A accent=17151A,C8A030 head=D83A2A,E8A030,2A6A4A
+outfit region:IRAN/SISTAN AND BALUCHESTAN | traditional | 65 | m | tunic trousers vest | turban:0.8 | - | top=F0E8D4,E8E4D8,C8D8E8 bottom=F0E8D4,E8E4D8 accent=17151A,4A3A2A head=F0ECE0,D8D0C0
+outfit region:IRAN/SISTAN AND BALUCHESTAN | traditional | 75 | f | longdress shawl | headscarf:1.0 | jar:0.1 | top=1A2A4A,8A2A28,2A5A4A accent=17151A,E8D8B0 head=B8242A,17151A,1A5A7A
+outfit region:JORDAN/AJLOUN | traditional | 25 | m | robe | keffiyeh:0.9 | - | top=ECE8DC,6A5A4A,8A8A90 accent=2A2A30 head=C83A2A,E8E4D8
+outfit region:JORDAN/AJLOUN | traditional | 25 | f | longdress shawl | headscarf:0.95 | bag:0.1 | top=2A1A22,3A2A3A,1E2438 accent=A8282A head=E8E4D8,D8D0C0
+outfit region:AZERBAIJAN/LANKARAN | traditional | 25 | f | shirt longskirt vest | headscarf:0.95 | basket:0.3 | top=B8384A,3A6A8A,E8D8A0 bottom=2A3A6A,6A2A3A,3A5A3A accent=17151A,8A2A2A head=F0E8D0,D8402A,2A8A9A
+outfit region:AZERBAIJAN/LANKARAN | traditional | 20 | m | jacket trousers | flatcap:0.7 | - | top=3A3A42,5A4A3A,4A5A4A bottom=2A2A30,3A4A6A head=4A4238,2A2A30

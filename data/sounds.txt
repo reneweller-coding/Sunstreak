@@ -451,3 +451,9 @@ parrots        | place:COPAN, place:MAYAN_JUNGLE | village,field | dawn,day,dusk
 desert_wind    | place:ELQUI, place:CARACOLES, place:TORRES_DEL_PAINE | any | any | 0.20 | 0.45 | 300
 frogs          | place:CLOUD_FOREST, place:CANO_CRISTALES | village,field | dusk,night | 0.30 | 0.40 | 180
 andean_flute   | place:LAS_LAJAS | village,field | day,dusk | 0.20 | 0.45 | 250
+
+# --- Fill R10
+desert_wind    | place:CHOLISTAN, place:SISTAN | field,village | any | 0.5 | 0.5 | 300
+sheep_bells    | place:LORESTAN, place:KALASH, place:AJLOUN | village,field | dawn,day,dusk | 0.4 | 0.45 | 180
+market         | place:MINAB | village | day | 0.35 | 0.45 | 200
+frogs          | place:LANKARAN, place:KHUZESTAN | village,field | dusk,night | 0.5 | 0.4 | 180

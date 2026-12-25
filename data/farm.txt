@@ -342,3 +342,7 @@ MATS_RICE | place:BARIND | all | any | 0.08 | edge
 HERD_BUFFALO | place:AWADH | all | any | 0.08 | edge
 HERD_ZEBU | place:VIDARBHA, place:MALWA | all | any | 0.06 | edge
 MATS_CHILLI | place:MALWA, place:VIDARBHA | 1-4 | any | 0.08 | edge
+
+# --- Fill R10
+HERD_BUFFALO | place:KHUZESTAN | all | any | 0.07 | edge
+HERD_AWASSI | place:LORESTAN | all | any | 0.07 | edge
