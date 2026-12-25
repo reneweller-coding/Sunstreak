@@ -1,0 +1,274 @@
+# Street lamps of the lands of Asia, beside those of 97-street-lamps.txt (data/streetscape.txt says where they stand).
+# The post stands at the origin, +x points over the road; the lamp's light is key colour C and "glow"; its x is the
+# "reach" of the lamp's line in streetscape.txt. At most 260 triangles each.
+
+# China: the plain tall lamp of the new avenues, a long arm over the road and a short one over the pavement.
+shape LAMP_CN_DOUBLE
+    cyl 0 0 0 0.3 0.22 0.7 6 8a9096
+    cyl 0 0.7 0 0.15 0.08 8.4 6 dfe2e4
+    tube 0 8.6 0 1.3 9.5 0 0.055 4 dfe2e4
+    tube 1.3 9.5 0 2.6 9.5 0 0.05 4 dfe2e4
+    tube 0 7.6 0 -0.9 8.4 0 0.045 4 dfe2e4
+    box 2.85 9.45 0 0.4 0.09 0.16 b8bec4
+    box 2.85 9.35 0 0.3 0.02 0.12 C glow
+    box -1.05 8.35 0 0.25 0.07 0.12 b8bec4
+    box -1.05 8.27 0 0.18 0.02 0.09 C glow
+    spire 0 9.1 0 0.1 0.6 4 c23a2c
+
+# China: a cluster of white globes like magnolia buds round a silver post.
+shape LAMP_CN_GLOBES
+    cyl 0 0 0 0.26 0.16 0.6 6 9a8e72
+    cyl 0 0.6 0 0.11 0.07 5.4 6 c8c4b8
+    blob 0 6.55 0 0.26 0.34 0.26 C glow
+    ring 4 0 45
+    tube 0 5.1 0 0.75 5.6 0 0.035 3 c8c4b8
+    ring 4 0 45
+    tbox 0.75 5.55 0 0.07 0.07 0.75 5.85 0 0.17 0.17 C glow
+    ring 4 0 45
+    spire 0.75 5.85 0 0.24 0.34 4 C glow
+
+# China: a post jointed like bamboo, dark green, its arm bent over like a cane with a lantern hanging from the tip.
+shape LAMP_CN_BAMBOO
+    cyl 0 0 0 0.24 0.18 0.4 6 4a4438
+    cyl 0 0.4 0 0.12 0.11 1.5 6 3c6a44
+    cyl 0 1.9 0 0.14 0.14 0.09 6 c8b868
+    cyl 0 1.99 0 0.11 0.1 1.5 6 3c6a44
+    cyl 0 3.49 0 0.13 0.13 0.09 6 c8b868
+    cyl 0 3.58 0 0.1 0.09 1.5 6 3c6a44
+    cyl 0 5.08 0 0.12 0.12 0.09 6 c8b868
+    tube 0 5.1 0 0.3 6.1 0 0.07 4 3c6a44
+    tube 0.3 6.1 0 0.9 6.5 0 0.055 4 3c6a44
+    tube 0.9 6.5 0 1.45 6.25 0 0.045 4 3c6a44
+    tube 1.45 6.25 0 1.45 5.95 0 0.015 3 2a2a26
+    tbox 1.45 5.4 0 0.2 0.2 1.45 5.95 0 0.14 0.14 C glow
+    box 1.45 6.0 0 0.2 0.05 0.2 3c6a44
+    box 1.45 5.36 0 0.22 0.04 0.22 3c6a44
+    tri 0.35 6.15 0 0.1 6.75 0.25 0.55 6.55 0.1 4e8a4c
+    tri 0.35 6.15 0 0.55 6.55 0.1 0.1 6.75 0.25 4e8a4c
+
+# The dry north-west: a lamp that feeds itself, a tilted panel and a little wind wheel over it.
+shape LAMP_CN_SOLAR
+    cyl 0 0 0 0.24 0.18 0.5 6 9a8064
+    cyl 0 0.5 0 0.11 0.08 6.6 6 e4e4de
+    tube 0 6.3 0 1.0 6.9 0 0.05 4 e4e4de
+    tube 1.0 6.9 0 1.8 6.9 0 0.045 4 e4e4de
+    box 2.05 6.86 0 0.36 0.08 0.17 5a6066
+    box 2.05 6.77 0 0.27 0.02 0.12 C glow
+    quad -0.75 6.9 -0.7 0.35 7.6 -0.7 0.35 7.6 0.7 -0.75 6.9 0.7 1c2c58 shiny
+    quad -0.75 6.9 0.7 0.35 7.6 0.7 0.35 7.6 -0.7 -0.75 6.9 -0.7 8a9096
+    tube 0 7.1 0 0 8.4 0 0.04 4 e4e4de
+    part turn 0.12 8.4 0 1 0 0 40 wind
+    tube 0.12 8.4 0 0.12 9.1 0 0.035 3 f0f0ea
+    tube 0.12 8.4 0 0.12 8.05 0.6 0.035 3 f0f0ea
+    tube 0.12 8.4 0 0.12 8.05 -0.6 0.035 3 f0f0ea
+    end
+    box 0.06 8.4 0 0.1 0.08 0.08 c8402c
+
+# The north-east: a stout post carrying a tall crystal of ice-blue glass between two smaller ones.
+shape LAMP_CN_ICE
+    cyl 0 0 0 0.32 0.2 0.8 6 5a6a7a
+    cyl 0 0.8 0 0.12 0.09 4.6 6 6c8098
+    tbox 0 5.4 0 0.14 0.14 0 6.2 0 0.3 0.3 C glow
+    tbox 0 6.2 0 0.3 0.3 0 6.55 0 0.08 0.08 a8d8f0 glow
+    spire 0 6.55 0 0.1 0.6 4 e8f4fc
+    mirror
+    tube 0 4.4 0 0 4.9 0.75 0.04 3 6c8098
+    mirror
+    tbox 0 4.9 0.75 0.1 0.1 0 5.45 0.75 0.2 0.2 C glow
+    mirror
+    spire 0 5.45 0.75 0.2 0.45 4 a8d8f0
+
+# The south coast: a white post under two curved wings like a sail, the lamp beneath the longer one.
+shape LAMP_CN_WING
+    cyl 0 0 0 0.26 0.18 0.5 6 7a8a90
+    cyl 0 0.5 0 0.13 0.08 7.4 6 f0f0ec
+    tube 0 7.9 0 0.9 8.7 0 0.07 4 f0f0ec
+    tube 0.9 8.7 0 2.0 8.75 0 0.06 4 f0f0ec
+    tube 0 6.6 0 1.6 8.65 0 0.025 3 f0f0ec
+    quad 0.6 8.6 -0.1 1.9 8.8 -0.45 2.7 8.55 0 1.9 8.8 0.45 2a90b0
+    quad 0.6 8.6 -0.1 1.9 8.8 0.45 2.7 8.55 0 1.9 8.8 -0.45 f0f0ec
+    box 2.15 8.6 0 0.28 0.05 0.13 C glow
+    tri 0 7.6 0 -1.1 9.0 0 0 8.4 0 2a90b0
+    tri 0 7.6 0 0 8.4 0 -1.1 9.0 0 2a90b0
+
+# India, the north-west: a galvanised swan neck over the road, its foot painted in yellow and black.
+shape LAMP_IN_SWAN
+    cyl 0 0 0 0.22 0.19 0.45 6 e8c030
+    cyl 0 0.45 0 0.19 0.17 0.45 6 222224
+    cyl 0 0.9 0 0.17 0.15 0.45 6 e8c030
+    cyl 0 1.35 0 0.13 0.09 6.1 6 b0b4b8
+    tube 0 7.45 0 0.35 8.3 0 0.07 4 b0b4b8
+    tube 0.35 8.3 0 1.2 8.75 0 0.06 4 b0b4b8
+    tube 1.2 8.75 0 2.2 8.6 0 0.055 4 b0b4b8
+    tbox 2.45 8.35 0 0.38 0.2 2.45 8.58 0 0.3 0.12 8a9096
+    box 2.45 8.33 0 0.3 0.02 0.15 C glow
+
+# India, the east: a blue and white post with three lanterns in a fan.
+shape LAMP_IN_TRIDENT
+    cyl 0 0 0 0.24 0.18 0.6 6 2858a8
+    cyl 0 0.6 0 0.11 0.1 1.2 6 f0f0ea
+    cyl 0 1.8 0 0.1 0.095 1.2 6 2858a8
+    cyl 0 3.0 0 0.095 0.09 1.2 6 f0f0ea
+    cyl 0 4.2 0 0.09 0.08 1.2 6 2858a8
+    tbox 0 5.75 0 0.12 0.12 0 6.2 0 0.24 0.24 C glow
+    spire 0 6.2 0 0.3 0.28 4 2858a8
+    tube 0 5.4 0 0 5.75 0 0.04 3 f0f0ea
+    mirror
+    tube 0 4.9 0 0 5.25 0.75 0.04 3 f0f0ea
+    mirror
+    tbox 0 5.25 0.75 0.1 0.1 0 5.65 0.75 0.21 0.21 C glow
+    mirror
+    spire 0 5.65 0.75 0.27 0.25 4 2858a8
+
+# India, the south: a green post with two tube lamps, one over the road and one over the footway, under a small crown.
+shape LAMP_IN_CROSS
+    cyl 0 0 0 0.22 0.2 0.9 6 d8d0b8
+    cyl 0 0.9 0 0.12 0.09 5.9 6 3a6a50
+    tube 0 6.2 0 1.6 6.9 0 0.045 4 3a6a50
+    tube 0 6.2 0 -1.0 6.65 0 0.04 4 3a6a50
+    box 1.95 6.93 0 0.62 0.06 0.09 7a8088
+    tube 1.4 6.83 0 2.5 6.83 0 0.05 4 C glow
+    box -1.2 6.67 0 0.42 0.05 0.08 7a8088
+    tube -1.55 6.58 0 -0.85 6.58 0 0.045 4 C glow
+    cyl 0 6.8 0 0.18 0.18 0.12 6 d8b040
+    spire 0 6.92 0 0.16 0.55 6 d8b040
+
+# Indonesia: a dark post with two curling arms like young fronds, a lamp hanging from each.
+shape LAMP_ID_FRONDS
+    cyl 0 0 0 0.26 0.18 0.6 6 3a3430
+    cyl 0 0.6 0 0.11 0.08 5.2 6 4a3c30
+    spire 0 6.9 0 0.14 0.6 4 c89838
+    cyl 0 5.8 0 0.06 0.05 1.1 4 4a3c30
+    mirrorx
+    tube 0 5.6 0 0.6 6.45 0 0.045 4 4a3c30
+    mirrorx
+    tube 0.6 6.45 0 1.15 6.4 0 0.04 4 4a3c30
+    mirrorx
+    tube 1.15 6.4 0 1.25 6.05 0 0.035 3 4a3c30
+    mirrorx
+    tube 0.55 6.4 0 0.45 6.05 0 0.02 3 c89838
+    mirrorx
+    tbox 1.25 5.55 0 0.12 0.12 1.25 6.05 0 0.24 0.24 C glow
+
+# Vietnam: a slim pale post, two arms drooping like bell flowers with a shade over each lamp.
+shape LAMP_VN_BELLS
+    cyl 0 0 0 0.22 0.16 0.5 6 6a7a6a
+    cyl 0 0.5 0 0.1 0.07 6.3 6 9ab0a0
+    tube 0 6.8 0 0.55 7.45 0 0.04 4 9ab0a0
+    tube 0.55 7.45 0 1.35 7.2 0 0.035 4 9ab0a0
+    spire 1.35 6.8 0 0.36 0.42 6 3a7a68
+    tbox 1.35 6.62 0 0.1 0.1 1.35 6.82 0 0.17 0.17 C glow
+    tube 0 5.6 0 -0.5 6.2 0 0.035 3 9ab0a0
+    tube -0.5 6.2 0 -0.95 5.95 0 0.03 3 9ab0a0
+    spire -0.95 5.6 0 0.29 0.34 6 3a7a68
+    tbox -0.95 5.44 0 0.08 0.08 -0.95 5.62 0 0.13 0.13 C glow
+    blob 0 6.95 0 0.09 0.18 0.09 d8b860 shiny
+
+# Thailand: a red post under a gilded roof of two tiers, a lantern on each side.
+shape LAMP_TH_PAVILION
+    cyl 0 0 0 0.28 0.2 0.7 6 c9a13c shiny
+    cyl 0 0.7 0 0.12 0.09 4.8 6 8a2a20
+    tbox 0 5.5 0 0.7 0.3 0 5.9 0 0.12 0.08 c9a13c shiny
+    tbox 0 5.88 0 0.4 0.22 0 6.35 0 0.06 0.05 c9a13c shiny
+    spire 0 6.3 0 0.08 0.75 4 e2bc52 shiny
+    mirrorx
+    tri 0.62 5.55 0 0.95 6.0 0 0.45 5.7 0 e2bc52 shiny
+    mirrorx
+    tri 0.62 5.55 0 0.45 5.7 0 0.95 6.0 0 e2bc52 shiny
+    mirrorx
+    tube 0.5 5.55 0 0.5 5.3 0 0.02 3 c9a13c
+    mirrorx
+    tbox 0.5 4.8 0 0.12 0.12 0.5 5.3 0 0.2 0.2 C glow
+    mirrorx
+    box 0.5 4.76 0 0.14 0.04 0.14 c9a13c shiny
+
+# The Philippines: three lanterns of pale shell, each a six-sided star-like drum, on a black post.
+shape LAMP_PH_CAPIZ
+    cyl 0 0 0 0.25 0.17 0.5 6 1e2420
+    cyl 0 0.5 0 0.1 0.075 4.3 6 26302a
+    tube -0.7 4.55 0 0.7 4.55 0 0.035 4 26302a
+    cyl 0 4.8 0 0.04 0.04 0.45 4 26302a
+    cyl 0 5.25 0 0.14 0.34 0.22 6 C glow
+    cyl 0 5.47 0 0.34 0.14 0.22 6 C glow
+    spire 0 5.69 0 0.18 0.22 6 c8a050
+    mirrorx
+    cyl 0.7 4.58 0 0.11 0.26 0.18 6 C glow
+    mirrorx
+    cyl 0.7 4.76 0 0.26 0.11 0.18 6 C glow
+    mirrorx
+    spire 0.7 4.94 0 0.14 0.18 6 c8a050
+
+# Malaysia: a white post with a red five-petalled flower under its two arms.
+shape LAMP_MY_FLOWER
+    cyl 0 0 0 0.26 0.18 0.6 6 2a6a58
+    cyl 0 0.6 0 0.11 0.08 6.6 6 ece8dc
+    tube 0 7.0 0 1.0 7.6 0 0.05 4 ece8dc
+    tube 1.0 7.6 0 1.8 7.45 0 0.045 4 ece8dc
+    tube 0 6.6 0 -0.8 7.1 0 0.04 4 ece8dc
+    tbox 1.95 7.2 0 0.3 0.2 1.95 7.45 0 0.16 0.1 2a6a58
+    box 1.95 7.18 0 0.23 0.02 0.15 C glow
+    tbox -0.9 6.85 0 0.24 0.16 -0.9 7.1 0 0.12 0.08 2a6a58
+    box -0.9 6.83 0 0.18 0.02 0.12 C glow
+    at 0 7.65 0
+    vring 5 0.2 0
+    box 0 0 0 0.04 0.2 0.11 d8304c
+    box 0 0 0 0.06 0.1 0.1 f0c830
+    at 0 0 0
+
+# Pakistan: a heritage post of dark green and gilt with a pair of hanging lanterns.
+shape LAMP_PK_PAIR
+    cyl 0 0 0 0.3 0.2 0.8 6 1e3a30
+    cyl 0 0.8 0 0.13 0.09 4.6 6 24483a
+    blob 0 2.6 0 0.17 0.14 0.17 c8a040 shiny
+    tube -0.9 5.2 0 0.9 5.2 0 0.04 4 24483a
+    cyl 0 5.4 0 0.09 0.06 0.5 4 24483a
+    spire 0 5.9 0 0.22 0.3 6 c8a040 shiny
+    spire 0 6.18 0 0.05 0.35 4 c8a040
+    mirrorx
+    tube 0 4.4 0 0.7 5.2 0 0.025 3 c8a040
+    mirrorx
+    tube 0.85 5.2 0 0.85 5.0 0 0.02 3 c8a040
+    mirrorx
+    tbox 0.85 4.45 0 0.13 0.13 0.85 4.95 0 0.22 0.22 C glow
+    mirrorx
+    spire 0.85 4.95 0 0.27 0.2 6 24483a
+
+# Iran: a turquoise post with a tall eight-sided lantern under a pointed cap.
+shape LAMP_IR_LANTERN
+    cyl 0 0 0 0.3 0.2 0.6 8 b89a6c
+    cyl 0 0.6 0 0.12 0.08 4.4 8 2c98a0
+    cyl 0 5.0 0 0.2 0.2 0.12 8 c8a850 shiny
+    cyl 0 5.12 0 0.18 0.3 0.8 8 C glow
+    cyl 0 5.92 0 0.36 0.36 0.1 8 2c98a0
+    spire 0 6.02 0 0.3 0.6 8 2c98a0
+    spire 0 6.55 0 0.05 0.35 4 c8a850
+    mirror
+    tube 0 3.8 0 0 4.7 0.45 0.025 3 c8a850
+    mirror
+    tube 0 4.7 0.45 0 5.05 0.18 0.025 3 c8a850
+
+# Turkey: a slim dark post that opens into a tulip of glass.
+shape LAMP_TR_TULIP
+    cyl 0 0 0 0.25 0.16 0.6 6 2a3440
+    cyl 0 0.6 0 0.1 0.07 5.0 6 34424e
+    cyl 0 5.6 0 0.1 0.28 0.3 6 34424e
+    cyl 0 5.9 0 0.2 0.3 0.6 6 C glow
+    ring 6 0.26
+    tri 0 5.85 -0.15 0.1 6.75 0 0 5.85 0.15 c83c40
+    ring 6 0.26
+    tri 0 5.85 0.15 0.1 6.75 0 0 5.85 -0.15 c83c40
+    spire 0 6.5 0 0.12 0.3 6 34424e
+
+# Saudi Arabia: a bronze post whose crown of arching ribs carries the lamp like the head of a date palm.
+shape LAMP_SA_PALM
+    cyl 0 0 0 0.3 0.22 0.8 6 b09468
+    cyl 0 0.8 0 0.15 0.11 7.0 6 8a6a44
+    ring 6 0
+    tube 0 7.7 0 0.8 8.5 0 0.04 3 a88450
+    ring 6 0
+    tube 0.8 8.5 0 1.45 8.05 0 0.03 3 a88450
+    cyl 0 7.8 0 0.22 0.22 0.5 6 c89838 shiny
+    spire 0 8.3 0 0.2 0.4 6 a88450
+    tube 0 6.9 0 1.6 7.5 0 0.04 4 8a6a44
+    tbox 1.85 7.3 0 0.16 0.16 1.85 7.55 0 0.3 0.3 a88450
+    box 1.85 7.27 0 0.16 0.03 0.16 C glow
