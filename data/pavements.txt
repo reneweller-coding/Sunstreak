@@ -464,3 +464,8 @@ SLABS    | place:ATHENS         | D8D2C4 ACA698 | size=0.6
 WAVES    | place:LISBON | E8E4D8 3A3A3E | size=0.9
 TILES    | place:BARCELONA | B8B4AC A8A49C | size=0.6
 SETTS    | place:MADRID, place:SANTIAGO | C0B8A8 A89E8C | size=0.5
+
+# --- Fill M23
+BRICK    | place:MULTAN, place:BAHAWALPUR, place:FAISALABAD | A8684A 84503A | size=0.25
+SLABS    | place:QUETTA | 9A9890 7A7870 | size=0.6
+TILES    | place:SARGODHA | C4B498 A09078 | size=0.5

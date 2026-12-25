@@ -279,3 +279,7 @@ place:NASSAU | harbour | rail=painted paint=F0A0A8 tree=palm boats=CANAL_SLOOP,P
 # Capitals T
 place:MANAGUA    | malecon | rail=painted paint=F0F0E8 tree=palm boats=PANGA_BOAT
 place:GEORGETOWN | canal   | wall=8A6A58 coping=E8E4D8 canal=20 tree=palm boats=GIANT_WATER_LILIES
+
+# --- Fill M23
+place:CHITTAGONG  | harbour   | boats=HARBOUR_SAMPAN,NOUKA_BOAT,HARBOUR_SAMPAN tree=palm
+place:KHULNA      | riverside | tree=palm boats=NOUKA_BOAT,HARBOUR_SAMPAN,NOUKA_BOAT

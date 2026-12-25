@@ -375,3 +375,7 @@ tropical_birds | place:NAIROBI, place:LILONGWE, place:GITEGA | town | dawn | 0.1
 # --- Detail 10
 market   | place:MARRAKECH, place:KAMPALA, place:LAGOS, place:CAIRO, place:FEZ | town | day,dusk | 0.20 | 0.45 | 200
 seagulls | place:ESSAOUIRA, place:CASABLANCA, place:MAPUTO, place:CAPE_TOWN | town,coast | dawn,day | 0.12 | 0.35 | 300
+
+# --- Fill M23
+ship_horn      | place:CHITTAGONG | town | any | 0.12 | 0.45 | 900
+ship_horn      | place:KHULNA | town | any | 0.08 | 0.35 | 700

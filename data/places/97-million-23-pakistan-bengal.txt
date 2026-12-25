@@ -4,139 +4,289 @@ place FAISALABAD | FAISALABAD | PAKISTAN | NIGHT | PUNJAB
     local فیصل آباد
     town
     land 7E9258 748850 88946A
+    fog 0.0011 D8CCB4
+    water 6A7A58 0.8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c D8B890 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
+    p FLAT_HOUSE 0.05 16 70
+    c E0D0B0 8A6A50
+    pastel
+    p BROADLEAF 0.07 3 40
     c 5E9440
+    p PALM 0.015 5 40
+    scatter RG_QINGQI 0.012 1 6
+    scatter CHAI_STALL 0.008 2 10
+    scatter MARKET_STALL 0.006 3 12
+    scatter CLAY_POT_STALL 0.003 3 14
+    landmark FL_FSD_CLOCK_TOWER 16 24
+    landmark FL_FSD_QAISERY_GATE 14 20
+    landmark FL_FSD_GUMTI 22 34
 
 place GUJRANWALA | GUJRANWALA | PAKISTAN | MORNING | PUNJAB
     local گوجرانوالہ
     town
     land 7E9258 748850 88946A
+    fog 0.0012 DCD0B8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C87858 9A5A3A
+    pastel
+    p FLAT_HOUSE 0.05 16 70
+    c E0CCA8 8A6A50
     pastel
     p BROADLEAF 0.05 3 40
     c 5E9440
+    p EUCALYPTUS 0.012 20 120
+    scatter RG_QINGQI 0.012 1 6
+    scatter CHAI_STALL 0.008 2 10
+    scatter MARKET_STALL 0.005 3 12
+    scatter DONKEY_CART 0.002 4 20
+    landmark FL_GUJ_CLOCK 16 24
+    landmark FL_GUJ_BARADARI 26 40
+    landmark FL_GUJ_AKHARA 14 22
 
 place MULTAN | MULTAN | PAKISTAN | DESERT | PUNJAB
     local ملتان
     town
     land C2A574 B89A68 CCB080
+    fog 0.0011 E0CCA4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C89468 8A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.05 16 70
+    c D8BC90 8A6A48
+    pastel
+    p DATE_PALM 0.06 3 40
+    p BROADLEAF 0.025 5 60
+    c 4E8038
+    scatter RG_QINGQI 0.009 1 6
+    scatter CHAI_STALL 0.006 2 10
+    scatter CLAY_POT_STALL 0.006 3 14
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_MUL_RUKN_TOMB 40 56
+    landmark FL_MUL_GHANTA_GHAR 22 30
+    landmark FL_MUL_HARAM_GATE 14 20
 
 place SARGODHA | SARGODHA | PAKISTAN | HAZE | PUNJAB
     local سرگودھا
     town
     land 7E9258 748850 88946A
+    fog 0.0010 DCD4BC
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 40
+    c E4D4B4 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.05 14 60
+    c E8DCC0 8A6A50
+    pastel
+    p BROADLEAF 0.09 3 40
+    c 3E7A30
+    p BUSH 0.03 6 50
+    c 2E6A28
+    p EUCALYPTUS 0.01 20 120
+    scatter RG_QINGQI 0.008 1 6
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.005 3 12
+    scatter FL_SGD_KINNOW 0.005 3 16
+    landmark FL_SGD_CLOCK 14 20
+    landmark FL_SGD_GOL_MOSQUE 26 38
+    landmark FL_SGD_UNIVERSITY 30 46
 
 place SIALKOT | SIALKOT | PAKISTAN | NOON | PUNJAB
     local سیالکوٹ
     town
     land 7E9258 748850 88946A
+    fog 0.0008 D8D8CC
+    ranges 6A7C8A B0C0D0 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c D0A078 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.05 16 70
+    c E8E0D0 8A6A50
+    pastel
+    p BROADLEAF 0.07 3 40
+    c 4E8C3A
+    p POPLAR 0.012 14 90
+    scatter RG_QINGQI 0.008 1 6
+    scatter CHAI_STALL 0.008 2 10
+    scatter MARKET_STALL 0.005 3 12
+    scatter ROADSIDE_DHABA 0.001 6 20
+    landmark FL_SKT_CLOCK 16 24
+    landmark FL_SKT_IQBAL_MANZIL 12 16
+    landmark FL_SKT_FOOTBALL 24 32
 
 place BAHAWALPUR | BAHAWALPUR | PAKISTAN | DESERT | PUNJAB
     local بہاولپور
     town
     land C2A574 B89A68 CCB080
+    fog 0.0009 E4D4B0
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 40
+    c E0C490 9A6A40
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 16 70
+    c E4CCA0 8A6A48
+    pastel
+    p DATE_PALM 0.04 3 40
+    p PALM 0.02 4 30
+    p BROADLEAF 0.025 5 60
+    c 5A8838
+    p SHRUB 0.02 10 90
+    c 8A9250
+    scatter RG_QINGQI 0.007 1 6
+    scatter CHAI_STALL 0.006 2 10
+    scatter CLAY_POT_STALL 0.004 3 14
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_BWP_NOOR_MAHAL 38 52
+    landmark FL_BWP_DARBAR_MAHAL 34 48
+    landmark FL_BWP_FARID_GATE 14 20
 
 place HYDERABAD_SINDH | HYDERABAD SINDH | PAKISTAN | DESERT | SINDH
     local حیدرآباد
     town
     land C2A574 B89A68 CCB080
+    fog 0.0010 E4D0A8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.21 4 40
+    c E0CCA8 8A6A48
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.06 16 70
+    c D8C4A0 8A6A48
+    pastel
+    p PALM 0.05 3 40
+    p BROADLEAF 0.025 5 60
+    c 5A8838
+    scatter RG_QINGQI 0.012 1 6
+    scatter CHAI_STALL 0.008 2 10
+    scatter CLAY_POT_STALL 0.004 3 14
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_HYD_CLOCK 14 20
+    landmark FL_HYD_TALPUR_TOMB 36 50
+    landmark FL_HYD_PAKKA_QILA 26 36
 
 place QUETTA | QUETTA | PAKISTAN | DESERT | BALOCHISTAN
-    peak ridge 12 40 9 8A7060 F4F6FA 0.85
     local کوئٹہ
     town
-    land C2A574 B89A68 CCB080
+    peak ridge 12 40 9 8A7060 F4F6FA 0.85
+    ranges 8A6E5A B09A80 11
+    land B49A72 A88E68 C0A680
+    hills 14 4 3
+    fog 0.0005 D0D4DC
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.17 4 40
+    c C0A888 8A3A2A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 16 70
+    c B8A48C 6A7A6A
+    pastel
+    p POPLAR 0.05 4 50
+    p PINE 0.012 6 60
+    c 3A5A3A
+    p ROCK 0.012 30 140
+    c 8A7460
+    p SHRUB 0.015 14 90
+    c 7A8058
+    scatter RG_QINGQI 0.003 1 6
+    scatter CHAI_STALL 0.007 2 10
+    scatter MARKET_STALL 0.006 3 12
+    scatter FL_QUE_SAJJI 0.003 4 14
+    landmark FL_QUE_ASSEMBLY 32 44
+    landmark FL_QUE_HANNA_LAKE 30 40
+    landmark FL_QUE_FRUIT_MARKET 12 18
 
-place CHITTAGONG | CHITTAGONG | BANGLADESH | NIGHT
+place CHITTAGONG | CHITTAGONG | BANGLADESH | NIGHT | CHITTAGONG
     local চট্টগ্রাম
     town
-    land 7E9258 748850 88946A
+    sky 90AAC4 E4DCC8
+    land 4E8440 46783A 5E904C
+    hills 16 6 4
+    fog 0.0014 C8CCC4
+    sea 1 0 -4
+    water 5A6A58 0.8
+    silt 0.4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.2 4 36
+    c D8D0BC A4503C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.07 16 60
+    c C8DCD0 9A4432
+    pastel
+    p GLASS_TOWER 0.006 60 200
+    c 8AA8B8
+    p JUNGLE_TREE 0.04 20 120
+    c 2E6A2C
+    p PALM 0.05 4 40
+    p BROADLEAF 0.06 3 50
+    c 3E8034
+    scatter AUTO_RICKSHAW 0.014 1 6
+    scatter CYCLE_RICKSHAW 0.014 1 5
+    scatter CHAI_STALL 0.008 2 10
+    scatter NOUKA_BOAT 0.006 12 50
+    scatter PAAN_KIOSK 0.004 2 8
+    landmark FL_CTG_COURT 40 54
+    landmark FL_CTG_CHANDANPURA 14 20
+    landmark FL_CTG_PORT_CRANES 44 60
 
-place KHULNA | KHULNA | BANGLADESH | MORNING
+place KHULNA | KHULNA | BANGLADESH | MORNING | KHULNA
     local খুলনা
     town
-    land 7E9258 748850 88946A
+    sky 90AAC4 E4DCC8
+    land 4E8440 46783A 5E904C
+    fog 0.0012 D4D4C4
+    sea 0 0.3 -2.5
+    fresh
+    water 6A6A48 0.75
+    silt 0.5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 36
+    c E0D8B8 8A9298
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 16 60
+    c C8DCD0 8A9298
+    pastel
+    p PALM 0.08 3 40
+    p BANANA 0.04 8 45
+    p BROADLEAF 0.08 3 45
+    c 3E8034
+    scatter CYCLE_RICKSHAW 0.04 1 5
+    scatter CHAI_STALL 0.008 2 10
+    scatter NOUKA_BOAT 0.01 10 50
+    scatter PAAN_KIOSK 0.004 2 8
+    scatter FL_KHL_GOLPATA 0.003 3 14
+    landmark FL_KHL_LAUNCH_GHAT 30 38
+    landmark FL_KHL_SHAHEED_MINAR 24 32
+    landmark FL_KHL_JUTE_MILL 30 44

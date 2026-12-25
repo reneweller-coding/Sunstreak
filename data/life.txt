@@ -314,3 +314,7 @@ anglers | place:SEPIK, place:SIARGAO, place:BATANES | water | any | 0.08
 boat_launch | place:SEPIK, place:SIARGAO | water | any | 0.10
 washing | place:SEPIK | water | any | 0.10 | fresh
 swimmers | place:SIARGAO | water | any | 0.08
+
+# --- Fill M23
+anglers | place:CHITTAGONG, place:KHULNA | water | any | 0.08
+boat_launch | place:KHULNA | water | any | 0.08

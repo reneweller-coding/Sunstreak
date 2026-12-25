@@ -106,3 +106,9 @@ walls damp 0.35 | place:SARAWAK, place:SEPIK
 walls dust 0.3 | place:MADURA, place:ILOCOS
 cars 60 0.35 | place:SEPIK, place:FLORES, place:SARAWAK
 fresh 80 | place:BATANES, place:SIARGAO
+
+# --- Fill M23
+walls dust 0.4 | place:MULTAN, place:BAHAWALPUR, place:QUETTA, place:HYDERABAD_SINDH
+walls soot 0.35 | place:FAISALABAD, place:GUJRANWALA
+walls damp 0.7 | place:CHITTAGONG, place:KHULNA
+fresh 80 | place:SARGODHA, place:SIALKOT
