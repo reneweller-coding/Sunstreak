@@ -312,3 +312,10 @@ fresh 75 | place:GQEBERHA, place:BENGUELA, place:BUJUMBURA
 walls damp 0.35 | place:HAIPHONG
 walls damp 0.4 | place:SEMARANG
 fresh 75 | place:BANDUNG, place:YOGYAKARTA_CITY, place:SURAKARTA
+
+# --- Fill R24
+walls dust 0.35 | place:CONCEPCION_PARAGUAY, place:RUPUNUNI, place:ALTO_PARANA
+walls dust 0.3 | place:PIURA
+walls damp 0.3 | place:PARIA
+fresh 85 | place:SANTANDER
+cars 60 0.35 | place:ALTO_PARANA, place:RUPUNUNI, place:CONCEPCION_PARAGUAY

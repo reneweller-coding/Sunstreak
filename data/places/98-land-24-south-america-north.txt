@@ -1,78 +1,267 @@
-# Regions of countries that had too few, skeletons of the tenth round.
+# Regions of countries that had too few, skeletons of the tenth round, filled by package R24
+# (data/landmarks/99zw-fill-R24.txt).
 
 place PARIA | PARIA PENINSULA | VENEZUELA | TROPICAL | SUCRE
     sea 1 0 -2
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    water 2A8A96 0.5
+    land 3E8434 387A2E 4C903A
+    verge A0663C
+    hills 22 9 6
+    ranges 2E5A34 6E9AA0 9
     drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.1
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.1 3 80
-    p FERN 0.12 1 20
+    bends 0.55 0.5 0.4
+    fields 0.08 3E7A30 4A8A34 36702E
+    cliffs right 70 45 jungle 2E5A28 6A5A4A gap 0.5
+    p JUNGLE_TREE 0.16 10 150
+    p PALM 0.11 6 90
+    p BANANA 0.05 7 55
+    p FERN 0.14 1 20
+    p FLOWER_BUSH 0.02 5 40
+    p HUT 0.022 10 60
+    scatter FL_PAR_COCOA_ROOF 0.006 9 18
+    scatter FL_PAR_CACAO_GROVE 0.008 9 22
+    scatter FL_PAR_PENERO 0.006 9 16
+    scatter FL_PAR_PELICANS 0.006 8 14
+    scatter FL_PAR_FISH_BENCH 0.004 8 11
+    scatter FL_PAR_BUCARE 0.008 11 22
+    landmark FL_PAR_CAPE 30 55
+    once 4
+    landmark FL_PAR_HACIENDA 16 30
+    once 2
+    landmark FL_PAR_BUCARE 12 30
+    once 4
+    landmark FL_PAR_COCOA_ROOF 9 13
+    once 3
+    landmark FL_PAR_PENERO 8 12
+    once 3
 
 place SANTANDER | SANTANDER CANYONS | COLOMBIA | GOLDEN | SANTANDER
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land A89A4C 9A8C42 B8A058
+    verge C08E4C
+    hills 36 18 12
+    ranges B0702E D4A068 12
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.65 0.6 0.55
+    fields 0.22 7A9440 B8883C 94A04A
+    cliffs both 90 75 strata A85828 CC8A44 gap 0.45
+    p SHRUB 0.14 3 80 0.4 1
+    c 7A8640
+    p CACTUS 0.02 8 90 0.5 0.9
+    p BROADLEAF 0.035 9 130
+    c 6E8A3A
+    p GRASS_TUFT 0.14 1 40
+    c B8A456
+    p HUT 0.022 10 60
+    scatter FL_SAN_FIQUE 0.008 8 18
+    scatter FL_SAN_TOBACCO 0.007 9 20
+    scatter FL_SAN_GOATS 0.007 9 18
+    scatter FL_SAN_BARRIGON 0.008 10 22
+    scatter FL_SAN_STONECUTTER 0.004 8 11
+    scatter FL_SAN_STONE_WALL 0.008 8 14
+    landmark FL_SAN_CANYON_WALL 35 70
+    once 5
+    landmark FL_SAN_CHAPEL 20 40
+    once 2
+    landmark FL_SAN_RAMP_STREET 11 18
+    once 3
+    landmark FL_SAN_BARRIGON 10 20
+    once 4
+    landmark FL_SAN_TOBACCO 9 14
+    once 2
 
 place CONCEPCION_PARAGUAY | CONCEPCION PLAINS | PARAGUAY | GOLDEN | CONCEPCION
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land A2A04C 949442 B0A856
+    verge B4482A
+    hills 5 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.2 B04A2A 8EA044 C0AC58
+    p GRASS_TUFT 0.32 1 60
+    c BCAC54
+    p PALM 0.02 12 160
+    p BROADLEAF 0.035 10 170
+    c 4E7A32
+    p SHRUB 0.05 6 90 0.4 0.9
+    c 6A8438
+    p RANCH_FENCE 0.2 5 5 1 1
+    p HUT 0.018 10 60
+    scatter FL_CPY_MBOCAYA 0.01 8 22
+    scatter FL_CPY_WHITE_CATTLE 0.008 9 22
+    scatter FL_CPY_CARRETA 0.005 8 12
+    scatter FL_CPY_FENCE 0.007 8 9
+    scatter FL_CPY_TERERE 0.005 9 14
+    scatter FL_CPY_LIME_KILN 0.003 10 18
+    landmark FL_CPY_LIME_HILLS 45 90
+    once 4
+    landmark FL_CPY_CORRAL 14 28
+    once 2
+    landmark FL_CPY_ESTANCIA 18 32
+    once 2
+    landmark FL_CPY_LIME_KILN 10 16
+    once 2
+    landmark FL_CPY_CARRETA 8 10
+    once 3
 
 place ALTO_PARANA | ALTO PARANA | PARAGUAY | HAZE | ALTO PARANA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    sea 1 0 -4
+    fresh
+    water 8A6244 0.6
+    land 4A8432 528C38 3E7A2C
+    verge 7E4230
+    hills 18 7 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.75 569438 844030 6EA23C
+    p BROADLEAF 0.13 14 170
+    c 2E6A2A
+    p JUNGLE_TREE 0.03 60 180
+    p PALM 0.01 12 100
+    p SILO 0.006 45 160
+    p GRASS_TUFT 0.1 1 14
+    c 6A9A38
+    p HUT 0.018 10 60
+    scatter FL_APY_YERBA 0.008 9 20
+    scatter FL_APY_GRAIN_LORRY 0.005 8 14
+    scatter FL_APY_RED_BANK 0.009 8 12
+    scatter FL_APY_LAPACHO 0.007 10 22
+    scatter FL_APY_MANDIOCA_STALL 0.005 8 11
+    landmark FL_APY_SILO_PLANT 28 60
+    once 3
+    landmark FL_APY_MONDAY_FALLS 35 65
+    once 2
+    landmark FL_APY_BARGE_PORT 20 30
+    once 2
+    landmark FL_APY_RED_BANK 8 11
+    once 4
+    landmark FL_APY_YERBA 9 14
+    once 3
 
 place CAJAMARCA | CAJAMARCA | PERU | MORNING | CAJAMARCA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 629C48 56903E 8E9C4E
+    verge 96704C
+    hills 30 16 11
+    ranges 4C6C52 8CA2B4 11
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
+    bends 0.55 0.5 0.5
+    fields 0.55 6AA444 B8A04A 8A6A44
+    p EUCALYPTUS 0.075 9 140
+    p BROADLEAF 0.02 10 140
     c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    p GRASS_TUFT 0.12 1 40
+    p FLOWER_BUSH 0.015 5 40
+    p HUT 0.022 10 60
+    scatter FL_CAJ_DAIRY 0.009 9 22
+    scatter FL_CAJ_HAT_SELLER 0.004 8 11
+    scatter FL_CAJ_QUINOA 0.008 9 20
+    scatter FL_CAJ_PORTAL_WALL 0.005 9 15
+    scatter FL_CAJ_CHEESE_STALL 0.004 8 11
+    scatter FL_CAJ_EUCALYPT_WALL 0.008 8 14
+    landmark FL_CAJ_FRAILONES 20 45
+    once 4
+    landmark FL_CAJ_VENTANILLAS 24 45
+    once 3
+    landmark FL_CAJ_AQUEDUCT 11 20
+    once 3
+    landmark FL_CAJ_STONE_CHURCH 22 40
+    once 2
+    landmark FL_CAJ_DAIRY 9 14
+    once 3
 
 place PIURA | PIURA DRY FOREST | PERU | NOON | PIURA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land CCAC74 BE9E66 D6B882
+    verge C4A068
+    hills 4 1 1
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.25 0.25 0.2
+    fields 0.08 6E9A3C CCAC74 5A8A34
+    p ACACIA 0.13 8 150
+    c 66823A
+    p BROADLEAF 0.04 12 120 0.5 0.8
+    c 7A8A40
+    p SHRUB 0.13 3 80 0.4 0.9
+    c 8E8A48
+    p PALM 0.006 20 160
+    p GRASS_TUFT 0.05 2 50
+    c C8B468
+    p HUT 0.02 10 60
+    scatter FL_PIU_ALGARROBO 0.014 9 22
+    scatter FL_PIU_HAT_WEAVER 0.005 8 12
+    scatter FL_PIU_POTTERY 0.005 8 12
+    scatter FL_PIU_PIAJENO_CART 0.005 8 12
+    scatter FL_PIU_MANGO 0.007 10 22
+    scatter FL_PIU_ALGARROBINA 0.004 8 11
+    landmark FL_PIU_GROVE 12 30
+    once 8
+    landmark FL_PIU_HUACA 35 70
+    once 2
+    landmark FL_PIU_KILN 10 18
+    once 2
+    landmark FL_PIU_MANGO 12 24
+    once 4
+    landmark FL_PIU_POTTERY 8 10
+    once 2
 
 place LOJA | LOJA | ECUADOR | MORNING | LOJA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 5C9040 74944A 988E4A
+    verge AC6C40
+    hills 52 22 16
+    ranges 48684A 849CB4 13
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.7 0.65 0.65
+    fields 0.6 4A8A34 C0A050 9A6238
+    p BROADLEAF 0.055 9 140
+    c 4A7C36
+    p EUCALYPTUS 0.015 12 140
+    p BANANA 0.012 9 60
+    p SHRUB 0.08 3 60 0.5 1
+    c 5A8A38
+    p HUT 0.022 10 60
+    scatter FL_LOJ_COFFEE 0.009 9 20
+    scatter FL_LOJ_GUAYACAN 0.008 10 22
+    scatter FL_LOJ_COFFEE_PATIO 0.004 8 14
+    scatter FL_LOJ_TRAPICHE 0.004 10 18
+    scatter FL_LOJ_HORSEMAN 0.005 8 10
+    scatter FL_LOJ_HEDGEROW 0.008 8 12
+    landmark FL_LOJ_MANDANGO 60 110
+    once 3
+    landmark FL_LOJ_SANCTUARY 28 55
+    once 2
+    landmark FL_LOJ_VILLAGE_ROW 11 18
+    once 3
+    landmark FL_LOJ_GUAYACAN 10 26
+    once 5
+    landmark FL_LOJ_TRAPICHE 10 14
+    once 2
 
 place RUPUNUNI | RUPUNUNI | GUYANA | GOLDEN | UPPER TAKUTU
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land AC9A52 9E8C46 B8A660
+    verge AC4626
+    hills 4 1 1
+    ranges 3C6474 8CAAC8 10
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.25 0.25 0.2
+    fields 0.03
+    p GRASS_TUFT 0.38 1 70
+    c C8AC50
+    p SHRUB 0.035 4 90 0.3 0.7
+    c 7C8A3A
+    p ACACIA 0.008 14 160
+    c 78883A
+    p PALM 0.006 30 180
+    p HUT 0.016 10 60
+    scatter FL_RUP_TERMITES 0.01 8 22
+    scatter FL_RUP_VAQUERO 0.006 9 22
+    scatter FL_RUP_SANDPAPER 0.009 9 22
+    scatter FL_RUP_ITE_PALMS 0.005 11 22
+    scatter FL_RUP_CART 0.004 8 12
+    scatter FL_RUP_FARINE 0.004 9 14
+    landmark FL_RUP_KANUKU_ROCKS 45 90
+    once 3
+    landmark FL_RUP_BENAB 16 30
+    once 2
+    landmark FL_RUP_LILY_POND 9 18
+    once 3
+    landmark FL_RUP_RANCH 18 32
+    once 2
+    landmark FL_RUP_TERMITES 8 16
+    once 5

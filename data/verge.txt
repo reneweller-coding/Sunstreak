@@ -343,3 +343,13 @@ oleander | place:SAOURA | 4-9 | flowers_pink | 0.08
 spring flowers | place:ORANIE | 3-6 | flowers_yellow | 0.3
 desert gourds | place:ACACUS | all | desert_yellow | 0.05
 cyclamen and asphodel | place:GREEN_MOUNTAIN | all | flowers_pink | 0.15
+
+# --- Fill R24
+forest ferns | place:PARIA | all | fern | 0.4
+red ginger | place:PARIA | all | ginger | 0.2
+dry scrub | place:SANTANDER | all | tuft_dry | 0.2
+red earth grass | place:CONCEPCION_PARAGUAY | all | grass_gold | 0.45
+valley flowers | place:CAJAMARCA | all | flowers_yellow | 0.2
+sand tufts | place:PIURA | all | tuft_dry | 0.12
+hill flowers | place:LOJA | all | flowers_orange | 0.12
+savanna grass | place:RUPUNUNI | all | grass_gold | 0.45

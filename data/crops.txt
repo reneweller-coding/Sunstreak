@@ -54,8 +54,8 @@ rapeseed | country:AUSTRALIA | 8-10 | rapeseed | 0.25
 rapeseed | place:JEJU | 3-4 | rapeseed | 0.60
 soya | country:USA, country:CANADA | 6-8 | soya | 0.20
 ripe soya | country:USA, country:CANADA | 9-10 | soya_ripe | 0.25
-soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 12-3 | soya | 0.45
-ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 3-5 | soya_ripe | 0.40
+soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:CONCEPCION_PARAGUAY | 12-3 | soya | 0.45
+ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:CONCEPCION_PARAGUAY | 3-5 | soya_ripe | 0.40
 soya | country:CHINA | 6-9 | soya | 0.15
 potatoes | country:IRELAND, country:NORTHERN IRELAND, country:ENGLAND, country:SCOTLAND, country:GERMANY, country:POLAND, country:BELARUS, country:RUSSIA, country:NETHERLANDS, country:BELGIUM, country:DENMARK, country:LITHUANIA, country:LATVIA, country:ESTONIA | 6-9 | potatoes | 0.20
 potatoes | region:CANADA/PRINCE EDWARD ISLAND, region:USA/IDAHO, region:USA/MAINE | 6-9 | potatoes | 0.35
@@ -285,7 +285,7 @@ cassava | country:NIGERIA, GHANA, IVORY COAST, DR CONGO, CONGO, CAMEROON, ANGOLA
 yams | country:NIGERIA, GHANA, IVORY COAST, BENIN, TOGO, PAPUA NEW GUINEA, JAMAICA, VANUATU, SOLOMON ISLANDS, CENTRAL AFRICAN REPUBLIC | all | yams | 0.20
 chillies | region:INDIA/ANDHRA PRADESH, TELANGANA, KARNATAKA | 9-2 | chillies | 0.12
 chillies | country:MEXICO, BHUTAN | 7-10 | chillies | 0.08
-quinoa | country:PERU, BOLIVIA | 2-5 | quinoa | 0.30
+quinoa | country:PERU, BOLIVIA, -place:PIURA | 2-5 | quinoa | 0.30
 quinoa | country:ECUADOR | 3-6 | quinoa | 0.12
 pineapples | country:COSTA RICA, PHILIPPINES, THAILAND, GHANA, BENIN, -place:CLOUD_FOREST | all | pineapples | 0.10
 pineapples | region:USA/HAWAII | all | pineapples | 0.35
@@ -514,9 +514,9 @@ paprika | country:HUNGARY | 8-10 | chillies | 0.07
 date gardens | country:OMAN, -place:DHOFAR, -place:MUSANDAM | all | dates | 0.35
 
 # --- The countryside of 95-countryside.txt
-sugar cane | country:GUYANA, VENEZUELA, GABON | all | sugar_cane | 0.28
-coconuts | country:GUYANA | all | coconuts | 0.16
-pineapples | country:GUYANA | all | pineapples | 0.12
+sugar cane | country:GUYANA, VENEZUELA, GABON, -place:RUPUNUNI | all | sugar_cane | 0.28
+coconuts | country:GUYANA, -place:RUPUNUNI | all | coconuts | 0.16
+pineapples | country:GUYANA, -place:RUPUNUNI | all | pineapples | 0.12
 cassava | country:GUYANA, VENEZUELA | all | cassava | 0.16
 plantains | country:GABON, CENTRAL AFRICAN REPUBLIC, VENEZUELA | all | bananas | 0.18
 peanuts | country:GABON, CENTRAL AFRICAN REPUBLIC | 5-10 | peanuts | 0.18
@@ -1536,3 +1536,21 @@ apple orchard | place:GREEN_MOUNTAIN | 6-10 | apples | 0.60
 grapes | place:GREEN_MOUNTAIN | 5-9 | vines | 0.40
 barley | place:GREEN_MOUNTAIN | 4-5 | barley | 0.40
 ripe barley | place:GREEN_MOUNTAIN | 6-7 | wheat | 0.40
+
+# --- Fill R24
+cocoa groves | place:PARIA | all | cocoa | 0.5
+coconut groves | place:PARIA | all | coconuts | 0.2
+black tobacco | place:SANTANDER | all | tobacco | 0.3
+sisal and fique | place:SANTANDER | all | sisal | 0.2
+goat pasture | place:SANTANDER | all | meadow | 0.15
+cattle pasture | place:CONCEPCION_PARAGUAY | all | meadow | 0.6
+sesame and cassava | place:CONCEPCION_PARAGUAY | all | cassava | 0.15
+yerba mate | place:ALTO_PARANA | all | tea | 0.1
+winter wheat | place:ALTO_PARANA | 6-9 | wheat_green | 0.35
+dairy meadows | place:CAJAMARCA | all | meadow | 0.45
+alfalfa | place:CAJAMARCA | all | alfalfa | 0.15
+mangoes | place:PIURA | all | mangoes | 0.5
+lime orchards | place:PIURA | all | lemons | 0.35
+coffee | place:LOJA | all | coffee_bushes | 0.3
+sugar cane | place:LOJA | all | sugar_cane | 0.15
+maize | place:LOJA | 1-5 | maize | 0.3
