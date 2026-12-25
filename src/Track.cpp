@@ -416,7 +416,7 @@ bool Track::nearSeaPortal( double s, double margin ) const
 
 bool Track::noPassing( long index ) const
 {
-    if ( segment( index ).m_lanes >= 4 ) return true;   // a wide road: a solid line between its directions
+    if ( segment( index ).m_lanes >= 3 ) return true;   // a wide road: a solid line between its directions
     for ( long k = -24; k <= 24; ++k )
         if ( std::abs( segment( index + k ).m_curve ) > 0.02f ) return true;   // a bend tighter than 50 m
     // A crest: the road climbing and then falling within 40 m either side of it.

@@ -31,6 +31,7 @@
 #include "Data.h"
 #include "Everyday.h"
 #include "Life.h"
+#include "Median.h"
 #include "Local.h"
 #include "Park.h"
 #include "Pedestrians.h"
@@ -85,11 +86,13 @@ struct Cross
 enum class StripE
 {
     ROAD,   ///< asphalt
-    LINE,   ///< solid edge line
-    DASH,   ///< lane divider, dashed
+    LINE,    ///< solid edge line
+    DASH,    ///< lane divider, dashed
+    STRIP,   ///< between two carriageways: no road
 };
 
 constexpr float LampLightMost = 1.2f;   ///< the most lamp light a point of the ground gets
+constexpr float MotorwayGantries = 900.0f;   ///< m between a motorway's sign gantries, where its place names none
 
 /**
  * @brief Lays the light of the street lamps on a colour of the ground: it travels in the colour's alpha (the ground pass
@@ -115,6 +118,20 @@ constexpr long  GroundPad = 8;          ///< segments beyond a chunk's ends whos
 constexpr float MaxSpread = 3.0f;       ///< the most the ground may climb under a building's walls (m); steeper, it moves or stays away
 constexpr Color Snow = { 236, 240, 246, 255 };         ///< snow on the land above the snow line
 constexpr Color BareRock = { 126, 122, 116, 255 };     ///< rock above the tree line
+
+/**
+ * @brief Whether a country's motorway signs are green (else blue, as in most of Europe and Africa).
+ * @param[in] country  its name (nullptr: a place off the map)
+ * @return true for green
+ */
+bool greenSigns( const char *country )
+{
+    static const char *const green[] = { "USA",     "CANADA", "MEXICO", "JAPAN",     "CHINA",       "SOUTH KOREA",
+                                         "ITALY",   "SWITZERLAND",     "SWEDEN",    "FINLAND",     "GREECE",
+                                         "TURKEY",  "AUSTRALIA",       "NEW ZEALAND" };
+    return country && std::any_of( std::begin( green ), std::end( green ),
+                                   [country]( const char *name ) { return std::strcmp( name, country ) == 0; } );
+}
 
 /**
  * @brief The snow line at a segment, blended between its two places.
@@ -1664,6 +1681,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         }
     };
 
+    // Every how many segments a sign gantry stands there (0: none). A motorway has them even where its place names none.
+    auto gantryEvery = [&]( long jj ) -> long
+    {
+        const Segment  &s = track.segment( jj );
+        const BiomeDef &d = ruling( s, 0.5f );
+        float           spacing = d.m_gantrySpacing;
+        if ( spacing <= 0.0f && s.m_median != MedianE::NONE && d.m_road == RoadE::MOTORWAY ) spacing = MotorwayGantries;
+        return spacing > 0.0f ? std::max( 4L, static_cast<long>( spacing / SegmentLength + 0.5f ) ) : 0;
+    };
+
     // Light pools of the street lamps: lamps stand every k segments, right side at j % k == 0, left at k/2.
     auto lampLight = [&]( long j, float l, float t )
     {
@@ -2192,19 +2219,30 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const bool  peeling = fork.m_exists && fork.m_chosen != 0 && u >= ForkMedian && u < ForkMedian + ForkPeel;
         const Color roadCol = band ? sf.m_road : sf.m_roadAlt;
         const bool  marked = here.m_country && sf.m_lineGlow <= 0.0f && !here.m_unpaved;
-        const bool  between = marked && land.m_lines == 1 && lanes % 2 == 0;   // yellow down the middle
+        // Two carriageways, or one widening to them: everything is measured from the strip between them.
+        const bool  parting = seg.m_wide > 0.0f;
+        const bool  motorway = seg.divided() && here.m_road == RoadE::MOTORWAY;
+        const bool  stripped = seg.m_median != MedianE::NONE;
+        const bool  threeWay = lanes == 3 && !parting;   // one lane of three is for what comes the other way
+        const int   middle = threeWay ? ( land.m_left ? 2 : 1 ) : lanes % 2 == 0 ? lanes / 2 : -1;   // its line
+        const bool  between = marked && land.m_lines == 1 && !parting && middle >= 0;   // yellow down the middle
         Color       lineL = sf.m_line, lineR = sf.m_line, centre = sf.m_line;
+        Color       inner = sf.m_line, outer = sf.m_line;   // a carriageway's edges: at the strip and away from it
         if ( marked )
         {
             const Color yellow = { 242, 188, 34, 255 };
             if ( land.m_lines == 3 || ( land.m_lines == 1 && !between ) ) ( land.m_left ? lineR : lineL ) = yellow;
             if ( land.m_lines == 2 ) ( land.m_left ? lineL : lineR ) = yellow;
             if ( between ) centre = yellow;
+            if ( land.m_lines == 1 || land.m_lines == 3 ) inner = yellow;
+            if ( land.m_lines == 2 ) outer = yellow;
             // Worn roads: the paint fades into the asphalt.
             const float fade = 0.55f * here.m_wear;
             lineL = lerpColor( lineL, roadCol, fade );
             lineR = lerpColor( lineR, roadCol, fade );
             centre = lerpColor( centre, roadCol, fade );
+            inner = lerpColor( inner, roadCol, fade );
+            outer = lerpColor( outer, roadCol, fade );
         }
         const Color dash = marked ? lerpColor( sf.m_line, roadCol, 0.55f * here.m_wear ) : sf.m_line;
         // Gravel where a poor country's asphalt ends, at either end of the segment; its colour that of the verge.
@@ -2215,77 +2253,126 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         if ( !band ) dirt = scaleColor( dirt, 0.95f );
 
         // Road surface: strips between the edge lines and lane dividers, each with per-corner lamp light. A column
-        // sits at a fraction of the half width plus fixed metres, resolved per cross-section.
+        // sits at a fraction of the half width plus fixed metres, plus so often half the strip between two
+        // carriageways, resolved per cross-section.
         struct Column
         {
-            float  m_frac;   ///< fraction of the half width (-1..1)
-            float  m_off;    ///< plus metres
-            StripE m_kind;   ///< the strip that starts here
+            float  m_frac;                ///< fraction of the half width (-1..1)
+            float  m_off;                 ///< plus metres
+            StripE m_kind;                ///< the strip that starts here
+            float  m_strip = 0.0f;        ///< plus times Segment::m_medianHalf
+            Color  m_col{};               ///< of a solid line or of the strip between the carriageways
+            bool   m_middle = false;      ///< the line between the directions: never worn away
         };
         std::vector<Column> cols;
-        cols.push_back( { -1.0f, 0.0f, StripE::ROAD } );
-        cols.push_back( { -1.0f, 0.25f, StripE::LINE } );
-        cols.push_back( { -1.0f, 0.45f, StripE::ROAD } );
-        for ( int k = 1; k < lanes; ++k )
+        if ( parting )
         {
-            const float f = -1.0f + 2.0f * static_cast<float>( k ) / static_cast<float>( lanes );
-            if ( fork.m_exists && k * 2 == lanes && u > -120.0 && u < ForkMedian )
+            const Color paving = Color{ 120, 120, 118, 255 };
+            const Color grass = lerpColor( sf.m_groundA, sf.m_groundFar, 0.3f );
+            const Color strip = stripped ? medianGround( medianShown( seg.m_median, tunnel || bridge || seg.m_gallery != 0 ),
+                                                         paving, grass )
+                                         : roadCol;
+            // The lanes of a carriageway and their width; while the road widens the lines move out with the strip.
+            const int   carry = std::max( 1, track.divided( seg.m_stage ).m_carriage );
+            const float laneW = seg.divided() && seg.m_wide >= 0.999f ? seg.laneWidth() : here.m_laneWidth;
+            const float edge = motorway ? 0.65f : 0.45f;   // the outer edge line's inner side, from the road's edge
+            auto        fits = [&]( int k )
             {
-                // The gore before the barrier: a hatched wedge between the carriageways.
-                const float g = u < 0.0 ? 0.6f * smoothstepf( -120.0f, 0.0f, static_cast<float>( u ) ) : 0.6f;
-                cols.push_back( { 0.0f, -g - 0.15f, StripE::LINE } );
-                cols.push_back( { 0.0f, -g, StripE::DASH } );
-                cols.push_back( { 0.0f, g, StripE::LINE } );
-                cols.push_back( { 0.0f, g + 0.15f, StripE::ROAD } );
-                continue;
-            }
-            if ( between && k * 2 == lanes && lanes >= 4 )
-            {
-                cols.push_back( { f, -0.22f, StripE::LINE } );
-                cols.push_back( { f, -0.08f, StripE::ROAD } );
-                cols.push_back( { f, 0.08f, StripE::LINE } );
-                cols.push_back( { f, 0.22f, StripE::ROAD } );
-                continue;
-            }
-            if ( k * 2 == lanes && track.noPassing( j ) )
-            {
-                // The middle of a road of two directions: solid on a wide road, and where nobody sees far enough to
-                // overtake (around a tight bend or a crest).
-                cols.push_back( { f, -0.08f, StripE::LINE } );
-                cols.push_back( { f, 0.08f, StripE::ROAD } );
-                continue;
-            }
-            cols.push_back( { f, -0.08f, StripE::DASH } );
-            cols.push_back( { f, 0.08f, StripE::ROAD } );
+                const float x = static_cast<float>( k ) * laneW + edge + 0.6f;
+                return x + seg.m_medianHalf < A.m_hw && x + B.m_seg->m_medianHalf < B.m_hw;
+            };
+            cols.push_back( { -1.0f, 0.0f, StripE::ROAD } );
+            cols.push_back( { -1.0f, edge - 0.2f, StripE::LINE, 0.0f, outer } );
+            cols.push_back( { -1.0f, edge, StripE::ROAD } );
+            for ( int k = carry - 1; k >= 1; --k )
+                if ( fits( k ) )
+                {
+                    cols.push_back( { 0.0f, -static_cast<float>( k ) * laneW - 0.08f, StripE::DASH, -1.0f } );
+                    cols.push_back( { 0.0f, -static_cast<float>( k ) * laneW + 0.08f, StripE::ROAD, -1.0f } );
+                }
+            cols.push_back( { 0.0f, -0.4f, StripE::LINE, -1.0f, inner } );
+            cols.push_back( { 0.0f, -0.2f, StripE::ROAD, -1.0f } );
+            cols.push_back( { 0.0f, 0.0f, StripE::STRIP, -1.0f, strip } );
+            cols.push_back( { 0.0f, 0.0f, StripE::ROAD, 1.0f } );
+            cols.push_back( { 0.0f, 0.2f, StripE::LINE, 1.0f, inner } );
+            cols.push_back( { 0.0f, 0.4f, StripE::ROAD, 1.0f } );
+            for ( int k = 1; k < carry; ++k )
+                if ( fits( k ) )
+                {
+                    cols.push_back( { 0.0f, static_cast<float>( k ) * laneW - 0.08f, StripE::DASH, 1.0f } );
+                    cols.push_back( { 0.0f, static_cast<float>( k ) * laneW + 0.08f, StripE::ROAD, 1.0f } );
+                }
+            cols.push_back( { 1.0f, -edge, StripE::LINE, 0.0f, outer } );
+            cols.push_back( { 1.0f, -edge + 0.2f, StripE::ROAD } );
+            cols.push_back( { 1.0f, 0.0f, StripE::ROAD } );
         }
-        cols.push_back( { 1.0f, -0.45f, StripE::LINE } );
-        cols.push_back( { 1.0f, -0.25f, StripE::ROAD } );
-        cols.push_back( { 1.0f, 0.0f, StripE::ROAD } );
-        const bool  dashOn = band && !( seg.m_flags & SEG_NO_DASH );
+        else
+        {
+            cols.push_back( { -1.0f, 0.0f, StripE::ROAD } );
+            cols.push_back( { -1.0f, 0.25f, StripE::LINE, 0.0f, lineL } );
+            cols.push_back( { -1.0f, 0.45f, StripE::ROAD } );
+            for ( int k = 1; k < lanes; ++k )
+            {
+                const float f = -1.0f + 2.0f * static_cast<float>( k ) / static_cast<float>( lanes );
+                const bool  centred = k == middle;
+                const Color solid = centred ? centre : sf.m_line;
+                if ( fork.m_exists && k * 2 == lanes && u > -120.0 && u < ForkMedian )
+                {
+                    // The gore before the barrier: a hatched wedge between the carriageways.
+                    const float g = u < 0.0 ? 0.6f * smoothstepf( -120.0f, 0.0f, static_cast<float>( u ) ) : 0.6f;
+                    cols.push_back( { 0.0f, -g - 0.15f, StripE::LINE, 0.0f, centre, true } );
+                    cols.push_back( { 0.0f, -g, StripE::DASH } );
+                    cols.push_back( { 0.0f, g, StripE::LINE, 0.0f, centre, true } );
+                    cols.push_back( { 0.0f, g + 0.15f, StripE::ROAD } );
+                    continue;
+                }
+                // Between the directions: double on a wide road where it is yellow (and on three lanes).
+                if ( between && centred && ( lanes >= 4 || threeWay ) )
+                {
+                    cols.push_back( { f, -0.22f, StripE::LINE, 0.0f, solid, true } );
+                    cols.push_back( { f, -0.08f, StripE::ROAD } );
+                    cols.push_back( { f, 0.08f, StripE::LINE, 0.0f, solid, true } );
+                    cols.push_back( { f, 0.22f, StripE::ROAD } );
+                    continue;
+                }
+                if ( centred && track.noPassing( j ) )
+                {
+                    // The middle of a road of two directions: solid on a wide road, and where nobody sees far enough
+                    // to overtake (around a tight bend or a crest).
+                    cols.push_back( { f, -0.08f, StripE::LINE, 0.0f, solid, true } );
+                    cols.push_back( { f, 0.08f, StripE::ROAD } );
+                    continue;
+                }
+                cols.push_back( { f, -0.08f, StripE::DASH, 0.0f, {}, centred } );
+                cols.push_back( { f, 0.08f, StripE::ROAD } );
+            }
+            cols.push_back( { 1.0f, -0.45f, StripE::LINE, 0.0f, lineR } );
+            cols.push_back( { 1.0f, -0.25f, StripE::ROAD } );
+            cols.push_back( { 1.0f, 0.0f, StripE::ROAD } );
+        }
+        // (A motorway's dashes stand further apart.)
+        const bool  dashOn = parting ? ( motorway ? j % 5 < 2 : band ) : band && !( seg.m_flags & SEG_NO_DASH );
         const float wear = marked ? here.m_wear : 0.0f;
         for ( size_t k = 0; k + 1 < cols.size(); ++k )
         {
-            const float la0 = cols[k].m_frac * A.m_hw + cols[k].m_off,
-                        la1 = cols[k + 1].m_frac * A.m_hw + cols[k + 1].m_off;
-            const float lb0 = cols[k].m_frac * B.m_hw + cols[k].m_off,
-                        lb1 = cols[k + 1].m_frac * B.m_hw + cols[k + 1].m_off;
-            // The line down the middle in its own colour (yellow where it parts the directions), never worn away.
-            const bool middle = std::abs( cols[k].m_frac ) < 0.001f && ( between || lanes % 2 == 0 );
-            Color       base = roadCol;
+            auto offset = [&]( const Column &col, const Cross &x )
+            { return col.m_frac * x.m_hw + col.m_off + col.m_strip * x.m_seg->m_medianHalf; };
+            const float la0 = offset( cols[k], A ), la1 = offset( cols[k + 1], A );
+            const float lb0 = offset( cols[k], B ), lb1 = offset( cols[k + 1], B );
+            const bool  noRoad = cols[k].m_kind == StripE::STRIP;
+            Color       base = noRoad ? cols[k].m_col : roadCol;
             float       glow = 0.0f;
             float       gloss = 0.18f;
-            const bool  cobbled = here.m_cobbles && cols[k].m_kind != StripE::LINE;
+            const bool  cobbled = here.m_cobbles && cols[k].m_kind != StripE::LINE && !noRoad;
             // A worn road loses dashes, and stretches of its edge lines.
             const bool dashGone =
                 wear > 0.0f && hashFloat( seed * 23 + k, static_cast<uint64_t>( j / 4 ) ) < 0.45f * wear;
-            const bool lineGone = wear > 0.45f && !middle &&
+            const bool lineGone = wear > 0.45f && !cols[k].m_middle &&
                                   hashFloat( seed * 29 + k, static_cast<uint64_t>( j / 3 ) ) < 1.2f * ( wear - 0.45f );
             if ( ( cols[k].m_kind == StripE::LINE && !lineGone ) ||
                  ( cols[k].m_kind == StripE::DASH && dashOn && !dashGone ) )
             {
-                base = middle                           ? centre
-                       : cols[k].m_kind == StripE::LINE ? ( cols[k].m_frac < 0.0f ? lineL : lineR )
-                                                        : dash;
+                base = cols[k].m_kind == StripE::LINE ? cols[k].m_col : cols[k].m_middle ? centre : dash;
                 glow = sf.m_lineGlow * 0.45f;
                 gloss = 0.3f;
             }
@@ -2316,11 +2403,22 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const Vector3 a = at( A, l, h ), b = at( B, l, h );
             return Vector3{ a.x + ( b.x - a.x ) * t, a.y + ( b.y - a.y ) * t, a.z + ( b.z - a.z ) * t };
         };
+        if ( parting && !stripped && seg.m_medianHalf > 0.25f )
+        {
+            // The wedge where the carriageways part, hatched towards the traffic.
+            const float g = seg.m_medianHalf;
+            for ( float t : { 0.1f, 0.6f } )
+                for ( float side : { -1.0f, 1.0f } )
+                    ground.quad( along( t, side * g, 0.01f ), along( t + 0.14f, side * g, 0.01f ),
+                                 along( t + 0.4f, 0.0f, 0.01f ), along( t + 0.26f, 0.0f, 0.01f ), dash, Mat{ 0.0f, 0.3f } );
+        }
         if ( here.m_concrete && gA <= 0.0f && !bridge )
         {
             const Color joint = scaleColor( roadCol, 0.72f );
-            ground.quad( along( 0.0f, -A.m_hw, 0.008f ), along( 0.0f, A.m_hw, 0.008f ), along( 0.03f, A.m_hw, 0.008f ),
-                         along( 0.03f, -A.m_hw, 0.008f ), joint );
+            const float g = parting ? seg.m_medianHalf : 0.0f;
+            for ( float side : { -1.0f, 1.0f } )
+                ground.quad( along( 0.0f, side * g, 0.008f ), along( 0.0f, side * A.m_hw, 0.008f ),
+                             along( 0.03f, side * A.m_hw, 0.008f ), along( 0.03f, side * g, 0.008f ), joint );
         }
         float holeX = 0.0f, holeR = 0.0f;
         if ( potholeAt( track, j, holeX, holeR ) )
@@ -2354,20 +2452,30 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                              Mat{ 0.7f, 0.5f } );
             };
             stud( outer * ( A.m_hw - 0.35f ), red );
-            stud( -outer * ( A.m_hw - 0.35f ), amber );
-            for ( int k = 1; k < lanes; ++k )
+            stud( -outer * ( A.m_hw - 0.35f ), parting ? red : amber );
+            if ( parting )
+                for ( float side : { -1.0f, 1.0f } )
+                {
+                    stud( side * ( seg.m_medianHalf + 0.3f ), amber );
+                    if ( !seg.divided() ) continue;
+                    for ( int k = 1; k < lanes / 2; ++k )
+                        stud( side * ( seg.m_medianHalf + static_cast<float>( k ) * seg.laneWidth() ), white );
+                }
+            for ( int k = 1; k < lanes && !parting; ++k )
             {
                 if ( fork.m_exists && k * 2 == lanes && u > -120.0 && u < ForkMedian ) continue;
                 stud( ( -1.0f + 2.0f * static_cast<float>( k ) / static_cast<float>( lanes ) ) * A.m_hw,
-                      between && k * 2 == lanes ? amber : white );
+                      between && k == middle ? amber : white );
             }
         }
 
         // Kerbs and shoulders on both sides.
         for ( float side : { -1.0f, 1.0f } )
         {
-            Color kerb = j % 2 == 0 ? sf.m_rumbleA : sf.m_rumbleB;
-            if ( wear > 0.6f && !here.m_kerbs &&
+            // A motorway has a paved hard shoulder.
+            const Color hard = scaleColor( roadCol, 0.93f );
+            Color       kerb = motorway ? hard : j % 2 == 0 ? sf.m_rumbleA : sf.m_rumbleB;
+            if ( wear > 0.6f && !here.m_kerbs && !motorway &&
                  hashFloat( seed * 41 + ( side > 0.0f ), static_cast<uint64_t>( j ) ) < wear - 0.5f )
                 kerb = scaleColor( roadCol, 0.9f );
             const float l0a = side * A.m_hw, l1a = side * ( A.m_hw + RumbleWidth ), l2a = side * A.m_edge;
@@ -2457,7 +2565,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 Mat           mat[4];
                 for ( int v = 0; v < 4; ++v )
                 {
-                    col[v] = underLamp( sf.m_shoulder, ls[v] * 0.75f );
+                    col[v] = underLamp( motorway ? hard : sf.m_shoulder, ls[v] * 0.75f );
                     mat[v] = Mat{ 0.0f, 0.0f };
                 }
                 ground.quadV( p, col, mat );
@@ -3146,16 +3254,38 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                       white );
                 obox( props, Vector3{ mid.x, mid.y + 6.15f, mid.z }, A.m_right, A.m_forward, A.m_hw + 3.05f, 0.06f,
                       6.05f, stripe );
-                for ( int k = 0; k <= lanes; ++k )
+                // The lane lines, each with whether a lane lies right of it; two carriageways share the island between
+                // them, as wide as the strip.
+                struct Booth
                 {
-                    const float   x = -A.m_hw + 2.0f * A.m_hw * static_cast<float>( k ) / static_cast<float>( lanes );
+                    float m_x, m_half;
+                    bool  m_arm;
+                };
+                std::vector<Booth> booths;
+                if ( seg.divided() )
+                {
+                    booths.push_back( { 0.0f, seg.m_medianHalf + 0.45f, false } );
+                    for ( int k = 1; k <= lanes / 2; ++k )
+                    {
+                        const float x = seg.m_medianHalf + static_cast<float>( k ) * seg.laneWidth();
+                        booths.push_back( { -x, 0.45f, true } );
+                        booths.push_back( { x, 0.45f, k < lanes / 2 } );
+                    }
+                }
+                else
+                    for ( int k = 0; k <= lanes; ++k )
+                        booths.push_back( { -A.m_hw + 2.0f * A.m_hw * static_cast<float>( k ) / static_cast<float>( lanes ),
+                                            0.45f, k < lanes } );
+                for ( const Booth &booth : booths )
+                {
+                    const float   x = booth.m_x;
                     const Vector3 p = at( A, x, 0.0f );
-                    obox( props, Vector3{ p.x, p.y + 0.12f, p.z }, A.m_right, A.m_forward, 0.45f, 0.12f, 4.5f,
+                    obox( props, Vector3{ p.x, p.y + 0.12f, p.z }, A.m_right, A.m_forward, booth.m_half, 0.12f, 4.5f,
                           concrete );
                     obox( props, Vector3{ p.x, p.y + 1.35f, p.z }, A.m_right, A.m_forward, 0.36f, 1.15f, 1.1f, white );
                     obox( props, Vector3{ p.x, p.y + 3.6f, p.z + 0.0f }, A.m_right, A.m_forward, 0.1f, 2.2f, 0.1f,
                           Color{ 150, 150, 156, 255 } );
-                    if ( k < lanes )
+                    if ( booth.m_arm )
                         props.tube( at( A, x + 0.4f, 1.1f ), at( A, x + 0.7f, 3.4f ), 0.05f, 4,
                                     Color{ 220, 40, 40, 255 } );
                     c.m_colliders.push_back( { sj, x, 0.5f } );
@@ -3319,6 +3449,49 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 strip( xa + carriage, xa + carriage + RumbleWidth, xb + carriage, xb + carriage + RumbleWidth, kerb );
                 if ( band ) strip( xa - 0.08f, xa + 0.08f, xb - 0.08f, xb + 0.08f, sf.m_line );
             }
+        }
+
+        // What stands between two carriageways (Median.h): not through a crossing or a toll plaza's middle island.
+        if ( seg.m_median != MedianE::NONE )
+        {
+            const float driver = countryInfo( here.m_country ).m_left ? -1.0f : 1.0f;
+            // (The zebra lies on the last half of the segment before its cross street.)
+            auto crossed = [&]( long q )
+            {
+                return pavementAt( track, models, seed, q, driver ).m_crossing ||
+                       pavementAt( track, models, seed, q + 1, driver ).m_crossing;
+            };
+            auto stands = [&]( long q )
+            {
+                const Segment &there = track.segment( q );
+                double         ts = 0.0;
+                if ( there.m_median == MedianE::NONE || crossed( q ) ) return false;
+                if ( !stageToll( track, there.m_stage, ts ) ) return true;
+                const long booth = static_cast<long>( ts / SegmentLength );
+                return q != booth && q != booth - 1;
+            };
+            MedianSite site;
+            site.m_j = j;
+            site.m_seed = seed;
+            site.m_kind = medianShown( seg.m_median, tunnel || bridge || seg.m_gallery != 0 );
+            site.m_half = seg.m_medianHalf;
+            site.m_open = !stands( j );
+            site.m_begins = !stands( j - 1 );
+            site.m_ends = !stands( j + 1 );
+            const long every = gantryEvery( j );
+            site.m_trees = every == 0 || std::abs( j % every - every / 3 ) > 6;
+            site.m_snow = A.m_season.m_winter > 0.4f || landRow( j ).m_snowCover > 0.5f;
+            const RoadCustoms &custom = roadCustoms( here );
+            for ( int k = 0; k < 2; ++k )
+            {
+                const Color stone = k == 0 ? Color{ 184, 180, 172, 255 } : Color{ 204, 200, 192, 255 };
+                site.m_kerb[( j + k ) % 2] = !custom.m_kerbs ? stone : k == 0 ? custom.m_kerbA : custom.m_kerbB;
+            }
+            site.m_season = A.m_season;
+            site.m_month = monthOf( m_seasons.dateAt( sj ) );
+            site.m_place = &here;
+            site.m_at = [&]( float t, float l, float h ) { return Vector3Lerp( at( A, l, h ), at( B, l, h ), t ); };
+            bakeMedian( site, models, props, scenery, sceneryFar );
         }
 
         // A national park (Park.h): its gate where the stage begins, a lay-by with a view now and then.
@@ -5373,37 +5546,73 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             }
         }
 
-        // Overhead sign gantries.
-        if ( here.m_gantrySpacing > 0.0f && !tunnel )
+        // Overhead sign gantries. On a divided road the signs hang over the car's own carriageway, over the other one
+        // the backs of those for what comes the other way.
+        if ( const long k = gantryEvery( j ); k > 0 && !tunnel )
         {
-            const long k = std::max( 4L, static_cast<long>( here.m_gantrySpacing / SegmentLength + 0.5f ) );
             if ( j % k == k / 3 && !( seg.m_flags & ( SEG_CHECKPOINT | SEG_START ) ) )
             {
                 MeshBuilder g;
                 const float span = A.m_hw + RumbleWidth + 0.3f;
                 const Color steel = { 150, 154, 162, 255 };
                 const Color white = { 240, 240, 240, 255 };
+                const Color board = greenSigns( here.m_country ) ? Color{ 0, 112, 66, 255 } : Color{ 0, 72, 160, 255 };
                 const Mat   paint = { 0.35f, 0.0f };
                 for ( float x : { -span, span } ) g.box( Vector3{ x, 3.8f, 0 }, Vector3{ 0.25f, 3.8f, 0.25f }, steel );
                 g.box( Vector3{ 0, 7.4f, 0 }, Vector3{ span + 0.3f, 0.3f, 0.3f }, steel );
-                for ( float sx : { -0.5f, 0.5f } )
+                // A board with its white edges and an arrow down to its lane.
+                auto panel = [&]( float cx, float hw )
                 {
-                    const float cx = sx * A.m_hw, hw = A.m_hw * 0.42f;
-                    g.box( Vector3{ cx, 8.7f, -0.1f }, Vector3{ hw, 1.05f, 0.08f }, Color{ 20, 110, 64, 255 },
-                           Mat{ 0.08f, 0.0f } );
+                    g.box( Vector3{ cx, 8.7f, -0.1f }, Vector3{ hw, 1.05f, 0.08f }, board, Mat{ 0.08f, 0.0f } );
                     g.box( Vector3{ cx, 9.65f, -0.19f }, Vector3{ hw - 0.1f, 0.04f, 0.01f }, white, paint );
                     g.box( Vector3{ cx, 7.75f, -0.19f }, Vector3{ hw - 0.1f, 0.04f, 0.01f }, white, paint );
-                    for ( int line = 0; line < 2; ++line )
+                    g.tri( Vector3{ cx + 0.3f, 8.45f, -0.19f }, Vector3{ cx, 7.9f, -0.19f },
+                           Vector3{ cx - 0.3f, 8.45f, -0.19f }, white, paint );
+                };
+                if ( seg.divided() )
+                {
+                    // (The gantry's x points to the driver's left.)
+                    const float own = static_cast<float>( seg.m_ownSide );
+                    const float width = A.m_hw - seg.m_medianHalf, hw = width * 0.235f;
+                    const int   stage = track.stageAt( static_cast<double>( j ) * SegmentLength );
+                    const long  km = std::max( 1L, std::lround( ( track.stageStart( stage + 1 ) -
+                                                                  static_cast<double>( j ) * SegmentLength ) /
+                                                                 1000.0 ) );
+                    // Left and right as the driver reads them: the next place, and the one after it.
+                    for ( int q = 0; q < 2; ++q )
                     {
-                        const uint64_t key = static_cast<uint64_t>( j * 4 + line + ( sx > 0 ? 2 : 0 ) );
-                        const float    len = hw * ( 0.5f + 0.3f * hashFloat( seed + 55, key ) );
-                        g.box(
-                            Vector3{ cx - hw + 0.4f + len * 0.5f, 9.15f - 0.55f * static_cast<float>( line ), -0.19f },
-                            Vector3{ len * 0.5f, 0.14f, 0.01f }, white, paint );
+                        const float middleX = seg.m_medianHalf + width * ( q == 0 ? 0.26f : 0.74f );
+                        const float cx = -own * ( seg.m_medianHalf + width * 0.5f ) +
+                                         ( q == 0 ? 1.0f : -1.0f ) * width * 0.245f;
+                        panel( cx, hw );
+                        const BiomeDef &to = biomeDef( track.stageBiome( stage + 1 + q ) );
+                        std::string     text = to.m_name ? to.m_name : "CENTRE";
+                        if ( q == 0 ) text += "  " + std::to_string( km ) + " KM";
+                        std::vector<std::pair<Vector2, Vector2>> strokes;
+                        const float cap = std::min( 0.55f, 2.0f * hw / ( textStrokes( text, strokes ) + 2.2f ) );
+                        MeshBuilder name;
+                        buildPlaceSign( name, text, greenSigns( here.m_country ) ? 4 : 3, cap, 9.05f - cap * 1.1f, false );
+                        g.append( name, Vector3{ cx, 0, -0.2f }, 0.0f, 1.0f );
+                        // The back of the other direction's board.
+                        const float bx = own * middleX;
+                        g.box( Vector3{ bx, 8.7f, 0.1f }, Vector3{ hw, 1.05f, 0.08f }, Color{ 128, 132, 140, 255 } );
+                        for ( float y : { 8.2f, 9.2f } )
+                            g.box( Vector3{ bx, y, 0.0f }, Vector3{ hw - 0.15f, 0.07f, 0.04f }, steel );
                     }
-                    g.tri( Vector3{ cx + hw - 1.0f, 8.0f, -0.19f }, Vector3{ cx + hw - 0.4f, 8.0f, -0.19f },
-                           Vector3{ cx + hw - 0.7f, 8.5f, -0.19f }, white, paint );
                 }
+                else
+                    for ( float sx : { -0.5f, 0.5f } )
+                    {
+                        const float cx = sx * A.m_hw, hw = A.m_hw * 0.42f;
+                        panel( cx, hw );
+                        for ( int line = 0; line < 2; ++line )
+                        {
+                            const uint64_t key = static_cast<uint64_t>( j * 4 + line + ( sx > 0 ? 2 : 0 ) );
+                            const float    len = hw * ( 0.5f + 0.3f * hashFloat( seed + 55, key ) );
+                            g.box( Vector3{ cx - hw + 0.4f + len * 0.5f, 9.3f - 0.5f * static_cast<float>( line ), -0.19f },
+                                   Vector3{ len * 0.5f, 0.14f, 0.01f }, white, paint );
+                        }
+                    }
                 props.appendBasis( g, Vector3Negate( A.m_right ), Vector3{ 0, 1, 0 }, A.m_forward,
                                    at( A, 0.0f, 0.0f ) );
                 c.m_colliders.push_back( { static_cast<double>( j ) * SegmentLength, -span, 0.5f } );
