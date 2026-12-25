@@ -37,6 +37,15 @@
 # shore's people stand back from the water; nothing of them is solid.
 
 # --- A town's street ---
+# --- Fill R01
+anglers | place:HAOR_WETLANDS, place:BARISAL_DELTA, place:JAMUNA_CHARS | water | any | 0.14 | fresh
+boat_launch | place:COXS_BAZAR | water | any | 0.14 | sea
+boat_launch | place:HAOR_WETLANDS, place:JAMUNA_CHARS | water | any | 0.1 | fresh
+washing | place:BARISAL_DELTA | water | any | 0.1 | fresh
+shepherd | place:JAMUNA_CHARS | field | any | 0.1 | animal=cow
+shepherd | place:BARIND | field | any | 0.08 | animal=goat
+chickens | place:BARIND, place:RANGPUR_PLAIN, place:GADKHALI | village | any | 0.06
+
 cafe | fleet:EUROPE, fleet:LATIN, -country:TURKEY | town | warm | 0.20
 cafe | fleet:EUROPE, fleet:LATIN | town | cold | 0.05
 cafe | fleet:BRITISH, fleet:NORTH_AMERICA, fleet:OCEANIA, fleet:EASTERN | town | warm | 0.10

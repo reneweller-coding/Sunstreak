@@ -125,3 +125,5 @@ fresh 85 | place:DONGGUAN
 fresh 85 | place:ZHONGSHAN
 walls damp 0.45 | place:SHANTOU
 walls peel 0.3 | place:SHANTOU
+# --- Fill R01
+walls dust 0.35 | place:BARIND, place:JAMUNA_CHARS

@@ -505,3 +505,12 @@ place:NEGROS                       | open      | 100-250 | 150-350 | 0.92 | trac
 place:BATANES                      | hedged    | 30-60   | 30-70   | 0.30 | hedge
 place:SIARGAO                      | paddies   | 30-60   | 40-80   | 0.10 | trees
 place:SEPIK                        | patchwork | 25-50   | 30-60   | 0.15 | trees
+
+# --- Fill R01
+place:COXS_BAZAR                  | patchwork | 25-60   | 30-70   | 0.40 | trees
+place:HAOR_WETLANDS               | paddies   | 80-160  | 100-220 | 0.70 | bund
+place:BARIND                      | patchwork | 40-90   | 50-120  | 0.85 | bund
+place:JAMUNA_CHARS                | patchwork | 30-70   | 40-90   | 0.45 | none
+place:BARISAL_DELTA               | paddies   | 20-45   | 25-50   | 0.45 | trees
+place:GADKHALI                    | strips    | 15-30   | 60-140  | 0.90 | bund
+place:RANGPUR_PLAIN               | patchwork | 30-60   | 40-80   | 0.90 | bund

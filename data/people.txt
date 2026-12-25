@@ -1228,3 +1228,12 @@ outfit region:INDONESIA/NGADA | traditional | 30 | f | shirt wrap shawl | - | ba
 outfit region:INDONESIA/EAST JAVA | traditional | 20 | m | jacket trousers scarf | turban:0.5 | - | top=1E1E22 bottom=1E1E22 accent=C8302A head=2A2A2A,8A2A1A
 outfit region:INDONESIA/EAST JAVA | traditional | 18 | f | tunic wrap | headscarf:0.4 | basket:0.2 bundle:0.1 | top=D8302A,E83A6A,2E8A5A,E8B830 bottom=6A4A2A,3A2A3A accent=E8C040 head=D8302A,E8E4D8
 outfit region:PHILIPPINES/BASCO | farmer | 1 | any | shirt trousers | straw:0.9 | basket:0.3 | top=5A6A7A,8A4A3A,4A5A3A bottom=2A2A30 head=B89A58,A88C4A
+
+# --- Fill R01
+outfit region:BANGLADESH/SIRAJGANJ | traditional | 75 | m | shirt wrap | straw:0.3 kufi:0.2 | bundle:0.15 stick:0.15 | top=E8E4D8,5A8AA8,C8B890 bottom=5A7A9A,8A4A3A,3A6A5A accent=A8202A head=C8A860
+outfit region:BANGLADESH/SIRAJGANJ | traditional | 70 | f | sari | headscarf:0.5 | jar:0.2 bundle:0.1 | top=C84A6A,2A5A8A,3A7A5A bottom=D8402A,2A8AC8,F0D040 accent=E8C040 head=D8402A,2A8AC8
+outfit region:BANGLADESH/RAJSHAHI | traditional | 60 | m | shirt wrap scarf | kufi:0.3 | basket:0.15 | top=E8E4D8,8A9A6A,5A8AA8 bottom=8A4A3A,3A5A7A accent=B8201C head=E8E4D8
+outfit region:BANGLADESH/RAJSHAHI | traditional | 65 | f | sari | headscarf:0.4 | jar:0.25 | top=D8781E,8A1E2A,2A6A4A bottom=C8202A,E8A020,2A8A6A accent=1E1E24 head=C8202A
+outfit region:BANGLADESH/BARISAL | traditional | 55 | m | shirt wrap | straw:0.25 | basket:0.2 | top=E8E4D8,3A8A8A,C85A3A bottom=2A3A5A,3A5A3A,6A3A3A accent=B8201C head=C8A860
+outfit region:BANGLADESH/RANGPUR | traditional | 55 | f | sari | headscarf:0.4 | basket:0.2 | top=5A2A5A,C83A4A,2A7A6A bottom=3A8A4A,D8A020,8A2A5A accent=E8E4D8 head=3A8A4A
+outfit region:BANGLADESH/RANGPUR | traditional | 45 | m | shirt wrap vest | straw:0.2 | stick:0.15 | top=E8E4D8,C8D0D8,8AA0B8 bottom=6A6A72,4A5A3A accent=5A4A3A head=C8A860
