@@ -366,3 +366,21 @@ HERD_GOATS | place:BARI_COAST, place:DENKALIA | all | any | 0.06 | scatter
 # --- Fill R17
 HERD_ZEBU | place:LIPTAKO | all | any | 0.08 | edge
 HERD_CAMELS | place:IFOGHAS, place:TIBESTI, place:TAGANT | all | any | 0.06 | edge
+
+# --- Fill R26
+HERD_PIGS | place:NEW_BRITAIN | all | any | 0.04 | edge
+HERD_BUFFALO | place:ACEH | all | any | 0.06 | edge
+HERD_GOATS | place:HALMAHERA | all | any | 0.05 | edge
+HERD_HORSES | place:SUMBA | all | any | 0.12 | edge
+HERD_BUFFALO | place:KELANTAN | all | any | 0.06 | edge
+HERD_DUCKS | place:SABAH | all | any | 0.03 | edge
+MATS_RICE | place:KELANTAN | 3-5, 9-11 | rice_gold, rice_stubble | 0.20 | edge
+
+# --- Fill R27
+HERD_GOATS | place:DEEP_SOUTH_THAILAND | all | any | 0.05 | edge
+HERD_ZEBU | place:RAKHINE | all | any | 0.08 | edge
+HERD_BUFFALO | place:KACHIN | all | any | 0.05 | edge
+HERD_ZEBU | place:CENTRAL_HIGHLANDS_VN | all | any | 0.05 | edge
+HERD_DUCKS | place:NINH_BINH | all | any | 0.08 | edge
+HERD_ZEBU | place:BUKIDNON | all | any | 0.12 | edge
+HERD_BUFFALO | place:SAMAR | all | any | 0.06 | edge

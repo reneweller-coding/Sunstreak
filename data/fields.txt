@@ -635,3 +635,21 @@ place:SAOURA | oasis | 20-40 | 30-60 | 0.20 | wall
 place:ORANIE | patchwork | 60-140 | 80-180 | 0.70 | hedge
 wild | place:ACACUS
 place:GREEN_MOUNTAIN | patchwork | 40-90 | 50-110 | 0.45 | wall
+
+# --- Fill R26
+place:NEW_BRITAIN | patchwork | 30-70 | 40-90 | 0.35 | trees
+wild | place:FLY_RIVER
+place:ACEH | paddies | 20-45 | 25-60 | 0.45 | bund
+place:HALMAHERA | patchwork | 20-50 | 30-70 | 0.20 | trees
+place:SUMBA | open | 60-140 | 80-160 | 0.12 | fence
+place:KELANTAN | paddies | 25-55 | 30-70 | 0.65 | bund
+place:SABAH | patchwork | 80-180 | 100-240 | 0.60 | track
+
+# --- Fill R27
+place:DEEP_SOUTH_THAILAND | patchwork | 30-70 | 40-90 | 0.35 | trees
+place:RAKHINE | paddies | 20-40 | 25-50 | 0.60 | bund
+place:KACHIN | patchwork | 30-70 | 40-90 | 0.30 | fence
+place:CENTRAL_HIGHLANDS_VN | patchwork | 50-110 | 60-160 | 0.70 | track
+place:NINH_BINH | paddies | 20-40 | 30-60 | 0.80 | bund
+place:BUKIDNON | open | 120-280 | 150-300 | 0.70 | track
+place:SAMAR | paddies | 20-40 | 25-50 | 0.25 | trees

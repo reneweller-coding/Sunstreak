@@ -289,3 +289,13 @@ walls dust 0.4 | place:SAOURA, place:ACACUS
 walls dust 0.25 | place:AURES
 cars 50 0.35 | place:SAOURA, place:ACACUS
 fresh 85 | place:GREEN_MOUNTAIN, place:ORANIE
+
+# --- Fill R26
+walls damp 0.3 | place:NEW_BRITAIN, place:HALMAHERA, place:SABAH, place:FLY_RIVER
+walls dust 0.25 | place:SUMBA
+cars 40 0.3 | place:SUMBA, place:NEW_BRITAIN
+
+# --- Fill R27
+walls damp 0.3 | place:RAKHINE, place:SAMAR, place:KACHIN
+walls dust 0.35 | place:CENTRAL_HIGHLANDS_VN, place:BUKIDNON
+cars 50 0.35 | place:CENTRAL_HIGHLANDS_VN

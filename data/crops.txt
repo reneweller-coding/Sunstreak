@@ -95,7 +95,7 @@ ripe maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, co
 young maize | country:KENYA, country:TANZANIA, country:UGANDA, country:RWANDA, country:BURUNDI, country:MALAWI, country:ZAMBIA, country:ZIMBABWE, country:ESWATINI, country:MOZAMBIQUE, country:ETHIOPIA, country:SOUTH AFRICA, country:LESOTHO, country:NAMIBIA | 11-12 | maize_young | 0.30
 
 # --- The tropics: oil palms, bananas, agave
-oil palms | country:MALAYSIA, country:INDONESIA, country:THAILAND, country:PAPUA NEW GUINEA, country:NIGERIA, country:GHANA, country:IVORY COAST, country:COLOMBIA, country:ECUADOR, country:COSTA RICA, country:CAMEROON, country:DR CONGO, country:CONGO, country:GABON, country:HONDURAS, country:GUATEMALA, country:SIERRA LEONE, country:LIBERIA, country:BENIN, -place:NORTHERN_GHANA, -place:SENOUFO, -place:FERLO, -place:LAS_LAJAS, -place:VOLCANO_AVENUE, -place:CLOUD_FOREST | all | oil_palms | 0.35 | humid | wet
+oil palms | country:MALAYSIA, country:INDONESIA, country:THAILAND, country:PAPUA NEW GUINEA, country:NIGERIA, country:GHANA, country:IVORY COAST, country:COLOMBIA, country:ECUADOR, country:COSTA RICA, country:CAMEROON, country:DR CONGO, country:CONGO, country:GABON, country:HONDURAS, country:GUATEMALA, country:SIERRA LEONE, country:LIBERIA, country:BENIN, -place:NORTHERN_GHANA, -place:SENOUFO, -place:FERLO, -place:LAS_LAJAS, -place:VOLCANO_AVENUE, -place:CLOUD_FOREST, -place:SUMBA, -place:HALMAHERA, -place:FLY_RIVER | all | oil_palms | 0.35 | humid | wet
 bananas | country:ECUADOR, country:COSTA RICA, country:COLOMBIA, country:PHILIPPINES, country:UGANDA, country:RWANDA, country:BURUNDI, country:TANZANIA, country:BRAZIL, country:DOMINICAN REPUBLIC, country:JAMAICA, country:HONDURAS, country:GUATEMALA, country:PANAMA, country:CAMEROON, country:MAURITIUS, country:FIJI, country:SAINT LUCIA, country:SAINT VINCENT, country:DOMINICA, country:HAITI, country:CUBA, country:NICARAGUA, country:MADAGASCAR, country:SRI LANKA, country:VIETNAM, country:LAOS, country:THAILAND, country:INDONESIA, -place:LAS_LAJAS, -place:VOLCANO_AVENUE | all | bananas | 0.30 | humid | wet
 bananas | region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/KARNATAKA, region:INDIA/MAHARASHTRA | all | bananas | 0.25 | wet
 blue agave | region:MEXICO/JALISCO, place:AGAVE_FIELDS | all | agave | 0.70
@@ -140,19 +140,19 @@ golden rice | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 9-10 | ri
 rice stubble | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 10-11 | rice_stubble | 0.30
 winter paddies | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 11-4 | rice_stubble | 0.20
 flooded terraces | region:CHINA/YUNNAN, GUIZHOU, GUANGXI | 12-4 | rice_flooded | 0.60
-rice seedlings | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 6-7 | rice_flooded | 0.60
-green rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 8-9 | rice | 0.60
-golden rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 10-11 | rice_gold | 0.60
-rice stubble | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 12 | rice_stubble | 0.50
-second rice seedlings | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 1 | rice_flooded | 0.50
-second rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 2-3 | rice | 0.50
-second harvest | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES | 4 | rice_gold | 0.50
-rice stubble | country:VIETNAM, PHILIPPINES | 5 | rice_stubble | 0.50
+rice seedlings | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 6-7 | rice_flooded | 0.60
+green rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 8-9 | rice | 0.60
+golden rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 10-11 | rice_gold | 0.60
+rice stubble | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 12 | rice_stubble | 0.50
+second rice seedlings | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 1 | rice_flooded | 0.50
+second rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 2-3 | rice | 0.50
+second harvest | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 4 | rice_gold | 0.50
+rice stubble | country:VIETNAM, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 5 | rice_stubble | 0.50
 dry season stubble | country:THAILAND, LAOS, CAMBODIA, MYANMAR | 5 | rice_stubble | 0.50
-rice seedlings | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice_flooded | 0.20
-green rice | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice | 0.25
-golden rice | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice_gold | 0.18
-rice stubble | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice_stubble | 0.08
+rice seedlings | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | all | rice_flooded | 0.20
+green rice | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | all | rice | 0.25
+golden rice | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | all | rice_gold | 0.18
+rice stubble | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | all | rice_stubble | 0.08
 rice seedlings | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN, -place:MUSTANG, -place:THARPARKAR, -place:BALOCHISTAN | 6-7 | rice_flooded | 0.45
 green rice | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN, -place:MUSTANG, -place:THARPARKAR, -place:BALOCHISTAN | 8-9 | rice | 0.45
 golden rice | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN, -place:MUSTANG, -place:THARPARKAR, -place:BALOCHISTAN | 10-11 | rice_gold | 0.40
@@ -255,10 +255,10 @@ pistachios | region:TURKEY/SOUTHEASTERN ANATOLIA | all | pistachios | 0.30
 date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, MAURITANIA, BAHRAIN, -place:IRAQI_KURDISTAN, -place:JEBEL_NAFUSA, -place:DHOFAR, -place:WESTERN_DESERT_IRAQ, -place:NINEVEH_PLAIN, -place:HEJAZ, -place:TABUK | all | dates | 0.35
 date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, MAURITANIA, BAHRAIN, -place:IRAQI_KURDISTAN, -place:JEBEL_NAFUSA, -place:DHOFAR, -place:AURES, -place:ORANIE, -place:GREEN_MOUNTAIN | all | dates | 0.35
 date palms | country:MOROCCO | all | dates | 0.12
-coconut grove | country:PHILIPPINES, SRI LANKA, MALDIVES, FIJI, SAMOA, TONGA, KIRIBATI, TUVALU, MICRONESIA, PALAU, MARSHALL ISLANDS, NAURU, COMOROS, VANUATU | all | coconuts | 0.30
+coconut grove | country:PHILIPPINES, SRI LANKA, MALDIVES, FIJI, SAMOA, TONGA, KIRIBATI, TUVALU, MICRONESIA, PALAU, MARSHALL ISLANDS, NAURU, COMOROS, VANUATU, -place:BUKIDNON | all | coconuts | 0.30
 coconut grove | region:INDIA/KERALA, GOA | all | coconuts | 0.25
 cocoa | country:IVORY COAST, GHANA, SAO TOME AND PRINCIPE, TRINIDAD AND TOBAGO, GRENADA, CAMEROON, DOMINICAN REPUBLIC, EQUATORIAL GUINEA, SOLOMON ISLANDS, -place:NORTHERN_GHANA, -place:SENOUFO, -place:PUNTA_CANA | all | cocoa | 0.30
-coffee | country:BRAZIL, COLOMBIA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, ETHIOPIA, KENYA, RWANDA, BURUNDI, PAPUA NEW GUINEA | all | coffee_bushes | 0.14
+coffee | country:BRAZIL, COLOMBIA, GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, ETHIOPIA, KENYA, RWANDA, BURUNDI, PAPUA NEW GUINEA, -place:FLY_RIVER, -place:NEW_BRITAIN | all | coffee_bushes | 0.14
 coffee | country:VIETNAM, LAOS, UGANDA, MEXICO, JAMAICA | all | coffee_bushes | 0.05
 tea | country:KENYA, SRI LANKA, RWANDA, MALAWI | all | tea | 0.22
 tea | region:INDIA/ASSAM, WEST BENGAL, KERALA | all | tea | 0.18
@@ -1536,3 +1536,31 @@ apple orchard | place:GREEN_MOUNTAIN | 6-10 | apples | 0.60
 grapes | place:GREEN_MOUNTAIN | 5-9 | vines | 0.40
 barley | place:GREEN_MOUNTAIN | 4-5 | barley | 0.40
 ripe barley | place:GREEN_MOUNTAIN | 6-7 | wheat | 0.40
+
+# --- Fill R26
+cocoa garden | place:NEW_BRITAIN | all | cocoa | 0.60
+coconut grove | place:NEW_BRITAIN | all | coconuts | 0.40
+coffee gardens | place:ACEH | all | coffee_bushes | 0.20
+nutmeg garden | place:HALMAHERA | all | orchard_green | 0.40
+coconut grove | place:HALMAHERA | all | coconuts | 0.35
+cassava | place:HALMAHERA | all | cassava | 0.20
+dry maize | place:SUMBA | 3-11 | maize_dry | 0.40
+young maize | place:SUMBA | 12-2 | maize | 0.40
+dry stubble | place:SUMBA | all | stubble | 0.40
+tobacco | place:KELANTAN | 3-8 | tobacco | 0.15
+oil palm estate | place:SABAH | all | oil_palms | 0.50
+tea garden | place:SABAH | all | tea | 0.20
+
+# --- Fill R27
+young rubber and fruit | place:DEEP_SOUTH_THAILAND | all | orchard_green | 0.30
+coconut grove | place:DEEP_SOUTH_THAILAND | all | coconuts | 0.20
+chillies | place:RAKHINE | 11-4 | chillies | 0.20
+tangerines | place:KACHIN | 10-2 | oranges | 0.30
+tangerine trees | place:KACHIN | 3-9 | orchard_green | 0.30
+walnut orchard | place:KACHIN | all | walnuts | 0.15
+coffee | place:CENTRAL_HIGHLANDS_VN | all | coffee_bushes | 0.75
+cassava | place:CENTRAL_HIGHLANDS_VN | all | cassava | 0.20
+pineapples | place:BUKIDNON | all | pineapples | 0.60
+maize | place:BUKIDNON | all | maize | 0.20
+sugar cane | place:BUKIDNON | all | sugar_cane | 0.15
+coconut grove | place:SAMAR | all | coconuts | 0.60

@@ -343,3 +343,31 @@ oleander | place:SAOURA | 4-9 | flowers_pink | 0.08
 spring flowers | place:ORANIE | 3-6 | flowers_yellow | 0.3
 desert gourds | place:ACACUS | all | desert_yellow | 0.05
 cyclamen and asphodel | place:GREEN_MOUNTAIN | all | flowers_pink | 0.15
+
+# --- Fill R26
+kunai grass | place:NEW_BRITAIN | all | grass_lush | 0.3
+red hibiscus | place:NEW_BRITAIN | all | flowers_red | 0.08
+flood grass | place:FLY_RIVER | all | grass_gold | 0.3
+water grass | place:FLY_RIVER | all | grass_green | 0.3
+roadside blossom | place:ACEH | all | flowers_pink | 0.08
+forest ferns | place:HALMAHERA | all | fern | 0.4
+dry savanna grass | place:SUMBA | all | grass_gold | 0.8
+brown tussocks | place:SUMBA | all | tuft_dry | 0.2
+sand grass | place:KELANTAN | all | grass_green | 0.25
+yellow daisies | place:KELANTAN | all | flowers_yellow | 0.08
+rank grass | place:SABAH | all | grass_lush | 0.4
+ferns | place:SABAH | all | fern | 0.25
+
+# --- Fill R27
+red ginger | place:DEEP_SOUTH_THAILAND | all | flowers_red | 0.08
+lush grass | place:DEEP_SOUTH_THAILAND | all | grass_lush | 0.3
+pale grass | place:RAKHINE | all | grass_dry | 0.25
+mountain flowers | place:KACHIN | all | flowers_purple | 0.15
+river ferns | place:KACHIN | all | fern | 0.3
+wild sunflowers | place:CENTRAL_HIGHLANDS_VN | 10-12 | flowers_yellow | 0.2
+tiger grass | place:CENTRAL_HIGHLANDS_VN | all | grass_dry | 0.2
+river lilies | place:NINH_BINH | all | flowers_pink | 0.08
+highland daisies | place:BUKIDNON | all | flowers_white | 0.12
+plateau grass | place:BUKIDNON | all | grass_green | 0.4
+wet ferns | place:SAMAR | all | fern | 0.35
+rank grass | place:SAMAR | all | grass_lush | 0.35

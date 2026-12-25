@@ -1396,3 +1396,31 @@ outfit region:LIBYA/GHAT | traditional | 75 | m | widerobe | turban:1.0 | bag:0.
 outfit region:LIBYA/GHAT | traditional | 60 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=16161E,2A1E3A,6A2A2A accent=16161E,8A2A2A head=16161E,2A2A4A
 outfit region:LIBYA/AL BAYDA | traditional | 35 | m | robe vest | fez:0.8 | bag:0.1 | top=E8E4D8,D8D0BC accent=2A2A30,4A3A2A head=8A1A1A,1E1A18
 outfit region:LIBYA/AL BAYDA | traditional | 30 | f | longdress shawl | headscarf:0.9 | bag:0.1 | top=8A2A6A,2A6A5A,A8382A accent=E8E4D8,D8B040 head=E8E4D8,8A2A3A
+
+# --- Fill R26
+outfit region:PAPUA NEW GUINEA/EAST NEW BRITAIN | traditional | 35 | f | longdress | - | basket:0.3 bag:0.2 | top=C83A4A,2A8AC8,E8A030,3AA860 accent=F0E8D0
+outfit region:PAPUA NEW GUINEA/EAST NEW BRITAIN | traditional | 30 | m | shirt wrap | - | bag:0.2 | top=E8E4D8,C8402A,3A6A9A bottom=1E3A5A,2A2A30,7A2A2A
+outfit region:PAPUA NEW GUINEA/WESTERN | traditional | 40 | f | longdress | straw:0.15 | basket:0.4 bundle:0.1 | top=8A2A6A,2A7A5A,D8602A,3A5AA8
+outfit region:PAPUA NEW GUINEA/WESTERN | traditional | 20 | m | sleeveless shorts | cap:0.2 | stick:0.2 bag:0.2 | top=5A6A4A,8A3A2A,2A4A6A bottom=3A3A34,2A2A30
+outfit region:INDONESIA/ACEH | traditional | 70 | f | tunic longskirt | headscarf:1.0 | bag:0.15 | top=6A2A5A,1E6A6A,C85A7A,E8E4D8,2A4A8A bottom=2A2A34,6A1E2A head=E8E4D8,2A2A34,C85A7A,3A8A8A
+outfit region:INDONESIA/ACEH | traditional | 25 | m | shirt wrap | kufi:0.9 | - | top=E8E4D8,8AB0C8 bottom=5A2A2A,2A4A3A head=1E1E24,E8E4D8
+outfit region:INDONESIA/MALUKU | traditional | 20 | f | shirt wrap | headscarf:0.4 | basket:0.25 | top=E86A5A,E8E4D8,3A8AA8 bottom=6A1E2A,2A3A6A
+outfit region:INDONESIA/EAST NUSA TENGGARA | traditional | 65 | m | shirt wrap | turban:0.7 | stick:0.15 bag:0.1 | top=E8E4D8,2A2A34,8A2A1E bottom=1E2A5A,6A1E1A,3A2A24 accent=C8702A head=8A2A1E,1E2A5A
+outfit region:INDONESIA/EAST NUSA TENGGARA | traditional | 60 | f | shirt wrap | - | basket:0.2 jar:0.15 | top=2A2A3A,E8E4D8,8A2A2A bottom=1E2A5A,7A1E1A,2A1E2A accent=E8D8B8
+outfit region:MALAYSIA/KELANTAN | traditional | 75 | f | tunic longskirt | headscarf:1.0 | bag:0.15 shopping:0.1 | top=E87AA0,8A4AC8,2A9A8A,F0C040,3A6AB8 bottom=E87AA0,8A4AC8,2A9A8A,3A3A6A head=E8E4D8,F0C0D0,2A8A7A,8A2A5A
+outfit region:MALAYSIA/KELANTAN | traditional | 30 | m | shirt wrap | kufi:0.8 | - | top=E8E4D8,9AB0C8,7A5A8A bottom=5A2A3A,2A5A4A,3A3A5A head=1E1E24,E8E4D8
+outfit region:MALAYSIA/SABAH | traditional | 30 | f | shirt wrap | conical:0.4 headscarf:0.4 | basket:0.2 | top=E87A3A,3A8A9A,C83A8A bottom=2A5A4A,6A2A3A,2A3A6A head=D8C890,E8E4D8
+
+# --- Fill R27
+outfit region:THAILAND/PATTANI | traditional | 65 | f | tunic wrap | headscarf:1.0 | bag:0.15 basket:0.1 | top=6A3A8A,2A7A6A,C86A8A,3A5A8A,8A3A3A bottom=2A5A4A,6A2A3A,8A5A2A head=E8E4D8,2A2A34,8A3A5A
+outfit region:THAILAND/PATTANI | traditional | 35 | m | shirt wrap | kufi:0.8 | - | top=E8E4D8,8AB0A0,5A7A9A bottom=2A4A6A,5A2A2A,3A5A3A head=1E1E24,E8E4D8
+outfit region:MYANMAR/RAKHINE | traditional | 60 | f | shirt wrap | conical:0.2 | jar:0.2 basket:0.2 | top=E86A3A,2A9A8A,E8E4D8,C8406A bottom=1E4A7A,8A1E4A,5A2A5A
+outfit region:MYANMAR/RAKHINE | traditional | 55 | m | shirt wrap | conical:0.3 | bag:0.15 | top=E8E4D8,8A9AB0,6A8A6A bottom=2A3A5A,3A5A7A,5A2A3A
+outfit region:MYANMAR/KACHIN | traditional | 30 | f | jacket wrap | headscarf:0.5 | basket:0.3 | top=1E1E28,2A1E2A bottom=8A1E22,A82A24 accent=C8C8D0 head=8A1E22
+outfit region:MYANMAR/KACHIN | traditional | 25 | m | jacket wrap | turban:0.2 flatcap:0.3 | bag:0.25 | top=3A4A3A,2A2A34,6A6A62 bottom=2A4A3A,3A2A4A
+outfit region:VIETNAM/GIA LAI | traditional | 30 | f | shirt longskirt sash | headscarf:0.3 | basket:0.35 | top=1E1E28,2A2A34 bottom=1E1E28,2A1E24 accent=B8202A head=B8202A
+outfit region:VIETNAM/GIA LAI | traditional | 18 | m | shirt trousers sash | - | basket:0.2 | top=1E1E28,3A3A34 bottom=2A2A30 accent=B8202A
+outfit region:VIETNAM/NINH BINH | traditional | 45 | any | shirt trousers | conical:0.95 | basket:0.2 | top=6A4A3A,3A4A4A,6A4A8A,3A6A5A bottom=2A2A30,3A3A3A head=E0D098,D8C890
+outfit region:PHILIPPINES/BUKIDNON | traditional | 20 | f | tunic longskirt sash | headscarf:0.5 | bag:0.2 basket:0.1 | top=B81E22,C8302A bottom=18161A,B81E22 accent=F0ECE0,E8C030 head=B81E22
+outfit region:PHILIPPINES/BUKIDNON | traditional | 15 | m | shirt trousers vest | turban:0.3 cowboy:0.3 | - | top=B81E22,F0ECE0 bottom=18161A,3A3A44 accent=B81E22 head=B81E22
+outfit region:PHILIPPINES/SAMAR | traditional | 20 | any | tshirt shorts | straw:0.6 | basket:0.2 bundle:0.1 | top=E8A030,2A8AC8,E8E4D8,3AA860 bottom=3A4A6A,6A5A44 head=D8C890,C8B070
