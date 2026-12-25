@@ -351,6 +351,8 @@ place MEXICO_CITY | MEXICO CITY | MEXICO | HAZE | MEXICO CITY
     lamps 30
     posts 0
     landmark VICTORY_COLUMN 25 40
+    landmark OW_CDMX_BELLAS_ARTES 42 70
+    landmark OW_CDMX_LATINO_TOWER 60 100
     p ROW_HOUSES 0.15 4 30
     c E8A870 8A8A8A
     pastel
