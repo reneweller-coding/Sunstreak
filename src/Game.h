@@ -803,6 +803,18 @@ private:
     void finishCrossing();
 
     /**
+     * @brief Waits for the vehicles of the place at a distance (Models::needTraffic()); a bench run says so if it had to.
+     * @param[in] s  the distance along the road
+     */
+    void needTrafficAt( double s );
+
+    /**
+     * @brief Has what drives and runs on rails in this stage and the next ones built ahead of time, and uploads what is
+     *        ready.
+     */
+    void prepareVehicles();
+
+    /**
      * @brief Moves the crossing on; the far side is built meanwhile.
      * @param[in] mi  the menu keys (skip)
      */

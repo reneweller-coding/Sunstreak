@@ -21,7 +21,6 @@
 #include <array>
 #include <atomic>
 #include <cstdint>
-#include <future>
 #include <map>
 #include <memory>
 #include <string>
@@ -32,6 +31,8 @@ namespace sunstreak
 {
 
 class Models;
+struct LateBuild;
+struct Ride;
 struct ScriptName;
 
 /**
@@ -351,13 +352,26 @@ struct DrivenShape
  */
 DrivenShape buildDriven( const DataShape &shape, const SignatureShape &sig, size_t paint, bool far, bool bare );
 
-/** @brief What is built off the main thread after the start: the shapes that drive and the everyday bodies. */
+/** @brief Everything that drives, built at once (the memory report; the game builds it place by place). */
 struct LateMeshes
 {
     std::vector<DrivenShape> m_driven;     ///< every mesh of the shapes that drive
     std::vector<MeshBuilder> m_everyday;   ///< per BodyE its near and far template, in the key colours
     std::vector<MeshBuilder> m_rides;      ///< the everyday two-wheelers: near, far, and both without riders
 };
+
+/**
+ * @brief Whose plates a model carries, by its name.
+ * @param[in] name  the model's or the shape's name
+ * @return the kind (lorries and two-wheelers are told apart by their flags)
+ */
+PlateKindE plateKindOf( const std::string &name );
+
+/** @return every everyday two-wheeler the data's countries ask for: each kind and part of the world, its riders */
+std::vector<Ride> allRides();
+
+/** @return every mesh of everything that drives, built on two threads */
+LateMeshes buildLate();
 
 /**
  * @brief What the models take in memory, part by part, as text (needs no GL context: it builds what the game builds).
@@ -379,11 +393,65 @@ public:
     void unload();
 
     /**
-     * @brief Takes over the meshes of the data shapes that drive once they are built: the first call starts that off the main thread
-     *        and no call waits for it unless asked: until then signaturePick() finds none.
-     * @param[in] wait  wait for them: a race is about to start, or the data files are to be read again
+     * @brief Gives everything that drives and is built only where it is wanted its slot in m_traffic, without a mesh:
+     *        the everyday two-wheelers and cars and the data shapes that drive (needs no GL context).
      */
-    void finishSignature( bool wait );
+    void layoutTraffic();
+
+    /**
+     * @brief The slots of everything built late that the traffic of a place can pick.
+     * @param[in] place  the place
+     * @return them, sorted
+     */
+    std::vector<int> trafficSlots( BiomeE place ) const;
+
+    /**
+     * @brief Has the vehicles of a place built off the main thread; pumpLate() uploads them. Cheap when asked again.
+     * @param[in] place  the place
+     */
+    void wantTraffic( BiomeE place );
+
+    /**
+     * @brief Waits until all vehicles of a place are there: before the first one is spawned in a race, so that a seed
+     *        brings the same traffic however fast a computer builds.
+     * @param[in] place  the place
+     * @return how long it waited (ms; 0: all was there)
+     */
+    float needTraffic( BiomeE place );
+
+    /**
+     * @brief Whether a model's meshes and sizes are there.
+     * @param[in] model  its index in m_traffic
+     * @return true if it may be spawned
+     */
+    bool ready( int model ) const;
+
+    /**
+     * @brief Waits for one model (nothing to do when ready()).
+     * @param[in] model  its index in m_traffic
+     */
+    void needModel( int model );
+
+    /**
+     * @brief Has a train built off the main thread.
+     * @param[in] line  its index in trainLines() (another number: nothing)
+     */
+    void wantTrain( int line );
+
+    /**
+     * @brief Waits for a train: before it is drawn.
+     * @param[in] line  its index in trainLines() (another number: nothing)
+     */
+    void needTrain( int line );
+
+    /**
+     * @brief Uploads what was built.
+     * @param[in] most  how many vehicles or trains at most (a frame takes a few)
+     */
+    void pumpLate( size_t most );
+
+    /** @brief Stops the building: what is queued is dropped and what is being built finished (before reloadData()). */
+    void finishLate();
 
     /**
      * @brief The model of an everyday two-wheeler.
@@ -393,21 +461,6 @@ public:
      * @return its index in m_traffic, -1 while none is built or none of the kind rides there
      */
     int rideModel( TwoE kind, FleetE fleet, int variant ) const;
-
-private:
-    /**
-     * @brief Paints and uploads everyday cars from the templates.
-     * @param[in] most  how many at most (the menu's frames take a few each)
-     */
-    void paintEveryday( size_t most );
-
-    /**
-     * @brief Uploads everyday two-wheelers from their triangles.
-     * @param[in] most  how many at most
-     */
-    void uploadRides( size_t most );
-
-public:
 
     /**
      * @brief A prop's triangles.
@@ -580,14 +633,8 @@ public:
     std::vector<int>          m_creatureModel;       ///< per data shape: its traffic model if it swims (-1: none)
     std::map<std::string, int> m_roamModel;          ///< per species of a "roam" line: its traffic model when it crosses
     std::vector<std::vector<int>> m_everydayModel;   ///< per BodyE and paint (data/traffic.txt): its model, or -1
-    std::future<LateMeshes>   m_signatureWork;       ///< what is built off the main thread after the start
-    std::vector<MeshBuilder>  m_templates;           ///< the everyday bodies (near, far), until every paint is uploaded
-    size_t                    m_painted = 0;         ///< how many everyday paints are uploaded
     std::vector<std::vector<int>> m_rideModel;       ///< per TwoE and fleet: the everyday two-wheelers' models
-    std::vector<MeshBuilder>      m_rideMeshes;      ///< their triangles until uploaded, four a model
-    size_t                        m_rideFirst = 0;   ///< the first of them in m_traffic
-    size_t                        m_rideDone = 0;    ///< how many are uploaded
-    bool                                  m_signatureWanted = false;   ///< they are still to be started
+    size_t                        m_rideFirst = 0;   ///< the first slot built late (the everyday two-wheelers begin them)
     size_t                    m_creatureFirst = 0;   ///< the first creature in m_traffic (they come last)
     std::vector<int>
         m_policeModel;   ///< per data shape: its model if a patrol car, ambulance or fire engine (-1: none)
@@ -610,6 +657,14 @@ public:
     MeshBuilder                      m_camera;         ///< a speed camera on its post, facing -z
 
 private:
+    /**
+     * @brief Uploads one item of m_late, if it is built.
+     * @param[in] item  the item
+     */
+    void uploadLate( size_t item );
+
+    std::shared_ptr<LateBuild> m_late;   ///< what is built where it is wanted (layoutTraffic())
+
     /** @brief Builds the props. */
     void buildProps();
 

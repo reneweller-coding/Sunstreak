@@ -103,9 +103,9 @@ void service( MeshBuilder &mb, const std::string &prefix, int skip )
 DataShape aroundPerson( const DataShape &s )
 {
     std::vector<Vector2> at;   // where its people are (x, z), those near the first
-    for ( const std::string &line : s.m_lines )
+    for ( std::string_view line : s.m_lines )
     {
-        const std::vector<std::string> w = splitLine( line, ' ' );
+        const std::vector<std::string> w = splitLine( std::string( line ), ' ' );
         if ( w.front() != "person" || w.size() < 4 ) continue;
         const Vector2 p = { std::strtof( w[1].c_str(), nullptr ), std::strtof( w[3].c_str(), nullptr ) };
         if ( at.empty() || Vector2Distance( p, at.front() ) < 2.5f ) at.push_back( p );
@@ -113,9 +113,9 @@ DataShape aroundPerson( const DataShape &s )
     DataShape cut = s;
     if ( at.empty() ) return cut;
     cut.m_lines = { "at " + std::to_string( -at.front().x ) + " 0 " + std::to_string( -at.front().y ) };
-    for ( const std::string &line : s.m_lines )
+    for ( std::string_view line : s.m_lines )
     {
-        const std::vector<std::string> w = splitLine( line, ' ' );
+        const std::vector<std::string> w = splitLine( std::string( line ), ' ' );
         if ( w.size() < 5 || w.front() == "part" || w.front() == "at" || w.front() == "repeat" || w.front() == "ring" )
             continue;
         const float x = std::strtof( w[1].c_str(), nullptr ), y = std::strtof( w[2].c_str(), nullptr ),
@@ -491,7 +491,7 @@ ModelSheet buildModelSheet( const std::string &name )
         {
             auto has = [&]( const char *word )
             {
-                for ( const std::string &line : shape.m_lines )
+                for ( std::string_view line : shape.m_lines )
                     if ( line.rfind( word, 0 ) == 0 ) return true;
                 return false;
             };
@@ -1029,7 +1029,7 @@ ModelSheet buildModelSheet( const std::string &name )
         for ( const DataShape &s : dataShapes() )
         {
             std::string people;
-            for ( const std::string &line : s.m_lines )
+            for ( std::string_view line : s.m_lines )
                 if ( line.rfind( "person ", 0 ) == 0 ) people += line;
             if ( people.empty() || !seen.insert( people ).second ) continue;
             if ( n >= skip && n < skip + 30 )

@@ -756,7 +756,7 @@ bool rockWords( const std::vector<std::string> &w, RockSpec &s )
 
 bool vehicleShape( const DataShape &shape )
 {
-    for ( const std::string &line : shape.m_lines )
+    for ( std::string_view line : shape.m_lines )
         for ( const char *word : { "carbody ", "cabfront ", "vehicle", "car ", "busbody ", "bonnet ", "scooter ",
                                    "motorbike ", "bicycle ", "wheel ", "tyre ", "hull ", "trainnose ", "coach " } )
             if ( line.rfind( word, 0 ) == 0 ) return true;
@@ -811,18 +811,19 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
     const bool vehicle = vehicleShape( shape );
     // Three animals or more are a herd: lighter, and each a little different.
     int animals = 0;
-    for ( const std::string &line : shape.m_lines ) animals += line.rfind( "animal ", 0 ) == 0 ? 1 : 0;
+    for ( std::string_view line : shape.m_lines ) animals += line.rfind( "animal ", 0 ) == 0 ? 1 : 0;
     // The great crowns: green balls more than 3 m wide that stand free of the ground.
     int greatCrowns = 0;
-    for ( const std::string &line : shape.m_lines )
+    for ( std::string_view line : shape.m_lines )
     {
-        const std::vector<std::string> w = splitLine( line, ' ' );
+        const std::vector<std::string> w = splitLine( std::string( line ), ' ' );
         if ( w.size() < 8 || w[0] != "blob" ) continue;
         auto f = [&]( size_t i ) { return std::strtof( w[i].c_str(), nullptr ); };
         greatCrowns += std::max( { f( 4 ), f( 5 ), f( 6 ) } ) > 3.0f && f( 2 ) - f( 5 ) > 0.8f ? 1 : 0;
     }
-    for ( const std::string &line : shape.m_lines )
+    for ( std::string_view text : shape.m_lines )
     {
+        const std::string        line( text );
         std::vector<std::string> w = splitLine( line, ' ' );
         const std::string        op = w.front();
         // Numbers first, then a colour or two, then a material.
@@ -1509,7 +1510,7 @@ void Models::buildDataLandmarks()
         m_props[k].emplace_back();
         m_parts[k].resize( m_props[k].size() );
         if ( std::none_of( shape.m_lines.begin(), shape.m_lines.end(),
-                           []( const std::string &l ) { return l.rfind( "part ", 0 ) == 0; } ) )
+                           []( std::string_view l ) { return l.rfind( "part ", 0 ) == 0; } ) )
         {
             m_lazy[i] = true;
             continue;

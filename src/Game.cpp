@@ -976,7 +976,11 @@ void Game::finishCrossing()
     m_car.reset( carSpec( m_carIndex ), s, x, *m_track );
     m_skidOn[0] = m_skidOn[1] = false;
     const float density = m_traffic.m_density;
-    if ( !m_demo ) m_models.finishSignature( true );
+    if ( !m_demo )
+    {
+        needTrafficAt( s );
+        needTrafficAt( s + 900.0 );
+    }
     m_traffic.reset( m_seed ^ static_cast<uint64_t>( s ), s );
     m_traffic.m_density = density;
     m_pedestrians.reset( m_seed ^ static_cast<uint64_t>( s ), s );
@@ -1206,6 +1210,44 @@ void Game::eraseProgress()
     settingsChanged();
 }
 
+void Game::needTrafficAt( double s )
+{
+    const BiomeE place = m_track->stageBiome( m_track->stageAt( s ) );
+    const float  waited = m_models.needTraffic( place );
+    if ( waited > 1.0f && !m_options.m_bench.empty() )
+        TraceLog( LOG_WARNING, "TRAFFIC: waited %.0f ms for %s", static_cast<double>( waited ),
+                  biomeKey( place ).c_str() );
+}
+
+void Game::prepareVehicles()
+{
+    if ( m_track )
+    {
+        const Track &track = *m_track;
+        const int    here = track.stageAt( m_car.m_s ), ahead = track.stageAt( m_car.m_s + 900.0 );
+        // The stage of the car, the one the traffic spawns in, and the one after each; at a fork both ways.
+        for ( const int stage : { here, here + 1, ahead, ahead + 1 } )
+        {
+            m_models.wantTraffic( track.stageBiome( stage ) );
+            if ( const Fork fork = track.fork( stage ); fork.m_exists && fork.m_chosen == 0 )
+            {
+                m_models.wantTraffic( fork.m_left );
+                m_models.wantTraffic( fork.m_right );
+            }
+        }
+        for ( const int stage : { here, here + 1 } )
+        {
+            TrainStretch viaduct;
+            if ( stageTrain( track, stage, viaduct ) ) m_models.wantTrain( viaduct.m_line );
+            RailStretch rail;
+            if ( !stageRail( track, stage, rail ) ) continue;
+            m_models.wantTrain( rail.m_line );
+            for ( int nth = 0; nth < 3; ++nth ) m_models.wantTrain( railTrain( track, rail, m_rail.m_count + nth ) );
+        }
+    }
+    m_models.pumpLate( 6 );
+}
+
 void Game::reloadGameData()
 {
     // Places are numbered anew: the records go by name through their file, the chosen places by their IDs.
@@ -1217,7 +1259,7 @@ void Game::reloadGameData()
                               sceneryKey = key( m_setup.m_params.m_biome );
     const std::vector<int8_t> choices = m_track ? m_track->tourChoices() : std::vector<int8_t>();
     m_world.clear();
-    m_models.finishSignature( true );   // their builder reads the data
+    m_models.finishLate();   // its builders read the data
     const std::string from = reloadData( GetApplicationDirectory() );
     resetDataErrors();
     const int errors = dataErrors();
@@ -1257,7 +1299,11 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_car.reset( carSpec( m_carIndex ), startS,
                  laneCenter( keepLeft ? ( seg.m_lanes - 1 ) / 2 : seg.m_lanes / 2, seg.m_lanes, seg.m_halfWidth ),
                  *m_track );
-    if ( !m_demo ) m_models.finishSignature( true );
+    if ( !m_demo )
+    {
+        needTrafficAt( startS );
+        needTrafficAt( startS + 900.0 );
+    }
     m_traffic.reset( seed, startS );
     m_crashTest = false;
     m_hazardPhase = 0.0f;
@@ -1817,7 +1863,7 @@ void Game::progress( double ds )
 
 void Game::frame( float dt )
 {
-    m_models.finishSignature( false );
+    prepareVehicles();
     m_frameStart = GetTime();
     m_dt = dt;
     m_time += dt;
@@ -1940,6 +1986,7 @@ void Game::frame( float dt )
                 for ( int k = 0; k < static_cast<int>( std::size( crashes ) ); ++k )
                     if ( what == crashes[k] )
                     {
+                        if ( !m_demo ) needTrafficAt( m_car.m_s + 60.0 );
                         m_traffic.crashNow( k, m_car, *m_track, m_models );
                         m_crashTest = true;
                         m_hazardPhase = -m_time * 1.5f;
@@ -2373,7 +2420,18 @@ void Game::step( float h, const CarInput &in )
         m_traffic.m_harvest = !placeLocation( here, at ) || at.m_lat >= 0.0f ? month >= 6 && month <= 9
                                                                            : month >= 1 && month <= 4;
     }
+    // Its vehicles are there before the first is spawned, so that a seed brings the same traffic on every computer.
+    if ( !m_demo ) needTrafficAt( m_car.m_s + 900.0 );
+    m_traffic.m_onlyReady = m_demo;
     m_traffic.update( h, track, m_car, m_models, m_ev );
+    for ( TrafficCar &c : m_traffic.m_cars )
+        if ( !m_models.ready( c.m_model ) )
+        {   // A vehicle its place did not ask for: trafficSlots() missed it.
+            TraceLog( LOG_WARNING, "TRAFFIC: model %d was not asked for", c.m_model );
+            m_models.needModel( c.m_model );
+            c.m_length = m_models.m_traffic[static_cast<size_t>( c.m_model )].m_length;
+            c.m_width = m_models.m_traffic[static_cast<size_t>( c.m_model )].m_width;
+        }
     {
         // The people on foot: the street of this moment, the car among them.
         const Environment &env = m_lastEnv;
@@ -2488,11 +2546,13 @@ void Game::step( float h, const CarInput &in )
     // The trains of a ground line: a soft rush of air as one comes by.
     if ( m_rail.update( h, track, m_car.m_s, m_car.m_speed ) && !m_demo )
         m_audio.play( SfxE::WHOOSH, 0.35f, m_rail.m_line.m_side );
+    if ( m_rail.m_on ) m_models.needTrain( m_rail.m_train );   // wanted ahead; a wait only if that was too late
     {
         // A fast train on its viaduct beside the road: pass its nose before the stretch ends.
         TrainEvents ev;
         const bool  enabled = !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
         m_train.update( h, track, m_car, enabled, ev );
+        if ( m_train.active() ) m_models.needTrain( m_train.m_stretch.m_line );
         const std::string name = m_train.m_stretch.m_line >= 0
                                      ? trainLines()[static_cast<size_t>( m_train.m_stretch.m_line )].m_name
                                      : std::string();

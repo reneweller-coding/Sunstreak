@@ -166,6 +166,8 @@ const std::vector<DataShape> &dataShapes()
                             out.back().m_lines.push_back( line );
                     }
                 }
+            out.shrink_to_fit();
+            for ( DataShape &d : out ) d.m_lines.shrink_to_fit();
             return out;
         } );
 }

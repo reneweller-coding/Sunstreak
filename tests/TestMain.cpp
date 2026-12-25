@@ -1812,12 +1812,12 @@ int main( int argc, char **argv )
                 const bool big = !sig.m_twoWheeler && ( sig.m_truck || nr.m_length > 5.6f );
                 // (passengers or an animal on an open bed come on top of a far car's: about 200 each)
                 const bool aboard = std::any_of( shape.m_lines.begin(), shape.m_lines.end(),
-                                                 []( const std::string &l )
-                                                 { return l.find( "person" ) != std::string::npos || l.rfind( "animal ", 0 ) == 0; } );
+                                                 []( std::string_view l )
+                                                 { return l.find( "person" ) != std::string_view::npos || l.rfind( "animal ", 0 ) == 0; } );
                 // A two-wheeler is as round as one built in code; more for two on it or a load.
                 int  persons = 0;
                 bool laden = false;
-                for ( const std::string &l : shape.m_lines )
+                for ( std::string_view l : shape.m_lines )
                     persons += l.rfind( "person ", 0 ) == 0 ? 1 : 0, laden = laden || l.rfind( "load ", 0 ) == 0;
                 const bool cheap = tn <= ( sig.m_twoWheeler ? ( persons > 1 || laden ? 2600u : 2200u ) : big ? 3850u : aboard ? 4000u : 3700u ) &&
                                    tf <= ( big ? 1400u : aboard && !sig.m_twoWheeler ? 1100u : 600u );
@@ -1929,6 +1929,69 @@ int main( int argc, char **argv )
             }
             right = right && std::abs( 100.0f * static_cast<float>( none ) / Draws - ( 100.0f - sum ) ) < 0.5f;
             check( right && sum >= 15.0f, "India's towns get their own vehicles by their shares" );
+        }
+        {   // What drives is built place by place (LateModels.cpp): a place asks for all its traffic can pick.
+            Models models, other;   // slots only, no meshes
+            models.layoutTraffic();
+            other.layoutTraffic();
+            std::vector<BiomeE> places;
+            for ( int k = 0; k < 30; ++k )
+            {
+                int i = k * biomeCount() / 30;
+                while ( i < biomeCount() - 1 && !biomeDef( static_cast<BiomeE>( i ) ).m_country ) ++i;
+                places.push_back( static_cast<BiomeE>( i ) );
+            }
+            // The traffic's draws at a place, as the models' numbers.
+            auto draws = []( const Models &m, BiomeE id, int rounds )
+            {
+                std::vector<int> out;
+                const BiomeDef  &place = biomeDef( id );
+                if ( !place.m_country ) return out;
+                const EverydayMix *here = everydayMix( everydayData(), place.m_is );
+                Rng                rng( 11 );
+                for ( int k = 0; k < rounds; ++k )
+                {
+                    const DrivePlace at = drivePlace( place, id, k % 2 == 0 );
+                    out.push_back( signaturePick( m, at, rng, k % 4 < 2 ) );
+                    out.push_back( lorryPick( m, at, rng ) );
+                    if ( !here ) continue;
+                    const auto [body, paint] = pickEveryday( *here, rng );
+                    out.push_back( m.m_everydayModel[static_cast<size_t>( body )][static_cast<size_t>( paint )] );
+                    if ( here->m_two > 0.0f )
+                        out.push_back( m.rideModel( pickTwo( *here, rng ), countryInfo( place.m_country ).m_fleet,
+                                                    rng.rangeInt( 0, RideVariants - 1 ) ) );
+                }
+                return out;
+            };
+            bool   asked = true, alike = true;
+            size_t picked = 0;
+            for ( BiomeE id : places ) other.wantTraffic( id );   // others loaded, or being built
+            other.finishLate();
+            for ( BiomeE id : places )
+            {
+                const std::vector<int> slots = models.trafficSlots( id );
+                const std::vector<int> got = draws( models, id, 4000 );
+                for ( int m : got )
+                {
+                    if ( m < 0 ) continue;
+                    ++picked;
+                    asked = asked && std::binary_search( slots.begin(), slots.end(), m );
+                }
+                alike = alike && got == draws( other, id, 4000 );
+            }
+            for ( int i = 0; i < biomeCount(); ++i )   // and a few draws at every place of the tour
+            {
+                const BiomeE           id = static_cast<BiomeE>( i );
+                const std::vector<int> slots = models.trafficSlots( id );
+                for ( int m : draws( models, id, 40 ) )
+                    if ( m >= 0 && !std::binary_search( slots.begin(), slots.end(), m ) )
+                    {
+                        asked = false;
+                        std::printf( "      %s picks vehicle %d without asking for it\n", biomeKey( id ).c_str(), m );
+                    }
+            }
+            check( asked && picked > 100000, "a place asks for every vehicle its traffic can pick" );
+            check( alike, "what a place picks does not depend on what else is loaded" );
         }
         {   // The lorries of the places ("drives ... lorry"): picked among themselves, no part of the 35 per cent.
             DrivesRule r;
@@ -2199,8 +2262,9 @@ int main( int argc, char **argv )
                 const DataShape &shape = dataShapes()[static_cast<size_t>( driving[s].m_shape )];
                 std::vector<std::vector<std::string>> persons;
                 bool                                  carries = false;
-                for ( const std::string &line : shape.m_lines )
+                for ( std::string_view text : shape.m_lines )
                 {
+                    const std::string line( text );
                     const std::vector<std::string> w = splitLine( line, ' ' );
                     if ( w.front() == "person" ) persons.push_back( w );
                     carries = carries || w.front() == "load";
@@ -3485,8 +3549,9 @@ int main( int argc, char **argv )
             {
                 if ( shape.m_name.rfind( "TRAIN_", 0 ) == 0 ) continue; // Rolling stock on rails has no car body.
                 bool wheels = false, pane = false, body = false, word = false;
-                for ( const std::string &line : shape.m_lines )
+                for ( std::string_view text : shape.m_lines )
                 {
+                    const std::string line( text );
                     const std::vector<std::string> w = splitLine( line, ' ' );
                     if ( w.empty() ) continue;
                     auto f = [&]( size_t i ) { return i < w.size() ? std::strtof( w[i].c_str(), nullptr ) : 0.0f; };
@@ -3603,8 +3668,9 @@ int main( int argc, char **argv )
                     std::string m_colour;
                 };
                 std::vector<Body> bodies;
-                for ( const std::string &line : shape.m_lines )
+                for ( std::string_view text : shape.m_lines )
                 {
+                    const std::string line( text );
                     const std::vector<std::string> w = splitLine( line, ' ' );
                     if ( w.size() < 8 || ( w[0] != "busbody" && w[0] != "cabfront" && w[0] != "bonnet" ) ) continue;
                     auto f = [&]( size_t i ) { return std::strtof( w[i].c_str(), nullptr ); };
@@ -3717,8 +3783,9 @@ int main( int argc, char **argv )
             for ( const DataShape &shape : dataShapes() )
             {
                 bool vehicle = false;
-                for ( const std::string &line : shape.m_lines )
+                for ( std::string_view text : shape.m_lines )
                 {
+                    const std::string line( text );
                     const std::vector<std::string> w = splitLine( line, ' ' );
                     if ( w.empty() ) continue;
                     for ( const char *known : { "car", "carbody", "cabfront", "busbody", "bonnet", "trainnose", "hull" } )
@@ -6394,8 +6461,9 @@ int main( int argc, char **argv )
         {
             std::vector<Vector3> heads, bodies;
             bool                 skinHead = false, person = false;
-            for ( const std::string &line : sh.m_lines )
+            for ( std::string_view text : sh.m_lines )
             {
+                const std::string line( text );
                 const std::vector<std::string> w = splitLine( line, ' ' );
                 person = person || w.front() == "person";
                 const std::string &last = w.back();
@@ -6639,8 +6707,9 @@ int main( int argc, char **argv )
         {
             std::string text = sh.m_name;
             int         blobs = 0, animals = 0;
-            for ( const std::string &line : sh.m_lines )
+            for ( std::string_view raw : sh.m_lines )
             {
+                const std::string line( raw );
                 const std::vector<std::string> w = splitLine( line, ' ' );
                 if ( w.empty() ) continue;
                 if ( w[0][0] == '#' ) text += " " + line;

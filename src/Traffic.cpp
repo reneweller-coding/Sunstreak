@@ -64,7 +64,7 @@ const DataShape *shapeOf( const Models &models, int model )
 bool hasLine( const DataShape *shape, const char *word )
 {
     return shape && std::any_of( shape->m_lines.begin(), shape->m_lines.end(),
-                                 [&]( const std::string &l ) { return l.rfind( word, 0 ) == 0; } );
+                                 [&]( std::string_view l ) { return l.rfind( word, 0 ) == 0; } );
 }
 
 /**
@@ -77,7 +77,7 @@ bool strappedOn( const DataShape *shape )
 {
     if ( !shape ) return false;
     bool rider = false;
-    for ( const std::string &l : shape->m_lines )
+    for ( std::string_view l : shape->m_lines )
     {
         rider = rider || l.rfind( "person ", 0 ) == 0;
         if ( rider && ( l.rfind( "box ", 0 ) == 0 || l.rfind( "blob ", 0 ) == 0 ) ) return true;
@@ -108,10 +108,10 @@ float twoWheelerMass( const VehicleModel &vm, const DataShape *shape )
  */
 void dressAsRidden( const DataShape &shape, int which, Look &look )
 {
-    for ( const std::string &line : shape.m_lines )
+    for ( std::string_view line : shape.m_lines )
     {
         if ( line.rfind( "person ", 0 ) != 0 || which-- > 0 ) continue;
-        const std::vector<std::string> w = splitLine( line, ' ' );
+        const std::vector<std::string> w = splitLine( std::string( line ), ' ' );
         auto colour = []( const std::string &word )
         {
             const unsigned long v = std::strtoul( word.c_str(), nullptr, 16 );
@@ -747,7 +747,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
             const std::vector<int> &paints = models.m_signatureModel[i];
             const int               m = paints[own.size() % paints.size()];
             const VehicleModel     &vm = models.m_traffic[static_cast<size_t>( m )];
-            if ( vm.m_length > 0.0f && vm.m_twoWheeler == ( kind == 0 ) ) own.push_back( m );
+            if ( models.ready( m ) && vm.m_twoWheeler == ( kind == 0 ) ) own.push_back( m );
         }
     const EverydayMix *here = kind == 0 && place.m_country
                                   ? everydayMix( everydayData(), place.m_is )
@@ -758,7 +758,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
         for ( int v = 0; v < 3; ++v )
         {
             const int m = models.rideModel( pickTwo( *here, rng ), countryInfo( place.m_country ).m_fleet, v + 1 );
-            if ( m >= 0 ) own.push_back( m );
+            if ( m >= 0 && models.ready( m ) ) own.push_back( m );
         }
     }
     if ( kind >= 5 && !own.empty() )
@@ -776,7 +776,9 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
     {
         // A lorry of the place.
         Rng rng( static_cast<uint64_t>( player.m_s ) * 131 + static_cast<uint64_t>( id ) );
-        if ( const int lorry = lorryPick( models, drivePlace( place, id, seg.m_lanes >= 3 ), rng ); lorry >= 0 ) model = lorry;
+        if ( const int lorry = lorryPick( models, drivePlace( place, id, seg.m_lanes >= 3 ), rng );
+             lorry >= 0 && models.ready( lorry ) )
+            model = lorry;
     }
     if ( model < 0 ) return;
     std::erase_if( m_cars, [&]( const TrafficCar &c )
@@ -1110,10 +1112,13 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     const EverydayMix *here = spawnPlace.m_country
                                   ? everydayMix( everydayData(), spawnPlace.m_is )
                                   : nullptr;
+    // The menu's drive takes what is built; a race has waited for all of the place, and what comes must not depend on it.
+    auto there = [&]( int model ) { return model >= 0 && ( !m_onlyReady || models.ready( model ) ); };
     auto twoWheeler = [&]( Rng &rng ) -> int
     {
         const TwoE kind = pickTwo( *here, rng );
-        return models.rideModel( kind, spawnLand.m_fleet, rng.rangeInt( 0, RideVariants - 1 ) );
+        const int  model = models.rideModel( kind, spawnLand.m_fleet, rng.rangeInt( 0, RideVariants - 1 ) );
+        return there( model ) ? model : -1;
     };
     auto vehicle = [&]( Rng &rng, bool city, int &swarm, bool flocks ) -> int
     {
@@ -1164,11 +1169,12 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         {
             const auto [body, paint] = pickEveryday( *mix, rng );
             const int own = models.m_everydayModel[static_cast<size_t>( body )][static_cast<size_t>( paint )];
-            if ( own >= 0 ) model = own;
+            if ( there( own ) ) model = own;
         }
         // A lorry of the place's own (data shapes with "lorry") in the place of the one that is the same everywhere.
         if ( truck && spawnPlace.m_country && !models.m_signatureModel.empty() )
-            if ( const int own = lorryPick( models, drivePlace( spawnPlace, spawnId, city ), rng ); own >= 0 )
+            if ( const int own = lorryPick( models, drivePlace( spawnPlace, spawnId, city ), rng );
+                 there( own ) )
                 model = own;
         // The country's way of driving: tractors on its country roads, road trains in the outback.
         // Which tractor: the one answer the fields ask too (Tractors.h).
@@ -1191,7 +1197,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         if ( spawnPlace.m_country && !models.m_signatureModel.empty() )
         {
             const int own = signaturePick( models, drivePlace( spawnPlace, spawnId, city ), rng, m_ownOnly );
-            if ( own >= 0 ) model = own;
+            if ( there( own ) ) model = own;
         }
         return model;
     };
