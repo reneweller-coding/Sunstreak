@@ -479,3 +479,6 @@ kites | place:AMRITSAR, place:LUDHIANA | town | any | 0.10
 anglers | place:DHANBAD, place:BHUBANESWAR, place:ASANSOL | water | any | 0.08
 boat_launch | place:SRINAGAR | water | any | 0.10
 washing | place:ASANSOL | water | any | 0.06
+
+# --- Fill M19
+anglers | place:KISANGANI, place:BUKAVU, place:GOMA, place:POINTE_NOIRE, place:BENGUELA, place:BUJUMBURA, place:MWANZA | water | any | 0.07

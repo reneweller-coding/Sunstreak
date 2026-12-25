@@ -552,3 +552,6 @@ market         | place:NUREMBERG, place:LILLE, place:LEIPZIG | town | day | 0.20
 # --- Fill M27
 tuktuks        | place:LUDHIANA | town | dawn,day,dusk | 0.55 | 0.45 | 180
 temple_bell    | place:BHUBANESWAR | town | dawn,day,dusk | 0.20 | 0.55 | 350
+# --- Fill M19
+seagulls       | place:POINTE_NOIRE, place:GQEBERHA, place:BENGUELA | town,coast | dawn,day,dusk | 0.40 | 0.50 | 350
+ship_horn      | place:POINTE_NOIRE, place:BUJUMBURA, place:GOMA | town | any | 0.08 | 0.45 | 900

@@ -433,3 +433,13 @@ place:BHUBANESWAR | riverside | rail=parapet wall=9A5A40 coping=C0895A tree=palm
 place:DHANBAD     | riverside | rail=iron wall=6A665E coping=A8A298 boats=NOUKA_BOAT
 place:SRINAGAR    | promenade | rail=painted paint=2E5A44 wall=7A6A5A tree=none boats=FL_SXR_HOUSEBOAT,SHIKARA_BOAT,FL_SXR_HOUSEBOAT,SHIKARA_BOAT
 place:ASANSOL     | riverside | wall=8A5A44 coping=C8B498 tree=palm boats=NOUKA_BOAT
+
+# --- Fill M19
+place:KISANGANI | riverside | tree=palm
+place:BUKAVU | promenade | rail=iron tree=cypress
+place:GOMA | promenade | rail=none tree=none
+place:POINTE_NOIRE | promenade | rail=none tree=palm beach
+place:BENGUELA | promenade | rail=balustrade tree=palm paint=E8D0C0 beach
+place:BUJUMBURA | promenade | rail=painted tree=palm
+place:MWANZA | promenade | rail=painted tree=neem
+place:GQEBERHA | promenade | rail=painted tree=palm beach

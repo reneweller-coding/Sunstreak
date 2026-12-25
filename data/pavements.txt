@@ -680,3 +680,17 @@ SLABS    | place:BHUBANESWAR | A8644A 8A4C38 | size=0.6
 TILES    | place:JAMSHEDPUR, place:RANCHI | B8B0A0 8E867A | size=0.3
 SETTS    | place:SRINAGAR | 7A746C 5A544E | size=0.3
 BRICK    | place:ASANSOL | 9A4A38 7A362A | size=0.25
+
+# --- Fill M19
+EARTH    | place:MBUJI_MAYI | B0603A 8A4428 | size=1.0
+SLABS    | place:LUBUMBASHI | B0705A 8A5442 | size=0.5
+SLABS    | place:KISANGANI | B8A488 8E7C64 | size=0.7
+BRICK    | place:KANANGA | A8603E 844830 | size=0.3
+TILES    | place:BUKAVU | C8BCA8 8E8474 | size=0.5
+EARTH    | place:GOMA | 4A4446 302C2E | size=0.8
+CONCRETE | place:POINTE_NOIRE | D0C4A8 AC9E82 | size=1.6
+TILES    | place:BENGUELA | E0C8B8 B08A7A | size=0.4
+TERRAZZO | place:BUJUMBURA | D0C8B8 9A9284 | size=0.8
+BRICK    | place:MWANZA | A89A90 847870 | size=0.3
+BRICK    | place:ARUSHA | B87858 946048 | size=0.3
+BRICK    | place:GQEBERHA | A85440 8A4232 | size=0.22

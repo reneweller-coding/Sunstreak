@@ -2,79 +2,175 @@
 
 place POINTE_NOIRE | POINTE-NOIRE | CONGO | TROPICAL | POINTE-NOIRE
     town
-    land 7E9258 748850 88946A
+    land C8B078 B89C62 A8A868
+    sea 1 0 -3
+    water 1E6E86 0.95
+    verge CCAC74
+    hills 3 1 1
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F4F0E4 B8503A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.09 3 16
+    c 3E8434
+    p BROADLEAF 0.02 3 10
+    c 4A7A34
+    scatter BEACHED_PIROGUES 0.009 8 40
+    scatter MARKET_UMBRELLAS 0.005 3 10
+    scatter ROYAL_PALMS 0.006 4 30
+    scatter HEAD_TRAY_SELLERS 0.005 1 5
+    landmark FL_PNR_STATION 30 48
+    once 3
+    landmark FL_PNR_RAIL_OFFICE 24 40
+    once 3
+    landmark FL_PNR_OIL_PLATFORM 110 200
+    floating
+    once 4
 
 place BENGUELA | BENGUELA | ANGOLA | DESERT | BENGUELA
     town
     land C2A574 B89A68 CCB080
+    sea 0 1 -3
+    water 1A6A8E 0.95
+    verge C8A070
+    hills 16 8 8
+    ranges A8845C C8B8A0 6
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.25 0.3 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E89890 A84C34
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.035 3 14
+    c 4A8434
+    p BROADLEAF 0.02 3 9
+    c 6A8A40
+    scatter BEACHED_PIROGUES 0.007 8 40
+    scatter HEAD_TRAY_SELLERS 0.009 1 5
+    scatter ROYAL_PALMS 0.006 4 30
+    scatter MARKET_UMBRELLAS 0.004 3 10
+    landmark FL_BGL_POPULO 24 40
+    once 3
+    landmark FL_BGL_GOVERNOR_PALACE 26 42
+    once 3
+    landmark FL_BGL_STATION 22 36
+    once 3
 
 place BUJUMBURA | BUJUMBURA | BURUNDI | MORNING
     town
-    land 7E9258 748850 88946A
+    land 6E9240 9A7040 648A44
+    sea 1 0 -4
+    fresh
+    water 2E6E90 0.9
+    hills 10 5 5
+    ranges 3E5E56 8298B4 13
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F8F4EA A84830
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.09 3 18
+    c 3E8434
+    p BROADLEAF 0.035 3 14
+    c 3A7430
+    scatter ROYAL_PALMS 0.012 3 24
+    scatter BEACHED_PIROGUES 0.005 8 40
+    scatter BODA_BODA_RANK 0.003 1 10
+    scatter HEAD_TRAY_SELLERS 0.006 1 5
+    landmark FL_BJM_CATHEDRAL 26 44
+    once 3
+    landmark FL_BJM_ROYAL_HUT 20 34
+    once 3
 
 place MWANZA | MWANZA | TANZANIA | TROPICAL | MWANZA
     town
-    land 7E9258 748850 88946A
+    land 8A8E4A A88450 7E8A4A
+    sea 0 1 -3
+    fresh
+    water 3A6A7A 0.9
+    hills 18 8 8
+    ranges 6A7048 98A8B0 5
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.55 0.45 0.3
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8C070 A8402C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 11
+    c 4A7A30
+    p PALM 0.014 3 12
+    c 4A8A34
+    scatter BEACHED_PIROGUES 0.008 8 40
+    scatter BODA_BODA_RANK 0.004 1 10
+    scatter MANGO_SHADE_TREE 0.003 6 30
+    scatter HEAD_TRAY_SELLERS 0.005 1 5
+    landmark FL_MWZ_CLOCK_TOWER 9 16
+    once 4
+    landmark FL_MWZ_GERMAN_MANSION 36 60
+    once 3
+    landmark FL_MWZ_BISMARCK_ROCK 20 34
+    floating
+    once 4
 
 place ARUSHA | ARUSHA | TANZANIA | GOLDEN | ARUSHA
     peak cone -12 20 11 54586A F4F6FA 0.95
     town
-    land 7E9258 748850 88946A
+    land 5E8A3C A0603A 6A8A48
+    verge A8603A
+    hills 14 7 7
+    ranges 3A5A44 7A90A4 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F0E4CC B04A30
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 3 18
+    c 356E2C
+    p PINE 0.014 3 16
+    c 2E5A38
+    p PALM 0.008 3 10
+    c 4A8A34
+    scatter SAFARI_VEHICLE 0.002 2 10
+    scatter BODA_BODA_RANK 0.004 1 10
+    scatter PLANTAIN_STALL 0.003 2 7
+    landmark FL_ARU_CLOCK_TOWER 10 16
+    once 4
+    landmark FL_ARU_BOMA 26 42
+    once 3
+    landmark FL_ARU_CONFERENCE 30 52
+    once 3
 
 place GQEBERHA | GQEBERHA | SOUTH AFRICA | GOLDEN | EASTERN CAPE
     town
-    land 7E9258 748850 88946A
+    land 82904A 9A8A58 8A9458
+    sea 1 0 -9
+    water 2A5A7E 0.95
+    hills 18 4 12
+    ranges 6A7A5A 9AA8B0 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8E0D0 5A6068
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.02 3 12
+    c 4A8434
+    p BROADLEAF 0.02 3 9
+    c 5A8040
+    scatter MARKET_UMBRELLAS 0.002 3 10
+    landmark FL_GQB_CAMPANILE 26 42
+    once 4
+    landmark FL_GQB_DONKIN 20 34
+    once 3
+    landmark FL_GQB_CITY_HALL 24 38
+    once 3
