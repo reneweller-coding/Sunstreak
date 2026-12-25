@@ -17,6 +17,9 @@ namespace sunstreak
 namespace
 {
 
+constexpr uint64_t MotorwayInside = 55;     ///< per cent of the stages inside a country (or state) that end at a motorway
+constexpr uint64_t MotorwayAtBorder = 35;   ///< and of the forks at a state's border that offer one instead of a state
+
 constexpr float MaxHeading = 1.35f;   ///< the road never turns further than this from north (rad)
 
 /**
@@ -55,7 +58,15 @@ Track::Track( uint64_t seed, const TrackParams &params, int startBiome )
         const bool wanted = startBiome >= 0 && startBiome < biomeCount();
         const int  at = wanted ? routeIndex( static_cast<BiomeE>( startBiome ) ) : -1;
         m_routeStart = at >= 0 ? at : static_cast<int>( hash64( seed * 131 + 17 ) % worldRoute().size() );
-        if ( wanted && at < 0 ) m_stageBiomes.push_back( static_cast<uint16_t>( startBiome ) );
+        if ( wanted && at < 0 )
+        {
+            m_stageBiomes.push_back( static_cast<uint16_t>( startBiome ) );
+            // From a motorway beside the route it goes on at the place nearest to it.
+            const auto &ways = motorways();
+            const auto  way = std::find( ways.begin(), ways.end(), static_cast<BiomeE>( startBiome ) );
+            if ( way != ways.end() )
+                m_routeStart = routeFork( MotorwayPos + static_cast<int>( way - ways.begin() ) ).m_main;
+        }
         m_tour = std::make_shared<Tour>();
         m_tour->m_pos.push_back( m_routeStart );
         m_tour->m_sea.push_back( -1 );
@@ -88,8 +99,7 @@ BiomeE Track::stageBiome( int stage ) const
     if ( m_params.m_biome >= 0 && m_params.m_biome < Count ) return static_cast<BiomeE>( m_params.m_biome );
     if ( m_params.m_biome == SceneryWorld )
     {
-        const auto &route = worldRoute();
-        const int   detour = static_cast<int>( m_stageBiomes.size() );
+        const int detour = static_cast<int>( m_stageBiomes.size() );
         if ( stage < detour ) return static_cast<BiomeE>( m_stageBiomes[static_cast<size_t>( std::max( 0, stage ) )] );
         const int pos = tourPos( stage - detour );
         int       sea = -1;
@@ -99,7 +109,7 @@ BiomeE Track::stageBiome( int stage ) const
             if ( k < m_tour->m_sea.size() ) sea = m_tour->m_sea[k];
         }
         if ( sea >= 0 ) return static_cast<BiomeE>( sea );
-        return route[static_cast<size_t>( pos ) % route.size()];
+        return routePlace( pos );
     }
     while ( static_cast<int>( m_stageBiomes.size() ) <= stage )
     {
@@ -147,9 +157,7 @@ void Track::growTour( size_t steps ) const
         const int8_t    c = last < choice.size() ? choice[last] : 0;
         const bool      other = f.m_other >= 0 && c != 0 && ( c < 0 ) == f.m_otherLeft;
         const int       next = other ? f.m_other : f.m_main;
-        const auto     &route = worldRoute();
-        const int       crossing = seaCrossing( route[static_cast<size_t>( pos[last] ) % route.size()],
-                                                route[static_cast<size_t>( next ) % route.size()] );
+        const int       crossing = seaCrossing( routePlace( pos[last] ), routePlace( next ) );
         pos.push_back( next );
         sea.push_back( crossing );
     }
@@ -219,12 +227,11 @@ double Track::placeAltitude( int stage ) const
 double Track::stepLength( size_t k ) const
 {
     if ( m_tour->m_sea[k] >= 0 ) return SeaStageLength;
-    const auto  &route = worldRoute();
-    const BiomeE here = route[static_cast<size_t>( m_tour->m_pos[k] ) % route.size()];
+    const BiomeE here = routePlace( m_tour->m_pos[k] );
     if ( k == 0 || biomeDef( here ).m_summitHeight <= 0 ) return StageLength;
     // A pass: up (or down) from the last place, or from the sea, to its foot, before the hairpins.
     const double from =
-        m_tour->m_sea[k - 1] >= 0 ? 0.0 : heightOf( route[static_cast<size_t>( m_tour->m_pos[k - 1] ) % route.size()] );
+        m_tour->m_sea[k - 1] >= 0 ? 0.0 : heightOf( routePlace( m_tour->m_pos[k - 1] ) );
     const double approach = std::min( PassApproachMax, std::abs( heightOf( here ) - from ) / PassApproach );
     return StageLength + std::round( approach / 100.0 ) * 100.0;
 }
@@ -245,17 +252,45 @@ RouteFork Track::stepFork( size_t k ) const
 {
     const std::vector<int> &pos = m_tour->m_pos;
     if ( m_tour->m_sea[k] >= 0 ) return RouteFork{};
-    if ( !m_params.m_randomTour ) return routeFork( pos[k] );
+    if ( !m_params.m_randomTour )
+    {
+        // A motorway runs beside the place whose turn it was, and comes out where that one's road does.
+        const bool on = pos[k] >= MotorwayPos;
+        RouteFork  f = routeFork( on && k > 0 ? pos[k - 1] + 1 : pos[k] );
+        offerMotorway( k, f );
+        return f;
+    }
     // The random tour goes to no country twice: not to those of earlier runs, not to those of this one so far.
     std::vector<std::string> done = m_params.m_randomDone;
-    const auto              &route = worldRoute();
     for ( size_t i = 0; i <= k; ++i )
     {
-        const char *c = biomeDef( route[static_cast<size_t>( pos[i] ) % route.size()] ).m_country;
+        const char *c = biomeDef( routePlace( pos[i] ) ).m_country;
         if ( c && m_tour->m_sea[i] < 0 ) done.emplace_back( c );
     }
     const RouteFork f = randomFork( m_seed, static_cast<int>( k ), pos[k], done );
     return f.m_main >= 0 ? f : routeFork( pos[k] );   // every country been to: on along the route
+}
+
+void Track::offerMotorway( size_t k, RouteFork &fork ) const
+{
+    const std::vector<int> &pos = m_tour->m_pos;
+    const BiomeE            here = routePlace( pos[k] ), next = routePlace( fork.m_main );
+    if ( biomeDef( here ).m_road == RoadE::MOTORWAY || static_cast<int>( next ) == m_params.m_goal ) return;
+    // At a country's border the choice stays between countries; at a state's it is a motorway now and then.
+    const auto country = []( BiomeE b ) { return biomeDef( b ).m_country; };
+    const auto same = [&]( BiomeE a, BiomeE b )
+    { return country( a ) && country( b ) && std::strcmp( country( a ), country( b ) ) == 0; };
+    if ( !same( here, next ) || ( fork.m_other >= 0 && !same( here, routePlace( fork.m_other ) ) ) ) return;
+    const uint64_t h = hash64( m_seed * 131 + static_cast<uint64_t>( k ) * 2654435761u + 0x3A11u );
+    if ( h % 100 >= ( fork.m_other >= 0 ? MotorwayAtBorder : MotorwayInside ) ) return;
+    for ( int way : motorwaysAt( fork.m_main ) )
+    {
+        if ( std::find( pos.begin(), pos.begin() + static_cast<long>( k ) + 1, way ) != pos.begin() + static_cast<long>( k ) + 1 )
+            continue;   // none twice on a tour
+        fork.m_other = way;
+        fork.m_otherLeft = ( h >> 32 ) & 1u;
+        return;
+    }
 }
 
 Fork Track::fork( int stage ) const
@@ -273,13 +308,14 @@ Fork Track::fork( int stage ) const
         r = m_tour->m_fork[k];
     }
     if ( r.m_other < 0 ) return f;
-    const auto  &route = worldRoute();
-    const BiomeE main = route[static_cast<size_t>( r.m_main ) % route.size()],
-                 other = route[static_cast<size_t>( r.m_other ) % route.size()];
+    const BiomeE main = routePlace( r.m_main ), other = routePlace( r.m_other );
     f.m_exists = true;
     f.m_at = stageStart( stage + 1 ) - ( StageLength - ForkAt );   // as far before the border in a long stage
     f.m_left = r.m_otherLeft ? other : main;
     f.m_right = r.m_otherLeft ? main : other;
+    const int otherPos = r.m_other < MotorwayPos ? r.m_other : r.m_main;   // a motorway only passes the next place by
+    f.m_leftPos = r.m_otherLeft ? otherPos : r.m_main;
+    f.m_rightPos = r.m_otherLeft ? r.m_main : otherPos;
     std::lock_guard<std::mutex> lock( m_tour->m_mutex );
     f.m_chosen = k < m_tour->m_choice.size() ? m_tour->m_choice[k] : 0;
     return f;
@@ -299,6 +335,7 @@ Divided Track::divided( int stage ) const
     out.m_carriage = here.m_carriage;
     out.m_side = keepsLeft( here ) ? -1 : 1;
     out.m_median = here.m_median;
+    out.m_road = here.m_road;
     out.m_half = here.m_road == RoadE::MOTORWAY ? BarrierHalf : IslandHalf;
     const double begin = stageStart( stage ), end = stageStart( stage + 1 );
     out.m_from = begin - DividedRamp;
@@ -831,6 +868,7 @@ void Track::appendSegment()
                                                      static_cast<float>( ( way.m_to - s ) / DividedRamp ) ) );
         seg.m_wide = smoothstepf( 0.0f, 1.0f, wide );
         seg.m_ownSide = static_cast<int8_t>( way.m_side );
+        seg.m_road = way.m_road;
         seg.m_medianHalf = way.m_half * seg.m_wide;
         seg.m_halfWidth =
             lerpf( seg.m_halfWidth, static_cast<float>( way.m_carriage ) * laneWidth + way.m_half, seg.m_wide );

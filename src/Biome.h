@@ -1019,6 +1019,30 @@ enum class MedianE : uint8_t
     COUNT       ///< number of kinds
 };
 
+/** @brief What the noise barriers beside a motorway are made of (data/roads.txt: "soundwall"). */
+enum class SoundWallE : uint8_t
+{
+    NONE,       ///< none
+    CONCRETE,   ///< slabs between posts
+    TIMBER,     ///< wooden boards between steel posts
+    GLASS,      ///< clear panes over a low wall
+    METAL,      ///< coloured cassettes
+    BANK,       ///< an earth bank with bushes ("GREEN" in the data; raylib has a macro of that name)
+    BRICK,      ///< a wall in the look of bricks or stone, with pillars
+    COUNT       ///< number of kinds
+};
+
+/** @brief The bridges over a motorway (data/roads.txt: "overpass"). */
+enum class OverpassE : uint8_t
+{
+    NONE,     ///< none
+    BEAM,     ///< a concrete deck on slim pillars
+    FRAME,    ///< a concrete frame with slanting legs, no pillar in the middle
+    ARCH,     ///< a deck on an arch
+    GIRDER,   ///< steel girders on concrete piers
+    COUNT     ///< number of kinds
+};
+
 /** @brief A biome: its look and the style of its roads. */
 struct BiomeDef
 {
@@ -1038,6 +1062,10 @@ struct BiomeDef
     RoadE                 m_road = RoadE::PLAIN;      ///< its kind: a motorway or an avenue is divided for most of a stage
     MedianE               m_median = MedianE::NONE;   ///< what stands between the carriageways of a divided one
     int                   m_carriage = 0;             ///< and the lanes of each (2 or 3)
+    SoundWallE            m_soundWall = SoundWallE::NONE;   ///< what a motorway's noise barriers are made of
+    float                 m_soundShare = 0.0f;        ///< 0..1 of a motorway's length has one, either side for itself
+    OverpassE             m_overpass = OverpassE::NONE;     ///< the bridges that carry other roads over a motorway
+    float                 m_overpassEvery = 0.0f;     ///< and about how far apart they are (m)
     float                 m_traffic;                  ///< traffic density factor
     bool                  m_railLeft;                 ///< guard rail on the left
     bool                  m_railRight;                ///< and on the right
@@ -1325,6 +1353,14 @@ struct Journey
 const std::vector<Journey> &journeys();
 
 /**
+ * @brief How many stages the world tour takes from a position on its route to a place.
+ * @param[in] pos  the position in worldRoute()
+ * @param[in] to   where to
+ * @return the stages (1: the next one), or -1 if the place is off the route
+ */
+int routeStagesFrom( int pos, BiomeE to );
+
+/**
  * @brief How many stages the world tour takes from a place to another along its main way.
  * @param[in] from  where
  * @param[in] to    where to
@@ -1340,9 +1376,40 @@ struct RouteFork
     bool m_otherLeft = false;   ///< the other road leaves to the left (as the map lies)
 };
 
+constexpr int MotorwayPos = 1 << 20;   ///< route positions from here on are the motorways beside the route
+
+/**
+ * @brief The motorways that run beside the route (data/motorways.txt). The tour passes none of them on its own: at some
+ *        forks one is the other choice. It takes the place of the next stage and comes out where that one ends.
+ * @return the places; number i is the route position MotorwayPos + i
+ */
+const std::vector<BiomeE> &motorways();
+
+/**
+ * @brief Whether a place is one of the motorways beside the route.
+ * @param[in] place  the place
+ * @return true if it is
+ */
+bool besideRoute( BiomeE place );
+
+/**
+ * @brief The place at a route position.
+ * @param[in] pos  the position in worldRoute() (round and round), or a motorway's from MotorwayPos on
+ * @return the place
+ */
+BiomeE routePlace( int pos );
+
+/**
+ * @brief The motorways a stage at a route position can be driven on instead, the nearest first: in the same country, on
+ *        the same landmass.
+ * @param[in] pos  the position in worldRoute()
+ * @return their route positions (none on an island or in a country without motorways)
+ */
+const std::vector<int> &motorwaysAt( int pos );
+
 /**
  * @brief The fork after a route position (data/route.txt; at the borders of countries and states).
- * @param[in] pos  the position in worldRoute()
+ * @param[in] pos  the position in worldRoute(); after a motorway, the one after the place nearest to it
  * @return the choices
  */
 RouteFork routeFork( int pos );

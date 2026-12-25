@@ -59,6 +59,11 @@
 #   motorway LANES | ...   a motorway of LANES lanes each way (2 or 3) with a barrier between them: nobody on foot,
 #                        no villages, no side roads
 #   avenue LANES | ...   a great city street of LANES lanes each way with an island between them
+#   soundwall KIND PCT | ...   its motorways' noise barriers and how much of their length has one, either side for
+#                        itself: CONCRETE, TIMBER, GLASS, METAL (coloured cassettes), GREEN (an earth bank with bushes),
+#                        BRICK
+#   overpass KIND METRES | ...   the bridges that carry other roads over its motorways and about how far apart they are
+#                        (300 or more; without a line BEAM 1800): BEAM, FRAME (slanting legs), ARCH, GIRDER (steel)
 #   barrier KIND | ...   what stands between the carriageways of a country's motorways: STEEL (guard rails back to back,
 #                        without a line), CONCRETE (a wall), HEDGE (guard rails with oleanders between them), CABLE
 #   island KIND | ...    and of its avenues: KERB (a raised island with painted kerbs, without a line), LAWN, PALMS,
@@ -676,10 +681,68 @@ plastic 70 | region:BRAZIL/SANTA CATARINA, PARANA, FEDERAL DISTRICT, MATO GROSSO
 plastic 65 | region:INDONESIA/WEST PAPUA, HIGHLAND PAPUA
 plastic 25 | region:ITALY/TRENTINO, AOSTA VALLEY
 
-motorway 3 | place:AUTOBAHN, place:LA_FREEWAY
-motorway 2 | place:EMILIA
-avenue 2 | place:PARIS, place:BANGKOK
-barrier CONCRETE | USA, GERMANY
-barrier HEDGE | ITALY
-island TREES | FRANCE
-island PALMS | THAILAND
+# ---- motorways ----
+# No place of the route becomes a motorway for its country's sake: the motorways are places of their own beside the route
+# (data/motorways.txt, data/places/99-motorways-*.txt). These four are one by nature.
+motorway 3 | place:AUTOBAHN
+motorway 2 | place:KING_FAHD, place:ORESUND, place:EXPRESSWAY
+barrier CONCRETE | place:EXPRESSWAY
+# the first of the motorways beside the route
+motorway 3 | place:MW_DE_A8
+motorway 2 | place:MW_US_I80
+soundwall TIMBER 25 | GERMANY
+soundwall CONCRETE 4 | USA
+overpass FRAME 1400 | GERMANY
+overpass GIRDER 2600 | USA
+
+# ---- avenues ----
+# the very wide ones
+avenue 3 | place:BUENOS_AIRES, place:BRASILIA, place:BEIJING, place:SHENZHEN, place:CHANGCHUN, place:PYONGYANG, place:SEOUL, place:NAYPYIDAW, place:ASTANA, place:ASHGABAT, place:MOSCOW, place:ABU_DHABI, place:MEXICO_CITY, place:LAS_VEGAS
+# Algeria, Angola, Argentina, Armenia, Australia, Azerbaijan, Bahrain
+avenue 2 | place:ALGIERS, place:LUANDA
+avenue 2 | place:CORDOBA, place:MENDOZA_CITY, place:SANTA_FE_AR, place:YEREVAN, place:CANBERRA, place:PERTH, place:SURFERS_PARADISE, place:MANAMA
+# Belarus, Bolivia, Botswana, Brazil, Bulgaria, Burkina Faso
+avenue 2 | place:MINSK, place:SANTA_CRUZ_DE_LA_SIERRA, place:GABORONE, place:GOIANIA, place:CUIABA, place:FORTALEZA, place:MACEIO, place:JOAO_PESSOA, place:BELO_HORIZONTE, place:CAMPINAS, place:TERESINA, place:LONDRINA, place:SOFIA, place:OUAGADOUGOU
+# Canada, Chile, Colombia, Cuba, Ecuador, Egypt, France
+avenue 2 | place:CALGARY, place:EDMONTON, place:SANTIAGO_CL, place:BARRANQUILLA, place:BOGOTA, place:CALI, place:HAVANA, place:GUAYAQUIL, place:CAIRO, place:ALEXANDRIA, place:PARIS, place:BORDEAUX, place:MARSEILLE
+# China: wide divided main streets
+avenue 2 | place:HEFEI, place:BENGBU, place:FUYANG, place:WUHU, place:XIAMEN, place:QUANZHOU, place:LANZHOU, place:DONGGUAN, place:ZHONGSHAN, place:HUIZHOU, place:ZHANJIANG, place:NANNING, place:LIUZHOU, place:HAIKOU, place:HAINAN, place:SHIJIAZHUANG, place:TANGSHAN, place:HANDAN, place:BAODING, place:DAQING, place:HARBIN, place:ZHENGZHOU, place:LUOYANG, place:XINXIANG, place:HUBEI, place:XIANGYANG, place:CHANGSHA, place:ZHUZHOU, place:HOHHOT, place:BAOTOU, place:NANJING, place:CHANGZHOU, place:WUXI, place:XUZHOU, place:NANTONG, place:YANCHENG, place:NANCHANG, place:JILIN_CITY, place:DALIAN, place:SHENYANG, place:ANSHAN, place:YINCHUAN, place:XINING, place:SHAANXI, place:JINAN, place:QINGDAO, place:WEIFANG, place:LINYI, place:ZIBO, place:WEIHAI, place:TAIYUAN, place:DATONG, place:CHENGDU, place:MIANYANG, place:TIANJIN, place:URUMQI, place:KUNMING, place:HANGZHOU, place:NINGBO, place:JIAXING
+# Ghana, Hungary, India
+avenue 2 | place:ACCRA, place:BUDAPEST, place:CHANDIGARH, place:DELHI, place:AHMEDABAD, place:RAIPUR, place:BHUBANESWAR, place:JAIPUR, place:LUCKNOW, place:NAGPUR, place:VISAKHAPATNAM, place:RAJKOT, place:SURAT, place:BHOPAL, place:INDORE
+# Indonesia, Iran, Iraq, Ivory Coast
+avenue 2 | place:JAKARTA, place:SURABAYA, place:MEDAN, place:PEKANBARU, place:MAKASSAR, place:TEHRAN, place:MASHHAD, place:ISFAHAN, place:TABRIZ, place:SHIRAZ, place:BAGHDAD, place:ERBIL, place:NAJAF, place:ABIDJAN, place:YAMOUSSOUKRO
+# Japan, Jordan, Kazakhstan, Kuwait, Kyrgyzstan, Libya, Malaysia
+avenue 2 | place:NAGOYA, place:SAPPORO, place:HIROSHIMA, place:SENDAI, place:AMMAN, place:ALMATY, place:SHYMKENT, place:KUWAIT_CITY, place:BISHKEK, place:TRIPOLI
+# Mexico, Mongolia, Morocco, Myanmar, Nigeria
+avenue 2 | place:MONTERREY, place:CHIHUAHUA, place:SALTILLO, place:TORREON, place:LEON, place:CANCUN, place:CULIACAN, place:SAN_LUIS_POTOSI, place:MERIDA, place:CASABLANCA, place:MARRAKECH, place:RABAT, place:TANGIER, place:ABUJA, place:LAGOS, place:MAIDUGURI
+# Oman, Pakistan, Panama, Peru, Philippines, Romania
+avenue 2 | place:MUSCAT, place:ISLAMABAD, place:LAHORE, place:FAISALABAD, place:KARACHI, place:PANAMA_CITY, place:LIMA, place:MANILA, place:DAVAO, place:BUCHAREST
+# Russia
+avenue 2 | place:ST_PETERSBURG, place:VORONEZH, place:KRASNODAR, place:VOLGOGRAD, place:KAZAN, place:CHELYABINSK, place:OMSK, place:SAMARA
+# Saudi Arabia, Singapore, South Africa, South Korea, Spain
+avenue 2 | place:DAMMAM, place:JEDDAH, place:MECCA, place:MEDINA, place:HOFUF, place:KHAMIS_MUSHAIT, place:SINGAPORE, place:PRETORIA, place:CHANGWON, place:BUSAN, place:DAEGU, place:DAEJEON, place:GWANGJU, place:ULSAN, place:MADRID, place:BARCELONA, place:VALENCIA, place:MALAGA
+# Taiwan, Tajikistan, Tanzania, Thailand, Tunisia, Turkey, Ukraine
+avenue 2 | place:KAOHSIUNG, place:TAICHUNG, place:TAINAN, place:TAIPEI, place:DUSHANBE, place:DODOMA, place:BANGKOK, place:CHONBURI, place:TUNIS, place:ANKARA, place:IZMIR, place:KONYA, place:KAYSERI, place:ADANA, place:MERSIN, place:GAZIANTEP, place:DIYARBAKIR, place:DNIPRO, place:DONETSK, place:KHARKIV
+# Uruguay, USA, Uzbekistan, Venezuela, Vietnam
+avenue 2 | place:MONTEVIDEO, place:LA_FREEWAY, place:PHOENIX, place:TUCSON, place:FRESNO, place:SACRAMENTO, place:SAN_DIEGO, place:DENVER, place:ORLANDO, place:JACKSONVILLE, place:CAPE_CORAL, place:PALM_BAY, place:TAMPA, place:ATLANTA, place:DETROIT, place:CHARLOTTE, place:DALLAS, place:HOUSTON, place:EL_PASO, place:MCALLEN, place:OKLAHOMA_CITY, place:TASHKENT, place:SAMARKAND, place:NAMANGAN, place:CARACAS, place:MARACAIBO, place:BARQUISIMETO, place:HANOI
+
+# ---- what stands between motorway carriageways (default: steel guard rails) ----
+barrier CONCRETE | USA, CANADA, GERMANY, MEXICO, SOUTH KOREA, UAE, QATAR, SAUDI ARABIA, OMAN, THAILAND, EGYPT, ALGERIA
+barrier HEDGE | CHINA, JAPAN, SPAIN, ITALY, TURKEY, INDIA, SYRIA, PORTUGAL
+barrier CABLE | SWEDEN, AUSTRALIA
+
+# ---- what stands on the island of avenues (default: painted kerb) ----
+island FENCE | CHINA, INDIA, PAKISTAN, INDONESIA
+island PALMS | UAE, KUWAIT, BAHRAIN, SAUDI ARABIA, OMAN, IRAQ, LIBYA, MOROCCO, ALGERIA, EGYPT, PANAMA, CUBA, THAILAND, SINGAPORE, TAIWAN, MYANMAR
+island TREES | ARGENTINA, FRANCE, SPAIN, HUNGARY, ROMANIA, BULGARIA, RUSSIA, UKRAINE, BELARUS, IRAN, MEXICO, BRAZIL, CHILE, COLOMBIA, URUGUAY, KAZAKHSTAN, KYRGYZSTAN, UZBEKISTAN, TAJIKISTAN, VIETNAM, PHILIPPINES
+island LAWN | CANADA, AUSTRALIA, BOTSWANA, SOUTH AFRICA, NIGERIA, IVORY COAST, NORTH KOREA, TURKMENISTAN, TURKEY, VENEZUELA
+island CONCRETE | GHANA, ANGOLA, BURKINA FASO, TANZANIA, MONGOLIA
+
+# ---- regions and places that differ ----
+# palms: southern coasts of China, Florida/California/Arizona/Nevada/Texas border, coasts elsewhere
+island PALMS | place:XIAMEN, place:QUANZHOU, place:ZHANJIANG, place:HAIKOU, place:HAINAN, place:ZHONGSHAN, place:NANNING
+island PALMS | place:LA_FREEWAY, place:PHOENIX, place:LAS_VEGAS, place:SAN_DIEGO, place:ORLANDO, place:JACKSONVILLE, place:CAPE_CORAL, place:PALM_BAY, place:TAMPA, place:MCALLEN
+island PALMS | place:FORTALEZA, place:MACEIO, place:JOAO_PESSOA, place:CANCUN, place:MERIDA, place:BARRANQUILLA, place:MARACAIBO, place:GUAYAQUIL, place:SURFERS_PARADISE, place:MALAGA, place:VALENCIA, place:KARACHI, place:LAGOS, place:ABIDJAN
+# trees on US avenues of the humid east and midwest
+island LAWN | place:DENVER, place:DETROIT, place:OKLAHOMA_CITY, place:DALLAS, place:HOUSTON
+island TREES | place:ATLANTA, place:CHARLOTTE, place:SACRAMENTO, place:FRESNO

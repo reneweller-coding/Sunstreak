@@ -14,6 +14,7 @@
 #include "StreetBake.h"
 #include "Car.h"
 #include "Climate.h"
+#include "Config.h"
 #include "Crash.h"
 #include "Critters.h"
 #include "Games.h"
@@ -62,6 +63,7 @@
 #include <thread>
 #include <tuple>
 #include <map>
+#include <memory>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -69,6 +71,7 @@
 #include <cmath>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
 #include <set>
 
 namespace
@@ -517,7 +520,8 @@ int main( int argc, char **argv )
         bool once = true;
         for ( int b = 0; b < biomeCount(); ++b )
         {
-            const bool placed = biomeDef( static_cast<BiomeE>( b ) ).m_country != nullptr;
+            const bool placed = biomeDef( static_cast<BiomeE>( b ) ).m_country != nullptr &&
+                                !besideRoute( static_cast<BiomeE>( b ) );
             int        n = 0;
             for ( BiomeE r : worldRoute() ) n += static_cast<int>( r ) == b ? 1 : 0;
             once = once && n == ( placed ? 1 : 0 );
@@ -615,6 +619,62 @@ int main( int argc, char **argv )
             split = split && named == total;
             std::printf( "      %d forks in the first 40 stages from the white cliffs\n", forks );
             check( forks >= 3 && split && next, "forks at the borders" );
+        }
+        {   // The motorways run beside the route: a fork offers one instead of the next place, and it comes out where that
+            // place's road does. None comes unasked, none twice, and a journey's goal is not passed by.
+            bool whole = !motorways().empty();
+            for ( size_t i = 0; i < motorways().size(); ++i )
+            {
+                const BiomeE    way = motorways()[i];
+                const BiomeDef &d = biomeDef( way );
+                GeoPoint        g;
+                const int       pos = MotorwayPos + static_cast<int>( i );
+                bool            near = false;
+                for ( int p = 0; p < static_cast<int>( worldRoute().size() ) && !near; ++p )
+                    for ( int w : motorwaysAt( p ) ) near = near || w == pos;
+                const bool good = d.m_country && d.m_road == RoadE::MOTORWAY && d.m_carriage >= 2 && placeLocation( way, g ) &&
+                                  routeIndex( way ) < 0 && routePlace( pos ) == way && near;
+                if ( !good ) std::printf( "      motorway %s is not whole\n", biomeKey( way ).c_str() );
+                whole = whole && good;
+            }
+            check( whole, "every motorway has its country, its road, its place on the map and a place beside it" );
+            TrackParams tour;
+            tour.m_biome = SceneryWorld;
+            const int de = biomeId( "RHINE_VALLEY" );
+            int       offered = 0, taken = 0;
+            bool      unasked = false, comesOut = true, fresh = true, goal = true;
+            for ( uint64_t seed = 1; seed <= 12; ++seed )
+            {
+                Track            world( seed, tour, de );
+                std::vector<int> driven;
+                for ( int st = 0; st < 40; ++st )
+                {
+                    const Fork f = world.fork( st );
+                    const bool left = f.m_exists && besideRoute( f.m_left ), right = f.m_exists && besideRoute( f.m_right );
+                    if ( !left && !right ) continue;
+                    ++offered;
+                    unasked = unasked || besideRoute( world.stageBiome( st + 1 ) );   // no choice yet: on along the route
+                    const BiomeE main = left ? f.m_right : f.m_left, way = left ? f.m_left : f.m_right;
+                    world.choose( st, left ? -1 : 1 );
+                    ++taken;
+                    fresh = fresh && std::find( driven.begin(), driven.end(), static_cast<int>( way ) ) == driven.end();
+                    driven.push_back( static_cast<int>( way ) );
+                    comesOut = comesOut && world.stageBiome( st + 1 ) == way && f.m_leftPos == f.m_rightPos;
+                    // After it the place that follows the one it passed by (over the sea there is a stage between).
+                    const BiomeE out = world.stageBiome( st + 2 );
+                    if ( !biomeDef( out ).m_underwater && biomeDef( out ).m_crossing == CrossingE::NONE )
+                        comesOut = comesOut && out == routePlace( routeIndex( main ) + 1 );
+                    // A journey to the place it passes by is not offered the motorway.
+                    TrackParams trip = tour;
+                    trip.m_goal = static_cast<int>( main );
+                    Track to( seed, trip, de );
+                    to.setTourChoices( [&] { auto c = world.tourChoices(); c.resize( static_cast<size_t>( st ) ); return c; }() );
+                    const Fork g = to.fork( st );
+                    goal = goal && !( g.m_exists && ( besideRoute( g.m_left ) || besideRoute( g.m_right ) ) );
+                }
+            }
+            std::printf( "      motorways offered %d times in 12 tours of 40 stages from the Rhine\n", offered );
+            check( offered >= 6 && !unasked && comesOut && fresh && goal, "forks to the motorways beside the route" );
         }
         {   // Between landmasses the tour drives a stage on the sea floor: the white cliffs to Brittany under the Channel.
             const auto &route = worldRoute();
@@ -2756,6 +2816,135 @@ int main( int argc, char **argv )
             check( pass > 0.3f && plain < 0.25f && pass > plain + 0.2f &&
                        ( wide.segment( mid ).m_lanes < 4 || wide.noPassing( mid ) ),
                    "no overtaking round bends, over crests and on wide roads" );
+        }
+        {   // Two carriageways (data/roads.txt): a motorway, a great city avenue, and a street of three lanes.
+            // A world tour that begins at a place: its first stage is that place's.
+            auto tourFrom = [&]( const char *place )
+            {
+                TrackParams wp;
+                wp.m_biome = SceneryWorld;
+                auto t = std::make_unique<Track>( 11, wp, biomeId( place ) );
+                t->generateTo( StartLine + 16000.0 );
+                return t;
+            };
+            const auto    autobahn = tourFrom( "AUTOBAHN" );
+            const Divided way = autobahn->divided( 0 );
+            const double  next = autobahn->stageStart( 1 );
+            bool          whole = way.m_carriage >= 2 && way.m_from < StartLine && way.m_to < next;
+            bool          falling = false, monotone = true;
+            float         before = 0.0f;
+            for ( double d = StartLine; d < next; d += SegmentLength )
+            {
+                const Segment &g = autobahn->segment( static_cast<long>( d / SegmentLength ) );
+                falling = falling || g.m_wide < before;
+                monotone = monotone && ( falling ? g.m_wide <= before : g.m_wide >= before );
+                before = g.m_wide;
+                if ( d >= way.m_to - DividedRamp ) continue;
+                int first = 0, last = -1;
+                g.ownCarriage( first, last );
+                whole = whole && g.motorway() && g.divided() && g.m_median != MedianE::NONE &&
+                        first == way.m_carriage && last == 2 * way.m_carriage - 1;
+            }
+            check( whole && monotone && before == 0.0f, "a motorway runs in two carriageways until the next place" );
+
+            // Sizes only: a car, a lorry, a scooter, a cart and a touring motorcycle.
+            Models kinds;
+            kinds.m_traffic.resize( 5 );
+            kinds.m_traffic[1].m_truck = true;
+            kinds.m_traffic[2].m_twoWheeler = true;
+            kinds.m_traffic[3].m_pace = 0.3f;
+            kinds.m_traffic[4].m_twoWheeler = kinds.m_traffic[4].m_group = true;
+            // Three minutes along it: what comes the other way, and what of anything is where it does not belong.
+            auto run = [&]( const Track &t, int oncoming, int &came, int &wrongSide, int &scored, int &slow )
+            {
+                PlayerCar me;
+                me.reset( carSpec( 0 ), StartLine, 0.0f, t );
+                Traffic traffic;
+                traffic.reset( 31, me.m_s );
+                traffic.m_oncoming = oncoming;
+                came = wrongSide = scored = slow = 0;
+                for ( int k = 0; k < 60 * 180; ++k )
+                {
+                    const Segment &g = t.segment( static_cast<long>( me.m_s / SegmentLength ) );
+                    int            first = 0, last = -1;
+                    g.ownCarriage( first, last );
+                    me.m_speed = 25.0f;
+                    me.m_x = g.laneX( ( first + last ) / 2 );
+                    TrafficEvents ev;
+                    traffic.update( 1.0f / 60.0f, t, me, kinds, ev );
+                    me.m_s += 25.0 / 60.0;
+                    scored += ev.m_headOn + ev.m_closeCalls + ev.m_met;
+                    for ( const TrafficCar &c : traffic.m_cars )
+                    {
+                        const Segment &at = t.segment( static_cast<long>( c.m_s / SegmentLength ) );
+                        if ( !at.divided() ) continue;
+                        came += c.m_oncoming && std::abs( c.m_s - me.m_s ) < 30.0 ? 1 : 0;
+                        wrongSide += ( c.m_x * static_cast<float>( at.m_ownSide ) > 0.0f ) == c.m_oncoming ? 1 : 0;
+                        slow += c.m_animal || c.m_model == 2 || c.m_model == 3 ? 1 : 0;
+                    }
+                }
+            };
+            for ( int oncoming : { 2, 0 } )
+            {
+                int came = 0, wrongSide = 0, scored = 0, slow = 0;
+                run( *autobahn, oncoming, came, wrongSide, scored, slow );
+                std::printf( "      motorway, setting %d: %d frames of oncoming beside, %d wrong side, %d slow\n",
+                             oncoming, came, wrongSide, slow );
+                check( came > 0 && wrongSide == 0 && scored == 0 && slow == 0,
+                       "the other carriageway is only for what comes the other way, and nothing slow" );
+            }
+            {
+                const auto     bangkok = tourFrom( "BANGKOK" );
+                const Segment &g = bangkok->segment( static_cast<long>( 2000.0 / SegmentLength ) );
+                int            first = 0, last = -1;
+                g.ownCarriage( first, last );
+                int came = 0, wrongSide = 0, scored = 0, slow = 0;
+                run( *bangkok, 2, came, wrongSide, scored, slow );
+                check( g.divided() && !g.motorway() && g.m_ownSide < 0 && first == 0 && last == g.m_lanes / 2 - 1 &&
+                           came > 0 && wrongSide == 0 && scored == 0,
+                       "where they drive on the left the carriageways are swapped" );
+            }
+            const auto lisbon = tourFrom( "LISBON" );
+            bool       inverse = true;
+            for ( const Track *road : { autobahn.get(), lisbon.get() } )
+                for ( long i = static_cast<long>( StartLine / SegmentLength ); i < 3000; ++i )
+                {
+                    const Segment &g = road->segment( i );
+                    for ( int l = 0; l < g.m_lanes; ++l ) inverse = inverse && g.laneAt( g.laneX( l ) ) == l;
+                }
+            check( inverse, "a lane's middle lies in that lane, on one road and on two carriageways" );
+            const Segment &street = lisbon->segment( static_cast<long>( 2000.0 / SegmentLength ) );
+            Traffic        traffic;
+            traffic.m_oncoming = 2;
+            int first = 0, last = -1;
+            check( street.m_lanes == 3 && !street.divided() &&
+                       traffic.oncomingLanes( *lisbon, street, first, last ) == 1 && first == 0 && last == 0,
+                   "a street of three lanes: one for what comes the other way, two of the car's own" );
+        }
+        {   // The setting's key changed with its default: up to 1.4.0 an unset 0 was saved, which now means NORMAL.
+#ifdef _WIN32
+            const char *var = "APPDATA";
+            auto        set = [&]( const std::string &value ) { _putenv_s( var, value.c_str() ); };
+#else
+            const char *var = "XDG_CONFIG_HOME";
+            auto        set = [&]( const std::string &value ) { setenv( var, value.c_str(), 1 ); };
+#endif
+            const char       *old = std::getenv( var );
+            const std::string kept = old ? old : "";
+            const auto        dir = std::filesystem::temp_directory_path() / "sunstreak-test-settings";
+            set( dir.string() );
+            auto loaded = [&]( const char *line )
+            {
+                std::ofstream( configDirectory() + "/settings.ini" ) << line << "\n";
+                Settings settings;
+                loadSettings( settings );
+                return settings.m_oncoming;
+            };
+            const int unset = loaded( "oncoming=0" ), off = loaded( "oncoming_traffic=0" ), dense = loaded( "oncoming=3" );
+            set( kept );
+            std::error_code ec;
+            std::filesystem::remove_all( dir, ec );
+            check( unset == 2 && off == 0 && dense == 3, "oncoming traffic: the old setting file and the new" );
         }
         {   // Journeys: every one from a place of the route to another, London to Paris a short one.
             int  shortest = 1 << 30, longest = 0;
