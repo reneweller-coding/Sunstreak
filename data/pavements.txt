@@ -581,3 +581,11 @@ SLABS    | place:TAIAN | B8AC98 8E8474 | size=1.0
 # --- Fill M08
 SLABS    | place:MORELIA | C29C8E 9A766A | size=0.8
 TILES    | place:CUCUTA | B89478 94705A | size=0.4
+
+# --- Fill M18
+EARTH    | place:MAIDUGURI | D0B07C B89864 | size=1.0
+EARTH    | place:SOKOTO    | B8805A 9A6644 | size=1.0
+EARTH    | place:BOBO_DIOULASSO | B86A3C 9A522E | size=1.0
+CONCRETE | place:ONITSHA   | B4B0A6 8E8A82 | size=1.4
+BRICK    | place:ENUGU     | A8604A 844430 | size=0.25
+SLABS    | place:JOS       | 9C988E 706C64 | size=0.6

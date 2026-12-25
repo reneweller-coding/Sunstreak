@@ -197,3 +197,8 @@ walls dust 0.12 | place:MINAB, place:KHUZESTAN
 walls damp 0.4 | place:LANKARAN
 walls dust 0.05 | place:KALASH, place:AJLOUN
 fresh 85 | place:AJLOUN
+
+# --- Fill M18
+fresh 80 | place:ABA, ONITSHA, MAIDUGURI, ILORIN, SOKOTO, JOS, ENUGU, BOBO_DIOULASSO
+walls dust 0.2 | place:MAIDUGURI, SOKOTO
+walls damp 0.2 | place:ABA, ONITSHA

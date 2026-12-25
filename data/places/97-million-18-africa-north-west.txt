@@ -2,104 +2,158 @@
 
 place ABA | ABA | NIGERIA | TROPICAL | ABIA
     town
-    land 7E9258 748850 88946A
+    land 4E8A38 8A6A3C 5A9048
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.035 4 40
+    p BROADLEAF 0.04 3 40
+    c 3E8A34
+    p BANANA 0.012 6 40
+    landmark FL_ABA_ARIARIA_MARKET 18 28
+    once 3
+    landmark FL_ABA_CHRIST_KING 24 36
+    once 3
+    landmark FL_ABA_COLONIAL_MUSEUM 18 30
+    once 2
 
 place ONITSHA | ONITSHA | NIGERIA | GOLDEN | ANAMBRA
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -4
+    fresh
+    water 7A6A46 0.95
+    bridges 0.07 TRUSS A8B4BC
+    land 5E8E40 9A7A48 6E9450
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.3 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.025 4 40
+    p BROADLEAF 0.025 3 40
+    c 4A8A38
+    landmark FL_ONI_MAIN_MARKET 16 26
+    once 3
+    landmark FL_ONI_HOLY_TRINITY 30 44
+    once 3
 
 place MAIDUGURI | MAIDUGURI | NIGERIA | DESERT | BORNO
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land C8AC7A BC9A68 D4BC8C
+    drive 4 1.5 0.95 8
+    bends 0.15 0.15 0.05
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p SHRUB 0.03 4 50 0.5 1
+    c 8A8A50
+    landmark FL_MDG_SHEHU_PALACE 20 30
+    once 3
+    landmark FL_MDG_CENTRAL_MOSQUE 34 48
+    once 3
+    landmark FL_MDG_MONDAY_MARKET 14 24
+    once 3
 
 place ILORIN | ILORIN | NIGERIA | HAZE | KWARA
     town
-    land 7E9258 748850 88946A
+    peak dome 22 11 5 6E6A5A F4F6FA 1
+    ranges 5A6E48 8A9A90 4
+    land 849048 A87046 8E9856
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.045 3 40
+    c 5A8A38
+    p PALM 0.012 6 40
+    landmark FL_ILR_EMIR_GATE 20 30
+    once 3
+    landmark FL_ILR_CENTRAL_MOSQUE 34 50
+    once 4
+    landmark FL_ILR_DADA_POTTERY 12 22
+    once 3
 
 place SOKOTO | SOKOTO | NIGERIA | DESERT | SOKOTO
     town
-    land C2A574 B89A68 CCB080
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land C09870 B07E54 D0AC80
+    drive 3 1.3 0.95 6
+    bends 0.25 0.25 0.1
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p SHRUB 0.025 4 60 0.5 1
+    c 9A8A50
+    landmark FL_SOK_SULTAN_PALACE 18 28
+    once 3
+    landmark FL_SOK_CENTRAL_MOSQUE 30 44
+    once 4
+    landmark FL_SOK_CITY_GATE 16 26
+    once 3
 
 place JOS | JOS | NIGERIA | TROPICAL | PLATEAU
     town
-    land 7E9258 748850 88946A
+    ranges 6A6A58 92A0B0 6
+    hills 12 0 0
+    land 8A9050 A08A5A 929466
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.45 0.3
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p ROCK 0.03 5 60
+    p BROADLEAF 0.025 3 40
+    c 4A7A40
+    p FLOWER_BUSH 0.03 2 14
+    c D83860
+    landmark FL_JOS_RIYOM_ROCK 24 40
+    once 3
+    landmark FL_JOS_MUSEUM_COMPOUND 22 34
+    once 3
+    landmark FL_JOS_TIN_MOUNDS 24 40
+    once 3
 
 place ENUGU | ENUGU | NIGERIA | GOLDEN | ENUGU
     town
-    land 7E9258 748850 88946A
+    ranges 38563A 6A8A84 9
+    hills 16 0 0
+    land 5E8A3C A8502E 688E48
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.45 0.25
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 40
+    c 3A7A32
+    p PALM 0.015 4 40
+    landmark FL_ENU_IVA_MINE 18 28
+    once 3
+    landmark FL_ENU_HOLY_GHOST 30 44
+    once 3
 
 place BOBO_DIOULASSO | BOBO-DIOULASSO | BURKINA FASO | TROPICAL | HAUTS-BASSINS
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 7A9046 AE6A3A 8A9A52
+    drive 3 1.2 0.96 4
+    bends 0.25 0.25 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 2 30 1.1 1.4
+    c 2E6A2C
+    landmark FL_BOB_GRAND_MOSQUE 26 38
+    once 3
+    landmark FL_BOB_STATION_HALL 20 30
+    once 3
+    landmark FL_BOB_DIOULASSOBA 14 24
+    once 3

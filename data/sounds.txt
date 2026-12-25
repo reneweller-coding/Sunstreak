@@ -466,3 +466,8 @@ church_bells | place:MORELIA | town | day | 0.14 | 0.40 | 500
 seagulls | place:MARACAIBO | town | dawn,day,dusk | 0.15 | 0.35 | 250
 ship_horn | place:BARRANQUILLA | town | any | 0.08 | 0.45 | 900
 parrots | place:CUCUTA, place:BUCARAMANGA | town | dawn,day | 0.12 | 0.35 | 200
+
+# --- Fill M18
+market         | place:ABA, place:ONITSHA, place:MAIDUGURI, place:SOKOTO, place:BOBO_DIOULASSO | town | day,dusk | 0.30 | 0.45 | 200
+church_bells   | place:ABA, place:ONITSHA, place:ENUGU | town | dawn,day | 0.10 | 0.40 | 500
+tuktuks        | place:ABA, place:MAIDUGURI, place:ILORIN | town | dawn,day,dusk,night | 0.45 | 0.45 | 150
