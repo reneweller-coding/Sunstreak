@@ -784,6 +784,31 @@ int main( int argc, char **argv )
         for ( const ResultLine &l : result ) sum += l.m_points;
         check( result.size() == static_cast<size_t>( RivalCount + 1 ) && sum == 39, "points 10+8+6+5+4+3+2+1" );
     }
+    {   // Against a 125 the field holds back, against a car it does not.
+        auto fastest = []( int model )
+        {
+            Race race;
+            race.newChampionship( 77 );
+            Track     t( race.roundSeed( 0 ), race.roundParams( 0 ) );
+            PlayerCar car;
+            car.reset( carSpec( model ), 0.0, 0.0f, t );
+            race.grid( t, car, 1.0f );
+            RaceEvents ev;
+            float      top = 0.0f;
+            for ( int i = 0; i < 120 * 40; ++i )
+            {
+                car.m_s = race.m_rivals.front().m_s - 40.0;   // it keeps up, a little behind
+                t.generateTo( car.m_s + 3000.0 );
+                race.update( 1.0f / 120.0f, static_cast<float>( i ) / 120.0f, t, car, ev, true );
+                for ( const Rival &r : race.m_rivals ) top = std::max( top, r.m_speed );
+            }
+            return top;
+        };
+        const float car = fastest( 0 ), light = fastest( CarCount );
+        std::printf( "      rivals reach %.0f m/s against a car, %.0f m/s against the 125\n", car, light );
+        check( carSpec( CarCount ).m_bike && light < car * 0.9f && light > carSpec( CarCount ).m_topSpeed * 0.9f,
+               "a race on a slower motorcycle can be won" );
+    }
     {   // Every biome is complete; the first bag of stages visits all of them.
         bool ok = true;
         for ( int b = 0; b < biomeCount(); ++b )

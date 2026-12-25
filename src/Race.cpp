@@ -75,6 +75,8 @@ TrackParams Race::roundParams( int round ) const
 void Race::grid( const Track &track, PlayerCar &player, float pace )
 {
     m_pace = pace;
+    // Against a car the field drives flat out; a slower motorcycle gets rivals of its own speed.
+    m_field = player.m_spec.m_bike ? clampf( player.m_spec.m_topSpeed / 78.0f, 0.7f, 1.0f ) : 1.0f;
     m_finishS = track.params().m_length;
     m_rivals.clear();
     // The field by pace, the fastest at the front; the player last.
@@ -133,7 +135,7 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
         float       target = 0.0f;
         if ( started && raceTime > r.m_launch )
         {
-            target = std::min( spec.m_topSpeed * std::min( skill, 1.04f ),
+            target = std::min( spec.m_topSpeed * m_field * std::min( skill, 1.04f ),
                                cornerSpeed( track, r ) * ( 0.94f + 0.06f * skill ) );
             if ( r.m_finished ) target = std::min( target, spec.m_topSpeed * 0.6f );
             // A gentle rubber band keeps the field together.
