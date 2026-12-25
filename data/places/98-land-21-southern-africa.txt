@@ -1,77 +1,239 @@
 # Regions of countries that had too few, skeletons of the tenth round.
+# Angola, Mozambique and Zambia; their own things: data/landmarks/99zw-fill-R21.txt.
 
 place NAMIBE | NAMIBE DESERT COAST | ANGOLA | HAZE | NAMIBE
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    land C2A070 B69464 CCAE80
+    verge AE8E62
+    water 2E7890
+    hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    fields 0.02
+    p DUNE 0.04 25 150
+    p SHRUB 0.07 8 80 0.3 0.7
     c 8A8A58
-    p ROCK 0.08 3 90
+    p ROCK 0.05 6 90
+    p PALM 0.006 20 90
+    p HUT 0.022 9 55
+    scatter FL_NMB_WELWITSCHIA 0.01 8 30
+    scatter FL_NMB_HERDERS 0.005 9 22
+    scatter FL_NMB_FISH_RACKS 0.006 8 14
+    scatter FL_NMB_BOATS 0.005 9 18
+    scatter FL_NMB_FISHER_HOUSE 0.006 9 28
+    c E89A94 A85A40 FFE0A0
+    landmark FL_NMB_PINK_PALACE 24 45
+    once 2
+    landmark FL_NMB_ARCO_ARCH 30 55
+    once 3
+    landmark FL_NMB_WELWITSCHIA 8 11
+    once 4
+    landmark FL_NMB_BOATS 10 16
+    once 2
 
 place LUNDA | LUNDA | ANGOLA | MIST | LUNDA SUL
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    fog 0.0009 C8D0C8
+    land 849044 788438 949C4E
+    verge A8502F
+    hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
     fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    p GRASS_TUFT 0.3 1 50
+    c B0A458
+    p BROADLEAF 0.07 9 150
+    c 3E6A2A
+    p PALM 0.008 15 90
+    p HUT 0.04 9 60
+    scatter FL_LDA_CASSAVA 0.008 8 18
+    scatter FL_LDA_PAINTED_HOUSE 0.009 9 26
+    c C87838 A8904C FFE0A0
+    scatter FL_LDA_MANGO_SELLERS 0.006 8 12
+    scatter FL_LDA_GALLERY_GROVE 0.007 18 45
+    scatter FL_LDA_MEETING_HOUSE 0.005 9 24
+    landmark FL_LDA_MEETING_HOUSE 10 18
+    once 3
+    landmark FL_LDA_PAINTED_HOUSE 8 13
+    c C87838 A8904C FFE0A0
+    once 4
+    landmark FL_LDA_DUNDO_MUSEUM 26 50
+    once 2
+    landmark FL_LDA_GALLERY_GROVE 45 90
+    once 4
 
 place NIASSA | NIASSA | MOZAMBIQUE | MORNING | NIASSA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    sea 1 0 -2
+    fresh
+    land A28E50 968246 B09A5A
+    verge A0603A
+    water 2A78A8
+    hills 12 4 3
+    ranges 0.5 5A7490 9AB0C4
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.35 0.3 0.2
+    fields 0.2
+    p BROADLEAF 0.09 8 140
+    c 6A7A2C
+    p BAOBAB 0.008 14 110
+    p GRASS_TUFT 0.22 1 45
+    c C0A85A
+    p REEDS 0.05 3 30
+    p HUT 0.035 9 55
+    scatter FL_NSA_DUGOUT 0.006 8 15
+    scatter FL_NSA_USIPA_RACK 0.007 8 14
+    scatter FL_NSA_REED_YARD 0.008 8 15
+    scatter FL_NSA_NET_MENDERS 0.005 8 13
+    scatter FL_NSA_BAOBAB 0.004 14 40
+    scatter FL_NSA_LAKE_HOUSE 0.007 10 28
+    c A85432 8A7A50 FFE0A0
+    landmark FL_NSA_BAOBAB 11 20
+    once 4
+    landmark FL_NSA_MESSUMBA_CHURCH 40 70
+    once 2
+    landmark FL_NSA_USIPA_RACK 8 11
+    once 3
+    landmark FL_NSA_DUGOUT 9 13
+    once 3
 
 place LIMPOPO_VALLEY | LIMPOPO VALLEY | MOZAMBIQUE | HAZE | GAZA
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 7EA448 729840 8EB252
+    verge 7A6444
+    water 6A8A78
+    hills 1 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.2 0.05
+    fields 0.75
+    p BROADLEAF 0.03 10 150
+    c 3E6E2C
+    p PALM 0.012 12 120
+    p REEDS 0.08 3 40
+    p HUT 0.03 9 55
+    scatter FL_LMP_CAPULANAS 0.007 8 13
+    scatter FL_LMP_CASHEW 0.008 9 24
+    scatter FL_LMP_CATTLE 0.006 9 26
+    scatter FL_LMP_RICE_WOMEN 0.006 9 20
+    scatter FL_LMP_REED_HOUSE 0.009 9 28
+    c 7AB0C8 B8C0C4 FFE0A0
+    landmark FL_LMP_SLUICE 14 26
+    once 3
+    landmark FL_LMP_CASHEW 10 16
+    once 4
+    landmark FL_LMP_CATTLE 12 22
+    once 3
+    landmark FL_LMP_CAPULANAS 8 11
+    once 3
 
 place SOFALA | SOFALA | MOZAMBIQUE | TROPICAL | SOFALA
-    land 6E9A48 62903E 82A452
+    sea 1 0 -2
+    land 66924A 5A8640 729E52
+    verge 8A7A5A
+    water 4A8A90
     hills 1 0 0 0.4
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
     fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
+    p PALM 0.09 7 110
+    p REEDS 0.14 2 50
+    p MANGROVE 0.03 10 60
+    p BROADLEAF 0.02 10 140
     c 4E8440
+    p HUT 0.03 9 50
+    scatter FL_SFL_COCONUTS 0.008 8 18
+    scatter FL_SFL_MANGROVE 0.009 10 30
+    scatter FL_SFL_CANE_BUNDLES 0.006 8 13
+    scatter FL_SFL_STILT_HOUSE 0.009 9 28
+    c A88A64 8A8048 FFE0A0
+    scatter FL_NSA_USIPA_RACK 0.004 8 14
+    landmark FL_SFL_MACUTI_LIGHT 24 45
+    once 3
+    landmark FL_SFL_MANGROVE 9 14
+    once 4
+    landmark FL_SFL_COCONUTS 9 13
+    once 3
 
 place NORTHERN_ZAMBIA | NORTHERN ZAMBIA | ZAMBIA | MORNING | NORTHERN
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 62943C 568832 6EA046
+    verge A84A2C
+    hills 20 8 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.3
+    p BROADLEAF 0.16 7 150
+    c 447A2E
+    p TERMITE_MOUND 0.008 10 80
+    p GRASS_TUFT 0.2 1 40
+    c A8A450
+    p HUT 0.032 9 55
+    scatter FL_NZM_TERMITE_HILL 0.008 9 30
+    scatter FL_NZM_CHITEMENE 0.006 10 22
+    scatter FL_NZM_MILLET_STORE 0.006 8 16
+    scatter FL_NZM_CHARCOAL_BIKE 0.006 8 11
+    scatter FL_NZM_BANANA_YARD 0.007 8 14
+    scatter FL_NZM_BEMBA_HOUSE 0.006 10 28
+    c 9A4A2C 7A6A40 FFE0A0
+    landmark FL_NZM_LUMANGWE_FALLS 32 55
+    once 2
+    landmark FL_NZM_KALAMBO_FALLS 45 75
+    landmark FL_NZM_TERMITE_HILL 10 18
+    once 4
+    landmark FL_NZM_CHITEMENE 11 18
+    once 3
 
 place CHIPATA | CHIPATA | ZAMBIA | GOLDEN | EASTERN
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land B49A54 A88E4A C0A862
+    verge A4643C
+    hills 16 7 5
+    ranges 0.45 6A6478 B8A8A8
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.35 0.3 0.25
+    fields 0.55
+    p BROADLEAF 0.04 9 140
+    c 6A7A30
+    p GRASS_TUFT 0.22 1 45
+    c C8AC58
+    p ROCK 0.02 12 90
+    p HUT 0.038 9 60
+    scatter FL_CPT_NKOKWE 0.008 8 16
+    scatter FL_CPT_COTTON 0.007 8 14
+    scatter FL_CPT_SUNFLOWER_SELLER 0.006 8 11
+    scatter FL_CPT_DRUMS 0.005 8 14
+    scatter FL_CPT_BRICK_HOUSE 0.008 9 28
+    c 9A5A38 B09A54 FFE0A0
+    scatter LOG_BEEHIVES 0.003 10 30
+    landmark FL_CPT_DRUMS 9 13
+    once 3
+    landmark FL_CPT_GRANITE_HILL 55 100
+    once 3
+    landmark FL_CPT_COTTON 8 11
+    once 3
+    landmark FL_CPT_NKOKWE 9 14
+    once 3
 
 place TONGA_PLATEAU | TONGA PLATEAU | ZAMBIA | GOLDEN | SOUTHERN
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land C4AC62 B8A056 D0BA70
+    verge 9A6A40
+    hills 4 2 2
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.25 0.25 0.1
+    fields 0.65
+    p ACACIA 0.035 9 160
+    p GRASS_TUFT 0.28 1 50
+    c D0B45C
+    p BROADLEAF 0.012 14 120
+    c 5A7A30
+    p HUT 0.035 9 60
+    scatter FL_TNG_STILT_GRANARY 0.009 8 18
+    scatter FL_TNG_PLOUGH_TEAM 0.006 10 22
+    scatter FL_TNG_MAIZE_CRIB 0.007 8 14
+    scatter FL_TNG_CATTLE_PEN 0.005 11 22
+    scatter FL_TNG_MILK_CANS 0.004 8 11
+    scatter FL_TNG_HOMESTEAD_HOUSE 0.008 9 28
+    c C8986A B8A060 FFE0A0
+    landmark FL_TNG_LECHWE 14 30
+    once 3
+    landmark FL_TNG_STILT_GRANARY 9 13
+    once 4
+    landmark FL_TNG_PLOUGH_TEAM 10 16
+    once 3
+    landmark FL_TNG_CATTLE_PEN 12 20
+    once 3

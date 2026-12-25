@@ -655,3 +655,17 @@ place:VOLTA         | patchwork | 50-100  | 60-120  | 0.45 | trees
 place:MAN_MOUNTAINS | patchwork | 30-70   | 40-80   | 0.30 | trees
 place:LAGOON_COAST  | patchwork | 80-160  | 80-160  | 0.40 | track
 place:BAOULE        | patchwork | 70-150  | 80-180  | 0.50 | trees
+# --- Fill R21
+place:LUNDA                        | patchwork | 25-55   | 30-70   | 0.30 | none
+place:NIASSA                       | patchwork | 20-45   | 25-60   | 0.25 | none
+place:LIMPOPO_VALLEY               | open      | 60-140  | 80-180  | 0.75 | ditch
+place:SOFALA                       | patchwork | 40-100  | 50-120  | 0.35 | ditch
+place:NORTHERN_ZAMBIA              | patchwork | 25-50   | 25-60   | 0.30 | none
+place:CHIPATA                      | patchwork | 40-90   | 50-120  | 0.60 | track
+place:TONGA_PLATEAU                | open      | 70-160  | 80-180  | 0.65 | track
+
+# --- Fill R22
+wild | place:MAKGADIKGADI, place:GHANZI, place:KAROO, place:NAMIBE
+place:MASHONALAND                  | patchwork | 30-70   | 40-90   | 0.50 | trees
+place:MAIZE_TRIANGLE               | giant     | 500-900 | 400-700 | 0.85 | fence
+place:ZULULAND                     | patchwork | 50-110  | 60-160  | 0.45 | none

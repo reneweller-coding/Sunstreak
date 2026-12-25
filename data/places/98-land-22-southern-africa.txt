@@ -1,66 +1,213 @@
 # Regions of countries that had too few, skeletons of the tenth round.
+# Zimbabwe, Botswana and South Africa; their own things: data/landmarks/99zw-fill-R22.txt.
 
 place KARIBA | LAKE KARIBA | ZIMBABWE | GOLDEN | MASHONALAND
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    sea 1 0 -2
+    fresh
+    land A28854 967C4A AE9460
+    verge 9A6C44
+    water 2A6E9C
+    hills 14 6 4
+    ranges 0.5 5A5A80 B0A0B4
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.35 0.35 0.25
+    fields 0.05
+    p BROADLEAF 0.07 8 140
+    c 9A7A2C
+    p DEAD_TREE 0.02 10 80
+    p GRASS_TUFT 0.2 1 45
+    c C0A454
+    p HUT 0.018 10 55
+    scatter FL_KRB_DROWNED_TREES 0.008 12 32
+    scatter FL_KRB_ELEPHANTS 0.006 10 30
+    scatter FL_KRB_CROCODILES 0.004 9 20
+    scatter FL_KRB_KAPENTA_RACKS 0.007 8 14
+    scatter FL_KRB_CURIO_STALL 0.006 8 11
+    scatter FL_KRB_SHORE_HOUSE 0.006 9 28
+    c 9A7A58 8A7648 FFE0A0
+    landmark FL_KRB_DAM_WALL 110 150
+    landmark FL_KRB_DROWNED_TREES 10 16
+    once 5
+    landmark FL_KRB_ST_BARBARA 26 45
+    once 2
+    landmark FL_KRB_ELEPHANTS 12 22
+    once 3
 
 place MASHONALAND | MASHONALAND | ZIMBABWE | MORNING | MASHONALAND
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 9C9A4C 908E42 A8A656
+    verge B06038
+    hills 14 6 4
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.45 0.4 0.3
+    fields 0.5
+    p BROADLEAF 0.08 8 150
+    c 8A5A2A
+    p GRASS_TUFT 0.2 1 45
+    c C4AC54
+    p ROCK 0.035 9 90
+    p GRANITE_DOME 0.004 70 200
+    p HUT 0.035 9 60
+    scatter FL_MSH_BOULDER_STACK 0.009 9 30
+    scatter FL_MSH_MSASA 0.008 9 30
+    scatter FL_MSH_TOMATO_STALL 0.006 8 11
+    scatter FL_MSH_HOE_GARDEN 0.006 9 20
+    scatter FL_MSH_PAINTED_HUT 0.009 9 26
+    c C88A50 9A8246 FFE0A0
+    landmark FL_MSH_BALANCING_ROCKS 22 45
+    once 4
+    landmark FL_MSH_DOMBOSHAVA 70 120
+    once 2
+    landmark FL_MSH_TOBACCO_BARN 12 26
+    once 4
+    landmark FL_MSH_BOULDER_STACK 9 14
+    once 3
 
 place MAKGADIKGADI | MAKGADIKGADI PANS | BOTSWANA | NOON | CENTRAL
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land CCC6B4 C4BCA6 D4D0C0
+    verge C0B498
+    hills 1 0 0
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.2 0.2 0.05
+    fields 0.0
+    p GRASS_TUFT 0.16 1 50
+    c C8B46A
+    p SHRUB 0.02 10 80 0.3 0.6
+    c 9A9466
+    p PALM 0.006 25 140
+    p HUT 0.02 10 55
+    scatter FL_MKG_FLAMINGOS 0.006 12 32
+    scatter FL_MKG_SALT_CRUST 0.007 8 22
+    scatter FL_MKG_MOKOLWANE 0.008 9 30
+    scatter FL_MKG_ZEBRAS 0.005 10 30
+    scatter FL_MKG_BASKET_SELLER 0.004 8 11
+    scatter FL_MKG_RONDAVEL_YARD 0.006 9 26
+    c C89870 B8A468 FFE0A0
+    landmark FL_MKG_KUBU_ISLAND 38 70
+    once 3
+    landmark FL_MKG_LONE_BAOBAB 14 35
+    once 4
+    landmark FL_MKG_FLAMINGOS 10 18
+    once 3
+    landmark FL_MKG_ZEBRAS 10 16
+    once 2
 
 place GHANZI | GHANZI | BOTSWANA | GOLDEN | GHANZI
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land B8834C AC7642 C49058
+    verge B4603A
+    hills 4 2 2
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.2 0.2 0.1
+    fields 0.02
+    p ACACIA 0.07 8 150
+    c 7A7A36
+    p SHRUB 0.08 7 70 0.4 0.8
+    c 8A8440
+    p GRASS_TUFT 0.2 1 45
+    c D4B462
+    p TERMITE_MOUND 0.004 12 70
+    p HUT 0.02 10 55
+    scatter FL_GHZ_CATTLE_DRIVE 0.007 9 24
+    scatter FL_GHZ_OSTRICHES 0.006 9 30
+    scatter FL_GHZ_CAMELTHORN 0.008 9 35
+    scatter FL_GHZ_BOREHOLE 0.005 10 26
+    scatter FL_GHZ_CRAFT_STALL 0.004 8 11
+    scatter FL_GHZ_HERERO_WOMEN 0.004 8 11
+    scatter FL_GHZ_FARM_HOUSE 0.006 10 28
+    c F0ECE0 A8382A FFE0A0
+    landmark FL_GHZ_WINDPUMP_DAM 16 34
+    once 3
+    landmark FL_GHZ_CATTLE_DRIVE 10 16
+    once 3
+    landmark FL_GHZ_HERERO_WOMEN 8 11
+    once 3
+    landmark FL_GHZ_CAMELTHORN 11 18
+    once 3
 
 place KAROO | KAROO | SOUTH AFRICA | GOLDEN | WESTERN CAPE
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land A8906A 9C845E B49C76
+    verge AC8C66
+    hills 5 2 2
+    ranges 0.55 7A5A68 C4A8A0
+    peak table 15 11 4 7E5A4A FFFFFF 1
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.25 0.25 0.1
+    fields 0.02
+    p SHRUB 0.3 5 60 0.5 0.9
+    c 7E8460
+    p SHRUB 0.12 12 120 0.4 0.8
+    c 9A9A72
+    p GRASS_TUFT 0.08 1 40
+    c C8B478
+    p ROCK 0.02 10 90
+    p HUT 0.016 10 55
+    scatter FL_KRO_SHEEP_FLOCK 0.009 8 28
+    scatter FL_KRO_WINDPUMP 0.006 11 35
+    scatter FL_KRO_PEPPER_TREE 0.006 9 25
+    scatter FL_KRO_FARM_GATE 0.005 8 9
+    scatter FL_KRO_COTTAGE 0.006 9 24
+    c F4F1E6 8A3A30 FFE0A0
+    scatter KAROO_WINDPUMP 0.003 30 80
+    landmark FL_KRO_FLAT_KOPPIE 60 110
+    once 5
+    landmark FL_KRO_SMALL_KOPPIE 30 50
+    once 4
+    landmark FL_KRO_GABLE_FARMSTEAD 24 45
+    once 3
+    landmark FL_KRO_WINDPUMP 10 18
+    once 4
 
 place MAIZE_TRIANGLE | MAIZE TRIANGLE | SOUTH AFRICA | GOLDEN | FREE STATE
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land BCA454 B09848 C8B264
+    verge 8A6844
+    hills 1 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.15 0.15 0.05
+    fields 0.9
+    p POPLAR 0.012 14 130
+    c B09030
+    p GRASS_TUFT 0.18 1 30
+    c D4B458
+    p HUT 0.018 12 55
+    scatter FL_MZT_COSMOS 0.012 8 9
+    scatter FL_MZT_ROUND_BALES 0.008 10 26
+    scatter FL_MZT_MAIZE_SELLER 0.005 8 11
+    scatter FL_MZT_PIVOT_IRRIGATOR 0.005 18 40
+    scatter FL_MZT_SANDSTONE_HOUSE 0.006 10 28
+    c D0AC70 8A3226 FFE0A0
+    landmark FL_MZT_SILOS 50 90
+    once 3
+    landmark FL_MZT_CHURCH 45 80
+    once 2
+    landmark FL_MZT_PIVOT_IRRIGATOR 16 24
+    once 3
+    landmark FL_MZT_ROUND_BALES 10 16
+    once 2
 
 place ZULULAND | ZULULAND | SOUTH AFRICA | MORNING | KWAZULU-NATAL
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 5A9638 4E8A30 68A242
+    verge 9A5C38
+    hills 26 12 8
+    ranges 0.4 3E6A50 8AAAA0
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.5 0.45 0.4
+    fields 0.45
+    p BROADLEAF 0.04 10 150
+    c 3A6E28
+    p GRASS_TUFT 0.2 1 45
+    c 8AB048
+    p HUT 0.04 9 70
+    scatter FL_ZLD_ALOES 0.008 8 24
+    scatter FL_ZLD_NGUNI_CATTLE 0.006 9 26
+    scatter FL_ZLD_BEAD_STALL 0.005 8 11
+    scatter FL_ZLD_CANE_STACK 0.007 9 22
+    scatter FL_ZLD_GRASS_MATS 0.004 8 11
+    scatter FL_ZLD_RONDAVEL 0.009 9 30
+    c E8D0A0 B8A058 FFE0A0
+    landmark FL_ZLD_UMUZI 30 55
+    once 4
+    landmark FL_ZLD_ALOE_HILL 45 90
+    once 3
+    landmark FL_ZLD_BEAD_STALL 8 11
+    once 3
+    landmark FL_ZLD_NGUNI_CATTLE 10 16
+    once 3

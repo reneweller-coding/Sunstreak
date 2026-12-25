@@ -509,3 +509,23 @@ boat_launch | place:BENUE, place:VOLTA | water | any | 0.08 | fresh
 anglers | place:LAGOON_COAST | water | any | 0.08
 boat_launch | place:LAGOON_COAST | water | any | 0.08
 cotton_picking | place:BAOULE | field | any | 0.08
+
+# --- Fill R21
+anglers | place:NIASSA, place:NAMIBE | water | any | 0.10
+boat_launch | place:NIASSA | water | any | 0.08
+washing | place:NIASSA | water | any | 0.08 | fresh
+paddy | place:LIMPOPO_VALLEY | field | any | 0.08
+cane_cutting | place:SOFALA | field | any | 0.10
+cotton_picking | place:CHIPATA | field | any | 0.10
+shepherd | place:TONGA_PLATEAU, place:CHIPATA | field | any | 0.07 | animal=cow
+chickens | place:LUNDA, place:NIASSA, place:NORTHERN_ZAMBIA, place:CHIPATA, place:TONGA_PLATEAU | village | any | 0.05
+washing_line | place:LIMPOPO_VALLEY, place:SOFALA | village | any | 0.05
+
+# --- Fill R22
+anglers | place:KARIBA | water | any | 0.10
+shepherd | place:GHANZI | field | any | 0.08 | animal=cow
+shepherd | place:KAROO | field | any | 0.08 | animal=sheep
+shepherd | place:ZULULAND, place:MASHONALAND | field | any | 0.06 | animal=cow
+cane_cutting | place:ZULULAND | field | any | 0.08
+chickens | place:MASHONALAND, place:ZULULAND, place:KARIBA | village | any | 0.05
+washing_line | place:ZULULAND, place:MASHONALAND | village | any | 0.04

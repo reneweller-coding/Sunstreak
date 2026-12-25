@@ -1428,3 +1428,20 @@ outfit region:IVORY COAST/MONTAGNES | traditional | 40 | f | shirt wrap | headsc
 outfit region:IVORY COAST/GRAND-BASSAM | traditional | 38 | f | longdress | turban:0.6 | bag:0.12 basket:0.1 | top=E87A18,2A8AC8,3AA860,C83A8A,F4F2EC accent=F4F2EC head=E87A18,2A6A8A,C83A8A
 outfit region:IVORY COAST/BOUAKE | traditional | 30 | m | robe | - | stick:0.08 | top=1E2A6A,34509A,ECE8DC,C89A40 accent=ECE8DC head=ECE8DC
 outfit region:IVORY COAST/BOUAKE | traditional | 45 | f | shirt wrap | headscarf:0.6 turban:0.2 | basket:0.2 jar:0.08 | top=1E2A6A,ECE8DC,E87A18 bottom=1E2A6A,263878,34509A accent=F0ECE4 head=1E2A6A,ECE8DC,E87A18
+
+# --- Fill R21
+outfit region:ANGOLA/NAMIBE | traditional | 24 | f | tunic wrap | turban:0.8 | basket:0.1 | top=E8A020,D83A5A,1E6AA8 bottom=2A2A6A,B8285A,8A3A2A head=D8402A,E8B020
+outfit region:ANGOLA/LUNDA SUL | traditional | 35 | f | tshirt wrap | headscarf:0.8 | basket:0.25 | top=F2F0E8,D8407A,E8C030 bottom=B8321C,E8A020,2A2A2A head=B8321C,F4EEE0
+outfit region:MOZAMBIQUE/NIASSA | traditional | 45 | f | shirt wrap | headscarf:0.9 | basket:0.2 bundle:0.15 | top=7AB8E8,F2F0E8,8A2A5A bottom=1E5AA8,2A8A5A,D8402A head=E8B020,B8327A
+outfit region:MOZAMBIQUE/NIASSA | traditional | 20 | m | robe | kufi:0.8 | - | top=F2EEE2,C8D8E8 accent=8A8A8A head=F4F0E4,2A2A2A
+outfit region:MOZAMBIQUE/GAZA | traditional | 60 | f | tshirt wrap scarf | turban:0.9 | basket:0.2 jar:0.1 | top=D8301C,F0C020,1E5AA8,7A2A8A bottom=D8301C,E8901C,1E8A6A,1E5AA8 head=F0C020,D8301C
+outfit region:MOZAMBIQUE/SOFALA | traditional | 40 | f | sleeveless wrap | headscarf:0.7 | basket:0.15 | top=E8701C,2A8AB0,F2F0E8 bottom=E8C030,1E6AA8,C83A5A head=E8701C,2A6A3A
+outfit region:ZAMBIA/NORTHERN | traditional | 40 | f | shirt wrap | headscarf:0.7 | basket:0.2 bundle:0.15 | top=1E6A4A,E8E4D8,8A2A2A bottom=2A6A3A,E87820,5A3A8A head=E87820,2A6A3A
+outfit region:ZAMBIA/EASTERN | traditional | 30 | f | tshirt wrap | headscarf:0.8 | basket:0.2 | top=D8301C,F2F0E8 bottom=D8301C,2A2A2A,F2F0E8 head=D8301C,F2F0E8
+outfit region:ZAMBIA/SOUTHERN | traditional | 30 | f | dress scarf | headscarf:0.8 | bag:0.1 | top=D8407A,2A8A5A,2A5AA8 head=E8C030,F2F0E8
+
+# --- Fill R22
+outfit region:ZIMBABWE/MASHONALAND | traditional | 20 | f | tshirt wrap | headscarf:0.7 | basket:0.15 | top=F2F0E8,2A6AA8,D8301C bottom=D89A20,1E5AA8,3A2A20 head=D8301C,F2F0E8
+outfit region:BOTSWANA/CENTRAL | traditional | 22 | f | tshirt longskirt scarf | headscarf:0.8 | bundle:0.12 | top=2A5AA8,E8E4D8 bottom=1E2A6A,2A3A8A head=E8E4D8,2A5AA8
+outfit region:BOTSWANA/GHANZI | traditional | 30 | f | longdress shawl | turban:1.0 | - | top=B8202A,2A3A8A,1E6A4A,6A2A7A accent=E8E4D8,F0C020 head=B8202A,2A3A8A,E8E4D8
+outfit region:SOUTH AFRICA/KWAZULU-NATAL | traditional | 12 | f | sleeveless wrap sash | turban:0.8 | basket:0.2 | top=D8202A,F8F4EC,1E1A1E bottom=1E1A1E,1E5AB8 accent=F0C020,F8F4EC head=B8302A,D8202A

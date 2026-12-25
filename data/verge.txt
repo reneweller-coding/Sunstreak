@@ -364,3 +364,16 @@ volta lantana | place:VOLTA | all | flowers_orange | 0.2
 man broad leaves | place:MAN_MOUNTAINS | all | broadleaf | 0.3
 lagoon creepers | place:LAGOON_COAST | all | flowers_purple | 0.1
 baoule elephant grass | place:BAOULE | all | grass_gold | 0.3
+
+# --- Fill R21
+red plateau flowers | place:LUNDA, NORTHERN_ZAMBIA | all | flowers_orange | 0.08
+lake reeds | place:NIASSA, SOFALA | all | reeds | 0.15
+flood plain grass | place:LIMPOPO_VALLEY | all | grass_lush | 0.45
+Namib gravel tufts | place:NAMIBE | all | tuft_dry | 0.10
+
+# --- Fill R22
+roadside cosmos | place:MAIZE_TRIANGLE | 2-5 | flowers_pink | 0.40
+white cosmos | place:MAIZE_TRIANGLE | 2-5 | flowers_white | 0.20
+flowering aloes of the hills | place:ZULULAND | 5-8 | flowers_orange | 0.12
+Kalahari tufts | place:GHANZI | all | tuft_dry | 0.25
+Karoo bushes | place:KAROO | all | tuft_dry | 0.15
