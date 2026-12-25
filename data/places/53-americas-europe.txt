@@ -33,6 +33,13 @@ place HUACACHINA | HUACACHINA | PERU | DESERT | ICA
     p PALM 0.06 3 40
     p VINE_ROW 0.05 8 60 1 1
     p ADOBE 0.01 8 60
+    landmark OW_OASIS_LAGOON_PROMENADE 22 35
+    once 2
+    landmark OW_ARCADED_OASIS_HOTEL 24 45
+    once 2
+    scatter OW_PARKED_SANDBOARD_RACK 0.02 7 14 0.95 1.1
+    scatter OW_CLAY_PISCO_JARS 0.02 7 12 0.95 1.1
+    scatter OW_SPREADING_HUARANGO 0.034 9 40 0.8 1.2
 
 place CHILOE | CHILOE | CHILE | RAIN | LOS LAGOS
     island CHILOE
@@ -131,6 +138,12 @@ roam anteater 1 1 12 35 walk 1
     scatter WL_TAPIRS 0.012 11 35 1.1 1.3
     scatter WL_JAGUAR_LOG 0.01 13 40 1.1 1.3
     scatter WL_FALLEN_GIANT 0.009 10 30 1.1 1.3
+    landmark OW_ANGEL_FALLS_CLIFF 170 230
+    once 1
+    landmark OW_LAGOON_CURTAIN_FALLS 30 55
+    once 2
+    scatter OW_DUGOUT_CURIARAS 0.017 9 18 0.95 1.1
+    scatter OW_THATCHED_HAMMOCK_SHELTER 0.017 10 20 0.95 1.1
 
 place CARPATHIANS_UA | CARPATHIANS | UKRAINE | MIST | ZAKARPATTIA
     local КАРПАТИ

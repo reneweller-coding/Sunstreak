@@ -886,3 +886,10 @@ p | BROADLEAF | place:CUERNAVACA | ceiba | 0.2
 # --- Own L15
 p | CACTUS | place:ELQUI | organ pipe | 1
 p | PALM | place:VEADEIROS, JALAPAO, CANO_CRISTALES | buriti | 1
+# --- Own L16
+p | PALM | place:LOS_LLANOS, GRAN_SABANA, ANGEL_FALLS | buriti | 1
+p | PALM | place:COLIMA, TABASCO, NAYARIT | coconut palm | 0.8
+p | PALM | place:COLIMA, TABASCO, NAYARIT | royal palm | 0.2
+p | BROADLEAF | place:SONORA, COAHUILA, TAMAULIPAS, DURANGO, MEXICAN_HIGHLANDS, AGAVE_FIELDS | mesquite | 1
+p | BROADLEAF | place:HUASTECA, TABASCO | ceiba | 0.4
+p | BROADLEAF | place:HUASTECA, TABASCO | mango | 0.6

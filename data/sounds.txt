@@ -478,3 +478,10 @@ ship_horn      | place:VITORIA | town | any | 0.10 | 0.45 | 900
 church_bells   | place:SAO_LUIS, place:JOAO_PESSOA, place:FLORIANOPOLIS | town | dawn,dusk | 0.20 | 0.55 | 500
 market         | place:TERESINA, place:CUIABA, place:SAO_LUIS, place:MACEIO | town | day,dusk | 0.20 | 0.40 | 200
 tropical_birds | place:TERESINA, place:CUIABA | town | dawn,day | 0.30 | 0.45 | 200
+# --- Own L16
+sheep_bells | place:CHIAPAS, COLCA | field,village | day,dawn | 0.30 | 0.45 | 220
+parrots | place:HUASTECA, TABASCO, CHIAPAS, LOS_LLANOS | field,lake | day,dawn | 0.25 | 0.45 | 220
+frogs | place:TABASCO, LOS_LLANOS | field,lake | dusk,night | 0.50 | 0.55 | 250
+desert_wind | place:COAHUILA, SONORA, NAZCA, HUACACHINA | field | any | 0.25 | 0.40 | 300
+seagulls | place:TAMAULIPAS | coast | day,dawn | 0.30 | 0.45 | 250
+ship_horn | place:PANAMA_CANAL | any | any | 0.15 | 0.60 | 700
