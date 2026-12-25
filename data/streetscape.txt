@@ -1237,3 +1237,15 @@ tree      | place:RAJKOT, place:GWALIOR | NEEM
 tree      | place:INDORE, place:MEERUT | NEEM*2 FLAMETREE
 tree      | place:BHOPAL | BANYAN PALM NEEM
 tree      | place:KANPUR | NEEM*2 BANYAN
+# --- Fill M25
+wires     | place:BAREILLY, place:MORADABAD, place:SAHARANPUR, place:SOLAPUR | tangle
+wires     | place:ALIGARH, place:PRAYAGRAJ, place:NAGPUR, place:NASHIK, place:AURANGABAD | loose
+tree      | place:BAREILLY | NEEM*2 PALM
+tree      | place:MORADABAD | NEEM
+tree      | place:ALIGARH | NEEM*2 PALM
+tree      | place:SAHARANPUR | MANGO*3 NEEM
+tree      | place:PRAYAGRAJ | NEEM BANYAN*2
+tree      | place:NAGPUR | NEEM FLAMETREE BANYAN
+tree      | place:NASHIK | BANYAN*3 NEEM
+tree      | place:AURANGABAD | NEEM*2 BANYAN
+tree      | place:SOLAPUR | NEEM

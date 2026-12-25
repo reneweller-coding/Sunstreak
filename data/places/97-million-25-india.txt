@@ -3,7 +3,10 @@
 place BAREILLY | BAREILLY | INDIA | GOLDEN | UTTAR PRADESH
     local बरेली
     town
-    land 7E9258 748850 88946A
+    land 749248 66843E 849E58
+    sea 1 0 -5
+    fresh
+    water 6A7A5A 0.6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -12,12 +15,24 @@ place BAREILLY | BAREILLY | INDIA | GOLDEN | UTTAR PRADESH
     c E0C8A0 9A5A3A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 568C38
+    p PALM 0.006 5 40
+    scatter CYCLE_RICKSHAW 0.022 1 5
+    scatter CHAI_STALL 0.005 2 10
+    scatter MARKET_STALL 0.004 3 12
+    scatter STAND_SUGARCANE 0.002 4 14
+    landmark FL_BLY_STEPHEN 28 40
+    landmark FL_BLY_TOMB 28 40
+    landmark FL_BLY_BANSMANDI 18 30
 
 place MORADABAD | MORADABAD | INDIA | HAZE | UTTAR PRADESH
     local मुरादाबाद
     town
-    land 7E9258 748850 88946A
+    land 879254 78864A 969E66
+    sea 1 0 -4
+    fresh
+    water 7A704E 0.65
+    silt 0.5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +40,20 @@ place MORADABAD | MORADABAD | INDIA | HAZE | UTTAR PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 40
+    c 5E8A3A
+    scatter CYCLE_RICKSHAW 0.016 1 5
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.004 3 12
+    scatter NOUKA_BOAT 0.003 10 50
+    landmark FL_MBD_JAMA 34 48
+    landmark FL_MBD_MANDI 20 30
+    landmark FL_MBD_FOUNDRY 22 34
 
 place ALIGARH | ALIGARH | INDIA | NOON | UTTAR PRADESH
     local अलीगढ़
     town
-    land 7E9258 748850 88946A
+    land 8C9050 7E8244 9A9C62
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,13 +61,21 @@ place ALIGARH | ALIGARH | INDIA | NOON | UTTAR PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 40
+    c 52823A
+    p PALM 0.012 5 40
+    scatter CYCLE_RICKSHAW 0.014 1 5
+    scatter CHAI_STALL 0.007 2 10
+    scatter WATER_JARS 0.002 2 8
+    landmark FL_ALG_VICTORIA 26 38
+    landmark FL_ALG_UPARKOT 40 56
+    landmark FL_ALG_STRACHEY 24 36
 
 place SAHARANPUR | SAHARANPUR | INDIA | DUSK | UTTAR PRADESH
     local सहारनपुर
     town
-    land 7E9258 748850 88946A
+    land 628A40 567C36 74964E
+    ranges 66805C 96AA92 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -53,13 +83,25 @@ place SAHARANPUR | SAHARANPUR | INDIA | DUSK | UTTAR PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.11 3 40
+    c 2E6A2C
+    p PALM 0.004 5 40
+    scatter STAND_SUGARCANE 0.003 4 14
+    scatter CHAI_STALL 0.005 2 10
+    scatter CANE_JUICE_CART 0.004 2 8
+    scatter CYCLE_RICKSHAW 0.01 1 5
+    landmark FL_SHP_HALL 20 30
+    landmark FL_SHP_GARDEN 24 36
+    landmark FL_SHP_MANGO 16 26
 
 place PRAYAGRAJ | PRAYAGRAJ | INDIA | MORNING | UTTAR PRADESH
     local प्रयागराज
     town
-    land 7E9258 748850 88946A
+    land 7E9252 6E8446 8E9E62
+    sea 1 0 -4
+    fresh
+    water 5E7A66 0.65
+    silt 0.4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -67,13 +109,22 @@ place PRAYAGRAJ | PRAYAGRAJ | INDIA | MORNING | UTTAR PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 3 40
+    c 4A7E34
+    p PALM 0.01 5 40
+    scatter NOUKA_BOAT 0.012 10 50
+    scatter GARLAND_STALL 0.004 2 9
+    scatter CHAI_STALL 0.006 2 10
+    scatter CYCLE_RICKSHAW 0.012 1 5
+    landmark FL_PRJ_CATHEDRAL 32 46
+    landmark FL_PRJ_SENATE 30 44
+    landmark FL_PRJ_KHUSRO 28 40
 
 place NAGPUR | NAGPUR | INDIA | GOLDEN | MAHARASHTRA
     local नागपूर
     town
-    land 7E9258 748850 88946A
+    land 7A8244 6A723A 8C9256
+    ranges 6E7A5A A0AC94 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,13 +132,25 @@ place NAGPUR | NAGPUR | INDIA | GOLDEN | MAHARASHTRA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.09 3 40
+    c 3E7630
+    p PALM 0.006 5 40
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.003 3 12
+    scatter CYCLE_RICKSHAW 0.006 1 5
+    landmark FL_NGP_HIGHCOURT 34 48
+    landmark FL_NGP_DIKSHA 40 56
+    landmark FL_NGP_ZEROMILE 10 16
 
 place NASHIK | NASHIK | INDIA | NIGHT | MAHARASHTRA
     local नाशिक
     town
-    land 7E9258 748850 88946A
+    land 628646 56783C 74945A
+    ranges 4E5E48 7E907C 7
+    peak table -34 16 5 5A5A48 8A8A74 1
+    sea 1 0 -4
+    fresh
+    water 4E6A58 0.6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -95,13 +158,22 @@ place NASHIK | NASHIK | INDIA | NIGHT | MAHARASHTRA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 3 40
+    c 3A7430
+    p PALM 0.006 5 40
+    scatter MARKET_STALL 0.003 3 12
+    scatter GARLAND_STALL 0.004 2 9
+    scatter CHAI_STALL 0.004 2 10
+    landmark FL_NSK_KALARAM 34 48
+    landmark FL_NSK_BELL 26 38
+    landmark FL_NSK_RAMKUND 18 28
 
 place AURANGABAD | AURANGABAD | INDIA | MORNING | MAHARASHTRA
     local औरंगाबाद
     town
-    land 7E9258 748850 88946A
+    land 9A8A5A 8A7A4E AA9A6C
+    ranges 7A6A54 AA9A84 6
+    peak table 40 22 6 6A5A48 9A8A70 1
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -109,13 +181,20 @@ place AURANGABAD | AURANGABAD | INDIA | MORNING | MAHARASHTRA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.028 3 40
+    c 668038
+    p PALM 0.004 5 40
+    scatter CHAI_STALL 0.005 2 10
+    scatter WATER_JARS 0.003 2 8
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_AUR_MAQBARA 44 60
+    landmark FL_AUR_BHADKAL 18 28
+    landmark FL_AUR_PANCHAKKI 24 36
 
 place SOLAPUR | SOLAPUR | INDIA | GOLDEN | MAHARASHTRA
     local सोलापूर
     town
-    land 7E9258 748850 88946A
+    land 98865A 877650 A8966A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,5 +202,12 @@ place SOLAPUR | SOLAPUR | INDIA | GOLDEN | MAHARASHTRA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.022 3 40
+    c 6A8038
+    scatter CHAI_STALL 0.006 2 10
+    scatter CANE_JUICE_CART 0.003 2 8
+    scatter WATER_JARS 0.003 2 8
+    scatter CYCLE_RICKSHAW 0.006 1 5
+    landmark FL_SOL_FORT 28 40
+    landmark FL_SOL_SIDDHESHWAR 34 46
+    landmark FL_SOL_MILL 26 40

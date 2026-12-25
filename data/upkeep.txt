@@ -147,3 +147,7 @@ fresh 92 | place:INDORE
 walls dust 0.45 | place:RAJKOT, place:GWALIOR
 walls soot 0.35 | place:KANPUR, place:MEERUT
 walls damp 0.3 | place:SURAT, place:JABALPUR
+# --- Fill M25
+walls dust 0.4 | place:AURANGABAD, place:SOLAPUR, place:ALIGARH
+walls soot 0.3 | place:MORADABAD
+walls damp 0.3 | place:SAHARANPUR, place:NASHIK
