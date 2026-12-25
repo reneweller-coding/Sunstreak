@@ -1,0 +1,1240 @@
+# The regions of China's south (package R05 of work/colour/99-fill.md): Three Gorges, Longji, Yuanyang, Xiangxi, Wuyi,
+# Sichuan basin, Kham, Leizhou. Their village houses, landmarks and roadside things. The places name them; see
+# data/places/98-land-05-china-south.txt.
+
+# ---- Three Gorges ----------------------------------------------------------------------------------------
+shape FL_TG_HILL_HOUSE
+    # A house above the river: white walls on a tall stone footing, black tiles, a railed balcony, oranges in baskets at the door.
+    box 0 -0.4 0 3.35 1.4 4.3 7E7A70
+    box 0 3.1 0 2.5 2.1 3.9 A
+    box 2.8 3.25 0 0.45 0.07 3.9 6A5A4A
+    railing 3.2 3.32 -3.9 0 1 7.8 0.9 5A3A2A 14
+    casements 2.52 3.6 -3.6 0 1 7.2 1.2 3 1 1.0 1.1 4A2A1A head 3A3E44
+    casements 2.52 1.45 -3.6 0 1 3.0 1.2 2 1 0.8 1.0 4A2A1A
+    box 2.52 1.95 1.6 0.03 0.95 0.7 6A2A1A
+    gable 0 5.2 0 2.9 4.2 1.3 0.6 B A
+    box 0 6.55 0 0.16 0.1 4.6 E0DCD0
+    mirror
+    tube 0 6.55 4.6 0 7.05 5.2 0.09 3 B
+    cyl 2.95 1.0 2.9 0.32 0.4 0.45 6 9A7A48
+    blob 2.95 1.5 2.9 0.38 0.18 0.38 F08A18
+
+shape FL_TG_SHIBAOZHAI_PAVILION
+    # The red timber pavilion of Shibaozhai: twelve storeys climbing the face of a rock above the Yangtze.
+    tbox -6 -3 0 8 11 -6 44 0 6 7 6E6A58
+    blob -6 45 0 6.5 3.5 7.5 3E6A34 0.7 leafy
+    blob -10 34 7 3.5 6 3.5 4A7A3A 0.8 leafy
+    blob -8 22 -9 3.5 7 3.5 3E6A34 0.8 leafy
+    
+    box 2.50 2.00 0 2.60 2.0 6.40 A8362A
+    hip 2.50 3.90 0 2.9 6.80 0.9 0.7 3E4448
+    casements 5.12 1.00 -5.00 0 1 10.00 1.8 4 1 1.0 1.6 E8C878
+    
+    box 2.28 6.20 0 2.60 2.0 6.10 A8362A
+    hip 2.28 8.10 0 2.9 6.50 0.9 0.7 3E4448
+    casements 4.90 5.20 -4.75 0 1 9.50 1.8 4 1 1.0 1.6 E8C878
+    
+    box 2.06 10.40 0 2.60 2.0 5.80 A8362A
+    hip 2.06 12.30 0 2.9 6.20 0.9 0.7 3E4448
+    casements 4.68 9.40 -4.50 0 1 9.00 1.8 4 1 1.0 1.6 E8C878
+    
+    box 1.84 14.60 0 2.60 2.0 5.50 A8362A
+    hip 1.84 16.50 0 2.9 5.90 0.9 0.7 3E4448
+    casements 4.46 13.60 -4.25 0 1 8.50 1.8 4 1 1.0 1.6 E8C878
+    
+    box 1.62 18.80 0 2.60 2.0 5.20 A8362A
+    hip 1.62 20.70 0 2.9 5.60 0.9 0.7 3E4448
+    casements 4.24 17.80 -4.00 0 1 8.00 1.8 4 1 1.0 1.6 E8C878
+    
+    box 1.40 23.00 0 2.60 2.0 4.90 A8362A
+    hip 1.40 24.90 0 2.9 5.30 0.9 0.7 3E4448
+    casements 4.02 22.00 -3.75 0 1 7.50 1.8 4 1 1.0 1.6 E8C878
+    
+    box 1.18 27.20 0 2.60 2.0 4.60 A8362A
+    hip 1.18 29.10 0 2.9 5.00 0.9 0.7 3E4448
+    casements 3.80 26.20 -3.50 0 1 7.00 1.8 4 1 1.0 1.6 E8C878
+    
+    box 0.96 31.40 0 2.60 2.0 4.30 A8362A
+    hip 0.96 33.30 0 2.9 4.70 0.9 0.7 3E4448
+    casements 3.58 30.40 -3.25 0 1 6.50 1.8 4 1 1.0 1.6 E8C878
+    
+    box 0.74 35.60 0 2.60 2.0 4.00 A8362A
+    hip 0.74 37.50 0 2.9 4.40 0.9 0.7 3E4448
+    casements 3.36 34.60 -3.00 0 1 6.00 1.8 3 1 1.0 1.6 E8C878
+    
+    box 0.52 39.80 0 2.60 2.0 3.70 A8362A
+    hip 0.52 41.70 0 2.9 4.10 0.9 0.7 3E4448
+    casements 3.14 38.80 -2.75 0 1 5.50 1.8 3 1 1.0 1.6 E8C878
+    
+    box 0.30 44.00 0 2.60 2.0 3.40 A8362A
+    hip 0.30 45.90 0 2.9 3.80 0.9 0.7 3E4448
+    casements 2.92 43.00 -2.50 0 1 5.00 1.8 3 1 1.0 1.6 E8C878
+    
+    hip 0.2 46.6 0 3.0 3.4 3.0 1.0 D09A30
+    spire 0.2 49.2 0 0.4 2.6 6 E8C050
+    box 6.6 1.4 0 0.8 1.4 5.0 E8E4DA
+    hip 6.6 2.8 0 1.2 5.4 1.2 0.4 3E4448
+    box 7.42 1.0 0 0.03 1.0 0.9 5A2014
+
+shape FL_TG_QUYUAN_GATE
+    # The white stone-and-brick gateway of the Qu Yuan temple at Zigui: three bays, tiers of black upturned roofs.
+    box 0 -1 0 1.4 1.2 9 8A8478
+    box 0 4.0 0 0.6 4.0 3.4 EEECE4
+    box 0 3.0 -5.6 0.6 3.0 2.2 EEECE4
+    box 0 3.0 5.6 0.6 3.0 2.2 EEECE4
+    box 0.62 2.4 0 0.03 2.4 1.5 8A2A1C
+    box 0.62 1.6 -5.6 0.03 1.6 0.9 8A2A1C
+    box 0.62 1.6 5.6 0.03 1.6 0.9 8A2A1C
+    hip 0 6.3 -5.6 1.0 2.7 0.9 0.5 34383E
+    hip 0 6.3 5.6 1.0 2.7 0.9 0.5 34383E
+    box 0 8.8 0 0.55 0.9 2.6 EEECE4
+    box 0.6 8.8 0 0.03 0.55 1.7 8A2A1C
+    hip 0 9.9 0 1.1 3.3 1.3 0.6 34383E
+    mirror
+    tube 0 10.0 3.2 0 11.4 4.4 0.14 4 34383E
+    mirror
+    tube 0 6.4 7.9 0 7.5 9.0 0.12 4 34383E
+
+shape FL_TG_ORANGE_TREES
+    # A terrace of navel orange trees heavy with fruit behind a low stone wall.
+    box -0.8 0.15 0 2.6 0.35 4.6 8A7A62
+    repeat 3 0 0 3.2
+    tube 0.2 0.4 -3.2 0.2 1.3 -3.2 0.14 4 6A4A32
+    repeat 3 0 0 3.2
+    blob 0.2 2.0 -3.2 1.25 1.1 1.3 2E6A30 0.5 leafy
+    repeat 3 0 0 3.2
+    blob 1.2 2.0 -3.5 0.18 0.18 0.18 F58A14 0 plain
+    repeat 3 0 0 3.2
+    blob 1.1 1.6 -2.7 0.18 0.18 0.18 F58A14 0 plain
+    repeat 3 0 0 3.2
+    blob 1.0 2.5 -2.9 0.18 0.18 0.18 F59A20 0 plain
+    repeat 2 0 0 3.2
+    tube -2.2 0.4 -1.6 -2.2 1.2 -1.6 0.12 4 6A4A32
+    repeat 2 0 0 3.2
+    blob -2.2 1.9 -1.6 1.1 1.0 1.2 3A7A34 0.5 leafy
+
+shape FL_TG_ORANGE_STALL
+    # A table of navel oranges in baskets with its grower under a tin lean-to.
+    box 0 0.7 0 0.55 0.05 1.3 7A5A38
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 3A2A1E
+    cyl 0 0.75 -0.85 0.28 0.34 0.22 6 9A7A48
+    blob 0 1.0 -0.85 0.3 0.18 0.3 F58A14 0 plain
+    cyl 0 0.75 0 0.28 0.34 0.22 6 9A7A48
+    blob 0 1.0 0 0.3 0.18 0.3 F58A14 0 plain
+    cyl 0 0.75 0.85 0.28 0.34 0.22 6 9A7A48
+    blob 0 1.0 0.85 0.3 0.18 0.3 F58A14 0 plain
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 6A7A8A
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A ORANGES
+    person -0.8 0 0 0 sit woman top jacket 4A5A8A bottom trousers 2A2A30 hat straw D8C078
+
+shape FL_TG_POLE_PORTER
+    # Two porters with bamboo shoulder poles and loads slung at both ends, climbing from the river landing.
+    box -0.6 0.05 0 1.6 0.12 3.4 9A968A
+    person 0 0.16 -1.3 90 walk man top sleeveless 3A4A6A bottom trousers 2A2A30 hat straw C8B070
+    tube 0 1.52 -2.5 0 1.52 -0.1 0.04 4 C8A860
+    tube 0 1.5 -2.4 0 0.85 -2.4 0.015 3 5A4A3A
+    tube 0 1.5 -0.2 0 0.85 -0.2 0.015 3 5A4A3A
+    box 0 0.6 -2.4 0.32 0.28 0.3 8A6A48
+    box 0 0.6 -0.2 0.32 0.28 0.3 4A6A9A
+    person -0.9 0.16 1.6 90 walk man top shirt D8D4C8 bottom trousers 3A3A34
+    tube -0.9 1.52 0.4 -0.9 1.52 2.8 0.04 4 C8A860
+    cyl -0.9 0.45 0.5 0.3 0.36 0.5 6 9A7A48
+    cyl -0.9 0.45 2.7 0.3 0.36 0.5 6 9A7A48
+    blob -0.9 1.0 0.5 0.3 0.18 0.3 F58A14 0 plain
+    blob -0.9 1.0 2.7 0.3 0.18 0.3 F58A14 0 plain
+
+shape FL_TG_GORGE_MONKEYS
+    # Macaques on a broken limestone boulder at the edge of the gorge.
+    blob 0 0.5 0 1.6 1.2 2.0 8E8C82 0.6
+    blob -0.7 1.1 1.4 0.9 0.9 0.9 7E7C72 0.7
+    animal macaque 0.2 1.62 -0.4 20 sit
+    animal macaque -0.7 1.95 1.4 -30 sit scale 0.8
+    animal macaque 2.1 0 1.0 60 walk scale 0.9
+    blob -1.6 0.5 -1.6 0.9 0.8 0.9 3E6A34 0.7 leafy
+
+shape FL_TG_ORANGE_TRICYCLE
+    # A blue three-wheeled farm truck loaded high with crates of oranges.
+    vehicle
+    box 0 0.75 -0.4 0.75 0.08 1.3 2A5A9A
+    mirrorx
+    box 0.72 1.05 -0.4 0.04 0.25 1.3 2A5A9A
+    box 0 1.25 1.15 0.6 0.55 0.4 2A5A9A
+    box 0 1.45 1.57 0.5 0.25 0.02 8AA8B8
+    tyre 0 0.34 1.7 0.34 0.2
+    mirrorx
+    tyre 0.72 0.34 -1.1 0.34 0.2
+    repeat 3 0 0 0.75
+    box -0.35 1.05 -1.2 0.32 0.2 0.32 9A7A48
+    repeat 3 0 0 0.75
+    box 0.35 1.05 -1.2 0.32 0.2 0.32 9A7A48
+    repeat 3 0 0 0.75
+    blob -0.35 1.3 -1.2 0.36 0.22 0.36 F58A14 0 plain
+    repeat 3 0 0 0.75
+    blob 0.35 1.3 -1.2 0.36 0.22 0.36 F58A14 0 plain
+
+shape FL_TG_RIVER_FISH_STALL
+    # River fish on a plank by the roadside, strings of dried fish hanging from a pole.
+    box 0 0.7 0 0.55 0.05 1.3 6A5A48
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 3A2A1E
+    repeat 5 0 0 0.35
+    box 0 0.8 -0.9 0.3 0.04 0.11 B8B0A0
+    box 0 0.85 0.95 0.35 0.12 0.25 6A8A9A
+    tube -0.9 1.8 -1.4 -0.9 1.8 1.4 0.03 3 8A6A48
+    repeat 8 0 0 0.34
+    box -0.9 1.55 -1.2 0.03 0.22 0.09 C8A070
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 4A6A8A
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A RIVER FISH
+    person -0.6 0 -0.5 0 stand man top jacket 3A3E44 bottom trousers 2A2A30 hat flatcap 3A3A34
+
+# ---- Longji rice terraces --------------------------------------------------------------------------------
+shape FL_LJ_ZHUANG_STILT_HOUSE
+    # A Zhuang stilt house of fir wood: open ground floor on posts, two plank storeys with galleries, a broad dark tile roof.
+    box 0 -1.0 0 3.45 1.1 4.8 77736A
+    repeat 4 0 0 2.8
+    tube 2.9 0.1 -4.2 2.9 2.4 -4.2 0.13 5 5A3A24
+    box -0.8 1.2 0 1.8 1.1 4.2 6A4A30
+    box 0 3.5 0 2.7 1.15 4.5 A
+    box 3.0 2.42 0 0.4 0.07 4.6 4A2E1C
+    railing 3.35 2.49 -4.6 0 1 9.2 0.85 5A3A24 18
+    casements 2.72 3.15 -4.2 0 1 8.4 1.2 4 1 0.9 1.0 3A2214
+    box -0.1 5.7 0 2.4 1.05 4.0 A:0.85
+    box 2.5 4.68 0 0.3 0.06 4.2 4A2E1C
+    casements 2.32 5.3 -3.6 0 1 7.2 1.0 3 1 0.9 0.8 3A2214
+    gable 0 6.75 0 3.1 4.7 1.6 0.8 B A:0.85
+    repeat 5 0 0 0.4
+    blob 3.1 4.0 -3.9 0.09 0.32 0.09 C8261C 0 plain
+    repeat 4 0 0 0.45
+    blob 3.1 4.05 2.4 0.11 0.26 0.11 E8B028 0 plain
+
+shape FL_LJ_TERRACE_STEPS
+    # The dragon's backbone: rice terraces stepping up the slope in thin curving bands, mud walls grown with grass.
+    box -0.70 -1.43 -7.13 1.6 1.57 3.80 8E9A52
+    box -0.80 0.17 -7.13 1.35 0.02 3.70 7CC242
+    box 0.75 0.23 -7.13 0.14 0.09 3.80 5E9A30
+    box 0.35 -1.43 0.00 1.6 1.57 3.80 8E9A52
+    box 0.25 0.17 0.00 1.35 0.02 3.70 A4D454
+    box 1.80 0.23 0.00 0.14 0.09 3.80 5E9A30
+    box -0.70 -1.43 7.13 1.6 1.57 3.80 8E9A52
+    box -0.80 0.17 7.13 1.35 0.02 3.70 7CC242
+    box 0.75 0.23 7.13 0.14 0.09 3.80 5E9A30
+    box -3.90 -1.07 -6.08 1.6 1.93 3.23 8E9A52
+    box -4.00 0.87 -6.08 1.35 0.02 3.13 A4D454
+    box -2.45 0.93 -6.08 0.14 0.09 3.23 5E9A30
+    box -2.85 -1.07 0.00 1.6 1.93 3.23 8E9A52
+    box -2.95 0.87 0.00 1.35 0.02 3.13 7CC242
+    box -1.40 0.93 0.00 0.14 0.09 3.23 5E9A30
+    box -3.90 -1.07 6.08 1.6 1.93 3.23 8E9A52
+    box -4.00 0.87 6.08 1.35 0.02 3.13 A4D454
+    box -2.45 0.93 6.08 0.14 0.09 3.23 5E9A30
+    box -7.10 -0.73 -5.02 1.6 2.27 2.67 8E9A52
+    box -7.20 1.57 -5.02 1.35 0.02 2.57 7CC242
+    box -5.65 1.63 -5.02 0.14 0.09 2.67 5E9A30
+    box -6.05 -0.73 0.00 1.6 2.27 2.67 8E9A52
+    box -6.15 1.57 0.00 1.35 0.02 2.57 A4D454
+    box -4.60 1.63 0.00 0.14 0.09 2.67 5E9A30
+    box -7.10 -0.73 5.02 1.6 2.27 2.67 8E9A52
+    box -7.20 1.57 5.02 1.35 0.02 2.57 7CC242
+    box -5.65 1.63 5.02 0.14 0.09 2.67 5E9A30
+    box -10.30 -0.38 -3.97 1.6 2.62 2.11 8E9A52
+    box -10.40 2.27 -3.97 1.35 0.02 2.01 A4D454
+    box -8.85 2.33 -3.97 0.14 0.09 2.11 5E9A30
+    box -9.25 -0.38 0.00 1.6 2.62 2.11 8E9A52
+    box -9.35 2.27 0.00 1.35 0.02 2.01 7CC242
+    box -7.80 2.33 0.00 0.14 0.09 2.11 5E9A30
+    box -10.30 -0.38 3.97 1.6 2.62 2.11 8E9A52
+    box -10.40 2.27 3.97 1.35 0.02 2.01 A4D454
+    box -8.85 2.33 3.97 0.14 0.09 2.11 5E9A30
+    box -13.50 -0.03 -2.91 1.6 2.97 1.55 8E9A52
+    box -13.60 2.97 -2.91 1.35 0.02 1.45 7CC242
+    box -12.05 3.03 -2.91 0.14 0.09 1.55 5E9A30
+    box -12.45 -0.03 0.00 1.6 2.97 1.55 8E9A52
+    box -12.55 2.97 0.00 1.35 0.02 1.45 A4D454
+    box -11.00 3.03 0.00 0.14 0.09 1.55 5E9A30
+    box -13.50 -0.03 2.91 1.6 2.97 1.55 8E9A52
+    box -13.60 2.97 2.91 1.35 0.02 1.45 7CC242
+    box -12.05 3.03 2.91 0.14 0.09 1.55 5E9A30
+
+shape FL_LJ_HILLTOP_PAVILION
+    # A wooden viewing pavilion with two tiers of dark roofs on a knoll above the terraces.
+    tbox 0 -3 0 10 12 0 5 0 6 8 5E7E3A
+    mirrorx
+    mirror
+    tube 3 5 3 3 9.5 3 0.22 5 6A3A22
+    box 0 5.2 0 3.6 0.2 3.6 8A8478
+    railing 3.5 5.4 -3.5 0 1 7 0.9 6A3A22 10
+    hip 0 9.3 0 3.4 3.4 1.6 1.2 34383E
+    box 0 11.2 0 1.6 0.8 1.6 7A4A2C
+    hip 0 12.0 0 1.8 1.8 2.2 0.9 34383E
+    spire 0 14.1 0 0.25 1.6 5 B8A060
+    person 2.6 5.4 1.4 0 watch woman top tunic C81E24 bottom longskirt 1E1A1E hat scarf 141014
+
+shape FL_LJ_RED_YAO_WOMEN
+    # Red Yao women in bright jackets and dark pleated skirts, one combing hair that reaches to the ground.
+    box 0 0.3 0 0.35 0.3 1.2 7A5A38
+    person 0.05 0 -0.5 0 sit woman long hair 0C0A0A top jacket D01E28 bottom longskirt 1C1620 seat 0.6
+    tube -0.35 1.35 -0.5 -0.1 0.08 0.1 0.09 5 0C0A0A
+    person -0.5 0 0.1 10 stand woman long hair 0C0A0A top jacket D01E28 bottom longskirt 1C1620 hat turban 141014
+    person 0.3 0 1.9 -20 stand woman top jacket D82878 bottom longskirt 1C1620 hat turban 141014 carry basket
+
+shape FL_LJ_BAMBOO_RICE_STALL
+    # Sticky rice roasting in green bamboo tubes over a small fire.
+    box 0 0.7 0 0.55 0.05 1.3 6A4A30
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 3A2A1E
+    repeat 7 0 0 0.28
+    tube 0.35 0.82 -0.9 -0.35 0.82 -0.9 0.08 5 7AA840
+    box -0.1 0.95 0.9 0.3 0.2 0.3 8A6A40
+    box 1.2 0.12 0 0.2 0.12 0.8 3A322C
+    box 1.2 0.27 0 0.15 0.03 0.7 F07020 glow
+    repeat 5 0 0 0.3
+    tube 1.5 0.5 -0.6 0.9 0.35 -0.6 0.06 5 8AB048
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 5A4A34
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A BAMBOO RICE
+    person 1.0 0 1.6 -90 squat woman top jacket D01E28 bottom trousers 1C1620 hat scarf 141014
+
+shape FL_LJ_CHILLI_RACKS
+    # Red chillies and golden maize drying on bamboo trays on a timber frame.
+    mirror
+    mirrorx
+    tube 0.7 0 2.2 0.7 2.0 2.2 0.07 4 8A6A40
+    repeat 3 0 0.6 0
+    box 0 0.7 0 0.85 0.03 2.3 A88A50
+    repeat 2 0 0.6 0
+    box 0 0.77 -1.0 0.75 0.04 1.0 C8261C
+    box 0 0.77 1.1 0.75 0.04 0.9 E8B028
+    box 0 1.97 0 0.75 0.04 1.0 C8261C
+    box 0 1.97 1.6 0.75 0.04 0.55 E8B028
+
+shape FL_LJ_FIR_TIMBER
+    # Peeled fir trunks stacked to season beside a half-built house frame.
+    repeat 5 0.42 0 0
+    tube -1.0 0.25 -3 -1.0 0.25 3 0.2 6 C8A06A
+    repeat 4 0.42 0 0
+    tube -0.8 0.6 -2.8 -0.8 0.6 2.8 0.2 6 B89058
+    repeat 3 0.42 0 0
+    tube -0.6 0.95 -2.6 -0.6 0.95 2.6 0.2 6 C8A06A
+    repeat 3 0 0 2.2
+    tube -3 0 -2.2 -3 3.4 -2.2 0.12 4 9A7248
+    repeat 3 0 0 2.2
+    tube -5 0 -2.2 -5 3.4 -2.2 0.12 4 9A7248
+    tube -3 3.3 -2.4 -3 3.3 2.4 0.1 4 8A6238
+    tube -5 3.3 -2.4 -5 3.3 2.4 0.1 4 8A6238
+    tube -4 4.3 -2.4 -4 4.3 2.4 0.1 4 8A6238
+
+shape FL_LJ_PADDY_BUFFALO
+    # A water buffalo resting in a flooded paddy, its keeper in a wide hat on the bank.
+    box 0 0.04 0 2.4 0.05 3.2 6A8A7A water
+    box 2.5 0.12 0 0.2 0.14 3.4 6A7A3A
+    animal buffalo -0.2 -0.25 -0.4 25 stand
+    person 2.5 0.26 1.6 180 sit man top shirt 2A3A5A bottom trousers 2A2A30 hat conical D8C078
+
+shape FL_LJ_BAMBOO_WATER
+    # Water running down split bamboo pipes into a stone trough.
+    box 0 0.35 1.6 0.6 0.35 0.8 8A8A80
+    box 0 0.71 1.6 0.48 0.02 0.68 5A9AB0 water
+    mirrorx
+    tube 0.0 0 -2.6 0.0 1.6 -2.6 0.06 4 8A7A40
+    tube 0 1.5 -2.8 0 1.05 0.2 0.11 5 8AA848
+    tube 0 1.05 0.0 0 0.95 1.4 0.09 5 9AB050
+    tube -0.6 0 -2.4 -0.6 2.6 -2.4 0.07 4 7A9A38
+    blob -0.6 3.0 -2.4 0.8 0.7 0.8 6A9A38 0.6 leafy
+    blob -1.2 0.6 0.4 0.8 0.8 1.0 4A7A34 0.7 leafy
+
+# ---- Yuanyang terraces -----------------------------------------------------------------------------------
+shape FL_YY_MUSHROOM_HOUSE
+    # A Hani mushroom house: ochre earth walls on stone, a steep cap of old thatch, a flat terrace beside it with red rice drying.
+    box 0 -0.6 0 2.8 1.0 3.6 77736A
+    box -0.2 2.2 -0.6 2.2 1.8 2.4 A
+    box 2.02 1.4 -1.2 0.03 0.95 0.55 3A2416
+    casements 2.02 2.4 -2.6 0 1 4.0 1.0 3 1 0.6 0.7 3A2416
+    box -0.2 4.05 -0.6 2.5 0.08 2.7 6A5A3A
+    hip -0.2 4.1 -0.6 2.6 2.9 3.0 0.5 B
+    tube -0.2 7.0 -1.3 -0.2 7.0 0.1 0.25 5 6A5A34
+    box 0.2 1.4 2.8 1.9 1.0 1.0 A:0.9
+    box 0.2 2.45 2.8 2.0 0.06 1.1 B89A70
+    box 0.2 2.54 2.8 1.6 0.04 0.8 A0402A
+    tube 2.3 0.4 3.6 2.4 2.5 3.0 0.04 3 8A6A40
+
+shape FL_YY_MIRROR_TERRACES
+    # Flooded terraces holding the sky: thin curved walls of earth, pool above pool down the mountain.
+    box -0.70 -1.43 -8.18 1.6 1.57 4.36 B08858
+    box -0.80 0.17 -8.18 1.35 0.02 4.26 B4D0DC
+    box 0.75 0.23 -8.18 0.14 0.09 4.36 5E8A34
+    box 0.35 -1.43 0.00 1.6 1.57 4.36 B08858
+    box 0.25 0.17 0.00 1.35 0.02 4.26 8CC850
+    box 1.80 0.23 0.00 0.14 0.09 4.36 5E8A34
+    box -0.70 -1.43 8.18 1.6 1.57 4.36 B08858
+    box -0.80 0.17 8.18 1.35 0.02 4.26 B4D0DC
+    box 0.75 0.23 8.18 0.14 0.09 4.36 5E8A34
+    box -3.90 -1.07 -7.13 1.6 1.93 3.80 B08858
+    box -4.00 0.87 -7.13 1.35 0.02 3.70 8CC850
+    box -2.45 0.93 -7.13 0.14 0.09 3.80 5E8A34
+    box -2.85 -1.07 0.00 1.6 1.93 3.80 B08858
+    box -2.95 0.87 0.00 1.35 0.02 3.70 B4D0DC
+    box -1.40 0.93 0.00 0.14 0.09 3.80 5E8A34
+    box -3.90 -1.07 7.13 1.6 1.93 3.80 B08858
+    box -4.00 0.87 7.13 1.35 0.02 3.70 8CC850
+    box -2.45 0.93 7.13 0.14 0.09 3.80 5E8A34
+    box -7.10 -0.73 -6.08 1.6 2.27 3.23 B08858
+    box -7.20 1.57 -6.08 1.35 0.02 3.13 B4D0DC
+    box -5.65 1.63 -6.08 0.14 0.09 3.23 5E8A34
+    box -6.05 -0.73 0.00 1.6 2.27 3.23 B08858
+    box -6.15 1.57 0.00 1.35 0.02 3.13 8CC850
+    box -4.60 1.63 0.00 0.14 0.09 3.23 5E8A34
+    box -7.10 -0.73 6.08 1.6 2.27 3.23 B08858
+    box -7.20 1.57 6.08 1.35 0.02 3.13 B4D0DC
+    box -5.65 1.63 6.08 0.14 0.09 3.23 5E8A34
+    box -10.30 -0.38 -5.02 1.6 2.62 2.67 B08858
+    box -10.40 2.27 -5.02 1.35 0.02 2.57 8CC850
+    box -8.85 2.33 -5.02 0.14 0.09 2.67 5E8A34
+    box -9.25 -0.38 0.00 1.6 2.62 2.67 B08858
+    box -9.35 2.27 0.00 1.35 0.02 2.57 B4D0DC
+    box -7.80 2.33 0.00 0.14 0.09 2.67 5E8A34
+    box -10.30 -0.38 5.02 1.6 2.62 2.67 B08858
+    box -10.40 2.27 5.02 1.35 0.02 2.57 8CC850
+    box -8.85 2.33 5.02 0.14 0.09 2.67 5E8A34
+    box -13.50 -0.03 -3.97 1.6 2.97 2.11 B08858
+    box -13.60 2.97 -3.97 1.35 0.02 2.01 B4D0DC
+    box -12.05 3.03 -3.97 0.14 0.09 2.11 5E8A34
+    box -12.45 -0.03 0.00 1.6 2.97 2.11 B08858
+    box -12.55 2.97 0.00 1.35 0.02 2.01 8CC850
+    box -11.00 3.03 0.00 0.14 0.09 2.11 5E8A34
+    box -13.50 -0.03 3.97 1.6 2.97 2.11 B08858
+    box -13.60 2.97 3.97 1.35 0.02 2.01 B4D0DC
+    box -12.05 3.03 3.97 0.14 0.09 2.11 5E8A34
+    box -16.70 0.32 -2.91 1.6 3.33 1.55 B08858
+    box -16.80 3.67 -2.91 1.35 0.02 1.45 8CC850
+    box -15.25 3.73 -2.91 0.14 0.09 1.55 5E8A34
+    box -15.65 0.32 0.00 1.6 3.33 1.55 B08858
+    box -15.75 3.67 0.00 1.35 0.02 1.45 B4D0DC
+    box -14.20 3.73 0.00 0.14 0.09 1.55 5E8A34
+    box -16.70 0.32 2.91 1.6 3.33 1.55 B08858
+    box -16.80 3.67 2.91 1.35 0.02 1.45 8CC850
+    box -15.25 3.73 2.91 0.14 0.09 1.55 5E8A34
+
+shape FL_YY_HANI_HAMLET
+    # A hamlet of mushroom houses crowded on a slope under the village forest.
+    tbox -8 -3 0 14 17 -10 4 0 8 13 6A7A3A
+    
+    box 2 1.6 -9 2.3 1.6 2.3 B8905A
+    box 4.32 1.1 -9 0.03 1.0 0.6 3A2416
+    hip 2 3.2 -9 2.7 2.7 2.9 0.5 8A7A50
+    
+    box 3 1.6 0 2.3 1.6 2.3 A87A4A
+    box 5.32 1.1 0 0.03 1.0 0.6 3A2416
+    hip 3 3.2 0 2.7 2.7 2.9 0.5 7A6A44
+    
+    box 2 1.6 9 2.3 1.6 2.3 C09A68
+    box 4.32 1.1 9 0.03 1.0 0.6 3A2416
+    hip 2 3.2 9 2.7 2.7 2.9 0.5 968458
+    
+    box -4 4.2 -5 2.3 1.6 2.3 B8905A
+    box -1.6800000000000002 3.7 -5 0.03 1.0 0.6 3A2416
+    hip -4 5.800000000000001 -5 2.7 2.7 2.9 0.5 968458
+    
+    box -4 4.2 4.5 2.3 1.6 2.3 A87A4A
+    box -1.6800000000000002 3.7 4.5 0.03 1.0 0.6 3A2416
+    hip -4 5.800000000000001 4.5 2.7 2.7 2.9 0.5 8A7A50
+    
+    box -10 5.6 -1 2.3 1.6 2.3 C09A68
+    box -7.68 5.1 -1 0.03 1.0 0.6 3A2416
+    hip -10 7.2 -1 2.7 2.7 2.9 0.5 7A6A44
+    blob -15 8 -9 4 5 4 2E5A2A 0.6 leafy
+    blob -16 9 0 4 5 4 3A6A30 0.6 leafy
+    blob -14 7 9 4 5 4 2E5A2A 0.6 leafy
+
+shape FL_YY_WATERMILL
+    # A thatched mill hut with its wooden wheel turning in the channel from the terraces.
+    box -2 1.5 0 2.2 1.5 2.6 A89070
+    hip -2 3.0 0 2.6 3.0 2.4 0.5 8A7A50
+    box 0.22 1.0 0.9 0.03 1.0 0.6 3A2416
+    box 1.6 0.05 -1.2 0.9 0.08 6 6A94A0 water
+    part turn 1.6 2.0 -1.8 1 0 0 3
+    at 1.6 2.0 -1.8
+    tube 0 0.00 1.90 0 1.34 1.34 0.11 4 6A4A2A
+    tube 0 1.34 1.34 0 1.90 0.00 0.11 4 6A4A2A
+    tube 0 1.90 0.00 0 1.34 -1.34 0.11 4 6A4A2A
+    tube 0 1.34 -1.34 0 0.00 -1.90 0.11 4 6A4A2A
+    tube 0 0.00 -1.90 0 -1.34 -1.34 0.11 4 6A4A2A
+    tube 0 -1.34 -1.34 0 -1.90 -0.00 0.11 4 6A4A2A
+    tube 0 -1.90 -0.00 0 -1.34 1.34 0.11 4 6A4A2A
+    tube 0 -1.34 1.34 0 -0.00 1.90 0.11 4 6A4A2A
+    box 0 0 0 0.1 1.85 0.1 6A4A2A
+    box 0 0 0 0.1 0.1 1.85 6A4A2A
+    tube 0 -1.3 -1.3 0 1.3 1.3 0.08 4 6A4A2A
+    tube 0 -1.3 1.3 0 1.3 -1.3 0.08 4 6A4A2A
+    at 0 0 0
+    end
+    box 0.2 2.0 -1.8 1.4 0.1 0.1 4A3420
+
+shape FL_YY_RED_RICE_STALL
+    # Sacks of red rice and duck eggs sold by Hani women in black and indigo.
+    box 0 0.7 0 0.55 0.05 1.3 5A4030
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 3A2A1E
+    cyl 0 0.75 -0.8 0.28 0.34 0.3 6 D8C8A0
+    blob 0 1.05 -0.8 0.28 0.12 0.28 A0402A 0 plain
+    cyl 0 0.75 0 0.28 0.34 0.3 6 D8C8A0
+    blob 0 1.05 0 0.28 0.12 0.28 8A2A2A 0 plain
+    repeat 5 0 0 0.16
+    box 0 0.83 0.6 0.06 0.07 0.06 E8E0CC
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 8A7A50
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A RED RICE
+    person -0.7 0 -0.5 0 sit woman top jacket 141828 bottom trousers 141418 hat turban 141418 apron 2A4A8A
+    person 0.9 0 1.7 -90 stand woman top jacket 1C2440 bottom shorts 141418 hat turban 141418 apron 3A6A9A carry basket
+
+shape FL_YY_DUCK_HERDER
+    # A flock of ducks in a flooded terrace driven by a herder with a long bamboo switch.
+    box 0 0.04 0 2.2 0.05 3.4 9AB8C0 water
+    box 2.3 0.12 0 0.2 0.14 3.6 6A5A34
+    animal duck 0.8 0.02 -2.2 40 swim coat E8E4DA
+    animal duck -0.4 0.02 -1.4 80 swim coat 6A4A30
+    animal duck 0.3 0.02 -0.2 20 swim coat E8E4DA
+    animal duck -1.0 0.02 0.6 60 swim coat 8A6A40
+    animal duck 1.0 0.02 0.9 100 swim coat E8E4DA
+    animal duck -0.2 0.02 1.7 30 swim coat 6A4A30
+    person 2.3 0.26 2.6 -110 stand woman top jacket 141828 bottom trousers 141418 hat turban 1E2A4A
+    tube 2.0 1.2 2.3 0.3 1.0 0.8 0.02 3 C8B070
+
+shape FL_YY_FIELD_HUT
+    # A little thatched field shelter on posts at the edge of a terrace.
+    box 0 -0.6 0 1.6 0.9 2.0 7E5A3A
+    mirrorx
+    mirror
+    tube 1.1 0.3 1.4 1.1 2.2 1.4 0.08 4 6A4A2A
+    box 0 0.95 0 1.2 0.06 1.5 7A5A34
+    hip 0 2.2 0 1.6 1.9 1.6 0.35 8A7A50
+    person 0.6 1.0 -0.3 0 sit man top jacket 141828 bottom trousers 141418 hat beret 141418
+
+shape FL_YY_TERRACE_BUFFALO
+    # A ploughman walking behind his buffalo through the mud of a flooded terrace.
+    box 0 0.04 0 2.0 0.05 3.6 9A8A70 water
+    box 2.1 0.12 0 0.2 0.14 3.8 6A5A34
+    animal buffalo 0 -0.15 1.4 0 walk
+    tube 0 0.6 0.4 0 0.2 -1.4 0.06 4 6A4A2A
+    person 0 -0.05 -2.0 90 walk man top jacket 1C2440 bottom shorts 141418 hat straw C8B070 lean 12
+
+# ---- Xiangxi ---------------------------------------------------------------------------------------------
+shape FL_XX_MIAO_STONE_HOUSE
+    # A Miao house of dry-laid stone slabs, small timber windows, a heavy black tile roof and a stone step.
+    box 0 -0.6 0 2.8 0.8 4.4 6E6C66
+    box 0 1.6 0 2.4 1.6 4.0 A
+    repeat 5 0 0.6 0
+    box 2.42 0.4 0 0.03 0.04 4.0 5A5A56
+    box 2.45 1.25 0 0.04 1.15 0.7 4A2A18
+    casements 2.46 1.4 -3.5 0 1 2.4 0.9 2 1 0.6 0.7 3A2618 head 5A5A56
+    casements 2.46 1.4 1.1 0 1 2.4 0.9 2 1 0.6 0.7 3A2618 head 5A5A56
+    gable 0 3.2 0 2.8 4.3 1.4 0.6 B A:0.9
+    box 0 4.65 0 0.18 0.14 4.6 2A2C30
+    mirror
+    tube 0 4.7 4.5 0 5.2 5.0 0.1 3 2A2C30
+    box 3.1 0.15 0 0.6 0.15 1.0 8A8880
+    repeat 4 0 0 0.35
+    blob 2.6 2.55 2.0 0.09 0.3 0.09 E8B028 0 plain
+
+shape FL_XX_WANMING_PAGODA
+    # The pale Wanming pagoda of Fenghuang: seven slender storeys with upturned dark eaves beside the river.
+    cyl 0 -2 0 7 7 2.6 8 8A8880
+    
+    cyl 0 0.60 0 3.40 3.25 2.4 6 E4E2DA
+    cyl 0 3.00 0 4.50 3.00 0.6 6 34383E
+    box 3.00 1.60 0 0.06 0.6 0.4 4A2A20
+    
+    cyl 0 3.60 0 3.13 2.98 2.4 6 E4E2DA
+    cyl 0 6.00 0 4.17 2.73 0.6 6 34383E
+    box 2.75 4.60 0 0.06 0.6 0.4 4A2A20
+    
+    cyl 0 6.60 0 2.86 2.71 2.4 6 E4E2DA
+    cyl 0 9.00 0 3.84 2.46 0.6 6 34383E
+    box 2.50 7.60 0 0.06 0.6 0.4 4A2A20
+    
+    cyl 0 9.60 0 2.59 2.44 2.4 6 E4E2DA
+    cyl 0 12.00 0 3.51 2.19 0.6 6 34383E
+    box 2.25 10.60 0 0.06 0.6 0.4 4A2A20
+    
+    cyl 0 12.60 0 2.32 2.17 2.4 6 E4E2DA
+    cyl 0 15.00 0 3.18 1.92 0.6 6 34383E
+    box 2.00 13.60 0 0.06 0.6 0.4 4A2A20
+    
+    cyl 0 15.60 0 2.05 1.90 2.4 6 E4E2DA
+    cyl 0 18.00 0 2.85 1.65 0.6 6 34383E
+    box 1.75 16.60 0 0.06 0.6 0.4 4A2A20
+    
+    cyl 0 18.60 0 1.78 1.63 2.4 6 E4E2DA
+    cyl 0 21.00 0 2.52 1.38 0.6 6 34383E
+    box 1.50 19.60 0 0.06 0.6 0.4 4A2A20
+    
+    spire 0 21.6 0 1.2 2.2 6 34383E
+    spire 0 23.4 0 0.25 2.0 5 C8A050
+
+shape FL_XX_VILLAGE_GATE
+    # The stone gate of a Miao village: a slab wall with an arched way through and a little tiled roof on top.
+    box 0 2.2 -3.6 0.9 2.6 2.2 7A7872
+    box 0 2.2 3.6 0.9 2.6 2.2 7A7872
+    box 0 4.3 0 0.9 0.6 1.5 7A7872
+    repeat 7 0 0.6 0
+    box 0.92 0.4 -3.6 0.02 0.04 2.2 55554E
+    repeat 7 0 0.6 0
+    box 0.92 0.4 3.6 0.02 0.04 2.2 55554E
+    gable 0 4.9 0 1.4 6.0 1.1 0.5 2E3034 7A7872
+    box -0.4 5.6 0 0.5 0.8 2.0 6A4028
+    hip -0.4 6.4 0 1.1 2.6 1.2 0.6 2E3034
+    person 1.3 0 2.2 0 stand woman top tunic 1E3A8A bottom trousers 1A1A22 hat turban 16306A apron 2A5A9A
+
+shape FL_XX_KIWI_STALL
+    # Baskets of hill kiwi fruit beside the road, a Miao woman in a blue head wrap behind them.
+    box 0 0.7 0 0.55 0.05 1.3 6A5038
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 3A2A1E
+    repeat 6 0 0 0.17
+    box 0.15 0.82 -1.05 0.07 0.07 0.07 8A7A38
+    repeat 6 0 0 0.17
+    box -0.15 0.82 -1.0 0.07 0.07 0.07 7A6A30
+    box 0 0.85 0.4 0.35 0.1 0.4 5A3A20
+    blob 0 0.95 0.4 0.3 0.06 0.35 8AB040 0 plain
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 34383E
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A KIWI FRUIT
+    person -0.75 0 0.3 0 sit woman top tunic 1E3A8A bottom trousers 1A1A22 hat turban 16306A apron 3A6AAA
+
+shape FL_XX_GINGER_CANDY
+    # A ginger candy maker stretching the golden sugar over a hook on a post.
+    tube 0 0 0 0 2.0 0 0.09 5 6A4A2A
+    tube 0 1.85 0 0.45 1.95 0 0.04 4 4A4A4A
+    tube 0.4 1.95 -0.05 0.55 1.15 0.35 0.07 5 E0A838
+    tube 0.4 1.95 0.05 0.55 1.2 0.45 0.07 5 E8B848
+    person 0.65 0 0.65 -110 stand man top jacket 1A2438 bottom trousers 16161A hat turban 101828 hand 0.55 1.2 0.4
+    box 0.1 0.75 -1.4 0.5 0.05 0.7 7A5A38
+    box 0.1 0.38 -1.4 0.42 0.36 0.06 5A3A24
+    repeat 4 0 0 0.3
+    box 0.1 0.86 -1.85 0.35 0.06 0.1 D89830
+    box 0.62 1.5 -1.4 0.02 0.18 0.85 F0E8D0
+    text 0.65 1.4 -1.4 0.2 8A2A1A GINGER CANDY
+    tube 0.6 0 -2.2 0.6 1.5 -2.2 0.04 4 6A4A2A
+    tube 0.6 0 -0.6 0.6 1.5 -0.6 0.04 4 6A4A2A
+
+shape FL_XX_STONE_MILL
+    # A woman turning a stone quern with a long bar while another feeds it soaked beans.
+    cyl 0 0 0 0.75 0.75 0.6 10 8A8880
+    cyl 0 0.62 0 0.55 0.55 0.28 10 9A988E
+    cyl 0 0.92 0 0.52 0.48 0.24 10 A8A69C
+    tube 0.2 1.05 0.2 0.3 1.1 1.8 0.04 4 6A4A2A
+    person 0.3 0 2.0 -90 stand woman top tunic 1E3A8A bottom trousers 1A1A22 hat turban 16306A
+    person 0 0 -1.2 90 bend woman top tunic 24489A bottom trousers 1A1A22 hat turban 101828
+    cyl 0.8 0 -0.9 0.28 0.32 0.35 7 7A5A38
+
+shape FL_XX_SLAB_WALL_GOATS
+    # Black hill goats along a wall of stacked stone slabs.
+    repeat 4 0 0 1.9
+    box -0.6 0.5 -2.85 0.32 0.55 0.9 6E6C66
+    repeat 4 0 0 1.9
+    box -0.6 1.12 -2.6 0.42 0.08 0.75 8A887E
+    animal goat 0.8 0 -1.8 30 graze coat 242020
+    animal goat 0.4 0 0.3 -50 stand coat 2E2624
+    animal goat 1.0 0 2.2 80 graze coat 6A4A34
+
+shape FL_XX_MAIZE_GALLERY
+    # A timber drying rack hung with golden maize and strings of red chillies under a little tile roof.
+    mirror
+    tube 0 0 2.0 0 3.0 2.0 0.12 5 4A2E1C
+    repeat 3 0 0.75 0
+    tube 0 0.9 -2.1 0 0.9 2.1 0.06 4 5A3A24
+    repeat 10 0 0 0.4
+    blob 0 0.65 -1.8 0.13 0.3 0.13 E8B028 0 plain
+    repeat 10 0 0 0.4
+    blob 0 1.4 -1.8 0.13 0.3 0.13 F0C038 0 plain
+    repeat 10 0 0 0.4
+    blob 0 2.15 -1.8 0.1 0.3 0.1 B8261C 0 plain
+    gable 0 3.0 0 0.6 2.4 0.5 0.2 2E3034 4A2E1C
+
+# ---- Wuyi Mountains --------------------------------------------------------------------------------------
+shape FL_WY_BRICK_HOUSE
+    # A northern Fujian house of blue-grey brick: stepped horse-head gable walls, black tiles, a carved stone door frame.
+    box 0 -0.4 0 3.1 0.6 4.8 7E7A70
+    box 0 2.3 0 2.5 2.1 4.2 A
+    gable 0 4.4 0 2.7 4.2 1.3 0.4 B A
+    mirror
+    box 0 2.5 4.4 2.9 2.5 0.2 A
+    mirror
+    box 0 5.35 4.4 1.9 0.4 0.2 A
+    mirror
+    box 0 6.0 4.4 0.9 0.3 0.2 A
+    mirror
+    box 0 5.07 4.4 3.05 0.09 0.28 2A2E34
+    mirror
+    box 0 5.8 4.4 2.05 0.09 0.28 2A2E34
+    mirror
+    box 0 6.36 4.4 1.05 0.09 0.28 2A2E34
+    box 2.53 1.45 0 0.06 1.45 0.95 B4B0A4
+    box 2.62 1.2 0 0.03 1.2 0.65 3A2016
+    box 2.75 3.1 0 0.3 0.1 1.3 2A2E34
+    casements 2.52 2.9 -3.8 0 1 2.4 0.8 2 1 0.6 0.7 B4B0A4
+    casements 2.52 2.9 1.4 0 1 2.4 0.8 2 1 0.6 0.7 B4B0A4
+    mirror
+    blob 2.85 2.4 1.2 0.22 0.3 0.22 D8261C 0 plain
+
+shape FL_WY_JADE_MAIDEN_PEAK
+    # Jade Maiden Peak: a sheer column of red sandstone crowned with green, two shorter rocks at its side.
+    tbox 0 -3 0 13 13 0 30 0 10 10 9A6048
+    tbox 0 30 0 10 10 1 68 -1 11 11 A86A4E
+    tbox 1 68 -1 11 11 0 78 0 7 7 8A5C48
+    blob 0 79 0 9 6 9 2E5A30 0.7 leafy
+    blob 4 84 -2 4 3 4 3A6A34 0.7 leafy
+    tbox -3 -3 22 10 9 -3 46 21 6.5 6.5 9A6048
+    blob -3 48 21 6.5 4.5 6.5 34602E 0.7 leafy
+    tbox -2 -3 -20 9 8 -2 30 -20 6 6 8E5A44
+    blob -2 32 -20 6 4 6 34602E 0.7 leafy
+    repeat 3 0 0 7
+    box 11.2 34 -7 0.3 26 0.5 6E4436
+    blob 8 4 10 6 6 6 3A6A34 0.8 leafy
+    blob 9 3 -9 5 5 5 2E5A30 0.8 leafy
+
+shape FL_WY_DAHONGPAO_CLIFF
+    # The old Dahongpao tea bushes growing from a stone ledge high on a red cliff.
+    tbox -5 -3 0 5 16 -6 26 0 3 13 9A5A42
+    blob -6 27 4 5 3 7 2E5A30 0.7 leafy
+    blob -5 24 -9 4 3.5 5 3A6A34 0.7 leafy
+    repeat 3 0 0 8
+    box -0.6 11 -8 0.4 12 0.6 6E3E30
+    box 0.6 7.6 0 1.8 0.5 6.5 8A7A64
+    box 2.3 8.4 0 0.2 0.4 6.5 9A8A74
+    repeat 6 0 0 2.0
+    blob 0.9 9.0 -5.0 0.9 0.95 0.95 2C6A2C 0.5 leafy
+    box 0.4 3.6 0 1.4 3.6 5.0 8A6650
+    blob 2.5 1.0 -6 2.2 1.8 2.2 3A6A34 0.8 leafy
+    blob 2.5 0.8 7 2.0 1.6 2.0 4A7A3A 0.8 leafy
+
+shape FL_WY_TEA_ROWS
+    # Clipped rows of rock tea between red boulders, pickers with baskets on their backs.
+    box -1.5 0.03 0 3.4 0.05 4.6 9A6A4A
+    repeat 4 -1.55 0 0
+    blob 1.6 0.55 -2.2 0.55 0.6 1.9 2E6A30 0.3 leafy
+    repeat 4 -1.55 0 0
+    blob 1.6 0.55 2.0 0.55 0.6 1.8 3A7A34 0.3 leafy
+    person 0.8 0 0.0 0 bend woman top shirt 4A7AAA bottom trousers 2A2A30 hat conical D8C078 carry basket
+    person -0.75 0 2.6 40 stand woman top shirt C86A5A bottom trousers 2A2A30 hat conical D8C078 carry basket
+    blob -3.6 0.8 -4.6 1.4 1.3 1.6 9A5A42 0.6
+
+shape FL_WY_WITHERING_TRAYS
+    # Round bamboo trays of tea leaves withering on a rack in the morning sun.
+    mirrorx
+    mirror
+    tube 0.6 0 2.4 0.6 2.0 2.4 0.05 4 8A6A40
+    repeat 3 0 0 1.6
+    cyl 0 0.75 -1.6 0.72 0.75 0.09 12 C8A868
+    repeat 3 0 0 1.6
+    cyl 0 0.85 -1.6 0.6 0.6 0.03 9 4A6A2A
+    repeat 3 0 0 1.6
+    cyl 0 1.55 -1.6 0.72 0.75 0.09 12 C8A868
+    repeat 3 0 0 1.6
+    cyl 0 1.65 -1.6 0.6 0.6 0.03 9 5A6A28
+    person 1.3 0 0.6 180 stand man top shirt D8D4C8 bottom trousers 3A3A34 hand 0.6 1.6 0.4
+
+shape FL_WY_TEA_CARRIER
+    # A tea carrier with two full baskets on a shoulder pole on his way to the roasting shed.
+    person 0 0 0 90 walk man top sleeveless 5A6A7A bottom trousers 2A2A30 hat conical D8C078
+    tube 0 1.5 -1.4 0 1.5 1.4 0.04 4 C8A860
+    mirror
+    tube 0 1.5 1.3 0 0.95 1.3 0.015 3 5A4A3A
+    mirror
+    cyl 0 0.35 1.3 0.34 0.46 0.62 8 B89458
+    mirror
+    blob 0 1.0 1.3 0.42 0.2 0.42 3A6A2A 0 plain
+
+shape FL_WY_ROCK_TEA_STALL
+    # A tea table with red clay jars and little white cups under a bamboo roof.
+    box 0 0.7 0 0.55 0.05 1.3 6A3A22
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 4A2A1A
+    repeat 4 0 0 0.3
+    cyl 0 0.75 -1.0 0.11 0.13 0.26 7 8A3A22
+    box 0 0.79 0.55 0.35 0.04 0.45 5A3A24
+    repeat 3 0 0 0.25
+    cyl 0 0.83 0.3 0.05 0.07 0.08 6 F0EEE4
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 B89A58
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A ROCK TEA
+    person -0.75 0 0.4 0 sit man top shirt 3A5A4A bottom trousers 2A2A30
+
+shape FL_WY_STREAM_RAFT
+    # A bamboo raft with chairs on the Nine-Bend stream, its boatman leaning on a long pole.
+    box 0 0.03 0 3.6 0.05 6.5 5AA090 water
+    repeat 6 0.3 0 0
+    tube -0.75 0.18 -3.8 -0.75 0.18 3.4 0.14 5 C8A860
+    repeat 6 0.3 0 0
+    tube -0.75 0.18 3.4 -0.75 0.55 4.4 0.14 5 C8A860
+    repeat 3 0 0 1.3
+    box 0 0.5 -0.8 0.3 0.25 0.3 8A6A40
+    person 0 0.32 -0.8 0 sit woman top jacket D84A3A bottom trousers 3A3A44 seat 0.45
+    person 0 0.32 0.5 0 sit man top jacket 3A6AAA bottom trousers 2A2A30 seat 0.45
+    person 0 0.32 2.6 60 stand man top shirt E8E4D8 bottom trousers 2A2A30 hat conical D8C078
+    tube 0.35 1.9 2.4 1.8 0 4.2 0.04 4 9A8040
+    blob -3.8 0.7 -5 1.6 1.4 1.8 9A5A42 0.6
+
+# ---- Sichuan basin ---------------------------------------------------------------------------------------
+shape FL_SB_LINPAN_COURTYARD
+    # A linpan farmstead: a white-walled courtyard house with dark timber framing and deep grey tile eaves in its grove of bamboo.
+    box -2.0 1.5 0 1.7 1.5 5.0 A
+    gable -2.0 3.0 0 2.0 5.2 1.3 0.9 B A
+    repeat 7 0 0 1.6
+    box -0.28 1.5 -4.8 0.04 1.5 0.07 4A2E20
+    box -0.28 2.2 0 0.04 0.07 4.9 4A2E20
+    box -0.26 1.05 0 0.05 1.05 0.6 4A2418
+    casements -0.27 0.9 -4.4 0 1 3.0 1.1 2 1 0.8 0.9 4A2E20
+    casements -0.27 0.9 1.4 0 1 3.0 1.1 2 1 0.8 0.9 4A2E20
+    mirror
+    box 0.9 1.3 4.2 1.5 1.3 1.3 A
+    mirror
+    gable 0.9 2.6 4.2 1.5 1.5 0.9 0.08 B A
+    mirror
+    tube -5 0 3 -4.4 6.8 3.4 0.09 4 7A9A38
+    mirror
+    blob -4.3 6.6 3.4 1.9 2.0 2.0 7AAA40 0.6 leafy
+    tube -5.4 0 0 -5.6 7.8 -0.3 0.1 4 8AA840
+    blob -5.5 7.4 -0.3 2.2 2.3 2.4 6A9A38 0.6 leafy
+
+shape FL_SB_HUAGUANG_TOWER
+    # The Huaguang Tower of Langzhong: a timber gate tower of three flying roofs on a brick base astride the old street.
+    box 0 1.0 -5.6 5.0 4.0 2.9 8A8A84
+    box 0 1.0 5.6 5.0 4.0 2.9 8A8A84
+    box 0 6.0 0 5.0 1.0 8.5 8A8A84
+    railing 5.0 7.0 -8.5 0 1 17 1.0 7A2A1C 20
+    
+    box 0 9.4 0 3.9 2.2 6.6 8A2E20
+    casements 3.92 7.6000000000000005 -6.199999999999999 0 1 12.399999999999999 3.60 5 1 1.3 3.20 D8B060
+    hip 0 11.600000000000001 0 4.5 7.199999999999999 1.4 1.4 3A4A44
+    
+    box 0 15.0 0 3.2 2.0 5.4 8A2E20
+    casements 3.22 13.4 -5.0 0 1 10.0 3.20 5 1 1.3 2.80 D8B060
+    hip 0 17.0 0 3.8000000000000003 6.0 1.4 1.4 3A4A44
+    
+    box 0 20.2 0 2.4 1.8 4.2 8A2E20
+    casements 2.42 18.799999999999997 -3.8000000000000003 0 1 7.6000000000000005 2.80 5 1 1.3 2.40 D8B060
+    hip 0 22.0 0 3.0 4.8 1.4 1.4 3A4A44
+    
+    spire 0 23.0 0 0.5 2.6 6 D0A040
+
+shape FL_SB_BAMBOO_TEAHOUSE
+    # A country teahouse: bamboo chairs round low square tables under an open tiled roof, drinkers with lidded bowls.
+    box -2 0.04 0 3.6 0.06 5.0 8A8A80
+    mirror
+    mirrorx
+    tube 2.6 0 4.2 2.6 3.0 4.2 0.11 5 8AA040
+    hip 0 3.0 0 3.0 4.6 1.2 0.6 44484E
+    repeat 3 0 0 3.0
+    box 0 0.68 -3.0 0.5 0.04 0.5 6A3A22
+    repeat 3 0 0 3.0
+    box 0 0.33 -3.0 0.1 0.33 0.1 5A3020
+    repeat 3 0 0 3.0
+    cyl 0.15 0.73 -2.85 0.07 0.1 0.11 6 F2F0E8
+    person -0.1 0 -3.9 90 sit man top shirt D8D4C8 bottom trousers 3A3A34
+    person 0 0 -2.1 -90 sit man top jacket 3A4A5A bottom trousers 2A2A30 hat flatcap 3A3A34
+    person -0.9 0 0 0 sit woman top jacket 8A3A4A bottom trousers 2A2A30
+    person 0 0 3.9 -90 sit elder man top jacket 2A3A5A bottom trousers 2A2A30
+    person 1.6 0 1.6 -40 stand woman top shirt E8E4D8 bottom trousers 2A2A30 apron 2A6A5A
+    box 3.0 2.55 0 0.03 0.25 1.3 6A3A22
+    text 3.05 2.42 0 0.3 F0E0B0 TEA HOUSE
+
+shape FL_SB_PICKLE_CROCKS
+    # Brown glazed pickle crocks with water-sealed lids in rows against a wall.
+    box -1.0 0.8 0 0.12 0.8 2.6 EDE8DC
+    box -1.0 1.65 0 0.22 0.07 2.7 44484E
+    
+    cyl -0.4 0 -1.9 0.29 0.42 0.46 9 6A3A22
+    cyl -0.4 0.46 -1.9 0.42 0.21 0.34 9 6A3A22
+    cyl -0.4 0.80 -1.9 0.29 0.17 0.14 9 6A3A22
+    
+    cyl -0.4 0 -0.9 0.24 0.34 0.37 9 5A2E1A
+    cyl -0.4 0.37 -0.9 0.34 0.17 0.27 9 5A2E1A
+    cyl -0.4 0.65 -0.9 0.24 0.14 0.14 9 5A2E1A
+    
+    cyl -0.4 0 0.1 0.31 0.44 0.48 9 7A4426
+    cyl -0.4 0.48 0.1 0.44 0.22 0.35 9 7A4426
+    cyl -0.4 0.84 0.1 0.31 0.18 0.14 9 7A4426
+    
+    cyl -0.4 0 1.15 0.25 0.36 0.40 9 5A2E1A
+    cyl -0.4 0.40 1.15 0.36 0.18 0.29 9 5A2E1A
+    cyl -0.4 0.68 1.15 0.25 0.14 0.14 9 5A2E1A
+    
+    cyl 0.45 0 -1.4 0.20 0.28 0.31 9 7A4426
+    cyl 0.45 0.31 -1.4 0.28 0.14 0.22 9 7A4426
+    cyl 0.45 0.53 -1.4 0.20 0.11 0.14 9 7A4426
+    
+    cyl 0.45 0 0.7 0.21 0.3 0.33 9 6A3A22
+    cyl 0.45 0.33 0.7 0.3 0.15 0.24 9 6A3A22
+    cyl 0.45 0.57 0.7 0.21 0.12 0.14 9 6A3A22
+    
+    person 0.9 0 1.7 -110 bend woman top jacket 6A4A8A bottom trousers 2A2A30 apron 3A5A8A
+
+shape FL_SB_PIGS_AT_STY
+    # Pigs rooting in the yard of a low tiled sty.
+    box -2 0.9 0 1.0 0.9 2.2 D8D0BC
+    gable -2 1.8 0 1.3 2.5 0.6 0.3 44484E D8D0BC
+    repeat 2 0 0 2.0
+    box -0.98 0.5 -1.0 0.03 0.5 0.45 2A1C14
+    repeat 8 0 0 0.6
+    box 1.4 0.4 -2.1 0.05 0.4 0.05 8A7A50
+    box 1.4 0.65 0 0.03 0.04 2.2 8A7A50
+    animal pig 0.2 0 -1.2 30 graze
+    animal pig 0.4 0 0.3 -70 stand coat 3A3232
+    animal piglet 0.8 0 1.4 50 walk
+    animal piglet 0.3 0 1.9 -20 graze
+
+shape FL_SB_BAMBOO_CLUMP
+    # A great clump of bamboo, its plumes bowing over towards the road.
+    ring 9 0.7
+    tube 0 0 0 1.3 7.5 0 0.08 4 8AA640
+    tube 0 0 0 0.2 8.6 0.3 0.1 4 7A9A34
+    blob 0.2 8.4 0.3 2.2 2.2 2.2 7AAA3C 0.6 leafy
+    blob 1.8 7.2 -1.0 1.8 1.6 1.8 8AB844 0.6 leafy
+    blob -1.6 7.4 1.0 1.9 1.7 1.9 6A9A34 0.6 leafy
+    blob 0.8 6.4 2.0 1.5 1.3 1.5 8AB844 0.6 leafy
+    blob -0.8 6.6 -1.8 1.6 1.4 1.6 7AAA3C 0.6 leafy
+
+shape FL_SB_PEDAL_CART
+    # A pedal cart heaped with greens on the way to market.
+    vehicle
+    box 0 0.65 -0.7 0.65 0.05 0.85 7A6A50
+    mirrorx
+    box 0.62 0.85 -0.7 0.04 0.16 0.85 3A6A5A
+    mirrorx
+    wheel 0.68 0.38 -0.8 0.38 2A2A2A
+    wheel 0 0.38 0.95 0.38 2A2A2A
+    tube 0 0.65 0.1 0 0.95 0.75 0.04 4 3A6A5A
+    tube 0 0.38 0.95 0 1.15 0.7 0.03 4 3A6A5A
+    blob 0 1.0 -0.9 0.55 0.35 0.65 4A9A3A 0.6 plain
+    blob -0.2 1.05 -0.3 0.3 0.25 0.3 E8E4D0 0.3 plain
+    person 0 0 0.35 90 ride man top shirt D8D4C8 bottom trousers 3A3A34 hat straw C8B070 seat 0.8
+
+shape FL_SB_NOODLE_STALL
+    # A noodle stall with bowls of red chilli oil and a steaming pot.
+    box 0 0.7 0 0.55 0.05 1.3 7A4A30
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 3A2A1E
+    repeat 3 0 0 0.35
+    cyl 0 0.75 -1.0 0.14 0.17 0.14 8 E8E4D8
+    repeat 3 0 0 0.35
+    cyl 0 0.9 -1.0 0.13 0.13 0.03 8 C8301C
+    repeat 6 0 0 0.16
+    blob 0 0.83 0.25 0.07 0.07 0.07 C8261C 0 plain
+    cyl 0 0.75 1.0 0.25 0.3 0.3 8 5A3A24
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 8A3A2A
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A NOODLES
+    person -0.75 0 0.2 0 stand man top shirt E8E4D8 bottom trousers 2A2A30 apron 2A4A7A
+    cyl 0.0 1.3 1.0 0.1 0.16 0.5 6 E8E8E4
+
+# ---- Kham ------------------------------------------------------------------------------------------------
+shape FL_KH_DAOFU_HOUSE
+    # A Daofu house: a white stone ground floor, an upper floor of red-painted half logs, white window frames and a flat roof.
+    box 0 -0.5 0 3.2 0.6 4.8 77736A
+    tbox 0 0 0 3.0 4.6 0 2.8 0 2.8 4.4 EEEAE0
+    box 0 4.15 0 2.9 1.4 4.5 A
+    repeat 6 0 0.44 0
+    box 2.92 2.92 0 0.03 0.05 4.5 5A1A12
+    repeat 9 0 0 1.05
+    box 2.96 4.15 -4.2 0.06 1.4 0.14 7A241A
+    casements 3.04 3.55 -4.2 0 1 8.4 1.35 4 1 1.15 1.3 F4F0E6 head E8B030
+    casements 3.0 1.2 -3.8 0 1 7.6 0.8 3 1 0.5 0.6 3A2A22 head F4F0E6
+    box 3.0 1.0 0 0.04 1.0 0.7 6A2A1A
+    box 0 5.65 0 3.15 0.12 4.75 7A241A
+    box 0 5.9 0 3.3 0.14 4.9 F4F0E6
+    box 0 6.1 0 3.0 0.1 4.6 8A7A60
+    mirrorx
+    mirror
+    box 2.9 6.35 4.5 0.35 0.35 0.35 F4F0E6
+    mirror
+    tube 2.9 6.5 4.5 2.9 8.3 4.5 0.04 3 6A4A2A
+    mirror
+    tri 2.9 8.3 4.5 2.9 7.3 4.5 2.9 7.8 5.4 C8302A
+
+shape FL_KH_STONE_HOUSE
+    # A Gyalrong stone house: rough grey-brown walls narrowing upward, black-and-white window frames, white crescent horns at the roof corners.
+    tbox 0 -0.8 0 3.2 4.0 0 4.6 0 2.8 3.5 A
+    tbox -0.4 4.6 0 2.4 3.0 -0.4 7.2 0 2.2 2.8 A
+    box 0 4.68 0 2.95 0.14 3.65 F4F0E6
+    box -0.4 7.3 0 2.35 0.14 2.95 F4F0E6
+    box 0 4.45 0 2.86 0.09 3.56 9A2A1E
+    casements 3.0 1.9 -2.8 0 1 5.6 1.0 3 1 0.7 0.9 F4F0E6 head 1E1A18
+    casements 1.92 5.3 -2.2 0 1 4.4 1.1 3 1 0.8 1.0 F4F0E6 head C8302A
+    box 3.12 0.9 0 0.04 1.0 0.6 5A2416
+    mirror
+    tri 2.7 4.8 3.5 2.7 4.8 2.5 2.7 5.8 3.5 F4F0E6
+    mirror
+    tri 1.75 7.4 2.8 1.75 7.4 1.9 1.75 8.3 2.8 F4F0E6
+    box 1.4 5.3 0 0.5 0.06 3.3 6A4A2A
+
+shape FL_KH_DANBA_TOWER
+    # One of the old stone towers of Danba: a tall, slightly tapering shaft of slate with tiny windows.
+    box 0 -1 0 5 1.4 5 6A6458
+    tbox 0 0 0 4.0 4.0 0 18 0 3.2 3.2 9A8A70
+    tbox 0 18 0 3.2 3.2 0 34 0 2.5 2.5 A89678
+    box 0 34.3 0 2.8 0.3 2.8 6A5A46
+    box 0 18 0 3.3 0.15 3.3 7A6A52
+    mirrorx
+    mirror
+    box 2.2 35.2 2.2 0.5 0.7 0.5 A89678
+    repeat 4 -0.22 7 0
+    box 3.82 6 0 0.08 0.55 0.28 2A2018
+    box 3.95 1.2 0 0.1 1.2 0.6 3A2618
+
+shape FL_KH_BARLEY_RACK
+    # A tall wooden rack hung thick with sheaves of highland barley.
+    repeat 4 0 0 2.6
+    tube 0 0 -3.9 0 4.4 -3.9 0.1 4 5A4028
+    repeat 4 0 1.15 0
+    tube 0 0.6 -4.1 0 0.6 4.1 0.06 4 6A4A2A
+    repeat 3 0 1.15 0
+    box 0.05 1.05 0 0.18 0.42 3.9 C8A248
+    repeat 3 0 1.15 0
+    box 0.1 0.72 0 0.14 0.1 3.8 A88430
+    mirror
+    tube -1.6 0 3.9 0 3.6 3.9 0.08 4 5A4028
+
+shape FL_KH_KHAMPA_RIDER
+    # A Khampa rider in a sheepskin robe, red silk wound in his hair, beside a second horse.
+    animal horse 0 0 -0.6 0 stand coat 5A2E1A
+    person 0 0 -0.55 90 ride man full robe 6A2A1E sash E8A828 hat turban C81418 seat 1.3
+    animal horse -1.6 0 1.8 20 graze coat 2A2220
+    person 1.0 0 2.2 -90 stand man full robe 2A2A34 sash C81418 hat cowboy 6A4A2A
+
+shape FL_KH_YAK_YOGHURT
+    # Bowls of yak yoghurt and blocks of butter cheese sold by a woman in a striped apron.
+    box 0 0.7 0 0.55 0.05 1.3 6A2A1E
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 3A2A1E
+    repeat 4 0 0 0.36
+    cyl 0 0.75 -1.05 0.13 0.15 0.22 8 F4F2EA
+    box 0 0.81 0.7 0.3 0.06 0.4 E8D8A0
+    repeat 5 0 0 0.14
+    box 0.2 0.92 0.4 0.05 0.05 0.05 F4ECC8
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 8A2A1E
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A YAK YOGHURT
+    person -0.75 0 -0.2 0 sit woman full robe 2A2430 sash D82878 apron 3A8A6A hat scarf D82878
+
+shape FL_KH_PASTURE_YAKS
+    # Black yaks and a white-faced calf grazing among boulders.
+    animal yak -0.6 0 -2.4 30 graze
+    animal yak 0.8 0 1.0 -60 stand coat 1A1614
+    animal yak -1.8 0 3.4 100 graze coat 3A2A22
+    animal yak 1.6 0 -0.8 10 graze scale 0.6 coat 2A2422 E8E4DC
+    blob -2.8 0.3 0.6 0.9 0.7 1.2 8A8A84 0.7
+
+shape FL_KH_WOOD_YARD
+    # A stone yard wall stacked with split firewood and cakes of dried dung, a water-driven bell shed left plain.
+    repeat 4 0 0 1.8
+    box -0.4 0.55 -2.7 0.45 0.6 0.88 7E766A
+    repeat 14 0 0 0.45
+    tube -0.9 1.3 -2.9 0.1 1.3 -2.9 0.17 6 9A7248
+    repeat 13 0 0 0.45
+    tube -0.9 1.6 -2.7 0.1 1.6 -2.7 0.17 6 B88A54
+    repeat 5 0 0 0.6
+    cyl 0.35 0 -1.6 0.28 0.26 0.12 8 4A3C28
+    person 1.1 0 1.8 -130 bend woman full robe 3A2028 sash E8A828 apron 3A6A9A carry basket
+
+# ---- Leizhou peninsula -----------------------------------------------------------------------------------
+shape FL_LZ_WOK_GABLE_HOUSE
+    # A Leizhou house of red brick: tall rounded wok-ear gables at both ends, red tile roof, granite door frame.
+    box 0 1.6 0 2.6 1.6 4.0 A
+    gable 0 3.2 0 2.8 3.9 1.1 0.1 B A
+    mirror
+    box 0 2.0 4.2 2.9 2.0 0.22 A
+    mirror
+    box 0 4.3 4.2 2.3 0.3 0.22 A
+    mirror
+    box 0 4.85 4.2 1.7 0.25 0.22 A
+    mirror
+    box 0 5.3 4.2 1.0 0.2 0.22 A
+    mirror
+    tube 0 5.62 4.2 1.05 5.45 4.2 0.16 4 2E2A28
+    mirror
+    tube 1.05 5.45 4.2 1.75 5.0 4.2 0.16 4 2E2A28
+    mirror
+    tube 1.75 5.0 4.2 2.75 3.95 4.2 0.16 4 2E2A28
+    mirror
+    tube 0 5.62 4.2 -1.05 5.45 4.2 0.16 4 2E2A28
+    mirror
+    tube -1.05 5.45 4.2 -1.75 5.0 4.2 0.16 4 2E2A28
+    mirror
+    tube -1.75 5.0 4.2 -2.75 3.95 4.2 0.16 4 2E2A28
+    box 2.63 1.25 0 0.05 1.25 0.9 B8B4A8
+    box 2.7 1.1 0 0.03 1.1 0.62 7A1C14
+    casements 2.62 1.2 -3.6 0 1 2.4 1.0 2 1 0.7 0.9 B8B4A8 bar
+    casements 2.62 1.2 1.2 0 1 2.4 1.0 2 1 0.7 0.9 B8B4A8 bar
+    box 2.65 2.75 0 0.02 0.22 1.3 E8E4D8
+
+shape FL_LZ_SANYUAN_PAGODA
+    # The Sanyuan Pagoda of Leizhou: an octagonal brick tower of nine storeys.
+    cyl 0 -2 0 11 11 3 8 8A8478
+    
+    cyl 0 1.00 0 7.20 7.00 4.8 8 B86A48
+    cyl 0 5.80 0 8.00 6.80 0.8 8 E4DCC8
+    box 6.50 2.80 0 0.2 1.3 0.90 3A2418
+    
+    cyl 0 6.60 0 6.75 6.55 4.8 8 B86A48
+    cyl 0 11.40 0 7.55 6.35 0.8 8 E4DCC8
+    box 6.08 8.40 0 0.2 1.3 0.85 3A2418
+    
+    cyl 0 12.20 0 6.30 6.10 4.8 8 B86A48
+    cyl 0 17.00 0 7.10 5.90 0.8 8 E4DCC8
+    box 5.66 14.00 0 0.2 1.3 0.80 3A2418
+    
+    cyl 0 17.80 0 5.85 5.65 4.8 8 B86A48
+    cyl 0 22.60 0 6.65 5.45 0.8 8 E4DCC8
+    box 5.24 19.60 0 0.2 1.3 0.75 3A2418
+    
+    cyl 0 23.40 0 5.40 5.20 4.8 8 B86A48
+    cyl 0 28.20 0 6.20 5.00 0.8 8 E4DCC8
+    box 4.82 25.20 0 0.2 1.3 0.70 3A2418
+    
+    cyl 0 29.00 0 4.95 4.75 4.8 8 B86A48
+    cyl 0 33.80 0 5.75 4.55 0.8 8 E4DCC8
+    box 4.40 30.80 0 0.2 1.3 0.65 3A2418
+    
+    cyl 0 34.60 0 4.50 4.30 4.8 8 B86A48
+    cyl 0 39.40 0 5.30 4.10 0.8 8 E4DCC8
+    box 3.98 36.40 0 0.2 1.3 0.60 3A2418
+    
+    cyl 0 40.20 0 4.05 3.85 4.8 8 B86A48
+    cyl 0 45.00 0 4.85 3.65 0.8 8 E4DCC8
+    box 3.56 42.00 0 0.2 1.3 0.55 3A2418
+    
+    cyl 0 45.80 0 3.60 3.40 4.8 8 B86A48
+    cyl 0 50.60 0 4.40 3.20 0.8 8 E4DCC8
+    box 3.14 47.60 0 0.2 1.3 0.50 3A2418
+    
+    spire 0 51.4 0 3.4 3.4 8 6A4A3A
+    spire 0 54.0 0 0.5 4.0 6 C8A050
+
+shape FL_LZ_STONE_DOG_GROUP
+    # A shrine of old basalt stone dogs sitting in a row at a village entrance, red cloth before them.
+    box 0 0.2 0 1.6 0.35 4.6 7A7468
+    animal dog 0.1 0.55 -3.4 0 sit scale 1.5 statue 55555A
+    box 0.75 0.62 -3.4 0.04 0.16 0.19 C8201C
+    animal dog 0.1 0.55 -1.6 0 sit scale 2.1 statue 4A4A4C
+    box 0.75 0.62 -1.6 0.04 0.16 0.26 C8201C
+    animal dog 0.1 0.55 0.6 0 sit scale 2.7 statue 55555A
+    box 0.75 0.62 0.6 0.04 0.16 0.34 C8201C
+    animal dog 0.1 0.55 2.5 0 sit scale 1.8 statue 4A4A4C
+    box 0.75 0.62 2.5 0.04 0.16 0.23 C8201C
+    animal dog 0.1 0.55 3.8 0 sit scale 1.3 statue 606064
+    box 0.75 0.62 3.8 0.04 0.16 0.16 C8201C
+    tbox -2 0 0 0.5 2.4 -2 3.2 0 0.4 2.2 9A4A34
+    hip -2 3.2 0 0.8 2.6 0.8 0.3 7A2A1E
+
+shape FL_LZ_STONE_DOG
+    # A weathered basalt dog with a red cloth, guarding the roadside.
+    box 0 0.2 0 0.8 0.35 0.7 7A7468
+    animal dog -0.1 0.55 0 0 sit scale 2.4 statue 4A4A4C
+    box 0.75 0.62 0 0.04 0.2 0.32 D8201C
+
+shape FL_LZ_PINEAPPLE_FIELD
+    # Rows of pineapple plants in red earth, golden fruit under spiky grey-green crowns.
+    box 0 0.05 0 3.6 0.08 5.0 A8482C
+    
+    repeat 7 0 0 1.4
+    spire 2.4 0.05 -4.2 0.55 0.7 6 6A8A5A
+    repeat 7 0 0 1.4
+    cyl 2.4 0.5 -4.2 0.19 0.14 0.42 6 E8A020
+    repeat 7 0 0 1.4
+    spire 2.4 0.9 -4.2 0.13 0.34 5 5A7A3A
+    
+    repeat 7 0 0 1.4
+    spire 0.8 0.05 -4.2 0.55 0.7 6 6A8A5A
+    repeat 7 0 0 1.4
+    cyl 0.8 0.5 -4.2 0.19 0.14 0.42 6 E8A020
+    repeat 7 0 0 1.4
+    spire 0.8 0.9 -4.2 0.13 0.34 5 5A7A3A
+    
+    repeat 7 0 0 1.4
+    spire -0.8 0.05 -4.2 0.55 0.7 6 6A8A5A
+    repeat 7 0 0 1.4
+    cyl -0.8 0.5 -4.2 0.19 0.14 0.42 6 E8A020
+    repeat 7 0 0 1.4
+    spire -0.8 0.9 -4.2 0.13 0.34 5 5A7A3A
+    
+    repeat 7 0 0 1.4
+    spire -2.4 0.05 -4.2 0.55 0.7 6 6A8A5A
+    repeat 7 0 0 1.4
+    cyl -2.4 0.5 -4.2 0.19 0.14 0.42 6 E8A020
+    repeat 7 0 0 1.4
+    spire -2.4 0.9 -4.2 0.13 0.34 5 5A7A3A
+
+shape FL_LZ_PINEAPPLE_STALL
+    # Pineapples piled for sale under a sunshade, the seller peeling one.
+    box 0 0.7 0 0.55 0.05 1.3 8A6A40
+    mirror
+    box 0 0.33 1.15 0.45 0.34 0.05 3A2A1E
+    repeat 6 0 0 0.36
+    cyl 0 0.75 -0.95 0.13 0.11 0.3 6 E8A020
+    repeat 6 0 0 0.36
+    spire 0 1.05 -0.95 0.1 0.25 5 4A7A30
+    repeat 4 0 0 0.5
+    cyl 1.0 0 -0.75 0.14 0.11 0.3 6 D89018
+    mirror
+    tube -0.9 0 1.45 -0.9 2.25 1.45 0.04 4 8A6A48
+    quad -1.3 2.4 1.6 0.7 2.05 1.6 0.7 2.05 -1.6 -1.3 2.4 -1.6 C8302A
+    box 0.6 1.85 0 0.02 0.2 1.0 F0E8D0
+    text 0.63 1.74 0 0.24 8A2A1A PINEAPPLES
+    person -0.75 0 0.2 0 stand woman top shirt D84A6A bottom trousers 2A2A30 hat conical D8C078 apron 3A6A8A
+
+shape FL_LZ_CANE_OXCART
+    # An ox cart piled with sugar cane, its driver in a broad hat.
+    animal zebu 0 0 1.6 0 stand coat 9A6A40
+    tube 0.5 0.85 -0.2 0.5 1.0 1.9 0.05 4 6A4A2A
+    tube -0.5 0.85 -0.2 -0.5 1.0 1.9 0.05 4 6A4A2A
+    box 0 0.8 -1.4 0.75 0.07 1.3 7A5A38
+    mirrorx
+    wheel 0.9 0.62 -1.4 0.62 4A3420
+    repeat 4 0.34 0 0
+    tube -0.5 1.05 -3.4 -0.5 1.25 0.2 0.09 5 8A5A6A
+    repeat 3 0.34 0 0
+    tube -0.33 1.28 -3.3 -0.33 1.5 0.1 0.09 5 A8A040
+    repeat 3 0.3 0 0
+    blob -0.3 1.1 -3.6 0.2 0.15 0.5 6A9A38 0.6 plain
+    person 0.45 0.87 -0.3 90 sit man top shirt 5A7A8A bottom shorts 3A3A34 hat conical D8C078 seat 0.3
+
+shape FL_LZ_FISHING_NETS
+    # Blue fishing nets and floats hung on poles, a woman mending them.
+    repeat 3 0 0 3.0
+    tube -0.5 0 -3 -0.5 2.4 -3 0.07 4 8A6A40
+    tube -0.5 2.35 -3 -0.5 2.35 3 0.03 3 6A5A40
+    quad -0.5 2.3 -2.8 -0.5 2.3 -0.2 0.1 0.5 -0.2 0.1 0.5 -2.8 3A7A9A
+    quad -0.5 2.3 0.2 -0.5 2.3 2.8 -0.9 0.6 2.8 -0.9 0.6 0.2 2E6A8A
+    repeat 8 0 0 0.75
+    blob -0.5 2.3 -2.7 0.13 0.13 0.13 E86A20 0 plain
+    person 1.0 0 1.2 180 sit woman top shirt 6A8AAA bottom trousers 2A2A30 hat conical D8C078 hand 0.3 0.8 1.0
+    box 0.8 0.2 -1.6 0.45 0.2 0.6 D8D4C8
+
+shape FL_LZ_BRICK_WELL
+    # A round brick well under a banyan's shade, buckets and a carrying pole.
+    cyl 0 0 0 0.85 0.85 0.75 12 A85A3A
+    cyl 0 0.72 0 0.66 0.66 0.05 12 3A5A5A water
+    cyl -1.8 0 -0.6 0.35 0.25 3.0 7 6A5A48
+    blob -1.6 4.2 -0.6 2.6 1.8 2.8 2E6A30 0.7 leafy
+    cyl 0.9 0 1.1 0.24 0.3 0.45 8 3A6AB0
+    cyl 0.9 0 1.8 0.24 0.3 0.45 8 C8302A
+    person 0.2 0 -1.3 90 bend woman top shirt D8D4C8 bottom trousers 3A3A44 hat conical D8C078

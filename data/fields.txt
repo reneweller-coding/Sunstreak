@@ -574,3 +574,13 @@ place:HERAT | strips | 30-60 | 80-160 | 0.40 | bund
 place:HELMAND | patchwork | 40-100 | 60-140 | 0.50 | ditch
 place:NURISTAN | terraces | 15-40 | 20-50 | 0.25 | wall
 place:BALKH | open | 60-140 | 80-160 | 0.30 | track
+
+# --- Fill R05
+place:THREE_GORGES | terraces | 20-40 | 20-35 | 0.35 | trees
+place:LONGJI | terraces | 15-30 | 12-25 | 0.75 | bund
+place:YUANYANG | terraces | 15-35 | 12-25 | 0.80 | bund
+place:XIANGXI | patchwork | 20-40 | 20-45 | 0.40 | wall
+place:WUYI | patchwork | 25-50 | 25-50 | 0.45 | trees
+place:SICHUAN_BASIN | paddies | 20-45 | 25-50 | 0.80 | bund
+place:KHAM | strips | 20-40 | 60-120 | 0.30 | wall
+place:LEIZHOU | open | 60-140 | 80-160 | 0.65 | track

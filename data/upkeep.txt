@@ -215,3 +215,9 @@ walls dust 0.35 | place:HERAT
 walls dust 0.45 | place:HELMAND
 walls damp 0.15 | place:NURISTAN
 walls dust 0.3 | place:BALKH
+# --- Fill R05
+fresh 75 | place:THREE_GORGES, place:WUYI, place:LONGJI
+fresh 68 | place:XIANGXI, place:YUANYANG, place:KHAM, place:SICHUAN_BASIN, place:LEIZHOU
+walls damp 0.3 | place:XIANGXI, place:WUYI
+walls dust 0.2 | place:LEIZHOU
+cars 20 0.2 | place:YUANYANG, place:KHAM, place:LEIZHOU

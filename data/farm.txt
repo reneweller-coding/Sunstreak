@@ -346,3 +346,10 @@ MATS_CHILLI | place:MALWA, place:VIDARBHA | 1-4 | any | 0.08 | edge
 # --- Fill R10
 HERD_BUFFALO | place:KHUZESTAN | all | any | 0.07 | edge
 HERD_AWASSI | place:LORESTAN | all | any | 0.07 | edge
+
+# --- Fill R05
+HERD_DUCKS | place:SICHUAN_BASIN, place:YUANYANG | all | rice_flooded, rice_stubble, rice | 0.08 | edge
+HERD_BUFFALO | place:YUANYANG, place:LONGJI | all | any | 0.05 | edge
+HERD_YAK | place:KHAM | all | any | 0.08 | edge
+MATS_CHILLI | place:XIANGXI, place:LONGJI | 9-11 | any | 0.08 | edge
+MATS_RICE | place:SICHUAN_BASIN, place:YUANYANG | 9-11 | any | 0.10 | edge
