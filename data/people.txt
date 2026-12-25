@@ -1087,7 +1087,7 @@ outfit region:ZAMBIA/MONGU | traditional | 6 | f | longdress | turban:1.0 | - | 
 # The Himba of Kaokoland (red with otjize, leather skirts), beside the Herero dress of the region; the men of the Adamawa in wide robes and caps.
 outfit region:NAMIBIA/KUNENE | traditional | 30 | f | sleeveless skirt | - | jerrycan:0.1 | top=A84A2A,9A4224 bottom=6A3A22,5A3220 accent=C8A878 head=8A3220
 outfit region:CAMEROON/NGAOUNDERE | traditional | 62 | m | widerobe | kufi:0.6 turban:0.25 | - | top=F0ECE0,2A4A8A,5A8AC8,C8B890,3A6A5A accent=C8A030,E8E4D8 head=F0ECE0,2A2A4A,8A3A2A
-outfit region:DR CONGO/KANANGA | traditional | 30 | f | shirt wrap | headscarf:0.6 | basket:0.15 bundle:0.15 jar:0.08 | top=E8A030,2A8AC8,3AA860,C83A8A bottom=C83A2A,2A5AA8,8A4AC8,D8A030 accent=E8E4D8 head=C83A2A,2A5AA8,D8A030
+outfit region:DR CONGO/KASAI-CENTRAL | traditional | 30 | f | shirt wrap | headscarf:0.6 | basket:0.15 bundle:0.15 jar:0.08 | top=E8A030,2A8AC8,3AA860,C83A8A bottom=C83A2A,2A5AA8,8A4AC8,D8A030 accent=E8E4D8 head=C83A2A,2A5AA8,D8A030
 
 # --- Regions I
 outfit region:IRAQ/RAWANDUZ | everyday | 20 | m | shirt trousers | - | bag:0.05 | top=F2F0E8,8AA8C8,C8B890,3A3A44 bottom=1E1E24,3A4A6A,8A7A5A
