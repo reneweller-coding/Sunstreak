@@ -563,3 +563,26 @@ meadow | place:KURZEME | 5-9 | meadow | 0.50
 rye | place:KURZEME | 5-7 | rye | 0.15
 rough pasture | place:SAAREMAA | all | meadow | 0.50
 barley | place:SAAREMAA | 6-8 | barley | 0.20
+
+# --- Regions R
+vines | place:BALATON | 5-9 | vines | 0.55
+sunflowers | place:BALATON | 7-8 | sunflowers | 0.15
+autumn vines | place:TOKAJ | 10-11 | vines_autumn | 0.75
+vines | place:TOKAJ | 5-9 | vines | 0.75
+vines | place:MORAVIA | 5-9 | vines | 0.30
+wheat | place:MORAVIA | 6-7 | wheat | 0.30
+sunflowers | place:MORAVIA | 7-8 | sunflowers | 0.20
+mountain meadow | place:KRKONOSE | 5-9 | alpine | 0.70
+meadow | place:ORAVA | 5-9 | meadow | 0.45
+potatoes | place:ORAVA | 6-8 | potatoes | 0.20
+oats | place:ORAVA | 6-8 | oats | 0.20
+hay meadow | place:MARAMURES | 5-9 | meadow | 0.55
+maize | place:MARAMURES | 6-9 | maize | 0.20
+maize | place:OLTENIA | 6-9 | maize | 0.40
+wheat | place:OLTENIA | 6-7 | wheat | 0.30
+alpine meadow | place:TYROL | 5-9 | meadow | 0.80
+vines | place:WACHAU | 5-9 | vines | 0.60
+apricot orchard | place:WACHAU | 6-7 | orchard_green | 0.20
+vines | place:BURGENLAND | 5-9 | vines | 0.35
+pumpkins | place:BURGENLAND | 8-10 | pumpkins | 0.20
+maize | place:BURGENLAND | 7-9 | maize | 0.20

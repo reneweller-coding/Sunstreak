@@ -1,98 +1,261 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-r.txt).
 
 place BALATON | BALATON | HUNGARY | NOON | VESZPREM
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    sea 1 0 -5
+    land 8A9A4A 9AA050 6E8A3E
+    hills 20 3 10
+    water 4A9A9A
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
+    bends 0.45 0.4 0.3
+    verge B0A07A
+    fields 0.45 6A8A3A D8C050 A89058
+    p VINE_ROW 0.04 8 70
+    p POPLAR 0.015 10 90
+    p BROADLEAF 0.06 10 140
     c 5E8444
-    p OLIVE 0.06 5 90
+    p REEDS 0.04 25 60
+    p SAILBOAT 0.012 60 180
+    p COTTAGE 0.016 10 55
+    scatter RG_BALATON_PRESSHOUSE 0.025 10 31.5
+    scatter RG_BALATON_REEDS 0.025 12 42
+    landmark RG_TIHANY_ABBEY 70 120
+    landmark RG_BALATON_HOUSE 12 28
+    once 4
+    landmark RG_BALATON_PRESSHOUSE 12 30
+    once 4
+    landmark RG_BALATON_REEDS 9 30
+    once 4
 
 place TOKAJ | TOKAJ | HUNGARY | GOLDEN | TOKAJ
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 9A8A46 A89A48 7E8A3A
+    hills 30 14 8
+    ranges 6A6A52 8A8260 8
+    water 5A6A58
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    bends 0.55 0.5 0.4
+    verge B89A5A
+    fields 0.6 B89030 8A8A30 A06A38
+    p VINE_ROW 0.06 7 90
+    p BROADLEAF 0.04 12 140
+    c B89030
+    p POPLAR 0.012 12 100
+    p COTTAGE 0.018 10 55
+    p CHURCH 0.002 40 140
+    scatter RG_TOKAJ_VINES 0.06 7 42
+    landmark RG_HERCEGKUT_CELLARS 14 40
+    once 4
+    landmark RG_TOKAJ_HOUSE 12 24
+    once 4
+    landmark RG_TOKAJ_BARRELS 4 8
+    once 4
+    landmark RG_TOKAJ_VINES 8 25
+    once 4
 
 place MORAVIA | SOUTH MORAVIA | CZECHIA | GOLDEN | MIKULOV
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land A89A50 8A9A46 C0A860
+    hills 18 7 4
+    water 4A6A6A
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
+    bends 0.4 0.35 0.25
+    verge C8BC98
+    fields 0.8 D8B850 6A8A38 B89A68
+    p VINE_ROW 0.035 10 90
+    p BROADLEAF 0.02 20 150
     c 5E8444
-    p OLIVE 0.06 5 90
+    p POPLAR 0.01 14 120
+    p COTTAGE 0.014 10 55
+    p BOULDER 0.004 15 90
+    c C8C4B4
+    scatter RG_MORAVIA_APRICOTS 0.025 9 31.5
+    scatter RG_PLZE_CELLARS 0.025 12 30
+    landmark RG_PALAVA_CASTLE 80 140
+    landmark RG_HOLY_HILL_CHAPEL 60 100
+    landmark RG_PLZE_CELLARS 12 28
+    once 4
+    landmark RG_MORAVIA_HOUSE 11 22
+    once 4
+    landmark RG_MORAVIA_APRICOTS 9 30
+    once 4
 
 place KRKONOSE | KRKONOSE | CZECHIA | ALPINE | VRCHLABI
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 5E8E46 72944C 8A9A62
+    hills 46 20 12
+    ranges 6A7470 A8ACA4 13
     drive 2 0.25 0.96 6
     bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    verge 8A8270
+    fields 0.2 6A9A48 90A058 A89A60
+    p SPRUCE 0.22 9 160
+    p ROCK 0.03 8 80
+    c 8A887E
+    p GRASS_TUFT 0.3 1 45
+    c B0A868
+    p DEAD_TREE 0.006 15 100
+    p COTTAGE 0.014 10 60
+    scatter RG_KRKONOSE_STONES 0.04 7 31.5
+    scatter RG_KRKONOSE_WOODPILE 0.025 8 25
+    landmark RG_SNEZKA_SUMMIT 80 140
+    landmark RG_KRKONOSE_BOUDA 35 70
+    once 3
+    landmark RG_ROUBENKA 12 26
+    once 4
+    landmark RG_KRKONOSE_STONES 8 20
+    once 4
 
 place ORAVA | ORAVA | SLOVAKIA | MORNING | ORAVA
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 5A9A40 4A8A3A 7AA04E
+    hills 36 14 10 0.3
+    ranges 5A7078 98A4A8 12
+    water 3A6A70
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.6 0.55 0.5
+    verge 8A785A
+    fields 0.35 6AA044 B8AC58 8A7448
+    p SPRUCE 0.14 14 160
+    p BIRCH 0.03 10 120
+    p REEDS 0.03 6 50
+    p GRASS_TUFT 0.25 1 40
+    p COTTAGE 0.016 10 55
+    p CHURCH 0.002 40 140
+    scatter RG_ORAVA_SHEEPFOLD 0.025 9 31.5
+    scatter RG_ORAVA_HOUSE 0.025 12 30
+    landmark RG_ORAVA_CASTLE 80 130
+    landmark RG_ORAVA_HOUSE 12 26
+    once 4
+    landmark RG_ORAVA_SHEEPFOLD 9 30
+    once 4
+    landmark RG_ORAVA_RAFT 10 30
+    once 3
+    landmark HAYSTACK_POLE 10 35
+    once 4
 
 place MARAMURES | MARAMURES | ROMANIA | MORNING | MARAMURES
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 58A038 6EAC40 4A8A34
+    hills 28 12 7
+    ranges 5A7468 90A09A 9
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    bends 0.55 0.5 0.45
+    verge 8A6A48
+    fields 0.45 6AAC3C 9ABA48 B8A050
+    p BROADLEAF 0.08 10 150
     c 4E8440
+    p SPRUCE 0.04 30 160
+    p FENCE 0.015 6 40
+    p COTTAGE 0.022 9 50
+    p GRASS_TUFT 0.2 1 40
+    scatter HAYSTACK_POLE 0.05 9 35
+    scatter RG_MARAMURES_GATEBENCH 0.007 3 8
+    landmark RG_MARAMURES_CHURCH 45 80
+    once 3
+    landmark RG_MARAMURES_HOUSE 12 24
+    once 4
+    landmark MARAMURES_GATE 6 10
+    once 4
+    landmark HORSE_CART 3 6
+    once 3
+    landmark HAYSTACK_POLE 9 25
+    once 4
 
 place OLTENIA | OLTENIA | ROMANIA | GOLDEN | GORJ
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 7E9A3E 92A046 A8A452
+    hills 22 9 6
+    water 5A6A50
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.5 0.45 0.4
+    verge A88458
+    fields 0.55 C8A848 6A9438 A88058
+    p BROADLEAF 0.1 9 150
+    c 5A8438
+    p POPLAR 0.008 15 100
+    p COTTAGE 0.018 10 55
+    p CHURCH 0.002 40 140
+    p HAYBALE 0.006 10 70
+    scatter RG_OLTENIA_PLUMS 0.028 9 38.5
+    scatter RG_OLTENIA_HOUSE 0.025 12 30
+    landmark RG_CULA 30 60
+    once 3
+    landmark RG_OLTENIA_HOUSE 12 26
+    once 4
+    landmark RG_OLTENIA_PLUMS 9 30
+    once 4
+    landmark RG_OLTENIA_POTS 4 8
+    once 3
+    landmark HORSE_CART 3 6
+    once 3
 
 place TYROL | TYROL | AUSTRIA | ALPINE | TYROL
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 4E9A36 62A83E 80B050
+    hills 34 14 12
+    ranges 6E7884 EEF2F6 17
     drive 2 0.25 0.96 6
     bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    verge 9A9488
+    fields 0.55 5AA838 74B844 96C050
+    p SPRUCE 0.1 16 160
+    p ROCK 0.02 14 90
+    p FENCE 0.014 6 40
+    p CHALET 0.018 10 60
+    p COW 0.015 9 80
+    scatter RG_TYROL_HAYBARN 0.025 10 42
+    scatter RG_TYROL_HAFLINGER 0.025 9 30
+    landmark RG_TYROL_CHURCH 45 80
+    once 3
+    landmark RG_TYROL_HOUSE 13 28
+    once 4
+    landmark RG_TYROL_HAYBARN 12 40
+    once 4
+    landmark RG_TYROL_HAFLINGER 9 22
+    once 4
 
 place WACHAU | WACHAU | AUSTRIA | MORNING | KREMS
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    sea 0 1 -4
+    land 6A9440 82A048 A0A058
+    hills 36 18 6
+    water 5A8A78
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    bends 0.6 0.55 0.45
+    verge B0A07A
+    fields 0.5 6A9038 8AA040 A89058
+    p VINE_ROW 0.14 6 60
+    p BROADLEAF 0.08 12 150
+    c 4E8440
+    p COTTAGE 0.016 10 50
+    p SHIP 0.002 80 180
+    p ROCK 0.012 25 90
+    c 9A948A
+    scatter RG_WACHAU_TERRACE 0.06 7 30
+    landmark RG_DUERNSTEIN_CHURCH 45 80
+    landmark RG_DUERNSTEIN_RUIN 80 130
+    landmark RG_WACHAU_HOUSE 11 22
+    once 4
+    landmark RG_WACHAU_TERRACE 8 20
+    once 4
+    landmark RG_WACHAU_APRICOT_STALL 3 6
+    once 3
 
 place BURGENLAND | BURGENLAND | AUSTRIA | GOLDEN | NEUSIEDL
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 98A04C B0A450 82963E
+    hills 1 0 0 0.45
+    water 7A9088
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.18 0.05
+    verge B4A482
+    fields 0.65 D0B048 7A9438 9A7A50
+    p REEDS 0.12 7 100
+    p VINE_ROW 0.03 10 90
+    p POPLAR 0.01 14 120
+    p COTTAGE 0.016 9 45
+    p GRASS_TUFT 0.2 1 40
+    c C0AC60
+    scatter RG_BURGENLAND_REEDS 0.03 9 42
+    scatter RG_DRAW_WELL 0.025 10 35
+    landmark RG_NEUSIEDL_LOOKOUT 30 70
+    once 3
+    landmark RG_STRECKHOF 12 22
+    once 4
+    landmark RG_DRAW_WELL 10 35
+    once 4
+    landmark RG_BURGENLAND_REEDS 9 30
+    once 4
+    landmark STORK_NEST_POLE 10 30
+    once 3

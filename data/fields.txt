@@ -222,3 +222,15 @@ place:BRASLAV_LAKES                | hedged    | 60-160  | 80-200  | 0.30 | tree
 place:AUKSTAITIJA                  | patchwork | 50-140  | 60-200  | 0.40 | trees
 place:KURZEME                      | hedged    | 80-200  | 80-200  | 0.25 | trees
 place:SAAREMAA                     | open      | 60-160  | 80-200  | 0.30 | wall
+
+# --- Regions R
+place:BALATON                      | patchwork | 30-80   | 80-180  | 0.45 | trees
+place:TOKAJ                        | strips    | 20-40   | 80-200  | 0.55 | track
+place:MORAVIA                      | open      | 250-500 | 200-500 | 0.80 | trees
+place:KRKONOSE                     | alpine    | 40-100  | 60-140  | 0.35 | wall
+place:ORAVA                        | strips    | 20-40   | 100-240 | 0.45 | none
+place:MARAMURES                    | patchwork | 25-60   | 50-140  | 0.55 | fence
+place:OLTENIA                      | patchwork | 30-80   | 60-180  | 0.60 | fence
+place:TYROL                        | alpine    | 60-140  | 70-180  | 0.65 | fence
+place:WACHAU                       | terraces  | 40-100  | 60-160  | 0.50 | wall
+place:BURGENLAND                   | strips    | 30-60   | 150-350 | 0.70 | ditch

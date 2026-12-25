@@ -270,3 +270,7 @@ RG_BESKID_HAY | place:BESKIDS | 6-10 | meadow, alpine | 0.25 | scatter
 RG_KLETIS | place:AUKSTAITIJA | all | any | 0.08 | yard
 RG_SAAREMAA_HOUSE | place:SAAREMAA | all | any | 0.06 | yard
 HAY_STOOKS | place:PODLASIE | 6-9 | meadow, stubble, rye | 0.25 | scatter
+
+# --- Regions R
+HAYSTACK_POLE | place:MARAMURES, place:ORAVA | 6-10 | meadow, alpine, stubble, maize | 0.35 | scatter
+HAY_STOOKS | place:OLTENIA | 7-9 | stubble, meadow, wheat | 0.25 | scatter
