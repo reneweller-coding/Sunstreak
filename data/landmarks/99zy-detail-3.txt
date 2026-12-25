@@ -1,0 +1,455 @@
+# Regional detail, package D-3: street furniture and village houses of Asia and eastern Europe (data/streetscape.txt,
+# data/architecture.txt). No texts, no brands.
+
+# --- Street furniture ----------------------------------------------------------------------------------------------
+
+shape DT_BG_COFFEE_MACHINE
+    # Bulgaria: a coffee vending machine out on the pavement under its own little hood, a bin beside it.
+    box 0 0.9 0 0.3 0.9 0.42 8A2A22
+    box 0 1.86 0 0.42 0.05 0.5 D8D4C8
+    box 0.305 1.35 0 0.004 0.3 0.3 F2E8D0 lit
+    box 0.31 0.85 0 0.01 0.14 0.14 1C1A18
+    cyl 0.33 0.76 0 0.035 0.045 0.09 6 F4F4F0
+    box 0.31 1.0 0.3 0.01 0.1 0.06 C8C8C8
+    repeat 3 0 0 0.16
+    box 0.31 0.48 -0.16 0.006 0.05 0.05 E0B050
+    cyl 0 0 0.68 0.15 0.19 0.55 6 4A5054
+
+shape DT_RO_PRETZEL_KIOSK
+    # Romania: a narrow window kiosk for pretzels, the rings hung on rails behind the glass, an awning over the hatch.
+    box 0 1.15 0 0.55 1.15 0.85 D8C49C
+    box 0 2.36 0 0.7 0.07 1.0 8A3A24
+    box 0.56 1.45 0 0.006 0.5 0.66 33424A glass
+    repeat 3 0 0 0.4
+    hoop 0.58 1.72 -0.4 0.13 0.035 5 B8702A
+    repeat 3 0 0 0.4
+    hoop 0.58 1.36 -0.4 0.13 0.035 5 A8621E
+    box 0.68 0.92 0 0.14 0.03 0.75 8A6A48
+    quad 0.55 2.18 -0.85 0.55 2.18 0.85 1.05 1.96 0.85 1.05 1.96 -0.85 C85A30
+
+shape DT_YELLOW_POST_BOX
+    home VIETNAM, BULGARIA, UKRAINE | 0.002 0.5 3 | town
+    # A yellow letter box on a post, its slot under a little hood.
+    cyl 0 0 0 0.05 0.05 0.9 6 5A5E62
+    box 0 1.2 0 0.16 0.32 0.24 E8B818
+    box 0.02 1.55 0 0.2 0.035 0.28 C89810
+    box 0.165 1.36 0 0.006 0.025 0.15 2A2A28
+    box 0.165 1.12 0 0.006 0.08 0.11 F4F4F0
+
+shape DT_RED_POST_BOX
+    home THAILAND, MALAYSIA, SOUTH KOREA, MYANMAR | 0.002 0.5 3 | town
+    # A red letter box on a short leg, with a rounded top.
+    box 0 0.3 0 0.08 0.3 0.1 8A2A26
+    box 0 0.9 0 0.22 0.34 0.28 C8262A
+    tube 0 1.24 -0.28 0 1.24 0.28 0.22 8 C8262A
+    box 0.225 1.14 0 0.006 0.025 0.17 1E1E1E
+    box 0.225 0.82 0 0.006 0.1 0.14 F2F2EE
+
+shape DT_TW_POST_BOXES
+    home TAIWAN | 0.002 0.5 3 | town
+    # Taiwan's pair of post boxes side by side, one green and one red.
+    repeat 2 0 0 0.66
+    box 0 0.25 -0.33 0.06 0.25 0.06 4A4E52
+    box 0 0.95 -0.33 0.24 0.45 0.26 2A7A46
+    box 0 0.95 0.33 0.24 0.45 0.26 C42A2E
+    box 0 1.43 -0.33 0.28 0.04 0.3 22603A
+    box 0 1.43 0.33 0.28 0.04 0.3 9A2024
+    repeat 2 0 0 0.66
+    box 0.245 1.2 -0.33 0.006 0.025 0.15 1E1E1E
+    repeat 2 0 0 0.66
+    box 0.245 0.85 -0.33 0.006 0.13 0.14 F2F2EE
+
+shape DT_BY_POST_BOX
+    home BELARUS | 0.003 0.5 3 | town
+    # A dark blue letter box on the pavement.
+    cyl 0 0 0 0.05 0.05 0.85 6 3A3E44
+    box 0 1.16 0 0.15 0.32 0.23 1E4A9A
+    box 0.155 1.34 0 0.006 0.025 0.14 E8E8E8
+    box 0.155 1.08 0 0.006 0.07 0.1 F4F4F0
+
+shape DT_GAS_PIPE_GATE
+    home ROMANIA, MOLDOVA, UKRAINE, ARMENIA, GEORGIA | 0.012 3 6 | country
+    # The yellow gas pipe that runs along village streets on thin posts and steps up and over each gateway.
+    tube 0 0 -2.5 0 2.0 -2.5 0.05 4 7A7E82
+    tube 0 2.05 -2.5 0 2.05 -1.1 0.06 5 E8C018
+    tube 0 2.05 -1.1 0 3.1 -1.1 0.06 5 E8C018
+    tube 0 3.1 -1.1 0 3.1 1.1 0.06 5 E8C018
+    tube 0 3.1 1.1 0 2.05 1.1 0.06 5 E8C018
+    tube 0 2.05 1.1 0 2.05 2.5 0.06 5 E8C018
+    tube 0 0 2.5 0 2.0 2.5 0.05 4 7A7E82
+    box 0 1.55 -2.5 0.08 0.14 0.08 E8C018
+
+shape DT_UA_COFFEE_VAN
+    home UKRAINE | 0.003 2.5 9 | town
+    # A small van serving coffee from its open back: the lid raised, a machine and cups on the counter, a stool.
+    car 0 0 0 0 estate 2A6A5A
+    box 0 1.95 -2.3 0.75 0.03 0.4 E8E4D8
+    box 0 1.15 -2.2 0.6 0.04 0.25 8A6A44
+    box -0.2 1.38 -2.2 0.22 0.19 0.18 C8CCD0 shiny
+    repeat 3 0.13 0 0
+    cyl 0.14 1.19 -2.3 0.035 0.045 0.11 6 F4F4F0
+    cyl 0.85 0 -2.5 0.18 0.14 0.45 6 2A2A2C
+    person 0.55 0 -2.75 0 stand
+
+shape DT_AM_PULPULAK
+    home ARMENIA | 0.004 0.8 6 | town
+    # A pulpulak: a waist-high stone drinking fountain of pink tuff with two little jets that never stop running.
+    cyl 0 0 0 0.45 0.45 0.1 8 9A7A6A
+    tbox 0 0.1 0 0.16 0.16 0 0.75 0 0.12 0.12 C8886A
+    cyl 0 0.75 0 0.2 0.34 0.16 8 C8886A
+    cyl 0 0.92 0 0.3 0.3 0.02 8 9AC0D0 water
+    box 0 1.05 0 0.07 0.16 0.07 B8785C
+    tube 0.06 1.14 0 0.22 1.02 0 0.015 3 D8ECF4 water
+    tube -0.06 1.14 0 -0.22 1.02 0 0.015 3 D8ECF4 water
+
+shape DT_GE_TONE_BAKERY
+    home GEORGIA | 0.003 3 8 | town
+    # A bread stall with its round clay oven: long pointed loaves on the rack, smoke-dark walls, a tin roof.
+    box -0.7 1.2 0 0.08 1.2 1.1 8A6A54
+    box 0 2.42 0 0.95 0.05 1.25 8A8E90
+    repeat 2 0 0 2.2
+    tube 0.75 0 -1.1 0.75 2.4 -1.1 0.05 4 5A4634
+    cyl -0.1 0 -0.6 0.5 0.4 0.9 9 B06A48
+    cyl -0.1 0.9 -0.6 0.28 0.28 0.02 9 2A1A12
+    box 0.35 0.85 0.5 0.3 0.04 0.55 8A6A44
+    repeat 5 0 0 0.22
+    tube 0.1 0.92 0.06 0.62 0.94 0.06 0.06 4 D0963C
+    box 0.35 0.42 0.5 0.26 0.42 0.04 6A5034
+
+shape DT_CA_TAPCHAN
+    home UZBEKISTAN, TAJIKISTAN | 0.004 3 14
+    # A tapchan: a raised wooden platform with a low rail on three sides, striped quilts and a low table with tea.
+    mirror
+    mirrorx
+    box 0.95 0.22 0.95 0.07 0.22 0.07 7A5634
+    box 0 0.48 0 1.1 0.05 1.1 8A6440
+    box -0.3 0.56 0 0.7 0.03 1.05 A82A3A
+    box 0.75 0.56 0 0.28 0.03 1.05 2A5A8A
+    box -1.08 0.78 0 0.03 0.04 1.08 7A5634
+    mirror
+    box 0 0.78 1.08 1.08 0.04 0.03 7A5634
+    box 0 0.7 0 0.4 0.03 0.5 9A7448
+    blob 0 0.85 0 0.13 0.11 0.13 F4F4F0 plain
+    repeat 3 0 0 0.22
+    cyl 0.22 0.73 -0.22 0.035 0.055 0.07 6 E8ECF4
+
+shape DT_CA_SOMSA_TANDOOR
+    home UZBEKISTAN, TAJIKISTAN, KYRGYZSTAN, TURKMENISTAN | 0.003 3 10 | town
+    # A somsa oven by the pavement: a domed clay tandoor on a brick base, pastries browned on a tray beside it.
+    box 0 0.35 -0.5 0.55 0.35 0.55 A87050
+    dome 0 0.7 -0.5 0.52 0.62 C89A70
+    box 0.45 1.0 -0.5 0.06 0.16 0.18 2A1A12
+    box 0.1 0.8 0.7 0.35 0.03 0.45 8A6A44
+    box 0.1 0.4 0.7 0.05 0.4 0.05 5A4430
+    repeat 3 0 0 0.24
+    blob -0.02 0.87 0.46 0.11 0.06 0.1 C8862A plain
+    repeat 3 0 0 0.24
+    blob 0.24 0.87 0.46 0.11 0.06 0.1 D89A38 plain
+
+shape DT_KG_DRINK_STALL
+    home KYRGYZSTAN, KAZAKHSTAN | 0.004 1.5 6 | town
+    # A summer drink stall: blue and white casks of a grain drink on a table under a big umbrella, a seller on a stool.
+    tube 0 0 0.3 0 2.1 0.3 0.025 4 C8C8C8
+    spire 0 1.95 0.3 1.2 0.5 8 2A6AB0
+    box 0.35 0.72 0 0.3 0.03 0.6 E8E4D8
+    repeat 2 0 0 0.9
+    box 0.35 0.35 -0.45 0.25 0.35 0.03 6A6E72
+    repeat 2 0 0 0.55
+    cyl 0.35 0.75 -0.3 0.21 0.21 0.45 10 E8ECF2
+    repeat 2 0 0 0.55
+    cyl 0.35 0.9 -0.3 0.215 0.215 0.12 10 2A5AA0
+    repeat 3 0 0 0.1
+    cyl 0.55 0.75 0.42 0.03 0.04 0.1 6 F4F4F0
+
+shape DT_MN_POOL_TABLE
+    home country:MONGOLIA | 0.002 8 30 | country
+    # A billiard table standing out in the open, two players at it.
+    mirror
+    mirrorx
+    box 0.55 0.38 1.05 0.08 0.38 0.08 4A2E1C
+    box 0 0.82 0 0.72 0.08 1.25 5A3822
+    box 0 0.91 0 0.62 0.01 1.15 1E7A52
+    blob 0.1 0.95 0.3 0.04 0.04 0.04 F4F4EC plain
+    repeat 3 0.09 0 0.06
+    blob -0.2 0.95 -0.4 0.04 0.04 0.04 C83A2A plain
+    person 1.0 0 -0.6 180 bend man hand 0.4 0.95 -0.4
+    tube 0.95 1.1 -0.75 0.2 0.96 -0.3 0.012 3 D8B880
+    person -1.1 0 0.8 0 watch man hat flatcap 3A3A3A
+
+shape DT_BD_TEA_STALL
+    home BANGLADESH | 0.006 3 14
+    # A tong: a tea stall of tin sheets raised on posts, a kettle on the counter, bananas hung at the front, a bench.
+    mirror
+    box -0.55 0.3 0.8 0.05 0.3 0.05 6A5038
+    box -0.3 0.68 0 0.55 0.06 0.95 8A6A48
+    box -0.82 1.35 0 0.03 0.65 0.95 9AA0A4
+    mirror
+    box -0.45 1.35 0.93 0.38 0.65 0.03 3A7A6A
+    quad -1.0 2.25 -1.15 -1.0 2.25 1.15 0.75 1.98 1.15 0.75 1.98 -1.15 8A9296 shiny
+    blob 0.05 0.9 -0.5 0.16 0.14 0.16 B8BCC0 plain
+    repeat 4 0 0 0.16
+    cyl 0.1 0.74 0 0.035 0.045 0.09 6 E8C8A0
+    repeat 3 0 0 0.3
+    blob 0.3 1.72 -0.2 0.08 0.2 0.08 E8C83A plain
+    box 0.95 0.45 0 0.16 0.03 0.9 7A5A3A
+    mirror
+    box 0.95 0.22 0.75 0.04 0.22 0.04 5A4028
+
+shape DT_NP_CHAUTARA
+    home NEPAL | 0.002 4 20
+    # A chautara: a stepped stone platform built round a fig tree, where loads are set down and people rest.
+    box 0 0.3 0 1.9 0.3 1.9 8A8478
+    box 0 0.75 0 1.3 0.18 1.3 9A948A
+    box 0 0.95 0 1.36 0.03 1.36 6A665E
+    tube 0 0.9 0 0 3.4 0 0.28 6 7A6A52
+    blob 0 4.8 0 2.8 1.8 2.8 4A7A34 0.35
+    blob 1.2 4.0 0.8 1.3 0.9 1.3 5A8A3A 0.3
+    person 1.55 0.6 -0.7 0 sit man seat 0.34
+    person 1.55 0.6 0.6 0 sit woman seat 0.34 carry basket
+
+shape DT_LK_LOTTERY_STALL
+    home SRI LANKA | 0.005 0.8 6 | town
+    # A lottery seller's little box stall on wheels, rows of coloured tickets on its front, an umbrella over it.
+    box 0 0.95 0 0.3 0.5 0.5 1E6AB0
+    box 0 1.47 0 0.36 0.03 0.56 E8E4D8
+    repeat 4 0 0 0.22
+    box 0.31 1.18 -0.33 0.006 0.12 0.09 F0C830
+    repeat 4 0 0 0.22
+    box 0.31 0.88 -0.33 0.006 0.12 0.09 E85A48
+    mirror
+    wheel 0.1 0.24 0.52 0.24 2A2A2A
+    tube 0 1.5 0 0 2.15 0 0.02 3 8A8E90
+    spire 0 2.05 0 0.75 0.32 8 D83A30
+
+shape DT_MM_WATER_STAND
+    home MYANMAR | 0.008 2.5 12
+    # A roadside drinking-water stand: two lidded clay pots and their cups on a bench under a little roof of its own.
+    mirror
+    mirrorx
+    tube 0.4 0 0.65 0.4 1.55 0.65 0.04 4 6A4A30
+    box 0 0.6 0 0.45 0.04 0.7 8A6440
+    repeat 2 0 0 0.62
+    blob 0 0.86 -0.31 0.23 0.24 0.23 A85A38 plain
+    repeat 2 0 0 0.62
+    cyl 0 1.09 -0.31 0.12 0.14 0.05 8 C8CCD0
+    repeat 2 0 0 0.62
+    cyl 0.3 0.64 -0.31 0.035 0.045 0.08 6 E8ECF0
+    hip 0 1.55 0 0.6 0.85 0.45 0.12 9A6A3A
+
+shape DT_ID_POS_RONDA
+    home INDONESIA | 0.005 3 14
+    # A neighbourhood watch post: a small raised wooden shelter with a tiled roof and a slit drum hung at its corner.
+    mirror
+    mirrorx
+    tube 0.95 0 0.95 0.95 2.1 0.95 0.07 4 6A4A30
+    box 0 0.55 0 1.1 0.06 1.1 8A6440
+    box -1.02 1.1 0 0.03 0.5 1.05 E8E4D4
+    mirror
+    box -0.4 1.1 1.02 0.62 0.5 0.03 2E7A52
+    hip 0 2.1 0 1.2 1.2 0.8 0.3 B8542E
+    tube 1.05 1.15 1.2 1.05 1.85 1.2 0.11 6 9A7040
+    box 1.165 1.5 1.2 0.004 0.22 0.02 2A1A10
+    tube 1.05 1.85 1.2 1.0 2.1 1.0 0.01 3 3A3A3A
+
+shape DT_PH_SARI_STORE
+    home PHILIPPINES | 0.006 4 16
+    # A sari-sari store: a small shop with a barred serving window, strings of sachets, jars on the sill, a bench.
+    box -0.4 1.25 0 0.8 1.25 1.4 E8C860
+    quad -1.35 2.75 -1.55 -1.35 2.75 1.55 0.85 2.4 1.55 0.85 2.4 -1.55 9AA0A8 shiny
+    box 0.41 1.55 0 0.006 0.55 0.9 3A3028
+    repeat 8 0 0 0.25
+    box 0.43 1.55 -0.87 0.01 0.55 0.012 8A8E92
+    repeat 5 0 0 0.35
+    box 0.45 1.9 -0.7 0.008 0.16 0.07 D83A48
+    repeat 5 0 0 0.35
+    box 0.45 1.72 -0.55 0.008 0.16 0.07 3A8AD0
+    box 0.5 0.98 0 0.11 0.03 0.95 8A6A44
+    repeat 4 0 0 0.3
+    cyl 0.5 1.01 -0.55 0.09 0.09 0.2 6 C8DCE0 glass
+    box 0.95 0.42 0 0.16 0.03 1.0 7A5A3A
+    mirror
+    box 0.95 0.21 0.85 0.04 0.21 0.04 5A4028
+
+shape DT_PH_WAITING_SHED
+    home PHILIPPINES | 0.002 2 5 | country
+    # A roadside waiting shed: a painted concrete shelter with a bench along its back wall.
+    box -0.85 1.2 0 0.1 1.2 1.9 3A8A6A
+    mirror
+    box -0.3 1.2 1.85 0.55 1.2 0.08 3A8A6A
+    box 0.05 2.5 0 1.15 0.1 2.15 E8E4D8
+    box 0.05 2.68 0 1.0 0.09 2.0 C8502E
+    box -0.55 0.5 0 0.22 0.05 1.7 D8D4C8
+    box -0.74 1.6 0 0.006 0.35 1.5 E8D070
+    person -0.5 0 -0.7 0 sit woman seat 0.55
+    person -0.5 0 0.5 0 sit man seat 0.55 carry bag
+
+shape DT_MY_WAKAF
+    home MALAYSIA, BRUNEI | 0.004 4 20
+    # A wakaf: an open wooden rest hut on short stilts with benches and a tiled roof with little crossed ends.
+    mirror
+    mirrorx
+    tube 1.0 0 1.0 1.0 2.3 1.0 0.08 4 7A4A28
+    box 0 0.6 0 1.15 0.07 1.15 9A6A3A
+    box -1.08 0.98 0 0.04 0.05 1.1 8A5A30
+    mirror
+    box 0 0.98 1.08 1.1 0.05 0.04 8A5A30
+    hip 0 2.3 0 1.25 1.25 0.6 0.35 A8482A
+    hip 0 2.95 0 0.55 0.55 0.45 0.15 A8482A
+    mirror
+    tube 0 3.4 0 0 3.75 0.25 0.03 3 7A4A28
+
+shape DT_SG_COVERED_WALK
+    home SINGAPORE | 0.012 1.2 1.4 | town
+    # A covered walkway: slim posts carrying a long flat roof with a shallow ridge, so one walks dry from door to door.
+    repeat 2 0 0 2.4
+    tube -0.7 0 -1.2 -0.7 2.55 -1.2 0.07 6 D8DCE0
+    box 0 2.62 0 1.15 0.05 2.5 B8BEC4
+    box 0 2.72 0 0.7 0.05 2.5 5A8A6A
+    box 1.14 2.54 0 0.02 0.07 2.5 E8ECF0
+
+shape DT_KR_PYEONGSANG
+    home country:SOUTH KOREA | 0.005 2.5 14
+    # A pyeongsang: a low broad wooden platform outside a shop or under a tree, neighbours sitting on it.
+    mirror
+    mirrorx
+    box 0.6 0.18 0.95 0.06 0.18 0.06 6A4A2E
+    box 0 0.4 0 0.75 0.035 1.1 A87A48
+    repeat 5 0.3 0 0
+    box -0.6 0.45 0 0.11 0.012 1.1 B8885A
+    blob -0.1 0.55 0 0.2 0.1 0.2 2E7A3A plain
+
+shape DT_BALT_LOCKERS
+    home ESTONIA, LATVIA, LITHUANIA | 0.003 1.5 6 | town
+    # A parcel locker wall: rows of small doors under a narrow roof.
+    box 0 1.0 0 0.28 1.0 1.4 D86A20
+    box 0.05 2.07 0 0.45 0.05 1.55 3A3E42
+    repeat 7 0 0 0.4
+    box 0.285 1.0 -1.2 0.004 0.96 0.008 2A2A28
+    repeat 4 0 0.4 0
+    box 0.285 0.4 0 0.004 0.008 1.38 2A2A28
+    box 0.29 1.4 0 0.006 0.2 0.16 203040 lit
+
+shape DT_BT_BUS_SHELTER
+    home BHUTAN | 0.002 2 5
+    # A bus shelter in the country's building style: white walls, timber posts with a painted frieze, a green hip roof.
+    box -0.8 1.1 0 0.1 1.1 1.6 F4F2EA
+    mirror
+    tube 0.6 0 1.5 0.6 2.2 1.5 0.09 4 8A3A24
+    box -0.05 2.28 0 0.85 0.08 1.7 7A2E1E
+    repeat 9 0 0 0.38
+    box 0.82 2.28 -1.52 0.01 0.05 0.09 E8B830
+    box -0.05 2.42 0 0.92 0.06 1.78 E8D8B0
+    hip -0.05 2.48 0 0.95 1.8 0.6 0.35 2E6A4A
+    box -0.55 0.45 0 0.2 0.04 1.4 8A5A34
+
+# --- Village houses ------------------------------------------------------------------------------------------------
+
+shape DT_JP_IZUMO_HOUSE
+    # A house of the Izumo plain: dark boards and white plaster under a red-brown tiled roof, and behind it a tall
+    # clipped wall of black pines against the winter wind.
+    box 0 0.03 0 3.66 0.03 4.0 8A7A62
+    box 0 1.3 0 2.8 1.3 3.9 4A3A2E
+    box 0 2.25 0 2.82 0.35 3.92 E8E4D8
+    box 2.83 1.0 1.4 0.01 0.9 1.2 E8E2D0
+    casements 2.84 0.7 -3.3 0 1 3.6 1.2 2 1 1.2 1.0 3A2A1E lit 0.35
+    hip 0 2.6 0 2.9 4.0 1.9 0.75 9A4A32
+    box 0 4.55 0 0.16 0.12 2.3 7A3424
+    box -4.6 2.4 0 0.55 2.4 4.6 2A4A2C
+    box -4.6 4.95 0 0.62 0.15 4.7 35583A
+    blob -4.6 4.9 -2.6 0.7 0.5 1.6 2E5030 0.3
+    blob -4.6 4.9 2.4 0.7 0.5 1.8 2E5030 0.3
+
+shape DT_JP_MAGARIYA
+    # A magariya of the north: a thatched farmhouse with its stable wing turned forward in an L under the same roof.
+    box 1.6 0.03 4.3 3.36 0.03 1.8 8A7A62
+    box -1.0 1.25 -0.8 2.4 1.25 3.6 A
+    hip -1.0 2.5 -0.8 2.6 3.8 2.4 0.6 7A6A48
+    box -1.0 5.0 -0.8 0.3 0.2 1.6 4A3E2E
+    box 1.6 1.1 4.3 2.7 1.1 1.7 A:0.85
+    hip 1.6 2.2 4.3 2.9 1.9 1.6 0.45 7A6A48
+    casements 1.4 0.6 -4.0 0 1 4.6 1.3 3 1 1.0 1.0 3A2A1E lit 0.35
+    box 4.31 0.85 4.3 0.01 0.85 0.6 2E2418
+
+shape DT_JP_KABUTO_HOUSE
+    # A mountain farmhouse of central Japan: two floors, the steep thatch cut away at the gable for windows upstairs.
+    box 0 0.03 0 3.4 0.03 4.6 8A7A62
+    box 0 1.3 0 2.8 1.3 4.0 A
+    casements 2.82 0.6 -3.6 0 1 7.2 1.3 4 1 1.1 1.0 3A2A1E lit 0.35
+    box 0 2.65 0 3.4 0.08 4.6 5A4A34
+    quad 3.4 2.7 -4.6 3.4 2.7 4.6 0 6.4 2.6 0 6.4 -2.6 8A7850
+    quad -3.4 2.7 4.6 -3.4 2.7 -4.6 0 6.4 -2.6 0 6.4 2.6 8A7850
+    mirror
+    tri 3.4 2.7 4.6 -3.4 2.7 4.6 0 4.0 4.2 7A6844
+    mirror
+    tri 3.4 2.7 4.6 0 4.0 4.2 0 6.4 2.6 8A7850
+    mirror
+    tri -3.4 2.7 4.6 0 6.4 2.6 0 4.0 4.2 8A7850
+    mirror
+    box 0 3.6 4.05 1.2 0.55 0.06 E8E2D0
+    mirror
+    box 0 3.65 4.12 0.9 0.32 0.02 3A2E22
+    box 0 6.45 0 0.3 0.18 2.8 4A3E2E
+
+shape DT_RU_SIBERIAN_HOUSE
+    # A Siberian log house: dark logs, white carved window frames with painted shutters, a high plank fence and gate.
+    box 0 0.03 -1.2 3.75 0.03 3.1 8A7A62
+    box 0 1.9 -1.2 3.2 1.9 3.0 5A4230
+    repeat 7 0 0.52 0
+    box 3.21 0.3 -1.2 0.02 0.04 3.0 3E2C1E
+    casements 3.24 1.3 -3.9 0 1 5.4 1.5 3 1 0.8 1.2 F4F4EC shutters 2A6AA8 head F4F4EC sill F4F4EC lit 0.35
+    gable 0 3.8 -1.2 3.3 3.0 2.3 0.45 6A6E70 4E3828
+    box 3.32 4.6 -1.2 0.02 0.35 0.35 F4F4EC
+    box 3.34 4.6 -1.2 0.02 0.2 0.2 2A2A30
+    box 3.1 1.2 2.6 0.08 1.2 0.8 6A523C
+    box 3.1 1.1 4.1 0.09 1.1 0.55 2A6AA8
+    box 3.1 2.6 3.4 0.4 0.08 1.7 6A6E70
+    repeat 3 0 0 0.6
+    box 3.1 1.1 5.0 0.07 1.1 0.28 6A523C
+
+shape DT_RU_URAL_HOUSE
+    # A house of the Urals: a log house and, under one long roof line with it, a tall covered gate to a closed yard.
+    box 0 0.03 -2.2 3.85 0.03 2.7 8A7A62
+    box 0 2.1 -2.2 3.3 2.1 2.6 7A5638
+    repeat 7 0 0.6 0
+    box 3.31 0.35 -2.2 0.02 0.04 2.6 54381F
+    casements 3.34 1.5 -4.5 0 1 4.6 1.6 3 1 0.85 1.25 F4F4EC head F4F4EC sill F4F4EC lit 0.35
+    gable 0 4.2 -2.2 3.4 2.6 2.4 0.45 4A6A5A 6A4A30
+    mirror
+    box 3.05 1.5 2.6 0.2 1.5 0.18 4A3020
+    box 3.0 1.25 2.6 0.08 1.25 2.0 8A6440
+    box 3.09 1.25 2.6 0.01 1.25 0.03 3A2414
+    gable 3.0 3.0 2.6 0.55 2.4 0.7 0.15 4A6A5A 6A4A30
+    repeat 3 0 0 0.7
+    hoop 3.11 1.9 1.9 0.22 0.05 8 D8C8A0
+
+shape DT_TH_KALAE_HOUSE
+    # A house of the Thai north: dark teak on stilts under a steep roof whose gable boards cross into two horns.
+    mirror
+    mirrorx
+    tube 2.2 0 3.0 2.2 2.0 3.0 0.14 4 4A3020
+    mirrorx
+    tube 2.2 0 0 2.2 2.0 0 0.14 4 4A3020
+    box 0 2.1 0 2.7 0.1 3.6 6A4428
+    box -0.5 3.3 0 1.9 1.1 3.0 7A4A2A
+    casements 1.42 2.5 -2.7 0 1 5.4 1.5 3 1 0.9 1.2 3A2414 lit 0.35
+    box 2.55 2.75 0 0.04 0.04 3.5 5A3A22
+    repeat 10 0 0 0.75
+    box 2.55 2.45 -3.4 0.03 0.28 0.03 5A3A22
+    gable -0.5 4.4 0 2.1 3.2 2.5 0.55 6A4A3A 7A4A2A
+    mirror
+    tube -1.5 6.0 3.75 -0.05 7.7 3.75 0.07 3 4A3020
+    mirror
+    tube 0.5 6.0 3.75 -0.95 7.7 3.75 0.07 3 4A3020
+    tube 3.9 0 1.6 2.65 2.0 1.6 0.08 3 6A4428
+    tube 3.9 0 2.4 2.65 2.0 2.4 0.08 3 6A4428
+
+shape DT_UA_POLTAVA_KHATA
+    # A khata of Poltava: thick whitewashed clay walls on a darker foot, blue window frames, a tall thatched hip roof.
+    box 0 0.03 0 3.46 0.03 4.4 8A7A62
+    box 0 0.2 0 2.85 0.2 4.3 8A6A54
+    box 0 1.55 0 2.7 1.15 4.15 F4F2E8
+    casements 2.72 0.95 -3.8 0 1 7.6 1.3 3 1 0.85 0.95 3A6AB0 lit 0.35 bar
+    box 2.71 1.35 0.95 0.01 0.95 0.48 3A6AB0
+    hip 0 2.7 0 2.85 4.3 2.7 0.6 9A8448
+    box 0 5.4 0 0.25 0.16 1.7 6A5830
+    box -0.6 5.2 -1.0 0.22 0.45 0.22 F4F2E8

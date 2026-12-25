@@ -315,3 +315,7 @@ temple_bell   | place:GANGWON | village,field | dawn,dusk | 0.15 | 0.55 | 500
 seagulls        | place:NORTHLAND, place:TROBRIAND | coast,village,field | dawn,day,dusk | 0.25 | 0.50 | 300
 tropical_birds  | place:CAPE_YORK, place:TROBRIAND, place:VANUA_LEVU | village,field | dawn,day,dusk | 0.20 | 0.50 | 250
 sheep_bells     | place:CANTERBURY_PLAINS | field | day | 0.10 | 0.40 | 200
+
+# --- Detail 3
+church_bells   | country:ESTONIA, country:LATVIA, country:LITHUANIA, country:EAST TIMOR | town,village,shape:CHURCH | day,dusk | 0.20 | 0.60 | 500
+frogs          | country:ESTONIA, country:LATVIA, country:LITHUANIA | village,lake | dusk,night | 0.35 | 0.40 | 180

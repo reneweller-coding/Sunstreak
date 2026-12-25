@@ -421,3 +421,20 @@ TERRAZZO | country:MONACO | D6C2AC A8786A | size=1.0
 SLABS    | country:ANDORRA | 77726E 5A5652 | size=0.6
 SETTS    | country:LUXEMBOURG | AEA294 8A8074 | size=0.9
 CONCRETE | country:LIECHTENSTEIN | 6E6E70 5C5C5E | size=3.0 | kerb=B0ACA4,A4A098
+# --- Detail 3
+CONCRETE | country:RUSSIA, country:BELARUS, country:KAZAKHSTAN, country:KYRGYZSTAN, country:TAJIKISTAN, country:TURKMENISTAN | A29E98 807C76 | size=0.5
+BRICK    | country:UKRAINE, country:MOLDOVA | A8907C 8A6458 | size=0.3
+SLABS    | country:BULGARIA, country:ROMANIA | B6B0A4 948E84 | size=0.4
+SLABS    | country:GEORGIA, country:ARMENIA, country:AZERBAIJAN | B09E8C 8E7A6A | size=0.5
+BRICK    | country:ESTONIA, country:LATVIA, country:LITHUANIA | 9E9690 847874 | size=0.25
+TILES    | country:UZBEKISTAN | BCAA90 9A7864 | size=0.45
+CONCRETE | country:MONGOLIA, country:NORTH KOREA | ACA8A0 8C8880 | size=1.2
+BRICK    | country:SOUTH KOREA | A89488 8A5A4C | size=0.25
+BRICK    | country:SINGAPORE, country:BRUNEI | B8AEA4 98887C | size=0.3
+TILES    | country:TAIWAN | B4AAA0 8A5E52 | size=0.3
+HEX      | country:INDONESIA | A8A49E 8A6058 | size=0.3
+TILES    | country:MALAYSIA | B4968C 8A5A4C | size=0.4
+CONCRETE | country:PHILIPPINES, country:EAST TIMOR | BAB4A6 9A9284 | size=1.3
+CONCRETE | country:CAMBODIA, country:MYANMAR | B4A894 948468 | size=0.6
+CONCRETE | country:INDIA, country:PAKISTAN, country:BANGLADESH, country:SRI LANKA | B4A48C 8A765E | size=0.6
+EARTH    | country:AFGHANISTAN | B0906C 927254 | size=1.0

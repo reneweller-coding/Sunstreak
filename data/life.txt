@@ -267,3 +267,7 @@ shepherd | place:WHEATBELT | field | any | 0.03 | animal=sheep
 shepherd | place:CANTERBURY_PLAINS | field | any | 0.05 | animal=sheep
 anglers | place:NORTHLAND, TROBRIAND | water | any | 0.07
 boat_launch | place:NORTHLAND, TROBRIAND | water | any | 0.05
+
+# --- Detail 3
+bench | country:RUSSIA | town | warm | 0.05
+boat_launch | country:MALDIVES, country:EAST TIMOR | water | any | 0.06 | sea
