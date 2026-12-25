@@ -163,3 +163,11 @@ hill poppies | place:IRAQI_KURDISTAN | 3-5 | flowers_red | 0.25
 mountain poppies | place:ZAGROS | 4-5 | flowers_red | 0.30
 alpine flowers | place:SVANETI | 6-8 | flowers_yellow | 0.30
 forest ferns | place:ADJARA, GILAN_HILLS | 5-10 | fern | 0.30
+
+# --- Detail 4
+black-eyed susans | country:USA | 6-9 | flowers_yellow | 0.06
+chicory | country:USA | 6-9 | flowers_blue | 0.04
+hibiscus | country:JAMAICA, country:BAHAMAS, country:BARBADOS, country:GRENADA, country:SAINT VINCENT, country:SAINT LUCIA, country:DOMINICA, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:TRINIDAD AND TOBAGO, country:CUBA, country:DOMINICAN REPUBLIC, country:HAITI, country:SAMOA, country:TONGA, country:FRENCH POLYNESIA, country:TUVALU, country:KIRIBATI, country:MARSHALL ISLANDS, country:MICRONESIA, country:PALAU, country:NAURU | all | flowers_red | 0.04
+guinea grass | country:JAMAICA, country:BAHAMAS, country:BARBADOS, country:GRENADA, country:SAINT VINCENT, country:SAINT LUCIA, country:DOMINICA, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:TRINIDAD AND TOBAGO, country:CUBA, country:DOMINICAN REPUBLIC, country:HAITI, country:EL SALVADOR | all | grass_lush | 0.15
+allamanda | country:BAHAMAS, country:BARBADOS, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:FRENCH POLYNESIA | all | flowers_yellow | 0.04
+broad leaves | country:JAMAICA, country:DOMINICA, country:SAINT LUCIA, country:SAINT VINCENT, country:GRENADA, country:TRINIDAD AND TOBAGO, country:PALAU, country:MICRONESIA, country:SAMOA | all | broadleaf | 0.10

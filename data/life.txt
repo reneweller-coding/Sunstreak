@@ -190,3 +190,10 @@ paddy | place:INNER_NIGER_DELTA, NIGER_RIVER | field | summer,autumn | 0.07
 cotton_picking | place:SIKASSO, MAYO_KEBBI | field | any | 0.07
 cane_cutting | place:BANFORA | field | any | 0.09
 shepherd | place:DOGON, AIR_MOUNTAINS, GUERA | field | any | 0.05 | animal=goat
+
+# --- Detail 4
+cricket | country:SAMOA, country:TUVALU | village | any | 0.07
+baseball | country:PALAU | village | any | 0.06
+basketball | country:MARSHALL ISLANDS, country:MICRONESIA | village | any | 0.05
+petanque | country:FRENCH POLYNESIA, country:VANUATU | village | any | 0.06
+street_food | country:EL SALVADOR, country:HONDURAS, country:PARAGUAY, country:HAITI | town | any | 0.05
