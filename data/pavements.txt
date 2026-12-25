@@ -544,3 +544,5 @@ SLABS    | place:ALIGARH | B89080 8E6A5C | size=0.6
 TILES    | place:PRAYAGRAJ | C8B48C A08C68 | size=0.5
 SLABS    | place:NAGPUR | B0947C 866C58 | size=0.5
 SETTS    | place:NASHIK, place:AURANGABAD | 6A6660 4A4642 | size=0.4
+# --- Own C10
+SETTS    | place:VILA_VELHA | E6E2D8 4A4844 | size=0.9

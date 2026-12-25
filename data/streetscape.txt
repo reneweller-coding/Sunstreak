@@ -1304,3 +1304,5 @@ tree      | place:NAGPUR | NEEM FLAMETREE BANYAN
 tree      | place:NASHIK | BANYAN*3 NEEM
 tree      | place:AURANGABAD | NEEM*2 BANYAN
 tree      | place:SOLAPUR | NEEM
+# --- Own C10
+lamp      | place:WASHINGTON_DC | LAMP_GLOBES | reach=0
