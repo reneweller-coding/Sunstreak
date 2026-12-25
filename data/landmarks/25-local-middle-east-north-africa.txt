@@ -394,7 +394,6 @@ shape ZELLIGE_FOUNTAIN
     box 0.6 0.25 0 0.3 0.25 0.9 3A8A5A
 
 shape ORE_TRAIN_WAGONS
-    home MAURITANIA | 0.006 15 100 | country
     # Wagons of the iron ore train, one of the longest in the world, rusty and heaped with ore on the desert track.
     box 0 0.1 0 1 0.1 18 7A6A58
     repeat 5 0 0 7

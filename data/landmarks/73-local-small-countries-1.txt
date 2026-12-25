@@ -23,7 +23,6 @@ shape TRAVERTINE_CHIMNEYS
     blob -4 11 -2 0.5 1 0.5 E8E8E8 glass
 
 shape ELECTRIC_RAILWAY_TRAIN
-    home DJIBOUTI, ETHIOPIA, KENYA | 0.002 8 50 | country
     # A new electric railway across the plain: a modern locomotive and coaches under the catenary on a long embankment.
     busbody 0 0.6 0 1.6 0.5845 40 8A7A60
     busbody 0 2.6 -30 1.4 1.4 7.9845 F2F2EE

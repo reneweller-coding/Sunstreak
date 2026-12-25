@@ -984,6 +984,7 @@ void Game::finishCrossing()
     m_hero.reset();
     m_thief.reset();
     m_train.reset();
+    m_rail.reset();
     m_sky.reset();
     m_delivered = 0;
     m_particles.clear();
@@ -1267,6 +1268,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_hero.reset();
     m_thief.reset();
     m_train.reset();
+    m_rail.reset();
     m_sky.reset();
     m_delivered = 0;
     m_race.m_rivals.clear();
@@ -1374,6 +1376,20 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             if ( stageSpectacle( probe, st, kind, at ) )
             {
                 startS = std::max( startS, at - 300.0 );
+                break;
+            }
+        m_options.m_find = 0;
+    }
+    if ( m_options.m_find == 21 || m_options.m_find == 22 )
+    {
+        // Testing: start a little before the first ground line comes out of its tunnel, or before it goes into one.
+        Track       probe( setup.m_seed, params, m_options.m_startBiome );
+        RailStretch line;
+        for ( int st = 0; st < 40; ++st )
+            if ( stageRail( probe, st, line ) )
+            {
+                startS = m_options.m_find == 21 ? line.m_from + 200.0 : line.m_to - 380.0;
+                startS += static_cast<double>( m_options.m_findBefore );
                 break;
             }
         m_options.m_find = 0;
@@ -2457,6 +2473,9 @@ void Game::step( float h, const CarInput &in )
         m_sky.update( h, track, m_car, !m_demo && m_state == StateE::RACE, ev );
         if ( ev.m_roar ) m_audio.play( SfxE::JET, 1.0f, ev.m_pan );
     }
+    // The trains of a ground line: a soft rush of air as one comes by.
+    if ( m_rail.update( h, track, m_car.m_s, m_car.m_speed ) && !m_demo )
+        m_audio.play( SfxE::WHOOSH, 0.35f, m_rail.m_line.m_side );
     {
         // A fast train on its viaduct beside the road: pass its nose before the stretch ends.
         TrainEvents ev;

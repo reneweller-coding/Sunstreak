@@ -5,6 +5,13 @@
 # The race: at the start of the viaduct the train is just ahead, it speeds up to its top speed (at most 93 % of the
 # car's); pass its nose before the stretch ends. Its shapes are TRAIN_NAME and TRAIN_NAME_COACH (data/landmarks).
 
+# Options (separated by spaces): towns; ground: it runs on the ground beside the road instead, no race, a train now and
+# then, from a tunnel mouth to a tunnel mouth; wires: an overhead line; single: one track, else two; narrow: narrow
+# gauge; freight: seldom where the place has other trains; engine: only the first car is TRAIN_NAME, all behind it are
+# coaches (else the last car is TRAIN_NAME turned round); halt:SHAPE: that station building stands once at the line.
+# Coaches behind the first car (ground lines may have 0). Of the ground lines that fit a place the most particular
+# words count (Where.h), and of several of that rank each passing train is drawn anew.
+
 SHINKANSEN | JAPAN, -place:MIYAJIMA, -place:NAGANO, -place:BEPPU, -place:NAGASAKI, -place:SHIRAKAWA_GO, -place:FURANO, -place:HAKONE, -place:IROHAZAKA, -place:OKINAWA, -place:SAKURAJIMA, -place:ASO, -place:SHIMANAMI, -place:MATSUSHIMA, -place:CHUREITO, -place:NACHI, -place:IZUMO, -place:TOTTORI_DUNES, -place:SHIMANTO, -place:TAKACHIHO, -place:OUCHI_JUKU, -place:HITACHI_SEASIDE | 300 | 8 | towns
 TGV | FRANCE, BELGIUM, LUXEMBOURG, MONACO, -place:ARDENNES, -place:LAVENDER, -place:BRITTANY, -place:NORMANDY, -place:COTE_D_AZUR, -place:CAMARGUE, -place:MONT_SAINT_MICHEL, -place:DUNE_OF_PILAT, -place:ALPE_D_HUEZ, -place:VERDON, -place:COL_DE_TURINI, -place:CORSICA | 320 | 8
 ICE | GERMANY, AUSTRIA, NETHERLANDS, SWITZERLAND, DENMARK, -place:ZEELAND, -place:GIETHOORN, -place:DUTCH_LIMBURG, -place:ENGADIN, -place:EMMENTAL, -place:TICINO, -place:SKAGEN, -place:BORNHOLM, -place:TYROL, -place:WACHAU, -place:BURGENLAND, -place:STYRIA, -place:FOREST, -place:BLACK_FOREST, -place:SWISS_ALPS, -place:LAVAUX, -place:SALZKAMMERGUT, -place:JUTLAND, -place:NORDSCHLEIFE, -place:FURKA_PASS, -place:GROSSGLOCKNER, -place:SAAR_LOOP, -place:LUNEBURG_HEATH, -place:NORTH_FRISIA, -place:RUGEN, -place:SPREEWALD, -place:SAXON_SWITZERLAND, -place:HARZ, -place:NECKAR_VALLEY | 300 | 7
@@ -22,3 +29,8 @@ AL_BORAQ | MOROCCO, -place:RIF, -place:DRAA_VALLEY, -place:MIDDLE_ATLAS, -place:
 HARAMAIN | SAUDI ARABIA, -place:NAJD, -place:EMPTY_QUARTER, -place:ALULA, -place:ASIR, -place:RIYADH | 300 | 8 | towns
 PENDOLINO | POLAND, CZECHIA, FINLAND, PORTUGAL, SLOVAKIA, -place:BESKIDS, -place:PODLASIE, -place:KRKONOSE, -place:ORAVA, -place:TURKU_ARCHIPELAGO, -place:MINHO, -place:SERRA_DA_ESTRELA, -place:MADEIRA, -place:AZORES, -place:POMERANIA, -place:MORAVIA, -place:AURORA, -place:DOURO_VALLEY, -place:TATRA, -place:MASURIA, -place:FINNISH_LAKELAND, -place:SPIS | 220 | 6
 X2000 | SWEDEN, NORWAY, -place:DALARNA, -place:GOTLAND, -place:FJORD, -place:LOFOTEN, -place:NORTH_CAPE, -place:TROLLSTIGEN, -place:ATLANTIC_ROAD, -place:PULPIT_ROCK, -place:SVALBARD_ARCTIC | 200 | 6
+
+# Lines on the ground.
+ONE_CAR_TRAIN | JAPAN | 85 | 0 | ground single halt:WOODEN_RAIL_HALT
+REGIONAL_DE | GERMANY | 130 | 2 | ground wires halt:SMALL_TRAIN_STATION_DE
+PASSENGER_IN | INDIA | 90 | 9 | ground engine halt:SMALL_RAILWAY_STATION_IN

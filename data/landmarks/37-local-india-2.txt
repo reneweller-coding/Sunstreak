@@ -248,7 +248,6 @@ shape CHETTINAD_MANSION
     spire 4 7.2 -9.6 0.15 0.5 4 F2F2F2
 
 shape MOUNTAIN_TOY_TRAIN
-    home region:INDIA/WEST BENGAL, region:INDIA/HIMACHAL PRADESH, region:INDIA/TAMIL NADU | 0.003 3 20
     # A narrow gauge hill train: a little blue steam engine and two short coaches on the tiny track beside the road.
     mirrorx
     box 0.4 0.03 0 0.03 0.03 10 8A8A8A

@@ -1453,6 +1453,61 @@ int main( int argc, char **argv )
                        trainLines().size() >= 15,
                    "racing the train" );
         }
+        {   // Ground lines: their distances, on a dry side, clear of the fork, the same for the same seed, hidden ends.
+            int  lines = 0, wrong = 0, shapes = 0;
+            bool japan = false;
+            for ( const char *id : { "TOKYO", "BLACK_FOREST", "RAJASTHAN", "MOUNT_FUJI" } )
+            {
+                TrackParams p;
+                p.m_biome = biomeId( id );
+                for ( uint64_t seed = 1; seed <= 8; ++seed )
+                {
+                    Track       a( seed, p ), b( seed, p );
+                    RailStretch line, again;
+                    if ( !stageRail( a, 0, line ) ) continue;
+                    ++lines;
+                    japan = japan || std::string( id ) == "MOUNT_FUJI";
+                    const BiomeDef &place = biomeDef( a.stageBiome( 0 ) );
+                    const double    local = line.m_from - a.stageStart( 0 ), len = line.m_to - line.m_from;
+                    TrainStretch    viaduct;
+                    bool            good = stageRail( b, 0, again ) && again.m_from == line.m_from &&
+                                again.m_to == line.m_to && again.m_side == line.m_side && len >= 5000.0 && len <= 9000.0 &&
+                                local >= 1000.0 && local + len <= 11400.0 && !stageTrain( a, 0, viaduct ) &&
+                                ( line.m_side < 0.0f ? place.m_terrain.m_waterLeft : place.m_terrain.m_waterRight ) <= 0.3f &&
+                                place.m_relief[line.m_side < 0.0f ? 0u : 1u].m_type == ReliefE::NONE;
+                    // At either end the line has drawn away from the road, into the mound over its tunnel.
+                    a.generateTo( line.m_to + 500.0 );
+                    for ( double s = line.m_from; s <= line.m_to; s += 250.0 )
+                    {
+                        const Segment &seg = a.segment( static_cast<long>( s / SegmentLength ) );
+                        const float    beyond = std::abs( railLateral( a, line, s ) ) - seg.m_halfWidth;
+                        good = good && beyond > 14.0f && beyond < 90.0f;
+                    }
+                    const float middle = std::abs( railLateral( a, line, line.m_from + len * 0.5 ) ),
+                                end = std::abs( railLateral( a, line, line.m_from ) );
+                    good = good && end >= middle - 1.0f && railLevel( line, line.m_from - LineMound ) >= 1.0f &&
+                           railLevel( line, line.m_to + LineMound + 130.0 ) <= 0.0f &&
+                           railTakes( a, line, line.m_from + len * 0.5, railLateral( a, line, line.m_from + len * 0.5 ), 1.0f ) &&
+                           !railTakes( a, line, line.m_from + len * 0.5, -line.m_side * 20.0f, 1.0f );
+                    wrong += good ? 0 : 1;
+                }
+            }
+            for ( const TrainLine &own : trainLines() )
+            {
+                if ( !own.m_ground ) continue;
+                bool engine = false, coach = false, halt = own.m_halt.empty();
+                for ( const DataShape &d : dataShapes() )
+                {
+                    engine = engine || d.m_name == "TRAIN_" + own.m_name;
+                    coach = coach || d.m_name == "TRAIN_" + own.m_name + "_COACH";
+                    halt = halt || d.m_name == own.m_halt;
+                }
+                shapes += engine && halt && ( coach || own.m_coaches == 0 || ( own.m_coaches == 1 && !own.m_engine ) ) ? 0 : 1;
+            }
+            std::printf( "      %d ground lines in 4 places and 8 seeds, %d wrong; %d lines without their shapes\n", lines,
+                         wrong, shapes );
+            check( lines >= 6 && wrong == 0 && shapes == 0 && trainErrors() == 0, "railways that go somewhere" );
+        }
         {   // The local hero: two stages in three; a fast car beats them to the checkpoint, a dawdling one loses.
             TrackParams world;
             world.m_biome = SceneryWorld;
@@ -3385,12 +3440,12 @@ int main( int argc, char **argv )
                 { "SHEPHERD_HUT_WAGON", "a hut on wheels" },
                 { "ROADSIDE_KAFE_WAGON", "a wagon that stands for good" },
                 { "PIE_CART", "a stall on wheels" },
+                { "COG_RAILWAY_CAR", "on rails" },
                 { "SIDECAR_MOTORBIKE", "the body is the sidecar, the motorbike carries the lamps" },
                 { "PHILIPPINE_TRICYCLE", "the body is the sidecar, the motorbike carries the lamps" },
                 { "MOTOTAXI", "the body is the rear seat, the motorbike carries the lamps" },
                 { "STORKS_FORAGING", "the body is a farm cart standing in a field" },
                 { "TAR_KETTLE_CREW", "the body is the tar kettle on its cart" },
-                { "COG_RAILWAY_CAR", "on rails" },
                 { "CAR_TRAIN", "on rails" },
                 { "MOUNTAIN_TOY_TRAIN", "on rails" },
                 { "SUGAR_TRAIN", "on rails" },

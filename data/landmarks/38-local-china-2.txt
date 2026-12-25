@@ -170,7 +170,6 @@ shape CHILI_DRYING_YARD
     blob -2.95 2.0 -2.5 0.05 0.6 0.1 B82A1E
 
 shape BULLET_TRAIN_VIADUCT
-    home region:CHINA/HEBEI, region:CHINA/HENAN, region:CHINA/SHANDONG, region:CHINA/JIANGSU, region:CHINA/ANHUI, region:CHINA/HUBEI, region:CHINA/HUNAN, region:CHINA/GUANGDONG, region:CHINA/ZHEJIANG, region:CHINA/JIANGXI, region:CHINA/FUJIAN, region:CHINA/SHAANXI, region:CHINA/SHANXI, region:CHINA/SICHUAN, region:CHINA/GUIZHOU, region:CHINA/GUANGXI, region:CHINA/TIANJIN, region:CHINA/BEIJING, region:CHINA/LIAONING, region:CHINA/JILIN, region:CHINA/HEILONGJIANG, region:JAPAN/KANTO, region:JAPAN/CHUBU, region:JAPAN/KANSAI, region:JAPAN/CHUGOKU, region:JAPAN/KYUSHU, region:JAPAN/TOHOKU, country:TAIWAN | 0.003 20 90 | country
     # A high-speed line on its endless viaduct across the fields: concrete piers and a box girder, a white streamlined train gliding past.
     box 0 9 0 2.4 0.7 60 B8B8B0
     repeat 5 0 0 30

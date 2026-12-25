@@ -1323,6 +1323,29 @@ void Game::draw()
                 { &mesh, mid, std::atan2( d.x, d.z ) + ( turned ? PI : 0.0f ), turned ? -pitch : pitch } );
         }
     }
+    if ( m_rail.m_on && m_rail.m_train >= 0 && static_cast<size_t>( m_rail.m_train ) < m_models.m_trains.size() && m_track )
+    {
+        // The train passing on a ground line, each car on its two bogies.
+        const auto          &parts = m_models.m_trains[static_cast<size_t>( m_rail.m_train )];
+        std::vector<RailCar> cars;
+        m_rail.cars( cars );
+        for ( const RailCar &car : cars )
+        {
+            const Mesh &mesh = parts[static_cast<size_t>( car.m_part )];
+            if ( !mesh.vertexCount ) continue;
+            const double  reach = CoachLength * 0.36;
+            const Vec3d   rear = linePoint( *m_track, m_rail.m_line, car.m_s - reach, m_rail.shift() ),
+                          front = linePoint( *m_track, m_rail.m_line, car.m_s + reach, m_rail.shift() );
+            const Vector3 d = relativeTo( front, rear );
+            Vec3d         mid = rear;
+            mid.m_x += static_cast<double>( d.x ) * 0.5;
+            mid.m_y += static_cast<double>( d.y ) * 0.5;
+            mid.m_z += static_cast<double>( d.z ) * 0.5;
+            const float pitch = std::atan2( d.y, std::hypot( d.x, d.z ) );
+            in.m_pieces.push_back( { &mesh, mid, std::atan2( d.x, d.z ) + ( car.m_turned ? PI : 0.0f ),
+                                     car.m_turned ? -pitch : pitch } );
+        }
+    }
     if ( m_sky.m_kind != SkyE::COUNT && m_models.m_sky.size() == SKY_MODELS && m_track )
         for ( const SkyThing &t : m_sky.m_things )
         {
