@@ -285,6 +285,36 @@ Fork Track::fork( int stage ) const
     return f;
 }
 
+Divided Track::divided( int stage ) const
+{
+    Divided out;
+    if ( stage < 0 || m_params.m_startLine != StartLine ) return out;   // a race has the whole road to itself
+    const BiomeDef &here = biomeDef( stageBiome( stage ) );
+    if ( here.m_road == RoadE::PLAIN || here.m_carriage < 2 || here.m_underwater ) return out;
+    auto keepsLeft = []( const BiomeDef &d ) { return countryInfo( d.m_country ).m_left; };
+    // The same road goes on over a border (a drive that stays in one place); else it narrows before and after.
+    auto same = [&]( const BiomeDef &d )
+    { return d.m_road == here.m_road && d.m_carriage == here.m_carriage && keepsLeft( d ) == keepsLeft( here ); };
+    auto sea = []( const BiomeDef &d ) { return d.m_underwater || d.m_crossing != CrossingE::NONE; };
+    out.m_carriage = here.m_carriage;
+    out.m_side = keepsLeft( here ) ? -1 : 1;
+    out.m_median = here.m_median;
+    out.m_half = here.m_road == RoadE::MOTORWAY ? BarrierHalf : IslandHalf;
+    const double begin = stageStart( stage ), end = stageStart( stage + 1 );
+    out.m_from = begin - DividedRamp;
+    if ( stage > 0 )
+    {
+        const BiomeDef &before = biomeDef( stageBiome( stage - 1 ) );
+        if ( fork( stage - 1 ).m_exists || !same( before ) ) out.m_from = begin + ( sea( before ) ? 1400.0 : 300.0 );
+    }
+    out.m_to = end + DividedRamp;
+    if ( const Fork f = fork( stage ); f.m_exists )
+        out.m_to = f.m_at - ForkWiden - 300.0;
+    else if ( const BiomeDef &after = biomeDef( stageBiome( stage + 1 ) ); !same( after ) )
+        out.m_to = end - ( sea( after ) ? 1400.0 : 300.0 );
+    return out;
+}
+
 void Track::choose( int stage, int side )
 {
     const int detour = static_cast<int>( m_stageBiomes.size() );
@@ -794,6 +824,23 @@ void Track::appendSegment()
                                       static_cast<float>( ForkMedian + ForkPeel + 200.0 ), static_cast<float>( u ) ) );
         }
     }
+    if ( const Divided way = divided( stageAt( s ) ); s > way.m_from && s < way.m_to )
+    {
+        // Two carriageways: the road widens to both sides of its middle, where the barrier then begins.
+        const float wide = std::min( 1.0f, std::min( static_cast<float>( ( s - way.m_from ) / DividedRamp ),
+                                                     static_cast<float>( ( way.m_to - s ) / DividedRamp ) ) );
+        seg.m_wide = smoothstepf( 0.0f, 1.0f, wide );
+        seg.m_ownSide = static_cast<int8_t>( way.m_side );
+        seg.m_medianHalf = way.m_half * seg.m_wide;
+        seg.m_halfWidth =
+            lerpf( seg.m_halfWidth, static_cast<float>( way.m_carriage ) * laneWidth + way.m_half, seg.m_wide );
+        if ( seg.divided() ) seg.m_lanes = static_cast<uint8_t>( way.m_carriage * 2 );
+        if ( seg.m_wide > 0.02f && seg.m_wide < 0.98f ) seg.m_flags |= SEG_NO_DASH;
+        if ( wide >= 1.0f ) seg.m_median = way.m_median;
+        // Roadworks close the outer lane of either carriageway.
+        if ( seg.m_blockedLanes )
+            seg.m_blockedLanes = static_cast<uint8_t>( worksSide == 1 ? 1u : 1u << ( seg.m_lanes - 1 ) );
+    }
     if ( m_tour )
     {
         const Crossing xc = crossingAt( s );
@@ -1174,7 +1221,7 @@ float puddleLateral( const Track &track, long index )
     const Segment &seg = track.segment( index );
     const int      lane =
         static_cast<int>( hash64( track.seed() ^ ( static_cast<uint64_t>( index ) * 7717 ) ) % seg.m_lanes );
-    return laneCenter( lane, seg.m_lanes, seg.m_halfWidth ) +
+    return seg.laneX( lane ) +
            ( hashFloat( track.seed() + 3, static_cast<uint64_t>( index ) ) - 0.5f );
 }
 

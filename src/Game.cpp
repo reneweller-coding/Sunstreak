@@ -1297,10 +1297,12 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     if ( choices ) m_track->setTourChoices( *choices );
     m_track->generateTo( startS + ViewDistance + 600.0 );
     const Segment &seg = m_track->segment( static_cast<long>( startS / SegmentLength ) );
+    int            ownFirst = 0, ownLast = 0;
+    seg.ownCarriage( ownFirst, ownLast );
     // Start in the slow lane's neighbour: right of the middle, or left of it where they drive on the left.
     const bool keepLeft = countryInfo( biomeDef( m_track->stageBiome( m_track->stageAt( startS ) ) ).m_country ).m_left;
     m_car.reset( carSpec( m_carIndex ), startS,
-                 laneCenter( keepLeft ? ( seg.m_lanes - 1 ) / 2 : seg.m_lanes / 2, seg.m_lanes, seg.m_halfWidth ),
+                 seg.laneX( ownFirst + ( ownLast - ownFirst + ( keepLeft ? 0 : 1 ) ) / 2 ),
                  *m_track );
     if ( !m_demo )
     {
@@ -2762,13 +2764,22 @@ void Game::step( float h, const CarInput &in )
     // Guard rails.
     const Segment   &seg = track.segment( static_cast<long>( m_car.m_s / SegmentLength ) );
     const TrackFrame f = track.frameAt( m_car.m_s );
-    if ( seg.m_flags & SEG_MEDIAN )
+    if ( seg.m_wide > 0.0f && seg.m_median == MedianE::NONE )
     {
-        // The barrier between a fork's carriageways keeps the car on the side it took.
+        // The road widens to two carriageways: gently over to its own before the barrier begins.
+        const float side = static_cast<float>( seg.m_ownSide );
+        const float from = lerpf( -seg.m_halfWidth, seg.m_medianHalf + m_car.m_spec.m_width * 0.5f, seg.m_wide );
+        if ( m_car.m_x * side < from ) m_car.m_x = side * std::min( from, m_car.m_x * side + 3.5f * h );
+    }
+    if ( ( seg.m_flags & SEG_MEDIAN ) || seg.m_median != MedianE::NONE )
+    {
+        // The barrier between two carriageways keeps the car on its own; a fork's, on the one it took.
         const Fork  fork = track.fork( seg.m_stage );
-        const float side =
-            fork.m_chosen != 0 ? static_cast<float>( fork.m_chosen ) : ( m_car.m_x < 0.0f ? -1.0f : 1.0f );
-        const float wall = 0.3f + m_car.m_spec.m_width * 0.5f;
+        const float side = seg.m_median != MedianE::NONE ? static_cast<float>( seg.m_ownSide )
+                           : fork.m_chosen != 0          ? static_cast<float>( fork.m_chosen )
+                                                         : ( m_car.m_x < 0.0f ? -1.0f : 1.0f );
+        // (An avenue's island reaches to its kerb.)
+        const float wall = ( seg.m_medianHalf > BarrierHalf ? seg.m_medianHalf : 0.3f ) + m_car.m_spec.m_width * 0.5f;
         if ( m_car.m_x * side < wall )
         {
             const float into = -( m_car.m_vx - m_car.m_drift ) * side;
@@ -3038,12 +3049,15 @@ CarInput Game::autopilot( bool assist ) const
     const Track   &track = *m_track;
     const Segment &seg = track.segment( static_cast<long>( m_car.m_s / SegmentLength ) );
     const int      lanes = seg.m_lanes;
-    const int      current = laneOf( m_car.m_x, lanes, seg.m_halfWidth );
+    const int      current = seg.laneAt( m_car.m_x );
     // On a road of two directions the other half belongs to what comes the other way: out there only to overtake, and
     // only with room for it. One lane each way, there is no going around what is slower, so the traffic counts from
     // further off.
+    // A carriageway of its own is a road of one direction.
     int         oncFirst = 0, oncLast = -1;
-    const int   onc = m_traffic.oncomingLanes( track, seg, oncFirst, oncLast );
+    const int   onc = seg.divided() ? 0 : m_traffic.oncomingLanes( track, seg, oncFirst, oncLast );
+    int         ownFirst = 0, ownLast = 0;
+    seg.ownCarriage( ownFirst, ownLast );
     auto        theirs = [&]( int lane ) { return lane >= oncFirst && lane <= oncLast; };
     const float reach = onc > 0 ? 90.0f + 2.0f * m_car.m_speed : 90.0f;
     // How long a pass takes: past whatever is slower ahead in the car's half, one close behind the other, and back in.
@@ -3056,7 +3070,7 @@ CarInput Game::autopilot( bool assist ) const
             if ( c.m_blind ) continue;
             const double gap = c.m_s - m_car.m_s;
             if ( c.m_oncoming || c.m_swim || gap < -6.0 || gap > reach + 200.0 ) continue;
-            if ( !theirs( laneOf( c.m_x, lanes, seg.m_halfWidth ) ) ) ahead.emplace_back( gap, c.m_speed );
+            if ( !theirs( seg.laneAt( c.m_x ) ) ) ahead.emplace_back( gap, c.m_speed );
         }
         std::sort( ahead.begin(), ahead.end() );
         double end = 0.0;
@@ -3092,10 +3106,10 @@ CarInput Game::autopilot( bool assist ) const
                                                                                           : -1;
         if ( fork.m_chosen == 0 && m_car.m_s > fork.m_at - 150.0 ) forkSide = m_car.m_x < 0.0f ? -1 : 1;
     }
-    for ( int lane = 0; lane < lanes; ++lane )
+    for ( int lane = ownFirst; lane <= ownLast; ++lane )
     {
         float cost = std::abs( static_cast<float>( lane - current ) ) * 6.0f +
-                     std::abs( static_cast<float>( lane ) - ( lanes - 1 ) * 0.5f );
+                     std::abs( static_cast<float>( lane ) - static_cast<float>( ownFirst + ownLast ) * 0.5f );
         if ( forkSide != 0 && lanes >= 2 && ( lane * 2 < lanes ) != ( forkSide < 0 ) ) cost += 400.0f;
         for ( long i = 0; i < 30; ++i )
             if ( track.segment( static_cast<long>( m_car.m_s / SegmentLength ) + i ).m_blockedLanes & ( 1u << lane ) )
@@ -3116,12 +3130,12 @@ CarInput Game::autopilot( bool assist ) const
                 if ( theirs( lane ) && gap > -8.0 && gap < static_cast<double>( closing * ( out ? 2.8f : passTime ) ) )
                     cost += 1000.0f;
                 // An overtaker out in the car's half: its lane is taken too until it is back.
-                if ( !theirs( lane ) && laneOf( c.m_x, lanes, seg.m_halfWidth ) == lane && gap > -8.0 &&
+                if ( !theirs( lane ) && seg.laneAt( c.m_x ) == lane && gap > -8.0 &&
                      gap < static_cast<double>( ( std::max( m_car.m_speed, 30.0f ) + c.m_speed ) * 3.5f ) )
                     cost += 1000.0f;
                 continue;
             }
-            const int in = laneOf( c.m_x, lanes, seg.m_halfWidth );
+            const int in = seg.laneAt( c.m_x );
             if ( lane != current && ( in - current ) * ( in - lane ) <= 0 && in != current )
             {
                 // On the way over: a car beside the car, or close ahead and slower, or close behind and faster,
@@ -3138,7 +3152,7 @@ CarInput Game::autopilot( bool assist ) const
         {
             const double gap = r.m_s - m_car.m_s;
             if ( gap < -6.0 || gap > 60.0 || r.m_speed > m_car.m_speed + 2.0f ) continue;
-            if ( laneOf( r.m_x, lanes, seg.m_halfWidth ) == lane )
+            if ( seg.laneAt( r.m_x ) == lane )
                 cost += 90.0f * static_cast<float>( 1.0 - gap / 70.0 );
         }
         if ( cost < bestCost )
@@ -3147,7 +3161,7 @@ CarInput Game::autopilot( bool assist ) const
             best = lane;
         }
     }
-    float targetX = laneCenter( best, lanes, seg.m_halfWidth );
+    float targetX = seg.laneX( best );
     if ( onc > 0 && !theirs( best ) )
     {
         // Back from the other half with something still alongside, or ahead and too close to brake behind it:
@@ -3174,7 +3188,7 @@ CarInput Game::autopilot( bool assist ) const
         {
             if ( c.m_blind ) continue;
             const double ahead = c.m_s - m_car.m_s;
-            if ( !c.m_oncoming || theirs( laneOf( c.m_x, lanes, seg.m_halfWidth ) ) || ahead < 0.0 ) continue;
+            if ( !c.m_oncoming || theirs( seg.laneAt( c.m_x ) ) || ahead < 0.0 ) continue;
             if ( ahead > 4.0 * static_cast<double>( std::max( 0.0f, m_car.m_speed ) + c.m_speed ) ) continue;
             const float line = assist ? m_car.m_x : targetX;   // with the assists the hands steer
             if ( std::abs( c.m_x - line ) > 0.5f * ( c.m_width + m_car.m_spec.m_width ) + 0.6f ) continue;
@@ -3313,9 +3327,8 @@ void Game::handleEvents()
             m_records.m_overtakesAll += m_ev.m_overtakes;
             // On a road of two directions with traffic the other way, past it through the other half: worth more.
             int        first = 0, last = -1;
-            const bool twoWay =
-                m_traffic.oncomingLanes( *m_track, m_track->segment( static_cast<long>( m_car.m_s / SegmentLength ) ),
-                                         first, last ) > 0;
+            const Segment &road = m_track->segment( static_cast<long>( m_car.m_s / SegmentLength ) );
+            const bool     twoWay = !road.divided() && m_traffic.oncomingLanes( *m_track, road, first, last ) > 0;
             const double risk = !twoWay ? 1.0 : m_traffic.m_oncoming >= 3 ? 2.0 : m_traffic.m_oncoming == 2 ? 1.5 : 1.25;
             m_score += 100.0 * risk * m_combo * m_ev.m_overtakes;
         }

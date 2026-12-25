@@ -121,6 +121,15 @@ const CustomsData &customs()
                         post = postStyle( static_cast<uint8_t>( scheme ), static_cast<uint8_t>( body ) );
                 }
                 const std::string &key = head[0];
+                // motorway LANES, avenue LANES (of each carriageway); barrier KIND, island KIND
+                static const char *const medians[] = { "-",    "STEEL", "CONCRETE", "HEDGE", "CABLE",
+                                                       "KERB", "LAWN",  "PALMS",    "TREES", "FENCE" };
+                int                      median = 0;
+                if ( ( key == "barrier" || key == "island" ) && head.size() == 2 )
+                    for ( int k = 1; k < static_cast<int>( MedianE::COUNT ); ++k )
+                        if ( head[1] == medians[k] ) median = k;
+                const bool   divided = ( key == "motorway" || key == "avenue" ) && head.size() == 2 &&
+                                       ( head[1] == "2" || head[1] == "3" );
                 const float        value = head.size() > 1 ? std::strtof( head[1].c_str(), nullptr ) : 0.0f;
                 const bool         flag = ( key == "mph" || key == "board" || key == "tolls" || key == "cameras" ||
                                             key == "shoulders" || key == "studs" ) &&
@@ -130,7 +139,7 @@ const CustomsData &customs()
                                     value > 0.0f && ( head.size() == 2 || ( key == "concrete" && head.size() == 3 ) );
                 const bool figure = ( key == "waters" || key == "plastic" ) && head.size() == 2;   // 0 is a figure
                 const bool kerbs = key == "kerbs" && head.size() == 3 && head[1].size() == 6 && head[2].size() == 6;
-                if ( !flag && !number && !figure && !kerbs && style < 0 && lamp < 0 && post < 0 )
+                if ( !flag && !number && !figure && !kerbs && style < 0 && lamp < 0 && post < 0 && !divided && !median )
                 {
                     ++g_roadErrors;
                     continue;
@@ -164,6 +173,13 @@ const CustomsData &customs()
                     if ( key == "waters" ) c.m_waterPollution = value;
                     if ( key == "plastic" ) c.m_plastic = value;
                     if ( style >= 0 ) c.m_styles = static_cast<uint8_t>( c.m_styles | ( 1u << style ) );
+                    if ( key == "barrier" ) c.m_barrier = static_cast<MedianE>( median );
+                    if ( key == "island" ) c.m_island = static_cast<MedianE>( median );
+                    if ( divided )
+                    {
+                        c.m_road = key == "motorway" ? RoadE::MOTORWAY : RoadE::AVENUE;
+                        c.m_carriage = head[1][0] - '0';
+                    }
                     if ( key == "concrete" )
                     {
                         c.m_concrete = value / 100.0f;
@@ -768,6 +784,13 @@ void applyRoadCustoms( std::vector<BiomeDef> &table )
         d.m_wear = d.m_unpaved ? 0.0f : clampf( ( 5.0f - c.m_quality ) / 2.8f, 0.0f, 1.0f );
         if ( d.m_gravel < 0.0f ) d.m_gravel = town || d.m_unpaved || broadRoad( d ) ? 0.0f : c.m_gravel;
         d.m_studs = c.m_studs && !d.m_unpaved;
+        // Two carriageways: on asphalt, and where no pass, canyon or rock wall holds the road narrow.
+        if ( c.m_road != RoadE::PLAIN && !d.m_unpaved && !d.m_cobbles && !d.m_hairpins && !hasRelief( d ) )
+        {
+            d.m_road = c.m_road;
+            d.m_carriage = c.m_carriage;
+            d.m_median = c.m_road == RoadE::MOTORWAY ? c.m_barrier : c.m_island;
+        }
         // Concrete for some of the country's places, the same ones every time.
         const int lanes = std::max( 2, c.m_concreteLanes );
         if ( !d.m_unpaved && !d.m_cobbles && d.m_lanes >= lanes &&

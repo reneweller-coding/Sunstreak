@@ -95,6 +95,21 @@ struct Fork
     int    m_chosen = 0;               ///< -1 left, +1 right, 0 not yet
 };
 
+constexpr double DividedRamp = 300.0;   ///< a road widens to two carriageways over this length, and narrows again
+constexpr float  BarrierHalf = 0.8f;    ///< half the strip between a motorway's two carriageways (m)
+constexpr float  IslandHalf = 1.5f;     ///< half the island between an avenue's (m)
+
+/** @brief Where a stage's road runs in two carriageways: a motorway or a city's avenue. */
+struct Divided
+{
+    double  m_from = 0.0;                ///< the road begins to widen here
+    double  m_to = 0.0;                  ///< and is narrow again here (not after m_from: the stage has no such stretch)
+    int     m_carriage = 0;              ///< lanes of each carriageway
+    int     m_side = 1;                  ///< the side of the road the car's own carriageway is on: 1 right, -1 left
+    MedianE m_median = MedianE::NONE;    ///< what stands between them
+    float   m_half = 0.0f;               ///< half the strip it stands on (m)
+};
+
 /** @brief What the Track Lab (and a race) asks of the generator; -1 leaves a value to the biomes. */
 constexpr int SceneryMixed = -1;   ///< TrackParams::m_biome: every stage another biome, all of them shuffled
 constexpr int SceneryWorld = -2;   ///< TrackParams::m_biome: the world tour, stage after stage along the route
@@ -140,6 +155,66 @@ struct Segment
     uint8_t m_hairpin = 0;     ///< the number on the board of the hairpin that begins here (0: none)
     int8_t m_gallery = 0;   ///< under an avalanche gallery: the side its back wall stands on (-1 left, 1 right; 0 none)
     float  m_runway = 0.0f;   ///< beside a landing plane's runway: how flat its land lies, signed by its side (-1..1)
+    float   m_wide = 0.0f;    ///< 0..1 how far the road has widened to two carriageways (0: one road)
+    int8_t  m_ownSide = 1;    ///< the side of the car's own carriageway there: 1 right, -1 left
+    float   m_medianHalf = 0.0f;        ///< half the strip between them (m; 0 on one road)
+    MedianE m_median = MedianE::NONE;   ///< what stands on it (none before the carriageways have parted)
+
+    /**
+     * @brief Whether the road runs in two carriageways here, the other one for what comes the other way.
+     * @return true if so
+     */
+    bool divided() const { return m_wide > 0.5f; }
+
+    /**
+     * @brief The lanes of the car's own carriageway, or all of an undivided road.
+     * @param[out] first  the first
+     * @param[out] last   the last
+     */
+    void ownCarriage( int &first, int &last ) const
+    {
+        first = divided() && m_ownSide > 0 ? m_lanes / 2 : 0;
+        last = divided() && m_ownSide < 0 ? m_lanes / 2 - 1 : m_lanes - 1;
+    }
+
+    /**
+     * @brief How wide its lanes are.
+     * @return metres
+     */
+    float laneWidth() const { return 2.0f * ( m_halfWidth - gap() ) / static_cast<float>( m_lanes ); }
+
+    /**
+     * @brief The centre of a lane.
+     * @param[in] lane  the lane (0 leftmost)
+     * @return its lateral offset
+     */
+    float laneX( int lane ) const
+    {
+        const float x = -m_halfWidth + ( static_cast<float>( lane ) + 0.5f ) * laneWidth();
+        return divided() && lane * 2 >= m_lanes ? x + 2.0f * gap() : x;
+    }
+
+    /**
+     * @brief The lane a lateral offset lies in.
+     * @param[in] x  the offset
+     * @return the lane, clamped to the road (on the strip between two carriageways the lane beside it)
+     */
+    int laneAt( float x ) const
+    {
+        if ( !divided() )
+            return std::clamp( static_cast<int>( std::floor( ( x + m_halfWidth ) / laneWidth() ) ), 0, m_lanes - 1 );
+        const int   half = m_lanes / 2;
+        const float beyond = std::max( 0.0f, std::abs( x ) - gap() ) / laneWidth();   // lanes out from the strip
+        const int   k = std::min( half - 1, static_cast<int>( beyond ) );
+        return x < 0.0f ? half - 1 - k : half + k;
+    }
+
+private:
+    /**
+     * @brief Half the strip between two carriageways where the lanes keep clear of it.
+     * @return metres (0: one road)
+     */
+    float gap() const { return divided() ? m_medianHalf : 0.0f; }
 };
 
 /**
@@ -355,6 +430,14 @@ public:
      * @return the fork (m_exists false outside the world tour and where the route goes on alone)
      */
     Fork fork( int stage ) const;
+
+    /**
+     * @brief Where the road of a stage runs in two carriageways with a barrier or an island between them: on motorways
+     *        and avenues, clear of the forks, the seas and the borders to other roads.
+     * @param[in] stage  the stage
+     * @return the stretch
+     */
+    Divided divided( int stage ) const;
 
     /**
      * @brief Takes one carriageway of a fork; the stages after it follow.

@@ -55,6 +55,14 @@
 #   plastic N | ...      how much plastic its rivers carry to the sea, 0..100 (by country; a place's own "plastic"
 #                        step comes first): from 35 flotsam floats by the shore of its inland water and at its towns'
 #                        harbours, more of it up to 85; the open sea away from towns has none
+# Where the road runs in two carriageways, the other one for what comes the other way:
+#   motorway LANES | ...   a motorway of LANES lanes each way (2 or 3) with a barrier between them: nobody on foot,
+#                        no villages, no side roads
+#   avenue LANES | ...   a great city street of LANES lanes each way with an island between them
+#   barrier KIND | ...   what stands between the carriageways of a country's motorways: STEEL (guard rails back to back,
+#                        without a line), CONCRETE (a wall), HEDGE (guard rails with oleanders between them), CABLE
+#   island KIND | ...    and of its avenues: KERB (a raised island with painted kerbs, without a line), LAWN, PALMS,
+#                        TREES, FENCE (a metal railing), CONCRETE
 # Places without a country keep the racing kerbs, and so do the places that paint their own.
 
 mph | USA, ALASKA, HAWAII, ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND, LIBERIA, BAHAMAS
@@ -667,3 +675,11 @@ plastic 50 | region:USA/VERMONT, MAINE, MONTANA, WYOMING, IDAHO, NORTH DAKOTA, S
 plastic 70 | region:BRAZIL/SANTA CATARINA, PARANA, FEDERAL DISTRICT, MATO GROSSO DO SUL
 plastic 65 | region:INDONESIA/WEST PAPUA, HIGHLAND PAPUA
 plastic 25 | region:ITALY/TRENTINO, AOSTA VALLEY
+
+motorway 3 | place:AUTOBAHN, place:LA_FREEWAY
+motorway 2 | place:EMILIA
+avenue 2 | place:PARIS, place:BANGKOK
+barrier CONCRETE | USA, GERMANY
+barrier HEDGE | ITALY
+island TREES | FRANCE
+island PALMS | THAILAND

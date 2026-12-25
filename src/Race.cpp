@@ -94,7 +94,7 @@ void Race::grid( const Track &track, PlayerCar &player, float pace )
         r.m_driver = order[place];
         slot( place, r.m_s, r.m_x );
         const Segment &seg = track.segment( static_cast<long>( r.m_s / SegmentLength ) );
-        r.m_lane = laneOf( r.m_x, seg.m_lanes, seg.m_halfWidth );
+        r.m_lane = seg.laneAt( r.m_x );
         r.m_launch = m_rng.range( 0.1f, 0.6f );
         m_rivals.push_back( r );
     }
@@ -149,7 +149,7 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
                 {
                     const int   l = r.m_lane + ( m_rng.chance( 0.5f ) ? -1 : 1 );
                     bool        free = l >= 0 && l < lanes;
-                    const float lx = free ? laneCenter( l, lanes, seg.m_halfWidth ) : 0.0f;
+                    const float lx = free ? seg.laneX( l ) : 0.0f;
                     for ( const Rival &o : m_rivals )
                         if ( free && &o != &r && std::abs( o.m_s - r.m_s ) < 14.0 && std::abs( o.m_x - lx ) < 1.6f )
                             free = false;
@@ -172,7 +172,7 @@ void Race::update( float dt, float raceTime, const Track &track, PlayerCar &play
                 dt;
         else
             r.m_speed = approach( r.m_speed, std::max( 0.0f, target ), started ? 2.2f : 10.0f, dt );
-        const float laneX = laneCenter( r.m_lane, lanes, seg.m_halfWidth );
+        const float laneX = seg.laneX( r.m_lane );
         r.m_vx = clampf( ( laneX - r.m_x ) * 1.5f, -3.5f, 3.5f );
         r.m_x += r.m_vx * dt;
         r.m_yaw = std::atan2( r.m_vx, std::max( r.m_speed, 6.0f ) );

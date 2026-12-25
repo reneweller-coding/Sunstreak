@@ -995,6 +995,30 @@ struct PlaceIs
     bool m_park = false;  ///< a national park ("park"): wild land, whatever its country farms
 };
 
+/** @brief What kind of road a place's is (data/roads.txt: "motorway", "avenue"). */
+enum class RoadE : uint8_t
+{
+    PLAIN,      ///< one road, its two directions side by side
+    MOTORWAY,   ///< two carriageways with a barrier between them, out in the country or through a city, nobody on foot
+    AVENUE,     ///< a great street of two carriageways with an island between them
+};
+
+/** @brief What stands between the two carriageways of a divided road (data/roads.txt: "barrier", "island"). */
+enum class MedianE : uint8_t
+{
+    NONE,       ///< nothing: the road is not divided here
+    STEEL,      ///< steel guard rails on posts, back to back
+    CONCRETE,   ///< a concrete wall
+    HEDGE,      ///< guard rails with a hedge or oleanders between them
+    CABLE,      ///< steel cables on slim posts
+    KERB,       ///< a raised island with painted kerbs
+    LAWN,       ///< a raised island with grass and flowers
+    PALMS,      ///< a raised island with palms
+    TREES,      ///< a raised island with trees
+    FENCE,      ///< a metal railing
+    COUNT       ///< number of kinds
+};
+
 /** @brief A biome: its look and the style of its roads. */
 struct BiomeDef
 {
@@ -1010,7 +1034,10 @@ struct BiomeDef
     float                 m_curviness;                ///< 0..1 how often the road bends
     float                 m_sharpness;                ///< 0..1 how tight the bends are
     float                 m_hilliness;                ///< 0..1 how much it climbs and falls
-    int                   m_lanes;                    ///< lanes in one direction
+    int                   m_lanes;                    ///< lanes of its road, both directions together
+    RoadE                 m_road = RoadE::PLAIN;      ///< its kind: a motorway or an avenue is divided for most of a stage
+    MedianE               m_median = MedianE::NONE;   ///< what stands between the carriageways of a divided one
+    int                   m_carriage = 0;             ///< and the lanes of each (2 or 3)
     float                 m_traffic;                  ///< traffic density factor
     bool                  m_railLeft;                 ///< guard rail on the left
     bool                  m_railRight;                ///< and on the right

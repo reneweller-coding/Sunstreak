@@ -209,7 +209,10 @@ public:
     /** @brief Drops every chunk and lets the worker forget its track (call before a new track). */
     void clear();
 
-    /** @brief How many chunks the worker has baked: with passed(), to know that it has let go of what it was reading. */
+    /**
+     * @brief How many chunks the worker has baked: with passed(), to know that it has let go of what it was reading.
+     * @return the count
+     */
     uint64_t rounds()
     {
         const std::lock_guard<std::mutex> lock( m_mutex );

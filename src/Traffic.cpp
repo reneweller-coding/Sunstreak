@@ -516,8 +516,8 @@ void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
         c.m_yaw += clampf( err, -0.7f * dt, 0.7f * dt );
         c.m_speed = std::min( std::max( 0.0f, c.m_speed ) + 1.2f * dt, std::max( 4.0f, c.m_cruise * 0.5f ) );
         c.m_s += static_cast<double>( dir * c.m_speed * std::cos( err ) * dt );
-        const int   lane = laneOf( c.m_x, seg.m_lanes, seg.m_halfWidth );
-        const float dx = laneCenter( lane, seg.m_lanes, seg.m_halfWidth ) - c.m_x;
+        const int   lane = seg.laneAt( c.m_x );
+        const float dx = seg.laneX( lane ) - c.m_x;
         c.m_vx = clampf( dx, -1.2f, 1.2f ) * std::min( 1.0f, c.m_speed / 3.0f );
         c.m_x += c.m_vx * dt;
         if ( std::abs( err ) < 0.05f && std::abs( dx ) < 0.5f )
@@ -528,7 +528,7 @@ void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
             c.m_lanes = static_cast<uint8_t>( seg.m_lanes );
         }
     }
-    c.m_lane = std::abs( c.m_x ) < seg.m_halfWidth + 0.3f ? laneOf( c.m_x, seg.m_lanes, seg.m_halfWidth ) : -1;
+    c.m_lane = std::abs( c.m_x ) < seg.m_halfWidth + 0.3f ? seg.laneAt( c.m_x ) : -1;
     c.m_braking = false;
     if ( c.m_hitTimer > 0.0f ) c.m_hitTimer -= dt;
 }
@@ -783,7 +783,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
     if ( model < 0 ) return;
     std::erase_if( m_cars, [&]( const TrafficCar &c )
                    { return c.m_s > player.m_s - 20.0 && c.m_s < player.m_s + 250.0; } );
-    const int           lane = laneOf( player.m_x, seg.m_lanes, seg.m_halfWidth );
+    const int           lane = seg.laneAt( player.m_x );
     static const float  Across[5] = { 0.0f, -0.8f, 0.8f, -0.35f, 0.45f };
     static const float  Ahead[5] = { 0.0f, 2.5f, 3.5f, 6.0f, 8.5f };
     for ( int k = 0; k < ( kind == 0 ? 5 : 1 ); ++k )
@@ -796,7 +796,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
         c.m_s = player.m_s + 60.0 + static_cast<double>( kind == 0 ? Ahead[k] : 0.0f );
         c.m_x = player.m_x + ( kind == 0 ? Across[k] : 0.0f );
         c.m_lane = lane;
-        c.m_xOff = c.m_x - laneCenter( lane, seg.m_lanes, seg.m_halfWidth );
+        c.m_xOff = c.m_x - seg.laneX( lane );
         c.m_speed = c.m_cruise = kind == 3 ? 12.0f : 7.0f;
         c.m_swarm = kind == 0;
         c.m_blind = true;
@@ -823,11 +823,14 @@ int Traffic::oncomingLanes( const Track &track, const Segment &seg, int &first, 
     first = 0;
     last = -1;
     const int lanes = seg.m_lanes;
-    if ( !m_oncoming || lanes < 2 || lanes % 2 != 0 || ( seg.m_flags & ( SEG_FORK | SEG_MEDIAN ) ) ) return 0;
-    const bool left = countryInfo( biomeDef( track.stageBiome( seg.m_stage ) ).m_country ).m_left;
-    first = left ? lanes / 2 : 0;
-    last = first + lanes / 2 - 1;
-    return lanes / 2;
+    if ( lanes < 2 || ( seg.m_flags & ( SEG_FORK | SEG_MEDIAN ) ) ) return 0;
+    if ( !m_oncoming && !seg.divided() ) return 0;   // behind a barrier it comes in any case
+    const bool left = seg.divided() ? seg.m_ownSide < 0
+                                    : countryInfo( biomeDef( track.stageBiome( seg.m_stage ) ).m_country ).m_left;
+    const int  theirs = lanes / 2;   // of three lanes one
+    first = left ? lanes - theirs : 0;
+    last = first + theirs - 1;
+    return theirs;
 }
 
 bool Traffic::twoWay( const Track &track, double from, double to ) const
@@ -1216,14 +1219,14 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         const int own = seg.m_lanes - oncomingLanes( track, seg, oncFirst, oncLast );
         const int ownFirst = oncFirst == 0 ? oncLast + 1 : 0;
         // Light: as many as before in each lane; denser: the player's own half fuller, and more to overtake.
-        const float share = static_cast<float>( seg.m_lanes ) / static_cast<float>( own );
+        const float share = seg.divided() ? 1.0f : static_cast<float>( seg.m_lanes ) / static_cast<float>( own );
         m_spawnThin = 1.0f + ( share - 1.0f ) * ( m_oncoming >= 3 ? 0.3f : m_oncoming == 2 ? 0.6f : 1.0f );
         int lane = ownFirst + m_rng.rangeInt( 0, own - 1 );
         for ( int tries = 0; tries < own && laneClosedAhead( track, c.m_s - 40.0, lane, 80.0 ); ++tries )
             lane = ownFirst + ( lane - ownFirst + 1 ) % own;
         if ( laneClosedAhead( track, c.m_s - 40.0, lane, 80.0 ) || !laneFree( lane, c.m_s, nullptr ) ) continue;
         c.m_lane = lane;
-        c.m_x = laneCenter( lane, seg.m_lanes, seg.m_halfWidth );
+        c.m_x = seg.laneX( lane );
         c.m_plate = static_cast<uint32_t>( hash64( static_cast<uint64_t>( c.m_s * 64.0 ) ) );
         c.m_plateAt = spawnId;
         int swarm = 0;
@@ -1303,7 +1306,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         c.m_swarm = true;
         c.m_kerb = true;
         c.m_xOff = ( keepLeft ? -1.0f : 1.0f ) * room * m_rng.range( 0.5f, 1.0f );
-        c.m_x = laneCenter( kerb, seg.m_lanes, seg.m_halfWidth ) + c.m_xOff;
+        c.m_x = seg.laneX( kerb ) + c.m_xOff;
         c.m_cruise = m_rng.range( 11.0f, 17.0f );
         c.m_speed = c.m_cruise;
         c.m_weave = m_rng.range( 0.0f, Tau );
@@ -1313,7 +1316,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     }
     // What comes the other way on a road of two directions: a stream of its own, which comes along whether the player
     // drives or stands. Only where its whole way to the player and past is such a road.
-    if ( m_oncoming && m_density > 0.0f )
+    if ( m_density > 0.0f )
     {
         m_oncomingDue -= static_cast<double>( ( std::max( 0.0f, player.m_speed ) + 22.0f ) * dt );
         const double at = player.m_s + m_oncomingAhead;
@@ -1326,7 +1329,11 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             int            first = 0, last = -1;
             if ( twoWay( track, player.m_s - 150.0, at + 80.0 ) && oncomingLanes( track, seg, first, last ) > 0 )
             {
-                const float spacing = m_oncoming >= 3 ? 0.45f : m_oncoming == 2 ? 0.75f : 1.3f;
+                // (On a carriageway of its own it is only seen, and there are more lanes of it.)
+                const float spacing = seg.divided()     ? 0.8f / static_cast<float>( last - first + 1 )
+                                      : m_oncoming >= 3 ? 0.45f
+                                      : m_oncoming == 2 ? 0.75f
+                                                        : 1.3f;
                 m_oncomingDue = static_cast<double>( lerpf( 1000.0f, 380.0f, std::min( 1.0f, density / 1.8f ) ) *
                                                      m_rngOncoming.range( 0.4f, 1.6f ) * spacing );
                 // One, or a few behind each other.
@@ -1344,7 +1351,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     c.m_s = s;
                     s += static_cast<double>( vm.m_length + m_rngOncoming.range( 12.0f, 30.0f ) );
                     c.m_lane = lane;
-                    c.m_x = laneCenter( lane, seg.m_lanes, seg.m_halfWidth );
+                    c.m_x = seg.laneX( lane );
                     c.m_length = vm.m_length;
                     c.m_width = vm.m_width;
                     c.m_cruise =
@@ -1357,7 +1364,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     c.m_plateAt = spawnId;
                     // Dense traffic: now and then the last of a few is in a hurry and overtakes the others, out in
                     // the player's half while the way is clear there (below).
-                    if ( m_oncoming >= 3 && k == count - 1 && k > 0 && ( test || m_rngOncoming.chance( 0.45f ) ) )
+                    if ( m_oncoming >= 3 && !seg.divided() && k == count - 1 && k > 0 && ( test || m_rngOncoming.chance( 0.45f ) ) )
                     {
                         c.m_overtake = 1;
                         c.m_cruise = std::max( c.m_cruise, m_cars.back().m_cruise + 9.0f );
@@ -1400,7 +1407,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             int first = 0, last = -1;
             oncomingLanes( track, seg, first, last );
             c.m_lane = last < first ? ( keepLeft ? seg.m_lanes - 1 : 0 ) : first == 0 ? last + 1 : first - 1;
-            c.m_x = laneCenter( c.m_lane, seg.m_lanes, seg.m_halfWidth );
+            c.m_x = seg.laneX( c.m_lane );
             c.m_cruise = cruise;
             c.m_speed = cruise;
             c.m_passed = behind;
@@ -1480,7 +1487,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             c.m_s += static_cast<double>( c.m_speed ) * dt;
             c.m_x += c.m_shove * dt;
             c.m_shove -= clampf( c.m_shove, -SlideFriction * dt, SlideFriction * dt );
-            c.m_lane = std::abs( c.m_x ) < seg.m_halfWidth + 0.8f ? laneOf( c.m_x, lanes, seg.m_halfWidth ) : -1;
+            c.m_lane = std::abs( c.m_x ) < seg.m_halfWidth + 0.8f ? seg.laneAt( c.m_x ) : -1;
             if ( c.m_hitTimer > 0.0f ) c.m_hitTimer -= dt;
             continue;
         }
@@ -1492,7 +1499,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         // The road gained or lost lanes (a fork widening or narrowing it): the lane is where the car is, not its number.
         if ( c.m_lanes != lanes )
         {
-            if ( c.m_lanes != 0 ) c.m_lane = laneOf( c.m_x, lanes, seg.m_halfWidth );
+            if ( c.m_lanes != 0 ) c.m_lane = seg.laneAt( c.m_x );
             c.m_lanes = static_cast<uint8_t>( lanes );
         }
         if ( c.m_lane >= lanes ) c.m_lane = lanes - 1;
@@ -1548,7 +1555,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         // A fork's two carriageways (from where the road widens for them): no changing to the other one. Nor to the
         // other half of a road of two directions.
         const bool median =
-            ( seg.m_flags & SEG_MEDIAN ) || ( ( seg.m_flags & SEG_FORK ) && lanes >= 4 && lanes % 2 == 0 );
+            seg.divided() || ( seg.m_flags & SEG_MEDIAN ) || ( ( seg.m_flags & SEG_FORK ) && lanes >= 4 && lanes % 2 == 0 );
         auto sameSide = [&]( int l ) { return !median || ( l * 2 < lanes ) == ( c.m_lane * 2 < lanes ); };
         auto ownLane = [&]( int l ) { return l >= lo && l <= hi && sameSide( l ); };
         // A look in the mirror first: no moving over in front of the player coming up fast in that lane, nor beside
@@ -1556,7 +1563,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         const float laneW = 2.0f * seg.m_halfWidth / static_cast<float>( lanes );
         auto        mirror = [&]( int l )
         {
-            if ( std::abs( player.m_x - laneCenter( l, lanes, seg.m_halfWidth ) ) >
+            if ( std::abs( player.m_x - seg.laneX( l ) ) >
                  0.5f * ( laneW + player.m_spec.m_width ) )
                 return true;
             const double ds = ( player.m_s - c.m_s ) * dir;   // the player ahead of it (> 0) or behind
@@ -1627,7 +1634,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             float meet = 1e9f;
             auto  coming = [&]( double s, float x, float speed )
             {
-                if ( std::abs( x - laneCenter( outLane, lanes, seg.m_halfWidth ) ) > laneW2 + 1.0f ) return;
+                if ( std::abs( x - seg.laneX( outLane ) ) > laneW2 + 1.0f ) return;
                 const double g = c.m_s - s;
                 if ( g > -20.0 ) meet = std::min( meet, static_cast<float>( g ) / std::max( 5.0f, c.m_speed + speed ) );
             };
@@ -1761,7 +1768,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         float round = 1e9f;   // where it steers to get round
         if ( !hazards.empty() && !c.m_blind )
         {
-            const float   mine = laneCenter( c.m_lane, lanes, seg.m_halfWidth ) + c.m_xOff;
+            const float   mine = seg.laneX( c.m_lane ) + c.m_xOff;
             const Hazard *near = nullptr;
             double        nearGap = 1e9;
             bool          blocked = false;   // something lies in the lane it steers for
@@ -1795,7 +1802,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     if ( !blocked || other || l < 0 || l >= lanes || !ownLane( l ) || closedAhead( l, 80.0 ) ||
                          !roomIn( l ) )
                         continue;
-                    const float x = laneCenter( l, lanes, seg.m_halfWidth ) + c.m_xOff;
+                    const float x = seg.laneX( l ) + c.m_xOff;
                     auto        taken = [&]( const Hazard &h )
                     { return seen( h ) && std::abs( h.m_x - x ) < h.m_halfW + c.m_width * 0.5f + 0.35f; };
                     if ( std::any_of( hazards.begin(), hazards.end(), taken ) ) continue;
@@ -1805,8 +1812,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 if ( blocked && !other )
                 {
                     // Round it within its half (a wheel over the middle at most).
-                    const float low = laneCenter( lo, lanes, seg.m_halfWidth ) - laneW * 0.5f;
-                    const float high = laneCenter( hi, lanes, seg.m_halfWidth ) + laneW * 0.5f;
+                    const float low = seg.laneX( lo ) - laneW * 0.5f;
+                    const float high = seg.laneX( hi ) + laneW * 0.5f;
                     const float side = c.m_x >= near->m_x ? 1.0f : -1.0f;
                     for ( float s : { side, -side } )
                     {
@@ -1852,7 +1859,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         if ( c.m_signalWait > 0.0f ) c.m_signalWait -= dt;
         const int laneNow = c.m_signalWait > 0.0f ? std::clamp( c.m_laneFrom, 0, lanes - 1 ) : c.m_lane;
-        float     target = laneCenter( laneNow, lanes, seg.m_halfWidth ) + c.m_xOff;
+        float     target = seg.laneX( laneNow ) + c.m_xOff;
         if ( c.m_chaos ) target += std::sin( m_clock * 0.3f + c.m_weave ) * ( c.m_swarm ? 0.4f : 0.75f );
         target = clampf( target, -seg.m_halfWidth + c.m_width * 0.5f, seg.m_halfWidth - c.m_width * 0.5f );
         const float edge = seg.m_halfWidth - c.m_width * 0.5f + 0.5f;   // as far out as the verge allows

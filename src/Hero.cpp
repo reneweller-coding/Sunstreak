@@ -83,7 +83,7 @@ void LocalHero::startThief( const Track &track, const PlayerCar &player, double 
     const Segment &seg = track.segment( static_cast<long>( ( player.m_s + 120.0 ) / SegmentLength ) );
     m_lane = static_cast<int>( ( h >> 16 ) % static_cast<uint64_t>( std::max( 1, static_cast<int>( seg.m_lanes ) ) ) );
     m_s = player.m_s + 120.0;
-    m_x = laneCenter( m_lane, seg.m_lanes, seg.m_halfWidth );
+    m_x = seg.laneX( m_lane );
     m_speed = std::max( player.m_speed, 25.0f );
     m_start = player.m_s;
     m_goal = goal;
@@ -119,10 +119,10 @@ void LocalHero::update( float dt, const Track &track, PlayerCar &player, const T
             m_heroFirst = false;
             // Behind the car in the lane beside it, a little faster.
             const Segment &seg = track.segment( static_cast<long>( player.m_s / SegmentLength ) );
-            const int      mine = laneOf( player.m_x, seg.m_lanes, seg.m_halfWidth );
+            const int      mine = seg.laneAt( player.m_x );
             m_lane = seg.m_lanes < 2 ? mine : mine > 0 ? mine - 1 : mine + 1;
             m_s = player.m_s - 70.0;
-            m_x = laneCenter( m_lane, seg.m_lanes, seg.m_halfWidth );
+            m_x = seg.laneX( m_lane );
             m_speed = player.m_speed + 6.0f;
             break;
         }
@@ -143,7 +143,7 @@ void LocalHero::update( float dt, const Track &track, PlayerCar &player, const T
         {
             const double g = c.m_s - m_s;
             if ( c.m_oncoming && g > -10.0 && g < static_cast<double>( seconds * ( m_speed + c.m_speed ) ) &&
-                 laneOf( c.m_x, lanes, seg.m_halfWidth ) == lane )
+                 seg.laneAt( c.m_x ) == lane )
                 return true;
         }
         return false;
@@ -208,7 +208,7 @@ void LocalHero::update( float dt, const Track &track, PlayerCar &player, const T
         {
             const int l = m_lane + d;
             if ( l < 0 || l >= lanes || coming( l, 5.0f ) ) continue;
-            const float lx = laneCenter( l, lanes, seg.m_halfWidth );
+            const float lx = seg.laneX( l );
             bool        free = !( std::abs( player.m_s - m_s ) < 14.0 && std::abs( player.m_x - lx ) < 1.7f );
             for ( const TrafficCar &c : traffic.m_cars )
                 if ( free && !c.m_swim && std::abs( c.m_s - m_s ) < 16.0 + c.m_length && std::abs( c.m_x - lx ) < 1.7f )
@@ -230,7 +230,7 @@ void LocalHero::update( float dt, const Track &track, PlayerCar &player, const T
             ( 10.0f * spec.m_accel * std::max( 0.15f, 1.0f - m_speed / ( spec.m_topSpeed * 1.05f ) ) + 0.5f ) * dt;
     else
         m_speed = approach( m_speed, std::max( 0.0f, target ), 2.2f, dt );
-    const float vx = clampf( ( laneCenter( m_lane, lanes, seg.m_halfWidth ) - m_x ) * 1.5f, -3.5f, 3.5f );
+    const float vx = clampf( ( seg.laneX( m_lane ) - m_x ) * 1.5f, -3.5f, 3.5f );
     m_x += vx * dt;
     m_yaw = std::atan2( vx, std::max( m_speed, 6.0f ) );
     m_s += static_cast<double>( m_speed ) * dt;

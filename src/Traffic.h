@@ -282,7 +282,7 @@ public:
      * @param[in]  seg    the stretch
      * @param[out] first  the first of them (0 leftmost)
      * @param[out] last   the last of them (before the first if there are none)
-     * @return how many (0: a road of one direction, or oncoming traffic is off)
+     * @return how many (0: a road of one direction, or oncoming traffic is off; a divided road always has it)
      */
     int oncomingLanes( const Track &track, const Segment &seg, int &first, int &last ) const;
 

@@ -213,7 +213,10 @@ public:
     /** @brief A new stage begins: what nobody asked for during the last two is taken out (main thread). */
     void nextStage();
 
-    /** @brief Whether shapes were taken out and not yet freed. */
+    /**
+     * @brief Whether shapes were taken out and not yet freed.
+     * @return true if so
+     */
     bool retired() const { return !m_retired.empty(); }
 
     /**
@@ -479,7 +482,10 @@ public:
      */
     void dropOld( size_t most, bool shapes );
 
-    /** @brief Whether data shapes wait to be freed. */
+    /**
+     * @brief Whether data shapes wait to be freed.
+     * @return true if so
+     */
     bool shapesRetired() const { return m_shapeCache.retired(); }
 
     /** @brief Stops the building: what is queued is dropped and what is being built finished (before reloadData()). */

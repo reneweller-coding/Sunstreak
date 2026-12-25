@@ -38,6 +38,10 @@ struct RoadCustoms
     float   m_plastic = -1.0f;          ///< how much plastic its rivers carry to the sea, 0..100 (-1: not known)
     uint8_t m_lamp = 0;                ///< the light of its street lamps (Lamp* below)
     uint8_t m_post = 0;                ///< its delineator posts (Post* below)
+    RoadE   m_road = RoadE::PLAIN;           ///< a divided road, and its kind
+    int     m_carriage = 0;                  ///< the lanes of each of its carriageways
+    MedianE m_barrier = MedianE::STEEL;      ///< what parts the country's motorways
+    MedianE m_island = MedianE::KERB;        ///< and its avenues
 };
 
 // Delineator posts: a reflector scheme (the colours a post shows to the traffic of its own side and to the traffic

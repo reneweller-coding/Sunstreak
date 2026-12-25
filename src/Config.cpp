@@ -181,7 +181,9 @@ bool loadSettings( Settings &settings )
                 settings.m_brakeAssist = val == "1";
             else if ( key == "drift" )
                 settings.m_drift = std::clamp( std::stoi( val ), 0, 2 );
-            else if ( key == "oncoming" )
+            else if ( key == "oncoming_traffic" )
+                settings.m_oncoming = std::clamp( std::stoi( val ), 0, 3 );
+            else if ( key == "oncoming" && std::stoi( val ) > 0 )   // up to 1.4.0, off unless switched on: now it is on
                 settings.m_oncoming = std::clamp( std::stoi( val ), 0, 3 );
             else if ( key == "pedestrians" )
                 settings.m_pedestrians = std::clamp( std::stoi( val ), 0, 2 );
@@ -250,7 +252,7 @@ bool saveSettings( const Settings &settings )
     out << "steer_assist=" << settings.m_steerAssist << "\n";
     out << "brake_assist=" << ( settings.m_brakeAssist ? 1 : 0 ) << "\n";
     out << "drift=" << settings.m_drift << "\n";
-    out << "oncoming=" << settings.m_oncoming << "\n";
+    out << "oncoming_traffic=" << settings.m_oncoming << "\n";
     out << "pedestrians=" << settings.m_pedestrians << "\n";
     out << "colour_blind=" << ( settings.m_colourBlind ? 1 : 0 ) << "\n";
     out << "text_size=" << settings.m_textSize << "\n";

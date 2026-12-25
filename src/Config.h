@@ -58,7 +58,7 @@ struct Settings
     int          m_steerAssist = 0;   ///< 0 off, 1 light, 2 strong: helps keep the road and miss the traffic
     bool         m_brakeAssist = false;    ///< brakes for bends and obstacles taken too fast
     int          m_drift = 2;              ///< 0 no drift, 1 only its look, 2 its look and its feel
-    int          m_oncoming = 0;           ///< traffic the other way on roads of two directions: 0 off .. 3 dense
+    int          m_oncoming = 2;           ///< traffic the other way on roads of two directions: 0 off .. 3 dense
     int          m_pedestrians = 1;        ///< people on foot: 0 off, 1 on (never hit), 2 can be hit
     bool         m_colourBlind = false;    ///< the HUD's red and green become orange and blue
     int          m_textSize = 0;           ///< 0 100 %, 1 115 %, 2 130 %
