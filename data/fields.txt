@@ -234,3 +234,14 @@ place:MATMATA         | patchwork | 30-60  | 30-60   | 0.15 | none
 place:CAP_BON         | patchwork | 60-140 | 80-160  | 0.55 | trees
 place:CHOTT_EL_DJERID | oasis     | 30-60  | 30-60   | 0.04 | bund
 place:FEZZAN          | oasis     | 30-70  | 30-80   | 0.15 | bund
+
+# --- Regions Y
+place:VALLE_DE_LOS_INGENIOS | patchwork | 120-240 | 120-260 | 0.70 | track
+place:SIERRA_MAESTRA        | terraces  | 20-50   | 25-60   | 0.30 | trees
+place:CIBAO                 | patchwork | 40-100  | 60-140  | 0.80 | trees
+place:SAMANA                | patchwork | 30-60   | 30-60   | 0.15 | trees
+place:ARTIBONITE            | paddies   | 25-55   | 30-70   | 0.80 | bund
+place:LAKE_ATITLAN          | terraces  | 10-30   | 20-50   | 0.60 | none
+place:MATAGALPA             | patchwork | 40-90   | 50-110  | 0.45 | trees
+place:GUANACASTE            | open      | 150-300 | 150-300 | 0.35 | fence
+place:BOQUETE               | terraces  | 30-70   | 30-80   | 0.55 | fence

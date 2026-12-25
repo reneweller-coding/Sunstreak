@@ -1,101 +1,264 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-y.txt).
 
 place VALLE_DE_LOS_INGENIOS | VALLE DE LOS INGENIOS | CUBA | GOLDEN | SANCTI SPIRITUS
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 8AA446 7E963E 9CA852
+    verge 9A5A3A
+    hills 9 3 2
+    ranges 4E7260 82A09A 10
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.3 0.25 0.1
+    fields 0.75 86A23C A87448 B4B060
+    p PALM 0.05 9 160
+    p BROADLEAF 0.03 12 150
     c 4E8440
+    p HUT 0.022 10 60
+    p COTTAGE 0.032 9 45
+    scatter RG_PINON_FENCE 0.200 8 8.2 1 1
+    scatter RG_ROYAL_ROW 0.057 10 30 0.9 1.15
+    scatter RG_CANE_CART 0.022 9 11 1 1
+    landmark RG_IZNAGA_TOWER 65 80
+    landmark RG_INGENIO_RUIN 40 70
+    once 2
+    landmark RG_CASA_HACIENDA 30 50
+    once 3
+    landmark SUGAR_MILL_CHIMNEY 60 120
+    once 2
 
 place SIERRA_MAESTRA | SIERRA MAESTRA | CUBA | MORNING | GRANMA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
-    drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    land 4C8238 427632 5A8C3E
+    verge 8E5236
+    hills 46 20 14
+    ranges 2E5A46 6A92A0 34
+    drive 2 0.15 0.93 5
+    bends 0.65 0.6 0.55
+    fields 0.35 5E8A36 9A5E3C 7EA048
+    p BROADLEAF 0.16 9 140
+    c 35702E
+    p PALM 0.04 8 110
+    p BANANA 0.07 8 40
+    p FERN 0.14 1 18
+    p HUT 0.040 9 50
+    scatter RG_BOARD_FENCE 0.063 8.5 10 1 1
+    scatter RG_MULE_TRAIN 0.022 8 10 1 1
+    scatter RG_SECADERO 0.022 12 30 1 1
+    landmark RG_TURQUINO 170 210
+    landmark RG_COFFEE_HAMLET 26 45
+    once 4
+    landmark RG_SECADERO 22 36
+    once 3
 
 place CIBAO | CIBAO | DOMINICAN REPUBLIC | TROPICAL | SANTIAGO
-    land 82A44E 769844 94AC58
+    land 6E9E40 649238 7EAA4A
+    verge 8C6A46
     hills 2 0 0
+    ranges 3E6456 7A9AA4 22
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    fields 0.8 74A83C 9A7A4E 9CBC50
+    p BROADLEAF 0.03 9 150
     c 4E8440
+    p PALM 0.04 8 140
+    p BANANA 0.04 9 50
+    p COTTAGE 0.050 9 45
+    scatter RG_PINON_FENCE 0.126 8 8.2 1 1
+    scatter RG_SARTAS_TABACO 0.026 9 14 1 1
+    scatter RG_PLATANO_STACK 0.022 8 9 1 1
+    scatter RG_ARROZ_LONAS 0.022 8 10 1 1
+    scatter RG_MOTOCONCHO 0.022 8.5 10 1 1
+    landmark RG_RANCHO_TABACO 22 45
+    once 4
+    landmark RG_COLMADO 11 13
+    once 3
+    landmark RG_FACTORIA_ARROZ 35 60
+    once 2
 
 place SAMANA | SAMANA | DOMINICAN REPUBLIC | TROPICAL | SAMANA
-    sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    sea 1 0 -3
+    water 2A9CA8
+    land 5A9E40 4E9238 CDBE8A
+    verge C4AC7C
+    hills 14 6 4
+    ranges 3A7450 7AA8A0 12
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
+    bends 0.4 0.35 0.2
+    fields 0.2 5E9A40 8A7048 78AC48
+    p PALM 0.26 8 120
+    p BANANA 0.04 9 40
+    p SHRUB 0.08 8 50 0.5 1
     c 5E8E48
+    p COTTAGE 0.040 9 40
+    scatter RG_COCO_HUSKS 0.031 8.5 12 1 1
+    scatter RG_COCO_STALL 0.022 8 9 1 1
+    scatter RG_PINON_FENCE 0.098 8 8.2 1 1
+    scatter RG_YOLAS 0.022 12 20 1 1
+    scatter RG_COCAL 0.031 14 50 0.9 1.1
+    p BOAT 0.03 36 120
+    c 2A6AC8 E8C030
+    pastel
+    landmark RG_SALTO_LIMON 80 110
+    landmark RG_COCAL 18 30
+    once 4
+    landmark RG_YOLAS 14 20
+    once 3
 
 place ARTIBONITE | ARTIBONITE | HAITI | HAZE | ARTIBONITE
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 86A448 76983E A8A460
+    verge A8906A
+    hills 1 0 0 0.3
+    ranges 8A7E6A A8A498 24
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    fields 0.82 86A844 9A8A68 B4B458
+    p BROADLEAF 0.03 9 130
+    c 4E7C36
+    p PALM 0.025 9 120
+    p BANANA 0.05 9 50
+    p HUT 0.022 9 45
+    p COTTAGE 0.043 9 45
+    scatter RG_CACTUS_FENCE 0.126 8 8.3 1 1
+    scatter RG_MADAN_SARA 0.022 7.5 8.5 1 1
+    scatter RG_KOKOYE_STALL 0.022 8 9 1 1
+    scatter RG_ARROZ_LONAS 0.026 8 10 1 1
+    scatter RG_RICE_THRESHING 0.022 12 30 1 1
+    landmark RG_CANAL_GATE 12 20
+    once 3
+    landmark RG_MARKET_TREE 10 16
+    once 3
+    landmark RG_RICE_THRESHING 14 24
+    once 4
 
 place LAKE_ATITLAN | LAKE ATITLAN | GUATEMALA | MORNING | SOLOLA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
-    drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    sea 1 0 -9
+    water 2C6E92
+    land 648E42 587E38 8C8450
+    verge 7A6248
+    hills 34 16 10
+    ranges 3E6070 7C9CB4 30
+    drive 2 0.2 0.95 5
+    bends 0.6 0.55 0.5
+    fields 0.6 6E9440 8A6A48 A8A454
+    p BROADLEAF 0.08 9 130
+    c 3E7440
+    p PINE 0.05 14 140
+    p FLOWER_BUSH 0.03 8 20
+    c D84890
+    p HUT 0.014 9 50
+    p COTTAGE 0.047 9 45
+    p VOLCANO_CONE 0.003 330 600 1.1 1.5
+    c 3E5A62 5A6468
+    scatter RG_STONE_TERRACE 0.070 8 14 1 1
+    scatter RG_FIREWOOD_CARRIER 0.022 7.5 8 1 1
+    scatter RG_WEAVERS 0.022 9 11 1 1
+    scatter GUATEMALAN_TEXTILE_STALL 0.022 8 9 1 1
+    landmark RG_ATITLAN_CONES 190 215
+    once 3
+    landmark RG_WHITE_CHAPEL 22 36
+    once 2
+    landmark RG_LAKE_JETTY 20 34
+    once 3
 
 place MATAGALPA | MATAGALPA | NICARAGUA | MIST | MATAGALPA
-    land 6A9448 5E883E 8A8E50
+    fog 0.0009 B8C8C4
+    land 4E8438 447832 66904A
+    verge 90583A
     hills 40 18 12
-    drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    ranges 36604E 7A9A9C 28
+    drive 2 0.2 0.95 5
+    bends 0.6 0.55 0.5
+    fields 0.5 4A7A32 8C5A3C 6C9440
+    p BROADLEAF 0.13 9 140
+    c 366E30
+    p JUNGLE_TREE 0.035 18 160
+    p BANANA 0.07 9 40
+    p FERN 0.12 1 18
+    p COTTAGE 0.043 9 45
+    scatter RG_PINON_FENCE 0.126 8 8.2 1 1
+    scatter RG_CORTADORES 0.022 8 11 1 1
+    scatter RG_GUIRILA_STALL 0.022 8.5 9.5 1 1
+    scatter RG_CARRETA_RUSTICA 0.022 8 9 1 1
+    landmark RG_CLOUD_TREE 14 30
+    once 4
+    landmark RG_BENEFICIO 26 45
+    once 3
+    landmark RG_HACIENDA_CAFE 28 50
+    once 2
 
 place GUANACASTE | GUANACASTE | COSTA RICA | GOLDEN | GUANACASTE
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
-    drive 2 0.2 0.95 5
+    land BCA45A AE964E C8B46A
+    verge B08A5C
+    hills 8 2 2
+    ranges 6E7E6E A0AEA8 9
+    drive 2 0.2 0.96 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.3 C4AC58 A88A50 A0A450
+    p ACACIA 0.045 10 160
+    p GRASS_TUFT 0.3 1 40
+    c D4B45C
+    p SHRUB 0.05 10 80 0.5 1
+    c 7A8440
+    p COTTAGE 0.025 9 45
+    scatter RG_CERCA_VIVA 0.182 8 8.2 1 1
+    scatter RG_SABANEROS 0.022 7.5 8.5 1 1
+    scatter RG_PORTON_RUEDA 0.022 8.5 9 1 1
+    scatter OXCART_PAINTED 0.022 8 10 1 1
+    p COW 0.02 12 60
+    c E4E0D6 CAC2B4
+    landmark RG_ARBOL_GTE 16 32
+    once 4
+    landmark RG_CORRAL_GTE 14 22
+    once 3
+    landmark RG_CASONA_GTE 16 26
+    once 3
+    landmark RG_MIRAVALLES 190 215
 
 place BOQUETE | BOQUETE | PANAMA | MORNING | CHIRIQUI
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
-    drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    land 56983E 4A8A36 6AA248
+    verge 6E5A40
+    hills 34 15 10
+    ranges 33584E 7496A0 30
+    drive 2 0.2 0.95 5
+    bends 0.6 0.55 0.5
+    fields 0.55 4C8A38 7A5A3E 8AB048
+    p BROADLEAF 0.07 10 130
+    c 3E7C34
+    p PINE 0.05 14 140
+    p BANANA 0.04 9 40
+    p FLOWER_BUSH 0.1 8 24
+    c E8447A
+    p FLOWER_BUSH 0.05 8 24
+    c E8A020
+    p COTTAGE 0.050 9 45
+    scatter RG_PICKET_ROSES 0.105 8 8.3 1 1
+    scatter RG_NGABE_PICKERS 0.022 7.5 8.5 1 1
+    scatter RG_FRESAS_STALL 0.022 8 9 1 1
+    scatter RG_JARDIN 0.022 10 16 1 1
+    landmark RG_BARU 180 215
+    landmark RG_CAFE_BOQUETE 26 44
+    once 3
+    landmark RG_JARDIN 10 14
+    once 3
 
 place GUNA_YALA | GUNA YALA | PANAMA | TROPICAL | GUNA YALA
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    water 2AB0B4
+    land 6CA048 5E9240 E0D4A8
+    verge DCCC9C
+    hills 3 1 0
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
+    fields 0.02 6A9A44 B49C6C 84AC50
+    p PALM 0.18 9 110
+    p SHRUB 0.03 9 50 0.5 1
     c 5E8E48
+    scatter RG_GUNA_HOUSE 0.100 9 22 1 1
+    scatter RG_CANE_PALISADE 0.098 8 8.3 1 1
+    scatter RG_ULU_SAIL 0.036 10 16 1 1
+    scatter RG_MOLA_LINE 0.022 8 9 1 1
+    scatter RG_GUNA_HARVEST 0.022 8.5 11 1 1
+    p SAILBOAT 0.008 40 160
+    landmark RG_GUNA_ISLET 60 100
+    once 4
+    landmark RG_GUNA_NEGA 22 36
+    once 2
+    landmark RG_GUNA_HOUSE 12 18
+    once 4

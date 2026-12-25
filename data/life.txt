@@ -151,3 +151,11 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions Y
+chickens | place:VALLE_DE_LOS_INGENIOS, SIERRA_MAESTRA, CIBAO, ARTIBONITE, GUNA_YALA, SAMANA | village | any | 0.18
+washing_line | place:SIERRA_MAESTRA, CIBAO, ARTIBONITE, SAMANA, LAKE_ATITLAN, MATAGALPA | village | warm | 0.14
+cane_cutting | place:VALLE_DE_LOS_INGENIOS | field | any | 0.10
+paddy | place:ARTIBONITE, CIBAO | field | any | 0.18
+washing | place:LAKE_ATITLAN | water | warm | 0.20
+washing_line | place:GUNA_YALA | village | warm | 0.10

@@ -817,3 +817,9 @@ bloom | country:SWITZERLAND, AUSTRIA | b890e8@4-4 | 0.3 | above=900
 bloom | country:SWITZERLAND, AUSTRIA | 2a48c8@6-7 | 0.2 | above=900
 bloom | country:KAZAKHSTAN | d83028@4-4 | 0.3
 bloom | country:KAZAKHSTAN | f0c820@4-4 | 0.2
+
+# --- Regions Y
+p | PALM | place:VALLE_DE_LOS_INGENIOS, SIERRA_MAESTRA, CIBAO, ARTIBONITE | royal palm | 1
+p | PALM | place:SAMANA, GUNA_YALA | coconut palm | 1
+p | ACACIA | place:GUANACASTE | rain tree | 0.7
+p | ACACIA | place:GUANACASTE | ceiba | 0.1
