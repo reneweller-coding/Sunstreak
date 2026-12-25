@@ -504,3 +504,6 @@ TILES    | place:VADODARA, place:BHOPAL | C0A080 8A6A54 | size=0.4
 SLABS    | place:GWALIOR | C8A482 9A785C | size=0.6
 BRICK    | place:RAJKOT | B07450 8A5438 | size=0.25
 SLABS    | place:INDORE | BCB8AC 8E8A80 | size=0.5
+
+# --- Own C10
+SETTS    | place:VILA_VELHA | E6E2D8 4A4844 | size=0.9

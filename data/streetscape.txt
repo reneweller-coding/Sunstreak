@@ -1237,3 +1237,6 @@ tree      | place:RAJKOT, place:GWALIOR | NEEM
 tree      | place:INDORE, place:MEERUT | NEEM*2 FLAMETREE
 tree      | place:BHOPAL | BANYAN PALM NEEM
 tree      | place:KANPUR | NEEM*2 BANYAN
+
+# --- Own C10
+lamp      | place:WASHINGTON_DC | LAMP_GLOBES | reach=0
