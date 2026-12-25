@@ -20,9 +20,8 @@ places of the game have got as much of their own as the newest.
 - **Ten motorcycles:** a 125, a naked twin, an enduro, a supermoto, a touring enduro, a supersport machine and four big
   V-twins stand in the garage beside the cars: a cruiser, a stripped bobber, a chopper with a long fork and high bars, and
   a bagger with fairing and cases for a ride round the world. Three of them, the chopper among them, are there from the
-  start. They lean into the bends, lift the front
-  wheel, and are thrown by a crash that a car would shrug off; the rider gets up and rides on. A hitchhiker sits on the
-  pillion. The same kinds ride in the traffic, each where it belongs.
+  start. They lean into the bends, lift the front wheel, and are thrown by a crash that a car would shrug off; the rider
+  gets up and rides on. A hitchhiker sits on the pillion. The same kinds ride in the traffic, each where it belongs.
 - **Change the vehicle on the way:** GARAGE in the pause menu of an endless run or of TRAVEL. You go on at the same place,
   with the same clock and score. The garage no longer hides the vehicle behind its menu.
 - **28 motorcycle clubs, all invented:** choppers in a staggered double file, their riders with beards, bandanas and the
@@ -65,9 +64,8 @@ places of the game have got as much of their own as the newest.
 - **Place signs** in their own script for all new places that have one: 731 names.
 - **Less memory:** buildings, vehicles and trains are loaded only where they stand or drive, and thrown away again once
   the places that use them lie behind: on a long tour the memory levels off instead of climbing with every place. In the
-  places measured the game takes about a quarter to two fifths less than 1.4.0, on a Windows PC and on a Steam Deck,
-  starts about as fast and runs as fast: on the Deck (75 % resolution, no shadows) Tokyo takes 2.9 ms a frame, Cairo
-  2.5 ms, the Black Forest and the Himalaya 2.2 ms.
+  places measured (Tokyo, Cairo, the Black Forest, Route 66, on a Windows PC) the game takes a quarter to nearly two
+  fifths less than 1.4.0, starts as fast and runs as fast.
 - **A larger program:** all these places are inside the one file, which is 53 MB now instead of 27.
 
 ## 1.4.0
