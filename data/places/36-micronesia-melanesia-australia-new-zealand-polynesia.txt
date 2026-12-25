@@ -149,6 +149,10 @@ place YASUR | MOUNT YASUR | VANUATU | DUSK
     p BROADLEAF 0.05 6 80 1.2 1.6
     c 2E5E2A
     p HUT 0.006 8 40
+    landmark OW_YS_BANYAN 22 45
+    once 3
+    landmark OW_YS_NAKAMAL 14 28
+    once 3
 
 place SYDNEY | SYDNEY | AUSTRALIA | MORNING | NEW SOUTH WALES
     town
