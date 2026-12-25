@@ -546,3 +546,13 @@ SLABS    | place:NAGPUR | B0947C 866C58 | size=0.5
 SETTS    | place:NASHIK, place:AURANGABAD | 6A6660 4A4642 | size=0.4
 # --- Own C10
 SETTS    | place:VILA_VELHA | E6E2D8 4A4844 | size=0.9
+
+# --- Fill M13
+SETTS    | place:AACHEN     | 8A9096 666C74 | size=0.8
+SLABS    | place:STUTTGART  | B8AE98 8E8470 | size=0.6
+SLABS    | place:MANNHEIM   | ACA8A2 807C76 | size=0.5
+BRICK    | place:HANNOVER   | A8644E 7A4438 | size=0.3
+SETTS    | place:NUREMBERG  | B09488 80685E | size=0.7
+SLABS    | place:LEIPZIG    | BCB8B0 6E6A64 | size=1.4
+SETTS    | place:LILLE      | 8E8A86 5E5A58 | size=0.9
+SLABS    | place:TOULOUSE   | D0C0B0 A48C7C | size=0.5
