@@ -620,12 +620,12 @@ PackRun packRun( PackPlayE play, int car, float seconds )
     {
         const Pack &pack = traffic.m_packs[0];
         double      rear = 1e12, front = -1e12;
-        float       rearX = 0.0f;
+        float       rearX = 0.0f, rearLength = 0.0f;
         for ( const TrafficCar &c : traffic.m_cars )
         {
             if ( c.m_pack == 0 ) continue;
             front = std::max( front, c.m_s );
-            if ( c.m_s < rear ) rear = c.m_s, rearX = c.m_x;
+            if ( c.m_s < rear ) rear = c.m_s, rearX = c.m_x, rearLength = c.m_length;
         }
         const Segment &seg = road.segment( static_cast<long>( me.m_s / SegmentLength ) );
         for ( const TrafficCar &c : traffic.m_cars )
@@ -652,7 +652,10 @@ PackRun packRun( PackPlayE play, int car, float seconds )
         else
         {
             me.m_speed = pack.m_speed + 12.0f;
-            me.m_s = out.m_wronged ? me.m_s + static_cast<double>( pack.m_speed ) / 60.0 : rear - 2.4 + 0.3;
+            // Into its back by 0.3 m, from both lengths and with the way it makes in this step.
+            const double step = static_cast<double>( pack.m_speed ) / 60.0;
+            const double touch = 0.5 * static_cast<double>( me.m_spec.m_length + rearLength );
+            me.m_s = out.m_wronged ? me.m_s + step : rear + step - touch + 0.3;
             me.m_x = out.m_wronged ? seg.laneX( lane == 0 ? 1 : lane - 1 ) : rearX;
             if ( out.m_wronged ) me.m_speed = pack.m_speed;
         }
@@ -686,8 +689,8 @@ PackRun packRun( PackPlayE play, int car, float seconds )
             const Segment &s = road.segment( static_cast<long>( a.m_s / SegmentLength ) );
             ++looks;
             stray += std::abs( a.m_x - s.laneX( a.m_lane ) ) > 1.2f ? 1 : 0;
-            int first = 0, last = -1;
-            if ( traffic.oncomingLanes( road, s, first, last ) > 0 && a.m_lane >= first && a.m_lane <= last )
+            int from = 0, to = -1;
+            if ( traffic.oncomingLanes( road, s, from, to ) > 0 && a.m_lane >= from && a.m_lane <= to )
                 ++out.m_wrong;
             out.m_lean = std::max( out.m_lean, std::abs( a.m_roll ) );
         }
