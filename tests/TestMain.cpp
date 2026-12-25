@@ -1843,6 +1843,32 @@ int main( int argc, char **argv )
             std::printf( "      water: Kerala R-B %d wet, %d dry; polluted saturation %d against %d" "\n", brown( wet ),
                          brown( dry ), sat( c1 ), sat( c0 ) );
         }
+        {   // Guard rails, parapets and tunnel mouths by country (data/roads.txt, RoadEdge.h).
+            int missing = 0;
+            for ( int i = 0; i < countryTableSize(); ++i )
+                if ( roadCustoms( countryAt( i ).m_name ).m_rail == GuardE::NONE ) ++missing;
+            const RoadCustoms  japan = roadCustoms( "JAPAN" ), sweden = roadCustoms( "SWEDEN" );
+            const RoadCustoms  stelvio = roadCustoms( biomeDef( static_cast<BiomeE>( biomeId( "STELVIO" ) ) ) );
+            size_t             most = 0;
+            for ( int k = 0; k < static_cast<int>( GuardE::COUNT ); ++k )
+                for ( long j = 0; j < 4; ++j )
+                {
+                    EdgeRun run;
+                    run.m_to = { 0.0f, 0.0f, 5.0f };
+                    run.m_outA = run.m_outB = { 1.0f, 0.0f, 0.0f };
+                    run.m_index = j;
+                    MeshBuilder mesh;
+                    buildGuard( mesh, run, static_cast<GuardE>( k ), {}, {} );
+                    most = std::max( most, mesh.triangleCount() );
+                }
+            check( roadErrors() == 0 && missing == 0 && most > 0 && most <= 40 && japan.m_portal == PortalE::COLLAR &&
+                       sweden.m_rail == GuardE::CABLE && stelvio.m_rail == GuardE::STONES &&
+                       stelvio.m_portal == PortalE::ARCH &&
+                       roadCustoms( biomeDef( static_cast<BiomeE>( biomeId( "YOSEMITE" ) ) ) ).m_rail == GuardE::WOOD,
+                   "every country has its guard rail; regions and places have their own" );
+            std::printf( "      road edges: %d countries without a rail, %d triangles at most per segment\n", missing,
+                         static_cast<int>( most ) );
+        }
         {   // The floating litter follows the plastic score; the same thresholds as the roadside litter.
             BiomeDef d = biomeDef( static_cast<BiomeE>( biomeId( "KERALA" ) ) );
             d.m_plastic = 35.0f;

@@ -41,6 +41,7 @@
 
 #include "Noise.h"
 #include "RailBake.h"
+#include "RoadEdge.h"
 #include "Train.h"
 #include "PlateDraw.h"
 
@@ -2738,22 +2739,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         at( A, ea, TunnelLift ), lid );
             const bool entry = !( track.segment( j - 1 ).m_flags & SEG_TUNNEL );
             const bool exit = !( track.segment( j + 1 ).m_flags & SEG_TUNNEL );
+            const RoadCustoms mouths = roadCustoms( bridgeBiome( seg ) );
             for ( int end = 0; end < 2; ++end )
             {
                 if ( ( end == 0 && !entry ) || ( end == 1 && !exit ) ) continue;
                 const Cross &X = end == 0 ? A : B;
-                const float  wx = X.m_hw + RumbleWidth + 0.6f, ex = X.m_edge + 6.0f;
-                const Color  face = { 172, 170, 162, 255 };
-                props.quad( at( X, -ex, 0.0f ), at( X, -wx, 0.0f ), at( X, -wx, TunnelLift ), at( X, -ex, TunnelLift ),
-                            face );
-                props.quad( at( X, wx, 0.0f ), at( X, ex, 0.0f ), at( X, ex, TunnelLift ), at( X, wx, TunnelLift ),
-                            face );
-                props.quad( at( X, -wx, 7.2f ), at( X, wx, 7.2f ), at( X, wx, TunnelLift ), at( X, -wx, TunnelLift ),
-                            face );
-                props.tri( at( X, -wx, 5.0f ), at( X, -wx * 0.55f, 7.2f ), at( X, -wx, 7.2f ), face );
-                props.tri( at( X, wx, 5.0f ), at( X, wx, 7.2f ), at( X, wx * 0.55f, 7.2f ), face );
-                props.quad( at( X, -wx - 0.6f, 7.2f ), at( X, wx + 0.6f, 7.2f ), at( X, wx + 0.6f, 8.2f ),
-                            at( X, -wx - 0.6f, 8.2f ), Color{ 120, 118, 112, 255 } );
+                PortalSite   site;
+                site.m_at = [&X]( float l, float h ) { return at( X, l, h ); };
+                site.m_out = Vector3Scale( X.m_forward, end == 0 ? -1.0f : 1.0f );
+                site.m_half = X.m_hw + RumbleWidth + 0.6f;
+                site.m_edge = X.m_edge + 6.0f;
+                site.m_top = TunnelLift;
+                site.m_slope = lid;
+                buildPortal( props, site, mouths.m_portal, mouths.m_portalColour );
             }
         }
         if ( seg.m_gallery != 0 && !tunnel && !bridge )
@@ -2762,7 +2760,13 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // side, the slope going on over it.
             const float m = static_cast<float>( seg.m_gallery );
             const float wa = A.m_hw + RumbleWidth + 0.8f, wb = B.m_hw + RumbleWidth + 0.8f;
-            const Color concrete = { 152, 150, 142, 255 }, under = { 110, 108, 102, 255 };
+            // (Its stone, rock, paint or timber is that of the country's tunnel mouths.)
+            const RoadCustoms mouths = roadCustoms( bridgeBiome( seg ) );
+            const PortalE     build = mouths.m_portal;
+            const bool        plain = build == PortalE::CONCRETE || build == PortalE::COLLAR || build == PortalE::PAINTED;
+            const Color       concrete = plain ? Color{ 152, 150, 142, 255 }
+                                               : scaleColor( portalColour( build, mouths.m_portalColour ), 0.9f );
+            const Color       under = scaleColor( concrete, 0.72f );
             props.setShade( 0.45f );
             props.quad( at( A, m * wa, 0.0f ), at( B, m * wb, 0.0f ), at( B, m * wb, 6.0f ), at( A, m * wa, 6.0f ),
                         concrete );
@@ -2774,7 +2778,25 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             props.quad( at( A, -m * ( wa + 0.6f ), 5.6f ), at( B, -m * ( wb + 0.6f ), 5.6f ),
                         at( B, -m * ( wb + 0.6f ), 6.4f ), at( A, -m * ( wa + 0.6f ), 6.4f ), concrete );
             if ( j % 2 == 0 )
-                obox( props, at( A, -m * ( wa + 0.25f ), 2.8f ), A.m_right, A.m_forward, 0.3f, 2.8f, 0.45f, concrete );
+            {
+                const float rough = build == PortalE::ROCK ? 1.9f : 1.0f;
+                obox( props, at( A, -m * ( wa + 0.25f ), 2.8f ), A.m_right, A.m_forward, 0.3f * rough, 2.8f, 0.45f * rough,
+                      concrete );
+                if ( build == PortalE::ARCH || build == PortalE::TIMBER )
+                    for ( float f : { -1.0f, 1.0f } )   // the springing of an arch, or a timber's brace
+                    {
+                        const Vector3 p = at( A, -m * ( wa + 0.3f ), 5.6f );
+                        const Vector3 along = Vector3Scale( A.m_forward, f * 3.0f );
+                        const Vector3 foot = { p.x, p.y - 2.0f, p.z };
+                        props.tri( foot, p, Vector3Add( p, along ), concrete );
+                    }
+            }
+            if ( build == PortalE::PAINTED )
+            {
+                const Color paint = portalColour( build, mouths.m_portalColour );
+                props.quad( at( A, -m * ( wa + 0.62f ), 5.6f ), at( B, -m * ( wb + 0.62f ), 5.6f ),
+                            at( B, -m * ( wb + 0.62f ), 6.4f ), at( A, -m * ( wa + 0.62f ), 6.4f ), paint );
+            }
         }
         {
             // Banks of snow along the road in winter and spring where the place clears it through deep snow: a foot of
@@ -3080,7 +3102,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const float   la = side * ( A.m_hw + RumbleWidth + 0.55f ), lb = side * ( B.m_hw + RumbleWidth + 0.55f );
             const BridgeE kind = bridge ? bridgeBiome( seg ).m_bridge : BridgeE::BEAM;
             if ( bridge && kind == BridgeE::COVERED ) continue;
-            if ( bridge && kind == BridgeE::ARCH )
+            const RoadCustoms edge = roadCustoms( bridge ? bridgeBiome( seg ) : ruling( seg, 0.5f ) );
+            const bool        parapet = bridge && edge.m_parapet != GuardE::NONE;
+            if ( bridge && kind == BridgeE::ARCH && parapet )
+                props.quad( at( A, la + side * 0.5f, -1.6f ), at( B, lb + side * 0.5f, -1.6f ), at( B, lb + side * 0.5f, 0.0f ),
+                            at( A, la + side * 0.5f, 0.0f ), bridgeBiome( seg ).m_bridgeColor );
+            else if ( bridge && kind == BridgeE::ARCH )
             {
                 const Color stone = bridgeBiome( seg ).m_bridgeColor;
                 const float lo = side * 0.5f;
@@ -3109,14 +3136,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 }
                 continue;
             }
-            const Color steel = { 176, 180, 190, 255 };
-            props.quad( at( A, la, 0.45f ), at( B, lb, 0.45f ), at( B, lb, 0.82f ), at( A, la, 0.82f ), steel,
-                        Mat{ 0.0f, 0.6f } );
-            props.quad( at( A, la + side * 0.12f, 0.82f ), at( B, lb + side * 0.12f, 0.82f ), at( B, lb, 0.82f ),
-                        at( A, la, 0.82f ), scaleColor( steel, 0.8f ) );
-            const Vector3 base = at( A, la + side * 0.15f, 0.0f );
-            props.box( Vector3{ base.x, base.y + 0.4f, base.z }, Vector3{ 0.07f, 0.4f, 0.07f },
-                       Color{ 120, 124, 132, 255 } );
+            GuardE type = parapet ? edge.m_parapet : edge.m_rail;
+            Color  main = parapet ? edge.m_parapetMain : edge.m_railMain, trim = parapet ? edge.m_parapetTrim : edge.m_railTrim;
+            // In a tunnel the plain steel rail, on a motorway none of the old mountain road's.
+            if ( tunnel || ( seg.motorway() && !guardFitsMotorway( type ) ) ) type = GuardE::NONE, main = {}, trim = {};
+            EdgeRun run;
+            run.m_from = at( A, la, 0.0f );
+            run.m_to = at( B, lb, 0.0f );
+            run.m_outA = Vector3Scale( A.m_right, side );
+            run.m_outB = Vector3Scale( B.m_right, side );
+            run.m_index = j;
+            buildGuard( props, run, type, main, trim );
         }
 
         // On the sea floor: steel ribs of a glass tube over the road, rails along it, a light in every crown, a portal

@@ -7,6 +7,7 @@
 #pragma once
 
 #include "Climate.h"
+#include "RoadEdge.h"
 #include "Track.h"
 
 #include <cstdint>
@@ -46,6 +47,14 @@ struct RoadCustoms
     float      m_soundShare = 0.0f;              ///< 0..1 of their length has one, either side for itself
     OverpassE  m_overpass = OverpassE::BEAM;     ///< the bridges over its motorways
     float      m_overpassEvery = 1800.0f;        ///< and how far apart they are (m)
+    GuardE     m_rail = GuardE::NONE;            ///< its guard rails (NONE: the plain steel beam)
+    Color      m_railMain{};                     ///< their colour (alpha 0: the kind's own)
+    Color      m_railTrim{};                     ///< and that of posts, rings and caps
+    GuardE     m_parapet = GuardE::NONE;         ///< the railing of its bridges (NONE: as the rail, the arch's stone)
+    Color      m_parapetMain{};                  ///< its colour
+    Color      m_parapetTrim{};                  ///< and that of its posts
+    PortalE    m_portal = PortalE::CONCRETE;     ///< its tunnel mouths and galleries
+    Color      m_portalColour{};                 ///< their colour
 };
 
 // Delineator posts: a reflector scheme (the colours a post shows to the traffic of its own side and to the traffic

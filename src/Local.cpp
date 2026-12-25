@@ -145,6 +145,28 @@ const CustomsData &customs()
                 if ( key == "overpass" ? often < 300.0f : often > 100.0f ) beside = 0;
                 const bool   divided = ( key == "motorway" || key == "avenue" ) && head.size() == 2 &&
                                        ( head[1] == "2" || head[1] == "3" );
+                // rail TYPE [RRGGBB [RRGGBB]], parapet the same, portal TYPE [RRGGBB]
+                auto colour = []( const std::string &hex )
+                {
+                    const unsigned long v = std::strtoul( hex.c_str(), nullptr, 16 );
+                    return Color{ static_cast<unsigned char>( v >> 16 ), static_cast<unsigned char>( v >> 8 ),
+                                  static_cast<unsigned char>( v ), 255 };
+                };
+                const bool railing = key == "rail" || key == "parapet", mouth = key == "portal";
+                int        kit = -1;   // GuardE or PortalE
+                Color      tones[2] = {};
+                if ( ( railing && head.size() >= 2 && head.size() <= 4 ) || ( mouth && head.size() >= 2 && head.size() <= 3 ) )
+                {
+                    for ( int k = 1; k < static_cast<int>( GuardE::COUNT ) && railing; ++k )
+                        if ( head[1] == GuardNames[k] ) kit = k;
+                    for ( int k = 0; k < static_cast<int>( PortalE::COUNT ) && mouth; ++k )
+                        if ( head[1] == PortalNames[k] ) kit = k;
+                    for ( size_t k = 2; k < head.size(); ++k )
+                        if ( head[k].size() == 6 && head[k].find_first_not_of( "0123456789ABCDEFabcdef" ) == std::string::npos )
+                            tones[k - 2] = colour( head[k] );
+                        else
+                            kit = -1;
+                }
                 const float        value = head.size() > 1 ? std::strtof( head[1].c_str(), nullptr ) : 0.0f;
                 const bool         flag = ( key == "mph" || key == "board" || key == "tolls" || key == "cameras" ||
                                             key == "shoulders" || key == "studs" ) &&
@@ -155,17 +177,11 @@ const CustomsData &customs()
                 const bool figure = ( key == "waters" || key == "plastic" ) && head.size() == 2;   // 0 is a figure
                 const bool kerbs = key == "kerbs" && head.size() == 3 && head[1].size() == 6 && head[2].size() == 6;
                 if ( !flag && !number && !figure && !kerbs && style < 0 && lamp < 0 && post < 0 && !divided && !median &&
-                     !beside )
+                     !beside && kit < 0 )
                 {
                     ++g_roadErrors;
                     continue;
                 }
-                auto colour = []( const std::string &hex )
-                {
-                    const unsigned long v = std::strtoul( hex.c_str(), nullptr, 16 );
-                    return Color{ static_cast<unsigned char>( v >> 16 ), static_cast<unsigned char>( v >> 8 ),
-                                  static_cast<unsigned char>( v ), 255 };
-                };
                 CustomsLine set;
                 if ( !parseWhere( parts[1], set.m_where, "roads.txt", line ) ) ++g_roadErrors;
                 const WhereList &in = set.m_where.m_in, &not_ = set.m_where.m_out;
@@ -196,6 +212,11 @@ const CustomsData &customs()
                         c.m_soundWall = static_cast<SoundWallE>( beside );
                         c.m_soundShare = often / 100.0f;
                     }
+                    if ( kit >= 0 && key == "rail" )
+                        c.m_rail = static_cast<GuardE>( kit ), c.m_railMain = tones[0], c.m_railTrim = tones[1];
+                    if ( kit >= 0 && key == "parapet" )
+                        c.m_parapet = static_cast<GuardE>( kit ), c.m_parapetMain = tones[0], c.m_parapetTrim = tones[1];
+                    if ( kit >= 0 && mouth ) c.m_portal = static_cast<PortalE>( kit ), c.m_portalColour = tones[0];
                     if ( key == "overpass" )
                     {
                         c.m_overpass = static_cast<OverpassE>( beside );
