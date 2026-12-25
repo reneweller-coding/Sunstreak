@@ -516,3 +516,8 @@ BRICK    | place:NANYANG | B0A89C 82786C | size=0.25
 TILES    | place:XINXIANG | C8948A 9A6A62 | size=0.5
 SETTS    | place:KAIFENG | 8A8684 5E5A58 | size=0.35
 BRICK    | place:ANYANG | 9A9086 6E665E | size=0.35
+
+# --- Own C9
+# The lanes of the old tea house quarter and the storehouse quarter are paved with stone.
+SETTS    | place:KANAZAWA   | 9C9890 6A665E | size=0.5
+SLABS    | place:KURASHIKI  | A8A49A 7C786E | size=0.7
