@@ -613,3 +613,29 @@ early potatoes | place:PEMBROKESHIRE | 4-7 | potatoes | 0.30
 dairy pasture | place:PEMBROKESHIRE | all | meadow | 0.45
 potatoes | place:MOURNE | 6-9 | potatoes | 0.15
 rough grazing | place:MOURNE | all | meadow | 0.60
+
+# --- Regions V
+winter wheat | place:ALENTEJO | 12-5 | wheat_green | 0.45
+stubble | place:ALENTEJO | 6-11 | stubble_straw | 0.55
+olive grove | place:ALENTEJO | all | olives | 0.15
+maize | place:MINHO | 6-9 | maize | 0.45
+vinho verde | place:MINHO | 4-10 | vines | 0.30
+meadow | place:MINHO | 10-5 | meadow | 0.50
+rye | place:SERRA_DA_ESTRELA | 5-7 | rye | 0.25
+mountain pasture | place:SERRA_DA_ESTRELA | all | meadow | 0.50
+bananas | place:MADEIRA | all | bananas | 0.35
+sugar cane | place:MADEIRA | all | sugar_cane | 0.15
+potatoes and cabbages | place:MADEIRA | all | cabbages | 0.20
+dairy pasture | place:AZORES | all | meadow | 0.60
+tea | place:AZORES | all | tea | 0.10
+maize | place:AZORES | 6-9 | maize | 0.20
+barley | place:AKAMAS | 2-5 | barley | 0.30
+carobs and olives | place:AKAMAS | all | olives | 0.30
+pasture | place:KARST | all | meadow | 0.30
+vines | place:KARST | 4-9 | vines | 0.35
+autumn vines | place:KARST | 10-11 | vines_autumn | 0.35
+vineyard | place:TIKVES | 4-9 | vines | 0.65
+vineyard in autumn | place:TIKVES | 10-11 | vines_autumn | 0.65
+peppers | place:TIKVES | 7-9 | chillies | 0.12
+tobacco | place:TIKVES | 6-9 | tobacco | 0.12
+hay field | place:SOUTH_GREENLAND | 6-9 | meadow | 0.80

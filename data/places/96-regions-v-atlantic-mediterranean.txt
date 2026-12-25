@@ -1,111 +1,294 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-v.txt).
 
 place ALENTEJO | ALENTEJO | PORTUGAL | GOLDEN | EVORA
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land BCA454 B0944A AE9E58
+    verge B8885A
+    hills 14 5 3
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
+    bends 0.4 0.3 0.25
     fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    p GRASS_TUFT 0.2 2 30
+    c D0B45A
+    p COTTAGE 0.02 11 50
+    scatter RG_HOLM_OAK 0.09 9 90 0.8 1.2
+    scatter CORK_OAK 0.11 8 60 0.9 1.2
+    scatter RG_MONTE_WALL 0.14 8 8.5 1 1
+    scatter RG_ALENTEJO_FLOCK 0.012 10 30
+    scatter CORK_STACKS 0.004 8 25
+    landmark RG_MONTE_HOUSE 16 35
+    once 4
+    landmark RG_ANTA 14 40
+    once 3
+    landmark PORTUGUESE_WINDMILL 30 80
+    once 2
+    landmark RG_MONTE_OCHRE 16 35
+    once 4
 
 place MINHO | MINHO | PORTUGAL | MORNING | BRAGA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 549636 66A040 468430
+    verge 8A8272
+    hills 24 9 6
+    ranges 4A6A50 8AA0A0 10
+    water 3E6668
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.6 0.5 0.4
+    fields 0.6
+    p BROADLEAF 0.14 14 150
+    c 3E7A30
+    p PINE 0.06 40 180
+    p COTTAGE 0.045 10 45
+    p CHURCH 0.0025 30 90
+    scatter RG_PERGOLA 0.3 7.5 8 1 1
+    scatter RG_ESPIGUEIRO 0.025 9 28
+    scatter RG_BARROSA 0.01 10 40
+    scatter RG_KARST_WALL 0.14 6 6.5 1 1
+    landmark RG_GRANITE_BRIDGE 35 70
+    landmark RG_ESPIGUEIRO 12 28
+    once 4
+    landmark RG_MINHO_HOUSE 14 30
+    once 4
+    landmark RG_BARROSA 10 25
+    once 3
 
 place SERRA_DA_ESTRELA | SERRA DA ESTRELA | PORTUGAL | ALPINE | GUARDA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 7C844A 6E7640 908C62
+    verge 8A7A62
+    hills 38 16 11
+    ranges 6A6A64 B0B4BC 15
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.65 0.55 0.55
+    fields 0.15
+    p BOULDER 0.06 7 100
+    c 8E8880
+    p ROCK 0.14 4 60
+    c 9A948A
+    p SHRUB 0.1 5 60 0.4 0.8
+    c 9A9030
+    p PINE 0.07 25 150
+    p COTTAGE 0.014 11 45
+    scatter RG_BOULDER_PILE 0.09 8 60 0.7 1.6
+    scatter RG_ESTRELA_FLOCK 0.015 9 30
+    scatter RG_KARST_WALL 0.12 7 7.5 1 1
+    scatter RG_CABANA 0.01 10 40
+    landmark RG_CANTARO 100 170
+    once 2
+    landmark RG_BOULDER_PILE 14 40 2.4
+    once 4
+    landmark RG_CABANA 12 28
+    once 4
+    landmark RG_SERRA_HOUSE 14 30
+    once 4
 
 place MADEIRA | MADEIRA | PORTUGAL | NOON | MADEIRA
-    sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    sea 1 0 -14
+    land 3E8A32 4C9A3A 357A2C
+    verge 6A5A48
+    water 1E5E8C
+    hills 34 14 10
+    ranges 3A5A38 8AA0A8 14
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.75 0.65 0.6
+    fields 0.4
+    p BROADLEAF 0.08 12 130
+    c 2E6A2C
+    p BANANA 0.07 9 40
+    p PALM 0.012 9 60
+    p COTTAGE 0.035 11 45
+    scatter RG_AGAPANTHUS 0.3 5.5 6 1 1
+    scatter RG_POIO 0.16 8 9 1 1
+    scatter RG_LEVADA 0.08 11 11.5 1 1
+    scatter RG_SANTANA_HOUSE 0.012 9 26
+    landmark RG_PICO 110 190
+    once 3
+    landmark RG_SANTANA_FRONT 10 18
+    once 4
+    landmark RG_SANTANA_HOUSE 10 20
+    once 4
+    landmark RG_PICO 80 130 0.5
+    once 2
 
 place AZORES | AZORES | PORTUGAL | OVERCAST | SAO MIGUEL
-    sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    sea 1 0 -8
+    land 4C9236 5CA23E 407E2E
+    verge 5A5248
+    water 2A5A7A
+    hills 20 8 5
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    bends 0.55 0.45 0.4
+    fields 0.55
+    p BROADLEAF 0.04 14 130
+    c 2E6430
+    p COTTAGE 0.026 11 45
+    p CHURCH 0.0015 30 90
+    scatter RG_HORTENSIA 0.55 5.5 6 1 1
+    scatter RG_BASALT_WALL 0.2 10 10.5 1 1
+    scatter RG_BASALT_WALL 0.1 22 22.5 1 1
+    scatter RG_CURRAIS 0.012 14 40
+    landmark RG_CRATER_LAKE 45 80
+    landmark RG_CURRAIS 12 30
+    once 4
+    landmark RG_AZORES_HOUSE 12 26
+    once 4
+    landmark RG_CRATER_LAKE 100 160 1.4
+    once 2
 
 place AKAMAS | AKAMAS | CYPRUS | GOLDEN | PAPHOS
     local ΑΚΑΜΑΣ
     sea 1 0 -4
-    land A8A068 9A945C B4AC78
-    hills 22 8 5
+    land B09060 A07A4E BCA472
+    verge A88058
+    water 1E7A9A
+    hills 20 8 5
+    drive 2 0.25 0.96 6
+    bends 0.6 0.5 0.45
+    fields 0.2
+    p PINE 0.1 14 150
+    c 4A6630
+    p SHRUB 0.3 4 70 0.5 1
+    c 56682E
+    p ROCK 0.08 4 60
+    c B8A880
+    p OLIVE 0.05 8 80
+    p COTTAGE 0.012 11 45
+    scatter RG_CAROB 0.18 8 35 0.8 1.3
+    scatter RG_JUNIPER 0.28 6 30
+    scatter RG_PINE_CLUMP 0.1 9 45
+    scatter RG_CY_GOATS 0.02 8 24
+    scatter RG_KARST_WALL 0.08 7 7.5 1 1
+    scatter RG_PAPHOS_HOUSE 0.005 11 30
+    landmark RG_GORGE_WALL 45 90
+    once 3
+    landmark RG_PAPHOS_HOUSE 12 28
+    once 4
+    landmark RG_CAROB 9 20 1.4
+    once 4
+    landmark RG_CY_GOATS 9 24
+    once 3
+
+place KARST | SLOVENE KARST | SLOVENIA | GOLDEN | STANJEL
+    land 7E8E42 98883E 6C8038
+    verge 96705A
+    hills 16 6 4
+    ranges 5A6A62 9AA8B0 10
     drive 2 0.25 0.96 6
     bends 0.5 0.45 0.4
     fields 0.4
-    p OLIVE 0.12 4 90
-    p SHRUB 0.15 2 60 0.5 1
-    c 6E7E48
-
-place KARST | SLOVENE KARST | SLOVENIA | GOLDEN | STANJEL
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
-    drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    p BROADLEAF 0.12 10 140
+    c 8A7A30
+    p PINE 0.08 16 150
+    c 33502E
+    p SHRUB 0.1 6 60 0.5 0.9
+    c A0582A
+    p ROCK 0.07 4 40
+    c A8A498
+    p COTTAGE 0.028 10 45
+    scatter RG_KARST_WALL 0.55 5.5 6 1 1
+    scatter RG_PINE_CLUMP 0.07 10 45
+    scatter RG_STERNA 0.02 8 18
+    scatter RG_SHEPHERD_STONE_HUT 0.008 10 40
+    scatter RG_KARST_HOUSE 0.006 11 30
+    landmark RG_HILL_VILLAGE 90 150
+    once 2
+    landmark RG_SHEPHERD_STONE_HUT 10 30
+    once 3
+    landmark RG_STERNA 8 16
+    once 3
+    landmark RG_KARST_HOUSE 12 26
+    once 4
 
 place TIKVES | TIKVES | NORTH MACEDONIA | GOLDEN | KAVADARCI
     local ТИКВЕШ
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land B29452 A68444 9C9448
+    verge B0845A
+    hills 18 7 4
+    ranges 7A5A48 B89A88 12
+    water 3E7A72
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    bends 0.45 0.4 0.35
+    fields 0.85
+    p VINE_ROW 0.3 8 45
+    p POPLAR 0.02 14 90
+    p COTTAGE 0.024 11 45
+    p CHURCH 0.0015 30 90
+    scatter RG_TIKVES_HOUSE 0.012 10 26
+    scatter RG_PEPPER_STRINGS 0.03 8 18
+    scatter RG_TOBACCO_RACK 0.025 9 30
+    scatter RG_GRAPE_CART 0.01 7 12
+    scatter RG_KARST_WALL 0.1 7 7.5 1 1
+    landmark RG_LAKE_CLIFFS 60 100
+    once 2
+    landmark RG_WINE_CELLAR 14 35
+    once 3
+    landmark RG_PEPPER_STRINGS 9 18
+    once 4
+    landmark RG_GRAPE_CART 6 9
+    once 3
 
 place DISKO_BAY | DISKO BAY | GREENLAND | ARCTIC | ILULISSAT
-    sea 1 0 -4
-    land 7E8A58 727E4E 8A8E60
-    hills 34 14 8
-    ranges 5E666E DDE4EA 14
+    sea 1 0 -10
+    land 706A52 626048 807A62
+    verge 6A645A
+    water 1E4A66
+    hills 18 8 5
+    ranges 4A5058 EEF2F6 12
     drive 2 0.2 0.95 5
-    bends 0.5 0.45 0.4
-    fields 0.1
-    p ROCK 0.1 3 80
-    p SHRUB 0.08 2 50 0.3 0.6
-    c 7A7A48
+    bends 0.55 0.5 0.45
+    fields 0
+    p ROCK 0.2 3 70
+    c 5E5A54
+    p BOULDER 0.02 10 80
+    c 68625A
+    p GRASS_TUFT 0.2 2 30
+    c 8A8448
+    p FLOWER_BUSH 0.04 4 30 0.3 0.5
+    c E8E4D0
+    p ICEBERG 0.07 40 400 0.8 3
+    floating
+    p COTTAGE 0.028 10 45
+    scatter RG_PEAT_HOUSE 0.008 11 30
+    scatter RG_FISH_RACK 0.045 8 24
+    scatter RG_SLED_DOGS 0.045 8 26
+    scatter RG_GL_HOUSE_ROCK 0.014 10 35
+    landmark RG_ICEBERG_WALL 30 60
+    floating
+    once 4
+    landmark RG_WHALE_JAW 9 20
+    once 2
+    landmark RG_FISH_RACK 9 20
+    once 4
+    landmark RG_PEAT_HOUSE 14 30
+    once 2
 
 place SOUTH_GREENLAND | SOUTH GREENLAND | GREENLAND | MORNING | NARSAQ
-    sea 1 0 -4
-    land 7E8A58 727E4E 8A8E60
-    hills 34 14 8
-    ranges 5E666E DDE4EA 14
+    sea 1 0 -10
+    land 6E9444 5E8438 848A52
+    verge 8A6E58
+    water 1E4E6A
+    hills 30 12 8
+    ranges 6A5A56 E4E8EC 16
     drive 2 0.2 0.95 5
-    bends 0.5 0.45 0.4
-    fields 0.1
-    p ROCK 0.1 3 80
-    p SHRUB 0.08 2 50 0.3 0.6
-    c 7A7A48
+    bends 0.55 0.5 0.45
+    fields 0.4
+    p ROCK 0.1 4 70
+    c 8A6A5E
+    p SHRUB 0.1 4 60 0.4 0.9
+    c 5A7438
+    p GRASS_TUFT 0.25 2 30
+    c A0A850
+    p ICEBERG 0.025 50 400 0.5 1.6
+    floating
+    p COTTAGE 0.014 11 45
+    scatter RG_WIRE_FENCE 0.3 6.5 7 1 1
+    scatter RG_SHEEP_BARN 0.012 13 35
+    scatter RG_SG_SHEEP 0.05 8 30
+    scatter RG_NORSE_FOUNDATION 0.008 10 30
+    landmark RG_HVALSEY 25 60
+    landmark RG_SHEEP_BARN 16 35
+    once 3
+    landmark RG_TURF_LONGHOUSE 16 40
+    once 2
+    landmark RG_FJORD_ICE 30 60
+    floating
+    once 4
+    landmark RG_NORSE_FOUNDATION 9 22
+    once 4

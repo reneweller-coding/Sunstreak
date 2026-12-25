@@ -164,3 +164,15 @@ angelica | place:WESTFJORDS | 6-8 | cow_parsley | 0.20
 daffodils | place:PEMBROKESHIRE | 3-4 | flowers_yellow | 0.40
 thrift | place:PEMBROKESHIRE, place:ORKNEY | 5-7 | flowers_pink | 0.12
 heather | place:MOURNE, place:SPEYSIDE | 7-10 | heather | 0.10
+
+# --- Regions V
+poppies and daisies | place:ALENTEJO | 3-6 | flowers_white | 0.20
+summer thistle | place:ALENTEJO | 6-9 | grass_gold | 0.50
+ferns | place:MINHO, place:MADEIRA, place:AZORES | all | fern | 0.20
+hydrangea | place:AZORES, place:MADEIRA | 6-9 | flowers_blue | 0.20
+broom | place:SERRA_DA_ESTRELA | 5-7 | broom | 0.30
+heather | place:SERRA_DA_ESTRELA | 8-10 | heather | 0.25
+oleander | place:AKAMAS | 4-7 | flowers_pink | 0.08
+smoke bush | place:KARST | 9-11 | flowers_red | 0.20
+cotton grass | place:DISKO_BAY, place:SOUTH_GREENLAND | 6-8 | cotton_grass | 0.30
+niviarsiaq | place:DISKO_BAY, place:SOUTH_GREENLAND | 7-8 | flowers_pink | 0.15

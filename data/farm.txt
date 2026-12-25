@@ -274,3 +274,6 @@ HERD_GOATS | place:FERLO, place:NORTHERN_GHANA | all | any | 0.15 | scatter
 # --- Regions H
 HERD_GOATS | place:RIF, place:MATMATA, place:SOUSS | all | any | 0.12 | scatter
 HERD_AWASSI | place:MIDDLE_ATLAS | all | any | 0.3 | scatter
+
+# --- Regions V
+BALES_WHITE | place:SOUTH_GREENLAND | 7-5 | meadow | 0.35 | edge
