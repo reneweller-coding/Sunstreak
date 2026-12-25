@@ -1,0 +1,681 @@
+# Regions of the Atlantic and Mediterranean countryside (package V): village houses, landmarks, things at the roadside.
+# Houses face the road with +x. Placed by data/architecture.txt ("Regions V") and data/places/96-regions-v-*.txt.
+
+# ---- Alentejo -----------------------------------------------------------------------------------------------------
+shape RG_MONTE_HOUSE
+    # A long, low whitewashed house of the Alentejo with a painted band at its foot and a tall broad chimney.
+    box 0 0.02 0 2.9 0.02 6.3 C8B48C
+    box 0 1.5 0 2.6 1.5 6 A
+    box 2.62 0.45 0 0.02 0.45 6 2A58B0
+    gable 0 3 0 2.6 6 1.2 0.15 B A
+    box 0.8 4.2 4.2 0.55 1.1 0.9 A
+    box 0.8 5.4 4.2 0.65 0.1 1 2A58B0
+    casements 2.61 0.95 -5.2 0 1 3.4 1 2 1 0.7 0.9 2A58B0 lit 0.3
+    casements 2.61 0.95 1.8 0 1 3.4 1 2 1 0.7 0.9 2A58B0 lit 0.3
+    box 2.63 1.1 0 0.03 1.1 0.55 2A58B0
+
+shape RG_MONTE_OCHRE
+    # The same house with its bands and door frame in ochre yellow, a little porch oven at one end.
+    box 0 0.02 0 2.9 0.02 6.3 C8B48C
+    box 0 1.5 0 2.6 1.5 6 A
+    box 2.62 0.45 0 0.02 0.45 6 E0A820
+    gable 0 3 0 2.6 6 1.2 0.15 B A
+    box -0.6 4.2 -4 0.6 1.2 0.8 A
+    box -0.6 5.5 -4 0.7 0.1 0.9 E0A820
+    dome 0.6 0 7 1.2 1.3 A
+    casements 2.61 0.95 -5.2 0 1 3.4 1 2 1 0.7 0.9 E0A820 lit 0.3
+    casements 2.61 0.95 1.8 0 1 3.4 1 2 1 0.7 0.9 E0A820 lit 0.3
+    box 2.63 1.1 0 0.03 1.1 0.55 E0A820
+
+shape RG_HOLM_OAK
+    # A holm oak of the montado: a short grey trunk and a low round dark crown, standing alone over the stubble.
+    cyl 0 0 0 0.4 0.28 2.4 6 5A5248
+    blob 0 3.8 0 2.8 1.8 2.8 4A5E34 0.4 leafy
+    blob 1 3.2 1.4 1.5 1 1.5 56683A 0.4 leafy
+
+shape RG_ANTA
+    # An anta: tall granite slabs standing in a ring, leaning together under one great capstone.
+    blob 0 -1.2 0 6 1.5 6 A89458 0.1 plain
+    ring 6 2.2 20
+    tbox 0 0 0 0.3 0.8 -0.5 3.3 0 0.22 0.55 8A847A
+    tbox 0.2 3.1 0 2.4 2.4 0 4.1 0.2 1.9 2.0 807A70
+    blob 3.6 0.4 2 1 0.6 1.4 8A847A 0.7 plain
+
+shape RG_MONTE_WALL
+    # A low whitewashed yard wall with a painted foot.
+    box 0 0.6 0 0.22 0.6 2.5 EDEAE0
+    box 0.23 0.18 0 0.01 0.18 2.5 2A58B0
+    box 0 1.24 0 0.28 0.05 2.5 C8C0AC
+
+shape RG_ALENTEJO_FLOCK
+    # Sheep grazing the stubble, the shepherd standing with his crook.
+    animal whitesheep 0 0 -2 30 graze
+    animal whitesheep 1.2 0 -0.4 150 graze
+    animal brownsheep -1 0 0.8 -60 graze
+    animal whitesheep 0.4 0 2 100 stand
+    person -1.8 0 -1 20 stand man top jacket 5A4A3A bottom trousers 3A3A34 hat flatcap 2A2A28 carry stick
+
+# ---- Minho --------------------------------------------------------------------------------------------------------
+shape RG_MINHO_HOUSE
+    # A granite farmhouse of the Minho: stores below, the dwelling above, reached by an outside stone stair.
+    box 0 0.02 0 3.9 0.02 4.8 8A8272
+    box 0 2.6 0 2.7 2.6 4.6 A
+    hip 0 5.2 0 2.7 4.6 1.5 0.35 B
+    repeat 9 0 0.3 -0.45
+    box 3.15 0.15 4.2 0.45 0.15 0.3 8E8A82
+    box 3.15 2.85 -0.1 0.5 0.1 0.7 8E8A82
+    casements 2.71 3.2 -4 0 1 3.4 1.6 2 1 0.85 1.3 F0EEE6 lit 0.35 bar head 8A857A sill 8A857A
+    casements 2.71 3.2 0.9 0 1 3.4 1.6 2 1 0.85 1.3 F0EEE6 lit 0.35 bar head 8A857A sill 8A857A
+    box 2.72 1.15 -2.2 0.03 1.15 0.9 7A2A22
+    casements 2.71 0.9 -0.6 0 1 2.4 0.9 1 1 0.7 0.7 3A3A30 lit 0.1
+
+shape RG_ESPIGUEIRO
+    # An espigueiro: a narrow granite maize store on stone stilts with flat caps, slatted sides, a cross on the gable.
+    mirror
+    mirrorx
+    cyl 0.55 0 1.9 0.18 0.14 1.1 6 8E8A82
+    mirror
+    mirrorx
+    cyl 0.55 1.1 1.9 0.36 0.36 0.14 8 9A968C
+    box 0 2 0 0.75 0.75 2.4 9A948A
+    repeat 12 0 0 0.38
+    box 0.76 2 -2.1 0.012 0.6 0.05 3A342C
+    gable 0 2.75 0 0.75 2.4 0.55 0.18 A8502E 9A948A
+    box 0 3.55 2.4 0.04 0.25 0.04 7A766E
+    box 0 3.65 2.4 0.04 0.04 0.16 7A766E
+
+shape RG_PERGOLA
+    # Vines trained high on granite posts along the field's edge, the grapes hanging above head height.
+    repeat 2 0 0 2.5
+    box 0.6 1.2 -1.25 0.09 1.2 0.09 9A968C
+    repeat 2 0 0 2.5
+    box -0.6 1.2 -1.25 0.09 1.2 0.09 9A968C
+    repeat 2 0 0 2.5
+    tube -0.7 2.4 -1.25 0.7 2.4 -1.25 0.04 4 6A5A44
+    blob 0 2.55 -1.2 0.9 0.28 1.3 4E7A2E 0.6 leafy
+    blob 0.1 2.55 1.2 0.9 0.3 1.3 5A8834 0.6 leafy
+    box 0.4 2.2 -0.6 0.09 0.14 0.09 3A2A4A
+    box -0.3 2.22 0.7 0.09 0.14 0.09 3A2A4A
+
+shape RG_BARROSA
+    # Barrosã cattle: chestnut cows with very long upright horns like a lyre.
+    animal cow 0 0 -1 40 graze coat 9A5A2E 8A4E28 horns D8C8A0 scale 0.9
+    animal cow -1.4 0 1.4 120 stand coat A8663A 8A4E28 horns D8C8A0 scale 0.85
+    mirrorx
+    tube 0.2 1.55 -0.3 0.55 2.1 -0.3 0.045 4 D8C8A0
+
+shape RG_GRANITE_BRIDGE
+    # An old granite bridge over a small river: round arches, cutwaters and a low parapet.
+    box 0 -0.3 0 7 0.35 24 4E6E6A water
+    repeat 4 0 0 9.5
+    tbox 0 -1.5 -14.25 2.6 1.4 0 3 -14.25 2 1.0 8A857A
+    repeat 5 0 0 9.5
+    arch 2 -0.2 -19 8.2 3.1 0.55 8 9A948A
+    mirrorx
+    repeat 5 0 0 9.5
+    arch 0.7 -0.2 -19 8.2 3.1 0.5 6 8A857A
+    box 0 3.6 0 2.4 0.3 24 9A948A
+    mirrorx
+    box 2.2 4.35 0 0.2 0.45 24 A8A296
+
+shape RG_MAIZE_SHEAVES
+    home place:MINHO | 0.003 6 30 | country
+    # Maize cut and stood up in conical stooks, pumpkins lying between.
+    repeat 3 0 0 2.4
+    spire 0 0 -2.4 0.8 2.2 7 C8A85A
+    repeat 3 0 0 2.4
+    blob 0.9 0.2 -1.8 0.28 0.2 0.28 D87820 0 plain
+
+# ---- Serra da Estrela ----------------------------------------------------------------------------------------------
+shape RG_SERRA_HOUSE
+    # A small mountain house of rough granite blocks, red tile, few and small openings.
+    box 0 0.02 0 2.8 0.02 3.9 7A746A
+    box 0 1.9 0 2.6 1.9 3.7 A
+    gable 0 3.8 0 2.6 3.7 1.4 0.2 B A
+    repeat 4 0 0.9 0
+    box 2.61 0.5 -2.6 0.01 0.16 0.6 A:0.85
+    repeat 4 0 0.9 0
+    box 2.61 0.95 2.5 0.01 0.16 0.7 A:0.85
+    box -0.5 5 -2.5 0.35 0.6 0.35 A:0.9
+    casements 2.62 2.3 -3 0 1 6 0.9 2 1 0.6 0.8 E8E4DA lit 0.4 head 6E6A62
+    box 2.63 0.95 0 0.03 0.95 0.5 6A2A1E
+
+shape RG_BOULDER_PILE
+    # Granite boulders of the high plateau, rounded and stacked, broom between them.
+    blob 0 0.6 0 2.8 1.9 3 8E8880 0.55 plain
+    blob 0.6 2.8 -0.6 1.6 1.2 1.8 989288 0.6 plain
+    blob -1 0.6 3 1.8 1.2 1.6 847E76 0.6 plain
+    blob 1.4 0.3 -3 1.3 0.9 1.4 8A847C 0.6 plain
+    blob 2.4 0.4 1.6 0.9 0.6 0.9 C8B428 0.8 leafy
+
+shape RG_CABANA
+    # A shepherd's hut: a ring of dry granite under a pointed roof of rye straw.
+    cyl 0 0 0 2 1.85 1.4 10 8A847A
+    spire 0 1.4 0 2.3 2 10 A89458
+    box 1.9 0.6 0 0.12 0.6 0.4 2A2018
+
+shape RG_ESTRELA_FLOCK
+    # Mountain sheep, dark and pale, with the big shaggy guard dog of the range.
+    animal brownsheep 0 0 -2 20 graze
+    animal whitesheep 1.3 0 -0.6 140 graze
+    animal brownsheep -1.2 0 0.4 -40 stand
+    animal whitesheep 0.2 0 1.8 90 graze
+    animal dog -0.4 0 -3.4 30 sit coat B8884A 3A2A1C scale 1.25
+
+shape RG_CANTARO
+    # A great granite tower above the glacial valley, split by clefts, scree fanning from its foot.
+    tbox 0 -5 0 26 40 0 8 0 15 24 7E786A
+    tbox -2 8 -4 12 14 -3 40 -5 7 9 8E887E
+    tbox 4 8 10 7 9 4 30 11 3.5 5 847E74
+    tbox -3 40 -5 7 9 -4 46 -5 3 4 969086
+    tbox 0 8 -18 7 7 1 22 -19 4 4 8A847A
+    blob 14 2 6 8 5 12 6E7248 0.5 plain
+    tri 9.6 12 -8 5 34 -6 8.2 14 -3 4E4A42
+    box -4 46.5 -5 1.5 0.5 2 E8ECF0
+
+shape RG_CHEESE_STALL
+    home place:SERRA_DA_ESTRELA | 0.003 2 6 | stand
+    # Round ewe's-milk cheeses bound in white cloth, smoked sausages hanging from the rail.
+    box 0 0.8 0 0.45 0.04 1.3 8A6A48
+    mirror
+    mirrorx
+    box 0.35 0.4 1.15 0.04 0.4 0.04 6A4A30
+    repeat 4 0 0 0.58
+    cyl 0 0.84 -0.9 0.24 0.24 0.14 10 E8D8A8
+    repeat 4 0 0 0.58
+    cyl 0 0.89 -0.9 0.25 0.25 0.05 10 F4F2EA
+    mirror
+    box -0.45 1.4 1.3 0.04 1.4 0.04 6A4A30
+    tube -0.45 2.7 -1.3 -0.45 2.7 1.3 0.03 4 6A4A30
+    repeat 8 0 0 0.3
+    box -0.45 2.4 -1.05 0.04 0.26 0.05 7A2A1A
+    person -1 0 0 0 stand woman top shirt 7A2A3A bottom longskirt 2A2A2A hat scarf 2A2A2A
+
+# ---- Madeira ------------------------------------------------------------------------------------------------------
+shape RG_SANTANA_HOUSE
+    # A Santana house: a steep thatch coming down to the ground like a tent, a white front with red door and blue frames.
+    box 0 0.05 0 3.4 0.05 3.4 7A746A
+    gable 0 0.9 0 3 2.6 4.6 0.35 B A
+    box 0 0.5 0 2.7 0.45 2.6 A:0.9
+    quad -2.2 1 2.63 2.2 1 2.63 0.7 4 2.63 -0.7 4 2.63 F4F2EA
+    quad 2.2 1 -2.63 -2.2 1 -2.63 -0.7 4 -2.63 0.7 4 -2.63 F4F2EA
+    box 0 1.3 2.66 0.55 1.2 0.02 C8281E
+    mirrorx
+    box 1.25 1.6 2.66 0.35 0.4 0.02 2A58B0
+    box 0 3.3 2.66 0.35 0.3 0.02 2A58B0
+    box 0 1.3 -2.66 0.55 1.2 0.02 C8281E
+
+shape RG_SANTANA_FRONT
+    home place:MADEIRA | 0.006 9 24 | country
+    # A thatched house of the north coast with its gable and painted front to the road, flowers in its garden.
+    box 0 0.05 0 3.2 0.05 3.4 6E8A48
+    box -0.2 0.6 0 2.4 0.6 2.4 F4F2EA
+    tri 2.7 1.2 -2.9 2.7 1.2 2.9 2.7 6 0 C8281E
+    tri 2.72 1.5 -2.3 2.72 1.5 2.3 2.72 5.2 0 F4F2EA
+    quad 2.9 0.6 -3.2 -2.7 0.6 -3.2 -2.7 6.2 0 2.9 6.2 0 A8904E
+    quad 2.9 6.2 0 -2.7 6.2 0 -2.7 0.6 3.2 2.9 0.6 3.2 9A8448
+    tri -2.6 1.2 2.9 -2.6 1.2 -2.9 -2.6 6 0 F4F2EA
+    box 2.74 1.3 0 0.02 1.1 0.5 C8281E
+    mirror
+    box 2.74 1.6 1.25 0.02 0.4 0.32 2A58B0
+    box 2.74 3.4 0 0.02 0.35 0.35 2A58B0
+    repeat 5 0 0 1.2
+    blob 3.2 0.3 -2.4 0.35 0.3 0.45 D84A78 0.6 leafy
+
+shape RG_POIO
+    # A terrace of dry basalt stone, the little plot on it in banana plants, cabbages or cane.
+    box -0.4 0.6 0 1.0 0.6 2.5 5A564E
+    repeat 5 0 0 1
+    blob 0.62 0.45 -2 0.1 0.3 0.4 6E6A62 0.8 plain
+    box -0.4 1.22 0 1.0 0.04 2.5 7A5234
+    repeat 3 0 0 1.6
+    tube -0.4 1.2 -1.6 -0.4 2.7 -1.6 0.09 5 8A9A4A
+    repeat 3 0 0 1.6
+    fronds -0.4 2.8 -1.6 6 1.3 0.7 4E8A32
+
+shape RG_LEVADA
+    # A levada: the narrow stone channel that carries water round the slopes, a footpath beside it.
+    box 0 0.25 0 0.5 0.25 2.5 8A867C
+    box 0 0.51 0 0.3 0.01 2.5 4A8A9A water
+    box 0.85 0.06 0 0.35 0.06 2.5 8A6A48
+
+shape RG_AGAPANTHUS
+    # Lily of the Nile in blue and white heads along the roadside.
+    blob 0 0.25 -1.4 0.45 0.3 1.1 3E6E30 0.6 leafy
+    blob 0 0.25 1.2 0.45 0.3 1.1 3E6E30 0.6 leafy
+    repeat 6 0 0 0.85
+    tube 0 0.3 -2.1 0 0.85 -2.1 0.02 3 4E7A34
+    repeat 6 0 0 0.85
+    blob 0 0.95 -2.1 0.22 0.16 0.22 6A78D8 0.5 leafy
+
+shape RG_PICO
+    # Basalt peaks of the island's heart: sharp green ridges with bare dark crowns above the clouds.
+    tbox 0 -6 0 40 55 2 34 -4 7 14 3E5A34
+    tbox 8 -6 34 24 26 9 24 37 3 5 466038
+    tbox -6 -6 -34 26 28 -8 28 -37 3 5 385230
+    tbox 2 34 -4 7 14 3 52 -5 1 3 4E4A42
+    tbox 9 24 37 3 5 10 33 38 0.6 1 55504A
+    blob 12 16 8 16 3 34 E4E8EC 0.3 plain
+
+# ---- Azores -------------------------------------------------------------------------------------------------------
+shape RG_AZORES_HOUSE
+    # A white house of the Azores, every corner, door and window framed in black basalt.
+    box 0 0.02 0 2.8 0.02 4.6 6A6862
+    box 0 2 0 2.6 2 4.4 A
+    gable 0 4 0 2.6 4.4 1.6 0.25 B A
+    mirror
+    mirrorx
+    box 2.62 2 4.4 0.04 2 0.18 2E2C2A
+    box 2.62 3.9 0 0.03 0.12 4.4 2E2C2A
+    box 2.62 0.2 0 0.02 0.2 4.4 2E2C2A
+    casements 2.61 0.9 -3.8 0 1 2.6 1.4 2 1 0.8 1.2 2E2C2A lit 0.35 bar head 2E2C2A sill 2E2C2A
+    casements 2.61 0.9 1.2 0 1 2.6 1.4 2 1 0.8 1.2 2E2C2A lit 0.35 bar head 2E2C2A sill 2E2C2A
+    box 2.62 1.25 0 0.02 1.25 0.65 2E2C2A
+    box 2.65 1.15 0 0.02 1.1 0.48 2A6A4A
+    box -0.6 5.4 3 0.45 0.9 0.45 A
+
+shape RG_HORTENSIA
+    # A hedge of hydrangeas, shoulder high and heavy with blue heads.
+    blob 0 0.55 -1.3 0.75 0.7 1.4 3A6A30 0.5 leafy
+    blob 0 0.55 1.3 0.75 0.7 1.4 447434 0.5 leafy
+    blob 0.5 0.9 -1.8 0.4 0.32 0.45 5A78D8 0.5 leafy
+    blob 0.55 0.8 -0.4 0.42 0.34 0.46 6A8CE0 0.5 leafy
+    blob 0.45 1.05 0.8 0.4 0.32 0.45 7A6CC8 0.5 leafy
+    blob 0.55 0.75 1.9 0.4 0.3 0.42 5A88DC 0.5 leafy
+    blob 0.1 1.25 0.1 0.45 0.3 0.5 6A80D8 0.5 leafy
+
+shape RG_BASALT_WALL
+    # A field wall of black lava stones.
+    box 0 0.5 0 0.35 0.5 2.5 2E2C2A
+    repeat 5 0 0 1
+    blob 0.05 1.05 -2 0.32 0.22 0.45 3A3734 0.8 plain
+
+shape RG_CURRAIS
+    # Currais: little pens of black stone, each sheltering a few low vines from the salt wind.
+    box 0 0.03 0 5.5 0.03 7.5 4A4440
+    repeat 5 2.4 0 0
+    box -4.8 0.4 0 0.2 0.4 7.2 33302C
+    repeat 6 0 0 2.8
+    box 0 0.35 -7 5 0.35 0.18 3A3632
+    repeat 4 2.4 0 0
+    blob -3.6 0.35 -5.5 0.65 0.35 0.7 5E8A34 0.6 leafy
+    repeat 4 2.4 0 0
+    blob -3.6 0.35 0.2 0.65 0.35 0.7 6A9438 0.6 leafy
+    repeat 4 2.4 0 0
+    blob -3.6 0.35 4.2 0.65 0.35 0.7 5E8A34 0.6 leafy
+
+shape RG_CRATER_LAKE
+    # A crater lake: a ring of steep green walls with a blue lake in one half and a green one in the other.
+    box 0 0.2 -13 17 0.3 13 2E62B0 water
+    box 0 0.2 13 17 0.3 13 2E8A62 water
+    ring 11 25 0
+    tbox 0 -4 0 8 10 1.5 6 0 2 8 3E6A30
+    ring 11 25 16
+    tbox 0 -4 0 7 8 1 4.5 0 2 6 4A7A38
+    box 0 0.7 0 17 0.12 0.6 9A968A
+
+shape RG_AZORES_COWS
+    home place:AZORES | 0.012 9 35 | country
+    # Black and white dairy cows in a steep green pasture, a milk can by the gate.
+    animal cow 0 0 -2 30 graze coat F0F0EC 1E1C1A
+    animal cow -1.6 0 1 140 graze coat F0F0EC 1E1C1A
+    animal cow 0.6 0 2.8 -70 lie coat F0F0EC 1E1C1A
+    cyl 2.6 0 -0.6 0.22 0.22 0.6 8 B8BCC0 shiny
+    cyl 2.6 0.6 -0.6 0.22 0.12 0.2 8 B8BCC0 shiny
+
+# ---- Akamas -------------------------------------------------------------------------------------------------------
+shape RG_PAPHOS_HOUSE
+    # A village house near the Akamas: blocks of golden limestone, a flat tiled roof, an arched door and blue shutters.
+    box 0 0.02 0 3.2 0.02 4.2 A89470
+    box 0 1.9 0 2.7 1.9 4 A
+    hip 0 3.8 0 2.7 4 1.2 0.35 B
+    casements 2.71 1.6 -3.6 0 1 2.4 1.3 1 1 0.9 1.1 5A3A24 lit 0.35 shutters 3A6A9A
+    casements 2.71 1.6 1.2 0 1 2.4 1.3 1 1 0.9 1.1 5A3A24 lit 0.35 shutters 3A6A9A
+    box 2.72 1.05 0 0.03 1.05 0.65 3A6A9A
+    tube 2.69 2.1 0 2.71 2.1 0 0.65 8 A:0.8
+    box 0 4.3 -3.99 2.7 0.08 0.02 A:0.8
+
+shape RG_CAROB
+    # A carob tree: a short thick trunk and a broad, dense, very dark crown, pods hanging in it.
+    cyl 0 0 0 0.55 0.35 1.8 7 6A5444
+    blob 0 3.2 0 3.2 2.1 3.2 2E4A26 0.4 leafy
+    blob 1.2 2.4 -1.5 1.7 1.2 1.7 3A5A2C 0.4 leafy
+    repeat 5 0 0 0.8
+    box 2.5 2 -1.6 0.03 0.35 0.06 4A2E1E
+
+shape RG_CY_GOATS
+    home place:AKAMAS | 0.01 8 35 | country
+    # Long-eared goats browsing the maquis, one reared up into a bush.
+    blob 0 0.6 0 0.9 0.8 0.9 5A6A34 0.6 leafy
+    animal goat 1.3 0 0 180 rear coat C8B898 6A4A2A
+    animal goat -0.4 0 1.8 60 graze coat 3A2A20 C8B898
+    animal goat 0.4 0 -2 -40 stand coat E8E0D0 8A5A30
+
+shape RG_GORGE_WALL
+    # Walls of pale limestone like those of the Avakas gorge: two tall leaning cliffs with a dark cleft between.
+    tbox -4 -3 -16 9 13 -3 22 -14 5 9 B0A078
+    tbox -4 -3 15 9 13 -3 26 13 5 9 A89870
+    tbox -10 -3 0 6 30 -12 18 0 3 24 8E8262
+    tbox -2 8 -16 7.6 12 -2 9.4 -16 7.4 11.6 8A7C5A
+    tbox -2 14 15 6.8 11 -2 15 15 6.6 10.8 92825E
+    blob -4 23 -14 4 1.5 7 4E6030 0.6 leafy
+    blob -4 27 13 4 1.5 7 4E6030 0.6 leafy
+    blob 4 0.8 -5 2 1.4 2.4 A89A74 0.8 plain
+    blob 5 0.6 6 1.5 1 1.6 9A8C68 0.8 plain
+
+shape RG_TURTLE_NESTS
+    home place:AKAMAS | 0.006 8 40 | coast
+    # A sandy patch where turtles lay: small wire cages set over the nests, each with its stake and tag.
+    box 0 0.03 0 2.6 0.03 4 D8C090
+    repeat 3 0 0 2.6
+    spire 0 0 -2.6 0.55 0.6 4 6A6A62
+    repeat 3 0 0 2.6
+    tube 0.8 0 -2.6 0.8 0.8 -2.6 0.03 4 7A5A38
+    repeat 3 0 0 2.6
+    box 0.8 0.75 -2.6 0.02 0.1 0.18 F4F2EA
+
+# ---- Slovene Karst ------------------------------------------------------------------------------------------------
+shape RG_KARST_HOUSE
+    # A Karst house: grey-white limestone, a heavy roof of stone slabs, a portal carved round the yard door.
+    box 0 0.02 0 2.9 0.02 4.6 8A867C
+    box 0 2.2 0 2.7 2.2 4.4 A
+    gable 0 4.4 0 2.7 4.4 1.7 0.1 B A
+    repeat 4 -0.6 0.38 0
+    box 2.55 4.55 0 0.05 0.035 4.4 6E6A60
+    box 0 6.4 3.4 0.35 0.5 0.35 A
+    box 0 6.95 3.4 0.55 0.1 0.55 7A766C
+    casements 2.71 1 -3.8 0 1 2.6 1.2 2 1 0.7 1 E8E4D8 lit 0.3 head C8C2B2 sill C8C2B2
+    casements 2.71 1 1.2 0 1 2.6 1.2 2 1 0.7 1 E8E4D8 lit 0.3 head C8C2B2 sill C8C2B2
+    casements 2.71 2.9 -3.8 0 1 7.6 1 4 1 0.6 0.8 E8E4D8 lit 0.25 sill C8C2B2
+    box 2.72 1.2 0 0.02 1.2 0.8 C8C2B2
+    box 2.75 1.05 0 0.02 1.05 0.55 6A4228
+
+shape RG_KARST_WALL
+    # A dry wall of the Karst: pale limestone stones picked from the fields, laid without mortar.
+    box 0 0.45 0 0.35 0.45 2.5 9A968A
+    repeat 5 0 0 1
+    blob 0.03 0.95 -2 0.3 0.2 0.45 AAA698 0.9 plain
+    blob 0.34 0.4 -0.9 0.08 0.22 0.35 7E7A70 0.8 plain
+    blob 0.34 0.55 1.3 0.08 0.2 0.3 B0AC9E 0.8 plain
+
+shape RG_STERNA
+    # A village well over its cistern: a round stone curb on two steps with an iron arch and pulley.
+    cyl 0 0 0 1.5 1.5 0.2 10 9A968A
+    cyl 0 0.2 0 0.85 0.8 0.85 10 B0AC9E
+    cyl 0 1.06 0 0.6 0.6 0.02 10 1E2A30
+    mirror
+    tube 0 1.05 0.75 0 2.3 0.6 0.04 4 3A3A3A
+    tube 0 2.3 -0.6 0 2.3 0.6 0.04 4 3A3A3A
+    hoop 0 2.05 0 0.18 0.03 8 3A3A3A
+
+shape RG_SHEPHERD_STONE_HUT
+    # A field hut of the Karst built wholly of stone, its roof corbelled into a low cone.
+    cyl 0 0 0 2 1.9 1.7 10 9A968A
+    cyl 0 1.7 0 2.15 1.1 0.8 10 8A867A
+    cyl 0 2.5 0 1.15 0.25 0.9 10 7E7A70
+    box 1.93 0.65 0 0.08 0.65 0.4 241E18
+
+shape RG_LIPIZZANERS
+    home place:KARST | 0.01 9 40 | country
+    # White Lipizzaner horses in a walled pasture, a dark foal among them.
+    animal horse 0 0 -2 30 graze coat E8E6E0 C8C6C0
+    animal horse -1.6 0 1.4 150 stand coat F0EEEA D0CEC8
+    animal horse 1 0 2.6 -50 graze coat 4A3E36 2A221C scale 0.65
+
+shape RG_HILL_VILLAGE
+    # A walled village crowning its hill: stone houses close together and the church tower with its pointed cap.
+    blob 0 -6 0 24 17 44 6E7A42 0.15 plain
+    box 0 7 0 12 5 26 8E8A7E
+    box 2 14 -16 5 2.5 6 B0AC9E
+    gable 2 16.5 -16 5 6 2.5 0.3 7A6A5A B0AC9E
+    box 3 14.5 -3 5 3 6 A8A294
+    gable 3 17.5 -3 5 6 2.6 0.3 8A7A68 A8A294
+    box 1 13.8 18 5 2.2 6 B8B2A2
+    gable 1 16 18 5 6 2.4 0.3 7A6A5A B8B2A2
+    box -3 18 8 2.4 9 2.4 B0AC9E
+    casements 5.42 14 -20 0 1 8 2 3 1 0.9 1.2 E8E4D8 lit 0.3
+    casements 8.02 13.5 -8 0 1 10 2 4 1 0.9 1.2 E8E4D8 lit 0.3
+    box -0.55 24.5 8 0.05 1 0.7 2A241E
+    cyl -3 27 8 2.6 2.0 1 8 8A8478
+    dome -3 28 8 2.1 1.8 6E6A5E
+    spire -3 29.6 8 0.7 4 6 6E6A5E
+
+# ---- Tikves -------------------------------------------------------------------------------------------------------
+shape RG_TIKVES_HOUSE
+    # A house of the Vardar wine villages: a stone ground floor, a white upper storey on wooden beams, red tile.
+    box 0 0.02 0 3.3 0.02 4.4 9A8262
+    box 0 1.3 0 2.6 1.3 4 9A8A72
+    box 0.3 3.8 0 2.9 1.2 4.2 A
+    hip 0.3 5 0 2.9 4.2 1.4 0.45 B
+    repeat 7 0 0 1.35
+    box 3.18 2.62 -4 0.05 0.12 0.1 5A3A24
+    casements 3.21 3.2 -3.8 0 1 7.6 1.4 4 1 0.85 1.15 5A3A24 lit 0.35 bar
+    box 2.62 1.1 -1.5 0.02 1.1 0.7 5A3A24
+    casements 2.61 0.9 0.8 0 1 2.6 0.9 2 1 0.6 0.7 5A3A24 lit 0.15
+
+shape RG_PEPPER_STRINGS
+    home place:TIKVES | 0.012 8 22 | country
+    # Red peppers threaded on strings and hung in the sun from a wooden frame.
+    mirror
+    box 0 1.1 2 0.06 1.1 0.06 6A4A30
+    tube 0 2.15 -2 0 2.15 2 0.04 4 6A4A30
+    repeat 9 0 0 0.45
+    box 0 1.55 -1.8 0.07 0.55 0.13 B82418
+    repeat 8 0 0 0.45
+    box 0.03 1.75 -1.58 0.06 0.35 0.1 D83A20
+
+shape RG_TOBACCO_RACK
+    home place:TIKVES | 0.006 10 35 | country
+    # Strings of small tobacco leaves drying on low frames under a sheet of plastic.
+    mirror
+    mirrorx
+    box 1.2 0.7 2.4 0.05 0.7 0.05 6A4A30
+    repeat 7 0.36 0 0
+    box -1.1 0.85 0 0.04 0.4 2.3 A89238
+    tbox 0 1.4 0 1.35 2.5 0 1.7 0 0.1 2.5 C8D0D4
+
+shape RG_GRAPE_CART
+    home place:TIKVES | 0.004 5 14 | stand
+    # The grape harvest on a tractor trailer, heaped crates of dark and pale bunches.
+    box 0 0.8 0 0.9 0.08 1.7 2A6A3A
+    mirrorx
+    box 0.92 1.15 0 0.04 0.3 1.7 2A6A3A
+    mirror
+    mirrorx
+    tyre 0.95 0.45 1.0 0.45 0.3 8
+    repeat 4 0 0 0.8
+    box -0.42 1.1 -1.2 0.36 0.22 0.32 3A2A5A
+    repeat 4 0 0 0.8
+    box 0.42 1.1 -1.2 0.36 0.22 0.32 A8B840
+    person 1.7 0 0 180 stand man top shirt A84A2A bottom trousers 3A4A5A hat cap 2A3A2A
+
+shape RG_LAKE_CLIFFS
+    # The reservoir in its canyon: bands of reddish and ochre rock standing out of still green water.
+    box 6 0.1 0 14 0.2 34 3E7A72 water
+    tbox -10 -3 -18 8 14 -10 16 -18 5 10 A8744A
+    tbox -12 -3 4 8 12 -12 23 4 4 8 B8905A
+    tbox -10 -3 24 7 11 -10 13 24 4 8 9A6A44
+    tbox -10.5 6 -18 7.1 13 -10.5 8 -18 6.8 12.4 D0B080
+    tbox -12 9 4 6.6 10.7 -12 11 4 6.3 10.2 7A5236
+    blob -10 17 -16 4 1.4 7 56682E 0.6 leafy
+    blob -12 24 5 3 1.2 5 56682E 0.6 leafy
+
+shape RG_WINE_CELLAR
+    home place:TIKVES | 0.004 14 45 | country
+    # A vaulted cellar dug into a bank, its stone front with a round door and casks beside it.
+    blob -2 0 0 3.6 2.6 4.4 8A8448 0.2 plain
+    box 1.2 1.3 0 0.4 1.3 2.2 B0986C
+    box 1.63 0.9 0 0.02 0.9 0.8 4A2E1A
+    tube 1.6 1.8 0 1.65 1.8 0 0.8 8 4A2E1A
+    repeat 2 0 0 1
+    cyl 2.3 0 1.8 0.42 0.42 1 9 8A5A30
+
+# ---- Disko Bay ----------------------------------------------------------------------------------------------------
+shape RG_GL_HOUSE
+    # A timber house of the Greenlandic towns: one bright colour, white window frames, steep roof, steps up to the door.
+    box 0 0.5 0 2.6 0.5 3.7 6A6862
+    box 0 2.1 0 2.5 1.1 3.6 A
+    gable 0 3.2 0 2.5 3.6 2.2 0.3 B A
+    mirror
+    mirrorx
+    box 2.52 2.1 3.6 0.06 1.1 0.12 F4F4F0
+    casements 2.51 1.6 -3.2 0 1 2.4 1.2 1 1 1 1 F4F4F0 lit 0.55 bar
+    casements 2.51 1.6 0.8 0 1 2.4 1.2 1 1 1 1 F4F4F0 lit 0.55 bar
+    box 2.52 1.95 0 0.02 0.95 0.45 F4F4F0
+    repeat 3 0.28 -0.3 0
+    box 2.75 0.9 0 0.16 0.07 0.7 7A6A50
+    box -0.6 5 1.8 0.22 0.45 0.22 3A3A3E
+
+shape RG_GL_HOUSE_ROCK
+    home place:DISKO_BAY, place:SOUTH_GREENLAND | 0.004 10 45 | country pastel
+    # A painted house standing on the bare rock on short posts, away from the others.
+    blob 0 -0.5 0 4.5 1.5 5 6E6A62 0.35 plain
+    mirror
+    mirrorx
+    box 2 1.2 2.8 0.14 0.6 0.14 4A4640
+    box 0 2.9 0 2.4 1.1 3.2 A
+    gable 0 4 0 2.4 3.2 2 0.3 3A3A40 A
+    casements 2.41 2.4 -2.8 0 1 5.6 1.2 2 1 1 1 F4F4F0 lit 0.55 bar
+
+shape RG_FISH_RACK
+    home place:DISKO_BAY | 0.012 8 28 | country
+    # Halibut split and hung to dry on a high wooden rack, out of the dogs' reach.
+    mirror
+    mirrorx
+    tube 0.6 0 2.4 0.1 2.6 2.4 0.07 4 6A5A48
+    tube 0 2.5 -2.6 0 2.5 2.6 0.06 4 6A5A48
+    repeat 10 0 0 0.5
+    box 0.05 1.95 -2.25 0.03 0.5 0.13 C8B088
+
+shape RG_SLED_DOGS
+    home place:DISKO_BAY | 0.014 8 35 | country
+    # Greenland dogs resting for the summer on the open ground, each by its place, a sled upturned beside them.
+    animal husky 0 0 -2.4 20 lie coat E8E4D8 8A7A62
+    animal husky -1.6 0 -0.4 120 sit coat 3A3430 E8E4D8
+    animal husky 0.6 0 1.2 -40 lie coat C8A878 F0E8D8
+    animal husky -0.8 0 2.8 200 stand coat E8E4D8 B8B0A0
+    mirrorx
+    tube 2.4 0.5 -1.4 2.4 0.5 1.4 0.06 4 7A5A38
+    repeat 6 0 0 0.45
+    box 2.4 0.58 -1.15 0.45 0.03 0.09 8A6A44
+
+shape RG_WHALE_JAW
+    # Two great whale jawbones set up as an arch.
+    tube 0 0 -2 0 3 -1.6 0.24 6 D8D0BC
+    tube 0 0 2 0 3 1.6 0.24 6 D8D0BC
+    tube 0 3 -1.6 0 4.6 0 0.18 6 D8D0BC
+    tube 0 3 1.6 0 4.6 0 0.18 6 D8D0BC
+    blob 0 -0.2 0 1 0.5 3 6E6A62 0.5 plain
+
+shape RG_PEAT_HOUSE
+    # An old Greenlandic house of stone and turf, one window, a wooden door in a deep entry.
+    box 0 0.9 0 2.2 0.9 3.2 6A6450
+    repeat 3 0 0.55 0
+    box 2.22 0.2 0 0.03 0.04 3.2 4A4638
+    hip 0 1.8 0 2.4 3.4 1 0.25 66783E
+    box 2.5 0.75 -1 0.35 0.75 0.6 5A5444
+    box 2.87 0.65 -1 0.02 0.65 0.38 7A2A1E
+    box 2.23 1.1 1.4 0.03 0.4 0.5 C8D0D4
+
+shape RG_ICEBERG_WALL
+    # A great berg grounded off the shore: a tabletop of white ice with blue clefts and a smaller tower beside it.
+    box 0 0.05 0 18 0.15 34 2E5E78 water
+    tbox 0 -2 -6 9 18 1 14 -6 7 15 E4EEF4
+    tbox 1 14 -12 5 6 2 21 -13 2 2.5 F0F6FA
+    tbox -2 -2 20 5 7 -3 23 21 1.5 2 DCE8F0
+    quad 9.2 0 -10 9.2 0 -7 8.2 13 -8 8.2 13 -9 7AB8D8
+    quad 8.6 0 3 8.6 0 5 7.6 12 4.5 7.6 12 3.6 8AC4E0
+    blob 8 0.3 12 2 1 3 E8F0F4 0.7 plain
+
+# ---- South Greenland ----------------------------------------------------------------------------------------------
+shape RG_SHEEP_BARN
+    # A long sheep barn of a fjord farm: corrugated walls, a low red roof, the doors at the gable end.
+    box 0 1.3 0 3.4 1.3 7 D8D4C8
+    repeat 17 0 0 0.8
+    box 3.42 1.3 -6.4 0.015 1.3 0.03 B8B4A8
+    gable 0 2.6 0 3.4 7 1.5 0.3 9A3428 D8D4C8
+    casements 3.43 1.4 -6 0 1 12 0.8 5 1 0.8 0.6 6A6A62 lit 0.2
+    box 0 1 7.02 1.2 1 0.03 6A4A34
+
+shape RG_SG_SHEEP
+    home place:SOUTH_GREENLAND | 0.016 8 40 | country
+    # Ewes and fat lambs of the fjord farms loose on the green slopes.
+    animal whitesheep 0 0 -2 40 graze
+    animal lamb 0.6 0 -1 70 stand
+    animal brownsheep -1.4 0 1 150 graze
+    animal whitesheep 0.8 0 2.4 -60 lie
+    animal lamb 1.4 0 3.2 -20 lie
+
+shape RG_HVALSEY
+    # The roofless stone church of the Norse farmers: two tall gables still standing, walls with small windows.
+    box 0 0.03 0 5.5 0.05 10 6E8A48
+    mirrorx
+    box 3.6 1.8 0 0.55 1.8 8 8E8674
+    mirrorx
+    box 4.17 2.3 -3 0.02 0.5 0.35 2A261E
+    mirrorx
+    box 4.17 2.3 3 0.02 0.5 0.35 2A261E
+    mirror
+    box 0 2.8 8 4.1 2.8 0.55 948C7A
+    tri -4.1 5.6 8 4.1 5.6 8 0 8.2 8 948C7A
+    tri -4.1 5.6 -8 0 8.2 -8 4.1 5.6 -8 948C7A
+    box 0 1.3 8.57 0.7 1.3 0.02 2A261E
+    box 0 4.4 8.57 0.4 0.8 0.02 2A261E
+
+shape RG_NORSE_FOUNDATION
+    home place:SOUTH_GREENLAND | 0.005 10 45 | country
+    # The turf-grown stone footings of an old farmstead.
+    mirrorx
+    box 2.4 0.3 0 0.45 0.3 4.2 8A8474
+    mirror
+    box 0 0.3 4.2 2.4 0.3 0.45 827C6C
+    repeat 6 0 0 1.4
+    blob 2.4 0.62 -3.5 0.4 0.2 0.55 6E8A44 0.6 plain
+    blob -2.4 0.65 1.4 0.5 0.25 0.7 6E8A44 0.6 plain
+    blob 0 0.2 -4.6 0.7 0.3 0.4 9A9484 0.8 plain
+
+shape RG_TURF_LONGHOUSE
+    # A longhouse of turf and timber as the first farmers built it, rebuilt by the fjord.
+    box 0 1 0 3.6 1 8 5E6A3A
+    repeat 3 0 0.55 0
+    box 3.62 0.3 0 0.02 0.04 8 46502C
+    hip 0 2 0 3.8 8.2 2.2 0.2 6E8038
+    box 3.64 0.95 0 0.04 0.95 0.65 5A3A20
+    box 0 4.1 2 0.4 0.3 0.4 5A5248
+
+shape RG_FJORD_ICE
+    # Floes and small bergs drifted into the fjord, white on the dark water.
+    box 0 0.03 0 12 0.1 22 2A566E water
+    tbox 0 -1 -9 3.4 4 0.6 4.5 -9.5 1.5 2 E8F2F8
+    tbox 3 -1 6 2 3 3 2.2 6 1.4 2.2 DCEAF4
+    tbox -4 -1 12 2.5 2.2 -4.5 6 12.5 0.5 0.6 F0F6FA
+    blob 5 0.1 -2 1.5 0.5 2 E4EEF4 0.7 plain
+    blob -5 0.1 -1 1 0.4 1.2 E4EEF4 0.7 plain
+
+# ---- churches ------------------------------------------------------------------------------------------------------
+shape RG_AZ_CHAPEL
+    # A white Portuguese parish church with dark stone corners, a curved gable and one bell tower.
+    box 0 0.03 0 3.6 0.03 6.6 8A867C
+    box 0 2.9 0 3.2 2.9 6 F4F2EA
+    gable 0 5.8 0 3.2 6 1.8 0.1 A84A2E F4F2EA
+    box -0.2 5 7.2 2 5 1.3 F4F2EA
+    mirrorx
+    box 2.05 5 8.45 0.18 5 0.1 3A3836
+    spire -0.2 10 7.2 1.9 2.4 4 A84A2E
+    box 1.82 8.2 7.2 0.03 0.8 0.45 2A2420
+    casements 3.21 2.4 -5 0 1 9 1.8 3 1 0.8 1.4 3A3836 lit 0.45 head 3A3836 sill 3A3836
+    box 3.22 1.4 0 0.02 1.4 0.85 3A3836
+    box 3.24 1.3 0 0.02 1.25 0.65 5A3A24
+    mirror
+    box 3.21 2.9 5.85 0.03 2.9 0.2 3A3836
+
+shape RG_GL_CHURCH
+    # A timber church of Greenland: red walls, white windows, a small ridge turret with a pointed cap.
+    box 0 0.3 0 3.3 0.3 6.2 5A5852
+    box 0 2.4 0 3 1.8 6 8A2A22
+    gable 0 4.2 0 3 6 2.8 0.3 2A2C30 8A2A22
+    casements 3.01 1.4 -5 0 1 10 2 4 1 0.9 1.7 F4F4F0 lit 0.5 bar
+    box 0 7.4 4 0.9 1 0.9 F0EEE8
+    spire 0 8.4 4 1.3 2.6 4 2A2C30
+    box 0 10.9 4 0.05 0.5 0.05 E8E4D8
+    box 0 1.7 6.01 0.8 1.1 0.03 F4F4F0

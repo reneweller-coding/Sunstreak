@@ -311,3 +311,6 @@ HAY_STOOKS | place:PODLASIE | 6-9 | meadow, stubble, rye | 0.25 | scatter
 # --- Regions R
 HAYSTACK_POLE | place:MARAMURES, place:ORAVA | 6-10 | meadow, alpine, stubble, maize | 0.35 | scatter
 HAY_STOOKS | place:OLTENIA | 7-9 | stubble, meadow, wheat | 0.25 | scatter
+
+# --- Regions V
+BALES_WHITE | place:SOUTH_GREENLAND | 7-5 | meadow | 0.35 | edge

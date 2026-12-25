@@ -917,3 +917,52 @@ apricot orchard | place:WACHAU | 6-7 | orchard_green | 0.20
 vines | place:BURGENLAND | 5-9 | vines | 0.35
 pumpkins | place:BURGENLAND | 8-10 | pumpkins | 0.20
 maize | place:BURGENLAND | 7-9 | maize | 0.20
+
+# --- Regions U
+oats | place:DALARNA | 6-8 | oats | 0.25
+hay meadow | place:DALARNA | 5-10 | meadow | 0.50
+barley | place:GOTLAND | 6-8 | wheat | 0.35
+sheep pasture | place:GOTLAND | all | meadow | 0.35
+ripe wheat | place:SCANIA | 7-8 | wheat | 0.45
+sugar beet | place:SCANIA | 6-10 | sugar_beet | 0.25
+rape | place:SCANIA | 5-6 | rapeseed | 0.40
+barley | place:OSTROBOTHNIA | 7-8 | barley | 0.35
+oats | place:OSTROBOTHNIA | 6-8 | oats | 0.25
+potatoes | place:OSTROBOTHNIA | 6-9 | potatoes | 0.20
+rye | place:TURKU_ARCHIPELAGO | 6-7 | rye | 0.25
+new potatoes | place:TURKU_ARCHIPELAGO | 5-8 | potatoes | 0.30
+hay meadow | place:WESTFJORDS | 5-9 | meadow | 0.80
+barley | place:ORKNEY | 7-9 | barley | 0.20
+grazing | place:ORKNEY | all | meadow | 0.65
+ripe barley | place:SPEYSIDE | 7-9 | barley | 0.60
+green barley | place:SPEYSIDE | 4-6 | wheat_green | 0.60
+early potatoes | place:PEMBROKESHIRE | 4-7 | potatoes | 0.30
+dairy pasture | place:PEMBROKESHIRE | all | meadow | 0.45
+potatoes | place:MOURNE | 6-9 | potatoes | 0.15
+rough grazing | place:MOURNE | all | meadow | 0.60
+
+# --- Regions V
+winter wheat | place:ALENTEJO | 12-5 | wheat_green | 0.45
+stubble | place:ALENTEJO | 6-11 | stubble_straw | 0.55
+olive grove | place:ALENTEJO | all | olives | 0.15
+maize | place:MINHO | 6-9 | maize | 0.45
+vinho verde | place:MINHO | 4-10 | vines | 0.30
+meadow | place:MINHO | 10-5 | meadow | 0.50
+rye | place:SERRA_DA_ESTRELA | 5-7 | rye | 0.25
+mountain pasture | place:SERRA_DA_ESTRELA | all | meadow | 0.50
+bananas | place:MADEIRA | all | bananas | 0.35
+sugar cane | place:MADEIRA | all | sugar_cane | 0.15
+potatoes and cabbages | place:MADEIRA | all | cabbages | 0.20
+dairy pasture | place:AZORES | all | meadow | 0.60
+tea | place:AZORES | all | tea | 0.10
+maize | place:AZORES | 6-9 | maize | 0.20
+barley | place:AKAMAS | 2-5 | barley | 0.30
+carobs and olives | place:AKAMAS | all | olives | 0.30
+pasture | place:KARST | all | meadow | 0.30
+vines | place:KARST | 4-9 | vines | 0.35
+autumn vines | place:KARST | 10-11 | vines_autumn | 0.35
+vineyard | place:TIKVES | 4-9 | vines | 0.65
+vineyard in autumn | place:TIKVES | 10-11 | vines_autumn | 0.65
+peppers | place:TIKVES | 7-9 | chillies | 0.12
+tobacco | place:TIKVES | 6-9 | tobacco | 0.12
+hay field | place:SOUTH_GREENLAND | 6-9 | meadow | 0.80

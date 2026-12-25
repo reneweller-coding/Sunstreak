@@ -389,3 +389,27 @@ place:OLTENIA                      | patchwork | 30-80   | 60-180  | 0.60 | fenc
 place:TYROL                        | alpine    | 60-140  | 70-180  | 0.65 | fence
 place:WACHAU                       | terraces  | 40-100  | 60-160  | 0.50 | wall
 place:BURGENLAND                   | strips    | 30-60   | 150-350 | 0.70 | ditch
+
+# --- Regions U
+place:DALARNA             | open      | 60-140  | 60-140  | 0.35 | fence
+place:GOTLAND             | patchwork | 80-160  | 80-160  | 0.35 | wall
+place:SCANIA              | giant     | 200-300 | 160-260 | 0.85 | trees
+place:OSTROBOTHNIA        | strips    | 40-90   | 140-260 | 0.85 | ditch
+place:TURKU_ARCHIPELAGO   | patchwork | 40-90   | 40-100  | 0.20 | fence
+place:WESTFJORDS          | open      | 60-140  | 60-120  | 0.10 | fence
+place:ORKNEY              | hedged    | 80-160  | 80-160  | 0.65 | none
+place:SPEYSIDE            | hedged    | 100-200 | 100-200 | 0.60 | wall
+place:PEMBROKESHIRE       | hedged    | 50-100  | 60-120  | 0.60 | hedge
+place:MOURNE              | hedged    | 30-70   | 40-90   | 0.45 | wall
+
+# --- Regions V
+place:ALENTEJO            | open      | 160-280 | 140-240 | 0.60 | none
+place:MINHO               | patchwork | 30-70   | 40-90   | 0.60 | trees
+place:SERRA_DA_ESTRELA    | terraces  | 30-70   | 30-60   | 0.15 | wall
+place:MADEIRA             | terraces  | 20-50   | 20-50   | 0.55 | wall
+place:AZORES              | hedged    | 40-90   | 40-90   | 0.60 | hedge
+place:AKAMAS              | patchwork | 40-90   | 40-90   | 0.20 | wall
+place:KARST               | patchwork | 30-70   | 40-80   | 0.40 | wall
+place:TIKVES              | patchwork | 80-160  | 100-200 | 0.85 | track
+place:DISKO_BAY           | open      | 40-80   | 40-80   | 0.01 | none
+place:SOUTH_GREENLAND     | open      | 80-160  | 80-140  | 0.40 | fence

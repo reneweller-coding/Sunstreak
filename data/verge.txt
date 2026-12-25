@@ -188,3 +188,24 @@ oleander | country:MONACO | 6-9 | flowers_pink | 0.25
 gentian | country:ANDORRA | 6-8 | flowers_blue | 0.15 | above=900
 broom | country:LUXEMBOURG | 5-6 | broom | 0.20
 poppies | country:SAN MARINO, VATICAN | 4-6 | flowers_red | 0.15
+# --- Regions U
+meadow flowers | place:DALARNA | 6-7 | flowers_purple | 0.15
+blue weed | place:GOTLAND | 6-7 | flowers_blue | 0.25
+poppies | place:SCANIA, place:GOTLAND | 6-7 | flowers_red | 0.15
+ox-eye daisies | place:TURKU_ARCHIPELAGO, place:ORKNEY | 6-7 | flowers_white | 0.20
+angelica | place:WESTFJORDS | 6-8 | cow_parsley | 0.20
+daffodils | place:PEMBROKESHIRE | 3-4 | flowers_yellow | 0.40
+thrift | place:PEMBROKESHIRE, place:ORKNEY | 5-7 | flowers_pink | 0.12
+heather | place:MOURNE, place:SPEYSIDE | 7-10 | heather | 0.10
+
+# --- Regions V
+poppies and daisies | place:ALENTEJO | 3-6 | flowers_white | 0.20
+summer thistle | place:ALENTEJO | 6-9 | grass_gold | 0.50
+ferns | place:MINHO, place:MADEIRA, place:AZORES | all | fern | 0.20
+hydrangea | place:AZORES, place:MADEIRA | 6-9 | flowers_blue | 0.20
+broom | place:SERRA_DA_ESTRELA | 5-7 | broom | 0.30
+heather | place:SERRA_DA_ESTRELA | 8-10 | heather | 0.25
+oleander | place:AKAMAS | 4-7 | flowers_pink | 0.08
+smoke bush | place:KARST | 9-11 | flowers_red | 0.20
+cotton grass | place:DISKO_BAY, place:SOUTH_GREENLAND | 6-8 | cotton_grass | 0.30
+niviarsiaq | place:DISKO_BAY, place:SOUTH_GREENLAND | 7-8 | flowers_pink | 0.15
