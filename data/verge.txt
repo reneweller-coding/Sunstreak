@@ -154,3 +154,8 @@ desert in bloom | place:ATACAMA | 9-10 | desert_purple | 1.00
 desert gold | region:USA/CALIFORNIA | 3 | desert_yellow | 0.15 | dry
 
 water hyacinth | country:INDIA, country:BANGLADESH, country:THAILAND, country:VIETNAM, country:CAMBODIA, country:MYANMAR | all | hyacinth | 0.20
+
+# --- Regions S
+poppies | place:CRETE, place:CYCLADES, place:CORFU | 4-5 | flowers_red | 0.15
+Spanish broom | place:CRETE, place:HALKIDIKI | 5-6 | broom | 0.20
+chicory and poppies | place:VOJVODINA, place:DOBRUJA | 6-7 | flowers_blue | 0.10

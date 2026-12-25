@@ -140,6 +140,7 @@ cotton_picking | region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/OKLAHOMA, 
 cotton_picking | country:AUSTRALIA, country:BRAZIL, country:MALI, country:BURKINA FASO | field | autumn | 0.05 | below=1500
 
 # --- Who rides along the verge ---
+riders | place:VOJVODINA, place:SLAVONIA | field | any | 0.5 | option=bicycle
 riders | country:NETHERLANDS, country:DENMARK | field | any | 1.0 | option=bicycle
 riders | country:GERMANY, country:BELGIUM, country:SWEDEN, country:FINLAND, country:SWITZERLAND, country:AUSTRIA | field | any | 0.5 | option=bicycle
 riders | country:CHINA, country:VIETNAM, country:TAIWAN | field | any | 0.8 | option=bicycle
@@ -151,3 +152,7 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions S
+shepherd | place:RHODOPE, place:HERZEGOVINA | field | warm | 0.04 | animal=sheep
+chickens | place:VOJVODINA, place:SLAVONIA, place:DOBRUJA | village | any | 0.05

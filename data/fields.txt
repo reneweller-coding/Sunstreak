@@ -210,3 +210,15 @@ wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAY
 wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
 wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
 wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR
+
+# --- Regions S
+place:RHODOPE                     | terraces  | 20-50   | 30-60   | 0.40 | none
+place:DOBRUJA                     | open      | 500-900 | 400-700 | 0.85 | trees
+place:VOJVODINA                   | open      | 250-500 | 250-600 | 0.85 | track
+place:ISTRIA                      | patchwork | 30-70   | 40-90   | 0.60 | wall
+place:SLAVONIA                    | patchwork | 60-140  | 80-220  | 0.65 | trees
+place:HERZEGOVINA                 | patchwork | 30-70   | 40-80   | 0.35 | wall
+place:CYCLADES                    | terraces  | 25-60   | 20-40   | 0.40 | wall
+place:CRETE                       | patchwork | 50-120  | 60-160  | 0.60 | none
+place:CORFU                       | patchwork | 30-70   | 40-80   | 0.30 | wall
+place:HALKIDIKI                   | patchwork | 60-140  | 80-200  | 0.35 | track
