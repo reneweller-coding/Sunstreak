@@ -37,6 +37,7 @@
 #include "Flora.h"
 
 #include "Noise.h"
+#include "RailBake.h"
 #include "Train.h"
 #include "PlateDraw.h"
 
@@ -1164,6 +1165,32 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         float m_snowCover = 0.0f;            ///< 0..1 the land lies under snow (where the road runs between banks of it)
         bool  m_paved[2] = {};               ///< the ground between a town's buildings is paved, left and right
     };
+    // The ground lines of the stages the chunk reaches into (Train.h); a mound at a line's end reaches beyond it.
+    std::vector<std::pair<int, std::optional<RailStretch>>> groundLines;
+    auto railOf = [&]( long j ) -> const RailStretch *
+    {
+        const int stage = track.stageAt( static_cast<double>( std::max( 0L, j ) ) * SegmentLength );
+        for ( const auto &[of, line] : groundLines )
+            if ( of == stage ) return line ? &*line : nullptr;
+        RailStretch line;
+        const bool  has = stageRail( track, stage, line );
+        groundLines.reserve( 8 );   // (the pointers handed out stay good)
+        groundLines.emplace_back( stage, has ? std::optional<RailStretch>( line ) : std::nullopt );
+        return has ? &*groundLines.back().second : nullptr;
+    };
+    // Whether something with its middle at a lateral offset would stand on a ground line.
+    auto onRails = [&]( long j, float lateral, float reach )
+    {
+        const RailStretch *line = railOf( j );
+        return line && railTakes( track, *line, static_cast<double>( j ) * SegmentLength, lateral, reach );
+    };
+    // Whether a ground line runs on a side there.
+    auto railSide = [&]( long j, float side )
+    {
+        const RailStretch *line = railOf( j );
+        const double       s = static_cast<double>( j ) * SegmentLength;
+        return line && line->m_side * side > 0.0f && s > line->m_from - LineMound - 40.0 && s < line->m_to + LineMound + 40.0;
+    };
     std::vector<LandRow> landRows( static_cast<size_t>( ChunkSegments + 2 * GroundPad + 2 ) );
     for ( size_t r = 0; r < landRows.size(); ++r )
     {
@@ -1213,6 +1240,38 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 w.m_front[s] = &look;
                 w.m_frontWater[s] = level;
                 frontLand( look, X.m_edge, level, s == 0 ? -1.0f : 1.0f, w.m_lateral[s], w.m_height[s], LandRows );
+            }
+        }
+        // A ground line: the land under and beside it is levelled to its height. Two of the rows run along its edges.
+        if ( const RailStretch *line = railOf( X.m_index ) )
+        {
+            const double sx = static_cast<double>( X.m_index ) * SegmentLength;
+            const float  f = railLevel( *line, sx );
+            if ( f > 0.0f )
+            {
+                const int   s = line->m_side < 0.0f ? 0 : 1;
+                const float middle = std::abs( railLateral( track, *line, sx ) ) - X.m_edge, half = railHalfWidth( *line );
+                const bool  halt = !trainLines()[static_cast<size_t>( line->m_line )].m_halt.empty() &&
+                                  std::abs( sx - ( line->m_from + line->m_to ) * 0.5 ) < 70.0;
+                const float inner = std::max( 4.0f, middle - half - 1.4f ), outer = middle + half + ( halt ? 16.0f : 1.4f );
+                float       rows[LandRows] = { 0.0f, inner * 0.22f, inner * 0.46f, inner * 0.72f, inner, outer, outer + 14.0f };
+                for ( int k = 7; k < LandRows; ++k )
+                    rows[k] = std::max( LandOffsets[k], rows[k - 1] + 12.0f );
+                // Not in the valley under a road bridge (the line has its own girder there) nor under a tunnel's hill.
+                const float level = xs.m_flags & SEG_TUNNEL ? 0.0f : f * ( 1.0f - valleyDepth( track, X.m_index ) );
+                for ( int k = 0; k < LandRows; ++k )
+                {
+                    const float nominal = std::abs( w.m_lateral[s][k] ) - X.m_edge;
+                    const float a = lerpf( nominal, rows[k], f );
+                    w.m_lateral[s][k] = ( s == 0 ? -1.0f : 1.0f ) * ( X.m_edge + a );
+                    float h = terrainHeight( track, X.m_index, w.m_lateral[s][k], X.m_terrain, X.m_edge );
+                    if ( k == 4 || k == 5 )
+                        h = lerpf( h, -0.2f, level );
+                    else if ( k < 4 && a > 8.0f )
+                        h = lerpf( h, std::min( h, 0.25f ), level );
+                    w.m_height[s][k] = h;
+                }
+                w.m_pave[s] = std::min( w.m_pave[s], std::max( 0.0f, inner - 2.0f ) );
             }
         }
         w.m_snowLine = snowLine( xs, X.m_season );
@@ -1337,7 +1396,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     auto pondAt = [&]( long j, int s, int k )
     {
         const Cross &X = landRow( j ).m_cross;
-        return X.m_terrain.m_ponds > 0.0f && k >= 1 && k <= 4 &&
+        return X.m_terrain.m_ponds > 0.0f && k >= 1 && k <= 4 && !railSide( j, s == 0 ? -1.0f : 1.0f ) &&
                !reliefTakes( track, j, s == 0 ? -( X.m_edge + LandOffsets[k + 1] ) : X.m_edge + LandOffsets[k + 1], X.m_edge ) &&
                hashFloat( seed + 99 + static_cast<uint64_t>( k + s * 7 ), static_cast<uint64_t>( j / 2 ) ) <
                    X.m_terrain.m_ponds * 0.3f;
@@ -1900,7 +1959,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         for ( int side : { -1, 1 } )
         {
             const LifePlan p = lifeCellPlan( cell, side );
-            if ( p.m_scene ) lifePlans.push_back( p );
+            const double mid = ( static_cast<double>( p.m_anchor ) + 0.5 ) * SegmentLength;
+            if ( p.m_scene && !railSide( static_cast<long>( mid / SegmentLength ), static_cast<float>( side ) ) )
+                lifePlans.push_back( p );
         }
     // Whether a village's or a field's scene keeps a spot beside the road for itself (along the road at s, dist from the
     // road's edge).
@@ -1977,6 +2038,59 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const double   viaFrom = railway.m_from - RailBefore, viaTo = railway.m_to + RailAfter;
         const bool     viaduct = hasRailway && sj >= viaFrom - PortalLength && sj < viaTo + PortalLength;
         const float    railL = railway.m_side * ( A.m_edge + RailOffset );
+        if ( const RailStretch *line = railOf( j ) )
+        {
+            RailBakeSite site;
+            site.m_track = &track;
+            site.m_line = line;
+            site.m_j = j;
+            site.m_at = [&]( long jj, float l, float h ) { return at( landRow( jj ).m_cross, l, h ); };
+            site.m_land = [&]( long jj, float l )
+            { return rowY( landRow( jj ), l ) - at( landRow( jj ).m_cross, l, 0.0f ).y; };
+            site.m_green = lerpColor( sf.m_groundA, sf.m_groundFar, 0.4f );
+            site.m_props = &props;
+            site.m_near = &scenery;
+            bakeRailSegment( site );
+            const TrainLine &own = trainLines()[static_cast<size_t>( line->m_line )];
+            const double     sm = static_cast<double>( j ) * SegmentLength;
+            // Bushes on the mounds, and the halt beyond the line.
+            const bool over = ( sm < line->m_from - 8.0 && sm > line->m_from - 45.0 ) ||
+                              ( sm > line->m_to + 8.0 && sm < line->m_to + 45.0 );
+            if ( over && j % 2 == 0 && !tunnel )
+            {
+                const double   face = sm < line->m_from ? line->m_from - sm : sm - line->m_to;
+                const float    u = static_cast<float>( face / LineMound );
+                const uint64_t h = hash64( seed * 41 + static_cast<uint64_t>( j ) );
+                const float    off = static_cast<float>( h % 9 ) - 4.0f;
+                const float    l = railLateral( track, *line, sm ) + off;
+                const PropKindE green = sf.m_groundA.g >= sf.m_groundA.r ? PropKindE::BUSH : PropKindE::AGAVE;
+                const Vector3   pos = at( A, l, 10.0f * ( 1.0f - u * u ) * ( 1.0f - 0.01f * off * off ) - 0.5f );
+                const float     turn = static_cast<float>( h % 628 ) * 0.01f;
+                scenery.append( models.propFar( green, h >> 8 ), pos, turn, 1.6f, 1.0f, models.keys( green ), &A.m_season );
+                sceneryFar.append( models.propFar( green, h >> 8 ), pos, turn, 1.6f, 1.0f, models.keys( green ),
+                                   &A.m_season );
+            }
+            const double middle = ( line->m_from + line->m_to ) * 0.5;
+            if ( !own.m_halt.empty() && !tunnel && !bridge && sm <= middle && sm + SegmentLength > middle )
+            {
+                const int variant = models.shapeVariant( own.m_halt );
+                if ( variant >= 0 )
+                {
+                    const MeshBuilder &house = models.prop( PropKindE::LANDMARK, static_cast<uint64_t>( variant ) );
+                    // Its platform's edge (what of it stands higher than a rail) comes to the edge of the bed.
+                    float front = 0.0f;
+                    for ( size_t k = 0; k < house.vertexCount(); ++k )
+                        if ( const Vector3 v = house.vertexPosition( k ); v.y > 0.35f ) front = std::max( front, v.x );
+                    const float l = railLateral( track, *line, sm ) + line->m_side * ( railHalfWidth( *line ) + 0.2f + front );
+                    Vector3 pos = at( A, l, 0.0f );
+                    pos.y = rowY( landRow( j ), l );
+                    // (A shape's +x faces the road.)
+                    const float yaw = A.m_heading + ( line->m_side < 0.0f ? Tau * 0.5f : 0.0f );
+                    scenery.append( house, pos, yaw, 1.0f );
+                    sceneryFar.append( house, pos, yaw, 1.0f );
+                }
+            }
+        }
         const Crossing xc = track.crossingAt( sj );
         if ( xc.m_type != CrossingE::NONE && sj >= xc.m_board && sj < xc.m_land )
         {
@@ -3701,7 +3815,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 };
                 buildWaterfront( spot, FrontOut{ ground, scenery, sceneryFar, c.m_colliders, models, frontLife } );
             }
-            if ( street && pave.m_crossing )
+            if ( street && pave.m_crossing && !railSide( j, side ) )
             {
                 {
                     // The side street itself, with its houses and its life (SideStreet.h).
@@ -3846,7 +3960,12 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 const bool  jungle = woods.m_park == ParkE::JUNGLE;
                 const float near = jungle ? 15.0f + 7.0f * n : 25.0f + 9.0f * n;
                 const float far = jungle ? 32.0f + 14.0f * n : woods.m_park == ParkE::FOREST ? 46.0f + 20.0f * n : 62.0f + 26.0f * n;
-                return lerpf( far, near, woodClose( woods, seed, jj, side < 0.0f ? -1 : 1 ) );
+                const float stand = lerpf( far, near, woodClose( woods, seed, jj, side < 0.0f ? -1 : 1 ) );
+                // A wood stands behind a ground line.
+                if ( !railSide( jj, side ) ) return stand;
+                const RailStretch &line = *railOf( jj );
+                const double       s = static_cast<double>( jj ) * SegmentLength;
+                return std::max( stand, std::abs( railLateral( track, line, s ) ) - track.segment( jj ).m_halfWidth + 14.0f );
             };
             // How much of a place's scattered props are trees, and how much of those conifers.
             auto treesOf = [&]( const BiomeDef &d, float &conifers )
@@ -4187,6 +4306,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( ( tunnel && d < 7.0f ) || ( bridge && d < 4.0f ) ) return false;
                     const float lateral = side * ( A.m_edge + d );
                     if ( viaduct && std::abs( lateral - railL ) < 7.0f ) return false;
+                    if ( onRails( j, lateral, 0.0f ) ) return false;
                     if ( reachHere > 0.0f && std::abs( lateral ) > reachHere - 3.0f ) return false;   // the next leg's land
                     if ( hasRunway &&
                          std::abs( sj + static_cast<double>( h2 * SegmentLength ) - runwayS ) < RunwayHalf + 130.0 &&
@@ -4400,6 +4520,11 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( pineSnow ) look.m_winter = std::max( look.m_winter, 0.95f );
                 }
                 const Vector3      ext = Vector3Scale( extentOf( full ), scale );
+                // A ground line: nothing on it, and no house's plot reaches across it.
+                if ( !pr.m_onWater && ( onRails( j, side * ( A.m_edge + dist ), std::max( ext.x, ext.z ) ) ||
+                                        ( onPlot && railSide( j, side ) &&
+                                          dist + ext.x > std::abs( railLateral( track, *railOf( j ), sj ) ) - A.m_edge - 7.0f ) ) )
+                    return;
                 // Nothing of it on the road: facing the road, its front (from some a walkway reaches far); turned as
                 // it will, its longest reach.
                 // What reaches into the water or up a slope: the side towards the road of its foot (behind a pier,
@@ -5110,8 +5235,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         if ( local == where && !pr.m_onWater && !( right ? wetL : wetR ) )
                         {
                             const float out = A.m_edge + pr.m_nearest;
-                            if ( reliefTakes( track, j, right ? out : -out, A.m_edge ) &&
-                                 !reliefTakes( track, j, right ? -out : out, A.m_edge ) )
+                            if ( ( reliefTakes( track, j, right ? out : -out, A.m_edge ) &&
+                                   !reliefTakes( track, j, right ? -out : out, A.m_edge ) ) ||
+                                 railSide( j, right ? 1.0f : -1.0f ) )
                                 right = !right;
                         }
                         spot = !tunnel && local == where && right == ( side > 0 );
@@ -5423,6 +5549,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     if ( dist < ParkViewDepth + 3.0f && parkViewAt( track, j, bay ) && static_cast<float>( bay.m_side ) == side )
                         return true;
                     return reliefTakes( track, j, fsd * ( A.m_edge + dist ), A.m_edge, 1.0f ) ||
+                           onRails( j, fsd * ( A.m_edge + dist ), 3.0f ) ||
                            ( reserved && lifeReserved( si == 0 ? -1 : 1, sj + static_cast<double>( along ), dist ) );
                 };
                 const float alt = static_cast<float>( c.m_origin.m_y ) + groundY( j, 0.5f, fsd * ( A.m_edge + 4.0f ) );

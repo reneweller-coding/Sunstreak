@@ -200,6 +200,10 @@ bool blocked( const Track &track, uint64_t seed, long j, int side, int band, con
     if ( band < 5 && stageTrain( track, stage, rails ) && rails.m_side == static_cast<float>( side ) &&
          s >= rails.m_from - RailBefore - PortalLength && s < rails.m_to + RailAfter + PortalLength )
         return true;
+    RailStretch line;
+    if ( band < 7 && stageRail( track, stage, line ) && line.m_side == static_cast<float>( side ) &&
+         s > line.m_from - LineMound - 130.0 && s < line.m_to + LineMound + 130.0 )
+        return true;   // a ground line and its levelled land
     // A wood stands there.
     if ( woodClose( d, seed, j, side ) > 0.0f ) return true;
     // A village's plots reach some 100 m back.

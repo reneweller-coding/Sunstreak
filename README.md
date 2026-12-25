@@ -351,6 +351,10 @@ In half the stages of countries with a fast train (data/trains.txt: the Shinkans
 Frecciarossa, the KTX, the Indian Pacific and ten more) a viaduct runs beside the road for a few kilometres, out of a
 stone portal and into another, and the train races you along it: it starts just ahead and speeds up to its top speed
 (at most 93 % of your car's). Pass its nose before the stretch ends for +4000 and five seconds.
+Elsewhere the railway runs on the ground beside the road: out of one tunnel and into another, kilometres apart, on its
+bank of stones with sleepers, signals and halts, and overhead wires where the country has them. The trains are those of
+the region: long freight trains in Kansas and Kazakhstan, country railcars in Japan, the black steam engine of the
+Harz, the little trains of Darjeeling; one passes about once a minute. A place no railway reaches has none.
 On two stages in three a local hero turns up beside you before a checkpoint, in a car of your class, and challenges you to the next
 one in their language (WETTEN, DASS NICHT? / SHOUBU DA! / EAT MY DUST!). Beat them there for +5000 and five seconds and a
 grumble (MIST! / KUSO!); let them win and they taunt you (LAHME ENTE! / OSOI! / SUNDAY DRIVER!). What everyone says,
@@ -579,6 +583,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any
     --camera 0..4                 chase, far, bumper or cockpit camera; 4 from above (screenshots)
     --find tunnel|bridge|landmark|landmark2|fork|sea|seain|seaout|ferry|jump|hitchhiker|hero|train|sky|summit|hump|gallery|runway|village|mark:NAME:METRES
+                                  (or railway, railway-end, each with :METRES if wanted)
                                  start just before the first tunnel, bridge, landmark (or the second), fork, undersea
                                  portal (or inside, or before its far portal), ferry or crest, or so many metres before
                                  the first stage's landmark of that name

@@ -213,7 +213,6 @@ shape SWISS_CHAPEL
     box 2.02 2.2 -1.2 0.02 0.6 0.3 4A5A6A
 
 shape COG_RAILWAY_CAR
-    home SWITZERLAND | 0.001 10 60
     # A rack railway car on its track, red with a cream stripe, the toothed rack between the rails.
     box 0 0.15 0 1.2 0.15 9 6A6460
     repeat 15 0 0 1.2

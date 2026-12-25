@@ -187,5 +187,4 @@ place BIE_PLATEAU | BIE PLATEAU | ANGOLA | GOLDEN | HUAMBO
     p HUT 0.014 9 60
     p COTTAGE 0.008 10 60
     landmark RG_HIGH_PEAK 160 220
-    landmark RG_PLATEAU_TRAIN 60 90
     once 2

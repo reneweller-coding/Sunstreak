@@ -30,6 +30,13 @@ namespace
  */
 void setFind( LaunchOptions &o, std::string what )
 {
+    if ( what.rfind( "railway", 0 ) == 0 )
+    {
+        // railway[:METRES] or railway-end[:METRES]: that much after the usual spot
+        const size_t colon = what.find( ':' );
+        o.m_findBefore = colon == std::string::npos ? 0.0f : static_cast<float>( std::atof( what.c_str() + colon + 1 ) );
+        what = what.substr( 0, colon );
+    }
     if ( what.rfind( "mark:", 0 ) == 0 )
     {
         // mark:NAME or mark:NAME:METRES: that far before the landmark of this name
@@ -61,6 +68,8 @@ void setFind( LaunchOptions &o, std::string what )
                : what == "runway"     ? 18
                : what == "village"    ? 19
                : what == "mark"       ? 20
+               : what == "railway"    ? 21
+               : what == "railway-end" ? 22
                                       : 0;
 }
 

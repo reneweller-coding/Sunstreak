@@ -33,6 +33,11 @@ int main( int argc, char **argv )
         std::fprintf( stderr, "Sunstreak: unknown switch %s\n", options.m_unknown.c_str() );
         return 2;
     }
+    if ( !options.m_screenshot.empty() && options.m_quitAfter <= 0.0f )
+    {   // Nobody would end such a run.
+        std::fprintf( stderr, "Sunstreak: --screenshot needs --quit-after SECONDS\n" );
+        return 2;
+    }
     if ( !options.m_soundTest.empty() ) return Audio::soundTest( options.m_soundTest, options.m_soundTestFile ) ? 0 : 1;
     if ( !options.m_audioTest.empty() )
     {
@@ -71,7 +76,7 @@ int main( int argc, char **argv )
     if ( settings.m_vsync ) flags |= FLAG_VSYNC_HINT;
 #if defined( _WIN32 )
     // A test run stays out of the way of whoever works at the computer: no window to see, no focus taken.
-    const bool hidden = options.m_quitAfter > 0.0f && !options.m_showWindow;
+    const bool hidden = ( options.m_quitAfter > 0.0f || !options.m_screenshot.empty() ) && !options.m_showWindow;
 #else
     const bool hidden = false;   // the Deck measures with its window on the screen
 #endif

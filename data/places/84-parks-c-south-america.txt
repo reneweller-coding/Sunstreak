@@ -272,7 +272,6 @@ roam duck 2 6 9 25 walk 1
     p GRASS_TUFT 0.25 1 30
     p DEAD_TREE 0.05 6 50
     landmark TDF_END_OF_ROAD 9 11 1
-    landmark TDF_STEAM_TRAIN 13 18 1
     landmark TDF_MOUNTAINS 330 420 1.1
     floating
     scatter TDF_MOUNTAINS 0.004 340 480 0.8 1.2
