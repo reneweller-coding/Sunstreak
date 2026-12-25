@@ -5,6 +5,7 @@ title       | --quit-after 6
 hud         | --play --autopilot --biome TUSCANY --time day --weather clear --date 07-10 --seed 7 --quit-after 24
 cockpit     | --play --autopilot --biome TOKYO --time night --camera 3 --seed 3 --quit-after 20
 fork        | --play --autopilot --find fork --biome GUERRERO --time day --weather clear --season summer --seed 3 --quit-after 15
+motorway    | --play --autopilot --travel --biome MW_DE_A8 --time day --weather clear --date 07-10 --seed 3 --quit-after 26
 undersea    | --play --autopilot --biome NORTH_ATLANTIC --time day --seed 3 --quit-after 14
 ferry       | --play --autopilot --find ferry --biome DUBLIN --time day --weather clear --season summer --seed 3 --quit-after 20
 hairpins    | --play --autopilot --travel --biome STELVIO --time day --weather clear --season summer --seed 3 --distance 1850 --quit-after 5
@@ -26,6 +27,8 @@ hitchhiker  | --play --autopilot --travel --find hitchhiker --biome TUSCANY --ti
 hero        | --play --autopilot --travel --find hero --biome ISLE_OF_SKYE --time day --weather clear --season summer --seed 3 --quit-after 19
 train       | --play --autopilot --travel --find train --biome PIEDMONT --time day --weather clear --season summer --seed 3 --quit-after 14
 plane       | --play --autopilot --travel --find runway --camera 4 --biome ENGLISH_HARBOUR --time day --weather clear --seed 3 --quit-after 17
+club        | --play --autopilot --biome ROUTE_66 --car 8 --pack MESA_BUZZARDS:ride --time day --weather clear --date 07-15 --seed 3 --quit-after 12
+roadhouse   | --play --autopilot --travel --car 8 --find mark:RH_BRASS_LIZARD:60 --biome ROUTE_66 --time day --weather clear --date 07-15 --seed 3 --quit-after 5
 garage      | --screen garage --quit-after 4
 passport    | --screen passport --quit-after 5
 stamps      | --screen stamps --quit-after 4

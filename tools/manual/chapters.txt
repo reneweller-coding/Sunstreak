@@ -167,6 +167,8 @@ Inside a country a fork now and then offers a **motorway** instead of a border: 
 
 [shot fork] Keep left for Toluca, right for Morelos.
 
+[shot motorway] The motorway between Stuttgart and Ulm.
+
 ## Across the seas
 
 Where two places lie on different landmasses that no land joins (Africa and Asia meet at Sinai, the Americas at Panama), a stage on the sea floor lies between them, a third as long as one on land: a glass tunnel of steel ribs, the light of the sea instead of the sun, shoals, sharks, whales, mantas and jellyfish swimming along the glass, a wreck or a research station on the floor. Forty-two seas have their own floor and their own life. Seven seas are crossed aboard instead: the Channel on the car train, the Irish Sea, the Baltic, the Strait of Gibraltar, the Aegean, the Balearic Sea and the Java Sea on a ferry. You drive aboard yourself, the clock stands still on the crossing, and you drive off at the far quay.
@@ -361,6 +363,10 @@ In AUTO, the station follows the place: the countryside plays its region, cities
 The **motorcycles** ride otherwise than the cars. They are light and quick on the handlebar and lean into the bends, the front wheel lifts under full throttle in the low gears, and rain costs them more grip. The enduros keep theirs off the road, the supermoto drifts the farthest. What a car shrugs off throws the rider: the machine slides away sparking, and after two seconds you are back in the saddle on a free lane, blinking for a moment while nothing can hit you. A hitchhiker rides on the pillion. In a race the field holds back for a slower machine, and a slower one gets a little more time to the checkpoints. The cockpit view is the one from the saddle.
 
 **Motorcycle clubs**, 28 of them and all invented, ride the roads of their part of the world in a staggered double file of four to twelve machines. On a motorcycle keep within 25 metres of them and at their speed for twelve seconds (a ring fills while you do), and you ride with them: the clock stands for up to a minute and a half, every kilometre together scores, and their patch is yours. The row PATCH in the garage puts it on your waistcoat when you ride one of the four V-twins; the first patch also unlocks the CONDOR. In a car, pass the whole pack without touching anyone and you have their respect. Knock one down, and the others draw level, honk and shake a fist before they let you go. Motorcyclists who come the other way greet you, and you greet back. You find their machines in rows before the roadhouses, diners and cafés of their country.
+
+[shot club] Riding with the Mesa Buzzards in Arizona.
+
+[shot roadhouse] A roadhouse beside Route 66.
 
 The GARAGE dresses the car: fourteen paints, seven rim finishes and seven decals (twin stripes, a side stripe, a roundel, two tones, chequers, a globe) in any paint's colour. Career points from every run, every race and every new place and country pay for them; some keep conditions of their own (GLOBETROTTER needs a drive round the world, the globe 50 countries). The car carries the number plate of your HOME COUNTRY (at first your computer's region, NONE for no plate) in that country's style, and says what you type under NUMBER PLATE: up to eight letters, digits, spaces and dashes.
 
