@@ -1248,3 +1248,7 @@ outfit region:IRAQ/ERBIL | everyday | 18 | f | longdress | headscarf:0.6 | bag:0
 outfit region:KAZAKHSTAN/TURKISTAN | traditional | 22 | m | shirt trousers vest | kufi:0.85 | - | top=ECE8E0,8A9AAA,3A4A5A bottom=2A2A30 accent=1E2A22 head=1E2A22,161618
 outfit region:KAZAKHSTAN/TURKISTAN | traditional | 45 | f | longdress | headscarf:0.8 | bag:0.1 shopping:0.1 | top=C8302A,2A6A8A,8A2A6A,2E8A5A,E8A030 head=E8E4D8,E8C040,C83A6A
 outfit region:MONGOLIA/OVORKHANGAI | traditional | 45 | any | robe sash | hat:0.3 flatcap:0.2 | - | top=2A5A8A,6A2A2A,3A4A2A,4A3A5A,7A4A2A accent=E8B830,E86A20,3A8A5A head=2A2A30,6A4A2A
+
+# --- Fill R04
+outfit region:CHINA/XINJIANG | traditional | 35 | m | shirt trousers | kufi:0.8 | bag:0.06 | top=ECE8E0,8AA8C0,3A4A5A,6A6A62 bottom=2A2A30,3A3A34 head=1E3A2A,1E1E22,ECE8E0
+outfit region:CHINA/XINJIANG | traditional | 40 | f | longdress vest | headscarf:0.7 | bag:0.1 shopping:0.1 | top=C83A5A,2A8A6A,8A2A8A,E8A030,2A5AA8 accent=2A2A34,6A1E2A head=E8E4D8,E8C040,C83A3A,2A8A9A

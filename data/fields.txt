@@ -527,3 +527,19 @@ place:NILGIRIS                     | terraces  | 20-60   | 20-40   | 0.70 | none
 place:AWADH                        | patchwork | 20-50   | 30-80   | 0.85 | bund
 place:KUMAON                       | terraces  | 15-45   | 10-25   | 0.60 | wall
 place:RAYALASEEMA                  | open      | 60-160  | 80-200  | 0.60 | track
+
+# --- Fill R04
+place:LOESS_PLATEAU | terraces | 20-45 | 30-70 | 0.55 | none
+place:GANNAN | open | 60-140 | 80-180 | 0.15 | none
+place:TURPAN | patchwork | 30-60 | 40-90 | 0.55 | ditch
+place:KASHGAR | patchwork | 30-70 | 40-100 | 0.6 | ditch
+place:ILI_VALLEY | open | 120-260 | 150-300 | 0.5 | trees
+place:SANJIANG_PLAIN | paddies | 90-160 | 150-300 | 0.85 | bund
+place:HENAN_PLAIN | open | 60-140 | 120-260 | 0.85 | trees
+
+# --- Fill R07
+place:ALTAI_STEPPE | open | 300-600 | 300-600 | 0.6 | trees
+place:BURYATIA | open | 150-300 | 150-300 | 0.2 | none
+place:AMUR | open | 300-600 | 300-600 | 0.75 | trees
+place:SIKHOTE_ALIN | patchwork | 40-90 | 60-140 | 0.2 | trees
+wild | place:KHAKASSIA

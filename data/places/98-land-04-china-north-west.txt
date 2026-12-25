@@ -2,75 +2,196 @@
 
 place LOESS_PLATEAU | LOESS PLATEAU | CHINA | GOLDEN | SHAANXI
     local 黄土高原
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land BC9A5C AE8C50 C6A668
+    verge A88E58
+    hills 34 16 9
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
+    bends 0.55 0.5 0.55
+    fields 0.4
+    p SHRUB 0.1 2 80 0.5 1
     c 7E8452
-    p ROCK 0.06 3 80
+    p POPLAR 0.025 9 80
+    p BROADLEAF 0.04 9 90 0.5 0.8
+    c 6A8A38
+    p HOUSE 0.014 12 80
+    c D0A868 8A6A48
+    landmark FL_LOE_GULLY_PILLARS 22 70
+    once 6
+    landmark FL_LOE_BRICK_PAGODA 60 130
+    once 2
+    landmark FL_LOE_CAVE_HOUSE 14 30
+    once 5
+    c D0A868 8A5A3A
+    scatter FL_LOE_DATE_MATS 0.0081 9 22 1 1
+    scatter FL_LOE_STONE_MILL 0.0054 9 22 1 1
+    scatter FL_LOE_CORN_PILLARS 0.0081 8 22 1 1
+    scatter FL_LOE_DONKEY_CART 0.0081 8 18 1 1
+    scatter FL_LOE_APPLE_STALL 0.0068 8 14 1 1
+    scatter FL_LOE_GOATS 0.0068 10 22 1 1
 
 place GANNAN | GANNAN GRASSLANDS | CHINA | ALPINE | GANSU
     local 甘南
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land 80A048 74943E 8EAC54
+    verge 6A8A3C
+    hills 22 8 6
+    ranges 5E6A70 DCE4EA 16
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.3
     fields 0.1
     p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    p ROCK 0.02 6 80
+    p YAK 0.012 18 120
+    p HOUSE 0.006 14 80
+    c C8A878 5A2A20
+    landmark FL_GNN_BLACK_TENT 14 45
+    once 5
+    landmark FL_GNN_WHITE_STUPA 18 45
+    once 3
+    landmark FL_GNN_GOLD_ROOF_HALL 60 110
+    once 2
+    landmark FL_GNN_FLAG_HILL 25 70
+    once 3
+    scatter FL_GNN_YAKS 0.0095 10 22 1 1
+    scatter FL_GNN_DUNG_WALL 0.0068 9 22 1 1
+    scatter FL_GNN_HORSE_RIDER 0.0068 8 20 1 1
+    scatter FL_GNN_YOGHURT_TABLE 0.0054 8 14 1 1
+    scatter FL_GNN_PRAYER_LINE 0.0081 9 22 1 1
+    scatter FL_GNN_BARLEY_RACKS 0.0068 10 22 1 1
 
 place TURPAN | TURPAN | CHINA | DESERT | XINJIANG
     local 吐鲁番
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land BC9460 AE8654 C8A26E
+    verge A88A60
+    hills 10 3 2
+    ranges 9A4A34 C8704A 12
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    fields 0.4
+    p POPLAR 0.05 9 60
+    p SHRUB 0.05 2 60 0.4 0.7
     c 8A8A58
+    p HOUSE 0.012 12 80
+    c C49864 8A6238
+    landmark FL_TUR_EMIN_MINARET 55 110
+    once 3
+    landmark FL_TUR_RAISIN_HOUSES 35 80
+    once 5
+    landmark FL_TUR_VINE_HOUSE 12 28
+    once 4
+    c C49864 8A6238
+    scatter FL_TUR_RAISIN_STALL 0.0081 8 14 1 1
+    scatter FL_TUR_DONKEY_CART 0.0068 8 16 1 1
+    scatter FL_TUR_BED_PLATFORM 0.0068 10 22 1 1
+    scatter FL_TUR_MELON_PILE 0.0081 8 14 1 1
+    scatter FL_TUR_ETRIKE 0.0068 8 14 1 1
+    c B8281E
+    scatter FL_TUR_KAREZ_MOUNDS 0.0068 10 22 1 1
 
 place KASHGAR | KASHGAR | CHINA | GOLDEN | XINJIANG
     local 喀什
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land C4AA74 B89E68 CEB680
+    verge A89464
+    hills 8 2 2
+    ranges 7A7486 F2F4FA 24
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    bends 0.3 0.25 0.15
+    fields 0.5
+    p POPLAR 0.2 7 30
+    p BROADLEAF 0.03 10 80
+    c 5A8432
+    p SHRUB 0.04 2 60 0.4 0.8
     c 8A8A58
+    p HOUSE 0.015 12 80
+    c D0A870 6A4A2A
+    landmark FL_KSG_TILED_TOMB 50 100
+    once 2
+    landmark FL_KSG_VILLAGE_MOSQUE 18 45
+    once 4
+    scatter FL_KSG_NAAN_OVEN 0.0081 8 14 1 1
+    scatter FL_KSG_HAT_STALL 0.0068 8 14 1 1
+    scatter FL_KSG_POMEGRANATE_CART 0.0068 8 14 1 1
+    scatter FL_KSG_DONKEY_HAY 0.0081 8 16 1 1
+    scatter FL_KSG_SHEEP_MARKET 0.0068 10 22 1 1
+    scatter FL_TUR_MELON_PILE 0.0068 8 14 1 1
 
 place ILI_VALLEY | ILI VALLEY | CHINA | MORNING | XINJIANG
     local 伊犁
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land 74A446 68983C 86B452
+    verge 628A38
+    hills 26 10 6
+    ranges 3E5A6A F4F8FC 26
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    bends 0.4 0.35 0.3
+    fields 0.3
+    p GRASS_TUFT 0.25 1 60
+    p POPLAR 0.05 9 80
+    p BROADLEAF 0.03 10 100
+    c 3E7A2A
+    p SPRUCE 0.05 50 220
+    p HOUSE 0.009 12 70
+    c 7AB0D8 A83A2A
+    p SHEEP 0.008 18 120
+    landmark FL_ILI_KAZAKH_YURT 16 45
+    once 6
+    landmark FL_ILI_BELL_DRUM_TOWER 55 100
+    once 2
+    scatter FL_ILI_LAVENDER_STALL 0.0081 8 14 1 1
+    scatter FL_ILI_HORSES 0.0081 10 22 1 1
+    scatter FL_ILI_BEE_HIVES 0.0081 9 22 1 1
+    scatter FL_ILI_APPLE_BOXES 0.0068 8 14 1 1
+    scatter FL_ILI_KUMIS_STAND 0.0054 8 14 1 1
+    scatter FL_ILI_NOMAD_WAGON 0.0054 8 18 1 1
 
 place SANJIANG_PLAIN | SANJIANG PLAIN | CHINA | OVERCAST | HEILONGJIANG
     local 三江平原
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 6E9A48 628E40 7EA854
+    verge 5A8040
+    hills 1 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.2 0.15 0.05
+    fields 0.9
+    p POPLAR 0.05 10 60
+    p REEDS 0.04 6 50
+    p BROADLEAF 0.02 20 150
     c 4E8440
+    p HOUSE 0.009 14 80
+    c E8E4DC C0342A
+    landmark FL_SNJ_GRAIN_DRYER 60 120
+    once 3
+    landmark FL_SNJ_BIRD_TOWER 22 55
+    once 3
+    landmark FL_SNJ_CRANE_MARSH 18 45
+    once 3
+    scatter FL_SNJ_TRACTOR 0.0068 9 22 1 1
+    scatter FL_SNJ_SEEDLING_TRAYS 0.0068 8 18 1 1
+    scatter FL_SNJ_RICE_SACKS 0.0081 8 14 1 1
+    scatter FL_SNJ_DUCKS 0.0081 9 22 1 1
+    scatter FL_SNJ_PUMP_SHED 0.0081 9 22 1 1
+    scatter FL_SNJ_CRANE_MARSH 0.004 20 40 1 1
 
 place HENAN_PLAIN | HENAN PLAIN | CHINA | HAZE | HENAN
     local 中原
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land B4A45A A89850 BEAE66
+    verge 7E8A46
+    hills 1 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.2 0.15 0.05
+    fields 0.85
+    p POPLAR 0.14 8 40
+    p BROADLEAF 0.03 10 130
     c 4E8440
+    p HOUSE 0.016 12 70
+    c E4D8C4 9A2A20
+    landmark FL_HNN_STONE_STATUES 20 55
+    once 3
+    landmark FL_HNN_SONGYUE_PAGODA 60 120
+    once 2
+    landmark FL_HNN_PAIFANG 12 30
+    once 2
+    scatter FL_HNN_WHEAT_DRYING 0.0081 8 14 1 1
+    scatter FL_HNN_ETRIKE 0.0081 8 14 1 1
+    c 2A6AA8
+    scatter FL_HNN_NOODLE_STALL 0.0068 8 14 1 1
+    scatter FL_HNN_MAIZE_RACKS 0.0081 8 22 1 1
+    scatter FL_HNN_CHESS_TABLE 0.0054 8 16 1 1
+    scatter FL_HNN_PAIFANG 0.002 11 30 1 1

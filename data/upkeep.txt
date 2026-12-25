@@ -171,3 +171,6 @@ fresh 85 | place:COLUMBUS, MINNEAPOLIS
 # --- Fill M04 / M06
 walls damp 0.25 | place:SAN_JUAN
 walls dust 0.2 | place:MCALLEN, place:OKLAHOMA_CITY
+# --- Fill R04
+walls dust 0.3 | place:LOESS_PLATEAU, place:TURPAN, place:KASHGAR
+cars 40 0.3 | place:LOESS_PLATEAU, place:TURPAN, place:KASHGAR

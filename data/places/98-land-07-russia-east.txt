@@ -2,53 +2,151 @@
 
 place ALTAI_STEPPE | ALTAI STEPPE | RUSSIA | GOLDEN | SIBERIA
     local Алтайские степи
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
-    drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    land B4A456 A89848 C0B064
+    verge 8A8A44
+    hills 4 1 1
+    drive 2 0.2 0.96 5
+    bends 0.25 0.2 0.1
+    fields 0.6
+    p GRASS_TUFT 0.18 1 60
+    p BIRCH 0.07 12 50
+    p BROADLEAF 0.015 30 150
+    c 5A8438
+    p HOUSE 0.011 12 70
+    c 4A8A6A 7A7E82
+    landmark FL_ALT_GRAIN_ELEVATOR 70 140
+    once 2
+    landmark FL_ALT_PINK_LAKE 24 50
+    once 3
+    landmark FL_ALT_POST_MILL 30 70
+    once 3
+    scatter FL_ALT_HIVES 0.0081 9 22 1 1
+    scatter FL_ALT_HONEY_TABLE 0.0068 8 14 1 1
+    scatter FL_ALT_OLD_TRACTOR 0.0068 9 22 1 1
+    scatter FL_ALT_SUNFLOWER_SACKS 0.0068 8 14 1 1
+    scatter FL_ALT_BALE_STACK 0.0081 10 22 1 1
+    scatter FL_ALT_WELL 0.0068 9 18 1 1
 
 place KHAKASSIA | KHAKASSIA | RUSSIA | GOLDEN | SIBERIA
     local Хакасия
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land B8A462 AC9854 C2AE70
+    verge 988A50
+    hills 24 8 6
+    ranges 8A5A52 C89A80 10
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    fields 0.05
+    p GRASS_TUFT 0.25 1 60
+    p ROCK 0.02 6 80
+    c 9A5A48
+    p SHEEP 0.008 18 120
+    p HORSE 0.005 20 120
+    p HOUSE 0.006 12 70
+    c 9A6A40 5A4638
+    landmark FL_KHK_STONE_CIRCLE 16 45
+    once 4
+    landmark FL_KHK_OLD_WOMAN_STONE 10 24
+    once 2
+    landmark FL_KHK_KURGAN 22 60
+    once 5
+    landmark FL_KHK_SUNDUK_RIDGE 70 140
+    once 3
+    landmark FL_KHK_WOOD_YURT 14 30
+    once 3
+    c 9A6A40 5A4638
+    scatter FL_KHK_SINGLE_STONE 0.0108 9 22 1 1
+    scatter FL_KHK_HORSES 0.0081 10 22 1 1
+    scatter FL_KHK_MOUNTED_SHEPHERD 0.0068 10 22 1 1
+    scatter FL_KHK_HITCHING_POST 0.0054 8 18 1 1
+    scatter FL_KHK_POLE_FENCE 0.0081 9 22 1 1
+    scatter FL_KHK_WOOD_YURT 0.0041 10 22 1 1
+    c 9A6A40 5A4638
 
 place BURYATIA | BURYATIA | RUSSIA | MORNING | FAR EAST
     local Буряад
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land 9C9A58 908E4C AAA664
+    verge 787E42
+    hills 24 10 7
+    ranges 3E5A52 C8D4D8 16
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    bends 0.4 0.35 0.3
+    fields 0.12
+    p GRASS_TUFT 0.2 1 60
+    p PINE 0.06 25 200
+    p BIRCH 0.02 14 90
+    p HOUSE 0.011 12 70
+    c 8A5A34 6A6E72
+    landmark FL_BUR_IVOLGA_TEMPLE 45 90
+    once 2
+    landmark FL_BUR_SUBURGAN 15 35
+    once 4
+    landmark FL_BUR_SERGE_GROVE 10 22
+    once 3
+    landmark FL_KHK_WOOD_YURT 16 40
+    once 3
+    c 9A6A40 5A4638
+    scatter FL_BUR_COWS 0.0095 8 22 1 1
+    scatter FL_BUR_BUUZA_STALL 0.0054 8 14 1 1
+    scatter FL_BUR_DEEL_PINE_NUTS 0.0068 8 14 1 1
+    scatter FL_BUR_WOODPILE 0.0081 9 18 1 1
+    scatter FL_BUR_HAY_FENCED 0.0081 10 22 1 1
+    scatter FL_BUR_SERGE_GROVE 0.0054 9 22 1 1
 
 place AMUR | AMUR LOWLAND | RUSSIA | MORNING | FAR EAST
     local Приамурье
-    land 82A44E 769844 94AC58
+    land 7A9C48 6E903E 8AA854
+    verge 5E823C
     hills 2 0 0
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    fields 0.75
+    p BROADLEAF 0.06 10 120
+    c 4E7A30
+    p BIRCH 0.03 10 80
+    p REEDS 0.02 8 40
+    p HOUSE 0.011 12 70
+    c 3A8A9A 6A6E72
+    landmark FL_AMR_SOY_SILOS 55 110
+    once 3
+    landmark FL_AMR_RIVER_PIER 22 45
+    once 3
+    landmark FL_AMR_STORK_PLATFORM 14 30
+    once 3
+    scatter FL_AMR_WATERMELON_STALL 0.0068 8 14 1 1
+    scatter FL_AMR_POTATO_SACKS 0.0081 8 14 1 1
+    scatter FL_AMR_RED_TRACTOR 0.0068 9 22 1 1
+    scatter FL_AMR_KVASS_BARREL 0.0054 8 14 1 1
+    scatter FL_AMR_GREENHOUSE 0.0081 10 22 1 1
+    scatter FL_AMR_STORK_PLATFORM 0.0081 10 22 1 1
 
 place SIKHOTE_ALIN | SIKHOTE ALIN | RUSSIA | MIST | FAR EAST
     local Сихотэ-Алинь
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E8438 447830 5A9042
+    verge 486E30
+    fog 0.0009 B8C8C4
+    hills 32 14 9
+    ranges 2E4A44 6A8280 18
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.55 0.5 0.45
+    fields 0.12
+    p BROADLEAF 0.22 7 150
+    c 3E7A2C
+    p SPRUCE 0.08 10 180
+    p PINE 0.08 12 160
+    p FERN 0.1 3 30
+    p HOUSE 0.008 12 50
+    c 5A3E28 3A6A48
+    landmark FL_SKH_GIANT_PINE 10 28
+    once 6
+    landmark FL_SKH_GRANITE_PILLARS 30 75
+    once 3
+    landmark FL_SKH_HUNTER_HUT 14 30
+    once 3
+    landmark FL_SKH_TIGER_BOARD 8 10
+    once 3
+    scatter FL_SKH_LINDEN_HIVES 0.0081 9 20 1 1
+    scatter FL_SKH_HONEY_STALL 0.0068 8 14 1 1
+    scatter FL_SKH_CONE_SACKS 0.0068 8 14 1 1
+    scatter FL_SKH_FERN_RACK 0.0068 8 14 1 1
+    scatter FL_SKH_LOG_STACK 0.0081 9 18 1 1
+    scatter FL_SKH_SIKA_DEER 0.0068 9 22 1 1
