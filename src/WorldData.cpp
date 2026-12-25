@@ -1929,6 +1929,20 @@ std::string landmarkTitle( const std::string &name )
     if ( title.size() > 4 && title[2] == '_' &&
          std::none_of( std::begin( words ), std::end( words ), [&]( const char *w ) { return title.compare( 0, 2, w ) == 0; } ) )
         title.erase( 0, 3 );
+    // The shapes of a town (FL_) and of a landscape (OW_) name it by a code first: FL_JAX_TREATY_OAK is the treaty oak.
+    static const char *const codes[] = { "ALA",  "ALB",  "ALEX", "ALG", "AST", "AUR", "AZUR",  "BAV", "BLR", "BOH", "BSK",
+                                         "CAM",  "CASA", "CHAMP", "CHIS", "DALM", "DAM", "DAR", "DOL", "DYU", "ESS", "FIN",
+                                         "GLOCK", "ISF", "JOK",  "JUT", "KHB", "KRU", "KUW",   "LAV", "LI",  "MET", "MOS",
+                                         "MSH",  "NCAPE", "NSK", "PEL", "RAM", "RING", "SALZ", "SAM", "SPB", "STEL", "TAS",
+                                         "TYN",  "UB",   "VGG",  "VLA" };
+    const size_t after = title.find( '_' );
+    if ( after != std::string::npos && after + 1 < title.size() )
+    {
+        const std::string first = title.substr( 0, after );
+        if ( ( name.compare( 0, 3, "FL_" ) == 0 && after <= 5 ) ||
+             ( name.compare( 0, 3, "OW_" ) == 0 && std::find( std::begin( codes ), std::end( codes ), first ) != std::end( codes ) ) )
+            title.erase( 0, after + 1 );
+    }
     std::replace( title.begin(), title.end(), '_', ' ' );
     return title;
 }

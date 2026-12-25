@@ -1368,7 +1368,9 @@ int main( int argc, char **argv )
             check( towns >= 163 && empty.empty(), "every town has houses or high-rises" );
         }
         check( landmarkTitle( "OF_AGADEZ_TOWER" ) == "AGADEZ TOWER" && landmarkTitle( "EL_ARCO" ) == "EL ARCO" &&
-                   landmarkTitle( "TOWER_BRIDGE" ) == "TOWER BRIDGE",
+                   landmarkTitle( "TOWER_BRIDGE" ) == "TOWER BRIDGE" &&
+                   landmarkTitle( "FL_JAX_TREATY_OAK" ) == "TREATY OAK" && landmarkTitle( "OW_MET_PINNACLES" ) == "PINNACLES" &&
+                   landmarkTitle( "OW_ROSE_STILL" ) == "ROSE STILL",
                "a landmark's title leaves the code of the data out" );
         {   // Regions (src/Regions.h): every town has a house shape and a landmark no other place has, every country of
             // the tour its own roads, waters, air, vehicles, plates and shop signs.
