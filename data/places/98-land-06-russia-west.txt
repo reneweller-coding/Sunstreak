@@ -2,84 +2,231 @@
 
 place KUBAN | KUBAN | RUSSIA | GOLDEN | SOUTHERN RUSSIA
     local Кубань
-    land 82A44E 769844 94AC58
+    land 6E9E3C 8AA840 B8A45A
+    verge 6A5A3A
+    water 4A8090
     hills 2 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.15 0.05
+    fields 0.85
+    p POPLAR 0.05 9 90
+    p BROADLEAF 0.025 9 150
+    c 3A6A2E
+    p REEDS 0.05 8 40
+    p HUT 0.04 10 60
+    scatter FL_KUB_WATTLE 0.009 8 11
+    scatter FL_KUB_MELONS 0.005 8 11
+    scatter FL_KUB_RICE 0.006 10 30
+    scatter FL_KUB_SEED_STALL 0.005 8 11
+    scatter FL_KUB_STORK 0.003 10 28
+    scatter FL_KUB_POPLAR_ROW 0.004 18 40
+    landmark FL_KUB_RICE 10 16
+    once 4
+    landmark FL_KUB_CHURCH 40 90
+    once 2
+    landmark FL_KUB_ELEVATOR 90 180
+    once 2
+    landmark FL_KUB_PUMPHOUSE 22 45
+    once 2
+    landmark FL_KUB_STORK 9 15
+    once 3
 
 place DON_STEPPE | DON STEPPE | RUSSIA | GOLDEN | SOUTHERN RUSSIA
     local Донская степь
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
+    land B4A45C A6964E C8B872
+    verge 8A7648
+    hills 24 8 6
     ranges 7A7A80 E4E8EE 14
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.3
     fields 0.1
     p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    p SHRUB 0.02 8 80 0.4 0.8
+    c 8A8A58
+    p HUT 0.022 10 60
+    scatter FL_DST_FEATHERGRASS 0.009 8 24
+    scatter FL_DST_WELL 0.004 9 20
+    scatter FL_DST_FISH_RACK 0.005 8 12
+    scatter FL_DST_GRAPES 0.006 8 14
+    scatter FL_DST_COSSACK 0.004 10 35
+    scatter FL_DST_HAY_TRACTOR 0.004 9 18
+    landmark FL_DST_KURGAN 25 60
+    once 4
+    landmark FL_DST_KURGAN 70 160
+    once 3
+    landmark FL_DST_HILL_MILL 30 70
+    once 2
+    landmark FL_DST_CATHEDRAL 50 100
+    once 2
+    landmark FL_DST_GRAPES 9 14
+    once 3
 
 place BLACK_EARTH | BLACK EARTH | RUSSIA | MORNING | CENTRAL RUSSIA
     local Черноземье
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 5E8A30 3A3028 8A9A40
+    verge 2E261E
+    hills 7 3 2
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.25 0.2 0.1
+    fields 0.85
+    p OAK 0.035 10 160 0.9 1.4
+    p BROADLEAF 0.015 9 100
     c 4E8440
+    p HUT 0.04 10 60
+    scatter FL_BLE_BEETS 0.007 8 16
+    scatter FL_BLE_BEET_LOADER 0.004 9 16
+    scatter FL_BLE_APPLES 0.005 8 11
+    scatter FL_BLE_WELL 0.005 8 13
+    scatter FL_BLE_BRICK_GATE 0.007 8 11
+    scatter FL_BLE_BEES 0.004 9 22
+    landmark FL_BLE_TENT_MILL 25 70
+    once 3
+    landmark FL_BLE_CHALK_PILLARS 50 110
+    once 2
+    landmark FL_BLE_SUGAR_WORKS 80 160
+    landmark FL_BLE_BEETS 8 14
+    once 3
 
 place SMOLENSK | SMOLENSK | RUSSIA | OVERCAST | CENTRAL RUSSIA
     local Смоленщина
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 648E42 72964A 507A38
+    verge 6A6248
+    water 46606A
+    hills 20 8 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p BIRCH 0.12 8 120 0.9 1.4
+    p SPRUCE 0.03 20 150
+    p HUT 0.035 10 60
+    scatter FL_SMO_FLAX 0.008 8 24
+    scatter FL_SMO_MUSHROOMS 0.005 8 11
+    scatter FL_SMO_WOODPILE 0.006 8 14
+    scatter FL_SMO_STORKS 0.004 9 24
+    scatter FL_SMO_MILK_STAND 0.004 8 13
+    scatter FL_SMO_BIRCH_FENCE 0.005 8 11
+    landmark FL_SMO_WALL 45 90
+    once 2
+    landmark FL_SMO_TEREMOK 18 40
+    once 2
+    landmark FL_SMO_FLAX_MILL 30 70
+    once 2
+    landmark FL_SMO_FLAX 8 14
+    once 3
 
 place VOLOGDA | VOLOGDA | RUSSIA | MORNING | NORTHWEST RUSSIA
     local Вологда
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 6AAE58 7CBA66 5A9A4C
+    verge 5A6A3A
+    water 4A7A9A
+    hills 10 4 3
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.4 0.35 0.2
+    fields 0.4
+    p SPRUCE 0.05 14 200
+    p BIRCH 0.02 10 90
+    p GRASS_TUFT 0.12 3 40
+    p HUT 0.035 10 60
+    scatter FL_VOL_PALISADE 0.009 8 10
+    scatter FL_VOL_LACE 0.004 8 11
+    scatter FL_VOL_BUTTER 0.004 8 11
+    scatter FL_VOL_HAYCOCKS 0.006 10 30
+    scatter FL_VOL_COWS 0.005 9 30
+    scatter FL_VOL_BANYA 0.004 10 28
+    landmark FL_VOL_MONASTERY 70 130
+    once 2
+    landmark FL_VOL_BELL_TOWER 45 100
+    once 2
+    landmark FL_VOL_DAIRY 18 35
+    once 2
+    landmark FL_VOL_COWS 9 18
+    once 3
 
 place KOMI | KOMI | RUSSIA | OVERCAST | NORTHWEST RUSSIA
     local Коми
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 3E6238 486A3E 35542F
+    verge 5A5440
+    water 34545A
+    hills 16 7 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.15
+    p SPRUCE 0.28 9 120 0.9 1.6
+    p PINE 0.1 11 90
+    p SPRUCE 0.12 60 220 1 1.8
+    p HUT 0.026 10 40
+    scatter FL_KOM_FENCE 0.008 8 11
+    scatter FL_KOM_LOGS 0.007 8 15
+    scatter FL_KOM_BOAT 0.004 9 20
+    scatter FL_KOM_BERRIES 0.005 8 11
+    scatter FL_KOM_ELK 0.003 10 22
+    scatter FL_KOM_STOREHOUSE 0.005 9 20
+    landmark FL_KOM_PILLARS 90 160
+    once 2
+    landmark FL_KOM_LANDING 14 28
+    once 2
+    landmark FL_KOM_WOOD_CHURCH 22 50
+    once 2
+    landmark FL_KOM_STOREHOUSE 10 16
+    once 3
 
 place CHUVASHIA | CHUVASHIA | RUSSIA | MORNING | VOLGA
     local Чӑваш Ен
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 7A9A36 8EA63E 668A2E
+    verge 7A5A34
+    water 4A708A
+    hills 26 11 6
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p OAK 0.07 10 140 0.8 1.3
+    p BROADLEAF 0.04 9 90
+    c 6A9A34
+    p HUT 0.04 10 60
+    scatter FL_CHV_HOPS 0.008 9 22
+    scatter FL_CHV_HOP_SACKS 0.005 8 12
+    scatter FL_CHV_EMBROIDERY 0.005 8 11
+    scatter FL_CHV_BEER 0.005 8 11
+    scatter FL_CHV_APIARY 0.005 9 22
+    scatter FL_CHV_CART 0.004 8 13
+    landmark FL_CHV_HOPS 10 16
+    once 4
+    landmark FL_CHV_HOPS 18 45
+    once 3
+    landmark FL_CHV_HOP_KILN 35 80
+    once 2
+    landmark FL_CHV_FEAST_GATE 16 30
+    once 2
+    landmark FL_CHV_BELL_CHURCH 45 100
+    once 2
 
 place YAMAL | YAMAL | RUSSIA | ARCTIC | URALS
     local Ямал
     sea 1 0 -4
-    land 7E8A58 727E4E 8A8E60
-    hills 34 14 8
+    land 8A7E46 9A6E40 70803E
+    verge 6A5A40
+    water 3A5A6A
+    hills 12 4 2
     ranges 5E666E DDE4EA 14
     drive 2 0.2 0.95 5
-    bends 0.5 0.45 0.4
-    fields 0.1
-    p ROCK 0.1 3 80
-    p SHRUB 0.08 2 50 0.3 0.6
-    c 7A7A48
+    bends 0.4 0.35 0.2
+    fields 0
+    p GRASS_TUFT 0.22 2 60
+    p SHRUB 0.06 3 50 0.2 0.4
+    c 9A5A34
+    p ROCK 0.02 8 80
+    p HUT 0.018 12 55
+    scatter FL_YAM_SLEDS 0.007 8 18
+    scatter FL_YAM_TEAM 0.005 9 25
+    scatter FL_YAM_FISH_RACK 0.005 8 14
+    scatter FL_YAM_HIDES 0.005 8 14
+    scatter FL_YAM_CHILDREN 0.003 8 12
+    scatter FL_YAM_POOL 0.007 9 30
+    landmark FL_YAM_CAMP 16 35
+    once 4
+    landmark FL_YAM_PINGO 60 140
+    once 3
+    landmark FL_YAM_OBDORSK 55 110
+    once 2
+    landmark FL_YAM_TEAM 9 16
+    once 3

@@ -552,3 +552,13 @@ place:LORESTAN                     | patchwork | 40-90   | 50-120  | 0.45 | none
 place:MINAB                        | oasis     | 20-45   | 25-50   | 0.55 | wall
 place:AJLOUN                       | terraces  | 20-60   | 14-35   | 0.55 | wall
 place:LANKARAN                     | patchwork | 25-55   | 30-70   | 0.75 | trees
+
+# --- Fill R06
+place:KUBAN                        | paddies   | 60-140  | 60-160  | 0.85 | bund
+place:DON_STEPPE                   | open      | 200-500 | 200-500 | 0.20 | track
+place:BLACK_EARTH                  | open      | 250-600 | 300-600 | 0.90 | track
+place:SMOLENSK                     | patchwork | 80-180  | 80-200  | 0.55 | trees
+place:VOLOGDA                      | patchwork | 90-200  | 90-220  | 0.40 | fence
+place:KOMI                         | patchwork | 40-90   | 40-90   | 0.15 | fence
+place:CHUVASHIA                    | patchwork | 40-100  | 60-160  | 0.75 | track
+wild | place:YAMAL

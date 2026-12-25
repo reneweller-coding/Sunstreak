@@ -291,3 +291,15 @@ wormwood | place:KHAKASSIA | all | tuft_dry | 0.25
 meadow flowers | place:BURYATIA | 6-8 | flowers_purple | 0.2
 meadow lilies | place:AMUR | 6-8 | flowers_orange | 0.2
 taiga ferns | place:SIKHOTE_ALIN | 5-9 | fern | 0.5
+
+# --- Fill R06
+kuban chicory | place:KUBAN | 6-9 | flowers_blue | 0.2
+don wormwood | place:DON_STEPPE | all | tuft_dry | 0.4
+don sage | place:DON_STEPPE | 5-7 | flowers_purple | 0.2
+black earth mallows | place:BLACK_EARTH | 6-9 | flowers_pink | 0.2
+smolensk chamomile | place:SMOLENSK | 6-8 | flowers_white | 0.25
+vologda willowherb | place:VOLOGDA | 6-8 | flowers_pink | 0.25
+komi ferns | place:KOMI | 5-9 | fern | 0.4
+komi mushrooms | place:KOMI | 8-9 | mushrooms | 0.2
+chuvash tansy | place:CHUVASHIA | 6-9 | flowers_yellow | 0.25
+tundra cotton grass | place:YAMAL | 6-9 | cotton_grass | 0.3

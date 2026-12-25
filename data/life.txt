@@ -134,7 +134,7 @@ grape_harvest | country:FRANCE, country:ITALY, country:SPAIN, country:PORTUGAL, 
 grape_harvest | country:GREECE, country:ROMANIA, country:SWITZERLAND, country:BULGARIA, country:GEORGIA, country:SLOVENIA, country:CROATIA, country:MOLDOVA, country:TURKEY | field | autumn | 0.1 | below=1300
 grape_harvest | country:ARGENTINA, country:CHILE, country:SOUTH AFRICA, country:AUSTRALIA, country:NEW ZEALAND | field | autumn | 0.14 | below=1300
 grape_harvest | region:USA/CALIFORNIA, region:USA/WASHINGTON, region:USA/OREGON | field | autumn | 0.12 | below=1300
-hay_making | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN | field | summer | 0.08
+hay_making | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, -place:YAMAL | field | summer | 0.08
 hay_making | country:CANADA, country:NEW ZEALAND | field | summer | 0.05
 shepherd | fleet:BRITISH, country:NEW ZEALAND, country:AUSTRALIA | field | any | 0.10 | animal=sheep
 shepherd | fleet:EUROPE | field | warm | 0.05 | animal=sheep
@@ -386,3 +386,9 @@ anglers | place:SHANGQIU, place:XINYANG, place:JINAN, place:LINYI, place:JINING,
 tea_picking | place:XINYANG | field | spring, summer | 0.2
 # --- Fill M08
 anglers | place:BARRANQUILLA, place:MARACAIBO | water | any | 0.12
+# --- Fill R06
+shepherd | place:DON_STEPPE | field | any | 0.08 | animal=sheep
+anglers | place:DON_STEPPE, place:KOMI, place:VOLOGDA | water | any | 0.12 | fresh
+hay_making | place:VOLOGDA, place:SMOLENSK | field | any | 0.08
+chickens | place:KUBAN, place:CHUVASHIA, place:BLACK_EARTH | village | any | 0.06
+shepherd | place:CHUVASHIA | field | any | 0.05 | animal=cow

@@ -1558,3 +1558,12 @@ code place:YANTAI | 鲁F:940 鲁Y:30 鲁B:30
 code place:WEIFANG | 鲁G:940 鲁V:30 鲁A:30
 code place:JINING | 鲁H:940 鲁A:30 鲁Q:30
 code place:TAIAN | 鲁J:940 鲁A:30 鲁H:30
+# --- Fill R06
+code place:KUBAN | 23:5 93:3 123:2
+code place:DON_STEPPE | 61:6 161:3
+code place:BLACK_EARTH | 36:5 31:3 46:2
+code place:SMOLENSK | 67
+code place:VOLOGDA | 35
+code place:KOMI | 11
+code place:CHUVASHIA | 21:6 121:2
+code place:YAMAL | 89

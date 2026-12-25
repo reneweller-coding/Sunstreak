@@ -197,3 +197,8 @@ walls dust 0.12 | place:MINAB, place:KHUZESTAN
 walls damp 0.4 | place:LANKARAN
 walls dust 0.05 | place:KALASH, place:AJLOUN
 fresh 85 | place:AJLOUN
+# --- Fill R06
+fresh 85 | place:KUBAN, place:CHUVASHIA
+walls damp 0.35 | place:KOMI, place:VOLOGDA
+walls dust 0.2 | place:DON_STEPPE
+cars 45 0.3 | place:BLACK_EARTH, place:KOMI

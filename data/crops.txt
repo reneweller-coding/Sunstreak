@@ -1301,3 +1301,16 @@ grape terraces | place:AJLOUN | 5-10 | vines | 0.3
 tea gardens | place:LANKARAN | all | tea | 1.0
 lemon orchards | place:LANKARAN | all | lemons | 0.4
 rice | place:LANKARAN | 5-9 | rice | 0.6
+
+# --- Fill R06
+rice checks | place:KUBAN | 5-6 | rice_flooded | 1.0
+green rice | place:KUBAN | 7-8 | rice | 1.0
+ripe rice | place:KUBAN | 9-10 | rice_gold | 1.0
+rice stubble | place:KUBAN | 11-4 | rice_stubble | 1.0
+don vineyards | place:DON_STEPPE | 5-10 | vines | 0.3
+sugar beet | place:BLACK_EARTH | 5-10 | sugar_beet | 0.8
+black earth ploughed | place:BLACK_EARTH | 10-4 | ploughed | 0.9
+flax in flower | place:SMOLENSK | 6-7 | flax | 0.6
+clover hay meadows | place:VOLOGDA | 5-9 | meadow | 0.8
+hop gardens | place:CHUVASHIA | 6-9 | hops | 0.3
+cabbages and onions | place:CHUVASHIA | 6-9 | cabbages | 0.15
