@@ -80,6 +80,13 @@ place ATLANTIC_ROAD | ATLANTIC ROAD | NORWAY | OVERCAST | MORE OG ROMSDAL
     floating
     landmark OW_ATLANTIC_HAHOLMEN 60 130
     floating
+    # --- Country (package 101)
+    p GRASS_TUFT 0.12 2 40 0.5 0.9 c 8A9448
+    p SHRUB 0.04 4 50 1.0 1.8 c 476032
+    p ROCK 0.03 6 50 0.6 1.0
+    scatter CO_ATLANTIC_ROAD_STOCKFISH 0.006 9 24 1 1
+    scatter CO_ATLANTIC_ROAD_SKERRY_BIRDS 0.005 9 35 1 1
+    # --- end of country
 
 place ORESUND | ORESUND BRIDGE | SWEDEN | MORNING | SKANE
     clouds 0.5
@@ -101,6 +108,16 @@ place ORESUND | ORESUND BRIDGE | SWEDEN | MORNING | SKANE
     p COTTAGE 0.008 20 160
     c EDE8DA A8924E
     scatter BENCH_WOOD 0.002 8 16 1 1
+    # --- Country (package 101)
+    fields 0.35 E8D830 7AAA48 D8C070
+    p GRASS_TUFT 0.16 2 50 0.7 1.2 c 7A9A48
+    p BROADLEAF 0.03 14 130
+    p BUSH 0.035 4 60 1.0 2
+    p COW 0.012 14 90
+    p FLOWER_BUSH 0.008 6 30 0.6 0.9 c E86A98
+    scatter CO_ORESUND_WILLOW_ROW 0.005 9 25 1 1
+    scatter CO_ORESUND_SKANE_GEESE 0.005 9 28 1 1
+    # --- end of country
 
 place JOKULSARLON | JOKULSARLON | ICELAND | ARCTIC
 park tundra

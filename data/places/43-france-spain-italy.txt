@@ -15,6 +15,16 @@ place OPAL_COAST | OPAL COAST | FRANCE | OVERCAST | HAUTS-DE-FRANCE
     p WINDMILL 0.01 60 300
     landmark STRIPED_LIGHTHOUSE 60 120
     c F2F0EA 1A1A1A
+    # --- Country (package 101)
+    fields 0.35 D8C868 8AAA50 E8D830
+    p GRASS_TUFT 0.17 2 50 0.8 1.4 c 9AA870
+    p SHRUB 0.035 4 60 1.0 1.8 c 546C3C
+    p COW 0.012 14 90
+    p BROADLEAF 0.01 30 140 0.7 0.9
+    p HEDGE 0.015 14 70
+    scatter CO_OPAL_COAST_DUNE_PALING 0.006 9 30 1 1
+    scatter CO_OPAL_COAST_BEACH_HORSE 0.003 10 30 1 1
+    # --- end of country
 
 place BURGUNDY | BURGUNDY | FRANCE | GOLDEN | BOURGOGNE-FRANCHE-COMTE
     land 8AA850 7E9C48 8A9A60
@@ -82,6 +92,13 @@ place NAVARRA | BARDENAS REALES | SPAIN | DESERT | NAVARRE
     p SHRUB 0.1 2 60
     c 8A9060
     p COTTAGE 0.01 8 60
+    # --- Country (package 101)
+    fields 0.25 D8C070 C0A860 A89060
+    p GRASS_TUFT 0.015 2 40 0.5 0.9 c C8B470
+    p SHRUB 0.012 4 60 1.0 1.8 c 7A7A50
+    scatter CO_NAVARRA_BARDENAS_CASTELETTES 0.006 14 60 1 1
+    scatter CO_NAVARRA_SHEPHERD_FLOCK 0.004 10 40 1 1
+    # --- end of country
 
 place ARAGON | MALLOS DE RIGLOS | SPAIN | MORNING | ARAGON
     land 8A9A58 7E8E50 9A8A68
@@ -98,6 +115,15 @@ place ARAGON | MALLOS DE RIGLOS | SPAIN | MORNING | ARAGON
     c C8B088 8A6A50
     landmark OW_ARAGON_MALLOS 130 220
     landmark OW_ARAGON_LOARRE 80 150
+    # --- Country (package 101)
+    fields 0.3 D0B058 B8A048 B06A44
+    p GRASS_TUFT 0.05 2 40 0.6 1.0 c B8A458
+    p SHRUB 0.04 4 60 1.0 1.8 c 596639
+    p BROADLEAF 0.015 10 80
+    p ROCK 0.015 4 60
+    scatter CO_ARAGON_CONGLOMERATE_FALL 0.006 10 40 1 1
+    scatter CO_ARAGON_VULTURES 0.003 16 50 1 1
+    # --- end of country
 
 place VALENCIA | VALENCIA | SPAIN | NOON | VALENCIA
     town
@@ -133,6 +159,13 @@ place MURCIA | MAR MENOR | SPAIN | NOON | MURCIA
     pastel
     landmark OW_MURCIA_SALT_MILL 40 90
     once 2
+    # --- Country (package 101)
+    fields 0.3 4A8A30 9AA850 C89868
+    p SHRUB 0.02 4 50 1.0 1.8 c 788053
+    p GRASS_TUFT 0.02 2 40 0.6 1.0 c C0B064
+    p AGAVE 0.01 8 60
+    scatter CO_MURCIA_MELON_CRATES 0.005 8 16 1 1
+    # --- end of country
 
 place MADRID | MADRID | SPAIN | NOON | MADRID
     town
@@ -221,6 +254,15 @@ place EXTREMADURA | DEHESA | SPAIN | GOLDEN | EXTREMADURA
     c F4F2EA A8583A
     landmark OW_EXTREMADURA_CORTIJO 50 110
     once 2
+    # --- Country (package 101)
+    fields 0.12 D0B058 8A9A40 A87848
+    p GRASS_TUFT 0.1 2 60 0.7 1.2 c C8AC58
+    p SHRUB 0.025 5 60 1.0 1.8 c 4A6434
+    p FLOWER_BUSH 0.008 8 50 0.6 0.9 c F4F2E8
+    p ROCK 0.012 5 70
+    scatter CO_EXTREMADURA_IBERIAN_PIGS 0.006 9 35 1 1
+    scatter CO_EXTREMADURA_STORKS 0.004 10 35 1 1
+    # --- end of country
 
 place AOSTA | AOSTA VALLEY | ITALY | ALPINE | AOSTA VALLEY
     peak horn 10 16 13 565A70 F6F8FC 0.56
@@ -310,6 +352,15 @@ place MARCHE | MARCHE HILLS | ITALY | GOLDEN | MARCHE
     c D8C8A8 A8583A
     landmark OW_MARCHE_BORGO 120 200
     once 2
+    # --- Country (package 101)
+    p GRASS_TUFT 0.12 2 40 0.7 1.2 c B8A858
+    p BROADLEAF 0.04 10 110
+    p OLIVE 0.025 10 80
+    p SHRUB 0.02 5 60 1.0 1.8
+    p HAYBALE 0.015 12 80
+    scatter CO_MARCHE_OAK_AND_ROLLS 0.006 12 45 1 1
+    scatter CO_MARCHE_WHITE_OXEN 0.004 10 35 1 1
+    # --- end of country
 
 place UMBRIA | ASSISI | ITALY | MORNING | UMBRIA
     town
@@ -344,6 +395,14 @@ place ABRUZZO | GRAN SASSO | ITALY | ALPINE | ABRUZZO
     c 9A9AA0 F2F4F8
     p COTTAGE 0.01 8 60
     landmark OW_ABRUZZO_CALASCIO 90 170
+    # --- Country (package 101)
+    fields 0.15 C8B058 8A9A48 9A7A58
+    p GRASS_TUFT 0.09 2 60 0.7 1.2 c B0A458
+    p SHRUB 0.02 5 60 1.0 1.8 c 4A6434
+    p BROADLEAF 0.015 16 130
+    scatter CO_ABRUZZO_SHEEPDOGS 0.005 12 50 1 1
+    scatter CO_ABRUZZO_SAFFRON_LENTILS 0.003 8 11 1 1
+    # --- end of country
 
 place MOLISE | MOLISE | ITALY | MORNING | MOLISE
     land 8AA850 7E9C48 8A9A60
@@ -357,6 +416,15 @@ place MOLISE | MOLISE | ITALY | MORNING | MOLISE
     c D8C8A8 A8583A
     p SHEEP 0.02 10 100
     landmark OW_MOLISE_SAEPINUM 40 80
+    # --- Country (package 101)
+    fields 0.3 D8BC60 8AA048 9A7048
+    p GRASS_TUFT 0.09 2 50 0.8 1.3 c A8A450
+    p SHRUB 0.04 4 60 1.0 2 c 577132
+    p OLIVE 0.015 12 90
+    p ROCK 0.015 5 70
+    scatter CO_MOLISE_PODOLICA 0.004 10 35 1 1
+    scatter CO_MOLISE_PIPER_CART 0.004 8 14 1 1
+    # --- end of country
 
 place BASILICATA | MATERA | ITALY | GOLDEN | BASILICATA
     town

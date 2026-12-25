@@ -147,6 +147,12 @@ place ADRAR | ADRAR | MAURITANIA | DESERT | ADRAR
     scatter OW_KHAIMA 0.0126 13 45
     scatter OW_TIKIT 0.0108 13 45
     scatter OW_STONE_LIBRARY_HOUSE 0.009 10 25
+    # --- Country (package 101)
+    p GRASS_TUFT 0.012 2 30 0.6 1.0 c C8AC68
+    p SHRUB 0.006 6 60 1.0 1.8 c 737C4B
+    p ACACIA 0.003 18 120
+    scatter CO_ADRAR_DATE_HARVEST 0.005 8 20 1 1
+    # --- end of country
 
 place MEROE | MEROE | SUDAN | DESERT | RIVER NILE
     local مروي

@@ -78,6 +78,14 @@ place BAVARIA | BAVARIA | GERMANY | MORNING | BAVARIA
     # --- Own L1
     landmark OW_BAV_NEUSCHWANSTEIN 140 215
     landmark OW_BAV_WIESKIRCHE 70 140
+    # --- Country (package 101)
+    fields 0.4 5A9A34 7AAC3C C8B058
+    p GRASS_TUFT 0.1 2 40 0.8 1.3 c 4E9A34
+    p SPRUCE 0.035 18 140
+    p FLOWER_BUSH 0.008 6 30 0.5 0.8 c F0F0E8
+    scatter CO_BAVARIA_WOODPILE 0.005 9 16 1 1
+    scatter CO_BAVARIA_HAY_HORSES 0.005 10 40 1 1
+    # --- end of country
 
 place SWISS_ALPS | SWISS ALPS | SWITZERLAND | ALPINE
     peak massif -8 30 14 50587A F6F8FC 0.50

@@ -113,6 +113,15 @@ place MATO_GROSSO | CHAPADA DOS GUIMARAES | BRAZIL | GOLDEN | MATO GROSSO
     once 3
     landmark OW_BRIDAL_VEIL_HORSESHOE 80 140
     once 2
+    # --- Country (package 101)
+    p GRASS_TUFT 0.14 2 60 0.9 1.6 c B89848
+    p SHRUB 0.05 4 60 1.0 2 c 55732D
+    p BROADLEAF 0.03 10 130
+    p TERMITE_MOUND 0.012 9 90
+    p PALM 0.008 20 140
+    scatter CO_MATO_GROSSO_MACAWS 0.005 9 35 1 1
+    scatter CO_MATO_GROSSO_RHEAS 0.004 12 40 1 1
+    # --- end of country
 
 place VEADEIROS | CHAPADA DOS VEADEIROS | BRAZIL | GOLDEN | GOIAS
 park savanna
@@ -213,6 +222,15 @@ place ESPIRITO_SANTO | PEDRA AZUL | BRAZIL | MORNING | ESPIRITO SANTO
     c F2F0EA C86A3A
     landmark OW_PEDRA_AZUL_PEAK 150 240
     once 2
+    # --- Country (package 101)
+    fields 0.2 2E6A2A 4A8A34 A8623A
+    p BROADLEAF 0.06 10 130
+    p GRASS_TUFT 0.07 2 40 0.9 1.5 c 4A8A30
+    p EUCALYPTUS 0.02 18 150
+    p FLOWER_BUSH 0.015 4 30 0.7 1.1 c 6A88E8
+    scatter CO_ESPIRITO_SANTO_COFFEE_YARD 0.006 8 18 1 1
+    scatter CO_ESPIRITO_SANTO_HORTENSIAS 0.007 8 14 1 1
+    # --- end of country
 
 place SALVADOR | SALVADOR | BRAZIL | TROPICAL | BAHIA
     town
@@ -245,6 +263,16 @@ place SAO_FRANCISCO_RIVER | SAO FRANCISCO RIVER | BRAZIL | NOON | SERGIPE
     floating
     landmark OW_PENEDO_CHURCH_HILL 60 110
     once 2
+    # --- Country (package 101)
+    fields 0.2 4A8A30 8AAA40 A87048
+    p GRASS_TUFT 0.07 2 40 0.9 1.5 c 7A9A38
+    p BROADLEAF 0.04 10 110
+    p SHRUB 0.04 4 50 1.0 2 c 4A7A30
+    p CACTUS 0.006 12 90
+    p REEDS 0.006 12 60
+    scatter CO_SAO_FRANCISCO_FIGUREHEAD_BOAT 0.004 10 24 1 1
+    scatter CO_SAO_FRANCISCO_RIVER_WASHING 0.005 9 18 1 1
+    # --- end of country
 
 place MARAGOGI | MARAGOGI | BRAZIL | TROPICAL | ALAGOAS
     sea 1 0 -2
@@ -311,6 +339,13 @@ place NATAL_DUNES | GENIPABU DUNES | BRAZIL | NOON | RIO GRANDE DO NORTE
     p COTTAGE 0.01 8 60
     landmark OW_WISE_MEN_FORT_GATE 70 130
     once 1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.03 3 40 0.6 1.0 c A8B058
+    p SHRUB 0.025 4 60 1.0 1.8 c 3A7434
+    p CACTUS 0.004 14 80
+    scatter CO_NATAL_DUNES_COCONUT_CART 0.005 8 14 1 1
+    scatter CO_NATAL_DUNES_DUNE_SCRUB 0.006 9 28 1 1
+    # --- end of country
 
 place JERICOACOARA | JERICOACOARA | BRAZIL | GOLDEN | CEARA
     sea 1 0 -3
@@ -328,6 +363,13 @@ place JERICOACOARA | JERICOACOARA | BRAZIL | GOLDEN | CEARA
     once 2
     landmark OW_SERROTE_LIGHT 90 160
     once 1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.03 3 40 0.6 1.0 c B8B060
+    p SHRUB 0.015 4 50 1.0 1.8 c 5A8040
+    p BROADLEAF 0.005 14 90
+    scatter CO_JERICOACOARA_DONKEYS 0.005 9 30 1 1
+    scatter CO_JERICOACOARA_JANGADA 0.004 10 30 1 1
+    # --- end of country
 
 place CAPIVARA | SERRA DA CAPIVARA | BRAZIL | DESERT | PIAUI
 park canyon

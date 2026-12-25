@@ -103,6 +103,13 @@ place ATACAMA | ATACAMA | CHILE | DESERT | ANTOFAGASTA
     c C8B060
     p LLAMA 0.01 15 120
     v 0
+    # --- Country (package 101)
+    p GRASS_TUFT 0.018 3 50 0.5 0.9 c C8A848
+    p ROCK 0.012 5 90
+    p CACTUS 0.002 20 100
+    scatter CO_ATACAMA_VOLCANIC_BLOCKS 0.006 9 45 1 1
+    scatter CO_ATACAMA_VICUNAS 0.005 12 45 1 1
+    # --- end of country
 
 place ALTIPLANO | ALTIPLANO | BOLIVIA | ALPINE | ORURO
     peak cone -10 16 11 6E5660 F6F8FC 0.56
@@ -560,6 +567,10 @@ place RAINBOW_MOUNTAIN | VINICUNCA | PERU | ALPINE | CUSCO
     scatter OW_SADDLED_HORSE_HANDLER 0.024 7 12 0.95 1.1
     scatter OW_FLAT_STONE_CAIRNS 0.034 6 20 0.95 1.1
     scatter OW_TRAIL_TEA_TENT 0.015 8 14 0.95 1.1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.03 2 40 0.4 0.8 c C0A450
+    scatter CO_RAINBOW_MOUNTAIN_ALPACAS 0.006 9 35 1 1
+    # --- end of country
 
 place NAZCA | NAZCA DESERT | PERU | DESERT | ICA
     land C89A70 BC8E68 B89070
@@ -582,6 +593,11 @@ place NAZCA | NAZCA DESERT | PERU | DESERT | ICA
     landmark OW_SIGHTSEEING_FLIGHT 30 90
     once 4
     scatter OW_PAINTED_POTTERY_TABLE 0.02 7 10 0.95 1.1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.006 3 30 0.4 0.7 c B0A070
+    p DEAD_TREE 0.002 14 90
+    scatter CO_NAZCA_HUARANGO 0.005 12 50 1 1
+    # --- end of country
 
 place GALAPAGOS | GALAPAGOS | ECUADOR | NOON | GALAPAGOS
 park island

@@ -212,6 +212,14 @@ place ABU_SIMBEL | ABU SIMBEL | EGYPT | DESERT | ASWAN
     p DATE_PALM 0.02 4 60
     landmark ABU_SIMBEL 60 100
     p COTTAGE 0.01 8 60
+    # --- Country (package 101)
+    p GRASS_TUFT 0.02 3 40 0.5 0.9 c C8B070
+    p SHRUB 0.014 4 50 1.0 1.8 c 77874E
+    p ROCK 0.02 5 80
+    p DEAD_TREE 0.002 20 120
+    scatter CO_ABU_SIMBEL_SANDSTONE 0.007 10 45 1 1
+    scatter CO_ABU_SIMBEL_LAKE_BIRDS 0.005 9 30 1 1
+    # --- end of country
 
 place SINAI | MOUNT SINAI | EGYPT | GOLDEN | SOUTH SINAI
     local جبل موسى
@@ -234,6 +242,12 @@ place SINAI | MOUNT SINAI | EGYPT | GOLDEN | SOUTH SINAI
     scatter OW_WALLED_GARDEN 0.0108 14 40
     scatter OW_GRANITE_HEAP 0.0288 10 60
     scatter OW_CRYSTAL_STALL 0.0072 8 11
+    # --- Country (package 101)
+    p SHRUB 0.012 4 40 1.0 1.8 c 626949
+    p GRASS_TUFT 0.012 2 30 0.5 0.8 c B8A870
+    p DEAD_TREE 0.003 14 80
+    scatter CO_SINAI_BLACK_GOATS 0.005 8 25 1 1
+    # --- end of country
 
 place ALEXANDRIA | ALEXANDRIA | EGYPT | NOON | ALEXANDRIA
     town
@@ -295,6 +309,13 @@ place MZAB | MZAB VALLEY | ALGERIA | DESERT | GHARDAIA
     scatter OW_CARPET_WALL 0.0108 8 14
     scatter OW_MZAB_GRAVES 0.0072 14 40
     scatter OW_WATER_COMB 0.0126 10 25
+    # --- Country (package 101)
+    p SHRUB 0.035 4 50 1.0 1.8 c 847F52
+    p GRASS_TUFT 0.025 2 40 0.6 1.0 c C2AE6A
+    p PALM 0.012 14 120
+    p ROCK 0.02 4 60
+    scatter CO_MZAB_GOAT_FOLD 0.006 9 26 1 1
+    # --- end of country
 
 place LEPTIS_MAGNA | LEPTIS MAGNA | LIBYA | NOON | MURQUB
     local لبدة
@@ -317,6 +338,12 @@ place LEPTIS_MAGNA | LEPTIS MAGNA | LIBYA | NOON | MURQUB
     scatter OW_GORGON_BLOCK 0.0072 9 18
     scatter OW_AMPHORAE 0.0144 8 16
     scatter OW_OLD_OLIVE 0.018 10 45
+    # --- Country (package 101)
+    p OLIVE 0.02 10 80
+    p GRASS_TUFT 0.04 2 40 0.6 1.1 c B8A858
+    p SHRUB 0.02 4 50 1.0 1.8 c 6A7A40
+    scatter CO_LEPTIS_MAGNA_SHEEP 0.006 9 28 1 1
+    # --- end of country
 
 place KHARTOUM | KHARTOUM | SUDAN | DESERT | KHARTOUM
     town
@@ -371,6 +398,13 @@ place TENERE | TENERE | NIGER | DESERT | AGADEZ
     landmark OW_TE_TREE_MARK 60 75
     landmark OW_TE_SALINES 60 120
     once 2
+    # --- Country (package 101)
+    p GRASS_TUFT 0.02 3 50 0.5 0.9 c C8A860
+    p SHRUB 0.008 8 70 1.0 1.8 c 7A7A48
+    p ROCK 0.008 6 90
+    scatter CO_TENERE_SALT_CARAVAN 0.004 12 45 1 1
+    scatter CO_TENERE_BLACK_ROCKS 0.006 9 50 1 1
+    # --- end of country
 
 place LAKE_CHAD | LAKE CHAD | CHAD | HAZE | LAC
     hills 2 0 0 0.5
@@ -408,6 +442,13 @@ place RICHAT | EYE OF THE SAHARA | MAURITANIA | DESERT | ADRAR
     scatter OW_QUARTZITE_PLATES 0.03 9 60
     scatter OW_STONE_CIRCLES 0.0108 10 35
     scatter OW_KHAIMA 0.0072 14 45
+    # --- Country (package 101)
+    p GRASS_TUFT 0.03 3 50 0.4 0.8 c B8A470
+    p SHRUB 0.012 5 60 1.0 1.8 c 6A7048
+    p ROCK 0.016 4 70
+    scatter CO_RICHAT_DARK_LEDGES 0.007 9 45 1 1
+    scatter CO_RICHAT_CAMELS 0.004 12 50 1 1
+    # --- end of country
 
 place LALIBELA | LALIBELA | ETHIOPIA | MORNING | AMHARA
     local ላሊበላ
@@ -492,6 +533,15 @@ place KALANDULA | KALANDULA FALLS | ANGOLA | MORNING | MALANJE
     p HUT 0.008 10 60
     landmark OW_PEDRAS_NEGRAS 120 200
     landmark OW_KALANDULA_CURTAIN 60 110
+    # --- Country (package 101)
+    fields 0.2 5A8A34 8AA048 A8623A
+    p GRASS_TUFT 0.1 2 50 1.2 2.0 c 6A9A38
+    p BANANA 0.025 10 60
+    p SHRUB 0.03 4 50 1.0 2 c 366A29
+    p TERMITE_MOUND 0.008 9 60
+    scatter CO_KALANDULA_CASSAVA_DRYING 0.006 8 16 1 1
+    scatter CO_KALANDULA_GUINEAFOWL 0.006 8 22 1 1
+    # --- end of country
 
 place FISH_RIVER | FISH RIVER CANYON | NAMIBIA | DESERT | KARAS
 park canyon

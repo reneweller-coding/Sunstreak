@@ -457,6 +457,12 @@ place SALT_FLATS | SALT FLATS | BOLIVIA | MORNING | POTOSI
     scatter OW_FLAG_SQUARE 0.002 8 24 1 1
     scatter OW_SALT_CONES 0.005 10 45 1 1
     scatter OW_SALT_FLAT_JEEP 0.004 8 35 1 1
+    # --- Country (package 101)
+    p SNOWBANK 0.045 6 80 0.15 0.3
+    p GRASS_TUFT 0.015 3 30 0.4 0.7 c C8B060
+    p ROCK 0.02 6 120 0.4 0.8
+    scatter CO_SALT_FLATS_FLAMINGOS 0.004 14 60 1 1
+    # --- end of country
 
 place MESA_SUNSET | MESA SUNSET | USA | MORNING | UTAH
     nohomes
@@ -610,6 +616,12 @@ place WHEAT | WHEAT PLAINS | USA | MORNING | KANSAS
     scatter OW_KS_POST_ROCK_FENCE 0.014 4 6 1 1
     scatter OW_KS_STORM_CELLAR 0.007 9 30 1 1
     scatter OW_KS_HARVEST_CART 0.006 8 30 1 1
+    # --- Country (package 101)
+    p GRASS_TUFT 0.16 2 40 0.8 1.4 c C8A850
+    p SHRUB 0.012 8 60 1.0 2 c 54662C
+    p BROADLEAF 0.006 25 150
+    scatter CO_WHEAT_PHEASANTS 0.004 8 14 1 1
+    # --- end of country
 
 place CLIFFS | CHALK CLIFFS | ENGLAND | MORNING | SOUTH EAST
     nohomes
@@ -633,6 +645,14 @@ place CLIFFS | CHALK CLIFFS | ENGLAND | MORNING | SOUTH EAST
     scatter OW_DEW_POND 0.0095 14 40 1 1
     scatter OW_CLIFF_SIGN 0.0095 8 14 1 1
     scatter OW_CHALK_BLOCKS 0.018 8 26 1 1
+    # --- Country (package 101)
+    fields 0.3 D8C058 8AA84A E8D830
+    p GRASS_TUFT 0.13 2 40 0.6 1.0 c 7A9A48
+    p SHEEP 0.03 12 80
+    p FLOWER_BUSH 0.012 8 50 0.5 0.8 c E8C818
+    p BROADLEAF 0.008 25 120 0.6 0.8
+    scatter CO_CHALK_CLIFFS_GULLS 0.004 9 24 1 1
+    # --- end of country
 
 place WINTER_VILLAGE | FROSTED VILLAGE | AUSTRIA | MORNING
     nohomes

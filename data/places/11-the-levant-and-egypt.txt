@@ -78,6 +78,12 @@ place GIZA | GIZA PLATEAU | EGYPT | DESERT | GIZA
     scatter OW_SADDLED_CAMEL 0.018 9 25
     scatter OW_CALECHE 0.009 8 10
     scatter OW_PYRAMID_STALL 0.0108 8 12
+    # --- Country (package 101)
+    p GRASS_TUFT 0.015 3 30 0.5 0.8 c C0A868
+    p SHRUB 0.008 5 50 1.0 1.8 c 7A8448
+    p ROCK 0.012 4 60
+    scatter CO_GIZA_DONKEY_CLOVER 0.006 8 14 1 1
+    # --- end of country
 
 place NILE_VALLEY | NILE VALLEY | EGYPT | NOON | MINYA
     local وادي النيل
@@ -126,6 +132,12 @@ place WHITE_DESERT | WHITE DESERT | EGYPT | DESERT | NEW VALLEY
     scatter OW_CHALK_TENTS 0.03 12 90
     scatter OW_SAFARI_NIGHT 0.0072 14 40
     scatter OW_LONE_ACACIA 0.009 12 50
+    # --- Country (package 101)
+    p GRASS_TUFT 0.012 3 30 0.4 0.8 c C8B880
+    p SHRUB 0.008 5 40 1.0 1.8 c 8A8A58
+    p ROCK 0.008 6 60
+    scatter CO_WHITE_DESERT_CAMEL_PAIR 0.005 10 35 1 1
+    # --- end of country
 
 place CEDARS | CEDAR MOUNTAINS | LEBANON | ALPINE
     local الأرز

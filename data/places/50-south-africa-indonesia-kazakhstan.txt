@@ -12,6 +12,14 @@ place LIMPOPO | LIMPOPO | SOUTH AFRICA | GOLDEN | LIMPOPO
     landmark OW_LP_MAPUNGUBWE 90 190
     landmark OW_LP_BIG_BAOBAB 60 85
     once 3
+    # --- Country (package 101)
+    p GRASS_TUFT 0.08 2 50 0.9 1.6 c C0A858
+    p SHRUB 0.04 4 60 1.0 2 c 747435
+    p TERMITE_MOUND 0.008 9 80
+    p DEAD_TREE 0.004 12 90
+    scatter CO_LIMPOPO_RED_SANDSTONE 0.006 10 35 1 1
+    scatter CO_LIMPOPO_HORNBILL_THORN 0.005 9 25 1 1
+    # --- end of country
 
 place JOHANNESBURG | JOHANNESBURG | SOUTH AFRICA | GOLDEN | GAUTENG
     town
@@ -62,6 +70,14 @@ place NAMAQUALAND | NAMAQUALAND | SOUTH AFRICA | NOON | NORTHERN CAPE
     p COTTAGE 0.01 8 60
     landmark OW_NQ_CHURCH 60 120
     once 2
+    # --- Country (package 101)
+    p GRASS_TUFT 0.04 2 40 0.6 1.0 c B8A868
+    p FLOWER_BUSH 0.02 4 40 0.4 0.7 c F89020
+    p ROCK 0.02 4 70
+    p CACTUS 0.008 14 90
+    scatter CO_NAMAQUALAND_DAISY_DRIFT 0.008 8 22 1 1
+    scatter CO_NAMAQUALAND_SPRINGBOK 0.005 12 45 1 1
+    # --- end of country
 
 place WILD_COAST | WILD COAST | SOUTH AFRICA | MORNING | EASTERN CAPE
     sea 1 0 -30
@@ -77,6 +93,15 @@ place WILD_COAST | WILD COAST | SOUTH AFRICA | MORNING | EASTERN CAPE
     p ARCH 0.003 40 150
     c 6A5A4A
     floating
+    # --- Country (package 101)
+    fields 0.12 4E8A30 9AA048 9A6438
+    p GRASS_TUFT 0.16 2 50 0.9 1.6 c 5E9A3A
+    p SHRUB 0.03 4 50 1.0 2 c 3A6E30
+    p PALM 0.012 14 100
+    p ROCK 0.02 5 60
+    scatter CO_WILD_COAST_NGUNI 0.006 9 30 1 1
+    scatter CO_WILD_COAST_ALOE_HEDGE 0.005 9 26 1 1
+    # --- end of country
 
 place GOLDEN_GATE_HIGHLANDS | GOLDEN GATE HIGHLANDS | SOUTH AFRICA | GOLDEN | FREE STATE
 park mountain

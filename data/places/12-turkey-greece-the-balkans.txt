@@ -133,6 +133,14 @@ place METEORA | METEORA | GREECE | MORNING
     once 3
     landmark OW_MET_PINNACLES 45 110
     once 3
+    # --- Country (package 101)
+    fields 0.25 D0B858 9AA048 A87850
+    p GRASS_TUFT 0.08 2 40 0.7 1.2 c A8A050
+    p OLIVE 0.03 9 90
+    p SHRUB 0.04 4 60 1.0 2 c 4A6A30
+    scatter CO_METEORA_BEEHIVES 0.006 9 28 1 1
+    scatter CO_METEORA_GOATHERD 0.004 10 35 1 1
+    # --- end of country
 
 place KOTOR | BAY OF KOTOR | MONTENEGRO | MORNING
     sea 1 0 -6
@@ -157,6 +165,15 @@ place KOTOR | BAY OF KOTOR | MONTENEGRO | MORNING
     floating
     landmark OW_KOTOR_ST_GEORGE 110 200
     floating
+    # --- Country (package 101)
+    p GRASS_TUFT 0.04 2 30 0.7 1.1 c 8A9448
+    p OLIVE 0.025 9 80
+    p CYPRESS 0.025 14 90
+    p FLOWER_BUSH 0.02 4 30 0.6 1.0
+    p ROCK 0.02 4 60
+    scatter CO_KOTOR_FIG_WALL 0.006 8 22 1 1
+    scatter CO_KOTOR_NET_DRYING 0.004 8 16 1 1
+    # --- end of country
 
 place DALMATIA | DALMATIAN COAST | CROATIA | NOON
     sea 1 0 -10
