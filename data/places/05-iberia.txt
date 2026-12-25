@@ -64,6 +64,7 @@ place DOURO_VALLEY | DOURO VALLEY | PORTUGAL | GOLDEN
     floating
     scatter AZULEJO_HOUSE 0.04 7 50
     c 3A6AB0 B0502C
+    scatter BENCH_STONE 0.006 8 16 1 1
 
 place ALGARVE | ALGARVE | PORTUGAL | NOON
     sea 1 0 -14
