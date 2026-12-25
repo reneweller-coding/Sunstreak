@@ -1,6 +1,7 @@
 # Cities of a million, skeletons of the tenth round.
 
 place NIZHNY_NOVGOROD | NIZHNY NOVGOROD | RUSSIA | WINTER | VOLGA
+    snow 0
     local Нижний Новгород
     town
     land 7E9258 748850 88946A
@@ -43,6 +44,7 @@ place UFA | UFA | RUSSIA | GOLDEN | VOLGA
     c 5E9440
 
 place PERM | PERM | RUSSIA | WINTER | VOLGA
+    snow 0
     local Пермь
     town
     land 7E9258 748850 88946A
@@ -71,6 +73,7 @@ place SARATOV | SARATOV | RUSSIA | NOON | VOLGA
     c 5E9440
 
 place CHELYABINSK | CHELYABINSK | RUSSIA | WINTER | URALS
+    snow 0
     local Челябинск
     town
     land 7E9258 748850 88946A

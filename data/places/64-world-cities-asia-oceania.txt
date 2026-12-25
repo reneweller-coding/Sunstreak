@@ -126,6 +126,7 @@ place TASHKENT | TASHKENT | UZBEKISTAN | NOON
     landmark OW_TAS_TIMUR_MUSEUM 38 60
 
 place ULAANBAATAR | ULAANBAATAR | MONGOLIA | WINTER | ULAANBAATAR
+    snow 0
     local Улаанбаатар
     town
     sky 4A88D8 D8E4EC
@@ -249,6 +250,7 @@ place BUSAN | BUSAN | SOUTH KOREA | MORNING
     landmark OW_BUSAN_SEA_TEMPLE 30 48
 
 place SAPPORO | SAPPORO | JAPAN | WINTER | HOKKAIDO
+    snow 0
     local 札幌
     town
     sky 88A8CC E4ECF4

@@ -135,20 +135,89 @@ shape MARSH_MUDHIF
     tbox 6 -0.3 4 0.3 3 6 0.3 4 0.6 3.5 4A3A28
 
 shape PRICKLY_PEAR_HEDGE
-    home ISRAEL, PALESTINE, LEBANON, JORDAN, SYRIA, MOROCCO, TUNISIA, ALGERIA, MALTA, region:ITALY/SICILY, region:SPAIN/ANDALUSIA, region:SPAIN/CANARY ISLANDS, country:ERITREA, ETHIOPIA | 0.008 2 25 | country
-    # A hedge of prickly pear along the field: a wall of fat spiny pads, crowned with red and yellow fruit in late summer.
-    repeat 10 0 0 1
-    blob 0 0.5 -4.5 0.12 0.5 0.4 6A9A5A plain
-    repeat 10 0 0 1
-    blob 0.05 1.25 -4.2 0.12 0.42 0.35 7AAA60 plain
-    repeat 10 0 0 1
-    blob -0.05 1.2 -4.8 0.12 0.4 0.32 6A9A5A plain
-    repeat 10 0 0 1
-    blob 0 1.95 -4.4 0.11 0.35 0.3 7AAA60 plain
-    repeat 10 0 0 1
-    blob 0.1 2.3 -4.3 0.06 0.07 0.05 E85A2A
-    repeat 10 0 0 1
-    blob 0.1 2.25 -4.6 0.06 0.07 0.05 E8B02A
+    home ISRAEL, PALESTINE, LEBANON, JORDAN, SYRIA, MOROCCO, TUNISIA, ALGERIA, MALTA, region:ITALY/SICILY, region:SPAIN/ANDALUSIA, region:SPAIN/CANARY ISLANDS, country:ERITREA, ETHIOPIA, -place:DENKALIA, -place:RED_SEA_HILLS | 0.008 2 25 | country
+    # A hedge of prickly pear along the field: pads grown one out of the other, no two alike, crowned with red and yellow
+    # fruit in late summer, woody and brown at the foot.
+    blob 0.11 0.37 -5.00 0.11 0.41 0.37 7A7450 plain
+    blob -0.02 0.97 -5.17 0.09 0.35 0.28 6A9A5A plain
+    blob -0.09 1.46 -5.44 0.11 0.27 0.22 6A9A5A plain
+    blob -0.18 1.90 -5.26 0.11 0.31 0.23 86AE68 plain
+    blob -0.16 2.20 -5.42 0.05 0.075 0.05 D8482A
+    blob -0.16 2.20 -5.19 0.05 0.075 0.05 D8482A
+    blob 0.20 0.32 -4.32 0.11 0.36 0.30 7A7450 plain
+    blob 0.33 0.91 -4.19 0.12 0.37 0.29 7AAA60 plain
+    blob 0.27 1.41 -3.90 0.09 0.27 0.25 86AE68 plain
+    blob 0.29 1.68 -3.98 0.05 0.075 0.05 E8B02A
+    blob 0.29 1.68 -3.81 0.05 0.075 0.05 C83A3A
+    blob 0.09 0.35 -3.84 0.11 0.39 0.28 7A7450 plain
+    blob 0.17 0.95 -4.16 0.09 0.36 0.30 5E8A50 plain
+    blob 0.21 1.44 -4.02 0.12 0.28 0.20 6A9A5A plain
+    blob -0.06 0.33 -3.14 0.11 0.37 0.31 6E7A4C plain
+    blob -0.10 0.89 -2.94 0.09 0.32 0.26 5E8A50 plain
+    blob -0.08 1.19 -3.03 0.05 0.075 0.05 D8482A
+    blob -0.08 1.19 -2.79 0.05 0.075 0.05 C83A3A
+    blob -0.09 0.37 -2.72 0.11 0.42 0.38 7A7450 plain
+    blob -0.21 1.01 -2.95 0.12 0.38 0.32 74A05E plain
+    blob -0.26 1.49 -2.79 0.09 0.22 0.19 6A9A5A plain
+    blob -0.24 1.71 -2.69 0.05 0.075 0.05 D8482A
+    blob 0.20 0.38 -2.30 0.11 0.42 0.37 6E7A4C plain
+    blob 0.07 0.94 -2.39 0.10 0.26 0.19 86AE68 plain
+    blob -0.01 0.35 -1.59 0.11 0.38 0.34 6E7A4C plain
+    blob -0.10 0.88 -1.65 0.10 0.28 0.27 6A9A5A plain
+    blob -0.15 1.33 -1.65 0.08 0.30 0.23 86AE68 plain
+    blob 0.12 0.39 -1.09 0.11 0.43 0.38 7A7450 plain
+    blob 0.06 0.97 -0.95 0.10 0.29 0.26 7AAA60 plain
+    blob -0.03 1.46 -1.06 0.11 0.34 0.28 7AAA60 plain
+    blob -0.01 1.79 -1.14 0.05 0.075 0.05 C83A3A
+    blob -0.01 1.79 -0.92 0.05 0.075 0.05 E8B02A
+    blob 0.19 0.33 -0.61 0.11 0.37 0.30 7A7450 plain
+    blob 0.20 0.93 -0.30 0.10 0.38 0.28 7AAA60 plain
+    blob 0.25 1.48 -0.32 0.11 0.34 0.30 6A9A5A plain
+    blob 0.26 1.96 -0.02 0.12 0.27 0.21 86AE68 plain
+    blob -0.21 0.38 -0.02 0.11 0.42 0.32 6E7A4C plain
+    blob -0.17 0.94 0.11 0.08 0.27 0.22 6A9A5A plain
+    blob -0.28 1.34 0.38 0.12 0.24 0.20 86AE68 plain
+    blob -0.26 1.58 0.29 0.05 0.075 0.05 C83A3A
+    blob -0.26 1.58 0.45 0.05 0.075 0.05 C83A3A
+    blob -0.04 0.29 0.67 0.11 0.32 0.25 6E7A4C plain
+    blob 0.09 0.81 0.70 0.10 0.34 0.26 7AAA60 plain
+    blob 0.11 1.13 0.59 0.05 0.075 0.05 E8B02A
+    blob 0.06 0.39 1.19 0.11 0.43 0.35 7A7450 plain
+    blob 0.19 1.00 1.24 0.12 0.32 0.28 7AAA60 plain
+    blob 0.16 1.51 1.35 0.09 0.33 0.30 86AE68 plain
+    blob 0.18 1.82 1.20 0.05 0.075 0.05 E8B02A
+    blob 0.18 1.82 1.50 0.05 0.075 0.05 E8B02A
+    blob -0.05 0.41 1.67 0.11 0.46 0.43 7A7450 plain
+    blob -0.12 1.06 1.54 0.08 0.34 0.32 7AAA60 plain
+    blob -0.13 1.54 1.39 0.08 0.28 0.24 74A05E plain
+    blob -0.11 1.82 1.33 0.05 0.075 0.05 E8B02A
+    blob -0.11 1.82 1.50 0.05 0.075 0.05 E8B02A
+    blob -0.20 0.35 2.14 0.11 0.39 0.32 7A7450 plain
+    blob -0.21 0.89 2.21 0.11 0.28 0.24 5E8A50 plain
+    blob -0.27 1.28 1.95 0.11 0.22 0.19 86AE68 plain
+    blob -0.25 1.51 1.83 0.05 0.075 0.05 C83A3A
+    blob -0.25 1.51 2.01 0.05 0.075 0.05 C83A3A
+    blob 0.17 0.40 2.67 0.11 0.45 0.38 7A7450 plain
+    blob 0.19 1.05 2.62 0.11 0.35 0.30 74A05E plain
+    blob 0.19 1.57 2.85 0.11 0.33 0.29 7AAA60 plain
+    blob 0.13 2.03 3.03 0.08 0.26 0.23 86AE68 plain
+    blob 0.02 0.35 3.10 0.11 0.39 0.32 6E7A4C plain
+    blob -0.10 0.90 3.13 0.11 0.30 0.23 5E8A50 plain
+    blob -0.24 1.38 3.24 0.11 0.32 0.30 74A05E plain
+    blob -0.22 1.69 3.10 0.05 0.075 0.05 D8482A
+    blob -0.22 1.69 3.38 0.05 0.075 0.05 D8482A
+    blob -0.09 0.30 3.72 0.11 0.34 0.32 7A7450 plain
+    blob -0.19 0.84 3.66 0.10 0.33 0.23 5E8A50 plain
+    blob -0.25 1.33 3.83 0.10 0.31 0.22 74A05E plain
+    blob -0.08 0.34 4.15 0.11 0.38 0.33 6E7A4C plain
+    blob -0.21 0.94 4.06 0.11 0.37 0.27 86AE68 plain
+    blob -0.19 1.44 4.36 0.09 0.26 0.18 6A9A5A plain
+    blob -0.17 1.69 4.43 0.05 0.075 0.05 D8482A
+    blob -0.05 0.35 4.82 0.11 0.38 0.29 7A7450 plain
+    blob -0.16 0.86 4.93 0.08 0.25 0.21 6A9A5A plain
+    blob -0.03 1.26 4.91 0.08 0.27 0.23 86AE68 plain
+    blob -0.01 1.53 4.84 0.05 0.075 0.05 E8B02A
+    blob -0.01 1.53 4.98 0.05 0.075 0.05 D8482A
 
 shape SABIL_WATER_JARS
     home EGYPT, SUDAN | 0.006 1 10 | town

@@ -31,6 +31,7 @@ place ROSTOV_ON_DON | ROSTOV-ON-DON | RUSSIA | MORNING | SOUTHERN RUSSIA
     once 4
 
 place KRASNOYARSK | KRASNOYARSK | RUSSIA | WINTER | SIBERIA
+    snow 0
     local Красноярск
     sea 0 1 -5
     fresh

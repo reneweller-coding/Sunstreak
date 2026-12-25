@@ -25,7 +25,7 @@ shape PLAYGROUND
     end
 
 shape VILLAGE_FOOTBALL_PITCH
-    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:LATIN, fleet:AFRICA | 0.003 8 60 | country
+    home fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:LATIN, country:SOUTH AFRICA, KENYA | 0.003 8 60 | country
     # The village football pitch: a mown field with white lines, two goals with nets and a little clubhouse with a covered stand.
     box -10 0.02 0 9 0.02 14 4A8A3A
     box -10 0.03 0 9 0.005 0.08 F2F2F2
