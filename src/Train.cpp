@@ -195,10 +195,11 @@ bool stageRail( const Track &track, int stage, RailStretch &out )
     out.m_to = from + len;
     out.m_side = side;
     out.m_off = 18.0f + static_cast<float>( ( h >> 40 ) % 5 );
-    // The track is that of one of its everyday trains.
+    // The track is that of one of its everyday trains, another from stage to stage.
     const auto &lines = trainLines();
+    if ( std::any_of( fit.begin(), fit.end(), [&]( int i ) { return !lines[static_cast<size_t>( i )].m_freight; } ) )
+        std::erase_if( fit, [&]( int i ) { return lines[static_cast<size_t>( i )].m_freight; } );
     out.m_line = fit[( h >> 4 ) % fit.size()];
-    for ( size_t k = 0; k < fit.size() && lines[static_cast<size_t>( out.m_line )].m_freight; ++k ) out.m_line = fit[k];
     return true;
 }
 

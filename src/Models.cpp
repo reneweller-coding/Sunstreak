@@ -25,6 +25,7 @@
 #include "Trees.h"
 #include "VectorFont.h"
 
+#include <unordered_set>
 #include <atomic>
 #include <chrono>
 #include <cctype>
@@ -2657,12 +2658,16 @@ void Models::buildCreatures()
         return name.rfind( "POLICE_CAR", 0 ) == 0 || name.rfind( "AMBULANCE", 0 ) == 0 ||
                name.rfind( "FIRE_ENGINE", 0 ) == 0;
     };
+    std::unordered_set<std::string> trainShapes;   // only the trains a line of data/trains.txt names are built
+    for ( const TrainLine &line : trainLines() )
+        trainShapes.insert( { "TRAIN_" + line.m_name, "TRAIN_" + line.m_name + "_COACH" } );
+    auto                                 onALine = [&]( const std::string &n ) { return trainShapes.count( n ) != 0; };
     std::vector<std::pair<size_t, bool>> jobs;   // a shape, and whether rounded
     for ( size_t i = 0; i < all.size(); ++i )
     {
         const std::string &n = all[i].m_name;
         if ( police( n ) ) jobs.emplace_back( i, true );
-        if ( all[i].m_creature || police( n ) || n.rfind( "TRAIN_", 0 ) == 0 || n.rfind( "SKY_", 0 ) == 0 ||
+        if ( all[i].m_creature || police( n ) || onALine( n ) || n.rfind( "SKY_", 0 ) == 0 ||
              n.rfind( "COURIER_", 0 ) == 0 || n.rfind( "HITCHHIKER", 0 ) == 0 || n == "WAITING_MARK" )
             jobs.emplace_back( i, false );
     }
@@ -2777,11 +2782,18 @@ void Models::buildCreatures()
         m_signatureWanted = true;
     }
     // ---- The fast trains: TRAIN_NAME and TRAIN_NAME_COACH for each of data/trains.txt ---------------------------------
-    for ( auto &t : m_trains )
-        for ( Mesh &m : t )
-            if ( m.vaoId ) UnloadMesh( m );
+    unloadTrains();
     m_trains.assign( trainLines().size(), {} );
     for ( size_t t = 0; t < trainLines().size(); ++t )
+    {
+        // (Lines of the same train share its meshes.)
+        size_t first = 0;
+        while ( trainLines()[first].m_name != trainLines()[t].m_name ) ++first;
+        if ( first < t )
+        {
+            m_trains[t] = m_trains[first];
+            continue;
+        }
         for ( int part = 0; part < 2; ++part )
         {
             const std::string name = "TRAIN_" + trainLines()[t].m_name + ( part ? "_COACH" : "" );
@@ -2792,6 +2804,7 @@ void Models::buildCreatures()
                     break;
                 }
         }
+    }
     // ---- The spectacles: the SKY_ shapes -------------------------------------------------------------------------------
     for ( Mesh &m : m_sky )
         if ( m.vaoId ) UnloadMesh( m );
@@ -2959,10 +2972,7 @@ void Models::unload()
     for ( Mesh &m : m_hitchhikers )
         if ( m.vaoId ) UnloadMesh( m );
     m_hitchhikers.clear();
-    for ( auto &t : m_trains )
-        for ( Mesh &m : t )
-            if ( m.vaoId ) UnloadMesh( m );
-    m_trains.clear();
+    unloadTrains();
     for ( Mesh &m : m_sky )
         if ( m.vaoId ) UnloadMesh( m );
     m_sky.clear();
@@ -2971,6 +2981,15 @@ void Models::unload()
     m_couriers = {};
     if ( m_waitingMark.vaoId ) UnloadMesh( m_waitingMark );
     m_waitingMark = Mesh{};
+}
+
+void Models::unloadTrains()
+{
+    std::unordered_set<unsigned int> done;   // lines of the same train share its meshes
+    for ( auto &t : m_trains )
+        for ( Mesh &m : t )
+            if ( m.vaoId && done.insert( m.vaoId ).second ) UnloadMesh( m );
+    m_trains.clear();
 }
 
 }   // namespace sunstreak

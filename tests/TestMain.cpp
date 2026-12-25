@@ -3369,6 +3369,7 @@ int main( int argc, char **argv )
             size_t real = 0, loose = 0, excused = 0;
             for ( const DataShape &shape : dataShapes() )
             {
+                if ( shape.m_name.rfind( "TRAIN_", 0 ) == 0 ) continue; // Rolling stock on rails has no car body.
                 bool wheels = false, pane = false, body = false, word = false;
                 for ( const std::string &line : shape.m_lines )
                 {
