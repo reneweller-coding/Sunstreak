@@ -326,3 +326,13 @@ anglers | place:ODESA, place:DNIPRO, place:ANTWERP | water | any | 0.06
 # --- Fill M44
 anglers | place:DONETSK | water | any | 0.06
 boat_launch | place:GAZA | water | any | 0.12
+
+# --- Fill R03
+cotton_picking | place:VIDARBHA | field | any | 0.16
+tea_picking | place:NILGIRIS | field | any | 0.14
+cane_cutting | place:AWADH | field | any | 0.08
+shepherd | place:RAYALASEEMA | field | any | 0.1 | animal=sheep
+shepherd | place:KUMAON | field | any | 0.07 | animal=goat
+anglers | place:KONKAN | water | any | 0.12 | sea
+boat_launch | place:KONKAN | water | any | 0.12 | sea
+chickens | place:COORG, place:NILGIRIS, place:KONKAN | village | any | 0.05

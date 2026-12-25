@@ -1484,3 +1484,13 @@ code place:MAOMING | 粤K:940 粤A:30 粤B:30
 code place:CHAOZHOU | 粤U:940 粤A:30 粤B:30
 code place:QINGYUAN | 粤R:940 粤A:30 粤B:30
 code place:ZHAOQING | 粤H:940 粤A:30 粤B:30
+
+# --- Fill R03
+code place:KONKAN | MH08:8 MH07:2
+code place:MALWA | MP43:6 MP13:2 MP14:2
+code place:VIDARBHA | MH29:6 MH32:3
+code place:COORG | KA12
+code place:NILGIRIS | TN43
+code place:AWADH | UP40:6 UP43:3
+code place:KUMAON | UK01:5 UK04:4
+code place:RAYALASEEMA | AP02:5 AP21:3

@@ -394,3 +394,8 @@ market         | place:PADUA | town | day | 0.25 | 0.45 | 200
 tram_bell      | place:DONETSK | town | dawn,day,dusk,night | 0.35 | 0.55 | 250
 seagulls       | place:GAZA | town | dawn,day,dusk | 0.20 | 0.45 | 300
 market         | place:GAZA | town | day,dusk | 0.30 | 0.45 | 200
+
+# --- Fill R03
+seagulls | place:KONKAN | coast | dawn,day,dusk | 0.35 | 0.5 | 350
+tropical_birds | place:COORG, place:NILGIRIS | village,field | dawn,day | 0.6 | 0.45 | 200
+frogs | place:COORG, place:KONKAN | village,field | dusk,night | 0.5 | 0.4 | 180

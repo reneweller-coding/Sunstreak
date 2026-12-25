@@ -125,3 +125,9 @@ fresh 85 | place:DONGGUAN
 fresh 85 | place:ZHONGSHAN
 walls damp 0.45 | place:SHANTOU
 walls peel 0.3 | place:SHANTOU
+
+# --- Fill R03
+walls damp 0.45 | place:KONKAN, place:COORG
+walls dust 0.3 | place:VIDARBHA, place:RAYALASEEMA
+fresh 80 | place:NILGIRIS
+walls dust 0.1 | place:KUMAON, place:NILGIRIS
