@@ -170,7 +170,7 @@ person -0.45 0 0.3 0 stand man top shirt C8141E bottom trousers 2A3A5A skin E0B0
 
 shape STAND_STRAWBERRY_PL
     # A strawberry kiosk in early summer: a white booth under a red and white awning, punnets in rows.
-    home POLAND, CZECHIA, SLOVAKIA | 0.0009 2.5 6 0.95 1.05 | country stand spring summer
+    home POLAND | 0.0009 2.5 6 0.95 1.05 | country stand spring summer
     box -1.16 1.1 0 0.04 1.1 1.2 F4F2EC
     box -0.6 1.1 -1.16 0.6 1.1 0.04 F4F2EC
     box -0.6 1.1 1.16 0.6 1.1 0.04 F4F2EC
@@ -197,6 +197,36 @@ shape STAND_STRAWBERRY_PL
 person -0.45 0 0.3 0 stand man top shirt C8141E bottom trousers 2A3A5A skin E0B090 hair 6A4A2A
     box 0.06 1.6 0 0.02 0.187 1.1 C8141E
     text 0.085 1.6 0 0.22 F4F4F4 TRUSKAWKI
+
+shape STAND_STRAWBERRY_CZ
+    # A strawberry kiosk in early summer: a white booth under a red and white awning, punnets in rows.
+    home CZECHIA, SLOVAKIA | 0.0009 2.5 6 0.95 1.05 | country stand spring summer
+    box -1.16 1.1 0 0.04 1.1 1.2 F4F2EC
+    box -0.6 1.1 -1.16 0.6 1.1 0.04 F4F2EC
+    box -0.6 1.1 1.16 0.6 1.1 0.04 F4F2EC
+    box 0.02 0.45 0 0.04 0.45 1.2 F4F2EC
+    box 0.02 1.95 0 0.04 0.25 1.2 F4F2EC
+    box 0 0.92 0 0.12 0.03 1.2 E8E4DA
+    box -0.6 2.25 0 0.7 0.05 1.3 D82A2A
+    quad 0.05 2.15 -1.2 0.05 2.15 -0.8 0.8 1.8 -0.8 0.8 1.8 -1.2 D82A2A
+    quad 0.8 1.8 -1.2 0.8 1.8 -0.8 0.05 2.15 -0.8 0.05 2.15 -1.2 D82A2A
+    quad 0.05 2.15 -0.8 0.05 2.15 -0.4 0.8 1.8 -0.4 0.8 1.8 -0.8 F2F2F2
+    quad 0.8 1.8 -0.8 0.8 1.8 -0.4 0.05 2.15 -0.4 0.05 2.15 -0.8 F2F2F2
+    quad 0.05 2.15 -0.4 0.05 2.15 0 0.8 1.8 0 0.8 1.8 -0.4 D82A2A
+    quad 0.8 1.8 -0.4 0.8 1.8 0 0.05 2.15 0 0.05 2.15 -0.4 D82A2A
+    quad 0.05 2.15 0 0.05 2.15 0.4 0.8 1.8 0.4 0.8 1.8 0 F2F2F2
+    quad 0.8 1.8 0 0.8 1.8 0.4 0.05 2.15 0.4 0.05 2.15 0 F2F2F2
+    quad 0.05 2.15 0.4 0.05 2.15 0.8 0.8 1.8 0.8 0.8 1.8 0.4 D82A2A
+    quad 0.8 1.8 0.4 0.8 1.8 0.8 0.05 2.15 0.8 0.05 2.15 0.4 D82A2A
+    quad 0.05 2.15 0.8 0.05 2.15 1.2 0.8 1.8 1.2 0.8 1.8 0.8 F2F2F2
+    quad 0.8 1.8 0.8 0.8 1.8 1.2 0.05 2.15 1.2 0.05 2.15 0.8 F2F2F2
+    repeat 6 0 0 0.36
+    box 0 0.98 -0.9 0.09 0.03 0.12 E8DCC0
+    repeat 6 0 0 0.36
+    blob 0 1.04 -0.9 0.08 0.04 0.1 C8141E 0.3
+person -0.45 0 0.3 0 stand man top shirt C8141E bottom trousers 2A3A5A skin E0B090 hair 6A4A2A
+    box 0.06 1.6 0 0.02 0.187 1.1 C8141E
+    text 0.085 1.6 0 0.22 F4F4F4 JAHODY
 
 shape STAND_STRAWBERRY_SE
     # A strawberry kiosk in early summer: a white booth under a red and white awning, punnets in rows.
