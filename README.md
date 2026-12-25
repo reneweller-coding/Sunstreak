@@ -721,7 +721,7 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   30-year climatology, made by `world_data.py` in the WorldData tools); places without a line keep the seasons of their
   latitude.
 - `people.txt`: what people wear: the everyday clothes of the twelve regions of the world and of every country, the
-  traditional dress of countries and of some of their regions (with the share of the people who wear it), skin and
+  traditional dress of countries, of some of their regions and of single places (with the share of the people who wear it), skin and
   hair for countries and for regions of large ones, the headwear and loads; the format is described at its top. The
   pedestrians and the riders of the two-wheelers are dressed from it.
 - `architecture.txt`: how the towns are built: KINDS | WHERE | SHAPES (| OPTION). It puts shapes of `landmarks/` in the

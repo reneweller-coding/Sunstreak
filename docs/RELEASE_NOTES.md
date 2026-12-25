@@ -1,5 +1,20 @@
 # Sunstreak release notes
 
+## Unreleased
+
+- **Clothes for single places:** people used to dress by part of the world, country and region. About 140 places now have
+  lines of their own: the Kalash valley, Lhasa, Harar, the Mzab, Inle Lake, the Sacred Valley, pilgrims in white in Mecca,
+  saris in Varanasi and turbans in Amritsar, bright suits in Kinshasa, dark coats in the City of London, sun hats on the
+  coasts, walking boots in the mountains.
+- **Three Chinese cities that looked alike:** Shaoxing is black and white beside its canal, Jiaxing has dark timber fronts,
+  tiled galleries and red lanterns, Huzhou red brick with round arches. Each has tall buildings, end walls, street lamps
+  and trees of its own. Along canals everywhere the houses of the far bank wear their town's colours.
+- **Open country that says where it is:** Yucatan with dry forest, limestone walls and henequen, Sinaloa with palm rows,
+  tomatoes and maize, Nayarit with jungle hills above the Pacific, Tamaulipas with ripe sorghum, cattle and wind turbines,
+  Huacachina between high dunes.
+- **Fields behind the railway:** the land beyond a railway beside the road is no longer empty; fields begin right behind
+  the line, with their crops and hedges. Sorghum has green stalks under its red-brown heads.
+
 ## 1.5.0
 
 Traffic comes the other way, motorways run beside the tour, and there are ten motorcycles to ride. Nearly every city of
