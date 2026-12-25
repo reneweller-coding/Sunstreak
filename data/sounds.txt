@@ -531,3 +531,11 @@ ship_horn | place:NIZHNY_NOVGOROD, place:SAMARA, place:SARATOV, place:PERM | tow
 market         | place:ABA, place:ONITSHA, place:MAIDUGURI, place:SOKOTO, place:BOBO_DIOULASSO | town | day,dusk | 0.30 | 0.45 | 200
 church_bells   | place:ABA, place:ONITSHA, place:ENUGU | town | dawn,day | 0.10 | 0.40 | 500
 tuktuks        | place:ABA, place:MAIDUGURI, place:ILORIN | town | dawn,day,dusk,night | 0.45 | 0.45 | 150
+# --- Fill M39
+wind_chimes   | place:NANTONG | town | day,dusk,night | 1.00 | 0.45 | 160
+market        | place:XUZHOU, CHANGSHU | town | day,dusk | 0.80 | 0.55 | 200
+koto          | place:CHANGSHU | town | day,dusk,night | 0.60 | 0.50 | 200
+erhu          | place:YANGZHOU, KUNSHAN | town | day,dusk | 0.80 | 0.55 | 200
+ship_horn     | place:HUAIAN, JIANGYIN | lake | any | 0.40 | 0.50 | 700
+seagulls      | place:YANCHENG | town,field | dawn,day,dusk | 0.80 | 0.40 | 300
+frogs         | place:KUNSHAN, TAIZHOU_JIANGSU, SUQIAN | town,lake | dusk,night | 1.00 | 0.45 | 180

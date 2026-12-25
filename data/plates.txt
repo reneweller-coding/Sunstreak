@@ -1617,3 +1617,14 @@ code place:PERM | 59:400 159:260 66:40 43:30 77:20 777:7 799:7 99:7 78:7 50:7 75
 code place:SARATOV | 64:420 164:220 63:40 34:40 77:20 777:7 799:7 99:7 78:7 50:7 750:7
 code place:CHELYABINSK | 74:300 174:260 774:100 66:50 02:30 77:20 777:7 799:7 99:7 78:7 50:7 750:7
 code place:KRASNODAR | 23:220 93:200 123:200 193:60 61:30 26:30 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+# --- Fill M39
+code place:NANTONG | 苏F:940 苏A:30 苏E:30
+code place:XUZHOU | 苏C:940 苏A:30 苏E:30
+code place:YANGZHOU | 苏K:940 苏A:30 苏E:30
+code place:HUAIAN | 苏H:940 苏A:30 苏E:30
+code place:KUNSHAN | 苏E:940 苏A:30 苏B:30
+code place:YANCHENG | 苏J:940 苏A:30 苏E:30
+code place:TAIZHOU_JIANGSU | 苏M:940 苏A:30 苏E:30
+code place:JIANGYIN | 苏B:940 苏A:30 苏E:30
+code place:CHANGSHU | 苏E:940 苏A:30 苏B:30
+code place:SUQIAN | 苏N:940 苏A:30 苏E:30
