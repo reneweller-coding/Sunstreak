@@ -384,3 +384,8 @@ washing_line | place:KALASH, place:LANKARAN | village | any | 0.04
 # --- Fill M35
 anglers | place:SHANGQIU, place:XINYANG, place:JINAN, place:LINYI, place:JINING, place:YANTAI | water | any | 0.07
 tea_picking | place:XINYANG | field | spring, summer | 0.2
+
+# --- Fill M36
+anglers | place:ZAOZHUANG, place:WEIHAI, place:RIZHAO, place:LIAOCHENG, place:TANGSHAN, place:QINHUANGDAO | water | any | 0.07
+tai_chi | place:HEZE | town | any | 0.08
+tea_picking | place:RIZHAO | field | spring, summer | 0.15

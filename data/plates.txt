@@ -1558,3 +1558,15 @@ code place:YANTAI | 鲁F:940 鲁Y:30 鲁B:30
 code place:WEIFANG | 鲁G:940 鲁V:30 鲁A:30
 code place:JINING | 鲁H:940 鲁A:30 鲁Q:30
 code place:TAIAN | 鲁J:940 鲁A:30 鲁H:30
+
+# --- Fill M36
+code place:ZAOZHUANG | 鲁D:940 鲁A:30 鲁H:30
+code place:WEIHAI | 鲁K:940 鲁F:30 鲁B:30
+code place:HEZE | 鲁R:940 鲁A:30 鲁H:30
+code place:RIZHAO | 鲁L:940 鲁B:30 鲁Q:30
+code place:LIAOCHENG | 鲁P:940 鲁A:30 鲁N:30
+code place:SHIJIAZHUANG | 冀A:940 冀E:30 冀F:30
+code place:TANGSHAN | 冀B:940 冀C:30 冀A:30
+code place:HANDAN | 冀D:940 冀E:30 冀A:30
+code place:BAODING | 冀F:940 冀A:30 冀R:30
+code place:QINHUANGDAO | 冀C:940 冀B:30 冀A:30

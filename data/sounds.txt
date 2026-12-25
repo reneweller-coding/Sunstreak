@@ -460,3 +460,7 @@ frogs          | place:LANKARAN, place:KHUZESTAN | village,field | dusk,night | 
 # --- Fill M35
 seagulls       | place:YANTAI | town,coast | dawn,day,dusk | 0.45 | 0.55 | 350
 ship_horn      | place:YANTAI | town | any | 0.10 | 0.45 | 900
+
+# --- Fill M36
+seagulls       | place:WEIHAI, place:RIZHAO, place:QINHUANGDAO | town,coast | dawn,day,dusk | 0.40 | 0.55 | 350
+ship_horn      | place:WEIHAI, place:QINHUANGDAO | town | any | 0.10 | 0.45 | 900

@@ -1342,3 +1342,17 @@ tree | place:WEIFANG | PLANE WILLOW
 tree | place:JINING | WILLOW*2 PLANE
 tree | place:TAIAN | CYPRESS GINKGO
 lamp | place:YANTAI | LAMP_GLOBES | reach=0
+
+# --- Fill M36
+tree | place:ZAOZHUANG | WILLOW*2 CYPRESS
+tree | place:WEIHAI | CHERRY PLANE*2
+tree | place:HEZE | POPLAR*2 GINKGO
+tree | place:RIZHAO | GINKGO PLANE
+tree | place:LIAOCHENG | WILLOW POPLAR
+tree | place:SHIJIAZHUANG | PLANE*3
+tree | place:TANGSHAN | POPLAR*2 PLANE
+tree | place:HANDAN | PLANE LINDEN*2
+tree | place:BAODING | CYPRESS LINDEN*2
+tree | place:QINHUANGDAO | PLANE CHERRY
+lamp | place:ZAOZHUANG | LAMP_RED_LANTERN | reach=0
+lamp | place:RIZHAO | LAMP_GLOBES | reach=0

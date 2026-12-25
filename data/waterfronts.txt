@@ -360,3 +360,11 @@ place:LINYI | riverside | rail=iron tree=ginkgo
 place:YANTAI | promenade | rail=iron tree=plane
 place:WEIFANG | riverside | rail=iron tree=plane
 place:JINING | riverside | rail=balustrade tree=linden
+
+# --- Fill M36
+place:ZAOZHUANG | riverside | rail=balustrade tree=linden boats=HARBOUR_SAMPAN
+place:WEIHAI | harbour | rail=iron tree=cherry boats=HARBOUR_SAMPAN,FISHING_GOZZO
+place:RIZHAO | promenade | rail=painted width=8 beach tree=plane
+place:LIAOCHENG | promenade | rail=balustrade tree=linden boats=LAKE_ROWBOAT
+place:TANGSHAN | riverside | rail=iron tree=linden
+place:QINHUANGDAO | promenade | beach tree=cherry

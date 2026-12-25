@@ -197,3 +197,6 @@ walls dust 0.12 | place:MINAB, place:KHUZESTAN
 walls damp 0.4 | place:LANKARAN
 walls dust 0.05 | place:KALASH, place:AJLOUN
 fresh 85 | place:AJLOUN
+
+# --- Fill M36
+fresh 90 | place:WEIHAI, place:RIZHAO

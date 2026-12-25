@@ -577,3 +577,15 @@ SETTS    | place:YANTAI | A89A90 766A62 | size=0.3
 BRICK    | place:WEIFANG | 7E90A0 5A6A78 | size=0.3
 SETTS    | place:JINING | 8A8A80 62625A | size=0.4
 SLABS    | place:TAIAN | B8AC98 8E8474 | size=1.0
+
+# --- Fill M36
+SETTS    | place:ZAOZHUANG | 8E9490 686E6C | size=0.5
+SLABS    | place:WEIHAI | C0B4A8 988C84 | size=0.7
+BRICK    | place:HEZE | B86048 8E4838 | size=0.25
+TILES    | place:RIZHAO | D8C8A8 B0987C | size=0.5
+BRICK    | place:LIAOCHENG | 8C9094 686C70 | size=0.3
+SLABS    | place:SHIJIAZHUANG | B0A89A 888276 | size=0.8
+TILES    | place:TANGSHAN | A8A8AC 82848A | size=0.4
+SLABS    | place:HANDAN | BCA484 948064 | size=0.6
+BRICK    | place:BAODING | 787E82 585E62 | size=0.3
+SETTS    | place:QINHUANGDAO | B89C80 8E765E | size=0.3
