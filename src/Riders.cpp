@@ -1105,7 +1105,9 @@ void fork( MeshBuilder &mb, const Layout &l, const Stuff &upper, float r, LevelE
     {
         pipe( mb, { { side * x, axle.y, axle.z }, { side * x, mid.y, mid.z } }, std::max( r * 0.9f, 0.022f ),
               std::max( r * 0.9f, 0.022f ), Alloy, lvl );
-        pipe( mb, { { side * x, mid.y, mid.z }, { side * x, top.y, top.z } }, r, r, upper, lvl );
+        // (From afar a little thinner, clear of the cowl before it.)
+        const float thick = lvl == AFAR ? r - 0.003f : r;
+        pipe( mb, { { side * x, mid.y, mid.z }, { side * x, top.y, top.z } }, thick, thick, upper, lvl );
     }
     if ( lvl == AFAR ) return;
     for ( float y : { l.m_head - 0.10f, l.m_head + 0.06f } )

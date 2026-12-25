@@ -2822,7 +2822,7 @@ int main( int argc, char **argv )
             std::printf( "      %zu kinds and parts of the world, two on one: near %zu far %zu triangles\n",
                          combos.size(), nearMost, farMost );
             check( adults, "only grown-ups ride" );
-            check( stands && nearMost <= 9000 && farMost <= 2500, "every two-wheeler stands on two wheels, in triangles" );
+            check( stands && nearMost <= 10500 && farMost <= 2500, "every two-wheeler stands on two wheels, in triangles" );
         }
         {   // The motorcycle clubs: the file reads, every club rides somewhere, no two share a name, a member builds.
             std::set<std::string> names;

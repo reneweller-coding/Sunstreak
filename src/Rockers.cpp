@@ -178,9 +178,9 @@ void waistcoat( MeshBuilder &mb, const Look &look, Color color, bool far )
     const float ys[3] = { 0.985f, 1.26f, 1.445f }, half[3] = { 0.026f, 0.045f, 0.055f };
     for ( int i = 0; i < 2; ++i )
     {
-        const Vector3 a = trunk.surface( -half[i], ys[i], 1.0f, 0.008f ), b = trunk.surface( half[i], ys[i], 1.0f, 0.008f ),
-                      c = trunk.surface( half[i + 1], ys[i + 1], 1.0f, 0.008f ),
-                      d = trunk.surface( -half[i + 1], ys[i + 1], 1.0f, 0.008f );
+        const Vector3 a = trunk.surface( -half[i], ys[i], 1.0f, 0.013f ), b = trunk.surface( half[i], ys[i], 1.0f, 0.013f ),
+                      c = trunk.surface( half[i + 1], ys[i + 1], 1.0f, 0.013f ),
+                      d = trunk.surface( -half[i + 1], ys[i + 1], 1.0f, 0.013f );
         faceTri( mb, a, b, c, { 0.0f, 0.0f, 1.0f }, look.m_topColor, Cloth );
         faceTri( mb, a, c, d, { 0.0f, 0.0f, 1.0f }, look.m_topColor, Cloth );
     }
