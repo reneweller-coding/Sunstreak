@@ -779,9 +779,9 @@ void buildLamps( MeshBuilder &mb, const Body &body, const CarShape &shape, const
         {
             if ( shape.m_rearBar )
                 capStrip( mb, body, 0, 0.5f * hw, y, 0.022f, 0.022f, TailCol, Mat{ 0.4f, 0.3f } );
-            // A dark diffuser with its fins, and two exhaust tips. It lies well clear of a van's flat tail.
-            capPatch( mb, body, 0, { 0.0f, cy - 0.6f * hh }, { 0.66f * hw, 0.27f * hh }, 0.3f, 0.0f, 0.018f, Under,
-                      Dull, n );
+            // A dark diffuser with its fins, and two exhaust tips. A van's tail is flat: there it lies further out.
+            capPatch( mb, body, 0, { 0.0f, cy - 0.6f * hh }, { 0.66f * hw, 0.27f * hh }, 0.3f, 0.0f,
+                      shape.m_sideGlass ? 0.012f : 0.018f, Under, Dull, n );
             for ( float side : { -1.0f, 1.0f } )
             {
                 const float   ex = side * 0.4f, ey = clampf( cy - 0.56f * hh, 0.35f, 0.4f );
