@@ -1,0 +1,2707 @@
+# Fill M02: the cities of a million of the western United States and Edmonton (facts: work/colour/research/fill-M02.md).
+
+shape FL_SAC_HIGHWATER
+    # Sacramento: a high-water Victorian: the living floors raised over a tall ground storey, two bay windows and a steep shingled gable.
+    box 0 2.1 0 6 2.1 5 A:0.75
+    box 6.12 4.35 0 0.22 0.15 5 F4F0E4
+    box -0.2 7.45 0 5.8 2.95 5 A
+    box 6.05 6.95 -2.6 0.45 2.45 1.3 A
+    casements 6.5 5.3 -3.8 0 1 2.4 3.6 2 2 0.8 1.4 F4F0E4 lit 0.5 head F4F0E4
+    box 6.15 9.53 -2.6 0.6 0.12 1.55 F4F0E4
+    box 6.05 6.95 2.6 0.45 2.45 1.3 A
+    casements 6.5 5.3 1.4 0 1 2.4 3.6 2 2 0.8 1.4 F4F0E4 lit 0.5 head F4F0E4
+    box 6.15 9.53 2.6 0.6 0.12 1.55 F4F0E4
+    casements 5.6 5.3 -0.8 0 1 1.6 4 1 2 0.8 1.6 F4F0E4 lit 0.45
+    box 5.78 10.27 0 0.27 0.17 5 F4F0E4
+    tri 5.62 10.45 -4.6 5.62 10.45 4.6 5.62 14.2 0 A:0.85
+    quad 5.9 10.4 -5 -6 10.4 -5 -6 14.5 0 5.9 14.5 0 B
+    quad 5.9 14.5 0 -6 14.5 0 -6 10.4 5 5.9 10.4 5 B
+    tube 5.95 10.45 -4.9 5.95 14.45 0 0.14 4 F4F0E4
+    tube 5.95 14.45 0 5.95 10.45 4.9 0.14 4 F4F0E4
+    cyl 5.65 11.7 0 0.55 0.55 0.05 8 F4F0E4
+    box 5.68 11.6 0 0.04 0.5 0.4 C lit
+
+shape FL_SAC_BUNGALOW_HIGH
+    # Sacramento: a raised Craftsman bungalow: a tall base, then a deep porch on tapered posts under one wide low gable.
+    box 0 2.1 0 6 2.1 5 A:0.7
+    box 6.25 4.33 0 0.35 0.12 5 E8E0CC
+    box -0.9 6.32 0 5.1 1.87 5 A
+    casements 4.2 5.3 -5 0 1 10 1.6 3 1 1.5 1.6 F4F0E4 lit 0.45
+    railing 6.45 4.45 -5 0 1 10 0.95 F4F0E4 14
+    tbox 6.1 4.45 -4.5 0.34 0.34 6.1 7.7 -4.5 0.19 0.19 F4F0E4
+    tbox 6.1 4.45 -1.6 0.34 0.34 6.1 7.7 -1.6 0.19 0.19 F4F0E4
+    tbox 6.1 4.45 1.6 0.34 0.34 6.1 7.7 1.6 0.19 0.19 F4F0E4
+    tbox 6.1 4.45 4.5 0.34 0.34 6.1 7.7 4.5 0.19 0.19 F4F0E4
+    box 6.1 7.93 0 0.5 0.23 5 E8E0CC
+    quad 7.1 7.9 -5 -1 11.6 -5 -1 11.6 5 7.1 7.9 5 B
+    quad -1 11.6 -5 -6.6 7.9 -5 -6.6 7.9 5 -1 11.6 5 B
+    tri 4.3 8.2 -5 -6 8.2 -5 -1 11.55 -5 A
+    tri 4.3 8.2 5 -1 11.55 5 -6 8.2 5 A
+    box 3.9 9.55 0 0.7 0.75 1.4 A
+    casements 4.62 9 -1.3 0 1 2.6 0.9 3 1 0.6 0.9 F4F0E4 lit 0.45
+    box 4 10.4 0 1.1 0.1 1.8 B
+
+shape FL_SAC_GOLDRUSH
+    # Sacramento: an old river-town front of the gold years: brick with tall shuttered doors, a timber gallery over the walk and a stepped false front.
+    box 0 4.5 0 6 4.5 5 A
+    box 6.65 4.35 0 0.75 0.1 5 8A6440
+    railing 7.3 4.45 -5 0 1 10 1 E8DCC0 18
+    cyl 7.25 4.45 -4.9 0.09 0.09 3 5 E8DCC0
+    cyl 7.25 4.45 -1.65 0.09 0.09 3 5 E8DCC0
+    cyl 7.25 4.45 1.65 0.09 0.09 3 5 E8DCC0
+    cyl 7.25 4.45 4.9 0.09 0.09 3 5 E8DCC0
+    quad 7.55 7.3 -5 6 8 -5 6 8 5 7.55 7.3 5 6A5440
+    box 6.03 5.75 -3.3 0.03 1.25 0.6 4A6A52
+    box 6.08 5.9 -3.3 0.02 0.9 0.04 2A3A2E
+    box 6.03 5.75 0 0.03 1.25 0.6 4A6A52
+    box 6.08 5.9 0 0.02 0.9 0.04 2A3A2E
+    box 6.03 5.75 3.3 0.03 1.25 0.6 4A6A52
+    box 6.08 5.9 3.3 0.02 0.9 0.04 2A3A2E
+    casements 6 8.05 -5 0 1 10 0.7 3 1 1 0.7 F0E8D4 lit 0.45
+    box 5.93 9.45 0 0.23 0.45 5 A
+    box 5.93 10.3 0 0.23 0.4 2.6 A
+    box 5.97 10.82 0 0.38 0.12 2.8 F0E8D4
+    box 5.97 10 -3.8 0.32 0.1 1.2 F0E8D4
+    box 5.97 10 3.8 0.32 0.1 1.2 F0E8D4
+
+shape FL_SAC_TOWER_BRIDGE
+    # Sacramento: the golden lift bridge over the river, whole: two tall square towers, the lifting span between them and the two approach spans down to the banks.
+    box 0 -1 -18 7 6 4 B8B0A0
+    box -5.5 25.5 -20.6 0.55 20.5 0.55 C9A032
+    box -5.5 25.5 -15.4 0.55 20.5 0.55 C9A032
+    box 5.5 25.5 -20.6 0.55 20.5 0.55 C9A032
+    box 5.5 25.5 -15.4 0.55 20.5 0.55 C9A032
+    box -5.5 15.6 -18 0.4 0.6 2.6 C9A032
+    box 5.5 15.6 -18 0.4 0.6 2.6 C9A032
+    box 0 15.6 -20.6 5.5 0.6 0.4 C9A032
+    box 0 15.6 -15.4 5.5 0.6 0.4 C9A032
+    box -5.5 27.6 -18 0.4 0.6 2.6 C9A032
+    box 5.5 27.6 -18 0.4 0.6 2.6 C9A032
+    box 0 27.6 -20.6 5.5 0.6 0.4 C9A032
+    box 0 27.6 -15.4 5.5 0.6 0.4 C9A032
+    box -5.5 37.6 -18 0.4 0.6 2.6 C9A032
+    box 5.5 37.6 -18 0.4 0.6 2.6 C9A032
+    box 0 37.6 -20.6 5.5 0.6 0.4 C9A032
+    box 0 37.6 -15.4 5.5 0.6 0.4 C9A032
+    box -5.5 45.6 -18 0.4 0.6 2.6 C9A032
+    box 5.5 45.6 -18 0.4 0.6 2.6 C9A032
+    box 0 45.6 -20.6 5.5 0.6 0.4 C9A032
+    box 0 45.6 -15.4 5.5 0.6 0.4 C9A032
+    tube -5.5 16.2 -20.6 -5.5 27 -15.4 0.22 4 A8842A
+    tube -5.5 16.2 -15.4 -5.5 27 -20.6 0.22 4 A8842A
+    tube 5.5 16.2 -20.6 5.5 27 -15.4 0.22 4 A8842A
+    tube 5.5 16.2 -15.4 5.5 27 -20.6 0.22 4 A8842A
+    tube -5.5 28.2 -20.6 -5.5 37 -15.4 0.22 4 A8842A
+    tube -5.5 28.2 -15.4 -5.5 37 -20.6 0.22 4 A8842A
+    tube 5.5 28.2 -20.6 5.5 37 -15.4 0.22 4 A8842A
+    tube 5.5 28.2 -15.4 5.5 37 -20.6 0.22 4 A8842A
+    box 0 47.5 -18 6.4 1.5 3.4 C9A032
+    box 0 50 -18 4.5 1 2.4 A8842A
+    box 0 -1 18 7 6 4 B8B0A0
+    box -5.5 25.5 15.4 0.55 20.5 0.55 C9A032
+    box -5.5 25.5 20.6 0.55 20.5 0.55 C9A032
+    box 5.5 25.5 15.4 0.55 20.5 0.55 C9A032
+    box 5.5 25.5 20.6 0.55 20.5 0.55 C9A032
+    box -5.5 15.6 18 0.4 0.6 2.6 C9A032
+    box 5.5 15.6 18 0.4 0.6 2.6 C9A032
+    box 0 15.6 15.4 5.5 0.6 0.4 C9A032
+    box 0 15.6 20.6 5.5 0.6 0.4 C9A032
+    box -5.5 27.6 18 0.4 0.6 2.6 C9A032
+    box 5.5 27.6 18 0.4 0.6 2.6 C9A032
+    box 0 27.6 15.4 5.5 0.6 0.4 C9A032
+    box 0 27.6 20.6 5.5 0.6 0.4 C9A032
+    box -5.5 37.6 18 0.4 0.6 2.6 C9A032
+    box 5.5 37.6 18 0.4 0.6 2.6 C9A032
+    box 0 37.6 15.4 5.5 0.6 0.4 C9A032
+    box 0 37.6 20.6 5.5 0.6 0.4 C9A032
+    box -5.5 45.6 18 0.4 0.6 2.6 C9A032
+    box 5.5 45.6 18 0.4 0.6 2.6 C9A032
+    box 0 45.6 15.4 5.5 0.6 0.4 C9A032
+    box 0 45.6 20.6 5.5 0.6 0.4 C9A032
+    tube -5.5 16.2 15.4 -5.5 27 20.6 0.22 4 A8842A
+    tube -5.5 16.2 20.6 -5.5 27 15.4 0.22 4 A8842A
+    tube 5.5 16.2 15.4 5.5 27 20.6 0.22 4 A8842A
+    tube 5.5 16.2 20.6 5.5 27 15.4 0.22 4 A8842A
+    tube -5.5 28.2 15.4 -5.5 37 20.6 0.22 4 A8842A
+    tube -5.5 28.2 20.6 -5.5 37 15.4 0.22 4 A8842A
+    tube 5.5 28.2 15.4 5.5 37 20.6 0.22 4 A8842A
+    tube 5.5 28.2 20.6 5.5 37 15.4 0.22 4 A8842A
+    box 0 47.5 18 6.4 1.5 3.4 C9A032
+    box 0 50 18 4.5 1 2.4 A8842A
+    box 0 9.6 0 5 0.6 18 C9A032
+    box -5 13.9 0 0.25 0.3 15 C9A032
+    tube -5 10.2 -15 -5 13.8 -12.5 0.18 4 C9A032
+    tube -5 13.8 -12.5 -5 10.2 -10 0.18 4 C9A032
+    tube -5 10.2 -10 -5 13.8 -7.5 0.18 4 C9A032
+    tube -5 13.8 -7.5 -5 10.2 -5 0.18 4 C9A032
+    tube -5 10.2 -5 -5 13.8 -2.5 0.18 4 C9A032
+    tube -5 13.8 -2.5 -5 10.2 0 0.18 4 C9A032
+    tube -5 10.2 0 -5 13.8 2.5 0.18 4 C9A032
+    tube -5 13.8 2.5 -5 10.2 5 0.18 4 C9A032
+    tube -5 10.2 5 -5 13.8 7.5 0.18 4 C9A032
+    tube -5 13.8 7.5 -5 10.2 10 0.18 4 C9A032
+    tube -5 10.2 10 -5 13.8 12.5 0.18 4 C9A032
+    tube -5 13.8 12.5 -5 10.2 15 0.18 4 C9A032
+    box 5 13.9 0 0.25 0.3 15 C9A032
+    tube 5 10.2 -15 5 13.8 -12.5 0.18 4 C9A032
+    tube 5 13.8 -12.5 5 10.2 -10 0.18 4 C9A032
+    tube 5 10.2 -10 5 13.8 -7.5 0.18 4 C9A032
+    tube 5 13.8 -7.5 5 10.2 -5 0.18 4 C9A032
+    tube 5 10.2 -5 5 13.8 -2.5 0.18 4 C9A032
+    tube 5 13.8 -2.5 5 10.2 0 0.18 4 C9A032
+    tube 5 10.2 0 5 13.8 2.5 0.18 4 C9A032
+    tube 5 13.8 2.5 5 10.2 5 0.18 4 C9A032
+    tube 5 10.2 5 5 13.8 7.5 0.18 4 C9A032
+    tube 5 13.8 7.5 5 10.2 10 0.18 4 C9A032
+    tube 5 10.2 10 5 13.8 12.5 0.18 4 C9A032
+    tube 5 13.8 12.5 5 10.2 15 0.18 4 C9A032
+    quad -5 10.2 -22 5 10.2 -22 5 6 -50 -5 6 -50 8A8684
+    quad -5 9 -22 -5 5 -50 5 5 -50 5 9 -22 A8842A
+    tube -5 17 -22 -5 7 -50 0.4 5 C9A032
+    tube -5 10 -22 -5 6 -50 0.4 5 C9A032
+    tube -5 14.5 -29 -5 9 -29 0.2 4 C9A032
+    tube -5 12 -36 -5 8 -36 0.2 4 C9A032
+    tube -5 9.5 -43 -5 7 -43 0.2 4 C9A032
+    tube 5 17 -22 5 7 -50 0.4 5 C9A032
+    tube 5 10 -22 5 6 -50 0.4 5 C9A032
+    tube 5 14.5 -29 5 9 -29 0.2 4 C9A032
+    tube 5 12 -36 5 8 -36 0.2 4 C9A032
+    tube 5 9.5 -43 5 7 -43 0.2 4 C9A032
+    box 0 -0.5 -53 6 6.5 3 B8B0A0
+    quad -5 10.2 22 5 10.2 22 5 6 50 -5 6 50 8A8684
+    quad -5 9 22 -5 5 50 5 5 50 5 9 22 A8842A
+    tube -5 17 22 -5 7 50 0.4 5 C9A032
+    tube -5 10 22 -5 6 50 0.4 5 C9A032
+    tube -5 14.5 29 -5 9 29 0.2 4 C9A032
+    tube -5 12 36 -5 8 36 0.2 4 C9A032
+    tube -5 9.5 43 -5 7 43 0.2 4 C9A032
+    tube 5 17 22 5 7 50 0.4 5 C9A032
+    tube 5 10 22 5 6 50 0.4 5 C9A032
+    tube 5 14.5 29 5 9 29 0.2 4 C9A032
+    tube 5 12 36 5 8 36 0.2 4 C9A032
+    tube 5 9.5 43 5 7 43 0.2 4 C9A032
+    box 0 -0.5 53 6 6.5 3 B8B0A0
+
+shape FL_SAC_CAPITOL
+    # Sacramento: the white state capitol: a columned portico, long wings and a tall drum and dome with a golden ball on the lantern.
+    box 0 1.5 0 9 1.5 23 A49C90
+    box -0.5 8 0 7.5 5 22 ECE8DE
+    box -0.5 13.5 0 7.9 0.5 22.4 F6F3EA
+    box -0.5 14.5 0 7 0.5 21.5 8A847A
+    casements 7 4 -21.5 0 1 13 8 5 2 1.3 2.6 F6F3EA lit 0.4
+    casements 7 4 8.5 0 1 13 8 5 2 1.3 2.6 F6F3EA lit 0.4
+    box 8.5 3.3 0 1.5 0.3 7.5 F6F3EA
+    cyl 9.3 3.6 -6.3 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -4.5 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -2.7 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -0.9 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 0.9 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 2.7 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 4.5 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 6.3 0.45 0.38 8.6 8 F4F0E6
+    box 8.5 12.9 0 1.5 0.7 7.5 F6F3EA
+    tri 10 13.6 -7.5 10 13.6 7.5 10 17 0 ECE8DE
+    quad 10.2 13.6 -7.8 5 13.6 -7.8 5 17.3 0 10.2 17.3 0 F6F3EA
+    quad 10.2 17.3 0 5 17.3 0 5 13.6 7.8 10.2 13.6 7.8 F6F3EA
+    casements 7.02 4.2 -5.5 0 1 11 7 5 2 1 2.4 F6F3EA lit 0.5
+    box -0.5 16.5 0 5.5 2.5 6.5 ECE8DE
+    cyl -0.5 19 0 6 6 2 16 F6F3EA
+    cyl -0.5 21 0 4.4 4.4 8 16 ECE8DE
+    at -0.5 0 0
+    ring 16 5.6 0
+    cyl 0 21 0 0.32 0.3 6.6 6 F4F0E6
+    at 0 0 0
+    cyl -0.5 27.6 0 6.1 6.1 1 16 F6F3EA
+    cyl -0.5 28.6 0 4.8 4.8 2.4 16 ECE8DE
+    dome -0.5 31 0 5.2 7.2 E4E0D6
+    cyl -0.5 38 0 1.3 1.3 3.2 8 F6F3EA
+    dome -0.5 41.2 0 1.4 1.6 E4E0D6
+    cyl -0.5 42.7 0 0.12 0.12 1.6 5 D8B040
+    blob -0.5 44.6 0 0.55 0.55 0.55 D8B040 shiny
+    cyl 12 0 -26 0.35 0.28 11 6 8A7458
+    fronds 12 11 -26 9 3.2 1.6 4E7A3A
+    cyl 12 0 26 0.35 0.28 11 6 8A7458
+    fronds 12 11 26 9 3.2 1.6 4E7A3A
+
+shape FL_SAC_CATHEDRAL
+    # Sacramento: the old cathedral: a cream Italian Renaissance front with a tall middle tower, two low side towers and a dome over the crossing.
+    box -4 7 0 10 7 9 E4D4B0
+    tri 6.02 14 -9 6.02 14 9 6.02 19 0 E4D4B0
+    quad 6 14 -9 -14 14 -9 -14 19 0 6 19 0 A8583C
+    quad 6 19 0 -14 19 0 -14 14 9 6 14 9 A8583C
+    box 5 15 0 3 15 3.2 E4D4B0
+    box 5 30.5 0 3.3 0.5 3.5 F4ECD8
+    box 5 34 0 2.4 3 2.4 E4D4B0
+    box 7.45 33.8 -1.2 0.05 1.6 0.6 3A2E26
+    box 7.45 33.8 1.2 0.05 1.6 0.6 3A2E26
+    box 5 37.5 0 2.7 0.5 2.7 F4ECD8
+    cyl 5 38 0 2.2 1.9 3 8 E4D4B0
+    dome 5 41 0 2 2.6 A8583C
+    cyl 5 43.4 0 0.12 0.12 2.4 4 D8B040
+    box 5 9 -7.4 2 9 2 E4D4B0
+    box 5 18.4 -7.4 2.2 0.4 2.2 F4ECD8
+    cyl 5 18.8 -7.4 1.7 1.5 2.6 8 F4ECD8
+    dome 5 21.4 -7.4 1.6 2 A8583C
+    box 5 9 7.4 2 9 2 E4D4B0
+    box 5 18.4 7.4 2.2 0.4 2.2 F4ECD8
+    cyl 5 18.8 7.4 1.7 1.5 2.6 8 F4ECD8
+    dome 5 21.4 7.4 1.6 2 A8583C
+    box 6.05 2.6 -5 0.06 2.6 1.2 5A3A26
+    box 8.05 2.6 0 0.06 2.6 1.2 5A3A26
+    box 6.05 2.6 5 0.06 2.6 1.2 5A3A26
+    cyl 8.05 12 0 1.6 1.6 0.05 10 F4ECD8
+    box 8.1 13.4 0 0.05 1.5 1.5 C lit
+    casements 6 7 -9 0 1 5.5 5 2 1 1.1 3.6 F4ECD8 lit 0.5 head F4ECD8
+    casements 6 7 3.5 0 1 5.5 5 2 1 1.1 3.6 F4ECD8 lit 0.5 head F4ECD8
+    cyl -8 14 0 6 6 7 12 E4D4B0
+    dome -8 21 0 6.3 6.5 A8583C
+    cyl -8 27.2 0 1 1 2.5 8 F4ECD8
+    dome -8 29.7 0 1.1 1.3 A8583C
+
+shape FL_SAC_TOMATO_CRATES
+    # Sacramento: the valley's tomatoes and stone fruit in crates at the kerb under a small striped awning.
+    home place:SACRAMENTO | 0.008 2 4 | town stand spring summer autumn
+    box 0 0.45 -0.9 0.4 0.2 0.4 A8804A
+    box 0 0.72 -0.9 0.34 0.08 0.34 D83A22
+    box 0 0.45 0 0.4 0.2 0.4 A8804A
+    box 0 0.72 0 0.34 0.08 0.34 E8A030
+    box 0 0.45 0.9 0.4 0.2 0.4 A8804A
+    box 0 0.72 0.9 0.34 0.08 0.34 D83A22
+    box 0 0.12 0 0.45 0.12 1.35 7A5A38
+    cyl -0.45 0 -1.35 0.04 0.04 2.2 5 8A8A88
+    cyl -0.45 0 1.35 0.04 0.04 2.2 5 8A8A88
+    quad -0.55 2.3 -1.45 0.55 2 -1.45 0.55 2 -0.87 -0.55 2.3 -0.87 D83A22
+    quad -0.55 2.3 -0.87 0.55 2 -0.87 0.55 2 -0.29 -0.55 2.3 -0.29 F2EEE0
+    quad -0.55 2.3 -0.29 0.55 2 -0.29 0.55 2 0.29 -0.55 2.3 0.29 D83A22
+    quad -0.55 2.3 0.29 0.55 2 0.29 0.55 2 0.87 -0.55 2.3 0.87 F2EEE0
+    quad -0.55 2.3 0.87 0.55 2 0.87 0.55 2 1.45 -0.55 2.3 1.45 D83A22
+
+shape FL_STK_MISSION_BLOCK
+    # Stockton: a downtown block in the Spanish revival: cream stucco, a red tile pent over the shops, arched upper windows and a curved gable.
+    box 0 4.3 0 6 4.3 5 A
+    quad 6.9 4.3 -5 6 5.3 -5 6 5.3 5 6.9 4.3 5 B
+    tube 6.92 4.32 -4.5 6.05 5.3 -4.5 0.07 4 B:0.8
+    tube 6.92 4.32 -3 6.05 5.3 -3 0.07 4 B:0.8
+    tube 6.92 4.32 -1.5 6.05 5.3 -1.5 0.07 4 B:0.8
+    tube 6.92 4.32 0 6.05 5.3 0 0.07 4 B:0.8
+    tube 6.92 4.32 1.5 6.05 5.3 1.5 0.07 4 B:0.8
+    tube 6.92 4.32 3 6.05 5.3 3 0.07 4 B:0.8
+    tube 6.92 4.32 4.5 6.05 5.3 4.5 0.07 4 B:0.8
+    box 6.04 6.5 -3.4 0.04 0.8 0.65 C lit
+    cyl 6.02 7.3 -3.4 0.02 0.02 0.02 4 F4ECD8
+    arch 6.08 7.3 -3.4 1.4 0.65 0.11 5 F4ECD8
+    tri 6.06 7.3 -4.05 6.06 7.3 -2.75 6.06 7.9 -3.4 C lit
+    box 6.1 5.62 -3.4 0.1 0.08 0.85 F4ECD8
+    box 6.04 6.5 0 0.04 0.8 0.65 C lit
+    cyl 6.02 7.3 0 0.02 0.02 0.02 4 F4ECD8
+    arch 6.08 7.3 0 1.4 0.65 0.11 5 F4ECD8
+    tri 6.06 7.3 -0.65 6.06 7.3 0.65 6.06 7.9 0 C lit
+    box 6.1 5.62 0 0.1 0.08 0.85 F4ECD8
+    box 6.04 6.5 3.4 0.04 0.8 0.65 C lit
+    cyl 6.02 7.3 3.4 0.02 0.02 0.02 4 F4ECD8
+    arch 6.08 7.3 3.4 1.4 0.65 0.11 5 F4ECD8
+    tri 6.06 7.3 2.75 6.06 7.3 4.05 6.06 7.9 3.4 C lit
+    box 6.1 5.62 3.4 0.1 0.08 0.85 F4ECD8
+    box 5.9 8.85 0 0.2 0.25 5 A
+    box 5.92 9.17 0 0.26 0.07 5 B
+    box -0.15 8.65 0 5.85 0.05 5 6A625A
+    tri 6.1 9.1 -2.6 6.1 9.1 2.6 6.1 11 0 A
+    arch 6.15 9.2 0 5.2 1.9 0.14 10 F4ECD8
+    cyl 6.12 9.55 0 0.45 0.45 0.04 8 B
+
+shape FL_STK_QUEEN_ANNE
+    # Stockton: a Queen Anne house of the Magnolia blocks: a round corner turret with a witch's-hat roof, gables, white trim.
+    box 0.5 3.8 0 5.5 3.8 5 A
+    casements 6 5 -5 0 1 6.4 1.8 2 1 1.1 1.8 F6F2E6 lit 0.45 head F6F2E6
+    box 6.05 4.4 0 0.15 0.14 5 F6F2E6
+    box 6.08 7.6 0 0.17 0.14 5 F6F2E6
+    cyl 5.2 4.55 2.9 1.7 1.7 4.6 10 A:0.9
+    cyl 5.2 9.15 2.9 2 2 0.25 10 F6F2E6
+    cyl 5.2 9.4 2.9 2.05 0.05 4 10 B
+    cyl 5.2 13.4 2.9 0.06 0.06 0.9 4 3A3A3A
+    box 6.93 6.9 2.9 0.04 0.9 0.36 C lit
+    box 6.55 6.9 1.8 0.04 0.9 0.36 C lit
+    box 6.55 6.9 4 0.04 0.9 0.36 C lit
+    tri 6.02 7.7 -5 6.02 7.7 1.6 6.02 11.4 -1.7 A:0.82
+    quad 6.4 7.6 -5 -5 7.6 -5 -5 11.7 -1.7 6.4 11.7 -1.7 B
+    quad 6.4 11.7 -1.7 -5 11.7 -1.7 -5 7.6 1.6 6.4 7.6 1.6 B
+    tube 6.45 7.7 -4.86 6.45 11.7 -1.7 0.13 4 F6F2E6
+    tube 6.45 11.7 -1.7 6.45 7.65 1.6 0.13 4 F6F2E6
+    box 6.06 9 -1.7 0.04 0.55 0.55 C lit
+    hip -0.5 7.6 3.3 4.6 1.6 2.2 0.1 B
+
+shape FL_STK_WAREHOUSE
+    # Stockton: a waterfront warehouse of the river port: red brick, a row of arched loading windows and a long low gable with a painted board.
+    box 0 4 0 6 4 5 A
+    box 6.04 5.7 -3.6 0.04 0.9 0.6 3A4248 glass
+    arch 6.08 6.6 -3.6 1.25 0.6 0.14 6 D8C8A8
+    box 6.09 4.74 -3.6 0.09 0.08 0.8 D8C8A8
+    box 6.04 5.7 -1.2 0.04 0.9 0.6 3A4248 glass
+    arch 6.08 6.6 -1.2 1.25 0.6 0.14 6 D8C8A8
+    box 6.09 4.74 -1.2 0.09 0.08 0.8 D8C8A8
+    box 6.04 5.7 1.2 0.04 0.9 0.6 3A4248 glass
+    arch 6.08 6.6 1.2 1.25 0.6 0.14 6 D8C8A8
+    box 6.09 4.74 1.2 0.09 0.08 0.8 D8C8A8
+    box 6.04 5.7 3.6 0.04 0.9 0.6 3A4248 glass
+    arch 6.08 6.6 3.6 1.25 0.6 0.14 6 D8C8A8
+    box 6.09 4.74 3.6 0.09 0.08 0.8 D8C8A8
+    box 6.02 7.6 0 0.12 0.12 5 A:0.8
+    tri 6 8 -5 6 8 5 6 10.4 0 A
+    quad 6.2 8 -5 -6 8 -5 -6 10.5 0 6.2 10.5 0 B
+    quad 6.2 10.5 0 -6 10.5 0 -6 8 5 6.2 8 5 B
+    box 6.06 8.55 0 0.04 0.4 2.6 F0E8D0
+    text 6.12 8.55 0 0.55 3A2A22 PACKING CO
+
+shape FL_STK_BURNS_TOWER
+    # Stockton: the university's brick tower built round a water tank: buttressed shaft, pale stone tracery under the crown and a thin spire.
+    box 0 3 0 5.5 3 5.5 9A4A36
+    box 0 6.5 0 5.8 0.5 5.8 E4DAC4
+    box 0 22.5 0 4.2 15.5 4.2 9A4A36
+    tbox -4.4 7 -4.4 0.9 0.9 -4.4 40 -4.4 0.6 0.6 9A4A36
+    spire -4.4 46.5 -4.4 0.75 4 6 E4DAC4
+    box -4.4 43.25 -4.4 0.7 3.25 0.7 E4DAC4
+    tbox -4.4 7 4.4 0.9 0.9 -4.4 40 4.4 0.6 0.6 9A4A36
+    spire -4.4 46.5 4.4 0.75 4 6 E4DAC4
+    box -4.4 43.25 4.4 0.7 3.25 0.7 E4DAC4
+    tbox 4.4 7 -4.4 0.9 0.9 4.4 40 -4.4 0.6 0.6 9A4A36
+    spire 4.4 46.5 -4.4 0.75 4 6 E4DAC4
+    box 4.4 43.25 -4.4 0.7 3.25 0.7 E4DAC4
+    tbox 4.4 7 4.4 0.9 0.9 4.4 40 4.4 0.6 0.6 9A4A36
+    spire 4.4 46.5 4.4 0.75 4 6 E4DAC4
+    box 4.4 43.25 4.4 0.7 3.25 0.7 E4DAC4
+    box 4.25 22 -1.6 0.05 12 0.32 C lit
+    box -4.25 22 -1.6 0.05 12 0.32 C lit
+    box 4.25 22 0 0.05 12 0.32 C lit
+    box -4.25 22 0 0.05 12 0.32 C lit
+    box 4.25 22 1.6 0.05 12 0.32 C lit
+    box -4.25 22 1.6 0.05 12 0.32 C lit
+    box 0 38.5 0 4.6 0.5 4.6 E4DAC4
+    box 0 42.5 0 4.6 3.5 4.6 9A4A36
+    box 4.65 42 -2.2 0.05 2.2 0.7 3A3430
+    arch 4.72 44.2 -2.2 1.5 0.8 0.14 6 E4DAC4
+    box 4.65 42 0 0.05 2.2 0.7 3A3430
+    arch 4.72 44.2 0 1.5 0.8 0.14 6 E4DAC4
+    box 4.65 42 2.2 0.05 2.2 0.7 3A3430
+    arch 4.72 44.2 2.2 1.5 0.8 0.14 6 E4DAC4
+    box 0 46.5 0 5 0.5 5 E4DAC4
+    merlons -5 47 5 5 47 5 0.45 E4DAC4
+    merlons 5 47 -5 5 47 5 0.45 E4DAC4
+    merlons -5 47 -5 5 47 -5 0.45 E4DAC4
+    cyl 0 47 0 2.4 0.15 7.5 8 6A7A72
+    cyl 0 54.5 0 0.1 0.1 4 4 3A3A3A
+
+shape FL_STK_MOVIE_PALACE
+    # Stockton: the Spanish revival movie palace: a tall stucco front with a tiled, arched gable, an upright sign and a canopy edged with lamps.
+    box -2 8 0 8 8 11 E8D4AC
+    box -2 16.3 0 8.3 0.3 11.3 A8503A
+    box 4.7 19.3 0 1.7 2.7 5 E8D4AC
+    tri 6.42 22 -5.4 6.42 22 5.4 6.42 25 0 E8D4AC
+    tube 6.5 22 -5.6 6.5 25.2 0 0.35 5 A8503A
+    tube 6.5 25.2 0 6.5 22 5.6 0.35 5 A8503A
+    box 6.45 18.6 -3 0.05 1.4 0.9 C lit
+    arch 6.55 20 -3 1.9 0.9 0.2 8 F6EEDA
+    box 6.45 18.6 0 0.05 1.4 0.9 C lit
+    arch 6.55 20 0 1.9 0.9 0.2 8 F6EEDA
+    box 6.45 18.6 3 0.05 1.4 0.9 C lit
+    arch 6.55 20 3 1.9 0.9 0.2 8 F6EEDA
+    box 6.05 10.5 -8.5 0.05 2.4 0.8 C lit
+    arch 6.15 12.9 -8.5 1.8 0.9 0.2 8 F6EEDA
+    box 6.05 10.5 -5.5 0.05 2.4 0.8 C lit
+    arch 6.15 12.9 -5.5 1.8 0.9 0.2 8 F6EEDA
+    box 6.05 10.5 5.5 0.05 2.4 0.8 C lit
+    arch 6.15 12.9 5.5 1.8 0.9 0.2 8 F6EEDA
+    box 6.05 10.5 8.5 0.05 2.4 0.8 C lit
+    arch 6.15 12.9 8.5 1.8 0.9 0.2 8 F6EEDA
+    box 7.5 5.2 0 1.5 0.6 7 8A2A24
+    repeat 14 0 0 1
+    box 9.1 4.7 -6.5 0.08 0.1 0.1 FFE8A0 glow
+    text 9.08 5.25 0 0.75 FFF0C0 NOW SHOWING glow
+    box 7.7 13 0 0.3 6 0.45 8A2A24
+    text 8.05 17.6 0 1.2 FFE070 T glow
+    text 8.05 16.05 0 1.2 FFE070 H glow
+    text 8.05 14.5 0 1.2 FFE070 E glow
+    text 8.05 12.95 0 1.2 FFE070 A glow
+    text 8.05 11.4 0 1.2 FFE070 T glow
+    text 8.05 9.85 0 1.2 FFE070 R glow
+    text 8.05 8.3 0 1.2 FFE070 E glow
+    cyl 2 16.6 -10 1.4 1.4 3 8 E8D4AC
+    dome 2 19.6 -10 1.5 1.4 A8503A
+    cyl 2 16.6 10 1.4 1.4 3 8 E8D4AC
+    dome 2 19.6 10 1.5 1.4 A8503A
+
+shape FL_STK_PORT_SHIP
+    # Stockton: an ocean freighter at the inland port's elevator: dark hull, red waterline, the white bridge aft, hatches, and the pale round silos with their loading gallery behind.
+    hull 2 -5 0 4.6 27 2 -2 0 5.2 29 8A2A22
+    hull 2 -2 0 5.2 29 2 3.5 0 5.8 32 23323E
+    box 2 4.05 -10 3.5 0.55 3 8A5A32
+    box 2 4.05 -1 3.5 0.55 3 8A5A32
+    box 2 4.05 8 3.5 0.55 3 8A5A32
+    box 2 4.05 17 3.5 0.55 3 8A5A32
+    box 2 6.25 -21.5 3.8 2.75 3.5 F0EEE8
+    box 2 9.22 -21.5 4.4 0.22 4.1 D8D4CC
+    box 2 11 -21.5 2.5 1.5 2.5 F0EEE8
+    casements 5.8 4.4 -25 0 1 7 4 4 2 0.8 1 3A4248 lit 0.5
+    cyl 0 12.5 -23 1 0.9 3.2 10 D86A2A
+    cyl 2 4 -5.5 0.45 0.35 8 6 D8C040
+    tube 2 12 -5.5 2 9 1.5 0.22 4 D8C040
+    cyl 2 4 12.5 0.45 0.35 8 6 D8C040
+    tube 2 12 12.5 2 9 19.5 0.22 4 D8C040
+    cyl -13 0 -16 3.9 3.9 24 14 D8D4C8
+    cyl -13 24 -16 4 0.4 1.8 14 A8A49A
+    cyl -13 0 -8 3.9 3.9 24 14 D8D4C8
+    cyl -13 24 -8 4 0.4 1.8 14 A8A49A
+    cyl -13 0 0 3.9 3.9 24 14 D8D4C8
+    cyl -13 24 0 4 0.4 1.8 14 A8A49A
+    cyl -13 0 8 3.9 3.9 24 14 D8D4C8
+    cyl -13 24 8 4 0.4 1.8 14 A8A49A
+    cyl -13 0 16 3.9 3.9 24 14 D8D4C8
+    cyl -13 24 16 4 0.4 1.8 14 A8A49A
+    box -13 27.1 0 2 1.5 18 B8B4A8
+    box -13 28.9 0.1 2.5 0.3 18.4 8A4A32
+    box -12.5 17 -20.8 2.5 17 2.2 C8C4B8
+    casements -10 6 -22.5 0 1 3.5 26 1 6 1.2 1.4 5A6268 lit 0.2
+    tube -11 27 8 -1 14 8 0.6 6 8A8E92
+
+shape FL_STK_CHERRY_STALL
+    # Stockton: a Delta cherry stall at the kerb: a plank table of dark red fruit in baskets and a hand-painted board.
+    home place:STOCKTON | 0.008 2 4 | town stand spring summer
+    box 0 0.85 0 0.45 0.04 1.2 B8905A
+    box -0.35 0.42 -1.05 0.05 0.42 0.05 8A6438
+    box 0.35 0.42 -1.05 0.05 0.42 0.05 8A6438
+    box -0.35 0.42 1.05 0.05 0.42 0.05 8A6438
+    box 0.35 0.42 1.05 0.05 0.42 0.05 8A6438
+    cyl 0 0.89 -0.75 0.24 0.3 0.2 8 A87840
+    dome 0 1.08 -0.75 0.27 0.14 7A1420
+    cyl 0 0.89 0 0.24 0.3 0.2 8 A87840
+    dome 0 1.08 0 0.27 0.14 7A1420
+    cyl 0 0.89 0.75 0.24 0.3 0.2 8 A87840
+    dome 0 1.08 0.75 0.27 0.14 7A1420
+    box -0.42 1.6 0 0.03 0.28 0.9 F2EAD4
+    text -0.36 1.6 0 0.3 8A1A26 CHERRIES
+    cyl -0.42 0.85 -0.8 0.03 0.03 0.5 4 8A6438
+    cyl -0.42 0.85 0.8 0.03 0.03 0.5 4 8A6438
+
+shape FL_STK_HOUSEBOAT
+    # Stockton: a Delta houseboat: a flat pontoon hull, a white cabin with wide windows and a rail round the sun deck.
+    hull 0 -0.5 0 1.6 4.4 0 0.6 0 1.9 4.8 E8E8E4
+    box 0 1.6 -0.6 1.7 1 3 F4F2EC
+    casements 1.7 1.2 -3.4 0 1 5.6 1 4 1 1.1 0.9 3A5A6A lit 0.4
+    box 0 0.98 -0.6 1.72 0.08 3.02 2A6A9A
+    box 0 2.67 -0.6 1.85 0.07 3.2 C8C4B8
+    railing 1.8 2.75 -3.7 0 1 6.2 0.7 D8D8D8 10
+    railing -1.8 2.75 -3.7 0 1 6.2 0.7 D8D8D8 10
+
+shape FL_FRS_VALLEY_BLOCK
+    # Fresno: a low stucco block of the hot valley: a deep flat metal canopy on tie rods over the walk and a tiled cap on the parapet.
+    box 0 3.3 0 6 3.3 5 A
+    box 7 4.42 0 1 0.12 5 B
+    tube 6.05 6.3 -4.5 7.8 4.55 -4.5 0.05 4 6A6A68
+    tube 6.05 6.3 -1.5 7.8 4.55 -1.5 0.05 4 6A6A68
+    tube 6.05 6.3 1.5 7.8 4.55 1.5 0.05 4 6A6A68
+    tube 6.05 6.3 4.5 7.8 4.55 4.5 0.05 4 6A6A68
+    box 6.04 5.65 0 0.04 0.45 3.6 F0E6D0
+    box 5.9 6.85 0 0.2 0.25 5 A
+    box 5.92 7.17 0 0.26 0.07 5 B
+    box -0.15 6.65 0 5.85 0.05 5 6A625A
+    quad 6.5 7 -5 5.6 7.9 -5 5.6 7.9 5 6.5 7 5 A85434
+    box -1.75 7.3 -2.1 1.25 0.6 0.9 B8BCC0
+    box -1.75 7.3 3.1 1.25 0.6 0.9 B8BCC0
+
+shape FL_FRS_DECO
+    # Fresno: a streamline front of the Tower District: pale stucco, ribbon windows, three speed lines, a stepped fin and a line of neon.
+    box 0 4.2 0 6 4.2 5 A
+    box 6.03 5.95 0 0.02 0.75 4.4 3A5258 glass
+    repeat 7 0 0 1.45
+    box 6.07 5.95 -4.35 0.03 0.75 0.05 F0ECE0
+    box 6 7.2 0 0.1 0.06 5 B
+    box 6 7.55 0 0.1 0.06 5 B
+    box 6 7.9 0 0.1 0.06 5 B
+    cyl 5.6 4.3 4.4 0.55 0.55 5.4 10 A
+    box 6.05 9.8 0 0.45 1.4 0.35 B
+    box 5.97 9.3 -0.73 0.38 0.9 0.17 B
+    box 5.97 9.3 0.73 0.38 0.9 0.17 B
+    box 6.52 9.8 0 0.02 1.3 0.07 40E8D0 glow
+    box 6.06 4.55 0 0.16 0.1 5 F0ECE0
+    box 6.22 4.75 0 0.02 0.05 5 F060A0 glow
+    box 5.9 8.6 0 0.2 0.2 5 A
+    box 5.92 8.87 0 0.26 0.07 5 F0ECE0
+    box -0.15 8.45 0 5.85 0.05 5 6A625A
+
+shape FL_FRS_PACKHOUSE
+    # Fresno: a fruit and raisin packing house: corrugated sheds under a bowed roof, a high band of small panes and a painted name board.
+    box 0 3.4 0 6 3.4 5 A
+    repeat 20 0 0 0.5
+    box 6.02 5.6 -4.75 0.02 1.2 0.05 A:0.85
+    quad 6.2 6.8 -5 -6 6.8 -5 -6 7.74 -4 6.2 7.74 -4 B
+    quad 6 6.8 -5 6 6.8 -4 6 7.74 -4 6 6.8 -5 A:0.92
+    quad 6.2 7.74 -4 -6 7.74 -4 -6 8.46 -3 6.2 8.46 -3 B
+    quad 6 6.8 -4 6 6.8 -3 6 8.46 -3 6 7.74 -4 A:0.92
+    quad 6.2 8.46 -3 -6 8.46 -3 -6 8.98 -2 6.2 8.98 -2 B
+    quad 6 6.8 -3 6 6.8 -2 6 8.98 -2 6 8.46 -3 A:0.92
+    quad 6.2 8.98 -2 -6 8.98 -2 -6 9.3 -1 6.2 9.3 -1 B
+    quad 6 6.8 -2 6 6.8 -1 6 9.3 -1 6 8.98 -2 A:0.92
+    quad 6.2 9.3 -1 -6 9.3 -1 -6 9.4 0 6.2 9.4 0 B
+    quad 6 6.8 -1 6 6.8 0 6 9.4 0 6 9.3 -1 A:0.92
+    quad 6.2 9.4 0 -6 9.4 0 -6 9.3 1 6.2 9.3 1 B
+    quad 6 6.8 0 6 6.8 1 6 9.3 1 6 9.4 0 A:0.92
+    quad 6.2 9.3 1 -6 9.3 1 -6 8.98 2 6.2 8.98 2 B
+    quad 6 6.8 1 6 6.8 2 6 8.98 2 6 9.3 1 A:0.92
+    quad 6.2 8.98 2 -6 8.98 2 -6 8.46 3 6.2 8.46 3 B
+    quad 6 6.8 2 6 6.8 3 6 8.46 3 6 8.98 2 A:0.92
+    quad 6.2 8.46 3 -6 8.46 3 -6 7.74 4 6.2 7.74 4 B
+    quad 6 6.8 3 6 6.8 4 6 7.74 4 6 8.46 3 A:0.92
+    quad 6.2 7.74 4 -6 7.74 4 -6 6.8 5 6.2 6.8 5 B
+    quad 6 6.8 4 6 6.8 5 6 6.8 5 6 7.74 4 A:0.92
+    casements 6 4.6 -4.5 0 1 9 0.9 7 1 0.8 0.7 3A4248 lit 0.2
+    box 6.05 7.5 0 0.04 0.5 2.8 F4EAC8
+    text 6.12 7.5 0 0.65 7A2A1E RAISINS
+
+shape FL_FRS_WATER_TOWER
+    # Fresno: the old red brick water tower: a buttressed round shaft, a wider corbelled tank storey with arched openings and a steep slate cone.
+    cyl 0 0 0 5.6 5.4 2.2 16 8A8074
+    cyl 0 2.2 0 4.9 4.4 17 16 A2482E
+    ring 8 4.6 0.39
+    tbox 0 2.2 0 0.55 0.55 -0.45 17 0 0.3 0.3 A2482E
+    ring 4 4.55 0
+    box 0 7 0 0.12 1 0.4 2E2620
+    ring 4 4.55 0
+    box 0 12.5 0 0.12 1 0.4 2E2620
+    box 4.95 3.9 0 0.1 1.7 1 4A2E1E
+    cyl 0 19.2 0 4.6 5.6 1.4 16 D8C8A4
+    cyl 0 20.6 0 5.4 5.4 6 16 A2482E
+    ring 12 5.42 0
+    box 0 23.4 0 0.1 1.7 0.6 C lit
+    ring 12 5.45 0
+    arch 0 25.1 0 1.3 0.7 0.16 6 D8C8A4
+    cyl 0 26.6 0 5.9 5.9 0.7 16 D8C8A4
+    cyl 0 27.3 0 5.8 1 6.2 16 4A5258
+    cyl 0 33.5 0 1.2 1.2 2 8 A2482E
+    spire 0 35.5 0 1.6 2.6 8 4A5258
+
+shape FL_FRS_TOWER_THEATRE
+    # Fresno: the neon theatre of the Tower District: a streamline block with a slender concrete tower ringed in neon and topped by a spiked orb of light.
+    box -2.5 5.5 0 7.5 5.5 10 E8DCC4
+    box -2.5 11.3 0 7.7 0.3 10.2 B85A44
+    box 6.5 5 0 1.5 0.6 7 2A3A4A
+    text 8.05 5 0 0.8 FFE880 NOW SHOWING glow
+    box 5.06 7.5 -6 0.04 0.12 3.6 40D0E0 glow
+    box 5.06 7.5 6 0.04 0.12 3.6 40D0E0 glow
+    box 5.06 8.3 -6 0.04 0.12 3.6 40D0E0 glow
+    box 5.06 8.3 6 0.04 0.12 3.6 40D0E0 glow
+    box 5.06 9.1 -6 0.04 0.12 3.6 40D0E0 glow
+    box 5.06 9.1 6 0.04 0.12 3.6 40D0E0 glow
+    box 4.7 8 0 1.7 8 2.2 E8DCC4
+    tbox 4.5 16 0 1.3 1.3 4.5 29 0 0.7 0.7 E8DCC4
+    tube 6.55 6 -1.4 5.3 29 -0.55 0.1 4 F04890 glow
+    tube 6.55 6 1.4 5.3 29 0.55 0.1 4 F04890 glow
+    halo 4.5 18 0 1.6 0.09 10 40E0E8 glow
+    halo 4.5 21 0 1.42 0.09 10 40E0E8 glow
+    halo 4.5 24 0 1.24 0.09 10 40E0E8 glow
+    halo 4.5 27 0 1.06 0.09 10 40E0E8 glow
+    blob 4.5 31 0 1.3 1.3 1.3 FFD050 glow
+    tube 4.5 31 0 7.5 31 0 0.08 3 F0E8D0
+    tube 4.5 31 0 1.5 31 0 0.08 3 F0E8D0
+    tube 4.5 31 0 4.5 34 0 0.08 3 F0E8D0
+    tube 4.5 31 0 4.5 31 3 0.08 3 F0E8D0
+    tube 4.5 31 0 4.5 31 -3 0.08 3 F0E8D0
+    tube 4.5 31 0 6.3 32.8 1.8 0.08 3 F0E8D0
+    tube 4.5 31 0 6.3 32.8 -1.8 0.08 3 F0E8D0
+    tube 4.5 31 0 6.3 29.2 1.8 0.08 3 F0E8D0
+    tube 4.5 31 0 6.3 29.2 -1.8 0.08 3 F0E8D0
+    tube 4.5 31 0 2.7 32.8 1.8 0.08 3 F0E8D0
+    tube 4.5 31 0 2.7 32.8 -1.8 0.08 3 F0E8D0
+    casements 5 1 -10 0 1 7 3 3 1 1.4 2.2 B85A44 lit 0.6
+    casements 5 1 3 0 1 7 3 3 1 1.4 2.2 B85A44 lit 0.6
+
+shape FL_FRS_TERRACOTTA_TOWER
+    # Fresno: the 1925 office tower: a two-storey stone base, a plain shaft of windows, an ornamented terracotta crown and a mast with a beacon.
+    box 0 4.5 0 8 4.5 9 F0E6CC
+    casements 8 4.6 -9 0 1 18 3.6 7 1 1.7 3.2 6A5A48 lit 0.5 head B89A6A
+    box 0 9.5 0 8.5 0.5 9.5 F0E6CC
+    box 0 30 0 6.5 20 7.5 D8C49C
+    casements 6.5 11 -7.5 0 1 15 38 6 11 1.3 2.1 F0E6CC lit 0.3
+    box 6.65 31 -7.5 0.25 21 0.35 F0E6CC
+    box 6.65 31 -2.5 0.25 21 0.35 F0E6CC
+    box 6.65 31 2.5 0.25 21 0.35 F0E6CC
+    box 6.65 31 7.5 0.25 21 0.35 F0E6CC
+    box 0 50.5 0 7.2 0.5 8.2 F0E6CC
+    box 0 54 0 6.5 3 7.5 D8C49C
+    box 6.55 54 -5 0.05 2 0.7 C lit
+    arch 6.65 56 -5 1.4 0.7 0.2 6 F0E6CC
+    box 6.55 54 -2.5 0.05 2 0.7 C lit
+    arch 6.65 56 -2.5 1.4 0.7 0.2 6 F0E6CC
+    box 6.55 54 0 0.05 2 0.7 C lit
+    arch 6.65 56 0 1.4 0.7 0.2 6 F0E6CC
+    box 6.55 54 2.5 0.05 2 0.7 C lit
+    arch 6.65 56 2.5 1.4 0.7 0.2 6 F0E6CC
+    box 6.55 54 5 0.05 2 0.7 C lit
+    arch 6.65 56 5 1.4 0.7 0.2 6 F0E6CC
+    box 0 57.8 0 7.6 0.8 8.6 B8784E
+    merlons 7.2 58.6 -8.4 7.2 58.6 8.4 0.35 F0E6CC
+    box 0 60.3 0 3 1.7 3.5 D8C49C
+    hip 0 62 0 3.2 3.7 2.5 0.2 B8603E
+    cyl 0 64.5 0 0.25 0.15 6 5 8A8A88
+    blob 0 71 0 0.7 0.7 0.7 FFE090 glow
+
+shape FL_FRS_RAISIN_STAND
+    # Fresno: raisins and figs from the valley on a trestle at the kerb, with a paper drying tray propped behind.
+    home place:FRESNO | 0.008 2 4 | town stand summer autumn
+    box 0 0.8 0 0.45 0.04 1.1 A87C4A
+    tube -0.35 0 -0.9 0.35 0.8 -0.9 0.05 4 7A5A38
+    tube 0.35 0 -0.9 -0.35 0.8 -0.9 0.05 4 7A5A38
+    tube -0.35 0 0.9 0.35 0.8 0.9 0.05 4 7A5A38
+    tube 0.35 0 0.9 -0.35 0.8 0.9 0.05 4 7A5A38
+    box 0 0.92 -0.7 0.34 0.08 0.28 D8B880
+    box 0 1.03 -0.7 0.28 0.05 0.22 4A2436
+    box 0 0.92 0 0.34 0.08 0.28 D8B880
+    box 0 1.03 0 0.28 0.05 0.22 6A3A22
+    box 0 0.92 0.7 0.34 0.08 0.28 D8B880
+    box 0 1.03 0.7 0.28 0.05 0.22 5A3A58
+    quad -0.9 0 -1 -0.5 1.5 -1 -0.5 1.5 1 -0.9 0 1 D8C49A
+    repeat 8 0 0 0.24
+    box -0.75 0.45 -0.84 0.03 0.08 0.07 4A2A34
+    repeat 8 0 0 0.24
+    box -0.65 0.85 -0.84 0.03 0.08 0.07 4A2A34
+    repeat 8 0 0 0.24
+    box -0.54 1.25 -0.84 0.03 0.08 0.07 4A2A34
+
+shape FL_DEN_SQUARE
+    # Denver: a brick foursquare: two plain storeys of red or yellow brick, stone lintels, a wide-eaved hipped roof with a dormer in the middle.
+    box 0.5 4.2 0 5.5 4.2 5 A
+    casements 6 5.2 -5 0 1 10 1.9 3 1 1.3 1.9 F0EADA lit 0.45 sill C8B8A0 head C8B8A0
+    box 6.02 4.45 0 0.12 0.14 5 C8B8A0
+    box 0.5 8.53 0 6.1 0.12 5 F0EADA
+    hip 0.5 8.65 0 6 4.6 3.6 0.4 B
+    box 4.3 10.1 0 0.9 0.9 1.3 F0EADA
+    casements 5.22 9.6 -1.2 0 1 2.4 1 2 1 0.8 1 3A3A38 lit 0.45
+    hip 4.3 11 0 1.2 1.5 0.9 0.2 B
+    box -1.55 11.3 -3.4 0.45 1.3 0.4 8A3E2E
+    box -1.55 11.3 3.4 0.45 1.3 0.4 8A3E2E
+
+shape FL_DEN_BUNGALOW
+    # Denver: a red brick bungalow row: one storey and a half under a low front gable with exposed rafter ends and knee braces.
+    box 0 2.7 0 6 2.7 5 A
+    box 6.02 4.4 0 0.12 0.14 5 C8B8A0
+    tri 6 5.4 -5 6 5.4 5 6 8.2 0 E4D8BC
+    casements 6 5.75 -1.8 0 1 3.6 0.9 3 1 0.8 0.9 5A4030 lit 0.45
+    quad 7 5.1 -5 -6 5.1 -5 -6 8.45 0 7 8.45 0 B
+    quad 7 8.45 0 -6 8.45 0 -6 5.1 5 7 5.1 5 B
+    tube 7 5.2 -4.86 7 8.5 0 0.14 4 F0EADA
+    tube 7 8.5 0 7 5.2 4.86 0.14 4 F0EADA
+    box 6.5 5.45 -4.2 0.5 0.1 0.1 5A4030
+    tube 6.02 4.7 -4.2 6.85 5.4 -4.2 0.08 4 5A4030
+    box 6.5 6.87 -1.9 0.5 0.1 0.1 5A4030
+    tube 6.02 6.12 -1.9 6.85 6.82 -1.9 0.08 4 5A4030
+    box 6.5 8.05 0 0.5 0.1 0.1 5A4030
+    tube 6.02 7.3 0 6.85 8 0 0.08 4 5A4030
+    box 6.5 6.87 1.9 0.5 0.1 0.1 5A4030
+    tube 6.02 6.12 1.9 6.85 6.82 1.9 0.08 4 5A4030
+    box 6.5 5.45 4.2 0.5 0.1 0.1 5A4030
+    tube 6.02 4.7 4.2 6.85 5.4 4.2 0.08 4 5A4030
+    box -1.55 7.95 2.8 0.45 1.45 0.4 A85A40
+
+shape FL_DEN_LODO
+    # Denver: a lower-downtown warehouse: four floors of brick on red sandstone, tall arched bays and a heavy corbelled cornice.
+    box 0 7.5 0 6 7.5 5 A
+    box 6.01 4.55 0 0.11 0.35 5 A8583E
+    box 6.03 8.55 -3.75 0.03 3.15 0.82 2E3A42 glass
+    arch 6.07 11.7 -3.75 1.75 0.85 0.2 4 A8583E
+    box 6.09 7.3 -3.75 0.02 0.12 0.84 A8583E
+    box 6.09 9.6 -3.75 0.02 0.12 0.84 A8583E
+    box 6.04 13.4 -4.2 0.03 0.7 0.3 C lit
+    box 6.04 13.4 -3.3 0.03 0.7 0.3 C lit
+    box 6.03 8.9 -2.5 0.12 3.9 0.2 A:0.9
+    box 6.03 8.55 -1.25 0.03 3.15 0.82 2E3A42 glass
+    arch 6.07 11.7 -1.25 1.75 0.85 0.2 4 A8583E
+    box 6.09 7.3 -1.25 0.02 0.12 0.84 A8583E
+    box 6.09 9.6 -1.25 0.02 0.12 0.84 A8583E
+    box 6.04 13.4 -1.7 0.03 0.7 0.3 C lit
+    box 6.04 13.4 -0.8 0.03 0.7 0.3 C lit
+    box 6.03 8.9 0 0.12 3.9 0.2 A:0.9
+    box 6.03 8.55 1.25 0.03 3.15 0.82 2E3A42 glass
+    arch 6.07 11.7 1.25 1.75 0.85 0.2 4 A8583E
+    box 6.09 7.3 1.25 0.02 0.12 0.84 A8583E
+    box 6.09 9.6 1.25 0.02 0.12 0.84 A8583E
+    box 6.04 13.4 0.8 0.03 0.7 0.3 C lit
+    box 6.04 13.4 1.7 0.03 0.7 0.3 C lit
+    box 6.03 8.9 2.5 0.12 3.9 0.2 A:0.9
+    box 6.03 8.55 3.75 0.03 3.15 0.82 2E3A42 glass
+    arch 6.07 11.7 3.75 1.75 0.85 0.2 4 A8583E
+    box 6.09 7.3 3.75 0.02 0.12 0.84 A8583E
+    box 6.09 9.6 3.75 0.02 0.12 0.84 A8583E
+    box 6.04 13.4 3.3 0.03 0.7 0.3 C lit
+    box 6.04 13.4 4.2 0.03 0.7 0.3 C lit
+    box 6.03 8.9 4.9 0.12 3.9 0.1 A:0.9
+    box 6.04 12.8 0 0.14 0.2 5 A8583E
+    box 6.08 14.6 0 0.17 0.25 5 A:0.82
+    repeat 14 0 0 0.7
+    box 6.2 15.05 -4.55 0.18 0.18 0.18 A:0.7
+    box 6.15 15.45 0 0.35 0.25 5 A8583E
+    box -0.1 15.1 0 5.9 0.1 5 6A625A
+
+shape FL_DEN_CLOCK_TOWER
+    # Denver: the old store's clock tower in the manner of a Venetian campanile: cream brick shaft, a clock on every face, an arcaded loggia and a pointed cap.
+    box 0 6 0 6 6 6 DCC8A0
+    box 0 12.5 0 6.5 0.5 6.5 F2E8D0
+    box 0 32.5 0 4.6 19.5 4.6 DCC8A0
+    box 4.65 31 -2.3 0.05 15 0.55 3A4248 glass
+    box -4.65 31 -2.3 0.05 15 0.55 3A4248 glass
+    box 4.65 31 0 0.05 15 0.55 3A4248 glass
+    box -4.65 31 0 0.05 15 0.55 3A4248 glass
+    box 4.65 31 2.3 0.05 15 0.55 3A4248 glass
+    box -4.65 31 2.3 0.05 15 0.55 3A4248 glass
+    repeat 8 0 3.6 0
+    box 4.72 18 0 0.04 0.3 3.4 DCC8A0
+    repeat 8 0 3.6 0
+    box -4.72 18 0 0.04 0.3 3.4 DCC8A0
+    box 0 52.6 0 5.2 0.6 5.2 F2E8D0
+    box 0 57.1 0 4.6 3.9 4.6 DCC8A0
+    box 4.62 57 0 0.05 2.9 2.9 F2E8D0
+    box 4.68 57 0 0.05 2.4 2.4 FFF6DC lit
+    box 4.75 57.8 0 0.04 0.9 0.14 22242A
+    box 4.75 57 0.6 0.04 0.14 0.7 22242A
+    box -4.62 57 0 0.05 2.9 2.9 F2E8D0
+    box -4.68 57 0 0.05 2.4 2.4 FFF6DC lit
+    box -4.75 57.8 0 0.04 0.9 0.14 22242A
+    box -4.75 57 0.6 0.04 0.14 0.7 22242A
+    box 0 57 4.62 2.4 2.4 0.05 FFF6DC lit
+    box 0 57.8 4.71 0.14 0.9 0.04 22242A
+    box 0 57 -4.62 2.4 2.4 0.05 FFF6DC lit
+    box 0 57.8 -4.71 0.14 0.9 0.04 22242A
+    box 0 61.6 0 5.4 0.6 5.4 F2E8D0
+    box 0 66.1 0 3 3.9 3 3A3430
+    cyl -4.3 62.2 4.3 0.4 0.36 6 6 F2E8D0
+    cyl -4.3 62.2 -4.3 0.4 0.36 6 6 F2E8D0
+    cyl -1.45 62.2 4.3 0.4 0.36 6 6 F2E8D0
+    cyl -1.45 62.2 -4.3 0.4 0.36 6 6 F2E8D0
+    cyl 1.45 62.2 4.3 0.4 0.36 6 6 F2E8D0
+    cyl 1.45 62.2 -4.3 0.4 0.36 6 6 F2E8D0
+    cyl 4.3 62.2 4.3 0.4 0.36 6 6 F2E8D0
+    cyl 4.3 62.2 -4.3 0.4 0.36 6 6 F2E8D0
+    cyl 4.3 62.2 -1.45 0.4 0.36 6 6 F2E8D0
+    cyl -4.3 62.2 -1.45 0.4 0.36 6 6 F2E8D0
+    cyl 4.3 62.2 1.45 0.4 0.36 6 6 F2E8D0
+    cyl -4.3 62.2 1.45 0.4 0.36 6 6 F2E8D0
+    box 0 69.3 0 5.2 1.1 5.2 F2E8D0
+    box 0 71.7 0 4 1.3 4 DCC8A0
+    tbox 0 73 0 4.4 4.4 0 84 0 0.6 0.6 8A9A92
+    cyl 0 84 0 0.9 0.9 1.6 8 D8B040
+    spire 0 85.6 0 0.6 4 6 D8B040
+
+shape FL_DEN_CAPITOL
+    # Denver: the grey granite state capitol with its gilded dome.
+    box 0 1.5 0 9 1.5 25 A49C90
+    box -0.5 8 0 7.5 5 24 B4AEA6
+    box -0.5 13.5 0 7.9 0.5 24.4 CCC8C0
+    box -0.5 14.5 0 7 0.5 23.5 7A7670
+    casements 7 4 -23.5 0 1 15 8 5 2 1.3 2.6 CCC8C0 lit 0.4
+    casements 7 4 8.5 0 1 15 8 5 2 1.3 2.6 CCC8C0 lit 0.4
+    box 8.5 3.3 0 1.5 0.3 7.5 CCC8C0
+    cyl 9.3 3.6 -6.3 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -4.5 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -2.7 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -0.9 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 0.9 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 2.7 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 4.5 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 6.3 0.45 0.38 8.6 8 F4F0E6
+    box 8.5 12.9 0 1.5 0.7 7.5 CCC8C0
+    tri 10 13.6 -7.5 10 13.6 7.5 10 17 0 B4AEA6
+    quad 10.2 13.6 -7.8 5 13.6 -7.8 5 17.3 0 10.2 17.3 0 CCC8C0
+    quad 10.2 17.3 0 5 17.3 0 5 13.6 7.8 10.2 13.6 7.8 CCC8C0
+    casements 7.02 4.2 -5.5 0 1 11 7 5 2 1 2.4 CCC8C0 lit 0.5
+    box -0.5 16.5 0 5.5 2.5 6.5 B4AEA6
+    cyl -0.5 19 0 6 6 2 16 CCC8C0
+    cyl -0.5 21 0 4.4 4.4 8 16 B4AEA6
+    at -0.5 0 0
+    ring 16 5.6 0
+    cyl 0 21 0 0.32 0.3 6.6 6 F4F0E6
+    at 0 0 0
+    cyl -0.5 27.6 0 6.1 6.1 1 16 CCC8C0
+    cyl -0.5 28.6 0 4.8 4.8 2.4 16 B4AEA6
+    dome -0.5 31 0 5.2 7.2 E0B030
+    cyl -0.5 38 0 1.3 1.3 3.2 8 CCC8C0
+    dome -0.5 41.2 0 1.4 1.6 E0B030
+    cyl -0.5 42.7 0 0.12 0.12 1.6 5 F0C848
+    blob -0.5 44.6 0 0.55 0.55 0.55 F0C848 shiny
+
+shape FL_DEN_BLUE_BEAR
+    # Denver: the giant blue faceted bear standing on its hind legs, forepaws against the glass wall of the convention hall, peering in.
+    tbox 2 0 -1.6 1.6 0.9 1.8 3.2 -1.52 1.1 0.95 2458C0
+    tbox 1.8 3.2 -1.52 1.1 0.95 1 6 -1.44 1.6 1.2 3470D8
+    tbox 2 0 1.6 1.6 0.9 1.8 3.2 1.52 1.1 0.95 2458C0
+    tbox 1.8 3.2 1.52 1.1 0.95 1 6 1.44 1.6 1.2 3470D8
+    tbox 1.3 5 0 2 2.3 0 8.6 0 2.2 2.6 2458C0
+    tbox 0 8.6 0 2.2 2.6 -1.2 11 0 1.5 1.7 3470D8
+    tbox -1.4 10.4 0 1.4 1.5 -2 13 0 1.2 1.1 2458C0
+    tbox -3.2 11 0 0.9 0.7 -3.6 11.9 0 0.8 0.55 3470D8
+    box -4.45 11.6 0 0.1 0.25 0.3 14285A
+    tbox -1.4 12.8 -0.85 0.35 0.35 -1.4 13.9 -0.98 0.2 0.2 3470D8
+    tube -0.8 9.6 -2.04 -4.7 10.6 -1.61 0.65 6 2458C0
+    box -4.85 10.8 -1.61 0.2 0.7 0.6 3470D8
+    tbox -1.4 12.8 0.85 0.35 0.35 -1.4 13.9 0.98 0.2 0.2 3470D8
+    tube -0.8 9.6 2.04 -4.7 10.6 1.61 0.65 6 2458C0
+    box -4.85 10.8 1.61 0.2 0.7 0.6 3470D8
+    box -5.55 6.75 0 0.45 6.75 9 8AB0C0 glass
+    box -5.04 6.75 -9 0.06 6.75 0.1 D8DCE0
+    box -5.04 6.75 -6 0.06 6.75 0.1 D8DCE0
+    box -5.04 6.75 -3 0.06 6.75 0.1 D8DCE0
+    box -5.04 6.75 0 0.06 6.75 0.1 D8DCE0
+    box -5.04 6.75 3 0.06 6.75 0.1 D8DCE0
+    box -5.04 6.75 6 0.06 6.75 0.1 D8DCE0
+    box -5.04 6.75 9 0.06 6.75 0.1 D8DCE0
+    box -5.04 4.6 0 0.06 0.1 9 D8DCE0
+    box -5.04 9.1 0 0.06 0.1 9 D8DCE0
+    box -5.55 13.9 0 0.75 0.4 9.4 E8E8E4
+
+shape FL_DEN_COLUMBINES
+    # Denver: a kerb planter of blue and white columbines, the state's flower, and a sprig of blue spruce.
+    home place:DENVER | 0.03 1.8 3 | town spring summer
+    box 0 0.28 0 0.4 0.28 1 9A8A78
+    box 0 0.57 0 0.34 0.02 0.94 4A3626
+    cyl 0 0.55 -0.72 0.01 0.01 0.36 3 4E7A44
+    blob 0 0.66 -0.72 0.17 0.1 0.17 5A8A4A
+    cyl 0 0.9 -0.72 0.03 0.15 0.07 5 8A78E8
+    cyl 0 0.95 -0.72 0.02 0.07 0.06 5 F4F2FA
+    blob 0 1 -0.72 0.03 0.03 0.03 F0D040
+    cyl 0 0.55 -0.36 0.01 0.01 0.36 3 4E7A44
+    blob 0 0.66 -0.36 0.17 0.1 0.17 5A8A4A
+    cyl 0 0.9 -0.36 0.03 0.15 0.07 5 6A6AE0
+    cyl 0 0.95 -0.36 0.02 0.07 0.06 5 F4F2FA
+    blob 0 1 -0.36 0.03 0.03 0.03 F0D040
+    cyl 0 0.55 0 0.01 0.01 0.36 3 4E7A44
+    blob 0 0.66 0 0.17 0.1 0.17 5A8A4A
+    cyl 0 0.9 0 0.03 0.15 0.07 5 8A78E8
+    cyl 0 0.95 0 0.02 0.07 0.06 5 F4F2FA
+    blob 0 1 0 0.03 0.03 0.03 F0D040
+    cyl 0 0.55 0.36 0.01 0.01 0.36 3 4E7A44
+    blob 0 0.66 0.36 0.17 0.1 0.17 5A8A4A
+    cyl 0 0.9 0.36 0.03 0.15 0.07 5 6A6AE0
+    cyl 0 0.95 0.36 0.02 0.07 0.06 5 F4F2FA
+    blob 0 1 0.36 0.03 0.03 0.03 F0D040
+    cyl 0 0.55 0.72 0.01 0.01 0.36 3 4E7A44
+    blob 0 0.66 0.72 0.17 0.1 0.17 5A8A4A
+    cyl 0 0.9 0.72 0.03 0.15 0.07 5 8A78E8
+    cyl 0 0.95 0.72 0.02 0.07 0.06 5 F4F2FA
+    blob 0 1 0.72 0.03 0.03 0.03 F0D040
+
+shape FL_SLC_PIONEER
+    # Salt Lake City: a pioneer house of stuccoed adobe: a plain even front under a long gable, a chimney at each end and white-framed windows.
+    box 0.5 3.7 0 5.5 3.7 5 A
+    casements 6 4.8 -5 0 1 10 1.7 3 1 1.1 1.7 F6F4EC lit 0.45 sill F6F4EC head F6F4EC bar
+    box 6.05 7.4 0 0.15 0.14 5 F6F4EC
+    quad 6.4 7.5 -5 0.5 10.4 -5 0.5 10.4 5 6.4 7.5 5 B
+    quad 0.5 10.4 -5 -5.4 7.5 -5 -5.4 7.5 5 0.5 10.4 5 B
+    tri 6 7.4 -5 -5 7.4 -5 0.5 10.35 -5 A
+    tri 6 7.4 5 0.5 10.35 5 -5 7.4 5 A
+    box 0.5 10.9 -4.4 0.5 1.1 0.45 9A4A36
+    box 0.5 12.12 -4.4 0.65 0.12 0.55 8A8278
+    box 0.5 10.9 4.4 0.5 1.1 0.45 9A4A36
+    box 0.5 12.12 4.4 0.65 0.12 0.55 8A8278
+
+shape FL_SLC_AVENUES
+    # Salt Lake City: a narrow-lot Victorian of the Avenues: two steep front gables side by side, painted boards and white bargeboards, under the mountain.
+    box 0.5 3.5 0 5.5 3.5 5 A
+    box 6.05 5.65 -2.5 0.15 1.35 2.45 A
+    casements 6.2 4.9 -4.5 0 1 4 1.6 2 1 0.9 1.6 F6F2E6 lit 0.45 head F6F2E6
+    tri 6.2 7 -5 6.2 7 0 6.2 10.8 -2.5 A
+    quad 6.5 7 -5 -5 7 -5 -5 11 -2.5 6.5 11 -2.5 B
+    quad 6.5 11 -2.5 -5 11 -2.5 -5 7 0.05 6.5 7 0.05 B
+    tube 6.55 7.1 -4.88 6.55 11 -2.5 0.13 4 F6F2E6
+    tube 6.55 11 -2.5 6.55 7.1 0 0.13 4 F6F2E6
+    cyl 6.24 8 -2.5 0.02 0.02 0.02 3 F6F2E6
+    box 6.24 8.4 -2.5 0.04 0.5 0.45 C lit
+    box 6.05 5.65 2.5 0.15 1.35 2.45 A:0.8
+    casements 6.2 4.9 0.5 0 1 4 1.6 2 1 0.9 1.6 F6F2E6 lit 0.45 head F6F2E6
+    tri 6.2 7 0 6.2 7 5 6.2 10.8 2.5 A:0.8
+    quad 6.5 7 -0.05 -5 7 -0.05 -5 11 2.5 6.5 11 2.5 B
+    quad 6.5 11 2.5 -5 11 2.5 -5 7 5 6.5 7 5 B
+    tube 6.55 7.1 0 6.55 11 2.5 0.13 4 F6F2E6
+    tube 6.55 11 2.5 6.55 7.1 4.88 0.13 4 F6F2E6
+    cyl 6.24 8 2.5 0.02 0.02 0.02 3 F6F2E6
+    box 6.24 8.4 2.5 0.04 0.5 0.45 C lit
+    box 6.1 4.45 0 0.2 0.12 5 F6F2E6
+
+shape FL_SLC_SANDSTONE
+    # Salt Lake City: an old downtown business block: a warm sandstone front with a cast-iron upper storey of tall windows and a bracketed cornice with a centre tablet.
+    box 0 6.2 0 6 6.2 5 A
+    box 6.04 4.5 0 0.14 0.25 5 E8E0D0
+    casements 6 5.2 -4.9 0 1 9.8 2.6 5 1 1.1 2.4 E8E0D0 lit 0.45 head E8E0D0
+    box 6.03 8.2 0 0.13 0.14 5 E8E0D0
+    casements 6 8.6 -4.9 0 1 9.8 2.6 5 1 1.1 2.4 E8E0D0 lit 0.45 head E8E0D0
+    box 6.03 11.6 0 0.13 0.14 5 E8E0D0
+    cyl 6.08 4.75 -4.8 0.14 0.12 6.8 6 E8E0D0
+    cyl 6.08 4.75 -2.9 0.14 0.12 6.8 6 E8E0D0
+    cyl 6.08 4.75 -0.95 0.14 0.12 6.8 6 E8E0D0
+    cyl 6.08 4.75 0.95 0.14 0.12 6.8 6 E8E0D0
+    cyl 6.08 4.75 2.9 0.14 0.12 6.8 6 E8E0D0
+    cyl 6.08 4.75 4.8 0.14 0.12 6.8 6 E8E0D0
+    box 6.12 12.25 0 0.33 0.25 5 E8E0D0
+    repeat 11 0 0 0.94
+    box 6.3 11.8 -4.7 0.14 0.22 0.12 B89A70
+    box 6 13.25 0 0.2 0.75 1.8 A
+    tri 6.22 14 -2 6.22 14 2 6.22 15.2 0 E8E0D0
+    box 6.24 13.2 0 0.03 0.45 1 E8E0D0
+    text 6.3 13.2 0 0.5 5A4632 1884
+
+shape FL_SLC_TEMPLE
+    # Salt Lake City: the grey granite temple seen from the street: a long battlemented house between two groups of three pointed towers, the middle east one bearing a golden figure.
+    box 0 12.5 0 8 12.5 18 C6C2BA
+    merlons 8 25 -15 8 25 15 0.4 C6C2BA
+    merlons -8 25 -15 -8 25 15 0.4 C6C2BA
+    box 0 26 0 7 1 17 8A8884
+    box 8.45 13 -12.6 0.45 13 0.45 C6C2BA
+    spire 8.45 26 -12.6 0.55 2.6 4 C6C2BA
+    box 8.45 13 -9 0.45 13 0.45 C6C2BA
+    spire 8.45 26 -9 0.55 2.6 4 C6C2BA
+    box 8.45 13 -5.4 0.45 13 0.45 C6C2BA
+    spire 8.45 26 -5.4 0.55 2.6 4 C6C2BA
+    box 8.45 13 -1.8 0.45 13 0.45 C6C2BA
+    spire 8.45 26 -1.8 0.55 2.6 4 C6C2BA
+    box 8.45 13 1.8 0.45 13 0.45 C6C2BA
+    spire 8.45 26 1.8 0.55 2.6 4 C6C2BA
+    box 8.45 13 5.4 0.45 13 0.45 C6C2BA
+    spire 8.45 26 5.4 0.55 2.6 4 C6C2BA
+    box 8.45 13 9 0.45 13 0.45 C6C2BA
+    spire 8.45 26 9 0.55 2.6 4 C6C2BA
+    box 8.45 13 12.6 0.45 13 0.45 C6C2BA
+    spire 8.45 26 12.6 0.55 2.6 4 C6C2BA
+    box 8.06 9 -10.8 0.06 4.6 0.75 C lit
+    arch 8.12 13.6 -10.8 1.6 0.9 0.16 6 E8E6E0
+    cyl 8.05 18 -10.8 0.9 0.9 0.05 8 E8E6E0
+    box 8.1 20.9 -10.8 0.04 0.75 0.75 3A4248
+    box 8.06 9 -7.2 0.06 4.6 0.75 C lit
+    arch 8.12 13.6 -7.2 1.6 0.9 0.16 6 E8E6E0
+    cyl 8.05 18 -7.2 0.9 0.9 0.05 8 E8E6E0
+    box 8.1 20.9 -7.2 0.04 0.75 0.75 3A4248
+    box 8.06 9 -3.6 0.06 4.6 0.75 C lit
+    arch 8.12 13.6 -3.6 1.6 0.9 0.16 6 E8E6E0
+    cyl 8.05 18 -3.6 0.9 0.9 0.05 8 E8E6E0
+    box 8.1 20.9 -3.6 0.04 0.75 0.75 3A4248
+    box 8.06 9 0 0.06 4.6 0.75 C lit
+    arch 8.12 13.6 0 1.6 0.9 0.16 6 E8E6E0
+    cyl 8.05 18 0 0.9 0.9 0.05 8 E8E6E0
+    box 8.1 20.9 0 0.04 0.75 0.75 3A4248
+    box 8.06 9 3.6 0.06 4.6 0.75 C lit
+    arch 8.12 13.6 3.6 1.6 0.9 0.16 6 E8E6E0
+    cyl 8.05 18 3.6 0.9 0.9 0.05 8 E8E6E0
+    box 8.1 20.9 3.6 0.04 0.75 0.75 3A4248
+    box 8.06 9 7.2 0.06 4.6 0.75 C lit
+    arch 8.12 13.6 7.2 1.6 0.9 0.16 6 E8E6E0
+    cyl 8.05 18 7.2 0.9 0.9 0.05 8 E8E6E0
+    box 8.1 20.9 7.2 0.04 0.75 0.75 3A4248
+    box 8.06 9 10.8 0.06 4.6 0.75 C lit
+    arch 8.12 13.6 10.8 1.6 0.9 0.16 6 E8E6E0
+    cyl 8.05 18 10.8 0.9 0.9 0.05 8 E8E6E0
+    box 8.1 20.9 10.8 0.04 0.75 0.75 3A4248
+    box 0 17.98 18 3.6 17.98 3.6 C6C2BA
+    box 0 36.54 18 4.14 0.58 4.14 E8E6E0
+    cyl 0 37.12 18 3.42 2.88 6.96 8 C6C2BA
+    spire -3.06 35.96 14.94 0.79 6.38 4 C6C2BA
+    spire -3.06 35.96 21.06 0.79 6.38 4 C6C2BA
+    spire 3.06 35.96 14.94 0.79 6.38 4 C6C2BA
+    spire 3.06 35.96 21.06 0.79 6.38 4 C6C2BA
+    cyl 0 44.08 18 2.88 0.12 13.92 8 C6C2BA
+    casements 3.6 17.4 15.12 0 1 5.76 17.4 1 3 2.16 3.48 E8E6E0 lit 0.5
+    box -7 15.5 18 2.7 15.5 2.7 C6C2BA
+    box -7 31.5 18 3.11 0.5 3.11 E8E6E0
+    cyl -7 32 18 2.56 2.16 6 8 C6C2BA
+    spire -9.29 31 15.71 0.59 5.5 4 C6C2BA
+    spire -9.29 31 20.3 0.59 5.5 4 C6C2BA
+    spire -4.71 31 15.71 0.59 5.5 4 C6C2BA
+    spire -4.71 31 20.3 0.59 5.5 4 C6C2BA
+    cyl -7 38 18 2.16 0.12 12 8 C6C2BA
+    casements -4.3 15 15.84 0 1 4.32 15 1 3 1.62 3 E8E6E0 lit 0.5
+    box 7 15.5 18 2.7 15.5 2.7 C6C2BA
+    box 7 31.5 18 3.11 0.5 3.11 E8E6E0
+    cyl 7 32 18 2.56 2.16 6 8 C6C2BA
+    spire 4.71 31 15.71 0.59 5.5 4 C6C2BA
+    spire 4.71 31 20.3 0.59 5.5 4 C6C2BA
+    spire 9.29 31 15.71 0.59 5.5 4 C6C2BA
+    spire 9.29 31 20.3 0.59 5.5 4 C6C2BA
+    cyl 7 38 18 2.16 0.12 12 8 C6C2BA
+    casements 9.7 15 15.84 0 1 4.32 15 1 3 1.62 3 E8E6E0 lit 0.5
+    box 0 16.74 -18 3.6 16.74 3.6 C6C2BA
+    box 0 34.02 -18 4.14 0.54 4.14 E8E6E0
+    cyl 0 34.56 -18 3.42 2.88 6.48 8 C6C2BA
+    spire -3.06 33.48 -21.06 0.79 5.94 4 C6C2BA
+    spire -3.06 33.48 -14.94 0.79 5.94 4 C6C2BA
+    spire 3.06 33.48 -21.06 0.79 5.94 4 C6C2BA
+    spire 3.06 33.48 -14.94 0.79 5.94 4 C6C2BA
+    cyl 0 41.04 -18 2.88 0.12 12.96 8 C6C2BA
+    casements 3.6 16.2 -20.88 0 1 5.76 16.2 1 3 2.16 3.24 E8E6E0 lit 0.5
+    box -7 14.57 -18 2.7 14.57 2.7 C6C2BA
+    box -7 29.61 -18 3.11 0.47 3.11 E8E6E0
+    cyl -7 30.08 -18 2.56 2.16 5.64 8 C6C2BA
+    spire -9.29 29.14 -20.3 0.59 5.17 4 C6C2BA
+    spire -9.29 29.14 -15.71 0.59 5.17 4 C6C2BA
+    spire -4.71 29.14 -20.3 0.59 5.17 4 C6C2BA
+    spire -4.71 29.14 -15.71 0.59 5.17 4 C6C2BA
+    cyl -7 35.72 -18 2.16 0.12 11.28 8 C6C2BA
+    casements -4.3 14.1 -20.16 0 1 4.32 14.1 1 3 1.62 2.82 E8E6E0 lit 0.5
+    box 7 14.57 -18 2.7 14.57 2.7 C6C2BA
+    box 7 29.61 -18 3.11 0.47 3.11 E8E6E0
+    cyl 7 30.08 -18 2.56 2.16 5.64 8 C6C2BA
+    spire 4.71 29.14 -20.3 0.59 5.17 4 C6C2BA
+    spire 4.71 29.14 -15.71 0.59 5.17 4 C6C2BA
+    spire 9.29 29.14 -20.3 0.59 5.17 4 C6C2BA
+    spire 9.29 29.14 -15.71 0.59 5.17 4 C6C2BA
+    cyl 7 35.72 -18 2.16 0.12 11.28 8 C6C2BA
+    casements 9.7 14.1 -20.16 0 1 4.32 14.1 1 3 1.62 2.82 E8E6E0 lit 0.5
+    blob 0 58.6 18 0.45 0.45 0.45 E8C050 shiny
+    tbox 0 58.8 18 0.45 0.35 0 61.6 18 0.2 0.2 E8C050 shiny
+    blob 0 62 18 0.32 0.36 0.32 E8C050 shiny
+    tube 0 61 18.2 2 61.6 18.4 0.12 4 E8C050 shiny
+
+shape FL_SLC_CAPITOL
+    # Salt Lake City: the granite capitol on its bench: a very long colonnade across the whole front and a copper-crowned dome.
+    box 0 1.5 0 9 1.5 31 A49C90
+    box -0.5 8 0 7.5 5 30 CEC8BC
+    box -0.5 13.5 0 7.9 0.5 30.4 E0DCD2
+    box -0.5 14.5 0 7 0.5 29.5 8A8078
+    casements 7 4 -29.5 0 1 21 8 5 2 1.3 2.6 E0DCD2 lit 0.4
+    casements 7 4 8.5 0 1 21 8 5 2 1.3 2.6 E0DCD2 lit 0.4
+    box 8.5 3.3 0 1.5 0.3 7.5 E0DCD2
+    cyl 9.3 3.6 -6.3 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -4.5 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -2.7 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -0.9 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 0.9 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 2.7 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 4.5 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 6.3 0.45 0.38 8.6 8 F4F0E6
+    box 8.5 12.9 0 1.5 0.7 7.5 E0DCD2
+    tri 10 13.6 -7.5 10 13.6 7.5 10 17 0 CEC8BC
+    quad 10.2 13.6 -7.8 5 13.6 -7.8 5 17.3 0 10.2 17.3 0 E0DCD2
+    quad 10.2 17.3 0 5 17.3 0 5 13.6 7.8 10.2 13.6 7.8 E0DCD2
+    casements 7.02 4.2 -5.5 0 1 11 7 5 2 1 2.4 E0DCD2 lit 0.5
+    box -0.5 16.5 0 5.5 2.5 6.5 CEC8BC
+    cyl -0.5 19 0 6 6 2 16 E0DCD2
+    cyl -0.5 21 0 4.4 4.4 8 16 CEC8BC
+    at -0.5 0 0
+    ring 16 5.6 0
+    cyl 0 21 0 0.32 0.3 6.6 6 F4F0E6
+    at 0 0 0
+    cyl -0.5 27.6 0 6.1 6.1 1 16 E0DCD2
+    cyl -0.5 28.6 0 4.8 4.8 2.4 16 CEC8BC
+    dome -0.5 31 0 5.2 7.2 9A7458
+    cyl -0.5 38 0 1.3 1.3 3.2 8 E0DCD2
+    dome -0.5 41.2 0 1.4 1.6 9A7458
+    cyl -0.5 42.7 0 0.12 0.12 1.6 5 D8B040
+    blob -0.5 44.6 0 0.55 0.55 0.55 D8B040 shiny
+    cyl 8.4 3 -28 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 -25.6 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 -23.2 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 -20.8 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 -18.4 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 -16 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 -13.6 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 -11.2 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 -8.8 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 8.8 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 11.2 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 13.6 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 16 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 18.4 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 20.8 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 23.2 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 25.6 0.42 0.36 10 8 E0DCD2
+    cyl 8.4 3 28 0.42 0.36 10 8 E0DCD2
+    box 8.1 13.6 -18.95 1.1 0.6 11.45 E0DCD2
+    box 8.1 13.6 18.95 1.1 0.6 11.45 E0DCD2
+
+shape FL_SLC_CITY_COUNTY
+    # Salt Lake City: the City and County Building: brown-grey sandstone with round-arched floors, steep corner pavilions and a tall clock tower crowned by a statue.
+    box -1 9 0 9 9 22 A89274
+    hip -1 18 0 9 22 6 0.3 55606A
+    casements 8 3 -22 0 1 44 13 17 3 1.3 2.8 CBB994 lit 0.35 head CBB994
+    box 8.15 2.25 0 0.15 0.25 22.2 CBB994
+    box 8.15 7.65 0 0.15 0.25 22.2 CBB994
+    box 8.15 12.25 0 0.15 0.25 22.2 CBB994
+    box 8.15 17.85 0 0.15 0.25 22.2 CBB994
+    box 2.8 11 -19 6.8 11 4 A89274
+    box 2.8 22.35 -19 7.1 0.35 4.3 CBB994
+    hip 2.8 22.7 -19 6.8 4 9 0.2 55606A
+    casements 9.6 4 -22.5 0 1 7 16 3 4 1.2 2.4 CBB994 lit 0.4
+    cyl 9.6 0 -23 1.1 1.1 25 8 A89274
+    spire 9.6 25 -23 1.4 4.5 8 55606A
+    cyl 9.6 0 -15 1.1 1.1 25 8 A89274
+    spire 9.6 25 -15 1.4 4.5 8 55606A
+    box 2.8 11 19 6.8 11 4 A89274
+    box 2.8 22.35 19 7.1 0.35 4.3 CBB994
+    hip 2.8 22.7 19 6.8 4 9 0.2 55606A
+    casements 9.6 4 15.5 0 1 7 16 3 4 1.2 2.4 CBB994 lit 0.4
+    cyl 9.6 0 15 1.1 1.1 25 8 A89274
+    spire 9.6 25 15 1.4 4.5 8 55606A
+    cyl 9.6 0 23 1.1 1.1 25 8 A89274
+    spire 9.6 25 23 1.4 4.5 8 55606A
+    box 5 20 0 5 20 5 A89274
+    box 5 40.6 0 5.5 0.6 5.5 CBB994
+    casements 10 20 -4 0 1 8 18 3 4 1.2 2.8 CBB994 lit 0.4 head CBB994
+    box 5 46.6 0 3.8 5.4 3.8 A89274
+    cyl 8.82 44.4 0 0.05 0.05 0.05 4 CBB994
+    box 8.85 47 0 0.05 2.7 2.7 CBB994
+    box 8.95 47 0 0.05 2.2 2.2 FFF6DC lit
+    box 9.04 47.8 0 0.04 0.9 0.14 22242A
+    box 9.04 47 0.55 0.04 0.14 0.65 22242A
+    box 5 47 3.85 2.2 2.2 0.05 FFF6DC lit
+    box 5 47 -3.85 2.2 2.2 0.05 FFF6DC lit
+    cyl 1.2 40 -3.8 0.8 0.8 16 8 CBB994
+    spire 1.2 56 -3.8 1 4 8 55606A
+    cyl 1.2 40 3.8 0.8 0.8 16 8 CBB994
+    spire 1.2 56 3.8 1 4 8 55606A
+    cyl 8.8 40 -3.8 0.8 0.8 16 8 CBB994
+    spire 8.8 56 -3.8 1 4 8 55606A
+    cyl 8.8 40 3.8 0.8 0.8 16 8 CBB994
+    spire 8.8 56 3.8 1 4 8 55606A
+    box 5 52.5 0 4.2 0.5 4.2 CBB994
+    cyl 5 53 0 3.4 3.4 7 8 A89274
+    at 5 0 0
+    ring 8 3.45 0.2
+    box 0 56.5 0 0.1 2.2 0.6 2E2620
+    at 0 0 0
+    cyl 5 60 0 3.8 3.8 0.8 8 CBB994
+    dome 5 60.8 0 3.4 5 55606A
+    cyl 5 65.6 0 1 1 3 8 CBB994
+    dome 5 68.6 0 1.2 1.3 55606A
+    tbox 5 69.8 0 0.7 0.7 5 73 0 0.28 0.28 D8D4C8
+    blob 5 73.6 0 0.45 0.5 0.45 D8D4C8
+    tube 5 72.4 0.3 5 74.6 1.4 0.1 4 D8D4C8
+
+shape FL_SLC_CROSSING_FLAGS
+    # Salt Lake City: the crosswalk flag holder: a post with a bucket of bright orange flags that walkers carry across the very broad streets.
+    home place:SALT_LAKE_CITY | 0.035 0.6 1.6 | town
+    cyl 0 0 0 0.04 0.04 1.9 6 9AA0A6
+    cyl 0 0.85 0.15 0.13 0.15 0.4 8 D8D8D4
+    tube 0 0.95 0.15 0 1.75 0.15 0.01 4 B8905A
+    quad 0 1.75 0.15 0 1.47 0.15 0.02 1.45 0.51 0.02 1.73 0.51 F86A10
+    quad 0.02 1.73 0.51 0.02 1.45 0.51 0 1.47 0.15 0 1.75 0.15 F86A10
+    tube 0.02 0.95 0.17 0.18 1.68 0.3 0.01 4 B8905A
+    quad 0.18 1.68 0.3 0.18 1.4 0.3 0.2 1.38 0.66 0.2 1.66 0.66 F86A10
+    quad 0.2 1.66 0.66 0.2 1.38 0.66 0.18 1.4 0.3 0.18 1.68 0.3 F86A10
+    tube -0.02 0.95 0.13 -0.18 1.61 0 0.01 4 B8905A
+    quad -0.18 1.61 0 -0.18 1.33 0 -0.16 1.31 0.36 -0.16 1.59 0.36 F86A10
+    quad -0.16 1.59 0.36 -0.16 1.31 0.36 -0.18 1.33 0 -0.18 1.61 0 F86A10
+    tube 0.01 0.95 0.11 0.06 1.54 -0.12 0.01 4 B8905A
+    quad 0.06 1.54 -0.12 0.06 1.26 -0.12 0.08 1.24 0.24 0.08 1.52 0.24 F86A10
+    quad 0.08 1.52 0.24 0.08 1.24 0.24 0.06 1.26 -0.12 0.06 1.54 -0.12 F86A10
+    box 0.02 2.05 0 0.02 0.2 0.2 F4E040
+    box 0.04 2.05 0 0.01 0.09 0.05 22242A
+
+shape FL_PDX_CAST_IRON
+    # Portland: an Old Town cast-iron front: pale painted iron columns and round arches floor on floor and a deep bracketed cornice.
+    box 0 6 0 6 6 5 A
+    box 6.06 4.5 0 0.16 0.18 5 B
+    box 6.1 6.2 -4.8 0.1 1.55 0.12 B
+    box 6.1 6.2 -2.4 0.1 1.55 0.12 B
+    box 6.1 6.2 0 0.1 1.55 0.12 B
+    box 6.1 6.2 2.4 0.1 1.55 0.12 B
+    box 6.1 6.2 4.8 0.1 1.55 0.12 B
+    box 6.03 5.85 -3.6 0.03 1.1 0.8 C lit
+    arch 6.1 6.95 -3.6 1.8 0.8 0.14 3 B
+    box 6.03 5.85 -1.2 0.03 1.1 0.8 C lit
+    arch 6.1 6.95 -1.2 1.8 0.8 0.14 3 B
+    box 6.03 5.85 1.2 0.03 1.1 0.8 C lit
+    arch 6.1 6.95 1.2 1.8 0.8 0.14 3 B
+    box 6.03 5.85 3.6 0.03 1.1 0.8 C lit
+    arch 6.1 6.95 3.6 1.8 0.8 0.14 3 B
+    box 6.06 8.2 0 0.16 0.18 5 B
+    box 6.1 9.9 -4.8 0.1 1.55 0.12 B
+    box 6.1 9.9 -2.4 0.1 1.55 0.12 B
+    box 6.1 9.9 0 0.1 1.55 0.12 B
+    box 6.1 9.9 2.4 0.1 1.55 0.12 B
+    box 6.1 9.9 4.8 0.1 1.55 0.12 B
+    box 6.03 9.55 -3.6 0.03 1.1 0.8 C lit
+    arch 6.1 10.65 -3.6 1.8 0.8 0.14 3 B
+    box 6.03 9.55 -1.2 0.03 1.1 0.8 C lit
+    arch 6.1 10.65 -1.2 1.8 0.8 0.14 3 B
+    box 6.03 9.55 1.2 0.03 1.1 0.8 C lit
+    arch 6.1 10.65 1.2 1.8 0.8 0.14 3 B
+    box 6.03 9.55 3.6 0.03 1.1 0.8 C lit
+    arch 6.1 10.65 3.6 1.8 0.8 0.14 3 B
+    box 6.18 11.9 0 0.27 0.25 5 B
+    repeat 3 0 0 4.68
+    box 6.2 11.45 -4.68 0.15 0.22 0.1 B:0.85
+    box 6 12.57 0 0.2 0.42 5 A
+    box 6.05 13.1 0 0.3 0.1 5 B
+
+shape FL_PDX_BRICK_LOFT
+    # Portland: a warehouse turned lofts: dark brick, big steel-framed windows, a fire stair down the front and a wooden water tank on the roof.
+    box 0 6.6 0 6 6.6 5 A
+    casements 6 4.9 -5 0 1 10 7.8 4 3 1.8 1.9 26302E lit 0.4 bar head 8A8078
+    box 6.45 7.5 0 0.45 0.05 2.2 26282A
+    railing 6.85 7.55 -2.2 0 1 4.4 0.95 26282A 8
+    box 6.45 10.1 0 0.45 0.05 2.2 26282A
+    railing 6.85 10.15 -2.2 0 1 4.4 0.95 26282A 8
+    tube 6.5 7.5 -1.8 6.5 10.05 1.6 0.07 4 26282A
+    tube 6.5 4.6 1.8 6.5 7.45 -1.6 0.07 4 26282A
+    box 5.9 13.42 0 0.2 0.22 5 A
+    box 5.92 13.72 0 0.26 0.07 5 8A8078
+    box -0.15 13.25 0 5.85 0.05 5 6A625A
+    tube 0.2 13.3 -1.2 0.2 16 -1.2 0.1 4 4A3A2E
+    tube 2.6 13.3 -1.2 2.6 16 -1.2 0.1 4 4A3A2E
+    tube 0.2 13.3 1.2 0.2 16 1.2 0.1 4 4A3A2E
+    tube 2.6 13.3 1.2 2.6 16 1.2 0.1 4 4A3A2E
+    cyl 1.4 16 0 1.75 1.75 2.8 12 8A6440
+    cyl 1.4 18.8 0 1.95 0.1 1.3 12 4A3A2E
+
+shape FL_PDX_FIR_GABLE
+    # Portland: a tall wet-side house: painted clapboard, a steep gable with shingles, a moss-green roof and a deep hood over the upper windows.
+    box 0.5 3.6 0 5.5 3.6 5 A
+    casements 6 5 -4.2 0 1 8.4 1.6 3 1 1 1.6 F2EEE2 lit 0.45 sill F2EEE2
+    quad 7 4.3 -5 6 4.9 -5 6 4.9 5 7 4.3 5 4A6A42
+    tri 6 7.2 -5 6 7.2 5 6 12 0 A:0.78
+    box 6.04 8 0 0.03 0.05 4 A:0.6
+    box 6.04 8.9 0 0.03 0.05 3.1 A:0.6
+    box 6.04 9.8 0 0.03 0.05 2.2 A:0.6
+    box 6.04 10.7 0 0.03 0.05 1.2 A:0.6
+    casements 6.08 8.2 -1.3 0 1 2.6 1.2 2 1 0.9 1.2 F2EEE2 lit 0.45
+    quad 6.6 7 -5 -5 7 -5 -5 12.3 0 6.6 12.3 0 4E6E44
+    quad 6.6 12.3 0 -5 12.3 0 -5 7 5 6.6 7 5 4E6E44
+    tube 6.65 7.1 -4.86 6.65 12.35 0 0.14 4 F2EEE2
+    tube 6.65 12.35 0 6.65 7.1 4.86 0.14 4 F2EEE2
+
+shape FL_PDX_STEEL_BRIDGE
+    # Portland: the black two-deck lift bridge over the river, whole: two braced towers with their counterweights, the lifting truss and the side spans to both banks.
+    box 0 -2 -24 6.5 5 3.5 9A9488
+    tube -5 3 -26.4 -3 40 -24.8 0.55 5 2E3236
+    tube -5 3 -21.6 -3 40 -23.2 0.55 5 2E3236
+    tube -4.6 8 -26 -4.25 17 -22.4 0.2 4 24262A
+    tube -4.6 8 -22 -4.25 17 -25.6 0.2 4 24262A
+    tube -4.6 17 -26 -4.25 26 -22.4 0.2 4 24262A
+    tube -4.6 17 -22 -4.25 26 -25.6 0.2 4 24262A
+    tube -4.6 26 -26 -4.25 34 -22.4 0.2 4 24262A
+    tube -4.6 26 -22 -4.25 34 -25.6 0.2 4 24262A
+    tube 5 3 -26.4 3 40 -24.8 0.55 5 2E3236
+    tube 5 3 -21.6 3 40 -23.2 0.55 5 2E3236
+    tube 4.6 8 -26 4.25 17 -22.4 0.2 4 24262A
+    tube 4.6 8 -22 4.25 17 -25.6 0.2 4 24262A
+    tube 4.6 17 -26 4.25 26 -22.4 0.2 4 24262A
+    tube 4.6 17 -22 4.25 26 -25.6 0.2 4 24262A
+    tube 4.6 26 -26 4.25 34 -22.4 0.2 4 24262A
+    tube 4.6 26 -22 4.25 34 -25.6 0.2 4 24262A
+    box 0 41 -24 4 1 1.6 2E3236
+    box 0 42.75 -24 3 0.75 1 24262A
+    box 0 28.5 -24 3.6 2.5 1.3 5A5E62
+    box 0 -2 24 6.5 5 3.5 9A9488
+    tube -5 3 21.6 -3 40 23.2 0.55 5 2E3236
+    tube -5 3 26.4 -3 40 24.8 0.55 5 2E3236
+    tube -4.6 8 22 -4.25 17 25.6 0.2 4 24262A
+    tube -4.6 8 26 -4.25 17 22.4 0.2 4 24262A
+    tube -4.6 17 22 -4.25 26 25.6 0.2 4 24262A
+    tube -4.6 17 26 -4.25 26 22.4 0.2 4 24262A
+    tube -4.6 26 22 -4.25 34 25.6 0.2 4 24262A
+    tube -4.6 26 26 -4.25 34 22.4 0.2 4 24262A
+    tube 5 3 21.6 3 40 23.2 0.55 5 2E3236
+    tube 5 3 26.4 3 40 24.8 0.55 5 2E3236
+    tube 4.6 8 22 4.25 17 25.6 0.2 4 24262A
+    tube 4.6 8 26 4.25 17 22.4 0.2 4 24262A
+    tube 4.6 17 22 4.25 26 25.6 0.2 4 24262A
+    tube 4.6 17 26 4.25 26 22.4 0.2 4 24262A
+    tube 4.6 26 22 4.25 34 25.6 0.2 4 24262A
+    tube 4.6 26 26 4.25 34 22.4 0.2 4 24262A
+    box 0 41 24 4 1 1.6 2E3236
+    box 0 42.75 24 3 0.75 1 24262A
+    box 0 28.5 24 3.6 2.5 1.3 5A5E62
+    box -5 5.8 0 0.3 0.3 52 2E3236
+    box -5 11.3 0 0.3 0.3 52 2E3236
+    tube -5 19 -18 -5 19 18 0.35 4 2E3236
+    tube -5 11 -24 -5 19 -18 0.35 4 2E3236
+    tube -5 19 18 -5 11 24 0.35 4 2E3236
+    tube -5 11 -24 -5 11 -24 0.18 4 24262A
+    tube -5 11 -18 -5 19 -18 0.2 4 24262A
+    tube -5 5.5 -24 -5 11 -21 0.15 4 24262A
+    tube -5 11 -18 -5 19 -18 0.18 4 24262A
+    tube -5 19 -18 -5 11 -12 0.2 4 24262A
+    tube -5 5.5 -18 -5 11 -15 0.15 4 24262A
+    tube -5 11 -12 -5 19 -12 0.18 4 24262A
+    tube -5 11 -12 -5 19 -6 0.2 4 24262A
+    tube -5 5.5 -12 -5 11 -9 0.15 4 24262A
+    tube -5 11 -6 -5 19 -6 0.18 4 24262A
+    tube -5 19 -6 -5 11 0 0.2 4 24262A
+    tube -5 5.5 -6 -5 11 -3 0.15 4 24262A
+    tube -5 11 0 -5 19 0 0.18 4 24262A
+    tube -5 11 0 -5 19 6 0.2 4 24262A
+    tube -5 5.5 0 -5 11 3 0.15 4 24262A
+    tube -5 11 6 -5 19 6 0.18 4 24262A
+    tube -5 19 6 -5 11 12 0.2 4 24262A
+    tube -5 5.5 6 -5 11 9 0.15 4 24262A
+    tube -5 11 12 -5 19 12 0.18 4 24262A
+    tube -5 11 12 -5 19 18 0.2 4 24262A
+    tube -5 5.5 12 -5 11 15 0.15 4 24262A
+    tube -5 11 18 -5 19 18 0.18 4 24262A
+    tube -5 19 18 -5 11 24 0.2 4 24262A
+    tube -5 5.5 18 -5 11 21 0.15 4 24262A
+    tube -5 16 -46.4 -5 16 -29.6 0.35 4 2E3236
+    tube -5 11 -52 -5 16 -46.4 0.35 4 2E3236
+    tube -5 16 -29.6 -5 11 -24 0.35 4 2E3236
+    tube -5 11 -52 -5 11 -52 0.18 4 24262A
+    tube -5 11 -46.4 -5 16 -46.4 0.2 4 24262A
+    tube -5 5.5 -52 -5 11 -49.2 0.15 4 24262A
+    tube -5 11 -46.4 -5 16 -46.4 0.18 4 24262A
+    tube -5 16 -46.4 -5 11 -40.8 0.2 4 24262A
+    tube -5 5.5 -46.4 -5 11 -43.6 0.15 4 24262A
+    tube -5 11 -40.8 -5 16 -40.8 0.18 4 24262A
+    tube -5 11 -40.8 -5 16 -35.2 0.2 4 24262A
+    tube -5 5.5 -40.8 -5 11 -38 0.15 4 24262A
+    tube -5 11 -35.2 -5 16 -35.2 0.18 4 24262A
+    tube -5 16 -35.2 -5 11 -29.6 0.2 4 24262A
+    tube -5 5.5 -35.2 -5 11 -32.4 0.15 4 24262A
+    tube -5 11 -29.6 -5 16 -29.6 0.18 4 24262A
+    tube -5 11 -29.6 -5 16 -24 0.2 4 24262A
+    tube -5 5.5 -29.6 -5 11 -26.8 0.15 4 24262A
+    tube -5 16 29.6 -5 16 46.4 0.35 4 2E3236
+    tube -5 11 24 -5 16 29.6 0.35 4 2E3236
+    tube -5 16 46.4 -5 11 52 0.35 4 2E3236
+    tube -5 11 24 -5 11 24 0.18 4 24262A
+    tube -5 11 29.6 -5 16 29.6 0.2 4 24262A
+    tube -5 5.5 24 -5 11 26.8 0.15 4 24262A
+    tube -5 11 29.6 -5 16 29.6 0.18 4 24262A
+    tube -5 16 29.6 -5 11 35.2 0.2 4 24262A
+    tube -5 5.5 29.6 -5 11 32.4 0.15 4 24262A
+    tube -5 11 35.2 -5 16 35.2 0.18 4 24262A
+    tube -5 11 35.2 -5 16 40.8 0.2 4 24262A
+    tube -5 5.5 35.2 -5 11 38 0.15 4 24262A
+    tube -5 11 40.8 -5 16 40.8 0.18 4 24262A
+    tube -5 16 40.8 -5 11 46.4 0.2 4 24262A
+    tube -5 5.5 40.8 -5 11 43.6 0.15 4 24262A
+    tube -5 11 46.4 -5 16 46.4 0.18 4 24262A
+    tube -5 11 46.4 -5 16 52 0.2 4 24262A
+    tube -5 5.5 46.4 -5 11 49.2 0.15 4 24262A
+    box 5 5.8 0 0.3 0.3 52 2E3236
+    box 5 11.3 0 0.3 0.3 52 2E3236
+    tube 5 19 -18 5 19 18 0.35 4 2E3236
+    tube 5 11 -24 5 19 -18 0.35 4 2E3236
+    tube 5 19 18 5 11 24 0.35 4 2E3236
+    tube 5 11 -24 5 11 -24 0.18 4 24262A
+    tube 5 11 -18 5 19 -18 0.2 4 24262A
+    tube 5 5.5 -24 5 11 -21 0.15 4 24262A
+    tube 5 11 -18 5 19 -18 0.18 4 24262A
+    tube 5 19 -18 5 11 -12 0.2 4 24262A
+    tube 5 5.5 -18 5 11 -15 0.15 4 24262A
+    tube 5 11 -12 5 19 -12 0.18 4 24262A
+    tube 5 11 -12 5 19 -6 0.2 4 24262A
+    tube 5 5.5 -12 5 11 -9 0.15 4 24262A
+    tube 5 11 -6 5 19 -6 0.18 4 24262A
+    tube 5 19 -6 5 11 0 0.2 4 24262A
+    tube 5 5.5 -6 5 11 -3 0.15 4 24262A
+    tube 5 11 0 5 19 0 0.18 4 24262A
+    tube 5 11 0 5 19 6 0.2 4 24262A
+    tube 5 5.5 0 5 11 3 0.15 4 24262A
+    tube 5 11 6 5 19 6 0.18 4 24262A
+    tube 5 19 6 5 11 12 0.2 4 24262A
+    tube 5 5.5 6 5 11 9 0.15 4 24262A
+    tube 5 11 12 5 19 12 0.18 4 24262A
+    tube 5 11 12 5 19 18 0.2 4 24262A
+    tube 5 5.5 12 5 11 15 0.15 4 24262A
+    tube 5 11 18 5 19 18 0.18 4 24262A
+    tube 5 19 18 5 11 24 0.2 4 24262A
+    tube 5 5.5 18 5 11 21 0.15 4 24262A
+    tube 5 16 -46.4 5 16 -29.6 0.35 4 2E3236
+    tube 5 11 -52 5 16 -46.4 0.35 4 2E3236
+    tube 5 16 -29.6 5 11 -24 0.35 4 2E3236
+    tube 5 11 -52 5 11 -52 0.18 4 24262A
+    tube 5 11 -46.4 5 16 -46.4 0.2 4 24262A
+    tube 5 5.5 -52 5 11 -49.2 0.15 4 24262A
+    tube 5 11 -46.4 5 16 -46.4 0.18 4 24262A
+    tube 5 16 -46.4 5 11 -40.8 0.2 4 24262A
+    tube 5 5.5 -46.4 5 11 -43.6 0.15 4 24262A
+    tube 5 11 -40.8 5 16 -40.8 0.18 4 24262A
+    tube 5 11 -40.8 5 16 -35.2 0.2 4 24262A
+    tube 5 5.5 -40.8 5 11 -38 0.15 4 24262A
+    tube 5 11 -35.2 5 16 -35.2 0.18 4 24262A
+    tube 5 16 -35.2 5 11 -29.6 0.2 4 24262A
+    tube 5 5.5 -35.2 5 11 -32.4 0.15 4 24262A
+    tube 5 11 -29.6 5 16 -29.6 0.18 4 24262A
+    tube 5 11 -29.6 5 16 -24 0.2 4 24262A
+    tube 5 5.5 -29.6 5 11 -26.8 0.15 4 24262A
+    tube 5 16 29.6 5 16 46.4 0.35 4 2E3236
+    tube 5 11 24 5 16 29.6 0.35 4 2E3236
+    tube 5 16 46.4 5 11 52 0.35 4 2E3236
+    tube 5 11 24 5 11 24 0.18 4 24262A
+    tube 5 11 29.6 5 16 29.6 0.2 4 24262A
+    tube 5 5.5 24 5 11 26.8 0.15 4 24262A
+    tube 5 11 29.6 5 16 29.6 0.18 4 24262A
+    tube 5 16 29.6 5 11 35.2 0.2 4 24262A
+    tube 5 5.5 29.6 5 11 32.4 0.15 4 24262A
+    tube 5 11 35.2 5 16 35.2 0.18 4 24262A
+    tube 5 11 35.2 5 16 40.8 0.2 4 24262A
+    tube 5 5.5 35.2 5 11 38 0.15 4 24262A
+    tube 5 11 40.8 5 16 40.8 0.18 4 24262A
+    tube 5 16 40.8 5 11 46.4 0.2 4 24262A
+    tube 5 5.5 40.8 5 11 43.6 0.15 4 24262A
+    tube 5 11 46.4 5 16 46.4 0.18 4 24262A
+    tube 5 11 46.4 5 16 52 0.2 4 24262A
+    tube 5 5.5 46.4 5 11 49.2 0.15 4 24262A
+    box 0 6.15 0 5 0.15 52 55585C
+    box 0 11.45 0 5 0.15 52 55585C
+    box 0 2.3 -53.5 6 9.3 2 9A9488
+    box 0 2.3 53.5 6 9.3 2 9A9488
+
+shape FL_PDX_ST_JOHNS
+    # Portland: the green suspension bridge, whole: two tall towers with pointed arches and spires, the sagging main cables, the hangers and the deck to both banks.
+    box 0 -2 -32 7 5 3 B0AA9C
+    tbox -5 3 -32 1.2 1.5 -4.7 46 -32 0.75 0.9 5A9A80
+    spire -4.7 46 -32 0.9 7 4 5A9A80
+    tbox 5 3 -32 1.2 1.5 4.7 46 -32 0.75 0.9 5A9A80
+    spire 4.7 46 -32 0.9 7 4 5A9A80
+    box 0 17.3 -32 5 0.7 0.8 5A9A80
+    tube -4.7 27 -32 0 33 -32 0.55 4 5A9A80
+    tube 0 33 -32 4.7 27 -32 0.55 4 5A9A80
+    tube -4.7 25 -32 0 28.5 -32 0.3 4 5A9A80
+    tube 0 28.5 -32 4.7 25 -32 0.3 4 5A9A80
+    tube -4.7 39 -32 0 45 -32 0.55 4 5A9A80
+    tube 0 45 -32 4.7 39 -32 0.55 4 5A9A80
+    tube -4.7 37 -32 0 40.5 -32 0.3 4 5A9A80
+    tube 0 40.5 -32 4.7 37 -32 0.3 4 5A9A80
+    box 0 -2 32 7 5 3 B0AA9C
+    tbox -5 3 32 1.2 1.5 -4.7 46 32 0.75 0.9 5A9A80
+    spire -4.7 46 32 0.9 7 4 5A9A80
+    tbox 5 3 32 1.2 1.5 4.7 46 32 0.75 0.9 5A9A80
+    spire 4.7 46 32 0.9 7 4 5A9A80
+    box 0 17.3 32 5 0.7 0.8 5A9A80
+    tube -4.7 27 32 0 33 32 0.55 4 5A9A80
+    tube 0 33 32 4.7 27 32 0.55 4 5A9A80
+    tube -4.7 25 32 0 28.5 32 0.3 4 5A9A80
+    tube 0 28.5 32 4.7 25 32 0.3 4 5A9A80
+    tube -4.7 39 32 0 45 32 0.55 4 5A9A80
+    tube 0 45 32 4.7 39 32 0.55 4 5A9A80
+    tube -4.7 37 32 0 40.5 32 0.3 4 5A9A80
+    tube 0 40.5 32 4.7 37 32 0.3 4 5A9A80
+    box 0 16.5 0 5.5 0.5 70 6A7470
+    box -5.5 15.4 0 0.25 0.6 70 5A9A80
+    box 5.5 15.4 0 0.25 0.6 70 5A9A80
+    tube -4.7 17 -70 -4.7 30 -51 0.3 4 5A9A80
+    tube -4.7 30 -51 -4.7 47 -32 0.3 4 5A9A80
+    tube -4.7 47 -32 -4.7 35.19 -24 0.3 4 5A9A80
+    tube -4.7 35.19 -24 -4.7 26.75 -16 0.3 4 5A9A80
+    tube -4.7 26.75 -16 -4.7 21.69 -8 0.3 4 5A9A80
+    tube -4.7 21.69 -8 -4.7 20 0 0.3 4 5A9A80
+    tube -4.7 20 0 -4.7 21.69 8 0.3 4 5A9A80
+    tube -4.7 21.69 8 -4.7 26.75 16 0.3 4 5A9A80
+    tube -4.7 26.75 16 -4.7 35.19 24 0.3 4 5A9A80
+    tube -4.7 35.19 24 -4.7 47 32 0.3 4 5A9A80
+    tube -4.7 47 32 -4.7 30 51 0.3 4 5A9A80
+    tube -4.7 30 51 -4.7 17 70 0.3 4 5A9A80
+    tube -4.7 17 -24 -4.7 35.19 -24 0.1 3 5A9A80
+    tube -4.7 17 -16 -4.7 26.75 -16 0.1 3 5A9A80
+    tube -4.7 17 -8 -4.7 21.69 -8 0.1 3 5A9A80
+    tube -4.7 17 0 -4.7 20 0 0.1 3 5A9A80
+    tube -4.7 17 8 -4.7 21.69 8 0.1 3 5A9A80
+    tube -4.7 17 16 -4.7 26.75 16 0.1 3 5A9A80
+    tube -4.7 17 24 -4.7 35.19 24 0.1 3 5A9A80
+    tube 4.7 17 -70 4.7 30 -51 0.3 4 5A9A80
+    tube 4.7 30 -51 4.7 47 -32 0.3 4 5A9A80
+    tube 4.7 47 -32 4.7 35.19 -24 0.3 4 5A9A80
+    tube 4.7 35.19 -24 4.7 26.75 -16 0.3 4 5A9A80
+    tube 4.7 26.75 -16 4.7 21.69 -8 0.3 4 5A9A80
+    tube 4.7 21.69 -8 4.7 20 0 0.3 4 5A9A80
+    tube 4.7 20 0 4.7 21.69 8 0.3 4 5A9A80
+    tube 4.7 21.69 8 4.7 26.75 16 0.3 4 5A9A80
+    tube 4.7 26.75 16 4.7 35.19 24 0.3 4 5A9A80
+    tube 4.7 35.19 24 4.7 47 32 0.3 4 5A9A80
+    tube 4.7 47 32 4.7 30 51 0.3 4 5A9A80
+    tube 4.7 30 51 4.7 17 70 0.3 4 5A9A80
+    tube 4.7 17 -24 4.7 35.19 -24 0.1 3 5A9A80
+    tube 4.7 17 -16 4.7 26.75 -16 0.1 3 5A9A80
+    tube 4.7 17 -8 4.7 21.69 -8 0.1 3 5A9A80
+    tube 4.7 17 0 4.7 20 0 0.1 3 5A9A80
+    tube 4.7 17 8 4.7 21.69 8 0.1 3 5A9A80
+    tube 4.7 17 16 4.7 26.75 16 0.1 3 5A9A80
+    tube 4.7 17 24 4.7 35.19 24 0.1 3 5A9A80
+    box 0 5.5 -71.5 6.5 12.5 2 B0AA9C
+    box 0 5.5 71.5 6.5 12.5 2 B0AA9C
+
+shape FL_PDX_STATION_CLOCK
+    # Portland: the red brick station house with its tall clock tower, tiled roofs and lettering in neon.
+    box -1.5 5.5 0 5.5 5.5 24 A4502E
+    hip -1.5 11 0 5.5 24 4.5 0.6 8A3A28
+    casements 4 1.5 -24 0 1 19 8 7 2 1.3 2.6 E0D4B8 lit 0.45 head E0D4B8
+    casements 4 1.5 5 0 1 19 8 7 2 1.3 2.6 E0D4B8 lit 0.45 head E0D4B8
+    box 1.5 16 0 4.5 16 4.5 A4502E
+    box 1.5 32.5 0 4.9 0.5 4.9 E0D4B8
+    box 1.5 36 0 4.1 3 4.1 A4502E
+    box 5.65 36 0 0.05 2.6 2.6 E0D4B8
+    box 5.75 36 0 0.05 2.1 2.1 FFF6DC lit
+    box 5.84 36.8 0 0.04 0.85 0.13 22242A
+    box 5.84 36 0.55 0.04 0.13 0.6 22242A
+    box 1.5 36 4.15 2.1 2.1 0.05 FFF6DC lit
+    box 1.5 36 -4.15 2.1 2.1 0.05 FFF6DC lit
+    box 1.5 39.5 0 4.5 0.5 4.5 E0D4B8
+    hip 1.5 40 0 4.2 4.2 8 0.4 8A3A28
+    cyl 1.5 47.6 0 0.12 0.12 3 4 3A3A3A
+    box 6.05 16 -2 0.05 2.2 0.6 C lit
+    arch 6.15 18.2 -2 1.4 0.9 0.2 6 E0D4B8
+    box 6.05 16 2 0.05 2.2 0.6 C lit
+    arch 6.15 18.2 2 1.4 0.9 0.2 6 E0D4B8
+    box 6.15 10.25 0 0.15 0.25 4.6 E0D4B8
+    box 6.15 22.25 0 0.15 0.25 4.6 E0D4B8
+    box 6.15 27.25 0 0.15 0.25 4.6 E0D4B8
+    text 6.35 29.5 0 1.1 60E0FF UNION glow
+    text 6.35 25 0 1.1 FFD040 STATION glow
+
+shape FL_PDX_BUBBLER
+    # Portland: the four-bowl bronze drinking fountain: a fluted post with four curving arms, a shallow cup on each and water always welling.
+    home place:PORTLAND | 0.035 1.2 2.4 | town
+    cyl 0 0 0 0.24 0.2 0.14 10 7A5A32
+    cyl 0 0.14 0 0.11 0.08 0.72 8 7A5A32
+    cyl 0 0.86 0 0.14 0.14 0.07 8 7A5A32
+    cyl 0 0.93 0 0.06 0.04 0.4 6 7A5A32
+    spire 0 1.33 0 0.06 0.18 6 7A5A32
+    tube 0 0.62 0 0.25 0.7 0 0.04 5 7A5A32
+    tube 0.25 0.7 0 0.42 0.93 0 0.04 5 7A5A32
+    cyl 0.42 0.93 0 0.05 0.19 0.1 9 7A5A32
+    cyl 0.42 1.02 0 0.14 0.14 0.01 9 8AC8E0 water
+    spire 0.42 1.03 0 0.02 0.13 4 CDEFFA water
+    tube 0 0.62 0 -0.25 0.7 0 0.04 5 7A5A32
+    tube -0.25 0.7 0 -0.42 0.93 0 0.04 5 7A5A32
+    cyl -0.42 0.93 0 0.05 0.19 0.1 9 7A5A32
+    cyl -0.42 1.02 0 0.14 0.14 0.01 9 8AC8E0 water
+    spire -0.42 1.03 0 0.02 0.13 4 CDEFFA water
+    tube 0 0.62 0 0 0.7 0.25 0.04 5 7A5A32
+    tube 0 0.7 0.25 0 0.93 0.42 0.04 5 7A5A32
+    cyl 0 0.93 0.42 0.05 0.19 0.1 9 7A5A32
+    cyl 0 1.02 0.42 0.14 0.14 0.01 9 8AC8E0 water
+    spire 0 1.03 0.42 0.02 0.13 4 CDEFFA water
+    tube 0 0.62 0 0 0.7 -0.25 0.04 5 7A5A32
+    tube 0 0.7 -0.25 0 0.93 -0.42 0.04 5 7A5A32
+    cyl 0 0.93 -0.42 0.05 0.19 0.1 9 7A5A32
+    cyl 0 1.02 -0.42 0.14 0.14 0.01 9 8AC8E0 water
+    spire 0 1.03 -0.42 0.02 0.13 4 CDEFFA water
+
+shape FL_ELP_TERRITORIAL
+    # El Paso: a Territorial adobe: earth plaster walls, a red brick coping along the flat roof and white wooden frames with little pointed lintels.
+    box 0 3.6 0 6 3.6 5 A
+    box 6.03 5.65 -3.3 0.03 0.85 0.55 C lit
+    box 6.07 5.65 -3.92 0.04 0.95 0.09 F6F2E8
+    box 6.07 5.65 -2.68 0.04 0.95 0.09 F6F2E8
+    box 6.07 4.75 -3.3 0.05 0.08 0.72 F6F2E8
+    box 6.07 5.65 -3.3 0.04 0.05 0.55 F6F2E8
+    tri 6.08 6.55 -4.1 6.08 6.55 -2.5 6.08 6.98 -3.3 F6F2E8
+    box 6.03 5.65 0 0.03 0.85 0.55 C lit
+    box 6.07 5.65 -0.62 0.04 0.95 0.09 F6F2E8
+    box 6.07 5.65 0.62 0.04 0.95 0.09 F6F2E8
+    box 6.07 4.75 0 0.05 0.08 0.72 F6F2E8
+    box 6.07 5.65 0 0.04 0.05 0.55 F6F2E8
+    tri 6.08 6.55 -0.8 6.08 6.55 0.8 6.08 6.98 0 F6F2E8
+    box 6.03 5.65 3.3 0.03 0.85 0.55 C lit
+    box 6.07 5.65 2.68 0.04 0.95 0.09 F6F2E8
+    box 6.07 5.65 3.92 0.04 0.95 0.09 F6F2E8
+    box 6.07 4.75 3.3 0.05 0.08 0.72 F6F2E8
+    box 6.07 5.65 3.3 0.04 0.05 0.55 F6F2E8
+    tri 6.08 6.55 2.5 6.08 6.55 4.1 6.08 6.98 3.3 F6F2E8
+    box 5.9 7.45 0 0.2 0.25 5 A
+    box 5.95 7.83 0 0.35 0.12 5 9A4632
+    repeat 20 0 0 0.5
+    box 6.33 7.62 -4.75 0.03 0.09 0.12 9A4632
+    box -0.15 7.28 0 5.85 0.07 5 8A7A66
+
+shape FL_ELP_PUEBLO_ARCADE
+    # El Paso: a border-town block in the mission manner: thick stucco, a stepped parapet with little tiled caps and a row of arched openings above.
+    box 0 4.1 0 6 4.1 5 A
+    box 6.03 5.45 -4 0.03 0.85 0.6 3A2A22
+    tri 6.07 6.3 -4.6 6.07 6.3 -3.4 6.07 6.75 -4 3A2A22
+    arch 6.12 6.3 -4 1.25 0.65 0.13 5 B
+    box 6.03 5.45 -2 0.03 0.85 0.6 3A2A22
+    tri 6.07 6.3 -2.6 6.07 6.3 -1.4 6.07 6.75 -2 3A2A22
+    arch 6.12 6.3 -2 1.25 0.65 0.13 5 B
+    box 6.03 5.45 0 0.03 0.85 0.6 3A2A22
+    tri 6.07 6.3 -0.6 6.07 6.3 0.6 6.07 6.75 0 3A2A22
+    arch 6.12 6.3 0 1.25 0.65 0.13 5 B
+    box 6.03 5.45 2 0.03 0.85 0.6 3A2A22
+    tri 6.07 6.3 1.4 6.07 6.3 2.6 6.07 6.75 2 3A2A22
+    arch 6.12 6.3 2 1.25 0.65 0.13 5 B
+    box 6.03 5.45 4 0.03 0.85 0.6 3A2A22
+    tri 6.07 6.3 3.4 6.07 6.3 4.6 6.07 6.75 4 3A2A22
+    arch 6.12 6.3 4 1.25 0.65 0.13 5 B
+    box 6.04 4.5 0 0.14 0.12 5 B
+    box 5.85 9 -4.1 0.25 0.8 0.9 A
+    box 5.9 9.9 -4.1 0.4 0.1 0.9 A84A30
+    box 5.85 8.6 -2.3 0.25 0.4 0.9 A
+    box 5.9 9.1 -2.3 0.4 0.1 0.9 A84A30
+    box 5.85 9.2 0 0.25 1 1.4 A
+    box 5.9 10.3 0 0.4 0.1 1.4 A84A30
+    box 5.85 8.6 2.3 0.25 0.4 0.9 A
+    box 5.9 9.1 2.3 0.4 0.1 0.9 A84A30
+    box 5.85 9 4.1 0.25 0.8 0.9 A
+    box 5.9 9.9 4.1 0.4 0.1 0.9 A84A30
+    cyl 6.12 9.2 0 0.4 0.4 0.05 8 B
+
+shape FL_ELP_TAN_BRICK
+    # El Paso: a downtown block of pale tan brick with paired windows, carved stone spandrels and a red tile hood under the parapet.
+    box 0 6.8 0 6 6.8 5 A
+    box 6.03 5.95 -3.85 0.03 0.9 0.42 C lit
+    box 6.03 5.95 -2.75 0.03 0.9 0.42 C lit
+    box 6.05 4.75 -3.3 0.04 0.25 1.15 E8DCC0
+    box 6.03 5.95 -0.55 0.03 0.9 0.42 C lit
+    box 6.03 5.95 0.55 0.03 0.9 0.42 C lit
+    box 6.05 4.75 0 0.04 0.25 1.15 E8DCC0
+    box 6.03 5.95 2.75 0.03 0.9 0.42 C lit
+    box 6.03 5.95 3.85 0.03 0.9 0.42 C lit
+    box 6.05 4.75 3.3 0.04 0.25 1.15 E8DCC0
+    box 6.03 8.95 -3.85 0.03 0.9 0.42 C lit
+    box 6.03 8.95 -2.75 0.03 0.9 0.42 C lit
+    box 6.05 7.75 -3.3 0.04 0.25 1.15 E8DCC0
+    box 6.03 8.95 -0.55 0.03 0.9 0.42 C lit
+    box 6.03 8.95 0.55 0.03 0.9 0.42 C lit
+    box 6.05 7.75 0 0.04 0.25 1.15 E8DCC0
+    box 6.03 8.95 2.75 0.03 0.9 0.42 C lit
+    box 6.03 8.95 3.85 0.03 0.9 0.42 C lit
+    box 6.05 7.75 3.3 0.04 0.25 1.15 E8DCC0
+    box 6.03 11.95 -3.85 0.03 0.9 0.42 C lit
+    box 6.03 11.95 -2.75 0.03 0.9 0.42 C lit
+    box 6.05 10.75 -3.3 0.04 0.25 1.15 E8DCC0
+    box 6.03 11.95 -0.55 0.03 0.9 0.42 C lit
+    box 6.03 11.95 0.55 0.03 0.9 0.42 C lit
+    box 6.05 10.75 0 0.04 0.25 1.15 E8DCC0
+    box 6.03 11.95 2.75 0.03 0.9 0.42 C lit
+    box 6.03 11.95 3.85 0.03 0.9 0.42 C lit
+    box 6.05 10.75 3.3 0.04 0.25 1.15 E8DCC0
+    box 6.02 8.55 -4.86 0.12 4.25 0.14 A:0.9
+    box 6.02 8.55 -1.65 0.12 4.25 0.28 A:0.9
+    box 6.02 8.55 1.65 0.12 4.25 0.28 A:0.9
+    box 6.02 8.55 4.86 0.12 4.25 0.14 A:0.9
+    quad 6.8 12.9 -5 6 13.6 -5 6 13.6 5 6.8 12.9 5 A8472E
+    tube 6.82 12.92 -4.5 6.05 13.6 -4.5 0.07 4 8A3824
+    tube 6.82 12.92 -3.5 6.05 13.6 -3.5 0.07 4 8A3824
+    tube 6.82 12.92 -2.5 6.05 13.6 -2.5 0.07 4 8A3824
+    tube 6.82 12.92 -1.5 6.05 13.6 -1.5 0.07 4 8A3824
+    tube 6.82 12.92 -0.5 6.05 13.6 -0.5 0.07 4 8A3824
+    tube 6.82 12.92 0.5 6.05 13.6 0.5 0.07 4 8A3824
+    tube 6.82 12.92 1.5 6.05 13.6 1.5 0.07 4 8A3824
+    tube 6.82 12.92 2.5 6.05 13.6 2.5 0.07 4 8A3824
+    tube 6.82 12.92 3.5 6.05 13.6 3.5 0.07 4 8A3824
+    tube 6.82 12.92 4.5 6.05 13.6 4.5 0.07 4 8A3824
+    box 5.9 13.9 0 0.2 0.3 5 A
+    box 5.92 14.27 0 0.26 0.07 5 E8DCC0
+    box -0.15 13.65 0 5.85 0.05 5 6A625A
+
+shape FL_ELP_STAR_MOUNTAIN
+    # El Paso: a shoulder of the Franklin Mountains above the roofs: bare brown rock ridges with the great five-pointed star of lamps on the face.
+    blob -14 0 0 26 46 44 8A6650 0.3
+    blob -18 0 -34 20 34 30 7A5A48 0.3
+    blob -18 0 36 22 38 30 96705A 0.3
+    blob -4 0 -18 16 22 20 A07C60 0.3
+    blob -2 0 24 14 18 22 8A6650 0.3
+    tube 17.5 42 0 17.5 33.21 -3.06 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 42 0 17 33.21 -3.06 E8D890 glow
+    tube 17.5 33.21 -3.06 17.5 33.02 -12.36 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 33.21 -3.06 17 33.02 -12.36 E8D890 glow
+    tube 17.5 33.02 -12.36 17.5 27.39 -4.95 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 33.02 -12.36 17 27.39 -4.95 E8D890 glow
+    tube 17.5 27.39 -4.95 17.5 18.48 -7.64 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 27.39 -4.95 17 18.48 -7.64 E8D890 glow
+    tube 17.5 18.48 -7.64 17.5 23.8 0 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 18.48 -7.64 17 23.8 0 E8D890 glow
+    tube 17.5 23.8 0 17.5 18.48 7.64 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 23.8 0 17 18.48 7.64 E8D890 glow
+    tube 17.5 18.48 7.64 17.5 27.39 4.95 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 18.48 7.64 17 27.39 4.95 E8D890 glow
+    tube 17.5 27.39 4.95 17.5 33.02 12.36 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 27.39 4.95 17 33.02 12.36 E8D890 glow
+    tube 17.5 33.02 12.36 17.5 33.21 3.06 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 33.02 12.36 17 33.21 3.06 E8D890 glow
+    tube 17.5 33.21 3.06 17.5 42 0 0.55 5 FFF2B0 glow
+    tri 17 29 0 17 33.21 3.06 17 42 0 E8D890 glow
+    tube 4 42 0 17.3 42 0 0.18 4 5A4A3E
+    tube 4 33.21 -3.06 17.3 33.21 -3.06 0.18 4 5A4A3E
+    tube 4 33.02 -12.36 17.3 33.02 -12.36 0.18 4 5A4A3E
+    tube 4 27.39 -4.95 17.3 27.39 -4.95 0.18 4 5A4A3E
+    tube 4 18.48 -7.64 17.3 18.48 -7.64 0.18 4 5A4A3E
+    tube 4 23.8 0 17.3 23.8 0 0.18 4 5A4A3E
+    tube 4 18.48 7.64 17.3 18.48 7.64 0.18 4 5A4A3E
+    tube 4 27.39 4.95 17.3 27.39 4.95 0.18 4 5A4A3E
+    tube 4 33.02 12.36 17.3 33.02 12.36 0.18 4 5A4A3E
+    tube 4 33.21 3.06 17.3 33.21 3.06 0.18 4 5A4A3E
+
+shape FL_ELP_YSLETA
+    # El Paso: the old white mission of Ysleta: a plain stucco church with a curved gable and, beside the door, the tower capped by its silver dome.
+    box -7 5 0 11 5 6 F2EEE4
+    box 3.7 10.7 0 0.7 0.7 6 F2EEE4
+    tri 4.42 11.4 -4.4 4.42 11.4 4.4 4.42 15.2 0 F2EEE4
+    arch 4.5 11.4 0 9 4 0.3 12 F2EEE4
+    tube 4.45 15.4 0 4.45 17.4 0 0.12 4 3A2E26
+    tube 4.45 16.7 -0.7 4.45 16.7 0.7 0.12 4 3A2E26
+    box 4.05 2.4 0 0.06 2.4 1.3 5A3A24
+    arch 4.15 4.8 0 3.2 1.3 0.28 8 B8603E
+    box 4.08 8 0 0.05 0.8 0.8 C lit
+    box -7 10.2 -6 11 0.2 0.2 B8603E
+    box -7 10.2 6 11 0.2 0.2 B8603E
+    box -13 4 -6.4 0.6 4 0.3 E4DED0
+    box -7 4 -6.4 0.6 4 0.3 E4DED0
+    box -1 4 -6.4 0.6 4 0.3 E4DED0
+    box 2.5 7.5 8.5 2.5 7.5 2.5 F2EEE4
+    box 2.5 15.35 8.5 2.8 0.35 2.8 B8603E
+    box 2.5 18.1 8.5 1.9 2.4 1.9 F2EEE4
+    box 4.45 17.8 7.6 0.05 1.4 0.55 3A2A20
+    arch 4.52 19.2 7.6 1.1 0.6 0.12 6 B8603E
+    box 4.45 17.8 9.4 0.05 1.4 0.55 3A2A20
+    arch 4.52 19.2 9.4 1.1 0.6 0.12 6 B8603E
+    box 2.5 20.8 8.5 2.1 0.3 2.1 B8603E
+    cyl 2.5 21.1 8.5 1.9 1.9 1.5 8 F2EEE4
+    dome 2.5 22.6 8.5 2.1 2.8 C4CCD4 shiny
+    cyl 2.5 25.2 8.5 0.45 0.4 1 8 C4CCD4 shiny
+    tube 2.5 26.2 8.5 2.5 28 8.5 0.1 4 3A2E26
+    tube 2.5 27.4 8 2.5 27.4 9 0.1 4 3A2E26
+
+shape FL_ELP_PLAZA_THEATRE
+    # El Paso: the old picture palace of 1930: a tan Spanish front with a tiled corner tower, arched top windows, a tall upright sign and a lit canopy.
+    box -3 8.5 0 9 8.5 12 D8B888
+    box 6.15 16.9 0 0.55 0.5 12 A8472E
+    box 6.04 11.5 -8.5 0.04 2 1 C lit
+    arch 6.12 13.5 -8.5 2 1 0.22 8 F2E6CC
+    box 6.04 11.5 -5 0.04 2 1 C lit
+    arch 6.12 13.5 -5 2 1 0.22 8 F2E6CC
+    box 6.04 11.5 -1.5 0.04 2 1 C lit
+    arch 6.12 13.5 -1.5 2 1 0.22 8 F2E6CC
+    box 6.04 11.5 2 0.04 2 1 C lit
+    arch 6.12 13.5 2 2 1 0.22 8 F2E6CC
+    box 3.5 12.5 9 3.5 12.5 3 D8B888
+    box 3.5 25.4 9 3.9 0.4 3.4 F2E6CC
+    hip 3.5 25.8 9 3.6 3.1 4 0.6 A8472E
+    box 7.05 21.5 7.6 0.05 1.8 0.8 3A2A22
+    arch 7.14 23.3 7.6 1.6 0.9 0.2 6 F2E6CC
+    box 7.05 21.5 10.4 0.05 1.8 0.8 3A2A22
+    arch 7.14 23.3 10.4 1.6 0.9 0.2 6 F2E6CC
+    box 7.5 5.25 -2.5 1.5 0.65 7.5 7A2420
+    text 9.06 5.25 -2.5 0.8 FFF0C0 NOW SHOWING glow
+    repeat 15 0 0 1.03
+    box 9.1 4.72 -9.7 0.08 0.1 0.1 FFE8A0 glow
+    box 7.5 13.5 9 0.3 5.5 0.4 7A2420
+    text 7.86 17.6 9 1.6 FFE070 P glow
+    text 7.86 15.5 9 1.6 FFE070 L glow
+    text 7.86 13.4 9 1.6 FFE070 A glow
+    text 7.86 11.3 9 1.6 FFE070 Z glow
+    text 7.86 9.2 9 1.6 FFE070 A glow
+
+shape FL_ELP_ALLIGATORS
+    # El Paso: the plaza fountain of painted alligators: a round basin with a rock in the middle, three snapping alligators heaped on it and jets of water.
+    cyl 0 0 0 4.2 4.2 0.6 18 C8B8A0
+    cyl 0 0.55 0 3.8 3.8 0.08 18 4A9AB0 water
+    blob 0 0.8 0 1.6 1.2 1.6 8A8074 0.3
+    animal alligator 0.9 1.7 0 20 stand scale 1.25 coat 4E6A3A A8B070
+    animal alligator -0.6 0.9 1.4 130 stand scale 1.1 coat 5A7040 A8B070
+    animal alligator -0.6 0.9 -1.4 250 stand scale 1.1 coat 46603A A8B070
+    tube 1.8 0.6 -2.6 0.8 2.6 -1.3 0.05 4 CDEFFA water
+    tube -1.8 0.6 -2.6 -0.8 2.6 -1.3 0.05 4 CDEFFA water
+    tube 1.8 0.6 2.6 0.8 2.6 1.3 0.05 4 CDEFFA water
+    tube -1.8 0.6 2.6 -0.8 2.6 1.3 0.05 4 CDEFFA water
+
+shape FL_ELP_RISTRAS
+    # El Paso: long strings of dried red chile hung from a wooden rack at the kerb, with a basket of green ones below.
+    home place:EL_PASO | 0.02 1.8 3.2 | town
+    cyl 0 0 -1 0.06 0.05 2.1 6 7A5636
+    cyl 0 0 1 0.06 0.05 2.1 6 7A5636
+    tube 0 2.1 -1.1 0 2.1 1.1 0.05 6 7A5636
+    tube 0 2.1 -0.65 0 1.95 -0.65 0.01 3 C8B070
+    tbox 0 0.75 -0.65 0.04 0.04 0 1.95 -0.65 0.14 0.14 A81C12
+    blob 0.07 1.82 -0.72 0.07 0.11 0.07 C8261A
+    blob 0.07 1.54 -0.58 0.07 0.11 0.07 C8261A
+    blob 0.07 1.26 -0.72 0.07 0.11 0.07 C8261A
+    tube 0 2.1 -0.22 0 1.95 -0.22 0.01 3 C8B070
+    tbox 0 1 -0.22 0.04 0.04 0 1.95 -0.22 0.14 0.14 A81C12
+    blob 0.07 1.82 -0.29 0.07 0.11 0.07 C8261A
+    blob 0.07 1.54 -0.15 0.07 0.11 0.07 C8261A
+    blob 0.07 1.26 -0.29 0.07 0.11 0.07 C8261A
+    tube 0 2.1 0.22 0 1.95 0.22 0.01 3 C8B070
+    tbox 0 0.75 0.22 0.04 0.04 0 1.95 0.22 0.14 0.14 A81C12
+    blob 0.07 1.82 0.15 0.07 0.11 0.07 C8261A
+    blob 0.07 1.54 0.29 0.07 0.11 0.07 C8261A
+    blob 0.07 1.26 0.15 0.07 0.11 0.07 C8261A
+    tube 0 2.1 0.65 0 1.95 0.65 0.01 3 C8B070
+    tbox 0 1 0.65 0.04 0.04 0 1.95 0.65 0.14 0.14 A81C12
+    blob 0.07 1.82 0.58 0.07 0.11 0.07 C8261A
+    blob 0.07 1.54 0.72 0.07 0.11 0.07 C8261A
+    blob 0.07 1.26 0.58 0.07 0.11 0.07 C8261A
+    cyl 0.25 0 0 0.2 0.28 0.26 8 B8905A
+    dome 0.25 0.25 0 0.25 0.13 4E8A2E
+
+shape FL_TUS_SONORAN_ROW
+    # Tucson: a Sonoran adobe row of the old barrio: one flat-roofed storey at the pavement in a strong colour, a plain parapet and roof spouts.
+    box 0 2.5 0 6 2.5 5 A
+    box 5.89 5.35 0 0.19 0.35 5 A
+    box 5.9 5.76 0 0.24 0.06 5 B
+    box -0.15 5.05 0 5.85 0.05 5 8A7A66
+    box 6.35 4.5 -3.3 0.32 0.08 0.14 6A4A30
+    box 6.35 4.5 0 0.32 0.08 0.14 6A4A30
+    box 6.35 4.5 3.3 0.32 0.08 0.14 6A4A30
+    box 5.98 4.15 0 0.08 0.06 5 B
+
+shape FL_TUS_VIGA_HOUSE
+    # Tucson: an adobe house with the round roof beams poking through above the windows and a small stepped parapet.
+    box 0 3.3 0 6 3.3 5 A
+    tube 5.95 5.9 -4.2 6.65 5.9 -4.2 0.13 6 6A4426
+    tube 5.95 5.9 -3 6.65 5.9 -3 0.13 6 6A4426
+    tube 5.95 5.9 -1.8 6.65 5.9 -1.8 0.13 6 6A4426
+    tube 5.95 5.9 -0.6 6.65 5.9 -0.6 0.13 6 6A4426
+    tube 5.95 5.9 0.6 6.65 5.9 0.6 0.13 6 6A4426
+    tube 5.95 5.9 1.8 6.65 5.9 1.8 0.13 6 6A4426
+    tube 5.95 5.9 3 6.65 5.9 3 0.13 6 6A4426
+    tube 5.95 5.9 4.2 6.65 5.9 4.2 0.13 6 6A4426
+    box 6.03 4.95 -2.6 0.03 0.55 0.65 C lit
+    box 6.09 5.58 -2.6 0.07 0.08 0.85 6A4426
+    box 6.09 4.36 -2.6 0.07 0.06 0.85 B
+    box 6.03 4.95 2.6 0.03 0.55 0.65 C lit
+    box 6.09 5.58 2.6 0.07 0.08 0.85 6A4426
+    box 6.09 4.36 2.6 0.07 0.06 0.85 B
+    box 5.9 6.95 -3.5 0.2 0.35 1.5 A
+    box 5.9 6.75 0 0.2 0.15 2 A
+    box 5.9 7.1 3.5 0.2 0.5 1.5 A
+    box -0.15 6.65 0 5.85 0.05 5 8A7A66
+
+shape FL_TUS_REVIVAL
+    # Tucson: a Spanish revival block: two storeys of warm stucco under a red tile pent roof, round-headed windows and a wrought iron balcony.
+    box 0 4.2 0 6 4.2 5 A
+    box 6.03 5.85 -3.2 0.03 0.95 0.6 C lit
+    tri 6.07 6.8 -3.8 6.07 6.8 -2.6 6.07 7.3 -3.2 C lit
+    arch 6.12 6.8 -3.2 1.3 0.65 0.13 8 B
+    box 6.03 5.85 3.2 0.03 0.95 0.6 C lit
+    tri 6.07 6.8 2.6 6.07 6.8 3.8 6.07 7.3 3.2 C lit
+    arch 6.12 6.8 3.2 1.3 0.65 0.13 8 B
+    box 6.03 5.7 0 0.03 1.1 0.75 4A3020
+    box 6.42 4.47 0 0.42 0.07 1.4 B
+    railing 6.8 4.55 -1.4 0 1 2.8 0.95 26282A 9
+    quad 7 7.9 -5 6 8.9 -5 6 8.9 5 7 7.9 5 A84A30
+    tube 7.02 7.92 -4.5 6.05 8.9 -4.5 0.08 4 8A3824
+    tube 7.02 7.92 -3.5 6.05 8.9 -3.5 0.08 4 8A3824
+    tube 7.02 7.92 -2.5 6.05 8.9 -2.5 0.08 4 8A3824
+    tube 7.02 7.92 -1.5 6.05 8.9 -1.5 0.08 4 8A3824
+    tube 7.02 7.92 -0.5 6.05 8.9 -0.5 0.08 4 8A3824
+    tube 7.02 7.92 0.5 6.05 8.9 0.5 0.08 4 8A3824
+    tube 7.02 7.92 1.5 6.05 8.9 1.5 0.08 4 8A3824
+    tube 7.02 7.92 2.5 6.05 8.9 2.5 0.08 4 8A3824
+    tube 7.02 7.92 3.5 6.05 8.9 3.5 0.08 4 8A3824
+    tube 7.02 7.92 4.5 6.05 8.9 4.5 0.08 4 8A3824
+    box 0 8.65 0 6 0.25 5 A
+    box 0 8.95 0 6 0.05 5 8A7A66
+
+shape FL_TUS_COURTHOUSE
+    # Tucson: the pink county courthouse: arched wings with red tile roofs round a taller middle, and the dome of blue, yellow and green tiles.
+    box -2.5 5.5 0 7.5 5.5 24 E4A08A
+    hip -2.5 11 0 7.5 24 2.8 0.5 A84A30
+    box 5.05 3.2 -21.25 0.05 2 1 3A2A24
+    arch 5.14 5.2 -21.25 2 1 0.22 8 F2E2D0
+    box 5.05 8.4 -21.25 0.05 1.3 0.7 C lit
+    box 5.05 3.2 -17.75 0.05 2 1 3A2A24
+    arch 5.14 5.2 -17.75 2 1 0.22 8 F2E2D0
+    box 5.05 8.4 -17.75 0.05 1.3 0.7 C lit
+    box 5.05 3.2 -14.25 0.05 2 1 3A2A24
+    arch 5.14 5.2 -14.25 2 1 0.22 8 F2E2D0
+    box 5.05 8.4 -14.25 0.05 1.3 0.7 C lit
+    box 5.05 3.2 -10.75 0.05 2 1 3A2A24
+    arch 5.14 5.2 -10.75 2 1 0.22 8 F2E2D0
+    box 5.05 8.4 -10.75 0.05 1.3 0.7 C lit
+    box 5.05 3.2 10.75 0.05 2 1 3A2A24
+    arch 5.14 5.2 10.75 2 1 0.22 8 F2E2D0
+    box 5.05 8.4 10.75 0.05 1.3 0.7 C lit
+    box 5.05 3.2 14.25 0.05 2 1 3A2A24
+    arch 5.14 5.2 14.25 2 1 0.22 8 F2E2D0
+    box 5.05 8.4 14.25 0.05 1.3 0.7 C lit
+    box 5.05 3.2 17.75 0.05 2 1 3A2A24
+    arch 5.14 5.2 17.75 2 1 0.22 8 F2E2D0
+    box 5.05 8.4 17.75 0.05 1.3 0.7 C lit
+    box 5.05 3.2 21.25 0.05 2 1 3A2A24
+    arch 5.14 5.2 21.25 2 1 0.22 8 F2E2D0
+    box 5.05 8.4 21.25 0.05 1.3 0.7 C lit
+    box 1.5 8.5 0 5.5 8.5 8 E4A08A
+    box 1.5 17.5 0 5.9 0.5 8.4 F2E2D0
+    merlons 7.2 18 -8 7.2 18 8 0.3 F2E2D0
+    box 7.06 5 0 0.06 4 2.6 3A2A24
+    arch 7.18 9 0 5.4 2.8 0.55 12 F2E2D0
+    cyl 7.5 0 -3.4 0.4 0.34 9 8 F2E2D0
+    cyl 7.5 0 3.4 0.4 0.34 9 8 F2E2D0
+    box 7.06 14 -6 0.05 1.6 0.6 C lit
+    arch 7.14 15.6 -6 1.3 0.7 0.15 6 F2E2D0
+    box 7.06 14 -3 0.05 1.6 0.6 C lit
+    arch 7.14 15.6 -3 1.3 0.7 0.15 6 F2E2D0
+    box 7.06 14 0 0.05 1.6 0.6 C lit
+    arch 7.14 15.6 0 1.3 0.7 0.15 6 F2E2D0
+    box 7.06 14 3 0.05 1.6 0.6 C lit
+    arch 7.14 15.6 3 1.3 0.7 0.15 6 F2E2D0
+    box 7.06 14 6 0.05 1.6 0.6 C lit
+    arch 7.14 15.6 6 1.3 0.7 0.15 6 F2E2D0
+    cyl 0 18 0 5.4 5.4 3.6 8 E4A08A
+    ring 8 5.15 0.39
+    box 0 19.8 0 0.12 1.1 0.8 3A2A24
+    cyl 0 21.6 0 5.8 5.8 0.7 16 F2E2D0
+    cyl 0 22.3 0 5 4.8 1.4 16 2E62B0
+    cyl 0 23.7 0 4.8 4.4 1.3 16 E8C040
+    cyl 0 25 0 4.4 3.8 1.3 16 3A8A5A
+    cyl 0 26.3 0 3.8 2.9 1.3 16 2E62B0
+    cyl 0 27.6 0 2.9 1.6 1.1 16 E8C040
+    dome 0 28.7 0 1.6 1 3A8A5A
+    cyl 0 29.6 0 0.8 0.8 1.8 8 F2E2D0
+    dome 0 31.4 0 0.95 1 2E62B0
+    spire 0 32.3 0 0.16 1.8 4 D8B040
+
+shape FL_TUS_SAN_XAVIER
+    # Tucson: the white desert mission of San Xavier: two towers, one with its dome and lantern and one left unfinished, the brown carved portal between and a low dome behind.
+    box -8.5 5.5 0 11.5 5.5 6 F4F1EA
+    cyl -10 11 0 5.2 5.2 2.4 8 F4F1EA
+    dome -10 13.4 0 5.3 4 F4F1EA
+    cyl -10 17.2 0 0.9 0.9 1.8 8 F4F1EA
+    dome -10 19 0 1 1 F4F1EA
+    box 3.4 7 0 0.8 7 5 B06A46
+    arch 4.3 14 0 10 3.2 0.5 12 B06A46
+    tri 4.22 14 -4.6 4.22 14 4.6 4.22 16.8 0 B06A46
+    box 4.25 2.6 0 0.06 2.6 1.3 4A2E1C
+    arch 4.34 5.2 0 3.4 1.5 0.3 10 F4F1EA
+    cyl 4.4 0.4 -3.6 0.3 0.26 12.6 8 C08458
+    cyl 4.4 0.4 -2.2 0.3 0.26 12.6 8 C08458
+    cyl 4.4 0.4 2.2 0.3 0.26 12.6 8 C08458
+    cyl 4.4 0.4 3.6 0.3 0.26 12.6 8 C08458
+    box 4.4 7.03 0 0.2 0.23 4.4 D8A070
+    box 4.4 10.42 0 0.2 0.22 4.4 D8A070
+    box 4.26 8.5 -1.1 0.05 1 0.5 C lit
+    box 4.26 8.5 1.1 0.05 1 0.5 C lit
+    box 0.75 7 -8.2 3.25 7 3 F4F1EA
+    box 4.05 8 -8.2 0.05 0.7 0.45 3A2A20
+    box 0.75 14.3 -8.2 3.55 0.3 3.3 F4F1EA
+    cyl 0.75 14.6 -8.2 2.9 2.9 5.2 8 F4F1EA
+    box 3.55 17 -9.2 0.1 1.5 0.55 3A2A20
+    box 3.55 17 -7.2 0.1 1.5 0.55 3A2A20
+    cyl 0.75 19.8 -8.2 3.2 3.2 0.6 8 F4F1EA
+    cyl 0.75 20.4 -8.2 2.1 2.1 2 8 F4F1EA
+    dome 0.75 22.4 -8.2 2.3 2.3 F4F1EA
+    cyl 0.75 24.6 -8.2 0.7 0.7 1.6 8 F4F1EA
+    dome 0.75 26.2 -8.2 0.8 0.8 F4F1EA
+    tube 0.75 27 -8.2 0.75 28.4 -8.2 0.08 4 3A2E26
+    box 0.75 7 8.2 3.25 7 3 F4F1EA
+    box 4.05 8 8.2 0.05 0.7 0.45 3A2A20
+    box 0.75 14.3 8.2 3.55 0.3 3.3 F4F1EA
+    cyl 0.75 14.6 8.2 2.9 2.9 5.2 8 F4F1EA
+    box 3.55 17 7.2 0.1 1.5 0.55 3A2A20
+    box 3.55 17 9.2 0.1 1.5 0.55 3A2A20
+    cyl 0.75 19.8 8.2 3.2 3.2 0.6 8 F4F1EA
+    cyl 0.75 20.4 8.2 2.6 2.6 1.2 8 F4F1EA
+    box 6.3 0.8 -9.5 0.3 0.8 4.5 F4F1EA
+    box 6.3 0.8 9.5 0.3 0.8 4.5 F4F1EA
+
+shape FL_TUS_A_MOUNTAIN
+    # Tucson: the dark volcanic hill west of the old town with the great white letter A on its flank and a few saguaros.
+    blob -6 0 0 24 36 40 6A4E40 0.25
+    blob -8 0 -30 18 22 26 5A443A 0.25
+    blob -8 0 30 20 24 26 7A5A48 0.25
+    blob 2 0 16 12 12 18 8A6A52 0.25
+    tube 16.5 12 -7 21.5 30 0 1.2 6 F4F2EA
+    tube 21.5 30 0 16.5 12 7 1.2 6 F4F2EA
+    tube 19.5 19.5 -4 19.5 19.5 4 1.2 6 F4F2EA
+    cyl 14 17 -22 0.35 0.3 5 6 4E7A44
+    tube 14 19 -22 14 19.6 -20.8 0.22 5 4E7A44
+    tube 14 19.6 -20.8 14 21 -20.8 0.22 5 4E7A44
+    cyl 14 9 -12 0.35 0.3 5 6 4E7A44
+    tube 14 11 -12 14 11.6 -10.8 0.22 5 4E7A44
+    tube 14 11.6 -10.8 14 13 -10.8 0.22 5 4E7A44
+    cyl 14 13 14 0.35 0.3 5 6 4E7A44
+    tube 14 15 14 14 15.6 15.2 0.22 5 4E7A44
+    tube 14 15.6 15.2 14 17 15.2 0.22 5 4E7A44
+    cyl 14 14 25 0.35 0.3 5 6 4E7A44
+    tube 14 16 25 14 16.6 26.2 0.22 5 4E7A44
+    tube 14 16.6 26.2 14 18 26.2 0.22 5 4E7A44
+    cyl 14 11 33 0.35 0.3 5 6 4E7A44
+    tube 14 13 33 14 13.6 34.2 0.22 5 4E7A44
+    tube 14 13.6 34.2 14 15 34.2 0.22 5 4E7A44
+
+shape FL_TUS_SAGUARO_GRAVEL
+    # Tucson: a giant saguaro of many arms in a gravel bed at the kerb, with a golden barrel cactus and a flowering wand of ocotillo.
+    home place:TUCSON | 0.035 1.8 3.5 | town
+    box 0 0.06 0 0.8 0.06 1.3 B89070
+    cyl 0 0 0 0.3 0.27 6.2 8 4A7840
+    dome 0 6.2 0 0.27 0.3 4A7840
+    tube 0 2.4 0 0 2.65 -0.95 0.17 6 4A7840
+    cyl 0 2.55 -0.95 0.18 0.17 2.4 7 4A7840
+    dome 0 4.95 -0.95 0.17 0.2 4A7840
+    tube 0 3.3 0 0 3.55 0.9 0.17 6 4A7840
+    cyl 0 3.45 0.9 0.18 0.17 1.6 7 4A7840
+    dome 0 5.05 0.9 0.17 0.2 4A7840
+    tube 0 3.8 0 0 4.05 -0.5 0.17 6 4A7840
+    cyl 0 3.95 -0.5 0.18 0.17 1.2 7 4A7840
+    dome 0 5.15 -0.5 0.17 0.2 4A7840
+    blob 0.3 0.32 0.85 0.3 0.3 0.3 A8A838 plain
+    blob 0.3 0.62 0.85 0.09 0.05 0.09 F0C830
+    tube -0.2 0.1 -0.85 0.12 2.1 -0.53 0.03 4 6A7A48
+    blob 0.12 2.2 -0.53 0.06 0.14 0.06 E8401E
+    tube -0.2 0.1 -0.85 -0.6 2.1 -0.77 0.03 4 6A7A48
+    blob -0.6 2.2 -0.77 0.06 0.14 0.06 E8401E
+    tube -0.2 0.1 -0.85 -0.12 2.1 -1.33 0.03 4 6A7A48
+    blob -0.12 2.2 -1.33 0.06 0.14 0.06 E8401E
+    tube -0.2 0.1 -0.85 -0.36 2.1 -0.37 0.03 4 6A7A48
+    blob -0.36 2.2 -0.37 0.06 0.14 0.06 E8401E
+
+shape FL_EDM_STRATHCONA
+    # Edmonton: an Old Strathcona block of 1900s red brick: stone sills and arches, a corbelled parapet and a date tablet.
+    box 0 4.7 0 6 4.7 5 A
+    box 6.03 6 -3.75 0.03 1.15 0.62 C lit
+    box 6.06 6 -3.75 0.02 0.05 0.64 F0EADA
+    box 6.08 4.72 -3.75 0.08 0.1 0.8 C8BCA4
+    arch 6.09 7.15 -3.75 1.4 0.5 0.2 4 C8BCA4
+    box 6.03 6 -1.25 0.03 1.15 0.62 C lit
+    box 6.06 6 -1.25 0.02 0.05 0.64 F0EADA
+    box 6.08 4.72 -1.25 0.08 0.1 0.8 C8BCA4
+    arch 6.09 7.15 -1.25 1.4 0.5 0.2 4 C8BCA4
+    box 6.03 6 1.25 0.03 1.15 0.62 C lit
+    box 6.06 6 1.25 0.02 0.05 0.64 F0EADA
+    box 6.08 4.72 1.25 0.08 0.1 0.8 C8BCA4
+    arch 6.09 7.15 1.25 1.4 0.5 0.2 4 C8BCA4
+    box 6.03 6 3.75 0.03 1.15 0.62 C lit
+    box 6.06 6 3.75 0.02 0.05 0.64 F0EADA
+    box 6.08 4.72 3.75 0.08 0.1 0.8 C8BCA4
+    arch 6.09 7.15 3.75 1.4 0.5 0.2 4 C8BCA4
+    box 6.02 8.3 0 0.12 0.12 5 A:0.8
+    repeat 10 0 0 1.04
+    box 6.12 8.7 -4.68 0.12 0.2 0.14 A:0.85
+    box 6 9.2 0 0.3 0.3 5 A
+    box 6.03 9.6 0 0.38 0.1 5 C8BCA4
+    box 6 10.25 0 0.3 0.55 1.4 A
+    tri 6.32 10.8 -1.6 6.32 10.8 1.6 6.32 11.7 0 C8BCA4
+    box 6.34 10.25 0 0.03 0.34 0.85 C8BCA4
+    text 6.4 10.25 0 0.45 5A3A2A 1907
+
+shape FL_EDM_SKINNY
+    # Edmonton: a pair of skinny infill houses, each a tall narrow box half a lot wide: dark siding, one with a steep gable, one flat, a wood panel and a tall window.
+    box 0 2.1 -2.5 6 2.1 2.5 A
+    box 0 7.1 -2.5 6 2.9 2.2 A
+    box 6.04 7.2 -3.7 0.03 2.4 0.45 B8823E
+    box 6.03 6.3 -1.95 0.03 1.1 0.95 C lit
+    box 6.03 8.9 -1.95 0.03 0.75 0.95 C lit
+    box 6.06 6.3 -1.95 0.02 1.15 0.05 E8E8E4
+    box 6.25 4.38 -2.5 0.25 0.08 2.2 E8E8E4
+    tri 6 10 -4.7 6 10 -0.3 6 13.2 -2.5 A
+    quad 6.25 10 -4.8 -6 10 -4.8 -6 13.35 -2.5 6.25 13.35 -2.5 3A3E42
+    quad 6.25 13.35 -2.5 -6 13.35 -2.5 -6 10 -0.2 6.25 10 -0.2 3A3E42
+    box 0 2.1 2.5 6 2.1 2.5 A:0.65
+    box 0 7.1 2.5 6 2.9 2.2 A:0.65
+    box 6.04 7.2 1.3 0.03 2.4 0.45 B8823E
+    box 6.03 6.3 3.05 0.03 1.1 0.95 C lit
+    box 6.03 8.9 3.05 0.03 0.75 0.95 C lit
+    box 6.06 6.3 3.05 0.02 1.15 0.05 E8E8E4
+    box 6.25 4.38 2.5 0.25 0.08 2.2 E8E8E4
+    box 0.12 10.18 2.5 6.22 0.17 2.3 E8E8E4
+
+shape FL_EDM_WALKUP
+    # Edmonton: a low apartment walk-up: stucco over brick, three floors of stacked balconies and a plain flat roof with vents.
+    box 0 6 0 6 6 5 A
+    box 6.03 5.5 -2.5 0.03 0.95 1.5 3A4650 glass
+    box 6.55 4.42 -2.5 0.55 0.08 1.9 D8D4CA
+    box 7.05 4.97 -2.5 0.05 0.48 1.9 B
+    box 6.03 5.5 2.5 0.03 0.95 1.5 3A4650 glass
+    box 6.55 4.42 2.5 0.55 0.08 1.9 D8D4CA
+    box 7.05 4.97 2.5 0.05 0.48 1.9 B
+    box 6.03 5.7 0 0.03 0.55 0.3 C lit
+    box 6.03 8 -2.5 0.03 0.95 1.5 3A4650 glass
+    box 6.55 6.92 -2.5 0.55 0.08 1.9 D8D4CA
+    box 7.05 7.47 -2.5 0.05 0.48 1.9 B
+    box 6.03 8 2.5 0.03 0.95 1.5 3A4650 glass
+    box 6.55 6.92 2.5 0.55 0.08 1.9 D8D4CA
+    box 7.05 7.47 2.5 0.05 0.48 1.9 B
+    box 6.03 8.2 0 0.03 0.55 0.3 C lit
+    box 6.03 10.5 -2.5 0.03 0.95 1.5 3A4650 glass
+    box 6.55 9.43 -2.5 0.55 0.08 1.9 D8D4CA
+    box 7.05 9.97 -2.5 0.05 0.47 1.9 B
+    box 6.03 10.5 2.5 0.03 0.95 1.5 3A4650 glass
+    box 6.55 9.43 2.5 0.55 0.08 1.9 D8D4CA
+    box 7.05 9.97 2.5 0.05 0.47 1.9 B
+    box 6.03 10.7 0 0.03 0.55 0.3 C lit
+    box 5.97 12.25 0 0.18 0.25 5 B
+    box -0.1 12.05 0 5.9 0.05 5 6A6A68
+    box -1.25 12.6 -2.4 0.75 0.5 0.6 A8ACB0
+    box -1.25 12.6 2.1 0.75 0.5 0.6 A8ACB0
+
+shape FL_EDM_HIGH_LEVEL
+    # Edmonton: the High Level Bridge, whole: a very long black steel deck truss striding across the river valley on tall trestle towers to abutments at both rims.
+    box -4 31.9 0 0.35 0.4 84 26282C
+    box -4 25.85 0 0.3 0.35 84 26282C
+    tube -4 26 -84 -4 32 -84 0.22 4 26282C
+    tube -4 32 -84 -4 26 -77 0.24 4 26282C
+    tube -4 26 -77 -4 32 -77 0.22 4 26282C
+    tube -4 26 -77 -4 32 -70 0.24 4 26282C
+    tube -4 26 -70 -4 32 -70 0.22 4 26282C
+    tube -4 32 -70 -4 26 -63 0.24 4 26282C
+    tube -4 26 -63 -4 32 -63 0.22 4 26282C
+    tube -4 26 -63 -4 32 -56 0.24 4 26282C
+    tube -4 26 -56 -4 32 -56 0.22 4 26282C
+    tube -4 32 -56 -4 26 -49 0.24 4 26282C
+    tube -4 26 -49 -4 32 -49 0.22 4 26282C
+    tube -4 26 -49 -4 32 -42 0.24 4 26282C
+    tube -4 26 -42 -4 32 -42 0.22 4 26282C
+    tube -4 32 -42 -4 26 -35 0.24 4 26282C
+    tube -4 26 -35 -4 32 -35 0.22 4 26282C
+    tube -4 26 -35 -4 32 -28 0.24 4 26282C
+    tube -4 26 -28 -4 32 -28 0.22 4 26282C
+    tube -4 32 -28 -4 26 -21 0.24 4 26282C
+    tube -4 26 -21 -4 32 -21 0.22 4 26282C
+    tube -4 26 -21 -4 32 -14 0.24 4 26282C
+    tube -4 26 -14 -4 32 -14 0.22 4 26282C
+    tube -4 32 -14 -4 26 -7 0.24 4 26282C
+    tube -4 26 -7 -4 32 -7 0.22 4 26282C
+    tube -4 26 -7 -4 32 0 0.24 4 26282C
+    tube -4 26 0 -4 32 0 0.22 4 26282C
+    tube -4 32 0 -4 26 7 0.24 4 26282C
+    tube -4 26 7 -4 32 7 0.22 4 26282C
+    tube -4 26 7 -4 32 14 0.24 4 26282C
+    tube -4 26 14 -4 32 14 0.22 4 26282C
+    tube -4 32 14 -4 26 21 0.24 4 26282C
+    tube -4 26 21 -4 32 21 0.22 4 26282C
+    tube -4 26 21 -4 32 28 0.24 4 26282C
+    tube -4 26 28 -4 32 28 0.22 4 26282C
+    tube -4 32 28 -4 26 35 0.24 4 26282C
+    tube -4 26 35 -4 32 35 0.22 4 26282C
+    tube -4 26 35 -4 32 42 0.24 4 26282C
+    tube -4 26 42 -4 32 42 0.22 4 26282C
+    tube -4 32 42 -4 26 49 0.24 4 26282C
+    tube -4 26 49 -4 32 49 0.22 4 26282C
+    tube -4 26 49 -4 32 56 0.24 4 26282C
+    tube -4 26 56 -4 32 56 0.22 4 26282C
+    tube -4 32 56 -4 26 63 0.24 4 26282C
+    tube -4 26 63 -4 32 63 0.22 4 26282C
+    tube -4 26 63 -4 32 70 0.24 4 26282C
+    tube -4 26 70 -4 32 70 0.22 4 26282C
+    tube -4 32 70 -4 26 77 0.24 4 26282C
+    tube -4 26 77 -4 32 77 0.22 4 26282C
+    tube -4 26 77 -4 32 84 0.24 4 26282C
+    tube -6.8 -6 -65.6 -4 26 -64 0.4 5 26282C
+    tube -6.8 -6 -54.4 -4 26 -56 0.4 5 26282C
+    tube -5.2 0 -64.6 -4.6 9 -55.7 0.16 4 26282C
+    tube -5.2 0 -55.4 -4.6 9 -64.3 0.16 4 26282C
+    tube -5.2 9 -64.6 -4.6 18 -55.7 0.16 4 26282C
+    tube -5.2 9 -55.4 -4.6 18 -64.3 0.16 4 26282C
+    tube -5.2 18 -64.6 -4.6 26 -55.7 0.16 4 26282C
+    tube -5.2 18 -55.4 -4.6 26 -64.3 0.16 4 26282C
+    tube -6.8 -6 -35.6 -4 26 -34 0.4 5 26282C
+    tube -6.8 -6 -24.4 -4 26 -26 0.4 5 26282C
+    tube -5.2 0 -34.6 -4.6 9 -25.7 0.16 4 26282C
+    tube -5.2 0 -25.4 -4.6 9 -34.3 0.16 4 26282C
+    tube -5.2 9 -34.6 -4.6 18 -25.7 0.16 4 26282C
+    tube -5.2 9 -25.4 -4.6 18 -34.3 0.16 4 26282C
+    tube -5.2 18 -34.6 -4.6 26 -25.7 0.16 4 26282C
+    tube -5.2 18 -25.4 -4.6 26 -34.3 0.16 4 26282C
+    tube -6.8 -6 -5.6 -4 26 -4 0.4 5 26282C
+    tube -6.8 -6 5.6 -4 26 4 0.4 5 26282C
+    tube -5.2 0 -4.6 -4.6 9 4.3 0.16 4 26282C
+    tube -5.2 0 4.6 -4.6 9 -4.3 0.16 4 26282C
+    tube -5.2 9 -4.6 -4.6 18 4.3 0.16 4 26282C
+    tube -5.2 9 4.6 -4.6 18 -4.3 0.16 4 26282C
+    tube -5.2 18 -4.6 -4.6 26 4.3 0.16 4 26282C
+    tube -5.2 18 4.6 -4.6 26 -4.3 0.16 4 26282C
+    tube -6.8 -6 24.4 -4 26 26 0.4 5 26282C
+    tube -6.8 -6 35.6 -4 26 34 0.4 5 26282C
+    tube -5.2 0 25.4 -4.6 9 34.3 0.16 4 26282C
+    tube -5.2 0 34.6 -4.6 9 25.7 0.16 4 26282C
+    tube -5.2 9 25.4 -4.6 18 34.3 0.16 4 26282C
+    tube -5.2 9 34.6 -4.6 18 25.7 0.16 4 26282C
+    tube -5.2 18 25.4 -4.6 26 34.3 0.16 4 26282C
+    tube -5.2 18 34.6 -4.6 26 25.7 0.16 4 26282C
+    tube -6.8 -6 54.4 -4 26 56 0.4 5 26282C
+    tube -6.8 -6 65.6 -4 26 64 0.4 5 26282C
+    tube -5.2 0 55.4 -4.6 9 64.3 0.16 4 26282C
+    tube -5.2 0 64.6 -4.6 9 55.7 0.16 4 26282C
+    tube -5.2 9 55.4 -4.6 18 64.3 0.16 4 26282C
+    tube -5.2 9 64.6 -4.6 18 55.7 0.16 4 26282C
+    tube -5.2 18 55.4 -4.6 26 64.3 0.16 4 26282C
+    tube -5.2 18 64.6 -4.6 26 55.7 0.16 4 26282C
+    box 4 31.9 0 0.35 0.4 84 26282C
+    box 4 25.85 0 0.3 0.35 84 26282C
+    tube 4 26 -84 4 32 -84 0.22 4 26282C
+    tube 4 32 -84 4 26 -77 0.24 4 26282C
+    tube 4 26 -77 4 32 -77 0.22 4 26282C
+    tube 4 26 -77 4 32 -70 0.24 4 26282C
+    tube 4 26 -70 4 32 -70 0.22 4 26282C
+    tube 4 32 -70 4 26 -63 0.24 4 26282C
+    tube 4 26 -63 4 32 -63 0.22 4 26282C
+    tube 4 26 -63 4 32 -56 0.24 4 26282C
+    tube 4 26 -56 4 32 -56 0.22 4 26282C
+    tube 4 32 -56 4 26 -49 0.24 4 26282C
+    tube 4 26 -49 4 32 -49 0.22 4 26282C
+    tube 4 26 -49 4 32 -42 0.24 4 26282C
+    tube 4 26 -42 4 32 -42 0.22 4 26282C
+    tube 4 32 -42 4 26 -35 0.24 4 26282C
+    tube 4 26 -35 4 32 -35 0.22 4 26282C
+    tube 4 26 -35 4 32 -28 0.24 4 26282C
+    tube 4 26 -28 4 32 -28 0.22 4 26282C
+    tube 4 32 -28 4 26 -21 0.24 4 26282C
+    tube 4 26 -21 4 32 -21 0.22 4 26282C
+    tube 4 26 -21 4 32 -14 0.24 4 26282C
+    tube 4 26 -14 4 32 -14 0.22 4 26282C
+    tube 4 32 -14 4 26 -7 0.24 4 26282C
+    tube 4 26 -7 4 32 -7 0.22 4 26282C
+    tube 4 26 -7 4 32 0 0.24 4 26282C
+    tube 4 26 0 4 32 0 0.22 4 26282C
+    tube 4 32 0 4 26 7 0.24 4 26282C
+    tube 4 26 7 4 32 7 0.22 4 26282C
+    tube 4 26 7 4 32 14 0.24 4 26282C
+    tube 4 26 14 4 32 14 0.22 4 26282C
+    tube 4 32 14 4 26 21 0.24 4 26282C
+    tube 4 26 21 4 32 21 0.22 4 26282C
+    tube 4 26 21 4 32 28 0.24 4 26282C
+    tube 4 26 28 4 32 28 0.22 4 26282C
+    tube 4 32 28 4 26 35 0.24 4 26282C
+    tube 4 26 35 4 32 35 0.22 4 26282C
+    tube 4 26 35 4 32 42 0.24 4 26282C
+    tube 4 26 42 4 32 42 0.22 4 26282C
+    tube 4 32 42 4 26 49 0.24 4 26282C
+    tube 4 26 49 4 32 49 0.22 4 26282C
+    tube 4 26 49 4 32 56 0.24 4 26282C
+    tube 4 26 56 4 32 56 0.22 4 26282C
+    tube 4 32 56 4 26 63 0.24 4 26282C
+    tube 4 26 63 4 32 63 0.22 4 26282C
+    tube 4 26 63 4 32 70 0.24 4 26282C
+    tube 4 26 70 4 32 70 0.22 4 26282C
+    tube 4 32 70 4 26 77 0.24 4 26282C
+    tube 4 26 77 4 32 77 0.22 4 26282C
+    tube 4 26 77 4 32 84 0.24 4 26282C
+    tube 6.8 -6 -65.6 4 26 -64 0.4 5 26282C
+    tube 6.8 -6 -54.4 4 26 -56 0.4 5 26282C
+    tube 5.2 0 -64.6 4.6 9 -55.7 0.16 4 26282C
+    tube 5.2 0 -55.4 4.6 9 -64.3 0.16 4 26282C
+    tube 5.2 9 -64.6 4.6 18 -55.7 0.16 4 26282C
+    tube 5.2 9 -55.4 4.6 18 -64.3 0.16 4 26282C
+    tube 5.2 18 -64.6 4.6 26 -55.7 0.16 4 26282C
+    tube 5.2 18 -55.4 4.6 26 -64.3 0.16 4 26282C
+    tube 6.8 -6 -35.6 4 26 -34 0.4 5 26282C
+    tube 6.8 -6 -24.4 4 26 -26 0.4 5 26282C
+    tube 5.2 0 -34.6 4.6 9 -25.7 0.16 4 26282C
+    tube 5.2 0 -25.4 4.6 9 -34.3 0.16 4 26282C
+    tube 5.2 9 -34.6 4.6 18 -25.7 0.16 4 26282C
+    tube 5.2 9 -25.4 4.6 18 -34.3 0.16 4 26282C
+    tube 5.2 18 -34.6 4.6 26 -25.7 0.16 4 26282C
+    tube 5.2 18 -25.4 4.6 26 -34.3 0.16 4 26282C
+    tube 6.8 -6 -5.6 4 26 -4 0.4 5 26282C
+    tube 6.8 -6 5.6 4 26 4 0.4 5 26282C
+    tube 5.2 0 -4.6 4.6 9 4.3 0.16 4 26282C
+    tube 5.2 0 4.6 4.6 9 -4.3 0.16 4 26282C
+    tube 5.2 9 -4.6 4.6 18 4.3 0.16 4 26282C
+    tube 5.2 9 4.6 4.6 18 -4.3 0.16 4 26282C
+    tube 5.2 18 -4.6 4.6 26 4.3 0.16 4 26282C
+    tube 5.2 18 4.6 4.6 26 -4.3 0.16 4 26282C
+    tube 6.8 -6 24.4 4 26 26 0.4 5 26282C
+    tube 6.8 -6 35.6 4 26 34 0.4 5 26282C
+    tube 5.2 0 25.4 4.6 9 34.3 0.16 4 26282C
+    tube 5.2 0 34.6 4.6 9 25.7 0.16 4 26282C
+    tube 5.2 9 25.4 4.6 18 34.3 0.16 4 26282C
+    tube 5.2 9 34.6 4.6 18 25.7 0.16 4 26282C
+    tube 5.2 18 25.4 4.6 26 34.3 0.16 4 26282C
+    tube 5.2 18 34.6 4.6 26 25.7 0.16 4 26282C
+    tube 6.8 -6 54.4 4 26 56 0.4 5 26282C
+    tube 6.8 -6 65.6 4 26 64 0.4 5 26282C
+    tube 5.2 0 55.4 4.6 9 64.3 0.16 4 26282C
+    tube 5.2 0 64.6 4.6 9 55.7 0.16 4 26282C
+    tube 5.2 9 55.4 4.6 18 64.3 0.16 4 26282C
+    tube 5.2 9 64.6 4.6 18 55.7 0.16 4 26282C
+    tube 5.2 18 55.4 4.6 26 64.3 0.16 4 26282C
+    tube 5.2 18 64.6 4.6 26 55.7 0.16 4 26282C
+    tube -5.2 9 -60 5.2 9 -60 0.25 4 26282C
+    tube -5.2 18 -60 5.2 18 -60 0.25 4 26282C
+    box 0 -5 -65 8 2 1.6 A8A296
+    box 0 -5 -55 8 2 1.6 A8A296
+    tube -5.2 9 -30 5.2 9 -30 0.25 4 26282C
+    tube -5.2 18 -30 5.2 18 -30 0.25 4 26282C
+    box 0 -5 -35 8 2 1.6 A8A296
+    box 0 -5 -25 8 2 1.6 A8A296
+    tube -5.2 9 0 5.2 9 0 0.25 4 26282C
+    tube -5.2 18 0 5.2 18 0 0.25 4 26282C
+    box 0 -5 -5 8 2 1.6 A8A296
+    box 0 -5 5 8 2 1.6 A8A296
+    tube -5.2 9 30 5.2 9 30 0.25 4 26282C
+    tube -5.2 18 30 5.2 18 30 0.25 4 26282C
+    box 0 -5 25 8 2 1.6 A8A296
+    box 0 -5 35 8 2 1.6 A8A296
+    tube -5.2 9 60 5.2 9 60 0.25 4 26282C
+    tube -5.2 18 60 5.2 18 60 0.25 4 26282C
+    box 0 -5 55 8 2 1.6 A8A296
+    box 0 -5 65 8 2 1.6 A8A296
+    box 0 32.55 0 4.6 0.25 84 44474C
+    railing 4.55 32.8 -84 0 1 168 1.2 26282C 60
+    box 0 12.9 -87 6 19.9 3 B4AC9C
+    box 0 12.9 87 6 19.9 3 B4AC9C
+
+shape FL_EDM_MUTTART
+    # Edmonton: the four glass pyramids of the river-valley conservatory, two large and two small, round a low entrance.
+    box 0 1 -16 12.5 1 12.5 B8B2A4
+    tbox 0 2 -16 12 12 0 21 -16 0.12 0.12 9CC8D4 glass
+    tube -12 2 -28 0 21 -16 0.28 4 E8ECEE
+    tube -12 2 -4 0 21 -16 0.28 4 E8ECEE
+    tube 12 2 -28 0 21 -16 0.28 4 E8ECEE
+    tube 12 2 -4 0 21 -16 0.28 4 E8ECEE
+    tube 8.04 8.27 -24.04 8.04 8.27 -7.96 0.16 4 E8ECEE
+    tube 8.04 8.27 -7.96 -8.04 8.27 -7.96 0.16 4 E8ECEE
+    tube -8.04 8.27 -7.96 -8.04 8.27 -24.04 0.16 4 E8ECEE
+    tube -8.04 8.27 -24.04 8.04 8.27 -24.04 0.16 4 E8ECEE
+    tube 4.08 14.54 -20.08 4.08 14.54 -11.92 0.16 4 E8ECEE
+    tube 4.08 14.54 -11.92 -4.08 14.54 -11.92 0.16 4 E8ECEE
+    tube -4.08 14.54 -11.92 -4.08 14.54 -20.08 0.16 4 E8ECEE
+    tube -4.08 14.54 -20.08 4.08 14.54 -20.08 0.16 4 E8ECEE
+    tube 12 2 -22 0.1 21 -16 0.12 3 E8ECEE
+    tube 12 2 -16 0.1 21 -16 0.12 3 E8ECEE
+    tube 12 2 -10 0.1 21 -16 0.12 3 E8ECEE
+    box -4 1 12 13.5 1 13.5 B8B2A4
+    tbox -4 2 12 13 13 -4 23 12 0.12 0.12 9CC8D4 glass
+    tube -17 2 -1 -4 23 12 0.28 4 E8ECEE
+    tube -17 2 25 -4 23 12 0.28 4 E8ECEE
+    tube 9 2 -1 -4 23 12 0.28 4 E8ECEE
+    tube 9 2 25 -4 23 12 0.28 4 E8ECEE
+    tube 4.71 8.93 3.29 4.71 8.93 20.71 0.16 4 E8ECEE
+    tube 4.71 8.93 20.71 -12.71 8.93 20.71 0.16 4 E8ECEE
+    tube -12.71 8.93 20.71 -12.71 8.93 3.29 0.16 4 E8ECEE
+    tube -12.71 8.93 3.29 4.71 8.93 3.29 0.16 4 E8ECEE
+    tube 0.42 15.86 7.58 0.42 15.86 16.42 0.16 4 E8ECEE
+    tube 0.42 15.86 16.42 -8.42 15.86 16.42 0.16 4 E8ECEE
+    tube -8.42 15.86 16.42 -8.42 15.86 7.58 0.16 4 E8ECEE
+    tube -8.42 15.86 7.58 0.42 15.86 7.58 0.16 4 E8ECEE
+    tube 9 2 5.5 -3.9 23 12 0.12 3 E8ECEE
+    tube 9 2 12 -3.9 23 12 0.12 3 E8ECEE
+    tube 9 2 18.5 -3.9 23 12 0.12 3 E8ECEE
+    box 8 1 30 7.5 1 7.5 B8B2A4
+    tbox 8 2 30 7 7 8 13 30 0.12 0.12 9CC8D4 glass
+    tube 1 2 23 8 13 30 0.28 4 E8ECEE
+    tube 1 2 37 8 13 30 0.28 4 E8ECEE
+    tube 15 2 23 8 13 30 0.28 4 E8ECEE
+    tube 15 2 37 8 13 30 0.28 4 E8ECEE
+    tube 12.69 5.63 25.31 12.69 5.63 34.69 0.16 4 E8ECEE
+    tube 12.69 5.63 34.69 3.31 5.63 34.69 0.16 4 E8ECEE
+    tube 3.31 5.63 34.69 3.31 5.63 25.31 0.16 4 E8ECEE
+    tube 3.31 5.63 25.31 12.69 5.63 25.31 0.16 4 E8ECEE
+    tube 10.38 9.26 27.62 10.38 9.26 32.38 0.16 4 E8ECEE
+    tube 10.38 9.26 32.38 5.62 9.26 32.38 0.16 4 E8ECEE
+    tube 5.62 9.26 32.38 5.62 9.26 27.62 0.16 4 E8ECEE
+    tube 5.62 9.26 27.62 10.38 9.26 27.62 0.16 4 E8ECEE
+    tube 15 2 26.5 8.1 13 30 0.12 3 E8ECEE
+    tube 15 2 30 8.1 13 30 0.12 3 E8ECEE
+    tube 15 2 33.5 8.1 13 30 0.12 3 E8ECEE
+    box 10 1 -34 8 1 8 B8B2A4
+    tbox 10 2 -34 7.5 7.5 10 14 -34 0.12 0.12 9CC8D4 glass
+    tube 2.5 2 -41.5 10 14 -34 0.28 4 E8ECEE
+    tube 2.5 2 -26.5 10 14 -34 0.28 4 E8ECEE
+    tube 17.5 2 -41.5 10 14 -34 0.28 4 E8ECEE
+    tube 17.5 2 -26.5 10 14 -34 0.28 4 E8ECEE
+    tube 15.02 5.96 -39.02 15.02 5.96 -28.98 0.16 4 E8ECEE
+    tube 15.02 5.96 -28.98 4.98 5.96 -28.98 0.16 4 E8ECEE
+    tube 4.98 5.96 -28.98 4.98 5.96 -39.02 0.16 4 E8ECEE
+    tube 4.98 5.96 -39.02 15.02 5.96 -39.02 0.16 4 E8ECEE
+    tube 12.55 9.92 -36.55 12.55 9.92 -31.45 0.16 4 E8ECEE
+    tube 12.55 9.92 -31.45 7.45 9.92 -31.45 0.16 4 E8ECEE
+    tube 7.45 9.92 -31.45 7.45 9.92 -36.55 0.16 4 E8ECEE
+    tube 7.45 9.92 -36.55 12.55 9.92 -36.55 0.16 4 E8ECEE
+    tube 17.5 2 -37.75 10.1 14 -34 0.12 3 E8ECEE
+    tube 17.5 2 -34 10.1 14 -34 0.12 3 E8ECEE
+    tube 17.5 2 -30.25 10.1 14 -34 0.12 3 E8ECEE
+    box 10 2 -1 4 2 3 D8D2C4
+    casements 14 0.6 -3.6 0 1 5.2 2.6 4 1 1 2.4 5A6A70 lit 0.5
+
+shape FL_EDM_LEGISLATURE
+    # Edmonton: the Legislature on its terrace: pale sandstone wings, a columned front and a high dome of warm terracotta on a colonnaded drum.
+    box 0 1.5 0 9 1.5 29 A49C90
+    box -0.5 8 0 7.5 5 28 D6C8A4
+    box -0.5 13.5 0 7.9 0.5 28.4 E8DEC0
+    box -0.5 14.5 0 7 0.5 27.5 8A8478
+    casements 7 4 -27.5 0 1 19 8 5 2 1.3 2.6 E8DEC0 lit 0.4
+    casements 7 4 8.5 0 1 19 8 5 2 1.3 2.6 E8DEC0 lit 0.4
+    box 8.5 3.3 0 1.5 0.3 7.5 E8DEC0
+    cyl 9.3 3.6 -6.3 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -4.5 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -2.7 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 -0.9 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 0.9 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 2.7 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 4.5 0.45 0.38 8.6 8 F4F0E6
+    cyl 9.3 3.6 6.3 0.45 0.38 8.6 8 F4F0E6
+    box 8.5 12.9 0 1.5 0.7 7.5 E8DEC0
+    tri 10 13.6 -7.5 10 13.6 7.5 10 17 0 D6C8A4
+    quad 10.2 13.6 -7.8 5 13.6 -7.8 5 17.3 0 10.2 17.3 0 E8DEC0
+    quad 10.2 17.3 0 5 17.3 0 5 13.6 7.8 10.2 13.6 7.8 E8DEC0
+    casements 7.02 4.2 -5.5 0 1 11 7 5 2 1 2.4 E8DEC0 lit 0.5
+    box -0.5 16.5 0 5.5 2.5 6.5 D6C8A4
+    cyl -0.5 19 0 6 6 2 16 E8DEC0
+    cyl -0.5 21 0 4.4 4.4 8 16 D6C8A4
+    at -0.5 0 0
+    ring 16 5.6 0
+    cyl 0 21 0 0.32 0.3 6.6 6 F4F0E6
+    at 0 0 0
+    cyl -0.5 27.6 0 6.1 6.1 1 16 E8DEC0
+    cyl -0.5 28.6 0 4.8 4.8 2.4 16 D6C8A4
+    dome -0.5 31 0 5.2 7.2 B8805A
+    cyl -0.5 38 0 1.3 1.3 3.2 8 E8DEC0
+    dome -0.5 41.2 0 1.4 1.6 B8805A
+    cyl -0.5 42.7 0 0.12 0.12 1.6 5 E8E0C8
+    blob -0.5 44.6 0 0.55 0.55 0.55 E8E0C8 shiny
+    box 12.5 0.4 0 1.5 0.4 14 B8B2A4
+    box 12.6 0.88 0 0.8 0.07 12 5AA0C0 water
+    tube 12.6 0.9 -9 12.6 3.4 -9 0.12 5 D8F0FA water
+    tube 12.6 0.9 -3 12.6 3.4 -3 0.12 5 D8F0FA water
+    tube 12.6 0.9 3 12.6 3.4 3 0.12 5 D8F0FA water
+    tube 12.6 0.9 9 12.6 3.4 9 0.12 5 D8F0FA water
+
+shape FL_EDM_PLUG_POSTS
+    # Edmonton: the winter plug-in posts at the kerb: short posts with a capped socket each and a coiled cord, for engine block heaters.
+    home place:EDMONTON | 0.04 0.7 1.6 | town
+    box 0 0.55 -1.2 0.06 0.55 0.06 7A8088
+    box 0 1.2 -1.2 0.11 0.16 0.14 C8CCD0
+    box 0.12 1.2 -1.2 0.01 0.09 0.09 2A62B0
+    box 0 1.39 -1.2 0.14 0.04 0.17 3A3E42
+    tube 0.1 1.1 -1.2 0.14 0.55 -1.08 0.02 4 F08A20
+    halo 0.12 0.52 -1.06 0.13 0.02 8 F08A20
+    box 0 0.55 1.2 0.06 0.55 0.06 7A8088
+    box 0 1.2 1.2 0.11 0.16 0.14 C8CCD0
+    box 0.12 1.2 1.2 0.01 0.09 0.09 2A62B0
+    box 0 1.39 1.2 0.14 0.04 0.17 3A3E42
+    tube 0.1 1.1 1.2 0.14 0.55 1.32 0.02 4 F08A20
+    halo 0.12 0.52 1.34 0.13 0.02 8 F08A20
+    tube -0.05 0.3 -1.2 -0.05 0.3 1.2 0.03 5 7A8088
+
+shape FL_SAC_STERNWHEELER
+    # Sacramento: an old river paddle steamer laid up at the waterfront: white decks, a red stern wheel and a tall funnel.
+    hull 0 -4 0 4.2 17 0 0.5 0 5 19 E8E4DA
+    box 0 0.8 -1 4.8 0.3 16 8A2A22
+    box 0 2.57 -1.5 4.4 1.53 13.5 F6F4EC
+    box 0 4.25 -1.5 4.9 0.15 14 D8D4C8
+    casements 4.4 1.8 -14.5 0 1 26 1.7 10 1 0.9 1.6 3A4A52 lit 0.45
+    box 0 5.87 -1.5 3.8 1.53 11.5 F6F4EC
+    box 0 7.55 -1.5 4.3 0.15 12 D8D4C8
+    casements 3.8 5.1 -12.5 0 1 22 1.7 10 1 0.9 1.6 3A4A52 lit 0.45
+    box 0 9.17 -2 2.8 1.53 8 F6F4EC
+    box 0 10.85 -2 3.3 0.15 8.5 D8D4C8
+    casements 2.8 8.4 -9.5 0 1 15 1.7 10 1 0.9 1.6 3A4A52 lit 0.45
+    box 0 12.27 2 2 1.33 2 F6F4EC
+    cyl 0 11 -5 0.8 0.8 7 10 22242A
+    cyl 0 17.4 -5 0.95 0.95 0.66 10 B8322A
+    at 0 2.6 -20.5
+    vring 10 2.3 0
+    box 0 0 0 4.2 0.45 0.1 B8322A
+    at 0 0 0
+    tube -4.3 2.6 -17 -4.3 2.6 -20.5 0.2 5 8A2A22
+    tube 4.3 2.6 -17 4.3 2.6 -20.5 0.2 5 8A2A22
+
+shape FL_STK_ASPARAGUS
+    # Stockton: crates of Delta asparagus standing upright in bundles on a low stand at the kerb.
+    home place:STOCKTON | 0.012 2 3.5 | town spring
+    box 0 0.3 0 0.4 0.05 1.1 A87C4A
+    box 0 0.13 -0.95 0.35 0.13 0.06 7A5A38
+    box 0 0.13 0.95 0.35 0.13 0.06 7A5A38
+    box 0 0.45 -0.7 0.3 0.1 0.3 C8A870
+    cyl -0.14 0.52 -0.83 0.09 0.09 0.34 6 6A9A40
+    spire -0.14 0.86 -0.83 0.1 0.14 6 7A5A78
+    cyl -0.14 0.62 -0.83 0.1 0.1 0.04 6 D8C070
+    cyl -0.14 0.52 -0.57 0.09 0.09 0.34 6 6A9A40
+    spire -0.14 0.86 -0.57 0.1 0.14 6 7A5A78
+    cyl -0.14 0.62 -0.57 0.1 0.1 0.04 6 D8C070
+    cyl 0.14 0.52 -0.83 0.09 0.09 0.34 6 6A9A40
+    spire 0.14 0.86 -0.83 0.1 0.14 6 7A5A78
+    cyl 0.14 0.62 -0.83 0.1 0.1 0.04 6 D8C070
+    cyl 0.14 0.52 -0.57 0.09 0.09 0.34 6 6A9A40
+    spire 0.14 0.86 -0.57 0.1 0.14 6 7A5A78
+    cyl 0.14 0.62 -0.57 0.1 0.1 0.04 6 D8C070
+    box 0 0.45 0 0.3 0.1 0.3 C8A870
+    cyl -0.14 0.52 -0.13 0.09 0.09 0.34 6 6A9A40
+    spire -0.14 0.86 -0.13 0.1 0.14 6 7A5A78
+    cyl -0.14 0.62 -0.13 0.1 0.1 0.04 6 D8C070
+    cyl -0.14 0.52 0.13 0.09 0.09 0.34 6 6A9A40
+    spire -0.14 0.86 0.13 0.1 0.14 6 7A5A78
+    cyl -0.14 0.62 0.13 0.1 0.1 0.04 6 D8C070
+    cyl 0.14 0.52 -0.13 0.09 0.09 0.34 6 6A9A40
+    spire 0.14 0.86 -0.13 0.1 0.14 6 7A5A78
+    cyl 0.14 0.62 -0.13 0.1 0.1 0.04 6 D8C070
+    cyl 0.14 0.52 0.13 0.09 0.09 0.34 6 6A9A40
+    spire 0.14 0.86 0.13 0.1 0.14 6 7A5A78
+    cyl 0.14 0.62 0.13 0.1 0.1 0.04 6 D8C070
+    box 0 0.45 0.7 0.3 0.1 0.3 C8A870
+    cyl -0.14 0.52 0.57 0.09 0.09 0.34 6 6A9A40
+    spire -0.14 0.86 0.57 0.1 0.14 6 7A5A78
+    cyl -0.14 0.62 0.57 0.1 0.1 0.04 6 D8C070
+    cyl -0.14 0.52 0.83 0.09 0.09 0.34 6 6A9A40
+    spire -0.14 0.86 0.83 0.1 0.14 6 7A5A78
+    cyl -0.14 0.62 0.83 0.1 0.1 0.04 6 D8C070
+    cyl 0.14 0.52 0.57 0.09 0.09 0.34 6 6A9A40
+    spire 0.14 0.86 0.57 0.1 0.14 6 7A5A78
+    cyl 0.14 0.62 0.57 0.1 0.1 0.04 6 D8C070
+    cyl 0.14 0.52 0.83 0.09 0.09 0.34 6 6A9A40
+    spire 0.14 0.86 0.83 0.1 0.14 6 7A5A78
+    cyl 0.14 0.62 0.83 0.1 0.1 0.04 6 D8C070
+
+shape FL_FRS_VINE_TRAYS
+    # Fresno: a corner of raisin vineyard at harvest: trellised vine rows with paper trays of grapes drying to raisins between them.
+    cyl -6 0 -10 0.08 0.08 1.5 4 7A5A38
+    cyl -6 0 -5 0.08 0.08 1.5 4 7A5A38
+    cyl -6 0 0 0.08 0.08 1.5 4 7A5A38
+    cyl -6 0 5 0.08 0.08 1.5 4 7A5A38
+    cyl -6 0 10 0.08 0.08 1.5 4 7A5A38
+    blob -6 1.2 -7.5 0.8 0.65 2.4 6A8A34 0.25
+    blob -6 1.2 -2.5 0.8 0.65 2.4 6A8A34 0.25
+    blob -6 1.2 2.5 0.8 0.65 2.4 6A8A34 0.25
+    blob -6 1.2 7.5 0.8 0.65 2.4 6A8A34 0.25
+    cyl 0 0 -10 0.08 0.08 1.5 4 7A5A38
+    cyl 0 0 -5 0.08 0.08 1.5 4 7A5A38
+    cyl 0 0 0 0.08 0.08 1.5 4 7A5A38
+    cyl 0 0 5 0.08 0.08 1.5 4 7A5A38
+    cyl 0 0 10 0.08 0.08 1.5 4 7A5A38
+    blob 0 1.2 -7.5 0.8 0.65 2.4 6A8A34 0.25
+    blob 0 1.2 -2.5 0.8 0.65 2.4 6A8A34 0.25
+    blob 0 1.2 2.5 0.8 0.65 2.4 6A8A34 0.25
+    blob 0 1.2 7.5 0.8 0.65 2.4 6A8A34 0.25
+    cyl 6 0 -10 0.08 0.08 1.5 4 7A5A38
+    cyl 6 0 -5 0.08 0.08 1.5 4 7A5A38
+    cyl 6 0 0 0.08 0.08 1.5 4 7A5A38
+    cyl 6 0 5 0.08 0.08 1.5 4 7A5A38
+    cyl 6 0 10 0.08 0.08 1.5 4 7A5A38
+    blob 6 1.2 -7.5 0.8 0.65 2.4 6A8A34 0.25
+    blob 6 1.2 -2.5 0.8 0.65 2.4 6A8A34 0.25
+    blob 6 1.2 2.5 0.8 0.65 2.4 6A8A34 0.25
+    blob 6 1.2 7.5 0.8 0.65 2.4 6A8A34 0.25
+    box -3 0.03 -10 1 0.02 0.85 D8C49A
+    box -3 0.09 -10 0.75 0.04 0.65 6A7A30
+    box -3 0.03 -7.6 1 0.02 0.85 D8C49A
+    box -3 0.09 -7.6 0.75 0.04 0.65 8A5A34
+    box -3 0.03 -5.2 1 0.02 0.85 D8C49A
+    box -3 0.09 -5.2 0.75 0.04 0.65 4A2A38
+    box -3 0.03 -2.8 1 0.02 0.85 D8C49A
+    box -3 0.09 -2.8 0.75 0.04 0.65 6A7A30
+    box -3 0.03 -0.4 1 0.02 0.85 D8C49A
+    box -3 0.09 -0.4 0.75 0.04 0.65 8A5A34
+    box -3 0.03 2 1 0.02 0.85 D8C49A
+    box -3 0.09 2 0.75 0.04 0.65 4A2A38
+    box -3 0.03 4.4 1 0.02 0.85 D8C49A
+    box -3 0.09 4.4 0.75 0.04 0.65 6A7A30
+    box -3 0.03 6.8 1 0.02 0.85 D8C49A
+    box -3 0.09 6.8 0.75 0.04 0.65 8A5A34
+    box -3 0.03 9.2 1 0.02 0.85 D8C49A
+    box -3 0.09 9.2 0.75 0.04 0.65 4A2A38
+    box 3 0.03 -10 1 0.02 0.85 D8C49A
+    box 3 0.09 -10 0.75 0.04 0.65 6A7A30
+    box 3 0.03 -7.6 1 0.02 0.85 D8C49A
+    box 3 0.09 -7.6 0.75 0.04 0.65 8A5A34
+    box 3 0.03 -5.2 1 0.02 0.85 D8C49A
+    box 3 0.09 -5.2 0.75 0.04 0.65 4A2A38
+    box 3 0.03 -2.8 1 0.02 0.85 D8C49A
+    box 3 0.09 -2.8 0.75 0.04 0.65 6A7A30
+    box 3 0.03 -0.4 1 0.02 0.85 D8C49A
+    box 3 0.09 -0.4 0.75 0.04 0.65 8A5A34
+    box 3 0.03 2 1 0.02 0.85 D8C49A
+    box 3 0.09 2 0.75 0.04 0.65 4A2A38
+    box 3 0.03 4.4 1 0.02 0.85 D8C49A
+    box 3 0.09 4.4 0.75 0.04 0.65 6A7A30
+    box 3 0.03 6.8 1 0.02 0.85 D8C49A
+    box 3 0.09 6.8 0.75 0.04 0.65 8A5A34
+    box 3 0.03 9.2 1 0.02 0.85 D8C49A
+    box 3 0.09 9.2 0.75 0.04 0.65 4A2A38
+
+shape FL_DEN_RED_ROCKS
+    # Denver: tilted slabs of red sandstone standing out of the foothill grass, with a few junipers.
+    tbox 0 -1 -12 4.5 7 -6 20 -10 1.2 3.15 B4502E
+    tbox 2.5 -1 -7.8 2.5 4.2 -0.4 11 -7.8 0.8 1.75 B4502E:0.85
+    tbox -6 -1 4 4.5 8 -15 27 6 1.2 3.6 A8462A
+    tbox -3.5 -1 8.8 2.5 4.8 -7.6 14.85 8.8 0.8 2 A8462A:0.85
+    tbox 2 -1 17 4.5 6 -2 15 19 1.2 2.7 C0603A
+    tbox 4.5 -1 20.6 2.5 3.6 2.4 8.25 20.6 0.8 1.5 C0603A:0.85
+    cyl 7 0 -5 0.2 0.15 1 5 6A4A30
+    blob 7 2 -5 1.3 1.6 1.3 46603A 0.3
+    cyl 8 0 9 0.2 0.15 1 5 6A4A30
+    blob 8 2 9 1.3 1.6 1.3 46603A 0.3
+    cyl 5 0 24 0.2 0.15 1 5 6A4A30
+    blob 5 2 24 1.3 1.6 1.3 46603A 0.3
+    cyl 6 0 -22 0.2 0.15 1 5 6A4A30
+    blob 6 2 -22 1.3 1.6 1.3 46603A 0.3
+
+shape FL_SLC_GULL_COLUMN
+    # Salt Lake City: the seagull monument: a granite column carrying a golden ball on which two golden gulls alight, over a round basin.
+    cyl 0 0 0 5 5 0.8 16 B8B2A8
+    cyl 0 0.75 0 4.5 4.5 0.1 16 4A9AB0 water
+    box 0 2 0 1.8 2 1.8 C6C2BA
+    box 0 4.3 0 2.1 0.3 2.1 DCD8D0
+    box 1.82 2.3 0 0.04 1.1 1.2 7A6A40
+    box -1.82 2.3 0 0.04 1.1 1.2 7A6A40
+    cyl 0 4.6 0 0.8 0.65 13 10 CEC8BE
+    cyl 0 17.6 0 1.1 1.1 0.6 10 DCD8D0
+    blob 0 19.2 0 1 1 1 E8C050 shiny
+    tbox 0 20.4 -0.7 0.2 0.5 0 20.85 -0.7 0.15 0.4 E8C050 shiny
+    tri 0 20.7 -1.05 0 20.7 -0.35 -1.7 21.6 -0.7 E8C050 shiny
+    tri 0 20.7 -1.05 0 20.7 -0.35 1.7 21.6 -0.7 E8C050 shiny
+    tbox 0 21 0.9 0.2 0.5 0 21.45 0.9 0.15 0.4 E8C050 shiny
+    tri 0 21.3 0.55 0 21.3 1.25 -1.7 22.2 0.9 E8C050 shiny
+    tri 0 21.3 0.55 0 21.3 1.25 1.7 22.2 0.9 E8C050 shiny
+
+shape FL_PDX_ROSE_BED
+    # Portland: a kerb bed of roses in bloom, the city's flower, behind a low clipped edge.
+    home place:PORTLAND | 0.03 1.8 3 | town spring summer autumn
+    box 0 0.16 0 0.55 0.16 1.3 3A5A30
+    blob 0 0.55 -0.95 0.3 0.32 0.3 3E6A34
+    blob 0.2 0.78 -0.9 0.08 0.07 0.08 C8203A plain
+    blob -0.1 0.9 -1.09 0.08 0.07 0.08 C8203A plain
+    blob 0.05 0.84 -0.78 0.08 0.07 0.08 C8203A plain
+    blob 0.3 0.6 -1.05 0.08 0.07 0.08 C8203A plain
+    blob 0 0.55 -0.48 0.3 0.32 0.3 3E6A34
+    blob 0.2 0.78 -0.43 0.08 0.07 0.08 E8607A plain
+    blob -0.1 0.9 -0.62 0.08 0.07 0.08 E8607A plain
+    blob 0.05 0.84 -0.31 0.08 0.07 0.08 E8607A plain
+    blob 0.3 0.6 -0.58 0.08 0.07 0.08 E8607A plain
+    blob 0 0.55 0 0.3 0.32 0.3 3E6A34
+    blob 0.2 0.78 0.05 0.08 0.07 0.08 F0E8E0 plain
+    blob -0.1 0.9 -0.14 0.08 0.07 0.08 F0E8E0 plain
+    blob 0.05 0.84 0.17 0.08 0.07 0.08 F0E8E0 plain
+    blob 0.3 0.6 -0.1 0.08 0.07 0.08 F0E8E0 plain
+    blob 0 0.55 0.48 0.3 0.32 0.3 3E6A34
+    blob 0.2 0.78 0.53 0.08 0.07 0.08 C8203A plain
+    blob -0.1 0.9 0.34 0.08 0.07 0.08 C8203A plain
+    blob 0.05 0.84 0.65 0.08 0.07 0.08 C8203A plain
+    blob 0.3 0.6 0.38 0.08 0.07 0.08 C8203A plain
+    blob 0 0.55 0.95 0.3 0.32 0.3 3E6A34
+    blob 0.2 0.78 1 0.08 0.07 0.08 F0A830 plain
+    blob -0.1 0.9 0.81 0.08 0.07 0.08 F0A830 plain
+    blob 0.05 0.84 1.12 0.08 0.07 0.08 F0A830 plain
+    blob 0.3 0.6 0.85 0.08 0.07 0.08 F0A830 plain
+
+shape FL_TUS_HOTDOG_CART
+    # Tucson: a Sonoran hot dog cart at the kerb: a steel griddle counter, a bright striped canopy, stools and bottles of salsa.
+    home place:TUCSON | 0.006 2 4 | town stand
+    box 0 0.75 0 0.45 0.35 0.95 C8CCD0
+    box 0 1.12 0 0.5 0.03 1.02 8A9096
+    tyre -0.3 0.3 -0.7 0.3 0.12 8
+    tyre -0.3 0.3 0.7 0.3 0.12 8
+    cyl -0.4 1.1 -0.95 0.03 0.03 1.1 4 8A9096
+    cyl -0.4 1.1 0.95 0.03 0.03 1.1 4 8A9096
+    quad -0.75 2.3 -1.2 0.75 2.1 -1.2 0.75 2.1 -0.8 -0.75 2.3 -0.8 D8382A
+    quad -0.75 2.3 -0.8 0.75 2.1 -0.8 0.75 2.1 -0.4 -0.75 2.3 -0.4 F4C830
+    quad -0.75 2.3 -0.4 0.75 2.1 -0.4 0.75 2.1 0 -0.75 2.3 0 D8382A
+    quad -0.75 2.3 0 0.75 2.1 0 0.75 2.1 0.4 -0.75 2.3 0.4 F4C830
+    quad -0.75 2.3 0.4 0.75 2.1 0.4 0.75 2.1 0.8 -0.75 2.3 0.8 D8382A
+    quad -0.75 2.3 0.8 0.75 2.1 0.8 0.75 2.1 1.2 -0.75 2.3 1.2 F4C830
+    text 0.47 0.8 0 0.22 B8221A HOT DOGS
+    cyl 0.2 1.15 -0.5 0.06 0.04 0.24 6 C82A1A
+    cyl 0.2 1.15 -0.3 0.06 0.04 0.24 6 4E8A2E
+    cyl 0.2 1.15 0.4 0.06 0.04 0.24 6 E8E0D0
+    cyl 0.85 0 -0.6 0.03 0.03 0.65 4 5A5E64
+    cyl 0.85 0.65 -0.6 0.17 0.17 0.06 8 B8322A
+    cyl 0.85 0 0.6 0.03 0.03 0.65 4 5A5E64
+    cyl 0.85 0.65 0.6 0.17 0.17 0.06 8 B8322A
+
+shape FL_EDM_TALUS_DOME
+    # Edmonton: the roadside sculpture of polished steel balls heaped like a scree cone by the river bridge.
+    blob 4.6 0.9 0 0.96 0.96 0.96 D8DEE4 shiny
+    blob 3.98 0.9 2.87 0.9 0.9 0.9 B8C0C8 shiny
+    blob 2.3 0.9 4.98 1.08 1.08 1.08 C8D0D8 shiny
+    blob 0 0.9 5.75 0.88 0.88 0.88 D8DEE4 shiny
+    blob -2.3 0.9 4.98 1.04 1.04 1.04 B8C0C8 shiny
+    blob -3.98 0.9 2.87 0.98 0.98 0.98 C8D0D8 shiny
+    blob -4.6 0.9 0 0.87 0.87 0.87 D8DEE4 shiny
+    blob -3.98 0.9 -2.87 1.03 1.03 1.03 B8C0C8 shiny
+    blob -2.3 0.9 -4.98 0.86 0.86 0.86 C8D0D8 shiny
+    blob 0 0.9 -5.75 1 1 1 D8DEE4 shiny
+    blob 2.3 0.9 -4.98 0.87 0.87 0.87 B8C0C8 shiny
+    blob 3.98 0.9 -2.88 0.88 0.88 0.88 C8D0D8 shiny
+    blob 3.04 2.4 1.61 1 1 1 D8DEE4 shiny
+    blob 1.5 2.4 3.67 1.14 1.14 1.14 B8C0C8 shiny
+    blob -0.74 2.4 4.02 0.89 0.89 0.89 C8D0D8 shiny
+    blob -2.63 2.4 2.49 0.93 0.93 0.93 D8DEE4 shiny
+    blob -3.3 2.4 -0.21 1.07 1.07 1.07 B8C0C8 shiny
+    blob -2.42 2.4 -2.81 1.18 1.18 1.18 C8D0D8 shiny
+    blob -0.41 2.4 -4.09 1.05 1.05 1.05 D8DEE4 shiny
+    blob 1.79 2.4 -3.46 0.99 0.99 0.99 B8C0C8 shiny
+    blob 3.15 2.4 -1.21 1.19 1.19 1.19 C8D0D8 shiny
+    blob 1.46 3.8 1.88 0.87 0.87 0.87 D8DEE4 shiny
+    blob -0.57 3.8 2.53 1.15 1.15 1.15 B8C0C8 shiny
+    blob -2.04 3.8 0.64 0.95 0.95 0.95 C8D0D8 shiny
+    blob -1.46 3.8 -1.88 0.9 0.9 0.9 D8DEE4 shiny
+    blob 0.57 3.8 -2.53 0.89 0.89 0.89 B8C0C8 shiny
+    blob 2.04 3.8 -0.64 0.96 0.96 0.96 C8D0D8 shiny
+    blob 0.36 5.1 1.17 1.14 1.14 1.14 D8DEE4 shiny
+    blob -0.99 5.1 -0.19 0.91 0.91 0.91 B8C0C8 shiny
+    blob 0.63 5.1 -0.97 1.05 1.05 1.05 C8D0D8 shiny
+    blob 0 6.2 0 0.9 0.9 0.9 E0E6EC shiny
+    cyl 0 0 0 6.2 6.2 0.2 18 8A8478

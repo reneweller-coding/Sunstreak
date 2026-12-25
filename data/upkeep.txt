@@ -112,3 +112,6 @@ walls dust 0.4 | place:MULTAN, place:BAHAWALPUR, place:QUETTA, place:HYDERABAD_S
 walls soot 0.35 | place:FAISALABAD, place:GUJRANWALA
 walls damp 0.7 | place:CHITTAGONG, place:KHULNA
 fresh 80 | place:SARGODHA, place:SIALKOT
+# --- Fill M02
+walls damp 0.3 | place:PORTLAND
+walls dust 0.35 | place:TUCSON, place:EL_PASO

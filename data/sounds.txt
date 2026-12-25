@@ -379,3 +379,7 @@ seagulls | place:ESSAOUIRA, place:CASABLANCA, place:MAPUTO, place:CAPE_TOWN | to
 # --- Fill M23
 ship_horn      | place:CHITTAGONG | town | any | 0.12 | 0.45 | 900
 ship_horn      | place:KHULNA | town | any | 0.08 | 0.35 | 700
+# --- Fill M02
+ship_horn | place:STOCKTON, place:PORTLAND | town | any | 0.10 | 0.45 | 900
+mission_bell | place:TUCSON, place:EL_PASO | town | day,dusk | 0.15 | 0.45 | 500
+church_bells | place:SACRAMENTO | town | day | 0.10 | 0.40 | 500
