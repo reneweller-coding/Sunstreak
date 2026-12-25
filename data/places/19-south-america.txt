@@ -228,6 +228,8 @@ roam tapir 1 2 16 45 walk 1
     scatter WL_JAGUAR_LOG 0.01 13 40 1.1 1.3
     scatter WL_MACAW_CLAY 0.009 10 30 1.1 1.3
     scatter WL_NEST_TREE 0.008 11 35 1.1 1.3
+    landmark PANTANAL_NEST 22 40
+    landmark PANTANAL_TOWER 30 50
 
 place LENCOIS | LENCOIS MARANHENSES | BRAZIL | TROPICAL | MARANHAO
 park desert
@@ -328,6 +330,10 @@ roam fox 1 2 14 40 walk 1
     scatter WL_GUANACOS 0.014 10 30 1.1 1.3
     scatter WL_CONDORS_ROCK 0.012 11 35 1.1 1.3
     scatter WL_FALLEN_GIANT 0.01 13 40 1.1 1.3
+    landmark PM_GLACIER 40 70
+    floating
+    landmark PM_GLACIER 150 230 1.2
+    floating
 
 place RUTA_40 | RUTA 40 | ARGENTINA | DESERT | SALTA
     clouds 0.25
@@ -509,6 +515,8 @@ roam sealion 1 4 9 25 walk 1
     p FLAMINGO 0.006 8 11
     scatter WL_SEALIONS 0.014 10 30 1.1 1.3
     scatter WL_FLAMINGOS 0.012 11 35 1.1 1.3
+    landmark PINNACLE_ROCK 60 110
+    floating
 
 place CARTAGENA | CARTAGENA | COLOMBIA | TROPICAL | BOLIVAR
     town

@@ -3,117 +3,258 @@
 place KAKADU | KAKADU | AUSTRALIA | HAZE | NORTHERN TERRITORY
 park wetland
 parkname NATIONAL PARK
-    land 7A9A50 6E8E48 8A9A58
-    hills 3 0 0 0.3
+    roam wallaby 2 5 12 40 run 3
+    roam dingo 1 3 14 45 walk 1
+    roam buffalo 2 5 18 60 graze 2
+    roam goose 4 10 9 30 walk 2
+    roam jabiru 1 2 12 35 walk 1
+    land 8A9A48 7E8E42 9A8A50
+    verge A8683C
+    water 3A5A48
+    hills 3 1 1 0.4
     drive 2 0.2 0.95 4
     bends 0.3 0.3 0.1
     posts 0
+    p PALM 0.08 4 100
+    p EUCALYPTUS 0.18 6 150
+    c 7A8A50
     p REEDS 0.25 2 60
-    p BROADLEAF 0.06 10 150
-    c 5E8A44
+    p GRASS_TUFT 0.2 2 50
+    c B0A850
+    p TERMITE_MOUND 0.02 4 60
+    landmark KAKADU_ESCARPMENT 110 170
+    landmark KAKADU_ESCARPMENT 160 240 1.2
+    scatter WL_CROCODILES 0.012 10 32 1.0 1.2
+    scatter WL_WATER_BUFFALO 0.009 12 38 1.1 1.3
+    scatter WL_TERMITE_CITY 0.008 11 35 1.1 1.3
+    scatter WL_NEST_TREE 0.008 13 40 1.0 1.2
 
 place KARIJINI | KARIJINI | AUSTRALIA | DESERT | WESTERN AUSTRALIA
 park canyon
 parkname NATIONAL PARK
-    land B8805A AC7450 C49068
-    hills 14 4 4
+    roam kangaroo 3 7 14 50 run 3
+    roam dingo 1 2 14 40 walk 1
+    roam monitor 1 2 9 20 walk 1
+    roam emu 2 4 18 55 walk 1
+    land 98482C 8C402A A85834
+    verge 7E3A26
+    road 7A4A3A 7A4A3A
+    hills 8 3 3
     drive 2 0.2 0.97 7
     bends 0.5 0.45 0.4
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
+    fog 0.0006
+    gorge right 8 170 250 4 8A2E1A B0502C 4A2A26 963C24 river 2A8A78
+    p GRASS_TUFT 0.3 1 60 0.8 1.3
+    c C8B460
+    p SHRUB 0.08 2 60 0.4 0.8
     c 7A8450
-    p ROCK 0.08 3 80
+    p ROCK 0.08 3 60
+    c 8A3A22
+    landmark KARIJINI_WALL 60 110
+    landmark KARIJINI_WALL 90 170 1.3
+    scatter WL_KANGAROOS 0.012 10 30 1.1 1.3
+    scatter WL_EMUS 0.008 11 35 1.1 1.3
+    scatter WL_TERMITE_CITY 0.009 12 38 1.1 1.3
 
 place FREYCINET | FREYCINET | AUSTRALIA | MORNING | TASMANIA
 park coast
 parkname NATIONAL PARK
-    land 7A9A58 6E8E50 8A9A68
+    roam wallaby 2 5 10 35 run 3
+    roam wombat 1 2 9 25 graze 1
+    roam cockatoo 3 6 9 25 walk 1
+    sea 0 1 -3
+    water 1EA0B0
+    land 6E8A50 648046 8A9060
+    verge C8A088
     hills 14 4 4
     drive 2 0.2 0.95 7
     bends 0.45 0.4 0.35
     posts 0
+    p EUCALYPTUS 0.3 4 120
+    c 6A8450
     p SHRUB 0.2 2 80 0.5 1
     c 5E7E48
-    p ROCK 0.08 3 60
+    p ROCK 0.1 3 60 0.8 1.6
+    c D8988A
+    landmark FREYCINET_HAZARDS 150 230
+    landmark WINEGLASS_BAY 24 50
+    scatter WL_KANGAROOS 0.011 10 30 0.9 1.0
+    scatter WL_SEALIONS 0.008 10 30 1.0 1.2
+    scatter WL_NEST_TREE 0.007 13 40 1.0 1.2
 
 place KOSCIUSZKO | KOSCIUSZKO | AUSTRALIA | ALPINE | NEW SOUTH WALES
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+    roam horse 3 7 18 60 graze 2
+    roam kangaroo 2 5 14 45 run 2
+    roam wombat 1 2 9 25 graze 1
+    roam cockatoo 3 6 9 25 walk 1
+    land 8A9A58 7E8E50 8E8C70
+    hills 24 8 8
+    ranges 6A788A E8ECF2 10
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p EUCALYPTUS 0.22 7 130 0.5 0.8
+    c 8AA080
+    p SHRUB 0.25 2 80 0.4 0.8
+    c 6A7848
+    p ROCK 0.12 3 80 1.0 2.0
+    c 90928C
+    p GRASS_TUFT 0.2 1 30
+    c C0A858
+    landmark KOSCI_TORS 70 140
+    landmark SEAMANS_HUT 18 30
+    landmark KOSCI_TORS 120 220 1.2
+    scatter WL_KANGAROOS 0.01 11 35 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.008 12 38 1.0 1.2
+    scatter WL_NEST_TREE 0.006 13 40 1.0 1.2
 
 place TONGARIRO | TONGARIRO | NEW ZEALAND | OVERCAST | MANAWATU-WHANGANUI
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+    roam duck 3 6 9 25 walk 2
+    roam pukeko 2 5 9 25 walk 2
+    roam stag 1 3 25 60 graze 1
+    roam falcon 1 1 9 20 walk 1
+    land 8A7A48 7E6E42 6E5A48
+    verge 6A5448
+    hills 14 4 4
+    ranges 5A5460 D8DCE4 8
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p GRASS_TUFT 0.45 1 60 0.9 1.5
+    c C8A048
+    p SHRUB 0.15 2 80 0.4 0.8
+    c 5A6438
+    p ROCK 0.14 3 80 0.8 1.8
+    c 4A3E3A
+    landmark NGAURUHOE 220 260
+    landmark TONGARIRO_EMERALD 50 90
+    scatter WL_GOATS 0.008 11 35 1.0 1.2
+    scatter WL_FALLEN_GIANT 0.006 13 40 0.9 1.1
 
 place ABEL_TASMAN | ABEL TASMAN | NEW ZEALAND | MORNING | TASMAN
 park coast
 parkname NATIONAL PARK
-    land 7A9A58 6E8E50 8A9A68
-    hills 14 4 4
+    roam pukeko 2 5 9 22 walk 2
+    roam gull 3 7 9 25 walk 2
+    roam sealion 1 3 10 25 walk 1
+    sea 0 1 -2
+    water 18B0A0
+    land 4A7438 446C34 5E8044
+    verge D8B068
+    hills 16 5 5
     drive 2 0.2 0.95 7
     bends 0.45 0.4 0.35
     posts 0
-    p SHRUB 0.2 2 80 0.5 1
+    p TREE_FERN 0.18 3 60
+    p BROADLEAF 0.32 6 130
+    c 3E6E30
+    p SHRUB 0.2 2 60 0.5 1
     c 5E7E48
-    p ROCK 0.08 3 60
+    p ROCK 0.06 3 60
+    c C0A486
+    landmark SPLIT_APPLE_ROCK 22 45
+    floating
+    landmark ABEL_GOLDEN_COVE 26 45
+    landmark ABEL_SWINGBRIDGE 30 60
+    scatter WL_SEALIONS 0.012 10 30 1.0 1.2
+    scatter WL_NEST_TREE 0.006 13 40 1.0 1.2
 
 place KIRITIMATI | KIRITIMATI | KIRIBATI | TROPICAL
 park island
 parkname WILDLIFE SANCTUARY
-    land 7EA858 729C50 D8CFA8
+    roam booby 3 7 9 22 walk 3
+    roam crab 3 8 7 16 walk 2
+    roam gull 3 7 9 25 walk 2
+    roam turtle 1 2 9 18 walk 1
+    sea 0 1 -1.5
+    water 28C8C0
+    land E8DCB0 DCCF9E C8C890
+    verge F0E6C4
+    shine 0.08
     hills 2 0 0
     drive 2 0.1 0.95 3
     bends 0.3 0.3 0.05
     posts 0
-    p PALM 0.2 3 80
-    p SHRUB 0.15 2 40 0.5 1
-    c 5E8E48
+    p PALM 0.35 3 90
+    p SHRUB 0.25 2 40 0.6 1.2
+    c 4E8A40
+    landmark ATOLL_BEACON 40 80
+    scatter ATOLL_SEABIRD_BUSH 0.014 10 30
 
 place JALUIT | JALUIT ATOLL | MARSHALL ISLANDS | TROPICAL
 park island
 parkname CONSERVATION AREA
-    land 7EA858 729C50 D8CFA8
+    roam crab 3 8 7 16 walk 2
+    roam booby 2 5 9 22 walk 1
+    roam gull 3 7 9 25 walk 2
+    roam turtle 1 3 9 18 walk 2
+    sea 0 1 -1.5
+    water 1EA8C8
+    land 7EA858 729C50 E8D8B0
+    verge F4E8C8
     hills 2 0 0
     drive 2 0.1 0.95 3
     bends 0.3 0.3 0.05
     posts 0
-    p PALM 0.2 3 80
-    p SHRUB 0.15 2 40 0.5 1
-    c 5E8E48
+    p PALM 0.35 3 90
+    p SHRUB 0.2 2 40 0.5 1
+    c 3E7A34
+    p BANANA 0.04 4 40
+    landmark JALUIT_MOTU 45 90
+    floating
+    landmark JALUIT_MOTU 110 200 1.3
+    floating
+    landmark JALUIT_RUINS 35 60
+    scatter ATOLL_SEABIRD_BUSH 0.008 12 35 0.8 1.0
 
 place BOUMA | BOUMA | FIJI | TROPICAL
 park jungle
 parkname NATIONAL HERITAGE PARK
+    roam parrot 3 6 9 25 walk 2
+    roam pigeon 3 7 9 25 walk 2
+    roam pig 1 3 10 30 walk 1
     land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+    verge 5A4A30
+    water 2A8A80
+    hills 18 6 6
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
     p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p TREE_FERN 0.15 3 50
+    p FERN 0.3 1 20
+    p PALM 0.08 3 50
+    landmark TAVORO_FALLS 28 40
+    landmark TAVORO_FALLS 90 160 1.3
+    scatter WL_FALLEN_GIANT 0.008 11 30 0.9 1.1
+    scatter WL_NEST_TREE 0.007 13 40 1.0 1.2
 
 place O_LE_PUPU_PUE | O LE PUPU PUE | SAMOA | TROPICAL
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+    roam pigeon 3 7 9 25 walk 2
+    roam heron 1 2 9 22 walk 1
+    roam pig 1 3 10 30 walk 1
+    sea 0 1 -5
+    water 1A88A8
+    land 36642E 305A2A 34382E
+    verge 3A3634
+    hills 18 6 6
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
     p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p FERN 0.25 1 20
+    p PALM 0.12 3 50
+    p LAVA_ROCK 0.08 3 40
+    landmark SAMOA_PEAK 200 260
+    landmark SAMOA_BANYAN 40 70
+    landmark SAMOA_LAVA_ARCH 30 60
+    floating
+    scatter WL_FALLEN_GIANT 0.008 11 30 0.9 1.1
+    scatter WL_NEST_TREE 0.006 13 40 1.0 1.2
