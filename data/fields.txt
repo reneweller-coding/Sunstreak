@@ -234,3 +234,26 @@ place:MATMATA         | patchwork | 30-60  | 30-60   | 0.15 | none
 place:CAP_BON         | patchwork | 60-140 | 80-160  | 0.55 | trees
 place:CHOTT_EL_DJERID | oasis     | 30-60  | 30-60   | 0.04 | bund
 place:FEZZAN          | oasis     | 30-70  | 30-80   | 0.15 | bund
+# --- Regions C
+place:COPPERBELT        | patchwork | 40-90   | 50-120  | 0.25 | none
+place:BANGWEULU         | patchwork | 25-60   | 30-80   | 0.30 | none
+place:BAROTSELAND       | open      | 120-250 | 100-220 | 0.30 | none
+place:EASTERN_HIGHLANDS | hedged    | 50-110  | 60-130  | 0.45 | trees
+place:MATOBO            | patchwork | 50-100  | 60-140  | 0.20 | fence
+place:QUIRIMBAS         | oasis     | 30-70   | 40-80   | 0.18 | none
+place:GURUE             | patchwork | 40-90   | 50-120  | 0.40 | trees
+place:TETE              | patchwork | 50-110  | 60-140  | 0.18 | fence
+place:HUILA             | open      | 90-180  | 100-200 | 0.30 | trees
+place:BIE_PLATEAU       | patchwork | 70-140  | 90-180  | 0.65 | none
+
+# --- Regions D
+place:CAPRIVI    | open      | 80-160  | 90-180  | 0.22 | none
+place:KAOKOLAND  | patchwork | 30-60   | 30-70   | 0.03 | fence
+place:DAMARALAND | patchwork | 30-60   | 30-70   | 0.02 | fence
+place:KATANGA    | patchwork | 45-100  | 50-130  | 0.25 | none
+place:KASAI      | patchwork | 30-70   | 40-90   | 0.20 | none
+place:KIVU       | terraces  | 30-70   | 30-80   | 0.55 | none
+place:MAYOMBE    | patchwork | 25-60   | 30-70   | 0.14 | none
+place:ADAMAWA    | patchwork | 60-130  | 70-160  | 0.14 | fence
+place:BAMILEKE   | hedged    | 30-70   | 40-80   | 0.60 | hedge
+place:MANDARA    | terraces  | 30-80   | 30-70   | 0.30 | wall

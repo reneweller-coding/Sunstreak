@@ -590,3 +590,72 @@ oranges | place:CAP_BON | all | oranges | 0.40
 lemons | place:CAP_BON | all | lemons | 0.15
 peppers | place:CAP_BON | 6-10 | chillies | 0.30
 vines | place:CAP_BON | 4-9 | vines | 0.20
+# --- Regions C
+maize | place:COPPERBELT | 1-4 | maize | 0.40
+maize cobs drying | place:COPPERBELT | 5-7 | maize_dry | 0.35
+ploughed red earth | place:COPPERBELT | 8-12 | ploughed | 0.35
+cassava | place:BANGWEULU | all | cassava | 0.45
+rice | place:BANGWEULU | 1-5 | rice | 0.20
+cassava | place:BAROTSELAND | all | cassava | 0.10
+floodplain rice | place:BAROTSELAND | 1-4 | rice | 0.35
+ripe rice | place:BAROTSELAND | 5-6 | rice_gold | 0.35
+maize | place:BAROTSELAND | 11-12,1-4 | maize | 0.20
+grazing | place:BAROTSELAND | all | meadow | 0.30
+tea | place:EASTERN_HIGHLANDS, place:GURUE | all | tea | 0.30
+bananas | place:EASTERN_HIGHLANDS | all | bananas | 0.20
+highland maize | place:EASTERN_HIGHLANDS | 1-5 | maize | 0.25
+coffee | place:EASTERN_HIGHLANDS | all | coffee_bushes | 0.10
+sorghum | place:MATOBO | 2-5 | sorghum | 0.35
+maize | place:MATOBO | 1-4 | maize | 0.20
+fallow | place:MATOBO | 6-12 | stubble | 0.30
+coconuts | place:QUIRIMBAS | all | coconuts | 0.30
+cassava | place:QUIRIMBAS | all | cassava | 0.25
+cassava | place:GURUE | all | cassava | 0.15
+maize | place:GURUE | 1-4 | maize | 0.25
+pineapples | place:GURUE | all | pineapples | 0.10
+sorghum | place:TETE | 2-5 | sorghum | 0.35
+cotton | place:TETE | 4-7 | cotton | 0.20
+maize | place:TETE | 1-4 | maize | 0.20
+dry stubble | place:TETE | 6-12 | stubble | 0.30
+millet | place:HUILA | 1-5 | millet | 0.30
+maize | place:HUILA | 1-4 | maize | 0.30
+dry stubble | place:HUILA | 6-10 | stubble | 0.40
+ploughed | place:HUILA | 11-12 | ploughed | 0.40
+maize | place:BIE_PLATEAU | 1-4 | maize | 0.45
+ripe maize | place:BIE_PLATEAU | 5-6 | maize_dry | 0.40
+beans and peanuts | place:BIE_PLATEAU | 11-12,1-5 | peanuts | 0.20
+sweet potatoes | place:BIE_PLATEAU | all | potatoes | 0.15
+ploughed red earth | place:BIE_PLATEAU | 7-11 | ploughed | 0.45
+
+# --- Regions D
+pearl millet | place:CAPRIVI | 1-4 | millet | 0.40
+maize | place:CAPRIVI | 1-4 | maize | 0.25
+dry stubble | place:CAPRIVI | 5-11 | stubble | 0.45
+ploughed sand | place:CAPRIVI | 11-12 | ploughed | 0.35
+maize | place:KAOKOLAND | 2-4 | maize | 0.30
+maize | place:DAMARALAND | 2-4 | maize | 0.20
+maize | place:KATANGA | 1-5 | maize | 0.40
+cassava | place:KATANGA | all | cassava | 0.25
+sweet potatoes and beans | place:KATANGA | 1-6 | potatoes | 0.15
+ploughed red earth | place:KATANGA | 7-12 | ploughed | 0.40
+cassava | place:KASAI | all | cassava | 0.40
+maize | place:KASAI | 3-5,10-12 | maize | 0.25
+groundnuts | place:KASAI | all | peanuts | 0.15
+bananas | place:KIVU | all | bananas | 0.30
+beans | place:KIVU | all | peanuts | 0.20
+cassava | place:KIVU | all | cassava | 0.15
+highland maize | place:KIVU | 1-6 | maize | 0.20
+cassava | place:MAYOMBE | all | cassava | 0.35
+bananas | place:MAYOMBE | all | bananas | 0.35
+maize | place:ADAMAWA | 6-10 | maize | 0.35
+dry stubble | place:ADAMAWA | 11-3 | stubble | 0.35
+grazing | place:ADAMAWA | all | meadow | 0.30
+potatoes | place:BAMILEKE | all | potatoes | 0.20
+maize | place:BAMILEKE | 4-8 | maize | 0.35
+bananas | place:BAMILEKE | all | bananas | 0.20
+coffee | place:BAMILEKE | all | coffee_bushes | 0.15
+cabbages | place:BAMILEKE | all | cabbages | 0.10
+millet | place:MANDARA | 8-10 | millet | 0.35
+sorghum | place:MANDARA | 8-11 | sorghum | 0.30
+groundnuts | place:MANDARA | 7-9 | peanuts | 0.15
+dry terraces | place:MANDARA | 11-12,1-6 | stubble | 0.60

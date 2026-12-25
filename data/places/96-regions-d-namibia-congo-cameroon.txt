@@ -1,99 +1,168 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-d.txt).
 
 place CAPRIVI | CAPRIVI | NAMIBIA | GOLDEN | ZAMBEZI
-    land 6E9A48 62903E 82A452
-    hills 1 0 0 0.4
+    land 90964E 828A46 9EA058
+    verge C2AA7C
+    hills 1 0 0 0.3
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    fields 0.22
+    p BROADLEAF 0.16 9 150
+    c 5A7A34
+    p REEDS 0.12 6 80
+    p GRASS_TUFT 0.35 1 60
+    c C0AC60
+    p PALM 0.02 10 140
+    p BAOBAB 0.006 20 150
+    p HUT 0.016 9 60
+    landmark RG_HIPPO_CHANNEL 70 140
+    landmark RG_MOKORO_LANDING 60 110
 
 place KAOKOLAND | KAOKOLAND | NAMIBIA | GOLDEN | KUNENE
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land A8764C 9C6C44 B48256
+    verge 94603C
+    hills 22 7 5
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.4 0.35 0.3
+    fields 0.03
+    p SHRUB 0.14 3 90 0.5 1.0
+    c 7A8040
+    p ROCK 0.1 4 100 0.8 1.6
+    c 8A5A40
+    p BAOBAB 0.004 20 160
+    p ACACIA 0.02 10 150
+    p HUT 0.005 12 70
+    landmark RG_HIMBA_HOMESTEAD 60 100
+    landmark RG_OCHRE_MOUNTAINS 170 220
 
 place DAMARALAND | DAMARALAND | NAMIBIA | GOLDEN | ERONGO
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land B67E52 AA7248 C28C5E
+    verge A0663C
+    hills 14 3 3
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    fields 0.02
+    p BOULDER 0.06 6 110 0.8 2.0
+    c 9A4E30
+    p SHRUB 0.07 3 90 0.3 0.7
+    c A89E58
+    p GRASS_TUFT 0.12 2 60
+    c D8C070
+    p HUT 0.003 12 70
+    landmark RG_VINGERKLIP 110 200
+    landmark RG_RED_TABLE 170 220
 
 place KATANGA | KATANGA | DR CONGO | HAZE | LUBUMBASHI
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land A09448 94883E AE9E52
+    verge 9E5434
+    hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.25
+    p BROADLEAF 0.24 9 160
+    c 748632
+    p TERMITE_MOUND 0.035 7 100 1.6 3.0
+    p GRASS_TUFT 0.35 1 60
+    c C4A850
+    p SHRUB 0.08 4 70 0.5 1
+    p HUT 0.016 9 60
+    landmark RG_SMELTER_HEAP 150 220
+    landmark RG_GIANT_ANTHILL 60 110
 
 place KASAI | KASAI | DR CONGO | GOLDEN | KANANGA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land 7E9844 728A3C 8CA44E
+    verge B8663A
+    hills 14 6 3
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.35 0.3 0.25
+    fields 0.2
+    p PALM 0.09 8 140
+    p BROADLEAF 0.08 12 160
+    c 4A7430
+    p GRASS_TUFT 0.45 1 70
+    c A8B050
+    p BANANA 0.015 8 40
+    p HUT 0.018 9 60
+    landmark RG_SAND_GULLY 70 140
+    landmark RG_RAFFIA_STREAM 60 110
 
 place KIVU | LAKE KIVU | DR CONGO | MORNING | BUKAVU
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
-    drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
+    sea 0 1 -6
+    fresh
+    water 3A7A98
+    land 4A8A34 41802E 62964A
+    verge 8A4E34
+    hills 44 20 12
+    drive 2 0.2 0.95 8
+    bends 0.65 0.55 0.55
     fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    p BANANA 0.16 5 60
+    p EUCALYPTUS 0.05 10 140
+    p BROADLEAF 0.04 10 140
+    c 3E7830
+    p HUT 0.014 9 45
+    landmark RG_SAMBAZA_BOATS 60 110
 
 place MAYOMBE | MAYOMBE | DR CONGO | HAZE | KONGO CENTRAL
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    land 30702C 2A6628 3C7A34
+    verge 8E5432
+    hills 20 8 5
     drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    bends 0.5 0.45 0.35
+    fields 0.14
+    p JUNGLE_TREE 0.3 9 160
+    p PALM 0.05 6 80
+    p BANANA 0.08 5 40
+    p FERN 0.14 1 20
+    p HUT 0.012 8 40
+    landmark RG_FOREST_GIANT 60 110
+    landmark RG_LOG_YARD 60 100
 
 place ADAMAWA | ADAMAWA PLATEAU | CAMEROON | GOLDEN | NGAOUNDERE
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 8A9C46 7E903E 9AA852
+    verge A8663C
+    hills 20 8 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.14
+    p BROADLEAF 0.07 10 160
+    c 56782E
+    p GRASS_TUFT 0.5 1 70
+    c B8B458
+    p ROCK 0.02 10 120
+    p HUT 0.012 9 60
+    p MOSQUE 0.0025 20 90
+    landmark RG_CRATER_LAKE 80 150
+    landmark RG_MBORORO_HERD 60 130
 
 place BAMILEKE | BAMILEKE HIGHLANDS | CAMEROON | MORNING | BAFOUSSAM
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 4E8A36 457E30 66924A
+    verge 884630
+    hills 34 16 10
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.6
+    p EUCALYPTUS 0.07 9 150
+    p BANANA 0.05 6 50
+    p PALM 0.04 8 100
+    p BROADLEAF 0.05 10 140
+    c 3A7030
+    p HUT 0.016 9 60
+    landmark RG_CHEFFERIE 70 130
+    landmark RG_CHEFFERIE_GATE 60 90
 
 place MANDARA | MANDARA MOUNTAINS | CAMEROON | GOLDEN | RHUMSIKI
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land A8905A 9C8450 B49C66
+    verge 98704A
+    hills 26 12 8
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
+    bends 0.5 0.45 0.4
     fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    p ROCK 0.09 5 100 0.8 1.8
+    c 7A6A58
+    p ACACIA 0.02 10 150
+    p SHRUB 0.06 4 80 0.4 0.8
+    c 76803C
+    p HUT 0.016 10 70
+    landmark RG_KAPSIKI_PEAK 140 220
+    landmark RG_STONE_TERRACES 70 120

@@ -1,101 +1,178 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-c.txt).
 
 place COPPERBELT | COPPERBELT | ZAMBIA | HAZE | KITWE
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land 7E8A46 72803E 929250
+    verge 94603E
+    hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.15
+    p BROADLEAF 0.45 8 160
+    c 6A8236
+    p SHRUB 0.08 4 70 0.5 1
+    c 748038
+    p TERMITE_MOUND 0.02 8 90 1.2 2.0
+    p GRASS_TUFT 0.2 1 50
+    p COTTAGE 0.014 9 60
+    p HUT 0.008 9 70
+    landmark RG_HEADFRAME 90 180
+    landmark RG_SLAG_MOUNTAIN 150 220
 
 place BANGWEULU | BANGWEULU SWAMPS | ZAMBIA | MORNING | LUAPULA
-    land 6E9A48 62903E 82A452
+    land 4C8840 42783A 5E9446
+    verge 7A6448
     hills 1 0 0 0.4
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    fields 0.3
+    p REEDS 0.45 3 90
+    p PALM 0.03 8 120
+    p BROADLEAF 0.03 12 140
+    c 3E7030
+    p BANANA 0.015 8 50
+    p HUT 0.018 8 60
+    landmark RG_SHOEBILL_POOL 60 130
+    landmark RG_FISH_CAMP 60 110
 
 place BAROTSELAND | BAROTSELAND | ZAMBIA | GOLDEN | MONGU
-    land 6E9A48 62903E 82A452
-    hills 1 0 0 0.4
+    land ACA864 9E9C58 BAB270
+    verge CCBC90
+    hills 1 0 0 0.3
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    fields 0.3
+    p GRASS_TUFT 0.35 1 70
+    c B8A860
+    p REEDS 0.08 10 90
+    p BROADLEAF 0.025 12 130
+    c 3A6A2C
+    p HUT 0.018 9 60
+    landmark RG_NALIKWANDA 60 100
+    landmark RG_CATTLE_PLAIN 60 160
 
 place EASTERN_HIGHLANDS | EASTERN HIGHLANDS | ZIMBABWE | MIST | MANICALAND
-    land 6A9448 5E883E 8A8E50
+    land 4E8A3C 457E36 6A8A46
+    verge 92583A
     hills 40 18 12
+    fog 0.0009
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.45
+    p PINE 0.16 14 170
+    c 2E5A34
+    p TEA_ROW 0.2 7 40 1 1
+    p BANANA 0.025 7 50
+    p BROADLEAF 0.04 10 130
+    c 447A34
+    p HUT 0.01 9 60
+    p COTTAGE 0.008 10 70
+    landmark RG_HIGHLAND_FALLS 120 200
+    landmark RG_TEA_FACTORY 70 130
 
 place MATOBO | MATOBO | ZIMBABWE | GOLDEN | MATABELELAND
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land B29A58 A68E4E BEA664
+    verge B88E64
+    hills 9 3 2
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.45 0.4 0.3
+    fields 0.2
+    p ACACIA 0.04 10 160
+    p BROADLEAF 0.07 10 150
+    c 6E7A36
+    p BOULDER 0.07 8 110 1 2.4
+    c 8E7E6A
+    p KOPJE 0.012 40 200
+    p GRASS_TUFT 0.22 1 50
+    c B89E58
+    p HUT 0.012 9 60
+    landmark RG_BALANCING_ROCKS 70 140
+    landmark RG_WHALEBACK 120 220
 
 place QUIRIMBAS | QUIRIMBAS COAST | MOZAMBIQUE | TROPICAL | CABO DELGADO
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    land 6EA24C 62943F D8C898
+    verge D6C69C
+    hills 3 1 0
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
+    fields 0.18
+    p PALM 0.2 3 90
+    p MANGROVE 0.06 14 90
+    p BAOBAB 0.008 14 120
+    p BANANA 0.02 6 40
+    p SHRUB 0.07 3 50 0.5 1
     c 5E8E48
+    p HUT 0.014 8 55
+    p COTTAGE 0.008 9 55
+    landmark RG_STAR_FORT 60 120
+    landmark RG_DHOW_BEACH 60 90
 
 place GURUE | GURUE | MOZAMBIQUE | MORNING | ZAMBEZIA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 427E36 3A7230 5E8A40
+    verge 8A4A32
+    hills 36 16 10
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.4
+    p TEA_ROW 0.45 6 60 1 1
+    p BROADLEAF 0.05 10 140
+    c 2E6428
+    p EUCALYPTUS 0.03 12 140
+    p BANANA 0.03 7 50
+    p HUT 0.014 9 60
+    landmark RG_NAMULI 170 220
+    landmark RG_TEA_FACTORY 80 140
 
 place TETE | TETE | MOZAMBIQUE | GOLDEN | TETE
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land BC9A62 B08E58 C6A66E
+    verge A07852
+    hills 14 6 4
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.18
+    p BAOBAB 0.045 8 160 0.8 1.3
+    p ACACIA 0.03 10 140
+    p SHRUB 0.14 3 90 0.4 0.9
+    c 8A7E48
+    p ROCK 0.04 6 90
+    c 8A6E54
+    p HUT 0.01 9 60
+    p COTTAGE 0.01 9 60
+    landmark RG_ZAMBEZI_BRIDGE 70 130
+    landmark RG_COAL_PIT 140 220
 
 place HUILA | HUILA PLATEAU | ANGOLA | MORNING | LUBANGO
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 8E924C 828644 9C9C56
+    verge A87C54
+    hills 30 12 8
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.3
+    p BROADLEAF 0.08 10 150
+    c 5E7A32
+    p SHRUB 0.1 3 80 0.5 1
+    c 6E7236
+    p ROCK 0.05 6 100
+    c 8C7C70
+    p GRASS_TUFT 0.2 1 50
+    c B4A45C
+    p HUT 0.014 9 60
+    landmark RG_HAIRPIN_PASS 150 220
+    landmark RG_HILL_STATUE 140 200
 
 place BIE_PLATEAU | BIE PLATEAU | ANGOLA | GOLDEN | HUAMBO
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 6A9C40 5C8E38 8A9A48
+    verge 96583A
+    hills 16 6 4
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    fields 0.65
+    p BROADLEAF 0.07 10 150
     c 4E8440
+    p EUCALYPTUS 0.04 12 140
+    p GRASS_TUFT 0.2 1 40
+    c B8A854
+    p HUT 0.014 9 60
+    p COTTAGE 0.008 10 60
+    landmark RG_HIGH_PEAK 160 220
+    landmark RG_PLATEAU_TRAIN 60 90

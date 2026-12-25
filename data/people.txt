@@ -1076,3 +1076,15 @@ outfit region:SENEGAL/LINGUERE | traditional | 55 | f | shirt wrap shawl | heads
 outfit region:MOROCCO/CHEFCHAOUEN | traditional | 45 | f | shirt wrap apron | straw:0.85 | basket:0.2 bundle:0.1 | top=F0ECE4,E8E4D8 bottom=C8322A,A82A2A,F0ECE4 accent=F4F0E8,C8322A head=D8B060
 outfit region:ALGERIA/TIZI OUZOU | traditional | 30 | f | longdress sash | headscarf:0.7 | jar:0.1 basket:0.1 | top=F0E8D8,E8C040,D83A2A,2A8A6A accent=D83A2A,E8A020,2A6AA8
 outfit region:ALGERIA/TAMANRASSET | traditional | 60 | m | widerobe | turban:0.95 | - | top=1E2A6A,2A3A8A,E8E4D8,3A5A9A head=1A1E3A,2A3A7A,E8E4D8
+# --- Regions C
+# The capulana coast: Muslim villages of the Quirimbas; the Mumuila of the Huila hills with their red plaits and yellow collars (only a small share of the people on this road).
+outfit region:MOZAMBIQUE/CABO DELGADO | traditional | 62 | f | shirt wrap scarf | headscarf:0.9 | basket:0.1 bundle:0.08 jar:0.05 | top=D8402A,E8B020,1E6AA8,2A9A6A,B8327A bottom=D8402A,E8B020,1E6AA8,2A9A6A,B8327A,6A2A8A accent=F4F0E0,1A1A2A head=D8402A,E8B020,1E6AA8,2A9A6A
+outfit region:MOZAMBIQUE/CABO DELGADO | traditional | 34 | m | robe | kufi:0.8 | - | top=F2EEE2,E4E0D4,C8D8E8 accent=8A8A8A head=F4F0E4,2A2A2A,8A6A3A
+outfit region:ANGOLA/LUBANGO | traditional | 9 | f | sleeveless wrap scarf | - | basket:0.05 | top=8A3A22,6A2A1A bottom=2A2A4A,8A3A2A,C83A2A accent=E8C030 head=8A3A22
+outfit region:ZAMBIA/MONGU | traditional | 6 | f | longdress | turban:1.0 | - | top=C82A2A,A81E3A,2A4A9A accent=F0ECE0 head=C82A2A,2A4A9A
+
+# --- Regions D
+# The Himba of Kaokoland (red with otjize, leather skirts), beside the Herero dress of the region; the men of the Adamawa in wide robes and caps.
+outfit region:NAMIBIA/KUNENE | traditional | 30 | f | sleeveless skirt | - | jerrycan:0.1 | top=A84A2A,9A4224 bottom=6A3A22,5A3220 accent=C8A878 head=8A3220
+outfit region:CAMEROON/NGAOUNDERE | traditional | 62 | m | widerobe | kufi:0.6 turban:0.25 | - | top=F0ECE0,2A4A8A,5A8AC8,C8B890,3A6A5A accent=C8A030,E8E4D8 head=F0ECE0,2A2A4A,8A3A2A
+outfit region:DR CONGO/KANANGA | traditional | 30 | f | shirt wrap | headscarf:0.6 | basket:0.15 bundle:0.15 jar:0.08 | top=E8A030,2A8AC8,3AA860,C83A8A bottom=C83A2A,2A5AA8,8A4AC8,D8A030 accent=E8E4D8 head=C83A2A,2A5AA8,D8A030
