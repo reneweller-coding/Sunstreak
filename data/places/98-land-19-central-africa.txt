@@ -1,60 +1,137 @@
 # Regions of countries that had too few, skeletons of the tenth round.
 
 place GRASSFIELDS | BAMENDA GRASSFIELDS | CAMEROON | MORNING | NORTH-WEST
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 5C9438 4E8630 78A044
+    verge 9A4626
+    hills 42 18 13
+    ranges 3A584C 688A82 9
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
     fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    p PALM 0.055 8 130
+    p EUCALYPTUS 0.035 10 140
+    p BROADLEAF 0.04 10 140
+    c 3E7A2E
+    p BANANA 0.025 8 45
+    p GRASS_TUFT 0.3 1 50
+    c 8CA83C
+    p HUT 0.035 9 60
+    landmark FL_BAM_CHIEF_HOUSE 16 30
+    once 3
+    landmark FL_BAM_FALLS 32 60
+    once 3
+    landmark FL_BAM_CRATER_LAKE 40 80
+    once 2
+    landmark FL_BAM_GOWNS 8 11
+    once 2
 
 place KRIBI | KRIBI COAST | CAMEROON | TROPICAL | SOUTH
     sea 1 0 -2
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    land 2E7832 286C2C 3A8638
+    verge DCC28A
+    hills 14 5 3
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.1
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.1 3 80
-    p FERN 0.12 1 20
+    fields 0.08
+    p PALM 0.14 5 80
+    p JUNGLE_TREE 0.34 12 150
+    p FERN 0.08 1 20
+    p HUT 0.027 9 50
+    landmark FL_KRI_FALLS 28 55
+    once 3
+    landmark FL_KRI_LIGHTHOUSE 22 45
+    once 2
+    landmark FL_KRI_BEACHED 8 14
+    once 3
+    landmark FL_KRI_GRILL 8 11
+    once 2
 
 place WOLEU_NTEM | WOLEU NTEM | GABON | MIST | WOLEU-NTEM
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    fog 0.0012
+    land 2C6426 245A20 36722C
+    verge A0522C
+    hills 20 8 5
     drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    bends 0.5 0.45 0.35
+    fields 0.16
+    p JUNGLE_TREE 0.46 9 150
+    p PALM 0.03 8 80
+    p BANANA 0.07 6 40
+    p FERN 0.14 1 20
+    p HUT 0.027 9 50
+    landmark FL_WOL_GUARD_HOUSE 9 13
+    once 4
+    landmark FL_WOL_GIANT 14 28
+    once 4
+    landmark FL_WOL_INSELBERG 90 170
+    once 2
 
 place LOPE | LOPE SAVANNA | GABON | MORNING | OGOOUE-IVINDO
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land C29A38 B48C30 CEA844
+    verge A8743E
+    hills 26 9 7
+    ranges 2C4830 58745A 7
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.4 0.35 0.3
+    fields 0.03
+    p GRASS_TUFT 0.55 1 80
+    c DCB444
+    p JUNGLE_TREE 0.035 45 200
+    scatter FL_LOP_GALLERY 0.005 35 110
+    p ACACIA 0.016 12 160
+    c 5A6A2A
+    p HUT 0.007 10 50
+    landmark FL_LOP_GALLERY 30 80
+    once 6
+    landmark FL_LOP_BUFFALOES 11 20
+    once 3
+    landmark FL_LOP_ELEPHANTS 16 35
+    once 3
+    landmark FL_LOP_MOUNT 100 190
+    once 2
+    landmark FL_LOP_RIVER 28 55
+    once 2
 
 place NIARI | NIARI VALLEY | CONGO | HAZE | NIARI
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    fog 0.0009
+    land 5E9A40 70A848 528636
+    verge AC3418
+    hills 20 7 5
+    ranges 3A5A4C 70908A 7
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p BROADLEAF 0.06 10 150
+    c 3A7430
+    p PALM 0.03 8 100
+    p GRASS_TUFT 0.35 1 60
+    c 98B440
+    p HUT 0.027 9 55
+    landmark FL_NIA_CLIFF 30 65
+    once 4
+    landmark FL_NIA_RED_EARTH 10 16
+    once 4
+    landmark FL_NIA_MOUNTAIN 100 180
+    once 2
+    landmark FL_NIA_SUGAR_WORKS 80 150
 
 place BATEKE | BATEKE PLATEAU | CONGO | GOLDEN | PLATEAUX
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land C6B86A BAAC5C D2C47C
+    verge F2E8CA
+    hills 24 9 7
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.35 0.3 0.25
+    fields 0.07
+    p GRASS_TUFT 0.675 1 90
+    c DCD084
+    p SHRUB 0.03 10 90 0.4 0.8
+    c 6A7A38
+    p HUT 0.015 10 50
+    landmark FL_BTK_CIRQUE 50 100
+    once 4
+    landmark FL_BTK_FOREST_PATCH 35 90
+    once 5
+    landmark FL_BTK_GRASS_MOUND 20 55
+    once 6
+    landmark FL_BTK_SAND_CUT 10 16
+    once 4

@@ -379,3 +379,14 @@ walls dust 0.3 | place:YINCHUAN, place:XINING
 walls soot 0.15 | place:QIQIHAR
 fresh 88 | place:DAQING, place:YICHANG
 fresh 80 | place:XINING, place:YINCHUAN, place:MIANYANG
+
+# --- Fill R19 and R20
+walls dust 0.3 | place:VAKAGA, place:LUALABA
+walls dust 0.18 | place:BATEKE, place:KWILU
+walls dust 0.12 | place:NIARI, place:UBANGI
+walls damp 0.45 | place:KRIBI, place:EQUATEUR, place:WOLEU_NTEM
+walls damp 0.15 | place:GRASSFIELDS, place:ITURI
+fresh 82 | place:GRASSFIELDS, place:KRIBI, place:ITURI
+cars 15 0.15 | place:KRIBI
+cars 30 0.2 | place:GRASSFIELDS, place:ITURI
+cars 60 0.4 | place:VAKAGA, place:LUALABA

@@ -582,3 +582,12 @@ boat_launch | place:HAIKOU, place:NANCHONG | water | any | 0.08
 tai_chi | place:XIANGYANG, place:MIANYANG | town | any | 0.05
 kites | place:XINING, place:DAQING | town | any | 0.04
 bench | place:HAIKOU, place:YICHANG | town | any | 0.08
+
+# --- Fill R19 and R20
+cane_cutting | place:NIARI | field | any | 0.10
+cotton_picking | place:UBANGI | field | any | 0.12
+shepherd | place:VAKAGA, place:ITURI | field | any | 0.10 | animal=cow
+anglers | place:KRIBI | water | any | 0.08 | sea
+boat_launch | place:KRIBI | water | any | 0.08 | sea
+anglers | place:UBANGI, place:EQUATEUR | water | any | 0.08 | fresh
+boat_launch | place:EQUATEUR, place:UBANGI | water | any | 0.06 | fresh

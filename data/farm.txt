@@ -380,3 +380,8 @@ FL_COF_DRYING_YARD | place:MINAS_COFFEE | all | coffee_bushes | 0.03 | yard
 # --- Fill R25
 HERD_STUD_HORSES | place:HUNTER | all | meadow | 0.30 | edge
 HERD_WHITE_ZEBU | place:PILBARA, place:ARNHEM_LAND | all | any | 0.03 | edge
+# --- Fill R19 and R20
+HERD_ANKOLE | place:ITURI | all | any | 0.10 | edge
+MATS_MAIZE | place:GRASSFIELDS, place:LUALABA | 6-10 | any | 0.05 | edge
+CACAO_DRYING | place:WOLEU_NTEM | 9-2 | any | 0.08 | edge
+HERD_GOATS | place:VAKAGA | all | any | 0.06 | edge

@@ -423,3 +423,15 @@ macchia | region:ITALY/SARDINIA, region:ITALY/SICILY, region:ITALY/CALABRIA, reg
 matorral | region:SPAIN/VALENCIA, region:SPAIN/MURCIA, region:SPAIN/ANDALUSIA, region:SPAIN/BALEARIC ISLANDS, region:SPAIN/ARAGON, region:SPAIN/CATALONIA, region:SPAIN/EXTREMADURA | all | scrub_green | 0.18
 garrigue | region:FRANCE/PROVENCE, region:FRANCE/OCCITANIE, region:FRANCE/CORSICA | all | scrub_green | 0.14
 fynbos | region:SOUTH AFRICA/WESTERN CAPE, -place:KAROO | all | scrub_green | 0.25
+
+# --- Fill R19 and R20
+elephant grass | place:GRASSFIELDS, place:ITURI | all | grass_lush | 0.40
+highland flowers | place:GRASSFIELDS | 3-10 | flowers_orange | 0.10
+burnt yellow grass | place:LOPE | all | grass_gold | 0.70
+plateau grass | place:BATEKE | all | grass_gold | 0.45
+plateau tufts | place:BATEKE | all | tuft_dry | 0.25
+dry season grass | place:VAKAGA, place:LUALABA | all | grass_dry | 0.40
+golden grass | place:KWILU | 5-10 | grass_gold | 0.40
+tall grass | place:NIARI, place:UBANGI | all | grass_green | 0.35
+beach creeper flowers | place:KRIBI | all | flowers_purple | 0.08
+water lilies | place:EQUATEUR, place:UBANGI | all | lilies | 0.30

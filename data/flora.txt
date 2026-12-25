@@ -1053,3 +1053,17 @@ p | BROADLEAF | place:PAMPA_GAUCHO | ceibo | 0.7
 p | BROADLEAF | place:NEW_BRUNSWICK | sugar maple | 0.4
 p | BROADLEAF | place:NEW_BRUNSWICK | red maple | 0.3
 p | BROADLEAF | place:NEW_BRUNSWICK | birch | 0.3
+# --- Fill R19 and R20: the palms and trees of the Central African regions
+species | miombo | UMBRELLA | 8 | 7 | 3.2 | 4a3c30 | 6a8a30 | a84c28
+p | PALM | place:GRASSFIELDS | raffia palm | 1
+p | PALM | place:KRIBI | coconut palm | 1
+p | PALM | place:WOLEU_NTEM, place:EQUATEUR | raffia palm | 0.6
+p | PALM | place:WOLEU_NTEM, place:EQUATEUR, place:KWILU, place:UBANGI | oil palm | 1
+p | PALM | place:NIARI | oil palm | 1
+p | PALM | place:VAKAGA | doum palm | 1
+p | BROADLEAF | place:WOLEU_NTEM, place:EQUATEUR | kapok | 0.5
+p | BROADLEAF | place:EQUATEUR | rubber tree | 1
+p | BROADLEAF | place:NIARI, place:UBANGI | mango | 1
+p | BROADLEAF | place:UBANGI, place:VAKAGA | shea tree | 0.6
+p | ACACIA | place:VAKAGA | umbrella thorn | 1
+p | BROADLEAF | place:LUALABA | miombo | 1

@@ -1,60 +1,145 @@
 # Regions of countries that had too few, skeletons of the tenth round.
 
 place UBANGI | UBANGI | CENTRAL AFRICAN REPUBLIC | HAZE | BASSE-KOTTO
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    fog 0.0009
+    sea 1 0 -2
+    fresh
+    water 56705C
+    land 4A8432 3E762A 5A923C
+    verge B25628
+    hills 8 3 2
     drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    bends 0.35 0.3 0.2
+    fields 0.25
+    p PALM 0.068 7 120
+    p BANANA 0.053 7 40
+    p BROADLEAF 0.105 10 150
+    c 3A7830
+    p GRASS_TUFT 0.45 1 60
+    c 8AAC3C
+    p HUT 0.037 9 55
+    landmark FL_UBA_FALLS 30 60
+    once 3
+    landmark FL_UBA_RIVER 20 45
+    once 4
+    landmark FL_UBA_COTTON 9 13
+    once 3
 
 place VAKAGA | VAKAGA | CENTRAL AFRICAN REPUBLIC | GOLDEN | VAKAGA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land C4A468 B6965C D0B278
+    verge C48450
+    hills 5 1 0
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.25 0.2 0.15
+    fields 0.12
+    p ACACIA 0.053 9 160
+    c 74803A
+    p GRASS_TUFT 0.45 1 70
+    c D8BE68
+    p SHRUB 0.06 6 90 0.4 0.9
+    c 8A8444
+    p PALM 0.012 12 150
+    p HUT 0.018 10 55
+    landmark FL_VAK_INSELBERG 55 120
+    once 3
+    landmark FL_VAK_FLOODPLAIN 22 48
+    once 3
+    landmark FL_VAK_CATTLE 9 15
+    once 3
+    landmark FL_VAK_BOULDERS 14 30
+    once 4
 
-place ITURI | ITURI | DR CONGO | MIST | ITURI
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+place ITURI | ITURI | DR CONGO | MORNING | ITURI
+    land 68A440 5A9436 84B052
+    verge 9C4A28
+    hills 42 18 13
+    ranges 40606E 7896A4 10
+    peak massif 16 28 9 4C625E 6A8070 1
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.4
+    p BROADLEAF 0.07 12 160
+    c 3A7030
+    p EUCALYPTUS 0.025 12 140
+    p BANANA 0.03 7 40
+    p GRASS_TUFT 0.35 1 50
+    c 90B848
+    p HUT 0.03 9 55
+    landmark FL_ITU_ESCARPMENT 40 85
+    once 3
+    landmark FL_ITU_MOUNT 110 200
+    once 2
+    landmark FL_ITU_FOREST 24 55
+    once 5
+    landmark FL_ITU_ANKOLE 10 16
+    once 4
 
 place EQUATEUR | EQUATEUR | DR CONGO | HAZE | EQUATEUR
-    land 6E9A48 62903E 82A452
+    fog 0.0008
+    sea 1 0 -1
+    fresh
+    water 46361E
+    land 3A7430 30662A 468038
+    verge 7A4626
     hills 1 0 0 0.4
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    fields 0.1
+    p JUNGLE_TREE 0.42 10 150
+    p REEDS 0.12 4 60
+    p PALM 0.09 7 110
+    p BROADLEAF 0.05 10 130
+    p HUT 0.027 9 50
+    landmark FL_EQU_SWAMP_WALL 30 65
+    once 5
+    landmark FL_EQU_FLOODED 14 30
+    once 5
+    landmark FL_EQU_BALEINIERE 24 50
+    once 3
+    landmark FL_EQU_EQUATOR_STONE 10 16
+    once 2
 
 place KWILU | KWILU | DR CONGO | GOLDEN | KWILU
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land A8A646 9C9A3E B6B256
+    verge D47A2E
+    hills 28 11 9
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.45 0.4 0.35
+    fields 0.28
+    p PALM 0.105 10 130
+    p GRASS_TUFT 0.6 1 70
+    c C6C054
+    p BANANA 0.03 8 40
+    p SHRUB 0.03 8 80 0.5 1
+    c 6A8034
+    p HUT 0.027 9 55
+    landmark FL_KWI_RAVINE 40 85
+    once 4
+    landmark FL_KWI_GROVE 24 65
+    once 6
+    landmark FL_KWI_WEAVER 8 11
+    once 2
 
 place LUALABA | LUALABA | DR CONGO | GOLDEN | LUALABA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land AA9A3C 9E8E36 B8A846
+    verge BA4216
+    hills 16 6 4
+    ranges 2E6A5C 62A294 8
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    bends 0.35 0.3 0.25
+    fields 0.2
+    p BROADLEAF 0.36 10 160
+    c 74862C
+    p TERMITE_MOUND 0.055 8 110 1.4 2.8
+    c B0441C
+    p GRASS_TUFT 0.525 1 60
+    c D0AC4C
+    p HUT 0.02 10 55
+    landmark FL_LUA_COPPER_HILL 70 140
+    once 3
+    landmark FL_LUA_LAKE 38 75
+    once 3
+    landmark FL_LUA_TERMITE_GIANT 14 28
+    once 5
+    landmark FL_LUA_CHARCOAL 8 11
+    once 3

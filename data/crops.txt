@@ -1653,3 +1653,43 @@ pruned vines | place:HUNTER | 6-9 | vines_bare | 1.0
 stud pasture | place:HUNTER | all | meadow | 0.7
 thin crop | place:FLINDERS | 6-10 | stubble_straw | 0.3
 grazed stubble | place:FLINDERS | 11-5 | stubble | 0.5
+# --- Fill R19 and R20
+highland maize | place:GRASSFIELDS | 3-8 | maize | 0.60
+potatoes | place:GRASSFIELDS | all | potatoes | 0.35
+cabbages | place:GRASSFIELDS | all | cabbages | 0.20
+coffee gardens | place:GRASSFIELDS | all | coffee_bushes | 0.30
+turned red earth | place:GRASSFIELDS | 11-2 | ploughed | 0.30
+coconut groves | place:KRIBI | all | coconuts | 0.80
+cassava | place:KRIBI | all | cassava | 0.40
+pineapples | place:KRIBI | all | pineapples | 0.30
+cocoa | place:WOLEU_NTEM | all | cocoa | 1.00
+plantains | place:WOLEU_NTEM | all | bananas | 0.40
+cassava | place:WOLEU_NTEM | all | cassava | 0.20
+cassava | place:LOPE | all | cassava | 0.50
+plantains | place:LOPE | all | bananas | 0.30
+sugar cane | place:NIARI | all | sugar_cane | 1.00
+maize | place:NIARI | 10-4 | maize | 0.20
+groundnuts | place:NIARI | 3-6,10-12 | peanuts | 0.15
+cassava on sand | place:BATEKE | all | cassava | 0.90
+groundnuts | place:BATEKE | 10-3 | peanuts | 0.20
+cotton | place:UBANGI | 7-12 | cotton | 1.00
+cassava | place:UBANGI | all | cassava | 0.40
+coffee | place:UBANGI | all | coffee_bushes | 0.15
+sorghum | place:VAKAGA | 6-11 | sorghum | 0.60
+millet | place:VAKAGA | 6-10 | millet | 0.40
+groundnuts | place:VAKAGA | 6-10 | peanuts | 0.20
+dry stubble | place:VAKAGA | 12-5 | stubble | 0.70
+maize | place:ITURI | 3-9 | maize | 0.40
+beans | place:ITURI | all | potatoes | 0.30
+plantains | place:ITURI | all | bananas | 0.30
+cassava | place:ITURI | all | cassava | 0.20
+cassava | place:EQUATEUR | all | cassava | 0.50
+plantains | place:EQUATEUR | all | bananas | 0.40
+river rice | place:EQUATEUR | 3-9 | rice | 0.15
+cassava | place:KWILU | all | cassava | 0.80
+oil palm gardens | place:KWILU | all | oil_palms | 0.30
+maize | place:KWILU | 10-3 | maize | 0.20
+groundnuts | place:KWILU | 3-6,9-12 | peanuts | 0.20
+maize | place:LUALABA | 12-5 | maize | 0.70
+cassava | place:LUALABA | all | cassava | 0.20
+ploughed red earth | place:LUALABA | 6-11 | ploughed | 0.60
