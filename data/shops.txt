@@ -409,9 +409,11 @@ speak | region:INDIA/PUNJAB | lang=pa+en
 speak | region:INDIA/GUJARAT | lang=gu+en
 speak | region:INDIA/MAHARASHTRA | lang=mr+en
 speak | region:INDIA/ANDHRA PRADESH | lang=te+en
-speak | place:TELANGANA | lang=te+en,te+en,ur+en
+speak | region:INDIA/TELANGANA | lang=te+en,te+en,ur+en
 speak | region:INDIA/KARNATAKA | lang=kn+en
-speak | place:KERALA | lang=ml+en
+speak | region:INDIA/KERALA | lang=ml+en
+speak | region:INDIA/TAMIL NADU, region:INDIA/PUDUCHERRY | lang=ta+en
+speak | region:INDIA/ASSAM, region:INDIA/MEGHALAYA, region:INDIA/MIZORAM, region:INDIA/NAGALAND, region:INDIA/GOA | lang=en
 speak | region:INDIA/ODISHA | lang=or+en
 speak | region:INDIA/WEST BENGAL | lang=bn+en
 speak | region:INDIA/SIKKIM | lang=ne+en
@@ -682,6 +684,3 @@ look | place:PARAMARIBO | lang=nl signs=PAINTED*2,GILT,ENAMEL colours=F8F6F0/1E4
 
 # --- Fill M04: the signs of San Juan are Spanish
 speak | place:SAN_JUAN | lang=es
-# --- Fill M26
-speak | place:COIMBATORE, place:TIRUPPUR, place:TIRUCHIRAPPALLI, place:SALEM | lang=ta+en
-speak | place:WARANGAL | lang=te+en
