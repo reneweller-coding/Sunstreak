@@ -229,8 +229,8 @@ uint64_t nameHash( const char *text )
 void pave( BiomeDef &d )
 {
     d.m_concrete = true;
-    d.m_surface.m_road = Color{ 172, 170, 162, 255 };
-    d.m_surface.m_roadAlt = Color{ 166, 164, 156, 255 };
+    d.m_surface.m_road = Color{ 138, 136, 129, 255 };
+    d.m_surface.m_roadAlt = Color{ 133, 131, 124, 255 };
 }
 
 int g_roadsideErrors = 0;   ///< lines of data/roadside.txt that did not parse
