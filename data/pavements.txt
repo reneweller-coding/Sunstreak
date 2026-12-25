@@ -504,3 +504,15 @@ TILES    | place:VADODARA, place:BHOPAL | C0A080 8A6A54 | size=0.4
 SLABS    | place:GWALIOR | C8A482 9A785C | size=0.6
 BRICK    | place:RAJKOT | B07450 8A5438 | size=0.25
 SLABS    | place:INDORE | BCB8AC 8E8A80 | size=0.5
+
+# --- Fill M34
+SETTS    | place:SHENYANG | A89A90 766A62 | size=0.4
+SLABS    | place:ANSHAN | B8A89A 8A7A6C | size=0.9
+BRICK    | place:FUSHUN | 8E7268 6A524A | size=0.3
+SLABS    | place:JINZHOU | 8E969A 6A7276 | size=0.6
+TERRAZZO | place:ZHENGZHOU | C8CCC4 92968E | size=0.9
+SLABS    | place:LUOYANG | 7E8082 56585C | size=0.8
+BRICK    | place:NANYANG | B0A89C 82786C | size=0.25
+TILES    | place:XINXIANG | C8948A 9A6A62 | size=0.5
+SETTS    | place:KAIFENG | 8A8684 5E5A58 | size=0.35
+BRICK    | place:ANYANG | 9A9086 6E665E | size=0.35

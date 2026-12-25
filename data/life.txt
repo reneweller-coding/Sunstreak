@@ -343,3 +343,5 @@ tea_house   | place:ERBIL, place:MOSUL, place:BASRA | town | any | 0.10
 anglers | place:BHOPAL, place:SURAT | water | any | 0.08
 boat_launch | place:KANPUR | water | any | 0.08
 bathing | place:KANPUR | water | any | 0.08
+# --- Fill M34
+anglers | place:SHENYANG, place:FUSHUN, place:JINZHOU, place:NANYANG, place:KAIFENG | water | any | 0.07
