@@ -170,6 +170,12 @@ void Police::update( float dt, const Track &track, double s, float x, float spee
             tx = c.m_x > 0.0f ? c.m_x - 3.4f : c.m_x + 3.4f;
         }
         tx = std::clamp( tx, -edge, edge );
+        if ( seg.divided() )
+        {
+            // Never into the barrier: beside the car on the outer side if there is no room towards the middle.
+            const float side = static_cast<float>( seg.m_ownSide ), wall = seg.medianClear( 1.0f );
+            if ( tx * side < wall ) tx = side * std::min( edge, std::max( wall, x * side + 2.9f ) );
+        }
         const float vx = std::clamp( ( tx - m_x ) * 1.6f, -5.5f, 5.5f );
         m_x += vx * dt;
         m_yaw = std::atan2( vx, std::max( m_speed, 2.0f ) );

@@ -81,7 +81,9 @@ void LocalHero::startThief( const Track &track, const PlayerCar &player, double 
     m_car = static_cast<int>( h % CarCount );
     m_paint = static_cast<int>( ( h >> 8 ) % PaintCount );
     const Segment &seg = track.segment( static_cast<long>( ( player.m_s + 120.0 ) / SegmentLength ) );
-    m_lane = static_cast<int>( ( h >> 16 ) % static_cast<uint64_t>( std::max( 1, static_cast<int>( seg.m_lanes ) ) ) );
+    int first = 0, last = 0;
+    seg.ownCarriage( first, last );
+    m_lane = first + static_cast<int>( ( h >> 16 ) % static_cast<uint64_t>( std::max( 1, last - first + 1 ) ) );
     m_s = player.m_s + 120.0;
     m_x = seg.laneX( m_lane );
     m_speed = std::max( player.m_speed, 25.0f );
@@ -120,7 +122,9 @@ void LocalHero::update( float dt, const Track &track, PlayerCar &player, const T
             // Behind the car in the lane beside it, a little faster.
             const Segment &seg = track.segment( static_cast<long>( player.m_s / SegmentLength ) );
             const int      mine = seg.laneAt( player.m_x );
-            m_lane = seg.m_lanes < 2 ? mine : mine > 0 ? mine - 1 : mine + 1;
+            int first = 0, last = 0;
+            seg.ownCarriage( first, last );
+            m_lane = seg.m_lanes < 2 ? mine : mine > first ? mine - 1 : mine + 1;
             m_s = player.m_s - 70.0;
             m_x = seg.laneX( m_lane );
             m_speed = player.m_speed + 6.0f;
@@ -131,8 +135,9 @@ void LocalHero::update( float dt, const Track &track, PlayerCar &player, const T
 
     const CarSpec &spec = player.m_spec;   // the same class of car: a fair race
     const Segment &seg = track.segment( static_cast<long>( m_s / SegmentLength ) );
-    const int      lanes = seg.m_lanes;
-    if ( m_lane >= lanes ) m_lane = lanes - 1;
+    int            first = 0, last = 0;   // its carriageway: never across a barrier
+    seg.ownCarriage( first, last );
+    m_lane = std::clamp( m_lane, first, last );
     // With traffic coming the other way: out in its half only while nothing comes there within a few seconds.
     int        oncFirst = 0, oncLast = -1;
     const bool twoWay = traffic.oncomingLanes( track, seg, oncFirst, oncLast ) > 0;
@@ -207,7 +212,7 @@ void LocalHero::update( float dt, const Track &track, PlayerCar &player, const T
         for ( int d : { -1, 1 } )
         {
             const int l = m_lane + d;
-            if ( l < 0 || l >= lanes || coming( l, 5.0f ) ) continue;
+            if ( l < first || l > last || coming( l, 5.0f ) ) continue;
             const float lx = seg.laneX( l );
             bool        free = !( std::abs( player.m_s - m_s ) < 14.0 && std::abs( player.m_x - lx ) < 1.7f );
             for ( const TrafficCar &c : traffic.m_cars )
