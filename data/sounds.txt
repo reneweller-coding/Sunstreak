@@ -306,3 +306,12 @@ sheep_bells    | country:ANDORRA                  | field,village | dawn,day,dus
 church_bells   | country:SAN MARINO, MALTA        | town          | day,dusk      | 0.35 | 0.80 | 700
 call           | country:BOSNIA                   | town,village  | prayer        | 0.25 | 0.55 | 600
 rooster        | country:SLOVAKIA                 | village       | dawn,day      | 0.20 | 0.55 | 350
+# --- Regions O
+seagulls      | place:KENTING, place:MARGARET_RIVER | coast,village,field | dawn,day,dusk | 0.25 | 0.50 | 300
+desert_wind   | place:BROKEN_HILL, place:PAEKTU | field | any | 0.20 | 0.50 | 400
+temple_bell   | place:GANGWON | village,field | dawn,dusk | 0.15 | 0.55 | 500
+
+# --- Regions P
+seagulls        | place:NORTHLAND, place:TROBRIAND | coast,village,field | dawn,day,dusk | 0.25 | 0.50 | 300
+tropical_birds  | place:CAPE_YORK, place:TROBRIAND, place:VANUA_LEVU | village,field | dawn,day,dusk | 0.20 | 0.50 | 250
+sheep_bells     | place:CANTERBURY_PLAINS | field | day | 0.10 | 0.40 | 200

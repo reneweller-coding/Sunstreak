@@ -123,3 +123,10 @@ cotton by hand | place:SUKUMALAND | 6-8 | cotton | 0.5 | pickers D8CCA4
 # --- Regions B
 tea picking | place:MULANJE | all | tea | 0.5 | pickers 4A6A4A
 ox plough | place:ANTSIRABE, place:BETSILEO | 10-12 | rice_flooded, ploughed | 0.3 | ox_plough
+
+# --- Regions O
+cutting cane | place:CANE_COAST | 6-12 | sugar_cane | 0.35 | cane
+
+# --- Regions P
+cutting cane | place:VANUA_LEVU | 6-11 | sugar_cane | 0.20 | pickers
+picking cotton | place:DARLING_DOWNS | 4-6 | cotton | 0.30 | cotton

@@ -1167,3 +1167,13 @@ outfit region:BELARUS/VITEBSK | farmer | 10 | any | jacket trousers | cap:0.5 | 
 outfit region:ROMANIA/MARAMURES | traditional | 5 | f | shirt midiskirt apron vest | headscarf:0.9 | basket:0.1 | top=F2F0E8 bottom=2A2420,8A1E28 accent=B8202A,2A2A30,D87820 head=2A2420,8A2A2A
 outfit region:ROMANIA/MARAMURES | traditional | 3 | m | shirt trousers vest | straw:0.9 | - | top=F2F0E8 bottom=2A2A30,E8E2D0 accent=3A2A20 head=D8C078
 outfit region:ROMANIA/GORJ | farmer | 10 | any | shirt trousers vest | straw:0.6 | tool:0.3 | top=E8E4D8,5A7A9A bottom=3A3A36,5A5040 accent=3A2A20 head=C8B068
+# --- Regions O
+outfit region:SOUTH KOREA/GYEONGBUK | farmer | 10 | f | jacket trousers | straw:0.6 headscarf:0.35 | basket:0.2 | top=B8506A,6A4A8A,3A7A8A,C8607A bottom=8A4A7A,4A4A6A,6A2A4A head=E0CC90,E8E4D8
+outfit region:SOUTH KOREA/JEONNAM | farmer | 10 | any | jacket trousers | straw:0.6 conical:0.35 | basket:0.6 | top=E8E4D8,7A9AB8,B8506A,5A8A6A bottom=4A4A6A,3A3A44 head=D8C088,E0CC90
+outfit region:SOUTH KOREA/PYEONGCHANG | farmer | 10 | any | jacket trousers | cap:0.6 straw:0.3 | - | top=8A2A2A,2A4A7A,3A5A3A,C86A2A bottom=2A2A30,4A4A4A
+outfit region:AUSTRALIA/WESTERN AUSTRALIA | farmer | 10 | any | shirt shorts | hat:0.7 cap:0.3 | - | top=E8A020,2A4A7A,C8B890,D8C018 bottom=6A5A38,3A4A5A head=8A6A3A,5A4A30
+
+# --- Regions P
+outfit region:PAPUA NEW GUINEA/MILNE BAY | everyday | 60 | any | tshirt wrap | - | basket:0.2 bag:0.1 | top=C83A2A,2A6AB8,E8C020,3A8A5A,E8E4D8 bottom=2A4A6A,8A2A2A,3A3A44,6A3A6A
+outfit region:EAST TIMOR/AINARO | farmer | 10 | any | jacket wrap | beanie:0.6 cap:0.2 | basket:0.4 | top=3A4A5A,6A2A2A,2A2A30,3A6A4A bottom=8A2A2A,2A2A30,4A3A6A
+outfit region:AUSTRALIA/QUEENSLAND | farmer | 10 | any | shirt shorts | hat:0.8 cowboy:0.2 | - | top=E8A020,2A4A7A,C8B890,3A6A4A bottom=6A5A38,3A4A5A head=8A6A3A,5A4A30

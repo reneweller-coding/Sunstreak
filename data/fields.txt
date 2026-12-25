@@ -413,3 +413,26 @@ place:KARST               | patchwork | 30-70   | 40-80   | 0.40 | wall
 place:TIKVES              | patchwork | 80-160  | 100-200 | 0.85 | track
 place:DISKO_BAY           | open      | 40-80   | 40-80   | 0.01 | none
 place:SOUTH_GREENLAND     | open      | 80-160  | 80-140  | 0.40 | fence
+# --- Regions O
+place:BOSEONG                     | terraces  | 30-80   | 25-60   | 0.60 | none
+place:ANDONG                      | paddies   | 30-70   | 30-60   | 0.55 | bund
+place:GANGWON                     | patchwork | 40-100  | 50-110  | 0.55 | none
+place:PAEKTU                      | open      | 80-200  | 60-160  | 0.35 | track
+place:KENTING                     | patchwork | 20-50   | 25-60   | 0.35 | trees
+place:EAST_RIFT_VALLEY            | paddies   | 50-110  | 40-80   | 0.80 | bund
+place:CANE_COAST                  | giant     | 200-400 | 200-350 | 0.85 | track
+place:WHEATBELT                   | giant     | 700-1100 | 500-800 | 0.75 | fence
+place:MARGARET_RIVER              | patchwork | 80-160  | 70-140  | 0.60 | fence
+wild | place:BROKEN_HILL
+
+# --- Regions P
+place:GIPPSLAND                   | hedged    | 60-150  | 60-140  | 0.40 | fence
+place:DARLING_DOWNS               | giant     | 500-900 | 350-600 | 0.90 | track
+place:CANTERBURY_PLAINS           | giant     | 300-600 | 250-500 | 0.85 | hedge
+place:MARLBOROUGH                 | patchwork | 120-250 | 100-200 | 0.90 | fence
+place:TARANAKI                    | hedged    | 80-160  | 70-140  | 0.40 | hedge
+place:NORTHLAND                   | hedged    | 50-120  | 40-90   | 0.30 | hedge
+place:TROBRIAND                   | patchwork | 14-30   | 14-30   | 0.25 | none
+place:RAMELAU                     | terraces  | 25-60   | 20-50   | 0.40 | none
+place:VANUA_LEVU                  | patchwork | 50-120  | 60-140  | 0.65 | track
+wild | place:CAPE_YORK

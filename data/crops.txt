@@ -966,3 +966,46 @@ vineyard in autumn | place:TIKVES | 10-11 | vines_autumn | 0.65
 peppers | place:TIKVES | 7-9 | chillies | 0.12
 tobacco | place:TIKVES | 6-9 | tobacco | 0.12
 hay field | place:SOUTH_GREENLAND | 6-9 | meadow | 0.80
+# --- Regions O
+tea | place:BOSEONG | all | tea | 0.75
+early rice | place:BOSEONG | 5-8 | rice | 0.20
+spring potatoes | place:BOSEONG | 3-6 | potatoes | 0.15
+apples | place:ANDONG | 9-11 | apples | 0.30
+apple orchard | place:ANDONG | 3-8 | orchard_green | 0.25
+red peppers | place:ANDONG | 7-10 | chillies | 0.20
+yams | place:ANDONG | 5-10 | yams | 0.15
+highland cabbage | place:GANGWON | 6-9 | cabbages | 0.70
+potatoes | place:GANGWON | 5-9 | potatoes | 0.25
+ploughed slopes | place:GANGWON | 10-4 | ploughed | 0.60
+potatoes | place:PAEKTU | 5-9 | potatoes | 0.70
+onions | place:KENTING | 11-4 | onions | 0.50
+daylilies | place:EAST_RIFT_VALLEY | 8-9 | meadow | 0.10
+sugar cane | place:CANE_COAST | all | sugar_cane | 0.85
+wheat | place:WHEATBELT | 10-12 | wheat | 0.55
+young wheat | place:WHEATBELT | 5-9 | wheat_green | 0.55
+canola | place:WHEATBELT | 7-9 | rapeseed | 0.30
+stubble | place:WHEATBELT | 1-4 | stubble | 0.50
+vineyard | place:MARGARET_RIVER | 11-3 | vines | 0.70
+autumn vines | place:MARGARET_RIVER | 4-5 | vines_autumn | 0.70
+bare vines | place:MARGARET_RIVER | 6-10 | vines_bare | 0.70
+
+# --- Regions P
+dairy pasture | place:GIPPSLAND, place:TARANAKI | all | meadow | 0.85
+potatoes | place:GIPPSLAND | 11-4 | potatoes | 0.20
+maize for silage | place:TARANAKI | 1-4 | maize | 0.20
+sorghum | place:DARLING_DOWNS | 12-5 | sorghum | 0.55
+cotton | place:DARLING_DOWNS | 3-6 | cotton | 0.40
+winter wheat | place:DARLING_DOWNS | 6-10 | wheat_green | 0.50
+bare black soil | place:DARLING_DOWNS | 7-11 | ploughed | 0.45
+ryegrass seed | place:CANTERBURY_PLAINS | 9-12 | meadow | 0.30
+ripe wheat | place:CANTERBURY_PLAINS | 12-2 | wheat | 0.35
+barley | place:CANTERBURY_PLAINS | 12-2 | barley | 0.25
+peas | place:CANTERBURY_PLAINS | 11-1 | peas | 0.15
+vineyard | place:MARLBOROUGH | 11-3 | vines | 0.90
+autumn vines | place:MARLBOROUGH | 4-5 | vines_autumn | 0.90
+bare vines | place:MARLBOROUGH | 6-10 | vines_bare | 0.90
+yam gardens | place:TROBRIAND | all | yams | 0.60
+coffee | place:RAMELAU | all | coffee_bushes | 0.35
+maize | place:RAMELAU | 11-3 | maize | 0.30
+cassava | place:RAMELAU | all | cassava | 0.15
+sugar cane | place:VANUA_LEVU | all | sugar_cane | 0.75

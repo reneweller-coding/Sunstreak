@@ -209,3 +209,16 @@ oleander | place:AKAMAS | 4-7 | flowers_pink | 0.08
 smoke bush | place:KARST | 9-11 | flowers_red | 0.20
 cotton grass | place:DISKO_BAY, place:SOUTH_GREENLAND | 6-8 | cotton_grass | 0.30
 niviarsiaq | place:DISKO_BAY, place:SOUTH_GREENLAND | 7-8 | flowers_pink | 0.15
+# --- Regions O
+daylilies | place:EAST_RIFT_VALLEY | 8-10 | flowers_orange | 0.20
+silver grass | place:PAEKTU, place:GANGWON | 9-11 | pampas | 0.15
+summer flowers of the plateau | place:PAEKTU | 6-8 | flowers_purple | 0.25
+red earth grass | place:BROKEN_HILL | all | spinifex | 0.20
+silver grass of the cape | place:KENTING | 9-1 | pampas | 0.20
+
+# --- Regions P
+dry savanna grass | place:CAPE_YORK | all | grass_gold | 0.55
+tussock | place:CANTERBURY_PLAINS | all | tuft_dry | 0.20
+gorse | place:CANTERBURY_PLAINS, place:TARANAKI | 9-11 | gorse | 0.15
+agapanthus | place:NORTHLAND | 12-2 | flowers_blue | 0.20
+brown summer grass | place:MARLBOROUGH | 1-3 | grass_dry | 0.40
