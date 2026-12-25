@@ -345,3 +345,13 @@ boat_launch | place:KANPUR | water | any | 0.08
 bathing | place:KANPUR | water | any | 0.08
 # --- Fill M34
 anglers | place:SHENYANG, place:FUSHUN, place:JINZHOU, place:NANYANG, place:KAIFENG | water | any | 0.07
+
+# --- Fill R10
+shepherd | place:CHOLISTAN, place:SISTAN | field | any | 0.07 | animal=goat
+shepherd | place:LORESTAN, place:AJLOUN, place:KALASH | field | any | 0.09 | animal=goat
+cane_cutting | place:KHUZESTAN | field | any | 0.12
+tea_picking | place:LANKARAN | field | any | 0.14
+paddy | place:LANKARAN | field | any | 0.06
+chickens | place:LANKARAN, place:POTOHAR, place:KALASH | village | any | 0.05
+anglers | place:KHUZESTAN | water | any | 0.1
+washing_line | place:KALASH, place:LANKARAN | village | any | 0.04

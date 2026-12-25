@@ -518,3 +518,12 @@ place:RANGPUR_PLAIN               | patchwork | 30-60   | 40-80   | 0.90 | bund
 place:TURKISTAN | patchwork | 60-140 | 80-180 | 0.60 | ditch
 place:ZHETYSU | open | 100-200 | 100-220 | 0.45 | trees
 wild | place:ARAL_COAST, place:BALKHASH, place:ATYRAU_DELTA, place:USTYURT, place:ORKHON, place:BURABAY
+
+# --- Fill R10
+place:POTOHAR                      | patchwork | 30-70   | 40-90   | 0.70 | bund
+place:KALASH                       | terraces  | 15-40   | 10-22   | 0.55 | wall
+place:KHUZESTAN                    | open      | 80-200  | 100-220 | 0.80 | ditch
+place:LORESTAN                     | patchwork | 40-90   | 50-120  | 0.45 | none
+place:MINAB                        | oasis     | 20-45   | 25-50   | 0.55 | wall
+place:AJLOUN                       | terraces  | 20-60   | 14-35   | 0.55 | wall
+place:LANKARAN                     | patchwork | 25-55   | 30-70   | 0.75 | trees

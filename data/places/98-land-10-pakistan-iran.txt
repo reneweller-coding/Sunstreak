@@ -2,96 +2,240 @@
 
 place POTOHAR | POTOHAR PLATEAU | PAKISTAN | GOLDEN | PUNJAB
     local پوٹھوہار
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land A89A54 A8643C 8E8A46
+    verge A8603C
+    hills 22 9 6
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p ACACIA 0.04 8 120
+    c 6A7A3A
+    p SHRUB 0.1 8 80 0.5 1
+    c 6E7A40
+    p HUT 0.03 10 70
+    scatter FL_POT_RED_GULLY 0.006 10 36
+    scatter FL_POT_GROUNDNUT_HEAPS 0.005 8 18
+    scatter FL_POT_CHAFF_CART 0.005 8 14
+    scatter FL_POT_TRACTOR 0.005 8 16
+    scatter FL_POT_CHAI_HUT 0.004 8 12
+    scatter FL_POT_HOUSE 0.007 12 40
+    landmark FL_POT_RED_GULLY 9 18
+    once 5
+    landmark FL_POT_CHAI_HUT 8 11
+    once 2
+    landmark FL_POT_KATAS_TEMPLES 26 55
+    once 2
+    landmark FL_POT_ROHTAS_GATE 45 90
+    once 2
 
 place CHOLISTAN | CHOLISTAN | PAKISTAN | DESERT | PUNJAB
     local چولستان
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land D4AA6A C49856 DCB87C
+    verge C8A064
+    hills 7 2 0
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.25 0.2 0.2
+    fields 0.04
+    p DUNE 0.05 20 160
+    p SHRUB 0.07 8 90 0.4 0.9
+    c 7E8450
+    p HUT 0.016 10 60
+    scatter FL_CHO_CAMEL_REST 0.006 8 24
+    scatter FL_CHO_WATER_WOMEN 0.005 8 14
+    scatter FL_CHO_GRAIN_BIN 0.006 9 20
+    scatter FL_CHO_QUILT_LINE 0.005 8 14
+    scatter FL_CHO_HOUSE 0.006 12 40
+    scatter FL_CHO_TOBA 0.004 14 40
+    landmark FL_CHO_WATER_WOMEN 8 11
+    once 3
+    landmark FL_CHO_TOBA 14 28
+    once 3
+    landmark FL_CHO_DERAWAR_FORT 70 130
+    once 2
 
 place KALASH | KALASH VALLEYS | PAKISTAN | ALPINE | KHYBER PAKHTUNKHWA
     local کیلاش
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 5E9440 528436 6A9C4A
+    verge 6E6450
+    hills 52 30 22
+    ranges 5A6A52 E8ECF2 15
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.65 0.6 0.6
+    fields 0.4
+    p CEDAR 0.09 18 150
+    p OAK 0.08 14 100
+    c 3E5E30
+    p ROCK 0.04 8 70
+    p HUT 0.035 9 60
+    scatter FL_KAL_WALNUT 0.008 10 30
+    scatter FL_KAL_WOMEN 0.005 8 12
+    scatter FL_KAL_MULBERRY_ROOF 0.005 8 18
+    scatter FL_KAL_GOAT_PEN 0.005 9 22
+    scatter FL_KAL_WATER_MILL 0.004 10 30
+    scatter FL_KAL_HOUSE 0.005 14 40
+    landmark FL_KAL_WOMEN 8 10
+    once 3
+    landmark FL_KAL_WALNUT 9 18
+    once 4
+    landmark FL_KAL_JESTAK_HALL 18 34
+    once 2
 
 place KHUZESTAN | KHUZESTAN | IRAN | HAZE | KHUZESTAN
     local خوزستان
-    land 82A44E 769844 94AC58
+    land 869050 B8A474 9A9C5C
+    verge B09C72
     hills 2 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.15 0.05
+    fields 0.75
+    p DATE_PALM 0.06 9 110
+    p REEDS 0.08 8 60
+    c B8A458
+    p HUT 0.022 10 60
+    scatter FL_KHU_REED_HOUSE 0.006 12 36
+    scatter FL_KHU_BUFFALOES 0.006 10 30
+    scatter FL_KHU_BALAM 0.005 9 22
+    scatter FL_KHU_REED_STACKS 0.005 8 16
+    scatter FL_KHU_FISH_SELLER 0.005 8 11
+    scatter FL_KHU_CANE_TRAILER 0.005 8 14
+    landmark FL_KHU_BUFFALOES 9 18
+    once 4
+    landmark FL_KHU_REED_HOUSE 14 26
+    once 4
+    landmark FL_KHU_SHUSHTAR_MILLS 30 60
+    once 2
+    landmark FL_KHU_ZIGGURAT 90 150
+    once 2
 
 place LORESTAN | LORESTAN | IRAN | MORNING | LORESTAN
     local لرستان
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land B8A058 9C8448 A89854
+    verge 9A7E54
+    hills 40 20 16
+    ranges 8A7A68 EEF0F4 13
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.6 0.55 0.55
+    fields 0.3
+    p OAK 0.1 10 130
+    c 56682A
+    p SHRUB 0.07 8 80 0.5 1
+    c 8A8040
+    p ROCK 0.07 8 80
+    p HUT 0.025 10 60
+    scatter FL_LOR_OAK 0.008 9 30
+    scatter FL_LOR_FLOCK 0.006 8 24
+    scatter FL_LOR_BLACK_TENT 0.006 12 36
+    scatter FL_LOR_KILIM_STALL 0.004 8 11
+    scatter FL_LOR_HAY_ROOF 0.004 10 24
+    scatter FL_LOR_HOUSE 0.004 14 40
+    landmark FL_LOR_BLACK_TENT 14 26
+    once 4
+    landmark FL_LOR_FLOCK 8 14
+    once 3
+    landmark FL_LOR_FALAK_CASTLE 70 120
+    once 2
 
 place SISTAN | SISTAN | IRAN | DESERT | SISTAN AND BALUCHESTAN
     local سیستان
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land CEC0A0 BEAE8C D8CCB2
+    verge BCA880
+    hills 3 1 0
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.2 0.15 0.15
+    fields 0.08
+    p SHRUB 0.05 8 90 0.4 0.8
+    c 8E9070
+    p DUNE 0.015 30 160
+    p HUT 0.024 10 60
+    scatter FL_SIS_TAMARISK 0.008 8 30
+    scatter FL_SIS_DRY_BOAT 0.006 9 24
+    scatter FL_SIS_DONKEY_TANKS 0.005 8 14
+    scatter FL_SIS_NEEDLE_SELLER 0.005 8 11
+    scatter FL_SIS_HOUSE 0.008 12 40
+    landmark FL_SIS_DRY_BOAT 9 16
+    once 4
+    landmark FL_SIS_ASBAD 20 44
+    once 4
+    landmark FL_SIS_KHWAJA_MOUNT 130 200
 
 place MINAB | HORMOZGAN PALMS | IRAN | HAZE | HORMOZGAN
     local میناب
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land C49C62 AE8850 CCAA74
+    verge B89262
+    hills 16 6 4
+    ranges 9A7458 C0A088 10
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
-    c 8A8A58
+    fields 0.35
+    p DATE_PALM 0.14 8 100
+    p SHRUB 0.05 8 60 0.4 0.8
+    c 7A8A50
+    p HUT 0.028 10 60
+    scatter FL_MIN_MANGO_TREE 0.008 9 26
+    scatter FL_MIN_KAPAR 0.007 10 30
+    scatter FL_MIN_DATE_DRYING 0.005 8 14
+    scatter FL_MIN_MASK_SELLER 0.005 8 11
+    scatter FL_MIN_EMBROIDERY_RAIL 0.004 8 12
+    scatter FL_MIN_HOUSE 0.003 14 40
+    landmark FL_MIN_MASK_SELLER 8 10
+    once 3
+    landmark FL_MIN_MANGO_TREE 9 16
+    once 4
+    landmark FL_MIN_THURSDAY_MARKET 13 22
+    once 2
+    landmark FL_MIN_HAZAREH_TOWER 60 120
+    once 2
 
 place AJLOUN | AJLOUN HILLS | JORDAN | MORNING | AJLOUN
     local عجلون
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 8E9050 A4603E 9A965C
+    verge A86A44
+    hills 34 16 10
+    ranges 6A7A58 8A9878 8
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    bends 0.6 0.55 0.5
+    fields 0.45
+    p OLIVE 0.1 9 100
+    p OAK 0.05 10 130
+    c 46622E
+    p PINE 0.03 16 150
+    p ROCK 0.05 8 70
+    p HUT 0.024 10 60
+    scatter FL_AJL_TERRACE_OLIVES 0.008 9 30
+    scatter FL_AJL_OLIVE_PICKERS 0.006 9 20
+    scatter FL_AJL_OIL_STALL 0.005 8 11
+    scatter FL_AJL_GOATS 0.005 8 20
+    scatter FL_AJL_TRACTOR 0.004 8 14
+    scatter FL_AJL_HOUSE 0.004 14 40
+    landmark FL_AJL_OIL_STALL 8 10
+    once 3
+    landmark FL_AJL_STONE_PRESS 14 28
+    once 2
+    landmark FL_AJL_CASTLE 70 130
+    once 2
 
 place LANKARAN | LANKARAN | AZERBAIJAN | MIST | LANKARAN
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E9A3C 62AA48 3E8434
+    verge 4E7A34
+    hills 16 6 4
+    ranges 3E6448 547A5C 11
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.6
+    p BROADLEAF 0.12 9 150
+    c 2E6A2C
+    p BUSH 0.07 8 50 0.6 1
+    c 3E7A30
+    p HUT 0.035 9 60
+    scatter FL_LAN_TEA_PICKERS 0.007 8 18
+    scatter FL_LAN_LEMON_HOUSE 0.006 9 22
+    scatter FL_LAN_COWS_STORK 0.006 9 30
+    scatter FL_LAN_CITRUS_STALL 0.005 8 11
+    scatter FL_LAN_SAMOVAR_TABLE 0.004 8 14
+    scatter FL_LAN_HOUSE 0.004 14 40
+    landmark FL_LAN_TEA_PICKERS 8 14
+    once 4
+    landmark FL_LAN_TEA_FACTORY 28 55
+    once 2
+    landmark FL_LAN_LIGHTHOUSE 45 90
+    once 2
