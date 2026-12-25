@@ -1228,3 +1228,12 @@ lamp | place:TAMPA | LAMP_GLOBES | reach=0
 lamp | place:ORLANDO | LAMP_CANDELABRA | reach=0
 wires | place:ATLANTA, place:PALM_BAY | loose
 wires | place:CAPE_CORAL | none
+# --- Fill M24
+wires     | place:SURAT, place:INDORE, place:JABALPUR, place:KANPUR, place:MEERUT | tangle
+wires     | place:VADODARA, place:RAJKOT, place:BHOPAL, place:GWALIOR | loose
+tree      | place:SURAT | PALM*2 NEEM
+tree      | place:VADODARA, place:JABALPUR | BANYAN*2 NEEM
+tree      | place:RAJKOT, place:GWALIOR | NEEM
+tree      | place:INDORE, place:MEERUT | NEEM*2 FLAMETREE
+tree      | place:BHOPAL | BANYAN PALM NEEM
+tree      | place:KANPUR | NEEM*2 BANYAN

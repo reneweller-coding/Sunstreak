@@ -142,3 +142,8 @@ walls dust 0.3 | place:NAJAF, place:KARBALA
 fresh 90 | place:CAPE_CORAL, place:PALM_BAY
 walls damp 0.25 | place:TAMPA, place:JACKSONVILLE
 walls damp 0.15 | place:ORLANDO
+# --- Fill M24
+fresh 92 | place:INDORE
+walls dust 0.45 | place:RAJKOT, place:GWALIOR
+walls soot 0.35 | place:KANPUR, place:MEERUT
+walls damp 0.3 | place:SURAT, place:JABALPUR

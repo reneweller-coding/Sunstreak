@@ -499,3 +499,8 @@ BRICK | place:TAMPA | B06A4C 7A4434 | size=0.5
 BRICK | place:ORLANDO | A8543C 744030 | size=0.6
 BRICK | place:RALEIGH | 9A4C3A 6A342A | size=0.5
 SLABS | place:CHARLOTTE | B8A898 8A7868 | size=0.8
+# --- Fill M24
+TILES    | place:VADODARA, place:BHOPAL | C0A080 8A6A54 | size=0.4
+SLABS    | place:GWALIOR | C8A482 9A785C | size=0.6
+BRICK    | place:RAJKOT | B07450 8A5438 | size=0.25
+SLABS    | place:INDORE | BCB8AC 8E8A80 | size=0.5

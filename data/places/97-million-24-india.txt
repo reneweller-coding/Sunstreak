@@ -3,7 +3,10 @@
 place SURAT | SURAT | INDIA | MORNING | GUJARAT
     local સુરત
     town
-    land 7E9258 748850 88946A
+    land 7A9452 6E8850 8A9A66
+    sea 0 1 -4
+    fresh
+    water 6A7456 0.8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,13 +14,21 @@ place SURAT | SURAT | INDIA | MORNING | GUJARAT
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
+    p PALM 0.03 4 40
+    p BROADLEAF 0.04 3 40
     c 5E9440
+    scatter CYCLE_RICKSHAW 0.012 1 5
+    scatter CHAI_STALL 0.006 2 10
+    scatter KITE_FLYERS 0.003 8 30
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_SRT_CASTLE 30 44
+    landmark FL_SRT_CLOCK 14 22
+    landmark FL_SRT_DUTCH 26 36
 
 place VADODARA | VADODARA | INDIA | GOLDEN | GUJARAT
     local વડોદરા
     town
-    land 7E9258 748850 88946A
+    land 718E4A 66823E 82985E
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +36,22 @@ place VADODARA | VADODARA | INDIA | GOLDEN | GUJARAT
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.08 3 40
+    c 4E8436
+    p PALM 0.012 5 40
+    scatter CHAI_STALL 0.006 2 10
+    scatter GARLAND_STALL 0.004 2 9
+    scatter CYCLE_RICKSHAW 0.008 1 5
+    scatter INDIAN_PEACOCK 0.002 6 30
+    landmark FL_VDR_LAXMI 44 60
+    landmark FL_VDR_NYAY 24 34
+    landmark FL_VDR_KIRTI 16 24
 
 place RAJKOT | RAJKOT | INDIA | HAZE | GUJARAT
     local રાજકોટ
     town
-    land 7E9258 748850 88946A
+    land A89A62 988A54 B4A672
+    ranges B0A080 C8BCA0 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,13 +59,21 @@ place RAJKOT | RAJKOT | INDIA | HAZE | GUJARAT
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 40
+    c 6E9040
+    p PALM 0.01 5 40
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.005 3 12
+    scatter WATER_JARS 0.003 2 8
+    landmark FL_RJK_WATSON 30 42
+    landmark FL_RJK_SCHOOL 28 40
+    landmark FL_RJK_NAKA 16 24
 
 place INDORE | INDORE | INDIA | NOON | MADHYA PRADESH
     local इंदौर
     town
-    land 7E9258 748850 88946A
+    land 8E9050 7E8244 9C9A62
+    ranges 8A8A72 AEB09C 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -54,12 +82,23 @@ place INDORE | INDORE | INDIA | NOON | MADHYA PRADESH
     c E0C8A0 9A5A3A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 568C3A
+    p PALM 0.008 5 40
+    scatter JALEBI_STALL 0.004 2 8
+    scatter CHAI_STALL 0.005 2 10
+    scatter GARLAND_STALL 0.003 2 9
+    landmark FL_IDR_RAJWADA 18 26
+    landmark FL_IDR_GANDHI 22 32
+    landmark FL_IDR_CHHATRI 28 40
 
 place BHOPAL | BHOPAL | INDIA | DUSK | MADHYA PRADESH
     local भोपाल
     town
-    land 7E9258 748850 88946A
+    land 6E8C48 62803E 809A58
+    ranges 5E7450 8CA088 7
+    sea 0 1 -5
+    fresh
+    water 46687A 0.6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -67,13 +106,21 @@ place BHOPAL | BHOPAL | INDIA | DUSK | MADHYA PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.09 3 40
+    c 4A8036
+    p PALM 0.008 5 40
+    scatter LAKE_ROWBOAT 0.008 8 40
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.003 3 12
+    landmark FL_BPL_TAJ 38 52
+    landmark FL_BPL_BHOJ 18 26
+    landmark FL_BPL_GOHAR 28 40
 
 place JABALPUR | JABALPUR | INDIA | MORNING | MADHYA PRADESH
     local जबलपुर
     town
-    land 7E9258 748850 88946A
+    land 6A8844 5E7C3A 7C9454
+    ranges 62745A 92A28E 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,13 +128,22 @@ place JABALPUR | JABALPUR | INDIA | MORNING | MADHYA PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.09 3 40
+    c 3E7A32
+    p PALM 0.006 5 40
+    scatter CHAI_STALL 0.006 2 10
+    scatter CYCLE_RICKSHAW 0.012 1 5
+    scatter GARLAND_STALL 0.003 2 9
+    landmark FL_JBP_COURT 30 42
+    landmark FL_JBP_MADAN 28 44
+    landmark FL_JBP_ROCK 24 40
 
 place GWALIOR | GWALIOR | INDIA | GOLDEN | MADHYA PRADESH
     local ग्वालियर
     town
-    land 7E9258 748850 88946A
+    land A09058 90804C B0A06A
+    ranges A8906C C4B498 4
+    peak table 20 18 4 A87C58 C8A880 1
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -95,13 +151,24 @@ place GWALIOR | GWALIOR | INDIA | GOLDEN | MADHYA PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 40
+    c 668A3A
+    p PALM 0.006 5 40
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.004 3 12
+    scatter CYCLE_RICKSHAW 0.01 1 5
+    landmark FL_GWL_MANSINGH 40 56
+    landmark FL_GWL_JAIVILAS 32 44
+    landmark FL_GWL_GHAUS 28 40
 
 place KANPUR | KANPUR | INDIA | NIGHT | UTTAR PRADESH
     local कानपुर
     town
-    land 7E9258 748850 88946A
+    land 859458 76864C 949E68
+    sea 1 0 -4
+    fresh
+    water 7A6A4A 0.65
+    silt 0.6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -109,13 +176,20 @@ place KANPUR | KANPUR | INDIA | NIGHT | UTTAR PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 40
+    c 557E3A
+    scatter CYCLE_RICKSHAW 0.025 1 5
+    scatter CHAI_STALL 0.007 2 10
+    scatter PAAN_KIOSK 0.004 2 8
+    scatter NOUKA_BOAT 0.006 10 50
+    landmark FL_KNP_CHURCH 28 40
+    landmark FL_KNP_JK 30 42
+    landmark FL_KNP_GHANTA 14 22
 
 place MEERUT | MEERUT | INDIA | MORNING | UTTAR PRADESH
     local मेरठ
     town
-    land 7E9258 748850 88946A
+    land 789848 6A8A3C 8AA45C
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,5 +197,12 @@ place MEERUT | MEERUT | INDIA | MORNING | UTTAR PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 3 40
+    c 4E8A34
+    scatter CANE_JUICE_CART 0.005 2 8
+    scatter STAND_SUGARCANE 0.003 4 14
+    scatter CYCLE_RICKSHAW 0.018 1 5
+    scatter CHAI_STALL 0.005 2 10
+    landmark FL_MRT_GHANTA 16 24
+    landmark FL_MRT_CHURCH 28 40
+    landmark FL_MRT_SMARAK 22 32
