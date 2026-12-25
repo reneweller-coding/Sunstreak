@@ -28,6 +28,7 @@
 #include "Hero.h"
 #include "Life.h"
 #include "Pavement.h"
+#include "Motorway.h"
 #include "Park.h"
 #include "Passenger.h"
 #include "Peaks.h"
@@ -2920,6 +2921,108 @@ int main( int argc, char **argv )
             check( street.m_lanes == 3 && !street.divided() &&
                        traffic.oncomingLanes( *lisbon, street, first, last ) == 1 && first == 0 && last == 0,
                    "a street of three lanes: one for what comes the other way, two of the car's own" );
+        }
+        {   // What stands beside and over a motorway (Motorway.h).
+            TrackParams mp;
+            mp.m_biome = biomeId( "MW_DE_A8" );
+            Track      way( 11, mp );
+            const long last = static_cast<long>( ( StartLine + 60000.0 ) / SegmentLength );
+            way.generateTo( static_cast<double>( last + 200 ) * SegmentLength );
+            const BiomeDef &place = biomeDef( static_cast<BiomeE>( biomeId( "MW_DE_A8" ) ) );
+            long            road = 0, walled[2] = {}, wrong = 0, low = 0, bridges = 0, exits = 0, cut = 0;
+            for ( long j = static_cast<long>( StartLine / SegmentLength ); j < last; ++j )
+            {
+                const Segment &g = way.segment( j );
+                Overpass       o;
+                if ( motorwayOverpass( way, j, o ) )
+                {
+                    ++bridges;
+                    const float  edge = g.m_halfWidth + RumbleWidth + ShoulderWidth;
+                    const double mid = ( static_cast<double>( j ) + 0.5 ) * SegmentLength;
+                    for ( float along = -o.m_width * 0.5f; along <= o.m_width * 0.5f; along += 0.5f )
+                        for ( float l = -edge; l <= edge; l += 1.0f )
+                            low += o.m_under - way.surfaceHeight( mid + static_cast<double>( along ), l ) < 5.2 ? 1 : 0;
+                }
+                exits += motorwayExit( way, j ) ? 1 : 0;
+                cut += motorwayLand( way, j ) != 0.0f ? 1 : 0;
+                bool gate = false;
+                for ( long q = j - 4; q <= j + 4; ++q )
+                    gate = gate || ( way.segment( q ).m_flags & ( SEG_CHECKPOINT | SEG_START ) );
+                const bool shut = ( g.m_flags & ( SEG_TUNNEL | SEG_FORK ) ) || gate;
+                const bool whole = g.motorway() && g.m_wide >= 0.999f;
+                road += whole && !shut ? 1 : 0;
+                for ( int s = 0; s < 2; ++s )
+                {
+                    const bool stands = motorwayWall( way, j, s == 0 ? -1.0f : 1.0f ).m_kind != SoundWallE::NONE;
+                    wrong += stands && ( shut || !whole ) ? 1 : 0;
+                    walled[s] += stands && whole && !shut ? 1 : 0;
+                }
+            }
+            const float km = static_cast<float>( road ) * SegmentLength / 1000.0f;
+            float       share[2] = {};
+            for ( int s = 0; s < 2; ++s ) share[s] = static_cast<float>( walled[s] ) / static_cast<float>( std::max( 1L, road ) );
+            const float wanted = km * 1000.0f / place.m_overpassEvery;
+            std::printf( "      motorway, %.0f km: barriers %.1f and %.1f %% (wanted %.0f), %ld bridges over it (about %.0f), "
+                         "%ld exits, %ld segments cut or banked\n",
+                         km, share[0] * 100.0f, share[1] * 100.0f, place.m_soundShare * 100.0f, bridges, wanted, exits, cut );
+            check( std::abs( share[0] - place.m_soundShare ) < 0.05f && std::abs( share[1] - place.m_soundShare ) < 0.05f,
+                   "noise barriers along their share of a motorway, on either side" );
+            check( wrong == 0, "no noise barrier in a tunnel, at a fork or before a gate" );
+            check( low == 0 && bridges > static_cast<long>( wanted * 0.6f ) && bridges <= static_cast<long>( wanted * 1.3f ),
+                   "bridges over a motorway: about as many as wanted, 5.2 m and more over every point of the road" );
+            check( exits >= 6 && exits <= 20, "an exit every few kilometres" );
+
+            TrackParams pp;
+            pp.m_biome = biomeId( "BAVARIA" );
+            Track plain( 11, pp );
+            plain.generateTo( static_cast<double>( 3200 ) * SegmentLength );
+            bool none = true;
+            for ( long j = 0; j < 3000; ++j )
+            {
+                Overpass o;
+                none = none && motorwayWall( plain, j, -1.0f ).m_kind == SoundWallE::NONE && !motorwayOverpass( plain, j, o ) &&
+                       !motorwayExit( plain, j ) && motorwayLand( plain, j ) == 0.0f && !motorwayTakes( plain, j, 1.0f, 3.0f );
+            }
+            check( none, "a country road has none of a motorway's things" );
+
+            // What they cost: the triangles of a kilometre of each barrier on one side, and of each bridge.
+            MeshBuilder  m, glass;
+            MotorwaySite site;
+            site.m_track = &way;
+            site.m_props = &m;
+            site.m_road = &m;
+            site.m_glass = &glass;
+            site.m_at = []( float t, float l, float h ) { return Vector3{ l, h, t * SegmentLength }; };
+            site.m_ground = []( float, float, float ) { return 0.0f; };
+            site.m_solid = []( double, float, float ) {};
+            static const char *const walls[] = { "concrete", "timber", "glass", "metal", "bank", "brick" };
+            for ( int k = 1; k < static_cast<int>( SoundWallE::COUNT ); ++k )
+            {
+                m.clear();
+                glass.clear();
+                for ( long j = 0; j < 200; ++j )
+                {
+                    site.m_j = 1000 + j;
+                    WallSpot wall;
+                    wall.m_kind = static_cast<SoundWallE>( k );
+                    wall.m_height = 3.5f;
+                    wall.m_run = 12345;
+                    bakeSoundWall( site, 1.0f, wall );
+                }
+                std::printf( "      %-8s %5zu triangles a km and side\n", walls[k - 1],
+                             ( m.vertexCount() + glass.vertexCount() ) / 3 );
+            }
+            static const char *const spans[] = { "beam", "frame", "arch", "girder" };
+            for ( int k = 1; k < static_cast<int>( OverpassE::COUNT ); ++k )
+            {
+                m.clear();
+                Overpass o;
+                o.m_kind = static_cast<OverpassE>( k );
+                o.m_under = way.segment( 1000 ).m_pos.m_y + 5.6;
+                site.m_j = 1000;
+                bakeOverpass( site, o );
+                std::printf( "      %-8s %5zu triangles a bridge\n", spans[k - 1], m.vertexCount() / 3 );
+            }
         }
         {   // The setting's key changed with its default: up to 1.4.0 an unset 0 was saved, which now means NORMAL.
 #ifdef _WIN32
