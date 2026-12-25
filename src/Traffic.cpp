@@ -750,8 +750,7 @@ void Traffic::crashNow( int kind, const PlayerCar &player, const Track &track, c
             if ( vm.m_length > 0.0f && vm.m_twoWheeler == ( kind == 0 ) ) own.push_back( m );
         }
     const EverydayMix *here = kind == 0 && place.m_country
-                                  ? everydayMix( everydayData(), place.m_country,
-                                                 countryInfo( place.m_country ).m_fleet )
+                                  ? everydayMix( everydayData(), place.m_is )
                                   : nullptr;
     if ( here && here->m_two > 0.0f )
     {
@@ -1109,7 +1108,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     // Everyday cars and lorries, and now and then what the region drives: tuk-tuks, yellow cabs, road trains.
     // The everyday two-wheelers (data/traffic.txt, "two"): one of the place's kinds, its riders its people.
     const EverydayMix *here = spawnPlace.m_country
-                                  ? everydayMix( everydayData(), spawnPlace.m_country, spawnLand.m_fleet )
+                                  ? everydayMix( everydayData(), spawnPlace.m_is )
                                   : nullptr;
     auto twoWheeler = [&]( Rng &rng ) -> int
     {
@@ -1154,8 +1153,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         // What the region's streets look like (data/traffic.txt): its lorries, its own models, its everyday cars.
         const EverydayData &everyday = everydayData();
         const EverydayMix  *mix = spawnPlace.m_country && !models.m_everydayModel.empty()
-                                      ? everydayMix( everyday, spawnPlace.m_country,
-                                                     countryInfo( spawnPlace.m_country ).m_fleet )
+                                      ? everydayMix( everyday, spawnPlace.m_is )
                                       : nullptr;
         // (Few lorries on a park's roads.)
         const bool truck = rng.chance( ( mix ? mix->m_trucks * 0.01f : 0.14f ) * ( park ? 0.2f : 1.0f ) );

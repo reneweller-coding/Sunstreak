@@ -292,15 +292,13 @@ TwoE pickTwo( const EverydayMix &mix, Rng &rng )
 std::vector<std::pair<TwoE, FleetE>> rideCombos( const EverydayData &data )
 {
     std::vector<std::pair<TwoE, FleetE>> out;
-    for ( int c = 0; c < countryTableSize(); ++c )
+    for ( const auto &[fleet, mix] : data.m_mixes )
     {
-        const FleetE       fleet = countryAt( c ).m_fleet;
-        const EverydayMix *mix = everydayMix( data, countryAt( c ).m_name, fleet );
-        if ( !mix || mix->m_two <= 0.0f ) continue;
+        if ( mix.m_two <= 0.0f ) continue;
         for ( int k = 0; k < static_cast<int>( TwoE::COUNT ); ++k )
         {
             const std::pair<TwoE, FleetE> one{ static_cast<TwoE>( k ), fleet };
-            if ( mix->m_kinds[static_cast<size_t>( k )] > 0.0f && std::find( out.begin(), out.end(), one ) == out.end() )
+            if ( mix.m_kinds[static_cast<size_t>( k )] > 0.0f && std::find( out.begin(), out.end(), one ) == out.end() )
                 out.push_back( one );
         }
     }

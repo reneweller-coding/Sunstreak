@@ -1899,13 +1899,13 @@ int main( int argc, char **argv )
         }
         {   // The everyday cars of the regions (data/traffic.txt).
             const EverydayData &data = everydayData();
-            check( data.m_errors == 0 && data.m_paints.size() > 15 && data.m_mixes.size() > 40,
+            check( data.m_errors == 0 && data.m_paints.size() > 15 && data.m_lines.size() > 40,
                    "data/traffic.txt reads without errors" );
             const EverydayData broken = parseEveryday(
                 "paint a FFFFFF\npaint b FFF\nmix fleet:EUROPE | hatch:1 | a:1\nmix fleet:MARS | hatch:1 | a:1\n"
                 "mix fleet:EUROPE | boat:1 | a:1\nmix fleet:EUROPE | hatch:1 | c:1\nmix fleet:EUROPE | hatch:0 | a:1\n"
                 "mix fleet:EUROPE | hatch:1 | a:1 | trucks x\nnonsense\n" );
-            check( broken.m_errors == 7 && broken.m_mixes.size() == 1, "broken lines of the traffic data are refused" );
+            check( broken.m_errors == 7 && broken.m_lines.size() == 1, "broken lines of the traffic data are refused" );
             bool mixed = true;
             for ( int c = 0; c < countryTableSize(); ++c )
             {
@@ -1954,6 +1954,39 @@ int main( int argc, char **argv )
             }
             check( fits, "every everyday body stands on four wheels, in size and triangles" );
         }
+        {   // The lines of regions and places: part by part over the country's (data/traffic.txt).
+            const EverydayData made = parseEveryday(
+                "paint a FFFFFF\npaint b 000000\nmix fleet:EUROPE | hatch:1 | a:1 | trucks 9 | two 4 moto:1\n"
+                "mix country:ITALY | estate:1 | a:1 | trucks 20 | local 30 | two 12 scooter:3\n"
+                "mix region:ITALY/LIGURIA, TUSCANY | - | - | two 30\nmix region:ITALY/LIGURIA | suv:1 | - | local 50\n"
+                "mix place:CINQUE_TERRE | - | b:1 | two 40 moto:2\nmix region:ITALY/NOWHERE | - | - | two 3\n" );
+            auto at = [&]( const char *region ) { return everydayMix( made, countryPlace( "ITALY", region ) ); };
+            const EverydayMix *italy = at( nullptr ), *liguria = at( "LIGURIA" ), *tuscany = at( "TUSCANY" );
+            const size_t       estate = static_cast<size_t>( BodyE::ESTATE ), suv = static_cast<size_t>( BodyE::SUV ),
+                         scooter = static_cast<size_t>( TwoE::SCOOTER ), moto = static_cast<size_t>( TwoE::MOTO );
+            check( made.m_errors == 1 && italy && liguria && tuscany && italy->m_two == 12.0f, "regions read in data/traffic.txt" );
+            check( liguria && liguria->m_two == 30.0f && liguria->m_bodies[suv] == 1.0f && liguria->m_bodies[estate] == 0.0f &&
+                       liguria->m_local == 50.0f && liguria->m_trucks == 20.0f && liguria->m_kinds[scooter] == 3.0f &&
+                       liguria->m_paints == italy->m_paints,
+                   "a region's line changes what it says and keeps the rest of its country's" );
+            check( tuscany && tuscany->m_two == 30.0f && tuscany->m_bodies[estate] == 1.0f && tuscany->m_local == 30.0f,
+                   "one line holds for several regions" );
+            const EverydayMix *coast = nullptr;
+            PlaceIs            is;
+            for ( int i = 0; i < biomeCount() && !coast; ++i )
+                if ( biomeKey( static_cast<BiomeE>( i ) ) == "CINQUE_TERRE" )
+                {
+                    is = placeIs( static_cast<BiomeE>( i ) );
+                    coast = everydayMix( made, is );
+                }
+            check( coast && coast->m_two == 40.0f && coast->m_kinds[moto] == 2.0f && coast->m_kinds[scooter] == 0.0f &&
+                       coast->m_bodies[suv] == 1.0f && coast->m_paints.size() == 1 && coast->m_paints[0].first == 1 &&
+                       coast->m_local == 50.0f && everydayRank( made, is ) == 5 &&
+                       everydayRank( made, countryPlace( "ITALY", "TUSCANY" ) ) == 4 &&
+                       everydayRank( made, countryPlace( "ITALY" ) ) == 3 &&
+                       everydayRank( made, countryPlace( "FRANCE" ) ) == 2,
+                   "a place's line goes before its region's" );
+        }
         {   // The everyday two-wheelers (data/traffic.txt, "two").
             const EverydayData &data = everydayData();
             const EverydayData  made = parseEveryday(
@@ -1997,8 +2030,7 @@ int main( int argc, char **argv )
 
             bool lines = true;
             for ( int c = 0; c < countryTableSize(); ++c )
-                lines = lines && std::any_of( data.m_mixes.begin(), data.m_mixes.end(), [&]( const auto &m )
-                                              { return m.first == std::string( "country:" ) + countryAt( c ).m_name; } );
+                lines = lines && everydayRank( data, countryPlace( countryAt( c ).m_name ) ) == 3;
             check( lines, "every country of the tour has a line of its own" );
 
             const auto combos = rideCombos( data );
