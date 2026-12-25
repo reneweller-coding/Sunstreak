@@ -115,3 +115,8 @@ fresh 80 | place:SARGODHA, place:SIALKOT
 # --- Fill M02
 walls damp 0.3 | place:PORTLAND
 walls dust 0.35 | place:TUCSON, place:EL_PASO
+
+# --- Own C6
+# Kigali is swept: plastic bags banned, a monthly day of common cleaning.
+fresh 90 | place:KIGALI
+cars 6 0.12 | place:KIGALI

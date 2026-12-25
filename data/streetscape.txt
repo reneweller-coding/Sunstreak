@@ -1180,3 +1180,6 @@ tree | place:EL_PASO, place:TUCSON | PALM
 tree | place:EDMONTON | POPLAR*2 LINDEN
 lamp | place:TUCSON, place:EL_PASO | PLAIN
 wires | place:PORTLAND | loose tram
+
+# --- Own C6
+tree | place:JOHANNESBURG | JACARANDA*3 PLANE*2

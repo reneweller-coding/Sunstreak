@@ -383,3 +383,7 @@ ship_horn      | place:KHULNA | town | any | 0.08 | 0.35 | 700
 ship_horn | place:STOCKTON, place:PORTLAND | town | any | 0.10 | 0.45 | 900
 mission_bell | place:TUCSON, place:EL_PASO | town | day,dusk | 0.15 | 0.45 | 500
 church_bells | place:SACRAMENTO | town | day | 0.10 | 0.40 | 500
+
+# --- Own C6
+scooters       | place:FREETOWN, place:KIGALI | town | dawn,day,dusk,night | 0.60 | 0.45 | 180
+market         | place:FREETOWN | town | day,dusk | 0.20 | 0.45 | 200
