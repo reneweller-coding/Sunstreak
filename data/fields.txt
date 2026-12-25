@@ -210,3 +210,12 @@ wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAY
 wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
 wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
 wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR
+
+# --- Regions K
+place:WAKHAN                       | patchwork | 15-30   | 20-35   | 0.25 | wall
+place:FERGANA                      | patchwork | 45-90   | 60-140  | 0.90 | trees
+wild | place:KYZYLKUM, SONG_KUL, MONGOLIAN_ALTAI, KHOVSGOL
+place:KARAKALPAKSTAN               | open      | 80-180  | 80-200  | 0.25 | ditch
+place:ISSYK_KUL                    | patchwork | 40-90   | 60-140  | 0.60 | trees
+place:FANN_MOUNTAINS               | terraces  | 15-30   | 20-40   | 0.45 | wall
+place:KAZAKH_ALTAI                 | open      | 80-160  | 90-200  | 0.30 | fence

@@ -79,3 +79,6 @@ walls dust 0.45 | place:NOUAKCHOTT, place:BAMAKO, place:NIAMEY, place:NDJAMENA
 
 # World cities D
 fresh 85 | place:SHENZHEN
+
+# --- Regions K
+walls dust 0.5 | place:KYZYLKUM, place:KARAKALPAKSTAN, place:MONGOLIAN_ALTAI, place:WAKHAN

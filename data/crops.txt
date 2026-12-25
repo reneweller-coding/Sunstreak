@@ -537,3 +537,24 @@ rice | country:SURINAME | 1-3,7-9 | rice | 0.40
 ripe rice | country:SURINAME | 4,10 | rice_gold | 0.45
 bananas | country:SURINAME | all | bananas | 0.15
 cassava | country:SURINAME | all | cassava | 0.12
+
+# --- Regions K
+young barley | place:WAKHAN | 5-7 | wheat_green | 0.6
+ripe barley | place:WAKHAN | 8-9 | barley | 0.6
+peas and beans | place:WAKHAN | 6-8 | peas | 0.3
+barley stubble | place:WAKHAN | 10-11 | stubble | 0.6
+cotton in leaf | place:FERGANA | 5-8 | soya | 0.4
+cotton | place:FERGANA | 9-11 | cotton | 0.5
+apricot and apple orchards | place:FERGANA | all | orchard_green | 0.25
+table vines | place:FERGANA | 4-10 | vines | 0.15
+cotton | place:KARAKALPAKSTAN | 9-10 | cotton | 0.3
+flooded rice | place:KARAKALPAKSTAN | 5-6 | rice_flooded | 0.3
+rice | place:KARAKALPAKSTAN | 7-9 | rice | 0.3
+apricot orchard | place:ISSYK_KUL | all | orchard_green | 0.4
+walnut groves | place:ISSYK_KUL | 6-9 | walnuts | 0.15
+potatoes | place:ISSYK_KUL | 6-9 | potatoes | 0.2
+walnut groves | place:FANN_MOUNTAINS | 5-10 | walnuts | 0.3
+terraced wheat | place:FANN_MOUNTAINS | 6-8 | wheat | 0.4
+potatoes | place:FANN_MOUNTAINS | 6-9 | potatoes | 0.3
+meadow hay | place:KAZAKH_ALTAI | 5-7 | meadow | 0.6
+buckwheat in flower | place:KAZAKH_ALTAI | 7-8 | buckwheat | 0.3

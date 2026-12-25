@@ -1,0 +1,668 @@
+# Regions of countries that had too few, package K (data/places/96-regions-k-central-asia.txt): houses, landmarks,
+# things at the roadside and vehicles of the Wakhan, Fergana, Kyzylkum, Karakalpakstan, Song-Kul, Issyk-Kul, the Fann
+# Mountains, the Kazakh and Mongolian Altai and Khovsgol.
+
+# ---- Houses -------------------------------------------------------------------------------------------------------
+
+shape RG_WAKHI_HOUSE
+    # A Wakhi house: stone below, mud plaster above, a flat earth roof with its stepped skylight, hay and dung on top.
+    box 0 0.35 0 3.5 0.35 4.6 8A8278
+    box 0 1.65 0 3.3 1.0 4.5 A
+    box 0 2.75 0 3.55 0.12 4.75 A:0.75
+    repeat 8 0 0 1.25
+    box 3.42 2.55 -4.4 0.13 0.08 0.08 5A4430
+    box -0.6 3.0 0.3 0.7 0.14 0.7 6A5238
+    box -0.6 3.25 0.3 0.45 0.12 0.45 5A4430
+    blob -1.6 3.2 -3.0 1.2 0.5 1.1 B8A45A 0.5 plain
+    blob 1.6 3.0 2.8 0.9 0.3 1.2 5A4A34 0.6 plain
+    box 3.32 1.0 0.4 0.03 0.95 0.5 4A3422
+    casements 3.31 1.35 -3.4 0 1 2.4 0.6 2 1 0.5 0.55 6A4A30
+    casements 3.31 1.35 1.6 0 1 2.4 0.6 2 1 0.5 0.55 6A4A30
+
+shape RG_FERGANA_HOUSE
+    # A Fergana courtyard house: a plastered street wall with small windows, a tall painted double gate under its own roof,
+    # an iron gable behind and a vine on posts in the yard.
+    box 1.6 1.5 -2.6 0.25 1.5 2.4 A
+    box 1.6 1.5 3.9 0.25 1.5 1.1 A
+    box 1.6 0.3 -2.6 0.28 0.3 2.42 9A8E7A
+    box 1.6 1.7 1.3 0.18 1.7 1.5 B
+    box 1.8 1.6 0.55 0.02 1.5 0.02 E8E4D8
+    repeat 3 0 0.9 0
+    box 1.8 0.7 1.3 0.02 0.06 1.45 E8E4D8
+    box 1.6 3.55 1.3 0.35 0.1 1.8 8A8E94
+    casements 1.86 1.2 -4.4 0 1 3.6 1.1 2 1 0.8 0.9 2A7AB8 lit 0.4
+    box -1.4 1.6 -2.0 2.6 1.6 3.0 A
+    gable -1.4 3.2 -2.0 2.6 3.0 1.2 0.3 8E9298 A
+    repeat 3 0 0 1.3
+    box 0.9 1.2 2.4 0.05 1.2 0.05 6A5238
+    box -0.2 2.45 3.8 1.3 0.03 1.6 7A6238
+    blob -0.3 2.75 3.6 1.4 0.4 1.6 4E8A32 0.6
+
+shape RG_KYZYL_HOUSE
+    # A desert house of the Kyzylkum: low, mud brick, flat roof, a fence of saxaul sticks.
+    box -0.5 1.3 0 2.6 1.3 4.2 A
+    box -0.5 2.68 0 2.75 0.1 4.35 A:0.78
+    box 2.12 0.95 -0.6 0.03 0.95 0.45 3A6A8A
+    casements 2.11 1.0 -3.8 0 1 2.6 0.9 2 1 0.6 0.7 E8E4D8
+    casements 2.11 1.0 1.0 0 1 2.6 0.9 2 1 0.6 0.7 E8E4D8
+    repeat 16 0 0 0.55
+    tube 4.4 0 -4.2 4.5 1.1 -4.0 0.05 3 6A5A48
+    box 4.45 0.75 0 0.03 0.04 4.3 6A5A48
+    cyl -1.4 0 5.4 0.7 0.5 0.8 8 B09068
+
+shape RG_TAM_HOUSE
+    # A Karakalpak house today: clay walls limewashed, a low slate roof, blue window frames, a clay bread oven before it.
+    box 0 1.35 0 2.8 1.35 4.8 A
+    box 0 0.25 0 2.83 0.25 4.83 8A8272
+    hip 0 2.7 0 2.8 4.8 1.1 0.3 B
+    box 2.82 1.05 0 0.02 1.0 0.5 2A6A9A
+    casements 2.81 0.95 -4.2 0 1 3.0 1.1 2 1 0.8 0.9 2A6A9A lit 0.4
+    casements 2.81 0.95 1.2 0 1 3.0 1.1 2 1 0.8 0.9 2A6A9A lit 0.4
+    dome 4.4 0 3.6 0.75 0.95 A8886A
+    box 5.1 0.35 3.6 0.05 0.2 0.22 2A2018
+
+shape RG_KYRGYZ_YURT
+    # A Kyrgyz boz ui: a lattice drum and a tall felt crown, banded, the red carved door to the road.
+    cyl 0 0 0 2.9 2.9 1.7 16 A
+    cyl 0 1.5 0 2.93 2.93 0.18 16 8A3A2A
+    cyl 0 1.7 0 2.9 1.9 0.8 16 A:0.97
+    cyl 0 2.5 0 1.9 0.65 0.6 16 A:0.93
+    cyl 0 3.1 0 0.65 0.6 0.14 10 6A4A30
+    ring 8 2.0 11
+    tube 0 2.45 0 -1.3 3.1 0 0.03 3 7A5A40
+    box 2.9 0.85 0 0.05 0.85 0.55 9A2E22
+    box 2.97 0.85 0 0.02 0.7 0.04 D8A030
+    box 2.95 1.78 0 0.08 0.1 0.75 D8D0BC
+
+shape RG_ISSYK_COTTAGE
+    # A lakeside cottage: whitewashed, a slate or iron hip roof, windows with blue shutters, a blue picket fence.
+    box 0 0.25 0 2.7 0.25 4.3 7A766E
+    box 0 1.65 0 2.6 1.2 4.2 A
+    hip 0 2.85 0 2.6 4.2 1.7 0.45 B
+    casements 2.62 1.1 -3.9 0 1 4.6 1.3 3 1 0.8 1.1 F4F4F0 shutters 2A6AB8 head 2A6AB8 lit 0.45 bar
+    box 2.63 1.35 2.6 0.02 1.1 0.55 2A5A9A
+    box 3.0 0.15 2.6 0.35 0.15 0.7 8A8478
+    repeat 18 0 0 0.5
+    box 4.8 0.55 -4.5 0.03 0.55 0.09 3A7AB0
+    box 4.8 0.8 -0.2 0.04 0.04 4.35 3A7AB0
+
+shape RG_FANN_HOUSE
+    # A Fann mountain house: two mud-and-stone terraces, the upper with a wooden veranda, flat earth roofs.
+    box 0.2 0.3 0 3.1 0.3 4.4 7E7668
+    box 0.4 1.55 0.6 2.8 0.95 3.6 A
+    box 0.4 2.6 0.6 3.0 0.1 3.8 A:0.75
+    box -1.4 3.8 -0.6 1.6 1.1 3.2 A
+    box -1.4 4.98 -0.6 1.8 0.1 3.4 A:0.75
+    repeat 4 0 0 2.0
+    box 1.6 3.75 -3.3 0.07 1.05 0.07 7A5A38
+    box 0.4 4.7 -0.5 1.45 0.07 3.3 8A6A44
+    box 3.22 1.5 -1.0 0.02 0.9 0.45 5A3A22
+    casements 3.21 1.3 0.4 0 1 3.4 0.9 2 1 0.6 0.8 7A5A38
+    casements 0.21 3.4 -3.4 0 1 5.4 0.9 3 1 0.7 0.9 7A5A38 lit 0.4
+    repeat 3 0 0 0.8
+    blob 1.8 2.85 -1.6 0.35 0.08 0.35 E08A28 0.2 plain
+
+shape RG_ALTAI_LOG
+    # A house of the Kazakh Altai: squared larch logs, a tall plank gable roof, carved white window frames, a woodpile.
+    box 0 0.2 0 2.8 0.2 3.9 6A645A
+    box 0 1.55 0 2.7 1.15 3.8 A
+    repeat 4 0 0.55 0
+    box 0 0.7 0 2.73 0.025 3.83 A:0.65
+    gable 0 2.7 0 2.7 3.8 2.0 0.4 B A
+    casements 2.74 1.1 -3.4 0 1 4.4 1.2 3 1 0.75 1.0 F0ECE0 head F0ECE0 sill F0ECE0 lit 0.45 bar
+    box 2.75 1.3 2.4 0.02 0.95 0.5 4A3020
+    box -0.8 4.6 1.6 0.25 0.6 0.25 8A5A48
+    repeat 3 0 0.4 0
+    box -0.6 0.2 5.2 1.6 0.18 0.6 9A7248
+    repeat 7 0 0 0.62
+    cyl 4.6 0 -3.8 0.1 0.08 1.6 5 8A6A44
+    repeat 2 0 0.55 0
+    box 4.6 0.65 -1.9 0.05 0.06 2.0 8A6A44
+
+shape RG_OLGII_HOUSE
+    # A Kazakh winter house of Bayan-Olgii: whitewashed mud brick under a flat roof, a stone wall round the yard.
+    box 0 1.3 0 2.5 1.3 4.6 A
+    box 4.0 0.08 0 1.3 0.08 5.0 8A7E6A
+    box 0 2.66 0 2.58 0.1 4.75 8A6A4A
+    box 2.52 0.95 1.6 0.02 0.95 0.45 3A6A8A
+    casements 2.51 1.05 -3.8 0 1 4.2 0.9 3 1 0.65 0.8 3A6A8A lit 0.45
+    cyl -1.2 2.7 -2.8 0.18 0.18 0.9 6 4A4644
+    repeat 12 0 0 0.85
+    blob 4.8 0.35 -4.7 0.35 0.4 0.5 7A6E64 0.6 plain
+    repeat 6 -0.85 0 0
+    blob 4.0 0.35 5.6 0.5 0.4 0.35 847668 0.6 plain
+
+shape RG_KHATGAL_CABIN
+    # A cabin of Khatgal: a low house of larch logs, a plank gable, window frames carved and painted blue or green,
+    # a board fence with diamonds.
+    box 0 1.3 0 2.4 1.3 3.2 A
+    repeat 5 0 0.48 0
+    box 0 0.35 0 2.43 0.025 3.23 A:0.65
+    gable 0 2.6 0 2.4 3.2 1.3 0.45 B A:0.85
+    casements 2.44 0.95 -2.9 0 1 3.8 1.1 2 1 0.8 1.0 B head B sill B lit 0.45 bar
+    box 2.45 1.0 2.2 0.02 1.0 0.45 5A3A22
+    cyl -0.8 3.2 -1.6 0.14 0.14 1.2 6 3A3A3E
+    repeat 3 0 0 2.6
+    box 4.6 0.6 -3.0 0.03 0.6 1.15 8A7250
+    repeat 3 0 0 2.6
+    quad 4.65 0.25 -3.0 4.65 0.6 -2.5 4.65 0.95 -3.0 4.65 0.6 -3.5 B
+
+# ---- Landmarks ----------------------------------------------------------------------------------------------------
+
+shape RG_PAMIR_SHRINE
+    # A wayside shrine of the Pamir valleys: a low whitewashed enclosure with stepped pillars, crowned with the great
+    # curled horns of wild sheep and ibex, white cloths on a pole.
+    box 0 -1.4 0 4 1.6 6 8E867A
+    box -1.5 1.3 0 1.2 1.1 4.2 E8E4D8
+    box -1.5 2.55 0 1.35 0.15 4.35 B8B0A0
+    box 1.6 0.7 0 0.2 0.5 4.8 E8E4D8
+    repeat 4 0 0 2.6
+    box 1.6 1.7 -3.9 0.3 0.5 0.3 E8E4D8
+    repeat 6 0 0 1.45
+    tube -1.0 2.7 -3.6 -0.6 3.5 -4.1 0.1 5 C8B89A
+    repeat 6 0 0 1.45
+    tube -0.6 3.5 -4.1 -0.3 3.2 -4.5 0.07 5 B8A686
+    repeat 6 0 0 1.45
+    tube -1.0 2.7 -3.6 -0.6 3.5 -3.1 0.1 5 C8B89A
+    repeat 6 0 0 1.45
+    tube -0.6 3.5 -3.1 -0.3 3.2 -2.7 0.07 5 B8A686
+    repeat 5 0 0 1.6
+    blob 1.6 2.4 -3.2 0.25 0.22 0.3 C8BCA0 0.5 plain
+    tube -2 0 5.2 -2 6.5 5.2 0.07 4 6A5238
+    quad -2 6.4 5.2 -2 5.2 5.2 -0.9 5.4 5.7 -1.0 6.1 5.6 F0ECE4
+
+shape RG_QALA_PANJA
+    # The old fort of Qala-e Panja: a rocky mound with worn mud walls and round corner towers over the river.
+    blob 0 -0.5 0 11 4.5 15 8A7E6A 0.35 plain
+    box -1 5.0 0 4.5 1.8 8 A89474
+    merlons 3.5 6.8 -8 3.5 6.8 8 0.3 A89474
+    mirror
+    cyl 3.6 3.2 8 2.2 1.7 5.6 10 9C8868
+    mirrorx
+    mirror
+    cyl -5.4 3.2 8 2.0 1.6 4.8 10 92806A
+    box 3.52 5.4 -2 0.03 0.5 0.3 3A2E22
+    repeat 4 0 0 2.4
+    box 3.52 5.6 -4 0.03 0.25 0.12 3A2E22
+
+shape RG_KHAN_PALACE
+    # The Khan's palace of Kokand: a long high front of glazed tiles on a raised terrace, a tall portal with a pointed
+    # niche, and slim round towers at the corners capped with green.
+    box 0 -1 0 5 2 17 B89A70
+    box -1.5 4.2 0 3 3.2 15 D8B878
+    box -1.5 7.55 0 3.1 0.18 15.1 2A8A7A
+    repeat 14 0 0 2.15
+    box 1.52 3.9 -14 0.02 2.3 0.65 2A5A9A
+    repeat 14 0 0 2.15
+    box 1.55 3.4 -14 0.02 1.7 0.42 E8D8A8
+    box 1.6 6.0 0 0.6 5.0 4.2 D8B878
+    box 2.22 5.2 0 0.02 3.9 2.6 1E6A8A
+    tri 2.24 9.1 -2.6 2.24 9.1 2.6 2.24 10.4 0 1E6A8A
+    box 2.25 3.2 0 0.02 2.2 1.3 5A3A28
+    box 2.26 10.7 0 0.02 0.25 3.9 2AA0A8
+    box 2.26 6 -3.4 0.02 4.8 0.35 2AA0A8
+    box 2.26 6 3.4 0.02 4.8 0.35 E89040
+    mirror
+    cyl 1.6 1 15.3 1.1 0.9 9.0 10 D8B878
+    cyl 1.6 4.5 15.3 1.12 1.1 0.7 10 2A8A7A
+    cyl 1.6 7.5 15.3 1.0 0.95 0.7 10 2A5A9A
+    dome 1.6 10.0 15.3 0.95 1.1 2A9A7A
+    cyl 1.6 1 4.4 0.75 0.65 11.2 8 C8A868
+    dome 1.6 12.2 4.4 0.7 0.9 2A9A7A
+    box 4.2 0.55 0 0.9 0.45 2.6 A8946C
+
+shape RG_RABATI_PORTAL
+    # The portal of Rabati Malik beside the Navoiy road: a lone tall gate of yellow brick with a pointed arch and a
+    # carved band round it, the low footings of the caravanserai behind.
+    box 0 -1.4 0 2 1.6 8 B8985E
+    mirror
+    box 0 5.5 4.6 1.2 5.3 1.7 C8A468
+    box 0 11.0 0 1.25 1.1 6.3 C8A468
+    box 1.27 11.0 0 0.02 0.75 6.0 A8804A
+    box 0 12.25 0 1.35 0.15 6.4 A8804A
+    mirror
+    box 1.22 5.6 3.6 0.03 4.4 0.45 A8804A
+    mirror
+    tri 0.9 7.0 2.9 0.9 10.0 2.9 0.9 10.0 0.6 C8A468
+    mirror
+    box -5 0.55 4.6 3.6 0.45 0.4 B89460
+    box -8.6 0.55 0 0.4 0.45 5 B89460
+
+shape RG_CHILPIK
+    # Chilpik: a bare conical hill above the delta, crowned with a great round wall of clay with one gap towards the road.
+    cyl 0 -3 0 26 12 15 18 A8926A
+    cyl 0 12 0 12 9 2.5 18 9C8660
+    ring 16 9
+    box 0 17 0 0.9 3.2 1.9 B49A6C
+    box 9.6 13.6 0 0.6 1.4 0.8 8A7450
+    tube 24 -1 4 10 13 1.5 0.5 4 C0AA80
+
+shape RG_ARAL_MEMORIAL
+    # The memorial of the sea at Moynaq: a tall pointed white stele on a low bluff, steps up to it, a board with the
+    # old shore beside.
+    box 0 -1.2 0 6 1.9 8 B0A084
+    box 0 0.95 0 3.4 0.25 3.8 D8D4C8
+    tbox 0 1.2 0 0.45 1.5 0 13 0 0.1 0.25 F0EEE8
+    tbox 0.5 1.2 1.6 0.25 0.6 0.3 8 0.6 0.05 0.1 E0DCD0
+    repeat 5 0.45 -0.2 0
+    box 3.4 1.0 0 0.22 0.1 1.4 C8C4B8
+    box 1.5 2.2 -4.8 0.08 0.9 1.6 E8E4D8
+    box 1.6 2.2 -4.8 0.02 0.7 1.4 3A7AB0
+    mirror
+    tube 1.5 0.6 -6.2 1.5 1.4 -6.2 0.08 4 5A5A5A
+
+shape RG_YURT_CAMP
+    # A summer camp on the jailoo: three white yurts, a line of tethered foals, a mare being milked, smoke pipes.
+    at 0 0 -9
+    cyl 0 -0.5 0 3 3 2.2 14 E8E4D8
+    cyl 0 1.7 0 3 1.8 0.9 14 E0DCD0
+    cyl 0 2.6 0 1.8 0.5 0.6 14 D8D4C8
+    cyl 0 1.45 0 3.03 3.03 0.18 14 8A3A2A
+    box 3.0 0.8 0 0.05 0.8 0.55 9A2E22
+    at -4 0 0
+    cyl 0 -0.5 0 2.6 2.6 2.0 14 D8D2C2
+    cyl 0 1.5 0 2.6 1.5 0.8 14 D0CAB8
+    cyl 0 2.3 0 1.5 0.45 0.55 14 C8C2B0
+    box 2.6 0.7 0 0.05 0.7 0.5 9A2E22
+    at 1 0 9
+    cyl 0 -0.5 0 2.8 2.8 2.1 14 F0ECE0
+    cyl 0 1.6 0 2.8 1.6 0.85 14 E8E4D8
+    cyl 0 2.45 0 1.6 0.5 0.55 14 E0DCD0
+    box 2.8 0.75 0 0.05 0.75 0.5 9A2E22
+    cyl -0.6 2.6 1.0 0.1 0.1 1.2 6 3A3A3E
+    at 0 0 0
+    mirror
+    tube 6 0 -2.5 6 0.9 -2.5 0.07 4 6A5238
+    tube 6 0.5 -2.5 6 0.5 2.5 0.02 3 4A3A2A
+    animal pony 5.4 0 -1.6 20 stand scale 0.75 coat 6A4028
+    animal pony 5.5 0 0.3 -15 lie scale 0.75 coat 8A5A30
+    animal pony 5.3 0 1.8 10 stand scale 0.75 coat 3A2A1E
+    animal pony 7.5 0 5.5 90 stand scale 1.15 coat 7A4A28
+    person 7.5 0 6.6 180 squat woman full longdress 8A2A3A hat scarf E8E4D8
+
+shape RG_DUNGAN_MOSQUE
+    # The Dungan mosque of Karakol: a wooden hall painted blue-grey on a colonnade of red posts, a sweeping green roof
+    # with upturned corners in two tiers, and a wooden minaret like a little pagoda.
+    box 0 -1.3 0 6.5 1.7 10 8A847A
+    box -0.8 2.7 0 3.6 2.3 7.2 6A8A9A
+    repeat 8 0 0 2.1
+    cyl 4.6 0.4 -7.35 0.17 0.17 4.4 8 A8322A
+    box 4.6 4.85 0 0.25 0.22 8.0 D8A030
+    hip -0.2 5.1 0 5.0 8.0 2.0 1.0 3E6E4A
+    mirror
+    mirrorx
+    tube 4.8 5.3 7.8 6.6 6.4 9.6 0.22 4 3E6E4A
+    box -0.8 6.6 0 2.3 0.8 4.8 A8322A
+    hip -0.8 7.4 0 2.6 5.1 1.9 0.9 35603F
+    mirror
+    tube 1.8 7.5 5.0 2.9 8.6 6.4 0.16 4 35603F
+    casements 2.82 1.4 -6.6 0 1 4.8 1.9 3 1 1.0 1.6 D8A030 lit 0.4
+    casements 2.82 1.4 1.8 0 1 4.8 1.9 3 1 1.0 1.6 D8A030 lit 0.4
+    box 2.84 2.0 0 0.03 1.6 0.9 8A2A22
+    at 0 0 12.5
+    box 0 2.4 0 1.4 2.4 1.4 6A8A9A
+    hip 0 4.8 0 1.9 1.9 0.9 0.6 3E6E4A
+    box 0 6.2 0 0.9 0.8 0.9 A8322A
+    hip 0 7.0 0 1.5 1.5 1.6 0.5 3E6E4A
+    spire 0 8.5 0 0.12 1.2 4 D8B040
+
+shape RG_JETI_OGUZ
+    # Jeti-Oguz, the seven bulls: a row of rounded red sandstone buttresses with green slopes at their feet.
+    repeat 7 0 0 7.4
+    blob -2 5 -22.2 5.5 9.5 3.6 A8462E 0.25 plain
+    repeat 7 0 0 7.4
+    blob 1.5 2 -22.2 3.6 5.5 2.6 B8543A 0.3 plain
+    repeat 7 0 0 7.4
+    blob -3 13 -22.2 2.4 3.2 2.0 983E2A 0.3 plain
+    blob 3 -1.5 -12 7 3.6 12 5A7A38 0.4 plain
+    blob 3 -1.5 11 7 3.2 14 64823C 0.4 plain
+
+shape RG_FANN_AIVAN
+    # A village mosque of the Zeravshan valleys: a mud-walled hall behind a deep veranda on slender carved wooden posts
+    # under a painted ceiling.
+    box 0 -1.3 0 4.8 1.7 8 80786A
+    box -1.8 2.3 0 2.4 1.9 6 B8A078
+    box -0.4 4.45 0 4.2 0.22 7 7A5A38
+    box -0.4 4.75 0 4.3 0.1 7.1 8A7A5A
+    box -0.4 4.2 0 4.0 0.04 6.8 3A8AA0
+    repeat 6 0 0 2.5
+    cyl 3.2 0.4 -6.25 0.2 0.11 3.6 8 9A6A40
+    repeat 6 0 0 2.5
+    box 3.2 4.05 -6.25 0.22 0.14 0.5 9A6A40
+    repeat 6 0 0 2.5
+    cyl 3.2 0.4 -6.25 0.32 0.2 0.35 8 8A8278
+    box 0.62 1.8 0 0.03 1.4 0.8 6A4428
+    casements 0.61 1.4 -5.2 0 1 3.2 1.4 2 1 0.9 1.2 7A5A38 lit 0.4
+    casements 0.61 1.4 2.0 0 1 3.2 1.4 2 1 0.9 1.2 7A5A38 lit 0.4
+    person 2.0 0.4 3.6 0 sit elder man full robe 3A4A5A hat kufi E8E4D8 seat 0.4
+
+shape RG_MARAL_FARM
+    # A maral deer farm: a high fence of larch poles round a slope of red deer, the stags with great antlers, a shed.
+    repeat 13 0 0 2.2
+    cyl 4 -1 -13.2 0.14 0.1 3.6 6 8A6A48
+    repeat 4 0 0.55 0
+    box 4 0.55 0 0.05 0.06 13.3 9A7A54
+    animal stag -1 0 -8 20 stand scale 1.05 coat 8A5634
+    animal stag -3 0 -2 130 graze scale 1.0 coat 7A4A2C
+    animal deer 0 0 3 -40 graze scale 1.1 coat 9A6A40
+    animal deer -4 0 8 90 lie scale 1.05 coat 8A5A38
+    animal stag -2 0 10 -110 stand scale 0.95 coat 94603A
+    box -8 1.4 1 2.0 1.4 3.6 7A5A3A
+    gable -8 2.8 1 2.0 3.6 1.2 0.4 6A6258 7A5A3A
+
+shape RG_BEREL_KURGAN
+    # A kurgan of the Berel valley: a wide low mound of boulders over an ancient grave, a ring of standing stones.
+    cyl 0 -1.4 0 11 6 3.0 18 8A8478
+    dome 0 1.6 0 6 1.4 7E786C
+    ring 22 8.5
+    blob 0 1.4 0 0.8 0.55 0.9 9A948A 0.5 plain
+    ring 26 12.5
+    blob 0 0.3 0 0.3 0.8 0.35 6E6A62 0.4 plain
+    ring 9 4.0 10
+    blob 0 2.3 0 0.7 0.45 0.8 A8A296 0.5 plain
+
+shape RG_KAZAKH_MAZAR
+    # Kazakh graves of the Altai: small domed tombs of mud brick inside walled squares, a crescent on each dome.
+    box 0 -1.3 0 5 1.5 9 988464
+    repeat 3 0 0 6
+    box 0 1.2 -6 1.9 1.0 1.9 B89A70
+    repeat 3 0 0 6
+    cyl 0 2.2 -6 1.6 1.6 0.6 10 AC8E66
+    repeat 3 0 0 6
+    dome 0 2.8 -6 1.6 1.8 B49468
+    repeat 3 0 0 6
+    spire 0 4.5 -6 0.08 0.9 4 D8D4C8
+    repeat 3 0 0 6
+    box 1.92 0.95 -6 0.03 0.75 0.4 4A3626
+    repeat 3 0 0 6
+    box 3.4 0.65 -6 0.15 0.45 2.6 C0A478
+    repeat 3 0 0 6
+    box 1.7 2.45 -7.7 0.25 0.3 0.25 C0A478
+
+shape RG_SUKHBAATAR_SHIP
+    # The old lake steamer drawn up at Khatgal: a black and red hull on a slip, a white deck house, funnel and mast.
+    box 0 -0.8 0 3.2 1.1 11 7A6A52
+    repeat 5 0 0 4
+    box 0 0.55 -8 2.6 0.25 0.35 5A4430
+    hull 0 0.8 0 1.8 9 2.2 2.6 0 2.6 11 2A2A30
+    hull 0 0.7 0 1.6 8.8 1.85 1.6 0 2.0 9.3 8A2E22
+    box 0 3.55 -2 1.8 0.95 4.6 E8E4D8
+    box 0 4.56 -2 1.95 0.06 4.8 3A6A8A
+    casements 1.82 3.3 -6 0 1 8 0.7 5 1 0.7 0.7 3A4A5A
+    box 0 5.3 0.6 1.2 0.66 1.3 E8E4D8
+    cyl 0 4.7 -3.5 0.55 0.5 2.6 10 1E1E22
+    cyl 0 6.5 -3.5 0.57 0.57 0.4 10 A83A2A
+    tube 0 4.6 5.5 0 9.5 5.5 0.09 4 6A5238
+
+shape RG_ORTZ
+    # A reindeer herder's conical tent of poles and canvas, two reindeer beside it, a woman at a fire.
+    spire 0 -0.2 0 2.6 4.2 10 C8B898
+    ring 8 0
+    tube 0 3.2 0 0.7 5.1 0 0.05 3 6A5238
+    tri 2.3 0 -0.6 2.3 0 0.6 0.9 2.5 0 4A3A2A
+    animal reindeer 2 0 5 40 stand coat 8A7A6A
+    animal reindeer 0 0 8 -60 lie coat C8C0B0
+    cyl 4 0 -2.5 0.35 0.3 0.25 8 3A3230
+    spire 4 0.2 -2.5 0.2 0.5 6 E87828 glow
+    person 4.8 0 -2.5 180 crouch woman full robe 7A2A3A hat scarf D8A030
+
+# ---- Things at the roadside ---------------------------------------------------------------------------------------
+
+shape RG_WAKHI_YAKS
+    home place:WAKHAN | 0.022 6 60 | country free
+    # Yaks brought down to the stubble, a herder in a long coat with them.
+    animal yak 0 0 -1.6 60 graze coat 2A2220
+    animal yak -2 0 1.8 -30 stand coat 4A3828
+    animal yak 1.4 0 3.6 110 graze scale 0.8 coat 1E1A18
+    person 1.8 0 0.4 -20 stand man top coat 4A4240 bottom trousers 3A3434 hat flatcap 3A3030 carry stick
+
+shape RG_WAKHI_WALL
+    home place:WAKHAN | 0.025 4 40 | country
+    # A field wall of round stones with fodder heaped on it and two willows' worth of cut branches.
+    repeat 12 0 0 0.75
+    blob 0 0.3 -4.2 0.38 0.38 0.45 8A847C 0.6 plain
+    repeat 11 0 0 0.75
+    blob 0 0.75 -3.8 0.3 0.26 0.4 968E84 0.6 plain
+    blob 0 1.2 -2 0.6 0.4 1.3 B0A058 0.6 plain
+    blob 0 1.15 2.4 0.55 0.35 0.9 A89850 0.6 plain
+
+shape RG_MULBERRY_ROW
+    home place:FERGANA | 0.035 2 20 | country
+    # Pollarded mulberries along the ditch: thick knobbed trunks with a head of long young shoots for the silkworms.
+    repeat 4 0 0 3.2
+    cyl 0 0 -4.8 0.3 0.22 1.5 7 6A5440
+    repeat 4 0 0 3.2
+    blob 0 1.6 -4.8 0.45 0.35 0.45 5E4A38 0.5 plain
+    repeat 4 0 0 3.2
+    blob 0 2.55 -4.8 1.0 0.9 1.0 5A9434 0.6
+    box 1.2 0.02 0 0.3 0.02 6.4 5A8A90 water
+
+shape RG_RISHTAN_STAND
+    home place:FERGANA | 0.022 1 6 | country stand
+    # Rishtan pottery for sale: blue-green bowls, great plates leaning on a rack, jugs on a cloth.
+    repeat 2 0 0 3.2
+    box -0.3 0.7 -1.6 0.05 0.7 0.05 7A5A38
+    box -0.3 1.45 0 0.06 0.05 1.75 7A5A38
+    repeat 5 0 0 0.75
+    cyl -0.25 1.0 -1.5 0.3 0.3 0.04 10 1E8A9A
+    box 0.5 0.3 0 0.45 0.04 1.7 C8B48A
+    repeat 6 0 0 0.6
+    cyl 0.4 0.34 -1.5 0.14 0.22 0.14 8 2A6AB0
+    repeat 4 0 0 0.9
+    cyl 0.75 0.34 -1.3 0.16 0.1 0.34 8 1EA0A0
+    person 1.3 0 2.2 -10 sit man top shirt 3A5A8A hat kufi 1E1E24 seat 0.35
+
+shape RG_DAMAS
+    home place:FERGANA
+    drives 30 pace 0.95
+    # The little white minivan that carries the valley: short, tall and narrow.
+    coach 0.7 3.4 1.9 0 0.27 F4F4F2 F4F4F2
+
+shape RG_FERGANA_COTTON
+    home place:FERGANA | 0.014 4 30 | country autumn
+    # Picked cotton in great white heaps on tarpaulins, sacks beside it.
+    box 0 0.02 0 2 0.02 3 3A6AA0
+    blob 0 0.5 -1 1.4 0.8 1.6 F0F0EA 0.5 plain
+    blob 0.3 0.35 1.3 1.0 0.55 1.0 E8E8E0 0.5 plain
+    repeat 3 0 0 0.6
+    blob -1.6 0.35 0.8 0.28 0.35 0.28 D8D4C4 0.2 plain
+
+shape RG_KARAKUL_FLOCK
+    home place:KYZYLKUM | 0.022 8 80 | country free
+    # A karakul flock: black, grey and brown sheep on the sand, a shepherd on a donkey.
+    animal sheep -1 0 -3 30 graze coat 1E1A18
+    animal sheep 1 0 -1.4 -50 walk coat 2A2624
+    animal sheep -2.4 0 0.2 80 graze coat 6A625A
+    animal sheep 0.4 0 1.6 10 stand coat 1E1A18
+    animal sheep -1.4 0 3.0 -20 graze coat 5A3E2A
+    animal sheep 1.6 0 3.8 60 graze coat 241E1C
+    animal donkey 2 0 -5 0 stand
+    person 2 0 -5 0 sit man top coat 2A3A5A bottom trousers 2A2A30 hat beanie 1E1A18 seat 1.15
+
+shape RG_DESERT_WELL
+    home place:KYZYLKUM | 0.009 8 60 | country
+    # A desert well: a low concrete collar, a forked post with a pulley, a long trough and a camel drinking.
+    cyl 0 0 0 0.9 0.9 0.8 10 A8A094
+    cyl 0 0.8 0 0.7 0.7 0.02 10 2A3A40
+    mirror
+    tube 0 0 1.3 0 2.6 0.2 0.08 5 7A6448
+    tube 0 2.6 -0.3 0 2.6 0.3 0.06 5 6A5440
+    box 1.8 0.3 2.4 0.35 0.3 1.6 9A9288
+    box 1.8 0.58 2.4 0.25 0.03 1.45 4A8A98 water
+    animal bactrian 3.6 0 2.4 180 graze scale 0.9 coat A88A5A
+
+shape RG_SAXAUL
+    home place:KYZYLKUM, place:KARAKALPAKSTAN | 0.035 4 70 | country free
+    # A saxaul: a twisted pale grey trunk with thin drooping grey-green twigs.
+    tube 0 0 0 0.3 1.0 0.2 0.16 5 9A8E7A
+    tube 0.3 1.0 0.2 -0.4 1.9 0.5 0.1 4 9A8E7A
+    tube 0.3 1.0 0.2 0.8 2.0 -0.4 0.09 4 8E826E
+    tube 0 0.2 0 -0.7 1.2 -0.6 0.08 4 8E826E
+    blob -0.4 2.1 0.5 0.9 0.5 0.8 7E8A60 0.8
+    blob 0.8 2.2 -0.4 0.8 0.5 0.9 889468 0.8
+    blob -0.7 1.4 -0.6 0.6 0.4 0.6 8A9262 0.8
+
+shape RG_REED_FENCE
+    home place:KARAKALPAKSTAN | 0.035 3 25 | country
+    # A screen of dry reeds bound to poles round a yard, a few bundles leaning on it.
+    repeat 5 0 0 2
+    box 0 0.8 -4 0.08 0.8 0.96 B8A468
+    repeat 6 0 0 2
+    cyl 0.05 0 -5 0.07 0.07 1.9 5 8A7450
+    box 0.1 0.5 0 0.04 0.05 5 8A7450
+    box 0.1 1.3 0 0.04 0.05 5 8A7450
+    spire 0.7 0 1.5 0.4 1.8 6 C0AC70
+    spire 0.8 0 2.3 0.35 1.7 6 B4A064
+
+shape RG_SALT_BOAT
+    home place:KARAKALPAKSTAN | 0.011 12 70 | country free
+    # A small fishing boat left heeled over on the salt crust where the water was.
+    cyl 0 -0.02 0 3.4 3.4 0.05 10 DCDAD0
+    hull 0 0 0 0.6 2.4 1.0 0.9 0.2 1.1 2.9 8A5236
+    box 0.3 0.95 -0.6 0.55 0.25 0.7 6A4A3A
+    tube 0.2 0.9 0.8 1.3 2.8 1.0 0.06 4 5A4438
+
+shape RG_KYRGYZ_RIDER
+    home place:SONG_KUL | 0.018 5 50 | country free
+    # A herder on a small strong horse, white felt kalpak on the head.
+    animal horse 0 0 0 90 stand back 1.45 coat 7A4A2A
+    person 0 0 0 90 ride man top jacket 3A4A5A bottom trousers 2A2A30 hat hat F2F0E8 seat 1.45
+
+shape RG_KUMIS_CHURN
+    home place:SONG_KUL | 0.014 1 7 | country stand
+    # Mare's milk at the roadside: a leather churn on a stand, bottles and bowls on a low table under a parasol.
+    cyl -0.6 0 -1.0 0.3 0.22 1.2 8 6A4228
+    tube -0.6 1.2 -1.0 -0.6 1.9 -1.0 0.04 4 8A6A44
+    box 0.2 0.45 0.4 0.5 0.04 0.9 8A6A44
+    mirrorx
+    box 0.6 0.22 0.4 0.04 0.22 0.8 6A5238
+    repeat 4 0 0 0.35
+    cyl 0.2 0.49 -0.1 0.07 0.05 0.32 6 F0F0EA
+    cyl 0.3 0.49 1.1 0.14 0.18 0.1 8 A8322A
+    tube -0.4 0 0.4 -0.4 2.2 0.4 0.04 4 5A5A5E
+    spire -0.4 2.0 0.4 1.3 0.5 10 A8322A
+    person -0.8 0 1.5 0 sit woman full longdress 2A3A6A hat scarf E8E4D8 seat 0.4
+
+shape RG_APRICOT_STAND
+    home place:ISSYK_KUL | 0.022 1 6 | country stand
+    # Apricots by the bucket on a plank, jars of jam behind, the seller in the shade of an umbrella.
+    box 0 0.55 0 0.45 0.04 1.5 8A6A44
+    mirror
+    box 0 0.27 1.3 0.35 0.27 0.05 6A5238
+    repeat 4 0 0 0.7
+    cyl 0.1 0.59 -1.05 0.2 0.26 0.3 8 3A6AB0
+    repeat 4 0 0 0.7
+    dome 0.1 0.87 -1.05 0.24 0.2 F09A28
+    repeat 6 0 0 0.3
+    cyl -0.25 0.59 -0.75 0.1 0.1 0.24 6 C86A20
+    tube -0.8 0 1.8 -0.8 2.2 1.8 0.04 4 5A5A5E
+    spire -0.8 2.0 1.8 1.3 0.45 10 2A7AB0
+    person -0.8 0 1.2 0 sit woman full longdress 6A2A4A hat scarf D8D4C8 seat 0.4
+
+shape RG_ISSYK_FISH
+    home place:ISSYK_KUL | 0.014 1 6 | country stand
+    # Smoked lake fish strung on a rail between two posts.
+    mirror
+    box 0 0.8 1.6 0.06 0.8 0.06 6A5238
+    box 0 1.55 0 0.04 0.04 1.65 6A5238
+    repeat 9 0 0 0.34
+    box 0 1.22 -1.36 0.03 0.28 0.07 B07A30
+    repeat 9 0 0 0.34
+    tri 0 0.95 -1.36 0 0.82 -1.46 0 0.82 -1.26 9A6428
+    box 0.6 0.3 0 0.3 0.3 0.6 3A6A8A
+    person 0.9 0 2.0 -15 stand man top jacket 4A4A50 bottom trousers 2A2A30 hat cap 2A3A5A
+
+shape RG_FODDER_DONKEY
+    home place:FANN_MOUNTAINS | 0.025 1 12 | country free
+    # A donkey under a great load of green fodder, a woman walking beside it.
+    animal donkey 0 0 0 90 walk
+    blob 0 1.35 -0.2 0.75 0.5 0.7 5A8A30 0.7
+    blob 0 1.7 0 0.5 0.3 0.55 6A9A38 0.7
+    person 0.2 0 1.6 90 walk woman full longdress A8322A hat scarf D8A030 carry stick
+
+shape RG_APRICOT_TRAYS
+    home place:FANN_MOUNTAINS | 0.022 3 30 | country
+    # Apricots and mulberries drying on trays and cloths on a low flat roof.
+    box 0 0.9 0 1.8 0.9 2.6 B09870
+    box 0 1.84 0 2.0 0.06 2.8 8A7658
+    repeat 3 0 0 1.6
+    box 0.6 1.92 -1.6 0.7 0.03 0.65 E88A24
+    repeat 3 0 0 1.6
+    box -0.9 1.92 -1.6 0.65 0.03 0.65 C85A28
+    person 2.4 0 1.0 180 stand elder woman full longdress 3A6A4A hat scarf E8E4D8
+
+shape RG_HIVE_TRAILER
+    home place:KAZAKH_ALTAI | 0.014 6 50 | country free
+    # A bee wagon moved out to the flowers: a trailer of painted hive doors, a row of single hives before it.
+    box 0 1.55 0 1.2 0.85 2.6 4A7A9A
+    box 0 2.48 0 1.32 0.08 2.72 C8C8C0
+    cyl 0.9 0 -0.8 0.45 0.45 0.7 8 1E1E20
+    cyl -0.9 0 -0.8 0.45 0.45 0.7 8 1E1E20
+    repeat 7 0 0 0.66
+    box 1.24 1.3 -2.0 0.02 0.22 0.22 E8C040
+    repeat 7 0 0 0.66
+    box 1.24 1.95 -2.0 0.02 0.22 0.22 E8E4D8
+    repeat 5 0 0 1.2
+    box 3 0.55 -2.4 0.35 0.35 0.35 D8B040
+    repeat 5 0 0 1.2
+    box 3 0.95 -2.4 0.42 0.07 0.42 8A8E94
+
+shape RG_HAY_PALE
+    home place:KAZAKH_ALTAI | 0.025 5 45 | country
+    # A tall meadow haystack inside its own pole fence against the deer.
+    cyl 0 0 0 1.5 1.7 1.4 10 B8A04E
+    cyl 0 1.4 0 1.7 0.2 2.4 10 AA9444
+    repeat 8 0 0 0.75
+    mirrorx
+    box 2.3 0.55 -2.6 0.05 0.55 0.05 7A5A3A
+    mirrorx
+    box 2.3 0.85 0 0.04 0.05 2.7 8A6A48
+
+shape RG_EAGLE_PERCH
+    home place:MONGOLIAN_ALTAI | 0.011 3 20 | country free
+    # A golden eagle on its wooden block before the winter fold, the hunter in a fox-fur hat beside it.
+    cyl 0 0 0 0.18 0.14 0.8 6 6A4A30
+    animal eagle 0 0.8 0 0 perch
+    person -0.3 0 1.3 -10 stand man full robe 2A2A30 hat ushanka A8561E
+
+shape RG_STONE_FOLD
+    home place:MONGOLIAN_ALTAI | 0.018 8 60 | country free
+    # A fold of stacked stones with goats and fat-tailed sheep inside.
+    ring 24 4.2
+    blob 0 0.4 0 0.45 0.45 0.62 7E7066 0.6 plain
+    animal goat -1 0 -1 40 stand coat E8E4D8
+    animal goat 1.2 0 0.5 -100 stand coat 2A2624
+    animal sheep -0.6 0 1.6 150 lie coat 8A6A4A
+    animal sheep 0.8 0 -1.8 10 graze coat E0D8C4
+
+shape RG_HASHAA
+    home place:KHOVSGOL | 0.035 3 30 | country
+    # A yard fence of upright larch boards with a painted double gate, diamonds on both leaves.
+    repeat 8 0 0 0.45
+    box 0 0.8 -5 0.04 0.8 0.19 9A7A52
+    repeat 8 0 0 0.45
+    box 0 0.8 1.85 0.04 0.8 0.19 8E7048
+    box 0 0.95 0 0.05 0.95 1.45 3A7A8A
+    box 0.07 0.95 0 0.01 0.95 0.03 E8E4D8
+    mirror
+    quad 0.08 0.45 0.7 0.08 0.95 1.15 0.08 1.45 0.7 0.08 0.95 0.25 E8C040
+    mirror
+    box 0 1.15 1.6 0.12 1.15 0.12 6A5238
+
+shape RG_LAKE_BOAT
+    home place:KHOVSGOL, place:ISSYK_KUL | 0.018 5 60 | country
+    # A small open boat pulled up on the shore on two logs, oars laid across.
+    cyl 0 0.12 -1.4 0.12 0.12 0.1 6 6A5238
+    hull 0 0.2 0 0.45 1.8 0.6 0.8 0 0.75 2.2 3A7AA0
+    box 0 0.62 -0.3 0.68 0.03 0.14 8A6A44
+    tube -0.5 0.85 -1.2 0.9 0.8 1.2 0.035 4 9A7A50
+
+shape RG_LARCH_WOOD
+    home place:KHOVSGOL, place:KAZAKH_ALTAI | 0.025 3 30 | country
+    # Split firewood stacked neatly for the long winter.
+    box 0 0.7 0 0.45 0.7 2.2 8A6038
+    repeat 7 0 0 0.62
+    box 0.46 0.45 -1.86 0.02 0.17 0.2 C89A62
+    repeat 6 0 0 0.62
+    box 0.46 0.95 -1.55 0.02 0.17 0.2 B88A54
+    box 0 1.46 0 0.6 0.05 2.35 6A6258

@@ -1065,3 +1065,13 @@ style country:MAURITIUS | m | moustache:0.18 shortbeard:0.16 beard:0.08 glasses:
 style country:MAURITIUS | f | glasses:0.14 sunglasses:0.14 straight:0.28 plaits:0.12 bun:0.26 curls:0.18 braids:0.06 parasol:0.12
 style country:EAST TIMOR | f | glasses:0.06 straight:0.22 bun:0.3 curls:0.3 plaits:0.08 parasol:0.1
 style country:EAST TIMOR | m | moustache:0.08 goatee:0.06 glasses:0.06 sunglasses:0.08 curls:0.3 bald:0.04
+
+# --- Regions K
+outfit region:AFGHANISTAN/BADAKHSHAN | traditional | 60 | f | longdress vest | kufi:0.5 headscarf:0.5 | bundle:0.08 jar:0.05 | top=B0241E,C83A2A,9A1E2A,D04830 accent=2A2A30,E8C040,3A6A4A head=C8302A,E8E4D8,9A1E2A
+outfit region:AFGHANISTAN/BADAKHSHAN | traditional | 25 | m | coat trousers sash | flatcap:0.5 kufi:0.3 | stick:0.3 | top=5A4A3A,3A3A40,6A5A44,2A3A4A bottom=3A3434,5A4A3A accent=8A2A2A,C8B890
+outfit region:UZBEKISTAN/FERGANA | traditional | 45 | f | longdress | headscarf:0.75 | bag:0.15 basket:0.05 | top=C8302A,2A3A8A,E8A030,3AA860,C83A8A,1E8A9A accent=E8E4D8,E8C040 head=E8E4D8,C8302A,2A3A8A,3AA860
+outfit region:UZBEKISTAN/FERGANA | traditional | 30 | m | shirt trousers | kufi:0.85 | - | top=ECE8DC,F2F0E8,8AA0B8,3A4A6A bottom=2A2A30,3A3A44 head=1E1E24,2A2A30,F2F0E8
+outfit region:KYRGYZSTAN/NARYN | traditional | 55 | m | jacket trousers vest | hat:0.95 | stick:0.2 | top=3A4A5A,5A4A3A,2A2A30,6A3A2A bottom=2A2A30,3A3A44 accent=1E1E24,3A3A5A head=F2F0E8,ECE8DC
+outfit region:KYRGYZSTAN/NARYN | traditional | 25 | f | longdress vest | headscarf:0.8 | jar:0.05 bag:0.05 | top=6A2A3A,2A3A8A,8A3A4A,2A6A5A accent=2A2A30,8A2A3A head=ECE8DC,C8302A,2A6AB0
+outfit region:MONGOLIA/BAYAN-OLGII | traditional | 40 | m | coat trousers sash | ushanka:0.6 kufi:0.3 | stick:0.2 | top=2A2A30,3A2A22,1E2A4A,5A3A2A bottom=2A2A30,3A3434 accent=C8A030,8A2A2A head=A8561E,6A3A1E,2A2A30
+outfit region:MONGOLIA/BAYAN-OLGII | traditional | 30 | f | longdress vest | headscarf:0.7 | bag:0.05 | top=8A1E2A,2A3A8A,6A2A6A,1E6A5A accent=1E1E24,C8A030 head=ECE8DC,C8302A,8A1E2A

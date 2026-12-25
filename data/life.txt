@@ -151,3 +151,14 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions K
+shepherd | place:WAKHAN, place:MONGOLIAN_ALTAI | field | any | 0.1 | animal=goat
+shepherd | place:KYZYLKUM | field | any | 0.1 | animal=camel
+shepherd | place:SONG_KUL | field | warm | 0.12 | animal=horse
+shepherd | place:FANN_MOUNTAINS | field | any | 0.1 | animal=goat
+cotton_picking | place:FERGANA | field | autumn | 0.15
+hay_making | place:KAZAKH_ALTAI | field | summer | 0.15
+anglers | place:ISSYK_KUL, place:KHOVSGOL | water | any | 0.08
+bathing | place:ISSYK_KUL | water | summer | 0.04
+chickens | place:FERGANA, place:ISSYK_KUL, place:KAZAKH_ALTAI | village | any | 0.06
