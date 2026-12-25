@@ -147,3 +147,10 @@ fresh 92 | place:INDORE
 walls dust 0.45 | place:RAJKOT, place:GWALIOR
 walls soot 0.35 | place:KANPUR, place:MEERUT
 walls damp 0.3 | place:SURAT, place:JABALPUR
+
+# --- Fill R05
+fresh 75 | place:THREE_GORGES, place:WUYI, place:LONGJI
+fresh 68 | place:XIANGXI, place:YUANYANG, place:KHAM, place:SICHUAN_BASIN, place:LEIZHOU
+walls damp 0.3 | place:XIANGXI, place:WUYI
+walls dust 0.2 | place:LEIZHOU
+cars 20 0.2 | place:YUANYANG, place:KHAM, place:LEIZHOU

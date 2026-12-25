@@ -338,3 +338,10 @@ HERD_DUCKS | place:KEDAH | all | rice_flooded, rice_stubble | 0.08 | edge
 HERD_DUCKS | place:HAOR_WETLANDS | all | rice_flooded | 0.12 | edge
 HERD_BUFFALO | place:JAMUNA_CHARS, place:HAOR_WETLANDS | all | any | 0.05 | edge
 MATS_RICE | place:BARIND | all | any | 0.08 | edge
+
+# --- Fill R05
+HERD_DUCKS | place:SICHUAN_BASIN, place:YUANYANG | all | rice_flooded, rice_stubble, rice | 0.08 | edge
+HERD_BUFFALO | place:YUANYANG, place:LONGJI | all | any | 0.05 | edge
+HERD_YAK | place:KHAM | all | any | 0.08 | edge
+MATS_CHILLI | place:XIANGXI, place:LONGJI | 9-11 | any | 0.08 | edge
+MATS_RICE | place:SICHUAN_BASIN, place:YUANYANG | 9-11 | any | 0.10 | edge

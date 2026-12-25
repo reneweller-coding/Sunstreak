@@ -345,3 +345,9 @@ boat_launch | place:KANPUR | water | any | 0.08
 bathing | place:KANPUR | water | any | 0.08
 # --- Fill M34
 anglers | place:SHENYANG, place:FUSHUN, place:JINZHOU, place:NANYANG, place:KAIFENG | water | any | 0.07
+
+# --- Fill R05
+chickens | place:XIANGXI, place:WUYI, place:SICHUAN_BASIN, place:LEIZHOU | village | any | 0.05
+shepherd | place:KHAM | field | any | 0.08 | animal=yak
+shepherd | place:XIANGXI | field | any | 0.05 | animal=goat
+washing | place:THREE_GORGES | water | any | 0.1 | fresh

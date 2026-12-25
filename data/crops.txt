@@ -1211,3 +1211,18 @@ sugar beet | place:ZHETYSU | 6-10 | sugar_beet | 0.20
 wheat | place:KOSTANAY | 7-8 | wheat | 0.55
 flax in flower | place:KOSTANAY | 7 | flax | 0.12
 sunflowers | place:KOSTANAY | 8 | sunflowers | 0.08
+
+# --- Fill R05
+navel oranges | place:THREE_GORGES | 10-3 | oranges | 0.65
+orange groves | place:THREE_GORGES | 4-9 | orchard_green | 0.55
+terrace rice | place:LONGJI, place:YUANYANG | 5-8 | rice | 0.45
+ripe terrace rice | place:LONGJI, place:YUANYANG | 9-10 | rice_gold | 0.55
+mirror paddies | place:YUANYANG | 12-4 | rice_flooded | 0.40
+hill maize | place:XIANGXI | 6-9 | maize | 0.30
+hill peppers | place:XIANGXI | 7-9 | chillies | 0.20
+rock tea | place:WUYI | all | tea | 0.55
+basin maize | place:SICHUAN_BASIN | 6-8 | maize | 0.30
+highland barley | place:KHAM | 6-7 | barley | 0.55
+ripe highland barley | place:KHAM | 8-9 | wheat | 0.45
+pineapples | place:LEIZHOU | all | pineapples | 0.55
+sugar cane | place:LEIZHOU | all | sugar_cane | 0.35

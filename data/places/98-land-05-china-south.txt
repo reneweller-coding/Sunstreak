@@ -2,86 +2,231 @@
 
 place THREE_GORGES | THREE GORGES | CHINA | MIST | CHONGQING
     local 三峡
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    fog 0.0009 B4C4C4
+    sea 1 0 -4
+    fresh
+    water 4E7A5A
+    land 3F6E34 4A7A3A 6E6A52
+    verge 5A7A3A
+    hills 34 16 10
+    ranges 46685A 90A8A0 20
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.6 0.5 0.45
+    fields 0.35
+    p BROADLEAF 0.12 8 150
+    c 3A6A30
+    p KARST 0.012 90 320 0.8 1.3
+    c A8A494 35602E
+    p PINE 0.05 15 120
+    p BOAT 0.02 40 150
+    c 8A3A2A E8E4D8
+    p HOUSE 0.01 12 80
+    c ECE8DC 34383E
+    landmark FL_TG_SHIBAOZHAI_PAVILION 40 90
+    landmark FL_TG_QUYUAN_GATE 16 40
+    once 2
+    scatter FL_TG_ORANGE_TREES 0.009 9 22 1 1
+    scatter FL_TG_ORANGE_STALL 0.005 8 12 1 1
+    scatter FL_TG_POLE_PORTER 0.005 8 14 1 1
+    scatter FL_TG_GORGE_MONKEYS 0.004 9 22 1 1
+    scatter FL_TG_ORANGE_TRICYCLE 0.004 8 14 1 1
+    scatter FL_TG_RIVER_FISH_STALL 0.004 8 12 1 1
 
 place LONGJI | LONGJI RICE TERRACES | CHINA | MORNING | GUANGXI
     local 龙脊梯田
-    land 6A9448 5E883E 8A8E50
+    land 5E9A3A 6EA840 5A8A36
     hills 40 18 12
+    ranges 4E7A52 9AB4A0 12
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
+    fields 0.6
+    p TERRACES 0.03 40 220
+    c 7AB840 7A6A44
+    p PINE 0.06 14 150 0.9 1.3
+    p BAMBOO 0.04 10 60
+    p BROADLEAF 0.05 12 140
     c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    p HOUSE 0.012 12 80
+    c 8A6238 34363A
+    landmark WIND_RAIN_BRIDGE 25 60
+    landmark FL_LJ_HILLTOP_PAVILION 30 80
+    once 3
+    landmark FL_LJ_TERRACE_STEPS 14 40
+    once 6
+    scatter FL_LJ_TERRACE_STEPS 0.011 12 22 1 1
+    scatter FL_LJ_RED_YAO_WOMEN 0.004 8 14 1 1
+    scatter FL_LJ_BAMBOO_RICE_STALL 0.004 8 12 1 1
+    scatter FL_LJ_CHILLI_RACKS 0.004 9 22 1 1
+    scatter FL_LJ_FIR_TIMBER 0.003 10 22 1 1
+    scatter FL_LJ_PADDY_BUFFALO 0.004 10 22 1 1
+    scatter FL_LJ_BAMBOO_WATER 0.003 8 16 1 1
 
 place YUANYANG | YUANYANG TERRACES | CHINA | MIST | YUNNAN
     local 元阳梯田
-    land 6A9448 5E883E 8A8E50
+    fog 0.0009 C0CCD4
+    land 6E8A3A 8A6A40 5E7E36
+    verge 6A8A3A
     hills 40 18 12
+    ranges 5A7A78 A8BCC4 12
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.65 0.6 0.55
+    fields 0.65
+    p TERRACES 0.035 40 260
+    c A8C4D0 7E5A3A
+    p BROADLEAF 0.08 14 150
+    c 356A30
+    p TREE_FERN 0.02 10 60
+    p HOUSE 0.011 12 80
+    c B8905A 8A7A50
+    landmark FL_YY_HANI_HAMLET 30 80
+    once 3
+    landmark FL_YY_WATERMILL 14 30
+    once 3
+    landmark FL_YY_MIRROR_TERRACES 14 40
+    once 6
+    scatter FL_YY_MIRROR_TERRACES 0.011 12 40 1 1
+    scatter FL_YY_RED_RICE_STALL 0.004 8 12 1 1
+    scatter FL_YY_DUCK_HERDER 0.004 9 22 1 1
+    scatter FL_YY_FIELD_HUT 0.005 10 22 1 1
+    scatter FL_YY_TERRACE_BUFFALO 0.005 9 22 1 1
+    scatter FL_YY_MUSHROOM_HOUSE 0.004 12 22 1 1
 
 place XIANGXI | XIANGXI | CHINA | MIST | HUNAN
     local 湘西
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    fog 0.0009 B8C4BC
+    land 5A8438 4E7632 7A7A62
+    verge 5E823A
+    hills 24 10 8
+    ranges 4A6A52 8AA494 14
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.55 0.45 0.4
+    fields 0.4
+    p KARST 0.016 60 300 0.6 1.2
+    c 9A9A90 3A6434
+    p PINE 0.08 12 150
+    p BAMBOO 0.05 10 80
+    p BROADLEAF 0.07 12 140
+    c 3E7438
+    p HOUSE 0.012 12 80
+    c 8A857A 2E3034
+    landmark FL_XX_WANMING_PAGODA 20 50
+    once 2
+    landmark FL_XX_VILLAGE_GATE 9 16
+    once 4
+    scatter FL_XX_SLAB_WALL_GOATS 0.008 8 18 1 1
+    scatter FL_XX_KIWI_STALL 0.005 8 12 1 1
+    scatter FL_XX_GINGER_CANDY 0.004 8 11 1 1
+    scatter FL_XX_STONE_MILL 0.005 8 15 1 1
+    scatter FL_XX_MAIZE_GALLERY 0.006 9 22 1 1
+    scatter FL_XX_VILLAGE_GATE 0.002 10 20 1 1
 
 place WUYI | WUYI MOUNTAINS | CHINA | MORNING | FUJIAN
     local 武夷山
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E7A34 8A6444 5A8A3A
+    verge 5E7E3A
+    hills 16 7 5
+    ranges 6A5A48 A89488 12
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.45
+    p KARST 0.02 60 320 0.7 1.3
+    c A8624A 34602E
+    p TEA_ROW 0.1 14 50 1 1
+    p BAMBOO 0.07 10 90
+    p PINE 0.05 14 140
+    p BROADLEAF 0.05 12 140
+    c 3E7434
+    p HOUSE 0.011 12 80
+    c 8E9296 303438
+    landmark FL_WY_JADE_MAIDEN_PEAK 70 140
+    once 3
+    landmark FL_WY_DAHONGPAO_CLIFF 20 45
+    once 2
+    landmark FL_WY_STREAM_RAFT 9 22
+    once 3
+    scatter FL_WY_TEA_ROWS 0.009 9 22 1 1
+    scatter FL_WY_WITHERING_TRAYS 0.006 8 16 1 1
+    scatter FL_WY_TEA_CARRIER 0.005 8 14 1 1
+    scatter FL_WY_ROCK_TEA_STALL 0.005 8 12 1 1
+    scatter FL_WY_STREAM_RAFT 0.003 10 22 1 1
+    scatter FL_WY_DAHONGPAO_CLIFF 0.0015 30 33 1 1
 
 place SICHUAN_BASIN | SICHUAN BASIN | CHINA | HAZE | SICHUAN
     local 四川盆地
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 6E9C3A 7AA844 9A5E4A
+    verge 5E8A38
+    hills 8 3 2
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    bends 0.35 0.3 0.2
+    fields 0.8
+    p BAMBOO 0.07 12 100 1 1.4
+    p EUCALYPTUS 0.03 10 120
+    p BROADLEAF 0.04 12 150
     c 4E8440
+    p HOUSE 0.009 14 80
+    c EDE8DC 4A4E54
+    landmark FL_SB_LINPAN_COURTYARD 14 40
+    once 5
+    landmark FL_SB_HUAGUANG_TOWER 30 70
+    once 2
+    scatter FL_SB_BAMBOO_CLUMP 0.009 9 22 1 1
+    scatter FL_SB_PICKLE_CROCKS 0.006 8 14 1 1
+    scatter FL_SB_PIGS_AT_STY 0.005 9 20 1 1
+    scatter FL_SB_BAMBOO_TEAHOUSE 0.004 9 16 1 1
+    scatter FL_SB_PEDAL_CART 0.004 8 11 1 1
+    scatter FL_SB_NOODLE_STALL 0.004 8 11 1 1
 
 place KHAM | KHAM | CHINA | ALPINE | SICHUAN
     local 康巴
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 7A9A48 8A9450 6A8A40
+    verge 7A8E48
+    hills 36 18 12
+    ranges 6A7686 F0F4F8 18
     drive 2 0.25 0.96 6
     bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    fields 0.3
+    p SPRUCE 0.09 14 160
+    p ROCK 0.025 9 80
+    p GRASS_TUFT 0.2 1 50
+    p YAK 0.006 20 130
+    p HORSE 0.004 25 130
+    p HOUSE 0.011 12 80
+    c EEEAE0 7A241A
+    landmark FL_KH_DANBA_TOWER 25 80
+    once 4
+    landmark YAK_HAIR_TENT 14 40
+    once 3
+    scatter FL_KH_BARLEY_RACK 0.008 9 22 1 1
+    scatter FL_KH_KHAMPA_RIDER 0.005 8 18 1 1
+    scatter FL_KH_YAK_YOGHURT 0.004 8 12 1 1
+    scatter FL_KH_PASTURE_YAKS 0.007 10 22 1 1
+    scatter FL_KH_WOOD_YARD 0.005 8 20 1 1
+    scatter FL_KH_STONE_HOUSE 0.003 14 22 1 1
 
 place LEIZHOU | LEIZHOU PENINSULA | CHINA | TROPICAL | GUANGDONG
     local 雷州半岛
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
+    land B0603C 7E9A40 A85838
+    verge 9A6A3C
     hills 4 1 0
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
+    fields 0.55
+    p PALM 0.09 6 90
+    p BANANA 0.03 8 40
+    p SHRUB 0.06 3 50 0.5 1
     c 5E8E48
+    p HOUSE 0.012 12 80
+    c B4553A A03A28
+    landmark FL_LZ_SANYUAN_PAGODA 50 110
+    once 2
+    landmark FL_LZ_STONE_DOG_GROUP 9 20
+    once 4
+    landmark WIND_TURBINE 140 300
+    once 5
+    scatter FL_LZ_PINEAPPLE_FIELD 0.009 9 22 1 1
+    scatter FL_LZ_STONE_DOG 0.006 8 12 1 1
+    scatter FL_LZ_PINEAPPLE_STALL 0.005 8 12 1 1
+    scatter FL_LZ_CANE_OXCART 0.005 8 18 1 1
+    scatter FL_LZ_FISHING_NETS 0.004 9 22 1 1
+    scatter FL_LZ_BRICK_WELL 0.003 9 22 1 1
