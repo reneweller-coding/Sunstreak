@@ -29,6 +29,9 @@ place HARYANA | KURUKSHETRA | INDIA | HAZE | HARYANA
     c E8D8B8 A8583A
     p COW 0.02 4 40
     v 0
+    landmark OW_HR_KOSMINAR 14 40
+    once 3
+    landmark OW_HR_SAROVAR 35 80
 
 place DELHI | DELHI | INDIA | HAZE | DELHI
     town
@@ -95,11 +98,11 @@ place MADHYA_PRADESH | KHAJURAHO | INDIA | GOLDEN | MADHYA PRADESH
     bends 0.35 0.3 0.25
     p TEMPLE_TOWER 0.01 40 200
     c D8B888 C8A070
-    p STUPA 0.003 60 200
     p ACACIA 0.05 6 120
     p COW 0.02 4 40
     v 0
     p COTTAGE 0.01 8 60
+    landmark OW_MP_RANEH 50 110
 
 place TAMIL_NADU | MADURAI | INDIA | NOON | TAMIL NADU
     town
@@ -123,10 +126,11 @@ place ANDHRA_PRADESH | ARAKU VALLEY | INDIA | MIST | ANDHRA PRADESH
     hills 30 10 10
     drive 2 0.3 0.95 10
     bends 0.6 0.5 0.55
-    p TEA_ROW 0.25 6 60 1 1
+    p TEA_ROW 0.08 6 60 1 1
     p BROADLEAF 0.15 4 120
     c 3E7A32
     p HUT 0.01 8 60
+    landmark OW_AP_BORRA 50 100
 
 place TELANGANA | HYDERABAD | INDIA | HAZE | TELANGANA
     town
@@ -157,6 +161,7 @@ place CHHATTISGARH | CHITRAKOTE FALLS | INDIA | MORNING | CHHATTISGARH
     p WATERFALL 0.004 40 150
     v 0
     p HUT 0.008 8 60
+    landmark OW_CG_CHITRAKOTE 55 110
 
 place ODISHA | KONARK | INDIA | NOON | ODISHA
     local କୋଣାର୍କ
@@ -170,6 +175,8 @@ place ODISHA | KONARK | INDIA | NOON | ODISHA
     c 6A5A4A 5A4A3A
     p HUT 0.012 8 60
     c E8D8B8 8A6A4A
+    landmark OW_OD_WHEEL 20 45
+    once 2
 
 place JHARKHAND | JHARKHAND FORESTS | INDIA | MIST | JHARKHAND
     local झारखंड
@@ -183,6 +190,7 @@ place JHARKHAND | JHARKHAND FORESTS | INDIA | MIST | JHARKHAND
     p WATERFALL 0.002 40 150
     p ELEPHANT 0.004 20 120
     p HUT 0.01 8 60
+    landmark OW_JH_HUNDRU 60 130
 
 place BIHAR | BODH GAYA | INDIA | HAZE | BIHAR
     town
@@ -216,6 +224,7 @@ place SIKKIM | KANGCHENJUNGA | INDIA | ALPINE | SIKKIM
     p PEAK 0.006 300 600 1.6 2.2
     c 7A7E86 F4F6FA
     p COTTAGE 0.01 8 60
+    landmark OW_SK_RUMTEK 40 80
 
 place ARUNACHAL | TAWANG | INDIA | MIST | ARUNACHAL PRADESH
     local तवांग
@@ -231,6 +240,8 @@ place ARUNACHAL | TAWANG | INDIA | MIST | ARUNACHAL PRADESH
     p PRAYER_FLAGS 0.03 4 30
     p YAK 0.01 10 100
     p HUT 0.01 8 60
+    landmark OW_AR_TAWANG 80 170
+    landmark OW_AR_NURANANG 70 150
 
 place ASSAM | ASSAM TEA GARDENS | INDIA | MIST | ASSAM
     local অসম
@@ -244,6 +255,7 @@ place ASSAM | ASSAM TEA GARDENS | INDIA | MIST | ASSAM
     c 3E7A32
     p ELEPHANT 0.006 20 120
     p HUT 0.008 10 60
+    landmark OW_AS_RANG_GHAR 40 100
 
 place NAGALAND | NAGA HILLS | INDIA | MIST | NAGALAND
     fog 0.0026
@@ -255,6 +267,10 @@ place NAGALAND | NAGA HILLS | INDIA | MIST | NAGALAND
     p HUT 0.015 8 60
     c 8A6A4A 6A5A3A
     p TERRACES 0.004 40 150
+    landmark OW_NL_GATE 9 18
+    once 2
+    landmark OW_NL_MORUNG 18 45
+    once 2
 
 place MANIPUR | LOKTAK LAKE | INDIA | MORNING | MANIPUR
     sea 1 0 -2
@@ -282,6 +298,9 @@ place MIZORAM | MIZO HILLS | INDIA | MIST | MIZORAM
     pastel
     p CHURCH 0.004 30 120
     c F2F0EA C83A2A
+    landmark OW_MZ_ZAWLBUK 22 55
+    once 2
+    landmark OW_MZ_VANTAWNG 70 150
 
 place TRIPURA | AGARTALA | INDIA | HAZE | TRIPURA
     local আগরতলা
@@ -314,3 +333,6 @@ place ANDAMAN | ANDAMAN ISLANDS | INDIA | TROPICAL | ANDAMAN AND NICOBAR
     p HUT 0.006 8 40
     p WATER_VILLA 0.003 30 100
     floating
+    landmark OW_AN_LIGHTHOUSE 50 130
+    landmark OW_AN_BANYAN_RUIN 25 60
+    once 2

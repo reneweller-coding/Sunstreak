@@ -15,6 +15,8 @@ place SREEMANGAL | SREEMANGAL | BANGLADESH | MORNING | SYLHET
     p HOUSE 0.01 10 60
     c C89870 9AA0A8
     scatter LAUNDRY_LINES 0.004 8 30 1 1
+    landmark OW_SM_TEA_CABIN 9 12
+    once 2
 
 place POLESIE | POLESIE | BELARUS | MORNING
     local ПАЛЕССЕ

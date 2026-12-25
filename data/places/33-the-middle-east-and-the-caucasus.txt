@@ -265,3 +265,6 @@ place BAND_E_AMIR | BAND-E AMIR | AFGHANISTAN | ALPINE | BAMIYAN
     p ADOBE 0.01 10 80
     c B89A70 A88A60
     p SHEEP 0.03 8 80
+    landmark OW_BA_DAM 45 100
+    once 2
+    landmark OW_BA_SHRINE 30 60
