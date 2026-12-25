@@ -347,7 +347,7 @@ void surface( MeshBuilder &ground, const Field &field, const FieldQuad &q, Color
 void block( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &q, const CropLook &look )
 {
     const float h = look.m_height;
-    const bool  front = q.m_band == field.m_band0;
+    const bool  front = q.m_band == field.m_front;
     const float shoulder = front ? std::min( 0.3f, 1.2f / q.m_width ) : 0.33f;
     const float at[4] = { 0.0f, shoulder, front ? 0.62f : 0.66f, 1.0f };
     float       up[2][4];
@@ -506,7 +506,7 @@ void hopColumn( MeshBuilder &m, Vector3 at, float high, int sides, Color top, Co
 void sunflowers( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &q, const CropLook &look )
 {
     const float h = look.m_height;
-    const bool  front = q.m_band == field.m_band0;
+    const bool  front = q.m_band == field.m_front;
     const Color green = { 82, 130, 46, 255 }, leaf = { 96, 148, 52, 255 }, heart = { 90, 62, 34, 255 };
     const Color petal = field.m_month == 8 ? Color{ 188, 148, 46, 255 } : Color{ 250, 206, 40, 255 };
     const float from = front ? std::min( 0.5f, 2.3f / q.m_width ) : 0.0f;
@@ -578,7 +578,7 @@ void sunflowers( MeshBuilder &near, MeshBuilder &far, const Field &field, const 
 void stalks( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &q, const CropLook &look )
 {
     const float h = look.m_height;
-    const bool  front = q.m_band == field.m_band0;
+    const bool  front = q.m_band == field.m_front;
     const bool  cane = std::strcmp( look.m_name, "sugar_cane" ) == 0;
     const bool  maize = std::strncmp( look.m_name, "maize", 5 ) == 0;
     Color       top = look.m_top, side = look.m_side, head = look.m_alt;
@@ -813,7 +813,7 @@ void rows( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQ
         if ( plucked && q.m_band <= 2 )
             teaRow( near, a, b, side, look.m_height * 0.8f, q.m_band == 1 ? 2 : 1, t, s, key );
         else
-            leafRow( near, a, b, side, foot, ha, hb, t, s, across ? q.m_band == field.m_band0 : q.m_segment == field.m_first,
+            leafRow( near, a, b, side, foot, ha, hb, t, s, across ? q.m_band == field.m_front : q.m_segment == field.m_first,
                      across ? q.m_band == field.m_band1 : q.m_segment == field.m_last, q.m_band >= 2 );
         far.quad( Vector3Add( Vector3Subtract( a, side ), Vector3{ 0, ha, 0 } ), Vector3Add( Vector3Add( a, side ), Vector3{ 0, ha, 0 } ),
                   Vector3Add( Vector3Add( b, side ), Vector3{ 0, hb, 0 } ), Vector3Add( Vector3Subtract( b, side ), Vector3{ 0, hb, 0 } ), t );
@@ -1098,7 +1098,7 @@ void fieldGroundAppend( MeshBuilder &ground, MeshBuilder &near, MeshBuilder &far
             if ( q.m_band <= FieldBodyBands && crop )
             {
                 Field one = field;   // (a step's crop has no shoulder and no end faces of its own)
-                one.m_band0 = 0;
+                one.m_front = 0;
                 one.m_first = -1, one.m_last = -1;
                 const CropLook *look = lookOf( field );
                 if ( look && look->m_height <= 1.6f ) body( near, far, one, step );
@@ -1126,7 +1126,7 @@ void fieldGroundAppend( MeshBuilder &ground, MeshBuilder &near, MeshBuilder &far
     const Color line = broken( field.m_edge == FieldEdgeE::HEDGE ? Color{ 62, 104, 46, 255 }
                                : field.m_edge == FieldEdgeE::WALL ? Stone : scaleColor( base, 0.7f ),
                                corner( q, 0, 0 ), 0.12f, q.m_snowy );
-    if ( q.m_band == field.m_band0 ) strip( ground, q, 0.0f, std::min( 0.3f, 1.3f / q.m_width ), 0.05f, 0.05f, line );
+    if ( q.m_band == field.m_front ) strip( ground, q, 0.0f, std::min( 0.3f, 1.3f / q.m_width ), 0.05f, 0.05f, line );
     if ( q.m_segment == field.m_first )
         ground.quad( point( q, 0.0f, 0.0f, 0.06f ), point( q, 0.0f, 1.0f, 0.06f ), point( q, 0.22f, 1.0f, 0.06f ),
                      point( q, 0.22f, 0.0f, 0.06f ), line );
@@ -1159,7 +1159,7 @@ void fieldCropAppend( MeshBuilder &near, MeshBuilder &far, const Field &field, c
 void fieldEdgeAppend( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &q )
 {
     if ( q.m_band > ( field.m_behindLine ? FieldBehindLine : FieldEdgeBands ) || field.m_edge == FieldEdgeE::NONE ) return;
-    const bool along = q.m_band == field.m_band0, acrossIt = q.m_segment == field.m_first;
+    const bool along = q.m_band == field.m_front, acrossIt = q.m_segment == field.m_first;
     if ( !along && !acrossIt ) return;
     // The two lines it may run along: the field's road side and its first segment's end.
     for ( int line = 0; line < 2; ++line )

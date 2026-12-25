@@ -140,8 +140,8 @@ void placeFarm( const Track &track, const SeasonClock &seasons, const Models &mo
                 const Segment  &seg = track.segment( j );
                 const BiomeDef &place = biomeDef( static_cast<BiomeE>( seg.m_biome ) );
                 const float     edge = seg.m_halfWidth + RumbleWidth + ShoulderWidth;
-                const float     in = edge + LandOffsets[f.m_band0] + 1.0f,
-                            out = edge + std::min( LandOffsets[f.m_band1 + 1], LandOffsets[f.m_band0] + FarmDeep );
+                const float     in = edge + LandOffsets[f.m_front] + 1.0f,
+                            out = edge + std::min( LandOffsets[f.m_band1 + 1], LandOffsets[f.m_front] + FarmDeep );
                 const float  length = static_cast<float>( f.m_last - f.m_first + 1 ) * SegmentLength;
                 const float  along = static_cast<float>( j - f.m_first ) * SegmentLength;
                 const SeasonLook look =

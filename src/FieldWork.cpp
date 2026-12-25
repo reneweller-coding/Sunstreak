@@ -336,7 +336,7 @@ void FieldHands::update( const Track &track, const SeasonClock &seasons, double 
                 auto whole = [&]( long at )
                 {
                     Field o;
-                    return fieldAt( track, seasons, track.seed(), at, side, f.m_band0, o ) && o.m_hash == f.m_hash;
+                    return fieldAt( track, seasons, track.seed(), at, side, f.m_front, o ) && o.m_hash == f.m_hash;
                 };
                 long from = j, to = j;
                 while ( from - 4 >= f.m_first && whole( from - 4 ) ) from -= 4;
@@ -348,7 +348,7 @@ void FieldHands::update( const Track &track, const SeasonClock &seasons, double 
                 job.m_area.m_s1 = static_cast<double>( to + 1 ) * SegmentLength;
                 job.m_area.m_side = static_cast<float>( side );
                 job.m_area.m_edge = seg.m_halfWidth + RumbleWidth + ShoulderWidth;
-                job.m_area.m_in = job.m_area.m_edge + LandOffsets[f.m_band0] + 2.0f;
+                job.m_area.m_in = job.m_area.m_edge + LandOffsets[f.m_front] + 2.0f;
                 job.m_area.m_out = job.m_area.m_edge + LandOffsets[f.m_band1 + 1] - 2.0f;
                 job.m_area.m_hash = f.m_hash;
                 job.m_country = place.m_country;
