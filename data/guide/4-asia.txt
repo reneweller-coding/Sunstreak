@@ -1,0 +1,537 @@
+# The travel guide: a sentence about each place in East, South and Southeast Asia (PLACE | SENTENCE, see data/README.txt).
+# AFGHANISTAN
+WAKHAN | A thin finger of valley where Wakhi herders keep yaks between the Pamir and the Hindu Kush.
+BALKH | An ancient Silk Road city where the ribbed blue dome of a shrine still rises above the trees.
+BAMIYAN_VALLEY | Old cave cells honeycomb the cliffs above fields that are famous for their potatoes.
+BAND_E_AMIR | Natural walls of travertine hold back a chain of deep blue lakes in dry, bare mountains.
+HELMAND | A long river brings water to a green ribbon of wheat fields and orchards through the desert.
+HERAT | Slender old minarets stand on the plain, and the great mosque glows with blue tiles.
+KABUL | Terraced gardens laid out for the Mughal emperor Babur still step down a hillside in this high city.
+NURISTAN | Timber houses are stacked up steep slopes, so one roof serves as the yard of the next.
+# BANGLADESH
+DHAKA | Painted cycle rickshaws crowd the streets, each one a small moving picture gallery.
+SUNDARBANS | Tigers swim between the islands of this vast mangrove forest where rivers meet the sea.
+CHITTAGONG_HILLS | Many hill peoples live here, and some still build their houses on bamboo stilts.
+BARISAL_DELTA | At floating markets, farmers sell guavas and vegetables straight from their narrow boats.
+CHITTAGONG | Green hills roll right into this busy port city near the mouth of the Karnaphuli River.
+COXS_BAZAR | A sandy beach runs for many miles here, lined with painted crescent-shaped fishing boats.
+GADKHALI | Farmers grow tuberoses, gladioli and gerberas here and send them to markets across the country.
+KHULNA | The gateway to the mangroves, where shrimp ponds spread out between the tidal rivers.
+BARIND | Old reddish clay lifts this terrace above the floodplain, good ground for rice and mangoes.
+RANGPUR_PLAIN | Potatoes, maize and rice share this flat northern plain laid down by Himalayan rivers.
+JAMUNA_CHARS | Families on these river islands of sand may move their houses when the channels shift.
+HAOR_WETLANDS | Bowl-shaped basins turn into inland seas in the monsoon and into rice fields in the dry season.
+SREEMANGAL | Tea bushes cover the low hills, and one local stall is famous for tea poured in coloured layers.
+# BHUTAN
+BHUTAN | Farmhouses with painted woodwork often dry red chillies on their roofs.
+MANAS | Golden langurs live in these forests, a monkey found only in Bhutan and neighbouring Assam.
+THIMPHU | A policeman in white gloves has long directed the traffic from a painted pavilion at a crossroads.
+# BRUNEI
+BRUNEI | Kampong Ayer, a whole district of houses on stilts, stands in the river beside the city.
+ULU_TEMBURONG | Visitors travel by longboat, then climb steel towers to walk above the rainforest canopy.
+# CAMBODIA
+ANGKOR | Huge reservoirs and canals once watered the city that grew around these stone temples.
+CARDAMOMS | Rainy, forested mountains shelter elephants, gibbons and rare Siamese crocodiles.
+PHNOM_PENH | Three great waterways meet at the riverfront, where people stroll in the cool of the evening.
+KAMPOT | Pepper vines climb tall posts in the red soil, and the peppercorns are prized by cooks.
+TONLE_SAP | This lake's river reverses its flow each year, and the lake swells to several times its size.
+# CHINA
+ANHUI_VILLAGES | Whitewashed houses with black tiles and stepped gables mirror themselves in village ponds.
+BENGBU | A river port and railway junction on the Huai, long nicknamed the city of pearls.
+FUYANG | In Funan county nearby, willow twigs are woven by hand into baskets sold around the world.
+HEFEI | A temple here honours Lord Bao, a judge still famous on stage for being impossible to bribe.
+HUAINAN | Legend says tofu was invented in the nearby hills, by a prince searching for an elixir of life.
+HUANGSHAN | Twisted pines cling to granite peaks that often stand above a sea of clouds.
+LUAN | Its prized green tea is made from single leaves shaped like melon seeds.
+WUHU | Smiths here hammer and weld iron wire and sheet into pictures that look like ink paintings.
+BEIJING | In the old alleys, grey brick homes turn inward around quiet courtyards.
+CHONGQING | So steep is this river city that a monorail train runs right through an apartment block.
+THREE_GORGES | The Yangtze squeezes between steep limestone walls that poets have praised for centuries.
+WANZHOU | Its grilled fish, first roasted and then simmered in spicy sauce, is eaten all over China.
+FUJIAN | Huge round houses of rammed earth were built so that a whole clan could live under one roof.
+FUZHOU | Old banyan trees shade the streets, and hot springs rise right under the city.
+PUTIAN | Off this coast lies the home island of Mazu, the sea goddess honoured by sailors far and wide.
+QUANZHOU | Puppet masters still perform in a port that once welcomed traders from across the seas.
+WUYI | Oolong tea grows in narrow gullies between red cliffs, giving it the name rock tea.
+XIAMEN | On tiny Gulangyu island across the water, cars are banned and pianos are a local passion.
+GANNAN | Tibetan herders graze yaks and sheep on high meadows that bloom with flowers in summer.
+LANZHOU | Cooks pull beef noodles by hand here, as thin or as broad as you ask.
+ZHANGYE | Layers of coloured sandstone and mudstone were tilted and worn into striped hills.
+CHAOZHOU | Tea is brewed with great care here, in tiny pots and cups no bigger than a walnut shell.
+DONGGUAN | When the lychees ripen, dragon boat races fill the waterways of the river towns.
+GUANGDONG | Mornings here are for dim sum, shared over endless pots of tea.
+HUIZHOU | A poet banished here wrote that with such lychees he would gladly stay forever.
+JIANGMEN | Emigrants who returned from overseas built fortified towers that still rise among the rice fields.
+LEIZHOU | Old stone dogs stand guard at village gates and crossroads all over this peninsula.
+MAOMING | Lychee orchards spread over the hills, some with trees that are centuries old.
+QINGYUAN | A local breed of small free-range chicken is prized in Cantonese kitchens.
+SHANTOU | Beef is sliced by the cut and dipped for just seconds in clear, simmering broth.
+SHENZHEN | Farm and fishing villages have grown into a city of towers within a single lifetime.
+ZHANJIANG | Warm, shallow bays make this a great place for oysters, often eaten straight off the grill.
+ZHAOQING | Fine purple stone from nearby hills is carved into inkstones treasured by calligraphers.
+ZHONGSHAN | In Xiaolan town, growing chrysanthemums is an old passion, and the blooms even reach the table.
+GUILIN | Limestone peaks rise like green teeth beside the clear Li River.
+GUILIN_CITY | Sweet osmanthus blossoms scent the whole city in autumn.
+LIUZHOU | Home of a pungent bowl of rice noodles in river snail broth, topped with sour bamboo shoots.
+LONGJI | Terraces wind up the mountain like ribbons, built over centuries by Zhuang and Yao farmers.
+NANNING | A leafy southern city where Zhuang folk singing is celebrated in spring festivals.
+GUIYANG | Sitting high on a plateau, this city draws visitors who want to escape the summer heat.
+GUIZHOU | You can walk through a cave behind the curtain of this great waterfall.
+ZUNYI | Dried chillies change hands by the sackful at a huge market in Xiazi town.
+HAIKOU | Old arcaded streets let you stroll in the shade or out of a tropical downpour.
+HAINAN | Coconut palms line a warm southern bay where people from the cold north spend the winter.
+BAODING | The local snack is chopped donkey meat stuffed into a crisp, flaky flatbread.
+GREAT_WALL | Builders used whatever the land offered, from rammed earth and stone to fired brick.
+HANDAN | A Chinese saying tells of a youth who copied the walk here and forgot how to walk at all.
+QINHUANGDAO | At Shanhaiguan the Great Wall comes down from the mountains and steps into the sea.
+SHIJIAZHUANG | Nearby, a stone arch bridge built some 1,400 years ago still spans its river.
+TANGSHAN | Kilns here have long turned out porcelain, including fine bone china.
+XINGTAI | Potters nearby were making fine white porcelain more than a thousand years ago.
+ZHANGJIAKOU | Snowy slopes and long rows of wind turbines mark the hills where the plateau begins.
+DAQING | Nodding oil pumps work among reeds, ponds and grassland as far as you can see.
+HARBIN | Each winter, blocks cut from the frozen river become glowing palaces of ice.
+QIQIHAR | Red-crowned cranes nest in the great reed marshes just outside the city.
+SANJIANG_PLAIN | Vast wetlands here have been turned into fields of rice, soybeans and maize.
+ANYANG | Some of the earliest Chinese writing was found here, scratched into bones and turtle shells.
+GUOLIANG | Villagers carved this road through a cliff largely by hand, leaving windows in the rock.
+HENAN_PLAIN | Winter wheat turns this great plain green in spring and gold by early summer.
+KAIFENG | Soup dumplings and autumn chrysanthemum shows are pride of this former imperial capital.
+LUOYANG | Peonies fill the parks each spring, and thousands of Buddhas look out from riverside cliffs.
+NANYANG | Jade from a nearby hill keeps carvers busy in workshops and markets.
+PINGDINGSHAN | Kilns in this area once fired Ru ware, rare celadon the colour of a sky after rain.
+SHANGQIU | The old town is a square inside a circle, ringed by walls and a wide moat.
+XINXIANG | Wheat fields north of the Yellow River run up to the cliffs of the Taihang Mountains.
+XINYANG | Misty southern hills yield Maojian, a green tea of fine, downy buds.
+ZHENGZHOU | Nearby Mount Song is home to the Shaolin Temple, where young students drill kung fu.
+HONG_KONG | Double-decker trams still rattle between the glass towers on the island.
+HUBEI | Breakfast here is often hot dry noodles with sesame paste, eaten on the way to work.
+XIANGYANG | One of the widest city moats anywhere still wraps around the old walls.
+YICHANG | Ships climb past a giant dam here by a staircase of locks or by a ship elevator.
+CHANGDE | A valley nearby claims to be the Peach Blossom Spring of a beloved old tale.
+CHANGSHA | Chillies go into almost everything, and stinky tofu is fried black on street corners.
+HENGYANG | Pilgrims climb nearby Mount Heng, one of the five sacred mountains of China.
+TIANMEN | A road with 99 bends climbs to a huge natural arch called Heaven's Gate.
+XIANGXI | Miao and Tujia towns perch over rivers on houses with long wooden stilts.
+YUEYANG | A famous wooden tower looks out over Dongting Lake, praised in verse for centuries.
+ZHANGJIAJIE | Thousands of sandstone pillars stand like a stone forest, with trees sprouting on top.
+ZHUZHOU | Craftspeople in nearby Liling make both painted porcelain and fireworks.
+BAOTOU | The name comes from a Mongolian word for a place with deer; today steel mills anchor the city.
+CHIFENG | Curled jade dragons carved by a Stone Age culture have been dug up in this area.
+HOHHOT | Milk tea, curds and other dairy foods are part of everyday life here.
+INNER_MONGOLIA | Rivers loop lazily across these grasslands, where herders raise horses, cattle and sheep.
+CHANGSHU | A local classic is beggar's chicken, wrapped in lotus leaves and clay and slowly baked.
+CHANGZHOU | Wooden combs shaped and polished by hand are an old speciality here.
+HUAIAN | Cooks here shaped Huaiyang cuisine, famous for delicate knife work and gentle flavours.
+JIANGSU | Humpbacked bridges, canals and walled gardens with odd-shaped rocks fill the old town.
+JIANGYIN | Down by the Yangtze, carefully prepared pufferfish is a spring delicacy.
+KUNSHAN | Kunqu, a graceful old form of opera with flute music, has its roots here.
+LIANYUNGANG | A mountain here is linked to the Monkey King of the novel Journey to the West.
+NANJING | Salted duck is a proud local dish, and plane trees arch over many avenues.
+NANTONG | Craftspeople print blue cloth with white patterns using paper stencils and a paste resist.
+SUQIAN | The town honours its native son Xiang Yu, a warrior hero of many Chinese operas.
+TAIZHOU_JIANGSU | The day starts slowly here with morning tea, shredded tofu and steamed buns.
+WUXI | Plump clay figurines and sweet braised spare ribs are two local favourites.
+XUZHOU | Han dynasty tombs nearby have yielded rows of small terracotta soldiers.
+YANCHENG | Coastal marshes shelter wintering red-crowned cranes and herds of rare milu deer.
+YANGZHOU | Home of a much copied fried rice, with egg, ham, shrimp and peas.
+GANZHOU | The red hills around the city are thick with navel orange groves.
+JIANGXI | In spring, yellow rapeseed blossoms surround white villages with curved gables.
+NANCHANG | A tall pavilion by the Gan River was made famous by a young poet's essay.
+SHANGRAO | Nearby Mount Sanqing lifts odd granite pillars out of drifting mist.
+CHANGCHUN | Car making is a way of life here, and trams still run along broad, leafy streets.
+JILIN | A deep blue crater lake lies on the summit of this old volcano, often hidden by cloud.
+JILIN_CITY | On frosty winter mornings, river mist coats the willows in thick white rime.
+ANSHAN | Steel town with a huge Buddha carved from a single boulder of jade.
+DALIAN | Old trams still run through this port, where seafood comes straight off the boats.
+FUSHUN | Amber found with the coal here is carved by local craftspeople, sometimes with insects inside.
+JINZHOU | At low tide a stony causeway emerges from the sea and leads out to a small island.
+LIAONING | A salt-loving plant called seepweed turns these tidal flats deep red in autumn.
+SHENYANG | Before moving to Beijing, Manchu emperors ruled from a palace that still stands here.
+MACAU | Wavy black and white cobbles from Portugal pave the squares, and egg tarts come warm.
+NINGXIA | Grids of straw pressed into the dunes keep the sand from burying the railway.
+YINCHUAN | Big earthen mounds outside the city are tombs of the vanished Western Xia kingdom.
+QINGHAI | A vast salt lake on a high plateau, where yellow rapeseed fields line the shore in July.
+XINING | Nearby Kumbum Monastery is admired for its delicate sculptures made of butter.
+BAOJI | Farmers here have turned up so many ancient bronze vessels that the city is called a home of bronzes.
+LOESS_PLATEAU | Deep, soft soil blown in by the wind lets people dig cool, cosy cave homes into the hills.
+SHAANXI | Noodles as wide as belts are slapped on the counter here and doused in hot oil.
+HEZE | Fields of peonies surround the city, grown both for their blooms and for their roots and seeds.
+JINAN | Clear springs bubble up all over town, and willows trail along the water.
+JINING | In nearby Qufu, the hometown of Confucius, old cypresses shade his temple.
+LIAOCHENG | Dong'e county nearby has long made a gelatin from donkey hide used in traditional remedies.
+LINYI | The great calligrapher Wang Xizhi was born here, and brush writing is still cherished.
+QINGDAO | Red tiled roofs, a long seafront and a well-known love of beer set this port apart.
+RIZHAO | The name means sunshine, and green tea grows on hills close to the sea.
+SHANDONG | Thousands of stone steps lead pilgrims up this sacred peak, many to watch the sunrise.
+TAIAN | Thin, crisp grain pancakes are an old staple here, often folded around crunchy scallions.
+WEIFANG | Skies fill with kites here, from tiny swallows to dragons many metres long.
+WEIHAI | Old fishing villages nearby have stone houses thickly thatched with seaweed.
+YANTAI | Orchards on the surrounding hills are famous for crisp, red apples.
+ZAOZHUANG | Old pomegranate orchards cover the hillsides and blaze red with flowers in early summer.
+ZIBO | Diners grill their own skewers on small stoves, then wrap them in thin pancakes with scallion.
+SHANGHAI | Steamed buns here hide a mouthful of hot soup, so bite gently.
+CHANGZHI | High in the Taihang Mountains, stone villages sit among terraced fields.
+DATONG | Cave temples hold thousands of Buddhas, and cooks shave noodles straight into boiling water.
+SHANXI | Behind grey walls, merchants here ran banks that sent money all across the empire.
+TAIYUAN | Dark, mellow vinegar is splashed generously on noodles and dumplings.
+BAMBOO_SEA | Green waves of bamboo cover ridge after ridge, and the shoots end up on the dinner table.
+CHENGDU | Teahouses with bamboo chairs are made for long afternoons, gossip and mahjong.
+DAZHOU | Hillside farms in Qu county dry yellow daylily buds, a favourite in soups and stir-fries.
+JIUZHAIGOU | Lakes so clear that sunken logs show on the bottom glow turquoise and green.
+KHAM | Prayer flags flutter over high passes in this land of Tibetan herders and horse festivals.
+LUZHOU | Strong grain liquor matures here in old mud pits and caves along the Yangtze.
+MIANYANG | The poet Li Bai grew up in Jiangyou, in the hills just north of the city.
+NANCHONG | Mulberry leaves feed silkworms here, and silk weaving is a long tradition.
+SICHUAN_BASIN | So often is it cloudy here that a saying claims dogs bark when the sun comes out.
+YIBIN | Dry tossed noodles here are so oily and spicy that they are called burning noodles.
+ZIGONG | Brine was once drawn from very deep wells here, and dinosaur bones lie in the rocks nearby.
+TIANJIN | Fried dough twists as big as your forearm are a favourite gift to take home.
+LHASA | Pilgrims circle the old temples, spinning prayer wheels below the white and red Potala Palace.
+TIBET | Butter tea and roasted barley flour keep people warm on the high plateau.
+ILI_VALLEY | Purple lavender fields stretch toward snowy mountains in early summer.
+KASHGAR | In the old lanes, coppersmiths hammer pots and bakers pull flatbread from clay ovens.
+TURPAN | Underground channels carry mountain meltwater to vineyards in one of China's hottest places.
+URUMQI | Few cities anywhere lie as far from the sea as this one does.
+XINJIANG | On still days the snow dome of Muztagh Ata is mirrored in this high mountain lake.
+KUNMING | Mild weather all year lets flowers bloom in every season.
+YUANYANG | Hani farmers carved thousands of terraces that shine like mirrors when flooded.
+YUNNAN | Rain has slowly dissolved limestone into a maze of tall grey blades and pillars.
+CIXI | Beside Shanglin Lake, ancient kilns once fired green celadon that travelled far overseas.
+HANGZHOU | Tea pickers work the hills of Longjing, where the leaves are pan-roasted by hand.
+HUZHOU | Writing brushes made here from fine animal hair are prized by calligraphers.
+JIAXING | Sticky rice parcels wrapped in bamboo leaves are a beloved local speciality.
+JINHUA | Salt-cured, air-dried hams from here add deep flavour to many Chinese dishes.
+NINGBO | Sweet glutinous rice balls filled with black sesame are a local treasure.
+SHAOXING | Amber rice wine ages in clay jars, and boatmen row canal boats with their feet.
+TAIZHOU_ZHEJIANG | An old city wall in Linhai climbs the hills like a small cousin of the Great Wall.
+WENZHOU | The local dialect is so hard that even neighbouring towns can barely follow it.
+YIWU | Traders from all over the world come to markets that sell almost every small thing imaginable.
+ZHEJIANG | Willows, bridged causeways and pagodas ring a lake that poets and painters have long loved.
+# EAST TIMOR
+DILI | From a headland beyond the bay, a tall statue of Christ looks out over the sea and the town.
+NINO_KONIS | This national park joins forest, coral reefs and the small sacred island of Jaco.
+RAMELAU | Walkers set out in the dark to see sunrise from the island's high summit, a place of pilgrimage.
+# INDIA
+ANDAMAN | Coral reefs and white beaches ring forested islands that lie far out in the Bay of Bengal.
+ANDHRA_PRADESH | Coffee grows in the shade of tall trees on these misty hills, tended by tribal farmers.
+RAYALASEEMA | Huge granite boulders are heaped across a dry land where groundnuts are a main crop.
+VIJAYAWADA | Craftspeople nearby carve bright wooden toys in the village of Kondapalli.
+VISAKHAPATNAM | Green hills meet the beaches here, and an old submarine on the shore is now a museum.
+ARUNACHAL | A large hillside monastery watches over this high valley near the eastern Himalayas.
+ASSAM | Pickers pluck two leaves and a bud for a strong, malty black tea.
+GUWAHATI | River dolphins still surface in the broad Brahmaputra that runs past the city.
+KAZIRANGA | Most of the world's greater one-horned rhinos graze in these tall wet grasslands.
+BIHAR | Pilgrims from many countries meditate near a tree descended from the one where Buddha awoke.
+PATNA | A giant beehive-shaped granary still stands here, with stairs curling up its outside.
+CHANDIGARH | Le Corbusier planned this city of numbered sectors, wide roads and many trees.
+CHHATTISGARH | In the monsoon the Indravati River spreads wide and pours over a curved, horseshoe-like ledge.
+RAIPUR | Rice fields surround the city, in a state often called the rice bowl of central India.
+DELHI | Green and yellow auto rickshaws weave between old domed tombs and modern metro lines.
+GOA | Whitewashed churches and tiled houses with wide porches recall centuries of Portuguese ties.
+AHMEDABAD | In the old city, carved wooden houses cluster in close-knit lanes with bird feeders.
+GUJARAT | A salt marsh floods in the monsoon, then dries into a white plain that glows under the moon.
+RAJKOT | Silversmiths and tie-dyers keep old crafts going in this busy trading city.
+SURAT | Most of the world's small diamonds are cut and polished here.
+VADODARA | During Navratri, huge circles of dancers whirl through the night to garba songs.
+HARYANA | Visitors bathe in a large sacred tank in the land where the Gita is said to have been spoken.
+MANALI | Apple orchards and cedar forests line the climb toward high snowy passes.
+SPITI | Old monasteries perch on crags in a cold desert valley that snow can cut off for months.
+KASHMIR | Vendors paddle between houseboats, selling flowers and vegetables from slim wooden boats.
+SRINAGAR | Walnut wood carving, papier mache and fine shawls are prized crafts of this city.
+DHANBAD | Coal from deep seams around the city keeps trains and furnaces busy.
+JAMSHEDPUR | A planned steel town with wide avenues, parks and a large lake.
+JHARKHAND | Sal forests cover the plateau, and their leaves are stitched into plates and bowls.
+RANCHI | Waterfalls tumble off the edges of the plateau all around the city.
+BANGALORE | Old rain trees shade the roads of a city of parks, software firms and strong filter coffee.
+COORG | Coffee bushes grow under tall trees, with pepper vines climbing their trunks.
+HAMPI | Temples and stables of a lost capital lie scattered among giant granite boulders.
+HUBBALLI | A busy market town where cotton and chillies from the surrounding plains are traded.
+MYSURU | On festival nights the royal palace is outlined with many thousands of light bulbs.
+KERALA | Old rice barges with woven roofs now glide as houseboats past palm-lined canals.
+KOCHI | Huge cantilevered fishing nets dip into the harbour mouth, worked by teams with ropes.
+KOZHIKODE | An old spice port where banana chips fry in coconut oil along the streets.
+LADAKH | Whitewashed monasteries and stupas stand in a high desert of bare, colourful mountains.
+BHOPAL | Lakes lie in the middle of the city, one made by a dam built many centuries ago.
+GWALIOR | A great fort on a long rocky hill is trimmed with bright blue and yellow tiles.
+INDORE | After dark, a jewellers' market turns into a lively street of food stalls.
+JABALPUR | Boats glide between tall white marble cliffs on the Narmada River nearby.
+MADHYA_PRADESH | Temples here are covered in finely carved dancers, gods, animals and lovers.
+MALWA | Black volcanic soil on this plateau is good for soybeans and wheat.
+AURANGABAD | Nearby at Ellora, a whole temple was carved downward out of solid rock.
+KONKAN | Alphonso mangoes, cashews and coconut palms grow between the hills and the sea.
+MUMBAI | Lunch box carriers deliver home-cooked meals to offices by bicycle and train.
+NAGPUR | Juicy oranges from the surrounding orchards are sold all over the city.
+NASHIK | Vineyards and onion fields spread around a sacred town on the Godavari River.
+PUNE | Students fill this city of hill walks, old forts and courtyard mansions.
+SOLAPUR | Its sturdy woven cotton bedsheets are known in homes across India.
+VIDARBHA | White bolls of cotton dot the black soil fields at harvest time.
+MANIPUR | Round mats of vegetation drift across this lake, and some fishers build their huts on them.
+MEGHALAYA | Villagers coax the living roots of fig trees into bridges across rainy gorges.
+MIZORAM | Bamboo forests cloak steep ridges, and dancers step nimbly between clapping bamboo poles.
+NAGALAND | Each winter the many Naga peoples gather to share their songs, dances and food.
+BHUBANESWAR | Hundreds of old stone temples survive among the streets of this state capital.
+ODISHA | A temple built as the chariot of the sun god stands on giant carved stone wheels.
+PUDUCHERRY | Mustard-yellow villas and French street names line the quiet quarter by the sea.
+AMRITSAR | At the Golden Temple, a free kitchen feeds anyone who comes, day and night.
+JALANDHAR | Workshops here stitch and shape sports goods that are played with around the world.
+LUDHIANA | Much of India's woollen knitwear and many bicycles are made in this city.
+PUNJAB | Wheat and rice fields fed by canals stretch out, and bhangra drums greet the harvest.
+JAIPUR | Old city buildings are washed in rose pink, a colour of welcome.
+JODHPUR | Blue-washed houses crowd below a huge fort on a sandstone cliff.
+KOTA | A fine, flat limestone quarried nearby paves floors across the country.
+RAJASTHAN | Camels, bright turbans and hilltop forts mark the edges of the Thar Desert.
+RANTHAMBORE | Tigers prowl among the ruins of temples and a hilltop fort.
+SIKKIM | People here revere this giant peak, and climbers stop just short of its very summit.
+CHENNAI | Early in the day, women draw patterns in rice flour on the ground before their doors.
+COIMBATORE | Spinning mills and pump makers thrive near a gap in the mountains that lets the wind through.
+NILGIRIS | A little rack railway climbs past tea gardens to hills wrapped in blue haze.
+SALEM | Sweet mangoes and tapioca for sago grow in the country around this town.
+TAMIL_NADU | Towering temple gateways are crowded with thousands of brightly painted figures.
+TIRUCHIRAPPALLI | A temple crowns a great rock that rises straight out of the middle of town.
+TIRUPPUR | T-shirts knitted and stitched here are shipped to shops all over the world.
+TELANGANA | Slow-cooked biryani is sealed in the pot with dough to keep in every bit of steam.
+WARANGAL | Carved stone gateways of the Kakatiya kings still stand where their fort once was.
+TRIPURA | A white royal palace is reflected in lakes, and fine cane and bamboo craft is made nearby.
+AGRA | Craftsmen still inlay marble with coloured stones, as on the Taj Mahal.
+ALIGARH | Metalworkers here are famous for making locks of every size.
+AWADH | Mango orchards around Malihabad grow the sweet, fragrant Dasheri.
+BAREILLY | Artisans here are skilled at gold thread embroidery and furniture of bamboo and cane.
+KANPUR | Tanneries and workshops turn hides into saddles, shoes and other leather goods.
+LUCKNOW | Delicate white chikan embroidery and melt-in-the-mouth kebabs are city specialities.
+MEERUT | Many cricket bats and other sports goods are made in workshops here.
+MORADABAD | Artisans hammer and engrave brass so well that the town is nicknamed the brass city.
+PRAYAGRAJ | Millions come to bathe where the Ganges and Yamuna meet, above all at the Kumbh Mela.
+SAHARANPUR | Carvers here cut lacy floral patterns into wooden screens and furniture.
+VARANASI | At dusk, priests swing flaming lamps beside stone steps that lead down to the Ganges.
+CORBETT | Tigers and elephants roam sal forests in India's first national park.
+DEHRADUN | Fragrant basmati rice and juicy litchis grow in the valley around this town.
+KUMAON | Terraced fields and pine forests look north to a long line of snowy peaks.
+UTTARAKHAND | Yoga students and pilgrims cross footbridges over the green Ganges as it leaves the hills.
+ASANSOL | Coal mines and rail yards shape this busy corner of western Bengal.
+DARJEELING | A narrow-gauge toy train puffs and loops its way up past the tea gardens.
+KOLKATA | Sweet makers turn fresh curd into rosogolla and sandesh, and bookstalls line whole streets.
+SILIGURI | Gateway town where roads fan out to tea estates, hill stations and Himalayan neighbours.
+# INDONESIA
+ACEH | Highland farmers around Gayo grow fragrant arabica coffee, sipped in busy coffee shops.
+BALI | Water is shared among terraced rice fields by an old farmers' system called subak.
+DENPASAR | Little palm leaf offerings with flowers are laid on pavements and shrines each morning.
+SERANG | A local treat is milkfish, carefully boned, spiced and grilled on a bamboo stick.
+BOROBUDUR | Bell-shaped stone stupas crown a huge monument carved with long picture stories.
+SEMARANG | Spring rolls filled with bamboo shoots show a blend of Chinese and Javanese cooking.
+SURAKARTA | Artists draw patterns in hot wax on cloth here before dyeing it into batik.
+BROMO | A smoking crater rises from a sea of sand inside a far older, wider caldera.
+MADURA | Teams of bulls race across the fields, their riders standing on wooden sleds.
+MALANG | A cool hill city surrounded by apple orchards and volcanoes.
+SURABAYA | Its emblem, a shark and a crocodile in combat, plays on the city's name.
+KALIMANTAN | Freshwater dolphins still swim in the broad, brown Mahakam River.
+KOMODO | The world's biggest lizards hunt deer on these dry, hilly islands.
+SUMBA | Villages of tall thatched roofs gather around huge stone tombs.
+BALIEM | Farmers in this high mountain valley raise sweet potatoes in neatly ditched gardens.
+JAKARTA | At the old harbour, tall wooden schooners still load cargo by hand.
+BANDAR_LAMPUNG | Women here weave tapis, a striped cloth embroidered with shining gold thread.
+BANDA | Nutmeg trees shaded by tall almonds once made these tiny islands famous across the world.
+HALMAHERA | Cloves and nutmeg grown on these volcanic islands drew traders from far away.
+FLORES | Three crater lakes on Mount Kelimutu each have their own colour, and the colours change.
+GUNUNG_LEUSER | Orangutans build leafy nests high in the trees of this mountain rainforest.
+MEDAN | Durian stalls stay busy late into the night in this big Sumatran city.
+SUMATRA | A huge ancient volcanic crater holds this lake, with an island large enough for villages.
+PEKANBARU | Oil palm plantations and oil fields lie around this river city.
+BATAM | Ferries shuttle between this busy factory island and Singapore across the strait.
+MAKASSAR | Wooden pinisi schooners from this coast are built by hand and tie up at the old harbour.
+SULAWESI | Family houses here have sweeping roofs shaped like boats or buffalo horns.
+PALEMBANG | Fish cakes called pempek are dipped in a dark, sour and spicy palm sugar sauce.
+BANDUNG | Cool highland air, art deco buildings and music played on bamboo angklung.
+CIREBON | Batik makers here paint a signature pattern of layered, drifting clouds.
+KARAWANG | Flat irrigated paddies make this one of Java's great rice districts, with factories nearby.
+LOMBOK | A green crater lake with a young smoking cone nestles below this volcano's summit.
+RAJA_AMPAT | Divers find an astonishing variety of coral and fish among these limestone islets.
+MINANGKABAU | Family land and houses pass down from mother to daughter under horned roofs.
+YOGYAKARTA | Dance dramas of the Ramayana are staged beside tall, pointed Hindu temples here.
+YOGYAKARTA_CITY | A sultan still lives in the walled palace, where gamelan orchestras rehearse.
+# JAPAN
+CHUREITO | A red five-storey pagoda on a hillside frames a famous view of Mount Fuji.
+HAMAMATSU | Pianos and motorbikes are made here, and grilled eel from Lake Hamana is a favourite.
+KANAZAWA | Gold leaf beaten thinner than paper is a craft of this old castle town.
+MOUNT_FUJI | Its almost perfect cone was built up by eruption after eruption and is held sacred.
+NAGANO | A black wooden castle stands before a backdrop of the Northern Alps.
+NAGOYA | Golden dolphin-like fish gleam on the castle roof, and red miso flavours the cooking.
+SHIRAKAWA_GO | Steep thatched roofs shaped like praying hands shed the heavy winter snow.
+SHIZUOKA | Neatly clipped tea bushes roll across the hills with Mount Fuji behind.
+HIROSHIMA | Here savoury pancakes are built in layers with cabbage and noodles on a hot griddle.
+IZUMO | A giant twisted straw rope hangs at a great shrine where people pray for good matches.
+KURASHIKI | White storehouses and willows line a canal once busy with rice boats.
+MIYAJIMA | At high tide the great red gate of the shrine seems to float on the sea.
+TOTTORI_DUNES | Wind shapes ripples in these coastal dunes, where camels give rides.
+FURANO | Stripes of purple lavender and bright flowers cover the hills in summer.
+SAPPORO | Giant sculptures of snow and ice rise in the central park every February.
+SHIRETOKO | Drift ice reaches this wild peninsula in winter, and brown bears roam in summer.
+HIMEJI | Its white plastered castle is nicknamed the White Heron for its graceful shape.
+KYOTO | Wooden townhouses with slatted fronts line lanes near temples and moss gardens.
+LAKE_BIWA | Japan's largest lake is home to a local sushi of fish fermented with rice.
+NACHI | A tall white waterfall drops beside a red pagoda and is itself worshipped.
+OSAKA | Street cooks flip little balls of batter with octopus inside.
+SAKURA | In spring the hillsides turn pale pink, and people picnic beneath the cherry blossoms.
+HAKONE | Winding mountain roads climb past steaming vents and hot spring inns.
+HITACHI_SEASIDE | A hill of baby blue eyes flowers in spring, then turns red with kochia in autumn.
+IROHAZAKA | Each hairpin bend on this road is labelled with a letter of an old Japanese alphabet.
+TOKYO | Tiny eateries under the railway arches sit just a short walk from gleaming towers.
+ASO | Cattle graze on grassland inside one of the widest volcanic calderas in Japan.
+BEPPU | Steam rises all over town from hot springs, some too hot and colourful to bathe in.
+FUKUOKA | Open-air food stalls serve bowls of pork bone ramen by the river at night.
+KITAKYUSHU | A red bridge, steelworks and old brick port buildings tell of an industrial harbour.
+KUMAMOTO | A mighty castle with steeply curved stone walls rises above the city.
+NAGASAKI | Trams rattle below hillside houses, and sponge cake recalls early Portuguese visitors.
+NAHA | Pairs of lion-like shisa guard roofs and gateways against bad luck.
+OKINAWA | Bitter melon stir-fries and the three-stringed sanshin are part of island life.
+SAKURAJIMA | This volcano puffs ash so often that locals carry umbrellas against it.
+TAKACHIHO | Small boats row beneath a waterfall between cliffs of columns formed from cooling rock.
+SHIMANAMI | A chain of bridges with a cycle path hops from island to island across the Inland Sea.
+SHIMANTO | Low bridges without railings are built to slip under the floodwater.
+AOMORI | Apple country where giant glowing lantern floats parade on August nights.
+HIRAIZUMI | A small hall coated in gold leaf shines inside a protective building among cedars.
+MATSUSHIMA | Hundreds of pine-topped islets are scattered across this calm bay.
+OUCHI_JUKU | Thatched inns line an old post road where travellers eat noodles with a leek as a utensil.
+SENDAI | Grilled beef tongue is the local speciality, and zelkova trees arch over the avenues.
+# LAOS
+MEKONG | Slow boats carry people and goods past forested hills and riverside villages.
+NAM_HA | Trails link hill villages through a protected forest where gibbons and hornbills live.
+VIENTIANE | A golden stupa, the national symbol, gleams in this easygoing riverside capital.
+BOLAVEN | Cool, fertile heights grow coffee, and waterfalls plunge over the edges.
+PLAIN_OF_JARS | Huge stone jars from an ancient culture lie scattered over grassy hills.
+# MALAYSIA
+KEDAH | Rice fields stretch flat and green to the horizon around limestone outcrops.
+KELANTAN | Giant painted kites and spinning tops are traditional pastimes on this east coast.
+KUALA_LUMPUR | Twin towers soar above street stalls where satay smoke drifts in the evening.
+CAMERON_HIGHLANDS | Tea estates, strawberry farms and mossy forest thrive in the cool mountain air.
+TAMAN_NEGARA | A swaying rope walkway hangs among the treetops of a very old rainforest.
+GEORGE_TOWN | Painted shophouses, clan jetties on stilts and hawker stalls fill the old quarter.
+BORNEO | Proboscis monkeys with big noses leap through the mangroves of this island.
+KINABALU | Climbers rise before dawn to reach a bare granite summit high above the rainforest.
+SABAH | Orangutans and pygmy elephants live along the Kinabatangan River.
+SARAWAK | Many families here live in longhouses, a whole village under one long roof.
+# MALDIVES
+MALDIVES | Ring-shaped coral reefs hold low islands where fishermen catch tuna with pole and line.
+MALE | A whole capital is packed onto a tiny island, with old mosque walls carved from coral stone.
+# MYANMAR
+KAYIN | Sheer limestone towers rise straight out of the rice fields.
+KACHIN | Northern hills that yield jade, where snowy peaks stand at the far end of the country.
+BAGAN | Thousands of brick temples and pagodas dot a dusty plain beside the Irrawaddy.
+MANDALAY | Craftsmen beat gold into leaf so thin that pilgrims press it onto sacred images.
+CHIN_HILLS | Steep misty ridges where rhododendrons bloom and women weave cloth on backstrap looms.
+NAYPYIDAW | A purpose-built capital with very wide, quiet boulevards.
+IRRAWADDY_DELTA | Rice paddies and waterways fill the delta, and Pathein craftsmen make painted parasols.
+RAKHINE | Old stone temples of the Mrauk U kingdom sit among green hills near the coast.
+INLE_LAKE | Fishers stand on one leg and row with the other, and tomatoes grow on floating gardens.
+YANGON | The gilded Shwedagon Pagoda glows on its hill above tea shops and leafy streets.
+# NEPAL
+CHITWAN | Rhinos and crocodiles live in the tall grass and rivers of these warm lowlands.
+HIMALAYA | These mountains are still rising as India pushes slowly into Asia.
+KATHMANDU_VALLEY | Carved wooden windows and tiered temple roofs show the skill of Newar craftsmen.
+ANNAPURNA | Trails climb from rice terraces through rhododendron forest to a ring of icy peaks.
+TERAI | Women of the Mithila region paint bright pictures of fish, birds and weddings.
+MUSTANG | Wind-carved cliffs and walled villages lie in the dry shadow behind the Himalayas.
+# NORTH KOREA
+KUMGANG | Jagged granite peaks, waterfalls and pools have inspired painters and poets for centuries.
+PYONGYANG | Cold buckwheat noodles in chilled broth are the city's most celebrated dish.
+HWANGHAE | Broad paddy fields here make up one of the peninsula's main rice bowls.
+PAEKTU | A deep crater lake fills the summit of this volcano, sacred in Korean legend.
+# PAKISTAN
+HINGOL | Wind and rain have sculpted soft rock here into shapes like a sphinx and a princess.
+QUETTA | Bare mountains ring this valley city of dried fruit stalls and slow-roasted lamb.
+KARAKORAM | This mountain road follows old Silk Road paths up to the border with China.
+ISLAMABAD | A planned capital laid out in a green grid at the foot of the Margalla Hills.
+SWAT | Peach and apple orchards, clear rivers and old Buddhist remains fill this mountain valley.
+KALASH | Kalash women wear black robes with colourful headdresses covered in cowrie shells.
+PESHAWAR | In the old bazaar, storytellers once gathered travellers who came over the Khyber Pass.
+SINDH | Near here, Mohenjo-daro shows brick streets and drains laid out thousands of years ago.
+BAHAWALPUR | Ornate palaces of the former Nawabs rise from this town on the desert's edge.
+CHOLISTAN | A huge square fort with rounded bastions stands alone in the desert sands.
+FAISALABAD | Eight bazaars spread out from a clock tower like the spokes of a wheel.
+GUJRANWALA | Hearty food and a strong wrestling tradition are local points of pride.
+LAHORE | Red sandstone mosques, tiled gateways and food streets fill the old walled city.
+MULTAN | Shrines and pottery here gleam with blue glazed tiles.
+PAKISTANI_PUNJAB | Straight canals turned dry scrub into a chequerboard of wheat, cotton and cane.
+POTOHAR | Rain has cut this plateau into gullies, and groundnuts grow in its sandy soil.
+SARGODHA | Groves of kinnow, a juicy mandarin, surround the city.
+SIALKOT | Many of the world's hand-stitched footballs are made in this city.
+HYDERABAD_SINDH | Glass bangles in every colour are shaped in the furnaces and workshops here.
+KARACHI | Buses and trucks painted with flowers and mirrors roll through this huge port.
+THARPARKAR | After the monsoon this desert turns green, and peacocks strut through the villages.
+BALOCHISTAN | Ancient juniper forests, very slow growing, cover the hills around Ziarat.
+# PHILIPPINES
+MAYON | Its cone is famous for being almost perfectly even on every side.
+NEGROS | Sugarcane fields surround Bacolod, where people wear smiling masks at an autumn festival.
+BATANES | Thick stone walls and deep thatch help houses here stand up to typhoon winds.
+CHOCOLATE_HILLS | Grassy limestone mounds turn brown in the dry season, hence their sweet name.
+BUKIDNON | Pineapple fields spread across this cool highland below green mountains.
+CEBU | Craftsmen make guitars here, and whole roast pig comes out crisp from the charcoal.
+DAVAO | Durian, pomelo and cacao grow well around this city in the south.
+BANAUE | Ifugao farmers carved rice terraces into these mountainsides by hand.
+ILOCOS | Old cobbled streets, garlic fields and crisp orange empanadas mark this northern coast.
+MANILA | Colourful jeepneys, born from leftover army jeeps, carry riders through the streets.
+PALAWAN | An underground river flows through a limestone cave out to the sea.
+ANGELES | This city claims the sizzling pork dish called sisig as its own.
+SAMAR | Rivers have carved caves and natural stone arches into the forested limestone.
+SIARGAO | Surfers ride a famous barrelling wave off an island fringed with coconut palms.
+# SINGAPORE
+MACRITCHIE | A treetop bridge lets walkers watch monkeys and birds in the forest around a reservoir.
+SINGAPORE | Hawker centres serve dishes of many cultures side by side at shared tables.
+# SOUTH KOREA
+BUSAN | Pastel houses stack up the hillsides above a harbour with a lively fish market.
+CHANGWON | In its Jinhae district, thousands of cherry trees turn the streets pale pink in spring.
+CHEONGJU | A book was printed here with movable metal type long before Gutenberg's press.
+DAEGU | A basin city with hot summers and a long tradition of apples and textiles.
+DAEJEON | Research institutes and hot springs share this crossroads city.
+GWANGJU | Cooks here are proud of tables crowded with many side dishes.
+HANOK_VILLAGE | Curved tile roofs sit over wooden houses with floors heated from underneath.
+JEJU | Women free divers harvest shellfish from the sea around this volcanic island.
+SEORAKSAN | Sharp granite ridges glow with red and orange maples each autumn.
+SEOUL | Ancient palaces and city walls sit among glass towers and forested hills.
+ULSAN | Giant shipyards and car plants line a coast where ancient people carved whales on rock.
+ANDONG | Villagers here have long danced in carved wooden masks that poke fun at the mighty.
+BOSEONG | Curving rows of green tea ripple down misty hillsides toward the sea.
+GANGWON | Mountain farms grow cabbages and potatoes, and fish dry in the winter wind.
+# SRI LANKA
+COLOMBO | Tuk-tuks dart past a red and white striped mosque in the old bazaar quarter.
+SIGIRIYA | A palace once crowned this sheer rock, reached past painted maidens and giant lion paws.
+SRI_LANKA | Poles stuck in the shallows serve as perches for a much photographed way of line fishing.
+YALA | Leopards lounge on rocky outcrops above scrub, lagoons and beaches.
+JAFFNA | Palmyra palms stand over this northern peninsula and give sugar, fibre and fruit.
+# TAIWAN
+KAOHSIUNG | A big harbour city where old dock warehouses now house art and cafes.
+TAICHUNG | A teahouse in this city is among those that claim to have invented bubble tea.
+TAINAN | Old temples sit down narrow lanes, and snacks are a serious local art.
+TAIPEI | Night markets sizzle with snacks, and hot springs steam on the edge of the city.
+TAROKO | A river has sliced a deep, narrow canyon through solid marble.
+EAST_RIFT_VALLEY | Rice fields fill a long trough where two plates of the Earth's crust press together.
+SUN_MOON_LAKE | Black tea grows on the hills around a lake that the Thao people call home.
+KENTING | Coral limestone, warm beaches and strong winds mark the island's southern tip.
+# THAILAND
+AYUTTHAYA | A stone Buddha head rests wrapped in tree roots among the brick ruins.
+BANGKOK | Long-tail boats roar along canals lined with wooden houses and golden temple spires.
+ISAN | Sticky rice, papaya salad and reed pipe music are at the heart of life here.
+CHIANG_MAI | A square moat and old brick walls still frame the temple-filled centre.
+NORTHERN_THAILAND | Teak houses sit among misty mountains, and a curry noodle soup called khao soi is a favourite.
+CHIANG_RAI | A modern temple glitters all in white with mirrored glass.
+CHONBURI | Water buffaloes thunder down a muddy track here in a lively yearly race.
+KHAO_YAI | Wild elephants amble across the park roads, and hornbills flap overhead.
+DEEP_SOUTH_THAILAND | Brightly painted wooden fishing boats line the shores of this Malay-speaking region.
+ANDAMAN_COAST | Limestone islands rise like towers from a green bay dotted with stilt villages.
+CENTRAL_PLAINS | Flat, well-watered fields give two or even three rice harvests a year.
+SURAT_THANI | Coconut palms and rambutan orchards thrive near the ferries to the gulf islands.
+# VIETNAM
+RICE | Flooded before planting, these terraces become a staircase of mirrors that catch the sky.
+MEKONG_DELTA | At Cai Rang, boats hang their wares on tall poles to show what they are selling.
+BA_NA_HILLS | Two giant stone hands seem to hold up a golden footbridge in the clouds.
+CENTRAL_HIGHLANDS_VN | Coffee covers the red soil, and gong ensembles play at village festivals.
+HA_GIANG | The road loops over bare limestone mountains where maize grows in pockets of soil.
+HAIPHONG | Red flame trees bloom in early summer in this busy northern port.
+HANOI | Motorbikes swirl through old streets once named for the goods each one sold.
+SAIGON | Iced milk coffee and crusty banh mi fuel a city that moves on motorbikes.
+SAPA | Hmong and Dao farmers tend rice terraces below the mountain of Fansipan.
+NINH_BINH | Rowing boats slip through caves between karst peaks rising from the rice fields.
+PHONG_NHA | Among these caves is one so large that it has its own clouds and jungle.
+HOI_AN | Silk lanterns light up yellow houses in an old trading port by the river.
+HA_LONG_BAY | Well over a thousand limestone islets rise from the emerald water of this bay.
+HAI_VAN_PASS | The winding road climbs into clouds that often divide two kinds of weather.
+HUE | Emperors' tombs and a walled citadel line the banks of the Perfume River.

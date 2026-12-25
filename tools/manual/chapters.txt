@@ -376,7 +376,7 @@ The GARAGE dresses the car: fourteen paints, seven rim finishes and seven decals
 
 ## The passport
 
-The passport shows the world tour on a map: the countries you have been to lit, every place a dot, the way you drove as a line, and the twelve slices of the globe as a bar (all twelve is a drive round the world). STAMPS has a stamp for every country; REGIONS shows the states and provinces of the big countries with how many you have seen; POSTCARDS has a card from every new place, taken in sight of its landmark; the ALBUM a photo of every landmark you have passed.
+The passport shows the world tour on a map: the countries you have been to lit, every place a dot, the way you drove as a line, and the twelve slices of the globe as a bar (all twelve is a drive round the world). STAMPS has a stamp for every country; REGIONS shows every country with its states and provinces and how many you have seen, and the travel guide's sentence about each place you have been to; POSTCARDS has a card from every new place, taken in sight of its landmark; the ALBUM a photo of every landmark you have passed.
 
 [shot passport] The map.
 

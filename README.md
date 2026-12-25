@@ -238,6 +238,11 @@ Places can be heard in passing (`data/sounds.txt`): bells, gongs and a distant c
 vehicles and animals, different from country to country and by the time of day. All of it is synthesised and follows the
 effects volume.
 
+A travel guide says a sentence about each place (`data/guide/`, lines `PLACE_ID | SENTENCE`, ASCII, at most 110
+characters): it shows under the place's name when an endless run or a journey arrives there, in the pause menu, and in
+the passport's regions for the places you have been to (up and down pick a region, left and right a place). Settings:
+GUIDE on or off.
+
 Gamepads rumble on hits, crashes, landings, boosts and gear changes and buzz on kerbs and gravel (Settings >
 VIBRATION; on the Deck through Steam Input).
 
@@ -276,8 +281,9 @@ VIBRATION; on the Deck through Steam Input).
 - **Passport**: the world tour on a map with the countries and their provinces (the ones you have been to lit,
   outlines from Natural Earth; every place a dot, the ones you have seen lit, the way you drove as a line, the
   twelve slices of the globe you have driven through as a bar: all twelve is a drive round the world), a stamp for every
-  country, the regions of the big countries with how many of their states you have seen (pick one with up and down and
-  ENTER shows its regions, ticked where you have been, with the places seen of each), the postcards (every new place
+  country, every country with how many of its states you have seen (pick one with up and down and ENTER shows its
+  regions, ticked where you have been, with the places seen of each; left and right go through the places, and the
+  travel guide's sentence stands under each you have been to), the postcards (every new place
   you drive through sends one home, taken in sight of its landmark) and an album with a photo of every landmark you
   have passed.
 - **Records**: the top ten (with your initials), total kilometres, titles, places and countries seen. The best drive

@@ -24,6 +24,12 @@
 - **Road works by country:** warning boards with lamps in Germany, orange barrels in the United States, painted drums in
   Kenya, bamboo in India, plastic animals and a waving dummy in Japan, announced by an arrow, a diamond board or a man with
   a flag. In half of them a roller, a digger or a tar kettle stands in the closed lane with its workers.
+- **A travel guide:** on arrival a sentence says what a place is known for: 2,020 of them, for nearly every place of the
+  tour. They can be read again in the pause menu and in the passport, whose regions page now lists every country.
+  GUIDE in the settings turns them off.
+- **Roads with habits:** speed bumps at both ends of the villages in 52 countries (slow down or fly), fords where
+  shallow water runs over the road and washes the car, and lifting bridges that come down just in time or open behind
+  you for a boat. SPEED BUMPS in the settings turns the bumps off.
 - **By the side of country roads:** kilometre stones, bus shelters from Finnish logs to coral stone, wayside crosses,
   shrines and fountains, and warning signs for the animals of the land: 73 new things in all.
 - **Working vehicles:** 46 of them in the traffic by country: post vans, refuse lorries (with the crew on the step in

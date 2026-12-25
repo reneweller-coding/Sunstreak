@@ -1,0 +1,537 @@
+# The travel guide: a sentence about each place in Africa, Arabia and the Middle East (PLACE | SENTENCE, see data/README.txt).
+# ALGERIA
+ALGIERS | White houses climb from the bay, and the old Casbah is a knot of stairways and narrow lanes.
+AURES | Chaoui villagers built stone and mud houses on the cliffs of Ghoufi, high above palm gardens.
+SAOURA | A chain of palm oases follows a mostly dry river along the edge of a great sea of dunes.
+MZAB | Five old hill towns, each crowned by a minaret, share the water of palm groves in a rocky valley.
+TASSILI | Thousands of rock paintings and engravings show cattle herds from a time when this desert was green.
+ORAN | Rai music grew up in the cafes and cabarets of this Mediterranean port.
+HOGGAR | Black volcanic peaks rise from the Sahara here, and Tuareg camel herders know the wells between them.
+KABYLIA | Berber villages sit along the ridges, among olive and fig trees that climb the steep slopes.
+ORANIE | Olive groves and grain fields roll between the Mediterranean shore and the Tlemcen hills.
+# ANGOLA
+BENGUELA | A cold ocean current keeps this old port town drier and milder than its tropical latitude suggests.
+BIE_PLATEAU | Rivers set off from these cool highlands in several directions, past fields of maize and beans.
+KISSAMA | Baobabs and candelabra euphorbias dot the savanna between the Cuanza River and the Atlantic.
+LUANDA | A long sandspit shelters the bay, and semba music is one of the city's proudest sounds.
+MOON_VIEWPOINT | Rain has carved the red and ochre cliffs into ridges and spires that look like another planet.
+HUILA | The road climbs from the desert lowlands to a cool plateau in tight hairpins up the Serra da Leba.
+LUNDA | Chokwe carvers from this region are admired for their masks and finely made wooden figures.
+KALANDULA | The Lucala River spreads wide and drops in white curtains, throwing spray over the green forest.
+NAMIBE | Here the welwitschia grows: just two leaves, which it keeps for centuries in the desert.
+# BAHRAIN
+KING_FAHD | A chain of bridges and embankments carries cars across the sea between Bahrain and Saudi Arabia.
+MANAMA | Pearls from the surrounding shallow sea made this island's traders known long before oil.
+# BENIN
+GANVIE | Houses stand on stilts in Lake Nokoue, and markets are held from canoe to canoe.
+PENDJARI | Elephants and lions roam this savanna below the Atacora hills, part of a park shared by three countries.
+PORTO_NOVO | Old houses with colourful Afro-Brazilian facades recall families who returned from Brazil.
+ATACORA | Batammariba families build earthen tower houses like small castles, with granaries on the roof.
+# BOTSWANA
+MAKGADIKGADI | These salt flats are the bed of a vast ancient lake; after good rains flamingos arrive.
+TSWAPONG | Gorges hidden in these hills hold year-round streams, and Cape vultures nest on the cliffs.
+GHANZI | Big cattle ranches and San communities share the flat bush of western Botswana.
+KALAHARI | Not a bare desert: grass and thorn trees grow on deep red and pale sand.
+CHOBE | Great herds of elephants come down to drink and swim in the river, above all in the dry season.
+OKAVANGO | A river that never reaches the sea fans out into channels and islands amid the Kalahari sands.
+GABORONE | Kgale Hill watches over this young city, built in the 1960s as the capital of a new state.
+# BURKINA FASO
+BANFORA | Sugar cane fields lead to waterfalls, and the sandstone spires of Sindou stand not far away.
+OUAGADOUGOU | Mopeds fill the avenues, and every other year African cinema gathers here for a great festival.
+TIEBELE | Kassena women paint the earthen walls of their houses with bold black, white and red patterns.
+BOBO_DIOULASSO | The old mud mosque bristles with wooden beams that also serve as scaffolding for repairs.
+MOSSI_PLATEAU | Farmers lay lines of stones across their fields so rainwater soaks in before it runs away.
+LIPTAKO | Herders drive cattle, goats and camels to weekly markets across this dry northern Sahel.
+# BURUNDI
+BUJUMBURA | The city lies on the shore of Lake Tanganyika, with the mountains of Congo across the water.
+GITEGA | The royal drummers of Burundi play great drums, a tradition with deep roots around this town.
+RUVUBU | A winding river with hippos and crocodiles threads through savanna and gallery forest.
+TANGANYIKA | One of the deepest lakes on Earth, home to hundreds of kinds of colourful cichlid fish.
+# CAMEROON
+BAMILEKE | Chiefs' compounds here have tall, steep roofs and doorways framed by carved wooden posts.
+YAOUNDE | The capital spreads over a cluster of green hills, with motorcycle taxis buzzing between them.
+WAZA | When the floodplain dries, giraffes, elephants and crowds of birds gather around the last water.
+DOUALA | A busy port on the Wouri estuary, where makossa music was born.
+ADAMAWA | Zebu cattle graze this high plateau, the source of many of the country's rivers.
+GRASSFIELDS | Green hills of old kingdoms, where palaces are decorated with carved posts and beadwork.
+MANDARA | Stark volcanic plugs rise like towers above terraced fields around Rhumsiki.
+KRIBI | At the Lobe Falls a river tumbles almost straight into the ocean.
+MOUNT_CAMEROON | An active volcano rising straight from the coast, with rich dark soil for tea and bananas below.
+# CAPE VERDE
+FOGO | People grow grapes and make wine inside the crater of an active volcano.
+PRAIA | The old town sits on a flat-topped rock above the sea, on the island of Santiago.
+# CENTRAL AFRICAN REPUBLIC
+YADE | A high granite plateau in the northwest, where ancient standing stones are found around Bouar.
+BANGUI | The capital stretches along the Ubangi River, where long wooden pirogues cross to Congo.
+UBANGI | The Kotto River rushes over the Kembe Falls on its way to join the Ubangi.
+DZANGA_SANGHA | Forest elephants and gorillas gather in this rainforest, which BaAka people know intimately.
+VAKAGA | In the far north, rivers spread over the plains in the rains and dwindle in the long dry season.
+# CHAD
+MAYO_KEBBI | Rice and cotton grow in the wet lowlands along the Logone River.
+ENNEDI | Wind and sand have cut sandstone arches and pillars; camels drink at hidden gueltas.
+LAKE_CHAD | A shallow lake whose shores swell and shrink with the seasons, dotted with islands and reeds.
+GUERA | Granite domes and boulder piles rise abruptly from the plains around Mongo.
+NDJAMENA | The capital sits where the Chari and Logone rivers meet, facing Cameroon across the water.
+OUADDAI | The sultans of Wadai once ruled from here, on caravan routes that crossed the Sahara.
+ZAKOUMA | Elephants, buffalo and clouds of red-billed queleas crowd the waterholes in the dry season.
+TIBESTI | Volcanoes rise in the middle of the Sahara here, among them Emi Koussi, the desert's highest peak.
+# COMOROS
+KARTHALA | The island is built by Karthala, an active volcano, and its air carries cloves and ylang-ylang.
+MORONI | White mosque arcades stand beside a harbour of black lava rock and wooden boats.
+# CONGO
+BRAZZAVILLE | Sharply dressed sapeurs turn the streets into a catwalk, right across the river from Kinshasa.
+CONGO_RAPIDS | Below the calm of the Pool, the whole Congo River breaks into roaring rapids.
+ODZALA | Western lowland gorillas visit forest clearings rich in salty plants and soil.
+NIARI | Fertile red soils make this valley a farming heartland, with sugar cane around Nkayi.
+BATEKE | Rolling grassland on deep sand, where rivers rise clear in steep little valleys.
+POINTE_NOIRE | Pirogues land their fish on the beach while big ships call at the deepwater port nearby.
+# DJIBOUTI
+DJIBOUTI | A hot port city at the mouth of the Red Sea, where much of Ethiopia's trade comes ashore.
+LAKE_ASSAL | Far below sea level and much saltier than the ocean, the lake is ringed by a white crust of salt.
+# DR CONGO
+EQUATEUR | Swamp forest and dark rivers cover this land on the equator, and boats take the place of roads.
+KATANGA | Copper colours the history of this high savanna, studded with tall termite mounds.
+LUBUMBASHI | Jacaranda and flame trees line the avenues of this big copper city near the Zambian border.
+ITURI | The Ituri rainforest is home to the okapi, a shy relative of the giraffe with striped legs.
+MBUJI_MAYI | A city that grew up on diamonds, washed from the gravels of the surrounding Kasai.
+KANANGA | A town near the Lulua River, on the railway that links the Kasai with the copper country to the south.
+KASAI | Kuba weavers of this region make raffia cloth with intricate geometric patterns.
+KINSHASA | Congolese rumba fills the bars of this huge city on the banks of the river.
+MAYOMBE | Steep, misty forest hills near the coast, with banana and cassava plots on the slopes.
+KWILU | Women press red palm oil in this land of oil palms, savanna and river valleys.
+LUALABA | The upper Congo is called the Lualaba, and here it crosses a land rich in copper and cobalt.
+GOMA | Black lava rock is everywhere and serves as building stone for walls and houses.
+NYIRAGONGO | A steep volcano whose crater has held one of the rare lava lakes on Earth.
+BUKAVU | Green peninsulas reach into Lake Kivu like fingers, lined with old lakeside villas.
+KIVU | Deep water holds dissolved methane, which is now pumped up to make electricity.
+CONGO_BASIN | One of the great rainforests of the planet, where bonobos live only south of the big river.
+KISANGANI | Fishermen hang cone-shaped basket traps from wooden scaffolds across the roaring Wagenia rapids.
+# EGYPT
+ALEXANDRIA | A long seafront curves past the new library, which recalls the famous one of antiquity.
+ABU_SIMBEL | The colossal temples were cut into blocks and moved uphill to save them from a rising lake.
+CAIRO | Old minarets, crowded markets and coffee houses where backgammon pieces click late into the night.
+GIZA | The pyramids were built mostly of limestone quarried right here on the plateau.
+LUXOR | Temples line the east bank of the Nile; royal tombs hide in the dry valleys of the west.
+SIWA | Dates and olives grow around salty lakes, and houses were once built of salt-rich mud.
+NILE_VALLEY | A narrow ribbon of green fields between two deserts, watered by canals drawn from the river.
+WHITE_DESERT | Wind has whittled the white chalk into giant mushrooms and other odd shapes.
+SINAI | Pilgrims and hikers climb by night to see the sun rise over the bare granite peaks.
+NILE_DELTA | The river splits into branches here, watering flat fields of cotton, rice and vegetables.
+# EQUATORIAL GUINEA
+BIOKO | A volcanic island where monkeys live in the forest and sea turtles nest on black beaches.
+MALABO | Spanish-era buildings and a cathedral stand beside a harbour set in an old volcanic crater.
+# ERITREA
+ASMARA | Italian modernist buildings from the 1930s line streets where people still linger over espresso.
+ERITREAN_HIGHLANDS | Hairpin bends climb from the hot Red Sea lowlands to cool highlands over two thousand metres up.
+DENKALIA | A long, hot shore of black volcanic rock and sand, where Afar people fish and herd.
+# ESWATINI
+EZULWINI | The name means place of heaven, and the royal reed dance is held in this green valley.
+HLANE | Rhinos, elephants and lions roam this bush, and its name means wilderness in siSwati.
+MBABANE | A small capital perched among the cool, rocky hills of the highveld.
+# ETHIOPIA
+ADDIS_ABABA | High in the hills, coffee is roasted by hand and poured in a slow, fragrant ceremony.
+DANAKIL | Salt slabs are cut by hand on these scorching flats and carried off by camel caravans.
+ETHIOPIAN_HIGHLANDS | Farmers grow tiny-seeded teff here, the grain behind the spongy flatbread injera.
+LALIBELA | Churches were carved downward out of solid rock, their roofs level with the ground.
+SIMIEN | Gelada monkeys graze grass like cattle on the edge of sheer cliffs.
+LAKE_TANA | Island monasteries keep painted churches, and fishermen paddle boats made of papyrus.
+HARAR | Inside the old walls are many small mosques and alleys, and some men feed hyenas at night.
+SIDAMA | Coffee grows in gardens shaded by taller trees, along with enset, the false banana.
+OMO_VALLEY | Many peoples with their own languages live along the Omo, farming its banks and herding.
+TIGRAY | Ancient churches are hewn into sandstone cliffs, some reached only by a steep climb.
+ARSI | Wheat and barley ripple over these highlands, home ground of many great distance runners.
+BALE_MOUNTAINS | The rare Ethiopian wolf hunts giant mole rats on the high, windswept moorland.
+OGADEN | Somali herders move camels and goats across wide, dry plains in search of rain.
+KAFFA | Wild Arabica coffee still grows under the trees in these misty forests.
+# GABON
+LIBREVILLE | Freed captives gave the city its name, which means free town in French.
+OGOOUE | A broad river winds through rainforest, and pirogues link villages that roads barely reach.
+LOPE | Patches of savanna inside the rainforest, where mandrills gather in huge troops.
+LOANGO | Elephants and buffalo stroll onto the beach, and hippos have been seen swimming in the surf.
+WOLEU_NTEM | Cocoa and plantains grow in forest clearings in this northern province near Cameroon.
+# GAMBIA
+BANJUL | The small capital sits on an island where the Gambia River meets the Atlantic.
+GAMBIA_RIVER | Mangroves line the lower river, while hippos and chimpanzees live further upstream.
+# GHANA
+ACCRA | Painted fantasy coffins shaped like fish, cars or cocoa pods are a craft of this coast.
+GOLD_COAST | Old seaside forts look over beaches where crews haul in long fishing nets by hand.
+KUMASI | Seat of the Asante kings, with a huge open market sprawling across the city centre.
+MOLE | Elephants wander close to the waterholes below the escarpment of this savanna park.
+NORTHERN_GHANA | Women weave sturdy straw baskets in bright patterns around Bolgatanga.
+ASHANTI | Kente cloth is woven here in narrow strips, sewn together into bold patterned wraps.
+VOLTA | A huge artificial lake stretches north, and green hills hide the Wli waterfall.
+# GUINEA
+MARITIME_GUINEA | Farmers grow rice in cleared mangrove swamps and boil salt along the muddy coast.
+CONAKRY | The city stretches along a narrow peninsula, with the Los Islands just offshore.
+UPPER_GUINEA | Open savanna along the upper Niger, where Malinke griots sing family histories.
+FOUTA_DJALLON | Green plateaus and waterfalls; the Gambia, Senegal and Niger rivers all rise in Guinea's heights.
+GUINEA_FOREST | Forested mountains in the southeast, where coffee, cacao and oil palms grow in the damp heat.
+# GUINEA-BISSAU
+BIJAGOS | On these islands some hippos swim in salt water, and women hold a strong place in village life.
+BISSAU | Cashew orchards surround a low, leafy capital with faded Portuguese-era houses.
+# IRAN
+ZAGROS | Nomads walk their flocks over these folded mountains between winter and summer pastures.
+TABRIZ | A vast brick bazaar with domed halls, long a centre of carpet trading.
+PERSEPOLIS | Stone stairways carved with rows of gift bearers lead up to the ancient Persian halls.
+SHIRAZ | Poets Hafez and Saadi rest in gardens here, where people still recite their verses.
+GILAN | Yellow houses are stacked up the slope, so one roof serves as the street above.
+GILAN_HILLS | Tea bushes and rice paddies thrive on the rainy slopes beside the Caspian Sea.
+GOLESTAN | Forested hills give way to steppe, where Turkmen families are known for horses and carpets.
+MINAB | Date palms and mango groves grow near the Strait of Hormuz; women wear embroidered face masks.
+QESHM | Canyons, salt caves and mangrove forests share this long island in the Persian Gulf.
+ISFAHAN | Blue-tiled domes ring a huge square, and old arched bridges span the Zayandeh River.
+LUT_DESERT | Wind has carved long ridges called yardangs; the ground here gets fiercely hot.
+KERMANSHAH | At Bisotun, a king's victory and his words in three languages are carved high on a cliff.
+AHVAZ | Bridges cross the Karun River in a city where summers are among the hottest anywhere.
+KHUZESTAN | Sugar cane and date palms grow on this river plain, home of the ancient Elamites.
+URAMAN | Kurdish villages climb so steeply that rooftops serve as courtyards for the houses above.
+LORESTAN | Oak woods and waterfalls fill these mountains, famed for ancient bronzes found in graves.
+QOM | A golden dome marks the shrine; a local sweet called sohan is made with saffron and wheat sprouts.
+MASHHAD | Pilgrims flow to the great golden-domed shrine, in a province famous for its saffron.
+SISTAN | A fierce summer wind blows for months here, and old windmills were built to catch it.
+TEHRAN | The snowy Alborz rises just above the city, with ski slopes within easy reach.
+YAZD | Tall windcatchers pull breezes into mud-brick houses, and underground channels bring water.
+# IRAQ
+EUPHRATES_PALMS | Date groves line the Euphrates, where old wooden waterwheels once lifted water to the fields.
+WESTERN_DESERT_IRAQ | A wide stony desert of dry wadis, where herders follow the spring grass.
+BAGHDAD | Carp split open and roasted beside an open fire, called masgouf, is a riverside favourite.
+BASRA | Canals thread the city near the Shatt al-Arab, once shaded by vast groves of date palms.
+MESOPOTAMIA | Marsh people build arched guesthouses entirely from giant reeds, and herd water buffalo.
+ERBIL | An ancient citadel sits on a high mound with the modern city spreading in rings around it.
+KARBALA | Twin golden-domed shrines draw millions, and food is offered freely to walkers on the road.
+KIRKUK | A city of many languages, with an old citadel above the Khasa River and oil fields around.
+NAJAF | A golden dome rises over the shrine, beside one of the largest cemeteries on Earth.
+MOSUL | Muslin cloth takes its name from this city on the Tigris.
+NINEVEH_PLAIN | Wheat and barley fields surround old villages, and mounds mark ancient Assyrian towns.
+IRAQI_KURDISTAN | Deep gorges and waterfalls cut these mountains, where families picnic when spring turns green.
+# ISRAEL
+JERUSALEM | Pale limestone glows across the hills, and the Old City's lanes are worn smooth by centuries.
+NEGEV | Ancient terraces and cisterns show how farmers once caught scarce rain in this desert.
+TEL_AVIV | Hundreds of white Bauhaus buildings stand a few streets back from a long sandy beach.
+# IVORY COAST
+ABIDJAN | Lagoon bridges link the districts, and attieke, made from cassava, is served everywhere.
+TAI | In this old rainforest, chimpanzees crack nuts using stones and wooden hammers.
+BAOULE | Baoule carvers make refined wooden masks, and yams are celebrated at harvest time.
+COCOA_BELT | Small farms under forest trees supply a large share of the world's cocoa.
+LAGOON_COAST | Old colonial-era houses stand between the lagoon and the surf at Grand-Bassam.
+SENOUFO | Korhogo cloth is painted by hand with animals and figures in earthy dyes.
+MAN_MOUNTAINS | Rounded peaks and forest, with bridges of vines and dancers on tall stilts.
+YAMOUSSOUKRO | A giant domed basilica rises from the savanna, rivalling St Peter's in size.
+# JORDAN
+AMMAN | White stone houses cover many hills, with a Roman theatre right in the middle of downtown.
+DANA | A stone village overlooks a canyon where the land drops from cool highlands to desert.
+DEAD_SEA | The shore lies over 400 metres below sea level, and bathers float like corks.
+IRBID | A lively university city in the north, with olive groves and grain fields around it.
+WADI_RUM | Red sand and towering sandstone mountains, where Bedouin guides brew sweet tea over fires.
+AJLOUN | Oak woods and olive groves cover the hills below an old hilltop castle.
+# KENYA
+SAVANNA | Flat-topped acacias stand over long grass that turns gold in the dry season.
+AMBOSELI | Elephants wade through swamps fed by water from Kilimanjaro, which towers to the south.
+KERICHO | Neat carpets of tea cover the rolling hills, watered by frequent afternoon rain.
+KILIFI_COAST | Coconut palms and cashew trees back white beaches, and a deep creek cuts inland.
+LAMU | Donkeys and boats do the carrying in the narrow lanes of this old Swahili town.
+TURKANA | A jade-green lake in dry country, where fishermen and herders share the windy shores.
+MOMBASA | Huge arches shaped like elephant tusks span a main avenue of this old island port.
+NAIROBI | Giraffes and rhinos graze in a national park with city towers on the skyline.
+LAKE_NAKURU | Flamingos, pelicans and rhinos share this soda lake and its shores.
+NAIVASHA | Hippos grunt in the freshwater lake, and flower farms line its shores.
+MAASAI_MARA | Vast herds of wildebeest cross the river here as they follow the rains.
+MOUNT_KENYA | Jagged remains of an ancient volcano carry small glaciers almost on the equator.
+SAMBURU | Reticulated giraffes and Grevy's zebras roam the dry bush along the Ewaso Ng'iro River.
+TSAVO | Elephants here often look brick red from dusting themselves with the soil.
+# KUWAIT
+JAL_AZ_ZOR | A low escarpment above Kuwait Bay, where wild flowers appear after winter rains.
+KUWAIT_CITY | Tall towers topped with blue-green spheres store water and mark the skyline.
+# LEBANON
+BEIRUT | A seaside promenade where people stroll, fish and drink coffee beside the Mediterranean.
+CEDARS | Ancient cedars, the tree on the flag, survive in groves high on the snowy mountains.
+BEKAA | Vineyards and vegetable fields fill a high valley between two mountain ranges.
+# LESOTHO
+MASERU | Many people wrap up in thick woollen blankets, worn with pride in this mountain kingdom.
+SANI_PASS | A steep track of tight bends climbs into the Lesotho mountains, where snow can fall in winter.
+# LIBERIA
+LIBERIAN_COAST | Surfers ride long waves beside a fishing town set between the ocean and Lake Piso.
+MONROVIA | The capital was named after James Monroe, a president of the United States.
+# LIBYA
+GREEN_MOUNTAIN | Rain off the sea keeps these hills green, with juniper woods, orchards and honey.
+ACACUS | Dark rock spires rise from the sand, sheltering prehistoric paintings of animals and people.
+LEPTIS_MAGNA | Arches, baths and a theatre of a great Roman city stand right by the sea.
+GHADAMES | In the old town covered lanes stay cool, while women once moved across the rooftops.
+JEBEL_NAFUSA | Berber villages keep hilltop granaries with rows of small chambers for grain and oil.
+FEZZAN | Palm oases and salt-edged lakes lie hidden among huge dunes.
+TRIPOLI | A Roman triumphal arch still stands at the edge of the old walled city by the harbour.
+# MADAGASCAR
+ANDASIBE | At dawn the eerie songs of the indri, the largest living lemur, echo through the forest.
+ANTANANARIVO | Tall brick houses climb steep hills, and rice paddies reach right into the city.
+ANDROY | Spiny octopus trees and thorny thickets grow here, where sifakas leap between the spines.
+PANGALANES | Lakes and channels run behind the beach, joined into a long waterway for boats.
+NOSY_BE | The air smells of ylang-ylang, distilled on this island for perfume.
+BETSILEO | Skilled farmers here carve rice terraces into the hillsides.
+ISALO | Sandstone massifs, deep canyons and palm-lined pools, watched over by ring-tailed lemurs.
+TSINGY | Rain has sharpened the limestone into a forest of grey blades that lemurs cross with ease.
+BAOBAB_AVENUE | Giant baobabs line a dirt road, their thick trunks glowing orange at sunset.
+VANILLA_COAST | Each vanilla flower here is pollinated by hand, one at a time.
+ANTSIRABE | In the highland town of Antsirabe, bright rickshaws called pousse-pousse fill the streets.
+# MALAWI
+LAKE_MALAWI | Hundreds of kinds of bright cichlid fish live here, many found nowhere else.
+LILONGWE | Green spaces and patches of woodland separate the districts of this spread-out capital.
+LIWONDE | Hippos and elephants crowd the Shire River, watched by fish eagles from the palms.
+MULANJE | A great granite massif rises from the tea estates, often wrapped in cloud.
+# MALI
+BAMAKO | Kora and guitar music spill out on the banks of the Niger in this fast-growing capital.
+DOGON | Villages cling to the foot of a long cliff, with granaries under pointed thatched caps.
+KAYES | Hot, rocky country on the Senegal River, known as one of the warmest corners of Africa.
+IFOGHAS | Rounded granite hills in the Sahara, where Tuareg herders find pasture in the valleys.
+DJENNE | Each year the townspeople replaster the great mud mosque together in a festive day.
+INNER_NIGER_DELTA | The river floods into a huge inland wetland, feeding fish, rice and cattle pastures.
+SIKASSO | One of the greenest corners of the country, with mangoes, cotton and maize.
+SAHEL | Slabs of salt cut at desert mines far to the north have been traded through Timbuktu for centuries.
+# MAURITANIA
+ADRAR | Old caravan towns of stone, such as Chinguetti, guard libraries of handwritten books.
+RICHAT | Rings of rock many kilometres wide, shaped by erosion of an uplifted dome.
+BANC_D_ARGUIN | Imraguen fishermen work with sailing boats here, among millions of wading birds.
+NOUAKCHOTT | On the beach, crews drag brightly painted pirogues ashore with the day's catch.
+TAGANT | A rocky plateau where a few crocodiles survive in desert pools such as Matmata.
+# MAURITIUS
+BLACK_RIVER_GORGES | Rare pink pigeons and green parakeets hang on in these forested ravines.
+CHAMAREL | Bare dunes of earth show bands of red, brown, violet and more that rain never blends.
+PORT_LOUIS | Dholl puri, a thin flatbread filled with split peas, is a favourite street snack here.
+# MOROCCO
+CASABLANCA | A vast seaside mosque raises one of the tallest minarets in the world above the Atlantic.
+RIF | Steep green mountains where women at market wear striped skirts and wide straw hats.
+HIGH_ATLAS | Earthen Berber villages share the colour of the slopes, above walnut trees and barley terraces.
+SAHARA_DUNES | At Merzouga the orange sand piles into tall dunes that shift with the wind.
+FEZ | Leather is still dyed by hand in round stone vats in the old tanneries.
+MIDDLE_ATLAS | Barbary macaques live in the cedar forests, and winter brings snow.
+ESSAOUIRA | Trade winds buffet the white walls and blue boats; Gnaoua musicians play here.
+MARRAKECH | At dusk the main square fills with storytellers, musicians and food stalls.
+RABAT | An unfinished minaret from a mosque that was never completed stands over rows of columns.
+AGADIR | A long sheltered bay with a sandy beach, and a busy fishing port full of sardines.
+CHEFCHAOUEN | Walls, steps and doorways are washed in shades of blue.
+TANGIER | Across a narrow strait you can see the coast of Spain from this old port city.
+SOUSS | Argan trees grow here; women crack the hard nuts to press their oil.
+DRAA_VALLEY | Mud-brick kasbahs rise among date palms along a long river valley leading to the desert.
+# MOZAMBIQUE
+QUIRIMBAS | Dhows sail between coral islands, and mangroves fringe the quiet channels.
+LIMPOPO_VALLEY | Irrigated fields line the lower river, a welcome strip of green in dry country.
+BAZARUTO | Sandy islands with tall dunes; dugongs still graze the seagrass beds around them.
+MAPUTO | Jacaranda avenues, grilled prawns and marrabenta music by the bay.
+ILHA_DE_MOCAMBIQUE | A tiny coral island of stone houses, where women wear white face paste from a root.
+NIASSA | A wild expanse of miombo woodland with granite domes, elephants and African wild dogs.
+GORONGOSA | A park at the southern end of the Rift Valley, where wildlife is making a strong comeback.
+SOFALA | Gold from the inland kingdoms once left by dhow from this coast.
+TETE | Fat baobabs dot the hot valley, and a suspension bridge crosses the Zambezi.
+GURUE | Tea gardens spread like green velvet below the peaks of Mount Namuli.
+# NAMIBIA
+DAMARALAND | Red granite hills, ancient rock engravings and elephants adapted to desert life.
+NAMIB | Some of the tallest dunes on Earth glow rusty red at Sossusvlei.
+FISH_RIVER | A huge winding gorge cuts through bare rock, with only pools left in the dry season.
+WINDHOEK | German-style gabled buildings sit among the hills of this highland capital.
+KAOKOLAND | Himba herders live here, and many women colour their skin and hair with red ochre.
+SKELETON_COAST | Cold sea fog rolls over dunes where shipwrecks and whale bones lie.
+ETOSHA | A blinding white salt pan, ringed by waterholes where animals queue to drink.
+CAPRIVI | A narrow green strip of rivers and wetlands, reaching east toward the Zambezi.
+# NIGER
+AGADEZ | A tall mud-brick minaret bristling with wooden beams has guided caravans for centuries.
+AIR_MOUNTAINS | Volcanic and granite peaks hold green valleys where Tuareg gardeners water from wells.
+TENERE | Sand sea and gravel plain; camel caravans have long crossed it carrying salt from Bilma.
+NIAMEY | The capital spreads along both banks of the broad Niger, where long pirogues ply the water.
+ADER | Onions are a proud crop, grown in the irrigated valleys cut into these dry plateaus.
+NIGER_RIVER | Rice paddies and vegetable gardens line the banks, and herds of giraffes roam not far away.
+DAMAGARAM | Around Zinder, huge granite boulders sit among Hausa houses with raised relief patterns.
+# NIGERIA
+ABA | Workshops here stitch shoes, bags and clothes that are traded across West Africa.
+ONITSHA | A giant market beside the Niger draws traders from far and wide.
+YANKARI | Elephants and baboons share the savanna with warm, crystal-clear springs.
+NIGER_DELTA | Countless creeks wind through mangroves, and canoes are the way to get about.
+BENUE | Yams pile high at the markets in this river valley, often called a food basket of Nigeria.
+BORNO | Kanuri people here carry on the heritage of the old Kanem-Bornu empire.
+MAIDUGURI | Kanuri embroiderers stitch caps by hand, taking great care over each pattern.
+OBUDU | A winding road climbs to cool grassy heights where cattle graze above the rainforest.
+BENIN_CITY | Guilds of craftsmen still cast bronze by the lost-wax method, as for the royal court.
+ENUGU | Coal mining gave birth to this city at the foot of green escarpment hills.
+ABUJA | A planned capital, watched over by the great granite dome of Aso Rock.
+ZUMA_ROCK | A huge grey monolith rises beside the highway, streaked so that some see a face.
+IGBOLAND | The new yam festival opens the harvest with feasting, masquerades and drums.
+KADUNA | A river gives the city its name, a word often linked with crocodiles.
+ZARIA | Emirate horsemen in flowing robes ride in colourful Durbar parades.
+KANO | Cloth has been dyed deep blue in indigo pits here for centuries.
+HAUSALAND | Walls decorated with raised geometric patterns front many houses in Hausa towns.
+ILORIN | Women potters shape and fire clay pots at the Dada workshop, a long-standing craft.
+LAGOS | Long bridges cross the lagoon, yellow buses jam the streets and Afrobeats pours out.
+YORUBALAND | Talking drums can imitate the rising and falling tones of the Yoruba language.
+IBADAN | A sea of rusty tin roofs rolls over the hills of this great Yoruba city.
+JOS | A cool climate brings strawberries and potatoes to the markets of this highland town.
+JOS_PLATEAU | Piles of granite boulders and old tin workings mark this high, breezy land.
+PORT_HARCOURT | Called the garden city, it sits among the creeks of the delta.
+SOKOTO | Fine red goatskin leather from this region was long sold north as Morocco leather.
+MAMBILLA | Tea and herds of cattle thrive on Nigeria's cool, misty roof.
+# OMAN
+HAJAR_MOUNTAINS | Falaj channels carry water to terraced gardens of roses and pomegranates.
+BATINAH | A long coastal plain of date gardens and fishing boats between mountains and sea.
+MUSANDAM | Steep limestone cliffs plunge into fjord-like inlets, where dolphins follow the dhows.
+MUSCAT | Whitewashed houses and old forts are squeezed between dark rocky hills and the sea.
+DHOFAR | The summer monsoon turns these hills green, and frankincense trees grow in the dry valleys.
+WAHIBA_SANDS | Long ridges of orange dunes, where Bedouin families keep camels.
+# PALESTINE
+BETHLEHEM | Terraced olive groves cover the hills, and craftsmen carve olive wood.
+GAZA | A Mediterranean shore where fishing boats go out and cooks love dill and green chillies.
+RAMALLAH | A hill town of pale stone, where the local ice cream is famously stretchy and chewy.
+# QATAR
+DOHA | Wooden dhows bob along the Corniche, facing a skyline of glass towers.
+KHOR_AL_ADAID | An inlet of the sea reaches deep among tall sand dunes.
+# RWANDA
+AKAGERA | Lakes and swamps along the eastern border shelter hippos, giraffes and rhinos.
+KIGALI | Spread across ridges and valleys, a tidy city where motorcycle taxis zip about.
+RWANDA_HILLS | Farmers terrace almost every slope with bananas, beans and tea.
+# SAO TOME AND PRINCIPE
+PICO_CAO_GRANDE | A needle of volcanic rock shoots out of the rainforest like a giant finger.
+SAO_TOME | Old cocoa plantation houses stand amid lush forest on this volcanic island.
+# SAUDI ARABIA
+ASIR | Juniper forests and stone towers crown misty mountains where baboons beg by the road.
+KHAMIS_MUSHAIT | The name recalls the Thursday market that drew traders to this highland town.
+AL_AHSA | Springs and wells water a huge oasis of date palms, with caves in pale rock nearby.
+DAMMAM | A Gulf port city whose growth followed the discovery of oil in the region.
+EMPTY_QUARTER | Dunes as high as hills stretch on and on, the largest unbroken sea of sand on Earth.
+HOFUF | Khalas dates from these gardens are prized, and the old market hides under arches.
+HAIL | Between granite ranges, a city proud of Hatim, a poet legendary for his generosity.
+FARASAN | Gazelles roam these coral islands, where an annual fish run is celebrated.
+HEJAZ | Rugged mountains run along the Red Sea, with terraced orchards and roses around Taif.
+JEDDAH | Sculptures line the seafront, and a fountain shoots salt water high into the air.
+MECCA | Pilgrims from every corner of the world gather here, the men wrapped in two plain white cloths.
+ALULA | Nabataean tombs are carved into golden sandstone outcrops above a palm oasis.
+MEDINA | Date palm groves surround the city, and its ajwa dates are especially cherished.
+NAJD | The central plateau of mud-brick towns, date farms and wheat fields drawn from deep wells.
+RIYADH | A tower with a great opening at its top rises over this fast-growing desert capital.
+TABUK | Farms watered from deep underground grow fruit and even flowers in the northern desert.
+# SENEGAL
+DAKAR | Mbalax, driven by quick sabar drumming, is the sound of this city on its Atlantic cape.
+NIOKOLO_KOBA | The Gambia River winds through this savanna park of antelopes, baboons and hippos.
+PINK_LAKE | Salt rakers stand chest deep in water that algae can tint pink.
+TOUBA | A great mosque with tall minarets rises at the heart of this holy city.
+SALOUM | Mangrove channels and islands built partly from heaps of shells over many centuries.
+FERLO | Fulani herders cross this dry bush from one borehole to the next.
+CASAMANCE | Rice fields, mangroves and tall kapok trees make the south the greenest part of the country.
+# SEYCHELLES
+SEYCHELLES | Huge smooth granite boulders frame the beaches, and giant tortoises amble about.
+VICTORIA | A small silver clock tower marks the centre of one of the world's smallest capitals.
+# SIERRA LEONE
+FREETOWN | Forested mountains tumble to the sea, and old wooden board houses still stand in town.
+OUTAMBA | Canoes glide past hippos on the Little Scarcies River, and chimpanzees live in the woods.
+# SOMALIA
+MOGADISHU | An old Indian Ocean trading port of whitewashed stone, where rice is often served with banana.
+BARI_COAST | Frankincense is tapped in the dry hills, while fishing boats work the cape of the Horn.
+JUBBA_VALLEY | Bananas, maize and sesame grow along one of Somalia's two great rivers.
+NUGAAL | A dry valley of camel and goat herders, who fall back on its wells in the dry season.
+LAAS_GEEL | Rock shelters hold bright ancient paintings of long-horned cattle.
+# SOUTH AFRICA
+GQEBERHA | A windy port city on Algoa Bay, with dolphins often seen offshore.
+WILD_COAST | Green hills dotted with round thatched houses drop to rocky bays and river mouths.
+BLOEMFONTEIN | Called the city of roses, it sits out on the wide central plains.
+GOLDEN_GATE_HIGHLANDS | Evening sun sets the yellow and orange sandstone cliffs aglow.
+MAIZE_TRIANGLE | Maize fields reach the horizon, broken by tall silos and lonely farmsteads.
+JOHANNESBURG | Gold built this city, and its old mine dumps still rise between the suburbs.
+PRETORIA | In spring the jacaranda trees turn whole streets purple.
+DRAKENSBERG | A great basalt wall of peaks, with thousands of San rock paintings in its shelters.
+DURBAN | Bunny chow is a hollowed loaf of bread filled with curry, born in this warm port.
+HLUHLUWE | Rolling hills where conservationists helped bring the white rhino back from the brink.
+ZULULAND | Zulu women make fine beadwork, and cane fields cover many of the hills.
+LIMPOPO | Baobabs, mopane bush and fruit farms spread toward the great river in the north.
+BLYDE_RIVER_CANYON | Three round, grass-topped rock towers look like huge huts above a deep green canyon.
+KRUGER | Lions, leopards, elephants, rhinos and buffalo all live in this long savanna park.
+SUN_CITY | An ancient volcano left rings of hills, now home to rhinos, elephants and lions.
+KGALAGADI | Black-maned lions stroll the dry riverbeds between red dunes.
+NAMAQUALAND | After winter rains the dry land bursts into carpets of orange daisies.
+CAPE_PENINSULA | Penguins waddle on the beach at Boulders, and baboons roam near Cape Point.
+CAPE_TOWN | A flat mountain stands behind the city, often draped in a tablecloth of cloud.
+CAPE_WINELANDS | White gabled Cape Dutch farmhouses sit among vineyards below jagged peaks.
+CHAPMANS_PEAK | The road is cut into the cliff, curving high above the Atlantic surf.
+GARDEN_ROUTE | Lagoons, ancient yellowwood forests and beaches between the mountains and the sea.
+KAROO | Windpumps turn over this wide, dry land of sheep farms and flat-topped hills.
+# SOUTH SUDAN
+JUBA | A fast-growing capital on the White Nile, where motorcycle taxis are everywhere.
+SUDD | One of the world's largest swamps, choked with papyrus and home to the odd shoebill stork.
+BAHR_EL_GHAZAL | Dinka herders prize their long-horned cattle and sing songs in their honour.
+EQUATORIA | Green, rainy country where mangoes, cassava and teak grow well.
+# SUDAN
+JEBEL_MARRA | An old volcano with crater lakes, cool enough for oranges high above the dry plains.
+NUBIA | Along the Nile, houses have painted gateways and courtyards in the shade of date palms.
+KASSALA | Smooth granite domes of the Taka Mountains tower over fruit gardens and markets.
+KHARTOUM | The Blue Nile and the White Nile meet here and flow on north as one river.
+KORDOFAN | Farmers tap acacia trees for gum arabic on the sandy plains.
+RED_SEA_HILLS | Beja herders, famous for their coffee, move with camels through these rugged hills.
+MEROE | Scores of small, steep pyramids of Kushite royals stand among the sand dunes.
+GEZIRA | Canals water a vast flat plain between the two Niles, much of it sown with cotton.
+# SYRIA
+ALEPPO | Bars of soap made from olive and laurel oil are stacked here to dry and mellow.
+DAMASCUS | Courtyard houses hide fountains and lemon trees behind plain walls in the old city.
+PALMYRA | Stone colonnades of a caravan city stand beside a palm oasis in the desert.
+HAURAN | Black basalt builds the villages here, amid rolling fields of wheat.
+JAZIRA | Broad wheat and cotton plains between the Euphrates and the Tigris, dotted with old mounds.
+SYRIAN_COAST_MOUNTAINS | Green slopes of olives, citrus and tobacco rise behind the Mediterranean shore.
+# TANZANIA
+ARUSHA | Safaris set out from this leafy town below the cone of Mount Meru.
+NGORONGORO | A collapsed volcano forms a huge bowl where Maasai cattle and wild animals share the highlands.
+KAGERA | Haya farmers grow coffee in the shade of their banana gardens near Lake Victoria.
+DAR_ES_SALAAM | The name is often read as haven of peace; dhows and ferries still ply its harbour.
+DODOMA | Vineyards grow in the dry, rocky country around the capital.
+MAASAI_STEPPE | Maasai herders in red cloth walk their cattle across open plains.
+KILIMANJARO | Snow and ice crown a volcano that rises alone from the hot plains.
+KILWA_COAST | Coral-stone ruins of a Swahili trading city that grew rich on gold stand on an island.
+TARANGIRE | Huge baobabs and dry season elephant herds gather along the river.
+SERENGETI | Wildebeest and zebra circle the plains all year, following fresh grass.
+MBEYA_HIGHLANDS | Tea, coffee and bananas grow on cool volcanic slopes dotted with crater lakes.
+MWANZA | Giant granite boulders balance on each other along the shore of Lake Victoria.
+SUKUMALAND | Sukuma dance societies hold lively contests after harvest, some performing with snakes.
+USAMBARA | Wild African violets come from forests like these, above terraced vegetable plots.
+ZANZIBAR | Cloves scent the island, and Stone Town is famous for its carved wooden doors.
+# TOGO
+KOUTAMMAKOU | Batammariba tower houses of mud, with cone-roofed granaries, look like tiny fortresses.
+LOME | Women traders built great fortunes selling printed wax cloth in the central market.
+KPALIME | Coffee and cocoa farms cover green hills, and butterflies flit through the forest.
+# TUNISIA
+ICHKEUL | A lake and marsh below a lone mountain, a winter stop for flocks of migrating birds.
+SIDI_BOU_SAID | White walls and blue doors and window grilles line a clifftop village above the bay.
+TUNIS | The medina's covered souks group perfume sellers, hatmakers and other trades by lane.
+MATMATA | Homes are dug around sunken courtyards to stay cool below the ground.
+CAP_BON | Orange blossom is picked in spring here and distilled into scented water.
+SOUSSE | A walled medina with a fortress-like ribat looks over the harbour.
+CHOTT_EL_DJERID | A causeway crosses a glittering salt flat where mirages shimmer in summer.
+# UAE
+ABU_DHABI | A great white mosque with many domes, and mangroves right beside the city.
+DUBAI | Wooden abra boats still ferry people across the creek below the towers.
+HATTA | Bare brown mountains hold a turquoise reservoir where people paddle kayaks.
+# UGANDA
+BWINDI | Mountain gorillas live in this dense, steep forest, whose name is often said to mean a place of darkness.
+KAMPALA | A city of many hills, where boda boda motorcycle taxis weave through the traffic.
+MURCHISON | Here the Nile forces its way through a narrow rock cleft and thunders into the gorge below.
+QUEEN_ELIZABETH | Lions in the Ishasha sector like to nap up in fig trees.
+WEST_NILE | Cassava gardens and mango trees surround round thatched homes west of the Nile.
+KIGEZI | Terraced hills of potatoes and sorghum, with dugout canoes on Lake Bunyonyi.
+BUGANDA | Makers beat the bark of a fig tree into soft brown cloth, a craft of this kingdom.
+KARAMOJA | Karimojong herders live in ringed homesteads and count their wealth in cattle.
+# YEMEN
+ADEN | The old quarter called Crater lies inside an extinct volcano.
+TIHAMA | A hot Red Sea plain of palm groves, thatched huts and wide straw hats.
+HARAZ | Stone villages perch on summits above terraces where coffee grows.
+SANAA | Tall tower houses of brick have windows framed in white plaster like lacework.
+HADHRAMAUT | Shibam's mud-brick towers rise so close together they look like early skyscrapers.
+SOCOTRA | Dragon's blood trees, shaped like umbrellas, grow on this remote island.
+# ZAMBIA
+CHIPATA | Ngoni people here celebrate the first fruits at the Nc'wala ceremony, with warrior dances.
+SOUTH_LUANGWA | Walking safaris thrive here, past leopards' haunts and hippo-filled river bends.
+COPPERBELT | Towns here grew up around copper mines, amid miombo woodland.
+BANGWEULU | Shoebills stalk the floating vegetation, and black lechwe splash across the floodplains.
+LUSAKA | A high plateau capital with jacaranda-lined streets and busy open markets.
+BAROTSELAND | When the Zambezi floods, the Lozi king moves to higher ground by royal barge.
+NORTHERN_ZAMBIA | Bemba farmers long grew millet in the ashes of cut branches, a method called chitemene.
+TONGA_PLATEAU | Tonga families farm maize and keep cattle on this open southern plateau.
+ZAMBEZI | Victoria Falls throws up spray so high that locals call it the smoke that thunders.
+# ZIMBABWE
+HARARE | Jacarandas colour the avenues purple in spring, and balanced rocks sit nearby.
+EASTERN_HIGHLANDS | Misty mountains with tea estates, pine forests and waterfalls.
+KARIBA | Dead trees stand in the water of this huge dam lake, where fish eagles perch.
+MASHONALAND | Shona sculptors carve flowing figures from local serpentine stone.
+GREAT_ZIMBABWE | Curving granite walls built without mortar gave the country its name.
+MATOBO | Granite boulders stack into impossible towers, with rock paintings in the caves below.
+HWANGE | Pumped waterholes draw thousands of elephants through the dry months.

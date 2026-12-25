@@ -1,0 +1,581 @@
+# The travel guide: a sentence about each place in the Americas, the island states and Oceania (PLACE | SENTENCE, see data/README.txt).
+# ANTIGUA AND BARBUDA
+ENGLISH_HARBOUR | Yachts now moor beside the Georgian brick storehouses of an old naval dockyard.
+ST_JOHNS | Twin cathedral towers look down on a harbour town of painted houses and market stalls.
+# ARGENTINA
+PAMPAS | Gauchos here share mate from a single gourd, passed from hand to hand.
+BUENOS_AIRES | Tango grew up in the port quarters, where newcomers from many lands lived side by side.
+CATAMARCA | Wind has carved a whole field of pale pumice into ridges like frozen waves.
+CHACO_PROVINCE | Thorny dry forest, so dense it was named impenetrable, hides iron-hard quebracho trees.
+PATAGONIA | Welsh settlers came here by sea, and their villages still serve tea with rich black cake.
+CORDOBA | A block of Jesuit church, school and university buildings still stands in the old centre.
+CORDOBA_AR | Clear streams tumble between granite hills, and summer visitors bathe in the rock pools.
+CORRIENTES | Capybaras and caimans share a vast wetland where islands of plants float on the water.
+ENTRE_RIOS | The name means between rivers, and groves of oranges and mandarins grow by the water.
+FORMOSA | In the La Estrella wetland, vines wrap dead trunks into tall green shapes.
+HUMAHUACA | Layers of minerals stripe the hillsides red, ochre and violet above adobe villages.
+LA_PAMPA | Open woods of calden, a tree found almost only in central Argentina, dot the dry plain.
+TALAMPAYA | Tall red sandstone walls hold ancient rock carvings and the fossils of early reptiles.
+MENDOZA | Snowmelt from the Andes is led through channels to water rows of Malbec vines.
+MENDOZA_CITY | Open ditches run along the pavements to water the trees that shade almost every street.
+IGUAZU | Swifts dart straight through the curtain of water to nest on the wet rock behind.
+NEUQUEN | A snowy volcano cone rises over lakes and forests of spiky monkey puzzle trees.
+RIO_NEGRO | Chocolate makers line the main street beside a deep lake left by glaciers.
+RUTA_40 | The gravel road winds past giant cactus and adobe villages up to very high passes.
+SAN_JUAN_AR | Grey badlands shaped by wind yield bones of some of the earliest known dinosaurs.
+SAN_LUIS_AR | At Sierra de las Quijadas, red cliffs curve into a huge natural amphitheatre.
+PERITO_MORENO | Blocks of blue ice crack off the glacier front and boom into the lake below.
+SANTA_FE_AR | A tall stone monument by the Parana marks where the national flag was first raised.
+SANTIAGO_DEL_ESTERO | Dancers here clap and stamp to the chacarera, and many families still speak Quichua.
+LAPATAIA | National Route 3 ends at this quiet bay, far to the south of Buenos Aires.
+TIERRA_DEL_FUEGO | Ships bound for Antarctica load up here, between steep mountains and a cold channel.
+SAN_MIGUEL_DE_TUCUMAN | Independence was declared in a white house with twisted columns that visitors still enter.
+TUCUMAN | Lemon groves and sugar cane fill the green lowland below the misty mountain forests.
+# AUSTRALIA
+CANBERRA | The capital was planned from scratch, with its main avenues laid out around a lake.
+BLUE_MOUNTAINS | Fine oil droplets from eucalyptus leaves help give the distant ridges their blue haze.
+BROKEN_HILL | Film crews favour this old mining town, where stone ruins stand on bare red earth.
+HUNTER | Vineyards here are famous for a dry Semillon that improves for years in the bottle.
+KOSCIUSZKO | Snow gums twist in the wind, their bark streaked with cream, olive and red.
+RIVERINA | River water is channelled across the flat plain to grow rice, grapes and oranges.
+SYDNEY | The sail-like roofs of the Opera House are covered in pale ceramic tiles.
+ARNHEM_LAND | The didgeridoo comes from the north, and Yolngu people here call it yidaki.
+KAKADU | Rock paintings at Ubirr show fish so finely that their bones can be seen.
+RED_CENTRE | Iron in the sandstone rusts to red, and Uluru seems to change colour at sunset.
+BRISBANE | Old timber houses stand on stilts so that breezes can cool them from below.
+CANE_COAST | Little narrow-gauge trains haul the cut cane from the fields to the sugar mills.
+CAPE_YORK | Red dirt tracks lead past towering termite mounds and creek crossings.
+DAINTREE | Cassowaries roam an ancient rainforest that runs right down to the coral sea.
+DARLING_DOWNS | Deep black soil grows sunflowers, sorghum and cotton in broad stripes.
+SURFERS_PARADISE | Apartment towers line the sand while lifesavers in red and yellow watch the surf.
+ADELAIDE | A belt of parkland wraps all the way around the neat grid of the city centre.
+BAROSSA | Settlers from Silesia left behind Lutheran spires, smoked sausage and old Shiraz vines.
+FLINDERS | A ring of rugged peaks encloses Wilpena Pound like the walls of a giant bowl.
+NULLARBOR | The name is Latin for no trees, and the limestone below is riddled with caves.
+FREYCINET | Pink granite peaks stand above the curved white beach of Wineglass Bay.
+TASMANIA | Wombats graze the button grass below the jagged dolerite crest of the mountain.
+GIPPSLAND | Dairy cows graze lush green hills between tall forests and a chain of coastal lakes.
+GREAT_OCEAN_ROAD | Pounding surf has cut the limestone cliffs into tall stacks called the Twelve Apostles.
+MELBOURNE | Trams rattle past narrow laneways full of small coffee bars and painted walls.
+GOLDFIELDS | A very long pipeline still carries water from near Perth to the gold towns.
+KARIJINI | Deep gorges slice through banded rock rich in iron, with cool pools at the bottom.
+KIMBERLEY | Boab trees with swollen trunks stand beside rough river crossings.
+MARGARET_RIVER | Surf beaches, vineyards and limestone caves lie within a short drive of each other.
+PERTH | From Kings Park the view runs across the broad Swan River to the city towers.
+PILBARA | Some of the oldest rocks on Earth's surface lie bare among the red iron ranges.
+PINNACLES | Thousands of limestone pillars poke up from yellow sand near the sea.
+WHEATBELT | Endless grain fields surround Wave Rock, a granite face curled like a breaker.
+# BAHAMAS
+EXUMA | Pigs paddle out to meet the boats in the clear shallows of one small island.
+NASSAU | At Junkanoo, dancers in fringed paper costumes parade to goatskin drums and cowbells.
+# BARBADOS
+BATHSHEBA | Huge coral rock boulders sit in the Atlantic surf where board riders gather.
+BRIDGETOWN | Fishing boats and yachts tie up along the Careenage, right in the middle of town.
+# BELIZE
+BELMOPAN | The small inland capital has a National Assembly shaped to recall a Maya temple.
+BLUE_HOLE | Offshore, a near-perfect dark circle in the reef marks a flooded limestone cave.
+COCKSCOMB | This forest basin is a sanctuary for jaguars, which leave tracks on the muddy trails.
+# BOLIVIA
+SUCRE | Whitewashed walls and red tile roofs give the constitutional capital its pale glow.
+COCHABAMBA | A mild valley climate feeds big markets and a proud kitchen of hearty, piled-up plates.
+LA_PAZ | Cable cars glide over a steep bowl of houses, linking the city with the high plain.
+MADIDI | From snowy peaks to steaming lowlands, the park holds an astonishing variety of birds.
+YUNGAS | The old cliff road drops from cold passes into warm valleys of coca and fruit.
+ALTIPLANO | Llamas and alpacas graze a high, windy plain where farmers grow quinoa and potatoes.
+SALT_FLATS | After rain, a film of water turns the white salt into a mirror of the sky.
+CHIQUITOS | Carved wooden mission churches still ring with baroque music written centuries ago.
+SANTA_CRUZ_DE_LA_SIERRA | The warm lowland city spreads out in rings, one wide avenue inside the next.
+TARIJA | Vineyards grow high above sea level in a sunny southern valley with a gentle pace.
+# BRAZIL
+ACRE | Families here gather Brazil nuts and tap wild rubber trees in the standing forest.
+JUNGLE | Huge circles and squares dug into the ground long ago show up where forest was cleared.
+MACEIO | Sail rafts called jangadas carry bathers out to clear pools inside the reef.
+MARAGOGI | At low tide the reef offshore forms shallow natural pools full of small fish.
+AMAPA | The equator runs through the city of Macapa, marked by a tall sundial monument.
+AMAZON_RIVER | Riverboats are the buses here, with passengers sleeping in hammocks on open decks.
+MANAUS | A pink opera house with a tiled dome recalls the riches of the rubber boom.
+RECONCAVO | Around the great bay grow sugar cane and tobacco, and samba is danced in a circle.
+SALVADOR | Women in white fry bean fritters in palm oil on street corners of the old town.
+FORTALEZA | Fishermen sail narrow log-style rafts called jangadas right off the city beach.
+JERICOACOARA | At dusk people gather on the dunes to watch the sun sink into the sea.
+ESPIRITO_SANTO | A bare granite peak changes colour with the light, with a lizard-shaped rock on its side.
+VITORIA | Fish stew here is simmered in black clay pots made by local women.
+BRASILIA | Seen from above, the planned capital spreads its wings like an aeroplane.
+GOIANIA | A planned city of leafy parks, with Art Deco buildings from its early days.
+GOIAS | The poet Cora Coralina made sweets for a living in this cobbled colonial town.
+VEADEIROS | Waterfalls pour over very old rock that glitters with quartz crystals.
+LENCOIS | Rain fills the hollows between white dunes with clear blue lagoons.
+SAO_LUIS | Painted Portuguese tiles cover old house fronts to keep off damp and heat.
+CUIABA | An obelisk here marks what is held to be the very centre of South America.
+MATO_GROSSO | A slender waterfall called the Bride's Veil drops from red sandstone cliffs.
+PANTANAL | Each rainy season the plain floods, and then jabiru storks gather at shrinking pools.
+BELO_HORIZONTE | By the Pampulha lake stands a curving little church designed by Oscar Niemeyer.
+MINAS_COFFEE | Coffee bushes stripe the hills, and farm kitchens bake little cheese breads.
+OURO_PRETO | Steep cobbled lanes lead past baroque churches built on the wealth of gold mines.
+BELEM | At the Ver-o-Peso market, boats unload baskets of acai berries before dawn.
+MARAJO | Water buffalo wade the flooded fields, and police even ride them on patrol.
+TRANSAMAZONICA | The red earth road turns to dust in the dry months and deep mud in the rains.
+CABO_BRANCO | Near this pale cliff lies the easternmost tip of the mainland Americas.
+JOAO_PESSOA | Leafy streets and a forest reserve sit right in the city, not far from the beach.
+LONDRINA | The town's name nods to London, and its deep red soil once carried endless coffee.
+PARANA_PINES | Candelabra-shaped pines drop big seeds that people boil and eat in winter.
+VILA_VELHA | Buses here stop at glass tube stations where riders pay before they board.
+OLINDA | At carnival, giant puppets bob down the steep lanes between painted houses and churches.
+SERTAO | Cowboys wear head-to-toe leather to ride through the thorny scrub.
+CAPIVARA | Sandstone shelters here are covered in ancient red paintings of deer and dancing people.
+TERESINA | Two rivers, the Parnaiba and the Poti, meet in this very hot inland capital.
+RIO | A cable car swings up to Sugarloaf, a bare granite dome at the mouth of the bay.
+NATAL | Just down the coast, one old cashew tree has spread until it looks like a small forest.
+NATAL_DUNES | Buggy drivers on these dunes ask riders whether they want it with or without thrills.
+PAMPA_GAUCHO | Riders in wide trousers herd cattle and sip hot mate through a metal straw.
+PORTO_ALEGRE | People carry their mate flasks to the waterfront to watch the sun set over the Guaiba.
+SERRA_GAUCHA | Descendants of Italian settlers make wine and serve endless courses of pasta.
+RONDONIA | The river's name means wood, for the many trunks it carries along in flood.
+RORAIMA | A flat-topped mountain with sheer walls, where odd plants grow on the misty summit.
+FLORIANOPOLIS | Much of the city sits on an island, where women still make bobbin lace.
+RIO_DO_RASTRO | Tight hairpins climb a green mountain wall to a high lookout where coatis roam.
+SANTA_CATARINA | Half-timbered houses and apple strudel tell of German settlers in these valleys.
+CAMPINAS | Old coffee wealth gave way to universities and research labs.
+SANTOS | Brazil's coffee has long sailed from this port, beside a long garden along the beach.
+SAO_JOSE_DOS_CAMPOS | Aircraft are designed and built here, in a valley between two mountain ranges.
+SAO_PAULO | Red lanterns line the Liberdade district, heart of a large Japanese community.
+SAO_FRANCISCO_RIVER | Boats glide between red canyon walls where a dam has deepened the green water.
+JALAPAO | Artisans weave a grass that shines like gold, and sandy springs keep bathers afloat.
+# CANADA
+BANFF | Fine rock powder ground by glaciers turns the lakes a milky turquoise.
+CALGARY | Each summer the city puts on cowboy hats for the Stampede and its chuckwagon races.
+DRUMHELLER | Striped hills and mushroom-shaped rocks keep giving up dinosaur bones.
+EDMONTON | A long chain of parkland follows the river valley right through the city.
+ICEFIELDS | The road runs beneath hanging glaciers and past the edge of the Columbia Icefield.
+JASPER | Far from city glare, the night sky here is dark enough to show the Milky Way clearly.
+HAIDA_GWAII | Haida carvers still raise tall cedar poles on these misty islands.
+OKANAGAN | Orchards and vineyards line a long lake in one of the driest, sunniest corners of the west.
+SEA_TO_SKY | The road hugs a deep fjord and passes a huge granite wall that climbers love.
+VANCOUVER | A seawall path loops around a park of giant trees beside the downtown towers.
+MANITOBA_LAKES | White pelicans fish on broad shallow lakes left over from the Ice Age.
+HOPEWELL_ROCKS | Tides here rise so far that rocks you walk beneath can be paddled around hours later.
+NEW_BRUNSWICK | Long covered bridges span the rivers, and fiddlehead ferns are a spring treat.
+GROS_MORNE | In the Tablelands, rust-brown rock from deep inside the Earth lies bare at the surface.
+LABRADOR | Orange cloudberries, called bakeapples here, ripen on the boggy barrens.
+NEWFOUNDLAND | Fishing villages cling to rocky coves, and icebergs drift past in early summer.
+NORTHWEST_TERRITORIES | In winter, trucks drive on ice roads laid across frozen bays and rivers.
+SNOW | White Dall sheep pick their way along steep slopes above the treeless valleys.
+CABOT_TRAIL | Acadian fiddles and Scottish step dancing meet along this winding clifftop loop.
+NUNAVUT_TUNDRA | Polar bears wait on this shore for the sea to freeze so they can hunt seals.
+MUSKOKA | Bare pink granite, tall pines and wooden boathouses edge hundreds of lakes.
+NIAGARA | So much water goes over the brink that its spray rises like a cloud of its own.
+NIAGARA_WINE | Some grapes stay on the vine until they freeze, then are pressed into icewine.
+OTTAWA | In a cold winter the old canal becomes a long skating path through the city.
+TORONTO | Red streetcars run past neighbourhoods where well over a hundred languages are spoken.
+PEI_SHORE | Iron oxide tints the cliffs and beaches red, and potatoes love the same soil.
+CHARLEVOIX | The rolling hills here lie inside an ancient crater made by a meteorite.
+GASPE | Seabirds crowd an island near the great pierced rock that stands off Perce.
+MONTREAL | Curling iron staircases climb the fronts of brick houses straight to the upper floors.
+QUEBEC_CITY | Stone ramparts still circle the old town above a narrowing of the St. Lawrence.
+PRAIRIES | Tall grain elevators rise like lighthouses over fields of wheat and yellow canola.
+YUKON | The highway follows the route of gold seekers who headed north for the Klondike.
+# CHILE
+EASTER_ISLAND | Great stone figures on platforms gaze inland with their backs to the ocean.
+ATACAMA | Some spots see hardly any rain, and the clear sky draws astronomers from all over.
+LAUCA | Vicunas and flamingos live beside a high lake below a perfect snowy volcano.
+CARRETERA_AUSTRAL | Here the road breaks off at fjords, and drivers roll onto ferries to carry on.
+ELQUI | Grapes for pisco ripen on the valley floor under some of the clearest night skies.
+TARAPACA | A giant human figure was laid out on a desert hillside long ago and can still be seen.
+CHILOE | Wooden churches and houses on stilts stand by the water, and curanto steams under leaves.
+TORRES_DEL_PAINE | Three granite towers rise over blue lakes where guanacos graze in the wind.
+COLCHAGUA | Carmenere, a grape once thought lost in France, thrives in this warm valley.
+SANTIAGO_CL | The snowy wall of the Andes looms right behind the city's glass towers.
+CARACOLES | Trucks crawl up a stack of tight hairpin bends on the road to Argentina.
+VALPARAISO | Old funicular cars creak up hills covered in brightly painted houses and murals.
+ARAUCANIA | Mapuche cooks smoke chillies into merken, below forests and a smoking volcano.
+# COLOMBIA
+GUATAPE | House fronts wear raised, painted panels showing animals, crops and daily trades.
+MEDELLIN | Cable cars and long outdoor escalators carry people up to the hillside districts.
+BARRANQUILLA | Carnival fills the streets with cumbia, giant masks and hooded monocuco dancers.
+BOGOTA | On Sundays many main roads close to cars and fill with cyclists.
+CARTAGENA | Thick coral stone walls ring old lanes where bougainvillea spills from balconies.
+BOYACA | Farmers in wool ruanas grow potatoes and onions in a cool green patchwork.
+COLOMBIAN_LLANOS | Cowboys sing to calm their cattle, and harps drive the fast joropo dance.
+CHOCO | It rains enormously here, and humpback whales come close to shore to calve.
+LA_GUAJIRA | Wayuu women crochet bright shoulder bags in a land where desert meets sea.
+TAYRONA | Huge rounded boulders frame beaches where jungle slopes come down to the surf.
+CANO_CRISTALES | For part of the year a water plant turns the riverbed a vivid red.
+LAS_LAJAS | A neo-Gothic church stands on a tall stone bridge deep inside a river gorge.
+CUCUTA | Shady trees cool this hot border city, where chickpea pastries make a favourite snack.
+COCORA_VALLEY | Wax palms on thin pale trunks tower out of green pastures and drifting mist.
+BUCARAMANGA | A city of parks, where big toasted ants are sold as a crunchy treat.
+SANTANDER | The Chicamocha river has cut a huge dry canyon where goats pick among cactus.
+CALI | Salsa schools and dance halls keep feet moving here long into the warm night.
+# COSTA RICA
+CLOUD_FOREST | Hanging bridges lead through the mist among branches heavy with moss and orchids.
+CORCOVADO | Scarlet macaws screech overhead and tapirs doze in the mud near wild beaches.
+SAN_JOSE | Coffee wealth paid for an ornate National Theatre in the middle of the capital.
+GUANACASTE | Cattle rest under broad guanacaste trees, whose seed pods are curled like ears.
+# CUBA
+HAVANA | Lovingly patched cars from the middle of last century still cruise the seafront.
+VINALES | Round limestone hills rise from red fields where tobacco cures in thatched barns.
+ZAPATA | The bee hummingbird, barely bigger than its namesake, lives around these swamps.
+SIERRA_MAESTRA | Coffee grows on steep forested slopes below Cuba's highest mountain.
+VALLE_DE_LOS_INGENIOS | A tall tower still rises over the fields of old sugar estates.
+# DOMINICA
+BOILING_LAKE | A long muddy hike ends at a grey lake that bubbles and steams from volcanic heat.
+ROSEAU | On Saturdays the riverside market piles up dasheen, limes and spices from the hills.
+# DOMINICAN REPUBLIC
+LOS_HAITISES | Green limestone humps rise from the mangroves, some hiding caves with ancient rock drawings.
+PUNTA_CANA | Coconut palms lean over pale sand, sheltered by a long reef offshore.
+SANTO_DOMINGO | Coral stone buildings from early Spanish days line the lanes of the colonial quarter.
+SAMANA | In winter humpback whales gather in the bay to mate and raise their calves.
+CIBAO | Accordion, tambora drum and scraper drive the country merengue of this fertile valley.
+# ECUADOR
+VOLCANO_AVENUE | Two chains of peaks flank the highway, with the snowy cone of Cotopaxi among them.
+GALAPAGOS | Each island has its own creatures, from giant tortoises to swimming iguanas.
+GUAYAQUIL | Big green iguanas lounge in a downtown park, unbothered by passers-by.
+LOJA | This southern city calls itself the musical capital of Ecuador.
+ECUADOR_COAST | The so-called Panama hat is woven here in Ecuador from fine toquilla straw.
+ORIENTE | Dugout canoes ply brown rivers, and fine cacao grows in small forest gardens.
+YASUNI | Parrots flock to riverside banks to nibble the mineral-rich clay.
+QUITO | White colonial churches fill a high valley on the flank of the Pichincha volcano.
+# EL SALVADOR
+EL_IMPOSIBLE | The name recalls a gorge that was once deadly to cross with loaded mules.
+RUTA_DE_LAS_FLORES | Coffee blossom whitens the hills, and painted villages hold weekend food fairs.
+SAN_SALVADOR | Pupusas, thick corn cakes stuffed with cheese or beans, sizzle on griddles here.
+# FIJI
+BOUMA | Waterfalls tumble through village-run forest on the island of Taveuni.
+CORAL_COAST | Villagers cook feasts in the lovo, an earth oven lined with hot stones.
+SUVA | Bundles of dried kava root, ready to give as gifts, are stacked in the city market.
+VANUA_LEVU | Sugar cane fields surround Labasa, where curry and roti are everyday food.
+# FRENCH POLYNESIA
+BORA_BORA | The dark stump of an old volcano rises from a lagoon ringed by small islets.
+PAPEETE | When evening comes, food vans light up by the harbour and set out their stools.
+# GRENADA
+GRAND_ANSE | A long curve of pale sand faces the calm Caribbean just outside the capital.
+ST_GEORGES | Red roofs climb around a horseshoe harbour, and the air can smell of nutmeg.
+# GUATEMALA
+GUATEMALA_CITY | A huge outdoor relief map lets you see the whole country's mountains at a glance.
+MAYAN_JUNGLE | The roof combs of Maya temples poke above a canopy loud with howler monkeys.
+SEMUC_CHAMPEY | Turquoise pools sit on a natural limestone bridge while the river roars underneath.
+LAKE_ATITLAN | Three volcanoes watch over villages that each have their own woven dress.
+# GUYANA
+GEORGETOWN | A tall white wooden cathedral stands among timber houses and old drainage canals.
+KAIETEUR | A tea-brown river plunges in one great drop, and tiny golden frogs live nearby.
+DEMERARA | A long sea wall guards farmland that lies below the level of high tide.
+RUPUNUNI | Cattle ranches spread across a savanna where giant anteaters still wander.
+# HAITI
+CITADELLE | A vast stone fortress crowns a mountain peak, its cannons still in place.
+PORT_AU_PRINCE | Brightly painted tap-tap buses carry riders past steep hillsides of houses.
+ARTIBONITE | The country's longest river waters broad green rice fields in this valley.
+# HONDURAS
+COPAN | A stone stairway carved with Maya glyphs climbs among ruins where macaws fly.
+PICO_BONITO | A steep forested peak sends cold rivers tumbling down toward the Caribbean.
+SAN_PEDRO_SULA | Baleadas, soft flour tortillas folded over beans and cream, are a daily favourite.
+TEGUCIGALPA | The capital fills a mountain bowl, its houses climbing the slopes on every side.
+BAY_ISLANDS | Divers explore the reef, and many islanders speak English as well as Spanish.
+# JAMAICA
+JAMAICA | Pork and chicken smoke over pimento wood at jerk stands along the road.
+JOHN_CROW | Wet, tangled ridges here shelter Maroon heritage and a giant swallowtail butterfly.
+KINGSTON | Reggae grew up in the yards and small recording studios of this harbour city.
+COCKPIT_COUNTRY | Rain has eaten the limestone into a maze of steep round hills and deep hollows.
+# KIRIBATI
+KIRITIMATI | Clocks here run so far ahead that each new year arrives before almost anywhere else.
+TARAWA | Village life turns around the maneaba, a great open meeting house with a thatched roof.
+# MARSHALL ISLANDS
+JALUIT | A thin ring of low islets surrounds a lagoon many times larger than the land itself.
+MAJURO | Sailors here once mapped ocean swells with charts made of sticks and shells.
+# MEXICO
+AGUASCALIENTES | The name means hot waters, and each spring the San Marcos fair takes over the city.
+BAJA | Boojum trees stand in the desert like giant upside-down carrots.
+BAJA_SUR | A sea-carved rock arch marks the tip where the Gulf of California meets the Pacific.
+CAMPECHE | Old walls and bastions built against pirates surround rows of pastel houses.
+CHIAPAS | Boats cruise between sheer canyon walls while crocodiles sun on the banks.
+CHIHUAHUA | Mennonite farmers in this state make a mild, pale cheese loved all over Mexico.
+COPPER_CANYON | The Raramuri, famed long-distance runners, live among these deep ravines.
+COAHUILA | In the Cuatro Cienegas basin, clear desert pools hold creatures found nowhere else.
+SALTILLO | Weavers here make the brightly striped sarapes that carry the city's name.
+TORREON | Desert land turned green by river water supports cotton fields and many dairy herds.
+COLIMA | The restless cone often puffs ash and steam above the farmland.
+DURANGO | Dry hills and big skies have made this a favourite backdrop for western films.
+GUANAJUATO | Traffic dives through old tunnels beneath a town of tumbling coloured houses.
+LEON | Workshops here cut and stitch leather into a great share of Mexico's shoes.
+GUERRERO | Divers leap from the La Quebrada cliffs, timing each jump to meet an incoming wave.
+HIDALGO | Water spills down tall walls of many-sided basalt columns left by cooling lava.
+AGAVE_FIELDS | Blue agave grows in rows until its heart is ripe to be roasted for tequila.
+GUADALAJARA | Mariachi bands play, and pork sandwiches come drowned in spicy tomato sauce.
+MEXICO_CITY | Built on an old lake bed, the city has old churches that visibly lean.
+TEOTIHUACAN | Huge pyramids line a long avenue laid out many centuries before the Aztecs saw it.
+TOLUCA | Cooks in this high, cool city are proud of their green chorizo.
+MICHOACAN | On the lake, fishermen are famous for wide nets shaped like butterfly wings.
+MONARCH_FOREST | Every winter monarch butterflies from far north cover the fir trees in orange.
+MORELIA | Pink stone mansions and a long arched aqueduct line the old centre.
+CUERNAVACA | The mild climate earned it the nickname City of Eternal Spring.
+MORELOS | Jagged green cliffs tower over Tepoztlan, with a small temple perched on top.
+NAYARIT | Wixarika artists press tiny coloured beads into wax to make glowing patterns.
+MONTERREY | A mountain shaped like a saddle watches over the city, where roast kid is a treat.
+OAXACA | Mineral springs have built white stone cascades that look like frozen waterfalls.
+PUEBLA | A yellow church sits on a grassy hill that is really a huge ancient pyramid.
+QUERETARO | A long line of tall stone arches still strides across the city.
+CANCUN | Hotels line a thin strip of sand with a lagoon on one side and the sea on the other.
+RIVIERA_MAYA | A walled Maya town stands on a low cliff above turquoise sea.
+HUASTECA | Turquoise waterfalls tumble through jungle that also hides a surreal concrete garden.
+SAN_LUIS_POTOSI | Grand plazas and carved stone churches recall wealth from nearby mines.
+CULIACAN | Two rivers join in this warm farm city to form a third.
+SINALOA | Fields of tomatoes and chillies spread here, and brass banda music blares at parties.
+SONORA | Tall saguaro cacti raise their arms, and flour tortillas come wonderfully large and thin.
+TABASCO | Cacao grows in the wet shade of this land where the Olmecs carved giant stone heads.
+TAMAULIPAS | Small Kemp's ridley turtles crawl ashore on these beaches to lay their eggs.
+TLAXCALA | For the Huamantla fair, streets are covered in carpets of coloured sawdust and flowers.
+VERACRUZ | Couples dance the slow danzon in the evening square beside the port.
+MERIDA | Hammocks hang in homes here, as cool beds for warm nights.
+YUCATAN | Cenotes, round wells of clear water, open where the limestone roof has fallen in.
+MEXICAN_HIGHLANDS | A cable car swings over a pink stone city that grew rich on silver.
+# MICRONESIA
+NAN_MADOL | Islets built from long basalt columns are laced with canals beside Pohnpei.
+PALIKIR | The capital sits below green peaks on Pohnpei, one of the rainiest islands around.
+# NAURU
+NAURU | Phosphate digging left a field of grey limestone pinnacles across the island's middle.
+# NEW ZEALAND
+AUCKLAND | The city is dotted with small green volcanic cones and lies between two harbours.
+ROTORUA | Steam rises from parks and gutters, and the air smells faintly of sulphur.
+MARLBOROUGH | Sunny river flats grow Sauvignon Blanc grapes with a sharp, grassy tang.
+CANTERBURY_PLAINS | Braided rivers split into many channels across a patchwork of sheep and crop farms.
+MACKENZIE_BASIN | Lupins bloom by milky blue lakes, under skies kept dark for stargazing.
+TONGARIRO | Walkers cross steaming volcanic ground past lakes of vivid emerald green.
+NORTHLAND | Dozens of green islands are scattered across a sheltered bay where dolphins swim.
+CROWN_RANGE | Sharp switchbacks climb over golden tussock slopes between Wanaka and Queenstown.
+FIORDLAND | Heavy rain sends countless waterfalls down the walls of glacier-carved sounds.
+TARANAKI | A near-perfect volcanic cone rises from a ring of lush dairy pasture.
+ABEL_TASMAN | Kayaks slip past golden beaches and granite rocks where seals rest.
+HOBBITON | Round doors in grassy hillsides remain from a fantasy film set on a sheep farm.
+WELLINGTON | Gusts funnel through the strait and make this a famously windy capital.
+# NICARAGUA
+MANAGUA | The capital spreads beside a broad lake, with small crater lagoons among its streets.
+OMETEPE | An island in a great lake, shaped by two volcanoes joined by a low neck of land.
+MOSQUITO_COAST | Creole kitchens here cook rice, fish and bread with rich coconut milk.
+MATAGALPA | Coffee ripens in the shade on cool green mountain slopes around town.
+# PALAU
+NGERULMUD | A domed capitol building stands almost alone among the forested hills of Babeldaob.
+ROCK_ISLANDS | Waves have undercut these jungle islets until they look like green mushrooms.
+# PANAMA
+PANAMA_CANAL | Locks lift great ships up to a man-made lake and lower them again to the other ocean.
+PANAMA_CITY | Old balconied quarters look across the bay at a forest of glass towers.
+SOBERANIA | Birdwatchers walk the old Pipeline Road to spot toucans, trogons and antbirds.
+BOQUETE | Cool misty slopes grow prized Geisha coffee with a flowery scent.
+GUNA_YALA | Guna women sew molas, bright panels made from layers of cut and stitched cloth.
+# PAPUA NEW GUINEA
+NEW_BRITAIN | Volcanoes smoke over the harbour, and Baining dancers step through fire at night.
+PNG_HIGHLANDS | Sweet potato gardens cover the valleys, and singing groups gather in feathers and paint.
+TROBRIAND | Painted yam houses show off the harvest, and cricket is played with dancing and chants.
+PORT_MORESBY | Beside the modern harbour, the village of Hanuabada stands on stilts over the water.
+FLY_RIVER | A vast muddy river winds through swamps where the starch of sago palms is a staple.
+SEPIK | Great spirit houses rise on the banks, their posts carved with crocodiles and ancestors.
+# PARAGUAY
+ALTO_PARANA | The giant Itaipu dam turns the force of the Parana into power for two countries.
+ASUNCION | In late winter lapacho trees burst into pink bloom along the streets.
+CHACO | Bottle-shaped trees dot the thorny plain, where Mennonite colonies run dairy farms.
+CONCEPCION_PARAGUAY | Cattle country spreads around an old river port on the broad Paraguay.
+ITAPUA | Red sandstone ruins of Jesuit mission towns stand among green farm fields.
+# PERU
+KUELAP | Huge stone walls ring round houses on a misty ridge built by the Chachapoya.
+HUASCARAN | Giant puya plants send flower spikes high above the slopes below icy summits.
+AREQUIPA | Much of the old centre is built of sillar, a pale volcanic stone.
+COLCA | Andean condors ride the morning updrafts out of this very deep gorge.
+AYACUCHO | Artists fill painted wooden boxes with tiny figures of village life and saints.
+CAJAMARCA | Dairy herds graze green highland valleys, and the town is proud of its cheese.
+CUSCO | Inca stones fitted without mortar still hold up the walls of later houses.
+RAINBOW_MOUNTAIN | Stripes of red, gold and green minerals run across a ridge at a breathless height.
+SACRED_VALLEY | Inca terraces step up the slopes, and salt pans still gleam at Maras.
+HUACACHINA | A palm-ringed pool sits in a hollow among towering sand dunes.
+NAZCA | Enormous animals and lines drawn in the stony ground are best seen from the air.
+LA_LIBERTAD | Fishermen still ride waves on slim reed boats near the adobe city of Chan Chan.
+LIMA | A grey sea mist hangs over the coast for months, though real rain hardly ever falls.
+PERUVIAN_AMAZON | The big city of Iquitos can be reached only by river or by air.
+MANU | Giant otters hunt in family groups on quiet lakes left by the wandering river.
+PIURA | Carob trees shade goats in this dry woodland, and their pods are boiled into syrup.
+TITICACA | The Uros people live on floating islands they build and renew from totora reeds.
+# SAINT KITTS AND NEVIS
+BASSETERRE | A green cast-iron clock tower stands in the middle of a little roundabout.
+BRIMSTONE_HILL | Black volcanic stone walls of an old fortress crown a hill above the sea.
+# SAINT LUCIA
+CASTRIES | The market spills over with bananas, spices and hot pepper sauce.
+PITONS | Two steep green volcanic spires shoot straight up from the sea.
+# SAINT VINCENT
+KINGSTOWN | Stone arcades shade the pavements of a port squeezed between hills and harbour.
+LA_SOUFRIERE | A steep trail climbs through rainforest to the rim of an active volcano.
+# SAMOA
+APIA | Choirs fill the churches on Sundays, and families share food cooked on hot stones.
+LALOMANU | Open-sided beach huts called fales let the sea breeze blow straight through.
+O_LE_PUPU_PUE | The park's name means from the coast to the mountaintop, and it stretches just so.
+# SOLOMON ISLANDS
+HONIARA | At the central market, produce from nearby islands is piled beside betel nut and fish.
+MAROVO | Forested islets fence a huge lagoon where carvers shape dark wood and inlay shell.
+# SURINAME
+PARAMARIBO | A mosque and a synagogue stand side by side among white wooden houses.
+SURINAME_RIVER | Maroon villagers travel this river in long, narrow dugout boats.
+NICKERIE | Flat rice fields and canals fill this corner beside the Guyana border.
+# TONGA
+NUKUALOFA | A white wooden royal palace with a red roof looks out to sea.
+TONGA_BLOWHOLES | Swells force seawater through holes in the coral shelf and send spouts high in the air.
+# TRINIDAD AND TOBAGO
+MARACAS_BAY | After a swim, people queue for fried shark tucked into puffy bread.
+PORT_OF_SPAIN | The steelpan was born here, hammered into tune from old oil drums.
+# TUVALU
+FUNAFUTI | With little open land, people play games on the airport runway between flights.
+# URUGUAY
+CABO_POLONIO | No paved road reaches this village of huts, where sea lions bask by the lighthouse.
+MONTEVIDEO | Candombe drum groups march through the old neighbourhoods, their skins warmed by fires.
+PUNTA_DEL_ESTE | The fingers of a giant sculpted hand rise from the sand of one beach.
+CARMELO | Vineyards and quiet river beaches surround a town with an old swing bridge.
+TACUAREMBO | Riders gather here for a great gaucho festival of horsemanship, song and roast meat.
+# USA
+ROCKET_CITY | Engineers here helped build the Moon rockets, and a giant one stands upright by the road.
+DALTON | A raised oil pipeline zigzags beside this gravel road all the way toward the Arctic.
+DENALI | The great white summit often hides in cloud while grizzlies forage on the tundra below.
+KENAI_FJORDS | Glaciers flow from a broad icefield down to the sea, where puffins and whales feed.
+DESERT | Rusty iron minerals paint the canyon walls, baked and carved under a dry sky.
+GRAND_CANYON | Each band of rock in the walls is an older page of the Earth's story.
+MONUMENT_VALLEY | Red buttes stand over Navajo land, where families still graze sheep.
+PHOENIX | Some modern canals follow the lines of ditches dug by the Hohokam long ago.
+ROUTE_66 | In the old mining town of Oatman, wild burros wander along the main street.
+SEDONA | Red sandstone towers rise beside a creek lined with green cottonwoods and sycamores.
+TUCSON | Giant saguaros crowd the hills, and their red fruit is picked with long poles.
+OZARKS | Cold springs gush from limestone hollows where fiddle tunes are still passed down.
+BIG_SUR | A slender concrete arch bridge leaps a creek where the mountains drop into the sea.
+COAST | Cool fog often rolls in off the Pacific as surfers catch the last light.
+DEATH_VALLEY | Salt flats here lie below sea level, and the summer heat is ferocious.
+FRESNO | Grapes are laid on paper between the vines to dry into raisins in the sun.
+HOLLYWOOD | The giant white letters on the hill first advertised a new housing development.
+JOSHUA_TREE | Shaggy, twisted yuccas grow among heaps of rounded granite boulders.
+LA_FREEWAY | Ribbons of freeway lanes tie together a city that spreads from mountains to sea.
+NAPA | Morning fog cools the vines before warm afternoons sweeten the grapes.
+REDWOODS | Coastal fog waters some of the tallest trees on Earth.
+SACRAMENTO | Gold seekers once crowded the riverfront, where wooden boardwalks still line old streets.
+SAN_DIEGO | Ornate Spanish-style towers and gardens fill a huge park near the city centre.
+SAN_FRANCISCO | Cable cars are pulled up the steep hills by a moving cable under the street.
+SEQUOIA | Thick spongy bark helps the giant trees survive fire, and fire helps their seeds sprout.
+STOCKTON | Ocean-going ships sail far inland through the river delta to reach this farm port.
+YOSEMITE | Glaciers carved the valley, leaving sheer granite walls and leaping waterfalls.
+DENVER | The city sits a mile above the sea, with the Rockies lined up to the west.
+MILLION_DOLLAR | The road clings to cliffs with hardly a guardrail above old mining gulches.
+PIKES_PEAK | A cog railway climbs to the summit, where the view inspired a well-loved song.
+HARTFORD | Mark Twain wrote famous books while living in an ornate brick house here.
+MYSTIC | A wooden whaling ship is moored beside a recreated seafaring village.
+DELAWARE_COAST | Flat sandy beaches and wooden boardwalks fill up with summer visitors.
+WASHINGTON_DC | A limit on building height keeps the white monuments in view.
+CAPE_CORAL | Hundreds of miles of canals let many residents keep a boat behind the house.
+EVERGLADES | The marsh is really a very slow, shallow river flowing through sawgrass.
+FLORIDA_KEYS | Long bridges hop from one coral island to the next across clear green water.
+JACKSONVILLE | Many bridges cross the broad St. Johns, a river that unusually flows north.
+MIAMI | Pastel Art Deco fronts and bright lifeguard towers line the beach.
+ORLANDO | Lakes dot the city, many of them born as sinkholes in the limestone.
+PALM_BAY | Manatees glide through the warm waterways that lead into the Indian River Lagoon.
+SPACE_COAST | Rockets lift off beside marshes where alligators and herons go about their day.
+TAMPA | In Ybor City, cigars are still rolled by hand, and roosters roam the brick streets.
+ATLANTA | A thick canopy of trees spreads right between the towers and neighbourhoods.
+SAVANNAH | Spanish moss hangs from live oaks around a chain of shady squares.
+HANA | Narrow one-lane bridges and waterfalls punctuate a road of endless curves.
+HAWAII_VOLCANOES | Lava from Kilauea has made new black land at the edge of the sea.
+NORTH_SHORE | Winter swells from the far north Pacific raise huge waves for surfers.
+VOLCANO | Ferns and young ohia trees are among the first plants to take hold on fresh lava.
+SAWTOOTH | Jagged granite peaks mirror in cold lakes where salmon still swim up to spawn.
+CHICAGO | Engineers reversed the flow of the city's river to protect its drinking water.
+INDIANAPOLIS | The famous oval race track still keeps a strip of its old bricks at the finish line.
+PARKE_COUNTY | Red wooden bridges with roofs carry quiet roads across the creeks.
+CORN_BELT | Rich prairie soil left by ancient glaciers and winds grows corn to the horizon.
+WHEAT | Golden fields ripple in the wind, and combines work in teams at harvest.
+BLUEGRASS | Thoroughbred foals graze behind long plank fences on limestone-rich pasture.
+LOUISVILLE | Each May, fancy hats and mint drinks fill the stands for a famous horse race.
+BAYOU | Cypress trees stand knee-deep in still water while Cajun cooks boil crawfish.
+FRENCH_QUARTER | Brass bands lead dancing second line parades past iron-lace balconies.
+NEW_ORLEANS | A causeway runs so far across the lake that the shore drops out of sight.
+ACADIA | From the top of Cadillac Mountain, early risers watch the sun come up over the ocean.
+MAINE_COAST | Painted buoys mark lobster traps off rocky coves and lighthouses.
+CHESAPEAKE | Blue crabs from the bay are steamed with spice and cracked with wooden mallets.
+BOSTON | A red line in the pavement leads walkers past old meeting houses and burial grounds.
+CAPE_COD | In autumn, cranberry bogs are flooded and the berries float up in crimson rafts.
+DETROIT | Car assembly lines and soul music both made this riverside city famous.
+MACKINAC | A long suspension bridge crosses the strait, and nearby an island does without cars.
+MINNEAPOLIS | Enclosed walkways link downtown buildings so people can dodge the winter cold.
+NORTH_WOODS | Loons call across lakes ringed by birch and pine, left behind by the ice.
+MS_DELTA | The blues grew up among cotton fields on this flat, dark river soil.
+KANSAS_CITY | Slow-smoked barbecue with thick sweet sauce is a local passion.
+ST_LOUIS | A shining steel arch curves high above the bank of the Mississippi.
+GOING_TO_THE_SUN | The road is cut into cliffs, and crews plough deep snow to open it each summer.
+PLATTE_RIVER | Wagon travellers heading west watched for this thin spire of clay and sandstone.
+BLACK_CANYON | A huge curved concrete wall holds back the Colorado to form a desert lake.
+LAS_VEGAS | Retired neon signs rest in an outdoor museum, a short hop from the glowing Strip.
+WHITE_MOUNTAINS | Mount Washington is notorious for winds of astonishing force.
+JERSEY_SHORE | Boardwalk stands sell saltwater taffy beside spinning rides.
+SUBURB | Shiny roadside diners with long menus are a New Jersey institution.
+SANTA_FE | Earth-coloured adobe walls are hung with strings of drying red chillies.
+WHITE_SANDS | The dunes are gypsum, so the sand stays surprisingly cool under bare feet.
+NEW_YORK | Wooden water tanks still perch on rooftops all over the city.
+CHARLOTTE | A banking centre by day, with many stock car racing teams based in the area.
+GREENSBORO | Textile mills here once turned out denim by the mile.
+OUTER_BANKS | Wild horses roam thin barrier islands watched over by striped lighthouses.
+RALEIGH | So many shade trees line the streets that it is nicknamed the City of Oaks.
+TAIL_OF_THE_DRAGON | Curve follows curve through the forest, drawing riders from far away.
+ENCHANTED_HIGHWAY | Giant scrap-metal sculptures of geese, grasshoppers and fish stand beside the road.
+AMISH_COUNTRY | Horse-drawn buggies share the lanes, and quilts are stitched by hand.
+CINCINNATI | Chili here is spiced with cinnamon and ladled over spaghetti.
+CLEVELAND | A glass pyramid by Lake Erie houses a museum of rock and roll.
+COLUMBUS | Brick cottages and brick streets fill the old German Village district.
+OKLAHOMA_CITY | Oil derricks stand right on the grounds of the state capitol.
+OKLAHOMA_PLAINS | Iron oxide turns the soil brick red beneath wheat and grazing cattle.
+CRATER_LAKE | Deep blue water fills the hollow left when a volcano collapsed.
+OREGON_COAST | Sea stacks rise from the surf, and the beaches are open to everyone.
+PORTLAND | Many bridges span the river, and food carts cluster on city lots.
+HARRISBURG | A green tiled dome crowns the capitol beside the broad, shallow Susquehanna.
+PHILADELPHIA | Huge painted murals cover the sides of buildings in many neighbourhoods.
+PITTSBURGH | Yellow bridges cross the rivers and old inclines haul riders up the bluffs.
+SAN_JUAN | After dark, tiny coqui frogs sing their own name from the gardens.
+NEWPORT | Grand summer mansions line a cliff path above the Atlantic.
+CHARLESTON | Gullah weavers coil sweetgrass into baskets, a craft with African roots.
+GREENVILLE | A curving footbridge hangs beside waterfalls right in the middle of downtown.
+BADLANDS | Soft striped buttes erode quickly, uncovering fossils of long-gone beasts.
+MOUNT_RUSHMORE | Dark pine forests cloak granite hills that the Lakota hold sacred.
+MEMPHIS | Blues spills from Beale Street, and pork ribs are rubbed with dry spices.
+NASHVILLE | Songwriters try out new tunes in small clubs where the crowd hushes to listen.
+SMOKY_MOUNTAINS | Moisture and vapours from the dense forest wrap the ridges in a soft blue haze.
+AUSTIN | On summer evenings, clouds of bats stream out from under a downtown bridge.
+BIG_BEND | The Rio Grande swings through deep canyons around desert mountains.
+DALLAS | Bronze longhorns on a cattle drive stride across a downtown plaza.
+EL_PASO | Mountains split the city, which shares its river valley with Ciudad Juarez.
+HILL_COUNTRY | Each spring bluebonnets carpet the roadsides among limestone hills.
+HOUSTON | Astronauts in orbit talk to a control room on the southern side of this city.
+MCALLEN | Ruby red grapefruit grows here, and birdwatchers come for tropical species.
+SAN_ANTONIO | A shaded walk follows the river one floor below the busy streets.
+WEST_TEXAS | Nodding pumpjacks and spinning wind turbines share the flat horizon.
+ARCHES | Wind, frost and water have worn thin fins of sandstone into stone windows.
+BONNEVILLE | An ancient lake left this hard white crust, where drivers chase speed records.
+BRYCE_CANYON | Frost cracking the rock night after night shapes crowds of orange spires.
+CANYONLANDS | Two great rivers have sliced the plateau into a maze of mesas and gorges.
+MESA_SUNSET | Flat-topped hills survive where hard caprock shields the softer layers below.
+SALT_LAKE_CITY | Street addresses count outward from Temple Square in a very wide grid.
+ZION | Hikers wade up a river between towering sandstone walls that squeeze the sky to a strip.
+AUTUMN | Sap from sugar maples is boiled down into syrup when late winter thaws.
+BLUE_RIDGE | The parkway follows the mountain crest, with split-rail fences and old mills.
+RICHMOND | Kayakers run rapids on the James River within sight of the city towers.
+VIRGINIA_BEACH | A towering bronze statue of Neptune greets strollers on the boardwalk.
+CASCADES | A chain of snowy volcanoes rises above dark evergreen forest.
+OLYMPIC | Moss drapes the big-leaf maples in one of North America's rare temperate rainforests.
+SEATTLE | Ferries cross Puget Sound, and fishmongers toss salmon at the public market.
+NEW_RIVER_GORGE | A long steel arch bridge soars over a river loved by whitewater rafters.
+DAIRYLAND | Red barns and black-and-white cows supply cheese curds that squeak when fresh.
+MILWAUKEE | German brewers shaped this lake city, where fried fish on Friday is a habit.
+BEAR_LODGE | A tower of cracked rock columns, sacred to many tribes, rises above the prairie.
+TETONS | Sharp peaks shoot straight up from the valley floor with no foothills in front.
+YELLOWSTONE | A huge buried volcano heats the geysers, hot springs and bubbling mud pots.
+# VANUATU
+PORT_VILA | The market stays busy through the week, stacked with yams, taro and kava.
+YASUR | Visitors stand at the crater rim and watch glowing rock burst into the evening sky.
+# VENEZUELA
+MARACAY | A winding road leads from the city over cloud forest mountains down to the sea.
+LOS_LLANOS | Flooded grasslands teem with capybaras, caimans and scarlet ibis.
+ANGEL_FALLS | The water drops so far that much of it turns to mist before reaching the bottom.
+GRAN_SABANA | Table mountains loom over grassland where one stream runs across red jasper.
+VALENCIA_VENEZUELA | A busy factory city set in a green valley beside a large lake.
+CARACAS | A steep green mountain wall separates the city from the Caribbean.
+FALCON | Trade winds keep reshaping the tall sand dunes on the edge of an old colonial town.
+BARQUISIMETO | A giant sculpted cuatro, the little four-stringed guitar, salutes this city of music.
+VENEZUELAN_ANDES | A very long cable car climbs from Merida into the cold high peaks.
+PARIA | Cacao grows in shady groves where rainforest hills run down to the sea.
+MARACAIBO | Lightning flickers over the lake on a great many nights of the year.

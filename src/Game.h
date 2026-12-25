@@ -38,6 +38,7 @@
 #include "Critters.h"
 #include "FieldWork.h"
 #include "Games.h"
+#include "Guide.h"
 #include "Pedestrians.h"
 #include "Police.h"
 #include "Traffic.h"
@@ -74,6 +75,7 @@ enum class SettingE
     DRIFT,          ///< drifting: off, only its look, or its look and feel
     ONCOMING,       ///< traffic coming the other way on roads of two directions: off, light, normal, dense
     PEDESTRIANS,    ///< people on foot: off, on, can be hit
+    GUIDE,          ///< a sentence about each place on arrival: on or off
     COLOUR_BLIND,   ///< a palette for colour blindness
     TEXT_SIZE,      ///< larger text
     GEARS,          ///< automatic or manual
@@ -683,6 +685,18 @@ private:
     /** @brief Draws the rally list. */
     void drawRallies();
 
+    /** @brief Draws the sentence about the place just arrived at, under its name. */
+    void drawGuide();
+
+    /**
+     * @brief Whether something else has the middle of the screen, or the guide is not wanted now.
+     * @return true if the sentence has to wait
+     */
+    bool guideHeld() const;
+
+    /** @brief Draws the pause menu, the present place's sentence under it where there is room. */
+    void drawPauseMenu();
+
     /** @brief Draws the passport. */
     void drawPassport();
 
@@ -724,9 +738,10 @@ private:
 
     /**
      * @brief The countries the tour drives region by region (at least two regions each), in the order it meets them.
+     * @param[in] all  every country of the tour (the passport): one without regions counts as a region of its own
      * @return them, with what has been seen
      */
-    std::vector<RegionRow> regionRows() const;
+    std::vector<RegionRow> regionRows( bool all = false ) const;
 
     /**
      * @brief Draws one country of the passport's regions: every region, ticked where you have been.
@@ -1196,6 +1211,9 @@ private:
     int                      m_passportSheet = 0;      ///< which sheet of stamps or postcards
     int                      m_passportPick = 0;       ///< the country picked on the regions page
     int                      m_passportCountry = -1;   ///< the country opened on the regions page (-1: the list)
+    int                      m_passportRegion = 0;     ///< the region picked in the country opened
+    int                      m_passportPlace = 0;      ///< and the place picked in that region
+    GuideCard                m_guideCard;              ///< the sentence about the place just arrived at
     Texture2D                m_mapTex{};               ///< the passport's map, painted (countries, provinces, borders)
     int                      m_mapSeen = -1;           ///< how many places had been seen when it was painted
     int                      m_mapW = 0;               ///< its width
