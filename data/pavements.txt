@@ -772,3 +772,14 @@ TILES    | place:TANGSHAN | A8A8AC 82848A | size=0.4
 SLABS    | place:HANDAN | BCA484 948064 | size=0.6
 BRICK    | place:BAODING | 787E82 585E62 | size=0.3
 SETTS    | place:QINHUANGDAO | B89C80 8E765E | size=0.3
+# --- Fill M42
+TILES    | place:HAIKOU | C8A090 A87868 | size=0.35
+SETTS    | place:XIANGYANG | 7E848A 5E646A | size=0.35
+WAVES    | place:YICHANG | C8C0B0 8A9A94 | size=1.0
+HEX      | place:XINING | B89070 8E684C | size=0.35
+CONCRETE | place:YINCHUAN | C8B48C A89470 | size=0.8
+CHECKER  | place:DAQING | A8A8A4 9A5A4A | size=0.4
+BRICK    | place:QIQIHAR | 9A4A3A 74362A | size=0.25
+SLABS    | place:MIANYANG | A8AAA4 7E807A | size=0.8
+TERRAZZO | place:NANCHONG | B8A488 8A765E | size=0.6
+SLABS    | place:DAZHOU | 74766E 54564E | size=0.6

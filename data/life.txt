@@ -576,3 +576,9 @@ tea_picking | place:SHANGRAO | field | spring, summer | 0.2
 anglers | place:ZAOZHUANG, place:WEIHAI, place:RIZHAO, place:LIAOCHENG, place:TANGSHAN, place:QINHUANGDAO | water | any | 0.07
 tai_chi | place:HEZE | town | any | 0.08
 tea_picking | place:RIZHAO | field | spring, summer | 0.15
+# --- Fill M42
+anglers | place:HAIKOU, place:XIANGYANG, place:DAQING, place:MIANYANG, place:NANCHONG | water | any | 0.09
+boat_launch | place:HAIKOU, place:NANCHONG | water | any | 0.08
+tai_chi | place:XIANGYANG, place:MIANYANG | town | any | 0.05
+kites | place:XINING, place:DAQING | town | any | 0.04
+bench | place:HAIKOU, place:YICHANG | town | any | 0.08

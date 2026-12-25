@@ -1739,3 +1739,14 @@ code place:TANGSHAN | 冀B:940 冀C:30 冀A:30
 code place:HANDAN | 冀D:940 冀E:30 冀A:30
 code place:BAODING | 冀F:940 冀A:30 冀R:30
 code place:QINHUANGDAO | 冀C:940 冀B:30 冀A:30
+# --- Fill M42
+code place:HAIKOU | 琼A:950 琼B:50
+code place:XIANGYANG | 鄂F:950 鄂A:50
+code place:YICHANG | 鄂E:950 鄂A:50
+code place:XINING | 青A:950 青B:50
+code place:YINCHUAN | 宁A:950 宁E:50
+code place:DAQING | 黑E:950 黑A:50
+code place:QIQIHAR | 黑B:950 黑A:50
+code place:MIANYANG | 川B:950 川A:50
+code place:NANCHONG | 川R:950 川A:50
+code place:DAZHOU | 川S:950 川A:50

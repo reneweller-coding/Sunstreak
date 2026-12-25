@@ -1,141 +1,276 @@
-# Cities of a million, skeletons of the tenth round.
+# Cities of a million, tenth round: ten cities of China (package M42; facts: work/colour/research/fill-M42.md).
 
-place HAIKOU | HAIKOU | CHINA | HAZE | HAINAN
+place HAIKOU | HAIKOU | CHINA | NOON | HAINAN
     local 海口
     town
-    land 7E9258 748850 88946A
+    land 5E9048 9A5A40 6EA050
+    sea 1 0 -2
+    water 3A8E96 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8DCC0 8A5A44
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.003 160 240
+    c E8E4DC
+    p PALM 0.05 3 40
+    c 3E8A34
+    p BROADLEAF 0.015 6 50
+    c 3A7A34
+    p BOAT 0.01 40 200
+    c 2A4A6A E8E0D0
+    floating
+    scatter ELECTRIC_TRICYCLE 0.003 0.8 3
+    landmark FL_HKOU_CLOCK_TOWER 18 30
+    once 3
+    landmark FL_HKOU_FIVE_LORDS_HALL 30 44
+    once 3
+    landmark FL_HKOU_VOLCANO_VILLAGE 18 34
+    once 3
 
-place XIANGYANG | XIANGYANG | CHINA | NOON | HUBEI
+place XIANGYANG | XIANGYANG | CHINA | MORNING | HUBEI
     local 襄阳
     town
-    land 7E9258 748850 88946A
+    land 70904E 7A6A4A 86A058
+    sea 0 1 -2
+    fresh
+    water 4E7A6E 0.92
+    hills 10 6 8
+    ranges 4E6A50 8A9AA2 5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c 8A8C86 2E3034
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.003 160 240
+    c C4C0B8
+    p BROADLEAF 0.035 4 40
+    c 6A9A40
+    landmark FL_XYANG_LINHAN_GATE 24 34
+    once 3
+    landmark FL_XYANG_ZHAOMING_TERRACE 22 34
+    once 3
+    landmark FL_XYANG_CORNER_TOWER 20 30
+    once 3
 
 place YICHANG | YICHANG | CHINA | DUSK | HUBEI
     local 宜昌
     town
-    land 7E9258 748850 88946A
+    land 3E7038 8A7052 528244
+    sea 1 0 -4
+    fresh
+    water 2E6A64 0.9
+    hills 30 6 8
+    ranges 34563C 6A8490 13
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c F0ECE0 E08030
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 4 45
+    c 2E6A30
+    p BROADLEAF 0.02 30 120 1.2 1.8
+    c 3A7436
+    p BOAT 0.008 40 180
+    c 22384A D8D0C0
+    floating
+    landmark FL_YCHG_GORGES_DAM 130 175
+    once 2
+    landmark FL_YCHG_SHIP_LIFT 70 100
+    once 2
+    landmark FL_YCHG_TIANRAN_PAGODA 24 38
+    once 3
 
 place XINING | XINING | CHINA | MORNING | QINGHAI
     local 西宁
     town
-    land 7E9258 748850 88946A
+    land A08A5C 8E6A48 AE9A68
+    hills 26 8 8
+    ranges 8A5A42 9AA0B0 10
+    peak massif -18 30 9 7A6458 F0F4F8 0.75
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C49A68 7A2A1E
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p POPLAR 0.05 5 45
+    c 6E9A3A
+    p PANEL_BLOCK 0.003 160 240
+    c D8CCB8
+    scatter HERD_YAK 0.003 45 130
+    landmark FL_XNNG_DONGGUAN_MOSQUE 28 40
+    once 3
+    landmark FL_XNNG_EIGHT_STUPAS 16 26
+    once 3
+    landmark FL_XNNG_BEISHAN_CLIFF 34 52
+    once 3
 
 place YINCHUAN | YINCHUAN | CHINA | DESERT | NINGXIA
     local 银川
     town
     land C2A574 B89A68 CCB080
+    ranges 6E6A72 8A90A8 12
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C89A58 6A3E24
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p POPLAR 0.04 5 45
+    c 7A9A44
+    p SHRUB 0.05 8 80
+    c 8E8E52
+    scatter RG_VINE_BLOCK 0.006 12 50
+    scatter OW_TAN_SHEEP 0.004 10 40
+    scatter OW_GOJI_PICKERS 0.003 8 30
+    landmark FL_YCHN_XIXIA_MOUNDS 70 120
+    once 3
+    landmark FL_YCHN_BAISIKOU_PAGODAS 30 48
+    once 3
+    landmark FL_YCHN_HAIBAO_PAGODA 28 44
+    once 3
 
-place DAQING | DAQING | CHINA | NIGHT | HEILONGJIANG
+place DAQING | DAQING | CHINA | GOLDEN | HEILONGJIANG
     local 大庆
     town
-    land 7E9258 748850 88946A
+    land 8A9A5A 7A7050 9AAA66
+    sea 1 0 -1
+    fresh
+    water 5A7E96 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8C458 A83A2C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BIRCH 0.045 6 60
+    p REEDS 0.09 6 50
+    c C8AC60
+    p BROADLEAF 0.012 4 40
+    c 6A8A3A
+    scatter WIND_TURBINE 0.0025 90 220
+    snow 0
+    landmark FL_DAQG_PUMP_FIELD 16 30
+    once 6
+    landmark FL_DAQG_OLD_DERRICK 22 40
+    once 3
+    landmark FL_DAQG_GANDALEI_ROW 15 26
+    once 3
 
-place QIQIHAR | QIQIHAR | CHINA | MORNING | HEILONGJIANG
+place QIQIHAR | QIQIHAR | CHINA | WINTER | HEILONGJIANG
     local 齐齐哈尔
     town
-    land 7E9258 748850 88946A
+    land 8E8A5A 7A6E4C 9E9A66
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c 9A3E30 3E6E58
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p POPLAR 0.02 6 50
+    c 6A7A44
+    p REEDS 0.1 8 70
+    c D4B460
+    p PANEL_BLOCK 0.003 160 240
+    c C8B8A0
+    snow 0
+    landmark FL_QQHR_CRANE_MARSH 20 36
+    once 5
+    landmark FL_QQHR_BUKUI_MOSQUE 22 34
+    once 3
+    landmark FL_QQHR_WANGJIANG_TOWER 22 36
+    once 3
+    landmark FL_QQHR_MACHINE_WORKS 34 55
+    once 2
 
 place MIANYANG | MIANYANG | CHINA | GOLDEN | SICHUAN
     local 绵阳
     town
-    land 7E9258 748850 88946A
+    land 5A8A40 8E5A44 6E9A4A
+    sea 0 1 -2.5
+    fresh
+    water 4A7A6A 0.92
+    hills 18 6 8
+    ranges 46664A 8A9AA8 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c ECEAE2 1E1E20
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 4 45
+    c 46823A
+    p BAMBOO 0.012 8 50
+    c 6AA040
+    landmark FL_MYNG_YUEWANG_TOWER 45 70
+    once 3
+    landmark FL_MYNG_FULE_PAVILION 34 55
+    once 3
+    landmark FL_MYNG_RADIO_DISHES 24 44
+    once 3
 
 place NANCHONG | NANCHONG | CHINA | HAZE | SICHUAN
     local 南充
     town
-    land 7E9258 748850 88946A
+    land 5E8A3E 9A6446 74A048
+    sea 1 0 -3
+    fresh
+    water 6A8A6A 0.92
+    hills 16 8 8
+    ranges 5A7458 98A6AC 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c D0A058 5A3424
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 4 45
+    c 3A6E30
+    p BAMBOO 0.02 6 50
+    c 7AAA44
+    p BROADLEAF 0.015 8 60 0.6 0.9
+    c 2E6228
+    landmark FL_NCHG_WHITE_PAGODA 34 55
+    once 3
+    landmark FL_NCHG_WANJUAN_TOWER 24 38
+    once 3
+    landmark FL_NCHG_SILK_MILL 20 32
+    once 3
 
 place DAZHOU | DAZHOU | CHINA | NOON | SICHUAN
     local 达州
     town
-    land 7E9258 748850 88946A
+    land 4A7E36 8A6048 5E9242
+    hills 40 6 8
+    ranges 3A6038 7A929C 14
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c A8684A 5A3A28
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p TERRACES 0.03 30 160
+    p BAMBOO 0.025 5 50
+    c 5E9A38
+    p BROADLEAF 0.04 4 45
+    c 36702E
+    landmark FL_DZHOU_PHOENIX_TOWER 45 70
+    once 3
+    landmark FL_DZHOU_TERRACE_HILL 30 48
+    once 5
+    landmark FL_DZHOU_HAN_QUE 12 22
+    once 3

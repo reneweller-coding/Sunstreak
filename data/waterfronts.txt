@@ -493,3 +493,10 @@ place:RIZHAO | promenade | rail=painted width=8 beach tree=plane
 place:LIAOCHENG | promenade | rail=balustrade tree=linden boats=LAKE_ROWBOAT
 place:TANGSHAN | riverside | rail=iron tree=linden
 place:QINHUANGDAO | promenade | beach tree=cherry
+# --- Fill M42
+place:HAIKOU    | promenade | rail=balustrade tree=palm boats=HARBOUR_SAMPAN,JUNK_MOORED
+place:XIANGYANG | riverside | wall=7A7C74 coping=A8A89E tree=cherry boats=LAKE_ROWBOAT
+place:YICHANG   | riverside | rail=painted paint=E8E4D8 tree=citrus boats=FL_YCHG_CRUISE_SHIP
+place:DAQING    | promenade | rail=iron tree=plane boats=LAKE_ROWBOAT
+place:MIANYANG  | riverside | wall=9A8A74 coping=C8BCA4 tree=plane boats=LAKE_ROWBOAT,HARBOUR_SAMPAN
+place:NANCHONG  | riverside | wall=A87A5A coping=C8A888 tree=citrus boats=NOUKA_BOAT,HARBOUR_SAMPAN

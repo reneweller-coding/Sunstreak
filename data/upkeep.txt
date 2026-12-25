@@ -371,3 +371,11 @@ walls damp 0.2 | place:HUAIAN
 
 # --- Fill M36
 fresh 90 | place:WEIHAI, place:RIZHAO
+# --- Fill M42
+walls damp 0.35 | place:HAIKOU
+walls peel 0.2 | place:HAIKOU
+walls damp 0.2 | place:MIANYANG, place:NANCHONG, place:DAZHOU, place:XIANGYANG
+walls dust 0.3 | place:YINCHUAN, place:XINING
+walls soot 0.15 | place:QIQIHAR
+fresh 88 | place:DAQING, place:YICHANG
+fresh 80 | place:XINING, place:YINCHUAN, place:MIANYANG

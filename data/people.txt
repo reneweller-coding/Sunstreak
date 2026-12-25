@@ -1453,3 +1453,6 @@ outfit region:CHINA/SHANXI | traditional | 4 | m | jacket trousers | flatcap:0.5
 outfit region:CANADA/NORTHWEST TERRITORIES | worker | 12 | any | jacket trousers | cap:0.5 beanie:0.3 | bag:0.2 | top=A8382A,3A5A3A,2A4A7A,E8A020 bottom=2A2E36,4A4438 head=8A2A22,2A2A2E
 outfit region:CANADA/NEW BRUNSWICK | farmer | 10 | any | shirt trousers | cap:0.6 straw:0.2 | basket:0.2 | top=A83A2A,3A5A8A,4A6A4A,C8A048 bottom=3A4A6A,5A5040 head=2A4A3A,8A2A22
 outfit region:AUSTRALIA/WESTERN AUSTRALIA | worker | 10 | any | shirt trousers | hardhat:0.5 cap:0.3 | - | top=E8D010,F08018 bottom=2A3A5A,3A3A3E head=F4F2EC,E8D010
+# --- Fill M42
+outfit region:CHINA/QINGHAI, NINGXIA | traditional | 18 | m | shirt trousers vest | kufi:1.0 | bag:0.08 | top=ECE8E0,8AA8C0,D8D4C8 accent=1E1E22,3A3A30 bottom=2A2A30,3A3A34 head=F4F2EA,ECEAE0
+outfit region:CHINA/QINGHAI, NINGXIA | traditional | 18 | f | longdress shawl | headscarf:1.0 | shopping:0.15 bag:0.1 | top=2E6A5A,5A2A4A,2A3A6A accent=C8C0B0,8A2A3A head=1E1E22,F0EEE6,2E6A4A

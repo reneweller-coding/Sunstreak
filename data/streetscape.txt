@@ -1672,3 +1672,24 @@ lamp | country:PAKISTAN | LAMP_PK_PAIR | reach=0.85
 lamp | country:IRAN | LAMP_IR_LANTERN | reach=0
 lamp | country:TURKEY | LAMP_TR_TULIP | reach=0
 lamp | country:SAUDI ARABIA | LAMP_SA_PALM | reach=1.85
+# --- Fill M42
+lamp | place:HAIKOU | LAMP_GLOBES | reach=0
+lamp | place:XIANGYANG | LAMP_EAST_TWIN | reach=2.8
+lamp | place:YICHANG | LAMP_CROWN_NL | reach=0
+lamp | place:XINING | LAMP_LOTUS | reach=0
+lamp | place:YINCHUAN | LAMP_SOLAR | reach=1.35
+lamp | place:DAQING | LAMP_COBRA_WOOD
+lamp | place:QIQIHAR | LAMP_CANDELABRA | reach=0
+lamp | place:MIANYANG | PLAIN
+lamp | place:NANCHONG | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:DAZHOU | LAMP_BRITISH | reach=0
+tree | place:HAIKOU | PALM*4 BANYAN
+tree | place:XIANGYANG | WILLOW*3 GINKGO
+tree | place:YICHANG | ORANGE*3 PLANE
+tree | place:XINING | POPLAR*2 WILLOW
+tree | place:YINCHUAN | POPLAR*3 CYPRESS
+tree | place:DAQING | POPLAR*2 WILLOW
+tree | place:QIQIHAR | POPLAR*2 LINDEN
+tree | place:MIANYANG | GINKGO*2 PLANE
+tree | place:NANCHONG | ORANGE*2 BANYAN
+tree | place:DAZHOU | BANYAN*2 GINKGO
