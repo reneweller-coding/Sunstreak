@@ -265,7 +265,7 @@ void headOf( MeshBuilder &mb, const Look &look, bool far )
     case RockHairE::SHORT: dome( mb, { 0.099f, 0.107f, 1.771f, 1.713f, 1.66f, 1.61f }, hair, Cloth, far ); break;
     case RockHairE::LONG:
         dome( mb, { 0.108f, 0.115f, 1.78f, 1.708f, 1.585f, 1.55f }, hair, Cloth, far );
-        mb.ball( { 0.0f, 1.545f, -0.078f }, { 0.095f, 0.095f, 0.048f }, hair, far ? 0 : 1, Cloth );
+        mb.ball( { 0.0f, 1.56f, -0.074f }, { 0.08f, 0.082f, 0.042f }, hair, far ? 0 : 1, Cloth );
         break;
     case RockHairE::PONYTAIL:
         dome( mb, { 0.101f, 0.109f, 1.773f, 1.715f, 1.645f, 1.59f }, hair, Cloth, far );
@@ -351,8 +351,8 @@ void headOf( MeshBuilder &mb, const Look &look, bool far )
     }
     else if ( !far && r.m_shades == RockShadeE::WRAP )
     {
-        faceBand( mb, 1.632f, 1.668f, { 0.106f, 0.115f }, { 0.108f, 0.116f }, 1.0f, Lens, Glass );
-        for ( float sx : { -1.0f, 1.0f } ) mb.tube( { sx * 0.09f, 1.652f, 0.062f }, { sx * 0.101f, 1.648f, 0.0f }, 0.005f, 3, Lens );
+        faceBand( mb, 1.641f, 1.662f, { 0.103f, 0.113f }, { 0.104f, 0.114f }, 0.66f, Lens, Glass );
+        for ( float sx : { -1.0f, 1.0f } ) mb.tube( { sx * 0.064f, 1.654f, 0.089f }, { sx * 0.101f, 1.648f, 0.0f }, 0.004f, 3, Lens );
     }
     mb.scaleSince( first, Neck, HeadK, { 0.0f, 0.0f, 0.0f } );
 }
@@ -372,7 +372,7 @@ void arms( MeshBuilder &mb, const Look &look )
     const float armX = look.m_female ? 0.142f : 0.163f, clear = look.m_female ? 0.016f : 0.0f;
     const float thick = ( look.m_female ? 0.9f : 1.0f ) * ( 1.0f + 0.13f * static_cast<float>( r.m_bulk ) );
     const bool  shortSleeve = r.m_top == RockTopE::TEE;
-    const Color skin = look.m_skin, ink = lerpColor( skin, Color{ 26, 52, 62, 255 }, 0.62f );
+    const Color skin = look.m_skin, ink = lerpColor( skin, Color{ 26, 52, 62, 255 }, 0.45f );
     const Color shirt = look.m_topColor, dark = scaleColor( shirt, 0.45f ), pale = lerpColor( shirt, WHITE, 0.3f );
     // Rows of the arm from the wrist to the shoulder: height, out of the shoulder's axis, radius, forward.
     struct Row
@@ -397,7 +397,7 @@ void arms( MeshBuilder &mb, const Look &look )
         };
         auto col = [&]( int i, int j )
         {
-            if ( bare ) return hashFloat( static_cast<uint64_t>( i * 31 + j * 7 + side * 101 ), look.m_key ) < 0.55f ? ink : skin;
+            if ( bare ) return hashFloat( static_cast<uint64_t>( i * 31 + j * 7 + side * 101 ), look.m_key ) < 0.42f ? ink : skin;
             if ( checked ) return ( i + j ) % 2 ? dark : j % 2 ? pale : shirt;
             return shortSleeve && rows[j].m_y < 1.2f ? skin : shirt;
         };
