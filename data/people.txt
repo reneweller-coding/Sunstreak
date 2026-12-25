@@ -1367,3 +1367,7 @@ outfit region:NIGERIA/EDO | traditional | 30 | f | longdress scarf | headscarf:0
 outfit region:NIGERIA/RIVERS | traditional | 26 | m | shirt wrap | bowler:0.6 | - | top=ECE8DC,6A1E2A,1E3A6A,2A5A3A bottom=2A2A40,6A1E2A,1E3A6A accent=C8A030 head=1E1E22,3A2A22
 outfit region:NIGERIA/RIVERS | traditional | 30 | f | shirt wrap | turban:0.6 headscarf:0.2 | bag:0.15 | top=F4F0E4,E8506A,E8B020 bottom=8A1E2A,1E3A6A,2A6A4A accent=E8C040 head=8A1E2A,D8A030,1E5A8A
 outfit region:NIGERIA/OYO | traditional | 32 | m | widerobe | cap:0.7 | - | top=3A2A5A,6A2A2A,C8B890,2A4A6A,8A6A3A accent=C8A030 head=3A2A5A,6A2A2A,C8B890
+
+# --- Fill M38
+outfit region:CHINA/GUIZHOU | traditional | 6 | f | tunic midiskirt | turban:0.8 | basket:0.15 | top=232A5A,2A2450,1E2450 bottom=2A2450,1E1E2A accent=D82868,E8A020,2AA070 head=232A5A,2A2450
+outfit region:CHINA/SHANXI | traditional | 4 | m | jacket trousers | flatcap:0.5 | bag:0.1 | top=2A3A5A,3A3A40,4A4A3A bottom=2A2A30

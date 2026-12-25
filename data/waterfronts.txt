@@ -404,3 +404,12 @@ place:SAMARA         | promenade | rail=painted paint=E8E4DA tree=linden beach
 place:UFA            | riverside | rail=iron tree=linden boats=CANAL_SLOOP
 place:PERM           | riverside | rail=iron tree=linden boats=HYDROFOIL_BOAT
 place:SARATOV        | riverside | rail=parapet tree=linden boats=CANAL_SLOOP,HYDROFOIL_BOAT
+
+# --- Fill M38
+place:GUILIN_CITY | riverside | rail=balustrade tree=banyan boats=BAMBOO_RAFT
+place:JILIN_CITY | riverside | rail=painted paint=3A6A8A tree=none boats=LAKE_ROWBOAT
+place:TAIYUAN | promenade | rail=iron tree=linden width=8
+place:GUIYANG | riverside | rail=balustrade tree=banyan
+place:ZUNYI | riverside | rail=parapet tree=maple
+place:WUXI | promenade | rail=balustrade tree=cherry boats=FL_WX_TAIHU_SAILBOAT
+place:CHANGZHOU | canal | wall=8E8C86 coping=C0BCB0 canal=24 tree=plane boats=HARBOUR_SAMPAN

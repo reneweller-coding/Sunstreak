@@ -272,3 +272,11 @@ fresh 80 | place:KRASNODAR
 walls soot 0.3 | place:CHELYABINSK
 walls damp 0.3 | place:PERM
 walls dust 0.2 | place:SARATOV
+
+# --- Fill M38
+fresh 85 | place:GUILIN_CITY
+fresh 80 | place:WUXI
+walls dust 0.3 | place:DATONG
+walls dust 0.25 | place:CHANGZHI
+walls dust 0.18 | place:TAIYUAN
+walls damp 0.35 | place:ZUNYI

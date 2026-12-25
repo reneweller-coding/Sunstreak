@@ -1617,3 +1617,15 @@ code place:PERM | 59:400 159:260 66:40 43:30 77:20 777:7 799:7 99:7 78:7 50:7 75
 code place:SARATOV | 64:420 164:220 63:40 34:40 77:20 777:7 799:7 99:7 78:7 50:7 750:7
 code place:CHELYABINSK | 74:300 174:260 774:100 66:50 02:30 77:20 777:7 799:7 99:7 78:7 50:7 750:7
 code place:KRASNODAR | 23:220 93:200 123:200 193:60 61:30 26:30 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+
+# --- Fill M38
+code place:GUILIN_CITY | 桂C:940 桂A:30 桂B:30
+code place:CHANGCHUN | 吉A:940 吉B:30 吉C:30
+code place:JILIN_CITY | 吉B:940 吉A:30 吉C:30
+code place:TAIYUAN | 晋A:940 晋K:30 晋H:30
+code place:DATONG | 晋B:940 晋A:30 晋F:30
+code place:CHANGZHI | 晋D:940 晋A:30 晋E:30
+code place:GUIYANG | 贵A:940 贵C:30 贵G:30
+code place:ZUNYI | 贵C:940 贵A:30 贵B:30
+code place:WUXI | 苏B:940 苏A:30 苏E:30
+code place:CHANGZHOU | 苏D:940 苏A:30 苏B:30

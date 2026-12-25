@@ -527,3 +527,11 @@ church_bells   | place:CAMPINAS, place:PORTO_ALEGRE | town | day,dusk | 0.15 | 0
 # --- Fill M15
 tram_bell | place:NIZHNY_NOVGOROD, place:SAMARA, place:UFA, place:PERM, place:SARATOV, place:CHELYABINSK, place:KRASNODAR | town | dawn,day,dusk | 0.25 | 0.50 | 300
 ship_horn | place:NIZHNY_NOVGOROD, place:SAMARA, place:SARATOV, place:PERM | town | any | 0.08 | 0.40 | 900
+
+# --- Fill M38
+temple_bell | place:TAIYUAN, place:DATONG, place:CHANGZHOU | town | dawn,day,dusk | 0.15 | 0.45 | 400
+wind_chimes | place:DATONG, place:WUXI | town | day,dusk | 0.15 | 0.40 | 130
+church_bells | place:JILIN_CITY | town | dawn,day,dusk | 0.20 | 0.55 | 500
+market | place:CHANGZHI, place:ZUNYI | town | day,dusk | 0.25 | 0.45 | 200
+frogs | place:GUILIN_CITY, place:GUIYANG | lake | dusk,night | 0.40 | 0.40 | 180
+ship_horn | place:WUXI, place:CHANGZHOU | town | any | 0.08 | 0.45 | 900

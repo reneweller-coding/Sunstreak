@@ -456,3 +456,6 @@ cafe | place:ORAN, place:SOUSSE | town | any | 0.04
 # --- Fill M10
 anglers | place:PORTO_ALEGRE, place:SANTOS, place:BELEM, place:LONDRINA | water | any | 0.07
 boat_launch | place:FORTALEZA | water | any | 0.08
+
+# --- Fill M38
+anglers | place:GUILIN_CITY, place:JILIN_CITY, place:TAIYUAN, place:GUIYANG, place:ZUNYI, place:WUXI, place:CHANGZHOU | water | any | 0.07 | fresh

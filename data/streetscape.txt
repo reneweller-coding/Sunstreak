@@ -1437,3 +1437,22 @@ furniture | place:UFA | BENCH_WOOD*2 PLANTER_FLOWERS*2 BIN_IRON RUSSIAN_POST_BOX
 furniture | place:PERM | BENCH_WOOD*2 BIN_IRON SAND_BOX_RED BUS_SHELTER_GLASS*0.7 ELECTRIC_CABINET
 furniture | place:CHELYABINSK | BENCH_IRON*2 BIN_IRON STREET_CLOCK ADVERTISING_COLUMN*0.5
 furniture | place:KRASNODAR | BENCH_WOOD*2 PLANTER_FLOWERS*3 BIN_IRON
+
+# --- Fill M38
+tree | place:GUILIN_CITY | BANYAN*2 MAPLE
+tree | place:CHANGCHUN | LINDEN*2 POPLAR
+tree | place:JILIN_CITY | WILLOW
+tree | place:TAIYUAN | PLANE*2 WILLOW
+tree | place:DATONG | POPLAR
+tree | place:CHANGZHI | LINDEN*2 POPLAR
+tree | place:GUIYANG | PLANE BANYAN
+tree | place:ZUNYI | PLANE*2 GINKGO
+tree | place:WUXI | CHERRY*2 WILLOW
+tree | place:CHANGZHOU | GINKGO*2 PLANE
+lamp | place:CHANGCHUN | LAMP_GLOBES | reach=0
+lamp | place:TAIYUAN, place:CHANGZHOU | PLAIN
+lamp | place:GUILIN_CITY, place:WUXI | LAMP_LOTUS | reach=0
+lamp | place:GUIYANG, place:JILIN_CITY | LAMP_SOLAR | reach=1.35
+wires | place:CHANGCHUN, place:WUXI, place:CHANGZHOU | none
+wires | place:CHANGZHI, place:ZUNYI | loose
+wires | place:DATONG | tidy
