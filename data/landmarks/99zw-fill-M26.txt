@@ -4011,9 +4011,7 @@ shape FL_VJA_KANAKA_DURGA
 
 shape FL_VJA_UNDAVALLI_CAVES
     # Vijayawada: the Undavalli caves: a whole front of four storeys cut into a sandstone hillside, row above row of squat pillars before dark halls, stone seated figures on the ledges.
-    blob -18 6 0 12 17 28 B08860 0.3 plain
-    blob -16 8 16 9 15 10 A87C56 0.45 plain
-    blob -17 6 -17 9 13 11 BC946A 0.45 plain
+    rock -19 -1 0 20 23 62 B08860 strata 4 c2 A87C56 table 0.6 rough 1.3 seed 351
     blob -14 21 -6 4 2.4 4 5A7034 0.6 leafy
     blob -16 22 8 3.6 2.16 3.6 5A7034 0.6 leafy
     blob -12 3 27 3.4 2.04 3.4 5A7034 0.6 leafy

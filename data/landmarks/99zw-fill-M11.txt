@@ -63,8 +63,7 @@ shape FL_VIT_PENHA
     # The convent of Penha seen across the bay: a granite rock clothed in forest, on its top the white convent with tiled roofs, its church and the small bell gable.
     spire 0 0 0 34 34 12 3A5E2C
     cyl 0 0 0 30 15 26 11 46682E
-    blob 0 24 0 15 14 16 6E6A60 0.5 plain
-    blob 6 20 -8 9 11 9 7A766A 0.55 plain
+    rock 0 13 0 30 23.3 34 6E6A60 c2 7A766A strata 2 table 0.65 rough 1.3 seed 271
     blob 20 5 12 9 6.3 9 3E6A2A 0.45 leafy
     blob 18 6 -16 10 7 10 3E6A2A 0.45 leafy
     blob -18 8 6 11 7.7 11 3E6A2A 0.45 leafy

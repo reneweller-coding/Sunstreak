@@ -1678,11 +1678,9 @@ shape FL_ELP_TAN_BRICK
 
 shape FL_ELP_STAR_MOUNTAIN
     # El Paso: a shoulder of the Franklin Mountains above the roofs: bare brown rock ridges with the great five-pointed star of lamps on the face.
-    blob -14 0 0 26 46 44 8A6650 0.3
-    blob -18 0 -34 20 34 30 7A5A48 0.3
-    blob -18 0 36 22 38 30 96705A 0.3
-    blob -4 0 -18 16 22 20 A07C60 0.3
-    blob -2 0 24 14 18 22 8A6650 0.3
+    rock -12 -1 0 42 46 62 8A6650 strata 4 c2 765642 table 0.15 rough 1.5 seed 101
+    rock -10 -1 36 38 32 46 7E5C48 strata 3 c2 8A6650 table 0.1 rough 1.7 seed 102
+    rock -12 -1 -38 40 36 48 846250 strata 3 c2 725240 table 0.2 rough 1.7 seed 103
     tube 17.5 42 0 17.5 33.21 -3.06 0.55 5 FFF2B0 glow
     tri 17 29 0 17 42 0 17 33.21 -3.06 E8D890 glow
     tube 17.5 33.21 -3.06 17.5 33.02 -12.36 0.55 5 FFF2B0 glow
@@ -1979,10 +1977,9 @@ shape FL_TUS_SAN_XAVIER
 
 shape FL_TUS_A_MOUNTAIN
     # Tucson: the dark volcanic hill west of the old town with the great white letter A on its flank and a few saguaros.
-    blob -6 0 0 24 36 40 6A4E40 0.25
-    blob -8 0 -30 18 22 26 5A443A 0.25
-    blob -8 0 30 20 24 26 7A5A48 0.25
-    blob 2 0 16 12 12 18 8A6A52 0.25
+    rock -6 -1 0 46 31 70 6A4E40 table 0.15 rough 1.3 seed 121
+    rock -4 -1 -30 32 22 42 725444 strata 3 c2 5C4236 table 0.2 rough 1.5 seed 122
+    rock -5 -1 30 34 20 44 624838 strata 3 c2 705242 table 0.15 rough 1.5 seed 123
     tube 16.5 12 -7 21.5 30 0 1.2 6 F4F2EA
     tube 21.5 30 0 16.5 12 7 1.2 6 F4F2EA
     tube 19.5 19.5 -4 19.5 19.5 4 1.2 6 F4F2EA

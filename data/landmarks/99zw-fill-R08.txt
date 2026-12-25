@@ -509,11 +509,10 @@ shape FL_NRT_HOLY_SPRING
 
 shape FL_NRT_FORTRESS_HILL
     # The hill of the old fortress of Nur above the town: steep brown slopes crowned by worn clay walls and towers.
-    blob 0 0 0 16 11 26 9A7E58 0.45 plain
-    blob -3 6 -4 11 9 15 A8885E 0.45 plain
-    tbox -3 12 -10 4 4  -3 20 -10 2.8 2.8 B89464
-    tbox -3 13 2 2 7  -3 18.5 2 1.2 6 AA885C
-    tbox -4 12 13 3 3.2  -4 17.5 13 2 2.2 B89464
+    rock -2 -1 0 30 14.5 48 9A7E58 strata 3 c2 8A6E4A table 0.75 rough 1.3 seed 181
+    tbox -3 12.57 -10 4 4 -3 20.57 -10 2.8 2.8 B89464
+    tbox -3 12.95 2 2 7 -3 18.45 2 1.2 6 AA885C
+    tbox -4 12.83 13 3 3.2 -4 18.33 13 2 2.2 B89464
     merlons -3 20 -12.6 -3 20 -7.4 0.5 9A7A50
 
 shape FL_NRT_WALNUT_TREE

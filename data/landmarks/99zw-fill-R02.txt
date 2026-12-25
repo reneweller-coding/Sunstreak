@@ -361,14 +361,10 @@ shape FL_BURABAY_HOUSE
 shape FL_OKZHETPES
     # Okzhetpes: the tall granite mountain over the lake, built of rounded blocks stacked to a bare crag, pines at
     # its foot.
-    blob 0 6 0 17 12 26 6E665E 0.55 plain
-    blob -2 18 -4 12 11 16 7A7068 0.5 plain
-    blob -1 28 -6 8 10 10 847A70 0.45 plain
-    blob -2 38 -7 5.5 9 7 7E746A 0.45 plain
-    blob -1 46 -6 4 6 4.5 8A8076 0.5 plain
-    blob 3 14 12 8 14 9 766C64 0.5 plain
-    blob 2 27 13 5 7 6 847A70 0.55 plain
-    blob 6 4 -20 9 7 10 6A625A 0.6 plain
+    rock -3 -1 -2 24 17 52 6E665E table 0.4 rough 1.5 seed 151
+    rock -3 -1 3 18 37 20 7A7268 strata 6 c2 686058 table 0.35 rough 1.4 seed 152
+    rock -2 -1 -12 13 27 14 72695F strata 5 c2 625A52 table 0.3 rough 1.6 seed 153
+    rock -3 34 3 8 17 9 7A7268 strata 3 c2 686058 table 0.2 rough 1.8 seed 154
     repeat 9 0.6 0 6.2
     spire 15 0 -26 2.4 9 6 2E5232
     repeat 7 -0.4 0 7.4
@@ -612,33 +608,22 @@ shape FL_SHELL_HOUSE
 shape FL_CHINK_CLIFF
     # A promontory of the Ustyurt escarpment: a sheer wall banded white, cream and ochre over a skirt of scree, broken
     # into uneven buttresses and crumbling towards its ends.
-    tbox 0 0 0 15 42  -3 8 1 10 36 A89878
-    tbox -4 8 2 10 32  -5 17 1 9 29 D8D0BC
-    box -5 17.8 1 9.2 0.9 29 B89870
-    tbox -5 18.6 3 8.8 26  -6 25 4 8 23 E0DACA
-    box -6 25.4 4 8.6 0.5 23.6 9A8A70
-    tbox 6 5 -27 5 6  2 21 -26 2.2 3 D0C6B0
-    tbox 5 5 -11 4 3  2 16 -12 2 1.5 BCB096
-    tbox 7 4 3 6 7  1 24 4 2.6 3.4 E4DECE
-    tbox 5 5 19 3.5 3.5  2 13 18 1.6 2 C8BC9E
-    tbox 6 4 31 5 5  3 18 29 1.6 2 D4CAB2
-    blob 9 3 -16 5 4 6 B0A284 0.8 plain
-    blob 10 2 11 4 3 5 BCB092 0.8 plain
-    blob -4 9 40 9 12 11 C0B498 0.6 plain
-    blob -3 7 -39 10 10 12 C8BEA4 0.6 plain
-    blob -6 22 24 5 6 7 D8D0BC 0.6 plain
-    blob 6 1 46 3 2 4 C4BAA2 0.7 plain
+    cliff -1 -1 -17 17 29 60 E0DACA strata 6 c2 C8B488 top 9A8A70 rough 2.2 seed 651
+    cliff -3 -1 30 15 24 40 D8D0BC strata 5 c2 BCA880 top 9A8A70 rough 2.2 seed 652
+    blob 10 1.4 -28 4 2.8 6 C0B498 0.75 plain
+    blob 11 1 -6 2.8 2 4 D8D0BC 0.75 plain
+    blob 10 1.2 17 3.4 2.4 5 BCB092 0.75 plain
+    blob 8 0.9 38 3 2 4 C4BAA2 0.75 plain
 
 shape FL_BEKET_MOSQUE
     # The underground mosque of Beket-Ata: a white chalk hill with a plain doorway and small windows cut into it,
     # a stair with a rail leading up.
-    blob -5 3 0 12 11 18 CEC6B2 0.4 plain
-    blob -7 9 -5 8 6 9 D8D2C0 0.4 plain
-    blob -4 5 10 8 8 8 C4BAA2 0.5 plain
-    box 6.4 4.6 0 1.0 2.0 2.2 D0C8B4
-    box 7.45 4.0 0 0.04 1.4 0.7 4A3020
+    cliff -0.5 -1 0 14 16 36 CEC6B2 strata 3 c2 D8D2C0 rough 1 seed 211
+    rock -7 -1 -5 13 17 15 D8D2C0 table 0.3 rough 1.1 seed 212
+    box 4.15 4.6 0 1.0 2.0 2.2 D0C8B4
+    box 5.2 4 0 0.04 1.4 0.7 4A3020
     repeat 2 0 0 2.8
-    box 7.45 4.9 -1.4 0.04 0.3 0.25 3A2A20
+    box 5.2 4.9 -1.4 0.04 0.3 0.25 3A2A20
     repeat 10 0.55 -0.26 0
     box 7.6 2.5 0 0.28 0.12 1.4 B0A690
     mirror
