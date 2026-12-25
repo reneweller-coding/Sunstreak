@@ -1,123 +1,295 @@
 # National parks of the tour, each with its own ground, plants, animals and natural landmarks (landmarks/99z-parks-j.txt).
 
-place CHITWAN | CHITWAN | NEPAL | MIST
+place CHITWAN | CHITWAN | NEPAL | MORNING
 park jungle
 parkname NATIONAL PARK
     local चितवन
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam rhino 1 2 14 40 graze 4
+roam sika 4 10 12 40 graze 3
+roam langur 3 8 9 22 walk 2
+roam peacock 1 3 9 20 walk 1
+    land 5A8A38 508030 6A8A42
+    verge A89878
+    water 6A8A82
+    fresh
+    sea 1 0 -3
+    ranges 4A6A60 E8EEF6 16
+    fog 0.0012
+    hills 6 0 3 0.1
     drive 2 0.2 0.92 6
-    bends 0.5 0.45 0.4
+    bends 0.45 0.4 0.3
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p BROADLEAF 0.32 16 160 1.3 1.9
+    c 47742A
+    p GRASS_TUFT 0.5 2 34 2.4 3.6
+    c B4A858
+    p BANANA 0.015 10 40
+    scatter WL_INDIAN_RHINO 0.009 11 30 1.1 1.3
+    scatter WL_DEER_LANGURS 0.007 11 35 1.1 1.3
+    scatter KZR_TALL_GRASS 0.2 5 24 0.8 1.2
+    p BROADLEAF 0.1 12 40 1.2 1.8
+    c 47742A
+    landmark CTW_RHINO_RIVER 28 50
 
 place RANTHAMBORE | RANTHAMBORE | INDIA | GOLDEN | RAJASTHAN
 park forest
 parkname NATIONAL PARK
     local रणथम्भौर
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
+roam tiger 1 1 12 35 walk 2
+roam sika 4 10 12 40 graze 4
+roam nilgai 2 5 14 45 walk 2
+roam langur 4 9 9 20 walk 2
+roam peacock 2 4 9 20 walk 2
+    land A89850 9C8A46 A89058
+    verge B87048
+    water 5A7A6A
+    ranges 8A6A50 B89A88 7
+    hills 18 8 3 0.2
+    drive 2 0.25 0.95 5
     bends 0.5 0.45 0.4
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.3 6 150 0.6 1.0
+    c 8A8A30
+    scatter BANYAN_TREE 0.006 14 60
+    p SHRUB 0.14 3 60 0.5 1.0
+    c 9A8A38
+    p ROCK 0.05 3 60
+    p GRASS_TUFT 0.3 1 30
+    c C8AC50
+    scatter WL_TIGER_WATER 0.009 11 30 1.1 1.3
+    scatter WL_DEER_LANGURS 0.008 11 35 1.1 1.3
+    scatter WL_CROCODILES 0.005 14 35 1.1 1.3
+    p BROADLEAF 0.3 7 40 0.5 0.9
+    c 9A8430
+    landmark RTB_FORT 130 200
+    landmark RTB_LAKE_PAVILION 32 55
 
-place KAZIRANGA | KAZIRANGA | INDIA | MIST | ASSAM
+place KAZIRANGA | KAZIRANGA | INDIA | MORNING | ASSAM
 park wetland
 parkname NATIONAL PARK
     local কাজিৰঙা
-    land 7A9A50 6E8E48 8A9A58
+roam rhino 1 3 12 45 graze 6
+roam buffalo 3 8 16 50 graze 2
+roam elephant 3 7 25 70 walk 2
+roam deer 5 12 12 45 graze 2
+roam stork 2 5 9 30 walk 1
+    land 88A444 7C983C 7A9A50
+    verge B0A080
+    water 7A98A0
+    ranges 5A7A90 90A8C0 6
     hills 3 0 0 0.3
     drive 2 0.2 0.95 4
     bends 0.3 0.3 0.1
     posts 0
-    p REEDS 0.25 2 60
-    p BROADLEAF 0.06 10 150
-    c 5E8A44
+    p GRASS_TUFT 0.6 2 60 2.6 4.0
+    c BCAC60
+    p REEDS 0.2 2 50 1.2 1.8
+    p BROADLEAF 0.03 30 180
+    c 4E7A34
+    scatter WL_INDIAN_RHINO 0.014 10 30 1.1 1.3
+    scatter WL_ELEPHANT_GRASS 0.008 14 35 1.1 1.3
+    scatter WL_WATER_BUFFALO 0.006 14 40 1.1 1.3
+    scatter KZR_TALL_GRASS 0.3 5 26 0.8 1.3
+    landmark KZR_RHINOS 12 22 1.15
+    landmark KZR_BEEL 32 50
 
 place CORBETT | CORBETT | INDIA | MORNING | UTTARAKHAND
 park forest
 parkname NATIONAL PARK
     local कॉर्बेट
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+roam elephant 2 6 18 45 walk 3
+roam sika 5 12 10 35 graze 4
+roam tiger 1 1 16 35 walk 1
+roam langur 3 8 9 20 walk 2
+roam boar 2 5 9 25 run 1
+    land 6A8A38 607E30 748A44
+    verge B8AC90
+    water 3A9A8A
+    fresh
+    sea 0 1 -5
+    ranges 4A6A70 8AA0B8 10
+    hills 26 12 0
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.45
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.4 5 150 1.2 2.0
+    c 58862C
+    p BAMBOO 0.03 8 50
+    p SHRUB 0.12 3 40 0.5 0.9
+    c 4A7A2A
+    p ROCK 0.03 3 30
+    p FERN 0.1 1 20
+    scatter WL_ELEPHANT_FAMILY 0.007 16 35 1.1 1.3
+    scatter WL_TIGER_WATER 0.005 12 30 1.1 1.3
+    scatter WL_DEER_LANGURS 0.008 11 30 1.1 1.3
+    p BROADLEAF 0.3 6 40 1.3 2.0
+    c 4A7A28
+    landmark CBT_RAMGANGA 30 55
 
 place YALA | YALA | SRI LANKA | GOLDEN
 park savanna
 parkname NATIONAL PARK
     local යාල
-    land B8A868 AC9C60 C0A870
-    hills 8 2 2
+roam elephant 1 4 14 45 walk 4
+roam buffalo 3 8 14 45 graze 2
+roam deer 4 10 12 40 graze 3
+roam peacock 2 4 9 22 walk 3
+roam crocodile 1 1 9 18 walk 1
+    land A89848 9A8A3C 8A8E48
+    verge C06838
+    water 2A90B0
+    sea 0 1 -4
+    hills 6 3 0 0.15
     drive 2 0.15 0.95 4
-    bends 0.3 0.3 0.2
+    bends 0.35 0.3 0.25
     posts 0
-    p ACACIA 0.06 12 200
-    p GRASS_TUFT 0.3 1 50
+    p SHRUB 0.3 3 100 0.9 1.8
+    c 56742C
+    p ACACIA 0.03 12 150 0.6 0.9
+    p CACTUS 0.01 6 50 0.5 0.8
+    p PALM 0.03 20 90
+    p KOPJE 0.008 30 160
+    p ROCK 0.03 4 60 1.0 2.0
+    scatter WL_WATER_BUFFALO 0.008 12 30 1.1 1.3
+    scatter WL_ELEPHANT_WATERHOLE 0.008 14 32 1.1 1.3
+    scatter YALA_LEOPARD_BOULDERS 0.012 10 45 1 1.6
+    scatter YALA_AKASA_ROCK 0.002 110 200 0.7 1
+    landmark YALA_AKASA_ROCK 70 120
+    landmark YALA_ROCK_TEMPLE 70 130
+    landmark YALA_WATER_TANK 26 40
 
-place MANAS | ROYAL MANAS | BHUTAN | MIST
+place MANAS | ROYAL MANAS | BHUTAN | MORNING
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
-    drive 2 0.2 0.92 6
-    bends 0.5 0.45 0.4
+roam buffalo 2 6 16 40 walk 2
+roam elephant 2 5 16 40 walk 2
+roam goldenmonkey 3 7 9 18 walk 2
+roam rhino 1 1 16 40 graze 1
+roam gaur 3 6 16 40 graze 2
+    land 3E7A34 36702C 3E6A3C
+    verge B0AA9C
+    water 38A8A0
+    fresh
+    sea 0 1 -5
+    ranges 3A6068 7A98B8 17
+    fog 0.0012
+    hills 30 16 0
+    drive 2 0.25 0.95 8
+    bends 0.6 0.55 0.5
     posts 0
-    p JUNGLE_TREE 0.4 5 150
+    p JUNGLE_TREE 0.42 5 160 1.0 1.6
+    c 2E6A2C
+    p BAMBOO 0.08 5 50
     p FERN 0.2 1 20
+    p ROCK 0.03 3 30
+    scatter WL_ELEPHANT_GRASS 0.007 13 30 1.1 1.3
+    scatter WL_GAUR 0.008 11 30 1.1 1.3
+    scatter KZR_TALL_GRASS 0.12 5 20 0.8 1.1
+    landmark MNS_RIVER 30 55
+    landmark MNS_FOOTHILLS 150 220
 
 place HINGOL | HINGOL | PAKISTAN | DESERT | BALOCHISTAN
 park desert
 parkname NATIONAL PARK
     local ہنگول
-    land C8A070 BC9464 D0AC80
-    hills 14 4 4
+roam ibex 3 8 14 45 walk 3
+roam impala 2 5 16 50 run 2
+roam sheep 3 7 14 40 graze 1
+roam vulture 1 3 10 30 graze 1
+    land C4A478 B8946C C8AA84
+    verge B89A74
+    water 1E80A8
+    ranges 9A7A60 C8B0A0 9
+    sea 0 1 -7
+    hills 16 9 0
     drive 2 0.12 0.97 6
-    bends 0.35 0.3 0.3
+    bends 0.45 0.4 0.35
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
+    cliffs left 34 55 strata A88260 D0AC82 gap 0.45
+    p SHRUB 0.09 4 90 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 80
+    p ROCK 0.06 3 80
+    scatter HGL_HOODOOS 0.012 26 90 1.4 2.4
+    scatter HGL_HOODOOS 0.02 12 40 1 1.8
+    landmark HGL_PRINCESS_OF_HOPE 45 70 0.8
+    landmark HGL_SPHINX 80 130
+    landmark HGL_MUD_VOLCANO 140 220 1.4
 
 place ANDASIBE | ANDASIBE | MADAGASCAR | MIST | ALAOTRA-MANGORO
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam lemur 3 7 9 16 walk 4
+roam boar 1 3 9 20 run 1
+roam heron 1 2 9 20 walk 1
+    land 2E6434 285A2E 34603C
+    verge A8502C
+    water 3A6A44
+    fog 0.0022
+    hills 24 8 6
     drive 2 0.2 0.92 6
-    bends 0.5 0.45 0.4
+    bends 0.65 0.55 0.5
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.42 6 150 0.8 1.3
+    c 255C30
+    p FERN 0.4 1 30 1.3 2.4
+    p BAMBOO 0.06 5 40
+    scatter PANDANUS_TREE 0.03 7 40
+    p PALM 0.012 8 50
+    scatter AND_GREEN_LAKE 0.004 14 24 1 1
+    landmark AND_INDRI_TREE 10 14 1.1
+    landmark AND_FOREST_RIDGE 130 200
 
 place ISALO | ISALO | MADAGASCAR | GOLDEN | IHOROMBE
 park canyon
 parkname NATIONAL PARK
-    land B8805A AC7450 C49068
-    hills 14 4 4
+roam lemur 4 9 9 22 run 3
+roam kite 1 1 12 30 graze 1
+roam guineafowl 3 7 9 25 walk 1
+    land C4A458 B8964C B8805A
+    verge B86840
+    water 2A9A78
+    ranges A86040 D89878 8
+    hills 8 2 2
     drive 2 0.2 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.55 0.5 0.45
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
+    cliffs left 40 48 strata A85C38 E0AA74 gap 0.55
+    p GRASS_TUFT 0.45 1 60 0.9 1.6
+    c D8BC58
+    p SHRUB 0.05 3 80 0.4 0.8
     c 7A8450
-    p ROCK 0.08 3 80
+    p ROCK 0.05 3 80 1.0 2.2
+    scatter ISL_MASSIF 0.006 70 200 0.6 1.1
+    scatter ISL_BISMARCKIA 0.03 9 60 0.9 1.3
+    scatter ISL_TAPIA 0.04 7 35 0.9 1.4
+    landmark ISL_WINDOW 20 34 1.2
+    landmark ISL_QUEEN_ROCK 24 40 1.2
+    landmark ISL_NATURAL_POOL 28 45
+    landmark ISL_MASSIF 80 150
 
 place BLACK_RIVER_GORGES | BLACK RIVER GORGES | MAURITIUS | TROPICAL
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+roam macaque 3 9 9 20 walk 4
+roam deer 2 5 12 30 walk 2
+roam fruitbat 2 5 10 24 graze 1
+roam boar 1 3 9 22 run 1
+    land 3E8030 367628 3E6E34
+    verge A85434
+    water 2AA0A0
+    ranges 2E5A48 6A98B0 10
+    fog 0.0007
+    hills 22 12 -20
     drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    bends 0.8 0.7 0.65
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    gorge right 8 190 300 4 2E5A26 5A5248 3A6A2C 6A6258 river 3AA8A0
+    p BROADLEAF 0.4 4 140 0.7 1.2
+    c 2E6E26
+    p FERN 0.2 1 22 1.0 1.6
+    p PALM 0.03 8 60
+    scatter PANDANUS_TREE 0.02 7 40
+    p BROADLEAF 0.35 5 30 0.8 1.3
+    c 2A6426
+    landmark BRG_WATERFALL 60 90
+    landmark BRG_PITON 170 250
