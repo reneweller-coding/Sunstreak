@@ -147,6 +147,7 @@ uniform vec2 swayOffset;
 uniform float grime;
 uniform vec3 grimeColor;
 uniform float grimeBase;
+uniform vec4 splash;   // how much, the front and rear axle (model z), the half width
 uniform float airHaze;
 out vec4 finalColor;
 // The region's air on the haze (data/air.txt): clearer air is clearer everywhere, thicker air thickens only beyond
@@ -387,7 +388,23 @@ void main()
     {
         // A dirty car (not its lamps): most along its sills, less up to the roof.
         float low = 1.0 - smoothstep(0.3, 1.3, vFlat.y - grimeBase);
-        base = mix(base, grimeColor, min(grime * (0.3 + 1.1 * low), 0.8));
+        // (Glass and lamps stay clear enough to look through and to be seen.)
+        base = mix(base, grimeColor, min(grime * (0.3 + 1.1 * low), 0.8) * (vMat.y > 0.9 ? 0.3 : 1.0));
+    }
+    if (splash.x > 0.0 && vMat.x <= 0.0 && vMat.y <= 0.9)
+    {
+        // Thrown up by the wheels: ragged blots behind each axle, up the flanks and onto the tail.
+        float reach = 0.0;
+        for (int i = 0; i < 2; i++)
+        {
+            float d = vLeaf.z - (i == 0 ? splash.y : splash.z);
+            reach = max(reach, smoothstep(-2.2, -0.7, d) * (1.0 - smoothstep(0.05, 0.45, d)));
+        }
+        float high = 1.0 - smoothstep(0.55, 0.8 + 0.6 * splash.x, vLeaf.y);
+        float side = splash.w > 0.0 ? smoothstep(0.35, 0.75, abs(vLeaf.x) / splash.w + 0.45 * reach) : 1.0;
+        float blots = 0.5 + 0.5 * leafBlot(vLeaf * 11.0) + 0.35 * leafBlot(vLeaf.zxy * 27.0);
+        float spot = smoothstep(1.05 - 0.9 * splash.x, 1.2 - 0.9 * splash.x, blots + 0.25 * reach);
+        base = mix(base, grimeColor * 0.45, 0.95 * spot * min(reach * 1.5, 1.0) * high * side);
     }
     float gloss = pane ? (paneLit ? 0.0 : 0.95) : leaf ? 0.0 : vMat.y;
     vec2 paveWidth = fwidth(vPave);

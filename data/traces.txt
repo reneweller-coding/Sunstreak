@@ -1,0 +1,325 @@
+# What the journey leaves on the player's vehicle (src/Traces.h).
+#
+#   dirt RRGGBB | WHERE        the colour of a land's own dirt; without a line it comes from the ground (and in winter on
+#                              salted roads it is grey)
+#   wash KIND | WHERE          KIND: buckets (two people with buckets and sponges under a tin roof), rollers (a roller
+#                              arch), lance (a jet lance)
+#   sticker LETTERS | COUNTRY, ...   the letters of its cars abroad
+#   counts COUNTRY | OTHER     on the souvenir shelf it counts for another
+#   shelf COUNTRY | SHAPE      the souvenir of a country without a shape SOUVENIR_<COUNTRY> of its own (data/landmarks)
+#
+# WHERE is written as data/README.txt says; of the lines that fit, the most particular counts (of equals the later).
+
+# ---------------------------------------------------------------- dirt
+# Red laterite
+dirt A2482A | country:GUINEA, SIERRA LEONE, LIBERIA, IVORY COAST, GHANA, TOGO, BENIN, NIGERIA, CAMEROON, GABON, CONGO, DR CONGO, CENTRAL AFRICAN REPUBLIC, SOUTH SUDAN, UGANDA, KENYA, TANZANIA, RWANDA, BURUNDI
+dirt A2482A | country:ZAMBIA, MALAWI, MOZAMBIQUE, ANGOLA, ZIMBABWE, MADAGASCAR, BURKINA FASO, GUINEA-BISSAU, GAMBIA, SENEGAL, EQUATORIAL GUINEA, ETHIOPIA
+dirt AE4626 | country:AUSTRALIA
+dirt A8442C | place:YUNNAN
+# Black lava
+dirt 2E2B2C | country:ICELAND, HAWAII
+# White salt on the pans
+dirt E2E0DA | place:SALT_FLATS, BONNEVILLE, ALTIPLANO, ATACAMA, ETOSHA, CHOTT_EL_DJERID, DANAKIL
+# Yellow desert dust
+dirt C9A664 | country:ALGERIA, LIBYA, EGYPT, SAUDI ARABIA, UAE, QATAR, KUWAIT, BAHRAIN, OMAN, YEMEN, IRAQ, JORDAN, MAURITANIA, MALI, NIGER, CHAD, SUDAN, MOROCCO, TUNISIA
+
+# ---------------------------------------------------------------- washes
+wash buckets | all
+wash rollers | fleet:EUROPE, NORTH_AMERICA, BRITISH, OCEANIA, country:JAPAN, SOUTH KOREA, TAIWAN, SINGAPORE
+wash lance | fleet:EASTERN, country:ALBANIA, BOSNIA, SERBIA, MONTENEGRO, NORTH MACEDONIA, KOSOVO, CROATIA, SLOVENIA, TURKEY, GREECE, CYPRUS
+
+# ---------------------------------------------------------------- stickers
+sticker AFG | AFGHANISTAN
+sticker USA | ALASKA
+sticker AL | ALBANIA
+sticker DZ | ALGERIA
+sticker AND | ANDORRA
+sticker ANG | ANGOLA
+sticker AG | ANTIGUA AND BARBUDA
+sticker RA | ARGENTINA
+sticker AM | ARMENIA
+sticker AUS | AUSTRALIA
+sticker A | AUSTRIA
+sticker AZ | AZERBAIJAN
+sticker BS | BAHAMAS
+sticker BRN | BAHRAIN
+sticker BD | BANGLADESH
+sticker BDS | BARBADOS
+sticker BY | BELARUS
+sticker B | BELGIUM
+sticker BZ | BELIZE
+sticker DY | BENIN
+sticker BT | BHUTAN
+sticker BOL | BOLIVIA
+sticker BIH | BOSNIA
+sticker RB | BOTSWANA
+sticker BR | BRAZIL
+sticker BRU | BRUNEI
+sticker BG | BULGARIA
+sticker BF | BURKINA FASO
+sticker RU | BURUNDI
+sticker K | CAMBODIA
+sticker CAM | CAMEROON
+sticker CDN | CANADA
+sticker CV | CAPE VERDE
+sticker RCA | CENTRAL AFRICAN REPUBLIC
+sticker TD | CHAD
+sticker RCH | CHILE
+sticker CHN | CHINA
+sticker CO | COLOMBIA
+sticker COM | COMOROS
+sticker RCB | CONGO
+sticker CR | COSTA RICA
+sticker HR | CROATIA
+sticker C | CUBA
+sticker CY | CYPRUS
+sticker CZ | CZECHIA
+sticker DK | DENMARK
+sticker DJI | DJIBOUTI
+sticker WD | DOMINICA
+sticker DOM | DOMINICAN REPUBLIC
+sticker CGO | DR CONGO
+sticker TL | EAST TIMOR
+sticker EC | ECUADOR
+sticker ET | EGYPT
+sticker ES | EL SALVADOR
+sticker UK | ENGLAND
+sticker GQ | EQUATORIAL GUINEA
+sticker ER | ERITREA
+sticker EST | ESTONIA
+sticker SD | ESWATINI
+sticker ETH | ETHIOPIA
+sticker FJI | FIJI
+sticker FIN | FINLAND
+sticker F | FRANCE
+sticker PF | FRENCH POLYNESIA
+sticker G | GABON
+sticker WAG | GAMBIA
+sticker GE | GEORGIA
+sticker D | GERMANY
+sticker GH | GHANA
+sticker GR | GREECE
+sticker GRO | GREENLAND
+sticker WG | GRENADA
+sticker GCA | GUATEMALA
+sticker RG | GUINEA
+sticker RGB | GUINEA-BISSAU
+sticker GUY | GUYANA
+sticker RH | HAITI
+sticker USA | HAWAII
+sticker HN | HONDURAS
+sticker H | HUNGARY
+sticker IS | ICELAND
+sticker IND | INDIA
+sticker RI | INDONESIA
+sticker IR | IRAN
+sticker IRQ | IRAQ
+sticker IRL | IRELAND
+sticker IL | ISRAEL
+sticker I | ITALY
+sticker CI | IVORY COAST
+sticker JA | JAMAICA
+sticker J | JAPAN
+sticker HKJ | JORDAN
+sticker KZ | KAZAKHSTAN
+sticker EAK | KENYA
+sticker KIR | KIRIBATI
+sticker RKS | KOSOVO
+sticker KWT | KUWAIT
+sticker KG | KYRGYZSTAN
+sticker LAO | LAOS
+sticker LV | LATVIA
+sticker RL | LEBANON
+sticker LS | LESOTHO
+sticker LB | LIBERIA
+sticker LAR | LIBYA
+sticker FL | LIECHTENSTEIN
+sticker LT | LITHUANIA
+sticker L | LUXEMBOURG
+sticker RM | MADAGASCAR
+sticker MW | MALAWI
+sticker MAL | MALAYSIA
+sticker MV | MALDIVES
+sticker RMM | MALI
+sticker M | MALTA
+sticker MH | MARSHALL ISLANDS
+sticker RIM | MAURITANIA
+sticker MS | MAURITIUS
+sticker MEX | MEXICO
+sticker FSM | MICRONESIA
+sticker MD | MOLDOVA
+sticker MC | MONACO
+sticker MGL | MONGOLIA
+sticker MNE | MONTENEGRO
+sticker MA | MOROCCO
+sticker MOC | MOZAMBIQUE
+sticker MYA | MYANMAR
+sticker NAM | NAMIBIA
+sticker NAU | NAURU
+sticker NEP | NEPAL
+sticker NL | NETHERLANDS
+sticker NZ | NEW ZEALAND
+sticker NIC | NICARAGUA
+sticker RN | NIGER
+sticker WAN | NIGERIA
+sticker KP | NORTH KOREA
+sticker NMK | NORTH MACEDONIA
+sticker UK | NORTHERN IRELAND
+sticker N | NORWAY
+sticker OM | OMAN
+sticker PK | PAKISTAN
+sticker PAL | PALAU
+sticker PS | PALESTINE
+sticker PA | PANAMA
+sticker PNG | PAPUA NEW GUINEA
+sticker PY | PARAGUAY
+sticker PE | PERU
+sticker RP | PHILIPPINES
+sticker PL | POLAND
+sticker P | PORTUGAL
+sticker Q | QATAR
+sticker RO | ROMANIA
+sticker RUS | RUSSIA
+sticker RWA | RWANDA
+sticker KN | SAINT KITTS AND NEVIS
+sticker WL | SAINT LUCIA
+sticker WV | SAINT VINCENT
+sticker WS | SAMOA
+sticker RSM | SAN MARINO
+sticker STP | SAO TOME AND PRINCIPE
+sticker KSA | SAUDI ARABIA
+sticker UK | SCOTLAND
+sticker SN | SENEGAL
+sticker SRB | SERBIA
+sticker SY | SEYCHELLES
+sticker WAL | SIERRA LEONE
+sticker SGP | SINGAPORE
+sticker SK | SLOVAKIA
+sticker SLO | SLOVENIA
+sticker SOL | SOLOMON ISLANDS
+sticker SO | SOMALIA
+sticker ZA | SOUTH AFRICA
+sticker ROK | SOUTH KOREA
+sticker SSD | SOUTH SUDAN
+sticker E | SPAIN
+sticker CL | SRI LANKA
+sticker SUD | SUDAN
+sticker SME | SURINAME
+sticker S | SWEDEN
+sticker CH | SWITZERLAND
+sticker SYR | SYRIA
+sticker RC | TAIWAN
+sticker TJ | TAJIKISTAN
+sticker EAT | TANZANIA
+sticker T | THAILAND
+sticker TG | TOGO
+sticker TO | TONGA
+sticker TT | TRINIDAD AND TOBAGO
+sticker TN | TUNISIA
+sticker TR | TURKEY
+sticker TM | TURKMENISTAN
+sticker TV | TUVALU
+sticker UAE | UAE
+sticker EAU | UGANDA
+sticker UA | UKRAINE
+sticker ROU | URUGUAY
+sticker USA | USA
+sticker UZ | UZBEKISTAN
+sticker VU | VANUATU
+sticker V | VATICAN
+sticker YV | VENEZUELA
+sticker VN | VIETNAM
+sticker UK | WALES
+sticker YAR | YEMEN
+sticker Z | ZAMBIA
+sticker ZW | ZIMBABWE
+
+# ---------------------------------------------------------------- souvenirs
+counts ALASKA | USA
+counts HAWAII | USA
+shelf ANDORRA | STONE_BORDA
+shelf ANGOLA | SPRINGBOK_HERD
+shelf ANTIGUA AND BARBUDA | FRIGATEBIRDS
+shelf BAHRAIN | FALCON_PERCHES
+shelf BARBADOS | SUGAR_MILL_CHIMNEY
+shelf BELIZE | MAYA_NA_HOUSE
+shelf BENIN | TATA_SOMBA
+shelf BHUTAN | BHUTANESE_HOUSE
+shelf BOSNIA | PLUM_ORCHARD
+shelf BRUNEI | PROBOSCIS_MONKEYS
+shelf BURKINA FASO | DOGON_GRANARIES
+shelf BURUNDI | ANKOLE_CATTLE
+shelf CAMEROON | MANDRILLS
+shelf CAPE VERDE | FOGO_FUNCO
+shelf CENTRAL AFRICAN REPUBLIC | LEAF_DOME_HUT
+shelf CHAD | TUAREG_TENT
+shelf COMOROS | YLANG_YLANG_STILL
+shelf CONGO | CHIMPANZEES
+shelf CYPRUS | CYPRUS_STONE_HOUSE
+shelf DJIBOUTI | SOMALI_AQAL
+shelf DOMINICA | SISSEROU_PARROTS
+shelf DR CONGO | OKAPI
+shelf EAST TIMOR | NIPA_HUT
+shelf EL SALVADOR | PUPUSA_STAND
+shelf EQUATORIAL GUINEA | LEATHERBACK_TURTLE
+shelf ERITREA | DOUM_PALM
+shelf ESWATINI | ZULU_BEEHIVE_HUT
+shelf FRENCH POLYNESIA | PEARL_FARM
+shelf GABON | BEACH_BUFFALO
+shelf GAMBIA | CROCODILE_POOL
+shelf GREENLAND | QAJAQ_RACK
+shelf GRENADA | NUTMEG_TREES
+shelf GUINEA-BISSAU | SALTWATER_HIPPO
+shelf GUYANA | BENAB
+shelf HONDURAS | YELLOW_CHURCH_CENTRAL
+shelf IRAQ | MARSH_MUDHIF
+shelf IVORY COAST | CASHEW_TREE
+shelf KIRIBATI | MANEABA
+shelf KOSOVO | KULLA_TOWER_HOUSE
+shelf KUWAIT | MUSHROOM_WATER_TOWERS
+shelf LESOTHO | BASOTHO_HUT
+shelf LIBERIA | KRIO_BOARD_HOUSE
+shelf LIBYA | GHORFA_GRANARY
+shelf LIECHTENSTEIN | AVALANCHE_BARRIERS
+shelf MALAWI | LOG_BEEHIVES
+shelf MARSHALL ISLANDS | STICK_CHART_MONUMENT
+shelf MAURITANIA | TUAREG_TENT
+shelf MAURITIUS | TRAVELLERS_PALM
+shelf MICRONESIA | YAP_STONE_MONEY
+shelf MOLDOVA | MOLDOVAN_WELL
+shelf MONACO | SUPERYACHT
+shelf MONTENEGRO | DALMATIAN_STONE_HOUSE
+shelf MOZAMBIQUE | AFRICAN_WILD_DOGS
+shelf NAMIBIA | WELWITSCHIA
+shelf NAURU | PHOSPHATE_PINNACLES
+shelf NICARAGUA | OXCART_PAINTED
+shelf NIGER | HAUSA_MUD_HOUSE
+shelf NORTH KOREA | ONGGI_JARS
+shelf NORTH MACEDONIA | MARTENITSA_TREE
+shelf PALAU | PALAU_BAI
+shelf PALESTINE | PALESTINIAN_STONE_HOUSE
+shelf QATAR | ROUND_WATCHTOWER
+shelf SAINT KITTS AND NEVIS | VERVET_MONKEYS
+shelf SAINT LUCIA | CREOLE_HOUSE
+shelf SAINT VINCENT | BREADFRUIT_TREE
+shelf SAMOA | SAMOAN_FALE
+shelf SAN MARINO | TITANO_TOWER
+shelf SAO TOME AND PRINCIPE | PHONOLITE_NEEDLE
+shelf SEYCHELLES | ALDABRA_TORTOISES
+shelf SIERRA LEONE | CHIMPANZEES
+shelf SINGAPORE | HDB_BLOCK
+shelf SOLOMON ISLANDS | LEAF_HOUSE
+shelf SOMALIA | DESERT_ROSE_TREE
+shelf SOUTH SUDAN | SHOEBILL
+shelf SUDAN | FELUCCA
+shelf SURINAME | SURINAME_WOODEN_HOUSE
+shelf SYRIA | HARRAN_BEEHIVE_HOUSES
+shelf TAJIKISTAN | PAMIRI_HOUSE
+shelf TOGO | CALABASH_STALL
+shelf TONGA | TAPA_CLOTH
+shelf TURKMENISTAN | AKHAL_TEKE_HORSE
+shelf TUVALU | CANOE_HOUSE
+shelf VANUATU | LAND_DIVING_TOWER
+shelf VATICAN | VATICAN_POST_BOX
+shelf YEMEN | YEMENI_TOWER_HOUSE
+shelf ZAMBIA | LIONS_ON_ROCK

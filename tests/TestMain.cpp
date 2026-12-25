@@ -59,6 +59,7 @@
 #include "SideStreet.h"
 #include "Spectacle.h"
 #include "Track.h"
+#include "Traces.h"
 #include "Trees.h"
 #include "Vehicles.h"
 #include "VectorFont.h"
@@ -799,6 +800,118 @@ void packTests()
                    back.m_patches[0] == clubs()[0].m_name &&
                    std::find( back.m_achieved.begin(), back.m_achieved.end(), "patch1" ) != back.m_achieved.end(),
                "patches are saved and read, an unknown name is ignored, the first unlocks the bagger" );
+    }
+    {   // What the journey leaves on the car: the records, the stickers' order, the washes.
+        const std::string path = ( std::filesystem::temp_directory_path() / "sunstreak-traces-test.txt" ).string();
+        {
+            std::ofstream old( path );
+            old << "total_km=12\n";
+        }
+        Records before;
+        before.load( path );
+        check( before.m_totalKm == 12.0 && before.m_stickers.empty() && before.m_souvenirs.empty() && before.m_dirt.empty(),
+               "a records file without traces still loads" );
+        Records r;
+        bool    fresh = addSticker( r.m_stickers, "GERMANY" ) && addSticker( r.m_stickers, "FRANCE" ) &&
+                     addSticker( r.m_stickers, "ENGLAND" ) && !addSticker( r.m_stickers, "SCOTLAND" ) &&
+                     !addSticker( r.m_stickers, "GERMANY" ) && !addSticker( r.m_stickers, nullptr ) &&
+                     addSticker( r.m_stickers, "KENYA" );
+        fresh = fresh && addSouvenir( r.m_souvenirs, "HAWAII" ) && !addSouvenir( r.m_souvenirs, "USA" ) &&
+                addSouvenir( r.m_souvenirs, "JAPAN" ) && !addSouvenir( r.m_souvenirs, "ATLANTIS" );
+        Soil soil;
+        soil.m_film = 0.5f;
+        soil.m_splash = 0.25f;
+        soil.m_color = Color{ 162, 72, 42, 255 };
+        r.m_dirt = soilText( soil );
+        r.save( path );
+        Records back;
+        back.load( path );
+        std::filesystem::remove( path );
+        Soil again;
+        check( fresh && back.m_stickers == r.m_stickers && back.m_stickers.size() == 4 && back.m_stickers[3] == "KENYA" &&
+                   std::string( stickerOf( "KENYA" ) ) == "EAK" && back.m_souvenirs == r.m_souvenirs &&
+                   back.m_souvenirs[0] == "USA" && readSoil( back.m_dirt, again ) && again.m_film == 0.5f &&
+                   again.m_splash == 0.25f && again.m_color.r == 162,
+               "stickers in the order of the countries, souvenirs and dirt are saved and read" );
+        int unlettered = 0, shapeless = 0;
+        for ( const std::string &c : shelfCountries() ) shapeless += souvenirShape( c ).empty() ? 1 : 0;
+        for ( const std::string &line : dataLines( dataText( "countries.txt" ) ) )
+            unlettered += stickerOf( splitLine( line, '|' ).front().c_str() ) ? 0 : 1;
+        check( tracesErrors() == 0 && unlettered == 0 && shapeless == 0 && shelfCountries().size() > 190,
+               "data/traces.txt: letters for every country, a souvenir for every place on the shelf" );
+        int own = 0, built = 0, wrong = 0, sized = 0;
+        for ( const DataShape &d : dataShapes() )
+        {
+            if ( !d.m_name.starts_with( "SOUVENIR_" ) && !d.m_name.starts_with( "WASH_" ) ) continue;
+            MeshBuilder m;
+            wrong += buildDataShape( m, d );
+            ++built;
+            if ( !d.m_name.starts_with( "SOUVENIR_" ) ) continue;
+            ++own;
+            sized += m.triangleCount() >= 40 && m.triangleCount() <= 1300 ? 1 : 0;
+            if ( m.triangleCount() < 40 || m.triangleCount() > 1300 )
+                std::printf( "      %s: %d triangles\n", d.m_name.c_str(), static_cast<int>( m.triangleCount() ) );
+        }
+        for ( const std::string &c : shelfCountries() )
+        {
+            bool found = false;
+            for ( const DataShape &d : dataShapes() ) found = found || d.m_name == souvenirShape( c );
+            if ( !found ) std::printf( "      no shape for %s\n", c.c_str() ), ++wrong;
+        }
+        check( own >= 70 && built == own + 3 && wrong == 0 && sized == own, "every souvenir and wash shape builds" );
+        std::printf( "      %d souvenirs of their own, %d places on the shelf\n", own,
+                     static_cast<int>( shelfCountries().size() ) );
+    }
+    {   // Stickers on every vehicle: enough spots, none over another.
+        size_t least = 99, leastBike = 99;
+        bool   apart = true;
+        for ( int car = 0; car < DriveCount; ++car )
+        {
+            const bool  bike = carSpec( car ).m_bike;
+            MeshBuilder body;
+            if ( bike )
+                buildRide( body, playerRide( carSpec( car ).m_two, paintColor( 1 ), Color{ 40, 42, 48, 255 } ),
+                           CarDetailE::PLAYER, false );
+            else
+                buildCar( body, playerShape( car ), paintColor( 1 ), CarDetailE::PLAYER, Dress{}, false );
+            const std::vector<StickerSpot> spots = stickerSpots( body, bike, StickerMost );
+            ( bike ? leastBike : least ) = std::min( bike ? leastBike : least, spots.size() );
+            std::printf( "      %s: %d sticker spots\n", carSpec( car ).m_name, static_cast<int>( spots.size() ) );
+            for ( size_t i = 0; i < spots.size(); ++i )
+                for ( size_t k = i + 1; k < spots.size(); ++k )
+                    apart = apart && Vector3Distance( spots[i].m_at, spots[k].m_at ) > 0.07f;
+        }
+        check( least >= 3 && leastBike >= 1 && apart, "every vehicle has room for stickers, no two at one spot" );
+    }
+    {   // The wash: its spot depends on the seed alone, it washes in two seconds and only a dirty car meets it.
+        Track track( 5 );
+        int    washes = 0;
+        double s = 0.0, again = 0.0;
+        float  side = 0.0f;
+        bool   same = true;
+        for ( int stage = 0; stage < 8; ++stage )
+        {
+            track.generateTo( track.stageStart( stage + 1 ) + 500.0 );
+            if ( !stageWash( track, stage, s, side ) ) continue;
+            ++washes;
+            same = same && stageWash( track, stage, again, side ) && again == s;
+        }
+        Wash wash;
+        Soil soil;
+        wash.m_waiting = true;
+        wash.m_s = 100.0;
+        wash.m_x = 8.0f;
+        soil.m_film = soil.m_splash = 0.9f;
+        WashEvents ev;
+        int        steps = 0;
+        bool       done = false;
+        for ( ; steps < 200 && !done; ++steps )
+        {
+            wash.update( 0.05f, track, 100.0, 7.0f, 0.0f, true, soil, ev );
+            done = ev.m_done;
+        }
+        check( washes >= 1 && same && done && steps >= 39 && steps <= 41 && soil.m_film == 0.0f && !wash.m_busy,
+               "washes stand by the seed's choice and clean in two seconds" );
     }
     {
         Models models;
@@ -4980,6 +5093,7 @@ int main( int argc, char **argv )
             for ( const DataShape &shape : dataShapes() )
             {
                 if ( shape.m_name.rfind( "TRAIN_", 0 ) == 0 ) continue; // Rolling stock on rails has no car body.
+                if ( shape.m_name.rfind( "SOUVENIR_", 0 ) == 0 ) continue; // Toys on a shelf, not vehicles.
                 bool wheels = false, pane = false, body = false, word = false;
                 for ( std::string_view text : shape.m_lines )
                 {
@@ -7914,6 +8028,7 @@ int main( int argc, char **argv )
         std::set<std::string> found, byHand;
         for ( const DataShape &sh : dataShapes() )
         {
+            if ( sh.m_name.rfind( "SOUVENIR_", 0 ) == 0 ) continue; // Dolls and carved things on a shelf.
             std::vector<Vector3> heads, bodies;
             bool                 skinHead = false, person = false;
             for ( std::string_view text : sh.m_lines )

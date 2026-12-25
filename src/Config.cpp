@@ -200,6 +200,8 @@ bool loadSettings( Settings &settings )
                 settings.m_police = val == "1";
             else if ( key == "bumps" )
                 settings.m_bumps = val == "1";
+            else if ( key == "stickers" )
+                settings.m_stickers = val == "1";
             else if ( key == "steer_assist" )
                 settings.m_steerAssist = std::clamp( std::stoi( val ), 0, 2 );
             else if ( key == "brake_assist" )
@@ -279,6 +281,7 @@ bool saveSettings( const Settings &settings )
     out << "seasons=" << settings.m_seasons << "\n";
     out << "police=" << ( settings.m_police ? 1 : 0 ) << "\n";
     out << "bumps=" << ( settings.m_bumps ? 1 : 0 ) << "\n";
+    out << "stickers=" << ( settings.m_stickers ? 1 : 0 ) << "\n";
     out << "steer_assist=" << settings.m_steerAssist << "\n";
     out << "brake_assist=" << ( settings.m_brakeAssist ? 1 : 0 ) << "\n";
     out << "drift=" << settings.m_drift << "\n";

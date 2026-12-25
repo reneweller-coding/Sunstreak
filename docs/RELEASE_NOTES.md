@@ -33,6 +33,10 @@
 - **Nineteen new radio stations, fifty in all:** flamenco in Andalusia, bhangra in the Punjab, zydeco in Louisiana,
   bluegrass in Kentucky, brass and zither in the Alps, cumbia on the coast of Colombia, rai in Algeria, saz in Turkey,
   guzheng in China, soukous on the Congo and more. Left on AUTO the radio plays them where they are at home.
+- **The car shows the journey:** it takes on the land's own dirt (red laterite in West Africa, white salt on the pans, grey
+  slush on salted winter roads), and roadside washes make it shine again: buckets, rollers or a jet lance. Every
+  country driven through leaves its oval sticker at the back (STICKERS in the settings), and people taken along and
+  washes bring souvenirs, one for every country, onto a shelf in the passport.
 - **By the side of country roads:** kilometre stones, bus shelters from Finnish logs to coral stone, wayside crosses,
   shrines and fountains, and warning signs for the animals of the land: 73 new things in all.
 - **Working vehicles:** 46 of them in the traffic by country: post vans, refuse lorries (with the crew on the step in

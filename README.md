@@ -808,6 +808,8 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   The format is described at its top. An environment variable tries it out: `SUNSTREAK_LIFE=football` (or several
   kinds with commas) bakes those kinds in turn in every cell where they can stand, `SUNSTREAK_LIFE=off` bakes none,
   `SUNSTREAK_LIFE=list` prints where the data's own scenes stand.
+- `traces.txt`: what the journey leaves on the player's car: the colour of each land's dirt, how it washes cars, the
+  letters of the country stickers and the souvenir of each country without a shape of its own.
 - `upkeep.txt`: how clean or worn a place is: `walls KIND AMOUNT | WHERE` for soot, damp, peeling plaster and dust on the
   houses, `fresh PCT | WHERE` for the share of freshly painted ones, `cars PCT AMOUNT | WHERE` for the dirt on the cars.
   Without a line the program derives it from the air, the climate and the roads of the place.

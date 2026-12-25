@@ -98,6 +98,9 @@ struct Records
         m_legendBest;                      ///< the best time over each legendary road driven whole (place ID, seconds)
     std::vector<std::pair<std::string, int>> m_legendDrift;   ///< the longest drift on each legendary road (place ID, m)
     std::vector<std::string> m_achieved;   ///< the achievements earned (their keys, Achievements.h)
+    std::vector<std::string> m_stickers;   ///< the countries whose stickers are on the car, oldest first
+    std::vector<std::string> m_souvenirs;  ///< the countries whose souvenirs are on the shelf, in the order received
+    std::string              m_dirt;       ///< the dirt the travelling car carries (soilText(); empty: none)
 
     /**
      * @brief Reads the records file.
