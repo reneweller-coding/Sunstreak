@@ -312,6 +312,9 @@ place TENERE | TENERE | NIGER | DESERT | AGADEZ
     c F0C880
     p DEAD_TREE 0.002 20 100
     p CAMEL 0.006 30 150
+    landmark OW_TE_TREE_MARK 60 75
+    landmark OW_TE_SALINES 60 120
+    once 2
 
 place LAKE_CHAD | LAKE CHAD | CHAD | HAZE | LAC
     hills 2 0 0 0.5
@@ -367,6 +370,9 @@ place OBUDU | OBUDU PLATEAU | NIGERIA | MIST | CROSS RIVER
     p JUNGLE_TREE 0.08 6 120
     p COW 0.01 10 100
     p HUT 0.01 8 60
+    landmark OW_OB_CANOPY_WALK 60 90
+    once 2
+    landmark OW_OB_RANCH_LODGE 60 110
 
 place LAMU | LAMU | KENYA | TROPICAL | LAMU
     sea 1 0 -2
@@ -434,6 +440,8 @@ roam oryx 2 6 18 60 walk 2
     scatter WL_ORYX_DUNE 0.012 11 35 1.1 1.3
     scatter WL_BABOONS_ROCK 0.01 13 40 1.1 1.3
     scatter WL_OSTRICH_CHICKS 0.009 10 30 1.1 1.3
+landmark OW_FR_VIEWPOINT 60 75
+landmark OW_FR_HOT_SPRINGS 60 120
 
 place ILHA_DE_MOCAMBIQUE | ILHA DE MOCAMBIQUE | MOZAMBIQUE | TROPICAL | NAMPULA
     island ILHA DE MOCAMBIQUE
