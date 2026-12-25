@@ -150,8 +150,9 @@ place LAKE_ATITLAN | LAKE ATITLAN | GUATEMALA | MORNING | SOLOLA
     scatter RG_FIREWOOD_CARRIER 0.022 7.5 8 1 1
     scatter RG_WEAVERS 0.022 9 11 1 1
     scatter GUATEMALAN_TEXTILE_STALL 0.022 8 9 1 1
-    landmark RG_ATITLAN_CONES 190 215
-    once 3
+    landmark RG_ATITLAN_CONES 350 600
+    floating
+    once 4
     landmark RG_WHITE_CHAPEL 22 36
     once 2
     landmark RG_LAKE_JETTY 20 34
@@ -232,7 +233,8 @@ place BOQUETE | BOQUETE | PANAMA | MORNING | CHIRIQUI
     scatter RG_NGABE_PICKERS 0.022 7.5 8.5 1 1
     scatter RG_FRESAS_STALL 0.022 8 9 1 1
     scatter RG_JARDIN 0.022 10 16 1 1
-    landmark RG_BARU 180 215
+    landmark RG_BARU 350 600
+    once 4
     landmark RG_CAFE_BOQUETE 26 44
     once 3
     landmark RG_JARDIN 10 14

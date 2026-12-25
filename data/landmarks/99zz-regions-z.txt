@@ -93,7 +93,6 @@ shape RG_GASPE_HOUSE
 shape RG_PERCE_ROCK
     # The pierced rock off Perce: a long wall of warm limestone with sheer sides, higher at the seaward end, one arch
     # through it, green on top and a lone pillar beyond.
-    box 0 -1 0 16 1.6 62 3A6A8A water
     tbox 0 -1 -22 7 24 0 40 -24 5 21 C8966A
     tbox 0 -1 -40 6 6 0 30 -38 3 3 BE8E64
     box 0 20 6.5 4.5 7 5 C8966A
@@ -259,7 +258,7 @@ shape RG_MUSKOKA_COTTAGE
 shape RG_BOATHOUSE
     # A boathouse on the lake: two slips with open mouths, a shingled upper room with a deck and a flagless rail, a
     # varnished launch half in its shade.
-    box -3 0.04 0 9 0.06 14 3A6A7A water
+    home place:MUSKOKA | 0.008 8 40 | shore
     box -4 0.45 0 3.4 0.12 6 9A7A54
     mirror
     box -4 2 5.6 3 1.45 0.25 6A4A36
