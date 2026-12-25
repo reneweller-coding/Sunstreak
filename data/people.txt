@@ -1358,3 +1358,12 @@ outfit region:MALI/KAYES | traditional | 45 | m | widerobe | kufi:0.6 | - | top=
 outfit region:MALI/KAYES | traditional | 55 | f | longdress shawl | headscarf:0.9 | basket:0.15 bag:0.05 | top=1E2A60,243A7A,3A5AA0,18204A accent=9AB0D8 head=1E2A60,3A5AA0,9AB0D8
 outfit region:BURKINA FASO/SAHEL | traditional | 50 | m | widerobe | straw:0.5 turban:0.5 | stick:0.2 | top=2A3A6A,E8E4D8,5A7A9A,3A3A30 accent=8A6A3A head=C8A858,E8E4D8,1E2450
 outfit region:BURKINA FASO/SAHEL | traditional | 55 | f | shirt wrap | headscarf:0.9 | jar:0.2 basket:0.1 | top=D8402A,2A2A60,E8A030,1E4A6A bottom=2A2A60,1E2450,8A2A3A,1E4A6A accent=D8D0C0 head=2A3A8A,D8402A,1E2450
+# --- Fill M17
+outfit region:SENEGAL/DIOURBEL | traditional | 75 | m | widerobe | kufi:0.6 turban:0.15 | - | top=F6F4EC,ECE8DC,F2F0E8,E4ECF4,D8E0F0 accent=D8D0BC,C8A030 head=F6F4EC,ECE8DC,2A5A8A
+outfit region:SENEGAL/DIOURBEL | traditional | 70 | f | longdress shawl | headscarf:0.95 | basket:0.15 | top=F4F2EA,1E5AA8,2E8A5A,E8A030,7A3A8A accent=F4F2EA,D8B040 head=F4F2EA,1E5AA8,E8A030
+outfit region:NIGERIA/KADUNA | traditional | 65 | m | widerobe | turban:0.45 kufi:0.45 | - | top=ECE8DC,D8E0F0,2A4A8A,3A6A4A,6A2A3A accent=C8A030,E8E4D8 head=ECE8DC,1E2A5A,8A2A2A
+outfit region:NIGERIA/EDO | traditional | 30 | m | shirt wrap | beanie:0.3 | - | top=F4F2EA,ECE8DC,B8281E bottom=F4F2EA,B8281E accent=C8503A head=B8281E,D84830
+outfit region:NIGERIA/EDO | traditional | 30 | f | longdress scarf | headscarf:0.3 turban:0.2 | bag:0.15 | top=B8281E,D83A2A,F4F2EA,E8603A accent=E8603A,D84830 head=B8281E,E86040
+outfit region:NIGERIA/RIVERS | traditional | 26 | m | shirt wrap | bowler:0.6 | - | top=ECE8DC,6A1E2A,1E3A6A,2A5A3A bottom=2A2A40,6A1E2A,1E3A6A accent=C8A030 head=1E1E22,3A2A22
+outfit region:NIGERIA/RIVERS | traditional | 30 | f | shirt wrap | turban:0.6 headscarf:0.2 | bag:0.15 | top=F4F0E4,E8506A,E8B020 bottom=8A1E2A,1E3A6A,2A6A4A accent=E8C040 head=8A1E2A,D8A030,1E5A8A
+outfit region:NIGERIA/OYO | traditional | 32 | m | widerobe | cap:0.7 | - | top=3A2A5A,6A2A2A,C8B890,2A4A6A,8A6A3A accent=C8A030 head=3A2A5A,6A2A2A,C8B890

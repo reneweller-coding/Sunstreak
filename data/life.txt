@@ -447,3 +447,9 @@ anglers | place:KAYES, place:UPPER_GUINEA | water | any | 0.1
 boat_launch | place:MARITIME_GUINEA | water | any | 0.12 | sea
 washing | place:KAYES, place:UPPER_GUINEA | water | any | 0.08 | fresh
 washing_line | place:KAYES, place:MARITIME_GUINEA | village | any | 0.08
+# --- Fill M17
+anglers | place:AGADIR, place:ORAN, place:SOUSSE | water | any | 0.07
+swimmers | place:AGADIR, place:SOUSSE | water | warm | 0.08
+boat_launch | place:PORT_HARCOURT | water | any | 0.12
+anglers | place:KADUNA | water | any | 0.08
+cafe | place:ORAN, place:SOUSSE | town | any | 0.04

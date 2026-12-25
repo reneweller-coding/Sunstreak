@@ -1398,3 +1398,16 @@ lamp      | place:VORONEZH, place:OMSK | LAMP_GLOBES | reach=0
 furniture | place:ROSTOV_ON_DON, place:VORONEZH | RUSSIAN_POST_BOX*0.5 BENCH_IRON*2 BIN_IRON STREET_CLOCK*0.5 BUS_SHELTER_GLASS*0.5
 furniture | place:OMSK | BENCH_IRON*2 PLANTER_FLOWERS*3 ADVERTISING_COLUMN BIN_IRON
 furniture | place:NAMANGAN | PLANTER_FLOWERS*4 DT_CA_TAPCHAN BENCH_WOOD BIN_IRON
+# --- Fill M17
+wires     | place:AGADIR | none
+wires     | place:ORAN, place:SOUSSE | loose
+wires     | place:IBADAN, place:PORT_HARCOURT, place:KADUNA, place:ZARIA, place:BENIN_CITY | tangle
+wires     | place:TOUBA | loose
+tree      | place:AGADIR | PALM*3 FLAMETREE
+tree      | place:SOUSSE | PALM*3 ORANGE
+tree      | place:TOUBA | NEEM
+tree      | place:IBADAN | FLAMETREE NEEM PALM
+tree      | place:PORT_HARCOURT | PALM*2 FLAMETREE*2
+tree      | place:KADUNA | NEEM
+tree      | place:ZARIA | NEEM*4 PALM
+tree      | place:BENIN_CITY | PALM FLAMETREE NEEM

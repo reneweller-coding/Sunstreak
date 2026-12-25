@@ -385,3 +385,9 @@ place:TIRUCHIRAPPALLI | riverside | wall=A89478 coping=C8B89C tree=palm boats=no
 place:PATNA           | riverside | wall=B49C7C coping=D4C0A0 tree=neem boats=NOUKA_BOAT,NOUKA_BOAT
 place:VISAKHAPATNAM   | promenade | rail=painted paint=2A78B8 tree=palm beach
 place:VIJAYAWADA      | riverside | wall=9A9084 coping=C8C0B0 tree=palm boats=NOUKA_BOAT
+# --- Fill M17
+place:AGADIR        | promenade | rail=parapet paint=F4F2EA tree=palm beach
+place:ORAN          | promenade | rail=balustrade tree=palm
+place:SOUSSE        | promenade | rail=painted paint=1E5FA8 tree=palm beach
+place:PORT_HARCOURT | harbour   | boats=PANGA_BOAT,PANGA_BOAT
+place:KADUNA        | riverside | tree=neem rail=none

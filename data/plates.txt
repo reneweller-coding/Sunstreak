@@ -1605,3 +1605,7 @@ code place:OMSK | 55:700 155:300
 code place:VORONEZH | 36:700 136:300
 code place:SHYMKENT | 17:1000
 code place:NAMANGAN | 50:1000
+# --- Fill M17
+code place:AGADIR | 33:900 34:100
+code place:ORAN | 31:1000
+code place:TOUBA | DL:900 DK:100

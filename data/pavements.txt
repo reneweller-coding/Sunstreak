@@ -610,3 +610,7 @@ TILES    | place:OMSK | B8ACA0 988A80 | size=0.35
 SLABS    | place:VORONEZH | B4B0A8 8E8A84 | size=0.5
 TILES    | place:SHYMKENT | CCB896 A8906C | size=0.5
 BRICK    | place:NAMANGAN | C8A878 A08058 | size=0.3
+# --- Fill M17
+TILES    | place:AGADIR | D8C0A0 B89C7A | size=0.4
+EARTH    | place:ZARIA | C08C5C A87448 | size=1.0
+BRICK    | place:BENIN_CITY | B8684A 8E4A34 | size=0.25
