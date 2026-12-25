@@ -323,3 +323,13 @@ HERD_FRIESIAN | place:BOYACA | all | meadow | 0.3 | scatter
 HERD_WHITE_ZEBU | place:CHIQUITOS | all | meadow | 0.4 | scatter
 HERD_HEREFORD | place:TACUAREMBO | all | meadow | 0.5 | scatter
 HERD_GOATS | place:AYACUCHO | all | any | 0.08 | scatter
+# --- Regions M
+HERD_BUFFALO | place:IRRAWADDY_DELTA, place:KAYIN | all | any | 0.05 | edge
+HERD_ZEBU | place:ISAN, place:TONLE_SAP, place:KAMPOT | all | rice_stubble, ploughed, meadow | 0.15 | edge
+HERD_DUCKS | place:CENTRAL_PLAINS | all | rice_flooded, rice_stubble, rice | 0.12 | edge
+MATS_RICE | place:PLAIN_OF_JARS | 11-1 | any | 0.15 | edge
+
+# --- Regions N
+HERD_BUFFALO | place:MINANGKABAU, place:FLORES, place:ILOCOS | all | any | 0.05 | edge
+HERD_ZEBU | place:MADURA | all | any | 0.08 | edge
+HERD_DUCKS | place:KEDAH | all | rice_flooded, rice_stubble | 0.08 | edge

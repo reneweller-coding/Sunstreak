@@ -1,0 +1,712 @@
+# Regions of countries that had too few, package N (data/places/96-regions-n-malay-archipelago.txt): houses, churches,
+# landmarks and things at the roadside of Malaysia, Indonesia, the Philippines and Papua New Guinea.
+
+# ---- Houses and churches ------------------------------------------------------------------------------------------
+
+shape RG_KEDAH_HOUSE
+    # A Kedah Malay house: plank walls on many posts, a long steep roof, an open porch with stairs to the road.
+    box 0 0.02 0 3.8 0.02 4.6 9A8262
+    repeat 4 0 0 2.5
+    mirrorx
+    box 2.2 0.6 -3.75 0.15 0.6 0.15 C8BCA8
+    box -0.3 1.3 0 2.5 0.1 4.2 6A4A30
+    box -0.5 2.55 0 2.1 1.15 4.0 A
+    gable -0.5 3.7 0 2.1 4.0 2.3 0.5 B A
+    box 2.3 1.35 0.6 0.9 0.06 2.0 8A6A48
+    repeat 2 0 0 3.8
+    tube 3.1 1.4 -1.2 3.1 3.1 -1.2 0.08 4 6A4A30
+    quad 1.6 3.6 -1.5 3.4 3.0 -1.5 3.4 3.0 2.7 1.6 3.6 2.7 B:0.85
+    casements 1.62 2.0 -3.7 0 1 2.4 1.4 2 1 0.7 1.1 E8E4D8 shutters C
+    casements 1.62 2.0 2.0 0 1 1.9 1.4 1 1 0.8 1.1 E8E4D8 shutters C
+    box 1.63 2.3 0.6 0.02 0.9 0.5 4A2E1E
+    repeat 4 0.35 -0.3 0
+    box 3.35 1.1 0.6 0.18 0.05 0.6 8A6A48
+
+shape RG_LONGHOUSE
+    # A Sarawak longhouse: many family doors side by side under one long roof, the shared gallery open to the front.
+    box 0 0.02 0 4.4 0.02 10.0 8A5A3A
+    repeat 8 0 0 2.6
+    mirrorx
+    tube 2.8 0 -9.1 2.8 1.6 -9.1 0.14 5 5A4432
+    box 0 1.65 0 3.4 0.1 9.6 6A4E34
+    box -1.2 2.95 0 2.0 1.2 9.4 A
+    gable -0.5 4.15 0 2.9 9.6 1.9 0.6 B A
+    repeat 7 0 0 3.0
+    tube 2.9 1.7 -9.0 2.9 3.95 -9.0 0.09 4 5A4432
+    box 2.9 2.55 0 0.05 0.05 9.3 7A5C3C
+    repeat 6 0 0 3.0
+    box 0.82 2.65 -7.5 0.02 0.9 0.45 3A261A
+    repeat 6 0 0 3.0
+    casements 0.81 2.5 -6.8 0 1 1.4 1.0 1 1 0.8 0.7 E8E4D8
+    repeat 5 0 0 3.6
+    box 1.9 1.78 -7.2 0.5 0.02 1.2 C8A460
+    person 2.2 1.75 -1.0 0 sit woman full dress 2A3A5A seat 0.2
+    tube 4.6 0 3.2 3.3 1.7 3.2 0.14 5 7A5434
+
+shape RG_GADANG
+    # A Minangkabau rumah gadang: a long house of carved dark-red boards on posts under a roof that rises in horns.
+    box 0 0.02 0 3.6 0.02 7.0 9A8262
+    repeat 6 0 0 2.4
+    mirrorx
+    tube 2.1 0 -6.0 2.1 1.3 -6.0 0.14 5 5A3A24
+    tbox 0 1.3 0 2.4 6.3 0 3.9 0 2.5 6.7 A
+    box 2.5 2.15 0 0.03 0.12 6.4 D8A030
+    casements 2.47 2.4 -5.6 0 1 11.2 1.1 6 1 0.7 0.9 D8A030 shutters 7A2A1E
+    mirror
+    quad -2.8 3.9 0 2.8 3.9 0 0 5.9 0 0 5.9 0.1 B
+    mirror
+    quad 2.9 3.8 0 2.9 4.5 7.2 0 6.3 7.2 0 5.5 0 B
+    mirror
+    quad -2.9 3.8 0 -2.9 4.5 7.2 0 6.3 7.2 0 5.5 0 B
+    mirror
+    tri 2.9 4.5 7.2 -2.9 4.5 7.2 0 6.3 7.2 A
+    mirror
+    tube 0 6.2 6.4 0 8.6 8.6 0.16 5 B
+    mirror
+    spire 0 8.5 8.55 0.13 0.9 5 D8B040
+    mirror
+    quad 2.9 4.2 3.6 1.6 5.3 3.6 1.0 7.2 5.0 2.9 4.5 5.0 B:0.9
+    mirror
+    tube 0.8 5.6 3.8 1.1 7.7 5.4 0.1 4 B
+    box 3.0 1.3 0 0.6 0.08 1.2 7A2A1E
+    gable 3.1 3.4 0 0.8 1.1 1.0 0.15 B A
+    mirror
+    tube 3.6 1.3 1.0 3.6 3.4 1.0 0.1 4 7A2A1E
+    box 2.5 2.3 0 0.03 0.95 0.55 3A1A10
+    repeat 4 0.35 -0.32 0
+    box 3.75 1.2 0 0.18 0.05 0.8 C8BCA8
+
+shape RG_RANGKIANG
+    home place:MINANGKABAU | 0.016 8 35 | country
+    # A rangkiang: the rice granary of the yard, narrow at the foot and wide above, on four posts, with a horned roof.
+    mirror
+    mirrorx
+    tube 0.8 0 0.9 0.8 1.4 0.9 0.12 5 5A3A24
+    tbox 0 1.4 0 0.9 1.0 0 3.2 0 1.3 1.45 A35A2A
+    box 0 2.3 0 1.15 0.06 1.3 D8A030
+    mirror
+    quad 1.6 3.2 0 1.6 3.6 2.0 0 4.7 2.0 0 4.0 0 3A3430
+    mirror
+    quad -1.6 3.2 0 -1.6 3.6 2.0 0 4.7 2.0 0 4.0 0 3A3430
+    mirror
+    tri 1.6 3.6 2.0 -1.6 3.6 2.0 0 4.7 2.0 A35A2A
+    mirror
+    tube 0 4.6 1.8 0 6.0 2.8 0.08 4 3A3430
+    box 1.2 2.4 0 0.03 0.35 0.3 3A1A10
+
+shape RG_SURAU
+    # A Minangkabau surau and mosque: white walls, a roof of three tiers one above the other, ending in a point.
+    box 0 0.25 0 3.62 0.25 3.9 B8B0A0
+    box 0 2.4 0 3.6 1.9 3.6 A
+    casements 3.61 1.2 -3.4 0 1 6.8 1.9 4 1 0.8 1.4 2E6A48
+    hip 0 4.3 0 3.6 3.6 1.3 0.9 B
+    box 0 5.7 0 2.2 0.5 2.2 A
+    hip 0 6.2 0 2.2 2.2 1.1 0.8 B
+    box 0 7.5 0 1.1 0.4 1.1 A
+    hip 0 7.9 0 1.1 1.1 1.7 0.6 B
+    tube 0 9.5 0 0 10.6 0 0.06 4 C8C8C0 shiny
+    blob 0 10.2 0 0.22 0.22 0.22 D8D8D0 shiny plain
+    box 3.62 1.5 0 0.03 1.0 0.65 2E6A48
+
+shape RG_NGADA_HOUSE
+    # A Ngada house of Flores: a low wooden house with a veranda under a very tall roof of thatch.
+    box 0 0.02 0 3.4 0.02 3.6 9A8262
+    mirror
+    mirrorx
+    box 2.0 0.35 2.4 0.2 0.35 0.2 7A766E
+    box 0 0.8 0 2.6 0.1 3.0 6A4A30
+    box -0.6 1.8 0 1.7 0.9 2.6 A
+    box 1.13 1.7 0 0.02 0.75 0.5 3A1A10
+    box 1.14 1.7 -1.5 0.02 0.6 0.55 8A3A20
+    box 1.14 1.7 1.5 0.02 0.6 0.55 8A3A20
+    tbox -0.2 2.7 0 2.9 3.2 -0.6 6.4 0 0.25 1.3 B
+    tbox -0.2 2.55 0 2.95 3.25 -0.2 2.75 0 2.9 3.2 B:0.8
+    box -0.6 6.5 0 0.3 0.12 1.4 B:0.7
+    mirror
+    tube -0.6 6.4 1.3 -0.6 7.1 1.4 0.05 3 3A2A1A
+    mirror
+    tube 2.5 0.8 2.7 2.5 2.75 2.7 0.08 4 6A4A30
+    repeat 2 0.4 -0.3 0
+    box 2.9 0.6 0 0.2 0.05 0.6 7A5A3A
+
+shape RG_MADURA_HOUSE
+    # Madura: a plastered house with a deep tiled veranda, its ridge ends turned up, painted pillars.
+    box 0 0.15 0 3.4 0.15 4.0 B8AC98
+    box -0.8 1.75 0 2.0 1.45 3.6 A
+    hip -0.8 3.2 0 2.0 3.6 1.9 0.4 B
+    quad 1.2 3.2 -3.9 3.4 2.7 -3.9 3.4 2.7 3.9 1.2 3.2 3.9 B:0.9
+    repeat 4 0 0 2.5
+    cyl 3.1 0.3 -3.75 0.11 0.11 2.4 6 2E7A6A
+    mirror
+    tube -0.8 5.1 1.7 -0.8 5.8 2.3 0.09 4 B
+    box 1.22 1.45 0 0.02 1.15 0.55 2E6A8A
+    casements 1.21 1.0 -3.3 0 1 2.4 1.4 2 1 0.7 1.1 D8A030 shutters 2E6A8A
+    casements 1.21 1.0 0.9 0 1 2.4 1.4 2 1 0.7 1.1 D8A030 shutters 2E6A8A
+
+shape RG_ILOCOS_HOUSE
+    # An old Ilocos house: a ground floor of red brick, above it wood with sliding windows of capiz shell, a hip roof.
+    box 0 1.5 0 2.9 1.5 4.6 A
+    repeat 6 0 0.45 0
+    box 0 0.3 0 2.91 0.02 4.61 A:0.75
+    box 0 4.3 0 2.9 1.3 4.8 E8DCC0
+    box 0 3.05 0 2.92 0.1 4.9 6A4A30
+    repeat 4 0 0 2.3
+    box 2.91 4.35 -3.45 0.03 0.85 0.95 ECEADA
+    repeat 4 0 0 2.3
+    casements 2.93 3.5 -4.4 0 1 1.9 1.7 3 3 0.5 0.45 7A5A3A
+    hip 0 5.6 0 2.9 4.8 1.9 0.6 B
+    box 2.92 1.15 0 0.03 1.15 0.7 4A2E1E
+    mirror
+    box 2.92 1.5 2.9 0.03 0.65 0.55 3A2A20
+    mirror
+    box 2.91 2.25 2.9 0.02 0.12 0.65 A:0.8
+
+shape RG_ILOCOS_CHURCH
+    # An earthquake baroque church of Ilocos: a broad gabled front of pale coral stone and brick, great side buttresses.
+    box 0 -0.6 0 5.0 1.4 9.0 B8A888
+    box 0 4.3 -0.3 4.0 3.5 8.2 A
+    gable 0 7.8 -0.3 4.0 8.2 3.0 0.3 B A
+    box 0 5.2 8.2 4.6 4.4 0.5 A
+    tri -4.6 9.6 8.72 4.6 9.6 8.72 0 13.4 8.72 A
+    tri 4.6 9.6 7.7 -4.6 9.6 7.7 0 13.4 7.7 A
+    repeat 3 0 2.9 0
+    box 0 3.4 8.75 4.7 0.14 0.1 A:0.78
+    repeat 4 2.55 0 0
+    box -3.82 5.6 8.76 0.22 4.0 0.14 A:0.88
+    box 0 2.4 8.74 0.9 1.6 0.05 4A2E1E
+    mirror
+    box 2.5 2.1 8.74 0.5 1.0 0.05 4A2E1E
+    box 0 7.6 8.74 0.55 0.8 0.05 3A2A20
+    box 0 13.9 8.2 0.08 0.7 0.08 D8D0BC
+    box 0 14.1 8.2 0.35 0.07 0.07 D8D0BC
+    mirrorx
+    repeat 4 0 0 4.0
+    tbox 4.9 0 -6.6 1.4 0.85 4.2 6.6 0 0.3 0.75 A:0.92
+    mirrorx
+    repeat 4 0 0 4.0
+    cyl 5.4 4.0 -6.6 0.75 0.75 0.4 10 A:0.82
+
+shape RG_NEGROS_HOUSE
+    # Negros: a plantation workers' wooden house, painted, on low blocks, with a window flap propped open and a tin roof.
+    box 0 0.02 0 3.0 0.02 3.6 9A7A56
+    mirror
+    mirrorx
+    box 1.9 0.3 2.6 0.2 0.3 0.2 A8A49C
+    box -0.2 1.9 0 2.1 1.3 3.0 A
+    gable -0.2 3.2 0 2.1 3.0 1.3 0.5 B A
+    box 1.92 1.55 0 0.02 0.95 0.45 5A3A24
+    mirror
+    box 1.92 2.1 1.7 0.02 0.45 0.55 2A2018
+    mirror
+    quad 1.93 2.55 1.15 2.55 2.2 1.15 2.55 2.2 2.25 1.93 2.55 2.25 B:0.9
+    box 2.5 0.3 0 0.4 0.08 0.7 8A6A48
+
+shape RG_IVATAN_HOUSE
+    # Batanes: an Ivatan stone house, walls a metre thick washed with lime, small deep windows, a thick steep cogon roof.
+    box 0 0.02 0 3.4 0.02 4.8 9A9480
+    box 0 1.35 0 2.8 1.35 4.2 A
+    repeat 3 0 0 2.5
+    box 2.82 1.3 -2.5 0.03 0.6 0.5 5A4630
+    repeat 3 0 0 2.5
+    box 2.86 1.3 -2.5 0.02 0.5 0.4 2A201A
+    box 2.82 1.05 1.25 0.03 1.05 0.45 5A3A24
+    mirror
+    box 0 0.5 4.25 2.85 0.5 0.12 A:0.8
+    hip 0 2.55 0 2.9 4.3 2.9 0.55 B
+    tbox 0 2.45 0 3.45 4.85 0 2.75 0 3.35 4.75 B:0.78
+    box 0 5.45 0 0.22 0.18 1.5 B:0.72
+
+shape RG_SIARGAO_HOUSE
+    # Siargao: a bright wooden house on short posts with a porch and a palm-thatch or tin roof.
+    box 0 0.02 0 3.2 0.02 3.6 CDB88A
+    mirror
+    mirrorx
+    tube 1.8 0 2.6 1.8 0.8 2.6 0.12 5 6A5844
+    box -0.3 0.85 0 2.2 0.08 3.0 7A5A3A
+    box -0.7 2.0 0 1.8 1.1 2.8 A
+    hip -0.6 3.1 0 1.9 2.9 1.6 0.7 B
+    quad 1.1 3.1 -3.1 2.8 2.55 -3.1 2.8 2.55 3.1 1.1 3.1 3.1 B:0.85
+    repeat 3 0 0 2.8
+    tube 1.9 0.9 -2.8 1.9 2.8 -2.8 0.07 4 ECE8DC
+    mirror
+    box 1.85 1.3 1.9 0.04 0.04 0.9 ECE8DC
+    box 1.12 1.75 0 0.02 0.8 0.45 2A201A
+    casements 1.11 1.45 -2.5 0 1 1.8 1.0 1 1 0.9 0.8 ECE8DC shutters C
+    casements 1.11 1.45 0.8 0 1 1.8 1.0 1 1 0.9 0.8 ECE8DC shutters C
+
+shape RG_SEPIK_HOUSE
+    # A Sepik village house: a long floor of palm wood high on posts under a steep roof of sago leaf.
+    box 0 0.02 0 3.2 0.02 5.0 7A6448
+    repeat 4 0 0 2.8
+    mirrorx
+    tube 2.0 0 -4.2 2.0 2.0 -4.2 0.14 5 5A4432
+    box 0 2.05 0 2.4 0.1 4.6 5A4230
+    box -0.3 2.95 0 1.8 0.8 4.3 A
+    gable -0.2 3.6 0 2.4 4.5 2.6 0.45 B A
+    box 1.52 2.8 0.4 0.02 0.65 0.45 2A1A10
+    tube 3.3 0 0.4 2.0 2.1 0.4 0.12 5 6A5038
+    repeat 7 -0.18 0.29 0
+    box 3.15 0.3 0.4 0.05 0.04 0.4 6A5038
+
+# ---- Landmarks ----------------------------------------------------------------------------------------------------
+
+shape RG_KERIANG
+    # Gunung Keriang: a lone, long, low limestone hill above the flat paddies of Kedah, wooded, with pale cliffs.
+    blob 0 4 0 32 30 70 46723A 0.45 leafy
+    blob 0 16 -20 22 28 34 3E6A34 0.55 leafy
+    blob 4 10 28 20 24 28 4A7A3E 0.55 leafy
+    blob 16 8 -12 16 20 16 9A968A 0.6
+    blob 18 6 12 12 14 12 A8A496 0.6
+    blob -2 38 -22 10 9 16 46723A 0.7 leafy
+
+shape RG_NGADHU
+    # The yard of a Ngada village: thatched umbrella posts (ngadhu), a little shrine house (bhaga) and standing stones.
+    box 0 -1.0 0 6 1.2 11 8A7A62
+    repeat 3 0 0 7
+    tube -1 0 -7 -1 2.6 -7 0.3 7 6A4428
+    repeat 3 0 0 7
+    spire -1 2.2 -7 1.7 2.0 10 8A7448
+    repeat 3 0 0 7
+    box -1 4.45 -7 0.06 0.35 0.3 3A2A1A
+    repeat 2 0 0 7
+    box 1.8 0.9 -3.5 0.8 0.7 0.7 6A3A22
+    repeat 2 0 0 7
+    gable 1.8 1.6 -3.5 0.8 0.7 1.1 0.4 8A7448 6A3A22
+    box -3.4 1.0 -4.6 0.18 0.9 0.5 7A766E
+    box -3.6 1.3 -2.0 0.22 1.2 0.35 6A6660
+    box -3.3 0.8 0.8 0.16 0.7 0.45 7A766E
+    box -3.5 1.15 3.6 0.2 1.05 0.4 66625C
+    box 3.4 0.45 0 0.8 0.12 1.6 7A766E
+    mirror
+    box 3.4 0.25 1.2 0.2 0.1 0.2 5E5A56
+
+shape RG_INERIE
+    # Mount Inerie over Bajawa: a sharp, almost perfect cone, forest at its foot, pale bare streaks at the top.
+    cyl 0 -2 0 110 38 90 14 3E6A40
+    cyl 0 88 0 38 4 48 14 7A7462
+    spire 0 135.5 0 4 6 8 8A8270
+    tri 6 134 2 30 96 14 26 94 -2 A8A08C
+    tri 6 130 -6 34 90 -20 24 92 -26 9A9280
+
+shape RG_PAOAY_TOWER
+    # The bell tower that stands apart from an Ilocos church: four storeys of brick and coral stone, stepped and domed.
+    box 0 -0.8 0 4.0 1.6 4.0 B8A888
+    box 0 3.8 0 3.2 3.0 3.2 D0B890
+    box 0 6.9 0 3.5 0.2 3.5 A8684A
+    box 0 9.4 0 2.7 2.3 2.7 C8A880
+    box 0 11.9 0 3.0 0.2 3.0 A8684A
+    box 0 14.0 0 2.2 1.9 2.2 D0B890
+    box 0 16.1 0 2.5 0.2 2.5 A8684A
+    cyl 0 16.3 0 1.8 1.8 2.0 8 C8A880
+    dome 0 18.3 0 1.9 1.8 A8684A
+    box 0 20.6 0 0.07 0.7 0.07 D8D0BC
+    box 0 20.8 0 0.3 0.06 0.06 D8D0BC
+    box 3.22 2.6 0 0.03 1.6 0.8 4A2E1E
+    box 2.72 9.4 0 0.03 1.1 0.7 2A201A
+    box 2.22 14.0 0 0.03 1.0 0.6 2A201A
+
+shape RG_SUGAR_MILL
+    # A sugar central of Negros: tall iron mill halls, two high chimneys, cane trucks waiting in the yard.
+    box 0 -1.2 0 12 2.8 20 9A8A70
+    box -2 6.4 -5 7 4.8 9 9AA0A4
+    gable -2 11.2 -5 7 9 3.0 0.5 7A4A3A 9AA0A4
+    box -2 4.6 10 6 3.0 6 B0B4B4
+    gable -2 7.6 10 6 6 2.2 0.4 8A5A48 B0B4B4
+    repeat 8 0 0 2.2
+    box 5.02 5.6 -12.8 0.02 1.0 0.6 3A4044
+    mirror
+    cyl -8 1.6 3 1.3 1.0 24 10 C8C0B4
+    mirror
+    cyl -8 20 3 1.15 1.1 1.2 10 A83A2A
+    box 8 2.6 -8 1.1 0.5 2.6 4A4A4C
+    box 8 3.8 -8 1.2 0.7 2.4 9A9A48
+    box 8 2.6 4 1.1 0.5 2.6 4A4A4C
+    box 8 3.8 4 1.2 0.7 2.4 8A8A40
+
+shape RG_KANLAON
+    # Kanlaon: the broad forested volcano over the cane fields, a thread of grey smoke at its crater.
+    cyl 0 -3 0 150 70 60 16 3E6440
+    cyl 0 57 0 70 16 45 16 48685A
+    cyl 0 102 0 16 13 4 12 6A6A60
+    blob 2 116 4 8 9 10 B8BCC0 0.5 plain
+    blob 6 130 14 12 11 15 C8CCD0 0.5 plain
+
+shape RG_NAIDI_LIGHT
+    # The lighthouse of Basco on the green Naidi hill: a white tower of 20 m with a gallery and a red lantern.
+    blob 0 -2 0 18 6 24 5E9A44 0.25 plain
+    cyl 0 3 0 3.2 2.4 17 8 F4F2EC
+    repeat 3 0 4.4 0
+    box 2.9 6 0 0.06 0.6 0.35 2A3A4A
+    cyl 0 20 0 3.3 3.3 0.35 10 E8E4DC
+    halo 0 21.0 0 3.2 0.06 12 8A2A22
+    cyl 0 20.35 0 1.7 1.7 2.2 8 A8C8D8 glass
+    spire 0 22.55 0 2.2 1.8 8 B8302A
+    box 0 4.0 4.6 2.4 1.8 2.2 F4F2EC
+    hip 0 5.8 4.6 2.4 2.2 1.0 0.3 B8302A
+
+shape RG_SURF_TOWER
+    home place:SIARGAO | 0.040 2 60 | shore
+    # Cloud 9 on Siargao: a wooden boardwalk out over the water to a three-storey thatched viewing tower.
+    repeat 9 4.5 0 0
+    box 0 1.3 0 2.3 0.1 1.0 A8845A
+    repeat 9 4.5 0 0
+    mirror
+    tube 0 -1 0.85 0 1.3 0.85 0.12 4 6A4A30
+    repeat 9 4.5 0 0
+    box 0 2.3 0.95 2.3 0.05 0.05 8A6A48
+    at 42 0 0
+    mirrorx
+    mirror
+    tube 2.6 -1 2.6 2.2 10 2.2 0.18 5 7A5434
+    box 0 1.3 0 3.2 0.12 3.2 A8845A
+    box 0 4.6 0 3.0 0.12 3.0 A8845A
+    box 0 7.6 0 2.7 0.12 2.7 A8845A
+    mirror
+    box 0 5.6 2.9 2.9 0.05 0.05 8A6A48
+    mirror
+    box 0 8.6 2.6 2.6 0.05 0.05 8A6A48
+    hip 0 10 0 2.8 2.8 2.4 0.8 9A8450
+    person 0.8 7.72 0.5 0 watch man top tshirt D84830 bottom shorts 2A4A6A
+    person -0.6 4.72 -1.0 0 stand woman top tshirt 2A8AC8 bottom shorts 3A3A40
+
+shape RG_HAUS_TAMBARAN
+    # A haus tambaran of the Sepik: the great ceremonial house, its front gable leaning forward high above a painted face.
+    box 0 0.02 0 5.5 0.02 11 7A6448
+    repeat 6 0 0 3.6
+    mirrorx
+    tube 3.0 0 -9.0 3.0 2.4 -9.0 0.3 6 5A4232
+    box 0 2.5 0 3.6 0.15 9.8 5A4230
+    mirror
+    quad 4.4 3.0 -9.5 4.4 3.0 0 0 9.0 0 0 6.5 -9.5 8A7448
+    mirror
+    quad -4.4 3.0 -9.5 -4.4 3.0 0 0 9.0 0 0 6.5 -9.5 8A7448
+    mirrorx
+    quad 4.4 3.0 0 4.4 3.0 10 0 18 11.5 0 9.0 0 8A7448
+    tri -4.4 3.0 10 4.4 3.0 10 0 17.6 11.4 6A4A30
+    tri -3.6 4.4 10.35 3.6 4.4 10.35 0 16.0 11.5 A83A24
+    tri -2.6 5.2 10.6 2.6 5.2 10.6 0 13.6 11.5 ECE4D0
+    tri -1.9 5.8 10.85 1.9 5.8 10.85 0 12.0 11.62 2A2018
+    mirrorx
+    blob 0.8 8.6 11.5 0.45 0.3 0.15 ECE4D0 plain
+    box 0 7.2 11.4 0.16 0.9 0.08 ECE4D0
+    box 0 6.2 11.15 0.7 0.14 0.08 A83A24
+    tri 0 17.8 11.3 0.9 19.6 12.0 -0.9 19.6 12.0 3A2A1C
+    repeat 3 0 0 0
+    tube 0 0 10.8 0 3.0 10.4 0.42 7 6A4428
+    mirrorx
+    tube 3.6 2.4 10.0 3.6 4.4 10.0 0.3 6 6A4428
+
+# ---- At the roadside ----------------------------------------------------------------------------------------------
+
+shape RG_KEDAH_BARN
+    home place:KEDAH | 0.011 10 40 | country
+    # A jelapang: a small plank rice barn on posts beside the house.
+    mirror
+    mirrorx
+    box 1.0 0.5 1.3 0.14 0.5 0.14 C8BCA8
+    box 0 1.9 0 1.3 0.9 1.6 9A6A44
+    gable 0 2.8 0 1.3 1.6 1.2 0.45 A8563A 9A6A44
+    box 1.32 1.75 0 0.02 0.55 0.35 3A261A
+    tube 2.4 0 0.3 1.4 1.0 0.3 0.06 4 6A4A30
+
+shape RG_NANAS_STALL
+    home place:KEDAH | 0.014 2 8 | country stand
+    # A roadside fruit stall: green coconuts and mangoes under a bright umbrella.
+    box 0 0.75 0 0.55 0.04 1.3 8A6A48
+    mirror
+    mirrorx
+    tube 0.45 0 1.15 0.45 0.75 1.15 0.05 4 6A4A30
+    tube -0.6 0 0.2 -0.6 2.2 0.2 0.04 4 8A9298
+    spire -0.5 2.0 0.2 1.5 0.45 10 2A8A5A
+    repeat 4 0 0 0.4
+    blob 0.15 0.95 -0.9 0.18 0.17 0.18 5A8A34 plain
+    repeat 4 0 0 0.25
+    blob 0.2 0.87 0.3 0.08 0.07 0.1 E8A020 plain
+    person -1.1 0 -0.5 0 sit woman top shirt C85A8A bottom longskirt 2A3A5A hat scarf E8C8D0 seat 0.45
+
+shape RG_PEPPER_POSTS
+    home place:SARAWAK | 0.016 5 30 | country
+    # A Sarawak pepper garden: short thick posts each wrapped in a column of pepper vine on bare earth.
+    box 0 0.0 0 4.4 0.04 5.6 A0603A
+    repeat 4 0 0 3.2
+    repeat 3 3.0 0 0
+    cyl -3.0 0 -4.8 0.7 0.5 2.9 7 2E5E28
+    repeat 4 0 0 3.2
+    repeat 3 3.0 0 0
+    cyl -3.0 2.9 -4.8 0.09 0.09 0.5 4 6A4A30
+    person 1.6 0 0.8 0 stoop woman top shirt 8A3A5A bottom wrap 3A2A20 hat conical D8C890 carry basket
+
+shape RG_PEPPER_MATS
+    home place:SARAWAK | 0.014 2 10 | country
+    # Pepper berries drying dark on woven mats by the road, turned with a wooden rake.
+    repeat 2 0 0 2.8
+    box 0 0.03 -1.4 1.2 0.02 1.2 C8A460
+    repeat 2 0 0 2.8
+    box 0 0.06 -1.4 0.95 0.02 0.95 3A3024
+    person 1.5 0 0.2 180 bend man top tshirt 2A5A8A bottom shorts 3A3A30 hat cap D83830
+
+shape RG_CINNAMON
+    home place:MINANGKABAU | 0.014 2 12 | country
+    # Cinnamon bark in quills, leaning on a rack and spread on the ground to dry.
+    box 0 0.03 2.0 1.2 0.02 1.4 C8A460
+    repeat 7 0 0 0.3
+    tube -0.8 0.09 1.0 0.8 0.09 1.1 0.07 5 A8602A
+    mirror
+    tube 0 0 -0.4 0 1.0 -0.4 0.06 4 6A4A30
+    repeat 2 0 0 0
+    box 0 0.95 -1.5 0.05 0.05 1.2 6A4A30
+    repeat 9 0 0 0.24
+    tube 0.6 0 -2.6 0.0 1.15 -2.6 0.06 5 B86A30
+
+shape RG_BENDI
+    home place:MINANGKABAU | 0.007 2 14 | country
+    # A bendi: the two-wheeled pony trap of West Sumatra, waiting with its painted body and canopy.
+    animal pony 0 0 1.3 90 stand scale 0.95
+    mirrorx
+    wheel 0.75 0.55 -0.9 0.55 3A2A1A
+    box 0 0.85 -0.9 0.65 0.3 0.7 8A2A22
+    box 0 1.95 -0.9 0.75 0.05 0.85 D8A030
+    mirrorx
+    tube 0.6 1.1 -1.5 0.65 1.95 -1.6 0.03 3 3A2A1A
+    mirrorx
+    tube 0.3 0.8 -0.2 0.3 0.95 1.3 0.03 3 3A2A1A
+    person 0 0.3 -0.6 90 sit man top shirt ECE8DC bottom trousers 2A2A30 hat kufi 1A1A20 seat 0.85
+
+shape RG_IKAT_RACK
+    home place:FLORES | 0.014 3 16 | country
+    # Ikat cloth hung on bamboo for the passer-by, dark indigo with red and white bands.
+    mirror
+    tube 0 0 2.1 0 1.9 2.1 0.06 4 A89458
+    box 0 1.85 0 0.04 0.04 2.2 A89458
+    repeat 4 0 0 1.0
+    box 0 1.2 -1.5 0.03 0.62 0.38 1E2448
+    repeat 4 0 0 1.0
+    box 0.04 1.0 -1.5 0.01 0.07 0.38 A8402A
+    repeat 4 0 0 1.0
+    box 0.04 1.3 -1.5 0.01 0.04 0.38 E8E0CC
+    person -1.0 0 0.5 0 sit woman full longdress 2A2448 seat 0.3
+
+shape RG_CANDLENUT
+    home place:FLORES | 0.016 2 12 | country
+    # Candlenuts, cloves and cacao drying on blue sheets, sacks beside them.
+    box 0 0.03 -1.4 1.3 0.02 1.2 2A5AA8
+    box 0 0.06 -1.4 1.05 0.02 0.95 8A6A48
+    box 0 0.03 1.4 1.3 0.02 1.2 2A5AA8
+    box 0 0.06 1.4 1.05 0.02 0.95 6A2A1A
+    repeat 3 0 0 0.6
+    box -1.7 0.35 -0.6 0.3 0.35 0.26 D8D0B0
+
+shape RG_BULL_RACE
+    home place:MADURA | 0.018 10 30 | country
+    # Karapan sapi: a pair of decked-out bulls under a yoke, a light wooden sled behind with its rider.
+    animal browncow -0.75 0 1.2 90 run scale 1.05 coat A8683A
+    animal browncow 0.75 0 1.2 90 run scale 1.05 coat B87848
+    box 0 1.35 1.6 1.1 0.07 0.1 D8A030
+    mirrorx
+    spire 0.75 1.7 1.9 0.2 0.45 6 D8302A
+    tube 0 1.3 1.5 0 0.15 -1.6 0.07 4 7A2A1E
+    box 0 0.12 -1.7 0.6 0.05 0.25 7A2A1E
+    person 0 0.15 -1.7 90 crouch man top shirt D8302A bottom trousers 1E1E24 hat turban ECE8DC
+
+shape RG_MADURA_SALT
+    home place:MADURA | 0.016 6 45 | country
+    # Madura salt pans with a little wooden windmill that lifts the sea water, a heap of salt and a man raking.
+    box 0 0.02 0 4.5 0.02 6 8A8478
+    repeat 3 0 0 3.8
+    box 0.6 0.05 -3.8 3.2 0.02 1.6 B8C8CC water
+    repeat 3 0 0 0.9
+    spire -3.3 0.05 -1.5 0.55 0.6 8 F0F2F4
+    mirror
+    tube -3.5 0 3.0 -3.5 2.8 3.9 0.09 4 6A4A30
+    part turn -3.35 2.9 3.9 1 0 0 14 wind
+    vring 4 0.8
+    box -3.3 2.9 3.9 0.03 0.6 0.18 ECE8DC
+    end
+    person 1.4 0 0.2 90 bend man top tshirt 3A4A6A bottom shorts 2A2A30 hat conical D8C890
+
+shape RG_TOBACCO_RACK
+    home place:MADURA, place:ILOCOS | 0.014 3 18 | country
+    # Tobacco leaves curing on bamboo frames leaning in the sun.
+    repeat 3 0 0 2.0
+    mirror
+    tube 0.6 0 -1.1 0 1.6 -1.1 0.05 4 A89458
+    repeat 3 0 0 2.0
+    quad 0.55 0.2 -2.95 0.55 0.2 -1.25 0.05 1.55 -1.25 0.05 1.55 -2.95 A8702A
+    repeat 3 0 0 2.0
+    quad -0.55 0.2 -2.95 -0.55 0.2 -1.25 -0.05 1.55 -1.25 -0.05 1.55 -2.95 8A5A20
+
+shape RG_KALESA
+    home place:ILOCOS
+    drives 4 country pace 0.3 in region:PHILIPPINES/ILOCOS
+    # An Ilocos kalesa: a horse in shafts, a high two-wheeled carriage with a round-cornered roof.
+    vehicle
+    animal pony 0 0 1.4 90 walk scale 1.05
+    mirrorx
+    tyre 0.8 0.65 -0.9 0.65 0.09
+    box 0 1.0 -0.9 0.68 0.3 0.75 8A2A22
+    box 0 2.2 -0.9 0.75 0.07 0.9 2A2A2C
+    mirrorx
+    tube 0.62 1.2 -1.6 0.66 2.2 -1.7 0.03 3 D8A030
+    mirrorx
+    tube 0.35 0.9 -0.2 0.35 1.0 1.4 0.03 3 3A2A1A
+    person 0 0.45 -0.5 90 sit man top shirt E8E4D8 bottom trousers 3A3A40 hat straw C8A860 seat 0.9
+
+shape RG_GARLIC_STALL
+    home place:ILOCOS | 0.014 2 8 | country stand
+    # Ilocos garlic in long braids and woven abel cloth at a stall.
+    box 0 0.75 0 0.55 0.04 1.4 8A6A48
+    mirror
+    mirrorx
+    tube 0.45 0 1.25 0.45 0.75 1.25 0.05 4 6A4A30
+    mirror
+    tube -0.5 0 1.6 -0.5 2.2 1.6 0.05 4 6A4A30
+    box -0.5 2.2 0 0.04 0.04 1.65 6A4A30
+    repeat 6 0 0 0.5
+    tbox -0.5 1.45 -1.25 0.12 0.12 -0.5 2.15 -1.25 0.05 0.05 ECE4D4
+    repeat 3 0 0 0.6
+    box 0.1 0.88 -0.6 0.3 0.09 0.22 B8302A
+    person -1.2 0 0 0 stand woman top shirt 5A8AC8 bottom trousers 2A2A30 hat straw C8A860
+
+shape RG_CANE_TRUCK
+    home place:NEGROS
+    drives 9 country pace 0.55 truck lorry in region:PHILIPPINES/BACOLOD
+    # A Negros cane truck: an old flat-nosed lorry loaded far above its sides with cut cane.
+    vehicle
+    cabfront 0 1.75 2.6 1.15 0.85 0.8 A windows
+    box 0 0.95 -0.2 0.6 0.15 3.4 3A3A3C
+    box 0 1.3 -1.0 1.25 0.12 2.6 5A4A38
+    tbox 0 1.42 -1.0 1.2 2.5 0 3.5 -1.0 1.4 2.7 A8A458
+    repeat 5 0.45 0 0
+    tube -0.9 2.0 -3.9 -0.9 2.3 1.8 0.09 4 7A7A3A
+    mirrorx
+    mirror
+    box 1.28 2.3 2.2 0.05 0.9 0.05 4A4A4C
+    mirrorx
+    tyre 0.96 0.5 2.5 0.5 0.26
+    mirrorx
+    tyre 1.0 0.5 -1.3 0.5 0.45
+    mirrorx
+    tyre 1.0 0.5 -2.5 0.5 0.45
+    headlamps 0 1.2 3.42 0.8
+    taillamps 0 1.2 -3.65 0.9
+    windscreen 0 1.95 3.42 0.95 0.4 0
+
+shape RG_CARABAO_CART
+    home place:NEGROS, place:BATANES, place:ILOCOS | 0.009 3 25 | country free
+    # A carabao drawing a plank cart, its driver walking alongside.
+    animal buffalo 0 0 1.5 90 stand
+    mirrorx
+    wheel 0.8 0.55 -1.2 0.55 5A4230
+    box 0 0.85 -1.2 0.65 0.06 1.1 8A6A48
+    mirrorx
+    box 0.65 1.1 -1.2 0.04 0.22 1.1 8A6A48
+    mirrorx
+    tube 0.4 0.85 -0.2 0.4 1.1 1.5 0.05 4 6A4A30
+    person 1.4 0 0.8 90 stand man top tshirt C8C0A0 bottom shorts 3A3A30 hat straw C8A860
+
+shape RG_IVATAN_WALL
+    home place:BATANES | 0.020 3 30 | country
+    # A field wall of round stones with a windbreak hedge along it.
+    repeat 8 0 0 0.9
+    blob 0 0.3 -3.2 0.45 0.4 0.55 8A867C 0.6
+    repeat 7 0 0 0.9
+    blob 0 0.85 -2.75 0.35 0.3 0.45 9A968A 0.6
+    repeat 5 0 0 1.6
+    blob -0.9 0.9 -3.2 0.75 1.0 0.95 3E6E34 0.7 leafy
+
+shape RG_BATANES_CATTLE
+    home place:BATANES | 0.014 6 45 | country free
+    # Cattle and a carabao grazing a hedged pasture above the sea.
+    animal browncow 0 0 -2 30 graze scale 0.9
+    animal cow 1.4 0 1.2 160 stand scale 0.85 coat 3A2A20
+    animal buffalo -1.6 0 2.8 -40 graze scale 0.9
+
+shape RG_SURF_RACK
+    home place:SIARGAO | 0.016 2 12 | country
+    # Surfboards for hire standing in a bamboo rack.
+    mirror
+    tube 0 0 2.0 0 1.2 2.0 0.08 4 A89458
+    box 0 1.15 0 0.06 0.05 2.1 A89458
+    box 0.1 1.1 -1.5 0.06 1.1 0.28 E8E4D8
+    box 0.1 1.0 -0.75 0.06 1.0 0.27 E85A30
+    box 0.1 1.15 0 0.06 1.15 0.29 2A9AC8
+    box 0.1 0.95 0.75 0.06 0.95 0.26 F0D040
+    box 0.1 1.05 1.5 0.06 1.05 0.28 3AAA7A
+    person 1.2 0 0.6 -20 stand man top sleeveless 2A2A30 bottom shorts D84830 skin 9A6A48
+
+shape RG_SEPIK_CANOE
+    home place:SEPIK | 0.020 12 60 | water free
+    # A long dugout canoe with a crocodile head carved at its bow, two people standing to paddle.
+    hull 0 0 0 0.3 3.8 0 0.45 0 0.42 4.2 5A3E28
+    tube 0 0.42 4.1 0 0.75 4.9 0.13 6 4A3220
+    box 0 0.8 5.15 0.14 0.09 0.35 4A3220
+    person 0 0.2 1.4 90 stand man top tshirt A83A2A bottom shorts 2A2A30 skin 5A3A2A
+    person 0 0.2 -2.4 90 stand woman top shirt 3A7A8A bottom longskirt 8A3A5A skin 5A3A2A
+    tube 0.3 1.7 -2.3 0.6 0.0 -2.0 0.04 4 8A6A48
+
+shape RG_SAGO
+    home place:SEPIK | 0.016 3 18 | country
+    # Sago work at the roadside: a split palm trunk, a washing trough and pale cakes of starch in leaf.
+    tube -0.8 0.35 -2.6 -0.6 0.35 0.6 0.36 8 7A6A50
+    tube -0.55 0.72 -2.4 -0.4 0.72 0.4 0.12 5 D8C8A0
+    tube 0.6 1.1 1.0 0.6 0.4 3.0 0.22 6 6A7A3A
+    repeat 3 0 0 0.55
+    box 0.9 0.14 -1.4 0.22 0.14 0.2 E8DCC8
+    person 1.3 0 1.8 -30 stand woman top shirt D8802A bottom longskirt 2A5A6A skin 5A3A2A
+    person -1.6 0 -0.6 20 kneel man top tshirt 3A5A3A bottom shorts 3A2A20 skin 5A3A2A
+
+shape RG_BILUM_STALL
+    home place:SEPIK | 0.014 2 9 | country stand
+    # String bags and carvings offered on a plank by the road.
+    box 0 0.55 0 0.5 0.04 1.4 7A5A3A
+    mirror
+    mirrorx
+    tube 0.4 0 1.25 0.4 0.55 1.25 0.05 4 5A4232
+    mirror
+    tube -0.6 0 1.6 -0.6 2.0 1.6 0.05 4 5A4232
+    box -0.6 1.95 0 0.04 0.04 1.65 5A4232
+    repeat 2 0 0 1.4
+    tbox -0.6 1.2 -0.9 0.06 0.35 -0.6 1.75 -0.9 0.03 0.18 C83A2A
+    repeat 2 0 0 1.4
+    tbox -0.6 1.2 -0.2 0.06 0.35 -0.6 1.75 -0.2 0.03 0.18 E8B830
+    repeat 4 0 0 0.6
+    tbox 0.1 0.59 -0.9 0.1 0.08 0.1 1.05 -0.9 0.07 0.05 3A2418
+    person -1.2 0 -0.3 0 sit woman full dress 2A6A8A skin 5A3A2A seat 0.3
+
+shape RG_SUMENEP
+    # The great mosque of Sumenep on Madura: a gate building and hall under a roof of three tiers with three balls on top.
+    box 0 -0.8 0 9 1.4 11 C8C0AC
+    box -2 3.0 0 5.5 2.4 7 F0ECE0
+    hip -2 5.4 0 5.5 7 1.9 1.2 A8503A
+    box -2 7.6 0 3.3 0.9 4 F0ECE0
+    hip -2 8.5 0 3.3 4 1.5 1.0 A8503A
+    box -2 10.2 0 1.7 0.7 2 F0ECE0
+    hip -2 10.9 0 1.7 2 2.0 0.7 A8503A
+    blob -2 13.2 0 0.4 0.4 0.4 D8B040 shiny plain
+    blob -2 14.0 0 0.3 0.3 0.3 D8B040 shiny plain
+    blob -2 14.6 0 0.2 0.2 0.2 D8B040 shiny plain
+    casements 3.51 1.5 -6.6 0 1 13.2 2.6 6 1 0.9 2.0 2E6A58
+    box 7.5 3.4 0 1.0 2.8 4.5 F0D890
+    box 8.52 2.4 0 0.03 1.8 1.1 3A2418
+    box 7.5 6.3 0 1.2 0.2 4.8 F0ECE0
+    hip 7.5 6.5 0 1.2 4.8 1.6 0.4 A8503A
+    mirror
+    box 7.5 2.6 6.6 0.7 2.0 1.6 F0ECE0
+    mirror
+    hip 7.5 4.6 6.6 0.7 1.6 0.9 0.3 A8503A
+
+shape RG_SURF_PAVILION
+    home place:SIARGAO | 0.040 20 50 | water
+    # The surf boardwalk's thatched pavilion standing out in the sea, its plank walk running alongside the shore.
+    repeat 8 0 0 3.0
+    box 0 1.5 -22 1.0 0.12 1.5 B08A58
+    repeat 8 0 0 3.0
+    mirrorx
+    tube 0.85 -1.5 -22 0.85 2.5 -22 0.14 4 6A4A30
+    mirrorx
+    mirror
+    tube 2.8 -1.5 4.8 2.5 7.6 4.6 0.2 5 7A5434
+    box 0 1.5 3.0 3.2 0.14 3.2 B08A58
+    box 0 4.4 3.0 3.0 0.14 3.0 B08A58
+    hip 0 7.6 3.0 3.4 3.4 2.8 0.8 A88A48
+    person 0.8 4.55 3.4 0 watch man top tshirt D84830 bottom shorts 2A4A6A

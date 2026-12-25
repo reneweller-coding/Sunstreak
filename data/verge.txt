@@ -242,3 +242,15 @@ hibiscus | country:JAMAICA, country:BAHAMAS, country:BARBADOS, country:GRENADA, 
 guinea grass | country:JAMAICA, country:BAHAMAS, country:BARBADOS, country:GRENADA, country:SAINT VINCENT, country:SAINT LUCIA, country:DOMINICA, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:TRINIDAD AND TOBAGO, country:CUBA, country:DOMINICAN REPUBLIC, country:HAITI, country:EL SALVADOR | all | grass_lush | 0.15
 allamanda | country:BAHAMAS, country:BARBADOS, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:FRENCH POLYNESIA | all | flowers_yellow | 0.04
 broad leaves | country:JAMAICA, country:DOMINICA, country:SAINT LUCIA, country:SAINT VINCENT, country:GRENADA, country:TRINIDAD AND TOBAGO, country:PALAU, country:MICRONESIA, country:SAMOA | all | broadleaf | 0.10
+# --- Regions M
+pampas of the delta | place:IRRAWADDY_DELTA, place:TONLE_SAP | all | reeds | 0.2
+wild flowers of the upland | place:PLAIN_OF_JARS | 10-2 | flowers_yellow | 0.15
+tall upland grass | place:PLAIN_OF_JARS | all | grass_gold | 0.4
+mountain ferns | place:CHIN_HILLS | all | fern | 0.3
+dry verge grass | place:ISAN | 11-5 | grass_dry | 0.4
+
+# --- Regions N
+cogon grass | place:BATANES | all | grass_green | 0.5
+wind-blown marram | place:BATANES, place:SIARGAO | all | marram | 0.15
+hibiscus by the road | place:SIARGAO, place:KEDAH | all | flowers_red | 0.12
+river grass | place:SEPIK | all | reeds | 0.25

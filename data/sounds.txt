@@ -344,3 +344,10 @@ tram_bell      | place:LISBON, place:AMSTERDAM, place:VILNIUS | town | dawn,day,
 accordion      | place:AMSTERDAM, place:CHISINAU | town | day,dusk | 0.2 | 0.55 | 180
 seagulls       | place:BERGEN, place:GDANSK, place:PRIMORSKY | town | dawn,day,dusk | 0.6 | 0.60 | 250
 scooters       | place:ANTALYA, place:IZMIR | town | day,dusk | 0.5 | 0.50 | 200
+# --- Regions M
+frogs | place:IRRAWADDY_DELTA, place:TONLE_SAP, place:CENTRAL_PLAINS | village,field | dusk,night | 0.4 | 0.45 | 180
+
+# --- Regions N
+frogs | place:KEDAH, place:SEPIK | village,field | dusk,night | 0.4 | 0.45 | 180
+tropical_birds | place:SARAWAK, place:SEPIK | village,field | dawn,day | 0.3 | 0.40 | 220
+seagulls | place:BATANES | coast | dawn,day | 0.15 | 0.35 | 300
