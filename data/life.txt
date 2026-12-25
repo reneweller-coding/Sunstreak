@@ -151,3 +151,11 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions M
+paddy | place:IRRAWADDY_DELTA, place:ISAN, place:KAYIN, place:CENTRAL_PLAINS | field | any | 0.15
+boat_launch | place:IRRAWADDY_DELTA, place:TONLE_SAP | water | any | 0.10
+anglers | place:TONLE_SAP, place:CENTRAL_PLAINS, place:IRRAWADDY_DELTA | water | any | 0.10
+washing | place:IRRAWADDY_DELTA | water | any | 0.08 | fresh
+shepherd | place:PLAIN_OF_JARS | field | any | 0.10 | animal=cow
+

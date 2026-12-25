@@ -261,3 +261,7 @@ rooster | place:PORT_AU_PRINCE, place:MANAGUA, place:BELMOPAN | town | dawn,day 
 tropical_birds | place:BELMOPAN, place:GEORGETOWN, place:PARAMARIBO, place:SAN_JOSE | town,village | dawn,day | 0.25 | 0.40 | 220
 frogs | place:GEORGETOWN | town | dusk,night | 0.30 | 0.45 | 200
 seagulls | place:PARAMARIBO, place:PORT_AU_PRINCE | town | dawn,day | 0.10 | 0.35 | 300
+
+# --- Regions M
+frogs | place:IRRAWADDY_DELTA, place:TONLE_SAP, place:CENTRAL_PLAINS | village,field | dusk,night | 0.4 | 0.45 | 180
+

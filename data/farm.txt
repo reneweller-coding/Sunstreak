@@ -264,3 +264,10 @@ PLAIT_FRAME | country:ROMANIA, HUNGARY, MOLDOVA, BULGARIA, SERBIA | 8-10 | any |
 PLAIT_FRAME | country:FRANCE, SPAIN, ITALY, GEORGIA, ARMENIA | 7-9 | any | 0.02 | edge
 HAYSTACK_POLE | country:BOSNIA, MONTENEGRO, NORTH MACEDONIA, ALBANIA, KOSOVO | 7-12 | meadow, stubble, stubble_haystacks, ploughed | 0.20 | scatter
 HAY_HESJER | country:NORWAY | 6-9 | meadow, stubble | 0.20 | scatter
+
+# --- Regions M
+HERD_BUFFALO | place:IRRAWADDY_DELTA, place:KAYIN | all | any | 0.05 | edge
+HERD_ZEBU | place:ISAN, place:TONLE_SAP, place:KAMPOT | all | rice_stubble, ploughed, meadow | 0.15 | edge
+HERD_DUCKS | place:CENTRAL_PLAINS | all | rice_flooded, rice_stubble, rice | 0.12 | edge
+MATS_RICE | place:PLAIN_OF_JARS | 11-1 | any | 0.15 | edge
+

@@ -79,3 +79,9 @@ walls dust 0.45 | place:NOUAKCHOTT, place:BAMAKO, place:NIAMEY, place:NDJAMENA
 
 # World cities D
 fresh 85 | place:SHENZHEN
+
+# --- Regions M
+walls damp 0.3 | place:IRRAWADDY_DELTA, place:TONLE_SAP
+walls dust 0.45 | place:ISAN, place:CHIN_HILLS
+cars 60 0.35 | place:CHIN_HILLS, place:BOLAVEN, place:PLAIN_OF_JARS
+

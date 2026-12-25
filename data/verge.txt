@@ -154,3 +154,11 @@ desert in bloom | place:ATACAMA | 9-10 | desert_purple | 1.00
 desert gold | region:USA/CALIFORNIA | 3 | desert_yellow | 0.15 | dry
 
 water hyacinth | country:INDIA, country:BANGLADESH, country:THAILAND, country:VIETNAM, country:CAMBODIA, country:MYANMAR | all | hyacinth | 0.20
+
+# --- Regions M
+pampas of the delta | place:IRRAWADDY_DELTA, place:TONLE_SAP | all | reeds | 0.2
+wild flowers of the upland | place:PLAIN_OF_JARS | 10-2 | flowers_yellow | 0.15
+tall upland grass | place:PLAIN_OF_JARS | all | grass_gold | 0.4
+mountain ferns | place:CHIN_HILLS | all | fern | 0.3
+dry verge grass | place:ISAN | 11-5 | grass_dry | 0.4
+

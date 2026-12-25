@@ -2,110 +2,284 @@
 
 place IRRAWADDY_DELTA | IRRAWADDY DELTA | MYANMAR | HAZE | PATHEIN
     local ဧရာဝတီ
-    land 6E9A48 62903E 82A452
+    sea 0 1 -7
+    fresh
+    water 7A6A4E
+    land 5E9844 6AA048 8AA455
+    verge 6A5844
     hills 1 0 0 0.4
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
-    fields 0.35
+    fields 0.65
     p REEDS 0.2 2 60
-    p PALM 0.07 6 120
+    p PALM 0.08 5 90
+    p BANANA 0.05 5 50
+    p BAMBOO 0.04 8 80
     p BROADLEAF 0.04 10 140
     c 4E8440
+    p HUT 0.045 7 45
+    p STUPA 0.002 40 140
+    c F4F2EA D8A84A
+    v 1
+    p BOAT 0.01 20 100
+    c 6A4A30 C8B890
+    floating
+    scatter RG_THATCH_STACK 0.012 7 16
+    scatter RG_PARASOL_STALL 0.008 4 7
+    landmark RG_RICE_MILL 55 90
+    once 3
+    landmark VE_GOLD_STUPA 35 70
+    once 2
+    landmark RG_PARASOL_STALL 4 7
+    once 3
+    landmark RG_THATCH_STACK 6 12
+    once 4
 
 place CHIN_HILLS | CHIN HILLS | MYANMAR | MIST | MINDAT
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 5E8A44 6E8E48 9A7A52
+    verge 9A5034
+    hills 44 20 14
+    ranges 4A6658 8AA4A8 10
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.7 0.65 0.65
+    fields 0.3
+    fog 0.0009 C8D4DA
+    p PINE 0.12 8 160
+    c 3E6A3C
+    p OAK 0.07 8 120
+    p SHRUB 0.1 2 60 0.5 1
+    c 5A7A3A
+    p FERN 0.05 2 20
+    p HUT 0.035 8 50
+    p CHURCH 0.002 25 80
+    scatter RG_FIREWOOD 0.014 5 10
+    scatter RG_MITHUN 0.008 8 22
+    landmark RG_CHIN_MEMORIAL 25 45
+    once 3
+    landmark RG_CHIN_CHURCH 18 35
+    once 3
+    landmark RG_FIREWOOD 5 9
+    once 4
 
 place KAYIN | KAYIN KARST | MYANMAR | MORNING | HPA-AN
     local ကရင်
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 72A844 66983C A8B04E
+    verge 8A6A4A
+    hills 1 0 0 0.3
+    ranges 58705A 9AB0B4 6
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
     fields 0.8
-    p BROADLEAF 0.05 8 150
+    p KARST 0.012 220 600 1 1.7
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 8 150
     c 4E8440
+    p BAMBOO 0.03 6 60
+    p HUT 0.03 8 55
+    p STUPA 0.003 40 160
+    c F4F2EA D8A84A
+    v 0
+    scatter RG_BETEL_STALL 0.01 4 8
+    scatter HERD_BUFFALO 0.004 10 30
+    landmark RG_ZWEGABIN 170 220
+    landmark RG_KYAUK_KALAT 60 90
+    landmark VE_GOLD_STUPA 35 70
+    once 2
+    landmark RG_BETEL_STALL 4 7
+    once 3
 
 place ISAN | ISAN | THAILAND | GOLDEN | BURIRAM
     local อีสาน
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land B4A458 A89C50 8E9A4C
+    verge B4683E
+    hills 2 0 0 0.3
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.15 0.05
+    fields 0.85
+    p BROADLEAF 0.035 10 160
+    c 5A7E38
+    p PALM 0.02 8 100
+    p SHRUB 0.06 3 50 0.5 1
+    c 7A8040
+    p BAMBOO 0.025 6 60
+    p HUT 0.03 8 55
+    p WAT 0.0015 40 140
+    scatter RG_SILK_LOOM 0.01 7 14
+    scatter RG_WATER_JARS_ISAN 0.012 7 16
+    landmark RG_PHANOM_PRANG 55 85
+    landmark VE_THAI_WAT 35 70
+    once 2
+    landmark THAI_RICE_BARN 16 32
+    once 3
+    landmark RG_SILK_LOOM 7 12
+    once 4
+    landmark RG_WATER_JARS_ISAN 7 14
+    once 4
 
 place CENTRAL_PLAINS | CENTRAL PLAINS | THAILAND | HAZE | SUPHAN BURI
     local ภาคกลาง
-    land 82A44E 769844 94AC58
-    hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    land 5CA040 6AB044 7A9E4A
+    verge 7A6248
+    hills 0 0 0 0.2
+    drive 2 0.3 0.97 5
+    bends 0.15 0.1 0.02
+    fields 0.85
+    p PALM 0.05 6 100
+    p BANANA 0.06 4 50
+    p BROADLEAF 0.04 10 150
+    c 3E7A34
+    p HUT 0.025 8 45
+    p HOUSE 0.012 8 45
+    p WAT 0.0025 35 130
+    scatter RG_RICE_DRYING 0.012 4 10
+    landmark RG_DON_CHEDI 60 100
+    landmark RG_PADDLE_BOAT 9 20
+    once 4
+    landmark VE_THAI_WAT 35 70
+    once 3
+    landmark RG_THAI_CENTRAL_HOUSE 16 30
+    once 3
+    landmark RG_RICE_DRYING 4 9
+    once 4
 
 place SURAT_THANI | GULF COAST | THAILAND | TROPICAL | SURAT THANI
     local สุราษฎร์ธานี
-    sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    sea 0 1 -2
+    land 4E8A38 5A9A40 CDBE8A
+    verge A8603A
+    hills 9 3 2
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
+    fields 0.25
+    p PALM 0.16 4 100
+    p BANANA 0.04 4 40
     p SHRUB 0.1 2 50 0.5 1
-    c 5E8E48
+    c 4E7E38
+    p HUT 0.015 10 60
+    p HOUSE 0.022 9 60
+    p WAT 0.0012 40 140
+    scatter RUBBER_PLANTATION 0.03 9 70
+    p KARST 0.003 350 700
+    scatter RG_LATEX_SHEETS 0.014 5 10
+    scatter RG_COCONUT_PILE 0.008 5 12
+    landmark RG_CHAIYA_STUPA 55 85
+    landmark VE_THAI_WAT 40 75
+    once 2
+    landmark RG_LATEX_SHEETS 5 9
+    once 4
+    landmark RG_COCONUT_PILE 5 11
+    once 4
 
 place BOLAVEN | BOLAVEN PLATEAU | LAOS | MORNING | PAKSE
     local ບໍລະເວນ
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 3E8038 4A8C3C 8A4A30
+    verge 9A4026
+    hills 14 5 3
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.6
+    p BROADLEAF 0.1 8 150
+    c 2E6E30
+    p BANANA 0.07 4 50
+    p FERN 0.08 2 24
+    p JUNGLE_TREE 0.04 30 170
+    p HUT 0.03 8 55
+    p WAT 0.001 40 140
+    scatter RG_COFFEE_DRYING 0.018 4 9
+    scatter RG_COFFEE_STALL 0.006 4 8
+    landmark RG_TAD_FANE 90 140
+    once 3
+    landmark RG_COFFEE_DRYING 4 9
+    once 4
+    landmark RG_COFFEE_STALL 4 7
+    once 3
+    landmark RG_KATU_HOUSE 14 30
+    once 3
 
 place PLAIN_OF_JARS | PLAIN OF JARS | LAOS | MORNING | XIENGKHOUANG
     local ທົ່ງໄຫຫີນ
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 98A04E A8A458 8A9446
+    verge A85A34
+    hills 20 8 5
+    ranges 6A7A6A A0B4B8 6
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.45 0.4 0.3
+    fields 0.3
+    p PINE 0.03 25 180
+    c 4A6A40
+    p SHRUB 0.08 3 60 0.5 1
+    c 7A8038
+    p GRASS_TUFT 0.3 1 40
+    p HUT 0.02 9 60
+    p HILLOCK 0.004 90 250
+    scatter RG_JARS_FEW 0.02 8 26
+    scatter RG_PLAIN_CATTLE 0.006 9 30
+    landmark RG_JARS 28 55
+    once 4
+    landmark RG_HMONG_GRANARY 10 22
+    once 4
+    landmark RG_PLAIN_CATTLE 10 28
+    once 3
 
 place TONLE_SAP | TONLE SAP | CAMBODIA | HAZE | PURSAT
     local ទន្លេសាប
-    land 6E9A48 62903E 82A452
-    hills 1 0 0 0.4
+    sea 0 1 -6
+    fresh
+    water 8A6E48
+    land 66983C 74A444 96A04E
+    verge 8A6440
+    hills 0 0 0 0.3
     drive 2 0.2 0.95 5
-    bends 0.25 0.2 0.05
-    fields 0.35
-    p REEDS 0.2 2 60
-    p PALM 0.07 6 120
-    p BROADLEAF 0.04 10 140
-    c 4E8440
+    bends 0.2 0.15 0.05
+    fields 0.45
+    p REEDS 0.22 2 70
+    p PALM 0.05 8 120
+    p BROADLEAF 0.05 12 140
+    c 5A8A3C
+    p SHRUB 0.08 3 60 0.5 1
+    c 5E8A3A
+    p HUT 0.04 7 40
+    p BOAT 0.015 20 110
+    c 3A6A8A C8B890
+    floating
+    scatter RG_FISH_TRAPS 0.012 6 14
+    scatter RG_FISH_RACK 0.012 6 14
+    landmark RG_PHLUK_STILT 14 28
+    once 4
+    landmark RG_FISH_TRAPS 5 11
+    once 4
+    landmark RG_FISH_RACK 5 11
+    once 4
+    landmark VE_THAI_WAT 45 80
+    once 2
 
 place KAMPOT | KAMPOT | CAMBODIA | TROPICAL | KAMPOT
     local កំពត
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    land 6EA24C 8AA048 CDBE8A
+    verge B86A3C
+    hills 5 2 1
+    ranges 3E5E50 8AA8B0 7
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
+    fields 0.45
+    p PALM 0.09 5 110
+    p BANANA 0.04 4 40
+    p BROADLEAF 0.04 10 130
+    c 4E8440
+    p SHRUB 0.07 2 40 0.5 1
     c 5E8E48
+    p HUT 0.022 8 55
+    p HOUSE 0.012 8 55
+    p WAT 0.001 40 140
+    scatter RG_PEPPER_GARDEN 0.006 12 60
+    scatter RG_SALT_CARRIERS 0.008 8 20
+    scatter RG_PEPPER_STALL 0.008 4 8
+    landmark RG_PEPPER_GARDEN 22 40
+    once 4
+    landmark RG_SALT_STORE 25 50
+    once 3
+    landmark SALT_PANS 12 40
+    once 3
+    landmark RG_PEPPER_STALL 4 7
+    once 3

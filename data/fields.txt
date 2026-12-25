@@ -210,3 +210,16 @@ wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAY
 wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
 wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
 wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR
+
+# --- Regions M
+place:IRRAWADDY_DELTA              | paddies   | 30-70   | 40-90   | 0.65 | bund
+place:CHIN_HILLS                   | terraces  | 15-35   | 15-35   | 0.35 | none
+place:KAYIN                        | paddies   | 25-50   | 30-70   | 0.80 | bund
+place:ISAN                         | paddies   | 20-40   | 25-50   | 0.85 | bund
+place:CENTRAL_PLAINS               | paddies   | 60-160  | 80-220  | 0.85 | ditch
+place:SURAT_THANI                  | patchwork | 30-60   | 40-90   | 0.25 | trees
+place:BOLAVEN                      | patchwork | 25-60   | 30-80   | 0.60 | trees
+place:PLAIN_OF_JARS                | paddies   | 20-45   | 25-60   | 0.30 | bund
+place:TONLE_SAP                    | paddies   | 40-90   | 50-120  | 0.45 | bund
+place:KAMPOT                       | paddies   | 25-50   | 30-70   | 0.45 | bund
+

@@ -1,0 +1,717 @@
+# Regions of countries that had too few, package M (data/places/96-regions-m-indochina.txt): houses, landmarks and things at
+# the roadside of Myanmar, Thailand, Laos and Cambodia.
+
+# ---- Houses -------------------------------------------------------------------------------------------------------
+
+shape RG_DELTA_HOUSE
+    # Irrawaddy Delta: a house of split bamboo on low posts under a deep roof of nipa palm leaf, a plank step at the door.
+    box 0 0.02 0 3.2 0.02 3.8 6A5A46
+    mirror
+    mirrorx
+    tube 1.9 0 2.9 1.9 1.2 2.9 0.1 5 5A4632
+    box 0 1.25 0 2.2 0.08 3.3 6A4E34
+    box -0.2 2.35 0 1.9 1.05 3.0 A
+    repeat 7 0 0 1.0
+    box 1.72 2.35 -3.0 0.02 1.05 0.03 A:0.7
+    hip -0.1 3.4 0 2.0 3.1 1.9 0.75 B
+    quad 1.9 3.4 -3.2 3.2 2.85 -3.2 3.2 2.85 3.2 1.9 3.4 3.2 B:0.85
+    box 1.72 2.1 0.4 0.03 0.75 0.45 3A2A1C
+    box 1.72 2.5 -1.6 0.03 0.4 0.45 3A2A1C
+    box 1.72 2.5 2.1 0.03 0.4 0.45 3A2A1C
+    repeat 4 0.35 -0.3 0
+    box 2.4 1.15 0.4 0.18 0.05 0.5 8A6A44
+
+shape RG_CHIN_HOUSE
+    # Chin Hills: a house of hand-hewn pine planks on posts, longer at the back where the slope falls away, under iron sheets.
+    box 0 0.02 0 3.0 0.02 4.0 8A5A3C
+    repeat 4 0 0 2.2
+    tube -2.0 0 -3.3 -2.0 1.5 -3.3 0.13 5 4A3626
+    repeat 4 0 0 2.2
+    tube 2.0 0 -3.3 2.0 0.7 -3.3 0.13 5 4A3626
+    box 0 1.55 0 2.4 0.1 3.7 5A4230
+    box -0.3 2.75 0 2.0 1.1 3.4 A
+    repeat 10 0 0 0.72
+    box 1.72 2.75 -3.25 0.02 1.1 0.03 A:0.65
+    gable -0.3 3.85 0 2.0 3.4 1.25 0.45 B A
+    box 2.1 1.7 0 0.4 0.05 3.6 7A5A3C
+    repeat 5 0 0 1.75
+    box 2.45 2.15 -3.5 0.04 0.42 0.04 4A3626
+    box 2.45 2.6 0 0.04 0.04 3.55 4A3626
+    box 1.73 2.45 0.3 0.02 0.75 0.42 3A261A
+    casements 1.72 2.4 -3.0 0 1 2.4 1.2 2 1 0.6 0.7 6A8AA0
+    casements 1.72 2.4 1.1 0 1 2.2 1.2 2 1 0.6 0.7 6A8AA0
+
+shape RG_CHIN_CHURCH
+    # A Chin village church: white boards on a stone footing, a long iron roof and a small square tower with a cross.
+    box 0 0.3 0 3.6 0.3 6.2 8A8278
+    box -0.2 2.3 -0.6 3.0 1.7 5.2 A
+    gable -0.2 4.0 -0.6 3.0 5.2 2.0 0.35 B A
+    box 0.3 3.1 5.3 1.5 2.5 1.2 A
+    spire 0.3 5.6 5.3 2.0 2.2 4 B
+    box 0.3 8.2 5.3 0.06 0.5 0.06 E8E4D8
+    box 0.3 8.35 5.3 0.06 0.06 0.3 E8E4D8
+    casements 2.81 1.6 -5.4 0 1 8.6 2.0 4 1 0.8 1.3 4A6A8A
+    box 1.82 1.6 5.3 0.03 1.0 0.55 4A2E1E
+    repeat 3 0.35 -0.2 0
+    box 3.0 0.5 5.3 0.18 0.06 0.9 9A9288
+
+shape RG_KAYIN_HOUSE
+    # Karen plain: a wooden house high on posts, a lower front porch with rails, a two-pitched iron roof.
+    box 0 0.02 0 3.4 0.02 3.8 9A8262
+    mirror
+    mirrorx
+    tube 2.0 0 2.8 2.0 2.0 2.8 0.12 5 5A4432
+    repeat 2 0 0 0
+    tube 0 0 2.8 0 2.0 2.8 0.12 5 5A4432
+    box 0 2.05 0 2.5 0.08 3.3 6A4E34
+    box -0.5 3.2 0 1.9 1.1 3.1 A
+    gable -0.5 4.3 0 1.9 3.1 1.5 0.4 B A
+    quad 1.4 4.25 -3.4 3.0 3.65 -3.4 3.0 3.65 3.4 1.4 4.25 3.4 B:0.88
+    repeat 3 0 0 3.2
+    tube 2.45 2.1 -3.2 2.45 3.8 -3.2 0.07 4 6A4E34
+    box 2.45 2.75 0 0.04 0.04 3.25 6A4E34
+    casements 1.42 2.9 -2.9 0 1 5.8 1.2 3 1 0.7 0.75 E8E4D8 shutters 3A7A6A
+    tube 2.5 0 2.2 2.0 2.1 0.8 0.12 5 7A5A3A
+
+shape RG_ISAN_HOUSE
+    # Isan: a teak-brown plank house on tall posts, the shaded ground floor used for the loom, a gable roof of iron.
+    box 0 0.02 0 3.6 0.02 4.2 A8784C
+    repeat 3 0 0 3.0
+    mirrorx
+    box 2.1 1.15 -3.0 0.14 1.15 0.14 8A7A68
+    box 0 2.4 0 2.5 0.1 3.7 6A4A30
+    box -0.3 3.5 0 2.0 1.0 3.4 A
+    repeat 8 0 0 0.9
+    box 1.72 3.5 -3.15 0.02 1.0 0.04 A:0.7
+    gable -0.3 4.5 0 2.0 3.4 1.7 0.55 B A:0.9
+    box 2.1 2.55 1.2 0.4 0.05 2.2 7A5A3A
+    casements 1.72 3.2 -3.0 0 1 2.4 1.0 2 1 0.6 0.7 4A2E1E
+    box 1.73 3.35 0.9 0.02 0.85 0.45 3A261A
+    tube 2.6 0 -1.6 2.3 2.45 -0.2 0.12 5 7A5434
+    box 0.4 0.55 1.8 0.7 0.04 1.1 8A5A38
+    repeat 2 1.4 0 0
+    box -0.3 0.3 2.9 0.04 0.3 0.04 6A4A30
+
+shape RG_THAI_CENTRAL_HOUSE
+    # Central plains: a teak house on tall posts, its walls leaning in, two steep concave gables with curled bargeboards.
+    box 0 0.02 0 3.8 0.02 5.0 8A8268
+    repeat 4 0 0 2.6
+    mirrorx
+    tube 2.2 0 -3.9 2.0 2.3 -3.9 0.13 5 5A3A24
+    box 0 2.4 0 2.8 0.1 4.6 6A3E24
+    repeat 2 0 0 4.4
+    tbox 0 2.5 -2.2 1.9 1.8 0 4.7 -2.2 1.7 1.65 A
+    repeat 2 0 0 4.4
+    gable 0 4.7 -2.2 1.9 1.8 2.9 0.45 B A
+    repeat 2 0 0 4.4
+    mirror
+    tube 2.35 4.65 -0.0 1.9 4.95 0.0 0.07 4 4A2A18
+    repeat 2 0 0 4.4
+    tube 0 7.6 -0.4 0 8.1 -0.2 0.06 4 4A2A18
+    repeat 2 0 0 4.4
+    box 1.86 3.5 -2.2 0.02 0.45 0.45 3A2012
+    repeat 2 0 0 4.4
+    box 1.84 3.5 -3.3 0.02 0.45 0.3 3A2012
+    box 2.45 2.95 0 0.04 0.04 0.45 6A3E24
+    tube 3.4 0 0.6 2.6 2.45 0.2 0.14 5 7A5434
+    cyl 3.0 0 -1.6 0.35 0.3 0.7 8 8A4A30
+
+shape RG_SOUTH_HOUSE
+    # South Thailand: a plank house on short concrete pillars, a hipped roof with a little gablet at each end.
+    box 0 0.02 0 3.6 0.02 4.4 9A6A48
+    repeat 4 0 0 2.4
+    mirrorx
+    box 2.0 0.35 -3.6 0.2 0.35 0.2 B8B4AC
+    box 0 1.95 0 2.4 1.25 3.9 A
+    repeat 6 0 0 1.45
+    box 2.42 1.95 -3.65 0.02 1.25 0.05 A:0.7
+    hip 0 3.2 0 2.4 3.9 1.5 0.7 B
+    gable 0 4.3 0 0.7 2.0 0.75 0.1 B A:0.8
+    box 2.43 1.7 0.2 0.02 1.0 0.5 3A2A1C
+    casements 2.42 1.7 -3.6 0 1 2.8 1.1 2 1 0.8 0.8 ECE8DC shutters 2E6A6A
+    casements 2.42 1.7 1.0 0 1 2.8 1.1 2 1 0.8 0.8 ECE8DC shutters 2E6A6A
+    box 3.0 0.3 0.2 0.5 0.06 0.9 A8A49C
+
+shape RG_KATU_HOUSE
+    # Bolaven: a long house of dark boards on stilts, a steep iron roof rounded over the gable end, a ladder to the door.
+    box 0 0.02 0 3.4 0.02 4.6 A0583A
+    repeat 4 0 0 2.6
+    mirrorx
+    tube 1.9 0 -3.9 1.9 1.6 -3.9 0.12 5 5A4432
+    box 0 1.65 0 2.3 0.08 4.3 5A4030
+    box -0.2 2.7 0 1.9 1.0 4.0 A
+    gable -0.2 3.7 0 1.9 4.0 1.9 0.6 B A
+    tri 1.7 3.7 4.1 -2.1 3.7 4.1 -0.2 5.2 4.9 B:0.9
+    tri -2.1 3.7 -4.1 1.7 3.7 -4.1 -0.2 5.2 -4.9 B:0.9
+    box 1.73 2.55 0.2 0.02 0.8 0.45 2A1A10
+    casements 1.72 2.4 -3.6 0 1 2.6 1.0 2 1 0.6 0.7 3A2418
+    casements 1.72 2.4 1.2 0 1 2.6 1.0 2 1 0.6 0.7 3A2418
+    tube 3.2 0 0.2 2.2 1.7 0.2 0.12 5 7A5434
+
+shape RG_HMONG_PLANK_HOUSE
+    # Plain of Jars: a house set straight on the ground, walls of upright planks, a wide low gable of split bamboo or iron.
+    box 0 0.02 0 3.3 0.02 4.6 9A6A48
+    box 0 1.25 0 2.3 1.25 3.9 A
+    repeat 13 0 0 0.62
+    box 2.31 1.25 -3.72 0.02 1.25 0.03 A:0.62
+    gable 0 2.5 0 2.3 3.9 1.3 0.7 B A
+    box 2.33 0.95 0 0.02 0.95 0.55 3A261A
+    box 2.33 1.35 -2.3 0.02 0.3 0.35 2A2018
+    box 2.6 0.45 2.2 0.25 0.05 0.9 7A5A3A
+    repeat 6 0 0 0.22
+    tube 2.7 0 -3.6 2.7 0.9 -3.6 0.09 4 7A5C3C
+
+shape RG_PHLUK_STILT
+    # Tonle Sap flood village: a small house of boards and iron far up on thin posts above the flood line, a long ladder.
+    repeat 3 0 0 2.6
+    mirrorx
+    tube 1.9 0 -2.6 1.7 5.6 -2.6 0.12 5 6A5844
+    mirror
+    tube 1.85 0.8 2.6 1.72 4.6 0 0.06 3 6A5844
+    box 0 5.65 0 2.6 0.09 3.3 5A4430
+    box -0.4 6.75 0 1.9 1.0 2.9 A
+    gable -0.4 7.75 0 1.9 2.9 1.3 0.45 B A
+    quad 1.5 7.7 -3.2 3.0 7.1 -3.2 3.0 7.1 3.2 1.5 7.7 3.2 B:0.85
+    box 1.52 6.55 0.2 0.02 0.8 0.45 2A2018
+    casements 1.51 6.3 -2.7 0 1 2.0 1.0 1 1 0.8 0.7 2A2018
+    casements 1.51 6.3 1.0 0 1 1.8 1.0 1 1 0.8 0.7 2A2018
+    repeat 2 0 0 0.8
+    tube 4.4 0 -0.6 2.6 5.7 -0.6 0.07 4 8A6A48
+    repeat 9 -0.18 0.57 0
+    box 4.2 0.6 -0.2 0.05 0.04 0.4 8A6A48
+
+shape RG_KAMPOT_HOUSE
+    # Kampot: a Khmer house on painted concrete pillars, pale boards, a red tiled roof with a porch gable to the road.
+    box 0 0.02 0 3.6 0.02 4.2 B08458
+    repeat 3 0 0 3.0
+    mirrorx
+    box 2.1 1.1 -3.0 0.18 1.1 0.18 D8D0BC
+    box 0 2.3 0 2.5 0.12 3.6 8A6A48
+    box -0.2 3.4 0 2.1 1.0 3.4 A
+    hip -0.2 4.4 0 2.1 3.4 1.8 0.5 B
+    gable 1.5 3.9 0 1.0 1.4 1.2 0.2 B A:0.9
+    box 1.93 3.25 0 0.02 0.85 0.5 4A2E1E
+    casements 1.92 3.0 -3.1 0 1 2.3 1.0 2 1 0.7 0.8 E8E4D8 shutters 8A5A2A
+    casements 1.92 3.0 0.9 0 1 2.3 1.0 2 1 0.7 0.8 E8E4D8 shutters 8A5A2A
+    repeat 8 -0.0 0.29 0.0
+    box 3.3 0.15 1.4 0.18 0.05 0.55 C8C0B0
+
+# ---- Landmarks ----------------------------------------------------------------------------------------------------
+
+shape RG_RICE_MILL
+    # A delta rice mill: a long iron shed on a brick foot, a tall chimney, a hill of husks and sacks waiting at the door.
+    box 0 -1.0 0 9 3.0 14 9A8264
+    box -1 4.6 -1 6 2.6 11 8A9298
+    repeat 12 0 0 1.9
+    box 5.02 4.6 -11.4 0.02 2.6 0.1 6A727A
+    gable -1 7.2 -1 6 11 3.2 0.6 8A5238 8A9298
+    box -1 10.5 -1 1.6 0.7 4 8A9298
+    gable -1 11.2 -1 1.8 4.2 0.9 0.2 8A5238 8A9298
+    box -5 6 12.5 0.9 4.0 0.9 A8502E
+    cyl -5 10 12.5 0.75 0.6 9 8 A8502E
+    cyl -5 18.6 12.5 0.8 0.8 0.5 8 3A3430
+    box 5.05 3.6 -5 0.03 1.6 1.4 2A2420
+    repeat 2 0 0 6
+    box 5.05 4.8 1 0.03 0.8 0.9 2A2420
+    spire 4 2.0 10.5 4.2 3.6 10 C8A460
+    repeat 6 0 0 0.9
+    box 6.5 2.35 -9 0.5 0.35 0.4 C8B488
+    repeat 5 0 0 0.9
+    box 6.5 3.05 -8.6 0.45 0.33 0.4 BCA878
+    person 7.8 2.0 -2 30 stoop man top shirt 5A8AA8 bottom wrap 3A4A6A carry bundle
+    person 7.4 2.0 -6.5 -20 walk man top tshirt E8E4D8 bottom shorts 4A4A40 hat conical D8C890
+
+shape RG_CHIN_MEMORIAL
+    # A Chin memorial ground on a ridge: flat standing stones of different heights and a stone table on a low terrace.
+    tbox 0 -3 0 7 10 0 0.8 0 6 9 7A6A50
+    box -2 3.0 -6 0.25 2.2 0.6 6A6660
+    box -2.3 2.4 -3.8 0.22 1.6 0.55 7A766E
+    box -1.8 3.6 -1.2 0.3 2.8 0.7 5E5A56
+    box -2.2 2.1 1.4 0.2 1.3 0.45 72706A
+    box -2.0 2.7 3.8 0.25 1.9 0.6 66625C
+    box -2.3 1.8 6.2 0.2 1.0 0.4 7A766E
+    repeat 2 0 0 4
+    box 1.6 1.1 -2 0.9 0.14 1.3 8A867E
+    repeat 2 0 0 4
+    box 1.6 0.9 -2 0.25 0.2 0.3 5E5A56
+    repeat 5 0 0 3.6
+    tube -4.8 0.8 -7.5 -4.8 2.0 -7.5 0.12 5 5A4632
+    box -4.8 1.75 0 0.06 0.06 7.6 6A5238
+
+shape RG_ZWEGABIN
+    # Mount Zwegabin at Hpa-An: a long sheer limestone block over the paddies, green on its ledges, a gilded pagoda on top.
+    blob 0 30 -14 34 58 40 7A7A6E 0.55
+    blob -8 46 20 30 62 34 72746A 0.6
+    blob 4 20 48 24 36 28 7E7C70 0.55
+    blob 10 14 -52 22 30 24 767466 0.55
+    blob 6 4 0 46 20 80 3E6A34 0.5 leafy
+    blob -6 92 10 22 14 30 46723A 0.6 leafy
+    blob 20 52 -26 9 7 14 46723A 0.7 leafy
+    blob 18 70 22 8 6 12 3E6A34 0.7 leafy
+    cyl -8 104 16 4.5 3.6 2.4 10 ECE8DC
+    cyl -8 106.4 16 3.4 1.0 5.0 10 E0B030 shiny
+    spire -8 111.4 16 1.0 5.0 8 E8C040 shiny
+
+shape RG_KYAUK_KALAT
+    # Kyauk Ka Lat: a rock needle, thin at the foot and swollen at the head, with a golden pagoda on it, in a lotus lake.
+    box 0 -1.4 0 16 1.5 16 4A7268 water
+    blob 0 1.5 0 6.5 4 6.5 6A6A60 0.5
+    blob 0.6 8 0 3.4 7 3.6 74726A 0.4
+    blob -0.3 15 0.4 4.2 6 4.4 6E6C64 0.5
+    blob 0.2 22 -0.2 6.2 5.5 6.4 76746A 0.55
+    blob -2.5 25 2.5 3.6 2.4 3.6 46723A 0.7 leafy
+    blob 3.0 19 -3 2.6 2.4 2.6 3E6A34 0.7 leafy
+    cyl 0 26.5 0 3.2 2.8 1.6 10 ECE8DC
+    cyl 0 28.1 0 2.3 0.7 4.2 10 E0B030 shiny
+    spire 0 32.3 0 0.7 3.6 8 E8C040 shiny
+    ring 8 9 0.2
+    blob 0 0.15 0 1.3 0.1 1.3 3E7A3A 0.3 plain
+    ring 5 12 0.6
+    blob 0 0.35 0 0.25 0.3 0.25 E878A8 plain
+    box 9.5 0.5 0 3.0 0.12 0.8 A89878
+
+shape RG_PHANOM_PRANG
+    # A Khmer temple of pink sandstone as at Phanom Rung: a tower of 23 m in shrinking tiers over a porch and gallery.
+    box 0 -1.2 0 12 2.6 16 8A5A48
+    box 0 1.9 0 9 0.5 13 A8705A
+    box -1 5.6 0 4.6 3.2 4.6 C08068
+    box 4.6 4.6 0 1.6 2.2 2.6 C08068
+    gable 4.6 6.8 0 1.6 2.6 2.0 0.2 A86A56 B87860
+    box 6.22 4.0 0 0.03 1.6 0.9 3A241C
+    box -1 9.4 0 4.9 0.6 4.9 9A6250
+    box -1 11.2 0 3.9 1.2 3.9 BA7A64
+    box -1 12.8 0 4.1 0.4 4.1 9A6250
+    box -1 14.4 0 3.1 1.2 3.1 B87862
+    box -1 15.9 0 3.3 0.35 3.3 9A6250
+    box -1 17.2 0 2.4 1.0 2.4 B47460
+    box -1 18.5 0 2.55 0.3 2.55 9A6250
+    cyl -1 18.8 0 2.2 1.5 2.0 8 AC6E5A
+    cyl -1 20.8 0 1.7 1.0 1.4 10 9A6250
+    spire -1 22.2 0 1.0 2.4 8 AC6E5A
+    mirror
+    mirrorx
+    spire -5.0 9.9 3.9 0.55 1.8 6 A8705A
+    mirror
+    box -2 4.0 9.5 3.0 1.6 1.6 B07460
+    mirror
+    gable -2 5.6 9.5 3.0 1.6 1.3 0.2 9A6250 B07460
+    mirror
+    box 11 2.6 5 0.3 1.4 0.3 A8705A
+    repeat 4 0.6 -0.55 0
+    box 9.6 1.9 0 0.35 0.28 2.0 A8705A
+
+shape RG_DON_CHEDI
+    # A great white chedi of the central plains: square terraces, a tall bell and a ringed gilt spire.
+    box 0 -1.0 0 11 3.0 11 D8D4C8
+    box 0 2.7 0 8.6 0.7 8.6 ECE8DC
+    box 0 4.0 0 6.8 0.6 6.8 ECE8DC
+    cyl 0 4.6 0 6.4 5.6 1.6 12 F0ECE2
+    cyl 0 6.2 0 5.4 3.4 5.4 12 F2EEE4
+    cyl 0 11.6 0 3.4 2.2 2.4 12 F0ECE2
+    box 0 14.8 0 1.9 0.8 1.9 ECE8DC
+    cyl 0 15.6 0 1.6 0.25 8.0 10 D8B040 shiny
+    spire 0 23.6 0 0.25 3.4 8 E8C040 shiny
+    mirror
+    mirrorx
+    cyl 9.6 2.0 9.6 1.0 0.8 1.8 8 F0ECE2
+    mirror
+    mirrorx
+    spire 9.6 3.8 9.6 0.9 2.8 8 D8B040 shiny
+    repeat 5 0.5 -0.4 0
+    box 11.2 2.0 0 0.3 0.2 2.6 C8C4B8
+
+shape RG_CHAIYA_STUPA
+    # Phra Borommathat Chaiya: an old brick-and-stucco reliquary tower of about 24 m, porches, tiers, small corner stupas.
+    box 0 -1.0 0 9 2.6 9 C8B8A0
+    box 0 2.0 0 5.4 0.5 5.4 D8CCB4
+    box 0 5.0 0 3.8 2.5 3.8 E4DAC6
+    box 3.9 4.4 0 0.9 1.9 1.6 E4DAC6
+    gable 3.9 6.3 0 0.9 1.6 1.5 0.15 B8603C D8B040
+    box 4.82 3.9 0 0.03 1.4 0.7 3A261A
+    box 0 7.8 0 4.1 0.3 4.1 B8603C
+    box 0 9.3 0 3.0 1.2 3.0 E4DAC6
+    box 0 10.7 0 3.2 0.2 3.2 B8603C
+    box 0 11.9 0 2.3 1.0 2.3 E4DAC6
+    box 0 13.1 0 2.5 0.2 2.5 B8603C
+    cyl 0 13.3 0 1.9 1.7 2.0 8 ECE4D0
+    cyl 0 15.3 0 1.7 0.7 2.6 10 D8B040 shiny
+    spire 0 17.9 0 0.7 6.0 8 E0B838 shiny
+    mirror
+    mirrorx
+    cyl 3.3 8.1 3.3 0.8 0.7 1.2 8 ECE4D0
+    mirror
+    mirrorx
+    spire 3.3 9.3 3.3 0.75 2.6 8 D8B040 shiny
+    ring 14 8.2
+    spire 0 1.6 0 0.5 2.0 6 D8CCB4
+
+shape RG_TAD_FANE
+    # Tad Fane: two narrow falls side by side over a forested cliff of the Bolaven's edge.
+    blob 0 14 -20 18 42 22 4A5A3A 0.5
+    blob -4 16 20 18 46 20 46563A 0.55
+    blob -12 20 0 12 40 14 5A5248 0.4
+    quad -0.5 52 -6 -0.5 52 -2.5 3.5 2 -2 3.5 2 -7 E8F0F4 water
+    quad -0.5 56 4 -0.5 56 7 3.5 2 8.5 3.5 2 3 F0F6F8 water
+    blob 4 2 1 6 3 12 E4ECF0 0.6 plain
+    blob 0 58 -18 14 9 17 2E5E2C 0.6 leafy
+    blob -4 64 20 14 9 16 36682E 0.6 leafy
+    blob -12 62 1 10 6 9 2E5E2C 0.6 leafy
+    blob 8 10 -24 12 12 14 36682E 0.7 leafy
+    blob 8 12 24 12 14 14 2E5E2C 0.7 leafy
+    blob 9 4 -9 6 6 6 3A6E30 0.7 leafy
+    blob 9 4 13 6 6 6 3A6E30 0.7 leafy
+
+shape RG_JARS
+    # The Plain of Jars: great stone vessels one to three metres high, wider at the foot, leaning on a bare knoll.
+    blob 0 -1.4 0 12 2.2 18 8A9048 0.3 plain
+    cyl 0 0.4 0 1.35 1.05 2.7 10 7E786C
+    cyl 0 3.0 0 1.12 1.12 0.18 10 8C867A
+    cyl 0 3.02 0 0.82 0.82 0.18 10 3A3630
+    cyl 3.2 0.4 -3.4 0.95 0.75 1.9 10 86806F
+    cyl 3.2 2.25 -3.4 0.6 0.6 0.1 10 3A3630
+    cyl -2.6 0.3 -5.5 1.1 0.85 2.3 10 767064
+    cyl -2.6 2.55 -5.5 0.68 0.68 0.1 10 3A3630
+    cyl 2.4 0.3 3.6 0.75 0.6 1.3 9 7A746A
+    cyl 2.4 1.55 3.6 0.48 0.48 0.1 9 3A3630
+    cyl -3.0 0.3 3.0 1.0 0.82 2.0 10 828070
+    cyl -3.0 2.26 3.0 0.65 0.65 0.08 10 3A3630
+    tube 3.8 0.9 7.6 5.4 1.5 8.8 0.75 10 787268
+    cyl -0.8 0.4 8.6 1.2 0.95 2.4 10 807A6C
+    cyl -0.8 2.75 8.6 0.76 0.76 0.1 10 3A3630
+    cyl 1.6 0.3 -9.6 0.65 0.55 1.0 8 746E62
+    cyl -4.6 0.2 -10.8 0.85 0.7 1.6 9 7E786C
+    cyl 4.8 0.0 12 0.7 0.6 1.1 8 7A746A
+
+shape RG_JARS_FEW
+    home place:PLAIN_OF_JARS | 0.020 7 40 | country free
+    # Two or three jars alone in the grass.
+    cyl 0 -0.2 0 0.8 0.65 1.7 9 7E786C
+    cyl 0 1.45 0 0.52 0.52 0.1 9 3A3630
+    cyl 1.3 -0.3 1.8 0.6 0.5 1.0 8 86806F
+    tube -0.6 0.35 -2.4 0.8 0.5 -2.8 0.45 8 746E62
+
+shape RG_PEPPER_GARDEN
+    # A Kampot pepper garden: rows of tall posts each wound thick with the vine, under a shade roof of palm leaf.
+    box 0 0.0 0 7.6 0.05 10.6 A0503A
+    repeat 5 0 0 4.6
+    repeat 4 3.6 0 0
+    cyl -5.4 0 -9.2 0.62 0.45 3.2 7 2E5E28
+    repeat 5 0 0 4.6
+    repeat 4 3.6 0 0
+    cyl -5.4 3.2 -9.2 0.08 0.08 0.7 4 6A4A30
+    repeat 5 0 0 5.2
+    mirrorx
+    tube 7.0 0 -10.4 7.0 4.4 -10.4 0.1 4 6A4A30
+    repeat 8 0 0 2.9
+    box 0 4.45 -10.1 7.4 0.07 0.9 A8925A
+    person 6.2 0 -2 90 stand woman top shirt C83A5A bottom wrap 2A3A5A hat straw C8A860 carry basket
+    person 6.0 0 4.6 -90 crouch man top tshirt 5A8AA8 bottom trousers 3A3A30 hat cap 2A4A8A
+
+# ---- At the roadside ----------------------------------------------------------------------------------------------
+
+shape RG_SAMPAN
+    home place:IRRAWADDY_DELTA | 0.020 14 70 | water free
+    # A delta sampan: a narrow wooden boat with a hood of palm matting, the boatman standing to row.
+    hull 0 0 0 0.45 2.9 0 0.7 0 0.75 3.5 6A4428
+    gable 0 0.75 -0.9 0.8 1.1 0.65 0.05 A8925A 6A4428
+    person 0 0.55 2.0 90 stand man top shirt E8E4D8 bottom wrap 5A7A9A hat conical D8C890
+    tube 0.3 1.6 2.1 1.9 0.0 2.9 0.04 4 8A6A48
+
+shape RG_THATCH_STACK
+    home place:IRRAWADDY_DELTA | 0.014 3 18 | country
+    # Panels of nipa leaf, stitched and stacked for sale beside the road.
+    repeat 8 0 0.16 0
+    box 0 0.12 0 0.75 0.06 1.6 A89458
+    repeat 7 0 0.16 0
+    box 0.1 0.12 3.6 0.75 0.06 1.5 9A8048
+    repeat 5 0 0 0.7
+    tube -1.4 0 -1.4 -0.5 2.0 -1.4 0.05 3 8A7A48
+    person 1.7 0 1.7 0 squat woman top shirt 3A8A7A bottom wrap 6A2A5A hat conical D8C890
+
+shape RG_PARASOL_STALL
+    home place:IRRAWADDY_DELTA | 0.013 2 9 | country stand
+    # Pathein parasols opened to dry: cane ribs and painted cloth in red, green and yellow.
+    cyl 0 0 -1.6 0.03 0.03 1.3 4 8A6A48
+    spire 0 1.15 -1.6 0.85 0.3 14 C8302A
+    cyl 0.2 0 0 0.03 0.03 1.6 4 8A6A48
+    spire 0.2 1.45 0 0.95 0.33 14 E0A020
+    cyl 0 0 1.7 0.03 0.03 1.2 4 8A6A48
+    spire 0 1.05 1.7 0.8 0.28 14 2A8A5A
+    tube -0.6 0.2 2.6 0.9 0.75 3.1 0.05 4 8A6A48
+    spire 0.9 0.75 3.1 0.6 0.25 12 7A3A8A
+    person -0.9 0 -0.6 0 sit woman top shirt F2B8C0 bottom wrap 2A5A7A seat 0.3
+
+shape RG_MITHUN
+    home place:CHIN_HILLS | 0.013 4 30 | country free
+    # Mithan: the half-tame hill cattle of the Chin, dark with pale stockings.
+    animal gaur 0 0 -1.2 30 stand scale 0.85 coat 2A2420 D8D0C0
+    animal gaur 1.0 0 1.6 -70 graze scale 0.75 coat 3A2A20 D8D0C0
+
+shape RG_FIREWOOD
+    home place:CHIN_HILLS | 0.018 2 12 | country
+    # Split pine stacked under a little lean-to for the cold nights of the ridge.
+    repeat 3 0 0.22 0
+    repeat 9 0 0 0.3
+    tube -0.5 0.14 -1.2 0.5 0.14 -1.2 0.11 5 A87A4A
+    box 0 0.95 0 0.75 0.04 1.5 8A9298
+    mirror
+    tube 0.65 0 1.4 0.65 0.92 1.4 0.05 3 5A4230
+    person 1.3 0 0.5 -20 bend woman top jacket 7A2A2A bottom wrap 2A2A30 carry basket
+
+shape RG_BETEL_STALL
+    home place:KAYIN | 0.014 2 8 | country stand
+    # A betel and pomelo table under a palm-leaf shade by the roadside.
+    box 0 0.75 0 0.55 0.04 1.3 8A6A48
+    mirror
+    mirrorx
+    tube 0.45 0 1.15 0.45 0.75 1.15 0.05 4 6A4A30
+    mirror
+    tube -0.8 0 1.6 -0.8 2.1 1.6 0.05 4 6A4A30
+    quad -1.1 2.25 -1.9 0.9 1.9 -1.9 0.9 1.9 1.9 -1.1 2.25 1.9 A8925A
+    repeat 4 0 0 0.42
+    blob 0.15 0.97 -0.2 0.19 0.19 0.19 B8C850 plain
+    box -0.1 0.83 -0.8 0.3 0.04 0.3 3E7A34
+    person -0.9 0 0 0 sit woman top shirt C8302A bottom wrap 2A2A30 seat 0.45
+
+shape RG_TRISHAW
+    drives 3 pace 0.3 in region:MYANMAR/HPA-AN, PATHEIN
+    home place:KAYIN, place:IRRAWADDY_DELTA
+    # A Burmese saika: a bicycle with a sidecar holding two seats back to back.
+    vehicle
+    tyre 0.35 0.34 0.62 0.34 0.07
+    tyre 0.35 0.34 -0.55 0.34 0.07
+    tube 0.35 0.45 0.6 0.35 0.95 0.45 0.03 4 3A3A3A
+    tube 0.35 0.45 0.5 0.35 0.8 -0.45 0.03 4 3A3A3A
+    person 0.35 0 -0.15 90 ride man top shirt E8E4D8 bottom wrap 3A6A5A hat hat 5A4A3A seat 0.85
+    tyre -0.65 0.34 -0.05 0.34 0.07
+    box -0.35 0.55 0 0.35 0.05 0.55 6A4A30
+    box -0.35 0.85 0 0.3 0.3 0.04 3A6A8A
+    person -0.35 0.2 0.3 90 sit woman top shirt F2B8C0 bottom wrap 6A2A5A seat 0.45
+
+shape RG_SILK_LOOM
+    home place:ISAN | 0.016 4 20 | country
+    # A silk loom under a shade, skeins of dyed yarn hung up to dry beside it.
+    mirror
+    mirrorx
+    tube 0.8 0 1.1 0.8 1.7 1.1 0.05 4 6A4A30
+    mirror
+    tube 0.8 1.7 1.1 -0.8 1.7 1.1 0.05 4 6A4A30
+    box 0 0.8 0 0.55 0.02 1.0 C8306A
+    box 0 1.2 -0.3 0.6 0.2 0.03 8A6A48
+    person 0 0 -1.4 90 sit woman top shirt B8D8F0 bottom wrap 6A2A3A seat 0.55
+    box 0 1.9 2.2 0.04 0.04 1.4 6A4A30
+    mirror
+    tube 0 0 3.6 0 1.9 3.6 0.05 4 6A4A30
+    repeat 2 0 0 0.45
+    box 0 1.5 1.3 0.07 0.38 0.12 D8205A
+    repeat 2 0 0 0.45
+    box 0 1.5 2.2 0.07 0.38 0.12 E8A020
+    repeat 2 0 0 0.45
+    box 0 1.5 3.0 0.07 0.38 0.12 2A8A7A
+
+shape RG_ETAN
+    drives 7 country pace 0.45 truck paint 3A7A4A,2A5AA8,A83A2A in region:THAILAND/BURIRAM
+    home place:ISAN
+    # An e-taen, the Isan farm truck: a small open diesel cart with a bare engine in front and a plank bed.
+    vehicle
+    box 0 0.75 1.5 0.35 0.3 0.45 4A4A48
+    cyl 0.2 1.05 1.6 0.06 0.06 0.5 5 2A2A2A
+    box 0 0.95 0.75 0.75 0.45 0.08 A
+    box 0 0.85 -0.7 0.85 0.06 1.35 8A6A48
+    mirrorx
+    box 0.85 1.15 -0.7 0.04 0.3 1.35 A
+    box 0 1.15 -2.05 0.85 0.3 0.04 A
+    mirrorx
+    tyre 0.8 0.38 1.4 0.38 0.14
+    mirrorx
+    tyre 0.85 0.45 -1.2 0.45 0.2
+    person 0 0.2 0.3 0 sit man top shirt 6A7A8A bottom trousers 3A3A30 hat straw C8A860 seat 0.9
+    headlamps 0 0.95 1.97 0.28
+    taillamps 0 0.85 -2.1 0.7
+
+shape RG_WATER_JARS_ISAN
+    home place:ISAN | 0.014 3 16 | country
+    # Great glazed rain jars in a row and a stack of rice straw on its pole.
+    repeat 4 0 0 1.1
+    cyl 0 0 -1.8 0.38 0.5 0.55 9 6A3A22
+    repeat 4 0 0 1.1
+    cyl 0 0.55 -1.8 0.5 0.28 0.4 9 7A462A
+    cyl -2.2 0 3.4 1.4 1.6 1.2 10 C8A458
+    spire -2.2 1.2 3.4 1.6 1.9 10 D0AC60
+    tube -2.2 3.0 3.4 -2.2 3.8 3.4 0.05 4 6A4A30
+
+shape RG_PADDLE_BOAT
+    home place:CENTRAL_PLAINS | 0.010 8 40 | country
+    # A stretch of khlong: a narrow brown canal between earth banks, a vendor paddling a flat boat of greens and fruit.
+    box 0 0.03 0 2.6 0.02 9 6A6A48 water
+    mirrorx
+    box 2.9 0.12 0 0.3 0.12 9 7A6248
+    hull 0 0 0 0.55 2.1 0 0.55 0 0.85 2.7 7A4A28
+    repeat 3 0 0 0.6
+    blob 0 0.65 -0.2 0.4 0.2 0.28 6AA83A plain
+    blob 0 0.68 1.4 0.3 0.2 0.3 E8A020 plain
+    person 0 0.35 -1.7 90 sit woman top shirt 2A3A6A bottom wrap 3A2A20 hat straw C8A860 seat 0.25
+
+shape RG_RICE_DRYING
+    home place:CENTRAL_PLAINS, place:IRRAWADDY_DELTA | 0.014 2 12 | country
+    # Paddy spread thin on blue net on the yard by the road, raked by hand.
+    box 0 0.03 0 1.8 0.02 3.6 2A5AA8
+    box 0 0.06 0 1.6 0.02 3.3 D8B448
+    repeat 6 0 0 1.0
+    box 0 0.085 -2.6 1.55 0.01 0.14 C8A038
+    person 0.4 0 1.0 180 bend woman top shirt C83A6A bottom trousers 2A2A30 hat straw C8A860
+    tube 0.4 1.0 0.6 0.4 0.1 -0.4 0.03 3 8A6A48
+    repeat 3 0 0.3 0
+    box -1.4 0.18 4.2 0.35 0.14 0.5 E8E4D8
+
+shape RG_LATEX_SHEETS
+    home place:SURAT_THANI | 0.018 2 14 | country
+    # Sheets of fresh rubber hung over poles to drain and dry.
+    mirror
+    tube -0.6 0 2.2 -0.6 1.7 2.2 0.06 4 6A4A30
+    mirror
+    tube 0.6 0 2.2 0.6 1.7 2.2 0.06 4 6A4A30
+    mirrorx
+    tube 0.6 1.7 -2.3 0.6 1.7 2.3 0.04 4 8A6A48
+    repeat 8 0 0 0.56
+    box 0.6 1.3 -1.95 0.03 0.4 0.22 E8E0C0
+    repeat 8 0 0 0.56
+    box -0.6 1.3 -1.95 0.03 0.4 0.22 D0B878
+    person 1.4 0 -0.5 0 armup woman top shirt 3A6A8A bottom trousers 3A2A20 hat hat 5A4A3A
+
+shape RG_COCONUT_PILE
+    home place:SURAT_THANI | 0.014 3 16 | country
+    # Coconuts in heaps by the road, a man husking them on a spike.
+    repeat 5 0 0 0.3
+    repeat 3 0.3 0 0
+    blob -0.6 0.15 -1.4 0.16 0.16 0.16 7A8A34 plain
+    repeat 4 0 0 0.3
+    repeat 2 0.3 0 0
+    blob -0.45 0.42 -1.25 0.16 0.16 0.16 6A7A2E plain
+    blob 0 0.18 1.2 0.7 0.18 0.9 8A6238 0.7 plain
+    person 0.9 0 1.0 -30 bend man top tshirt 2A2A6A bottom wrap 5A3A2A hat cap 2A4A8A
+
+shape RG_COFFEE_DRYING
+    home place:BOLAVEN | 0.020 2 14 | country
+    # Coffee cherries drying red and brown on tarpaulins at the edge of the road.
+    box 0 0.03 -1.9 1.7 0.02 1.7 2A5AA8
+    box 0 0.06 -1.9 1.45 0.03 1.45 8A2A22
+    box 0.2 0.03 2.0 1.6 0.02 1.8 2A2A2E
+    box 0.2 0.06 2.0 1.35 0.03 1.55 6A3A24
+    person -0.3 0 0.1 -90 bend woman top jacket 6A2A5A bottom wrap 2A2A30 hat straw C8A860
+    repeat 3 0 0 0.6
+    box -2.1 0.35 -1.0 0.3 0.35 0.26 D8D0B0
+
+shape RG_COFFEE_STALL
+    home place:BOLAVEN | 0.011 2 9 | country stand
+    # Bags of roasted beans, cabbages and passion fruit on a plank stall.
+    box 0 0.8 0 0.55 0.04 1.5 7A5434
+    mirror
+    mirrorx
+    tube 0.45 0 1.3 0.45 0.8 1.3 0.05 4 5A3A24
+    mirror
+    mirrorx
+    tube 0.7 0 1.7 0.7 2.2 1.7 0.05 4 5A3A24
+    gable 0 2.2 0 0.8 1.8 0.6 0.25 8A9298 7A5434
+    repeat 4 0 0 0.35
+    box 0.2 1.0 -1.2 0.12 0.18 0.13 6A3A20
+    repeat 3 0 0 0.4
+    blob 0.1 1.0 0.4 0.19 0.17 0.19 A8C878 plain
+    person -1.0 0 0 0 stand woman top shirt E8A0B8 bottom wrap 3A2A5A
+
+shape RG_HMONG_GRANARY
+    home place:PLAIN_OF_JARS | 0.018 6 30 | country
+    # A rice store of plank and thatch high on posts with tin collars against the rats.
+    mirror
+    mirrorx
+    tube 0.9 0 1.1 0.9 1.5 1.1 0.11 5 5A4230
+    mirror
+    mirrorx
+    cyl 0.9 1.25 1.1 0.24 0.24 0.06 8 B8BCC0 shiny
+    box 0 2.1 0 1.2 0.6 1.45 8A6A48
+    gable 0 2.7 0 1.2 1.45 0.95 0.5 A89458 8A6A48
+    box 1.22 2.05 0 0.02 0.4 0.3 3A261A
+
+shape RG_PLAIN_CATTLE
+    home place:PLAIN_OF_JARS | 0.014 5 45 | country free
+    # Small brown cattle left to graze the upland grass.
+    animal browncow 0 0 -1.8 20 graze scale 0.85
+    animal browncow 1.2 0 1.0 140 stand scale 0.8
+    animal browncow -1.6 0 2.8 -50 graze scale 0.75
+
+shape RG_FISH_TRAPS
+    home place:TONLE_SAP | 0.016 3 18 | country
+    # Great fish traps of split bamboo leaning together after the season.
+    tube -0.8 0.5 -2.2 0.8 0.9 -1.0 0.5 8 A8925A
+    tube -0.6 0.55 -0.2 1.0 1.1 0.9 0.55 8 B8A064
+    tube -0.9 0.45 1.6 0.6 0.8 2.9 0.45 8 9A8450
+    cyl 1.6 0 -0.6 0.45 0.15 1.5 8 A8925A
+    cyl 1.4 0 2.0 0.55 0.18 1.8 8 B8A064
+    person -1.5 0 0.3 0 squat man top tshirt 8A3A2A bottom wrap 3A4A6A hat hat 5A4A3A
+
+shape RG_FISH_RACK
+    home place:TONLE_SAP | 0.016 2 14 | country
+    # Small fish drying on raised bamboo screens.
+    repeat 2 0 0 3.2
+    mirrorx
+    mirror
+    tube 0.65 0 -0.4 0.65 0.95 -0.4 0.05 4 6A5844
+    repeat 2 0 0 3.2
+    box 0 1.0 -1.6 0.85 0.04 1.35 A89458
+    repeat 2 0 0 3.2
+    repeat 4 0 0 0.55
+    box 0 1.06 -2.4 0.7 0.015 0.16 C0C4C0 shiny
+    person 1.4 0 0 0 stand woman top shirt E8D040 bottom wrap 5A2A4A hat straw C8A860
+
+shape RG_FLOAT_HOUSE
+    home place:TONLE_SAP | 0.016 18 90 | water free
+    # A floating house: a painted board cabin with an iron roof on a raft of drums and bamboo.
+    box 0 0.3 0 2.8 0.25 3.8 8A7048
+    repeat 6 0 0 1.3
+    mirrorx
+    tube 2.6 0.1 -3.6 2.6 0.1 -2.7 0.3 8 2A5A8A
+    box -0.4 1.6 -0.3 1.8 1.05 2.8 3A8AA0
+    gable -0.4 2.65 -0.3 1.8 2.8 1.0 0.35 8A9298 3A8AA0
+    box 1.42 1.4 -0.3 0.02 0.85 0.45 2A2018
+    casements 1.41 1.4 -2.9 0 1 1.9 0.9 1 1 0.8 0.7 E8E4D8
+    casements 1.41 1.4 0.5 0 1 1.8 0.9 1 1 0.8 0.7 E8E4D8
+    person 2.0 0.55 2.6 0 sit woman top shirt C83A3A bottom wrap 2A3A5A seat 0.2
+
+shape RG_SALT_CARRIERS
+    home place:KAMPOT | 0.016 4 30 | country
+    # Salt workers with two baskets on a shoulder pole, white heaps behind them.
+    box -2.5 0.03 0 2.6 0.02 3.6 A8B4B4 water
+    spire -2.4 0.05 -1.8 0.7 0.7 8 ECEEF0
+    spire -3.4 0.05 0.6 0.6 0.6 8 F2F4F4
+    spire -1.6 0.05 2.2 0.55 0.55 8 E8EAEC
+    person 0.4 0 -1.0 90 walk man top shirt 3A4A6A bottom shorts 2A2A30 hat straw C8A860
+    tube 0.4 1.45 -1.9 0.4 1.45 -0.1 0.03 3 8A6A48
+    mirror
+    cyl 0.4 0.55 0.9 0.22 0.3 0.3 8 8A7048
+
+shape RG_SALT_STORE
+    home place:KAMPOT | 0.009 14 60 | country
+    # A long low salt store of weathered boards with a steep roof of iron and leaf.
+    box 0 0.15 0 2.6 0.15 6.2 7A6A58
+    tbox 0 0.3 0 2.5 6.0 0 2.0 0 2.2 5.8 8A7660
+    gable 0 2.0 0 2.2 5.8 2.3 0.5 8A8A84 7A6652
+    repeat 9 0 0 1.35
+    box 2.38 1.15 -5.4 0.03 0.85 0.05 5A4A38
+    box 2.4 0.9 1.0 0.03 0.6 0.6 2A2018
+
+shape RG_PEPPER_STALL
+    home place:KAMPOT | 0.013 2 8 | country stand
+    # A stand of pepper in sacks and jars under a sunshade, durians beside it.
+    box 0 0.72 0 0.5 0.04 1.2 8A6A48
+    mirror
+    mirrorx
+    tube 0.4 0 1.05 0.4 0.72 1.05 0.05 4 6A4A30
+    tube -0.7 0 0 -0.7 2.2 0 0.04 4 8A9298
+    spire -0.5 2.0 0 1.5 0.45 10 C8302A
+    repeat 4 0 0 0.4
+    cyl 0.1 0.76 -0.8 0.13 0.13 0.3 7 3A3A30
+    repeat 3 0 0 0.4
+    cyl -0.2 0.76 0.2 0.1 0.1 0.25 7 D8D4C8
+    repeat 4 0 0 0.35
+    blob 0.7 0.16 1.6 0.17 0.17 0.17 8A9A38 0.8 plain
+    person -1.1 0 -0.6 0 sit woman top shirt 8A4AA8 bottom wrap 2A2A30 seat 0.45
