@@ -279,7 +279,7 @@ shape HEDGEHOG
     animal hedgehog 0 0 0 90 walk scale 1.3 coat 6A5A40
 
 shape RED_SQUIRREL
-    home ENGLAND, SCOTLAND, IRELAND, SWEDEN, NORWAY, FINLAND, GERMANY, POLAND, AUSTRIA, SWITZERLAND, CZECHIA, ESTONIA, LATVIA, RUSSIA | 0.002 1 10 | country free park
+    home ENGLAND, SCOTLAND, IRELAND, SWEDEN, NORWAY, FINLAND, GERMANY, POLAND, AUSTRIA, SWITZERLAND, CZECHIA, ESTONIA, LATVIA, RUSSIA, -place:ORKNEY | 0.002 1 10 | country free park
     # A red squirrel on a pine stump: rust-red fur, tufted ears and a great bushy tail curled over its back, a cone in its paws.
     cyl 0 0 0 0.35 0.3 0.5 8 7A5A3A
     animal squirrel 0 0.5 0 90 sit scale 1.3 coat B8481E

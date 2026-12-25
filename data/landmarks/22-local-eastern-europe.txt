@@ -30,7 +30,7 @@ shape PAINTED_BEE_HOUSE
     blob 1.03 1.0 -2.1 0.02 0.15 0.3 F2F2F2
 
 shape DALMATIAN_STONE_HOUSE
-    home CROATIA, MONTENEGRO | 0.006 6 60
+    home CROATIA, MONTENEGRO, -place:SLAVONIA, -place:ZAGREB | 0.006 6 60
     # A Dalmatian stone house: pale limestone, green shutters, red tiles, an outside stair to the upper door.
     box 0 3 0 4 3 5 E8E2D4
     windows 4.02 0.3 -4.5 0 1 9 5.6 0.3 2.8
@@ -46,14 +46,14 @@ shape DALMATIAN_STONE_HOUSE
     tbox 5 0 4 0.8 1.0 5 3 4 0.8 0.15 D8D2C4
 
 shape KAZUN
-    home CROATIA, SLOVENIA | 0.004 10 70 | country free
+    home CROATIA, SLOVENIA, -place:PLITVICE, -place:SLAVONIA, -place:ZAGREB | 0.004 10 70 | country free
     # A kazun of Istria: a round dry-stone field hut under its corbelled cone.
     cyl 0 0 0 2 2 2 10 B8B0A0
     cyl 0 2 0 2.1 0.3 2 10 A8A090
     box 2 0.8 0 0.1 0.8 0.4 2A2420
 
 shape DRYSTONE_WALL_GRID
-    home CROATIA, MONTENEGRO, ALBANIA | 0.004 8 60 | country
+    home CROATIA, MONTENEGRO, ALBANIA, -place:SLAVONIA, -place:ZAGREB | 0.004 8 60 | country
     # A grid of dry-stone walls over a bare hillside, sheep pens and olive plots between them.
     repeat 4 0 0 4
     box 0 0.5 -6 6 0.5 0.3 B8B0A0

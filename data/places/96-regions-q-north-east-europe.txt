@@ -77,6 +77,10 @@ place POMERANIA | POMERANIA | POLAND | OVERCAST | SLUPSK
     once 3
     landmark RG_CHECKERED_HOUSE 12 25
     once 4
+    scatter WK_ERRATIC 0.024 9 35 0.6 1
+    scatter WK_PICKET_GARDEN 0.03 6 9 1 1
+    scatter WK_HAY_WAGON 0.024 8 18 1 1
+    scatter STORK_NEST_POLE 0.018 8 20 1 1
 
 place PODLASIE | PODLASIE | POLAND | MORNING | BIALYSTOK
     land 6A9848 7E9A48 98A058
@@ -101,6 +105,10 @@ place PODLASIE | PODLASIE | POLAND | MORNING | BIALYSTOK
     once 4
     landmark RG_PODLASIE_STORKPOLE 9 25
     once 4
+    scatter WK_PICKET_GARDEN 0.054 6 9 1 1
+    scatter WK_HAY_WAGON 0.03 8 18 1 1
+    scatter STORK_NEST_POLE 0.024 8 20 1 1
+    scatter HAYSTACK_POLE 0.03 10 40 1 1.1
 
 place POLTAVA | POLTAVA | UKRAINE | GOLDEN | POLTAVA
     local ПОЛТАВЩИНА
@@ -211,6 +219,9 @@ place AUKSTAITIJA | AUKSTAITIJA | LITHUANIA | MORNING | IGNALINA
     once 4
     landmark RG_AUKSTAITIJA_HOUSE 12 28
     once 4
+    scatter WK_LAKE_BOAT 0.048 11 22 1 1.2
+    scatter WK_HAY_WAGON 0.018 8 18 1 1
+    scatter STORK_NEST_POLE 0.015 8 20 1 1
 
 place KURZEME | KURZEME | LATVIA | OVERCAST | VENTSPILS
     sea 1 0 -4

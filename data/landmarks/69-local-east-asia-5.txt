@@ -278,7 +278,7 @@ shape OGOH_OGOH
     tube 0.6 3 -0.6 1.4 2.2 -1.4 0.15 5 C83A2A
 
 shape RUMAH_GADANG
-    home INDONESIA | 0.003 6 40 | country
+    home place:MINANGKABAU, place:SUMATRA | 0.003 6 40 | country
     # A Minangkabau great house: a long wooden house on stilts under a roof of curved ridges that sweep up into horn-like points.
     box 0 2.6 0 3 1.4 7 8A3A2A
     repeat 6 0 0 2.6

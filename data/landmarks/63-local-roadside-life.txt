@@ -31,7 +31,7 @@ shape LEVEL_CROSSING_EU
     box -2.4 0.25 -8 0.04 0.04 6 8A8A8A
 
 shape ROCKFALL_NETS
-    home SWITZERLAND, AUSTRIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, country:NORWAY, region:JAPAN/CHUBU, country:TAIWAN, CHILE, region:FRANCE/AUVERGNE-RHONE-ALPES, country:SLOVENIA, region:SPAIN/CANARY ISLANDS | 0.006 1 8 | country climb
+    home SWITZERLAND, AUSTRIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, country:NORWAY, region:JAPAN/CHUBU, country:TAIWAN, CHILE, region:FRANCE/AUVERGNE-RHONE-ALPES, country:SLOVENIA, region:SPAIN/CANARY ISLANDS, -place:BURGENLAND, -place:WACHAU | 0.006 1 8 | country climb
     # Steel rockfall nets on the cliff above the road: grey mesh draped over the rock face, anchored with cables and tall catch-fence posts.
     tbox -3 0 0 3 10 -5 12 0 1 10 8A8478
     quad -0.1 0 -9 -0.1 0 9 -3.5 11 8 -3.5 11 -8 7A7A78

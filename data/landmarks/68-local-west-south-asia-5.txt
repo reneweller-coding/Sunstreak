@@ -1,7 +1,7 @@
 # West and South Asia, round five: food stalls, festivals, crafts, mosques and the animals of the high ranges.
 
 shape YAKHCHAL
-    home IRAN | 0.003 6 40 | country
+    home IRAN, -place:GILAN, -place:GILAN_HILLS, -place:GOLESTAN, -place:URAMAN, -place:ZAGROS | 0.003 6 40 | country
     # An old desert ice house: a tall stepped cone of mud brick over a deep pit, a long shading wall beside the pool where the ice was frozen.
     cyl 0 0 0 5 4.5 1 16 C8A878
     tbox 0 1 0 4.5 4.5 0 9 0 0.4 0.4 C8A878
@@ -10,7 +10,7 @@ shape YAKHCHAL
     box 2.5 0.05 9 1.5 0.05 4 6A8AA0 water
 
 shape PISTACHIO_ORCHARD
-    home IRAN, TURKEY, SYRIA, AFGHANISTAN | 0.004 4 30 | country
+    home IRAN, TURKEY, SYRIA, AFGHANISTAN, -place:GILAN, -place:GILAN_HILLS, -place:GOLESTAN, -place:URAMAN, -place:ZAGROS | 0.004 4 30 | country
     # A pistachio orchard on dry red earth: low round trees in neat rows, their clusters of nuts blushing pink.
     repeat 5 0 0 5
     tube -3 0 -10 -3 1.2 -10 0.12 4 6A5A40

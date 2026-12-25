@@ -309,7 +309,7 @@ shape TRABANT_PARKED
     box 0 0.42 1.96 0.72 0.05 0.04 C8C8C8
 
 shape STORK_NEST_POLE
-    home region:GERMANY/BRANDENBURG, region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/SAXONY-ANHALT, country:POLAND, LITHUANIA, LATVIA, BELARUS, UKRAINE, region:SPAIN/EXTREMADURA, region:SPAIN/CASTILE AND LEON, country:PORTUGAL, TURKEY | 0.002 8 60 | country free
+    home region:GERMANY/BRANDENBURG, region:GERMANY/MECKLENBURG-VORPOMMERN, region:GERMANY/SAXONY-ANHALT, country:POLAND, LITHUANIA, LATVIA, BELARUS, UKRAINE, region:SPAIN/EXTREMADURA, region:SPAIN/CASTILE AND LEON, country:PORTUGAL, TURKEY, -place:AZORES, -place:MADEIRA | 0.002 8 60 | country free
     # A white stork in its nest of twigs on top of a pole.
     tube 0 0 0 0 9 0 0.15 6 7A6A5A
     cyl 0 9 0 0.9 1.1 0.7 10 6A5A3A
@@ -355,7 +355,7 @@ shape CORNER_KIOSK
     box 2.2 0.9 1.6 0.3 0.3 0.4 C8302A
 
 shape ALPINE_BALCONY_FARMHOUSE
-    home region:GERMANY/BAVARIA, country:AUSTRIA | 0.005 12 90 | country
+    home region:GERMANY/BAVARIA, country:AUSTRIA, -place:BURGENLAND, -place:WACHAU | 0.005 12 90 | country
     # An Upper Bavarian farmhouse: white below, wood above, a balcony of geraniums, a shallow roof far out.
     box 0 3 0 6 3 8 F2F0E8
     box 0 6.4 0 6 0.4 8 8A5A32

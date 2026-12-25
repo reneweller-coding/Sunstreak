@@ -29,7 +29,7 @@ shape ROADSIDE_DHABA
     quad -0.2 3.0 -3.5 -0.2 3.0 3.5 3.2 2.6 3.5 3.2 2.6 -3.5 8A8A80
 
 shape ZEBU_RESTING
-    home INDIA, NEPAL, BANGLADESH, SRI LANKA, PAKISTAN | 0.006 4 40 | country free
+    home INDIA, NEPAL, BANGLADESH, SRI LANKA, PAKISTAN, -place:BALOCHISTAN, -place:HIMALAYA, -place:KARAKORAM, -place:MUSTANG | 0.006 4 40 | country free
     # A white zebu cow lying at the roadside, chewing, its hump and dewlap, painted horns.
     animal zebu 0 0.2 0 90 lie scale 1.28 coat E8E2D8
 
@@ -133,7 +133,7 @@ shape PAINTED_HAVELI
     dome -2 8.2 -3 1.0 1.0 E8C890
 
 shape CAMEL_CART
-    home region:INDIA/RAJASTHAN, region:INDIA/GUJARAT, country:PAKISTAN | 0.004 4 30 | country
+    home region:INDIA/RAJASTHAN, region:INDIA/GUJARAT, country:PAKISTAN, -place:KARAKORAM, -place:SWAT | 0.004 4 30 | country
     # A camel cart: a flat wooden bed on truck tyres, a decorated camel in a harness of tassels pulling it.
     box 0 0.8 0 0.9 0.06 1.6 8A6A48
     blob 0 1.0 -0.6 0.5 0.25 0.6 C8B070 0.4
@@ -187,7 +187,7 @@ shape AMBASSADOR_CAR
     car 0 0 0 0 classic A
 
 shape CYCLE_RICKSHAW
-    home INDIA, BANGLADESH, NEPAL, PAKISTAN, MADAGASCAR | 0.005 3 20 | town
+    home INDIA, BANGLADESH, NEPAL, PAKISTAN, MADAGASCAR, -place:BALOCHISTAN, -place:HIMALAYA, -place:KARAKORAM, -place:MUSTANG | 0.005 3 20 | town
     # A cycle rickshaw: a bicycle front pulling a padded seat for two under a folding hood painted with flowers.
     tube 0 0.35 1.0 0 1.0 0.6 0.03 3 1E1E1E
     tube 0 1.0 0.6 0 0.6 -0.2 0.03 3 1E1E1E
@@ -201,7 +201,7 @@ shape CYCLE_RICKSHAW
     wheel 0.55 0.35 -0.5 0.35 2A2A2A
 
 shape BRICK_KILN
-    home region:INDIA/PUNJAB, region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, region:INDIA/WEST BENGAL, region:INDIA/HARYANA, country:PAKISTAN, NEPAL, BANGLADESH | 0.005 20 120 | country
+    home region:INDIA/PUNJAB, region:INDIA/UTTAR PRADESH, region:INDIA/BIHAR, region:INDIA/WEST BENGAL, region:INDIA/HARYANA, country:PAKISTAN, NEPAL, BANGLADESH, -place:BALOCHISTAN, -place:HIMALAYA, -place:KARAKORAM, -place:MUSTANG | 0.005 20 120 | country
     # A brick kiln: a tall tapering chimney over the firing ground, stacks of red bricks drying in rows.
     cyl 0 0 0 1.5 0.8 22 10 8A3A2A
     box 0 0.6 0 6 0.6 6 7A3A2A
@@ -253,7 +253,7 @@ shape KATH_KUNI_HOUSE
     hip 0 5.6 0 4 4.5 2 0.6 6A6A70
 
 shape TIBETAN_CHORTEN
-    home region:INDIA/LADAKH, region:INDIA/SIKKIM, region:INDIA/ARUNACHAL PRADESH, region:INDIA/JAMMU AND KASHMIR, region:INDIA/HIMACHAL PRADESH, country:NEPAL, BHUTAN, MONGOLIA, region:CHINA/TIBET, region:CHINA/QINGHAI, region:CHINA/SICHUAN | 0.005 6 60 | country free
+    home region:INDIA/LADAKH, region:INDIA/SIKKIM, region:INDIA/ARUNACHAL PRADESH, region:INDIA/JAMMU AND KASHMIR, region:INDIA/HIMACHAL PRADESH, country:NEPAL, BHUTAN, MONGOLIA, region:CHINA/TIBET, region:CHINA/QINGHAI, region:CHINA/SICHUAN, -place:CHITWAN, -place:TERAI | 0.005 6 60 | country free
     # A chorten: a whitewashed stupa on its stepped base, the dome, the spire of rings and a golden finial.
     box 0 0.4 0 1.6 0.4 1.6 F2F2EE
     box 0 1.1 0 1.3 0.3 1.3 F2F2EE
@@ -264,7 +264,7 @@ shape TIBETAN_CHORTEN
     blob 0 5.5 0 0.12 0.12 0.12 D8B030
 
 shape MANI_WALL
-    home region:INDIA/LADAKH, region:INDIA/SIKKIM, country:NEPAL, BHUTAN, region:CHINA/TIBET, region:CHINA/QINGHAI | 0.004 4 40 | country
+    home region:INDIA/LADAKH, region:INDIA/SIKKIM, country:NEPAL, BHUTAN, region:CHINA/TIBET, region:CHINA/QINGHAI, -place:CHITWAN, -place:TERAI | 0.004 4 40 | country
     # A mani wall: a long low wall heaped with stones carved with prayers, prayer flags strung over it.
     box 0 0.6 0 0.6 0.6 6 C8C0B0
     repeat 12 0 0 1
@@ -278,7 +278,7 @@ shape MANI_WALL
     box 0 2.4 -5 0.01 0.18 0.2 E8C21E
 
 shape PRAYER_WHEELS
-    home region:INDIA/LADAKH, region:INDIA/SIKKIM, country:NEPAL, BHUTAN, region:CHINA/TIBET | 0.004 3 25
+    home region:INDIA/LADAKH, region:INDIA/SIKKIM, country:NEPAL, BHUTAN, region:CHINA/TIBET, -place:CHITWAN, -place:TERAI | 0.004 3 25
     # A row of prayer wheels under a little roof: red and gold drums turned by every passer-by.
     box -0.4 0.5 0 0.1 0.5 2.8 F2F2EE
     quad -0.5 1.8 -2.9 -0.5 1.8 2.9 0.6 1.5 2.9 0.6 1.5 -2.9 C8A030
@@ -417,7 +417,7 @@ shape LANGUR_MONKEYS
     animal langur 0 1.2 -1 90 sit scale 0.75 coat C8C4BC
 
 shape WATER_BUFFALO
-    home INDIA, NEPAL, BANGLADESH, PAKISTAN, SRI LANKA, VIETNAM, THAILAND, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, MALAYSIA, region:CHINA/GUANGXI, region:CHINA/YUNNAN, region:CHINA/GUIZHOU, region:CHINA/HUNAN, country:IRAQ, region:ITALY/CAMPANIA | 0.005 6 60 | country free
+    home INDIA, NEPAL, BANGLADESH, PAKISTAN, SRI LANKA, VIETNAM, THAILAND, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, MALAYSIA, region:CHINA/GUANGXI, region:CHINA/YUNNAN, region:CHINA/GUIZHOU, region:CHINA/HUNAN, country:IRAQ, region:ITALY/CAMPANIA, -place:BALOCHISTAN, -place:HIMALAYA, -place:KARAKORAM, -place:MUSTANG | 0.005 6 60 | country free
     # A water buffalo: black and heavy, its broad swept-back horns, standing in a muddy pond.
     box 0 0.02 0 2 0.02 2.5 5A5A40 water
     animal buffalo 0 0 0 90 stand scale 0.9 coat 2A2A2A

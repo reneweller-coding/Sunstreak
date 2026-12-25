@@ -60,7 +60,7 @@ person -1 0.1 2.2 90 cross woman top shirt 3A6A4A bottom trousers 2A2A3A hat con
     blob -1 0.9 4.5 0.25 0.3 0.25 E8EEF0 glass
 
 shape DURIAN_STALL
-    home MALAYSIA, THAILAND, INDONESIA, SINGAPORE, VIETNAM, PHILIPPINES | 0.006 1 15 | town
+    home MALAYSIA, THAILAND, INDONESIA, SINGAPORE, VIETNAM, PHILIPPINES, -place:BATANES | 0.006 1 15 | town
     # A roadside durian stall: spiky green fruit heaped on a table and hanging in bunches, a tarp roof on poles, plastic stools for tasting.
     box 0 0.75 0 0.6 0.05 1.5 8A6A48
     mirror
@@ -98,7 +98,7 @@ shape RUBBER_PLANTATION
     cyl -2.83 1.0 -4.5 0.07 0.08 0.1 6 F2F2F2
 
 shape OIL_PALM_PLANTATION
-    home MALAYSIA, INDONESIA, THAILAND, PHILIPPINES, COLOMBIA, ECUADOR, NIGERIA, GHANA, IVORY COAST, CAMEROON, HONDURAS, GUATEMALA, COSTA RICA, PAPUA NEW GUINEA | 0.008 6 60 | country
+    home MALAYSIA, INDONESIA, THAILAND, PHILIPPINES, COLOMBIA, ECUADOR, NIGERIA, GHANA, IVORY COAST, CAMEROON, HONDURAS, GUATEMALA, COSTA RICA, PAPUA NEW GUINEA, -place:ADAMAWA, -place:BANAUE, -place:BATANES, -place:BOGOTA, -place:BOYACA, -place:HAUSALAND, -place:ILOCOS, -place:JOS_PLATEAU, -place:KANO, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:MANDARA, -place:MOLE, -place:NORTHERN_GHANA, -place:QUITO, -place:SENOUFO, -place:VOLCANO_AVENUE, -place:WAZA, -place:YANKARI | 0.008 6 60 | country
     # An oil palm plantation: rows of stout palms with rough trunks of old frond bases and heavy crowns, a harvested bunch of red fruit by the track.
     repeat 4 0 0 4
     tube 0 0 -6 0 4 -6 0.4 6 6A5A40
@@ -296,7 +296,7 @@ person 0.5 1.22 0.5 -90 kick man top sleeveless B8885A bottom shorts 2A4AC8 shoe
     blob -2.8 4.4 -2.8 0.07 0.07 0.07 F2E89A lit
 
 shape HAMMOCK_CAFE
-    home VIETNAM, CAMBODIA, LAOS, region:MEXICO/YUCATAN, region:BRAZIL/CEARA, region:BRAZIL/AMAZONAS, country:NICARAGUA, EL SALVADOR, COLOMBIA | 0.006 2 20 | country
+    home VIETNAM, CAMBODIA, LAOS, region:MEXICO/YUCATAN, region:BRAZIL/CEARA, region:BRAZIL/AMAZONAS, country:NICARAGUA, EL SALVADOR, COLOMBIA, -place:BOGOTA, -place:BOYACA, -place:LAS_LAJAS, -place:LA_GUAJIRA | 0.006 2 20 | country
     # A roadside hammock cafe: a tin roof on poles shading a row of hammocks for tired drivers, iced coffee in glasses on a low table.
     repeat 4 0 0 2.4
     mirrorx

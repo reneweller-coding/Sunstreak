@@ -979,7 +979,7 @@ person -0.8 0 0.5 0 stand man top shirt E8E4DA bottom trousers E8E4DA skin 7A523
 
 shape STAND_COCONUTS
     # Green coconuts heaped by the road, a stool, a chopping block and a machete, a parasol.
-    home fleet:LATIN, country:BRAZIL, region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/GOA, region:INDIA/PUDUCHERRY, region:INDIA/ANDAMAN AND NICOBAR, fleet:SOUTHEAST_ASIA, country:KENYA, TANZANIA, MOZAMBIQUE, MADAGASCAR, GHANA, IVORY COAST, SENEGAL, SEYCHELLES, MAURITIUS, COMOROS, MALDIVES | 0.0012 2.5 6 | tropical stand
+    home fleet:LATIN, country:BRAZIL, region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/GOA, region:INDIA/PUDUCHERRY, region:INDIA/ANDAMAN AND NICOBAR, fleet:SOUTHEAST_ASIA, country:KENYA, TANZANIA, MOZAMBIQUE, MADAGASCAR, GHANA, IVORY COAST, SENEGAL, SEYCHELLES, MAURITIUS, COMOROS, MALDIVES, -place:ADAMAWA, -place:HAUSALAND, -place:JOS_PLATEAU, -place:KANO, -place:MANDARA, -place:MOLE, -place:NORTHERN_GHANA, -place:SENOUFO, -place:WAZA, -place:YANKARI | 0.0012 2.5 6 | tropical stand
     repeat 3 0 0 0.3
     blob 0.1 0.128 -0.1 0.158 0.135 0.15 4A8A2A
     repeat 2 0 0 0.3

@@ -24,12 +24,17 @@ roam fox 1 1 9 30 run 1
     p DUNE 0.008 60 220 0.4 0.7
     c E0C890
     landmark EU_SAND_DRIFT 45 90 1.2
+    once 3
     landmark EU_HUNTING_LODGE 80 130 1.2
     scatter EU_RED_DEER 0.009 14 40 1.1 1.3
     scatter EU_MOUFLON 0.009 10 35 1.1 1.3
     scatter EU_BOAR 0.008 10 30 1.1 1.3
     scatter EU_FOX 0.008 9 25 1.1 1.3
     scatter EU_SAND_DRIFT 0.006 40 120 0.6 0.9
+    scatter WK_HEATHER 0.12 5 30 0.85 1.2
+    scatter WK_SAND_BLOW 0.036 8 35 0.85 1.2
+    scatter WK_FLAT_PINE 0.036 10 40 0.85 1.2
+    scatter EU_WHITE_BIKES 0.009 4 6 1 1
 
 place MULLERTHAL | MULLERTHAL | LUXEMBOURG | MORNING
 park forest
@@ -86,11 +91,18 @@ roam boar 2 4 14 40 walk 1
     p SPRUCE 0.035 60 200 0.7 1.1
     p DEAD_TREE 0.015 8 70 0.5 0.8
     landmark EU_SIGNAL_TOWER 60 100 1.2
+    once 2
     landmark EU_FEN_BOARDWALK 9 14 1.2
+    once 4
     scatter EU_CRANES 0.009 14 40 1.1 1.3
     scatter EU_ROE_DEER 0.008 12 35 1.1 1.3
     scatter EU_BOAR 0.008 12 35 1.1 1.3
     scatter EU_RED_DEER 0.007 18 45 1.1 1.3
+    scatter WK_COTTON_GRASS 0.09 5 30 0.85 1.2
+    scatter WK_BARE_TRUNKS 0.042 9 40 0.85 1.2
+    scatter EU_BOG_POOL 0.036 8 25 0.85 1.2
+    scatter EU_FEN_BOARDWALK 0.036 6 10 1 1
+    scatter WK_HEATHER 0.024 6 30 0.7 1
 
 place MAJJISTRAL | MAJJISTRAL | MALTA | NOON
 park coast
@@ -117,10 +129,16 @@ roam falcon 1 1 20 50 walk 1
     p BOULDER 0.025 8 70 0.5 1.0
     c D8BC84
     landmark EU_COAST_TOWER 30 50 1.2
+    once 2
     landmark EU_LIMESTONE_CLIFF 60 120
+    once 3
     scatter EU_GOAT_HERD 0.008 11 35 1.1 1.3
     scatter EU_SHEEP_FLOCK 0.009 14 40 1.1 1.3
     scatter EU_RUBBLE_WALL 0.006 12 40 1.0 1.2
+    scatter WK_GIRNA 0.024 10 28 1 1.2
+    scatter WK_CLAY_SLOPE 0.036 12 40 0.85 1.2
+    scatter WK_GARIGUE 0.09 4 26 0.7 1.1
+    scatter EU_RUBBLE_WALL 0.054 6 14 1 1
 
 place THY | THY | DENMARK | MORNING
 park coast
@@ -146,10 +164,16 @@ roam fox 1 1 9 30 run 1
     c DCC894
     landmark EU_DUNE_LIGHTHOUSE 60 100
     landmark EU_BEACH_CUTTERS 30 60
+    once 3
     scatter EU_RED_DEER 0.011 16 40 1.1 1.3
     scatter EU_ROE_DEER 0.008 10 30 1.1 1.3
     scatter EU_CRANES 0.009 14 40 1.1 1.3
     scatter EU_FOX 0.008 9 25 1.1 1.3
+    scatter WK_HEATHER 0.07 5 30 0.85 1.2
+    scatter EU_MARRAM_DUNE 0.06 9 40 0.6 1.1
+    scatter EU_BOG_POOL 0.036 9 30 0.85 1.2
+    scatter WK_FLAT_PINE 0.024 12 45 0.6 0.9
+    scatter WK_SAND_BLOW 0.024 8 30 0.85 1.2
 
 place JOTUNHEIMEN | JOTUNHEIMEN | NORWAY | ALPINE | INNLANDET
 park mountain

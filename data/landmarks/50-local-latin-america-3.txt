@@ -160,7 +160,7 @@ shape HORNERO_NESTS
     blob 0.12 1.42 -10 0.02 0.06 0.05 2A2018
 
 shape FLOATING_FUEL_STATION
-    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:PERU/AMAZONAS, country:COLOMBIA | 0.003 30 110 | water
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:PERU/AMAZONAS, country:COLOMBIA, -place:AYACUCHO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:COLCA, -place:CUSCO, -place:HUACACHINA, -place:HUASCARAN, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_LIBERTAD, -place:LIMA, -place:NAZCA, -place:RAINBOW_MOUNTAIN, -place:SACRED_VALLEY, -place:TITICACA | 0.003 30 110 | water
     # A floating fuel station on the river: a barge with a little roofed office and pumps, painted in the company's colours, a canoe tied alongside.
     box 0 0.3 0 3 0.4845 6 6A6A6A
     box 0 1.6 -1 2 0.8 2.5 F2F2F2
@@ -170,7 +170,7 @@ shape FLOATING_FUEL_STATION
     hull 4.2 -0.2 0 0.3 3 4.2 0.3 0 0.5 3.4 8A5A3A
 
 shape CACAO_DRYING
-    home ECUADOR, GHANA, IVORY COAST, region:BRAZIL/BAHIA, country:DOMINICAN REPUBLIC, CAMEROON, NIGERIA, region:PERU/AMAZONAS, country:VENEZUELA, INDONESIA, SAO TOME AND PRINCIPE, EQUATORIAL GUINEA, TOGO, GRENADA | 0.006 2 20 | country
+    home ECUADOR, GHANA, IVORY COAST, region:BRAZIL/BAHIA, country:DOMINICAN REPUBLIC, CAMEROON, NIGERIA, region:PERU/AMAZONAS, country:VENEZUELA, INDONESIA, SAO TOME AND PRINCIPE, EQUATORIAL GUINEA, TOGO, GRENADA, -place:ABUJA, -place:ADAMAWA, -place:BALIEM, -place:HAUSALAND, -place:JOS_PLATEAU, -place:KANO, -place:MANDARA, -place:MOLE, -place:NORTHERN_GHANA, -place:SENOUFO, -place:WAZA, -place:YANKARI, -place:ZUMA_ROCK | 0.006 2 20 | country
     # Cacao beans drying in the sun on raised bamboo racks, the farmer raking them over, ripe yellow pods on the trees behind.
     repeat 3 0 0 2.5
     box 0 0.8 -2.5 0.8 0.04 1 C8B070

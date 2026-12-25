@@ -194,7 +194,7 @@ shape COCONUT_STAND
     wheel 0.56 0.3 0 0.3 2A2A2A
 
 shape AMAZON_STILT_HOUSE
-    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/AMAPA, region:BRAZIL/RORAIMA, region:BRAZIL/RONDONIA, region:PERU/AMAZONAS, region:COLOMBIA/META, country:BOLIVIA, SURINAME, GUYANA, BELIZE | 0.008 6 60 | country away
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/AMAPA, region:BRAZIL/RORAIMA, region:BRAZIL/RONDONIA, region:PERU/AMAZONAS, region:COLOMBIA/META, country:BOLIVIA, SURINAME, GUYANA, BELIZE, -place:ALTIPLANO, -place:AYACUCHO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:COLCA, -place:CUSCO, -place:HUACACHINA, -place:HUASCARAN, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_LIBERTAD, -place:LA_PAZ, -place:LIMA, -place:NAZCA, -place:RAINBOW_MOUNTAIN, -place:SACRED_VALLEY, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:TITICACA | 0.008 6 60 | country away
     # A palafita of the Amazon: a painted wooden house on tall stilts above the flood line, a canoe tied below.
     box 0 0.02 0 4 0.02 5 5A5A3A water
     repeat 3 0 0 2.4
@@ -251,7 +251,7 @@ shape ESTANCIA_HOUSE
     blob -9 12 4 2.5 3 2.5 6A8A6A 0.3
 
 shape CAPYBARA_FAMILY
-    home BRAZIL, ARGENTINA, URUGUAY, PARAGUAY, VENEZUELA, COLOMBIA, BOLIVIA | 0.006 4 40 | country free park
+    home BRAZIL, ARGENTINA, URUGUAY, PARAGUAY, VENEZUELA, COLOMBIA, BOLIVIA, -place:ALTIPLANO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_PAZ, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:VENEZUELAN_ANDES | 0.006 4 40 | country free park
     # Capybaras by a pond: big barrel-shaped rodents with blunt heads, a few young ones among the grown.
     box 0 0.02 2 1.5 0.02 2 4A6A5A water
     animal capybara 0 0 0 90 stand scale 1.3 coat 8A6A48
@@ -260,7 +260,7 @@ shape CAPYBARA_FAMILY
     animal capybara 0.4 0 1.4 90 lie scale 0.55 coat 8A6A48
 
 shape MACAWS_TREE
-    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/MATO GROSSO, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BOLIVIA, COSTA RICA | 0.004 6 50 | country free park
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/MATO GROSSO, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BOLIVIA, COSTA RICA, -place:ALTIPLANO, -place:AYACUCHO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:COLCA, -place:CUSCO, -place:HUACACHINA, -place:HUASCARAN, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_LIBERTAD, -place:LA_PAZ, -place:LIMA, -place:NAZCA, -place:RAINBOW_MOUNTAIN, -place:SACRED_VALLEY, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:TITICACA, -place:VENEZUELAN_ANDES | 0.004 6 50 | country free park
     # A dead tree full of macaws: scarlet, blue and yellow parrots perched on its bare branches.
     tube 0 0 0 0 6 0 0.3 6 9A8A70
     tube 0 4 0 1.8 6 0 0.12 4 9A8A70
@@ -299,7 +299,7 @@ shape MINAS_BAROQUE_CHURCH
     blob 3.55 6 0 0.02 0.6 0.6 8A8070
 
 shape JABIRU_STORKS
-    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, country:PARAGUAY, BOLIVIA, region:ARGENTINA/CORRIENTES, region:ARGENTINA/CHACO | 0.004 6 50 | country free park
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, country:PARAGUAY, BOLIVIA, region:ARGENTINA/CORRIENTES, region:ARGENTINA/CHACO, -place:ALTIPLANO, -place:LA_PAZ, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA | 0.004 6 50 | country free park
     # Jabiru storks on their huge nest in a lone tree of the Pantanal: white bodies, black bare heads, red throats.
     tube 0 0 0 0 5 0 0.25 6 6A5A48
     blob 0 6 0 1.6 0.8 1.6 4A7A2E 0.4
@@ -469,7 +469,7 @@ shape PUCARA_BULLS_ROOF
     box 3.02 0.9 0 0.03 0.9 0.45 3A6AC8
 
 shape ALPACA_HERD
-    home PERU, BOLIVIA, region:ECUADOR/COTOPAXI, region:CHILE/ANTOFAGASTA, region:ARGENTINA/JUJUY, region:ARGENTINA/SALTA | 0.008 6 70 | country free
+    home PERU, BOLIVIA, region:ECUADOR/COTOPAXI, region:CHILE/ANTOFAGASTA, region:ARGENTINA/JUJUY, region:ARGENTINA/SALTA, -place:CHIQUITOS, -place:HUACACHINA, -place:LA_LIBERTAD, -place:LIMA, -place:MADIDI, -place:MANU, -place:NAZCA, -place:PERUVIAN_AMAZON, -place:YUNGAS | 0.008 6 70 | country free
     # Alpacas grazing in a woolly bunch, white, brown and black, colourful tassels in their ears.
     animal alpaca 0 0 0 90 stand scale 1.3 coat F2EEE2
     blob 0.08 1.95 0.55 0.03 0.07 0.03 E83A6A
@@ -612,7 +612,7 @@ shape OXCART_PAINTED
     tube 0 1.0 1.2 0 1.0 3 0.06 4 C82A2A
 
 shape SLOTH_TREE
-    home COSTA RICA, PANAMA, NICARAGUA, HONDURAS, COLOMBIA, VENEZUELA, region:BRAZIL/AMAZONAS | 0.004 4 40 | country free park
+    home COSTA RICA, PANAMA, NICARAGUA, HONDURAS, COLOMBIA, VENEZUELA, region:BRAZIL/AMAZONAS, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:VENEZUELAN_ANDES | 0.004 4 40 | country free park
     # A sloth hanging from a branch of a cecropia tree over the road, slow and shaggy.
     tube 0 0 0 0 6 0 0.25 6 B8B0A0
     tube 0 4.5 0 1.8 5.6 0 0.1 4 B8B0A0

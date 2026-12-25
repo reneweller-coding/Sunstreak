@@ -102,6 +102,11 @@ place THARPARKAR | THARPARKAR | PAKISTAN | GOLDEN | SINDH
     once 4
     landmark RG_CHAUNRA 12 35
     once 4
+    scatter WK_KHEJRI 0.06 9 45 0.85 1.2
+    scatter WK_RED_DUNE 0.024 16 45 0.85 1.2
+    scatter RG_CHAUNRA 0.036 11 30 1 1
+    scatter RG_THAR_PEACOCKS 0.024 6 20 1 1
+    scatter CAMEL_CART 0.006 5 8 1 1
 
 # Ziarat in Balochistan: stony tan mountains with the ancient juniper forest, flat mud houses, apple orchards.
 place BALOCHISTAN | BALOCHISTAN | PAKISTAN | GOLDEN | ZIARAT
@@ -128,6 +133,9 @@ place BALOCHISTAN | BALOCHISTAN | PAKISTAN | GOLDEN | ZIARAT
     once 4
     landmark RG_APPLE_CRATES 3 8
     once 3
+    scatter WK_APPLE_TERRACE 0.048 8 22 1 1.2
+    scatter WK_SCREE 0.048 7 30 0.85 1.2
+    scatter RG_BALOCH_FLOCK 0.009 9 30 1 1
 
 # Below Annapurna: steep terraced hillsides, stone villages with slate roofs, rhododendron, the Fishtail above it all.
 place ANNAPURNA | ANNAPURNA | NEPAL | ALPINE | GANDAKI

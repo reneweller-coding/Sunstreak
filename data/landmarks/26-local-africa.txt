@@ -1,7 +1,7 @@
 # Local things of Africa south of the Sahara and its islands.
 
 shape SAHEL_MUD_MOSQUE
-    home MALI, BURKINA FASO, NIGER, GHANA, IVORY COAST, GUINEA, CHAD | 0.003 12 90
+    home MALI, BURKINA FASO, NIGER, GHANA, IVORY COAST, GUINEA, CHAD, -place:ABIDJAN, -place:ACCRA, -place:ASHANTI, -place:COCOA_BELT, -place:GOLD_COAST, -place:KUMASI, -place:TAI, -place:YAMOUSSOUKRO | 0.003 12 90
     # A village mosque of the Sahel: smooth mud walls, cone-topped buttresses, wooden toron poles bristling from the towers.
     box 0 2.5 0 4 2.5 5 B8885A
     repeat 4 0 0 3.3
@@ -28,7 +28,7 @@ shape DOGON_GRANARIES
     blob 0 0.1 0 4 0.2 4 9A8A70 0.4
 
 shape KASSENA_PAINTED_HOUSE
-    home BURKINA FASO, GHANA | 0.005 8 60
+    home place:TIEBELE, place:NORTHERN_GHANA | 0.005 8 60
     # A Kassena house of Tiebele: thick mud walls painted in black, white and red geometric patterns, a tiny low door.
     box 0 1.4 0 2.5 1.4 2.5 8A4A2A
     repeat 5 0 0 1
@@ -79,7 +79,7 @@ shape BEACHED_PIROGUES
     box 3.91 0.4 1 0.01 0.08 5.8 F2F2F2
 
 shape HAUSA_MUD_HOUSE
-    home NIGERIA, NIGER | 0.006 6 50
+    home country:NIGER, region:NIGERIA/KANO, KATSINA, BAUCHI | 0.006 6 50
     # A Hausa house of Kano: smooth mud walls with raised patterns round the door, horn-like pinnacles at the corners.
     box 0 2.4 0 3.5 2.4 4 C8A070
     box 0 4.85 0 3.55 0.05 4.05 B89060
@@ -147,7 +147,7 @@ shape TOGU_NA
     blob 0 2.4 0 1.9 0.25 2.3 9A8A58 0.5
 
 shape MUSGUM_HOUSE
-    home CAMEROON, CHAD | 0.005 8 60 | country free
+    home region:CAMEROON/FAR NORTH, place:MAYO_KEBBI, place:LAKE_CHAD | 0.005 8 60 | country free
     # A Musgum house: a tall shell-shaped dome of mud, ribbed with raised ridges, a keyhole door.
     spire 0 0 0 2.6 6 12 B8885A
     blob 0 1.5 0 2.5 1.8 2.5 B8885A
@@ -158,7 +158,7 @@ shape MUSGUM_HOUSE
     blob 4 1 3 1.55 1.1 1.55 A87A4A
 
 shape LEAF_DOME_HUT
-    home CAMEROON, CONGO, DR CONGO, GABON, CENTRAL AFRICAN REPUBLIC | 0.005 8 60 | country free
+    home CAMEROON, CONGO, DR CONGO, GABON, CENTRAL AFRICAN REPUBLIC, -place:ADAMAWA, -place:MANDARA, -place:WAZA | 0.005 8 60 | country free
     # A forest hut: a low dome of bent saplings thatched with big overlapping leaves.
     dome 0 0 0 2 1.6 3E7A2E
     blob 0 0.8 0 1.95 0.9 1.95 4A8A34 0.4
@@ -201,7 +201,7 @@ shape ROCA_PLANTATION_HOUSE
     fronds 9.3 8 6.3 8 3.5 0.6 3E7A3A
 
 shape MAASAI_MANYATTA
-    home KENYA, TANZANIA | 0.005 15 100 | country free
+    home place:MAASAI_MARA, place:AMBOSELI, place:MAASAI_STEPPE, place:NGORONGORO, place:TARANGIRE, place:SERENGETI | 0.005 15 100 | country free
     # A Maasai manyatta: low loaf-shaped huts of dung and sticks in a ring, a fence of thorn branches around them.
     repeat 4 0 0 3
     blob 0 1 -4.5 1.5 1.1 1.2 8A7A60
@@ -233,7 +233,7 @@ shape ETHIOPIAN_ROUND_CHURCH
     box 6 1.2 0 0.05 1.2 0.6 2A6AC8
 
 shape SWAHILI_HOUSE
-    home TANZANIA, KENYA, COMOROS | 0.006 6 50
+    home TANZANIA, KENYA, COMOROS, -place:AMBOSELI, -place:DODOMA, -place:KAGERA, -place:KERICHO, -place:KILIMANJARO, -place:LAKE_NAKURU, -place:MAASAI_MARA, -place:MAASAI_STEPPE, -place:MBEYA_HIGHLANDS, -place:MOUNT_KENYA, -place:NAIROBI, -place:NAIVASHA, -place:NGORONGORO, -place:SAMBURU, -place:SAVANNA, -place:SERENGETI, -place:SUKUMALAND, -place:TARANGIRE, -place:TSAVO, -place:TURKANA, -place:USAMBARA | 0.006 6 50
     # A Swahili house of coral stone: whitewashed, a flat roof, the great carved wooden door studded with brass.
     box 0 2.8 0 3.5 2.8 4.5 E8E2D4
     box 0 5.65 0 3.55 0.05 4.55 D8D2C4
@@ -247,7 +247,7 @@ shape SWAHILI_HOUSE
     box 4.4 0.3 0 0.9 0.3 3 D8D2C4
 
 shape BANANA_BICYCLE
-    home UGANDA, RWANDA, BURUNDI, KENYA, TANZANIA | 0.005 3 15 | country
+    home UGANDA, RWANDA, BURUNDI, KENYA, TANZANIA, -place:AMBOSELI, -place:DODOMA, -place:MAASAI_MARA, -place:MAASAI_STEPPE, -place:SAMBURU, -place:TSAVO, -place:TURKANA | 0.005 3 15 | country
     # A bicycle laden with bunches of green bananas, so heavy it is pushed rather than ridden.
     wheel 0 0.35 -0.55 0.35 2A2A2A
     wheel 0 0.35 0.55 0.35 2A2A2A
@@ -260,7 +260,7 @@ shape BANANA_BICYCLE
     blob 0 1.2 -0.5 0.3 0.4 0.35 5A9A34 0.4
 
 shape SOMALI_AQAL
-    home SOMALIA, DJIBOUTI, ETHIOPIA | 0.005 8 60 | country free
+    home country:SOMALIA, DJIBOUTI, place:DANAKIL, place:HARAR | 0.005 8 60 | country free
     # An aqal: the nomads' dome hut of bent sticks covered with woven mats and cloths in many colours.
     dome 0 0 0 2.2 1.8 C8A878
     blob 0.5 1.4 0.6 1.0 0.4 0.9 C83A3A 0.4
@@ -391,7 +391,7 @@ shape QUIVER_TREE
     blob 0.1 3.6 -0.8 0.45 0.3 0.45 6A9A8A
 
 shape WELWITSCHIA
-    home NAMIBIA, ANGOLA | 0.005 6 50 | country free park
+    home country:NAMIBIA | 0.005 6 50 | country free park
     # A welwitschia: two long leathery leaves torn into ribbons sprawling over the gravel, a thousand years old.
     blob 0 0.3 0 0.5 0.3 0.5 6A5A40
     quad 0 0.3 0 0 0.05 2.4 1.2 0.05 2.6 0.6 0.3 0 4A6A3A
@@ -452,7 +452,7 @@ shape FISH_DRYING_RACKS
     tube -0.7 0 -1.5 -0.7 0.8 -1.5 0.04 3 6A5A48
 
 shape MACUTI_HOUSE
-    home MOZAMBIQUE, TANZANIA, MADAGASCAR, COMOROS, KENYA | 0.006 6 60 | country
+    home MOZAMBIQUE, TANZANIA, MADAGASCAR, COMOROS, KENYA, -place:AMBOSELI, -place:DODOMA, -place:KAGERA, -place:KERICHO, -place:KILIMANJARO, -place:LAKE_NAKURU, -place:MAASAI_MARA, -place:MAASAI_STEPPE, -place:MBEYA_HIGHLANDS, -place:MOUNT_KENYA, -place:NAIROBI, -place:NAIVASHA, -place:NGORONGORO, -place:SAMBURU, -place:SAVANNA, -place:SERENGETI, -place:SUKUMALAND, -place:TARANGIRE, -place:TSAVO, -place:TURKANA, -place:USAMBARA | 0.006 6 60 | country
     # A house of the coast under a thick roof of palm leaves, walls of plaited palm and mud, a coconut palm beside it.
     box 0 1.2 0 2.5 1.2 3.5 B89868
     hip 0 2.4 0 3 4 2.4 0.4 8A7A48
@@ -474,7 +474,7 @@ shape ZEBU_CART
     animal zebu 0.5 0 3.4 90 walk scale 0.85 coat C8B8A8
 
 shape BETSILEO_HOUSE
-    home MADAGASCAR | 0.008 6 60 | country
+    home place:ANTANANARIVO, place:ANTSIRABE, place:BETSILEO | 0.008 6 60 | country
     # A Betsileo house of the highlands: two storeys of red brick, a steep thatched roof, a carved wooden balcony.
     box 0 2.6 0 3 2.6 4 A8503A
     windows 3.02 0.4 -3.5 0 1 7 4.4 0.3 2.4
@@ -483,7 +483,7 @@ shape BETSILEO_HOUSE
     gable 0 5.2 0 3.1 4.1 3.8 0.3 8A7A48 A8503A
 
 shape TRAVELLERS_PALM
-    home MADAGASCAR, MAURITIUS, SEYCHELLES, COMOROS | 0.006 6 60 | country park
+    home MADAGASCAR, MAURITIUS, SEYCHELLES, COMOROS, -place:ANDROY | 0.006 6 60 | country park
     # A traveller's palm: its great paddle leaves spread in one flat fan like a peacock's tail.
     tube 0 0 0 0 2.5 0 0.25 6 9A8A70
     tube 0 2.5 0 0 3.59 -4.06 0.22 4 4A8A3A
@@ -495,7 +495,7 @@ shape TRAVELLERS_PALM
     tube 0 2.5 0 0 3.59 4.06 0.22 4 4A8A3A
 
 shape RING_TAILED_LEMURS
-    home MADAGASCAR | 0.006 4 40 | country free park
+    home MADAGASCAR, -place:ANDASIBE, -place:ANTANANARIVO, -place:ANTSIRABE, -place:BAOBAB_AVENUE, -place:NOSY_BE, -place:PANGALANES, -place:TSINGY, -place:VANILLA_COAST | 0.006 4 40 | country free park
     # Ring-tailed lemurs sitting in a row on a rock, their black-and-white striped tails curled up behind them.
     blob 0 0.4 0 1.5 0.4 0.8 9A9488 0.4
     repeat 3 0 0 0.6

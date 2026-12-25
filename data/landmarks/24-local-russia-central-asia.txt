@@ -169,7 +169,7 @@ shape MOUNTAIN_AUL
     box 4.02 1.6 4 0.03 0.6 0.4 2A2A2A
 
 shape CAUCASUS_TOWER
-    home region:RUSSIA/NORTH CAUCASUS, country:GEORGIA | 0.003 15 110 | country
+    home region:RUSSIA/NORTH CAUCASUS, country:GEORGIA, -place:ADJARA, -place:KAKHETI, -place:TBILISI | 0.003 15 110 | country
     # A defence tower of the Caucasus: a tall slim stone tower narrowing upward, small openings, a stepped pyramid top.
     tbox 0 0 0 2.4 2.4 0 18 0 1.8 1.8 A89A88
     tbox 0 18 0 1.9 1.9 0 20 0 1.2 1.2 A89A88
@@ -322,7 +322,7 @@ shape GEORGIAN_BALCONY_HOUSE
     hip 0 8 0 4.2 5.2 1.6 0.6 9AA8B0 shiny
 
 shape QVEVRI_JARS
-    home GEORGIA | 0.004 4 30 | country free
+    home GEORGIA, -place:CAUCASUS, -place:SVANETI | 0.004 4 30 | country free
     # Qvevri: huge egg-shaped clay jars for wine, some half buried in the yard, one lying on its side by the cellar.
     blob 0 0.6 0 0.9 1.2 0.9 C8783A
     blob 0 0.95 0 0.35 0.12 0.35 A8603A
@@ -492,7 +492,7 @@ shape AKHAL_TEKE_HORSE
     animal horse 0 0 0 90 stand scale 1.09 coat D8B060 shiny
 
 shape QALA_FORT
-    home AFGHANISTAN, TAJIKISTAN, UZBEKISTAN, TURKMENISTAN, IRAN | 0.004 15 100 | country
+    home AFGHANISTAN, TAJIKISTAN, UZBEKISTAN, TURKMENISTAN, IRAN, -place:GILAN, -place:GILAN_HILLS, -place:GOLESTAN, -place:URAMAN, -place:ZAGROS | 0.004 15 100 | country
     # A qala: a fortified farm compound of mud walls with round corner towers, one wooden gate.
     box 7 2.5 0 0.5 2.5 7 B89868
     box -7 2.5 0 0.5 2.5 7 B89868

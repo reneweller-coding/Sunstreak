@@ -101,7 +101,7 @@ shape MARABOU_STORKS
     animal marabou 2 0 1.5 90 stand scale 1.07
 
 shape MOUNTAIN_GORILLAS
-    home RWANDA, UGANDA, region:DR CONGO/NORTH KIVU | 0.003 6 40 | country free park
+    home RWANDA, UGANDA, region:DR CONGO/NORTH KIVU, -place:BUGANDA, -place:KAMPALA, -place:KARAMOJA, -place:MURCHISON, -place:QUEEN_ELIZABETH, -place:WEST_NILE | 0.003 6 40 | country free park
     # Mountain gorillas in the bamboo forest: a silverback sitting heavy and calm, a mother with her young one nearby.
     repeat 8 0 0 0.7
     tube -2 0 -2.5 -2 5 -2.4 0.07 4 6A9A3A
@@ -297,7 +297,7 @@ shape AIRTIME_KIOSK
     box 0.4 0.4 1.6 0.3 0.4 0.3 C82A2A
 
 shape SISAL_ROWS
-    home TANZANIA, KENYA, MADAGASCAR, region:BRAZIL/BAHIA, region:BRAZIL/PARAIBA, region:MEXICO/YUCATAN | 0.008 6 60 | country
+    home TANZANIA, KENYA, MADAGASCAR, region:BRAZIL/BAHIA, region:BRAZIL/PARAIBA, region:MEXICO/YUCATAN, -place:ANDASIBE, -place:ANTANANARIVO, -place:ANTSIRABE, -place:BETSILEO, -place:NOSY_BE, -place:PANGALANES, -place:VANILLA_COAST | 0.008 6 60 | country
     # A sisal plantation: rows of big spiky blue-green rosettes, a few tall flower poles shooting up among them.
     box -4 0.02 0 5 0.02 7 B89870
     repeat 6 0 0 2.2

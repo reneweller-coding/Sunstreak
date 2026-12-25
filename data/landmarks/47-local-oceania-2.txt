@@ -107,7 +107,7 @@ shape KOOKABURRA_ON_POST
     animal kookaburra 0 1.1 0 0 perch scale 1.3
 
 shape PINK_SALT_LAKE
-    home region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/SOUTH AUSTRALIA, country:SENEGAL | 0.004 10 80 | country
+    home region:AUSTRALIA/WESTERN AUSTRALIA, region:AUSTRALIA/SOUTH AUSTRALIA, country:SENEGAL, -place:CASAMANCE, -place:FERLO, -place:NIOKOLO_KOBA, -place:SALOUM | 0.004 10 80 | country
     # A pink salt lake: a still sheet of bubblegum-pink water with a crust of white salt around its shore.
     box -4 0.02 0 8 0.02 16 E89AB8 water
     box -4 0.01 0 9 0.01 17 F2F2EE
@@ -172,7 +172,7 @@ shape PATAKA
     box 1.21 2.6 0 0.01 0.4 0.4 3A2A1E
 
 shape KIWIFRUIT_PERGOLA
-    home region:NEW ZEALAND/BAY OF PLENTY, region:NEW ZEALAND/WAIKATO, region:ITALY/LAZIO, country:CHILE, region:CHINA/SHAANXI | 0.006 6 60 | country
+    home region:NEW ZEALAND/BAY OF PLENTY, region:NEW ZEALAND/WAIKATO, region:ITALY/LAZIO, country:CHILE, region:CHINA/SHAANXI, -place:ATACAMA, -place:CARRETERA_AUSTRAL, -place:LAUCA, -place:TARAPACA, -place:TORRES_DEL_PAINE | 0.006 6 60 | country
     # A kiwifruit orchard: a flat green roof of vines on a grid of posts and wires, tall shelter hedges standing around it.
     box -5 2 0 5 0.12 10 4A7A2A
     repeat 5 -2.5 0 0

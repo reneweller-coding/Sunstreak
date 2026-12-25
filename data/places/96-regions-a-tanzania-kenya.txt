@@ -97,6 +97,10 @@ place KILWA_COAST | KILWA COAST | TANZANIA | TROPICAL | LINDI
     once 4
     landmark BEACHED_PIROGUES 8 30
     once 3
+    scatter WK_MANGO 0.03 11 40 0.85 1.2
+    scatter WK_SALT_PANS 0.024 12 28 1 1
+    scatter WK_CORAL_WALL 0.036 6 9 1 1
+    scatter CASHEW_TREE 0.045 8 35 0.9 1.2
 
 place SUKUMALAND | SUKUMALAND | TANZANIA | GOLDEN | MWANZA
     land B8A064 A08C50 8A9A52
@@ -141,6 +145,7 @@ place TURKANA | TURKANA | KENYA | GOLDEN | LODWAR
     p VOLCANO_CONE 0.004 300 600 0.6 1.1
     c 5A4A44 7A6A58
     landmark RG_KALOKOL_PILLARS 60 90
+    once 2
     scatter RG_AKAI 0.02 7 60
     landmark RG_GOAT_KRAAL 12 45
     once 4
@@ -148,6 +153,9 @@ place TURKANA | TURKANA | KENYA | GOLDEN | LODWAR
     once 3
     landmark RG_AKAI 14 50
     once 4
+    scatter WK_DOUM_PALMS 0.066 9 40 0.85 1.2
+    scatter WK_LAVA_BLOCKS 0.075 6 35 0.85 1.2
+    scatter WK_FISH_RACK 0.027 8 20 1 1.1
 
 place KERICHO | KERICHO | KENYA | MORNING | KERICHO
     land 4A8A30 5A9A38 3E7A30
@@ -219,6 +227,11 @@ place KILIFI_COAST | KILIFI COAST | KENYA | TROPICAL | KILIFI
     once 4
     landmark RG_CASHEW_STALL 8 12
     once 3
+    p BAOBAB 0.014 14 80 0.7 1.1
+    scatter SISAL_ROWS 0.042 9 25 1 1
+    scatter WK_MANGO 0.03 11 40 0.85 1.2
+    scatter WK_CORAL_WALL 0.036 6 9 1 1
+    scatter CASHEW_TREE 0.03 8 35 0.9 1.2
 
 place NAIVASHA | RIFT VALLEY LAKES | KENYA | GOLDEN | NAKURU
     sea 0 1 -4

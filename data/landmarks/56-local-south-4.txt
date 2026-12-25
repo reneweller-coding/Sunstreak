@@ -31,7 +31,7 @@ shape CASHEW_TREE
     blob -1 2 0.8 0.1 0.15 0.1 E83A2A
 
 shape RIVER_DOLPHINS
-    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:PERU/AMAZONAS, country:BOLIVIA, COLOMBIA | 0.004 6 40 | country free park
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:PERU/AMAZONAS, country:BOLIVIA, COLOMBIA, -place:ALTIPLANO, -place:AYACUCHO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:COLCA, -place:CUSCO, -place:HUACACHINA, -place:HUASCARAN, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_LIBERTAD, -place:LA_PAZ, -place:LIMA, -place:NAZCA, -place:RAINBOW_MOUNTAIN, -place:SACRED_VALLEY, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:TITICACA | 0.004 6 40 | country free park
     # Pink river dolphins surfacing in the brown water: rounded pink backs and a long beak breaking the surface.
     box 0 0.02 0 4 0.02 8 6A5A40 water
     animal riverdolphin 1 0 -2 90 swim scale 0.81 coat E8A0A8
@@ -93,7 +93,7 @@ shape STONE_CORRALS
     animal llama -1 0 -0.5 90 stand scale 0.88 coat F2EEE2
 
 shape CAPUCHIN_MONKEYS
-    home BRAZIL, COSTA RICA, PANAMA, COLOMBIA, region:PERU/AMAZONAS, country:VENEZUELA, ECUADOR, BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:HONDURAS, NICARAGUA | 0.004 3 30 | country free park
+    home BRAZIL, COSTA RICA, PANAMA, COLOMBIA, region:PERU/AMAZONAS, country:VENEZUELA, ECUADOR, BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:HONDURAS, NICARAGUA, -place:ALTIPLANO, -place:AYACUCHO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:COLCA, -place:CUSCO, -place:HUACACHINA, -place:HUASCARAN, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_LIBERTAD, -place:LA_PAZ, -place:LIMA, -place:NAZCA, -place:QUITO, -place:RAINBOW_MOUNTAIN, -place:SACRED_VALLEY, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:TITICACA, -place:VENEZUELAN_ANDES, -place:VOLCANO_AVENUE | 0.004 3 30 | country free park
     # Capuchin monkeys in a roadside tree: small dark monkeys with pale faces and shoulders, one sitting on the fence with a fruit.
     tube 0 0 0 0 4 0 0.25 5 6A5A48
     tube 0 3.5 0 2 4.5 0.5 0.12 4 6A5A48

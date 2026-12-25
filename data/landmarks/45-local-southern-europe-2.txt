@@ -59,7 +59,7 @@ person 1.8 0 -1.0 90 walk woman top jacket F2C21E bottom trousers 2A4A8A hat cap
     box 1.95 0.95 -1.0 0.06 0.18 0.2 2A4A8A
 
 shape WALNUT_GROVE
-    home region:FRANCE/NOUVELLE-AQUITAINE, region:FRANCE/AUVERGNE-RHONE-ALPES, region:FRANCE/OCCITANIE, region:USA/CALIFORNIA, country:CHILE, MOLDOVA, UKRAINE | 0.006 6 60 | country
+    home region:FRANCE/NOUVELLE-AQUITAINE, region:FRANCE/AUVERGNE-RHONE-ALPES, region:FRANCE/OCCITANIE, region:USA/CALIFORNIA, country:CHILE, MOLDOVA, UKRAINE, -place:ATACAMA, -place:CARRETERA_AUSTRAL, -place:LAUCA, -place:TARAPACA, -place:TORRES_DEL_PAINE | 0.006 6 60 | country
     # A walnut grove: broad rounded trees with pale grey trunks planted in a grid, the grass mown short beneath.
     repeat 3 0 0 6
     tube 0 0 -6 0 2.5 -6 0.35 6 B8B0A0
@@ -100,7 +100,7 @@ shape ESPETO_BOAT_GRILL
     box 0 0.5 0 0.51 0.04 2.0 F2F2F2
 
 shape CORK_STACKS
-    home PORTUGAL, region:SPAIN/EXTREMADURA, region:SPAIN/ANDALUSIA, region:SPAIN/CATALONIA | 0.006 4 40 | country
+    home PORTUGAL, region:SPAIN/EXTREMADURA, region:SPAIN/ANDALUSIA, region:SPAIN/CATALONIA, -place:AZORES, -place:MADEIRA | 0.006 4 40 | country
     # Stacked cork bark by the farm track: great curved slabs piled high to season, the stripped trunks of the cork oaks red behind them.
     repeat 4 0 0 1.5
     box 0 0.9 -2.25 1.2 0.9 0.7 A88A68

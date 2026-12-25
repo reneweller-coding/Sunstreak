@@ -41,7 +41,7 @@ shape SHEPHERD_CHEESE_HUT
     animal sheep -5.5 0 -1.8 90 stand scale 0.78
 
 shape SKI_JUMP
-    home NORWAY, AUSTRIA, region:GERMANY/BAVARIA, country:SLOVENIA, FINLAND, region:POLAND/LESSER POLAND, country:SWITZERLAND, region:JAPAN/HOKKAIDO, country:CZECHIA | 0.002 20 120 | country climb
+    home NORWAY, AUSTRIA, region:GERMANY/BAVARIA, country:SLOVENIA, FINLAND, region:POLAND/LESSER POLAND, country:SWITZERLAND, region:JAPAN/HOKKAIDO, country:CZECHIA, -place:BURGENLAND, -place:WACHAU | 0.002 20 120 | country climb
     # A ski jump on the hillside: a long inrun ramp on a steel frame curving down to the take-off, the landing slope below and the judges' tower.
     # (placement: flattened for the climb shear; the slope comes from the hillside)
     tube -40 12.15 0 -18 4.0 0 0.6 6 E8E8E8
@@ -93,7 +93,7 @@ shape PLAGUE_COLUMN
     blob 0 10.4 0 0.25 0.5 0.25 D8A830 shiny
 
 shape ALPINE_COASTER
-    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, country:AUSTRIA, SWITZERLAND, CZECHIA, POLAND, SLOVENIA, region:ITALY/TRENTINO | 0.003 6 60 | country climb
+    home region:GERMANY/BAVARIA, region:GERMANY/BADEN-WURTTEMBERG, country:AUSTRIA, SWITZERLAND, CZECHIA, POLAND, SLOVENIA, region:ITALY/TRENTINO, -place:BURGENLAND, -place:WACHAU | 0.003 6 60 | country climb
     # A summer toboggan run: a silver steel track snaking down the meadow on posts, little sledges with riders whizzing round the curves.
     # (placement: flattened for the climb shear; the slope comes from the hillside)
     tube -20 1.0 -8 -12 0.8 -2 0.15 6 C8C8C8 shiny

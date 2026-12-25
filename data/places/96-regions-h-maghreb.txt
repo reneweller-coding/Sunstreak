@@ -21,6 +21,7 @@ place RIF | RIF | MOROCCO | MORNING | CHEFCHAOUEN
     p HUT 0.028 10 80
     p MOSQUE 0.002 30 120
     landmark RG_RIF_SPRING 60 90
+    once 3
 
 place DRAA_VALLEY | DRAA VALLEY | MOROCCO | GOLDEN | ZAGORA
     local وادي درعة
@@ -38,6 +39,7 @@ place DRAA_VALLEY | DRAA VALLEY | MOROCCO | GOLDEN | ZAGORA
     p HUT 0.022 12 80
     p MOSQUE 0.002 30 120
     landmark RG_DRAA_KASBAH 70 140
+    once 4
 
 place MIDDLE_ATLAS | MIDDLE ATLAS | MOROCCO | ALPINE | IFRANE
     local الأطلس المتوسط
@@ -58,6 +60,7 @@ place MIDDLE_ATLAS | MIDDLE ATLAS | MOROCCO | ALPINE | IFRANE
     p COTTAGE 0.016 10 70
     p HUT 0.008 14 90
     landmark RG_GREAT_CEDAR 60 90
+    once 3
 
 place SOUSS | SOUSS VALLEY | MOROCCO | GOLDEN | TAROUDANT
     local سوس
@@ -75,6 +78,7 @@ place SOUSS | SOUSS VALLEY | MOROCCO | GOLDEN | TAROUDANT
     p HUT 0.022 12 80
     p MOSQUE 0.002 30 120
     landmark RG_TAROUDANT_WALL 60 110
+    once 2
 
 place KABYLIA | KABYLIA | ALGERIA | MORNING | TIZI OUZOU
     local القبائل
@@ -95,6 +99,7 @@ place KABYLIA | KABYLIA | ALGERIA | MORNING | TIZI OUZOU
     p HUT 0.02 10 70
     p MOSQUE 0.002 30 120
     landmark RG_KABYLE_VILLAGE 90 170
+    once 4
 
 place HOGGAR | HOGGAR | ALGERIA | GOLDEN | TAMANRASSET
     local الهقار
@@ -116,6 +121,7 @@ place HOGGAR | HOGGAR | ALGERIA | GOLDEN | TAMANRASSET
     c 5A4038 6A4A40
     p HUT 0.006 16 90
     landmark RG_HOGGAR_PLUGS 110 200
+    once 3
 
 place MATMATA | MATMATA | TUNISIA | GOLDEN | GABES
     local مطماطة
@@ -134,6 +140,7 @@ place MATMATA | MATMATA | TUNISIA | GOLDEN | GABES
     p HUT 0.02 12 80
     p MOSQUE 0.0015 30 120
     landmark RG_MATMATA_GREAT 60 90
+    once 4
 
 place CAP_BON | CAP BON | TUNISIA | NOON | NABEUL
     local الوطن القبلي
@@ -169,6 +176,7 @@ place CHOTT_EL_DJERID | CHOTT EL DJERID | TUNISIA | HAZE | TOZEUR
     c 8A8660
     p HUT 0.003 20 100
     landmark RG_DJERID_TOWER 70 140
+    once 2
 
 place FEZZAN | FEZZAN | LIBYA | GOLDEN | SABHA
     local فزان
@@ -186,3 +194,4 @@ place FEZZAN | FEZZAN | LIBYA | GOLDEN | SABHA
     p HUT 0.016 12 80
     p MOSQUE 0.0015 30 120
     landmark RG_UBARI_LAKE 70 140
+    once 2

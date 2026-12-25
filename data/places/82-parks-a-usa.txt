@@ -284,6 +284,11 @@ parkname NATIONAL PARK
     once 3
     scatter EVG_CYPRESS_DOME 0.006 60 220 0.8 1.2
     scatter BALD_CYPRESS_SWAMP 0.012 12 60 1 1.4
+    scatter WK_SAWGRASS 0.2 7 40 0.85 1.2
+    scatter WK_SLOUGH 0.036 9 24 0.85 1.2
+    scatter WK_KNEES 0.036 10 35 0.85 1.2
+    scatter WK_AIRBOAT 0.006 9 18 1 1.1
+    scatter EVG_BOARDWALK 0.018 9 16 1 1
 
 place ACADIA | ACADIA | USA | MORNING | MAINE
 park coast
