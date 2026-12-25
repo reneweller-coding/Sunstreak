@@ -1372,3 +1372,15 @@ wires | place:SHEFFIELD, place:NOTTINGHAM, place:ESSEN, place:BIELEFELD | tram
 wires | place:LEEDS, place:NEWCASTLE, place:SOUTHAMPTON, place:BRISTOL | tidy
 lamp | place:BRISTOL, place:BIELEFELD | LAMP_GLOBES | reach=0
 lamp | place:NEWCASTLE | LAMP_CANDELABRA | reach=0
+# --- Fill M26
+wires     | place:PATNA, place:TIRUPPUR, place:WARANGAL | tangle
+wires     | place:RAIPUR, place:COIMBATORE, place:TIRUCHIRAPPALLI, place:SALEM, place:VISAKHAPATNAM, place:VIJAYAWADA | loose
+tree      | place:RAIPUR | NEEM BANYAN
+tree      | place:COIMBATORE | PALM*2 NEEM
+tree      | place:TIRUPPUR | NEEM PALM
+tree      | place:TIRUCHIRAPPALLI | PALM*2 BANYAN NEEM
+tree      | place:SALEM | MANGO*3 PALM
+tree      | place:PATNA | NEEM BANYAN PALM
+tree      | place:VISAKHAPATNAM | PALM*3 FLAMETREE
+tree      | place:VIJAYAWADA | PALM*2 NEEM*2 MANGO
+tree      | place:WARANGAL | NEEM*3 PALM

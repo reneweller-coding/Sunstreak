@@ -406,3 +406,8 @@ washing | place:THREE_GORGES | water | any | 0.1 | fresh
 anglers | place:NEWCASTLE, place:SOUTHAMPTON, place:BRISTOL | water | any | 0.08
 boat_launch | place:SOUTHAMPTON, place:BRISTOL | water | any | 0.06
 cafe | place:BRISTOL, place:BIELEFELD | town | warm | 0.06
+# --- Fill M26
+bathing | place:PATNA, place:TIRUCHIRAPPALLI, place:VIJAYAWADA | water | any | 0.12
+anglers | place:RAIPUR, place:VISAKHAPATNAM | water | any | 0.10
+boat_launch | place:VISAKHAPATNAM, place:PATNA | water | any | 0.10
+kites | place:PATNA, place:RAIPUR | town | any | 0.08

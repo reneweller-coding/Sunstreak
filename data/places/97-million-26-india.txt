@@ -3,7 +3,10 @@
 place RAIPUR | RAIPUR | INDIA | HAZE | CHHATTISGARH
     local रायपुर
     town
-    land 7E9258 748850 88946A
+    land 86864C 76763E 969660
+    sea 1 0 -4
+    fresh
+    water 5E7658 0.65
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,13 +14,26 @@ place RAIPUR | RAIPUR | INDIA | HAZE | CHHATTISGARH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 40
+    c 558A36
+    p PALM 0.006 5 40
+    scatter CYCLE_RICKSHAW 0.016 1 5
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.003 3 12
+    scatter LAKE_ROWBOAT 0.002 10 50
+    landmark FL_RPR_DUDHADHARI_MATH 30 44
+    once 3
+    landmark FL_RPR_RICE_MILL 28 42
+    once 3
+    landmark FL_RPR_CLOCK_TOWER 14 22
+    once 4
 
 place COIMBATORE | COIMBATORE | INDIA | MORNING | TAMIL NADU
     local கோயம்புத்தூர்
     town
-    land 7E9258 748850 88946A
+    land 8A7A48 7A6C3C 9A8A58
+    ranges 4E6A62 7E98A4 11
+    peak ridge -30 30 7 4A6468 7A8A90 1
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +41,24 @@ place COIMBATORE | COIMBATORE | INDIA | MORNING | TAMIL NADU
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 40
+    c 4A8434
+    p PALM 0.022 5 40
+    scatter CHAI_STALL 0.006 2 10
+    scatter COCONUT_STAND 0.003 3 12
+    scatter DT_TAMIL_NADU_JASMINE_STRINGER 0.003 2 8
+    scatter BANANA_BICYCLE 0.003 2 8
+    landmark FL_CBE_COTTON_MILL 30 46
+    once 3
+    landmark FL_CBE_TOWN_HALL 26 38
+    once 3
+    landmark FL_CBE_PERUR_TEMPLE 24 36
+    once 3
 
 place TIRUPPUR | TIRUPPUR | INDIA | TROPICAL | TAMIL NADU
     local திருப்பூர்
     town
-    land 7E9258 748850 88946A
+    land 96764A 866640 A68658
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,13 +66,28 @@ place TIRUPPUR | TIRUPPUR | INDIA | TROPICAL | TAMIL NADU
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 40
+    c 5E8A38
+    p PALM 0.016 5 40
+    scatter CHAI_STALL 0.007 2 10
+    scatter COCONUT_STAND 0.002 3 12
+    scatter MARKET_STALL 0.003 3 12
+    scatter WATER_JARS 0.002 2 8
+    landmark FL_TPR_DYE_YARD 24 36
+    once 3
+    landmark FL_TPR_KNIT_WORKS 26 40
+    once 3
+    landmark FL_TPR_VISHWESHWARA_TEMPLE 24 34
+    once 3
 
 place TIRUCHIRAPPALLI | TIRUCHIRAPPALLI | INDIA | GOLDEN | TAMIL NADU
     local திருச்சிராப்பள்ளி
     town
-    land 7E9258 748850 88946A
+    land 6E8E44 5E7E38 809E54
+    sea 0 1 -5
+    fresh
+    water 7A7A58 0.7
+    silt 0.3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -54,12 +96,25 @@ place TIRUCHIRAPPALLI | TIRUCHIRAPPALLI | INDIA | GOLDEN | TAMIL NADU
     c E0C8A0 9A5A3A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 44822E
+    p PALM 0.03 4 40
+    scatter DT_TAMIL_NADU_JASMINE_STRINGER 0.004 2 8
+    scatter CHAI_STALL 0.005 2 10
+    scatter COCONUT_STAND 0.003 3 12
+    scatter BANANA_PLANTATION 0.004 14 60
+    landmark FL_TPJ_ROCK_FORT 36 50
+    once 4
+    landmark FL_TPJ_RAJAGOPURAM 44 60
+    once 4
+    landmark FL_TPJ_LOURDES_CHURCH 24 36
+    once 3
 
 place SALEM | SALEM | INDIA | TROPICAL | TAMIL NADU
     local சேலம்
     town
-    land 7E9258 748850 88946A
+    land 8E7C46 7E6E3A 9E8C56
+    ranges 4A6846 7C9A8C 12
+    peak broad 26 24 7 46604A 7A8A80 1
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -67,13 +122,28 @@ place SALEM | SALEM | INDIA | TROPICAL | TAMIL NADU
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 3 40
+    c 4C8630
+    p PALM 0.014 5 40
+    scatter STAND_COCONUTS 0.002 4 14
+    scatter CHAI_STALL 0.005 2 10
+    scatter DT_TAMIL_NADU_JASMINE_STRINGER 0.002 2 8
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_SLM_SUGAVANESWARAR_TEMPLE 24 36
+    once 3
+    landmark FL_SLM_SAGO_YARD 22 34
+    once 3
+    landmark FL_SLM_MANGO_MARKET 18 28
+    once 3
 
 place PATNA | PATNA | INDIA | NIGHT | BIHAR
     local पटना
     town
-    land 7E9258 748850 88946A
+    land 748A4A 647A3E 869C5A
+    sea 1 0 -5
+    fresh
+    water 8A7A58 0.7
+    silt 0.65
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,13 +151,28 @@ place PATNA | PATNA | INDIA | NIGHT | BIHAR
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.045 3 40
+    c 4E7C36
+    p PALM 0.01 5 40
+    scatter CYCLE_RICKSHAW 0.02 1 5
+    scatter CHAI_STALL 0.007 2 10
+    scatter NOUKA_BOAT 0.006 10 60
+    scatter PAAN_KIOSK 0.004 2 8
+    landmark FL_PTN_GOLGHAR 30 44
+    once 4
+    landmark FL_PTN_PATNA_SAHIB 30 44
+    once 3
+    landmark FL_PTN_GANGA_GHAT 18 26
+    once 3
 
 place VISAKHAPATNAM | VISAKHAPATNAM | INDIA | MORNING | ANDHRA PRADESH
     local విశాఖపట్నం
     town
-    land 7E9258 748850 88946A
+    land 8E7A4C 7E6C40 A08C5C
+    ranges 42663C 74948A 8
+    peak ridge 30 16 5 4A5E40 8A9A90 1
+    sea 0 1 -6
+    water 2A6A8A 0.9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -96,12 +181,28 @@ place VISAKHAPATNAM | VISAKHAPATNAM | INDIA | MORNING | ANDHRA PRADESH
     c E0C8A0 9A5A3A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 46803A
+    p PALM 0.03 4 40
+    scatter CHAI_STALL 0.005 2 10
+    scatter COCONUT_STAND 0.004 3 12
+    scatter STAND_COCONUTS 0.002 4 14
+    scatter MARKET_STALL 0.002 3 12
+    landmark FL_VZG_HEADLAND_LIGHTHOUSE 44 60
+    once 4
+    landmark FL_VZG_SUBMARINE_MUSEUM 18 28
+    once 3
+    landmark FL_VZG_ROSS_HILL_CHURCH 32 46
+    once 3
 
 place VIJAYAWADA | VIJAYAWADA | INDIA | GOLDEN | ANDHRA PRADESH
     local విజయవాడ
     town
-    land 7E9258 748850 88946A
+    land 6E8842 5E7836 809A52
+    ranges 6A6440 9A9678 7
+    peak dome -30 9 6 6A5A44 8A8A78 1
+    sea 0 1 -4
+    fresh
+    water 5A7A62 0.7
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -109,13 +210,25 @@ place VIJAYAWADA | VIJAYAWADA | INDIA | GOLDEN | ANDHRA PRADESH
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.045 3 40
+    c 4A8032
+    p PALM 0.02 5 40
+    scatter CHAI_STALL 0.006 2 10
+    scatter COCONUT_STAND 0.003 3 12
+    scatter BANANA_BICYCLE 0.003 2 8
+    scatter GARLAND_STALL 0.003 2 9
+    landmark FL_VJA_PRAKASAM_BARRAGE 22 34
+    once 3
+    landmark FL_VJA_KANAKA_DURGA 36 52
+    once 4
+    landmark FL_VJA_UNDAVALLI_CAVES 28 42
+    once 3
 
 place WARANGAL | WARANGAL | INDIA | HAZE | TELANGANA
     local వరంగల్
     town
-    land 7E9258 748850 88946A
+    land 94784A 84683E A68A5A
+    ranges 7A6A52 A89A84 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,5 +236,16 @@ place WARANGAL | WARANGAL | INDIA | HAZE | TELANGANA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 40
+    c 5A8436
+    p PALM 0.018 5 40
+    scatter GRANITE_BOULDERS 0.004 10 50
+    scatter CHAI_STALL 0.005 2 10
+    scatter MARKET_STALL 0.003 3 12
+    scatter WATER_JARS 0.002 2 8
+    landmark FL_WGL_KAKATIYA_THORANAM 18 28
+    once 3
+    landmark FL_WGL_THOUSAND_PILLAR_TEMPLE 24 36
+    once 3
+    landmark FL_WGL_COTTON_MARKET 24 36
+    once 3
