@@ -1472,3 +1472,29 @@ linseed in flower | place:ARSI | 8-10 | flax | 0.12
 rape in flower | place:ARSI | 8-9 | rapeseed | 0.08
 ploughed land | place:ARSI | 3-6 | ploughed | 0.5
 stubble | place:ARSI | 1-2 | stubble_haystacks | 0.7
+# --- Fill R17
+tall millet | place:DAMAGARAM | 7-10 | millet | 0.9
+dry-season onions | place:DAMAGARAM | 11-3 | onions | 0.4
+millet stubble | place:DAMAGARAM | 11-6 | stubble | 0.4
+Galmi onions | place:ADER | 10-4 | onions | 1.0
+valley millet | place:ADER | 7-9 | millet | 0.7
+ploughed beds | place:ADER | 5-6 | ploughed | 0.6
+date gardens | place:TIBESTI | all | dates | 0.3
+red sorghum | place:OUADDAI | 8-11 | sorghum | 0.6
+rain millet | place:OUADDAI | 7-10 | millet | 0.3
+groundnuts | place:OUADDAI | 7-10 | peanuts | 0.2
+stubble | place:OUADDAI | 12-6 | stubble | 0.5
+maize | place:KAYES | 7-10 | maize | 0.4
+sorghum | place:KAYES | 8-11 | sorghum | 0.4
+river onions | place:KAYES | 11-4 | onions | 0.2
+dry fields | place:KAYES | 12-6 | stubble | 0.5
+dune millet | place:LIPTAKO | 7-10 | millet | 0.8
+mangrove rice | place:MARITIME_GUINEA | 7-10 | rice_flooded | 0.9
+ripe rice | place:MARITIME_GUINEA | 11-12 | rice_gold | 0.8
+rice stubble | place:MARITIME_GUINEA | 1-6 | rice_stubble | 0.7
+pineapples | place:MARITIME_GUINEA | all | pineapples | 0.1
+cotton | place:UPPER_GUINEA | 10-12 | cotton | 0.6
+maize | place:UPPER_GUINEA | 6-9 | maize | 0.4
+upland rice | place:UPPER_GUINEA | 8-10 | rice | 0.3
+cassava | place:UPPER_GUINEA | all | cassava | 0.2
+dry fields | place:UPPER_GUINEA | 1-5 | stubble | 0.5

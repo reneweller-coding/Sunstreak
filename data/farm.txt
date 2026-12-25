@@ -363,3 +363,6 @@ HERD_CAMELS | place:NUGAAL | all | any | 0.1 | edge
 # --- Fill R16
 HERD_CAMELS | place:OGADEN, place:DENKALIA | all | any | 0.1 | edge
 HERD_GOATS | place:BARI_COAST, place:DENKALIA | all | any | 0.06 | scatter
+# --- Fill R17
+HERD_ZEBU | place:LIPTAKO | all | any | 0.08 | edge
+HERD_CAMELS | place:IFOGHAS, place:TIBESTI, place:TAGANT | all | any | 0.06 | edge

@@ -437,3 +437,13 @@ washing | place:JUBBA_VALLEY | water | any | 0.1 | fresh
 anglers | place:JUBBA_VALLEY | water | any | 0.1 | fresh
 shepherd | place:OGADEN | field | any | 0.14 | animal=camel
 shepherd | place:DENKALIA | field | any | 0.08 | animal=goat
+# --- Fill R17
+shepherd | place:LIPTAKO | field | any | 0.14 | animal=zebu
+shepherd | place:IFOGHAS, place:TIBESTI | field | any | 0.08 | animal=camel
+shepherd | place:TAGANT, place:DAMAGARAM, place:OUADDAI | field | any | 0.09 | animal=goat
+paddy | place:MARITIME_GUINEA | field | any | 0.14
+cotton_picking | place:UPPER_GUINEA | field | autumn | 0.12
+anglers | place:KAYES, place:UPPER_GUINEA | water | any | 0.1
+boat_launch | place:MARITIME_GUINEA | water | any | 0.12 | sea
+washing | place:KAYES, place:UPPER_GUINEA | water | any | 0.08 | fresh
+washing_line | place:KAYES, place:MARITIME_GUINEA | village | any | 0.08

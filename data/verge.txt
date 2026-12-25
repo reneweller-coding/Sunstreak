@@ -320,3 +320,9 @@ mountain ferns | place:SYRIAN_COAST_MOUNTAINS | all | fern | 0.2
 roadside grass tufts | place:HEJAZ, place:TIHAMA | all | tuft_dry | 0.25
 oleander | place:HEJAZ, place:TABUK | 4-9 | flowers_pink | 0.1
 salt bush | place:FARASAN, place:BATINAH | all | scrub | 0.2
+# --- Fill R17
+rainy season grass | place:DAMAGARAM, place:OUADDAI, place:LIPTAKO | 7-10 | grass_green | 0.35
+dry grass | place:IFOGHAS, place:TAGANT | all | tuft_dry | 0.15
+river reeds | place:KAYES, place:UPPER_GUINEA | all | reeds | 0.4 | wet
+pond lilies | place:LIPTAKO | all | lilies | 0.4
+elephant grass | place:UPPER_GUINEA | 8-2 | pampas | 0.15

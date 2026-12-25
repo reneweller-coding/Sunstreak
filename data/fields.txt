@@ -613,3 +613,11 @@ place:OGADEN | patchwork | 20-40 | 30-60 | 0.08 | fence
 place:KAFFA | patchwork | 20-40 | 25-60 | 0.2 | trees
 place:ARSI | open | 100-220 | 150-300 | 0.85 | trees
 wild | place:DENKALIA
+# --- Fill R17
+place:DAMAGARAM                    | patchwork | 40-80   | 50-110  | 0.55 | none
+place:ADER                         | oasis     | 16-35   | 20-45   | 0.65 | bund
+place:OUADDAI                      | patchwork | 35-70   | 40-90   | 0.45 | none
+place:KAYES                        | patchwork | 30-60   | 40-80   | 0.45 | none
+place:LIPTAKO                      | patchwork | 40-80   | 50-100  | 0.20 | fence
+place:MARITIME_GUINEA              | paddies   | 20-40   | 20-45   | 0.60 | bund
+place:UPPER_GUINEA                 | patchwork | 30-70   | 40-90   | 0.50 | trees
