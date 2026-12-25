@@ -44,8 +44,8 @@ sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, c
 sunflowers | country:UKRAINE | 7-8 | sunflowers | 0.25
 ripe sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN, -place:SERRA_DA_ESTRELA, -place:MADEIRA, -place:AZORES, -place:MINHO | 9 | sunflowers_dry | 0.30
 ripe sunflowers | country:UKRAINE | 9 | sunflowers_dry | 0.25
-sunflowers | country:ARGENTINA, country:URUGUAY | 1-2 | sunflowers | 0.30
-ripe sunflowers | country:ARGENTINA, country:URUGUAY | 3 | sunflowers_dry | 0.30
+sunflowers | country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 1-2 | sunflowers | 0.30
+ripe sunflowers | country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 3 | sunflowers_dry | 0.30
 rapeseed | country:GERMANY, country:ENGLAND, country:SCOTLAND, country:WALES, country:FRANCE, country:POLAND, country:CZECHIA, country:DENMARK, country:UKRAINE, country:ROMANIA, country:LITHUANIA, country:LATVIA, country:ESTONIA, country:SWEDEN, country:BELGIUM, country:NETHERLANDS, country:SLOVAKIA, country:HUNGARY, country:BULGARIA | 4-5 | rapeseed | 0.30
 canola | country:CANADA | 7-8 | rapeseed | 0.40
 rapeseed | country:CHINA | 3-4 | rapeseed | 0.30
@@ -54,8 +54,8 @@ rapeseed | country:AUSTRALIA | 8-10 | rapeseed | 0.25
 rapeseed | place:JEJU | 3-4 | rapeseed | 0.60
 soya | country:USA, country:CANADA | 6-8 | soya | 0.20
 ripe soya | country:USA, country:CANADA | 9-10 | soya_ripe | 0.25
-soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY | 12-3 | soya | 0.45
-ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY | 3-5 | soya_ripe | 0.40
+soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 12-3 | soya | 0.45
+ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 3-5 | soya_ripe | 0.40
 soya | country:CHINA | 6-9 | soya | 0.15
 potatoes | country:IRELAND, country:NORTHERN IRELAND, country:ENGLAND, country:SCOTLAND, country:GERMANY, country:POLAND, country:BELARUS, country:RUSSIA, country:NETHERLANDS, country:BELGIUM, country:DENMARK, country:LITHUANIA, country:LATVIA, country:ESTONIA | 6-9 | potatoes | 0.20
 potatoes | region:CANADA/PRINCE EDWARD ISLAND, region:USA/IDAHO, region:USA/MAINE | 6-9 | potatoes | 0.35
@@ -111,11 +111,11 @@ maize | region:INDIA/BIHAR, region:INDIA/KARNATAKA, region:INDIA/ANDHRA PRADESH,
 ploughed land | country:INDIA, country:PAKISTAN, country:BANGLADESH, country:NEPAL, country:SRI LANKA, country:THAILAND, country:VIETNAM, country:LAOS, country:CAMBODIA, country:MYANMAR, country:INDONESIA, country:PHILIPPINES, country:MALAYSIA, country:JAPAN, country:SOUTH KOREA, country:CHINA | all | ploughed | 0.20
 
 # --- The southern hemisphere
-winter wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 6-10 | wheat_green | 0.35
-wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 11-12 | wheat | 0.35
-barley | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 11-12 | barley | 0.20
-stubble with round bales | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 12-3 | stubble_round | 0.30
-stubble | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE | 1-4 | stubble | 0.25
+winter wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 6-10 | wheat_green | 0.35
+wheat | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 11-12 | wheat | 0.35
+barley | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 11-12 | barley | 0.20
+stubble with round bales | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 12-3 | stubble_round | 0.30
+stubble | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 1-4 | stubble | 0.25
 ploughed land | country:ARGENTINA, country:URUGUAY, country:AUSTRALIA, country:SOUTH AFRICA, country:CHILE, country:BRAZIL, country:PARAGUAY, country:NEW ZEALAND | 4-5 | ploughed | 0.40
 maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, country:BOLIVIA, country:PERU, country:COLOMBIA, country:ECUADOR | 1-3 | maize | 0.30
 ripe maize | country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:PARAGUAY, country:BOLIVIA, country:PERU, country:COLOMBIA, country:ECUADOR | 4-5 | maize_dry | 0.25
@@ -272,7 +272,7 @@ cotton | country:MALI, BURKINA FASO, BENIN, CHAD, SUDAN, TOGO | 10-11 | cotton |
 cotton | region:INDIA/GUJARAT, MAHARASHTRA, TELANGANA | 10-12 | cotton | 0.30
 cotton | country:PAKISTAN, EGYPT, GREECE, SYRIA | 9-10 | cotton | 0.15
 cotton | region:CHINA/XINJIANG | 9-10 | cotton | 0.50
-peanuts | country:SENEGAL, GAMBIA, NIGERIA, SUDAN, CHAD, NIGER, ARGENTINA, GUINEA-BISSAU | 7-10 | peanuts | 0.14
+peanuts | country:SENEGAL, GAMBIA, NIGERIA, SUDAN, CHAD, NIGER, ARGENTINA, GUINEA-BISSAU, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA | 7-10 | peanuts | 0.14
 peanuts | region:USA/ALABAMA, OKLAHOMA | 6-9 | peanuts | 0.10
 peanuts | region:CHINA/SHANDONG | 6-9 | peanuts | 0.20
 cassava | country:NIGERIA, GHANA, IVORY COAST, DR CONGO, CONGO, CAMEROON, ANGOLA, MOZAMBIQUE, TOGO, BENIN, GABON, CENTRAL AFRICAN REPUBLIC, LIBERIA, SIERRA LEONE, GUINEA, THAILAND, CAMBODIA, PARAGUAY, BRAZIL, TANZANIA, UGANDA, MALAWI, SURINAME, GUYANA, VENEZUELA | all | cassava | 0.14
@@ -1200,3 +1200,10 @@ tuberose | place:GADKHALI | all | cotton | 0.8
 tobacco | place:RANGPUR_PLAIN | all | tobacco | 1.0
 potatoes | place:RANGPUR_PLAIN | all | potatoes | 0.9
 maize | place:RANGPUR_PLAIN | all | maize | 0.7
+
+# --- Own L14
+orange groves of Concordia | region:ARGENTINA/ENTRE RIOS | 4-10 | oranges | 0.20
+bananas | region:ARGENTINA/FORMOSA | all | bananas | 0.12
+melons | region:ARGENTINA/SAN JUAN, SANTIAGO DEL ESTERO | 12-2 | melons | 0.10
+olive groves | region:ARGENTINA/SAN JUAN | all | olives | 0.15
+apples of the high serra | place:RIO_DO_RASTRO | 1-4 | apples | 0.25

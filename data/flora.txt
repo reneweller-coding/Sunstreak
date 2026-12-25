@@ -853,3 +853,18 @@ p | BROADLEAF | place:CHARLEVOIX, MUSKOKA | birch | 0.3
 p | SPRUCE | place:HAIDA_GWAII | douglas fir | 1
 p | PALM | place:BAY_ISLANDS, COCKPIT_COUNTRY, MOSQUITO_COAST | coconut palm | 1
 p | PINE | place:MOSQUITO_COAST | aleppo pine | 1
+
+# --- Own L14
+species | calden | GNARL | 7 | 7.5 | 1.6 | 4c3c2c | 748038 | d0a838
+species | algarrobo | SPREAD | 6.5 | 8 | 1.4 | 4a3828 | 5e7a32 | b89838
+p | BROADLEAF | place:NEUQUEN | lenga | 0.5
+p | BROADLEAF | place:NEUQUEN | willow | 0.2
+p | BROADLEAF | place:NEUQUEN | poplar | 0.3
+p | BROADLEAF | place:MENDOZA, SAN_JUAN_AR | poplar | 0.7
+p | BROADLEAF | place:MENDOZA, SAN_JUAN_AR | algarrobo | 0.3
+p | BROADLEAF | place:LA_PAMPA, SAN_LUIS_AR | calden | 0.75
+p | BROADLEAF | place:LA_PAMPA, SAN_LUIS_AR | algarrobo | 0.25
+p | BROADLEAF | place:SANTIAGO_DEL_ESTERO, CHACO_PROVINCE, TALAMPAYA, CORDOBA_AR | algarrobo | 0.6
+p | BROADLEAF | place:SANTIAGO_DEL_ESTERO, CHACO_PROVINCE, TALAMPAYA, CORDOBA_AR | quebracho | 0.4
+p | ACACIA | place:SANTIAGO_DEL_ESTERO, CHACO_PROVINCE, TALAMPAYA | algarrobo | 1
+p | ACACIA | place:LA_PAMPA, SAN_LUIS_AR | calden | 1

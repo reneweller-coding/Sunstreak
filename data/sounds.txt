@@ -415,3 +415,6 @@ frogs | place:PALM_BAY | town | dusk,night | 0.30 | 0.40 | 200
 wind_chimes | place:CAPE_CORAL | town | day,dusk | 0.15 | 0.40 | 130
 church_bells | place:RALEIGH, place:CHARLOTTE | town | day | 0.08 | 0.40 | 500
 parrots | place:ORLANDO | town | dawn,day | 0.10 | 0.35 | 200
+
+# --- Own L14
+andean_flute   | place:HUMAHUACA | town,village,field | day,dusk | 0.25 | 0.55 | 280
