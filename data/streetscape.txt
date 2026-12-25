@@ -1351,3 +1351,11 @@ tree | place:BUCARAMANGA | RAIN_TREE PALM FLAMETREE
 tree | place:CUCUTA | RAIN_TREE*3 NEEM*2
 tree | place:MARACAIBO | PALM*3 NEEM
 tree | place:VALENCIA_VENEZUELA | ORANGE*2 RAIN_TREE PALM
+
+# --- Fill M11
+tree      | place:NATAL, place:MACEIO | PALM
+tree      | place:VITORIA, place:JOAO_PESSOA | PALM FLAMETREE
+tree      | place:TERESINA, place:CUIABA | BANYAN*2 FLAMETREE
+tree      | place:FLORIANOPOLIS | BANYAN PALM
+tree      | place:SAO_LUIS | none
+wires     | place:SAO_LUIS, place:CUIABA, place:TERESINA | tangle

@@ -392,3 +392,8 @@ anglers | place:DON_STEPPE, place:KOMI, place:VOLOGDA | water | any | 0.12 | fre
 hay_making | place:VOLOGDA, place:SMOLENSK | field | any | 0.08
 chickens | place:KUBAN, place:CHUVASHIA, place:BLACK_EARTH | village | any | 0.06
 shepherd | place:CHUVASHIA | field | any | 0.05 | animal=cow
+
+# --- Fill M11
+anglers     | place:VITORIA, place:TERESINA, place:FLORIANOPOLIS, place:CUIABA | water | any | 0.08
+boat_launch | place:NATAL, place:MACEIO, place:VITORIA | water | any | 0.08
+swimmers    | place:MACEIO, place:NATAL, place:JOAO_PESSOA | water | any | 0.08 | sea

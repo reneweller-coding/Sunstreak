@@ -365,3 +365,13 @@ place:JINING | riverside | rail=balustrade tree=linden
 place:CULIACAN | riverside | rail=iron tree=palm
 place:BARRANQUILLA | riverside | rail=painted paint=F0F0EC tree=palm width=8 boats=FL_BAQ_PUSHBOAT,PANGA_BOAT
 place:MARACAIBO | promenade | rail=painted paint=2878C0 tree=palm boats=PANGA_BOAT
+
+# --- Fill M11
+place:VITORIA        | harbour   | wall=8A847A coping=B8B2A6 rail=painted paint=E8E8E0 boats=PANGA_BOAT,CANAL_SLOOP,FISHING_GOZZO
+place:NATAL          | promenade | rail=painted paint=2A6A9A beach tree=palm boats=JANGADA
+place:SAO_LUIS       | malecon   | wall=A8987C coping=C8BCA0 tree=palm boats=PANGA_BOAT
+place:JOAO_PESSOA    | promenade | rail=none beach tree=palm width=8 boats=PANGA_BOAT
+place:MACEIO         | promenade | rail=none beach tree=palm width=9 boats=JANGADA
+place:TERESINA       | riverside | wall=A08460 coping=C0A880 tree=none boats=PANGA_BOAT
+place:FLORIANOPOLIS  | harbour   | wall=8E887C coping=ACA698 tree=palm boats=PANGA_BOAT,FISHING_GOZZO,CANAL_SLOOP
+place:CUIABA         | riverside | wall=9A7454 coping=B89470 tree=none boats=PANGA_BOAT

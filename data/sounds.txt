@@ -471,3 +471,10 @@ parrots | place:CUCUTA, place:BUCARAMANGA | town | dawn,day | 0.12 | 0.35 | 200
 frogs | place:KUBAN | village,field,lake | dusk,night | 0.5 | 0.4 | 180
 desert_wind | place:YAMAL, place:DON_STEPPE | field | any | 0.2 | 0.35 | 200
 woodpecker | place:KOMI, place:SMOLENSK | village,field | dawn,day | 0.3 | 0.4 | 180
+
+# --- Fill M11
+seagulls       | place:VITORIA, place:NATAL, place:SAO_LUIS, place:JOAO_PESSOA, place:MACEIO, place:FLORIANOPOLIS | town,coast | dawn,day,dusk | 0.30 | 0.50 | 350
+ship_horn      | place:VITORIA | town | any | 0.10 | 0.45 | 900
+church_bells   | place:SAO_LUIS, place:JOAO_PESSOA, place:FLORIANOPOLIS | town | dawn,dusk | 0.20 | 0.55 | 500
+market         | place:TERESINA, place:CUIABA, place:SAO_LUIS, place:MACEIO | town | day,dusk | 0.20 | 0.40 | 200
+tropical_birds | place:TERESINA, place:CUIABA | town | dawn,day | 0.30 | 0.45 | 200
