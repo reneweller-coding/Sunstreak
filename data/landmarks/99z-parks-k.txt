@@ -84,54 +84,17 @@ shape KY_WATCH_TOWER
 
 shape PN_KARST_TOWERS
     # The limestone towers of Phong Nha-Ke Bang: steep grey walls with jungle on every ledge and head.
-    tbox -4 -3 -34 15 15 -2.48 31.9 -33.6 12 12.75 A8AA9E
-    tbox -4 31.9 -34 12 12.75 -4 52.2 -34 6.75 7.5 979A8E
-    blob -4 53.36 -34 9.3 5.58 9.3 46843A 0.6 leafy
-    blob 4.25 32.48 -29.5 6.3 4.41 6.3 285E28 0.4 leafy
-    blob 3.5 17.4 -42.25 5.1 3.57 5.1 46843A 0.4 leafy
-    blob 6.8 43.5 -37 5.4 3.78 5.4 3A7A32 0.4 leafy
-    blob 7.25 24.36 -25.75 5.7 3.99 5.7 3A7A32 0.4 leafy
-    blob 8.75 6.96 -32.5 8.25 5.77 8.25 285E28 0.4 leafy
-    blob 0.5 38.28 -44.5 5.1 3.57 5.1 46843A 0.4 leafy
-    box 9.95 11.6 -42.92 0.12 6.19 0.96 6E746A
-    box 9.95 11.6 -35.68 0.12 8.36 1.15 6E746A
-    box 9.95 11.6 -41.5 0.12 6.98 1.03 6E746A
-    tbox -12 -3 -4 19 19 -11.95 46.2 -5.88 15.2 16.15 A8AA9E
-    tbox -12 46.2 -4 15.2 16.15 -12 75.6 -4 8.55 9.5 979A8E
-    blob -12 77.28 -4 11.78 7.07 11.78 2E6A2E 0.6 leafy
-    blob -1.55 47.04 1.7 7.98 5.59 7.98 46843A 0.4 leafy
-    blob -2.5 25.2 -14.45 6.46 4.52 6.46 2E6A2E 0.4 leafy
-    blob 1.68 63 -7.8 6.84 4.79 6.84 285E28 0.4 leafy
-    blob 2.25 35.28 6.45 7.22 5.05 7.22 46843A 0.4 leafy
-    blob 4.15 10.08 -2.1 10.45 7.32 10.45 2E6A2E 0.4 leafy
-    blob -6.3 55.44 -17.3 6.46 4.52 6.46 2E6A2E 0.4 leafy
-    box 5.67 16.8 3.92 0.12 8.4 0.65 6E746A
-    box 5.67 16.8 5.35 0.12 11.56 1.19 6E746A
-    box 5.67 16.8 -6.34 0.12 8.89 0.94 6E746A
-    tbox 0 -3 27 13 13 1.11 25.3 26.08 10.4 11.05 A8AA9E
-    tbox 0 25.3 27 10.4 11.05 0 41.4 27 5.85 6.5 979A8E
-    blob 0 42.32 27 8.06 4.84 8.06 2E6A2E 0.6 leafy
-    blob 7.15 25.76 30.9 5.46 3.82 5.46 285E28 0.4 leafy
-    blob 6.5 13.8 19.85 4.42 3.09 4.42 285E28 0.4 leafy
-    blob 9.36 34.5 24.4 4.68 3.28 4.68 2E6A2E 0.4 leafy
-    blob 9.75 19.32 34.15 4.94 3.46 4.94 46843A 0.4 leafy
-    blob 11.05 5.52 28.3 7.15 5 7.15 2E6A2E 0.4 leafy
-    blob 3.9 30.36 17.9 4.42 3.09 4.42 3A7A32 0.4 leafy
-    box 12.09 9.2 23.04 0.12 4.97 0.54 6E746A
-    box 12.09 9.2 31.63 0.12 5.25 0.89 6E746A
-    box 12.09 9.2 26.18 0.12 5.3 1.01 6E746A
-    tbox -18 -3 48 14 14 -19.48 36.3 48.57 11.2 11.9 A8AA9E
-    tbox -18 36.3 48 11.2 11.9 -18 59.4 48 6.3 7 979A8E
-    blob -18 60.72 48 8.68 5.21 8.68 2E6A2E 0.6 leafy
-    blob -10.3 36.96 52.2 5.88 4.12 5.88 46843A 0.4 leafy
-    blob -11 19.8 40.3 4.76 3.33 4.76 46843A 0.4 leafy
-    blob -7.92 49.5 45.2 5.04 3.53 5.04 3A7A32 0.4 leafy
-    blob -7.5 27.72 55.7 5.32 3.72 5.32 2E6A2E 0.4 leafy
-    blob -6.1 7.92 49.4 7.7 5.39 7.7 285E28 0.4 leafy
-    blob -13.8 43.56 38.2 4.76 3.33 4.76 285E28 0.4 leafy
-    box -4.98 13.2 56.36 0.12 6.7 0.63 6E746A
-    box -4.98 13.2 56.33 0.12 9.78 0.9 6E746A
-    box -4.98 13.2 40.31 0.12 7.37 0.81 6E746A
+    rock -5 -1 -34 23 56 27 8A8F86 table 0.5 rough 1.5 top 2E6A2E seed 81
+    rock -13 -1 -5 30 80 31 4A7A40 table 0.55 rough 1.5 top 2E6A2E seed 83
+    cliff 0 -1 -4 8 60 20 A8AA9E rough 1.6 seed 84
+    rock -14 -1 34 24 62 36 8A8F86 table 0.5 rough 1.6 top 2E6A2E seed 86
+    blob -5 54 -34 5 3.5 5.25 46843A 0.6 plain
+    blob -13 77.5 -4 6 4.2 6.3 2E6A2E 0.6 plain
+    blob -14 59.5 34 4.6 3.22 4.83 2E6A2E 0.6 plain
+    blob -3 34 22 4.5 3.15 4.73 285E28 0.6 plain
+    blob -1 20 30 4 2.8 4.2 2E6A2E 0.6 plain
+    blob -3 33 40 4 2.8 4.2 3A7A32 0.6 plain
+    blob 4 7 -31 5.5 3.85 5.78 2E6A2E 0.6 plain
     tube 14 -1 -48 14 8 -48 0.22 5 6A5A48
     blob 14 8 -48 6 4.2 6 2E6A2E 0.4 leafy
     tube 14 -1 -20 14 8 -20 0.22 5 6A5A48
@@ -143,23 +106,14 @@ shape PN_KARST_TOWERS
 
 shape PN_CAVE_MOUTH
     # The mouth of the Phong Nha cave: a black arch at the foot of a karst wall, stalactites over it, the green river running into it and tour boats on it.
-    tbox -13 -3 -22 11 10 -14 38 -20 8 7 A4A69A
-    tbox -13 -3 22 11 10 -15 44 20 8 7 9A9C90
-    tbox -13 17 0 11 14 -15 48 0 8 12 A8AA9E
-    box -20 7 0 1 10 13 0E1410
-    box -10 16 0 8 2.5 13 70746A
-    cyl -2.6 8.6 -10 0 1 5 6 C8C0A8
-    cyl -2.6 10.6 -6.5 0 1 3 6 C8C0A8
-    cyl -2.6 7.1 -2 0 1 6.5 6 C8C0A8
-    cyl -2.6 11.1 2.5 0 1 2.5 6 C8C0A8
-    cyl -2.6 8.6 6 0 1 5 6 C8C0A8
-    cyl -2.6 10.1 10 0 1 3.5 6 C8C0A8
-    blob -14 50 0 10 6 10 2E6A2E 0.4 leafy
-    blob -14 39 -21 9 5.4 9 2E6A2E 0.4 leafy
-    blob -15 45 21 9 5.4 9 2E6A2E 0.4 leafy
-    blob -3 27 -16 4.5 2.7 4.5 3A7A32 0.4 leafy
-    blob -3 33 9 5 3 5 3A7A32 0.4 leafy
-    blob -2 22 24 4 2.4 4 2E6A2E 0.4 leafy
+    cliff -14 -1 0 14 54 54 A4A69A rough 1.2 seed 95 notch 0 20 18
+    blob -13 52 -4 6 4.2 6.3 2E6A2E 0.6 plain
+    blob -10.5 30 -15 3.6 2.52 3.78 3A7A32 0.6 plain
+    quad -18.8 -0.5 9.4 -18.8 -0.5 -9.4 -18.8 17 -9.4 -18.8 17 9.4 0E1410
+    cyl -11.4 12.6 -7 0 0.9 4.8 6 C8C0A8
+    cyl -11.4 11 1 0 0.9 6.4 6 C8C0A8
+    cyl -11.4 14.8 4.5 0 0.9 2.6 6 C8C0A8
+    cyl -11.4 12.8 7.5 0 0.9 4.6 6 C8C0A8
     quad -19 0.12 -9 -19 0.12 9 13 0.12 9 13 0.12 -9 2E9A86 water
     box 2 0.45 -3 0.85 0.32 3.4 2E62A8
     tbox 2 0.2 0.4 0.85 0.1 2 1.2 1.8 0.12 0.1 D8A82E

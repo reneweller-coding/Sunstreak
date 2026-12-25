@@ -4,20 +4,13 @@ shape KARST_BANK_WIDE
     home place:GUILIN_CITY, LIUZHOU, NINH_BINH | 0.016 130 230 | water stand
     # Steep green cones with narrow bare grey faces, on a low wooded bank.
     blob 0 -1 0 22 5 60 3C6A2E 0.2 plain
-    blob 0 13.8 -44 14.56 19.3 14.95 3E6E30 0.18 plain
-    blob 0 25.8 -44 10.4 20.2 10.66 477836 0.18 plain
-    blob 8.1 16.6 -39.5 5.5 13.8 5.2 948F7C 0.35 plain
-    blob -6.5 27.6 -47.9 3.9 11.0 4.4 8A8674 0.35 plain
-    blob 6 22.2 -16 16.8 31.1 17.25 477836 0.18 plain
-    blob 6 41.4 -16 12 32.6 12.3 386428 0.18 plain
-    blob -3.3 26.6 -10.8 6.3 22.2 6.0 8A8674 0.35 plain
-    blob -1.5 44.4 -20.5 4.5 17.8 5.1 9C9682 0.35 plain
-    blob -4 15.6 14 15.68 21.8 16.1 386428 0.18 plain
-    blob -4 29.1 14 11.2 22.9 11.48 3E6E30 0.18 plain
-    blob -12.7 18.7 9.1 5.9 15.6 5.6 9C9682 0.35 plain
-    blob -11.0 31.2 18.2 4.2 12.5 4.8 948F7C 0.35 plain
-    blob 5 19.8 42 15.68 27.7 16.1 3E6E30 0.18 plain
-    blob 5 37.0 42 11.2 29.0 11.48 477836 0.18 plain
+    rock 0 -1 -44 20 48 22 5F7F4A table 0.4 rough 1.6 seed 11
+    rock 5 -1 -16 23 73 25 557440 table 0.42 rough 1.5 seed 13
+    cliff 13.5 -1 -18 6 52 13 8A8F86 rough 1.6 seed 14
+    rock -5 -1 13 22 50 24 4C6E3A table 0.3 rough 1.8 top 668A4E seed 15
+    rock 4 -1 42 21 62 23 5F7F4A table 0.45 rough 1.6 seed 16
+    blob 3 71 -15 4.5 3.15 4.73 527E36 0.6 plain
+    blob 5.5 46 42 4 2.8 4.2 668A4E 0.6 plain
     blob -3.7 23.8 37.1 5.9 19.8 5.6 948F7C 0.35 plain
     blob -2.0 39.6 46.2 4.2 15.8 4.8 8A8674 0.35 plain
 
@@ -25,15 +18,11 @@ shape KARST_BANK_PAIR
     home place:GUILIN_CITY, LIUZHOU, NINH_BINH | 0.014 130 230 | water stand
     # One great cone and two lower ones.
     blob 0 -1 0 22 5 60 3C6A2E 0.2 plain
-    blob 0 24.6 -22 19.04 34.4 19.55 3E6E30 0.18 plain
-    blob 0 45.9 -22 13.6 36.1 13.94 477836 0.18 plain
-    blob 10.5 29.5 -16.1 7.1 24.6 6.8 948F7C 0.35 plain
-    blob -8.5 49.2 -27.1 5.1 19.7 5.8 8A8674 0.35 plain
-    blob 4 14.4 18 16.8 20.2 17.25 477836 0.18 plain
-    blob 4 26.9 18 12 21.1 12.3 386428 0.18 plain
-    blob -5.3 17.3 23.2 6.3 14.4 6.0 8A8674 0.35 plain
-    blob -3.5 28.8 13.5 4.5 11.5 5.1 9C9682 0.35 plain
-    blob -6 10.2 42 13.44 14.3 13.8 386428 0.18 plain
-    blob -6 19.0 42 9.6 15.0 9.84 3E6E30 0.18 plain
+    rock 0 -1 -22 27 82 29 5F7F4A table 0.42 rough 1.5 seed 21
+    cliff 10 -1 -24 7 58 16 8A8F86 rough 1.6 seed 22
+    rock -3 -1 -6 18 46 18 4C6E3A table 0.3 rough 1.8 seed 23
+    rock 4 -1 20 24 48 25 557440 table 0.35 rough 1.7 seed 24
+    rock -5 -1 43 19 33 20 5F7F4A table 0.25 rough 1.7 top 668A4E seed 26
+    blob -2 80 -20 5 3.5 5.25 527E36 0.6 plain
     blob -13.4 12.2 37.8 5.0 10.2 4.8 9C9682 0.35 plain
     blob -12.0 20.4 45.6 3.6 8.2 4.1 948F7C 0.35 plain

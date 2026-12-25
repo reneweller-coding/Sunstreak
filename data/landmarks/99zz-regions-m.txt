@@ -255,12 +255,12 @@ shape RG_ZWEGABIN
 shape RG_KYAUK_KALAT
     # Kyauk Ka Lat: a rock needle, thin at the foot and swollen at the head, with a golden pagoda on it, in a lotus lake.
     box 0 -1.4 0 16 1.5 16 4A7268 water
-    blob 0 1.5 0 6.5 4 6.5 6A6A60 0.5
-    blob 0.6 8 0 3.4 7 3.6 74726A 0.4
-    blob -0.3 15 0.4 4.2 6 4.4 6E6C64 0.5
-    blob 0.2 22 -0.2 6.2 5.5 6.4 76746A 0.55
-    blob -2.5 25 2.5 3.6 2.4 3.6 46723A 0.7 leafy
-    blob 3.0 19 -3 2.6 2.4 2.6 3E6A34 0.7 leafy
+    rock 0 -1 0 13 6 13 6A6A60 table 0.25 rough 1.6 seed 91
+    rock 0.3 2 0 7 19 7.4 74726A table 0.6 rough 1.5 top 46723A seed 92
+    rock 0 16 0 12.4 11.4 12.6 6E6C64 table 0.35 rough 1.5 top 46723A seed 93
+    blob -2.5 24 3.6 2.8 1.96 2.94 46723A 0.6 plain
+    blob 3.4 19 -3 2 1.4 2.1 3E6A34 0.6 plain
+    blob 3.2 5 3 2.2 1.54 2.31 3E6A34 0.6 plain
     cyl 0 26.5 0 3.2 2.8 1.6 10 ECE8DC
     cyl 0 28.1 0 2.3 0.7 4.2 10 E0B030 shiny
     spire 0 32.3 0 0.7 3.6 8 E8C040 shiny

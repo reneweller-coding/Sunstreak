@@ -4822,11 +4822,7 @@ shape FL_GWL_LASHKAR
 
 shape FL_GWL_MANSINGH
     # Gwalior Fort: the Man Mandir palace front on its rock: a high sandstone wall with round towers crowned by ribbed cupolas and bands of blue and yellow tile work.
-    blob -4 4 -24 11 9 14 A87C54 0.4 plain
-    blob -4 4 0 12 10 18 A87C54 0.4 plain
-    blob -4 4 24 11 9 14 A87C54 0.4 plain
-    blob 4 1 -12 6 4 9 A87C54 0.4 plain
-    blob 4 1 14 6 4 9 A87C54 0.4 plain
+    cliff -3 -1 0 16 14.6 94 A87C54 strata 3 c2 96704A rough 1.7 seed 361
     box -3 21 0 5 9 30 C89A6C
     box 2.08 19 0 0.1 0.45 30 2A7AB8
     box 2.2 19 -29 0.05 0.28 0.45 E8B828
