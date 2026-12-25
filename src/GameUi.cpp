@@ -1527,7 +1527,13 @@ void Game::draw()
         m_viewerYaw = 0.9f;
         if ( ++m_tourShots >= m_options.m_shapeTour ) m_quit = true;
     }
-    if ( lastFrame )
+    if ( lastFrame && !m_options.m_placeTour.empty() )
+    {
+        saveScreen( m_options.m_screenshot + m_tourName + ".png" );
+        m_tourOn = ++m_tourStop < m_options.m_placeTour.size();
+        m_quit = !m_tourOn;
+    }
+    else if ( lastFrame )
     {
         if ( !m_options.m_screenshot.empty() ) saveScreen( m_options.m_screenshot );
         m_quit = true;

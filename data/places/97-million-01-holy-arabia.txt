@@ -25,7 +25,7 @@ place MECCA | MECCA | SAUDI ARABIA | DESERT | MECCA
     c 4E3E36
     p DATE_PALM 0.025 3 12
     landmark FL_MC_CLOCK 52 80
-    once 11
+    once 7
     landmark FL_MC_ROCKS 70 130
     once 16
     landmark FL_MC_MINARETS 36 60

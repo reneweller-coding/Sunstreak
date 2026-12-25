@@ -173,12 +173,13 @@ void boundChunk( BakedChunk &c );
  * @param[in]  seed   the track's seed
  * @param[in]  rule   the rule's index in its biome
  * @param[in]  k      which of the rule's spots
+ * @param[in]  of     how many spots the rule has (PropRule::m_perStage)
  * @param[in]  stage     the stage
  * @param[in]  segments  how many segments the stage has
  * @param[out] right     whether it stands on the right (before the water decides)
  * @return the segment within the stage
  */
-long landmarkSpot( uint64_t seed, size_t rule, int k, long stage, long segments, bool &right );
+long landmarkSpot( uint64_t seed, size_t rule, int k, int of, long stage, long segments, bool &right );
 
 /**
  * @brief Whether a segment lies in a village: one stretch of 250 to 550 m in roughly every other 800 m of the country.

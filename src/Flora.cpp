@@ -453,7 +453,7 @@ bool floraBlooms( const FloraSpecies &species, int month, const BiomeDef &place 
 bool floraWhiteGround( const BiomeDef &place )
 {
     const Color c = place.m_surface.m_groundA;
-    return c.r > 190 && c.g > 195 && c.b > 200;
+    return c.r > 180 && c.g > 195 && c.b > 200;
 }
 
 void floraColours( const FloraSpecies &species, int month, const BiomeDef &place, SeasonLook &look, float pick, Color keys[3] )

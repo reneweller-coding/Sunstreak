@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace sunstreak
 {
@@ -123,7 +124,16 @@ struct LaunchOptions
     int         m_shapeTour =
         0;   ///< testing: the viewer saves this many models from there on, one picture each, named after them after the --screenshot prefix
     float m_season = -1.0f;   ///< testing: the time of year (0: 1 January), -1 today's
+    std::vector<std::string> m_placeTour;   ///< testing (--place-tour): NAME|PLACE|METRES|FIND of each picture of one run
 };
+
+/**
+ * @brief Sets the options to one stop of --place-tour.
+ * @param[in,out] o      the options (start place, distance and find are set)
+ * @param[in]     index  which stop
+ * @return the picture's name
+ */
+std::string tourStop( LaunchOptions &o, size_t index );
 
 /**
  * @brief The folder for settings and records (created on first use).

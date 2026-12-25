@@ -188,6 +188,11 @@ void Game::init()
     }
     else if ( m_options.m_skipMenu )
     {
+        if ( !m_options.m_placeTour.empty() )
+        {
+            m_tourName = tourStop( m_options, 0 );
+            m_tourSeconds = m_options.m_quitAfter;
+        }
         TrackSetup endless;
         endless.m_seed = m_options.m_seed ? ( ( m_options.m_seed & 0x1FFFFFFFull ) | 1ull ) : randomSeed();
         endless.m_params = endlessParams();
@@ -1451,7 +1456,7 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             if ( def.m_props[r].m_perStage > 0 && skip-- == 0 )
             {
                 bool       right = false;
-                const long local = landmarkSpot( setup.m_seed, r, 0, 0, probe.stageSegments( 0 ), right );
+                const long local = landmarkSpot( setup.m_seed, r, 0, def.m_props[r].m_perStage, 0, probe.stageSegments( 0 ), right );
                 startS = std::max( params.m_startLine - 9.0,
                                    static_cast<double>( local ) * SegmentLength - 260.0 - def.m_props[r].m_farthest );
                 break;
@@ -1471,7 +1476,7 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
                  landmarkName( pr.m_variant ) != m_options.m_findName )
                 continue;
             bool       right = false;
-            const long local = landmarkSpot( setup.m_seed, r, 0, 0, probe.stageSegments( 0 ), right );
+            const long local = landmarkSpot( setup.m_seed, r, 0, pr.m_perStage, 0, probe.stageSegments( 0 ), right );
             startS = std::max( params.m_startLine - 9.0, static_cast<double>( local ) * SegmentLength -
                                                              static_cast<double>( m_options.m_findBefore ) );
             foundMark = true;
@@ -1708,7 +1713,7 @@ void Game::progress( double ds )
             for ( int k = 0; k < pr.m_perStage; ++k )
             {
                 bool       right = false;
-                const long local = landmarkSpot( m_track->seed(), r, k, stage, m_track->stageSegments( stage ), right );
+                const long local = landmarkSpot( m_track->seed(), r, k, pr.m_perStage, stage, m_track->stageSegments( stage ), right );
                 const double ahead =
                     static_cast<double>( m_track->stageSegment( stage ) + local ) * SegmentLength - m_car.m_s;
                 // In view a little to the side: about as far ahead as twice its distance from the road.
@@ -1780,7 +1785,7 @@ void Game::progress( double ds )
                 const PropRule &pr = def.m_props[r];
                 const double    spot =
                     static_cast<double>( m_track->stageSegment( stage ) +
-                                         landmarkSpot( m_seed, r, 0, stage, m_track->stageSegments( stage ), right ) ) *
+                                         landmarkSpot( m_seed, r, 0, pr.m_perStage, stage, m_track->stageSegments( stage ), right ) ) *
                     SegmentLength;
                 at = spot - ( ( pr.m_nearest + pr.m_farthest ) * 0.75 + 40.0 );
                 break;
@@ -1801,6 +1806,13 @@ void Game::frame( float dt )
     m_dt = dt;
     m_time += dt;
     m_stateTime += dt;
+    if ( m_tourOn )
+    {   // Testing (--place-tour): the next place, in the same run of the program.
+        m_tourOn = false;
+        m_tourName = tourStop( m_options, m_tourStop );
+        m_options.m_quitAfter = m_time + m_tourSeconds;
+        startTrack( TrackSetup( m_setup ), ModeE::ENDLESS );
+    }
     m_input.update();
     if ( m_options.m_lookBack ) m_input.m_lookBack = true;
     if ( m_input.m_fullscreen ) toggleFullscreen();

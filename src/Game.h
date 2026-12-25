@@ -965,6 +965,10 @@ private:
     float                     m_viewerZoom = 1.0f;      ///< and how near
     int                       m_tourShots = 0;          ///< testing (--shape-tour): pictures saved so far
     int                       m_tourFrames = 0;         ///< frames the current model has stood
+    size_t                    m_tourStop = 0;           ///< testing (--place-tour): the stop being shown
+    bool                      m_tourOn = false;         ///< its picture is taken: on to the next
+    std::string               m_tourName;               ///< its picture's name
+    float                     m_tourSeconds = 0.0f;     ///< how long each stop lasts (--quit-after)
     StateE                    m_viewerReturn = StateE::TITLE;   ///< where it goes back to
     Crossing                  m_crossing;                       ///< the ferry or car train the car is aboard
     Environment               m_crossEnvA{};                    ///< the light at the quay

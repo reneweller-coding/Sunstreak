@@ -805,12 +805,17 @@ float World::plainHeight( const Track &track, long index, float lateral, const T
     return h;
 }
 
-long landmarkSpot( uint64_t seed, size_t rule, int k, long stage, long segments, bool &right )
+long landmarkSpot( uint64_t seed, size_t rule, int k, int of, long stage, long segments, bool &right )
 {
     const uint64_t h =
         hash64( seed ^ ( rule * 131 + static_cast<uint64_t>( k ) * 977 + static_cast<uint64_t>( stage ) * 7919 ) );
     right = ( ( h >> 20 ) & 1u ) != 0;
-    return 60 + static_cast<long>( h % static_cast<uint64_t>( std::max( 1L, segments - 120 ) ) );
+    // The same building at even distances, so that nobody sees it twice at a time; the stage's landmarks are shifted
+    // against one another by the golden section, which keeps any number of them apart.
+    const double first = static_cast<double>( hashFloat( seed ^ 0x51EDull, static_cast<uint64_t>( stage ) ) );
+    const double shift = first + 0.6180339887 * static_cast<double>( rule );
+    const double at = ( static_cast<double>( k ) + shift - std::floor( shift ) ) / static_cast<double>( std::max( 1, of ) );
+    return 60 + static_cast<long>( at * static_cast<double>( std::max( 1L, segments - 120 ) ) );
 }
 
 namespace
@@ -3513,7 +3518,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     for ( int k = 0; k < lm.m_perStage; ++k )
                     {
                         bool       right = false;
-                        const long where = landmarkSpot( seed, q, k, stage, track.stageSegments( static_cast<int>( stage ) ), right );
+                        const long where = landmarkSpot( seed, q, k, lm.m_perStage, stage, track.stageSegments( static_cast<int>( stage ) ), right );
                         const long before = where - ( local + jn - j );   // segments still to go to it
                         if ( before > 47 || before < -12 ) continue;
                         const bool wetL = A.m_terrain.m_waterLeft > 0.5f, wetR = A.m_terrain.m_waterRight > 0.5f;
@@ -5096,7 +5101,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     {
                         bool       right = false;
                         const long where =
-                            landmarkSpot( seed, r, k, stage, track.stageSegments( static_cast<int>( stage ) ), right );
+                            landmarkSpot( seed, r, k, pr.m_perStage, stage, track.stageSegments( static_cast<int>( stage ) ), right );
                         // On the dry side, or on the water for a monument that stands in it.
                         const bool wetL = A.m_terrain.m_waterLeft > 0.5f, wetR = A.m_terrain.m_waterRight > 0.5f;
                         if ( ( right ? wetR : wetL ) != pr.m_onWater && ( right ? wetL : wetR ) == pr.m_onWater )

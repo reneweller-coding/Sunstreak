@@ -566,6 +566,9 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --shape NAME                  the landmark the viewer opens on (with --screen country: the country)
     --shape-tour N                with --screen viewer: photograph N models from there on, one picture each, saved
                                   as the --screenshot prefix followed by the model's name
+    --place-tour LIST             testing: with --play, one picture each of NAME|PLACE|METRES|FIND;... (FIND: a word of
+                                  --find, or nothing) after --quit-after seconds, saved as the --screenshot prefix
+                                  followed by NAME
     --model-sheet NAME            testing: a sheet of models up close instead of the game: cars, bodies, bikes,
                                   drives1.., traffic1|2, police, scooters, trucks, people1..3, heads, seated, hitch,
                                   scenes1.., regions1..4, towns1.., roadside1.., boats1.., trains, animals1..,

@@ -24,6 +24,47 @@ namespace
 {
 
 /**
+ * @brief Sets where the run starts: shortly before the first of something (the words of --find).
+ * @param[in,out] o     the options
+ * @param[in]     what  the word
+ */
+void setFind( LaunchOptions &o, std::string what )
+{
+    if ( what.rfind( "mark:", 0 ) == 0 )
+    {
+        // mark:NAME or mark:NAME:METRES: that far before the landmark of this name
+        o.m_findName = what.substr( 5 );
+        if ( const size_t colon = o.m_findName.find( ':' ); colon != std::string::npos )
+        {
+            o.m_findBefore = static_cast<float>( std::atof( o.m_findName.c_str() + colon + 1 ) );
+            o.m_findName.resize( colon );
+        }
+        what = "mark";
+    }
+    o.m_find = what == "tunnel"       ? 1
+               : what == "bridge"     ? 2
+               : what == "landmark"   ? 3
+               : what == "landmark2"  ? 4
+               : what == "fork"       ? 5
+               : what == "sea"        ? 6
+               : what == "seain"      ? 7
+               : what == "seaout"     ? 8
+               : what == "ferry"      ? 9
+               : what == "jump"       ? 10
+               : what == "hitchhiker" ? 11
+               : what == "hero"       ? 12
+               : what == "train"      ? 13
+               : what == "sky"        ? 14
+               : what == "summit"     ? 15
+               : what == "hump"       ? 16
+               : what == "gallery"    ? 17
+               : what == "runway"     ? 18
+               : what == "village"    ? 19
+               : what == "mark"       ? 20
+                                      : 0;
+}
+
+/**
  * @brief An environment variable or an empty string.
  * @param[in] name  the variable
  * @return its value
@@ -293,40 +334,12 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             if ( o.m_soundTest != "list" ) o.m_soundTestFile = next();
         }
         else if ( a == "--find" )
-        {
-            std::string what = next();
-            if ( what.rfind( "mark:", 0 ) == 0 )
-            {
-                // mark:NAME or mark:NAME:METRES: that far before the landmark of this name
-                o.m_findName = what.substr( 5 );
-                if ( const size_t colon = o.m_findName.find( ':' ); colon != std::string::npos )
-                {
-                    o.m_findBefore = static_cast<float>( std::atof( o.m_findName.c_str() + colon + 1 ) );
-                    o.m_findName.resize( colon );
-                }
-                what = "mark";
-            }
-            o.m_find = what == "tunnel"       ? 1
-                       : what == "bridge"     ? 2
-                       : what == "landmark"   ? 3
-                       : what == "landmark2"  ? 4
-                       : what == "fork"       ? 5
-                       : what == "sea"        ? 6
-                       : what == "seain"      ? 7
-                       : what == "seaout"     ? 8
-                       : what == "ferry"      ? 9
-                       : what == "jump"       ? 10
-                       : what == "hitchhiker" ? 11
-                       : what == "hero"       ? 12
-                       : what == "train"      ? 13
-                       : what == "sky"        ? 14
-                       : what == "summit"     ? 15
-                       : what == "hump"       ? 16
-                       : what == "gallery"    ? 17
-                       : what == "runway"     ? 18
-                       : what == "village"    ? 19
-                       : what == "mark"       ? 20
-                                              : 0;
+            setFind( o, next() );
+        else if ( a == "--place-tour" )
+        {   // NAME|PLACE|METRES|FIND;...: one picture of each, all in one run of the game
+            std::istringstream list( next() );
+            for ( std::string one; std::getline( list, one, ';' ); )
+                if ( !one.empty() ) o.m_placeTour.push_back( one );
         }
         else if ( a == "--camera" )
             o.m_camera = std::clamp( std::atoi( next().c_str() ), 0, 4 );
@@ -381,6 +394,21 @@ LaunchOptions parseCommandLine( int argc, char **argv )
             o.m_unknown = a;
     }
     return o;
+}
+
+std::string tourStop( LaunchOptions &o, size_t index )
+{
+    std::istringstream job( o.m_placeTour[index] );
+    std::string        name, place, metres, find;
+    std::getline( job, name, '|' );
+    std::getline( job, place, '|' );
+    std::getline( job, metres, '|' );
+    std::getline( job, find, '|' );
+    o.m_startBiome = biomeId( place );
+    o.m_startDistance = static_cast<float>( std::atof( metres.c_str() ) );
+    o.m_find = 0;
+    if ( !find.empty() ) setFind( o, find );
+    return name;
 }
 
 bool runningOnSteamDeck()
