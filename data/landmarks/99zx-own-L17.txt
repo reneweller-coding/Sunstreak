@@ -1780,8 +1780,9 @@ shape OW_UR_GEM_STALL
 
 shape OW_BK_SHIHAN
     # A shihan like Toratau: a lone steep cone of ancient reef limestone standing straight out of the steppe.
-    rock 0 -2 0 62 45 78 8E945C top B6AE98 table -1 rough 1.2 seed 52
-    rock -2 14 -6 34 32 40 A8A088 top C4BCA6 table -1 rough 1.6 seed 53
+    rock 0 -2 0 66 43 84 8E945C table -0.65 rough 1.1 seed 52
+    rock 1.5 21 -2 30 23 37 B4AC96 top C4BCA6 table -0.5 rough 1.4 seed 53
+    rock 12 9 12 16 14 18 A8A088 table -0.3 rough 1.6 seed 55
     rock 14 -1 24 14 9 16 7A9040 table 0.3 seed 54
 
 shape OW_BK_BORT_TREE

@@ -60,7 +60,7 @@ shape CERRO_DE_LA_SILLA
     rock 0 0 0 300 104 420 56643C table -0.15 rough 1.3 seed 11
     rock -4 0 -112 320 216 340 666A50 table -0.6 rough 1.5 seed 3
     rock 0 0 118 300 170 320 6A6C52 table -0.55 rough 1.5 seed 5
-    rock 40 0 -20 260 70 520 4E6238 table -0.2 rough 1.2 seed 7
+    rock 34 0 4 290 74 690 4E6238 table -0.4 rough 0.9 seed 7
 
 shape EL_ARCO
     # Land's End at Cabo San Lucas: the rock arch in the sea.
