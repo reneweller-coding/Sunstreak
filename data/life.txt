@@ -140,6 +140,8 @@ cotton_picking | region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/OKLAHOMA, 
 cotton_picking | country:AUSTRALIA, country:BRAZIL, country:MALI, country:BURKINA FASO | field | autumn | 0.05 | below=1500
 
 # --- Who rides along the verge ---
+riders | place:JAFFNA | field | any | 0.7 | option=bicycle
+riders | place:TERAI | field | any | 0.6 | option=rickshaw
 riders | country:NETHERLANDS, country:DENMARK | field | any | 1.0 | option=bicycle
 riders | country:GERMANY, country:BELGIUM, country:SWEDEN, country:FINLAND, country:SWITZERLAND, country:AUSTRIA | field | any | 0.5 | option=bicycle
 riders | country:CHINA, country:VIETNAM, country:TAIWAN | field | any | 0.8 | option=bicycle
@@ -190,3 +192,23 @@ paddy | place:INNER_NIGER_DELTA, NIGER_RIVER | field | summer,autumn | 0.07
 cotton_picking | place:SIKASSO, MAYO_KEBBI | field | any | 0.07
 cane_cutting | place:BANFORA | field | any | 0.09
 shepherd | place:DOGON, AIR_MOUNTAINS, GUERA | field | any | 0.05 | animal=goat
+# --- Regions K
+shepherd | place:WAKHAN, place:MONGOLIAN_ALTAI | field | any | 0.1 | animal=goat
+shepherd | place:KYZYLKUM | field | any | 0.1 | animal=camel
+shepherd | place:SONG_KUL | field | warm | 0.12 | animal=horse
+shepherd | place:FANN_MOUNTAINS | field | any | 0.1 | animal=goat
+cotton_picking | place:FERGANA | field | autumn | 0.15
+hay_making | place:KAZAKH_ALTAI | field | summer | 0.15
+anglers | place:ISSYK_KUL, place:KHOVSGOL | water | any | 0.08
+bathing | place:ISSYK_KUL | water | summer | 0.04
+chickens | place:FERGANA, place:ISSYK_KUL, place:KAZAKH_ALTAI | village | any | 0.06
+
+# --- Regions L
+paddy | place:TERAI, place:SINDH | field | any | 0.16
+paddy | place:SWAT, place:ANNAPURNA | field | warm | 0.12
+cane_cutting | place:PAKISTANI_PUNJAB | field | autumn,winter | 0.12
+cotton_picking | place:SINDH | field | autumn | 0.12
+shepherd | place:BALOCHISTAN, place:THARPARKAR | field | any | 0.12 | animal=goat
+shepherd | place:MUSTANG | field | any | 0.1 | animal=goat
+washing | place:TERAI | water | any | 0.1 | fresh
+chickens | place:CHITTAGONG_HILLS, place:JAFFNA, place:TERAI | village | any | 0.06

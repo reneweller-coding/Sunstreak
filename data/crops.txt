@@ -148,14 +148,14 @@ rice seedlings | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice
 green rice | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice | 0.25
 golden rice | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice_gold | 0.18
 rice stubble | country:INDONESIA, MALAYSIA, SRI LANKA, EAST TIMOR | all | rice_stubble | 0.08
-rice seedlings | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN | 6-7 | rice_flooded | 0.45
-green rice | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN | 8-9 | rice | 0.45
-golden rice | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN | 10-11 | rice_gold | 0.40
+rice seedlings | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN, -place:MUSTANG, -place:THARPARKAR, -place:BALOCHISTAN | 6-7 | rice_flooded | 0.45
+green rice | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN, -place:MUSTANG, -place:THARPARKAR, -place:BALOCHISTAN | 8-9 | rice | 0.45
+golden rice | country:INDIA, BANGLADESH, NEPAL, BHUTAN, PAKISTAN, -place:MUSTANG, -place:THARPARKAR, -place:BALOCHISTAN | 10-11 | rice_gold | 0.40
 rice seedlings | region:INDIA/KERALA, TAMIL NADU, WEST BENGAL, ASSAM, ODISHA, TRIPURA | 1-2 | rice_flooded | 0.40
 green rice | region:INDIA/KERALA, TAMIL NADU, WEST BENGAL, ASSAM, ODISHA, TRIPURA | 3-4 | rice | 0.40
 rice seedlings | country:BANGLADESH | 1-2 | rice_flooded | 0.45
 green rice | country:BANGLADESH | 3-4 | rice | 0.45
-rice stubble | country:INDIA, BANGLADESH, NEPAL, BHUTAN | 12-5 | rice_stubble | 0.10
+rice stubble | country:INDIA, BANGLADESH, NEPAL, BHUTAN, -place:MUSTANG, -place:THARPARKAR, -place:BALOCHISTAN | 12-5 | rice_stubble | 0.10
 flooded paddies | region:ITALY/PIEDMONT, LOMBARDY | 4-5 | rice_flooded | 0.30
 green rice | region:ITALY/PIEDMONT, LOMBARDY | 6-8 | rice | 0.20
 flooded paddies | region:SPAIN/VALENCIA | 11-1 | rice_flooded | 0.20
@@ -792,3 +792,56 @@ sorghum | place:GUERA | 9-10 | sorghum | 0.30
 rice | place:MAYO_KEBBI | 7-9 | rice | 0.45
 ripe rice | place:MAYO_KEBBI | 10-11 | rice_gold | 0.45
 cotton | place:MAYO_KEBBI | 10-12 | cotton | 0.35
+# --- Regions K
+young barley | place:WAKHAN | 5-7 | wheat_green | 0.6
+ripe barley | place:WAKHAN | 8-9 | barley | 0.6
+peas and beans | place:WAKHAN | 6-8 | peas | 0.3
+barley stubble | place:WAKHAN | 10-11 | stubble | 0.6
+cotton in leaf | place:FERGANA | 5-8 | soya | 0.4
+cotton | place:FERGANA | 9-11 | cotton | 0.5
+apricot and apple orchards | place:FERGANA | all | orchard_green | 0.25
+table vines | place:FERGANA | 4-10 | vines | 0.15
+cotton | place:KARAKALPAKSTAN | 9-10 | cotton | 0.3
+flooded rice | place:KARAKALPAKSTAN | 5-6 | rice_flooded | 0.3
+rice | place:KARAKALPAKSTAN | 7-9 | rice | 0.3
+apricot orchard | place:ISSYK_KUL | all | orchard_green | 0.4
+walnut groves | place:ISSYK_KUL | 6-9 | walnuts | 0.15
+potatoes | place:ISSYK_KUL | 6-9 | potatoes | 0.2
+walnut groves | place:FANN_MOUNTAINS | 5-10 | walnuts | 0.3
+terraced wheat | place:FANN_MOUNTAINS | 6-8 | wheat | 0.4
+potatoes | place:FANN_MOUNTAINS | 6-9 | potatoes | 0.3
+meadow hay | place:KAZAKH_ALTAI | 5-7 | meadow | 0.6
+buckwheat in flower | place:KAZAKH_ALTAI | 7-8 | buckwheat | 0.3
+
+# --- Regions L
+maize | place:SWAT | 5-9 | maize | 0.4
+rice | place:SWAT | 6-8 | rice | 0.3
+ripe rice | place:SWAT | 9-10 | rice_gold | 0.3
+apple and persimmon orchards | place:SWAT | all | orchard_green | 0.2
+rice | place:SINDH | 7-9 | rice | 0.35
+flooded rice | place:SINDH | 6 | rice_flooded | 0.35
+cotton | place:SINDH | 8-10 | cotton | 0.3
+mango orchards | place:SINDH | all | mangoes | 0.2
+date gardens | place:SINDH | all | dates | 0.2
+sugar cane | place:PAKISTANI_PUNJAB | all | sugar_cane | 0.35
+fodder clover | place:PAKISTANI_PUNJAB | all | alfalfa | 0.2
+ripe wheat | place:PAKISTANI_PUNJAB | 3-4 | wheat | 0.5
+young rice | place:PAKISTANI_PUNJAB | 7-8 | rice | 0.3
+millet | place:THARPARKAR | 8-10 | millet | 0.7
+apple orchards | place:BALOCHISTAN | all | apples | 0.4
+cherry orchards | place:BALOCHISTAN | 4-6 | cherries | 0.2
+millet | place:ANNAPURNA | 7-10 | millet | 0.4
+rice | place:ANNAPURNA | 6-8 | rice | 0.35
+mustard | place:ANNAPURNA | 1-3 | rapeseed | 0.3
+rice | place:TERAI | 7-9 | rice | 0.8
+ripe rice | place:TERAI | 10-11 | rice_gold | 0.8
+mustard | place:TERAI | 12-2 | rapeseed | 0.4
+buckwheat | place:MUSTANG | 7-9 | buckwheat | 0.4
+barley | place:MUSTANG | 4-6 | wheat_green | 0.5
+apple orchards | place:MUSTANG | all | apples | 0.25
+onion beds | place:JAFFNA | all | onions | 0.4
+chillies | place:JAFFNA | all | chillies | 0.25
+tobacco | place:JAFFNA | 11-4 | tobacco | 0.25
+banana gardens | place:JAFFNA | all | bananas | 0.08
+pineapple slopes | place:CHITTAGONG_HILLS | all | pineapples | 0.4
+hill rice | place:CHITTAGONG_HILLS | 6-10 | rice_gold | 0.4

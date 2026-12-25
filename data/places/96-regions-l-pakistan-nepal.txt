@@ -1,108 +1,253 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-l.txt).
 
+# The Swat valley: a green river valley with terraces up both sides, dark deodar above, carved wooden houses.
 place SWAT | SWAT VALLEY | PAKISTAN | MORNING | KHYBER
     local سوات
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 588E3C 4C8236 6A9A44
+    verge 8A7450
+    water 3AA0B0
+    hills 34 18 10
+    ranges 4A6A58 E8EEF6 18
     drive 2 0.25 0.96 6
     bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    fields 0.55
+    p SPRUCE 0.1 30 180
+    c 2E5436
+    p POPLAR 0.05 5 40
+    c 5A8A36
+    p BROADLEAF 0.06 6 60 0.6 1.0
+    c 4E8A38
+    p HUT 0.03 8 70
+    p MOSQUE 0.002 25 80
+    p TERRACES 0.012 30 150
+    c 7AA04A 8A7A60
+    landmark RG_BUTKARA 60 90
+    landmark RG_SWAT_MOSQUE 20 50
+    once 3
+    landmark RG_TROUT_STAND 3 8
+    once 4
+    landmark SUSPENSION_FOOTBRIDGE 20 50
+    once 2
 
+# Sindh: the flat land of the lower Indus, date palms and mango gardens, rice and cotton, mud villages with wind catchers.
 place SINDH | SINDH | PAKISTAN | HAZE | LARKANA
     local سندھ
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 8A9A4C 7E8E44 A8986A
+    verge B4996E
+    water 8A9068
+    hills 1 0 0
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    fields 0.75
+    p DATE_PALM 0.09 5 90
+    p BROADLEAF 0.06 10 120 0.9 1.3
+    c 2E6A2A
+    p HUT 0.03 9 70
+    p MOSQUE 0.0015 30 100
+    landmark RG_MOENJODARO 80 130
+    landmark SUFI_SHRINE 25 60
+    once 3
+    landmark RG_BUFFALO_WALLOW 12 35
+    once 3
+    landmark RG_AJRAK_LINE 9 20
+    once 3
 
+# The canal colonies of Punjab: straight canals, lush green squares of cane and wheat, shisham trees, brick villages.
 place PAKISTANI_PUNJAB | CANAL COLONIES | PAKISTAN | HAZE | PUNJAB
     local پنجاب
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 5E9A38 528E32 74A844
+    verge A8906A
+    water 7A8A60
+    hills 0 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.15 0.0
+    fields 0.9
+    p BROADLEAF 0.14 5 14 0.9 1.3
+    c 4A7A30
+    p BROADLEAF 0.04 30 160
+    c 42702C
+    p EUCALYPTUS 0.03 8 80
+    p HUT 0.035 9 70
+    p MOSQUE 0.0015 30 100
+    scatter BRICK_KILN 0.0025 100 220
+    landmark RG_CANAL_BRIDGE 30 60
+    once 3
+    landmark BRICK_KILN 70 140
+    once 3
+    landmark RG_GUR_FURNACE 10 35
+    once 4
+    landmark TUBEWELL 10 40
+    once 4
 
+# The Thar: golden dunes with thorn scrub, round thatched chaunras, camels, peacocks, pink granite hills far off.
 place THARPARKAR | THARPARKAR | PAKISTAN | GOLDEN | SINDH
     local تھرپارکر
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land C4985A B88C50 CCA668
+    verge C8A066
+    hills 10 5 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    fields 0.2
+    p DUNE 0.008 50 220
+    c C4985A
+    p SHRUB 0.12 2 90 0.5 1.0
+    c 7E8044
+    p ACACIA 0.025 8 150 0.5 0.9
+    p HUT 0.03 9 80
+    landmark RG_KAROONJHAR 150 260
+    once 2
+    landmark RG_THAR_WELL 12 40
+    once 4
+    landmark RG_THORN_FENCE 9 20
+    once 4
+    landmark RG_CHAUNRA 12 35
+    once 4
 
+# Ziarat in Balochistan: stony tan mountains with the ancient juniper forest, flat mud houses, apple orchards.
 place BALOCHISTAN | BALOCHISTAN | PAKISTAN | GOLDEN | ZIARAT
     local بلوچستان
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land B09468 A4885E BCA274
+    verge 9C8660
+    hills 30 14 10
+    ranges 8A7058 B89C80 14
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
+    fields 0.2
+    p ROCK 0.09 3 80
+    c A89074
+    p SHRUB 0.07 2 60 0.4 0.7
     c 7E8452
-    p ROCK 0.06 3 80
+    p CYPRESS 0.09 7 140 0.45 0.9
+    c 35502E
+    p HUT 0.018 10 70
+    scatter RG_JUNIPER 0.1 4 150
+    landmark RG_ZIARAT_RESIDENCY 40 70
+    landmark RG_BALOCH_FLOCK 12 45
+    once 3
+    landmark RG_JUNIPER 10 25
+    once 4
+    landmark RG_APPLE_CRATES 3 8
+    once 3
 
+# Below Annapurna: steep terraced hillsides, stone villages with slate roofs, rhododendron, the Fishtail above it all.
 place ANNAPURNA | ANNAPURNA | NEPAL | ALPINE | GANDAKI
     local अन्नपूर्णा
-    land 6A9448 5E883E 8A8E50
+    land 5A8C40 4E8038 7C944A
+    verge 8A7458
     hills 40 18 12
+    ranges 46604E F4F8FC 20
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
     fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    p BROADLEAF 0.1 8 140
+    c 366A32
+    p FLOWER_BUSH 0.04 5 80
+    c C8283A
+    p TERRACES 0.022 20 150
+    c 8CA84A 8A7A60
+    p HUT 0.028 8 70
+    landmark RG_MACHAPUCHARE 260 340
+    landmark TREKKING_LODGE 14 35
+    once 3
+    landmark RG_CHAUTARI 5 12
+    once 4
+    landmark SUSPENSION_FOOTBRIDGE 25 60
+    once 2
 
+# The Terai at Janakpur: flat paddies to the horizon, mango and bamboo groves, ponds, painted mud houses.
 place TERAI | TERAI | NEPAL | HAZE | JANAKPUR
     local तराई
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 6EA23C 629636 86AE4C
+    verge B09472
+    water 5A8A68
+    hills 0 0 0
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
+    bends 0.3 0.25 0.05
     fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    p BAMBOO 0.045 8 80
+    p BANANA 0.04 5 40
+    p BROADLEAF 0.06 10 140 0.9 1.3
+    c 2E6A2E
+    p HUT 0.045 8 70
+    p TEMPLE_TOWER 0.0012 40 120
+    landmark RG_JANAKI_MANDIR 70 110
+    landmark RG_LOTUS_PONDSIDE 12 35
+    once 4
+    landmark RG_MITHILA_WALL 9 20
+    once 4
+    landmark NEPAL_PATI 8 20
+    once 2
 
+# Mustang: a dry wind-cut valley in the rain shadow, bare grey-ochre cliffs, white walled villages, chortens.
 place MUSTANG | MUSTANG | NEPAL | ALPINE | JOMSOM
     local मुस्ताङ
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land AE9474 A28868 B8A082
+    verge 9C8A70
+    water 6A8A90
+    hills 22 10 8
+    ranges 8A6E62 F4F8FC 22
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
+    bends 0.4 0.4 0.35
+    fields 0.15
     p ROCK 0.08 3 90
+    c 9A8470
+    p SHRUB 0.04 2 60 0.3 0.6
+    c 8A8660
+    p POPLAR 0.02 6 40 0.6 0.9
+    c 7A9A40
+    p HUT 0.022 9 60
+    p STUPA 0.003 12 60
+    landmark RG_MUSTANG_CLIFF 60 140
+    once 4
+    landmark RG_MUSTANG_CHORTENS 9 25
+    once 4
+    landmark MANI_WALL 8 18
+    once 2
+    landmark RG_MUSTANG_WALL 9 20
+    once 4
 
+# The Jaffna peninsula: flat red earth, palmyra palms, palm-leaf fences, onion and chilli gardens, temple towers.
 place JAFFNA | JAFFNA | SRI LANKA | TROPICAL | JAFFNA
     local யாழ்ப்பாணம்
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land A8603A 7E8E44 B46A40
+    verge A85430
+    water 3AA8B0
+    hills 0 0 0
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    fields 0.55
+    scatter RG_PALMYRA 0.16 4 160
+    p BROADLEAF 0.025 8 80
+    c 3E7A34
+    p HUT 0.035 9 60
+    landmark RG_NALLUR 60 90
+    landmark RG_WELL_SWEEP 12 35
+    once 4
+    landmark TAMIL_KOVIL 30 60
+    once 2
+    landmark RG_ONION_DRYING 8 16
+    once 4
 
+# The Chittagong Hill Tracts: low steep jungle hills in morning mist, bamboo houses on stilts, hill plots.
 place CHITTAGONG_HILLS | CHITTAGONG HILL TRACTS | BANGLADESH | MIST | BANDARBAN
     local পার্বত্য চট্টগ্রাম
+    fog 0.0009
     land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    verge A8603C
+    water 6A8A60
+    hills 26 14 8
     drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
+    bends 0.55 0.5 0.45
+    fields 0.15
+    p JUNGLE_TREE 0.26 9 150
+    p BAMBOO 0.08 5 80
     p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    p FERN 0.1 1 20
+    p HUT 0.022 8 60
+    landmark RG_BANDARBAN_TEMPLE 80 130
+    landmark RG_JHUM_PLOT 18 50
+    once 4
+    landmark RG_PINEAPPLE_SELLER 3 8
+    once 3
+    landmark RG_MACHANG 12 35
+    once 4

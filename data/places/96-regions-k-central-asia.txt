@@ -1,107 +1,267 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-k.txt).
 
+# The Wakhan: a bare grey-brown valley under snow peaks, small stony plots by the river, mud houses, yaks.
 place WAKHAN | WAKHAN CORRIDOR | AFGHANISTAN | ALPINE | BADAKHSHAN
     local واخان
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land A89A74 9C8E68 B2A27C
+    verge 8A8260
+    water 5A8A98
+    hills 16 4 3
+    ranges 6E6660 E8ECF4 26
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    fields 0.2
+    p GRASS_TUFT 0.12 1 40
+    c A89858
+    p ROCK 0.09 3 80
+    c 8A8276
+    p BOULDER 0.012 8 90
+    p POPLAR 0.02 8 60
+    c 7A9440
+    p HUT 0.025 8 70
+    p PEAK 0.006 260 500 1.4 2.2
+    c 6E6660 F0F4FA
+    landmark RG_PAMIR_SHRINE 40 70
+    once 3
+    landmark RG_QALA_PANJA 100 180
+    landmark RG_WAKHI_YAKS 12 40
+    once 4
+    landmark RG_WAKHI_HOUSE 14 35
+    once 3
 
+# The Fergana Valley: the garden of Uzbekistan, flat and green, cotton and orchards, mulberries and poplars along the fields.
 place FERGANA | FERGANA VALLEY | UZBEKISTAN | GOLDEN | FERGANA
-    land 82A44E 769844 94AC58
+    land 7A9E42 6E923C 9A9A58
+    verge B09A70
     hills 2 0 0
+    ranges 8A94A8 D8E0EC 6
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
     fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    p POPLAR 0.1 5 14
+    c 5E8A36
+    p BROADLEAF 0.07 8 90 0.6 0.9
+    c 4E8434
+    p BROADLEAF 0.03 30 180
+    c 4A7A30
+    p HUT 0.04 9 60
+    p MOSQUE 0.001 40 110
+    landmark RG_KHAN_PALACE 70 110
+    landmark RG_MULBERRY_ROW 9 16
+    once 4
+    landmark GRAPE_TRELLIS_LANE 10 30
+    once 3
+    landmark RG_RISHTAN_STAND 3 8
+    once 3
+    landmark COTTON_MODULES 14 45
+    once 2
 
+# The Kyzylkum: red-yellow sand, grey-green saxaul, karakul sheep and camels, a few low mud houses.
 place KYZYLKUM | KYZYLKUM | UZBEKISTAN | GOLDEN | NAVOIY
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land B8844E AC7A48 C49258
+    verge B89060
+    hills 9 3 3
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    fields 0
+    p SHRUB 0.16 2 90 0.5 1.1
+    c 7E8460
+    p SHRUB 0.06 4 60 0.3 0.6
+    c A09460
+    p DUNE 0.006 60 220
+    c B8844E
+    p HUT 0.006 12 90
+    landmark RG_RABATI_PORTAL 70 120
+    landmark RG_DESERT_WELL 12 40
+    once 4
+    landmark RG_KARAKUL_FLOCK 14 60
+    once 4
+    landmark CARAVANSERAI 80 140
 
+# Karakalpakstan at Moynaq: the dry bed of the Aral Sea, grey sand crusted with salt, low scrub, flat clay houses.
 place KARAKALPAKSTAN | KARAKALPAKSTAN | UZBEKISTAN | HAZE | MOYNAQ
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land B4AC98 A8A08C C4C0B0
+    verge BCB4A0
+    hills 3 1 0
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.25 0.2 0.1
+    fields 0.2
+    p SHRUB 0.12 2 90 0.3 0.8
+    c 8A845A
+    p REEDS 0.02 5 60
+    c B0A060
+    p HUT 0.015 10 70
+    scatter STRANDED_SHIPS 0.006 25 110
+    landmark RG_CHILPIK 140 220
+    landmark RG_ARAL_MEMORIAL 60 90
+    landmark STRANDED_SHIPS 25 90
+    once 4
+    landmark RG_SALT_BOAT 12 45
+    once 3
 
+# Song-Kul: a high lake pasture without a tree, short grass, yurts, horses, sheep and yaks.
 place SONG_KUL | SONG KUL | KYRGYZSTAN | ALPINE | NARYN
     local СОҢ-КӨЛ
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    sea 0 1 -5
+    fresh
+    water 2A6AA8
+    land 4C8A24 427A1E 5A922E
+    verge 6E6A3A
+    hills 9 3 2
+    ranges 6A7460 E8EEF6 16
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    fields 0
+    p GRASS_TUFT 0.35 1 60
+    c 8AA04A
+    p ROCK 0.012 4 80
+    p HUT 0.014 14 90
+    p HORSE 0.02 10 100
+    p SHEEP 0.03 12 110
+    landmark RG_YURT_CAMP 30 80
+    once 4
+    landmark HORSE_HERD 20 70
+    once 4
+    landmark RG_KUMIS_CHURN 3 8
+    once 3
+    landmark BALBALS 20 50
+    once 2
 
+# Issyk-Kul: the great blue lake, orchards and poplar rows, white cottages with blue shutters, red cliffs and snow behind.
 place ISSYK_KUL | ISSYK KUL | KYRGYZSTAN | MORNING | KARAKOL
     local ЫСЫК-КӨЛ
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
-    drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    sea 1 0 -3
+    fresh
+    water 1E6AB0
+    land 769A44 6A8E3C 98924E
+    verge A88E64
+    hills 10 3 2
+    ranges 5A6A78 F0F4FA 22
+    drive 2 0.25 0.96 6
+    bends 0.35 0.3 0.2
+    fields 0.55
+    p POPLAR 0.08 5 40
+    c 4E7E34
+    p BROADLEAF 0.08 7 100 0.5 0.8
+    c 5A8A34
+    p SPRUCE 0.02 60 220
+    p HOUSE 0.035 9 60
+    landmark RG_DUNGAN_MOSQUE 60 90
+    landmark RG_JETI_OGUZ 90 160
+    landmark RG_APRICOT_STAND 3 8
+    once 4
+    landmark HONEY_STAND 3 9
+    once 2
 
+# The Fann Mountains: steep bare slopes, green only along the water, juniper, stepped mud villages and walnut trees.
 place FANN_MOUNTAINS | FANN MOUNTAINS | TAJIKISTAN | ALPINE | PENJIKENT
     local КӮҲҲОИ ФОН
-    land 6A9C4C 5E9042 78A456
+    land 9C8E6A 8E825E A89A74
+    verge 8A7A58
+    water 1FA0A0
     hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    ranges 76706C E8ECF4 22
     drive 2 0.25 0.96 6
     bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    fields 0.3
+    p ROCK 0.07 4 70
+    c 8E8678
+    p CYPRESS 0.035 8 130 0.4 0.8
+    c 4A5E3A
+    p BROADLEAF 0.04 6 40
+    c 4A8434
+    p POPLAR 0.03 6 50
+    p HUT 0.025 8 60
+    p PEAK 0.006 250 450 1.3 2.0
+    c 76706C F0F4FA
+    landmark RG_FANN_AIVAN 40 80
+    once 3
+    landmark RG_APRICOT_TRAYS 10 30
+    once 4
+    landmark RG_FANN_HOUSE 12 35
+    once 4
 
+# The Kazakh Altai: larch and cedar forest over deep meadows, log villages, deer farms and beehives.
 place KAZAKH_ALTAI | KAZAKH ALTAI | KAZAKHSTAN | ALPINE | KATON-KARAGAY
     local ҚАЗАҚСТАН АЛТАЙЫ
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 5C9644 508A3A 6CA24C
+    verge 7A6A48
+    water 3A8AA8
+    hills 30 14 10
+    ranges 4E6458 E8F0F8 18
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.55 0.5 0.45
+    fields 0.25
+    p SPRUCE 0.12 10 160
+    c 2E5A34
+    p SPRUCE 0.1 12 180
+    c 6A9440
+    p BIRCH 0.03 6 70
+    p HOUSE 0.022 9 60
+    p PEAK 0.003 350 550 1.4 2.0
+    c 5A6A70 F4F8FC
+    landmark RG_MARAL_FARM 40 80
+    once 3
+    landmark RG_BEREL_KURGAN 60 110
+    once 2
+    landmark RG_HIVE_TRAILER 10 35
+    once 4
+    landmark RG_HAY_PALE 10 35
+    once 4
 
+# The Mongolian Altai of the Kazakhs: a brown high desert-steppe under glaciers, flat white winter houses and stone folds.
 place MONGOLIAN_ALTAI | MONGOLIAN ALTAI | MONGOLIA | ALPINE | BAYAN-OLGII
     local МОНГОЛ АЛТАЙ
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land A8905E 9C8456 B4A06C
+    verge 9A8864
+    hills 14 6 4
+    ranges 6A5A56 EEF2F8 24
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    fields 0
+    p GRASS_TUFT 0.18 1 70
+    c B4A060
+    p ROCK 0.08 3 90
+    c 7A6A60
+    p BOULDER 0.008 15 120
+    p HUT 0.012 12 90
+    p SHEEP 0.015 15 120
+    p PEAK 0.005 300 550 1.4 2.2
+    c 6A5A58 F4F8FC
+    landmark RG_KAZAKH_MAZAR 40 90
+    once 3
+    landmark EAGLE_HUNTER 8 25
+    once 2
+    landmark RG_STONE_FOLD 14 50
+    once 4
+    landmark DEER_STONES 20 60
+    once 2
 
+# Khovsgol: the clear northern lake in larch forest, log cabins with painted windows, patterned fences, horses and yaks.
 place KHOVSGOL | KHOVSGOL | MONGOLIA | MORNING | KHATGAL
     local ХӨВСГӨЛ
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    sea 0 1 -3
+    fresh
+    water 1490B4
+    land 6A8E44 5E823C 7C984E
+    verge 7A6A4A
+    hills 14 5 3
+    ranges 44606A C8D4E0 8
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.45 0.4 0.35
+    fields 0
+    p SPRUCE 0.14 8 170 0.8 1.3
+    c 7A9A3A
+    p SPRUCE 0.05 20 180
+    c 4E7A34
+    p GRASS_TUFT 0.15 1 40
+    p HOUSE 0.022 10 70
+    p YAK 0.01 12 90
+    p HORSE 0.012 12 90
+    landmark RG_SUKHBAATAR_SHIP 60 90
+    landmark RG_ORTZ 40 90
+    once 2
+    landmark OVOO_CAIRN 8 20
+    once 3
+    landmark RG_HASHAA 9 20
+    once 4
