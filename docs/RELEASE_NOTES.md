@@ -29,6 +29,8 @@ have, and the oldest places of the game have got as much of their own as the new
   La Paz have no snow by the road in their dry winter.
 - **Streets by day:** the light of the street lamps no longer whitens the road in daylight; it falls on it from dusk on.
 - **Place signs** in their own script for all new places that have one: 731 names.
+- **Less memory:** vehicles and trains are loaded only where they drive. In the places measured the game takes about a quarter
+  to two fifths less memory than 1.4.0, starts as fast and runs as fast.
 
 ## 1.4.0
 
