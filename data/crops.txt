@@ -1066,3 +1066,63 @@ bananas | place:COCKPIT_COUNTRY | all | bananas | 0.20
 cassava | place:MOSQUITO_COAST | all | cassava | 0.25
 rice | place:MOSQUITO_COAST | 7-11 | rice | 0.20
 bananas | place:MOSQUITO_COAST | all | bananas | 0.20
+
+# --- Regions W
+cattle pasture | place:COLOMBIAN_LLANOS | all | meadow | 0.65
+rice | place:COLOMBIAN_LLANOS | 4-7 | rice | 0.25
+ripe rice | place:COLOMBIAN_LLANOS | 8-10 | rice_gold | 0.25
+potatoes | place:BOYACA | all | potatoes | 0.35
+spring onions | place:BOYACA | all | onions | 0.25
+pasture | place:BOYACA | all | meadow | 0.30
+peas | place:BOYACA | 3-7 | peas | 0.10
+bananas | place:CHOCO | all | bananas | 0.45
+cassava | place:CHOCO | all | cassava | 0.30
+upland rice | place:CHOCO | 4-9 | rice | 0.20
+potatoes | place:VENEZUELAN_ANDES | all | potatoes | 0.30
+green wheat | place:VENEZUELAN_ANDES | 5-7 | wheat_green | 0.30
+ripe wheat | place:VENEZUELAN_ANDES | 8-10 | wheat | 0.30
+cabbages | place:VENEZUELAN_ANDES | all | cabbages | 0.15
+maize | place:ECUADOR_COAST | 2-6 | maize | 0.30
+bananas | place:ECUADOR_COAST | all | bananas | 0.30
+cocoa | place:ECUADOR_COAST | all | cocoa | 0.20
+rice | place:ECUADOR_COAST | 1-5 | rice | 0.20
+cocoa | place:ORIENTE | all | cocoa | 0.25
+cassava | place:ORIENTE | all | cassava | 0.20
+sugar cane | place:ORIENTE | all | sugar_cane | 0.25
+tea | place:ORIENTE | all | tea | 0.15
+bananas | place:PERUVIAN_AMAZON | all | bananas | 0.30
+cassava | place:PERUVIAN_AMAZON | all | cassava | 0.30
+maize | place:PERUVIAN_AMAZON | 9-1 | maize | 0.20
+
+# --- Regions X
+sugar cane | place:LA_LIBERTAD | all | sugar_cane | 0.45
+asparagus | place:LA_LIBERTAD | all | asparagus | 0.30
+maize | place:LA_LIBERTAD | 12-4 | maize | 0.20
+maize | place:AYACUCHO | 1-4 | maize | 0.35
+ripe maize | place:AYACUCHO | 5-6 | maize_dry | 0.35
+barley | place:AYACUCHO | 3-6 | barley | 0.25
+potatoes | place:AYACUCHO | 12-4 | potatoes | 0.20
+stubble | place:AYACUCHO | 6-11 | stubble | 0.35
+maize | place:CHIQUITOS | 1-4 | maize | 0.25
+cattle pasture | place:CHIQUITOS | all | meadow | 0.50
+cassava | place:CHIQUITOS | all | cassava | 0.15
+vineyard | place:TARIJA | 10-4 | vines | 0.50
+bare vineyard | place:TARIJA | 6-9 | vines_bare | 0.50
+maize | place:TARIJA | 1-4 | maize | 0.20
+soya | place:ITAPUA | 11-3 | soya | 0.45
+ripe soya | place:ITAPUA | 4 | soya_ripe | 0.45
+winter wheat | place:ITAPUA | 6-9 | wheat_green | 0.40
+yerba mate | place:ITAPUA | all | tea | 0.30
+cassava | place:ITAPUA | all | cassava | 0.10
+cattle pasture | place:TACUAREMBO | all | meadow | 0.80
+vineyard | place:CARMELO | 10-3 | vines | 0.55
+vineyard in autumn | place:CARMELO | 4-5 | vines_autumn | 0.55
+bare vineyard | place:CARMELO | 6-9 | vines_bare | 0.55
+pasture | place:CARMELO | all | meadow | 0.20
+vineyard | place:COLCHAGUA | 10-3 | vines | 0.70
+vineyard in autumn | place:COLCHAGUA | 4-5 | vines_autumn | 0.70
+bare vineyard | place:COLCHAGUA | 6-9 | vines_bare | 0.70
+wheat | place:ARAUCANIA | 12-1 | wheat | 0.30
+green wheat | place:ARAUCANIA | 9-11 | wheat_green | 0.30
+oats | place:ARAUCANIA | 12-1 | oats | 0.20
+pasture | place:ARAUCANIA | all | meadow | 0.45

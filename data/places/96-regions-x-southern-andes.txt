@@ -2,97 +2,244 @@
 
 place LA_LIBERTAD | MOCHE COAST | PERU | HAZE | LA LIBERTAD
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    land BE9E6A B29260 CAAC78
+    verge B89A6C
+    hills 7 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    fields 0.3 8A9A50 B4945C 6E8C42
+    p SHRUB 0.07 4 70 0.4 0.8
+    c 7A8450
+    p ROCK 0.03 5 90
+    p DUNE 0.006 50 180
+    p HUT 0.026 9 55
+    scatter RG_ALGARROBO 0.09 9 35
+    scatter RG_MUD_WALL 0.11 8 12
+    landmark RG_HUACA 60 140 1.25
+    once 3
+    landmark RG_REED_BOATS 8 18
+    once 4
+    landmark RG_QUINCHA_HOUSE 13 24
+    once 4
+    landmark RG_ALGARROBO 14 30
+    once 4
 
 place AYACUCHO | AYACUCHO | PERU | GOLDEN | AYACUCHO
-    land 6A9448 5E883E 8A8E50
+    land 9A8A52 8C7C48 A8965C
+    verge A07A54
     hills 40 18 12
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.5 A89456 8A7A48 96924E
+    p PRICKLY_PEAR 0.05 7 70
+    p EUCALYPTUS 0.035 10 140
+    p SHRUB 0.1 4 60 0.4 0.9
+    c 7A7A3E
+    p BOULDER 0.012 10 90
+    p ADOBE 0.018 10 55
+    p CHURCH 0.0012 30 120
+    scatter RG_MUD_WALL 0.11 8 14
+    scatter RG_TUNA 0.066 8 24
+    landmark RG_USHNU 45 80
+    landmark RG_AYACUCHO_HOUSE 14 26
+    once 4
+    landmark RG_MAIZE_BLANKET 8 13
+    once 4
+    landmark RG_WEAVER_STALL 7 9
+    once 3
 
 place CHIQUITOS | CHIQUITOS | BOLIVIA | GOLDEN | SANTA CRUZ
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land 8E9A48 829040 A0A254
+    verge B0502E
+    hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0.3 96A04C A89850 808E3E
+    p BROADLEAF 0.09 12 160
+    c 3E7034
+    p PALM 0.03 9 120
+    p GRASS_TUFT 0.2 2 50
+    c BCA858
+    p TERMITE_MOUND 0.012 7 60
+    p HUT 0.022 10 55
+    scatter RG_PLANK_CORRAL 0.088 8 13
+    scatter RG_TAJIBO 0.026 10 70
+    landmark RG_MISSION_CHURCH 25 60
+    once 2
+    landmark RG_CHIQUITOS_HOUSE 13 24
+    once 4
+    landmark RG_CARVER 8 13
+    once 4
+    landmark RG_TAJIBO 12 26
+    once 4
 
 place TARIJA | TARIJA | BOLIVIA | GOLDEN | TARIJA
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land B08A5A A47E50 A8965A
+    verge A86A44
+    hills 26 12 10
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
+    fields 0.45 A8885A 94905A B09462
+    p SHRUB 0.14 3 80 0.5 1
     c 7E8452
-    p ROCK 0.06 3 80
+    p ROCK 0.03 5 80
+    p COTTAGE 0.018 10 55
+    scatter RG_MOLLE 0.066 9 60
+    scatter RG_PARRAL 0.044 8 20
+    scatter RG_MUD_WALL 0.055 8 13
+    landmark RG_RED_GULLIES 35 70
+    once 4
+    landmark RG_PARRAL 9 18
+    once 4
+    landmark RG_TARIJA_HOUSE 14 28
+    once 4
+    landmark RG_MOLLE 10 20
+    once 3
 
 place ITAPUA | JESUIT MISSIONS | PARAGUAY | GOLDEN | ITAPUA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 5C9A40 68A248 A85030
+    verge B04A28
+    hills 16 6 4
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.5 66A042 A85A34 7AAA4A
+    p BROADLEAF 0.07 10 150
+    c 3E7A34
+    p PALM 0.02 10 120
+    p HUT 0.018 10 55
+    scatter RG_PLANK_CORRAL 0.055 9 14
+    scatter RG_TERERE 0.018 8 18
+    scatter RG_TAJIBO 0.018 12 70
+    landmark RG_MISSION_RUIN 25 60
+    once 2
+    landmark RG_YERBA_DRYER 18 34
+    once 3
+    landmark RG_ITAPUA_HOUSE 13 26
+    once 4
+    landmark RG_TERERE 8 14
+    once 4
 
 place TACUAREMBO | TACUAREMBO | URUGUAY | GOLDEN | TACUAREMBO
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 90A04C 849446 A8AC5A
+    verge 9A7A56
+    hills 9 3 1
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.3 0.25 0.15
+    fields 0.35 94A450 ACA85A 849646
+    p GRASS_TUFT 0.16 3 60
+    c B8AC60
+    p ROCK 0.012 8 90
+    p SHEEP 0.012 8 60
+    p COW 0.008 10 80
+    p HOUSE 0.001 30 120
+    scatter RG_POST_FENCE 0.2 8 8.6
+    scatter RG_EUCALYPT_STAND 0.035 14 50
+    scatter RG_GAUCHO 0.03 8 16
+    scatter RG_RANCH_CATTLE 0.04 9 24
+    scatter RG_WINDPUMP_RANCH 0.012 14 35
+    landmark RG_BATOVI 90 150
+    once 3
+    landmark RG_WINDPUMP_RANCH 18 40
+    once 4
+    landmark RG_GAUCHO_HOUSE 18 36
+    once 3
+    landmark RG_GAUCHO 9 20
+    once 4
 
 place CARMELO | CARMELO | URUGUAY | MORNING | COLONIA
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 8EA04C 829446 A8A660
+    verge A8805C
+    hills 12 4 3
+    water 7A6644
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
+    bends 0.45 0.4 0.3
+    fields 0.5 90A24E A89A5A 7C9244
+    p BROADLEAF 0.04 10 140
     c 5E8444
-    p OLIVE 0.06 5 90
+    p HOUSE 0.006 14 70
+    scatter RG_PLANE_AVENUE 0.055 8 9
+    scatter RG_VINE_ROSES 0.088 9 11
+    scatter RG_POST_FENCE 0.066 8 8.6
+    landmark RG_SWING_BRIDGE 30 60
+    landmark RG_STONE_CELLAR 18 32
+    once 3
+    landmark RG_OLD_KILN_RUIN 20 40
+    once 2
+    landmark RG_CARMELO_HOUSE 13 26
+    once 4
+    landmark RG_CHEESE_WINE_STAND 7 9
+    once 2
 
 place COLCHAGUA | COLCHAGUA | CHILE | GOLDEN | O'HIGGINS
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land A89A5C 9C8E52 8E9A50
+    verge B09266
+    hills 26 14 8
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    bends 0.45 0.4 0.3
+    fields 0.55 A8985A 8A9A4C B4A462
+    p BROADLEAF 0.03 12 140
+    c 4E7A38
+    p OLIVE 0.015 8 90
+    p ADOBE 0.014 10 55
+    scatter RG_POPLARS 0.062 9 60
+    scatter RG_VINE_ROSES 0.132 9 11
+    scatter RG_MUD_WALL 0.044 8 12
+    landmark RG_BODEGA 30 55
+    once 2
+    landmark RG_HACIENDA_HOUSE 15 30
+    once 4
+    landmark RG_POPLARS 12 22
+    once 4
+    landmark RG_OX_CART 8 13
+    once 3
 
 place ARAUCANIA | ARAUCANIA | CHILE | MORNING | VILLARRICA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E8E3C 5A9A44 44803A
+    verge 4A4038
+    hills 18 7 4
+    water 2A5A7A
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.4 5A9644 B0A45A 4A8438
+    p BROADLEAF 0.08 9 150
+    c 3A6E30
+    p SPRUCE 0.02 20 150
+    p SHEEP 0.008 9 60
+    p COTTAGE 0.018 10 55
+    scatter RG_ARAUCARIA 0.08 10 45
+    scatter RG_POST_FENCE 0.154 8 8.8
+    scatter RG_WOODPILE 0.018 9 18
+    landmark RG_VILLARRICA 140 180
+    landmark RG_SOUTH_LAKE 30 60
+    once 3
+    landmark RG_RUKA 22 40
+    once 2
+    landmark RG_ARAUCARIA 11 20
+    once 4
+    landmark RG_SHINGLE_HOUSE 13 26
+    once 4
 
 place TARAPACA | TARAPACA | CHILE | GOLDEN | IQUIQUE
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land B89468 AC8860 C4A278
+    verge B49268
+    hills 6 2 1
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
+    bends 0.25 0.2 0.2
     p ROCK 0.08 3 90
+    p HOUSE 0.001 30 120
+    scatter RG_SALT_CRUST 0.16 8 40
+    scatter RG_MUD_WALL 0.05 9 14
+    scatter RG_TAMARUGO 0.08 9 22
+    scatter RG_RUSTY_CART 0.035 8 16
+    scatter RG_TAMARUGO 0.048 9 90
+    scatter RG_POST_FENCE 0.026 9 10
+    landmark RG_ATACAMA_GIANT 80 180 1.4
+    once 3
+    landmark RG_NITRATE_WORKS 40 90
+    once 2
+    landmark RG_PAMPA_HOUSE 14 30
+    once 4
+    landmark RG_NITRATE_LOCO 11 20
+    once 2
+    landmark RG_TAMARUGO 10 20
+    once 4

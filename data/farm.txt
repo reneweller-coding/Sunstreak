@@ -314,3 +314,12 @@ HAY_STOOKS | place:OLTENIA | 7-9 | stubble, meadow, wheat | 0.25 | scatter
 
 # --- Regions V
 BALES_WHITE | place:SOUTH_GREENLAND | 7-5 | meadow | 0.35 | edge
+
+# --- Regions W
+HERD_WHITE_ZEBU | place:COLOMBIAN_LLANOS | all | meadow, stubble | 0.5 | scatter
+HERD_FRIESIAN | place:BOYACA | all | meadow | 0.3 | scatter
+
+# --- Regions X
+HERD_WHITE_ZEBU | place:CHIQUITOS | all | meadow | 0.4 | scatter
+HERD_HEREFORD | place:TACUAREMBO | all | meadow | 0.5 | scatter
+HERD_GOATS | place:AYACUCHO | all | any | 0.08 | scatter
