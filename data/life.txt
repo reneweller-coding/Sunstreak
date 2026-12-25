@@ -158,3 +158,12 @@ boat_launch | place:NIGER_DELTA, LAKE_TANA | water | any | 0.06
 paddy | place:LAKE_TANA | field | summer,autumn | 0.08
 cotton_picking | place:GEZIRA | field | any | 0.08
 shepherd | place:TIGRAY, OMO_VALLEY, KASSALA | field | any | 0.06 | animal=goat
+
+# --- Regions F
+anglers | place:INNER_NIGER_DELTA, NIGER_RIVER, BANC_D_ARGUIN | water | any | 0.08
+boat_launch | place:INNER_NIGER_DELTA, NIGER_RIVER, BANC_D_ARGUIN | water | any | 0.06
+washing | place:INNER_NIGER_DELTA, NIGER_RIVER | water | any | 0.05
+paddy | place:INNER_NIGER_DELTA, NIGER_RIVER | field | summer,autumn | 0.07
+cotton_picking | place:SIKASSO, MAYO_KEBBI | field | any | 0.07
+cane_cutting | place:BANFORA | field | any | 0.09
+shepherd | place:DOGON, AIR_MOUNTAINS, GUERA | field | any | 0.05 | animal=goat

@@ -267,3 +267,9 @@ frogs          | place:NIGER_DELTA, LAKE_TANA | lake,field | dusk,night | 0.6 | 
 tropical_birds | place:NIGER_DELTA, SIDAMA | village,field | dawn,day | 0.5 | 0.40 | 300
 desert_wind    | place:NUBIA | field | any | 0.3 | 0.40 | 300
 market         | place:HAUSALAND, OMO_VALLEY, KASSALA | village | day | 0.25 | 0.45 | 250
+
+# --- Regions F
+frogs          | place:INNER_NIGER_DELTA, NIGER_RIVER, MAYO_KEBBI | lake,field,village | dusk,night | 0.5 | 0.40 | 250
+desert_wind    | place:AIR_MOUNTAINS, BANC_D_ARGUIN | field | any | 0.3 | 0.45 | 300
+seagulls       | place:BANC_D_ARGUIN | coast | day,dawn | 0.6 | 0.45 | 250
+market         | place:NIGER_RIVER, SIKASSO, INNER_NIGER_DELTA | village | day | 0.25 | 0.45 | 250

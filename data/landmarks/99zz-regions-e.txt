@@ -102,7 +102,7 @@ shape RG_HAUSA_GRANARIES
     spire 0 1.9 -1.3 0.95 1.1 9 C8AA5C
 
 shape RG_DYE_PITS
-    home place:HAUSALAND | 0.0025 6 30 | country free
+    home place:HAUSALAND | 0.006 6 30 | country free
     # Indigo dye pits with their round rims, a dyer at work and blue cloth hung to dry.
     repeat 3 0 0 2.2
     cyl 0 0 -2.2 0.85 0.8 0.35 10 A89068
@@ -160,7 +160,7 @@ shape RG_EUPHORBIA_HEDGE
     tube 0 0.9 -2.4 0.3 1.9 -2.6 0.06 4 3E6A34
 
 shape RG_TIN_POND
-    home place:JOS_PLATEAU | 0.0025 25 110 | country free
+    home place:JOS_PLATEAU | 0.006 14 110 | country free
     # An old tin working: a still pond in the pit, the pale heaps of sand and gravel beside it.
     box 0 0.05 0 6 0.04 8 4A7A70 water
     blob -5.5 0.2 -5 3 1.6 3.5 C8B088 0.4 plain
@@ -169,7 +169,7 @@ shape RG_TIN_POND
     blob 5.5 0.1 -8 1.8 0.8 2.2 BCA07A 0.4 plain
 
 shape RG_POTATO_STALL
-    home place:JOS_PLATEAU | 0.004 2 9 | stand
+    home place:JOS_PLATEAU | 0.006 2 9 | stand
     # Potatoes and vegetables for sale: white sacks bulging at the top, baskets of cabbages and carrots, the seller.
     repeat 4 0 0 0.75
     cyl 0 0 -1.2 0.33 0.28 0.8 7 E4E0D4
@@ -226,6 +226,7 @@ shape RG_DELTA_CANOES
     person -1.4 0 0.4 0 bend man top sleeveless E8E0D0 bottom shorts 2A3A5A
 
 shape RG_DELTA_LANDING
+    home place:NIGER_DELTA | 0.006 2 30 | shore
     # A wooden landing stage with a roofed waiting shed and open outboard boats alongside, life jackets hung up.
     box 0 -1.5 0 2 1.5 7 5A5238
     box 6 0.02 0 4 0.02 12 4A5A40 water
@@ -248,7 +249,7 @@ shape RG_DELTA_LANDING
     person 2 0.98 4 90 walk man top shirt 3A8A5A bottom trousers 2A2A30 carry bag
 
 shape RG_PALM_OIL_PRESS
-    home place:NIGER_DELTA | 0.003 8 35 | country free
+    home place:NIGER_DELTA | 0.006 8 35 | country free
     # Red palm fruit in heaps and a drum on the fire under a little thatched shelter.
     repeat 2 0 0 2.8
     tube -1.2 0 -1.4 -1.2 2.2 -1.4 0.06 4 6A4A2E
@@ -297,7 +298,7 @@ shape RG_OMO_GRANARY
     person 1.6 0 1.2 -120 stand woman bottom skirt 6A3A22 top sleeveless 8A5A30 carry basket
 
 shape RG_THORN_KRAAL
-    home place:OMO_VALLEY | 0.004 9 60 | country free
+    home place:OMO_VALLEY | 0.006 9 60 | country free
     # A cattle kraal: a ring of cut thorn branches, a few humped cattle and goats inside, a herder with a stick.
     ring 22 4.6
     blob 0 0.5 0 0.45 0.65 0.75 7A6248 0.8 plain
@@ -363,21 +364,21 @@ shape RG_TIGRAY_CHURCH
 shape RG_GHERALTA_PINNACLE
     # The red sandstone of the Gheralta: sheer towers rising from a skirt of scree, high up a dark doorway cut
     # into the rock with a ledge before it.
-    box 0 -1.5 0 14 1.5 22 8A6A48
-    tbox 0 0 0 16 24 0 5 0 11 18 A08058 
-    tbox -1 5 -5 8 8 -1 26 -5 6.5 6 B06A40
-    tbox -1 26 -5 6.5 6 -1.5 34 -5 4 4.5 BC7648
-    tbox 0 5 6 7 5 0 22 6.5 5 4 A8623A
-    tbox 0 22 6.5 5 4 0 27 7 2.8 2.5 B87046
-    tbox -2 5 14 6 4 -2 17 14 4 3 B06A40
-    tbox 2 5 -15 6 4 2 14 -15 3.5 2.5 A8623A
-    tbox 6.2 5 -4 1.6 2 5.6 19 -4 1 1.4 B87046
-    box 6.0 16.5 0.5 1.4 0.2 1.6 9A5A36
+    box 0 -1.5 0 14 1.5 22 765B3D
+    tbox 0 0 0 16 24 0 5 0 11 18 896E4B 
+    tbox -1 5 -5 8 8 -1 26 -5 6.5 6 975B37
+    tbox -1 26 -5 6.5 6 -1.5 34 -5 4 4.5 A1653D
+    tbox 0 5 6 7 5 0 22 6.5 5 4 905431
+    tbox 0 22 6.5 5 4 0 27 7 2.8 2.5 9E603C
+    tbox -2 5 14 6 4 -2 17 14 4 3 975B37
+    tbox 2 5 -15 6 4 2 14 -15 3.5 2.5 905431
+    tbox 6.2 5 -4 1.6 2 5.6 19 -4 1 1.4 9E603C
+    box 6.0 16.5 0.5 1.4 0.2 1.6 844D2E
     box 6.55 17.4 0.5 0.3 0.75 0.45 241A12
     person 7.1 16.7 -0.5 0 stand man full robe F0ECE0 hat scarf F0ECE0
-    blob 11 3 -12 3 2.4 3.4 9A6A46 0.5
-    blob 12 3 9 2.5 2 2.8 A8764E 0.5
-    blob 13 1 0 1.8 1.4 2 9A6A46 0.5
+    blob 11 3 -12 3 2.4 3.4 845B3C 0.5
+    blob 12 3 9 2.5 2 2.8 906543 0.5
+    blob 13 1 0 1.8 1.4 2 845B3C 0.5
 
 shape RG_STONE_TERRACE
     home place:TIGRAY | 0.012 8 70 | country free
@@ -389,7 +390,7 @@ shape RG_STONE_TERRACE
     box -1.4 0.72 0 1.0 0.12 4.9 C0A850
 
 shape RG_SALT_CAMELS
-    home place:TIGRAY | 0.002 3 14 | country
+    home place:TIGRAY | 0.006 3 14 | country
     # A salt caravan on its way up to Mekele: camels in a line, grey slabs of salt roped to their flanks.
     repeat 3 0 0 3.2
     animal camel 0 0 -3.2 90 walk coat B89060
@@ -572,22 +573,22 @@ shape RG_NUBIAN_HOUSE
 shape RG_DEFFUFA
     # The Western Deffufa at Kerma: a massive block of mud brick some 18 m high and 50 m long, eaten by wind,
     # a stair cut into its side.
-    box 0 -1.5 0 13 1.5 25 9A7A50
-    tbox 0 0 0 12.5 25 0 7 0 11 23 B08A58
-    tbox -0.5 7 1 10 19 -0.8 13 1.5 8.5 16 B8925E
-    tbox -0.8 13 3 8 12 -1 18 4 6.5 9 A88250
-    tbox 0 7 -20 6 2.5 0 9.5 -20.5 4 1.5 A88250
-    box 11.6 3 -6 0.6 3 2.4 6A5034
+    box 0 -1.5 0 13 1.5 25 846844
+    tbox 0 0 0 12.5 25 0 7 0 11 23 97764B
+    tbox -0.5 7 1 10 19 -0.8 13 1.5 8.5 16 9E7D50
+    tbox -0.8 13 3 8 12 -1 18 4 6.5 9 906F44
+    tbox 0 7 -20 6 2.5 0 9.5 -20.5 4 1.5 906F44
+    box 11.6 3 -6 0.6 3 2.4 5B442C
     repeat 6 -0.5 1.1 0
-    box 12.2 0.8 2 0.8 0.2 1.6 C09A66
+    box 12.2 0.8 2 0.8 0.2 1.6 A58457
     repeat 5 0 0 7
-    box 11.9 4.5 -15 0.15 0.12 2.6 8A6A42
-    blob 12 1 14 2.5 1.6 4 B8925E 0.6 plain
-    blob 11 1 -23 3 2 3 A88250 0.6 plain
-    blob -3 18 8 3 1 4 B08A58 0.6 plain
+    box 11.9 4.5 -15 0.15 0.12 2.6 765B38
+    blob 12 1 14 2.5 1.6 4 9E7D50 0.6 plain
+    blob 11 1 -23 3 2 3 906F44 0.6 plain
+    blob -3 18 8 3 1 4 97764B 0.6 plain
 
 shape RG_PUMP_CANAL
-    home place:NUBIA | 0.0035 8 45 | country free
+    home place:NUBIA | 0.006 8 45 | country free
     # A diesel pump lifting the Nile into an earth channel between the plots, a farmer with his hoe.
     box 0 0.06 0 0.6 0.05 6 4A7A80 water
     mirrorx
@@ -599,7 +600,7 @@ shape RG_PUMP_CANAL
     person 1.6 0 1 -90 bend man full robe E8E4D8 hat turban F0ECE0
 
 shape RG_DATE_SACKS
-    home place:NUBIA | 0.003 2 10 | stand
+    home place:NUBIA | 0.006 2 10 | stand
     # Dates for sale under a palm-leaf shade: open sacks heaped brown and amber, the seller in white.
     repeat 2 0 0 2.4
     tube -0.7 0 -1.2 -0.7 2.2 -1.2 0.05 4 6A4A2E
@@ -641,25 +642,25 @@ shape RG_KASSALA_HOUSE
 
 shape RG_TAKA_PEAKS
     # The Taka mountains above Kassala: bare rounded towers of granite standing straight up out of the plain.
-    box 0 -1.5 0 16 1.5 45 9A805C
-    cyl 0 0 -8 13 10 30 10 A8825C
-    dome 0 30 -8 10 14 B08A62
-    cyl -3 0 12 11 8.5 22 10 9E7A58
-    dome -3 22 12 8.5 11 A8825C
-    cyl 2 0 26 8 5.5 36 9 B08A62
-    dome 2 36 26 5.5 9 B89268
-    cyl 4 0 -28 9 7.5 14 9 9E7A58
-    dome 4 14 -28 7.5 8 A8825C
-    cyl -4 0 -38 6 4 20 8 A8825C
-    dome -4 20 -38 4 6 B08A62
-    cyl 3 0 39 6 5 8 8 94745A
-    dome 3 8 39 5 5 9E7A58
-    blob 12 1 2 4 3 5 8A6E50 0.5
-    blob 11 1 -20 3 2.4 3.5 94745A 0.5
-    blob 12 1 18 3.5 2.6 4 8A6E50 0.5
+    box 0 -1.5 0 16 1.5 45 846E4F
+    cyl 0 0 -8 13 10 30 10 906F4F
+    dome 0 30 -8 10 14 977654
+    cyl -3 0 12 11 8.5 22 10 87684B
+    dome -3 22 12 8.5 11 906F4F
+    cyl 2 0 26 8 5.5 36 9 977654
+    dome 2 36 26 5.5 9 9E7D59
+    cyl 4 0 -28 9 7.5 14 9 87684B
+    dome 4 14 -28 7.5 8 906F4F
+    cyl -4 0 -38 6 4 20 8 906F4F
+    dome -4 20 -38 4 6 977654
+    cyl 3 0 39 6 5 8 8 7F634D
+    dome 3 8 39 5 5 87684B
+    blob 12 1 2 4 3 5 765E44 0.5
+    blob 11 1 -20 3 2.4 3.5 7F634D 0.5
+    blob 12 1 18 3.5 2.6 4 765E44 0.5
 
 shape RG_JEBENA_STALL
-    home place:KASSALA | 0.004 2 9 | stand
+    home place:KASSALA | 0.006 2 9 | stand
     # Coffee by the road: a low table with the round clay pots and little cups, stools, a woman pouring.
     repeat 2 0 0 2
     tube -0.8 0 -1 -0.8 2 -1 0.04 4 6A4A2E
@@ -674,7 +675,7 @@ shape RG_JEBENA_STALL
     person -0.45 0 0.3 0 sit woman full sari D8402A hat scarf D8402A seat 0.3
 
 shape RG_FRUIT_CART
-    home place:KASSALA | 0.004 1.5 8 | stand
+    home place:KASSALA | 0.006 1.5 8 | stand
     # A handcart of fruit from the gardens on the Gash: grapefruit, guavas and hands of bananas.
     box 0 0.75 0 0.55 0.07 1.3 2A6A9A
     wheel -0.65 0.35 0 0.35 2A2A2A
@@ -736,7 +737,7 @@ shape RG_GEZIRA_REGULATOR
     person 1 3.2 0.3 0 stand man full robe F0ECE0 hat turban F0ECE0
 
 shape RG_COTTON_SACKS
-    home place:GEZIRA | 0.004 4 25 | country free
+    home place:GEZIRA | 0.006 4 25 | country free
     # The picked cotton: fat sacks and a white heap on a cloth, a woman bringing more on her head.
     box 0 0.03 0 1.8 0.02 2.4 8A7A5A
     blob -0.4 0.35 -0.9 1 0.6 1 F4F2EA 0.4 plain

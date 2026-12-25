@@ -1075,3 +1075,8 @@ outfit region:ETHIOPIA/JINKA | traditional | 40 | m | sleeveless skirt | - | sti
 outfit region:ETHIOPIA/JINKA | traditional | 45 | f | sleeveless skirt | - | bundle:0.15 jar:0.08 basket:0.06 | top=8A5A30,6A3A22,A8763A bottom=6A3A22,7A4A2A accent=E8E4D8,D8402A
 outfit region:SUDAN/KASSALA | traditional | 60 | m | robe vest | turban:0.5 | stick:0.2 | top=F2F0E8,ECE8DC accent=1E1E22,3A3A44 head=F2F0E8,E8E4D8
 style region:ETHIOPIA/JINKA | f | braids:0.8
+
+# --- Regions F
+outfit region:NIGER/AGADEZ | traditional | 65 | m | widerobe | turban:1 | - | top=2A3A6A,1E2450,3A5A8A,E8E4D8,4A4A6A accent=8AA8C8,C8B890 head=1E2450,E8E4D8,2A2A2E,3A4A7A
+outfit region:NIGER/AGADEZ | traditional | 55 | f | longdress shawl | headscarf:0.9 | bag:0.08 jar:0.05 | top=1E2450,2A2A30,3A5A8A,8A3A5A accent=1E2450,2A2A30,6A2A4A head=1E2450,2A2A30
+outfit region:MAURITANIA/NOUADHIBOU | traditional | 60 | f | sari | headscarf:0.95 | - | top=2A3A7A,1E2450,3A8A8A,C85A6A,5A3A7A accent=E8E4D8 head=2A3A7A,1E2450,3A8A8A,5A3A7A

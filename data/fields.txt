@@ -222,3 +222,15 @@ place:SIDAMA                      | patchwork | 10-26   | 14-30   | 0.35 | fence
 place:NUBIA                       | oasis     | 20-50   | 20-50   | 0.35 | ditch
 place:KASSALA                     | oasis     | 30-70   | 30-70   | 0.35 | bund
 place:GEZIRA                      | giant     | 200-350 | 250-400 | 0.95 | ditch
+
+# --- Regions F
+place:DOGON                       | patchwork | 10-30   | 14-35   | 0.40 | wall
+place:INNER_NIGER_DELTA           | paddies   | 60-150  | 60-150  | 0.60 | bund
+place:SIKASSO                     | patchwork | 25-70   | 30-80   | 0.55 | trees
+place:MOSSI_PLATEAU               | patchwork | 25-60   | 30-70   | 0.50 | none
+place:BANFORA                     | giant     | 120-250 | 140-300 | 0.75 | track
+place:AIR_MOUNTAINS               | oasis     | 20-40   | 20-40   | 0.12 | fence
+place:NIGER_RIVER                 | paddies   | 20-45   | 20-45   | 0.50 | bund
+place:GUERA                       | patchwork | 30-70   | 40-80   | 0.40 | none
+place:MAYO_KEBBI                  | patchwork | 25-60   | 30-70   | 0.65 | bund
+wild | place:BANC_D_ARGUIN
