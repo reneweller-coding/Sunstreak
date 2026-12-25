@@ -2,83 +2,181 @@
 
 place ROSTOV_ON_DON | ROSTOV-ON-DON | RUSSIA | MORNING | SOUTHERN RUSSIA
     local Ростов-на-Дону
+    sea 0 1 -4
+    fresh
+    water 56707A
     town
-    land 7E9258 748850 88946A
+    land 8E9A58 80904E A0A068
+    hills 6 2 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E4CC9C 8A4A3A
     pastel
     p BROADLEAF 0.05 3 40
     c 5E9440
+    p POPLAR 0.03 4 45
+    p PANEL_BLOCK 0.03 30 140
+    scatter KVASS_BARREL 0.004 4 9
+    scatter WATERMELON_STALL 0.004 5 12
+    scatter BENCH_WOOD 0.006 2 6
+    scatter MARKET_STALL 0.004 4 10
+    landmark FL_RND_TRACTOR_THEATRE 40 70
+    once 5
+    landmark FL_RND_CATHEDRAL 30 55
+    once 5
+    landmark FL_RND_MARKET 16 26
+    once 4
 
 place KRASNOYARSK | KRASNOYARSK | RUSSIA | WINTER | SIBERIA
     local Красноярск
+    sea 0 1 -5
+    fresh
+    water 35566E
     town
-    land 7E9258 748850 88946A
+    land 547A46 486E3E 6A8456
+    ranges 2E4850 5C7884 7
+    hills 16 3 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C8A878 5A6468
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PINE 0.07 8 90
+    c 28503A
+    p SPRUCE 0.05 10 100
+    p BIRCH 0.02 4 40
+    p PANEL_BLOCK 0.03 30 140
+    scatter KVASS_BARREL 0.003 4 9
+    scatter DT_NSK_ICE_CREAM 0.004 3 8
+    scatter BENCH_WOOD 0.006 2 6
+    scatter MARKET_STALL 0.003 4 10
+    landmark FL_KJA_STOLBY_ROCKS 42 70
+    once 4
+    landmark FL_KJA_HILL_CHAPEL 40 70
+    once 4
+    landmark FL_KJA_RIVER_STATION 24 45
+    once 4
 
 place OMSK | OMSK | RUSSIA | HAZE | SIBERIA
     local Омск
+    sea 0 1 -4
+    fresh
+    water 5A6A66
     town
-    land 7E9258 748850 88946A
+    land 8C9A5C 7E8E50 A2A670
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8D4A8 6A7A6A
     pastel
-    p BROADLEAF 0.05 3 40
+    p BIRCH 0.04 4 50
+    p POPLAR 0.04 4 50
+    p BROADLEAF 0.02 3 30
     c 5E9440
+    p PANEL_BLOCK 0.035 30 140
+    scatter KVASS_BARREL 0.004 4 9
+    scatter DT_NSK_ICE_CREAM 0.003 3 8
+    scatter PLAZA_FOUNTAIN 0.003 8 16
+    scatter BENCH_WOOD 0.007 2 6
+    landmark FL_OMS_DRAMA_THEATRE 32 55
+    once 4
+    landmark FL_OMS_FIRE_TOWER 24 40
+    once 5
+    landmark FL_OMS_CATHEDRAL 34 60
+    once 5
 
 place VORONEZH | VORONEZH | RUSSIA | NOON | CENTRAL RUSSIA
     local Воронеж
+    sea 0 1 -4
+    fresh
+    water 466478
     town
-    land 7E9258 748850 88946A
+    land 628E46 58843F 86925C
+    hills 9 2 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E8D4A0 7A5A4A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 45
+    c 4E8438
+    p POPLAR 0.03 4 45
+    p PANEL_BLOCK 0.03 30 140
+    scatter KVASS_BARREL 0.004 4 9
+    scatter MARKET_STALL 0.003 4 10
+    scatter PLAZA_FOUNTAIN 0.003 8 16
+    scatter BENCH_WOOD 0.006 2 6
+    landmark FL_VOZ_RAILWAY_TOWER 45 70
+    once 5
+    landmark FL_VOZ_ADMIRALTY_CHURCH 20 40
+    once 4
+    landmark FL_VOZ_SAILING_SHIP 14 26
+    once 4
 
 place SHYMKENT | SHYMKENT | KAZAKHSTAN | DUSK | SHYMKENT
     local Шымкент
     town
-    land 7E9258 748850 88946A
+    land AC9C68 9C8C58 BCAC7C
+    peak massif 16 40 7 6C7898 F4F6FA 0.55
+    ranges 7A6A64 A4968C 3
+    hills 8 2 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c E0C8A0 3A88B8
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p POPLAR 0.07 4 40
+    c 6A9A40
+    p BROADLEAF 0.025 3 35
+    c 5E8A38
+    p SHRUB 0.02 3 30
+    scatter DT_CA_TAPCHAN 0.005 3 9
+    scatter DT_CA_SOMSA_TANDOOR 0.005 3 7
+    scatter MELON_PILE 0.005 4 10
+    scatter SPICE_CONES 0.004 3 8
+    landmark FL_CIT_CITADEL_GATE 40 70
+    once 4
+    landmark FL_CIT_SPICE_BAZAAR 18 32
+    once 4
+    landmark FL_CIT_TULIP_FOUNTAIN 20 34
+    once 4
 
 place NAMANGAN | NAMANGAN | UZBEKISTAN | MORNING | NAMANGAN
     town
-    land 7E9258 748850 88946A
+    land 8C9C58 7E8E4C ACA674
+    ranges 686E88 969CB6 6
+    hills 3 2 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c D8B478 8A6038
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 40
+    c 4E8A38
+    p POPLAR 0.05 4 40
+    c 6A9A40
+    p FLOWER_BUSH 0.07 2 20
+    c D03050
+    scatter CHAIKHANA_TAPCHAN 0.004 3 9
+    scatter STAND_TANDIR_BREAD 0.004 3 7
+    scatter PLOV_CAULDRON 0.003 4 9
+    scatter POMEGRANATE_STALL 0.004 3 8
+    landmark FL_NMA_MADRASA 24 45
+    once 4
+    landmark FL_NMA_BLUE_DOME_MOSQUE 36 60
+    once 4
+    landmark FL_NMA_FLOWER_FESTIVAL 14 26
+    once 5

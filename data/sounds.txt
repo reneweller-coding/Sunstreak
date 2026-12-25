@@ -504,3 +504,8 @@ temple_bell    | place:TIRUCHIRAPPALLI | town | dawn,day,dusk | 0.20 | 0.60 | 50
 seagulls | place:FARASAN, place:BATINAH | coast | dawn,day,dusk | 0.35 | 0.5 | 350
 frogs | place:EUPHRATES_PALMS, place:AL_AHSA | village,field | dusk,night | 0.5 | 0.4 | 180
 market | place:TIHAMA | town | day | 0.3 | 0.45 | 200
+# --- Fill M16
+tram_bell      | place:ROSTOV_ON_DON, place:OMSK, place:KRASNOYARSK | town | dawn,day,dusk,night | 0.35 | 0.50 | 250
+seagulls       | place:ROSTOV_ON_DON | town | dawn,day,dusk | 0.30 | 0.50 | 300
+ship_horn      | place:ROSTOV_ON_DON, place:KRASNOYARSK, place:OMSK | town | any | 0.08 | 0.45 | 900
+market         | place:SHYMKENT | town | day,dusk | 0.30 | 0.55 | 250

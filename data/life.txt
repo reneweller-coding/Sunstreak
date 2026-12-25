@@ -38,6 +38,8 @@
 
 # --- A town's street ---
 # --- Fill R01
+# --- Fill M16
+anglers | place:ROSTOV_ON_DON, place:KRASNOYARSK, place:OMSK, place:VORONEZH | water | warm | 0.1 | fresh
 anglers | place:HAOR_WETLANDS, place:BARISAL_DELTA, place:JAMUNA_CHARS | water | any | 0.14 | fresh
 boat_launch | place:COXS_BAZAR | water | any | 0.14 | sea
 boat_launch | place:HAOR_WETLANDS, place:JAMUNA_CHARS | water | any | 0.1 | fresh
