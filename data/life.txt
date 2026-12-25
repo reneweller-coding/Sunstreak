@@ -634,3 +634,9 @@ storks | place:ALSACE | village | spring, summer | 0.30
 grape_harvest | place:ALSACE | field | autumn, summer | 0.12
 anglers | place:RIAS_BAIXAS | water | any | 0.08
 shepherd | place:MAESTRAZGO | field | any | 0.08 | animal=sheep
+
+# --- Fill M45
+cafe | place:CARDIFF, place:BELFAST | town | any | 0.06
+anglers | place:NUUK | water | any | 0.06
+street_food | place:PAPEETE | town | any | 0.08
+bench | place:PAPEETE, place:NUUK | town | any | 0.05

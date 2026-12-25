@@ -805,3 +805,8 @@ HEX      | place:CIXI | A8B4A8 6E7A70 | size=0.4
 BRICK    | place:JIAXING | 7A6A62 54463E | size=0.4
 WAVES    | place:HUZHOU | C0C4BC 7E8A80 | size=1.4
 TILES    | place:JINHUA | B87458 8A503C | size=0.4
+
+# --- Fill M45
+SLABS    | place:BELFAST | A49E94 7E786E | size=0.7
+CONCRETE | place:NUUK | 8A8A86 6C6C68 | size=2.0
+TILES    | place:PAPEETE | D8CCB0 B89878 | size=0.4

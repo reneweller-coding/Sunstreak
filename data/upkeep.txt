@@ -485,3 +485,7 @@ walls damp 0.55 | region:MYANMAR/RAKHINE, PATHEIN, HPA-AN
 walls dust 0.4 | region:MYANMAR/MANDALAY, NAYPYIDAW
 walls damp 0.5 | region:MALAYSIA/KELANTAN, SIBU
 walls dust 0.45 | region:VENEZUELA/FALCON, LARA
+
+# --- Fill M45
+fresh 75 | place:CARDIFF, place:BELFAST, place:PAPEETE
+fresh 88 | place:NUUK

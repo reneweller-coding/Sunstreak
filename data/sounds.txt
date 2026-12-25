@@ -685,3 +685,9 @@ sheep_bells | place:MOLDAVIAN_HILLS, place:STARA_PLANINA, place:MAESTRAZGO | vil
 church_bells | place:ALSACE, place:PERIGORD | village | dawn,day,dusk | 0.20 | 0.6 | 450
 frogs | place:KRAJINA | village | dusk,night | 0.4 | 0.45 | 250
 seagulls | place:RIAS_BAIXAS | coast,village | dawn,day,dusk | 0.5 | 0.5 | 300
+
+# --- Fill M45
+seagulls       | place:CARDIFF, place:BELFAST, place:NUUK, place:PAPEETE | town | dawn,day,dusk | 0.25 | 0.50 | 300
+ship_horn      | place:BELFAST, place:NUUK, place:PAPEETE | town | any | 0.08 | 0.45 | 900
+church_bells   | place:NUUK | town | dawn,day,dusk | 0.15 | 0.70 | 500
+market         | place:BELFAST, place:PAPEETE | town | day,dusk | 0.25 | 0.45 | 200

@@ -1768,3 +1768,11 @@ wires | place:YIWU | tidy
 wires | place:CIXI | loose
 wires | place:JIAXING | none
 wires | place:LIANYUNGANG | tidy
+
+# --- Fill M45
+wires | place:CARDIFF, place:BELFAST, place:NUUK | none
+wires | place:PAPEETE | loose
+tree | place:CARDIFF | PLANE*2 LINDEN*2 CHERRY
+tree | place:BELFAST | LINDEN*2 CHERRY MAPLE
+tree | place:NUUK | none
+tree | place:PAPEETE | PALM*3 FLAMETREE*3
