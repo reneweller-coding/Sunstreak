@@ -141,6 +141,11 @@ place SAKURA | SAKURA HILLS | JAPAN | MORNING | KANSAI
     p COTTAGE 0.008 10 60
     c EEE8DC 4A525C
     scatter BENCH_WOOD 0.004 6 12 1 1
+    landmark OW_ZAO_HALL 35 70
+    scatter OW_HANAMI_PICNIC 0.014 6 22
+    scatter OW_JINRIKISHA 0.009 4 12
+    scatter OW_KUZU_SHOP 0.01 5 14
+    scatter OW_BONBORI_ROW 0.012 3 9
 
 place JUNGLE | JUNGLE RUN | BRAZIL | MORNING | ACRE
     nohomes
