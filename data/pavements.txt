@@ -672,3 +672,11 @@ SETTS    | place:NUREMBERG  | B09488 80685E | size=0.7
 SLABS    | place:LEIPZIG    | BCB8B0 6E6A64 | size=1.4
 SETTS    | place:LILLE      | 8E8A86 5E5A58 | size=0.9
 SLABS    | place:TOULOUSE   | D0C0B0 A48C7C | size=0.5
+# --- Fill M27
+BRICK    | place:LUDHIANA, place:DHANBAD | A8684C 86503A | size=0.25
+SLABS    | place:AMRITSAR | E4DCCC BCB2A0 | size=0.6
+TILES    | place:JALANDHAR | C8A890 A08470 | size=0.4
+SLABS    | place:BHUBANESWAR | A8644A 8A4C38 | size=0.6
+TILES    | place:JAMSHEDPUR, place:RANCHI | B8B0A0 8E867A | size=0.3
+SETTS    | place:SRINAGAR | 7A746C 5A544E | size=0.3
+BRICK    | place:ASANSOL | 9A4A38 7A362A | size=0.25

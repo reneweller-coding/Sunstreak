@@ -428,3 +428,8 @@ place:HUBBALLI  | riverside | wall=9A6A50 coping=C8A888 tree=neem boats=LAKE_ROW
 
 # --- Fill M13
 place:TOULOUSE | canal | rail=none tree=plane canal=22 wall=B8705A coping=D8C8B0 boats=CANAL_BARGE
+# --- Fill M27
+place:BHUBANESWAR | riverside | rail=parapet wall=9A5A40 coping=C0895A tree=palm
+place:DHANBAD     | riverside | rail=iron wall=6A665E coping=A8A298 boats=NOUKA_BOAT
+place:SRINAGAR    | promenade | rail=painted paint=2E5A44 wall=7A6A5A tree=none boats=FL_SXR_HOUSEBOAT,SHIKARA_BOAT,FL_SXR_HOUSEBOAT,SHIKARA_BOAT
+place:ASANSOL     | riverside | wall=8A5A44 coping=C8B498 tree=palm boats=NOUKA_BOAT

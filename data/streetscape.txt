@@ -1500,3 +1500,18 @@ tree | place:TOULOUSE | PLANE
 wires | place:STUTTGART, place:MANNHEIM, place:HANNOVER, place:NUREMBERG, place:LEIPZIG | tram
 lamp | place:AACHEN, place:NUREMBERG | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:LEIPZIG, place:MANNHEIM | LAMP_CANDELABRA | reach=0
+# --- Fill M27
+wires     | place:LUDHIANA, place:DHANBAD, place:ASANSOL | tangle
+wires     | place:AMRITSAR, place:JALANDHAR, place:SRINAGAR, place:RANCHI, place:BHUBANESWAR | loose
+wires     | place:JAMSHEDPUR | tidy
+tree      | place:LUDHIANA | NEEM*2 POPLAR
+tree      | place:AMRITSAR | NEEM
+tree      | place:JALANDHAR | MANGO NEEM POPLAR
+tree      | place:BHUBANESWAR | PALM*2 BANYAN FLAMETREE
+tree      | place:JAMSHEDPUR | RAIN_TREE*2 FLAMETREE*2 JACARANDA
+tree      | place:RANCHI | MANGO*2 FLAMETREE BANYAN
+tree      | place:DHANBAD | NEEM FLAMETREE
+tree      | place:SRINAGAR | PLANE*4 POPLAR
+tree      | place:ASANSOL | BANYAN PALM NEEM
+furniture | place:SRINAGAR | BENCH_WOOD*2 INDIAN_POST_BOX PLANTER_FLOWERS BIN_POLE
+furniture | place:JAMSHEDPUR | PLANTER_FLOWERS*3 BENCH_STONE*2 INDIAN_POST_BOX BIN_POLE
