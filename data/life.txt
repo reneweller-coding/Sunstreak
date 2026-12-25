@@ -365,3 +365,14 @@ anglers | place:BAREILLY, place:MORADABAD | water | any | 0.08
 boat_launch | place:PRAYAGRAJ | water | any | 0.10
 bathing | place:PRAYAGRAJ, place:NASHIK | water | any | 0.14
 kites | place:MORADABAD, place:BAREILLY | town | any | 0.08
+
+# --- Fill R15
+shepherd | place:KORDOFAN, place:NUGAAL | field | any | 0.1 | animal=camel
+shepherd | place:RED_SEA_HILLS, place:NUGAAL | field | any | 0.1 | animal=goat
+shepherd | place:BAHR_EL_GHAZAL | field | any | 0.14 | animal=cow
+
+# --- Fill R16
+washing | place:JUBBA_VALLEY | water | any | 0.1 | fresh
+anglers | place:JUBBA_VALLEY | water | any | 0.1 | fresh
+shepherd | place:OGADEN | field | any | 0.14 | animal=camel
+shepherd | place:DENKALIA | field | any | 0.08 | animal=goat

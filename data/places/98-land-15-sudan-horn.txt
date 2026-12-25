@@ -1,62 +1,198 @@
 # Regions of countries that had too few, skeletons of the tenth round.
 
+
+
+
+
+
+
 place KORDOFAN | KORDOFAN | SUDAN | GOLDEN | NORTH KORDOFAN
     local كردفان
-    land C4A468 B89A60 CCB076
-    hills 5 1 1
+    land D29A58 C68E4E DCA864
+    verge C89C54
+    road B0784A B0784A
+    posts 0
+    hills 8 2 2
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.1
-    fields 0.35
-    p ACACIA 0.04 10 160
-    p SHRUB 0.12 2 80 0.5 0.9
+    fields 0.45
+    p BAOBAB 0.022 14 160
+    p ACACIA 0.05 9 160
+    c 7A8C54
+    p GRASS_TUFT 0.18 1 50
+    c D8B868
+    p SHRUB 0.05 2 70 0.4 0.8
     c 8A8A50
+    p HUT 0.022 9 60
+    c C8A458 A88A48
+    landmark FL_KRD_WATER_BAOBAB 12 30
+    once 5
+    landmark FL_KRD_GUM_GARDEN 9 25
+    once 6
+    landmark FL_KRD_SESAME_PRESS 10 24
+    once 4
+    landmark FL_KRD_SAND_HILL 45 110
+    once 2
+    scatter FL_KRD_GUM_TAPPER 0.0068 9 20 1 1
+    scatter FL_KRD_GUM_MARKET 0.0054 8 14 1 1
+    scatter FL_KRD_SESAME_STOOKS 0.0063 9 22 1 1
+    scatter FL_KRD_KARKADE_MATS 0.0054 8 18 1 1
+    scatter FL_KRD_WATER_DONKEY 0.0050 8 14 1 1
+    scatter FL_KRD_FENCE_YARD 0.0054 9 22 1 1
+    scatter FL_KRD_CAMEL_LOAD 0.0045 8 18 1 1
 
-place RED_SEA_HILLS | RED SEA HILLS | SUDAN | HAZE | RED SEA
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+place RED_SEA_HILLS | RED SEA HILLS | SUDAN | NOON | RED SEA
+    land B49A78 A68C6C BEA682
+    verge A89474
+    road A8967C A8967C
+    ranges 221A18 3A2E2A 17
+    hills 22 9 7
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
+    bends 0.4 0.4 0.35
     fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    p SHRUB 0.06 2 80 0.4 0.8
+    c 7E7E50
+    p ROCK 0.1 3 90 0.6 1.8
+    c 463A34
+    p HUT 0.022 9 60
+    c F0E8D8 3A6A6A
+    landmark FL_RSH_BLACK_MOUNTAIN 32 90
+    once 7
+    landmark FL_RSH_DARK_CRAG 14 40
+    once 6
+    landmark FL_RSH_SUAKIN_HOUSE 16 45
+    once 4
+    landmark FL_RSH_KHOR_WELL 9 24
+    once 5
+    scatter FL_RSH_CAMEL_RIDER 0.0064 8 18 1 1
+    scatter FL_RSH_COFFEE_CIRCLE 0.0064 8 16 1 1
+    scatter FL_RSH_WATER_SKINS 0.0054 8 18 1 1
+    scatter FL_RSH_GOAT_FLOCK 0.0064 9 22 1 1
+    scatter FL_RSH_DOUM_MATS 0.0064 9 20 1 1
+    scatter FL_RSH_BLACK_BOULDERS 0.0079 10 22 1 1
 
-place JEBEL_MARRA | JEBEL MARRA | SUDAN | MORNING | DARFUR
-    peak broad -8 32 6 5E5A50 F4F6FA 1
+place JEBEL_MARRA | JEBEL MARRA | SUDAN | MORNING | CENTRAL DARFUR
     local جبل مرة
-    land 6A9448 5E883E 8A8E50
+    peak broad -8 32 9 4A463E F4F6FA 1
+    land 5A9438 508832 6A9C42
+    verge 4A8430
+    road 8A6448 8A6448
+    ranges 46523E 6A7A5A 14
     hills 40 18 12
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
     fields 0.55
     p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    c 3E7A34
+    p ROCK 0.05 4 90 0.6 1.6
+    c 4A4640
+    p BUSH 0.08 3 60
+    p HUT 0.022 9 60
+    c 5A544A B89A58
+    landmark FL_MAR_TERRACE_SLOPE 14 40
+    once 6
+    landmark FL_MAR_WATERFALL 16 45
+    once 4
+    landmark FL_MAR_CRATER_LAKE 55 130
+    once 3
+    scatter FL_MAR_ORANGE_STALL 0.0073 8 14 1 1
+    scatter FL_MAR_ORANGE_GARDEN 0.0078 9 20 1 1
+    scatter FL_MAR_FRUIT_DONKEY 0.0062 8 18 1 1
+    scatter FL_MAR_STONE_GRANARY 0.0057 9 22 1 1
+    scatter FL_MAR_ONION_BEDS 0.0068 8 18 1 1
+    scatter FL_MAR_HEAD_LOADS 0.0052 8 16 1 1
 
 place EQUATORIA | EQUATORIA | SOUTH SUDAN | HAZE | WESTERN EQUATORIA
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
+    land 46862C 528E32 3C7A28
+    verge 3E7E26
+    road B0542E B0542E
+    posts 0
+    hills 12 4 3
+    drive 2 0.2 0.93 7
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.45
+    p BROADLEAF 0.16 7 150
+    c 2E6E28
+    p JUNGLE_TREE 0.04 14 150
+    p BANANA 0.04 6 50
+    p GRASS_TUFT 0.2 1 40
+    c 6AA030
+    p TERMITE_MOUND 0.008 5 60
+    p HUT 0.022 9 60
+    c A8502E B89850
+    landmark FL_EQU_TEAK_STAND 9 26
+    once 6
+    landmark FL_EQU_GREAT_MANGO 9 22
+    once 5
+    landmark FL_EQU_PALAVER_ROOF 10 28
+    once 4
+    scatter FL_EQU_PINEAPPLE_STALL 0.0075 8 14 1 1
+    scatter FL_EQU_CHARCOAL_BICYCLE 0.0064 8 16 1 1
+    scatter FL_EQU_XYLOPHONE 0.0059 8 16 1 1
+    scatter FL_EQU_CASSAVA_MATS 0.0069 9 20 1 1
+    scatter FL_EQU_STILT_STORE 0.0064 9 22 1 1
+    scatter FL_EQU_TEAK_LOGS 0.0059 8 18 1 1
 
 place BAHR_EL_GHAZAL | BAHR EL GHAZAL | SOUTH SUDAN | GOLDEN | WARRAP
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
+    land B4A454 A89648 C0B060
+    verge B8A448
+    road 8A6A50 8A6A50
+    posts 0
+    hills 2 0 0 0.6
+    drive 2 0.12 0.9 10
+    bends 0.25 0.2 0.05
     fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    p PALM 0.012 14 160
+    p ACACIA 0.03 12 160
+    p REEDS 0.14 5 70
+    p GRASS_TUFT 0.3 1 50
+    c D0BC60
+    p TERMITE_MOUND 0.008 6 80
+    p HUT 0.022 9 60
+    c C8A070 B09450
+    landmark FL_BGZ_GREAT_BYRE 14 36
+    once 5
+    landmark FL_BGZ_CATTLE_CAMP 10 28
+    once 6
+    landmark FL_BGZ_BORASSUS_GROVE 18 60
+    once 5
+    scatter FL_BGZ_HORNED_OX 0.0080 8 18 1 1
+    scatter FL_BGZ_MILK_GOURDS 0.0064 8 16 1 1
+    scatter FL_BGZ_FISH_TRAPS 0.0059 9 20 1 1
+    scatter FL_BGZ_SORGHUM_FLOOR 0.0064 9 20 1 1
+    scatter FL_BGZ_LULU_TREE 0.0064 9 22 1 1
+    scatter FL_BGZ_CALF_PEN 0.0059 9 20 1 1
 
 place NUGAAL | NUGAAL VALLEY | SOMALIA | GOLDEN | NUGAL
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
-    drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
+    land CCBC94 C0AE86 D8CAA4
+    verge B8A67C
+    road BCAA88 BCAA88
+    posts 0
+    ranges B8A27A DCCCA8 9
+    hills 26 9 8
+    drive 2 0.15 0.92 7
+    bends 0.45 0.4 0.35
+    fields 0.04
+    p SHRUB 0.14 2 80 0.5 1
     c 7E8452
-    p ROCK 0.06 3 80
+    p ROCK 0.07 3 80
+    c D4C4A0
+    p ACACIA 0.012 10 140 0.6 0.9
+    c 7A8448
+    p TERMITE_MOUND 0.006 14 90
+    c B8623A
+    p HUT 0.022 9 60
+    c B08A5C 5A4028
+    landmark FL_NUG_WHITE_SCARP 45 110
+    once 5
+    landmark FL_NUG_DEEP_WELLS 9 24
+    once 6
+    landmark FL_NUG_STONE_TOWER 20 55
+    once 4
+    landmark FL_NUG_CAMEL_TRAIN 9 22
+    once 5
+    scatter FL_NUG_CAMEL_HERD 0.0084 10 22 1 1
+    scatter FL_NUG_BLACKHEAD_SHEEP 0.0084 9 20 1 1
+    scatter FL_NUG_MILK_VESSELS 0.0056 8 14 1 1
+    scatter FL_NUG_TERMITE_CHIMNEYS 0.0078 9 22 1 1
+    scatter FL_NUG_WHITE_LEDGES 0.0089 10 22 1 1

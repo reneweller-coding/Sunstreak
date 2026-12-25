@@ -1,64 +1,200 @@
 # Regions of countries that had too few, skeletons of the tenth round.
 
+
+
+
+
+
+
 place JUBBA_VALLEY | JUBBA VALLEY | SOMALIA | HAZE | LOWER JUBA
-    land 82A44E 769844 94AC58
+    sea 1 0 -2
+    fresh
+    water 8A6440 0.95
+    silt 1
+    land 5E9438 548A32 6A9E42
+    verge 4E8A2E
+    road 9A7050 9A7050
+    posts 0
     hills 2 0 0
-    drive 2 0.25 0.96 5
+    drive 2 0.2 0.96 5
     bends 0.25 0.2 0.05
     fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    p BROADLEAF 0.06 8 150
+    c 2E6E2A
+    p BANANA 0.08 6 60
+    p PALM 0.03 8 90
+    p REEDS 0.2 2 30
+    p HUT 0.022 9 60
+    c A87A50 A89050
+    landmark FL_JUB_BANANA_GARDEN 9 26
+    once 7
+    landmark FL_JUB_MARKET_FIG 10 24
+    once 4
+    scatter FL_JUB_WATCH_PLATFORM 0.0086 9 22 1 1
+    scatter FL_JUB_BANANA_CART 0.0073 8 14 1 1
+    scatter FL_JUB_MORTAR_WOMEN 0.0086 8 18 1 1
+    scatter FL_JUB_HIPPO_POOL 0.0059 12 22 1 1
+    scatter FL_JUB_SESAME_RACKS 0.0086 9 20 1 1
 
 place BARI_COAST | BARI COAST | SOMALIA | NOON | BARI
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
-
-place OGADEN | OGADEN | ETHIOPIA | DESERT | SOMALI
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
-
-place KAFFA | KAFFA COFFEE FOREST | ETHIOPIA | MIST | KAFFA
-    local ካፋ
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    land C0946C B48860 CCA078
+    verge B08A68
+    road A88A6C A88A6C
+    posts 0
+    ranges 7A4A34 A8765A 18
+    hills 16 6 5
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
+    fields 0.0
+    p SHRUB 0.05 2 70 0.4 0.8
+    c 7E8450
+    p ROCK 0.1 3 90 0.6 1.7
+    c 9A6A4C
+    p BOAT 0.008 40 150
+    c 2A6A9A F0F0F0
+    p HUT 0.018 9 45
+    c F4F0E6 2A7AA8
+    landmark FL_BAR_INCENSE_CLIFF 18 55
+    once 6
+    landmark FL_BAR_CAPE_LIGHTHOUSE 60 140
+    once 3
+    landmark FL_BAR_DHOW_YARD 12 30
+    once 4
+    landmark FL_BAR_WHITE_PORT 30 80
+    once 3
+    scatter FL_BAR_INCENSE_TREE 0.0091 9 20 1 1
+    scatter FL_BAR_RESIN_SORTERS 0.0061 8 16 1 1
+    scatter FL_BAR_FISH_RACKS 0.0066 9 20 1 1
+    scatter FL_BAR_BEACH_BOAT 0.0061 9 22 1 1
+    scatter FL_BAR_CLIMBING_GOATS 0.0066 9 20 1 1
+    scatter FL_BAR_INCENSE_SACKS 0.0046 8 14 1 1
+
+place OGADEN | OGADEN | ETHIOPIA | DESERT | SOMALI
+    land B86A40 AC603A C47648
+    verge B07046
+    road A85C38 A85C38
+    posts 0
+    hills 3 0 0 0.5
+    drive 2 0.15 0.9 10
+    bends 0.2 0.15 0.05
+    fields 0.08
+    p ACACIA 0.07 8 160
+    c 6A7A3A
+    p SHRUB 0.1 2 80 0.5 1
+    c 80804A
+    p TERMITE_MOUND 0.012 8 90
+    c A84E28
+    p GRASS_TUFT 0.08 1 50
+    c C8A058
+    p HUT 0.022 9 60
+    c C8905C 8A3A5A
+    landmark FL_OGA_BIRKAD 9 24
+    once 6
+    landmark FL_OGA_CAMEL_MARKET 10 30
+    once 5
+    landmark FL_OGA_TERMITE_SPIRES 10 35
+    once 7
+    landmark FL_OGA_TRADE_TOWN 9 20
+    once 3
+    scatter FL_OGA_MILK_CANS 0.0068 8 14 1 1
+    scatter FL_OGA_CAMEL_CALVES 0.0073 9 20 1 1
+    scatter FL_OGA_TERMITE_TOWER 0.0088 9 22 1 1
+    scatter FL_OGA_WATER_WOMEN 0.0059 8 16 1 1
+    scatter FL_OGA_OSTRICHES 0.0049 14 22 1 1
+    scatter FL_OGA_GOAT_PEN 0.0054 9 20 1 1
+
+place KAFFA | KAFFA COFFEE FOREST | ETHIOPIA | MIST | SOUTH WEST ETHIOPIA
+    local ካፋ
+    land 2E6426 285A22 38702C
+    verge 2A5E22
+    road 8A4A30 8A4A30
+    posts 0
+    ranges 2A4A30 4A6A52 12
+    hills 26 11 9
+    drive 2 0.2 0.93 6
+    bends 0.5 0.45 0.35
     fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    p JUNGLE_TREE 0.3 8 150
+    c 1E5424
+    p BAMBOO 0.06 8 60
+    p TREE_FERN 0.03 7 50
+    p BANANA 0.03 5 40
+    p FERN 0.18 1 20
+    p HUT 0.022 9 60
+    c A8984A 8A7A40
+    landmark FL_KAF_HIVE_GIANT 12 34
+    once 6
+    landmark FL_KAF_WILD_COFFEE 9 24
+    once 6
+    landmark FL_KAF_BAMBOO_THICKET 9 28
+    once 6
+    landmark FL_KAF_COLOBUS_TREE 10 26
+    once 5
+    scatter FL_KAF_ENSET_PATCH 0.0106 8 18 1 1
+    scatter FL_KAF_COFFEE_CEREMONY 0.0077 8 14 1 1
+    scatter FL_KAF_HONEY_STALL 0.0065 8 14 1 1
+    scatter FL_KAF_BAMBOO_CARRIERS 0.0053 8 14 1 1
+    scatter FL_KAF_TREE_FERNS 0.0089 9 20 1 1
 
-place ARSI | ARSI WHEAT HIGHLANDS | ETHIOPIA | MORNING | ARSI
+place ARSI | ARSI WHEAT HIGHLANDS | ETHIOPIA | MORNING | OROMIA
     local አርሲ
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 9C9C48 8E923E AAA852
+    verge 6E8A38
+    road 7A6A5A 7A6A5A
+    ranges 4A5A62 7A8A92 15
+    hills 30 10 8
     drive 2 0.2 0.95 6
-    bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    bends 0.4 0.4 0.35
+    fields 0.85
+    p BROADLEAF 0.025 10 140
+    c 3E6A38
+    p EUCALYPTUS 0.04 9 140
+    p GRASS_TUFT 0.1 1 40
+    p HUT 0.022 9 60
+    c D8C4A0 3A7AB0
+    landmark FL_ARS_HORSE_THRESHING 10 26
+    once 6
+    landmark FL_ARS_SHEAF_STACKS 12 40
+    once 6
+    landmark FL_ARS_GRAIN_SILOS 40 100
+    once 3
+    scatter FL_ARS_HORSE_RIDER 0.0076 8 18 1 1
+    scatter FL_ARS_HORSE_CART 0.0070 8 14 1 1
+    scatter FL_ARS_REAPERS 0.0070 8 20 1 1
+    scatter FL_ARS_NYALA 0.0049 14 22 1 1
+    scatter FL_ARS_BREAD_STALL 0.0054 8 14 1 1
+    scatter FL_ARS_FLOWER_HEDGE 0.0070 8 16 1 1
 
-place DENKALIA | RED SEA COAST | ERITREA | HAZE | SOUTHERN RED SEA
+place DENKALIA | RED SEA COAST | ERITREA | NOON | SOUTHERN RED SEA
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    land 9C8870 8C7A64 AC9880
+    verge 8C7C68
+    road 6A625C 6A625C
+    posts 0
+    hills 6 1 1
+    ranges 3A302E 6A5A52 7
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    fields 0.0
+    p LAVA_ROCK 0.12 4 90 0.6 1.5
+    p ROCK 0.08 3 90 0.5 1.5
+    c 2A2624
+    p PALM 0.012 8 80
+    p SHRUB 0.04 2 60 0.4 0.7
     c 8A8A58
-    p ROCK 0.08 3 90
+    p BOAT 0.008 40 150
+    c 3A8A6A F0F0F0
+    p HUT 0.022 9 60
+    c D8C49C C0A878
+    landmark FL_DEN_SALT_PANS 9 26
+    once 6
+    landmark FL_DEN_LAVA_CONE 42 110
+    once 4
+    landmark FL_DEN_CORAL_PORT 18 50
+    once 4
+    scatter FL_DEN_SALT_CAMEL 0.0087 8 18 1 1
+    scatter FL_DEN_SALT_CONES 0.0076 9 20 1 1
+    scatter FL_DEN_LAVA_BLOCKS 0.0099 10 22 1 1
+    scatter FL_DEN_FLAMINGOS 0.0064 12 22 1 1
+    scatter FL_DEN_FISH_CATCH 0.0064 9 20 1 1

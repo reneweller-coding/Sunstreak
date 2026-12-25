@@ -342,3 +342,10 @@ MATS_RICE | place:BARIND | all | any | 0.08 | edge
 HERD_BUFFALO | place:AWADH | all | any | 0.08 | edge
 HERD_ZEBU | place:VIDARBHA, place:MALWA | all | any | 0.06 | edge
 MATS_CHILLI | place:MALWA, place:VIDARBHA | 1-4 | any | 0.08 | edge
+
+# --- Fill R15
+HERD_CAMELS | place:NUGAAL | all | any | 0.1 | edge
+
+# --- Fill R16
+HERD_CAMELS | place:OGADEN, place:DENKALIA | all | any | 0.1 | edge
+HERD_GOATS | place:BARI_COAST, place:DENKALIA | all | any | 0.06 | scatter

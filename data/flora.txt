@@ -857,3 +857,20 @@ p | PINE | place:MOSQUITO_COAST | aleppo pine | 1
 # --- Fill M04
 p | BROADLEAF | place:SAN_JUAN | rain tree | 0.6
 p | BROADLEAF | place:SAN_JUAN | mango | 0.4
+
+# --- Fill R15
+species | gum acacia | UMBRELLA | 4 | 4.5 | 1.4 | 7a5a3e | 7a8c54 | evergreen
+p | ACACIA | place:KORDOFAN | gum acacia | 1
+p | BROADLEAF | place:EQUATORIA | teak | 0.55
+p | BROADLEAF | place:EQUATORIA | mango | 0.45
+p | PALM | place:BAHR_EL_GHAZAL | doum palm | 1
+p | BROADLEAF | place:JEBEL_MARRA | mango | 0.4
+p | BROADLEAF | place:JEBEL_MARRA | orange tree | 0.6
+
+# --- Fill R16
+p | BROADLEAF | place:JUBBA_VALLEY | mango | 1
+p | PALM | place:JUBBA_VALLEY | coconut palm | 1
+p | PALM | place:DENKALIA | doum palm | 1
+p | BROADLEAF | place:ARSI | juniper | 1
+p | SHRUB | place:BARI_COAST | frankincense | 0.4
+p | SHRUB | place:BARI_COAST | thornbush | 0.6

@@ -178,3 +178,17 @@ cars 40 0.3 | place:LOESS_PLATEAU, place:TURPAN, place:KASHGAR
 walls dust 0.4 | place:AURANGABAD, place:SOLAPUR, place:ALIGARH
 walls soot 0.3 | place:MORADABAD
 walls damp 0.3 | place:SAHARANPUR, place:NASHIK
+
+# --- Fill R15
+walls dust 0.4 | place:KORDOFAN, place:NUGAAL
+walls dust 0.2 | place:RED_SEA_HILLS
+walls dust 0.0 | place:JEBEL_MARRA
+walls damp 0.15 | place:EQUATORIA
+cars 70 0.4 | place:EQUATORIA, place:KORDOFAN, place:NUGAAL
+
+# --- Fill R16
+walls dust 0.45 | place:OGADEN
+walls dust 0.1 | place:BARI_COAST, place:DENKALIA
+walls damp 0.2 | place:KAFFA
+walls dust 0.0 | place:ARSI
+cars 60 0.35 | place:OGADEN, place:KAFFA
