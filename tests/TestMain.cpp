@@ -2580,13 +2580,21 @@ int main( int argc, char **argv )
             };
             bool sized = true, finite = true, same = true, centred = true, spin = true, held = true;
             for ( TwoE kind : { TwoE::MOTO, TwoE::TOURER, TwoE::CHOPPER, TwoE::ENDURO, TwoE::NAKED, TwoE::SPORT,
-                                TwoE::ADVENTURE, TwoE::SUPERMOTO, TwoE::LIGHT } )
+                                TwoE::ADVENTURE, TwoE::SUPERMOTO, TwoE::LIGHT, TwoE::LONGFORK, TwoE::BOBBER, TwoE::BAGGER } )
             {
                 const TwoShape &s = twoShape( kind );
                 const bool      own = kind >= TwoE::CHOPPER;
                 for ( int v = 0; v < RideVariants; ++v )
                 {
                     const Ride ride = makeRide( kind, v == 2 ? FleetE::NORTH_AMERICA : FleetE::EUROPE, v );
+                    if ( v == 0 )
+                    {
+                        MeshBuilder solo, mine;
+                        buildRide( solo, ride, CarDetailE::PLAYER, false );
+                        buildRide( mine, ride, CarDetailE::PLAYER, true );
+                        std::printf( "      kind %d player: %zu triangles, %zu ridden\n", static_cast<int>( kind ),
+                                     solo.triangleCount(), mine.triangleCount() );
+                    }
                     for ( CarDetailE detail : { CarDetailE::NEAR, CarDetailE::FAR } )
                     {
                         MeshBuilder alone, ridden;
