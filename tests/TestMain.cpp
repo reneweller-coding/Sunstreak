@@ -106,7 +106,9 @@ void check( bool ok, const char *what )
 std::array<double, 4> fixedDrive( int car )
 {
     using namespace sunstreak;
-    Track     t( 4242 );
+    TrackParams p;
+    p.m_biome = static_cast<int>( BiomeE::NEON );   // (no place of the world tour, whose way changes with its places)
+    Track     t( 4242, p );
     PlayerCar c;
     c.reset( carSpec( car ), StartLine, 0.0f, t );
     double sum = 0.0;
@@ -197,7 +199,8 @@ void motorcycleTests()
     const float dt = 1.0f / 120.0f;
     {
         // Stored from the code before the motorcycles; another compiler rounds a little otherwise.
-        const double ref[2][4] = { { 3062.9984391373559, 0.76947379112243652, 56.398780822753906, 373519.43537502951 }, { 3045.6033529634819, 0.73282110691070557, 55.225265502929688, 371474.62518500182 } };
+        const double ref[2][4] = { { 3060.8645385008945, 0.73962140083312988, 56.774204254150391, 373201.85040035285 },
+                                   { 3043.9057841530644, 0.71175652742385864, 55.583553314208984, 371179.40688978718 } };
         bool         same = true;
         for ( int k = 0; k < 2; ++k )
         {
