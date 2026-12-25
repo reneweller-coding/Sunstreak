@@ -397,3 +397,6 @@ shepherd | place:CHUVASHIA | field | any | 0.05 | animal=cow
 anglers     | place:VITORIA, place:TERESINA, place:FLORIANOPOLIS, place:CUIABA | water | any | 0.08
 boat_launch | place:NATAL, place:MACEIO, place:VITORIA | water | any | 0.08
 swimmers    | place:MACEIO, place:NATAL, place:JOAO_PESSOA | water | any | 0.08 | sea
+
+# --- Fill M19
+anglers | place:KISANGANI, place:BUKAVU, place:GOMA, place:POINTE_NOIRE, place:BENGUELA, place:BUJUMBURA, place:MWANZA | water | any | 0.07

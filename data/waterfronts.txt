@@ -375,3 +375,13 @@ place:MACEIO         | promenade | rail=none beach tree=palm width=9 boats=JANGA
 place:TERESINA       | riverside | wall=A08460 coping=C0A880 tree=none boats=PANGA_BOAT
 place:FLORIANOPOLIS  | harbour   | wall=8E887C coping=ACA698 tree=palm boats=PANGA_BOAT,FISHING_GOZZO,CANAL_SLOOP
 place:CUIABA         | riverside | wall=9A7454 coping=B89470 tree=none boats=PANGA_BOAT
+
+# --- Fill M19
+place:KISANGANI | riverside | tree=palm
+place:BUKAVU | promenade | rail=iron tree=cypress
+place:GOMA | promenade | rail=none tree=none
+place:POINTE_NOIRE | promenade | rail=none tree=palm beach
+place:BENGUELA | promenade | rail=balustrade tree=palm paint=E8D0C0 beach
+place:BUJUMBURA | promenade | rail=painted tree=palm
+place:MWANZA | promenade | rail=painted tree=neem
+place:GQEBERHA | promenade | rail=painted tree=palm beach

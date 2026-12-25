@@ -485,3 +485,7 @@ frogs | place:TABASCO, LOS_LLANOS | field,lake | dusk,night | 0.50 | 0.55 | 250
 desert_wind | place:COAHUILA, SONORA, NAZCA, HUACACHINA | field | any | 0.25 | 0.40 | 300
 seagulls | place:TAMAULIPAS | coast | day,dawn | 0.30 | 0.45 | 250
 ship_horn | place:PANAMA_CANAL | any | any | 0.15 | 0.60 | 700
+
+# --- Fill M19
+seagulls       | place:POINTE_NOIRE, place:GQEBERHA, place:BENGUELA | town,coast | dawn,day,dusk | 0.40 | 0.50 | 350
+ship_horn      | place:POINTE_NOIRE, place:BUJUMBURA, place:GOMA | town | any | 0.08 | 0.45 | 900

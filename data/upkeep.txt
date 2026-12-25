@@ -215,3 +215,8 @@ walls dust 0.35 | place:HERAT
 walls dust 0.45 | place:HELMAND
 walls damp 0.15 | place:NURISTAN
 walls dust 0.3 | place:BALKH
+
+# --- Fill M19
+cars 45 0.3 | place:MBUJI_MAYI, place:KANANGA
+cars 25 0.2 | place:BUKAVU, place:LUBUMBASHI
+fresh 75 | place:GQEBERHA, place:BENGUELA, place:BUJUMBURA

@@ -1,0 +1,2303 @@
+# Packages M19 and M20: the twelve new cities of Africa (data/places/97-million-19/20-africa-central-south.txt): DR Congo's six,
+# Pointe-Noire, Benguela, Bujumbura, Mwanza, Arusha and Gqeberha. Own, simplified designs; +x faces the road.
+# (facts: work/colour/research/fill-M19.md and fill-M20.md)
+
+shape FL_MBJ_PAINT_STORE
+    # Mbuji-Mayi: a young town's two-storey trading house of cement block, painted in two strong colours, an upper gallery with a plain rail under a rusty tin roof.
+    box 0 4.1 0 5 4.1 4.89 A
+    box 5.03 4.25 0 0.05 0.2 4.89 1E6A8A
+    box 5.55 4.55 0 0.55 0.1 4.89 B8B4AC
+    railing 6.05 4.65 -4.79 0 1 9.58 0.95 2A2A2E 14
+    repeat 4 0 0 3.13
+    tube 6 4.65 -4.69 6 7.7 -4.69 0.07 5 D8D8D4
+    casements 5.02 4.65 -4.5 0 1 9 3 4 1 1.2 2.2 1E6A8A lit 0.3 bar
+    quad 6.4 7.7 4.89 6.4 7.7 -4.89 0 10 -4.89 0 10 4.89 B
+    quad 0 10 4.89 0 10 -4.89 -5.4 7.9 -4.89 -5.4 7.9 4.89 B:0.8
+    tri -5 8.2 -4.89 0 10 -4.89 5 8.2 -4.89 A:0.85
+    tri -5 8.2 4.89 5 8.2 4.89 0 10 4.89 A:0.85
+    box -0.2 4.4 -4.92 4.6 0.15 0.03 1E6A8A
+    box -0.2 4.4 4.92 4.6 0.15 0.03 1E6A8A
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F0EEE6 lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F0EEE6 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F0EEE6 lit 0.2
+    tube -4.4 0 4.93 -4.4 8.2 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.2 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_MBJ_BRICK_VERANDA
+    # Mbuji-Mayi: a self-built house of red hand-moulded brick with pale lintels, a high false front with a stepped top, a tin roof behind.
+    box 0 3.8 0 5 3.8 4.89 A
+    repeat 8 0 0.9 0
+    box 5.02 0.6 0 0.03 0.04 4.89 C89478
+    box 5.0 8.1 0 0.25 0.55 4.89 A:0.9
+    box 5.0 9.0 0 0.25 0.4 3.13 A:0.9
+    box 5.0 9.7 0 0.25 0.35 1.47 A:0.9
+    box 5.3 8.65 0 0.04 0.1 4.89 D8CCB4
+    box 5.3 9.45 0 0.04 0.08 3.13 D8CCB4
+    box 5.3 10.08 0 0.04 0.08 1.47 D8CCB4
+    hoop 5.3 9.1 0 0.45 0.1 10 D8CCB4
+    casements 5.02 4.7 -4.5 0 1 9 2.2 3 1 1.4 1.7 3A6A4A lit 0.3 head D8CCB4 sill D8CCB4 bar
+    quad 4.7 7.6 4.89 4.7 7.6 -4.89 0 9.2 -4.89 0 9.2 4.89 B
+    quad 0 9.2 4.89 0 9.2 -4.89 -5.4 7.4 -4.89 -5.4 7.4 4.89 B:0.8
+    tri -5 7.6 -4.89 0 9.2 -4.89 5 7.6 -4.89 A:0.95
+    tri -5 7.6 4.89 5 7.6 4.89 0 9.2 4.89 A:0.95
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 D8CCB4 lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 D8CCB4 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 D8CCB4 lit 0.2
+    tube -4.4 0 4.93 -4.4 7.6 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 7.6 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_MBJ_CATHEDRAL
+    # The cathedral of Saint John the Baptist at Bonzola: a neo-Romanesque church of pale plaster with round arches, a square tower and a red roof.
+    gable -2 12 -4 9 18 6 0.6 A85438 E4D4B0
+    box -2 6 -4 9 6 18 E4D4B0
+    gable -12.5 7 -4 2 17 1.5 0.3 A85438 D8C49C
+    box -12.5 3.5 -4 2 3.5 17 D8C49C
+    gable 8.5 7 -4 2 17 1.5 0.3 A85438 D8C49C
+    box 8.5 3.5 -4 2 3.5 17 D8C49C
+    box -2 14 18 4.2 14 4 E4D4B0
+    box -2 28.3 18 4.6 0.3 4.4 C8B48C
+    hip -2 28.6 18 4.4 4.2 6 0.3 8A3A2A
+    tube -2 34 18 -2 37 18 0.18 4 3A3A3E
+    tube -2 36 17 -2 36 19 0.14 4 3A3A3E
+    hoop 2.3 18.5 18 1.5 0.25 14 8A6A4A
+    box 2.22 18.5 18 0.02 1 1 3A4A5A glass
+    box 2.3 23.5 16.6 0.05 1.8 0.6 4A3A30
+    box 2.3 23.5 19.4 0.05 1.8 0.6 4A3A30
+    blob 2.25 25.3 16.6 0.12 0.6 0.6 4A3A30 plain
+    blob 2.25 25.3 19.4 0.12 0.6 0.6 4A3A30 plain
+    box 2.25 2.6 18 0.1 2.6 1.6 5A3A26
+    tube 2.4 5.2 19.6 2.4 6 19.39 0.24 4 C8B48C
+    tube 2.4 6 19.39 2.4 6.59 18.8 0.24 4 C8B48C
+    tube 2.4 6.59 18.8 2.4 6.8 18 0.24 4 C8B48C
+    tube 2.4 6.8 18 2.4 6.59 17.2 0.24 4 C8B48C
+    tube 2.4 6.59 17.2 2.4 6 16.61 0.24 4 C8B48C
+    tube 2.4 6 16.61 2.4 5.2 16.4 0.24 4 C8B48C
+    repeat 6 0 0 5.6
+    box 10.52 3.6 -18.6 0.05 1.6 0.7 4A5A6A glass
+    repeat 6 0 0 5.6
+    blob 10.52 5.2 -18.6 0.08 0.7 0.7 4A5A6A plain
+    repeat 6 0 0 5.6
+    box 7.05 9.6 -18.6 0.05 1.1 0.6 4A5A6A glass
+    repeat 7 0 0 5.6
+    box 10.6 3.5 -21 0.3 3.5 0.4 C8B48C
+    box 6.5 0.2 18 4 0.2 6 BCA880
+
+shape FL_MBJ_STADIUM
+    # Kashala Bonzola stadium seen from outside: a long grandstand with a cantilever roof, stepped concrete back, floodlight masts and the pitch wall.
+    tbox 0 0 0 7 30 0 9 0 3 30 C8C0B0
+    box 5.5 5 0 0.4 5 30 B8AC98
+    repeat 9 0 0 7
+    box 6 6.5 -28 0.6 6.5 0.45 D8D0C0
+    repeat 8 0 0 7
+    box 5.95 2.2 -24.5 0.05 2.2 1.6 4A4440
+    repeat 8 0 0 7
+    box 5.95 7 -24.5 0.05 0.9 2 3A5A7A glass
+    box 6.1 9.6 0 0.1 0.45 30 1E7A9A
+    quad 8 13.2 30.5 8 13.2 -30.5 -9 15.4 -30.5 -9 15.4 30.5 9AA0A6
+    quad 8 13.0 -30.5 8 13.0 30.5 -9 15.2 30.5 -9 15.2 -30.5 6E7478
+    repeat 5 0 0 14
+    tube -4 8 -28 -8 15.2 -28 0.3 5 D8D8D4
+    tube 3 0 34 3 27 34 0.35 6 B8BCC0
+    tube 3 0 -34 3 27 -34 0.35 6 B8BCC0
+    box 3 27.6 34 0.3 1 2 D8D8D4
+    box 3 27.6 -34 0.3 1 2 D8D8D4
+    box 3.35 27.6 34 0.05 0.8 1.8 FFF6C0 lit
+    box 3.35 27.6 -34 0.05 0.8 1.8 FFF6C0 lit
+    box 7.5 1.2 38 0.3 1.2 6 C89058
+    box 7.5 1.2 -38 0.3 1.2 6 C89058
+
+shape FL_MBJ_MARKET_HALL
+    # A wide covered market of Mbuji-Mayi: three long tin roofs on brick piers, stalls with cloth, tomatoes and sacks, women selling.
+    box 0 0.15 0 9 0.15 21 B89070
+    repeat 7 0 0 6.6
+    box 7.5 2.2 -19.8 0.35 2.2 0.35 A85A40
+    repeat 7 0 0 6.6
+    box -7.5 2.2 -19.8 0.35 2.2 0.35 A85A40
+    gable 4.6 4.4 0 3.8 20.5 1.8 0.5 A8968A D8C8A8
+    gable -4.6 4.4 0 3.8 20.5 1.8 0.5 8E9498 D8C8A8
+    gable 0 6.6 0 2 18 1.4 0.4 A86848 C8B898
+    repeat 9 0 0 4.4
+    box 5.8 0.8 -17.6 0.8 0.5 1.4 7A5A3A
+    repeat 3 0 0 13.2
+    blob 5.8 1.55 -17.6 0.6 0.3 1 D83A20 0.5 plain
+    repeat 3 0 0 13.2
+    blob 5.8 1.55 -13.2 0.6 0.3 1 E8A828 0.5 plain
+    repeat 3 0 0 13.2
+    blob 5.8 1.55 -8.8 0.6 0.3 1 3A7A2A 0.5 plain
+    repeat 5 0 0 8.6
+    blob 3.6 0.7 -17 0.6 0.55 0.6 D8CCA8 plain
+    person 7 0.3 -12 0 stand woman top shirt D83A2A bottom wrap 2A5AA8 hat turban 2A5AA8
+    person 6.8 0.3 2 30 hold woman top shirt E8A030 bottom wrap 3A8A5A hat turban C83A2A carry basket
+    person 7 0.3 11 -40 stand man top shirt F0F0F0
+    person 4 0.3 -5 0 sit woman top shirt 2A8AC8 bottom wrap C83A8A hat turban F0E0C0
+
+shape FL_MBJ_BRICK_STACKS
+    # Fresh red hand-moulded bricks stacked at the kerb for the next house, a wooden mould and a man carrying two.
+    home place:MBUJI_MAYI | 0.006 0.8 3 | town
+    box 0 0.35 -1 0.6 0.35 0.9 A84A2E
+    box 0 0.85 -1 0.5 0.15 0.75 B0563A
+    box 0 1.12 -1 0.4 0.12 0.6 A84A2E
+    repeat 4 0 0.16 0
+    box 0.1 0.1 0.9 0.55 0.06 0.5 B86040
+    box 0.5 0.08 2.0 0.25 0.08 0.45 9A7A4A
+    person -0.3 0 2.6 20 hold man top shirt 3A6AA8 bottom trousers 3A3A42 hat cap 8A2A2A
+
+shape FL_LUB_DECO_BRICK
+    # Elisabethville's art deco in Lubumbashi: a red brick shop house with cream bands, a stepped middle gable and a fluted centre pier.
+    box 0 4.8 0 5 4.8 4.89 A
+    box 5.04 4.4 0 0.08 0.2 4.89 F0E4C8
+    box 5.04 7.1 0 0.06 0.1 4.89 F0E4C8
+    box 5.04 9.5 0 0.1 0.18 4.89 F0E4C8
+    box 5.12 7.6 0 0.14 3.0 0.54 F0E4C8
+    box 5.3 7.6 0 0.04 3.0 0.06 A:0.7
+    box 5.28 7.6 -0.29 0.04 3.0 0.06 A:0.7
+    box 5.28 7.6 0.29 0.04 3.0 0.06 A:0.7
+    box 4.9 10.3 0 0.3 0.8 2.54 A
+    box 4.9 11.35 0 0.32 0.35 1.47 A
+    box 4.9 12.0 0 0.34 0.3 0.59 F0E4C8
+    box 5.22 11.13 0 0.05 0.08 2.54 F0E4C8
+    casements 5.02 4.9 -4.6 0 1 3.72 4.4 2 2 1.2 1.6 F4F0E4 lit 0.3 bar
+    casements 5.02 4.9 0.88 0 1 3.72 4.4 2 2 1.2 1.6 F4F0E4 lit 0.3 bar
+    box 4.7 9.9 -3.62 0.3 0.3 1.27 A:0.85
+    box 4.7 9.9 3.62 0.3 0.3 1.27 A:0.85
+    hip -0.4 9.6 0 4.5 4.6 1.4 0.1 B
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F0E4C8 lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F0E4C8 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F0E4C8 lit 0.2
+    tube -4.4 0 4.93 -4.4 9.4 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 9.4 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_LUB_VERANDA_CORNER
+    # Lubumbashi's cream deco shop house against the heat: a deep gallery on thin piers over the first floor, rounded end bays, a long flat canopy.
+    box -0.6 4.6 0 4.4 4.6 4.89 A
+    box 4.4 2.15 0 0.6 2.15 4.89 A
+    box 5.0 4.35 0 1.2 0.14 4.89 E8E0CC
+    repeat 4 0 0 3.19
+    box 5.95 6.25 -4.79 0.12 1.8 0.1 F4F0E4
+    box 6.0 5.2 0 0.05 0.5 4.84 A:0.8
+    box 6.02 5.75 0 0.07 0.06 4.89 8A4A3A
+    casements 3.82 4.55 -4.5 0 1 9 3.2 4 1 1.3 2.3 8A4A3A lit 0.3 bar
+    box 5.0 8.2 0 1.35 0.16 4.89 F4F0E4
+    box 3.9 9.4 0 0.25 0.9 4.89 A
+    box 4.18 9.8 0 0.05 0.12 4.89 8A4A3A
+    box 4.18 9.2 0 0.05 0.08 4.89 8A4A3A
+    cyl 3.7 8.3 -4.11 0.75 0.75 2.4 12 A
+    cyl 3.7 8.3 4.11 0.75 0.75 2.4 12 A
+    dome 3.7 10.7 -4.11 0.8 0.5 B
+    dome 3.7 10.7 4.11 0.8 0.5 B
+    box -1 9.3 0 4 0.12 4.79 B
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 8A4A3A lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 8A4A3A lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 8A4A3A lit 0.2
+    tube -4.4 0 4.93 -4.4 8.2 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.2 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_LUB_CATHEDRAL
+    # The cathedral of Saints Peter and Paul in Lubumbashi: Romanesque in red brick, a tall square tower, a rose window in the gable, rows of round arched windows.
+    box -2 7 -6 8.5 7 17 9A4A32
+    gable -2 14 -6 8.5 17 6.5 0.6 6A3A30 9A4A32
+    box -12 4 -6 2.4 4 16 8A422C
+    gable -12 8 -6 2.4 16 1.6 0.3 6A3A30 8A422C
+    box 8 4 -6 2.4 4 16 8A422C
+    gable 8 8 -6 2.4 16 1.6 0.3 6A3A30 8A422C
+    repeat 6 0 0 5
+    box 10.45 3.8 -18.5 0.05 1.5 0.7 3A4A5A glass
+    repeat 6 0 0 5
+    blob 10.45 5.3 -18.5 0.08 0.7 0.7 3A4A5A plain
+    repeat 7 0 0 5
+    box 10.55 3.8 -21 0.25 3.8 0.35 A85A40
+    repeat 6 0 0 5
+    box 6.55 11.6 -18.5 0.05 1.2 0.6 3A4A5A glass
+    box -2 9 15 9.2 9 3.4 9A4A32
+    gable -2 18 15 9.2 3.4 4.5 0.4 6A3A30 9A4A32
+    hoop 7.35 15.5 15 2.4 0.35 16 E0D0B0
+    box 7.25 15.5 15 0.03 1.7 1.7 4A5A8A glass
+    tube 7.4 13.2 15 7.4 17.8 15 0.12 4 E0D0B0
+    tube 7.4 15.5 12.8 7.4 15.5 17.2 0.12 4 E0D0B0
+    repeat 3 0 0 4.4
+    box 7.25 3.4 10.6 0.05 3 1.2 4A2E20
+    tube 7.4 6.4 11.95 7.4 7.08 11.77 0.24 4 E0D0B0
+    tube 7.4 7.08 11.77 7.4 7.57 11.28 0.24 4 E0D0B0
+    tube 7.4 7.57 11.28 7.4 7.75 10.6 0.24 4 E0D0B0
+    tube 7.4 7.75 10.6 7.4 7.57 9.93 0.24 4 E0D0B0
+    tube 7.4 7.57 9.93 7.4 7.08 9.43 0.24 4 E0D0B0
+    tube 7.4 7.08 9.43 7.4 6.4 9.25 0.24 4 E0D0B0
+    tube 7.4 6.4 16.35 7.4 7.08 16.17 0.24 4 E0D0B0
+    tube 7.4 7.08 16.17 7.4 7.57 15.68 0.24 4 E0D0B0
+    tube 7.4 7.57 15.68 7.4 7.75 15 0.24 4 E0D0B0
+    tube 7.4 7.75 15 7.4 7.57 14.33 0.24 4 E0D0B0
+    tube 7.4 7.57 14.33 7.4 7.08 13.83 0.24 4 E0D0B0
+    tube 7.4 7.08 13.83 7.4 6.4 13.65 0.24 4 E0D0B0
+    tube 7.4 6.4 20.75 7.4 7.08 20.57 0.24 4 E0D0B0
+    tube 7.4 7.08 20.57 7.4 7.57 20.07 0.24 4 E0D0B0
+    tube 7.4 7.57 20.07 7.4 7.75 19.4 0.24 4 E0D0B0
+    tube 7.4 7.75 19.4 7.4 7.57 18.72 0.24 4 E0D0B0
+    tube 7.4 7.57 18.72 7.4 7.08 18.23 0.24 4 E0D0B0
+    tube 7.4 7.08 18.23 7.4 6.4 18.05 0.24 4 E0D0B0
+    box 0 18 -26 4.2 18 4.2 9A4A32
+    box 0 27 -26 4.5 0.3 4.5 E0D0B0
+    box 0 36.3 -26 4.6 0.3 4.6 E0D0B0
+    box 4.25 32 -27.4 0.05 2.4 0.7 2A2220
+    box 4.25 32 -24.6 0.05 2.4 0.7 2A2220
+    blob 4.25 34.4 -27.4 0.12 0.7 0.7 2A2220 plain
+    blob 4.25 34.4 -24.6 0.12 0.7 0.7 2A2220 plain
+    hip 0 36.6 -26 4.2 4.2 8 0.3 6A3A30
+    tube 0 44 -26 0 47.5 -26 0.2 4 3A3A3E
+    tube 0 46.3 -27.2 0 46.3 -24.8 0.15 4 3A3A3E
+
+shape FL_LUB_CHIMNEY_HILL
+    # Lubumbashi's two marks from afar: the tall smelter chimney and beside it the dark terraced hill of old slag.
+    tbox 0 -1 8 28 36 -1 12 9 21 28 3C3836
+    tbox -1 12 9 19.5 26 -2 23 7 14 20 46403C
+    tbox -2 23 7 12.5 18 -1 32 6 7.5 12 3A3432
+    tbox -1 32 6 6 10 -1 38 6 3.5 6 4A423C
+    blob 16 3 30 9 5 8 342E2C 0.8 plain
+    blob 18 2 -10 8 4 9 46403C 0.8 plain
+    blob 13 13 18 6 4 7 2E2A28 0.8 plain
+    blob 9 22 -4 5 3 6 524840 0.8 plain
+    blob 4 33 10 4 3 5 3A3432 0.8 plain
+    blob -14 6 -22 10 6 9 3C3836 0.8 plain
+    cyl 4 0 -44 5.2 2.8 118 14 B8A898
+    cyl 4 100 -44 3.55 3.4 4 14 9A4A38
+    cyl 4 110 -44 3.3 3.15 4 14 9A4A38
+    cyl 4 118 -44 3.2 3.2 1.5 14 5A524C
+    box 6 4 -56 6 4 7 A8664A
+    gable 6 8 -56 6 7 2.5 0.4 7A7A7E A8664A
+
+shape FL_LUB_STATION
+    # Lubumbashi's station front: a long cream art deco building with a tall middle block, vertical window strips, a flat canopy and a clock.
+    box -3 4.5 0 6 4.5 30 E8DCB8
+    box -3 9.2 0 6.3 0.25 30.3 B87850
+    box -2 8 0 6.5 8 7.5 F0E4C4
+    box -2 16.4 0 6.8 0.4 7.8 B87850
+    box -2 17.6 0 6 0.9 5 F0E4C4
+    box -2 18.8 0 5.6 0.3 3.4 B87850
+    repeat 5 0 0 2.6
+    box 4.55 10 -5.2 0.05 4.6 0.7 3A5668 glass
+    repeat 6 0 0 2.6
+    box 4.7 10.4 -6.5 0.2 5.6 0.22 B87850
+    cyl 4.5 16.9 0 0.1 0.1 0.1 6 B87850
+    hoop 4.85 17.6 0 0.95 0.18 16 3A3430
+    box 4.75 17.6 0 0.04 0.7 0.7 F8F6EE
+    tube 4.82 17.6 0 4.82 18.2 0 0.05 3 1A1A1A
+    tube 4.82 17.6 0 4.82 17.6 0.45 0.05 3 1A1A1A
+    box 6.6 4.4 0 2.4 0.2 10 D8D0BC
+    repeat 5 0 0 4.6
+    tube 8.6 0 -9.2 8.6 4.3 -9.2 0.14 6 7A4A36
+    repeat 3 0 0 4.4
+    box 4.55 2 -4.4 0.05 2 1.3 4A3226
+    casements 3.02 1 -29 0 1 20 7 6 2 1.5 2.4 8A4A36 lit 0.3
+    casements 3.02 1 9 0 1 20 7 6 2 1.5 2.4 8A4A36 lit 0.3
+    casements 3 1 30.02 -1 0 11 7 3 2 1.2 2 8A4A36
+    casements -8 1 -30.02 1 0 11 7 3 2 1.2 2 8A4A36
+
+shape FL_LUB_COPPER_CROSSES
+    # Lubumbashi's craft stand: copper crosses of old Katanga money, hammered copper plates and green malachite on a cloth.
+    home place:LUBUMBASHI | 0.006 0.8 3 | town
+    box 0 0.45 0 0.45 0.45 1.3 6A4A30
+    box 0 0.92 0 0.5 0.03 1.35 3A2A5A
+    box -0.45 1.5 0 0.04 0.6 1.3 5A3A28
+    repeat 3 0 0 0.8
+    box -0.39 1.55 -0.8 0.02 0.28 0.06 C87040 shiny
+    repeat 3 0 0 0.8
+    box -0.39 1.55 -0.8 0.02 0.06 0.28 C87040 shiny
+    blob 0.1 1.1 -0.9 0.18 0.16 0.2 2A8A62 0.4 plain
+    blob 0 1.06 -0.45 0.12 0.11 0.13 38A878 0.4 plain
+    blob 0.12 1.14 0 0.16 0.22 0.15 1E7A56 0.4 plain
+    repeat 3 0 0 0.35
+    cyl 0.1 0.95 0.45 0.16 0.16 0.03 10 C87840 shiny
+    person -0.85 0 0.7 0 sit man top shirt F0E8D0 bottom trousers 3A3A40 hat cap 2A4A7A
+
+shape FL_KIS_ARCADE_HOUSE
+    # Stanleyville's river town house in Kisangani: an ochre upper floor with a deep loggia of round arches and a steep tin roof against the rain.
+    box -0.5 4.5 0 4.5 4.5 4.89 A
+    box 4.5 2.15 0 0.5 2.15 4.89 A
+    box 4.8 4.35 0 1.1 0.12 4.89 D8CCB0
+    box 4.08 6.4 0 0.02 1.9 4.79 7A4A2E
+    repeat 4 0 0 3.19
+    box 5.6 6.2 -4.77 0.28 1.75 0.12 A
+    tube 5.86 6.9 -1.72 5.86 7.65 -1.92 0.13 4 F4ECD8
+    tube 5.86 7.65 -1.92 5.86 8.2 -2.45 0.13 4 F4ECD8
+    tube 5.86 8.2 -2.45 5.86 8.4 -3.19 0.13 4 F4ECD8
+    tube 5.86 8.4 -3.19 5.86 8.2 -3.92 0.13 4 F4ECD8
+    tube 5.86 8.2 -3.92 5.86 7.65 -4.46 0.13 4 F4ECD8
+    tube 5.86 7.65 -4.46 5.86 6.9 -4.66 0.13 4 F4ECD8
+    tube 5.86 6.9 1.47 5.86 7.65 1.27 0.13 4 F4ECD8
+    tube 5.86 7.65 1.27 5.86 8.2 0.73 0.13 4 F4ECD8
+    tube 5.86 8.2 0.73 5.86 8.4 0 0.13 4 F4ECD8
+    tube 5.86 8.4 0 5.86 8.2 -0.73 0.13 4 F4ECD8
+    tube 5.86 8.2 -0.73 5.86 7.65 -1.27 0.13 4 F4ECD8
+    tube 5.86 7.65 -1.27 5.86 6.9 -1.47 0.13 4 F4ECD8
+    tube 5.86 6.9 4.66 5.86 7.65 4.46 0.13 4 F4ECD8
+    tube 5.86 7.65 4.46 5.86 8.2 3.92 0.13 4 F4ECD8
+    tube 5.86 8.2 3.92 5.86 8.4 3.19 0.13 4 F4ECD8
+    tube 5.86 8.4 3.19 5.86 8.2 2.45 0.13 4 F4ECD8
+    tube 5.86 8.2 2.45 5.86 7.65 1.92 0.13 4 F4ECD8
+    tube 5.86 7.65 1.92 5.86 6.9 1.72 0.13 4 F4ECD8
+    box 5.6 8.5 0 0.3 0.35 4.89 A
+    box 5.92 8.55 0 0.03 0.08 4.89 F4ECD8
+    railing 5.88 4.5 -4.79 0 1 9.58 0.9 4A3A2A 16
+    repeat 3 0 0 3.19
+    box 4.14 5.8 -3.19 0.04 1.3 0.54 3A2A20
+    quad 6.5 8.9 4.89 6.5 8.9 -4.89 0 12.6 -4.89 0 12.6 4.89 B
+    quad 0 12.6 4.89 0 12.6 -4.89 -5.6 9 -4.89 -5.6 9 4.89 B:0.8
+    tri -5 9 -4.89 0 12.6 -4.89 5.6 9 -4.89 A:0.85
+    tri -5 9 4.89 5.6 9 4.89 0 12.6 4.89 A:0.85
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F4ECD8 lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F4ECD8 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F4ECD8 lit 0.2
+    tube -4.4 0 4.93 -4.4 9 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 9 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_KIS_SHUTTER_BLOCK
+    # Kisangani's brownstone row house: rough brown stone below white plaster, tall green louvred shutters under a tiled roof with deep eaves.
+    box 0 4.2 0 5 4.2 4.89 A
+    box 5.03 2.1 0 0.04 2.1 4.89 8A5A42
+    box 5.1 4.3 0 0.1 0.14 4.89 8A5A42
+    casements 5.02 4.7 -4.5 0 1 9 2.9 3 1 1.1 2.3 F4F0E4 lit 0.3 shutters 2E5E44 head 8A5A42 bar
+    repeat 6 0 0 1.91
+    box 5.4 8.25 -4.77 0.45 0.1 0.08 5A3A26
+    hip 0 8.4 0 5 4.5 3.4 0.45 B
+    box 3.4 10.3 0 0.9 0.7 0.88 A
+    gable 3.4 11 0 0.9 0.88 0.6 0.25 B A
+    casements 4.34 9.8 -0.59 0 1 1.17 1 1 1 0.8 0.8 F4F0E4
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F4F0E4 lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F4F0E4 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F4F0E4 lit 0.2
+    tube -4.4 0 4.93 -4.4 8.4 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.4 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_KIS_CATHEDRAL
+    # Kisangani's Cathedral of Our Lady of the Rosary: two square towers with pointed caps before a long nave, built of heavy dressed stone.
+    box -4 7 -2 8 7 17 C0A07C
+    gable -4 14 -2 8 17 5.5 0.5 8A4030 C0A07C
+    box 4 9 16 4 9 4 B8966E
+    box -12 9 16 4 9 4 B8966E
+    box -4 8 16 4.5 8 3.6 C8AA86
+    gable -4 16 16 4.5 3.6 4 0.3 8A4030 C8AA86
+    box 4 24 16 3.4 6 3.4 C0A07C
+    box -12 24 16 3.4 6 3.4 C0A07C
+    box 4 30.3 16 3.8 0.3 3.8 E0D0B0
+    box -12 30.3 16 3.8 0.3 3.8 E0D0B0
+    box 4 18.2 16 4.3 0.25 4.3 E0D0B0
+    box -12 18.2 16 4.3 0.25 4.3 E0D0B0
+    hip 4 30.6 16 3.4 3.4 9 0.2 8A4030
+    hip -12 30.6 16 3.4 3.4 9 0.2 8A4030
+    tube 4 39 16 4 42 16 0.15 4 3A3A3E
+    tube -12 39 16 -12 42 16 0.15 4 3A3A3E
+    box 7.45 25 14.8 0.04 2.4 0.6 3A2A22
+    box 7.45 25 17.2 0.04 2.4 0.6 3A2A22
+    hoop 0.75 13 16 2 0.3 14 E0D0B0
+    box 0.65 13 16 0.03 1.4 1.4 3A5A7A glass
+    box 0.55 3 16 0.04 3 1.8 4A2E20
+    tube 0.7 6 17.9 0.7 6.95 17.65 0.28 4 E0D0B0
+    tube 0.7 6.95 17.65 0.7 7.65 16.95 0.28 4 E0D0B0
+    tube 0.7 7.65 16.95 0.7 7.9 16 0.28 4 E0D0B0
+    tube 0.7 7.9 16 0.7 7.65 15.05 0.28 4 E0D0B0
+    tube 0.7 7.65 15.05 0.7 6.95 14.35 0.28 4 E0D0B0
+    tube 0.7 6.95 14.35 0.7 6 14.1 0.28 4 E0D0B0
+    repeat 2 0 5 0
+    box 8.04 6 16 0.04 1.5 0.6 3A5A7A glass
+    repeat 6 0 0 4.8
+    box 4.05 6.5 -15.5 0.05 2.6 0.8 3A5A7A glass
+    repeat 6 0 0 4.8
+    blob 4.05 9.1 -15.5 0.08 0.8 0.8 3A5A7A plain
+    repeat 7 0 0 4.8
+    box 4.2 5 -17.9 0.45 5 0.45 A88A64
+    casements -12.02 3 11 0 -1 26 8 6 1 1.3 4 E0D0B0
+
+shape FL_KIS_RIVER_HOTEL
+    # A Stanleyville riverfront house of the 1950s: three floors of long balconies with rounded corners, a flat roof pergola, white with a terracotta base.
+    box -2 7.5 0 5 7.5 20 F0E8D4
+    box 3.05 1.6 0 0.05 1.6 20 B8603C
+    repeat 3 0 3.8 0
+    box 4 3.9 0 1.4 0.18 20.6 F8F4E8
+    repeat 3 0 3.8 0
+    cyl 3.4 3.72 20 2 2 0.36 12 F8F4E8
+    repeat 3 0 3.8 0
+    cyl 3.4 3.72 -20 2 2 0.36 12 F8F4E8
+    repeat 3 0 3.8 0
+    railing 5.35 4.08 -20 0 1 40 0.9 3A7A7A 40
+    casements 3.02 4.3 -19 0 1 38 10.8 10 3 1.6 2.3 3A7A7A lit 0.3 bar
+    casements 3.02 0.6 -19 0 1 38 2.6 9 1 2.2 2.3 5A3A2A
+    repeat 7 0 0 6
+    tube 2 15 -18 2 17.8 -18 0.14 5 F8F4E8
+    box 0 17.9 0 2.6 0.12 19 B8603C
+    casements 2 1 20.02 -1 0 8 12.6 2 4 1.2 1.6 3A7A7A
+    casements -6 1 -20.02 1 0 8 12.6 2 4 1.2 1.6 3A7A7A
+    casements -7.02 1 19 0 -1 38 12.6 9 4 1.1 1.5 3A7A7A
+
+shape FL_KIS_WAGENIA_SCAFFOLD
+    # The Wagenia fishery in the rapids: crossed poles standing in white water, a long beam, great conical cane traps on ropes and fishermen on top.
+    blob 0 -0.2 0 3.4 0.7 3 6E6A62 0.8 plain
+    blob 1.5 -0.1 7 2.2 0.55 2.4 5E5A54 0.8 plain
+    blob -2 -0.1 -8 2.6 0.6 2.2 6E6A62 0.8 plain
+    blob 0 0.05 0 6 0.12 14 E8F0EC 0.9 plain
+    tube 2.4 -1 -10 0 6.5 -10 0.2 5 7A5A38
+    tube -2.4 -1 -10 0 6.5 -10 0.2 5 7A5A38
+    tube 2.4 -1 -3 0 6.5 -3 0.2 5 7A5A38
+    tube -2.4 -1 -3 0 6.5 -3 0.2 5 7A5A38
+    tube 2.4 -1 4 0 6.5 4 0.2 5 7A5A38
+    tube -2.4 -1 4 0 6.5 4 0.2 5 7A5A38
+    tube 2.4 -1 11 0 6.5 11 0.2 5 7A5A38
+    tube -2.4 -1 11 0 6.5 11 0.2 5 7A5A38
+    tube 0 6.3 -10.8 0 6.3 11.8 0.22 6 8A6A44
+    tube 1.1 3.2 -10.8 1.1 3.2 11.8 0.16 5 6A4A30
+    tube -1.1 3.2 -10.8 -1.1 3.2 11.8 0.16 5 6A4A30
+    tube 0 6.3 -6.5 3 2.6 -6.5 0.04 3 C8B080
+    tube 2.1 2.9 -6.5 4.6 -0.2 -6.5 0.12 6 A88A50
+    tube 2.1 3.75 -6.5 4.6 -0.2 -6.5 0.05 3 B89A5A
+    tube 2.1 3.33 -5.76 4.6 -0.2 -6.5 0.05 3 B89A5A
+    tube 2.1 2.48 -5.76 4.6 -0.2 -6.5 0.05 3 B89A5A
+    tube 2.1 2.05 -6.5 4.6 -0.2 -6.5 0.05 3 B89A5A
+    tube 2.1 2.47 -7.24 4.6 -0.2 -6.5 0.05 3 B89A5A
+    tube 2.1 3.33 -7.24 4.6 -0.2 -6.5 0.05 3 B89A5A
+    tube 2.1 3.75 -6.5 2.1 3.33 -5.76 0.07 3 8A6A40
+    tube 2.1 3.33 -5.76 2.1 2.48 -5.76 0.07 3 8A6A40
+    tube 2.1 2.48 -5.76 2.1 2.05 -6.5 0.07 3 8A6A40
+    tube 2.1 2.05 -6.5 2.1 2.47 -7.24 0.07 3 8A6A40
+    tube 2.1 2.47 -7.24 2.1 3.33 -7.24 0.07 3 8A6A40
+    tube 2.1 3.33 -7.24 2.1 3.75 -6.5 0.07 3 8A6A40
+    tube 0 6.3 0.5 3 2.6 0.5 0.04 3 C8B080
+    tube 2.1 2.9 0.5 4.6 -0.2 0.5 0.12 6 A88A50
+    tube 2.1 3.75 0.5 4.6 -0.2 0.5 0.05 3 B89A5A
+    tube 2.1 3.33 1.24 4.6 -0.2 0.5 0.05 3 B89A5A
+    tube 2.1 2.48 1.24 4.6 -0.2 0.5 0.05 3 B89A5A
+    tube 2.1 2.05 0.5 4.6 -0.2 0.5 0.05 3 B89A5A
+    tube 2.1 2.47 -0.24 4.6 -0.2 0.5 0.05 3 B89A5A
+    tube 2.1 3.33 -0.24 4.6 -0.2 0.5 0.05 3 B89A5A
+    tube 2.1 3.75 0.5 2.1 3.33 1.24 0.07 3 8A6A40
+    tube 2.1 3.33 1.24 2.1 2.48 1.24 0.07 3 8A6A40
+    tube 2.1 2.48 1.24 2.1 2.05 0.5 0.07 3 8A6A40
+    tube 2.1 2.05 0.5 2.1 2.47 -0.24 0.07 3 8A6A40
+    tube 2.1 2.47 -0.24 2.1 3.33 -0.24 0.07 3 8A6A40
+    tube 2.1 3.33 -0.24 2.1 3.75 0.5 0.07 3 8A6A40
+    tube 0 6.3 7.5 3 2.6 7.5 0.04 3 C8B080
+    tube 2.1 2.9 7.5 4.6 -0.2 7.5 0.12 6 A88A50
+    tube 2.1 3.75 7.5 4.6 -0.2 7.5 0.05 3 B89A5A
+    tube 2.1 3.33 8.24 4.6 -0.2 7.5 0.05 3 B89A5A
+    tube 2.1 2.48 8.24 4.6 -0.2 7.5 0.05 3 B89A5A
+    tube 2.1 2.05 7.5 4.6 -0.2 7.5 0.05 3 B89A5A
+    tube 2.1 2.47 6.76 4.6 -0.2 7.5 0.05 3 B89A5A
+    tube 2.1 3.33 6.76 4.6 -0.2 7.5 0.05 3 B89A5A
+    tube 2.1 3.75 7.5 2.1 3.33 8.24 0.07 3 8A6A40
+    tube 2.1 3.33 8.24 2.1 2.48 8.24 0.07 3 8A6A40
+    tube 2.1 2.48 8.24 2.1 2.05 7.5 0.07 3 8A6A40
+    tube 2.1 2.05 7.5 2.1 2.47 6.76 0.07 3 8A6A40
+    tube 2.1 2.47 6.76 2.1 3.33 6.76 0.07 3 8A6A40
+    tube 2.1 3.33 6.76 2.1 3.75 7.5 0.07 3 8A6A40
+    person -0.1 6.4 -3 0 bend man top sleeveless E8E4D8 bottom shorts 2A4A6A
+    person 0.1 6.4 4 30 stand man top shirt D83A2A bottom shorts 3A3A40
+    tube 0.3 7.4 4.1 2.6 4 4.8 0.05 3 7A5A38
+    hull -4.5 -0.2 2 0.3 3.4 -4.5 0.45 2 0.6 4 6A4428
+    person -4.5 0 1 90 stand man top sleeveless 2A8A5A bottom shorts 2A2A30
+
+shape FL_KIS_TOLEKA
+    # Kisangani's toleka, the bicycle taxi: a sturdy bicycle with a padded seat behind, its rider waiting by it.
+    home place:KISANGANI | 0.008 0.8 3 | town
+    bicycle 0 0 -0.6 0 1E5A8A
+    box 0 1.02 -1.3 0.18 0.07 0.34 C8302A
+    tube 0 0.8 -1.1 0 0.98 -1.55 0.03 3 9AA0A6
+    box 0 1.42 -0.02 0.3 0.03 0.04 E8C030
+    bicycle -0.1 0 1.8 0 2A6A3A
+    box -0.1 1.02 1.1 0.18 0.07 0.34 E8A020
+    person 0.75 0 0.1 10 stand man top shirt E8C030 bottom trousers 2A2A36 hat cap 2A2A30
+
+shape FL_KAN_ARCADE_BRICK
+    # Old Luluabourg in Kananga: a brick house with a shady gallery of white framed round arches above and a broad hip roof of red tin.
+    box -0.4 4.3 0 4.6 4.3 4.89 A
+    box 4.6 2.15 0 0.4 2.15 4.89 A
+    box 5.0 4.35 0 1.0 0.14 4.89 E8DCC8
+    box 4.22 6.4 0 0.02 1.8 4.79 E8DCC8
+    repeat 5 0 0 2.39
+    box 5.75 6.0 -4.77 0.22 1.55 0.12 A
+    tube 5.99 6.9 -2.5 5.99 7.45 -2.65 0.16 4 F0E8D8
+    tube 5.99 7.45 -2.65 5.99 7.85 -3.04 0.16 4 F0E8D8
+    tube 5.99 7.85 -3.04 5.99 8 -3.58 0.16 4 F0E8D8
+    tube 5.99 8 -3.58 5.99 7.85 -4.12 0.16 4 F0E8D8
+    tube 5.99 7.85 -4.12 5.99 7.45 -4.51 0.16 4 F0E8D8
+    tube 5.99 7.45 -4.51 5.99 6.9 -4.66 0.16 4 F0E8D8
+    tube 5.99 6.9 -0.12 5.99 7.45 -0.26 0.16 4 F0E8D8
+    tube 5.99 7.45 -0.26 5.99 7.85 -0.66 0.16 4 F0E8D8
+    tube 5.99 7.85 -0.66 5.99 8 -1.19 0.16 4 F0E8D8
+    tube 5.99 8 -1.19 5.99 7.85 -1.73 0.16 4 F0E8D8
+    tube 5.99 7.85 -1.73 5.99 7.45 -2.12 0.16 4 F0E8D8
+    tube 5.99 7.45 -2.12 5.99 6.9 -2.27 0.16 4 F0E8D8
+    tube 5.99 6.9 2.27 5.99 7.45 2.12 0.16 4 F0E8D8
+    tube 5.99 7.45 2.12 5.99 7.85 1.73 0.16 4 F0E8D8
+    tube 5.99 7.85 1.73 5.99 8 1.19 0.16 4 F0E8D8
+    tube 5.99 8 1.19 5.99 7.85 0.66 0.16 4 F0E8D8
+    tube 5.99 7.85 0.66 5.99 7.45 0.26 0.16 4 F0E8D8
+    tube 5.99 7.45 0.26 5.99 6.9 0.12 0.16 4 F0E8D8
+    tube 5.99 6.9 4.66 5.99 7.45 4.51 0.16 4 F0E8D8
+    tube 5.99 7.45 4.51 5.99 7.85 4.12 0.16 4 F0E8D8
+    tube 5.99 7.85 4.12 5.99 8 3.58 0.16 4 F0E8D8
+    tube 5.99 8 3.58 5.99 7.85 3.04 0.16 4 F0E8D8
+    tube 5.99 7.85 3.04 5.99 7.45 2.65 0.16 4 F0E8D8
+    tube 5.99 7.45 2.65 5.99 6.9 2.5 0.16 4 F0E8D8
+    box 5.75 8.25 0 0.24 0.3 4.89 A
+    box 5.75 5.0 0 0.1 0.5 4.79 A:0.85
+    repeat 4 0 0 2.39
+    box 4.26 5.9 -3.58 0.04 1.35 0.49 2E6A4A
+    hip 0.3 8.55 0 5.7 4.5 2.6 0.5 B
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F0E8D8 lit 0.2 shutters 2E6A4A
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F0E8D8 lit 0.2 shutters 2E6A4A
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F0E8D8 lit 0.2
+    tube -4.4 0 4.93 -4.4 8.4 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.4 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_KAN_VERANDA_HOUSE
+    # Kananga's ochre house with a high gabled front to the street, a round vent, green shutters and a tin roof running back.
+    box 0 3.9 0 5 3.9 4.89 A
+    box 5.03 4.3 0 0.06 0.25 4.89 9A4A32
+    tri 5.02 7.8 -4.89 5.02 7.8 4.89 5.02 11.4 0 A
+    tri 5.0 7.8 4.89 5.0 7.8 -4.89 5.0 11.4 0 A:0.9
+    tube 5.1 7.8 -4.92 5.1 11.55 0 0.14 4 F4F0E4
+    tube 5.1 11.55 0 5.1 7.8 4.92 0.14 4 F4F0E4
+    hoop 5.1 9.6 0 0.55 0.12 10 F4F0E4
+    box 5.05 9.6 0 0.02 0.35 0.34 2A2A2A
+    casements 5.02 4.8 -4.36 0 1 8.72 2.4 3 1 1.2 1.9 F4F0E4 lit 0.3 shutters 2E6A4A bar
+    quad 4.9 11.4 0 -5.2 11.4 0 -5.2 7.7 5.03 4.9 7.7 4.94 B
+    quad -5.2 11.4 0 4.9 11.4 0 4.9 7.7 -4.94 -5.2 7.7 -4.94 B:0.82
+    tri -5 7.8 -4.89 -5 11.4 0 -5 7.8 4.89 A:0.85
+    casements 4.2 1.2 4.85 -1 0 7.4 5.4 2 2 1 1.4 F4F0E4 lit 0.2 shutters 2E6A4A
+    casements -3.2 1.2 -4.85 1 0 7.4 5.4 2 2 1 1.4 F4F0E4 lit 0.2 shutters 2E6A4A
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F4F0E4 lit 0.2
+    tube -4.4 0 4.93 -4.4 7.6 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 7.6 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_KAN_SAINT_CLEMENT
+    # Saint Clement's in Kananga, 1930s brick: a tall front with a pointed gable, a little bell turret, buttresses and a low shady arcade along the side.
+    box -3 6 -3 7 6 16 A0563A
+    gable -3 12 -3 7 16 6 0.7 7A3A30 A0563A
+    box -3 8 13.5 7.4 8 0.8 A8604A
+    gable -3 16 13.5 7.4 0.8 5 0.2 7A3A30 A8604A
+    box -3 22 13.5 1.6 2 0.8 A8604A
+    box -3 22 14.4 0.6 1 0.05 2A2220
+    hip -3 24 13.5 1.6 0.8 2.4 0.3 7A3A30
+    tube -3 26.2 13.5 -3 28.4 13.5 0.12 4 3A3A3E
+    tube -3.8 27.6 13.5 -2.2 27.6 13.5 0.1 4 3A3A3E
+    tube -1.3 14 14.4 -1.53 14.85 14.4 0.18 4 F0E4CC
+    tube -1.53 14.85 14.4 -2.15 15.47 14.4 0.18 4 F0E4CC
+    tube -2.15 15.47 14.4 -3 15.7 14.4 0.18 4 F0E4CC
+    tube -3 15.7 14.4 -3.85 15.47 14.4 0.18 4 F0E4CC
+    tube -3.85 15.47 14.4 -4.47 14.85 14.4 0.18 4 F0E4CC
+    tube -4.47 14.85 14.4 -4.7 14 14.4 0.18 4 F0E4CC
+    tube -4.7 14 14.4 -4.47 13.15 14.4 0.18 4 F0E4CC
+    tube -4.47 13.15 14.4 -3.85 12.53 14.4 0.18 4 F0E4CC
+    tube -3.85 12.53 14.4 -3 12.3 14.4 0.18 4 F0E4CC
+    tube -3 12.3 14.4 -2.15 12.53 14.4 0.18 4 F0E4CC
+    tube -2.15 12.53 14.4 -1.53 13.15 14.4 0.18 4 F0E4CC
+    tube -1.53 13.15 14.4 -1.3 14 14.4 0.18 4 F0E4CC
+    box -3 14 14.32 1.2 1.2 0.03 3A5A8A glass
+    box -3 3 14.34 1.5 3 0.04 4A2E20
+    repeat 2 6.4 0 0
+    box -6.2 6 14.34 0.6 2.4 0.04 3A5A8A glass
+    hoop 4.4 14 13.5 1.6 0.3 14 F0E4CC
+    box 4.45 9 13.5 0.04 2.6 0.45 3A5A8A glass
+    repeat 7 0 0 4.4
+    box 4.2 5.5 -17.5 0.4 5.5 0.45 8A4630
+    repeat 6 0 0 4.4
+    box 4.05 7.6 -15.3 0.05 1.9 0.6 3A5A8A glass
+    repeat 7 0 0 4.4
+    box 8.2 2 -17.5 0.22 2 0.22 F0E4CC
+    quad 8.8 4.0 10 8.8 4.0 -18 4 5.6 -18 4 5.6 10 7A3A30
+    casements -10.02 2.5 12 0 -1 30 7 7 1 1.2 3.4 F0E4CC
+
+shape FL_KAN_MUSEUM
+    # The national museum of Kananga, founded 1957: a low white pavilion with a great overhanging roof on wooden posts, carved drums and a mask frieze of geometric bands.
+    box 0 0.4 0 10 0.4 20 A89070
+    box -2 3.4 0 5 2.6 16 F0E6D0
+    box 3.05 1.5 0 0.05 0.7 16 9A4A2E
+    repeat 16 0 0 2
+    tri 3.12 1.0 -15.8 3.12 1.0 -14.2 3.12 2.0 -15 E8C060
+    repeat 4 0 0 7.2
+    box 3.06 3.2 -10.8 0.04 2 1.1 4A2E20
+    repeat 5 0 0 7.2
+    box 3.06 4.3 -14.4 0.04 0.9 0.8 3A5A6A glass
+    repeat 9 0 0 4.4
+    tube 7.6 0.8 -17.6 7.6 5.8 -17.6 0.22 6 6A3E24
+    hip -0.5 5.9 0 9 18.5 5 1.2 8A5A34
+    hip -0.5 9.8 0 4 10 3 0.6 9A6A3C
+    cyl 7 0.8 -6 0.55 0.75 1.5 10 7A4A2A
+    cyl 7 2.3 -6 0.78 0.78 0.12 10 D8C098
+    cyl 7 0.8 6 0.45 0.6 1.2 10 7A4A2A
+    cyl 7 2 6 0.62 0.62 0.1 10 D8C098
+    casements 3 1.6 16.02 -1 0 9 3.6 3 1 1.2 2 9A4A2E
+    casements -6 1.6 -16.02 1 0 9 3.6 3 1 1.2 2 9A4A2E
+    casements -7.02 1.6 15 0 -1 30 3.6 8 1 1.2 2 9A4A2E
+
+shape FL_KAN_STATION
+    # Kananga's station building: a two-storey brick house of the colonial years with a central clock gable and a long veranda on white posts.
+    box -3 4 0 4.5 4 18 B0684A
+    gable -3 8 0 4.5 18 3 0.6 8A8A8E B0684A
+    box -0.5 5 0 3 5 4.5 F0E4CC
+    gable -0.5 10 0 3 4.5 2.4 0.4 8A8A8E F0E4CC
+    tri 2.55 10 -4.5 2.55 10 4.5 2.55 13.4 0 F0E4CC
+    hoop 2.7 11.3 0 0.8 0.16 14 2A2A2A
+    box 2.62 11.3 0 0.03 0.6 0.6 FAF8F0
+    tube 2.72 11.3 0 2.72 11.8 0 0.05 3 1A1A1A
+    tube 2.72 11.3 0 2.72 11.3 0.4 0.05 3 1A1A1A
+    quad 5.5 3.6 18 5.5 3.6 -18 1.5 4.4 -18 1.5 4.4 18 9A9A9E
+    repeat 9 0 0 4.4
+    tube 5.3 0 -17.6 5.3 3.65 -17.6 0.12 5 F4F0E4
+    casements 1.52 4.8 -17.5 0 1 12.5 2.6 4 1 1.2 1.9 F4F0E4 lit 0.3 bar
+    casements 1.52 4.8 5 0 1 12.5 2.6 4 1 1.2 1.9 F4F0E4 lit 0.3 bar
+    casements 2.52 5.4 -4 0 1 8 3 3 1 1.3 2.4 8A4A32 lit 0.3
+    repeat 8 0 0 4.4
+    box 1.54 1.5 -15.4 0.04 1.5 0.8 3A6A4A
+    casements 1 1 18.02 -1 0 8 6 3 2 1 1.5 F4F0E4
+    casements -7 1 -18.02 1 0 8 6 3 2 1 1.5 F4F0E4
+    casements -7.52 1 17 0 -1 34 6 9 2 1 1.5 F4F0E4
+
+shape FL_KAN_CASSAVA_BIKE
+    # Kananga's freight bicycle: sacks of cassava and maize roped high on frame and rack, pushed along by hand.
+    home place:KANANGA | 0.008 0.8 3 | town
+    bicycle 0 0 0 0 3A3A40
+    blob 0 1.15 -0.75 0.36 0.34 0.5 D8CCA8 0.25 plain
+    blob 0 1.7 -0.7 0.32 0.3 0.45 C8B890 0.25 plain
+    blob 0 0.75 0.05 0.22 0.28 0.4 E0D4B4 0.25 plain
+    blob 0 2.1 -0.75 0.24 0.2 0.3 8A6A40 0.4 plain
+    tube -0.4 1.4 -0.75 0.4 1.4 -0.75 0.03 3 5A4030
+    tube 0 1.1 0.5 0.55 1.35 0.7 0.035 3 8A6A44
+    person 0.75 0 0.45 0 push man top shirt 2A8AC8 bottom trousers 4A4038 hat hat 5A4A3A
+
+shape FL_BUK_STREAMLINE
+    # Bukavu's streamline art deco: a house whose corner swells out in a round bay, long thin ledges running round it, a flat roof with a mast.
+    box -0.8 4.6 0 4.2 4.6 4.89 A
+    box 3.4 4.6 -1.86 1.6 4.6 3.03 A
+    cyl 3.0 4.2 1.96 2.0 2.0 5.0 16 A
+    box 3.5 2.1 1.96 1.4 2.1 2.93 A:0.85
+    repeat 3 0 1.9 0
+    cyl 3.0 4.4 1.96 2.18 2.18 0.16 16 F8F4EA
+    repeat 3 0 1.9 0
+    box 5.06 4.48 -1.47 0.14 0.08 3.42 F8F4EA
+    casements 5.02 4.9 -4.6 0 1 5.48 3.6 3 2 1.3 1.2 3A5A6A lit 0.3 bar
+    box 5.01 6.0 1.17 0.02 0.7 0.29 3A5A6A glass
+    box 5.01 6.0 2.74 0.02 0.7 0.29 3A5A6A glass
+    box 5.01 7.9 1.17 0.02 0.7 0.29 3A5A6A glass
+    box 5.01 7.9 2.74 0.02 0.7 0.29 3A5A6A glass
+    cyl 3.0 9.2 1.96 1.5 1.5 1.2 14 A
+    cyl 3.0 10.4 1.96 1.75 1.75 0.18 14 B
+    tube 3 10.5 1.96 3 14 1.96 0.06 4 9AA0A6
+    box -0.8 9.4 0 4.3 0.2 4.89 B
+    box 3.4 9.4 -1.86 1.7 0.2 3.03 B
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 3A5A6A lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 3A5A6A lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 3A5A6A lit 0.2
+    tube -4.4 0 4.93 -4.4 9.2 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 9.2 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_BUK_PYLON_FRONT
+    # Bukavu's deco shop house with a tall finned pylon in the middle, sun shelves over the windows and a red tiled roof.
+    box 0 4.4 0 5 4.4 4.89 A
+    box 5.06 7.0 0 0.1 2.8 0.88 F8F4EA
+    box 5.3 7.9 -0.49 0.14 3.3 0.1 B
+    box 5.3 8.2 0 0.14 3.6 0.1 B
+    box 5.3 7.9 0.49 0.14 3.3 0.1 B
+    box 5.45 6.5 -2.93 0.45 0.07 1.76 F8F4EA
+    box 5.45 6.5 2.93 0.45 0.07 1.76 F8F4EA
+    box 5.45 8.6 -2.93 0.45 0.07 1.76 F8F4EA
+    box 5.45 8.6 2.93 0.45 0.07 1.76 F8F4EA
+    casements 5.02 4.6 -4.6 0 1 3.33 3.8 2 2 1.2 1.4 F8F4EA lit 0.3 bar
+    casements 5.02 4.6 1.27 0 1 3.33 3.8 2 2 1.2 1.4 F8F4EA lit 0.3 bar
+    box 5.05 9.0 -2.93 0.08 0.15 1.96 F8F4EA
+    box 5.05 9.0 2.93 0.08 0.15 1.96 F8F4EA
+    hip 0 9.1 0 5 4.6 2.4 0.3 B
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F8F4EA lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F8F4EA lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F8F4EA lit 0.2
+    tube -4.4 0 4.93 -4.4 8.8 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.8 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_BUK_CATHEDRAL
+    # Our Lady of Peace on its hill above Lake Kivu, 1948 to 1951: a pale cross-shaped church with a great ribbed dome on a drum and round arched windows.
+    blob 0 -3 0 24 6 28 4A7A38 0.3 leafy
+    box 0 2.5 0 11 1 24 B8A890
+    box 0 9 0 7 6 22 E8D8B0
+    gable 0 15 0 7 22 4 0.5 A84E34 E8D8B0
+    box 0 9 0 14 6 7 E8D8B0
+    hip 0 15 0 14 7 4 0.3 A84E34
+    box 0 17 0 7.5 3 7.5 E0CCA0
+    cyl 0 20 0 7 7 5 16 E8D8B0
+    ring 12 7.05 0
+    box 0 22.6 0 0.05 1.4 0.7 3A4A6A glass
+    cyl 0 25 0 7.4 7.4 0.6 16 C8B48C
+    dome 0 25.6 0 6.8 8 A8583A
+    cyl 0 33.3 0 1.4 1.4 2.6 8 E8D8B0
+    dome 0 35.9 0 1.5 1.3 A8583A
+    tube 0 37 0 0 40 0 0.18 4 3A3A3E
+    tube 0 39 -0.9 0 39 0.9 0.14 4 3A3A3E
+    box 14.05 9 0 0.05 3.2 1.6 3A4A6A glass
+    hoop 14.2 13 0 1.6 0.25 14 C8B48C
+    repeat 4 0 0 4
+    box 7.05 9 -20 0.05 2.4 0.7 3A4A6A glass
+    repeat 4 0 0 4
+    blob 7.05 11.4 -20 0.08 0.7 0.7 3A4A6A plain
+    repeat 4 0 0 4
+    box 7.05 9 8 0.05 2.4 0.7 3A4A6A glass
+    repeat 4 0 0 4
+    blob 7.05 11.4 8 0.08 0.7 0.7 3A4A6A plain
+    box 0 6.5 22.05 2 3 0.05 5A3A26
+    box 0 9.7 22.1 2.2 0.25 0.1 C8B48C
+    blob 14 2 18 4 3 4 2E6A2A 0.4 leafy
+    blob 15 2 -18 4 3 4 3A7430 0.4 leafy
+    blob -14 2 14 4 3.5 4 2E6A2A 0.4 leafy
+
+shape FL_BUK_ALFAJIRI
+    # The Alfajiri college above the lake: a long brick school with arcades on two floors, a middle gable and a clock turret.
+    box -3 5.5 0 4.5 5.5 28 A8583C
+    gable -3 11 0 4.5 28 3 0.6 7A3A2C A8583C
+    box -2 7 0 6 7 6 B0644A
+    gable -2 14 0 6 6 3.2 0.4 7A3A2C B0644A
+    box -2 19 0 2 2 2 F0E4CC
+    hip -2 21 0 2 2 2.6 0.3 7A3A2C
+    hoop 0.3 19 0 0.9 0.15 12 2A2A2A
+    box 0.02 19 0 0.02 0.6 0.6 FAF8F0
+    repeat 8 0 0 2.9
+    box 3.5 2.2 -27 0.3 2.2 0.35 E8D8BC
+    repeat 8 0 0 2.9
+    box 3.5 2.2 6.7 0.3 2.2 0.35 E8D8BC
+    box 3.5 4.7 -16.8 0.45 0.35 11 E8D8BC
+    box 3.5 4.7 16.8 0.45 0.35 11 E8D8BC
+    tube 3.82 3.3 -24.3 3.82 3.92 -24.47 0.14 4 E8D8BC
+    tube 3.82 3.92 -24.47 3.82 4.38 -24.93 0.14 4 E8D8BC
+    tube 3.82 4.38 -24.93 3.82 4.55 -25.55 0.14 4 E8D8BC
+    tube 3.82 4.55 -25.55 3.82 4.38 -26.18 0.14 4 E8D8BC
+    tube 3.82 4.38 -26.18 3.82 3.92 -26.63 0.14 4 E8D8BC
+    tube 3.82 3.92 -26.63 3.82 3.3 -26.8 0.14 4 E8D8BC
+    tube 3.82 3.3 -21.4 3.82 3.92 -21.57 0.14 4 E8D8BC
+    tube 3.82 3.92 -21.57 3.82 4.38 -22.03 0.14 4 E8D8BC
+    tube 3.82 4.38 -22.03 3.82 4.55 -22.65 0.14 4 E8D8BC
+    tube 3.82 4.55 -22.65 3.82 4.38 -23.28 0.14 4 E8D8BC
+    tube 3.82 4.38 -23.28 3.82 3.92 -23.73 0.14 4 E8D8BC
+    tube 3.82 3.92 -23.73 3.82 3.3 -23.9 0.14 4 E8D8BC
+    tube 3.82 3.3 -18.5 3.82 3.92 -18.67 0.14 4 E8D8BC
+    tube 3.82 3.92 -18.67 3.82 4.38 -19.12 0.14 4 E8D8BC
+    tube 3.82 4.38 -19.12 3.82 4.55 -19.75 0.14 4 E8D8BC
+    tube 3.82 4.55 -19.75 3.82 4.38 -20.38 0.14 4 E8D8BC
+    tube 3.82 4.38 -20.38 3.82 3.92 -20.83 0.14 4 E8D8BC
+    tube 3.82 3.92 -20.83 3.82 3.3 -21 0.14 4 E8D8BC
+    tube 3.82 3.3 -15.6 3.82 3.92 -15.77 0.14 4 E8D8BC
+    tube 3.82 3.92 -15.77 3.82 4.38 -16.23 0.14 4 E8D8BC
+    tube 3.82 4.38 -16.23 3.82 4.55 -16.85 0.14 4 E8D8BC
+    tube 3.82 4.55 -16.85 3.82 4.38 -17.48 0.14 4 E8D8BC
+    tube 3.82 4.38 -17.48 3.82 3.92 -17.93 0.14 4 E8D8BC
+    tube 3.82 3.92 -17.93 3.82 3.3 -18.1 0.14 4 E8D8BC
+    tube 3.82 3.3 -12.7 3.82 3.92 -12.87 0.14 4 E8D8BC
+    tube 3.82 3.92 -12.87 3.82 4.38 -13.33 0.14 4 E8D8BC
+    tube 3.82 4.38 -13.33 3.82 4.55 -13.95 0.14 4 E8D8BC
+    tube 3.82 4.55 -13.95 3.82 4.38 -14.58 0.14 4 E8D8BC
+    tube 3.82 4.38 -14.58 3.82 3.92 -15.03 0.14 4 E8D8BC
+    tube 3.82 3.92 -15.03 3.82 3.3 -15.2 0.14 4 E8D8BC
+    tube 3.82 3.3 -9.8 3.82 3.92 -9.97 0.14 4 E8D8BC
+    tube 3.82 3.92 -9.97 3.82 4.38 -10.43 0.14 4 E8D8BC
+    tube 3.82 4.38 -10.43 3.82 4.55 -11.05 0.14 4 E8D8BC
+    tube 3.82 4.55 -11.05 3.82 4.38 -11.68 0.14 4 E8D8BC
+    tube 3.82 4.38 -11.68 3.82 3.92 -12.13 0.14 4 E8D8BC
+    tube 3.82 3.92 -12.13 3.82 3.3 -12.3 0.14 4 E8D8BC
+    tube 3.82 3.3 -6.9 3.82 3.92 -7.07 0.14 4 E8D8BC
+    tube 3.82 3.92 -7.07 3.82 4.38 -7.53 0.14 4 E8D8BC
+    tube 3.82 4.38 -7.53 3.82 4.55 -8.15 0.14 4 E8D8BC
+    tube 3.82 4.55 -8.15 3.82 4.38 -8.78 0.14 4 E8D8BC
+    tube 3.82 4.38 -8.78 3.82 3.92 -9.23 0.14 4 E8D8BC
+    tube 3.82 3.92 -9.23 3.82 3.3 -9.4 0.14 4 E8D8BC
+    tube 3.82 3.3 9.4 3.82 3.92 9.23 0.14 4 E8D8BC
+    tube 3.82 3.92 9.23 3.82 4.38 8.78 0.14 4 E8D8BC
+    tube 3.82 4.38 8.78 3.82 4.55 8.15 0.14 4 E8D8BC
+    tube 3.82 4.55 8.15 3.82 4.38 7.53 0.14 4 E8D8BC
+    tube 3.82 4.38 7.53 3.82 3.92 7.07 0.14 4 E8D8BC
+    tube 3.82 3.92 7.07 3.82 3.3 6.9 0.14 4 E8D8BC
+    tube 3.82 3.3 12.3 3.82 3.92 12.13 0.14 4 E8D8BC
+    tube 3.82 3.92 12.13 3.82 4.38 11.68 0.14 4 E8D8BC
+    tube 3.82 4.38 11.68 3.82 4.55 11.05 0.14 4 E8D8BC
+    tube 3.82 4.55 11.05 3.82 4.38 10.43 0.14 4 E8D8BC
+    tube 3.82 4.38 10.43 3.82 3.92 9.97 0.14 4 E8D8BC
+    tube 3.82 3.92 9.97 3.82 3.3 9.8 0.14 4 E8D8BC
+    tube 3.82 3.3 15.2 3.82 3.92 15.03 0.14 4 E8D8BC
+    tube 3.82 3.92 15.03 3.82 4.38 14.57 0.14 4 E8D8BC
+    tube 3.82 4.38 14.57 3.82 4.55 13.95 0.14 4 E8D8BC
+    tube 3.82 4.55 13.95 3.82 4.38 13.32 0.14 4 E8D8BC
+    tube 3.82 4.38 13.32 3.82 3.92 12.87 0.14 4 E8D8BC
+    tube 3.82 3.92 12.87 3.82 3.3 12.7 0.14 4 E8D8BC
+    tube 3.82 3.3 18.1 3.82 3.92 17.93 0.14 4 E8D8BC
+    tube 3.82 3.92 17.93 3.82 4.38 17.48 0.14 4 E8D8BC
+    tube 3.82 4.38 17.48 3.82 4.55 16.85 0.14 4 E8D8BC
+    tube 3.82 4.55 16.85 3.82 4.38 16.23 0.14 4 E8D8BC
+    tube 3.82 4.38 16.23 3.82 3.92 15.77 0.14 4 E8D8BC
+    tube 3.82 3.92 15.77 3.82 3.3 15.6 0.14 4 E8D8BC
+    tube 3.82 3.3 21 3.82 3.92 20.83 0.14 4 E8D8BC
+    tube 3.82 3.92 20.83 3.82 4.38 20.38 0.14 4 E8D8BC
+    tube 3.82 4.38 20.38 3.82 4.55 19.75 0.14 4 E8D8BC
+    tube 3.82 4.55 19.75 3.82 4.38 19.12 0.14 4 E8D8BC
+    tube 3.82 4.38 19.12 3.82 3.92 18.67 0.14 4 E8D8BC
+    tube 3.82 3.92 18.67 3.82 3.3 18.5 0.14 4 E8D8BC
+    tube 3.82 3.3 23.9 3.82 3.92 23.73 0.14 4 E8D8BC
+    tube 3.82 3.92 23.73 3.82 4.38 23.27 0.14 4 E8D8BC
+    tube 3.82 4.38 23.27 3.82 4.55 22.65 0.14 4 E8D8BC
+    tube 3.82 4.55 22.65 3.82 4.38 22.02 0.14 4 E8D8BC
+    tube 3.82 4.38 22.02 3.82 3.92 21.57 0.14 4 E8D8BC
+    tube 3.82 3.92 21.57 3.82 3.3 21.4 0.14 4 E8D8BC
+    tube 3.82 3.3 26.8 3.82 3.92 26.63 0.14 4 E8D8BC
+    tube 3.82 3.92 26.63 3.82 4.38 26.17 0.14 4 E8D8BC
+    tube 3.82 4.38 26.17 3.82 4.55 25.55 0.14 4 E8D8BC
+    tube 3.82 4.55 25.55 3.82 4.38 24.92 0.14 4 E8D8BC
+    tube 3.82 4.38 24.92 3.82 3.92 24.47 0.14 4 E8D8BC
+    tube 3.82 3.92 24.47 3.82 3.3 24.3 0.14 4 E8D8BC
+    casements 1.52 5.6 -27.5 0 1 21 4.6 7 1 1.4 2.6 F0E4CC lit 0.2 head F0E4CC
+    casements 1.52 5.6 6.5 0 1 21 4.6 7 1 1.4 2.6 F0E4CC lit 0.2 head F0E4CC
+    casements 4.02 1 -5 0 1 10 11.6 3 3 1.6 2.4 F0E4CC lit 0.2
+    casements 1 1.2 28.02 -1 0 8 9 3 3 1 1.6 F0E4CC
+    casements -7 1.2 -28.02 1 0 8 9 3 3 1 1.6 F0E4CC
+    casements -7.52 1.2 27 0 -1 54 9 14 3 1 1.6 F0E4CC
+
+shape FL_BUK_LAKE_VILLA
+    # A lakeside villa of Bukavu: white deco wings with a round porch on a terraced garden that steps down, flowers and a little boat landing.
+    box 0 0.6 0 9 0.6 14 8A7A6A
+    box -1 1.7 0 7 0.5 12 8A7A6A
+    box -2 5.2 -3 4 3 6 F4EEDC
+    box -3 4.7 6 3.5 2.5 4 F4EEDC
+    box -2 8.3 -3 4.3 0.2 6.3 B8503A
+    box -3 7.3 6 3.8 0.2 4.3 B8503A
+    cyl 2 2.2 -3 2.8 2.8 5.6 14 F8F4E4
+    cyl 2 7.8 -3 3.1 3.1 0.35 14 F8F4E4
+    cyl 2 5.0 -3 3.0 3.0 0.2 14 B8503A
+    dome 2 8.15 -3 2.4 1.2 B8503A
+    ring 1 0 0
+    box 4.85 3.6 -3 0.02 1.1 0.5 3A5A6A glass
+    box 4.6 3.6 -4.7 0.04 1.1 0.5 3A5A6A glass
+    box 4.6 3.6 -1.3 0.04 1.1 0.5 3A5A6A glass
+    box 4.6 6.5 -3 0.2 0.8 0.5 3A5A6A glass
+    casements 0.52 3 4 0 1 4 4 2 2 1 1.3 3A5A6A lit 0.3
+    casements 2.02 3 -9 0 1 3 4.6 1 2 1.4 1.4 3A5A6A lit 0.3
+    casements 1 3 9.02 -1 0 6 4 2 1 1 1.3 3A5A6A
+    casements -5 3 -9.02 1 0 6 4.6 2 2 1 1.3 3A5A6A
+    casements -6.02 3 2 0 -1 10 4.6 3 2 1 1.3 3A5A6A
+    repeat 7 0 0 4
+    blob 7.5 1.6 -12 0.8 0.6 0.9 C83A6A 0.4 leafy
+    blob 6 2.6 11 1.8 1.6 1.8 2E6A2A 0.4 leafy
+    blob -7 3 -12 2.2 2.4 2.2 3A7430 0.4 leafy
+    tube 5 2.2 9 5 6.4 9 0.16 5 6A4A2A
+    fronds 5 6.4 9 8 2.6 1.2 3A7A30
+    railing 8.9 1.2 -13.8 0 1 27.6 0.9 F4F2EA 30
+
+shape FL_BUK_SAMBAZA_STALL
+    # Sambaza, the little silver fish of Lake Kivu, sold in enamel basins from a low stand under a striped umbrella.
+    home place:BUKAVU | 0.007 0.8 3 | town
+    box 0 0.35 0 0.4 0.35 1.1 7A5A3A
+    repeat 3 0 0 0.75
+    cyl 0 0.7 -0.75 0.22 0.34 0.2 12 E8ECF0
+    repeat 3 0 0 0.75
+    blob 0 0.92 -0.75 0.28 0.09 0.28 AEB8C0 0.7 plain
+    tube -0.4 0 1.35 -0.2 2.3 1.0 0.035 4 8A8E92
+    spire -0.2 2.1 1.0 1.4 0.55 10 2A8A6A
+    cyl -0.2 2.08 1.0 1.42 1.42 0.04 10 F0E8D0
+    person -0.8 0 -0.2 0 sit woman top shirt E8A030 bottom wrap 8A3A8A hat turban F0E0C0
+    person 0.95 0 0.6 180 bend woman top shirt 2A8AC8 bottom wrap C83A2A hat turban 3A8A5A carry bag
+
+shape FL_GOM_LAVA_SHOP
+    # Goma builds from its own volcano: a house of black lava stone with white mortar round bright blue window frames and a tin roof.
+    box 0 4.1 0 5 4.1 4.89 302C2E
+    box 5.03 4.35 0 0.06 0.18 4.89 A
+    box 5.03 8.0 0 0.1 0.22 4.89 A
+    box 5.03 4.5 -4.5 0.05 0.14 0.22 232022
+    box -4.4 0.6 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 5.33 -1.85 0.05 0.19 0.27 4E4A4C
+    box -2.5 1.77 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 6.16 0.8 0.05 0.24 0.33 232022
+    box -0.6 2.94 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 6.99 3.45 0.05 0.14 0.39 4E4A4C
+    box 1.3 4.11 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 4.72 -2.89 0.05 0.19 0.22 232022
+    box 3.2 5.28 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 5.55 -0.24 0.05 0.24 0.27 4E4A4C
+    box -3.5 6.45 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 6.38 2.41 0.05 0.14 0.33 232022
+    box -1.6 1.02 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 7.21 -3.94 0.05 0.19 0.39 4E4A4C
+    box 0.3 2.19 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 4.94 -1.29 0.05 0.24 0.22 232022
+    box 2.2 3.36 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 5.77 1.36 0.05 0.14 0.27 4E4A4C
+    box 4.1 4.53 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 6.6 4.01 0.05 0.19 0.33 232022
+    box -2.6 5.7 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 7.43 -2.34 0.05 0.24 0.39 4E4A4C
+    box -0.7 6.87 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 5.16 0.31 0.05 0.14 0.22 232022
+    box 1.2 1.44 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 5.99 2.96 0.05 0.19 0.27 4E4A4C
+    box 3.1 2.61 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 6.82 -3.38 0.05 0.24 0.33 232022
+    box -3.6 3.78 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 4.55 -0.73 0.05 0.14 0.39 4E4A4C
+    box -1.7 4.95 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 5.38 1.92 0.05 0.19 0.22 232022
+    box 0.2 6.12 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 6.21 -4.43 0.05 0.24 0.27 4E4A4C
+    box 2.1 0.69 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 7.04 -1.78 0.05 0.14 0.33 232022
+    box 4 1.86 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 4.77 0.87 0.05 0.19 0.39 4E4A4C
+    box -2.7 3.03 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 5.6 3.52 0.05 0.24 0.22 232022
+    box -0.8 4.2 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 6.43 -2.83 0.05 0.14 0.27 4E4A4C
+    box 1.1 5.37 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 7.26 -0.18 0.05 0.19 0.33 232022
+    box 3 6.54 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 4.99 2.47 0.05 0.24 0.39 4E4A4C
+    box -3.7 1.11 4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 5.82 -3.87 0.05 0.14 0.22 232022
+    box -1.8 2.28 -4.9 0.3 0.17 0.03 4E4A4C
+    box 5.03 6.65 -1.22 0.05 0.19 0.27 4E4A4C
+    box 0.1 3.45 4.9 0.3 0.17 0.03 4E4A4C
+    casements 5.1 4.9 -4.5 0 1 9 2.5 3 1 1.5 1.9 F4F4EE lit 0.3 head A sill A bar
+    quad 5.6 8.3 4.89 5.6 8.3 -4.89 0 10.4 -4.89 0 10.4 4.89 B
+    quad 0 10.4 4.89 0 10.4 -4.89 -5.4 8.2 -4.89 -5.4 8.2 4.89 B:0.8
+    tri -5 8.2 -4.89 0 10.4 -4.89 5 8.2 -4.89 302C2E
+    tri -5 8.2 4.89 5 8.2 4.89 0 10.4 4.89 302C2E
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F4F4EE lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F4F4EE lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F4F4EE lit 0.2
+    tube -4.4 0 4.93 -4.4 8.2 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.2 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_GOM_PLANK_UPPER
+    # Goma's house with a black lava stone foot and a brightly painted board storey above, a little balcony and a hipped tin roof.
+    box 0 2.1 0 5 2.1 4.89 2C282A
+    box 0 6.2 0 4.95 2.0 4.84 A
+    repeat 12 0 0 0.8
+    box 4.97 6.2 -4.4 0.02 2 0.02 A:0.7
+    box 5.02 4.25 0 0.1 0.12 4.89 F4F2EA
+    box 5.4 4.5 0 0.45 0.07 2.15 6A4A30
+    railing 5.82 4.57 -2.15 0 1 4.3 0.9 F4F2EA 10
+    casements 4.99 4.7 -4.4 0 1 8.8 2.9 3 1 1.3 2.1 F4F2EA lit 0.3 bar
+    hip 0 8.2 0 5 4.6 2.3 0.3 B
+    repeat 8 0 0 1.17
+    box 5.01 1.6 -4.3 0.02 0.25 0.39 4E4A4C
+    repeat 7 1.3 0 0
+    box -4 1.6 4.9 0.4 0.25 0.02 4E4A4C
+    repeat 7 1.3 0 0
+    box -4 2.8 -4.9 0.4 0.25 0.02 4E4A4C
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F4F2EA lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F4F2EA lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F4F2EA lit 0.2
+    tube -4.4 0 4.93 -4.4 8.2 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.2 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_GOM_LAKE_PORT
+    # Goma's lake port: a low quay house with a tin roof, a white passenger boat with two decks of windows at the landing and porters with bundles.
+    home place:GOMA | 0.002 4 30 | away
+    box -6 0.5 0 6 0.53 24 3A3436
+    box -7 3.4 -8 4 2.4 10 D8D0BC
+    gable -7 5.8 -8 4 10 2 0.5 2A6A9A D8D0BC
+    casements -2.98 1.4 -17 0 1 18 3 5 1 1.6 2 2A6A9A
+    casements -3 1.6 2.02 -1 0 8 3 3 1 1.2 1.6 2A6A9A
+    casements -11 1.6 -18.02 1 0 8 3 3 1 1.2 1.6 2A6A9A
+    casements -11.02 1.6 1 0 -1 18 3 5 1 1.2 1.6 2A6A9A
+    hull 6 -0.4 2 2.6 15 6 2.4 2 3.4 18 F2F4F4
+    box 6 1.6 2 3.42 0.18 15 1E5AA0
+    box 6 3.7 0 2.8 1.3 11 F4F6F6
+    casements 8.82 3 -10 0 1 20 1.6 10 1 1.3 1.2 2A3A4A lit 0.5
+    box 6 5.1 0 3.1 0.12 11.6 1E5AA0
+    box 6 6.3 -3 2.2 1.1 6 F4F6F6
+    casements 8.22 5.7 -8.5 0 1 11 1.4 6 1 1.2 1 2A3A4A lit 0.5
+    box 6 7.5 -3 2.5 0.1 6.6 1E5AA0
+    cyl 6 7.6 -6 0.8 0.7 2.2 10 E8A020
+    tube 6 7.6 2 6 11 2 0.08 4 D8D8D4
+    quad 1.6 1.2 8 3.4 2.2 8 3.4 2.2 10 1.6 1.2 10 8A6A44
+    person -1 1 6 0 walk man top shirt E8A030 bottom trousers 2A3A5A carry bundle
+    person -2 1 12 -90 stand woman top shirt C83A2A bottom wrap 2A6A8A hat turban E8A030 carry basket
+    person 0 1 -2 90 walk man top shirt 3A8A5A bottom trousers 3A3A40 carry backpack
+    box 12 0.02 2 6 0.02 26 3E6676 water
+
+shape FL_GOM_STONE_CHURCH
+    # A Goma church of black lava stone with pale mortar lines, a broad gable of tin, a white cross and a stone bell tower.
+    box -3 5 -2 7 5 15 343032
+    gable -3 10 -2 7 15 5.5 0.8 B8402C 343032
+    repeat 8 0 1.15 0
+    box 4.02 1 -2 0.02 0.05 15 8A8688
+    repeat 7 0 0 4.2
+    box 4.06 5 -14.6 0.05 2.4 0.9 F0C050 glass
+    repeat 7 0 0 4.2
+    tri 4.12 7.4 -15.7 4.12 7.4 -13.5 4.12 8.8 -14.6 F4F2EA
+    box -3 3 13.05 1.8 3 0.05 6A3A22
+    tri -5.2 6 13.1 -0.8 6 13.1 -3 8.4 13.1 F4F2EA
+    box -3 11.8 13.08 0.25 2 0.06 F4F2EA
+    box -3 12.6 13.08 1.1 0.25 0.06 F4F2EA
+    box -3 10 -20 3.2 10 3.2 2C282A
+    repeat 12 0 1.5 0
+    box 0.22 1.2 -20 0.02 0.06 3.2 8A8688
+    box -3 22 -20 2.6 0.2 2.6 F4F2EA
+    repeat 2 0 0 3.6
+    tube -1.2 20 -21.8 -1.2 23.6 -21.8 0.2 4 F4F2EA
+    repeat 2 0 0 3.6
+    tube -4.8 20 -21.8 -4.8 23.6 -21.8 0.2 4 F4F2EA
+    cyl -3 21 -20 0.9 0.5 1.4 8 8A6A30 shiny
+    hip -3 23.6 -20 2.8 2.8 4 0.4 B8402C
+    casements -10.02 3 11 0 -1 26 4.6 6 1 1.4 3 F4F2EA
+
+shape FL_GOM_VILLA_HOTEL
+    # A lakeside guest house of Goma: black lava walls, long white balconies, steep red roofs and a garden of bright bushes.
+    box -3 5 0 5 5 17 322E30
+    box 2.8 3.8 0 0.9 0.18 17 F4F2EA
+    box 2.8 7.1 0 0.9 0.18 17 F4F2EA
+    railing 3.66 3.98 -17 0 1 34 0.9 F4F2EA 36
+    railing 3.66 7.28 -17 0 1 34 0.9 F4F2EA 36
+    repeat 8 0 0 4.8
+    box 3.55 5.4 -16.8 0.1 1.6 0.1 F4F2EA
+    casements 2.02 4.2 -16 0 1 32 6.2 8 2 1.6 2.2 F4F2EA lit 0.35 bar
+    casements 2.02 0.8 -16 0 1 32 2.6 7 1 1.8 2.2 F4F2EA lit 0.2
+    hip -3 10 -10 5.2 7 4 0.8 B04030
+    hip -3 10 10 5.2 7 4 0.8 B04030
+    hip -3 10 0 5 3.5 5.5 0.6 9A3828
+    casements 1 1 17.02 -1 0 9 8 3 3 1 1.4 F4F2EA
+    casements -8 1 -17.02 1 0 9 8 3 3 1 1.4 F4F2EA
+    casements -8.02 1 16 0 -1 32 8 8 3 1 1.4 F4F2EA
+    repeat 6 0 0 6
+    blob 6 0.9 -15 1.2 1 1.3 E85A30 0.4 leafy
+    repeat 5 0 0 6
+    blob 6.4 0.8 -12 1.1 0.9 1.1 3A7430 0.4 leafy
+    blob 8 0.5 19 1.8 1.2 2 232022 0.9 plain
+    blob 9 0.3 -19 1.4 0.9 1.6 2C282A 0.9 plain
+
+shape FL_GOM_LAVA_FIELD
+    # Old lava broken into black ropes and clinker beside the road, the first green coming back.
+    home place:GOMA | 0.012 3 30
+    blob 0.72 0.15 0 0.9 0.4 0.9 353032 0.95 plain
+    blob -0.93 0.4 2.13 1.2 0.55 1.15 1F1C1E 0.95 plain
+    blob 0.16 0.65 -4.48 1.5 0.7 0.9 353032 0.95 plain
+    blob 1.42 0.15 4.64 0.9 0.85 1.15 1F1C1E 0.95 plain
+    blob -2.84 0.4 -1.26 1.2 0.4 0.9 353032 0.95 plain
+    blob 0.61 0.65 -0.97 1.5 0.55 1.15 1F1C1E 0.95 plain
+    blob -0.33 0.15 3.04 0.9 0.7 0.9 353032 0.95 plain
+    blob -0.83 0.4 -3.99 1.2 0.85 1.15 1F1C1E 0.95 plain
+    blob 2.2 0.65 2.01 1.5 0.4 0.9 353032 0.95 plain
+    blob -2.66 0.15 2.75 0.9 0.55 1.15 1F1C1E 0.95 plain
+    blob 0.31 0.4 -1.63 1.2 0.7 0.9 353032 0.95 plain
+    blob 0.38 0.65 3.01 1.5 0.85 1.15 1F1C1E 0.95 plain
+    blob -1.56 0.15 -2.26 0.9 0.4 0.9 353032 0.95 plain
+    blob 2.29 0.4 -1.25 1.2 0.55 1.15 1F1C1E 0.95 plain
+    blob -1.66 0.65 5.89 1.5 0.7 0.9 353032 0.95 plain
+    blob -0.09 0.15 -1.79 0.9 0.85 1.15 1F1C1E 0.95 plain
+    blob 0 0.9 1 0.6 0.5 0.7 3A7A30 0.5 leafy
+    blob -1 0.7 -3 0.5 0.4 0.6 5A8A34 0.5 leafy
+
+shape FL_GOM_CHUKUDU
+    # Goma's great wooden scooter, the chukudu, loaded with sacks of potatoes and cabbages and pushed by its owner.
+    home place:GOMA | 0.008 0.8 3 | town
+    tyre 0 0.3 -1.1 0.3 0.14 8
+    tyre 0 0.3 1.2 0.3 0.14 8
+    tbox 0 0.36 -0.2 0.09 1.3 0 0.5 -0.2 0.09 1.3 8A5A30
+    tube 0 0.3 1.2 0 1.45 0.85 0.07 5 9A6A3A
+    tube -0.45 1.45 0.85 0.45 1.45 0.85 0.05 4 6A4020
+    tube 0 0.45 -1.1 0 0.95 -0.6 0.06 4 9A6A3A
+    blob 0 0.85 -0.45 0.34 0.33 0.48 D8CCA8 0.25 plain
+    blob 0 0.85 0.3 0.32 0.3 0.42 B89868 0.25 plain
+    blob 0 1.35 -0.2 0.3 0.28 0.42 E0D4B4 0.25 plain
+    blob 0 1.75 -0.3 0.22 0.2 0.22 78A850 0.5 plain
+    person 0.6 0 -0.3 90 push man top sleeveless E85A30 bottom shorts 2A2A34
+
+shape FL_PNR_COAST_VERANDA
+    # Pointe-Noire's old coast house: white with a wide gallery on slender posts and a big half-hipped roof of red tiles that shades it all round.
+    box -0.6 4.2 0 4.4 4.2 4.89 A
+    box 4.4 2.15 0 0.6 2.15 4.89 A
+    box 4.8 4.35 0 1.05 0.12 4.89 D8D0BC
+    repeat 5 0 0 2.39
+    tube 5.7 4.45 -4.77 5.7 7.75 -4.77 0.09 6 F8F6EE
+    railing 5.75 4.47 -4.79 0 1 9.58 0.95 2A7A8A 18
+    casements 3.82 4.55 -4.5 0 1 9 3 4 1 1.3 2.6 2A7A8A lit 0.3 bar
+    quad 6.5 7.7 4.89 6.5 7.7 -4.89 0.2 11.4 -3.52 0.2 11.4 3.52 B
+    quad 0.2 11.4 3.52 0.2 11.4 -3.52 -5.8 7.9 -4.89 -5.8 7.9 4.89 B:0.82
+    quad 6.5 7.7 4.89 0.2 11.4 3.52 -5.8 7.9 4.89 -5.8 7.9 4.89 B:0.9
+    quad 6.5 7.7 -4.89 -5.8 7.9 -4.89 -5.8 7.9 -4.89 0.2 11.4 -3.52 B:0.9
+    box -0.6 8.1 0 4.5 0.35 4.87 A
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 2A7A8A lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 2A7A8A lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 2A7A8A lit 0.2
+    tube -4.4 0 4.93 -4.4 8.4 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.4 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_PNR_SEA_FLATS
+    # The oil town's flats at Pointe-Noire: blue glass balconies in white frames over the shops and a jutting flat roof.
+    box 0 6.4 0 5 6.4 4.89 A
+    repeat 3 0 3 0
+    box 5.5 4.45 0 0.5 0.1 4.69 F4F6F6
+    repeat 3 0 3 0
+    box 5.96 5.05 -2.4 0.03 0.5 2.15 3A8AB0 glass
+    repeat 3 0 3 0
+    box 5.96 5.05 2.4 0.03 0.5 2.15 3A8AB0 glass
+    casements 5.02 4.7 -4.4 0 1 8.8 8.6 4 3 1.7 2.2 E8ECEE lit 0.35
+    box 5.06 8.6 0 0.12 4.3 0.18 1E5A7A
+    box 0.4 13.15 0 5.6 0.18 4.89 F4F6F6
+    box -2 13.8 1.76 1.4 0.6 1.37 A:0.8
+    box 5.06 13.55 0 0.12 0.22 4.89 1E5A7A
+    casements 4.2 1.2 4.91 -1 0 7.4 8.4 2 3 1 1.4 E8ECEE lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 8.4 2 3 1 1.4 E8ECEE lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 8.4 3 3 0.9 1.3 E8ECEE lit 0.2
+    tube -4.4 0 4.93 -4.4 12.8 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 12.8 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_PNR_STATION
+    # Pointe-Noire's station in the Norman manner: cream walls with dark mock timbering, arcades below, steep half-hipped red roofs and a tall tower.
+    box -3 4.5 0 5 4.5 24 F0E4C4
+    quad 2.8 9 25 2.8 9 -25 -3 14.5 -23 -3 14.5 23 A84430
+    quad -3 14.5 23 -3 14.5 -23 -8.8 9 -25 -8.8 9 25 8E3828
+    tri -8.8 9 25 2.8 9 25 -3 14.5 23 8E3828
+    tri 2.8 9 -25 -8.8 9 -25 -3 14.5 -23 8E3828
+    box -1 6 -18 4.6 6 5.5 F0E4C4
+    gable -1 12 -18 4.6 5.5 5 0.5 A84430 F0E4C4
+    box -1 6 18 4.6 6 5.5 F0E4C4
+    gable -1 12 18 4.6 5.5 5 0.5 A84430 F0E4C4
+    repeat 5 0 0 1.8
+    box 3.64 8.6 -21.6 0.04 3.2 0.14 5A3A28
+    repeat 5 0 0 1.8
+    box 3.64 8.6 14.4 0.04 3.2 0.14 5A3A28
+    repeat 3 0 3 0
+    box 3.66 5.4 -18 0.04 0.14 5.5 5A3A28
+    repeat 3 0 3 0
+    box 3.66 5.4 18 0.04 0.14 5.5 5A3A28
+    box -1 11 0 4 11 3.6 F0E4C4
+    box 3.05 15 -3.3 0.05 6 0.18 5A3A28
+    box 3.05 15 3.3 0.05 6 0.18 5A3A28
+    box -1 22.2 0 4.3 0.25 3.9 5A3A28
+    hip -1 22.4 0 4 3.6 7 0.4 A84430
+    tube -1 29 0 -1 31.5 0 0.1 4 3A3A3E
+    hoop 3.2 19 0 1.4 0.22 16 5A3A28
+    box 3.1 19 0 0.03 1 1 FAF8F0
+    tube 3.2 19 0 3.2 20 0 0.07 3 1A1A1A
+    tube 3.2 19 0 3.2 19 0.75 0.07 3 1A1A1A
+    repeat 3 0 0 2.2
+    box 3.05 14 -2.2 0.05 2 0.6 3A6A7A glass
+    tube 3.12 3 -2 3.12 3.8 -2.21 0.22 4 A84430
+    tube 3.12 3.8 -2.21 3.12 4.39 -2.8 0.22 4 A84430
+    tube 3.12 4.39 -2.8 3.12 4.6 -3.6 0.22 4 A84430
+    tube 3.12 4.6 -3.6 3.12 4.39 -4.4 0.22 4 A84430
+    tube 3.12 4.39 -4.4 3.12 3.8 -4.99 0.22 4 A84430
+    tube 3.12 3.8 -4.99 3.12 3 -5.2 0.22 4 A84430
+    tube 3.12 3 1.6 3.12 3.8 1.39 0.22 4 A84430
+    tube 3.12 3.8 1.39 3.12 4.39 0.8 0.22 4 A84430
+    tube 3.12 4.39 0.8 3.12 4.6 0 0.22 4 A84430
+    tube 3.12 4.6 0 3.12 4.39 -0.8 0.22 4 A84430
+    tube 3.12 4.39 -0.8 3.12 3.8 -1.39 0.22 4 A84430
+    tube 3.12 3.8 -1.39 3.12 3 -1.6 0.22 4 A84430
+    tube 3.12 3 5.2 3.12 3.8 4.99 0.22 4 A84430
+    tube 3.12 3.8 4.99 3.12 4.39 4.4 0.22 4 A84430
+    tube 3.12 4.39 4.4 3.12 4.6 3.6 0.22 4 A84430
+    tube 3.12 4.6 3.6 3.12 4.39 2.8 0.22 4 A84430
+    tube 3.12 4.39 2.8 3.12 3.8 2.21 0.22 4 A84430
+    tube 3.12 3.8 2.21 3.12 3 2 0.22 4 A84430
+    repeat 3 0 0 3.6
+    box 3.02 1.6 -3.6 0.04 1.6 1.4 3A2A20
+    tube 2.12 2.8 -9.95 2.12 3.52 -10.14 0.19 4 A84430
+    tube 2.12 3.52 -10.14 2.12 4.06 -10.68 0.19 4 A84430
+    tube 2.12 4.06 -10.68 2.12 4.25 -11.4 0.19 4 A84430
+    tube 2.12 4.25 -11.4 2.12 4.06 -12.12 0.19 4 A84430
+    tube 2.12 4.06 -12.12 2.12 3.52 -12.66 0.19 4 A84430
+    tube 2.12 3.52 -12.66 2.12 2.8 -12.85 0.19 4 A84430
+    tube 2.12 2.8 -6.55 2.12 3.52 -6.74 0.19 4 A84430
+    tube 2.12 3.52 -6.74 2.12 4.06 -7.28 0.19 4 A84430
+    tube 2.12 4.06 -7.28 2.12 4.25 -8 0.19 4 A84430
+    tube 2.12 4.25 -8 2.12 4.06 -8.72 0.19 4 A84430
+    tube 2.12 4.06 -8.72 2.12 3.52 -9.26 0.19 4 A84430
+    tube 2.12 3.52 -9.26 2.12 2.8 -9.45 0.19 4 A84430
+    tube 2.12 2.8 -3.15 2.12 3.52 -3.34 0.19 4 A84430
+    tube 2.12 3.52 -3.34 2.12 4.06 -3.88 0.19 4 A84430
+    tube 2.12 4.06 -3.88 2.12 4.25 -4.6 0.19 4 A84430
+    tube 2.12 4.25 -4.6 2.12 4.06 -5.33 0.19 4 A84430
+    tube 2.12 4.06 -5.33 2.12 3.52 -5.86 0.19 4 A84430
+    tube 2.12 3.52 -5.86 2.12 2.8 -6.05 0.19 4 A84430
+    repeat 3 0 0 3.4
+    box 2.02 1.5 -11.4 0.04 1.5 1.25 3A2A20
+    tube 2.12 2.8 6.05 2.12 3.52 5.86 0.19 4 A84430
+    tube 2.12 3.52 5.86 2.12 4.06 5.32 0.19 4 A84430
+    tube 2.12 4.06 5.32 2.12 4.25 4.6 0.19 4 A84430
+    tube 2.12 4.25 4.6 2.12 4.06 3.88 0.19 4 A84430
+    tube 2.12 4.06 3.88 2.12 3.52 3.34 0.19 4 A84430
+    tube 2.12 3.52 3.34 2.12 2.8 3.15 0.19 4 A84430
+    tube 2.12 2.8 9.45 2.12 3.52 9.26 0.19 4 A84430
+    tube 2.12 3.52 9.26 2.12 4.06 8.72 0.19 4 A84430
+    tube 2.12 4.06 8.72 2.12 4.25 8 0.19 4 A84430
+    tube 2.12 4.25 8 2.12 4.06 7.28 0.19 4 A84430
+    tube 2.12 4.06 7.28 2.12 3.52 6.74 0.19 4 A84430
+    tube 2.12 3.52 6.74 2.12 2.8 6.55 0.19 4 A84430
+    tube 2.12 2.8 12.85 2.12 3.52 12.66 0.19 4 A84430
+    tube 2.12 3.52 12.66 2.12 4.06 12.12 0.19 4 A84430
+    tube 2.12 4.06 12.12 2.12 4.25 11.4 0.19 4 A84430
+    tube 2.12 4.25 11.4 2.12 4.06 10.67 0.19 4 A84430
+    tube 2.12 4.06 10.67 2.12 3.52 10.14 0.19 4 A84430
+    tube 2.12 3.52 10.14 2.12 2.8 9.95 0.19 4 A84430
+    repeat 3 0 0 3.4
+    box 2.02 1.5 4.6 0.04 1.5 1.25 3A2A20
+    casements 2.02 5.6 -12.5 0 1 8.5 2.4 3 1 1.4 1.8 5A3A28 lit 0.3 bar
+    casements 2.02 5.6 4 0 1 8.5 2.4 3 1 1.4 1.8 5A3A28 lit 0.3 bar
+    casements 3.62 1 -23 0 1 10 7 3 2 1.3 1.9 5A3A28 lit 0.3
+    casements 3.62 1 13 0 1 10 7 3 2 1.3 1.9 5A3A28 lit 0.3
+    casements -8.02 1 23 0 -1 46 7 12 2 1.2 1.8 5A3A28
+    casements 1 1 24.02 -1 0 8 7 3 2 1.2 1.8 5A3A28
+    casements -7 1 -24.02 1 0 8 7 3 2 1.2 1.8 5A3A28
+
+shape FL_PNR_RAIL_OFFICE
+    # The long inter-war office of the Ocean Railway at Pointe-Noire: white floors of deep sun shelves and slim fins, a stair block at the middle. No trains.
+    box -3 6 0 4 6 26 F4F0E4
+    repeat 3 0 3.8 0
+    box 1.7 3.8 0 1 0.14 26.2 E0D8C4
+    repeat 14 0 0 4
+    box 1.6 7.8 -26 0.6 3.9 0.14 D8CCAC
+    casements 1.02 0.8 -25 0 1 50 10.6 13 3 2.6 2.2 4A6A6A lit 0.25
+    box -1 7 0 3.6 7 4 E8C89C
+    box -1 14.2 0 4 0.25 4.4 B8603C
+    box 2.62 7.6 0 0.04 5.4 1.2 3A5A6A glass
+    box 2.68 7.6 -0.45 0.04 5.4 0.08 F4F0E4
+    box 2.68 7.6 0.45 0.04 5.4 0.08 F4F0E4
+    box 3.4 4 0 1.2 0.18 3 B8603C
+    box -3 12.3 0 4.4 0.25 26.4 B8603C
+    casements 0.5 1 26.02 -1 0 7 10.4 2 3 1.2 2 4A6A6A
+    casements -6.5 1 -26.02 1 0 7 10.4 2 3 1.2 2 4A6A6A
+    casements -7.02 1 25 0 -1 50 10.4 13 3 1.6 1.8 4A6A6A
+
+shape FL_PNR_OIL_PLATFORM
+    # An oil platform standing far out in the sea off Pointe-Noire: a yellow frame on four legs, white modules, a lattice derrick and a crane.
+    repeat 2 0 0 16
+    cyl -7 -3 -8 1.1 1.1 17 8 D8A020
+    repeat 2 0 0 16
+    cyl 7 -3 -8 1.1 1.1 17 8 D8A020
+    tube -7 2 -8 7 12 -8 0.3 4 D8A020
+    tube -7 2 8 7 12 8 0.3 4 D8A020
+    tube 7 2 -8 7 12 8 0.3 4 D8A020
+    tube -7 2 -8 -7 12 8 0.3 4 D8A020
+    box 0 14.5 0 11 0.8 13 8A8E92
+    box -4 18 -6 4 2.8 5 E8ECEE
+    box -4 22.3 -7 3 1.5 3.5 E8ECEE
+    casements 0.02 16.4 -10 0 1 8 3.4 4 1 1 1.3 3A5A7A lit 0.5
+    box 4 17 8 4 1.8 4 C84830
+    tube 2 15 -5 4 36 -3 0.22 4 C83A28
+    tube 8 15 -5 6 36 -3 0.22 4 C83A28
+    tube 2 15 1 4 36 -1 0.22 4 C83A28
+    tube 8 15 1 6 36 -1 0.22 4 C83A28
+    repeat 4 0 5 0
+    tube 2.4 18 -4.6 7.6 22 -4.6 0.1 3 C83A28
+    box 5 36.3 -2 1.4 0.3 1.4 E8ECEE
+    cyl -8 15 9 0.6 0.6 8 8 E8ECEE
+    tube -8 23 9 -18 27 16 0.3 4 E8A020
+    tube -18 27 16 -18 8 16 0.04 3 2A2A2E
+    box 11 17 -10 3 0.3 3 3A8A5A
+    tube 11 14 -10 -4 14 -10 0.3 4 8A8E92
+    tube 9 16 12 17 22 16 0.18 4 8A8E92
+    blob 17.6 22.6 16.3 0.9 1.4 0.9 F8A030 0.6 plain glow
+
+shape FL_PNR_PIROGUE_REST
+    # A painted fishing pirogue drawn up on trestles by the kerb, its net heaped, a fisherman mending.
+    home place:POINTE_NOIRE | 0.006 0.8 3 | town
+    box 0 0.25 -1.6 0.6 0.25 0.1 6A4A30
+    box 0 0.25 1.6 0.6 0.25 0.1 6A4A30
+    hull 0 0.4 0 0.3 2.6 0 0.95 0 0.55 3.1 1E6AA8
+    box 0.5 0.86 0 0.05 0.07 2.2 F0C030
+    box 0.52 0.72 0 0.04 0.05 2.0 D83A2A
+    blob -0.1 1.0 -0.8 0.4 0.22 0.8 3A8A6A 0.8 plain
+    person 0.95 0 1.0 -160 sit man top sleeveless F0E8D0 bottom shorts 2A4A6A hat straw E0C880
+
+shape FL_BGL_PINK_WINDOWS
+    # Benguela's pink colonial front: tall white framed windows, a white cornice and a parapet with little urns before a tiled roof.
+    box 0 4.2 0 5 4.2 4.89 A
+    box 5.05 4.35 0 0.1 0.16 4.89 FAF6EE
+    repeat 4 0 0 3.19
+    box 5.04 6.1 -4.77 0.05 1.7 0.12 FAF6EE
+    casements 5.02 4.8 -4.5 0 1 9 3 3 1 1.2 2.6 FAF6EE lit 0.3 bar head FAF6EE sill FAF6EE
+    box 5.12 8.3 0 0.22 0.2 4.89 FAF6EE
+    box 4.95 8.95 0 0.16 0.45 4.89 A
+    box 4.95 9.45 0 0.2 0.08 4.89 FAF6EE
+    repeat 4 0 0 3.19
+    cyl 4.95 9.5 -4.77 0.12 0.24 0.35 8 FAF6EE
+    repeat 4 0 0 3.19
+    blob 4.95 10.0 -4.77 0.17 0.2 0.17 FAF6EE plain
+    hip -0.4 8.4 0 4.6 4.6 2.2 0.05 B
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 FAF6EE lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 FAF6EE lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 FAF6EE lit 0.2
+    tube -4.4 0 4.93 -4.4 8.4 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.4 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_BGL_SALMON_BALCONY
+    # Benguela's salmon two-storey house: a long iron balcony, green shutters, a curved middle gable trimmed in white.
+    box 0 4.4 0 5 4.4 4.89 A
+    box 5.05 4.3 0 0.08 0.14 4.89 FAF6EE
+    box 5.45 4.5 0 0.45 0.08 4.5 FAF6EE
+    railing 5.87 4.58 -4.5 0 1 9 1 2A2A2E 24
+    casements 5.02 4.65 -4.3 0 1 8.61 2.8 3 1 1.2 2.4 FAF6EE lit 0.3 shutters 3A7A5A bar
+    box 5.05 8.9 0 0.14 0.18 4.89 FAF6EE
+    box 4.9 9.4 0 0.14 0.35 2.35 A
+    blob 4.9 9.75 0 0.14 1.1 2.35 A plain
+    tube 5.1 9.4 -2.44 5.1 10.5 -1.17 0.1 4 FAF6EE
+    tube 5.1 10.5 -1.17 5.1 10.9 0 0.1 4 FAF6EE
+    tube 5.1 10.9 0 5.1 10.5 1.17 0.1 4 FAF6EE
+    tube 5.1 10.5 1.17 5.1 9.4 2.44 0.1 4 FAF6EE
+    hoop 5.1 9.9 0 0.4 0.1 10 FAF6EE
+    hip -0.4 9.0 0 4.6 4.69 2 0.1 B
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 FAF6EE lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 FAF6EE lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 FAF6EE lit 0.2
+    tube -4.4 0 4.93 -4.4 8.8 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.8 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_BGL_POPULO
+    # Nossa Senhora do Populo, 1748: a white baroque front with yellow pilasters, a curved gable, two square towers with little domes.
+    box -4 5.5 -1 8 5.5 9 FAF8F0
+    gable -4 11 -1 8 9 4 0.3 B8603C FAF8F0
+    box 4.6 6.5 0 1 6.5 6 FAF8F0
+    blob 4.6 13 0 1 3.4 4.4 FAF8F0 plain
+    tube 5.7 13 -6 5.7 14.4 -3.6 0.22 5 E8B030
+    tube 5.7 14.4 -3.6 5.7 16.4 0 0.22 5 E8B030
+    tube 5.7 16.4 0 5.7 14.4 3.6 0.22 5 E8B030
+    tube 5.7 14.4 3.6 5.7 13 6 0.22 5 E8B030
+    tube 4.8 16.4 0 4.8 19 0 0.14 4 3A3A3E
+    tube 4.8 18 -0.8 4.8 18 0.8 0.1 4 3A3A3E
+    box 4 9 9 2.6 9 2.6 FAF8F0
+    box 4 9 -9 2.6 9 2.6 FAF8F0
+    box 4 13.2 9 2.9 0.25 2.9 E8B030
+    box 4 13.2 -9 2.9 0.25 2.9 E8B030
+    box 4 18.2 9 2.9 0.3 2.9 E8B030
+    box 4 18.2 -9 2.9 0.3 2.9 E8B030
+    dome 4 18.4 9 2.4 3 C8603C
+    dome 4 18.4 -9 2.4 3 C8603C
+    tube 4 21.2 9 4 23 9 0.1 4 3A3A3E
+    tube 4 21.2 -9 4 23 -9 0.1 4 3A3A3E
+    box 6.65 15.7 9 0.04 1.5 0.8 3A2A22
+    box 6.65 15.7 -9 0.04 1.5 0.8 3A2A22
+    repeat 4 0 0 4
+    box 5.7 6.5 -6 0.12 6.5 0.3 E8B030
+    box 5.65 13 0 0.2 0.3 6.2 E8B030
+    box 5.65 2.8 0 0.04 2.8 1.3 5A3A26
+    tube 5.75 5.6 1.35 5.75 6.27 1.17 0.2 4 E8B030
+    tube 5.75 6.27 1.17 5.75 6.77 0.68 0.2 4 E8B030
+    tube 5.75 6.77 0.68 5.75 6.95 0 0.2 4 E8B030
+    tube 5.75 6.95 0 5.75 6.77 -0.67 0.2 4 E8B030
+    tube 5.75 6.77 -0.67 5.75 6.27 -1.17 0.2 4 E8B030
+    tube 5.75 6.27 -1.17 5.75 5.6 -1.35 0.2 4 E8B030
+    box 5.65 2.2 -4 0.04 2.2 0.8 5A3A26
+    box 5.65 2.2 4 0.04 2.2 0.8 5A3A26
+    repeat 3 0 0 4
+    box 5.66 9.5 -4 0.04 1.3 0.7 3A5A7A glass
+    box 6.66 6 9 0.04 1 0.6 3A5A7A glass
+    box 6.66 6 -9 0.04 1 0.6 3A5A7A glass
+    casements -12.02 2.5 7 0 -1 16 6 4 1 1.3 3 E8B030
+    casements 2 2.5 8.02 -1 0 3 6 1 1 1 2 E8B030
+    box 7.5 0.2 0 1.5 0.2 8 C8C0B0
+
+shape FL_BGL_GOVERNOR_PALACE
+    # The governor's palace of Benguela, like a Portuguese manor: long pink wings, white stone frames, a porch with a little pediment and hipped tile roofs.
+    box -3 4.8 0 5 4.8 22 E89890
+    box -3 9.8 0 5.4 0.25 22.4 FAF6EE
+    hip -3 10 -14 5 8 3.6 0.5 B05034
+    hip -3 10 14 5 8 3.6 0.5 B05034
+    box -2 6 0 5.4 6 6 E89890
+    box -2 12.2 0 5.8 0.25 6.4 FAF6EE
+    hip -2 12.4 0 5.4 6 4.2 0.5 B05034
+    tri 3.9 12.4 -4 3.9 12.4 4 3.9 14.8 0 FAF6EE
+    hoop 4.0 13.2 0 0.5 0.12 10 B86A5A
+    repeat 4 0 0 3.2
+    tube 5 0 -4.8 5 4.6 -4.8 0.3 8 FAF6EE
+    box 4.4 4.9 0 1.2 0.3 5.8 FAF6EE
+    railing 5.55 5.2 -5.7 0 1 11.4 1 2A2A2E 20
+    casements 3.42 5.8 -5 0 1 10 4 3 1 1.4 3 FAF6EE lit 0.3 head FAF6EE bar
+    repeat 5 0 0 3.2
+    box 2.05 0.3 -21.8 0.06 0.3 0.4 C8C0B0
+    casements 2.02 5.4 -21 0 1 14 3.6 5 1 1.3 2.8 FAF6EE lit 0.3 head FAF6EE sill FAF6EE
+    casements 2.02 5.4 7 0 1 14 3.6 5 1 1.3 2.8 FAF6EE lit 0.3 head FAF6EE sill FAF6EE
+    casements 2.02 1 -21 0 1 14 2.8 5 1 1.3 2.2 FAF6EE head FAF6EE
+    casements 2.02 1 7 0 1 14 2.8 5 1 1.3 2.2 FAF6EE head FAF6EE
+    casements 1 1.2 22.02 -1 0 8 7.6 3 2 1.1 2 FAF6EE
+    casements -7 1.2 -22.02 1 0 8 7.6 3 2 1.1 2 FAF6EE
+    casements -8.02 1.2 21 0 -1 42 7.6 11 2 1.1 2 FAF6EE
+
+shape FL_BGL_STATION
+    # Benguela's station house where the line inland begins: a cream and ochre two-storey front with three arches, a clock and a long awning. No trains.
+    box -3 5 0 4.5 5 15 F0D8A0
+    box -3 10.2 0 4.9 0.22 15.4 B8603C
+    hip -3 10.4 0 4.5 15 3 0.6 A84A30
+    box -1 6.5 0 3.5 6.5 4.6 F4E0AC
+    box -1 13.2 0 3.8 0.25 5 B8603C
+    blob 2.4 13.4 0 0.15 1.8 3 F4E0AC plain
+    hoop 2.7 14 0 0.7 0.16 14 2A2A2A
+    box 2.6 14 0 0.03 0.5 0.5 FAF8F0
+    tube 2.62 3.4 -1.75 2.62 4.02 -1.92 0.2 4 B8603C
+    tube 2.62 4.02 -1.92 2.62 4.48 -2.38 0.2 4 B8603C
+    tube 2.62 4.48 -2.38 2.62 4.65 -3 0.2 4 B8603C
+    tube 2.62 4.65 -3 2.62 4.48 -3.62 0.2 4 B8603C
+    tube 2.62 4.48 -3.62 2.62 4.02 -4.08 0.2 4 B8603C
+    tube 2.62 4.02 -4.08 2.62 3.4 -4.25 0.2 4 B8603C
+    tube 2.62 3.4 1.25 2.62 4.02 1.08 0.2 4 B8603C
+    tube 2.62 4.02 1.08 2.62 4.48 0.63 0.2 4 B8603C
+    tube 2.62 4.48 0.63 2.62 4.65 0 0.2 4 B8603C
+    tube 2.62 4.65 0 2.62 4.48 -0.62 0.2 4 B8603C
+    tube 2.62 4.48 -0.62 2.62 4.02 -1.08 0.2 4 B8603C
+    tube 2.62 4.02 -1.08 2.62 3.4 -1.25 0.2 4 B8603C
+    tube 2.62 3.4 4.25 2.62 4.02 4.08 0.2 4 B8603C
+    tube 2.62 4.02 4.08 2.62 4.48 3.62 0.2 4 B8603C
+    tube 2.62 4.48 3.62 2.62 4.65 3 0.2 4 B8603C
+    tube 2.62 4.65 3 2.62 4.48 2.38 0.2 4 B8603C
+    tube 2.62 4.48 2.38 2.62 4.02 1.92 0.2 4 B8603C
+    tube 2.62 4.02 1.92 2.62 3.4 1.75 0.2 4 B8603C
+    repeat 3 0 0 3
+    box 2.54 1.8 -3 0.04 1.8 1.05 4A2E20
+    casements 2.52 6 -4.2 0 1 8.4 4.4 3 1 1.2 3 FAF6EE lit 0.3 bar
+    quad 4 4.2 -4.6 4 4.2 -15 1.5 5 -15 1.5 5 -4.6 8A5A48
+    quad 4 4.2 15 4 4.2 4.6 1.5 5 4.6 1.5 5 15 8A5A48
+    repeat 4 0 0 3.4
+    tube 3.8 0 -14.8 3.8 4.2 -14.8 0.12 5 FAF6EE
+    repeat 4 0 0 3.4
+    tube 3.8 0 4.6 3.8 4.2 4.6 0.12 5 FAF6EE
+    casements 1.52 1 -14.5 0 1 9.5 2.8 3 1 1.2 2.4 8A4A36
+    casements 1.52 1 5 0 1 9.5 2.8 3 1 1.2 2.4 8A4A36
+    casements 1.52 5.8 -14.5 0 1 9.5 3 3 1 1.2 2.2 FAF6EE lit 0.3 head B8603C
+    casements 1.52 5.8 5 0 1 9.5 3 3 1 1.2 2.2 FAF6EE lit 0.3 head B8603C
+    casements 1 1.4 15.02 -1 0 8 7.6 3 2 1.1 2 FAF6EE
+    casements -7 1.4 -15.02 1 0 8 7.6 3 2 1.1 2 FAF6EE
+    casements -7.52 1.4 14 0 -1 28 7.6 7 2 1.1 2 FAF6EE
+
+shape FL_BGL_KUPAPATA
+    # Benguela's motorbike taxis waiting in a pair, red and blue, their helmets on the tanks and a rider chatting.
+    home place:BENGUELA | 0.007 0.8 3 | town
+    motorbike 0 0 -0.9 0 C8302A
+    motorbike 0 0 0.9 0 1E5AA8
+    blob 0 1.12 -0.7 0.18 0.15 0.19 E8E8E4 plain
+    blob 0 1.12 1.1 0.18 0.15 0.19 C8302A plain
+    person 0.8 0 0.1 0 stand man top jacket E8A020 bottom trousers 2A2A36
+    person 1.0 0 0.9 -100 stand man top tshirt F0F0EC bottom trousers 4A5A78 hat cap 2A2A30
+
+shape FL_BJM_LOGGIA_HOUSE
+    # Bujumbura's white colonial shop house: a loggia of broad round arches under a low hip roof of red tiles, a palm-green door band.
+    box -0.5 4.3 0 4.5 4.3 4.89 A
+    box 4.5 2.15 0 0.5 2.15 4.89 A
+    box 4.6 4.4 0 0.95 0.14 4.89 E0D8C8
+    repeat 3 0 0 4.77
+    box 5.3 6.2 -4.77 0.25 1.7 0.12 A
+    tube 5.55 5.9 -0.19 5.55 7.03 -0.48 0.18 4 FAF8F2
+    tube 5.55 7.03 -0.48 5.55 7.85 -1.28 0.18 4 FAF8F2
+    tube 5.55 7.85 -1.28 5.55 8.15 -2.39 0.18 4 FAF8F2
+    tube 5.55 8.15 -2.39 5.55 7.85 -3.48 0.18 4 FAF8F2
+    tube 5.55 7.85 -3.48 5.55 7.03 -4.29 0.18 4 FAF8F2
+    tube 5.55 7.03 -4.29 5.55 5.9 -4.59 0.18 4 FAF8F2
+    tube 5.55 5.9 4.59 5.55 7.03 4.29 0.18 4 FAF8F2
+    tube 5.55 7.03 4.29 5.55 7.85 3.49 0.18 4 FAF8F2
+    tube 5.55 7.85 3.49 5.55 8.15 2.39 0.18 4 FAF8F2
+    tube 5.55 8.15 2.39 5.55 7.85 1.29 0.18 4 FAF8F2
+    tube 5.55 7.85 1.29 5.55 7.03 0.48 0.18 4 FAF8F2
+    tube 5.55 7.03 0.48 5.55 5.9 0.19 0.18 4 FAF8F2
+    box 5.3 8.45 0 0.28 0.35 4.89 A
+    box 5.3 5.05 0 0.08 0.5 4.79 A:0.9
+    repeat 4 0 0 2.39
+    box 4.02 5.9 -3.58 0.03 1.4 0.59 2E6A50
+    hip 0.2 8.8 0 5.3 4.5 2.6 0.55 B
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 2E6A50 lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 2E6A50 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 2E6A50 lit 0.2
+    tube -4.4 0 4.93 -4.4 8.6 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.6 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_BJM_CLAUSTRA_BLOCK
+    # Bujumbura's three-storey block with a screen of pierced concrete to let the lake wind through, pale walls and a flat roof with a thin canopy.
+    box 0 5.9 0 5 5.9 4.89 A
+    box 5.3 8.2 -2.54 0.25 3.6 2.25 F4ECDC
+    repeat 6 0 1.15 0
+    box 5.57 5.0 -4.21 0.01 0.28 0.22 6A5A4A
+    repeat 6 0 1.15 0
+    box 5.57 5.0 -3.37 0.01 0.28 0.22 6A5A4A
+    repeat 6 0 1.15 0
+    box 5.57 5.0 -2.54 0.01 0.28 0.22 6A5A4A
+    repeat 6 0 1.15 0
+    box 5.57 5.0 -1.71 0.01 0.28 0.22 6A5A4A
+    repeat 6 0 1.15 0
+    box 5.57 5.0 -0.88 0.01 0.28 0.22 6A5A4A
+    casements 5.02 4.8 0.39 0 1 4.3 6.6 2 3 1.6 1.4 3A6A7A lit 0.3 bar sill F4ECDC
+    repeat 3 0 2.4 0
+    box 5.4 6.5 2.54 0.4 0.07 2.25 F4ECDC
+    box 0.5 11.95 0 5.7 0.14 4.89 B
+    repeat 3 0 0 4.3
+    tube 5.6 12 -4.3 5.6 13.2 -4.3 0.08 4 8A8E92
+    box 2.5 13.3 0 3.6 0.08 4.89 B
+    casements 4.2 1.2 4.91 -1 0 7.4 8.4 2 3 1 1.4 3A6A7A lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 8.4 2 3 1 1.4 3A6A7A lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 8.4 3 3 0.9 1.3 3A6A7A lit 0.2
+    tube -4.4 0 4.93 -4.4 11.8 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 11.8 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_BJM_CATHEDRAL
+    # Regina Mundi, Bujumbura's cathedral: a long pale church with a red roof and a tall slender tower that ends in a spire.
+    box -3 6 -2 7.5 6 18 F0E4C8
+    gable -3 12 -2 7.5 18 5 0.8 A84830 F0E4C8
+    box -11.8 3.5 -2 1.6 3.5 17 E4D4B4
+    box -11.8 7.2 -2 2 0.2 17.4 A84830
+    repeat 8 0 0 4.2
+    box 4.55 6 -16.7 0.06 4.4 0.5 C8A878
+    repeat 7 0 0 4.2
+    box 4.54 5.8 -14.6 0.04 3.2 0.8 3A5A9A glass
+    repeat 7 0 0 4.2
+    blob 4.54 9 -14.6 0.08 0.8 0.8 3A5A9A plain
+    box -3 8 17 5 8 1.6 F0E4C8
+    tube -0.6 11 18.75 -0.92 12.2 18.75 0.18 4 C8A878
+    tube -0.92 12.2 18.75 -1.8 13.08 18.75 0.18 4 C8A878
+    tube -1.8 13.08 18.75 -3 13.4 18.75 0.18 4 C8A878
+    tube -3 13.4 18.75 -4.2 13.08 18.75 0.18 4 C8A878
+    tube -4.2 13.08 18.75 -5.08 12.2 18.75 0.18 4 C8A878
+    tube -5.08 12.2 18.75 -5.4 11 18.75 0.18 4 C8A878
+    tube -5.4 11 18.75 -5.08 9.8 18.75 0.18 4 C8A878
+    tube -5.08 9.8 18.75 -4.2 8.92 18.75 0.18 4 C8A878
+    tube -4.2 8.92 18.75 -3 8.6 18.75 0.18 4 C8A878
+    tube -3 8.6 18.75 -1.8 8.92 18.75 0.18 4 C8A878
+    tube -1.8 8.92 18.75 -0.92 9.8 18.75 0.18 4 C8A878
+    tube -0.92 9.8 18.75 -0.6 11 18.75 0.18 4 C8A878
+    box -3 11 18.65 1.7 1.7 0.04 3A5A9A glass
+    box -3 3.5 18.65 2.4 3.5 0.04 5A3A28
+    box 5.5 18 16 2.8 18 2.8 E8D8B8
+    box 8.35 24 16 0.05 8 0.5 6A5040
+    box 8.35 24 14.6 0.05 8 0.2 6A5040
+    box 8.35 24 17.4 0.05 8 0.2 6A5040
+    box 5.5 36.3 16 3.2 0.3 3.2 C8A878
+    spire 5.5 36.6 16 2.8 13 8 A84830
+    tube 5.5 49 16 5.5 52 16 0.14 4 3A3A3E
+    tube 5.5 50.8 15 5.5 50.8 17 0.11 4 3A3A3E
+    casements -13.42 1.5 14 0 -1 32 4 9 1 1.2 2.4 C8A878
+
+shape FL_BJM_ROYAL_HUT
+    # The living museum of Bujumbura: the great thatched hut of a royal enclosure with its woven reed fence and a row of tall drums with drummers.
+    cyl 0 0 0 9 9 3.2 18 B8924A
+    cyl 0 3 0 11.5 9 1.6 18 A8823A
+    cyl 0 4.6 0 9 5.6 3 18 B89248
+    cyl 0 7.6 0 5.6 2 2.8 18 A8823A
+    spire 0 10.4 0 2 2.2 12 8A6A30
+    box 8.95 1.5 0 0.12 1.5 1.3 3A2A1A
+    ring 24 9.1 3
+    box 0 1.4 0 0.08 1.4 0.12 8A6A38
+    repeat 8 0 0 2
+    box 12 0.9 -19 0.08 0.9 0.95 C8A45A
+    repeat 8 0 0 2
+    box 12 0.9 5 0.08 0.9 0.95 C8A45A
+    repeat 9 0 0 2
+    tube 12.05 0 -20 12.05 2.1 -20 0.09 4 7A5A30
+    repeat 9 0 0 2
+    tube 12.05 0 4 12.05 2.1 4 0.09 4 7A5A30
+    repeat 4 0 0 1.5
+    cyl 11 0 -2.3 0.32 0.55 1.3 12 7A3E22
+    repeat 4 0 0 1.5
+    cyl 11 1.3 -2.3 0.58 0.58 0.1 12 E0D0B0
+    person 10 0 -2.3 0 drum man top sleeveless C8302A bottom wrap F0F0EC uniform
+    person 10 0 -0.8 0 drum man top sleeveless C8302A bottom wrap F0F0EC uniform
+    person 10 0 0.7 0 drum man top sleeveless C8302A bottom wrap F0F0EC uniform
+    person 10 0 2.2 0 drum man top sleeveless C8302A bottom wrap F0F0EC uniform
+    blob -10 4 -10 3.5 4 3.5 3A6A28 0.4 leafy
+    blob -9 3.5 11 3 3.5 3 4A7A30 0.4 leafy
+
+shape FL_BJM_LAKE_PORT
+    # The port of Bujumbura on Lake Tanganyika: a long white-gabled warehouse, two yellow quay cranes and a blue lake freighter.
+    home place:BUJUMBURA | 0.002 4 30 | away
+    box -13 0.5 0 9 0.53 34 9A968C
+    box -15 4.5 -12 4.5 3.5 18 F0ECE0
+    gable -15 8 -12 4.5 18 2.6 0.5 A84830 F0ECE0
+    repeat 4 0 0 8
+    box -10.42 3 -24 0.05 2 2 4A6A7A
+    repeat 6 0 0 5
+    box -10.42 6.6 -26 0.05 0.6 0.7 3A4A5A
+    casements -15.5 2 6.02 1 0 4 3 1 1 1 1.2 4A6A7A
+    casements -19.52 2 4 0 -1 32 4 8 1 1.2 1.6 4A6A7A
+    repeat 2 0 0 16
+    tube -7 1 6 -7 17 6 0.45 6 E8B020
+    repeat 2 0 0 16
+    box -7 17.8 6 1.2 1 1.2 E8B020
+    repeat 2 0 0 16
+    tube -6.5 18.5 6 3 23 8 0.25 4 E8B020
+    repeat 2 0 0 16
+    tube -11 18.5 6 -7 21 6 0.25 4 E8B020
+    repeat 2 0 0 16
+    tube 3 23 8 3 9 8 0.04 3 2A2A2E
+    hull 4 -0.6 6 3.4 19 4 3 6 4.2 23 1E4E8A
+    box 4 1.2 6 4.22 0.25 19 B83828
+    box 4 3.3 2 3.2 0.5 9 8A5A3A
+    repeat 4 0 0 4
+    box 4 4.6 -3 2.4 0.9 1.6 3A7A5A
+    box 4 6 -10 3 3 3.5 F4F4F0
+    casements 7.02 4.4 -13 0 1 6 4 3 2 1.2 1 2A3A4A lit 0.5
+    box 4 9.2 -10 3.6 0.2 4 1E4E8A
+    cyl 3 9.4 -11 0.7 0.6 2.4 10 B83828
+    tube 4 3 22 4 12 22 0.14 4 E8E8E4
+    box 4 0.02 0 8 0.02 34 2E6E90 water
+
+shape FL_BJM_BANANA_LOAD
+    # A Burundian market round: bunches of green bananas stood at the kerb and more tied on a bicycle.
+    home place:BUJUMBURA | 0.007 0.8 3 | town
+    bicycle 0 0 1.2 0 3A3A40
+    blob 0 1.2 0.5 0.3 0.36 0.3 7AA838 0.55 plain
+    blob 0 1.75 0.5 0.26 0.3 0.26 8AB840 0.55 plain
+    blob 0.24 0.9 0.55 0.18 0.34 0.22 8AB840 0.55 plain
+    blob -0.24 0.9 0.55 0.18 0.34 0.22 7AA838 0.55 plain
+    repeat 4 0 0 0.62
+    blob 0 0.32 -1.8 0.28 0.34 0.28 7AA838 0.55 plain
+    repeat 4 0 0 0.62
+    tube 0 0.6 -1.8 0.05 0.85 -1.75 0.04 3 4A6A20
+    person -0.8 0 -0.8 0 stand woman top shirt C83A8A bottom wrap 2A5AA8 hat turban F0E0C0
+
+shape FL_MWZ_DUKA_PEDIMENT
+    # Mwanza's Indian-built shop house: a painted upper gallery with turned posts and a stepped, curved pediment with a date roundel.
+    box -0.5 4.3 0 4.5 4.3 4.89 A
+    box 4.5 2.15 0 0.5 2.15 4.89 A
+    box 4.8 4.35 0 1.1 0.12 4.89 E0D4BC
+    repeat 5 0 0 2.39
+    tube 5.75 4.45 -4.77 5.75 7.6 -4.77 0.1 6 2A6A8A
+    repeat 5 0 0 2.39
+    box 5.75 7.35 -4.77 0.1 0.25 0.2 2A6A8A
+    railing 5.8 4.47 -4.79 0 1 9.58 0.95 2A6A8A 28
+    casements 4.02 4.6 -4.36 0 1 8.72 2.8 4 1 1.2 2.4 F4F0E4 lit 0.3 shutters 2A6A8A
+    box 5.0 7.75 0 1.1 0.14 4.89 B
+    box 4.3 8.6 0 0.35 0.75 4.89 A
+    box 4.3 9.55 0 0.35 0.25 2.54 A
+    blob 4.3 9.8 0 0.35 1.2 1.96 A plain
+    box 4.68 9.34 0 0.05 0.08 4.89 F4F0E4
+    box 4.68 9.82 0 0.05 0.08 2.54 F4F0E4
+    hoop 4.75 10.3 0 0.5 0.12 12 F4F0E4
+    repeat 2 0 0 9.1
+    spire 4.3 9.35 -4.55 0.28 0.9 8 F4F0E4
+    box -1 8.75 0 4 0.15 4.79 B
+    casements 4.2 1.2 4.85 -1 0 7.4 5.4 2 2 1 1.4 F4F0E4 lit 0.2
+    casements -3.2 1.2 -4.85 1 0 7.4 5.4 2 2 1 1.4 F4F0E4 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F4F0E4 lit 0.2
+    tube -4.4 0 4.93 -4.4 8.4 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.4 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_MWZ_PILLAR_HOUSE
+    # A Mwanza lake house: thick white pillars hold a red iron roof over an open upper floor, walls washed in a strong colour.
+    box -0.8 4.2 0 4.2 4.2 4.89 A
+    box 4.2 2.15 0 0.8 2.15 4.89 A
+    box 4.6 4.35 0 1.3 0.14 4.89 D8D0BC
+    repeat 3 0 0 4.71
+    cyl 5.5 4.45 -4.71 0.3 0.26 3.3 10 FAF8F2
+    repeat 3 0 0 4.71
+    box 5.5 7.85 -4.71 0.36 0.12 0.18 FAF8F2
+    box 5.55 5.0 0 0.08 0.5 4.69 FAF8F2
+    casements 3.42 4.6 -4.5 0 1 9 2.8 3 1 1.6 2.2 FAF8F2 lit 0.3 bar
+    quad 6.8 7.9 4.89 6.8 7.9 -4.89 -0.6 11 -4.89 -0.6 11 4.89 B
+    quad -0.6 11 4.89 -0.6 11 -4.89 -5.6 8.6 -4.89 -5.6 8.6 4.89 B:0.8
+    tri -5 8.4 -4.89 -0.6 11 -4.89 6.2 8.1 -4.89 A:0.8
+    tri -5 8.4 4.89 6.2 8.1 4.89 -0.6 11 4.89 A:0.8
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 FAF8F2 lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 FAF8F2 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 FAF8F2 lit 0.2
+    tube -4.4 0 4.93 -4.4 8.4 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.4 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_MWZ_BISMARCK_ROCK
+    # Bismarck Rock off the Kamanga landing: rounded granite blocks standing in Lake Victoria, one great boulder balanced on a narrow seat high above.
+    blob 0 0.4 0 6.5 3.2 7.5 A08C7A 0.22 plain
+    blob 2.5 0.2 7.5 3.6 2.2 3.4 8E7C6C 0.22 plain
+    blob -3 0.2 -8 4.4 2.8 4 AC9884 0.22 plain
+    blob -0.8 4.6 -1.5 3.8 3.4 4.2 B8A490 0.22 plain
+    blob 0.8 3.8 3.4 2.6 2.4 2.8 9C8876 0.22 plain
+    blob -0.4 8 -1.4 1.8 1.2 1.9 8A786A 0.22 plain
+    blob 0 10.9 -1.2 3 2.9 3.3 BEAA94 0.18 plain
+    blob 5.5 -0.1 -4 2 1.2 2.2 94826E 0.22 plain
+    blob 1.5 0 11.5 1.6 1 1.8 A08C7A 0.22 plain
+    blob -6 0 4 2.4 1.4 2.6 9C8876 0.22 plain
+    tube -0.2 13.5 -1 0.1 14.4 -0.9 0.03 3 1E1E1E
+    blob 0.1 14.6 -0.9 0.22 0.3 0.18 1E1E1E plain
+    blob 0.25 14.95 -0.85 0.14 0.15 0.14 E8E8E4 plain
+    blob 1.6 3.4 -4.6 0.9 0.5 0.9 3A7A30 0.5 leafy
+
+shape FL_MWZ_GRANITE_PILE
+    # The granite of Rock City: smooth lumpy boulders piled on one another among green bushes.
+    home place:MWANZA | 0.012 8 70
+    blob 0 0.96 0 5.52 3.6 6 A8947E 0.22 plain
+    blob 1.44 5.28 -0.96 3.36 2.64 3.6 BCA892 0.22 plain
+    blob 0.96 7.8 -0.6 2.4 1.8 2.16 9E8A76 0.22 plain
+    blob -1.8 1.68 6.6 3.12 4.08 2.64 B4A08A 0.22 plain
+    blob 2.4 0.6 -6.72 2.88 2.16 3.12 94826E 0.22 plain
+    blob 4.56 0.36 4.08 1.92 1.32 1.8 A8947E 0.22 plain
+    blob -3.6 2.88 -3.6 1.6 1.4 1.8 3E7230 0.5 leafy
+    blob 3.12 2.4 2.88 1.2 1.1 1.3 4A8034 0.5 leafy
+
+shape FL_MWZ_CLOCK_TOWER
+    # Mwanza's town clock at the junction: a square white tower with a clock face on the road side and a little red cap, in a planted ring.
+    cyl 0 0 0 7 7 0.5 20 C8C0B0
+    cyl 0 0.5 0 5.5 5.5 0.4 20 4A8A34
+    box 0 2 0 2.8 1.6 2.8 A89484
+    box 0 3.8 0 2.3 0.2 2.3 F4F2EA
+    box 0 10 0 1.7 6 1.7 F4F2EA
+    box 0 16.2 0 2.2 0.25 2.2 B8402C
+    box 0 18.4 0 1.9 2 1.9 F4F2EA
+    hoop 2.0 18.4 0 1.4 0.2 16 2A2A2E
+    box 1.93 18.4 0 0.02 1.1 1.1 FAF8F0
+    tube 2.04 18.4 0 2.04 19.6 0 0.07 3 1A1A1A
+    tube 2.04 18.4 0 2.04 18.4 0.8 0.07 3 1A1A1A
+    box 0 20.6 0 2.3 0.2 2.3 F4F2EA
+    hip 0 20.8 0 2 2 2.6 0.3 B8402C
+    tube 0 23.2 0 0 25.4 0 0.08 4 3A3A3E
+    box 1.74 8 0 0.04 2.4 0.4 6A7A8A
+    box 1.74 13 0 0.04 1.2 0.4 6A7A8A
+    ring 12 6.2 0
+    blob 0 1 0 0.7 0.6 0.7 C8403A 0.4 leafy
+
+shape FL_MWZ_GERMAN_MANSION
+    # The old German house on Robert Koch Hill: white with arcaded verandas and a red roof, sitting on a heap of granite boulders above the town.
+    blob 0 1 0 14 7 18 A8947E 0.3 plain
+    blob 6 3 12 7 6 8 BCA892 0.22 plain
+    blob 5 2 -13 8 7 7 9E8A76 0.22 plain
+    blob -8 5 -6 9 8 9 B4A08A 0.22 plain
+    blob 10 2 1 5 4 6 94826E 0.22 plain
+    blob 9 7 9 3.4 3 3.6 BEAA94 0.22 plain
+    box -2 9 0 7 1.5 11 8A7A6A
+    box -3 14 0 4.5 3.6 8.5 F4F0E4
+    repeat 7 0 0 2.85
+    box 3.4 12.4 -8.55 0.25 2 0.25 F4F0E4
+    tube 3.66 13.2 -5.93 3.66 13.8 -6.09 0.14 4 E8E0CC
+    tube 3.66 13.8 -6.09 3.66 14.24 -6.53 0.14 4 E8E0CC
+    tube 3.66 14.24 -6.53 3.66 14.4 -7.13 0.14 4 E8E0CC
+    tube 3.66 14.4 -7.13 3.66 14.24 -7.73 0.14 4 E8E0CC
+    tube 3.66 14.24 -7.73 3.66 13.8 -8.17 0.14 4 E8E0CC
+    tube 3.66 13.8 -8.17 3.66 13.2 -8.33 0.14 4 E8E0CC
+    tube 3.66 13.2 -3.08 3.66 13.8 -3.24 0.14 4 E8E0CC
+    tube 3.66 13.8 -3.24 3.66 14.24 -3.68 0.14 4 E8E0CC
+    tube 3.66 14.24 -3.68 3.66 14.4 -4.28 0.14 4 E8E0CC
+    tube 3.66 14.4 -4.28 3.66 14.24 -4.88 0.14 4 E8E0CC
+    tube 3.66 14.24 -4.88 3.66 13.8 -5.32 0.14 4 E8E0CC
+    tube 3.66 13.8 -5.32 3.66 13.2 -5.48 0.14 4 E8E0CC
+    tube 3.66 13.2 -0.23 3.66 13.8 -0.39 0.14 4 E8E0CC
+    tube 3.66 13.8 -0.39 3.66 14.24 -0.83 0.14 4 E8E0CC
+    tube 3.66 14.24 -0.83 3.66 14.4 -1.43 0.14 4 E8E0CC
+    tube 3.66 14.4 -1.43 3.66 14.24 -2.03 0.14 4 E8E0CC
+    tube 3.66 14.24 -2.03 3.66 13.8 -2.47 0.14 4 E8E0CC
+    tube 3.66 13.8 -2.47 3.66 13.2 -2.63 0.14 4 E8E0CC
+    tube 3.66 13.2 2.62 3.66 13.8 2.46 0.14 4 E8E0CC
+    tube 3.66 13.8 2.46 3.66 14.24 2.02 0.14 4 E8E0CC
+    tube 3.66 14.24 2.02 3.66 14.4 1.42 0.14 4 E8E0CC
+    tube 3.66 14.4 1.42 3.66 14.24 0.82 0.14 4 E8E0CC
+    tube 3.66 14.24 0.82 3.66 13.8 0.38 0.14 4 E8E0CC
+    tube 3.66 13.8 0.38 3.66 13.2 0.22 0.14 4 E8E0CC
+    tube 3.66 13.2 5.47 3.66 13.8 5.31 0.14 4 E8E0CC
+    tube 3.66 13.8 5.31 3.66 14.24 4.87 0.14 4 E8E0CC
+    tube 3.66 14.24 4.87 3.66 14.4 4.27 0.14 4 E8E0CC
+    tube 3.66 14.4 4.27 3.66 14.24 3.67 0.14 4 E8E0CC
+    tube 3.66 14.24 3.67 3.66 13.8 3.23 0.14 4 E8E0CC
+    tube 3.66 13.8 3.23 3.66 13.2 3.07 0.14 4 E8E0CC
+    tube 3.66 13.2 8.32 3.66 13.8 8.16 0.14 4 E8E0CC
+    tube 3.66 13.8 8.16 3.66 14.24 7.72 0.14 4 E8E0CC
+    tube 3.66 14.24 7.72 3.66 14.4 7.12 0.14 4 E8E0CC
+    tube 3.66 14.4 7.12 3.66 14.24 6.52 0.14 4 E8E0CC
+    tube 3.66 14.24 6.52 3.66 13.8 6.08 0.14 4 E8E0CC
+    tube 3.66 13.8 6.08 3.66 13.2 5.92 0.14 4 E8E0CC
+    box 3.4 14.9 0 0.3 0.3 8.8 F4F0E4
+    casements 1.52 11 -8 0 1 16 3.6 6 1 1.1 2.4 3A5A4A lit 0.3
+    casements 1.52 15.4 -8 0 1 16 1.8 7 1 1 1.4 3A5A4A lit 0.3
+    hip -2 17.6 0 6 9 4 0.8 B04430
+    casements 1 11 8.52 -1 0 8 5.6 3 2 1 1.3 3A5A4A
+    casements -7 11 -8.52 1 0 8 5.6 3 2 1 1.3 3A5A4A
+    casements -7.52 11 8 0 -1 16 5.6 5 2 1 1.3 3A5A4A
+    blob 8 8 -6 3 2.6 3 3A6A28 0.4 leafy
+    blob 2 6 17 4 3.4 4 4A7A30 0.4 leafy
+    blob 11 4 -9 2.6 2.4 2.6 3E7230 0.4 leafy
+
+shape FL_MWZ_DAGAA_STALL
+    # Dagaa, the little sun-dried fish of Lake Victoria, heaped on sacking and filled into sacks for sale.
+    home place:MWANZA | 0.007 0.8 3 | town
+    box 0 0.06 -0.3 0.55 0.06 1.2 A89060
+    blob 0 0.2 -0.9 0.4 0.22 0.45 B8B0A0 0.8 plain
+    blob 0.05 0.2 0.1 0.45 0.25 0.5 C8BCA4 0.8 plain
+    cyl -0.1 0 1.35 0.3 0.34 0.7 10 D8CCA8
+    blob -0.1 0.72 1.35 0.3 0.13 0.3 B8B0A0 0.8 plain
+    cyl 0.1 0 2.0 0.28 0.32 0.6 10 C8B890
+    blob 0.1 0.62 2.0 0.28 0.12 0.28 C8BCA4 0.8 plain
+    person -0.85 0 -0.2 0 squat woman top shirt 3AA860 bottom wrap D8A030 hat turban 3A8A5A
+    person 0.9 0 1.0 180 stand woman top shirt E8582A bottom wrap 2A5AA8 hat turban E8A030 carry basket
+
+shape FL_ARU_POST_VERANDA
+    # Arusha's old shop street: a low upper floor under a wide green iron roof on timber posts, walls in coffee and cream.
+    box -0.5 3.9 0 4.5 3.9 4.89 A
+    box 4.5 2.15 0 0.5 2.15 4.89 A
+    box 5.0 4.3 0 1.1 0.12 4.89 6A4228
+    repeat 5 0 0 2.39
+    tube 5.9 4.4 -4.77 5.9 7.0 -4.77 0.11 5 6A4228
+    railing 5.95 4.42 -4.79 0 1 9.58 0.9 6A4228 14
+    casements 4.02 4.5 -4.5 0 1 9 2.4 3 1 1.3 2 F0E4CC lit 0.3 shutters 6A4228
+    quad 6.9 6.9 4.89 6.9 6.9 -4.89 3.6 8.1 -4.89 3.6 8.1 4.89 B
+    quad 3.6 8.1 4.89 3.6 8.1 -4.89 -0.5 10.4 -4.89 -0.5 10.4 4.89 B:0.92
+    quad -0.5 10.4 4.89 -0.5 10.4 -4.89 -5.6 7.6 -4.89 -5.6 7.6 4.89 B:0.8
+    tri -5 7.8 -4.89 -0.5 10.4 -4.89 4 7.8 -4.89 A:0.85
+    tri -5 7.8 4.89 4 7.8 4.89 -0.5 10.4 4.89 A:0.85
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F0E4CC lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F0E4CC lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F0E4CC lit 0.2
+    tube -4.4 0 4.93 -4.4 7.8 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 7.8 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_ARU_SAFARI_OFFICE
+    # Arusha's newer block for the safari trade: stone facing, deep yellow piers, green glass and a roof terrace with a reed shade.
+    box 0 5.6 0 5 5.6 4.89 A
+    repeat 4 0 0 3.19
+    box 5.1 7.7 -4.77 0.14 3.5 0.12 E8A828
+    casements 5.02 4.6 -4.5 0 1 9 6.4 3 2 2.4 2.2 2E6A58 lit 0.35 bar
+    box 5.07 7.75 0 0.1 0.2 4.89 8A7A64
+    repeat 9 0 0 1.08
+    box 5.04 4.3 -4.3 0.05 0.18 0.39 8A7A64
+    box 5.1 11.35 0 0.16 0.2 4.89 E8A828
+    railing 4.9 11.5 -4.79 0 1 9.58 0.9 4A3A2A 16
+    repeat 3 0 0 3.91
+    tube 3.5 11.2 -3.91 3.5 13.4 -3.91 0.09 4 6A4228
+    repeat 3 0 0 3.91
+    tube -2.5 11.2 -3.91 -2.5 13.4 -3.91 0.09 4 6A4228
+    box 0.5 13.5 0 3.6 0.14 4.5 B8924A
+    casements 4.2 1.2 4.91 -1 0 7.4 8.4 2 3 1 1.4 2E6A58 lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 8.4 2 3 1 1.4 2E6A58 lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 8.4 3 3 0.9 1.3 2E6A58 lit 0.2
+    tube -4.4 0 4.93 -4.4 11.2 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 11.2 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_ARU_CLOCK_TOWER
+    # Arusha's clock tower on its roundabout, said to stand half way from Cairo to the Cape: a slim white pillar with four clock faces in a garden ring.
+    cyl 0 0 0 9 9 0.45 24 C8C0B0
+    cyl 0 0.45 0 7.6 7.6 0.4 24 3E8A34
+    cyl 0 0.8 0 2.6 2.6 1 16 E8E4D8
+    cyl 0 1.8 0 1.5 1.15 10.5 16 F8F6EE
+    box 0 12.6 0 1.5 0.25 1.5 2A6A4A
+    box 0 14.4 0 1.35 1.55 1.35 F8F6EE
+    hoop 1.45 14.4 0 1.05 0.16 16 2A6A4A
+    box 1.38 14.4 0 0.02 0.8 0.8 FAF8F0
+    tube 1.48 14.4 0 1.48 15.3 0 0.06 3 1A1A1A
+    tube 1.48 14.4 0 1.48 14.4 0.6 0.06 3 1A1A1A
+    box 0 14.4 1.38 0.8 0.8 0.02 FAF8F0
+    box 0 14.4 -1.38 0.8 0.8 0.02 FAF8F0
+    box 0 16.2 0 1.6 0.25 1.6 2A6A4A
+    spire 0 16.4 0 1.4 2.6 12 E8B030
+    tube 0 18.8 0 0 20.6 0 0.07 4 3A3A3E
+    ring 16 8.3 0
+    blob 0 1 0 0.8 0.7 0.8 E85A30 0.4 leafy
+    ring 8 5 0.2
+    blob 0 1.2 0 0.6 0.55 0.6 E8C030 0.4 leafy
+
+shape FL_ARU_BOMA
+    # The German boma of Arusha, 1900: a whitewashed fort house with thick walls, round arched arcade, crenellated corner blocks and a red roof; now a museum.
+    box -3 4 0 4.5 4 15 F8F4E8
+    hip -3 8 0 4.5 15 3.6 0.8 A84430
+    box 0 4.8 -17 4 4.8 3.6 F8F4E8
+    box 0 4.8 17 4 4.8 3.6 F8F4E8
+    merlons 4 9.9 -20.6 4 9.9 -13.4 0.3 F8F4E8
+    merlons 4 9.9 13.4 4 9.9 20.6 0.3 F8F4E8
+    merlons 4 9.9 -20.6 -4 9.9 -20.6 0.3 F8F4E8
+    merlons 4 9.9 20.6 -4 9.9 20.6 0.3 F8F4E8
+    box 4.04 6.8 -17 0.04 0.9 0.5 2A2620
+    box 4.04 6.8 17 0.04 0.9 0.5 2A2620
+    box 4.04 3 -17 0.04 0.9 0.5 2A2620
+    box 4.04 3 17 0.04 0.9 0.5 2A2620
+    repeat 10 0 0 2.9
+    box 3.6 2 -13.05 0.3 2 0.4 F8F4E8
+    tube 3.9 3.2 -10.4 3.9 3.8 -10.56 0.22 4 E8E0CC
+    tube 3.9 3.8 -10.56 3.9 4.24 -11 0.22 4 E8E0CC
+    tube 3.9 4.24 -11 3.9 4.4 -11.6 0.22 4 E8E0CC
+    tube 3.9 4.4 -11.6 3.9 4.24 -12.2 0.22 4 E8E0CC
+    tube 3.9 4.24 -12.2 3.9 3.8 -12.64 0.22 4 E8E0CC
+    tube 3.9 3.8 -12.64 3.9 3.2 -12.8 0.22 4 E8E0CC
+    tube 3.9 3.2 -7.5 3.9 3.8 -7.66 0.22 4 E8E0CC
+    tube 3.9 3.8 -7.66 3.9 4.24 -8.1 0.22 4 E8E0CC
+    tube 3.9 4.24 -8.1 3.9 4.4 -8.7 0.22 4 E8E0CC
+    tube 3.9 4.4 -8.7 3.9 4.24 -9.3 0.22 4 E8E0CC
+    tube 3.9 4.24 -9.3 3.9 3.8 -9.74 0.22 4 E8E0CC
+    tube 3.9 3.8 -9.74 3.9 3.2 -9.9 0.22 4 E8E0CC
+    tube 3.9 3.2 -4.6 3.9 3.8 -4.76 0.22 4 E8E0CC
+    tube 3.9 3.8 -4.76 3.9 4.24 -5.2 0.22 4 E8E0CC
+    tube 3.9 4.24 -5.2 3.9 4.4 -5.8 0.22 4 E8E0CC
+    tube 3.9 4.4 -5.8 3.9 4.24 -6.4 0.22 4 E8E0CC
+    tube 3.9 4.24 -6.4 3.9 3.8 -6.84 0.22 4 E8E0CC
+    tube 3.9 3.8 -6.84 3.9 3.2 -7 0.22 4 E8E0CC
+    tube 3.9 3.2 -1.7 3.9 3.8 -1.86 0.22 4 E8E0CC
+    tube 3.9 3.8 -1.86 3.9 4.24 -2.3 0.22 4 E8E0CC
+    tube 3.9 4.24 -2.3 3.9 4.4 -2.9 0.22 4 E8E0CC
+    tube 3.9 4.4 -2.9 3.9 4.24 -3.5 0.22 4 E8E0CC
+    tube 3.9 4.24 -3.5 3.9 3.8 -3.94 0.22 4 E8E0CC
+    tube 3.9 3.8 -3.94 3.9 3.2 -4.1 0.22 4 E8E0CC
+    tube 3.9 3.2 1.2 3.9 3.8 1.04 0.22 4 E8E0CC
+    tube 3.9 3.8 1.04 3.9 4.24 0.6 0.22 4 E8E0CC
+    tube 3.9 4.24 0.6 3.9 4.4 0 0.22 4 E8E0CC
+    tube 3.9 4.4 0 3.9 4.24 -0.6 0.22 4 E8E0CC
+    tube 3.9 4.24 -0.6 3.9 3.8 -1.04 0.22 4 E8E0CC
+    tube 3.9 3.8 -1.04 3.9 3.2 -1.2 0.22 4 E8E0CC
+    tube 3.9 3.2 4.1 3.9 3.8 3.94 0.22 4 E8E0CC
+    tube 3.9 3.8 3.94 3.9 4.24 3.5 0.22 4 E8E0CC
+    tube 3.9 4.24 3.5 3.9 4.4 2.9 0.22 4 E8E0CC
+    tube 3.9 4.4 2.9 3.9 4.24 2.3 0.22 4 E8E0CC
+    tube 3.9 4.24 2.3 3.9 3.8 1.86 0.22 4 E8E0CC
+    tube 3.9 3.8 1.86 3.9 3.2 1.7 0.22 4 E8E0CC
+    tube 3.9 3.2 7 3.9 3.8 6.84 0.22 4 E8E0CC
+    tube 3.9 3.8 6.84 3.9 4.24 6.4 0.22 4 E8E0CC
+    tube 3.9 4.24 6.4 3.9 4.4 5.8 0.22 4 E8E0CC
+    tube 3.9 4.4 5.8 3.9 4.24 5.2 0.22 4 E8E0CC
+    tube 3.9 4.24 5.2 3.9 3.8 4.76 0.22 4 E8E0CC
+    tube 3.9 3.8 4.76 3.9 3.2 4.6 0.22 4 E8E0CC
+    tube 3.9 3.2 9.9 3.9 3.8 9.74 0.22 4 E8E0CC
+    tube 3.9 3.8 9.74 3.9 4.24 9.3 0.22 4 E8E0CC
+    tube 3.9 4.24 9.3 3.9 4.4 8.7 0.22 4 E8E0CC
+    tube 3.9 4.4 8.7 3.9 4.24 8.1 0.22 4 E8E0CC
+    tube 3.9 4.24 8.1 3.9 3.8 7.66 0.22 4 E8E0CC
+    tube 3.9 3.8 7.66 3.9 3.2 7.5 0.22 4 E8E0CC
+    tube 3.9 3.2 12.8 3.9 3.8 12.64 0.22 4 E8E0CC
+    tube 3.9 3.8 12.64 3.9 4.24 12.2 0.22 4 E8E0CC
+    tube 3.9 4.24 12.2 3.9 4.4 11.6 0.22 4 E8E0CC
+    tube 3.9 4.4 11.6 3.9 4.24 11 0.22 4 E8E0CC
+    tube 3.9 4.24 11 3.9 3.8 10.56 0.22 4 E8E0CC
+    tube 3.9 3.8 10.56 3.9 3.2 10.4 0.22 4 E8E0CC
+    box 3.6 4.7 0 0.45 0.35 13.4 F8F4E8
+    quad 3.9 5 13.4 3.9 5 -13.4 1.5 6.2 -13.4 1.5 6.2 13.4 A84430
+    casements 1.52 1 -13 0 1 26 2.8 9 1 1.1 2 3A5A3A
+    casements 1.52 6.3 -13 0 1 26 1.4 11 1 0.8 1 3A5A3A lit 0.3
+    casements -7.52 1.4 14 0 -1 28 5.6 7 2 0.9 1.4 3A5A3A
+    casements 3 1.4 20.62 -1 0 6 7 2 2 0.8 1.3 3A5A3A
+    casements -3 1.4 -20.62 1 0 6 7 2 2 0.8 1.3 3A5A3A
+    blob 8 2.4 -23 3 2.4 3 3A6A28 0.4 leafy
+    blob 8 2.4 23 3 2.4 3 E8582A 0.4 leafy
+
+shape FL_ARU_CONFERENCE
+    # The Arusha conference centre: three long wings of the 1960s with ribbon windows and brise-soleil bands, joined round a garden.
+    box -4 8 -22 5 8 12 E8E0CC
+    box -8 10 4 5 10 12 E0D4BC
+    box -4 7 29 5 7 11 E8E0CC
+    repeat 4 0 3.6 0
+    box 1.6 3.4 -22 0.9 0.2 12.2 C8A478
+    repeat 5 0 3.6 0
+    box -2.4 3.4 4 0.9 0.2 12.2 B89068
+    repeat 3 0 3.6 0
+    box 1.6 3.4 29 0.9 0.2 11.2 C8A478
+    casements 1.02 1.2 -33 0 1 22 14 8 4 2.2 1.8 2E5A6A lit 0.3
+    casements -2.98 1.2 -7 0 1 22 17.6 8 5 2.2 1.8 2E5A6A lit 0.3
+    casements 1.02 1.2 19 0 1 20 12 7 3 2.2 2 2E5A6A lit 0.3
+    box -4 16.3 -22 5.4 0.3 12.4 9A6A48
+    box -8 20.3 4 5.4 0.3 12.4 9A6A48
+    box -4 14.3 29 5.4 0.3 11.4 9A6A48
+    casements 0 1.2 -34.02 -1 0 8 13.6 2 4 1.2 1.8 2E5A6A
+    casements -8 1.2 40.02 1 0 8 11.6 2 3 1.2 1.8 2E5A6A
+    casements -9.02 1.2 -12 0 -1 20 13.6 5 4 1.5 1.6 2E5A6A
+    casements -13.02 1.2 14 0 -1 20 17.6 5 5 1.5 1.6 2E5A6A
+    casements -9.02 1.2 38 0 -1 18 11.6 4 3 1.5 1.6 2E5A6A
+    repeat 5 0 0 14
+    blob 7 2.2 -28 2.2 2.2 2.2 3A7430 0.4 leafy
+    repeat 4 0 0 14
+    blob 7.5 1.6 -21 1.4 1.4 1.4 7A5AB8 0.4 leafy
+
+shape FL_ARU_SAFARI_JEEP
+    # A long safari four-wheel drive at Arusha's kerb, its pop-up roof raised for the game drive, a driver guide beside it.
+    home place:ARUSHA | 0.006 1 3 | town
+    carbody jeep C8B078 E0D4B4
+    box 0 2.3 -0.3 0.8 0.05 1.2 E8E0C8
+    tube -0.75 1.6 -1.4 -0.75 2.28 -1.4 0.035 3 3A3A34
+    tube 0.75 1.6 -1.4 0.75 2.28 -1.4 0.035 3 3A3A34
+    tube -0.75 1.6 0.8 -0.75 2.28 0.8 0.035 3 3A3A34
+    tube 0.75 1.6 0.8 0.75 2.28 0.8 0.035 3 3A3A34
+    tyre 0 1.1 -2.3 0.32 0.22 8
+    person 1.45 0 0.3 0 stand man top shirt B89868 bottom trousers 6A5A3A hat hat 8A7A5A
+
+shape FL_ARU_COFFEE_ROWS
+    # Coffee below Mount Meru: rows of dark glossy bushes with red cherries under shade trees, pickers at work.
+    home place:ARUSHA | 0.005 10 45
+    box 0 0.03 0 8 0.03 16 A8643C
+    blob -6 0.7 -15 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -5.2 0.9 -14.8 0.13 0.13 0.13 C8302A plain
+    blob -6 0.7 -12 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -6 0.7 -9 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -6 0.7 -6 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -5.2 0.9 -5.8 0.13 0.13 0.13 C8302A plain
+    blob -6 0.7 -3 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -6 0.7 0 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -6 0.7 3 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -5.2 0.9 3.2 0.13 0.13 0.13 C8302A plain
+    blob -6 0.7 6 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -6 0.7 9 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -6 0.7 12 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -5.2 0.9 12.2 0.13 0.13 0.13 C8302A plain
+    blob -6 0.7 15 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -3 0.7 -15 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -2.2 0.9 -14.8 0.13 0.13 0.13 C8302A plain
+    blob -3 0.7 -12 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -3 0.7 -9 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -3 0.7 -6 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -2.2 0.9 -5.8 0.13 0.13 0.13 C8302A plain
+    blob -3 0.7 -3 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -3 0.7 0 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -3 0.7 3 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -2.2 0.9 3.2 0.13 0.13 0.13 C8302A plain
+    blob -3 0.7 6 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -3 0.7 9 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob -3 0.7 12 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob -2.2 0.9 12.2 0.13 0.13 0.13 C8302A plain
+    blob -3 0.7 15 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 0 0.7 -15 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 0.8 0.9 -14.8 0.13 0.13 0.13 C8302A plain
+    blob 0 0.7 -12 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 0 0.7 -9 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 0 0.7 -6 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 0.8 0.9 -5.8 0.13 0.13 0.13 C8302A plain
+    blob 0 0.7 -3 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 0 0.7 0 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 0 0.7 3 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 0.8 0.9 3.2 0.13 0.13 0.13 C8302A plain
+    blob 0 0.7 6 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 0 0.7 9 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 0 0.7 12 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 0.8 0.9 12.2 0.13 0.13 0.13 C8302A plain
+    blob 0 0.7 15 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 3 0.7 -15 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 3.8 0.9 -14.8 0.13 0.13 0.13 C8302A plain
+    blob 3 0.7 -12 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 3 0.7 -9 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 3 0.7 -6 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 3.8 0.9 -5.8 0.13 0.13 0.13 C8302A plain
+    blob 3 0.7 -3 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 3 0.7 0 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 3 0.7 3 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 3.8 0.9 3.2 0.13 0.13 0.13 C8302A plain
+    blob 3 0.7 6 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 3 0.7 9 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 3 0.7 12 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 3.8 0.9 12.2 0.13 0.13 0.13 C8302A plain
+    blob 3 0.7 15 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 6 0.7 -15 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 6.8 0.9 -14.8 0.13 0.13 0.13 C8302A plain
+    blob 6 0.7 -12 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 6 0.7 -9 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 6 0.7 -6 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 6.8 0.9 -5.8 0.13 0.13 0.13 C8302A plain
+    blob 6 0.7 -3 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 6 0.7 0 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 6 0.7 3 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 6.8 0.9 3.2 0.13 0.13 0.13 C8302A plain
+    blob 6 0.7 6 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 6 0.7 9 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    blob 6 0.7 12 0.9 0.8 1.2 1F5A26 0.5 leafy
+    blob 6.8 0.9 12.2 0.13 0.13 0.13 C8302A plain
+    blob 6 0.7 15 0.9 0.8 1.2 2A6A2C 0.5 leafy
+    tube -7 0 -8 -7 6 -8 0.2 5 6A4A2A
+    blob -7 6.4 -8 3.4 1.2 3.4 4A7A30 0.4 leafy
+    tube -7 0 9 -7 6 9 0.2 5 6A4A2A
+    blob -7 6.4 9 3.4 1.2 3.4 4A7A30 0.4 leafy
+    person 4.5 0 -3 30 bend woman top shirt D83A2A bottom wrap 2A5AA8 hat turban C83A2A carry basket
+    person 1.5 0 6 -50 stand man top shirt 3A7AC8 bottom trousers 4A4038 hat straw E0C880
+
+shape FL_GQB_LACE_TERRACE
+    # The Donkin Street terrace of Gqeberha: a narrow gabled Victorian pair with a curved iron veranda full of white lacework.
+    box 0 4 0 5 4 4.89 A
+    box 5.55 4.4 0 0.55 0.07 4.89 C8C0B0
+    railing 6.06 4.47 -4.84 0 1 9.68 0.95 F4F2EA 30
+    tube 6 4.47 -4.79 6 7.3 -4.79 0.05 5 F4F2EA
+    tube 6 6.6 -4.79 6 7.25 -4.16 0.04 3 F4F2EA
+    tube 6 6.6 -2.4 6 7.25 -3.03 0.04 3 F4F2EA
+    hoop 6 7 -3.6 0.24 0.04 8 F4F2EA
+    tube 6 4.47 -2.4 6 7.3 -2.4 0.05 5 F4F2EA
+    tube 6 6.6 -2.4 6 7.25 -1.76 0.04 3 F4F2EA
+    tube 6 6.6 0 6 7.25 -0.64 0.04 3 F4F2EA
+    hoop 6 7 -1.2 0.24 0.04 8 F4F2EA
+    tube 6 4.47 0 6 7.3 0 0.05 5 F4F2EA
+    tube 6 6.6 0 6 7.25 0.64 0.04 3 F4F2EA
+    tube 6 6.6 2.4 6 7.25 1.76 0.04 3 F4F2EA
+    hoop 6 7 1.19 0.24 0.04 8 F4F2EA
+    tube 6 4.47 2.4 6 7.3 2.4 0.05 5 F4F2EA
+    tube 6 6.6 2.4 6 7.25 3.03 0.04 3 F4F2EA
+    tube 6 6.6 4.79 6 7.25 4.16 0.04 3 F4F2EA
+    hoop 6 7 3.59 0.24 0.04 8 F4F2EA
+    tube 6 4.47 4.79 6 7.3 4.79 0.05 5 F4F2EA
+    casements 5.02 4.6 -4.4 0 1 8.8 2.5 4 1 1.1 2.2 F4F2EA lit 0.3 bar
+    quad 6.5 7.4 4.89 6.5 7.4 -4.89 5 8.05 -4.89 5 8.05 4.89 B
+    tri 5.02 8 -4.89 5.02 8 -0.05 5.02 11 -2.44 A
+    tri 5.02 8 0.05 5.02 8 4.89 5.02 11 2.44 A
+    tube 5.12 8 -4.89 5.12 11.15 -2.44 0.13 4 F4F2EA
+    tube 5.12 11.15 -2.44 5.12 8 0 0.13 4 F4F2EA
+    tube 5.12 8 0 5.12 11.15 2.44 0.13 4 F4F2EA
+    tube 5.12 11.15 2.44 5.12 8 4.89 0.13 4 F4F2EA
+    casements 5.04 8.4 -2.93 0 1 0.98 1.3 1 1 0.8 1.2 F4F2EA
+    casements 5.04 8.4 1.96 0 1 0.98 1.3 1 1 0.8 1.2 F4F2EA
+    quad 5.1 11 -2.44 -5 11 -2.44 -5 8 0 5.1 8 0 B
+    quad -5 11 -2.44 5.1 11 -2.44 5.1 8 -5.02 -5 8 -5.02 B:0.85
+    quad 5.1 11 2.44 -5 11 2.44 -5 8 5.02 5.1 8 5.02 B
+    quad -5 11 2.44 5.1 11 2.44 5.1 8 0 -5 8 0 B:0.85
+    tri -5 8 -4.89 -5 11 -2.44 -5 8 0 A:0.85
+    tri -5 8 0 -5 11 2.44 -5 8 4.89 A:0.85
+    box 0 11.2 0 0.35 1.2 0.34 A:0.8
+    repeat 2 0.3 0 0
+    cyl -0.15 12.4 0 0.11 0.09 0.4 6 A85A40
+    casements 4.2 1.2 4.85 -1 0 7.4 5.4 2 2 1 1.4 F4F2EA lit 0.2
+    casements -3.2 1.2 -4.85 1 0 7.4 5.4 2 2 1 1.4 F4F2EA lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F4F2EA lit 0.2
+    tube -4.4 0 4.93 -4.4 8 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_GQB_BRICK_GABLE
+    # Gqeberha Central's red brick shop house: stone bands, a bay window, a rounded Flemish gable and a slate roof.
+    box 0 4.4 0 5 4.4 4.89 A
+    box 5.04 4.3 0 0.08 0.18 4.89 E0D4B8
+    box 5.04 7.2 0 0.04 0.09 4.89 E0D4B8
+    box 5.04 8.85 0 0.12 0.18 4.89 E0D4B8
+    box 5.45 6.3 -2.35 0.45 1.8 1.37 E8E0CC
+    casements 5.92 5 -3.62 0 1 2.54 2.6 2 1 1 2.2 3A4A5A lit 0.3 bar
+    casements 4.9 5 -0.95 1 0 0.9 2.6 1 1 0.55 2.2 3A4A5A
+    casements 5.8 5 -3.75 -1 0 0.9 2.6 1 1 0.55 2.2 3A4A5A
+    hip 5.45 8.1 -2.35 0.45 1.37 0.8 0.15 B
+    casements 5.02 5 0 0 1 4.69 2.8 2 1 1.3 2.4 F4F2EA lit 0.3 head E0D4B8 sill E0D4B8 bar
+    box 4.9 9.7 -2.35 0.18 0.7 1.56 A
+    blob 4.9 10.4 -2.35 0.18 1 1.56 A plain
+    box 5.12 10.4 -2.35 0.04 0.08 1.66 E0D4B8
+    hoop 5.12 10.6 -2.35 0.45 0.12 10 E0D4B8
+    cyl 4.9 11.3 -2.35 0.14 0.06 0.6 6 E0D4B8
+    hip -0.3 9 0 4.7 4.69 2.8 0.1 B
+    box -2 11.4 2.74 0.35 1.3 0.34 A
+    casements 4.2 1.2 4.91 -1 0 7.4 5.4 2 2 1 1.4 F4F2EA lit 0.2
+    casements -3.2 1.2 -4.91 1 0 7.4 5.4 2 2 1 1.4 F4F2EA lit 0.2
+    casements -5.02 1.2 4.5 0 -1 9 5.4 3 2 0.9 1.3 F4F2EA lit 0.2
+    tube -4.4 0 4.93 -4.4 8.8 4.93 0.06 5 8A8E92
+    tube 4.4 0 -4.93 4.4 8.8 -4.93 0.06 5 8A8E92
+    box -3.6 3.7 -4.87 0.45 0.28 0.07 D8D8D4
+
+shape FL_GQB_CAMPANILE
+    # The Campanile of 1923 for the settlers of 1820: a tall square tower of red brick with stone bands, high belfry openings and a pyramid roof, about 52 metres.
+    box 0 1 0 7 1 7 B8AC98
+    box 0 5 0 5 3 5 D8CCB0
+    box 0 23 0 3.8 15 3.8 A0442E
+    repeat 4 0 7.6 0
+    box 0 13 0 4.05 0.22 4.05 E0D4B8
+    repeat 4 0 6.5 0
+    box 3.85 10.5 0 0.03 1.3 0.35 2A2624
+    repeat 2 0 0 6.6
+    box 3.82 23 -3.3 0.08 15 0.45 B45038
+    box 0 38.5 0 4.4 0.5 4.4 E0D4B8
+    box 0 42 0 3.4 3 3.4 A0442E
+    repeat 3 0 0 1.9
+    box 3.45 41.6 -1.9 0.04 1.9 0.55 2A2220
+    repeat 3 0 0 1.9
+    blob 3.45 43.5 -1.9 0.1 0.55 0.55 2A2220 plain
+    box 0 45.4 0 3.9 0.4 3.9 E0D4B8
+    box 0 46.4 0 3.3 0.6 3.3 D8CCB0
+    hip 0 47 0 3.2 3.2 5.5 0.3 4A8A72
+    tube 0 52.4 0 0 55 0 0.12 4 C8A040
+    box 5.05 4 0 0.05 2 1.2 4A2E20
+    tube 5.18 6 1.3 5.18 6.65 1.13 0.2 4 A0442E
+    tube 5.18 6.65 1.13 5.18 7.13 0.65 0.2 4 A0442E
+    tube 5.18 7.13 0.65 5.18 7.3 0 0.2 4 A0442E
+    tube 5.18 7.3 0 5.18 7.13 -0.65 0.2 4 A0442E
+    tube 5.18 7.13 -0.65 5.18 6.65 -1.13 0.2 4 A0442E
+    tube 5.18 6.65 -1.13 5.18 6 -1.3 0.2 4 A0442E
+    casements 2 3 5.02 -1 0 4 3 2 1 0.9 1.8 8A7A64
+
+shape FL_GQB_DONKIN
+    # The Donkin Reserve: the white and red lighthouse of 1861 beside the grey stone pyramid Sir Rufane Donkin raised in 1820, on a green lawn.
+    cyl 0 -0.4 0 18 18 0.9 28 5A9A3C
+    tbox 4 0.5 -9 5 5 4 10.5 -9 0.12 0.12 9A948A
+    box 8.6 1.4 -9 0.3 0.5 1 E8E0D0
+    box 4 0.7 -9 5.4 0.25 5.4 8A847A
+    box -2 3 8 4 2.8 4.5 F4F2EA
+    hip -2 5.8 8 4 4.5 1.8 0.4 B8402C
+    casements 2.02 1.4 4.5 0 1 7 3.4 3 1 1 1.6 3A5A6A
+    casements 1 1.4 12.52 -1 0 6 3.4 2 1 1 1.6 3A5A6A
+    casements -5 1.4 3.48 1 0 6 3.4 2 1 1 1.6 3A5A6A
+    casements -6.02 1.4 11.5 0 -1 7 3.4 3 1 1 1.6 3A5A6A
+    cyl -2 5 8 2.3 1.8 15 14 F8F6F0
+    cyl -2 20 8 2.6 2.6 0.35 14 8A2A22
+    halo -2 21.3 8 2.45 0.07 16 2A2A2E
+    cyl -2 20.3 8 1.4 1.4 2.4 12 BFE0E8 glass
+    dome -2 22.7 8 1.7 1.3 B8302A
+    tube -2 23.9 8 -2 25.4 8 0.07 4 2A2A2E
+    repeat 3 0 4 0
+    box 0.12 8.2 8 0.04 0.6 0.3 3A4A5A
+    tube 10 0.5 3 10 9 3 0.14 5 6A4A2A
+    fronds 10 9 3 9 3 1.4 3A7A30
+    person 11 0.5 -3 0 stand woman top coat C8402A bottom trousers 2A2A36
+    person 10.6 0.5 -4 20 walk man top jacket 3A5A8A bottom trousers 4A4A50
+
+shape FL_GQB_CITY_HALL
+    # Gqeberha's City Hall on the market square: two storeys of warm sandstone with arched windows, pediments and a clock tower with a small dome.
+    box -3 6 0 6 6 17 D8B47C
+    box -3 12.3 0 6.4 0.35 17.4 E8D0A0
+    box -3 13.2 0 6 0.6 17 D8B47C
+    box 3.2 6.5 0 0.5 6.5 5 E0C08C
+    tri 3.75 13 -5.4 3.75 13 5.4 3.75 15.8 0 E8D0A0
+    tube 3.8 13 -5.5 3.8 15.9 0 0.2 4 C8A06C
+    tube 3.8 15.9 0 3.8 13 5.5 0.2 4 C8A06C
+    repeat 4 0 0 3.2
+    cyl 4.1 4.6 -4.8 0.32 0.28 7.4 10 F0DCB0
+    box 4 4.4 0 0.6 0.25 5.4 E8D0A0
+    tube 3.82 3 -1.8 3.82 3.6 -1.96 0.2 4 A8845C
+    tube 3.82 3.6 -1.96 3.82 4.04 -2.4 0.2 4 A8845C
+    tube 3.82 4.04 -2.4 3.82 4.2 -3 0.2 4 A8845C
+    tube 3.82 4.2 -3 3.82 4.04 -3.6 0.2 4 A8845C
+    tube 3.82 4.04 -3.6 3.82 3.6 -4.04 0.2 4 A8845C
+    tube 3.82 3.6 -4.04 3.82 3 -4.2 0.2 4 A8845C
+    tube 3.82 3 1.2 3.82 3.6 1.04 0.2 4 A8845C
+    tube 3.82 3.6 1.04 3.82 4.04 0.6 0.2 4 A8845C
+    tube 3.82 4.04 0.6 3.82 4.2 0 0.2 4 A8845C
+    tube 3.82 4.2 0 3.82 4.04 -0.6 0.2 4 A8845C
+    tube 3.82 4.04 -0.6 3.82 3.6 -1.04 0.2 4 A8845C
+    tube 3.82 3.6 -1.04 3.82 3 -1.2 0.2 4 A8845C
+    tube 3.82 3 4.2 3.82 3.6 4.04 0.2 4 A8845C
+    tube 3.82 3.6 4.04 3.82 4.04 3.6 0.2 4 A8845C
+    tube 3.82 4.04 3.6 3.82 4.2 3 0.2 4 A8845C
+    tube 3.82 4.2 3 3.82 4.04 2.4 0.2 4 A8845C
+    tube 3.82 4.04 2.4 3.82 3.6 1.96 0.2 4 A8845C
+    tube 3.82 3.6 1.96 3.82 3 1.8 0.2 4 A8845C
+    repeat 3 0 0 3
+    box 3.74 1.6 -3 0.04 1.6 1 4A2E20
+    casements 3.72 5.4 -4 0 1 8 5.4 3 1 1.4 3.6 F4ECDC lit 0.3 head E8D0A0
+    casements 3.02 1 -16.5 0 1 11 3.6 4 1 1.3 2.6 F4ECDC head E8D0A0
+    casements 3.02 1 5.5 0 1 11 3.6 4 1 1.3 2.6 F4ECDC head E8D0A0
+    casements 3.02 6.2 -16.5 0 1 11 4.4 4 1 1.3 3.2 F4ECDC lit 0.3 head E8D0A0 sill E8D0A0
+    casements 3.02 6.2 5.5 0 1 11 4.4 4 1 1.3 3.2 F4ECDC lit 0.3 head E8D0A0 sill E8D0A0
+    box -1 18 0 2.8 5 2.8 E0C08C
+    box -1 23.2 0 3.2 0.3 3.2 E8D0A0
+    hoop 1.95 20.6 0 1.4 0.22 16 3A3430
+    box 1.86 20.6 0 0.03 1.05 1.05 FAF8F0
+    tube 1.98 20.6 0 1.98 21.6 0 0.07 3 1A1A1A
+    tube 1.98 20.6 0 1.98 20.6 0.7 0.07 3 1A1A1A
+    cyl -1 23.5 0 2.2 2.2 2.6 8 E0C08C
+    dome -1 26.1 0 2.4 2.4 6A8A7A
+    tube -1 28.4 0 -1 31 0 0.1 4 3A3A3E
+    casements 2 1 17.02 -1 0 10 9.6 3 2 1.2 2.8 F4ECDC
+    casements -8 1 -17.02 1 0 10 9.6 3 2 1.2 2.8 F4ECDC
+    casements -9.02 1 16 0 -1 32 9.6 8 2 1.2 2.6 F4ECDC
+
+shape FL_GQB_WIRE_ANIMALS
+    # A Gqeberha pavement seller of wire and bead work: little bright animals, whirligigs in the sea wind, and strings of beads.
+    home place:GQEBERHA | 0.007 0.8 3 | town
+    box 0 0.03 0 0.55 0.03 1.4 7A3A6A
+    repeat 4 0 0 0.55
+    box 0.1 0.34 -0.9 0.08 0.1 0.18 E85A20
+    repeat 4 0 0 0.55
+    tube 0.1 0.04 -1.0 0.1 0.26 -1.0 0.02 3 2A2A2E
+    repeat 4 0 0 0.55
+    tube 0.1 0.04 -0.8 0.1 0.26 -0.8 0.02 3 2A2A2E
+    repeat 4 0 0 0.55
+    tube 0.1 0.4 -0.75 0.1 0.68 -0.65 0.035 3 F0C030
+    tube -0.45 0 1.2 -0.45 1.7 1.2 0.03 4 8A8E92
+    part turn -0.38 1.7 1.2 1 0 0 30 wind
+    at -0.38 1.7 1.2
+    tube 0 -0.4 0 0 0.4 0 0.035 3 E8302A
+    tube 0 0 -0.4 0 0 0.4 0.035 3 2A8AC8
+    at 0 0 0
+    end
+    tube -0.45 0 -1.2 -0.45 1.3 -1.2 0.03 4 6A4A30
+    tube -0.45 1.3 -1.4 -0.45 1.3 -0.7 0.02 3 6A4A30
+    repeat 5 0 0 0.13
+    tube -0.45 0.8 -1.35 -0.45 1.28 -1.35 0.025 3 3AA860
+    person -0.85 0 0.3 0 sit woman top shirt D83A8A bottom longskirt 2A2A5A hat turban 3A8A5A
