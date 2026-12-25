@@ -588,3 +588,12 @@ CONCRETE | place:TERESINA    | BCA890 988268 | size=1.3
 CONCRETE | place:CUIABA      | C0A48A 9C8068 | size=1.2
 # --- Own C11
 CHECKER  | place:SAO_PAULO | E4E0D6 2C2C30 | size=0.45
+# --- Fill M12
+SLABS    | place:LEEDS | B4A084 8C7A62 | size=0.6
+SETTS    | place:SHEFFIELD | 8E8676 6C6458 | size=0.35
+SLABS    | place:NEWCASTLE | C4B596 988A6E | size=0.9
+BRICK    | place:NOTTINGHAM | B87A58 90583E | size=0.3
+SLABS    | place:SOUTHAMPTON | D0CCC0 A8A498 | size=0.5
+SLABS    | place:BRISTOL | 8A8288 66606A | size=0.7 | kerb=756C74,6E666E
+BRICK    | place:ESSEN | 8A4A3C 6A362C | size=0.25
+SETTS    | place:BIELEFELD | B8AC98 8C826E | size=0.4

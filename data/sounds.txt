@@ -491,3 +491,9 @@ frogs | place:LONGJI, place:YUANYANG, place:SICHUAN_BASIN | village,field | dusk
 ship_horn | place:THREE_GORGES | field,village | day,dusk | 0.10 | 0.40 | 900
 # --- Own C11
 church_bells   | place:OURO_PRETO, place:OLINDA | town | dawn,day,dusk | 0.18 | 0.55 | 500
+# --- Fill M12
+ship_horn      | place:SOUTHAMPTON, place:NEWCASTLE, place:BRISTOL | town | any | 0.08 | 0.40 | 900
+seagulls       | place:SOUTHAMPTON, place:NEWCASTLE, place:BRISTOL | town | dawn,day | 0.25 | 0.45 | 300
+tram_bell      | place:SHEFFIELD, place:NOTTINGHAM, place:ESSEN, place:BIELEFELD | town | dawn,day,dusk,night | 0.40 | 0.50 | 250
+church_bells   | place:NEWCASTLE, place:NOTTINGHAM, place:ESSEN, place:LEEDS | town | day,dusk | 0.12 | 0.45 | 500
+market         | place:LEEDS, place:BIELEFELD | town | day | 0.20 | 0.40 | 200

@@ -2,7 +2,9 @@
 
 place LEEDS | LEEDS | ENGLAND | OVERCAST | YORKSHIRE
     town
-    land 7E9258 748850 88946A
+    hills 12 5 3
+    ranges 4C5A52 7C8C90 5
+    land 748650 6C7C48 848A80
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,11 +13,22 @@ place LEEDS | LEEDS | ENGLAND | OVERCAST | YORKSHIRE
     c E0C8A0 9A5A3A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 5A8C3E
+    scatter RED_PHONE_BOX 0.004 3 4
+    scatter PILLAR_BOX 0.004 3 4
+    scatter STREET_CLOCK 0.003 3 4
+    landmark FL_LDS_TOWN_HALL 40 60
+    once 4
+    landmark FL_LDS_CORN_EXCHANGE 36 55
+    once 4
+    landmark FL_LDS_ITALIAN_CHIMNEYS 45 75
+    once 4
 
 place SHEFFIELD | SHEFFIELD | ENGLAND | MORNING | YORKSHIRE
     town
-    land 7E9258 748850 88946A
+    hills 34 14 10
+    ranges 3E5238 6E8290 11
+    land 6E8844 627A3C 7E8272
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -23,12 +36,24 @@ place SHEFFIELD | SHEFFIELD | ENGLAND | MORNING | YORKSHIRE
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.12 3 60
+    c 4E8434
+    scatter PILLAR_BOX 0.004 3 4
+    scatter BENCH_STONE 0.003 3 4
+    landmark FL_SHF_TOWN_HALL 40 60
+    once 4
+    landmark FL_SHF_CEMENTATION_FURNACE 26 40
+    once 5
+    landmark FL_SHF_WATERWHEEL_WORKS 20 32
+    once 4
 
 place NEWCASTLE | NEWCASTLE | ENGLAND | RAIN | NORTH EAST
     town
-    land 7E9258 748850 88946A
+    hills 8 4 -2
+    sea 0 1 -6
+    fresh
+    water 48585A
+    land 72864E 688046 827E74
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -36,12 +61,23 @@ place NEWCASTLE | NEWCASTLE | ENGLAND | RAIN | NORTH EAST
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.03 4 40
+    c 567C3C
+    scatter RED_PHONE_BOX 0.003 3 4
+    scatter PILLAR_BOX 0.004 3 4
+    scatter STREET_CLOCK 0.003 3 4
+    p BOAT 0.004 30 100
+    landmark FL_NCL_TYNE_BRIDGE 55 75
+    once 4
+    landmark FL_NCL_GREY_COLUMN 14 24
+    once 3
+    landmark FL_NCL_LANTERN_TOWER 40 60
+    once 4
 
 place NOTTINGHAM | NOTTINGHAM | ENGLAND | GOLDEN | EAST MIDLANDS
     town
-    land 7E9258 748850 88946A
+    hills 8 4 2
+    land 80904E 78863F 8E8A70
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -50,11 +86,22 @@ place NOTTINGHAM | NOTTINGHAM | ENGLAND | GOLDEN | EAST MIDLANDS
     c E0C8A0 9A5A3A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 689A3C
+    scatter RED_PHONE_BOX 0.003 3 4
+    scatter PILLAR_BOX 0.004 3 4
+    scatter PLANTER_FLOWERS 0.004 2 3
+    landmark FL_NTG_COUNCIL_HOUSE 36 55
+    once 4
+    landmark FL_NTG_CASTLE_ROCK 40 70
+    once 4
+    landmark FL_NTG_WOLLATON 60 100
+    once 3
 
 place SOUTHAMPTON | SOUTHAMPTON | ENGLAND | OVERCAST | SOUTH EAST
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -4
+    water 4A6470
+    land 7A9454 708A4A 92968A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -62,12 +109,30 @@ place SOUTHAMPTON | SOUTHAMPTON | ENGLAND | OVERCAST | SOUTH EAST
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
+    p BROADLEAF 0.09 3 40
     c 5E9440
+    scatter RED_PHONE_BOX 0.003 3 4
+    scatter PILLAR_BOX 0.004 3 4
+    scatter CITY_KIOSK 0.003 3 4
+    p CRANE 0.005 70 220
+    p CONTAINERS 0.004 80 200
+    p SHIP 0.003 90 220
+    p BOAT 0.006 30 120
+    landmark FL_SOT_BARGATE 24 40
+    once 4
+    landmark FL_SOT_CAMPANILE 45 70
+    once 4
+    landmark FL_SOT_LINER_BERTH 36 50
+    once 4
 
 place BRISTOL | BRISTOL | ENGLAND | MORNING | SOUTH WEST
     town
-    land 7E9258 748850 88946A
+    hills 22 8 3
+    ranges 46603C 7A90A0 6
+    sea 0 1 -5
+    fresh
+    water 586450
+    land 6E8E46 64823E 86827A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -75,12 +140,23 @@ place BRISTOL | BRISTOL | ENGLAND | MORNING | SOUTH WEST
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.09 3 40
+    c 548A38
+    scatter PILLAR_BOX 0.004 3 4
+    scatter BOLLARDS_IRON 0.004 2 3
+    scatter CANAL_BARGE 0.003 8 18
+    p BOAT 0.006 25 90
+    landmark FL_BRS_SUSPENSION_BRIDGE 130 170
+    once 3
+    landmark FL_BRS_CABOT_TOWER 35 60
+    once 4
+    landmark FL_BRS_HARBOUR_CRANES 16 24
+    once 4
 
 place ESSEN | ESSEN | GERMANY | RAIN | NORTH RHINE-WESTPHALIA
     town
-    land 7E9258 748850 88946A
+    hills 10 4 2
+    land 6A8448 607A40 7E8078
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -88,12 +164,24 @@ place ESSEN | ESSEN | GERMANY | RAIN | NORTH RHINE-WESTPHALIA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.12 3 50
+    c 4C8034
+    scatter ADVERTISING_COLUMN 0.004 3 4
+    scatter GERMAN_POST_BOX 0.004 3 4
+    scatter BIKE_HOOPS 0.003 3 4
+    p CHIMNEY 0.002 120 300 0.8 1.1
+    landmark FL_ESS_HEADFRAME 40 65
+    once 5
+    landmark FL_ESS_MINSTER 30 45
+    once 3
+    landmark FL_ESS_BORBECK 35 60
+    once 3
 
 place BIELEFELD | BIELEFELD | GERMANY | GOLDEN | NORTH RHINE-WESTPHALIA
     town
-    land 7E9258 748850 88946A
+    hills 20 6 9
+    ranges 2E4A2A 5E7668 8
+    land 789A4A 6E8C40 8A9070
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -101,5 +189,15 @@ place BIELEFELD | BIELEFELD | GERMANY | GOLDEN | NORTH RHINE-WESTPHALIA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.1 3 50
+    c 5A9436
+    scatter ADVERTISING_COLUMN 0.003 3 4
+    scatter GERMAN_POST_BOX 0.004 3 4
+    scatter YELLOW_PHONE_BOX 0.002 3 4
+    scatter PLANTER_FLOWERS 0.004 2 3
+    landmark FL_BIE_SPARRENBURG 55 90
+    once 4
+    landmark FL_BIE_SPINNING_MILL 40 60
+    once 3
+    landmark FL_BIE_OLD_TOWN_HALL 30 46
+    once 3

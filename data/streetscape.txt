@@ -1359,3 +1359,16 @@ tree      | place:TERESINA, place:CUIABA | BANYAN*2 FLAMETREE
 tree      | place:FLORIANOPOLIS | BANYAN PALM
 tree      | place:SAO_LUIS | none
 wires     | place:SAO_LUIS, place:CUIABA, place:TERESINA | tangle
+# --- Fill M12
+tree | place:LEEDS | PLANE*2 LINDEN
+tree | place:SHEFFIELD | LINDEN CHERRY MAPLE
+tree | place:NEWCASTLE | none
+tree | place:NOTTINGHAM | PLANE LINDEN*2
+tree | place:SOUTHAMPTON | PLANE*3 CHERRY
+tree | place:BRISTOL | PLANE CHERRY*2
+tree | place:ESSEN | PLANE MAPLE
+tree | place:BIELEFELD | LINDEN*2 MAPLE
+wires | place:SHEFFIELD, place:NOTTINGHAM, place:ESSEN, place:BIELEFELD | tram
+wires | place:LEEDS, place:NEWCASTLE, place:SOUTHAMPTON, place:BRISTOL | tidy
+lamp | place:BRISTOL, place:BIELEFELD | LAMP_GLOBES | reach=0
+lamp | place:NEWCASTLE | LAMP_CANDELABRA | reach=0

@@ -402,3 +402,7 @@ chickens | place:XIANGXI, place:WUYI, place:SICHUAN_BASIN, place:LEIZHOU | villa
 shepherd | place:KHAM | field | any | 0.08 | animal=yak
 shepherd | place:XIANGXI | field | any | 0.05 | animal=goat
 washing | place:THREE_GORGES | water | any | 0.1 | fresh
+# --- Fill M12
+anglers | place:NEWCASTLE, place:SOUTHAMPTON, place:BRISTOL | water | any | 0.08
+boat_launch | place:SOUTHAMPTON, place:BRISTOL | water | any | 0.06
+cafe | place:BRISTOL, place:BIELEFELD | town | warm | 0.06
