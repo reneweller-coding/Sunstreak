@@ -50,7 +50,7 @@ place GUILIN | GUILIN | CHINA | MIST | GUANGXI
     fields 0.3 8AC04A 7AAA44 9AB050
     drive 2 0.4 0.95 3
     bends 0.5 0.4 0.3
-    p KARST 0.04 30 400 0.8 1.4
+    p KARST 0.055 38 400 0.9 1.9
     c 94988C 4A8A44
     p KARST 0.02 40 300
     c 94988C 4A8A44

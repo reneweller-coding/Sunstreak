@@ -63,7 +63,7 @@ place ANDAMAN_COAST | ANDAMAN COAST | THAILAND | TROPICAL | PHANG NGA
     hills 30 0 20
     drive 2 0.4 0.95 4
     bends 0.6 0.5 0.5
-    p KARST 0.01 40 300 0.6 1.0
+    p KARST 0.035 45 350 0.6 1.4
     c 9C9E92 3E7A3A
     floating
     p KARST 0.006 30 200
@@ -158,14 +158,14 @@ place HA_LONG_BAY | HA LONG BAY | VIETNAM | MIST | QUANG NINH
     drive 2 0.5 0.95 3
     bends 0.5 0.4 0.35
     p JUNGLE_TREE 0.2 9 120
-    p KARST 0.03 40 400 0.6 1.2
+    p KARST 0.075 45 420 0.6 1.7
     c 989A8E 4A7A44
     floating
     p SAILBOAT 0.02 40 200
     c B8602A 6A4A30
     v 2
     floating
-    p KARST 0.008 30 200
+    p KARST 0.014 34 220
     c 989A8E 4A7A44
     scatter VG_FLOATING_HOUSE 0.006 30 150 1 1
     floating
@@ -347,7 +347,7 @@ place HA_GIANG | HA GIANG LOOP | VIETNAM | MIST | HA GIANG
     drive 2 0.25 0.92 20
     bends 0.95 0.9 0.9
     posts 0
-    p KARST 0.02 60 400 0.6 1.2
+    p KARST 0.03 60 400 0.8 1.6
     c 9A9890 4A7A44
     p TERRACES 0.03 20 150
     c 8AB04A 8A6A4A
@@ -435,7 +435,7 @@ place PALAWAN | PALAWAN | PHILIPPINES | TROPICAL | PALAWAN
     hills 10 6 6
     drive 2 0.25 0.95 20
     bends 0.45 0.4 0.3
-    p KARST 0.02 40 300 0.6 1.2
+    p KARST 0.045 45 350 0.6 1.5
     c 6A6A60 3A7A3A
     floating
     p PALM 0.3 2 11

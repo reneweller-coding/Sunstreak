@@ -1913,7 +1913,7 @@ void Models::buildWorldProps()
             r.m_seed = 901 + static_cast<uint64_t>( v ) * 10 + i;
             buildRock( m, r );
             if ( t.h < 25.0f ) continue;   // the high ones carry a tuft of trees
-            m.blob( Vector3{ t.x, t.h - 0.6f, t.z }, Vector3{ t.w * 0.26f, 2.6f, t.d * 0.26f }, keyB( 0.8f ),
+            m.blob( Vector3{ t.x, t.h - 2.4f, t.z }, Vector3{ t.w * 0.2f, 3.9f, t.d * 0.2f }, keyB( 0.8f ),
                     921 + v * 4 + static_cast<int>( i ), 0.5f );
         }
     }
