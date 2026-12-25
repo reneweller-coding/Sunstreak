@@ -537,3 +537,31 @@ rice | country:SURINAME | 1-3,7-9 | rice | 0.40
 ripe rice | country:SURINAME | 4,10 | rice_gold | 0.45
 bananas | country:SURINAME | all | bananas | 0.15
 cassava | country:SURINAME | all | cassava | 0.12
+
+# --- Regions E
+groundnuts | place:HAUSALAND | 7-10 | peanuts | 0.30
+cowpeas | place:HAUSALAND | 8-10 | peas | 0.12
+irish potatoes | place:JOS_PLATEAU | all | potatoes | 0.45
+vegetables | place:JOS_PLATEAU | all | cabbages | 0.20
+maize | place:JOS_PLATEAU | 6-9 | maize | 0.25
+cassava | place:NIGER_DELTA | all | cassava | 0.45
+sorghum | place:OMO_VALLEY | 6-10 | sorghum | 0.45
+maize | place:OMO_VALLEY | 6-8 | maize | 0.20
+wheat | place:TIGRAY | 7-9 | wheat_green | 0.25
+ripe wheat | place:TIGRAY | 10-11 | wheat | 0.30
+barley | place:TIGRAY | 10-11 | barley | 0.30
+flooded rice | place:LAKE_TANA | 6-7 | rice_flooded | 0.50
+rice | place:LAKE_TANA | 8-9 | rice | 0.50
+ripe rice | place:LAKE_TANA | 10-11 | rice_gold | 0.50
+rice stubble | place:LAKE_TANA | 12-5 | rice_stubble | 0.50
+coffee | place:SIDAMA | all | coffee_bushes | 0.35
+enset | place:SIDAMA | all | bananas | 0.30
+maize | place:SIDAMA | 5-9 | maize | 0.20
+winter wheat | place:NUBIA | 12-2 | wheat_green | 0.40
+ripe wheat | place:NUBIA | 3-4 | wheat | 0.40
+fodder | place:NUBIA | all | alfalfa | 0.20
+sorghum | place:GEZIRA | 7-10 | sorghum | 0.35
+cotton | place:GEZIRA | 10-11 | cotton | 0.45
+groundnuts | place:GEZIRA | 7-10 | peanuts | 0.20
+winter wheat | place:GEZIRA | 12-2 | wheat_green | 0.40
+ripe wheat | place:GEZIRA | 3-4 | wheat | 0.40

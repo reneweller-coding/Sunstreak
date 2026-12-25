@@ -210,3 +210,15 @@ wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAY
 wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
 wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
 wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR
+
+# --- Regions E
+place:HAUSALAND                   | patchwork | 40-100  | 50-120  | 0.65 | none
+place:JOS_PLATEAU                 | patchwork | 14-35   | 20-45   | 0.55 | hedge
+place:NIGER_DELTA                 | patchwork | 12-30   | 14-30   | 0.20 | none
+place:OMO_VALLEY                  | patchwork | 20-60   | 25-60   | 0.20 | none
+place:TIGRAY                      | terraces  | 30-80   | 40-100  | 0.55 | wall
+place:LAKE_TANA                   | paddies   | 25-60   | 25-60   | 0.55 | bund
+place:SIDAMA                      | patchwork | 10-26   | 14-30   | 0.35 | fence
+place:NUBIA                       | oasis     | 20-50   | 20-50   | 0.35 | ditch
+place:KASSALA                     | oasis     | 30-70   | 30-70   | 0.35 | bund
+place:GEZIRA                      | giant     | 200-350 | 250-400 | 0.95 | ditch

@@ -151,3 +151,10 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions E
+anglers | place:NIGER_DELTA, LAKE_TANA, NUBIA | water | any | 0.08
+boat_launch | place:NIGER_DELTA, LAKE_TANA | water | any | 0.06
+paddy | place:LAKE_TANA | field | summer,autumn | 0.08
+cotton_picking | place:GEZIRA | field | any | 0.08
+shepherd | place:TIGRAY, OMO_VALLEY, KASSALA | field | any | 0.06 | animal=goat

@@ -261,3 +261,9 @@ rooster | place:PORT_AU_PRINCE, place:MANAGUA, place:BELMOPAN | town | dawn,day 
 tropical_birds | place:BELMOPAN, place:GEORGETOWN, place:PARAMARIBO, place:SAN_JOSE | town,village | dawn,day | 0.25 | 0.40 | 220
 frogs | place:GEORGETOWN | town | dusk,night | 0.30 | 0.45 | 200
 seagulls | place:PARAMARIBO, place:PORT_AU_PRINCE | town | dawn,day | 0.10 | 0.35 | 300
+
+# --- Regions E
+frogs          | place:NIGER_DELTA, LAKE_TANA | lake,field | dusk,night | 0.6 | 0.45 | 250
+tropical_birds | place:NIGER_DELTA, SIDAMA | village,field | dawn,day | 0.5 | 0.40 | 300
+desert_wind    | place:NUBIA | field | any | 0.3 | 0.40 | 300
+market         | place:HAUSALAND, OMO_VALLEY, KASSALA | village | day | 0.25 | 0.45 | 250
