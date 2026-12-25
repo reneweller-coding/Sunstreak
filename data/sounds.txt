@@ -328,3 +328,19 @@ seagulls       | country:MARSHALL ISLANDS, country:KIRIBATI, country:TUVALU, cou
 market         | country:GUATEMALA, country:HONDURAS, country:EL SALVADOR, country:NICARAGUA, country:HAITI, country:PARAGUAY, country:FIJI | town | day | 0.25 | 0.45 | 200
 scooters       | country:DOMINICAN REPUBLIC, country:HAITI | town | day,dusk | 0.40 | 0.45 | 150
 frogs          | country:PALAU, country:MICRONESIA, country:FIJI, country:SAMOA, country:BELIZE, country:CUBA, country:DOMINICAN REPUBLIC | village,field | dusk,night | 0.30 | 0.40 | 180
+# --- Detail 5
+church_bells   | place:LONDON, place:PISA, place:ROMANTIC_ROAD, place:UMBRIA | town | dawn,day,dusk | 0.20 | 0.65 | 600
+bagpipe        | place:EDINBURGH | town | day,dusk | 0.30 | 0.50 | 250
+accordion      | place:PARIS | town | day,dusk,night | 0.30 | 0.45 | 150
+seagulls       | place:MARSEILLE, place:VENICE, place:HAMBURG | town,coast | dawn,day,dusk | 0.35 | 0.50 | 350
+ship_horn      | place:HAMBURG | town | any | 0.12 | 0.45 | 900
+scooters       | place:ATHENS | town | day,dusk,night | 0.45 | 0.45 | 200
+market         | place:BIRMINGHAM, place:GLASGOW, place:TIRANA, place:PRISTINA | town | day,dusk | 0.20 | 0.45 | 200
+sheep_bells    | place:BASILICATA, place:CALABRIA | town | dawn,day,dusk | 0.15 | 0.40 | 250
+
+# --- Detail 6
+church_bells   | place:SANTIAGO, place:SEVILLE, place:BRATISLAVA | town | dawn,day,dusk | 0.3 | 0.65 | 600
+tram_bell      | place:LISBON, place:AMSTERDAM, place:VILNIUS | town | dawn,day,dusk | 0.3 | 0.55 | 220
+accordion      | place:AMSTERDAM, place:CHISINAU | town | day,dusk | 0.2 | 0.55 | 180
+seagulls       | place:BERGEN, place:GDANSK, place:PRIMORSKY | town | dawn,day,dusk | 0.6 | 0.60 | 250
+scooters       | place:ANTALYA, place:IZMIR | town | day,dusk | 0.5 | 0.50 | 200

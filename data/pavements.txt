@@ -453,3 +453,14 @@ CONCRETE | country:NEW ZEALAND | 74726E 62605C | kerb=B8B4AC,ACA8A0 | size=1.5
 EARTH    | country:KIRIBATI, country:TUVALU, country:MARSHALL ISLANDS, country:NAURU, country:MICRONESIA | D6CAAE B6A88C | size=0.8
 EARTH    | country:PAPUA NEW GUINEA, country:SOLOMON ISLANDS, country:VANUATU | 9C7C5C 7C6046 | size=1.0
 CONCRETE | country:FIJI, country:SAMOA, country:TONGA, country:PALAU | BCB6A8 8E887A | size=1.6
+# --- Detail 5
+SETTS    | place:ROME           | 5A5654 34302E | size=0.3
+SLABS    | place:FLORENCE       | 8E8C84 66645E | size=0.9
+SLABS    | place:BERLIN         | B4AEA2 7A766E | size=0.9
+BRICK    | place:HAMBURG, place:BREMEN | A0604C 764638 | size=0.25
+SLABS    | place:ATHENS         | D8D2C4 ACA698 | size=0.6
+
+# --- Detail 6
+WAVES    | place:LISBON | E8E4D8 3A3A3E | size=0.9
+TILES    | place:BARCELONA | B8B4AC A8A49C | size=0.6
+SETTS    | place:MADRID, place:SANTIAGO | C0B8A8 A89E8C | size=0.5

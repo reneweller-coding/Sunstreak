@@ -293,3 +293,11 @@ baseball | country:PALAU | village | any | 0.06
 basketball | country:MARSHALL ISLANDS, country:MICRONESIA | village | any | 0.05
 petanque | country:FRENCH POLYNESIA, country:VANUATU | village | any | 0.06
 street_food | country:EL SALVADOR, country:HONDURAS, country:PARAGUAY, country:HAITI | town | any | 0.05
+
+# --- Detail 5
+cafe | place:PARIS, place:VIENNA | town | warm | 0.08
+cafe | place:NICOSIA, place:SARAJEVO | town | warm | 0.06
+
+# --- Detail 6
+cafe | place:LISBON, place:MADRID, place:SEVILLE, place:LJUBLJANA | town | warm | 0.05
+cafe | place:TBILISI, place:YEREVAN, place:SOFIA | town | warm | 0.05
