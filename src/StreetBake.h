@@ -32,6 +32,7 @@ struct StreetSite
     float           m_pave = 0.0f;      ///< the pavement's width here (0: none)
     bool            m_street = false;   ///< a town's street (also where a cross street meets it)
     bool            m_reserved = false;   ///< a scene of street life has the pavement
+    bool            m_median = false;   ///< the road runs in two carriageways with something between them
     const BiomeDef *m_rule = nullptr;   ///< the place of this side
     SeasonLook      m_season{};         ///< what the season does here
     int             m_month = 5;        ///< 0..11, for the species of data/flora.txt that blossom or bear

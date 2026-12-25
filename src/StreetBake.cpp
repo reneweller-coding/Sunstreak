@@ -584,6 +584,22 @@ void bakeStreetLamp( const StreetSite &site, const Models &models, uint8_t tone,
     const StreetStyle &style = streetStyle( *site.m_rule );
     const double       s = static_cast<double>( site.m_j ) * SegmentLength;
     const float        l = site.m_side * ( site.m_hw + RumbleWidth + 1.0f );
+    if ( site.m_rule->m_road == RoadE::MOTORWAY )
+    {
+        // A motorway's masts stand in the barrier between the carriageways, an arm over either (put up by the right
+        // side; no town's lanterns out here, and none before the barrier begins).
+        if ( site.m_side < 0.0f || !site.m_median ) return;
+        const Color steel = { 148, 154, 160, 255 };
+        props.cylinder( site.m_ground( 0.0f, 0.0f, 0.0f ), 0.15f, 0.08f, 11.0f, 6, steel );
+        for ( float x : { -1.0f, 1.0f } )
+        {
+            const Vector3 tip = site.m_ground( 0.0f, x * 2.6f, 11.35f );
+            props.tube( site.m_ground( 0.0f, 0.0f, 10.9f ), tip, 0.05f, 4, steel );
+            props.cylinder( Vector3{ tip.x, tip.y - 0.1f, tip.z }, 0.34f, 0.26f, 0.16f, 6, steel );
+            props.cylinder( Vector3{ tip.x, tip.y - 0.16f, tip.z }, 0.26f, 0.26f, 0.06f, 6, glow[light], Mat{ 1.0f, 0.0f } );
+        }
+        return;
+    }
     if ( style.m_hung )
     {
         // One lantern over the middle of the road, its wire from a post on either side (put up by the right one).

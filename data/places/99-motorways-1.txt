@@ -9,7 +9,30 @@ place MW_DE_A8 | AUTOBAHN A8 | GERMANY | MORNING | BADEN-WURTTEMBERG
     bridges 0.12 BEAM
 
 place MW_US_I80 | INTERSTATE 80 | USA | GOLDEN | NEBRASKA
-    like CORN_BELT
-    drive 4 1.1 1.0 0
-    bends 0.15 0.12 0.15
+    nohomes
+    land 7AAA4E 70A048 82A05A
+    fields 0.8 6A9A3A 7AAA44 C8B050
+    hills 6 2 2
+    drive 4 1.0 1.0 0
+    bends 0.12 0.1 0.12
     gantries 2400
+    posts 60
+    p GRAIN_ELEVATOR 0.003 60 220
+    p WINDMILL 0.012 60 300
+    p SILO 0.012 45 160
+    p BARN 0.008 50 170
+    c B03A2A
+    p BROADLEAF 0.015 24 130
+    c 6A9A48
+    p WATER_TOWER 0.0012 70 200
+    c D8D8D8
+    p COW 0.012 28 120
+    p POLE 0.12 26 26 1 1
+    landmark AM_US_BOARD_PIE 26 42
+    once 2
+    landmark TRUCK_STOP_US 30 40
+    once 2
+    landmark AM_US_REST_AREA 20 22
+    once 1
+    landmark AM_US_EXIT_SERVICES 8 9
+    once 3
