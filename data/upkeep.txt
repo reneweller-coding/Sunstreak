@@ -202,3 +202,16 @@ fresh 85 | place:KUBAN, place:CHUVASHIA
 walls damp 0.35 | place:KOMI, place:VOLOGDA
 walls dust 0.2 | place:DON_STEPPE
 cars 45 0.3 | place:BLACK_EARTH, place:KOMI
+# --- Fill R08 and R09
+walls dust 0.45 | place:KARAKUM
+cars 60 0.35 | place:KARAKUM
+fresh 75 | place:MERV
+walls dust 0.2 | place:KOPET_DAG
+walls dust 0.3 | place:SURKHANDARYA
+walls peel 0.15 | place:NURATA
+fresh 80 | place:OSH
+fresh 75 | place:VAKHSH
+walls dust 0.35 | place:HERAT
+walls dust 0.45 | place:HELMAND
+walls damp 0.15 | place:NURISTAN
+walls dust 0.3 | place:BALKH

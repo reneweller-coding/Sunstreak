@@ -893,3 +893,21 @@ p | PALM | place:COLIMA, TABASCO, NAYARIT | royal palm | 0.2
 p | BROADLEAF | place:SONORA, COAHUILA, TAMAULIPAS, DURANGO, MEXICAN_HIGHLANDS, AGAVE_FIELDS | mesquite | 1
 p | BROADLEAF | place:HUASTECA, TABASCO | ceiba | 0.4
 p | BROADLEAF | place:HUASTECA, TABASCO | mango | 0.6
+# --- Fill R08 and R09
+species | balkh almond | BALL | 5 | 4.4 | 1.5 | 5a463a | 759650 | c89038 | bloom=f8e8e8@3-4
+p | BROADLEAF | place:KOPET_DAG | pistachio | 0.8
+p | BROADLEAF | place:KOPET_DAG | juniper | 0.2
+p | BUSH | place:SURKHANDARYA | pomegranate | 1
+p | BROADLEAF | place:NURATA | walnut | 0.8
+p | BROADLEAF | place:NURATA | mulberry | 0.2
+p | BROADLEAF | place:OSH | walnut | 0.5
+p | BROADLEAF | place:OSH | willow | 0.3
+p | BROADLEAF | place:OSH | mulberry | 0.2
+p | BROADLEAF | place:VAKHSH | mulberry | 0.7
+p | BROADLEAF | place:VAKHSH | plane | 0.3
+p | PINE | place:HERAT | aleppo pine | 1
+p | PINE | place:NURISTAN | deodar | 1
+p | BROADLEAF | place:NURISTAN | walnut | 0.6
+p | BROADLEAF | place:NURISTAN | holm oak | 0.4
+p | BROADLEAF | place:BALKH | balkh almond | 0.7
+p | BROADLEAF | place:BALKH | mulberry | 0.3

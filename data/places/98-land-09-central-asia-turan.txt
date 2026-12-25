@@ -2,55 +2,126 @@
 
 place VAKHSH | VAKHSH VALLEY | TAJIKISTAN | HAZE | KHATLON
     local ВАХШ
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land B49A68 A68C5C C0A876
+    verge 8E8450
+    hills 22 8 6
+    ranges 8A7A6A B8AC9A 10
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
-    c 8A8A58
+    bends 0.35 0.3 0.25
+    fields 0.55
+    p POPLAR 0.03 9 70
+    p BROADLEAF 0.04 9 90
+    c 5A8A38
+    p REEDS 0.02 6 40
+    p HOUSE 0.014 12 80
+    c E0A898 A83A2E
+    landmark FL_VKH_GREAT_DAM 120 200
+    landmark FL_VKH_HULBUK_CITADEL 30 70
+    once 2
+    scatter FL_VKH_WATER_FLUME 0.007 8 18 1 1
+    scatter FL_VKH_TEA_BED 0.006 8 18 1 1
+    scatter FL_VKH_LEMON_HOUSE 0.006 9 18 1 1
+    scatter FL_VKH_MELON_BARROW 0.005 8 12 1 1
+    scatter FL_VKH_COTTON_SCALE 0.004 8 18 1 1
+    scatter FL_VKH_FODDER_CART 0.004 8 16 1 1
 
 place HERAT | HERAT | AFGHANISTAN | GOLDEN | HERAT
     local هرات
-    land C0A06A B49460 CAAE78
+    land C2A876 B49A6A CCB486
+    verge A89066
     hills 14 4 3
+    ranges 8A7A78 BCAAA0 8
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
+    bends 0.3 0.3 0.15
     fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    p PINE 0.06 7 40
+    p SHRUB 0.06 2 60 0.4 0.8
     c 8A8A58
+    p BROADLEAF 0.02 12 100
+    c 5A7A34
+    p HOUSE 0.015 12 80
+    c C09C6C 8A6A48
+    landmark FL_HRT_TALL_MINARETS 60 130
+    landmark FL_HRT_WIND_MILLS 22 55
+    once 4
+    scatter FL_HRT_SAFFRON_PICKERS 0.007 8 18 1 1
+    scatter FL_HRT_BLUE_GLASS 0.006 8 11 1 1
+    scatter FL_HRT_HORSE_GIG 0.006 8 14 1 1
+    scatter FL_HRT_CARPET_LOOM 0.005 8 16 1 1
+    scatter FL_HRT_DRIED_FRUIT 0.004 8 14 1 1
+    scatter FL_HRT_WATER_WHEEL 0.004 9 18 1 1
 
 place HELMAND | HELMAND VALLEY | AFGHANISTAN | HAZE | HELMAND
     local هلمند
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land A8845C 9A7852 B49268
+    verge 847248
+    hills 4 1 1
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    bends 0.25 0.25 0.1
+    fields 0.45
+    p DATE_PALM 0.06 7 90
+    p SHRUB 0.06 2 60 0.4 0.8
     c 8A8A58
+    p REEDS 0.015 6 40
+    p HOUSE 0.012 12 80
+    c 9A7450 A88460
+    landmark FL_HLM_BOST_ARCH 30 70
+    once 2
+    landmark FL_HLM_BOST_CITADEL 60 120
+    scatter FL_HLM_DATE_GARDEN 0.007 8 18 1 1
+    scatter FL_HLM_MELON_STALL 0.006 8 12 1 1
+    scatter FL_HLM_SOLAR_PUMP 0.006 8 18 1 1
+    scatter FL_HLM_PAINTED_LORRY 0.005 8 16 1 1
+    scatter FL_HLM_BLACK_TENT 0.004 10 26 1 1
+    scatter FL_HLM_WHEAT_TRACTOR 0.004 8 18 1 1
 
 place NURISTAN | NURISTAN | AFGHANISTAN | MORNING | NURISTAN
     local نورستان
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
-    drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    land 5E8A44 527C3A 6C9850
+    verge 4E7434
+    hills 52 28 16
+    ranges 6A747E E8EEF4 20
+    drive 2 0.2 0.95 5
+    bends 0.65 0.6 0.55
+    fields 0.2
+    p PINE 0.16 9 150
+    p BROADLEAF 0.05 8 90
+    c 447630
+    p ROCK 0.07 4 70
+    p HOUSE 0.014 12 80
+    c 6A4228 9A8260
+    landmark FL_NUR_HANGING_VILLAGE 45 100
+    once 4
+    landmark FL_NUR_TIMBER_BRIDGE 18 40
+    once 2
+    scatter FL_NUR_MAIZE_TERRACE 0.007 8 18 1 1
+    scatter FL_NUR_GOAT_PATH 0.006 8 18 1 1
+    scatter FL_NUR_CARVED_POSTS 0.006 8 16 1 1
+    scatter FL_NUR_BASKET_WOMEN 0.005 8 12 1 1
+    scatter FL_NUR_LOG_STACK 0.004 8 18 1 1
+    scatter FL_NUR_WATER_MILL 0.004 9 18 1 1
 
 place BALKH | BALKH | AFGHANISTAN | GOLDEN | BALKH
     local بلخ
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land BCA868 AC9A5C C8B676
+    verge 9C8C50
+    hills 6 2 2
+    ranges 7A7A80 E4E8EE 12
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    bends 0.3 0.3 0.2
+    fields 0.25
+    p GRASS_TUFT 0.25 1 60
+    p BROADLEAF 0.05 9 70
+    c 6A8A40
+    p HOUSE 0.015 12 80
+    c C8A468 B89458
+    landmark FL_BLK_GREEN_MOSQUE 35 80
+    once 2
+    landmark FL_BLK_CITY_RAMPART 45 100
+    once 2
+    scatter FL_BLK_ALMOND_BLOSSOM 0.007 8 18 1 1
+    scatter FL_BLK_KARAKUL_FLOCK 0.006 9 26 1 1
+    scatter FL_BLK_MELON_LOFT 0.006 8 14 1 1
+    scatter FL_BLK_BREAD_YARD 0.005 8 16 1 1
+    scatter FL_BLK_ALMOND_SACKS 0.004 8 13 1 1
+    scatter FL_BLK_HORSE_PAIR 0.004 9 18 1 1

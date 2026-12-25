@@ -562,3 +562,15 @@ place:VOLOGDA                      | patchwork | 90-200  | 90-220  | 0.40 | fenc
 place:KOMI                         | patchwork | 40-90   | 40-90   | 0.15 | fence
 place:CHUVASHIA                    | patchwork | 40-100  | 60-160  | 0.75 | track
 wild | place:YAMAL
+# --- Fill R08 and R09
+wild | place:KARAKUM
+place:MERV | open | 100-200 | 100-200 | 0.70 | ditch
+place:KOPET_DAG | patchwork | 30-70 | 40-90 | 0.25 | wall
+place:SURKHANDARYA | patchwork | 40-90 | 50-120 | 0.40 | bund
+place:NURATA | terraces | 20-50 | 30-60 | 0.12 | wall
+place:OSH | patchwork | 40-90 | 60-140 | 0.60 | trees
+place:VAKHSH | open | 80-180 | 100-200 | 0.65 | ditch
+place:HERAT | strips | 30-60 | 80-160 | 0.40 | bund
+place:HELMAND | patchwork | 40-100 | 60-140 | 0.50 | ditch
+place:NURISTAN | terraces | 15-40 | 20-50 | 0.25 | wall
+place:BALKH | open | 60-140 | 80-160 | 0.30 | track
