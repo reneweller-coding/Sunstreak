@@ -2,8 +2,25 @@
 
 ## 1.5.0
 
-Nearly every city of more than a million people is on the tour now, large countries are divided into the regions they really
-have, and the oldest places of the game have got as much of their own as the newest.
+Traffic comes the other way, motorways run beside the tour, and there are seven motorcycles to ride. Nearly every city of
+more than a million people is on the tour now, large countries are divided into the regions they really have, and the oldest
+places of the game have got as much of their own as the newest.
+
+- **Oncoming traffic from the start:** the roads carry traffic both ways unless you switch it off (Settings, ONCOMING
+  TRAFFIC); this holds for games that were set up before too. A road of three lanes has two for you and one for what
+  comes the other way.
+- **92 motorways in 55 countries, chosen at forks:** inside a country a fork now and then offers a motorway beside the
+  road through the next place. It passes that place by and comes out where its road ends, so no place is lost to one. The
+  other direction runs on its own carriageway behind the barrier. Noise barriers and wooded cuttings in Germany,
+  billboards and truck stops across the plains of the United States, tunnels and high bridges in Italy, walls that bend
+  over the road in Japan, camels behind the fence in Arabia. No tractors, mopeds or people on foot there, and lorries
+  keep to the outer lanes.
+- **Avenues:** the great streets of 250 cities have two carriageways with an island between them: palms, trees, lawns and
+  flowers, painted kerbs or a railing.
+- **Motorcycles:** a 125, a naked twin, a V-twin chopper, an enduro, a supermoto, a touring enduro and a supersport
+  machine stand in the garage beside the cars, two of them from the start. They lean into the bends, lift the front
+  wheel, and are thrown by a crash that a car would shrug off; the rider gets up and rides on. A hitchhiker sits on the
+  pillion. The same seven kinds ride in the traffic, each where it belongs.
 
 - **365 new cities, 809 towns in all:** nearly all cities of more than a million people, among them the holy cities of
   Mecca, Medina, Karbala, Najaf and Qom, the last four capitals that were missing (Cardiff, Belfast, Nuuk and

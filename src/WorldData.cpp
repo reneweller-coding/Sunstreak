@@ -1379,7 +1379,7 @@ std::string landmassOf( BiomeE biome )
     return countryInfo( d.m_country ).m_land ? countryInfo( d.m_country ).m_land : d.m_country;
 }
 
-constexpr float  MotorwayReach = 500.0f;   ///< a motorway is offered instead of a place at most so far away (km)
+constexpr float  MotorwayReach = 350.0f;   ///< a motorway is offered instead of a place at most so far away (km)
 constexpr size_t MotorwayChoice = 3;       ///< and the nearest few of them
 
 /**

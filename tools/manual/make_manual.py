@@ -77,6 +77,7 @@ SETTINGS = [
     ('TIME OF DAY', 'each place\'s own light, the TOUR CLOCK, or DAWN, DAY, DUSK, NIGHT'),
     ('WEATHER', 'weather fronts passing, or each place\'s own weather'),
     ('SEASONS', 'AS TODAY, AS YOU TRAVEL (a year every 400 km) or OFF'), ('POLICE', 'patrol cars that give chase'), ('PEDESTRIANS', 'OFF, ON or CAN BE HIT: people on the pavements and verges'),
+    ('ONCOMING TRAFFIC', 'OFF, LIGHT, NORMAL or DENSE: what comes the other way'),
     ('STEER ASSIST', 'OFF, LIGHT or STRONG'), ('BRAKE ASSIST', 'brakes for bends and obstacles taken too fast'),
     ('DRIFT', 'OFF, LOOK ONLY (the look and the points) or FULL (its feel too)'),
     ('COLOUR BLIND', 'the screen\'s red and green become vermilion and sky blue'), ('TEXT SIZE', '100, 115 or 130 %'),
@@ -87,10 +88,16 @@ SETTINGS = [
     ('ERASE PROGRESS', 'forget everything driven: records, places, unlocks, postcards, ghosts (press twice)'),
 ]
 
-UNLOCKS = {'ARROW GT': 'from the start', 'SPARROW': 'after 30 km', 'VORTEX': 'after 100 km or a title',
+UNLOCKS = {'WREN 125': 'from the start', 'SHRIKE': 'from the start', 'RAVEN': 'after 60 km', 'SANDPIPER': 'after 15 countries',
+           'WAGTAIL': 'after 2 km of drifts', 'ALBATROSS': 'after 60 countries', 'NEEDLETAIL': 'after 200 km or a title',
+           'ARROW GT': 'from the start', 'SPARROW': 'after 30 km', 'VORTEX': 'after 100 km or a title',
            'KESTREL': 'after 40 countries'}
-CAR_TEXT = {'ARROW GT': 'the all-rounder, a V8', 'SPARROW': 'light and revvy, a four-cylinder',
-            'VORTEX': 'a V12, the fastest', 'KESTREL': 'a turbocharged rally hatchback, grippy on gravel and sand'}
+CAR_TEXT = {'WREN 125': 'a light 125, easy on every road', 'SHRIKE': 'a naked twin, quick and handy',
+            'RAVEN': 'a long V-twin chopper that takes its time in the bends', 'SANDPIPER': 'an enduro, at home off the road',
+            'WAGTAIL': 'a supermoto that drifts', 'ALBATROSS': 'a touring enduro for every road of the world',
+            'NEEDLETAIL': 'a supersport machine, the fastest of all',
+            'ARROW GT': 'the all-rounder, a V8', 'SPARROW': 'light and revvy, a four-cylinder',
+            'VORTEX': 'a V12, the fastest car', 'KESTREL': 'a turbocharged rally hatchback, grippy on gravel and sand'}
 
 
 def read(path):
@@ -182,10 +189,10 @@ def table_legends():
 def table_cars():
     src = read('src/Models.cpp')
     rows = []
-    for m in re.finditer(r'\{\s*"([A-Z ]+)",\s*([0-9.]+)f,\s*([0-9.]+)f,\s*([0-9.]+)f,\s*([0-9.]+)f,\s*([0-9.]+)f,\s*(\d+),', src):
+    for m in re.finditer(r'\{\s*"([A-Z][A-Z0-9 ]+)",\s*([0-9.]+)f,\s*([0-9.]+)f,\s*([0-9.]+)f,\s*([0-9.]+)f,\s*([0-9.]+)f,\s*(\d+),([^}]*)\}', src):
         name, top, cyl = m.group(1), float(m.group(2)), int(m.group(7))
-        rows.append((name, CAR_TEXT.get(name, ''), f'{top * 3.6:.0f} km/h', f'{cyl} cylinders', UNLOCKS.get(name, '')))
-    return table(('Car', 'What it is', 'Top speed', 'Engine', 'Yours'), rows)
+        rows.append((name, CAR_TEXT.get(name, ''), f'{top * 3.6:.0f} km/h', f'{cyl} cylinder' + ( 's' if cyl > 1 else '' ), UNLOCKS.get(name, '')))
+    return table(('Vehicle', 'What it is', 'Top speed', 'Engine', 'Yours'), rows)
 
 
 def table_awards():

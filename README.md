@@ -108,6 +108,10 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 - **Two ways round the world.** The world tour follows the map from neighbour to neighbour; the random tour leaps to
   another part of the world after every stage, each country once a round. Between landmasses: a glass tunnel on the
   sea floor, a ferry, the car train.
+- **Motorways and avenues.** 92 motorways in 55 countries, chosen at forks beside the road through the next place,
+  with two carriageways, noise barriers, bridges, exits and rest areas as the country has them; and avenues with palms,
+  trees or painted kerbs in 250 cities.
+- **Four cars and seven motorcycles** to drive, from a 125 to a supersport machine.
 - **Traffic with mass.** Each country's everyday mix of cars and paints, its lorries, buses, taxis and tuk-tuks, and as
   many two-wheelers as belong there, some with a second rider or a load. In a crash scooters fall
   and their riders come off, cars spin and stop with their hazard lights on, and the traffic brakes or goes round.
@@ -164,12 +168,14 @@ close and fast) fill the boost tank and raise the combo; overtakes and speed add
 and a pass straight out of a slipstream score too (DRIFT in the settings: off, its look only, or full). The run ends
 when the clock reaches zero; the results show the track code to drive the same road again.
 
-ONCOMING TRAFFIC (Settings: OFF, LIGHT, NORMAL, DENSE; off at first) makes every road of two or four lanes a road
-of two directions: the half across the middle carries what comes the other way, your own direction keeps to its half,
+ONCOMING TRAFFIC (Settings: OFF, LIGHT, NORMAL, DENSE; NORMAL at first) makes every road a road
+of two directions: the half across the middle carries what comes the other way (of three lanes one), your own direction
+keeps to its half,
 and overtaking means going out there when nothing comes (an overtake there is worth x1.25, x1.5 or x2 by the level).
 What comes the other way flashes and honks at a car in its lane and keeps to its edge to leave room; missing it close
 and fast is a CLOSE CALL (+1000, times the combo), meeting it a head-on crash. On DENSE it overtakes too, out in your
-half. The line down the middle is solid round tight bends and over crests.
+half. The line down the middle is solid round tight bends and over crests. On motorways and on the avenues of great
+cities the other direction has a carriageway of its own, behind a barrier or an island; there nobody meets you head-on.
 
 PEDESTRIANS (Settings: OFF, ON, CAN BE HIT; on at first) fills the towns and some country roads with people on foot,
 dressed as people are in their country (`data/people.txt`): dirndl and lederhosen in Bavaria, kimono in Japan, saris
@@ -270,8 +276,13 @@ VIBRATION; on the Deck through Steam Input).
 - **Records**: the top ten (with your initials), total kilometres, titles, places and countries seen. The best drive
   on each code is kept as a ghost car that races along the next time.
 
-Unlocks: the SPARROW (light, revvy four-cylinder) after 30 km, the VORTEX (V12, fastest) after 100 km or a title, the
-KESTREL (a turbocharged rally hatchback that keeps its grip on gravel and sand) after 40 countries. The GARAGE dresses
+Unlocks: the SPARROW (light, revvy four-cylinder) after 30 km, the VORTEX (V12, the fastest car) after 100 km or a title, the
+KESTREL (a turbocharged rally hatchback that keeps its grip on gravel and sand) after 40 countries. Of the motorcycles
+the WREN 125 and the SHRIKE (a naked twin) are there from the start; the RAVEN (a V-twin chopper) comes after 60 km, the
+SANDPIPER (an enduro, at home off the road) after 15 countries, the WAGTAIL (a supermoto) after 2 km of drifts, the ALBATROSS
+(a touring enduro) after 60 countries and the NEEDLETAIL (a supersport machine, the fastest of all) after 200 km or a title.
+On a motorcycle the decal's colour is that of the leathers, a crash throws the rider, who is back in the saddle two seconds
+later, and rivals hold back for a slower machine. The GARAGE dresses
 the car: fourteen paints, seven rim finishes and seven decals (twin stripes, a side stripe, a roundel, two tones,
 chequers, a globe) in any paint's colour. Career points from every run, every race and every new place and country pay
 for them; SUN YELLOW, DEEP BLUE and CHAMPION GOLD keep their old conditions, GLOBETROTTER needs a drive round the world,
@@ -474,6 +485,10 @@ side you are on at its nose decides. The carriageways run side by side out of si
 then the other one swings away into the fields, its traffic with it, and your road narrows again before the border.
 The next stage is the place you chose, and the tour goes on from there.
 
+Inside a country a fork now and then offers a motorway (`data/motorways.txt`) beside the road through the next place; the
+boards say MOTORWAY, COUNTRY ROAD or INTO TOWN. The motorway passes the next place by and comes out where that place's road
+ends. The tour never takes one unasked, and offers none twice.
+
 Where two places lie on different landmasses (the continents, Britain, Ireland, Iceland, Japan's islands, Sicily,
 Zanzibar, the Caribbean, the Pacific and every other island) and no land joins them (data/landlinks.txt: Africa and
 Eurasia meet at Sinai), a stage on the sea floor lies between them, a third as long as one on land: a glass tunnel of
@@ -658,6 +673,9 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   copies of others; the word `animal` of the shape language places them.
 - `route.txt`: the order of the world tour and where each place is; the forks are found from it (where the country or
   the state changes and a neighbour lies a little further on).
+- `motorways.txt`: the motorways beside the tour and where each is; the places themselves stand in
+  `places/99-motorways-*.txt`, and `roads.txt` says which roads have two carriageways, what stands between them, and the
+  motorways' noise barriers and bridges by country.
 - `seas.txt`: the seas and points in them; a crossing goes under the sea nearest the middle between the nearest places
   of the two lands.
 - `landlinks.txt`: landmasses joined by land (AFRICA EURASIA over Sinai); between them the tour stays on land.
