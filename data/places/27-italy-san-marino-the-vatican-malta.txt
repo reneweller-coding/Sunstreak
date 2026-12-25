@@ -25,6 +25,11 @@ place STELVIO | STELVIO PASS | ITALY | ALPINE | LOMBARDY
     p SNOWBANK 0.12 1 8 0.6 1.2
     p CHALET 0.004 12 60
     c E8E0D0 6A4A3A
+    # --- Own L1
+    landmark OW_STEL_SUMMIT_HOTELS 40 90
+    landmark OW_STEL_CANTONIERA 20 45
+    once 2
+    landmark OW_STEL_FORT 90 170
 
 place VENICE | VENICE | ITALY | HAZE | VENETO
     town

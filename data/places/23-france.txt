@@ -78,6 +78,9 @@ place VERDON | GORGES DU VERDON | FRANCE | NOON | PROVENCE
     fog 0.00045
     gorge right 7 190 230 4 A08A66 5E5440 B8A07A 4A4436 river 2ABAA8
     cliffs left 22 170 limestone B4A488 6A6252 gap 0.25
+    # --- Own L1
+    landmark OW_VERDON_STAR_CHAPEL 90 160
+    landmark OW_VERDON_CHATEAU 70 130
 
 place COL_DE_TURINI | COL DE TURINI | FRANCE | NIGHT | PROVENCE
     serpentine 16
@@ -97,6 +100,10 @@ place COL_DE_TURINI | COL DE TURINI | FRANCE | NIGHT | PROVENCE
     c E8E0D0 6A5040
     p BILLBOARD 0.004 4 10
     p ROCK 0.08 3 40
+    # --- Own L1
+    landmark OW_TURINI_HOTEL 30 70
+    landmark OW_TURINI_CHAPEL 18 45
+    once 2
 
 place CORSICA | CORSICA | FRANCE | NOON | CORSICA
     peak massif -14 30 10 7A6668 F4F6FA 0.82

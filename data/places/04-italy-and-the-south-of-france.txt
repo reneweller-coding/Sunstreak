@@ -28,6 +28,8 @@ place LAKE_COMO | LAKE COMO | ITALY | GOLDEN | LOMBARDY
     floating
     p CHURCH 0.004 20 120
     c EEE6D4 A8583A
+    # --- Own L1
+    landmark OW_COMO_BALBIANELLO 60 130
 
 place TUSCANY | TUSCANY | ITALY | GOLDEN | TUSCANY
     land 9AA65A 8E9A52 A8A060
@@ -129,6 +131,9 @@ place COTE_D_AZUR | COTE D AZUR | FRANCE | NOON | PROVENCE
     floating
     p FLOWER_BUSH 0.06 2 20
     c D03A9A
+    # --- Own L1
+    landmark OW_AZUR_PINK_VILLA 70 140
+    landmark OW_AZUR_PERCHED 120 200
 
 place CAMARGUE | CAMARGUE | FRANCE | MORNING | PROVENCE
     hills 2 1 1 0.6
@@ -146,3 +151,6 @@ place CAMARGUE | CAMARGUE | FRANCE | MORNING | PROVENCE
     v 2
     p COTTAGE 0.006 15 80
     c F4F2EA 6A6050
+    # --- Own L1
+    landmark OW_CAM_SAINTES_MARIES 80 150
+    landmark OW_CAM_SALT_HEAP 90 170
