@@ -239,6 +239,8 @@ place ALGIERS | ALGIERS | ALGERIA | NOON | ALGIERS
     p PALM 0.06 2 30
     landmark MAQAM_ECHAHID 120 200 0.9
     landmark ALGIERS_GRAND_POST 35 60
+    landmark OW_ALG_BASILICA 55 90
+    landmark OW_ALG_KETCHAOUA 30 48
 
 place MZAB | MZAB VALLEY | ALGERIA | DESERT | GHARDAIA
     local وادي ميزاب

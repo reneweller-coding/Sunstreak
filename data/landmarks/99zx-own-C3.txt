@@ -1,0 +1,1144 @@
+# Own things of the towns of package C3: buildings a visitor would name after the first two (data/places put them
+# there with "landmark"), and a few house shapes of their streets (data/architecture.txt). +x faces the road.
+
+# ---- Baku ------------------------------------------------------------------------------------------------------------
+
+shape OW_BAKU_WAVE_CENTRE
+    # The white flowing shell of a culture centre: one roof that rises from the ground in two waves.
+    box -6 0.2 0 16 0.2 22 D8D8D4
+    blob -10 0 -9 11 15 11 F6F6F2 0 plain
+    blob -8 0 2 10 9 12 F6F6F2 0 plain
+    blob -9 0 12 9 12 9 F4F4F0 0 plain
+    blob -3 0 16 8 4 8 F6F6F2 0 plain
+    blob -2 0 -16 8 5 9 F4F4F0 0 plain
+    quad 1.8 0.4 8 1.8 0.4 -6 -1 6.4 -4 -1 6.4 6 6A8A9A glass
+    quad -1 6.4 6 -1 6.4 -4 -5 9 -3 -5 9 4 F8F8F4
+    repeat 7 0 0 2
+    box 1.9 2 -5 0.05 1.7 0.06 E8E8E4
+
+shape OW_BAKU_CARPET_MUSEUM
+    # A museum shaped like a carpet rolled up: a long tube of woven bands lying on a low base.
+    box 0 0.8 0 6 0.8 17 C8B48C
+    tube 0 7 -14 0 7 14 5.6 14 D8B878
+    tube 0 7 -14.6 0 7 -13.8 5.9 14 8A3428
+    tube 0 7 13.8 0 7 14.6 5.9 14 8A3428
+    tube 0 7 -10 0 7 -9 5.75 14 8A3428
+    tube 0 7 -5 0 7 -3.6 5.75 14 2E4A5A
+    tube 0 7 -0.7 0 7 0.7 5.75 14 8A3428
+    tube 0 7 3.6 0 7 5 5.75 14 2E4A5A
+    tube 0 7 9 0 7 10 5.75 14 8A3428
+    tube 0 7 -15.2 0 7 -14.6 3.4 12 E8D4A8
+    tube 0 7 -15.6 0 7 -15.2 1.4 10 8A3428
+    tube 0 7 14.6 0 7 15.2 3.4 12 E8D4A8
+    tube 0 7 15.2 0 7 15.6 1.4 10 8A3428
+    box 4.6 3.4 0 1 1.8 4 D8B878
+    box 5.65 3.2 0 0.05 1.6 3 3A4850 glass
+    box 6.6 0.4 0 0.8 0.4 5 C8B48C
+
+# ---- Sofia -----------------------------------------------------------------------------------------------------------
+
+shape OW_SOFIA_THEATRE
+    # The national theatre: red walls with white trim behind six white columns, a pediment with a gilt group, two towers.
+    box -3 0.6 0 9 0.6 15 C8C0B0
+    box -4 7 0 7 5.8 12 A84438
+    windows 3 2 -11 0 1 5 9 lit 3
+    windows 3 2 6 0 1 5 9 lit 3
+    box -4 13.1 0 7.3 0.35 12.3 F0ECE0
+    hip -4 13.4 0 6.8 11.8 2.6 0.2 6A7A76
+    repeat 6 0 0 2
+    cyl 5.4 1.2 -5 0.45 0.4 9.4 10 F8F6F0
+    box 4.3 10.9 0 1.9 0.35 6.2 F0ECE0
+    tri 6.2 11.2 6.2 6.2 11.2 -6.2 6.2 14.2 0 F0ECE0
+    tri 6.24 11.5 4.6 6.24 11.5 -4.6 6.24 13.6 0 C8A048
+    box 3.02 3.6 0 0.02 2 4.5 3A2A22 lit
+    repeat 3 0 0.2 0
+    box 6.4 0.1 0 0.5 0.1 7 D8D0C0
+    mirror
+    box -4 9 12.5 4.5 7.6 2.6 A84438
+    mirror
+    box -4 16.7 12.5 4.8 0.25 2.9 F0ECE0
+    mirror
+    hip -4 16.9 12.5 4.5 2.6 2.4 0.15 6A7A76
+    mirror
+    casements 0.52 3 10.4 0 1 4.2 12 2 3 0.9 2 F0ECE0 lit 0.4
+
+shape OW_SOFIA_MINERAL_BATHS
+    # The old mineral baths: long walls in ochre and cream stripes, round-headed windows, tiled roofs, a domed entrance.
+    box -4 4.4 0 6 4.4 19 E8C870
+    repeat 4 0 1.9 0
+    box 2.03 1.6 0 0.02 0.22 19 F4E8CC
+    repeat 6 0 0 2.4
+    box 2.08 4 -17.2 0.05 2 0.7 3A5460 glass
+    repeat 6 0 0 2.4
+    dome 2.02 6 -17.2 0.12 0.8 3A5460
+    repeat 6 0 0 2.4
+    box 2.08 4 5.2 0.05 2 0.7 3A5460 glass
+    repeat 6 0 0 2.4
+    box 2.1 6.3 5.2 0.08 0.25 0.95 4A8A80
+    repeat 6 0 0 2.4
+    box 2.1 6.3 -17.2 0.08 0.25 0.95 4A8A80
+    box 2.05 7.6 0 0.06 0.45 19 4A8A80
+    box -4 9 0 6.3 0.25 19.3 F4E8CC
+    hip -4 9.2 0 5.8 18.8 2.6 0.2 A84A34
+    box -1.6 6 0 4.4 6 4.4 E8C870
+    box 2.85 3.2 0 0.04 3.2 2.2 5A3A28 lit
+    arch 2.95 6.4 0 4.6 2.3 0.35 10 4A8A80
+    box 2.82 9.6 0 0.05 1.4 3.4 4A8A80
+    box -1.6 12.2 0 4.7 0.25 4.7 F4E8CC
+    cyl -1.6 12.4 0 3.8 3.8 2 10 E8C870
+    dome -1.6 14.4 0 4 3.4 4A8A80
+    spire -1.6 17.6 0 0.25 2 6 C8A048
+
+# ---- Astana ----------------------------------------------------------------------------------------------------------
+
+shape OW_AST_KHAN_SHATYR
+    # A giant leaning tent of pale translucent film hung from a mast, over a low ring of walls.
+    cyl 0 0 0 40 40 6 16 D8D8D4
+    cyl 0 1.5 0 40.2 40.2 2.6 16 4A6A80 glass
+    cyl 0 6 0 41 41 1 16 E8E8E4
+    tbox 0 7 0 34 34 -6 36 0 15 15 D8E4E8
+    tbox -6 36 0 15 15 -12 66 0 4 4 E4ECEE
+    tbox -12 66 0 4 4 -15 84 0 0.6 0.6 E8F0F0
+    tube 0 7 -34 -13 72 0 0.45 4 A8B0B4
+    tube 0 7 34 -13 72 0 0.45 4 A8B0B4
+    tube 34 7 0 -13 72 0 0.45 4 A8B0B4
+    tube 24 7 24 -13 72 0 0.45 4 A8B0B4
+    tube 24 7 -24 -13 72 0 0.45 4 A8B0B4
+    tube -15 84 0 -18 100 0 0.6 5 C0C4C8
+
+shape OW_AST_SPHERE
+    # The great glass ball of the world fair, dark blue bands of glass on a low round hall.
+    cyl 0 0 0 26 24 5 16 D8DCE0
+    cyl 0 5 0 14 12 4 12 A8B4BC
+    blob 0 30 0 22 22 22 2C5A88 0 plain
+    halo 0 16 0 17.6 0.35 20 D0D8E0
+    halo 0 23 0 21 0.35 24 D0D8E0
+    halo 0 30 0 22.2 0.4 24 E0E4E8
+    halo 0 37 0 21 0.35 24 D0D8E0
+    halo 0 44 0 17.6 0.35 20 D0D8E0
+    cyl 0 51.5 0 3 2 2 8 D0D8E0
+
+shape OW_AST_PYRAMID
+    # The pyramid of peace: grey granite below, a tip of coloured glass, a diamond net of white ribs, on a green mound.
+    cyl 0 0 0 38 30 4 4 5A8A48
+    tbox 0 4 0 18 18 0 36 0 8 8 B8B4AC
+    tbox 0 36 0 8 8 0 46 0 4 4 E0C060
+    spire 0 46 0 5.6 8 4 58A0C0
+    tube 18 4 -18 8 36 8 0.3 3 F4F4F0
+    tube 18 4 18 8 36 -8 0.3 3 F4F4F0
+    tube 18 4 -6 11 26 11 0.3 3 F4F4F0
+    tube 18 4 6 11 26 -11 0.3 3 F4F4F0
+    tube -8 36 8 -18 4 -18 0.3 3 F4F4F0
+    tube -8 36 -8 -18 4 18 0.3 3 F4F4F0
+    box 17.9 6 0 0.3 2 5 3A4A58 glass
+
+# ---- Almaty ----------------------------------------------------------------------------------------------------------
+
+shape OW_ALA_OPERA
+    # The opera house: pale rose walls, a tall portico of six square pillars, a stepped attic with a carved frieze.
+    box -2 0.5 0 9 0.5 16 B8B0A4
+    box -4 7.5 0 7 6.5 13 E8C4A8
+    windows 3 2.2 -12 0 1 6 9 lit 3.4
+    windows 3 2.2 6 0 1 6 9 lit 3.4
+    box -4 14.2 0 7.4 0.4 13.4 F4EADC
+    box -4 16 0 6 1.4 10 E8C4A8
+    box -4 17.6 0 6.3 0.25 10.3 F4EADC
+    hip -4 17.8 0 5.6 9.6 2 0.2 7A8A86
+    repeat 6 0 0 2.2
+    box 5.2 6.4 -5.5 0.45 5.4 0.45 F4EADC
+    box 4.2 12.6 0 1.8 0.8 6.6 F4EADC
+    repeat 9 0 0 1.4
+    box 6.05 12.6 -5.6 0.03 0.45 0.4 B87858
+    tri 6 13.4 6.6 6 13.4 -6.6 6 15.6 0 F4EADC
+    repeat 3 0 0 3.4
+    box 3.04 3.4 -3.4 0.04 2.2 1 5A3A28 lit
+    repeat 3 0 0.18 0
+    box 6.4 0.1 0 0.6 0.1 7.5 C8C0B4
+
+shape OW_ALA_BATHS
+    # The city baths of the 1980s: low walls of pale stone with pointed niches under a cluster of ribbed domes.
+    box -3 3.2 0 8 3.2 16 D8C4A0
+    box -3 6.6 0 8.3 0.3 16.3 B89C70
+    repeat 9 0 0 3.2
+    box 5.05 2.6 -12.8 0.05 2 0.85 7A5A44
+    repeat 9 0 0 3.2
+    tri 5.12 4.6 -11.95 5.12 4.6 -13.65 5.12 5.8 -12.8 7A5A44
+    cyl -3 6.9 0 5 5 1.6 12 D8C4A0
+    dome -3 8.5 0 5.1 4.4 C8B490
+    spire -3 12.7 0 0.3 1.8 6 8A7458
+    mirror
+    cyl 0 6.9 9 3.2 3.2 1.2 10 D8C4A0
+    mirror
+    dome 0 8.1 9 3.3 2.8 C8B490
+    mirror
+    cyl -7 6.9 9 3.2 3.2 1.2 10 D8C4A0
+    mirror
+    dome -7 8.1 9 3.3 2.8 C8B490
+    box 5.4 4 0 0.5 4 3 D8C4A0
+    box 5.95 2.8 0 0.05 2.6 1.8 4A3428 lit
+
+# ---- Bishkek ---------------------------------------------------------------------------------------------------------
+
+shape OW_BSK_CIRCUS
+    # The circus like a landed saucer: a glazed drum, a wide pleated brim and a flat ribbed cone on top.
+    cyl 0 0 0 17 17 0.8 16 A8A49C
+    cyl 0 0.8 0 11 12 4.6 16 4A6470 glass
+    ring 12 12.2 0
+    tube 0 0.8 0 2.2 6.6 0 0.3 4 E4E0D4
+    cyl 0 5.4 0 14 19 2 20 E4E0D4
+    cyl 0 7.4 0 19 19 0.6 20 C8C0B0
+    cyl 0 8 0 17.6 15 2.6 20 8AA0B0
+    cyl 0 10.6 0 15 4 4 20 E4E0D4
+    ring 16 0 0
+    tube 4 14.7 0 15.1 10.8 0 0.18 3 B8B0A0
+    cyl 0 14.6 0 2.4 1.6 1.6 8 C8C0B0
+    tube 0 16.2 0 0 19 0 0.12 4 8A8A88
+
+shape OW_BSK_EPIC_RIDER
+    # The hero of the great epic on a rearing horse, bronze, on a tall plinth of red granite.
+    box 0 0.3 0 4.5 0.3 5 B8B0A8
+    box 0 0.9 0 3 0.3 3.4 8A5048
+    tbox 0 1.2 0 2.2 2.8 0 6.4 0 1.9 2.5 9A5A4E
+    box 0 6.6 0 2.1 0.2 2.7 8A5048
+    animal horse 0 6.8 0 0 run back 3.0 statue 4A4038
+    person 0 6.8 0 0 ride man seat 2.95 scale 2 statue 4A4038 hand 0.6 13.4 1.4
+    tube 0.6 11 1 0.6 16 2.2 0.08 4 4A4038
+
+# ---- Riga ------------------------------------------------------------------------------------------------------------
+
+shape OW_RIGA_MARKET_HALLS
+    # The central market under the roofs of old airship sheds: three long arched halls side by side, stone ends.
+    box -6 3 -11 12 3 5 C8B8A0
+    box -6 3 0 12 3 5 C8B8A0
+    box -6 3 11 12 3 5 C8B8A0
+    tube -18 6 -11 6 6 -11 5 14 8A9296
+    tube -18 6 0 6 6 0 5 14 8A9296
+    tube -18 6 11 6 6 11 5 14 8A9296
+    repeat 3 0 0 11
+    arch 6.15 6 -11 10 5 0.45 14 E4D8C0
+    repeat 3 0 0 11
+    box 6.2 7.6 -11 0.05 1.8 2.6 4A6470 glass
+    repeat 3 0 0 11
+    box 6.15 2.4 -11 0.05 2.4 1.8 4A3428 lit
+    repeat 3 0 0 11
+    box 6.6 5.2 -11 0.7 0.15 2.8 6A5A50
+    box 6.1 5.9 0 0.12 0.25 16 E4D8C0
+    repeat 4 0 0 11
+    box 6.2 3.6 -16.5 0.3 3.6 0.6 D8C8A8
+
+shape OW_RIGA_CAT_HOUSE
+    # The yellow Art Nouveau house with two pointed turrets, a black cat arching its back on each.
+    box -3 8 0 6 8 9 E8C460
+    casements 3 4.6 -6 0 1 12 10 4 3 1.2 2.2 F8F4E8 lit 0.3 head F4EAC8 sill F4EAC8
+    casements -9 1 9 1 0 12 13 3 4 1 1.8 F8F4E8 lit 0.2
+    box 3.08 1.8 0 0.06 1.8 1 5A3A28 lit
+    box 3.15 4 0 0.15 0.2 9 F4EAC8
+    box 3.2 15.8 0 0.25 0.3 9.2 F4EAC8
+    hip -3 16 0 6 9 3.4 0.3 8A4434
+    tri 3.1 16 3 3.1 16 -3 3.1 20.5 0 E8C460
+    box 3.16 17.8 0 0.04 0.8 0.7 3A4048 lit
+    mirror
+    cyl 2.6 4 8.4 1.5 1.5 14 8 F0D070
+    mirror
+    cyl 2.6 18 8.4 1.8 1.8 0.4 8 F4EAC8
+    mirror
+    spire 2.6 18.4 8.4 1.8 5.5 8 8A4434
+    mirror
+    animal blackcat 2.6 23.9 8.4 90 stand scale 2.6
+
+# ---- Chisinau --------------------------------------------------------------------------------------------------------
+
+shape OW_CHIS_CATHEDRAL
+    # The white cathedral with a portico on every side, a green dome on a drum, the bell tower standing apart.
+    box -4 0.4 -4 9 0.4 9 C8C4BC
+    box -4 6 -4 6 5.2 6 F8F6F0
+    casements 2 3 -9.6 0 1 11.2 7 4 1 1 2.6 D8D4C8 lit 0.3
+    repeat 4 0 0 2.2
+    cyl 4.2 0.8 -7.3 0.45 0.4 8 8 FCFAF4
+    box 3.4 9.3 -4 1.4 0.4 4.4 F0ECE0
+    tri 4.8 9.7 0.4 4.8 9.7 -8.4 4.8 11.9 -4 F0ECE0
+    box -4 11.4 -4 6.3 0.3 6.3 E8E4D8
+    cyl -4 11.6 -4 4.4 4.4 4 12 F8F6F0
+    ring 12 0 0
+    box -4 13.4 -4 0.1 0.1 0.1 F8F6F0
+    cyl -4 15.6 -4 4.7 4.7 0.4 12 E8E4D8
+    dome -4 16 -4 4.4 4 4A7A60
+    cyl -4 20 -4 0.7 0.7 1.4 8 F8F6F0
+    dome -4 21.4 -4 0.85 0.9 C8A048
+    box -4 23.2 -4 0.06 0.9 0.06 C8A048
+    box -4 23.5 -4 0.06 0.06 0.4 C8A048
+    at 2 0 13
+    box 0 5 0 3 5 3 F8F6F0
+    box 3.05 2.4 0 0.04 2.2 1.2 5A3A28 lit
+    box 0 10.2 0 3.3 0.3 3.3 E8E4D8
+    box 0 13.6 0 2.4 3.2 2.4 F8F6F0
+    box 2.45 13.4 0 0.04 1.9 0.9 2A2A30
+    dome 2.45 15.3 0 0.1 0.9 2A2A30
+    box 0 17 0 2.7 0.25 2.7 E8E4D8
+    cyl 0 17.2 0 1.8 1.8 3 8 F8F6F0
+    dome 0 20.2 0 1.9 1.8 4A7A60
+    spire 0 21.9 0 0.25 3 6 C8A048
+
+shape OW_CHIS_WATER_TOWER
+    # The old water tower: an eight-sided shaft of pale stone and red brick, a wider wooden-windowed head, a low cap.
+    cyl 0 0 0 6 5.6 3 8 A89C88
+    cyl 0 3 0 5 4.4 16 8 D8C8A8
+    repeat 4 0 4 0
+    cyl 0 5 0 5.02 4.9 0.5 8 A85440
+    repeat 3 0 4.6 0
+    box 4.6 6.5 0 0.3 1.1 0.55 3A3430 lit
+    box 5.3 1.5 0 0.15 1.5 0.9 5A3A28 lit
+    cyl 0 19 0 4.4 5.6 1.2 8 A85440
+    cyl 0 20.2 0 5.4 5.4 5 8 C8B08C
+    ring 8 5.1 22.5
+    box 0 22.8 0 0.1 1.3 0.7 3A4048 lit
+    cyl 0 25.2 0 5.9 5.9 0.5 8 A85440
+    spire 0 25.7 0 5.8 3.6 8 6A6660
+    tube 0 29 0 0 32 0 0.1 4 4A4A4A
+
+# ---- Ulaanbaatar -----------------------------------------------------------------------------------------------------
+
+shape OW_UB_SAIL_TOWER
+    # The blue glass tower shaped like a sail: one side straight, the other bellying out to a point at the top.
+    box 0 3 0 9 3 18 B8BCC0
+    windows 9 1 -17 0 1 34 4 lit 3
+    tbox 0 6 1 5 13 0 40 -0.5 5 11.5 2C68A8
+    tbox 0 40 -0.5 5 11.5 0 68 -4 4 8 3274B4
+    tbox 0 68 -4 4 8 0 90 -8 3 4 3A80C0
+    tbox 0 90 -8 3 4 0 102 -11 1 0.4 4A90CC
+    repeat 14 0 4.4 0
+    box 5.1 10 -9 0.05 0.12 3 C8D8E4
+    tube 0 6 -12.4 0 102 -11.4 0.5 4 E4E8EC
+
+shape OW_UB_LAMA_TEMPLE
+    # The old lama temple museum: a red wall gate, low halls with upturned grey-green tiled roofs, gilt finials.
+    box 0 0.3 0 8 0.3 15 B8B0A0
+    box -3 3 0 4.5 2.4 7 9A3A30
+    box 1.6 2.6 0 0.05 2 1.4 3A2418 lit
+    repeat 6 0 0 2.6
+    cyl 2.6 0.6 -6.5 0.24 0.24 4.6 6 B03028
+    box -0.4 5.5 0 3.8 0.35 7.4 2E6A5A
+    hip -3 5.8 0 5.8 8.2 2.2 0.6 4A5A50
+    box -3 8.6 0 2.8 1.2 4.4 9A3A30
+    box -3 9.9 0 3.2 0.25 4.8 C8A048
+    hip -3 10.1 0 3.8 5.4 2.6 0.5 4A5A50
+    box -3 12.8 0 0.15 0.15 3 C8A048
+    dome -3 12.9 0 0.6 1.1 D8B048
+    mirror
+    tube 2.8 5.9 8.2 4 7 9 0.18 4 4A5A50
+    mirror
+    box 4 1.9 11 0.45 1.6 3.2 9A3A30
+    mirror
+    hip 4 3.5 11 0.8 3.6 0.9 0.35 4A5A50
+    mirror
+    box 6.6 0.9 3.2 0.5 0.6 0.5 A8A49C
+
+# ---- Sochi -----------------------------------------------------------------------------------------------------------
+
+shape OW_SOCHI_WINTER_THEATRE
+    # The winter theatre: a cream temple with a ring of tall Corinthian columns and three figures on the pediment.
+    box 0 0.9 0 10 0.9 17 C8C0AC
+    box -3 7.5 0 6 5.8 12 F0E4C4
+    windows 3 2.6 -11 0 1 22 9 lit 4
+    box 0 13.7 0 9.4 0.6 15.4 F8F0D8
+    gable 0 14.3 0 8.8 15 3.2 0.3 A87058 F8F0D8
+    repeat 12 0 0 2.6
+    cyl 8 1.8 -14.3 0.55 0.48 11 10 F8F2E0
+    repeat 12 0 0 2.6
+    box 8 13 -14.3 0.62 0.2 0.62 D8C8A0
+    repeat 3 2.6 0 0
+    cyl -0.4 1.8 14.3 0.55 0.48 11.3 10 F8F2E0
+    mirror
+    cyl 2.6 1.8 14.3 0.55 0.48 11.3 10 F8F2E0
+    repeat 3 0 0 3.6
+    box 3.05 4.4 -3.6 0.04 2.6 1.1 5A3A28 lit
+    person 9 14.6 0 0 armup woman full longdress F0ECE0 scale 1.6 statue E8E0CC
+    mirror
+    person 9 14.6 9 0 stand woman full longdress F0ECE0 scale 1.4 statue E8E0CC
+    repeat 4 0.5 -0.22 0
+    box 10.3 0.8 0 0.3 0.1 8 D8D0BC
+
+shape OW_SOCHI_AKHUN_TOWER
+    # The lookout tower on Mount Akhun: rough pale stone like a castle keep, with battlements, on its wooded hill.
+    cyl 0 0 0 26 12 9 9 3E6A38
+    box 0 11 0 5 2 7 B8AC94
+    merlons 5 13 -7 5 13 7 0.3 B8AC94
+    box 0 22 -1 3.6 9 3.6 C4B8A0
+    box 3.65 15 -1 0.05 0.9 0.5 2A2A2A
+    box 3.65 20 -1 0.05 0.9 0.5 2A2A2A
+    box 3.65 25 -1 0.05 0.9 0.5 2A2A2A
+    box 0 31.4 -1 4.1 0.45 4.1 A89C84
+    merlons 4 31.8 -5 4 31.8 3 0.3 C4B8A0
+    merlons -4 31.8 -5 -4 31.8 3 0.3 C4B8A0
+    merlons -4 31.8 -5 4 31.8 -5 0.3 C4B8A0
+    merlons -4 31.8 3 4 31.8 3 0.3 C4B8A0
+    cyl 2 9 6 2.4 2.4 12 8 BCB098
+    spire 2 21 6 2.7 3 8 7A6A58
+    blob -9 6 -12 4 4 4 2E5A30 0.3
+    blob 8 6 13 3.5 4 3.5 37643A 0.3
+
+shape OW_SOCHI_STADIUM
+    # The white shell of the olympic stadium: two high crescent roofs of pale panels over a glazed bowl, like a shell.
+    cyl 0 0 0 34 38 8 20 B8C0C8
+    cyl 0 8 0 38 39 3 20 3A5870 glass
+    cyl 0 11 0 39 36 3 20 E8E8E4
+    blob -18 14 0 16 18 44 F4F6F6 0 plain
+    blob 20 10 0 13 12 40 ECEFF0 0 plain
+    arch -4 8 0 80 34 0.9 18 D8DCE0
+    arch 8 8 0 76 24 0.9 18 D8DCE0
+
+# ---- Khabarovsk ------------------------------------------------------------------------------------------------------
+
+shape OW_KHB_TRANSFIGURATION
+    # The tall cathedral above the river: white walls with round gables under five great gilt domes.
+    box 0 0.8 0 10 0.8 12 B8B0A4
+    box 0 11 0 8 9.4 9 F4F2EC
+    repeat 3 0 0 5.6
+    box 8.05 10 -5.6 0.05 4.5 0.8 3A4A60 glass
+    repeat 3 0 0 5.6
+    dome 8.02 14.5 -5.6 0.15 0.9 3A4A60
+    repeat 3 0 0 6
+    tube 7.6 20.4 -6 8.1 20.4 -6 3 12 F4F2EC
+    box 8.1 3.6 0 0.1 2.8 1.8 6A4428 lit
+    cyl 0 20.4 0 4.2 4.2 9 10 F4F2EC
+    ring 10 4.25 0
+    box 0 25 0 0.1 2 0.55 3A4A60
+    dome 0 29.4 0 4.9 4 E0B040
+    blob 0 33.6 0 2.6 2.6 2.6 E0B040 0 plain
+    spire 0 35.4 0 1.2 3.4 8 E0B040
+    box 0 39.6 0 0.1 1.4 0.1 E8C860
+    box 0 40 0 0.1 0.1 0.7 E8C860
+    mirror
+    cyl 5 20.4 6 2.2 2.2 5 8 F4F2EC
+    mirror
+    blob 5 27 6 2.7 2.5 2.7 E0B040 0 plain
+    mirror
+    spire 5 29 6 0.8 2.6 6 E0B040
+    mirror
+    cyl -5 20.4 6 2.2 2.2 5 8 F4F2EC
+    mirror
+    blob -5 27 6 2.7 2.5 2.7 E0B040 0 plain
+    mirror
+    spire -5 29 6 0.8 2.6 6 E0B040
+
+shape OW_KHB_BRICK_DUMA
+    # The old city council: unplastered red brick with grey brick trim, a middle tower with a steep tent roof.
+    box -3 6 0 6 6 16 A04432
+    casements 3 1.4 -15 0 1 11 9.6 4 2 1.3 2.6 B8B4AC lit 0.3 head B8B4AC sill B8B4AC
+    casements 3 1.4 4 0 1 11 9.6 4 2 1.3 2.6 B8B4AC lit 0.3 head B8B4AC sill B8B4AC
+    box 3.1 6.1 0 0.1 0.2 16 B8B4AC
+    box 3.2 11.8 0 0.25 0.35 16.2 B8B4AC
+    hip -3 12 0 6 16 3 0.2 4A5A52
+    box -2 8 0 5.6 8 3.4 A04432
+    box 3.64 3.2 0 0.04 3 1.3 4A3020 lit
+    arch 3.7 6.2 0 3 1.5 0.25 10 B8B4AC
+    casements 3.6 8 -3 0 1 6 6 3 1 1 3 B8B4AC lit 0.3 head B8B4AC
+    box -2 16.2 0 6 0.3 3.8 B8B4AC
+    hip -2 16.5 0 5.6 3.4 6 0.1 4A5A52
+    spire -2 22.5 0 0.4 3 6 4A5A52
+    mirror
+    spire 2.6 16.4 3 0.5 2.6 6 A04432
+    mirror
+    spire 2.6 12.2 15.4 0.6 3 6 A04432
+
+# ---- Vladivostok -----------------------------------------------------------------------------------------------------
+
+shape OW_VLA_LIGHTHOUSE
+    # The little white lighthouse on an eight-sided base at the end of a gravel spit, its lantern red.
+    box -2 0.25 0 5 0.25 16 A8A090
+    cyl 0 0 0 7 6 1.6 10 8A8478
+    cyl 0 1.6 0 4.4 4.2 3 8 F4F4F0
+    cyl 0 4.6 0 4.6 4.6 0.35 8 5A5A60
+    halo 0 5.7 0 4.4 0.08 16 2A2A30
+    cyl 0 4.9 0 2.4 1.9 8 8 F8F8F4
+    repeat 2 0 3 0
+    box 2.2 6.4 0 0.2 0.6 0.35 2A3038 lit
+    box 2.45 5.8 0 0.2 0.9 0.5 8A3428
+    cyl 0 12.9 0 2.6 2.6 0.3 8 5A5A60
+    halo 0 14 0 2.5 0.07 12 2A2A30
+    cyl 0 13.2 0 1.4 1.4 2 8 FFE8A0 glow
+    cyl 0 15.2 0 1.7 1.2 0.5 8 B82820
+    dome 0 15.7 0 1.3 1 B82820
+    tube 0 16.6 0 0 18 0 0.07 4 2A2A30
+
+shape OW_VLA_MERCHANT_HOUSE
+    # The merchants' store of German brick from the 1880s: a tall curved gable, big arched shop windows, turrets.
+    box -3 7 0 6 7 13 B86048
+    casements 3 5.4 -12 0 1 24 8 7 2 1.4 2.6 F0E4CC lit 0.35 head F0E4CC sill F0E4CC
+    repeat 6 0 0 4.2
+    box 3.06 2.1 -10.5 0.05 1.7 1.4 3A5060 glass
+    repeat 6 0 0 4.2
+    arch 3.1 3.8 -10.5 2.8 1.4 0.18 8 F0E4CC
+    box 3.15 4.9 0 0.15 0.25 13 F0E4CC
+    box 3.2 13.8 0 0.3 0.35 13.2 F0E4CC
+    hip -3 14 0 6 13 3 0.2 5A6468
+    box 2.6 15.6 0 0.55 1.8 3.6 B86048
+    tube 2 17.4 0 3.2 17.4 0 3 12 B86048
+    arch 3.25 17.4 0 6 3 0.3 12 F0E4CC
+    tube 3.2 17 0 3.3 17 0 1.1 10 3A5060
+    mirror
+    cyl 2.4 14 12 1.3 1.3 3.4 8 B86048
+    mirror
+    dome 2.4 17.4 12 1.5 2 5A8A78
+    mirror
+    spire 2.4 19.2 12 0.3 2 6 5A8A78
+
+shape OW_VLA_ARCH
+    # The rebuilt triumphal arch: red and white piers, a high arch under a green tent roof with a gilt eagle.
+    box 0 0.25 0 4 0.25 7 A8A49C
+    mirror
+    box 0 4.5 4.2 1.8 4.25 1.4 D8D0C0
+    mirror
+    box 0 2 4.2 2.1 1.5 1.7 A8402C
+    mirror
+    cyl 2 3.5 5 0.35 0.3 5 8 F8F4E8
+    mirror
+    cyl 2 3.5 3.4 0.35 0.3 5 8 F8F4E8
+    box 0 9.9 0 1.8 1.2 5.6 D8D0C0
+    arch 1.85 6.8 0 5.6 2.8 0.45 14 A8402C
+    repeat 9 0 0 1.2
+    box 1.85 10.4 -4.8 0.03 0.35 0.35 2858A0
+    box 0 11.3 0 2.2 0.25 6 A8402C
+    hip 0 11.5 0 2 4.2 3.2 0.3 3A7A5A
+    mirror
+    spire 0 11.5 5.2 0.7 2.8 6 3A7A5A
+    cyl 0 14.6 0 0.18 0.18 1 6 E0B040
+    blob 0 16 0 0.3 0.6 0.4 E0B040 0 plain
+    mirror
+    tri 0.1 16.6 0.3 0.1 15.9 0.3 0.1 16.9 1.5 E0B040
+
+# ---- Tomsk -----------------------------------------------------------------------------------------------------------
+
+shape OW_TOMSK_UNIVERSITY
+    # Siberia's first university: a long white classical front with a pillared middle and a green roof, birches.
+    box -4 5.5 0 6 5.5 22 F4F2E8
+    casements 2 1.2 -21 0 1 14 9 5 2 1.2 2.6 D8D4C4 lit 0.3
+    casements 2 1.2 7 0 1 14 9 5 2 1.2 2.6 D8D4C4 lit 0.3
+    box 2.1 5.4 0 0.1 0.2 22 D8D4C4
+    box -4 11.3 0 6.4 0.35 22.4 E8E4D4
+    hip -4 11.6 0 6 22 3.2 0.2 4A7A5A
+    box -1.6 6.8 0 4.6 6.8 6.2 F4F2E8
+    repeat 6 0 0 2.2
+    cyl 4 3.4 -5.5 0.45 0.4 8.4 8 FCFAF4
+    box 3.4 1.7 0 0.9 1.7 6.4 D8D4C4
+    box 4.34 1.4 0 0.04 1.3 1.1 5A3A28 lit
+    box 3.4 12.2 0 1.4 0.4 6.4 E8E4D4
+    tri 4.8 12.6 6.4 4.8 12.6 -6.4 4.8 15.4 0 F4F2E8
+    dome -2 13.6 0 3 2.4 4A7A5A
+    blob 6 4 -18 2 3.4 2 6A9A48 0.4
+    cyl 6 0 -18 0.22 0.16 3 5 E8E4DC
+    blob 6 4 18 2 3.4 2 6A9A48 0.4
+    cyl 6 0 18 0.22 0.16 3 5 E8E4DC
+
+shape OW_TOMSK_CATHEDRAL
+    # The Epiphany cathedral by the river: white-trimmed brick, a tall tiered bell tower and a green dome.
+    box -3 4.5 -5 5 4.5 7 E8D8C0
+    casements 2 1.6 -11 0 1 12 6.4 4 1 1.1 3 F8F4E8 lit 0.3 head F8F4E8
+    hip -3 9 -5 5 7 2.4 0.2 3E6A58
+    cyl -3 10 -5 3.4 3.4 3.6 8 E8D8C0
+    ring 8 0 0
+    box -3 11 -5 0.1 0.1 0.1 E8D8C0
+    dome -3 13.6 -5 3.6 3.4 3E6A58
+    cyl -3 17 -5 0.6 0.6 1.2 8 F8F4E8
+    dome -3 18.2 -5 0.8 1 D8A840
+    box -3 19.8 -5 0.06 0.7 0.06 D8A840
+    at 0 0 6.5
+    box 0 5 0 3.4 5 3.4 E8D8C0
+    box 3.45 2.4 0 0.04 2.2 1.1 5A3A28 lit
+    box 0 10.2 0 3.7 0.25 3.7 F8F4E8
+    box 0 13.2 0 2.6 2.8 2.6 E8D8C0
+    box 2.65 13.2 0 0.04 1.7 0.8 2A2A30
+    box 0 16.2 0 2.9 0.25 2.9 F8F4E8
+    cyl 0 16.4 0 2 2 3 8 E8D8C0
+    dome 0 19.4 0 2.1 2.2 3E6A58
+    spire 0 21.4 0 0.35 3.4 6 D8A840
+
+# ---- Novosibirsk -----------------------------------------------------------------------------------------------------
+
+shape OW_NSK_NEVSKY
+    # The red brick cathedral in the old Byzantine manner: round arches, a broad middle dome and small gilt ones.
+    box 0 0.5 0 8 0.5 11 A8A49C
+    box -1 5.5 0 5.6 4.5 8 A8442C
+    repeat 5 0 0 3
+    box 4.65 5 -6 0.05 2.2 0.6 3A4050 glass
+    repeat 5 0 0 3
+    arch 4.72 7.2 -6 1.5 0.75 0.2 8 E8D8B8
+    box 4.75 10 0 0.25 0.3 8.2 E8D8B8
+    hip -1 10.3 0 5.6 8 2 0.2 4A6A5A
+    cyl -1 10.6 0 3.6 3.6 5 10 A8442C
+    ring 10 3.65 0
+    box -1 13 0 0.1 1.2 0.45 E8D8B8
+    dome -1 15.6 0 3.9 3.6 E0B040
+    spire -1 19 0 0.5 2 6 E0B040
+    box -1 21.6 0 0.07 0.8 0.07 E8C860
+    mirror
+    cyl 2.6 10.3 6 1.4 1.4 3 8 A8442C
+    mirror
+    dome 2.6 13.3 6 1.6 2 E0B040
+    mirror
+    cyl -4.6 10.3 6 1.4 1.4 3 8 A8442C
+    mirror
+    dome -4.6 13.3 6 1.6 2 E0B040
+    box 5.6 4 0 1.4 4 2.6 A8442C
+    box 7.05 2.4 0 0.04 2.2 1.1 5A3A28 lit
+    gable 5.6 8 0 1.4 2.6 1.8 0.2 4A6A5A A8442C
+    box 0 9 11.6 2 9 2 A8442C
+    box 2.05 14.5 11.6 0.04 1.6 0.8 2A2A30
+    hip 0 18 11.6 2 2 4 0.2 4A6A5A
+    dome 0 21.6 11.6 0.7 1 E0B040
+
+shape OW_NSK_CHAPEL
+    # The small white chapel on its island in the middle of the avenue, a red roof and one gilt dome.
+    cyl 0 0 0 5.5 5.5 0.5 12 B8B4AC
+    box 0 3 0 2.6 2.5 2.6 F8F6F0
+    box 2.65 2.4 0 0.04 1.8 0.7 6A4428 lit
+    arch 2.72 4.2 0 1.6 0.8 0.2 8 A83828
+    mirror
+    box 0 3 2.65 0.6 1.4 0.04 3A4050 lit
+    box 0 5.7 0 2.9 0.2 2.9 E8E4DC
+    hip 0 5.9 0 2.6 2.6 1.8 0.2 A83828
+    cyl 0 6.6 0 1.6 1.6 3 8 F8F6F0
+    ring 8 1.62 0
+    box 0 8 0 0.06 0.7 0.25 3A4050
+    spire 0 9.6 0 1.9 2.4 8 A83828
+    cyl 0 11.4 0 0.35 0.35 0.9 6 F8F6F0
+    dome 0 12.3 0 0.8 1 E0B040
+    box 0 14 0 0.05 0.8 0.05 E8C860
+    box 0 14.3 0 0.05 0.05 0.35 E8C860
+
+shape OW_NSK_TRADE_HOUSE
+    # The old city trade house, now a museum: red brick striped with white, little towers with tent roofs.
+    box -3 5 0 6 5 17 AC4A36
+    casements 3 5 -15 0 1 30 4.4 10 1 1.4 2.8 F0E8D8 lit 0.3 head F0E8D8
+    repeat 7 0 0 4.6
+    box 3.06 2 -13.8 0.05 1.8 1.5 3A5060 glass
+    box 3.12 4.4 0 0.12 0.25 17 F0E8D8
+    box 3.2 9.8 0 0.25 0.3 17.2 F0E8D8
+    hip -3 10 0 6 17 2.4 0.2 4A6A5A
+    repeat 3 0 0 15
+    box 2 6.4 -15 1.6 6.4 1.8 AC4A36
+    repeat 3 0 0 15
+    box 3.64 11.4 -15 0.04 0.9 0.6 2A3040 lit
+    repeat 3 0 0 15
+    hip 2 12.8 -15 1.6 1.8 3.6 0.2 4A6A5A
+    repeat 3 0 0 15
+    spire 2 16.4 -15 0.25 1.8 6 4A6A5A
+
+# ---- Volgograd -------------------------------------------------------------------------------------------------------
+
+shape OW_VGG_PLANETARIUM
+    # The planetarium: a warm-white classical house with columns and a round drum under a dome with a figure on top.
+    box -4 4.4 0 6 4.4 12 ECDCB8
+    windows 2 1.6 -11 0 1 5 6 lit 3
+    windows 2 1.6 6 0 1 5 6 lit 3
+    box -4 9.1 0 6.4 0.35 12.4 F4ECD8
+    repeat 6 0 0 2.2
+    cyl 3.6 0.8 -5.5 0.5 0.42 7.4 10 F8F4E8
+    box 2.8 8.7 0 1.4 0.5 6.4 F4ECD8
+    tri 4.25 9.2 6.4 4.25 9.2 -6.4 4.25 11.6 0 ECDCB8
+    box 2.02 2.8 0 0.03 2 1.2 5A3A28 lit
+    box 3.4 0.4 0 2 0.4 7 C8BCA4
+    cyl -4 9.4 0 5.4 5.4 3.4 14 ECDCB8
+    cyl -4 12.8 0 5.7 5.7 0.4 14 F4ECD8
+    dome -4 13.2 0 5.2 4.8 9AA8A4
+    cyl -4 17.8 0 0.9 0.7 0.8 8 F4ECD8
+    person -4 18.6 0 0 armup woman full longdress C8C0B0 scale 2 statue C8B480
+    halo -4 23.4 0 0.8 0.08 10 C8A048
+
+shape OW_VGG_FIRE_TOWER
+    # The old fire station of Tsaritsyn: red brick depots with wide doors and the slim watch tower above them.
+    box -3 3.4 -3 5 3.4 11 A8442E
+    repeat 4 0 0 5
+    box 2.05 1.9 -10.5 0.05 1.7 1.6 5A2A1E
+    repeat 4 0 0 5
+    arch 2.12 3.5 -10.5 3.2 1.6 0.2 8 D8C4A0
+    casements 2 4.4 -13 0 1 20 2.2 8 1 0.9 1.5 D8C4A0 lit 0.3
+    box 2.15 6.9 -3 0.15 0.2 11 D8C4A0
+    hip -3 7 -3 5 11 2.2 0.2 5A6460
+    box -1 8 10 3 8 3 A8442E
+    repeat 3 0 4 0
+    box 2.05 4 10 0.05 1.1 0.55 2A2C34 lit
+    box -1 16.2 10 3.4 0.25 3.4 D8C4A0
+    cyl -1 16.4 10 2.4 2.2 12 8 AC4830
+    repeat 3 0 3.6 0
+    box 1.3 19 10 0.08 0.9 0.4 2A2C34 lit
+    cyl -1 28.4 10 3.2 3.2 0.35 8 D8C4A0
+    halo -1 29.6 10 3 0.08 16 2A2A30
+    cyl -1 28.7 10 1.6 1.6 3 8 D8D0C0
+    spire -1 31.7 10 2 3 8 5A6460
+    tube -1 34.6 10 -1 37.5 10 0.08 4 2A2A30
+
+# ---- Moscow ----------------------------------------------------------------------------------------------------------
+
+shape OW_MOS_CLOCK_TOWER
+    # The great clock tower of the Kremlin: red brick, white stone lace, a green tiled tent and a ruby star.
+    box -2 5 -14 1.2 5 10 A8402E
+    box -2 5 14 1.2 5 10 A8402E
+    merlons -0.9 10 -24 -0.9 10 -4 0.3 A8402E
+    merlons -0.9 10 4 -0.9 10 24 0.3 A8402E
+    box -2 13 0 5 13 5 AA422E
+    box 3.05 4 0 0.05 3.8 1.8 2A1A16
+    arch 3.12 7.6 0 3.6 1.8 0.35 10 E8E0D0
+    box -2 26.4 0 5.6 0.5 5.6 E8E0D0
+    mirror
+    spire 2.8 26.9 4.8 0.55 3.4 6 E8E0D0
+    box -2 31 0 3.8 4.4 3.8 AA422E
+    tube 1.85 31.4 0 2.05 31.4 0 2.7 16 1A1A22
+    hoop 2.12 31.4 0 2.7 0.25 16 E0B040
+    box 2.14 32.3 0 0.04 0.95 0.12 E0B040
+    box 2.14 31.4 0.65 0.04 0.12 0.7 E0B040
+    box -2 35.8 0 4.2 0.4 4.2 E8E0D0
+    cyl -2 36.2 0 3 3 5.6 8 AA422E
+    ring 8 3.02 22.5
+    box -2 39 0 0.1 2 0.6 2A1A16
+    cyl -2 41.8 0 3.4 3.4 0.4 8 E8E0D0
+    spire -2 42.2 0 3.4 13 8 2E6A50
+    cyl -2 54.6 0 0.25 0.25 2 6 E0B040
+    blob -2 57.6 0 0.3 1.1 1.1 C82028 0.4 plain
+
+shape OW_MOS_BOLSHOI
+    # The great opera and ballet theatre: eight white columns under a pediment with a chariot of four horses.
+    box 0 0.6 0 11 0.6 17 B8B0A4
+    box -3 9 0 7 7.8 15 ECD8A8
+    casements 4 3 -14.6 0 1 6.6 12 2 3 1 2.2 FCFAF4 lit 0.4 head FCFAF4
+    casements 4 3 8 0 1 6.6 12 2 3 1 2.2 FCFAF4 lit 0.4 head FCFAF4
+    box -3 17.2 0 7.4 0.45 15.4 F8F4E8
+    repeat 8 0 0 2.2
+    cyl 6.4 1.2 -7.7 0.55 0.46 11.4 10 FCFAF4
+    box 5.2 13.3 0 1.9 0.7 8.8 F8F4E8
+    tri 7.1 14 8.8 7.1 14 -8.8 7.1 17.8 0 F8F4E8
+    tri 7.14 14.5 6.4 7.14 14.5 -6.4 7.14 17 0 E4D4B0
+    box -3 19.4 0 6 1.8 11 ECD8A8
+    gable -3 21.2 0 6.2 11.2 3 0.3 7A8A80 ECD8A8
+    box 3.4 21.4 0 1 0.6 3 C8C0B0
+    animal horse 3.6 22 -2.1 0 run scale 1.15 statue 6A5A40
+    animal horse 3.6 22 -0.7 0 run scale 1.15 statue 6A5A40
+    animal horse 3.6 22 0.7 0 run scale 1.15 statue 6A5A40
+    animal horse 3.6 22 2.1 0 run scale 1.15 statue 6A5A40
+    person 2.4 22.6 0 0 armup man full robe 6A5A40 scale 1.7 statue 6A5A40
+    repeat 4 0 0 3.6
+    box 4.04 3.4 -5.4 0.04 2.2 1 5A3A28 lit
+
+shape OW_MOS_TV_TOWER
+    # The television tower: a concrete cone on splayed feet, decks in rings and a red and white mast.
+    ring 10 0 0
+    tube 17 0 0 6 34 0 1.6 5 C8C4BC
+    cyl 0 30 0 7 4 80 12 CCC8C0
+    cyl 0 110 0 4 3 40 10 CCC8C0
+    cyl 0 112 0 5.5 8 4 14 D8D8D4
+    cyl 0 116 0 8 8 5 14 3A5068 glass
+    cyl 0 121 0 8.4 4 2.5 14 D8D8D4
+    cyl 0 150 0 4.5 4.5 3 12 D8D8D4
+    cyl 0 153 0 2 1.6 16 8 C83028
+    cyl 0 169 0 1.6 1.3 14 8 F0F0EC
+    cyl 0 183 0 1.3 1 14 8 C83028
+    cyl 0 197 0 1 0.5 18 6 F0F0EC
+    tube 0 215 0 0 226 0 0.2 4 C83028
+
+# ---- Saint Petersburg ------------------------------------------------------------------------------------------------
+
+shape OW_SPB_ADMIRALTY
+    # The admiralty: a long yellow and white wing and a tower with a gilt needle carrying a little ship.
+    box -5 5 0 5 5 26 E8C060
+    casements 0 1.2 -25 0 1 18 8 7 2 1.1 2.2 F8F4E8 lit 0.3 head F8F4E8
+    casements 0 1.2 7 0 1 18 8 7 2 1.1 2.2 F8F4E8 lit 0.3 head F8F4E8
+    box -5 10.2 0 5.3 0.3 26.3 F8F4E8
+    hip -5 10.4 0 5 26 2 0.2 7A8A86
+    box -3 7.5 0 5.5 7.5 6 E8C060
+    box 2.55 3.4 0 0.05 3.2 1.8 3A2A22 lit
+    arch 2.62 6.6 0 3.8 1.9 0.4 10 F8F4E8
+    box -3 15.3 0 6 0.4 6.5 F8F4E8
+    box -3 19.5 0 3.8 3.8 3.8 F8F4E8
+    repeat 4 0 0 2.2
+    cyl 1.6 15.7 -3.3 0.3 0.26 7 6 F8F4E8
+    box -3 23.6 0 4.6 0.35 4.6 E8E4D8
+    cyl -3 24 0 2.8 2.8 4 8 E8C060
+    dome -3 28 0 3 3.4 E0B840
+    cyl -3 31.2 0 1.2 1.2 3 8 F8F4E8
+    spire -3 34.2 0 1.3 26 8 E8C040
+    box -3 60.6 0 0.06 0.25 1.2 E8C040
+    tri -3 60.8 0.2 -3 60.8 -0.8 -3 62.4 -0.1 E8C040
+
+shape OW_SPB_ROSTRAL
+    # The pair of terracotta beacon columns with ships' prows sticking out of them, river gods at their feet.
+    box 0 0.3 0 5 0.3 16 A89890
+    mirror
+    box 0 2 11 2.4 1.7 2.4 C8B8A8
+    mirror
+    cyl 0 3.7 11 1.5 1.25 24 12 A4503C
+    mirror
+    cyl 0 27.7 11 1.9 1.9 0.6 10 C8B8A8
+    mirror
+    cyl 0 28.3 11 0.8 1.5 1.4 8 4A4A40
+    mirror
+    blob 0 30.4 11 0.9 1.3 0.9 FFA030 0 plain
+    mirror
+    tube 0.8 10 11 3.6 11 11 0.42 5 3E5A4A
+    mirror
+    tube -0.8 10 11 -3.6 11 11 0.42 5 3E5A4A
+    mirror
+    tube 0 14 11.8 0 15 14.4 0.42 5 3E5A4A
+    mirror
+    tube 0 14 10.2 0 15 7.6 0.42 5 3E5A4A
+    mirror
+    tube 0.8 18 11 3.4 19 11 0.4 5 3E5A4A
+    mirror
+    tube -0.8 18 11 -3.4 19 11 0.4 5 3E5A4A
+    mirror
+    tube 0 22 11.8 0 23 14 0.38 5 3E5A4A
+    mirror
+    tube 0 22 10.2 0 23 8 0.38 5 3E5A4A
+    person 3 0.6 11 0 sit man seat 1.2 scale 2 statue D8CCB8
+    person 3 0.6 -11 0 sit woman seat 1.2 scale 2 statue D8CCB8
+
+# ---- Dushanbe --------------------------------------------------------------------------------------------------------
+
+shape OW_DYU_SOMONI_ARCH
+    # The founder of the old state on his plinth under a tall gilt-edged arch with a great crown on top.
+    box 0 0.3 0 7 0.3 11 C8C0B4
+    box 0 0.9 0 5 0.3 8 8A4A44
+    mirror
+    box -1.5 14 6 1.6 13 1.4 D8CCB0
+    mirror
+    box 0.15 14 6 0.08 12 0.5 C8A048
+    mirror
+    tube -1.5 27 6 -1.5 33 3 1.2 6 D8CCB0
+    mirror
+    tube -1.5 33 3 -1.5 35 0 1.2 6 D8CCB0
+    box -1.5 35.4 0 1.8 1 3 D8CCB0
+    cyl -1.5 36.4 0 1.6 2.6 2 10 E0B040
+    ring 10 2.3 0
+    spire -1.5 38.2 0 0.4 2 5 E0B040
+    blob -1.5 39.6 0 0.7 0.9 0.7 E8C860 0 plain
+    box -0.5 4 0 1.8 2.8 2.4 9A5048
+    box -0.5 7 0 2 0.2 2.6 D8CCB0
+    person -0.5 7.2 0 0 armup man full robe 6A5030 hat turban 6A5030 scale 5 statue 8A6A38
+    mirror
+    animal lion 4 1.2 5.5 0 lie scale 1.6 statue 9A7A48
+
+shape OW_DYU_BOOK_LIBRARY
+    # The national library in the form of an open book: two curved white wings of glass stripes meeting at a spine.
+    box 0 0.8 0 9 0.8 20 C8C0B4
+    mirror
+    tbox -5 1.6 9 4 8.5 -4 27 10 3.6 9 F4F0E4
+    mirror
+    quad -1 1.8 17 -1 1.8 2 -0.3 26.6 2 -0.3 26.6 18.4 8AB0C8 glass
+    mirror
+    repeat 7 0.1 3.4 0
+    box -0.7 4 9.5 0.12 0.35 7.8 F8F6F0
+    mirror
+    box -4.2 27.6 10 4 0.5 9.3 D8B858
+    box -5 14 0 3.6 12.4 0.9 D8CCB0
+    box -1.35 3.6 0 0.05 2.8 0.7 5A3A28 lit
+    spire -5 26.4 0 0.8 5 6 E0B040
+
+# ---- Kyiv ------------------------------------------------------------------------------------------------------------
+
+shape OW_KYIV_ANDREW
+    # St Andrew's church on its terrace: turquoise walls with white columns, a tall dome and four slim spires.
+    box 0 2 0 8 2 10 C8BCA8
+    merlons 7.8 4 -10 7.8 4 10 0.2 D8D0BC
+    box -1 9 0 4.6 5 6 48A8A0
+    repeat 4 0 0 3.2
+    cyl 3.8 4 -4.8 0.3 0.28 9 8 F8F6F0
+    repeat 3 0 0 3.2
+    box 3.65 8 -3.2 0.05 2 0.55 2E4050 lit
+    box -1 14.2 0 5 0.35 6.4 F8F6F0
+    tri 3.9 14.5 3.4 3.9 14.5 -3.4 3.9 17 0 48A8A0
+    cyl -1 14.5 0 3.4 3.4 6 8 48A8A0
+    ring 8 3.45 22.5
+    box -1 17.4 0 0.14 1.8 0.55 F8F6F0
+    dome -1 20.5 0 3.9 4.4 2E7A64
+    ring 8 0 0
+    tube 2.9 20.6 0 1.4 24 0 0.12 3 D8A840
+    cyl -1 24.6 0 1 1 2.2 8 F8F6F0
+    dome -1 26.8 0 1.2 1.6 2E7A64
+    spire -1 28.2 0 0.25 2.6 6 D8A840
+    mirror
+    cyl 2.4 4 7.4 1.2 1.2 13 8 48A8A0
+    mirror
+    cyl 2.4 17 7.4 1.45 1.45 0.35 8 F8F6F0
+    mirror
+    cyl 2.4 17.3 7.4 0.7 0.7 2.2 8 F8F6F0
+    mirror
+    dome 2.4 19.5 7.4 0.95 1.4 2E7A64
+    mirror
+    spire 2.4 20.7 7.4 0.22 2.4 6 D8A840
+    mirror
+    cyl -4.4 4 7.4 1.2 1.2 13 8 48A8A0
+    mirror
+    dome -4.4 17 7.4 1.4 2.6 2E7A64
+
+shape OW_KYIV_CHIMERA_HOUSE
+    # The house with the beasts: grey Art Nouveau cement, deer and rhinoceros heads, giant frogs on the roof edge.
+    box -3 9 0 6 9 10 A8A498
+    casements 3 1.6 -9 0 1 18 15 5 4 1.3 2.4 D8D4C8 lit 0.3 head C4C0B4 sill C4C0B4
+    box 3.15 4.8 0 0.15 0.25 10 8A867C
+    box 3.25 17.8 0 0.3 0.35 10.3 C4C0B4
+    hip -3 18 0 6 10 2.4 0.2 5A5E62
+    box 2.4 19.4 0 0.7 1.6 2.6 A8A498
+    dome 2.4 21 0 2.6 1.8 A8A498
+    mirror
+    box 3.2 18.45 7 0.75 0.35 0.85 5A7A58
+    mirror
+    box 3.75 18.95 7 0.35 0.3 0.6 5A7A58
+    mirror
+    box 4.12 19.2 6.7 0.04 0.1 0.12 C8C050
+    repeat 4 0 0 5
+    box 3.35 11 -7.5 0.35 0.45 0.3 6A665E
+    mirror
+    tube 3.5 11.4 7.7 3.9 12.6 8.6 0.09 3 6A665E
+    mirror
+    tube 3.5 11.4 7.3 3.9 12.6 6.4 0.09 3 6A665E
+    animal elephant 3.6 3.2 0 0 stand scale 0.3 statue 8A867C
+
+# ---- Samarkand -------------------------------------------------------------------------------------------------------
+
+shape OW_SAM_GUR_AMIR
+    # Timur's mausoleum: an eight-sided brick house, a tall drum in blue tiles and the ribbed turquoise dome.
+    box 0 0.4 0 10 0.4 12 B89870
+    cyl -1 0.8 0 7.6 7.6 10 8 C8A474
+    box 6.2 5 0 1 4.6 3.6 C8A474
+    box 7.24 4.2 0 0.04 3.4 2.4 2A78A0
+    box 7.3 3.2 0 0.03 2.4 1.2 3A2A1C lit
+    tri 7.3 7.6 2.4 7.3 7.6 -2.4 7.3 9.2 0 2A78A0
+    cyl -1 10.8 0 7.9 7.9 0.6 8 1E5A90
+    cyl -1 11.4 0 4.8 4.8 6 16 2A6AA0
+    cyl -1 14.4 0 4.9 4.9 1.2 16 E0D8C0
+    cyl -1 17.4 0 5 5.9 2 16 1E8AA0
+    blob -1 21.4 0 6 4.4 6 28B0B8 0 plain
+    dome -1 22.6 0 4.8 5.4 28B0B8
+    ring 16 0 0
+    tube 4.6 18.6 0 5 21.8 0 0.22 3 1E8AA0
+    tube -1 28 0 -1 30.6 0 0.12 4 D8A840
+    mirror
+    cyl 5 0.8 10 1.3 0.9 16 8 C8A474
+    mirror
+    cyl 5 14 10 1.2 1.2 1.2 8 2A78A0
+
+shape OW_SAM_BIBI_PORTAL
+    # The huge portal of Bibi-Khanym's mosque: a tiled frame round a deep pointed arch, slim towers, a blue dome behind.
+    box 0 0.4 0 6 0.4 17 B89870
+    mirror
+    box 0 13 9 3 12.6 3 C8A474
+    box -1 22 0 2 3.6 6 C8A474
+    box -2.6 10 0 0.4 9.6 6 5A4030
+    mirror
+    tri 3 18.4 6 3 18.4 0 3 24 6 C8A474
+    mirror
+    box 3.05 13 7 0.04 11 0.5 2A78A0
+    mirror
+    box 3.05 13 10.6 0.04 11 0.5 1E5A90
+    box 3.05 25 0 0.05 0.8 12 2A78A0
+    box 0 26 0 3.2 0.4 12.2 E0D0A8
+    mirror
+    cyl 2 0.8 13.6 2 1.4 26 8 C8A474
+    mirror
+    cyl 2 20 13.6 1.7 1.65 1.4 8 2A78A0
+    mirror
+    cyl 2 26.8 13.6 1.7 1.7 1 8 1E5A90
+    cyl -10 0.8 0 5.4 5.4 24 12 C8A474
+    cyl -10 24.8 0 5.6 5.6 2 12 2A6AA0
+    blob -10 30 0 5.8 4.4 5.8 28A8B8 0 plain
+    dome -10 31.4 0 4.6 5.6 28A8B8
+    tube -10 36.8 0 -10 39 0 0.12 4 D8A840
+
+shape OW_SAM_SHAH_I_ZINDA
+    # The street of tombs climbing the old hill: small tiled mausoleums with pointed doors and blue domes, a stair.
+    tbox -5 0 0 8 20 -7 3 0 6 18 B89C74
+    repeat 5 0 0.7 7.6
+    box -3 3 -15 3 3 3 C8A474
+    repeat 5 0 0.7 7.6
+    box 0.05 3 -15 0.04 2.8 2.3 2A78A0
+    repeat 5 0 0.7 7.6
+    box 0.11 2.2 -15 0.04 1.8 1.1 3A2A1C lit
+    repeat 5 0 0.7 7.6
+    cyl -3 6 -15 1.9 1.9 1.6 10 C8A474
+    repeat 5 0 0.7 7.6
+    dome -3 7.6 -15 2.1 2.6 28A8B8
+    repeat 5 0 0.7 7.6
+    box 0.1 5.8 -15 0.05 0.35 2.9 1E5A90
+    repeat 8 0.5 -0.3 0
+    box 1 2.4 -21 0.3 0.15 1.4 D0BC98
+    box 2 3.6 21 3 3.6 2.6 C8A474
+    box 5.05 3.4 21 0.04 3.2 2 1E5A90
+    box 5.1 2.6 21 0.03 2.4 1 3A2A1C lit
+
+# ---- Tashkent --------------------------------------------------------------------------------------------------------
+
+shape OW_TAS_HOTEL
+    # The tall hotel of the 1970s: a broad gently bent slab behind a honeycomb of white concrete sun screens.
+    box 1 3 0 8 3 24 D8D0C0
+    windows 9 1 -22 0 1 44 4 lit 3
+    box -1 27 0 3.5 21 8 E8E0CC
+    mirror
+    tbox -2.6 6 13 3.5 6 -2.6 48 13 3.5 6 E8E0CC
+    windows 2.55 8 -7 0 1 14 38 lit 2.8
+    windows 0.95 8 8 0 1 10 38 lit 2.8
+    windows 0.95 8 -18 0 1 10 38 lit 2.8
+    repeat 14 0 2.9 0
+    box 2.9 8 0 0.3 0.14 8 F8F4E8
+    mirror
+    repeat 14 0 2.9 0
+    box 1.3 8 13 0.3 0.14 6 F8F4E8
+    repeat 9 0 0 2
+    box 3 27 -8 0.3 20 0.12 F8F4E8
+    mirror
+    repeat 5 0 0 2.6
+    box 1.4 27 8 0.3 20 0.12 F8F4E8
+    box -1 49 0 3.8 1 8.4 C8B898
+    box -1 51.4 0 2 1.4 5 2A6AA0
+
+shape OW_TAS_TIMUR_MUSEUM
+    # The round museum under a great ribbed blue dome, a ring of slim white columns carrying a wide flat brim.
+    cyl 0 0 0 17 17 1.2 16 C8C0B0
+    cyl 0 1.2 0 11 11 9 16 F0E8D8
+    ring 16 11.05 0
+    box 0 5 0 0.08 3 0.9 3A5870 glass
+    ring 24 14 0
+    cyl 0 1.2 0 0.35 0.3 9.4 6 F8F6F0
+    cyl 0 10.6 0 15 15 0.9 24 F0E8D8
+    cyl 0 11.5 0 15.2 15.2 0.35 24 2A6AA0
+    cyl 0 11.8 0 8.6 8.6 5 16 F0E8D8
+    ring 16 8.65 0
+    box 0 14.4 0 0.08 1.8 0.7 2A78A0
+    cyl 0 16.8 0 9 9 0.6 16 D8B048
+    dome 0 17.4 0 9 9.4 1E80B0
+    ring 20 0 0
+    tube 9.05 17.4 0 7.2 23 0 0.2 3 58A8C8
+    cyl 0 26.6 0 1 0.8 1.4 8 D8B048
+    spire 0 28 0 0.4 3 6 D8B048
+
+# ---- Algiers ---------------------------------------------------------------------------------------------------------
+
+shape OW_ALG_BASILICA
+    # Our Lady of Africa on the cliff: a warm-white basilica with silver-blue domes and a bell tower, on its rock.
+    cyl -4 0 0 17 13 6 9 8A7A60
+    box -4 11 0 5.5 5 9 E8DCC0
+    repeat 5 0 0 3.4
+    box 1.55 10 -6.8 0.05 2.2 0.7 4A5A70 glass
+    repeat 5 0 0 3.4
+    arch 1.62 12.2 -6.8 1.7 0.85 0.22 8 A87858
+    box -4 16.2 0 5.9 0.3 9.4 F4ECD8
+    gable -4 16.4 0 5.5 9 2 0.2 7A8A94 E8DCC0
+    cyl -4 16.4 0 4.6 4.6 5 8 E8DCC0
+    ring 8 4.3 22.5
+    box -4 19 0 0.1 1.5 0.6 4A5A70
+    dome -4 21.4 0 4.8 5 8AA0B0
+    cyl -4 26.2 0 0.7 0.7 1.4 6 F4ECD8
+    box -4 28.6 0 0.08 1.2 0.08 D8A840
+    box -4 29 0 0.08 0.08 0.6 D8A840
+    mirror
+    cyl 0 16.4 7 1.8 1.8 2.4 8 E8DCC0
+    mirror
+    dome 0 18.8 7 2 2.4 8AA0B0
+    cyl -5 6 -12 2.6 2.4 22 8 E8DCC0
+    repeat 3 0 6 0
+    box -2.55 11 -12 0.15 1.4 0.6 4A5A70 lit
+    cyl -5 28 -12 3 3 0.4 8 F4ECD8
+    cyl -5 28.4 -12 2 2 4 8 E8DCC0
+    dome -5 32.4 -12 2.2 3.4 8AA0B0
+    blob 8 3 -12 2.5 3.4 2.5 3E6A38 0.3
+    blob 7 3 13 2.5 3 2.5 46703C 0.3
+
+shape OW_ALG_KETCHAOUA
+    # The old mosque at the foot of the casbah: a high stair, three striped arches between two eight-sided minarets.
+    repeat 7 -0.5 0.5 0
+    box 6.6 0.25 0 0.3 0.25 7 C8BCA4
+    box -3 2 0 6.2 2 11 D8CCB0
+    box -4 9.5 0 5 5.5 7 F0E8D4
+    box 1.4 8 0 0.4 4 7 F0E8D4
+    repeat 3 0 0 4.4
+    box 1.85 6.8 -4.4 0.04 2.6 1.3 4A3A2C lit
+    repeat 3 0 0 4.4
+    arch 1.95 9.4 -4.4 3.1 1.55 0.35 10 8A5A44
+    repeat 4 0 0 4.4
+    cyl 2.3 4 -6.6 0.3 0.28 5.4 8 E8E0D0
+    box 1.9 12.3 0 0.2 0.3 7.2 3A7A70
+    merlons 1.6 15 -7 1.6 15 7 0.2 F0E8D4
+    dome -4 15 0 4 2.8 F4F0E4
+    mirror
+    cyl -0.5 4 9.4 2.4 2.3 19 8 F0E8D4
+    mirror
+    cyl -0.5 15 9.4 2.42 2.42 0.7 8 3A7A70
+    mirror
+    cyl -0.5 23 9.4 2.8 2.8 0.5 8 D8CCB0
+    mirror
+    cyl -0.5 23.5 9.4 1.5 1.5 4 8 F0E8D4
+    mirror
+    dome -0.5 27.5 9.4 1.6 1.8 3A7A70
+    mirror
+    tube -0.5 29 9.4 -0.5 31 9.4 0.08 4 D8A840
+
+# ---- house shapes of the streets (data/architecture.txt) -------------------------------------------------------------
+
+shape OW_CHIS_MERCHANT_HOUSE
+    # A two-storey merchant's house of old Chisinau: pale plaster, a carriage arch, an iron balcony, a tin roof.
+    box -0.5 4.3 0 5.5 4.3 5 A
+    casements 5 4.6 -4.6 0 1 9.2 3 3 1 1.2 2.2 F4F0E4 lit 0.3 head ECE6D4 sill ECE6D4
+    box 5.01 1.7 3.2 0.01 1.6 0.9 4A3A2C lit
+    box 5.5 4.3 0 0.5 0.08 2 C8C0AC
+    railing 5.95 4.35 -2 0 1 4 1 2A2A2A
+    box 5.2 8.6 0 0.25 0.25 5 F4F0E4
+    hip -0.5 8.85 0 5.5 5 2.2 0 B
+
+shape OW_BSK_TILED_HOUSE
+    # A three-storey house of the 1950s in Bishkek: light plaster, white pilasters, a low gable with a round window.
+    box -0.5 5.5 0 5.5 5.5 5 A
+    casements 5 4.3 -4.6 0 1 9.2 6.2 3 2 1.2 1.9 F8F6F0 lit 0.3 sill F8F6F0 head F8F6F0
+    repeat 4 0 0 3.1
+    box 5.1 7.6 -4.65 0.1 3.3 0.18 F8F6F0
+    box 5.15 4.4 0 0.15 0.15 5 F8F6F0
+    box 5.25 11 0 0.3 0.25 5 F8F6F0
+    tri 5.1 11.2 3 5.1 11.2 -3 5.1 13.2 0 A
+    arch 5.15 11.9 0 1 0.5 0.12 8 F8F6F0
+    hip -0.5 11.2 0 5.5 5 2 0 B
+
+shape OW_DYU_ARCH_HOUSE
+    # A Dushanbe house of the old avenue: pastel plaster, round-headed windows above, a white dentil cornice.
+    box -0.5 5 0 5.5 5 5 A
+    repeat 3 0 0 3.1
+    box 5.03 6.2 -3.1 0.03 1.3 0.65 3A4A5A glass
+    repeat 3 0 0 3.1
+    arch 5.06 7.5 -3.1 1.5 0.75 0.16 8 FCF8EC
+    repeat 3 0 0 3.1
+    box 5.15 4.75 -3.1 0.15 0.08 0.95 FCF8EC
+    casements 5 8.2 -4.6 0 1 9.2 1.4 3 1 1 1.1 FCF8EC lit 0.3
+    box 5.3 10.1 0 0.35 0.2 5 FCF8EC
+    repeat 14 0 0 0.7
+    box 5.2 9.75 -4.55 0.15 0.14 0.14 FCF8EC
+    hip -0.5 10.3 0 5.5 5 1.8 0 B
+
+shape OW_ALG_ARCADE_HOUSE
+    # A white Algiers boulevard house: tall blue-shuttered windows, long iron balconies on every floor, a parapet.
+    box -0.5 7.5 0 5.5 7.5 5 A
+    casements 5 4.6 -4.7 0 1 9.4 10 3 3 1 2.3 F0F0EC lit 0.3 shutters 3A70A8
+    repeat 3 0 3.3 0
+    box 5.4 4.4 0 0.4 0.08 4.8 E0DCD0
+    repeat 3 0 3.3 0
+    railing 5.75 4.45 -4.8 0 1 9.6 0.95 3A6A9A
+    box 5.25 15 0 0.3 0.25 5 ECE8DC
+    merlons 5.1 15.2 -4.8 5.1 15.2 4.8 0.15 F4F2EA
+
+shape OW_NSK_STALIN_HOUSE
+    # A five-storey house of the 1950s on the Siberian avenue: heavy plaster, white window frames, a heavy cornice.
+    box -0.5 9 0 5.5 9 10 A
+    casements 5 4.6 -9.4 0 1 18.8 12.6 6 4 1.2 2 F4F0E4 lit 0.3 sill F4F0E4
+    box 5.15 4.55 0 0.15 0.2 10 F4F0E4
+    box 5.35 17.9 0 0.4 0.3 10 F4F0E4
+    mirror
+    box 5.1 11 3.2 0.1 6.6 0.3 F4F0E4
+    hip -0.5 18.2 0 5.5 10 2.4 0 B
+
+shape OW_VGG_BALCONY_HOUSE
+    # A house of the rebuilt Volgograd embankment: warm stone colour, white balconies with balusters, an attic.
+    box -0.5 8.5 0 5.5 8.5 5 A
+    casements 5 4.8 -4.6 0 1 9.2 11.6 3 4 1.2 1.9 F8F4E8 lit 0.3 head F8F4E8
+    repeat 3 0 3 0
+    box 5.45 7.6 0 0.45 0.1 1.6 F4EEDC
+    repeat 3 0 3 0
+    railing 5.85 7.7 -1.6 0 1 3.2 0.9 F4EEDC
+    box 5.3 16.8 0 0.35 0.25 5 F4EEDC
+    box 4.9 17.9 0 0.15 0.85 3 A
+    box 5 18.9 0 0.25 0.15 3.3 F4EEDC
+    hip -0.5 17.1 0 5.5 5 1.8 0 B
