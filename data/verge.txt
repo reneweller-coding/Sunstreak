@@ -254,3 +254,8 @@ cogon grass | place:BATANES | all | grass_green | 0.5
 wind-blown marram | place:BATANES, place:SIARGAO | all | marram | 0.15
 hibiscus by the road | place:SIARGAO, place:KEDAH | all | flowers_red | 0.12
 river grass | place:SEPIK | all | reeds | 0.25
+
+# --- Fill R01
+water lilies | place:HAOR_WETLANDS, place:BARISAL_DELTA | all | lilies_pink | 0.5
+tall kans grass | place:JAMUNA_CHARS | all | pampas | 0.4
+beach grass | place:COXS_BAZAR | all | marram | 0.4

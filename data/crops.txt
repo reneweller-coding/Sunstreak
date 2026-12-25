@@ -1182,3 +1182,21 @@ yams | place:SEPIK | all | yams | 0.4
 cassava | country:CONGO, SOUTH SUDAN | all | cassava | 0.25
 maize | country:CONGO, SOUTH SUDAN | 4-6,10-12 | maize | 0.25
 groundnuts | country:CONGO, SOUTH SUDAN | 3-6,9-11 | peanuts | 0.15
+
+# --- Fill R01
+coconut and betel nut gardens | place:COXS_BAZAR | all | coconuts | 0.3
+flooded winter rice land | place:HAOR_WETLANDS | 6-11 | rice_flooded | 1.0
+boro rice | place:HAOR_WETLANDS | 2-3 | rice | 1.0
+ripe boro rice | place:HAOR_WETLANDS | 4-5 | rice_gold | 1.0
+mango orchards | place:BARIND | all | mangoes | 0.6
+mustard | place:BARIND | 12-2 | rapeseed | 0.4
+maize | place:JAMUNA_CHARS | all | maize | 0.9
+chillies | place:JAMUNA_CHARS | all | chillies | 0.8
+groundnuts | place:JAMUNA_CHARS | all | peanuts | 0.6
+guava and betel nut gardens | place:BARISAL_DELTA | all | orchard_green | 0.4
+marigolds and roses | place:GADKHALI | all | roses | 1.0
+gladioli | place:GADKHALI | all | tulips | 1.0
+tuberose | place:GADKHALI | all | cotton | 0.8
+tobacco | place:RANGPUR_PLAIN | all | tobacco | 1.0
+potatoes | place:RANGPUR_PLAIN | all | potatoes | 0.9
+maize | place:RANGPUR_PLAIN | all | maize | 0.7
