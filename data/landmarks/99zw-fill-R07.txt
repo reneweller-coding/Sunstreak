@@ -388,7 +388,7 @@ shape FL_AMR_CARVED_HOUSE
 
 shape FL_AMR_BRICK_HOUSE
     # A white silicate-brick duplex of the collective farms under a slate roof, a glazed porch.
-    box 1.65 0.012 0 1.65 0.012 4.6 9C8C68
+    box 1.7 0.012 0 1.7 0.012 4.6 9C8C68
     box -0.8 1.6 0 2.6 1.6 4.6 A
     gable -0.8 3.2 0 2.7 4.7 1.6 0.35 B A:0.9
     casements 1.82 1.0 -4.2 0 1 8.4 1.4 4 1 1.1 1.2 3A6AA0 head A86048
