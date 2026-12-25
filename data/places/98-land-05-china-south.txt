@@ -1,0 +1,87 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place THREE_GORGES | THREE GORGES | CHINA | MIST | CHONGQING
+    local 三峡
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place LONGJI | LONGJI RICE TERRACES | CHINA | MORNING | GUANGXI
+    local 龙脊梯田
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place YUANYANG | YUANYANG TERRACES | CHINA | MIST | YUNNAN
+    local 元阳梯田
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place XIANGXI | XIANGXI | CHINA | MIST | HUNAN
+    local 湘西
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place WUYI | WUYI MOUNTAINS | CHINA | MORNING | FUJIAN
+    local 武夷山
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place SICHUAN_BASIN | SICHUAN BASIN | CHINA | HAZE | SICHUAN
+    local 四川盆地
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place KHAM | KHAM | CHINA | ALPINE | SICHUAN
+    local 康巴
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place LEIZHOU | LEIZHOU PENINSULA | CHINA | TROPICAL | GUANGDONG
+    local 雷州半岛
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48

@@ -1,0 +1,121 @@
+# Cities of a million, skeletons of the tenth round.
+
+place MALANG | MALANG | INDONESIA | TROPICAL | EAST JAVA
+    peak twin 14 24 9 54646A F4F6FA 1
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place MAKASSAR | MAKASSAR | INDONESIA | HAZE | SOUTH SULAWESI
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place PALEMBANG | PALEMBANG | INDONESIA | MORNING | SOUTH SUMATRA
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place BANDAR_LAMPUNG | BANDAR LAMPUNG | INDONESIA | TROPICAL | LAMPUNG
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place PEKANBARU | PEKANBARU | INDONESIA | GOLDEN | RIAU
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place BATAM | BATAM | INDONESIA | TROPICAL | RIAU ISLANDS
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place DENPASAR | DENPASAR | INDONESIA | HAZE | BALI
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place ANGELES | ANGELES | PHILIPPINES | MORNING | PAMPANGA
+    peak cone 18 12 7 4E6A50 F4F6FA 1
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place DAVAO | DAVAO | PHILIPPINES | TROPICAL | DAVAO
+    peak massif -18 24 8 50625A F4F6FA 1
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440

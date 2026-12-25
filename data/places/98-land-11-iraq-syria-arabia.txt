@@ -1,0 +1,76 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place NINEVEH_PLAIN | NINEVEH PLAIN | IRAQ | GOLDEN | NINEVEH
+    local سهل نينوى
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place EUPHRATES_PALMS | EUPHRATES PALMS | IRAQ | GOLDEN | ANBAR
+    local الفرات
+    land C0A06A B49460 CAAE78
+    hills 14 4 3
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0.3
+    p PALM 0.14 4 90
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 8A8A58
+
+place WESTERN_DESERT_IRAQ | IRAQI WESTERN DESERT | IRAQ | DESERT | ANBAR
+    local البادية
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place JAZIRA | JAZIRA | SYRIA | GOLDEN | HASAKAH
+    local الجزيرة
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place SYRIAN_COAST_MOUNTAINS | SYRIAN COAST MOUNTAINS | SYRIA | MORNING | LATAKIA
+    local جبال الساحل
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place HAURAN | HAURAN | SYRIA | GOLDEN | DARAA
+    local حوران
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place HEJAZ | HEJAZ MOUNTAINS | SAUDI ARABIA | GOLDEN | MECCA
+    local الحجاز
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80

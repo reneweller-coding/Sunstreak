@@ -1,0 +1,76 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place LOESS_PLATEAU | LOESS PLATEAU | CHINA | GOLDEN | SHAANXI
+    local 黄土高原
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place GANNAN | GANNAN GRASSLANDS | CHINA | ALPINE | GANSU
+    local 甘南
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place TURPAN | TURPAN | CHINA | DESERT | XINJIANG
+    local 吐鲁番
+    land C0A06A B49460 CAAE78
+    hills 14 4 3
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0.3
+    p PALM 0.14 4 90
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 8A8A58
+
+place KASHGAR | KASHGAR | CHINA | GOLDEN | XINJIANG
+    local 喀什
+    land C0A06A B49460 CAAE78
+    hills 14 4 3
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0.3
+    p PALM 0.14 4 90
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 8A8A58
+
+place ILI_VALLEY | ILI VALLEY | CHINA | MORNING | XINJIANG
+    local 伊犁
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place SANJIANG_PLAIN | SANJIANG PLAIN | CHINA | OVERCAST | HEILONGJIANG
+    local 三江平原
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place HENAN_PLAIN | HENAN PLAIN | CHINA | HAZE | HENAN
+    local 中原
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440

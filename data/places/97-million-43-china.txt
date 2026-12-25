@@ -1,0 +1,127 @@
+# Cities of a million, skeletons of the tenth round.
+
+place LUZHOU | LUZHOU | CHINA | NOON | SICHUAN
+    local 泸州
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place YIBIN | YIBIN | CHINA | DUSK | SICHUAN
+    local 宜宾
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place ZIGONG | ZIGONG | CHINA | MORNING | SICHUAN
+    local 自贡
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place ZHUZHOU | ZHUZHOU | CHINA | GOLDEN | HUNAN
+    local 株洲
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place HENGYANG | HENGYANG | CHINA | NIGHT | HUNAN
+    local 衡阳
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place YUEYANG | YUEYANG | CHINA | MORNING | HUNAN
+    local 岳阳
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place CHANGDE | CHANGDE | CHINA | GOLDEN | HUNAN
+    local 常德
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place BAOJI | BAOJI | CHINA | HAZE | SHAANXI
+    local 宝鸡
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place WANZHOU | WANZHOU | CHINA | NOON | CHONGQING
+    local 万州
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440

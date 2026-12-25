@@ -1,0 +1,69 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place TABUK | TABUK | SAUDI ARABIA | DESERT | TABUK
+    local تبوك
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place HAIL | HAIL | SAUDI ARABIA | GOLDEN | HAIL
+    local حائل
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place AL_AHSA | AL AHSA OASIS | SAUDI ARABIA | HAZE | EASTERN PROVINCE
+    local الأحساء
+    land C0A06A B49460 CAAE78
+    hills 14 4 3
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0.3
+    p PALM 0.14 4 90
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 8A8A58
+
+place FARASAN | FARASAN ISLANDS | SAUDI ARABIA | NOON | JAZAN
+    local فرسان
+    sea 1 0 -2
+    land C8A874 BC9C68 D2B684
+    hills 8 2 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.15
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place TIHAMA | TIHAMA | YEMEN | HAZE | HODEIDAH
+    local تهامة
+    land C4A468 B89A60 CCB076
+    hills 5 1 1
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.1
+    fields 0.35
+    p ACACIA 0.04 10 160
+    p SHRUB 0.12 2 80 0.5 0.9
+    c 8A8A50
+
+place BATINAH | BATINAH COAST | OMAN | NOON | BATINAH
+    local الباطنة
+    sea 1 0 -2
+    land C8A874 BC9C68 D2B684
+    hills 8 2 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.15
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90

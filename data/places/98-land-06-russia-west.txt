@@ -1,0 +1,85 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place KUBAN | KUBAN | RUSSIA | GOLDEN | SOUTHERN RUSSIA
+    local Кубань
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place DON_STEPPE | DON STEPPE | RUSSIA | GOLDEN | SOUTHERN RUSSIA
+    local Донская степь
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place BLACK_EARTH | BLACK EARTH | RUSSIA | MORNING | CENTRAL RUSSIA
+    local Черноземье
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place SMOLENSK | SMOLENSK | RUSSIA | OVERCAST | CENTRAL RUSSIA
+    local Смоленщина
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place VOLOGDA | VOLOGDA | RUSSIA | MORNING | NORTHWEST RUSSIA
+    local Вологда
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place KOMI | KOMI | RUSSIA | OVERCAST | NORTHWEST RUSSIA
+    local Коми
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place CHUVASHIA | CHUVASHIA | RUSSIA | MORNING | VOLGA
+    local Чӑваш Ен
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place YAMAL | YAMAL | RUSSIA | ARCTIC | URALS
+    local Ямал
+    sea 1 0 -4
+    land 7E8A58 727E4E 8A8E60
+    hills 34 14 8
+    ranges 5E666E DDE4EA 14
+    drive 2 0.2 0.95 5
+    bends 0.5 0.45 0.4
+    fields 0.1
+    p ROCK 0.1 3 80
+    p SHRUB 0.08 2 50 0.3 0.6
+    c 7A7A48

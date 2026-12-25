@@ -1177,3 +1177,8 @@ maize | place:BATANES | 4-8 | maize | 0.2
 garlic | place:BATANES | 11-3 | onions | 0.2
 bananas | place:SEPIK | all | bananas | 0.6
 yams | place:SEPIK | all | yams | 0.4
+
+# --- Tenth round: countries whose new regions have fields
+cassava | country:CONGO, SOUTH SUDAN | all | cassava | 0.25
+maize | country:CONGO, SOUTH SUDAN | 4-6,10-12 | maize | 0.25
+groundnuts | country:CONGO, SOUTH SUDAN | 3-6,9-11 | peanuts | 0.15

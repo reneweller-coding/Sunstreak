@@ -1,0 +1,80 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place DEEP_SOUTH_THAILAND | THAI DEEP SOUTH | THAILAND | TROPICAL | PATTANI
+    local ปัตตานี
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place RAKHINE | RAKHINE | MYANMAR | MIST | RAKHINE
+    local ရခိုင်
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place KACHIN | KACHIN | MYANMAR | MORNING | KACHIN
+    local ကချင်
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place CENTRAL_HIGHLANDS_VN | CENTRAL HIGHLANDS | VIETNAM | MORNING | GIA LAI
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place NINH_BINH | NINH BINH | VIETNAM | MIST | NINH BINH
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440
+
+place BUKIDNON | BUKIDNON | PHILIPPINES | MORNING | BUKIDNON
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place SAMAR | SAMAR | PHILIPPINES | RAIN | SAMAR
+    sea 1 0 -2
+    land 3E7E34 38742E 4A863C
+    hills 16 6 4
+    drive 2 0.2 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.1
+    p JUNGLE_TREE 0.25 8 150
+    p PALM 0.1 3 80
+    p FERN 0.12 1 20

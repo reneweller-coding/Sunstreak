@@ -1,0 +1,77 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place NAMIBE | NAMIBE DESERT COAST | ANGOLA | HAZE | NAMIBE
+    sea 1 0 -2
+    land C8A874 BC9C68 D2B684
+    hills 8 2 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.15
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place LUNDA | LUNDA | ANGOLA | MIST | LUNDA SUL
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place NIASSA | NIASSA | MOZAMBIQUE | MORNING | NIASSA
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place LIMPOPO_VALLEY | LIMPOPO VALLEY | MOZAMBIQUE | HAZE | GAZA
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place SOFALA | SOFALA | MOZAMBIQUE | TROPICAL | SOFALA
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440
+
+place NORTHERN_ZAMBIA | NORTHERN ZAMBIA | ZAMBIA | MORNING | NORTHERN
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place CHIPATA | CHIPATA | ZAMBIA | GOLDEN | EASTERN
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place TONGA_PLATEAU | TONGA PLATEAU | ZAMBIA | GOLDEN | SOUTHERN
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50

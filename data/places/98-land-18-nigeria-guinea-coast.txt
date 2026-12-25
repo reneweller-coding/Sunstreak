@@ -1,0 +1,91 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place YORUBALAND | YORUBALAND | NIGERIA | HAZE | OSUN
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place IGBOLAND | IGBOLAND | NIGERIA | TROPICAL | IMO
+    land 3E7E34 38742E 4A863C
+    hills 16 6 4
+    drive 2 0.2 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.2
+    p JUNGLE_TREE 0.25 8 150
+    p PALM 0.06 5 80
+    p BANANA 0.05 4 40
+    p FERN 0.12 1 20
+
+place MAMBILLA | MAMBILLA PLATEAU | NIGERIA | MIST | TARABA
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place BENUE | BENUE VALLEY | NIGERIA | GOLDEN | BENUE
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place BORNO | BORNO | NIGERIA | DESERT | BORNO
+    land C4A468 B89A60 CCB076
+    hills 5 1 1
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.1
+    fields 0.35
+    p ACACIA 0.04 10 160
+    p SHRUB 0.12 2 80 0.5 0.9
+    c 8A8A50
+
+place VOLTA | VOLTA REGION | GHANA | MORNING | VOLTA
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place MAN_MOUNTAINS | MAN MOUNTAINS | IVORY COAST | MIST | MONTAGNES
+    land 3E7E34 38742E 4A863C
+    hills 16 6 4
+    drive 2 0.2 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.2
+    p JUNGLE_TREE 0.25 8 150
+    p PALM 0.06 5 80
+    p BANANA 0.05 4 40
+    p FERN 0.12 1 20
+
+place LAGOON_COAST | LAGOON COAST | IVORY COAST | TROPICAL | GRAND-BASSAM
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place BAOULE | BAOULE COUNTRY | IVORY COAST | GOLDEN | BOUAKE
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50

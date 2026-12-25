@@ -1,0 +1,109 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place ARAL_COAST | ARAL COAST | KAZAKHSTAN | HAZE | KYZYLORDA
+    local АРАЛ
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place TURKISTAN | TURKISTAN | KAZAKHSTAN | GOLDEN | TURKISTAN
+    local ТҮРКІСТАН
+    land C0A06A B49460 CAAE78
+    hills 14 4 3
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0.3
+    p PALM 0.14 4 90
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 8A8A58
+
+place ZHETYSU | ZHETYSU SEVEN RIVERS | KAZAKHSTAN | MORNING | ZHETYSU
+    local ЖЕТІСУ
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place BURABAY | BURABAY | KAZAKHSTAN | MORNING | AKMOLA
+    local БУРАБАЙ
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place BALKHASH | LAKE BALKHASH | KAZAKHSTAN | NOON | KARAGANDA
+    local БАЛҚАШ
+    sea 1 0 -2
+    land C8A874 BC9C68 D2B684
+    hills 8 2 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.15
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place ATYRAU_DELTA | ATYRAU DELTA | KAZAKHSTAN | HAZE | ATYRAU
+    local АТЫРАУ
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place USTYURT | USTYURT PLATEAU | KAZAKHSTAN | DESERT | MANGYSTAU
+    local ҮСТІРТ
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place KOSTANAY | KOSTANAY WHEAT | KAZAKHSTAN | GOLDEN | KOSTANAY
+    local ҚОСТАНАЙ
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place ORKHON | ORKHON VALLEY | MONGOLIA | MORNING | OVORKHANGAI
+    local ОРХОН
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place HWANGHAE | HWANGHAE RICE PLAIN | NORTH KOREA | MORNING | HWANGHAE
+    local 황해
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440

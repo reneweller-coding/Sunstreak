@@ -1,0 +1,108 @@
+# Cities of a million, skeletons of the tenth round.
+
+place MARACAY | MARACAY | VENEZUELA | GOLDEN | ARAGUA
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place BARQUISIMETO | BARQUISIMETO | VENEZUELA | TROPICAL | LARA
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place SANTA_CRUZ_DE_LA_SIERRA | SANTA CRUZ | BOLIVIA | NOON | SANTA CRUZ
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place AREQUIPA | AREQUIPA | PERU | DESERT | AREQUIPA
+    peak cone 12 18 11 7A6C70 F4F6FA 0.82
+    town
+    land C2A574 B89A68 CCB080
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place COCHABAMBA | COCHABAMBA | BOLIVIA | MORNING | COCHABAMBA
+    peak massif -12 34 9 7A6660 F4F6FA 0.85
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place CORDOBA | CORDOBA | ARGENTINA | GOLDEN | CORDOBA
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place MENDOZA_CITY | MENDOZA CITY | ARGENTINA | DESERT | MENDOZA
+    town
+    land C2A574 B89A68 CCB080
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440
+
+place SAN_MIGUEL_DE_TUCUMAN | SAN MIGUEL DE TUCUMAN | ARGENTINA | MORNING | TUCUMAN
+    peak ridge -20 40 8 56706A F4F6FA 0.85
+    town
+    land 7E9258 748850 88946A
+    drive 3 1.1 0.97 0
+    bends 0.35 0.35 0.2
+    lamps 30
+    posts 0
+    p ROW_HOUSES 0.2 4 40
+    c E0C8A0 9A5A3A
+    pastel
+    p BROADLEAF 0.05 3 40
+    c 5E9440

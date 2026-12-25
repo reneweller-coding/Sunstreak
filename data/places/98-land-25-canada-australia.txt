@@ -1,0 +1,85 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place LABRADOR | LABRADOR | CANADA | OVERCAST | NEWFOUNDLAND AND LABRADOR
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place NEW_BRUNSWICK | NEW BRUNSWICK | CANADA | MORNING | NEW BRUNSWICK
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place NORTHWEST_TERRITORIES | GREAT SLAVE LAKE | CANADA | MORNING | NORTHWEST TERRITORIES
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place PILBARA | PILBARA | AUSTRALIA | DESERT | WESTERN AUSTRALIA
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place RIVERINA | RIVERINA | AUSTRALIA | GOLDEN | NEW SOUTH WALES
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place HUNTER | HUNTER VALLEY | AUSTRALIA | MORNING | NEW SOUTH WALES
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place FLINDERS | FLINDERS RANGES | AUSTRALIA | GOLDEN | SOUTH AUSTRALIA
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place ARNHEM_LAND | ARNHEM LAND | AUSTRALIA | HAZE | NORTHERN TERRITORY
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place GOLDFIELDS | GOLDFIELDS | AUSTRALIA | GOLDEN | WESTERN AUSTRALIA
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50

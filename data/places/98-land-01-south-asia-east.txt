@@ -1,0 +1,80 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place COXS_BAZAR | COX'S BAZAR | BANGLADESH | TROPICAL | CHITTAGONG
+    local কক্সবাজার
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place HAOR_WETLANDS | HAOR WETLANDS | BANGLADESH | MIST | SYLHET
+    local হাওর
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440
+
+place BARIND | BARIND TRACT | BANGLADESH | GOLDEN | RAJSHAHI
+    local বরেন্দ্র
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place JAMUNA_CHARS | JAMUNA CHARS | BANGLADESH | HAZE | SIRAJGANJ
+    local যমুনার চর
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440
+
+place BARISAL_DELTA | BARISAL DELTA | BANGLADESH | RAIN | BARISAL
+    local বরিশাল
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440
+
+place GADKHALI | GADKHALI FLOWER FIELDS | BANGLADESH | MORNING | KHULNA
+    local গদখালী
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place RANGPUR_PLAIN | RANGPUR PLAIN | BANGLADESH | MORNING | RANGPUR
+    local রংপুর
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440

@@ -1,0 +1,54 @@
+# Regions of countries that had too few, skeletons of the tenth round.
+
+place ALTAI_STEPPE | ALTAI STEPPE | RUSSIA | GOLDEN | SIBERIA
+    local Алтайские степи
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place KHAKASSIA | KHAKASSIA | RUSSIA | GOLDEN | SIBERIA
+    local Хакасия
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place BURYATIA | BURYATIA | RUSSIA | MORNING | FAR EAST
+    local Буряад
+    land A6A266 9A965C B2AC74
+    hills 20 6 5
+    ranges 7A7A80 E4E8EE 14
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.3
+    fields 0.1
+    p GRASS_TUFT 0.3 1 60
+    p ROCK 0.03 4 80
+
+place AMUR | AMUR LOWLAND | RUSSIA | MORNING | FAR EAST
+    local Приамурье
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place SIKHOTE_ALIN | SIKHOTE ALIN | RUSSIA | MIST | FAR EAST
+    local Сихотэ-Алинь
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
