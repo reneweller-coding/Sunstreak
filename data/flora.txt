@@ -817,3 +817,10 @@ bloom | country:SWITZERLAND, AUSTRIA | b890e8@4-4 | 0.3 | above=900
 bloom | country:SWITZERLAND, AUSTRIA | 2a48c8@6-7 | 0.2 | above=900
 bloom | country:KAZAKHSTAN | d83028@4-4 | 0.3
 bloom | country:KAZAKHSTAN | f0c820@4-4 | 0.2
+
+# --- Regions A
+p | ACACIA | place:NAIVASHA | fever tree | 1
+p | ACACIA | place:MAASAI_STEPPE, place:TURKANA | umbrella thorn | 1
+p | PALM | place:TURKANA | doum palm | 1
+p | PALM | place:KILWA_COAST, place:KILIFI_COAST | coconut palm | 1
+p | BROADLEAF | place:KILWA_COAST, place:KILIFI_COAST | cashew | 1

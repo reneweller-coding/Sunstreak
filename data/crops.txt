@@ -537,3 +537,28 @@ rice | country:SURINAME | 1-3,7-9 | rice | 0.40
 ripe rice | country:SURINAME | 4,10 | rice_gold | 0.45
 bananas | country:SURINAME | all | bananas | 0.15
 cassava | country:SURINAME | all | cassava | 0.12
+
+# --- Regions A
+potatoes | place:MBEYA_HIGHLANDS | 1-5 | potatoes | 0.9
+tea | place:MBEYA_HIGHLANDS | all | tea | 0.3
+young potatoes and beans | place:MBEYA_HIGHLANDS | 11-12 | potatoes | 0.6
+bananas | place:KAGERA | all | bananas | 1.0
+coffee | place:KAGERA | all | coffee_bushes | 0.5
+sunflowers | place:MAASAI_STEPPE | 3-5 | sunflowers | 1.0
+dry sunflowers | place:MAASAI_STEPPE | 6-7 | sunflowers_dry | 0.6
+millet | place:MAASAI_STEPPE | 2-5 | millet | 0.5
+vines | place:MAASAI_STEPPE | all | vines | 0.25
+sesame in flower | place:KILWA_COAST | 3-5 | flax | 0.8
+cassava | place:KILWA_COAST, place:KILIFI_COAST | all | cassava | 0.6
+young cotton | place:SUKUMALAND | 1-4 | soya | 0.9
+cotton | place:SUKUMALAND | 5-8 | cotton | 1.0
+rice | place:SUKUMALAND | 2-4 | rice | 0.35
+ripe rice | place:SUKUMALAND | 5-6 | rice_gold | 0.35
+tea | place:KERICHO | all | tea | 1.0
+coffee | place:MOUNT_KENYA | all | coffee_bushes | 0.8
+tea | place:MOUNT_KENYA | all | tea | 0.4
+cabbages | place:MOUNT_KENYA, place:NAIVASHA | all | cabbages | 0.35
+napier grass | place:MOUNT_KENYA | all | sugar_cane | 0.35
+sisal | place:KILIFI_COAST | all | sisal | 0.8
+roses | place:NAIVASHA | all | roses | 0.6
+alfalfa | place:NAIVASHA | all | alfalfa | 0.3

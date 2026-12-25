@@ -151,3 +151,9 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions A
+tea_picking | place:KERICHO | field | any | 0.3
+shepherd | place:MAASAI_STEPPE, place:TURKANA | field | any | 0.14 | animal=goat
+cattle_bath | place:NAIVASHA, place:KAGERA | water | any | 0.04 | fresh | animal=cow
+anglers | place:NAIVASHA, place:KAGERA, place:TURKANA, place:KILWA_COAST | water | any | 0.08
