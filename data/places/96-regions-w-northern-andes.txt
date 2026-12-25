@@ -2,104 +2,237 @@
 
 place LA_GUAJIRA | LA GUAJIRA | COLOMBIA | GOLDEN | LA GUAJIRA
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    land B8955C AC8A52 C4A26C
+    verge B48E5E
+    hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
     fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    p CACTUS 0.07 5 80 0.7 1.3
+    c 5A7A40
+    p ACACIA 0.035 8 120 0.5 0.8
+    c 6E7A3E
+    p SHRUB 0.16 3 80 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 90
+    p ROCK 0.04 4 90
+    p HUT 0.02 10 60
+    scatter RG_CARDON_FENCE 0.14 7 13
+    scatter RG_STICK_CORRAL 0.09 8 18
+    scatter RG_ENRAMADA 0.03 9 24
+    scatter RG_GUAJIRA_GOATS 0.035 7 18
+    landmark RG_SALINAS 40 90
+    once 2
+    landmark RG_PILON 130 200
+    landmark RG_ENRAMADA 16 30
+    once 4
 
 place COLOMBIAN_LLANOS | COLOMBIAN LLANOS | COLOMBIA | GOLDEN | CASANARE
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land 8A9C48 7E9040 A8A456
+    verge 9A6A42
+    hills 2 0 0 0.3
+    water 6A6A48
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.2
+    bends 0.2 0.2 0.05
     fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    p BROADLEAF 0.02 14 160
+    c 4E7A34
+    p GRASS_TUFT 0.3 2 50
+    c B8A858
+    p HUT 0.008 14 70
+    scatter RG_PLANK_CORRAL 0.09 8 12
+    scatter RG_MORICHAL 0.04 10 40
+    scatter RG_CAPYBARAS 0.03 8 18
+    scatter RG_SAMAN 0.012 16 60
+    landmark RG_SAMAN 30 70
+    once 3
+    landmark RG_MORICHAL 25 60
+    once 4
+    landmark RG_CAPYBARAS 14 30
+    once 4
+    landmark RG_LLANO_HOUSE 22 40
+    once 3
 
 place BOYACA | BOYACA | COLOMBIA | MORNING | BOYACA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 6A8E48 5E823E 8A8A50
+    verge 8A6A48
+    hills 34 15 10
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
+    fields 0.5
+    p EUCALYPTUS 0.05 9 140
+    p BROADLEAF 0.04 10 140
     c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    p SHEEP 0.008 10 60
+    p COTTAGE 0.022 10 60
+    p CHURCH 0.0015 30 120
+    scatter RG_STONE_DYKE 0.2 7 8
+    scatter RG_ONION_BUNDLES 0.03 8 14
+    landmark RG_CALICANTO 40 80
+    landmark RG_BOYACA_HOUSE 16 30
+    once 4
+    landmark RG_ONION_BUNDLES 10 18
+    once 4
 
 place CHOCO | CHOCO | COLOMBIA | RAIN | CHOCO
     sea 1 0 -2
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    land 36702E 30682A 427C34
+    verge 7A5236
+    hills 12 5 3
+    water 6A5E40
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
     fields 0.1
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.1 3 80
-    p FERN 0.12 1 20
+    p JUNGLE_TREE 0.22 10 150
+    p PALM 0.08 6 80
+    p BANANA 0.04 6 40
+    p FERN 0.15 2 22
+    p HUT 0.03 9 50
+    scatter RG_HEART_LEAVES 0.12 6 14
+    scatter RG_CANOE_BANK 0.025 9 20
+    landmark RG_RIVER_LANDING 25 60
+    once 3
+    landmark RG_CHOCO_TAMBO 14 30
+    once 4
+    landmark RG_CHOCO_STILT 14 28
+    once 4
+    landmark RG_CANOE_BANK 10 24
+    once 3
 
 place VENEZUELAN_ANDES | VENEZUELAN ANDES | VENEZUELA | ALPINE | MERIDA
-    land 6A9448 5E883E 8A8E50
-    hills 40 18 12
+    land 8A8A52 7C7E48 9A9460
+    verge 8A7458
+    hills 42 19 13
     drive 2 0.2 0.95 6
     bends 0.6 0.55 0.55
-    fields 0.55
-    p BROADLEAF 0.08 8 140
-    c 4E8040
-    p EUCALYPTUS 0.05 8 140
+    fields 0.4
+    p GRASS_TUFT 0.3 2 60
+    c B0A060
+    p BOULDER 0.02 8 90
+    p PINE 0.012 14 140
+    p COTTAGE 0.018 10 60
+    scatter RG_FRAILEJONES 0.22 7 24
+    scatter RG_FRAILEJONES 0.05 30 90
+    scatter RG_STONE_DYKE 0.12 7 9
+    landmark RG_STONE_CHAPEL 24 50
+    landmark RG_PARAMO_TARN 30 70
+    once 2
+    landmark RG_THRESHING_FLOOR 16 30
+    once 3
+    landmark RG_PARAMO_HOUSE 15 28
+    once 4
 
 place FALCON | MEDANOS DE CORO | VENEZUELA | GOLDEN | FALCON
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land CCA466 C09858 D8B478
+    verge CDA970
+    hills 7 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
     fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    p DUNE 0.03 25 160
+    p SHRUB 0.08 4 60 0.4 0.8
+    c 7A8048
+    p CACTUS 0.02 8 90
+    c 5A7A40
+    p HUT 0.008 12 60
+    scatter RG_CUJI 0.08 8 35
+    scatter RG_SAND_RIPPLE 0.07 8 18
+    scatter RG_CARDON_FENCE 0.05 8 18
+    scatter RG_STICK_CORRAL 0.04 8 16
+    scatter RG_GUAJIRA_GOATS 0.02 7 18
+    landmark RG_MEDANO 45 90
+    once 4
+    landmark RG_FALCON_HOUSE 14 26
+    once 4
+    landmark RG_CHEESE_STALL 8 12
+    once 3
 
 place ECUADOR_COAST | ECUADOR COAST | ECUADOR | HAZE | MANABI
     sea 1 0 -2
-    land 6EA24C 62943F CDBE8A
-    hills 4 1 0
+    land 849E4C 789244 B0A060
+    verge A8845A
+    hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.15
-    fields 0.3
-    p PALM 0.18 3 90
-    p BANANA 0.03 4 40
-    p SHRUB 0.1 2 50 0.5 1
+    fields 0.4
+    p PALM 0.09 7 90
+    p BANANA 0.06 6 50
+    p SHRUB 0.08 3 50 0.5 1
     c 5E8E48
+    p HUT 0.028 9 55
+    scatter RG_CEIBO 0.022 13 50
+    scatter RG_CACAO_MAT 0.025 7 12
+    scatter RG_STICK_CORRAL 0.06 7 9
+    landmark RG_CEIBO 22 50
+    once 4
+    landmark RG_SHRIMP_POND 24 55
+    once 4
+    landmark RG_CANA_HOUSE 13 26
+    once 4
 
 place ORIENTE | ORIENTE | ECUADOR | MIST | NAPO
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    fog 0.0009
+    land 3A7830 34702A 468436
+    verge 8A5A3A
+    hills 22 9 6
+    water 7A6644
     drive 2 0.2 0.95 5
     bends 0.45 0.4 0.3
     fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    p JUNGLE_TREE 0.2 11 150
+    p PALM 0.05 7 80
+    p BANANA 0.04 6 40
+    p FERN 0.1 2 20
+    p HUT 0.024 9 50
+    scatter RG_CHAKRA 0.08 7 14
+    scatter RG_HEART_LEAVES 0.035 6 16
+    landmark RG_NAPO_BRIDGE 35 70
+    once 2
+    landmark RG_CHAKRA 9 16
+    once 4
+    landmark RG_CACAO_BEDS 8 14
+    once 4
+    landmark RG_ORIENTE_HOUSE 13 26
+    once 4
 
 place PERUVIAN_AMAZON | PERUVIAN AMAZON | PERU | HAZE | LORETO
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    land 4A8434 427C2E 5A903A
+    verge B0603A
+    hills 4 2 1
+    water 806844
     drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
+    bends 0.35 0.3 0.15
     fields 0.2
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.06 5 80
-    p BANANA 0.05 4 40
-    p FERN 0.12 1 20
+    p JUNGLE_TREE 0.14 16 160
+    p PALM 0.12 7 90
+    p BANANA 0.04 6 40
+    p FERN 0.08 2 20
+    p HUT 0.038 9 45
+    scatter RG_HEART_LEAVES 0.02 7 18
+    scatter RG_LOG_PILE 0.015 9 20
+    landmark RG_RIVER_LANDING 28 60
+    once 3
+    landmark RG_LORETO_HOUSE 12 24
+    once 4
+    landmark RG_PLANTAIN_STAND 7 9
+    once 4
 
 place NICKERIE | NICKERIE | SURINAME | TROPICAL | NICKERIE
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 76A848 6A9C40 8CB454
+    verge 9A8260
+    hills 0 0 0 0.2
+    water 6A6A4C
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.2 0.15 0.03
+    fields 0.65
+    p PALM 0.025 9 140
+    p BROADLEAF 0.015 16 160
     c 4E8440
+    p HUT 0.022 10 45
+    scatter RG_POLDER_CANAL 0.22 7 8
+    scatter RG_PADDY_DRYING 0.015 9 16
+    landmark RG_RICE_MILL 45 90
+    once 3
+    landmark RG_KOKER 14 26
+    once 3
+    landmark RG_NICKERIE_HOUSE 14 28
+    once 4

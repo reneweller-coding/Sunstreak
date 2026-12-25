@@ -234,3 +234,14 @@ place:MATMATA         | patchwork | 30-60  | 30-60   | 0.15 | none
 place:CAP_BON         | patchwork | 60-140 | 80-160  | 0.55 | trees
 place:CHOTT_EL_DJERID | oasis     | 30-60  | 30-60   | 0.04 | bund
 place:FEZZAN          | oasis     | 30-70  | 30-80   | 0.15 | bund
+
+# --- Regions W
+wild | place:LA_GUAJIRA, FALCON
+place:COLOMBIAN_LLANOS  | open      | 200-400 | 200-400 | 0.35 | fence
+place:BOYACA            | patchwork | 20-60   | 30-80   | 0.70 | hedge
+place:CHOCO             | patchwork | 20-40   | 25-50   | 0.12 | trees
+place:VENEZUELAN_ANDES  | patchwork | 25-60   | 30-70   | 0.45 | wall
+place:ECUADOR_COAST     | patchwork | 60-140  | 80-160  | 0.45 | fence
+place:ORIENTE           | patchwork | 20-50   | 30-60   | 0.25 | trees
+place:PERUVIAN_AMAZON   | patchwork | 20-50   | 30-60   | 0.20 | trees
+place:NICKERIE          | polder    | 80-160  | 250-450 | 0.70 | ditch

@@ -590,3 +590,30 @@ oranges | place:CAP_BON | all | oranges | 0.40
 lemons | place:CAP_BON | all | lemons | 0.15
 peppers | place:CAP_BON | 6-10 | chillies | 0.30
 vines | place:CAP_BON | 4-9 | vines | 0.20
+
+# --- Regions W
+cattle pasture | place:COLOMBIAN_LLANOS | all | meadow | 0.65
+rice | place:COLOMBIAN_LLANOS | 4-7 | rice | 0.25
+ripe rice | place:COLOMBIAN_LLANOS | 8-10 | rice_gold | 0.25
+potatoes | place:BOYACA | all | potatoes | 0.35
+spring onions | place:BOYACA | all | onions | 0.25
+pasture | place:BOYACA | all | meadow | 0.30
+peas | place:BOYACA | 3-7 | peas | 0.10
+bananas | place:CHOCO | all | bananas | 0.45
+cassava | place:CHOCO | all | cassava | 0.30
+upland rice | place:CHOCO | 4-9 | rice | 0.20
+potatoes | place:VENEZUELAN_ANDES | all | potatoes | 0.30
+green wheat | place:VENEZUELAN_ANDES | 5-7 | wheat_green | 0.30
+ripe wheat | place:VENEZUELAN_ANDES | 8-10 | wheat | 0.30
+cabbages | place:VENEZUELAN_ANDES | all | cabbages | 0.15
+maize | place:ECUADOR_COAST | 2-6 | maize | 0.30
+bananas | place:ECUADOR_COAST | all | bananas | 0.30
+cocoa | place:ECUADOR_COAST | all | cocoa | 0.20
+rice | place:ECUADOR_COAST | 1-5 | rice | 0.20
+cocoa | place:ORIENTE | all | cocoa | 0.25
+cassava | place:ORIENTE | all | cassava | 0.20
+sugar cane | place:ORIENTE | all | sugar_cane | 0.25
+tea | place:ORIENTE | all | tea | 0.15
+bananas | place:PERUVIAN_AMAZON | all | bananas | 0.30
+cassava | place:PERUVIAN_AMAZON | all | cassava | 0.30
+maize | place:PERUVIAN_AMAZON | 9-1 | maize | 0.20
