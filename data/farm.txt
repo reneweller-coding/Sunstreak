@@ -11,7 +11,7 @@
 GLASS_ROWS | country:NETHERLANDS | all | any | 0.25 | cover
 GLASS_ROWS | country:BELGIUM, DENMARK | all | any | 0.08 | cover
 PLASTIC_SHEDS | region:SPAIN/ANDALUSIA, MURCIA | all | any | 0.35 | cover
-PLASTIC_SHEDS | region:TURKEY/MEDITERRANEAN, country:MOROCCO, region:ITALY/SICILY, -place:DRAA_VALLEY, -place:RIF, -place:MIDDLE_ATLAS | all | any | 0.20 | cover
+PLASTIC_SHEDS | region:TURKEY/MEDITERRANEAN, country:MOROCCO, region:ITALY/SICILY, -place:DRAA_VALLEY, -place:RIF, -place:MIDDLE_ATLAS, -place:CUKUROVA | all | any | 0.20 | cover
 VINYL_GREENHOUSES | country:JAPAN, SOUTH KOREA, CHINA, KENYA, ECUADOR, COLOMBIA, -place:TURKANA, -place:SAMBURU, -place:KILIFI_COAST, -place:LAMU, -place:MOMBASA, -place:TSAVO, -place:LA_GUAJIRA, -place:COLOMBIAN_LLANOS, -place:CHOCO | all | any | 0.10 | cover
 VINYL_GREENHOUSES | country:ITALY | all | any | 0.05 | cover
 FOIL_TUNNELS | country:ENGLAND, SCOTLAND, WALES | 3-9 | strawberries, potatoes, wheat_green, cabbages, lettuce | 0.10 | cover
@@ -101,12 +101,12 @@ UKRAINIAN_COTTAGE | region:RUSSIA/VOLGA, SOUTHERN RUSSIA, URALS | all | any | 0.
 IZBA | country:RUSSIA, -region:RUSSIA/VOLGA, -region:RUSSIA/SOUTHERN RUSSIA, -region:RUSSIA/URALS | all | any | 0.279 | yard
 VOLGA_KOLKHOZ | country:RUSSIA, -region:RUSSIA/VOLGA, -region:RUSSIA/SOUTHERN RUSSIA, -region:RUSSIA/URALS | all | any | 0.139 | yard
 VOLGA_KOLKHOZ | country:KAZAKHSTAN | all | any | 0.414 | yard
-ANATOLIAN_YARD | country:TURKEY, ARMENIA, AZERBAIJAN, GEORGIA | all | any | 0.163 | yard
+ANATOLIAN_YARD | country:TURKEY, ARMENIA, AZERBAIJAN, GEORGIA, -place:RIZE, -place:THRACE, -place:CUKUROVA, -place:KARS, -place:HARRAN | all | any | 0.163 | yard
 STILT_GRANARY | region:IRAN/GILAN | all | any | 0.009 | yard
 ANATOLIAN_YARD | country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN, KYRGYZSTAN, AFGHANISTAN, IRAN, -region:IRAN/GILAN | all | any | 0.051 | yard
 PERSIAN_DOVECOTE | country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN, KYRGYZSTAN, AFGHANISTAN, IRAN, -region:IRAN/GILAN | all | any | 0.025 | yard
 NILE_MUD_FARM | country:EGYPT | all | any | 0.012 | yard
-KSAR_FARM | country:MOROCCO, ALGERIA, TUNISIA, LIBYA | all | any | 0.016 | yard
+KSAR_FARM | country:MOROCCO, ALGERIA, TUNISIA, LIBYA, -place:AURES, -place:SAOURA, -place:ORANIE, -place:ACACUS, -place:GREEN_MOUNTAIN | all | any | 0.016 | yard
 ANATOLIAN_YARD | country:ISRAEL, PALESTINE, JORDAN, LEBANON, SYRIA, IRAQ | all | any | 0.065 | yard
 KSAR_FARM | country:SAUDI ARABIA, OMAN, BAHRAIN | all | any | 0.036 | yard
 PUNJAB_FARM | region:INDIA/PUNJAB, HARYANA | all | any | 0.031 | yard

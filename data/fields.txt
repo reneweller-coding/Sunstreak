@@ -543,3 +543,18 @@ place:BURYATIA | open | 150-300 | 150-300 | 0.2 | none
 place:AMUR | open | 300-600 | 300-600 | 0.75 | trees
 place:SIKHOTE_ALIN | patchwork | 40-90 | 60-140 | 0.2 | trees
 wild | place:KHAKASSIA
+
+# --- Fill R13
+place:RIZE | terraces | 15-30 | 25-50 | 0.70 | none
+place:THRACE | open | 150-300 | 200-350 | 0.85 | track
+place:CUKUROVA | open | 120-250 | 200-350 | 0.90 | ditch
+place:KARS | open | 80-160 | 100-200 | 0.20 | none
+place:HARRAN | open | 150-300 | 200-400 | 0.75 | ditch
+place:ANATOLIAN_STEPPE | open | 300-600 | 300-600 | 0.60 | none
+
+# --- Fill R14
+place:AURES | terraces | 20-40 | 20-40 | 0.25 | wall
+place:SAOURA | oasis | 20-40 | 30-60 | 0.20 | wall
+place:ORANIE | patchwork | 60-140 | 80-180 | 0.70 | hedge
+wild | place:ACACUS
+place:GREEN_MOUNTAIN | patchwork | 40-90 | 50-110 | 0.45 | wall

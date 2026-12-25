@@ -247,7 +247,7 @@ walnut orchard | country:CHILE, ARMENIA, GEORGIA | all | walnuts | 0.07
 walnut orchard | region:FRANCE/AUVERGNE-RHONE-ALPES, NOUVELLE-AQUITAINE | 4-10 | walnuts | 0.05
 pistachios | country:IRAN, SYRIA | all | pistachios | 0.20
 pistachios | region:TURKEY/SOUTHEASTERN ANATOLIA | all | pistachios | 0.30
-date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, MAURITANIA, BAHRAIN, -place:IRAQI_KURDISTAN, -place:JEBEL_NAFUSA, -place:DHOFAR | all | dates | 0.35
+date palms | country:EGYPT, IRAQ, OMAN, SAUDI ARABIA, LIBYA, ALGERIA, TUNISIA, MAURITANIA, BAHRAIN, -place:IRAQI_KURDISTAN, -place:JEBEL_NAFUSA, -place:DHOFAR, -place:AURES, -place:ORANIE, -place:GREEN_MOUNTAIN | all | dates | 0.35
 date palms | country:MOROCCO | all | dates | 0.12
 coconut grove | country:PHILIPPINES, SRI LANKA, MALDIVES, FIJI, SAMOA, TONGA, KIRIBATI, TUVALU, MICRONESIA, PALAU, MARSHALL ISLANDS, NAURU, COMOROS, VANUATU | all | coconuts | 0.30
 coconut grove | region:INDIA/KERALA, GOA | all | coconuts | 0.25
@@ -1269,3 +1269,41 @@ potatoes | place:AMUR | 6-8 | potatoes | 0.15
 potatoes | place:SIKHOTE_ALIN | 6-8 | potatoes | 0.4
 buckwheat | place:SIKHOTE_ALIN | 7-8 | buckwheat | 0.4
 soya | place:SIKHOTE_ALIN | 6-8 | soya | 0.3
+
+# --- Fill R13
+tea | place:RIZE | all | tea | 1.00
+hazel orchard | place:RIZE | all | hazel | 0.25
+sunflowers | place:THRACE | 7-8 | sunflowers | 1.00
+ripe sunflowers | place:THRACE | 9 | sunflowers_dry | 1.00
+wheat | place:THRACE | 6-7 | wheat | 0.40
+vines | place:THRACE | 5-9 | vines | 0.15
+cotton | place:CUKUROVA | 8-10 | cotton | 1.00
+young cotton | place:CUKUROVA | 5-7 | potatoes | 0.70
+maize | place:CUKUROVA | 6-8 | maize | 0.40
+oranges | place:CUKUROVA | all | oranges | 0.50
+melons | place:CUKUROVA | 5-8 | melons | 0.25
+summer pasture | place:KARS | 5-7 | meadow | 0.90
+hay | place:KARS | 8-9 | stubble_haystacks | 0.90
+barley | place:KARS | 7-8 | barley | 0.30
+cotton | place:HARRAN | 8-10 | cotton | 1.00
+young cotton | place:HARRAN | 5-7 | potatoes | 0.60
+wheat stubble | place:HARRAN | 6-9 | stubble | 0.60
+maize | place:HARRAN | 7-9 | maize | 0.20
+sugar beet | place:ANATOLIAN_STEPPE | 6-10 | sugar_beet | 0.70
+ripe wheat | place:ANATOLIAN_STEPPE | 6-7 | wheat | 0.90
+stubble | place:ANATOLIAN_STEPPE | 8-10 | stubble_square | 0.80
+
+# --- Fill R14
+apricot orchard | place:AURES | 4-9 | orchard_green | 0.50
+barley | place:AURES | 5-6 | barley | 0.40
+stubble | place:AURES | 7-10 | stubble | 0.30
+date palms | place:SAOURA | all | dates | 1.00
+garden vegetables | place:SAOURA | 10-6 | onions | 0.30
+vineyard | place:ORANIE | 4-9 | vines | 1.00
+olive grove | place:ORANIE | all | olives | 0.50
+cherries | place:ORANIE | 5-6 | cherries | 0.20
+stubble | place:ORANIE | 7-9 | stubble_round | 0.30
+apple orchard | place:GREEN_MOUNTAIN | 6-10 | apples | 0.60
+grapes | place:GREEN_MOUNTAIN | 5-9 | vines | 0.40
+barley | place:GREEN_MOUNTAIN | 4-5 | barley | 0.40
+ripe barley | place:GREEN_MOUNTAIN | 6-7 | wheat | 0.40
