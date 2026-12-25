@@ -774,3 +774,40 @@ island PALMS | place:FORTALEZA, place:MACEIO, place:JOAO_PESSOA, place:CANCUN, p
 # trees on US avenues of the humid east and midwest
 island LAWN | place:DENVER, place:DETROIT, place:OKLAHOMA_CITY, place:DALLAS, place:HOUSTON
 island TREES | place:ATLANTA, place:CHARLOTTE, place:SACRAMENTO, place:FRESNO
+
+# EUROPE AND AFRICA: the motorways of data/places/99-motorways-1.txt (the A8 and Germany's lines stand above)
+motorway 3 | place:MW_DE_A7, place:MW_DE_A3, place:MW_DE_A9, place:MW_FR_A7, place:MW_FR_A1, place:MW_GB_M6, place:MW_NL_A4, place:MW_TR_O4, place:MW_DZ_EO, place:MW_EG_CAI, place:MW_NG_LAGIB, place:MW_KE_THIKA
+motorway 2 | place:MW_FR_A6, place:MW_FR_A10, place:MW_IT_A1, place:MW_IT_A22, place:MW_IT_A2, place:MW_ES_A2, place:MW_ES_A4, place:MW_ES_AP7, place:MW_PT_A2, place:MW_GB_M74, place:MW_BE_E411, place:MW_CH_A2, place:MW_AT_A10, place:MW_PL_A2, place:MW_CZ_D1, place:MW_HU_M1, place:MW_RO_A2, place:MW_HR_A1, place:MW_GR_A2, place:MW_SE_E4, place:MW_DK_E45, place:MW_TR_O21, place:MW_RU_M4, place:MW_RU_M11, place:MW_RU_M12, place:MW_BY_M1, place:MW_MA_A7, place:MW_ZA_N1, place:MW_ZA_N3, place:MW_ZA_N4, place:MW_CI_NORD
+barrier CONCRETE | ENGLAND, SCOTLAND, SWITZERLAND, AUSTRIA, GREECE, NIGERIA, KENYA
+barrier CABLE | SOUTH AFRICA
+# noise barriers: an honest share of each country's motorway length; none where nobody would build one (deserts, most of Africa)
+soundwall CONCRETE 10 | FRANCE
+soundwall METAL 10 | ITALY
+soundwall CONCRETE 4 | SPAIN
+soundwall TIMBER 3 | PORTUGAL
+soundwall TIMBER 20 | ENGLAND
+soundwall TIMBER 5 | SCOTLAND
+soundwall GLASS 30 | NETHERLANDS
+soundwall METAL 15 | BELGIUM
+soundwall TIMBER 25 | SWITZERLAND, AUSTRIA
+soundwall METAL 20 | POLAND
+soundwall CONCRETE 8 | CZECHIA, HUNGARY
+soundwall CONCRETE 2 | ROMANIA, TURKEY
+soundwall METAL 4 | CROATIA, GREECE
+soundwall GREEN 10 | SWEDEN, DENMARK
+soundwall METAL 6 | RUSSIA
+soundwall METAL 2 | BELARUS
+# bridges that carry other roads over them
+overpass ARCH 1600 | FRANCE
+overpass BEAM 2200 | ITALY, SPAIN, PORTUGAL
+overpass BEAM 1400 | ENGLAND, SCOTLAND
+overpass GIRDER 900 | NETHERLANDS
+overpass BEAM 1100 | BELGIUM
+overpass FRAME 1700 | SWITZERLAND, AUSTRIA
+overpass BEAM 1600 | POLAND, CZECHIA, HUNGARY
+overpass BEAM 2600 | ROMANIA, CROATIA, GREECE, TURKEY
+overpass ARCH 2000 | SWEDEN, DENMARK
+overpass GIRDER 3000 | RUSSIA, BELARUS
+overpass BEAM 2800 | MOROCCO, ALGERIA, EGYPT
+overpass BEAM 2500 | SOUTH AFRICA, IVORY COAST
+overpass GIRDER 2000 | NIGERIA, KENYA

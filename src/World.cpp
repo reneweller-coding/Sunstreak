@@ -128,7 +128,10 @@ bool greenSigns( const char *country )
 {
     static const char *const green[] = { "USA",     "CANADA", "MEXICO", "JAPAN",     "CHINA",       "SOUTH KOREA",
                                          "ITALY",   "SWITZERLAND",     "SWEDEN",    "FINLAND",     "GREECE",
-                                         "TURKEY",  "AUSTRALIA",       "NEW ZEALAND" };
+                                         "TURKEY",  "AUSTRALIA",       "NEW ZEALAND", "DENMARK", "CROATIA",
+                                         "SLOVENIA", "SERBIA",         "BULGARIA",  "ROMANIA",     "CZECHIA",
+                                         "SLOVAKIA", "RUSSIA",         "UKRAINE",   "TAIWAN",      "MALAYSIA",
+                                         "PHILIPPINES", "VIETNAM",     "BRAZIL",    "COLOMBIA" };
     return country && std::any_of( std::begin( green ), std::end( green ),
                                    [country]( const char *name ) { return std::strcmp( name, country ) == 0; } );
 }
