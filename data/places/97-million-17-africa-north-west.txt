@@ -151,7 +151,7 @@ place PORT_HARCOURT | PORT HARCOURT | NIGERIA | MORNING | RIVERS
     pollution 70
     sea 0 1 -2
     fresh
-    water 56603E 0.6
+    water 5C6E6A 0.6
     silt 0.5
     land 4E8038 45742F 5E8A40
     verge 8A6A48
