@@ -1,0 +1,54 @@
+# Houses for cities and lands that wore the same colours as another one of their country (package 125).
+
+shape CC_LA_MANCHA_HOUSE
+    # A house of La Mancha: whitewash above a deep indigo dado, small barred windows with indigo frames, a great
+    # arched wagon door and a low roof of curved clay tiles.
+    box 0 3.4 0 4 3.4 4.5 A
+    box 4.03 0.9 0 0.04 0.9 4.5 24489A
+    casements 4 2.3 -4.2 0 1 3.0 1.2 1 1 0.9 1.2 24489A lit 0.3
+    casements 4 2.3 1.2 0 1 3.0 1.2 1 1 0.9 1.2 24489A lit 0.3
+    casements 4 4.6 -4.2 0 1 8.4 1.4 3 1 0.9 1.1 24489A lit 0.3 bar
+    box 4.08 1.5 0 0.04 1.5 1.1 24489A
+    box 4.12 1.35 0 0.03 1.35 0.85 6A4228
+    quad 4.6 6.7 4.6 4.6 6.7 -4.6 0 9.0 -4.6 0 9.0 4.6 B
+    quad 0 9.0 -4.6 -4.6 6.7 -4.6 -4.6 6.7 4.6 0 9.0 4.6 B:0.85
+    tri -4 6.7 -4.5 0 9.0 -4.5 4 6.7 -4.5 A:0.92
+    tri -4 6.7 4.5 4 6.7 4.5 0 9.0 4.5 A:0.92
+    box -1.6 9.1 -2.6 0.35 0.7 0.35 A
+    box -1.6 9.85 -2.6 0.45 0.07 0.45 B
+    casements -4 1 4.5 0 -1 9 5.0 2 2 0.8 1.0 24489A lit 0.3
+
+shape CC_LANZAROTE_HOUSE
+    # A house of Lanzarote: a low white cube with green doors and shutters on a foot of black lava stone, a flat white
+    # roof with a raised rim and a little domed chimney.
+    box 0 3.1 0 4 3.1 4.5 A
+    box 4.03 0.35 0 0.05 0.35 4.5 302C2A
+    casements 4 1.0 -4.0 0 1 3.0 1.6 1 1 1.0 1.4 1E6A42 lit 0.3 shutters 1E6A42
+    casements 4 1.0 1.0 0 1 3.0 1.6 1 1 1.0 1.4 1E6A42 lit 0.3 shutters 1E6A42
+    box 4.06 1.35 0 0.03 1.35 0.7 1E6A42
+    casements 4 3.9 -3.6 0 1 7.2 1.4 2 1 0.9 1.1 1E6A42 lit 0.3 shutters 1E6A42
+    box 0 6.35 0 4.12 0.15 4.62 B
+    box 0 6.65 -4.5 4.1 0.2 0.12 A
+    box 0 6.65 4.5 4.1 0.2 0.12 A
+    box -1.8 7.3 -2.2 1.6 0.85 1.7 A
+    box -1.8 8.25 -2.2 1.72 0.1 1.82 B
+    box 1.8 7.1 2.6 0.35 0.65 0.35 A
+    dome 1.8 7.75 2.6 0.45 0.4 B
+    casements -4 1 4.5 0 -1 9 4.4 2 2 0.8 1.0 1E6A42 lit 0.3
+
+shape CC_MURCIA_HOUSE
+    # A town house of Murcia: plaster in ochre or terracotta, tall windows with white frames and iron balconies, a
+    # white cornice under a tiled eave.
+    box 0 4.8 0 4 4.8 4.5 A
+    box 4.03 0.5 0 0.04 0.5 4.5 B8A890
+    casements 4 4.3 -3.9 0 1 7.8 2.0 3 1 1.0 1.7 F4F0E6 lit 0.3 bar
+    casements 4 7.1 -3.9 0 1 7.8 1.6 3 1 1.0 1.3 F4F0E6 lit 0.3 bar
+    box 4.2 4.25 0 0.22 0.08 4.0 E8E2D4
+    railing 4.4 4.33 -4.0 0 1 8.0 0.95 26282A 16
+    box 4.06 3.75 0 0.08 0.14 4.5 F4F0E6
+    box 4.1 9.35 0 0.14 0.22 4.55 F4F0E6
+    quad 4.7 9.55 4.6 4.7 9.55 -4.6 0 11.4 -4.6 0 11.4 4.6 B
+    quad 0 11.4 -4.6 -4.6 9.55 -4.6 -4.6 9.55 4.6 0 11.4 4.6 B:0.85
+    tri -4 9.55 -4.5 0 11.4 -4.5 4 9.55 -4.5 A:0.92
+    tri -4 9.55 4.5 4 9.55 4.5 0 11.4 4.5 A:0.92
+    casements -4 1 4.5 0 -1 9 7.6 2 3 0.8 1.1 F4F0E6 lit 0.3
