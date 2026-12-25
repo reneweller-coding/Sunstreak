@@ -141,7 +141,10 @@ shepherd | country:MONGOLIA, country:KAZAKHSTAN, country:KYRGYZSTAN, country:IRA
 shepherd | fleet:AFRICA, country:OMAN, country:YEMEN, country:JORDAN | field | any | 0.06 | animal=goat
 shepherd | country:SWITZERLAND, country:AUSTRIA, country:INDIA, country:ARGENTINA, country:URUGUAY, country:BRAZIL, country:COLOMBIA, -place:CATAMARCA, -place:HUMAHUACA | field | warm | 0.07 | animal=cow
 shepherd | country:EGYPT, country:SAUDI ARABIA, country:UAE, country:OMAN, country:TUNISIA, country:MAURITANIA, country:NIGER, country:SUDAN, country:LIBYA, country:QATAR | field | any | 0.08 | animal=camel
-shepherd | country:PERU, country:BOLIVIA, country:ECUADOR, country:CHILE, place:CATAMARCA, place:HUMAHUACA | field | any | 0.10 | animal=llama
+shepherd | country:PERU, country:BOLIVIA, country:ECUADOR, country:CHILE, place:CATAMARCA, place:HUMAHUACA | field | any | 0.10 | animal=llama | above=2400
+shepherd | country:CHILE, -place:EASTER_ISLAND, -place:ATACAMA, -place:TARAPACA | field | any | 0.06 | animal=sheep | below=2400
+shepherd | country:PERU, -place:MANU, -place:PERUVIAN_AMAZON, -place:KUELAP, -place:NAZCA, -place:HUACACHINA | field | any | 0.05 | animal=goat | below=2400
+shepherd | country:BOLIVIA, country:ECUADOR, -place:YASUNI, -place:MADIDI, -place:ORIENTE, -place:GALAPAGOS | field | any | 0.06 | animal=cow | below=2400
 shepherd | country:NEPAL, country:BHUTAN, country:MONGOLIA | field | any | 0.08 | animal=yak
 shepherd | country:MONGOLIA, country:KAZAKHSTAN, country:KYRGYZSTAN | field | warm | 0.05 | animal=horse
 cane_cutting | country:CUBA, country:BRAZIL, country:DOMINICAN REPUBLIC, country:INDIA, country:THAILAND, country:PHILIPPINES, country:JAMAICA | field | any | 0.06 | wet | below=1200

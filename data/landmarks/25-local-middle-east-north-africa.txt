@@ -33,7 +33,7 @@ shape PERSIAN_DOVECOTE
     box 3.95 0.8 0 0.1 0.8 0.4 3A2A1A
 
 shape ICE_HOUSE
-    home region:IRAN/YAZD, country:IRAN, -place:GILAN, -place:GILAN_HILLS, -place:GOLESTAN, -place:URAMAN, -place:ZAGROS | 0.002 12 90 | country
+    home region:IRAN/YAZD, place:LUT_DESERT, place:QOM, place:ISFAHAN, place:PERSEPOLIS | 0.002 12 90 | country
     # A yakhchal: a great cone of mud brick over a deep pit, where winter ice was kept through the summer.
     cyl 0 0 0 6 6 1.5 14 C8A878
     spire 0 1.5 0 5.6 9 14 C8A878
