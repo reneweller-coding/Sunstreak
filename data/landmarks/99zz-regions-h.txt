@@ -1,0 +1,614 @@
+# Regions of the Maghreb (package H): village houses, one landmark each and what stands at the roadside.
+# Houses face the road with +x. Placed by data/architecture.txt ("Regions H") and data/places/96-regions-h-*.txt.
+
+# ---- Rif ----------------------------------------------------------------------------------------------------------
+shape RG_RIF_HOUSE
+    # A Jbala house: thick whitewashed walls with a blue-washed foot, a two-pitched tin roof painted red or green.
+    box 0 0.02 0 2.9 0.02 4.3 A09474
+    box 0 1.35 0 2.2 1.35 3.8 F0EEE6
+    box 0 0.45 0 2.23 0.45 3.83 A
+    gable 0 2.7 0 2.3 3.9 1.3 0.35 B F0EEE6
+    box 2.25 0.95 -0.4 0.02 0.95 0.45 2A5A9A
+    casements 2.23 1.3 -3.3 0 1 2 1 1 1 0.7 0.7 3A6AA8 lit 0.3
+    casements 2.23 1.3 1.2 0 1 2.2 1 1 1 0.7 0.7 3A6AA8 lit 0.3
+
+shape RG_RIF_STEPPED
+    # A house on the slope: two whitewashed blocks of unlike height under tin roofs, a little yard wall.
+    box 0 0.02 0 2.9 0.02 4.6 A09474
+    box -0.3 2.1 -1.8 2 2.1 2.2 F0EEE6
+    gable -0.3 4.2 -1.8 2.1 2.3 1.1 0.3 B F0EEE6
+    box 0 1.3 2.2 2.2 1.3 1.8 E8E6DC
+    gable 0 2.6 2.2 2.3 1.9 0.9 0.25 B:0.85 E8E6DC
+    box 1.72 0.95 -1.8 0.02 0.95 0.45 2A5A9A
+    box 2.22 0.9 2.2 0.02 0.9 0.42 2A5A9A
+    casements 1.71 2.4 -3.6 0 1 3.6 1.1 2 1 0.7 0.8 3A6AA8 lit 0.3
+    box 2.7 0.55 -2.2 0.18 0.55 2.3 D8D4C8
+
+shape RG_RIF_SPRING
+    # The village spring: a whitewashed wall with tiled arches and a trough, women of the Jbala filling their jars.
+    box -1 -1.4 0 4 1.5 7 8A8270
+    box -2 1.6 0 0.5 1.6 5 F0EEE6
+    hip -2 3.2 0 0.7 5.2 0.8 0.15 A85A38
+    repeat 3 0 0 3
+    box -1.48 1.1 -3 0.04 0.8 0.8 2A6A9A
+    repeat 3 0 0 3
+    dome -1.48 1.9 -3 0.05 0.9 2A6A9A
+    repeat 3 0 0 3
+    tube -1.5 1.2 -3 -0.9 1.1 -3 0.06 4 8A6A3A
+    box -0.7 0.4 0 0.6 0.4 4.6 D8D4C8
+    box -0.7 0.81 0 0.45 0.02 4.4 4A8A9A water
+    blob -3.5 4 -6.5 2.4 2.4 2.4 5E7A40 0.6
+    blob -3.5 3.4 6.5 2 2 2 6A8448 0.6
+    person 0.5 0 -2.4 180 bend woman top shirt E8E4D8 bottom wrap C8322A hat straw D8B060 apron F0ECE4
+    person 0.9 0 1.6 200 stand woman top shirt F0ECE4 bottom wrap A82A2A hat straw D8B060 carry jar
+
+shape RG_JBALA_SELLER
+    home place:RIF | 0.004 2 7 | stand
+    # A woman of the Jbala in her striped wrap and straw hat with woollen pompoms, selling cheese and figs.
+    box 0 0.35 0 0.45 0.35 0.9 8A6A48
+    repeat 3 0 0 0.42
+    cyl 0 0.7 -0.6 0.15 0.15 0.08 8 F4F0E0
+    cyl 0 0.7 0.65 0.18 0.24 0.18 8 A88448
+    blob 0 0.9 0.65 0.2 0.08 0.2 4A2A4A 0.7 plain
+    person -0.75 0 0.1 0 sit woman seat 0.35 top shirt F0ECE4 bottom wrap C8322A hat straw D8B060 apron F4F0E8
+    blob -0.75 1.5 0.02 0.09 0.09 0.09 C8202A 0 plain
+
+shape RG_RIF_MULE
+    home place:RIF | 0.005 3 18 | country
+    # A mule with two full panniers coming down the path beside its owner.
+    animal mule 0 0 0 90 walk
+    mirrorx
+    box 0.42 0.95 -0.1 0.18 0.25 0.35 A88448
+    box 0 1.3 -0.1 0.35 0.05 0.3 C8322A
+    person 0.3 0 1.6 -90 walk man full robe 7A5A3A hat straw D8B060
+
+# ---- Draa Valley --------------------------------------------------------------------------------------------------
+shape RG_KSAR_HOUSE
+    # A house of rammed earth in a Draa village: high blind walls, a corner tower with a band of carved brick on top.
+    box 0 2.2 0 2.6 2.2 3.8 A
+    box 0 4.5 0 2.7 0.12 3.9 A:0.8
+    box 0 3.3 -2.7 2.65 3.3 1.15 A:0.95
+    merlons 2.65 6.6 -3.85 2.65 6.6 -1.55 0.22 A
+    box 2.66 5.6 -2.7 0.02 0.35 0.9 A:0.65
+    box 2.62 1.1 0.6 0.02 1.1 0.55 4A2E1A
+    casements 2.6 2.7 -0.8 0 1 4.2 0.9 3 1 0.45 0.6 3A2414 lit 0.3
+    casements 2.66 3.8 -3.6 0 1 1.8 0.8 2 1 0.35 0.55 3A2414 lit 0.2
+
+shape RG_KSAR_LOW
+    # A low flat house of earth, the roof timbers showing, a yard wall beside it.
+    box 0 1.5 -0.8 2.3 1.5 3 A
+    box 0 3.1 -0.8 2.4 0.12 3.1 A:0.8
+    repeat 6 0 0 1
+    tube 2.2 2.7 -3.3 2.4 2.7 -3.3 0.08 4 6A4A2A
+    box 2.32 1 -0.8 0.02 1 0.45 4A2E1A
+    box 2.1 1 3.4 0.22 1 1.2 A:0.9
+
+shape RG_DRAA_KASBAH
+    # A kasbah above the palms: four tapering corner towers with stepped crowns round a high house of rammed earth.
+    box 0 -1.4 0 9 1.6 9 A8804E
+    box 0 4.5 0 6 4.5 6 B8865A
+    mirror
+    mirrorx
+    tbox 6 0 6 2.4 2.4 6 13 6 1.9 1.9 C09060
+    mirror
+    mirrorx
+    box 6 13.2 6 2.05 0.2 2.05 8A5E3A
+    mirror
+    mirrorx
+    merlons 4.1 13.4 7.9 7.9 13.4 7.9 0.4 B8865A
+    mirror
+    mirrorx
+    merlons 7.9 13.4 4.1 7.9 13.4 7.9 0.4 B8865A
+    merlons 6 9 -4 6 9 4 0.4 B8865A
+    box 6.02 1.7 0 0.04 1.7 1.2 3A2414
+    dome 6.03 3.4 0 0.05 1.2 3A2414
+    casements 6 4.6 -3.6 0 1 7.2 1.4 4 1 0.6 0.9 3A2414 lit 0.35 head F0E0C0
+    casements 6 6.8 -3.6 0 1 7.2 1.4 5 1 0.4 0.7 3A2414 lit 0.3
+    repeat 4 0 0 1.6
+    box 6.03 8.2 -2.4 0.02 0.3 0.45 7A4E2E
+
+shape RG_DATE_STALL
+    home place:DRAA_VALLEY, place:FEZZAN, place:CHOTT_EL_DJERID | 0.0035 2 6 | stand autumn winter
+    # Dates for sale: boxes and whole bunches under a shade of palm fronds.
+    box 0 0.7 0 0.45 0.04 1.4 8A6A48
+    mirror
+    mirrorx
+    tube 0.35 0 1.25 0.35 0.7 1.25 0.05 4 6A4A30
+    repeat 4 0 0 0.6
+    box 0 0.82 -0.9 0.3 0.09 0.25 B89868
+    repeat 4 0 0 0.6
+    blob 0 0.93 -0.9 0.27 0.08 0.22 7A3A14 0.7 plain
+    mirror
+    tube -0.8 0 1.6 -0.8 2.2 1.6 0.05 4 6A4A30
+    box -0.3 2.25 0 1.1 0.07 1.9 A89448
+    blob -0.2 1.8 1.3 0.18 0.35 0.18 A85A18 0.8 plain
+    person -0.8 0 -0.2 0 stand man full robe 2A5A9A hat turban F0E8D8
+
+shape RG_PALM_GARDEN_WALL
+    home place:DRAA_VALLEY, place:FEZZAN | 0.012 5 45 | country
+    # The mud wall round a garden plot under the palms, a plank door in it, a woman with fodder on her back.
+    box 0 0.8 -2 0.25 0.8 3 B89060
+    box 0 1.65 -2 0.3 0.08 3.05 A07A4C
+    box 0 0.8 3 0.25 0.8 1.2 B89060
+    box 0 0.7 1.4 0.06 0.7 0.4 6A4A2A
+    person 1 0 2.4 -90 walk woman full longdress 1E1A2A hat scarf 1E1A2A carry bundle
+
+# ---- Middle Atlas -------------------------------------------------------------------------------------------------
+shape RG_IFRANE_CHALET
+    # An Ifrane house: cream walls on a fieldstone foot under a very steep red tile roof with a chimney.
+    box 0 0.02 0 3.2 0.02 4.6 8A8478
+    box 0 0.55 0 2.6 0.55 3.9 8A8070
+    box 0 2.05 0 2.55 0.95 3.85 A
+    gable 0 3 0 2.75 4 3.1 0.4 B A
+    box -0.8 5.4 -2 0.3 0.9 0.35 8A8070
+    box 2.57 1.55 0 0.02 1 0.5 5A3420
+    casements 2.56 1.4 -3.4 0 1 2.4 1.4 2 1 0.6 0.9 F4F0E4 lit 0.4 shutters 7A3A24
+    casements 2.56 1.4 1 0 1 2.4 1.4 2 1 0.6 0.9 F4F0E4 lit 0.4 shutters 7A3A24
+
+shape RG_ATLAS_FARM
+    # A mountain farm of grey stone, long and low under a pitched sheet roof, hay stacked on one end.
+    box 0 0.02 0 3 0.02 5 8A8070
+    box 0 1.2 -0.8 2.2 1.2 3.4 8A8478
+    gable 0 2.4 -0.8 2.3 3.5 1.5 0.3 B 8A8478
+    box 0 1.1 3.7 1.6 1.1 1.1 7A7468
+    box 0 2.5 3.7 1.5 0.3 1 C8AA5C
+    box 2.22 0.95 -1.4 0.02 0.95 0.45 4A6A8A
+    casements 2.2 1.1 0 0 1 2.2 0.9 1 1 0.6 0.6 4A6A8A lit 0.3
+
+shape RG_GREAT_CEDAR
+    # A very old Atlas cedar standing alone, its flat tiers of dark needles, macaques on the ground and a branch.
+    cyl 0 -3 0 1.6 0.7 24 9 6A5A4A
+    tube 0 8 0 6 9 1 0.4 5 6A5A4A
+    tube 0 12 0 -5 13.5 -2 0.35 5 6A5A4A
+    blob 4 9.6 1 5 1 4 2A4A34 0.5 leafy
+    blob -4 13.8 -2 5 1.1 4.6 2E5238 0.5 leafy
+    blob 1 17 1.5 6 1.2 6 284832 0.5 leafy
+    blob -1 20.5 -0.5 4.4 1.2 4.4 30563A 0.5 leafy
+    blob 0 23.5 0 3 1.4 3 345C3E 0.5 leafy
+    animal macaque 2.6 0 2 0 sit
+    animal macaque 3.4 0 -1.4 40 walk
+    animal macaque 5 9.4 1 0 sit scale 0.9
+    person 7 0 3.5 200 stand man top jacket 2A4A6A carry camera
+
+shape RG_MACAQUES
+    home place:MIDDLE_ATLAS | 0.004 1 10 | country
+    # A few Barbary macaques by the roadside, one with a young one.
+    animal macaque 0 0 0 0 sit
+    animal macaque 0.3 0 0.5 30 sit scale 0.5
+    animal macaque 1.2 0 -1.4 70 walk
+    animal macaque -0.8 0 1.8 -40 sit
+
+shape RG_ATLAS_SHEPHERD
+    home place:MIDDLE_ATLAS | 0.005 10 60 | country
+    # A shepherd in a brown hooded cloak with his flock on the thin grass.
+    animal whitesheep 0 0 0 30 graze
+    animal whitesheep 1.6 0 1.4 100 graze
+    animal whitesheep -1.4 0 2 200 stand
+    animal sheep 0.6 0 -1.8 -60 graze
+    animal whitesheep -2 0 -0.8 150 graze
+    person 2.8 0 -0.6 160 stand man full robe 5A4230 hat beanie 7A6A4A carry stick
+
+shape RG_CEDAR_LOGS
+    home place:MIDDLE_ATLAS | 0.004 4 24 | country
+    # Split firewood and short logs stacked against the winter.
+    repeat 8 0 0 0.3
+    tube -0.6 0.16 -1.1 0.6 0.16 -1.1 0.15 6 8A6444
+    repeat 7 0 0 0.3
+    tube -0.6 0.42 -0.95 0.6 0.42 -0.95 0.15 6 9A7450
+    repeat 6 0 0 0.3
+    tube -0.6 0.68 -0.8 0.6 0.68 -0.8 0.15 6 7A5438
+
+# ---- Souss Valley -------------------------------------------------------------------------------------------------
+shape RG_SOUSS_HOUSE
+    # A farmhouse of the Souss: plain ochre-pink walls round a court, flat roof with a low crenel at the corners.
+    box 0 0.02 0 2.9 0.02 4.4 AE8A60
+    box 0 1.6 0 2.6 1.6 4 A
+    box 0 3.3 0 2.66 0.1 4.06 A:0.8
+    mirror
+    mirrorx
+    box 2.4 3.65 3.8 0.25 0.25 0.25 A
+    box 2.62 1.1 0 0.02 1.1 0.6 2A6A5A
+    casements 2.6 1.5 -3.4 0 1 2.2 1.2 1 1 0.6 0.8 F0E8D8 lit 0.3
+    casements 2.6 1.5 1.2 0 1 2.2 1.2 1 1 0.6 0.8 F0E8D8 lit 0.3
+
+shape RG_TAROUDANT_WALL
+    # A stretch of the great ochre town walls with square bastions and stepped crenels.
+    box -1 -1.4 0 2 1.5 24 A8743E
+    box -1 3.4 0 1 3.4 22 B87A48
+    merlons 0 6.8 -22 0 6.8 22 0.55 B87A48
+    repeat 3 0 0 18
+    box -0.4 4.4 -18 2.2 4.4 2.6 C08450
+    repeat 3 0 0 18
+    merlons 1.8 8.8 -20.6 1.8 8.8 -15.4 0.5 C08450
+    box 0.02 1.6 9 0.04 1.6 1.4 3A2414
+    dome 0.03 3.2 9 0.05 1.4 3A2414
+
+shape RG_ARGAN_TREE
+    home place:SOUSS | 0.035 6 90 | country
+    # An argan: a short twisted trunk and a wide, dense, thorny crown.
+    tube 0 -0.3 0 0.3 1.3 0.2 0.3 6 5A4A38
+    tube 0.3 1.3 0.2 -0.8 2.5 -0.6 0.18 5 5A4A38
+    tube 0.3 1.3 0.2 1 2.6 0.8 0.18 5 5A4A38
+    blob -0.7 2.8 -0.6 1.9 1.2 1.9 556A34 0.6
+    blob 1 3 0.8 1.8 1.2 1.8 5E7438 0.6
+
+shape RG_ARGAN_GOATS
+    home place:SOUSS | 0.0035 5 24 | country
+    # Goats climbed up into an argan tree after its fruit.
+    tube 0 -0.3 0 0 1.4 0 0.34 6 5A4A38
+    tube 0 1.4 0 -1.2 2.4 -0.8 0.2 5 5A4A38
+    tube 0 1.4 0 1.2 2.6 0.9 0.2 5 5A4A38
+    blob -1.2 2.5 -0.8 1.5 0.8 1.5 556A34 0.6
+    blob 1.2 2.8 0.9 1.5 0.9 1.5 5E7438 0.6
+    animal goat 0.9 3.55 0.9 30 stand coat 1E1A18 scale 0.85
+    animal goat -1.1 3.2 -0.8 -70 stand coat D8D0C0 scale 0.85
+    animal goat 1.4 0 -1.2 160 rear coat 5A3A22
+    person 2.6 0 1.4 180 stand man full robe 8A9AB0 hat turban F0E8D8 carry stick
+
+shape RG_ARGAN_OIL_STALL
+    home place:SOUSS | 0.0035 2 6 | stand
+    # A women's cooperative stall: bottles of argan oil and jars of honey, one woman cracking the nuts between stones.
+    box 0 0.75 0 0.4 0.03 1.3 7A5A38
+    mirror
+    mirrorx
+    tube 0.3 0 1.15 0.3 0.75 1.15 0.04 4 6A4A30
+    repeat 6 0 0 0.24
+    cyl 0.1 0.78 -1.1 0.07 0.05 0.3 6 C88A18
+    repeat 4 0 0 0.26
+    cyl 0.05 0.78 0.4 0.11 0.11 0.18 8 8A4A10
+    box -1 0.03 -0.4 0.5 0.02 0.7 C8322A
+    blob -0.7 0.14 -0.4 0.2 0.12 0.2 8A6A3A 0.7 plain
+    person -1.1 0 -0.4 0 ground woman full longdress 1E3A5A hat scarf E8E4D8
+
+# ---- Kabylia ------------------------------------------------------------------------------------------------------
+shape RG_KABYLE_HOUSE
+    # An old Kabyle house of stone and earth under a two-pitched roof of round tiles, small openings.
+    box 0 0.02 0 2.7 0.02 4 8A7A5C
+    box 0 1.4 0 2.3 1.4 3.7 A
+    gable 0 2.8 0 2.4 3.8 1.2 0.3 B A
+    box 2.32 0.95 -0.6 0.02 0.95 0.45 2A5A7A
+    casements 2.3 1.5 1 0 1 2.4 0.8 2 1 0.45 0.55 2A5A7A lit 0.3
+    box 2.5 0.25 2.4 0.2 0.25 0.9 9A9078
+
+shape RG_KABYLE_NEW
+    # A newer family house of the village: three storeys of rendered concrete under a tile roof, balconies.
+    box 0 0.02 0 3 0.02 4.4 9A9080
+    box 0 4 0 2.6 4 4 A
+    hip 0 8 0 2.6 4 1.3 0.35 B
+    box 2.62 1.2 -2 0.02 1.2 1 6A4A34
+    casements 2.6 3.2 -3.6 0 1 7.2 1.3 3 2 0.9 1.2 5A5048 lit 0.4 shutters 4A7A5A
+    repeat 2 0 2.7 0
+    box 2.75 2.9 0 0.15 0.06 3.6 D8D4CC
+    repeat 2 0 2.7 0
+    railing 2.88 2.96 -3.6 0 1 7.2 0.9 3A3A40 16
+
+shape RG_KABYLE_VILLAGE
+    # A village on its ridge: tiled houses crowded along the crest, the slim minaret above, olives below.
+    blob 0 -4 0 16 14 30 7E8450 0.3 plain
+    repeat 6 0 -0.3 7
+    box 0 10.8 -17 2.6 1.6 3 E0D8C4
+    repeat 6 0 -0.3 7
+    gable 0 12.4 -17 2.7 3.1 1.1 0.2 A85A38 E0D8C4
+    repeat 4 0 0 8.5
+    box 5.5 8 -13 2.2 1.6 2.8 C8B494
+    repeat 4 0 0 8.5
+    gable 5.5 9.6 -13 2.3 2.9 1 0.2 B8663C C8B494
+    box -1 14 4 1.2 4.5 1.2 F0EADC
+    box -1 18.8 4 1.5 0.2 1.5 3A6A5A
+    spire -1 19 4 0.9 1.6 8 3A6A5A
+    repeat 6 0 0 8
+    blob 10.5 4.4 -20 1.9 1.6 1.9 6A7A4A 0.6
+
+shape RG_MAATKAS_POTTERY
+    home place:KABYLIA | 0.0035 2 6 | stand
+    # Kabyle pottery for sale: ochre jars painted with dark geometry, on a mat and a low shelf.
+    box 0 0.03 0 0.9 0.02 1.8 8A6A34
+    box -0.4 0.55 0 0.25 0.03 1.7 7A5A38
+    repeat 5 0 0 0.62
+    cyl 0.3 0.04 -1.3 0.14 0.24 0.3 8 C87848
+    repeat 5 0 0 0.62
+    cyl 0.3 0.34 -1.3 0.24 0.08 0.24 8 D89058
+    repeat 5 0 0 0.62
+    halo 0.3 0.34 -1.3 0.245 0.03 8 3A1E14
+    repeat 6 0 0 0.55
+    cyl -0.4 0.58 -1.4 0.1 0.16 0.26 8 E8D0A8
+    person -0.95 0 1 0 sit woman seat 0.35 full longdress E8E0D0 sash D83A2A hat scarf D8A030
+
+shape RG_OLIVE_NETS
+    home place:KABYLIA | 0.005 8 45 | country winter
+    # The olive harvest: nets spread under a tree, sacks, a family beating the branches down.
+    box 0 0.02 0 2.2 0.02 2.6 3A6A5A
+    cyl 0 0 0 0.3 0.2 1.8 6 5A4A38
+    blob 0 2.8 0 1.9 1.5 1.9 6A7A50 0.6
+    blob 1.4 0.3 2.6 0.35 0.4 0.35 D8D4C8 0.2 plain
+    person 1.4 0 -0.8 180 hold man top jacket 4A4A3A hat cap 3A3A40 hand 0.6 2.2 -0.4
+    person 1.2 0 1 200 crouch woman full longdress C8503A hat scarf E8C040
+
+# ---- Hoggar -------------------------------------------------------------------------------------------------------
+shape RG_HOGGAR_PLUGS
+    # Volcanic plugs: bundles of tall dark basalt columns standing out of their scree, the cores of old volcanoes.
+    spire 0 -4 0 30 16 11 7A5A44
+    spire -6 -4 -22 20 14 9 8A6248
+    repeat 3 0 0 5
+    cyl -1 4 -6 4.2 2.6 26 6 5A4238
+    cyl 3 4 -3 3.4 2.2 34 6 6A4A3C
+    cyl -4 4 1 3.6 2 39 6 544036
+    cyl 2 4 7 3 1.8 30 6 62483A
+    cyl -5 6 -22 4.4 2.4 20 6 6A4A3C
+    cyl -8 6 -25 3 1.6 27 6 5A4238
+    blob 12 0 10 4 3 4 6A4C3A 0.8 plain
+    blob 16 0 -8 5 3.5 5 7A5640 0.8 plain
+
+shape RG_HOGGAR_ZERIBA
+    # A round hut of reeds and matting inside a reed screen.
+    cyl 0 0 0 2.2 2 1.8 10 B8A060
+    spire 0 1.75 0 2.5 1.5 10 A89050
+    box 2.14 0.75 0 0.05 0.75 0.4 3A2A18
+    repeat 14 0 0 0.4
+    tube 3 0 -2.6 3 1.4 -2.6 0.09 4 9A8448
+
+shape RG_HOGGAR_HOUSE
+    # A small flat house of red-brown earth with a stepped parapet, as in the villages round Tamanrasset.
+    box 0 1.4 0 2.3 1.4 3.4 A
+    box 0 2.9 0 2.36 0.12 3.46 A:0.8
+    mirror
+    mirrorx
+    spire 2.1 3 3.2 0.3 0.7 4 A
+    box 2.32 1 0 0.02 1 0.45 4A6A8A
+    casements 2.3 1.4 1.2 0 1 2 0.8 1 1 0.55 0.6 E8D8C0 lit 0.3
+
+shape RG_TUAREG_REST
+    home place:HOGGAR | 0.004 8 50 | country
+    # Camels resting by an acacia's shade, men in indigo veils at their tea.
+    animal camel 0 0 -2 30 lie
+    animal camel -1.5 0 2.6 -40 stand coat E0CCA4
+    box 1.6 0.03 0.6 0.9 0.02 1.1 8A2A20
+    cyl 1.6 0.05 0.6 0.14 0.14 0.14 8 3A6A6A
+    person 2 0 -0.1 90 ground man full widerobe 1E2A6A hat turban 1A1E3A
+    person 1.4 0 1.5 -90 ground man full widerobe 3A5A9A hat turban E8E4D8
+
+# ---- Matmata ------------------------------------------------------------------------------------------------------
+shape RG_MATMATA_HOUCH
+    # A hill hollowed from above: the pale earth mound round a court, whitewashed arched doors in its walls, the
+    # entrance open towards the road.
+    box 0 0.03 0 3.4 0.02 3.4 D0B488
+    box -3.8 1.5 0 1 1.5 4.6 A
+    mirror
+    box -0.4 1.5 3.9 2.6 1.5 0.9 A
+    mirror
+    tbox 3.4 0 3 1.2 1.6 3 2.4 3.2 0.7 1.2 A:0.92
+    tbox -4.9 0 0 1.2 4.6 -4.2 2.6 0 0.3 4.6 A:0.9
+    mirror
+    tbox -0.4 0 5.2 2.8 0.9 -0.4 2.6 4.6 2.8 0.3 A:0.9
+    repeat 3 0 0 2.4
+    box -2.78 0.8 -2.4 0.03 0.8 0.55 F4F0E6
+    repeat 3 0 0 2.4
+    box -2.74 0.65 -2.4 0.02 0.65 0.32 2A5A9A
+    repeat 3 0 0 2.4
+    dome -2.77 1.6 -2.4 0.04 0.55 F4F0E6
+    cyl -1 0 1.6 0.3 0.22 0.6 8 A8603C
+
+shape RG_MATMATA_DOOR
+    # A whitewashed doorway cut into a slope, a yard wall beside it and jars.
+    tbox -2.2 0 0 2.6 4.4 -3.6 3.4 0 0.5 3.4 A
+    box 0.3 1.3 0 0.25 1.3 1.1 F4F0E6
+    dome 0.3 2.6 0 0.25 1.1 F4F0E6
+    box 0.57 0.95 0 0.02 0.95 0.55 2A5A9A
+    box 0.9 0.5 2.8 0.2 0.5 1.4 A:0.9
+    cyl 0.6 0 -1.9 0.3 0.45 0.5 8 A8603C
+    cyl 0.6 0.5 -1.9 0.45 0.2 0.35 8 A8603C
+
+shape RG_MATMATA_GREAT
+    # A great hollowed hill with a round court two storeys deep: rows of whitewashed doors, ledges and steps.
+    cyl 0 -0.2 0 7.5 7.5 0.25 14 C8AC80
+    ring 11 10 33
+    tbox 0 0 0 2.4 3 -0.8 6 0 0.8 2.7 C4A274
+    ring 7 7.5 70
+    box 0.05 1 0 0.06 1 0.6 F4F0E6
+    ring 7 7.46 70
+    box 0 0.85 0 0.04 0.85 0.35 2A5A9A
+    ring 5 7.9 95
+    box 0.05 3.8 0 0.06 0.7 0.45 F4F0E6
+    ring 5 7.86 95
+    box 0 3.7 0 0.04 0.5 0.25 4A3424
+    repeat 6 0.45 0.45 0
+    box 4.6 0.22 -5.6 0.25 0.22 0.6 D8C098
+    person 2 0 1 0 walk woman full longdress A82A3A hat scarf E8E0D0 carry jar
+
+shape RG_OLIVE_JARS
+    home place:MATMATA | 0.003 2 7 | stand
+    # Olive oil and herbs before a doorway: jars, bottles and a woven mat.
+    box 0 0.03 0 0.8 0.02 1.3 B89050
+    repeat 3 0 0 0.65
+    cyl 0 0.04 -0.7 0.18 0.28 0.3 8 B86838
+    repeat 3 0 0 0.65
+    cyl 0 0.34 -0.7 0.28 0.1 0.28 8 C87848
+    repeat 6 0 0 0.2
+    cyl 0.55 0.04 -0.5 0.06 0.05 0.3 6 9AA030
+    person -0.7 0 0.4 0 sit woman seat 0.35 full longdress 8A2A3A hat scarf E8E0D0
+
+# ---- Cap Bon ------------------------------------------------------------------------------------------------------
+shape RG_CAPBON_HOUSE
+    # A whitewashed cube with blue door and grilles, a low white dome on the roof.
+    box 0 0.02 0 2.8 0.02 4.2 C8BC9C
+    box 0 1.7 0 2.5 1.7 3.9 F2F0E8
+    box 0 3.5 0 2.56 0.12 3.96 E8E4DA
+    dome -0.5 3.6 -1.8 1.3 1 F4F2EA
+    box 2.52 1.2 0.4 0.02 1.2 0.6 2A62A8
+    dome 2.52 2.4 0.4 0.03 0.6 2A62A8
+    casements 2.5 1.2 -3.4 0 1 2.6 1.3 1 1 0.9 1.1 2A62A8 lit 0.35
+    casements 2.5 1.2 1.8 0 1 1.8 1.3 1 1 0.8 1.1 2A62A8 lit 0.35
+
+shape RG_CAPBON_FARM
+    # A long white farmhouse with a flat roof and a shaded porch on two arches.
+    box 0 0.02 0 3 0.02 5 C8BC9C
+    box -0.4 1.5 0 2.2 1.5 4.6 F0EDE4
+    box -0.4 3.1 0 2.26 0.12 4.66 E4E0D4
+    repeat 3 0 0 2
+    box 2.6 1.1 -2 0.18 1.1 0.18 F0EDE4
+    box 2.5 2.35 0 0.45 0.15 2.3 F0EDE4
+    box 1.82 1 0 0.02 1 0.5 2A62A8
+    casements 1.8 1.2 -4.2 0 1 1.8 1 1 1 0.7 0.9 2A62A8 lit 0.3
+    casements 1.8 1.2 2.4 0 1 1.8 1 1 1 0.7 0.9 2A62A8 lit 0.3
+
+shape RG_KELIBIA_FORT
+    # A sand-coloured fort on a rock above the coast: long walls, square and round towers.
+    blob 0 -3 0 16 11 22 9A8A5A 0.35 plain
+    box 0 9.5 0 7 3 13 C8A868
+    merlons 7 12.5 -13 7 12.5 13 0.6 C8A868
+    merlons -7 12.5 -13 -7 12.5 13 0.6 C8A868
+    mirror
+    box 6.5 11 13 2.6 4.6 2.6 D0B070
+    mirror
+    merlons 9.1 15.6 10.4 9.1 15.6 15.6 0.5 D0B070
+    cyl -6.5 6 -13 3 2.8 10 10 BCA060
+    cyl -6.5 6 13 3 2.8 10 10 BCA060
+    box 7.02 8.2 0 0.04 1.6 1.2 3A2A18
+    casements 7 9.8 -8 0 1 16 1.2 4 1 0.4 0.7 3A2A18 lit 0.2
+
+shape RG_NABEUL_POTTERY
+    home place:CAP_BON | 0.0035 2 6 | stand
+    # Nabeul pottery: glazed plates and jars in blue, yellow and green on a stepped stand.
+    box -0.3 0.4 0 0.25 0.4 1.6 F0EDE4
+    box 0.2 0.2 0 0.25 0.2 1.6 F0EDE4
+    repeat 4 0 0 0.75
+    cyl 0.2 0.4 -1.1 0.24 0.3 0.1 10 2A62A8
+    repeat 4 0 0 0.75
+    cyl -0.3 0.8 -1.1 0.12 0.2 0.3 8 E8B830
+    repeat 3 0 0 0.75
+    cyl -0.3 0.8 -0.72 0.17 0.08 0.45 8 2A8A5A
+    repeat 3 0 0 0.75
+    cyl 0.55 0.03 -0.75 0.2 0.26 0.4 8 F4F0E4
+    person -0.9 0 1.2 0 stand man top shirt E8E4D8 hat fez C8201E
+
+shape RG_PEPPER_STRINGS
+    home place:CAP_BON | 0.004 4 24 | country summer autumn
+    # Strings of red peppers hung to dry for harissa against a frame.
+    mirror
+    tube 0 0 2.6 0 2.2 2.6 0.06 4 6A4A30
+    tube 0 2.15 -2.7 0 2.15 2.7 0.05 4 6A4A30
+    repeat 11 0 0 0.46
+    tube 0 2.1 -2.3 0 0.9 -2.3 0.1 5 B8201A
+    repeat 5 0 0 1.1
+    tube 0.1 2.1 -2 0.1 1.4 -2 0.1 5 8A1810
+    box 1.2 0.03 0 0.8 0.02 1.6 C8322A
+    person 1.4 0 1.6 180 sit woman seat 0.35 full longdress F0ECE4 hat scarf 2A62A8
+
+shape RG_CITRUS_CRATES
+    home place:CAP_BON, place:SOUSS | 0.004 3 20 | country winter spring
+    # Oranges and lemons picked into crates at the orchard's edge.
+    repeat 4 0 0 0.75
+    box 0 0.2 -1.1 0.35 0.2 0.32 8A6A40
+    repeat 4 0 0 0.75
+    blob 0 0.44 -1.1 0.33 0.13 0.3 E8881A 0.8 plain
+    repeat 3 0 0 0.75
+    box 0.05 0.65 -0.7 0.33 0.18 0.3 8A6A40
+    repeat 3 0 0 0.75
+    blob 0.05 0.87 -0.7 0.31 0.12 0.28 E8C81A 0.8 plain
+    person 1 0 1.8 200 bend man top shirt 4A6A4A hat straw D8C080
+
+# ---- Chott el Djerid ----------------------------------------------------------------------------------------------
+shape RG_DJERID_HOUSE
+    # A Tozeur house of small yellow bricks, some set forward to make diamonds and bands.
+    box 0 0.02 0 2.6 0.02 4 C0A070
+    box 0 1.8 0 2.4 1.8 3.8 A
+    box 0 3.7 0 2.46 0.12 3.86 A:0.8
+    repeat 7 0 0 1.15
+    tri 2.42 3.1 -3.9 2.42 3.45 -3.45 2.42 3.1 -3 A:0.6
+    repeat 7 0 0 1.15
+    tri 2.42 2.6 -3 2.42 2.95 -3.45 2.42 2.6 -3.9 A:1.0
+    box 2.42 3 0 0.02 0.06 3.8 A:0.65
+    box 2.42 1.1 0 0.02 1.1 0.55 5A3A20
+    dome 2.42 2.2 0 0.03 0.55 5A3A20
+    casements 2.4 1.3 -3.2 0 1 2 1 1 1 0.6 0.8 3A6A5A lit 0.3
+    casements 2.4 1.3 1.2 0 1 2 1 1 1 0.6 0.8 3A6A5A lit 0.3
+
+shape RG_DJERID_TOWER
+    # A square brick gate tower of the Djerid, panel over panel of raised patterns.
+    box 0 -1.4 0 4.6 1.5 4.6 B08850
+    box 0 6 0 3 6 3 C89C58
+    merlons 3 12 -3 3 12 3 0.45 C89C58
+    merlons -3 12 -3 -3 12 3 0.45 C89C58
+    box 3.02 1.8 0 0.05 1.8 1.1 4A2E18
+    dome 3.03 3.6 0 0.06 1.1 4A2E18
+    repeat 4 0 2 0
+    box 3.02 4.8 0 0.04 0.08 2.9 8A6430
+    repeat 5 0 0 1.1
+    tri 3.04 5.2 -2.7 3.04 6.4 -2.2 3.04 5.2 -1.7 9A7038
+    repeat 5 0 0 1.1
+    tri 3.04 8.4 -1.7 3.04 7.2 -2.2 3.04 8.4 -2.7 E0B870
+    repeat 5 0 0 1.1
+    tri 3.04 9.2 -2.7 3.04 10.4 -2.2 3.04 9.2 -1.7 9A7038
+
+shape RG_SALT_PANS
+    home place:CHOTT_EL_DJERID | 0.02 3 90 | country
+    # Broken plates of white salt crust with a pool of brine, pinkish at the edge.
+    blob 0 -0.05 0 3.4 0.14 4.2 D8D4CC 0.55 plain
+    blob 2.6 -0.04 3.4 2.2 0.12 2.6 E4E0DA 0.6 plain
+    blob -2 -0.04 -4 2.4 0.12 3 CCC6BC 0.6 plain
+    box -0.4 0.07 0.8 0.9 0.02 1.6 B88A8A water
+
+shape RG_SALT_STALL
+    home place:CHOTT_EL_DJERID | 0.0035 2 6 | stand
+    # A stall on the causeway: sand roses and blocks of salt on a table, a palm mat for shade.
+    box 0 0.7 0 0.45 0.04 1.3 8A6A48
+    mirror
+    mirrorx
+    tube 0.35 0 1.15 0.35 0.7 1.15 0.05 4 6A4A30
+    repeat 4 0 0 0.55
+    blob 0.1 0.86 -0.9 0.23 0.12 0.23 C8905A 0.9 plain
+    repeat 3 0 0 0.6
+    box -0.2 0.86 -0.6 0.1 0.12 0.13 E8E4E0
+    mirror
+    tube -0.8 0 1.5 -0.8 2 1.5 0.05 4 6A4A30
+    box -0.35 2.05 0 0.9 0.06 1.7 B09A50
+    person -0.9 0 -0.1 0 stand man full robe A89878 hat turban E8E4D8
+
+# ---- Fezzan -------------------------------------------------------------------------------------------------------
+shape RG_FEZZAN_HOUSE
+    # An oasis house of mud brick, palm-trunk beams poking out below the parapet, a painted metal door.
+    box 0 0.02 0 2.6 0.02 3.9 C0A070
+    box 0 1.55 0 2.4 1.55 3.6 A
+    box 0 3.2 0 2.46 0.12 3.66 A:0.82
+    repeat 6 0 0 1.25
+    tube 2.3 2.75 -3.1 2.65 2.75 -3.1 0.09 4 6A4A2A
+    box 2.42 1.1 0 0.02 1.1 0.6 2A6A5A
+    casements 2.4 1.6 -3 0 1 2 0.9 1 1 0.5 0.6 2A6A5A lit 0.3
+    casements 2.4 1.6 1 0 1 2 0.9 1 1 0.5 0.6 2A6A5A lit 0.3
+
+shape RG_PALM_FENCE_HUT
+    # A yard fenced with upright palm fronds, a shade roof of fronds inside.
+    repeat 16 0 0 0.45
+    tri 2.4 0 -3.6 2.4 1.9 -3.4 2.4 0 -3.15 8A7A44
+    repeat 16 0 0 0.45
+    tri 2.4 0 -3.15 2.4 0 -3.6 2.4 1.9 -3.4 8A7A44
+    box 2.3 1.2 0 0.05 0.05 3.6 6A5230
+    mirror
+    mirrorx
+    tube 1 0 2 1 2.2 2 0.14 5 7A5A34
+    box -0.3 2.35 0 1.7 0.14 2.4 A08C48
+    box -1.6 1.1 0 0.1 1.1 2.4 9A8440
+
+shape RG_UBARI_LAKE
+    # A dune lake of the Ubari sand: still blue water ringed with reeds and date palms, a high dune behind.
+    blob -18 -3 0 14 16 30 C89A5C 0.12 plain
+    box 0 -0.2 0 8 0.35 15 2A6A8A water
+    repeat 7 0 0 4.4
+    blob -8.5 0.4 -13 1.1 0.9 1.6 6A7A34 0.7
+    repeat 4 0 0 7.5
+    tube -10 -0.5 -11 -9.4 7 -11 0.3 6 7A6244
+    repeat 4 0 0 7.5
+    fronds -9.4 7 -11 9 3 1.6 4A6A28
+    tube 7 -0.5 14 6 6 13 0.28 6 7A6244
+    fronds 6 6 13 9 2.8 1.6 557230
+
+shape RG_DATE_PICKER
+    home place:FEZZAN, place:DRAA_VALLEY, place:CHOTT_EL_DJERID | 0.004 8 45 | country autumn
+    # The date harvest: a man up a palm cutting the bunches, others catching them below.
+    tube 0 -0.5 0 0.3 7 0 0.28 7 7A6244
+    fronds 0.3 7 0 10 3.2 1.8 4A6A28
+    blob 0.7 6.3 0.4 0.25 0.5 0.25 A85A18 0.8 plain
+    person 0.55 4.6 0 180 hold man top shirt E8E4D8 hat turban E8E4D8
+    box 1.8 0.03 0 1.1 0.02 1.2 6A4A8A
+    blob 1.8 0.15 0.3 0.5 0.18 0.6 8A4416 0.9 plain
+    person 2.7 0 -0.5 160 crouch man full robe 7A8A9A hat turban E8E4D8

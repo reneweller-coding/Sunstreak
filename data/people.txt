@@ -1065,3 +1065,14 @@ style country:MAURITIUS | m | moustache:0.18 shortbeard:0.16 beard:0.08 glasses:
 style country:MAURITIUS | f | glasses:0.14 sunglasses:0.14 straight:0.28 plaits:0.12 bun:0.26 curls:0.18 braids:0.06 parasol:0.12
 style country:EAST TIMOR | f | glasses:0.06 straight:0.22 bun:0.3 curls:0.3 plaits:0.08 parasol:0.1
 style country:EAST TIMOR | m | moustache:0.08 goatee:0.06 glasses:0.06 sunglasses:0.08 curls:0.3 bald:0.04
+
+# --- Regions G
+outfit region:GHANA/BOLGATANGA | traditional | 30 | m | tunic trousers | kufi:0.3 straw:0.2 | - | top=E4DCC8,3A4A7A,8A8A90,6A3A2A bottom=3A3A40,E4DCC8,2A3A5A accent=2A2A30
+outfit region:GHANA/BOLGATANGA | traditional | 34 | f | shirt wrap | headscarf:0.8 | basket:0.25 jar:0.1 | top=D8402A,E8A030,2A8AC8,3AA860 bottom=C83A2A,2A5AA8,3A8A5A,D8A030 accent=E8E4D8
+outfit region:SENEGAL/LINGUERE | traditional | 60 | m | widerobe | turban:0.5 conical:0.25 | stick:0.3 | top=2A3A8A,1E2A5A,E8E4D8,3A6A9A bottom=2A2A40 accent=D8D0BC
+outfit region:SENEGAL/LINGUERE | traditional | 55 | f | shirt wrap shawl | headscarf:0.8 | jar:0.15 basket:0.1 | top=2A2A6A,C83A5A,E8A030 bottom=1E2A5A,8A2A4A,2A6A5A accent=E8C040,2A3A8A
+
+# --- Regions H
+outfit region:MOROCCO/CHEFCHAOUEN | traditional | 45 | f | shirt wrap apron | straw:0.85 | basket:0.2 bundle:0.1 | top=F0ECE4,E8E4D8 bottom=C8322A,A82A2A,F0ECE4 accent=F4F0E8,C8322A head=D8B060
+outfit region:ALGERIA/TIZI OUZOU | traditional | 30 | f | longdress sash | headscarf:0.7 | jar:0.1 basket:0.1 | top=F0E8D8,E8C040,D83A2A,2A8A6A accent=D83A2A,E8A020,2A6AA8
+outfit region:ALGERIA/TAMANRASSET | traditional | 60 | m | widerobe | turban:0.95 | - | top=1E2A6A,2A3A8A,E8E4D8,3A5A9A head=1A1E3A,2A3A7A,E8E4D8

@@ -1,0 +1,725 @@
+# Regions of the West African coast (package G): village houses, one landmark each and what stands at the roadside.
+# Houses face the road with +x. Placed by data/architecture.txt ("Regions G") and data/places/96-regions-g-*.txt.
+
+# ---- Casamance ----------------------------------------------------------------------------------------------------
+shape RG_IMPLUVIUM
+    # A Diola ring house: red earth walls on a raised base, a broad thatch roof that also falls inward to the open court.
+    cyl 0 0 0 5.65 5.65 0.04 14 8A5A3C
+    cyl 0 0 0 4.9 4.9 0.45 14 8A5A3C
+    cyl 0 0.45 0 4.4 4.4 1.9 14 A
+    cyl 0 2.1 0 5.6 2.4 1.7 14 B
+    cyl 0 3.8 0 2.4 2.0 0.25 14 B:0.8
+    cyl 0 4.05 0 1.6 1.6 0.03 12 241C14
+    box 4.4 1.35 0 0.25 0.9 0.6 A:0.85
+    box 4.66 1.25 0 0.02 0.8 0.42 2E2016
+    ring 3 4.4 35
+    box 0 1.55 0 0.02 0.22 0.22 2E2016
+    ring 3 4.4 250
+    box 0 1.55 0 0.02 0.22 0.22 2E2016
+
+shape RG_CASA_LONG
+    # A long Diola house: a thick hipped thatch far out over the walls, held by posts, the floor raised against the rains.
+    box 0 0.22 0 3.4 0.22 4.6 8A5A3C
+    box -0.3 1.5 0 2.1 1.1 4 A
+    hip -0.1 2.55 0 3.1 4.6 2 0.3 B
+    repeat 4 0 0 2.8
+    tube 2.7 0.4 -4.2 2.7 2.65 -4.2 0.09 5 6A4A30
+    box 1.82 1.3 0 0.02 0.85 0.42 2E2016
+    casements 1.81 1 -3.6 0 1 2.4 1.3 1 1 0.7 0.7 5A3C28 lit 0.25
+    casements 1.81 1 1.2 0 1 2.4 1.3 1 1 0.7 0.7 5A3C28 lit 0.25
+    cyl 2.3 0.44 2.6 0.25 0.3 0.5 8 A86038
+
+shape RG_FROMAGER
+    # The great kapok tree of a village square, its buttress roots taller than a person, a bench and people in its shade.
+    cyl 0 -3 0 1.5 0.9 17 9 9A9078
+    ring 6 0.9 10
+    tri 0 -0.2 0 3.2 -0.2 0 0 5 0 8A806A
+    ring 6 0.9 10
+    tri 0 -0.2 0 0 5 0 3.2 -0.2 0 8A806A
+    ring 5 0 20
+    tube 0 13 0 5.5 17 0 0.3 5 9A9078
+    blob 0 19 0 9 3.6 9 3A7A34 0.4
+    blob 4 17.6 3 4.6 2.4 4.6 4A8A3C 0.4
+    blob -4 17.8 -3 4.6 2.4 4.6 34702E 0.4
+    box 3.6 0.4 0 0.3 0.06 2 7A5A38
+    mirror
+    box 3.6 0.18 1.6 0.2 0.18 0.1 7A5A38
+    person 3.7 0 -0.8 0 sit man seat 0.46 top tunic 3A6A9A
+    person 3.7 0 0.6 0 sit woman seat 0.46 top shirt D8A030 bottom wrap 2A6A5A hat scarf D8A030
+
+shape RG_RICE_SHEAVES
+    home place:CASAMANCE | 0.008 3 26 | country autumn winter
+    # Harvested rice in tied sheaves laid out on a rack, a woman adding one.
+    repeat 2 0 0 2.6
+    tube 0 0 -2.6 0 0.9 -2.6 0.05 4 6A4A30
+    tube 0 0.9 -2.8 0 0.9 1.6 0.05 4 6A4A30
+    repeat 7 0 0 0.6
+    tube 0.3 0.72 -2.4 0 1.02 -2.4 0.14 5 D8B858
+    repeat 7 0 0 0.6
+    tube -0.3 0.72 -2.4 0 1.02 -2.4 0.14 5 C8A848
+    person 1 0 0.8 180 stand woman top shirt C85030 bottom wrap 2A4A8A hat scarf D8A030 hand 0.2 1 0.8
+
+shape RG_PALM_OIL_STALL
+    home place:CASAMANCE | 0.003 2 5 | stand
+    # Red palm oil in bottles and cans on a plank table, dried oysters in a basin, mangoes on the ground.
+    box 0 0.75 0 0.4 0.03 1.2 8A6A48
+    mirror
+    mirrorx
+    tube 0.3 0 1.05 0.3 0.75 1.05 0.04 4 6A4A30
+    repeat 7 0 0 0.22
+    cyl 0.12 0.78 -1 0.07 0.04 0.34 6 C8481C
+    repeat 3 0 0 0.45
+    box -0.18 0.95 -0.8 0.1 0.17 0.16 E0B020
+    cyl 0 0.78 0.85 0.24 0.3 0.12 8 8A8A90
+    blob 0 0.92 0.85 0.24 0.08 0.24 B8A888 0.6 plain
+    repeat 3 0 0 0.5
+    blob 0.65 0.12 -0.6 0.2 0.14 0.2 E89828 0.3 plain
+    person -0.8 0 0.2 0 sit woman seat 0.35 top shirt E8A030 bottom wrap 2A7A5A hat scarf D8A030
+
+# ---- Saloum Delta -------------------------------------------------------------------------------------------------
+shape RG_SERER_HOUSE
+    # A Serer house of the islands: plastered blocks washed in a pale colour, a hipped thatch, the ground white with shell.
+    box 0 0.02 0 3.4 0.02 4.4 E4DED0
+    box 0 1.3 0 2.2 1.26 3.4 A
+    hip 0 2.55 0 2.2 3.4 1.7 0.55 B
+    box 2.22 0.9 0 0.02 0.86 0.45 3A5A6A
+    casements 2.2 1 -3 0 1 2.2 1.3 1 1 0.8 0.8 3A5A6A lit 0.3 shutters 3A6A7A
+    casements 2.2 1 0.8 0 1 2.2 1.3 1 1 0.8 0.8 3A5A6A lit 0.3 shutters 3A6A7A
+    box 2.215 0.25 0 0.01 0.22 3.4 A:0.7
+
+shape RG_SERER_ROUND
+    # A round hut with a pointed thatch beside the houses, a palisade of reed round a corner of the yard.
+    box 0 0.02 0 3 0.02 3.2 E4DED0
+    cyl -0.4 0 -0.4 1.9 1.9 1.8 10 A
+    spire -0.4 1.6 -0.4 2.6 2.4 10 B
+    box 1.51 0.75 -0.4 0.02 0.75 0.4 3A2A1C
+    repeat 9 0 0 0.6
+    tube 2.7 0 -2.4 2.7 1.3 -2.4 0.07 4 B0985C
+    tube 2.7 0.9 -2.5 2.7 0.9 2.5 0.04 3 8A744C
+
+shape RG_SHELL_GRANARIES
+    # Millet granaries on posts over the shell flats, joined to the bank by a long plank footbridge.
+    blob 0 -0.8 0 14 1.4 18 E8E2D4 0.35 plain
+    repeat 4 0 0 6
+    cyl -3 2.2 -9 1.7 1.7 1.8 10 B89468
+    repeat 4 0 0 6
+    spire -3 4 -9 2.2 1.8 10 A89050
+    repeat 4 0 0 6
+    cyl -3 2 -9 2 2 0.2 8 7A5A3C
+    repeat 4 0 0 6
+    tube -4.2 0 -10.2 -4.2 2.1 -10.2 0.14 4 6A4A30
+    repeat 4 0 0 6
+    tube -1.8 0 -10.2 -1.8 2.1 -10.2 0.14 4 6A4A30
+    repeat 4 0 0 6
+    tube -4.2 0 -7.8 -4.2 2.1 -7.8 0.14 4 6A4A30
+    repeat 4 0 0 6
+    tube -1.8 0 -7.8 -1.8 2.1 -7.8 0.14 4 6A4A30
+    box 8 1 0 9 0.07 0.8 9A7A54
+    repeat 8 2.3 0 0
+    tube 0 -1 0.75 0 2 0.75 0.09 4 6A4A30
+    repeat 8 2.3 0 0
+    tube 0 -1 -0.75 0 1 -0.75 0.09 4 6A4A30
+    tube 0 1.9 0.75 16.2 1.9 0.75 0.05 3 6A4A30
+    person 6 1.07 0 0 walk woman top shirt 2A6AB8 bottom wrap D8A030 hat scarf D8A030 carry basket
+
+shape RG_SHELL_HEAP
+    home place:SALOUM | 0.006 4 30 | country
+    # A heap of emptied shells, baskets of the day's catch and a woman sorting.
+    blob 0 0 0 1.8 1.1 2.2 E0D8C8 0.7 plain
+    blob 1 0 1.8 0.9 0.6 1 D0C8B8 0.7 plain
+    cyl 2 0 -0.8 0.28 0.36 0.35 8 A88450
+    blob 2 0.36 -0.8 0.3 0.12 0.3 8A887C 0.7 plain
+    person 2.1 0 0.4 180 crouch woman top shirt C83A5A bottom wrap 2A5A4A hat scarf D8A030
+
+shape RG_OYSTER_CORDS
+    home place:SALOUM | 0.004 6 40 | country
+    # Young oysters on cords hung from poles, the way they are farmed now without cutting the mangroves.
+    repeat 4 0 0 2
+    tube 0 -0.5 -3 0 1.7 -3 0.09 5 6A4A30
+    tube 0 1.65 -3.2 0 1.65 3.2 0.06 4 7A5A3C
+    repeat 13 0 0 0.46
+    tube 0 1.62 -2.8 0 0.4 -2.8 0.015 3 B8B0A0
+    repeat 13 0 0 0.46
+    blob 0 0.75 -2.8 0.09 0.2 0.09 9A968A 0.8 plain
+
+# ---- Ferlo --------------------------------------------------------------------------------------------------------
+shape RG_PEUL_HUT
+    # A herder's hut: a low dome of straw bound over bent branches, its door a dark arch.
+    cyl 0 0 0 2.3 2.2 1 11 A
+    dome 0 1 0 2.35 1.9 B
+    halo 0 1.55 0 2.25 0.05 11 8A7440
+    spire 0 2.8 0 0.3 0.45 6 8A7440
+    box 2.27 0.65 0 0.04 0.65 0.45 2A1E12
+
+shape RG_PEUL_SHELTER
+    # A shade roof of branches and straw on forked posts, mats and calabashes under it.
+    box 0 0.02 0 2.05 0.02 2.65 B8763C
+    mirror
+    mirrorx
+    tube 1.6 0 2.2 1.6 1.9 2.2 0.1 4 6A4A30
+    box 0 2.05 0 2 0.18 2.6 B
+    box 0 0.04 0 1.4 0.03 2 B8763C
+    dome -0.6 0.06 -1 0.3 0.28 C8963C
+    dome -0.8 0.06 -0.2 0.22 0.2 B8862C
+    person 0.2 0 0.8 0 ground man full widerobe 2A4A8A hat turban E8E4D8
+
+shape RG_BOREHOLE
+    # A borehole station: the water tank on its legs, long troughs, cattle and goats crowding them, a cart being filled.
+    mirror
+    mirrorx
+    tube 2.2 -3 2.2 1.6 9 1.6 0.18 6 8A8478
+    box 0 4.5 0 2 0.08 2 8A8478
+    cyl 0 9 0 2.6 2.6 3 12 B8B4A8
+    spire 0 12 0 2.8 0.8 12 9A968A
+    box 5 0.35 0 0.6 0.35 6 9A8A70
+    box 5 0.71 0 0.45 0.02 5.8 6A8A9A water
+    box 2.5 0.9 0 0.06 0.06 2.5 6A6A6A
+    animal zebu 6.6 0 -4 -90 drink coat D8CCB0
+    animal zebu 6.6 0 -1.4 -90 drink coat 8A4A2A
+    animal zebu 3.4 0 1.6 90 drink coat E8E0CC
+    animal zebu 8 0 3.6 -60 stand coat 6A3A22
+    animal goat 6.2 0 4.6 -90 drink coat 2A2420
+    animal goat 7 0 5.6 -120 stand coat C8B898
+    person 3.2 0 -3.4 0 hold man full widerobe 3A5A8A hat turban E8E4D8
+
+shape RG_TUBE_CART
+    home place:FERLO | 0.006 2 14 | country
+    # A donkey cart carrying water in a great inner tube, the driver beside it.
+    box 0 0.75 -0.6 0.7 0.05 1.1 7A5A38
+    wheel -0.8 0.5 -0.6 0.5 4A3A2A
+    wheel 0.8 0.5 -0.6 0.5 4A3A2A
+    blob 0 1.15 -0.6 0.66 0.36 1.05 1E1E20 0 plain
+    cyl 0 1.45 -1.2 0.07 0.07 0.16 6 C8A030
+    mirrorx
+    tube 0.45 0.75 0.5 0.3 0.85 2.1 0.04 4 6A4A30
+    animal donkey 0 0 2.2 90 stand
+    person 1.3 0 0.6 0 stand man full widerobe D8D0BC hat turban E8E4D8 hand 0.7 0.9 0.4
+
+shape RG_THORN_PEN
+    home place:FERLO | 0.006 8 50 | country
+    # A round pen of cut thorn bush with goats and a calf inside.
+    ring 14 4 0
+    blob 0 0.4 0 0.5 0.65 1 66703A 0.9 leafy
+    animal goat -1 0 0.6 40 stand coat 2A2420
+    animal goat 0.8 0 -1.2 200 graze coat D8CCB4
+    animal zebu 1 0 1.4 120 lie coat A86A3A scale 0.7
+
+shape RG_MILK_CALABASHES
+    home place:FERLO | 0.003 2 6 | stand
+    # Sour milk for sale in calabashes on a mat, under the lids of woven straw.
+    box 0 0.03 0 0.9 0.02 1.2 B8763C
+    repeat 3 0 0 0.6
+    dome 0.2 0.05 -0.6 0.26 0.28 C8963C
+    repeat 3 0 0 0.6
+    dome 0.2 0.32 -0.6 0.2 0.1 8A6A30
+    person -0.5 0 0.3 0 ground woman top shirt 2A3A7A bottom wrap C8502A hat scarf D8A030
+
+# ---- Forest Guinea ------------------------------------------------------------------------------------------------
+shape RG_FOREST_ROUND
+    # A round house of red earth under a tall steep cone of thatch that comes down low, a ring of white wash on the wall.
+    cyl 0 0 0 3.45 3.45 0.04 12 8A5436
+    cyl 0 0 0 3 3 0.3 12 7A4A30
+    cyl 0 0.3 0 2.5 2.5 1.8 12 A
+    cyl 0 0.3 0 2.52 2.52 0.6 12 E8E0D0
+    spire 0 1.8 0 3.4 4 12 B
+    spire 0 4.9 0 0.5 1.2 6 B:0.75
+    box 2.5 1.05 0 0.05 0.75 0.45 2E2016
+
+shape RG_FOREST_TIN
+    # A square house of earth brick with a porch under a rusty tin roof.
+    box 0 0.15 0 3 0.15 4 7A4A30
+    box -0.4 1.55 0 2 1.3 3.6 A
+    hip 0 2.85 0 2.8 4 1.4 0.2 B
+    repeat 4 0 0 2.4
+    tube 2.5 0.3 -3.6 2.5 2.85 -3.6 0.08 4 6A4A30
+    box 1.62 1.25 0 0.02 0.9 0.45 3A5A4A
+    casements 1.61 1.1 -3.2 0 1 2 1.3 1 1 0.7 0.8 4A6A5A lit 0.25 shutters 4A7A5A
+    casements 1.61 1.1 1.2 0 1 2 1.3 1 1 0.7 0.8 4A6A5A lit 0.25 shutters 4A7A5A
+
+shape RG_LIANA_BRIDGE
+    # A footbridge of woven lianas slung between two great trees over a forest stream.
+    box 0 -0.3 0 5 0.35 13 5A7A6A water
+    mirror
+    cyl 0 -3 11 1.1 0.6 13 8 8A806A
+    mirror
+    blob 0 11 11 5 3 5 2E6A2A 0.5
+    mirror
+    blob 1.5 9 13 3.5 2.4 3.5 3A7A30 0.5
+    box 0 1.7 0 0.6 0.08 4 7A6238
+    mirrorx
+    mirror
+    tube 0.6 1.75 4 0.6 3.2 10.4 0.09 4 6A5230
+    mirrorx
+    mirror
+    box 0.6 2.45 7 0.06 0.06 3 7A6238
+    mirrorx
+    arch 0.75 4 0 17 -1.2 0.07 10 6A5230
+    mirrorx
+    repeat 9 0 0 1.8
+    tube 0.6 1.8 -7.2 0.75 3.1 -7.2 0.03 3 8A7248
+    person 0 1.8 -0.5 90 walk woman top shirt E8A030 bottom wrap 2A5AA8 carry basket hat scarf D8A030
+
+shape RG_PALM_DRUMS
+    home place:GUINEA_FOREST | 0.005 3 20 | country
+    # Palm nuts and drums at a village oil press: red bunches on the ground, blue and rusty drums, smoke-dark pots.
+    repeat 3 0 0 0.9
+    cyl 0 0 -1 0.35 0.35 0.9 9 2A5A9A
+    cyl 0 0 1.8 0.35 0.35 0.9 9 8A4A2A
+    repeat 4 0 0 0.6
+    blob 1.1 0.2 -0.9 0.28 0.24 0.28 A8381C 0.7 plain
+    cyl 1.2 0 1.7 0.3 0.4 0.45 9 2A2624
+    person 1.9 0 0.4 180 bend woman top shirt 3A8A5A bottom wrap C8502A hat scarf D8A030
+
+shape RG_RICE_MATS
+    home place:GUINEA_FOREST | 0.005 2 16 | country autumn winter
+    # Upland rice drying on mats before the house, turned with the foot.
+    repeat 3 0 0 2.2
+    box 0 0.02 -2.2 0.9 0.02 0.95 8A6A34
+    repeat 3 0 0 2.2
+    box 0 0.05 -2.2 0.75 0.01 0.8 E0B850
+    person 0 0.05 0.4 40 walk woman top shirt 8A3A6A bottom wrap D8A030 hat scarf D8A030
+
+# ---- Cocoa Belt ---------------------------------------------------------------------------------------------------
+shape RG_PLANTER_HOUSE
+    # A cocoa grower's house: cement plaster in a strong colour with a darker base, veranda, a wide tin roof.
+    box 0 0.2 0 3.2 0.2 4.6 A8A098
+    box -0.5 1.75 0 2.2 1.35 4.3 A
+    box -0.5 0.65 0 2.22 0.25 4.32 A:0.65
+    hip -0.1 3.1 0 3 4.6 1.3 0.25 B
+    repeat 4 0 0 2.8
+    box 2.8 1.75 -4.2 0.1 1.35 0.1 E8E4D8
+    box 1.72 1.45 0 0.02 1.05 0.5 6A4A30
+    casements 1.71 1.2 -3.8 0 1 2.6 1.4 2 1 0.7 0.9 E8E4D8 lit 0.35 shutters 3A6A5A
+    casements 1.71 1.2 1.2 0 1 2.6 1.4 2 1 0.7 0.9 E8E4D8 lit 0.35 shutters 3A6A5A
+
+shape RG_MUDBRICK_TIN
+    # A small house of unplastered earth brick with a single slope of tin, stones holding it down.
+    box 0.1 0.02 0 2.45 0.02 3.45 9A6240
+    box 0 1.25 0 1.9 1.25 3 A
+    quad 2.5 2.45 -3.4 -2.3 2.95 -3.4 -2.3 2.95 3.4 2.5 2.45 3.4 B
+    quad 2.5 2.45 3.4 -2.3 2.95 3.4 -2.3 2.95 -3.4 2.5 2.45 -3.4 B
+    repeat 3 0 0 2.4
+    blob 0.6 2.75 -2.4 0.2 0.12 0.2 7A7268 0.8 plain
+    box 1.92 0.95 0.6 0.02 0.95 0.45 3A5A7A
+    casements 1.9 1 -2.4 0 1 1.8 1.2 1 1 0.7 0.7 6A4A30 lit 0.25 shutters 3A5A7A
+
+shape RG_COCOA_STORE
+    # A buying cooperative's store: a long shed with an open front, sacks of beans piled to the eaves, a scale, a pickup.
+    box -3 2 0 3.5 2 7 D8CCA8
+    gable -3 4 0 3.7 7.2 1.6 0.4 9AA0A8 D8CCA8
+    box 0.56 1.5 0 0.02 1.5 4 2A2018
+    repeat 4 0 0 1.2
+    box 1 0.3 -3.6 0.4 0.3 0.55 B89868
+    repeat 4 0 0 1.2
+    box 1 0.9 -3.6 0.4 0.3 0.55 AC8C5C
+    repeat 3 0 0 1.2
+    box 0.92 1.53 -3 0.4 0.29 0.55 C0A070
+    box 1.6 0.5 2.4 0.4 0.05 0.5 4A4A50
+    tube 1.6 0.5 2.4 1.6 1.6 2.4 0.04 4 4A4A50
+    car 3.6 0 3.5 0 pickup 2A5A8A
+    person 1.8 0 0.8 0 hold man top shirt C85030 carry bundle
+
+shape RG_COCOA_SACKS
+    home place:COCOA_BELT | 0.006 2 14 | country winter autumn spring
+    # Sacks of dried beans at the roadside waiting for the buyer, the grower sitting by them.
+    repeat 3 0 0 0.75
+    blob 0 0.4 -0.75 0.33 0.42 0.33 B89868 0.25 plain
+    repeat 2 0 0 0.75
+    blob 0 1.05 -0.4 0.33 0.32 0.36 AC8C5C 0.25 plain
+    box -0.1 0.2 1.9 0.25 0.2 0.3 7A5A38
+    person -0.1 0 1.9 0 sit man seat 0.42 top tshirt E8E4D8 bottom trousers 3A4A6A hat cap 2A4A7A
+
+shape RG_POD_BREAKING
+    home place:COCOA_BELT | 0.006 4 24 | country autumn winter
+    # Breaking cocoa pods: a heap of yellow and orange pods, the wet beans on banana leaves.
+    blob 0 0.3 0 1.1 0.5 1.3 E0A020 0.9 plain
+    blob 0.5 0.25 0.9 0.6 0.35 0.6 C8601C 0.9 plain
+    box 1.6 0.03 -0.6 0.7 0.02 0.9 4A8A34
+    blob 1.6 0.12 -0.6 0.4 0.14 0.5 E8E0C8 0.6 plain
+    person 1.3 0 0.5 160 crouch man top tshirt 3A8A5A
+    person 2.5 0 -0.4 180 crouch woman top shirt D8402A bottom wrap 2A5A8A hat scarf D8A030
+
+# ---- Senoufo Country ----------------------------------------------------------------------------------------------
+shape RG_SENOUFO_HOUSE
+    # A Senoufo house of ochre earth: rectangular, low, under a hipped roof of thick straw.
+    box 0 0.02 0 2.65 0.02 3.85 A8743E
+    box 0 1.1 0 2.2 1.1 3.4 A
+    box 0 0.25 0 2.24 0.25 3.44 A:0.75
+    hip 0 2.2 0 2.2 3.4 2.2 0.45 B
+    box 2.22 0.85 -0.6 0.02 0.85 0.4 2E2016
+    box 2.215 1.3 1.6 0.015 0.2 0.2 2E2016
+
+shape RG_SENOUFO_GRANARY
+    # Two granaries raised on stones, round bellies of earth under loose straw caps, a piece of yard wall between.
+    repeat 2 0 0 3.6
+    ring 4 0.8 45
+    blob 0 0.2 -1.8 0.26 0.24 0.26 7A7268 0.6 plain
+    repeat 2 0 0 3.6
+    cyl 0 0.35 -1.8 1.1 1.35 2.1 10 A
+    repeat 2 0 0 3.6
+    spire 0 2.35 -1.8 1.75 1.8 10 B
+    box 0 0.6 0 0.18 0.6 0.55 A:0.85
+
+shape RG_SACRED_GROVE
+    # The old wood at the village edge: tall dense trees that are left standing, a low earth wall before them.
+    repeat 4 0 0 7
+    cyl -2 -3 -10 0.5 0.35 12 6 6A5A48
+    repeat 4 0 0 7
+    blob -2 10 -10 4.6 3.6 4.6 2E5A26 0.5
+    repeat 3 0 0 7
+    cyl -8 -3 -7 0.6 0.4 15 6 6A5A48
+    repeat 3 0 0 7
+    blob -8 13 -7 5.4 4 5.4 3A6A2C 0.5
+    repeat 5 0 0 5.5
+    blob 1 2 -11 2.6 2.4 2.8 3A702E 0.6
+    box 5 0.5 -8 0.25 0.5 5 B8905C
+    box 5 0.5 8 0.25 0.5 5 B8905C
+
+shape RG_KORHOGO_CLOTH
+    home place:SENOUFO | 0.004 2 7 | stand
+    # Painted Korhogo cloths, dark figures on unbleached cotton, hung on a frame of poles.
+    repeat 3 0 0 2.2
+    tube 0 0 -3.3 0 2.4 -3.3 0.05 4 6A4A30
+    tube 0 0 3.3 0 2.4 3.3 0.05 4 6A4A30
+    tube 0 2.35 -3.4 0 2.35 3.4 0.05 4 6A4A30
+    repeat 3 0 0 2.2
+    box 0.02 1.45 -2.2 0.02 0.85 0.85 E4D8B8
+    repeat 3 0 0 2.2
+    box 0.05 1.9 -2.2 0.01 0.14 0.5 3A2A1C
+    repeat 3 0 0 2.2
+    tri 0.06 0.9 -2.7 0.06 0.9 -1.7 0.06 1.55 -2.2 3A2A1C
+    person 1.1 0 1.4 180 hold man top tunic E4D8B8 hat kufi E8E4D8 hand 0.05 1.4 1.4
+
+shape RG_COTTON_LOAD
+    home place:SENOUFO | 0.004 4 22 | country autumn winter
+    # The village's cotton waiting for collection: a netted bin heaped white, women bringing more.
+    box 0 0.6 0 1.4 0.6 2.4 8A744C
+    blob 0 1.25 0 1.45 0.7 2.4 F0EDE4 0.5 plain
+    blob 1.8 0.3 2 0.5 0.35 0.6 EDEAE0 0.5 plain
+    person 2.2 0 0 180 walk woman top shirt 2A6AB8 bottom wrap D86030 hat scarf D8A030 carry basket
+    person 2.4 0 -1.6 180 hold man top shirt C8A030
+
+# ---- Ashanti ------------------------------------------------------------------------------------------------------
+shape RG_ASANTE_WHITE
+    # An Ashanti house in the old colours: red clay polished below with a band of relief, lime white above, a steep roof.
+    box 0 0.25 0 3 0.25 4.4 8A3A24
+    box 0 1 0 2.4 0.55 3.9 A84A28
+    box 0 2.35 0 2.38 0.8 3.88 F0EADC
+    hip 0 3.15 0 2.4 3.9 2.3 0.55 B
+    repeat 6 0 0 1.3
+    box 2.42 1.1 -3.25 0.02 0.28 0.35 8A3A24
+    box 2.43 1.3 0 0.03 0.85 0.5 3A2416
+    casements 2.39 1.8 -3.4 0 1 2.4 1.1 1 1 0.7 0.7 5A3420 lit 0.3
+    casements 2.39 1.8 1 0 1 2.4 1.1 1 1 0.7 0.7 5A3420 lit 0.3
+
+shape RG_ASHANTI_TIN
+    # A compound house of the forest towns: rooms round a yard, plaster above a dark red base, a rusted tin roof.
+    box 0 0.02 0 3.3 0.02 5.1 9A5A38
+    box 0 0.55 0 2.8 0.55 4.6 8A3A2A
+    box 0 1.9 0 2.78 0.8 4.58 A
+    hip 0 2.7 0 2.8 4.6 1.3 0.45 B
+    box 2.82 1.2 0 0.02 1.2 0.7 4A3020
+    casements 2.8 1.2 -4.2 0 1 3 1.2 2 1 0.6 0.8 5A3C28 lit 0.3 shutters 2A5A7A
+    casements 2.8 1.2 1.2 0 1 3 1.2 2 1 0.6 0.8 5A3C28 lit 0.3 shutters 2A5A7A
+
+shape RG_ASANTE_COURT
+    # A shrine house of the old Ashanti: four rooms round a court under very steep thatch, red relief walls below white.
+    box 0 -1.4 0 7 1.6 7 9A4A2C
+    mirrorx
+    box 5 1.1 0 1.6 0.9 5 A84A28
+    mirrorx
+    box 5 2.75 0 1.6 0.75 5 F0EADC
+    mirrorx
+    hip 5 3.5 0 1.6 5 3.6 0.6 A08848
+    mirror
+    box 0 1.1 5 3.4 0.9 1.6 A84A28
+    mirror
+    box 0 2.75 5 3.4 0.75 1.6 F0EADC
+    mirror
+    hip 0 3.5 5 3.4 1.6 3.4 0.6 9A8244
+    repeat 5 0 0 2
+    box 6.62 1.15 -4 0.03 0.45 0.55 7A2C1C
+    repeat 5 0 0 2
+    box 6.63 1.15 -4 0.03 0.16 0.22 C86838
+    box 6.64 1.5 0 0.02 1.3 0.65 2A1810
+    person 8.2 0 3 0 stand man full widerobe D8A030
+    person 8.2 0 -2.4 30 walk woman top shirt 2A6A3A bottom wrap C8302A hat scarf D8A030
+
+shape RG_KENTE_STALL
+    home place:ASHANTI | 0.0035 2 6 | stand
+    # Kente cloth for sale: long woven lengths in bright bands, over a rail.
+    mirror
+    tube 0 0 2.2 0 2.1 2.2 0.06 4 6A4A30
+    tube 0 2.1 -2.3 0 2.1 2.3 0.05 4 6A4A30
+    repeat 5 0 0 0.85
+    box 0.04 1.25 -1.7 0.02 0.85 0.36 E0A820
+    repeat 5 0 0 0.85
+    box 0.07 1.65 -1.7 0.01 0.14 0.36 2A6A3A
+    repeat 5 0 0 0.85
+    box 0.07 1.15 -1.7 0.01 0.1 0.36 B82A22
+    repeat 5 0 0 0.85
+    box 0.07 0.7 -1.7 0.01 0.14 0.36 1E2A5A
+    person 1 0 1.6 -20 stand woman top shirt E0A820 bottom wrap 2A6A3A hat scarf D8A030
+
+shape RG_FUFU_POUNDING
+    home place:ASHANTI | 0.004 3 18 | country
+    # Two pounding fufu: one lifts the long pestle, one turns the dough in the wooden mortar.
+    cyl 0 0 0 0.3 0.42 0.5 9 7A5230
+    blob 0 0.5 0 0.3 0.12 0.3 EDE4C8 0.3 plain
+    tube 0.2 0.6 0.55 0.02 2.1 0.15 0.05 5 A87A48
+    person 0 0 0.9 90 hold woman top shirt D8402A bottom wrap 2A5AA8 hat scarf D8A030 hand 0.1 1.5 0.3
+    box -0.75 0.15 -0.1 0.2 0.15 0.2 7A5230
+    person -0.75 0 -0.1 0 sit woman seat 0.32 top shirt 3AA860 bottom wrap C8502A hand 0 0.55 0
+    cyl 0.9 0 -1.1 0.22 0.3 0.35 8 2A2624
+
+# ---- Northern Ghana -----------------------------------------------------------------------------------------------
+shape RG_FRAFRA_ROUNDS
+    # Part of a painted compound of the Upper East: round rooms, one flat-roofed, one with thatch, joined by a low wall,
+    # banded and zig-zagged in red, black and white.
+    box 0 0.02 0.1 2.35 0.02 4.7 A87040
+    cyl 0 0 -2.2 2 1.95 2.6 12 A
+    cyl 0 2.6 -2.2 2.1 2.1 0.2 12 A:0.8
+    cyl 0 0 2.4 1.7 1.65 2 12 A
+    spire 0 1.9 2.4 2.3 1.7 12 B
+    box 0.9 0.6 0.2 0.18 0.6 1 A
+    cyl 0 0 -2.2 2.03 2.02 0.55 12 7A2A20
+    cyl 0 1.2 -2.2 2.0 1.99 0.16 12 F0EADC
+    cyl 0 1.95 -2.2 1.99 1.98 0.16 12 221C18
+    cyl 0 0 2.4 1.73 1.72 0.55 12 221C18
+    cyl 0 1.1 2.4 1.7 1.69 0.16 12 F0EADC
+    repeat 4 0 0 0.55
+    tri 2.04 1.36 -3.0 2.0 1.36 -2.5 2.04 1.9 -2.75 7A2A20
+    box 2 0.55 -2.2 0.04 0.55 0.32 1E1612
+    box 1.72 0.45 2.4 0.03 0.45 0.3 1E1612
+
+shape RG_FRAFRA_FLAT
+    # A flat-roofed room of the compound with a parapet, painted in diamonds, pots and a ladder against it.
+    box 0 1.25 0 2 1.25 3 A
+    box 0 2.6 0 2.1 0.12 3.1 A:0.82
+    box 2.02 0.3 0 0.01 0.28 3 7A2A20
+    repeat 5 0 0 1.1
+    tri 2.03 1.35 -2.7 2.03 1.75 -2.25 2.03 2.15 -2.7 F0EADC
+    repeat 5 0 0 1.1
+    tri 2.03 1.35 -1.7 2.03 2.15 -1.7 2.03 1.75 -2.15 221C18
+    box 2.04 0.55 0 0.03 0.55 0.32 1E1612
+    tube 2.6 0 2.4 2.05 2.8 2.4 0.07 5 6A4A30
+    blob 2.4 0.3 -2.4 0.32 0.34 0.32 8A4A2A 0 plain
+
+shape RG_SIRIGU_COMPOUND
+    # A whole painted compound: a ring of round rooms and a curving wall in red, black and white, a baobab beside it.
+    box 0 -1.4 0 8 1.45 9 B48050
+    ring 7 6 0
+    cyl 0 0 0 1.8 1.75 2.4 10 C08A58
+    ring 7 6 0
+    cyl 0 0 0 1.83 1.82 0.6 10 7A2A20
+    ring 7 6 0
+    cyl 0 1.2 0 1.8 1.79 0.18 10 F0EADC
+    ring 7 6 0
+    cyl 0 1.9 0 1.78 1.77 0.18 10 221C18
+    ring 3 6 0
+    spire 0 2.35 0 2.2 1.6 10 A89058
+    ring 14 6.2 12.8
+    box 0 0.7 0 0.22 0.7 1 A86A44
+    cyl 9 -1 -9 1.9 1.2 8 8 9A8674
+    ring 5 0 10
+    tube 0 6 0 0 6 0 0.1 3 9A8674
+    tube 9 7.5 -9 12 11 -9 0.35 5 9A8674
+    tube 9 7.5 -9 7 11.5 -7 0.3 5 9A8674
+    tube 9 7.5 -9 8.5 11.8 -12 0.3 5 9A8674
+    blob 12 11.3 -9 1.8 1 1.8 6A8A3A 0.7
+    blob 7 11.8 -7 1.6 0.9 1.6 6A8A3A 0.7
+    blob 8.5 12.1 -12 1.6 0.9 1.6 5A7A32 0.7
+    person 8.4 0 2 0 walk woman top shirt 2A5AA8 bottom wrap D8A030 hat scarf D8A030 carry jar
+
+shape RG_BASKET_STALL
+    home place:NORTHERN_GHANA | 0.0035 2 6 | stand
+    # Round baskets woven of straw in coloured rings, stacked and hung, and a weaver at work.
+    box 0 0.03 0 0.9 0.02 1.8 8A6A34
+    repeat 4 0 0 0.75
+    cyl 0 0.05 -1.2 0.22 0.32 0.35 10 D8B060
+    repeat 4 0 0 0.75
+    cyl 0 0.18 -1.2 0.275 0.29 0.09 10 8A2A6A
+    repeat 3 0 0 0.75
+    cyl 0 0.42 -0.85 0.22 0.32 0.35 10 C89848
+    repeat 3 0 0 0.75
+    cyl 0 0.55 -0.85 0.275 0.29 0.09 10 2A7A5A
+    repeat 3 0 0 0.75
+    halo 0 0.76 -0.85 0.27 0.035 10 5A3A22
+    person -0.9 0 0.9 0 ground woman top shirt D86030 bottom wrap 2A3A6A hat scarf D8A030
+
+shape RG_MILLET_STOOKS
+    home place:NORTHERN_GHANA | 0.008 6 50 | country autumn winter
+    # Cut millet and guinea corn stood up in stooks on the stubble, the heads at the top.
+    repeat 3 0 0 3.2
+    spire 0 0 -3.2 0.75 2.4 7 B89A58
+    repeat 3 0 0 3.2
+    blob 0 2.25 -3.2 0.35 0.3 0.35 8A4A28 0.8 plain
+    spire -3 0 -1.6 0.75 2.3 7 A88A4C
+    blob -3 2.15 -1.6 0.35 0.3 0.35 7A3A20 0.8 plain
+
+# ---- Atacora ------------------------------------------------------------------------------------------------------
+shape RG_TAKIENTA
+    # A takienta of the Batammariba: two-storey earth towers joined by walls, a roof terrace between them, round
+    # granaries under steep straw caps standing up out of it, one low door to the front.
+    mirror
+    cyl 1.6 0 2 1.25 1.1 3.6 9 A
+    mirror
+    cyl -1.6 0 2.3 1.2 1.05 3.2 9 A
+    box -0.1 1.35 0 2 1.35 2 A:0.92
+    box -0.1 2.75 0 2.1 0.08 2.1 A:0.75
+    mirror
+    blob 1.6 4 2 0.95 0.75 0.95 A 0 plain
+    mirror
+    spire 1.6 4.4 2 1.2 1.7 9 B
+    mirror
+    cyl -1.6 3.2 2.3 1.15 1.15 0.25 9 A:0.8
+    spire -1.6 3.45 2.3 1.3 1.1 9 B
+    box 1.92 0.65 0 0.04 0.65 0.38 221810
+    tri 1.93 1.35 -0.55 1.93 1.35 0.55 1.93 1.9 0 A:0.6
+    spire 2.6 0 -0.7 0.22 0.8 6 9A7A50
+
+shape RG_ATACORA_GRANARY
+    # A field granary: a great jar of earth on stones with a straw cap, a straw shade beside it.
+    cyl 0 0 0 1.65 1.65 0.04 10 9A6440
+    ring 5 0.9 0
+    blob 0 0.2 0 0.25 0.22 0.25 7A7268 0.6 plain
+    blob 0 1.5 0 1.35 1.3 1.35 A 0 plain
+    spire 0 2.55 0 1.6 1.5 10 B
+    mirror
+    tube -1 0 2.4 -1 1.7 2.4 0.07 4 6A4A30
+    mirror
+    tube 1 0 2.4 1 1.7 2.4 0.07 4 6A4A30
+    box 0 1.8 3 1.3 0.12 1.2 B:0.85
+
+shape RG_KOTA_FALLS
+    # A stepped waterfall in a green cleft: brown rock ledges, white water from step to step into a pool.
+    blob -8 0 -9 7 14 8 7A5A44 0.6 plain
+    blob -8 0 10 7 13 9 6E5240 0.6 plain
+    box -9 6 0 3 9 4 6A4E3C
+    box -5 3.5 0 2 6.5 4.4 7A5A44
+    box -2 1 0 1.6 4 4.8 6A4E3C
+    box -6 12.5 0 0.15 2.5 1.6 E8F0F4 water
+    box -2.9 8 0.3 0.15 2.2 2 E8F0F4 water
+    box -0.3 3 -0.2 0.15 2.2 2.4 E8F0F4 water
+    box -4.5 10 0.2 1.6 0.15 1.8 D8E8EC water
+    box -1.6 5.6 0 1.4 0.15 2.2 D8E8EC water
+    box 3 -0.2 0 4 0.35 7 5A8A80 water
+    blob 4 0 6.5 2 1.1 2 7A5A44 0.7 plain
+    blob 4.5 0 -6.5 2.4 1.4 2 6E5240 0.7 plain
+    blob -8 14 -8 4 2.6 4 3A7030 0.6
+    blob -7 13 10 4.5 2.8 4.5 4A7A34 0.6
+    person 6 0 2 180 stand man top tshirt D8402A carry backpack
+
+shape RG_YAM_HEAPS
+    home place:ATACORA | 0.006 4 30 | country autumn winter
+    # Long yams laid up in heaps under a little straw shade at the field's edge.
+    repeat 5 0 0 0.4
+    tube -0.5 0.15 -0.9 0.5 0.15 -0.8 0.13 6 7A5232
+    repeat 4 0 0 0.4
+    tube -0.4 0.38 -0.7 0.5 0.38 -0.6 0.13 6 6A462A
+    mirror
+    mirrorx
+    tube 0.8 0 1.2 0.8 1.5 1.2 0.05 4 6A4A30
+    box 0 1.6 0 1.1 0.1 1.5 B09450
+    person 1.5 0 0.4 180 crouch man top tshirt 2A6A9A
+
+shape RG_FIREWOOD_WALK
+    home place:ATACORA | 0.005 2 8 | country
+    # Firewood stacked for sale and a woman coming in with a bundle on her head.
+    repeat 8 0 0 0.24
+    tube -0.5 0.14 -1 0.5 0.14 -1 0.11 5 7A5A38
+    repeat 7 0 0 0.24
+    tube -0.5 0.34 -0.88 0.5 0.34 -0.88 0.11 5 6A4A30
+    person 0.3 0 1.8 -90 walk woman top shirt 8A3A6A bottom wrap 2A6A5A hat scarf D8A030 carry bundle
+
+# ---- Kpalime Hills ------------------------------------------------------------------------------------------------
+shape RG_KPALIME_HOUSE
+    # A hill village house: whitened or coloured plaster, doors and shutters painted bright, a steep tin gable.
+    box 0 0.25 0 2.6 0.25 3.8 7A6A5A
+    box 0 1.7 0 2.2 1.2 3.4 A
+    gable 0 2.9 0 2.3 3.5 1.7 0.35 B A
+    box 2.22 1.45 0 0.02 0.95 0.5 2A7A8A
+    box 2.23 1.45 0 0.01 0.6 0.3 E8B030
+    casements 2.2 1.2 -3 0 1 2.2 1.3 1 1 0.9 0.9 E8B030 lit 0.35 shutters 2A7A8A
+    casements 2.2 1.2 0.8 0 1 2.2 1.3 1 1 0.9 0.9 E8B030 lit 0.35 shutters C8402A
+
+shape RG_KPALIME_UPPER
+    # A two-storey house of the hill town's edge, a wooden gallery along the upper floor under the roof.
+    box 0.2 0.02 0 2.6 0.02 4 8A6A50
+    box 0 1.5 0 2.2 1.5 3.6 A
+    box -0.3 4.2 0 1.9 1.2 3.6 A
+    box 2 3.05 0 0.7 0.1 3.7 8A6A48
+    repeat 4 0 0 2.35
+    box 2.6 4.2 -3.55 0.07 1.1 0.07 8A6A48
+    railing 2.65 3.15 -3.6 0 1 7.2 0.9 5A3C28 14
+    hip 0.2 5.4 0 2.4 3.6 1.5 0.45 B
+    box 2.22 1.1 0 0.02 1.1 0.55 3A6A5A
+    casements 2.2 1 -3.2 0 1 2.2 1.3 1 1 0.9 1 F0ECE0 lit 0.35 shutters 3A6A5A
+    casements 2.2 1 1 0 1 2.2 1.3 1 1 0.9 1 F0ECE0 lit 0.35 shutters 3A6A5A
+    casements 1.6 3.5 -3.2 0 1 6.4 1.4 3 1 0.8 1.2 F0ECE0 lit 0.35
+
+shape RG_KPALIME_FALLS
+    # A high thin fall down a mossy wall among the forest, ferns and butterflies at the pool.
+    blob -10 0 0 6 26 14 5A6A48 0.45 plain
+    blob -7 0 -11 5 14 7 4A6A34 0.6
+    blob -7 0 11 5 16 7 3A6A2C 0.6
+    box -3.9 12 0 0.2 12 1.1 E8F4F6 water
+    box -3.7 5 0.9 0.2 5 0.6 D8ECEE water
+    box 1 -0.2 0 5 0.35 7 4A8A7A water
+    blob -10 26 -4 5 3 5 2E6A2A 0.5
+    blob -10 25 6 5 3 5 3A7A30 0.5
+    blob 3 0.3 6.5 1.6 1.2 1.6 3A7A30 0.7
+    blob 4 0.3 -6.5 1.8 1.4 1.8 4A8A38 0.7
+    quad 2 2 2 2.3 2.1 2 2.3 2 2.3 2 2 2.3 E8A020
+    quad 3 2.6 -1 3.3 2.7 -1 3.3 2.6 -0.7 3 2.6 -0.7 3A8AE0
+    person 6.4 0 -1 180 stand woman top tshirt E8E4D8 carry camera
+
+shape RG_AVOCADO_STALL
+    home place:KPALIME | 0.0035 2 6 | stand
+    # Pyramids of avocados, pineapples and oranges on a table under a palm-leaf shade.
+    box 0 0.75 0 0.5 0.04 1.5 8A6A48
+    mirror
+    mirrorx
+    tube 0.4 0 1.35 0.4 0.75 1.35 0.05 4 6A4A30
+    repeat 3 0 0 0.4
+    spire 0.1 0.79 -1.1 0.2 0.32 7 3A5A22
+    repeat 3 0 0 0.4
+    blob 0.1 0.93 0.2 0.14 0.19 0.14 D89A20 0.5 plain
+    repeat 3 0 0 0.4
+    spire 0.1 1.08 0.2 0.08 0.2 5 4A7A2A
+    mirror
+    tube -0.7 0 1.6 -0.7 2.2 1.6 0.05 4 6A4A30
+    box -0.2 2.25 0 1 0.06 1.8 6A8A34
+    person -0.9 0 -0.2 0 stand woman top shirt 2A8AC8 bottom wrap D8402A hat scarf D8A030
+
+shape RG_COFFEE_MATS
+    home place:KPALIME | 0.005 3 20 | country winter autumn
+    # Coffee cherries and beans drying on low tables, a raker at work.
+    repeat 2 0 0 2.4
+    box 0 0.7 -1.2 0.9 0.05 1.05 B09450
+    repeat 2 0 0 2.4
+    box 0 0.77 -1.2 0.8 0.02 0.95 7A2A1C
+    mirror
+    mirrorx
+    tube 0.75 0 2.1 0.75 0.7 2.1 0.05 4 6A4A30
+    tube 1.5 1.2 0.4 0.4 0.82 -0.4 0.03 4 8A6A48
+    person 1.6 0 0.5 160 hold man top shirt 3A6A9A hat straw D8C080 hand 1.2 1.1 0.2
+
+# ---- On the road --------------------------------------------------------------------------------------------------
+shape RG_CARGO_TRICYCLE
+    home place:NORTHERN_GHANA
+    drives 14 pace 0.7 paint A82A20,2A5AA8,2A6A3A
+    # A motor tricycle with an open load bed, sacks on it: the north's carrier.
+    vehicle
+    motorbike 0 0 0.9 0 A
+    box 0 0.62 -0.8 0.68 0.05 0.95 A
+    box -0.68 0.82 -0.8 0.03 0.18 0.95 A
+    box 0.68 0.82 -0.8 0.03 0.18 0.95 A
+    box 0 0.82 -1.75 0.68 0.18 0.03 A:0.8
+    box 0 0.82 0.15 0.68 0.18 0.03 A:0.8
+    tyre -0.66 0.3 -1.1 0.3 0.14
+    tyre 0.66 0.3 -1.1 0.3 0.14
+    box 0 0.98 -1.15 0.45 0.28 0.45 D8D0B8
+    box 0 0.95 -0.3 0.4 0.24 0.32 B89868
+    person 0 0 0.75 90 ride man seat 0.75 top tshirt D8D4C8 helmet 2A2A30
+    taillamps 0 0.6 -1.79 0.5
