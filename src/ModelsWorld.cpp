@@ -20,6 +20,7 @@
 
 #include "MathUtil.h"
 #include "Rng.h"
+#include "Rocks.h"
 #include "Trees.h"
 #include "VectorFont.h"
 #include "Vehicles.h"
@@ -697,6 +698,60 @@ bool personWords( const std::vector<std::string> &w, size_t from, PersonSpec &s,
     return good;
 }
 
+/**
+ * @brief Reads the line of a `rock`, `cliff` or `dune`: x y z W H D COLOUR, then its words.
+ * @param[in]  w     the line's words, the material taken off
+ * @param[out] s     what it says (its place and size are the line's own numbers; its seed, unless one is named, is their
+ *                   hash)
+ * @return false if a word is unknown, a colour or a number is missing
+ */
+bool rockWords( const std::vector<std::string> &w, RockSpec &s )
+{
+    if ( w.size() < 8 ) return false;
+    auto number = [&]( size_t i ) { return std::strtof( w[i].c_str(), nullptr ); };
+    s.m_at = { number( 1 ), number( 2 ), number( 3 ) };
+    s.m_size = { number( 4 ), number( 5 ), number( 6 ) };
+    bool good = s.m_size.x > 0.0f && s.m_size.y > 0.0f && s.m_size.z > 0.0f, ok = false;
+    s.m_col = shapeColor( w[7], ok );
+    good = good && ok;
+    const bool dune = w[0] == "dune";
+    s.m_second = scaleColor( s.m_col, dune ? 0.74f : 0.88f );
+    if ( s.m_col.r == 1 || s.m_col.g == 1 || s.m_col.b == 1 ) s.m_second = s.m_col;   // a key colour stays itself
+    s.m_seed = 17;
+    for ( size_t i = 1; i <= 6; ++i )
+        s.m_seed = hash64( s.m_seed * 31 + static_cast<uint64_t>( static_cast<int64_t>( std::lround( number( i ) * 100.0f ) ) ) );
+    for ( size_t i = 8; i < w.size() && good; ++i )
+    {
+        const std::string &word = w[i];
+        const size_t       takes = word == "notch" ? 3 : 1;
+        if ( i + takes >= w.size() ) return false;
+        if ( word == "c2" || ( word == "top" && !dune ) )
+        {
+            const Color c = shapeColor( w[i + 1], ok );
+            good = ok;
+            ( word == "c2" ? s.m_second : s.m_top ) = c;
+        }
+        else if ( word == "seed" )
+            s.m_seed = std::strtoull( w[i + 1].c_str(), nullptr, 10 );
+        else if ( word == "strata" && !dune )
+            s.m_strata = static_cast<int>( number( i + 1 ) );
+        else if ( word == "table" && !dune )
+            s.m_table = number( i + 1 );
+        else if ( word == "rough" && !dune )
+            s.m_rough = number( i + 1 );
+        else if ( word == "notch" && w[0] == "cliff" )
+        {
+            s.m_notchAt = number( i + 1 );
+            s.m_notchWide = number( i + 2 );
+            s.m_notchHigh = number( i + 3 );
+        }
+        else
+            good = false;
+        i += takes;
+    }
+    return good;
+}
+
 }   // namespace
 
 bool vehicleShape( const DataShape &shape )
@@ -834,6 +889,16 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
             }
             beast.m_pose = static_cast<AnimalPoseE>( pose );
             beast.m_mat = mat;
+        }
+        RockSpec rock;
+        if ( op == "rock" || op == "cliff" || op == "dune" )
+        {
+            if ( !rockWords( w, rock ) )
+            {
+                ++errors;
+                continue;
+            }
+            rock.m_mat = mat;
         }
         if ( op == "at" && need( 4 ) )
         {
@@ -1046,6 +1111,12 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                 // A rider or a harness wants its back where it was said: such a one is not varied.
                 one.m_herd = one.m_backHeight <= 0.0f && ( animals >= 3 || copies.size() >= 3 );
                 buildAnimal( *into, one, !parts && !rounded && vehicle ? AnimalDetailE::FAR : AnimalDetailE::BAKED );
+            }
+            else if ( op == "rock" || op == "cliff" || op == "dune" )
+            {
+                RockSpec one = rock;
+                one.m_at = p( 1 );
+                ( op == "rock" ? buildRock : op == "cliff" ? buildCliff : buildDune )( *into, one );
             }
             else if ( op == "box" && need( 8 ) )
             {
@@ -1410,7 +1481,8 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                       op != "halo" && op != "text" && op != "cabfront" && op != "person" && op != "car" &&
                       op != "scooter" && op != "motorbike" && op != "bicycle" && op != "wheel" && op != "busbody" &&
                       op != "bonnet" && op != "hull" && op != "trainnose" && op != "tyre" && op != "windscreen" &&
-                      op != "headlamps" && op != "taillamps" && op != "animal" && op != "coach" && op != "load" )
+                      op != "headlamps" && op != "taillamps" && op != "animal" && op != "coach" && op != "load" &&
+                      op != "rock" && op != "cliff" && op != "dune" )
                 ++errors;
         }
     }

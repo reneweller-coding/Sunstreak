@@ -1707,19 +1707,19 @@ shape FL_MWZ_PILLAR_HOUSE
 
 shape FL_MWZ_BISMARCK_ROCK
     # Bismarck Rock off the Kamanga landing: rounded granite blocks standing in Lake Victoria, one great boulder balanced on a narrow seat high above.
-    blob 0 0.4 0 6.5 3.2 7.5 A08C7A 0.22 plain
+    rock 0 0 0 13 4.8 15 A08C7A table 0.2 rough 0.4
+    rock -0.8 3.6 -1.4 7.6 5 8.4 B8A490 table 0.15 rough 0.4 seed 5
+    rock 0 9 -1.2 6 5.2 6.6 BEAA94 table 0.1 rough 0.35
     blob 2.5 0.2 7.5 3.6 2.2 3.4 8E7C6C 0.22 plain
     blob -3 0.2 -8 4.4 2.8 4 AC9884 0.22 plain
-    blob -0.8 4.6 -1.5 3.8 3.4 4.2 B8A490 0.22 plain
     blob 0.8 3.8 3.4 2.6 2.4 2.8 9C8876 0.22 plain
     blob -0.4 8 -1.4 1.8 1.2 1.9 8A786A 0.22 plain
-    blob 0 10.9 -1.2 3 2.9 3.3 BEAA94 0.18 plain
     blob 5.5 -0.1 -4 2 1.2 2.2 94826E 0.22 plain
     blob 1.5 0 11.5 1.6 1 1.8 A08C7A 0.22 plain
     blob -6 0 4 2.4 1.4 2.6 9C8876 0.22 plain
-    tube -0.2 13.5 -1 0.1 14.4 -0.9 0.03 3 1E1E1E
-    blob 0.1 14.6 -0.9 0.22 0.3 0.18 1E1E1E plain
-    blob 0.25 14.95 -0.85 0.14 0.15 0.14 E8E8E4 plain
+    tube -0.2 14.06 -1 0.1 14.96 -0.9 0.03 3 1E1E1E
+    blob 0.1 15.16 -0.9 0.22 0.3 0.18 1E1E1E plain
+    blob 0.25 15.51 -0.85 0.14 0.15 0.14 E8E8E4 plain
     blob 1.6 3.4 -4.6 0.9 0.5 0.9 3A7A30 0.5 leafy
 
 shape FL_MWZ_GRANITE_PILE

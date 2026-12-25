@@ -287,8 +287,7 @@ shape SHIRE_PALMS
 
 shape RED_DUNE
     # A long red dune of the Kalahari, pale grass along its foot.
-    blob 0 -1 0 18 9 40 B0522A 0.08
-    blob 4.5 -1 -12 10.8 6.48 22 BC5E30 0.08
+    dune 0 0 0 36 9 82 BC5E30 c2 8E3A1C
     spire 19.25 0 -0.18 0.35 0.63 4 C8B878
     spire 19.25 0 29.79 0.35 0.77 4 C8B878
     spire 13.12 0 -18.46 0.35 0.55 4 C8B878

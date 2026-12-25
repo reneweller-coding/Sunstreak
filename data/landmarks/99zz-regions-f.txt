@@ -38,19 +38,14 @@ shape RG_DOGON_CLIFF
     # The Bandiagara escarpment: a long wall of banded sandstone, the scree at its foot, old mud granaries tucked
     # high under the overhang.
     box 0 -1.5 0 12 1.5 60 795D41
-    tbox 0 0 0 11 60 -2 9 0 7 58 8C6946
-    tbox -3 9 -18 6 20 -4 30 -18 4.5 18 9A623F
-    tbox -3.5 9 20 5.5 18 -4.5 26 20 4 16 935B41
-    tbox -4 9 2 4 5 -4.5 22 2 3 3 855436
-    box -3 30.5 -18 4.8 0.6 18.5 A87954
-    box -3.5 26.5 20 4.2 0.55 16.5 A57450
-    box 1.4 16 -18 0.4 0.7 16 794F33
+    cliff -6 0 0 14 32 122 8C6946 strata 4 c2 9A623F rough 1.2
+    box -5.27 16 -18 0.4 0.7 16 794F33
     repeat 6 0 0 2.6
-    tbox 2.2 16.7 -26 0.8 0.7 2.2 19 -26 0.65 0.55 B08C62
+    tbox -2.98 16.7 -26 0.8 0.7 -2.98 19 -26 0.65 0.55 B08C62
     repeat 6 0 0 2.6
-    spire 2.2 18.9 -26 0.9 1.1 6 A1854D
+    spire -2.98 18.9 -26 0.9 1.1 6 A1854D
     repeat 4 0 0 2.8
-    box 1.4 14 14 0.8 0.9 1.0 A17E54
+    box -1.45 14 14 0.8 0.9 1.0 A17E54
     repeat 7 0 0 16
     blob 9 1.5 -48 3.4 2.4 4 876646 0.5
     repeat 6 0 0 16

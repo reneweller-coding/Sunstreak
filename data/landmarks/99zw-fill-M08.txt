@@ -1612,16 +1612,8 @@ shape FL_BGA_CEIBA
 shape FL_BGA_ESCARPMENT
     home place:BUCARAMANGA | 0.004 90 170 | free
     # The edge of Bucaramanga's plateau: bare eroded walls of rust and ochre earth fluted by the rains, scrub on top.
-    tbox 0 0 0 7 18 -2 15 0 3.5 15 B8703C
-    tbox 5.2 0 -15 2.6 1.7 2.2 12 -14.6 0.35 0.3 A86438
-    tbox 5.2 0 -11.3 2.6 1.7 2.2 12 -10.9 0.35 0.3 C8844C
-    tbox 5.2 0 -7.6 2.6 1.7 2.2 12 -7.2 0.35 0.3 A86438
-    tbox 5.2 0 -3.9 2.6 1.7 2.2 12 -3.5 0.35 0.3 C8844C
-    tbox 5.2 0 -0.2 2.6 1.7 2.2 12 0.2 0.35 0.3 A86438
-    tbox 5.2 0 3.5 2.6 1.7 2.2 12 3.9 0.35 0.3 C8844C
-    tbox 5.2 0 7.2 2.6 1.7 2.2 12 7.6 0.35 0.3 A86438
-    tbox 5.2 0 10.9 2.6 1.7 2.2 12 11.3 0.35 0.3 C8844C
-    tbox 5.2 0 14.6 2.6 1.7 2.2 12 15 0.35 0.3 A86438
+    # The red wall of the escarpment, gullied by the rains.
+    cliff 0 0 0 14 15.5 38 B8703C strata 3 c2 A86438 rough 1.6
     blob -2 15.4 -12 2.2 1.3 2.4 5A7A34
     blob -1 15.4 -7.2 2.2 1.3 2.4 5A7A34
     blob -2 15.4 -2.4 2.2 1.3 2.4 5A7A34

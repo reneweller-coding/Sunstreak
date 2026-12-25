@@ -44,6 +44,16 @@
 #                                                      leafy: it is, whatever its colour (blossom, autumn). One over 3 m
 #                                                      wide that stands free of the ground is a great tree's crown
 #   dome x y z r [height] COLOUR                       a half sphere standing on its rim
+#   rock x y z W H D COLOUR [strata N] [c2 C] [top C]  a grown rock: W along x, H high, D along z, x y z the middle of
+#        [table T] [rough R] [seed K]                  its foot. strata N broken beds, every second one in c2; top:
+#                                                      the colour of what faces up in the upper third; table 0 a
+#                                                      rounded dome, 0.5 steep sides and a round head, 1 a table
+#                                                      mountain on its scree; rough 0..2 how ribbed (1)
+#   cliff x y z W H D COLOUR [strata N] [c2 C] [top C]  a rock wall facing the road, W deep, D long, its ends falling
+#        [rough R] [seed K] [notch X WN HN]            back in steps. notch: a niche or cleft X along z from the
+#                                                      middle, WN wide, HN high (above 0.8 H: open to the sky)
+#   dune x y z W H D COLOUR [c2 C] [seed K]            a sand dune, its crest along z, the steep lee side (c2)
+#                                                      towards +x
 #   quad x y z x2 y2 z2 x3 y3 z3 x4 y4 z4 COLOUR       a flat face; tri with three corners
 #   gable x y z hx hz rise overhang ROOF WALL          a gable roof, its ridge along z, on walls of hx, hz
 #   hip x y z hx hz rise overhang ROOF                 a hip roof

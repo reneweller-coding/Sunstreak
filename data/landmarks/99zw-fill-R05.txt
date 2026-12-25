@@ -707,11 +707,10 @@ shape FL_WY_JADE_MAIDEN_PEAK
 
 shape FL_WY_DAHONGPAO_CLIFF
     # The old Dahongpao tea bushes growing from a stone ledge high on a red cliff.
-    tbox -5 -3 0 5 16 -6 26 0 3 13 9A5A42
-    blob -6 27 4 5 3 7 2E5A30 0.7 leafy
-    blob -5 24 -9 4 3.5 5 3A6A34 0.7 leafy
+    cliff -6 0 0 11 27 34 9A5A42 strata 3 c2 80463A
+    blob -6 22.77 4 5 3 7 2E5A30 0.7 leafy
+    blob -5 24.73 -9 4 3.5 5 3A6A34 0.7 leafy
     repeat 3 0 0 8
-    box -0.6 11 -8 0.4 12 0.6 6E3E30
     box 0.6 7.6 0 1.8 0.5 6.5 8A7A64
     box 2.3 8.4 0 0.2 0.4 6.5 9A8A74
     repeat 6 0 0 2.0

@@ -492,13 +492,10 @@ shape RG_GRAPE_CART
 shape RG_LAKE_CLIFFS
     # The reservoir in its canyon: bands of reddish and ochre rock standing out of still green water.
     box 6 0.1 0 14 0.2 34 3E7A72 water
-    tbox -10 -3 -18 8 14 -10 16 -18 5 10 A8744A
-    tbox -12 -3 4 8 12 -12 23 4 4 8 B8905A
-    tbox -10 -3 24 7 11 -10 13 24 4 8 9A6A44
-    tbox -10.5 6 -18 7.1 13 -10.5 8 -18 6.8 12.4 D0B080
-    tbox -12 9 4 6.6 10.7 -12 11 4 6.3 10.2 7A5236
-    blob -10 17 -16 4 1.4 7 56682E 0.6 leafy
-    blob -12 24 5 3 1.2 5 56682E 0.6 leafy
+    cliff -13 0 -5 15 23 40 B8905A strata 4 c2 7A5236
+    cliff -11 0 24 14 15 26 9A6A44 strata 3 c2 D0B080
+    blob -10 18.04 -16 4 1.4 7 56682E 0.6 leafy
+    blob -12 21.71 5 3 1.2 5 56682E 0.6 leafy
 
 shape RG_WINE_CELLAR
     home place:TIKVES | 0.004 14 45 | country

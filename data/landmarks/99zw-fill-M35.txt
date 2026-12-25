@@ -722,13 +722,10 @@ shape FL_XY_TEA_HOUSE
 shape FL_XY_BAOXIAO_PEAK
     # Jigong mountain's crowing peak: a granite crag shaped like a rooster's head over dark pine woods, a small lookout on the shoulder.
     tbox -4 0 0 18 26 -4 18 0 9 13 3E6236
-    tbox -5 17 1 8 11 -5 33 2 3.5 5 8E8C82
-    blob -5 34 2 4 5 5 A4A094 0.45
-    blob -4 38 5 2.8 3 3.6 ACA89C 0.4
-    blob -3.6 37.5 9 1.2 1.2 2.4 A4A094 0.5
-    spire -4.5 39.5 0 1.1 2.6 6 96928A
-    spire -4.5 40.5 2 1.1 2.6 6 96928A
-    spire -4.5 40 4 1.1 2.6 6 96928A
+    rock -4.5 15 1 15 24 22 8E8C82 table 0.55 rough 1.2
+    spire -4.5 38.02 0 1.1 2.6 6 96928A
+    spire -4.5 37.7 2 1.1 2.6 6 96928A
+    spire -4.5 36.38 4 1.1 2.6 6 96928A
     spire 2.8 16 0 2.2 6 7 365C36
     spire -10.89 13 10.03 2.2 6 7 2C5030
     spire -2.96 7 -18.83 2.2 6 7 365C36
@@ -3656,9 +3653,10 @@ shape FL_TA_DAIZONG_ARCH
 
 shape FL_TA_SOUTH_HEAVEN_GATE
     # The South Heaven Gate high on Mount Tai: the steep stair of the eighteen bends climbing a cleft between granite flanks to a red gate tower.
-    tbox -12 0 -19 16 13 -12 30 -16 7 5 6E7266
-    tbox -12 0 19 16 13 -12 30 16 7 5 767A6C
-    tbox -18 0 0 9 9 -18 24 0 5 7 8A877C
+    # Two granite flanks and the ledge the gate tower stands on.
+    rock -12 0 -19 28 30 19 6E7266 strata 2 c2 767A6C table 0.55 rough 1.1
+    rock -12 0 19 28 30 19 767A6C strata 2 c2 6E7266 table 0.55 rough 1.1
+    rock -17 0 0 17 28.6 17 8A877C table 1 rough 0.5
     box 16 0.45 0 0.75 0.5 3.2 B8B09C
     box 15.05 1.4 0 0.75 0.5 3.2 D0C8B4
     box 14.1 2.35 0 0.75 0.5 3.2 B8B09C
@@ -3689,20 +3687,20 @@ shape FL_TA_SOUTH_HEAVEN_GATE
     box -9.65 26.1 0 0.75 0.5 2.6 D0C8B4
     box -10.6 27.05 0 0.75 0.5 2.6 B8B09C
     box -11.55 28 0 0.75 0.5 2.6 D0C8B4
-    spire -2 6 -9 1.8 5 7 2A4A30
-    spire -4.6 9 11 1.8 5 7 2A4A30
-    spire -7.2 12 -13 1.8 5 7 2A4A30
-    spire -9.8 15 9 1.8 5 7 2A4A30
-    spire -2 18 -11 1.8 5 7 2A4A30
-    spire -4.6 21 13 1.8 5 7 2A4A30
-    spire -7.2 24 -9 1.8 5 7 2A4A30
-    spire -9.8 8 11 1.8 5 7 2A4A30
-    spire -2 11 -13 1.8 5 7 2A4A30
-    spire -4.6 14 9 1.8 5 7 2A4A30
-    spire -7.2 17 -11 1.8 5 7 2A4A30
-    spire -9.8 20 13 1.8 5 7 2A4A30
-    spire -2 23 -9 1.8 5 7 2A4A30
-    spire -4.6 7 11 1.8 5 7 2A4A30
+    spire -9.53 -0.66 -3.23 1.8 5 7 2A4A30
+    spire -9.99 -0.26 4.32 1.8 5 7 2A4A30
+    spire -7.2 5.5 -13 1.8 5 7 2A4A30
+    spire -11.12 0.28 5.8 1.8 5 7 2A4A30
+    spire -10.11 0.86 -3.39 1.8 5 7 2A4A30
+    spire -10.44 1.16 4.47 1.8 5 7 2A4A30
+    spire -10.07 -0.57 -5.01 1.8 5 7 2A4A30
+    spire -11.5 1.18 5.99 1.8 5 7 2A4A30
+    spire -10.11 0.47 -3.99 1.8 5 7 2A4A30
+    spire -9.99 0.56 3.52 1.8 5 7 2A4A30
+    spire -10.39 -0.27 -5.56 1.8 5 7 2A4A30
+    spire -9.8 9.11 13 1.8 5 7 2A4A30
+    spire -9.53 -0.66 -3.23 1.8 5 7 2A4A30
+    spire -9.99 -0.26 4.32 1.8 5 7 2A4A30
     box -13 32 0 4 3.5 7 A8342A
     box -8.95 30.6 0 0.04 2 1.6 241610
     tube -8.9 32.4 1.6 -8.9 33.01 1.48 0.25 5 D8D0BC
