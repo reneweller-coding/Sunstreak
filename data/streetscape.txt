@@ -1306,3 +1306,14 @@ tree      | place:AURANGABAD | NEEM*2 BANYAN
 tree      | place:SOLAPUR | NEEM
 # --- Own C10
 lamp      | place:WASHINGTON_DC | LAMP_GLOBES | reach=0
+# --- Fill M09
+tree | place:MARACAY | FLAMETREE*2 PALM
+tree | place:BARQUISIMETO | FLAMETREE NEEM
+tree | place:SANTA_CRUZ_DE_LA_SIERRA | PALM*2 FLAMETREE
+tree | place:AREQUIPA | PALM JACARANDA
+tree | place:COCHABAMBA | JACARANDA*3 PALM
+tree | place:CORDOBA | JACARANDA PLANE
+tree | place:MENDOZA_CITY | PLANE*5 POPLAR
+tree | place:SAN_MIGUEL_DE_TUCUMAN | ORANGE*3 JACARANDA
+lamp | place:AREQUIPA | LAMP_WALL_LANTERN | reach=0.6
+lamp | place:CORDOBA, place:MENDOZA_CITY, place:SAN_MIGUEL_DE_TUCUMAN | LAMP_CANDELABRA | reach=0

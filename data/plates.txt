@@ -1545,3 +1545,5 @@ code place:NAGPUR | MH31:900 MH49:100
 code place:NASHIK | MH15:900 MH12:100
 code place:AURANGABAD | MH20:900 MH12:100
 code place:SOLAPUR | MH13:900 MH12:100
+# --- Fill M09
+code place:AREQUIPA | V:940 A:60

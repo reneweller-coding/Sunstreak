@@ -2,7 +2,8 @@
 
 place MARACAY | MARACAY | VENEZUELA | GOLDEN | ARAGUA
     town
-    land 7E9258 748850 88946A
+    land 5E8A40 54783A 6E964E
+    ranges 2E5A36 5A8A7A 13
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -10,12 +11,26 @@ place MARACAY | MARACAY | VENEZUELA | GOLDEN | ARAGUA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.08 3 40
+    c 4E8E30
+    p PALM 0.025 3 30
+    c 4A8A38
+    p GLASS_TOWER 0.006 40 180
+    c D8CCB8
+    scatter ROYAL_PALMS 0.002 3 14
+    scatter BOUGAINVILLEA_WALL 0.002 3 10
+    scatter FRUIT_CUP_CART 0.003 0.8 3
+    landmark FL_MCY_MAESTRANZA 34 55
+    once 3
+    landmark FL_MCY_CATHEDRAL 22 34
+    once 3
+    landmark FL_MCY_SAMAN 16 30
+    once 6
 
 place BARQUISIMETO | BARQUISIMETO | VENEZUELA | TROPICAL | LARA
     town
-    land 7E9258 748850 88946A
+    land A8945C 9C8650 B8A470
+    ranges 8A7A58 A8A494 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -23,12 +38,24 @@ place BARQUISIMETO | BARQUISIMETO | VENEZUELA | TROPICAL | LARA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.025 3 40
+    c 7A8E44
+    p CACTUS 0.012 14 60
+    p GLASS_TOWER 0.008 40 180
+    c C8D0D0
+    scatter CARDON_CACTUS 0.0015 12 45
+    scatter BOUGAINVILLEA_WALL 0.002 3 10
+    scatter FRUIT_CUP_CART 0.002 0.8 3
+    landmark FL_BQM_OBELISK 34 60
+    once 4
+    landmark FL_BQM_CATHEDRAL 34 50
+    once 3
+    landmark FL_BQM_SANTA_ROSA 22 34
+    once 3
 
 place SANTA_CRUZ_DE_LA_SIERRA | SANTA CRUZ | BOLIVIA | NOON | SANTA CRUZ
     town
-    land 7E9258 748850 88946A
+    land 6E8A42 9A7048 7E9650
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -36,13 +63,26 @@ place SANTA_CRUZ_DE_LA_SIERRA | SANTA CRUZ | BOLIVIA | NOON | SANTA CRUZ
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 40
+    c 4E8A32
+    p PALM 0.045 3 40
+    c 468A38
+    scatter FL_SCZ_TOBOROCHI 0.0012 8 30
+    scatter ROYAL_PALMS 0.0015 3 14
+    scatter FRUIT_CUP_CART 0.002 0.8 3
+    landmark FL_SCZ_CATHEDRAL 24 36
+    once 3
+    landmark FL_SCZ_GALLERY_PALACE 20 30
+    once 3
+    landmark FL_SCZ_TOBOROCHI 12 22
+    once 5
 
 place AREQUIPA | AREQUIPA | PERU | DESERT | AREQUIPA
     peak cone 12 18 11 7A6C70 F4F6FA 0.82
     town
-    land C2A574 B89A68 CCB080
+    land BCA478 A89468 CCB888
+    cobbles
+    ranges 9A7E68 B8AAA8 7
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -50,13 +90,25 @@ place AREQUIPA | AREQUIPA | PERU | DESERT | AREQUIPA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.02 3 40
+    c 5A8A3E
+    p PALM 0.008 3 30
+    c 4E8438
+    scatter BOUGAINVILLEA_WALL 0.002 3 10
+    scatter PLAZA_FOUNTAIN 0.001 4 14
+    scatter SHOE_SHINE_CHAIR 0.0015 0.8 2
+    landmark FL_AQP_CATHEDRAL 30 46
+    once 3
+    landmark FL_AQP_COMPANIA 22 32
+    once 3
+    landmark FL_AQP_YANAHUARA 14 26
+    once 3
 
 place COCHABAMBA | COCHABAMBA | BOLIVIA | MORNING | COCHABAMBA
     peak massif -12 34 9 7A6660 F4F6FA 0.85
     town
-    land 7E9258 748850 88946A
+    land 8A8A54 7E7A48 9A9A62
+    ranges 6A5E58 8A8890 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -64,12 +116,25 @@ place COCHABAMBA | COCHABAMBA | BOLIVIA | MORNING | COCHABAMBA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 40
+    c 5A8838
+    p EUCALYPTUS 0.015 14 70
+    p PALM 0.008 3 30
+    c 4A8A38
+    scatter BOUGAINVILLEA_WALL 0.002 3 10
+    scatter HEAD_TRAY_SELLERS 0.001 0.8 3
+    scatter FRUIT_CUP_CART 0.002 0.8 3
+    landmark FL_CBB_CATHEDRAL 22 34
+    once 3
+    landmark FL_CBB_CORONILLA 40 70
+    once 3
+    landmark FL_CBB_PORTALES_PALACE 24 36
+    once 3
 
 place CORDOBA | CORDOBA | ARGENTINA | GOLDEN | CORDOBA
     town
-    land 7E9258 748850 88946A
+    land 7E8E4C 747E44 8E9C5C
+    ranges 5E6A58 8C9AA8 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -77,12 +142,24 @@ place CORDOBA | CORDOBA | ARGENTINA | GOLDEN | CORDOBA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 40
+    c 6A9436
+    p GLASS_TOWER 0.008 40 180
+    c A86850
+    scatter FL_CBA_TIPA 0.02 2 8
+    scatter CITY_KIOSK 0.0025 0.8 3
+    scatter STREET_CLOCK 0.001 0.8 2
+    landmark FL_CBA_COMPANIA 22 32
+    once 3
+    landmark FL_CBA_CABILDO 22 34
+    once 3
+    landmark FL_CBA_CATHEDRAL 26 40
+    once 3
 
-place MENDOZA_CITY | MENDOZA CITY | ARGENTINA | DESERT | MENDOZA
+place MENDOZA_CITY | MENDOZA CITY | ARGENTINA | NOON | MENDOZA
     town
-    land C2A574 B89A68 CCB080
+    land B09A6C 9C8A5C BEAA7C
+    ranges 7A6A72 E8EEF6 13
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -90,13 +167,23 @@ place MENDOZA_CITY | MENDOZA CITY | ARGENTINA | DESERT | MENDOZA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.08 3 40
+    c 5E9034
+    p POPLAR 0.025 8 60
+    c 5A8A34
+    scatter FL_MDZ_ACEQUIA 0.1 0.6 1.0
+    scatter CITY_KIOSK 0.0015 0.8 3
+    landmark FL_MDZ_PARK_GATES 18 30
+    once 3
+    landmark FL_MDZ_CERRO_GLORIA 45 75
+    once 3
+    landmark FL_MDZ_FOUNDING_RUINS 26 40
+    once 3
 
 place SAN_MIGUEL_DE_TUCUMAN | SAN MIGUEL DE TUCUMAN | ARGENTINA | MORNING | TUCUMAN
     peak ridge -20 40 8 56706A F4F6FA 0.85
     town
-    land 7E9258 748850 88946A
+    land 5E8E3C 528234 70A04C
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -104,5 +191,17 @@ place SAN_MIGUEL_DE_TUCUMAN | SAN MIGUEL DE TUCUMAN | ARGENTINA | MORNING | TUCU
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.06 3 40
+    c 4C8A30
+    p PALM 0.012 3 30
+    c 4A8A38
+    p GLASS_TOWER 0.004 40 180
+    c D0C4B0
+    scatter ORANGE_TREE_ROW 0.004 1 4
+    scatter CITY_KIOSK 0.0015 0.8 3
+    landmark FL_TUC_CASA_GOBIERNO 28 42
+    once 3
+    landmark FL_TUC_CASA_HISTORICA 14 24
+    once 4
+    landmark FL_TUC_SAN_FRANCISCO 24 36
+    once 3
