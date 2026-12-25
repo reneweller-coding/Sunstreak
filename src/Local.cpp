@@ -122,6 +122,11 @@ const CustomsData &customs()
                         post = postStyle( static_cast<uint8_t>( scheme ), static_cast<uint8_t>( body ) );
                 }
                 const std::string &key = head[0];
+                // works LINE SIGN: what a road work looks like (Works.h)
+                const bool worksHead = key == "works" && head.size() == 3;
+                const int  worksLine = worksHead ? worksLineByName( head[1] ) : -1;
+                const int  worksSign = worksHead ? worksSignByName( head[2] ) : -1;
+                const bool works = worksLine >= 0 && worksSign >= 0;
                 // motorway LANES, avenue LANES (of each carriageway); barrier KIND, island KIND
                 static const char *const medians[] = { "-",    "STEEL", "CONCRETE", "HEDGE", "CABLE",
                                                        "KERB", "LAWN",  "PALMS",    "TREES", "FENCE" };
@@ -177,7 +182,7 @@ const CustomsData &customs()
                 const bool figure = ( key == "waters" || key == "plastic" ) && head.size() == 2;   // 0 is a figure
                 const bool kerbs = key == "kerbs" && head.size() == 3 && head[1].size() == 6 && head[2].size() == 6;
                 if ( !flag && !number && !figure && !kerbs && style < 0 && lamp < 0 && post < 0 && !divided && !median &&
-                     !beside && kit < 0 )
+                     !beside && kit < 0 && !works )
                 {
                     ++g_roadErrors;
                     continue;
@@ -195,6 +200,12 @@ const CustomsData &customs()
                     if ( key == "cameras" ) c.m_cameras = true;
                     if ( lamp >= 0 ) c.m_lamp = static_cast<uint8_t>( lamp );
                     if ( post >= 0 ) c.m_post = static_cast<uint8_t>( post );
+                    if ( works )
+                    {
+                        c.m_works = true;
+                        c.m_worksLine = static_cast<WorksLineE>( worksLine );
+                        c.m_worksSign = static_cast<WorksSignE>( worksSign );
+                    }
                     if ( key == "quality" ) c.m_quality = value;
                     if ( key == "width" ) c.m_width = value;
                     if ( key == "shoulders" ) c.m_shoulders = true;

@@ -36,6 +36,14 @@ void setFind( LaunchOptions &o, std::string what )
         o.m_pack = "any:400";   // any club of the place, 400 m ahead
         return;
     }
+    if ( what.rfind( "roadworks", 0 ) == 0 )
+    {
+        // roadworks[:METRES]: start that far before the first road work (else 130)
+        const size_t colon = what.find( ':' );
+        o.m_findBefore = colon == std::string::npos ? 130.0f : static_cast<float>( std::atof( what.c_str() + colon + 1 ) );
+        o.m_find = 23;
+        return;
+    }
     if ( what.rfind( "railway", 0 ) == 0 )
     {
         // railway[:METRES] or railway-end[:METRES]: that much after the usual spot

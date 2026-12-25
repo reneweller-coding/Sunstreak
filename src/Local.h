@@ -9,6 +9,7 @@
 #include "Climate.h"
 #include "RoadEdge.h"
 #include "Track.h"
+#include "Works.h"
 
 #include <cstdint>
 
@@ -55,6 +56,9 @@ struct RoadCustoms
     Color      m_parapetTrim{};                  ///< and that of its posts
     PortalE    m_portal = PortalE::CONCRETE;     ///< its tunnel mouths and galleries
     Color      m_portalColour{};                 ///< their colour
+    bool       m_works = false;                  ///< some "works" line is for it
+    WorksLineE m_worksLine = WorksLineE::CONE;   ///< what stands along a road work's lane line
+    WorksSignE m_worksSign = WorksSignE::LAMP;   ///< and what announces it
 };
 
 // Delineator posts: a reflector scheme (the colours a post shows to the traffic of its own side and to the traffic

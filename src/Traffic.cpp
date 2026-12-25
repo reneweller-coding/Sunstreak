@@ -272,6 +272,10 @@ void Traffic::reset( uint64_t seed, double startS )
 {
     m_cars.clear();
     m_obstacles.clear();
+    m_sites.clear();
+    m_workers.clear();
+    m_siteAt = -1;
+    m_worksSeed = seed ^ 0x3087C5ull;
     m_rng = Rng( seed ^ 0x7AFF1Cull );
     m_spawnS = startS + 120.0;
     m_kerbS = startS + 40.0;
@@ -989,31 +993,73 @@ void Traffic::scanRoadworks( const Track &track, double upTo )
         const float  boundary = leftClosed ? -seg.m_halfWidth + w : seg.m_halfWidth - w;
         const double s = static_cast<double>( m_scanned ) * SegmentLength;
         const bool   zoneStart = !( track.segment( m_scanned - 1 ).m_flags & SEG_ROADWORKS );
+        // The shapes of the country (Works.h).
+        const BiomeDef   &place = biomeDef( track.stageBiome( track.stageAt( s ) ) );
+        const RoadCustoms custom = place.m_country ? roadCustoms( place ) : RoadCustoms();
+        const auto        piece = [&]( double at, float x, long nth )
+        {
+            Obstacle o;
+            o.m_s = at;
+            o.m_x = x;
+            o.m_style = static_cast<uint8_t>( custom.m_worksLine );
+            o.m_variant = static_cast<uint8_t>( custom.m_worksLine == WorksLineE::BAKE
+                                                    ? ( leftClosed ? 1 : 0 )
+                                                    : nth % worksVariants( custom.m_worksLine ) );
+            m_obstacles.push_back( o );
+        };
         if ( zoneStart )
         {
             // A taper of cones from the road's edge to the lane line, the arrow board in the closed lane.
             const float edge = leftClosed ? -seg.m_halfWidth + 0.4f : seg.m_halfWidth - 0.4f;
             for ( int k = 0; k < 5; ++k )
-            {
-                Obstacle o;
-                o.m_s = s - 24.0 + 6.0 * k;
-                o.m_x = lerpf( edge, boundary, static_cast<float>( k ) / 4.0f );
-                m_obstacles.push_back( o );
-            }
+                piece( s - 24.0 + 6.0 * k, lerpf( edge, boundary, static_cast<float>( k ) / 4.0f ), k );
             Obstacle board;
             board.m_s = s - 30.0;
             board.m_x = leftClosed ? -seg.m_halfWidth + w * 0.5f : seg.m_halfWidth - w * 0.5f;
             board.m_kind = leftClosed ? 2 : 1;
+            board.m_style = static_cast<uint8_t>( custom.m_worksSign );
             m_obstacles.push_back( board );
+            // The flagman stands on the verge beside their barrier, facing what comes.
+            if ( custom.m_worksSign == WorksSignE::FLAGMAN )
+                addWorker( track, s - 31.0, ( leftClosed ? -1.0f : 1.0f ) * ( seg.m_halfWidth + 0.7f ), PI, true );
+            // Every second road work has a machine and workers, a little way in.
+            m_siteAt = hash64( m_worksSeed ^ static_cast<uint64_t>( m_scanned ) ) & 1u ? m_scanned + 8 : -1;
         }
-        if ( m_scanned % 2 == 0 )
-        {
-            Obstacle o;
-            o.m_s = s;
-            o.m_x = boundary;
-            m_obstacles.push_back( o );
-        }
+        if ( m_scanned == m_siteAt ) addWorksite( track, m_scanned );
+        if ( m_scanned % 2 == 0 ) piece( s, boundary, m_scanned / 2 );
     }
+}
+
+void Traffic::addWorker( const Track &track, double s, float x, float yaw, bool flag )
+{
+    const BiomeDef &place = biomeDef( track.stageBiome( track.stageAt( s ) ) );
+    LookContext     ctx;
+    ctx.m_country = place.m_country;
+    ctx.m_region = place.m_region;
+    ctx.m_place = place.m_is.m_key;
+    ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
+    ctx.m_rural = true;
+    ctx.m_kind = KindE::WORKER;
+    const uint64_t key = hash64( m_worksSeed ^ static_cast<uint64_t>( s * 4.0 ) );
+    m_workers.push_back( { s, x, yaw, flag, pickLook( ctx, key ) } );
+}
+
+void Traffic::addWorksite( const Track &track, long index )
+{
+    const Segment &seg = track.segment( index );
+    const double   s = static_cast<double>( index ) * SegmentLength;
+    const float    closed = seg.m_blockedLanes & 1u ? -1.0f : 1.0f;   // the closed side
+    Worksite       site;
+    site.m_s = s;
+    // In the outer part of the closed lane, clear of the lane line.
+    site.m_x = closed * ( seg.m_halfWidth - seg.laneWidth() * 0.5f + 0.15f );
+    site.m_open = -closed;
+    site.m_machine =
+        static_cast<WorksMachineE>( ( hash64( m_worksSeed + static_cast<uint64_t>( index ) ) >> 8 ) % WorksMachines );
+    m_sites.push_back( site );
+    // One behind the machine in the closed lane, one on the verge looking across.
+    addWorker( track, s + 3.2, site.m_x, PI, false );
+    addWorker( track, s - 1.0, closed * ( seg.m_halfWidth + 0.6f ), closed < 0.0f ? PI * 0.5f : -PI * 0.5f, false );
 }
 
 void Traffic::update( float dt, const Track &track, PlayerCar &player, const Models &models, TrafficEvents &ev )
@@ -2224,6 +2270,26 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
     }
     std::erase_if( m_obstacles, [&]( const Obstacle &o )
                    { return o.m_life > 3.0f || ( !o.m_knocked && o.m_s < player.m_s - 60.0 ); } );
+
+    // The machines stand fast: whoever drives into the closed lane glances off towards the open road. The space runs
+    // on behind the machine, over the one who works there.
+    for ( Worksite &w : m_sites )
+    {
+        const double ds = player.m_s - w.m_s;
+        const float  reach = pw * 0.5f + WorksMachineHalfW;
+        const float  dx = ( player.m_x - w.m_x ) * w.m_open;
+        if ( player.m_airborne || ds < -pl * 0.5f - WorksMachineHalfL || ds > pl * 0.5f + 3.6f || std::abs( dx ) >= reach )
+            continue;
+        player.m_x = w.m_x + w.m_open * reach;
+        if ( !w.m_hit )
+        {
+            w.m_hit = true;
+            player.m_speed *= 0.6f;
+            player.m_shake = std::max( player.m_shake, 0.7f );
+        }
+    }
+    std::erase_if( m_sites, [&]( const Worksite &w ) { return w.m_s < player.m_s - 60.0; } );
+    std::erase_if( m_workers, [&]( const WorkPerson &w ) { return w.m_s < player.m_s - 60.0; } );
 }
 
 }   // namespace sunstreak

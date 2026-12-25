@@ -2286,29 +2286,24 @@ void Models::buildVehicles()
         }
     }
 
-    {   // Cone.
-        MeshBuilder mb;
-        mb.box( Vector3{ 0, 0.02f, 0 }, Vector3{ 0.24f, 0.02f, 0.24f }, rgb( 20, 20, 20 ) );
-        mb.cylinder( Vector3{ 0, 0.04f, 0 }, 0.2f, 0.03f, 0.72f, 8, rgb( 255, 104, 16 ), Mat{ 0.15f, 0.0f } );
-        mb.cylinder( Vector3{ 0, 0.34f, 0 }, 0.135f, 0.115f, 0.12f, 8, rgb( 250, 250, 250 ), Mat{ 0.5f, 0.0f } );
-        m_cone = mb.upload();
-    }
-    for ( int dir = 0; dir < 2; ++dir )
+    // Road works, in every country's shapes (Works.h).
+    auto made = []( auto build )
     {
         MeshBuilder mb;
-        for ( float x : { -0.9f, 0.9f } )
-            mb.tube( Vector3{ x, 0, 0 }, Vector3{ x, 0.6f, 0 }, 0.05f, 4, rgb( 200, 200, 200 ) );
-        mb.box( Vector3{ 0, 1.15f, 0 }, Vector3{ 1.05f, 0.58f, 0.06f }, rgb( 24, 24, 28 ) );
-        const float s = dir ? 1.0f : -1.0f;
-        for ( float off : { -0.45f, 0.1f } )
-        {
-            boardLine( mb, Vector2{ -s * ( off + 0.0f ), 1.5f }, Vector2{ -s * ( off + 0.35f ), 1.15f }, -0.08f, 0.16f,
-                       rgb( 255, 196, 40 ), Glow );
-            boardLine( mb, Vector2{ -s * ( off + 0.35f ), 1.15f }, Vector2{ -s * ( off + 0.0f ), 0.8f }, -0.08f, 0.16f,
-                       rgb( 255, 196, 40 ), Glow );
-        }
-        m_arrowBoard[dir] = mb.upload();
-    }
+        build( mb );
+        return mb.upload();
+    };
+    for ( int k = 0; k < WorksLines; ++k )
+        for ( int v = 0; v < worksVariants( static_cast<WorksLineE>( k ) ); ++v )
+            m_worksLine[k][v] = made( [&]( MeshBuilder &mb ) { buildWorksLine( mb, static_cast<WorksLineE>( k ), v ); } );
+    for ( int k = 0; k < WorksSigns; ++k )
+        for ( int dir = 0; dir < 2; ++dir )
+            m_worksSign[k][dir] =
+                made( [&]( MeshBuilder &mb ) { buildWorksSign( mb, static_cast<WorksSignE>( k ), dir ); } );
+    for ( int k = 0; k < WorksMachines; ++k )
+        m_worksMachine[k] = made( [&]( MeshBuilder &mb ) { buildWorksMachine( mb, static_cast<WorksMachineE>( k ) ); } );
+    m_worksArm = made( []( MeshBuilder &mb ) { buildWorksArm( mb ); } );
+    m_worksFlag = made( []( MeshBuilder &mb ) { buildWorksFlag( mb ); } );
     {   // Soft shadow: dark centre, transparent rim.
         MeshBuilder mb;
         const Color inner = { 0, 0, 0, 150 };
@@ -2840,8 +2835,17 @@ void Models::unload()
         if ( m.vaoId ) UnloadMesh( m );
     m_debris = {};
     m_traffic.clear();
-    UnloadMesh( m_cone );
-    for ( auto &m : m_arrowBoard ) UnloadMesh( m );
+    for ( auto &line : m_worksLine )
+        for ( Mesh &m : line )
+            if ( m.vaoId ) UnloadMesh( m );
+    for ( auto &sign : m_worksSign )
+        for ( Mesh &m : sign ) UnloadMesh( m );
+    for ( Mesh &m : m_worksMachine ) UnloadMesh( m );
+    UnloadMesh( m_worksArm );
+    UnloadMesh( m_worksFlag );
+    m_worksLine = {};
+    m_worksSign = {};
+    m_worksMachine = {};
     UnloadMesh( m_shadow );
     for ( auto &m : m_policeFlash )
         if ( m.vaoId ) UnloadMesh( m );

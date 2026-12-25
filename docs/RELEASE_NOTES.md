@@ -21,6 +21,9 @@
 - **Guard rails, bridge railings and tunnel mouths by country:** wire ropes in New Zealand, timber beams in Canada, brown
   steel in Japan's hills, painted posts on the bends of the Andes, low walls in Italy, balustrades on Chinese bridges. One
   drives into a masonry arch in France, into bare rock in Norway, through a painted gate in Mexico.
+- **Road works by country:** warning boards with lamps in Germany, orange barrels in the United States, painted drums in
+  Kenya, bamboo in India, plastic animals and a waving dummy in Japan, announced by an arrow, a diamond board or a man with
+  a flag. In half of them a roller, a digger or a tar kettle stands in the closed lane with its workers.
 - **By the side of country roads:** kilometre stones, bus shelters from Finnish logs to coral stone, wayside crosses,
   shrines and fountains, and warning signs for the animals of the land: 73 new things in all.
 - **Working vehicles:** 46 of them in the traffic by country: post vans, refuse lorries (with the crew on the step in

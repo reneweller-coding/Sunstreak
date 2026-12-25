@@ -1427,6 +1427,13 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
         if ( params.m_length <= 0.0 ) params.m_length = 10000.0;
         m_setup.m_params = params;
     }
+    if ( m_options.m_find == 23 )
+    {
+        // Testing: the place all the way, so that the road work found is one of its country, and many of them.
+        params.m_biome = m_options.m_startBiome;
+        params.m_obstacles = 9;
+        m_setup.m_params = params;
+    }
     double startS = params.m_startLine - 9.0;
     if ( m_options.m_startDistance > 0.0f )
     {
@@ -1595,10 +1602,12 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
         const uint16_t want = m_options.m_find == 1    ? SEG_TUNNEL
                               : m_options.m_find == 10 ? SEG_JUMP
                               : m_options.m_find == 15 ? SEG_SUMMIT
+                              : m_options.m_find == 23 ? SEG_ROADWORKS
                                                        : SEG_BRIDGE;
         const float    steep = m_options.m_find == 16 ? 0.1f : -1.0f;   // a humped bridge
         bool           foundSpot = false;   // a place without such a spot within reach keeps the start line
-        for ( double s = 0.0; s < 60000.0; s += 1000.0 )
+        const double   reach = m_options.m_find == 23 ? 400000.0 : 60000.0;   // road works are rare
+        for ( double s = 0.0; s < reach; s += 1000.0 )
         {
             probe.generateTo( s + 1000.0 );
             for ( long i = static_cast<long>( s / SegmentLength );
@@ -1611,7 +1620,11 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
                          : ( probe.segment( i ).m_flags & want ) && probe.segment( i ).m_grade > steep )
                 {
                     startS = std::max( params.m_startLine - 9.0,
-                                       static_cast<double>( i ) * SegmentLength - ( m_options.m_find == 19 ? 0.0 : want == SEG_JUMP ? 30.0 : 160.0 ) );
+                                       static_cast<double>( i ) * SegmentLength -
+                                           ( m_options.m_find == 23   ? static_cast<double>( m_options.m_findBefore )
+                                             : m_options.m_find == 19 ? 0.0
+                                             : want == SEG_JUMP       ? 30.0
+                                                                      : 160.0 ) );
                     foundSpot = true;
                     s = 1e9;
                     break;
