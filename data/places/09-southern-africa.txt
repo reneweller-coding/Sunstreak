@@ -44,6 +44,8 @@ roam zebra 4 8 15 60 graze 1
     scatter WL_BUFFALO_BIRDS 0.01 10 30 1.1 1.3
     scatter WL_NEST_TREE 0.008 11 35 1.1 1.3
     scatter WL_IMPALAS 0.008 13 40 1.1 1.3
+    landmark OW_DELTA_TENT_CAMP 30 70
+    once 3
 
 place KALAHARI | KALAHARI | BOTSWANA | DESERT | GHANZI
 park desert
@@ -166,6 +168,9 @@ place BAOBAB_AVENUE | AVENUE OF BAOBABS | MADAGASCAR | SUNSET | MENABE
     v 1
     p COTTAGE 0.006 15 80
     c B8703C 8A7A5A
+    landmark OW_BAOBABS_AMOUREUX 35 70
+    landmark OW_LILY_POND 22 40
+    once 3
 
 place SEYCHELLES | SEYCHELLES | SEYCHELLES | TROPICAL
     sea 1 0 -2
