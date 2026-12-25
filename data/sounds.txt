@@ -383,3 +383,14 @@ ship_horn      | place:KHULNA | town | any | 0.08 | 0.35 | 700
 ship_horn | place:STOCKTON, place:PORTLAND | town | any | 0.10 | 0.45 | 900
 mission_bell | place:TUCSON, place:EL_PASO | town | day,dusk | 0.15 | 0.45 | 500
 church_bells | place:SACRAMENTO | town | day | 0.10 | 0.40 | 500
+# --- Fill M14
+church_bells   | place:PADUA, place:ANTWERP | town | dawn,day,dusk | 0.25 | 0.70 | 550
+tram_bell      | place:PADUA, place:ANTWERP, place:KATOWICE, place:KHARKIV, place:DNIPRO, place:ODESA | town | dawn,day,dusk,night | 0.40 | 0.55 | 250
+seagulls       | place:MALAGA, place:ANTWERP, place:ODESA | town | dawn,day,dusk | 0.20 | 0.45 | 300
+ship_horn      | place:ANTWERP, place:ODESA | town | any | 0.10 | 0.45 | 900
+market         | place:PADUA | town | day | 0.25 | 0.45 | 200
+
+# --- Fill M44
+tram_bell      | place:DONETSK | town | dawn,day,dusk,night | 0.35 | 0.55 | 250
+seagulls       | place:GAZA | town | dawn,day,dusk | 0.20 | 0.45 | 300
+market         | place:GAZA | town | day,dusk | 0.30 | 0.45 | 200

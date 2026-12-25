@@ -115,3 +115,8 @@ fresh 80 | place:SARGODHA, place:SIALKOT
 # --- Fill M02
 walls damp 0.3 | place:PORTLAND
 walls dust 0.35 | place:TUCSON, place:EL_PASO
+# --- Fill M14
+fresh 65 | place:KHARKIV, place:DNIPRO, place:ODESA
+
+# --- Fill M44
+fresh 70 | place:DONETSK, place:GAZA

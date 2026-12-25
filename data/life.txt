@@ -318,3 +318,9 @@ swimmers | place:SIARGAO | water | any | 0.08
 # --- Fill M23
 anglers | place:CHITTAGONG, place:KHULNA | water | any | 0.08
 boat_launch | place:KHULNA | water | any | 0.08
+# --- Fill M14
+anglers | place:ODESA, place:DNIPRO, place:ANTWERP | water | any | 0.06
+
+# --- Fill M44
+anglers | place:DONETSK | water | any | 0.06
+boat_launch | place:GAZA | water | any | 0.12

@@ -1462,3 +1462,14 @@ code place:GEORGE_TOWN | P:850 W:50 K:50 A:50
 # --- Fill M23
 code place:CHITTAGONG | চট্টগ্রাম:900 ঢাকা:100
 code place:KHULNA | খুলনা:900 ঢাকা:100
+# --- Fill M14
+code place:PADUA | PD:1
+code place:KATOWICE | SK:1
+code place:KHARKIV | AX:1
+code place:DNIPRO | AE:1
+code place:ODESA | BH:1
+
+# --- Fill M44
+code place:DONETSK | AH:1
+plate place:GAZA | 3-9999-99 | long | face F2F2EC ink 00703C rim 00703C | band right F2F2EC P ink 00703C; emboss
+plate place:GAZA | 3-9999-30 | long | face 00703C ink F2F2EC rim F2F2EC | band right 00703C P; emboss | for taxi bus
