@@ -46,3 +46,5 @@ maples      | --play --autopilot --travel --biome AUTUMN --time day --weather cl
 forest      | --play --autopilot --travel --biome BLACK_FOREST --time day --weather clear --season summer --seed 3 --distance 1860 --quit-after 7
 plaster     | --play --autopilot --travel --biome VENICE --time day --weather clear --season summer --seed 3 --distance 600 --quit-after 7
 stilts      | --play --autopilot --travel --biome GANVIE --time day --weather clear --seed 3 --distance 900 --quit-after 7
+park        | --play --autopilot --travel --biome AMBOSELI --time day --weather clear --date 07-10 --seed 3 --distance 1500 --quit-after 8
+peak        | --play --autopilot --travel --biome ARAUCANIA --time day --weather clear --season summer --seed 3 --distance 1500 --quit-after 7

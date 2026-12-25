@@ -77,8 +77,10 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   (Numbeo's index: scooter swarms, chaos, tractors, road trains), the road quality, and from OpenStreetMap the poles,
   lamps and guard rails of each place.
 - **Every town has a face of its own.** 444 towns, from Manhattan to Chefchaouen and nearly every capital
-  among them, each with a house shape and a landmark of its own, shops with signs in the language of the place, its pavements, lamps and waterfront; in the country the
-  villages of the region.
+  among them, each with a house shape, a landmark and something at its kerbs that no other has, shops with signs in the
+  language of the place, its pavements, lamps and waterfront; in the country the villages of the region.
+- **Famous mountains on the horizon.** Fuji, Kilimanjaro, Ararat, Etna, Table Mountain and some 150 more stand over their
+  places for the whole stage, snow-capped or smoking, move across the sky as the road turns and hide in fog and snow.
 - **National parks in 118 countries,** from Yosemite and the Grand Canyon to the Serengeti: their rock, forests, animals,
   gates and signs, without fields or fences; and large countries in several regions, each with its own land and villages.
 - **Farmland as it is farmed there.** Walled pastures in Ireland, terraced paddies on Bali, watered circles in Texas,
@@ -617,7 +619,8 @@ viewer, every landmark and creature alone under its first place's sky, to turn a
   `fields`, `shine`, `road`, `kerbs`, `sand`), the land (`hills`, `sea`), the road (`drive`, `bends`, `posts`, `lamps`,
   `gantries`, `rails`, `tunnels`, `bridges`), the things beside it (`p KIND chance nearest farthest`, painted with `c`,
   varied with `v`, `pastel`, `floating`, `once`; `landmark NAME nearest farthest [scale]`; `scatter NAME ...` strews a
-  landmark shape), `like ID` to start from another place or a `template`, `drop KIND` to take a rule away, `island NAME`
+  landmark shape), the mountain on its horizon (`peak`), a national park (`park`, `parkname`, `roam`; both in
+  `data/README.txt`), `like ID` to start from another place or a `template`, `drop KIND` to take a rule away, `island NAME`
   for a place on an island of its own, `cobbles` for an old town, `namealone` for a town whose status is disputed (it is shown without a country), and for
   the seas `underwater`, `swim NAME weight liftMin liftMax [min max] [circle]` (circle: round over the tube, as sharks do) and `crossing ferry|train`.
   New places go into new files after the last one, so the numbers of the old ones (and the track codes that use them)

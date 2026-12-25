@@ -35,7 +35,9 @@ has a national park to drive through.
   tied with ropes in Connemara, rondavels in Lesotho, stilt houses on the coast of Guyana.
 - **Fast trains only where they run:** the viaduct beside the road stands in regions a fast line really passes, no longer
   in Lapland, the Himalaya or Chukotka.
-- **Clear mountains:** haze lies low, so that peaks stand out against the sky.
+- **Famous mountains on the horizon:** 161 places show their mountain all stage long: Fuji, Kilimanjaro, Ararat, Etna,
+  Teide, Taranaki, Table Mountain, Sakurajima with its smoke. It moves across the sky as the road turns, glows at sunset
+  and hides in fog and heavy snow. Haze lies low, so that peaks stand out against the sky.
 - **Trees with leaves:** 177 kinds of trees, palms and shrubs grow where they belong, with bark, blossom, fruit, autumn
   colours and bare crowns by the month. Avenues line the roads that have them, ferns and moss cover the ground of the
   woods, grass is finer, and flowers cover the land in their weeks, from bluebells to the desert of Namaqualand.
