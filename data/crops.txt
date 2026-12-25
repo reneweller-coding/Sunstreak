@@ -1536,3 +1536,32 @@ apple orchard | place:GREEN_MOUNTAIN | 6-10 | apples | 0.60
 grapes | place:GREEN_MOUNTAIN | 5-9 | vines | 0.40
 barley | place:GREEN_MOUNTAIN | 4-5 | barley | 0.40
 ripe barley | place:GREEN_MOUNTAIN | 6-7 | wheat | 0.40
+
+# --- Fill R29
+Moldavian maize | place:MOLDAVIAN_HILLS | 7-9 | maize | 0.25
+haystacks on the Moldavian meadows | place:MOLDAVIAN_HILLS | 7-10 | stubble_haystacks | 0.45
+potatoes | place:MOLDAVIAN_HILLS | 6-9 | potatoes | 0.15
+flower meadows | place:MOLDAVIAN_HILLS | 5-6 | meadow | 0.6
+Sumadija plum orchards | place:SUMADIJA | 5-9 | plums | 0.6
+plum blossom | place:SUMADIJA | 4 | cherry_blossom | 0.5
+bare plum orchards | place:SUMADIJA | 11-3 | orchard_bare | 0.5
+Sumadija maize | place:SUMADIJA | 7-9 | maize | 0.25
+high pastures | place:STARA_PLANINA | 5-9 | alpine | 0.6
+mountain hay | place:STARA_PLANINA | 7-9 | stubble_haystacks | 0.25
+Krajina plum trees | place:KRAJINA | 5-9 | plums | 0.25
+Krajina maize | place:KRAJINA | 7-9 | maize | 0.25
+Krajina meadows | place:KRAJINA | 4-10 | meadow | 0.45
+Alsace vines | place:ALSACE | 5-8 | vines | 1.0
+Alsace vines in autumn colours | place:ALSACE | 9-10 | vines_autumn | 1.0
+bare Alsace vines | place:ALSACE | 11-4 | vines_bare | 1.0
+Perigord walnut orchards | place:PERIGORD | 4-10 | walnuts | 0.6
+bare walnut orchards | place:PERIGORD | 11-3 | orchard_bare | 0.5
+tobacco | place:PERIGORD | 6-9 | tobacco | 0.3
+Perigord maize | place:PERIGORD | 7-9 | maize | 0.2
+vines of the inlets | place:RIAS_BAIXAS | 5-10 | vines | 0.45
+Galician maize | place:RIAS_BAIXAS | 7-9 | maize | 0.3
+cabbage patches | place:RIAS_BAIXAS | all | cabbages | 0.15
+stony barley | place:MAESTRAZGO | 5-7 | barley | 0.3
+stubble of the hill fields | place:MAESTRAZGO | 8-10 | stubble | 0.3
+ploughed red earth | place:MAESTRAZGO | 11-4 | ploughed | 0.3
+hill almonds | place:MAESTRAZGO | 2-3 | almond_blossom | 0.15

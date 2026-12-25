@@ -343,3 +343,17 @@ oleander | place:SAOURA | 4-9 | flowers_pink | 0.08
 spring flowers | place:ORANIE | 3-6 | flowers_yellow | 0.3
 desert gourds | place:ACACUS | all | desert_yellow | 0.05
 cyclamen and asphodel | place:GREEN_MOUNTAIN | all | flowers_pink | 0.15
+
+# --- Fill R29
+Moldavian meadow flowers | place:MOLDAVIAN_HILLS | 5-8 | flowers_white | 0.3
+yellow hay meadow | place:MOLDAVIAN_HILLS | 5-8 | flowers_yellow | 0.25
+field poppies of Sumadija | place:SUMADIJA | 5-7 | flowers_red | 0.25
+high mountain grass | place:STARA_PLANINA | all | grass_gold | 0.5
+mountain thyme | place:STARA_PLANINA | 6-8 | flowers_purple | 0.25
+river ferns | place:KRAJINA | 5-10 | fern | 0.35
+river flag iris | place:KRAJINA | 5-7 | flowers_yellow | 0.2 | wet
+vineyard daisies | place:ALSACE | 4-9 | flowers_white | 0.2
+Perigord meadow flowers | place:PERIGORD | 5-8 | flowers_yellow | 0.2
+Galician hydrangeas | place:RIAS_BAIXAS | 6-9 | flowers_blue | 0.3
+bracken of the inlets | place:RIAS_BAIXAS | all | fern | 0.12
+dry thistles of the sierra | place:MAESTRAZGO | all | tuft_dry | 0.35

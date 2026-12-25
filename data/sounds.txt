@@ -555,3 +555,9 @@ temple_bell    | place:BHUBANESWAR | town | dawn,day,dusk | 0.20 | 0.55 | 350
 # --- Fill M19
 seagulls       | place:POINTE_NOIRE, place:GQEBERHA, place:BENGUELA | town,coast | dawn,day,dusk | 0.40 | 0.50 | 350
 ship_horn      | place:POINTE_NOIRE, place:BUJUMBURA, place:GOMA | town | any | 0.08 | 0.45 | 900
+
+# --- Fill R29
+sheep_bells | place:MOLDAVIAN_HILLS, place:STARA_PLANINA, place:MAESTRAZGO | village,field | dawn,day,dusk | 0.35 | 0.45 | 240
+church_bells | place:ALSACE, place:PERIGORD | village | dawn,day,dusk | 0.20 | 0.6 | 450
+frogs | place:KRAJINA | village | dusk,night | 0.4 | 0.45 | 250
+seagulls | place:RIAS_BAIXAS | coast,village | dawn,day,dusk | 0.5 | 0.5 | 300

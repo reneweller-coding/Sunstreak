@@ -308,3 +308,9 @@ fresh 75 | place:JAMSHEDPUR
 cars 45 0.3 | place:MBUJI_MAYI, place:KANANGA
 cars 25 0.2 | place:BUKAVU, place:LUBUMBASHI
 fresh 75 | place:GQEBERHA, place:BENGUELA, place:BUJUMBURA
+
+# --- Fill R29
+walls damp 0.35 | place:RIAS_BAIXAS
+walls damp 0.2 | place:MOLDAVIAN_HILLS, place:KRAJINA
+walls dust 0.3 | place:MAESTRAZGO
+fresh 85 | place:ALSACE, place:MOLDAVIAN_HILLS

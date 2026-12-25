@@ -366,3 +366,8 @@ HERD_GOATS | place:BARI_COAST, place:DENKALIA | all | any | 0.06 | scatter
 # --- Fill R17
 HERD_ZEBU | place:LIPTAKO | all | any | 0.08 | edge
 HERD_CAMELS | place:IFOGHAS, place:TIBESTI, place:TAGANT | all | any | 0.06 | edge
+
+# --- Fill R29
+HERD_GEESE | place:PERIGORD | all | meadow, stubble, ploughed, orchard_bare | 0.20 | edge
+HERD_BLACKFACE_SHEEP | place:MAESTRAZGO | all | stubble, ploughed, barley | 0.20 | edge
+HERD_IBERIAN_PIGS | place:SUMADIJA | all | plums, orchard_bare, stubble | 0.10 | edge
