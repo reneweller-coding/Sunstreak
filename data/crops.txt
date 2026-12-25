@@ -36,10 +36,10 @@ ploughed land | fleet:EUROPE, fleet:BRITISH, fleet:EASTERN, fleet:NORTH_AMERICA,
 pasture | fleet:BRITISH, country:NETHERLANDS, country:DENMARK, country:BELGIUM, country:SWITZERLAND, country:AUSTRIA, country:LUXEMBOURG | 4-10 | meadow | 0.35 | mild
 
 # --- Maize, sunflowers, rapeseed, soya, potatoes
-young maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 5-6 | maize_young | 0.15
-maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 7-9 | maize | 0.25
-ripe maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 10 | maize_dry | 0.20
-maize stubble | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA | 11 | stubble | 0.20
+young maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA, -country:NORWAY, -country:ICELAND, -country:MONGOLIA, -region:CANADA/SASKATCHEWAN, -region:CANADA/ALBERTA, -region:CANADA/NORTHWEST TERRITORIES, -region:CHINA/TIBET, -region:CHINA/QINGHAI | 5-6 | maize_young | 0.15
+maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA, -country:NORWAY, -country:ICELAND, -country:MONGOLIA, -region:CANADA/SASKATCHEWAN, -region:CANADA/ALBERTA, -region:CANADA/NORTHWEST TERRITORIES, -region:CHINA/TIBET, -region:CHINA/QINGHAI | 7-9 | maize | 0.25
+ripe maize | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA, -country:NORWAY, -country:ICELAND, -country:MONGOLIA, -region:CANADA/SASKATCHEWAN, -region:CANADA/ALBERTA, -region:CANADA/NORTHWEST TERRITORIES, -region:CHINA/TIBET, -region:CHINA/QINGHAI | 10 | maize_dry | 0.20
+maize stubble | fleet:EUROPE, fleet:EASTERN, fleet:NORTH_AMERICA, country:TURKEY, country:CHINA, -country:NORWAY, -country:ICELAND, -country:MONGOLIA, -region:CANADA/SASKATCHEWAN, -region:CANADA/ALBERTA, -region:CANADA/NORTHWEST TERRITORIES, -region:CHINA/TIBET, -region:CHINA/QINGHAI | 11 | stubble | 0.20
 sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN, -place:SERRA_DA_ESTRELA, -place:MADEIRA, -place:AZORES, -place:MINHO | 7-8 | sunflowers | 0.30
 sunflowers | country:UKRAINE | 7-8 | sunflowers | 0.25
 ripe sunflowers | country:FRANCE, country:SPAIN, country:HUNGARY, country:BULGARIA, country:UKRAINE, country:ROMANIA, country:RUSSIA, country:TURKEY, country:ITALY, country:MOLDOVA, country:SERBIA, country:PORTUGAL, country:KAZAKHSTAN, -place:SERRA_DA_ESTRELA, -place:MADEIRA, -place:AZORES, -place:MINHO | 9 | sunflowers_dry | 0.30
@@ -52,8 +52,8 @@ rapeseed | country:CHINA | 3-4 | rapeseed | 0.30
 rapeseed | region:CHINA/QINGHAI | 7-8 | rapeseed | 0.50
 rapeseed | country:AUSTRALIA | 8-10 | rapeseed | 0.25
 rapeseed | place:JEJU | 3-4 | rapeseed | 0.60
-soya | country:USA, country:CANADA | 6-8 | soya | 0.20
-ripe soya | country:USA, country:CANADA | 9-10 | soya_ripe | 0.25
+soya | country:USA, country:CANADA, -region:CANADA/SASKATCHEWAN, -region:CANADA/ALBERTA, -region:CANADA/BRITISH COLUMBIA, -place:CAPE_COD | 6-8 | soya | 0.20
+ripe soya | country:USA, country:CANADA, -region:CANADA/SASKATCHEWAN, -region:CANADA/ALBERTA, -region:CANADA/BRITISH COLUMBIA, -place:CAPE_COD | 9-10 | soya_ripe | 0.25
 soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:CONCEPCION_PARAGUAY | 12-3 | soya | 0.45
 ripe soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:CONCEPCION_PARAGUAY | 3-5 | soya_ripe | 0.40
 soya | country:BRAZIL, country:PARAGUAY, country:ARGENTINA, country:URUGUAY, -place:CATAMARCA, -place:NEUQUEN, -place:MENDOZA, -place:SAN_JUAN_AR, -place:HUMAHUACA, -place:SERTAO, -place:RECONCAVO, -place:ACRE, -place:MARAJO, -place:PAMPA_GAUCHO, -place:PARANA_PINES, -place:SANTA_CATARINA, -place:MINAS_COFFEE, -place:GOIAS | 12-3 | soya | 0.45
@@ -136,11 +136,11 @@ fallow | all | 5-9 | meadow | 0.20 | mild
 # The farmland of the fields (data/fields.txt): what each country is known for, besides the above
 
 # --- Rice by the month. Where the fields are paddies only these are sown.
-rice seedlings | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 5-6 | rice_flooded | 0.60
-green rice | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 7-8 | rice | 0.60
-golden rice | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 9-10 | rice_gold | 0.60
-rice stubble | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 10-11 | rice_stubble | 0.30
-winter paddies | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA | 11-4 | rice_stubble | 0.20
+rice seedlings | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA, -region:CHINA/TIBET, -region:CHINA/QINGHAI, -region:CHINA/XINJIANG | 5-6 | rice_flooded | 0.60
+green rice | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA, -region:CHINA/TIBET, -region:CHINA/QINGHAI, -region:CHINA/XINJIANG | 7-8 | rice | 0.60
+golden rice | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA, -region:CHINA/TIBET, -region:CHINA/QINGHAI, -region:CHINA/XINJIANG | 9-10 | rice_gold | 0.60
+rice stubble | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA, -region:CHINA/TIBET, -region:CHINA/QINGHAI, -region:CHINA/XINJIANG | 10-11 | rice_stubble | 0.30
+winter paddies | country:JAPAN, SOUTH KOREA, NORTH KOREA, TAIWAN, CHINA, -region:CHINA/TIBET, -region:CHINA/QINGHAI, -region:CHINA/XINJIANG | 11-4 | rice_stubble | 0.20
 flooded terraces | region:CHINA/YUNNAN, GUIZHOU, GUANGXI | 12-4 | rice_flooded | 0.60
 rice seedlings | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 6-7 | rice_flooded | 0.60
 green rice | country:VIETNAM, THAILAND, LAOS, CAMBODIA, MYANMAR, PHILIPPINES, -place:SUMBA, -place:CENTRAL_HIGHLANDS_VN, -place:BUKIDNON | 8-9 | rice | 0.60
@@ -275,7 +275,7 @@ sugar cane | country:PAKISTAN, THAILAND, MEXICO, PHILIPPINES, HAITI, EL SALVADOR
 sugar cane | region:AUSTRALIA/QUEENSLAND | all | sugar_cane | 0.50
 sugar cane | region:INDIA/UTTAR PRADESH, MAHARASHTRA | all | sugar_cane | 0.10
 sugar cane | region:ARGENTINA/TUCUMAN | all | sugar_cane | 0.35
-cotton | region:USA/MISSISSIPPI, TEXAS, ALABAMA, SOUTH CAROLINA, NORTH CAROLINA | 9-11 | cotton | 0.30
+cotton | region:USA/MISSISSIPPI, TEXAS, ALABAMA, SOUTH CAROLINA, NORTH CAROLINA, -place:SMOKY_MOUNTAINS, -place:TAIL_OF_THE_DRAGON | 9-11 | cotton | 0.30
 cotton | country:UZBEKISTAN, TURKMENISTAN, TAJIKISTAN | 8-10 | cotton | 0.40
 cotton | country:MALI, BURKINA FASO, BENIN, CHAD, SUDAN, TOGO | 10-11 | cotton | 0.20
 cotton | region:INDIA/GUJARAT, MAHARASHTRA, TELANGANA | 10-12 | cotton | 0.30
@@ -337,7 +337,7 @@ wheat | region:USA/KANSAS, OKLAHOMA, NORTH DAKOTA, MONTANA, WASHINGTON, COLORADO
 green wheat | region:USA/KANSAS, OKLAHOMA, NORTH DAKOTA, MONTANA, WASHINGTON, COLORADO | 3-5 | wheat_green | 0.55
 sorghum | region:USA/TEXAS, KANSAS | 7-10 | sorghum | 0.25
 sunflowers | region:USA/NORTH DAKOTA, SOUTH DAKOTA, KANSAS | 8 | sunflowers | 0.12
-cotton | region:USA/MISSISSIPPI, TEXAS, ALABAMA, GEORGIA, SOUTH CAROLINA, NORTH CAROLINA, ARKANSAS, LOUISIANA, TENNESSEE | 9-11 | cotton | 0.45
+cotton | region:USA/MISSISSIPPI, TEXAS, ALABAMA, GEORGIA, SOUTH CAROLINA, NORTH CAROLINA, ARKANSAS, LOUISIANA, TENNESSEE, -place:SMOKY_MOUNTAINS, -place:TAIL_OF_THE_DRAGON | 9-11 | cotton | 0.45
 young cotton | region:USA/MISSISSIPPI, ALABAMA, GEORGIA, ARKANSAS, TEXAS | 5-8 | soya | 0.20
 rice | region:USA/ARKANSAS, LOUISIANA, CALIFORNIA | 5 | rice_flooded | 0.15
 rice | region:USA/ARKANSAS, LOUISIANA, CALIFORNIA | 6-8 | rice | 0.18
@@ -1721,3 +1721,25 @@ pineapples | place:BUKIDNON | all | pineapples | 0.60
 maize | place:BUKIDNON | all | maize | 0.20
 sugar cane | place:BUKIDNON | all | sugar_cane | 0.15
 coconut grove | place:SAMAR | all | coconuts | 0.60
+# --- Package 104, point four
+mandarin orchards | region:JAPAN/SHIKOKU | 11-12 | oranges | 0.15
+mandarin orchards in leaf | region:JAPAN/SHIKOKU | 5-10 | orchard_green | 0.12
+sugar beet of Hokkaido | region:JAPAN/HOKKAIDO | 6-10 | sugar_beet | 0.15
+goji berries | region:CHINA/NINGXIA | 6-9 | chillies | 0.25
+wine grapes | region:CHINA/NINGXIA | 5-10 | vines | 0.2
+cotton | region:TURKEY/AEGEAN, region:TURKEY/MEDITERRANEAN, region:TURKEY/SOUTHEASTERN ANATOLIA | 9-10 | cotton | 0.15
+bananas of the south coast | region:TURKEY/MEDITERRANEAN | all | bananas | 0.08
+pistachio orchards | region:TURKEY/SOUTHEASTERN ANATOLIA | 5-10 | pistachios | 0.2
+saffron crocus | region:ITALY/ABRUZZO | 10-11 | saffron | 0.08
+lemon groves | region:SPAIN/MURCIA | all | lemons | 0.2
+buckwheat in flower | region:VIETNAM/HA GIANG | 10-12 | buckwheat | 0.2
+mezcal agaves | region:MEXICO/OAXACA | all | agave | 0.2
+sugar cane | region:SOUTH AFRICA/KWAZULU-NATAL | all | sugar_cane | 0.15
+walnut orchards | region:ARGENTINA/CATAMARCA | 10-4 | walnuts | 0.2
+olive groves | region:ARGENTINA/LA RIOJA, region:ARGENTINA/CATAMARCA | all | olives | 0.2
+rice of Demerara | place:DEMERARA | all | rice | 0.4
+peach orchards | place:HILL_COUNTRY | 5-8 | peaches | 0.1
+orange groves of the Algarve | place:ALGARVE | 11-4 | oranges | 0.15
+coconut palms of the delta | region:VIETNAM/CAN THO | all | coconuts | 0.15
+saffron of Khorasan | region:IRAN/RAZAVI KHORASAN | 10-11 | saffron | 0.15
+coconut groves of Bicol | region:PHILIPPINES/ALBAY | all | coconuts | 0.2

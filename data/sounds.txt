@@ -37,14 +37,14 @@ church_bells   | fleet:EUROPE, fleet:BRITISH, -country:TURKEY, -country:GREENLAN
 church_bells   | fleet:EUROPE, fleet:BRITISH, -country:TURKEY | town | day,dusk | 0.15 | 0.70 | 500
 church_bells   | fleet:LATIN, -country:MEXICO | shape:CHURCH | day,dusk | 0.25 | 0.70 | 500
 mission_bell   | country:MEXICO, country:PHILIPPINES | town,village,shape:CHURCH | dawn,day,dusk | 0.35 | 0.75 | 450
-orthodox_bells | country:RUSSIA, country:UKRAINE, country:BELARUS, country:BULGARIA, country:ROMANIA, country:SERBIA, country:MOLDOVA, country:GEORGIA, country:GREECE, country:MONTENEGRO, country:NORTH MACEDONIA, country:ARMENIA, country:ETHIOPIA | town,village,shape:ONION_CHURCH | dawn,day,dusk | 0.30 | 0.70 | 500
+orthodox_bells | country:RUSSIA, country:UKRAINE, country:BELARUS, country:BULGARIA, country:ROMANIA, country:SERBIA, country:MOLDOVA, country:GEORGIA, country:GREECE, country:MONTENEGRO, country:NORTH MACEDONIA, country:ARMENIA, country:ETHIOPIA, -place:HARAR, -place:TUVA | town,village,shape:ONION_CHURCH | dawn,day,dusk | 0.30 | 0.70 | 500
 temple_bell    | country:JAPAN, country:SOUTH KOREA, place:GUILIN, place:ANHUI_VILLAGES, place:HUANGSHAN, place:SHANDONG, place:ZHEJIANG, place:JIANGSU | village,field,shape:PAGODA,shape:TORII | any | 0.30 | 0.75 | 600
 brass_bells    | country:INDIA, country:NEPAL, -place:LADAKH | town,village,shape:TEMPLE_TOWER | dawn,day,dusk | 0.35 | 0.70 | 350
 brass_bells    | country:BHUTAN, place:LADAKH, place:TIBET, place:SPITI, country:SRI LANKA | village,field,shape:STUPA | dawn,day,dusk | 0.30 | 0.60 | 400
 gamelan        | place:BALI, place:BOROBUDUR, place:BROMO, place:JAKARTA | town,village,field | dawn,day,dusk,night | 0.45 | 0.70 | 350
 gongs_chimes   | country:THAILAND, country:MYANMAR, country:LAOS, country:CAMBODIA | town,village,shape:WAT,shape:STUPA,shape:PAGODA | any | 0.35 | 0.70 | 400
 call           | fleet:ARABIA, country:TURKEY, country:PAKISTAN, country:BANGLADESH, country:AFGHANISTAN, country:UZBEKISTAN, country:TAJIKISTAN, country:TURKMENISTAN, country:KYRGYZSTAN, country:AZERBAIJAN, country:KAZAKHSTAN, -country:ISRAEL | town,shape:MOSQUE | prayer | 0.35 | 0.45 | 700
-call           | country:INDONESIA, country:MALAYSIA, country:BRUNEI, country:MALDIVES, -place:BALI, -place:DENPASAR | town,shape:MOSQUE | prayer | 0.30 | 0.45 | 700
+call           | country:INDONESIA, country:MALAYSIA, country:BRUNEI, country:MALDIVES, -place:BALI, -place:DENPASAR, -place:BALIEM, -place:RAJA_AMPAT | town,shape:MOSQUE | prayer | 0.30 | 0.45 | 700
 call           | country:SENEGAL, country:GAMBIA, country:MALI, country:NIGER, country:GUINEA, country:SOMALIA, country:DJIBOUTI, country:COMOROS, country:CHAD, country:ALBANIA, country:KOSOVO, place:ZANZIBAR, place:MOSTAR | town,shape:MOSQUE | prayer | 0.30 | 0.45 | 700
 
 # People.
@@ -64,8 +64,8 @@ koto           | country:JAPAN | town,village | day,dusk | 0.20 | 0.55 | 200
 kora           | country:SENEGAL, country:GAMBIA, country:MALI, country:GUINEA, country:GUINEA-BISSAU, country:BURKINA FASO | town,village,field | day,dusk | 0.20 | 0.55 | 200
 mbira          | country:ZIMBABWE, country:ZAMBIA, country:MALAWI, country:MOZAMBIQUE | village | day,dusk | 0.25 | 0.55 | 180
 steelpan       | country:TRINIDAD AND TOBAGO, country:BARBADOS, country:GRENADA, country:SAINT LUCIA, country:SAINT VINCENT, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:JAMAICA, country:BAHAMAS, country:DOMINICA | town,village,coast | day,dusk | 0.30 | 0.60 | 280
-bagpipe        | country:SCOTLAND, country:IRELAND | village,field,town | day,dusk | 0.14 | 0.55 | 500
-balalaika      | country:RUSSIA | town,village | day,dusk | 0.20 | 0.55 | 200
+bagpipe        | country:SCOTLAND | village,field,town | day,dusk | 0.14 | 0.55 | 500
+balalaika      | country:RUSSIA, -place:TUVA, -place:CHUKOTKA, -place:YAKUTIA, -place:ROAD_OF_BONES, -place:MANPUPUNER, -region:RUSSIA/NORTH CAUCASUS | town,village | day,dusk | 0.20 | 0.55 | 200
 andean_flute   | country:PERU, country:BOLIVIA, country:ECUADOR, -place:SANTA_CRUZ_DE_LA_SIERRA, -place:PIURA | town,village,field | day,dusk | 0.25 | 0.55 | 280
 didgeridoo     | region:AUSTRALIA/NORTHERN TERRITORY, place:CAPE_YORK | village,field | dawn,day,dusk | 0.10 | 0.55 | 250
 
@@ -650,3 +650,32 @@ seagulls       | place:TAIZHOU_ZHEJIANG | town | dawn,day | 0.20 | 0.45 | 300
 market         | place:YIWU | town | day,dusk | 0.80 | 0.60 | 220
 market         | place:JINHUA | town | day | 0.25 | 0.45 | 180
 wind_chimes    | place:CIXI, place:HUZHOU | town | day,dusk | 0.20 | 0.40 | 120
+# --- Package 104, point four
+call | place:HARAR, place:LAMU | town,shape:MOSQUE | prayer | 0.30 | 0.45 | 700
+church_bells | place:BALIEM, place:RAJA_AMPAT | town,village | dawn,dusk | 0.20 | 0.55 | 500
+accordion | country:IRELAND | village | dusk,night | 0.08 | 0.40 | 160
+accordion | region:ARGENTINA/CORRIENTES, region:ARGENTINA/ENTRE RIOS | town,village | day,dusk | 0.14 | 0.50 | 200
+parrots | region:ARGENTINA/CHACO, region:ARGENTINA/FORMOSA | village,field | dawn,day,dusk | 0.20 | 0.45 | 250
+frogs | region:BRAZIL/ACRE, region:BRAZIL/AMAZONAS, region:BRAZIL/AMAPA, region:BRAZIL/RONDONIA | field,lake | dusk,night | 0.30 | 0.45 | 200
+brass_bells | region:CHINA/QINGHAI | village,field,shape:STUPA | day,dusk | 0.20 | 0.40 | 250
+sheep_bells | region:CHINA/XINJIANG, region:CHINA/GANSU, region:CHINA/NINGXIA | field | day,dusk | 0.15 | 0.40 | 250
+sheep_bells | region:MONGOLIA/ARKHANGAI, region:MONGOLIA/OVORKHANGAI | field | day,dusk | 0.10 | 0.40 | 250
+desert_wind | region:USA/UTAH, region:USA/ARIZONA, region:USA/NEVADA | field | any | 0.15 | 0.35 | 300
+tropical_birds | region:USA/LOUISIANA, region:USA/FLORIDA | field,lake | dawn,day | 0.15 | 0.40 | 200
+frogs | region:USA/LOUISIANA | field,lake | dusk,night | 0.25 | 0.45 | 200
+market | country:NIGERIA, SOUTH SUDAN, GHANA, IVORY COAST, TUNISIA | town | day,dusk | 0.10 | 0.45 | 180
+market | country:SAUDI ARABIA, UAE | town | dusk,night | 0.08 | 0.40 | 180
+market | country:BOLIVIA | town | day | 0.08 | 0.40 | 180
+football | country:BRAZIL | town | day,dusk | 0.08 | 0.45 | 220
+playground | country:NORTH KOREA | town | day | 0.08 | 0.40 | 180
+sheep_bells | country:ESWATINI | field | day,dusk | 0.12 | 0.40 | 250
+scooters | country:PERU | town | day,dusk | 0.08 | 0.40 | 200
+sheep_bells | country:LIECHTENSTEIN, place:SWISS_ALPS, place:FURKA_PASS | field | day,dusk | 0.20 | 0.45 | 300
+sheep_bells | region:NORWAY/MORE OG ROMSDAL, region:NORWAY/ROGALAND | field | day,dusk | 0.12 | 0.40 | 250
+sheep_bells | region:POLAND/LESSER POLAND, place:TRANSYLVANIA, place:TRANSFAGARASAN | field | day,dusk | 0.15 | 0.45 | 300
+sheep_bells | region:SPAIN/EXTREMADURA, region:SPAIN/ARAGON | field | day,dusk | 0.10 | 0.40 | 250
+frogs | region:POLAND/WARMIA-MASURIA | lake | dusk,night | 0.25 | 0.45 | 200
+church_bells | place:KOTOR, place:LAKE_BLED | town,village,lake | day,dusk | 0.25 | 0.60 | 600
+tuktuks | country:PHILIPPINES | town,village | day,dusk | 0.20 | 0.45 | 160
+tropical_birds | region:INDONESIA/EAST KALIMANTAN, region:MALAYSIA/SABAH | field | dawn,day | 0.25 | 0.45 | 200
+parrots | place:RIO | town | dawn,dusk | 0.10 | 0.35 | 180

@@ -332,7 +332,7 @@ shape LEOPARD_IN_TREE
     animal leopard 1.5 3.22 0 0 lie scale 1.16
 
 shape NILE_CROCODILES
-    home EGYPT, SUDAN, UGANDA, KENYA, TANZANIA, ZAMBIA, ZIMBABWE, BOTSWANA, ETHIOPIA, SOUTH SUDAN, MALAWI | 0.002 4 30 | country free park
+    home EGYPT, SUDAN, UGANDA, KENYA, TANZANIA, ZAMBIA, ZIMBABWE, BOTSWANA, ETHIOPIA, SOUTH SUDAN, MALAWI, country:MOZAMBIQUE, -place:CAIRO, -place:ALEXANDRIA, -place:BAZARUTO | 0.002 4 30 | country free park
     # Nile crocodiles basking on a sandbank with their jaws open, one sliding into the brown water.
     box 2 0.02 0 2 0.02 5 6A6A4A water
     blob -1 0.1 0 2 0.12 4.5 C8B890 0.3

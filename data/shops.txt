@@ -728,3 +728,5 @@ look | place:PARAMARIBO | lang=nl signs=PAINTED*2,GILT,ENAMEL colours=F8F6F0/1E4
 
 # --- Fill M04: the signs of San Juan are Spanish
 speak | place:SAN_JUAN | lang=es
+# --- Package 104, point four
+speak | country:GREENLAND | lang=da

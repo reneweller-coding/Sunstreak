@@ -462,3 +462,80 @@ highland daisies | place:BUKIDNON | all | flowers_white | 0.12
 plateau grass | place:BUKIDNON | all | grass_green | 0.4
 wet ferns | place:SAMAR | all | fern | 0.35
 rank grass | place:SAMAR | all | grass_lush | 0.35
+# --- Package 104, point four
+red spider lilies | region:JAPAN/KANSAI, region:JAPAN/CHUGOKU, region:JAPAN/SHIKOKU, region:JAPAN/KYUSHU | 9 | flowers_red | 0.15
+silver grass | region:JAPAN/CHUBU, region:JAPAN/KANTO | 9-11 | pampas | 0.2
+dwarf bamboo | region:JAPAN/HOKKAIDO, region:JAPAN/TOHOKU | all | bamboo_grass | 0.2
+camellias of the warm south | region:JAPAN/KYUSHU, region:JAPAN/SHIKOKU | 1-3 | flowers_red | 0.1
+meadow flowers of the plateau | region:CHINA/TIBET, region:CHINA/QINGHAI | 6-8 | flowers_yellow | 0.2
+grey desert grass | region:CHINA/GANSU, region:CHINA/NINGXIA, region:CHINA/XINJIANG | all | tuft_dry | 0.2
+golden dry hills | region:USA/CALIFORNIA | 6-10 | grass_gold | 0.4
+beargrass | region:USA/MONTANA, region:USA/IDAHO | 6-7 | flowers_white | 0.15
+columbines | region:USA/COLORADO | 6-8 | flowers_blue | 0.12
+roadside sunflowers | region:USA/KANSAS, region:USA/NEBRASKA, region:USA/OKLAHOMA | 8-9 | flowers_yellow | 0.15
+tallgrass prairie | region:USA/KANSAS, region:USA/NEBRASKA, region:USA/SOUTH DAKOTA, region:USA/NORTH DAKOTA | 8-11 | grass_gold | 0.3
+blanket flowers | region:USA/OKLAHOMA, region:USA/TEXAS | 5-7 | flowers_orange | 0.15
+lace of the Midwest roadside | region:USA/WISCONSIN, region:USA/IOWA, region:USA/INDIANA, region:USA/OHIO | 6-8 | cow_parsley | 0.2
+lupines of the Maine coast | region:USA/MAINE | 6 | lupin_blue | 0.2
+beach roses | region:USA/MASSACHUSETTS, region:USA/DELAWARE | 6-8 | flowers_pink | 0.12
+goldenrod of the green mountains | region:USA/VERMONT, region:USA/NEW HAMPSHIRE | 8-9 | flowers_yellow | 0.18
+cosmos of the highveld | region:SOUTH AFRICA/FREE STATE, region:SOUTH AFRICA/NORTH WEST, region:SOUTH AFRICA/MPUMALANGA | 3-5 | flowers_pink | 0.25
+flowering aloes | region:SOUTH AFRICA/EASTERN CAPE, region:SOUTH AFRICA/KWAZULU-NATAL | 6-8 | flowers_orange | 0.12
+fynbos | region:SOUTH AFRICA/WESTERN CAPE | all | scrub | 0.2
+cosmos meadows | region:MEXICO/MEXICO STATE, region:MEXICO/TLAXCALA, region:MEXICO/PUEBLA, region:MEXICO/HIDALGO | 9-10 | flowers_pink | 0.25
+marigolds | region:MEXICO/PUEBLA, region:MEXICO/OAXACA, region:MEXICO/GUERRERO | 10-11 | flowers_orange | 0.15
+dry highland grass | region:MEXICO/ZACATECAS, region:MEXICO/DURANGO, region:MEXICO/AGUASCALIENTES, region:MEXICO/COAHUILA | all | tuft_dry | 0.2
+heliconias | region:BRAZIL/ACRE, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/AMAPA, region:BRAZIL/RONDONIA, region:BRAZIL/RORAIMA | all | flowers_red | 0.1
+hydrangea hedges | region:BRAZIL/SANTA CATARINA | 11-1 | flowers_blue | 0.15
+cerrado grass | region:BRAZIL/TOCANTINS, region:BRAZIL/PIAUI, region:BRAZIL/GOIAS | all | grass_gold | 0.3
+sierra grass | region:ARGENTINA/CORDOBA, region:ARGENTINA/SAN LUIS | all | grass_gold | 0.3
+steppe coiron | region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/TIERRA DEL FUEGO | all | tuft_dry | 0.3
+fireweed of the short summer | region:RUSSIA/SIBERIA, region:RUSSIA/FAR EAST | 7-8 | flowers_pink | 0.15
+lupins along the road | region:RUSSIA/CENTRAL RUSSIA, region:RUSSIA/NORTHWEST RUSSIA | 6-7 | lupin_blue | 0.15
+red poppies | region:TURKEY/AEGEAN, region:TURKEY/MARMARA, region:TURKEY/MEDITERRANEAN | 4-5 | flowers_red | 0.15
+field poppies | region:ENGLAND/SOUTH EAST, region:ENGLAND/EAST OF ENGLAND | 6-7 | flowers_red | 0.12
+primroses | region:ENGLAND/SOUTH WEST | 3-5 | flowers_yellow | 0.15
+dry grass of the plains | country:PAKISTAN | all | grass_dry | 0.2
+broom on the clay hills | region:ITALY/MARCHE | 5-6 | broom | 0.2
+poppies of the Tuscan fields | region:ITALY/TUSCANY | 5-6 | flowers_red | 0.15
+daisies of the Campagna | region:ITALY/LAZIO | 3-5 | flowers_white | 0.15
+hyacinths of the bulb fields | place:TULIPS | 4 | hyacinth | 0.2
+fireweed of the fjord roads | region:NORWAY/MORE OG ROMSDAL | 7-8 | flowers_pink | 0.15
+meadowsweet | region:NORWAY/NORDLAND | 7-8 | flowers_white | 0.15
+cloudberry bogs | region:NORWAY/FINNMARK | 6-8 | cotton_grass | 0.2
+heather of the west coast | region:NORWAY/ROGALAND | 8-9 | heather | 0.2
+cornflowers | region:POLAND/POMERANIA | 6-7 | flowers_blue | 0.12
+poppies of La Mancha | region:SPAIN/CASTILE-LA MANCHA, region:SPAIN/LA RIOJA, region:SPAIN/ARAGON | 5-6 | flowers_red | 0.15
+heather of the Smaland woods | region:SWEDEN/KRONOBERG | 8-9 | heather | 0.2
+wild roses of the valley | place:ROSE_VALLEY | 5-6 | flowers_pink | 0.15
+bracken on the fells | region:ENGLAND/NORTH WEST | 9-11 | bracken | 0.25
+heather moors | region:ENGLAND/YORKSHIRE, region:ENGLAND/EAST MIDLANDS, region:ENGLAND/NORTH EAST | 8-9 | heather | 0.25
+cow parsley lanes | region:ENGLAND/WEST MIDLANDS | 5-6 | cow_parsley | 0.2
+fuchsia hedges | place:WILD_ATLANTIC, place:RAINBOW, place:CONNEMARA | 7-9 | flowers_red | 0.15
+lotus of the delta | place:VOLGA_DELTA | 7-8 | lotus | 0.3
+wild tulips of the steppe | region:KAZAKHSTAN/KARAGANDA, region:KAZAKHSTAN/MANGYSTAU | 4-5 | flowers_red | 0.12
+mountain meadow flowers | region:KAZAKHSTAN/ALMATY | 6-7 | flowers_purple | 0.15
+steppe flowers of the river valley | region:MONGOLIA/TOV | 6-8 | flowers_white | 0.15
+wild jujube | region:CHINA/HEBEI, region:CHINA/HENAN | all | scrub | 0.15
+meadow flowers of the northeast | region:CHINA/JILIN, region:CHINA/LIAONING | 6-8 | flowers_purple | 0.15
+waratahs | region:AUSTRALIA/NEW SOUTH WALES | 3-5 | flowers_red | 0.08
+button grass | region:AUSTRALIA/TASMANIA | all | tuft_dry | 0.2
+coast daisies | region:AUSTRALIA/VICTORIA | 3-5 | flowers_white | 0.1
+lupins of the island | region:CANADA/PRINCE EDWARD ISLAND | 6-7 | lupin_pink | 0.2
+prairie grass | region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA | 8-10 | grass_gold | 0.3
+prairie coneflowers | region:CANADA/SASKATCHEWAN, region:CANADA/MANITOBA | 6-8 | flowers_yellow | 0.12
+paintbrush of the Rockies | region:CANADA/ALBERTA | 6-8 | flowers_red | 0.12
+fireweed of the north | region:CANADA/NORTHWEST TERRITORIES | 7-8 | flowers_pink | 0.2
+wild phlox of the hollows | region:USA/ARKANSAS, region:USA/VIRGINIA | 4-6 | flowers_purple | 0.12
+thistles of the pampa | region:ARGENTINA/BUENOS AIRES, region:ARGENTINA/LA PAMPA | 11-1 | flowers_purple | 0.12
+jarilla scrub | region:ARGENTINA/MENDOZA, region:ARGENTINA/SAN JUAN, region:ARGENTINA/LA RIOJA | all | scrub | 0.2
+yellow steppe shrubs | region:ARGENTINA/NEUQUEN | 10-12 | broom | 0.15
+spiny scrub of the dry forest | region:ARGENTINA/SANTIAGO DEL ESTERO | all | scrub | 0.2
+lush ferns of the yungas | region:ARGENTINA/TUCUMAN, region:ARGENTINA/MISIONES | all | fern | 0.2
+ichu grass | region:BOLIVIA/POTOSI | all | tuft_dry | 0.2
+bougainvillea by the walls | region:MEXICO/MORELOS, region:MEXICO/QUERETARO | all | flowers_pink | 0.08
+lush coast green | region:MEXICO/COLIMA, region:MEXICO/NAYARIT | all | broadleaf | 0.2
+agave country grass | region:MEXICO/JALISCO | all | grass_gold | 0.2
+thorn scrub of the north | region:MEXICO/NUEVO LEON | all | scrub | 0.2
+rose beds | region:IRAN/FARS, region:IRAN/ISFAHAN | 4-6 | flowers_pink | 0.1
+golden poppies of the coast | region:CHILE/VALPARAISO, region:CHILE/SANTIAGO | 9-11 | flowers_orange | 0.15

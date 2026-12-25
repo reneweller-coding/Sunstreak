@@ -199,7 +199,7 @@ shape MUD_VOLCANOES
     blob 0 0.02 0 4 0.02 5 9A9488
 
 shape SAIGA_ANTELOPES
-    home KAZAKHSTAN, region:RUSSIA/SOUTHERN RUSSIA, country:MONGOLIA, UZBEKISTAN | 0.006 8 60 | country free park
+    home KAZAKHSTAN, region:RUSSIA/SOUTHERN RUSSIA, country:MONGOLIA, UZBEKISTAN, -place:SOCHI, -place:KRASNODAR, -place:KUBAN | 0.006 8 60 | country free park
     # A herd of saiga crossing the steppe: sandy antelopes with strange swollen noses, the males with pale amber horns.
     repeat 4 1.0 0 1.3
     animal saiga -1.5 0 -2 90 walk scale 0.82 coat C8A878

@@ -330,7 +330,7 @@ p | BROADLEAF | region:USA/ARIZONA, NEVADA, NEW MEXICO | aspen | 0.2 | dry
 p | BROADLEAF | region:USA/COLORADO, UTAH, WYOMING, IDAHO, MONTANA | aspen | 0.8
 p | BROADLEAF | region:USA/COLORADO, UTAH, WYOMING, IDAHO, MONTANA | birch | 0.2
 p | BROADLEAF | region:USA/CALIFORNIA | live oak | 0.5
-p | BROADLEAF | region:USA/CALIFORNIA | holm oak | 0.2
+p | BROADLEAF | region:USA/CALIFORNIA | oak | 0.2
 p | BROADLEAF | region:USA/CALIFORNIA | sycamore | 0.3
 p | CACTUS | region:USA/ARIZONA, CALIFORNIA, region:MEXICO/SONORA, BAJA CALIFORNIA, BAJA CALIFORNIA SUR | saguaro | 0.75
 p | CACTUS | region:USA/ARIZONA, CALIFORNIA, region:MEXICO/SONORA, BAJA CALIFORNIA, BAJA CALIFORNIA SUR | ocotillo | 0.25
@@ -352,7 +352,7 @@ p | OAK | fleet:LATIN | quebracho | 0.6
 p | OAK | fleet:LATIN | ceiba | 0.4
 p | JUNGLE_TREE | fleet:LATIN | kapok | 0.35
 p | JUNGLE_TREE | fleet:LATIN | ceiba | 0.35
-p | JUNGLE_TREE | fleet:LATIN | dipterocarp | 0.3
+p | JUNGLE_TREE | fleet:LATIN | rain tree | 0.3
 p | BUSH | fleet:LATIN | hibiscus | 0.3
 p | BUSH | fleet:LATIN | thornbush | 0.3
 p | BUSH | fleet:LATIN | mastic | 0.4
@@ -435,7 +435,7 @@ p | SHRUB | fleet:SOUTHEAST_ASIA | thornbush | 0.4
 p | FLOWER_BUSH | fleet:SOUTHEAST_ASIA | hibiscus | 0.5
 p | FLOWER_BUSH | fleet:SOUTHEAST_ASIA | bougainvillea | 0.5
 p | PALM | fleet:SOUTHEAST_ASIA | coconut palm | 0.55
-p | PALM | fleet:SOUTHEAST_ASIA | oil palm | 0.2
+p | PALM | fleet:SOUTHEAST_ASIA, -country:CAMBODIA, -country:LAOS, -country:VIETNAM, -country:MYANMAR | oil palm | 0.2
 p | PALM | fleet:SOUTHEAST_ASIA | areca palm | 0.25
 p | PINE | fleet:SOUTHEAST_ASIA | aleppo pine | 1
 
@@ -490,7 +490,7 @@ p | SHRUB | fleet:ARABIA | sagebrush | 0.4
 p | FLOWER_BUSH | fleet:ARABIA | oleander | 0.6
 p | FLOWER_BUSH | fleet:ARABIA | bougainvillea | 0.4
 p | PALM | fleet:ARABIA | date palm | 0.9
-p | PALM | fleet:ARABIA | doum palm | 0.1
+p | PALM | fleet:ARABIA, -country:MOROCCO, -country:ALGERIA, -country:TUNISIA, -country:LIBYA, -country:LEBANON, -country:SYRIA, -country:JORDAN, -country:IRAQ, -country:IRAN, -country:KUWAIT, -country:QATAR, -country:PALESTINE, -country:ISRAEL, -country:BAHRAIN, -country:UAE | doum palm | 0.1
 p | ACACIA | fleet:ARABIA | umbrella thorn | 1
 p | BROADLEAF | country:MOROCCO | argan | 0.55
 p | BROADLEAF | country:MOROCCO | orange tree | 0.2
@@ -523,7 +523,7 @@ p | OAK | fleet:AFRICA | sausage tree | 0.5
 p | ACACIA | fleet:AFRICA | umbrella thorn | 0.8
 p | ACACIA | fleet:AFRICA | fever tree | 0.2
 p | JUNGLE_TREE | fleet:AFRICA | kapok | 0.45
-p | JUNGLE_TREE | fleet:AFRICA | dipterocarp | 0.3
+p | JUNGLE_TREE | fleet:AFRICA | rubber tree | 0.3
 p | JUNGLE_TREE | fleet:AFRICA | ceiba | 0.25
 p | BUSH | fleet:AFRICA | thornbush | 0.7
 p | BUSH | fleet:AFRICA | mastic | 0.3
@@ -532,7 +532,7 @@ p | FLOWER_BUSH | fleet:AFRICA | bougainvillea | 0.5
 p | FLOWER_BUSH | fleet:AFRICA | hibiscus | 0.5
 p | PALM | fleet:AFRICA | coconut palm | 0.6
 p | PALM | fleet:AFRICA | oil palm | 0.3
-p | PALM | fleet:AFRICA | doum palm | 0.1
+p | PALM | fleet:AFRICA, -country:ANGOLA, -country:GHANA, -country:IVORY COAST, -country:LIBERIA, -country:SIERRA LEONE, -country:GUINEA, -country:CAMEROON, -country:GABON, -country:CONGO, -country:DR CONGO, -country:UGANDA, -country:MOZAMBIQUE, -country:MADAGASCAR, -country:MAURITIUS, -country:SEYCHELLES, -country:COMOROS, -country:BENIN, -country:TOGO | doum palm | 0.1
 p | BROADLEAF | country:KENYA, TANZANIA | sausage tree | 0.25
 p | BROADLEAF | country:KENYA, TANZANIA | fever tree | 0.3
 p | BROADLEAF | country:KENYA, TANZANIA | mango | 0.25
@@ -1067,3 +1067,52 @@ p | BROADLEAF | place:NIARI, place:UBANGI | mango | 1
 p | BROADLEAF | place:UBANGI, place:VAKAGA | shea tree | 0.6
 p | ACACIA | place:VAKAGA | umbrella thorn | 1
 p | BROADLEAF | place:LUALABA | miombo | 1
+# --- Package 104, point four
+p | PINE | country:ROMANIA, MOLDOVA, BULGARIA, UKRAINE, BELARUS, ESTONIA, LATVIA, LITHUANIA | scots pine | 0.55
+p | PINE | country:ROMANIA, MOLDOVA, BULGARIA, UKRAINE, BELARUS, ESTONIA, LATVIA, LITHUANIA | norway spruce | 0.45
+p | SPRUCE | country:ROMANIA, MOLDOVA, BULGARIA, UKRAINE, BELARUS, ESTONIA, LATVIA, LITHUANIA | norway spruce | 0.85
+p | SPRUCE | country:ROMANIA, MOLDOVA, BULGARIA, UKRAINE, BELARUS, ESTONIA, LATVIA, LITHUANIA | silver fir | 0.15
+p | SNOW_PINE | country:ROMANIA, MOLDOVA, BULGARIA, UKRAINE, BELARUS, ESTONIA, LATVIA, LITHUANIA | norway spruce | 0.8
+p | SNOW_PINE | country:ROMANIA, MOLDOVA, BULGARIA, UKRAINE, BELARUS, ESTONIA, LATVIA, LITHUANIA | silver fir | 0.2
+p | SPRUCE | country:JAPAN | sawara | 0.7
+p | SPRUCE | country:JAPAN | larch | 0.3
+p | SNOW_PINE | country:JAPAN | sawara | 0.5
+p | SNOW_PINE | country:JAPAN | silver fir | 0.5
+p | PINE | region:USA/CALIFORNIA, region:USA/OREGON, region:USA/WASHINGTON, region:USA/COLORADO, region:USA/IDAHO, region:USA/MONTANA, region:USA/WYOMING, region:USA/UTAH, region:USA/ARIZONA, region:USA/NEVADA, region:USA/NEW MEXICO, region:USA/SOUTH DAKOTA, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | douglas fir | 0.65
+p | PINE | region:USA/CALIFORNIA, region:USA/OREGON, region:USA/WASHINGTON, region:USA/COLORADO, region:USA/IDAHO, region:USA/MONTANA, region:USA/WYOMING, region:USA/UTAH, region:USA/ARIZONA, region:USA/NEVADA, region:USA/NEW MEXICO, region:USA/SOUTH DAKOTA, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | silver fir | 0.35
+p | SPRUCE | region:USA/CALIFORNIA, region:USA/OREGON, region:USA/WASHINGTON, region:USA/COLORADO, region:USA/IDAHO, region:USA/MONTANA, region:USA/WYOMING, region:USA/UTAH, region:USA/ARIZONA, region:USA/NEVADA, region:USA/NEW MEXICO, region:USA/SOUTH DAKOTA, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | siberian spruce | 0.6
+p | SPRUCE | region:USA/CALIFORNIA, region:USA/OREGON, region:USA/WASHINGTON, region:USA/COLORADO, region:USA/IDAHO, region:USA/MONTANA, region:USA/WYOMING, region:USA/UTAH, region:USA/ARIZONA, region:USA/NEVADA, region:USA/NEW MEXICO, region:USA/SOUTH DAKOTA, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | douglas fir | 0.4
+p | SNOW_PINE | region:USA/CALIFORNIA, region:USA/OREGON, region:USA/WASHINGTON, region:USA/COLORADO, region:USA/IDAHO, region:USA/MONTANA, region:USA/WYOMING, region:USA/UTAH, region:USA/ARIZONA, region:USA/NEVADA, region:USA/NEW MEXICO, region:USA/SOUTH DAKOTA, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | siberian spruce | 0.65
+p | SNOW_PINE | region:USA/CALIFORNIA, region:USA/OREGON, region:USA/WASHINGTON, region:USA/COLORADO, region:USA/IDAHO, region:USA/MONTANA, region:USA/WYOMING, region:USA/UTAH, region:USA/ARIZONA, region:USA/NEVADA, region:USA/NEW MEXICO, region:USA/SOUTH DAKOTA, region:CANADA/ALBERTA, region:CANADA/BRITISH COLUMBIA | douglas fir | 0.35
+p | SNOW_PINE | region:CANADA/NORTHWEST TERRITORIES | siberian spruce | 1
+p | PINE | country:MEXICO, GUATEMALA, HONDURAS | douglas fir | 0.5
+p | PINE | country:MEXICO, GUATEMALA, HONDURAS | ponderosa | 0.5
+p | CACTUS | country:ARGENTINA, CHILE, PERU, BOLIVIA | saguaro | 1
+p | PALM | country:ARGENTINA, CHILE, URUGUAY, PARAGUAY, BOLIVIA | fan palm | 0.6
+p | PALM | country:ARGENTINA, CHILE, URUGUAY, PARAGUAY, BOLIVIA | royal palm | 0.4
+p | PALM | country:SOUTH SUDAN | doum palm | 0.6
+p | PALM | country:SOUTH SUDAN | palmyra | 0.4
+p | OAK | region:SOUTH AFRICA/WESTERN CAPE | oak | 1
+p | PALM | country:PAKISTAN | date palm | 1
+p | PALM | place:KARACHI | coconut palm | 0.4
+p | PALM | place:KARACHI | date palm | 0.6
+p | BROADLEAF | country:PAKISTAN | mulberry | 0.2 | also
+p | BROADLEAF | region:JAPAN/HOKKAIDO | birch | 0.5 | also
+p | BROADLEAF | region:JAPAN/TOHOKU | beech | 0.35 | also
+p | BROADLEAF | region:JAPAN/KYUSHU | camphor | 0.35 | also
+p | BROADLEAF | region:JAPAN/SHIKOKU | orange tree | 0.2 | also
+p | BROADLEAF | region:CHINA/HEBEI, region:CHINA/HENAN, region:CHINA/SHANDONG | poplar | 0.6 | also
+p | BROADLEAF | region:CHINA/FUJIAN | banyan | 0.4 | also
+p | BROADLEAF | region:CHINA/JIANGXI | camphor | 0.4 | also
+p | BROADLEAF | region:CHINA/XINJIANG | poplar | 0.6 | also
+p | BROADLEAF | region:CHINA/XINJIANG | mulberry | 0.2 | also
+p | PINE | region:CHINA/JILIN, region:CHINA/LIAONING | korean pine | 0.5 | also
+p | SNOW_PINE | region:CHINA/JILIN | korean pine | 0.6
+p | SNOW_PINE | region:CHINA/JILIN | larch | 0.4
+p | BROADLEAF | region:ARGENTINA/CHACO, region:ARGENTINA/FORMOSA, region:ARGENTINA/SANTIAGO DEL ESTERO | palo borracho | 0.3 | also
+p | BROADLEAF | region:ARGENTINA/LA PAMPA, region:ARGENTINA/SAN LUIS | calden | 0.5 | also
+p | SHRUB | region:ARGENTINA/LA PAMPA, region:ARGENTINA/SAN LUIS | calden | 0.4 | also
+p | BROADLEAF | region:ARGENTINA/MENDOZA, region:ARGENTINA/SAN JUAN | poplar | 0.6 | also
+p | BROADLEAF | region:ARGENTINA/TIERRA DEL FUEGO, region:ARGENTINA/SANTA CRUZ | lenga | 0.6 | also
+p | BROADLEAF | region:SOUTH AFRICA/LIMPOPO, region:SOUTH AFRICA/NORTH WEST | marula | 0.3 | also
+p | PALM | region:TAIWAN/NANTOU | areca palm | 0.5 | also

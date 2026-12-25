@@ -854,7 +854,7 @@ shape WILD_TURKEYS
     animal turkey 1 0 1 90 graze scale 1.3
 
 shape PELICANS_ON_PILINGS
-    home region:USA/FLORIDA, region:USA/LOUISIANA, region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/CALIFORNIA, region:USA/SOUTH CAROLINA, region:USA/GEORGIA, region:PERU/LIMA, country:ECUADOR, AUSTRALIA, KENYA, TANZANIA, SENEGAL, NAMIBIA, SOUTH AFRICA | 0.006 6 40 | coast shore
+    home region:USA/FLORIDA, region:USA/LOUISIANA, region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/ALABAMA, region:USA/CALIFORNIA, region:USA/SOUTH CAROLINA, region:USA/GEORGIA, region:PERU/LIMA, country:ECUADOR | 0.006 6 40 | coast shore
     # Brown pelicans perched on the old dock pilings, long bills tucked down on their chests.
     repeat 5 0 0 1.6
     cyl 0 0 -3.2 0.18 0.18 2.4 8 6A5A48
