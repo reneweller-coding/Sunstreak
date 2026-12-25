@@ -368,3 +368,10 @@ accordion      | place:MEXICO_CITY | town | day,dusk | 0.10 | 0.35 | 140
 parrots        | place:CARACAS | town | dawn,day,dusk | 0.25 | 0.45 | 220
 seagulls       | place:PUNTA_DEL_ESTE, place:ENGLISH_HARBOUR, place:TARAWA, place:MAJURO | town | dawn,day,dusk | 0.30 | 0.45 | 300
 market         | place:SAN_SALVADOR, place:CUSCO, place:MEDELLIN | town | day,dusk | 0.20 | 0.40 | 200
+# --- Detail 9
+market   | place:ACCRA, place:ADDIS_ABABA, place:ANTANANARIVO, place:PORT_MORESBY | town | day | 0.20 | 0.45 | 200
+seagulls | place:LAMU, place:AUCKLAND, place:MORONI | town,coast | dawn,day | 0.12 | 0.35 | 300
+tropical_birds | place:NAIROBI, place:LILONGWE, place:GITEGA | town | dawn | 0.15 | 0.35 | 250
+# --- Detail 10
+market   | place:MARRAKECH, place:KAMPALA, place:LAGOS, place:CAIRO, place:FEZ | town | day,dusk | 0.20 | 0.45 | 200
+seagulls | place:ESSAOUIRA, place:CASABLANCA, place:MAPUTO, place:CAPE_TOWN | town,coast | dawn,day | 0.12 | 0.35 | 300
