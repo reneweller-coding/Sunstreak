@@ -1523,3 +1523,12 @@ code place:ANYANG | 豫E:940 豫A:30 豫F:30
 plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA-999:4 AA-9999:3 | wide | face F2F2EC ink 141414 rim 141414 | band top F2F2EC KPK ink 141414; emboss
 plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA-999 | wide | face F7C800 ink 141414 rim 141414 | emboss | for taxi truck bus
 plate region:PAKISTAN/KHYBER PAKHTUNKHWA | AA/9999 | small | face F2F2EC ink 141414 rim 141414 | emboss | for two-wheeler
+# --- Fill R03
+code place:KONKAN | MH08:8 MH07:2
+code place:MALWA | MP43:6 MP13:2 MP14:2
+code place:VIDARBHA | MH29:6 MH32:3
+code place:COORG | KA12
+code place:NILGIRIS | TN43
+code place:AWADH | UP40:6 UP43:3
+code place:KUMAON | UK01:5 UK04:4
+code place:RAYALASEEMA | AP02:5 AP21:3

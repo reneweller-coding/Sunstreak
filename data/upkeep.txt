@@ -158,3 +158,9 @@ fresh 85 | place:SHANGHAI, place:BEIJING, place:GUANGDONG, place:HANGZHOU, place
 cars 8 0.12 | place:SHANGHAI, place:BEIJING, place:GUANGDONG, place:HANGZHOU, place:NANJING, place:QINGDAO, place:CHENGDU, place:CHANGSHA, place:HAINAN
 walls damp 0.6 | place:HOI_AN, place:HUE
 walls peel 0.3 | place:HOI_AN, place:HUE
+
+# --- Fill R03
+walls damp 0.45 | place:KONKAN, place:COORG
+walls dust 0.3 | place:VIDARBHA, place:RAYALASEEMA
+fresh 80 | place:NILGIRIS
+walls dust 0.1 | place:KUMAON, place:NILGIRIS

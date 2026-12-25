@@ -1211,3 +1211,27 @@ sugar beet | place:ZHETYSU | 6-10 | sugar_beet | 0.20
 wheat | place:KOSTANAY | 7-8 | wheat | 0.55
 flax in flower | place:KOSTANAY | 7 | flax | 0.12
 sunflowers | place:KOSTANAY | 8 | sunflowers | 0.08
+# --- Fill R03
+Alphonso mango orchards | place:KONKAN | all | mangoes | 0.5
+cashew gardens | place:KONKAN | all | orchard_green | 0.2
+soybean | place:MALWA | 7-9 | soya | 0.9
+ripe soybean | place:MALWA | 10 | soya_ripe | 0.9
+garlic | place:MALWA | 11-3 | onions | 0.6
+gram and wheat | place:MALWA | 12-2 | wheat_green | 0.4
+cotton | place:VIDARBHA | 9-1 | cotton | 1.0
+young cotton | place:VIDARBHA | 6-8 | potatoes | 0.9
+ploughed black soil | place:VIDARBHA | 2-5 | ploughed | 0.9
+oranges | place:VIDARBHA | 11-2 | oranges | 0.35
+orange orchards | place:VIDARBHA | 3-10 | orchard_green | 0.3
+coffee estates | place:COORG | all | coffee_bushes | 1.0
+tea gardens | place:NILGIRIS | all | tea | 0.9
+carrots and potatoes | place:NILGIRIS | all | potatoes | 0.4
+cabbages | place:NILGIRIS | all | cabbages | 0.25
+sugar cane | place:AWADH | all | sugar_cane | 0.6
+mango orchards | place:AWADH | all | mangoes | 0.35
+mustard | place:AWADH | 12-2 | rapeseed | 0.3
+mandua millet | place:KUMAON | 7-10 | millet | 0.6
+hill wheat | place:KUMAON | 11-3 | wheat_green | 0.5
+groundnuts | place:RAYALASEEMA | 7-12 | peanuts | 0.9
+groundnut stubble | place:RAYALASEEMA | 1-6 | ploughed | 0.5
+sweet lime orchards | place:RAYALASEEMA | all | oranges | 0.25

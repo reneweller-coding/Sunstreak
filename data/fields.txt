@@ -518,3 +518,12 @@ place:RANGPUR_PLAIN               | patchwork | 30-60   | 40-80   | 0.90 | bund
 place:TURKISTAN | patchwork | 60-140 | 80-180 | 0.60 | ditch
 place:ZHETYSU | open | 100-200 | 100-220 | 0.45 | trees
 wild | place:ARAL_COAST, place:BALKHASH, place:ATYRAU_DELTA, place:USTYURT, place:ORKHON, place:BURABAY
+# --- Fill R03
+place:KONKAN                       | paddies   | 15-30   | 20-40   | 0.40 | trees
+place:MALWA                        | patchwork | 40-100  | 60-160  | 0.90 | track
+place:VIDARBHA                     | strips    | 25-60   | 100-220 | 0.90 | track
+place:COORG                        | patchwork | 30-60   | 40-90   | 0.40 | trees
+place:NILGIRIS                     | terraces  | 20-60   | 20-40   | 0.70 | none
+place:AWADH                        | patchwork | 20-50   | 30-80   | 0.85 | bund
+place:KUMAON                       | terraces  | 15-45   | 10-25   | 0.60 | wall
+place:RAYALASEEMA                  | open      | 60-160  | 80-200  | 0.60 | track

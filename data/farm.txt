@@ -338,3 +338,7 @@ HERD_DUCKS | place:KEDAH | all | rice_flooded, rice_stubble | 0.08 | edge
 HERD_DUCKS | place:HAOR_WETLANDS | all | rice_flooded | 0.12 | edge
 HERD_BUFFALO | place:JAMUNA_CHARS, place:HAOR_WETLANDS | all | any | 0.05 | edge
 MATS_RICE | place:BARIND | all | any | 0.08 | edge
+# --- Fill R03
+HERD_BUFFALO | place:AWADH | all | any | 0.08 | edge
+HERD_ZEBU | place:VIDARBHA, place:MALWA | all | any | 0.06 | edge
+MATS_CHILLI | place:MALWA, place:VIDARBHA | 1-4 | any | 0.08 | edge
