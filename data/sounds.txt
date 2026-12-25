@@ -406,3 +406,8 @@ market   | place:MECCA, place:MEDINA, place:NAJAF, place:KARBALA | town | dawn,d
 seagulls | place:DAMMAM | town,coast | dawn,day | 0.15 | 0.40 | 300
 ship_horn | place:BASRA, place:DAMMAM | town | any | 0.08 | 0.40 | 900
 brass_bells | place:NAJAF, place:KARBALA, place:MOSUL | town | day | 0.10 | 0.35 | 120
+
+# --- Fill M05
+ship_horn      | place:CLEVELAND, place:PITTSBURGH, place:CINCINNATI | town | any | 0.10 | 0.45 | 900
+church_bells   | place:CINCINNATI, place:PITTSBURGH | town | day,dusk | 0.20 | 0.50 | 500
+market         | place:CLEVELAND, place:HARRISBURG | town | day | 0.20 | 0.35 | 180

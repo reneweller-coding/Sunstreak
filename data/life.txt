@@ -339,3 +339,7 @@ boat_launch | place:GAZA | water | any | 0.12
 anglers     | place:BASRA, place:MOSUL, place:DAMMAM | water | any | 0.10
 boat_launch | place:BASRA | water | any | 0.06
 tea_house   | place:ERBIL, place:MOSUL, place:BASRA | town | any | 0.10
+
+# --- Fill M05
+anglers | place:PITTSBURGH, place:HARRISBURG, place:CINCINNATI | water | any | 0.08
+boat_launch | place:MINNEAPOLIS, place:CLEVELAND | water | any | 0.08

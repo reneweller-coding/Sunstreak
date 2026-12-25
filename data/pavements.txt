@@ -492,3 +492,9 @@ CONCRETE | place:KHAMIS_MUSHAIT | B4A890 8C806C | size=1.4
 TILES    | place:BASRA | C0A880 8A6A50 | size=0.35
 SLABS    | place:MOSUL | D4CCB8 8A9094 | size=0.55
 BRICK    | place:ERBIL | C89C68 9A6A44 | size=0.3
+
+# --- Fill M05
+BRICK    | place:COLUMBUS | A4503C 7A3426 | size=0.25
+BRICK    | place:HARRISBURG | A86850 84503E | size=0.3
+SLABS    | place:CINCINNATI | B8AC9C 908474 | size=0.8
+SETTS    | place:PITTSBURGH | 9A948A 6A665E | size=0.3

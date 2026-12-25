@@ -137,3 +137,8 @@ fresh 80 | place:MECCA, place:MEDINA, place:ERBIL
 fresh 72 | place:DAMMAM, place:KHAMIS_MUSHAIT, place:MOSUL
 cars 30 0.25 | place:MECCA, place:MEDINA, place:DAMMAM
 walls dust 0.3 | place:NAJAF, place:KARBALA
+
+# --- Fill M05
+walls soot 0.2 | place:PITTSBURGH
+walls soot 0.15 | place:CINCINNATI, CLEVELAND
+fresh 85 | place:COLUMBUS, MINNEAPOLIS

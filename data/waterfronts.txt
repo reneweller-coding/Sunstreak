@@ -308,3 +308,10 @@ place:QINGYUAN | riverside | boats=HARBOUR_SAMPAN,JUNK_MOORED
 place:ZHAOQING | promenade | rail=balustrade tree=banyan
 place:SHANTOU | harbour | boats=HARBOUR_SAMPAN,JUNK_MOORED,SQUID_BOAT
 place:ZHANJIANG | promenade | rail=painted tree=palm boats=HARBOUR_SAMPAN
+
+# --- Fill M05
+place:MINNEAPOLIS | riverside | rail=painted paint=2E4A40 tree=maple boats=LAKE_ROWBOAT
+place:CLEVELAND | harbour | rail=painted paint=404A52 tree=none
+place:CINCINNATI | riverside | rail=painted paint=2A5AA0 tree=maple width=7
+place:PITTSBURGH | riverside | rail=painted paint=E8B018 tree=maple
+place:HARRISBURG | riverside | rail=iron paint=26302C tree=plane width=8

@@ -1217,3 +1217,18 @@ tree       | place:KHAMIS_MUSHAIT | none
 furniture  | place:MECCA, place:MEDINA | DT_GULF_COOLER*3 WATER_JARS BOLLARDS_STONE*2 BINS_SORTED BENCH_STONE
 furniture  | place:NAJAF, place:KARBALA | WATER_JARS*3 DT_TEA_URN*2 BENCH_WOOD*2 BIN_IRON
 furniture  | place:ERBIL, place:MOSUL | BENCH_WOOD*2 PLANTER_FLOWERS*2 DT_TEA_URN BIN_IRON
+
+# --- Fill M05
+tree | place:MINNEAPOLIS | LINDEN*2 MAPLE
+tree | place:CLEVELAND | MAPLE*2 LINDEN
+tree | place:CINCINNATI | PLANE GINKGO
+tree | place:COLUMBUS | MAPLE PLANE
+tree | place:PITTSBURGH | PLANE
+tree | place:HARRISBURG | PLANE*2 MAPLE
+tree | place:KANSAS_CITY | MAPLE LINDEN CHERRY
+wires | place:PITTSBURGH | tangle
+wires | place:CLEVELAND, place:CINCINNATI | loose
+wires | place:MINNEAPOLIS, place:COLUMBUS | tidy
+lamp | place:COLUMBUS | BOSTON_GAS_LAMP | reach=0.3
+lamp | place:PITTSBURGH, place:HARRISBURG | LAMP_GLOBES | reach=0
+lamp | place:CINCINNATI, place:KANSAS_CITY | LAMP_CROOK_NY | reach=1.6
