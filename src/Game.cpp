@@ -906,6 +906,7 @@ void Game::startJourney( int index )
     s.m_seed = ( hash64( 0x70A9ull + static_cast<uint64_t>( index ) * 1013 ) & 0x1FFFFFFFull ) | 1ull;
     s.m_params.m_biome = SceneryWorld;
     s.m_startBiome = static_cast<int>( list[static_cast<size_t>( index )].m_from );
+    s.m_params.m_goal = static_cast<int>( list[static_cast<size_t>( index )].m_to );
     startTrack( s, ModeE::RALLY );
     m_journey = index;
     m_code = "JOURNEY-" + std::to_string( index + 1 );
@@ -2476,7 +2477,10 @@ void Game::step( float h, const CarInput &in )
         m_landed = true;
         m_landImpact = std::max( m_landImpact, m_car.m_landImpact );
     }
-    m_traffic.m_oncoming = m_options.m_oncoming >= 0 ? m_options.m_oncoming : m_settings.m_oncoming;
+    // (A race has the whole road to itself: the rivals know of nothing that comes the other way.)
+    m_traffic.m_oncoming = m_setup.m_race && !m_demo ? 0
+                           : m_options.m_oncoming >= 0 ? m_options.m_oncoming
+                                                       : m_settings.m_oncoming;
     m_traffic.m_ownOnly = m_options.m_ownTraffic;
     // Wet, snow or ice under the wheels: what has crashed slides farther.
     m_traffic.m_slideGrip = m_lastEnv.m_snow > 0.3f                                  ? 0.5f
@@ -2848,8 +2852,7 @@ void Game::step( float h, const CarInput &in )
         const float side = seg.m_median != MedianE::NONE ? static_cast<float>( seg.m_ownSide )
                            : fork.m_chosen != 0          ? static_cast<float>( fork.m_chosen )
                                                          : ( m_car.m_x < 0.0f ? -1.0f : 1.0f );
-        // (An avenue's island reaches to its kerb.)
-        const float wall = ( seg.m_medianHalf > BarrierHalf ? seg.m_medianHalf : 0.3f ) + m_car.m_spec.m_width * 0.5f;
+        const float wall = seg.medianClear( m_car.m_spec.m_width * 0.5f );
         if ( m_car.m_x * side < wall )
         {
             const float into = -( m_car.m_vx - m_car.m_drift ) * side;
@@ -3100,7 +3103,7 @@ void Game::timeAttackRules( float h )
             if ( m_mode == ModeE::RALLY && m_journey >= 0 && m_journey < static_cast<int>( journeys().size() ) )
             {
                 const Journey &j = journeys()[static_cast<size_t>( m_journey )];
-                const int      left = routeStages( side < 0 ? fork.m_left : fork.m_right, j.m_to );
+                const int      left = routeStagesFrom( side < 0 ? fork.m_leftPos : fork.m_rightPos, j.m_to );
                 if ( left > 0 )
                     popup( format( "%d %s TO %s", left, left == 1 ? "STAGE" : "STAGES", biomeDef( j.m_to ).m_name ), "",
                            Gold, 0.7f, 3.0f, true );
@@ -3177,10 +3180,16 @@ CarInput Game::autopilot( bool assist ) const
                                                                                           : -1;
         if ( fork.m_chosen == 0 && m_car.m_s > fork.m_at - 150.0 ) forkSide = m_car.m_x < 0.0f ? -1 : 1;
     }
+    // Where it likes to drive: the middle of its carriageway, or, with two lanes of its own beside one for what comes
+    // the other way, the outer of them (the inner one is for overtaking).
+    const bool  spare = onc > 0 && lanes >= 3;
+    const float home = spare ? static_cast<float>( oncFirst == 0 ? lanes - 1 : 0 )
+                             : static_cast<float>( ownFirst + ownLast ) * 0.5f;
+    const float homePull = spare ? 8.0f : 1.0f;
     for ( int lane = ownFirst; lane <= ownLast; ++lane )
     {
         float cost = std::abs( static_cast<float>( lane - current ) ) * 6.0f +
-                     std::abs( static_cast<float>( lane ) - static_cast<float>( ownFirst + ownLast ) * 0.5f );
+                     std::abs( static_cast<float>( lane ) - home ) * homePull;
         if ( forkSide != 0 && lanes >= 2 && ( lane * 2 < lanes ) != ( forkSide < 0 ) ) cost += 400.0f;
         for ( long i = 0; i < 30; ++i )
             if ( track.segment( static_cast<long>( m_car.m_s / SegmentLength ) + i ).m_blockedLanes & ( 1u << lane ) )

@@ -2195,6 +2195,14 @@ void Game::drawWorldMap( float x, float y, float w, float h )
             DrawCircleV( p, 1.8f * u, Color{ 190, 196, 210, 90 } );
         }
     }
+    // The motorways beside the route, those driven on: a short blue bar.
+    for ( BiomeE b : motorways() )
+    {
+        GeoPoint g;
+        if ( !m_records.m_seen.test( static_cast<size_t>( b ) ) || !placeLocation( b, g ) ) continue;
+        const Vector2 p = at( g );
+        DrawRectangleRec( { p.x - 4.0f * u, p.y - 1.8f * u, 8.0f * u, 3.6f * u }, Color{ 90, 160, 255, 255 } );
+    }
     GeoPoint here;
     if ( placeLocation( m_track->biomeMix( m_car.m_s ).m_from, here ) )
     {
@@ -3645,12 +3653,17 @@ void Game::drawHud()
             const bool   left = m_car.m_x < 0.0f;
             const double ahead = fork.m_at - m_car.m_s;
             const float  y = 150.0f * u, bh = 62.0f * u, gap = 14.0f * u;
-            auto         whereOf = []( const BiomeDef &d )
+            // Where one way is a motorway, both boards say what kind of road it is.
+            const bool   motorway = besideRoute( fork.m_left ) || besideRoute( fork.m_right );
+            auto         whereOf = [motorway]( const BiomeDef &d )
             {
-                const char *country = shownCountry( d );
-                return d.m_region && country ? std::string( d.m_region ) + " - " + country
-                       : country             ? std::string( country )
-                                             : std::string();
+                const char       *country = shownCountry( d );
+                const std::string land = d.m_region && country ? std::string( d.m_region ) + " - " + country
+                                         : country             ? std::string( country )
+                                                               : std::string();
+                if ( !motorway ) return land;
+                return std::string( d.m_road == RoadE::MOTORWAY ? "MOTORWAY" : builtUp( d ) ? "INTO TOWN" : "COUNTRY ROAD" ) +
+                       ( land.empty() ? "" : "  -  " ) + land;
             };
             // Wide enough for the longer place beside its arrow, and on the screen.
             float boardW = 300.0f * u;
@@ -3693,7 +3706,8 @@ void Game::drawHud()
             {
                 // On a journey: how far the goal is either way, the shorter one in gold.
                 const Journey &j = journeys()[static_cast<size_t>( m_journey )];
-                const int      viaL = routeStages( fork.m_left, j.m_to ), viaR = routeStages( fork.m_right, j.m_to );
+                const int      viaL = routeStagesFrom( fork.m_leftPos, j.m_to ),
+                               viaR = routeStagesFrom( fork.m_rightPos, j.m_to );
                 const bool     shorterL = viaL > 0 && ( viaR <= 0 || viaL <= viaR );
                 drawTextFx( format( "%d %s", viaL, viaL == 1 ? "STAGE" : "STAGES" ), W * 0.5f - gap * 0.5f - 16.0f * u,
                             y + bh + 30.0f * u, 15.0f * u, shorterL ? Gold : Ink, AlignE::RIGHT,

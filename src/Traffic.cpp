@@ -38,6 +38,33 @@ bool laneClosedAhead( const Track &track, double s, int lane, double distance )
 }
 
 /**
+ * @brief Whether a motorway runs anywhere along a stretch.
+ * @param[in] track  the road
+ * @param[in] from   from here
+ * @param[in] to     to here
+ * @return true if it does
+ */
+bool motorwayAlong( const Track &track, double from, double to )
+{
+    for ( double s = from; s <= to; s += SegmentLength )
+        if ( track.segment( static_cast<long>( s / SegmentLength ) ).motorway() ) return true;
+    return false;
+}
+
+/**
+ * @brief Whether a vehicle belongs on a motorway: no tractors, nothing slow (mopeds, rickshaws, carts, trams), of the
+ *        two-wheelers only the touring motorcycles.
+ * @param[in] vm  its model
+ * @return true if it does
+ */
+bool fitsMotorway( const VehicleModel &vm )
+{
+    if ( vm.m_tractor >= 0 || vm.m_harvest ) return false;
+    if ( vm.m_twoWheeler ) return vm.m_group;
+    return vm.m_pace >= 0.75f;
+}
+
+/**
  * @brief The data shape behind a traffic model of the shapes that drive.
  * @param[in] models  the models
  * @param[in] model   the traffic model
@@ -509,6 +536,17 @@ void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
             c.m_x = std::copysign( edge, c.m_x );
             c.m_vx = 0.0f;
         }
+        // Nothing slides through a barrier into the other carriageway.
+        if ( seg.m_median != MedianE::NONE )
+        {
+            const float side = static_cast<float>( c.m_oncoming ? -seg.m_ownSide : seg.m_ownSide );
+            const float wall = seg.medianClear( c.m_width * 0.5f );
+            if ( c.m_x * side < wall )
+            {
+                c.m_x = side * wall;
+                c.m_vx = 0.0f;
+            }
+        }
         if ( rests )
         {
             c.m_state = WreckE::RESTS;
@@ -870,7 +908,10 @@ bool Traffic::twoWay( const Track &track, double from, double to ) const
     }
     // Not out of the middle of roadworks (before them it waits: Traffic::update).
     for ( double s = to - 260.0; s <= to; s += SegmentLength )
-        if ( track.segment( static_cast<long>( s / SegmentLength ) ).m_blockedLanes ) return false;
+    {
+        const Segment &seg = track.segment( static_cast<long>( s / SegmentLength ) );
+        if ( seg.m_blockedLanes && !seg.divided() ) return false;
+    }
     return true;
 }
 
@@ -934,9 +975,8 @@ void Traffic::scanRoadworks( const Track &track, double upTo )
     {
         const Segment &seg = track.segment( m_scanned );
         if ( !( seg.m_flags & SEG_ROADWORKS ) || seg.m_blockedLanes == 0 ) continue;
-        const int    lanes = seg.m_lanes;
         const bool   leftClosed = seg.m_blockedLanes & 1u;
-        const float  w = 2.0f * seg.m_halfWidth / static_cast<float>( lanes );
+        const float  w = seg.laneWidth();
         const float  boundary = leftClosed ? -seg.m_halfWidth + w : seg.m_halfWidth - w;
         const double s = static_cast<double>( m_scanned ) * SegmentLength;
         const bool   zoneStart = !( track.segment( m_scanned - 1 ).m_flags & SEG_ROADWORKS );
@@ -1002,7 +1042,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     fauna.push_back( found->second );
         }
         const Segment &seg = track.segment( static_cast<long>( m_animalS / SegmentLength ) );
-        if ( !fauna.empty() && !( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) && m_animalS > StartLine + 300.0 )
+        if ( !fauna.empty() && !( seg.m_flags & ( SEG_TUNNEL | SEG_BRIDGE ) ) && m_animalS > StartLine + 300.0 &&
+             !motorwayAlong( track, m_animalS - 100.0, m_animalS + 50.0 ) )
         {
             const int model = fauna[static_cast<size_t>( m_rng.rangeInt( 0, static_cast<int>( fauna.size() ) - 1 ) )];
             const VehicleModel &vm = models.m_traffic[static_cast<size_t>( model )];
@@ -1141,10 +1182,14 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         const int  model = models.rideModel( kind, spawnLand.m_fleet, rng.rangeInt( 0, RideVariants - 1 ) );
         return there( model ) ? model : -1;
     };
-    auto vehicle = [&]( Rng &rng, bool city, int &swarm, bool flocks ) -> int
+    auto vehicle = [&]( Rng &rng, bool city, int &swarm, bool flocks, bool motorway ) -> int
     {
         const bool park = spawnPlace.m_park != ParkE::NONE;
-        if ( here && !park )
+        // A motorway takes only what can keep up, and no town's vehicles.
+        city = city && !motorway;
+        auto goes = [&]( int m )
+        { return there( m ) && ( !motorway || fitsMotorway( models.m_traffic[static_cast<size_t>( m )] ) ); };
+        if ( here && !park && !motorway )
         {
             const int riders = twoSpawn( *here, drivePlace( spawnPlace, spawnId, city ).m_town, m_wintry,
                                          flocks && ( styles & StyleScooters ), rng );
@@ -1161,7 +1206,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         {
             const VehicleModel &vm = models.m_traffic[i];
             if ( vm.m_animal != PropKindE::COUNT || vm.m_police || vm.m_signature || vm.m_everyday || vm.m_ridden ||
-                 vm.m_harvest || vm.m_tractor >= 0 )
+                 vm.m_harvest || vm.m_tractor >= 0 || ( motorway && !fitsMotorway( vm ) ) )
                 continue;
             if ( vm.m_fleets == 0 )
                 ( vm.m_truck ? trucks : cars ).push_back( static_cast<int>( i ) );
@@ -1181,8 +1226,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         const EverydayMix  *mix = spawnPlace.m_country && !models.m_everydayModel.empty()
                                       ? everydayMix( everyday, spawnPlace.m_is )
                                       : nullptr;
-        // (Few lorries on a park's roads.)
-        const bool truck = rng.chance( ( mix ? mix->m_trucks * 0.01f : 0.14f ) * ( park ? 0.2f : 1.0f ) );
+        // (Few lorries on a park's roads, many on a motorway.)
+        const float lorries = ( mix ? mix->m_trucks * 0.01f : 0.14f ) * ( park ? 0.2f : motorway ? 1.8f : 1.0f );
+        const bool  truck = rng.chance( motorway ? std::min( lorries, 0.45f ) : lorries );
         int        model = !local.empty() && rng.chance( mix ? mix->m_local * 0.01f : 0.38f ) ? pick( local )
                            : truck                                                          ? pick( trucks )
                                                                                              : pick( cars );
@@ -1190,16 +1236,17 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         {
             const auto [body, paint] = pickEveryday( *mix, rng );
             const int own = models.m_everydayModel[static_cast<size_t>( body )][static_cast<size_t>( paint )];
-            if ( there( own ) ) model = own;
+            if ( goes( own ) ) model = own;
         }
         // A lorry of the place's own (data shapes with "lorry") in the place of the one that is the same everywhere.
         if ( truck && spawnPlace.m_country && !models.m_signatureModel.empty() )
             if ( const int own = lorryPick( models, drivePlace( spawnPlace, spawnId, city ), rng );
-                 there( own ) )
+                 goes( own ) )
                 model = own;
         // The country's way of driving: tractors on its country roads, road trains in the outback.
         // Which tractor: the one answer the fields ask too (Tractors.h).
-        if ( spawnPlace.m_country && !city && !park && rng.chance( ( styles & StyleTractors ) ? 0.14f : 0.04f ) )
+        if ( spawnPlace.m_country && !city && !park && !motorway &&
+             rng.chance( ( styles & StyleTractors ) ? 0.14f : 0.04f ) )
         {
             const bool        old = rng.chance( 0.35f ), loaded = m_harvest && rng.chance( 0.4f );
             const TractorPick want = tractorFor( spawnPlace.m_is, old, static_cast<uint64_t>( rng.rangeInt( 0, 1 << 20 ) ) );
@@ -1218,7 +1265,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         if ( spawnPlace.m_country && !models.m_signatureModel.empty() )
         {
             const int own = signaturePick( models, drivePlace( spawnPlace, spawnId, city ), rng, m_ownOnly );
-            if ( there( own ) ) model = own;
+            if ( goes( own ) ) model = own;
         }
         return model;
     };
@@ -1247,17 +1294,35 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         c.m_x = seg.laneX( lane );
         c.m_plate = static_cast<uint32_t>( hash64( static_cast<uint64_t>( c.m_s * 64.0 ) ) );
         c.m_plateAt = spawnId;
-        int swarm = 0;
-        c.m_model = vehicle( m_rng, seg.m_lanes >= 3, swarm, true );
+        int        swarm = 0;
+        const bool motorway = motorwayAlong( track, c.m_s - 200.0, c.m_s + 400.0 );
+        c.m_model = vehicle( m_rng, seg.m_lanes >= 3, swarm, true, motorway );
         const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
         c.m_length = vm.m_length;
         c.m_width = vm.m_width;
+        // On a motorway the lorries keep to the outer lanes (never the one at the barrier).
+        if ( motorway && vm.m_truck && own > 1 )
+        {
+            const int outer = keepLeft ? ownFirst : ownFirst + own - 1;
+            const int inner = keepLeft ? ownFirst + own - 1 : ownFirst;
+            if ( !laneClosedAhead( track, c.m_s - 40.0, outer, 80.0 ) && laneFree( outer, c.m_s, nullptr ) )
+                lane = outer;
+            else if ( lane == inner )
+                continue;
+            c.m_lane = lane;
+            c.m_x = seg.laneX( lane );
+        }
         const float laneBonus = static_cast<float>( keepLeft ? lane : seg.m_lanes - 1 - lane ) * 2.0f;
-        c.m_cruise = ( vm.m_truck ? m_rng.range( 15.0f, 20.0f ) : m_rng.range( 16.0f, 26.0f ) + laneBonus ) * vm.m_pace;
+        if ( motorway )
+            c.m_cruise = vm.m_truck ? m_rng.range( 20.0f, 24.0f )
+                                    : std::min( 36.0f, m_rng.range( 24.0f, 32.0f ) + laneBonus );
+        else
+            c.m_cruise =
+                ( vm.m_truck ? m_rng.range( 15.0f, 20.0f ) : m_rng.range( 16.0f, 26.0f ) + laneBonus ) * vm.m_pace;
         c.m_speed = c.m_cruise;
         c.m_chaos = ( styles & StyleChaos ) != 0;
         c.m_weave = m_rng.range( 0.0f, Tau );
-        const float laneHalf = seg.m_halfWidth / static_cast<float>( seg.m_lanes ) - vm.m_width * 0.5f - 0.1f;
+        const float laneHalf = seg.laneWidth() * 0.5f - vm.m_width * 0.5f - 0.1f;
         if ( vm.m_group && swarm == 0 )
         {   // Touring friends ride a few together, and take the room of as many single ones.
             swarm = m_rng.rangeInt( 2, 3 );
@@ -1306,6 +1371,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         const Crossing xc = track.crossingAt( m_kerbS );
         const int      kerb = keepLeft ? 0 : seg.m_lanes - 1;
         if ( seg.m_lanes < 3 || m_kerbS < StartLine + 60.0 || laneClosedAhead( track, m_kerbS - 40.0, kerb, 80.0 ) ) continue;
+        if ( motorwayAlong( track, m_kerbS - 200.0, m_kerbS + 400.0 ) ) continue;
         if ( xc.m_type != CrossingE::NONE && m_kerbS > xc.m_board - 150.0 && m_kerbS < xc.m_land + 60.0 ) continue;
         // They may come close to each other, not to a car or a lorry in their lane.
         if ( std::any_of( m_cars.begin(), m_cars.end(), [&]( const TrafficCar &o )
@@ -1315,7 +1381,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         c.m_model = twoWheeler( m_rng );
         if ( c.m_model < 0 ) continue;
         const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
-        const float         half = seg.m_halfWidth / static_cast<float>( seg.m_lanes ),
+        const float         half = seg.laneWidth() * 0.5f,
                             room = std::max( 0.0f, half - vm.m_width * 0.5f - 0.15f );
         c.m_s = m_kerbS;
         c.m_length = vm.m_length;
@@ -1359,22 +1425,30 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                 const int count = test ? 3 : m_rngOncoming.chance( 0.3f ) ? m_rngOncoming.rangeInt( 2, 3 ) : 1;
                 double     s = at;
                 const bool free = laneFree( lane, at + 20.0, nullptr );
+                const bool motorway = motorwayAlong( track, player.m_s - 150.0, at + 80.0 );
+                const int  outer = first == 0 ? first : last;   // their carriageway's outer lane
                 for ( int k = 0; k < count && free; ++k )
                 {
                     TrafficCar c;
                     int        swarm = 0;
                     c.m_oncoming = true;
-                    c.m_model = vehicle( m_rngOncoming, seg.m_lanes >= 3, swarm, false );
+                    c.m_model = vehicle( m_rngOncoming, seg.m_lanes >= 3, swarm, false, motorway );
                     const VehicleModel &vm = models.m_traffic[static_cast<size_t>( c.m_model )];
                     c.m_s = s;
                     s += static_cast<double>( vm.m_length + m_rngOncoming.range( 12.0f, 30.0f ) );
-                    c.m_lane = lane;
-                    c.m_x = seg.laneX( lane );
+                    c.m_lane = motorway && vm.m_truck ? outer : lane;
+                    if ( c.m_lane != lane && !laneFree( c.m_lane, c.m_s + 20.0, nullptr ) ) continue;
+                    c.m_x = seg.laneX( c.m_lane );
                     c.m_length = vm.m_length;
                     c.m_width = vm.m_width;
-                    c.m_cruise =
-                        ( vm.m_truck ? m_rngOncoming.range( 15.0f, 20.0f ) : m_rngOncoming.range( 16.0f, 26.0f ) ) *
-                        vm.m_pace;
+                    if ( motorway )
+                        c.m_cruise = vm.m_truck ? m_rngOncoming.range( 20.0f, 24.0f )
+                                                : m_rngOncoming.range( 24.0f, 36.0f );
+                    else
+                        c.m_cruise =
+                            ( vm.m_truck ? m_rngOncoming.range( 15.0f, 20.0f )
+                                         : m_rngOncoming.range( 16.0f, 26.0f ) ) *
+                            vm.m_pace;
                     c.m_speed = c.m_cruise;
                     c.m_yaw = Tau * 0.5f;
                     c.m_plate = static_cast<uint32_t>( hash64( static_cast<uint64_t>( ( c.m_s + 4096.0 ) * 64.0 ) ^
@@ -1517,7 +1591,12 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         // The road gained or lost lanes (a fork widening or narrowing it): the lane is where the car is, not its number.
         if ( c.m_lanes != lanes )
         {
-            if ( c.m_lanes != 0 ) c.m_lane = seg.laneAt( c.m_x );
+            if ( c.m_lanes != 0 )
+            {
+                c.m_lane = seg.laneAt( c.m_x );
+                c.m_signalWait = 0.0f;   // the lane it came from is another number now
+                c.m_signal = 0;
+            }
             c.m_lanes = static_cast<uint8_t>( lanes );
         }
         if ( c.m_lane >= lanes ) c.m_lane = lanes - 1;
@@ -1578,7 +1657,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         auto ownLane = [&]( int l ) { return l >= lo && l <= hi && sameSide( l ); };
         // A look in the mirror first: no moving over in front of the player coming up fast in that lane, nor beside
         // the player (and what comes the other way not into the lane the player drives in).
-        const float laneW = 2.0f * seg.m_halfWidth / static_cast<float>( lanes );
+        const float laneW = seg.laneWidth();
         auto        mirror = [&]( int l )
         {
             if ( std::abs( player.m_x - seg.laneX( l ) ) >
@@ -1628,6 +1707,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             inWay( player.m_s, player.m_x, player.m_spec.m_width, player.m_speed );
         }
         float braking = 1.6f;
+        if ( seg.divided() ) c.m_overtake = 0;   // nothing to overtake into but the barrier
         if ( c.m_oncoming && c.m_overtake > 0 )
         {
             // In a hurry behind slower traffic: out into the player's half to overtake it while nothing comes there
@@ -1736,7 +1816,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
         }
         const float reach = ( c.m_width + player.m_spec.m_width ) * 0.5f;
         const float apart = std::abs( player.m_x - c.m_x );
-        if ( c.m_oncoming && !c.m_blind )
+        if ( c.m_oncoming && !c.m_blind && !seg.divided() )
         {
             // The player near its half, coming at it: it keeps to its edge to leave room. In its lane: it flashes its
             // lights and sounds its horn; and it brakes for a car that stands in its way.
@@ -1768,7 +1848,7 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             for ( double d = 0.0; d < 90.0 && want > 0.0f; d += SegmentLength )
                 if ( track.segment( static_cast<long>( ( c.m_s - d ) / SegmentLength ) ).m_blockedLanes ) want = 0.0f;
         }
-        else if ( onc > 0 && meeting && !c.m_siren )
+        else if ( !c.m_oncoming && onc > 0 && !seg.divided() && meeting && !c.m_siren )
         {
             // The player squeezing past between it and what comes the other way: it keeps to its edge too.
             const double ds = player.m_s - c.m_s;
@@ -1836,7 +1916,8 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
                     for ( float s : { side, -side } )
                     {
                         const float x = near->m_x + s * ( clear + 0.1f );
-                        if ( round < 1e8f || x < low + c.m_width * 0.5f - 0.8f || x > high - c.m_width * 0.5f + 0.8f ||
+                        const float over = seg.divided() ? 0.0f : 0.8f;
+                        if ( round < 1e8f || x < low + c.m_width * 0.5f - over || x > high - c.m_width * 0.5f + over ||
                              std::abs( x ) > seg.m_halfWidth - c.m_width * 0.5f + 0.5f )
                             continue;
                         // Not into what lies beside it.
@@ -1987,7 +2068,9 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             }
         }
         if ( c.m_honk > 0.0f ) c.m_honk -= dt;
-        if ( c.m_chaos && !c.m_animal && !c.m_siren && c.m_honk <= 0.0f && std::abs( ds ) < 40.0 &&
+        // Whether it comes by beyond a barrier: then it is only seen and heard going by.
+        const bool beyond = c.m_oncoming && track.segment( static_cast<long>( c.m_s / SegmentLength ) ).divided();
+        if ( c.m_chaos && !c.m_animal && !c.m_siren && !beyond && c.m_honk <= 0.0f && std::abs( ds ) < 40.0 &&
              std::abs( dx ) < 5.0f && m_rng.chance( dt * 0.35f ) )
         {
             // Where everyone honks: at the player close by, for being there.
@@ -2012,12 +2095,12 @@ void Traffic::update( float dt, const Track &track, PlayerCar &player, const Mod
             if ( !c.m_passed && ds > halfL )
             {
                 c.m_passed = true;
-                ++ev.m_met;
+                if ( !beyond ) ++ev.m_met;
                 const float closing = player.m_speed + c.m_speed;
-                if ( std::abs( dx ) < halfW + 1.2f && player.m_speed > 30.0f && c.m_hitTimer <= 0.0f &&
+                if ( !beyond && std::abs( dx ) < halfW + 1.2f && player.m_speed > 30.0f && c.m_hitTimer <= 0.0f &&
                      player.m_crashTimer <= 0.0f )
                     ++ev.m_closeCalls;
-                if ( models.m_traffic[static_cast<size_t>( c.m_model )].m_truck && std::abs( dx ) < 5.5f &&
+                if ( !beyond && models.m_traffic[static_cast<size_t>( c.m_model )].m_truck && std::abs( dx ) < 5.5f &&
                      closing > 22.0f && !player.m_airborne )
                 {
                     // A lorry or a bus: its blast shoves the car a little away from it.

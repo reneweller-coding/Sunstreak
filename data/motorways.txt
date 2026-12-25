@@ -1,0 +1,9 @@
+# The motorways beside the world tour, one per line: a place, its latitude and longitude (degrees north and east).
+# The tour never drives one on its own. Inside a country, and now and then at a state's border, a fork offers one of the
+# three nearest (500 km at most, same country and landmass, none twice on a tour) instead of the next place: the motorway
+# passes that place by and comes out where its road does. So no place is lost to a motorway.
+# The places themselves are written like any other (data/places/99-motorways-*.txt, mostly "like" the land they run
+# through); data/roads.txt says how many lanes they have ("motorway 2|3 | place:ID"), what stands between the
+# carriageways, their noise barriers and the bridges over them.
+MW_DE_A8 48.60 9.60
+MW_US_I80 41.10 -98.60

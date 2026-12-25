@@ -93,6 +93,8 @@ struct Fork
     BiomeE m_left = BiomeE::MEADOW;    ///< where the left carriageway leads
     BiomeE m_right = BiomeE::MEADOW;   ///< where the right one leads
     int    m_chosen = 0;               ///< -1 left, +1 right, 0 not yet
+    int    m_leftPos = 0;              ///< the left one's position on the route (a motorway: that of the place it passes by)
+    int    m_rightPos = 0;             ///< the right one's
 };
 
 constexpr double DividedRamp = 300.0;   ///< a road widens to two carriageways over this length, and narrows again
@@ -107,6 +109,7 @@ struct Divided
     int     m_carriage = 0;              ///< lanes of each carriageway
     int     m_side = 1;                  ///< the side of the road the car's own carriageway is on: 1 right, -1 left
     MedianE m_median = MedianE::NONE;    ///< what stands between them
+    RoadE   m_road = RoadE::PLAIN;       ///< a motorway or an avenue
     float   m_half = 0.0f;               ///< half the strip it stands on (m)
 };
 
@@ -130,6 +133,7 @@ struct TrackParams
     double                m_startLine = StartLine;   ///< where the start gantry stands
     std::vector<uint16_t> m_stages;   ///< a rally's places, stage by stage (empty: as m_biome says; not in track codes)
     std::vector<std::string> m_randomDone;   ///< the random tour: countries been to on earlier runs (not in codes)
+    int                      m_goal = -1;    ///< a journey's last place: no motorway passes it by (-1: none; not in codes)
 };
 
 /** @brief One 5 m piece of road. */
@@ -159,12 +163,30 @@ struct Segment
     int8_t  m_ownSide = 1;    ///< the side of the car's own carriageway there: 1 right, -1 left
     float   m_medianHalf = 0.0f;        ///< half the strip between them (m; 0 on one road)
     MedianE m_median = MedianE::NONE;   ///< what stands on it (none before the carriageways have parted)
+    RoadE   m_road = RoadE::PLAIN;      ///< the kind of a stretch of two carriageways, its ramps included
 
     /**
      * @brief Whether the road runs in two carriageways here, the other one for what comes the other way.
      * @return true if so
      */
     bool divided() const { return m_wide > 0.5f; }
+
+    /**
+     * @brief Whether this is a motorway, ramps included: nobody on foot, nothing slow.
+     * @return true if so
+     */
+    bool motorway() const { return m_road == RoadE::MOTORWAY; }
+
+    /**
+     * @brief The nearest a vehicle's middle comes to the road's centre line where something stands there.
+     * @param[in] halfCar  half the vehicle's width
+     * @return metres
+     */
+    float medianClear( float halfCar ) const
+    {
+        // (An avenue's island reaches to its kerb.)
+        return ( m_medianHalf > BarrierHalf ? m_medianHalf : 0.3f ) + halfCar;
+    }
 
     /**
      * @brief The lanes of the car's own carriageway, or all of an undivided road.
@@ -618,6 +640,14 @@ private:
      * @return the fork (no other road where there is none; on the sea floor on to where the crossing leads)
      */
     RouteFork stepFork( size_t k ) const;
+
+    /**
+     * @brief Makes a motorway of the country the other choice of a fork now and then, or a fork where there was none
+     *        (with the tour's mutex held and the positions up to it known).
+     * @param[in]     k     the stage counted after the detour
+     * @param[in,out] fork  where the roads after it lead
+     */
+    void offerMotorway( size_t k, RouteFork &fork ) const;
 
     /**
      * @brief Works the tour out further, following the choices made (with the tour's mutex held).

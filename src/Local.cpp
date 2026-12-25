@@ -17,6 +17,7 @@ extern "C" __declspec( dllimport ) int __stdcall GetUserDefaultLocaleName( wchar
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <cstring>
 #include <functional>
 #include <map>
 #include <string>
@@ -128,6 +129,20 @@ const CustomsData &customs()
                 if ( ( key == "barrier" || key == "island" ) && head.size() == 2 )
                     for ( int k = 1; k < static_cast<int>( MedianE::COUNT ); ++k )
                         if ( head[1] == medians[k] ) median = k;
+                // soundwall KIND PER CENT, overpass KIND METRES
+                static const char *const barriers[] = { "-", "CONCRETE", "TIMBER", "GLASS", "METAL", "GREEN", "BRICK" };
+                static const char *const overpasses[] = { "-", "BEAM", "FRAME", "ARCH", "GIRDER" };
+                static_assert( std::size( barriers ) == static_cast<size_t>( SoundWallE::COUNT ) &&
+                               std::size( overpasses ) == static_cast<size_t>( OverpassE::COUNT ) );
+                int                      beside = 0;
+                if ( key == "soundwall" && head.size() == 3 )
+                    for ( int k = 1; k < static_cast<int>( SoundWallE::COUNT ); ++k )
+                        if ( head[1] == barriers[k] ) beside = k;
+                if ( key == "overpass" && head.size() == 3 )
+                    for ( int k = 1; k < static_cast<int>( OverpassE::COUNT ); ++k )
+                        if ( head[1] == overpasses[k] ) beside = k;
+                const float  often = beside ? std::strtof( head[2].c_str(), nullptr ) : 0.0f;
+                if ( key == "overpass" ? often < 300.0f : often > 100.0f ) beside = 0;
                 const bool   divided = ( key == "motorway" || key == "avenue" ) && head.size() == 2 &&
                                        ( head[1] == "2" || head[1] == "3" );
                 const float        value = head.size() > 1 ? std::strtof( head[1].c_str(), nullptr ) : 0.0f;
@@ -139,7 +154,8 @@ const CustomsData &customs()
                                     value > 0.0f && ( head.size() == 2 || ( key == "concrete" && head.size() == 3 ) );
                 const bool figure = ( key == "waters" || key == "plastic" ) && head.size() == 2;   // 0 is a figure
                 const bool kerbs = key == "kerbs" && head.size() == 3 && head[1].size() == 6 && head[2].size() == 6;
-                if ( !flag && !number && !figure && !kerbs && style < 0 && lamp < 0 && post < 0 && !divided && !median )
+                if ( !flag && !number && !figure && !kerbs && style < 0 && lamp < 0 && post < 0 && !divided && !median &&
+                     !beside )
                 {
                     ++g_roadErrors;
                     continue;
@@ -175,6 +191,16 @@ const CustomsData &customs()
                     if ( style >= 0 ) c.m_styles = static_cast<uint8_t>( c.m_styles | ( 1u << style ) );
                     if ( key == "barrier" ) c.m_barrier = static_cast<MedianE>( median );
                     if ( key == "island" ) c.m_island = static_cast<MedianE>( median );
+                    if ( key == "soundwall" )
+                    {
+                        c.m_soundWall = static_cast<SoundWallE>( beside );
+                        c.m_soundShare = often / 100.0f;
+                    }
+                    if ( key == "overpass" )
+                    {
+                        c.m_overpass = static_cast<OverpassE>( beside );
+                        c.m_overpassEvery = often;
+                    }
                     if ( divided )
                     {
                         c.m_road = key == "motorway" ? RoadE::MOTORWAY : RoadE::AVENUE;
@@ -344,6 +370,12 @@ int customsRank( const char *key, const PlaceIs &place )
 
 int speedLimit( const Segment &seg, bool mph )
 {
+    if ( seg.motorway() )
+    {
+        const char *country = biomeDef( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ) ).m_country;
+        if ( !mph ) return 130;
+        return country && std::strcmp( country, "USA" ) == 0 ? 65 : 70;
+    }
     const bool town = seg.m_lanes >= 3;
     return mph ? ( town ? 30 : 60 ) : ( town ? 50 : 100 );
 }
@@ -790,6 +822,13 @@ void applyRoadCustoms( std::vector<BiomeDef> &table )
             d.m_road = c.m_road;
             d.m_carriage = c.m_carriage;
             d.m_median = c.m_road == RoadE::MOTORWAY ? c.m_barrier : c.m_island;
+            if ( c.m_road == RoadE::MOTORWAY )
+            {
+                d.m_soundWall = c.m_soundWall;
+                d.m_soundShare = c.m_soundShare;
+                d.m_overpass = c.m_overpass;
+                d.m_overpassEvery = c.m_overpassEvery;
+            }
         }
         // Concrete for some of the country's places, the same ones every time.
         const int lanes = std::max( 2, c.m_concreteLanes );
@@ -897,8 +936,9 @@ bool potholeAt( const Track &track, long j, float &x, float &r )
     if ( hashFloat( seed * 6271 + 3, static_cast<uint64_t>( j ) ) >= 0.07f * ( d.m_wear - 0.2f ) ) return false;
     if ( gravelAt( track, static_cast<double>( j ) * SegmentLength ) > 0.0f ) return false;
     x = ( hashFloat( seed * 17 + 5, static_cast<uint64_t>( j ) ) * 2.0f - 1.0f ) * ( seg.m_halfWidth - 0.9f );
+    if ( seg.m_median != MedianE::NONE && std::abs( x ) < seg.medianClear( 0.9f ) ) return false;
     r = 0.35f + 0.4f * hashFloat( seed * 31 + 7, static_cast<uint64_t>( j ) );
-    return true;
+    return !( seg.m_wide > 0.0f && std::abs( x ) < seg.m_medianHalf + r );   // none in the strip between carriageways
 }
 
 }   // namespace sunstreak
