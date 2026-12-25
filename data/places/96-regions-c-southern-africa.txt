@@ -1,0 +1,101 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-c.txt).
+
+place COPPERBELT | COPPERBELT | ZAMBIA | HAZE | KITWE
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place BANGWEULU | BANGWEULU SWAMPS | ZAMBIA | MORNING | LUAPULA
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440
+
+place BAROTSELAND | BAROTSELAND | ZAMBIA | GOLDEN | MONGU
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440
+
+place EASTERN_HIGHLANDS | EASTERN HIGHLANDS | ZIMBABWE | MIST | MANICALAND
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place MATOBO | MATOBO | ZIMBABWE | GOLDEN | MATABELELAND
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place QUIRIMBAS | QUIRIMBAS COAST | MOZAMBIQUE | TROPICAL | CABO DELGADO
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place GURUE | GURUE | MOZAMBIQUE | MORNING | ZAMBEZIA
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place TETE | TETE | MOZAMBIQUE | GOLDEN | TETE
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place HUILA | HUILA PLATEAU | ANGOLA | MORNING | LUBANGO
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place BIE_PLATEAU | BIE PLATEAU | ANGOLA | GOLDEN | HUAMBO
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440

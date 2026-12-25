@@ -1,0 +1,111 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-v.txt).
+
+place ALENTEJO | ALENTEJO | PORTUGAL | GOLDEN | EVORA
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place MINHO | MINHO | PORTUGAL | MORNING | BRAGA
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place SERRA_DA_ESTRELA | SERRA DA ESTRELA | PORTUGAL | ALPINE | GUARDA
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place MADEIRA | MADEIRA | PORTUGAL | NOON | MADEIRA
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place AZORES | AZORES | PORTUGAL | OVERCAST | SAO MIGUEL
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place AKAMAS | AKAMAS | CYPRUS | GOLDEN | PAPHOS
+    local ΑΚΑΜΑΣ
+    sea 1 0 -4
+    land A8A068 9A945C B4AC78
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.4
+    p OLIVE 0.12 4 90
+    p SHRUB 0.15 2 60 0.5 1
+    c 6E7E48
+
+place KARST | SLOVENE KARST | SLOVENIA | GOLDEN | STANJEL
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place TIKVES | TIKVES | NORTH MACEDONIA | GOLDEN | KAVADARCI
+    local ТИКВЕШ
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place DISKO_BAY | DISKO BAY | GREENLAND | ARCTIC | ILULISSAT
+    sea 1 0 -4
+    land 7E8A58 727E4E 8A8E60
+    hills 34 14 8
+    ranges 5E666E DDE4EA 14
+    drive 2 0.2 0.95 5
+    bends 0.5 0.45 0.4
+    fields 0.1
+    p ROCK 0.1 3 80
+    p SHRUB 0.08 2 50 0.3 0.6
+    c 7A7A48
+
+place SOUTH_GREENLAND | SOUTH GREENLAND | GREENLAND | MORNING | NARSAQ
+    sea 1 0 -4
+    land 7E8A58 727E4E 8A8E60
+    hills 34 14 8
+    ranges 5E666E DDE4EA 14
+    drive 2 0.2 0.95 5
+    bends 0.5 0.45 0.4
+    fields 0.1
+    p ROCK 0.1 3 80
+    p SHRUB 0.08 2 50 0.3 0.6
+    c 7A7A48

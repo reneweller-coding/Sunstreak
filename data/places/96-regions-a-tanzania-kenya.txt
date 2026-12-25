@@ -1,0 +1,101 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-a.txt).
+
+place MBEYA_HIGHLANDS | MBEYA HIGHLANDS | TANZANIA | MORNING | MBEYA
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place KAGERA | KAGERA | TANZANIA | HAZE | BUKOBA
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place MAASAI_STEPPE | MAASAI STEPPE | TANZANIA | GOLDEN | DODOMA
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place KILWA_COAST | KILWA COAST | TANZANIA | TROPICAL | LINDI
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place SUKUMALAND | SUKUMALAND | TANZANIA | GOLDEN | MWANZA
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place TURKANA | TURKANA | KENYA | GOLDEN | LODWAR
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place KERICHO | KERICHO | KENYA | MORNING | KERICHO
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place MOUNT_KENYA | MOUNT KENYA | KENYA | MORNING | NYERI
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place KILIFI_COAST | KILIFI COAST | KENYA | TROPICAL | KILIFI
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place NAIVASHA | RIFT VALLEY LAKES | KENYA | GOLDEN | NAKURU
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50

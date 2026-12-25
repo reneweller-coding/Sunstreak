@@ -1,0 +1,98 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-r.txt).
+
+place BALATON | BALATON | HUNGARY | NOON | VESZPREM
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place TOKAJ | TOKAJ | HUNGARY | GOLDEN | TOKAJ
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place MORAVIA | SOUTH MORAVIA | CZECHIA | GOLDEN | MIKULOV
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place KRKONOSE | KRKONOSE | CZECHIA | ALPINE | VRCHLABI
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place ORAVA | ORAVA | SLOVAKIA | MORNING | ORAVA
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place MARAMURES | MARAMURES | ROMANIA | MORNING | MARAMURES
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place OLTENIA | OLTENIA | ROMANIA | GOLDEN | GORJ
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place TYROL | TYROL | AUSTRIA | ALPINE | TYROL
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place WACHAU | WACHAU | AUSTRIA | MORNING | KREMS
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place BURGENLAND | BURGENLAND | AUSTRIA | GOLDEN | NEUSIEDL
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440

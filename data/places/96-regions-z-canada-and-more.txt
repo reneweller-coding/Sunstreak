@@ -1,0 +1,107 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-z.txt).
+
+place OKANAGAN | OKANAGAN | CANADA | GOLDEN | BRITISH COLUMBIA
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place GASPE | GASPE | CANADA | OVERCAST | QUEBEC
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place CHARLEVOIX | CHARLEVOIX | CANADA | MORNING | QUEBEC
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place MUSKOKA | MUSKOKA | CANADA | MORNING | ONTARIO
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place HAIDA_GWAII | HAIDA GWAII | CANADA | MIST | BRITISH COLUMBIA
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place DRUMHELLER | ALBERTA BADLANDS | CANADA | GOLDEN | ALBERTA
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place NIAGARA_WINE | NIAGARA VINEYARDS | CANADA | NOON | ONTARIO
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place COCKPIT_COUNTRY | COCKPIT COUNTRY | JAMAICA | TROPICAL | TRELAWNY
+    land 3E7E34 38742E 4A863C
+    hills 16 6 4
+    drive 2 0.2 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.2
+    p JUNGLE_TREE 0.25 8 150
+    p PALM 0.06 5 80
+    p BANANA 0.05 4 40
+    p FERN 0.12 1 20
+
+place BAY_ISLANDS | BAY ISLANDS | HONDURAS | TROPICAL | ROATAN
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place MOSQUITO_COAST | MOSQUITO COAST | NICARAGUA | HAZE | BLUEFIELDS
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440

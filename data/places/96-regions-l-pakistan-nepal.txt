@@ -1,0 +1,108 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-l.txt).
+
+place SWAT | SWAT VALLEY | PAKISTAN | MORNING | KHYBER
+    local سوات
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place SINDH | SINDH | PAKISTAN | HAZE | LARKANA
+    local سندھ
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place PAKISTANI_PUNJAB | CANAL COLONIES | PAKISTAN | HAZE | PUNJAB
+    local پنجاب
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place THARPARKAR | THARPARKAR | PAKISTAN | GOLDEN | SINDH
+    local تھرپارکر
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place BALOCHISTAN | BALOCHISTAN | PAKISTAN | GOLDEN | ZIARAT
+    local بلوچستان
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place ANNAPURNA | ANNAPURNA | NEPAL | ALPINE | GANDAKI
+    local अन्नपूर्णा
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place TERAI | TERAI | NEPAL | HAZE | JANAKPUR
+    local तराई
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place MUSTANG | MUSTANG | NEPAL | ALPINE | JOMSOM
+    local मुस्ताङ
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place JAFFNA | JAFFNA | SRI LANKA | TROPICAL | JAFFNA
+    local யாழ்ப்பாணம்
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place CHITTAGONG_HILLS | CHITTAGONG HILL TRACTS | BANGLADESH | MIST | BANDARBAN
+    local পার্বত্য চট্টগ্রাম
+    land 3E7E34 38742E 4A863C
+    hills 16 6 4
+    drive 2 0.2 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.2
+    p JUNGLE_TREE 0.25 8 150
+    p PALM 0.06 5 80
+    p BANANA 0.05 4 40
+    p FERN 0.12 1 20

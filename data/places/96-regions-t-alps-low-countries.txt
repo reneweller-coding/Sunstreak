@@ -1,0 +1,105 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-t.txt).
+
+place ENGADIN | ENGADIN | SWITZERLAND | ALPINE | GRAUBUNDEN
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place EMMENTAL | EMMENTAL | SWITZERLAND | MORNING | BERN
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place TICINO | TICINO | SWITZERLAND | NOON | TICINO
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place STYRIA | STYRIA | AUSTRIA | GOLDEN | LEIBNITZ
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place ARDENNES | ARDENNES | BELGIUM | MORNING | WALLONIA
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place ZEELAND | ZEELAND | NETHERLANDS | OVERCAST | ZEELAND
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place GIETHOORN | GIETHOORN | NETHERLANDS | MORNING | OVERIJSSEL
+    land 66A448 5A9640 76AE52
+    hills 1 0 0 0.45
+    water 4A6A6A
+    drive 2 0.25 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.5
+    p BROADLEAF 0.1 6 150
+    c 4E8440
+    p REEDS 0.2 3 50
+
+place DUTCH_LIMBURG | SOUTH LIMBURG | NETHERLANDS | GOLDEN | LIMBURG
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place SKAGEN | SKAGEN | DENMARK | OVERCAST | NORTH JUTLAND
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place BORNHOLM | BORNHOLM | DENMARK | NOON | BORNHOLM
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48

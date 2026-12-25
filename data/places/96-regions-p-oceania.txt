@@ -1,0 +1,99 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-p.txt).
+
+place GIPPSLAND | GIPPSLAND | AUSTRALIA | MORNING | VICTORIA
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place CAPE_YORK | CAPE YORK | AUSTRALIA | HAZE | QUEENSLAND
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place DARLING_DOWNS | DARLING DOWNS | AUSTRALIA | GOLDEN | QUEENSLAND
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place CANTERBURY_PLAINS | CANTERBURY PLAINS | NEW ZEALAND | ALPINE | CANTERBURY
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place MARLBOROUGH | MARLBOROUGH | NEW ZEALAND | GOLDEN | BLENHEIM
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place TARANAKI | TARANAKI | NEW ZEALAND | MORNING | STRATFORD
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place NORTHLAND | BAY OF ISLANDS | NEW ZEALAND | NOON | NORTHLAND
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place TROBRIAND | TROBRIAND ISLANDS | PAPUA NEW GUINEA | TROPICAL | MILNE BAY
+    sea 1 0 -2
+    land 6EA24C 62943F CDBE8A
+    hills 4 1 0
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.15
+    fields 0.3
+    p PALM 0.18 3 90
+    p BANANA 0.03 4 40
+    p SHRUB 0.1 2 50 0.5 1
+    c 5E8E48
+
+place RAMELAU | MOUNT RAMELAU | EAST TIMOR | MORNING | AINARO
+    land 6A9448 5E883E 8A8E50
+    hills 40 18 12
+    drive 2 0.2 0.95 6
+    bends 0.6 0.55 0.55
+    fields 0.55
+    p BROADLEAF 0.08 8 140
+    c 4E8040
+    p EUCALYPTUS 0.05 8 140
+
+place VANUA_LEVU | VANUA LEVU | FIJI | TROPICAL | LABASA
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440

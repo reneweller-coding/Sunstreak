@@ -1,0 +1,101 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-q.txt).
+
+place MAZOVIA | MAZOVIA | POLAND | MORNING | LOWICZ
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place BESKIDS | BESKIDS | POLAND | MORNING | SILESIA
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place POMERANIA | POMERANIA | POLAND | OVERCAST | SLUPSK
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place PODLASIE | PODLASIE | POLAND | MORNING | BIALYSTOK
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place POLTAVA | POLTAVA | UKRAINE | GOLDEN | POLTAVA
+    local ПОЛТАВЩИНА
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place PODILLIA | PODILLIA | UKRAINE | GOLDEN | KAMIANETS
+    local ПОДІЛЛЯ
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place BRASLAV_LAKES | BRASLAV LAKES | BELARUS | MORNING | VITEBSK
+    local БРАСЛАЎСКІЯ АЗЁРЫ
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place AUKSTAITIJA | AUKSTAITIJA | LITHUANIA | MORNING | IGNALINA
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place KURZEME | KURZEME | LATVIA | OVERCAST | VENTSPILS
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place SAAREMAA | SAAREMAA | ESTONIA | OVERCAST | KURESSAARE
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48

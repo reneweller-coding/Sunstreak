@@ -1,0 +1,109 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-u.txt).
+
+place DALARNA | DALARNA | SWEDEN | MORNING | DALARNA
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place GOTLAND | GOTLAND | SWEDEN | NOON | GOTLAND
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place SCANIA | SCANIA | SWEDEN | GOLDEN | SCANIA
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place OSTROBOTHNIA | OSTROBOTHNIA | FINLAND | OVERCAST | VAASA
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place TURKU_ARCHIPELAGO | TURKU ARCHIPELAGO | FINLAND | MORNING | PARGAS
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place WESTFJORDS | WESTFJORDS | ICELAND | OVERCAST | ISAFJORDUR
+    sea 1 0 -4
+    land 7E8A58 727E4E 8A8E60
+    hills 34 14 8
+    ranges 5E666E DDE4EA 14
+    drive 2 0.2 0.95 5
+    bends 0.5 0.45 0.4
+    fields 0.1
+    p ROCK 0.1 3 80
+    p SHRUB 0.08 2 50 0.3 0.6
+    c 7A7A48
+
+place ORKNEY | ORKNEY | SCOTLAND | OVERCAST | ORKNEY
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place SPEYSIDE | SPEYSIDE | SCOTLAND | GOLDEN | MORAY
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place PEMBROKESHIRE | PEMBROKESHIRE | WALES | OVERCAST | PEMBROKESHIRE
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48
+
+place MOURNE | MOUNTAINS OF MOURNE | NORTHERN IRELAND | OVERCAST | COUNTY DOWN
+    sea 1 0 -4
+    land 66A048 5A9240 7AAA54
+    hills 12 4 2
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.3
+    fields 0.45
+    p BROADLEAF 0.05 8 140
+    c 4E8440
+    p SHRUB 0.1 2 60 0.5 1
+    c 5E7E48

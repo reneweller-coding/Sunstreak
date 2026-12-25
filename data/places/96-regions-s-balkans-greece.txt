@@ -1,0 +1,108 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-s.txt).
+
+place RHODOPE | RHODOPE | BULGARIA | MORNING | SMOLYAN
+    local РОДОПИ
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place DOBRUJA | DOBRUJA | BULGARIA | GOLDEN | DOBRICH
+    local ДОБРУДЖА
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place VOJVODINA | VOJVODINA | SERBIA | GOLDEN | NOVI SAD
+    local ВОЈВОДИНА
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place ISTRIA | ISTRIA | CROATIA | GOLDEN | MOTOVUN
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place SLAVONIA | SLAVONIA | CROATIA | MORNING | POZEGA
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place HERZEGOVINA | HERZEGOVINA | BOSNIA | NOON | MOSTAR
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place CYCLADES | CYCLADES | GREECE | NOON | NAXOS
+    local ΚΥΚΛΑΔΕΣ
+    sea 1 0 -4
+    land A8A068 9A945C B4AC78
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.4
+    p OLIVE 0.12 4 90
+    p SHRUB 0.15 2 60 0.5 1
+    c 6E7E48
+
+place CRETE | CRETE | GREECE | GOLDEN | RETHYMNO
+    local ΚΡΗΤΗ
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place CORFU | CORFU | GREECE | NOON | IONIAN ISLANDS
+    local ΚΕΡΚΥΡΑ
+    sea 1 0 -4
+    land A8A068 9A945C B4AC78
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.4
+    p OLIVE 0.12 4 90
+    p SHRUB 0.15 2 60 0.5 1
+    c 6E7E48
+
+place HALKIDIKI | HALKIDIKI | GREECE | NOON | MACEDONIA
+    local ΧΑΛΚΙΔΙΚΗ
+    sea 1 0 -4
+    land A8A068 9A945C B4AC78
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.4
+    p OLIVE 0.12 4 90
+    p SHRUB 0.15 2 60 0.5 1
+    c 6E7E48

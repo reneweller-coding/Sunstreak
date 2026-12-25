@@ -1,0 +1,101 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-f.txt).
+
+place DOGON | DOGON COUNTRY | MALI | GOLDEN | BANDIAGARA
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place INNER_NIGER_DELTA | INNER NIGER DELTA | MALI | HAZE | MOPTI
+    land 6E9A48 62903E 82A452
+    hills 1 0 0 0.4
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.05
+    fields 0.35
+    p REEDS 0.2 2 60
+    p PALM 0.07 6 120
+    p BROADLEAF 0.04 10 140
+    c 4E8440
+
+place SIKASSO | SIKASSO | MALI | GOLDEN | SIKASSO
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place MOSSI_PLATEAU | MOSSI PLATEAU | BURKINA FASO | HAZE | OUAHIGOUYA
+    land C4A468 B89A60 CCB076
+    hills 5 1 1
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.1
+    fields 0.35
+    p ACACIA 0.04 10 160
+    p SHRUB 0.12 2 80 0.5 0.9
+    c 8A8A50
+
+place BANFORA | BANFORA | BURKINA FASO | GOLDEN | CASCADES
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place AIR_MOUNTAINS | AIR MOUNTAINS | NIGER | GOLDEN | AGADEZ
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place NIGER_RIVER | NIGER RIVER BANKS | NIGER | HAZE | TILLABERI
+    land C4A468 B89A60 CCB076
+    hills 5 1 1
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.1
+    fields 0.35
+    p ACACIA 0.04 10 160
+    p SHRUB 0.12 2 80 0.5 0.9
+    c 8A8A50
+
+place GUERA | GUERA MOUNTAINS | CHAD | GOLDEN | MONGO
+    land C4A468 B89A60 CCB076
+    hills 5 1 1
+    drive 2 0.2 0.95 5
+    bends 0.25 0.2 0.1
+    fields 0.35
+    p ACACIA 0.04 10 160
+    p SHRUB 0.12 2 80 0.5 0.9
+    c 8A8A50
+
+place MAYO_KEBBI | MAYO KEBBI | CHAD | HAZE | BONGOR
+    land AE9E5C A09250 B8A868
+    hills 10 3 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.2
+    fields 0.3
+    p ACACIA 0.06 8 160
+    p GRASS_TUFT 0.25 1 50
+
+place BANC_D_ARGUIN | BANC D ARGUIN | MAURITANIA | HAZE | NOUADHIBOU
+    local حوض أركين
+    sea 1 0 -2
+    land C8A874 BC9C68 D2B684
+    hills 8 2 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.15
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90

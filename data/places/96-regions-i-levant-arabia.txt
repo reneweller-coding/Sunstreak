@@ -1,0 +1,110 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-i.txt).
+
+place JEBEL_NAFUSA | JEBEL NAFUSA | LIBYA | GOLDEN | NALUT
+    local جبل نفوسة
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place NILE_DELTA | NILE DELTA | EGYPT | HAZE | TANTA
+    local دلتا النيل
+    land 82A44E 769844 94AC58
+    hills 2 0 0
+    drive 2 0.25 0.96 5
+    bends 0.25 0.2 0.05
+    fields 0.8
+    p BROADLEAF 0.05 8 150
+    c 4E8440
+
+place HARAZ | HARAZ MOUNTAINS | YEMEN | GOLDEN | MANAKHAH
+    local حراز
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place HADHRAMAUT | HADHRAMAUT | YEMEN | GOLDEN | SEIYUN
+    local حضرموت
+    land C0A06A B49460 CAAE78
+    hills 14 4 3
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0.3
+    p PALM 0.14 4 90
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 8A8A58
+
+place DHOFAR | DHOFAR | OMAN | MIST | SALALAH
+    local ظفار
+    land 5E9A42 6AA44C 548A3A
+    hills 18 6 4
+    drive 2 0.25 0.95 5
+    bends 0.45 0.4 0.35
+    fields 0.55
+    p BROADLEAF 0.14 6 150
+    c 4E8440
+
+place WAHIBA_SANDS | WAHIBA SANDS | OMAN | GOLDEN | SHARQIYAH
+    local رمال وهيبة
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place MUSANDAM | MUSANDAM | OMAN | NOON | KHASAB
+    local مسندم
+    sea 1 0 -2
+    land C8A874 BC9C68 D2B684
+    hills 8 2 2
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.15
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place NAJD | NAJD | SAUDI ARABIA | GOLDEN | QASSIM
+    local نجد
+    land C0A06A B49460 CAAE78
+    hills 14 4 3
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0.3
+    p PALM 0.14 4 90
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 8A8A58
+
+place BEKAA | BEKAA VALLEY | LEBANON | GOLDEN | ZAHLE
+    local البقاع
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place IRAQI_KURDISTAN | IRAQI KURDISTAN | IRAQ | MORNING | RAWANDUZ
+    local کوردستان
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80

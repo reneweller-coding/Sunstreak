@@ -1,0 +1,112 @@
+# Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-h.txt).
+
+place RIF | RIF | MOROCCO | MORNING | CHEFCHAOUEN
+    local الريف
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place DRAA_VALLEY | DRAA VALLEY | MOROCCO | GOLDEN | ZAGORA
+    local وادي درعة
+    land C0A06A B49460 CAAE78
+    hills 14 4 3
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0.3
+    p PALM 0.14 4 90
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 8A8A58
+
+place MIDDLE_ATLAS | MIDDLE ATLAS | MOROCCO | ALPINE | IFRANE
+    local الأطلس المتوسط
+    land 6A9C4C 5E9042 78A456
+    hills 44 22 14
+    ranges 7A8088 E4E8EE 14
+    drive 2 0.25 0.96 6
+    bends 0.6 0.55 0.55
+    fields 0.35
+    p SPRUCE 0.18 8 150
+    p ROCK 0.04 4 70
+
+place SOUSS | SOUSS VALLEY | MOROCCO | GOLDEN | TAROUDANT
+    local سوس
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place KABYLIA | KABYLIA | ALGERIA | MORNING | TIZI OUZOU
+    local القبائل
+    land 9A9E5A 8C924E A8A468
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.6
+    p BROADLEAF 0.06 8 140
+    c 5E8444
+    p OLIVE 0.06 5 90
+
+place HOGGAR | HOGGAR | ALGERIA | GOLDEN | TAMANRASSET
+    local الهقار
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place MATMATA | MATMATA | TUNISIA | GOLDEN | GABES
+    local مطماطة
+    land B09A68 A48E5E 9C9460
+    hills 30 12 10
+    drive 2 0.2 0.95 5
+    bends 0.55 0.5 0.5
+    fields 0.35
+    p SHRUB 0.2 2 80 0.5 1
+    c 7E8452
+    p ROCK 0.06 3 80
+
+place CAP_BON | CAP BON | TUNISIA | NOON | NABEUL
+    local الوطن القبلي
+    sea 1 0 -4
+    land A8A068 9A945C B4AC78
+    hills 22 8 5
+    drive 2 0.25 0.96 6
+    bends 0.5 0.45 0.4
+    fields 0.4
+    p OLIVE 0.12 4 90
+    p SHRUB 0.15 2 60 0.5 1
+    c 6E7E48
+
+place CHOTT_EL_DJERID | CHOTT EL DJERID | TUNISIA | HAZE | TOZEUR
+    local شط الجريد
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90
+
+place FEZZAN | FEZZAN | LIBYA | GOLDEN | SABHA
+    local فزان
+    land C8A874 BC9C68 D2B684
+    hills 12 3 3
+    drive 2 0.2 0.95 5
+    bends 0.3 0.3 0.25
+    fields 0.05
+    p SHRUB 0.1 2 80 0.4 0.8
+    c 8A8A58
+    p ROCK 0.08 3 90

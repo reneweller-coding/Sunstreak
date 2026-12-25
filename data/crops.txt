@@ -524,3 +524,16 @@ tea | country:BANGLADESH, UGANDA, TANZANIA, TAIWAN | all | tea | 0.30 | wet
 maize | country:BOTSWANA | 1-4 | maize | 0.24
 watermelons | country:BOTSWANA | 1-5 | melons | 0.20
 millet | country:BOTSWANA | 2-5 | millet | 0.20
+# --- Countries that have farmland since the new regions came (2026-12-25)
+cassava | country:DR CONGO | all | cassava | 0.35
+maize | country:DR CONGO | 1-4,10-12 | maize | 0.25
+groundnuts | country:DR CONGO | 3-6,10-12 | peanuts | 0.15
+bananas | country:DR CONGO | all | bananas | 0.15
+maize | country:GUATEMALA | 6-11 | maize | 0.40
+young maize | country:GUATEMALA | 4-5 | maize_young | 0.35
+coffee | country:GUATEMALA | all | coffee_bushes | 0.20
+cabbages | country:GUATEMALA | all | cabbages | 0.12
+rice | country:SURINAME | 1-3,7-9 | rice | 0.40
+ripe rice | country:SURINAME | 4,10 | rice_gold | 0.45
+bananas | country:SURINAME | all | bananas | 0.15
+cassava | country:SURINAME | all | cassava | 0.12
