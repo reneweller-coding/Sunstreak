@@ -15,7 +15,7 @@ place GUILIN_CITY | GUILIN CITY | CHINA | GOLDEN | GUANGXI
     lamps 30
     posts 0
     p KARST 0.04 90 330 1.0 1.7
-    c B0AC9A 4A8A44
+    c 94988C 4A8A44
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel

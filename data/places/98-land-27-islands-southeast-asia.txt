@@ -173,7 +173,7 @@ place NINH_BINH | NINH BINH | VIETNAM | MIST | NINH BINH
     bends 0.25 0.2 0.05
     fields 0.75
     p KARST 0.03 110 330 1.0 1.6
-    c B0AC9A 4A8A44
+    c 94988C 4A8A44
     p REEDS 0.1 2 40
     p PALM 0.02 8 90
     p BAMBOO 0.025 8 60

@@ -51,9 +51,9 @@ place GUILIN | GUILIN | CHINA | MIST | GUANGXI
     drive 2 0.4 0.95 3
     bends 0.5 0.4 0.3
     p KARST 0.04 30 400 0.8 1.4
-    c B0AC9A 4A8A44
+    c 94988C 4A8A44
     p KARST 0.02 40 300
-    c B0AC9A 4A8A44
+    c 94988C 4A8A44
     floating
     p BAMBOO 0.15 2 30
     p BOAT 0.02 40 150
@@ -547,7 +547,7 @@ place KUMGANG | KUMGANG MOUNTAINS | NORTH KOREA | MORNING
     bends 0.5 0.45 0.5
     posts 0
     p KARST 0.03 40 300 0.8 1.4
-    c C8C4B8 3A6A3A
+    c A6A89E 3A6A3A
     p PINE 0.3 4 150
     p TEMPLE_GATE 0.002 20 80
     p BILLBOARD 0.003 5 12

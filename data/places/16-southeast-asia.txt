@@ -64,10 +64,10 @@ place ANDAMAN_COAST | ANDAMAN COAST | THAILAND | TROPICAL | PHANG NGA
     drive 2 0.4 0.95 4
     bends 0.6 0.5 0.5
     p KARST 0.01 40 300 0.6 1.0
-    c B8A890 3E7A3A
+    c 9C9E92 3E7A3A
     floating
     p KARST 0.006 30 200
-    c B8A890 3E7A3A
+    c 9C9E92 3E7A3A
     p BOAT 0.03 40 150
     c 8A5A3A E8D040
     pastel
@@ -159,14 +159,14 @@ place HA_LONG_BAY | HA LONG BAY | VIETNAM | MIST | QUANG NINH
     bends 0.5 0.4 0.35
     p JUNGLE_TREE 0.2 9 120
     p KARST 0.03 40 400 0.6 1.2
-    c B0A894 4A7A44
+    c 989A8E 4A7A44
     floating
     p SAILBOAT 0.02 40 200
     c B8602A 6A4A30
     v 2
     floating
     p KARST 0.008 30 200
-    c B0A894 4A7A44
+    c 989A8E 4A7A44
     scatter VG_FLOATING_HOUSE 0.006 30 150 1 1
     floating
     landmark OW_KISSING_ROCKS 50 100

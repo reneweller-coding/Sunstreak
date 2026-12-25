@@ -1887,16 +1887,35 @@ void Models::buildWorldProps()
 
     // ---- Landforms --------------------------------------------------------------------------------------------------
     for ( int v = 0; v < 4; ++v )
-    {   // Karst tower: steep limestone with green on its shoulders.
-        MeshBuilder &m = keyed( PropKindE::KARST, 0.0f, FacingE::FREE, rgb( 168, 164, 150 ), rgb( 60, 110, 52 ) );
-        const float  h = 34.0f + 10.0f * static_cast<float>( v % 3 ), w = 11.0f + 3.0f * static_cast<float>( v % 2 );
-        m.blob( Vector3{ 0, h * 0.35f, 0 }, Vector3{ w, h * 0.45f, w * 0.85f }, keyA( 0.95f ), 901 + v, 0.35f );
-        m.blob( Vector3{ 1.0f, h * 0.75f, 0.5f }, Vector3{ w * 0.75f, h * 0.32f, w * 0.65f }, keyA( 1.0f ), 911 + v,
-                0.35f );
-        m.blob( Vector3{ 0.5f, h * 0.95f, 0.3f }, Vector3{ w * 0.6f, h * 0.12f, w * 0.55f }, keyB( 0.95f ), 921 + v,
-                0.5f );
-        m.blob( Vector3{ -w * 0.6f, h * 0.5f, 0 }, Vector3{ w * 0.35f, h * 0.15f, w * 0.4f }, keyB( 0.85f ), 931 + v,
-                0.5f );
+    {   // Karst tower: steep limestone (A) that breaks out of the woods (B) climbing its flanks.
+        MeshBuilder &m = keyed( PropKindE::KARST, 0.0f, FacingE::FREE, rgb( 150, 152, 142 ), rgb( 60, 110, 52 ) );
+        const struct
+        {
+            float x, z;      ///< where it stands
+            float w, h, d;   ///< its size: across, high, along
+            float table;     ///< its form, as in RockSpec
+            bool  wood;      ///< grown over
+        } towers[4][3] = {
+            { { 2, 1, 20, 42, 19, 0.45f, false }, { -4, -3, 21, 37, 22, 0.2f, true }, { 3, -10, 12, 15, 12, 0.1f, true } },
+            { { 3, 4, 17, 52, 17, 0.5f, false }, { -3, 1, 19, 47, 20, 0.3f, true }, { 1, -10, 15, 29, 14, 0.35f, true } },
+            { { -2, 0, 24, 33, 27, 0.25f, true }, { 5, 5, 16, 28, 17, 0.55f, false }, { 6, -8, 13, 21, 14, 0.5f, false } },
+            { { 0, 0, 16, 47, 15, 0.4f, true }, { 4, 2, 13, 38, 13, 0.6f, false }, { -3, 9, 15, 20, 13, 0.15f, true } } };
+        for ( size_t i = 0; i < 3; ++i )
+        {
+            const auto &t = towers[v][i];
+            RockSpec    r;
+            r.m_at = { t.x, 0, t.z };
+            r.m_size = { t.w, t.h, t.d };
+            r.m_col = t.wood ? keyB( 0.9f ) : keyA( 0.95f );
+            r.m_top = keyB( 1.0f );
+            r.m_table = t.table;
+            r.m_rough = t.wood ? 1.1f : 1.5f;
+            r.m_seed = 901 + static_cast<uint64_t>( v ) * 10 + i;
+            buildRock( m, r );
+            if ( t.h < 25.0f ) continue;   // the high ones carry a tuft of trees
+            m.blob( Vector3{ t.x, t.h - 0.6f, t.z }, Vector3{ t.w * 0.26f, 2.6f, t.d * 0.26f }, keyB( 0.8f ),
+                    921 + v * 4 + static_cast<int>( i ), 0.5f );
+        }
     }
     for ( int v = 0; v < 3; ++v )
     {   // Sea stack.
