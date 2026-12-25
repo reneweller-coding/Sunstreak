@@ -77,6 +77,8 @@ SETTINGS = [
     ('TIME OF DAY', 'each place\'s own light, the TOUR CLOCK, or DAWN, DAY, DUSK, NIGHT'),
     ('WEATHER', 'weather fronts passing, or each place\'s own weather'),
     ('SEASONS', 'AS TODAY, AS YOU TRAVEL (a year every 400 km) or OFF'), ('POLICE', 'patrol cars that give chase'), ('PEDESTRIANS', 'OFF, ON or CAN BE HIT: people on the pavements and verges'),
+    ('SPEED BUMPS', 'the bumps at both ends of the villages, ON or OFF'), ('GUIDE', 'the sentence about a place when you arrive'),
+    ('STICKERS', 'the country stickers on the tail'),
     ('ONCOMING TRAFFIC', 'OFF, LIGHT, NORMAL or DENSE: what comes the other way'),
     ('STEER ASSIST', 'OFF, LIGHT or STRONG'), ('BRAKE ASSIST', 'brakes for bends and obstacles taken too fast'),
     ('DRIFT', 'OFF, LOOK ONLY (the look and the points) or FULL (its feel too)'),

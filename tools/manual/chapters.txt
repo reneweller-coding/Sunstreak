@@ -169,6 +169,10 @@ Inside a country a fork now and then offers a **motorway** instead of a border: 
 
 [shot motorway] The motorway between Stuttgart and Ulm.
 
+## The travel guide
+
+On arrival a sentence under the place's name says what it is known for: more than two thousand of them, for nearly every place of the tour. The sentence of the place you are in can be read again in the pause menu, those of all the places you have been to in the passport under REGIONS. GUIDE in the settings turns them off.
+
 ## Across the seas
 
 Where two places lie on different landmasses that no land joins (Africa and Asia meet at Sinai, the Americas at Panama), a stage on the sea floor lies between them, a third as long as one on land: a glass tunnel of steel ribs, the light of the sea instead of the sun, shoals, sharks, whales, mantas and jellyfish swimming along the glass, a wreck or a research station on the floor. Forty-two seas have their own floor and their own life. Seven seas are crossed aboard instead: the Channel on the car train, the Irish Sea, the Baltic, the Strait of Gibraltar, the Aegean, the Balearic Sea and the Java Sea on a ferry. You drive aboard yourself, the clock stands still on the crossing, and you drive off at the far quay.
@@ -221,7 +225,21 @@ Where a bridge spans a valley, a river runs under it: a narrow stream under a co
 
 ## Bridges, tunnels and galleries
 
-Bridges are built the way the region builds them: concrete beams, tall viaducts over Alpine gorges, stone arches, steel trusses, suspension bridges over the Bosphorus and in New York, cable-stayed spans, covered wooden bridges, causeways over the sea. Tunnels go through the hills; on Alpine roads, avalanche galleries roof the road against the mountain, open to the valley.
+Bridges are built the way the region builds them: concrete beams, tall viaducts over Alpine gorges, stone arches, steel trusses, suspension bridges over the Bosphorus and in New York, cable-stayed spans, covered wooden bridges, causeways over the sea. Tunnels go through the hills; on Alpine roads, avalanche galleries roof the road against the mountain, open to the valley. The railings, the guard rails and the mouths of the tunnels are the country's too: masonry arches in France, bare rock in Norway, wire ropes in New Zealand, balustrades on Chinese bridges.
+
+## Level crossings
+
+In the endless run and in TRAVEL a railway sometimes crosses the road. Its signs stand ahead of it; mostly the way is free. Now and then the lamps flash and the bell rings 400 m before you get there, the barriers fall and a train passes, while the traffic waits in line. Stop and wait: the clock gives the time back when the barriers rise. Or be quick: getting through before they are down is worth +1500. Barriers, lamps, bells and signs are the country's: half barriers in Germany, yellow and black ones with a gong in Japan, a gate and a keeper's hut in India, a crossbuck alone in much of Africa.
+
+[shot crossing] A train of the Rann of Kutch crosses the road.
+
+## Speed bumps, fords and lifting bridges
+
+In 52 countries bumps lie across the road at both ends of a village, painted or built as they are there. Below 60 km/h the car only rocks; faster it takes off, and above 160 km/h it lands hard. SPEED BUMPS in the settings turns them off.
+
+Where shallow water runs over the road between marker posts, drive through: it sprays and washes some of the dirt off. Near harbours and canals a bridge may stand open ahead of you. It comes down in time, or it opens behind you for a boat; you never have to wait for it. All these are only in the endless run and in TRAVEL.
+
+[shot ford] A ford on the Gibb River Road in Western Australia.
 
 # Life on the road
 
@@ -247,6 +265,14 @@ Early on the first stage, and on two of three after it, someone waits by the roa
 
 [shot hitchhiker] A hitchhiker ahead in Tuscany.
 
+## What the journey leaves
+
+The car takes on the dirt of the land it drives through: red laterite in West Africa, white salt on the pans, black dust in Iceland, grey slush on salted winter roads. It gathers faster beside the road and on tracks than on asphalt; rain takes a little of it off, a ford more. When the car is dirty enough a wash waits by the road, announced 600 m ahead: people with buckets under a tin roof, a roller arch or a jet lance, as the country washes its cars. Stop beside it for two seconds and the car shines again (+1000).
+
+After three kilometres in a country its oval sticker goes onto the tail, beside the nine before it (STICKERS in the settings). And a hitchhiker you have taken along, or a wash, may bring you a souvenir of the country. They stand on a shelf in the passport, one for every country: a nesting doll, a boomerang, a tea glass, a tambourine. What you have not found yet is a dark shape. None of this changes how the car drives.
+
+[shot wash] A wash in the Serengeti, stickers on the tail.
+
 ## Local heroes
 
 Now and then a local driver pulls up beside you before a checkpoint, in a car of your class, and challenges you to the next one in their language. Beat them there for +5000 and five seconds (and a grumble); let them win and they taunt you.
@@ -261,6 +287,14 @@ Elsewhere the railway runs on the ground beside the road, out of one tunnel and 
 
 [shot train] Racing a train along its viaduct.
 
+## Things that have their time
+
+Some things come only when they would. On Saturdays and Sundays a wedding convoy may drive ahead of you, ribbons on the cars, hazard lights on, hooting: a carriage in Poland, drums on a pickup in Turkey. Sound the horn beside it and you get their good wishes (+500). On market day, Wednesday and Saturday in Germany for example, stalls stand in the villages from the morning till the evening. On school days pupils walk along the road in the morning and at noon, crossing guards stand at the zebra crossings, and the school buses of the country are on the way. Where it snows, ploughs and gritters are out. The weekday is that of your computer, or, if SEASONS is not set to AS TODAY, the next one with every stage; the hour is that of the game. Races and everything else that is compared by time have none of it.
+
+[shot wedding] A wedding on its way through Cappadocia.
+
+[shot market] Market day in a village in Tuscany.
+
 ## Something to see
 
 Now and then the sky has something to show: an airliner coming in to land low across the road near the big airports and over the Caribbean islands, its runway beside the road; fighter jets in the deserts of the American west and the Emirates; hot-air balloons over Cappadocia, Bagan, Luxor and the Serengeti; a container ship on the Panama Canal; an airship over southern Germany.
@@ -272,6 +306,10 @@ Now and then the sky has something to show: an airliner coming in to land low ac
 Towns are built as each country builds. Closed rows of town houses stand along the pavements: Haussmann fronts with iron balconies in Paris, painted wooden houses with bay windows in San Francisco, brick terraces in London, shophouses in Bangkok and Singapore, narrow tiled houses in Tokyo, chawls in Mumbai. The high-rises behind them differ as well: stepped stone towers in New York, cross-shaped blocks in Hong Kong, sails on the Gulf, tiered spires in Moscow. The street has the lamps, the cables, the trees and the letter boxes of the country, and the shops carry a word of its language in its own script, with awnings, doors and goods in front of the window. Between the shops there are front doors, shutters, curtains and pots of flowers, and behind lit windows you look into rooms. Weather and traffic leave their marks: soot in smoggy towns, streaks of damp in Kolkata, plaster coming off in Venice and Havana, dust in Cairo and on the cars of dusty roads, while Switzerland and Japan are freshly painted. Side streets lead away between the houses, the end walls carry windows, murals, painted tiles or ivy, and before a landmark a square stays open, so that you see it coming.
 
 Each of the 809 towns has a house shape, at least one landmark and a thing at its kerbs of its own (pretzel carts in Krakow, flower bicycles in Hanoi), from New York and Paris to Sanaa, Jaipur, Quito and Lhasa, and from old towns such as Rothenburg, Chefchaouen and Agadez to the stilt houses of Ganvie. A town by the water has a waterfront: canals with houses on both banks and humped bridges in Amsterdam and Copenhagen, mooring poles and gondolas in Venice, sea walls, embankments, harbours with the boats of the region, promenades with palms and beaches. Out in the country most places have villages along the road, with the houses and the churches, mosques or temples of their region.
+
+The road between them has its furniture as well: kilometre stones, bus shelters, wayside crosses and shrines, warning signs for the animals of the land, and petrol stations of 66 kinds, from the mushroom roofs of Germany to petrol in bottles in Benin. Road works close a lane the way the country does it, with orange barrels, painted drums, bamboo or a waving dummy, and in half of them somebody is at work. Keep out of the closed lane; the signs come early enough.
+
+[shot roadworks] Road works in Japan, announced by a waving dummy.
 
 [shot amsterdam] Along a canal in Amsterdam.
 
@@ -376,13 +414,15 @@ The GARAGE dresses the car: fourteen paints, seven rim finishes and seven decals
 
 ## The passport
 
-The passport shows the world tour on a map: the countries you have been to lit, every place a dot, the way you drove as a line, and the twelve slices of the globe as a bar (all twelve is a drive round the world). STAMPS has a stamp for every country; REGIONS shows every country with its states and provinces and how many you have seen, and the travel guide's sentence about each place you have been to; POSTCARDS has a card from every new place, taken in sight of its landmark; the ALBUM a photo of every landmark you have passed.
+The passport shows the world tour on a map: the countries you have been to lit, every place a dot, the way you drove as a line, and the twelve slices of the globe as a bar (all twelve is a drive round the world). STAMPS has a stamp for every country; REGIONS shows every country with its states and provinces and how many you have seen, and the travel guide's sentence about each place you have been to; POSTCARDS has a card from every new place, taken in sight of its landmark; the ALBUM a photo of every landmark you have passed; SOUVENIRS is the shelf with what you brought home.
 
 [shot passport] The map.
 
 [shot stamps] The stamps.
 
 [shot postcards] Postcards.
+
+[shot shelf] The souvenirs, the missing ones as dark shapes.
 
 ## Awards
 

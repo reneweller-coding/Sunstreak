@@ -24,12 +24,12 @@ compose their music as you listen. No textures, no samples, no recordings: the g
 
 ## Download
 
-**[Sunstreak-1.5.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.5.0/Sunstreak-1.5.0-windows-x64.zip)**
+**[Sunstreak-1.6.0-windows-x64.zip](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.6.0/Sunstreak-1.6.0-windows-x64.zip)**
 for Windows 10 and 11: unpack it anywhere and start `Sunstreak.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.5.0/Sunstreak-1.5.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.6.0/Sunstreak-1.6.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included: on the Steam Deck copy it over and add
 `Sunstreak` to Steam as a non-Steam game. The
-**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.5.0/Sunstreak-Manual.pdf)** (also in
+**[manual](https://github.com/reneweller-coding/Sunstreak/releases/download/v1.6.0/Sunstreak-Manual.pdf)** (also in
 both archives) shows every screen and mode with pictures the game took itself. The same packages are on
 **[itch.io](https://reneweller-coding.itch.io/sunstreak)**, where the itch app installs and updates them.
 
@@ -48,6 +48,12 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 | | |
 |:---:|:---:|
+| ![A train crosses the road in the Rann of Kutch](docs/screenshots/level-crossing-india.jpg) | ![A wedding on its way through Cappadocia](docs/screenshots/wedding-cappadocia.jpg) |
+| A train crosses the road in the Rann of Kutch | A wedding on its way through Cappadocia |
+| ![A roadside wash in the Serengeti, stickers on the tail](docs/screenshots/wash-serengeti.jpg) | ![The souvenirs of the journey in the passport](docs/screenshots/souvenir-shelf.jpg) |
+| A roadside wash in the Serengeti, stickers on the tail | The souvenirs of the journey in the passport |
+| ![Market day in a village in Tuscany](docs/screenshots/market-tuscany.jpg) | ![A ford ahead on the Gibb River Road](docs/screenshots/ford-gibb-river.jpg) |
+| Market day in a village in Tuscany | A ford ahead on the Gibb River Road |
 | ![On the Autobahn A8, the other direction behind the barrier](docs/screenshots/autobahn-a8.jpg) | ![Riding with a club on Route 66](docs/screenshots/club-route-66.jpg) |
 | On the Autobahn A8, the other direction behind the barrier | Riding with a club on Route 66 |
 | ![A roadhouse in Arizona](docs/screenshots/roadhouse-arizona.jpg) | ![The bagger in the garage, with a club's patch](docs/screenshots/garage-bagger.jpg) |
@@ -243,6 +249,22 @@ the dates of their festivals the towns hang out lights, flags and lanterns (`dat
 Places can be heard in passing (`data/sounds.txt`): bells, gongs and a distant call to prayer, street musicians, markets,
 vehicles and animals, different from country to country and by the time of day. All of it is synthesised and follows the
 effects volume.
+
+The car shows where it has been. It takes on the land's own dirt (`data/traces.txt`): red laterite, white salt, black
+lava dust, grey slush in winter, faster off the road and on tracks; rain takes a little of it off and a ford more. When
+it is dirty enough a roadside wash waits ahead, announced 600 m before: stop beside it for two seconds and the car shines
+again (+1000). After three kilometres in a country its oval sticker goes onto the tail, ten at most (STICKERS on or off).
+A hitchhiker taken along or a wash can bring a souvenir of the country for the shelf in the passport. None of it changes
+how the car drives.
+
+Some roads have habits (`data/surface.txt`, `data/crossings.txt`; only in the endless run and TRAVEL). Speed bumps at both
+ends of a village rock the car below 60 km/h and throw it above (SPEED BUMPS on or off). Fords run shallow over the road.
+Opening bridges come down before you or open behind you for a boat. At a level crossing the lamps and the bell start
+400 m ahead: wait, and the clock gives the time back, or get through before the barriers are down (+1500).
+
+Other things have their time (`data/customs.txt`), by the weekday of your computer's clock (with SEASONS not on AS TODAY
+each stage has the next weekday) and the hour of the game: wedding convoys at weekends (sound the horn beside one: +500), market stalls in the villages on market day, pupils
+and school buses on school days, ploughs and gritters in snow.
 
 A travel guide says a sentence about each place (`data/guide/`, lines `PLACE_ID | SENTENCE`, ASCII, at most 110
 characters): it shows under the place's name when an endless run or a journey arrives there, in the pause menu, and in

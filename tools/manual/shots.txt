@@ -1,5 +1,6 @@
 # The manual's pictures: NAME | the game's command line. tools/manual/make_shots.ps1 takes each into
-# docs/manual/shots/NAME.png (muted, windowed, 1600 x 900).
+# docs/manual/shots/NAME.png (muted, windowed, 1600 x 900). Words ENV:KEY=VALUE set the environment for that run (~ is a
+# space); they need a save of their own (APPDATA), as they write stickers and souvenirs into it.
 cover       | --play --autopilot --biome TOKYO --time night --seed 5 --quit-after 18
 title       | --quit-after 6
 hud         | --play --autopilot --biome TUSCANY --time day --weather clear --date 07-10 --seed 7 --quit-after 24
@@ -11,6 +12,12 @@ ferry       | --play --autopilot --find ferry --biome DUBLIN --time day --weathe
 hairpins    | --play --autopilot --travel --biome STELVIO --time day --weather clear --season summer --seed 3 --distance 1850 --quit-after 5
 aerial      | --play --autopilot --travel --camera 4 --biome GROSSGLOCKNER --time day --weather clear --season summer --seed 4 --distance 3900 --quit-after 9
 summit      | --play --autopilot --travel --find summit --biome STELVIO --time day --weather clear --season summer --seed 3 --quit-after 10
+crossing    | ENV:SUNSTREAK_CROSSING=close --play --autopilot --biome RAJASTHAN --time day --weather clear --seed 3 --find crossing:330 --quit-after 15
+ford        | --play --autopilot --biome KIMBERLEY --time day --weather clear --seed 3 --find ford:45 --quit-after 5
+wash        | ENV:SUNSTREAK_TRACES=dirt=0.9;wash=hold;stickers=JAPAN,SWITZERLAND,NETHERLANDS,USA,PERU,INDIA,KENYA --play --autopilot --car 0 --biome SERENGETI --time day --weather clear --distance 2500 --seed 3 --quit-after 4.6
+wedding     | ENV:SUNSTREAK_WHEN=SAT~13~wedding --play --autopilot --biome CAPPADOCIA --time day --weather clear --distance 1500 --seed 3 --quit-after 9
+market      | ENV:SUNSTREAK_WHEN=TUE~8 --play --autopilot --biome TUSCANY --time day --weather clear --distance 335 --seed 3 --quit-after 5
+roadworks   | --play --autopilot --biome SAKURA --time day --weather clear --season summer --seed 3 --find roadworks:60 --quit-after 5
 sign        | --play --biome TOKYO --time day --seed 3 --quit-after 2
 hump        | --play --autopilot --travel --find hump --biome ATLANTIC_ROAD --time day --seed 3 --quit-after 9
 city        | --play --autopilot --travel --biome NEW_YORK --time night --seed 3 --quit-after 14
@@ -33,6 +40,7 @@ garage      | --screen garage --quit-after 4
 passport    | --screen passport --quit-after 5
 stamps      | --screen stamps --quit-after 4
 regions     | --screen regions --quit-after 4
+shelf       | ENV:SUNSTREAK_TRACES=souvenirs=36;shelf=1 --play --autopilot --biome TUSCANY --time day --weather clear --distance 2500 --seed 3 --quit-after 9
 postcards   | --screen postcards --quit-after 4
 album       | --screen album --quit-after 4
 awards      | --screen awards --quit-after 4

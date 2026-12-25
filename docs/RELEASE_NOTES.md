@@ -1,6 +1,10 @@
 # Sunstreak release notes
 
-## Unreleased
+## 1.6.0
+
+The road itself says more about where you are: level crossings, speed bumps, fords and lifting bridges, road works, petrol
+stations and guard rails as each country has them. The car carries the journey home with it, a travel guide speaks up on
+arrival, and nineteen radio stations are new.
 
 - **Clothes for single places:** people used to dress by part of the world, country and region. About 140 places now have
   lines of their own: the Kalash valley, Lhasa, Harar, the Mzab, Inle Lake, the Sacred Valley, pilgrims in white in Mecca,
@@ -49,6 +53,8 @@
   Brazil), tankers for water and kvass, gas deliveries, concrete mixers, ice cream and bread vans, mobile libraries.
 - **Cities that no longer share their colours:** some 90 places got the walls and roofs that are true to them. Liverpool is
   pale and Leeds dark, Milan, Turin, Rome and Venice each have a tone of their own.
+- **As fast as before:** in the places measured (Tokyo, Cairo, the Black Forest, Tuscany, on a Windows PC) the game runs as
+  fast as 1.5.0 and takes 10 to 30 MB more memory. The program is 56 MB now instead of 53.
 
 ## 1.5.0
 

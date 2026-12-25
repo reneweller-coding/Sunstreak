@@ -23,8 +23,14 @@ while ($queue.Count -gt 0 -or $running.Count -gt 0) {
     while ($running.Count -lt $Workers -and $queue.Count -gt 0) {
         $name, $text = $queue.Dequeue()
         $file = Join-Path $out "$name.png"
-        $argList = @($text -split ' ' | Where-Object { $_ -ne '' }) + @("--size", $Size, "--windowed", "--mute", "--screenshot", $file)
+        $words = @($text -split ' ' | Where-Object { $_ -ne '' })
+        # ENV:KEY=VALUE (~ is a space): for this run only.
+        $set = @{}
+        foreach ($w in $words) { if ($w -match '^ENV:([^=]+)=(.*)$') { $set[$Matches[1]] = $Matches[2] -replace '~', ' ' } }
+        foreach ($k in $set.Keys) { Set-Item "env:$k" $set[$k] }
+        $argList = @($words | Where-Object { $_ -notlike 'ENV:*' }) + @("--size", $Size, "--windowed", "--mute", "--screenshot", $file)
         $p = Start-Process -FilePath $exe -ArgumentList $argList -PassThru -WindowStyle Minimized
+        foreach ($k in $set.Keys) { Remove-Item "env:$k" }
         try { $p.PriorityClass = 'BelowNormal' } catch {}
         $running += $p
     }
