@@ -347,13 +347,13 @@ Now and then there is something to see (data/spectacles.txt): an airliner coming
 the big airports and over the Caribbean islands, two fighter jets roaring overhead in the deserts of the American west
 and the Emirates, hot-air balloons over Cappadocia, Bagan, Luxor and the Serengeti, a container ship on the Panama Canal
 or off Singapore, an airship over southern Germany.
-In half the stages of countries with a fast train (data/trains.txt: the Shinkansen, the TGV, the ICE, the AVE, the
-Frecciarossa, the KTX, the Indian Pacific and ten more) a viaduct runs beside the road for a few kilometres, out of a
+In half the stages of regions with a fast train, and in one of six in their towns (data/trains.txt: the Shinkansen, the
+TGV, the ICE, the AVE, the Frecciarossa, the KTX and 13 more), a viaduct runs beside the road for a few kilometres, out of a
 stone portal and into another, and the train races you along it: it starts just ahead and speeds up to its top speed
 (at most 93 % of your car's). Pass its nose before the stretch ends for +4000 and five seconds.
 Elsewhere the railway runs on the ground beside the road: out of one tunnel and into another, kilometres apart, on its
 bank of stones with sleepers, signals and halts, and overhead wires where the country has them. The trains are those of
-the region: long freight trains in Kansas and Kazakhstan, country railcars in Japan, the black steam engine of the
+the region: long freight trains in Kansas and Kazakhstan, the Indian Pacific across the Nullarbor, country railcars in Japan, the black steam engine of the
 Harz, the little trains of Darjeeling; one passes about once a minute. A place no railway reaches has none.
 On two stages in three a local hero turns up beside you before a checkpoint, in a car of your class, and challenges you to the next
 one in their language (WETTEN, DASS NICHT? / SHOUBU DA! / EAT MY DUST!). Beat them there for +5000 and five seconds and a
