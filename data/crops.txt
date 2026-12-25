@@ -344,7 +344,6 @@ peach orchard | region:USA/GEORGIA, SOUTH CAROLINA | 6-7 | peaches | 0.10
 peach blossom | region:USA/GEORGIA, SOUTH CAROLINA | 3 | peach_blossom | 0.10
 tobacco | region:USA/KENTUCKY, TENNESSEE, NORTH CAROLINA, VIRGINIA | 6-9 | tobacco | 0.20
 orange grove | region:USA/FLORIDA | 6-10 | orchard_green | 0.40
-almond blossom | region:USA/CALIFORNIA | 2-3 | almond_blossom | 0.20
 salad and vegetables | region:USA/CALIFORNIA | 3-11 | lettuce | 0.20
 pistachios | region:USA/CALIFORNIA, ARIZONA, NEW MEXICO | 4-10 | pistachios | 0.08
 tomatoes | region:USA/CALIFORNIA | 7-9 | chillies | 0.08
@@ -391,7 +390,6 @@ cardamom gardens | region:INDIA/KERALA, SIKKIM | all | coffee_bushes | 0.10
 coconut groves | region:INDIA/KERALA, GOA, KARNATAKA, TAMIL NADU | all | coconuts | 0.25
 banana gardens | region:INDIA/KERALA, TAMIL NADU, MAHARASHTRA, GUJARAT | all | bananas | 0.15
 cotton | region:INDIA/GUJARAT, MAHARASHTRA, TELANGANA, PUNJAB, HARYANA | 9-12 | cotton | 0.25
-saffron | region:INDIA/JAMMU AND KASHMIR | 10-11 | saffron | 0.40
 apples | region:INDIA/HIMACHAL PRADESH, JAMMU AND KASHMIR, UTTARAKHAND | 7-10 | apples | 0.20
 buckwheat and barley | region:INDIA/LADAKH, SIKKIM | 7-8 | buckwheat | 0.30
 pineapples | region:INDIA/TRIPURA, MEGHALAYA, ASSAM, MANIPUR, NAGALAND, MIZORAM | all | pineapples | 0.10
@@ -457,7 +455,6 @@ cloves and nutmeg | region:INDONESIA/MALUKU | all | orchard_green | 0.30
 sweet potatoes | region:INDONESIA/HIGHLAND PAPUA | all | yams | 0.45
 
 # --- Turkey, Iran, Japan
-hazel orchard | region:TURKEY/BLACK SEA | all | hazel | 0.55
 fig and olive | region:TURKEY/AEGEAN | 5-10 | orchard_green | 0.18
 roses | region:TURKEY/MEDITERRANEAN | 5-6 | roses | 0.08
 oranges | region:TURKEY/MEDITERRANEAN | 11-3 | oranges | 0.20
