@@ -1,0 +1,285 @@
+# Street lamps of the Americas, Russia, Africa and Europe (data/streetscape.txt, "Skylines World"). The post stands at
+# the origin, +x points over the road; the light is painted with key colour C and "glow". At most 260 triangles each.
+
+shape LAMP_US_NE_TEARDROP
+    # North-east: a black cast post, a scroll bracket and a long drop of glass hung from it.
+    cyl 0 0 0 0.26 0.16 0.9 6 1c1e22
+    cyl 0 0.9 0 0.11 0.08 6.0 6 24262a
+    tube 0 6.9 0 0.7 7.5 0 0.05 4 24262a
+    tube 0.7 7.5 0 1.7 7.3 0 0.05 4 24262a
+    tube 0 6.0 0 0.9 7.4 0 0.025 3 24262a
+    cyl 1.7 6.95 0 0.28 0.12 0.35 6 24262a
+    tbox 1.7 6.4 0 0.08 0.08 1.7 6.95 0 0.24 0.24 C glow
+    spire 0 6.9 0 0.12 0.45 6 24262a
+
+shape LAMP_US_MW_TWIN
+    # Mid-west main street: a fluted green post with a crossbar and two acorn globes.
+    cyl 0 0 0 0.24 0.18 0.8 8 26402e
+    cyl 0 0.8 0 0.13 0.09 3.6 8 2e4a36
+    tube -0.7 4.1 0 0.7 4.1 0 0.05 4 2e4a36
+    cyl 0.7 4.1 0 0.1 0.18 0.2 6 26402e
+    cyl 0.7 4.3 0 0.2 0.14 0.4 6 C glow
+    spire 0.7 4.7 0 0.19 0.28 6 26402e
+    cyl -0.7 4.1 0 0.1 0.18 0.2 6 26402e
+    cyl -0.7 4.3 0 0.2 0.14 0.4 6 C glow
+    spire -0.7 4.7 0 0.19 0.28 6 26402e
+    spire 0 4.4 0 0.09 0.6 6 26402e
+
+shape LAMP_US_SOUTH_ACORN
+    # The South: a short black post, one big acorn lantern under a finial.
+    cyl 0 0 0 0.27 0.15 0.7 8 141416
+    cyl 0 0.7 0 0.1 0.07 3.2 8 1c1c1e
+    cyl 0 3.9 0 0.1 0.26 0.25 8 1c1c1e
+    cyl 0 4.15 0 0.27 0.31 0.45 8 C glow
+    cyl 0 4.6 0 0.38 0.22 0.14 8 1c1c1e
+    spire 0 4.74 0 0.22 0.42 8 1c1c1e
+
+shape LAMP_US_TX_MAST
+    # Texas and the south-west: a tall galvanised pole, a long arm and a flat head, far over the road.
+    tbox 0 0 0 0.2 0.2 0 10 0 0.1 0.1 a4a8aa
+    tube 0 8.7 0 1.4 9.9 0 0.07 4 a4a8aa
+    tube 1.4 9.9 0 3.2 10.0 0 0.06 4 a4a8aa
+    tube 0 9.9 0 1.4 9.9 0 0.025 3 8a8e92
+    box 3.5 9.96 0 0.42 0.09 0.22 70767c
+    box 3.55 9.85 0 0.3 0.03 0.15 C glow
+    box 0 0.25 0 0.34 0.25 0.34 c8c2b4
+
+shape LAMP_US_MTN_RUST
+    # Mountain west: a weathering steel post with a hooded square lantern that keeps the sky dark.
+    box 0 2.7 0 0.11 2.7 0.11 7a4a30
+    box 0.45 5.25 0 0.45 0.06 0.07 7a4a30
+    tbox 0.9 4.95 0 0.26 0.26 0.9 5.35 0 0.12 0.12 6a3e28
+    box 0.9 4.85 0 0.15 0.1 0.15 C glow
+    tube 0 4.6 0 0.6 5.2 0 0.025 3 6a3e28
+    box 0 5.5 0 0.14 0.08 0.14 6a3e28
+    box 0 0.3 0 0.2 0.3 0.2 8a7a68
+
+shape LAMP_US_CA_PENDANT
+    # California: a verdigris post, two bell lanterns hung from curled arms, one to the road and one to the walk.
+    cyl 0 0 0 0.3 0.18 0.8 6 4a6e62
+    cyl 0 0.8 0 0.11 0.08 4.8 6 5a8272
+    spire 0 5.6 0 0.14 0.55 6 5a8272
+    tube 0 5.0 0 0.45 5.7 0 0.04 4 5a8272
+    tube 0.45 5.7 0 0.9 5.4 0 0.04 4 5a8272
+    tube 0 5.0 0 -0.45 5.7 0 0.04 4 5a8272
+    tube -0.45 5.7 0 -0.9 5.4 0 0.04 4 5a8272
+    spire 0.9 5.05 0 0.3 0.4 6 4a6e62
+    blob 0.9 4.95 0 0.17 0.2 0.17 C glow
+    spire -0.9 5.05 0 0.3 0.4 6 4a6e62
+
+shape LAMP_US_NW_DISC
+    # Pacific north-west: a dark olive post bending over to a broad flat disc.
+    cyl 0 0 0 0.14 0.09 6.4 8 3c4638
+    tube 0 6.3 0 0.4 6.9 0 0.055 4 3c4638
+    tube 0.4 6.9 0 1.3 7.0 0 0.05 4 3c4638
+    cyl 1.45 6.82 0 0.55 0.4 0.14 10 343c32
+    cyl 1.45 6.76 0 0.3 0.3 0.06 8 C glow
+    box 0 2.9 0 0.11 0.35 0.11 8a5a3a
+
+shape LAMP_US_FL_SHORE
+    # Florida: a sea-green pole with a white curve and a shell-shaped hood.
+    cyl 0 0 0 0.2 0.12 0.6 8 e8e4d8
+    cyl 0 0.6 0 0.1 0.075 5.6 8 4aa8a0
+    tube 0 6.2 0 0.25 6.9 0 0.055 4 f4f2ea
+    tube 0.25 6.9 0 0.85 7.15 0 0.05 4 f4f2ea
+    tube 0.85 7.15 0 1.45 6.9 0 0.045 4 f4f2ea
+    tbox 1.5 6.68 0 0.34 0.34 1.5 6.86 0 0.24 0.24 f4f2ea
+    tbox 1.5 6.86 0 0.24 0.24 1.5 6.96 0 0.08 0.08 f4f2ea
+    box 1.5 6.65 0 0.17 0.04 0.17 C glow
+
+shape LAMP_CA_DAVIT
+    # Canada: a tall grey davit pole, one even curve to a boxy head.
+    cyl 0 0 0 0.17 0.11 8.0 8 8c9298
+    tube 0 8.0 0 0.25 8.8 0 0.09 5 8c9298
+    tube 0.25 8.8 0 0.9 9.35 0 0.075 5 8c9298
+    tube 0.9 9.35 0 2.1 9.45 0 0.065 5 8c9298
+    tbox 2.4 9.3 0 0.42 0.16 2.4 9.55 0 0.3 0.12 5a6066
+    box 2.45 9.26 0 0.3 0.04 0.11 C glow
+    box 0 3.2 0 0.13 0.45 0.02 c84030
+
+shape LAMP_MX_NORTH
+    # North of Mexico: a galvanised post with two short arms and flat heads, a painted foot.
+    cyl 0 0 0 0.22 0.22 1.1 8 2a7a6a
+    tbox 0 1.1 0 0.14 0.14 0 8.6 0 0.08 0.08 aaaeb0
+    tube 0 8.5 0 1.5 8.9 0 0.055 4 aaaeb0
+    tube 0 8.5 0 -1.0 8.8 0 0.055 4 aaaeb0
+    box 1.75 8.88 0 0.34 0.07 0.19 5a6064
+    box 1.77 8.79 0 0.25 0.03 0.13 C glow
+    box -1.2 8.78 0 0.28 0.07 0.17 5a6064
+    box -1.21 8.7 0 0.2 0.03 0.11 C glow
+
+shape LAMP_MX_COAST
+    # Mexico's coast: a whitewashed concrete post, a terracotta collar and a lantern with a broad brim.
+    tbox 0 0 0 0.2 0.2 0 4.4 0 0.12 0.12 f0ece0
+    box 0 0.35 0 0.24 0.35 0.24 c8603c
+    box 0 4.45 0 0.2 0.08 0.2 c8603c
+    cyl 0 4.53 0 0.2 0.3 0.5 8 C glow
+    cyl 0 5.03 0 0.55 0.18 0.2 8 c8603c
+    blob 0 5.3 0 0.1 0.1 0.1 c8603c
+
+shape LAMP_BR_PETALS
+    # South and south-east of Brazil: a tall mast that opens into four flat petals.
+    cyl 0 0 0 0.2 0.11 8.6 8 c8ccd0
+    tube 0 8.6 0 0.85 9.1 0 0.045 4 c8ccd0
+    tube 0 8.6 0 -0.85 9.1 0 0.045 4 c8ccd0
+    tube 0 8.6 0 0 9.1 0.85 0.045 4 c8ccd0
+    tube 0 8.6 0 0 9.1 -0.85 0.045 4 c8ccd0
+    tbox 1.1 9.05 0 0.35 0.2 1.1 9.18 0 0.25 0.12 7a8288
+    box 1.1 9.02 0 0.24 0.03 0.13 C glow
+    tbox -1.1 9.05 0 0.35 0.2 -1.1 9.18 0 0.25 0.12 7a8288
+    box -1.1 9.02 0 0.24 0.03 0.13 C glow
+    tbox 0 9.05 1.1 0.2 0.35 0 9.18 1.1 0.12 0.25 7a8288
+    box 0 9.02 1.1 0.13 0.03 0.24 C glow
+    tbox 0 9.05 -1.1 0.2 0.35 0 9.18 -1.1 0.12 0.25 7a8288
+    box 0 9.02 -1.1 0.13 0.03 0.24 C glow
+
+shape LAMP_BR_ORLA
+    # North-east of Brazil: a white seafront pole leaning over like a palm, a blue band at its foot.
+    cyl 0 0 0 0.2 0.17 1.0 8 2a68b0
+    tube 0 1.0 0 0.1 4.0 0 0.1 6 f4f2ec
+    tube 0.1 4.0 0 0.45 6.0 0 0.085 6 f4f2ec
+    tube 0.45 6.0 0 1.1 7.2 0 0.07 5 f4f2ec
+    tube 1.1 7.2 0 1.9 7.45 0 0.055 4 f4f2ec
+    blob 2.0 7.38 0 0.38 0.14 0.24 f4f2ec
+    box 2.02 7.24 0 0.22 0.04 0.14 C glow
+
+shape LAMP_AR_FAROLA
+    # Argentina: a dark iron post with a lyre top holding one tall square lantern, a second small arm below.
+    cyl 0 0 0 0.25 0.14 0.8 8 22262a
+    cyl 0 0.8 0 0.09 0.065 3.6 8 2a2e32
+    tube 0 4.4 0 -0.34 4.8 0 0.03 4 2a2e32
+    tube -0.34 4.8 0 -0.28 5.4 0 0.03 4 2a2e32
+    tube 0 4.4 0 0.34 4.8 0 0.03 4 2a2e32
+    tube 0.34 4.8 0 0.28 5.4 0 0.03 4 2a2e32
+    tbox 0 4.55 0 0.12 0.12 0 5.25 0 0.22 0.22 C glow
+    tbox 0 5.25 0 0.28 0.28 0 5.55 0 0.06 0.06 2a2e32
+    spire 0 5.55 0 0.07 0.25 4 2a2e32
+
+shape LAMP_CO_CAFETERO
+    # Colombia's hill towns: a red post with white collars and a square lantern under a tiled little roof.
+    cyl 0 0 0 0.16 0.12 0.5 6 e8e4d8
+    cyl 0 0.5 0 0.09 0.07 3.6 6 9c3428
+    box 0 2.4 0 0.11 0.07 0.11 e8e4d8
+    box 0 4.15 0 0.2 0.05 0.2 e8e4d8
+    box 0 4.45 0 0.17 0.25 0.17 C glow
+    spire 0 4.7 0 0.42 0.34 4 a8482c
+    tube 0 3.6 0 0.5 4.0 0 0.025 3 9c3428
+    box 0.5 3.85 0 0.1 0.13 0.1 C glow
+
+shape LAMP_RU_LYRE
+    # North-west Russia: a black post with a ring and two hanging lanterns either side.
+    cyl 0 0 0 0.27 0.17 0.9 8 16181c
+    cyl 0 0.9 0 0.1 0.07 5.2 8 202226
+    spire 0 6.1 0 0.1 0.6 6 b89848
+    tube -0.85 5.6 0 0.85 5.6 0 0.035 4 202226
+    hoop 0 5.6 0 0.3 0.02 8 202226
+    tube 0.85 5.6 0 0.85 5.3 0 0.015 3 202226
+    tbox 0.85 4.8 0 0.11 0.11 0.85 5.25 0 0.21 0.21 C glow
+    spire 0.85 5.25 0 0.27 0.18 6 202226
+    tube -0.85 5.6 0 -0.85 5.3 0 0.015 3 202226
+    tbox -0.85 4.8 0 0.11 0.11 -0.85 5.25 0 0.21 0.21 C glow
+    spire -0.85 5.25 0 0.27 0.18 6 202226
+
+shape LAMP_RU_GOOSENECK
+    # Volga and Urals: a concrete mast with one long drooping steel arm, as whole districts were fitted with.
+    tbox 0 0 0 0.22 0.22 0 8.4 0 0.11 0.11 9a968c
+    tube 0 8.3 0 0.5 9.4 0 0.055 4 6a706c
+    tube 0.5 9.4 0 1.5 9.7 0 0.055 4 6a706c
+    tube 1.5 9.7 0 2.5 9.3 0 0.05 4 6a706c
+    blob 2.65 9.15 0 0.38 0.18 0.22 7a807c
+    box 2.7 8.99 0 0.22 0.05 0.13 C glow
+    box 0 8.35 0 0.14 0.07 0.14 55534c
+
+shape LAMP_RU_SIBERIA
+    # Siberia and the Far East: a red and white banded mast that shows above the snow, two flat heads on a yoke.
+    cyl 0 0 0 0.19 0.17 1.4 8 b83428
+    cyl 0 1.4 0 0.17 0.15 1.4 8 e8e8e4
+    cyl 0 2.8 0 0.15 0.14 1.4 8 b83428
+    cyl 0 4.2 0 0.14 0.09 4.6 8 8a9298
+    tube 0 8.8 0 2.2 9.1 0 0.06 4 8a9298
+    tube 0 8.0 0 1.2 8.95 0 0.025 3 8a9298
+    box 2.45 9.08 0 0.36 0.1 0.2 4a5258
+    box 2.47 8.96 0 0.27 0.03 0.14 C glow
+    box 1.35 8.9 0 0.22 0.08 0.14 4a5258
+    box 1.35 8.8 0 0.16 0.03 0.09 C glow
+
+shape LAMP_NG_TWIN_SOLAR
+    # North of Nigeria: a tall green post, a tilted sun panel on top, a head over the road and one over the walk.
+    cyl 0 0 0 0.17 0.1 7.4 8 2e6a48
+    quad -0.55 7.65 -0.7 0.55 7.25 -0.7 0.55 7.25 0.7 -0.55 7.65 0.7 24344c
+    quad -0.55 7.62 0.7 0.55 7.22 0.7 0.55 7.22 -0.7 -0.55 7.62 -0.7 8a9096
+    box 0 7.43 0 0.08 0.08 0.08 8a9096
+    tube 0 6.5 0 1.5 6.9 0 0.045 4 2e6a48
+    tube 0 5.6 0 -0.8 5.9 0 0.04 4 2e6a48
+    box 1.7 6.9 0 0.3 0.07 0.16 8a9096
+    box 1.72 6.81 0 0.22 0.03 0.1 C glow
+    box -0.95 5.9 0 0.22 0.06 0.13 8a9096
+    box -0.96 5.82 0 0.16 0.03 0.08 C glow
+
+shape LAMP_ZA_CAPE
+    # Western Cape: a white cast post with a black cap and a six-sided lantern, as along old seafronts.
+    cyl 0 0 0 0.24 0.15 0.8 8 26282c
+    cyl 0 0.8 0 0.1 0.07 3.4 8 f0eee6
+    tube -0.35 3.75 0 0.35 3.75 0 0.025 3 f0eee6
+    cyl 0 4.2 0 0.14 0.27 0.55 6 C glow
+    cyl 0 4.75 0 0.38 0.12 0.24 6 26282c
+    spire 0 4.99 0 0.09 0.3 6 26282c
+
+shape LAMP_EG_BRACKET
+    # Egypt: a sand-coloured post with a horseshoe arm carrying an eight-sided brass lantern.
+    tbox 0 0 0 0.24 0.24 0 1.0 0 0.16 0.16 c8a878
+    cyl 0 1.0 0 0.1 0.08 4.6 8 8a6a3a
+    tube 0 5.6 0 0.35 6.15 0 0.035 4 8a6a3a
+    tube 0.35 6.15 0 0.8 6.15 0 0.035 4 8a6a3a
+    tube 0.8 6.15 0 0.95 5.85 0 0.035 4 8a6a3a
+    spire 0.95 5.55 0 0.3 0.3 8 b89040 shiny
+    cyl 0.95 5.05 0 0.13 0.24 0.5 8 C glow
+    spire 0 5.6 0 0.1 0.5 6 b89040 shiny
+
+shape LAMP_MA_FORGE
+    # Morocco's new towns: an ochre post, a forged black crown and two pointed lanterns.
+    cyl 0 0 0 0.2 0.14 0.6 8 b86848
+    cyl 0 0.6 0 0.11 0.08 4.4 8 c87858
+    tube -0.6 4.9 0 0.6 4.9 0 0.03 4 201c1a
+    tube 0 5.0 0 -0.6 4.9 0 0.02 3 201c1a
+    tube 0 5.5 0 0.6 4.9 0 0.02 3 201c1a
+    tube 0 5.5 0 -0.6 4.9 0 0.02 3 201c1a
+    tube 0 4.9 0 0 5.5 0 0.04 4 201c1a
+    tbox 0.6 4.95 0 0.1 0.1 0.6 5.35 0 0.18 0.18 C glow
+    spire 0.6 5.35 0 0.22 0.38 6 201c1a
+    tbox -0.6 4.95 0 0.1 0.1 -0.6 5.35 0 0.18 0.18 C glow
+    spire -0.6 5.35 0 0.22 0.38 6 201c1a
+
+shape LAMP_FR_CROSSE
+    # The north of France: a slim blue-grey mast that ends in a tight crook with a cone of a shade.
+    cyl 0 0 0 0.19 0.13 0.9 8 3a4a5c
+    cyl 0 0.9 0 0.085 0.06 5.6 8 46586c
+    tube 0 6.5 0 0.2 7.0 0 0.05 4 46586c
+    tube 0.2 7.0 0 0.65 7.15 0 0.045 4 46586c
+    tube 0.65 7.15 0 1.0 6.9 0 0.04 4 46586c
+    tube 1.0 6.9 0 1.0 6.65 0 0.03 4 46586c
+    spire 1.0 6.3 0 0.36 0.38 10 3a4a5c
+    box 1.0 6.27 0 0.17 0.05 0.17 C glow
+    tube 0 5.7 0 0.5 7.05 0 0.02 3 46586c
+
+shape LAMP_IT_PIATTO
+    # North of Italy: a grey post, a straight arm with a stay, a broad ribbed plate over the bulb.
+    cyl 0 0 0 0.14 0.09 7.0 8 6a726a
+    tube 0 6.7 0 1.6 6.95 0 0.04 4 6a726a
+    tube 0 6.1 0 0.9 6.83 0 0.02 3 6a726a
+    cyl 1.75 6.78 0 0.52 0.44 0.07 10 5a625a
+    cyl 1.75 6.85 0 0.42 0.12 0.16 10 7a827a
+    cyl 1.75 6.62 0 0.11 0.14 0.16 8 C glow
+
+shape LAMP_ES_FERNANDINA
+    # Spain's avenues: a black post on a stone foot, three tapered lanterns, the middle one highest.
+    box 0 0.25 0 0.28 0.25 0.28 b8b0a0
+    cyl 0 0.5 0 0.14 0.07 3.4 8 1a1c20
+    cyl 0 3.9 0 0.06 0.05 0.7 6 1a1c20
+    tube -0.65 3.95 0 0.65 3.95 0 0.035 4 1a1c20
+    tbox 0 4.6 0 0.11 0.11 0 5.1 0 0.21 0.21 C glow
+    spire 0 5.1 0 0.3 0.3 4 1a1c20
+    tbox 0.65 4.0 0 0.09 0.09 0.65 4.42 0 0.18 0.18 C glow
+    spire 0.65 4.42 0 0.26 0.24 4 1a1c20
+    tbox -0.65 4.0 0 0.09 0.09 -0.65 4.42 0 0.18 0.18 C glow
+    spire -0.65 4.42 0 0.26 0.24 4 1a1c20
