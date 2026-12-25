@@ -1,120 +1,216 @@
-# Cities of a million, skeletons of the tenth round.
+# Cities of a million, tenth round: nine of Mexico.
 
 place TOLUCA | TOLUCA | MEXICO | NIGHT | MEXICO STATE
     peak broad -10 24 8 6C6880 F4F6FA 0.75
     town
-    land 7E9258 748850 88946A
+    land 6E8248 647A40 80885E
+    ranges 4A5466 7C8698 5
+    hills 10 3 3
+    fog 0.0007 C4CCD4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c D8C0A0 8A3E2E
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PINE 0.07 5 70
+    p BROADLEAF 0.03 3 40
+    scatter ELOTES_CART 0.007 4 8
+    scatter TAMALE_POT 0.006 4 8
+    scatter AGUAS_FRESCAS 0.004 4 8
+    scatter PLAZA_FOUNTAIN 0.004 8 16
+    landmark FL_TOL_VITRAL 24 36
+    landmark FL_TOL_CATHEDRAL 34 55
+    landmark FL_TOL_PORTALES 14 20
 
 place LEON | LEON | MEXICO | MORNING | GUANAJUATO
     town
-    land 7E9258 748850 88946A
+    land 8E9050 847E46 A09A68
+    ranges 6A6068 968C90 3
+    hills 6 2 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C8845C 7A4434
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.004 80 200
+    c 8AA0B0
+    scatter MARKET_STALL 0.006 3 10
+    scatter SHOE_SHINE_CHAIR 0.005 2 7
+    scatter FRUIT_CUP_CART 0.005 4 8
+    scatter PALETA_CART 0.005 4 8
+    landmark FL_LEO_ARCO 18 26
+    landmark FL_LEO_EXPIATORIO 30 48
+    landmark FL_LEO_TANNERY 20 32
 
 place CHIHUAHUA | CHIHUAHUA | MEXICO | DESERT | CHIHUAHUA
     town
-    land C2A574 B89A68 CCB080
+    land B89A6A AC8E5E C4A878
+    ranges 7A5A50 A88878 7
+    hills 16 4 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 40
+    c C8A088 8A4438
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.025 3 40
+    p SHRUB 0.05 6 60
+    p CACTUS 0.02 8 60
+    scatter TACO_STAND 0.004 4 10
+    scatter PALETA_CART 0.004 4 8
+    scatter PLAZA_FOUNTAIN 0.004 8 16
+    scatter CATTLE_YARDS 0.001 30 90
+    scatter WINDPUMP_STOCK_TANK 0.001 30 90
+    landmark FL_CHI_AQUEDUCT 18 28
+    landmark FL_CHI_GAMEROS 22 32
+    landmark FL_CHI_CATHEDRAL 34 52
 
 place TORREON | TORREON | MEXICO | DESERT | COAHUILA
     town
-    land C2A574 B89A68 CCB080
+    land C8AC80 BC9E72 D4BC94
+    ranges 8A6C5C B89C8C 6
+    hills 12 3 8
+    fog 0.0006 E0CCA8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 40
+    c D8C0A0 9A4434
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.02 3 40
+    p PALM 0.015 4 30
+    p SHRUB 0.04 8 60
+    p CACTUS 0.02 10 60
+    scatter TACO_STAND 0.004 4 10
+    scatter ELOTES_CART 0.005 4 8
+    scatter AGUAS_FRESCAS 0.006 4 8
+    scatter GOAT_HERD 0.001 30 80
+    landmark FL_TRN_TEATRO 22 32
+    landmark FL_TRN_CASACERRO 26 40
+    landmark FL_TRN_TOWER 18 28
 
 place SALTILLO | SALTILLO | MEXICO | DESERT | COAHUILA
     town
-    land C2A574 B89A68 CCB080
+    land A89468 9C8A5E B4A278
+    ranges 4E5660 848C98 11
+    hills 14 4 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 40
+    c D0A468 8A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PINE 0.03 10 80
+    p BROADLEAF 0.03 3 40
+    p SHRUB 0.04 8 60
+    scatter TAMALE_POT 0.005 4 8
+    scatter ELOTES_CART 0.004 4 8
+    scatter NOPAL_ROWS 0.002 20 70
+    scatter PLAZA_FOUNTAIN 0.004 8 16
+    scatter GOATS_ON_ROCKS 0.001 30 80
+    landmark FL_SAL_CATHEDRAL 32 48
+    landmark FL_SAL_ATENEO 18 28
+    landmark FL_SAL_OJODEAGUA 24 36
 
 place SAN_LUIS_POTOSI | SAN LUIS POTOSI | MEXICO | DUSK | SAN LUIS POTOSI
     town
-    land 7E9258 748850 88946A
+    land A8945C 9C8852 B8A470
+    ranges 6A5866 9C8490 4
+    hills 6 2 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    c C88A78 8A4A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 40
+    p CACTUS 0.02 8 60
+    p SHRUB 0.02 10 60
+    scatter PLAZA_FOUNTAIN 0.005 8 16
+    scatter ELOTES_CART 0.006 4 8
+    scatter PALETA_CART 0.005 4 8
+    scatter PRICKLY_PEAR_HEDGE 0.002 18 50
+    landmark FL_SLP_CAJA 16 24
+    landmark FL_SLP_CARMEN 30 46
+    landmark FL_SLP_TEATRO 22 32
 
 place MERIDA | MERIDA | MEXICO | MORNING | YUCATAN
     town
-    land 7E9258 748850 88946A
+    land 5E8A3C 547E34 7A9458
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.22 4 40
+    c F0D8B0 F6F2E8
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.05 3 40
+    p BROADLEAF 0.07 3 40
+    scatter CALESA 0.004 0 2
+    scatter FRUIT_CUP_CART 0.005 4 8
+    scatter AGUAS_FRESCAS 0.004 4 8
+    scatter PALETA_CART 0.004 4 8
+    landmark FL_MER_CATHEDRAL 30 46
+    landmark FL_MER_MONTEJO 16 24
+    landmark FL_MER_ARCO 10 16
 
 place CUERNAVACA | CUERNAVACA | MEXICO | GOLDEN | MORELOS
     peak cone 16 16 9 6C6880 F4F6FA 0.6 smoke
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land 4E8A34 46802E 68904A
+    ranges 3E5A48 6E8A80 5
+    hills 20 6 6
+    drive 3 1.0 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.19 4 40
+    c E0A860 A84A30
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.1 3 50
+    p PALM 0.02 4 30
+    p FLOWER_BUSH 0.05 3 25
+    c D0208A
+    p CYPRESS 0.008 8 60
+    scatter PLAZA_FOUNTAIN 0.004 8 16
+    scatter ELOTES_CART 0.004 4 8
+    scatter PALETA_CART 0.007 4 8
+    scatter MARIACHI_BAND 0.002 5 10
+    landmark FL_CUE_PALACIO 26 40
+    landmark FL_CUE_CATEDRAL 24 36
+    landmark FL_CUE_TEOPANZOLCO 20 32
 
 place CANCUN | CANCUN | MEXICO | NIGHT | QUINTANA ROO
+    sea 1 0 -3
+    water 1EC0C8
     town
-    land 7E9258 748850 88946A
+    land 5A8C40 D8CCA8 80985C
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
-    lamps 30
+    lamps 32
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.18 4 40
+    c F4F2EA 2AA0A8
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.11 3 40
+    p BROADLEAF 0.025 3 40
+    p GLASS_TOWER 0.012 40 160
+    c F0F0EA
+    p SAILBOAT 0.004 40 150
+    floating
+    scatter COCONUT_STAND 0.003 6 14
+    scatter BEACH_CHAIR 0.004 8 20
+    scatter TACO_STAND 0.004 4 10
+    scatter PALETA_CART 0.004 4 8
+    landmark FL_CUN_ELREY 18 28
+    landmark FL_CUN_LETTERS 12 18
+    landmark FL_CUN_PALAPAS 22 32

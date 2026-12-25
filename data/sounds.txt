@@ -415,3 +415,8 @@ frogs | place:PALM_BAY | town | dusk,night | 0.30 | 0.40 | 200
 wind_chimes | place:CAPE_CORAL | town | day,dusk | 0.15 | 0.40 | 130
 church_bells | place:RALEIGH, place:CHARLOTTE | town | day | 0.08 | 0.40 | 500
 parrots | place:ORLANDO | town | dawn,day | 0.10 | 0.35 | 200
+# --- Fill M07
+desert_wind    | place:TORREON, place:SALTILLO | town | any | 0.10 | 0.35 | 300
+tropical_birds | place:MERIDA, place:CUERNAVACA | town | dawn,day,dusk | 0.30 | 0.40 | 200
+seagulls       | place:CANCUN | town,coast | dawn,day,dusk | 0.35 | 0.50 | 320
+market         | place:TOLUCA, place:LEON | town | day,dusk | 0.20 | 0.45 | 200

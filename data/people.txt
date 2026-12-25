@@ -1244,3 +1244,6 @@ outfit region:IRAQ/ERBIL | traditional | 28 | m | jacket trousers sash | turban:
 outfit region:IRAQ/ERBIL | traditional | 18 | f | longdress vest | headscarf:0.4 | bag:0.1 | top=C83A6A,2A8AA8,7A3AA8,D89030,2A8A5A accent=1E1E3A,8A1A3A,D8B040 head=1E1E24,D8B040,E8E4D8
 outfit region:IRAQ/ERBIL | everyday | 20 | m | shirt trousers | - | bag:0.05 | top=F2F0E8,8AA8C8,C8B890,3A3A44 bottom=1E1E24,3A4A6A,8A7A5A
 outfit region:IRAQ/ERBIL | everyday | 18 | f | longdress | headscarf:0.6 | bag:0.2 | top=5A3A6A,2A5A6A,8A2A3A,3A3A44,2A6A4A head=1E1E24,E8E4D8,6A3A4A
+# --- Fill M07
+outfit region:MEXICO/CHIHUAHUA,COAHUILA | traditional | 30 | m | shirt trousers | cowboy:0.85 cap:0.1 | - | top=E8E4D8,5A8AA8,8A3A2A,3A3A44,C8A878 bottom=3A4A6A,2E3A52,8A7A5A head=E8D8B0,C8A870,4A3426
+outfit region:MEXICO/CHIHUAHUA,COAHUILA | traditional | 6 | f | shirt trousers | cowboy:0.5 | bag:0.15 | top=E8E4D8,C8302A,5A8AA8 bottom=3A4A6A,2E3A52 head=E8D8B0,C8A870

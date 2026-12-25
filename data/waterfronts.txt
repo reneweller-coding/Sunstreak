@@ -315,3 +315,5 @@ place:ORLANDO | promenade | rail=iron tree=palm boats=FL_ORL_SWAN_BOAT
 place:JACKSONVILLE | riverside | rail=iron tree=palm
 place:PALM_BAY | lagoon | tree=palm
 place:CAPE_CORAL | canal | rail=seawall tree=palm canal=26
+# --- Fill M07
+place:CANCUN | promenade | rail=painted paint=F4F2EA tree=palm beach

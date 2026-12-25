@@ -142,3 +142,9 @@ walls dust 0.3 | place:NAJAF, place:KARBALA
 fresh 90 | place:CAPE_CORAL, place:PALM_BAY
 walls damp 0.25 | place:TAMPA, place:JACKSONVILLE
 walls damp 0.15 | place:ORLANDO
+# --- Fill M07
+walls dust 0.45 | place:TORREON
+walls dust 0.3 | place:CHIHUAHUA, place:SALTILLO
+walls soot 0.2 | place:LEON
+walls damp 0.3 | place:CANCUN, place:CUERNAVACA
+fresh 78 | place:MERIDA, place:SAN_LUIS_POTOSI

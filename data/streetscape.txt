@@ -1228,3 +1228,16 @@ lamp | place:TAMPA | LAMP_GLOBES | reach=0
 lamp | place:ORLANDO | LAMP_CANDELABRA | reach=0
 wires | place:ATLANTA, place:PALM_BAY | loose
 wires | place:CAPE_CORAL | none
+# --- Fill M07
+tree      | place:TOLUCA | CYPRESS*2 WILLOW
+tree      | place:LEON | JACARANDA*2 ORANGE
+tree      | place:CHIHUAHUA | POPLAR*2 none
+tree      | place:TORREON | PALM none*2
+tree      | place:SALTILLO | POPLAR CYPRESS none
+tree      | place:SAN_LUIS_POTOSI | ORANGE*2 JACARANDA
+tree      | place:MERIDA | FLAMETREE*3 PALM
+tree      | place:CUERNAVACA | JACARANDA*2 FLAMETREE*2 PALM
+tree      | place:CANCUN | PALM
+wires     | place:CHIHUAHUA, place:TORREON, place:MERIDA | loose
+wires     | place:SAN_LUIS_POTOSI, place:CUERNAVACA | tangle
+wires     | place:CANCUN | tidy
