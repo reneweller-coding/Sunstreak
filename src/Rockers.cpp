@@ -82,6 +82,8 @@ void sheet( MeshBuilder &mb, int cols, int rows, const std::function<Vector3( in
     mb.smoothNormals( first, 55.0f );
 }
 
+constexpr float VestOff = 0.02f;   ///< how far a waistcoat stands off the clothes under it (m), clear of a shirt's folds
+
 /** @brief The trunk of one figure in a garment: its size at every height, the front and the back. */
 struct Trunk
 {
@@ -173,7 +175,7 @@ struct Trunk
  */
 void waistcoat( MeshBuilder &mb, const Look &look, Color color, bool far )
 {
-    const Trunk trunk( look, 0.014f );
+    const Trunk trunk( look, VestOff );
     trunk.shell( mb, 0.985f, 1.45f, color, far );
     const float ys[3] = { 0.985f, 1.26f, 1.445f }, half[3] = { 0.026f, 0.045f, 0.055f };
     for ( int i = 0; i < 2; ++i )
@@ -792,7 +794,7 @@ void rocker( const Patch &p, float v, float rise, float half, float cap, const s
  */
 void patches( MeshBuilder &mb, const Look &look, const Club &club, bool near )
 {
-    const Trunk trunk( look, 0.014f );
+    const Trunk trunk( look, VestOff );
     const float k = look.m_female ? 0.88f : 1.0f;
     const Patch bars{ mb, trunk, -1.0f, 0.0f, 0.0f, 1.0f };
     rocker( bars, 1.352f, 0.036f, 0.152f * k, 0.056f, club.m_name, club, near );
