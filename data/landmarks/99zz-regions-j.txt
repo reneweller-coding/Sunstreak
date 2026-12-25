@@ -1,0 +1,517 @@
+# Regions of Iran and the Caucasus (data/places/96-regions-j-iran-caucasus.txt).
+
+# --- Gilan Hills
+
+shape RI_GILAN_GALLERY_HOUSE
+    # A house of the Gilan foothills: timber posts carry a long veranda on two floors under a deep tin roof.
+    box 0 0.25 0 2.9 0.45 4.6 7A766C
+    box -0.9 3.0 0 1.7 2.6 4.2 A
+    box 0.9 3.05 0 2.0 0.09 4.5 6A4A2C
+    hip 0 5.6 0 2.6 4.4 2.2 0.9 B
+    repeat 6 0 0 1.7
+    tube 2.6 0.6 -4.25 2.6 5.6 -4.25 0.09 5 6A4A2C
+    railing 2.7 3.1 -4.3 0 1 8.6 0.85 6A4A2C
+    casements 0.8 1.1 -3.8 0 1 7.6 1.4 3 1 0.9 1.2 3A7A8A shutters 3A7A8A
+    casements 0.8 3.7 -3.8 0 1 7.6 1.4 3 1 0.9 1.2 3A7A8A lit 0.3
+    box 2.3 3.6 3.2 0.05 0.45 0.9 A83A4A
+
+shape RI_GILAN_THATCH_HOUSE
+    # The older house: mud-plastered walls on a plinth, a veranda, a tall roof of rice straw.
+    box 0 0.35 0 2.8 0.55 3.6 8A7658
+    box -0.7 2.1 0 1.7 1.2 3.2 A
+    hip 0 3.3 0 2.5 3.4 3.0 0.35 B89A50
+    repeat 5 0 0 1.65
+    tube 2.4 0.8 -3.3 2.4 3.3 -3.3 0.09 5 6A4A2C
+    box 1.02 1.9 0.4 0.03 1.0 0.5 4A6A5A
+    casements 1.0 1.6 -2.8 0 1 1.8 0.9 1 1 0.7 0.8 E8E4D8 lit 0.3
+    casements 1.0 1.6 1.4 0 1 1.6 0.9 1 1 0.7 0.8 E8E4D8
+
+shape RI_GILAN_GARLIC
+    home place:GILAN_HILLS | 0.010 1 7 | country stand
+    # A roadside stall hung with plaits of garlic, jars of pickles and olives on the boards.
+    repeat 2 0 0 2.8
+    tube -0.5 0 -1.4 -0.5 2.4 -1.4 0.06 5 6A4A2C
+    tube -0.5 2.3 -1.4 -0.5 2.3 1.4 0.05 4 6A4A2C
+    repeat 9 0 0 0.3
+    blob -0.45 1.85 -1.2 0.09 0.42 0.1 E8E0D0 0.5 plain
+    box 0.2 0.4 0 0.45 0.4 1.4 8A6A42
+    repeat 6 0 0 0.45
+    cyl 0.2 0.8 -1.15 0.13 0.11 0.32 7 6A8A30
+    repeat 5 0 0 0.45
+    cyl 0.45 0.8 -0.95 0.09 0.08 0.24 6 8A2A22
+    person -0.9 0 0.2 0 stand woman full longdress C83A5A hat scarf E8E4D8
+
+shape RI_GILAN_RICE
+    home place:GILAN_HILLS | 0.008 4 30 | country summer autumn
+    # Sheaves of cut rice stood to dry, sacks of the new crop.
+    repeat 5 0 0 0.9
+    spire 0 0 -1.8 0.38 1.1 6 C8AC50
+    repeat 4 0 0 0.9
+    spire -1.1 0 -1.4 0.38 1.1 6 BCA048
+    repeat 3 0 0 0.65
+    cyl 1.3 0 -0.6 0.3 0.24 0.75 7 DCD8C8
+
+shape RI_GILAN_DUCKS
+    home place:GILAN_HILLS | 0.007 2 25 | country free
+    # White and brown ducks by a wet ditch.
+    box -1.0 0.04 0 0.5 0.04 2.2 4A7070 water
+    animal duck 0 0 -1.0 30 walk
+    animal duck 0.4 0 0.2 80 stand coat 8A6A48
+    animal duck -0.9 0.06 0.9 -20 swim
+    animal duck 0.2 0 1.6 150 graze
+
+# --- Uraman
+
+shape RI_URAMAN_HOUSE
+    # A dry-stone house of Hawraman: the lower roof is the yard of the storey above, blue window frames.
+    box 0 1.5 0 2.7 1.5 3.4 A
+    box 0 3.1 0 2.8 0.14 3.55 A:0.78
+    box -1.5 4.6 0 1.4 1.4 3.2 A:1.05
+    box -1.4 6.1 0 1.65 0.14 3.4 A:0.78
+    box 2.72 1.05 0.2 0.03 1.05 0.55 2A6AA8
+    casements 2.7 1.2 -3.0 0 1 2.4 0.9 2 1 0.6 0.8 2A6AA8 lit 0.3
+    casements 2.7 1.2 1.2 0 1 2.0 0.9 1 1 0.8 0.8 2A6AA8
+    casements -0.1 4.0 -2.8 0 1 5.6 1.2 3 1 0.8 1.0 3A8AB8 lit 0.3
+    repeat 7 0 0 1.05
+    tube 2.5 2.85 -3.15 2.78 2.85 -3.15 0.07 4 5A4028
+
+shape RI_URAMAN_STEPS
+    home place:URAMAN | 0.0014 60 160 | country
+    # A stepped village: five tiers of stone houses, each roof the terrace of the next.
+    blob -8 2 0 10 9 20 706650 0.6 plain
+    box 4 0.8 0 3 2.8 15 8C8068
+    box 4 3.75 0 3.2 0.15 15.2 6A6050
+    box -0.5 4.9 -1 2.8 1.6 14 9A8C72
+    box -0.5 6.65 -1 3.0 0.15 14.2 6A6050
+    box -5 8.0 1 2.8 1.6 12 887C64
+    box -5 9.75 1 3.0 0.15 12.2 6A6050
+    box -9 11.1 -1 2.5 1.6 9 9E9076
+    box -9 12.85 -1 2.7 0.15 9.2 6A6050
+    box -12.5 14.2 1 2.2 1.5 5 8A7E66
+    casements 7.02 1.6 -14 0 1 28 1.3 11 1 0.8 1.1 2A6AA8 lit 0.3
+    casements 2.32 4.6 -14 0 1 26 1.3 10 1 0.8 1.1 3A8AB8 lit 0.3
+    casements -2.18 7.7 -10 0 1 22 1.3 8 1 0.8 1.1 2A6AA8 lit 0.3
+    casements -6.48 10.8 -9 0 1 16 1.2 6 1 0.8 1.0 E8E4D8
+
+shape RI_URAMAN_MULE
+    home place:URAMAN | 0.008 2 20 | country
+    # A mule with its pack on the path and a man in the felt coat of Hawraman.
+    animal mule 0 0 0 0 stand coat 5A4434
+    box 0 1.35 -0.1 0.45 0.2 0.35 8A2A22
+    repeat 2 0.9 0 0
+    box -0.45 1.0 -0.1 0.18 0.3 0.3 B8A070
+    person 0.2 0 1.7 0 walk man top coat 6A5038 bottom trousers 4A4438 sash C8B890 hat turban 2A2A30
+
+shape RI_URAMAN_DRYING
+    home place:URAMAN | 0.008 2 16 | country
+    # Walnuts and dried mulberries spread on cloths, a sack of pomegranates.
+    box 0 0.04 -0.8 0.9 0.04 0.7 8A2A2A
+    box 0 0.1 -0.8 0.7 0.03 0.55 7A5A34
+    box 0 0.04 0.8 0.9 0.04 0.7 2A5A7A
+    box 0 0.1 0.8 0.7 0.03 0.55 C8B078
+    cyl -1.1 0 0 0.36 0.28 0.7 7 B89C70
+    repeat 3 0 0 0.2
+    blob -1.1 0.75 -0.2 0.13 0.13 0.13 9A2028 plain
+
+# --- Qeshm
+
+shape RI_QESHM_WINDTOWER_HOUSE
+    # A house of Laft: coral stone plastered sand-pale, a square wind tower open on all four sides.
+    box 0 1.8 0 2.8 1.8 3.6 A
+    box 0 3.7 0 2.9 0.14 3.7 A:0.85
+    box -1.0 5.9 -1.8 1.05 2.3 1.05 A:1.05
+    repeat 3 0 0 0.55
+    box 0.07 6.9 -2.35 0.03 1.0 0.14 4A3A28
+    repeat 3 0.55 0 0
+    box -1.55 6.9 -0.73 0.14 1.0 0.03 4A3A28
+    repeat 3 0.55 0 0
+    box -1.55 6.9 -2.87 0.14 1.0 0.03 4A3A28
+    box -1.0 8.3 -1.8 1.15 0.1 1.15 A:0.85
+    box 2.82 1.15 0.6 0.03 1.15 0.7 B
+    casements 2.8 1.5 -3.1 0 1 2.2 1.2 1 1 0.8 1.0 E8E4D8 shutters B
+    casements 2.8 1.5 1.9 0 1 1.4 1.2 1 1 0.7 1.0 E8E4D8
+
+shape RI_LENJ_BUILDING
+    home place:QESHM | 0.0015 30 110 | country
+    # A lenj on the slip: the great wooden hull of a cargo boat shored up on the beach, a ladder to its deck.
+    hull 0 0.8 0 1.2 9 0 4.6 0 3.4 11 8A5A30
+    box 0 4.65 -2 3.0 0.1 7.5 6A4428
+    box 0 5.6 -8 2.6 0.9 2.0 3A7A9A
+    box 0 0.4 0 0.4 0.5 8 5A3C24
+    mirrorx
+    repeat 4 0 0 4.5
+    tube 5.2 -0.2 -7 2.6 3.0 -7 0.14 5 7A5A38
+    repeat 2 0 0 0.7
+    tube 4.6 0 2 3.2 5.0 2 0.06 4 9A7A4A
+    repeat 8 -0.17 0.6 0
+    tube 4.4 0.6 2 4.4 0.6 2.7 0.04 3 9A7A4A
+    tube 0 4.7 2 0 11 2 0.18 6 6A4428
+
+shape RI_QESHM_STALL
+    home place:QESHM | 0.009 1 7 | country stand
+    # A woman of the island in the red mask selling embroidery and dried fish under a palm-frond shade.
+    box 0 0.35 0 0.5 0.35 1.3 8A6A42
+    repeat 5 0 0 0.45
+    box 0.05 0.75 -0.95 0.4 0.05 0.17 C83A2A
+    repeat 4 0 0 0.45
+    box 0.1 0.82 -0.72 0.3 0.03 0.14 D8A030
+    repeat 2 0 0 3.0
+    tube -0.9 0 -1.5 -0.9 2.3 -1.5 0.06 4 7A5A34
+    quad -1.2 2.4 -1.8 0.9 2.0 -1.8 0.9 2.0 1.8 -1.2 2.4 1.8 9A8448
+    person -0.6 0 0 0 sit woman full longdress 2A6A8A hat scarf C8305A
+    box -0.43 1.22 0 0.02 0.07 0.1 A8201C
+
+# --- Lut Desert
+
+shape RI_KALUT
+    home place:LUT_DESERT | 0.010 45 220 0.7 1.6 | country free
+    # A kalut: a long ridge of orange-brown silt, steep flanks, carved by one wind; all of them lie alike.
+    tbox 0 -3 0 9 26 0 6 1.5 4.5 22 A0663C
+    tbox 0 6 -3 4.5 18 -0.3 12 -5 2.6 11 B07040
+    tbox -0.3 12 -8 2.6 9 -0.5 17 -10 0.8 3.5 9A5C36
+    tbox 1.0 5 16 2.2 5 1.2 10.5 15 0.6 1.5 AA6C3E
+    box 0 2.4 -1 8.1 0.5 24 8A5230
+
+shape RI_NEBKHA
+    home place:LUT_DESERT | 0.012 6 80 0.7 1.5 | country free
+    # A nebkha: a mound of sand held by the tamarisk that grows on top.
+    cyl 0 -0.5 0 2.6 0.9 2.1 9 B8804C
+    tube 0 1.4 0 0.4 2.4 0.3 0.12 4 6A4A2C
+    blob 0.3 2.6 0.2 1.3 0.8 1.3 6A7A44 0.6
+    blob -0.6 2.0 -0.5 0.9 0.6 0.9 76864C 0.6
+
+shape RI_LUT_HOUSE
+    # A mud-brick house of Shahdad: thick walls, a row of low domes, an arched door.
+    box 0 1.6 0 2.8 1.6 3.8 A
+    repeat 3 0 0 2.5
+    dome 0 3.2 -2.5 1.25 0.95 A:0.95
+    box 2.82 0.9 0 0.03 0.9 0.55 5A3A22
+    tube 2.79 1.8 0 2.85 1.8 0 0.55 10 5A3A22
+    casements 2.8 1.3 -3.4 0 1 2.0 0.8 1 1 0.6 0.7 A:1.15 lit 0.3
+    casements 2.8 1.3 1.4 0 1 2.0 0.8 1 1 0.6 0.7 A:1.15
+
+shape RI_LUT_CAMELS
+    home place:LUT_DESERT | 0.006 8 60 | country free
+    # One-humped camels resting by a water trough.
+    animal camel 0 0 0 30 stand coat B8905C
+    animal camel 1.0 0 3.0 -80 lie coat 9A7448
+    animal camel -1.4 0 -3.0 160 graze coat C8A878
+    box 2.4 0.3 0 0.35 0.3 1.2 8A8478
+    box 2.4 0.62 0 0.25 0.02 1.1 4A7A80 water
+
+# --- Zagros
+
+shape RI_BAKHTIARI_TENT
+    home place:ZAGROS | 0.0035 20 120 | country
+    # A nomads' black tent of goat hair: a long flat roof on poles, a stone wall at the back, carpets, the churn.
+    quad -2.6 2.0 -5 0 2.6 -5 0 2.6 5 -2.6 2.0 5 1E1A18
+    quad 0 2.6 -5 2.6 1.9 -5 2.6 1.9 5 0 2.6 5 2A2420
+    repeat 4 0 0 3.3
+    tube 2.5 0 -4.9 2.5 1.95 -4.9 0.06 4 7A5A34
+    box -2.7 0.55 0 0.35 0.55 5 8A7E68
+    repeat 7 0 0 1.4
+    box -2.2 1.0 -4.2 0.25 0.3 0.5 8A2A24
+    box 0 0.04 0 2.0 0.04 4.4 7A2420
+    repeat 3 0 0 0.9
+    tube 3.8 0 -3.6 4.2 1.6 -3.2 0.05 4 6A4A2C
+    tube 3.6 0.7 -3.4 4.8 0.7 -2.6 0.24 7 7A5A3A
+    person 3.4 0 -2.0 0 sit woman full longdress 7A1E3A vest 1A1A2A hat scarf C8A030
+    person 3.2 0 2.6 0 stand man top coat D8D4C8 bottom trousers 1A1A1E hat kufi 1A1A1A
+
+shape RI_BAKHTIARI_FLOCK
+    home place:ZAGROS | 0.007 8 60 | country free
+    # The flock on the move: sheep and goats, a loaded donkey, the herder in the striped coat.
+    animal sheep 0 0 0 0 walk
+    animal sheep 1.2 0 -1.6 10 walk coat 5A4030
+    animal goat -1.0 0 -2.6 -10 walk coat 1E1A18
+    animal sheep -1.4 0 1.0 0 graze coat C8B8A0
+    animal goat 0.6 0 2.2 20 walk coat 2A201A
+    animal donkey 0 0 -4.8 0 walk
+    box 0 1.15 -4.9 0.4 0.22 0.4 8A2A22
+    person 1.0 0 -6.2 0 walk man top coat DCD8CC bottom trousers 1A1A1E hat kufi 1A1A1A
+    box 1.16 1.2 -6.2 0.02 0.3 0.04 1A1A1E
+
+shape RI_ZAGROS_HOUSE
+    # A winter house of the nomads' valleys: rough stone, a flat mud roof on beams, brushwood stacked on it.
+    box 0 1.5 0 2.5 1.5 3.6 A
+    box 0 3.1 0 2.6 0.14 3.8 8A765A
+    repeat 8 0 0 0.95
+    tube 2.3 2.85 -3.3 2.58 2.85 -3.3 0.08 4 5A4028
+    box -0.8 3.45 1.6 1.2 0.25 1.4 7A6238
+    box 2.52 0.95 -0.3 0.03 0.95 0.55 B
+    casements 2.5 1.2 0.8 0 1 2.4 0.8 2 1 0.6 0.7 E8E4D8 lit 0.3
+
+# --- Kakheti
+
+shape RI_KAKHETI_HOUSE
+    # A Kakhetian house: red brick above a cellar, a long wooden balcony with carved posts, a tin or tile roof.
+    box 0 1.3 0 2.6 1.3 4.6 A:0.85
+    box -0.6 4.1 0 2.0 1.5 4.6 A
+    box 1.5 2.7 0 1.2 0.1 4.75 7A5A3A
+    gable -0.2 5.6 0 2.9 4.7 1.7 0.4 B A
+    repeat 6 0 0 1.82
+    tube 2.5 2.8 -4.55 2.5 5.5 -4.55 0.08 5 C8B088
+    railing 2.62 2.8 -4.6 0 1 9.2 0.9 4A7A8A
+    casements 1.4 3.2 -4.2 0 1 8.4 1.7 4 1 0.8 1.4 E8E4D8 lit 0.3
+    box 2.62 0.9 -2.6 0.03 0.9 0.6 5A3A22
+    casements 2.6 0.7 0 0 1 4.2 0.8 3 1 0.6 0.6 E8E4D8
+    tube 2.8 0 3.4 2.8 2.7 3.4 0.04 4 5A4A30
+    blob 2.6 3.0 3.4 0.3 0.3 1.3 4A7A2A 0.6
+
+shape RI_ALAVERDI
+    home place:KAKHETI | 0.0006 100 200 | country
+    # A great cross-domed cathedral of pale stone inside its wall: tall gables, a high drum under a cone.
+    box 0 -1 0 12 2.4 19 B0A488
+    box 0 7 0 5.5 8 13 D4C8AC
+    box 0 5 0 9 6 5 CCC0A4
+    gable 0 15 0 5.6 13.2 3.5 0.2 8A8478 D4C8AC
+    box 0 14 0 9.1 3 4.6 CCC0A4
+    tri 9.15 17 -4.6 9.15 17 4.6 9.15 21 0 D4C8AC
+    cyl 0 17 0 4.0 4.0 13 14 D8CCB0
+    ring 10 3.9
+    box 0 24 0 0.2 3.2 0.45 4A4238
+    spire 0 30 0 4.6 8 14 7A766C
+    box 0 39 0 0.06 1.1 0.06 C8A840
+    box 0 39.4 0 0.06 0.06 0.5 C8A840
+    box 9.05 5 0 0.06 4 0.9 4A4238
+
+shape RI_KAKHETI_PRESS
+    home place:KAKHETI | 0.007 2 20 | country summer autumn
+    # Harvest time: a long wooden wine press hollowed from a trunk, baskets of white grapes.
+    box 0 0.55 0 0.5 0.18 1.7 6A4628
+    box 0 0.74 0 0.36 0.03 1.55 7A1E3A
+    repeat 2 0 0 2.6
+    box 0 0.18 -1.3 0.55 0.18 0.14 5A3A22
+    repeat 3 0 0 0.9
+    cyl 1.1 0 -0.9 0.28 0.38 0.55 8 A88450
+    repeat 3 0 0 0.9
+    blob 1.1 0.6 -0.9 0.3 0.14 0.3 B8C058 0.6 plain
+    person -0.9 0 0.3 0 bend man top shirt 6A2A2A
+
+# --- Svaneti
+
+shape RI_SVAN_HOUSE
+    # A Svan house: thick walls of grey stone, a wide low slate roof, a wooden porch.
+    box 0 2.0 0 2.8 2.0 3.8 A
+    gable 0 4.0 0 3.0 3.9 1.3 0.45 B A
+    box 2.82 0.95 -0.6 0.03 0.95 0.55 4A3420
+    casements 2.8 2.3 -3.4 0 1 6.8 0.9 3 1 0.55 0.7 7A5A38 lit 0.3
+    casements 2.8 0.9 1.2 0 1 2.2 0.7 1 1 0.5 0.6 7A5A38
+    box 3.3 2.0 0 0.55 0.08 3.2 6A4A2C
+    repeat 4 0 0 2.1
+    tube 3.75 0 -3.15 3.75 2.0 -3.15 0.08 4 6A4A2C
+    railing 3.82 2.05 -3.2 0 1 6.4 0.8 6A4A2C
+
+shape RI_SVAN_TOWER_HOUSE
+    # House and defence tower together: a tapering stone tower of five floors, its arched openings at the top.
+    tbox -0.8 0 -2.2 2.3 2.3 -0.8 17 -2.2 1.75 1.75 A:1.1
+    box -0.8 17.3 -2.2 1.95 0.3 1.95 A:0.85
+    box -0.8 18.3 -2.2 1.75 0.7 1.75 A:1.1
+    gable -0.8 19.0 -2.2 1.95 2.0 1.0 0.25 B A:1.1
+    repeat 3 0 0 0.95
+    box 0.97 18.2 -3.15 0.03 0.45 0.28 1E1A18
+    repeat 4 0 3.4 0
+    box 1.33 3.0 -2.2 0.62 0.35 0.14 1E1A18
+    box 0 1.7 2.4 2.5 1.7 2.3 A
+    gable 0 3.4 2.4 2.5 2.4 1.1 0.1 B A
+    box 2.52 0.95 2.0 0.03 0.95 0.55 4A3420
+    casements 2.5 2.0 2.9 0 1 1.6 0.8 1 1 0.55 0.7 7A5A38 lit 0.3
+
+shape RI_SVAN_HAY
+    home place:SVANETI | 0.009 2 25 | country summer autumn
+    # Hay cones on a pole and a split-pole fence.
+    cyl 0 0 -1.6 1.0 0.7 1.0 8 B8A050
+    spire 0 1.0 -1.6 0.8 1.4 8 C0A858
+    tube 0 2.2 -1.6 0 2.9 -1.6 0.05 4 6A4A2C
+    cyl -0.6 0 1.4 0.9 0.6 0.9 8 A89448
+    spire -0.6 0.9 1.4 0.7 1.2 8 B4A050
+    repeat 6 0 0 1.1
+    tube 1.6 0 -2.8 1.7 1.1 -2.6 0.06 4 7A6448
+    repeat 2 0 0.4 0
+    tube 1.65 0.5 -3.0 1.65 0.5 3.0 0.04 3 8A7454
+
+shape RI_SVAN_PIGS
+    home place:SVANETI | 0.007 2 20 | country free
+    # Small dark pigs and a cow that own the roadside.
+    animal pig 0 0 0 30 graze coat 3A2E28 scale 0.8
+    animal pig 0.8 0 1.2 100 stand coat 6A5448 scale 0.6
+    animal cow -1.5 0 -2.0 -30 graze coat 5A3A24 scale 0.85
+
+# --- Adjara
+
+shape RI_ADJARA_HOUSE
+    # An Adjarian house: a stone ground floor for stores and beasts, a wooden upper floor with a carved gallery.
+    box 0 1.3 0 2.7 1.3 3.8 8A8478
+    box -0.3 4.0 0 2.5 1.4 3.8 A
+    box 2.4 2.7 0 0.4 0.1 4.0 6A4628
+    hip -0.1 5.4 0 3.1 4.0 1.8 0.6 B
+    repeat 6 0 0 1.5
+    tube 2.7 2.8 -3.75 2.7 5.4 -3.75 0.08 4 6A4628
+    railing 2.79 2.8 -3.8 0 1 7.6 0.9 6A4628
+    casements 2.2 3.2 -3.4 0 1 6.8 1.5 4 1 0.8 1.2 4A2E1A lit 0.3
+    box 2.72 1.0 -0.4 0.03 1.0 0.55 4A2E1A
+
+shape RI_ADJARA_MOSQUE
+    # A wooden village mosque of Adjara: a plain house with a tin roof and a small wooden turret.
+    box 0 2.4 0 3.4 2.4 4.6 9A6A40
+    hip 0 4.8 0 3.4 4.6 1.7 0.55 B8BCC0
+    casements 3.4 1.2 -4.2 0 1 8.4 2.2 4 1 0.9 1.7 E8E0CC lit 0.4
+    cyl 0 5.8 0 0.9 0.9 1.6 8 B8905C
+    spire 0 7.4 0 1.15 2.4 8 B8BCC0
+    box 0 10.1 0 0.04 0.4 0.04 C8A840
+    box 3.43 1.0 3.2 0.03 1.0 0.55 4A2E1A
+
+shape RI_ADJARA_BRIDGE
+    home place:ADJARA | 0.0009 60 130 | country
+    # A mediaeval arched stone bridge over a mountain river: one high, thin arch, a humped back, no rail.
+    box 0 -0.3 0 4.5 0.5 17 4A7A70 water
+    repeat 2 0 0 26
+    box 0 0.8 -13 2.0 2.2 2.0 847C68
+    arch 1.2 1.4 0 22 7.4 0.55 14 968C74
+    arch 0 1.4 0 22 7.4 0.55 14 968C74
+    arch -1.2 1.4 0 22 7.4 0.55 14 968C74
+    mirror
+    quad -1.6 3.0 -15 1.6 3.0 -15 1.6 6.7 -7 -1.6 6.7 -7 8A806A
+    mirror
+    quad -1.6 6.7 -7 1.6 6.7 -7 1.6 9.5 0 -1.6 9.5 0 908670
+
+shape RI_ADJARA_TOBACCO
+    home place:ADJARA | 0.009 2 16 | country summer autumn
+    # Strings of tobacco leaves drying on a rack under a little roof.
+    repeat 2 0 0 3.2
+    tube -0.4 0 -1.6 -0.4 2.3 -1.6 0.06 4 6A4628
+    repeat 2 0 0 3.2
+    tube 0.4 0 -1.6 0.4 2.1 -1.6 0.06 4 6A4628
+    quad -0.7 2.5 -1.9 0.7 2.2 -1.9 0.7 2.2 1.9 -0.7 2.5 1.9 8A8E92
+    repeat 3 0 -0.55 0
+    box 0.2 1.85 0 0.03 0.02 1.55 5A4A30
+    repeat 11 0 0 0.28
+    box 0.2 1.63 -1.4 0.04 0.2 0.1 B89438
+    repeat 11 0 0 0.28
+    box 0.2 1.08 -1.4 0.04 0.2 0.1 8A8A30
+
+shape RI_ADJARA_MANDARINS
+    home place:ADJARA | 0.008 1 7 | country stand autumn winter
+    # Mandarins in heaps and jars of honey on a table by the road.
+    box 0 0.4 0 0.45 0.4 1.2 8A6238
+    repeat 7 0 0 0.3
+    blob 0.15 0.93 -0.95 0.13 0.13 0.13 E8841C plain
+    repeat 6 0 0 0.3
+    blob 0.15 1.13 -0.8 0.13 0.13 0.13 F09424 plain
+    repeat 3 0 0 0.2
+    cyl -0.2 0.8 0.6 0.09 0.09 0.24 7 C8901C
+    person -0.8 0 0 0 stand woman full longdress 2A2A34 hat scarf E8E4D8
+
+# --- Sheki
+
+shape RI_SHEKI_HOUSE
+    # A Sheki house: courses of river stone between bands of flat brick, a tiled hip roof, a lattice window.
+    box 0 2.4 0 2.8 2.4 4.0 A
+    repeat 4 0 1.15 0
+    box 0 0.75 0 2.84 0.09 4.04 A8583A
+    hip 0 4.8 0 2.8 4.0 2.3 0.7 B
+    box 2.86 3.2 0 0.03 1.0 1.2 E8E0CC
+    repeat 4 0 0 0.55
+    box 2.9 3.2 -0.82 0.02 0.9 0.2 2A5A9A
+    repeat 3 0 0 0.55
+    box 2.91 3.2 -0.55 0.02 0.9 0.07 A82A2A
+    casements 2.82 1.0 -3.6 0 1 2.4 1.3 1 1 0.9 1.1 E8E0CC lit 0.3
+    casements 2.82 1.0 1.2 0 1 2.4 1.3 1 1 0.9 1.1 E8E0CC
+    box 2.86 1.05 0 0.03 1.05 0.6 5A3A22
+
+shape RI_SHEKI_CARAVANSERAI
+    home place:SHEKI | 0.0008 40 120 | country
+    # The front of a caravanserai: a long wall of stone and brick with two rows of pointed arches and a tall gate.
+    box 0 3.5 0 4 4.5 18 A8906C
+    box 0 8.2 0 4.2 0.25 18.2 A0503A
+    box 1 5.0 0 3.4 6.0 4.2 B89C74
+    box 4.43 3.4 0 0.03 3.4 2.0 4A3424
+    spire 4.4 6.6 0 0.1 0.1 4 4A3424
+    tri 4.47 6.8 -2 4.47 6.8 2 4.47 9.2 0 4A3424
+    mirror
+    repeat 6 0 0 2.2
+    box 4.03 1.9 5.6 0.03 1.4 0.75 3A2A1E
+    mirror
+    repeat 6 0 0 2.2
+    tri 4.07 3.3 4.85 4.07 3.3 6.35 4.07 4.3 5.6 3A2A1E
+    mirror
+    repeat 6 0 0 2.2
+    box 4.03 6.2 5.6 0.03 1.0 0.65 3A2A1E
+    mirror
+    repeat 6 0 0 2.2
+    tri 4.07 7.2 4.95 4.07 7.2 6.25 4.07 7.95 5.6 3A2A1E
+
+shape RI_SHEKI_HALVA
+    home place:SHEKI | 0.008 1 7 | country stand
+    # Sheki halva on round copper trays, sacks of walnuts and hazelnuts.
+    box 0 0.4 0 0.45 0.4 1.3 7A2A24
+    repeat 3 0 0 0.85
+    cyl 0.05 0.8 -0.85 0.36 0.38 0.05 10 B86A34
+    repeat 3 0 0 0.85
+    cyl 0.05 0.85 -0.85 0.3 0.3 0.07 10 D89A30
+    repeat 2 0 0 0.7
+    cyl -0.2 0 1.65 0.3 0.24 0.6 7 C8B088
+    repeat 2 0 0 0.7
+    blob -0.2 0.62 1.65 0.24 0.12 0.24 8A5A2A 0.6 plain
+    person -0.8 0 0 0 stand man top shirt E8E4D8 bottom trousers 2A2A30 hat flatcap 3A3A40
+
+shape RI_SHEKI_WALNUT_TREE
+    home place:SHEKI | 0.012 6 40 0.8 1.3 | country free
+    # An old walnut tree with a broad round crown.
+    cyl 0 -0.3 0 0.4 0.28 3.0 7 8A8478
+    blob 0 5.0 0 3.4 2.4 3.4 4E7A30 0.35
+    blob 1.6 4.4 1.4 1.8 1.4 1.8 5A8636 0.35
+
+# --- Syunik
+
+shape RI_SYUNIK_HOUSE
+    # A house of Syunik: dark basalt blocks, an arched gate, a tin gable roof.
+    box 0 2.7 0 2.8 2.7 3.8 A
+    gable 0 5.4 0 2.9 3.9 1.6 0.35 B A
+    box 0 2.8 0 2.84 0.09 3.84 A:1.3
+    box 2.82 1.0 0.9 0.03 1.0 0.7 3A2A1C
+    tube 2.79 2.0 0.9 2.86 2.0 0.9 0.7 12 3A2A1C
+    casements 2.8 1.0 -3.3 0 1 3.0 1.2 2 1 0.7 1.0 D8D0BC head A:1.3
+    casements 2.8 3.5 -3.4 0 1 6.8 1.3 4 1 0.7 1.1 D8D0BC head A:1.3 lit 0.3
+
+shape RI_TATEV
+    home place:SYUNIK | 0.0006 90 190 | country
+    # Tatev monastery on the lip of its gorge: a basalt crag, a walled court, the church with a drum and cone.
+    blob 0 2 0 17 14 24 5E5850 0.7 plain
+    box 0 16.5 0 9 2.5 15 8A7A62
+    box 2 22 -3 4 4.5 6.5 9C8A6C
+    gable 2 26.5 -3 4.1 6.6 2.2 0.2 6A6258 9C8A6C
+    cyl 2 27.5 -3 2.4 2.4 5 12 A49272
+    spire 2 32.5 -3 2.8 4.5 12 6A6258
+    box 0 20.5 8 3.2 2.5 3.5 948268
+    gable 0 23 8 3.3 3.6 1.6 0.15 6A6258 948268
+    cyl 0 23.5 8 1.3 1.3 2.6 8 9C8A6C
+    spire 0 26.1 8 1.6 2.4 8 6A6258
+    casements 9.02 17 -13 0 1 26 1.3 9 1 0.6 0.9 3A3028
+
+shape RI_SYUNIK_HIVES
+    home place:SYUNIK | 0.007 4 30 | country summer
+    # A beekeeper's trailer, its side all little painted hive doors.
+    box 0 1.55 0 1.0 0.9 2.6 6A8AA8
+    box 0 2.52 0 1.15 0.08 2.75 B8BCC0
+    repeat 3 0 0.5 0
+    repeat 8 0 0 0.62
+    box 1.02 1.0 -2.17 0.03 0.16 0.2 D8B830
+    repeat 2 0 0 2.0
+    tyre 0.8 0.45 -1.0 0.45 0.25
+    tube 0 0.8 2.6 0 0.5 3.8 0.07 4 4A4A4E
+    person 2.0 0 0.6 0 stand man top shirt 5A6A48 bottom trousers 3A3A3A
+
+shape RI_SYUNIK_APRICOTS
+    home place:SYUNIK | 0.008 1 7 | country stand summer
+    # Apricots by the bucket and bottles of home-made drinks on an old table.
+    box 0 0.7 0 0.45 0.04 1.1 8A6238
+    repeat 2 0 0 1.9
+    box 0 0.35 -0.95 0.4 0.33 0.05 6A4A2C
+    repeat 4 0 0 0.45
+    cyl 0.05 0.74 -0.75 0.16 0.19 0.24 8 3A6AA8
+    repeat 4 0 0 0.45
+    blob 0.05 1.0 -0.75 0.18 0.09 0.18 E89A28 0.5 plain
+    repeat 4 0 0 0.16
+    cyl -0.28 0.74 0.45 0.05 0.04 0.32 6 8A1E30
+    person -0.8 0 -0.1 0 sit woman full dress 4A3A5A hat scarf 8A8A90

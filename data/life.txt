@@ -155,3 +155,9 @@ shepherd | place:LHASA | field | any | 0.10 | animal=yak
 # --- Regions I
 paddy | place:NILE_DELTA | field | warm | 0.14 | wet
 grape_harvest | place:BEKAA | field | autumn | 0.16
+
+# --- Regions J
+paddy | place:GILAN_HILLS | field | warm | 0.14 | option=straw | wet
+tea_picking | place:GILAN_HILLS | field | warm | 0.08
+grape_harvest | place:KAKHETI | field | autumn | 0.18
+shepherd | place:ZAGROS | field | any | 0.16 | animal=sheep

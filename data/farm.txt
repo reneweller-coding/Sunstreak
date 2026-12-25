@@ -268,3 +268,6 @@ HAY_HESJER | country:NORWAY | 6-9 | meadow, stubble | 0.20 | scatter
 # --- Regions I
 CENTER_PIVOT | place:NAJD | all | any | 0.15 | scatter
 IRRIGATION_CANAL | place:NILE_DELTA | all | any | 0.20 | edge
+
+# --- Regions J
+QVEVRI_JARS | place:KAKHETI | all | any | 0.03 | edge

@@ -558,3 +558,20 @@ potatoes | place:BEKAA | 4-6,9-10 | potatoes | 0.25
 bekaa vineyards | place:BEKAA | 5-10 | vines | 0.30
 winter vines | place:BEKAA | 12,1-3 | vines_bare | 0.25
 hill vineyards | place:IRAQI_KURDISTAN | 4-10 | vines | 0.25
+
+# --- Regions J
+walnut groves | place:URAMAN | all | walnuts | 0.40
+hill barley | place:URAMAN | 4-6 | barley | 0.25
+rice seedlings | place:GILAN_HILLS | 4-5 | rice_flooded | 0.20
+kakheti vineyards | place:KAKHETI | 4-9 | vines | 0.65
+harvest vines | place:KAKHETI | 10-11 | vines_autumn | 0.65
+winter vines | place:KAKHETI | 12,1-3 | vines_bare | 0.65
+mountain potatoes | place:SVANETI | 6-9 | potatoes | 0.25
+mountain meadow | place:SVANETI | 5-9 | meadow | 0.50
+adjara maize | place:ADJARA | 6-9 | maize | 0.35
+adjara tobacco | place:ADJARA | 6-9 | tobacco | 0.20
+mandarin gardens | place:ADJARA | 10-1 | oranges | 0.20
+hazel gardens | place:SHEKI | all | hazel | 0.25
+sheki walnuts | place:SHEKI | all | walnuts | 0.15
+apricot orchards | place:SYUNIK | 5-7 | peaches | 0.10
+syunik wheat | place:SYUNIK | 6-8 | wheat | 0.35

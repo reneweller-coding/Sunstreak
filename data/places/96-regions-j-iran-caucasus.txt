@@ -2,107 +2,245 @@
 
 place GILAN_HILLS | GILAN HILLS | IRAN | MIST | GILAN
     local گیلان
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    fog 0.001
+    land 4E8E3A 5C9A40 447C36
+    hills 26 10 5
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.55 0.5 0.45
+    verge 7A6448
+    ranges 4A6A52 7A9088 10
+    fields 0.65
+    p BROADLEAF 0.14 10 160
+    c 3E7434
+    p BROADLEAF 0.05 8 80
+    c 548A36
+    p FERN 0.05 2 20
+    p REEDS 0.04 4 30
+    p HOUSE 0.02 10 90
+    p MOSQUE 0.001 40 140
+    landmark RI_GILAN_THATCH_HOUSE 18 60
+    once 4
+    landmark RI_GILAN_GALLERY_HOUSE 24 70
+    once 3
+    landmark RI_GILAN_RICE 10 30
+    once 4
+    landmark RI_GILAN_GARLIC 9 14
+    once 3
 
 place URAMAN | URAMAN | IRAN | GOLDEN | KURDISTAN
     local اورامان
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
-    drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
+    land 988456 8A7A4C 7E7E48
+    hills 56 30 18
+    drive 2 0.15 0.95 5
+    bends 0.7 0.65 0.65
+    verge 8E7450
+    cliffs both 55 190 limestone A8987C 685C4C gap 0.45
+    ranges 7A7060 C8C4BC 12
+    fields 0.3
+    p TERRACES 0.02 14 150
+    p BROADLEAF 0.08 7 120 0.6 1.1
+    c 5A7C34
+    p OAK 0.05 15 160 0.5 0.8
+    c 6A7A38
+    p SHRUB 0.1 2 60 0.4 0.8
+    c 787A46
     p ROCK 0.06 3 80
+    p HOUSE 0.04 9 80
+    p MOSQUE 0.001 30 120
+    landmark RI_URAMAN_STEPS 28 80
+    once 4
+    landmark RI_URAMAN_MULE 10 25
+    once 3
+    landmark RI_URAMAN_DRYING 9 20
+    once 4
 
 place QESHM | QESHM | IRAN | HAZE | HORMOZGAN
     local قشم
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    water 2E8288
+    land B49A70 A88E66 BEA67C
+    hills 7 5 3
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    bends 0.4 0.35 0.2
+    verge A89068
+    fields 0.02
+    p BADLAND 0.008 40 220
+    c B8A078
+    p DATE_PALM 0.03 6 90
+    p SHRUB 0.07 2 60 0.3 0.7
+    c 7A8450
+    p ACACIA 0.01 10 90 0.5 0.8
+    c 6E7C48
+    p MANGROVE 0.04 10 60
+    p CAMEL 0.01 10 80
+    p HOUSE 0.012 10 80
+    p MOSQUE 0.0015 25 100
+    landmark RI_LENJ_BUILDING 40 90
+    once 3
+    landmark RI_QESHM_WINDTOWER_HOUSE 20 60
+    once 4
+    landmark RI_QESHM_STALL 9 14
+    once 3
 
 place LUT_DESERT | LUT DESERT | IRAN | GOLDEN | KERMAN
     local دشت لوت
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    land B87440 AC6A3A C28048
+    hills 2 1 0 0.25
+    drive 2 0.2 0.97 5
+    bends 0.2 0.2 0.1
+    verge A87044
+    fields 0
+    p ROCK 0.03 3 90
+    c 6A4A3A
+    p DUNE 0.006 45 300
+    c B8763E
+    p DATE_PALM 0.008 8 60
+    p ADOBE 0.004 14 90
+    landmark RI_KALUT 45 180
+    once 4
+    landmark RI_NEBKHA 10 60
+    once 4
+    landmark RI_LUT_CAMELS 12 50
+    once 3
+    landmark RI_LUT_HOUSE 30 90
+    once 2
 
 place ZAGROS | ZAGROS | IRAN | MORNING | BAKHTIARI
     local زاگرس
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land 8E8C4A 80823E 9C9052
+    hills 48 26 16
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
+    bends 0.6 0.55 0.55
+    verge 8E7450
+    ranges 6E6A5E E8EAEE 16
+    fields 0.15
+    p OAK 0.14 8 170 0.5 0.9
+    c 5E7632
+    p GRASS_TUFT 0.2 1 50
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 7E8048
     p ROCK 0.06 3 80
+    p ADOBE 0.006 18 100
+    landmark RI_BAKHTIARI_TENT 22 80
+    once 4
+    landmark RI_BAKHTIARI_FLOCK 10 50
+    once 4
+    landmark RI_ZAGROS_HOUSE 28 80
+    once 2
 
 place KAKHETI | KAKHETI | GEORGIA | GOLDEN | TELAVI
     local კახეთი
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 789A40 6C8C3A 8AA24A
+    hills 4 2 1 0.3
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
+    bends 0.35 0.3 0.2
+    ranges 52687A E8ECF2 18
+    fields 0.7
+    p VINE_ROW 0.55 7 40 1 1
+    p POPLAR 0.03 8 130
     p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    c 4E8036
+    p CYPRESS 0.008 10 80
+    p COTTAGE 0.018 10 80
+    p CHURCH 0.0012 40 160
+    landmark RI_ALAVERDI 110 180
+    landmark RI_KAKHETI_HOUSE 20 60
+    once 3
+    landmark RI_KAKHETI_PRESS 10 22
+    once 3
 
 place SVANETI | SVANETI | GEORGIA | ALPINE | MESTIA
     local სვანეთი
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
-    drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
+    land 649A48 58903E 74A454
+    hills 58 30 20
+    drive 2 0.2 0.96 6
+    bends 0.65 0.6 0.6
+    verge 7A6E56
+    ranges 5A6674 F0F4FA 26
+    fields 0.3
+    p SPRUCE 0.14 14 170
+    p BIRCH 0.02 10 90
     p ROCK 0.04 4 70
+    p STONE_WALL 0.15 3 3 1 1
+    p HOUSE 0.016 12 90
+    p CHURCH 0.0008 40 150
+    landmark RI_SVAN_TOWER_HOUSE 35 110
+    once 4
+    landmark RI_SVAN_HOUSE 20 60
+    once 3
+    landmark RI_SVAN_HAY 10 30
+    once 4
+    landmark RI_SVAN_PIGS 9 20
+    once 2
 
 place ADJARA | ADJARA | GEORGIA | MORNING | KEDA
     local აჭარა
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    land 468A38 3C7C32 569640
+    hills 52 26 16
+    drive 2 0.2 0.95 5
+    bends 0.7 0.65 0.65
+    verge 7A6648
+    water 3A7A6A
+    cliffs left 45 120 jungle 2E6030 7A7A6A gap 0.35 falls 0.6
+    fields 0.35
+    p BROADLEAF 0.18 8 170
+    c 34682E
+    p SPRUCE 0.04 30 170
+    p FERN 0.06 2 25
+    p HOUSE 0.014 14 100
+    p MOSQUE 0.0015 30 120
+    landmark RI_ADJARA_BRIDGE 60 100
+    once 2
+    landmark RI_ADJARA_HOUSE 20 60
+    once 4
+    landmark RI_ADJARA_MOSQUE 35 90
+    once 2
+    landmark RI_ADJARA_TOBACCO 10 20
+    once 3
 
 place SHEKI | SHEKI | AZERBAIJAN | MORNING | SHEKI
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 6E9A42 648C3C 82A44C
+    hills 16 6 3
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
+    bends 0.4 0.35 0.3
+    verge 8A7456
+    ranges 3E6448 E4E8EE 18
     fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    p BROADLEAF 0.09 7 140
+    c 4A7C32
+    p POPLAR 0.025 8 120
+    p ROCK 0.03 3 50 0.5 0.9
+    p COTTAGE 0.018 10 80
+    p MOSQUE 0.0012 30 130
+    landmark RI_SHEKI_CARAVANSERAI 40 100
+    landmark RI_SHEKI_HOUSE 20 60
+    once 4
+    landmark RI_SHEKI_WALNUT_TREE 10 40
+    once 4
+    landmark RI_SHEKI_HALVA 9 14
+    once 3
 
 place SYUNIK | SYUNIK | ARMENIA | GOLDEN | TATEV
     local ՍՅՈՒՆԻՔ
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land 9A9246 8A843E 7A863C
+    hills 46 26 16
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
+    bends 0.65 0.6 0.55
+    verge 8A6E50
+    cliffs right 50 160 basalt 6A5E52 8A7A62 gap 0.35 falls 0.4
+    ranges 6A625A D0D2D6 12
+    fields 0.4
+    p OAK 0.07 8 160 0.6 1
+    c 667434
+    p SHRUB 0.08 2 60 0.4 0.8
+    c 7A7C44
     p ROCK 0.06 3 80
+    p COTTAGE 0.013 12 90
+    p CHURCH 0.0008 40 150
+    landmark RI_TATEV 100 180
+    landmark RI_SYUNIK_HOUSE 20 60
+    once 3
+    landmark RI_SYUNIK_HIVES 10 30
+    once 3
+    landmark RI_SYUNIK_APRICOTS 9 14
+    once 3

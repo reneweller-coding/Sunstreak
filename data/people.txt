@@ -1071,3 +1071,14 @@ outfit region:IRAQ/RAWANDUZ | everyday | 20 | m | shirt trousers | - | bag:0.05 
 outfit region:IRAQ/RAWANDUZ | everyday | 16 | f | longdress | headscarf:0.6 | bag:0.2 | top=5A3A6A,2A5A6A,8A2A3A,3A3A44,2A6A4A head=1E1E24,E8E4D8,6A3A4A
 outfit region:IRAQ/RAWANDUZ | traditional | 30 | m | jacket trousers sash | turban:0.45 | - | top=6A6048,5A5440,3A3A3E,7A6A50 bottom=6A6048,5A5440,3A3A3E accent=C8B890,B04030,8A8A70 head=2A2A30,E8E4D8,8A2A2A
 outfit region:IRAQ/RAWANDUZ | traditional | 25 | f | longdress vest | headscarf:0.5 | bag:0.1 | top=C83A6A,2A8AA8,7A3AA8,D89030,2A8A5A accent=1E1E3A,8A1A3A,D8B040 head=1E1E24,D8B040,E8E4D8
+
+# --- Regions J
+outfit region:IRAN/KURDISTAN | everyday | 20 | m | shirt trousers | - | bag:0.05 | top=E8E4D8,8AA0B8,3A3A42 bottom=5A5240,3A3A3E
+outfit region:IRAN/KURDISTAN | everyday | 18 | f | longdress vest | headscarf:0.9 | bag:0.1 | top=2A6A8A,8A2A4A,4A7A3A,6A3A7A accent=1E1E2A head=1E1E24,E8E4D8
+outfit region:IRAN/KURDISTAN | traditional | 40 | m | coat trousers sash | turban:0.6 | - | top=6A5038,7A6248,4A3C30 bottom=4A4438,2A2A2E accent=C8B890,8A8A70 head=2A2A30,3A2A20
+outfit region:IRAN/BAKHTIARI | everyday | 20 | m | shirt trousers | cap:0.1 | stick:0.2 | top=E8E4D8,6A7A8A,8A7A5A bottom=1E1E22,3A3A42
+outfit region:IRAN/BAKHTIARI | everyday | 20 | f | longdress vest | headscarf:1.0 | bundle:0.1 | top=7A1E3A,2A5A8A,3A6A3A,A83A5A accent=1A1A2A head=C8A030,1E1E24,E8E4D8
+outfit region:IRAN/BAKHTIARI | traditional | 40 | m | coat trousers | kufi:0.9 | stick:0.3 | top=DCD8CC,C8C4B8 bottom=1A1A1E,222228 head=1A1A1C
+outfit region:IRAN/HORMOZGAN | traditional | 65 | f | longdress shawl | headscarf:1.0 | basket:0.1 | top=2A6A8A,8A2A5A,3A7A5A,C86A2A accent=A8202A,1E1E24 head=C8305A,1E1E24,2A5A9A
+outfit region:IRAN/HORMOZGAN | traditional | 35 | m | robe | kufi:0.6 turban:0.2 | - | top=ECE8DC,C8D0D8,B8A888 head=E8E4D8
+outfit region:IRAN/GILAN | traditional | 20 | f | shirt longskirt vest sash | headscarf:1.0 | basket:0.2 | top=C83A4A,2A7AA8,E8A030 bottom=A82A3A,2A6A4A,C86A2A accent=1E1E2A,E8E4D8 head=E8E4D8,C83A5A
