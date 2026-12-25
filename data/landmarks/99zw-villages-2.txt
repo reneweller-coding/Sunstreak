@@ -1,0 +1,289 @@
+# Village houses of the regions that still had none of their own (package V-2: Africa, the Americas, Oceania). Each
+# stands on a village's plot: its front to the road (+x), centred, with something in front that belongs to the place.
+# Key colour A: walls, B: roofs (data/architecture.txt).
+
+# --- Africa ------------------------------------------------------------------
+
+shape V2_LOLWAPA
+    # Tswana: a round house under thatch in its swept courtyard, the low wall of the yard painted with a band.
+    box 0 0.03 0 4 0.03 4.4 B8845C
+    cyl -1.2 0 0 2.4 2.4 2.2 12 A
+    spire -1.2 2.0 0 3.1 2.5 14 B
+    box 1.2 0.95 0 0.02 0.95 0.45 4A2E1C
+    box 0.86 1.35 1.5 0.02 0.25 0.25 2A2018
+    mirror
+    box 3.6 0.4 2.6 0.18 0.4 1.6 A:0.9
+    mirror
+    box 3.6 0.82 2.6 0.22 0.04 1.62 E8DCC0
+    mirror
+    box 3.79 0.45 2.6 0.01 0.08 1.6 5A3A2A
+    mirror
+    box 1.8 0.35 4.2 1.8 0.35 0.18 A:0.9
+    cyl 2.6 0 -1.6 0.22 0.3 0.6 8 6A4A30
+    tube 2.6 0.5 -1.6 2.85 1.5 -1.5 0.06 4 8A6844
+    cyl 1.9 0 2.0 0.35 0.45 0.55 9 3A3430
+
+shape V2_YADE_HOUSE
+    # Northern Central African highlands: a house of sun-dried brick under a high roof of grass, a granary on stones
+    # and cassava drying on a mat before the door.
+    box 0 0.03 0 4.2 0.03 4.4 A8704C
+    box -0.8 1.1 0 1.9 1.1 3.2 A
+    hip -0.8 2.2 0 1.9 3.2 2.2 0.7 B
+    box 1.11 0.85 0 0.02 0.85 0.45 3A2618
+    box 1.11 1.3 -1.9 0.02 0.25 0.3 2A1C12
+    box 1.11 1.3 1.9 0.02 0.25 0.3 2A1C12
+    cyl 2.4 0.3 -3.2 0.75 0.95 1.2 9 A:0.85
+    spire 2.4 1.45 -3.2 1.2 1.1 10 B:0.85
+    box 2.4 0.15 -3.2 0.5 0.15 0.5 6A6058
+    box 3.0 0.06 1.7 0.9 0.02 1.3 B89A5A
+    repeat 5 0.3 0 0
+    box 2.4 0.11 1.7 0.09 0.03 1.1 EDE8D8
+
+shape V2_AFAR_DABOYTA
+    # Afar: the dome house of bent branches under palm mats, a ring of stones round the yard and water cans at the door.
+    box 0 0.02 0 3.6 0.02 4 A89478
+    dome 0 0 -0.6 2.6 1.9 A
+    dome 0 0 1.6 1.9 1.45 A:0.88
+    box 2.45 0.55 -0.6 0.14 0.55 0.45 3A2C1E
+    tube 0 1.92 -3.1 0 1.92 1.9 0.05 4 6A5438
+    ring 12 3.3
+    tbox 0 0 0 0.24 0.32 0 0.34 0 0.156 0.208 6A6258
+    repeat 3 0 0 0.45
+    box 3.0 0.24 1.4 0.14 0.24 0.17 D8B020
+    cyl 2.9 0 -2.4 0.28 0.34 0.6 8 5A3A26
+
+shape V2_SINAI_HOUSE
+    # South Sinai: a low house of stone and block under a flat roof, beside it the shade of palm fronds on poles with a
+    # rug and cushions, a water tank on the roof.
+    box 0 0.02 0 4 0.02 5 C0A886
+    box -0.8 1.35 -1.2 2.0 1.35 3.0 A
+    box -0.8 2.76 -1.2 2.1 0.08 3.1 A:0.85
+    box 1.22 1.0 -0.6 0.02 1.0 0.45 2A6A9A
+    box 1.22 1.55 -3.0 0.02 0.35 0.4 2A6A9A
+    box 1.22 1.55 0.8 0.02 0.35 0.4 2A6A9A
+    cyl -1.4 2.84 -2.6 0.55 0.55 0.9 9 3A3A3C
+    mirror
+    tube 1.0 0 3.6 1.0 2.1 3.6 0.07 4 7A5A3A
+    tube 2.9 0 2.4 2.9 2.0 2.4 0.07 4 7A5A3A
+    tube 2.9 0 4.6 2.9 2.0 4.6 0.07 4 7A5A3A
+    box 1.6 2.15 3.5 1.55 0.07 1.4 8A7A44
+    box 1.6 2.25 3.5 1.45 0.04 1.3 9A8A4C
+    box 1.8 0.06 3.5 0.9 0.04 0.9 8A2E28
+    mirror
+    box 1.8 0.2 4.2 0.8 0.12 0.18 B8483A
+
+shape V2_PISE_HOUSE
+    # Draa and Tafilalet: a flat-roofed house of rammed earth, a fence of palm ribs and the dome of the bread oven.
+    box 0 0.02 0 4 0.02 4.4 C09468
+    box -0.9 1.6 0 2.1 1.6 3.4 A
+    box -0.9 3.28 0 2.2 0.1 3.5 A:0.85
+    merlons 1.25 3.36 -3.4 1.25 3.36 3.4 0.16 A
+    box 1.22 1.05 -0.4 0.02 1.05 0.55 5A3A22
+    box 1.23 2.2 -0.4 0.02 0.12 0.75 E8DCC4
+    box 1.22 2.3 -2.3 0.02 0.3 0.28 3A2414
+    box 1.22 2.3 1.8 0.02 0.3 0.28 3A2414
+    dome 2.6 0 2.8 0.85 0.95 A:0.92
+    box 3.38 0.3 2.8 0.08 0.26 0.24 2A1A10
+    repeat 10 0 0 0.36
+    tube 3.5 0 -4.0 3.55 1.3 -4.0 0.035 3 8A7448
+    box 3.52 0.85 -2.4 0.04 0.03 1.7 7A6438
+
+shape V2_WINELANDS_COTTAGE
+    # The Cape's vineyard villages: a white cottage with a gable at each end, chimney, green door and shutters, a low
+    # white wall with a bench before it.
+    box 0 1.35 0 2.4 1.35 4.0 A
+    gable 0 2.7 0 2.4 4.0 1.6 0.15 B A
+    mirror
+    box 0 3.0 4.05 2.45 0.35 0.12 A
+    mirror
+    box 0 3.85 4.05 1.1 0.5 0.12 A
+    box -0.6 3.9 -3.2 0.35 0.7 0.3 A
+    box 2.42 1.0 0 0.02 1.0 0.48 2E5A40
+    casements 2.4 0.85 -3.5 0 1 2.6 1.3 2 1 0.8 1.0 F4F2EA lit 0.35 shutters 2E5A40
+    casements 2.4 0.85 0.9 0 1 2.6 1.3 2 1 0.8 1.0 F4F2EA lit 0.35 shutters 2E5A40
+    box 3.1 0.04 0 0.7 0.04 4.0 A06048
+    mirror
+    box 3.95 0.3 2.6 0.14 0.3 1.7 A
+    box 3.0 0.45 2.4 0.22 0.04 0.7 7A5A3A
+    mirror
+    box 3.0 0.22 2.95 0.18 0.22 0.05 7A5A3A
+    cyl 3.0 0 -2.6 0.38 0.38 0.55 9 7A4A2C
+    blob 3.0 0.75 -2.6 0.4 0.28 0.4 C83A50 0.6
+
+shape V2_MOKHOTLONG
+    # Lesotho's highlands: a round house of dressed stone under thatch, a stone kraal beside it and dung and brush
+    # stacked for the fire.
+    cyl 0 0 -1.4 2.5 2.45 2.2 12 A
+    cyl 0 0.7 -1.4 2.51 2.5 0.06 12 A:0.75
+    cyl 0 1.45 -1.4 2.49 2.48 0.06 12 A:0.75
+    spire 0 2.05 -1.4 3.05 2.5 14 B
+    cyl 0 4.3 -1.4 0.25 0.14 0.4 8 8A7A48
+    box 2.45 0.95 -1.4 0.06 0.95 0.48 3A5A78
+    box 1.95 1.4 0.1 0.03 0.28 0.26 2A2018
+    at 0 0 3.2
+    ring 14 1.9
+    tbox 0 0 0 0.42 0.45 0 0.66 0 0.273 0.2925 8A8478
+    at 0 0 0
+    box 3.1 0.3 -4.0 0.5 0.3 0.6 5A4A34
+    box 3.1 0.72 -4.0 0.4 0.14 0.5 6A563C
+
+shape V2_KZN_HOMESTEAD
+    # KwaZulu-Natal below the mountains: a round house with a painted ring and a thatched roof, a line of washing.
+    box 0 0.02 0 4 0.02 4.6 A88A60
+    cyl -0.4 0 -1.4 2.5 2.5 2.2 12 A
+    cyl -0.4 0 -1.4 2.52 2.52 0.6 12 A:0.6
+    spire -0.4 2.05 -1.4 3.2 2.3 14 B
+    box 2.08 0.95 -1.4 0.05 0.95 0.5 5A3420
+    box 1.55 1.4 0.1 0.03 0.28 0.28 2A2018
+    mirror
+    box -0.6 1.0 3.4 1.2 1.0 1.0 A:0.95
+    box -0.6 2.1 3.4 1.35 0.08 1.15 9AA0A4
+    box 0.62 0.8 3.4 0.02 0.8 0.35 3A6A8A
+    tube 3.4 0 -4.2 3.4 1.9 -4.2 0.05 4 6A5440
+    tube 3.4 0 -0.4 3.4 1.9 -0.4 0.05 4 6A5440
+    tube 3.4 1.85 -4.2 3.4 1.85 -0.4 0.012 3 3A3A3A
+    box 3.4 1.5 -3.4 0.02 0.34 0.32 C83A3A
+    box 3.4 1.55 -2.4 0.02 0.3 0.26 F4F2EA
+    box 3.4 1.45 -1.3 0.02 0.38 0.4 2A6AB0
+
+shape V2_VENDA_HOUSE
+    # Venda: a round house of clay under a deep thatch on veranda posts, bands painted on the wall, the curved low wall
+    # of the courtyard before it.
+    cyl 0 0 0 4.0 4.0 0.12 14 A:0.8
+    cyl -0.7 0.12 0 2.2 2.2 2.1 12 A
+    cyl -0.7 0.12 0 2.23 2.23 0.45 12 7A2E22
+    cyl -0.7 0.57 0 2.22 2.22 0.12 12 E8E0CC
+    cyl -0.7 0.69 0 2.215 2.215 0.12 12 3A3430
+    spire -0.7 2.05 0 3.7 2.6 16 B
+    box 1.5 1.05 0 0.05 0.93 0.45 5A3420
+    ring 6 3.2 30
+    tube 0 0 0 0 2.25 0 0.07 4 6A4A30
+    mirror
+    tube 3.9 0.4 1.1 3.2 0.4 2.8 0.22 5 A:0.9
+    mirror
+    tube 3.2 0.4 2.8 1.6 0.4 3.9 0.22 5 A:0.9
+    cyl 2.9 0.12 -1.8 0.3 0.22 0.5 9 9A4A2E
+
+shape V2_XHOSA_HOUSE
+    # The Transkei: a round house washed in a bright colour under thatch, maize stored in a crib before it.
+    box 0 0.02 0 3.6 0.02 4.6 9A7A52
+    cyl 0 0 -1.2 2.5 2.5 2.25 12 A
+    spire 0 2.1 -1.2 3.1 2.2 14 B
+    cyl 0 4.15 -1.2 0.28 0.16 0.35 8 8A7440
+    box 2.48 0.95 -1.2 0.04 0.95 0.48 F4F2EA
+    box 2.53 0.95 -1.2 0.02 0.85 0.4 6A3A26
+    box 1.95 1.4 0.35 0.03 0.3 0.28 2A2830
+    box 1.95 1.4 -2.75 0.03 0.3 0.28 2A2830
+    repeat 2 1.2 0 0
+    repeat 2 0 0 1.8
+    tube 1.8 0 2.4 1.8 1.6 2.4 0.07 4 6A5440
+    box 2.4 0.85 3.3 0.62 0.45 0.9 D8A830
+    box 2.4 1.34 3.3 0.74 0.05 1.04 7A6A4A
+    box 2.4 0.36 3.3 0.68 0.04 0.98 6A5440
+
+shape V2_SHAMBAA_HOUSE
+    # The Usambara: walls of red earth brick under iron sheets, shutters, beans drying on a mat and bananas behind.
+    box 0 0.03 0 4 0.03 4.6 9A5034
+    box -0.6 1.2 0 2.0 1.2 3.6 A
+    repeat 5 0 0.45 0
+    box 1.41 0.3 0 0.005 0.015 3.6 A:0.75
+    gable -0.6 2.4 0 2.0 3.6 1.2 0.45 B A
+    box 1.42 0.9 0 0.02 0.9 0.45 2E5A7A
+    box 1.43 1.35 -2.1 0.02 0.4 0.45 2E5A7A
+    box 1.43 1.35 2.1 0.02 0.4 0.45 2E5A7A
+    box 2.9 0.06 -1.8 0.8 0.02 1.2 C8B078
+    repeat 4 0.35 0 0
+    box 2.4 0.1 -1.8 0.12 0.02 1.05 8A3A30
+    tube -3.0 0 3.6 -2.9 2.2 3.7 0.14 6 6A7A3A
+    fronds -2.9 2.2 3.7 7 1.7 1.1 4A8A32
+
+shape V2_KIGA_HOUSE
+    # Kigezi: a house of mud plaster under iron sheets, a neat stack of firewood and yellow water cans at the wall.
+    box 0 0.03 0 3.8 0.03 4.6 8A6444
+    box -0.5 1.15 0 2.1 1.15 3.5 A
+    box -0.5 0.3 0 2.13 0.3 3.53 A:0.65
+    hip -0.5 2.3 0 2.1 3.5 1.5 0.45 B
+    box 1.62 0.95 -0.3 0.02 0.95 0.45 5A3A24
+    box 1.62 1.35 -2.2 0.02 0.36 0.45 3A4A3A
+    box 1.62 1.35 1.6 0.02 0.36 0.45 3A4A3A
+    repeat 3 0 0.24 0
+    tube 2.1 0.14 2.2 2.1 0.14 3.8 0.11 5 7A5436
+    repeat 2 0 0.24 0
+    tube 2.34 0.14 2.3 2.34 0.14 3.7 0.11 5 8A6440
+    repeat 3 0 0 0.42
+    box 2.05 0.24 -3.4 0.13 0.24 0.16 D8B020
+    cyl 2.9 0 0.9 0.32 0.4 0.3 9 8A7040
+
+shape V2_ANGOLA_COAST_HOUSE
+    # The coast south of Luanda: a house of cement block under sheets held down with stones, a painted door, a fishing net
+    # hung on its poles.
+    box 0 0.02 0 4 0.02 4.6 C8A878
+    box -0.6 1.25 0 2.0 1.25 3.3 A
+    quad 1.6 2.75 -3.5 1.6 2.75 3.5 -2.8 2.45 3.5 -2.8 2.45 -3.5 B
+    box -0.6 2.52 0 2.0 0.05 3.3 A:0.8
+    repeat 4 0 0 1.9
+    tbox -0.4 0 -2.9 0.2 0.22 -0.4 2.87 -2.9 0.13 0.143 8A8478
+    box 1.42 0.95 -0.4 0.02 0.95 0.45 2A7A8A
+    box 1.42 1.5 -2.1 0.02 0.38 0.45 2A7A8A
+    box 1.42 1.5 1.6 0.02 0.38 0.45 2A7A8A
+    mirror
+    tube 3.0 0 4.0 3.0 1.9 4.0 0.06 4 6A5440
+    tube 3.0 1.85 -4.0 3.0 1.85 4.0 0.025 3 5A4A38
+    repeat 6 0 0 0.5
+    tube 3.0 1.82 0.8 3.05 0.5 1.1 0.015 3 5A6A60
+    quad 3.01 1.75 0.8 3.01 1.75 3.7 3.06 0.9 3.5 3.06 1.0 1.0 4A6A64
+
+shape V2_CHIKKA_HOUSE
+    # The Ethiopian highlands: a long house of mud and straw on a stone footing under iron sheets, a fence of eucalyptus
+    # poles and the cone of the straw stack.
+    box -0.6 0.3 0 2.1 0.3 3.4 8A8072
+    box -0.6 1.55 0 2.0 0.95 3.3 A
+    gable -0.6 2.5 0 2.0 3.3 1.1 0.35 9AA0A4 A
+    box 1.42 1.35 0 0.02 0.8 0.5 3A6A8A
+    box 1.42 1.65 -2.1 0.02 0.3 0.35 3A6A8A
+    box 1.42 1.65 2.1 0.02 0.3 0.35 3A6A8A
+    cyl 2.4 0 -3.3 0.85 0.7 1.0 9 B89848
+    spire 2.4 0.95 -3.3 0.95 1.4 9 C8A850
+    repeat 13 0 0 0.3
+    tube 3.4 0 0.6 3.45 1.4 0.6 0.04 3 8A7A60
+    box 3.45 1.0 2.4 0.04 0.03 1.9 7A6A50
+
+shape V2_GABON_HOUSE
+    # The Ogooué: a house of sawn planks on a low footing under iron sheets, its porch to the road, a smoking rack of fish.
+    box 0 0.02 0 4.3 0.02 4.2 9A6A48
+    box -0.7 0.2 0 2.0 0.2 3.6 7A6A58
+    box -0.7 1.6 0 1.9 1.2 3.5 A
+    repeat 6 0 0 1.35
+    box 1.21 1.6 -3.4 0.012 1.2 0.035 A:0.65
+    gable -0.7 2.8 0 1.9 3.5 1.2 0.4 B A
+    quad 1.2 2.78 -3.6 1.2 2.78 3.6 3.0 2.3 3.6 3.0 2.3 -3.6 B:0.85
+    repeat 3 0 0 3.4
+    tube 2.85 0 -3.4 2.85 2.34 -3.4 0.07 4 6A5440
+    box 1.22 1.35 0.2 0.02 0.95 0.45 3A2A1C
+    box 1.22 1.75 -2.1 0.02 0.4 0.45 2A2A26
+    box 1.22 1.75 2.2 0.02 0.4 0.45 2A2A26
+    repeat 2 0.8 0 0
+    repeat 2 0 0 1.2
+    tube 3.3 0 -3.0 3.3 1.0 -3.0 0.05 4 5A4434
+    box 3.7 1.02 -2.4 0.5 0.03 0.7 5A4434
+    repeat 4 0.27 0 0
+    box 3.3 1.09 -2.4 0.07 0.03 0.45 8A6A3A
+
+shape V2_ENKAJI
+    # Maasai: the low rounded house plastered with earth and dung, the thorn fence of the yard behind and beside it.
+    box 0 0.02 0 4.2 0.02 4.6 A8804C
+    box 0 0.65 -0.4 1.5 0.65 2.4 A
+    tube -0.9 1.2 -2.7 -0.9 1.2 1.9 0.6 8 A
+    tube 0.9 1.2 -2.7 0.9 1.2 1.9 0.6 8 A
+    box 0 1.66 -0.4 0.9 0.2 2.3 A:0.92
+    box 1.2 0.6 2.3 0.5 0.6 0.45 A:0.95
+    box 1.72 0.55 2.3 0.02 0.55 0.28 2A1C10
+    box 1.52 0.95 -0.8 0.02 0.14 0.16 2A1C10
+    repeat 7 1.15 0 0
+    spire -3.6 0 -4.2 0.7 0.95 6 7A6444
+    repeat 8 0 0 1.1
+    spire -3.6 0 -3.4 0.75 1 6 8A7450
+    repeat 7 1.15 0 0
+    spire -3.6 0 4.6 0.7 0.9 6 7A6444
+    cyl 2.4 0 -2.2 0.24 0.3 0.55 8 6A3A22
+    box 2.4 0.22 -1.4 0.13 0.22 0.15 D8B020
