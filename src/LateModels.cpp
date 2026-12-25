@@ -14,6 +14,7 @@
 #include "Clubs.h"
 #include "Crash.h"
 #include "Data.h"
+#include "Customs.h"
 #include "Drives.h"
 #include "Riders.h"
 #include "Traffic.h"
@@ -442,6 +443,21 @@ std::vector<int> Models::trafficSlots( BiomeE place ) const
             for ( const SignaturePick &p : mix )
                 if ( const size_t i = static_cast<size_t>( p.m_signature ); i < m_signatureModel.size() )
                     out.insert( out.end(), m_signatureModel[i].begin(), m_signatureModel[i].end() );
+        // What comes only at its time: winter service, school runs, a wedding's vehicles.
+        for ( const int s : timedShapes( at ) )
+            if ( const size_t i = static_cast<size_t>( s ); i < m_signatureModel.size() )
+                out.insert( out.end(), m_signatureModel[i].begin(), m_signatureModel[i].end() );
+    }
+    if ( const WeddingLine *wedding = weddingAt( drivePlace( def, place, false ).m_is ) )
+    {
+        const auto &signatures = signatureShapes();
+        for ( size_t i = 0; i < signatures.size() && i < m_signatureModel.size(); ++i )
+        {
+            const std::string &name = dataShapes()[static_cast<size_t>( signatures[i].m_shape )].m_name;
+            if ( name == wedding->m_lead ||
+                 std::find( wedding->m_follow.begin(), wedding->m_follow.end(), name ) != wedding->m_follow.end() )
+                out.insert( out.end(), m_signatureModel[i].begin(), m_signatureModel[i].end() );
+        }
     }
     if ( const EverydayMix *mix = everydayMix( everydayData(), def.m_is ) )
     {

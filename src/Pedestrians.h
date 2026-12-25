@@ -15,6 +15,7 @@
 #pragma once
 
 #include "Car.h"
+#include "Customs.h"
 #include "People.h"
 #include "Rng.h"
 #include "Track.h"
@@ -111,6 +112,7 @@ struct PedestrianWorld
     float m_winter = 0.0f;   ///< 0..1 winter's cold (coats, hats)
     bool  m_storm = false;   ///< a thunderstorm, a monsoon: nobody is out
     bool  m_sand = false;    ///< a sandstorm: nobody is out
+    Moment m_moment;         ///< the day and the hour: at school time pupils are about
 };
 
 /** @brief What happened between the car and the people this step. */
@@ -233,6 +235,19 @@ public:
     int                 m_spawned = 0;   ///< how many have come into being (a test counts them)
 
 private:
+    /**
+     * @brief Two or three pupils on their way, in their school's clothes, satchels on their backs. They stay on the
+     *        pavement: children never set foot on a street.
+     * @param[in] track   the road
+     * @param[in] s       where
+     * @param[in] side    which pavement
+     * @param[in] seed    their number
+     * @param[in] school  what they wear
+     * @param[in] world   the day and the weather
+     */
+    void addPupils( const Track &track, double s, int side, uint64_t seed, const SchoolLine &school,
+                    const PedestrianWorld &world );
+
     /**
      * @brief Whether the car is a danger to someone standing on the road at a distance.
      * @param[in] car  the car

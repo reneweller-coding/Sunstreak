@@ -23,6 +23,7 @@
 #include "FieldWork.h"
 #include "FarmPlace.h"
 #include "Data.h"
+#include "Customs.h"
 #include "Drives.h"
 #include "Fields.h"
 #include "Everyday.h"
@@ -3247,6 +3248,162 @@ int main( int argc, char **argv )
                          most, without.c_str() );
             check( apart && lorries >= 24 && least >= 500 && most <= 3200, "the lorries are lorries and stay cheap" );
             check( everyFleet, "every country has at least three lorries" );
+        }
+        {   // What comes only at its time (data/customs.txt, "on", "from", "winter", "term").
+            DrivesRule r;
+            check( parseDrives( "5 on SAT,SUN from 7 to 9 term", r ) && r.m_when.m_days != 0 && r.m_when.m_from == 7 &&
+                       r.m_when.m_term && !parseDrives( "3 on FOO", r ) && !parseDrives( "3 from 7", r ),
+                   "the words of time read in a drives line" );
+            Moment morning{ true, 1, 8.0f, 100.0f / 365.0f, 50.0f, false }, saturday = morning;
+            saturday.m_day = 5;
+            Moment holiday = morning;
+            holiday.m_date = 210.0f / 365.0f;
+            check( schoolTime( morning ) && !schoolTime( saturday ) && !schoolTime( holiday ) && !schoolTime( Moment{} ),
+                   "school time: a school day, in term, when the calendar runs" );
+
+            int           weddings = 0;
+            std::set<int> timed;
+            bool          untouched = true;
+            const auto   &driving = signatureShapes();
+            for ( int c = 0; c < countryTableSize(); ++c )
+            {
+                DrivePlace place;
+                place.m_is = countryPlace( countryAt( c ).m_name );
+                place.m_town = true;
+                weddings += weddingAt( place.m_is ) ? 1 : 0;
+                for ( const int i : timedShapes( place ) ) timed.insert( i );
+                for ( const SignaturePick &p : signatureMix( place ) )
+                {
+                    const auto &rules = driving[static_cast<size_t>( p.m_signature )].m_rules;
+                    untouched = untouched && std::any_of( rules.begin(), rules.end(), []( const DrivesRule &x )
+                                                          { return !x.m_convoy && !x.m_when.any(); } );
+                }
+            }
+            bool named = true;
+            for ( const WeddingLine &w : customs().m_weddings )
+            {
+                named = named && landmarkByName( w.m_lead ) >= 0;
+                for ( const std::string &n : w.m_follow ) named = named && ( n == "car" || landmarkByName( n ) >= 0 );
+            }
+            for ( const MarketLine &m : customs().m_markets )
+            {
+                named = named && landmarkByName( m.m_buyers ) >= 0;
+                for ( const std::string &n : m.m_stalls ) named = named && landmarkByName( n ) >= 0;
+            }
+            for ( const SchoolLine &l : customs().m_schools )
+                named = named && ( l.m_guard.empty() || landmarkByName( l.m_guard ) >= 0 );
+            std::printf( "      weddings in %d countries, %zu market lines, %zu shapes drive at their time\n", weddings,
+                         customs().m_markets.size(), timed.size() );
+            check( customsErrors() == 0 && named && weddings >= 25 && customs().m_markets.size() >= 40 && timed.size() >= 16,
+                   "data/customs.txt reads, and every shape it names is there" );
+            check( untouched, "the everyday traffic holds nothing that comes only at its time" );
+
+            // A wedding's convoy keeps to its lane, and whoever passes it whole is wished well.
+            int turkey = -1;
+            for ( int i = 0; i < biomeCount() && turkey < 0; ++i )
+                if ( const BiomeDef &d = biomeDef( static_cast<BiomeE>( i ) );
+                     d.m_country && std::string_view( d.m_country ) == "TURKEY" && d.m_park == ParkE::NONE )
+                    turkey = i;
+            Models models;   // no meshes: the built-in vehicles by their numbers, the others behind them
+            models.m_traffic.resize( dataShapes().size() + 2 );
+            models.layoutTraffic();
+            TrackParams p;
+            p.m_biome = turkey;
+            Track road( 11, p );
+            road.generateTo( 9000.0 );
+            PlayerCar me;
+            me.reset( carSpec( 0 ), StartLine, 0.0f, road );
+            me.m_speed = 11.0f;
+            Traffic traffic;
+            traffic.reset( 3, me.m_s );
+            traffic.m_calendar.m_on = true;
+            traffic.m_calendar.m_forcedDay = 5;
+            traffic.m_calendar.m_forcedHour = 13.0f;
+            traffic.m_calendar.m_weddingNow = true;
+            std::vector<int> lanes;
+            bool             kept = true;
+            int              wishes = 0;
+            for ( int k = 0; k < 60 * 30; ++k )
+            {
+                TrafficEvents ev;
+                traffic.update( 1.0f / 60.0f, road, me, models, ev );
+                me.m_s += 11.0 / 60.0;
+                std::vector<int> now;
+                for ( const TrafficCar &c : traffic.m_cars )
+                    if ( c.m_convoy ) now.push_back( c.m_lane );
+                if ( lanes.empty() ) lanes = now;
+                for ( const int l : now ) kept = kept && !lanes.empty() && l == lanes.front();
+                wishes += ev.m_goodWishes;
+            }
+            const size_t convoy = lanes.size();
+            double       front = 0.0;
+            for ( const TrafficCar &c : traffic.m_cars )
+                if ( c.m_convoy ) front = std::max( front, c.m_s );
+            me.m_s = front + 30.0;
+            for ( int k = 0; k < 2; ++k )
+            {
+                TrafficEvents ev;
+                traffic.update( 1.0f / 60.0f, road, me, models, ev );
+                wishes += ev.m_goodWishes;
+            }
+            std::printf( "      a convoy of %zu, %d good wishes\n", convoy, wishes );
+            check( turkey >= 0 && convoy >= 3 && kept && wishes == 1, "a wedding convoy keeps its lane and is passed with good wishes" );
+
+            // A village's market on its day, none when the calendar is off.
+            int stalls = 0, off = 0;
+            for ( int day = 0; day < 7; ++day )
+                for ( long j = 40; j < static_cast<long>( 8000.0 / SegmentLength ); ++j )
+                {
+                    Calendar c;
+                    c.m_on = true;
+                    c.m_forcedDay = day;
+                    c.m_forcedHour = 10.0f;
+                    stalls += marketSpot( road, c, countryPlace( "TURKEY" ), j ).m_stall ? 1 : 0;
+                    c.m_on = false;
+                    off += marketSpot( road, c, countryPlace( "TURKEY" ), j ).m_line ? 1 : 0;
+                }
+            std::printf( "      %d market stall spots over a week on 8 km\n", stalls );
+            check( stalls > 0 && off == 0, "villages hold their markets on their days only" );
+
+            // Pupils at school time: on the pavement and nowhere else.
+            std::vector<Walkway> ways;
+            std::vector<Zebra>   zebras;
+            for ( long j = 0; j < 1000; ++j )
+                for ( int side : { -1, 1 } )
+                {
+                    Walkway w;
+                    w.m_seg = j;
+                    w.m_side = static_cast<int8_t>( side );
+                    w.m_kind = WalkwayE::PAVEMENT;
+                    w.m_x0 = w.m_x1 = static_cast<float>( side ) * road.segment( j ).m_halfWidth;
+                    w.m_width = 3.0f;
+                    w.m_lift0 = w.m_lift1 = 0.15f;
+                    w.m_busy = 200;
+                    ways.push_back( w );
+                }
+            Pedestrians ped;
+            ped.reset( 5, 500.0 );
+            ped.m_ways.add( 0, ways, zebras );
+            PedestrianWorld school;
+            school.m_moment = morning;
+            me.reset( carSpec( 0 ), 500.0, 0.0f, road );
+            me.m_speed = 20.0f;
+            int pupils = 0, astray = 0;
+            for ( int k = 0; k < 30 * 100; ++k )
+            {
+                PedestrianEvents ev;
+                me.m_s += 20.0 / 30.0;
+                ped.update( 1.0f / 30.0f, road, me, PedestriansE::ON, school, ev );
+                for ( const Walker &w : ped.m_walkers )
+                    if ( w.m_look.m_child && w.m_look.m_carry == CarryE::BACKPACK )
+                    {
+                        ++pupils;
+                        const float half = road.segment( static_cast<long>( w.m_s / SegmentLength ) ).m_halfWidth;
+                        astray += std::abs( w.m_x ) < half - 0.05f ? 1 : 0;
+                    }
+            }
+            std::printf( "      %d sightings of pupils, %d of them on the road\n", pupils, astray );
+            check( pupils > 0 && astray == 0, "pupils walk on the pavement, never on the road" );
         }
         {   // The everyday cars of the regions (data/traffic.txt).
             const EverydayData &data = everydayData();

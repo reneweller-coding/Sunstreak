@@ -1496,6 +1496,7 @@ struct Home
     bool    m_pastel = false;     ///< colour A changes per object
     bool m_stand = false;    ///< a roadside stand: the car crashes into it, its chance is its region's own (no budget)
     uint8_t m_seasons = 0;   ///< PropRule::m_seasons
+    When    m_when;          ///< "on", "from", "term": only at its time (no budget, it takes nothing from the others)
     bool    m_climb = false;   ///< PropRule::m_climb
     bool    m_shore = false;   ///< PropRule::m_shore
     bool    m_free = false;    ///< PropRule::m_free
@@ -1613,8 +1614,22 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
                 h.m_scaleMin = std::strtof( n[3].c_str(), nullptr );
                 h.m_scaleMax = std::strtof( n[4].c_str(), nullptr );
             }
-            for ( const std::string &tag : p.size() > 2 ? splitLine( p[2], ' ' ) : std::vector<std::string>{} )
+            const std::vector<std::string> tags = p.size() > 2 ? splitLine( p[2], ' ' ) : std::vector<std::string>{};
+            for ( size_t t = 0; t < tags.size(); ++t )
             {
+                const std::string &tag = tags[t];
+                // ("winter" here is the season, as it has always been.)
+                if ( tag != "winter" )
+                    if ( const int read = readWhen( tags, t, h.m_when ); read != 0 )
+                    {
+                        if ( read < 0 )
+                        {
+                            ++g_errors;
+                            TraceLog( LOG_WARNING, "SUNSTREAK: %s: a wrong time in \"%s\"", shapes[s].m_name.c_str(),
+                                      line.c_str() );
+                        }
+                        continue;
+                    }
                 std::string upper = tag;
                 std::transform( upper.begin(), upper.end(), upper.begin(),
                                 []( unsigned char c ) { return static_cast<char>( std::toupper( c ) ); } );
@@ -1742,7 +1757,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
                                             ( key.rfind( "fleet:", 0 ) != 0 && key.find( ':' ) != std::string::npos );
                     mine.push_back( &h );
                     if ( particular ) own = mine.size();
-                    ( particular ? ownSum : sharedSum ) += h.m_stand ? 0.0f : h.m_chance;
+                    ( particular ? ownSum : sharedSum ) += h.m_stand || h.m_when.any() ? 0.0f : h.m_chance;
                 }
         }
         // What is a place's own comes first; its country's shapes share what is left. A town shows its own often.
@@ -1751,13 +1766,19 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
         if ( builtUp( d ) && ownSum > 0.0f ) kOwn = std::min( TownOwn / ownSum, 2.5f );
         const float left = std::max( HomeBudget - ownSum * kOwn, HomeShared );
         const float kShared = sharedSum > left ? left / sharedSum : 1.0f;
-        for ( size_t n = 0; n < mine.size(); ++n )
+        // (What comes only at its time stands last: the others keep their places in the list, and with them their spots.)
+        std::vector<size_t> order;
+        for ( const bool timed : { false, true } )
+            for ( size_t n = 0; n < mine.size(); ++n )
+                if ( mine[n]->m_when.any() == timed ) order.push_back( n );
+        for ( const size_t n : order )
         {
             const Home *h = mine[n];
             const float k = n < own ? kOwn : kShared;
             PropRule r{};
             r.m_kind = PropKindE::LANDMARK;
-            r.m_chance = h->m_stand ? h->m_chance : h->m_chance * k;
+            r.m_chance = h->m_stand || h->m_when.any() ? h->m_chance : h->m_chance * k;
+            r.m_when = h->m_when;
             r.m_nearest = h->m_nearest;
             r.m_farthest = h->m_farthest;
             r.m_scaleMin = h->m_scaleMin;
@@ -1771,7 +1792,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
             r.m_free = h->m_free;
             r.m_away = h->m_away;
             r.m_coast = h->m_coast > 0;
-            r.m_own = n < own && builtUp( d ) && !h->m_stand && !h->m_water && !h->m_shore && !h->m_climb && h->m_coast <= 0;
+            r.m_own = n < own && builtUp( d ) && !h->m_stand && !h->m_when.any() && !h->m_water && !h->m_shore && !h->m_climb && h->m_coast <= 0;
             r.m_variant = static_cast<int16_t>( h->m_variant );
             d.m_props.push_back( r );
             strewn[static_cast<size_t>( h->m_variant - compiledLandmarks() )] = true;
