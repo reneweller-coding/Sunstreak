@@ -481,12 +481,14 @@ ModelSheet buildModelSheet( const std::string &name )
         return layout( items, 6, 2.5f, 2.6f );
     }
     if ( name == "bikes" )
-    {   // The seven motorcycles: alone as the player's, put together from their pieces; ridden near, from the side and
+    {   // The motorcycles: alone as the player's, put together from their pieces; ridden near, from the side and
         // from behind; and from afar.
         const std::pair<TwoE, FleetE> bikes[] = {
             { TwoE::CHOPPER, FleetE::NORTH_AMERICA }, { TwoE::ENDURO, FleetE::EUROPE }, { TwoE::NAKED, FleetE::EUROPE },
             { TwoE::SPORT, FleetE::EAST_ASIA },       { TwoE::ADVENTURE, FleetE::EUROPE },
-            { TwoE::SUPERMOTO, FleetE::EUROPE },      { TwoE::LIGHT, FleetE::LATIN } };
+            { TwoE::SUPERMOTO, FleetE::EUROPE },      { TwoE::LIGHT, FleetE::LATIN },
+            { TwoE::LONGFORK, FleetE::NORTH_AMERICA }, { TwoE::BOBBER, FleetE::EUROPE },
+            { TwoE::BAGGER, FleetE::NORTH_AMERICA } };
         for ( int row = 0; row < 4; ++row )
             for ( const auto &[kind, fleet] : bikes )
             {
@@ -507,7 +509,20 @@ ModelSheet buildModelSheet( const std::string &name )
                                    },
                                    row == 2 ? PI + 0.35f : row == 1 ? PI * 0.5f : 0.75f } );
             }
-        return layout( items, 7, 2.5f, 3.0f );
+        return layout( items, 10, 2.5f, 3.0f );
+    }
+    if ( name == "choppers" )
+    {   // The four V-twins of the long road, close up: from the side, from behind, from ahead and ridden.
+        const TwoE kinds[] = { TwoE::CHOPPER, TwoE::LONGFORK, TwoE::BOBBER, TwoE::BAGGER };
+        const float turns[] = { PI * 0.5f, PI + 0.35f, 0.6f, PI * 0.75f };
+        for ( int row = 0; row < 4; ++row )
+            for ( int k = 0; k < 4; ++k )
+            {
+                const Ride ride = makeRide( kinds[k], FleetE::NORTH_AMERICA, k == 0 ? 1 : k );
+                items.push_back( { [ride, row]( MeshBuilder &mb ) { buildRide( mb, ride, CarDetailE::PLAYER, row == 3 ); },
+                                   turns[row] } );
+            }
+        return layout( items, 4, 2.7f, 2.6f );
     }
     // Data shapes beside the road, shrunk to their places: roadside1..N (vehicles of the new words), boats1..N, trains.
     if ( name.rfind( "roadside", 0 ) == 0 || name.rfind( "boats", 0 ) == 0 || name == "trains" )
