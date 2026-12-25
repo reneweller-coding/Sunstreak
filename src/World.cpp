@@ -2429,7 +2429,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         if ( potholeAt( track, j, holeX, holeR ) )
         {
             // A broken edge of lighter gravel round a darker bottom, both with an uneven outline.
-            const Vector3 middle = along( 0.5f, holeX, 0.012f ), deep = along( 0.5f, holeX, 0.018f );
+            const Vector3 pit = along( 0.5f, holeX, 0.012f ), deep = along( 0.5f, holeX, 0.018f );
             auto          rim = [&]( int k, float share, float h )
             {
                 const float a = Tau * static_cast<float>( k % 10 ) / 10.0f;
@@ -2439,7 +2439,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             };
             for ( int k = 0; k < 10; k += 2 )
             {
-                ground.quad( middle, rim( k, 1.0f, 0.012f ), rim( k + 1, 1.0f, 0.012f ), rim( k + 2, 1.0f, 0.012f ),
+                ground.quad( pit, rim( k, 1.0f, 0.012f ), rim( k + 1, 1.0f, 0.012f ), rim( k + 2, 1.0f, 0.012f ),
                              scaleColor( roadCol, 0.74f ) );
                 ground.quad( deep, rim( k, 0.72f, 0.018f ), rim( k + 1, 0.72f, 0.018f ), rim( k + 2, 0.72f, 0.018f ),
                              scaleColor( roadCol, 0.52f ) );
@@ -2449,15 +2449,15 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         {
             // White between the lanes, red along the outer edge, amber along the centre side (and down a yellow middle).
             const Color white = { 236, 236, 230, 255 }, red = { 220, 40, 30, 255 }, amber = { 240, 160, 30, 255 };
-            const float outer = land.m_left ? -1.0f : 1.0f;
+            const float rimSide = land.m_left ? -1.0f : 1.0f;
             auto        stud = [&]( float l, Color col )
             {
                 ground.quad( along( 0.0f, l - 0.07f, 0.02f ), along( 0.0f, l + 0.07f, 0.02f ),
                              along( 0.03f, l + 0.07f, 0.02f ), along( 0.03f, l - 0.07f, 0.02f ), col,
                              Mat{ 0.7f, 0.5f } );
             };
-            stud( outer * ( A.m_hw - 0.35f ), red );
-            stud( -outer * ( A.m_hw - 0.35f ), parting ? red : amber );
+            stud( rimSide * ( A.m_hw - 0.35f ), red );
+            stud( -rimSide * ( A.m_hw - 0.35f ), parting ? red : amber );
             if ( parting )
                 for ( float side : { -1.0f, 1.0f } )
                 {
@@ -3150,16 +3150,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const Cross &P = before ? B : A;
                     for ( int k = 0; k < n; ++k ) props.tube( arc( P, k ), arc( P, k + 1 ), 0.9f, 5, concrete );
                     const float top = SeaDipDepth + 1.5f, wide = radius + 7.0f;
-                    auto        outer = [&]( int k )
+                    auto        outerArc = [&]( int k )
                     {
                         const float th = Tau * 0.5f * static_cast<float>( k ) / static_cast<float>( n );
                         return at( P, -std::cos( th ) * wide, 0.2f + std::sin( th ) * top );
                     };
                     for ( int k = 0; k < n; ++k )
                     {
-                        props.quad( arc( P, k ), outer( k ), outer( k + 1 ), arc( P, k + 1 ),
+                        props.quad( arc( P, k ), outerArc( k ), outerArc( k + 1 ), arc( P, k + 1 ),
                                     scaleColor( concrete, 0.9f ) );
-                        props.quad( arc( P, k + 1 ), outer( k + 1 ), outer( k ), arc( P, k ),
+                        props.quad( arc( P, k + 1 ), outerArc( k + 1 ), outerArc( k ), arc( P, k ),
                                     scaleColor( concrete, 0.9f ) );
                     }
                 }
@@ -4377,10 +4377,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                             leaf = lerpColor( leaf, Color{ 132, 196, 96, 255 }, 0.3f * A.m_season.m_spring );
                         }
                         const Color top = lerpColor( scaleColor( leaf, 1.1f ), Snow, 0.6f * white );
-                        const float middle = high ? 0.78f : 0.56f;
+                        const float crownAt = high ? 0.78f : 0.56f;
                         const float radius = tall * ( high ? 0.27f : 0.32f ) * spread;
                         // A round crown: two rings of corners, a low cap above and below (the front rows a corner more).
-                        crown( Vector3{ foot.x, foot.y + tall * middle, foot.z }, radius, tall * ( high ? 0.2f : 0.4f ),
+                        crown( Vector3{ foot.x, foot.y + tall * crownAt, foot.z }, radius, tall * ( high ? 0.2f : 0.4f ),
                                tall * ( high ? 0.1f : 0.28f ), top, scaleColor( leaf, 0.74f ), h2 * Tau, row < 1 ? 6 : row < 2 ? 5 : 3 );
                     }
                     // The light runs round the crowns, for no triangle more, and they are leaves.
