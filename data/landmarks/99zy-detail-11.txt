@@ -2,7 +2,7 @@
 # pavement or behind it, front (+x) to the road; sources in work/colour/research/detail-11.md.
 
 shape DT_MUSCAT_INCENSE_BURNER
-    home place:MUSCAT | 0.036 0.5 3 | town
+    home place:MUSCAT | 0.065 0.8 1.7 | town
     # A frankincense burner as a street ornament: a white stepped plinth, the painted clay burner with its square waisted cup, the coals glowing.
     box 0 0.15 0 0.5 0.15 0.5 F0EEE6
     box 0 0.38 0 0.36 0.08 0.36 E4E0D4
@@ -19,7 +19,7 @@ shape DT_MUSCAT_INCENSE_BURNER
     tube 0 1.55 0 0.05 2 0.08 0.03 4 D8D8DA
 
 shape DT_RAMALLAH_CORN_CART
-    home place:RAMALLAH | 0.026 0.5 3 | town
+    home place:RAMALLAH | 0.047 0.8 1.7 | town
     # A sweet corn cart: a bright box on two wheels, the steel steamer with its lid, ears of corn laid out under a red and white parasol.
     box 0 0.75 0 0.42 0.22 0.75 2E7A4A
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -39,7 +39,7 @@ shape DT_RAMALLAH_CORN_CART
     cyl -0.2 2.09 0.05 0.842 0.842 0.07 8 F2EEE4
 
 shape DT_DOHA_PORTER_BARROWS
-    home place:DOHA | 0.033 0.5 3 1.2 1.2 | town
+    home place:DOHA | 0.06 0.8 1.7 1.2 1.2 | town
     # The porters' barrows of the old market: two wooden wheelbarrows, one heaped with sacks and a bale, one tipped against it.
     box 0 0.55 -0.55 0.36 0.06 0.55 9A6A3A
     box 0.36 0.68 -0.55 0.03 0.09 0.55 7A5230
@@ -60,7 +60,7 @@ shape DT_DOHA_PORTER_BARROWS
     tube -0.3 0.1 0.85 -0.3 0 1.3 0.028 4 7A5230
 
 shape DT_RIYADH_DALLAH
-    home place:RIYADH | 0.038 0.5 3 | town
+    home place:RIYADH | 0.068 0.8 1.7 | town
     # A great brass coffee pot on a stone base, the long beaked spout and the tall lid of the Najdi dallah, cups at its foot.
     box 0 0.18 0 0.48 0.18 0.48 C8A880
     cyl 0 0.36 0 0.24 0.32 0.16 10 B8862A shiny
@@ -77,7 +77,7 @@ shape DT_RIYADH_DALLAH
     cyl 0.38 0.36 -0.2 0.045 0.07 0.11 6 F4F0E6
 
 shape DT_JEDDAH_BALILA_CART
-    home place:JEDDAH | 0.04 0.5 3 | town
+    home place:JEDDAH | 0.072 0.8 1.7 | town
     # A balila cart of the old town: a carved green and wood box, the big pot of chickpeas, jars of pickles and two hanging lanterns.
     box 0 0.75 0 0.42 0.22 0.75 7A5230
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -107,7 +107,7 @@ shape DT_JEDDAH_BALILA_CART
     box 0.43 0.75 0 0.006 0.12 0.3 E8C860
 
 shape DT_KHARTOUM_TEA_PLACE
-    home place:KHARTOUM | 0.032 0.5 3 1.25 1.25 | town
+    home place:KHARTOUM | 0.057 0.8 1.7 1.25 1.25 | town
     # A tea seller's place: her low table with glasses and jars over a tin of sugar, a kettle on the brazier, and the low woven stools around.
     box 0 0.55 0 0.3 0.035 0.42 2A5AA0
     tube -0.25 0 -0.37 -0.25 0.55 -0.37 0.025 3 4A3A2A
@@ -133,7 +133,7 @@ shape DT_KHARTOUM_TEA_PLACE
     cyl 0.5 0.26 -0.35 0.19 0.19 0.08 8 E8A82A
 
 shape DT_DAMASCUS_TAMARIND_STAND
-    home place:DAMASCUS | 0.027 0.5 3 | town
+    home place:DAMASCUS | 0.048 0.8 1.7 | town
     # A juice seller's stand: the tall chased brass urn with its long spout, red and brown glasses, a cloth of stripes.
     box 0 0.85 0 0.34 0.035 0.5 6A2A24
     tube -0.29 0 -0.45 -0.29 0.85 -0.45 0.025 3 4A3A2A
@@ -157,7 +157,7 @@ shape DT_DAMASCUS_TAMARIND_STAND
     cyl -0.3 2.14 0.35 0.792 0.792 0.07 8 E8C860
 
 shape DT_ALEPPO_SOAP_TOWER
-    home place:ALEPPO | 0.027 0.5 3 | town
+    home place:ALEPPO | 0.048 0.8 1.7 | town
     # Cakes of laurel soap stacked to dry and sell, a stepped green-gold pyramid on a low stone bench, one cake cut to show its green heart.
     box 0 0.35 0 0.34 0.35 0.68 D0C4A8
     box 0 0.71 0 0.38 0.02 0.72 8A6A44
@@ -181,7 +181,7 @@ shape DT_ALEPPO_SOAP_TOWER
     text 0.352 0.42 0 0.11 F2EEE4 SOAP
 
 shape DT_SIDI_BOU_SAID_BAMBALOUNI_STALL
-    home place:SIDI_BOU_SAID | 0.032 0.5 3 | town
+    home place:SIDI_BOU_SAID | 0.057 0.8 1.7 | town
     # The fried ring doughnut stall of the village: a white counter with blue doors, the wide pan of oil, golden rings hung in a row.
     box 0 0.5 0 0.4 0.5 0.7 F8F8F4
     box 0.405 0.45 -0.3 0.006 0.36 0.22 1E6AB0
@@ -207,7 +207,7 @@ shape DT_SIDI_BOU_SAID_BAMBALOUNI_STALL
     cyl 0.1 1.06 0.2 0.08 0.08 0.05 8 D89A3A
 
 shape DT_TUNIS_JASMINE_TRAY
-    home place:TUNIS | 0.032 0.5 3 1.3 1.3 | town
+    home place:TUNIS | 0.057 0.8 1.7 1.3 1.3 | town
     # A jasmine seller's tray on its folding stand: the little white bouquets of bound buds standing in a wicker round, a red felt cap laid beside.
     tube 0.25 0 0.25 -0.2 0.95 -0.2 0.022 4 7A5230
     tube -0.25 0 -0.25 0.2 0.95 0.2 0.022 4 7A5230
@@ -233,7 +233,7 @@ shape DT_TUNIS_JASMINE_TRAY
     tube 0 0 0.65 0 0.25 0.65 0.04 4 2A6AA8
 
 shape DT_DUBAI_ABRA_ON_CRADLE
-    home place:DUBAI | 0.043 0.8 3.5 | town
+    home place:DUBAI | 0.077 0.8 1.7 | town
     # A wooden water taxi of the creek, hauled up on trestles: the long low hull, the bench down its middle and the flat awning on four posts.
     box 0 0.18 -0.85 0.34 0.18 0.08 6A5A4A
     box 0 0.18 0.85 0.34 0.18 0.08 6A5A4A
@@ -250,7 +250,7 @@ shape DT_DUBAI_ABRA_ON_CRADLE
     box 0.585 1.8 -0.2 0.006 0.09 1.15 F2EEE4
 
 shape DT_ABU_DHABI_ROSEWATER_SPRINKLER
-    home place:ABU_DHABI | 0.043 0.8 3 | town
+    home place:ABU_DHABI | 0.077 0.8 1.7 | town
     # A great rosewater sprinkler as a sculpture on a tiled base: the bulb, the slender neck and the pierced silver head.
     box 0 0.2 0 0.55 0.2 0.55 2E7A8A
     box 0 0.44 0 0.42 0.04 0.42 E4D8C0
@@ -265,7 +265,7 @@ shape DT_ABU_DHABI_ROSEWATER_SPRINKLER
     dome 0 2.61 0 0.2 0.2 C8A048
 
 shape DT_SANAA_RAISIN_SACKS
-    home place:SANAA | 0.018 0.5 3 | town
+    home place:SANAA | 0.033 0.8 1.7 | town
     # A raisin and almond seller's row: open sacks heaped to a point, a hanging balance on a beam behind.
     cyl 0.12 0 -0.62 0.21 0.22 0.46 8 C4AC84
     cyl 0.12 0.46 -0.62 0.23 0.23 0.05 8 B89C70
@@ -290,7 +290,7 @@ shape DT_SANAA_RAISIN_SACKS
     cyl -0.3 1 0.35 0.1 0.16 0.05 8 C8982E shiny
 
 shape DT_ADEN_TEA_BENCH
-    home place:ADEN | 0.018 0.5 3 | town
+    home place:ADEN | 0.033 0.8 1.7 | town
     # A pavement tea house's seat: a long high-backed wooden bench painted blue-green, a low table with milk tea in glasses and a tall kettle.
     box -0.3 0.45 0 0.24 0.035 0.95 2A8A8A
     box -0.55 0.88 0 0.035 0.24 0.95 2A8A8A
@@ -314,7 +314,7 @@ shape DT_ADEN_TEA_BENCH
     tube 0.3 0.72 0.4 0.3 0.88 0.52 0.02 4 C4C8CC
 
 shape DT_KABUL_KITE_STALL
-    home place:KABUL | 0.02 0.5 3 | town
+    home place:KABUL | 0.036 0.8 1.7 | town
     # A kite maker's stall: paper kites of two colours pinned up in rows, spools of bright string on the table.
     tube 0 0 -0.98 0 2.55 -0.98 0.035 4 6A4A2A
     tube 0 0 0.98 0 2.55 0.98 0.035 4 6A4A2A
@@ -352,7 +352,7 @@ shape DT_KABUL_KITE_STALL
     cyl 0.28 0.895 0.45 0.09 0.09 0.04 8 8A6A44
 
 shape DT_DHAKA_FUCHKA_CART
-    home place:DHAKA | 0.052 0.5 3 | town
+    home place:DHAKA | 0.094 0.8 1.7 | town
     # A fuchka cart: a painted box on wheels with a glass case of crisp puffs heaped up, the pot of tamarind water under a flowered roof.
     box 0 0.75 0 0.42 0.22 0.75 1E8AA8
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -392,7 +392,7 @@ shape DT_DHAKA_FUCHKA_CART
     box 0.428 0.75 0.45 0.006 0.09 0.09 E8407A
 
 shape DT_THIMPHU_POLICE_PAVILION
-    home place:THIMPHU | 0.012 0.9 3 | town
+    home place:THIMPHU | 0.016 0.8 1.7 | town
     # A small painted pavilion like the traffic policeman's in the main street: white wall posts, carved bands in red, gold and blue, a tiered roof with a gilt knob.
     cyl 0 0 0 0.62 0.62 0.3 8 F2EEE4
     cyl 0 0.3 0 0.5 0.5 0.6 8 8A2A1E
@@ -407,7 +407,7 @@ shape DT_THIMPHU_POLICE_PAVILION
     spire 0 2.92 0 0.09 0.42 6 F2C030 shiny
 
 shape DT_AGRA_PETHA_STALL
-    home place:AGRA | 0.071 0.5 3 | town
+    home place:AGRA | 0.126 0.8 1.7 | town
     # A stall of the city's candied gourd sweet: a counter with the pale translucent blocks stacked in a pyramid, round boxes beside, a painted board.
     box 0 0.5 0 0.36 0.5 0.75 2A7A6A
     box 0 1.02 0 0.4 0.02 0.8 D8D4C8
@@ -435,7 +435,7 @@ shape DT_AGRA_PETHA_STALL
     text 0.545 2.3 0 0.2 8A1E1E PETHA
 
 shape DT_MUMBAI_TIFFIN_BICYCLE
-    home place:MUMBAI | 0.072 0.5 3 | town
+    home place:MUMBAI | 0.128 0.8 1.7 | town
     # A lunch carrier's bicycle leaning at the kerb, its long rack hung with stacks of steel tiffin tins, each marked with a coloured dab.
     bicycle 0 0 0 0 1E1E1E
     box 0 0.83 -0.64 0.14 0.018 0.3 8A6A44
@@ -462,7 +462,7 @@ shape DT_MUMBAI_TIFFIN_BICYCLE
     box 0.112 1.07 0.78 0.006 0.035 0.045 2A5AC8
 
 shape DT_DELHI_GOLGAPPA_CART
-    home place:DELHI | 0.064 0.5 3 | town
+    home place:DELHI | 0.114 0.8 1.7 | town
     # A golgappa cart: the big earthen water pot wrapped in red cloth, a glass tower of crisp shells, leaf cups stacked.
     box 0 0.75 0 0.42 0.22 0.75 D87A1E
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -491,7 +491,7 @@ shape DT_DELHI_GOLGAPPA_CART
     cyl -0.25 2.14 0.25 0.812 0.812 0.07 8 F2C030
 
 shape DT_UTTARAKHAND_RAFT_STACK
-    home place:UTTARAKHAND | 0.061 0.8 3.5 | town
+    home place:UTTARAKHAND | 0.109 0.8 1.7 | town
     # A rafting outfitter's rack: inflated river rafts stacked on a timber frame, red over yellow over blue, paddles leaning against it.
     box -0.42 0.2 -0.9 0.06 0.2 0.06 6A4A2A
     box -0.42 0.2 0.9 0.06 0.2 0.06 6A4A2A
@@ -526,7 +526,7 @@ shape DT_UTTARAKHAND_RAFT_STACK
     box 0.5 1.75 0.28 0.015 0.16 0.08 F2B81E
 
 shape DT_TAMIL_NADU_JASMINE_STRINGER
-    home place:TAMIL_NADU | 0.067 0.5 3 | town
+    home place:TAMIL_NADU | 0.119 0.8 1.7 | town
     # The jasmine sellers of the temple city: strings of white buds and orange marigold hanging from a rail, baskets heaped with more on the low counter.
     tube 0 0 -0.9 0 2.05 -0.9 0.035 4 5A4A38
     tube 0 0 0.9 0 2.05 0.9 0.035 4 5A4A38
@@ -548,7 +548,7 @@ shape DT_TAMIL_NADU_JASMINE_STRINGER
     dome 0.2 0.76 0.5 0.2 0.14 F8F6E8
 
 shape DT_TELANGANA_BANGLE_CART
-    home place:TELANGANA | 0.06 0.5 3 | town
+    home place:TELANGANA | 0.108 0.8 1.7 | town
     # A bangle seller's cart from the lanes by the old gate: rods threaded with glittering lac bangles in bands of colour, mirrors of light on top.
     box 0 0.75 0 0.42 0.22 0.75 6A1E4A
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -594,7 +594,7 @@ shape DT_TELANGANA_BANGLE_CART
     box 0.24 1 -0.56 0.1 0.03 0.1 C8202A
 
 shape DT_BIHAR_LOTUS_SELLER
-    home place:BIHAR | 0.069 0.5 3 | town
+    home place:BIHAR | 0.124 0.8 1.7 | town
     # Lotus buds and blooms for the offering, pink on long stems in buckets set in two steps by the way to the temple.
     box -0.14 0.11 0 0.2 0.11 0.62 8A6A44
     cyl 0.2 0 -0.55 0.11 0.14 0.34 8 2A6AA8
@@ -631,7 +631,7 @@ shape DT_BIHAR_LOTUS_SELLER
     cyl -0.45 2.04 0.6 0.742 0.742 0.07 8 B83A1E
 
 shape DT_TRIPURA_BAMBOO_CRAFTS
-    home place:TRIPURA | 0.06 0.5 3 | town
+    home place:TRIPURA | 0.107 0.8 1.7 | town
     # A bamboo and cane stall: woven baskets and stools on the ground, lamp shades and trays hung from a bamboo frame.
     cyl 0.15 0 -0.6 0.182 0.26 0.42 10 C8A05A
     halo 0.15 0.42 -0.6 0.26 0.03 10 8A6A34
@@ -657,7 +657,7 @@ shape DT_TRIPURA_BAMBOO_CRAFTS
     cyl -0.45 1.4 0.55 0.2 0.08 0.34 8 D8B060
 
 shape DT_PUDUCHERRY_PINK_BICYCLE
-    home place:PUDUCHERRY | 0.06 0.5 3 | town
+    home place:PUDUCHERRY | 0.108 0.8 1.7 | town
     # A pink bicycle with a basket of flowers against a mustard yellow pillar trimmed in white, bougainvillea spilling from its top.
     box -0.35 0.95 0 0.14 0.95 0.3 E8B030
     box -0.35 1.93 0 0.2 0.05 0.36 F8F6EE
@@ -671,7 +671,7 @@ shape DT_PUDUCHERRY_PINK_BICYCLE
     blob 0.12 1.1 0.72 0.12 0.08 0.12 F2D030 0.4 plain
 
 shape DT_CHANDIGARH_MOSAIC_FIGURES
-    home place:CHANDIGARH | 0.06 0.8 3 | town
+    home place:CHANDIGARH | 0.108 0.8 1.7 | town
     # Little folk made of broken china and bangles, as in the city's rock garden: a row of them in patchwork white, blue and rust on a stone ledge.
     box 0 0.15 0 0.32 0.15 0.95 8A8478
     tube -0 0.3 -0.706 0 0.642 -0.686 0.057 5 A85A34
@@ -708,7 +708,7 @@ shape DT_CHANDIGARH_MOSAIC_FIGURES
     tube 0 1.161 0.746 0 0.772 0.893 0.037 4 3A5AA8
 
 shape DT_VARANASI_LASSI_STALL
-    home place:VARANASI | 0.071 0.5 3 | town
+    home place:VARANASI | 0.126 0.8 1.7 | town
     # A lassi stall: clay cups stacked in a pyramid, the fat earthen pot of curd with its wooden churn, a saffron awning.
     box 0 0.5 0 0.36 0.5 0.72 2A8AA8
     box 0 1.01 0 0.4 0.012 0.76 E8E0CC
@@ -743,7 +743,7 @@ shape DT_VARANASI_LASSI_STALL
     text 0.405 2.3 0 0.19 A8281E LASSI
 
 shape DT_KOLKATA_BOOK_STALL
-    home place:KOLKATA | 0.073 0.5 3 | town
+    home place:KOLKATA | 0.13 0.8 1.7 | town
     # A second-hand book stall of College Street: a green tin booth crammed with spines in rows, a tarpaulin roof, stacks on the front ledge.
     box -0.26 1.05 0 0.035 1.05 0.95 2A5A40
     box -0.02 1.05 -0.95 0.24 1.05 0.035 2A5A40
@@ -785,7 +785,7 @@ shape DT_KOLKATA_BOOK_STALL
     text 0.502 2.02 0 0.15 1E3A2A OLD BOOKS
 
 shape DT_JAIPUR_BLUE_POTTERY
-    home place:JAIPUR | 0.073 0.5 3 | town
+    home place:JAIPUR | 0.13 0.8 1.7 | town
     # A blue pottery stall: stepped white shelves of cobalt and turquoise jars and bowls against a rose-pink screen with an arched top.
     box -0.38 0.95 0 0.03 0.95 0.9 D87A6A
     tbox -0.38 1.9 0 0.03 0.65 -0.38 2.15 0 0.03 0.2 D87A6A
@@ -834,7 +834,7 @@ shape DT_JAIPUR_BLUE_POTTERY
     box 0.262 0.4 0.5 0.006 0.22 0.12 F4E8D8
 
 shape DT_BANGALORE_TOY_STALL
-    home place:BANGALORE | 0.064 0.5 3 | town
+    home place:BANGALORE | 0.114 0.8 1.7 | town
     # A stall of turned and lacquered wooden toys of the district: rows of round painted dolls, spinning tops and ring stacks.
     box 0 0.36 0 0.34 0.36 0.8 C8302A
     box 0 0.73 0 0.38 0.012 0.84 F2C030
@@ -865,7 +865,7 @@ shape DT_BANGALORE_TOY_STALL
     cyl -0.36 2.09 0.5 0.792 0.792 0.07 8 F2C030
 
 shape DT_CHENNAI_COFFEE_STAND
-    home place:CHENNAI | 0.067 0.5 3 | town
+    home place:CHENNAI | 0.119 0.8 1.7 | town
     # A filter coffee stand: a steel counter, the tall brass-banded filter, and on the roof a great tumbler in its wide saucer, the city's cup.
     box 0 0.52 0 0.36 0.52 0.66 8A5A30
     box 0 1.05 0 0.4 0.015 0.7 C4C8CC shiny
@@ -890,7 +890,7 @@ shape DT_CHENNAI_COFFEE_STAND
     text 0.376 0.72 0 0.17 5A2A1E COFFEE
 
 shape DT_AHMEDABAD_CHABUTRO
-    home place:AHMEDABAD | 0.063 0.8 3.5 | town
+    home place:AHMEDABAD | 0.113 0.8 1.7 | town
     # A bird feeding tower of the old quarters: a carved stone and painted wood post carrying a little eight-sided house with arched openings, pigeons on its ledge.
     cyl 0 0 0 0.42 0.38 0.35 8 B8A080
     cyl 0 0.35 0 0.16 0.11 1.9 8 2A7A8A
@@ -908,7 +908,7 @@ shape DT_AHMEDABAD_CHABUTRO
     animal pigeon 0.46 2.55 0.25 0 stand scale 1.1
 
 shape DT_PUNE_PATI_BOARD
-    home place:PUNE | 0.072 0.5 3 | town
+    home place:PUNE | 0.128 0.8 1.7 | town
     # One of the city's dry painted notice boards on two posts: a black board lettered in white, a little potted plant at its foot.
     tube 0 0 -0.72 0 1.95 -0.72 0.035 5 3A3A3E
     tube 0 0 0.72 0 1.95 0.72 0.035 5 3A3A3E
@@ -921,7 +921,7 @@ shape DT_PUNE_PATI_BOARD
     blob 0.18 0.4 0.45 0.17 0.17 0.17 3A7A3A 0.4
 
 shape DT_LUCKNOW_CHIKAN_RACK
-    home place:LUCKNOW | 0.071 0.5 3 | town
+    home place:LUCKNOW | 0.126 0.8 1.7 | town
     # A rail of white and pale embroidered kurtas of the city's needlework, stirring at the shopfront, folded ones on a cloth below.
     tube 0.02 0 -0.95 0.02 1.98 -0.95 0.03 4 5A5A5E
     tube 0.02 0 0.95 0.02 1.98 0.95 0.03 4 5A5A5E
@@ -967,7 +967,7 @@ shape DT_LUCKNOW_CHIKAN_RACK
     text 0.05 2.18 0 0.17 F4F2EA CHIKAN
 
 shape DT_MALE_JOALI_SEATS
-    home place:MALE | 0.013 0.6 3 | town
+    home place:MALE | 0.023 0.8 1.7 | town
     # The islands' seats of netted rope slung in a tube frame: three in a row under a small almond tree's shade.
     tube 0.3 0 -1.21 0.3 0.45 -1.21 0.025 4 2A8A8A
     tube 0.3 0 -0.49 0.3 0.45 -0.49 0.025 4 2A8A8A
@@ -1019,7 +1019,7 @@ shape DT_MALE_JOALI_SEATS
     tube -0.24 0.45 1.09 -0.33 1.02 1.09 0.008 3 7A7864
 
 shape DT_KATHMANDU_VALLEY_HITI_SPOUT
-    home place:KATHMANDU_VALLEY | 0.055 0.5 3 | town
+    home place:KATHMANDU_VALLEY | 0.098 0.8 1.7 | town
     # A carved stone water spout of the old cities: a sunk brick wall with a niche, the makara-headed spout pouring into a stone basin, brass pitchers waiting.
     box -0.34 0.75 0 0.14 0.75 0.9 A85A3A
     box -0.34 1.54 0 0.19 0.04 0.96 8A8478
@@ -1040,7 +1040,7 @@ shape DT_KATHMANDU_VALLEY_HITI_SPOUT
     cyl 0.1 0.39 0.7 0.06 0.1 0.09 8 D8A838 shiny
 
 shape DT_ISLAMABAD_SECTOR_SIGN
-    home place:ISLAMABAD | 0.051 0.8 3 | town
+    home place:ISLAMABAD | 0.091 0.8 1.7 | town
     # The capital's street signs: a green board on two posts naming the sector and its street, a clipped hedge and a bed of roses at its foot.
     tube 0 0 -0.6 0 2.05 -0.6 0.045 6 B8BCC0
     tube 0 0 0.6 0 2.05 0.6 0.045 6 B8BCC0
@@ -1055,7 +1055,7 @@ shape DT_ISLAMABAD_SECTOR_SIGN
     blob 0.14 0.48 0.55 0.08 0.07 0.08 F2F0E8 0.3 leafy
 
 shape DT_LAHORE_KHUSSA_STAND
-    home place:LAHORE | 0.051 0.5 3 | town
+    home place:LAHORE | 0.091 0.8 1.7 | town
     # A shoe seller's stepped stand of embroidered khussa slippers with their curled toes, pair by pair in every colour.
     box -0.18 0.42 0 0.11 0.42 0.82 6A4A2A
     box 0.04 0.3 0 0.11 0.3 0.82 6A4A2A
@@ -1103,7 +1103,7 @@ shape DT_LAHORE_KHUSSA_STAND
     text -0.29 1.95 0 0.2 8A1E1E KHUSSA
 
 shape DT_KARACHI_BUN_KEBAB_CART
-    home place:KARACHI | 0.051 0.5 3 | town
+    home place:KARACHI | 0.091 0.8 1.7 | town
     # A bun kebab cart: the broad black griddle with patties sizzling, buns stacked, eggs, a bright painted board over it.
     box 0 0.75 0 0.42 0.22 0.75 1E7A4A
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -1138,7 +1138,7 @@ shape DT_KARACHI_BUN_KEBAB_CART
     text 0.595 2.28 0 0.2 1E3A8A BUN KEBAB
 
 shape DT_PESHAWAR_QAHWA_SAMOVAR
-    home place:PESHAWAR | 0.051 0.5 3 | town
+    home place:PESHAWAR | 0.091 0.8 1.7 | town
     # The green tea corner of the storytellers' bazaar: a great brass samovar with its chimney and tap, little painted pots and handleless cups on a red cloth.
     box 0 0.72 0 0.36 0.035 0.7 B8302A
     tube -0.31 0 -0.65 -0.31 0.72 -0.65 0.025 3 4A3A2A
@@ -1164,7 +1164,7 @@ shape DT_PESHAWAR_QAHWA_SAMOVAR
     cyl 0.24 0.755 0.03 0.03 0.045 0.06 6 F4F4F0
 
 shape DT_COLOMBO_KING_COCONUT_CART
-    home place:COLOMBO | 0.035 0.5 3 | town
+    home place:COLOMBO | 0.062 0.8 1.7 | town
     # A handcart piled with orange king coconuts, one cut open with its straw, the knife block at the end.
     box 0 0.72 0 0.42 0.18 0.8 2A6A8A
     wheel 0.46 0.36 -0.4 0.36 3A3430
@@ -1193,7 +1193,7 @@ shape DT_COLOMBO_KING_COCONUT_CART
     tube 0.22 1.16 0.72 0.3 1.38 0.72 0.008 3 D8304A
 
 shape DT_BRUNEI_RIVER_BOAT
-    home place:BRUNEI | 0.016 0.8 3.5 | town
+    home place:BRUNEI | 0.028 0.8 1.7 | town
     # A river water taxi of the stilt village pulled up for paint: a slim long boat with a sharp bow, bright bands down its side, an outboard at the stern.
     box 0 0.16 -0.8 0.28 0.16 0.07 6A6A6E
     box 0 0.16 0.8 0.28 0.16 0.07 6A6A6E
@@ -1208,7 +1208,7 @@ shape DT_BRUNEI_RIVER_BOAT
     tube 0 0.7 -1.72 0 0.15 -1.82 0.035 4 8A8E92
 
 shape DT_PHNOM_PENH_CANE_PRESS_CART
-    home place:PHNOM_PENH | 0.046 0.5 3 | town
+    home place:PHNOM_PENH | 0.083 0.8 1.7 | town
     # A sugar cane juice cart: a bundle of green canes standing at one end, the red roller press with its big flywheel, cups of juice.
     box 0 0.75 0 0.42 0.22 0.75 1E5AA0
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -1238,7 +1238,7 @@ shape DT_PHNOM_PENH_CANE_PRESS_CART
     cyl -0.3 2.19 0.45 0.812 0.812 0.07 8 F2EEE4
 
 shape DT_DILI_CARRYING_POLE
-    home place:DILI | 0.012 0.5 3 1.15 1.15 | town
+    home place:DILI | 0.012 0.8 1.7 1.15 1.15 | town
     # A street seller's carrying pole set down on two forked sticks, bunches of greens and bananas hanging from both ends.
     tube 0 0 -0.18 0 1.32 -0.18 0.035 5 6A4A2A
     tube 0 1.28 -0.18 0 1.46 -0.26 0.025 4 6A4A2A
@@ -1265,7 +1265,7 @@ shape DT_DILI_CARRYING_POLE
     blob 0.2 0.3 0.2 0.09 0.09 0.09 E8781E 0.05 plain
 
 shape DT_JAKARTA_ONDEL_ONDEL
-    home place:JAKARTA | 0.039 0.8 3.5 | town
+    home place:JAKARTA | 0.07 0.8 1.7 | town
     # The city's two giant festival puppets standing by the door: the red-faced one and the white-faced one in bright gowns, crowned with sprays of paper flowers.
     tbox 0 0 -0.45 0.36 0.36 0 1.15 -0.45 0.2 0.22 2A5A3A
     box 0 1.35 -0.45 0.19 0.2 0.23 2A5A3A
@@ -1317,7 +1317,7 @@ shape DT_JAKARTA_ONDEL_ONDEL
     blob 0 2.252 0.78 0.06 0.06 0.06 D8302A 0.4 plain
 
 shape DT_SURABAYA_RUJAK_STALL
-    home place:SURABAYA | 0.037 0.5 3 | town
+    home place:SURABAYA | 0.066 0.8 1.7 | town
     # A rujak stall: the great flat stone mortar on the counter, heaps of fruit, greens and crackers behind glass.
     box 0 0.45 0 0.36 0.45 0.75 2A8A5A
     box 0 0.915 0 0.4 0.015 0.8 B88A50
@@ -1347,7 +1347,7 @@ shape DT_SURABAYA_RUJAK_STALL
     text 0.545 2.28 0 0.19 1E4A2A RUJAK
 
 shape DT_VIENTIANE_BAGUETTE_CART
-    home place:VIENTIANE | 0.037 0.5 3 | town
+    home place:VIENTIANE | 0.067 0.8 1.7 | town
     # A baguette cart: crusty loaves standing in a basket, the glass case of fillings, jars of sauce under a yellow parasol.
     box 0 0.75 0 0.42 0.22 0.75 A8301E
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -1385,7 +1385,7 @@ shape DT_VIENTIANE_BAGUETTE_CART
     cyl -0.3 2.14 -0.1 0.842 0.842 0.07 8 2A7A4A
 
 shape DT_KUALA_LUMPUR_CENDOL_CART
-    home place:KUALA_LUMPUR | 0.038 0.5 3 | town
+    home place:KUALA_LUMPUR | 0.068 0.8 1.7 | town
     # A shaved-ice cart: a hand-cranked ice shaver over the counter, tubs of green cendol, red beans and palm syrup, a striped parasol.
     box 0 0.75 0 0.42 0.22 0.75 E8E4D8
     wheel 0.46 0.36 -0.375 0.36 3A3430
@@ -1414,7 +1414,7 @@ shape DT_KUALA_LUMPUR_CENDOL_CART
     text 0.44 0.75 0 0.16 F4F4F0 CENDOL
 
 shape DT_GEORGE_TOWN_TRISHAW
-    home place:GEORGE_TOWN | 0.038 0.5 1.5 | town
+    home place:GEORGE_TOWN | 0.068 0.8 1.7 | town
     # A parked pedal trishaw of the old town: the passenger seat in front under a red hood, a garland of plastic flowers along it, the saddle and one wheel behind.
     wheel 0.42 0.33 0.3 0.33 26262A
     wheel -0.42 0.33 0.3 0.33 26262A
@@ -1442,7 +1442,7 @@ shape DT_GEORGE_TOWN_TRISHAW
     tube -0.24 1.04 -0.2 0.24 1.04 -0.2 0.018 4 8A8E92
 
 shape DT_YANGON_TEA_TABLE
-    home place:YANGON | 0.028 0.5 3 1.25 1.25 | town
+    home place:YANGON | 0.05 0.8 1.7 1.25 1.25 | town
     # A pavement tea shop's low table ringed with tiny plastic stools: the flask of green tea, little cups and a plate of fried snacks.
     box 0 0.5 0 0.26 0.035 0.4 B89058
     tube -0.21 0 -0.35 -0.21 0.5 -0.35 0.025 3 4A3A2A
@@ -1468,7 +1468,7 @@ shape DT_YANGON_TEA_TABLE
     cyl -0.05 0.56 0.13 0.035 0.035 0.04 6 D8902E
 
 shape DT_NAYPYIDAW_FLOWER_PILLAR
-    home place:NAYPYIDAW | 0.028 0.8 3 | town
+    home place:NAYPYIDAW | 0.05 0.8 1.7 | town
     # The new capital's flower ornaments: a slim white post carrying three tiers of bedding flowers in red, gold and white rings.
     cyl 0 0 0 0.62 0.66 0.24 12 F4F0E6
     cyl 0 0.24 0 0.55 0.5 0.2 12 D8302A
@@ -1481,7 +1481,7 @@ shape DT_NAYPYIDAW_FLOWER_PILLAR
     dome 0 2.28 0 0.2 0.24 F2C030
 
 shape DT_MANDALAY_PUPPET_STALL
-    home place:MANDALAY | 0.028 0.5 3 | town
+    home place:MANDALAY | 0.05 0.8 1.7 | town
     # The city's string puppets hung for sale: figures in red, green and gold velvet with pointed head-dresses on their strings from a rail.
     tube 0 0 -0.95 0 2.25 -0.95 0.035 5 7A1E1E
     tube 0 0 0.95 0 2.25 0.95 0.035 5 7A1E1E
@@ -1525,7 +1525,7 @@ shape DT_MANDALAY_PUPPET_STALL
     box 0.02 2.34 0 0.03 0.1 0.55 F2C030
 
 shape DT_MANILA_SORBETES_CART
-    home place:MANILA | 0.039 0.5 3 | town
+    home place:MANILA | 0.071 0.8 1.7 | town
     # A sorbetes cart: a gaily painted boat-shaped box on wheels with scrolls and bands, four lidded tubs, a stack of cones and a frilled roof.
     box 0 0.78 0 0.42 0.25 0.72 F2C030
     wheel 0.46 0.36 -0.36 0.36 C8302A
@@ -1561,7 +1561,7 @@ shape DT_MANILA_SORBETES_CART
     hoop 0.455 0.78 0.62 0.09 0.02 8 2A8A4A
 
 shape DT_CEBU_GUITAR_STALL
-    home place:CEBU | 0.039 0.5 3 | town
+    home place:CEBU | 0.071 0.8 1.7 | town
     # A guitar maker's frontage from the island's workshops: guitars and small ukuleles hung in a row, pale spruce and dark red wood.
     tube -0.05 0 -0.98 -0.05 2.25 -0.98 0.035 4 6A4A2A
     tube -0.05 0 0.98 -0.05 2.25 0.98 0.035 4 6A4A2A
