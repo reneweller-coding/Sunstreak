@@ -165,7 +165,7 @@ Environment preset( SkyE s )
         e.m_cloudAmount = 0.4f;
         break;
     case SkyE::ALPINE:
-        set( 0x1E5AC8, 0xA0C3E8, 0xFFF8EC, 1.4f, 40.0f, 0x82A0D2, 0x5A645A, 0xAAC8E6, 0.0009f, 0x5A6E82, 0xC8D7EB );
+        set( 0x1E5AC8, 0xA0C3E8, 0xFFF8EC, 1.4f, 40.0f, 0x94A6C4, 0x5E645C, 0xAAC8E6, 0.0009f, 0x5A6E82, 0xC8D7EB );
         e.m_cloudAmount = 0.3f;
         e.m_mountainHeight = 10.0f;
         break;

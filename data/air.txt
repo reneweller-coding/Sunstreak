@@ -23,7 +23,7 @@ air | all | haze=1.0
 air | all | dry dust=D9B98C:0.22 sunwarm=0.4 skyblue=0.15 contrast=1.07 shadowtint=807C86 bounce=928070
 # (Places under the hazy light count as humid: the dry countries are left out.)
 air | all, -country:UAE, -country:QATAR, -country:BAHRAIN, -country:KUWAIT, -country:OMAN, -country:SAUDI ARABIA, -country:YEMEN, -country:IRAQ, -country:IRAN, -country:JORDAN, -country:ISRAEL, -country:EGYPT, -country:SUDAN, -country:LIBYA, -country:ALGERIA, -country:MOROCCO, -country:MAURITANIA, -country:MALI, -country:NIGER, -country:CHAD, -country:DJIBOUTI, -country:SOMALIA | humid dust=BFD0C8:0.18 haze=1.2 contrast=0.95 glow=0.5 shadowtint=748A7C
-air | all | cool skyblue=0.1 contrast=1.02 shadowtint=747F96
+air | all | cool skyblue=0.1 contrast=1.02 shadowtint=7A808C
 
 # The parts of the world
 air | fleet:EUROPE | dust=C8D2E0:0.08
@@ -44,7 +44,7 @@ air | country:NORWAY, country:SWEDEN, country:FINLAND, country:ICELAND, country:
 air | country:NORWAY, country:SWEDEN, country:FINLAND, country:ICELAND, country:GREENLAND, country:ALASKA | months=11-02 dust=8CA8E0:0.25 sunwarm=-0.4 saturation=0.95 shadowtint=6A7AA4
 
 # The Mediterranean: white and crisp
-air | country:GREECE, country:ITALY, country:SPAIN, country:PORTUGAL, country:CROATIA, country:MALTA, country:CYPRUS, country:ALBANIA, country:MONTENEGRO, country:TURKEY | dust=E8E4DA:0.16 haze=0.8 sunwarm=0.15 skyblue=0.3 contrast=1.09 shadowtint=78809A
+air | country:GREECE, country:ITALY, country:SPAIN, country:PORTUGAL, country:CROATIA, country:MALTA, country:CYPRUS, country:ALBANIA, country:MONTENEGRO, country:TURKEY | dust=E8E4DA:0.16 haze=0.8 sunwarm=0.15 skyblue=0.3 contrast=1.09 shadowtint=7C808E
 
 # Japan and Korea: soft, pale blue; Australia: hard light, red bounce
 air | country:JAPAN, country:SOUTH KOREA | dust=C4D4E8:0.16 haze=1.0 skyblue=-0.15 saturation=0.97 glow=0.3 shadowtint=747E94
@@ -63,7 +63,7 @@ air | country:INDIA, country:BANGLADESH, country:SRI LANKA, country:MYANMAR, cou
 air | country:BRAZIL, country:DR CONGO, country:CONGO, country:GABON, country:CAMEROON, country:PERU, country:COLOMBIA, country:ECUADOR, country:PAPUA NEW GUINEA, country:MALAYSIA, country:INDONESIA | humid dust=B8D0C0:0.25 haze=1.25 saturation=1.06 glow=0.55 shadowtint=74887A
 
 # High ground: thin air, a dark blue sky and hard light
-air | all | above=2500 dust=A8C0E8:0.08 haze=0.65 skyblue=0.8 contrast=1.12 glow=0.0 shadowtint=727C9A
+air | all | above=2500 dust=A8C0E8:0.08 haze=0.65 skyblue=0.8 contrast=1.12 glow=0.0 shadowtint=787F8E
 air | all | above=3500 skyblue=1.0 contrast=1.15 sunwarm=-0.1
 
 # Big cities under their own haze

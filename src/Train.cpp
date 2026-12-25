@@ -72,6 +72,7 @@ bool stageTrain( const Track &track, int stage, TrainStretch &out )
          place.m_surface.m_lineGlow > 0.0f )
         return false;
     if ( place.m_altitude > 2800.0f ) return false;   // no fast train on the roof of the world
+    if ( place.m_park != ParkE::NONE ) return false;   // nor through a national park
     if ( mayClimbHairpins( place ) || place.m_humps > 0 )
         return false;   // a viaduct beside would fold over the legs, or stay low beside a hump
     const auto &lines = trainLines();
