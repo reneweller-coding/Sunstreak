@@ -306,11 +306,11 @@ int steps( LevelE lvl, int afar, int close, int own )
  */
 Color mirrored( Vector3 n )
 {
-    if ( n.y > 0.7f ) return { 184, 196, 218, 255 };
-    if ( n.y > 0.2f ) return { 236, 238, 242, 255 };
-    if ( n.y > -0.2f ) return { 74, 76, 86, 255 };
-    if ( n.y > -0.65f ) return { 150, 138, 122, 255 };
-    return { 196, 190, 180, 255 };
+    if ( n.y > 0.7f ) return { 120, 134, 162, 255 };
+    if ( n.y > 0.25f ) return { 196, 200, 210, 255 };
+    if ( n.y > -0.25f ) return { 56, 58, 68, 255 };
+    if ( n.y > -0.65f ) return { 126, 114, 100, 255 };
+    return { 168, 162, 154, 255 };
 }
 
 /** @brief A corner of a surface: where it is and where it faces. */
@@ -2470,16 +2470,39 @@ Ride makeClubRide( int club, FleetE fleet, int variant )
     return ride;
 }
 
+/**
+ * @brief Leaves a motorcycle leaning on its side stand, as its rider has left it.
+ * @param[out] mb       where the triangles go
+ * @param[in]  upright  the machine, standing straight
+ * @param[in]  lvl      how finely
+ */
+static void parkOnStand( MeshBuilder &mb, MeshBuilder &upright, LevelE lvl )
+{
+    const float lean = 9.0f * DEG2RAD, cs = std::cos( lean ), sn = std::sin( lean );
+    // The stand's foot lies where the ground will be once the machine leans on it (+x is its left).
+    const Vector3 foot{ 0.32f, 0.32f * sn / cs + 0.012f, 0.04f };
+    pipe( upright, { { 0.11f, 0.25f, -0.06f }, foot }, 0.022f, 0.022f, Frame, lvl );
+    mb.appendPosed( upright, [&]( Vector3 p, int, float ) { return Vector3{ p.x * cs + p.y * sn, p.y * cs - p.x * sn, p.z }; },
+                    { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+}
+
 void buildRide( MeshBuilder &mb, const Ride &ride, CarDetailE detail, bool ridden )
 {
     const LevelE lvl = detail == CarDetailE::FAR ? AFAR : detail == CarDetailE::PLAYER ? OWN : CLOSE;
     RideParts    parts;
     machine( parts, ride, lvl );
-    mb.append( parts.m_frame, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
-    mb.append( parts.m_front, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
-    for ( int i = 0; i < 2; ++i ) mb.append( parts.m_wheel[i], parts.m_axle[i], 0.0f, 1.0f );
-    if ( !ridden ) return;
-    if ( ride.m_kind == TwoE::SCOOTER || ride.m_kind == TwoE::ELECTRIC )
+    const bool  scooter = ride.m_kind == TwoE::SCOOTER || ride.m_kind == TwoE::ELECTRIC;
+    MeshBuilder parked;
+    MeshBuilder &whole = ridden || scooter ? mb : parked;
+    whole.append( parts.m_frame, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+    whole.append( parts.m_front, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+    for ( int i = 0; i < 2; ++i ) whole.append( parts.m_wheel[i], parts.m_axle[i], 0.0f, 1.0f );
+    if ( !ridden )
+    {
+        if ( !scooter ) parkOnStand( mb, parked, lvl );
+        return;
+    }
+    if ( scooter )
     {   // On a scooter they sit, the feet on its floor.
         seatRider( mb, ride.m_look[0], ride.m_helmet[0], { 0.0f, 0.0f, 0.0f }, SeatLean, 1.0f, detail );
         if ( ride.m_pillion )

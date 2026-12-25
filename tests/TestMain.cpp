@@ -2602,7 +2602,14 @@ int main( int argc, char **argv )
                         buildRide( ridden, ride, detail, true );
                         for ( float f : ridden.positions() ) finite = finite && std::isfinite( f );
                         Vector3 lo, hi;
-                        box( { &alone }, lo, hi );
+                        // Left alone it leans on its stand: its size is that of the upright machine.
+                        RideParts built;
+                        buildRideParts( built, ride, detail );
+                        MeshBuilder upright;
+                        upright.append( built.m_frame, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                        upright.append( built.m_front, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                        for ( int i = 0; i < 2; ++i ) upright.append( built.m_wheel[i], built.m_axle[i], 0.0f, 1.0f );
+                        box( { &upright }, lo, hi );
                         const bool fits = std::abs( hi.z - lo.z - s.m_length ) <= 0.06f &&
                                           std::abs( hi.x - lo.x - s.m_width ) <= 0.06f && std::abs( lo.y ) <= 0.03f;
                         if ( own && !fits && v == 0 )
@@ -2633,7 +2640,8 @@ int main( int argc, char **argv )
                         centred = centred && std::abs( a.y + b.y ) < 0.03f && std::abs( a.z + b.z ) < 0.03f;
                     }
                     box( { &put }, a, b );
-                    same = same && Vector3Distance( a, lo ) < 0.01f && Vector3Distance( b, hi ) < 0.01f;
+                    // The one left alone leans, so only its length and its wheels on the ground are the same.
+                    same = same && std::abs( a.z - lo.z ) < 0.01f && std::abs( b.z - hi.z ) < 0.01f && std::abs( lo.y - a.y ) < 0.04f;
                     // Only what is part of a wheel may turn with it: whatever else the shader's code catches would orbit
                     // the axle.
                     const size_t wheels = put.vertexCount();
