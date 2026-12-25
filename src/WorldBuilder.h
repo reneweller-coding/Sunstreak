@@ -541,6 +541,31 @@ public:
     }
 
     /**
+     * @brief Lays out fields in the colours they have already, or, where they have none, in shades of the land's own.
+     * @param[in] share  0..1 of the land
+     * @return this
+     */
+    W &fields( float share )
+    {
+        m_d.m_surface.m_fields = share;
+        return *this;
+    }
+
+    /**
+     * @brief Gives fields without colours of their own shades of the land's: ripe, green and ploughed.
+     * @return this
+     */
+    W &fieldTones()
+    {
+        Surface &s = m_d.m_surface;
+        if ( s.m_fields <= 0.0f || s.m_fieldA.r + s.m_fieldA.g + s.m_fieldA.b > 0 ) return *this;
+        s.m_fieldA = lerpColor( s.m_groundA, Color{ 214, 186, 104, 255 }, 0.45f );
+        s.m_fieldB = lerpColor( s.m_groundA, Color{ 118, 160, 74, 255 }, 0.45f );
+        s.m_fieldC = lerpColor( s.m_groundB, Color{ 146, 106, 70, 255 }, 0.4f );
+        return *this;
+    }
+
+    /**
      * @brief Makes the ground shine (salt, ice).
      * @param[in] g  0..1
      * @return this

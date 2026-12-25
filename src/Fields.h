@@ -153,6 +153,13 @@ bool placeHasHouses( const BiomeDef &place );
 float placeTreeShare( const BiomeDef &place );
 
 /**
+ * @brief How many trees a place must strew (its chances added up) to grow a wood: fewer in a park that is one.
+ * @param[in] place  the place
+ * @return the share
+ */
+float woodShare( const BiomeDef &place );
+
+/**
  * @brief How close the wood comes to the road on a side: in the wooded places it closes in along nearly half of the
  *        way, some 400 m at a time, else it stands well back. No field, farm or loose house lies on such a stretch; near a
  *        village the land stays open.

@@ -1136,6 +1136,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         float m_height[2][LandRows] = {};    ///< their heights above the road there
         float m_snowLine = 1e9f;             ///< where snow lies in this season (m above the sea; very high: nowhere)
         float m_treeLine = 1e9f;             ///< where the trees end, whatever the season
+        float m_rockLine = 1e9f;             ///< from where on the land turns to rock: there, or above a high place's pastures
         float m_pave[2] = {};                ///< a town's pavement beyond the parking lane, left and right (m; 0: none)
         const FrontLook *m_front[2] = {};    ///< a town's waterfront at this cross-section, left and right (nullptr: none)
         bool  m_frontSeg[2] = {};            ///< and on the whole way to the next one
@@ -1198,6 +1199,9 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const float lineA = placeTreeLine( static_cast<BiomeE>( xs.m_biome ) );
         const float lineB = placeTreeLine( static_cast<BiomeE>( xs.m_biomeTo ) );
         w.m_treeLine = lineA > 1e8f || lineB > 1e8f ? ( xs.m_blend < 0.5f ? lineA : lineB ) : lerpf( lineA, lineB, xs.m_blend );
+        // A place high above the trees (the pastures of Song-Kul, the Altiplano) has the ground its data give it.
+        w.m_rockLine = std::max( w.m_treeLine, lerpf( biomeDef( static_cast<BiomeE>( xs.m_biome ) ).m_altitude,
+                                                      biomeDef( static_cast<BiomeE>( xs.m_biomeTo ) ).m_altitude, xs.m_blend ) );
         // Where the place clears its road through deep snow, the land beside it lies under snow as well.
         if ( bridgeBiome( xs ).m_snowWalls > 0.0f && ( X.m_season.m_winter > 0.25f || X.m_season.m_spring > 0.35f ) )
             w.m_snowCover = 1.0f;
@@ -1327,8 +1331,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const float    lies = 1.0f - smoothstepf( 0.9f, 1.7f, slope );
         if ( line < 1e8f )
         {
-            const float trees = lerpf( ra.m_treeLine, rb.m_treeLine, 0.5f );
-            col = lerpColor( col, BareRock, 0.8f * smoothstepf( trees + 150.0f, trees + 550.0f, alt ) );
+            const float rock = lerpf( ra.m_rockLine, rb.m_rockLine, 0.5f );
+            col = lerpColor( col, BareRock, 0.8f * smoothstepf( rock + 150.0f, rock + 550.0f, alt ) );
             col = lerpColor( col, Snow, smoothstepf( line - 80.0f, line + 120.0f, alt ) * lies );
         }
         const float cover = 0.5f * ( ra.m_snowCover + rb.m_snowCover );
@@ -3817,7 +3821,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             auto forestAt = [&]( long jj )
             {
                 const float n = valueNoise( static_cast<double>( jj ) * 0.06, side * 3.1, seed + 79 );
-                return lerpf( 62.0f + 26.0f * n, 25.0f + 9.0f * n, woodClose( ruling( seg, 0.5f ), seed, jj, side < 0.0f ? -1 : 1 ) );
+                const BiomeDef &woods = ruling( seg, 0.5f );
+                // (A rainforest comes nearer still: a wall of green on both sides.)
+                const float near = woods.m_park == ParkE::JUNGLE ? 15.0f + 7.0f * n : 25.0f + 9.0f * n;
+                return lerpf( 62.0f + 26.0f * n, near, woodClose( woods, seed, jj, side < 0.0f ? -1 : 1 ) );
             };
             // How much of a place's scattered props are trees, and how much of those conifers.
             auto treesOf = [&]( const BiomeDef &d, float &conifers )
@@ -3835,7 +3842,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // How dense the forest stands at this segment, 0..1 (0: none).
             float forest = 0.0f, conifers = 0.0f, close = 0.0f;
             const float trees = treesOf( ruling( seg, 0.5f ), conifers );
-            if ( trees >= 0.45f && ruling( seg, 0.5f ).m_climate != ClimateE::ARID && !built && !wet && !tunnel &&
+            if ( trees >= woodShare( ruling( seg, 0.5f ) ) && ruling( seg, 0.5f ).m_climate != ClimateE::ARID && !built && !wet && !tunnel &&
                  !bridge && !viaduct && !hasRunway && !forkLand && seg.m_gallery == 0 &&
                  !( reachHere > 0.0f && A.m_edge + forestAt( j ) + 34.0f > reachHere ) &&
                  !reliefTakes( track, j, side * ( A.m_edge + forestAt( j ) + 34.0f ), A.m_edge ) )
@@ -5421,7 +5428,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
                 }
                 // The woods' floor and the flower carpets of the open land (data/flora.txt, "floor" and "bloom").
-                if ( !wet && !bare && steep < 0.7f )
+                // (Its herbs and grasses reach as far up as its pastures do.)
+                const bool stony = ( ra.m_rockLine < 1e8f && alt > ra.m_rockLine + 100.0f ) ||
+                                   ( ra.m_snowLine < 1e8f && alt > ra.m_snowLine - 150.0f );
+                if ( !wet && !stony && steep < 0.7f )
                 {
                     const BiomeDef *here = nullptr;
                     lifeContext( j, side, here );

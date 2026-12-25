@@ -891,7 +891,15 @@ const std::unordered_map<std::string, StepT> &steps()
         { "waterpollution", []( W &w, const Args &a ) { w.waterPollution( a.f( 0 ) ); } },
         { "road", []( W &w, const Args &a ) { w.road( a.c( 0 ), a.c( 1, 0xF0F0F0 ) ); } },
         { "kerbs", []( W &w, const Args &a ) { w.kerbs( a.c( 0 ), a.c( 1 ) ); } },
-        { "fields", []( W &w, const Args &a ) { w.fields( a.f( 0 ), a.c( 1 ), a.c( 2 ), a.c( 3 ) ); } },
+        { "fields",
+          []( W &w, const Args &a )
+          {
+              // fields SHARE [CROP CROP CROP]: without the three colours they stay the model's, or come from the land's.
+              if ( a.m_w.size() > 3 )
+                  w.fields( a.f( 0 ), a.c( 1 ), a.c( 2 ), a.c( 3 ) );
+              else
+                  w.fields( a.f( 0 ) );
+          } },
         { "shine", []( W &w, const Args &a ) { w.shine( a.f( 0 ) ); } },
         { "hills", []( W &w, const Args &a ) { w.hills( a.f( 0 ), a.f( 1 ), a.f( 2 ), a.f( 3 ) ); } },
         { "sea", []( W &w, const Args &a ) { w.sea( a.f( 0 ), a.f( 1 ), a.f( 2, -4.5f ) ); } },
@@ -1838,6 +1846,7 @@ void addDataPlaces( std::vector<BiomeDef> &table )
             else
                 step->second( w, args );
         }
+        w.fieldTones();
         state[i] = 2;
     };
     for ( size_t i = 0; i < models.size(); ++i ) build( true, i );

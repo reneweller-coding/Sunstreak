@@ -4017,10 +4017,12 @@ int main( int argc, char **argv )
     }
     {   // The farmland (data/fields.txt, Fields.h): the lines, the same field from every spot of it, sizes within the line.
         check( fieldErrors() == 0, "data/fields.txt reads without errors" );
-        int farmed = 0, wild = 0, noRule = 0;
+        int farmed = 0, wild = 0, noRule = 0, black = 0;
         for ( int b = 0; b < biomeCount(); ++b )
         {
             const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+            const Color crop = d.m_surface.m_fieldA;
+            if ( d.m_surface.m_fields > 0.0f && crop.r + crop.g + crop.b == 0 ) ++black;
             if ( !d.m_country || d.m_underwater || d.m_town ) continue;
             if ( fieldWild( d.m_is ) ) ++wild;
             else if ( fieldRule( d.m_is ) ) ++farmed;
@@ -4028,6 +4030,7 @@ int main( int argc, char **argv )
         }
         std::printf( "      %d places with farmland, %d wild, %d without a line\n", farmed, wild, noRule );
         check( farmed > 300 && wild > 150 && noRule == 0, "every place is farmland or wild" );
+        check( black == 0, "no place has fields without a colour" );
         TrackParams world;
         world.m_biome = SceneryWorld;
         const SeasonClock seasons;
