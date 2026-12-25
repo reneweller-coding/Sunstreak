@@ -21,6 +21,9 @@ namespace sunstreak
 
 constexpr int   GearCount = 6;            ///< forward gears
 constexpr float Gravity = 9.81f * 1.7f;   ///< arcade gravity (shorter, punchier jumps)
+constexpr float FallTime = 2.0f;          ///< seconds from falling off a motorcycle to being back in the saddle
+constexpr float RemountGrace = 1.5f;      ///< seconds after it in which the machine blinks and cannot be thrown again
+constexpr float FallenLean = 1.3f;        ///< how far over a fallen motorcycle lies (rad)
 
 /** @brief The handling's knobs: tuning.ini sets them, the difficulty scales them. */
 struct Tuning
@@ -76,6 +79,33 @@ Tuning loadTuning( const std::string &path );
 inline float steerLimit( float speed, float topSpeed )
 {
     return tuning().m_steer * smoothstepf( 0.0f, 12.0f, speed ) * ( 1.0f - 0.18f * speed / topSpeed );
+}
+
+/**
+ * @brief The lean a motorcycle takes: the one that balances the sideways pull, as far as the kind goes.
+ * @param[in] kind   the machine
+ * @param[in] pull   the acceleration towards the inside of its way (m/s^2, positive right)
+ * @param[in] speed  m/s (upright at a standstill)
+ * @return radians, positive to the right
+ */
+float bikeLean( TwoE kind, float pull, float speed );
+
+/**
+ * @brief The most a motorcycle leans.
+ * @param[in] kind  the machine
+ * @return radians
+ */
+float bikeLeanMax( TwoE kind );
+
+/**
+ * @brief How much longer a stage's time is: the clock is set for cars of 72 to 88 m/s, a slower motorcycle gets its
+ *        share more.
+ * @param[in] spec  what is driven
+ * @return the factor, 1 for every car
+ */
+inline float stageTimeFactor( const CarSpec &spec )
+{
+    return spec.m_bike ? clampf( 76.0f / spec.m_topSpeed, 1.0f, 1.25f ) : 1.0f;
 }
 
 /** @brief A position and an orientation in the world. */
@@ -149,6 +179,12 @@ public:
     bool impact( float along, float across, float yawRate, bool mayCrash = true );
 
     /**
+     * @brief Whether the rider is off the motorcycle and it lies on the road.
+     * @return true if it does
+     */
+    bool fallen() const { return m_fallTimer > 0.0f; }
+
+    /**
      * @brief The speed in the chosen unit.
      * @param[in] mph  miles per hour instead of km/h
      * @return the speed
@@ -220,6 +256,19 @@ public:
     double  m_farthest = 0.0;       ///< the farthest the car has come (reverse goes at most ReverseReach behind it)
     bool    m_coasting = false;     ///< time is up: no throttle any more
 
+    // A motorcycle's own (a car leaves them at zero).
+    float m_lean = 0.0f;          ///< rad, positive to the right
+    float m_leanVel = 0.0f;       ///< how fast that changes
+    float m_wheelie = 0.0f;       ///< rad: the front lifts (positive) or, braking hard, the rear (negative)
+    float m_liftTime = 0.0f;      ///< seconds the front has been up
+    float m_wobble = 0.0f;        ///< 0..1 the handlebar shakes
+    float m_fallTimer = 0.0f;     ///< seconds until the fallen rider is back in the saddle
+    float m_fallSide = 1.0f;      ///< which side it fell to: 1 right, -1 left
+    float m_resumeSpeed = 0.0f;   ///< the speed it goes on with then
+    float m_grace = 0.0f;         ///< seconds left of the blink after that
+    bool  m_eventFall = false;    ///< the rider has just come off (stays until the game has seen it)
+    bool  m_eventRemount = false; ///< and is back, in the last update
+
     // Events of the last update, for sound and particles.
     bool  m_eventShift = false;       ///< a gear change
     bool  m_eventLanded = false;      ///< touched down
@@ -234,6 +283,30 @@ private:
      * @return m/s at the redline
      */
     float gearTop( int gear ) const;
+
+    /**
+     * @brief Follows the road's height, leaves it over a crest and lands.
+     * @param[in] track  the road
+     * @param[in] dt     the step
+     * @param[in] g      gravity
+     */
+    void follow( const Track &track, float dt, float g );
+
+    /**
+     * @brief Throws the rider off.
+     * @param[in] before  the speed before the blow
+     * @param[in] resume  the speed left when they are back
+     * @param[in] hit     which way the blow went: positive right
+     */
+    void fall( float before, float resume, float hit );
+
+    /**
+     * @brief A step of the fallen motorcycle: it slides and stops; after FallTime it stands on its wheels again.
+     * @param[in] track  the road
+     * @param[in] dt     the step
+     * @param[in] g      gravity
+     */
+    void fallStep( const Track &track, float dt, float g );
 
     double m_prevRoadY = 0.0;    ///< the road's height last step
     float  m_lastThrottle = 0;   ///< raw throttle last step (backfires)

@@ -7,6 +7,7 @@
 #include "Crash.h"
 
 #include "Local.h"
+#include "Riders.h"
 
 #include <fstream>
 
@@ -27,6 +28,54 @@ constexpr double ReverseReach = 150.0;    ///< reverse goes at most this far beh
 constexpr float  MaxDriftYaw = 0.26f;     ///< the most a drift turns the body into the bend (rad, 15 degrees)
 constexpr float  MaxPitch = 0.045f;       ///< the most the body pitches braking or accelerating (rad)
 
+// What a motorcycle does otherwise than a car.
+constexpr float BikeSteerQuick = 1.25f;    ///< it answers the handlebar this much sooner
+constexpr float BikeCarried = 1.03f;       ///< and is carried out of a bend this much more
+constexpr float BikeWetLoss = 0.3f;        ///< of what the weather takes of a car's grip, so much more
+constexpr float BikeYaw = 0.6f;            ///< it turns less against the road: the lean shows the way
+constexpr float LiftAngle = 0.21f;         ///< a wheelie at full throttle (rad, 12 degrees)
+constexpr float LiftBoost = 0.35f;         ///< and boosting (20 degrees)
+constexpr float LiftLasts = 1.2f;          ///< seconds the front stays up
+constexpr float DiveAngle = 0.07f;         ///< the rear lifting under hard braking (4 degrees)
+
+/** @brief How the kinds of motorcycle differ. */
+struct BikeTrait
+{
+    float m_lean;     ///< the most it leans (degrees)
+    float m_lift;     ///< 0..1 how readily the front lifts
+    float m_dive;     ///< 0..1 how readily the rear does
+    float m_wobble;   ///< 0..1 how the handlebar shakes on gravel and sand
+    float m_rough;    ///< share of the grip lost off the road (a car: 0.35)
+    float m_shake;    ///< factor on the shaking
+    float m_drift;    ///< share of a car's drift angle
+};
+
+/**
+ * @brief The traits of a kind.
+ * @param[in] kind  the machine
+ * @return them
+ */
+const BikeTrait &bikeTrait( TwoE kind )
+{
+    static const BikeTrait naked{ 42.0f, 1.0f, 1.0f, 0.3f, 0.4f, 1.35f, 0.5f };
+    static const BikeTrait light{ 42.0f, 0.0f, 1.0f, 0.3f, 0.35f, 1.35f, 0.5f };
+    static const BikeTrait chopper{ 30.0f, 0.0f, 0.5f, 1.0f, 0.45f, 1.35f, 0.5f };
+    static const BikeTrait enduro{ 38.0f, 0.8f, 1.0f, 0.0f, 0.15f, 0.7f, 0.5f };
+    static const BikeTrait adventure{ 38.0f, 0.7f, 1.0f, 0.0f, 0.15f, 0.7f, 0.5f };
+    static const BikeTrait supermoto{ 48.0f, 1.0f, 1.0f, 0.3f, 0.3f, 1.2f, 1.0f };
+    static const BikeTrait sport{ 48.0f, 1.0f, 1.0f, 1.0f, 0.45f, 1.35f, 0.5f };
+    switch ( kind )
+    {
+    case TwoE::LIGHT: return light;
+    case TwoE::CHOPPER: return chopper;
+    case TwoE::ENDURO: return enduro;
+    case TwoE::ADVENTURE: return adventure;
+    case TwoE::SUPERMOTO: return supermoto;
+    case TwoE::SPORT: return sport;
+    default: return naked;
+    }
+}
+
 /**
  * @brief Engine torque over the rev range.
  * @param[in] r  revs, 0..1 of the redline
@@ -39,6 +88,17 @@ float torque( float r )
 }
 
 }   // namespace
+
+float bikeLeanMax( TwoE kind )
+{
+    return bikeTrait( kind ).m_lean * DEG2RAD;
+}
+
+float bikeLean( TwoE kind, float pull, float speed )
+{
+    const float most = bikeLeanMax( kind );
+    return clampf( std::atan( pull / 9.81f ), -most, most ) * smoothstepf( 0.5f, 9.0f, speed );
+}
 
 Tuning &tuning()
 {
@@ -166,7 +226,24 @@ Pose PlayerCar::pose( const Track &track, bool body ) const
         up = Vector3Subtract( Vector3Scale( up, std::cos( pitch ) ), Vector3Scale( fwd, std::sin( pitch ) ) );
         fwd = nf;
     }
-    if ( body )
+    if ( body && m_spec.m_bike )
+    {
+        // Up over the rear wheel's contact, or the front one's, and then over about the line of the tyres.
+        const float axle = ( m_wheelie >= 0.0f ? -0.34f : 0.34f ) * m_spec.m_length;
+        const float c = std::cos( m_wheelie ), sn = std::sin( m_wheelie );
+        const Vector3 nf = Vector3Add( Vector3Scale( fwd, c ), Vector3Scale( up, sn ) );
+        const Vector3 nu = Vector3Subtract( Vector3Scale( up, c ), Vector3Scale( fwd, sn ) );
+        const Vector3 moved = Vector3Scale( Vector3Subtract( fwd, nf ), axle );
+        p.m_pos.m_x += static_cast<double>( moved.x );
+        p.m_pos.m_y += static_cast<double>( moved.y );
+        p.m_pos.m_z += static_cast<double>( moved.z );
+        if ( fallen() ) p.m_pos.m_y += 0.08 * static_cast<double>( std::abs( std::sin( m_lean ) ) );
+        fwd = nf;
+        right = Vector3Normalize( Vector3CrossProduct( fwd, nu ) );
+        up = Vector3Add( Vector3Scale( nu, std::cos( m_lean ) ), Vector3Scale( right, std::sin( m_lean ) ) );
+        right = Vector3Normalize( Vector3CrossProduct( fwd, up ) );
+    }
+    else if ( body )
     {
         // The nose dips braking and rises accelerating.
         const Vector3 nf = Vector3Add( Vector3Scale( fwd, std::cos( m_pitch ) ), Vector3Scale( up, std::sin( m_pitch ) ) );
@@ -204,7 +281,8 @@ void PlayerCar::reset( const CarSpec &spec, double s, float x, const Track &trac
 
 void PlayerCar::crash( float keep, float push )
 {
-    if ( m_crashTimer > 0.0f ) return;
+    if ( m_crashTimer > 0.0f || m_grace > 0.0f ) return;   // (the grace is a motorcycle's)
+    const float before = m_speed;
     m_speed *= keep;
     m_x += push;
     m_vx = 0.0f;
@@ -215,15 +293,26 @@ void PlayerCar::crash( float keep, float push )
     m_driftYaw = 0.0f;
     m_driftYawVel = 0.0f;
     m_shake = 1.0f;
+    if ( m_spec.m_bike ) fall( before, before * keep, push );
 }
 
 bool PlayerCar::impact( float along, float across, float yawRate, bool mayCrash )
 {
+    const float before = m_speed;
     m_speed = std::max( 0.0f, m_speed + ( m_reverse ? -along : along ) );
     m_vx += across;
     const float change = std::sqrt( along * along + across * across );
     m_shake = std::max( m_shake, clampf( change / 12.0f, 0.0f, 1.0f ) );
-    if ( !mayCrash || change < CrashChange || m_crashTimer > 0.0f ) return false;
+    if ( !mayCrash || change < CrashChange || m_crashTimer > 0.0f || m_grace > 0.0f )
+    {
+        // A motorcycle brushed by a mirror wobbles and loses a little speed.
+        if ( m_spec.m_bike && change > 0.3f && m_crashTimer <= 0.0f )
+        {
+            m_wobble = std::max( m_wobble, clampf( change / 6.0f, 0.0f, 1.0f ) );
+            m_speed *= 1.0f - 0.004f * std::min( change, 8.0f );
+        }
+        return false;
+    }
     m_crashTimer = 1.1f;
     m_spin = 0.0f;
     // A hit square on turns it little, one on a corner spins it round.
@@ -232,7 +321,72 @@ bool PlayerCar::impact( float along, float across, float yawRate, bool mayCrash 
     m_driftYaw = 0.0f;
     m_driftYawVel = 0.0f;
     m_shake = 1.0f;
+    if ( m_spec.m_bike ) fall( before, before * tuning().m_crashKeep, across );
     return true;
+}
+
+void PlayerCar::fall( float before, float resume, float hit )
+{
+    // Over to the side it leaned to, or else the one it was hit to.
+    m_fallSide = std::abs( m_lean ) > 0.15f ? std::copysign( 1.0f, m_lean ) : hit < 0.0f ? -1.0f : 1.0f;
+    m_fallTimer = FallTime;
+    m_crashTimer = FallTime;
+    m_resumeSpeed = m_reverse ? 0.0f : resume;
+    m_speed = std::min( std::max( m_speed, 0.5f * before ), FallenSpeed );
+    m_vx = clampf( m_vx + 2.0f * m_fallSide, -6.0f, 6.0f );
+    m_reverse = false;
+    m_spin = 0.0f;
+    m_spinRate = 0.0f;
+    m_wheelie = 0.0f;
+    m_wobble = 0.0f;
+    m_braking = false;
+    m_boosting = false;
+    m_eventFall = true;
+}
+
+void PlayerCar::fallStep( const Track &track, float dt, float g )
+{
+    m_fallTimer = std::max( 0.0f, m_fallTimer - dt );
+    m_crashTimer = m_fallTimer;
+    // It slides as the traffic's two-wheelers do: catching while fast, then only scraping.
+    const float speed = std::sqrt( m_speed * m_speed + m_vx * m_vx );
+    const float friction = m_airborne ? 0.0f : speed > BikeFastSpeed ? BikeSlideFast : BikeSlideSlow;
+    const float k = speed > 1e-3f ? std::max( 0.0f, speed - friction * dt ) / speed : 0.0f;
+    m_speed *= k;
+    m_vx *= k;
+    m_drift = 0.0f;
+    const float limit = track.frameAt( m_s ).m_halfWidth + 2.5f;
+    m_x = clampf( m_x + m_vx * dt, -std::max( limit, std::abs( m_x ) ), std::max( limit, std::abs( m_x ) ) );
+    m_s += static_cast<double>( m_speed * dt );
+    m_farthest = std::max( m_farthest, m_s );
+    m_lean = approach( m_lean, m_fallSide * FallenLean, 9.0f, dt );
+    m_leanVel = 0.0f;
+    m_spin = clampf( m_spin + m_fallSide * m_speed * 0.12f * dt, -1.4f, 1.4f );
+    m_yawBase = approach( m_yawBase, 0.0f, 4.0f, dt );
+    m_yawVisual = m_yawBase;
+    m_driftYaw = 0.0f;
+    m_driftAmount = 0.0f;
+    m_slip = 0.0f;
+    m_steer = approach( m_steer, 0.0f, 8.0f, dt );
+    m_pitch = m_pitchVel = 0.0f;
+    m_throttle = approach( m_throttle, 0.0f, 12.0f, dt );
+    m_rpm = approach( m_rpm, 0.12f, 6.0f, dt );
+    m_lastThrottle = 0.0f;
+    m_offroad = 0.0f;
+    m_rumble = 0.0f;
+    m_shake = approach( m_shake, 0.0f, 3.0f, dt );
+    follow( track, dt, g );
+    if ( m_fallTimer > 0.0f ) return;
+    // Back in the saddle and on the wheels, as fast as a crash leaves.
+    m_speed = std::min( m_resumeSpeed, m_spec.m_topSpeed );
+    m_vx = 0.0f;
+    m_lean = 0.0f;
+    m_spin = 0.0f;
+    m_yawBase = m_yawVisual = 0.0f;
+    m_steer = 0.0f;
+    for ( m_gear = 0; m_gear < GearCount - 1 && m_speed > 0.97f * gearTop( m_gear ); ) ++m_gear;
+    m_grace = RemountGrace;
+    m_eventRemount = true;
 }
 
 void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, bool manual )
@@ -241,6 +395,7 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     m_eventAquaplane = false;
     m_eventLanded = false;
     m_eventBackfire = false;
+    m_eventRemount = false;
     CarInput in = rawIn;
     if ( m_crashTimer > 0.0f || m_coasting )
     {
@@ -253,6 +408,15 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     const Segment   &seg = track.segment( static_cast<long>( m_s / SegmentLength ) );
     const BiomeDef  &biome = biomeDef( static_cast<BiomeE>( seg.m_blend < 0.5f ? seg.m_biome : seg.m_biomeTo ) );
     const float      g = Gravity * biome.m_gravity;
+
+    const bool       bike = m_spec.m_bike;
+    const BikeTrait &trait = bikeTrait( m_spec.m_two );
+    if ( fallen() )
+    {
+        fallStep( track, dt, g );
+        return;
+    }
+    if ( m_grace > 0.0f ) m_grace = std::max( 0.0f, m_grace - dt );
 
     // Surface: kerb, verge, puddles.
     const float ax = std::abs( m_x );
@@ -276,7 +440,7 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         m_rumble = 1.0f;
         m_eventLanded = true;
         m_landImpact = 2.5f;
-        m_shake = std::max( m_shake, 0.2f );
+        m_shake = std::max( m_shake, bike ? 0.35f : 0.2f );
     }
     // Puddles: the road's own, and in the rain the ones that gather. In the rain at speed the tyres float on them.
     float rainX = 0.0f;
@@ -301,8 +465,9 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         m_x += std::sin( static_cast<float>( m_s ) * 0.9f ) * 0.7f * m_aquaplane * dt;
         m_aquaplane = std::max( 0.0f, m_aquaplane - dt * 1.2f );
     }
+    if ( bike ) grip *= 1.0f - BikeWetLoss * std::max( 0.0f, 1.0f - m_weatherGrip );
     m_wetGrip = grip;
-    grip *= m_spec.m_grip * tuning().m_grip * ( 1.0f - 0.35f * m_offroad );
+    grip *= m_spec.m_grip * tuning().m_grip * ( 1.0f - ( bike ? trait.m_rough : 0.35f ) * m_offroad );
 
     // Reverse: the brake held at a standstill engages it; then the brake drives backwards and the throttle brakes,
     // and stopped with the throttle on, the car is in first gear again.
@@ -431,8 +596,11 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     const float feel = m_driftMode == 2 ? m_driftAmount : 0.0f;
     const float steerMax = steerLimit( m_speed, m_spec.m_topSpeed ) * ( 1.0f + 0.1f * feel );
     m_vx = approach( m_vx, m_steer * steerMax * authority,
-                     ( 3.0f + 4.0f * std::min( authority, 1.2f ) ) * ( 1.0f - 0.3f * feel ), dt );
-    m_drift = m_airborne ? m_drift : f.m_curve * m_speed * m_speed * tuning().m_centrifugal;
+                     ( 3.0f + 4.0f * std::min( authority, 1.2f ) ) * ( 1.0f - 0.3f * feel ) * ( bike ? BikeSteerQuick : 1.0f ),
+                     dt );
+    const float sideways = m_vx - m_drift;   // of the last step (the lean)
+    m_drift = m_airborne ? m_drift
+                         : f.m_curve * m_speed * m_speed * tuning().m_centrifugal * ( bike ? BikeCarried : 1.0f );
     {
         const float pull = std::abs( m_drift ) / std::max( 1.0f, steerMax * std::max( authority, 0.2f ) );
         const float want = m_driftMode == 0 || m_airborne || m_reverse || m_crashTimer > 0.0f || m_frozen
@@ -441,7 +609,8 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
                                      ( 1.0f - m_offroad );
         m_driftAmount = approach( m_driftAmount, want, want > m_driftAmount ? 2.5f : 1.6f, dt );
         // The body turns into the bend on a spring: at the bend's end it swings back a little past straight.
-        const float yawTo = ( m_drift >= 0.0f ? 1.0f : -1.0f ) * MaxDriftYaw * m_driftAmount * m_driftRoom;
+        const float yawTo = ( m_drift >= 0.0f ? 1.0f : -1.0f ) * MaxDriftYaw * m_driftAmount * m_driftRoom *
+                            ( bike ? trait.m_drift : 1.0f );
         m_driftYawVel += ( ( yawTo - m_driftYaw ) * 45.0f - m_driftYawVel * 8.0f ) * dt;
         m_driftYaw += m_driftYawVel * dt;
     }
@@ -455,6 +624,13 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
                                0.6f );
     if ( m_speed < 10.0f && in.m_throttle > 0.8f && !m_frozen ) slip = std::max( slip, 0.55f );
     if ( in.m_brake > 0.7f && m_speed > 15.0f ) slip = std::max( slip, 0.5f );
+    if ( bike )
+    {
+        // A motorcycle leans through what would have a car's tyres crying: only beyond its hold do they.
+        slip = smoothstepf( 0.9f, 1.25f, std::abs( m_drift ) / std::max( 1.0f, steerMax * std::max( authority, 0.2f ) ) );
+        if ( m_speed < 10.0f && in.m_throttle > 0.8f && !m_frozen ) slip = std::max( slip, 0.55f );
+        if ( in.m_brake > 0.7f && m_speed > 15.0f ) slip = std::max( slip, 0.5f );
+    }
     slip = std::max( slip, 0.85f * m_driftAmount );   // a drift squeals and smokes
     m_slip = ( m_airborne || m_offroad > 0.5f ) ? 0.0f : slip * smoothstepf( 2.0f, 14.0f, m_speed );
 
@@ -462,7 +638,7 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     // Backwards the nose turns the other way: backing to the left, it points to the right.
     const float yawTarget =
         ( std::atan2( lateral, std::max( m_speed, 6.0f ) ) * 1.5f + m_steer * 0.06f ) * ( m_reverse ? -1.0f : 1.0f );
-    m_yawBase = approach( m_yawBase, clampf( yawTarget, -0.6f, 0.6f ), 8.0f, dt );
+    m_yawBase = approach( m_yawBase, clampf( yawTarget, -0.6f, 0.6f ) * ( bike ? BikeYaw : 1.0f ), 8.0f, dt );
     m_yawVisual = m_yawBase + m_driftYaw;
     if ( m_crashTimer > 0.0f )
     {
@@ -493,6 +669,42 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         m_s = m_farthest - ReverseReach;   // the road behind is gone after a while
         m_speed = 0.0f;
     }
+    follow( track, dt, g );
+
+    float shake = 0.0f;
+    if ( m_rumble > 0.0f ) shake = 0.25f * smoothstepf( 5.0f, 40.0f, m_speed );
+    shake = std::max( shake, m_offroad * 0.6f * smoothstepf( 3.0f, 30.0f, m_speed ) );
+    if ( bike )
+    {
+        if ( m_unpaved && !m_airborne ) shake = std::max( shake, 0.12f * smoothstepf( 5.0f, 30.0f, m_speed ) );
+        shake *= trait.m_shake;
+
+        // The lean balances what pulls sideways: the bend's and the steering's own.
+        const float pull = f.m_curve * m_speed * m_speed + clampf( dt > 0.0f ? ( lateral - sideways ) / dt : 0.0f, -8.0f, 8.0f ) +
+                           0.5f * lateral;
+        const float leanTo = m_airborne || m_reverse || m_frozen ? 0.0f : bikeLean( m_spec.m_two, pull, m_speed );
+        const float most = bikeLeanMax( m_spec.m_two );
+        m_leanVel += ( ( leanTo - m_lean ) * 55.0f - m_leanVel * 13.0f ) * dt;
+        m_lean = clampf( m_lean + m_leanVel * dt, -most, most );
+
+        // The front lifts for a moment under full throttle in the low gears, the rear braking hard: a look only.
+        const bool  free = !m_airborne && !m_frozen && !m_reverse && m_crashTimer <= 0.0f;
+        const bool  boost = m_boosting && m_speed < 0.7f * m_spec.m_topSpeed;
+        const bool  pulling = free && m_speed > 3.0f && ( ( in.m_throttle > 0.9f && m_gear <= 1 ) || boost );
+        m_liftTime = pulling ? m_liftTime + dt : 0.0f;
+        float lift = pulling && m_liftTime < LiftLasts ? trait.m_lift * ( boost ? LiftBoost : LiftAngle ) : 0.0f;
+        if ( free && in.m_brake > 0.7f && m_speed > 12.0f ) lift = -trait.m_dive * DiveAngle;
+        m_wheelie = approach( m_wheelie, lift, 5.0f, dt );
+
+        // Gravel and sand shake the handlebar of what was not built for them.
+        const float rough = std::max( m_offroad, m_unpaved && !m_airborne ? 0.8f : 0.0f );
+        m_wobble = approach( m_wobble, trait.m_wobble * rough * smoothstepf( 4.0f, 25.0f, m_speed ), 3.0f, dt );
+    }
+    m_shake = std::max( approach( m_shake, 0.0f, 3.0f, dt ), shake );
+}
+
+void PlayerCar::follow( const Track &track, float dt, float g )
+{
     const double roadY = track.surfaceHeight( m_s, m_x );
     // How fast the road rises under it; over next to no time that cannot be told.
     const float vRoad = dt > 1e-4f ? static_cast<float>( ( roadY - m_prevRoadY ) / dt ) : m_vy;
@@ -526,11 +738,6 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         }
     }
     m_prevRoadY = roadY;
-
-    float shake = 0.0f;
-    if ( m_rumble > 0.0f ) shake = 0.25f * smoothstepf( 5.0f, 40.0f, m_speed );
-    shake = std::max( shake, m_offroad * 0.6f * smoothstepf( 3.0f, 30.0f, m_speed ) );
-    m_shake = std::max( approach( m_shake, 0.0f, 3.0f, dt ), shake );
 }
 
 }   // namespace sunstreak

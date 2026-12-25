@@ -11,6 +11,7 @@
 #include "Life.h"
 #include "Peaks.h"
 #include "Phrases.h"
+#include "Riders.h"
 #include "Season.h"
 #include "UiCommon.h"
 #include "VectorFont.h"
@@ -145,7 +146,8 @@ void Game::init()
             if ( line.rfind( "place=", 0 ) == 0 ) m_savedPlace = line.substr( 6 );
     }
     m_models.build();
-    m_carIndex = std::clamp( m_settings.m_car, 0, CarCount - 1 );
+    if ( m_options.m_car >= 0 ) m_settings.m_car = m_options.m_car;
+    m_carIndex = std::clamp( m_settings.m_car, 0, DriveCount - 1 );
     m_paintIndex = std::clamp( m_settings.m_paint, 0, PaintCount - 1 );
     m_car.m_spec = carSpec( m_carIndex );
     applyLivery();
@@ -643,6 +645,11 @@ void Game::replayStep( float dt )
     m_car.m_throttle = lerpf( a.m_throttle, b.m_throttle, k );
     m_car.m_airborne = a.m_airborne;
     m_car.m_boosting = a.m_boost;
+    m_car.m_lean = lerpf( a.m_lean, b.m_lean, k );
+    m_car.m_wheelie = lerpf( a.m_wheelie, b.m_wheelie, k );
+    m_car.m_fallTimer = a.m_fall;
+    m_car.m_grace = a.m_grace;
+    m_car.m_wobble = 0.0f;
     m_car.m_pitch = 0.0f;
     m_car.m_braking = false;
     m_car.m_steer = 0.0f;
@@ -702,7 +709,8 @@ bool Game::replayCamera()
     const uint64_t h = hash64( m_seed * 31 + static_cast<uint64_t>( post ) );
     const int      kind = static_cast<int>( h % 5 );
     if ( kind == 4 ) return false;
-    const Pose  p = m_car.pose( track );
+    // (A fallen motorcycle spins: the cameras do not go round with it.)
+    const Pose  p = m_car.fallen() ? roadPose( track, m_car.m_s, m_car.m_x, 0.0f ) : m_car.pose( track );
     const Vec3d target = poseLocal( p, 0.0f, 0.6f, 0.0f );
     if ( kind == 3 )
     {
@@ -1639,6 +1647,7 @@ void Game::beginCountdown()
     m_checkpoints = static_cast<int>( m_car.m_s / CheckpointSpacing );
     m_nextCheckpoint = ( m_checkpoints + 1 ) * CheckpointSpacing;
     m_timeLeft += bendTime( *m_track, m_car.m_s, m_nextCheckpoint, m_checkpoints );
+    m_timeLeft *= stageTimeFactor( m_car.m_spec );
     m_stage = m_track->stageAt( m_car.m_s );
     m_overtakes = 0;
     m_nearMisses = 0;
@@ -1757,8 +1766,8 @@ void Game::settingsChanged()
 void Game::progress( double ds )
 {
     if ( ds <= 0.0 || ds > 500.0 ) return;
-    bool cars[CarCount], paints[PaintCount];
-    for ( int i = 0; i < CarCount; ++i ) cars[i] = m_records.carUnlocked( i );
+    bool cars[DriveCount], paints[PaintCount];
+    for ( int i = 0; i < DriveCount; ++i ) cars[i] = m_records.carUnlocked( i );
     for ( int i = 0; i < PaintCount; ++i ) paints[i] = m_records.paintUnlocked( i );
     m_records.m_totalKm += ds / 1000.0;
     const BiomeMix mix = m_track->biomeMix( m_car.m_s );
@@ -1860,8 +1869,8 @@ void Game::progress( double ds )
         m_postcardWanted = static_cast<int>( here );
         m_postcardAt = std::max( at, m_car.m_s + 60.0 );
     }
-    for ( int i = 0; i < CarCount; ++i )
-        if ( !cars[i] && m_records.carUnlocked( i ) ) popup( "NEW CAR", carSpec( i ).m_name, Gold, 0.9f, 3.0f, true );
+    for ( int i = 0; i < DriveCount; ++i )
+        if ( !cars[i] && m_records.carUnlocked( i ) ) popup( "NEW VEHICLE", carSpec( i ).m_name, Gold, 0.9f, 3.0f, true );
     for ( int i = 0; i < PaintCount; ++i )
         if ( !paints[i] && m_records.paintUnlocked( i ) ) popup( "NEW PAINT", paintName( i ), Gold, 0.8f, 3.0f, true );
 }
@@ -2016,7 +2025,7 @@ void Game::frame( float dt )
                 m_resultPage = 0;
             }
         }
-        else if ( ( m_timeUp && ( m_car.m_speed < 0.5f || m_timeUpFor > 5.0f ) ) ||
+        else if ( ( m_timeUp && !m_car.fallen() && ( m_car.m_speed < 0.5f || m_timeUpFor > 5.0f ) ) ||
                   ( m_finishedTrack && m_finishedFor > 2.5f ) )
         {
             endTimeAttack();
@@ -2282,6 +2291,10 @@ void Game::simulate( float dt, bool autopilotOn )
         f.m_throttle = m_car.m_throttle;
         f.m_airborne = m_car.m_airborne;
         f.m_boost = m_car.m_boosting;
+        f.m_lean = m_car.m_lean;
+        f.m_wheelie = m_car.m_wheelie;
+        f.m_fall = m_car.m_fallTimer;
+        f.m_grace = m_car.m_grace;
         for ( TrafficCar &c : m_traffic.m_cars )
             if ( std::abs( c.m_s - m_car.m_s ) < 400.0 )
             {
@@ -2355,6 +2368,49 @@ void Game::simulate( float dt, bool autopilotOn )
     }
 }
 
+void Game::riderEvents()
+{
+    if ( m_car.m_eventFall )
+    {
+        // Rider and passenger come off to the side the machine goes down to.
+        m_car.m_eventFall = false;
+        const Ride  ride = playerRide( m_car.m_spec.m_two, paintColor( m_paintIndex ), paintColor( m_settings.m_decalColor ) );
+        const float side = m_car.m_fallSide, speed = m_car.m_speed;
+        m_traffic.throwRider( ride.m_look[0], ride.m_helmet[0], m_car.m_s, m_car.m_x + side * 0.7f, speed * 0.8f,
+                              side * 1.8f );
+        if ( m_passenger.m_state == PassengerStateE::ABOARD )
+        {
+            const Ride two = makeRide( m_car.m_spec.m_two, FleetE::EUROPE, static_cast<uint64_t>( m_passenger.m_look ) + 11 );
+            m_traffic.throwRider( two.m_look[1], Color{ 208, 212, 218, 255 }, m_car.m_s - 0.8, m_car.m_x + side * 1.1f,
+                                  speed * 0.65f, side * 2.6f );
+        }
+    }
+    if ( !m_car.m_eventRemount ) return;
+    m_traffic.removePlayerRiders();
+    // Back on the road in the free lane of its own side that is nearest to where the machine lies.
+    Track         &track = *m_track;
+    const Segment &seg = track.segment( static_cast<long>( m_car.m_s / SegmentLength ) );
+    int            first = 0, last = 0, from = 0, to = -1;
+    seg.ownCarriage( first, last );
+    const bool both = m_traffic.oncomingLanes( track, seg, from, to ) > 0;
+    float      best = m_car.m_x, bestCost = 1.0e9f;
+    for ( int lane = first; lane <= last; ++lane )
+    {
+        if ( both && lane >= from && lane <= to ) continue;
+        const float x = seg.laneX( lane );
+        float       cost = std::abs( x - m_car.m_x );
+        for ( const TrafficCar &c : m_traffic.m_cars )
+            if ( c.m_s - m_car.m_s > -12.0 && c.m_s - m_car.m_s < 35.0 && std::abs( c.m_x - x ) < 2.0f ) cost += 50.0f;
+        if ( cost < bestCost )
+        {
+            best = x;
+            bestCost = cost;
+        }
+    }
+    m_car.m_x = best;
+    m_car.m_y = track.surfaceHeight( m_car.m_s, m_car.m_x );
+}
+
 void Game::step( float h, const CarInput &in )
 {
     Track     &track = *m_track;
@@ -2393,6 +2449,7 @@ void Game::step( float h, const CarInput &in )
         if ( m_car.m_draft > 0.5f ) m_lastDraft = m_time;
     }
     m_car.update( in, track, h, manual );
+    riderEvents();
     if ( m_car.m_driftAmount > 0.5f && m_car.m_crashTimer <= 0.0f )
     {
         // Drifting counts its metres and, with its feel on, fills the boost tank a little (LOOK ONLY leaves the drive
@@ -2499,6 +2556,7 @@ void Game::step( float h, const CarInput &in )
         // The police: a patrol car of the country now and then; too fast past it, a chase until caught or away.
         PoliceEvents pe;
         const bool enabled = m_settings.m_police && !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp;
+        if ( m_car.fallen() ) m_police.m_beside = 0.0f;   // nobody is stopped while they get up
         m_police.update( h, track, m_car.m_s, m_car.m_x, m_car.m_speed, m_car.m_spec.m_topSpeed, m_traffic, m_models,
                          enabled, pe );
         PlayerHit bumped;
@@ -2619,7 +2677,8 @@ void Game::step( float h, const CarInput &in )
         // Hitchhikers: stop beside them, take them to the next place in time, and they thank you in their language.
         PassengerEvents pe;
         const bool enabled = !m_demo && !m_setup.m_race && m_state == StateE::RACE && !m_timeUp && !m_finishedTrack;
-        m_passenger.update( h, track, m_car.m_s, m_car.m_x, m_car.m_speed, enabled, pe );
+        // (A fallen rider picks nobody up, however slowly the machine slides.)
+        m_passenger.update( h, track, m_car.m_s, m_car.m_x, m_car.fallen() ? 100.0f : m_car.m_speed, enabled, pe );
         const char *from = m_passenger.m_from.empty() ? nullptr : m_passenger.m_from.c_str();
         const JobE  job = m_passenger.m_job;
         const char *to = biomeDef( m_passenger.m_to ).m_name;
@@ -2666,7 +2725,7 @@ void Game::step( float h, const CarInput &in )
         if ( pe.m_late )
         {
             popup( "TOO LATE",
-                   job == JobE::HITCHHIKER ? "YOUR PASSENGER GOT OUT"
+                   job == JobE::HITCHHIKER ? "YOUR PASSENGER GAVE UP"
                    : job == JobE::ORGAN    ? "THE HOSPITAL HAD TO WAIT"
                                            : "THE PARCEL WAS NOT THERE IN TIME",
                    Red, 0.9f, 2.6f );
@@ -2710,7 +2769,7 @@ void Game::step( float h, const CarInput &in )
 
     // Solid things beside the road.
     const double height = m_car.m_y - track.surfaceHeight( m_car.m_s, m_car.m_x );
-    if ( m_car.m_crashTimer <= 0.0f && height < 1.5 )
+    if ( m_car.m_crashTimer <= 0.0f && m_car.m_grace <= 0.0f && height < 1.5 )
     {
         m_colliders.clear();
         m_world.collidersNear( m_car.m_s, 10.0, m_colliders );
@@ -2879,8 +2938,9 @@ void Game::timeAttackRules( float h )
         if ( !m_timeUp && m_mode != ModeE::TRAVEL )
         {
             const float bonus =
-                checkpointBonus( m_checkpoints ) +
-                bendTime( *m_track, m_nextCheckpoint, m_nextCheckpoint + CheckpointSpacing, m_checkpoints );
+                stageTimeFactor( m_car.m_spec ) *
+                ( checkpointBonus( m_checkpoints ) +
+                  bendTime( *m_track, m_nextCheckpoint, m_nextCheckpoint + CheckpointSpacing, m_checkpoints ) );
             m_timeLeft += bonus;
             m_score += 1000.0;
             bonusText = format( "+%.1f SEC", bonus );
@@ -3483,6 +3543,9 @@ void Game::handleEvents()
         sparks( poseLocal( pose, 0.0f, 0.6f, 1.5f ), 36, 9.0f );
         m_combo = 1;
     }
+    if ( m_car.fallen() && m_car.m_speed > 2.0f && !m_car.m_airborne )
+        sparks( poseLocal( m_car.pose( *m_track, false ), -0.35f * m_car.m_fallSide, 0.15f, m_particles.m_rng.range( -0.7f, 0.7f ) ),
+                2, 4.0f );
     if ( m_scraping )
     {
         sparks( poseLocal( pose, -m_scrapeSide * m_car.m_spec.m_width * 0.5f, 0.4f, 0.5f ), 2, 4.0f );
@@ -3558,10 +3621,13 @@ void Game::emitParticles( float dt )
     const Environment env = sceneEnvironment( m_car.m_s );
     const Surface     surf = surfaceAt( track, m_car.m_s );
     const Vector3     carVel = Vector3Scale( pose.m_forward, m_car.m_speed );
-    const float       rearZ = -m_car.m_spec.m_length * 0.3f;
+    // A motorcycle has its wheels in one line: smoke, dust, spray and marks come from there.
+    const bool        bike = m_car.m_spec.m_bike;
+    const float       rearZ = -m_car.m_spec.m_length * ( bike ? 0.34f : 0.3f );
+    const float       wheelX = bike ? 0.0f : 0.8f;
 
     // In a drift the outer rear tyre smokes most (+x is the car's left; the bend pushes outwards).
-    const float outerX = m_car.m_drift >= 0.0f ? 0.8f : -0.8f;
+    const float outerX = m_car.m_drift >= 0.0f ? wheelX : -wheelX;
     if ( m_car.m_slip > 0.25f )
     {
         // It must not hide who is where on the road: thin outside a drift, and hardly any when the car is slow.
@@ -3571,7 +3637,7 @@ void Game::emitParticles( float dt )
         {
             Particle p;
             const bool outer = m_car.m_driftAmount > 0.3f && r.uniform() < 0.75f;
-            p.m_pos = poseLocal( pose, outer ? outerX : ( i % 2 ? 0.8f : -0.8f ), 0.25f, rearZ );
+            p.m_pos = poseLocal( pose, outer ? outerX : ( i % 2 ? wheelX : -wheelX ), 0.25f, rearZ );
             p.m_vel = Vector3Add( Vector3Scale( carVel, 0.3f ),
                                   Vector3{ r.range( -1.5f, 1.5f ), r.range( 0.4f, 1.4f ), r.range( -1.5f, 1.5f ) } );
             p.m_maxLife = r.range( 0.6f, 1.0f );
@@ -3609,9 +3675,9 @@ void Game::emitParticles( float dt )
         const Pose  wheels = m_car.pose( track, false );
         for ( int w = 0; w < 2; ++w )
         {
-            const float x = ( w == 0 ? -1.0f : 1.0f ) * ( m_car.m_spec.m_width * 0.5f - 0.25f );
+            const float x = bike ? 0.0f : ( w == 0 ? -1.0f : 1.0f ) * ( m_car.m_spec.m_width * 0.5f - 0.25f );
             const Vec3d at = poseLocal( wheels, x, 0.025f, rearZ );
-            if ( !mark )
+            if ( !mark || ( bike && w == 1 ) || m_car.fallen() )
             {
                 m_skidOn[w] = false;
                 continue;
@@ -3724,7 +3790,8 @@ void Game::emitParticles( float dt )
         for ( int i = emitCount( dirt * m_car.m_speed * 1.2f * dusty, dt, r ); i > 0; --i )
         {
             Particle p;
-            p.m_pos = poseLocal( pose, r.range( -0.9f, 0.9f ), 0.2f, rearZ - 0.3f );
+            const float half = bike ? 0.25f : 0.9f;
+            p.m_pos = poseLocal( pose, r.range( -half, half ), 0.2f, rearZ - 0.3f );
             p.m_vel = Vector3Add( Vector3Scale( carVel, 0.4f ),
                                   Vector3{ r.range( -1.2f, 1.2f ), r.range( 0.5f, 1.8f ), r.range( -1.2f, 1.2f ) } );
             p.m_maxLife = r.range( 0.9f, 1.6f );
@@ -3784,7 +3851,7 @@ void Game::emitParticles( float dt )
         for ( int i = emitCount( m_car.m_speed * 0.7f * amount, dt, r ); i > 0; --i )
         {
             Particle p;
-            p.m_pos = poseLocal( pose, ( i % 2 ? 0.8f : -0.8f ), 0.2f, rearZ - 0.2f );
+            p.m_pos = poseLocal( pose, i % 2 ? wheelX : -wheelX, 0.2f, rearZ - 0.2f );
             p.m_vel = Vector3Add( Vector3Scale( carVel, 0.55f ),
                                   Vector3{ r.range( -1.0f, 1.0f ), r.range( 0.5f, 1.5f ) + m_car.m_aquaplane * 2.0f,
                                            r.range( -1.0f, 1.0f ) } );
@@ -3971,7 +4038,11 @@ void Game::updateCamera( float dt )
     m_swingVel += ( ( swingTo - m_swing ) * 38.0f - m_swingVel * 2.2f ) * dt +
                   ( m_car.m_shake > 0.2f ? std::sin( m_time * 53.0f ) * m_car.m_shake * 6.0f * dt : 0.0f );
     m_swing = clampf( m_swing + m_swingVel * dt, -1.1f, 1.1f );
-    m_cockpit = mode == 3;
+    // A motorcycle's rider sees the road past the bars, without a dashboard drawn over it.
+    const bool bike = m_car.m_spec.m_bike;
+    const bool fallen = m_car.fallen();
+    m_camLean = approach( m_camLean, bike && !fallen ? m_car.m_lean : 0.0f, 9.0f, dt );
+    m_cockpit = mode == 3 && !bike;
     if ( mode == 4 )
     {
         // From above (--camera 4, for screenshots of the road's shape): high behind the car, looking down at it.
@@ -3979,6 +4050,28 @@ void Game::updateCamera( float dt )
         m_cam.m_pos = poseLocal( p, 0.0f, 120.0f, -150.0f );
         m_cam.m_forward = Vector3Normalize( relativeTo( poseLocal( p, 0.0f, 0.0f, 60.0f ), m_cam.m_pos ) );
         m_cam.m_up = Vector3{ 0.0f, 1.0f, 0.0f };
+    }
+    else if ( bike && ( mode == 2 || mode == 3 ) )
+    {
+        // From the saddle (the rider's eyes, the horizon leaning half as far) or at the height of the headlight; over
+        // a fallen machine the view stays level behind it.
+        const Pose    p = m_car.pose( track );
+        const Vector3 eyes = m_models.m_bike.m_eyes;
+        const Vector3 head = twoShape( m_car.m_spec.m_two ).m_head;
+        if ( fallen )
+        {
+            m_cam.m_pos = track.pointAt( m_car.m_s - 2.5, m_car.m_x, 1.3f );
+            m_cam.m_forward = Vector3Normalize( relativeTo( track.pointAt( m_car.m_s + 10.0, m_car.m_x, 0.5f ), m_cam.m_pos ) );
+            m_cam.m_up = f.m_up;
+        }
+        else
+        {
+            m_cam.m_pos = mode == 3 ? poseLocal( p, eyes.x, eyes.y, eyes.z ) : poseLocal( p, 0.0f, head.y + 0.08f, head.z + 0.1f );
+            Vector3 fwd = Vector3Add( Vector3Scale( f.m_forward, 0.55f ), Vector3Scale( p.m_forward, 0.45f ) );
+            if ( mode == 3 ) fwd.y -= 0.17f;   // down enough to see the bars and the instruments
+            m_cam.m_forward = Vector3Normalize( fwd );
+            m_cam.m_up = Vector3Normalize( Vector3Lerp( f.m_up, p.m_up, 0.5f ) );
+        }
     }
     else if ( mode == 3 )
     {
@@ -4000,8 +4093,9 @@ void Game::updateCamera( float dt )
     }
     else
     {
-        float back = ( mode == 0 ? 6.4f : 9.2f ) + sn * 0.9f;
-        float height = mode == 0 ? 2.1f : 3.1f;
+        // A little closer and lower behind a motorcycle.
+        float back = ( mode == 0 ? ( bike ? 5.1f : 6.4f ) : ( bike ? 7.6f : 9.2f ) ) + sn * 0.9f;
+        float height = mode == 0 ? ( bike ? 1.85f : 2.1f ) : ( bike ? 2.7f : 3.1f );
         if ( m_demo ) back += 2.0f * std::sin( m_time * 0.15f );
         m_camX = m_camInit ? approach( m_camX, m_car.m_x * 0.82f, 5.0f, dt ) : m_car.m_x * 0.82f;
         const double camS = m_car.m_s - back;
@@ -4009,12 +4103,15 @@ void Game::updateCamera( float dt )
         const double want = std::max( pos.m_y + height, m_car.m_y + height * 0.75 );
         m_camY = m_camInit ? m_camY + ( want - m_camY ) * ( 1.0 - std::exp( -8.0 * dt ) ) : want;
         pos.m_y = m_camY;
-        Vec3d look = track.pointAt( m_car.m_s + 16.0 + sn * 8.0f, m_car.m_x * 0.55f, 1.0f );
+        // (Back in the saddle the machine takes a lane: the view follows it over, without a jump.)
+        Vec3d look = track.pointAt( m_car.m_s + 16.0 + sn * 8.0f, bike ? m_camX * 0.67f : m_car.m_x * 0.55f, 1.0f );
         look.m_y += lift * 0.6f;
         m_cam.m_pos = pos;
         m_cam.m_forward = Vector3Normalize( relativeTo( look, pos ) );
         const Vector3 up = Vector3Normalize( Vector3Lerp( Vector3{ 0, 1, 0 }, f.m_up, 0.5f ) );
-        const float   roll = -m_car.m_steer * 0.025f - clampf( m_car.m_drift * 0.002f, -0.03f, 0.03f );
+        // Behind a motorcycle the horizon leans a quarter as far as the machine.
+        const float roll = bike ? 0.25f * m_camLean
+                                : -m_car.m_steer * 0.025f - clampf( m_car.m_drift * 0.002f, -0.03f, 0.03f );
         const Vector3 right = Vector3Normalize( Vector3CrossProduct( m_cam.m_forward, up ) );
         m_cam.m_up = Vector3Normalize(
             Vector3Add( Vector3Scale( up, std::cos( roll ) ), Vector3Scale( right, std::sin( roll ) ) ) );
@@ -4054,8 +4151,9 @@ void Game::updateCamera( float dt )
         m_cockpit = false;
         const Pose  p = m_car.pose( track );
         const float a = m_time * 0.3f;
-        m_cam.m_pos =
-            poseLocal( p, std::sin( a ) * 6.5f, 1.7f + 0.4f * std::sin( m_time * 0.21f ), std::cos( a ) * 6.5f );
+        const float radius = bike ? 3.9f : 6.5f, high = bike ? 1.35f : 1.7f;
+        m_cam.m_pos = poseLocal( p, std::sin( a ) * radius, high + ( bike ? 0.25f : 0.4f ) * std::sin( m_time * 0.21f ),
+                                 std::cos( a ) * radius );
         m_cam.m_forward = Vector3Normalize( relativeTo( poseLocal( p, 0.0f, 0.55f, 0.0f ), m_cam.m_pos ) );
         m_cam.m_up = p.m_up;
         m_cam.m_fovY = 50.0f;
@@ -4099,6 +4197,8 @@ void Game::updateAudio()
     s.m_limiter = s.m_active && m_car.m_rpm > 0.985f && m_car.m_throttle > 0.5f && !m_car.m_boosting;
     s.m_shifting = m_car.m_shiftTimer > 0.0f;
     s.m_cylinders = m_car.m_spec.m_cylinders;
+    s.m_bike = m_car.m_spec.m_bike;
+    s.m_wind = m_car.m_spec.m_bike && !m_demo && m_settings.m_camera == 3 ? 1.4f : 1.0f;
     s.m_idle = m_car.m_spec.m_idle;
     s.m_redline = m_car.m_spec.m_redline;
     s.m_bright = m_car.m_spec.m_bright;
@@ -4202,6 +4302,7 @@ void Game::updateAudio()
             const float near = clampf( 1.0f - static_cast<float>( std::abs( c.m_s - m_car.m_s ) ) / 60.0f, 0.0f, 1.0f );
             a.m_scrape = std::max( a.m_scrape, near * clampf( sliding / 8.0f, 0.0f, 1.0f ) );
         }
+    if ( m_car.fallen() && s.m_active ) a.m_scrape = std::max( a.m_scrape, clampf( m_car.m_speed / 8.0f, 0.0f, 1.0f ) );
     m_audio.setAmbience( a );
     updatePlaceSounds();
 

@@ -88,6 +88,9 @@ struct Synth
     std::atomic<float>    m_idle{ 900.0f };       ///< its idle revs
     std::atomic<float>    m_redline{ 7800.0f };   ///< its redline
     std::atomic<float>    m_bright{ 1.0f };       ///< the exhaust's brightness
+    std::atomic<bool>     m_bike{ false };        ///< a motorcycle's engine
+    std::atomic<float>    m_windGain{ 1.0f };     ///< factor on the wind of the speed
+    float                 m_engSpan = 1.0f;       ///< this firing interval against the engine's mean one
     std::atomic<float>    m_sfxVol{ 0.9f };       ///< effects volume 0..1
     std::atomic<float>    m_musicVol{ 0.7f };     ///< music volume 0..1
     std::atomic<int>      m_musicCmd{ 0 };        ///< 1 start, 2 stop
@@ -721,7 +724,10 @@ struct Synth
         const int   cyl = m_cylinders.load( std::memory_order_relaxed );
         const float idle = m_idle.load( std::memory_order_relaxed ), red = m_redline.load( std::memory_order_relaxed );
         const float bright = m_bright.load( std::memory_order_relaxed );
-        const float fire = ( idle + m_engRpm * ( red - idle ) ) / 60.0f * static_cast<float>( cyl ) * 0.5f;
+        const bool  bike = m_bike.load( std::memory_order_relaxed );
+        // (A motorcycle's "3" is the twin with its crank pins 270 degrees apart.)
+        const int   firing = bike && cyl == 3 ? 2 : cyl;
+        const float fire = ( idle + m_engRpm * ( red - idle ) ) / 60.0f * static_cast<float>( firing ) * 0.5f;
         if ( ( m_engCoef++ & 31 ) == 0 )
         {
             m_engBody.set( ( 250.0f + 2600.0f * ( 0.25f + 0.75f * load ) * ( 0.35f + m_engRpm ) ) * bright, 0.9f );
@@ -735,17 +741,26 @@ struct Synth
         }
 
         // Firing pulses of a cross-plane V8: uneven, slightly random.
-        m_engPhase += fire / SampleRate;
+        m_engPhase += fire / SampleRate / m_engSpan;
         if ( m_engPhase >= 1.0f )
         {
-            m_engPhase -= 1.0f;
+            m_engPhase = std::min( m_engPhase - 1.0f, 0.5f );
             ++m_engCount;
             m_engPulseAmp = 0.8f + 0.35f * m_engN.unit();
+            // The twins fire unevenly: the 45 degree V after 315 and 405 degrees of the crank, the 270 degree twin
+            // after 270 and 450. A single's and a V-twin's idle wanders besides.
+            const float even = !bike ? 1.0f : cyl == 2 ? 0.875f : cyl == 3 ? 0.75f : 1.0f;
+            m_engSpan = m_engCount & 1 ? even : 2.0f - even;
+            if ( bike && cyl <= 2 )
+                m_engSpan *= 1.0f + ( m_engN.unit() - 0.5f ) * 0.24f * std::max( 0.0f, 1.0f - m_engRpm * 4.0f );
             const int k = m_engCount & 3;
             m_engUneven = cyl != 8 ? 1.0f : k == 1 ? 1.3f : k == 3 ? 0.85f : 1.0f;
             if ( m_engThr < 0.1f && m_engRpm > 0.55f && m_engN.unit() < 0.02f * m_engRpm ) m_engPop = 1.0f;
         }
-        const float decay = ( 4.0f + 10.0f * ( 1.0f - load * 0.8f ) ) * ( cyl >= 12 ? 1.6f : cyl <= 4 ? 0.8f : 1.0f );
+        // The few big cylinders of a motorcycle thump one by one: each pulse dies sooner within its interval.
+        const float thump = !bike || cyl == 4 ? 1.0f : cyl == 1 ? 1.9f : 1.5f;
+        const float decay = ( 4.0f + 10.0f * ( 1.0f - load * 0.8f ) ) * thump *
+                            ( cyl >= 12 ? 1.6f : cyl <= 4 ? 0.8f : 1.0f ) * ( bike ? m_engSpan : 1.0f );
         float       pulse =
             std::exp( -m_engPhase * decay ) * m_engPulseAmp * m_engUneven - ( 1.0f - std::exp( -decay ) ) / decay;
         m_engSub += fire * 0.5f / SampleRate;
@@ -791,7 +806,7 @@ struct Synth
         if ( m_engFlutter >= 1.0f ) m_engFlutter -= 1.0f;
         const float wind = m_engSpeed / 85.0f;
         const float shelter = ( 1.0f - 0.55f * m_engDraft ) * ( 1.0f + 0.5f * m_engDraft * std::sin( Pi2 * m_engFlutter ) );
-        env += m_engWind.low( m_engN.next() ) * wind * wind * 0.5f * shelter;
+        env += m_engWind.low( m_engN.next() ) * wind * wind * 0.5f * shelter * m_windGain.load( std::memory_order_relaxed );
         m_engRumblePh += ( 45.0f + m_engSpeed * 1.4f ) / SampleRate;
         if ( m_engRumblePh >= 1.0f ) m_engRumblePh -= 1.0f;
         env += m_engRumbleF.low( m_engRumblePh < 0.5f ? 1.0f : -1.0f ) * m_engRumble * 0.2f *
@@ -1176,6 +1191,27 @@ void Audio::setEngine( const EngineState &s )
     g_synth->m_idle = s.m_idle;
     g_synth->m_redline = s.m_redline;
     g_synth->m_bright = s.m_bright;
+    g_synth->m_bike = s.m_bike;
+    g_synth->m_windGain = s.m_wind;
+}
+
+std::vector<float> Audio::renderEngineAlone( const EngineState &state, float seconds )
+{
+    auto synth = std::make_unique<Synth>();
+    synth->m_active = state.m_active;
+    synth->m_rpm = state.m_rpm;
+    synth->m_throttle = state.m_throttle;
+    synth->m_speed = state.m_speed;
+    synth->m_cylinders = state.m_cylinders;
+    synth->m_idle = state.m_idle;
+    synth->m_redline = state.m_redline;
+    synth->m_bright = state.m_bright;
+    synth->m_bike = state.m_bike;
+    synth->m_windGain = state.m_wind;
+    for ( unsigned i = 0; i < static_cast<unsigned>( SampleRate ); ++i ) synth->renderEngine();
+    std::vector<float> out( static_cast<size_t>( seconds * SampleRate ) );
+    for ( float &v : out ) v = synth->renderEngine() * EngineTrim;
+    return out;
 }
 
 void Audio::setAmbience( const Ambience &a )

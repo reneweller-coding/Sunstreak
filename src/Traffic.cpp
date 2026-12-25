@@ -438,6 +438,23 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     while ( m_debris.size() > DebrisMax ) m_debris.erase( m_debris.begin() );
 }
 
+void Traffic::throwRider( const Look &look, Color helmet, double s, float x, float vs, float vx )
+{
+    Rider r;
+    r.m_player = true;
+    r.m_look = look;
+    r.m_helmeted = true;
+    r.m_helmet = helmet;
+    r.m_s = s;
+    r.m_x = x;
+    r.m_vs = std::min( vs, RiderSpeed );
+    r.m_vx = clampf( vx, -3.0f, 3.0f );
+    r.m_vh = 1.5f;
+    r.m_air = r.m_h;
+    r.m_lieAngle = -Tau * 0.25f;
+    m_riders.push_back( r );
+}
+
 void Traffic::wreckStep( TrafficCar &c, float dt, const Track &track )
 {
     const Segment &seg = track.segment( static_cast<long>( c.m_s / SegmentLength ) );
@@ -590,7 +607,7 @@ void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player 
         // Where the car stands or only rolls, whoever is on the road there is moved clear of it, sideways: nobody lies
         // under it. (The car may stand across the road after a spin.)
         const bool slow = std::abs( player.m_speed ) < RiderPushSpeed;
-        if ( slow && !player.m_airborne && r.m_state != RiderStateE::FLIES )
+        if ( slow && !player.m_airborne && r.m_state != RiderStateE::FLIES && !r.m_player )
         {
             const float c = std::abs( std::cos( player.m_yawVisual ) ), s = std::abs( std::sin( player.m_yawVisual ) );
             const float halfL = 0.5f * ( c * player.m_spec.m_length + s * player.m_spec.m_width );
@@ -606,7 +623,7 @@ void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player 
                 r.m_x += clampf( to - r.m_x, -RiderPush * dt, RiderPush * dt );
             }
         }
-        if ( !slow && !player.m_airborne && r.m_state != RiderStateE::FLIES &&
+        if ( !slow && !player.m_airborne && !r.m_player && r.m_state != RiderStateE::FLIES &&
              r.m_state != RiderStateE::SLIDES &&
              std::abs( ds ) < static_cast<double>( player.m_spec.m_length ) * 0.5 + 0.8 &&
              std::abs( dx ) < player.m_spec.m_width * 0.5f + 0.35f )
@@ -650,7 +667,7 @@ void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player 
                 {
                     r.m_state = RiderStateE::LIES;
                     r.m_angle = r.m_lieAngle;
-                    r.m_timer = m_rngCrash.range( 1.5f, 2.2f );
+                    r.m_timer = r.m_player ? 0.1f : m_rngCrash.range( 1.5f, 2.2f );
                 }
             }
             // A body turning over is held clear of the road.
@@ -682,6 +699,7 @@ void Traffic::ridersStep( float dt, const Track &track, const PlayerCar &player 
             const float side = r.m_x >= 0.0f ? 1.0f : -1.0f;
             r.m_h = 0.9f;
             r.m_angle = 0.0f;
+            if ( r.m_player ) break;   // on their feet, about to get on again
             r.m_yaw = side * Tau * 0.25f;
             r.m_stride = 0.5f;
             r.m_x += side * 1.6f * dt;

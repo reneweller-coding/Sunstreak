@@ -690,7 +690,7 @@ bool Ghost::load( const std::string &dir, const std::string &code )
         m_best.clear();
         m_metric = -1e300;
     }
-    m_car = std::clamp( m_car, 0, CarCount - 1 );
+    m_car = std::clamp( m_car, 0, DriveCount - 1 );
     m_paint = std::clamp( m_paint, 0, PaintCount - 1 );
     return ok && !m_best.empty();
 }

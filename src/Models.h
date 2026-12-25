@@ -82,6 +82,21 @@ struct Livery
     bool operator==( const Livery &o ) const = default;
 };
 
+/** @brief The player's motorcycle on the card: the pieces of RideParts (Riders.h), each drawn on its own. */
+struct BikeMeshes
+{
+    Mesh    m_frame{};     ///< all that stands still against the machine
+    Mesh    m_front{};     ///< what steers
+    Mesh    m_wheel[2]{};  ///< front and rear wheel, each about its own middle
+    Mesh    m_rider{};     ///< the rider
+    Mesh    m_pillion{};   ///< the passenger
+    Vector3 m_axle[2]{};   ///< the wheels' middles
+    Vector3 m_steerAt{};   ///< a point on the steering axis
+    float   m_rake = 0;    ///< the axis leans back by this (rad)
+    Vector3 m_eyes{};      ///< the rider's eyes
+    bool    m_on = false;  ///< built: the player is on a motorcycle
+};
+
 /** @brief A car or a motorcycle the player can drive. */
 struct CarSpec
 {
@@ -637,6 +652,14 @@ public:
     void buildLivery( const Livery &livery );
 
     /**
+     * @brief A motorcycle with its rider in one piece, for a ghost (built when first asked for, or another one).
+     * @param[in] car    which (the motorcycles' indices, carSpec())
+     * @param[in] paint  its paint
+     * @return the mesh
+     */
+    const Mesh &ghostBike( int car, int paint );
+
+    /**
      * @brief Builds the player's number plate (again if it changed).
      * @param[in] country  the home country (empty: no plate)
      * @param[in] text     what it says (empty: no plate)
@@ -666,6 +689,9 @@ public:
     Mesh                      m_liveryBody{};        ///< the same without its wheels (they turn and steer, drawn apart)
     Mesh                      m_liveryWheel{};       ///< one of its wheels, its axle along x, its hub on +x
     std::array<Vector3, 2>    m_liveryWheelAt{};     ///< its left front and left rear wheels' centres (+x is left)
+    BikeMeshes                m_bike{};              ///< the player's motorcycle, if it is one he rides
+    Mesh                      m_ghostBike{};         ///< ghostBike()
+    int                       m_ghostBikeOf = -1;    ///< and whose it is (car and paint)
     std::vector<VehicleModel> m_traffic;             ///< traffic, paints included
     std::vector<ParkedModel>  m_parked;   ///< what parks along a town's streets: everyday cars, and what each region drives
     std::vector<MeshBuilder> m_parkedBodies;   ///< the everyday bodies in key colours, per BodyE parked and from afar
@@ -686,6 +712,7 @@ public:
     Mesh                m_playerPlate{};   ///< the player's number plate, facing -z (none: no vertices)
     std::string         m_playerPlateOf;   ///< what m_playerPlate shows (style, code, text)
     std::vector<Mesh>   m_hitchhikers;     ///< the HITCHHIKER shapes, +x towards the road
+    std::vector<char>   m_hitchhikerRides;   ///< of them, who can ride pillion on a motorcycle
     std::array<Mesh, 3> m_couriers{};      ///< COURIER_PARCEL, COURIER_MEDIC, COURIER_OFFICER
     Mesh                m_waitingMark{};   ///< WAITING_MARK: the arrow over whoever waits for the player
     std::vector<std::array<Mesh, 2>> m_trains;   ///< per train (trainLines()): its power car and a coach, +z ahead

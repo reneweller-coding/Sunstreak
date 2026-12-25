@@ -80,6 +80,8 @@ struct EngineState
     float m_idle = 900.0f;       ///< idle rpm
     float m_redline = 7800.0f;   ///< redline rpm
     float m_bright = 1.0f;       ///< tone brightness
+    bool  m_bike = false;        ///< a motorcycle's engine: 1 single, 2 V-twin, 3 even twin, 4 in line
+    float m_wind = 1.0f;         ///< factor on the wind of the speed (from a motorcycle's saddle more)
 };
 
 /** @brief The sounds of the place around the car (set once per frame; the synthesis glides between them). */
@@ -206,6 +208,14 @@ public:
      * @return interleaved stereo at 48 kHz
      */
     static std::vector<float> renderPlaces( const std::vector<SoundE> &sounds, float seconds );
+
+    /**
+     * @brief Renders the engine alone, offline, as it sounds at one steady state (its level is checked there).
+     * @param[in] state    the engine and what it does
+     * @param[in] seconds  the length
+     * @return mono at 48 kHz, after the first second in which it starts up
+     */
+    static std::vector<float> renderEngineAlone( const EngineState &state, float seconds );
 
     /**
      * @brief The command line's --sound-test: writes one sound (or "mix", three at once) as a WAV file without opening a

@@ -6,6 +6,8 @@
 #include "Season.h"
 #include "Game.h"
 
+#include "Riders.h"
+
 #include "ModelSheet.h"
 
 #include "Achievements.h"
@@ -439,12 +441,12 @@ void Game::menus( const MenuInput &m )
     {
         std::string why;
         if ( !m_records.carUnlocked( m_carIndex ) )
-            why = "CAR  -  " + Records::carRequirement( m_carIndex );
+            why = "VEHICLE  -  " + Records::carRequirement( m_carIndex );
         else if ( !m_records.paintUnlocked( m_paintIndex ) )
             why = "PAINT  -  " + Records::paintRequirement( m_paintIndex );
         else if ( !m_records.rimsUnlocked( m_settings.m_rims ) )
             why = "RIMS  -  " + Records::rimsRequirement( m_settings.m_rims );
-        else if ( !m_records.decalUnlocked( m_settings.m_decal ) )
+        else if ( !carSpec( m_carIndex ).m_bike && !m_records.decalUnlocked( m_settings.m_decal ) )
             why = "DECAL  -  " + Records::decalRequirement( m_settings.m_decal );
         if ( why.empty() ) return true;
         popup( "LOCKED", why, Red, 0.8f, 2.4f );
@@ -1049,7 +1051,11 @@ void Game::draw()
     in.m_aberration = m_aberration;
     in.m_windStreaks =
         smoothstepf( 0.62f, 0.95f, m_car.m_speed / m_car.m_spec.m_topSpeed ) + ( m_car.m_boosting ? 0.5f : 0.0f );
-    in.m_drawPlayer = !( m_settings.m_camera >= 2 && !m_demo && m_state != StateE::PHOTO && m_state != StateE::REPLAY );
+    const bool inside = m_settings.m_camera >= 2 && !m_demo && m_state != StateE::PHOTO && m_state != StateE::REPLAY;
+    // From a motorcycle's saddle its bars and front are seen; fallen, it lies on the road before the eyes.
+    in.m_saddle = m_car.m_spec.m_bike && inside && m_settings.m_camera == 3 && !m_car.fallen() && !m_lookingBack;
+    in.m_pillion = m_car.m_spec.m_bike && m_passenger.m_state == PassengerStateE::ABOARD;
+    in.m_drawPlayer = !inside || in.m_saddle || ( m_car.m_spec.m_bike && m_car.fallen() );
     if ( m_lookingBack || m_state == StateE::REPLAY || m_state == StateE::PHOTO )
         in.m_behind = 1.0e6f;
     else if ( m_track )
@@ -1090,7 +1096,26 @@ void Game::draw()
                       height } );
         };
         const float dark = in.m_env.m_headlights;
-        if ( m_car.m_braking && in.m_drawPlayer )
+        const bool  bike = m_car.m_spec.m_bike;
+        if ( bike && in.m_drawPlayer && !in.m_saddle )
+        {
+            // One headlight and one tail lamp, where the machine has them; just remounted its indicators flash.
+            const TwoShape shape = twoShape( m_car.m_spec.m_two );
+            const Pose     p = m_car.pose( *m_track );
+            const float    back = shape.m_tail.z - 0.02f;
+            if ( m_car.m_braking )
+                in.m_glows.push_back( { on( p, 0.0f, shape.m_tail.y, back ), Color{ 255, 36, 22, 210 }, 0.2f,
+                                        shape.m_tail.y } );
+            if ( dark > 0.3f )
+                in.m_glows.push_back( { on( p, 0.0f, shape.m_head.y, shape.m_head.z + 0.04f ),
+                                        Color{ 255, 240, 205, 150 }, 0.24f, shape.m_head.y } );
+            if ( m_car.m_grace > 0.0f && std::fmod( m_car.m_grace, 0.5f ) > 0.25f )
+                for ( float side : { -1.0f, 1.0f } )
+                    for ( float end : { back + 0.08f, shape.m_head.z - 0.08f } )
+                        in.m_glows.push_back( { on( p, side * 0.2f, shape.m_tail.y, end ), Color{ 255, 160, 30, 220 },
+                                                0.14f, shape.m_tail.y } );
+        }
+        if ( !bike && m_car.m_braking && in.m_drawPlayer )
             lights( m_car.pose( *m_track ), m_car.m_spec.m_width, m_car.m_spec.m_length, 0.65f );
         if ( m_brakeHeat > 0.35f && in.m_drawPlayer )
         {
@@ -1099,10 +1124,11 @@ void Game::draw()
             const auto heat = static_cast<unsigned char>( 220.0f * smoothstepf( 0.35f, 1.0f, m_brakeHeat ) );
             for ( float side : { -1.0f, 1.0f } )
                 for ( float end : { -1.0f, 1.0f } )
-                    in.m_glows.push_back( { on( wheels, side * ( m_car.m_spec.m_width * 0.5f - 0.1f ), 0.33f,
-                                                end * m_car.m_spec.m_length * 0.3f ),
-                                            Color{ 255, 104, 28, static_cast<unsigned char>( end > 0.0f ? heat : heat / 2 ) },
-                                            0.17f } );
+                    in.m_glows.push_back(
+                        { on( wheels, side * ( bike ? 0.09f : m_car.m_spec.m_width * 0.5f - 0.1f ), 0.33f,
+                              end * m_car.m_spec.m_length * ( bike ? 0.35f : 0.3f ) ),
+                          Color{ 255, 104, 28, static_cast<unsigned char>( end > 0.0f ? heat : heat / 2 ) },
+                          bike ? 0.1f : 0.17f } );
         }
         for ( const Rival &r : m_race.m_rivals )
             if ( r.m_braking && std::abs( r.m_s - m_car.m_s ) < 250.0 )
@@ -1237,10 +1263,12 @@ void Game::draw()
         // The one by the road, facing it: a hitchhiker with their thumb out, a courier, a paramedic, a police officer.
         const Pose  p = roadPose( *m_track, m_passenger.m_s, m_passenger.m_x, 0.0f );
         const int   job = static_cast<int>( m_passenger.m_job );
-        const Mesh &mesh =
-            job > 0 && m_models.m_couriers[static_cast<size_t>( job - 1 )].vertexCount
-                ? m_models.m_couriers[static_cast<size_t>( job - 1 )]
-                : m_models.m_hitchhikers[static_cast<size_t>( m_passenger.m_look ) % m_models.m_hitchhikers.size()];
+        size_t who = static_cast<size_t>( m_passenger.m_look ) % m_models.m_hitchhikers.size();
+        // Someone with a broken bicycle does not wave at a motorcycle.
+        while ( m_car.m_spec.m_bike && !m_models.m_hitchhikerRides[who] ) who = ( who + 1 ) % m_models.m_hitchhikers.size();
+        const Mesh &mesh = job > 0 && m_models.m_couriers[static_cast<size_t>( job - 1 )].vertexCount
+                               ? m_models.m_couriers[static_cast<size_t>( job - 1 )]
+                               : m_models.m_hitchhikers[who];
         const float yaw = std::atan2( p.m_forward.x, p.m_forward.z ) + ( m_passenger.m_side < 0.0f ? PI : 0.0f );
         in.m_pieces.push_back( { &mesh, p.m_pos, yaw } );
         // The mark over their head, bobbing: about as large on the screen from any distance, so that it is seen in a street
@@ -1374,7 +1402,20 @@ void Game::draw()
         double gs = 0.0;
         float  gx = 0.0f, gyaw = 0.0f;
         if ( m_ghost.at( m_raceTime, gs, gx, gyaw ) )
-            in.m_cars.push_back( { gs, gx, gyaw, m_ghost.m_car, m_ghost.m_paint, 0.35f } );
+        {
+            CarDraw ghost{ gs, gx, gyaw, m_ghost.m_car, m_ghost.m_paint, 0.35f };
+            if ( const CarSpec &spec = carSpec( m_ghost.m_car ); spec.m_bike )
+            {
+                // Its lean is what the bend asks at the speed it had.
+                double s0 = gs;
+                float  x0 = gx, yaw0 = gyaw;
+                m_ghost.at( m_raceTime - 0.2f, s0, x0, yaw0 );
+                const float v = static_cast<float>( gs - s0 ) / 0.2f;
+                ghost.m_lean = bikeLean( spec.m_two, m_track->frameAt( gs ).m_curve * v * v, v );
+                ghost.m_mesh = &m_models.ghostBike( m_ghost.m_car, m_ghost.m_paint );
+            }
+            in.m_cars.push_back( ghost );
+        }
     }
     CameraView view = m_cam;
     if ( m_state == StateE::VIEWER ) viewerScene( in, view );
@@ -1902,20 +1943,20 @@ void Game::drawRecords()
               14.0f * u, Ink );
     drawText( format( "DAILY CHALLENGES  %d", m_records.m_dailyDays ), x + 30.0f * u, sy + 208.0f * u, 14.0f * u, Ink );
     drawText( "UNLOCKS", x + 430.0f * u, sy, 13.0f * u, Dim );
-    float uy = sy + 24.0f * u;
-    for ( int c = 1; c < CarCount; ++c, uy += 22.0f * u )
+    float uy = sy + 22.0f * u;
+    for ( int c = 1; c < DriveCount; ++c, uy += 15.0f * u )
         drawText( std::string( carSpec( c ).m_name ) +
                       ( m_records.carUnlocked( c ) ? "  OK" : "  " + Records::carRequirement( c ) ),
-                  x + 430.0f * u, uy, 12.0f * u, m_records.carUnlocked( c ) ? Green : Dim );
+                  x + 430.0f * u, uy, 10.5f * u, m_records.carUnlocked( c ) ? Green : Dim );
     int paints = 0, rims = 0, decals = 0;
     for ( int p = 0; p < PaintCount; ++p ) paints += m_records.paintUnlocked( p ) ? 1 : 0;
     for ( int r = 0; r < RimCount; ++r ) rims += m_records.rimsUnlocked( r ) ? 1 : 0;
     for ( int d = 0; d < DecalCount; ++d ) decals += m_records.decalUnlocked( d ) ? 1 : 0;
-    drawText( format( "PAINTS  %d / %d", paints, PaintCount ), x + 430.0f * u, uy, 12.0f * u, Ink );
-    drawText( format( "RIMS  %d / %d", rims, RimCount ), x + 430.0f * u, uy + 22.0f * u, 12.0f * u, Ink );
-    drawText( format( "DECALS  %d / %d", decals, DecalCount ), x + 430.0f * u, uy + 44.0f * u, 12.0f * u, Ink );
-    drawText( "CAREER POINTS", x + 430.0f * u, uy + 80.0f * u, 12.0f * u, Dim );
-    drawText( Records::pointsText( m_records.m_points ), x + 430.0f * u, uy + 102.0f * u, 16.0f * u, Gold );
+    drawText( format( "PAINTS %d/%d    RIMS %d/%d    DECALS %d/%d", paints, PaintCount, rims, RimCount, decals,
+                      DecalCount ),
+              x + 430.0f * u, uy + 6.0f * u, 10.5f * u, Ink );
+    drawText( "CAREER POINTS", x + 430.0f * u, uy + 32.0f * u, 11.0f * u, Dim );
+    drawText( Records::pointsText( m_records.m_points ), x + 430.0f * u, uy + 48.0f * u, 14.0f * u, Gold );
     drawText( "BACK", W * 0.5f, y + h - 34.0f * u, 14.0f * u, Accent, AlignE::CENTER );
 }
 
@@ -1927,9 +1968,14 @@ std::string Game::garageValue( GarageE item ) const
     case GarageE::CAR: return mark( carSpec( m_carIndex ).m_name, m_records.carUnlocked( m_carIndex ) );
     case GarageE::PAINT: return mark( paintName( m_paintIndex ), m_records.paintUnlocked( m_paintIndex ) );
     case GarageE::RIMS: return mark( rimName( m_settings.m_rims ), m_records.rimsUnlocked( m_settings.m_rims ) );
-    case GarageE::DECAL: return mark( decalName( m_settings.m_decal ), m_records.decalUnlocked( m_settings.m_decal ) );
+    case GarageE::DECAL:
+        return carSpec( m_carIndex ).m_bike
+                   ? std::string( "-" )
+                   : mark( decalName( m_settings.m_decal ), m_records.decalUnlocked( m_settings.m_decal ) );
     case GarageE::DECAL_COLOR:
-        return m_settings.m_decal == 0 ? std::string( "-" ) : std::string( paintName( m_settings.m_decalColor ) );
+        // On a motorcycle it is the colour of the rider's leathers.
+        return m_settings.m_decal == 0 && !carSpec( m_carIndex ).m_bike ? std::string( "-" )
+                                                                        : std::string( paintName( m_settings.m_decalColor ) );
     case GarageE::HOME: return m_settings.m_homeCountry.empty() ? std::string( "NONE" ) : m_settings.m_homeCountry;
     case GarageE::PLATE: return m_settings.m_homeCountry.empty() ? std::string( "-" ) : m_settings.m_plateText;
     default: return "";
@@ -1942,12 +1988,15 @@ void Game::changeGarage( GarageE item, int dir )
     switch ( item )
     {
     case GarageE::CAR:
-        m_carIndex = step( m_carIndex, CarCount );
+        m_carIndex = step( m_carIndex, DriveCount );
         m_car.m_spec = carSpec( m_carIndex );
         break;
     case GarageE::PAINT: m_paintIndex = step( m_paintIndex, PaintCount ); break;
     case GarageE::RIMS: m_settings.m_rims = step( m_settings.m_rims, RimCount ); break;
-    case GarageE::DECAL: m_settings.m_decal = step( m_settings.m_decal, DecalCount ); break;
+    case GarageE::DECAL:
+        if ( carSpec( m_carIndex ).m_bike ) return;
+        m_settings.m_decal = step( m_settings.m_decal, DecalCount );
+        break;
     case GarageE::DECAL_COLOR: m_settings.m_decalColor = step( m_settings.m_decalColor, PaintCount ); break;
     case GarageE::HOME:
     {
@@ -1975,8 +2024,9 @@ void Game::drawGarage()
                             Color{ 0, 0, 0, 0 }, Color{ 0, 0, 0, 170 } );
     drawTextFx( "GARAGE", W * 0.5f, 26.0f * u, 34.0f * u, Accent, AlignE::CENTER, 0.8f );
     drawText( Records::pointsText( m_records.m_points ), W * 0.5f, 72.0f * u, 14.0f * u, Gold, AlignE::CENTER );
-    std::vector<std::string> labels = { "CAR",          "PAINT",        "RIMS",         "DECAL",
-                                        "DECAL COLOUR", "HOME COUNTRY", "NUMBER PLATE", "BACK" },
+    const bool               bike = carSpec( m_carIndex ).m_bike;
+    std::vector<std::string> labels = { "VEHICLE", "PAINT", "RIMS", "DECAL", bike ? "LEATHERS" : "DECAL COLOUR",
+                                        "HOME COUNTRY", "NUMBER PLATE", "BACK" },
                              values;
     for ( int i = 0; i < static_cast<int>( GarageE::COUNT ); ++i )
         values.push_back( garageValue( static_cast<GarageE>( i ) ) );
@@ -1988,7 +2038,7 @@ void Game::drawGarage()
     for ( const auto &[item, paint] :
           { std::pair{ GarageE::PAINT, m_paintIndex }, std::pair{ GarageE::DECAL_COLOR, m_settings.m_decalColor } } )
     {
-        if ( item == GarageE::DECAL_COLOR && m_settings.m_decal == 0 ) continue;
+        if ( item == GarageE::DECAL_COLOR && m_settings.m_decal == 0 && !bike ) continue;
         const int         row = static_cast<int>( item );
         const std::string v =
             row == m_menuIndex ? "< " + values[static_cast<size_t>( row )] + " >" : values[static_cast<size_t>( row )];
@@ -2007,16 +2057,20 @@ void Game::drawGarage()
         need = Records::paintRequirement( m_paintIndex );
     if ( item == GarageE::RIMS && !m_records.rimsUnlocked( m_settings.m_rims ) )
         need = Records::rimsRequirement( m_settings.m_rims );
-    if ( item == GarageE::DECAL && !m_records.decalUnlocked( m_settings.m_decal ) )
+    if ( item == GarageE::DECAL && !bike && !m_records.decalUnlocked( m_settings.m_decal ) )
         need = Records::decalRequirement( m_settings.m_decal );
     if ( !need.empty() )
         drawTextFx( "UNLOCKS AT  " + need, W * 0.5f, my - 30.0f * u, 15.0f * u, Red, AlignE::CENTER, 0.4f );
 
     const CarSpec &spec = carSpec( m_carIndex );
     const float    px = 24.0f * u, py = 110.0f * u;
-    panel( px, py, 210.0f * u, 176.0f * u );
-    const float vals[3] = { ( spec.m_topSpeed - 60.0f ) / 32.0f, ( spec.m_accel - 0.8f ) / 0.45f,
-                            ( spec.m_grip - 0.8f ) / 0.4f };
+    // Name and engine on two lines where one is too narrow.
+    const std::string engine = std::string( spec.m_name ) + "  " + spec.m_engine;
+    const bool        two = textWidth( engine, 12.0f * u ) > 184.0f * u;
+    panel( px, py, 210.0f * u, ( two ? 192.0f : 176.0f ) * u );
+    // One scale for cars and motorcycles.
+    const float vals[3] = { ( spec.m_topSpeed - 55.0f ) / 37.0f, ( spec.m_accel - 0.75f ) / 0.6f,
+                            ( spec.m_grip - 0.75f ) / 0.45f };
     const char *names[3] = { "TOP SPEED", "ACCELERATION", "GRIP" };
     for ( int i = 0; i < 3; ++i )
     {
@@ -2028,8 +2082,8 @@ void Game::drawGarage()
                        static_cast<int>( 178.0f * u * clampf( vals[i], 0.08f, 1.0f ) ), static_cast<int>( 8.0f * u ),
                        Accent );
     }
-    drawText( std::string( spec.m_name ) + "  " + spec.m_engine, px + 16.0f * u,
-              py + 146.0f * u, 12.0f * u, Ink );
+    drawText( two ? std::string( spec.m_name ) : engine, px + 16.0f * u, py + 146.0f * u, 12.0f * u, Ink );
+    if ( two ) drawText( spec.m_engine, px + 16.0f * u, py + 164.0f * u, 12.0f * u, Dim );
 }
 
 void Game::drawWorldMap( float x, float y, float w, float h )
