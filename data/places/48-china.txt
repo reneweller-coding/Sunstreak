@@ -67,6 +67,10 @@ place FUJIAN | HAKKA TULOU | CHINA | MIST | FUJIAN
     p BAMBOO 0.12 4 80
     landmark TULOU 40 70
     p HOUSE 0.01 8 60
+    landmark OW_SQUARE_TULOU 45 90
+    once 1
+    landmark OW_BANYAN_WHEELS 18 45
+    once 1
 
 place JIANGXI | WUYUAN | CHINA | MORNING | JIANGXI
     local 婺源

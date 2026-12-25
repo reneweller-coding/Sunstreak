@@ -171,6 +171,10 @@ place RAJA_AMPAT | RAJA AMPAT | INDONESIA | TROPICAL | WEST PAPUA
     floating
     p JUNGLE_TREE 0.15 6 120
     p HUT 0.01 8 60
+    landmark OW_PIAYNEMO 75 140
+    once 2
+    landmark OW_PAPUA_JETTY 28 55
+    once 2
 
 place SULAWESI | TANA TORAJA | INDONESIA | MIST | SOUTH SULAWESI
     island SULAWESI
@@ -184,6 +188,10 @@ place SULAWESI | TANA TORAJA | INDONESIA | MIST | SOUTH SULAWESI
     p BAMBOO 0.1 4 80
     landmark TONGKONAN 30 60
     p HUT 0.01 8 60
+    landmark OW_LONDA_CLIFF 30 70
+    once 1
+    landmark OW_BORI_MENHIRS 20 46
+    once 1
 
 place KALIMANTAN | KALIMANTAN | INDONESIA | HAZE | EAST KALIMANTAN
     island BORNEO
@@ -199,6 +207,10 @@ place KALIMANTAN | KALIMANTAN | INDONESIA | HAZE | EAST KALIMANTAN
     p HOUSEBOAT 0.01 15 80
     floating
     p HUT 0.01 8 60
+    landmark OW_LAMIN_HOUSE 24 55
+    once 1
+    landmark OW_SWIFTLET_HOUSE 35 85
+    once 2
 
 place BAIKONUR | BAIKONUR | KAZAKHSTAN | DESERT | KYZYLORDA
     local БАЙҚОҢЫР
