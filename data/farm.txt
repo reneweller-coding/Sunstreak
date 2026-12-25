@@ -357,3 +357,9 @@ MATS_RICE | place:SICHUAN_BASIN, place:YUANYANG | 9-11 | any | 0.10 | edge
 HERD_CAMELS | place:WESTERN_DESERT_IRAQ, place:HAIL | all | any | 0.06 | edge
 HERD_BUFFALO | place:EUPHRATES_PALMS | all | any | 0.06 | edge
 HERD_ZEBU | place:BATINAH, place:TIHAMA | all | any | 0.05 | edge
+# --- Fill R15
+HERD_CAMELS | place:NUGAAL | all | any | 0.1 | edge
+
+# --- Fill R16
+HERD_CAMELS | place:OGADEN, place:DENKALIA | all | any | 0.1 | edge
+HERD_GOATS | place:BARI_COAST, place:DENKALIA | all | any | 0.06 | scatter

@@ -426,3 +426,14 @@ shepherd | place:HEJAZ | field | any | 0.08 | animal=goat
 grape_harvest | place:HAURAN | field | warm | 0.12
 paddy | place:AL_AHSA | field | warm | 0.10
 chickens | place:JAZIRA, place:TIHAMA, place:SYRIAN_COAST_MOUNTAINS | village | any | 0.06
+
+# --- Fill R15
+shepherd | place:KORDOFAN, place:NUGAAL | field | any | 0.1 | animal=camel
+shepherd | place:RED_SEA_HILLS, place:NUGAAL | field | any | 0.1 | animal=goat
+shepherd | place:BAHR_EL_GHAZAL | field | any | 0.14 | animal=cow
+
+# --- Fill R16
+washing | place:JUBBA_VALLEY | water | any | 0.1 | fresh
+anglers | place:JUBBA_VALLEY | water | any | 0.1 | fresh
+shepherd | place:OGADEN | field | any | 0.14 | animal=camel
+shepherd | place:DENKALIA | field | any | 0.08 | animal=goat

@@ -1315,3 +1315,32 @@ outfit region:YEMEN/HODEIDAH | traditional | 75 | m | shirt wrap | turban:0.45 s
 outfit region:YEMEN/HODEIDAH | traditional | 80 | f | longdress | straw:0.6 headscarf:0.4 | basket:0.3 jar:0.15 | top=1E2A5A,1A1A20,8A2A2A,2A3A7A head=D8BC70,C8A858
 outfit region:OMAN/BATINAH | traditional | 75 | m | robe | kufi:0.7 turban:0.3 | - | top=ECE8DC,C8D8E8,D8C8A8 head=E8E4D8,6A9A8A,C8A860
 outfit region:OMAN/BATINAH | traditional | 65 | f | longdress shawl | headscarf:1.0 | bag:0.1 | top=8A2A6A,2A6A7A,C84A2A,1E1E24 accent=D8B040,2A8A8A head=1E1E24,8A2A6A
+
+# --- Fill R15
+outfit region:SUDAN/NORTH KORDOFAN | traditional | 70 | m | robe | turban:0.8 | stick:0.15 | top=F4F2EC,FAF8F2 accent=8A5A3A head=F4F2EC,FAF8F2
+outfit region:SUDAN/NORTH KORDOFAN | traditional | 80 | f | sari | headscarf:0.95 | basket:0.1 jar:0.08 | top=E8A030,D8402A,2AA0A8,C83A8A bottom=F0C830,E86028,38A858,8A3AC8 accent=E8C040 head=F0C830,E86028,2AA0A8
+outfit region:SUDAN/RED SEA | traditional | 70 | m | robe vest | - | stick:0.35 | top=F2F0E8,ECE8DC accent=1E1E22,2A2A30
+outfit region:SUDAN/RED SEA | traditional | 60 | f | sari | headscarf:0.95 | bag:0.05 | top=2A2A34,7A1E2A,D8602A bottom=B82A2A,E8702A,2A3A6A accent=D8B040 head=1E1E24,B82A2A,E8702A
+style region:SUDAN/RED SEA | m | afro:0.85
+outfit region:SUDAN/CENTRAL DARFUR | traditional | 50 | m | widerobe | kufi:0.7 | stick:0.15 | top=8AB0D8,E8E4D8,C8C0A8 accent=2A3A5A head=F0ECE0,2A5A8A
+outfit region:SUDAN/CENTRAL DARFUR | traditional | 70 | f | sari | headscarf:0.95 | basket:0.2 bundle:0.1 | top=2A7A5A,8A2A8A,D8302A,2A5AA8 bottom=F0C830,E8602A,3AA860 accent=F0D040 head=F0C830,D8302A,2A7A5A
+outfit region:SOUTH SUDAN/WESTERN EQUATORIA | traditional | 40 | f | shirt wrap | headscarf:0.6 | basket:0.2 bundle:0.1 | top=E8C030,2A8A6A,D8402A,F2F0E8 bottom=2A4AA8,C8302A,2A7A3A,E8A030 head=E8C030,D8402A,2A4AA8
+outfit region:SOUTH SUDAN/WARRAP | traditional | 55 | m | shuka | - | stick:0.6 | top=C8302A,E8702A,2A4A8A,F0ECE0 accent=E8C030,2A2A30
+outfit region:SOUTH SUDAN/WARRAP | traditional | 45 | f | longdress shawl | - | jar:0.15 basket:0.1 | top=2A6AB8,3A9A4A,E8A030,8A2A6A accent=C8202A,F0D040
+outfit region:SOMALIA/NUGAL | traditional | 45 | m | shirt wrap shawl | kufi:0.4 turban:0.4 | stick:0.3 | top=E8E4D8,C8B890 bottom=8A4A3A,3A6A5A,5A7A9A accent=C83A2A,E8E4D8 head=F0ECE0,B82A2A
+outfit region:SOMALIA/NUGAL | traditional | 65 | f | longdress shawl | headscarf:0.95 | stick:0.1 jerrycan:0.05 | top=D8602A,8A2A2A,2A2A34 accent=E8A030,3A8A5A head=D8602A,2A2A34,E8C040
+
+# --- Fill R16
+outfit region:SOMALIA/LOWER JUBA | traditional | 40 | m | shirt wrap | straw:0.3 kufi:0.3 | stick:0.1 | top=F2F0E8,5A8AA8,C83A2A,3A8A5A bottom=2A4A6A,8A3A3A,6A6A4A head=C8A858,F0ECE0
+outfit region:SOMALIA/LOWER JUBA | traditional | 55 | f | longdress | headscarf:0.8 | basket:0.2 bundle:0.1 jar:0.05 | top=E8C030,2A8AC8,D8402A,3AA860,F08028 accent=2A2A30 head=E8C030,D8402A,2A8AC8
+outfit region:SOMALIA/BARI | traditional | 45 | m | shirt wrap | turban:0.6 | stick:0.1 | top=F2F0E8,E8E4D8 bottom=2A3458,6A2A2A,E8E4D8 head=F4F0E4,8A2A2A
+outfit region:SOMALIA/BARI | traditional | 55 | f | widerobe | headscarf:0.95 | bag:0.1 basket:0.05 | top=1E1E2A,2A3458,5A2A4A,2A5A5A accent=D8B040 head=1E1E24,2A3458
+outfit region:ETHIOPIA/SOMALI | traditional | 40 | m | shirt wrap | turban:0.5 kufi:0.3 | stick:0.4 | top=E8E4D8,5A8AA8,C8B890 bottom=3A6A5A,8A4A3A,5A5A8A head=F0ECE0,C85A2A
+outfit region:ETHIOPIA/SOMALI | traditional | 75 | f | longdress shawl | headscarf:0.95 | jerrycan:0.15 basket:0.05 | top=D8302A,F08018,C83A8A,8A2AA8 accent=F0C818,2AA868,E8602A head=F0C818,D8302A,C83A8A
+outfit region:ETHIOPIA/SOUTH WEST ETHIOPIA | traditional | 25 | m | jacket trousers shawl | hat:0.2 | basket:0.15 | top=3A4A3A,5A4A3A,2A3458 bottom=2A2A30,4A4A40 accent=F0ECE0 head=5A3A24
+outfit region:ETHIOPIA/SOUTH WEST ETHIOPIA | traditional | 35 | f | longdress shawl | headscarf:0.6 | basket:0.25 | top=2A6A3A,A82A2A,2A4A8A,F0ECE0 accent=F0ECE0,E8E0CC head=2A6A3A,A82A2A,F0ECE0
+outfit region:ETHIOPIA/OROMIA | traditional | 40 | m | shirt trousers shawl | hat:0.35 | stick:0.3 | top=F2F0E8,3A4A3A bottom=2A2A30,E8E4D8 accent=F4F0E4,E8E0CC head=5A3A24,2A2A30
+outfit region:ETHIOPIA/OROMIA | traditional | 45 | f | longdress shawl | headscarf:0.5 | basket:0.15 | top=F4F0E4,1E1A1A accent=C8202A,F0ECE0 head=C8202A,1E1A1A,F0ECE0
+outfit region:ERITREA/SOUTHERN RED SEA | traditional | 65 | m | shirt wrap shawl | - | stick:0.3 | top=F2F0E8,ECE8DC bottom=E8E4D8,C8C0B0,3A5A7A accent=F2F0E8,D8D0C0
+outfit region:ERITREA/SOUTHERN RED SEA | traditional | 60 | f | longdress shawl | headscarf:0.9 | basket:0.1 | top=D8602A,2A2A3A,B82A2A,E8A030 accent=1E1E28,8A2A2A head=1E1E24,B82A2A,E8A030
+style region:ERITREA/SOUTHERN RED SEA | m | afro:0.6

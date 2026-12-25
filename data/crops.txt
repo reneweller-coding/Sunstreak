@@ -1436,3 +1436,39 @@ sesame and melons | place:TIHAMA | all | melons | 0.15
 Batinah date gardens | place:BATINAH | all | dates | 0.5
 lime and mango gardens | place:BATINAH | all | oranges | 0.2
 banana gardens | place:BATINAH | all | bananas | 0.3
+# --- Fill R15
+millet | place:KORDOFAN | 7-10 | millet | 0.3
+sesame | place:KORDOFAN | 8-10 | soya | 0.3
+groundnuts | place:KORDOFAN | 7-10 | peanuts | 0.2
+karkade | place:KORDOFAN | 9-12 | chillies | 0.15
+stubble | place:KORDOFAN | 11-12 | stubble | 0.4
+millet terraces | place:JEBEL_MARRA | 6-10 | millet | 0.3
+onions | place:JEBEL_MARRA | 1-12 | onions | 0.25
+potatoes | place:JEBEL_MARRA | 1-12 | potatoes | 0.2
+orange groves | place:JEBEL_MARRA | 1-12 | oranges | 0.25
+cassava | place:EQUATORIA | 1-12 | cassava | 0.35
+pineapples | place:EQUATORIA | 1-12 | pineapples | 0.2
+maize | place:EQUATORIA | 4-11 | maize | 0.3
+groundnuts | place:EQUATORIA | 4-10 | peanuts | 0.15
+sorghum | place:BAHR_EL_GHAZAL | 7-11 | sorghum | 0.6
+groundnuts | place:BAHR_EL_GHAZAL | 6-10 | peanuts | 0.2
+sesame | place:BAHR_EL_GHAZAL | 8-10 | soya | 0.15
+
+# --- Fill R16
+bananas | place:JUBBA_VALLEY | 1-12 | bananas | 0.4
+sesame | place:JUBBA_VALLEY | 5-9 | soya | 0.25
+maize | place:JUBBA_VALLEY | 4-8 | maize | 0.3
+rice | place:JUBBA_VALLEY | 5-9 | rice | 0.1
+sorghum | place:OGADEN | 7-11 | sorghum | 0.4
+maize | place:OGADEN | 6-9 | maize | 0.2
+forest coffee | place:KAFFA | 1-12 | coffee_bushes | 0.5
+tea gardens | place:KAFFA | 1-12 | tea | 0.15
+maize | place:KAFFA | 4-9 | maize | 0.2
+young wheat | place:ARSI | 7-8 | wheat_green | 0.55
+ripe wheat | place:ARSI | 9-12 | wheat | 0.55
+young barley | place:ARSI | 6-8 | wheat_green | 0.3
+ripe barley | place:ARSI | 9-12 | barley | 0.3
+linseed in flower | place:ARSI | 8-10 | flax | 0.12
+rape in flower | place:ARSI | 8-9 | rapeseed | 0.08
+ploughed land | place:ARSI | 3-6 | ploughed | 0.5
+stubble | place:ARSI | 1-2 | stubble_haystacks | 0.7
