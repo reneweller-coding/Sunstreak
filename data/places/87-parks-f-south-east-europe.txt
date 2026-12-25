@@ -3,124 +3,312 @@
 place PLITVICE | PLITVICE LAKES | CROATIA | MORNING
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+roam deer 2 4 16 45 graze 3
+roam duck 3 7 9 25 walk 2
+roam bear 1 1 35 60 walk 1
+roam fox 1 1 9 30 run 1
+    land 5A9440 4E8436 8A9A60
+    water 0EA89A 0.35
+    fresh
+    sea 1 0 -5
+    hills 18 7 7
+    drive 2 0.3 0.97 6
+    bends 0.6 0.45 0.4
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.4 5 150
+    c 4E8C36
+    p SPRUCE 0.08 10 150
+    p FERN 0.25 1 25
+    p BUSH 0.1 3 40
+    p ROCK 0.03 4 40
+    c B0AE98
+    landmark EU_VELIKI_SLAP 60 75
+    landmark EU_PLITVICE_CASCADE 30 40 1.4
+    scatter WL_BEARS_STREAM 0.008 14 35 1.1 1.3
+    scatter EU_SWANS 0.009 11 30 1.1 1.3
+    scatter EU_ROE_DEER 0.008 10 30 1.1 1.3
+    scatter EU_WOLF 0.008 14 35 1.1 1.3
 
 place DURMITOR | DURMITOR | MONTENEGRO | ALPINE
 park mountain
 parkname NATIONAL PARK
+roam sheep 4 10 14 55 graze 2
+roam goat 3 7 18 60 walk 2
+roam wolf 1 2 35 70 run 1
+roam eagle 1 1 20 50 walk 1
     local Дурмитор
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    land 7A9A4A 6A8A40 9A987C
+    verge 8A8A68
+    water 146058
+    hills 28 14 14
+    ranges 7C8088 C4CCD8 14
+    drive 2 0.25 0.97 6
+    bends 0.65 0.55 0.55
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    cliffs left 40 150 limestone B0AEA2 6A6A62 gap 0.6
+    p SPRUCE 0.28 6 150
+    p PINE 0.1 8 150 0.8 1.1
+    c 1E3A28
+    p ROCK 0.12 3 80
+    c B4B2A8
+    p FLOWER_BUSH 0.04 2 40 0.3 0.5
+    p PEAK 0.006 180 420
+    c 9A9A94
+    landmark EU_BOBOTOV_KUK 190 230
+    landmark EU_TARA_BRIDGE 100 140
+    scatter EU_CHAMOIS 0.009 11 35 1.1 1.3
+    scatter EU_WOLF 0.008 16 40 1.1 1.3
+    scatter EU_EAGLE_ROCK 0.008 12 35 1.1 1.3
+    scatter EU_SHEEP_FLOCK 0.008 14 40 1.1 1.3
 
 place TRIGLAV | TRIGLAV | SLOVENIA | ALPINE
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+roam ibex 3 7 18 60 walk 3
+roam deer 2 4 16 45 graze 1
+roam marmot 1 3 9 25 run 2
+roam cow 3 6 14 45 graze 1
+    land 5E9440 528638 A0A090
+    verge 9A9A86
+    water 1EB89A 0.95
+    hills 26 12 12
+    ranges 8A929C D8DEE8 15
+    drive 2 0.25 0.97 6
+    bends 0.7 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p SPRUCE 0.35 5 150 0.8 1.2
+    p BROADLEAF 0.07 8 90
+    p ROCK 0.1 3 70
+    c D0CEC4
+    p FLOWER_BUSH 0.04 2 40 0.3 0.5
+    p PEAK 0.006 200 440
+    c B0B2AE
+    landmark EU_TRIGLAV 195 235
+    landmark EU_PERICNIK 60 85
+    scatter EU_IBEX 0.01 11 35 1.1 1.3
+    scatter EU_CHAMOIS 0.008 14 40 1.1 1.3
+    scatter EU_MARMOTS 0.01 9 25 1.1 1.3
+    scatter EU_EAGLE_ROCK 0.008 14 40 1.1 1.3
 
-place SUTJESKA | SUTJESKA | BOSNIA | MIST
+place SUTJESKA | SUTJESKA | BOSNIA | MORNING
 park forest
 parkname NATIONAL PARK
+roam deer 2 4 16 45 graze 2
+roam goat 3 6 18 50 walk 1
+roam bear 1 1 30 60 walk 2
+roam wolf 1 2 30 65 run 1
     local Сутјеска
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    land 4E7A34 446E2E 6A7A48
+    water 2A7A6A
+    hills 24 10 10
+    drive 2 0.25 0.97 6
+    bends 0.7 0.5 0.45
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    fog 0.0007
+    cliffs both 30 150 limestone 989A8E 565A50 gap 0.35 falls 0.3
+    tunnels 0.05
+    p BROADLEAF 0.34 4 150 1.0 1.4
+    c 3E6E2C
+    p SPRUCE 0.18 6 150 0.9 1.5
+    c 1E3A28
+    p FERN 0.3 1 25
+    p BOULDER 0.02 7 50 0.5 1.0
+    c 8A8C80
+    landmark EU_SKAKAVAC 60 80
+    landmark EU_MAGLIC 180 220
+    scatter WL_BEARS_STREAM 0.01 11 30 1.1 1.3
+    scatter EU_WOLF 0.008 14 35 1.1 1.3
+    scatter EU_CHAMOIS 0.008 12 35 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 10 30 1.1 1.3
 
 place RILA | RILA LAKES | BULGARIA | ALPINE
 park mountain
 parkname NATIONAL PARK
+roam goat 3 7 16 55 walk 2
+roam wolf 1 1 35 70 run 1
+roam bear 1 1 40 70 walk 1
+roam squirrel 1 3 9 22 run 2
     local Рила
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
+    land 8A9448 787E3E 9A9480
+    verge 8A8660
+    water 123E66 0.4
+    fresh
+    sea 0 1 -6
+    hills 30 14 14
+    ranges 6A7280 C0CADA 14
+    drive 2 0.2 0.97 6
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p SHRUB 0.28 3 90 0.5 0.9
+    c 2E4A2C
+    p PINE 0.1 10 150 0.6 0.9
+    p SPRUCE 0.1 12 150 0.6 0.9
+    p ROCK 0.18 3 80
+    c A8A69C
+    p BOULDER 0.025 8 80 0.5 1.0
+    c 9A988E
+    p GRASS_TUFT 0.2 2 40
+    c B0A450
+    p PEAK 0.006 180 420
+    c 7A7A7A
+    landmark EU_SEVEN_LAKES 70 100
+    landmark EU_MALYOVITSA 180 220
+    scatter EU_CHAMOIS 0.01 11 35 1.1 1.3
+    scatter EU_WOLF 0.008 16 40 1.1 1.3
+    scatter EU_EAGLE_ROCK 0.008 12 35 1.1 1.3
+    scatter EU_MARMOTS 0.009 9 25 1.1 1.3
 
 place RETEZAT | RETEZAT | ROMANIA | ALPINE
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+roam marmot 1 3 9 28 run 3
+roam goat 3 7 18 60 walk 2
+roam bear 1 1 30 65 walk 1
+roam deer 2 4 18 50 graze 1
+    land 6E8A40 5E7A36 908C7C
+    verge 82806A
+    water 1A5A6E 0.95
+    hills 30 14 14
+    ranges 60687A B0BCCE 15
+    drive 2 0.2 0.95 6
+    bends 0.7 0.55 0.65
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p SPRUCE 0.3 6 150 0.8 1.2
+    c 1E3A28
+    p PINE 0.08 8 120 0.7 1.0
+    p ROCK 0.14 3 80
+    c 908E86
+    p BOULDER 0.035 6 70 0.6 1.3
+    c 84827C
+    p FERN 0.12 1 20
+    p PEAK 0.006 180 420
+    c 6E7078
+    landmark EU_RETEZAT_PEAK 190 230
+    landmark EU_BUCURA_LAKE 45 70
+    scatter EU_MARMOTS 0.011 9 25 1.1 1.3
+    scatter EU_CHAMOIS 0.009 12 35 1.1 1.3
+    scatter WL_BEARS_STREAM 0.008 14 40 1.1 1.3
+    scatter EU_LYNX 0.008 10 28 1.1 1.3
 
 place VIKOS | VIKOS GORGE | GREECE | GOLDEN
 park canyon
 parkname NATIONAL PARK
+roam goat 3 8 12 45 walk 3
+roam tortoise 1 2 9 18 walk 1
+roam vulture 1 2 20 50 walk 1
+roam bear 1 1 40 70 walk 1
     local Βίκος
-    land B8805A AC7450 C49068
+    land A89A60 8A8448 BCA878
+    verge B4A484
+    water 2AA098
     hills 14 4 4
-    drive 2 0.2 0.97 7
-    bends 0.5 0.45 0.4
+    ranges 8A8678 C8C0B0 9
+    drive 2 0.2 0.97 6
+    bends 0.65 0.45 0.4
     posts 0
-    p SHRUB 0.2 2 80 0.4 0.8
-    c 7A8450
-    p ROCK 0.08 3 80
+    fog 0.0006
+    gorge right 8 230 300 4 7E6A50 A8926E 574A3C 8E785A river 2AA098
+    p SHRUB 0.3 2 70 0.5 1.0
+    c 5E7434
+    p OAK 0.1 6 90 0.5 0.9
+    c 6A8034
+    p BROADLEAF 0.08 10 120 0.6 0.9
+    p ROCK 0.1 3 60
+    c C0B4A0
+    p CYPRESS 0.006 20 90
+    landmark EU_ZAGORI_BRIDGE 60 80
+    landmark EU_ASTRAKA_TOWERS 150 200
+    scatter EU_VULTURES 0.01 11 35 1.1 1.3
+    scatter EU_GOAT_HERD 0.009 11 30 1.1 1.3
+    scatter EU_WOLF 0.008 16 40 1.1 1.3
+    scatter EU_CHAMOIS 0.008 12 35 1.1 1.3
 
 place SLOVAK_PARADISE | SLOVAK PARADISE | SLOVAKIA | MORNING
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+roam deer 2 4 14 45 graze 3
+roam roedeer 1 2 9 30 walk 2
+roam squirrel 1 3 9 20 run 2
+roam boar 2 4 12 35 walk 1
+    land 56883A 4A7A32 6A7A48
+    water 3A7A72
+    hills 22 9 9
+    drive 2 0.3 0.97 6
+    bends 0.75 0.45 0.45
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    fog 0.0008
+    cliffs both 24 110 limestone C0BEB0 74766A gap 0.3 falls 0.8
+    p SPRUCE 0.3 4 150 0.9 1.4
+    p BROADLEAF 0.2 5 150
+    c 4A8032
+    p FERN 0.3 1 25
+    p BOULDER 0.02 6 40 0.4 0.9
+    c A8A89C
+    landmark EU_GORGE_LADDERS 45 60 1.3
+    landmark EU_TOMASOVSKY_LEDGE 80 120
+    scatter EU_LYNX 0.008 10 25 1.1 1.3
+    scatter EU_RED_DEER 0.008 14 35 1.1 1.3
+    scatter WL_BEARS_STREAM 0.008 12 30 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 10 28 1.1 1.3
 
-place TARA | MOUNT TARA | SERBIA | MIST
+place TARA | MOUNT TARA | SERBIA | MORNING
 park forest
 parkname NATIONAL PARK
+roam bear 1 2 20 55 walk 2
+roam goat 3 6 16 45 walk 1
+roam deer 2 4 14 40 graze 3
+roam boar 2 4 12 35 walk 1
     local Тара
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+    land 548438 4A7630 6E7E4A
+    water 1E8A6E
+    hills 24 10 10
+    drive 2 0.3 0.97 6
+    bends 0.65 0.45 0.45
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    fog 0.0007
+    gorge left 9 180 300 3 6E6E60 9A9A8A 525448 888A7A river 1E8A6E
+    p SPRUCE 0.3 5 150 0.9 1.3
+    p PINE 0.1 6 120
+    p BROADLEAF 0.2 5 150
+    c 447A30
+    p FERN 0.2 1 25
+    landmark EU_DRINA_HOUSE 45 65 1.3
+    landmark EU_BANJSKA_STENA 60 90
+    scatter WL_BEARS_STREAM 0.01 10 30 1.1 1.3
+    scatter EU_CHAMOIS 0.008 12 30 1.1 1.3
+    scatter EU_ROE_DEER 0.009 10 28 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.009 10 30 1.1 1.3
 
 place THETH | THETH | ALBANIA | ALPINE
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+roam goat 4 9 10 45 walk 3
+roam sheep 4 9 14 50 graze 2
+roam mule 1 2 10 30 walk 1
+roam eagle 1 1 25 55 walk 1
+    land 6A9440 5E8438 A8A490
+    verge A09A86
+    water 38B0C0
+    hills 24 12 12
+    ranges 9A9EA4 D4D8E0 15
+    drive 2 0.15 0.97 6
+    bends 0.75 0.55 0.65
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    cliffs right 40 220 limestone BEBAAC 76746A gap 0.45 falls 0.4
+    p BROADLEAF 0.3 5 120
+    c 4A7A30
+    p SPRUCE 0.1 10 150
+    p ROCK 0.12 3 60
+    c C4C0B2
+    p FERN 0.15 1 20
+    p STONE_WALL 0.04 6 12
+    p PEAK 0.006 180 420
+    c ACAAA2
+    landmark EU_LOCK_TOWER 26 45 1.3
+    landmark EU_THETH_CHURCH 30 55 1.2
+    landmark EU_ARAPIT_WALL 190 230
+    landmark EU_GRUNAS_FALL 60 85
+    scatter EU_GOAT_HERD 0.01 10 30 1.1 1.3
+    scatter EU_SHEEP_FLOCK 0.009 11 35 1.1 1.3
+    scatter EU_EAGLE_ROCK 0.008 12 35 1.1 1.3
+    scatter EU_CHAMOIS 0.008 12 35 1.1 1.3
