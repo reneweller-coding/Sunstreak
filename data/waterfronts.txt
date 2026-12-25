@@ -327,3 +327,10 @@ place:JINZHOU | riverside | rail=parapet tree=linden
 place:LUOYANG | riverside | rail=balustrade tree=cherry
 place:NANYANG | riverside | rail=balustrade tree=maple
 place:KAIFENG | promenade | rail=balustrade tree=maple
+
+# --- Fill M10
+place:PORTO_ALEGRE | riverside | rail=iron paint=2E3A40 width=8 boats=CANAL_SLOOP
+place:FORTALEZA | promenade | rail=none width=9 tree=palm beach boats=JANGADA
+place:LONDRINA | riverside | rail=painted paint=E8E4D8 tree=maple
+place:SANTOS | promenade | rail=none width=9 tree=palm beach
+place:BELEM | harbour | wall=8A7A68 boats=AMAZON_RIVER_BOAT,PANGA_BOAT

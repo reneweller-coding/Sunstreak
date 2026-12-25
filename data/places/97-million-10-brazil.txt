@@ -2,104 +2,242 @@
 
 place PORTO_ALEGRE | PORTO ALEGRE | BRAZIL | HAZE | RIO GRANDE DO SUL
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -4
+    fresh
+    water 6A6A50
+    land 6E9250 648648 88946A
+    ranges 4A6A40 7A92A0 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c E0C8A0 9A5238
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 12 60
+    c E0C8A0 9A5238
+    pastel
+    p GLASS_TOWER 0.03 50 220
+    c 8A9AA8
+    p BROADLEAF 0.07 4 40
+    c 4E8A3A
+    p PALM 0.02 4 40
+    scatter MARKET_UMBRELLAS 0.002 6 14
+    scatter BOTECO_BAR 0.003 5 14
+    landmark FL_POA_GASWORKS_CHIMNEY 32 48
+    once 5
+    landmark FL_POA_PUBLIC_MARKET 28 40
+    once 3
+    landmark FL_POA_SORROWS_CHURCH 32 46
+    once 3
 
 place FORTALEZA | FORTALEZA | BRAZIL | HAZE | CEARA
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -3
+    water 1EA0A8
+    land C8B480 7E9A58 D8C89A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c F0E0C0 A8503A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 12 60
+    c F0E0C0 A8503A
+    pastel
+    p GLASS_TOWER 0.05 50 220
+    c A8C0D0
+    p PALM 0.2 2 30
+    scatter JANGADA 0.006 8 30
+    scatter COCONUT_STAND 0.006 2 8
+    p PARASOL 0.012 4 20
+    pastel
+    landmark FL_FOR_IRON_THEATRE 28 40
+    once 3
+    landmark FL_FOR_TWIN_SPIRE_CATHEDRAL 40 60
+    once 4
+    landmark FL_FOR_OLD_LIGHTHOUSE 24 36
+    once 3
 
 place LONDRINA | LONDRINA | BRAZIL | DUSK | PARANA
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -10
+    fresh
+    water 4A6A60
+    land 6A8E3C 9E5A36 8A8A70
+    hills 6 8 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c E8D0A8 9A4A30
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 12 60
+    c E8D0A8 9A4A30
+    pastel
+    p GLASS_TOWER 0.03 50 220
+    c 98A8B8
+    p BROADLEAF 0.08 3 40
+    c 4A8A34
+    p PALM 0.02 4 40
+    scatter COFFEE_DRYING_PATIO 0.002 20 50
+    scatter FRUIT_CUP_CART 0.002 3 5
+    landmark FL_LDB_ROUND_BUS_STATION 34 50
+    once 3
+    landmark FL_LDB_STATION_MUSEUM 26 38
+    once 3
+    landmark FL_LDB_CHALET_CATHEDRAL 34 50
+    once 4
 
 place CAMPINAS | CAMPINAS | BRAZIL | MORNING | SAO PAULO
     town
-    land 7E9258 748850 88946A
+    land 76904C 9A8450 88946A
+    hills 8 7 2
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c E8D0A0 A0503A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 12 60
+    c E8D0A0 A0503A
+    pastel
+    p GLASS_TOWER 0.035 50 220
+    c 90A0B0
+    p BROADLEAF 0.07 4 40
+    c 528E3C
+    p PALM 0.05 3 20
+    scatter SUGAR_CANE_FIELD 0.001 40 90
+    scatter BOTECO_BAR 0.003 5 14
+    landmark FL_CPQ_OLD_STATION_CLOCK 28 42
+    once 3
+    landmark FL_CPQ_CASTLE_TOWER 22 36
+    once 4
+    landmark FL_CPQ_MOORISH_MARKET 26 38
+    once 3
 
 place SANTOS | SANTOS | BRAZIL | GOLDEN | SAO PAULO
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -2
+    water 4A8A90
+    land 5E9A48 C8B68A 7A9080
+    ranges 2E5A38 5E8890 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c E8E0D0 A0503C
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 12 60
+    c E8E0D0 A0503C
+    pastel
+    p GLASS_TOWER 0.04 50 220
+    c B0C4CC
+    p PALM 0.16 3 30
+    p BROADLEAF 0.04 4 40
+    c 4A8A3A
+    p PARASOL 0.012 4 20
+    pastel
+    scatter COCONUT_STAND 0.004 2 8
+    scatter BEACH_VOLLEYBALL 0.001 12 30
+    landmark FL_STS_COFFEE_EXCHANGE 28 42
+    once 3
+    landmark FL_STS_MONTE_SERRAT 50 80
+    once 3
+    landmark FL_STS_WHITE_MANSION 24 36
+    once 3
 
 place SAO_JOSE_DOS_CAMPOS | SAO JOSE DOS CAMPOS | BRAZIL | NIGHT | SAO PAULO
     town
-    land 7E9258 748850 88946A
+    land 729248 6A8A48 889478
+    ranges 456848 7C96AA 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c E8E0D0 9A5238
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 12 60
+    c E8E0D0 9A5238
+    pastel
+    p GLASS_TOWER 0.035 50 220
+    c 7A98B8
+    p BROADLEAF 0.07 4 40
+    c 4A8838
+    p PALM 0.03 4 30
+    p SPRUCE 0.008 8 60
+    scatter BOTECO_BAR 0.002 5 14
+    scatter COCONUT_STAND 0.002 2 8
+    landmark FL_SJC_SANATORIUM_PAVILION 28 40
+    once 3
+    landmark FL_SJC_FOURTEEN_BIS 22 32
+    once 3
+    landmark FL_SJC_TWIN_PROP_MONUMENT 22 32
+    once 3
 
 place GOIANIA | GOIANIA | BRAZIL | HAZE | GOIAS
     town
-    land 7E9258 748850 88946A
+    land 86923E A06A3E 90947A
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c EADCBC A85638
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 12 60
+    c EADCBC A85638
+    pastel
+    p GLASS_TOWER 0.04 50 220
+    c A8B4C0
+    p BROADLEAF 0.09 3 30
+    c 58902E
+    p PALM 0.03 4 30
+    scatter MARKET_UMBRELLAS 0.003 6 14
+    scatter FRUIT_CUP_CART 0.003 3 5
+    landmark FL_GYN_CLOCK_TOWER 12 20
+    once 5
+    landmark FL_GYN_BANDSTAND 20 32
+    once 3
+    landmark FL_GYN_DECO_STATION 26 40
+    once 3
 
 place BELEM | BELEM | BRAZIL | MORNING | PARA
     town
-    land 7E9258 748850 88946A
+    sea 1 0 -3
+    fresh
+    water 6A5030
+    rain 0.12
+    land 4E8038 3E7030 8A8A74
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
-    p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
+    p ROW_HOUSES 0.16 4 40
+    c E8D0B0 9C4A30
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p FLAT_HOUSE 0.04 12 60
+    c E8D0B0 9C4A30
+    pastel
+    p GLASS_TOWER 0.03 50 220
+    c 98ACB8
+    p PALM 0.08 3 20
+    p BROADLEAF 0.08 4 40
+    c 2E7A2C
+    p JUNGLE_TREE 0.02 50 120
+    p BOAT 0.03 15 90
+    floating
+    scatter ACAI_PALMS 0.006 8 30
+    scatter MARKET_UMBRELLAS 0.005 5 14
+    scatter AMAZON_RIVERBOAT 0.002 30 70
+    landmark FL_BEL_IRON_MARKET 26 38
+    once 3
+    landmark FL_BEL_PEACE_THEATRE 28 40
+    once 3
+    landmark FL_BEL_NATIVITY_FORT 26 38
+    once 3

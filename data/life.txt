@@ -345,3 +345,7 @@ boat_launch | place:KANPUR | water | any | 0.08
 bathing | place:KANPUR | water | any | 0.08
 # --- Fill M34
 anglers | place:SHENYANG, place:FUSHUN, place:JINZHOU, place:NANYANG, place:KAIFENG | water | any | 0.07
+
+# --- Fill M10
+anglers | place:PORTO_ALEGRE, place:SANTOS, place:BELEM, place:LONDRINA | water | any | 0.07
+boat_launch | place:FORTALEZA | water | any | 0.08

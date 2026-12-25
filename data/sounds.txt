@@ -420,3 +420,10 @@ parrots | place:ORLANDO | town | dawn,day | 0.10 | 0.35 | 200
 seagulls       | place:BUSAN, place:SYDNEY, place:KAOHSIUNG, place:SURFERS_PARADISE | town,coast | dawn,day | 0.12 | 0.35 | 300
 ship_horn      | place:SYDNEY, place:AUCKLAND, place:HONIARA | town | any | 0.08 | 0.40 | 900
 market         | place:SEOUL, place:BUSAN, place:HONIARA | town | day,dusk | 0.20 | 0.45 | 200
+
+# --- Fill M10
+accordion      | place:PORTO_ALEGRE | town | day,dusk | 0.12 | 0.35 | 160
+seagulls       | place:FORTALEZA, place:SANTOS | town,coast | dawn,day | 0.15 | 0.35 | 300
+ship_horn      | place:SANTOS, place:BELEM | town | any | 0.10 | 0.45 | 900
+market         | place:BELEM, place:PORTO_ALEGRE | town | day | 0.25 | 0.45 | 200
+church_bells   | place:CAMPINAS, place:PORTO_ALEGRE | town | day,dusk | 0.15 | 0.45 | 500
