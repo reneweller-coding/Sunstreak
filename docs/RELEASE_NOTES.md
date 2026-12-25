@@ -65,8 +65,9 @@ has a national park to drive through.
 - **Half the memory:** the models of a place are built only when you get there. Sunstreak starts about two seconds faster
   and takes about half as much memory as before (measured on a Windows PC).
 - **Speed:** on a Steam Deck (75 % resolution, no shadows) the open country and the parks measured take 2.0 to 2.8 ms a
-  frame by day, at night and in the rain, large towns such as Paris and Krakow up to 3.3 ms. Most open country is about as fast as in 1.3.0; the vineyards of Champagne take about 0.4 ms longer,
-  a place that has become a town about 0.7 ms longer than it did as open country.
+  frame by day, at night and in the rain, large towns such as Paris and Krakow up to 3.3 ms. Most open country is about
+  as fast as in 1.3.0; the vineyards of Champagne take about 0.4 ms longer, a place that has become a town about 0.7 ms
+  longer than it did as open country.
 - `--quit-after` runs without a window and without sound.
 
 ## 1.3.0
