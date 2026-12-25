@@ -32,7 +32,7 @@ CSS = """
 body { font: 10.5pt/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #17181c; background: #fff; margin: 0; }
 h1 { font-size: 34pt; margin: 0 0 2mm 0; letter-spacing: 2pt; color: #e0601a; font-style: italic; }
 h2 { font-size: 17pt; margin: 0 0 3mm 0; padding-bottom: 2mm; border-bottom: 2px solid #f0a040; color: #b8460e; }
-h3 { font-size: 11pt; margin: 5mm 0 1.5mm 0; color: #b8460e; letter-spacing: 0.6pt; text-transform: uppercase; }
+h3 { font-size: 11pt; margin: 5mm 0 1.5mm 0; color: #b8460e; letter-spacing: 0.6pt; text-transform: uppercase; break-after: avoid; }
 p { margin: 0 0 3.2mm 0; text-align: justify; hyphens: auto; }
 ul { margin: 0 0 3.2mm 0; padding-left: 6mm; list-style: none; }
 li { margin: 0.8mm 0; }
@@ -55,7 +55,7 @@ table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 2mm 0 5m
 tr { page-break-inside: avoid; }
 th { text-align: left; color: #5b5f68; font-weight: 600; border-bottom: 1.5px solid #e0a060; padding: 1mm 1.5mm; }
 td { border-bottom: 1px solid #efe8dd; padding: 0.9mm 1.5mm; vertical-align: top; }
-td.mono { font-family: Consolas, monospace; font-size: 8.4pt; white-space: nowrap; }
+td.mono { font-family: Consolas, monospace; font-size: 8.4pt; width: 58mm; overflow-wrap: anywhere; }
 """
 
 CONTROLS = [
@@ -199,9 +199,14 @@ def table_festivals():
     for line in read('data/festivals.txt').splitlines():
         if line.startswith('festival '):
             p = [s.strip() for s in line[9:].split('|')]
-            dates = p[2].split()
-            when = ' to '.join('{}.{}.'.format(*reversed(d.split('-'))) for d in dates)
+            def span(days):
+                return ' to '.join('{}.{}.'.format(*reversed(d.split('-'))) for d in days.split())
+            # A moving feast names its days year by year: "2026:02-18 03-19; 2027:..."
+            when = '; '.join(f'{y.split(":", 1)[0].strip()}: {span(y.split(":", 1)[1])}' if ':' in y else span(y)
+                             for y in p[2].split(';'))
             where = p[3] if len(p) > 3 else ''
+            where = ', '.join(', '.join(reversed(w.strip()[7:].split('/'))) if w.strip().startswith('region:') else w.strip()
+                              for w in where.split(','))
             if len(where) > 70:
                 where = where[:where.rfind(',', 0, 70)] + ' and more'
             lat = re.fullmatch(r'(north|south) (\d+)', where)

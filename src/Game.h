@@ -626,9 +626,10 @@ private:
      * @param[in] values value texts (empty: none)
      * @param[in] y      top of the menu
      * @param[in] rows   row height against the usual (long menus a little tighter)
+     * @param[in] below  what to keep free under the menu and its key hints (pixels)
      */
     void drawMenu( const char *title, const std::vector<std::string> &items, const std::vector<std::string> &values,
-                   float y, float rows = 1.0f );
+                   float y, float rows = 1.0f, float below = 0.0f );
 
     /** @brief Draws the title screen. */
     void drawTitle();

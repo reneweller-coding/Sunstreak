@@ -72,7 +72,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 | Under the North Atlantic in a glass tunnel | The cockpit in Tokyo at night |
 | ![A local hero challenges you on the Isle of Skye](docs/screenshots/local-hero-duel.jpg) | ![Christmas lights on the Romantic Road](docs/screenshots/christmas-lights.jpg) |
 | A local hero's duel on the Isle of Skye | Christmas lights on the Romantic Road |
-| ![An airliner landing across the road on Antigua](docs/screenshots/pitons-landing.jpg) | ![The passport: the map of the tour](docs/screenshots/passport-map.jpg) |
+| ![An airliner landing across the road at St. John's on Antigua](docs/screenshots/antigua-landing.jpg) | ![The passport: the map of the tour](docs/screenshots/passport-map.jpg) |
 | An airliner lands across the road on Antigua | The passport: every place driven, on the map |
 
 ## Highlights

@@ -1430,7 +1430,7 @@ void Game::draw()
             labels.push_back( settingLabel( static_cast<SettingE>( i ) ) );
             values.push_back( settingValue( static_cast<SettingE>( i ) ) );
         }
-        drawMenu( "SETTINGS", labels, values, H * 0.12f );
+        drawMenu( "SETTINGS", labels, values, H * 0.12f, 1.0f, 40.0f * u );   // (the radio says what it plays)
         break;
     }
     case StateE::COUNTDOWN:
@@ -2874,8 +2874,9 @@ void Game::drawRegions( float x, float y, float w, float h )
         if ( static_cast<int>( idx ) == m_passportPick )
             DrawRectangleRounded( Rectangle{ rx - 6.0f * u, ry, colW - 12.0f * u, rowH - 4.0f * u }, 0.3f, 6,
                                   Color{ 255, 150, 40, 70 } );
-        drawText( r.m_country, rx, ry + 6.0f * u, 13.0f * u, all ? Gold : Ink );
         const float bx = rx + colW * 0.42f, bw = colW * 0.36f;
+        const float wide = textWidth( r.m_country, 13.0f * u ), room = bx - rx - 8.0f * u;   // a long name is drawn smaller
+        drawText( r.m_country, rx, ry + 6.0f * u, 13.0f * u * std::min( 1.0f, room / wide ), all ? Gold : Ink );
         DrawRectangle( static_cast<int>( bx ), static_cast<int>( ry + 9.0f * u ), static_cast<int>( bw ),
                        static_cast<int>( 8.0f * u ), Color{ 255, 255, 255, 30 } );
         DrawRectangle( static_cast<int>( bx ), static_cast<int>( ry + 9.0f * u ),
@@ -2998,15 +2999,15 @@ void Game::drawRallies()
     }
     names.push_back( "BACK" );
     values.push_back( "" );
-    drawMenu( "RALLIES AND JOURNEYS", names, values, H * 0.02f );
+    drawMenu( "RALLIES AND JOURNEYS", names, values, H * 0.02f, 1.0f, 58.0f * u );
     const int trip = m_menuIndex - static_cast<int>( list.size() );
     if ( trip >= 0 && trip < static_cast<int>( trips.size() ) )
     {
         const Journey &j = trips[static_cast<size_t>( trip )];
-        drawText( j.m_sub, W * 0.5f, H - 64.0f * u, 13.0f * u, Accent, AlignE::CENTER );
+        drawText( j.m_sub, W * 0.5f, H - 56.0f * u, 13.0f * u, Accent, AlignE::CENTER );
         drawText( format( "FROM %s TO %s, %d STAGES ON THE MAIN WAY; THE FORKS MAY BE SHORTER OR LONGER",
                           biomeDef( j.m_from ).m_name, biomeDef( j.m_to ).m_name, routeStages( j.m_from, j.m_to ) ),
-                  W * 0.5f, H - 42.0f * u, 10.0f * u, Dim, AlignE::CENTER );
+                  W * 0.5f, H - 35.0f * u, 10.0f * u, Dim, AlignE::CENTER );
     }
     if ( m_menuIndex < static_cast<int>( list.size() ) )
     {
@@ -3014,7 +3015,7 @@ void Game::drawRallies()
         std::string  route;
         for ( size_t i = 0; i < r.m_stages.size(); ++i )
             route += ( i ? "  -  " : "" ) + std::string( biomeDef( r.m_stages[i] ).m_name );
-        drawText( r.m_sub, W * 0.5f, H - 64.0f * u, 13.0f * u, Accent, AlignE::CENTER );
+        drawText( r.m_sub, W * 0.5f, H - 56.0f * u, 13.0f * u, Accent, AlignE::CENTER );
         // The places, in as many lines as they need.
         std::vector<std::string> lines( 1 );
         for ( size_t i = 0; i < r.m_stages.size(); ++i )
@@ -3027,7 +3028,7 @@ void Game::drawRallies()
                 lines.back() += part;
         }
         for ( size_t i = 0; i < lines.size(); ++i )
-            drawText( lines[i], W * 0.5f, H - 42.0f * u + 16.0f * u * static_cast<float>( i ), 10.0f * u, Dim,
+            drawText( lines[i], W * 0.5f, H - 35.0f * u + 15.0f * u * static_cast<float>( i ), 10.0f * u, Dim,
                       AlignE::CENTER );
     }
 }
@@ -3720,7 +3721,7 @@ void Game::drawPopups()
 }
 
 void Game::drawMenu( const char *title, const std::vector<std::string> &items, const std::vector<std::string> &values,
-                     float y, float rowScale )
+                     float y, float rowScale, float below )
 {
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = std::min( H / 720.0f, W / 1150.0f );
@@ -3728,7 +3729,7 @@ void Game::drawMenu( const char *title, const std::vector<std::string> &items, c
     const float w = ( values.empty() ? 460.0f : 720.0f ) * u;
     const float x = W * 0.5f - w * 0.5f;
     // Long menus scroll: at most as many rows as fit, the selection kept in view.
-    const int   fit = std::max( 4, static_cast<int>( ( H - y - 120.0f * u ) / rowH ) );
+    const int   fit = std::max( 4, static_cast<int>( ( H - y - 120.0f * u - below ) / rowH ) );
     const int   n = static_cast<int>( items.size() );
     const int   rows = std::min( n, fit );
     const int   first = std::clamp( m_menuIndex - rows / 2, 0, n - rows );

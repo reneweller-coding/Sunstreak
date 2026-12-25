@@ -34,9 +34,10 @@ have, and the oldest places of the game have got as much of their own as the new
 - **Streets by day:** the light of the street lamps no longer whitens the road in daylight; it falls on it from dusk
   on.
 - **Place signs** in their own script for all new places that have one: 731 names.
-- **Less memory:** vehicles and trains are loaded only where they drive. In the places measured the game takes about a
-  quarter to two fifths less memory than 1.4.0, on a Windows PC and on a Steam Deck, starts about as fast and runs as
-  fast: on the Deck (75 % resolution, no shadows) Tokyo takes 2.9 ms a frame, Cairo
+- **Less memory:** buildings, vehicles and trains are loaded only where they stand or drive, and thrown away again once
+  the places that use them lie behind: on a long tour the memory levels off instead of climbing with every place. In the
+  places measured the game takes about a quarter to two fifths less than 1.4.0, on a Windows PC and on a Steam Deck,
+  starts about as fast and runs as fast: on the Deck (75 % resolution, no shadows) Tokyo takes 2.9 ms a frame, Cairo
   2.5 ms, the Black Forest and the Himalaya 2.2 ms.
 - **A larger program:** all these places are inside the one file, which is 52 MB now instead of 27.
 
