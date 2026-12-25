@@ -3769,7 +3769,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 {
                     StreetSite at0;
                     at0.m_j = j, at0.m_side = side, at0.m_hw = A.m_hw, at0.m_heading = A.m_heading, at0.m_rule = &rule;
-                    at0.m_median = seg.m_median != MedianE::NONE;
+                    // (No mast through a bridge over the road.)
+                    at0.m_median = seg.m_median != MedianE::NONE && overpassDistance( track, j, 3 ) < 0;
                     at0.m_ground = [&]( float t, float l, float lift ) { return onGround( j, t, l, 0.0f, lift ); };
                     const size_t first = props.vertexCount();
                     bakeStreetLamp( at0, models, rule.m_lampTone, props, c.m_colliders );
