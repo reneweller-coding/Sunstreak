@@ -516,6 +516,9 @@ place HARAR | HARAR | ETHIOPIA | GOLDEN | HARARI
     cobbles
     lamps 35
     landmark HARAR_GATE 12 16
+    landmark OW_HARAR_JAMI_MOSQUE 28 44
+    landmark OW_HARAR_RIMBAUD_HOUSE 20 30
+    landmark OW_HARAR_MEDHANE_ALEM 26 40
 
 place MAASAI_MARA | MAASAI MARA | KENYA | GOLDEN | NAROK
 park savanna
