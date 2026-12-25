@@ -11,6 +11,7 @@
 #include "Festival.h"
 #include "Life.h"
 #include "Pavement.h"
+#include "Peaks.h"
 
 #include "Shaders.h"
 
@@ -228,6 +229,28 @@ float inTunnel( const Track &track, double s )
 {
     const Segment &seg = track.segment( static_cast<long>( s / SegmentLength ) );
     return ( seg.m_flags & SEG_TUNNEL ) ? 1.0f : seg.m_gallery != 0 ? 0.5f : 0.0f;
+}
+
+/**
+ * @brief Sets the sky shader's mountain on the horizon: its outline, its place and its colours in this light.
+ * @param[in] s  the sky shader
+ * @param[in] e  light and air
+ */
+void peakUniforms( const Shader &s, const Environment &e )
+{
+    const HorizonPeak &p = e.m_peak;
+    const float        show = p.m_shape == PeakShapeE::NONE ? 0.0f : e.m_peakShow;
+    const float        place[4] = { e.m_peakAzimuth, p.m_halfWidth * DEG2RAD, p.m_height * DEG2RAD, show };
+    SetShaderValue( s, uniformAt( s, "peak" ), place, SHADER_UNIFORM_VEC4 );
+    if ( show <= 0.0f ) return;
+    SetShaderValueV( s, uniformAt( s, "peakKnot" ), peakKnots( p.m_shape ).data(), SHADER_UNIFORM_VEC2,
+                     static_cast<int>( PeakKnotCount ) );
+    // At night rock and snow take after the ranges, dark against the sky; the snow keeps a little of the moonlight.
+    const float   dark = clampf( e.m_stars, 0.0f, 1.0f );
+    const Vector3 range = linearRgb( e.m_mountainFar );
+    setV3( s, "peakRock", Vector3Lerp( linearRgb( p.m_rock ), Vector3Scale( range, 0.8f ), dark ) );
+    setV3( s, "peakSnow", Vector3Lerp( linearRgb( p.m_snow ), Vector3Add( Vector3Scale( range, 2.0f ), { 0.02f, 0.03f, 0.05f } ), dark ) );
+    setV2( s, "peakLook", p.m_snowLine, p.m_smoke ? 1.0f : 0.0f );
 }
 
 }   // namespace
@@ -850,6 +873,7 @@ void Renderer::drawSky( const SceneInput &in, const CameraView &cam )
     setV3( s, "mountFar", linearRgb( e.m_mountainFar ) );
     setF( s, "mountHeight", e.m_mountainHeight );
     setF( s, "mountSeed", in.m_track ? static_cast<float>( in.m_track->seed() % 97 ) * 0.37f : 1.0f );
+    peakUniforms( s, e );
     setF( s, "clouds", e.m_cloudAmount );
     setV3( s, "cloudColor", linearRgb( e.m_cloudColor ) );
     setF( s, "stars", e.m_stars );

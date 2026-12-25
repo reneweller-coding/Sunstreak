@@ -244,6 +244,7 @@ place NAGASAKI | NAGASAKI | JAPAN | MORNING | KYUSHU
     floating
 
 place SAKURAJIMA | SAKURAJIMA | JAPAN | HAZE | KYUSHU
+    peak cone -10 20 9 5C4A48 FFFFFF 1 smoke
     local 桜島
     island KYUSHU
     sea 1 0 -6
@@ -251,8 +252,6 @@ place SAKURAJIMA | SAKURAJIMA | JAPAN | HAZE | KYUSHU
     land 4E7A3A 46703A 5E7A48
     drive 2 0.4 0.97 9
     bends 0.45 0.4 0.35
-    p VOLCANO_CONE 0.006 250 500 1.4 1.8
-    c 4A4A4E 6A6A6E
     p PALM 0.06 3 40
     p HOUSE 0.02 8 50
     pastel

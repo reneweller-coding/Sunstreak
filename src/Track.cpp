@@ -190,6 +190,27 @@ long Track::stageSegments( int stage ) const
     return stageSegment( stage + 1 ) - stageSegment( stage );
 }
 
+float Track::stageHeading( int stage )
+{
+    for ( const auto &[known, heading] : m_headings )
+        if ( known == stage ) return heading;
+    const long first = stageSegment( stage );
+    const long end = first + std::min( stageSegments( stage ) * 2 / 3, 2000L );
+    // A stage already far behind is not generated again: what is still held has to do.
+    generateTo( static_cast<double>( end ) * SegmentLength );
+    float x = 0.0f, z = 0.0f;
+    for ( long i = first; i < end; i += 10 )
+    {
+        if ( i < m_first ) continue;
+        const Vector3 f = headingForward( segment( i ).m_heading );
+        x += f.x;
+        z += f.z;
+    }
+    const float heading = x == 0.0f && z == 0.0f ? segment( m_first ).m_heading : std::atan2( -x, z );
+    m_headings.emplace_back( stage, heading );
+    return heading;
+}
+
 double Track::placeAltitude( int stage ) const
 {
     return heightOf( stageBiome( stage ) );
@@ -273,6 +294,7 @@ void Track::choose( int stage, int side )
     if ( m_tour->m_choice.size() <= k ) m_tour->m_choice.resize( k + 1, 0 );
     if ( m_tour->m_choice[k] != 0 ) return;
     m_tour->m_choice[k] = static_cast<int8_t>( side < 0 ? -1 : 1 );
+    std::erase_if( m_headings, [stage]( const auto &h ) { return h.first > stage; } );
     // The stages after this one were only guesses.
     if ( m_tour->m_pos.size() > k + 1 )
     {
@@ -295,6 +317,7 @@ void Track::setTourChoices( const std::vector<int8_t> &choices )
     if ( !m_tour ) return;
     std::lock_guard<std::mutex> lock( m_tour->m_mutex );
     m_tour->m_choice = choices;
+    m_headings.clear();
     m_tour->m_pos.resize( 1 );
     m_tour->m_sea.resize( 1 );
     m_tour->m_start.resize( 1 );

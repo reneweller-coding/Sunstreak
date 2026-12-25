@@ -17,6 +17,7 @@
 #include "Drives.h"
 #include "Where.h"
 #include "Music.h"
+#include "Peaks.h"
 #include "Rng.h"
 #include "WorldBuilder.h"
 
@@ -877,6 +878,28 @@ const std::unordered_map<std::string, StepT> &steps()
         { "fog", []( W &w, const Args &a ) { w.fog( a.f( 0 ), a.c( 1 ) ); } },
         { "clouds", []( W &w, const Args &a ) { w.clouds( a.f( 0 ), a.c( 1 ) ); } },
         { "ranges", []( W &w, const Args &a ) { w.ranges( a.c( 0 ), a.c( 1 ), a.f( 2 ) ); } },
+        { "peak",
+          []( W &w, const Args &a )
+          {
+              // peak SHAPE OFFSET WIDTH HEIGHT ROCK SNOW SNOWLINE [smoke]
+              HorizonPeak p;
+              p.m_shape = peakShape( a.s( 0 ) );
+              p.m_offset = a.f( 1 );
+              p.m_halfWidth = a.f( 2 );
+              p.m_height = a.f( 3 );
+              const uint32_t rock = a.c( 4 ), snow = a.c( 5 );
+              p.m_rock = hx( rock );
+              p.m_snow = hx( snow );
+              p.m_snowLine = a.f( 6 );
+              p.m_smoke = a.s( 7 ) == "smoke";
+              if ( p.m_shape == PeakShapeE::NONE || a.m_w.size() < 7 || a.m_w.size() > 8 || ( a.m_w.size() == 8 && !p.m_smoke ) ||
+                   !peakFits( p ) )
+              {
+                  ++g_errors;
+                  return;
+              }
+              w.peak( p );
+          } },
         { "sky", []( W &w, const Args &a ) { w.sky( a.c( 0 ), a.c( 1 ) ); } },
         { "rain", []( W &w, const Args &a ) { w.rain( a.f( 0 ) ); } },
         { "snow", []( W &w, const Args &a ) { w.snow( a.f( 0 ) ); } },

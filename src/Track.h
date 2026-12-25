@@ -326,6 +326,14 @@ public:
     long stageSegments( int stage ) const;
 
     /**
+     * @brief The direction a stage's road takes on the whole: the mean over its first two thirds (beyond them a fork
+     *        may still be chosen). Worked out once and kept; the road is generated that far for it.
+     * @param[in] stage  the stage number
+     * @return a yaw (0 north, positive turned right)
+     */
+    float stageHeading( int stage );
+
+    /**
      * @brief How high the road of a stage lies above the sea: its place's (data/altitudes.txt), a pass's at its foot
      *        below the summit by what its hairpins climb, the sea's at 0.
      * @param[in] stage  the stage number
@@ -474,6 +482,7 @@ private:
     mutable std::vector<uint16_t> m_stageBiomes;   ///< biome per stage, extended on demand (world tour: a detour first)
     int                           m_routeStart = 0;   ///< the world tour's first place (index in worldRoute())
     std::deque<Segment>           m_segments;         ///< the segments held
+    std::vector<std::pair<int, float>> m_headings;    ///< stageHeading() of the stages asked for
     long                          m_first = 0;        ///< absolute index of m_segments.front()
     std::deque<float>             m_pendingCurve;     ///< planned curvature per future segment
     std::deque<float>             m_pendingGrade;     ///< planned extra grade (crests)

@@ -595,6 +595,11 @@ uniform vec3 planetDir;
 uniform float planetRadius;
 uniform vec3 planetColor;
 uniform float airGlow;
+uniform vec4 peak;            // azimuth, half width, height (radians), how clearly it is seen
+uniform vec2 peakKnot[16];    // its outline: x -1..1 across the foot, y 0..1 up
+uniform vec3 peakRock;
+uniform vec3 peakSnow;
+uniform vec2 peakLook;        // snow line 0..1 of the height, smoke 0 or 1
 out vec4 finalColor;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -617,6 +622,70 @@ float ridge(float az, float seed)
     float h = 0.50 * sin(az * 3.0 + seed) + 0.30 * sin(az * 7.0 + seed * 1.7) + 0.18 * sin(az * 13.0 + seed * 2.3)
             + 0.10 * abs(sin(az * 29.0 + seed * 3.1)) + 0.06 * abs(sin(az * 61.0 + seed * 4.7));
     return h;
+}
+// The mountain's outline at x (straight lines between the knots).
+float peakTop(float x)
+{
+    for (int i = 0; i < 15; i++)
+    {
+        vec2 a = peakKnot[i];
+        vec2 b = peakKnot[i + 1];
+        if (x >= a.x && x < b.x) return mix(a.y, b.y, (x - a.x) / (b.x - a.x));
+    }
+    return 0.0;
+}
+// A zigzag between -0.5 and 0.5, for straight facet edges.
+float zig(float v) { return abs(fract(v) - 0.5) * 2.0 - 0.5; }
+// The mountain on the horizon, in front of the far range: flat facets, a snow cap, its foot in the haze.
+vec3 drawPeak(vec3 col, float az, float el, float base)
+{
+    // x grows to the right on the screen, where the azimuth falls.
+    float x = (mod(peak.x - az + 3.14159265, 6.2831853) - 3.14159265) / peak.y;
+    float t = (el - base) / max(peak.z, 0.0001);
+    float apex = 0.0;
+    float high = 0.0;
+    for (int i = 0; i < 16; i++)
+        if (peakKnot[i].y > high) { high = peakKnot[i].y; apex = peakKnot[i].x; }
+    if (abs(x) < 1.0 && t >= 0.0 && t < peakTop(x))
+    {
+        // Ridges run from the summit to the foot; the face towards the sun is the light one.
+        float sunSide = sin(peak.x - atan(sunDir.x, sunDir.z)) >= 0.0 ? 1.0 : -1.0;
+        float down = max(1.0 - t, 0.0);
+        float u = (x - apex) * sunSide;
+        float lit = 0.22 * down * sunSide + 0.09 * zig(t * 2.3) * down;
+        float shade = -0.30 * down * sunSide + 0.11 * zig(t * 3.1 + 0.3) * down;
+        float side = (x - apex - lit) * sunSide;
+        float tone = side > 0.0 ? 1.12 : ((x - apex - shade) * sunSide > 0.0 ? 0.86 : 0.64);
+        // A spur on each face.
+        if (u > 0.50 * down + 0.10 * zig(t * 4.1)) tone *= 0.90;
+        if (u < -0.62 * down + 0.10 * zig(t * 3.7 + 0.5)) tone *= 1.14;
+        // A thin cap gets short teeth, a mountain deep in snow long tongues.
+        float teeth = clamp((1.0 - peakLook.x) * 2.5, 0.0, 1.0);
+        float line = peakLook.x + teeth * (0.13 * zig(x * 6.3 + 0.1) + 0.07 * zig(x * 15.7));
+        bool snowy = peakLook.x < 1.0 && t > line;
+        vec3 surface = (snowy ? peakSnow * mix(1.0, tone, 0.75) : peakRock * tone)
+                     * mix(vec3(1.0), sunColor * 1.1, tone > 1.0 ? 0.6 : 0.2);
+        col = mix(col, mix(surface, fogColor, mix(0.8, 0.15, smoothstep(0.0, 0.75, t))), peak.w);
+    }
+    if (peakLook.y > 0.0)
+    {
+        // A thin plume from the top, leaning with the wind.
+        float v = el - (base + peak.z * high);
+        if (v > -0.004 && v < 0.12)
+        {
+            float u = (x - apex) * peak.y - 1.5 * max(v, 0.0) - 0.004 * sin(v * 90.0 - time * 0.6);
+            float w = 0.007 + max(v, 0.0) * 0.55;
+            float a = max(1.0 - abs(u) / w, 0.0);
+            if (a > 0.0)
+            {
+                float n = noise(vec2((x - apex) * peak.y * 110.0 - time * 0.35, v * 110.0 - time * 0.15));
+                a = sqrt(a) * smoothstep(-0.004, 0.003, v) * (1.0 - smoothstep(0.05, 0.12, v)) * (0.45 + 1.1 * n);
+                vec3 smoke = mix(fogColor, vec3(dot(peakRock, vec3(0.6))), 0.6);
+                col = mix(col, smoke, clamp(a, 0.0, 0.85) * peak.w);
+            }
+        }
+    }
+    return col;
 }
 void main()
 {
@@ -724,6 +793,7 @@ void main()
         float k = clamp((farTop - el) / max(farTop - base, 0.001), 0.0, 1.0);
         col = mix(mountFar, fogColor, 0.25 + 0.5 * k);
     }
+    if (peak.w > 0.0) col = drawPeak(col, az, el, base);
     if (el < nearTop)
     {
         float k = clamp((nearTop - el) / max(nearTop - base, 0.001), 0.0, 1.0);

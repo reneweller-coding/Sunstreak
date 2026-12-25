@@ -228,14 +228,13 @@ place JEJU | JEJU | SOUTH KOREA | MORNING
     c 4A4844 8A7A5A
 
 place MOUNT_FUJI | MOUNT FUJI | JAPAN | MORNING | CHUBU
+    peak cone 8 17 12 4A5578 F4F6FA 0.66
     local 富士山
     land 6AA048 609440 76965A
     hills 16 4 4
     drive 2 0.6 1.0 0
     bends 0.5 0.4 0.4
     bridges 0.1 BEAM
-    p VOLCANO_CONE 0.006 400 700 1.8 2.2
-    c 5A6070 F4F6FA
     p TEA_ROW 0.4 5 30 1 1
     p COTTAGE 0.01 10 80
     c E8E4DC 3A3E48
