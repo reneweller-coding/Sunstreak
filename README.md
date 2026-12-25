@@ -127,7 +127,7 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
   country driven through leaves its sticker at the back, and a souvenir from each of 202 countries can stand on the
   shelf in the passport. A travel guide says a sentence about nearly every place.
 - **Roads with habits of their own.** Level crossings with the barriers and bells of their country, speed bumps, fords,
-  lifting bridges, road works, guard rails and petrol stations as they look there; wedding convoys on Saturdays, stalls
+  lifting bridges, road works, guard rails and petrol stations as they look there; wedding convoys at weekends, stalls
   on market day, snow ploughs in winter and school buses in the morning.
 - **Fifty radio stations,** every track composed from its own seed (koto, bollywood, samba, tango, gamelan,
   flamenco, bhangra, zydeco, soukous ...), engines of four, eight and twelve cylinders with the Doppler of the traffic, 75 awards, a
