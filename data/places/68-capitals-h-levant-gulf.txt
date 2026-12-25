@@ -49,6 +49,8 @@ place BURSA | BURSA | TURKEY | MIST | MARMARA
     p CYPRESS 0.012 8 70
     landmark BURSA_ULU 34 46
     landmark BURSA_IRGANDI 26 40
+    landmark OW_BRS_GREEN_TOMB 26 42
+    landmark OW_BRS_KOZA_HAN 30 44
     scatter SIMIT_CART 0.006 2 6
     scatter TURKISH_TEA_GARDEN 0.008 3 9
     scatter CHESTNUT_ROASTER 0.005 2 5

@@ -206,6 +206,8 @@ place BAGHDAD | BAGHDAD | IRAQ | HAZE | BAGHDAD
     c D8CCB0
     landmark WC_BAGHDAD_SHAHEED 56 80
     landmark WC_BAGHDAD_GATE 26 40
+    landmark OW_BGD_QUSHLA 34 52
+    landmark OW_BGD_MUSTANSIRIYA 40 58
     scatter TANNUR_BAKER 0.006 2 6
     scatter SHISHA_CAFE 0.006 3 8
     scatter POMEGRANATE_STALL 0.008 2 6
@@ -264,6 +266,8 @@ place AMMAN | AMMAN | JORDAN | DESERT
     p OLIVE 0.015 10 70
     landmark WC_AMMAN_THEATRE 40 60
     landmark WC_AMMAN_CITADEL 45 75
+    landmark OW_AMM_BLUE_MOSQUE 56 84
+    landmark OW_AMM_NYMPHAEUM 20 34
     scatter FALAFEL_STAND 0.008 2 6
     scatter OLIVE_OIL_STALL 0.006 2 6
     scatter SAJ_STALL 0.006 2 6

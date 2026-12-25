@@ -136,6 +136,8 @@ place MUMBAI | MUMBAI | INDIA | DUSK | MAHARASHTRA
     c D8D0C0
     pastel
     landmark GATEWAY_OF_INDIA 40 70
+    landmark OW_MUM_CSMT 62 92
+    landmark OW_MUM_RAJABAI 40 60
 
 place GOA | GOA | INDIA | TROPICAL | GOA
     local गोंय

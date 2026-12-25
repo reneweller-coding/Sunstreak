@@ -49,6 +49,7 @@ place ASHGABAT | ASHGABAT | TURKMENISTAN | NOON | AHAL
     scatter PLAZA_FOUNTAIN 0.006 4 16
     landmark ASB_STAR_WHEEL 60 80
     landmark ASB_TRIPOD_ARCH 80 110 0.6
+    landmark OW_ASB_ERTUGRUL 62 92
 
 place DUSHANBE | DUSHANBE | TAJIKISTAN | GOLDEN
     local Душанбе
@@ -255,6 +256,7 @@ place URUMQI | URUMQI | CHINA | MORNING | XINJIANG
     scatter RED_LANTERN_LINE 0.003 2 8
     landmark URC_BAZAAR_TOWER 26 34
     landmark URC_RED_HILL 50 62
+    landmark OW_URC_SHAANXI_MOSQUE 30 46
 
 place THIMPHU | THIMPHU | BHUTAN | MIST
     local ཐིམ་ཕུ
