@@ -8,6 +8,7 @@
 #include "Upkeep.h"
 
 #include "Architecture.h"
+#include "Climate.h"
 #include "ScriptNames.h"
 #include "Homes.h"
 #include "Shops.h"
@@ -114,21 +115,6 @@ constexpr long  GroundPad = 8;          ///< segments beyond a chunk's ends whos
 constexpr float MaxSpread = 3.0f;       ///< the most the ground may climb under a building's walls (m); steeper, it moves or stays away
 constexpr Color Snow = { 236, 240, 246, 255 };         ///< snow on the land above the snow line
 constexpr Color BareRock = { 126, 122, 116, 255 };     ///< rock above the tree line
-
-/**
- * @brief Where snow lies on a place's mountains all year: about 4900 m in the tropics, 80 m lower for each degree of
- *        latitude beyond 20, down to the sea near the poles; in winter far lower.
- * @param[in] place   the place
- * @param[in] winter  0..1 how deep in winter it is
- * @return metres above the sea (very high for the places off the map)
- */
-float placeSnowLine( BiomeE place, float winter )
-{
-    GeoPoint where;
-    if ( biomeDef( place ).m_climate == ClimateE::NONE || !placeLocation( place, where ) ) return 1e9f;
-    const float lat = std::abs( where.m_lat );
-    return std::max( 0.0f, 4900.0f - 80.0f * std::max( 0.0f, lat - 20.0f ) ) - 1400.0f * winter;
-}
 
 /**
  * @brief The snow line at a segment, blended between its two places.
@@ -751,6 +737,23 @@ float placeTreeShare( const BiomeDef &place )
     for ( const PropRule &pr : place.m_props )
         if ( isTree( pr.m_kind ) && !pr.m_onWater && pr.m_perStage == 0 ) trees += pr.m_chance;
     return trees;
+}
+
+float placeSnowLine( BiomeE place, float winter )
+{
+    GeoPoint where;
+    if ( biomeDef( place ).m_climate == ClimateE::NONE || !placeLocation( place, where ) ) return 1e9f;
+    const float lat = std::abs( where.m_lat );
+    float       line = std::max( 0.0f, 4900.0f - 80.0f * std::max( 0.0f, lat - 20.0f ) );
+    const PlaceClimate *c = placeClimate( place );
+    if ( !c ) return line - 1400.0f * winter;
+    const float road = biomeDef( place ).m_altitude;
+    if ( c->m_warm >= 6.0f && road > line - 300.0f ) line = std::max( line, road + 100.0f * ( c->m_warm - 1.0f ) );
+    // What falls in the cold months, more where the frost keeps it lying; and no lower than where it freezes.
+    const float lying = smoothstepf( 2.0f, 20.0f, c->m_winterP * ( 1.0f + std::max( 0.0f, -c->m_winterT ) * 0.25f ) );
+    float       low = line - 1400.0f * lying;
+    if ( c->m_winterT > 0.0f ) low = std::max( low, std::min( line, road + 150.0f * c->m_winterT ) );
+    return lerpf( line, low, winter );
 }
 
 float placeTreeLine( BiomeE place )

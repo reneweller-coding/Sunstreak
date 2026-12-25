@@ -20,6 +20,9 @@ struct PlaceClimate
     float m_p[12] = {};      ///< precipitation per month (mm)
     float m_cold = 0.0f;     ///< the coldest month's temperature
     float m_rain = 0.0f;     ///< the year's precipitation (mm)
+    float m_warm = 0.0f;     ///< the warmest month's temperature
+    float m_winterT = 0.0f;  ///< the mean temperature of the three coldest months
+    float m_winterP = 0.0f;  ///< the mean precipitation of those months (mm in a month)
 };
 
 /**

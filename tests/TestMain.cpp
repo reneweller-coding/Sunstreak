@@ -1346,6 +1346,18 @@ int main( int argc, char **argv )
                        countryInfo( "UAE" ).m_lines == 3,
                    "the roads of the countries" );
         }
+        {   // Where snow lies: by a place's own climate, not only by its latitude.
+            auto above = []( const char *place, float winter )
+            {
+                const BiomeE b = biomeId( place );
+                return placeSnowLine( b, winter ) - biomeDef( b ).m_altitude;
+            };
+            check( above( "TIBET", 0.0f ) > 500.0f && above( "TIBET", 1.0f ) > 100.0f && above( "CUSCO", 1.0f ) > 300.0f &&
+                       above( "TITICACA", 1.0f ) > 300.0f && above( "ULAANBAATAR", 1.0f ) < 0.0f &&
+                       above( "LADAKH", 1.0f ) < 0.0f && above( "LADAKH", 0.0f ) > 300.0f &&
+                       above( "SVALBARD_ARCTIC", 0.0f ) < 400.0f,
+                   "snow lies where it is cold and where some falls" );
+        }
         {   // Spectacles: balloons over Cappadocia in most of its stages, the rules all known.
             TrackParams p;
             p.m_biome = biomeId( "CAPPADOCIA" );
