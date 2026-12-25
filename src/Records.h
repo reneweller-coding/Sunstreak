@@ -124,8 +124,8 @@ struct Records
     void insert( const ScoreEntry &entry );
 
     /**
-     * @brief Whether a car may be driven.
-     * @param[in] car  the car
+     * @brief Whether a car or a motorcycle may be driven.
+     * @param[in] car  which (carSpec())
      * @return true if unlocked
      */
     bool carUnlocked( int car ) const;
@@ -152,8 +152,8 @@ struct Records
     bool decalUnlocked( int decal ) const;
 
     /**
-     * @brief What unlocks a car.
-     * @param[in] car  the car
+     * @brief What unlocks a car or a motorcycle.
+     * @param[in] car  which (carSpec())
      * @return e.g. "30 KM"
      */
     static std::string carRequirement( int car );

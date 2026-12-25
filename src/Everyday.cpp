@@ -24,7 +24,9 @@ namespace
 constexpr const char *BodyNames[] = { "hatch",   "saloon", "estate",    "suv",    "mpv",      "keicar",  "keivan",
                                       "coupe",   "oldsaloon", "pickup", "fullsize", "flatbed", "van" };   ///< BodyE
 
-constexpr const char *TwoNames[] = { "scooter", "moto", "tourer", "electric" };   ///< TwoE
+constexpr const char *TwoNames[] = { "scooter", "moto",  "tourer",    "electric",  "chopper", "enduro",
+                                     "naked",   "sport", "adventure", "supermoto", "light" };   ///< TwoE
+static_assert( std::size( TwoNames ) == static_cast<size_t>( TwoE::COUNT ) );
 
 const Color Dark{ 34, 34, 38, 255 };      ///< bumpers, beds, undersides
 const Color Tail{ 255, 24, 24, 255 };     ///< tail lights

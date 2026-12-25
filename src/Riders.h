@@ -109,6 +109,40 @@ std::vector<std::pair<TwoE, FleetE>> rideCombos( const EverydayData &data );
 Ride makeRide( TwoE kind, FleetE fleet, int variant );
 
 /**
+ * @brief The player's motorcycle in the pieces that move on their own, in the machine's place: facing +z, its wheels on
+ *        y = 0. What a piece's own middle is moves it: a wheel turns about its axle, the front steers about its axis.
+ */
+struct RideParts
+{
+    MeshBuilder m_frame;         ///< all that stands still against the machine: frame, engine, tank, seat, tail, pipes
+    MeshBuilder m_front;         ///< what steers: fork, handlebar, mirrors, front mudguard, lamp (without the wheel)
+    MeshBuilder m_wheel[2];      ///< the front and the rear wheel, each about its own middle, its axle along x
+    MeshBuilder m_rider;         ///< the rider on the seat, the hands on the grips
+    MeshBuilder m_pillion;       ///< a passenger behind
+    Vector3     m_axle[2]{};     ///< where the wheels' middles are (front, rear)
+    Vector3     m_steerAt{};     ///< a point on the steering axis (the steering head)
+    float       m_rake = 0.0f;   ///< the steering axis leans back by this against the vertical (radians)
+    Vector3     m_eyes{};        ///< the rider's eyes, for the view from the saddle
+};
+
+/**
+ * @brief Builds a motorcycle in its moving pieces.
+ * @param[out] out     the pieces
+ * @param[in]  ride    which, and who: m_look[0] rides, m_look[1] is the passenger
+ * @param[in]  detail  how finely (PLAYER or NEAR)
+ */
+void buildRideParts( RideParts &out, const Ride &ride, CarDetailE detail );
+
+/**
+ * @brief The player on a motorcycle: a rider in leathers with a full helmet.
+ * @param[in] kind      the machine
+ * @param[in] paint     its paint
+ * @param[in] leathers  the colour of the suit and the helmet's stripe
+ * @return the two-wheeler and its people (a passenger in everyday clothes and a helmet)
+ */
+Ride playerRide( TwoE kind, Color paint, Color leathers );
+
+/**
  * @brief Builds a two-wheeler, facing +z with its wheels on y = 0.
  * @param[out] mb      where the triangles go
  * @param[in]  ride    which, and who

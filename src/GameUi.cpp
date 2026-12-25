@@ -2028,8 +2028,7 @@ void Game::drawGarage()
                        static_cast<int>( 178.0f * u * clampf( vals[i], 0.08f, 1.0f ) ), static_cast<int>( 8.0f * u ),
                        Accent );
     }
-    const char *engines[CarCount] = { "V8", "INLINE 4", "V12", "TURBO 4  RALLY" };
-    drawText( std::string( spec.m_name ) + "  " + engines[std::clamp( m_carIndex, 0, CarCount - 1 )], px + 16.0f * u,
+    drawText( std::string( spec.m_name ) + "  " + spec.m_engine, px + 16.0f * u,
               py + 146.0f * u, 12.0f * u, Ink );
 }
 

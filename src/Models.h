@@ -58,7 +58,9 @@ inline int flashMesh( uint8_t lamps, int phase )
     return phase ? 1 : 0;
 }
 
-constexpr int CarCount = 4;      ///< cars the player can choose
+constexpr int CarCount = 4;      ///< cars the player can choose (and rivals and local heroes drive)
+constexpr int BikeCount = 7;     ///< motorcycles the player can choose, after the cars
+constexpr int DriveCount = CarCount + BikeCount;   ///< everything the player can choose
 constexpr int PaintCount = 14;   ///< paints per car
 constexpr int RimCount = 7;      ///< rim finishes
 constexpr int DecalCount = 7;    ///< decals (0: none)
@@ -80,7 +82,7 @@ struct Livery
     bool operator==( const Livery &o ) const = default;
 };
 
-/** @brief A car the player can drive. */
+/** @brief A car or a motorcycle the player can drive. */
 struct CarSpec
 {
     const char *m_name;        ///< shown in the menu
@@ -89,16 +91,19 @@ struct CarSpec
     float       m_grip;        ///< steering grip factor
     float       m_length;      ///< metres
     float       m_width;       ///< metres
-    int         m_cylinders;   ///< engine cylinders (sound)
+    int         m_cylinders;   ///< engine cylinders (sound; on a motorcycle 2 is a V-twin, 3 an even twin)
     float       m_idle;        ///< idle rpm
     float       m_redline;     ///< redline rpm
     float       m_bright;      ///< engine tone brightness (1 neutral)
     float       m_dirt;        ///< grip on gravel and sand against asphalt
+    bool        m_bike = false;            ///< a motorcycle: it leans, and its rider can fall off
+    TwoE        m_two = TwoE::SCOOTER;     ///< which kind (motorcycles only)
+    const char *m_engine = "";             ///< the engine's name in the garage
 };
 
 /**
- * @brief The specification of a car.
- * @param[in] index  0..CarCount-1
+ * @brief The specification of a car or a motorcycle.
+ * @param[in] index  0..DriveCount-1 (the motorcycles from CarCount on)
  * @return its data
  */
 const CarSpec &carSpec( int index );
