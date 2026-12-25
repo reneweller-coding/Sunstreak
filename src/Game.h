@@ -113,6 +113,7 @@ enum class GarageE
     RIMS,          ///< rim finish
     DECAL,         ///< stripes, roundels, chequers
     DECAL_COLOR,   ///< the decal's colour
+    PATCH,         ///< a chopper rider's waistcoat: the patch of a club ridden with
     HOME,          ///< the home country (the number plate's)
     PLATE,         ///< what the plate says
     BACK,          ///< leave
@@ -380,6 +381,20 @@ private:
 
     /** @brief Turns this frame's collected events into sound, particles, popups and score. */
     void handleEvents();
+
+    /**
+     * @brief What happened with the clubs' packs and the other motorcyclists this frame (GamePacks.cpp).
+     * @param[in] scoring  points count
+     */
+    void packEvents( bool scoring );
+
+    /** @brief The ring of the seconds it takes to ride with a pack (GamePacks.cpp). */
+    void drawPackRing() const;
+
+    /** @brief The club whose patch the chosen machine's rider wears.
+     * @return its number in clubs() (-1: none, or no chopper)
+     */
+    int wornPatch() const;
 
     /**
      * @brief Moves the camera.
@@ -893,6 +908,8 @@ private:
     float                  m_hazardPhase = 0.0f;   ///< testing: shifts the hazard lights' blinking to begin lit
     bool                   m_crashTest = false;   ///< testing a collision (--action crash_...): the autopilot stops after it
     Police                 m_police;               ///< the patrol car of the world tour
+    float                  m_greetBack = 0.0f;     ///< seconds the player's rider still greets
+    float                  m_greetRest = 0.0f;     ///< seconds until they greet again
     Passenger              m_passenger;            ///< the hitchhiker of the moment
     LocalHero              m_hero;                 ///< the local hero of the moment
     LocalHero              m_thief;                ///< the car thief of a police officer's job

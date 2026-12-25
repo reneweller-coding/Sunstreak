@@ -11,6 +11,7 @@
  */
 #include "Models.h"
 
+#include "Clubs.h"
 #include "Crash.h"
 #include "Data.h"
 #include "Drives.h"
@@ -284,6 +285,37 @@ struct LateBuild
     }
 };
 
+namespace
+{
+
+/**
+ * @brief The members of every club, for each part of the world some place of its own has.
+ * @return ClubVariants of each (club, fleet) pair, the pairs one after the other; m_club says whose
+ */
+std::vector<Ride> clubRides()
+{
+    std::vector<std::pair<int, FleetE>> pairs;
+    for ( int b = 0; b < biomeCount(); ++b )
+    {
+        const BiomeDef &place = biomeDef( static_cast<BiomeE>( b ) );
+        if ( !place.m_country || packsAt( place ) <= 0.0f ) continue;
+        const FleetE fleet = countryInfo( place.m_country ).m_fleet;
+        for ( int club : clubsAt( place ) )
+            if ( std::find( pairs.begin(), pairs.end(), std::pair{ club, fleet } ) == pairs.end() )
+                pairs.emplace_back( club, fleet );
+    }
+    // (The testing switches bring any club anywhere: those without a place of their own ride as in North America.)
+    for ( int club = 0; club < static_cast<int>( clubs().size() ); ++club )
+        if ( std::none_of( pairs.begin(), pairs.end(), [club]( const auto &p ) { return p.first == club; } ) )
+            pairs.emplace_back( club, FleetE::NORTH_AMERICA );
+    std::vector<Ride> out;
+    for ( const auto &[club, fleet] : pairs )
+        for ( int v = 0; v < ClubVariants; ++v ) out.push_back( makeClubRide( club, fleet, v ) );
+    return out;
+}
+
+}   // namespace
+
 void Models::layoutTraffic()
 {
     m_late = std::make_shared<LateBuild>();
@@ -292,7 +324,20 @@ void Models::layoutTraffic()
     // The everyday two-wheelers stand before the everyday cars.
     m_rideFirst = m_traffic.size();
     late.m_rides = allRides();
+    const std::vector<Ride> members = clubRides();
+    late.m_rides.insert( late.m_rides.end(), members.begin(), members.end() );
+    // Behind them the motorcycles' twins whose riders greet: built only when one of them meets the player.
+    const size_t plain = late.m_rides.size();
+    for ( size_t i = 0; i < plain; ++i )
+    {
+        Ride twin = late.m_rides[i];
+        if ( twin.m_kind == TwoE::SCOOTER || twin.m_kind == TwoE::ELECTRIC ) continue;
+        twin.m_greets = true;
+        late.m_rides.push_back( twin );
+    }
     m_rideModel.assign( static_cast<size_t>( TwoE::COUNT ) * static_cast<size_t>( FleetE::COUNT ), {} );
+    m_clubModel.assign( clubs().size() * static_cast<size_t>( FleetE::COUNT ), {} );
+    size_t greeted = 0;   // the plain ride the next twin belongs to
     for ( const Ride &ride : late.m_rides )
     {
         const TwoShape &s = twoShape( ride.m_kind );
@@ -314,9 +359,21 @@ void Models::layoutTraffic()
         vm.m_pillion = ride.m_pillion;
         vm.m_shirt2 = ride.m_look[1].m_topColor;
         vm.m_helmet2 = ride.m_helmet[1];
-        m_rideModel[static_cast<size_t>( ride.m_kind ) * static_cast<size_t>( FleetE::COUNT ) +
-                    static_cast<size_t>( ride.m_fleet )]
-            .push_back( static_cast<int>( m_traffic.size() ) );
+        const int slot = static_cast<int>( m_traffic.size() );
+        if ( ride.m_greets )
+        {
+            while ( late.m_rides[greeted].m_kind == TwoE::SCOOTER || late.m_rides[greeted].m_kind == TwoE::ELECTRIC )
+                ++greeted;
+            m_traffic[m_rideFirst + greeted++].m_greetModel = slot;
+        }
+        else if ( ride.m_club >= 0 )
+            m_clubModel[static_cast<size_t>( ride.m_club ) * static_cast<size_t>( FleetE::COUNT ) +
+                        static_cast<size_t>( ride.m_fleet )]
+                .push_back( slot );
+        else
+            m_rideModel[static_cast<size_t>( ride.m_kind ) * static_cast<size_t>( FleetE::COUNT ) +
+                        static_cast<size_t>( ride.m_fleet )]
+                .push_back( slot );
         m_traffic.push_back( vm );
     }
 
@@ -438,6 +495,12 @@ bool Models::ready( int model ) const
 {
     const size_t i = static_cast<size_t>( model ) - m_rideFirst;   // (below the first: far too large)
     return !m_late || i >= m_late->m_vehicles || m_late->m_items[i].m_ready;
+}
+
+void Models::wantModel( int model )
+{
+    const size_t i = static_cast<size_t>( model ) - m_rideFirst;
+    if ( m_late && i < m_late->m_vehicles ) m_late->want( i );
 }
 
 void Models::needModel( int model )

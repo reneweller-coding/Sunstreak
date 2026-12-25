@@ -6,6 +6,8 @@
 #include "Season.h"
 #include "Game.h"
 
+#include "Clubs.h"
+
 #include "Riders.h"
 
 #include "ModelSheet.h"
@@ -1055,6 +1057,7 @@ void Game::draw()
     // From a motorcycle's saddle its bars and front are seen; fallen, it lies on the road before the eyes.
     in.m_saddle = m_car.m_spec.m_bike && inside && m_settings.m_camera == 3 && !m_car.fallen() && !m_lookingBack;
     in.m_pillion = m_car.m_spec.m_bike && m_passenger.m_state == PassengerStateE::ABOARD;
+    in.m_greeting = m_greetBack > 0.0f;
     in.m_drawPlayer = !inside || in.m_saddle || ( m_car.m_spec.m_bike && m_car.fallen() );
     if ( m_lookingBack || m_state == StateE::REPLAY || m_state == StateE::PHOTO )
         in.m_behind = 1.0e6f;
@@ -1942,6 +1945,9 @@ void Game::drawRecords()
     drawText( format( "RALLIES  %d / %d", rallied, static_cast<int>( rallies().size() ) ), x + 30.0f * u, sy + 182.0f * u,
               14.0f * u, Ink );
     drawText( format( "DAILY CHALLENGES  %d", m_records.m_dailyDays ), x + 30.0f * u, sy + 208.0f * u, 14.0f * u, Ink );
+    drawText( format( "PATCHES  %d OF %d", static_cast<int>( m_records.m_patches.size() ),
+                      static_cast<int>( clubs().size() ) ),
+              x + 30.0f * u, sy + 234.0f * u, 14.0f * u, Ink );
     drawText( "UNLOCKS", x + 430.0f * u, sy, 13.0f * u, Dim );
     float uy = sy + 22.0f * u;
     for ( int c = 1; c < DriveCount; ++c, uy += 15.0f * u )
@@ -1976,6 +1982,9 @@ std::string Game::garageValue( GarageE item ) const
         // On a motorcycle it is the colour of the rider's leathers.
         return m_settings.m_decal == 0 && !carSpec( m_carIndex ).m_bike ? std::string( "-" )
                                                                         : std::string( paintName( m_settings.m_decalColor ) );
+    case GarageE::PATCH:
+        if ( !carSpec( m_carIndex ).m_bike || !chopperKind( carSpec( m_carIndex ).m_two ) ) return "-";
+        return wornPatch() >= 0 ? m_settings.m_patch : std::string( "NONE" );
     case GarageE::HOME: return m_settings.m_homeCountry.empty() ? std::string( "NONE" ) : m_settings.m_homeCountry;
     case GarageE::PLATE: return m_settings.m_homeCountry.empty() ? std::string( "-" ) : m_settings.m_plateText;
     default: return "";
@@ -1998,6 +2007,17 @@ void Game::changeGarage( GarageE item, int dir )
         m_settings.m_decal = step( m_settings.m_decal, DecalCount );
         break;
     case GarageE::DECAL_COLOR: m_settings.m_decalColor = step( m_settings.m_decalColor, PaintCount ); break;
+    case GarageE::PATCH:
+    {
+        // NONE, then the clubs ridden with.
+        if ( !carSpec( m_carIndex ).m_bike || !chopperKind( carSpec( m_carIndex ).m_two ) ) return;
+        std::vector<std::string> names = { "" };
+        names.insert( names.end(), m_records.m_patches.begin(), m_records.m_patches.end() );
+        const auto at = std::find( names.begin(), names.end(), m_settings.m_patch );
+        const int  i = at == names.end() ? 0 : static_cast<int>( at - names.begin() );
+        m_settings.m_patch = names[static_cast<size_t>( step( i, static_cast<int>( names.size() ) ) )];
+        break;
+    }
     case GarageE::HOME:
     {
         // NONE, then the countries in alphabetical order.
@@ -2026,11 +2046,11 @@ void Game::drawGarage()
     drawText( Records::pointsText( m_records.m_points ), W * 0.5f, 72.0f * u, 14.0f * u, Gold, AlignE::CENTER );
     const bool               bike = carSpec( m_carIndex ).m_bike;
     std::vector<std::string> labels = { "VEHICLE", "PAINT", "RIMS", "DECAL", bike ? "LEATHERS" : "DECAL COLOUR",
-                                        "HOME COUNTRY", "NUMBER PLATE", "BACK" },
+                                        "PATCH", "HOME COUNTRY", "NUMBER PLATE", "BACK" },
                              values;
     for ( int i = 0; i < static_cast<int>( GarageE::COUNT ); ++i )
         values.push_back( garageValue( static_cast<GarageE>( i ) ) );
-    const float my = H - ( 90.0f + 40.0f * 8.0f + 60.0f ) * u;
+    const float my = H - ( 90.0f + 40.0f * 9.0f + 60.0f ) * u;
     drawMenu( "", labels, values, my );
 
     // Colour chips beside the paints.
@@ -3735,6 +3755,7 @@ void Game::drawHud()
                  H - mh - 46.0f * u, 12.0f * u, Green );
     }
 
+    drawPackRing();
     drawPopups();
 }
 

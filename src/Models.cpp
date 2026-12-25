@@ -276,7 +276,7 @@ void Models::buildLivery( const Livery &livery )
 {
     if ( ( m_livery.vaoId || m_bike.m_on ) && livery == m_liveryOf ) return;
     for ( Mesh *m : { &m_livery, &m_liveryFar, &m_liveryBody, &m_liveryWheel, &m_bike.m_frame, &m_bike.m_front,
-                      &m_bike.m_wheel[0], &m_bike.m_wheel[1], &m_bike.m_rider, &m_bike.m_pillion } )
+                      &m_bike.m_wheel[0], &m_bike.m_wheel[1], &m_bike.m_rider, &m_bike.m_pillion, &m_bike.m_greeting } )
     {
         if ( m->vaoId ) UnloadMesh( *m );
         *m = Mesh{};
@@ -286,11 +286,14 @@ void Models::buildLivery( const Livery &livery )
     if ( spec.m_bike )
     {
         // A motorcycle in its moving pieces: the decal colour is the rider's leathers, the rims colour its wheels.
-        RideParts parts;
-        buildRideParts( parts,
-                        playerRide( spec.m_two, PaintColors[std::clamp( livery.m_paint, 0, PaintCount - 1 )],
-                                    PaintColors[std::clamp( livery.m_decalColor, 0, PaintCount - 1 )] ),
-                        CarDetailE::PLAYER );
+        RideParts parts, greeting;
+        Ride      ride = playerRide( spec.m_two, PaintColors[std::clamp( livery.m_paint, 0, PaintCount - 1 )],
+                                     PaintColors[std::clamp( livery.m_decalColor, 0, PaintCount - 1 )] );
+        ride.m_club = livery.m_patch;
+        buildRideParts( parts, ride, CarDetailE::PLAYER );
+        ride.m_greets = true;
+        buildRideParts( greeting, ride, CarDetailE::PLAYER );
+        m_bike.m_greeting = greeting.m_rider.upload();
         const Color rims = RimColors[std::clamp( livery.m_rims, 0, RimCount - 1 )];
         for ( MeshBuilder &wheel : parts.m_wheel )
             wheel.repaint( 0, [rims]( Color c )
@@ -2590,6 +2593,13 @@ int Models::rideModel( TwoE kind, FleetE fleet, int variant ) const
     return m_rideModel[at][static_cast<size_t>( variant ) % m_rideModel[at].size()];
 }
 
+int Models::clubModel( int club, FleetE fleet, int variant ) const
+{
+    const size_t at = static_cast<size_t>( club ) * static_cast<size_t>( FleetE::COUNT ) + static_cast<size_t>( fleet );
+    if ( club < 0 || at >= m_clubModel.size() || m_clubModel[at].empty() ) return -1;
+    return m_clubModel[at][static_cast<size_t>( variant ) % m_clubModel[at].size()];
+}
+
 void Models::buildCreatures()
 {
     // The data shapes wanted here, built at once on several threads; the police's twice, rounded and plain.
@@ -2811,7 +2821,7 @@ void Models::unload()
     if ( m_liveryWheel.vaoId ) UnloadMesh( m_liveryWheel );
     m_liveryWheel = Mesh{};
     for ( Mesh *m : { &m_bike.m_frame, &m_bike.m_front, &m_bike.m_wheel[0], &m_bike.m_wheel[1], &m_bike.m_rider,
-                      &m_bike.m_pillion, &m_ghostBike } )
+                      &m_bike.m_pillion, &m_bike.m_greeting, &m_ghostBike } )
     {
         if ( m->vaoId ) UnloadMesh( *m );
         *m = Mesh{};

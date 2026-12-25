@@ -182,10 +182,11 @@ Matrix leanMatrix( const TrafficCar &c, const Pose &p, const Vec3d &origin )
  * @param[in] body     the machine's matrix
  * @param[in] saddle   seen from the saddle
  * @param[in] pillion  a passenger rides along
+ * @param[in] greeting the rider greets another motorcyclist
  * @param[in] mat      the material
  */
 void drawBike( const BikeMeshes &b, const PlayerCar &pc, const Matrix &body, bool saddle, bool pillion,
-               const Material &mat )
+               bool greeting, const Material &mat )
 {
     // Just back in the saddle it blinks.
     if ( std::fmod( pc.m_grace, 0.24f ) > 0.14f ) return;
@@ -212,7 +213,7 @@ void drawBike( const BikeMeshes &b, const PlayerCar &pc, const Matrix &body, boo
         draw( b.m_wheel[i], MatrixMultiply( m, body ) );
     }
     if ( saddle || pc.fallen() ) return;
-    draw( b.m_rider, body );
+    draw( greeting && b.m_greeting.vertexCount ? b.m_greeting : b.m_rider, body );
     if ( pillion ) draw( b.m_pillion, body );
 }
 
@@ -648,7 +649,7 @@ void Renderer::drawShadows( const SceneInput &in, const CameraView &cam, const V
                       poseMatrix( roadPose( track, c.m_s, c.m_x, c.m_yaw ), origin ) );
     if ( in.m_player && in.m_models->m_bike.m_on )
         drawBike( in.m_models->m_bike, *in.m_player, poseMatrix( in.m_player->pose( track ), origin ), false,
-                  in.m_pillion, m_depthMaterial );
+                  in.m_pillion, in.m_greeting, m_depthMaterial );
     else if ( in.m_player )
         DrawMesh( in.m_models->m_liveryFar.vaoId ? in.m_models->m_liveryFar
                                                  : in.m_models->m_playerCarsFar[in.m_car][in.m_paint],
@@ -1497,7 +1498,7 @@ void Renderer::drawWorld( const SceneInput &in, const CameraView &cam, const Vec
         if ( models.m_bike.m_on )
         {
             drawBike( models.m_bike, *in.m_player, poseMatrix( playerPose, origin ), in.m_saddle, in.m_pillion,
-                      m_material );
+                      in.m_greeting, m_material );
         }
         else if ( models.m_liveryBody.vaoId && models.m_liveryWheel.vaoId )
         {

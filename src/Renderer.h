@@ -146,6 +146,7 @@ struct SceneInput
     bool                    m_drawPlayer = true;     ///< false in the bumper view
     bool                    m_saddle = false;        ///< seen from a motorcycle's saddle: its rider is not drawn
     bool                    m_pillion = false;       ///< a passenger rides along on the motorcycle
+    bool                    m_greeting = false;      ///< the player greets another motorcyclist
     float                   m_behind = 60.0f;    ///< metres of scenery drawn behind the player (more when looking back)
     std::vector<CarDraw>    m_cars;              ///< rivals and the ghost
     std::vector<PoliceDraw> m_police;            ///< the police

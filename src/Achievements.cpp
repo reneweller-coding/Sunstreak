@@ -148,6 +148,8 @@ const std::vector<Achievement> &achievements()
         { "champion3", "DYNASTY", "WIN 3 CHAMPIONSHIPS" },
         { "rally1", "RALLY DRIVER", "FINISH A RALLY" },
         { "journeysall", "EVERY JOURNEY", "FINISH EVERY JOURNEY FROM A PLACE TO ANOTHER" },
+        { "patch1", "COLOURS", "RIDE WITH A MOTORCYCLE CLUB" },
+        { "patch10", "KNOWN ON EVERY ROAD", "THE PATCHES OF TEN CLUBS" },
     };
     return list;
 }
@@ -286,6 +288,8 @@ AchievementProgress achievementProgress( const Records &r, size_t index )
         for ( double b : best ) done += b > 0.0 ? 1 : 0;
         return upTo( done, key == "rally1" ? 1 : std::max( 1, static_cast<int>( journeys().size() ) ) );
     }
+    if ( key == "patch1" ) return upTo( static_cast<int>( r.m_patches.size() ), 1 );
+    if ( key == "patch10" ) return upTo( static_cast<int>( r.m_patches.size() ), 10 );
     return {};
 }
 

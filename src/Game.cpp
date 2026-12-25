@@ -5,6 +5,8 @@
  */
 #include "Game.h"
 
+#include "Clubs.h"
+
 #include "Air.h"
 #include "Achievements.h"
 #include "Climate.h"
@@ -812,8 +814,8 @@ void Game::applyLivery()
     m_settings.m_rims = std::clamp( m_settings.m_rims, 0, RimCount - 1 );
     m_settings.m_decal = std::clamp( m_settings.m_decal, 0, DecalCount - 1 );
     m_settings.m_decalColor = std::clamp( m_settings.m_decalColor, 0, PaintCount - 1 );
-    m_models.buildLivery(
-        Livery{ m_carIndex, m_paintIndex, m_settings.m_rims, m_settings.m_decal, m_settings.m_decalColor } );
+    m_models.buildLivery( Livery{ m_carIndex, m_paintIndex, m_settings.m_rims, m_settings.m_decal, m_settings.m_decalColor,
+                                  wornPatch() } );
     m_models.buildPlayerPlate( m_settings.m_homeCountry, m_settings.m_plateText );
 }
 
@@ -1964,6 +1966,19 @@ void Game::frame( float dt )
             m_car.m_frozen = false;
             m_audio.play( SfxE::GO );
             popup( "GO!", "", Green, 1.6f, 1.2f );
+            if ( !m_options.m_pack.empty() )
+            {
+                // Testing: --pack CLUB[:METRES|:oncoming|:ride], or --find pack.
+                std::string  name = m_options.m_pack, how;
+                const size_t colon = name.find( ':' );
+                if ( colon != std::string::npos ) how = name.substr( colon + 1 ), name.resize( colon );
+                std::replace( name.begin(), name.end(), '_', ' ' );
+                const bool   oncoming = how == "oncoming";
+                const double ahead = std::atof( how.c_str() );
+                m_traffic.packNow( clubIndex( name ), ahead > 0.0 ? ahead : oncoming ? 220.0 : 70.0, oncoming,
+                                   how == "ride" );
+                m_options.m_pack.clear();
+            }
         }
         simulate( dt, m_options.m_autopilot );
         break;
@@ -2129,6 +2144,8 @@ void Game::frame( float dt )
         m_settings.m_camera = ( m_settings.m_camera + 1 ) % 4;
         settingsChanged();
     }
+    m_greetBack = std::max( 0.0f, m_greetBack - dt );
+    m_greetRest = std::max( 0.0f, m_greetRest - dt );
     for ( Popup &p : m_popups ) p.m_age += dt;
     std::erase_if( m_popups, []( const Popup &p ) { return p.m_age > p.m_life; } );
     updateAudio();
@@ -2500,11 +2517,17 @@ void Game::step( float h, const CarInput &in )
     // Its vehicles are there before the first is spawned, so that a seed brings the same traffic on every computer.
     if ( !m_demo ) needTrafficAt( m_car.m_s + 900.0 );
     m_traffic.m_onlyReady = m_demo;
+    // Packs ride by day and dusk, a third as often at night, not at all in snow and heavy rain.
+    m_traffic.m_packChance = m_lastEnv.m_snow > 0.3f || m_lastEnv.m_rain > 0.6f ? 0.0f
+                             : m_lastEnv.m_sunElevation < -4.0f                 ? 0.33f
+                                                                                : 1.0f;
     m_traffic.update( h, track, m_car, m_models, m_ev );
+    for ( int model : m_traffic.m_wanted ) m_models.wantModel( model );
+    m_traffic.m_wanted.clear();
     for ( TrafficCar &c : m_traffic.m_cars )
         if ( !m_models.ready( c.m_model ) )
         {   // A vehicle its place did not ask for: trafficSlots() missed it.
-            TraceLog( LOG_WARNING, "TRAFFIC: model %d was not asked for", c.m_model );
+            if ( c.m_pack == 0 ) TraceLog( LOG_WARNING, "TRAFFIC: model %d was not asked for", c.m_model );
             m_models.needModel( c.m_model );
             c.m_length = m_models.m_traffic[static_cast<size_t>( c.m_model )].m_length;
             c.m_width = m_models.m_traffic[static_cast<size_t>( c.m_model )].m_width;
@@ -2931,7 +2954,7 @@ void Game::timeAttackRules( float h )
     }
     if ( !m_timeUp && m_mode != ModeE::RALLY && m_mode != ModeE::TRAVEL )
     {
-        m_timeLeft -= h;
+        if ( !m_traffic.m_standing ) m_timeLeft -= h;   // riding with a club the clock stands
         if ( m_timeLeft <= 0.0f )
         {
             m_timeLeft = 0.0f;
@@ -3480,6 +3503,7 @@ void Game::handleEvents()
         popup( "CRASH!", "THE PARCEL IS BROKEN", Red, 1.0f, 2.6f );
         m_audio.play( SfxE::CRASH, 0.5f );
     }
+    packEvents( scoring );
     if ( m_ev.m_gaveWay > 0 && scoring )
     {
         m_records.m_gaveWay += m_ev.m_gaveWay;
@@ -4223,6 +4247,9 @@ void Game::updateAudio()
     s.m_idle = m_car.m_spec.m_idle;
     s.m_redline = m_car.m_spec.m_redline;
     s.m_bright = m_car.m_spec.m_bright;
+    s.m_vtwin = m_car.m_spec.m_bike && chopperKind( m_car.m_spec.m_two );
+    s.m_depth = m_car.m_spec.m_two == TwoE::BAGGER ? 0.78f : 1.0f;
+    s.m_loud = m_car.m_spec.m_two == TwoE::LONGFORK ? 1.3f : 1.0f;
     m_audio.setEngine( s );
 
     // The place's own sounds: the sea, the wind, the jungle, the city, rain, bridges and tunnels.
@@ -4239,6 +4266,7 @@ void Game::updateAudio()
         a.m_surf =
             std::max( land.m_waterLeft, land.m_waterRight ) > 0.5f ? ( land.m_seaLevel > -12.0f ? 1.0f : 0.55f ) : 0.0f;
         a.m_surfPan = clampf( land.m_waterRight - land.m_waterLeft, -1.0f, 1.0f );
+        m_traffic.packHeard( m_car, a.m_pack, a.m_packPan, a.m_packPitch );
         a.m_city = city ? 0.85f : hasStreetLamps( def ) ? 0.3f : 0.0f;
         a.m_jungle = city                                   ? 0.0f
                      : def.m_climate == ClimateE::TROPICAL  ? 0.8f

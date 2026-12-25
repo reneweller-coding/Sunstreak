@@ -90,6 +90,20 @@ struct Synth
     std::atomic<float>    m_bright{ 1.0f };       ///< the exhaust's brightness
     std::atomic<bool>     m_bike{ false };        ///< a motorcycle's engine
     std::atomic<float>    m_windGain{ 1.0f };     ///< factor on the wind of the speed
+    std::atomic<bool>     m_vtwin{ false };       ///< a chopper's big V-twin
+    std::atomic<float>    m_depth{ 1.0f };        ///< its pitch of voice
+    std::atomic<float>    m_loud{ 1.0f };         ///< its loudness
+    std::atomic<float>    m_aPack{ 0.0f };        ///< 0..1 a club's pack near
+    std::atomic<float>    m_aPackPan{ 0.0f };     ///< where it is
+    std::atomic<float>    m_aPackPitch{ 1.0f };   ///< its Doppler shift
+    float                 m_twinAge = 1.0f;       ///< seconds since the twin's last firing
+    float                 m_twinAmp = 1.0f;       ///< and its strength
+    Svf                   m_twinBark;             ///< the band of its dry bark
+    float                 m_ambPack = 0.0f;       ///< the pack's loudness, smoothed
+    float                 m_ambPackPan = 0.0f;    ///< where it is, smoothed
+    float                 m_ambPackPitch = 1.0f;  ///< its Doppler shift, smoothed
+    float                 m_packPh[6]{};          ///< the phase of each of its machines
+    Svf                   m_packLo;               ///< the pack's muffling
     float                 m_engSpan = 1.0f;       ///< this firing interval against the engine's mean one
     std::atomic<float>    m_sfxVol{ 0.9f };       ///< effects volume 0..1
     std::atomic<float>    m_musicVol{ 0.7f };     ///< music volume 0..1
@@ -445,6 +459,10 @@ struct Synth
             m_ambSirenT = 0.0f;
         }
         ++m_ambCoef;
+        const float pack = renderPack();
+        const float pp = clampPan( m_ambPackPan );
+        l += pack * ( 1.0f - 0.6f * pp ) * gain;
+        r += pack * ( 1.0f + 0.6f * pp ) * gain;
 
         // The tunnel: the engine thrown back by the walls (and a whale's call by the sea).
         float echo = 0.0f;
@@ -471,6 +489,32 @@ struct Synth
         const float sp = clampPan( m_ambSirenPan );
         l += ( mono + side * ( 1.0f - pan ) * 0.7f + siren * ( 1.0f - 0.6f * sp ) ) * gain + echo * 0.9f;
         r += ( mono + side * ( 1.0f + pan ) * 0.7f + siren * ( 1.0f + 0.6f * sp ) ) * gain + echo * 1.0f;
+    }
+
+    /**
+     * @brief One sample of a pack's rumble: a handful of V-twins at their own revs, one voice for all of them.
+     * @return the mono sound
+     */
+    float renderPack()
+    {
+        m_ambPack += ( m_aPack.load( std::memory_order_relaxed ) - m_ambPack ) * 0.00012f;
+        m_ambPackPan += ( m_aPackPan.load( std::memory_order_relaxed ) - m_ambPackPan ) * 0.0003f;
+        m_ambPackPitch += ( m_aPackPitch.load( std::memory_order_relaxed ) - m_ambPackPitch ) * 0.0003f;
+        if ( m_ambPack < 0.001f ) return 0.0f;
+        static constexpr float revs[6] = { 21.0f, 23.3f, 25.1f, 27.6f, 29.2f, 31.9f };   // firings a second
+        float                  sum = 0.0f;
+        for ( int k = 0; k < 6; ++k )
+        {
+            float &ph = m_packPh[k];
+            ph += revs[k] * m_ambPackPitch / SampleRate;
+            if ( ph >= 2.0f ) ph -= 2.0f;
+            // Two firings to a round, unevenly apart (315 and 405 degrees).
+            const float since = ( ph < 0.875f ? ph : ph - 0.875f ) / ( revs[k] * m_ambPackPitch );
+            sum += std::sin( Pi2 * ( 62.0f + 4.0f * static_cast<float>( k ) ) * m_ambPackPitch * since ) *
+                   std::exp( -since * 45.0f );
+        }
+        if ( ( m_ambCoef & 63 ) == 0 ) m_packLo.set( 320.0f * m_ambPackPitch, 0.8f );
+        return std::tanh( m_packLo.low( sum + m_engN.next() * 0.25f ) ) * m_ambPack * 0.34f;
     }
 
     /**
@@ -730,7 +774,8 @@ struct Synth
         const float fire = ( idle + m_engRpm * ( red - idle ) ) / 60.0f * static_cast<float>( firing ) * 0.5f;
         if ( ( m_engCoef++ & 31 ) == 0 )
         {
-            m_engBody.set( ( 250.0f + 2600.0f * ( 0.25f + 0.75f * load ) * ( 0.35f + m_engRpm ) ) * bright, 0.9f );
+            const float voice = m_vtwin.load( std::memory_order_relaxed ) ? m_depth.load( std::memory_order_relaxed ) : 1.0f;
+            m_engBody.set( ( 250.0f + 2600.0f * ( 0.25f + 0.75f * load ) * ( 0.35f + m_engRpm ) ) * bright * voice * voice, 0.9f );
             m_engIntake.set( std::min( fire * 2.0f, 8000.0f ), 4.0f );
             m_engWind.set( 250.0f + m_engSpeed * 18.0f, 0.6f );
             m_engSquealF.set( 1800.0f, 6.0f );
@@ -751,6 +796,12 @@ struct Synth
             // after 270 and 450. A single's and a V-twin's idle wanders besides.
             const float even = !bike ? 1.0f : cyl == 2 ? 0.875f : cyl == 3 ? 0.75f : 1.0f;
             m_engSpan = m_engCount & 1 ? even : 2.0f - even;
+            // A chopper's loping idle: of each pair the first is the heavier, and now and then one comes late.
+            const bool vtwin = m_vtwin.load( std::memory_order_relaxed );
+            const float slow = std::max( 0.0f, 1.0f - m_engRpm * 5.0f );
+            m_twinAge = 0.0f;
+            m_twinAmp = ( m_engCount & 1 ? 1.0f : 1.0f - 0.45f * slow ) * ( 0.85f + 0.3f * m_engN.unit() );
+            if ( vtwin && slow > 0.0f && m_engN.unit() < 0.18f ) m_engSpan *= 1.0f + 0.22f * slow;
             if ( bike && cyl <= 2 )
                 m_engSpan *= 1.0f + ( m_engN.unit() - 0.5f ) * 0.24f * std::max( 0.0f, 1.0f - m_engRpm * 4.0f );
             const int k = m_engCount & 3;
@@ -769,9 +820,23 @@ struct Synth
         const float x = pulse * 0.9f + std::sin( Pi2 * m_engSub ) * sub * ( 1.2f - m_engRpm );
         float       lo, bd, ilo, ibd;
         m_engBody.process( x, lo, bd );
+        // The big V-twin besides: a deep thump with every firing, and on the throttle a dry, short bark.
+        const bool  vtwin = m_vtwin.load( std::memory_order_relaxed );
+        const float depth = m_depth.load( std::memory_order_relaxed );
+        float       twin = 0.0f;
+        if ( vtwin )
+        {
+            const float t = m_twinAge;
+            m_twinAge += 1.0f / SampleRate;
+            const float thumpf = 68.0f * depth * ( 1.0f + 0.35f * m_engRpm );
+            twin = std::sin( Pi2 * thumpf * t ) * std::exp( -t * 34.0f * depth ) * m_twinAmp * ( 0.55f - 0.2f * m_engRpm );
+            if ( ( m_engCoef & 31 ) == 1 ) m_twinBark.set( 1150.0f * depth, 1.6f );
+            twin += m_twinBark.band( m_engN.next() ) * std::exp( -t * 240.0f ) * m_twinAmp * ( 0.12f + 0.75f * m_engThr );
+        }
         m_engIntake.process( x, ilo, ibd );
         float y = lo + ibd * ( cyl <= 4 ? 0.55f : 0.3f ) * ( 0.3f + load );
         y = std::tanh( y * ( 1.2f + 2.5f * load ) ) * ( 0.35f + 0.35f * load + 0.15f * m_engRpm );
+        if ( vtwin ) y = ( y * 0.85f + twin ) * m_loud.load( std::memory_order_relaxed );
         if ( m_engPop > 0.001f )
         {
             y += ( m_engN.next() * 0.8f + 0.4f ) * m_engPop * 0.6f;
@@ -1193,6 +1258,9 @@ void Audio::setEngine( const EngineState &s )
     g_synth->m_bright = s.m_bright;
     g_synth->m_bike = s.m_bike;
     g_synth->m_windGain = s.m_wind;
+    g_synth->m_vtwin = s.m_vtwin;
+    g_synth->m_depth = s.m_depth;
+    g_synth->m_loud = s.m_loud;
 }
 
 std::vector<float> Audio::renderEngineAlone( const EngineState &state, float seconds )
@@ -1208,9 +1276,24 @@ std::vector<float> Audio::renderEngineAlone( const EngineState &state, float sec
     synth->m_bright = state.m_bright;
     synth->m_bike = state.m_bike;
     synth->m_windGain = state.m_wind;
+    synth->m_vtwin = state.m_vtwin;
+    synth->m_depth = state.m_depth;
+    synth->m_loud = state.m_loud;
     for ( unsigned i = 0; i < static_cast<unsigned>( SampleRate ); ++i ) synth->renderEngine();
     std::vector<float> out( static_cast<size_t>( seconds * SampleRate ) );
     for ( float &v : out ) v = synth->renderEngine() * EngineTrim;
+    return out;
+}
+
+std::vector<float> Audio::renderPackAlone( const Ambience &ambience, float seconds )
+{
+    auto synth = std::make_unique<Synth>();
+    synth->m_aPack = ambience.m_pack;
+    synth->m_aPackPan = ambience.m_packPan;
+    synth->m_aPackPitch = ambience.m_packPitch;
+    for ( unsigned i = 0; i < static_cast<unsigned>( SampleRate ); ++i ) synth->renderPack();
+    std::vector<float> out( static_cast<size_t>( seconds * SampleRate ) );
+    for ( float &v : out ) v = synth->renderPack();
     return out;
 }
 
@@ -1234,6 +1317,9 @@ void Audio::setAmbience( const Ambience &a )
     g_synth->m_aSirenKind.store( a.m_sirenKind, std::memory_order_relaxed );
     g_synth->m_aSirenPitch.store( a.m_sirenPitch, std::memory_order_relaxed );
     g_synth->m_aScrape.store( a.m_scrape, std::memory_order_relaxed );
+    g_synth->m_aPack.store( a.m_pack, std::memory_order_relaxed );
+    g_synth->m_aPackPan.store( a.m_packPan, std::memory_order_relaxed );
+    g_synth->m_aPackPitch.store( a.m_packPitch, std::memory_order_relaxed );
 }
 
 void Audio::play( SfxE type, float strength, float pan, float pitch )

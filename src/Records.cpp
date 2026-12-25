@@ -5,6 +5,8 @@
  */
 #include "Records.h"
 
+#include "Clubs.h"
+
 #include "Data.h"
 #include "Rng.h"
 
@@ -424,18 +426,19 @@ void Records::load( const std::string &path )
                 }
             }
             else if ( key == "escaped" || key == "hitchfrom" || key == "achieved" || key == "festivals" ||
-                      key == "randomtour" )
+                      key == "randomtour" || key == "patches" )
             {
                 std::vector<std::string> &list = key == "escaped"      ? m_escapedFrom
                                                  : key == "hitchfrom"  ? m_hitchFrom
                                                  : key == "festivals"  ? m_festivals
                                                  : key == "randomtour" ? m_randomCountries
+                                                 : key == "patches"    ? m_patches
                                                                        : m_achieved;
                 std::stringstream         ss( val );
                 std::string               name;
                 list.clear();
                 while ( std::getline( ss, name, ',' ) )
-                    if ( !name.empty() ) list.push_back( name );
+                    if ( !name.empty() && ( key != "patches" || clubIndex( name ) >= 0 ) ) list.push_back( name );
             }
             else if ( key == "points" )
                 m_points = std::max<int64_t>( 0, std::stoll( val ) );
@@ -520,7 +523,8 @@ void Records::save( const std::string &path ) const
     out << "\n";
     for ( const auto &[name, list] : { std::pair{ "escaped", &m_escapedFrom }, std::pair{ "hitchfrom", &m_hitchFrom },
                                        std::pair{ "achieved", &m_achieved }, std::pair{ "festivals", &m_festivals },
-                                       std::pair{ "randomtour", &m_randomCountries } } )
+                                       std::pair{ "randomtour", &m_randomCountries },
+                                       std::pair{ "patches", &m_patches } } )
     {
         out << name << "=";
         for ( size_t i = 0; i < list->size(); ++i ) out << ( i ? "," : "" ) << ( *list )[i];
@@ -554,11 +558,18 @@ bool Records::carUnlocked( int car ) const
     // The motorcycles: the 125, the naked one and the chopper are there from the start.
     if ( car == CarCount + 2 ) return m_totalKm >= 60.0;
     if ( car == CarCount + 3 ) return m_totalKm >= 40.0;
-    if ( car == CarCount + 5 ) return countriesSeen() >= 30;
+    if ( car == CarCount + 5 ) return !m_patches.empty() || countriesSeen() >= 30;   // the bagger
     if ( car == CarCount + 6 ) return countriesSeen() >= 15;
     if ( car == CarCount + 7 ) return m_driftMetres >= 2000;
     if ( car == CarCount + 8 ) return countriesSeen() >= 60;
     if ( car == CarCount + 9 ) return m_totalKm >= 200.0 || m_titles > 0;
+    return true;
+}
+
+bool Records::addPatch( const std::string &name )
+{
+    if ( std::find( m_patches.begin(), m_patches.end(), name ) != m_patches.end() ) return false;
+    m_patches.push_back( name );
     return true;
 }
 
@@ -586,7 +597,7 @@ std::string Records::carRequirement( int car )
 {
     static const char *const needs[DriveCount] = { "",      "30 KM",        "100 KM OR A TITLE", "40 COUNTRIES",
                                                    "",      "",             "60 KM",             "40 KM",
-                                                   "",      "30 COUNTRIES", "15 COUNTRIES",
+                                                   "",      "A PATCH OR 30 COUNTRIES", "15 COUNTRIES",
                                                    "2 KM OF DRIFTS", "60 COUNTRIES", "200 KM OR A TITLE" };
     return needs[std::clamp( car, 0, DriveCount - 1 )];
 }

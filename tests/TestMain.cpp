@@ -14,6 +14,7 @@
 #include "StreetBake.h"
 #include "Car.h"
 #include "Climate.h"
+#include "Clubs.h"
 #include "Config.h"
 #include "Crash.h"
 #include "Critters.h"
@@ -533,6 +534,271 @@ static int bakeReport( int n, char **names )
         }
     }
     return 0;
+}
+
+/** @brief What one run beside or against a club's pack came to. */
+struct PackRun
+{
+    int   m_overlaps = 0;    ///< steps in which two vehicles stood in each other
+    float m_spread = 0.0f;   ///< the longest the pack got after its first ten seconds (m)
+    float m_off = 0.0f;      ///< how often a machine was off its file (share of all looks)
+    int   m_wrong = 0;       ///< looks at a machine on the wrong half of the road
+    float m_lean = 0.0f;     ///< the most one leaned (rad)
+    float m_stood = 0.0f;    ///< seconds the clock stood
+    int   m_joined = 0;      ///< times the player rode with them
+    int   m_km = 0;          ///< kilometres together
+    int   m_respect = 0;     ///< times passed with respect
+    int   m_wronged = 0;     ///< times one was knocked down
+    int   m_ahead = 0;       ///< times announced
+    int   m_slots = 0;       ///< machines at the start
+    int   m_left = 0;        ///< and still in the pack at the end
+    bool  m_horn = false;    ///< a horn sounded after a knock
+};
+
+/** @brief What the player does in a run with a pack. */
+enum class PackPlayE
+{
+    AWAY,    ///< far behind: the pack alone, behind a slow lorry
+    RIDE,    ///< keeps behind the last of them at their pace
+    PASS,    ///< passes them in the other lane
+    KNOCK,   ///< drives into the last of them
+};
+
+/**
+ * @brief Simulates a club's pack with a player.
+ * @param[in] play     what the player does
+ * @param[in] car      the player's vehicle
+ * @param[in] seconds  how long
+ * @return what came of it
+ */
+PackRun packRun( PackPlayE play, int car, float seconds )
+{
+    using namespace sunstreak;
+    Models models;
+    models.layoutTraffic();   // slots only: a two-wheeler knows its size from the start
+    VehicleModel lorry;
+    lorry.m_length = 12.0f;
+    lorry.m_width = 2.5f;
+    lorry.m_truck = true;
+    lorry.m_mass = 18000.0f;
+    models.m_traffic.push_back( lorry );
+    TrackParams p;
+    p.m_biome = biomeId( "ROUTE_66" );
+    Track road( 5, p );
+    road.generateTo( 40000.0 );
+    PlayerCar me;
+    me.reset( carSpec( car ), StartLine + 200.0, 0.0f, road );
+    Traffic traffic;
+    traffic.reset( 11, me.m_s );
+    traffic.m_density = 0.0f;
+    traffic.m_oncoming = 2;
+    traffic.packNow( 0, 80.0 );
+    TrafficEvents first;
+    traffic.update( 1.0f / 60.0f, road, me, models, first );
+    PackRun out;
+    if ( traffic.m_packs.empty() ) return out;
+    int lane = 0, looks = 0, stray = 0;
+    for ( const TrafficCar &c : traffic.m_cars )
+        if ( c.m_pack != 0 ) lane = c.m_lane;
+    out.m_ahead = first.m_packAhead >= 0 ? 1 : 0;
+    for ( const TrafficCar &c : traffic.m_cars ) out.m_slots += c.m_pack != 0 ? 1 : 0;
+    if ( play == PackPlayE::AWAY )
+    {
+        TrafficCar slow;
+        slow.m_model = static_cast<int>( models.m_traffic.size() ) - 1;
+        slow.m_lane = lane;
+        slow.m_s = traffic.m_packs[0].m_s + 90.0;
+        slow.m_x = road.segment( static_cast<long>( slow.m_s / SegmentLength ) ).laneX( lane );
+        slow.m_cruise = slow.m_speed = 11.0f;
+        slow.m_length = lorry.m_length;
+        slow.m_width = lorry.m_width;
+        traffic.m_cars.push_back( slow );
+    }
+    float time = 0.0f;
+    for ( ; time < seconds && !traffic.m_packs.empty(); time += 1.0f / 60.0f )
+    {
+        const Pack &pack = traffic.m_packs[0];
+        double      rear = 1e12, front = -1e12;
+        float       rearX = 0.0f;
+        for ( const TrafficCar &c : traffic.m_cars )
+        {
+            if ( c.m_pack == 0 ) continue;
+            front = std::max( front, c.m_s );
+            if ( c.m_s < rear ) rear = c.m_s, rearX = c.m_x;
+        }
+        const Segment &seg = road.segment( static_cast<long>( me.m_s / SegmentLength ) );
+        for ( const TrafficCar &c : traffic.m_cars )
+            if ( c.m_pack != 0 ) lane = c.m_lane;
+        if ( play == PackPlayE::AWAY )
+        {
+            me.m_s = rear - 150.0;
+            me.m_x = -20.0f;
+            me.m_speed = pack.m_speed;
+        }
+        else if ( play == PackPlayE::RIDE )
+        {
+            me.m_speed = pack.m_speed;
+            me.m_s = rear - 7.0;
+            me.m_x = seg.laneX( lane );
+        }
+        else if ( play == PackPlayE::PASS )
+        {
+            if ( time == 0.0f ) me.m_s = rear - 60.0;
+            me.m_speed = pack.m_speed + 14.0f;
+            me.m_x = seg.laneX( lane == 0 ? 1 : lane - 1 );
+            me.m_s += static_cast<double>( me.m_speed ) / 60.0;
+        }
+        else
+        {
+            me.m_speed = pack.m_speed + 12.0f;
+            me.m_s = out.m_wronged ? me.m_s + static_cast<double>( pack.m_speed ) / 60.0 : rear - 2.4 + 0.3;
+            me.m_x = out.m_wronged ? seg.laneX( lane == 0 ? 1 : lane - 1 ) : rearX;
+            if ( out.m_wronged ) me.m_speed = pack.m_speed;
+        }
+        me.m_vx = 0.0f;
+        TrafficEvents ev;
+        traffic.update( 1.0f / 60.0f, road, me, models, ev );
+        out.m_joined += ev.m_packJoined >= 0 ? 1 : 0;
+        out.m_km += ev.m_packKilometres;
+        out.m_respect += ev.m_packRespect >= 0 ? 1 : 0;
+        out.m_wronged += ev.m_packWronged >= 0 ? 1 : 0;
+        out.m_ahead += ev.m_packAhead >= 0 ? 1 : 0;
+        out.m_horn = out.m_horn || ( out.m_wronged && ev.m_horn > 0.0f );
+        out.m_stood += traffic.m_standing ? 1.0f / 60.0f : 0.0f;
+        rear = 1e12, front = -1e12;
+        out.m_left = 0;
+        for ( size_t i = 0; i < traffic.m_cars.size(); ++i )
+        {
+            const TrafficCar &a = traffic.m_cars[i];
+            for ( size_t k = i + 1; k < traffic.m_cars.size() && play == PackPlayE::AWAY; ++k )
+            {
+                const TrafficCar &b = traffic.m_cars[k];
+                if ( std::abs( a.m_s - b.m_s ) < 0.5 * ( a.m_length + b.m_length ) - 0.15 &&
+                     std::abs( a.m_x - b.m_x ) < 0.5f * ( a.m_width + b.m_width ) - 0.1f )
+                    ++out.m_overlaps;
+            }
+            if ( a.m_pack == 0 ) continue;
+            ++out.m_left;
+            front = std::max( front, a.m_s );
+            rear = std::min( rear, a.m_s );
+            // (From the lane it has now: before roadworks a pack moves over together.)
+            const Segment &s = road.segment( static_cast<long>( a.m_s / SegmentLength ) );
+            ++looks;
+            stray += std::abs( a.m_x - s.laneX( a.m_lane ) ) > 1.2f ? 1 : 0;
+            int first = 0, last = -1;
+            if ( traffic.oncomingLanes( road, s, first, last ) > 0 && a.m_lane >= first && a.m_lane <= last )
+                ++out.m_wrong;
+            out.m_lean = std::max( out.m_lean, std::abs( a.m_roll ) );
+        }
+        if ( time > 10.0f && front > rear ) out.m_spread = std::max( out.m_spread, static_cast<float>( front - rear ) );
+    }
+    out.m_off = static_cast<float>( stray ) / static_cast<float>( std::max( 1, looks ) );
+    return out;
+}
+
+/** @brief The motorcycle clubs' packs: formation, meeting them, patches, the clock, the sound. */
+void packTests()
+{
+    using namespace sunstreak;
+    {
+        const PackRun alone = packRun( PackPlayE::AWAY, 0, 200.0f );
+        std::printf( "      %d machines: %.0f m long at most, off file %.1f %%, wrong half %d, lean %.0f deg, %d overlaps\n",
+                     alone.m_slots, alone.m_spread, 100.0f * alone.m_off, alone.m_wrong, alone.m_lean * RAD2DEG,
+                     alone.m_overlaps );
+        check( alone.m_slots >= 6 && alone.m_left == alone.m_slots && alone.m_overlaps == 0 &&
+                   alone.m_spread < 4.5f * static_cast<float>( alone.m_slots ) + 14.0f && alone.m_off < 0.03f && alone.m_wrong == 0 &&
+                   alone.m_lean > 0.02f,
+               "a pack keeps its formation through bends and behind a slow lorry" );
+    }
+    {
+        const PackRun ride = packRun( PackPlayE::RIDE, CarCount + 4, 180.0f );
+        std::printf( "      rode: joined %d, %d km, clock stood %.1f s, announced %d\n", ride.m_joined, ride.m_km,
+                     ride.m_stood, ride.m_ahead );
+        check( ride.m_joined == 1 && ride.m_wronged == 0 && ride.m_km >= 2 && ride.m_respect == 0,
+               "riding with a pack earns its patch and its kilometres" );
+        check( ride.m_stood > 85.0f && ride.m_stood <= PackStandMost + 0.1f, "the clock stands no longer than 90 s" );
+        const PackRun knock = packRun( PackPlayE::KNOCK, CarCount + 4, 60.0f );
+        check( knock.m_wronged == 1 && knock.m_joined == 0 && knock.m_stood == 0.0f && knock.m_horn,
+               "knocking one down earns nothing, and they sound their horns" );
+        const PackRun pass = packRun( PackPlayE::PASS, 0, 30.0f );
+        check( pass.m_respect == 1 && pass.m_joined == 0 && pass.m_wronged == 0 && pass.m_ahead == 1,
+               "a car passing a whole pack cleanly earns respect" );
+    }
+    {
+        const std::string path = ( std::filesystem::temp_directory_path() / "sunstreak-patches-test.txt" ).string();
+        Records           r;
+        const bool        before = r.carUnlocked( CarCount + 5 );
+        const bool        fresh = r.addPatch( clubs()[0].m_name ) && !r.addPatch( clubs()[0].m_name );
+        r.m_patches.push_back( "NO SUCH CLUB" );
+        r.save( path );
+        Records back;
+        back.load( path );
+        std::filesystem::remove( path );
+        earnAchievements( back );
+        check( fresh && !before && back.carUnlocked( CarCount + 5 ) && back.m_patches.size() == 1 &&
+                   back.m_patches[0] == clubs()[0].m_name &&
+                   std::find( back.m_achieved.begin(), back.m_achieved.end(), "patch1" ) != back.m_achieved.end(),
+               "patches are saved and read, an unknown name is ignored, the first unlocks the bagger" );
+    }
+    {
+        Models models;
+        models.layoutTraffic();
+        int  members = 0, greeting = 0, scooters = 0;
+        for ( int v = 0; v < ClubVariants; ++v ) members += models.clubModel( 0, FleetE::NORTH_AMERICA, v ) >= 0 ? 1 : 0;
+        for ( const VehicleModel &vm : models.m_traffic ) greeting += vm.m_greetModel >= 0 ? 1 : 0;
+        const int scooter = models.rideModel( TwoE::SCOOTER, FleetE::EUROPE, 0 );
+        scooters = scooter >= 0 && models.m_traffic[static_cast<size_t>( scooter )].m_greetModel >= 0 ? 1 : 0;
+        check( members == ClubVariants && greeting > 40 && scooters == 0,
+               "clubs have their machines and motorcyclists, but no scooters, a greeting twin" );
+    }
+    {
+        // The V-twins: their level, and how much of each is low (below about 250 Hz).
+        auto measure = []( const std::vector<float> &v, float &rms, float &low )
+        {
+            double all = 0.0, deep = 0.0;
+            float  y = 0.0f;
+            for ( float x : v )
+            {
+                y += 0.0322f * ( x - y );
+                all += static_cast<double>( x ) * x;
+                deep += static_cast<double>( y ) * y;
+            }
+            rms = static_cast<float>( std::sqrt( all / static_cast<double>( v.size() ) ) );
+            low = static_cast<float>( std::sqrt( deep / std::max( 1e-12, all ) ) );
+        };
+        auto engine = [&]( bool vtwin, float depth, float loud, float rpm, float throttle, float &rms, float &low )
+        {
+            EngineState e;
+            e.m_active = true;
+            e.m_bike = true;
+            e.m_cylinders = 2;
+            e.m_idle = 800.0f;
+            e.m_redline = 5400.0f;
+            e.m_bright = 0.75f;
+            e.m_rpm = rpm;
+            e.m_throttle = throttle;
+            e.m_vtwin = vtwin;
+            e.m_depth = depth;
+            e.m_loud = loud;
+            measure( Audio::renderEngineAlone( e, 2.0f ), rms, low );
+        };
+        float rms[4], low[4], idle = 0.0f, idleLow = 0.0f;
+        engine( false, 1.0f, 1.0f, 0.5f, 0.8f, rms[0], low[0] );
+        engine( true, 1.0f, 1.0f, 0.5f, 0.8f, rms[1], low[1] );
+        engine( true, 0.78f, 1.0f, 0.5f, 0.8f, rms[2], low[2] );
+        engine( true, 1.0f, 1.3f, 0.5f, 0.8f, rms[3], low[3] );
+        engine( true, 1.0f, 1.0f, 0.0f, 0.0f, idle, idleLow );
+        Ambience near;
+        near.m_pack = 1.0f;
+        float pack = 0.0f, packLow = 0.0f;
+        measure( Audio::renderPackAlone( near, 2.0f ), pack, packLow );
+        std::printf( "      rms/low: before %.3f/%.2f, cruiser %.3f/%.2f, bagger %.3f/%.2f, long fork %.3f/%.2f, idle "
+                     "%.3f/%.2f, pack %.3f/%.2f\n",
+                     rms[0], low[0], rms[1], low[1], rms[2], low[2], rms[3], low[3], idle, idleLow, pack, packLow );
+        check( low[2] > low[1] && rms[3] > rms[1] * 1.2f && rms[3] < 0.9f && idle > 0.02f && pack > 0.05f &&
+                   pack < 0.4f && packLow > 0.6f,
+               "the bagger sounds deeper, the long fork louder, a pack rumbles low" );
+    }
 }
 
 /**
@@ -7720,6 +7986,7 @@ int main( int argc, char **argv )
                "scaled, moved, its material kept" );
     }
     motorcycleTests();
+    packTests();
     std::printf( "%d failure(s)\n", g_failures );
     return g_failures;
 }
