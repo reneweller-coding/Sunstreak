@@ -4465,7 +4465,8 @@ int main( int argc, char **argv )
                 shop.m_seed = i * 7919 + static_cast<uint64_t>( b );
                 shop.m_place = &place;
                 const ShopChoice choice = shopChoice( shop );
-                for ( const std::string &key : { std::string( place.m_country ), std::string( place.m_name ) } )
+                for ( const std::string &key : { std::string( place.m_country ), std::string( place.m_name ),
+                                                 std::string( place.m_name ) + ", " + place.m_country } )
                 {
                     heard[key].insert( choice.m_lang );
                     words[key].insert( choice.m_word );
@@ -4475,7 +4476,7 @@ int main( int argc, char **argv )
         const std::pair<const char *, const char *> expected[] = {
             { "ESTONIA", "et" }, { "LATVIA", "lv" },   { "LITHUANIA", "lt" }, { "GEORGIA", "ka" }, { "ARMENIA", "hy" },
             { "AZERBAIJAN", "az" }, { "ICELAND", "is" }, { "MEXICO", "mx" }, { "BRAZIL", "ptbr" }, { "AUSTRIA", "deat" },
-            { "BARCELONA", "ca" }, { "MADRID", "eses" }, { "VALENCIA", "eses" }, { "BRASILIA", "ptbr" },
+            { "BARCELONA", "ca" }, { "MADRID", "eses" }, { "VALENCIA, SPAIN", "eses" }, { "BRASILIA", "ptbr" },
             { "CONNEMARA", "ga" }, { "VALLETTA", "mt" }, { "MUMBAI", "mr" }, { "TIBET", "bo" }, { "DARJEELING", "ne" },
             { "DUBLIN", "uken" }, { "PARIS", "fr" }, { "LISBON", "pt" } };
         bool own = true;
