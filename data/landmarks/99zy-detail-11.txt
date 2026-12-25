@@ -1,0 +1,1603 @@
+# Detail 11: one thing in the street for every town of Arabia, South and South-East Asia (brief 91). Each stands on the
+# pavement or behind it, front (+x) to the road; sources in work/colour/research/detail-11.md.
+
+shape DT_MUSCAT_INCENSE_BURNER
+    home place:MUSCAT | 0.065 0.8 1.7 | town
+    # A frankincense burner as a street ornament: a white stepped plinth, the painted clay burner with its square waisted cup, the coals glowing.
+    box 0 0.15 0 0.5 0.15 0.5 F0EEE6
+    box 0 0.38 0 0.36 0.08 0.36 E4E0D4
+    tbox 0 0.46 0 0.3 0.3 0 0.95 0 0.13 0.13 C8784A
+    tbox 0 0.95 0 0.13 0.13 0 1.45 0 0.36 0.36 B86838
+    box 0 1.2 0 0.27 0.035 0.27 2A7A5A
+    box 0 1.34 0 0.32 0.035 0.32 C8102E
+    box 0 1.45 0 0.38 0.03 0.38 E8C860
+    spire -0.31 1.48 -0.31 0.06 0.2 4 B86838
+    spire -0.31 1.48 0.31 0.06 0.2 4 B86838
+    spire 0.31 1.48 -0.31 0.06 0.2 4 B86838
+    spire 0.31 1.48 0.31 0.06 0.2 4 B86838
+    cyl 0 1.46 0 0.18 0.14 0.06 8 E8602A glow
+    tube 0 1.55 0 0.05 2 0.08 0.03 4 D8D8DA
+
+shape DT_RAMALLAH_CORN_CART
+    home place:RAMALLAH | 0.047 0.8 1.7 | town
+    # A sweet corn cart: a bright box on two wheels, the steel steamer with its lid, ears of corn laid out under a red and white parasol.
+    box 0 0.75 0 0.42 0.22 0.75 2E7A4A
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 F2EEE4
+    box 0.426 0.58 0 0.006 0.04 0.75 F2EEE4
+    cyl 0 0.97 -0.3 0.27 0.27 0.34 10 C4C8CC shiny
+    dome 0 1.31 -0.3 0.27 0.09 A8ACB0
+    repeat 5 0 0 0.14
+    tube -0.22 1.02 0.1 0.22 1.02 0.1 0.05 5 F2C83C
+    box 0.43 0.75 0.2 0.006 0.1 0.28 F2C83C
+    tube -0.2 0 0.05 -0.2 2.25 0.05 0.03 4 6A5A4A
+    spire -0.2 2.15 0.05 0.85 0.42 8 C8302A
+    cyl -0.2 2.09 0.05 0.842 0.842 0.07 8 F2EEE4
+
+shape DT_DOHA_PORTER_BARROWS
+    home place:DOHA | 0.06 0.8 1.7 1.2 1.2 | town
+    # The porters' barrows of the old market: two wooden wheelbarrows, one heaped with sacks and a bale, one tipped against it.
+    box 0 0.55 -0.55 0.36 0.06 0.55 9A6A3A
+    box 0.36 0.68 -0.55 0.03 0.09 0.55 7A5230
+    box -0.36 0.68 -0.55 0.03 0.09 0.55 7A5230
+    wheel 0 0.26 -1.05 0.26 3A3430
+    tube 0.3 0 -0.1 0.3 0.55 -0.1 0.03 4 5A4028
+    tube -0.3 0 -0.1 -0.3 0.55 -0.1 0.03 4 5A4028
+    tube 0.3 0.55 0 0.3 0.75 0.45 0.028 4 7A5230
+    tube -0.3 0.55 0 -0.3 0.75 0.45 0.028 4 7A5230
+    box 0 0.8 -0.72 0.28 0.19 0.26 D8C8A0
+    box 0 0.76 -0.24 0.26 0.15 0.2 8A3A3A
+    box 0.02 1.1 -0.6 0.2 0.11 0.2 C8B48A
+    box 0 0.55 0.85 0.36 0.5 0.05 9A6A3A
+    box 0.36 0.55 0.92 0.03 0.5 0.09 7A5230
+    box -0.36 0.55 0.92 0.03 0.5 0.09 7A5230
+    wheel 0 1.12 0.95 0.26 3A3430
+    tube 0.3 0.1 0.85 0.3 0 1.3 0.028 4 7A5230
+    tube -0.3 0.1 0.85 -0.3 0 1.3 0.028 4 7A5230
+
+shape DT_RIYADH_DALLAH
+    home place:RIYADH | 0.068 0.8 1.7 | town
+    # A great brass coffee pot on a stone base, the long beaked spout and the tall lid of the Najdi dallah, cups at its foot.
+    box 0 0.18 0 0.48 0.18 0.48 C8A880
+    cyl 0 0.36 0 0.24 0.32 0.16 10 B8862A shiny
+    cyl 0 0.52 0 0.32 0.4 0.3 10 D8A838 shiny
+    cyl 0 0.82 0 0.4 0.17 0.5 10 D8A838 shiny
+    cyl 0 1.32 0 0.17 0.27 0.35 10 C89830 shiny
+    dome 0 1.67 0 0.27 0.2 D8A838
+    spire 0 1.85 0 0.08 0.45 6 B8862A shiny
+    tube 0 0.85 -0.3 0 1.55 -0.78 0.055 5 C89830 shiny
+    tube 0 1.55 -0.78 0 1.68 -0.98 0.03 4 C89830 shiny
+    tube 0 1.6 0.22 0 1.45 0.6 0.045 4 B8862A shiny
+    tube 0 1.45 0.6 0 0.85 0.34 0.045 4 B8862A shiny
+    repeat 3 0 0 0.2
+    cyl 0.38 0.36 -0.2 0.045 0.07 0.11 6 F4F0E6
+
+shape DT_JEDDAH_BALILA_CART
+    home place:JEDDAH | 0.072 0.8 1.7 | town
+    # A balila cart of the old town: a carved green and wood box, the big pot of chickpeas, jars of pickles and two hanging lanterns.
+    box 0 0.75 0 0.42 0.22 0.75 7A5230
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 2E8A6A
+    box 0.426 0.58 0 0.006 0.04 0.75 2E8A6A
+    tube -0.42 0 -0.72 -0.42 2.05 -0.72 0.03 4 5A4632
+    tube -0.42 0 0.72 -0.42 2.05 0.72 0.03 4 5A4632
+    tube 0.42 0 -0.72 0.42 2.05 -0.72 0.03 4 5A4632
+    tube 0.42 0 0.72 0.42 2.05 0.72 0.03 4 5A4632
+    box 0 2.1 0 0.56 0.05 0.86 2E8A6A
+    box 0.565 1.98 -0.645 0.008 0.11 0.107 E8C860
+    box 0.565 1.98 -0.215 0.008 0.11 0.107 E8C860
+    box 0.565 1.98 0.215 0.008 0.11 0.107 E8C860
+    box 0.565 1.98 0.645 0.008 0.11 0.107 E8C860
+    cyl 0 0.97 -0.3 0.25 0.3 0.26 10 B87840 shiny
+    cyl 0 1.2 -0.3 0.27 0.27 0.03 10 D8B070
+    repeat 3 0 0 0.19
+    cyl 0.2 0.97 0.15 0.08 0.08 0.24 6 D8402A
+    repeat 3 0 0 0.19
+    cyl -0.16 0.97 0.15 0.08 0.08 0.24 6 7AA83A
+    box 0.5 1.82 -0.6 0.08 0.12 0.08 F2C060 glow
+    box 0.5 1.82 0.6 0.08 0.12 0.08 F2C060 glow
+    box 0.43 0.75 0 0.006 0.12 0.3 E8C860
+
+shape DT_KHARTOUM_TEA_PLACE
+    home place:KHARTOUM | 0.057 0.8 1.7 1.25 1.25 | town
+    # A tea seller's place: her low table with glasses and jars over a tin of sugar, a kettle on the brazier, and the low woven stools around.
+    box 0 0.55 0 0.3 0.035 0.42 2A5AA0
+    tube -0.25 0 -0.37 -0.25 0.55 -0.37 0.025 3 4A3A2A
+    tube -0.25 0 0.37 -0.25 0.55 0.37 0.025 3 4A3A2A
+    tube 0.25 0 -0.37 0.25 0.55 -0.37 0.025 3 4A3A2A
+    tube 0.25 0 0.37 0.25 0.55 0.37 0.025 3 4A3A2A
+    repeat 4 0 0 0.16
+    cyl 0.14 0.585 -0.24 0.035 0.045 0.11 6 B8602A
+    repeat 3 0 0 0.22
+    cyl -0.12 0.585 -0.22 0.07 0.07 0.2 6 D8D4C8
+    cyl 0 0 -0.72 0.2 0.22 0.28 8 3A3430
+    cyl 0 0.28 -0.72 0.15 0.15 0.04 8 E8602A glow
+    cyl 0 0.32 -0.72 0.14 0.09 0.22 8 C4C8CC shiny
+    tube 0 0.45 -0.85 0 0.58 -1 0.025 4 C4C8CC
+    cyl 0.45 0 0.75 0.15 0.15 0.06 6 4A3A2A
+    cyl 0.45 0.06 0.75 0.1 0.1 0.2 4 6A5236
+    cyl 0.45 0.26 0.75 0.19 0.19 0.08 8 C8302A
+    cyl -0.3 0 0.85 0.15 0.15 0.06 6 4A3A2A
+    cyl -0.3 0.06 0.85 0.1 0.1 0.2 4 6A5236
+    cyl -0.3 0.26 0.85 0.19 0.19 0.08 8 2E8A6A
+    cyl 0.5 0 -0.35 0.15 0.15 0.06 6 4A3A2A
+    cyl 0.5 0.06 -0.35 0.1 0.1 0.2 4 6A5236
+    cyl 0.5 0.26 -0.35 0.19 0.19 0.08 8 E8A82A
+
+shape DT_DAMASCUS_TAMARIND_STAND
+    home place:DAMASCUS | 0.048 0.8 1.7 | town
+    # A juice seller's stand: the tall chased brass urn with its long spout, red and brown glasses, a cloth of stripes.
+    box 0 0.85 0 0.34 0.035 0.5 6A2A24
+    tube -0.29 0 -0.45 -0.29 0.85 -0.45 0.025 3 4A3A2A
+    tube -0.29 0 0.45 -0.29 0.85 0.45 0.025 3 4A3A2A
+    tube 0.29 0 -0.45 0.29 0.85 -0.45 0.025 3 4A3A2A
+    tube 0.29 0 0.45 0.29 0.85 0.45 0.025 3 4A3A2A
+    box 0.345 0.66 0 0.006 0.19 0.5 C8302A
+    repeat 4 0 0 0.25
+    box 0.355 0.66 -0.375 0.006 0.19 0.045 F2E8C8
+    cyl 0 0.885 -0.18 0.13 0.2 0.1 10 A87828 shiny
+    cyl 0 0.985 -0.18 0.2 0.24 0.45 10 D8A838 shiny
+    cyl 0 1.435 -0.18 0.24 0.08 0.3 10 C89830 shiny
+    spire 0 1.73 -0.18 0.09 0.4 6 D8A838 shiny
+    tube 0 1.1 -0.4 0 1.5 -0.72 0.035 5 C89830 shiny
+    tube 0 1.5 -0.72 0 1.4 -0.86 0.022 4 C89830 shiny
+    repeat 3 0 0 0.14
+    cyl 0.16 0.885 0.14 0.035 0.05 0.13 6 8A2A24
+    cyl -0.08 0.885 0.3 0.09 0.09 0.26 8 B8581E
+    tube -0.3 0 0.35 -0.3 2.3 0.35 0.03 4 6A5A4A
+    spire -0.3 2.2 0.35 0.8 0.42 8 8A2A24
+    cyl -0.3 2.14 0.35 0.792 0.792 0.07 8 E8C860
+
+shape DT_ALEPPO_SOAP_TOWER
+    home place:ALEPPO | 0.048 0.8 1.7 | town
+    # Cakes of laurel soap stacked to dry and sell, a stepped green-gold pyramid on a low stone bench, one cake cut to show its green heart.
+    box 0 0.35 0 0.34 0.35 0.68 D0C4A8
+    box 0 0.71 0 0.38 0.02 0.72 8A6A44
+    box 0 0.79 -0.46 0.2 0.075 0.095 A89A52
+    box 0 0.79 -0.23 0.2 0.075 0.095 B8A862
+    box 0 0.79 0 0.2 0.075 0.095 A89A52
+    box 0 0.79 0.23 0.2 0.075 0.095 B8A862
+    box 0 0.79 0.46 0.2 0.075 0.095 A89A52
+    box 0 0.95 -0.345 0.185 0.075 0.095 B8A862
+    box 0 0.95 -0.115 0.185 0.075 0.095 A89A52
+    box 0 0.95 0.115 0.185 0.075 0.095 B8A862
+    box 0 0.95 0.345 0.185 0.075 0.095 A89A52
+    box 0 1.11 -0.23 0.17 0.075 0.095 A89A52
+    box 0 1.11 0 0.17 0.075 0.095 B8A862
+    box 0 1.11 0.23 0.17 0.075 0.095 A89A52
+    box 0 1.27 -0.115 0.155 0.075 0.095 B8A862
+    box 0 1.27 0.115 0.155 0.075 0.095 A89A52
+    box 0 1.43 0 0.14 0.075 0.095 A89A52
+    box 0.28 0.79 0.62 0.07 0.06 0.06 5A7A3A
+    box 0.341 0.42 0 0.006 0.12 0.42 3A5A3A
+    text 0.352 0.42 0 0.11 F2EEE4 SOAP
+
+shape DT_SIDI_BOU_SAID_BAMBALOUNI_STALL
+    home place:SIDI_BOU_SAID | 0.057 0.8 1.7 | town
+    # The fried ring doughnut stall of the village: a white counter with blue doors, the wide pan of oil, golden rings hung in a row.
+    box 0 0.5 0 0.4 0.5 0.7 F8F8F4
+    box 0.405 0.45 -0.3 0.006 0.36 0.22 1E6AB0
+    box 0.405 0.45 0.3 0.006 0.36 0.22 1E6AB0
+    box 0 1.03 0 0.44 0.03 0.74 1E6AB0
+    cyl 0 1.06 -0.25 0.26 0.31 0.1 10 3A3430
+    cyl 0 1.155 -0.25 0.27 0.27 0.01 10 C8902A shiny
+    tube -0.4 0 -0.7 -0.4 2.05 -0.7 0.03 4 1E6AB0
+    tube -0.4 0 0.7 -0.4 2.05 0.7 0.03 4 1E6AB0
+    tube 0.4 0 -0.7 0.4 2.05 -0.7 0.03 4 1E6AB0
+    tube 0.4 0 0.7 0.4 2.05 0.7 0.03 4 1E6AB0
+    box 0 2.1 0 0.54 0.05 0.84 1E6AB0
+    box 0.545 1.98 -0.63 0.008 0.11 0.105 F8F8F4
+    box 0.545 1.98 -0.21 0.008 0.11 0.105 F8F8F4
+    box 0.545 1.98 0.21 0.008 0.11 0.105 F8F8F4
+    box 0.545 1.98 0.63 0.008 0.11 0.105 F8F8F4
+    tube 0.4 1.8 -0.7 0.4 1.8 0.7 0.015 3 3A3430
+    hoop 0.42 1.62 -0.42 0.11 0.05 8 D89A3A
+    hoop 0.42 1.62 -0.14 0.11 0.05 8 D89A3A
+    hoop 0.42 1.62 0.14 0.11 0.05 8 D89A3A
+    hoop 0.42 1.62 0.42 0.11 0.05 8 D89A3A
+    repeat 3 0 0 0.18
+    cyl 0.1 1.06 0.2 0.08 0.08 0.05 8 D89A3A
+
+shape DT_TUNIS_JASMINE_TRAY
+    home place:TUNIS | 0.057 0.8 1.7 1.3 1.3 | town
+    # A jasmine seller's tray on its folding stand: the little white bouquets of bound buds standing in a wicker round, a red felt cap laid beside.
+    tube 0.25 0 0.25 -0.2 0.95 -0.2 0.022 4 7A5230
+    tube -0.25 0 -0.25 0.2 0.95 0.2 0.022 4 7A5230
+    tube 0.25 0 -0.25 -0.2 0.95 0.2 0.022 4 7A5230
+    cyl 0 0.95 0 0.4 0.45 0.1 12 C8A468
+    cyl 0 1.05 0 0.42 0.42 0.08 12 3A6A3A
+    tube 0 1.13 0 0 1.36 0 0.008 3 4A8A3A
+    dome 0 1.34 0 0.075 0.11 FBFAF2
+    tube 0.14 1.13 0.035 0.2 1.36 0.05 0.008 3 4A8A3A
+    dome 0.2 1.34 0.05 0.075 0.11 FBFAF2
+    tube -0.14 1.13 -0.035 -0.2 1.36 -0.05 0.008 3 4A8A3A
+    dome -0.2 1.34 -0.05 0.075 0.11 FBFAF2
+    tube 0.056 1.13 0.14 0.08 1.36 0.2 0.008 3 4A8A3A
+    dome 0.08 1.34 0.2 0.075 0.11 FBFAF2
+    tube -0.056 1.13 -0.14 -0.08 1.36 -0.2 0.008 3 4A8A3A
+    dome -0.08 1.34 -0.2 0.075 0.11 FBFAF2
+    tube 0.084 1.13 -0.105 0.12 1.36 -0.15 0.008 3 4A8A3A
+    dome 0.12 1.34 -0.15 0.075 0.11 FBFAF2
+    tube -0.091 1.13 0.112 -0.13 1.36 0.16 0.008 3 4A8A3A
+    dome -0.13 1.34 0.16 0.075 0.11 FBFAF2
+    cyl 0.3 1.13 -0.2 0.09 0.08 0.09 8 B8202A
+    box 0 0.25 0.65 0.18 0.04 0.18 2A6AA8
+    tube 0 0 0.65 0 0.25 0.65 0.04 4 2A6AA8
+
+shape DT_DUBAI_ABRA_ON_CRADLE
+    home place:DUBAI | 0.077 0.8 1.7 | town
+    # A wooden water taxi of the creek, hauled up on trestles: the long low hull, the bench down its middle and the flat awning on four posts.
+    box 0 0.18 -0.85 0.34 0.18 0.08 6A5A4A
+    box 0 0.18 0.85 0.34 0.18 0.08 6A5A4A
+    hull 0 0.36 -1.55 0.3 1.2 0 0.82 0.05 0.55 1.55 8A5A30
+    box 0 0.84 -0.15 0.5 0.025 1.3 B8864A
+    box 0 0.98 -0.15 0.14 0.11 0.9 7A4A28
+    box 0.555 0.74 -0.1 0.006 0.045 1.3 F2EEE4
+    box -0.555 0.74 -0.1 0.006 0.045 1.3 F2EEE4
+    tube -0.4 0.84 -1.1 -0.4 1.82 -1.1 0.022 4 6A4428
+    tube -0.4 0.84 0.7 -0.4 1.82 0.7 0.022 4 6A4428
+    tube 0.4 0.84 -1.1 0.4 1.82 -1.1 0.022 4 6A4428
+    tube 0.4 0.84 0.7 0.4 1.82 0.7 0.022 4 6A4428
+    box 0 1.86 -0.2 0.55 0.035 1.15 2E6AA0
+    box 0.585 1.8 -0.2 0.006 0.09 1.15 F2EEE4
+
+shape DT_ABU_DHABI_ROSEWATER_SPRINKLER
+    home place:ABU_DHABI | 0.077 0.8 1.7 | town
+    # A great rosewater sprinkler as a sculpture on a tiled base: the bulb, the slender neck and the pierced silver head.
+    box 0 0.2 0 0.55 0.2 0.55 2E7A8A
+    box 0 0.44 0 0.42 0.04 0.42 E4D8C0
+    cyl 0 0.48 0 0.3 0.14 0.2 10 B8BEC4 shiny
+    cyl 0 0.68 0 0.14 0.44 0.34 10 D0D4D8 shiny
+    cyl 0 1.02 0 0.44 0.4 0.22 10 D0D4D8 shiny
+    cyl 0 1.24 0 0.4 0.1 0.32 10 D0D4D8 shiny
+    halo 0 1.13 0 0.45 0.03 12 C8A048
+    cyl 0 1.56 0 0.1 0.06 0.85 8 C0C6CC shiny
+    halo 0 2 0 0.1 0.03 8 C8A048
+    cyl 0 2.41 0 0.06 0.2 0.2 8 D0D4D8 shiny
+    dome 0 2.61 0 0.2 0.2 C8A048
+
+shape DT_SANAA_RAISIN_SACKS
+    home place:SANAA | 0.033 0.8 1.7 | town
+    # A raisin and almond seller's row: open sacks heaped to a point, a hanging balance on a beam behind.
+    cyl 0.12 0 -0.62 0.21 0.22 0.46 8 C4AC84
+    cyl 0.12 0.46 -0.62 0.23 0.23 0.05 8 B89C70
+    spire 0.12 0.51 -0.62 0.18 0.2 8 7A3A24
+    cyl 0.12 0 -0.2 0.21 0.22 0.46 8 C4AC84
+    cyl 0.12 0.46 -0.2 0.23 0.23 0.05 8 B89C70
+    spire 0.12 0.51 -0.2 0.18 0.2 8 C8A040
+    cyl 0.12 0 0.22 0.21 0.22 0.46 8 C4AC84
+    cyl 0.12 0.46 0.22 0.23 0.23 0.05 8 B89C70
+    spire 0.12 0.51 0.22 0.18 0.2 8 5A2A30
+    cyl 0.12 0 0.64 0.21 0.22 0.46 8 C4AC84
+    cyl 0.12 0.46 0.64 0.23 0.23 0.05 8 B89C70
+    spire 0.12 0.51 0.64 0.18 0.2 8 D8B878
+    tube -0.3 0 -0.8 -0.3 1.7 -0.8 0.035 4 5A4028
+    tube -0.3 0 0.8 -0.3 1.7 0.8 0.035 4 5A4028
+    tube -0.3 1.7 -0.8 -0.3 1.7 0.8 0.03 4 5A4028
+    tube -0.3 1.7 0 -0.3 1.4 0 0.008 3 3A3430
+    tube -0.3 1.4 -0.35 -0.3 1.4 0.35 0.012 3 8A7A5A
+    tube -0.3 1.4 -0.35 -0.3 1.05 -0.35 0.006 3 3A3430
+    cyl -0.3 1 -0.35 0.1 0.16 0.05 8 C8982E shiny
+    tube -0.3 1.4 0.35 -0.3 1.05 0.35 0.006 3 3A3430
+    cyl -0.3 1 0.35 0.1 0.16 0.05 8 C8982E shiny
+
+shape DT_ADEN_TEA_BENCH
+    home place:ADEN | 0.033 0.8 1.7 | town
+    # A pavement tea house's seat: a long high-backed wooden bench painted blue-green, a low table with milk tea in glasses and a tall kettle.
+    box -0.3 0.45 0 0.24 0.035 0.95 2A8A8A
+    box -0.55 0.88 0 0.035 0.24 0.95 2A8A8A
+    box -0.54 1.14 0 0.05 0.035 0.98 1E6A6A
+    box -0.52 0.56 -0.9 0.035 0.56 0.035 1E6A6A
+    box -0.52 0.56 0 0.035 0.56 0.035 1E6A6A
+    box -0.52 0.56 0.9 0.035 0.56 0.035 1E6A6A
+    box -0.1 0.22 -0.9 0.035 0.22 0.035 1E6A6A
+    box -0.1 0.22 0 0.035 0.22 0.035 1E6A6A
+    box -0.1 0.22 0.9 0.035 0.22 0.035 1E6A6A
+    box -0.3 0.6 -0.93 0.24 0.03 0.045 1E6A6A
+    box -0.3 0.6 0.93 0.24 0.03 0.045 1E6A6A
+    box 0.35 0.55 0 0.2 0.035 0.45 8A5A30
+    tube 0.2 0 -0.4 0.2 0.55 -0.4 0.025 3 4A3A2A
+    tube 0.2 0 0.4 0.2 0.55 0.4 0.025 3 4A3A2A
+    tube 0.5 0 -0.4 0.5 0.55 -0.4 0.025 3 4A3A2A
+    tube 0.5 0 0.4 0.5 0.55 0.4 0.025 3 4A3A2A
+    repeat 3 0 0 0.2
+    cyl 0.38 0.585 -0.2 0.035 0.05 0.12 6 D8A878
+    cyl 0.3 0.585 0.32 0.1 0.06 0.28 8 C4C8CC shiny
+    tube 0.3 0.72 0.4 0.3 0.88 0.52 0.02 4 C4C8CC
+
+shape DT_KABUL_KITE_STALL
+    home place:KABUL | 0.036 0.8 1.7 | town
+    # A kite maker's stall: paper kites of two colours pinned up in rows, spools of bright string on the table.
+    tube 0 0 -0.98 0 2.55 -0.98 0.035 4 6A4A2A
+    tube 0 0 0.98 0 2.55 0.98 0.035 4 6A4A2A
+    tube 0 2.5 -0.98 0 2.5 0.98 0.015 3 6A4A2A
+    tube 0 1.75 -0.98 0 1.75 0.98 0.015 3 6A4A2A
+    tube 0 0.95 -0.98 0 0.95 0.98 0.015 3 6A4A2A
+    tri 0.04 2.41 -0.62 0.04 2.05 -0.92 0.04 2.05 -0.32 E8402A
+    tri 0.04 1.69 -0.62 0.04 2.05 -0.32 0.04 2.05 -0.92 F2C83C
+    tube 0.045 2.41 -0.62 0.045 1.6 -0.62 0.006 3 5A4028
+    tri 0.04 2.56 0.02 0.04 2.2 -0.28 0.04 2.2 0.32 2A8A4A
+    tri 0.04 1.84 0.02 0.04 2.2 0.32 0.04 2.2 -0.28 F2EEE4
+    tube 0.045 2.56 0.02 0.045 1.75 0.02 0.006 3 5A4028
+    tri 0.04 2.36 0.64 0.04 2 0.34 0.04 2 0.94 2A5AC8
+    tri 0.04 1.64 0.64 0.04 2 0.94 0.04 2 0.34 E86AA8
+    tube 0.045 2.36 0.64 0.045 1.55 0.64 0.006 3 5A4028
+    tri 0.09 1.71 -0.35 0.09 1.35 -0.65 0.09 1.35 -0.05 F2C83C
+    tri 0.09 0.99 -0.35 0.09 1.35 -0.05 0.09 1.35 -0.65 2A8AB8
+    tube 0.095 1.71 -0.35 0.095 0.9 -0.35 0.006 3 5A4028
+    tri 0.09 1.66 0.35 0.09 1.3 0.05 0.09 1.3 0.65 B83A9A
+    tri 0.09 0.94 0.35 0.09 1.3 0.65 0.09 1.3 0.05 F2EEE4
+    tube 0.095 1.66 0.35 0.095 0.85 0.35 0.006 3 5A4028
+    box 0.28 0.7 0 0.18 0.035 0.7 8A5A30
+    tube 0.15 0 -0.65 0.15 0.7 -0.65 0.025 3 4A3A2A
+    tube 0.15 0 0.65 0.15 0.7 0.65 0.025 3 4A3A2A
+    tube 0.41 0 -0.65 0.41 0.7 -0.65 0.025 3 4A3A2A
+    tube 0.41 0 0.65 0.41 0.7 0.65 0.025 3 4A3A2A
+    cyl 0.28 0.735 -0.45 0.09 0.09 0.04 8 8A6A44
+    cyl 0.28 0.775 -0.45 0.07 0.07 0.12 8 E8402A
+    cyl 0.28 0.895 -0.45 0.09 0.09 0.04 8 8A6A44
+    cyl 0.28 0.735 0 0.09 0.09 0.04 8 8A6A44
+    cyl 0.28 0.775 0 0.07 0.07 0.12 8 F2C83C
+    cyl 0.28 0.895 0 0.09 0.09 0.04 8 8A6A44
+    cyl 0.28 0.735 0.45 0.09 0.09 0.04 8 8A6A44
+    cyl 0.28 0.775 0.45 0.07 0.07 0.12 8 2A8A4A
+    cyl 0.28 0.895 0.45 0.09 0.09 0.04 8 8A6A44
+
+shape DT_DHAKA_FUCHKA_CART
+    home place:DHAKA | 0.094 0.8 1.7 | town
+    # A fuchka cart: a painted box on wheels with a glass case of crisp puffs heaped up, the pot of tamarind water under a flowered roof.
+    box 0 0.75 0 0.42 0.22 0.75 1E8AA8
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 F2C83C
+    box 0.426 0.58 0 0.006 0.04 0.75 F2C83C
+    dome 0.14 1 -0.42 0.075 0.07 D8A048
+    dome 0.14 1 -0.26 0.075 0.07 D8A048
+    dome 0.14 1 -0.1 0.075 0.07 D8A048
+    dome 0.14 1 0.06 0.075 0.07 D8A048
+    dome 0.14 1.11 -0.34 0.075 0.07 D8A048
+    dome 0.14 1.11 -0.18 0.075 0.07 D8A048
+    dome 0.14 1.11 -0.02 0.075 0.07 D8A048
+    dome -0.08 1 -0.34 0.075 0.07 D8A048
+    dome -0.08 1 -0.14 0.075 0.07 D8A048
+    dome -0.08 1.08 -0.24 0.075 0.07 D8A048
+    tube -0.3 0.97 -0.6 -0.3 1.45 -0.6 0.015 3 C4C8CC
+    tube -0.3 0.97 0.22 -0.3 1.45 0.22 0.015 3 C4C8CC
+    tube 0.3 0.97 -0.6 0.3 1.45 -0.6 0.015 3 C4C8CC
+    tube 0.3 0.97 0.22 0.3 1.45 0.22 0.015 3 C4C8CC
+    box 0 1.47 -0.19 0.33 0.02 0.44 C4C8CC
+    cyl 0 0.97 0.52 0.18 0.2 0.3 8 8A3A2A
+    tube -0.4 0 -0.72 -0.4 2 -0.72 0.03 4 5A4632
+    tube -0.4 0 0.72 -0.4 2 0.72 0.03 4 5A4632
+    tube 0.4 0 -0.72 0.4 2 -0.72 0.03 4 5A4632
+    tube 0.4 0 0.72 0.4 2 0.72 0.03 4 5A4632
+    box 0 2.05 0 0.54 0.05 0.86 D8304A
+    box 0.545 1.93 -0.645 0.008 0.11 0.107 F2C83C
+    box 0.545 1.93 -0.215 0.008 0.11 0.107 F2C83C
+    box 0.545 1.93 0.215 0.008 0.11 0.107 F2C83C
+    box 0.545 1.93 0.645 0.008 0.11 0.107 F2C83C
+    box 0.428 0.75 -0.45 0.006 0.09 0.09 E8407A
+    box 0.428 0.75 0 0.006 0.09 0.09 E8407A
+    box 0.428 0.75 0.45 0.006 0.09 0.09 E8407A
+
+shape DT_THIMPHU_POLICE_PAVILION
+    home place:THIMPHU | 0.016 0.8 1.7 | town
+    # A small painted pavilion like the traffic policeman's in the main street: white wall posts, carved bands in red, gold and blue, a tiered roof with a gilt knob.
+    cyl 0 0 0 0.62 0.62 0.3 8 F2EEE4
+    cyl 0 0.3 0 0.5 0.5 0.6 8 8A2A1E
+    cyl 0 0.9 0 0.56 0.56 0.08 8 E8B030
+    ring 8 0.46
+    tube 0 0.98 0 0 1.85 0 0.045 4 A8301E
+    box 0 1.93 0 0.55 0.09 0.55 1E5A9A
+    box 0 2.07 0 0.6 0.06 0.6 E8B030
+    hip 0 2.13 0 0.6 0.6 0.4 0.22 A8302A
+    box 0 2.54 0 0.3 0.1 0.3 F2EEE4
+    hip 0 2.64 0 0.3 0.3 0.3 0.18 2A6A4A
+    spire 0 2.92 0 0.09 0.42 6 F2C030 shiny
+
+shape DT_AGRA_PETHA_STALL
+    home place:AGRA | 0.126 0.8 1.7 | town
+    # A stall of the city's candied gourd sweet: a counter with the pale translucent blocks stacked in a pyramid, round boxes beside, a painted board.
+    box 0 0.5 0 0.36 0.5 0.75 2A7A6A
+    box 0 1.02 0 0.4 0.02 0.8 D8D4C8
+    box 0.08 1.09 -0.54 0.11 0.055 0.07 F2C84A
+    box 0.08 1.09 -0.38 0.11 0.055 0.07 F4F0D8
+    box 0.08 1.09 -0.22 0.11 0.055 0.07 F4F0D8
+    box 0.08 1.09 -0.06 0.11 0.055 0.07 F2C84A
+    box 0.08 1.21 -0.46 0.11 0.055 0.07 F4F0D8
+    box 0.08 1.21 -0.3 0.11 0.055 0.07 F4F0D8
+    box 0.08 1.21 -0.14 0.11 0.055 0.07 F2C84A
+    box 0.08 1.33 -0.38 0.11 0.055 0.07 F4F0D8
+    box 0.08 1.33 -0.22 0.11 0.055 0.07 F2C84A
+    cyl 0.05 1.04 0.32 0.13 0.13 0.11 10 C8302A
+    cyl 0.05 1.15 0.32 0.135 0.135 0.03 10 F2C030
+    cyl 0.05 1.04 0.6 0.13 0.13 0.11 10 E86A9A
+    cyl 0.05 1.15 0.6 0.135 0.135 0.03 10 F2C030
+    cyl 0.05 1.18 0.46 0.13 0.13 0.11 10 2A8A4A
+    cyl 0.05 1.29 0.46 0.135 0.135 0.03 10 F2C030
+    tube -0.36 0 -0.75 -0.36 2.1 -0.75 0.03 4 5A4632
+    tube -0.36 0 0.75 -0.36 2.1 0.75 0.03 4 5A4632
+    tube 0.36 0 -0.75 0.36 2.1 -0.75 0.03 4 5A4632
+    tube 0.36 0 0.75 0.36 2.1 0.75 0.03 4 5A4632
+    box 0 2.15 0 0.5 0.05 0.89 B8302A
+    box 0.52 2.3 0 0.02 0.17 0.62 F2C030
+    text 0.545 2.3 0 0.2 8A1E1E PETHA
+
+shape DT_MUMBAI_TIFFIN_BICYCLE
+    home place:MUMBAI | 0.128 0.8 1.7 | town
+    # A lunch carrier's bicycle leaning at the kerb, its long rack hung with stacks of steel tiffin tins, each marked with a coloured dab.
+    bicycle 0 0 0 0 1E1E1E
+    box 0 0.83 -0.64 0.14 0.018 0.3 8A6A44
+    box 0 0.83 0.64 0.14 0.018 0.3 8A6A44
+    cyl 0 0.86 -0.78 0.11 0.11 0.14 8 C4C8CC shiny
+    cyl 0 1.01 -0.78 0.11 0.11 0.14 8 B0B4BA shiny
+    cyl 0 1.16 -0.78 0.11 0.11 0.14 8 C4C8CC shiny
+    tube 0 1.3 -0.78 0 1.4 -0.78 0.012 3 8A8E92
+    cyl 0 0.86 -0.5 0.11 0.11 0.14 8 C4C8CC shiny
+    cyl 0 1.01 -0.5 0.11 0.11 0.14 8 B0B4BA shiny
+    cyl 0 1.16 -0.5 0.11 0.11 0.14 8 C4C8CC shiny
+    tube 0 1.3 -0.5 0 1.4 -0.5 0.012 3 8A8E92
+    cyl 0 0.86 0.5 0.11 0.11 0.14 8 C4C8CC shiny
+    cyl 0 1.01 0.5 0.11 0.11 0.14 8 B0B4BA shiny
+    cyl 0 1.16 0.5 0.11 0.11 0.14 8 C4C8CC shiny
+    tube 0 1.3 0.5 0 1.4 0.5 0.012 3 8A8E92
+    cyl 0 0.86 0.78 0.11 0.11 0.14 8 C4C8CC shiny
+    cyl 0 1.01 0.78 0.11 0.11 0.14 8 B0B4BA shiny
+    cyl 0 1.16 0.78 0.11 0.11 0.14 8 C4C8CC shiny
+    tube 0 1.3 0.78 0 1.4 0.78 0.012 3 8A8E92
+    box 0.112 1.07 -0.78 0.006 0.035 0.045 C8302A
+    box 0.112 1.07 -0.5 0.006 0.035 0.045 F2C030
+    box 0.112 1.07 0.5 0.006 0.035 0.045 2A8A4A
+    box 0.112 1.07 0.78 0.006 0.035 0.045 2A5AC8
+
+shape DT_DELHI_GOLGAPPA_CART
+    home place:DELHI | 0.114 0.8 1.7 | town
+    # A golgappa cart: the big earthen water pot wrapped in red cloth, a glass tower of crisp shells, leaf cups stacked.
+    box 0 0.75 0 0.42 0.22 0.75 D87A1E
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 F2EEE4
+    box 0.426 0.58 0 0.006 0.04 0.75 F2EEE4
+    cyl 0 0.97 -0.38 0.16 0.3 0.2 10 C8202A
+    cyl 0 1.17 -0.38 0.3 0.17 0.24 10 C8202A
+    cyl 0 1.41 -0.38 0.17 0.2 0.08 10 B86A40
+    halo 0 1.19 -0.38 0.305 0.012 10 F2C030
+    dome 0.2 0.99 0.05 0.06 0.06 D89A40
+    dome 0.2 0.99 0.18 0.06 0.06 D89A40
+    dome 0.2 0.99 0.31 0.06 0.06 D89A40
+    dome 0.2 0.99 0.44 0.06 0.06 D89A40
+    dome 0.2 1.08 0.12 0.06 0.06 D89A40
+    dome 0.2 1.08 0.25 0.06 0.06 D89A40
+    dome 0.2 1.08 0.38 0.06 0.06 D89A40
+    dome 0.2 1.17 0.2 0.06 0.06 D89A40
+    repeat 3 0 0.06 0
+    cyl -0.18 0.97 0.45 0.11 0.14 0.05 8 7A8A4A
+    tube -0.25 0 0.25 -0.25 2.3 0.25 0.03 4 6A5A4A
+    spire -0.25 2.2 0.25 0.82 0.42 8 2A5AB8
+    cyl -0.25 2.14 0.25 0.812 0.812 0.07 8 F2C030
+
+shape DT_UTTARAKHAND_RAFT_STACK
+    home place:UTTARAKHAND | 0.109 0.8 1.7 | town
+    # A rafting outfitter's rack: inflated river rafts stacked on a timber frame, red over yellow over blue, paddles leaning against it.
+    box -0.42 0.2 -0.9 0.06 0.2 0.06 6A4A2A
+    box -0.42 0.2 0.9 0.06 0.2 0.06 6A4A2A
+    box 0.42 0.2 -0.9 0.06 0.2 0.06 6A4A2A
+    box 0.42 0.2 0.9 0.06 0.2 0.06 6A4A2A
+    tube 0.38 0.56 -1 0.38 0.56 1 0.17 8 2A6AC8
+    tube -0.38 0.56 -1 -0.38 0.56 1 0.17 8 2A6AC8
+    tube -0.38 0.56 1 0 0.62 1.35 0.16 8 2A6AC8
+    tube 0 0.62 1.35 0.38 0.56 1 0.16 8 2A6AC8
+    tube -0.38 0.56 -1 0 0.62 -1.35 0.16 8 2A6AC8
+    tube 0 0.62 -1.35 0.38 0.56 -1 0.16 8 2A6AC8
+    box 0 0.46 0 0.3 0.03 1 3A3A3E
+    tube 0.36 0.94 -1 0.36 0.94 1 0.17 8 F2B81E
+    tube -0.36 0.94 -1 -0.36 0.94 1 0.17 8 F2B81E
+    tube -0.36 0.94 1 0 1 1.35 0.16 8 F2B81E
+    tube 0 1 1.35 0.36 0.94 1 0.16 8 F2B81E
+    tube -0.36 0.94 -1 0 1 -1.35 0.16 8 F2B81E
+    tube 0 1 -1.35 0.36 0.94 -1 0.16 8 F2B81E
+    box 0 0.84 0 0.3 0.03 1 3A3A3E
+    tube 0.34 1.32 -1 0.34 1.32 1 0.17 8 D8382A
+    tube -0.34 1.32 -1 -0.34 1.32 1 0.17 8 D8382A
+    tube -0.34 1.32 1 0 1.38 1.35 0.16 8 D8382A
+    tube 0 1.38 1.35 0.34 1.32 1 0.16 8 D8382A
+    tube -0.34 1.32 -1 0 1.38 -1.35 0.16 8 D8382A
+    tube 0 1.38 -1.35 0.34 1.32 -1 0.16 8 D8382A
+    box 0 1.22 0 0.3 0.03 1 3A3A3E
+    tube 0.62 0 -0.45 0.5 1.6 -0.33 0.018 3 3A3430
+    box 0.5 1.75 -0.32 0.015 0.16 0.08 F2B81E
+    tube 0.62 0 -0.15 0.5 1.6 -0.03 0.018 3 3A3430
+    box 0.5 1.75 -0.02 0.015 0.16 0.08 F2B81E
+    tube 0.62 0 0.15 0.5 1.6 0.27 0.018 3 3A3430
+    box 0.5 1.75 0.28 0.015 0.16 0.08 F2B81E
+
+shape DT_TAMIL_NADU_JASMINE_STRINGER
+    home place:TAMIL_NADU | 0.119 0.8 1.7 | town
+    # The jasmine sellers of the temple city: strings of white buds and orange marigold hanging from a rail, baskets heaped with more on the low counter.
+    tube 0 0 -0.9 0 2.05 -0.9 0.035 4 5A4A38
+    tube 0 0 0.9 0 2.05 0.9 0.035 4 5A4A38
+    tube 0 2 -0.9 0 2 0.9 0.03 4 5A4A38
+    tube 0.05 1.98 -0.7 0.05 1.23 -0.7 0.045 4 F8F6E8
+    tube 0.05 1.98 -0.45 0.05 1.03 -0.45 0.045 4 F2A01E
+    tube 0.05 1.98 -0.2 0.05 1.33 -0.2 0.045 4 F8F6E8
+    tube 0.05 1.98 0.05 0.05 0.98 0.05 0.045 4 F8F6E8
+    tube 0.05 1.98 0.3 0.05 1.28 0.3 0.045 4 F2A01E
+    tube 0.05 1.98 0.55 0.05 1.08 0.55 0.045 4 F8F6E8
+    tube 0.05 1.98 0.75 0.05 1.38 0.75 0.045 4 F8F6E8
+    box 0.2 0.3 0 0.3 0.3 0.82 2A7A4A
+    box 0.2 0.605 0 0.34 0.015 0.86 8AC850
+    cyl 0.2 0.62 -0.5 0.17 0.23 0.14 10 B89058
+    dome 0.2 0.76 -0.5 0.2 0.14 F8F6E8
+    cyl 0.2 0.62 0 0.17 0.23 0.14 10 B89058
+    dome 0.2 0.76 0 0.2 0.14 F2A01E
+    cyl 0.2 0.62 0.5 0.17 0.23 0.14 10 B89058
+    dome 0.2 0.76 0.5 0.2 0.14 F8F6E8
+
+shape DT_TELANGANA_BANGLE_CART
+    home place:TELANGANA | 0.108 0.8 1.7 | town
+    # A bangle seller's cart from the lanes by the old gate: rods threaded with glittering lac bangles in bands of colour, mirrors of light on top.
+    box 0 0.75 0 0.42 0.22 0.75 6A1E4A
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 F2C030
+    box 0.426 0.58 0 0.006 0.04 0.75 F2C030
+    tube 0 0.97 -0.72 0 1.75 -0.72 0.025 4 3A3430
+    tube 0 0.97 0.72 0 1.75 0.72 0.025 4 3A3430
+    tube 0 1.08 -0.72 0 1.08 0.72 0.02 4 8A8A8A
+    hoop 0.02 1.08 -0.63 0.11 0.055 7 E8204A
+    hoop 0.02 1.08 -0.45 0.11 0.055 7 2A9A5A
+    hoop 0.02 1.08 -0.27 0.11 0.055 7 F2B81E
+    hoop 0.02 1.08 -0.09 0.11 0.055 7 2A6AC8
+    hoop 0.02 1.08 0.09 0.11 0.055 7 B82AA0
+    hoop 0.02 1.08 0.27 0.11 0.055 7 E86A1E
+    hoop 0.02 1.08 0.45 0.11 0.055 7 E8204A
+    hoop 0.02 1.08 0.63 0.11 0.055 7 2A9A5A
+    tube 0 1.34 -0.72 0 1.34 0.72 0.02 4 8A8A8A
+    hoop 0.02 1.34 -0.63 0.11 0.055 7 F2B81E
+    hoop 0.02 1.34 -0.45 0.11 0.055 7 2A6AC8
+    hoop 0.02 1.34 -0.27 0.11 0.055 7 B82AA0
+    hoop 0.02 1.34 -0.09 0.11 0.055 7 E86A1E
+    hoop 0.02 1.34 0.09 0.11 0.055 7 E8204A
+    hoop 0.02 1.34 0.27 0.11 0.055 7 2A9A5A
+    hoop 0.02 1.34 0.45 0.11 0.055 7 F2B81E
+    hoop 0.02 1.34 0.63 0.11 0.055 7 2A6AC8
+    tube 0 1.6 -0.72 0 1.6 0.72 0.02 4 8A8A8A
+    hoop 0.02 1.6 -0.63 0.11 0.055 7 B82AA0
+    hoop 0.02 1.6 -0.45 0.11 0.055 7 E86A1E
+    hoop 0.02 1.6 -0.27 0.11 0.055 7 E8204A
+    hoop 0.02 1.6 -0.09 0.11 0.055 7 2A9A5A
+    hoop 0.02 1.6 0.09 0.11 0.055 7 F2B81E
+    hoop 0.02 1.6 0.27 0.11 0.055 7 2A6AC8
+    hoop 0.02 1.6 0.45 0.11 0.055 7 B82AA0
+    hoop 0.02 1.6 0.63 0.11 0.055 7 E86A1E
+    box 0 1.8 0 0.25 0.04 0.8 F2C030
+    repeat 5 0 0 0.3
+    box 0.255 1.8 -0.6 0.006 0.035 0.06 F8F4E0 shiny
+    repeat 5 0 0 0.28
+    box 0.24 1 -0.56 0.1 0.03 0.1 C8202A
+
+shape DT_BIHAR_LOTUS_SELLER
+    home place:BIHAR | 0.124 0.8 1.7 | town
+    # Lotus buds and blooms for the offering, pink on long stems in buckets set in two steps by the way to the temple.
+    box -0.14 0.11 0 0.2 0.11 0.62 8A6A44
+    cyl 0.2 0 -0.55 0.11 0.14 0.34 8 2A6AA8
+    tube 0.2 0.3 -0.55 0.2 0.62 -0.55 0.012 3 3A8A3A
+    spire 0.2 0.62 -0.55 0.085 0.17 6 F26AA0
+    halo 0.2 0.64 -0.55 0.085 0.022 6 F8B0CC
+    cyl 0.2 0 -0.2 0.11 0.14 0.34 8 2A6AA8
+    tube 0.2 0.3 -0.2 0.2 0.7 -0.2 0.012 3 3A8A3A
+    spire 0.2 0.7 -0.2 0.085 0.17 6 F26AA0
+    halo 0.2 0.72 -0.2 0.085 0.022 6 F8B0CC
+    cyl 0.2 0 0.15 0.11 0.14 0.34 8 2A6AA8
+    tube 0.2 0.3 0.15 0.2 0.58 0.15 0.012 3 3A8A3A
+    spire 0.2 0.58 0.15 0.085 0.17 6 F26AA0
+    halo 0.2 0.6 0.15 0.085 0.022 6 F8B0CC
+    cyl 0.2 0 0.5 0.11 0.14 0.34 8 2A6AA8
+    tube 0.2 0.3 0.5 0.2 0.66 0.5 0.012 3 3A8A3A
+    spire 0.2 0.66 0.5 0.085 0.17 6 F26AA0
+    halo 0.2 0.68 0.5 0.085 0.022 6 F8B0CC
+    cyl -0.14 0.22 -0.38 0.11 0.14 0.34 8 B87A40
+    tube -0.14 0.52 -0.38 -0.14 0.95 -0.38 0.012 3 3A8A3A
+    spire -0.14 0.95 -0.38 0.085 0.17 6 F26AA0
+    halo -0.14 0.97 -0.38 0.085 0.022 6 F8B0CC
+    cyl -0.14 0.22 0 0.11 0.14 0.34 8 B87A40
+    tube -0.14 0.52 0 -0.14 1.02 0 0.012 3 3A8A3A
+    spire -0.14 1.02 0 0.085 0.17 6 F26AA0
+    halo -0.14 1.04 0 0.085 0.022 6 F8B0CC
+    cyl -0.14 0.22 0.38 0.11 0.14 0.34 8 B87A40
+    tube -0.14 0.52 0.38 -0.14 0.92 0.38 0.012 3 3A8A3A
+    spire -0.14 0.92 0.38 0.085 0.17 6 F26AA0
+    halo -0.14 0.94 0.38 0.085 0.022 6 F8B0CC
+    box 0.2 0.01 0.82 0.22 0.012 0.18 3A8A3A
+    tube -0.45 0 0.6 -0.45 2.2 0.6 0.03 4 6A5A4A
+    spire -0.45 2.1 0.6 0.75 0.42 8 E8A01E
+    cyl -0.45 2.04 0.6 0.742 0.742 0.07 8 B83A1E
+
+shape DT_TRIPURA_BAMBOO_CRAFTS
+    home place:TRIPURA | 0.107 0.8 1.7 | town
+    # A bamboo and cane stall: woven baskets and stools on the ground, lamp shades and trays hung from a bamboo frame.
+    cyl 0.15 0 -0.6 0.182 0.26 0.42 10 C8A05A
+    halo 0.15 0.42 -0.6 0.26 0.03 10 8A6A34
+    halo 0.15 0.2 -0.6 0.224 0.018 10 8A3A24
+    cyl 0.15 0 -0.05 0.154 0.22 0.42 10 C8A05A
+    halo 0.15 0.42 -0.05 0.22 0.03 10 8A6A34
+    halo 0.15 0.2 -0.05 0.189 0.018 10 8A3A24
+    cyl -0.2 0 -0.35 0.168 0.24 0.42 10 C8A05A
+    halo -0.2 0.42 -0.35 0.24 0.03 10 8A6A34
+    halo -0.2 0.2 -0.35 0.206 0.018 10 8A3A24
+    cyl 0.15 0 0.45 0.16 0.13 0.3 8 A87E40
+    cyl 0.15 0.3 0.45 0.18 0.18 0.08 8 D8B878
+    cyl 0.15 0 0.82 0.16 0.13 0.3 8 A87E40
+    cyl 0.15 0.3 0.82 0.18 0.18 0.08 8 D8B878
+    tube -0.45 0 -0.95 -0.45 2.1 -0.95 0.05 6 B89A50
+    tube -0.45 0 0.95 -0.45 2.1 0.95 0.05 6 B89A50
+    tube -0.45 2.05 -1.05 -0.45 2.05 1.05 0.045 6 B89A50
+    tube -0.45 2.05 -0.55 -0.45 1.75 -0.55 0.006 3 5A4028
+    cyl -0.45 1.4 -0.55 0.2 0.08 0.34 8 D8B060
+    tube -0.45 2.05 0 -0.45 1.75 0 0.006 3 5A4028
+    cyl -0.45 1.4 0 0.2 0.08 0.34 8 D8B060
+    tube -0.45 2.05 0.55 -0.45 1.75 0.55 0.006 3 5A4028
+    cyl -0.45 1.4 0.55 0.2 0.08 0.34 8 D8B060
+
+shape DT_PUDUCHERRY_PINK_BICYCLE
+    home place:PUDUCHERRY | 0.108 0.8 1.7 | town
+    # A pink bicycle with a basket of flowers against a mustard yellow pillar trimmed in white, bougainvillea spilling from its top.
+    box -0.35 0.95 0 0.14 0.95 0.3 E8B030
+    box -0.35 1.93 0 0.2 0.05 0.36 F8F6EE
+    box -0.35 0.12 0 0.18 0.12 0.34 F8F6EE
+    box -0.205 1.2 0 0.006 0.35 0.17 F8F6EE
+    box -0.2 1.2 0 0.006 0.28 0.11 8A9AA8
+    blob -0.35 2.15 0.05 0.3 0.22 0.45 D8207A 0.5 leafy
+    blob -0.25 1.85 0.36 0.14 0.3 0.15 E83A8A 0.5 leafy
+    bicycle 0.12 0 0.1 0 F27AA8
+    box 0.12 0.95 0.72 0.13 0.1 0.13 C89858
+    blob 0.12 1.1 0.72 0.12 0.08 0.12 F2D030 0.4 plain
+
+shape DT_CHANDIGARH_MOSAIC_FIGURES
+    home place:CHANDIGARH | 0.108 0.8 1.7 | town
+    # Little folk made of broken china and bangles, as in the city's rock garden: a row of them in patchwork white, blue and rust on a stone ledge.
+    box 0 0.15 0 0.32 0.15 0.95 8A8478
+    tube -0 0.3 -0.706 0 0.642 -0.686 0.057 5 A85A34
+    tube 0 0.3 -0.534 0 0.642 -0.553 0.057 5 A85A34
+    tbox 0 0.642 -0.62 0.095 0.18 0 1.117 -0.62 0.076 0.114 E8E4D8
+    box 0 0.889 -0.62 0.104 0.043 0.162 2A6AA8
+    cyl 0 1.127 -0.62 0.104 0.085 0.19 7 2A6AA8
+    dome 0 1.317 -0.62 0.085 0.067 A85A34
+    tube 0 1.079 -0.734 0 0.728 -0.867 0.033 4 E8E4D8
+    tube 0 1.079 -0.506 0 0.728 -0.373 0.033 4 E8E4D8
+    tube -0 0.3 -0.303 0 0.714 -0.281 0.069 5 6A5A50
+    tube 0 0.3 -0.097 0 0.714 -0.12 0.069 5 6A5A50
+    tbox 0 0.714 -0.2 0.115 0.218 0 1.289 -0.2 0.092 0.138 2A8A6A
+    box 0 1.013 -0.2 0.127 0.052 0.196 E8E4D8
+    cyl 0 1.3 -0.2 0.127 0.103 0.23 7 E8E4D8
+    dome 0 1.53 -0.2 0.103 0.081 6A5A50
+    tube 0 1.243 -0.338 0 0.817 -0.499 0.04 4 2A8A6A
+    tube 0 1.243 -0.062 0 0.817 0.099 0.04 4 2A8A6A
+    tube -0 0.3 0.144 0 0.606 0.161 0.051 5 D8D4C8
+    tube 0 0.3 0.296 0 0.606 0.28 0.051 5 D8D4C8
+    tbox 0 0.606 0.22 0.085 0.162 0 1.031 0.22 0.068 0.102 C87A30
+    box 0 0.827 0.22 0.093 0.038 0.145 7A2A2A
+    cyl 0 1.039 0.22 0.093 0.076 0.17 7 7A2A2A
+    dome 0 1.21 0.22 0.076 0.06 D8D4C8
+    tube 0 0.997 0.118 0 0.682 -0.001 0.03 4 C87A30
+    tube 0 0.997 0.322 0 0.682 0.441 0.03 4 C87A30
+    tube -0 0.3 0.525 0 0.678 0.546 0.063 5 8A4A34
+    tube 0 0.3 0.715 0 0.678 0.694 0.063 5 8A4A34
+    tbox 0 0.678 0.62 0.105 0.2 0 1.203 0.62 0.084 0.126 3A5AA8
+    box 0 0.951 0.62 0.116 0.047 0.179 F2C030
+    cyl 0 1.214 0.62 0.116 0.095 0.21 7 F2C030
+    dome 0 1.424 0.62 0.095 0.074 8A4A34
+    tube 0 1.161 0.494 0 0.772 0.347 0.037 4 3A5AA8
+    tube 0 1.161 0.746 0 0.772 0.893 0.037 4 3A5AA8
+
+shape DT_VARANASI_LASSI_STALL
+    home place:VARANASI | 0.126 0.8 1.7 | town
+    # A lassi stall: clay cups stacked in a pyramid, the fat earthen pot of curd with its wooden churn, a saffron awning.
+    box 0 0.5 0 0.36 0.5 0.72 2A8AA8
+    box 0 1.01 0 0.4 0.012 0.76 E8E0CC
+    cyl 0.12 1.02 0.02 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.02 0.15 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.02 0.28 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.02 0.41 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.02 0.54 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.14 0.085 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.14 0.215 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.14 0.345 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.14 0.475 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.26 0.15 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.26 0.28 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.26 0.41 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.38 0.215 0.04 0.06 0.115 6 B8683C
+    cyl 0.12 1.38 0.345 0.04 0.06 0.115 6 B8683C
+    cyl 0 1.02 -0.4 0.16 0.27 0.2 10 A8582E
+    cyl 0 1.22 -0.4 0.27 0.19 0.17 10 A8582E
+    cyl 0 1.39 -0.4 0.19 0.2 0.03 10 F4F0E0
+    tube 0 1.4 -0.4 0.04 1.85 -0.35 0.018 4 8A6A44
+    tube -0.36 0 -0.72 -0.36 2.1 -0.72 0.03 4 5A4632
+    tube -0.36 0 0.72 -0.36 2.1 0.72 0.03 4 5A4632
+    tube 0.36 0 -0.72 0.36 2.1 -0.72 0.03 4 5A4632
+    tube 0.36 0 0.72 0.36 2.1 0.72 0.03 4 5A4632
+    box 0 2.15 0 0.5 0.05 0.86 F2801E
+    box 0.505 2.03 -0.645 0.008 0.11 0.107 C8302A
+    box 0.505 2.03 -0.215 0.008 0.11 0.107 C8302A
+    box 0.505 2.03 0.215 0.008 0.11 0.107 C8302A
+    box 0.505 2.03 0.645 0.008 0.11 0.107 C8302A
+    box 0.38 2.3 0 0.02 0.15 0.5 F8F0D8
+    text 0.405 2.3 0 0.19 A8281E LASSI
+
+shape DT_KOLKATA_BOOK_STALL
+    home place:KOLKATA | 0.13 0.8 1.7 | town
+    # A second-hand book stall of College Street: a green tin booth crammed with spines in rows, a tarpaulin roof, stacks on the front ledge.
+    box -0.26 1.05 0 0.035 1.05 0.95 2A5A40
+    box -0.02 1.05 -0.95 0.24 1.05 0.035 2A5A40
+    box -0.02 1.05 0.95 0.24 1.05 0.035 2A5A40
+    box -0.02 0.26 0 0.26 0.26 0.95 2A5A40
+    box -0.04 0.54 0 0.2 0.02 0.9 6A4A2A
+    box 0 0.7 -0.765 0.12 0.14 0.067 A83A2A
+    box 0 0.71 -0.58 0.12 0.15 0.102 3A7A4A
+    box 0 0.68 -0.41 0.12 0.12 0.052 6A3A6A
+    box 0 0.72 -0.22 0.12 0.16 0.122 1E6A6A
+    box 0 0.7 0 0.12 0.14 0.082 2A5A8A
+    box 0 0.71 0.165 0.12 0.15 0.067 D8A030
+    box 0 0.68 0.35 0.12 0.12 0.102 D8D0B8
+    box 0 0.72 0.52 0.12 0.16 0.052 A83A2A
+    box 0 0.7 0.71 0.12 0.14 0.122 3A7A4A
+    box -0.04 0.94 0 0.2 0.02 0.9 6A4A2A
+    box 0 1.12 -0.73 0.12 0.16 0.102 D8A030
+    box 0 1.1 -0.56 0.12 0.14 0.052 D8D0B8
+    box 0 1.11 -0.37 0.12 0.15 0.122 A83A2A
+    box 0 1.08 -0.15 0.12 0.12 0.082 3A7A4A
+    box 0 1.12 0.015 0.12 0.16 0.067 6A3A6A
+    box 0 1.1 0.2 0.12 0.14 0.102 1E6A6A
+    box 0 1.11 0.37 0.12 0.15 0.052 2A5A8A
+    box 0 1.08 0.56 0.12 0.12 0.122 D8A030
+    box 0 1.12 0.78 0.12 0.16 0.082 D8D0B8
+    box -0.04 1.34 0 0.2 0.02 0.9 6A4A2A
+    box 0 1.48 -0.78 0.12 0.12 0.052 1E6A6A
+    box 0 1.52 -0.59 0.12 0.16 0.122 2A5A8A
+    box 0 1.5 -0.37 0.12 0.14 0.082 D8A030
+    box 0 1.51 -0.205 0.12 0.15 0.067 D8D0B8
+    box 0 1.48 -0.02 0.12 0.12 0.102 A83A2A
+    box 0 1.52 0.15 0.12 0.16 0.052 3A7A4A
+    box 0 1.5 0.34 0.12 0.14 0.122 6A3A6A
+    box 0 1.51 0.56 0.12 0.15 0.082 1E6A6A
+    box 0 1.48 0.725 0.12 0.12 0.067 2A5A8A
+    box 0 1.52 0.91 0.12 0.16 0.102 D8A030
+    box 0.04 2.16 0 0.45 0.035 1.05 3A6AA8
+    box 0.493 2.02 0 0.006 0.11 0.62 F2E8C8
+    text 0.502 2.02 0 0.15 1E3A2A OLD BOOKS
+
+shape DT_JAIPUR_BLUE_POTTERY
+    home place:JAIPUR | 0.13 0.8 1.7 | town
+    # A blue pottery stall: stepped white shelves of cobalt and turquoise jars and bowls against a rose-pink screen with an arched top.
+    box -0.38 0.95 0 0.03 0.95 0.9 D87A6A
+    tbox -0.38 1.9 0 0.03 0.65 -0.38 2.15 0 0.03 0.2 D87A6A
+    box 0.08 0.35 0 0.18 0.35 0.84 D87A6A
+    box 0.08 0.705 0 0.14 0.015 0.82 F2EEE4
+    cyl 0.08 0.72 -0.6 0.08 0.14 0.1 10 1E5AB0 shiny
+    cyl 0.08 0.82 -0.6 0.14 0.06 0.13 10 1E5AB0 shiny
+    cyl 0.08 0.95 -0.6 0.05 0.07 0.07 8 F4F4F0
+    cyl 0.08 0.72 -0.2 0.07 0.16 0.06 10 2AA0B0 shiny
+    cyl 0.08 0.78 -0.2 0.16 0.17 0.03 10 F4F4F0 shiny
+    cyl 0.08 0.81 -0.2 0.11 0.11 0.012 10 1E5AB0
+    cyl 0.08 0.72 0.2 0.08 0.14 0.1 10 1E5AB0 shiny
+    cyl 0.08 0.82 0.2 0.14 0.06 0.13 10 1E5AB0 shiny
+    cyl 0.08 0.95 0.2 0.05 0.07 0.07 8 F4F4F0
+    cyl 0.08 0.72 0.6 0.07 0.16 0.06 10 2AA0B0 shiny
+    cyl 0.08 0.78 0.6 0.16 0.17 0.03 10 F4F4F0 shiny
+    cyl 0.08 0.81 0.6 0.11 0.11 0.012 10 1E5AB0
+    box -0.08 1.125 0 0.14 0.015 0.82 F2EEE4
+    cyl -0.08 1.14 -0.6 0.08 0.14 0.1 10 1E5AB0 shiny
+    cyl -0.08 1.24 -0.6 0.14 0.06 0.13 10 1E5AB0 shiny
+    cyl -0.08 1.37 -0.6 0.05 0.07 0.07 8 F4F4F0
+    cyl -0.08 1.14 -0.2 0.07 0.16 0.06 10 2AA0B0 shiny
+    cyl -0.08 1.2 -0.2 0.16 0.17 0.03 10 F4F4F0 shiny
+    cyl -0.08 1.23 -0.2 0.11 0.11 0.012 10 1E5AB0
+    cyl -0.08 1.14 0.2 0.08 0.14 0.1 10 1E5AB0 shiny
+    cyl -0.08 1.24 0.2 0.14 0.06 0.13 10 1E5AB0 shiny
+    cyl -0.08 1.37 0.2 0.05 0.07 0.07 8 F4F4F0
+    cyl -0.08 1.14 0.6 0.07 0.16 0.06 10 2AA0B0 shiny
+    cyl -0.08 1.2 0.6 0.16 0.17 0.03 10 F4F4F0 shiny
+    cyl -0.08 1.23 0.6 0.11 0.11 0.012 10 1E5AB0
+    box -0.22 1.525 0 0.14 0.015 0.82 F2EEE4
+    cyl -0.22 1.54 -0.6 0.08 0.14 0.1 10 1E5AB0 shiny
+    cyl -0.22 1.64 -0.6 0.14 0.06 0.13 10 1E5AB0 shiny
+    cyl -0.22 1.77 -0.6 0.05 0.07 0.07 8 F4F4F0
+    cyl -0.22 1.54 -0.2 0.07 0.16 0.06 10 2AA0B0 shiny
+    cyl -0.22 1.6 -0.2 0.16 0.17 0.03 10 F4F4F0 shiny
+    cyl -0.22 1.63 -0.2 0.11 0.11 0.012 10 1E5AB0
+    cyl -0.22 1.54 0.2 0.08 0.14 0.1 10 1E5AB0 shiny
+    cyl -0.22 1.64 0.2 0.14 0.06 0.13 10 1E5AB0 shiny
+    cyl -0.22 1.77 0.2 0.05 0.07 0.07 8 F4F4F0
+    cyl -0.22 1.54 0.6 0.07 0.16 0.06 10 2AA0B0 shiny
+    cyl -0.22 1.6 0.6 0.16 0.17 0.03 10 F4F4F0 shiny
+    cyl -0.22 1.63 0.6 0.11 0.11 0.012 10 1E5AB0
+    box 0.262 0.4 -0.5 0.006 0.22 0.12 F4E8D8
+    box 0.262 0.4 0 0.006 0.22 0.12 F4E8D8
+    box 0.262 0.4 0.5 0.006 0.22 0.12 F4E8D8
+
+shape DT_BANGALORE_TOY_STALL
+    home place:BANGALORE | 0.114 0.8 1.7 | town
+    # A stall of turned and lacquered wooden toys of the district: rows of round painted dolls, spinning tops and ring stacks.
+    box 0 0.36 0 0.34 0.36 0.8 C8302A
+    box 0 0.73 0 0.38 0.012 0.84 F2C030
+    box -0.14 0.96 0 0.15 0.22 0.8 2A8A4A
+    cyl 0.1 0.742 -0.55 0.07 0.09 0.12 10 2A5AC8
+    cyl 0.1 0.862 -0.55 0.085 0.045 0.1 10 F2C030
+    cyl 0.1 0.962 -0.55 0.06 0.06 0.09 8 E8B878
+    spire 0.1 1.052 -0.55 0.07 0.09 8 2A5AC8
+    cyl 0.1 0.742 -0.18 0.07 0.09 0.12 10 C8302A
+    cyl 0.1 0.862 -0.18 0.085 0.045 0.1 10 2A8A4A
+    cyl 0.1 0.962 -0.18 0.06 0.06 0.09 8 E8B878
+    spire 0.1 1.052 -0.18 0.07 0.09 8 C8302A
+    cyl 0.1 0.742 0.2 0.07 0.09 0.12 10 F2A01E
+    cyl 0.1 0.862 0.2 0.085 0.045 0.1 10 C8302A
+    cyl 0.1 0.962 0.2 0.06 0.06 0.09 8 E8B878
+    spire 0.1 1.052 0.2 0.07 0.09 8 F2A01E
+    cyl 0.14 0.742 0.58 0.14 0.14 0.065 10 C8302A
+    cyl 0.14 0.812 0.58 0.115 0.115 0.065 10 F2C030
+    cyl 0.14 0.882 0.58 0.09 0.09 0.065 10 2A8A4A
+    cyl 0.14 0.952 0.58 0.065 0.065 0.065 10 2A5AC8
+    spire -0.14 1.18 -0.6 0.09 0.14 8 E8307A
+    spire -0.14 1.18 -0.3 0.09 0.14 8 F2C030
+    spire -0.14 1.18 0 0.09 0.14 8 2A9AC8
+    spire -0.14 1.18 0.3 0.09 0.14 8 C8302A
+    spire -0.14 1.18 0.6 0.09 0.14 8 8A3AA8
+    tube -0.36 0 0.5 -0.36 2.25 0.5 0.03 4 6A5A4A
+    spire -0.36 2.15 0.5 0.8 0.42 8 2A8A4A
+    cyl -0.36 2.09 0.5 0.792 0.792 0.07 8 F2C030
+
+shape DT_CHENNAI_COFFEE_STAND
+    home place:CHENNAI | 0.119 0.8 1.7 | town
+    # A filter coffee stand: a steel counter, the tall brass-banded filter, and on the roof a great tumbler in its wide saucer, the city's cup.
+    box 0 0.52 0 0.36 0.52 0.66 8A5A30
+    box 0 1.05 0 0.4 0.015 0.7 C4C8CC shiny
+    cyl 0 1.065 -0.34 0.15 0.15 0.42 10 C4C8CC shiny
+    cyl 0 1.485 -0.34 0.16 0.16 0.06 10 C8982E shiny
+    dome 0 1.545 -0.34 0.15 0.09 C4C8CC
+    cyl 0.18 1.065 0 0.09 0.1 0.035 8 D0D4D8 shiny
+    cyl 0.18 1.1 0 0.045 0.06 0.11 8 D0D4D8 shiny
+    cyl 0.18 1.065 0.22 0.09 0.1 0.035 8 D0D4D8 shiny
+    cyl 0.18 1.1 0.22 0.045 0.06 0.11 8 D0D4D8 shiny
+    cyl 0.18 1.065 0.44 0.09 0.1 0.035 8 D0D4D8 shiny
+    cyl 0.18 1.1 0.44 0.045 0.06 0.11 8 D0D4D8 shiny
+    tube -0.36 0 -0.66 -0.36 2.1 -0.66 0.03 4 5A4632
+    tube -0.36 0 0.66 -0.36 2.1 0.66 0.03 4 5A4632
+    tube 0.36 0 -0.66 0.36 2.1 -0.66 0.03 4 5A4632
+    tube 0.36 0 0.66 0.36 2.1 0.66 0.03 4 5A4632
+    box 0 2.15 0 0.5 0.05 0.8 5A2A1E
+    cyl 0.05 2.2 0 0.36 0.42 0.11 12 D0D4D8 shiny
+    cyl 0.05 2.31 0 0.2 0.26 0.5 12 E0E4E8 shiny
+    cyl 0.05 2.81 0 0.255 0.255 0.04 12 7A4A2A
+    box 0.365 0.72 0 0.006 0.15 0.56 F2E8D0
+    text 0.376 0.72 0 0.17 5A2A1E COFFEE
+
+shape DT_AHMEDABAD_CHABUTRO
+    home place:AHMEDABAD | 0.113 0.8 1.7 | town
+    # A bird feeding tower of the old quarters: a carved stone and painted wood post carrying a little eight-sided house with arched openings, pigeons on its ledge.
+    cyl 0 0 0 0.42 0.38 0.35 8 B8A080
+    cyl 0 0.35 0 0.16 0.11 1.9 8 2A7A8A
+    cyl 0 0.9 0 0.18 0.18 0.08 8 C8402A
+    cyl 0 1.6 0 0.16 0.16 0.08 8 F2C030
+    cyl 0 2.25 0 0.14 0.55 0.24 8 C8402A
+    cyl 0 2.49 0 0.6 0.6 0.06 8 E8DCC0
+    ring 8 0.38
+    tube 0 2.55 0 0 2.98 0 0.035 4 2A7A8A
+    cyl 0 2.55 0 0.2 0.2 0.42 8 6A4A34
+    cyl 0 2.97 0 0.55 0.55 0.07 8 E8DCC0
+    spire 0 3.04 0 0.5 0.4 8 C8402A
+    spire 0 3.4 0 0.07 0.25 6 F2C030 shiny
+    animal pigeon 0.5 2.55 -0.18 0 stand scale 1.1
+    animal pigeon 0.46 2.55 0.25 0 stand scale 1.1
+
+shape DT_PUNE_PATI_BOARD
+    home place:PUNE | 0.128 0.8 1.7 | town
+    # One of the city's dry painted notice boards on two posts: a black board lettered in white, a little potted plant at its foot.
+    tube 0 0 -0.72 0 1.95 -0.72 0.035 5 3A3A3E
+    tube 0 0 0.72 0 1.95 0.72 0.035 5 3A3A3E
+    box 0 1.55 0 0.03 0.42 0.85 14161A
+    box 0 1.99 0 0.05 0.025 0.9 F2C030
+    text 0.035 1.8 0 0.14 F4F2EA NO PARKING HERE
+    text 0.035 1.55 0 0.14 F4F2EA NOT FOR 2 MINUTES
+    text 0.035 1.3 0 0.14 F2C030 YES - YOU TOO
+    cyl 0.18 0 0.45 0.11 0.15 0.26 8 B86A40
+    blob 0.18 0.4 0.45 0.17 0.17 0.17 3A7A3A 0.4
+
+shape DT_LUCKNOW_CHIKAN_RACK
+    home place:LUCKNOW | 0.126 0.8 1.7 | town
+    # A rail of white and pale embroidered kurtas of the city's needlework, stirring at the shopfront, folded ones on a cloth below.
+    tube 0.02 0 -0.95 0.02 1.98 -0.95 0.03 4 5A5A5E
+    tube 0.02 0 0.95 0.02 1.98 0.95 0.03 4 5A5A5E
+    tube 0.02 1.96 -0.95 0.02 1.96 0.95 0.025 4 5A5A5E
+    tube 0.02 1.95 -0.68 0.06 1.82 -0.68 0.008 3 5A5A5E
+    tbox 0.06 0.92 -0.68 0.035 0.17 0.06 1.8 -0.68 0.03 0.12 F8F8F4
+    tube 0.06 1.76 -0.79 0.06 1.34 -0.87 0.033 4 F8F8F4
+    tube 0.06 1.76 -0.57 0.06 1.34 -0.49 0.033 4 F8F8F4
+    box 0.096 1.56 -0.68 0.005 0.16 0.022 A8B8C8
+    box 0.098 1 -0.68 0.005 0.03 0.14 A8B8C8
+    tube 0.02 1.95 -0.34 0.02 1.82 -0.34 0.008 3 5A5A5E
+    tbox 0.02 0.92 -0.34 0.035 0.17 0.02 1.8 -0.34 0.03 0.12 D8E8F4
+    tube 0.02 1.76 -0.45 0.02 1.34 -0.53 0.033 4 D8E8F4
+    tube 0.02 1.76 -0.23 0.02 1.34 -0.15 0.033 4 D8E8F4
+    box 0.056 1.56 -0.34 0.005 0.16 0.022 A8B8C8
+    box 0.058 1 -0.34 0.005 0.03 0.14 A8B8C8
+    tube 0.02 1.95 0 0.06 1.82 0 0.008 3 5A5A5E
+    tbox 0.06 0.92 0 0.035 0.17 0.06 1.8 0 0.03 0.12 F8F8F4
+    tube 0.06 1.76 -0.11 0.06 1.34 -0.19 0.033 4 F8F8F4
+    tube 0.06 1.76 0.11 0.06 1.34 0.19 0.033 4 F8F8F4
+    box 0.096 1.56 0 0.005 0.16 0.022 A8B8C8
+    box 0.098 1 0 0.005 0.03 0.14 A8B8C8
+    tube 0.02 1.95 0.34 0.02 1.82 0.34 0.008 3 5A5A5E
+    tbox 0.02 0.92 0.34 0.035 0.17 0.02 1.8 0.34 0.03 0.12 F8E0E4
+    tube 0.02 1.76 0.23 0.02 1.34 0.15 0.033 4 F8E0E4
+    tube 0.02 1.76 0.45 0.02 1.34 0.53 0.033 4 F8E0E4
+    box 0.056 1.56 0.34 0.005 0.16 0.022 A8B8C8
+    box 0.058 1 0.34 0.005 0.03 0.14 A8B8C8
+    tube 0.02 1.95 0.68 0.06 1.82 0.68 0.008 3 5A5A5E
+    tbox 0.06 0.92 0.68 0.035 0.17 0.06 1.8 0.68 0.03 0.12 E4F0DC
+    tube 0.06 1.76 0.57 0.06 1.34 0.49 0.033 4 E4F0DC
+    tube 0.06 1.76 0.79 0.06 1.34 0.87 0.033 4 E4F0DC
+    box 0.096 1.56 0.68 0.005 0.16 0.022 A8B8C8
+    box 0.098 1 0.68 0.005 0.03 0.14 A8B8C8
+    box 0.3 0.45 0 0.18 0.035 0.75 8A2A4A
+    tube 0.17 0 -0.7 0.17 0.45 -0.7 0.025 3 4A3A2A
+    tube 0.17 0 0.7 0.17 0.45 0.7 0.025 3 4A3A2A
+    tube 0.43 0 -0.7 0.43 0.45 -0.7 0.025 3 4A3A2A
+    tube 0.43 0 0.7 0.43 0.45 0.7 0.025 3 4A3A2A
+    repeat 4 0 0 0.36
+    box 0.3 0.52 -0.54 0.14 0.035 0.13 F4F4EE
+    box 0.02 2.18 0 0.025 0.14 0.7 2A6A5A
+    text 0.05 2.18 0 0.17 F4F2EA CHIKAN
+
+shape DT_MALE_JOALI_SEATS
+    home place:MALE | 0.023 0.8 1.7 | town
+    # The islands' seats of netted rope slung in a tube frame: three in a row under a small almond tree's shade.
+    tube 0.3 0 -1.21 0.3 0.45 -1.21 0.025 4 2A8A8A
+    tube 0.3 0 -0.49 0.3 0.45 -0.49 0.025 4 2A8A8A
+    tube -0.2 0 -1.21 -0.34 1.05 -1.21 0.025 4 2A8A8A
+    tube -0.2 0 -0.49 -0.34 1.05 -0.49 0.025 4 2A8A8A
+    tube 0.3 0.45 -1.21 0.3 0.45 -0.49 0.025 4 2A8A8A
+    tube -0.34 1.05 -1.21 -0.34 1.05 -0.49 0.025 4 2A8A8A
+    tube 0.3 0.45 -1.21 -0.24 0.42 -1.21 0.025 4 2A8A8A
+    tube 0.3 0.45 -0.49 -0.24 0.42 -0.49 0.025 4 2A8A8A
+    quad 0.29 0.44 -1.19 0.29 0.44 -0.51 -0.02 0.3 -0.51 -0.02 0.3 -1.19 D8D4C0
+    quad -0.02 0.3 -1.19 -0.02 0.3 -0.51 -0.24 0.42 -0.51 -0.24 0.42 -1.19 D8D4C0
+    quad -0.24 0.45 -1.19 -0.24 0.45 -0.51 -0.33 1.02 -0.51 -0.33 1.02 -1.19 D8D4C0
+    tube -0.24 0.45 -1.09 -0.33 1.02 -1.09 0.008 3 7A7864
+    tube -0.24 0.45 -0.97 -0.33 1.02 -0.97 0.008 3 7A7864
+    tube -0.24 0.45 -0.85 -0.33 1.02 -0.85 0.008 3 7A7864
+    tube -0.24 0.45 -0.73 -0.33 1.02 -0.73 0.008 3 7A7864
+    tube -0.24 0.45 -0.61 -0.33 1.02 -0.61 0.008 3 7A7864
+    tube 0.3 0 -0.36 0.3 0.45 -0.36 0.025 4 2A8A8A
+    tube 0.3 0 0.36 0.3 0.45 0.36 0.025 4 2A8A8A
+    tube -0.2 0 -0.36 -0.34 1.05 -0.36 0.025 4 2A8A8A
+    tube -0.2 0 0.36 -0.34 1.05 0.36 0.025 4 2A8A8A
+    tube 0.3 0.45 -0.36 0.3 0.45 0.36 0.025 4 2A8A8A
+    tube -0.34 1.05 -0.36 -0.34 1.05 0.36 0.025 4 2A8A8A
+    tube 0.3 0.45 -0.36 -0.24 0.42 -0.36 0.025 4 2A8A8A
+    tube 0.3 0.45 0.36 -0.24 0.42 0.36 0.025 4 2A8A8A
+    quad 0.29 0.44 -0.34 0.29 0.44 0.34 -0.02 0.3 0.34 -0.02 0.3 -0.34 D8D4C0
+    quad -0.02 0.3 -0.34 -0.02 0.3 0.34 -0.24 0.42 0.34 -0.24 0.42 -0.34 D8D4C0
+    quad -0.24 0.45 -0.34 -0.24 0.45 0.34 -0.33 1.02 0.34 -0.33 1.02 -0.34 D8D4C0
+    tube -0.24 0.45 -0.24 -0.33 1.02 -0.24 0.008 3 7A7864
+    tube -0.24 0.45 -0.12 -0.33 1.02 -0.12 0.008 3 7A7864
+    tube -0.24 0.45 0 -0.33 1.02 0 0.008 3 7A7864
+    tube -0.24 0.45 0.12 -0.33 1.02 0.12 0.008 3 7A7864
+    tube -0.24 0.45 0.24 -0.33 1.02 0.24 0.008 3 7A7864
+    tube 0.3 0 0.49 0.3 0.45 0.49 0.025 4 2A8A8A
+    tube 0.3 0 1.21 0.3 0.45 1.21 0.025 4 2A8A8A
+    tube -0.2 0 0.49 -0.34 1.05 0.49 0.025 4 2A8A8A
+    tube -0.2 0 1.21 -0.34 1.05 1.21 0.025 4 2A8A8A
+    tube 0.3 0.45 0.49 0.3 0.45 1.21 0.025 4 2A8A8A
+    tube -0.34 1.05 0.49 -0.34 1.05 1.21 0.025 4 2A8A8A
+    tube 0.3 0.45 0.49 -0.24 0.42 0.49 0.025 4 2A8A8A
+    tube 0.3 0.45 1.21 -0.24 0.42 1.21 0.025 4 2A8A8A
+    quad 0.29 0.44 0.51 0.29 0.44 1.19 -0.02 0.3 1.19 -0.02 0.3 0.51 D8D4C0
+    quad -0.02 0.3 0.51 -0.02 0.3 1.19 -0.24 0.42 1.19 -0.24 0.42 0.51 D8D4C0
+    quad -0.24 0.45 0.51 -0.24 0.45 1.19 -0.33 1.02 1.19 -0.33 1.02 0.51 D8D4C0
+    tube -0.24 0.45 0.61 -0.33 1.02 0.61 0.008 3 7A7864
+    tube -0.24 0.45 0.73 -0.33 1.02 0.73 0.008 3 7A7864
+    tube -0.24 0.45 0.85 -0.33 1.02 0.85 0.008 3 7A7864
+    tube -0.24 0.45 0.97 -0.33 1.02 0.97 0.008 3 7A7864
+    tube -0.24 0.45 1.09 -0.33 1.02 1.09 0.008 3 7A7864
+
+shape DT_KATHMANDU_VALLEY_HITI_SPOUT
+    home place:KATHMANDU_VALLEY | 0.098 0.8 1.7 | town
+    # A carved stone water spout of the old cities: a sunk brick wall with a niche, the makara-headed spout pouring into a stone basin, brass pitchers waiting.
+    box -0.34 0.75 0 0.14 0.75 0.9 A85A3A
+    box -0.34 1.54 0 0.19 0.04 0.96 8A8478
+    box -0.19 1 0 0.02 0.34 0.34 7A746A
+    box -0.165 0.98 0 0.012 0.25 0.23 4A463E
+    tbox -0.15 1.3 0 0.04 0.3 -0.18 1.52 0 0.02 0.04 9A9488
+    tube -0.2 0.82 0 0.12 0.72 0 0.09 6 8A8478
+    tube 0.12 0.72 0 0.22 0.78 0 0.05 5 8A8478
+    tube 0.2 0.74 0 0.24 0.16 0 0.025 5 BCE0EC
+    box 0.15 0.06 0 0.3 0.06 0.55 8A8478
+    box 0.15 0.125 0 0.24 0.008 0.48 6AA8C0
+    box 0.48 0.1 0 0.04 0.1 0.62 9A9488
+    cyl 0.1 0.12 -0.72 0.1 0.17 0.14 10 C8922E shiny
+    cyl 0.1 0.26 -0.72 0.17 0.07 0.13 10 C8922E shiny
+    cyl 0.1 0.39 -0.72 0.06 0.1 0.09 8 D8A838 shiny
+    cyl 0.1 0.12 0.7 0.1 0.17 0.14 10 C8922E shiny
+    cyl 0.1 0.26 0.7 0.17 0.07 0.13 10 C8922E shiny
+    cyl 0.1 0.39 0.7 0.06 0.1 0.09 8 D8A838 shiny
+
+shape DT_ISLAMABAD_SECTOR_SIGN
+    home place:ISLAMABAD | 0.091 0.8 1.7 | town
+    # The capital's street signs: a green board on two posts naming the sector and its street, a clipped hedge and a bed of roses at its foot.
+    tube 0 0 -0.6 0 2.05 -0.6 0.045 6 B8BCC0
+    tube 0 0 0.6 0 2.05 0.6 0.045 6 B8BCC0
+    box 0 1.8 0 0.035 0.36 0.78 F4F4F0
+    box 0.005 1.8 0 0.035 0.33 0.75 0E6A3A
+    text 0.045 1.92 0 0.26 F4F4F0 F-7/2
+    text 0.045 1.63 0 0.13 F4F4F0 STREET 19
+    box 0 0.22 0 0.22 0.22 0.8 3A6A30
+    blob 0.14 0.48 -0.55 0.08 0.07 0.08 D8304A 0.3 leafy
+    blob 0.14 0.48 -0.18 0.08 0.07 0.08 F2A0B0 0.3 leafy
+    blob 0.14 0.48 0.18 0.08 0.07 0.08 D8304A 0.3 leafy
+    blob 0.14 0.48 0.55 0.08 0.07 0.08 F2F0E8 0.3 leafy
+
+shape DT_LAHORE_KHUSSA_STAND
+    home place:LAHORE | 0.091 0.8 1.7 | town
+    # A shoe seller's stepped stand of embroidered khussa slippers with their curled toes, pair by pair in every colour.
+    box -0.18 0.42 0 0.11 0.42 0.82 6A4A2A
+    box 0.04 0.3 0 0.11 0.3 0.82 6A4A2A
+    box 0.26 0.36 0 0.11 0.14 0.82 6A4A2A
+    tbox 0.26 0.5 -0.67 0.1 0.06 0.26 0.58 -0.67 0.06 0.04 C8202A
+    tube 0.34 0.53 -0.67 0.41 0.63 -0.67 0.018 3 C8202A
+    tbox 0.26 0.5 -0.4 0.1 0.06 0.26 0.58 -0.4 0.06 0.04 D8A030
+    tube 0.34 0.53 -0.4 0.41 0.63 -0.4 0.018 3 D8A030
+    tbox 0.26 0.5 -0.13 0.1 0.06 0.26 0.58 -0.13 0.06 0.04 2A7A5A
+    tube 0.34 0.53 -0.13 0.41 0.63 -0.13 0.018 3 2A7A5A
+    tbox 0.26 0.5 0.14 0.1 0.06 0.26 0.58 0.14 0.06 0.04 8A2A6A
+    tube 0.34 0.53 0.14 0.41 0.63 0.14 0.018 3 8A2A6A
+    tbox 0.26 0.5 0.41 0.1 0.06 0.26 0.58 0.41 0.06 0.04 1E5A9A
+    tube 0.34 0.53 0.41 0.41 0.63 0.41 0.018 3 1E5A9A
+    tbox 0.26 0.5 0.68 0.1 0.06 0.26 0.58 0.68 0.06 0.04 B8581E
+    tube 0.34 0.53 0.68 0.41 0.63 0.68 0.018 3 B8581E
+    box 0.04 0.6 0 0.11 0.02 0.82 6A4A2A
+    tbox 0.04 0.74 -0.67 0.1 0.06 0.04 0.82 -0.67 0.06 0.04 2A7A5A
+    tube 0.12 0.77 -0.67 0.19 0.87 -0.67 0.018 3 2A7A5A
+    tbox 0.04 0.74 -0.4 0.1 0.06 0.04 0.82 -0.4 0.06 0.04 8A2A6A
+    tube 0.12 0.77 -0.4 0.19 0.87 -0.4 0.018 3 8A2A6A
+    tbox 0.04 0.74 -0.13 0.1 0.06 0.04 0.82 -0.13 0.06 0.04 1E5A9A
+    tube 0.12 0.77 -0.13 0.19 0.87 -0.13 0.018 3 1E5A9A
+    tbox 0.04 0.74 0.14 0.1 0.06 0.04 0.82 0.14 0.06 0.04 B8581E
+    tube 0.12 0.77 0.14 0.19 0.87 0.14 0.018 3 B8581E
+    tbox 0.04 0.74 0.41 0.1 0.06 0.04 0.82 0.41 0.06 0.04 C8202A
+    tube 0.12 0.77 0.41 0.19 0.87 0.41 0.018 3 C8202A
+    tbox 0.04 0.74 0.68 0.1 0.06 0.04 0.82 0.68 0.06 0.04 D8A030
+    tube 0.12 0.77 0.68 0.19 0.87 0.68 0.018 3 D8A030
+    box -0.18 0.84 0 0.11 0.02 0.82 6A4A2A
+    tbox -0.18 0.98 -0.67 0.1 0.06 -0.18 1.06 -0.67 0.06 0.04 1E5A9A
+    tube -0.1 1.01 -0.67 -0.03 1.11 -0.67 0.018 3 1E5A9A
+    tbox -0.18 0.98 -0.4 0.1 0.06 -0.18 1.06 -0.4 0.06 0.04 B8581E
+    tube -0.1 1.01 -0.4 -0.03 1.11 -0.4 0.018 3 B8581E
+    tbox -0.18 0.98 -0.13 0.1 0.06 -0.18 1.06 -0.13 0.06 0.04 C8202A
+    tube -0.1 1.01 -0.13 -0.03 1.11 -0.13 0.018 3 C8202A
+    tbox -0.18 0.98 0.14 0.1 0.06 -0.18 1.06 0.14 0.06 0.04 D8A030
+    tube -0.1 1.01 0.14 -0.03 1.11 0.14 0.018 3 D8A030
+    tbox -0.18 0.98 0.41 0.1 0.06 -0.18 1.06 0.41 0.06 0.04 2A7A5A
+    tube -0.1 1.01 0.41 -0.03 1.11 0.41 0.018 3 2A7A5A
+    tbox -0.18 0.98 0.68 0.1 0.06 -0.18 1.06 0.68 0.06 0.04 8A2A6A
+    tube -0.1 1.01 0.68 -0.03 1.11 0.68 0.018 3 8A2A6A
+    box -0.34 1.1 0 0.025 1.1 0.86 2A4A8A
+    box -0.31 1.95 0 0.012 0.18 0.62 F2C030
+    text -0.29 1.95 0 0.2 8A1E1E KHUSSA
+
+shape DT_KARACHI_BUN_KEBAB_CART
+    home place:KARACHI | 0.091 0.8 1.7 | town
+    # A bun kebab cart: the broad black griddle with patties sizzling, buns stacked, eggs, a bright painted board over it.
+    box 0 0.75 0 0.42 0.22 0.75 1E7A4A
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 E8307A
+    box 0.426 0.58 0 0.006 0.04 0.75 E8307A
+    box 0 0.99 -0.2 0.36 0.025 0.42 26262A
+    cyl 0.18 1.015 -0.45 0.075 0.075 0.04 8 8A4A1E
+    cyl 0.18 1.015 -0.2 0.075 0.075 0.04 8 8A4A1E
+    cyl 0.18 1.015 0.05 0.075 0.075 0.04 8 8A4A1E
+    cyl -0.08 1.015 -0.35 0.075 0.075 0.04 8 8A4A1E
+    cyl -0.08 1.015 -0.08 0.075 0.075 0.04 8 8A4A1E
+    cyl 0.12 0.97 0.38 0.09 0.07 0.065 8 D8A050
+    cyl 0.12 1.04 0.38 0.09 0.07 0.065 8 D8A050
+    cyl 0.12 1.11 0.38 0.09 0.07 0.065 8 D8A050
+    cyl 0.12 0.97 0.58 0.09 0.07 0.065 8 D8A050
+    cyl 0.12 1.04 0.58 0.09 0.07 0.065 8 D8A050
+    cyl 0.12 1.11 0.58 0.09 0.07 0.065 8 D8A050
+    tube -0.4 0 -0.72 -0.4 2 -0.72 0.03 4 5A4632
+    tube -0.4 0 0.72 -0.4 2 0.72 0.03 4 5A4632
+    tube 0.4 0 -0.72 0.4 2 -0.72 0.03 4 5A4632
+    tube 0.4 0 0.72 0.4 2 0.72 0.03 4 5A4632
+    box 0 2.05 0 0.54 0.05 0.86 E8307A
+    box 0.545 1.93 -0.645 0.008 0.11 0.107 2AB0C0
+    box 0.545 1.93 -0.215 0.008 0.11 0.107 2AB0C0
+    box 0.545 1.93 0.215 0.008 0.11 0.107 2AB0C0
+    box 0.545 1.93 0.645 0.008 0.11 0.107 2AB0C0
+    box 0.57 2.28 0 0.02 0.17 0.74 F2C030
+    text 0.595 2.28 0 0.2 1E3A8A BUN KEBAB
+
+shape DT_PESHAWAR_QAHWA_SAMOVAR
+    home place:PESHAWAR | 0.091 0.8 1.7 | town
+    # The green tea corner of the storytellers' bazaar: a great brass samovar with its chimney and tap, little painted pots and handleless cups on a red cloth.
+    box 0 0.72 0 0.36 0.035 0.7 B8302A
+    tube -0.31 0 -0.65 -0.31 0.72 -0.65 0.025 3 4A3A2A
+    tube -0.31 0 0.65 -0.31 0.72 0.65 0.025 3 4A3A2A
+    tube 0.31 0 -0.65 0.31 0.72 -0.65 0.025 3 4A3A2A
+    tube 0.31 0 0.65 0.31 0.72 0.65 0.025 3 4A3A2A
+    box 0.366 0.58 0 0.006 0.14 0.7 B8302A
+    repeat 6 0 0 0.26
+    box 0.376 0.5 -0.65 0.006 0.05 0.05 F2C030
+    cyl 0 0.755 -0.3 0.2 0.14 0.12 10 A87828 shiny
+    cyl 0 0.875 -0.3 0.24 0.3 0.55 12 D8A838 shiny
+    cyl 0 1.425 -0.3 0.3 0.14 0.15 12 C89830 shiny
+    cyl 0 1.575 -0.3 0.07 0.09 0.42 8 A87828 shiny
+    halo 0 1.15 -0.3 0.29 0.02 12 A87828
+    tube 0.22 1 -0.3 0.38 0.96 -0.3 0.028 4 A87828 shiny
+    cyl 0.05 0.755 0.14 0.08 0.12 0.09 8 2A6AA8
+    cyl 0.05 0.845 0.14 0.12 0.04 0.09 8 2A6AA8
+    tube 0.05 0.83 0.22 0.05 0.93 0.34 0.016 3 2A6AA8
+    cyl 0.05 0.755 0.45 0.08 0.12 0.09 8 2A8A5A
+    cyl 0.05 0.845 0.45 0.12 0.04 0.09 8 2A8A5A
+    tube 0.05 0.83 0.53 0.05 0.93 0.65 0.016 3 2A8A5A
+    repeat 5 0 0 0.13
+    cyl 0.24 0.755 0.03 0.03 0.045 0.06 6 F4F4F0
+
+shape DT_COLOMBO_KING_COCONUT_CART
+    home place:COLOMBO | 0.062 0.8 1.7 | town
+    # A handcart piled with orange king coconuts, one cut open with its straw, the knife block at the end.
+    box 0 0.72 0 0.42 0.18 0.8 2A6A8A
+    wheel 0.46 0.36 -0.4 0.36 3A3430
+    wheel -0.46 0.36 -0.4 0.36 3A3430
+    box 0 0.27 0.56 0.04 0.27 0.04 3A3430
+    tube 0.25 0.72 0.8 0.25 0.92 1.15 0.022 3 3A3430
+    tube -0.25 0.72 0.8 -0.25 0.92 1.15 0.022 3 3A3430
+    box 0.426 0.85 0 0.006 0.04 0.8 F2C030
+    box 0.426 0.59 0 0.006 0.04 0.8 F2C030
+    blob 0.16 1.03 -0.48 0.12 0.135 0.12 E8A82A 0.05 plain
+    blob 0.16 1.03 -0.24 0.12 0.135 0.12 F2921E 0.05 plain
+    blob 0.16 1.03 0 0.12 0.135 0.12 F2921E 0.05 plain
+    blob 0.16 1.03 0.24 0.12 0.135 0.12 E8A82A 0.05 plain
+    blob 0.16 1.03 0.48 0.12 0.135 0.12 F2921E 0.05 plain
+    blob 0.06 1.22 -0.36 0.12 0.135 0.12 F2921E 0.05 plain
+    blob 0.06 1.22 -0.12 0.12 0.135 0.12 F2921E 0.05 plain
+    blob 0.06 1.22 0.12 0.12 0.135 0.12 E8A82A 0.05 plain
+    blob 0.06 1.22 0.36 0.12 0.135 0.12 F2921E 0.05 plain
+    blob -0.04 1.41 -0.24 0.12 0.135 0.12 F2921E 0.05 plain
+    blob -0.04 1.41 0 0.12 0.135 0.12 E8A82A 0.05 plain
+    blob -0.04 1.41 0.24 0.12 0.135 0.12 F2921E 0.05 plain
+    blob -0.1 1.6 -0.12 0.12 0.135 0.12 E8A82A 0.05 plain
+    blob -0.1 1.6 0.12 0.12 0.135 0.12 F2921E 0.05 plain
+    blob 0.22 1.05 0.72 0.11 0.12 0.11 F2921E 0.05 plain
+    cyl 0.22 1.16 0.72 0.06 0.06 0.015 8 F4F0E0
+    tube 0.22 1.16 0.72 0.3 1.38 0.72 0.008 3 D8304A
+
+shape DT_BRUNEI_RIVER_BOAT
+    home place:BRUNEI | 0.028 0.8 1.7 | town
+    # A river water taxi of the stilt village pulled up for paint: a slim long boat with a sharp bow, bright bands down its side, an outboard at the stern.
+    box 0 0.16 -0.8 0.28 0.16 0.07 6A6A6E
+    box 0 0.16 0.8 0.28 0.16 0.07 6A6A6E
+    hull 0 0.32 -1.6 0.22 1.3 0 0.72 0 0.42 1.7 F4F4F0
+    box 0.425 0.6 -0.15 0.006 0.055 1.25 D8302A
+    box 0.425 0.49 -0.15 0.006 0.04 1.2 1E6AC8
+    box -0.425 0.6 -0.15 0.006 0.055 1.25 D8302A
+    box 0 0.735 -0.3 0.38 0.015 1.15 2AA0B0
+    repeat 4 0 0 0.45
+    box 0 0.82 -1.05 0.34 0.025 0.09 C8884A
+    box 0 0.86 -1.68 0.13 0.18 0.13 26262A
+    tube 0 0.7 -1.72 0 0.15 -1.82 0.035 4 8A8E92
+
+shape DT_PHNOM_PENH_CANE_PRESS_CART
+    home place:PHNOM_PENH | 0.083 0.8 1.7 | town
+    # A sugar cane juice cart: a bundle of green canes standing at one end, the red roller press with its big flywheel, cups of juice.
+    box 0 0.75 0 0.42 0.22 0.75 1E5AA0
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 F4F4F0
+    box 0.426 0.58 0 0.006 0.04 0.75 F4F4F0
+    tube -0.3 0.97 -0.6 -0.32 2.1 -0.64 0.025 4 A8B848
+    tube -0.3 0.97 -0.51 -0.32 2.15 -0.55 0.025 4 8AA83A
+    tube -0.3 0.97 -0.42 -0.32 2.2 -0.46 0.025 4 8AA83A
+    tube -0.3 0.97 -0.33 -0.32 2.1 -0.37 0.025 4 A8B848
+    tube -0.22 0.97 -0.6 -0.24 2.15 -0.64 0.025 4 8AA83A
+    tube -0.22 0.97 -0.51 -0.24 2.2 -0.55 0.025 4 8AA83A
+    tube -0.22 0.97 -0.42 -0.24 2.1 -0.46 0.025 4 A8B848
+    tube -0.22 0.97 -0.33 -0.24 2.15 -0.37 0.025 4 8AA83A
+    box 0 1.17 0.05 0.2 0.2 0.22 C8302A
+    cyl 0 1.37 0.05 0.07 0.07 0.1 8 8A8E92
+    hoop 0.25 1.2 0.3 0.26 0.04 10 D8D8DA
+    tube 0.24 0.96 0.3 0.24 1.44 0.3 0.018 3 D8D8DA
+    tube 0.24 1.2 0.06 0.24 1.2 0.54 0.018 3 D8D8DA
+    repeat 3 0 0 0.14
+    cyl 0.2 0.97 0.42 0.04 0.055 0.14 8 C8D860
+    tube -0.3 0 0.45 -0.3 2.35 0.45 0.03 4 6A5A4A
+    spire -0.3 2.25 0.45 0.82 0.42 8 D8302A
+    cyl -0.3 2.19 0.45 0.812 0.812 0.07 8 F2EEE4
+
+shape DT_DILI_CARRYING_POLE
+    home place:DILI | 0.012 0.8 1.7 1.15 1.15 | town
+    # A street seller's carrying pole set down on two forked sticks, bunches of greens and bananas hanging from both ends.
+    tube 0 0 -0.18 0 1.32 -0.18 0.035 5 6A4A2A
+    tube 0 1.28 -0.18 0 1.46 -0.26 0.025 4 6A4A2A
+    tube 0 1.28 -0.18 0 1.46 -0.1 0.025 4 6A4A2A
+    tube 0 0 0.18 0 1.32 0.18 0.035 5 6A4A2A
+    tube 0 1.28 0.18 0 1.46 0.1 0.025 4 6A4A2A
+    tube 0 1.28 0.18 0 1.46 0.26 0.025 4 6A4A2A
+    tube 0 1.4 -0.95 0 1.4 0.95 0.028 5 A8803A
+    tube 0 1.38 -0.78 0 1.12 -0.78 0.008 3 8A7A4A
+    blob 0 0.9 -0.78 0.15 0.26 0.15 4A8A2A 0.55 plain
+    blob 0.02 0.66 -0.78 0.1 0.15 0.1 4A8A2A 0.55 plain
+    tube 0 1.38 -0.42 0 1.12 -0.42 0.008 3 8A7A4A
+    blob 0 0.9 -0.42 0.15 0.26 0.15 D8B030 0.55 plain
+    blob 0.02 0.66 -0.42 0.1 0.15 0.1 D8B030 0.55 plain
+    tube 0 1.38 0.42 0 1.12 0.42 0.008 3 8A7A4A
+    blob 0 0.9 0.42 0.15 0.26 0.15 D8B030 0.55 plain
+    blob 0.02 0.66 0.42 0.1 0.15 0.1 D8B030 0.55 plain
+    tube 0 1.38 0.78 0 1.12 0.78 0.008 3 8A7A4A
+    blob 0 0.9 0.78 0.15 0.26 0.15 4A8A2A 0.55 plain
+    blob 0.02 0.66 0.78 0.1 0.15 0.1 4A8A2A 0.55 plain
+    box 0.2 0.2 0 0.18 0.02 0.28 8A6A44
+    blob 0.2 0.3 -0.16 0.09 0.09 0.09 E8781E 0.05 plain
+    blob 0.2 0.3 0.02 0.09 0.09 0.09 E8781E 0.05 plain
+    blob 0.2 0.3 0.2 0.09 0.09 0.09 E8781E 0.05 plain
+
+shape DT_JAKARTA_ONDEL_ONDEL
+    home place:JAKARTA | 0.07 0.8 1.7 | town
+    # The city's two giant festival puppets standing by the door: the red-faced one and the white-faced one in bright gowns, crowned with sprays of paper flowers.
+    tbox 0 0 -0.45 0.36 0.36 0 1.15 -0.45 0.2 0.22 2A5A3A
+    box 0 1.35 -0.45 0.19 0.2 0.23 2A5A3A
+    box 0.195 1.33 -0.45 0.008 0.19 0.06 F2C030
+    tube 0 1.5 -0.68 0.05 0.85 -0.81 0.05 4 2A5A3A
+    tube 0 1.5 -0.22 0.05 0.85 -0.09 0.05 4 2A5A3A
+    cyl 0 1.55 -0.45 0.17 0.21 0.36 12 C8302A
+    dome 0 1.91 -0.45 0.21 0.08 1E1E1E
+    box 0.2 1.77 -0.525 0.006 0.03 0.035 1E1E1E
+    box 0.2 1.77 -0.375 0.006 0.03 0.035 1E1E1E
+    box 0.205 1.64 -0.45 0.006 0.022 0.075 F4F4F0
+    tube 0 1.95 -0.549 0 2.252 -0.78 0.012 3 F4F4F0
+    blob 0 2.252 -0.78 0.06 0.06 0.06 F2C030 0.4 plain
+    tube 0 1.95 -0.516 0 2.318 -0.67 0.012 3 F4F4F0
+    blob 0 2.318 -0.67 0.06 0.06 0.06 E8307A 0.4 plain
+    tube 0 1.95 -0.483 0 2.384 -0.56 0.012 3 F4F4F0
+    blob 0 2.384 -0.56 0.06 0.06 0.06 2A9A5A 0.4 plain
+    tube 0 1.95 -0.45 0 2.45 -0.45 0.012 3 F4F4F0
+    blob 0 2.45 -0.45 0.06 0.06 0.06 F4F4F0 0.4 plain
+    tube 0 1.95 -0.417 0 2.384 -0.34 0.012 3 F4F4F0
+    blob 0 2.384 -0.34 0.06 0.06 0.06 2A6AC8 0.4 plain
+    tube 0 1.95 -0.384 0 2.318 -0.23 0.012 3 F4F4F0
+    blob 0 2.318 -0.23 0.06 0.06 0.06 F2801E 0.4 plain
+    tube 0 1.95 -0.351 0 2.252 -0.12 0.012 3 F4F4F0
+    blob 0 2.252 -0.12 0.06 0.06 0.06 D8302A 0.4 plain
+    tbox 0 0 0.45 0.36 0.36 0 1.15 0.45 0.2 0.22 8A2A8A
+    box 0 1.35 0.45 0.19 0.2 0.23 8A2A8A
+    box 0.195 1.33 0.45 0.008 0.19 0.06 E8A01E
+    tube 0 1.5 0.22 0.05 0.85 0.09 0.05 4 8A2A8A
+    tube 0 1.5 0.68 0.05 0.85 0.81 0.05 4 8A2A8A
+    cyl 0 1.55 0.45 0.17 0.21 0.36 12 F4EAD8
+    dome 0 1.91 0.45 0.21 0.08 1E1E1E
+    box 0.2 1.77 0.375 0.006 0.03 0.035 1E1E1E
+    box 0.2 1.77 0.525 0.006 0.03 0.035 1E1E1E
+    box 0.205 1.64 0.45 0.006 0.022 0.075 F4F4F0
+    tube 0 1.95 0.351 0 2.252 0.12 0.012 3 F4F4F0
+    blob 0 2.252 0.12 0.06 0.06 0.06 F2C030 0.4 plain
+    tube 0 1.95 0.384 0 2.318 0.23 0.012 3 F4F4F0
+    blob 0 2.318 0.23 0.06 0.06 0.06 E8307A 0.4 plain
+    tube 0 1.95 0.417 0 2.384 0.34 0.012 3 F4F4F0
+    blob 0 2.384 0.34 0.06 0.06 0.06 2A9A5A 0.4 plain
+    tube 0 1.95 0.45 0 2.45 0.45 0.012 3 F4F4F0
+    blob 0 2.45 0.45 0.06 0.06 0.06 F4F4F0 0.4 plain
+    tube 0 1.95 0.483 0 2.384 0.56 0.012 3 F4F4F0
+    blob 0 2.384 0.56 0.06 0.06 0.06 2A6AC8 0.4 plain
+    tube 0 1.95 0.516 0 2.318 0.67 0.012 3 F4F4F0
+    blob 0 2.318 0.67 0.06 0.06 0.06 F2801E 0.4 plain
+    tube 0 1.95 0.549 0 2.252 0.78 0.012 3 F4F4F0
+    blob 0 2.252 0.78 0.06 0.06 0.06 D8302A 0.4 plain
+
+shape DT_SURABAYA_RUJAK_STALL
+    home place:SURABAYA | 0.066 0.8 1.7 | town
+    # A rujak stall: the great flat stone mortar on the counter, heaps of fruit, greens and crackers behind glass.
+    box 0 0.45 0 0.36 0.45 0.75 2A8A5A
+    box 0 0.915 0 0.4 0.015 0.8 B88A50
+    cyl 0.08 0.93 -0.42 0.24 0.3 0.09 12 4A4A4E
+    cyl 0.08 1.02 -0.42 0.24 0.24 0.012 12 5A3A22
+    tube 0.08 1.04 -0.42 0.24 1.22 -0.3 0.04 6 6A6A6E
+    blob 0.15 1.01 0.05 0.09 0.09 0.09 8AB83A 0.1 plain
+    blob 0.15 1.01 0.24 0.09 0.09 0.09 F2C030 0.1 plain
+    blob 0.15 1.01 0.43 0.09 0.09 0.09 D8402A 0.1 plain
+    blob 0.15 1.15 0.15 0.09 0.09 0.09 E8901E 0.1 plain
+    blob 0.15 1.15 0.34 0.09 0.09 0.09 6A9A2A 0.1 plain
+    box -0.3 1.25 0 0.02 0.32 0.02 C4C8CC
+    box -0.3 1.25 0.7 0.02 0.32 0.02 C4C8CC
+    box -0.2 1.58 0.35 0.13 0.02 0.38 C4C8CC
+    repeat 4 0 0 0.18
+    cyl -0.2 1.6 0.08 0.075 0.075 0.11 8 F2D8A0
+    tube -0.36 0 -0.75 -0.36 2.05 -0.75 0.03 4 5A4632
+    tube -0.36 0 0.75 -0.36 2.05 0.75 0.03 4 5A4632
+    tube 0.36 0 -0.75 0.36 2.05 -0.75 0.03 4 5A4632
+    tube 0.36 0 0.75 0.36 2.05 0.75 0.03 4 5A4632
+    box 0 2.1 0 0.5 0.05 0.89 D8302A
+    box 0.505 1.98 -0.667 0.008 0.11 0.111 F4F4F0
+    box 0.505 1.98 -0.222 0.008 0.11 0.111 F4F4F0
+    box 0.505 1.98 0.223 0.008 0.11 0.111 F4F4F0
+    box 0.505 1.98 0.667 0.008 0.11 0.111 F4F4F0
+    box 0.52 2.28 0 0.02 0.15 0.55 F2C030
+    text 0.545 2.28 0 0.19 1E4A2A RUJAK
+
+shape DT_VIENTIANE_BAGUETTE_CART
+    home place:VIENTIANE | 0.067 0.8 1.7 | town
+    # A baguette cart: crusty loaves standing in a basket, the glass case of fillings, jars of sauce under a yellow parasol.
+    box 0 0.75 0 0.42 0.22 0.75 A8301E
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 F2D880
+    box 0.426 0.58 0 0.006 0.04 0.75 F2D880
+    box 0.08 1.02 -0.28 0.22 0.05 0.36 B89058
+    tube 0.14 1 -0.55 0.14 1.42 -0.51 0.045 6 D89A48
+    spire 0.14 1.42 -0.51 0.045 0.09 6 C8843A
+    tube 0.14 1 -0.42 0.14 1.42 -0.38 0.045 6 D89A48
+    spire 0.14 1.42 -0.38 0.045 0.09 6 C8843A
+    tube 0.14 1 -0.29 0.14 1.42 -0.25 0.045 6 D89A48
+    spire 0.14 1.42 -0.25 0.045 0.09 6 C8843A
+    tube 0.14 1 -0.16 0.14 1.42 -0.12 0.045 6 D89A48
+    spire 0.14 1.42 -0.12 0.045 0.09 6 C8843A
+    tube 0.14 1 -0.03 0.14 1.42 0.01 0.045 6 D89A48
+    spire 0.14 1.42 0.01 0.045 0.09 6 C8843A
+    tube -0.24 1.02 -0.62 0 1.02 -0.1 0.045 6 D8A050
+    tube -0.24 1.11 -0.62 0 1.11 -0.1 0.045 6 D8A050
+    tube -0.24 1.2 -0.62 0 1.2 -0.1 0.045 6 D8A050
+    tube -0.3 0.97 0.14 -0.3 1.4 0.14 0.014 3 D8D8DA
+    tube -0.3 0.97 0.68 -0.3 1.4 0.68 0.014 3 D8D8DA
+    tube 0.3 0.97 0.14 0.3 1.4 0.14 0.014 3 D8D8DA
+    tube 0.3 0.97 0.68 0.3 1.4 0.68 0.014 3 D8D8DA
+    box 0 1.41 0.41 0.34 0.015 0.31 D8D8DA
+    repeat 3 0 0 0.17
+    cyl 0.12 0.97 0.26 0.07 0.07 0.2 8 8AA83A
+    repeat 3 0 0 0.17
+    cyl -0.14 0.97 0.26 0.07 0.07 0.2 8 D8402A
+    tube -0.3 0 -0.1 -0.3 2.3 -0.1 0.03 4 6A5A4A
+    spire -0.3 2.2 -0.1 0.85 0.42 8 F2C030
+    cyl -0.3 2.14 -0.1 0.842 0.842 0.07 8 2A7A4A
+
+shape DT_KUALA_LUMPUR_CENDOL_CART
+    home place:KUALA_LUMPUR | 0.068 0.8 1.7 | town
+    # A shaved-ice cart: a hand-cranked ice shaver over the counter, tubs of green cendol, red beans and palm syrup, a striped parasol.
+    box 0 0.75 0 0.42 0.22 0.75 E8E4D8
+    wheel 0.46 0.36 -0.375 0.36 3A3430
+    wheel -0.46 0.36 -0.375 0.36 3A3430
+    box 0 0.27 0.525 0.04 0.27 0.04 3A3430
+    tube 0.25 0.75 0.75 0.25 0.95 1.1 0.022 3 3A3430
+    tube -0.25 0.75 0.75 -0.25 0.95 1.1 0.022 3 3A3430
+    box 0.426 0.92 0 0.006 0.04 0.75 1E8A5A
+    box 0.426 0.58 0 0.006 0.04 0.75 1E8A5A
+    box 0 1.04 -0.42 0.13 0.08 0.16 2A6AC8
+    tube 0 1.12 -0.5 0 1.48 -0.5 0.03 4 2A6AC8
+    tube 0 1.12 -0.34 0 1.48 -0.34 0.03 4 2A6AC8
+    box 0 1.5 -0.42 0.07 0.04 0.13 2A6AC8
+    box 0 1.27 -0.42 0.07 0.08 0.07 DCEEF4 shiny
+    hoop 0.12 1.52 -0.42 0.14 0.025 8 D8302A
+    cyl 0.14 0.97 -0.08 0.11 0.12 0.13 10 C4C8CC shiny
+    cyl 0.14 1.1 -0.08 0.105 0.105 0.012 10 4AAA3A
+    cyl 0.14 0.97 0.2 0.11 0.12 0.13 10 C4C8CC shiny
+    cyl 0.14 1.1 0.2 0.105 0.105 0.012 10 8A2A24
+    cyl 0.14 0.97 0.48 0.11 0.12 0.13 10 C4C8CC shiny
+    cyl 0.14 1.1 0.48 0.105 0.105 0.012 10 7A4A1E
+    tube -0.28 0 0.2 -0.28 2.35 0.2 0.03 4 6A5A4A
+    spire -0.28 2.25 0.2 0.9 0.42 8 1E8A5A
+    cyl -0.28 2.19 0.2 0.891 0.891 0.07 8 F2C030
+    box 0.43 0.75 0 0.006 0.13 0.46 1E8A5A
+    text 0.44 0.75 0 0.16 F4F4F0 CENDOL
+
+shape DT_GEORGE_TOWN_TRISHAW
+    home place:GEORGE_TOWN | 0.068 0.8 1.7 | town
+    # A parked pedal trishaw of the old town: the passenger seat in front under a red hood, a garland of plastic flowers along it, the saddle and one wheel behind.
+    wheel 0.42 0.33 0.3 0.33 26262A
+    wheel -0.42 0.33 0.3 0.33 26262A
+    wheel 0 0.33 -0.85 0.33 26262A
+    box 0 0.5 0.35 0.38 0.05 0.42 7A1E1E
+    box 0 0.72 -0.02 0.36 0.22 0.05 7A1E1E
+    box 0 0.6 0.3 0.34 0.06 0.34 D8A030
+    box -0.37 0.72 0.32 0.025 0.18 0.36 1E5A4A
+    box 0.37 0.72 0.32 0.025 0.18 0.36 1E5A4A
+    box 0 0.32 0.82 0.3 0.025 0.12 6A4A2A
+    tube 0.35 0.85 -0.02 0.35 1.62 0.02 0.018 4 8A8E92
+    tube -0.35 0.85 -0.02 -0.35 1.62 0.02 0.018 4 8A8E92
+    box 0 1.66 0.22 0.42 0.03 0.34 D8302A
+    quad -0.42 1.63 -0.12 0.42 1.63 -0.12 0.42 1.2 -0.2 -0.42 1.2 -0.2 D8302A
+    quad 0.42 1.2 -0.2 -0.42 1.2 -0.2 -0.42 1.63 -0.12 0.42 1.63 -0.12 B82A22
+    box 0.33 0.98 -0.3 0.045 0.045 0.045 F2C030
+    box 0.33 0.98 -0.12 0.045 0.045 0.045 E8307A
+    box 0.33 0.98 0.06 0.045 0.045 0.045 F4F4F0
+    box 0.33 0.98 0.24 0.045 0.045 0.045 E8307A
+    box 0.33 0.98 0.42 0.045 0.045 0.045 F2C030
+    tube 0 0.45 -0.02 0 0.33 -0.85 0.028 4 1E1E22
+    tube 0 0.4 -0.45 0 0.98 -0.55 0.025 4 1E1E22
+    box 0 1 -0.55 0.08 0.03 0.15 1E1E22
+    tube 0 0.55 -0.02 0 1.02 -0.2 0.022 4 1E1E22
+    tube -0.24 1.04 -0.2 0.24 1.04 -0.2 0.018 4 8A8E92
+
+shape DT_YANGON_TEA_TABLE
+    home place:YANGON | 0.05 0.8 1.7 1.25 1.25 | town
+    # A pavement tea shop's low table ringed with tiny plastic stools: the flask of green tea, little cups and a plate of fried snacks.
+    box 0 0.5 0 0.26 0.035 0.4 B89058
+    tube -0.21 0 -0.35 -0.21 0.5 -0.35 0.025 3 4A3A2A
+    tube -0.21 0 0.35 -0.21 0.5 0.35 0.025 3 4A3A2A
+    tube 0.21 0 -0.35 0.21 0.5 -0.35 0.025 3 4A3A2A
+    tube 0.21 0 0.35 0.21 0.5 0.35 0.025 3 4A3A2A
+    box 0.38 0.3 -0.45 0.14 0.02 0.14 2A6AC8
+    tbox 0.38 0 -0.45 0.15 0.15 0.38 0.28 -0.45 0.11 0.11 2A6AC8
+    box 0.38 0.3 0.45 0.14 0.02 0.14 D8302A
+    tbox 0.38 0 0.45 0.15 0.15 0.38 0.28 0.45 0.11 0.11 D8302A
+    box -0.38 0.3 -0.45 0.14 0.02 0.14 D8302A
+    tbox -0.38 0 -0.45 0.15 0.15 -0.38 0.28 -0.45 0.11 0.11 D8302A
+    box -0.38 0.3 0.45 0.14 0.02 0.14 2A6AC8
+    tbox -0.38 0 0.45 0.15 0.15 -0.38 0.28 0.45 0.11 0.11 2A6AC8
+    box 0 0.3 0.78 0.14 0.02 0.14 2A8A5A
+    tbox 0 0 0.78 0.15 0.15 0 0.28 0.78 0.11 0.11 2A8A5A
+    cyl 0 0.535 -0.14 0.085 0.085 0.3 10 D83A6A
+    cyl 0 0.835 -0.14 0.06 0.04 0.07 8 C4C8CC
+    repeat 4 0 0 0.11
+    cyl 0.14 0.535 -0.12 0.028 0.038 0.055 6 F4F4F0
+    cyl -0.05 0.535 0.2 0.11 0.14 0.025 10 F4F4F0
+    repeat 3 0 0 0.07
+    cyl -0.05 0.56 0.13 0.035 0.035 0.04 6 D8902E
+
+shape DT_NAYPYIDAW_FLOWER_PILLAR
+    home place:NAYPYIDAW | 0.05 0.8 1.7 | town
+    # The new capital's flower ornaments: a slim white post carrying three tiers of bedding flowers in red, gold and white rings.
+    cyl 0 0 0 0.62 0.66 0.24 12 F4F0E6
+    cyl 0 0.24 0 0.55 0.5 0.2 12 D8302A
+    cyl 0 0.44 0 0.42 0.36 0.14 12 F2C030
+    cyl 0 0.58 0 0.07 0.06 1.7 8 F4F0E6
+    cyl 0 1.2 0 0.14 0.42 0.2 12 F4F0E6
+    cyl 0 1.4 0 0.44 0.36 0.18 12 E8307A
+    cyl 0 1.85 0 0.1 0.3 0.16 12 F4F0E6
+    cyl 0 2.01 0 0.32 0.25 0.16 12 D8302A
+    dome 0 2.28 0 0.2 0.24 F2C030
+
+shape DT_MANDALAY_PUPPET_STALL
+    home place:MANDALAY | 0.05 0.8 1.7 | town
+    # The city's string puppets hung for sale: figures in red, green and gold velvet with pointed head-dresses on their strings from a rail.
+    tube 0 0 -0.95 0 2.25 -0.95 0.035 5 7A1E1E
+    tube 0 0 0.95 0 2.25 0.95 0.035 5 7A1E1E
+    tube 0 2.2 -0.95 0 2.2 0.95 0.03 4 7A1E1E
+    box -0.08 1.4 0 0.01 0.75 0.9 1E1E2E
+    tbox 0.02 1 -0.6 0.06 0.15 0.02 1.5 -0.6 0.05 0.08 C8202A
+    box 0.082 1.12 -0.6 0.006 0.05 0.14 F2C030
+    box 0.08 1.3 -0.6 0.006 0.2 0.02 F2C030
+    tube 0.02 1.46 -0.68 0.04 1.2 -0.84 0.028 4 C8202A
+    tube 0.02 1.46 -0.52 0.04 1.34 -0.36 0.028 4 C8202A
+    cyl 0.02 1.5 -0.6 0.065 0.075 0.14 8 F4DCC0
+    cyl 0.02 1.64 -0.6 0.095 0.07 0.05 8 F2C030
+    spire 0.02 1.69 -0.6 0.065 0.16 6 C8202A
+    tube 0.02 2.12 -0.7 0.04 1.22 -0.84 0.004 3 D8D8D0
+    tube 0.02 2.12 -0.5 0.04 1.36 -0.36 0.004 3 D8D8D0
+    box 0.02 2.14 -0.6 0.02 0.012 0.13 8A6A44
+    tbox 0.02 1 0 0.06 0.15 0.02 1.5 0 0.05 0.08 2A7A4A
+    box 0.082 1.12 0 0.006 0.05 0.14 F2C030
+    box 0.08 1.3 0 0.006 0.2 0.02 F2C030
+    tube 0.02 1.46 -0.08 0.04 1.2 -0.24 0.028 4 2A7A4A
+    tube 0.02 1.46 0.08 0.04 1.34 0.24 0.028 4 2A7A4A
+    cyl 0.02 1.5 0 0.065 0.075 0.14 8 F4DCC0
+    cyl 0.02 1.64 0 0.095 0.07 0.05 8 F2C030
+    spire 0.02 1.69 0 0.065 0.16 6 2A7A4A
+    tube 0.02 2.12 -0.1 0.04 1.22 -0.24 0.004 3 D8D8D0
+    tube 0.02 2.12 0.1 0.04 1.36 0.24 0.004 3 D8D8D0
+    box 0.02 2.14 0 0.02 0.012 0.13 8A6A44
+    tbox 0.02 1 0.6 0.06 0.15 0.02 1.5 0.6 0.05 0.08 7A2A8A
+    box 0.082 1.12 0.6 0.006 0.05 0.14 E8E4D8
+    box 0.08 1.3 0.6 0.006 0.2 0.02 E8E4D8
+    tube 0.02 1.46 0.52 0.04 1.2 0.36 0.028 4 7A2A8A
+    tube 0.02 1.46 0.68 0.04 1.34 0.84 0.028 4 7A2A8A
+    cyl 0.02 1.5 0.6 0.065 0.075 0.14 8 F4DCC0
+    cyl 0.02 1.64 0.6 0.095 0.07 0.05 8 E8E4D8
+    spire 0.02 1.69 0.6 0.065 0.16 6 7A2A8A
+    tube 0.02 2.12 0.5 0.04 1.22 0.36 0.004 3 D8D8D0
+    tube 0.02 2.12 0.7 0.04 1.36 0.84 0.004 3 D8D8D0
+    box 0.02 2.14 0.6 0.02 0.012 0.13 8A6A44
+    box 0 0.35 0 0.2 0.35 0.9 7A1E1E
+    box 0.205 0.4 0 0.006 0.06 0.8 F2C030
+    box 0.02 2.34 0 0.03 0.1 0.55 F2C030
+
+shape DT_MANILA_SORBETES_CART
+    home place:MANILA | 0.071 0.8 1.7 | town
+    # A sorbetes cart: a gaily painted boat-shaped box on wheels with scrolls and bands, four lidded tubs, a stack of cones and a frilled roof.
+    box 0 0.78 0 0.42 0.25 0.72 F2C030
+    wheel 0.46 0.36 -0.36 0.36 C8302A
+    wheel -0.46 0.36 -0.36 0.36 C8302A
+    box 0 0.27 0.504 0.04 0.27 0.04 C8302A
+    tube 0.25 0.78 0.72 0.25 0.98 1.07 0.022 3 C8302A
+    tube -0.25 0.78 0.72 -0.25 0.98 1.07 0.022 3 C8302A
+    box 0.426 0.98 0 0.006 0.04 0.72 D8302A
+    box 0.426 0.58 0 0.006 0.04 0.72 D8302A
+    box 0.428 0.78 0 0.006 0.12 0.5 1E8AC8
+    text 0.44 0.78 0 0.17 F4F4F0 SORBETES
+    cyl 0 1.05 -0.45 0.12 0.12 0.05 10 C4C8CC shiny
+    dome 0 1.1 -0.45 0.11 0.06 F4C8D8
+    cyl 0 1.05 -0.15 0.12 0.12 0.05 10 C4C8CC shiny
+    dome 0 1.1 -0.15 0.11 0.06 8A5A3A
+    cyl 0 1.05 0.15 0.12 0.12 0.05 10 C4C8CC shiny
+    dome 0 1.1 0.15 0.11 0.06 F2D860
+    cyl 0 1.05 0.45 0.12 0.12 0.05 10 C4C8CC shiny
+    dome 0 1.1 0.45 0.11 0.06 B898D8
+    repeat 3 0 0.09 0
+    spire 0.24 1.04 0.6 0.06 0.16 8 D8A050
+    tube -0.4 0 -0.7 -0.4 2 -0.7 0.03 4 C4C8CC
+    tube -0.4 0 0.7 -0.4 2 0.7 0.03 4 C4C8CC
+    tube 0.4 0 -0.7 0.4 2 -0.7 0.03 4 C4C8CC
+    tube 0.4 0 0.7 0.4 2 0.7 0.03 4 C4C8CC
+    box 0 2.05 0 0.54 0.05 0.84 1E8AC8
+    box 0.545 1.93 -0.63 0.008 0.11 0.105 F4F4F0
+    box 0.545 1.93 -0.21 0.008 0.11 0.105 F4F4F0
+    box 0.545 1.93 0.21 0.008 0.11 0.105 F4F4F0
+    box 0.545 1.93 0.63 0.008 0.11 0.105 F4F4F0
+    box 0 2.14 0 0.42 0.05 0.62 D8302A
+    hoop 0.455 0.78 -0.62 0.09 0.02 8 2A8A4A
+    hoop 0.455 0.78 0.62 0.09 0.02 8 2A8A4A
+
+shape DT_CEBU_GUITAR_STALL
+    home place:CEBU | 0.071 0.8 1.7 | town
+    # A guitar maker's frontage from the island's workshops: guitars and small ukuleles hung in a row, pale spruce and dark red wood.
+    tube -0.05 0 -0.98 -0.05 2.25 -0.98 0.035 4 6A4A2A
+    tube -0.05 0 0.98 -0.05 2.25 0.98 0.035 4 6A4A2A
+    box -0.09 1.45 0 0.012 0.75 0.95 2A5A6A
+    tbox 0 0.85 -0.66 0.035 0.1 0 0.95 -0.66 0.035 0.18 E8B868
+    tbox 0 0.95 -0.66 0.035 0.18 0 1.07 -0.66 0.035 0.11 E8B868
+    tbox 0 1.07 -0.66 0.035 0.11 0 1.19 -0.66 0.035 0.14 E8B868
+    tbox 0 1.19 -0.66 0.035 0.14 0 1.25 -0.66 0.035 0.07 E8B868
+    cyl 0.02 1.01 -0.66 0.02 0.02 0.09 8 5A2A1A
+    box 0.01 1.45 -0.66 0.02 0.22 0.028 5A3420
+    box 0.01 1.72 -0.66 0.022 0.06 0.05 5A2A1A
+    box 0.038 1.3 -0.66 0.004 0.35 0.008 E8E4D8
+    tbox 0 1 -0.22 0.035 0.1 0 1.1 -0.22 0.035 0.18 B8502A
+    tbox 0 1.1 -0.22 0.035 0.18 0 1.22 -0.22 0.035 0.11 B8502A
+    tbox 0 1.22 -0.22 0.035 0.11 0 1.34 -0.22 0.035 0.14 B8502A
+    tbox 0 1.34 -0.22 0.035 0.14 0 1.4 -0.22 0.035 0.07 B8502A
+    cyl 0.02 1.16 -0.22 0.02 0.02 0.09 8 3A1E12
+    box 0.01 1.6 -0.22 0.02 0.22 0.028 5A3420
+    box 0.01 1.87 -0.22 0.022 0.06 0.05 3A1E12
+    box 0.038 1.45 -0.22 0.004 0.35 0.008 E8E4D8
+    tbox 0 0.85 0.22 0.035 0.1 0 0.95 0.22 0.035 0.18 D89A48
+    tbox 0 0.95 0.22 0.035 0.18 0 1.07 0.22 0.035 0.11 D89A48
+    tbox 0 1.07 0.22 0.035 0.11 0 1.19 0.22 0.035 0.14 D89A48
+    tbox 0 1.19 0.22 0.035 0.14 0 1.25 0.22 0.035 0.07 D89A48
+    cyl 0.02 1.01 0.22 0.02 0.02 0.09 8 5A2A1A
+    box 0.01 1.45 0.22 0.02 0.22 0.028 5A3420
+    box 0.01 1.72 0.22 0.022 0.06 0.05 5A2A1A
+    box 0.038 1.3 0.22 0.004 0.35 0.008 E8E4D8
+    tbox 0 1 0.66 0.035 0.1 0 1.1 0.66 0.035 0.18 8A2A1E
+    tbox 0 1.1 0.66 0.035 0.18 0 1.22 0.66 0.035 0.11 8A2A1E
+    tbox 0 1.22 0.66 0.035 0.11 0 1.34 0.66 0.035 0.14 8A2A1E
+    tbox 0 1.34 0.66 0.035 0.14 0 1.4 0.66 0.035 0.07 8A2A1E
+    cyl 0.02 1.16 0.66 0.02 0.02 0.09 8 26180E
+    box 0.01 1.6 0.66 0.02 0.22 0.028 5A3420
+    box 0.01 1.87 0.66 0.022 0.06 0.05 26180E
+    box 0.038 1.45 0.66 0.004 0.35 0.008 E8E4D8
+    box -0.05 2.34 0 0.035 0.13 0.9 F2E8C8
+    text -0.01 2.34 0 0.17 5A2A1A GUITARS
+    box 0 0.3 0 0.24 0.3 0.9 8A5A30

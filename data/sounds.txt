@@ -351,3 +351,5 @@ frogs | place:IRRAWADDY_DELTA, place:TONLE_SAP, place:CENTRAL_PLAINS | village,f
 frogs | place:KEDAH, place:SEPIK | village,field | dusk,night | 0.4 | 0.45 | 180
 tropical_birds | place:SARAWAK, place:SEPIK | village,field | dawn,day | 0.3 | 0.40 | 220
 seagulls | place:BATANES | coast | dawn,day | 0.15 | 0.35 | 300
+# --- Detail 11
+temple_bell    | place:KATHMANDU_VALLEY, place:VARANASI, place:TAMIL_NADU | town | dawn,day,dusk | 0.20 | 0.55 | 350
