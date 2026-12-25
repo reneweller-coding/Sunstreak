@@ -497,3 +497,6 @@ seagulls       | place:SOUTHAMPTON, place:NEWCASTLE, place:BRISTOL | town | dawn
 tram_bell      | place:SHEFFIELD, place:NOTTINGHAM, place:ESSEN, place:BIELEFELD | town | dawn,day,dusk,night | 0.40 | 0.50 | 250
 church_bells   | place:NEWCASTLE, place:NOTTINGHAM, place:ESSEN, place:LEEDS | town | day,dusk | 0.12 | 0.45 | 500
 market         | place:LEEDS, place:BIELEFELD | town | day | 0.20 | 0.40 | 200
+# --- Fill M27
+tuktuks        | place:LUDHIANA | town | dawn,day,dusk | 0.55 | 0.45 | 180
+temple_bell    | place:BHUBANESWAR | town | dawn,day,dusk | 0.20 | 0.55 | 350

@@ -379,3 +379,8 @@ place:CUIABA         | riverside | wall=9A7454 coping=B89470 tree=none boats=PAN
 place:NEWCASTLE      | riverside | wall=A89C84 coping=C4B89C rail=iron paint=1E2A2E tree=none boats=CANAL_SLOOP
 place:SOUTHAMPTON    | harbour   | wall=8E8C86 coping=B0ACA0 rail=painted paint=E8E8E4 boats=CANAL_SLOOP,FISHING_GOZZO
 place:BRISTOL        | harbour   | wall=8A7C74 coping=A89890 rail=none tree=plane boats=CANAL_BARGE,CANAL_SLOOP
+# --- Fill M27
+place:BHUBANESWAR | riverside | rail=parapet wall=9A5A40 coping=C0895A tree=palm
+place:DHANBAD     | riverside | rail=iron wall=6A665E coping=A8A298 boats=NOUKA_BOAT
+place:SRINAGAR    | promenade | rail=painted paint=2E5A44 wall=7A6A5A tree=none boats=FL_SXR_HOUSEBOAT,SHIKARA_BOAT,FL_SXR_HOUSEBOAT,SHIKARA_BOAT
+place:ASANSOL     | riverside | wall=8A5A44 coping=C8B498 tree=palm boats=NOUKA_BOAT

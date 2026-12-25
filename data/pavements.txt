@@ -597,3 +597,11 @@ SLABS    | place:SOUTHAMPTON | D0CCC0 A8A498 | size=0.5
 SLABS    | place:BRISTOL | 8A8288 66606A | size=0.7 | kerb=756C74,6E666E
 BRICK    | place:ESSEN | 8A4A3C 6A362C | size=0.25
 SETTS    | place:BIELEFELD | B8AC98 8C826E | size=0.4
+# --- Fill M27
+BRICK    | place:LUDHIANA, place:DHANBAD | A8684C 86503A | size=0.25
+SLABS    | place:AMRITSAR | E4DCCC BCB2A0 | size=0.6
+TILES    | place:JALANDHAR | C8A890 A08470 | size=0.4
+SLABS    | place:BHUBANESWAR | A8644A 8A4C38 | size=0.6
+TILES    | place:JAMSHEDPUR, place:RANCHI | B8B0A0 8E867A | size=0.3
+SETTS    | place:SRINAGAR | 7A746C 5A544E | size=0.3
+BRICK    | place:ASANSOL | 9A4A38 7A362A | size=0.25

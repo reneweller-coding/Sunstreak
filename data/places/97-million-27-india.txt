@@ -3,7 +3,7 @@
 place LUDHIANA | LUDHIANA | INDIA | NOON | PUNJAB
     local ਲੁਧਿਆਣਾ
     town
-    land 7E9258 748850 88946A
+    land 8A9C4E 7E8E46 9AAA66
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,13 +11,22 @@ place LUDHIANA | LUDHIANA | INDIA | NOON | PUNJAB
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.035 3 40
+    c 5E8A3A
+    scatter CYCLE_RICKSHAW 0.02 1 5
+    scatter CHAI_STALL 0.004 2 10
+    scatter MARKET_STALL 0.003 3 12
+    landmark FL_LDH_CLOCK_TOWER 14 22
+    once 5
+    landmark FL_LDH_LODHI_FORT 26 40
+    once 3
+    landmark FL_LDH_DYE_MILL 24 36
+    once 4
 
 place AMRITSAR | AMRITSAR | INDIA | DUSK | PUNJAB
     local ਅੰਮ੍ਰਿਤਸਰ
     town
-    land 7E9258 748850 88946A
+    land 8C9850 808A46 9CA866
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +34,22 @@ place AMRITSAR | AMRITSAR | INDIA | DUSK | PUNJAB
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.025 3 40
+    c 5E8A3A
+    scatter CYCLE_RICKSHAW 0.022 1 5
+    scatter JALEBI_STALL 0.004 2 10
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_ASR_GOLDEN_TEMPLE 32 44 1.2
+    once 4
+    landmark FL_ASR_KHALSA_COLLEGE 22 32
+    once 3
+    landmark FL_ASR_CITY_GATE 12 18
+    once 3
 
 place JALANDHAR | JALANDHAR | INDIA | MORNING | PUNJAB
     local ਜਲੰਧਰ
     town
-    land 7E9258 748850 88946A
+    land 789A4C 6E8C44 8AAA62
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -40,12 +58,24 @@ place JALANDHAR | JALANDHAR | INDIA | MORNING | PUNJAB
     c E0C8A0 9A5A3A
     pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 4E8236
+    scatter CYCLE_RICKSHAW 0.012 1 5
+    scatter ROADSIDE_DHABA 0.002 4 14
+    scatter STAND_SUGARCANE 0.002 4 14
+    landmark FL_JAL_IMAM_NASIR 22 34
+    once 4
+    landmark FL_JAL_DEVI_TALAB 24 36
+    once 3
+    landmark FL_JAL_NAKODAR_TOMBS 24 36
+    once 3
 
 place BHUBANESWAR | BHUBANESWAR | INDIA | GOLDEN | ODISHA
     local ଭୁବନେଶ୍ୱର
     town
-    land 7E9258 748850 88946A
+    land A0603E 8A7A44 7C9450
+    sea 1 0 -5
+    fresh
+    water 5E7A62 0.55
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -53,13 +83,25 @@ place BHUBANESWAR | BHUBANESWAR | INDIA | GOLDEN | ODISHA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.022 4 45
+    p BROADLEAF 0.03 3 40
+    c 3E7A30
+    scatter CYCLE_RICKSHAW 0.012 1 5
+    scatter GARLAND_STALL 0.004 2 9
+    scatter CLAY_POT_STALL 0.002 3 12
+    landmark FL_BBS_LINGARAJ 24 40
+    once 5
+    landmark FL_BBS_MUKTESWAR_ARCH 14 22
+    once 3
+    landmark FL_BBS_UDAYAGIRI_CAVES 22 34
+    once 3
 
-place JAMSHEDPUR | JAMSHEDPUR | INDIA | NIGHT | JHARKHAND
+place JAMSHEDPUR | JAMSHEDPUR | INDIA | NOON | JHARKHAND
     local जमशेदपुर
     town
-    land 7E9258 748850 88946A
+    land 5E8A42 548040 70985A
+    ranges 3A5244 68807A 7
+    hills 8 3 3
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -67,13 +109,23 @@ place JAMSHEDPUR | JAMSHEDPUR | INDIA | NIGHT | JHARKHAND
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.085 3 40
+    c 3E7A34
+    scatter CHAI_STALL 0.004 2 10
+    scatter CYCLE_RICKSHAW 0.006 1 5
+    landmark FL_JSR_STEELWORKS 55 80
+    once 4
+    landmark FL_JSR_ROSE_GARDEN 16 24
+    once 4
+    landmark FL_JSR_KEENAN_STADIUM 30 45
+    once 3
 
 place RANCHI | RANCHI | INDIA | MORNING | JHARKHAND
     local रांची
     town
-    land 7E9258 748850 88946A
+    land A8603C 7E8A40 6A9048
+    ranges 4A6446 7C9484 6
+    hills 16 4 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,13 +133,26 @@ place RANCHI | RANCHI | INDIA | MORNING | JHARKHAND
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.07 3 45
+    c 3A6A2A
+    scatter CHAI_STALL 0.004 2 10
+    scatter MARKET_STALL 0.004 3 12
+    scatter CLAY_POT_STALL 0.002 3 12
+    landmark FL_RNC_PAHARI_HILL 30 50
+    once 4
+    landmark FL_RNC_HUNDRU_FALLS 24 38
+    once 3
+    landmark FL_RNC_TAGORE_HILL 22 34
+    once 3
 
 place DHANBAD | DHANBAD | INDIA | GOLDEN | JHARKHAND
     local धनबाद
     town
-    land 7E9258 748850 88946A
+    land 7A7250 6A6248 8A8460
+    sea 1 0 -5
+    fresh
+    water 4A6A70 0.45
+    ranges 4A4A44 7A7A72 5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -95,27 +160,54 @@ place DHANBAD | DHANBAD | INDIA | GOLDEN | JHARKHAND
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 40
+    c 4E7234
+    scatter CHAI_STALL 0.005 2 10
+    scatter MARKET_STALL 0.003 3 12
+    scatter CYCLE_RICKSHAW 0.006 1 5
+    landmark FL_DHN_COAL_CONVEYOR 26 40
+    once 4
+    landmark FL_DHN_MAITHON_DAM 30 46
+    once 3
+    landmark FL_DHN_SCHOOL_OF_MINES 20 30
+    once 3
 
-place SRINAGAR | SRINAGAR | INDIA | HAZE | JAMMU AND KASHMIR
+place SRINAGAR | SRINAGAR | INDIA | MORNING | JAMMU AND KASHMIR
     local سرینگر
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land 649A46 588C40 7AA862
+    sea 1 0 -3
+    fresh
+    water 4E7484 0.3
+    ranges 5A6A80 F2F5FA 13
+    peak massif -20 30 9 5A6478 F4F7FC 0.72
+    drive 2 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p POPLAR 0.05 4 60
+    p BROADLEAF 0.02 4 50
+    c A8622A
+    scatter CHAI_STALL 0.002 2 10
+    scatter MARKET_STALL 0.003 3 12
+    landmark FL_SXR_KHANQAH 18 28
+    once 4
+    landmark FL_SXR_HARI_PARBAT 60 90
+    once 5
+    landmark FL_SXR_SHALIMAR_GARDEN 14 22
+    once 4
 
 place ASANSOL | ASANSOL | INDIA | NOON | WEST BENGAL
     local আসানসোল
     town
-    land 7E9258 748850 88946A
+    land 94764A 7C8246 8A9656
+    sea 1 0 -5
+    fresh
+    water 8A7A58 0.55
+    ranges 56685A 8A9A90 4
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -123,5 +215,15 @@ place ASANSOL | ASANSOL | INDIA | NOON | WEST BENGAL
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.055 3 40
+    c 4A7A30
+    p PALM 0.008 5 40
+    scatter CYCLE_RICKSHAW 0.012 1 5
+    scatter CHAI_STALL 0.006 2 10
+    scatter MARKET_STALL 0.004 3 12
+    landmark FL_ASN_SACRED_HEART 18 28
+    once 3
+    landmark FL_ASN_GHAGAR_BURI 20 32
+    once 3
+    landmark FL_ASN_COLONY_BUNGALOW 14 22
+    once 4

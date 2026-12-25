@@ -227,3 +227,8 @@ walls soot 0.2 | place:LEEDS, place:ESSEN
 walls soot 0.05 | place:NEWCASTLE, place:NOTTINGHAM
 walls damp 0.2 | place:BRISTOL
 fresh 80 | place:SOUTHAMPTON, place:BRISTOL, place:BIELEFELD
+# --- Fill M27
+walls soot 0.3 | place:DHANBAD, place:ASANSOL
+walls dust 0.25 | place:LUDHIANA
+walls damp 0.25 | place:BHUBANESWAR, place:SRINAGAR
+fresh 75 | place:JAMSHEDPUR

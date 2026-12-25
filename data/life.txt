@@ -406,3 +406,8 @@ washing | place:THREE_GORGES | water | any | 0.1 | fresh
 anglers | place:NEWCASTLE, place:SOUTHAMPTON, place:BRISTOL | water | any | 0.08
 boat_launch | place:SOUTHAMPTON, place:BRISTOL | water | any | 0.06
 cafe | place:BRISTOL, place:BIELEFELD | town | warm | 0.06
+# --- Fill M27
+kites | place:AMRITSAR, place:LUDHIANA | town | any | 0.10
+anglers | place:DHANBAD, place:BHUBANESWAR, place:ASANSOL | water | any | 0.08
+boat_launch | place:SRINAGAR | water | any | 0.10
+washing | place:ASANSOL | water | any | 0.06
