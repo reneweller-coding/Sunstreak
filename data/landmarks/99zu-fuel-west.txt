@@ -1,0 +1,1713 @@
+# Petrol stations of Europe and the Americas (package 123): every country of this half of the world has its own,
+# the big ones several. Price poles carry figures only, in the country's unit; no makes and no company colours.
+
+shape PS_US_CANOPY
+    home USA | 0.0012 12 18 1 1
+    home region:CANADA/ONTARIO | 0.00029 12 18 1 1
+    home region:CANADA/ALBERTA | 0.00018 12 18 1 1
+    # USA: the great flat canopy on two rows of columns, white deck, deep teal fascia with a light edge, four dispensers, a tall price sign (gallons) and the lit mart behind.
+    box -0.25 0.03 0 5.75 0.03 10 7A7874
+    cyl -1.81 0 -4.5 0.2 0.2 4.6 8 D8D8D4
+    cyl 2.81 0 -4.5 0.2 0.2 4.6 8 D8D8D4
+    cyl -1.81 0 4.5 0.2 0.2 4.6 8 D8D8D4
+    cyl 2.81 0 4.5 0.2 0.2 4.6 8 D8D8D4
+    box 0.5 5.02 0 4.2 0.42 7.5 F2F2EE
+    box 0.5 5.02 0 4.28 0.252 7.58 1F6E78
+    box 0.5 4.663 0 4.3 0.063 7.6 FFF8E0
+    box 0.5 4.57 -5.625 2.52 0.03 0.22 FFF4D0 lit
+    box 0.5 4.57 -1.875 2.52 0.03 0.22 FFF4D0 lit
+    box 0.5 4.57 1.875 2.52 0.03 0.22 FFF4D0 lit
+    box 0.5 4.57 5.625 2.52 0.03 0.22 FFF4D0 lit
+    box -1.2 0.12 -4.5 0.45 0.12 0.6 B8B4AC
+    box -1.2 0.75 -4.5 0.28 0.52 0.42 E8E8E4
+    box -1.2 1.52 -4.5 0.3 0.25 0.45 1F6E78
+    box -0.89 1.52 -4.5 0.01 0.16 0.3 F4F4EE lit
+    tube -0.9 1.3 -4.2 -0.82 0.6 -4.08 0.04 3 1E1E1E
+    box 2.2 0.12 -4.5 0.45 0.12 0.6 B8B4AC
+    box 2.2 0.75 -4.5 0.28 0.52 0.42 E8E8E4
+    box 2.2 1.52 -4.5 0.3 0.25 0.45 1F6E78
+    box 2.51 1.52 -4.5 0.01 0.16 0.3 F4F4EE lit
+    tube 2.5 1.3 -4.2 2.58 0.6 -4.08 0.04 3 1E1E1E
+    box -1.2 0.12 4.5 0.45 0.12 0.6 B8B4AC
+    box -1.2 0.75 4.5 0.28 0.52 0.42 E8E8E4
+    box -1.2 1.52 4.5 0.3 0.25 0.45 1F6E78
+    box -0.89 1.52 4.5 0.01 0.16 0.3 F4F4EE lit
+    tube -0.9 1.3 4.8 -0.82 0.6 4.92 0.04 3 1E1E1E
+    box 2.2 0.12 4.5 0.45 0.12 0.6 B8B4AC
+    box 2.2 0.75 4.5 0.28 0.52 0.42 E8E8E4
+    box 2.2 1.52 4.5 0.3 0.25 0.45 1F6E78
+    box 2.51 1.52 4.5 0.01 0.16 0.3 F4F4EE lit
+    tube 2.5 1.3 4.8 2.58 0.6 4.92 0.04 3 1E1E1E
+    box -7.6 1.7 0 2 1.7 6.5 D8CBB4
+    box -7.6 3.55 0 2.2 0.15 6.7 8A6A4A
+    box -5.58 1.35 -2.275 0.02 0.85 3.25 BFE0EC glass
+    box -5.58 1.2 3.575 0.02 1.15 0.55 4A4A4E
+    box -5.55 3.1 0 0.05 0.3 5.5 1F6E78
+    box -5.3 0.6 -5.5 0.3 0.6 0.9 E8EEF2
+    text -4.98 0.75 -5.5 0.4 1A4A9A ICE
+    tube 5 0 10.2 5 4.2 10.2 0.11 6 9A9CA0
+    box 5 5.22 10.2 0.12 1.12 0.75 14403E
+    text 5.14 5.9 10.2 0.44 FFF060 3.29
+    text 5.14 5.22 10.2 0.44 FFF060 3.69
+    text 5.14 4.54 10.2 0.44 FFF060 3.99
+    box 5 6.7 10.2 0.16 0.28 0.83 F2F2EE
+    text 4.77 4.65 0 0.55 F2F2EE GAS
+    person -1.2 0 3.2 0 stand man top tshirt 3A5A8A bottom trousers 5A6A8A hat cap B8303A
+
+shape PS_US_STORE
+    home USA, -region:USA/CALIFORNIA, -region:USA/HAWAII | 0.0012 10 16 1 1 | country
+    # USA back roads: a weatherboard general store with a false front and a porch, two old pumps, a bench, an ice box and a rocking old-timer.
+    box 0.5 0.03 0 2.5 0.03 6 8A7A62
+    box -5 1.9 0 2.6 1.9 4.6 E8E2D0
+    box -2.39 0.5 0 0.01 0.025 4.6 BEB6A0
+    box -2.39 1 0 0.01 0.025 4.6 BEB6A0
+    box -2.39 1.5 0 0.01 0.025 4.6 BEB6A0
+    box -2.39 2 0 0.01 0.025 4.6 BEB6A0
+    box -2.39 2.5 0 0.01 0.025 4.6 BEB6A0
+    box -2.39 3 0 0.01 0.025 4.6 BEB6A0
+    box -2.55 4.35 0 0.15 0.95 4.8 E8E2D0
+    box -2.55 5.4 0 0.2 0.12 4.9 8A2E24
+    box -2.55 5.75 0 0.14 0.3 2 E8E2D0
+    text -2.38 4.4 0 0.75 8A2E24 GENERAL STORE
+    gable -5.3 3.8 0 2.3 4.6 1.2 0.3 7A3A2A E8E2D0
+    quad -2.4 3.4 -4.8 -2.4 3.4 4.8 -0.4 2.75 4.8 -0.4 2.75 -4.8 8A2E24
+    tube -0.55 0 -4.6 -0.55 2.8 -4.6 0.08 6 F2F0E8
+    tube -0.55 0 -1.6 -0.55 2.8 -1.6 0.08 6 F2F0E8
+    tube -0.55 0 1.6 -0.55 2.8 1.6 0.08 6 F2F0E8
+    tube -0.55 0 4.6 -0.55 2.8 4.6 0.08 6 F2F0E8
+    box -1.45 0.15 0 1 0.15 4.7 8A6A48
+    casements -2.39 1 -4.2 0 1 2.6 1.6 2 1 0.9 1.3 3A5A3A
+    casements -2.39 1 1.6 0 1 2.6 1.6 2 1 0.9 1.3 3A5A3A
+    box -2.38 1.25 0 0.02 1.1 0.55 3A2A20
+    box 1 0.1 -1.6 0.35 0.1 0.35 9A968E
+    box 1 0.95 -1.6 0.24 0.75 0.24 B8302A
+    box 1 1.95 -1.6 0.27 0.27 0.27 B8302A
+    box 1.28 1.95 -1.6 0.01 0.19 0.19 F4F0E0
+    cyl 1 2.22 -1.6 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 1 2.62 -1.6 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 1 1.6 -1.36 1.1 0.7 -1.18 0.04 3 1E1E1E
+    box 1 0.1 1.6 0.35 0.1 0.35 9A968E
+    box 1 0.95 1.6 0.24 0.75 0.24 2E6A4A
+    box 1 1.95 1.6 0.27 0.27 0.27 2E6A4A
+    box 1.28 1.95 1.6 0.01 0.19 0.19 F4F0E0
+    cyl 1 2.22 1.6 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 1 2.62 1.6 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 1 1.6 1.84 1.1 0.7 2.02 0.04 3 1E1E1E
+    box -1.7 0.75 -3.5 0.3 0.15 0.9 6A4A30
+    box -1.95 1.15 -3.5 0.05 0.25 0.9 6A4A30
+    person -1.7 0 -3.5 0 sit elder man seat 0.6 top shirt 8A9AB0 bottom trousers 3A4A6A hat straw C8A860
+    box -1.8 0.75 3.6 0.35 0.45 0.75 C02E28
+    text -1.43 0.85 3.6 0.35 F4F4EE ICE
+    tube -1.2 0.02 5.6 -1.2 0.22 5.6 0.36 10 1E1E1E
+    tube -1.2 0.24 5.6 -1.2 0.44 5.6 0.36 10 2A2A2A
+    tube -1.2 0.46 5.6 -1.2 0.66 5.6 0.36 10 1E1E1E
+    tube 2.6 0 -6.2 2.6 3 -6.2 0.11 6 9A9CA0
+    box 2.6 3.68 -6.2 0.12 0.78 0.75 F2F0E8
+    text 2.74 4.02 -6.2 0.44 8A2E24 GAS
+    text 2.74 3.34 -6.2 0.44 8A2E24 3.15
+
+shape PS_US_DECO
+    home region:USA/ARIZONA | 0.00036 11 17 1 1
+    home region:USA/NEW MEXICO | 0.00045 11 17 1 1
+    home region:USA/CALIFORNIA | 0.00047 11 17 1 1
+    home region:USA/OKLAHOMA | 0.00013 11 17 1 1
+    home region:USA/TEXAS | 0.00032 11 17 1 1
+    home region:USA/NEVADA | 0.00026 11 17 1 1
+    # USA south west: a 1930s stucco station with rounded corners, a stepped tower fin, green tile bands and a long wing over two old pumps.
+    box 0.25 0.03 0 3.25 0.03 8 A89070
+    box -5 1.7 0 2 1.7 3.2 F0E4C8
+    cyl -5 0 -3.2 2 2 3.4 12 F0E4C8
+    cyl -5 2.75 -3.2 2.05 2.05 0.18 12 2E8A70
+    cyl -5 2.35 -3.2 2.05 2.05 0.12 12 2E8A70
+    cyl -5 0 3.2 2 2 3.4 12 F0E4C8
+    cyl -5 2.75 3.2 2.05 2.05 0.18 12 2E8A70
+    cyl -5 2.35 3.2 2.05 2.05 0.12 12 2E8A70
+    box -2.98 2.83 0 0.02 0.09 3.2 2E8A70
+    box -2.98 2.4 0 0.02 0.06 3.2 2E8A70
+    box -4.2 4.3 0 0.9 1 1 F0E4C8
+    box -4.2 5.6 0 0.7 0.35 0.7 F0E4C8
+    box -4.2 6.4 0 0.14 0.6 0.5 2E8A70
+    box -4.2 7.3 0 0.1 0.35 0.3 B8402A
+    text -3.28 4.4 0 0.7 B8402A GAS
+    box -1 3.45 0 2.4 0.22 2.2 F0E4C8
+    box -1 3.45 0 2.45 0.08 2.25 B8402A
+    cyl 0.9 0 -1.9 0.22 0.18 3.3 10 F0E4C8
+    cyl 0.9 0 1.9 0.22 0.18 3.3 10 F0E4C8
+    box -1 3.2 0 1.6 0.03 1.4 FFF4D0 lit
+    box 0.9 0.1 -0.8 0.35 0.1 0.35 9A968E
+    box 0.9 0.95 -0.8 0.24 0.75 0.24 B8402A
+    box 0.9 1.95 -0.8 0.27 0.27 0.27 B8402A
+    box 1.18 1.95 -0.8 0.01 0.19 0.19 F4F0E0
+    cyl 0.9 2.22 -0.8 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0.9 2.62 -0.8 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0.9 1.6 -0.56 1 0.7 -0.38 0.04 3 1E1E1E
+    box 0.9 0.1 0.8 0.35 0.1 0.35 9A968E
+    box 0.9 0.95 0.8 0.24 0.75 0.24 2E8A70
+    box 0.9 1.95 0.8 0.27 0.27 0.27 2E8A70
+    box 1.18 1.95 0.8 0.01 0.19 0.19 F4F0E0
+    cyl 0.9 2.22 0.8 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0.9 2.62 0.8 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0.9 1.6 1.04 1 0.7 1.22 0.04 3 1E1E1E
+    casements -2.98 0.7 -3 0 1 6 1.9 4 1 1 1.4 2E8A70
+    cyl -1.5 0 -6.2 0.22 0.2 2.6 7 4A7A3A
+    tube -1.5 1.3 -6.2 -1.5 1.5 -5.6 0.12 5 4A7A3A
+    tube -1.5 1.5 -5.6 -1.5 2.3 -5.6 0.12 5 4A7A3A
+    cyl -1.5 0 6.8 0.22 0.2 2.6 7 4A7A3A
+    tube -1.5 1.3 6.8 -1.5 1.5 7.4 0.12 5 4A7A3A
+    tube -1.5 1.5 7.4 -1.5 2.3 7.4 0.12 5 4A7A3A
+    tube 2.8 0 6 2.8 3.4 6 0.11 6 9A9CA0
+    box 2.8 4.08 6 0.12 0.78 0.75 B8402A
+    text 2.94 4.42 6 0.44 F8ECD0 3.49
+    text 2.94 3.74 6 0.44 F8ECD0 3.89
+
+shape PS_CA_GASBAR
+    home CANADA | 0.0022 12 19 1 1
+    # Canada: a gas bar with a red-brown gabled canopy on stout timber posts, a log-walled store, propane cage, bagged firewood and a parked pickup.
+    box 0.5 0.03 0 4.5 0.03 9 7A7874
+    box -1.6 2 -4 0.22 2 0.22 8A5A32
+    box -1.6 0.35 -4 0.34 0.35 0.34 8A8478
+    box 2.6 2 -4 0.22 2 0.22 8A5A32
+    box 2.6 0.35 -4 0.34 0.35 0.34 8A8478
+    box -1.6 2 4 0.22 2 0.22 8A5A32
+    box -1.6 0.35 4 0.34 0.35 0.34 8A8478
+    box 2.6 2 4 0.22 2 0.22 8A5A32
+    box 2.6 0.35 4 0.34 0.35 0.34 8A8478
+    box 0.5 4.15 0 2.9 0.18 5.4 F2EEE2
+    gable 0.5 4.3 0 2.7 5.2 1.5 0.5 A8322A 8A5A32
+    box 0.5 3.94 -3 1.6 0.03 0.25 FFF4D0 lit
+    box 0.5 3.94 0 1.6 0.03 0.25 FFF4D0 lit
+    box 0.5 3.94 3 1.6 0.03 0.25 FFF4D0 lit
+    text 3.45 4.15 0 0.35 8A2A20 GAS BAR
+    box 0.5 0.12 -3 0.45 0.12 0.6 B8B4AC
+    box 0.5 0.75 -3 0.28 0.52 0.42 F2F2EE
+    box 0.5 1.52 -3 0.3 0.25 0.45 A8322A
+    box 0.81 1.52 -3 0.01 0.16 0.3 F4F4EE lit
+    tube 0.8 1.3 -2.7 0.88 0.6 -2.58 0.04 3 1E1E1E
+    box 0.5 0.12 3 0.45 0.12 0.6 B8B4AC
+    box 0.5 0.75 3 0.28 0.52 0.42 F2F2EE
+    box 0.5 1.52 3 0.3 0.25 0.45 A8322A
+    box 0.81 1.52 3 0.01 0.16 0.3 F4F4EE lit
+    tube 0.8 1.3 3.3 0.88 0.6 3.42 0.04 3 1E1E1E
+    box -6.4 1.5 0 1.9 1.5 4.8 9A6A3A
+    box -4.49 0.35 0 0.01 0.05 4.85 6A4424
+    box -4.49 0.8 0 0.01 0.05 4.85 6A4424
+    box -4.49 1.25 0 0.01 0.05 4.85 6A4424
+    box -4.49 1.7 0 0.01 0.05 4.85 6A4424
+    box -4.49 2.15 0 0.01 0.05 4.85 6A4424
+    box -4.49 2.6 0 0.01 0.05 4.85 6A4424
+    gable -6.4 3 0 1.9 4.8 1.4 0.5 3E6A48 9A6A3A
+    casements -4.47 0.9 -4.2 0 1 3.4 1.5 2 1 1.2 1.1 F2F0E8
+    box -4.45 1.15 2.2 0.02 1.1 0.55 2E4A38
+    box -4 0.85 -5.9 0.45 0.85 0.9 C8CCD0
+    cyl -3.6 0.15 -6.4 0.2 0.2 0.55 8 E8E8E8
+    cyl -3.6 0.15 -5.9 0.2 0.2 0.55 8 E8E8E8
+    cyl -3.6 0.15 -5.4 0.2 0.2 0.55 8 E8E8E8
+    box -4 0.2 5.6 0.35 0.16 0.2 B8864A
+    box -4 0.54 5.6 0.35 0.16 0.2 B8864A
+    box -4 0.2 6.05 0.35 0.16 0.2 B8864A
+    box -4 0.54 6.05 0.35 0.16 0.2 B8864A
+    tube 4.6 0 -8.5 4.6 3.6 -8.5 0.11 6 9A9CA0
+    box 4.6 4.28 -8.5 0.12 0.78 0.75 F2EEE2
+    text 4.74 4.62 -8.5 0.44 8A2A20 159.9
+    text 4.74 3.94 -8.5 0.44 8A2A20 172.4
+    box 4.6 5.42 -8.5 0.16 0.28 0.83 A8322A
+    person 1.6 0 3.4 -60 stand man top jacket B83A2A bottom trousers 3A4A6A hat beanie 2A2A30
+
+shape PS_GREENLAND
+    home GREENLAND | 0.0012 9 16 1 1
+    # Greenland: a red wooden shed with white trim on bare rock, two pumps, a horizontal white tank on cradles, fuel drums and jerry cans.
+    box 0.25 0.03 0 2.25 0.03 4 6A6A68
+    box -4 1.4 0 1.8 1.4 2.6 B02E28
+    gable -4 2.8 0 1.8 2.6 1.4 0.25 2A2A30 B02E28
+    box -2.18 1.4 -2.6 0.03 1.4 0.09 F4F4EE
+    box -2.18 1.4 2.6 0.03 1.4 0.09 F4F4EE
+    casements -2.17 0.9 -2.2 0 1 2.6 1.3 2 1 0.8 1 F4F4EE
+    box -2.17 1.1 1.5 0.02 1.05 0.5 F4F4EE
+    box 0.5 0.12 -1.2 0.45 0.12 0.6 B8B4AC
+    box 0.5 0.75 -1.2 0.28 0.52 0.42 F2F2EE
+    box 0.5 1.52 -1.2 0.3 0.25 0.45 B02E28
+    box 0.81 1.52 -1.2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.8 1.3 -0.9 0.88 0.6 -0.78 0.04 3 1E1E1E
+    box 0.5 0.12 1.2 0.45 0.12 0.6 B8B4AC
+    box 0.5 0.75 1.2 0.28 0.52 0.42 F2F2EE
+    box 0.5 1.52 1.2 0.3 0.25 0.45 2A5A9A
+    box 0.81 1.52 1.2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.8 1.3 1.5 0.88 0.6 1.62 0.04 3 1E1E1E
+    box -3 0.45 4.2 1 0.45 0.15 4A4A4A
+    box -3 0.45 7.2 1 0.45 0.15 4A4A4A
+    tube -3 1.7 3.7 -3 1.7 7.8 1.05 12 ECEEEE
+    tube -3 1.7 4.9 -3 1.7 5.2 1.07 12 B02E28
+    cyl -1.5 0 -3.6 0.33 0.33 0.95 10 2A5A9A
+    cyl -1.5 0.3 -3.6 0.345 0.345 0.06 10 3A3A3A
+    cyl -1.5 0.65 -3.6 0.345 0.345 0.06 10 3A3A3A
+    cyl -2.3 0 -3.9 0.33 0.33 0.95 10 B02E28
+    cyl -2.3 0.3 -3.9 0.345 0.345 0.06 10 3A3A3A
+    cyl -2.3 0.65 -3.9 0.345 0.345 0.06 10 3A3A3A
+    cyl -1.7 0 -4.5 0.33 0.33 0.95 10 2A5A9A
+    cyl -1.7 0.3 -4.5 0.345 0.345 0.06 10 3A3A3A
+    cyl -1.7 0.65 -4.5 0.345 0.345 0.06 10 3A3A3A
+    box -1.6 0.25 3 0.2 0.25 0.1 B02E28
+    box -1.6 0.25 2.7 0.2 0.25 0.1 B02E28
+    box -1.6 0.25 2.4 0.2 0.25 0.1 B02E28
+    blob -6 0 -4 1.6 0.88 1.6 7A7672 0.6 plain
+    blob -1 0 9 1.2 0.66 1.2 7A7672 0.6 plain
+    blob -6 0 3 1.3 0.715 1.3 7A7672 0.6 plain
+    person 1.2 0 -2.2 0 stand man top coat C86A20 bottom trousers 2A2A30 hat beanie 1A3A5A
+
+shape PS_MX_CANOPY
+    home MEXICO | 0.001 11 18 1 1
+    # Mexico: a broad canopy with a sunny orange fascia and a magenta stripe, green-shirted attendants waiting by the pumps, a price board per litre.
+    box 0 0.03 0 5 0.03 9 7A7874
+    cyl -1.59 0 -4 0.22 0.22 4.2 8 F2EEE4
+    cyl 2.59 0 -4 0.22 0.22 4.2 8 F2EEE4
+    cyl -1.59 0 4 0.22 0.22 4.2 8 F2EEE4
+    cyl 2.59 0 4 0.22 0.22 4.2 8 F2EEE4
+    box 0.5 4.7 0 3.8 0.5 6.5 F2EEE4
+    box 0.5 4.7 0 3.88 0.3 6.58 E8821E
+    box 0.5 4.275 0 3.9 0.075 6.6 C8246E
+    box 0.5 4.17 -4.875 2.28 0.03 0.22 FFF4D0 lit
+    box 0.5 4.17 -1.625 2.28 0.03 0.22 FFF4D0 lit
+    box 0.5 4.17 1.625 2.28 0.03 0.22 FFF4D0 lit
+    box 0.5 4.17 4.875 2.28 0.03 0.22 FFF4D0 lit
+    box -0.8 0.12 -4 0.45 0.12 0.6 B8B4AC
+    box -0.8 0.75 -4 0.28 0.52 0.42 F2F2EE
+    box -0.8 1.52 -4 0.3 0.25 0.45 E8821E
+    box -0.49 1.52 -4 0.01 0.16 0.3 F4F4EE lit
+    tube -0.5 1.3 -3.7 -0.42 0.6 -3.58 0.04 3 1E1E1E
+    box 1.9 0.12 -4 0.45 0.12 0.6 B8B4AC
+    box 1.9 0.75 -4 0.28 0.52 0.42 F2F2EE
+    box 1.9 1.52 -4 0.3 0.25 0.45 C8246E
+    box 2.21 1.52 -4 0.01 0.16 0.3 F4F4EE lit
+    tube 2.2 1.3 -3.7 2.28 0.6 -3.58 0.04 3 1E1E1E
+    box -0.8 0.12 4 0.45 0.12 0.6 B8B4AC
+    box -0.8 0.75 4 0.28 0.52 0.42 F2F2EE
+    box -0.8 1.52 4 0.3 0.25 0.45 E8821E
+    box -0.49 1.52 4 0.01 0.16 0.3 F4F4EE lit
+    tube -0.5 1.3 4.3 -0.42 0.6 4.42 0.04 3 1E1E1E
+    box 1.9 0.12 4 0.45 0.12 0.6 B8B4AC
+    box 1.9 0.75 4 0.28 0.52 0.42 F2F2EE
+    box 1.9 1.52 4 0.3 0.25 0.45 C8246E
+    box 2.21 1.52 4 0.01 0.16 0.3 F4F4EE lit
+    tube 2.2 1.3 4.3 2.28 0.6 4.42 0.04 3 1E1E1E
+    text 4.42 4.7 0 0.55 FFF8E8 GASOLINA
+    box -6 1.6 0 1.7 1.6 4.5 F0C848
+    box -6 3.35 0 1.9 0.15 4.7 C8246E
+    box -4.28 1.35 -1.575 0.02 0.85 2.25 BFE0EC glass
+    box -4.28 1.2 2.475 0.02 1.15 0.55 4A4A4E
+    person -0.4 0 2.4 0 stand man top shirt E8821E bottom trousers 3A3A44 hat cap E8821E
+    person 0.8 0 -3 30 wave woman top shirt E8821E bottom trousers 3A3A44 hat cap E8821E
+    cyl -4 0 -6 0.33 0.33 0.95 10 2A6AB0
+    cyl -4 0.3 -6 0.345 0.345 0.06 10 3A3A3A
+    cyl -4 0.65 -6 0.345 0.345 0.06 10 3A3A3A
+    tube -3.6 0.02 6.4 -3.6 0.22 6.4 0.36 10 1E1E1E
+    tube -3.6 0.24 6.4 -3.6 0.44 6.4 0.36 10 2A2A2A
+    tube -3.6 0.46 6.4 -3.6 0.66 6.4 0.36 10 1E1E1E
+    tube -3.6 0.68 6.4 -3.6 0.88 6.4 0.36 10 2A2A2A
+    tube 4.6 0 8.6 4.6 3.4 8.6 0.11 6 9A9CA0
+    box 4.6 4.08 8.6 0.12 0.78 0.75 F2EEE4
+    text 4.74 4.42 8.6 0.44 1E1E24 23.49
+    text 4.74 3.74 8.6 0.44 1E1E24 25.19
+    box 4.6 5.22 8.6 0.16 0.28 0.83 E8821E
+
+shape PS_ISTHMUS
+    home GUATEMALA | 0.0018 10 17 1 1
+    home BELIZE | 0.00057 10 17 1 1
+    home HONDURAS | 0.0015 10 17 1 1
+    home EL SALVADOR | 0.00085 10 17 1 1
+    home NICARAGUA | 0.00072 10 17 1 1
+    home COSTA RICA | 0.00073 10 17 1 1
+    home PANAMA | 0.00068 10 17 1 1
+    home MEXICO | 0.00067 10 17 1 1 | country
+    # Central America: a painted tin canopy on striped posts, a block shop in turquoise with a tin awning, an attendant, a guard on a chair, palms.
+    box 0 0.03 0 4 0.03 7 8A847A
+    cyl -1.6 0 -3.6 0.12 0.12 3.6 8 F4F4EE
+    cyl -1.6 0 -3.6 0.14 0.14 1.1 8 C02E28
+    cyl 2 0 -3.6 0.12 0.12 3.6 8 F4F4EE
+    cyl 2 0 -3.6 0.14 0.14 1.1 8 C02E28
+    cyl -1.6 0 3.6 0.12 0.12 3.6 8 F4F4EE
+    cyl -1.6 0 3.6 0.14 0.14 1.1 8 C02E28
+    cyl 2 0 3.6 0.12 0.12 3.6 8 F4F4EE
+    cyl 2 0 3.6 0.14 0.14 1.1 8 C02E28
+    quad -2.6 4.2 -4.6 -2.6 4.2 4.6 3 3.7 4.6 3 3.7 -4.6 B8BCC0
+    box 3 3.5 0 0.08 0.28 4.6 C02E28
+    box 3.05 3.15 0 0.08 0.1 4.6 F2C828
+    box 0.2 3.55 0 1.4 0.03 2.6 FFF4D0 lit
+    box 0.2 0.12 -2 0.45 0.12 0.6 B8B4AC
+    box 0.2 0.75 -2 0.28 0.52 0.42 F2F2EE
+    box 0.2 1.52 -2 0.3 0.25 0.45 C02E28
+    box 0.51 1.52 -2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.5 1.3 -1.7 0.58 0.6 -1.58 0.04 3 1E1E1E
+    box 0.2 0.12 2 0.45 0.12 0.6 B8B4AC
+    box 0.2 0.75 2 0.28 0.52 0.42 F2F2EE
+    box 0.2 1.52 2 0.3 0.25 0.45 F2C828
+    box 0.51 1.52 2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.5 1.3 2.3 0.58 0.6 2.42 0.04 3 1E1E1E
+    box -5.4 1.5 0 1.6 1.5 4 38A8A0
+    quad -3.8 3 -4.1 -3.8 3 4.1 -2.6 2.55 4.1 -2.6 2.55 -4.1 9A5A3A
+    box -3.78 1.3 -1.8 0.02 0.7 1.4 2A3A40
+    box -3.78 1.1 1.8 0.02 1.05 0.6 F2C828
+    text -3.77 2.3 0 0.4 F4F4EE TIENDA
+    box -2.9 0.45 3 0.22 0.03 0.22 F4F4EE
+    box -3.11 0.75 3 0.02 0.3 0.22 F4F4EE
+    tube -3.08 0 2.82 -3.08 0.45 2.82 0.02 3 F4F4EE
+    tube -3.08 0 3.18 -3.08 0.45 3.18 0.02 3 F4F4EE
+    tube -2.72 0 2.82 -2.72 0.45 2.82 0.02 3 F4F4EE
+    tube -2.72 0 3.18 -2.72 0.45 3.18 0.02 3 F4F4EE
+    person -2.9 0 3 0 sit man seat 0.48 top shirt 3A4A6A bottom trousers 2A2A34 hat cap 2A2A34
+    person 0.9 0 -0.8 0 stand man top tshirt C02E28 bottom trousers 3A3A44 hat cap F4F4EE
+    tube -4 0 -6.5 -3.6 5.5 -6.5 0.18 6 8A7050
+    fronds -3.6 5.5 -6.5 8 2.4 1.1 3E8A34
+    tube -4 0 6.8 -3.6 4.6 6.8 0.18 6 8A7050
+    fronds -3.6 4.6 6.8 8 2.4 1.1 3E8A34
+    tube 3.6 0 -6.4 3.6 3 -6.4 0.11 6 9A9CA0
+    box 3.6 3.68 -6.4 0.12 0.78 0.75 F4F4EE
+    text 3.74 4.02 -6.4 0.44 C02E28 29.80
+    text 3.74 3.34 -6.4 0.44 C02E28 34.50
+
+shape PS_CO_BOMBA
+    home COLOMBIA | 0.001 11 18 1 1
+    home VENEZUELA | 0.00049 11 18 1 1
+    home ECUADOR | 0.0011 11 18 1 1
+    # Colombia, Venezuela, Ecuador: a tall canopy with a broad yellow fascia and green edge, a tiled island, pumps priced by the gallon, motorcycles queueing.
+    box 0 0.03 0 5 0.03 8 7A7874
+    cyl -1.48 0 -3.2 0.24 0.24 4.6 8 F2C228
+    cyl 2.48 0 -3.2 0.24 0.24 4.6 8 F2C228
+    cyl -1.48 0 3.2 0.24 0.24 4.6 8 F2C228
+    cyl 2.48 0 3.2 0.24 0.24 4.6 8 F2C228
+    box 0.5 5.15 0 3.6 0.55 5.5 F2F2EE
+    box 0.5 5.15 0 3.68 0.33 5.58 F2C228
+    box 0.5 4.682 0 3.7 0.083 5.6 2E7A3A
+    box 0.5 4.57 -3.667 2.16 0.03 0.22 FFF4D0 lit
+    box 0.5 4.57 0 2.16 0.03 0.22 FFF4D0 lit
+    box 0.5 4.57 3.667 2.16 0.03 0.22 FFF4D0 lit
+    box 0.5 0.18 -3.2 2.6 0.18 0.9 B85A38
+    box -0.6 0.12 -3.2 0.45 0.12 0.6 B8B4AC
+    box -0.6 0.75 -3.2 0.28 0.52 0.42 2E7A3A
+    box -0.6 1.52 -3.2 0.3 0.25 0.45 F2F2EE
+    box -0.29 1.52 -3.2 0.01 0.16 0.3 F4F4EE lit
+    tube -0.3 1.3 -2.9 -0.22 0.6 -2.78 0.04 3 1E1E1E
+    box 1.7 0.12 -3.2 0.45 0.12 0.6 B8B4AC
+    box 1.7 0.75 -3.2 0.28 0.52 0.42 2E7A3A
+    box 1.7 1.52 -3.2 0.3 0.25 0.45 F2F2EE
+    box 2.01 1.52 -3.2 0.01 0.16 0.3 F4F4EE lit
+    tube 2 1.3 -2.9 2.08 0.6 -2.78 0.04 3 1E1E1E
+    box 0.5 0.18 3.2 2.6 0.18 0.9 B85A38
+    box -0.6 0.12 3.2 0.45 0.12 0.6 B8B4AC
+    box -0.6 0.75 3.2 0.28 0.52 0.42 2E7A3A
+    box -0.6 1.52 3.2 0.3 0.25 0.45 F2F2EE
+    box -0.29 1.52 3.2 0.01 0.16 0.3 F4F4EE lit
+    tube -0.3 1.3 3.5 -0.22 0.6 3.62 0.04 3 1E1E1E
+    box 1.7 0.12 3.2 0.45 0.12 0.6 B8B4AC
+    box 1.7 0.75 3.2 0.28 0.52 0.42 2E7A3A
+    box 1.7 1.52 3.2 0.3 0.25 0.45 F2F2EE
+    box 2.01 1.52 3.2 0.01 0.16 0.3 F4F4EE lit
+    tube 2 1.3 3.5 2.08 0.6 3.62 0.04 3 1E1E1E
+    box -5.8 1.5 0 1.5 1.5 3.8 F2EEE0
+    box -5.8 3.15 0 1.7 0.15 4 B85A38
+    box -4.28 1.35 -1.33 0.02 0.85 1.9 BFE0EC glass
+    box -4.28 1.2 2.09 0.02 1.15 0.55 4A4A4E
+    box -4.27 0.45 0 0.02 0.45 3.8 B85A38
+    moto 2.8 0 -1.2 90 light C02E28
+    moto 2.8 0 0.2 90 light 1E3A7A
+    moto 2.9 0 1.6 90 light 1E1E1E
+    person 2.4 0 2.6 -90 stand man top tshirt F2F2EE bottom trousers 2A3A6A helmet 1E1E1E
+    person 0.6 0 -2 0 stand woman top shirt 2E7A3A bottom trousers 2A2A34 hat cap F2C228
+    tube 4.6 0 6.8 4.6 3.6 6.8 0.11 6 9A9CA0
+    box 4.6 4.28 6.8 0.12 0.78 0.75 2E7A3A
+    text 4.74 4.62 6.8 0.44 FFF060 15800
+    text 4.74 3.94 6.8 0.44 FFF060 10900
+    box 4.6 5.42 6.8 0.16 0.28 0.83 F2C228
+
+shape PS_PE_GRIFO
+    home PERU | 0.0015 10 17 1 1
+    home BOLIVIA | 0.0013 10 17 1 1
+    # Peru: a grifo on the highland road, an adobe office with a red tile roof, a painted wall, a small tin canopy over two pumps, drums and a woman selling fruit.
+    box 0.25 0.03 0 3.25 0.03 6 9A8462
+    box -5 1.4 -2.6 1.6 1.4 2.4 C89060
+    gable -5 2.8 -2.6 1.6 2.4 1.1 0.35 B0482E C89060
+    box -3.38 1 -3.4 0.02 1 0.5 2A5A8A
+    box -3.38 1.5 -1.5 0.02 0.55 0.6 2A3A40
+    box -5.5 1.3 3.4 0.2 1.3 3.4 F2EEE4
+    box -5.28 0.5 3.4 0.02 0.5 3.4 2A6AB8
+    text -5.27 1.75 3.4 0.9 C02E28 GRIFO
+    tube 0.2 0 -1.8 0.2 3.3 -1.8 0.1 6 2A6AB8
+    tube 0.2 0 1.8 0.2 3.3 1.8 0.1 6 2A6AB8
+    box 0.2 3.4 0 1.7 0.08 2.6 B8BCC0
+    box 1.95 3.3 0 0.05 0.18 2.6 C02E28
+    box 0.2 3.27 0 0.9 0.03 1.4 FFF4D0 lit
+    box 0.2 0.12 -0.9 0.45 0.12 0.6 B8B4AC
+    box 0.2 0.75 -0.9 0.28 0.52 0.42 F2F2EE
+    box 0.2 1.52 -0.9 0.3 0.25 0.45 C02E28
+    box 0.51 1.52 -0.9 0.01 0.16 0.3 F4F4EE lit
+    tube 0.5 1.3 -0.6 0.58 0.6 -0.48 0.04 3 1E1E1E
+    box 0.2 0.12 0.9 0.45 0.12 0.6 B8B4AC
+    box 0.2 0.75 0.9 0.28 0.52 0.42 F2F2EE
+    box 0.2 1.52 0.9 0.3 0.25 0.45 2A6AB8
+    box 0.51 1.52 0.9 0.01 0.16 0.3 F4F4EE lit
+    tube 0.5 1.3 1.2 0.58 0.6 1.32 0.04 3 1E1E1E
+    cyl -2.6 0 4.6 0.33 0.33 0.95 10 2A6AB8
+    cyl -2.6 0.3 4.6 0.345 0.345 0.06 10 3A3A3A
+    cyl -2.6 0.65 4.6 0.345 0.345 0.06 10 3A3A3A
+    cyl -2.6 0 5.4 0.33 0.33 0.95 10 C02E28
+    cyl -2.6 0.3 5.4 0.345 0.345 0.06 10 3A3A3A
+    cyl -2.6 0.65 5.4 0.345 0.345 0.06 10 3A3A3A
+    cyl -3.3 0 5 0.33 0.33 0.95 10 2E7A3A
+    cyl -3.3 0.3 5 0.345 0.345 0.06 10 3A3A3A
+    cyl -3.3 0.65 5 0.345 0.345 0.06 10 3A3A3A
+    tube -1.6 0 -4.6 -1.6 0.72 -4.6 0.04 4 8A8A8A
+    cyl -1.6 0.72 -4.6 0.45 0.45 0.04 8 E8E0C8
+    blob -1.85 0.86 -4.75 0.16 0.12 0.16 E88A1E plain
+    blob -1.6 0.86 -4.6 0.16 0.12 0.16 E8C81E plain
+    blob -1.35 0.86 -4.45 0.16 0.12 0.16 8AB02E plain
+    person -2.2 0 -4.6 0 sit woman seat 0.42 long top shirt E8E0D0 shawl C83A6A bottom longskirt 2A2A6A hat bowler 4A3426
+    person 1 0 0 0 stand man top jacket 2A6AB8 bottom trousers 2A2A30 hat chullo C0402E
+    tube 2.8 0 -6.4 2.8 2.8 -6.4 0.11 6 9A9CA0
+    box 2.8 3.48 -6.4 0.12 0.78 0.75 F2EEE4
+    text 2.94 3.82 -6.4 0.44 C02E28 16.90
+    text 2.94 3.14 -6.4 0.44 C02E28 18.40
+
+shape PS_BR_POSTO
+    home BRAZIL | 0.00049 12 19 1 1
+    # Brazil: a very tall, long posto canopy in white with a red-and-yellow crest, frentistas at the pumps, a lanchonete with red tables behind.
+    box -0.25 0.03 0 5.75 0.03 10 7A7874
+    cyl -1.7 0 -5 0.26 0.26 5.4 8 E8E8E4
+    cyl 2.7 0 -5 0.26 0.26 5.4 8 E8E8E4
+    cyl -1.7 0 5 0.26 0.26 5.4 8 E8E8E4
+    cyl 2.7 0 5 0.26 0.26 5.4 8 E8E8E4
+    box 0.5 6 0 4 0.6 8.5 F4F4F0
+    box 0.5 6 0 4.08 0.36 8.58 D83A28
+    box 0.5 5.49 0 4.1 0.09 8.6 F2B820
+    box 0.5 5.37 -6.8 2.4 0.03 0.22 FFF4D0 lit
+    box 0.5 5.37 -3.4 2.4 0.03 0.22 FFF4D0 lit
+    box 0.5 5.37 0 2.4 0.03 0.22 FFF4D0 lit
+    box 0.5 5.37 3.4 2.4 0.03 0.22 FFF4D0 lit
+    box 0.5 5.37 6.8 2.4 0.03 0.22 FFF4D0 lit
+    box -1.6 0.12 -5 0.45 0.12 0.6 B8B4AC
+    box -1.6 0.75 -5 0.28 0.52 0.42 F2F2EE
+    box -1.6 1.52 -5 0.3 0.25 0.45 D83A28
+    box -1.29 1.52 -5 0.01 0.16 0.3 F4F4EE lit
+    tube -1.3 1.3 -4.7 -1.22 0.6 -4.58 0.04 3 1E1E1E
+    box 2.4 0.12 -5 0.45 0.12 0.6 B8B4AC
+    box 2.4 0.75 -5 0.28 0.52 0.42 F2F2EE
+    box 2.4 1.52 -5 0.3 0.25 0.45 F2B820
+    box 2.71 1.52 -5 0.01 0.16 0.3 F4F4EE lit
+    tube 2.7 1.3 -4.7 2.78 0.6 -4.58 0.04 3 1E1E1E
+    box -1.6 0.12 0 0.45 0.12 0.6 B8B4AC
+    box -1.6 0.75 0 0.28 0.52 0.42 F2F2EE
+    box -1.6 1.52 0 0.3 0.25 0.45 D83A28
+    box -1.29 1.52 0 0.01 0.16 0.3 F4F4EE lit
+    tube -1.3 1.3 0.3 -1.22 0.6 0.42 0.04 3 1E1E1E
+    box 2.4 0.12 0 0.45 0.12 0.6 B8B4AC
+    box 2.4 0.75 0 0.28 0.52 0.42 F2F2EE
+    box 2.4 1.52 0 0.3 0.25 0.45 F2B820
+    box 2.71 1.52 0 0.01 0.16 0.3 F4F4EE lit
+    tube 2.7 1.3 0.3 2.78 0.6 0.42 0.04 3 1E1E1E
+    box -1.6 0.12 5 0.45 0.12 0.6 B8B4AC
+    box -1.6 0.75 5 0.28 0.52 0.42 F2F2EE
+    box -1.6 1.52 5 0.3 0.25 0.45 D83A28
+    box -1.29 1.52 5 0.01 0.16 0.3 F4F4EE lit
+    tube -1.3 1.3 5.3 -1.22 0.6 5.42 0.04 3 1E1E1E
+    box 2.4 0.12 5 0.45 0.12 0.6 B8B4AC
+    box 2.4 0.75 5 0.28 0.52 0.42 F2F2EE
+    box 2.4 1.52 5 0.3 0.25 0.45 F2B820
+    box 2.71 1.52 5 0.01 0.16 0.3 F4F4EE lit
+    tube 2.7 1.3 5.3 2.78 0.6 5.42 0.04 3 1E1E1E
+    text 4.62 6 0 0.75 FFF8E8 POSTO
+    box -7.6 1.6 0 1.8 1.6 6.5 F2EEE4
+    box -7.6 3.35 0 2 0.15 6.7 D83A28
+    box -5.78 1.35 -2.275 0.02 0.85 3.25 BFE0EC glass
+    box -5.78 1.2 3.575 0.02 1.15 0.55 4A4A4E
+    text -5.78 2.75 0 0.45 D83A28 LANCHONETE
+    tube -4.6 0 -4.6 -4.6 0.72 -4.6 0.04 4 8A8A8A
+    cyl -4.6 0.72 -4.6 0.45 0.45 0.04 8 D83A28
+    box -4.6 0.45 -3.85 0.22 0.03 0.22 D83A28
+    box -4.81 0.75 -3.85 0.02 0.3 0.22 D83A28
+    tube -4.78 0 -4.03 -4.78 0.45 -4.03 0.02 3 D83A28
+    tube -4.78 0 -3.67 -4.78 0.45 -3.67 0.02 3 D83A28
+    tube -4.42 0 -4.03 -4.42 0.45 -4.03 0.02 3 D83A28
+    tube -4.42 0 -3.67 -4.42 0.45 -3.67 0.02 3 D83A28
+    tube -4.6 0 -2.2 -4.6 0.72 -2.2 0.04 4 8A8A8A
+    cyl -4.6 0.72 -2.2 0.45 0.45 0.04 8 D83A28
+    box -4.6 0.45 -1.45 0.22 0.03 0.22 D83A28
+    box -4.81 0.75 -1.45 0.02 0.3 0.22 D83A28
+    tube -4.78 0 -1.63 -4.78 0.45 -1.63 0.02 3 D83A28
+    tube -4.78 0 -1.27 -4.78 0.45 -1.27 0.02 3 D83A28
+    tube -4.42 0 -1.63 -4.42 0.45 -1.63 0.02 3 D83A28
+    tube -4.42 0 -1.27 -4.42 0.45 -1.27 0.02 3 D83A28
+    tube -4.6 0 3.6 -4.6 0.72 3.6 0.04 4 8A8A8A
+    cyl -4.6 0.72 3.6 0.45 0.45 0.04 8 D83A28
+    box -4.6 0.45 4.35 0.22 0.03 0.22 D83A28
+    box -4.81 0.75 4.35 0.02 0.3 0.22 D83A28
+    tube -4.78 0 4.17 -4.78 0.45 4.17 0.02 3 D83A28
+    tube -4.78 0 4.53 -4.78 0.45 4.53 0.02 3 D83A28
+    tube -4.42 0 4.17 -4.42 0.45 4.17 0.02 3 D83A28
+    tube -4.42 0 4.53 -4.42 0.45 4.53 0.02 3 D83A28
+    person -4.6 0 -3.85 0 sit man seat 0.48 top tshirt 2A7A4A bottom shorts 3A4A6A
+    person 0.4 0 1.6 20 thumb man top shirt D83A28 bottom trousers 2A2A34 hat cap F2B820
+    person 1.4 0 -4 -20 stand woman long top shirt D83A28 bottom trousers 2A2A34 hat cap F2B820
+    tube 5 0 10.2 5 4 10.2 0.11 6 9A9CA0
+    box 5 5.02 10.2 0.12 1.12 0.75 F4F4F0
+    text 5.14 5.7 10.2 0.44 1A1A20 5.89
+    text 5.14 5.02 10.2 0.44 1A1A20 3.99
+    text 5.14 4.34 10.2 0.44 1A1A20 6.09
+    box 5 6.5 10.2 0.16 0.28 0.83 D83A28
+
+shape PS_BR_ROCA
+    home BRAZIL | 0.00054 10 17 1 1 | country
+    # Brazil countryside: a low whitewashed posto with a long clay tile roof on wooden posts, blue shutters, one pump and a hand-painted sign, a parked motorcycle.
+    box 0.5 0.03 0 2.5 0.03 6 A86840
+    box -5 1.5 0 1.8 1.5 4.2 F4F0E4
+    box -3.18 0.5 0 0.02 0.5 4.2 2A5AA8
+    gable -4.2 3 0 2.9 4.8 1.6 0.4 B8532E F4F0E4
+    tube -1.5 0 -4.4 -1.5 3 -4.4 0.09 6 6A4A30
+    tube -1.5 0 -1.5 -1.5 3 -1.5 0.09 6 6A4A30
+    tube -1.5 0 1.5 -1.5 3 1.5 0.09 6 6A4A30
+    tube -1.5 0 4.4 -1.5 3 4.4 0.09 6 6A4A30
+    casements -3.17 1 -3.8 0 1 3 1.5 2 1 0.8 1.1 2A5AA8 shutters 2A5AA8
+    box -3.17 1.15 2.2 0.02 1.15 0.6 2A5AA8
+    box 0.8 0.1 0 0.35 0.1 0.35 9A968E
+    box 0.8 0.95 0 0.24 0.75 0.24 D83A28
+    box 0.8 1.95 0 0.27 0.27 0.27 D83A28
+    box 1.08 1.95 0 0.01 0.19 0.19 F4F0E0
+    cyl 0.8 2.22 0 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0.8 2.62 0 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0.8 1.6 0.24 0.9 0.7 0.42 0.04 3 1E1E1E
+    box 1 1.4 3.8 0.08 0.6 0.9 F2D028
+    text 1.1 1.4 3.8 0.5 2A5AA8 POSTO
+    tube 1 0 3.8 1 0.8 3.8 0.06 4 6A4A30
+    moto -0.2 0 -3.4 60 light 1E3A7A
+    person -2.4 0 2.6 0 sit elder man seat 0.45 top shirt E8E0C8 bottom trousers 6A5A4A hat straw D8B870
+    box -2.4 0.45 2.6 0.22 0.03 0.22 6A4A30
+    box -2.61 0.75 2.6 0.02 0.3 0.22 6A4A30
+    tube -2.58 0 2.42 -2.58 0.45 2.42 0.02 3 6A4A30
+    tube -2.58 0 2.78 -2.58 0.45 2.78 0.02 3 6A4A30
+    tube -2.22 0 2.42 -2.22 0.45 2.42 0.02 3 6A4A30
+    tube -2.22 0 2.78 -2.22 0.45 2.78 0.02 3 6A4A30
+    tube -1.6 0.02 -5.4 -1.6 0.22 -5.4 0.36 10 1E1E1E
+    tube -1.6 0.24 -5.4 -1.6 0.44 -5.4 0.36 10 2A2A2A
+    tube -1.6 0.46 -5.4 -1.6 0.66 -5.4 0.36 10 1E1E1E
+
+shape PS_AR_NAFTA
+    home ARGENTINA | 0.00099 11 18 1 1
+    home URUGUAY | 0.00093 11 18 1 1
+    home PARAGUAY | 0.0011 11 18 1 1
+    # Argentina, Uruguay, Paraguay: a 1950s estacion with a thin curved-nose slab in cream over two pumps, a dark green fin with NAFTA, a brick cafe with parrilla smoke stack.
+    box 0 0.03 0 4 0.03 8 7A7874
+    box -0.8 3.7 0 3 0.18 4.4 F0E6CC
+    cyl -0.8 3.52 -4.4 3 3 0.36 14 F0E6CC
+    cyl -0.8 3.52 4.4 3 3 0.36 14 F0E6CC
+    box 2.22 3.7 0 0.04 0.09 4.4 1E5A40
+    cyl -0.8 0 -3 0.24 0.24 3.55 10 1E5A40
+    cyl -0.8 0 3 0.24 0.24 3.55 10 1E5A40
+    box -0.8 3.49 0 1.8 0.03 3.6 FFF4D0 lit
+    box -0.8 5.2 0 0.35 1.35 0.9 1E5A40
+    box -0.8 6.7 0 0.45 0.15 1 F0E6CC
+    text -0.43 6.2 0 0.4 F0E6CC N
+    text -0.43 5.74 0 0.4 F0E6CC A
+    text -0.43 5.28 0 0.4 F0E6CC F
+    text -0.43 4.82 0 0.4 F0E6CC T
+    text -0.43 4.36 0 0.4 F0E6CC A
+    box 0.9 0.12 -1.6 0.45 0.12 0.6 B8B4AC
+    box 0.9 0.75 -1.6 0.28 0.52 0.42 F0E6CC
+    box 0.9 1.52 -1.6 0.3 0.25 0.45 1E5A40
+    box 1.21 1.52 -1.6 0.01 0.16 0.3 F4F4EE lit
+    tube 1.2 1.3 -1.3 1.28 0.6 -1.18 0.04 3 1E1E1E
+    box 0.9 0.12 1.6 0.45 0.12 0.6 B8B4AC
+    box 0.9 0.75 1.6 0.28 0.52 0.42 F0E6CC
+    box 0.9 1.52 1.6 0.3 0.25 0.45 1E5A40
+    box 1.21 1.52 1.6 0.01 0.16 0.3 F4F4EE lit
+    tube 1.2 1.3 1.9 1.28 0.6 2.02 0.04 3 1E1E1E
+    box -6 1.7 0 1.8 1.7 4.6 B86848
+    box -6 3.5 0 2 0.15 4.8 F0E6CC
+    casements -4.18 0.9 -4.2 0 1 5.4 1.7 3 1 1.3 1.3 F0E6CC
+    box -4.18 1.2 2.8 0.02 1.2 0.6 1E5A40
+    box -6.8 4.4 3 0.45 0.9 0.45 8A4A34
+    tube -3.2 0 -5.6 -3.2 0.72 -5.6 0.04 4 8A8A8A
+    cyl -3.2 0.72 -5.6 0.45 0.45 0.04 8 F0E6CC
+    box -3.2 0.45 -4.9 0.22 0.03 0.22 1E5A40
+    box -3.41 0.75 -4.9 0.02 0.3 0.22 1E5A40
+    tube -3.38 0 -5.08 -3.38 0.45 -5.08 0.02 3 1E5A40
+    tube -3.38 0 -4.72 -3.38 0.45 -4.72 0.02 3 1E5A40
+    tube -3.02 0 -5.08 -3.02 0.45 -5.08 0.02 3 1E5A40
+    tube -3.02 0 -4.72 -3.02 0.45 -4.72 0.02 3 1E5A40
+    person -3.2 0 -4.9 -90 sit elder man seat 0.48 top shirt F2F2EE bottom trousers 3A3A44 hat flatcap 4A4A50
+    person 0.2 0 3 0 stand man top shirt 1E5A40 bottom trousers 2A2A30 hat cap 1E5A40
+    tube 3.4 0 7.4 3.4 3.2 7.4 0.11 6 9A9CA0
+    box 3.4 3.88 7.4 0.12 0.78 0.75 1E5A40
+    text 3.54 4.22 7.4 0.44 F4ECD0 1250
+    text 3.54 3.54 7.4 0.44 F4ECD0 1520
+
+shape PS_PATAGONIA
+    home region:ARGENTINA/SANTA CRUZ, region:ARGENTINA/RIO NEGRO, region:CHILE/MAGALLANES | 0.0004 10 17 1 1 | country
+    home region:ARGENTINA/CHUBUT, region:ARGENTINA/NEUQUEN | 0.00012 10 17 1 1 | country
+    home region:ARGENTINA/TIERRA DEL FUEGO | 0.00023 10 17 1 1 | country
+    home region:CHILE/AYSEN | 0.00025 10 17 1 1 | country
+    # Patagonia and the far south: a red corrugated shed with a steep roof, a tall windbreak wall of planks beside two pumps, everything low against the wind.
+    box 0 0.03 0 3 0.03 6 8A8272
+    box -4.6 1.3 -1.5 1.8 1.3 3 A8382C
+    box -2.79 1.3 -4.3 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -3.83 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -3.36 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -2.89 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -2.42 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -1.95 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -1.48 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -1.01 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -0.54 0.01 1.3 0.04 84281E
+    box -2.79 1.3 -0.07 0.01 1.3 0.04 84281E
+    box -2.79 1.3 0.4 0.01 1.3 0.04 84281E
+    box -2.79 1.3 0.87 0.01 1.3 0.04 84281E
+    box -2.79 1.3 1.34 0.01 1.3 0.04 84281E
+    gable -4.6 2.6 -1.5 1.8 3 1.7 0.2 8A9098 A8382C
+    casements -2.77 0.9 -4 0 1 3 1.2 2 1 0.8 0.9 F2F2EE
+    box -2.77 1.05 0.6 0.02 1 0.5 F2F2EE
+    box -1.8 1.35 3 0.06 1.35 0.17 786448
+    box -1.78 1.35 3.4 0.06 1.35 0.17 8A7458
+    box -1.76 1.35 3.8 0.06 1.35 0.17 786448
+    box -1.74 1.35 4.2 0.06 1.35 0.17 8A7458
+    box -1.72 1.35 4.6 0.06 1.35 0.17 786448
+    box -1.7 1.35 5 0.06 1.35 0.17 8A7458
+    box -1.68 1.35 5.4 0.06 1.35 0.17 786448
+    box -1.66 1.35 5.8 0.06 1.35 0.17 8A7458
+    box -1.64 1.35 6.2 0.06 1.35 0.17 786448
+    box -1.62 1.35 6.6 0.06 1.35 0.17 8A7458
+    box -1.6 1.35 7 0.06 1.35 0.17 786448
+    box -1.58 1.35 7.4 0.06 1.35 0.17 8A7458
+    box 0.3 0.12 -1.4 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 -1.4 0.28 0.52 0.42 E8E4D8
+    box 0.3 1.52 -1.4 0.3 0.25 0.45 A8382C
+    box 0.61 1.52 -1.4 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 -1.1 0.68 0.6 -0.98 0.04 3 1E1E1E
+    box 0.3 0.12 1 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 1 0.28 0.52 0.42 E8E4D8
+    box 0.3 1.52 1 0.3 0.25 0.45 2A4A6A
+    box 0.61 1.52 1 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 1.3 0.68 0.6 1.42 0.04 3 1E1E1E
+    box 0.3 2.9 -4.6 0.08 0.45 1 F2F2EE
+    text 0.4 2.9 -4.6 0.5 A8382C NAFTA
+    tube 0.3 0 -4.6 0.3 2.45 -4.6 0.08 5 6A6A6A
+    cyl -1 0 4.2 0.33 0.33 0.95 10 A8382C
+    cyl -1 0.3 4.2 0.345 0.345 0.06 10 3A3A3A
+    cyl -1 0.65 4.2 0.345 0.345 0.06 10 3A3A3A
+    cyl -0.9 0 5 0.33 0.33 0.95 10 3A5A3A
+    cyl -0.9 0.3 5 0.345 0.345 0.06 10 3A3A3A
+    cyl -0.9 0.65 5 0.345 0.345 0.06 10 3A3A3A
+    person 1 0 -0.3 0 stand man top coat 2A4A6A bottom trousers 2A2A30 hat beanie B8402E
+
+shape PS_CL_BENCINA
+    home CHILE | 0.0011 11 18 1 1
+    # Chile: a slim modern canopy with a copper fascia on angled steel legs, two pumps, a small glass kiosk, the price board in pesos.
+    box 0 0.03 0 4 0.03 7 7A7874
+    tube -1.6 0 -3 0.2 4.2 -3 0.18 8 4A4E54
+    tube -1.6 0 3 0.2 4.2 3 0.18 8 4A4E54
+    box 0.3 4.4 0 2.8 0.22 5 E8E8E4
+    box 0.3 4.4 0 2.86 0.16 5.06 B8682E
+    box 0.3 4.15 0 1.8 0.03 3.8 FFF4D0 lit
+    text 3.2 4.4 0 0.28 FFF4E0 BENCINA
+    box 0.6 0.12 -2 0.45 0.12 0.6 B8B4AC
+    box 0.6 0.75 -2 0.28 0.52 0.42 E8E8E4
+    box 0.6 1.52 -2 0.3 0.25 0.45 B8682E
+    box 0.91 1.52 -2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.9 1.3 -1.7 0.98 0.6 -1.58 0.04 3 1E1E1E
+    box 0.6 0.12 2 0.45 0.12 0.6 B8B4AC
+    box 0.6 0.75 2 0.28 0.52 0.42 E8E8E4
+    box 0.6 1.52 2 0.3 0.25 0.45 B8682E
+    box 0.91 1.52 2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.9 1.3 2.3 0.98 0.6 2.42 0.04 3 1E1E1E
+    box -5 1.4 0 1.5 1.4 3 3A3E46
+    box -3.48 1.45 -0.4 0.02 1.1 2.3 BFE0EC glass
+    box -5 2.95 0 1.8 0.15 3.4 B8682E
+    person 1.4 0 1 0 stand man top jacket C02E28 bottom trousers 2A2A30 hat cap C02E28
+    tube -3 0.02 4.6 -3 0.22 4.6 0.36 10 1E1E1E
+    tube -3 0.24 4.6 -3 0.44 4.6 0.36 10 2A2A2A
+    tube -3 0.46 4.6 -3 0.66 4.6 0.36 10 1E1E1E
+    tube 3.6 0 -6.4 3.6 3.4 -6.4 0.11 6 9A9CA0
+    box 3.6 4.08 -6.4 0.12 0.78 0.75 3A3E46
+    text 3.74 4.42 -6.4 0.44 FFB060 1290
+    text 3.74 3.74 -6.4 0.44 FFB060 1060
+    box 3.6 5.22 -6.4 0.16 0.28 0.83 B8682E
+
+shape PS_CARIB_STORE
+    home GUYANA | 0.00062 9 16 1 1
+    home SURINAME | 0.0006 9 16 1 1
+    home ANTIGUA AND BARBUDA | 0.0019 9 16 1 1
+    home DOMINICA | 0.00066 9 16 1 1
+    home GRENADA, SAINT LUCIA | 0.0012 9 16 1 1
+    home SAINT KITTS AND NEVIS | 0.0007 9 16 1 1
+    home SAINT VINCENT | 0.00064 9 16 1 1
+    home JAMAICA | 0.00039 9 16 1 1 | country
+    home BARBADOS | 0.0011 9 16 1 1 | country
+    home TRINIDAD AND TOBAGO | 0.00092 9 16 1 1 | country
+    home BAHAMAS | 0.00037 9 16 1 1 | country
+    home HAITI | 0.00026 9 16 1 1 | country
+    # The small islands and the Guianas: a pastel wooden shop on short stilts with a red hip roof, louvred shutters, two pumps and coloured drums.
+    box 0.25 0.03 0 2.25 0.03 5 9A9488
+    box -5.8 0.3 -2.8 0.15 0.3 0.15 7A6A5A
+    box -5.8 0.3 0 0.15 0.3 0.15 7A6A5A
+    box -5.8 0.3 2.8 0.15 0.3 0.15 7A6A5A
+    box -3 0.3 -2.8 0.15 0.3 0.15 7A6A5A
+    box -3 0.3 0 0.15 0.3 0.15 7A6A5A
+    box -3 0.3 2.8 0.15 0.3 0.15 7A6A5A
+    box -4.4 2.1 0 1.7 1.5 3.2 6CC8C0
+    hip -4.4 3.6 0 1.7 3.2 1.5 0.6 C8402E
+    casements -2.68 1.4 -3 0 1 3.6 1.6 2 1 0.9 1.2 F4F4EE shutters F2A0A8
+    box -2.68 1.75 1.8 0.02 1.15 0.55 F2D060
+    box -2.3 0.45 1.8 0.35 0.15 0.7 8A6A48
+    quad -2.7 3.3 -3.2 -2.7 3.3 3.2 -1.3 2.8 3.2 -1.3 2.8 -3.2 F4F4EE
+    text -2.66 3 -1 0.35 C8402E GAS
+    box 0.2 0.12 -1 0.45 0.12 0.6 B8B4AC
+    box 0.2 0.75 -1 0.28 0.52 0.42 F2D060
+    box 0.2 1.52 -1 0.3 0.25 0.45 C8402E
+    box 0.51 1.52 -1 0.01 0.16 0.3 F4F4EE lit
+    tube 0.5 1.3 -0.7 0.58 0.6 -0.58 0.04 3 1E1E1E
+    box 0.2 0.12 1.2 0.45 0.12 0.6 B8B4AC
+    box 0.2 0.75 1.2 0.28 0.52 0.42 F2D060
+    box 0.2 1.52 1.2 0.3 0.25 0.45 2A7AB0
+    box 0.51 1.52 1.2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.5 1.3 1.5 0.58 0.6 1.62 0.04 3 1E1E1E
+    cyl -1.6 0 -4 0.33 0.33 0.95 10 2A7AB0
+    cyl -1.6 0.3 -4 0.345 0.345 0.06 10 3A3A3A
+    cyl -1.6 0.65 -4 0.345 0.345 0.06 10 3A3A3A
+    cyl -2.3 0 -4.4 0.33 0.33 0.95 10 C8402E
+    cyl -2.3 0.3 -4.4 0.345 0.345 0.06 10 3A3A3A
+    cyl -2.3 0.65 -4.4 0.345 0.345 0.06 10 3A3A3A
+    cyl -1.5 0 -4.8 0.33 0.33 0.95 10 F2D060
+    cyl -1.5 0.3 -4.8 0.345 0.345 0.06 10 3A3A3A
+    cyl -1.5 0.65 -4.8 0.345 0.345 0.06 10 3A3A3A
+    tube -4 0 -6.4 -3.4 5 -6.4 0.17 6 8A7050
+    fronds -3.4 5 -6.4 8 2.3 1 3E9A38
+    tube -4 0 5.4 -3.4 5.8 5.4 0.17 6 8A7050
+    fronds -3.4 5.8 5.4 8 2.3 1 3E9A38
+    person -2 0 1.8 0 sit woman seat 0.6 full dress F2A030 hat scarf F4F4EE
+    person 1 0 0.2 0 stand man top sleeveless F2F2EE bottom shorts 3A5A3A hat cap 2A7AB0
+
+shape PS_CARIB_CANOPY
+    home JAMAICA | 0.00044 11 18 1 1
+    home BARBADOS | 0.00091 11 18 1 1
+    home TRINIDAD AND TOBAGO | 0.00066 11 18 1 1
+    home BAHAMAS | 0.0005 11 18 1 1
+    home HAITI | 0.00026 11 18 1 1
+    home DOMINICAN REPUBLIC | 0.001 11 18 1 1
+    home CUBA | 0.00086 11 18 1 1
+    # The bigger islands: a bright canopy with a sea-blue fascia and coral stripe under a white hip roof, a shop with arches, attendants in uniform.
+    box -0.25 0.03 0 4.75 0.03 8 7A7874
+    cyl -1.67 0 -3 0.2 0.2 3.9 8 F4F4EE
+    cyl 2.07 0 -3 0.2 0.2 3.9 8 F4F4EE
+    cyl -1.67 0 3 0.2 0.2 3.9 8 F4F4EE
+    cyl 2.07 0 3 0.2 0.2 3.9 8 F4F4EE
+    box 0.2 4.25 0 3.4 0.35 5 F4F4EE
+    box 0.2 4.25 0 3.48 0.21 5.08 1E90B0
+    box 0.2 3.953 0 3.5 0.052 5.1 F26A5A
+    box 0.2 3.87 -3.333 2.04 0.03 0.22 FFF4D0 lit
+    box 0.2 3.87 0 2.04 0.03 0.22 FFF4D0 lit
+    box 0.2 3.87 3.333 2.04 0.03 0.22 FFF4D0 lit
+    hip 0.2 4.6 0 3 4.6 1.2 0.3 F4F4EE
+    box -0.6 0.12 -3 0.45 0.12 0.6 B8B4AC
+    box -0.6 0.75 -3 0.28 0.52 0.42 F4F4EE
+    box -0.6 1.52 -3 0.3 0.25 0.45 1E90B0
+    box -0.29 1.52 -3 0.01 0.16 0.3 F4F4EE lit
+    tube -0.3 1.3 -2.7 -0.22 0.6 -2.58 0.04 3 1E1E1E
+    box 1.4 0.12 -3 0.45 0.12 0.6 B8B4AC
+    box 1.4 0.75 -3 0.28 0.52 0.42 F4F4EE
+    box 1.4 1.52 -3 0.3 0.25 0.45 F26A5A
+    box 1.71 1.52 -3 0.01 0.16 0.3 F4F4EE lit
+    tube 1.7 1.3 -2.7 1.78 0.6 -2.58 0.04 3 1E1E1E
+    box -0.6 0.12 3 0.45 0.12 0.6 B8B4AC
+    box -0.6 0.75 3 0.28 0.52 0.42 F4F4EE
+    box -0.6 1.52 3 0.3 0.25 0.45 1E90B0
+    box -0.29 1.52 3 0.01 0.16 0.3 F4F4EE lit
+    tube -0.3 1.3 3.3 -0.22 0.6 3.42 0.04 3 1E1E1E
+    box 1.4 0.12 3 0.45 0.12 0.6 B8B4AC
+    box 1.4 0.75 3 0.28 0.52 0.42 F4F4EE
+    box 1.4 1.52 3 0.3 0.25 0.45 F26A5A
+    box 1.71 1.52 3 0.01 0.16 0.3 F4F4EE lit
+    tube 1.7 1.3 3.3 1.78 0.6 3.42 0.04 3 1E1E1E
+    box -5.8 1.6 0 1.5 1.6 4.2 F8C8A0
+    hip -5.8 3.2 0 1.5 4.2 1.2 0.5 2A8A90
+    box -4.28 1 -2.6 0.02 1 0.75 2A4A50
+    tube -4.3 2 -2.6 -4.26 2 -2.6 0.75 12 2A4A50
+    box -4.28 1 0 0.02 1 0.75 2A4A50
+    tube -4.3 2 0 -4.26 2 0 0.75 12 2A4A50
+    box -4.28 1 2.6 0.02 1 0.75 2A4A50
+    tube -4.3 2 2.6 -4.26 2 2.6 0.75 12 2A4A50
+    person 0.4 0 -1.6 0 stand man top shirt 1E90B0 bottom trousers 2A2A34 hat cap 1E90B0
+    person -3.4 0 2 0 stand woman top shirt 1E90B0 bottom midiskirt 2A2A34
+    moto 2.6 0 1 90 light C02E28
+    tube -3.5 0 6.6 -3 5.2 6.6 0.18 6 8A7050
+    fronds -3 5.2 6.6 8 2.3 1 3E9A38
+    tube 3.8 0 -6.6 3.8 3 -6.6 0.11 6 9A9CA0
+    box 3.8 3.68 -6.6 0.12 0.78 0.75 1E90B0
+    text 3.94 4.02 -6.6 0.44 FFF8E0 265.5
+    text 3.94 3.34 -6.6 0.44 FFF8E0 289.0
+    box 3.8 4.82 -6.6 0.16 0.28 0.83 F26A5A
+
+shape PS_UK_GARAGE
+    home ENGLAND | 0.0022 10 17 1 1
+    home SCOTLAND | 0.0021 10 17 1 1
+    home WALES | 0.0011 10 17 1 1
+    home NORTHERN IRELAND | 0.0004 10 17 1 1
+    # Britain: a brick village garage with two workshop doors and a slate roof, a little flat canopy with two pumps, tyres and a price board in pence.
+    box 0 0.03 0 3 0.03 7 5E5E60
+    box -5.4 1.6 0 1.9 1.6 4.8 A8543C
+    gable -5.4 3.2 0 1.9 4.8 1.8 0.3 4A525A A8543C
+    box -3.48 1.3 -2.8 0.02 1.3 1.3 2E5A3E
+    box -3.45 1.3 -3.45 0.01 1.3 0.03 C8C8C0
+    box -3.45 1.3 -2.8 0.01 1.3 0.03 C8C8C0
+    box -3.45 1.3 -2.15 0.01 1.3 0.03 C8C8C0
+    box -3.48 1.3 0.2 0.02 1.3 1.3 2E5A3E
+    box -3.45 1.3 -0.45 0.01 1.3 0.03 C8C8C0
+    box -3.45 1.3 0.2 0.01 1.3 0.03 C8C8C0
+    box -3.45 1.3 0.85 0.01 1.3 0.03 C8C8C0
+    box -3.46 2.9 -1.3 0.02 0.28 2.9 F2F0E8
+    text -3.43 2.9 -1.3 0.4 2E5A3E MOTOR REPAIRS
+    casements -3.47 0.9 2.2 0 1 1.2 1.3 1 1 0.9 1 F2F0E8
+    box -3.47 1.05 4.1 0.02 1.05 0.45 2E5A3E
+    cyl 0.3 0 -2.4 0.1 0.1 3.2 8 F2F0E8
+    cyl 0.3 0 2.4 0.1 0.1 3.2 8 F2F0E8
+    box 0.3 3.4 0 1.6 0.22 3.2 F2F0E8
+    box 0.3 3.4 0 1.64 0.12 3.24 6A2A7A
+    box 0.3 3.15 0 0.9 0.03 2.2 FFF4D0 lit
+    text 1.97 3.4 0 0.3 F2F0E8 PETROL
+    box 0.3 0.12 -1.2 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 -1.2 0.28 0.52 0.42 F2F0E8
+    box 0.3 1.52 -1.2 0.3 0.25 0.45 6A2A7A
+    box 0.61 1.52 -1.2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 -0.9 0.68 0.6 -0.78 0.04 3 1E1E1E
+    box 0.3 0.12 1.2 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 1.2 0.28 0.52 0.42 F2F0E8
+    box 0.3 1.52 1.2 0.3 0.25 0.45 6A2A7A
+    box 0.61 1.52 1.2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 1.5 0.68 0.6 1.62 0.04 3 1E1E1E
+    tube -2.6 0.02 5.4 -2.6 0.22 5.4 0.36 10 1E1E1E
+    tube -2.6 0.24 5.4 -2.6 0.44 5.4 0.36 10 2A2A2A
+    tube -2.6 0.46 5.4 -2.6 0.66 5.4 0.36 10 1E1E1E
+    tube -2.6 0.68 5.4 -2.6 0.88 5.4 0.36 10 2A2A2A
+    tube -2.6 0.02 6.2 -2.6 0.22 6.2 0.36 10 1E1E1E
+    tube -2.6 0.24 6.2 -2.6 0.44 6.2 0.36 10 2A2A2A
+    tube 2.6 0 -6.2 2.6 2.6 -6.2 0.11 6 9A9CA0
+    box 2.6 3.28 -6.2 0.12 0.78 0.75 1E1E24
+    text 2.74 3.62 -6.2 0.44 FFF060 141.9
+    text 2.74 2.94 -6.2 0.44 FFF060 148.7
+    person -2.6 0 0.4 0 stand man top shirt 2A3A6A bottom trousers 2A3A6A hat flatcap 6A6254
+
+shape PS_IE_PUMP
+    home IRELAND | 0.0033 9 14 1 1
+    home NORTHERN IRELAND | 0.00044 9 14 1 1 | country
+    # Ireland: a two-storey village shopfront painted deep red with a cream fascia, hanging baskets, and a single petrol pump at the kerb.
+    box -0.4 0.03 0 2 0.03 4 6A6A6A
+    box -4.6 2.7 0 2 2.7 3.8 E8D8A8
+    gable -4.6 5.4 0 2 3.8 1.5 0.2 4A4E58 E8D8A8
+    box -4.6 7 -3.2 0.4 0.5 0.3 B8B0A0
+    box -4.6 7 3.2 0.4 0.5 0.3 B8B0A0
+    box -2.57 1.35 0 0.04 1.35 3.8 9A1E2A
+    box -2.52 2.95 0 0.1 0.3 3.9 F2E8CC
+    text -2.39 2.95 0 0.42 9A1E2A GROCERY - PETROL
+    box -2.51 1.35 -2 0.02 0.8 1.2 3A4A58
+    box -2.48 1.35 -2 0.01 0.8 0.04 F2E8CC
+    box -2.51 1.35 2 0.02 0.8 1.2 3A4A58
+    box -2.48 1.35 2 0.01 0.8 0.04 F2E8CC
+    box -2.51 1.15 0 0.02 1.15 0.55 2E5A3A
+    casements -2.57 3.5 -3.4 0 1 6.8 1.5 3 1 0.9 1.3 F4F4EE sill B8B0A0
+    blob -2.2 2.3 -3.6 0.35 0.3 0.35 D03A6A leafy
+    blob -2.2 2.1 -3.6 0.3 0.2 0.3 3E8A34
+    blob -2.2 2.3 3.6 0.35 0.3 0.35 D03A6A leafy
+    blob -2.2 2.1 3.6 0.3 0.2 0.3 3E8A34
+    box 0.4 0.1 -1 0.35 0.1 0.35 9A968E
+    box 0.4 0.95 -1 0.24 0.75 0.24 2E6A3A
+    box 0.4 1.95 -1 0.27 0.27 0.27 2E6A3A
+    box 0.68 1.95 -1 0.01 0.19 0.19 F4F0E0
+    cyl 0.4 2.22 -1 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0.4 2.62 -1 0.26 0.26 0.26 F2E8CC plain lit
+    tube 0.4 1.6 -0.76 0.5 0.7 -0.58 0.04 3 1E1E1E
+    cyl -1.8 0 3.4 0.33 0.33 0.95 10 2A4A8A
+    cyl -1.8 0.3 3.4 0.345 0.345 0.06 10 3A3A3A
+    cyl -1.8 0.65 3.4 0.345 0.345 0.06 10 3A3A3A
+    cyl -2 0 -3 0.17 0.12 0.6 8 C8CCD0 shiny
+    cyl -2 0 -3.45 0.17 0.12 0.6 8 C8CCD0 shiny
+    cyl -2 0 -3.9 0.17 0.12 0.6 8 C8CCD0 shiny
+    person -1.6 0 1 0 stand elder man top jacket 5A5A4A bottom trousers 3A3A3A hat flatcap 4A4438
+
+shape PS_FR_PUMP
+    home FRANCE | 0.0013 9 15 1 1 | country
+    # France: a stone village house with pale blue shutters, a painted ESSENCE board and one tall red pump with a lit globe at the kerb, a plane tree.
+    box -0.3 0.03 0 1.9 0.03 4 9A9082
+    box -4.8 2.5 0 2 2.5 3.8 D8C8A8
+    gable -4.8 5 0 2 3.8 1.7 0.25 B05A3C D8C8A8
+    casements -2.78 3 -3.4 0 1 6.8 1.6 3 1 0.8 1.3 F4F0E4 shutters 7AA0C0 sill B8AC94
+    box -2.78 1.1 -0.2 0.02 1.1 0.55 5A7A9A
+    casements -2.78 0.7 1.2 0 1 2.2 1.5 1 1 1.2 1.3 F4F0E4 shutters 7AA0C0
+    box -2.75 2.6 -1.8 0.03 0.33 1.6 F4ECD8
+    text -2.71 2.6 -1.8 0.48 1E3A7A ESSENCE
+    box 0.3 0.1 -1.6 0.35 0.1 0.35 9A968E
+    box 0.3 0.95 -1.6 0.24 0.75 0.24 C02A22
+    box 0.3 1.95 -1.6 0.27 0.27 0.27 C02A22
+    box 0.58 1.95 -1.6 0.01 0.19 0.19 F4F0E0
+    cyl 0.3 2.22 -1.6 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0.3 2.62 -1.6 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0.3 1.6 -1.36 0.4 0.7 -1.18 0.04 3 1E1E1E
+    tube -1.6 0 5.6 -1.6 3 5.6 0.22 7 B8B098
+    blob -1.6 4.4 5.6 1.8 1.5 1.8 5A8A3A leafy
+    box -2.3 0.45 -3.6 0.25 0.05 0.8 6A8A5A
+    person -1.4 0 -1.4 0 stand elder woman full dress 4A5A7A apron E8E0D0
+
+shape PS_IT_DECO
+    home ITALY | 0.00088 11 18 1 1
+    home SAN MARINO | 0.0007 11 18 1 1
+    home VATICAN | 0.0015 11 18 1 1
+    home MONACO | 0.0013 11 18 1 1
+    home FRANCE | 0.00093 11 18 1 1
+    # Italy, also France: a 1930s curved station, an oval drum of cream stucco with a flying oval roof, red bands and a tall lettered mast.
+    box -0.5 0.03 0 4.5 0.03 8 7A7874
+    box -4 1.6 0 1.7 1.6 1.8 F0E4C4
+    cyl -4 0 -1.8 1.7 1.7 3.2 14 F0E4C4
+    cyl -4 0 -1.8 1.73 1.73 0.55 14 A8322A
+    cyl -4 0 1.8 1.7 1.7 3.2 14 F0E4C4
+    cyl -4 0 1.8 1.73 1.73 0.55 14 A8322A
+    box -2.28 0.27 0 0.02 0.27 1.8 A8322A
+    box -2.27 1.9 0 0.02 0.7 1.7 BFE0EC glass
+    box -1.6 3.7 0 3.2 0.2 2.8 F0E4C4
+    cyl -1.6 3.5 -2.8 3.2 3.2 0.4 18 F0E4C4
+    cyl -1.6 3.64 -2.8 3.25 3.25 0.12 18 A8322A
+    cyl -1.6 3.5 2.8 3.2 3.2 0.4 18 F0E4C4
+    cyl -1.6 3.64 2.8 3.25 3.25 0.12 18 A8322A
+    box 1.6 3.7 0 0.05 0.06 2.8 A8322A
+    cyl 0.4 0 -2.2 0.2 0.2 3.5 10 A8322A
+    cyl 0.4 0 2.2 0.2 0.2 3.5 10 A8322A
+    box 0 3.48 0 1.2 0.03 2.4 FFF4D0 lit
+    box -4 5.6 0 0.25 2.4 0.55 A8322A
+    text -3.73 7.6 0 0.48 F4ECD8 B
+    text -3.73 6.98 0 0.48 F4ECD8 E
+    text -3.73 6.36 0 0.48 F4ECD8 N
+    text -3.73 5.74 0 0.48 F4ECD8 Z
+    text -3.73 5.12 0 0.48 F4ECD8 I
+    text -3.73 4.5 0 0.48 F4ECD8 N
+    text -3.73 3.88 0 0.48 F4ECD8 A
+    box 0.4 0.1 -1 0.35 0.1 0.35 9A968E
+    box 0.4 0.95 -1 0.24 0.75 0.24 F0E4C4
+    box 0.4 1.95 -1 0.27 0.27 0.27 F0E4C4
+    box 0.68 1.95 -1 0.01 0.19 0.19 F4F0E0
+    cyl 0.4 2.22 -1 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0.4 2.62 -1 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0.4 1.6 -0.76 0.5 0.7 -0.58 0.04 3 1E1E1E
+    box 0.4 0.1 1 0.35 0.1 0.35 9A968E
+    box 0.4 0.95 1 0.24 0.75 0.24 F0E4C4
+    box 0.4 1.95 1 0.27 0.27 0.27 F0E4C4
+    box 0.68 1.95 1 0.01 0.19 0.19 F4F0E0
+    cyl 0.4 2.22 1 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0.4 2.62 1 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0.4 1.6 1.24 0.5 0.7 1.42 0.04 3 1E1E1E
+    person -0.8 0 2.6 0 stand man top shirt 3A5A8A bottom trousers 3A5A8A hat cap 2A3A5A
+    moto -0.8 0 -4.6 30 scooter 8AB8B0
+
+shape PS_IT_BAR
+    home ITALY | 0.00088 11 18 1 1
+    home SAN MARINO | 0.0007 11 18 1 1
+    # Italy: a small white canopy with a green fascia before an ochre bar with a striped awning, tables, an old man with the paper, a three-wheeled load of crates.
+    box 0 0.03 0 4 0.03 8 7A7874
+    cyl 0.8 0 -2.4 0.15 0.15 3.7 8 D8D8D4
+    cyl 0.8 0 2.4 0.15 0.15 3.7 8 D8D8D4
+    box 0.8 4 0 2.4 0.3 3.6 F4F4EE
+    box 0.8 4 0 2.48 0.18 3.68 1E7A4A
+    box 0.8 3.67 -1.8 1.44 0.03 0.22 FFF4D0 lit
+    box 0.8 3.67 1.8 1.44 0.03 0.22 FFF4D0 lit
+    box 0.8 0.12 -1.2 0.45 0.12 0.6 B8B4AC
+    box 0.8 0.75 -1.2 0.28 0.52 0.42 F4F4EE
+    box 0.8 1.52 -1.2 0.3 0.25 0.45 1E7A4A
+    box 1.11 1.52 -1.2 0.01 0.16 0.3 F4F4EE lit
+    tube 1.1 1.3 -0.9 1.18 0.6 -0.78 0.04 3 1E1E1E
+    box 0.8 0.12 1.2 0.45 0.12 0.6 B8B4AC
+    box 0.8 0.75 1.2 0.28 0.52 0.42 F4F4EE
+    box 0.8 1.52 1.2 0.3 0.25 0.45 1E7A4A
+    box 1.11 1.52 1.2 0.01 0.16 0.3 F4F4EE lit
+    tube 1.1 1.3 1.5 1.18 0.6 1.62 0.04 3 1E1E1E
+    box -5 2.3 0 1.8 2.3 4.2 E0A848
+    hip -5 4.6 0 1.8 4.2 1.1 0.3 B85A38
+    casements -3.18 2.7 -3.8 0 1 7.6 1.5 3 1 0.9 1.2 F4F0E4 shutters 2E6A48
+    quad -3.2 2.6 -3.6 -3.2 2.6 -2.7 -2.2 2.15 -2.7 -2.2 2.15 -3.6 C02E28
+    quad -3.2 2.6 -2.7 -3.2 2.6 -1.8 -2.2 2.15 -1.8 -2.2 2.15 -2.7 F4F0E4
+    quad -3.2 2.6 -1.8 -3.2 2.6 -0.9 -2.2 2.15 -0.9 -2.2 2.15 -1.8 C02E28
+    quad -3.2 2.6 -0.9 -3.2 2.6 0 -2.2 2.15 0 -2.2 2.15 -0.9 F4F0E4
+    quad -3.2 2.6 0 -3.2 2.6 0.9 -2.2 2.15 0.9 -2.2 2.15 0 C02E28
+    quad -3.2 2.6 0.9 -3.2 2.6 1.8 -2.2 2.15 1.8 -2.2 2.15 0.9 F4F0E4
+    quad -3.2 2.6 1.8 -3.2 2.6 2.7 -2.2 2.15 2.7 -2.2 2.15 1.8 C02E28
+    quad -3.2 2.6 2.7 -3.2 2.6 3.6 -2.2 2.15 3.6 -2.2 2.15 2.7 F4F0E4
+    box -3.18 1.05 -1.6 0.02 1.05 1.4 3A2A22
+    box -3.18 1.05 1.8 0.02 1.05 0.55 3A2A22
+    box -3.15 2.95 3.2 0.02 0.25 0.7 1E3A7A
+    text -3.12 2.95 3.2 0.35 F4F4EE BAR
+    tube -2.2 0 -4.6 -2.2 0.72 -4.6 0.04 4 8A8A8A
+    cyl -2.2 0.72 -4.6 0.45 0.45 0.04 8 C8CCD0
+    box -2.2 0.45 -5.3 0.22 0.03 0.22 C02E28
+    box -2.41 0.75 -5.3 0.02 0.3 0.22 C02E28
+    tube -2.38 0 -5.48 -2.38 0.45 -5.48 0.02 3 C02E28
+    tube -2.38 0 -5.12 -2.38 0.45 -5.12 0.02 3 C02E28
+    tube -2.02 0 -5.48 -2.02 0.45 -5.48 0.02 3 C02E28
+    tube -2.02 0 -5.12 -2.02 0.45 -5.12 0.02 3 C02E28
+    tube -2.2 0 4.8 -2.2 0.72 4.8 0.04 4 8A8A8A
+    cyl -2.2 0.72 4.8 0.45 0.45 0.04 8 C8CCD0
+    box -2.2 0.45 4.1 0.22 0.03 0.22 C02E28
+    box -2.41 0.75 4.1 0.02 0.3 0.22 C02E28
+    tube -2.38 0 3.92 -2.38 0.45 3.92 0.02 3 C02E28
+    tube -2.38 0 4.28 -2.38 0.45 4.28 0.02 3 C02E28
+    tube -2.02 0 3.92 -2.02 0.45 3.92 0.02 3 C02E28
+    tube -2.02 0 4.28 -2.02 0.45 4.28 0.02 3 C02E28
+    person -2.2 0 4.1 90 sit elder man seat 0.48 top jacket 6A6258 bottom trousers 3A3A3A hat flatcap 3A3A40
+    tube 3.2 0 6.6 3.2 2.8 6.6 0.11 6 9A9CA0
+    box 3.2 3.48 6.6 0.12 0.78 0.75 1E7A4A
+    text 3.34 3.82 6.6 0.44 FFF8E0 1.79
+    text 3.34 3.14 6.6 0.44 FFF8E0 1.68
+
+shape PS_MED_KIOSK
+    home GREECE | 0.0026 10 16 1 1
+    home CYPRUS | 0.0014 10 16 1 1
+    home MALTA | 0.0011 10 16 1 1
+    # Greece, Cyprus, Malta: a whitewashed cube kiosk with a blue door, a pergola hung with vine, two pumps, bougainvillea, an owner on a straw chair.
+    box 0.5 0.03 0 2.5 0.03 6 A09888
+    box -5 1.5 -2 1.6 1.5 2 F8F6F0
+    box -5 3.15 -2 1.7 0.15 2.1 F8F6F0
+    box -3.38 1.1 -2.8 0.02 1.1 0.55 1E5AB0
+    box -3.38 1.5 -0.9 0.02 0.55 0.6 1E5AB0
+    tube -5 0 0.4 -5 2.8 0.4 0.07 5 E8E4DC
+    tube -2.6 0 0.4 -2.6 2.8 0.4 0.07 5 E8E4DC
+    tube -5.3 2.8 0.4 -2.3 2.8 0.4 0.06 4 7A5A3A
+    tube -5 0 2.6 -5 2.8 2.6 0.07 5 E8E4DC
+    tube -2.6 0 2.6 -2.6 2.8 2.6 0.07 5 E8E4DC
+    tube -5.3 2.8 2.6 -2.3 2.8 2.6 0.06 4 7A5A3A
+    tube -5 0 4.8 -5 2.8 4.8 0.07 5 E8E4DC
+    tube -2.6 0 4.8 -2.6 2.8 4.8 0.07 5 E8E4DC
+    tube -5.3 2.8 4.8 -2.3 2.8 4.8 0.06 4 7A5A3A
+    blob -4.8 2.95 0.9 0.75 0.25 0.8 4E8A34 leafy
+    blob -3.2 2.95 1.8 0.75 0.25 0.8 4E8A34 leafy
+    blob -4.2 2.95 3 0.75 0.25 0.8 4E8A34 leafy
+    blob -2.8 2.95 3.9 0.75 0.25 0.8 4E8A34 leafy
+    blob -4.6 2.95 4.4 0.75 0.25 0.8 4E8A34 leafy
+    blob -3.6 2.95 2.2 0.75 0.25 0.8 4E8A34 leafy
+    blob -3.6 3.3 -3.8 0.8 0.7 0.8 D0307A leafy
+    blob -3.3 2.5 -4.2 0.45 0.6 0.45 D0307A leafy
+    tube -3.8 0 2.6 -3.8 0.72 2.6 0.04 4 8A8A8A
+    cyl -3.8 0.72 2.6 0.45 0.45 0.04 8 1E5AB0
+    box -3.8 0.45 3.4 0.22 0.03 0.22 1E5AB0
+    box -4.01 0.75 3.4 0.02 0.3 0.22 1E5AB0
+    tube -3.98 0 3.22 -3.98 0.45 3.22 0.02 3 1E5AB0
+    tube -3.98 0 3.58 -3.98 0.45 3.58 0.02 3 1E5AB0
+    tube -3.62 0 3.22 -3.62 0.45 3.22 0.02 3 1E5AB0
+    tube -3.62 0 3.58 -3.62 0.45 3.58 0.02 3 1E5AB0
+    person -3.8 0 3.4 -90 sit elder man seat 0.48 top shirt F2F2EE bottom trousers 2A2A30 hat cap 1E3A6A
+    box 0.4 0.12 -1.6 0.45 0.12 0.6 B8B4AC
+    box 0.4 0.75 -1.6 0.28 0.52 0.42 F8F6F0
+    box 0.4 1.52 -1.6 0.3 0.25 0.45 1E5AB0
+    box 0.71 1.52 -1.6 0.01 0.16 0.3 F4F4EE lit
+    tube 0.7 1.3 -1.3 0.78 0.6 -1.18 0.04 3 1E1E1E
+    box 0.4 0.12 0.8 0.45 0.12 0.6 B8B4AC
+    box 0.4 0.75 0.8 0.28 0.52 0.42 F8F6F0
+    box 0.4 1.52 0.8 0.3 0.25 0.45 1E5AB0
+    box 0.71 1.52 0.8 0.01 0.16 0.3 F4F4EE lit
+    tube 0.7 1.3 1.1 0.78 0.6 1.22 0.04 3 1E1E1E
+    tube 1.6 0 -5 1.6 2.6 -5 0.07 5 8A8A8A
+    box 1.6 3.1 -5 0.08 0.55 0.9 1E5AB0
+    text 1.7 3.35 -5 0.34 F8F6F0 1.89
+    text 1.7 2.85 -5 0.34 F8F6F0 1.72
+    box -3.1 0.3 -5.4 0.2 0.3 0.2 B8683A
+    box -3.1 0.3 -4.83 0.2 0.3 0.2 B8683A
+    box -3.1 0.3 -4.26 0.2 0.3 0.2 B8683A
+
+shape PS_MALTA_KERB
+    home MALTA | 0.0011 9 14 1 1
+    # Malta: a honey limestone wall with a green wooden gallery balcony, and two pumps standing right at its foot.
+    box -0.3 0.03 0 1.7 0.03 3.5 8A847A
+    box -3.8 2.8 0 1.6 2.8 4 D8B470
+    box -3.8 5.75 0 1.7 0.15 4.1 E4C488
+    box -2.19 1 0 0.01 0.02 4 B89458
+    box -2.19 2 0 0.01 0.02 4 B89458
+    box -2.19 3 0 0.01 0.02 4 B89458
+    box -2.19 4 0 0.01 0.02 4 B89458
+    box -2.19 5 0 0.01 0.02 4 B89458
+    box -1.75 4 0.2 0.45 0.8 1.8 1E6A48
+    box -1.75 4.9 0.2 0.55 0.1 1.9 175238
+    box -1.29 4.2 0.2 0.02 0.45 1.65 A8C8D0 glass
+    box -1.27 4.2 -0.6 0.01 0.45 0.04 1E6A48
+    box -1.27 4.2 0.2 0.01 0.45 0.04 1E6A48
+    box -1.27 4.2 1 0.01 0.45 0.04 1E6A48
+    box -2.18 1.15 -2.4 0.02 1.15 0.6 8A2A22
+    box -2.18 1.15 2.4 0.02 1.15 0.6 1E6A48
+    casements -2.19 3.4 -3.8 0 1 1.6 1.4 1 1 0.8 1.2 1E6A48
+    box -0.4 0.12 -0.8 0.45 0.12 0.6 B8B4AC
+    box -0.4 0.75 -0.8 0.28 0.52 0.42 E8E0D0
+    box -0.4 1.52 -0.8 0.3 0.25 0.45 C02E28
+    box -0.09 1.52 -0.8 0.01 0.16 0.3 F4F4EE lit
+    tube -0.1 1.3 -0.5 -0.02 0.6 -0.38 0.04 3 1E1E1E
+    box -0.4 0.12 1.2 0.45 0.12 0.6 B8B4AC
+    box -0.4 0.75 1.2 0.28 0.52 0.42 E8E0D0
+    box -0.4 1.52 1.2 0.3 0.25 0.45 C02E28
+    box -0.09 1.52 1.2 0.01 0.16 0.3 F4F4EE lit
+    tube -0.1 1.3 1.5 -0.02 0.6 1.62 0.04 3 1E1E1E
+    box -2.15 2.6 -2.4 0.03 0.25 0.9 F2F0E8
+    text -2.11 2.6 -2.4 0.32 8A2A22 PETROL
+    person -0.9 0 -2.2 0 stand man top shirt 3A5A8A bottom trousers 2A2A30
+
+shape PS_IBERIA
+    home SPAIN | 0.00076 11 18 1 1
+    home ANDORRA | 0.0012 11 18 1 1
+    # Spain, Andorra: a low flat canopy with a red and ochre edge on a white wall-fronted station with terracotta roof tiles, a bar with barrels outside.
+    box 0.25 0.03 0 4.25 0.03 8 8A8682
+    cyl 0.8 0 -3 0.18 0.18 3.6 8 F4F2EA
+    cyl 0.8 0 3 0.18 0.18 3.6 8 F4F2EA
+    box 0.8 3.98 0 2.8 0.38 5 F4F2EA
+    box 0.8 3.98 0 2.88 0.228 5.08 B82A22
+    box 0.8 3.657 0 2.9 0.057 5.1 E0A020
+    box 0.8 3.57 -3.333 1.68 0.03 0.22 FFF4D0 lit
+    box 0.8 3.57 0 1.68 0.03 0.22 FFF4D0 lit
+    box 0.8 3.57 3.333 1.68 0.03 0.22 FFF4D0 lit
+    box 0.8 0.12 -2 0.45 0.12 0.6 B8B4AC
+    box 0.8 0.75 -2 0.28 0.52 0.42 F4F2EA
+    box 0.8 1.52 -2 0.3 0.25 0.45 B82A22
+    box 1.11 1.52 -2 0.01 0.16 0.3 F4F4EE lit
+    tube 1.1 1.3 -1.7 1.18 0.6 -1.58 0.04 3 1E1E1E
+    box 0.8 0.12 2 0.45 0.12 0.6 B8B4AC
+    box 0.8 0.75 2 0.28 0.52 0.42 F4F2EA
+    box 0.8 1.52 2 0.3 0.25 0.45 E0A020
+    box 1.11 1.52 2 0.01 0.16 0.3 F4F4EE lit
+    tube 1.1 1.3 2.3 1.18 0.6 2.42 0.04 3 1E1E1E
+    text 3.72 3.98 0 0.34 F4F2EA GASOLINERA
+    box -5 1.6 0 1.8 1.6 4.6 F4F2EA
+    box -3.18 0.4 0 0.02 0.4 4.6 B86838
+    hip -5 3.2 0 1.8 4.6 1.3 0.45 B8603A
+    box -3.18 1.35 -2.6 0.02 0.85 0.8 2A3438
+    tube -3.2 2.2 -2.6 -3.16 2.2 -2.6 0.8 12 2A3438
+    box -3.18 1.35 0.6 0.02 0.85 0.8 2A3438
+    tube -3.2 2.2 0.6 -3.16 2.2 0.6 0.8 12 2A3438
+    box -3.18 1.15 3.2 0.02 1.15 0.6 5A3A22
+    cyl -2.4 0 -4 0.42 0.42 0.95 10 8A5A34
+    cyl -2.4 0.95 -4 0.5 0.5 0.04 10 6A4424
+    cyl -2.4 0 4.8 0.42 0.42 0.95 10 8A5A34
+    cyl -2.4 0.95 4.8 0.5 0.5 0.04 10 6A4424
+    person -2.4 0 -3.2 -90 stand man top shirt E8E4DC bottom trousers 3A3A44
+    tube 3.8 0 6.8 3.8 2.8 6.8 0.11 6 9A9CA0
+    box 3.8 3.48 6.8 0.12 0.78 0.75 B82A22
+    text 3.94 3.82 6.8 0.44 FFF8E0 1.62
+    text 3.94 3.14 6.8 0.44 FFF8E0 1.54
+    box 3.8 4.62 6.8 0.16 0.28 0.83 E0A020
+
+shape PS_PT_PUMP
+    home PORTUGAL | 0.0013 9 15 1 1
+    home SPAIN | 0.00086 9 15 1 1 | country
+    # Portugal: a white house with a blue azulejo dado and yellow window surrounds, and a single pump at the kerb under a little tiled porch.
+    box -0.3 0.03 0 1.9 0.03 3.8 9A968E
+    box -4.6 1.9 0 1.8 1.9 4.2 F8F4E8
+    gable -4.6 3.8 0 1.8 4.2 1.2 0.35 C0603A F8F4E8
+    box -2.78 0.85 0 0.02 0.85 4.2 2A5AA0
+    quad -2.75 0.85 -4.15 -2.75 1.15 -3.85 -2.75 0.85 -3.55 -2.75 0.55 -3.85 E8EEF6
+    quad -2.75 0.85 -3.45 -2.75 1.15 -3.15 -2.75 0.85 -2.85 -2.75 0.55 -3.15 E8EEF6
+    quad -2.75 0.85 -2.75 -2.75 1.15 -2.45 -2.75 0.85 -2.15 -2.75 0.55 -2.45 E8EEF6
+    quad -2.75 0.85 -2.05 -2.75 1.15 -1.75 -2.75 0.85 -1.45 -2.75 0.55 -1.75 E8EEF6
+    quad -2.75 0.85 -1.35 -2.75 1.15 -1.05 -2.75 0.85 -0.75 -2.75 0.55 -1.05 E8EEF6
+    quad -2.75 0.85 -0.65 -2.75 1.15 -0.35 -2.75 0.85 -0.05 -2.75 0.55 -0.35 E8EEF6
+    quad -2.75 0.85 0.05 -2.75 1.15 0.35 -2.75 0.85 0.65 -2.75 0.55 0.35 E8EEF6
+    quad -2.75 0.85 0.75 -2.75 1.15 1.05 -2.75 0.85 1.35 -2.75 0.55 1.05 E8EEF6
+    quad -2.75 0.85 1.45 -2.75 1.15 1.75 -2.75 0.85 2.05 -2.75 0.55 1.75 E8EEF6
+    quad -2.75 0.85 2.15 -2.75 1.15 2.45 -2.75 0.85 2.75 -2.75 0.55 2.45 E8EEF6
+    quad -2.75 0.85 2.85 -2.75 1.15 3.15 -2.75 0.85 3.45 -2.75 0.55 3.15 E8EEF6
+    quad -2.75 0.85 3.55 -2.75 1.15 3.85 -2.75 0.85 4.15 -2.75 0.55 3.85 E8EEF6
+    box -2.77 2.5 -2.6 0.01 0.75 0.65 F2C028
+    box -2.75 2.5 -2.6 0.01 0.6 0.5 2A3A48
+    box -2.73 2.5 -2.6 0.01 0.6 0.03 F8F4E8
+    box -2.77 2.5 2.6 0.01 0.75 0.65 F2C028
+    box -2.75 2.5 2.6 0.01 0.6 0.5 2A3A48
+    box -2.73 2.5 2.6 0.01 0.6 0.03 F8F4E8
+    box -2.74 1.15 0 0.04 1.15 0.6 2E6A48
+    quad -2.7 3 -1.3 -2.7 3 1.3 -1.4 2.6 1.3 -1.4 2.6 -1.3 C0603A
+    box 0.4 0.1 0.9 0.35 0.1 0.35 9A968E
+    box 0.4 0.95 0.9 0.24 0.75 0.24 2A5AA0
+    box 0.4 1.95 0.9 0.27 0.27 0.27 2A5AA0
+    box 0.68 1.95 0.9 0.01 0.19 0.19 F4F0E0
+    cyl 0.4 2.22 0.9 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0.4 2.62 0.9 0.26 0.26 0.26 F8F4E8 plain lit
+    tube 0.4 1.6 1.14 0.5 0.7 1.32 0.04 3 1E1E1E
+    box -2.72 3.3 -2 0.02 0.24 0.9 2A5AA0
+    text -2.69 3.3 -2 0.32 F8F4E8 GASOLINA
+    person -1.9 0 -1.4 0 sit elder woman seat 0.45 full dress 1E1E28 hat scarf 1E1E28
+    box -1.9 0.45 -1.4 0.22 0.03 0.22 6A4A30
+    box -2.11 0.75 -1.4 0.02 0.3 0.22 6A4A30
+    tube -2.08 0 -1.58 -2.08 0.45 -1.58 0.02 3 6A4A30
+    tube -2.08 0 -1.22 -2.08 0.45 -1.22 0.02 3 6A4A30
+    tube -1.72 0 -1.58 -1.72 0.45 -1.58 0.02 3 6A4A30
+    tube -1.72 0 -1.22 -1.72 0.45 -1.22 0.02 3 6A4A30
+    cyl -2.3 0 -3.2 0.22 0.3 0.5 8 B8603A
+    blob -2.3 0.75 -3.2 0.35 0.35 0.35 D83A4A leafy
+    cyl -2.3 0 3.4 0.22 0.3 0.5 8 B8603A
+    blob -2.3 0.75 3.4 0.35 0.35 0.35 D83A4A leafy
+
+shape PS_DE_PILZ
+    home GERMANY | 0.0012 10 17 1 1
+    home BELGIUM | 0.0014 10 17 1 1
+    home LUXEMBOURG | 0.0016 10 17 1 1
+    home NETHERLANDS | 0.0017 10 17 1 1
+    # Germany of the 1950s and the Low Countries: a small glazed kiosk under a round mushroom roof on a single stem, a pump island either side.
+    box 0 0.03 0 3.5 0.03 8 7A7874
+    cyl -1.2 0 0 1.5 1.5 1 14 7AB8A8
+    cyl -1.2 1 0 1.5 1.5 1.3 14 BFE0EC glass
+    cyl -1.2 2.3 0 1.55 1.55 0.25 14 F0E8D0
+    cyl -1.2 2.5 0 0.45 0.35 1.6 10 F0E8D0
+    cyl -1.2 4.1 0 1 4 0.5 20 F0E8D0
+    cyl -1.2 4.6 0 4.05 4.05 0.3 20 D8402E
+    cyl -1.2 4.9 0 4 0.6 0.5 20 F0E8D0
+    cyl -1.2 4.06 0 2.6 2.6 0.04 16 FFF4D0 lit
+    box 0 0.12 -5.2 0.6 0.12 1.2 C8C4BC
+    box 0 0.1 -5.7 0.35 0.1 0.35 9A968E
+    box 0 0.95 -5.7 0.24 0.75 0.24 D8402E
+    box 0 1.95 -5.7 0.27 0.27 0.27 D8402E
+    box 0.28 1.95 -5.7 0.01 0.19 0.19 F4F0E0
+    cyl 0 2.22 -5.7 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0 2.62 -5.7 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0 1.6 -5.46 0.1 0.7 -5.28 0.04 3 1E1E1E
+    box 0 0.1 -4.7 0.35 0.1 0.35 9A968E
+    box 0 0.95 -4.7 0.24 0.75 0.24 2E6AA8
+    box 0 1.95 -4.7 0.27 0.27 0.27 2E6AA8
+    box 0.28 1.95 -4.7 0.01 0.19 0.19 F4F0E0
+    cyl 0 2.22 -4.7 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0 2.62 -4.7 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0 1.6 -4.46 0.1 0.7 -4.28 0.04 3 1E1E1E
+    box 0 0.12 5.2 0.6 0.12 1.2 C8C4BC
+    box 0 0.1 4.7 0.35 0.1 0.35 9A968E
+    box 0 0.95 4.7 0.24 0.75 0.24 D8402E
+    box 0 1.95 4.7 0.27 0.27 0.27 D8402E
+    box 0.28 1.95 4.7 0.01 0.19 0.19 F4F0E0
+    cyl 0 2.22 4.7 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0 2.62 4.7 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0 1.6 4.94 0.1 0.7 5.12 0.04 3 1E1E1E
+    box 0 0.1 5.7 0.35 0.1 0.35 9A968E
+    box 0 0.95 5.7 0.24 0.75 0.24 2E6AA8
+    box 0 1.95 5.7 0.27 0.27 0.27 2E6AA8
+    box 0.28 1.95 5.7 0.01 0.19 0.19 F4F0E0
+    cyl 0 2.22 5.7 0.08 0.08 0.18 6 C8C8C8 shiny
+    blob 0 2.62 5.7 0.26 0.26 0.26 F4F0E0 plain lit
+    tube 0 1.6 5.94 0.1 0.7 6.12 0.04 3 1E1E1E
+    person 0.8 0 1.4 0 stand man top coat E8E4D8 bottom trousers 3A3A44 hat cap 2A2A34
+    tube 3 0 7.6 3 2.4 7.6 0.11 6 9A9CA0
+    box 3 3.08 7.6 0.12 0.78 0.75 F0E8D0
+    text 3.14 3.42 7.6 0.44 D8402E 1.75
+    text 3.14 2.74 7.6 0.44 D8402E 1.66
+
+shape PS_DE_CANOPY
+    home GERMANY | 0.0012 12 18 1 1
+    home AUSTRIA | 0.0021 12 18 1 1
+    # Germany, Austria: a sober anthracite flat canopy with a thin light line, three dispensers, a brick-and-glass shop with a car wash arch beside.
+    box -0.5 0.03 0 5.5 0.03 11 6E6E70
+    cyl -1.68 0 -3.6 0.18 0.18 4.4 8 B8BCC0
+    cyl 2.28 0 -3.6 0.18 0.18 4.4 8 B8BCC0
+    cyl -1.68 0 3.6 0.18 0.18 4.4 8 B8BCC0
+    cyl 2.28 0 3.6 0.18 0.18 4.4 8 B8BCC0
+    box 0.3 4.85 0 3.6 0.45 6 D8DADC
+    box 0.3 4.85 0 3.68 0.27 6.08 3A4048
+    box 0.3 4.468 0 3.7 0.068 6.1 F8E850
+    box 0.3 4.37 -4 2.16 0.03 0.22 FFF4D0 lit
+    box 0.3 4.37 0 2.16 0.03 0.22 FFF4D0 lit
+    box 0.3 4.37 4 2.16 0.03 0.22 FFF4D0 lit
+    box 0.3 0.12 -3.6 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 -3.6 0.28 0.52 0.42 D8DADC
+    box 0.3 1.52 -3.6 0.3 0.25 0.45 3A4048
+    box 0.61 1.52 -3.6 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 -3.3 0.68 0.6 -3.18 0.04 3 1E1E1E
+    box 0.3 0.12 0 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 0 0.28 0.52 0.42 D8DADC
+    box 0.3 1.52 0 0.3 0.25 0.45 3A4048
+    box 0.61 1.52 0 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 0.3 0.68 0.6 0.42 0.04 3 1E1E1E
+    box 0.3 0.12 3.6 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 3.6 0.28 0.52 0.42 D8DADC
+    box 0.3 1.52 3.6 0.3 0.25 0.45 3A4048
+    box 0.61 1.52 3.6 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 3.9 0.68 0.6 4.02 0.04 3 1E1E1E
+    text 4.02 4.9 0 0.45 F4F4F4 TANKSTELLE
+    box -6.2 1.65 -1.5 1.8 1.65 4.4 9A4E3A
+    box -6.2 3.45 -1.5 2 0.15 4.6 3A4048
+    box -4.38 1.35 -3.04 0.02 0.85 2.2 BFE0EC glass
+    box -4.38 1.2 0.92 0.02 1.15 0.55 4A4A4E
+    box -5.5 1.6 4.2 1.6 1.6 0.15 B8BCC0
+    box -5.5 1.6 7.6 1.6 1.6 0.15 B8BCC0
+    box -5.5 3.35 5.9 1.6 0.15 1.85 B8BCC0
+    tube -5 0.2 5 -5 2.8 5 0.3 8 2A6AC0
+    tube -5 0.2 6.8 -5 2.8 6.8 0.3 8 2A6AC0
+    box -4 0.6 -7.4 0.2 0.6 0.22 2E7A3A
+    box -4 0.6 -6.85 0.2 0.6 0.22 E8C030
+    box -4 0.6 -6.3 0.2 0.6 0.22 8A8A90
+    person 1.4 0 1.8 -30 stand man top jacket 2A4A3A bottom trousers 3A4A6A
+    tube 4.6 0 -9 4.6 3.6 -9 0.11 6 9A9CA0
+    box 4.6 4.62 -9 0.12 1.12 0.75 3A4048
+    text 4.74 5.3 -9 0.44 FFF4D0 1.79
+    text 4.74 4.62 -9 0.44 FFF4D0 1.69
+    text 4.74 3.94 -9 0.44 FFF4D0 1.65
+
+shape PS_ALPINE
+    home SWITZERLAND | 0.0039 11 18 1 1
+    home LIECHTENSTEIN | 0.0011 11 18 1 1
+    home AUSTRIA | 0.0021 11 18 1 1
+    # Switzerland, Austria, Liechtenstein: a timber chalet station whose broad low gable with carved boards reaches over the pumps, red geraniums, milk churns.
+    box 0.25 0.03 0 3.25 0.03 7 7A7874
+    box -4.8 0.7 0 2 0.7 3.6 D8D4CC
+    box -4.8 2.7 0 2 1.3 3.6 8A5228
+    gable -2.6 4 0 4.4 4.6 1.7 0.5 5A3420 8A5228
+    tube 1.2 0 -3.6 1.2 4 -3.6 0.16 6 7A4520
+    tube 1.2 0 3.6 1.2 4 3.6 0.16 6 7A4520
+    box -2.6 3.92 0 3.6 0.08 4.2 A86A34
+    box 0 3.82 0 1.2 0.03 2.6 FFF4D0 lit
+    box -2.4 2.55 0 0.45 0.08 3.7 7A4520
+    railing -1.95 2.6 -3.7 0 1 7.4 0.7 6A3A1C 18
+    blob -1.95 3.35 -3 0.25 0.2 0.3 D82A28 leafy
+    blob -1.95 3.35 -2 0.25 0.2 0.3 D82A28 leafy
+    blob -1.95 3.35 -1 0.25 0.2 0.3 D82A28 leafy
+    blob -1.95 3.35 0 0.25 0.2 0.3 D82A28 leafy
+    blob -1.95 3.35 1 0.25 0.2 0.3 D82A28 leafy
+    blob -1.95 3.35 2 0.25 0.2 0.3 D82A28 leafy
+    blob -1.95 3.35 3 0.25 0.2 0.3 D82A28 leafy
+    casements -2.78 0.3 -3.2 0 1 3.4 1.8 2 1 1 1.1 F4F0E4 shutters 2E6A3A
+    box -2.78 1.1 1.9 0.02 1.1 0.55 2E6A3A
+    box 0.2 0.12 -1.4 0.45 0.12 0.6 B8B4AC
+    box 0.2 0.75 -1.4 0.28 0.52 0.42 F4F0E4
+    box 0.2 1.52 -1.4 0.3 0.25 0.45 C02E28
+    box 0.51 1.52 -1.4 0.01 0.16 0.3 F4F4EE lit
+    tube 0.5 1.3 -1.1 0.58 0.6 -0.98 0.04 3 1E1E1E
+    box 0.2 0.12 1.4 0.45 0.12 0.6 B8B4AC
+    box 0.2 0.75 1.4 0.28 0.52 0.42 F4F0E4
+    box 0.2 1.52 1.4 0.3 0.25 0.45 C02E28
+    box 0.51 1.52 1.4 0.01 0.16 0.3 F4F4EE lit
+    tube 0.5 1.3 1.7 0.58 0.6 1.82 0.04 3 1E1E1E
+    cyl -1.8 0 3.6 0.22 0.22 0.55 10 C8CCD0 shiny
+    cyl -1.8 0.55 3.6 0.12 0.14 0.2 8 C8CCD0 shiny
+    cyl -1.8 0 4.15 0.22 0.22 0.55 10 C8CCD0 shiny
+    cyl -1.8 0.55 4.15 0.12 0.14 0.2 8 C8CCD0 shiny
+    cyl -1.8 0 4.7 0.22 0.22 0.55 10 C8CCD0 shiny
+    cyl -1.8 0.55 4.7 0.12 0.14 0.2 8 C8CCD0 shiny
+    person 1 0 0 0 stand man top shirt F2F2EE bottom trousers 4A3A2A braces 2E6A3A hat cap 2E6A3A
+    tube 2.8 0 -6.4 2.8 2.6 -6.4 0.11 6 9A9CA0
+    box 2.8 3.28 -6.4 0.12 0.78 0.75 F4F0E4
+    text 2.94 3.62 -6.4 0.44 8A1E1E 1.83
+    text 2.94 2.94 -6.4 0.44 8A1E1E 1.91
+    box 2.8 4.42 -6.4 0.16 0.28 0.83 C02E28
+
+shape PS_NORDIC_CARD
+    home SWEDEN | 0.0013 10 16 1 1
+    home FINLAND | 0.0011 10 16 1 1
+    home DENMARK | 0.004 10 16 1 1
+    home NORWAY | 0.0016 10 16 1 1
+    home ESTONIA | 0.0017 10 16 1 1
+    home LATVIA | 0.0013 10 16 1 1
+    home LITHUANIA | 0.0011 10 16 1 1
+    # Sweden, Finland, Denmark, Norway, the Baltics: an unmanned card station, a low slab on two posts with a broad bright fascia, pumps and a card post, birches behind.
+    box 0.25 0.03 0 3.25 0.03 7 66686A
+    box -0.2 1.6 -3.6 0.2 1.6 0.2 3A3E44
+    box -0.2 1.6 3.6 0.2 1.6 0.2 3A3E44
+    box 0.2 3.55 0 1.9 0.38 4.6 E8B020
+    box 0.2 3.55 0 1.94 0.12 4.64 B82820
+    box 0.2 3.96 0 1.95 0.04 4.66 3A3E44
+    box 0.2 3.15 0 1.2 0.03 3.6 FFF4D0 lit
+    box 0.3 0.12 -1.6 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 -1.6 0.28 0.52 0.42 E8E8E4
+    box 0.3 1.52 -1.6 0.3 0.25 0.45 B82820
+    box 0.61 1.52 -1.6 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 -1.3 0.68 0.6 -1.18 0.04 3 1E1E1E
+    box 0.3 0.12 1.6 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 1.6 0.28 0.52 0.42 E8E8E4
+    box 0.3 1.52 1.6 0.3 0.25 0.45 B82820
+    box 0.61 1.52 1.6 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 1.9 0.68 0.6 2.02 0.04 3 1E1E1E
+    box 0.6 0.7 0 0.12 0.7 0.22 3A3E44
+    box 0.73 1.15 0 0.01 0.18 0.16 9AD8F0 lit
+    box -2.6 0.9 5 0.6 0.9 0.9 B82820
+    box -2.6 1.88 5 0.65 0.08 0.95 3A3E44
+    tube -4.5 0 -5 -4.3 5.4 -5 0.12 6 ECECE6
+    box -4.45 1.35 -5 0.14 0.04 0.14 2A2A2A
+    box -4.41 2.43 -5 0.14 0.04 0.14 2A2A2A
+    box -4.37 3.51 -5 0.14 0.04 0.14 2A2A2A
+    blob -4.3 5.4 -5 1.1 1.5 1.1 7AA84A leafy
+    tube -5.5 0 -3 -5.3 4.4 -3 0.12 6 ECECE6
+    box -5.45 1.1 -3 0.14 0.04 0.14 2A2A2A
+    box -5.41 1.98 -3 0.14 0.04 0.14 2A2A2A
+    box -5.37 2.86 -3 0.14 0.04 0.14 2A2A2A
+    blob -5.3 4.4 -3 1.1 1.5 1.1 7AA84A leafy
+    tube -4.2 0 7 -4 4.8 7 0.12 6 ECECE6
+    box -4.15 1.2 7 0.14 0.04 0.14 2A2A2A
+    box -4.11 2.16 7 0.14 0.04 0.14 2A2A2A
+    box -4.07 3.12 7 0.14 0.04 0.14 2A2A2A
+    blob -4 4.8 7 1.1 1.5 1.1 7AA84A leafy
+    tube -5.8 0 2 -5.6 5.8 2 0.12 6 ECECE6
+    box -5.75 1.45 2 0.14 0.04 0.14 2A2A2A
+    box -5.71 2.61 2 0.14 0.04 0.14 2A2A2A
+    box -5.67 3.77 2 0.14 0.04 0.14 2A2A2A
+    blob -5.6 5.8 2 1.1 1.5 1.1 7AA84A leafy
+    tube 2.6 0 -6 2.6 2.8 -6 0.11 6 9A9CA0
+    box 2.6 3.48 -6 0.12 0.78 0.75 3A3E44
+    text 2.74 3.82 -6 0.44 FFD030 17.89
+    text 2.74 3.14 -6 0.44 FFD030 18.45
+    box 2.6 4.62 -6 0.16 0.28 0.83 E8B020
+    person 1.2 0 2 -20 stand woman long top jacket 2A5A7A bottom trousers 2A2A30 hat beanie D8D0C0
+
+shape PS_EV_STOP
+    home NETHERLANDS | 0.0017 11 18 1 1
+    home NORWAY | 0.0016 11 18 1 1
+    home region:USA/CALIFORNIA | 0.00047 11 18 1 1
+    # The Netherlands, Norway, California: a pale canopy roofed with solar panels, two fuel pumps, a row of electric chargers with cables and lit green lamps.
+    box 0 0.03 0 4 0.03 10 6E7072
+    cyl 0.4 0 -3.4 0.14 0.14 4 8 F4F6F4
+    cyl 0.4 0 3.4 0.14 0.14 4 8 F4F6F4
+    box 0.4 4.28 0 3 0.28 5 F4F6F4
+    box 0.4 4.28 0 3.08 0.168 5.08 28A860
+    box 0.4 3.97 -3.333 1.8 0.03 0.22 FFF4D0 lit
+    box 0.4 3.97 0 1.8 0.03 0.22 FFF4D0 lit
+    box 0.4 3.97 3.333 1.8 0.03 0.22 FFF4D0 lit
+    box 0.4 4.62 -4.2 2.6 0.05 0.7 1E2A50 shiny
+    box 0.4 4.62 -2.52 2.6 0.05 0.7 1E2A50 shiny
+    box 0.4 4.62 -0.84 2.6 0.05 0.7 1E2A50 shiny
+    box 0.4 4.62 0.84 2.6 0.05 0.7 1E2A50 shiny
+    box 0.4 4.62 2.52 2.6 0.05 0.7 1E2A50 shiny
+    box 0.4 4.62 4.2 2.6 0.05 0.7 1E2A50 shiny
+    box 0.4 0.12 -2.2 0.45 0.12 0.6 B8B4AC
+    box 0.4 0.75 -2.2 0.28 0.52 0.42 F4F6F4
+    box 0.4 1.52 -2.2 0.3 0.25 0.45 4A525A
+    box 0.71 1.52 -2.2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.7 1.3 -1.9 0.78 0.6 -1.78 0.04 3 1E1E1E
+    box 0.4 0.12 2.2 0.45 0.12 0.6 B8B4AC
+    box 0.4 0.75 2.2 0.28 0.52 0.42 F4F6F4
+    box 0.4 1.52 2.2 0.3 0.25 0.45 4A525A
+    box 0.71 1.52 2.2 0.01 0.16 0.3 F4F4EE lit
+    tube 0.7 1.3 2.5 0.78 0.6 2.62 0.04 3 1E1E1E
+    box -0.6 0.9 5.6 0.18 0.9 0.28 F4F6F4
+    box -0.6 1.95 5.6 0.2 0.16 0.3 28A860 lit
+    box -0.41 1.35 5.6 0.01 0.22 0.16 1E2A30
+    tube -0.45 1.2 5.8 0.1 0.25 6.1 0.035 4 1E1E1E
+    tube 0.1 0.25 6.1 -0.45 1 5.9 0.035 4 1E1E1E
+    box 0.9 0.07 6.3 1.4 0.01 0.05 F4F4F4
+    box -0.6 0.9 7.1 0.18 0.9 0.28 F4F6F4
+    box -0.6 1.95 7.1 0.2 0.16 0.3 28A860 lit
+    box -0.41 1.35 7.1 0.01 0.22 0.16 1E2A30
+    tube -0.45 1.2 7.3 0.1 0.25 7.6 0.035 4 1E1E1E
+    tube 0.1 0.25 7.6 -0.45 1 7.4 0.035 4 1E1E1E
+    box 0.9 0.07 7.8 1.4 0.01 0.05 F4F4F4
+    box -0.6 0.9 8.6 0.18 0.9 0.28 F4F6F4
+    box -0.6 1.95 8.6 0.2 0.16 0.3 28A860 lit
+    box -0.41 1.35 8.6 0.01 0.22 0.16 1E2A30
+    tube -0.45 1.2 8.8 0.1 0.25 9.1 0.035 4 1E1E1E
+    tube 0.1 0.25 9.1 -0.45 1 8.9 0.035 4 1E1E1E
+    box 0.9 0.07 9.3 1.4 0.01 0.05 F4F4F4
+    box -0.6 0.9 10.1 0.18 0.9 0.28 F4F6F4
+    box -0.6 1.95 10.1 0.2 0.16 0.3 28A860 lit
+    box -0.41 1.35 10.1 0.01 0.22 0.16 1E2A30
+    tube -0.45 1.2 10.3 0.1 0.25 10.6 0.035 4 1E1E1E
+    tube 0.1 0.25 10.6 -0.45 1 10.4 0.035 4 1E1E1E
+    box 0.9 0.07 10.8 1.4 0.01 0.05 F4F4F4
+    box -0.6 3 8 0.08 0.4 1 28A860
+    text -0.5 3 8 0.5 F4F6F4 EV
+    tube -0.6 0 8 -0.6 2.6 8 0.01 3 9A9CA0
+    box -6 1.5 -2 1.6 1.5 3.6 C8A878
+    box -4.38 1.45 -2.4 0.02 1.2 2.6 BFE0EC glass
+    box -6 3.1 -2 1.9 0.12 3.9 4E8A38
+    person 1.2 0 -1.2 0 stand man top jacket E88A28 bottom trousers 3A4A6A
+    tube 3.8 0 -8 3.8 3 -8 0.11 6 9A9CA0
+    box 3.8 3.68 -8 0.12 0.78 0.75 F4F6F4
+    text 3.94 4.02 -8 0.44 1E6A40 2.09
+    text 3.94 3.34 -8 0.44 1E6A40 0.59
+    box 3.8 4.82 -8 0.16 0.28 0.83 28A860
+
+shape PS_ICELAND
+    home ICELAND | 0.0017 9 16 1 1 | country
+    # Iceland: a lone turf-roofed hut with a red door on black lava gravel, one pump and a card post under the open sky, a tank and lava stones.
+    box 0 0.03 0 2.5 0.03 5 2E2E32
+    box -4.4 1.1 0 1.6 1.1 2.4 F2F0EA
+    gable -4.4 2.2 0 1.7 2.5 1.5 0.5 5E8A38 F2F0EA
+    box -2.78 0.95 -0.6 0.02 0.95 0.5 C02A22
+    box -2.78 1.3 1.2 0.02 0.45 0.5 2A3A48
+    blob -4 3 -1.5 0.3 0.14 0.35 7AA040 leafy
+    blob -3.6 3 0.2 0.3 0.14 0.35 7AA040 leafy
+    blob -4.6 3 1.4 0.3 0.14 0.35 7AA040 leafy
+    blob -3.2 2.55 1.9 0.3 0.14 0.35 7AA040 leafy
+    blob -3.4 2.55 -2.1 0.3 0.14 0.35 7AA040 leafy
+    box 0.3 0.12 0 0.45 0.12 0.6 B8B4AC
+    box 0.3 0.75 0 0.28 0.52 0.42 C02A22
+    box 0.3 1.52 0 0.3 0.25 0.45 F2F2EE
+    box 0.61 1.52 0 0.01 0.16 0.3 F4F4EE lit
+    tube 0.6 1.3 0.3 0.68 0.6 0.42 0.04 3 1E1E1E
+    box 0.3 0.7 1.4 0.12 0.7 0.2 3A3E44
+    box 0.43 1.15 1.4 0.01 0.18 0.14 9AD8F0 lit
+    tube 0 3.4 -1.8 0 0 -1.8 0.07 5 8A8E94
+    box 0.1 3.5 -1.8 0.18 0.1 0.3 FFF4D0 lit
+    box -3.4 0.35 3.4 0.6 0.35 0.12 4A4A4A
+    box -3.4 0.35 5.4 0.6 0.35 0.12 4A4A4A
+    tube -3.4 1.25 3 -3.4 1.25 5.8 0.75 12 ECEEEE
+    blob -1.5 0 -4 0.8 0.48 0.8 26262A 0.8 plain
+    blob -5 0 -3.8 1.2 0.72 1.2 26262A 0.8 plain
+    blob -1.8 0 7 1 0.6 1 26262A 0.8 plain
+    blob -6 0 4 1.4 0.84 1.4 26262A 0.8 plain
+    blob 1 0 -5.6 0.5 0.3 0.5 26262A 0.8 plain
+    tube 2 0 3.8 2 2.2 3.8 0.06 4 8A8E94
+    box 2 2.6 3.8 0.07 0.42 0.75 F2D028
+    text 2.09 2.6 3.8 0.4 1E1E1E 311.9
+    person 1 0 -0.7 0 stand man top jacket 2A4A7A bottom trousers 2A2A30 hat beanie C8402E
+
+shape PS_SOVIET_ROUND
+    home RUSSIA | 0.0012 11 18 1 1
+    home UKRAINE | 0.00071 11 18 1 1
+    home BELARUS | 0.0011 11 18 1 1
+    home MOLDOVA | 0.002 11 18 1 1
+    # Russia, Ukraine, Belarus, Moldova: a round concrete canopy like a saucer on one fat stem, pumps round it, horizontal tanks painted in red and white bands.
+    box -1 0.03 0 5 0.03 10 6A6864
+    cyl -0.5 0 0 0.7 0.55 3.6 12 C8C4B8
+    cyl -0.5 3.4 0 0.9 4.2 0.9 20 C8C4B8
+    cyl -0.5 4.3 0 4.3 4.3 0.45 20 E8E4DA
+    cyl -0.5 4.45 0 4.33 4.33 0.14 20 C83028
+    cyl -0.5 4.75 0 3.6 1 0.45 20 B8B4A8
+    cyl -0.5 3.98 0 2.7 2.7 0.04 16 FFF4D0 lit
+    box 1.6 0.12 -2.8 0.45 0.12 0.6 B8B4AC
+    box 1.6 0.75 -2.8 0.28 0.52 0.42 E8E4DA
+    box 1.6 1.52 -2.8 0.3 0.25 0.45 C83028
+    box 1.91 1.52 -2.8 0.01 0.16 0.3 F4F4EE lit
+    tube 1.9 1.3 -2.5 1.98 0.6 -2.38 0.04 3 1E1E1E
+    box 1.6 0.12 2.8 0.45 0.12 0.6 B8B4AC
+    box 1.6 0.75 2.8 0.28 0.52 0.42 E8E4DA
+    box 1.6 1.52 2.8 0.3 0.25 0.45 C83028
+    box 1.91 1.52 2.8 0.01 0.16 0.3 F4F4EE lit
+    tube 1.9 1.3 3.1 1.98 0.6 3.22 0.04 3 1E1E1E
+    box 0.4 0.12 -4.5 0.45 0.12 0.6 B8B4AC
+    box 0.4 0.75 -4.5 0.28 0.52 0.42 E8E4DA
+    box 0.4 1.52 -4.5 0.3 0.25 0.45 2A5A9A
+    box 0.71 1.52 -4.5 0.01 0.16 0.3 F4F4EE lit
+    tube 0.7 1.3 -4.2 0.78 0.6 -4.08 0.04 3 1E1E1E
+    box 0.4 0.12 4.5 0.45 0.12 0.6 B8B4AC
+    box 0.4 0.75 4.5 0.28 0.52 0.42 E8E4DA
+    box 0.4 1.52 4.5 0.3 0.25 0.45 2A5A9A
+    box 0.71 1.52 4.5 0.01 0.16 0.3 F4F4EE lit
+    tube 0.7 1.3 4.8 0.78 0.6 4.92 0.04 3 1E1E1E
+    box -5.2 0.4 -7.4 0.8 0.4 0.2 7A7870
+    box -5.2 0.4 -4 0.8 0.4 0.2 7A7870
+    tube -5.2 1.6 -8 -5.2 1.6 -7.05 0.95 12 C83028
+    tube -5.2 1.6 -7.05 -5.2 1.6 -6.1 0.95 12 F2F0E8
+    tube -5.2 1.6 -6.1 -5.2 1.6 -5.15 0.95 12 C83028
+    tube -5.2 1.6 -5.15 -5.2 1.6 -4.2 0.95 12 F2F0E8
+    tube -5.2 1.6 -4.2 -5.2 1.6 -3.25 0.95 12 C83028
+    box -5.2 0.4 3.8 0.8 0.4 0.2 7A7870
+    box -5.2 0.4 7.2 0.8 0.4 0.2 7A7870
+    tube -5.2 1.6 3.2 -5.2 1.6 4.15 0.95 12 C83028
+    tube -5.2 1.6 4.15 -5.2 1.6 5.1 0.95 12 F2F0E8
+    tube -5.2 1.6 5.1 -5.2 1.6 6.05 0.95 12 C83028
+    tube -5.2 1.6 6.05 -5.2 1.6 7 0.95 12 F2F0E8
+    tube -5.2 1.6 7 -5.2 1.6 7.95 0.95 12 C83028
+    box -9 1.4 -1 1.4 1.4 2.4 E8E4DA
+    box -9 2.95 -1 1.6 0.15 2.6 8A8478
+    box -7.58 1.35 -1.84 0.02 0.85 1.2 BFE0EC glass
+    box -7.58 1.2 0.32 0.02 1.15 0.55 4A4A4E
+    text -7.55 2.45 -1 0.45 C83028 AZS
+    person 1 0 4.2 0 stand woman top coat 2A3A6A bottom trousers 2A2A30 hat scarf C83028
+    tube 3.4 0 9 3.4 2.8 9 0.11 6 9A9CA0
+    box 3.4 3.48 9 0.12 0.78 0.75 2A5A9A
+    text 3.54 3.82 9 0.44 F4F4F0 56.40
+    text 3.54 3.14 9 0.44 F4F4F0 61.20
+    box 3.4 4.62 9 0.16 0.28 0.83 C83028
+
+shape PS_EAST_ROAD
+    home POLAND | 0.0015 11 18 1 1
+    home CZECHIA | 0.0019 11 18 1 1
+    home SLOVAKIA | 0.001 11 18 1 1
+    home HUNGARY | 0.0017 11 18 1 1
+    home RUSSIA | 0.0012 11 18 1 1 | country
+    home UKRAINE | 0.00071 11 18 1 1 | country
+    # Poland, Czechia, Slovakia, Hungary, also Russia: a boxy kiosk with a flat canopy in red and yellow, a sausage and kebab window with benches, lorry drivers resting.
+    box 0 0.03 0 4 0.03 8 7A7874
+    box 0.6 2 -3.6 0.14 2 0.14 E8E4DA
+    box 0.6 2 3.6 0.14 2 0.14 E8E4DA
+    box 0.6 4.25 0 2.6 0.3 4.6 E8E4DA
+    box 0.6 4.25 0 2.66 0.2 4.66 C02E28
+    box 0.6 3.98 0 2.68 0.07 4.68 F2C020
+    box 0.6 3.92 0 1.8 0.03 3.6 FFF4D0 lit
+    box 0.6 0.12 -1.8 0.45 0.12 0.6 B8B4AC
+    box 0.6 0.75 -1.8 0.28 0.52 0.42 E8E4DA
+    box 0.6 1.52 -1.8 0.3 0.25 0.45 C02E28
+    box 0.91 1.52 -1.8 0.01 0.16 0.3 F4F4EE lit
+    tube 0.9 1.3 -1.5 0.98 0.6 -1.38 0.04 3 1E1E1E
+    box 0.6 0.12 1.8 0.45 0.12 0.6 B8B4AC
+    box 0.6 0.75 1.8 0.28 0.52 0.42 E8E4DA
+    box 0.6 1.52 1.8 0.3 0.25 0.45 F2C020
+    box 0.91 1.52 1.8 0.01 0.16 0.3 F4F4EE lit
+    tube 0.9 1.3 2.1 0.98 0.6 2.22 0.04 3 1E1E1E
+    box -4.8 1.5 -2 1.6 1.5 2.8 F2D868
+    gable -4.8 3 -2 1.6 2.8 1 0.25 8A2A24 F2D868
+    box -3.18 1.45 -3.2 0.02 0.6 0.9 2A3440
+    box -3.18 1.05 -0.7 0.02 1.05 0.5 8A2A24
+    box -4.5 1.2 3.8 1.2 1.2 1.6 E8E4DA
+    box -3.28 1.5 3.8 0.02 0.45 1.1 2A2420
+    box -3.05 1.05 3.8 0.25 0.05 1.2 8A5A34
+    quad -3.3 2.45 2.2 -3.3 2.45 5.4 -2.4 2.1 5.4 -2.4 2.1 2.2 C02E28
+    text -3.27 2.65 3.8 0.35 8A2A24 KEBAB
+    box -1.9 0.75 4 0.35 0.04 1.1 8A5A34
+    box -1.3 0.45 4 0.18 0.03 1.1 8A5A34
+    box -2.5 0.45 4 0.18 0.03 1.1 8A5A34
+    tube -1.9 0 3.2 -1.9 0.75 3.2 0.06 4 5A3A24
+    tube -1.9 0 4.8 -1.9 0.75 4.8 0.06 4 5A3A24
+    person -1.3 0 3.6 180 sit man seat 0.48 top tshirt 3A5A3A bottom trousers 3A4A6A
+    person -2.5 0 4.4 0 sit man seat 0.48 top shirt 8A3A2A bottom trousers 2A2A30 hat cap 2A2A30
+    tube 3.6 0 -6.6 3.6 3 -6.6 0.11 6 9A9CA0
+    box 3.6 3.68 -6.6 0.12 0.78 0.75 E8E4DA
+    text 3.74 4.02 -6.6 0.44 C02E28 6.39
+    text 3.74 3.34 -6.6 0.44 C02E28 6.55
+    box 3.6 4.82 -6.6 0.16 0.28 0.83 C02E28
+
+shape PS_BALKAN_GRILL
+    home SERBIA | 0.0012 11 18 1 1
+    home BOSNIA, MONTENEGRO | 0.0011 11 18 1 1
+    home KOSOVO, ALBANIA, NORTH MACEDONIA | 0.0013 11 18 1 1
+    home BULGARIA | 0.0021 11 18 1 1
+    home ROMANIA | 0.0018 11 18 1 1
+    home CROATIA | 0.0019 11 18 1 1
+    home SLOVENIA | 0.0012 11 18 1 1
+    # The Balkans: a pumping yard with a red-roofed motel-bar, a grill with a lamb turning on the spit under a timber roof, umbrellas and benches.
+    box 0 0.03 0 4 0.03 6 7A7874
+    cyl 1 0 -2 0.14 0.14 3.8 8 F2F0EA
+    cyl 1 0 2 0.14 0.14 3.8 8 F2F0EA
+    box 1 4.1 0 2.3 0.3 3 F2F0EA
+    box 1 4.1 0 2.38 0.18 3.08 2A56A0
+    box 1 3.845 0 2.4 0.045 3.1 E8A020
+    box 1 3.77 -1.5 1.38 0.03 0.22 FFF4D0 lit
+    box 1 3.77 1.5 1.38 0.03 0.22 FFF4D0 lit
+    box 1 0.12 -1 0.45 0.12 0.6 B8B4AC
+    box 1 0.75 -1 0.28 0.52 0.42 F2F0EA
+    box 1 1.52 -1 0.3 0.25 0.45 2A56A0
+    box 1.31 1.52 -1 0.01 0.16 0.3 F4F4EE lit
+    tube 1.3 1.3 -0.7 1.38 0.6 -0.58 0.04 3 1E1E1E
+    box 1 0.12 1 0.45 0.12 0.6 B8B4AC
+    box 1 0.75 1 0.28 0.52 0.42 F2F0EA
+    box 1 1.52 1 0.3 0.25 0.45 E8A020
+    box 1.31 1.52 1 0.01 0.16 0.3 F4F4EE lit
+    tube 1.3 1.3 1.3 1.38 0.6 1.42 0.04 3 1E1E1E
+    box -5.4 2.3 -3.4 1.7 2.3 2.8 F0E4C8
+    hip -5.4 4.6 -3.4 1.7 2.8 1.4 0.45 C04A30
+    casements -3.68 0.8 -5.9 0 1 5 3.4 3 2 0.8 1 6A4A30
+    tube -5 0 2.2 -5 2.6 2.2 0.09 5 6A4424
+    tube -2.6 0 2.2 -2.6 2.6 2.2 0.09 5 6A4424
+    tube -5 0 5.8 -5 2.6 5.8 0.09 5 6A4424
+    tube -2.6 0 5.8 -2.6 2.6 5.8 0.09 5 6A4424
+    gable -3.8 2.6 4 1.4 2 1 0.35 8A3A28 8A5A34
+    box -3.6 0.45 4 0.4 0.45 1.1 8A4A38
+    box -3.6 0.93 4 0.3 0.03 0.9 F06A20 glow
+    tube -3.6 0.9 2.9 -3.6 1.5 2.9 0.04 4 3A3A3A
+    tube -3.6 0.9 5.1 -3.6 1.5 5.1 0.04 4 3A3A3A
+    part turn -3.6 1.5 4 0 0 1 12
+    tube -3.6 1.5 2.7 -3.6 1.5 5.3 0.035 4 5A5A5A
+    blob -3.6 1.5 4 0.3 0.28 0.65 A8602A 0.2 plain
+    end
+    person -4.5 0 4 0 stand man top shirt F2F2EE bottom trousers 2A2A30 apron F4F4EE
+    tube -2.6 0 8 -2.6 2.3 8 0.03 3 C8C8C8
+    cyl -2.6 2.1 8 1.2 0.05 0.45 8 C02E28
+    tube -2.6 0 8 -2.6 0.72 8 0.04 4 8A8A8A
+    cyl -2.6 0.72 8 0.45 0.45 0.04 8 E8E4DA
+    box -2.6 0.45 8.75 0.22 0.03 0.22 8A5A34
+    box -2.81 0.75 8.75 0.02 0.3 0.22 8A5A34
+    tube -2.78 0 8.57 -2.78 0.45 8.57 0.02 3 8A5A34
+    tube -2.78 0 8.93 -2.78 0.45 8.93 0.02 3 8A5A34
+    tube -2.42 0 8.57 -2.42 0.45 8.57 0.02 3 8A5A34
+    tube -2.42 0 8.93 -2.42 0.45 8.93 0.02 3 8A5A34
+    person -2.6 0 8.75 -90 sit man seat 0.48 top jacket 3A3A40 bottom trousers 2A2A30 hat flatcap 3A3A3A
+    tube -2.6 0.02 -7 -2.6 0.22 -7 0.36 10 1E1E1E
+    tube -2.6 0.24 -7 -2.6 0.44 -7 0.36 10 2A2A2A
+    tube -2.6 0.46 -7 -2.6 0.66 -7 0.36 10 1E1E1E
+    tube 3.4 0 -5.6 3.4 2.8 -5.6 0.11 6 9A9CA0
+    box 3.4 3.48 -5.6 0.12 0.78 0.75 2A56A0
+    text 3.54 3.82 -5.6 0.44 FFF8E0 1.58
+    text 3.54 3.14 -5.6 0.44 FFF8E0 1.66
