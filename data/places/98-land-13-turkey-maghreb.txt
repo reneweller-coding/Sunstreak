@@ -1,60 +1,161 @@
 # Regions of countries that had too few, skeletons of the tenth round.
 
 place RIZE | RIZE TEA COAST | TURKEY | MIST | BLACK SEA
+    fog 0.0009
     sea 1 0 -2
-    land 3E7E34 38742E 4A863C
-    hills 16 6 4
+    land 36762C 2E6A26 448030
+    verge 4A7A34
+    hills 34 20 10
+    ranges 3E5A48 7A8C88 16
     drive 2 0.2 0.95 5
-    bends 0.45 0.4 0.3
-    fields 0.1
-    p JUNGLE_TREE 0.25 8 150
-    p PALM 0.1 3 80
-    p FERN 0.12 1 20
+    bends 0.55 0.45 0.5
+    fields 0.6
+    p TEA_ROW 0.05 8 60
+    p BROADLEAF 0.14 9 150
+    c 2E6A2A
+    p FERN 0.14 2 20
+    p MOSQUE 0.0012 25 80
+    p HOUSE 0.016 10 70
+    c D8D0BC 7A7E82
+    landmark FL_RIZ_TEA_SLOPE 16 45
+    once 5
+    landmark FL_RIZ_HUMP_BRIDGE 18 45
+    once 2
+    landmark FL_RIZ_CRAG_CASTLE 60 120
+    landmark FL_RIZ_CLIFF_FALL 18 50
+    once 3
+    scatter FL_RIZ_STILT_GRANARY 0.0062 9 20 1 1
+    scatter FL_RIZ_TEA_PICKERS 0.0062 8 18 1 1
+    scatter FL_RIZ_TEA_SCALE 0.0062 8 13 1 1
+    scatter FL_RIZ_TEA_CABLE 0.0062 10 20 1 1
+    scatter FL_RIZ_LOG_HIVES 0.0062 9 20 1 1
+    scatter FL_RIZ_NUT_DRYING 0.0062 8 18 1 1
 
 place THRACE | THRACE | TURKEY | GOLDEN | MARMARA
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 9AA04A 8E9440 A8AC58
+    verge 8A8C48
+    hills 6 3 2
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
+    bends 0.25 0.2 0.15
+    fields 0.85
+    p BROADLEAF 0.03 9 150
     c 4E8440
+    p POPLAR 0.01 12 90
+    p MOSQUE 0.001 30 100
+    p HOUSE 0.012 10 70
+    c F4F0E4 B0482E
+    landmark FL_THR_DOME_MOSQUE 110 190
+    landmark FL_THR_LONG_BRIDGE 16 40
+    landmark FL_THR_POPLAR_BELT 24 60
+    once 5
+    landmark FL_THR_GRAIN_STORE 30 70
+    once 2
+    scatter FL_THR_STORK_POLE 0.0074 9 18 1 1
+    scatter FL_THR_SEED_DRYING 0.0074 8 16 1 1
+    scatter FL_THR_CHEESE_STALL 0.0074 8 13 1 1
+    scatter FL_THR_BUFFALO 0.0074 10 22 1 1
+    scatter FL_THR_VINE_ROWS 0.0074 9 20 1 1
 
 place CUKUROVA | CUKUROVA | TURKEY | HAZE | MEDITERRANEAN
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 6E8A3A 7A6440 7E9244
+    verge 8A7A4C
+    hills 1 0 0
+    ranges 5E7290 C8D0DC 11
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.2 0.15 0.05
+    fields 0.9
+    p PALM 0.012 9 90
+    p BROADLEAF 0.02 10 150
+    c 3E7430
+    p MOSQUE 0.001 30 100
+    p HOUSE 0.014 11 70
+    c E8B890 B8B4A8
+    landmark FL_CUK_PLAIN_CASTLE 55 120
+    landmark FL_CUK_ORANGE_GROVE 12 30
+    once 5
+    landmark FL_CUK_COTTON_GIN 40 90
+    once 2
+    landmark FL_CUK_RIVER_BRIDGE 24 60
+    scatter FL_CUK_COTTON_TRAILER 0.0062 8 16 1 1
+    scatter FL_CUK_ORANGE_STALL 0.0062 8 13 1 1
+    scatter FL_CUK_MELON_HEAP 0.0062 8 14 1 1
+    scatter FL_CUK_WATER_CHANNEL 0.0062 9 18 1 1
+    scatter FL_CUK_SLEEPING_DECK 0.0062 9 20 1 1
+    scatter FL_CUK_ORANGE_PICKERS 0.0062 9 20 1 1
 
 place KARS | KARS PLATEAU | TURKEY | MORNING | EASTERN ANATOLIA
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land 8C9C4C 808E42 9AA85A
+    verge 7A8840
+    hills 16 6 5
+    ranges 6A7288 F0F4F8 14
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.3
-    fields 0.1
+    fields 0.15
     p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    p ROCK 0.02 9 80
+    c 4A4644
+    p COW 0.01 14 120
+    p HOUSE 0.012 11 70
+    c 4E4A48 6A7A36
+    landmark FL_KRS_OLD_CHURCH 35 80
+    once 2
+    landmark FL_KRS_BLACK_CITADEL 55 120
+    landmark FL_KRS_BASALT_GORGE 20 55
+    once 4
+    scatter FL_KRS_GEESE 0.0062 8 18 1 1
+    scatter FL_KRS_DUNG_PYRAMID 0.0062 9 20 1 1
+    scatter FL_KRS_KASAR_STALL 0.0062 8 13 1 1
+    scatter FL_KRS_HAY_STACKS 0.0062 9 20 1 1
+    scatter FL_KRS_HORSE_CART 0.0062 8 14 1 1
+    scatter FL_KRS_CATTLE 0.0062 10 22 1 1
 
 place HARRAN | HARRAN PLAIN | TURKEY | GOLDEN | SOUTHEASTERN ANATOLIA
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land B8804C AA7444 C08C54
+    verge 9C7446
+    hills 3 2 1
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.25 0.2 0.1
+    fields 0.7
+    p SHRUB 0.04 3 60 0.4 0.7
+    c 8A8448
+    p MOSQUE 0.001 30 100
+    p HOUSE 0.012 11 60
+    c B88454 9A6A3C
+    landmark FL_HRN_VILLAGE_CONES 14 35
+    once 3
+    landmark FL_HRN_OLD_MINARET 45 100
+    once 2
+    landmark FL_HRN_CITY_GATE 22 55
+    landmark FL_HRN_MOUND_CASTLE 45 100
+    scatter FL_HRN_BREAD_OVEN 0.0074 8 16 1 1
+    scatter FL_HRN_PISTACHIOS 0.0074 8 16 1 1
+    scatter FL_HRN_TEA_PLATFORM 0.0074 9 18 1 1
+    scatter FL_HRN_COTTON_SACKS 0.0074 8 18 1 1
+    scatter FL_HRN_PIGEON_HOUSE 0.0074 10 22 1 1
 
 place ANATOLIAN_STEPPE | CENTRAL STEPPE | TURKEY | NOON | CENTRAL ANATOLIA
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land C8B062 BAA256 D4BE72
+    verge AC9650
+    hills 10 4 3
+    ranges 8A7E74 C8B8A0 8
+    peak cone 16 14 7 7A6A62 F0F2F6 0.78
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    bends 0.25 0.2 0.15
+    fields 0.6
+    p GRASS_TUFT 0.25 1 60
+    p ROCK 0.01 8 80
+    p HOUSE 0.01 11 70
+    c C8A470 9A7A4C
+    landmark FL_STP_CARAVANSERAI 40 90
+    once 2
+    landmark FL_STP_SALT_LAKE 12 26
+    once 3
+    landmark FL_STP_TOMB_TOWER 28 70
+    once 2
+    landmark FL_STP_BURIAL_MOUND 50 120
+    once 3
+    scatter FL_STP_BEET_HEAP 0.0074 8 16 1 1
+    scatter FL_STP_KANGAL_FLOCK 0.0074 9 20 1 1
+    scatter FL_STP_POPLAR_ROW 0.0074 10 22 1 1
+    scatter FL_STP_STONE_FOUNTAIN 0.0074 8 16 1 1
+    scatter FL_STP_SALT_PILES 0.0074 8 15 1 1

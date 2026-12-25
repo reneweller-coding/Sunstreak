@@ -326,3 +326,74 @@ dry grass | place:IFOGHAS, place:TAGANT | all | tuft_dry | 0.15
 river reeds | place:KAYES, place:UPPER_GUINEA | all | reeds | 0.4 | wet
 pond lilies | place:LIPTAKO | all | lilies | 0.4
 elephant grass | place:UPPER_GUINEA | 8-2 | pampas | 0.15
+# --- Fill R13
+hydrangeas | place:RIZE | 6-8 | flowers_blue | 0.2
+bracken | place:RIZE | all | fern | 0.5
+poppies | place:THRACE | 5-7 | flowers_red | 0.15
+roadside sunflowers | place:THRACE | 7-9 | flowers_yellow | 0.15
+cotton tufts | place:CUKUROVA | 9-11 | flowers_white | 0.15
+meadow flowers | place:KARS | 6-8 | flowers_yellow | 0.4
+purple vetch | place:KARS | 6-8 | flowers_purple | 0.2
+dry thistles | place:HARRAN | all | tuft_dry | 0.15
+wormwood | place:ANATOLIAN_STEPPE | all | tuft_dry | 0.3
+
+# --- Fill R14
+alfa grass | place:AURES | all | tuft_dry | 0.2
+oleander | place:SAOURA | 4-9 | flowers_pink | 0.08
+spring flowers | place:ORANIE | 3-6 | flowers_yellow | 0.3
+desert gourds | place:ACACUS | all | desert_yellow | 0.05
+cyclamen and asphodel | place:GREEN_MOUNTAIN | all | flowers_pink | 0.15
+
+# --- Fill R13
+hydrangeas | place:RIZE | 6-8 | flowers_blue | 0.2
+bracken | place:RIZE | all | fern | 0.5
+poppies | place:THRACE | 5-7 | flowers_red | 0.15
+roadside sunflowers | place:THRACE | 7-9 | flowers_yellow | 0.15
+cotton tufts | place:CUKUROVA | 9-11 | flowers_white | 0.15
+meadow flowers | place:KARS | 6-8 | flowers_yellow | 0.4
+purple vetch | place:KARS | 6-8 | flowers_purple | 0.2
+dry thistles | place:HARRAN | all | tuft_dry | 0.15
+wormwood | place:ANATOLIAN_STEPPE | all | tuft_dry | 0.3
+
+# --- Fill R14
+alfa grass | place:AURES | all | tuft_dry | 0.2
+oleander | place:SAOURA | 4-9 | flowers_pink | 0.08
+spring flowers | place:ORANIE | 3-6 | flowers_yellow | 0.3
+desert gourds | place:ACACUS | all | desert_yellow | 0.05
+cyclamen and asphodel | place:GREEN_MOUNTAIN | all | flowers_pink | 0.15
+
+# --- Fill R13
+hydrangeas | place:RIZE | 6-8 | flowers_blue | 0.2
+bracken | place:RIZE | all | fern | 0.5
+poppies | place:THRACE | 5-7 | flowers_red | 0.15
+roadside sunflowers | place:THRACE | 7-9 | flowers_yellow | 0.15
+cotton tufts | place:CUKUROVA | 9-11 | flowers_white | 0.15
+meadow flowers | place:KARS | 6-8 | flowers_yellow | 0.4
+purple vetch | place:KARS | 6-8 | flowers_purple | 0.2
+dry thistles | place:HARRAN | all | tuft_dry | 0.15
+wormwood | place:ANATOLIAN_STEPPE | all | tuft_dry | 0.3
+
+# --- Fill R14
+alfa grass | place:AURES | all | tuft_dry | 0.2
+oleander | place:SAOURA | 4-9 | flowers_pink | 0.08
+spring flowers | place:ORANIE | 3-6 | flowers_yellow | 0.3
+desert gourds | place:ACACUS | all | desert_yellow | 0.05
+cyclamen and asphodel | place:GREEN_MOUNTAIN | all | flowers_pink | 0.15
+
+# --- Fill R13
+hydrangeas | place:RIZE | 6-8 | flowers_blue | 0.2
+bracken | place:RIZE | all | fern | 0.5
+poppies | place:THRACE | 5-7 | flowers_red | 0.15
+roadside sunflowers | place:THRACE | 7-9 | flowers_yellow | 0.15
+cotton tufts | place:CUKUROVA | 9-11 | flowers_white | 0.15
+meadow flowers | place:KARS | 6-8 | flowers_yellow | 0.4
+purple vetch | place:KARS | 6-8 | flowers_purple | 0.2
+dry thistles | place:HARRAN | all | tuft_dry | 0.15
+wormwood | place:ANATOLIAN_STEPPE | all | tuft_dry | 0.3
+
+# --- Fill R14
+alfa grass | place:AURES | all | tuft_dry | 0.2
+oleander | place:SAOURA | 4-9 | flowers_pink | 0.08
+spring flowers | place:ORANIE | 3-6 | flowers_yellow | 0.3
+desert gourds | place:ACACUS | all | desert_yellow | 0.05
+cyclamen and asphodel | place:GREEN_MOUNTAIN | all | flowers_pink | 0.15

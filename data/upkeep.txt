@@ -277,3 +277,15 @@ walls dust 0.2 | place:SARATOV
 fresh 80 | place:ABA, ONITSHA, MAIDUGURI, ILORIN, SOKOTO, JOS, ENUGU, BOBO_DIOULASSO
 walls dust 0.2 | place:MAIDUGURI, SOKOTO
 walls damp 0.2 | place:ABA, ONITSHA
+
+# --- Fill R13
+walls damp 0.35 | place:RIZE
+walls dust 0.35 | place:HARRAN, place:ANATOLIAN_STEPPE
+walls dust 0.2 | place:CUKUROVA
+cars 40 0.3 | place:HARRAN, place:ANATOLIAN_STEPPE, place:KARS
+
+# --- Fill R14
+walls dust 0.4 | place:SAOURA, place:ACACUS
+walls dust 0.25 | place:AURES
+cars 50 0.35 | place:SAOURA, place:ACACUS
+fresh 85 | place:GREEN_MOUNTAIN, place:ORANIE

@@ -621,3 +621,17 @@ place:KAYES                        | patchwork | 30-60   | 40-80   | 0.45 | none
 place:LIPTAKO                      | patchwork | 40-80   | 50-100  | 0.20 | fence
 place:MARITIME_GUINEA              | paddies   | 20-40   | 20-45   | 0.60 | bund
 place:UPPER_GUINEA                 | patchwork | 30-70   | 40-90   | 0.50 | trees
+# --- Fill R13
+place:RIZE | terraces | 15-30 | 25-50 | 0.70 | none
+place:THRACE | open | 150-300 | 200-350 | 0.85 | track
+place:CUKUROVA | open | 120-250 | 200-350 | 0.90 | ditch
+place:KARS | open | 80-160 | 100-200 | 0.20 | none
+place:HARRAN | open | 150-300 | 200-400 | 0.75 | ditch
+place:ANATOLIAN_STEPPE | open | 300-600 | 300-600 | 0.60 | none
+
+# --- Fill R14
+place:AURES | terraces | 20-40 | 20-40 | 0.25 | wall
+place:SAOURA | oasis | 20-40 | 30-60 | 0.20 | wall
+place:ORANIE | patchwork | 60-140 | 80-180 | 0.70 | hedge
+wild | place:ACACUS
+place:GREEN_MOUNTAIN | patchwork | 40-90 | 50-110 | 0.45 | wall

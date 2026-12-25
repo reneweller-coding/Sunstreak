@@ -2,54 +2,163 @@
 
 place AURES | AURES MOUNTAINS | ALGERIA | GOLDEN | BATNA
     local الأوراس
-    land B09A68 A48E5E 9C9460
-    hills 30 12 10
+    land B87C48 A86C3C C48A52
+    verge 9E7044
+    hills 36 18 10
+    ranges 9A5A3C C08860 13
     drive 2 0.2 0.95 5
-    bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    bends 0.55 0.5 0.55
+    fields 0.25
+    p SHRUB 0.14 3 80 0.5 1
+    c 6E7440
+    p ROCK 0.07 7 80
+    c B0784A
+    p PINE 0.025 12 150
+    p MOSQUE 0.001 30 90
+    p HOUSE 0.012 10 60
+    c B89060 8A6A48
+    landmark FL_AUR_BALCONY_CLIFF 16 40
+    once 3
+    landmark FL_AUR_STONE_GRANARY 25 70
+    once 2
+    landmark FL_AUR_MEDGHACEN 55 120
+    landmark FL_AUR_ROMAN_ARCH 35 80
+    landmark FL_AUR_RED_ROCKS 18 60
+    once 4
+    scatter FL_AUR_APRICOT_RACKS 0.0074 8 18 1 1
+    scatter FL_AUR_PEPPER_WALL 0.0074 8 14 1 1
+    scatter FL_AUR_GOATS 0.0074 9 20 1 1
+    scatter FL_AUR_CLAY_HIVES 0.0074 9 20 1 1
+    scatter FL_AUR_POTTERY_STAND 0.0074 8 13 1 1
 
 place SAOURA | SAOURA VALLEY | ALGERIA | DESERT | BECHAR
     local الساورة
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
+    land CE8246 C0763C D89052
+    verge B87444
+    hills 8 4 2
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    fields 0.2
+    p PALM 0.1 9 90
+    p SHRUB 0.04 3 60 0.4 0.8
     c 8A8A58
+    p DUNE 0.03 20 160
+    c D4863E
+    p HOUSE 0.012 11 60
+    c B05C36 E0C098
+    landmark FL_SAO_GREAT_DUNE 34 80
+    once 4
+    landmark FL_SAO_PALM_GROVE 12 34
+    once 5
+    landmark FL_SAO_RED_KSAR 24 60
+    once 3
+    landmark FL_SAO_KSAR_GATE 18 45
+    once 2
+    scatter FL_SAO_WELL_SWEEP 0.0062 9 20 1 1
+    scatter FL_SAO_DATE_SELLER 0.0062 8 13 1 1
+    scatter FL_SAO_CAMELS 0.0062 9 20 1 1
+    scatter FL_SAO_PALM_FENCE 0.0062 9 18 1 1
+    scatter FL_SAO_WATER_COMB 0.0062 9 18 1 1
+    scatter FL_SAO_DONKEY_FRONDS 0.0062 8 16 1 1
 
 place ORANIE | ORANIE | ALGERIA | MORNING | TLEMCEN
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 7E9440 A05A36 8CA04C
+    verge 8A6A3A
+    hills 24 10 6
+    ranges 5A7280 8A9AA8 10
     drive 2 0.25 0.96 6
     bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    fields 0.7
+    p OLIVE 0.05 9 90
+    p BROADLEAF 0.03 9 140
+    c 4E7A34
+    p CYPRESS 0.012 12 100
+    p PINE 0.03 20 150
+    p MOSQUE 0.001 30 100
+    p HOUSE 0.012 11 70
+    c F4F0E6 B04A30
+    landmark FL_ORN_MANSOURA_TOWER 40 90
+    once 2
+    landmark FL_ORN_OURIT_FALLS 18 50
+    once 2
+    landmark FL_ORN_WINE_FARM 24 60
+    once 2
+    landmark FL_ORN_WHITE_KOUBBA 24 60
+    once 3
+    landmark FL_ORN_PINE_ROCKS 20 60
+    once 2
+    scatter FL_ORN_CHERRY_STALL 0.0062 8 13 1 1
+    scatter FL_ORN_GRAPE_HARVEST 0.0062 8 18 1 1
+    scatter FL_ORN_OLIVE_NETS 0.0062 9 20 1 1
+    scatter FL_ORN_TILED_FOUNTAIN 0.0062 8 16 1 1
+    scatter FL_ORN_SHEEP_BURNOUS 0.0062 9 20 1 1
+    scatter FL_ORN_MELOUI_STALL 0.0062 8 13 1 1
 
 place ACACUS | ACACUS MOUNTAINS | LIBYA | DESERT | GHAT
     local أكاكوس
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    land D89C5C C88C50 E0AA6A
+    verge BE8C56
+    hills 6 3 2
+    ranges 5A3426 86503A 12
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
     fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    p ACACIA 0.006 14 120
+    p SHRUB 0.03 3 80 0.3 0.6
     c 8A8A58
-    p ROCK 0.08 3 90
+    p ROCK 0.08 8 90
+    c 6E3C28
+    p DUNE 0.02 25 160
+    c D89854
+    p HUT 0.006 12 50
+    c B8985A 8A6A3A
+    landmark FL_ACA_GREAT_ARCH 26 60
+    once 3
+    landmark FL_ACA_ROCK_TOWERS 24 70
+    once 5
+    landmark FL_ACA_ROCK_SHELTER 14 30
+    once 2
+    landmark FL_ACA_ORANGE_DUNE 30 80
+    once 3
+    scatter FL_ACA_TUAREG_TENT 0.0062 9 20 1 1
+    scatter FL_ACA_TEA_FIRE 0.0062 9 18 1 1
+    scatter FL_ACA_CAMELS 0.0062 9 20 1 1
+    scatter FL_ACA_MUSHROOM_ROCK 0.0062 9 22 1 1
+    scatter FL_ACA_AOUDAD 0.0062 10 22 1 1
+    scatter FL_ACA_DESERT_MELONS 0.0062 8 18 1 1
 
 place GREEN_MOUNTAIN | GREEN MOUNTAIN | LIBYA | MORNING | AL BAYDA
     local الجبل الأخضر
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 5E8A38 9A4E30 6C963E
+    verge 9C5232
+    hills 26 12 7
+    ranges 4A6450 7A8A84 9
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    bends 0.55 0.5 0.45
+    fields 0.45
+    p CYPRESS 0.06 10 140 0.5 0.9
+    p PINE 0.05 12 150
+    p SHRUB 0.2 3 60 0.6 1.2
+    c 3E6230
+    p ROCK 0.04 8 80
+    c C0B8A4
+    p OLIVE 0.02 10 90
+    p MOSQUE 0.001 30 100
+    p HOUSE 0.012 11 70
+    c F0ECE0 2A7A4A
+    landmark FL_GRM_CYRENE_TEMPLE 30 70
+    once 2
+    landmark FL_GRM_WADI_CLIFFS 24 60
+    once 3
+    landmark FL_GRM_ROCK_TOMBS 18 45
+    once 2
+    landmark FL_GRM_CYPRESS_HILL 22 55
+    once 4
+    landmark FL_GRM_APOLLO_COLUMNS 18 40
+    once 2
+    scatter FL_GRM_HONEY_STALL 0.0062 8 13 1 1
+    scatter FL_GRM_ARBUTUS 0.0062 8 18 1 1
+    scatter FL_GRM_STONE_CISTERN 0.0062 9 18 1 1
+    scatter FL_GRM_APPLE_CRATES 0.0062 8 16 1 1
+    scatter FL_GRM_BLACK_GOATS 0.0062 9 20 1 1
+    scatter FL_GRM_DRY_WALL 0.0062 8 14 1 1

@@ -1,0 +1,1294 @@
+# The new regions of Turkey (package R13 of work/colour/99-fill.md): their village houses, landmarks, roadside things
+# and vehicles. The places name them; see data/places/98-land-13-turkey-maghreb.txt.
+
+# ---- Rize tea coast ----------------------------------------------------------------------------------------------
+
+shape FL_RIZ_TEA_HOUSE
+    # A house of the eastern Black Sea slopes: a stone ground floor, a dark timber upper storey chequered with pale
+    # stone infill, deep eaves under a metal hip roof.
+    box 0 0.2 0 3.3 0.4 4.4 6E6A62
+    box 0 1.35 0 2.9 1.05 4.0 A
+    box 0 3.6 0 3.05 1.2 4.15 6A4428
+    repeat 10 0 0 0.8
+    box 3.08 3.0 -3.6 0.02 0.26 0.22 D8D0BC
+    repeat 9 0 0 0.8
+    box 3.08 3.55 -3.2 0.02 0.22 0.22 D8D0BC
+    casements 3.12 3.85 -3.6 0 1 7.2 0.8 4 1 0.7 0.75 E8E4D8
+    casements 2.92 0.9 -3.4 0 1 6.8 1.2 3 1 0.8 0.9 4A3020
+    box 2.94 1.3 0 0.03 0.85 0.55 4A2A18
+    box 0 4.86 0 3.2 0.07 4.3 4A3020
+    hip 0 4.9 0 3.0 4.1 1.6 0.9 B
+
+shape FL_RIZ_STILT_GRANARY
+    # A serander: the plank granary of the coast standing high on six posts with round stones against the mice, maize
+    # cobs hung under its eaves.
+    mirror
+    tube -1.1 0 1.5 -1.1 1.9 1.5 0.13 5 5A4028
+    mirror
+    tube 1.1 0 1.5 1.1 1.9 1.5 0.13 5 5A4028
+    tube -1.1 0 0 -1.1 1.9 0 0.13 5 5A4028
+    tube 1.1 0 0 1.1 1.9 0 0.13 5 5A4028
+    repeat 3 0 0 1.5
+    mirrorx
+    cyl 1.1 1.7 -1.5 0.3 0.3 0.1 8 8A8478
+    box 0 2.02 0 1.55 0.12 2.0 6A4428
+    box 0 2.8 0 1.2 0.68 1.6 8A5A30
+    repeat 7 0 0 0.45
+    box 1.22 2.8 -1.35 0.02 0.66 0.05 5A3A20
+    hip 0 3.45 0 1.35 1.75 0.9 0.5 6A5648
+    repeat 6 0 0 0.45
+    blob 1.55 2.9 -1.1 0.08 0.24 0.08 E8B828 0.3 plain
+    tube 1.9 0 0.9 1.25 1.95 0.4 0.06 4 6A4A2A
+
+shape FL_RIZ_TEA_CABLE
+    # The farmers' cargo cable of the steep tea gardens: a plank platform with sacks of green leaf hanging from a
+    # steel rope between two timber frames.
+    tube -0.6 0 -5.5 0 3.4 -5 0.09 4 5A4028
+    tube 0.6 0 -5.5 0 3.4 -5 0.09 4 5A4028
+    tube -0.6 0 5.5 0 4.6 5 0.09 4 5A4028
+    tube 0.6 0 5.5 0 4.6 5 0.09 4 5A4028
+    tube 0 3.4 -5 0 4.6 5 0.03 3 3A3A3E
+    tube 0 3.4 -5 0 0.2 -7 0.02 3 3A3A3E
+    tube 0 4.6 5 0 0.2 7 0.02 3 3A3A3E
+    mirrorx
+    tube 0.55 2.0 -0.7 0 3.95 0 0.025 3 4A4A4E
+    mirrorx
+    tube 0.55 2.0 0.7 0 3.95 0 0.025 3 4A4A4E
+    box 0 1.98 0 0.6 0.06 0.8 8A6A3A
+    blob -0.1 2.35 -0.3 0.42 0.34 0.42 E4DCC4 0.3 plain
+    blob 0.1 2.3 0.4 0.4 0.3 0.4 D8CCA8 0.3 plain
+    blob 0.05 2.6 0 0.22 0.14 0.22 3A6A2A 0.5
+    person 1.4 0 -4.6 0 stand man top shirt 4A5A6A bottom trousers 2A2A30 hat flatcap 3A3A3A
+
+shape FL_RIZ_TEA_PICKERS
+    # Women picking tea between the clipped bushes with their shears and bag, striped wraps and bright headscarves.
+    repeat 6 0 0 0.95
+    blob -0.4 0.45 -2.4 0.55 0.5 0.59 3A7A2A 0.6 leafy
+    repeat 6 0 0 0.95
+    blob -1.8 0.5 -2.4 0.55 0.5 0.59 46862E 0.6 leafy
+    person 0.5 0 -1.4 160 bend woman top shirt C83A3A bottom longskirt 8A2A2A apron E8D8B0 hat scarf E8B828
+    person 0.6 0 1.3 200 stoop woman top shirt 2A6A8A bottom longskirt 2A2A34 apron B8302A hat scarf C8302A carry basket
+    blob 0.9 0.3 0.1 0.4 0.32 0.4 E4DCC4 0.3 plain
+
+shape FL_RIZ_TEA_SCALE
+    # The collecting place by the road: fat white sacks of fresh leaf stacked beside a platform scale, waiting for the
+    # lorry.
+    box 0 0.08 0 1.1 0.08 2.2 8A8880
+    repeat 4 0 0 0.72
+    blob -0.3 0.5 -1.6 0.45 0.4 0.38 E8E4D4 0.25 plain
+    repeat 3 0 0 0.72
+    blob -0.3 1.12 -1.25 0.42 0.34 0.36 DCD4BC 0.25 plain
+    blob 0.4 0.45 -1.2 0.4 0.34 0.36 E0D8C0 0.25 plain
+    blob -0.3 1.62 -0.55 0.3 0.14 0.26 3A6A2A 0.6
+    box 0.35 0.24 1.3 0.45 0.08 0.45 2A5A4A
+    tube 0.7 0.3 1.7 0.7 1.4 1.7 0.04 4 3A3A3E
+    cyl 0.7 1.4 1.7 0.18 0.18 0.1 8 E8E4DA
+    tube 0.8 0 -2.3 0.8 1.7 -2.3 0.04 4 5A4A3A
+    box 0.9 1.7 -2.3 0.04 0.26 0.45 E8E0C8
+    text 0.96 1.7 -2.3 0.26 8A2A20 TEA
+    person -0.1 0 1.9 190 watch man top jacket 3A4A3A bottom trousers 2A2A30 hat flatcap 4A4A3A
+
+shape FL_RIZ_LOG_HIVES
+    # Black log beehives of the mountain honey laid on a high plank shelf under a small roof.
+    mirror
+    tube -0.5 0 2.0 -0.5 2.1 2.0 0.1 4 5A4028
+    mirror
+    tube 0.5 0 2.0 0.5 1.9 2.0 0.1 4 5A4028
+    box 0 1.3 0 0.75 0.06 2.4 6A4A2A
+    repeat 5 0 0 0.9
+    tube -0.55 1.65 -1.8 0.55 1.65 -1.8 0.3 8 2E241C
+    repeat 5 0 0 0.9
+    tube 0.56 1.65 -1.8 0.6 1.65 -1.8 0.2 8 B8905A
+    box 0 2.35 0 0.95 0.05 2.55 8A8E92
+    repeat 4 0 0 1.3
+    blob -1.3 0.5 -2 0.7 0.63 0.81 4A8A30 0.6 leafy
+
+shape FL_RIZ_NUT_DRYING
+    # Hazelnuts in their husks spread on cloths to dry, a woman turning them with a wooden rake.
+    box 0 0.05 -1.3 1.3 0.05 1.2 3A6AA8
+    box 0.2 0.05 1.4 1.3 0.05 1.2 C8C0A8
+    blob 0 0.12 -1.3 1.05 0.16 0.95 A8803C 0.7 plain
+    blob 0.2 0.12 1.4 1.05 0.14 0.95 8A9A3C 0.7 plain
+    tube -0.9 0.9 0.4 0.4 0.15 0.9 0.03 3 6A4A2A
+    cyl -1.6 0 -0.1 0.3 0.34 0.6 7 C8B890
+    person -1.2 0 0.4 20 bend woman top shirt 6A2A5A bottom longskirt 2A2A34 hat scarf 2A8A6A
+
+shape FL_RIZ_TEA_SLOPE
+    # A steep hillside of tea above the road: terraces of round clipped bushes one over another, a house at the top
+    # and a grey cable down to the foot.
+    tbox -5 -2 0 9 16 -8 6 0 4 11 2E6A2A
+    tbox -8 6 0 4 11 -10.5 9.5 0 2 6 367430
+    repeat 20 0 0 1.5
+    blob 3.4 0.7 -14.2 0.85 0.65 0.85 3E8A30 0.5 leafy
+    repeat 18 0 0 1.5
+    blob 1.9 2.3 -12.7 0.85 0.65 0.85 4A9636 0.5 leafy
+    repeat 17 0 0 1.45
+    blob 0.3 3.9 -11.6 0.85 0.65 0.85 347A2C 0.5 leafy
+    repeat 15 0 0 1.45
+    blob -1.5 5.6 -10.2 0.85 0.65 0.85 46922F 0.5 leafy
+    repeat 11 0 0 1.5
+    blob -4.8 7.2 -7.5 0.85 0.65 0.85 3E8A30 0.5 leafy
+    repeat 8 0 0 1.5
+    blob -6.5 8.8 -5.2 0.85 0.65 0.85 4A9636 0.5 leafy
+    box -10 10.6 -1 1.8 1.2 2.4 E8E4D4
+    hip -10 11.8 -1 1.9 2.5 1.0 0.4 A8402E
+    tube -9 11 4 4 1.6 11 0.04 3 8A8E92
+    tube 4 0 11 4 1.8 11 0.1 4 5A4028
+    tube -9 4 -8 -9 15.24 -8 0.2 4 5A4030
+    blob -9 15.42 -8 1.8 1.44 1.8 2A5A28 0.6 leafy
+    tube -9.5 4 7.5 -9.5 15.6 7.5 0.22 4 5A4030
+    blob -9.5 15.8 7.5 2 1.6 2 33662A 0.6 leafy
+    tube -2 0 14 -2 5.74 14 0.2 4 5A4030
+    blob -2 5.92 14 1.8 1.44 1.8 2A5A28 0.6 leafy
+    tube -2 0 -15 -2 6.1 -15 0.22 4 5A4030
+    blob -2 6.3 -15 2 1.6 2 356C2C 0.6 leafy
+
+shape FL_RIZ_HUMP_BRIDGE
+    # One of the old humped stone bridges of the mountain streams: a single high arch of weathered stone over the
+    # rushing white water, ivy on its flanks.
+    box 0 0.05 0 14 0.05 3.4 7AA8A8
+    repeat 6 2.3 0 0
+    blob -6 0.2 0.4 0.7 0.4 0.6 8A8A80 0.9 plain
+    repeat 5 2.6 0 0
+    blob -4.6 0.14 -1.1 0.5 0.1 0.4 E8F4F4 0.6 plain
+    tube 0 0 -8.1 0 1.89 -6.75 0.55 4 8A8272
+    tube 0 1.89 -6.75 0 3.44 -5.4 0.55 4 8A8272
+    tube 0 3.44 -5.4 0 4.65 -4.05 0.55 4 8A8272
+    tube 0 4.65 -4.05 0 5.51 -2.7 0.55 4 8A8272
+    tube 0 5.51 -2.7 0 6.03 -1.35 0.55 4 8A8272
+    tube 0 6.03 -1.35 0 6.2 0 0.55 4 8A8272
+    tube 0 6.2 0 0 6.03 1.35 0.55 4 8A8272
+    tube 0 6.03 1.35 0 5.51 2.7 0.55 4 8A8272
+    tube 0 5.51 2.7 0 4.65 4.05 0.55 4 8A8272
+    tube 0 4.65 4.05 0 3.44 5.4 0.55 4 8A8272
+    tube 0 3.44 5.4 0 1.89 6.75 0.55 4 8A8272
+    tube 0 1.89 6.75 0 0 8.1 0.55 4 8A8272
+    tube 0 0.62 -8.1 0 2.51 -6.75 0.4 4 A49A86
+    tube 0 2.51 -6.75 0 4.06 -5.4 0.4 4 A49A86
+    tube 0 4.06 -5.4 0 5.27 -4.05 0.4 4 A49A86
+    tube 0 5.27 -4.05 0 6.13 -2.7 0.4 4 A49A86
+    tube 0 6.13 -2.7 0 6.65 -1.35 0.4 4 A49A86
+    tube 0 6.65 -1.35 0 6.82 0 0.4 4 A49A86
+    tube 0 6.82 0 0 6.65 1.35 0.4 4 A49A86
+    tube 0 6.65 1.35 0 6.13 2.7 0.4 4 A49A86
+    tube 0 6.13 2.7 0 5.27 4.05 0.4 4 A49A86
+    tube 0 5.27 4.05 0 4.06 5.4 0.4 4 A49A86
+    tube 0 4.06 5.4 0 2.51 6.75 0.4 4 A49A86
+    tube 0 2.51 6.75 0 0.62 8.1 0.4 4 A49A86
+    tbox 0 -1 -9 1.4 1.6 0 1.6 -8.6 1.1 1.0 807868
+    tbox 0 -1 9 1.4 1.6 0 1.6 8.6 1.1 1.0 807868
+    blob 0.2 2.6 -6.2 0.5 1.4 0.9 3A7A2A 0.6
+    blob 0.2 1.8 6.8 0.5 1.0 0.8 46862E 0.6
+    tbox -1 -1.5 -12 3.2 3 -0.74 1.89 -12.18 2.69 2.46 6A6458
+    box -0.74 2.01 -12.18 2.88 0.14 2.64 7A7466
+    tbox -1.26 1.89 -11.85 2.24 1.98 -1.45 3.33 -11.7 1.86 1.68 7A7466
+    tbox -1.64 3.33 -12.48 1.34 1.02 -1.7 4.5 -12.54 1.06 0.81 6A6458
+    tbox -0.84 3.33 -10.86 0.96 0.72 -0.9 3.87 -10.8 0.77 0.6 6A6458
+    blob 1.56 0.2 -9.9 1.09 0.58 0.9 7A7466 0.9 plain
+    blob 1.24 0.1 -14.7 0.83 0.4 0.72 6A6458 0.9 plain
+    tbox -1 -1.5 12 3.4 3.2 -0.73 2.18 11.81 2.86 2.62 6A6458
+    box -0.73 2.3 11.81 3.06 0.14 2.82 7A7466
+    tbox -1.27 2.18 12.16 2.38 2.11 -1.48 3.85 12.32 1.97 1.79 7A7466
+    tbox -1.68 3.85 11.49 1.43 1.09 -1.75 5.2 11.42 1.12 0.86 6A6458
+    tbox -0.83 3.85 13.22 1.02 0.77 -0.9 4.47 13.28 0.82 0.64 6A6458
+    blob 1.72 0.2 14.24 1.16 0.68 0.96 7A7466 0.9 plain
+    blob 1.38 0.1 9.12 0.88 0.47 0.77 6A6458 0.9 plain
+    tube -4 0 -12 -4 9.32 -12 0.26 4 5A4030
+    blob -4 9.56 -12 2.4 1.92 2.4 2A5A28 0.6 leafy
+    tube -4.5 0 12.5 -4.5 10.18 12.5 0.29 4 5A4030
+    blob -4.5 10.44 12.5 2.6 2.08 2.6 33662A 0.6 leafy
+
+shape FL_RIZ_CRAG_CASTLE
+    # A stone castle of the valleys (after Zilkale): a round keep and a ragged ring of walls on top of a wooded rock.
+    tbox 0 -3 0 11 12 0.88 6.3 -0.72 9.24 9.84 5E6258
+    box 0.88 6.42 -0.72 9.9 0.14 10.56 6E7066
+    tbox -0.88 6.3 0.6 7.7 7.92 -1.54 11.1 1.2 6.38 6.72 6E7066
+    tbox -2.2 11.1 -1.92 4.62 4.08 -2.42 15 -2.16 3.63 3.24 5E6258
+    tbox 0.55 11.1 4.56 3.3 2.88 0.33 12.9 4.8 2.64 2.4 5E6258
+    blob 8.8 0.2 8.4 3.74 1.95 3.6 6E7066 0.9 plain
+    blob 7.7 0.1 -10.8 2.86 1.35 2.88 5E6258 0.9 plain
+    tbox -2 14 -1 6 7.5 -2 15.5 -1 5.6 7.0 8A8478
+    cyl -3 15 -4 2.6 2.4 9 9 9A9484
+    cyl -3 24 -4 2.8 2.8 0.6 9 847E70
+    box 2.8 16.8 0 0.5 1.6 6 938C7C
+    merlons 2.8 18.4 -6 2.8 18.4 6 0.5 A49E8E
+    box -2 16.6 6.4 4.6 1.4 0.5 938C7C
+    merlons -6.6 18 6.4 2.6 18 6.4 0.5 A49E8E
+    box -0.35 20.5 -4 0.08 0.7 0.3 2A241E
+    box -0.35 18 -4 0.08 0.7 0.3 2A241E
+    tube 8 0 -8 8 7.18 -8 0.29 4 5A4030
+    blob 8 7.44 -8 2.6 2.08 2.6 2A5A28 0.6 leafy
+    tube 7 0 9 7 8.04 9 0.31 4 5A4030
+    blob 7 8.32 9 2.8 2.24 2.8 33662A 0.6 leafy
+    tube 3 0 13 3 6.32 13 0.26 4 5A4030
+    blob 3 6.56 13 2.4 1.92 2.4 26522A 0.6 leafy
+    tube -9 0 -10 -9 11.9 -10 0.33 4 5A4030
+    blob -9 12.2 -10 3 2.4 3 2F6030 0.6 leafy
+    tube 9 0 1 9 5.6 1 0.22 4 5A4030
+    blob 9 5.8 1 2 1.6 2 3A6E2C 0.6 leafy
+
+shape FL_RIZ_CLIFF_FALL
+    # A white waterfall dropping in two steps over dark rock ledges between the trees.
+    tbox -4 -1.5 -6 4.2 4.5 -3.66 5.88 -6.27 3.53 3.69 4E5248
+    box -3.66 6 -6.27 3.78 0.14 3.96 5E6054
+    tbox -4.34 5.88 -5.78 2.94 2.97 -4.59 10.36 -5.55 2.44 2.52 5E6054
+    tbox -4.84 10.36 -6.72 1.76 1.53 -4.92 14 -6.81 1.39 1.22 4E5248
+    tbox -3.79 10.36 -4.29 1.26 1.08 -3.87 12.04 -4.2 1.01 0.9 4E5248
+    blob -0.64 0.2 -2.85 1.43 1.82 1.35 5E6054 0.9 plain
+    blob -1.06 0.1 -10.05 1.09 1.26 1.08 4E5248 0.9 plain
+    tbox -4.5 -1.5 5 4.5 5 -4.14 7.14 4.7 3.78 4.1 555A4E
+    box -4.14 7.26 4.7 4.05 0.14 4.4 62645A
+    tbox -4.86 7.14 5.25 3.15 3.3 -5.13 12.58 5.5 2.61 2.8 62645A
+    tbox -5.4 12.58 4.2 1.89 1.7 -5.49 17 4.1 1.49 1.35 555A4E
+    tbox -4.28 12.58 6.9 1.35 1.2 -4.37 14.62 7 1.08 1 555A4E
+    blob -0.9 0.2 8.5 1.53 2.21 1.5 62645A 0.9 plain
+    blob -1.35 0.1 0.5 1.17 1.53 1.2 555A4E 0.9 plain
+    tbox -5 0 -0.6 2.6 2.4 -5.2 11 -0.6 1.8 1.9 4A4E46
+    tbox -2.7 6.6 -0.6 0.16 0.8 -4.2 11.4 -0.6 0.12 0.55 E8F6F8
+    box -3.0 6.5 -0.4 0.9 0.14 1.2 6A6C62
+    tbox -1.6 0.2 -0.2 0.2 1.3 -2.4 6.6 -0.4 0.14 0.8 DCF0F4
+    box 0.4 0.06 0 2.2 0.06 3.0 7AB0B0
+    blob -0.9 0.3 -0.2 0.8 0.5 1.2 F0FAFA 0.7 plain
+    blob 1.6 0.4 2.8 0.9 0.6 0.8 6A6C62 0.9 plain
+    blob 1.8 0.3 -2.8 0.7 0.5 0.7 5E6056 0.9 plain
+    tube -5 0 -9 -5 18.32 -9 0.26 4 5A4030
+    blob -5 18.56 -9 2.4 1.92 2.4 2A5A28 0.6 leafy
+    tube -5.5 0 9 -5.5 20.18 9 0.29 4 5A4030
+    blob -5.5 20.44 9 2.6 2.08 2.6 33662A 0.6 leafy
+    tube 0 0 -9.5 0 5.46 -9.5 0.24 4 5A4030
+    blob 0 5.68 -9.5 2.2 1.76 2.2 2F6030 0.6 leafy
+    tube 0.5 0 8.5 0.5 4.6 8.5 0.22 4 5A4030
+    blob 0.5 4.8 8.5 2 1.6 2 3A6E2C 0.6 leafy
+
+shape FL_RIZ_TEA_PICKUP
+    # A small blue pickup heaped with sacks of green tea leaf.
+    home place:RIZE
+    carbody pickup 2A5A9A
+    blob -0.3 1.35 -1.2 0.45 0.36 0.45 E8E4D4 0.25 plain
+    blob 0.35 1.35 -1.7 0.45 0.36 0.45 DCD4BC 0.25 plain
+    blob 0.0 1.75 -1.5 0.44 0.32 0.44 E4DCC4 0.25 plain
+    blob 0.05 2.05 -1.45 0.22 0.1 0.22 3A6A2A 0.5
+    drives 8 country pace 0.6
+
+# ---- Thrace ------------------------------------------------------------------------------------------------------
+
+shape FL_THR_FARM_HOUSE
+    # A Thracian village house: whitewashed, one high storey under a red tile roof, blue window frames and a vine on a
+    # frame before the door.
+    box 0 1.7 0 2.7 1.7 4.6 A
+    box 0 0.3 0 2.76 0.3 4.66 8A8478
+    casements 2.72 1.1 -4.2 0 1 8.4 1.4 4 1 0.9 1.2 2A6AA8
+    hip 0 3.4 0 2.75 4.65 1.5 0.5 B
+    box -0.8 4.7 -2.2 0.25 0.6 0.25 A85A40
+    tube 4.4 0 -4 4.4 2.5 -4 0.06 4 5A4028
+    tube 4.4 0 0 4.4 2.5 0 0.06 4 5A4028
+    box 3.6 2.55 -2 0.9 0.04 2.2 6A4A2A
+    repeat 4 0 0 1.2
+    blob 3.6 2.75 -3.8 0.8 0.28 0.75 4E8A2A 0.6 leafy
+
+shape FL_THR_STORK_POLE
+    # A stork's great twig nest on top of an electricity pole, two white storks standing in it.
+    tube 0 0 0 0 7.4 0 0.18 6 9A948A
+    box 0 6.9 0 0.08 0.06 1.0 6A6A6E
+    cyl 0 7.4 0 0.55 1.0 0.45 9 6A5030
+    cyl 0 7.8 0 0.95 0.9 0.1 9 8A6A40
+    animal stork -0.3 7.9 -0.3 30 stand scale 1.3
+    animal stork 0.35 7.9 0.4 -70 stand scale 1.25
+    animal stork 1.6 0 1.8 40 graze scale 1.25
+
+shape FL_THR_SEED_DRYING
+    # Sunflower seed spread out to dry on a long tarpaulin by the road, a farmer turning it, full sacks at the end.
+    box 0 0.04 0 1.3 0.04 2.8 2A5A9A
+    blob 0 0.08 -0.3 1.1 0.14 2.3 2E2A26 0.6 plain
+    cyl -0.2 0 3.3 0.34 0.3 0.8 7 D8CCA8
+    cyl 0.5 0 3.5 0.34 0.3 0.8 7 C8B890
+    tube -1.1 1.0 1.0 0.2 0.15 0.4 0.03 3 6A4A2A
+    cyl -0.9 0 -2.9 0.5 0.45 0.25 9 B89A40
+    cyl -0.9 0.25 -2.9 0.4 0.4 0.03 9 4A3A20
+    person -1.4 0 1.2 20 bend man top shirt 8A9AB0 bottom trousers 2A2A30 hat flatcap 5A5A4A
+
+shape FL_THR_SUNFLOWER_WAGON
+    # A red tractor with a trailer heaped with dry sunflower heads after the harvest.
+    home place:THRACE
+    carbody tractor B8302A
+    busbody 0 0.95 -4.0 0.95 0.35 1.6 2A6A4A
+    tyre -1.0 0.5 -4.2 0.5 0.3
+    tyre 1.0 0.5 -4.2 0.5 0.3
+    tube 0 0.8 -2.5 0 0.8 -1.2 0.06 4 2A2A2E
+    blob -0.3 1.55 -4.6 0.65 0.5 0.8 6A5428 0.9 plain
+    blob 0.3 1.6 -3.5 0.65 0.55 0.8 7A6430 0.9 plain
+    repeat 4 0 0 0.7
+    blob 0.55 1.95 -5.0 0.17 0.12 0.17 D8A820 0.3 plain
+    headlamps 0 1.2 1.9 0.4
+    taillamps 0 0.95 -5.62 0.7
+    drives 7 country pace 0.35 truck
+
+shape FL_THR_CHEESE_STALL
+    # A roadside table of white cheese in brine tins and jars of yoghurt under a striped awning.
+    box 0 0.75 0 0.5 0.05 1.4 7A5A34
+    mirror
+    box 0 0.37 1.3 0.4 0.37 0.07 5A4028
+    repeat 4 0 0 0.6
+    box 0 1.02 -1.0 0.24 0.22 0.22 C8CCD0 shiny
+    repeat 3 0 0 0.6
+    box 0.1 1.28 -0.7 0.2 0.04 0.18 F8F6EE
+    mirror
+    tube -0.6 0 1.5 -0.6 2.3 1.5 0.05 4 5A4A3A
+    box -0.15 2.35 0 0.85 0.04 1.7 C8382A
+    repeat 4 0 0 0.85
+    box -0.14 2.38 -1.3 0.86 0.02 0.2 F0ECE0
+    tube 0.8 0 2 0.8 0.7 2 0.04 4 5A4A3A
+    box 0.9 0.7 2 0.04 0.26 0.55 E8E0C8
+    text 0.96 0.7 2 0.26 8A2A20 CHEESE
+    person -0.9 0 0.2 0 stand woman top shirt 3A6A8A bottom longskirt 3A3A44 apron E8E4D8 hat scarf E8E4D8
+
+shape FL_THR_BUFFALO
+    # Black water buffalo lying and standing in a muddy wallow ringed with rushes.
+    box 0 0.03 0 2.0 0.03 3.0 5A6458
+    animal buffalo -0.3 0 -1.6 40 lie coat 1E1C1A
+    animal buffalo 0.2 0 1.4 -60 stand coat 2A2624
+    animal egret 1.2 0 -0.2 80 stand
+    repeat 6 0 0 0.9
+    blob -2.1 0.45 -2.4 0.3 0.55 0.3 6A8A3A 0.8
+
+shape FL_THR_VINE_ROWS
+    # A patch of the Thracian vineyards: staked rows heavy with leaves, a crate of dark grapes at the end.
+    repeat 7 0 0 0.85
+    blob -0 0.75 -2.6 0.5 0.45 0.53 5A8A2C 0.6 leafy
+    repeat 3 0 0 2.6
+    tube -0 0 -2.6 -0 1.4 -2.6 0.05 3 6A4A2A
+    repeat 7 0 0 0.85
+    blob -1.6 0.75 -2.6 0.5 0.45 0.53 4A7A26 0.6 leafy
+    repeat 3 0 0 2.6
+    tube -1.6 0 -2.6 -1.6 1.4 -2.6 0.05 3 6A4A2A
+    repeat 7 0 0 0.85
+    blob -3.2 0.75 -2.6 0.5 0.45 0.53 5A8A2C 0.6 leafy
+    repeat 3 0 0 2.6
+    tube -3.2 0 -2.6 -3.2 1.4 -2.6 0.05 3 6A4A2A
+    box 1.2 0.25 1.6 0.3 0.25 0.45 8A6A3A
+    blob 1.2 0.55 1.6 0.26 0.14 0.4 3A1A4A 0.8 plain
+
+shape FL_THR_LONG_BRIDGE
+    # The many-arched Ottoman stone bridge of Uzunkopru over its marshy river: a long low run of pointed arches with
+    # cutwaters, both ends coming down to the meadow.
+    box 2 0.05 0 6 0.05 26 6A8A80
+    repeat 9 0 0 5
+    box 0 1.4 -20 1.6 1.6 0.8 B8A888
+    repeat 9 0 0 5
+    tbox 2.0 -0.3 -20 0.7 0.6 1.7 1.8 -20 0.1 0.15 A49474
+    repeat 8 0 0 5
+    arch 1.55 0.1 -17.5 4.2 2.9 0.28 6 D0C4A4
+    repeat 8 0 0 5
+    box 0 3.35 -17.5 1.55 0.35 2.5 BCAC8C
+    box 0 3.35 -20.8 1.55 0.35 0.9 BCAC8C
+    box 0 3.35 20.8 1.55 0.35 0.9 BCAC8C
+    box 1.45 4.0 0 0.18 0.32 21.6 D0C4A4
+    box -1.45 4.0 0 0.18 0.32 21.6 D0C4A4
+    tbox 0 -0.3 -23.4 1.6 1.8 0 3.7 -21.7 1.55 0.1 B0A080
+    tbox 0 -0.3 23.4 1.6 1.8 0 3.7 21.7 1.55 0.1 B0A080
+    repeat 3 0 0 1.6
+    blob 1 0.6 -28 0.9 0.81 0.99 6A8A3A 0.6 leafy
+    repeat 3 0 0 1.6
+    blob 1 0.6 25 0.9 0.81 0.99 6A8A3A 0.6 leafy
+
+shape FL_THR_DOME_MOSQUE
+    # The great mosque of Edirne seen over the fields: a broad lead dome on its drum and half domes, four slender
+    # fluted minarets with balconies.
+    box 0 4 0 11 4.5 11 D8C8A8
+    box 0 9.5 0 9 1.2 9 C8B898
+    cyl 0 10.5 0 8 8 3.2 16 D8C8A8
+    dome 0 13.7 0 8.2 7.4 8A929A
+    tube 0 21 0 0 23.4 0 0.18 4 D8B040
+    ring 4 9.5 45
+    cyl 0 9 0 2.6 2.4 4 8 C8B898
+    ring 4 9.5 45
+    dome 0 13 0 2.5 2.0 8A929A
+    casements 11.05 2 -9.6 0 1 19.2 6 7 2 1.0 1.9 6A5A48
+    box 11.1 3.2 0 0.1 3.4 2.2 7A6A50
+    cyl -13 0 -13 1.4 1.1 30 10 E0D4B8
+    cyl -13 17 -13 1.8 1.8 0.7 10 B8A888
+    cyl -13 25 -13 1.6 1.6 0.6 10 B8A888
+    spire -13 30 -13 1.15 8.5 10 7A848C
+    cyl -13 0 13 1.4 1.1 30 10 E0D4B8
+    cyl -13 17 13 1.8 1.8 0.7 10 B8A888
+    cyl -13 25 13 1.6 1.6 0.6 10 B8A888
+    spire -13 30 13 1.15 8.5 10 7A848C
+    cyl 13 0 -13 1.4 1.1 30 10 E0D4B8
+    cyl 13 17 -13 1.8 1.8 0.7 10 B8A888
+    cyl 13 25 -13 1.6 1.6 0.6 10 B8A888
+    spire 13 30 -13 1.15 8.5 10 7A848C
+    cyl 13 0 13 1.4 1.1 30 10 E0D4B8
+    cyl 13 17 13 1.8 1.8 0.7 10 B8A888
+    cyl 13 25 13 1.6 1.6 0.6 10 B8A888
+    spire 13 30 13 1.15 8.5 10 7A848C
+
+shape FL_THR_POPLAR_BELT
+    # A shelter belt of poplars along a field track, a stork walking below.
+    tube 0 0 -15 0 5.2 -15 0.14 4 8A8070
+    blob 0 6.5 -15 0.97 3.38 0.97 4E7A32 0.5 leafy
+    blob 0 9.88 -15 0.71 2.99 0.71 4E7A32 0.5 leafy
+    tube 0.3 0 -10 0.3 6.4 -10 0.14 4 8A8070
+    blob 0.3 8 -10 1.2 4.16 1.2 4E7A32 0.5 leafy
+    blob 0.3 12.16 -10 0.88 3.68 0.88 4E7A32 0.5 leafy
+    tube 0 0 -5 0 6 -5 0.14 4 8A8070
+    blob 0 7.5 -5 1.12 3.9 1.12 4E7A32 0.5 leafy
+    blob 0 11.4 -5 0.82 3.45 0.82 4E7A32 0.5 leafy
+    tube 0.3 0 0 0.3 5.6 0 0.14 4 8A8070
+    blob 0.3 7 0 1.05 3.64 1.05 4E7A32 0.5 leafy
+    blob 0.3 10.64 0 0.77 3.22 0.77 4E7A32 0.5 leafy
+    tube 0 0 5 0 5.2 5 0.14 4 8A8070
+    blob 0 6.5 5 0.97 3.38 0.97 4E7A32 0.5 leafy
+    blob 0 9.88 5 0.71 2.99 0.71 4E7A32 0.5 leafy
+    tube 0.3 0 10 0.3 6.4 10 0.14 4 8A8070
+    blob 0.3 8 10 1.2 4.16 1.2 4E7A32 0.5 leafy
+    blob 0.3 12.16 10 0.88 3.68 0.88 4E7A32 0.5 leafy
+    tube 0 0 15 0 6 15 0.14 4 8A8070
+    blob 0 7.5 15 1.12 3.9 1.12 4E7A32 0.5 leafy
+    blob 0 11.4 15 0.82 3.45 0.82 4E7A32 0.5 leafy
+    repeat 12 0 0 2.5
+    blob 1 0.4 -14 0.8 0.72 1.55 5A7A34 0.6 leafy
+    animal stork 3 0 2 30 walk scale 1.25
+
+shape FL_THR_GRAIN_STORE
+    # A country grain store: three corrugated steel bins with conical lids and a conveyor over them beside a tiled
+    # shed.
+    repeat 3 0 0 6
+    cyl 0 0 -6 2.7 2.7 7 14 B8C0C4 shiny
+    repeat 3 0 0 6
+    cyl 0 7 -6 2.9 0.3 1.8 14 9AA4AA shiny
+    repeat 3 0 0 6
+    halo 0 2.4 -6 2.75 0.06 14 7A848A
+    repeat 3 0 0 6
+    halo 0 4.8 -6 2.75 0.06 14 7A848A
+    tube 0 9.2 -7 0 9.2 7 0.3 4 8A8E92
+    tube 0 0 11 0 9.2 6.5 0.22 4 8A8E92
+    box -1 1.8 13 2.6 1.8 3.4 E8E0CC
+    gable -1 3.6 13 2.6 3.4 1.2 0.3 A8462E E8E0CC
+    blob 3.4 0.5 -2 1.4 0.8 2.0 C89830 0.4 plain
+
+# ---- Cukurova ----------------------------------------------------------------------------------------------------
+
+shape FL_CUK_PLAIN_HOUSE
+    # A house of the Cilician plain: two plastered storeys with a flat roof that carries a solar water heater and its
+    # drum, an outside stair and a shaded balcony.
+    box 0 3.0 0 2.8 3.0 4.2 A
+    box 0 6.1 0 2.95 0.1 4.35 B
+    box 0 3.05 0 3.0 0.06 4.3 B
+    casements 2.82 0.9 -3.6 0 1 7.2 1.3 3 1 1.0 1.1 4A3A2A
+    casements 2.82 3.7 -3.6 0 1 7.2 1.4 3 1 1.1 1.3 4A3A2A
+    box 3.5 3.1 0 0.75 0.08 3.4 D8D4C8
+    railing 4.2 3.18 -3.4 0 1 6.8 0.9 4A4A4E
+    mirror
+    tube 4.15 0 3.3 4.15 3.1 3.3 0.08 4 D8D4C8
+    tube 0.8 0 6.0 0.8 3.1 4.3 0.1 4 8A8478
+    repeat 8 0 0.38 -0.21
+    box 0.8 0.3 5.85 0.6 0.06 0.2 B8B4A8
+    tbox -0.6 6.3 -1.4 0.9 1.3 -1.2 7.0 -1.4 0.1 1.3 2A3A5A
+    cyl -1.9 6.2 -1.4 0.1 0.1 1.0 4 6A6A6E
+    tube -1.5 7.3 -2.6 -1.5 7.3 -0.2 0.36 8 E8E8E4
+    cyl 0.6 6.2 2.4 0.55 0.55 1.0 9 2A5AA8
+
+shape FL_CUK_COTTON_TRAILER
+    # A tall mesh trailer heaped to overflowing with picked cotton, tufts caught all round it, pickers' sacks beside.
+    box 0 0.75 0 1.1 0.08 2.2 8A3A2A
+    tyre -1.15 0.45 0.4 0.45 0.3
+    tyre 1.15 0.45 0.4 0.45 0.3
+    tube 0 0.75 2.2 0 0.6 3.5 0.06 4 3A3A3E
+    repeat 5 0 0 1.05
+    mirrorx
+    tube 1.1 0.8 -2.1 1.15 2.6 -2.1 0.05 3 6A6A6E
+    box 1.12 1.55 0 0.02 0.55 2.2 D8D8D4
+    box -1.12 1.55 0 0.02 0.55 2.2 D8D8D4
+    blob 0 2.1 -1.1 1.1 0.9 1.15 F6F4EC 0.5 plain
+    blob 0 2.3 0.3 1.1 1.05 1.2 ECEAE0 0.5 plain
+    blob 0 2.0 1.4 1.0 0.8 0.85 F8F6F0 0.5 plain
+    blob 1.6 0.35 -1.4 0.45 0.35 0.45 F0EEE4 0.5 plain
+    blob 1.5 0.15 1.2 0.2 0.12 0.2 F6F4EC 0.5 plain
+    person 2 0 -0.4 10 stand woman top shirt C85A8A bottom longskirt 2A4A6A hat scarf E8E4D8 carry bundle
+
+shape FL_CUK_ORANGE_STALL
+    # Pyramids of oranges and lemons on a long counter, more in net sacks hanging from the frame.
+    box 0 0.75 0 0.5 0.05 1.8 7A5A34
+    mirror
+    box 0 0.37 1.7 0.4 0.37 0.07 5A4028
+    repeat 6 0 0 0.48
+    blob 0.1 0.93 -1.2 0.23 0.18 0.23 F08818 0 plain
+    repeat 5 0 0 0.48
+    blob -0.15 1.05 -0.96 0.22 0.18 0.22 F89820 0 plain
+    repeat 3 0 0 0.45
+    blob -0.3 0.95 0.9 0.2 0.16 0.2 E8D838 0 plain
+    mirror
+    tube -0.7 0 1.9 -0.7 2.4 1.9 0.06 4 5A4A3A
+    tube -0.7 2.35 -1.9 -0.7 2.35 1.9 0.05 4 5A4A3A
+    repeat 5 0 0 0.8
+    blob -0.55 1.85 -1.6 0.18 0.42 0.18 F08818 0.6 plain
+    box -0.1 2.55 0 1.0 0.05 2.1 3A7A4A
+    person -1.1 0 -0.4 0 stand man top tshirt E8E4D8 bottom trousers 3A3A44 hat cap 2A5A8A
+
+shape FL_CUK_MELON_HEAP
+    # A heap of striped watermelons under a sun sheet, one cut open on an upturned crate.
+    box 0 0.03 0 1.5 0.03 2.2 B8A070
+    repeat 6 0 0 0.62
+    blob 0.55 0.3 -1.6 0.32 0.3 0.4 2E6A28 0 plain
+    repeat 6 0 0 0.62
+    blob -0.15 0.3 -1.6 0.32 0.3 0.4 4A8A34 0 plain
+    repeat 5 0 0 0.62
+    blob 0.2 0.78 -1.3 0.31 0.28 0.38 357A2C 0 plain
+    repeat 3 0 0 0.62
+    blob 0.2 1.22 -0.7 0.3 0.26 0.36 2E6A28 0 plain
+    box 1.3 0.25 1.9 0.25 0.25 0.3 8A6A3A
+    dome 1.3 0.5 1.9 0.28 0.22 E8383A
+    mirror
+    tube -1.3 0 2.2 -1.3 2.2 2.2 0.05 4 5A4A3A
+    box -0.8 2.25 0 0.8 0.04 2.4 D8C8A0
+    person -0.9 0 1.6 0 sit man top shirt 6A7A8A bottom trousers 2A2A30 hat cap 8A2A2A
+
+shape FL_CUK_WATER_CHANNEL
+    # The raised concrete irrigation channel of the plain: half-round troughs full of water carried on slim supports.
+    repeat 6 0 0 3.6
+    box 0 0.55 -9 0.14 0.6 0.14 A8A498
+    box 0 1.3 0 0.38 0.14 10.8 B8B4A8
+    box 0.36 1.55 0 0.05 0.16 10.8 C4C0B4
+    box -0.36 1.55 0 0.05 0.16 10.8 C4C0B4
+    box 0 1.5 0 0.3 0.03 10.8 5A9AB0 water
+    blob 0.9 0.2 4 0.6 0.4 1.2 4E8A2C 0.8
+    blob -0.8 0.2 -5 0.6 0.4 1.0 5A9230 0.8
+
+shape FL_CUK_SLEEPING_DECK
+    # A taht: the raised wooden sleeping deck of the hot plain nights, with rail, mattresses, a white net and the
+    # family's tea.
+    mirrorx
+    mirror
+    tube 1.2 0 1.6 1.2 2.7 1.6 0.07 4 6A4A2A
+    box 0 0.85 0 1.35 0.07 1.75 8A6238
+    railing -1.3 0.92 -1.7 0 1 3.4 0.55 6A4A2A
+    railing -1.3 0.92 -1.7 1 0 2.6 0.55 6A4A2A
+    box -0.6 1.04 0 0.55 0.12 1.5 B8383A
+    box -0.6 1.22 -1.15 0.45 0.09 0.3 E8E4D8
+    box 0 2.72 0 1.3 0.03 1.7 F4F4F0
+    quad -1.25 2.7 -1.65 -1.25 2.7 -0.6 -1.3 1.5 -1.1 -1.3 1.5 -1.65 E8ECEC
+    cyl 0.5 0.92 0.3 0.4 0.4 0.08 8 B8905A
+    cyl 0.5 1.0 0.3 0.12 0.09 0.26 7 C8CCD0 shiny
+    tube 1.7 0 0 1.4 0.9 0 0.04 3 6A4A2A
+    person 0.7 0 -0.8 0 cross man seat 0.95 top tshirt E8E4D8 bottom trousers 3A3A44
+    person 0.2 0 1 -20 cross woman seat 0.95 top shirt C86A8A bottom longskirt 3A5A7A hat scarf E8E4D8
+
+shape FL_CUK_ORANGE_PICKERS
+    # Orange pickers at work: a ladder in a laden tree and crates stacked full of fruit.
+    tube -0.6 0 0 -0.6 2.81 0 0.19 4 5A4030
+    blob -0.6 2.98 0 1.7 1.36 1.7 2A6A28 0.6 leafy
+    repeat 4 0 0 0.6
+    blob 0.95 2.6 -0.9 0.14 0.13 0.14 F89018 0 plain
+    repeat 3 0 0 0.7
+    blob 0.75 3.3 -0.6 0.14 0.13 0.14 F89018 0 plain
+    tube 1.6 0 0.5 0.7 2.6 0.5 0.04 3 8A6A3A
+    tube 1.6 0 1.0 0.7 2.6 1.0 0.04 3 8A6A3A
+    repeat 5 -0.16 0.45 0
+    tube 1.45 0.4 0.5 1.45 0.4 1.0 0.03 3 8A6A3A
+    repeat 2 0 0.45 0
+    box 1.0 0.22 -1.9 0.3 0.2 0.45 D8A030
+    box 1.0 0.22 2.2 0.3 0.2 0.45 2A6AA8
+    blob 1.0 0.9 -1.9 0.26 0.1 0.4 F89018 0.8 plain
+    person 1.7 0 -0.9 180 armup man top shirt 8A3A2A bottom trousers 2A2A30 hat cap 3A3A3A
+
+shape FL_CUK_PLAIN_CASTLE
+    # Yilankale: a long grey crag rising alone from the plain, crowned by walls with round towers.
+    tbox 0 -3 -7 9 10 0.72 7.14 -7.6 7.56 8.2 8A8476
+    box 0.72 7.26 -7.6 8.1 0.14 8.8 9C9686
+    tbox -0.72 7.14 -6.5 6.3 6.6 -1.26 12.58 -6 5.22 5.6 9C9686
+    tbox -1.8 12.58 -8.6 3.78 3.4 -1.98 17 -8.8 2.97 2.7 8A8476
+    tbox 0.45 12.58 -3.2 2.7 2.4 0.27 14.62 -3 2.16 2 8A8476
+    blob 7.2 0.2 0 3.06 2.21 3 9C9686 0.9 plain
+    blob 6.3 0.1 -16 2.34 1.53 2.4 8A8476 0.9 plain
+    tbox -1 -3 9 8 11 -0.36 5.46 8.34 6.72 9.02 928C7E
+    box -0.36 5.58 8.34 7.2 0.14 9.68 A49E8E
+    tbox -1.64 5.46 9.55 5.6 7.26 -2.12 9.62 10.1 4.64 6.16 A49E8E
+    tbox -2.6 9.62 7.24 3.36 3.74 -2.76 13 7.02 2.64 2.97 928C7E
+    tbox -0.6 9.62 13.18 2.4 2.64 -0.76 11.18 13.4 1.92 2.2 928C7E
+    blob 5.4 0.2 16.7 2.72 1.69 3.3 A49E8E 0.9 plain
+    blob 4.6 0.1 -0.9 2.08 1.17 2.64 928C7E 0.9 plain
+    box 1 18.0 -8 3.6 1.4 7 B4A68C
+    merlons 4.6 19.4 -15 4.6 19.4 -1 0.55 C4B69C
+    cyl 3.6 16 -13 2.0 1.9 6.5 8 BCAE94
+    cyl 2.6 16 -2 1.7 1.6 6 8 B4A68C
+    cyl -2 17 -9 2.4 2.2 8 8 C4B69C
+    box 0 13.8 9 3.2 1.0 7.6 AC9E86
+    merlons 3.2 14.8 2 3.2 14.8 16 0.5 C4B69C
+    cyl 1 12 15.5 2.0 1.8 5.5 8 BCAE94
+    tube 10 0 -2 10 2.74 -2 0.2 4 5A4030
+    blob 10 2.92 -2 1.8 1.44 1.8 4A6A2C 0.6 leafy
+    tube 9 0 14 9 2.45 14 0.17 4 5A4030
+    blob 9 2.6 14 1.5 1.2 1.5 5A7A30 0.6 leafy
+    tube 11 0 -15 11 2.81 -15 0.19 4 5A4030
+    blob 11 2.98 -15 1.7 1.36 1.7 3E6428 0.6 leafy
+
+shape FL_CUK_RIVER_BRIDGE
+    # The old stone bridge of Misis over the Ceyhan: broad round arches of pale stone over the green river.
+    box 1 0.06 0 7 0.06 22 4A8A78 water
+    repeat 5 0 0 7
+    box 0 1.9 -14 1.9 2.0 1.1 C0AC84
+    repeat 4 0 0 7
+    arch 1.85 0.2 -10.5 5.8 3.9 0.34 8 DCCCA4
+    repeat 4 0 0 7
+    arch -1.85 0.2 -10.5 5.8 3.9 0.34 8 DCCCA4
+    box 0 4.55 0 1.9 0.4 14.2 C8B48C
+    box 1.75 5.25 0 0.18 0.35 14.2 DCCCA4
+    box -1.75 5.25 0 0.18 0.35 14.2 DCCCA4
+    tbox 0 -0.4 -18.8 1.9 3.6 0 4.6 -15.6 1.85 0.6 B49E78
+    tbox 0 -0.4 18.8 1.9 3.6 0 4.6 15.6 1.85 0.6 B49E78
+    repeat 4 0 0 1.8
+    blob 1 0.8 -24 1.1 0.99 1.12 6A8A38 0.6 leafy
+    repeat 4 0 0 1.8
+    blob 1 0.8 19 1.1 0.99 1.12 5A7A30 0.6 leafy
+
+shape FL_CUK_COTTON_GIN
+    # A brick cotton ginnery: long sheds with saw-tooth roofs, a tall chimney and white bales and cotton mountains in
+    # the yard.
+    box -3 2.4 0 4 2.4 11 A8684A
+    repeat 4 0 0 5.4
+    tbox -3 4.8 -8.1 4 2.6 -3 6.6 -10.4 4 0.15 8A9298
+    casements 1.05 1.2 -10.2 0 1 20.4 2.2 8 1 1.2 1.5 E8E4D8
+    cyl -8 0 -9 1.0 0.7 17 9 9A5A40
+    cyl -8 17 -9 0.85 0.85 0.6 9 6A3A2A
+    repeat 5 0 0 1.5
+    box 3.6 0.55 2 0.6 0.55 0.65 ECE8DC
+    repeat 4 0 0 1.5
+    box 3.6 1.65 2.7 0.6 0.55 0.65 F4F0E4
+    blob 4 0.6 -6 2.2 1.8 3.0 F6F4EC 0.35 plain
+    tube 5 0 12 5 4.6 12 0.22 4 5A4030
+    blob 5 4.8 12 2 1.6 2 3E6428 0.6 leafy
+
+shape FL_CUK_ORANGE_GROVE
+    # An orange grove: ordered rows of dark round trees dotted with fruit, a low wall of canes along the front.
+    tube 0 0 -9 0 1.1 -9 0.14 4 5A4030
+    blob 0 2 -9 1.6 1.4 1.6 2C6E24 0.5 leafy
+    tube 0 0 -4.5 0 1.1 -4.5 0.14 4 5A4030
+    blob 0 2 -4.5 1.6 1.4 1.6 24621E 0.5 leafy
+    tube 0 0 0 0 1.1 0 0.14 4 5A4030
+    blob 0 2 0 1.6 1.4 1.6 2C6E24 0.5 leafy
+    tube 0 0 4.5 0 1.1 4.5 0.14 4 5A4030
+    blob 0 2 4.5 1.6 1.4 1.6 24621E 0.5 leafy
+    tube 0 0 9 0 1.1 9 0.14 4 5A4030
+    blob 0 2 9 1.6 1.4 1.6 2C6E24 0.5 leafy
+    tube -4 0 -9 -4 1.1 -9 0.14 4 5A4030
+    blob -4 2 -9 1.6 1.4 1.6 24621E 0.5 leafy
+    tube -4 0 -4.5 -4 1.1 -4.5 0.14 4 5A4030
+    blob -4 2 -4.5 1.6 1.4 1.6 2C6E24 0.5 leafy
+    tube -4 0 0 -4 1.1 0 0.14 4 5A4030
+    blob -4 2 0 1.6 1.4 1.6 24621E 0.5 leafy
+    tube -4 0 4.5 -4 1.1 4.5 0.14 4 5A4030
+    blob -4 2 4.5 1.6 1.4 1.6 2C6E24 0.5 leafy
+    tube -4 0 9 -4 1.1 9 0.14 4 5A4030
+    blob -4 2 9 1.6 1.4 1.6 24621E 0.5 leafy
+    tube -8 0 -9 -8 1.1 -9 0.14 4 5A4030
+    blob -8 2 -9 1.6 1.4 1.6 2C6E24 0.5 leafy
+    tube -8 0 -4.5 -8 1.1 -4.5 0.14 4 5A4030
+    blob -8 2 -4.5 1.6 1.4 1.6 24621E 0.5 leafy
+    tube -8 0 0 -8 1.1 0 0.14 4 5A4030
+    blob -8 2 0 1.6 1.4 1.6 2C6E24 0.5 leafy
+    tube -8 0 4.5 -8 1.1 4.5 0.14 4 5A4030
+    blob -8 2 4.5 1.6 1.4 1.6 24621E 0.5 leafy
+    tube -8 0 9 -8 1.1 9 0.14 4 5A4030
+    blob -8 2 9 1.6 1.4 1.6 2C6E24 0.5 leafy
+    blob 1.2 1.6 -8.6 0.16 0.15 0.16 F89018 0 plain
+    blob 1.45 2.1 -6.35 0.16 0.15 0.16 F89018 0 plain
+    blob 1.2 2.6 -4.1 0.16 0.15 0.16 F89018 0 plain
+    blob 1.45 1.6 -1.85 0.16 0.15 0.16 F89018 0 plain
+    blob 1.2 2.1 0.4 0.16 0.15 0.16 F89018 0 plain
+    blob 1.45 2.6 2.65 0.16 0.15 0.16 F89018 0 plain
+    blob 1.2 1.6 4.9 0.16 0.15 0.16 F89018 0 plain
+    blob 1.45 2.1 7.15 0.16 0.15 0.16 F89018 0 plain
+    blob 1.2 2.6 9.4 0.16 0.15 0.16 F89018 0 plain
+
+shape FL_CUK_COTTON_TRACTOR
+    # A blue tractor hauling a mesh trailer full of cotton.
+    home place:CUKUROVA, HARRAN
+    carbody tractor 2A5AA8
+    box 0 0.95 -3.9 1.05 0.08 1.6 8A3A2A
+    tyre -1.1 0.45 -4.1 0.45 0.3
+    tyre 1.1 0.45 -4.1 0.45 0.3
+    tube 0 0.85 -2.4 0 0.85 -1.2 0.06 4 2A2A2E
+    box 1.05 1.55 -3.9 0.02 0.55 1.6 C8C8C4
+    box -1.05 1.55 -3.9 0.02 0.55 1.6 C8C8C4
+    blob 0 2.05 -4.4 1.0 0.9 1.0 F6F4EC 0.5 plain
+    blob 0 2.2 -3.3 1.0 0.95 0.95 ECEAE0 0.5 plain
+    taillamps 0 0.95 -5.52 0.8
+    drives 7 country pace 0.4 truck paint 2A5AA8,B8302A
+
+# ---- Kars plateau ------------------------------------------------------------------------------------------------
+
+shape FL_KRS_BASALT_HOUSE
+    # A low house of the Kars highland: walls of dark basalt blocks, small white-framed windows and a thick flat roof
+    # of earth grown over with grass.
+    box 0 1.45 0 2.9 1.45 4.8 A
+    repeat 9 0 0 1.05
+    box 2.92 0.55 -4.2 0.01 0.22 0.4 5A5650
+    repeat 8 0 0 1.05
+    box 2.92 2.45 -3.7 0.01 0.2 0.4 2E2C2A
+    casements 2.94 1.0 -4.4 0 1 8.8 1.1 4 1 0.75 0.85 ECE8DC head B04030
+    box 2.96 1.0 0 0.03 1.0 0.5 7A3A2A
+    tbox 0 2.9 0 3.0 5.0 0 3.6 0 2.7 4.7 6A5A40
+    box 0 3.64 0 2.7 0.06 4.6 B
+    repeat 4 0 0 2.3
+    blob -0.5 3.75 -3.5 0.5 0.18 0.6 8A9A40 0.9
+    box -1.6 4.1 -2.4 0.22 0.5 0.22 4A4642
+
+shape FL_KRS_GEESE
+    # A woman driving a flock of white and grey geese along the grass with a long switch.
+    animal goose 0.2 0 -2.2 80 walk coat F4F2EC
+    animal goose -0.5 0 -1.4 100 stand coat F4F2EC
+    animal goose 0.6 0 -0.8 70 graze coat 9A948A
+    animal goose -0.2 0 -0.1 90 walk coat F4F2EC
+    animal goose 0.8 0 0.5 110 stand coat F4F2EC
+    animal goose -0.8 0 0.8 80 graze coat 8A847A
+    tube 0.3 1.0 2.2 0.3 0.6 0.9 0.02 3 6A4A2A
+    person 0.1 0 2.3 -90 walk woman top jacket 6A2A3A bottom longskirt 3A4A3A hat scarf E8E4D8 carry stick
+
+shape FL_KRS_DUNG_PYRAMID
+    # Tezek: bricks of dried dung built into a tall sealed cone for the winter, more cakes drying on the ground.
+    tbox 0 0 0 1.3 1.6 0 1.0 0 1.15 1.45 4E4232
+    tbox 0 1.0 0 1.15 1.45 0 2.0 0 0.6 0.8 5A4A38
+    blob 0 2.0 0 0.62 0.35 0.82 453A2C 0.7 plain
+    repeat 6 0 0 0.45
+    box 1.32 0.35 -1.1 0.03 0.03 0.18 2E261C
+    repeat 5 0 0 0.45
+    box 1.22 0.85 -0.9 0.03 0.03 0.18 2E261C
+    repeat 6 0 0 0.5
+    cyl 2.0 0 -1.3 0.19 0.17 0.08 7 5A4830
+    repeat 5 0 0 0.5
+    cyl 2.5 0 -1.0 0.19 0.17 0.08 7 4E4030
+
+shape FL_KRS_KASAR_STALL
+    # A dairy's table of great yellow wheels of kashar and holed gruyere, a board above.
+    box 0 0.75 0 0.5 0.05 1.7 7A5A34
+    mirror
+    box 0 0.37 1.6 0.4 0.37 0.07 5A4028
+    repeat 4 0 0 0.75
+    cyl 0 0.8 -1.15 0.34 0.34 0.2 12 E8B838
+    repeat 3 0 0 0.75
+    cyl 0 1.0 -0.75 0.33 0.33 0.19 12 F0CC58
+    cyl 0.05 1.2 0 0.32 0.32 0.18 12 E0A830
+    box 0.34 0.9 1.35 0.02 0.1 0.2 F8E8A0
+    box -0.8 0.55 1.0 0.35 0.55 0.5 ECE8E0
+    cyl -0.8 1.1 1.0 0.2 0.14 0.35 9 C8CCD0 shiny
+    tube -0.4 0 -1.9 -0.4 2.3 -1.9 0.04 4 5A4A3A
+    box -0.3 2.3 -1.9 0.04 0.26 0.6 F0E0A0
+    text -0.24 2.3 -1.9 0.26 6A3A18 CHEESE
+    person -1 0 -0.3 0 stand man top jacket 3A3A44 bottom trousers 2A2A30 hat flatcap 4A3A2A apron E8E4D8
+
+shape FL_KRS_HAY_STACKS
+    # Big rounded winter haystacks, weighted with poles and fenced with sticks, a fork against one.
+    cyl 0 0 -1.9 1.3 1.45 1.2 10 B89A50
+    dome 0 1.2 -1.9 1.45 1.5 C8AA5C
+    cyl -0.3 0 1.6 1.15 1.3 1.0 10 AC9048
+    dome -0.3 1.0 1.6 1.3 1.4 BCA052
+    tube -1.3 1.8 -1.9 0 2.9 -1.9 0.04 3 5A4028
+    tube 1.3 1.8 -1.9 0 2.9 -1.9 0.04 3 5A4028
+    repeat 7 0 0 0.85
+    tube 1.8 0 -2.7 1.8 0.9 -2.7 0.05 3 5A4028
+    tube 1.8 0.7 -2.7 1.8 0.7 2.4 0.03 3 6A4A2A
+    tube 1.5 0 0 1.0 1.7 0.2 0.03 3 6A4A2A
+
+shape FL_KRS_HORSE_CART
+    # A two-horse flat wagon of hay with its driver on the load.
+    box 0 0.95 -1.6 0.85 0.08 1.5 7A5A34
+    wheel -0.95 0.55 -2.4 0.55 3A2A1A
+    wheel 0.95 0.55 -2.4 0.55 3A2A1A
+    wheel -0.95 0.45 -0.6 0.45 3A2A1A
+    wheel 0.95 0.45 -0.6 0.45 3A2A1A
+    blob 0 1.65 -1.9 1.05 0.7 1.3 C0A452 0.7 plain
+    tube 0 0.9 -0.1 0 1.0 1.6 0.05 4 5A4028
+    animal horse -0.45 0 1.3 90 stand coat 5A3A22
+    animal horse 0.45 0 1.3 90 stand coat 8A8078
+    person 0 0 -0.7 90 sit man seat 1.9 top jacket 3A4A3A bottom trousers 2A2A30 hat flatcap 2A2A30
+
+shape FL_KRS_CATTLE
+    # Brown and red-pied cattle of the high pasture with a herdsman and his big pale dog.
+    animal browncow -0.6 0 -2.6 40 graze coat 8A5A34
+    animal redcow -1.8 0 0.2 -40 graze coat A8502A
+    animal browncow -0.2 0 2.6 110 stand coat 6A4A30
+    animal dog 1.4 0 0.6 20 sit coat D8C8A0
+    person 1.5 0 1.6 10 stand man top jacket 4A3A2A bottom trousers 2A2A30 hat flatcap 3A3A3A carry stick
+
+shape FL_KRS_OLD_CHURCH
+    # A medieval Armenian church of the plateau as at Ani: an intact cross-shaped hall of rose and ochre stone with
+    # blind arcades, a round drum and a conical roof.
+    box 0 0.5 0 8 0.9 10 8A7060
+    box 0 5 0 6 4 9 B8806A
+    box 0 5 0 8.6 4 4 AC7460
+    gable 0 9 0 6 9 3.2 0.3 7A5A4C B8806A
+    box 0 10 0 8.6 1 3.9 AC7460
+    box 0 11.3 0 8.8 0.35 4.1 7A5A4C
+    cyl 0 9 0 4.4 4.4 8.5 12 C08A70
+    cyl 0 17.5 0 4.8 4.8 0.5 12 8A6656
+    spire 0 18 0 4.9 6.5 12 8A5A48
+    repeat 7 0 0 2.6
+    arch 6.08 1.4 -7.8 2.2 5.0 0.14 6 D8B09A
+    ring 12 4.45
+    box 0 14 0 0.06 1.2 0.34 3A2A24
+    box 8.65 4.2 0 0.08 2.6 1.1 3A2A24
+    arch 8.7 1.4 0 3.4 6.4 0.24 8 E0C0A0
+    box 8.62 7.6 0 0.06 0.9 0.35 3A2A24
+
+shape FL_KRS_BLACK_CITADEL
+    # The black basalt citadel of Kars: stepped walls with square bastions along a dark rock.
+    tbox -2 -3 -9 9 10 -1.28 4.62 -9.6 7.56 8.2 3E3C3C
+    box -1.28 4.74 -9.6 8.1 0.14 8.8 4A4744
+    tbox -2.72 4.62 -8.5 6.3 6.6 -3.26 8.14 -8 5.22 5.6 4A4744
+    tbox -3.8 8.14 -10.6 3.78 3.4 -3.98 11 -10.8 2.97 2.7 3E3C3C
+    tbox -1.55 8.14 -5.2 2.7 2.4 -1.73 9.46 -5 2.16 2 3E3C3C
+    blob 5.2 0.2 -2 3.06 1.43 3 4A4744 0.9 plain
+    blob 4.3 0.1 -18 2.34 0.99 2.4 3E3C3C 0.9 plain
+    tbox -2 -3 9 10 11 -1.2 3.78 8.34 8.4 9.02 45423F
+    box -1.2 3.9 8.34 9 0.14 9.68 524E4A
+    tbox -2.8 3.78 9.55 7 7.26 -3.4 6.66 10.1 5.8 6.16 524E4A
+    tbox -4 6.66 7.24 4.2 3.74 -4.2 9 7.02 3.3 2.97 45423F
+    tbox -1.5 6.66 13.18 3 2.64 -1.7 7.74 13.4 2.4 2.2 45423F
+    blob 6 0.2 16.7 3.4 1.17 3.3 524E4A 0.9 plain
+    blob 5 0.1 -0.9 2.6 0.81 2.64 45423F 0.9 plain
+    box -1 12 -8 5 2.2 8 5A5450
+    merlons 4 14.2 -16 4 14.2 0 0.7 6A645E
+    box -1 10.2 8 5.6 1.8 8 524C48
+    merlons 4.6 12 0 4.6 12 16 0.7 645E58
+    box 4 12 -16 1.8 3.6 1.8 645E58
+    box 4.6 10.6 0 1.8 3.4 1.8 5A5450
+    box 4 9.6 16 1.8 3.4 1.8 645E58
+    box -3 16.0 -9 2.6 2.4 3.4 4E4844
+    merlons -0.4 18.4 -12.4 -0.4 18.4 -5.6 0.6 6A645E
+    repeat 5 0 0 2.8
+    box 4.05 12.4 -13.6 0.06 0.55 0.25 1E1A18
+
+shape FL_KRS_BASALT_GORGE
+    # Broken basalt cliffs standing up out of the pasture in columns and ledges.
+    tbox 0 -1.5 -8 4 4.5 0.32 3.78 -8.27 3.36 3.69 46423E
+    box 0.32 3.9 -8.27 3.6 0.14 3.96 57524C
+    tbox -0.32 3.78 -7.78 2.8 2.97 -0.56 6.66 -7.55 2.32 2.52 57524C
+    tbox -0.8 6.66 -8.72 1.68 1.53 -0.88 9 -8.81 1.32 1.22 46423E
+    tbox 0.2 6.66 -6.29 1.2 1.08 0.12 7.74 -6.2 0.96 0.9 46423E
+    blob 3.2 0.2 -4.85 1.36 1.17 1.35 57524C 0.9 plain
+    blob 2.8 0.1 -12.05 1.04 0.81 1.08 46423E 0.9 plain
+    tbox -3 -1.5 0 4.5 5 -2.64 5.46 -0.3 3.78 4.1 3E3A38
+    box -2.64 5.58 -0.3 4.05 0.14 4.4 4E4A46
+    tbox -3.36 5.46 0.25 3.15 3.3 -3.63 9.62 0.5 2.61 2.8 4E4A46
+    tbox -3.9 9.62 -0.8 1.89 1.7 -3.99 13 -0.9 1.49 1.35 3E3A38
+    tbox -2.77 9.62 1.9 1.35 1.2 -2.87 11.18 2 1.08 1 3E3A38
+    blob 0.6 0.2 3.5 1.53 1.69 1.5 4E4A46 0.9 plain
+    blob 0.15 0.1 -4.5 1.17 1.17 1.2 3E3A38 0.9 plain
+    tbox -1 -1.5 9 3.6 4.5 -0.71 2.94 8.73 3.02 3.69 4A4642
+    box -0.71 3.06 8.73 3.24 0.14 3.96 5A554E
+    tbox -1.29 2.94 9.22 2.52 2.97 -1.5 5.18 9.45 2.09 2.52 5A554E
+    tbox -1.72 5.18 8.28 1.51 1.53 -1.79 7 8.19 1.19 1.22 4A4642
+    tbox -0.82 5.18 10.71 1.08 1.08 -0.89 6.02 10.8 0.86 0.9 4A4642
+    blob 1.88 0.2 12.15 1.22 0.91 1.35 5A554E 0.9 plain
+    blob 1.52 0.1 4.95 0.94 0.63 1.08 4A4642 0.9 plain
+    repeat 5 0 0 1.3
+    cyl 2.6 0 -3 0.7 0.65 3.6 6 524C46
+    repeat 4 0 0 1.3
+    cyl 3.4 0 -2.2 0.66 0.6 2.0 6 5E5850
+    blob 3 0.3 4 1.2 0.8 1.4 4A4642 0.9 plain
+    repeat 3 0 0 1.2
+    blob 2 0.25 3.4 0.5 0.45 0.74 8A9440 0.6 leafy
+
+shape FL_KRS_HAY_TRACTOR
+    # A tractor piled high with loose hay on its trailer.
+    home place:KARS
+    carbody tractor B8302A
+    box 0 0.95 -3.9 1.0 0.08 1.6 6A4A2A
+    tyre -1.05 0.45 -4.1 0.45 0.3
+    tyre 1.05 0.45 -4.1 0.45 0.3
+    tube 0 0.85 -2.4 0 0.85 -1.2 0.06 4 2A2A2E
+    blob 0 2.1 -4.0 1.35 1.15 1.9 C0A452 0.6 plain
+    taillamps 0 0.95 -5.52 0.8
+    drives 7 country pace 0.35 truck
+
+# ---- Harran plain ------------------------------------------------------------------------------------------------
+
+shape FL_HRN_CONE_HOUSE
+    # A Harran house: tall mud-brick beehive cones standing on square rooms joined wall to wall, a whitewashed door
+    # arch and tiny air holes.
+    box 0 0.9 -2.6 1.67 0.9 1.67 C89A68
+    cyl 0 1.8 -2.6 1.7 1.22 1.22 8 B08050
+    cyl 0 3.02 -2.6 1.22 0.65 1.16 8 C89A68
+    cyl 0 4.18 -2.6 0.65 0.24 0.88 8 B08050
+    cyl 0 5.06 -2.6 0.29 0.29 0.18 6 6A4A30
+    box 0 0.9 0.8 1.67 0.9 1.67 C89A68
+    cyl 0 1.8 0.8 1.7 1.22 1.4 8 B08050
+    cyl 0 3.2 0.8 1.22 0.65 1.33 8 C89A68
+    cyl 0 4.53 0.8 0.65 0.24 1.01 8 B08050
+    cyl 0 5.54 0.8 0.29 0.29 0.18 6 6A4A30
+    box -2.8 0.9 -0.9 1.57 0.9 1.57 C89A68
+    cyl -2.8 1.8 -0.9 1.6 1.15 1.15 8 B08050
+    cyl -2.8 2.95 -0.9 1.15 0.61 1.09 8 C89A68
+    cyl -2.8 4.04 -0.9 0.61 0.22 0.83 8 B08050
+    cyl -2.8 4.87 -0.9 0.27 0.27 0.18 6 6A4A30
+    box 0 1.0 3.6 1.6 1.0 1.2 A
+    box 0.3 2.08 3.6 1.5 0.08 1.3 8A6440
+    box 1.7 0.85 0.8 0.04 0.85 0.55 ECE8DC
+    box 1.73 0.7 0.8 0.04 0.7 0.36 3A6A8A
+    box 1.7 0.95 -2.6 0.04 0.3 0.25 3A2E22
+    box 1.18 3.3 0.8 0.08 0.18 0.14 3A2E22
+    box 1.62 1.1 3.6 0.04 0.3 0.4 3A6A8A
+
+shape FL_HRN_BREAD_OVEN
+    # A clay tandir sunk in its mound and a woman in a purple headscarf slapping flat bread on a domed iron.
+    dome -0.2 0 -1.0 0.95 0.75 A8784A
+    cyl -0.2 0.68 -1.0 0.3 0.26 0.14 8 2A1A12
+    blob -0.2 0.86 -1.0 0.14 0.1 0.14 E86A20 0.4 plain
+    dome 0.2 0 0.8 0.55 0.3 2E2C2A
+    cyl 0.2 0.3 0.8 0.3 0.3 0.03 9 E0B868
+    cyl 0.5 0 2.0 0.5 0.5 0.06 9 B89A60
+    repeat 4 0 0.04 0
+    cyl 0.5 0.06 2.0 0.3 0.3 0.035 8 E8C884
+    repeat 6 0 0 0.24
+    tube -1.5 0.1 -0.6 -1.1 0.1 -0.6 0.08 4 6A4A2A
+    person -0.7 0 1 20 crouch woman full longdress 6A2A6A hat scarf 7A2A8A
+
+shape FL_HRN_PISTACHIOS
+    # Rose-red pistachios drying on a long white cloth, sacks filled and a farmer in a checked headcloth sorting them.
+    box 0 0.04 0 1.2 0.04 2.6 ECE8DC
+    blob 0 0.09 -1.1 0.95 0.14 1.15 C86A68 0.8 plain
+    blob 0 0.09 1.1 0.95 0.13 1.15 B8785A 0.8 plain
+    cyl -0.2 0 3.1 0.36 0.32 0.75 7 D8CCA8
+    blob -0.2 0.78 3.1 0.3 0.1 0.3 C86A68 0.7 plain
+    person -1.3 0 -0.2 0 squat man top shirt E8E4D8 bottom trousers 3A3A44 hat keffiyeh A83A4A
+
+shape FL_HRN_TEA_PLATFORM
+    # A low iron platform with red kilims and cushions before the house, a family taking tea, women in violet and
+    # green.
+    mirrorx
+    mirror
+    box 1.0 0.22 1.4 0.07 0.22 0.07 3A3A3E
+    box 0 0.48 0 1.15 0.06 1.55 9A2A28
+    box 0 0.55 0 0.9 0.02 1.3 C85A30
+    repeat 3 0 0 1.0
+    box -0.95 0.76 -1.0 0.14 0.22 0.42 6A2A5A
+    cyl 0.1 0.57 0 0.36 0.36 0.05 9 C8CCD0 shiny
+    cyl 0.1 0.62 0 0.11 0.08 0.24 7 B8302A
+    person -0.3 0 -0.9 20 cross woman seat 0.55 full longdress 7A2A8A hat scarf 5A1A6A
+    person -0.3 0 0.95 -20 cross man seat 0.55 full robe D8D0BC hat keffiyeh E8E4D8
+    person 0.6 0 0.5 -70 cross woman seat 0.55 full longdress 2A7A5A hat scarf E8E4D8
+
+shape FL_HRN_COTTON_SACKS
+    # Cotton just picked: swollen sacks in a row at the field's edge and two women with bundles of it.
+    repeat 5 0 0 0.95
+    blob -0.2 0.55 -1.9 0.5 0.55 0.46 F0EEE4 0.3 plain
+    repeat 4 0 0 0.95
+    blob -0.2 1.15 -1.45 0.42 0.3 0.4 E4E0D0 0.3 plain
+    box 0.6 0.1 2.6 0.5 0.1 0.5 2A5A9A
+    blob 0.6 0.35 2.6 0.45 0.25 0.45 F8F6F0 0.7 plain
+    repeat 8 0 0 0.6
+    blob -1.3 0.45 -2.2 0.28 0.32 0.28 5A6A30 0.9
+    repeat 7 0 0 0.66
+    blob -1.25 0.8 -2.0 0.09 0.08 0.09 F8F6F0 0.4 plain
+    person 0.8 0 -0.9 30 walk woman top shirt C83A6A bottom longskirt 6A2A6A hat scarf 5A2A7A carry bundle
+    person 0.9 0 1.2 160 bend woman top shirt 2A6A9A bottom longskirt 3A2A4A hat scarf ECE8DC
+
+shape FL_HRN_PIGEON_HOUSE
+    # A tall mud-brick pigeon house pierced with rows of holes, white pigeons wheeling and perched on it.
+    tbox 0 0 0 1.4 1.4 0 4.2 0 1.15 1.15 BC8C5C
+    box 0 4.3 0 1.3 0.1 1.3 8A6440
+    mirrorx
+    mirror
+    box 0.95 4.65 0.95 0.16 0.25 0.16 C89A68
+    repeat 4 0 0 0.5
+    box 1.34 1.9 -0.75 0.04 0.14 0.1 3A2A1E
+    repeat 4 0 0 0.5
+    box 1.29 2.6 -0.75 0.04 0.14 0.1 3A2A1E
+    repeat 4 0 0 0.5
+    box 1.23 3.3 -0.75 0.04 0.14 0.1 3A2A1E
+    animal pigeon 0.8 4.4 -0.6 20 stand coat F4F2EC
+    animal pigeon 0.9 4.4 0.5 -40 stand coat 8A8A9A
+    animal pigeon 1.9 3.6 1.6 60 fly coat F4F2EC
+    animal pigeon 1.6 4.9 -1.8 120 fly coat F4F2EC
+    animal pigeon 1.8 0 1.2 30 graze coat 8A8A9A
+    box 1.36 0.7 0 0.04 0.7 0.35 3A6A8A
+
+shape FL_HRN_VILLAGE_CONES
+    # A whole cluster of the beehive domes behind a mud yard wall, washing and a donkey before them.
+    box -2 0.9 -10 1.96 0.9 1.96 C89A68
+    cyl -2 1.8 -10 2 1.44 1.44 8 B88A58
+    cyl -2 3.24 -10 1.44 0.76 1.36 8 C89A68
+    cyl -2 4.6 -10 0.76 0.28 1.04 8 B88A58
+    cyl -2 5.64 -10 0.34 0.34 0.18 6 6A4A30
+    box -2.5 0.9 -6 2.06 0.9 2.06 C89A68
+    cyl -2.5 1.8 -6 2.1 1.51 1.66 8 B08050
+    cyl -2.5 3.46 -6 1.51 0.8 1.56 8 C89A68
+    cyl -2.5 5.02 -6 0.8 0.29 1.2 8 B08050
+    cyl -2.5 6.22 -6 0.36 0.36 0.18 6 6A4A30
+    box -1.5 0.9 -2 1.96 0.9 1.96 C89A68
+    cyl -1.5 1.8 -2 2 1.44 1.51 8 B88A58
+    cyl -1.5 3.31 -2 1.44 0.76 1.43 8 C89A68
+    cyl -1.5 4.74 -2 0.76 0.28 1.09 8 B88A58
+    cyl -1.5 5.83 -2 0.34 0.34 0.18 6 6A4A30
+    box -3 0.9 2.2 2.16 0.9 2.16 C89A68
+    cyl -3 1.8 2.2 2.2 1.58 1.8 8 B08050
+    cyl -3 3.6 2.2 1.58 0.84 1.7 8 C89A68
+    cyl -3 5.3 2.2 0.84 0.31 1.3 8 B08050
+    cyl -3 6.6 2.2 0.37 0.37 0.18 6 6A4A30
+    box -2 0.9 6.6 1.96 0.9 1.96 C89A68
+    cyl -2 1.8 6.6 2 1.44 1.55 8 B88A58
+    cyl -2 3.35 6.6 1.44 0.76 1.46 8 C89A68
+    cyl -2 4.81 6.6 0.76 0.28 1.12 8 B88A58
+    cyl -2 5.93 6.6 0.34 0.34 0.18 6 6A4A30
+    box -7 0.9 -4 1.96 0.9 1.96 C89A68
+    cyl -7 1.8 -4 2 1.44 1.44 8 B08050
+    cyl -7 3.24 -4 1.44 0.76 1.36 8 C89A68
+    cyl -7 4.6 -4 0.76 0.28 1.04 8 B08050
+    cyl -7 5.64 -4 0.34 0.34 0.18 6 6A4A30
+    box -7.5 0.9 4 2.06 0.9 2.06 C89A68
+    cyl -7.5 1.8 4 2.1 1.51 1.58 8 B88A58
+    cyl -7.5 3.38 4 1.51 0.8 1.5 8 C89A68
+    cyl -7.5 4.88 4 0.8 0.29 1.14 8 B88A58
+    cyl -7.5 6.02 4 0.36 0.36 0.18 6 6A4A30
+    box -1.8 0.9 10.6 1.86 0.9 1.86 C89A68
+    cyl -1.8 1.8 10.6 1.9 1.37 1.37 8 B08050
+    cyl -1.8 3.17 10.6 1.37 0.72 1.29 8 C89A68
+    cyl -1.8 4.46 10.6 0.72 0.27 0.99 8 B08050
+    cyl -1.8 5.45 10.6 0.32 0.32 0.18 6 6A4A30
+    box 3 0.7 -7 0.25 0.7 5 B8905E
+    box 3 0.7 6 0.25 0.7 6 B8905E
+    box 3 1.45 -7 0.3 0.06 5 8A6440
+    box 3 1.45 6 0.3 0.06 6 8A6440
+    animal donkey 4.3 0 -0.6 60 stand coat 6A5A4A
+    person 4.2 0 4 0 watch woman full longdress 6A2A6A hat scarf 2A6A5A
+    person 4.5 0 1.6 -30 stand man full robe D8D0BC hat keffiyeh A83A4A
+
+shape FL_HRN_OLD_MINARET
+    # The tall square stone minaret of Harran's ancient great mosque beside the broken arches of its courtyard, warm
+    # honey stone.
+    box 0 1 0 3 1.4 3 A89068
+    box 0 13 0 2.4 12 2.4 C8AC7C
+    box 0 25.2 0 2.6 0.3 2.6 A8905E
+    box 0 28 0 2.2 2.6 2.2 B89C6C
+    box 0 30.8 0 2.4 0.2 2.4 A8905E
+    box -0.6 31.8 -0.7 1.4 0.9 1.3 B89C6C
+    box 2.25 28.2 0 0.05 1.5 0.6 3A2E22
+    box 2.45 16 0 0.05 1.2 0.35 3A2E22
+    box 2.45 8 0 0.05 0.8 0.3 3A2E22
+    repeat 3 0 0 5
+    box 0.5 3 6 0.7 3 0.7 BCA070
+    repeat 2 0 0 5
+    box 0.5 6.3 8.5 0.6 0.35 3.2 BCA070
+    arch 0.5 3.2 -6.5 4.4 3.4 0.4 8 C8AC7C
+    box 0.5 2.0 -9 0.7 2.4 0.7 BCA070
+    box 0.5 2.0 -4.3 0.7 2.4 0.7 BCA070
+    repeat 4 0 0 2
+    blob 2.6 0.25 -10 0.7 0.5 0.7 B89C6C 0.9 plain
+
+shape FL_HRN_CITY_GATE
+    # The old city gate of Harran: a stone arch between stumps of the town wall of rough blocks.
+    box 0 3 -5 1.6 3.4 2.2 C0A474
+    box 0 3 5 1.6 3.4 2.2 C0A474
+    arch 1.4 3.2 0 7.4 4.2 0.55 10 D4BC8C
+    arch -1.4 3.2 0 7.4 4.2 0.55 10 D4BC8C
+    box 0 8.0 0 1.6 0.6 3.4 C0A474
+    box 0 7.4 -4.6 1.6 1.2 1.8 C8AC7C
+    box 0 7.4 4.6 1.6 1.0 1.8 B89C6C
+    tbox 0 -0.5 -10 1.4 3 0 3.6 -9.6 1.0 2.2 B49868
+    tbox 0 -0.5 10 1.4 3 0 2.8 9.8 1.0 1.8 B49868
+    tbox 0 -0.5 15 1.2 2 0 1.8 15 0.8 1.2 AC9060
+    repeat 5 0 0 1.1
+    blob 2 0.3 -9 0.5 0.4 0.5 B89C6C 0.9 plain
+    repeat 4 0 0 1.4
+    blob 2.2 0.25 7 0.5 0.35 0.5 AC9060 0.9 plain
+
+shape FL_HRN_MOUND_CASTLE
+    # The great ruin mound of Harran with the old castle's thick drum towers on its shoulder.
+    blob 0 -1 0 14 7.6 20 A8865A 0.25 plain
+    blob -1 3.5 0 8 3.8 13 B49064 0.25 plain
+    cyl 2 4 -8 3.4 3.2 7 9 C4A878
+    cyl 1 4 6 3.0 2.8 6 9 B89C6C
+    box 0 8 -1 2.6 2.4 6 BCA070
+    arch 2.62 5.6 -1 2.4 2.8 0.3 6 E0CC9C
+    box 2.62 7.0 -1 0.04 1.4 0.9 3A2E22
+    merlons 2.6 10.4 -7 2.6 10.4 3 0.6 CCB080
+    box 5.2 9 -8 0.1 0.6 0.35 3A2E22
+    repeat 4 0 0 4
+    blob 8 2.2 -7 1.4 0.7 1.6 9A7A50 0.8 plain
+    animal sheep 9 1.6 5 30 graze coat D8D0BC
+    animal sheep 9.6 1.2 7 -50 graze coat 3A3028
+
+# ---- Central Anatolian steppe ------------------------------------------------------------------------------------
+
+shape FL_STP_MUD_HOUSE
+    # A village house of the Konya plain: sun-dried brick in a mud plaster, flat earth roof with poplar beam ends, a
+    # blue door and a yard wall.
+    box 0 1.5 0 2.7 1.5 4.4 A
+    box 0 3.1 0 2.95 0.12 4.65 B
+    repeat 9 0 0 1.05
+    tube 2.7 2.82 -4.2 3.25 2.82 -4.2 0.09 5 6A4A30
+    casements 2.72 1.0 -4.0 0 1 8.0 1.1 4 1 0.65 0.85 3A7AA8
+    box 2.74 0.95 0 0.03 0.95 0.55 2A6AA8
+    box 3.9 0.7 4.3 1.2 0.7 0.22 A:0.92
+    box 5.0 0.7 3.0 0.22 0.7 1.3 A:0.92
+    box -0.6 3.45 2.4 1.2 0.25 1.4 C8A850
+    cyl -1.4 3.2 -3 0.22 0.18 0.6 6 8A6A50
+
+shape FL_STP_BEET_HEAP
+    # A long mound of sugar beet waiting at the field's edge, a man with a fork and leaves trimmed off beside it.
+    tbox 0 0 0 1.4 3.0 0 1.5 0 0.35 2.2 B8A480
+    repeat 8 0 0 0.66
+    blob 0.95 0.55 -2.4 0.34 0.24 0.3 D8CCAC 0.6 plain
+    repeat 7 0 0 0.68
+    blob 0.55 1.05 -2.1 0.32 0.22 0.3 C8B890 0.6 plain
+    repeat 5 0 0 0.9
+    blob 0 1.55 -1.8 0.36 0.22 0.4 D0C4A0 0.6 plain
+    blob 1.9 0.15 2.2 0.8 0.3 1.0 5A8A2C 0.9
+    tube 1.9 0.1 -1.0 1.5 1.5 -1.3 0.03 3 6A4A2A
+    person 2 0 -1.5 10 stand man top jacket 5A4A3A bottom trousers 2A2A30 hat flatcap 3A3A3A
+
+shape FL_STP_KANGAL_FLOCK
+    # A grey-brown flock with its shepherd in a felt cloak and the big fawn Kangal dog with black mask standing guard.
+    animal sheep -0.6 0 -2.4 40 graze coat C8BCA0
+    animal sheep -1.4 0 -1 -30 graze coat D8D0BC
+    animal sheep -0.3 0 -0.2 90 graze coat A89C84
+    animal sheep -1.6 0 0.9 20 stand coat C8BCA0
+    animal sheep -0.4 0 1.4 -70 graze coat D8D0BC
+    animal dog 1.0 0 -1.2 10 stand scale 1.45 coat C8A468
+    blob 1.0 0.78 -0.72 0.14 0.12 0.14 2A2018 0 plain
+    person 0.4 0 2.4 10 stand man top coat D8D0B8 bottom trousers 2A2A30 hat flatcap 4A3A2A carry stick
+
+shape FL_STP_POPLAR_ROW
+    # A row of tall slim poplars along a ditch, the steppe's only shade, with a wooden trough.
+    tube -0.5 0 -6 -0.5 3.4 -6 0.14 4 8A8070
+    blob -0.5 4.25 -6 0.64 2.21 0.64 6A8A34 0.5 leafy
+    blob -0.5 6.46 -6 0.47 1.96 0.47 6A8A34 0.5 leafy
+    tube -0.5 0 -3 -0.5 4.2 -3 0.14 4 8A8070
+    blob -0.5 5.25 -3 0.79 2.73 0.79 6A8A34 0.5 leafy
+    blob -0.5 7.98 -3 0.58 2.42 0.58 6A8A34 0.5 leafy
+    tube -0.5 0 0 -0.5 3.8 0 0.14 4 8A8070
+    blob -0.5 4.75 0 0.71 2.47 0.71 6A8A34 0.5 leafy
+    blob -0.5 7.22 0 0.52 2.19 0.52 6A8A34 0.5 leafy
+    tube -0.5 0 3 -0.5 3.4 3 0.14 4 8A8070
+    blob -0.5 4.25 3 0.64 2.21 0.64 6A8A34 0.5 leafy
+    blob -0.5 6.46 3 0.47 1.96 0.47 6A8A34 0.5 leafy
+    tube -0.5 0 6 -0.5 4.2 6 0.14 4 8A8070
+    blob -0.5 5.25 6 0.79 2.73 0.79 6A8A34 0.5 leafy
+    blob -0.5 7.98 6 0.58 2.42 0.58 6A8A34 0.5 leafy
+    repeat 8 0 0 1.6
+    blob 0.3 0.25 -5.5 0.45 0.41 0.99 8A9038 0.6 leafy
+    box 1.6 0.35 1 0.35 0.2 1.3 7A5A34
+    box 1.6 0.56 1 0.26 0.02 1.2 5A8AA0 water
+
+shape FL_STP_STRAW_WAGON
+    # A red tractor with a trailer of square straw bales stacked like a wall.
+    home place:ANATOLIAN_STEPPE
+    carbody tractor B8302A
+    box 0 0.95 -4.2 1.05 0.08 1.9 6A4A2A
+    tyre -1.1 0.45 -4.5 0.45 0.3
+    tyre 1.1 0.45 -4.5 0.45 0.3
+    tube 0 0.85 -2.3 0 0.85 -1.2 0.06 4 2A2A2E
+    repeat 4 0 0 0.9
+    box 0 1.35 -5.55 1.1 0.32 0.42 D8B858
+    repeat 4 0 0 0.9
+    box 0 2.02 -5.55 1.1 0.32 0.42 C8A848
+    repeat 3 0 0 0.9
+    box 0 2.69 -5.1 0.9 0.32 0.42 E0C468
+    headlamps 0 1.2 1.9 0.4
+    taillamps 0 1.35 -6.0 0.8
+    drives 5 country pace 0.35 truck
+
+shape FL_STP_SALT_PILES
+    # Salt from the great lake raked into dazzling white cones, a barrow and bagged salt for sale.
+    box 0 0.03 0 2.0 0.03 3.2 E4E0DC
+    spire 0 0 -2.0 1.0 1.2 9 F8F8F6
+    spire -0.6 0 0 1.2 1.45 9 F0F0EE
+    spire 0.2 0 1.9 0.9 1.0 9 F8F6F4
+    box 1.3 0.4 0.7 0.35 0.18 0.5 3A6A8A
+    wheel 1.3 0.2 1.25 0.2 2A2A2E
+    repeat 3 0 0 0.42
+    box 1.4 0.2 -1.4 0.25 0.2 0.18 E8E0C8
+    tube 1.7 0 -2.8 1.7 1.2 -2.8 0.04 4 5A4A3A
+    box 1.8 1.2 -2.8 0.04 0.26 0.45 F4F4F0
+    text 1.86 1.2 -2.8 0.26 2A5A8A SALT
+    person 1.9 0 -0.6 20 stand man top shirt 6A7A8A bottom trousers 3A3A44 hat cap 8A2A2A
+
+shape FL_STP_STONE_FOUNTAIN
+    # A roadside fountain of the steppe: a stone back wall with a pointed niche, two spouts and a long trough where
+    # sheep drink.
+    box -0.5 1.2 0 0.35 1.2 2.2 C8B48C
+    box -0.5 2.5 0 0.45 0.12 2.35 A8946C
+    arch -0.12 0.7 0 1.4 1.4 0.1 6 E0D0A8
+    box -0.14 1.1 0 0.02 0.55 0.5 8A7654
+    mirror
+    tube -0.15 0.95 0.8 0.15 0.9 0.8 0.04 4 6A6A6E
+    box 0.45 0.4 0 0.45 0.3 2.6 B8A47C
+    box 0.45 0.72 0 0.32 0.02 2.45 5A9AB0 water
+    animal sheep 1.5 0 -1.3 -90 graze coat D8D0BC
+    animal sheep 1.6 0 0.6 -100 stand coat A89C84
+
+shape FL_STP_CARAVANSERAI
+    # A Seljuk caravanserai like Sultanhan: a long fortress-like hall of honey stone with round buttresses and a
+    # towering carved portal.
+    box -3 3.5 0 6 3.9 16 C8A870
+    box -3 7.6 0 6.3 0.3 16.3 B89860
+    merlons 3 7.9 -16 3 7.9 16 0.5 C8A870
+    repeat 5 0 0 8
+    cyl 3 0 -16 1.5 1.4 7.6 9 BC9C64
+    box 4 6 0 1.6 6.4 4.6 D4B47C
+    box 4 12.6 0 1.8 0.3 4.8 A88850
+    arch 5.65 4.0 0 5.6 6.6 0.5 10 F0DCA8
+    arch 5.7 3.4 0 4.0 5.4 0.3 8 A88450
+    box 5.62 3.4 0 0.04 3.4 1.9 7A5A34
+    box 5.66 2.2 0 0.04 2.2 1.1 2E2218
+    mirror
+    box 5.68 6 3.8 0.08 6 0.45 E4CC94
+    cyl -3 7.6 -4 2.6 2.4 2.4 8 C0A06A
+    spire -3 10 -4 2.9 3.2 8 9A7E50
+
+shape FL_STP_SALT_LAKE
+    # The shore of the salt lake: a sheet of blinding crust with a shallow pink pool, flamingos standing in it and
+    # people walking out.
+    box -4 0.04 0 9 0.05 18 F0ECEC
+    box -6 0.1 -3 4.5 0.02 9 D8A8B4 water
+    animal flamingo -5 0.1 -8 20 stand
+    animal flamingo -6 0.1 -6 -60 graze
+    animal flamingo -4 0.1 -4 90 stand
+    animal flamingo -7 0.1 -2 0 graze
+    animal flamingo -5 0.1 1 40 walk
+    animal flamingo -6.5 0.1 4 -20 stand
+    repeat 7 0.4 0 2.4
+    blob 3 0.08 -9 0.5 0.12 0.9 FFFFFF 0.8 plain
+    person 2 0 7 190 walk woman top jacket C83A3A bottom trousers 2A2A30 hat scarf E8E4D8
+    person 2.4 0 8.2 170 walk man top shirt 3A6A9A bottom trousers 3A3A44
+
+shape FL_STP_TOMB_TOWER
+    # A Seljuk tomb of the plain: an eight-sided stone drum under a pointed cone, on a square base.
+    box 0 1.2 0 4.2 1.6 4.2 AC946C
+    cyl 0 2.8 0 4.0 4.0 7 8 CCB080
+    cyl 0 9.8 0 4.4 4.4 0.6 8 A88C60
+    cyl 0 10.4 0 4.3 0.25 6.2 8 9A7A54
+    blob 0 16.8 0 0.3 0.4 0.3 6A5A40 0 plain
+    box 3.75 5.0 0 0.1 2.0 1.0 4A3A28
+    arch 3.85 3.2 0 2.8 4.6 0.22 8 E4CC9C
+    ring 8 3.72 22
+    box 0 8.0 0 0.06 0.9 0.3 4A3A28
+
+shape FL_STP_BURIAL_MOUND
+    # An old royal burial mound, a smooth grassed cone with a worn path to its top.
+    cyl 0 -1.5 0 14 7 7 14 B0A058
+    dome 0 5.5 0 7 3.4 BCAC62
+    tube 12 0.4 6 6.8 6 1.5 0.35 3 C8B488
+    tube 6.8 6 1.5 0.8 8.7 0 0.3 3 C8B488
+    repeat 6 -0.6 0 3
+    blob 12 0.3 -9 1.0 0.5 0.8 8A8444 0.9
+    blob -2 8.6 1 0.8 0.5 0.8 A8A296 0.9 plain
+
+shape FL_STP_BEET_LORRY
+    # A tall-sided lorry brimming with sugar beet on its way to the works.
+    home place:ANATOLIAN_STEPPE
+    box 0 1.0 -0.6 0.6 0.14 3.4 2A2A2E
+    busbody 0 1.9 2.2 1.2 0.95 0.95 2A6AA8
+    windscreen 0 2.2 3.18 1.0 0.45 0.02
+    headlamps 0 1.35 3.2 0.85
+    taillamps 0 1.0 -4.05 0.9
+    box 0 1.9 -1.5 1.25 0.75 2.5 B8502A
+    tyre -1.1 0.55 2.2 0.55 0.35
+    tyre 1.1 0.55 2.2 0.55 0.35
+    tyre -1.1 0.55 -2.0 0.55 0.4
+    tyre 1.1 0.55 -2.0 0.55 0.4
+    tyre -1.1 0.55 -3.2 0.55 0.4
+    tyre 1.1 0.55 -3.2 0.55 0.4
+    blob 0 2.7 -2.4 1.1 0.5 1.4 D0C4A0 0.8 plain
+    blob 0 2.7 -0.4 1.1 0.45 1.3 C0B088 0.8 plain
+    drives 6 country pace 0.45 truck
