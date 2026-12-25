@@ -1700,3 +1700,8 @@ code place:GUIYANG | 贵A:940 贵C:30 贵G:30
 code place:ZUNYI | 贵C:940 贵A:30 贵B:30
 code place:WUXI | 苏B:940 苏A:30 苏E:30
 code place:CHANGZHOU | 苏D:940 苏A:30 苏B:30
+# --- Fill M31/M32
+code place:HAMAMATSU | 浜松:900 名古屋:100
+code place:KITAKYUSHU | 北九州:900 福岡:100
+code place:KUMAMOTO | 熊本:900 福岡:100
+code place:NAHA | 沖縄:1

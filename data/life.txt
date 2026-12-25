@@ -547,3 +547,8 @@ washing_line | place:SERTAO, place:ACRE | village | any | 0.08
 chickens | place:ACRE, place:SERTAO, place:RECONCAVO | village | any | 0.15
 # --- Fill M38
 anglers | place:GUILIN_CITY, place:JILIN_CITY, place:TAIYUAN, place:GUIYANG, place:ZUNYI, place:WUXI, place:CHANGZHOU | water | any | 0.07 | fresh
+# --- Fill M31/M32
+anglers | place:HAMAMATSU, place:NAHA, place:ULSAN | water | any | 0.07
+anglers | place:CHANGWON | water | any | 0.04
+boat_launch | place:HAMAMATSU | water | any | 0.05
+street_food | place:NAHA, place:GWANGJU | town | any | 0.14

@@ -464,3 +464,9 @@ place:GUIYANG | riverside | rail=balustrade tree=banyan
 place:ZUNYI | riverside | rail=parapet tree=maple
 place:WUXI | promenade | rail=balustrade tree=cherry boats=FL_WX_TAIHU_SAILBOAT
 place:CHANGZHOU | canal | wall=8E8C86 coping=C0BCB0 canal=24 tree=plane boats=HARBOUR_SAMPAN
+# --- Fill M31/M32
+place:HAMAMATSU  | promenade | rail=painted paint=D8D8D0 tree=none boats=HARBOUR_SAMPAN,SQUID_BOAT
+place:KITAKYUSHU | harbour   | wall=8A8478 coping=B8B4A8 boats=FISHING_GOZZO,SQUID_BOAT,HARBOUR_SAMPAN
+place:NAHA       | promenade | wall=CCC4B0 coping=E8E0CC rail=parapet tree=palm boats=FL_NAHA_SABANI beach
+place:ULSAN      | harbour   | wall=8A8E92 boats=SQUID_BOAT,FISHING_GOZZO tetrapods
+place:CHANGWON   | canal     | canal=18 tree=cherry

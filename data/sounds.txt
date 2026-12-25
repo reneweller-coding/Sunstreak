@@ -589,3 +589,8 @@ church_bells | place:JILIN_CITY | town | dawn,day,dusk | 0.20 | 0.55 | 500
 market | place:CHANGZHI, place:ZUNYI | town | day,dusk | 0.25 | 0.45 | 200
 frogs | place:GUILIN_CITY, place:GUIYANG | lake | dusk,night | 0.40 | 0.40 | 180
 ship_horn | place:WUXI, place:CHANGZHOU | town | any | 0.08 | 0.45 | 900
+# --- Fill M31/M32
+seagulls | place:KITAKYUSHU, place:NAHA, place:ULSAN | town | dawn,day,dusk | 0.20 | 0.45 | 300
+ship_horn | place:KITAKYUSHU, place:ULSAN | town | any | 0.10 | 0.45 | 900
+market | place:KITAKYUSHU, place:NAHA, place:GWANGJU, place:TAINAN | town | day,dusk | 0.25 | 0.45 | 200
+scooters | place:TAINAN, place:TAICHUNG | town | dawn,day,dusk,night | 0.55 | 0.45 | 180

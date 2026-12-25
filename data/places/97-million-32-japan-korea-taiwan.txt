@@ -3,7 +3,8 @@
 place DAEJEON | DAEJEON | SOUTH KOREA | MORNING
     local 대전
     town
-    land 7E9258 748850 88946A
+    land 86946A 76845A 94A276
+    ranges 4A604A 8494AA 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -11,13 +12,27 @@ place DAEJEON | DAEJEON | SOUTH KOREA | MORNING
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 40 180
+    c 7A9AB8
+    p PANEL_BLOCK 0.03 40 180
+    c ECE8E0
+    p BROADLEAF 0.04 3 40
+    c 4A8A3A
+    landmark FL_DAEJEON_HANBIT_TOWER 40 70
+    once 6
+    landmark FL_DAEJEON_FOOT_BATH 7 12
+    once 4
+    landmark FL_DAEJEON_NAMGAN_PAVILION 16 28
+    once 3
 
 place ULSAN | ULSAN | SOUTH KOREA | GOLDEN
     local 울산
     town
-    land 7E9258 748850 88946A
+    land 90906A 807E58 9C9C74
+    sea 1 0 -2
+    water 2A5A80 0.92
+    hills 8 6 8
+    ranges 52604E 8090A4 7
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -25,13 +40,29 @@ place ULSAN | ULSAN | SOUTH KOREA | GOLDEN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
+    p PANEL_BLOCK 0.035 40 180
+    c E4E8EC
+    p PINE 0.012 3 40
+    c 2A4A30
+    p BAMBOO 0.012 3 40
+    c 6E9A3A
+    p BROADLEAF 0.02 3 40
     c 5E9440
+    landmark FL_ULSAN_GANTRY_CRANE 40 70
+    once 5
+    landmark FL_ULSAN_TAEHWA_BAMBOO 8 16
+    once 5
+    landmark FL_ULSAN_TAEHWARU_PAVILION 20 34
+    once 3
+    landmark FL_ULSAN_DAEWANGAM_ROCKS 24 42
+    once 2
 
 place CHEONGJU | CHEONGJU | SOUTH KOREA | HAZE
     local 청주
     town
-    land 7E9258 748850 88946A
+    land 9A9452 8A8448 A8A060
+    hills 6 6 6
+    ranges 56683E 8A96A0 7
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -39,27 +70,49 @@ place CHEONGJU | CHEONGJU | SOUTH KOREA | HAZE
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.02 40 180
+    c D8CCB8
+    p BROADLEAF 0.04 3 40
+    c 6E8A30
+    landmark FL_CHEONGJU_SANGDANG_GATE 30 48
+    once 4
+    landmark FL_CHEONGJU_IRON_FLAGPOLE 9 16
+    once 3
+    landmark FL_CHEONGJU_PRINTING_HALL 12 20
+    once 3
 
 place CHANGWON | CHANGWON | SOUTH KOREA | NOON
     local 창원
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
+    land 7E9A58 6E8A4C 8CA866
+    sea 0 1 -1.2
+    fresh
+    water 6A9A9A 0.75
+    ranges 4A6448 8496B0 7
+    drive 4 1.15 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PANEL_BLOCK 0.03 40 180
+    c F4F2EC
+    p BROADLEAF 0.02 3 40
+    c 4E8A38
+    scatter PERSIMMON_CURTAIN 0.0008 4 14
+    landmark FL_CHANGWON_ROMANCE_BRIDGE 6 12
+    once 5
+    landmark FL_CHANGWON_OLD_POST 16 28
+    once 3
+    landmark FL_CHANGWON_UICHANG_HOUSE 14 26
+    once 3
 
 place TAICHUNG | TAICHUNG | TAIWAN | DUSK
     local 臺中
     town
-    land 7E9258 748850 88946A
+    land 94A04C 829040 A2AC58
+    ranges 3E5A48 7488A0 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -67,13 +120,23 @@ place TAICHUNG | TAICHUNG | TAIWAN | DUSK
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 40 180
+    c 7AA0A8
+    p PALM 0.014 3 40
+    c 3E7A34
+    p BROADLEAF 0.04 3 40
+    c 3E7A38
+    landmark FL_TAICHUNG_LAKE_PAVILION 14 24
+    once 4
+    landmark FL_TAICHUNG_OLD_CITY_HALL 20 34
+    once 3
+    landmark FL_TAICHUNG_LIN_STAGE 16 28
+    once 3
 
 place TAINAN | TAINAN | TAIWAN | MORNING
     local 臺南
     town
-    land 7E9258 748850 88946A
+    land B0A468 9C9458 BCB078
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -81,5 +144,17 @@ place TAINAN | TAINAN | TAIWAN | MORNING
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.018 3 40
+    c 4A8A34
+    p BROADLEAF 0.03 3 40
+    c 2E6A2C
+    landmark FL_TAINAN_DUTCH_FORT 24 40
+    once 3
+    landmark FL_TAINAN_CONFUCIUS_HALL 20 34
+    once 3
+    landmark FL_TAINAN_CHIHKAN_TOWER 18 30
+    once 3
+    landmark FL_TAINAN_SALT_MOUNTAIN 30 60
+    once 3
+    landmark FL_TAINAN_MILKFISH_POND 14 30
+    once 3

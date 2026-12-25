@@ -1581,3 +1581,16 @@ lamp | place:GUIYANG, place:JILIN_CITY | LAMP_SOLAR | reach=1.35
 wires | place:CHANGCHUN, place:WUXI, place:CHANGZHOU | none
 wires | place:CHANGZHI, place:ZUNYI | loose
 wires | place:DATONG | tidy
+# --- Fill M31/M32
+tree | place:HAMAMATSU | ORANGE*2 GINKGO
+tree | place:SHIZUOKA | ORANGE*2 CHERRY
+tree | place:KITAKYUSHU | GINKGO*2 PLANE
+tree | place:KUMAMOTO | GINKGO*3 CHERRY
+tree | place:NAHA | PALM*2 FLAMETREE BANYAN
+tree | place:GWANGJU | GINKGO*2 PLANE
+tree | place:DAEJEON | GINKGO*3 CHERRY
+tree | place:ULSAN | PLANE CHERRY GINKGO
+tree | place:CHEONGJU | PLANE
+tree | place:CHANGWON | CHERRY*5 GINKGO
+tree | place:TAICHUNG | PALM*2 BANYAN
+tree | place:TAINAN | FLAMETREE*2 PALM BANYAN
