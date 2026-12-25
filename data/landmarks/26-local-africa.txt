@@ -309,7 +309,7 @@ shape WARTHOGS
     animal warthog -1 0 -1 90 run scale 0.75 coat 6A5A50
 
 shape SPRINGBOK_HERD
-    home SOUTH AFRICA, NAMIBIA, BOTSWANA, ANGOLA | 0.005 15 110 | country free park
+    home SOUTH AFRICA, NAMIBIA, BOTSWANA, ANGOLA, -place:LUANDA | 0.005 15 110 | country free park
     # Springbok on the open veld: slender, cinnamon above and white below, a dark stripe between.
     repeat 5 1.6 0 1.3
     animal springbok 0 0 -3 90 stand scale 1.3 coat C8885A

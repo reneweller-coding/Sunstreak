@@ -239,7 +239,7 @@ shape ALBATROSS
     box 2 6 3 2.8 0.03 0.25 3A3A3A
 
 shape AFRICAN_WILD_DOGS
-    home BOTSWANA, ZIMBABWE, ZAMBIA, TANZANIA, SOUTH AFRICA, KENYA, MOZAMBIQUE | 0.001 3 25 | country free park
+    home BOTSWANA, ZIMBABWE, ZAMBIA, TANZANIA, SOUTH AFRICA, KENYA, MOZAMBIQUE, -place:BAZARUTO | 0.001 3 25 | country free park
     # A pack of painted wolves resting in the shade: lean dogs blotched in black, tan and white, with big round ears.
     repeat 6 0.6 0 0.9
     animal wilddog -1.5 0 -2 90 lie

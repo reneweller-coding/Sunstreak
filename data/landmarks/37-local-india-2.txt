@@ -137,7 +137,7 @@ person 0 0 -0.2 90 ride man seat 3.05 top shirt F2F2F2 bottom wrap E8902A hat tu
     spire 0 4.3 0.6 0.8 0.5 10 C82A2A
 
 shape TIGER_IN_GRASS
-    home region:INDIA/MADHYA PRADESH, region:INDIA/RAJASTHAN, region:INDIA/UTTARAKHAND, region:INDIA/WEST BENGAL, region:INDIA/ASSAM, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, country:BANGLADESH, NEPAL, BHUTAN, region:RUSSIA/FAR EAST | 0.002 8 50 | country park
+    home region:INDIA/MADHYA PRADESH, region:INDIA/RAJASTHAN, region:INDIA/UTTARAKHAND, region:INDIA/WEST BENGAL, region:INDIA/ASSAM, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, country:BANGLADESH, NEPAL, BHUTAN, region:RUSSIA/FAR EAST, -place:CHUKOTKA, -place:YAKUTIA, -place:ROAD_OF_BONES, -place:SAKHALIN, -place:KAMCHATKA, -place:BURYATIA | 0.002 8 50 | country park
     # A tiger stepping out of the tall grass: orange with black stripes, a white muzzle, its long tail curled up at the tip.
     repeat 8 0 0 0.8
     blob -1.4 1.0 -3 0.3 1.0 0.4 B8A860 0.5

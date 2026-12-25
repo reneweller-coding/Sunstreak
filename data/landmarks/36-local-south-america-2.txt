@@ -155,7 +155,7 @@ shape GIANT_ANTEATER
     animal anteater 0 0 0 90 walk scale 1.3 coat 6A5A4A
 
 shape CAIMANS_ON_BANK
-    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, VENEZUELA, COLOMBIA, GUYANA, SURINAME, region:ARGENTINA/CORRIENTES, country:KENYA, TANZANIA, ZAMBIA, ZIMBABWE, BOTSWANA, UGANDA, region:EGYPT/ASWAN, country:SOUTH SUDAN, MALAWI, MOZAMBIQUE, region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/QUEENSLAND, -place:ALTIPLANO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_PAZ, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:VENEZUELAN_ANDES | 0.006 6 40 | country free away park
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, VENEZUELA, COLOMBIA, GUYANA, SURINAME, region:ARGENTINA/CORRIENTES, region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/QUEENSLAND, -place:ALTIPLANO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_PAZ, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:VENEZUELAN_ANDES | 0.006 6 40 | country free away park
     # Caimans basking on a sandbar: three of them side by side with their jaws a little open, the water at their tails.
     box 2.5 0.02 0 2 0.02 4 3A5A4A water
     repeat 3 0.6 0 1.5

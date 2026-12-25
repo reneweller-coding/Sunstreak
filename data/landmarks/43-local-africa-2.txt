@@ -74,7 +74,7 @@ shape CHEETAHS
     animal cheetah 1.8 0 1.5 90 lie scale 1.12
 
 shape BUFFALO_HERD
-    home KENYA, TANZANIA, BOTSWANA, ZAMBIA, ZIMBABWE, SOUTH AFRICA, UGANDA, MOZAMBIQUE, MALAWI | 0.004 8 60 | country free park
+    home KENYA, TANZANIA, BOTSWANA, ZAMBIA, ZIMBABWE, SOUTH AFRICA, UGANDA, MOZAMBIQUE, MALAWI, -place:BAZARUTO | 0.004 8 60 | country free park
     # Cape buffalo grazing in a dark mass: heavy black bodies, the great boss of their horns curving down and up again.
     repeat 4 1.6 0 1.7
     animal buffalo -2 0 -3 90 graze scale 1.16 coat 2A2624

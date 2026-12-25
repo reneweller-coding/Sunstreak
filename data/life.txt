@@ -136,7 +136,7 @@ paddy | country:INDIA, country:BANGLADESH, country:SRI LANKA, country:NEPAL, cou
 tea_picking | country:SRI LANKA, country:KENYA | field | any | 0.16 | wet | above=500
 tea_picking | place:ASSAM, place:DARJEELING | field | any | 0.4
 tea_picking | country:INDIA, country:INDONESIA, country:VIETNAM, country:TANZANIA, country:UGANDA, country:MALAWI | field | warm | 0.04 | wet | above=600
-tea_picking | country:CHINA, country:JAPAN, country:TAIWAN | field | warm | 0.04 | wet | below=2200
+tea_picking | country:CHINA, country:JAPAN, country:TAIWAN, -region:CHINA/SHANDONG, -region:CHINA/JILIN, -region:CHINA/LIAONING, -region:CHINA/HEBEI, -region:CHINA/GANSU, -region:CHINA/NINGXIA, -region:CHINA/INNER MONGOLIA, -region:CHINA/HEILONGJIANG, -region:CHINA/XINJIANG, -region:CHINA/TIBET, -region:CHINA/QINGHAI, -region:CHINA/BEIJING, -region:CHINA/TIANJIN, -region:CHINA/SHANXI, -region:JAPAN/HOKKAIDO, -region:JAPAN/TOHOKU | field | warm | 0.04 | wet | below=2200
 grape_harvest | country:FRANCE, country:ITALY, country:SPAIN, country:PORTUGAL, country:GERMANY, country:AUSTRIA, country:HUNGARY | field | autumn | 0.16 | below=1300
 grape_harvest | country:GREECE, country:ROMANIA, country:SWITZERLAND, country:BULGARIA, country:GEORGIA, country:SLOVENIA, country:CROATIA, country:MOLDOVA, country:TURKEY | field | autumn | 0.1 | below=1300
 grape_harvest | country:ARGENTINA, country:CHILE, country:SOUTH AFRICA, country:AUSTRALIA, country:NEW ZEALAND | field | autumn | 0.14 | below=1300
@@ -157,9 +157,9 @@ shepherd | country:NEPAL, country:BHUTAN, country:MONGOLIA | field | any | 0.08 
 shepherd | country:MONGOLIA, country:KAZAKHSTAN, country:KYRGYZSTAN | field | warm | 0.05 | animal=horse
 cane_cutting | country:CUBA, country:BRAZIL, country:DOMINICAN REPUBLIC, country:INDIA, country:THAILAND, country:PHILIPPINES, country:JAMAICA | field | any | 0.06 | wet | below=1200
 cane_cutting | country:MAURITIUS, country:SOUTH AFRICA, country:COLOMBIA, country:GUATEMALA, country:FIJI, region:AUSTRALIA/QUEENSLAND, region:USA/FLORIDA | field | any | 0.06 | wet | below=1200
-cotton_picking | country:INDIA, country:PAKISTAN, country:UZBEKISTAN, country:TURKMENISTAN, country:EGYPT, country:CHINA, country:TURKEY | field | autumn | 0.08 | below=1500
+cotton_picking | country:INDIA, country:PAKISTAN, country:UZBEKISTAN, country:TURKMENISTAN, country:EGYPT | field | autumn | 0.08 | below=1500
 cotton_picking | region:USA/TEXAS, region:USA/MISSISSIPPI, region:USA/OKLAHOMA, region:USA/ARIZONA, region:USA/NORTH CAROLINA, region:USA/SOUTH CAROLINA | field | autumn | 0.08 | below=1500
-cotton_picking | country:AUSTRALIA, country:BRAZIL, country:MALI, country:BURKINA FASO | field | autumn | 0.05 | below=1500
+cotton_picking | country:BRAZIL, country:MALI, country:BURKINA FASO | field | autumn | 0.05 | below=1500
 
 # --- Who rides along the verge ---
 riders | place:JAFFNA | field | any | 0.7 | option=bicycle
@@ -547,3 +547,25 @@ washing_line | place:SERTAO, place:ACRE | village | any | 0.08
 chickens | place:ACRE, place:SERTAO, place:RECONCAVO | village | any | 0.15
 # --- Fill M38
 anglers | place:GUILIN_CITY, place:JILIN_CITY, place:TAIYUAN, place:GUIYANG, place:ZUNYI, place:WUXI, place:CHANGZHOU | water | any | 0.07 | fresh
+# --- Package 104, point four
+tea_house | country:LEBANON, SYRIA, IRAQ, PALESTINE, KUWAIT, BAHRAIN | town | any | 0.04
+anglers | country:KIRIBATI, SOLOMON ISLANDS, TONGA, NAURU, BAHAMAS | water | any | 0.04 | sea
+boat_launch | country:PAPUA NEW GUINEA | water | any | 0.05
+street_food | country:BURKINA FASO, EQUATORIAL GUINEA, BURUNDI, LESOTHO, ESWATINI | town | any | 0.05
+street_food | country:BELIZE, GUATEMALA, COSTA RICA, SURINAME, PERU | town | any | 0.04
+shepherd | region:CHINA/TIBET, region:CHINA/QINGHAI | field | any | 0.07 | animal=yak
+shepherd | region:CHINA/GANSU, region:CHINA/NINGXIA, region:CHINA/XINJIANG, region:CHINA/INNER MONGOLIA | field | any | 0.06 | animal=sheep
+shepherd | place:TUVA | field | any | 0.06 | animal=sheep
+shepherd | place:YAKUTIA | field | warm | 0.05 | animal=horse
+shepherd | region:USA/MONTANA, region:USA/WYOMING | field | warm | 0.04 | animal=cow
+shepherd | region:BOLIVIA/ORURO | field | any | 0.05 | animal=sheep
+shepherd | region:ITALY/ABRUZZO, region:ITALY/MOLISE | field | warm | 0.05 | animal=sheep
+shepherd | region:POLAND/LESSER POLAND | field | warm | 0.05 | animal=sheep
+shepherd | place:TRANSYLVANIA, place:TRANSFAGARASAN | field | warm | 0.07 | animal=sheep
+shepherd | region:KAZAKHSTAN/MANGYSTAU | field | any | 0.05 | animal=camel
+shepherd | region:INDONESIA/SOUTH SULAWESI | field | any | 0.05 | animal=buffalo
+shepherd | region:MYANMAR/MANDALAY | field | any | 0.05 | animal=cow
+boat_launch | region:INDONESIA/MALUKU | water | any | 0.05
+cotton_picking | region:CHINA/XINJIANG, region:CHINA/SHANDONG, region:CHINA/HEBEI | field | autumn | 0.08 | below=1500
+cotton_picking | region:TURKEY/AEGEAN, region:TURKEY/MEDITERRANEAN, region:TURKEY/SOUTHEASTERN ANATOLIA | field | autumn | 0.08 | below=1000
+cotton_picking | region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, -place:BLUE_MOUNTAINS | field | autumn | 0.05 | below=700

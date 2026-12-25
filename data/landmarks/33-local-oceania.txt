@@ -64,7 +64,7 @@ shape WOOLSHED
     tbox 4.5 0 3 0.6 0.6 4.5 1.4 6 0.6 0.1 8A7A60
 
 shape KOALA_GUM_TREE
-    home region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA | 0.004 6 50 | country free park
+    home region:AUSTRALIA/QUEENSLAND, region:AUSTRALIA/NEW SOUTH WALES, region:AUSTRALIA/VICTORIA, region:AUSTRALIA/SOUTH AUSTRALIA, -place:NULLARBOR | 0.004 6 50 | country free park
     # A koala asleep in the fork of a gum tree: a grey round ball with fluffy ears, the pale smooth trunk.
     tube 0 0 0 0 5 0 0.35 8 E0D8C8
     tube 0 4.5 0 1.5 7 0.5 0.15 5 E0D8C8
