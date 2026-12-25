@@ -1077,6 +1077,27 @@ int buildDataShape( MeshBuilder &base, const DataShape &shape, std::vector<PartM
                     }
                 }
                 flank = std::max( flank, least >= 0.3f ? std::abs( at.x ) + half.x : 0.0f );
+                if ( axis == 2 && std::abs( std::sin( copy.m_angle ) ) > 0.02f &&
+                     std::max( half.y, half.z ) > 1.6f * std::min( half.y, half.z ) )
+                {   // A sail or a paddle turns with its wheel; what is about as high as wide (a cabin, a bucket) stays level.
+                    const float cs = std::cos( copy.m_angle ), sn = ( mirror & 1 ? -1.0f : 1.0f ) * std::sin( copy.m_angle );
+                    const auto  corner = [&]( float x, float y, float z )
+                    {
+                        y *= half.y, z *= half.z;
+                        return Vector3{ at.x + x * half.x, at.y + y * cs - z * sn, at.z + y * sn + z * cs };
+                    };
+                    // Each face by its two directions u x v = its outside.
+                    static constexpr float Faces[6][9] = { { 1, 0, 0, 0, 1, 0, 0, 0, 1 },  { -1, 0, 0, 0, 0, 1, 0, 1, 0 },
+                                                           { 0, 1, 0, 0, 0, 1, 1, 0, 0 },  { 0, -1, 0, 1, 0, 0, 0, 0, 1 },
+                                                           { 0, 0, 1, 1, 0, 0, 0, 1, 0 },  { 0, 0, -1, 0, 1, 0, 1, 0, 0 } };
+                    for ( const auto &q : Faces )
+                    {
+                        const auto at4 = [&]( float u, float v )
+                        { return corner( q[0] + u * q[3] + v * q[6], q[1] + u * q[4] + v * q[7], q[2] + u * q[5] + v * q[8] ); };
+                        into->quad( at4( -1, -1 ), at4( 1, -1 ), at4( 1, 1 ), at4( -1, 1 ), col( 7 ), mat );
+                    }
+                    continue;
+                }
                 // A vehicle's thick boxes get round edges; its thin stripes and panes stay as they are.
                 if ( rounded && least >= 0.035f )
                     into->roundBox( at, half, std::min( 0.12f, 0.5f * least ), col( 7 ), mat );
@@ -1828,7 +1849,8 @@ void Models::buildWorldProps()
     {   // Rock pillar: uneven courses of stone with dark joints between, a lower needle at its side, rubble at its foot.
         // The second colour is what lies on its shoulders: bushes in the wet, bare rock in the desert.
         MeshBuilder &m = keyed( PropKindE::PILLAR, 0.0f, FacingE::FREE, rgb( 168, 156, 136 ), rgb( 60, 100, 56 ) );
-        const float  h = 46.0f + 11.0f * static_cast<float>( v );
+        static const float Stout[4] = { 1.75f, 1.0f, 2.3f, 1.35f };   // no two alike: a needle, two towers, a block of a rock
+        const float  h = 46.0f + 11.0f * static_cast<float>( v ), wide = Stout[v];
         const auto   wave = [ v ]( int i, float f ) { return std::sin( f * static_cast<float>( i + 1 ) + 1.7f * v ); };
         constexpr int Courses = 9;
         float         y = -4.0f;
@@ -1836,8 +1858,8 @@ void Models::buildWorldProps()
         {
             const float t = static_cast<float>( i ) / static_cast<float>( Courses - 1 );
             const float tall = ( h + 4.0f ) / Courses * ( 1.0f + 0.32f * wave( i, 2.3f ) * ( i + 1 < Courses ? 1.0f : 0.0f ) );
-            const float r = lerpf( 7.2f, 4.3f, t ) * ( 1.0f + 0.13f * wave( i, 4.1f ) );
-            const float x = 0.7f * wave( i, 1.9f ), z = 0.6f * wave( i, 3.1f );
+            const float r = wide * lerpf( 7.2f, 4.3f, t ) * ( 1.0f + 0.13f * wave( i, 4.1f ) / wide );
+            const float x = 0.7f * wide * wave( i, 1.9f ), z = 0.6f * wide * wave( i, 3.1f );
             m.cylinder( Vector3{ x, y, z }, r * 1.03f, r * 0.94f, tall, 7, keyA( 0.93f + 0.08f * wave( i, 5.3f ) ), {},
                         0.6f * v + 0.45f * i );
             if ( i % 2 == 1 )
@@ -1845,14 +1867,14 @@ void Models::buildWorldProps()
                             0.6f * v + 0.45f * i + 0.2f );
             y += tall;
         }
-        const float a = 1.3f * v, sx = std::cos( a ) * 6.0f, sz = std::sin( a ) * 5.0f, low = h * ( 0.42f + 0.07f * v );
-        m.cylinder( Vector3{ sx, -4.0f, sz }, 3.8f, 2.9f, low * 0.55f + 4.0f, 6, keyA( 0.84f ), {}, 0.3f * v );
-        m.cylinder( Vector3{ sx * 0.94f, low * 0.55f, sz * 0.94f }, 2.7f, 1.2f, low * 0.45f, 6, keyA( 0.92f ), {}, 0.9f );
-        m.blob( Vector3{ sx * 0.94f, low, sz * 0.94f }, Vector3{ 1.5f, 1.0f, 1.4f }, keyB( 0.9f ), 965 + v, 0.5f );
-        m.blob( Vector3{ 0, 0, 0 }, Vector3{ 10.5f, 2.6f, 9.8f }, keyA( 0.78f ), 981 + v, 0.5f );
-        m.blob( Vector3{ 0.4f, y, 0 }, Vector3{ 4.2f, 1.3f, 4.0f }, keyB( 0.95f ), 961 + v, 0.55f );
+        const float a = 1.3f * v, sx = std::cos( a ) * 6.0f * wide, sz = std::sin( a ) * 5.0f * wide, low = h * ( 0.42f + 0.07f * v );
+        m.cylinder( Vector3{ sx, -4.0f, sz }, 3.8f * wide, 2.9f * wide, low * 0.55f + 4.0f, 6, keyA( 0.84f ), {}, 0.3f * v );
+        m.cylinder( Vector3{ sx * 0.94f, low * 0.55f, sz * 0.94f }, 2.7f * wide, 1.2f * wide, low * 0.45f, 6, keyA( 0.92f ), {}, 0.9f );
+        m.blob( Vector3{ sx * 0.94f, low, sz * 0.94f }, Vector3{ 1.5f * wide, 1.0f, 1.4f * wide }, keyB( 0.9f ), 965 + v, 0.5f );
+        m.blob( Vector3{ 0, 0, 0 }, Vector3{ 10.5f * wide, 2.6f, 9.8f * wide }, keyA( 0.78f ), 981 + v, 0.5f );
+        m.blob( Vector3{ 0.4f, y, 0 }, Vector3{ 4.2f * wide, 1.3f, 4.0f * wide }, keyB( 0.95f ), 961 + v, 0.55f );
         for ( int i = 0; i < 3; ++i )
-            m.blob( Vector3{ -2.1f + 2.0f * i, y + 1.2f, 0.9f * wave( i, 2.0f ) },
+            m.blob( Vector3{ ( -2.1f + 2.0f * i ) * wide, y + 1.2f, 0.9f * wide * wave( i, 2.0f ) },
                     Vector3{ 1.0f, 1.9f - 0.4f * ( i % 2 ), 1.0f }, keyB( 0.8f + 0.08f * i ), 991 + i + 3 * v, 0.5f );
     }
     for ( int v = 0; v < 2; ++v )
@@ -3684,16 +3706,55 @@ void Models::buildWorldProps()
             }
             continue;
         }
-        const float w = 14.0f, h = 90.0f;
-        m.box( Vector3{ -10.0f, h * 0.5f, 0 }, Vector3{ 10.0f, h * 0.5f, w + 30.0f }, keyA( 0.9f ) );
-        m.blob( Vector3{ -14.0f, h, 0 }, Vector3{ 14.0f, 6.0f, w + 30.0f }, rgb( 70, 110, 56 ), 2241 + v, 0.4f );
+        // The tall one: a hollow in the hillside, its wall of uneven buttresses lower to both sides, the water falling over
+        // two ledges into a pool among fallen rocks.
+        constexpr float High = 90.0f;
+        constexpr int   Side = 6;
+        const Color     turf = rgb( 74, 112, 58 );
+        const auto      wave = []( int i, float f ) { return std::sin( f * static_cast<float>( i + 9 ) ); };
+        m.blob( Vector3{ -32.0f, -6.0f, 0 }, Vector3{ 27.0f, High * 1.02f, 40.0f }, scaleColor( turf, 0.9f ), 2241, 0.18f );
+        for ( int i = -Side; i <= Side; ++i )
         {
-            const float z = 0.0f, hw = w * 0.5f;
-            m.quad( Vector3{ 0.2f, h, z - hw }, Vector3{ 0.2f, h, z + hw }, Vector3{ 4.0f, 0, z + hw * 1.2f },
-                    Vector3{ 4.0f, 0, z - hw * 1.2f }, keyB( 1.0f ), Mat{ 0.25f, 0.4f } );
-            m.blob( Vector3{ 6.0f, 2.0f, z }, Vector3{ 6.0f, 5.0f, hw * 1.4f }, keyB( 0.95f ), 2245, 0.4f,
-                    Mat{ 0.15f, 0.0f } );
+            const float t = static_cast<float>( i ) / static_cast<float>( Side ), bay = std::abs( t );
+            const float z = 8.4f * static_cast<float>( i ) + 1.2f * wave( i, 2.3f );
+            const float x = -15.0f + 13.0f * bay * bay + 1.6f * wave( i, 3.7f );
+            const float top = High * ( 1.0f - 0.66f * std::pow( bay, 1.7f ) + ( i ? 0.045f * wave( i, 4.9f ) : -0.02f ) );
+            const float r = 7.4f + 1.3f * wave( i, 1.7f ), turn = 0.7f * static_cast<float>( i );
+            const Color rock = keyA( 0.92f + 0.12f * wave( i, 5.3f ) );
+            m.cylinder( Vector3{ x, -3.0f, z }, r * 1.3f, r * 1.12f, top * 0.42f + 3.0f, 7, rock, {}, turn );
+            m.cylinder( Vector3{ x - 0.6f, top * 0.42f, z }, r * 1.14f, r * 1.14f, 1.3f, 7, keyA( 0.62f ), {}, turn );
+            m.cylinder( Vector3{ x - 0.8f, top * 0.42f + 1.3f, z }, r * 1.05f, r * 0.9f, top * 0.33f, 7, scaleColor( rock, 1.05f ), {},
+                        turn + 0.3f );
+            m.cylinder( Vector3{ x - 1.2f, top * 0.75f + 1.3f, z }, r * 0.95f, r * 0.72f, top * 0.25f - 1.3f, 7, rock, {}, turn + 0.6f );
+            m.blob( Vector3{ x - 2.5f, top, z }, Vector3{ r * 1.05f, 2.6f, r * 1.0f }, scaleColor( turf, 0.9f + 0.12f * wave( i, 2.9f ) ),
+                    2251 + i, 0.4f );
+            if ( i % 2 )   // Bushes and fallen rock at the foot.
+                m.blob( Vector3{ x + 9.5f, 0.0f, z }, Vector3{ 5.0f, 4.6f + 1.5f * wave( i, 3.1f ), 5.6f }, i % 4 ? keyA( 0.8f ) : turf, 2271 + i,
+                        0.45f );
         }
+        // Three threads of unequal width over each ledge, green at the brink, white below.
+        const Color brink = rgb( 176, 214, 212 );
+        const Mat   wet{ 0.25f, 0.4f };
+        const auto  fall = [&]( float x0, float y0, float x1, float y1, float widen )
+        {
+            static const float From[3] = { -4.6f, -1.2f, 2.4f }, To[3] = { -1.6f, 2.1f, 4.4f };
+            for ( int k = 0; k < 3; ++k )
+            {
+                const float   low = y1 + ( k == 1 ? 0.0f : 1.5f + k ), bend = y0 - 3.0f;
+                const Vector3 a{ x0, y0, From[k] * 0.8f }, c{ x0, y0, To[k] * 0.8f }, a1{ x0 + 1.6f, bend, From[k] * 0.9f }, c1{ x0 + 1.6f, bend, To[k] * 0.9f };
+                m.quad( a, c, c1, a1, brink, wet );
+                m.quad( a1, c1, Vector3{ x1, low, To[k] * widen }, Vector3{ x1, low, From[k] * widen }, keyB( k == 1 ? 1.0f : 0.9f ), wet );
+            }
+        };
+        fall( -6.6f, High * 0.97f, -3.6f, High * 0.55f, 1.05f );
+        m.cylinder( Vector3{ -6.4f, High * 0.5f, 0 }, 7.6f, 6.4f, High * 0.05f, 7, keyA( 0.78f ), {}, 0.4f );
+        fall( 0.2f, High * 0.555f, 3.8f, 1.0f, 1.35f );
+        m.cylinder( Vector3{ 9.0f, -0.6f, 0 }, 13.0f, 13.0f, 0.9f, 12, rgb( 96, 150, 150 ), Mat{ 0.5f, 0.6f } );
+        m.blob( Vector3{ -1.5f, High * 0.56f, 0 }, Vector3{ 3.2f, 3.4f, 5.5f }, keyB( 0.97f ), 2244, 0.35f, Mat{ 0.15f, 0.0f } );
+        m.blob( Vector3{ 5.5f, 1.0f, 0 }, Vector3{ 5.2f, 6.5f, 8.0f }, keyB( 0.95f ), 2245, 0.4f, Mat{ 0.15f, 0.0f } );
+        for ( int i = 0; i < 5; ++i )
+            m.blob( Vector3{ 9.0f + 11.5f * std::cos( 1.1f * i - 2.2f ), 0.2f, 12.5f * std::sin( 1.1f * i - 2.2f ) },
+                    Vector3{ 2.6f, 1.6f + 0.5f * wave( i, 2.0f ), 2.3f }, keyA( 0.86f ), 2281 + i, 0.45f );
     }
     for ( int v = 0; v < 2; ++v )
     {   // Basalt columns: a causeway of steps, or a cliff of organ pipes.

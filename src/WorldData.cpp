@@ -1940,7 +1940,9 @@ std::string landmarkTitle( const std::string &name )
     {
         const std::string first = title.substr( 0, after );
         if ( ( name.compare( 0, 3, "FL_" ) == 0 && after <= 5 ) ||
-             ( name.compare( 0, 3, "OW_" ) == 0 && std::find( std::begin( codes ), std::end( codes ), first ) != std::end( codes ) ) )
+             ( name.compare( 0, 3, "OW_" ) == 0 &&
+               ( ( after == 2 && first != "ST" && first != "EL" && first != "LA" && first != "TV" && first != "OX" ) ||
+                 std::find( std::begin( codes ), std::end( codes ), first ) != std::end( codes ) ) ) )
             title.erase( 0, after + 1 );
     }
     std::replace( title.begin(), title.end(), '_', ' ' );
