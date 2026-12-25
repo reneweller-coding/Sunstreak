@@ -948,6 +948,22 @@ int main( int argc, char **argv )
                    paris.stageBiome( 1 ) == route[static_cast<size_t>( routeIndex( BiomeE::PARIS ) + 1 )],
                "the world tour from a chosen place" );
     }
+    {   // Another vehicle in the middle of a drive (the pause menu's GARAGE), there and back.
+        Track     t( 4242 );
+        PlayerCar car;
+        car.reset( carSpec( 0 ), StartLine + 900.0, 1.5f, t );
+        car.m_speed = 80.0f;
+        car.m_farthest = car.m_s + 3.0;
+        car.m_boostTank = 0.25f;
+        const double s = car.m_s;
+        car.change( carSpec( CarCount ), t );
+        const bool on = car.m_spec.m_bike && car.m_s == s && car.m_x == 1.5f && car.m_speed <= car.m_spec.m_topSpeed &&
+                        car.m_speed > 20.0f && car.m_boostTank == 0.25f && car.m_farthest == s + 3.0;
+        car.m_lean = 0.4f;
+        car.change( carSpec( 0 ), t );
+        check( on && !car.m_spec.m_bike && car.m_s == s && car.m_lean == 0.0f && !car.fallen(),
+               "a change of vehicle on the way keeps place, boost and speed" );
+    }
     {   // The car reaches its speed on a straight and stops again.
         Track     t( 4242 );
         PlayerCar car;
@@ -1201,7 +1217,8 @@ int main( int argc, char **argv )
         }
         {   // The motorways run beside the route: a fork offers one instead of the next place, and it comes out where that
             // place's road does. None comes unasked, none twice, and a journey's goal is not passed by.
-            bool whole = !motorways().empty();
+            bool              whole = !motorways().empty();
+            const std::string heights = "\n" + dataText( "altitudes.txt" );
             for ( size_t i = 0; i < motorways().size(); ++i )
             {
                 const BiomeE    way = motorways()[i];
@@ -1212,11 +1229,12 @@ int main( int argc, char **argv )
                 for ( int p = 0; p < static_cast<int>( worldRoute().size() ) && !near; ++p )
                     for ( int w : motorwaysAt( p ) ) near = near || w == pos;
                 const bool good = d.m_country && d.m_road == RoadE::MOTORWAY && d.m_carriage >= 2 && placeLocation( way, g ) &&
-                                  routeIndex( way ) < 0 && routePlace( pos ) == way && near;
+                                  routeIndex( way ) < 0 && routePlace( pos ) == way && near &&
+                                  heights.find( "\n" + biomeKey( way ) + " " ) != std::string::npos;
                 if ( !good ) std::printf( "      motorway %s is not whole\n", biomeKey( way ).c_str() );
                 whole = whole && good;
             }
-            check( whole, "every motorway has its country, its road, its place on the map and a place beside it" );
+            check( whole, "every motorway has its country, its road, its height, its place on the map and a place beside it" );
             TrackParams tour;
             tour.m_biome = SceneryWorld;
             const int de = biomeId( "RHINE_VALLEY" );

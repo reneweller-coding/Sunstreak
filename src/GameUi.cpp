@@ -65,6 +65,8 @@ std::vector<HintPiece> hintPieces( std::string_view text )
     return out;
 }
 
+constexpr float GarageMenu = 620.0f;   ///< how wide the garage's menu is (in units of the text)
+
 /**
  * @brief The width of a button glyph.
  * @param[in] name  the button
@@ -511,6 +513,7 @@ void Game::menus( const MenuInput &m )
             break;
         case TitleE::GARAGE:
             m_state = StateE::GARAGE;
+            m_garageReturn = StateE::TITLE;
             m_menuIndex = 0;
             break;
         case TitleE::PASSPORT:
@@ -806,7 +809,14 @@ void Game::menus( const MenuInput &m )
         }
         if ( m.m_back || ( m.m_accept && item == GarageE::BACK ) )
         {
+            // (A drive goes on only in what is unlocked.)
+            if ( m_garageReturn == StateE::PAUSED && !carReady() ) break;
             m_audio.play( SfxE::SELECT );
+            if ( m_garageReturn == StateE::PAUSED )
+            {
+                closeGarage();
+                break;
+            }
             m_state = StateE::TITLE;
             m_menuIndex = static_cast<int>( TitleE::GARAGE );
         }
@@ -895,6 +905,8 @@ void Game::menus( const MenuInput &m )
                 m_state = StateE::SETTINGS;
                 m_menuIndex = 0;
             }
+            else if ( item == "GARAGE" )
+                openGarage();
             else if ( item == "SAVE AND QUIT" )
                 saveRun();
             else
@@ -1047,13 +1059,14 @@ void Game::draw()
     m_lastEnv = in.m_env;
     in.m_surface = surfaceAt( *m_track, m_car.m_s + 30.0 );
     in.m_time = m_time;
-    in.m_dt = m_state == StateE::PAUSED ? 0.0f : m_dt;
+    in.m_dt = m_state == StateE::PAUSED || garageInDrive() ? 0.0f : m_dt;
     in.m_flash = m_flash;
     in.m_speedBlur = m_blur;
     in.m_aberration = m_aberration;
     in.m_windStreaks =
         smoothstepf( 0.62f, 0.95f, m_car.m_speed / m_car.m_spec.m_topSpeed ) + ( m_car.m_boosting ? 0.5f : 0.0f );
-    const bool inside = m_settings.m_camera >= 2 && !m_demo && m_state != StateE::PHOTO && m_state != StateE::REPLAY;
+    const bool inside = m_settings.m_camera >= 2 && !m_demo && m_state != StateE::PHOTO && m_state != StateE::REPLAY &&
+                        m_state != StateE::GARAGE;
     // From a motorcycle's saddle its bars and front are seen; fallen, it lies on the road before the eyes.
     in.m_saddle = m_car.m_spec.m_bike && inside && m_settings.m_camera == 3 && !m_car.fallen() && !m_lookingBack;
     in.m_pillion = m_car.m_spec.m_bike && m_passenger.m_state == PassengerStateE::ABOARD;
@@ -1903,7 +1916,7 @@ void Game::drawRecords()
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = unit();
     DrawRectangle( 0, 0, static_cast<int>( W ), static_cast<int>( H ), Color{ 0, 0, 0, 150 } );
-    const float w = 760.0f * u, h = 630.0f * u;
+    const float w = 760.0f * u, h = 660.0f * u;
     const float x = W * 0.5f - w * 0.5f, y = std::max( 10.0f, H * 0.5f - h * 0.5f );
     panel( x, y, w, h );
     drawTextFx( "RECORDS", W * 0.5f, y + 18.0f * u, 30.0f * u, Accent, AlignE::CENTER, 0.8f );
@@ -1961,8 +1974,7 @@ void Game::drawRecords()
     drawText( format( "PAINTS %d/%d  RIMS %d/%d  DECALS %d/%d", paints, PaintCount, rims, RimCount, decals,
                       DecalCount ),
               x + 430.0f * u, uy + 6.0f * u, 9.5f * u, Ink );
-    drawText( "CAREER POINTS", x + 430.0f * u, uy + 32.0f * u, 11.0f * u, Dim );
-    drawText( Records::pointsText( m_records.m_points ), x + 430.0f * u, uy + 48.0f * u, 14.0f * u, Gold );
+    drawText( "CAREER  " + Records::pointsText( m_records.m_points ), x + 430.0f * u, uy + 27.0f * u, 14.0f * u, Gold );
     drawText( "BACK", W * 0.5f, y + h - 34.0f * u, 14.0f * u, Accent, AlignE::CENTER );
 }
 
@@ -2040,10 +2052,12 @@ void Game::drawGarage()
 {
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = unit();
+    // The menu stands to the right, the vehicle beside it (updateCamera()).
+    const float w = GarageMenu * u, x = W - w - 24.0f * u, mid = x + w * 0.5f, rowH = 40.0f * u;
     DrawRectangleGradientV( 0, static_cast<int>( H * 0.45f ), static_cast<int>( W ), static_cast<int>( H * 0.55f ),
                             Color{ 0, 0, 0, 0 }, Color{ 0, 0, 0, 170 } );
-    drawTextFx( "GARAGE", W * 0.5f, 26.0f * u, 34.0f * u, Accent, AlignE::CENTER, 0.8f );
-    drawText( Records::pointsText( m_records.m_points ), W * 0.5f, 72.0f * u, 14.0f * u, Gold, AlignE::CENTER );
+    drawTextFx( "GARAGE", mid, 26.0f * u, 34.0f * u, Accent, AlignE::CENTER, 0.8f );
+    drawTextFx( Records::pointsText( m_records.m_points ), mid, 78.0f * u, 14.0f * u, Gold, AlignE::CENTER, 0.4f );
     const bool               bike = carSpec( m_carIndex ).m_bike;
     std::vector<std::string> labels = { "VEHICLE", "PAINT", "RIMS", "DECAL", bike ? "LEATHERS" : "DECAL COLOUR",
                                         "PATCH", "HOME COUNTRY", "NUMBER PLATE", "BACK" },
@@ -2051,10 +2065,9 @@ void Game::drawGarage()
     for ( int i = 0; i < static_cast<int>( GarageE::COUNT ); ++i )
         values.push_back( garageValue( static_cast<GarageE>( i ) ) );
     const float my = H - ( 90.0f + 40.0f * 9.0f + 60.0f ) * u;
-    drawMenu( "", labels, values, my );
+    drawMenu( "", labels, values, my, 1.0f, 0.0f, true );
 
     // Colour chips beside the paints.
-    const float w = 720.0f * u, x = W * 0.5f - w * 0.5f, rowH = 40.0f * u;
     for ( const auto &[item, paint] :
           { std::pair{ GarageE::PAINT, m_paintIndex }, std::pair{ GarageE::DECAL_COLOR, m_settings.m_decalColor } } )
     {
@@ -2080,7 +2093,7 @@ void Game::drawGarage()
     if ( item == GarageE::DECAL && !bike && !m_records.decalUnlocked( m_settings.m_decal ) )
         need = Records::decalRequirement( m_settings.m_decal );
     if ( !need.empty() )
-        drawTextFx( "UNLOCKS AT  " + need, W * 0.5f, my - 30.0f * u, 15.0f * u, Red, AlignE::CENTER, 0.4f );
+        drawTextFx( "UNLOCKS AT  " + need, mid, my - 30.0f * u, 15.0f * u, Red, AlignE::CENTER, 0.4f );
 
     const CarSpec &spec = carSpec( m_carIndex );
     const float    px = 24.0f * u, py = 110.0f * u;
@@ -3809,13 +3822,14 @@ void Game::drawPopups()
 }
 
 void Game::drawMenu( const char *title, const std::vector<std::string> &items, const std::vector<std::string> &values,
-                     float y, float rowScale, float below )
+                     float y, float rowScale, float below, bool aside )
 {
     const float W = static_cast<float>( GetScreenWidth() ), H = static_cast<float>( GetScreenHeight() );
     const float u = std::min( H / 720.0f, W / 1150.0f );
     const float rowH = 40.0f * u * rowScale;
-    const float w = ( values.empty() ? 460.0f : 720.0f ) * u;
-    const float x = W * 0.5f - w * 0.5f;
+    const float w = ( aside ? GarageMenu : values.empty() ? 460.0f : 720.0f ) * u;
+    const float x = aside ? W - w - 24.0f * u : W * 0.5f - w * 0.5f;
+    const float mid = x + w * 0.5f;
     // Long menus scroll: at most as many rows as fit, the selection kept in view.
     const int   fit = std::max( 4, static_cast<int>( ( H - y - 120.0f * u - below ) / rowH ) );
     const int   n = static_cast<int>( items.size() );
@@ -3823,9 +3837,9 @@ void Game::drawMenu( const char *title, const std::vector<std::string> &items, c
     const int   first = std::clamp( m_menuIndex - rows / 2, 0, n - rows );
     const float h = 90.0f * u + rowH * static_cast<float>( rows );
     panel( x, y, w, h );
-    drawTextFx( title, W * 0.5f, y + 22.0f * u, 30.0f * u, Accent, AlignE::CENTER, 0.8f );
-    if ( first > 0 ) drawText( "^", W * 0.5f, y + 56.0f * u, 10.0f * u, Dim, AlignE::CENTER );
-    if ( first + rows < n ) drawText( "v", W * 0.5f, y + h - 18.0f * u, 10.0f * u, Dim, AlignE::CENTER );
+    drawTextFx( title, mid, y + 22.0f * u, 30.0f * u, Accent, AlignE::CENTER, 0.8f );
+    if ( first > 0 ) drawText( "^", mid, y + 56.0f * u, 10.0f * u, Dim, AlignE::CENTER );
+    if ( first + rows < n ) drawText( "v", mid, y + h - 18.0f * u, 10.0f * u, Dim, AlignE::CENTER );
     for ( int row = 0; row < rows; ++row )
     {
         const size_t i = static_cast<size_t>( first + row );
@@ -3840,18 +3854,21 @@ void Game::drawMenu( const char *title, const std::vector<std::string> &items, c
         const Color c = sel ? Ink : Dim;
         if ( values.empty() || values[i].empty() )
         {
-            drawText( items[i], W * 0.5f, ry, 20.0f * u, c, AlignE::CENTER );
+            drawText( items[i], mid, ry, 20.0f * u, c, AlignE::CENTER );
         }
         else
         {
             drawText( items[i], x + 40.0f * u, ry, 18.0f * u, c, AlignE::LEFT );
             const std::string v = sel ? "< " + values[i] + " >" : values[i];
-            drawText( v, x + w - 40.0f * u, ry, 18.0f * u, sel ? Accent : c, AlignE::RIGHT );
+            // (A long country's name beside its label is written smaller.)
+            const float room = w - 100.0f * u - textWidth( items[i], 18.0f * u );
+            const float size = 18.0f * u * std::min( 1.0f, room / std::max( 1.0f, textWidth( v, 18.0f * u ) ) );
+            drawText( v, x + w - 40.0f * u, ry + ( 18.0f * u - size ) * 0.5f, size, sel ? Accent : c, AlignE::RIGHT );
         }
     }
     const char *hint = m_input.m_gamepad ? "[A] SELECT     [B] BACK     [DPAD] CHANGE"
                                          : "[ENTER] SELECT     [ESC] BACK     [ARROWS] CHANGE";
-    drawHint( hint, W * 0.5f, y + h + 18.0f * u, 13.0f * u, Color{ 220, 224, 235, 200 }, AlignE::CENTER );
+    drawHint( hint, mid, y + h + 18.0f * u, 13.0f * u, Color{ 220, 224, 235, 200 }, AlignE::CENTER );
 }
 
 }   // namespace sunstreak

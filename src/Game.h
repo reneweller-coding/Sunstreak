@@ -649,9 +649,10 @@ private:
      * @param[in] y      top of the menu
      * @param[in] rows   row height against the usual (long menus a little tighter)
      * @param[in] below  what to keep free under the menu and its key hints (pixels)
+     * @param[in] aside  at the right of the screen, narrower: the garage's, beside the vehicle
      */
     void drawMenu( const char *title, const std::vector<std::string> &items, const std::vector<std::string> &values,
-                   float y, float rows = 1.0f, float below = 0.0f );
+                   float y, float rows = 1.0f, float below = 0.0f, bool aside = false );
 
     /** @brief Draws the title screen. */
     void drawTitle();
@@ -773,6 +774,21 @@ private:
      * @return them, in order
      */
     std::vector<std::string> pauseItems() const;
+
+    /** @brief Opens the garage in the middle of a drive (the pause menu's GARAGE). */
+    void openGarage();
+
+    /** @brief Back from the garage to the paused drive, in the vehicle chosen there. */
+    void closeGarage();
+
+    /**
+     * @brief Whether the drive stands still behind the garage (and its number plate).
+     * @return true if the garage was opened from the pause menu
+     */
+    bool garageInDrive() const
+    {
+        return m_garageReturn == StateE::PAUSED && ( m_state == StateE::GARAGE || m_state == StateE::PLATE_ENTRY );
+    }
 
     /** @brief Puts every setting back to its default (the car and the best runs stay). */
     void resetSettings();
@@ -971,6 +987,8 @@ private:
     ModeE  m_mode = ModeE::ENDLESS;            ///< what is being played
     StateE m_settingsReturn = StateE::TITLE;   ///< where the settings menu returns to
     StateE m_pauseReturn = StateE::RACE;       ///< where the pause menu returns to
+    StateE m_garageReturn = StateE::TITLE;     ///< where the garage returns to: the title or the pause menu
+    int    m_garageCar = 0;                    ///< the vehicle driven when it was opened from there
     int    m_returnIndex = 0;                  ///< menu item to restore after the settings
     float  m_stateTime = 0.0f;                 ///< seconds in this state
     float  m_time = 0.0f;                      ///< seconds since start

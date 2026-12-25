@@ -1164,9 +1164,35 @@ void Game::startTravel()
 std::vector<std::string> Game::pauseItems() const
 {
     std::vector<std::string> items = { "RESUME", "RESTART", "PHOTO MODE", "NEXT SONG", "SETTINGS" };
+    // Another vehicle where no time and no place is at stake, and not while this one flies or lies on the road.
+    if ( ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL ) && m_setup.m_params.m_length <= 0.0 && !m_demo &&
+         !m_timeUp && !m_finishedTrack && !m_car.fallen() && !m_car.m_airborne && m_car.m_crashTimer <= 0.0f )
+        items.push_back( "GARAGE" );
     if ( m_mode == ModeE::ENDLESS && !m_demo && !m_timeUp && !m_finishedTrack ) items.push_back( "SAVE AND QUIT" );
     items.push_back( "QUIT TO TITLE" );
     return items;
+}
+
+void Game::openGarage()
+{
+    m_garageReturn = StateE::PAUSED;
+    m_garageCar = m_carIndex;
+    m_state = StateE::GARAGE;
+    m_menuIndex = 0;
+}
+
+void Game::closeGarage()
+{
+    if ( m_carIndex != m_garageCar )
+    {
+        m_car.change( carSpec( m_carIndex ), *m_track );
+        m_replay.clear();   // its frames show one vehicle all the way
+        m_skidOn[0] = m_skidOn[1] = false;
+    }
+    m_garageReturn = StateE::TITLE;
+    m_state = StateE::PAUSED;
+    m_menuIndex = 0;
+    m_camInit = false;
 }
 
 void Game::resetSettings()
@@ -2005,6 +2031,13 @@ void Game::frame( float dt )
             if ( m_options.m_action == "overtaker" ) m_traffic.oncomingNow( 900.0 );
             if ( m_options.m_action == "garage" ) m_state = StateE::GARAGE;
             if ( m_options.m_action == "records" ) m_state = StateE::RECORDS;
+            if ( m_options.m_action == "swap" )
+            {   // Into the garage, out on the cruiser and on.
+                openGarage();
+                while ( m_carIndex != CarCount + 4 ) changeGarage( GarageE::CAR, 1 );
+                closeGarage();
+                m_state = StateE::RACE;
+            }
             if ( m_options.m_action == "fall" ) m_car.impact( -25.0f, 3.0f, 1.0f, true );
             if ( m_options.m_action == "pillion" )
             {
@@ -4199,12 +4232,17 @@ void Game::updateCamera( float dt )
         m_cockpit = false;
         const Pose  p = m_car.pose( track );
         const float a = m_time * 0.3f;
-        const float radius = bike ? 3.9f : 6.5f, high = bike ? 1.35f : 1.7f;
+        const float radius = bike ? 3.7f : 7.0f, high = bike ? 1.35f : 1.7f;
         m_cam.m_pos = poseLocal( p, std::sin( a ) * radius, high + ( bike ? 0.25f : 0.4f ) * std::sin( m_time * 0.21f ),
                                  std::cos( a ) * radius );
-        m_cam.m_forward = Vector3Normalize( relativeTo( poseLocal( p, 0.0f, 0.55f, 0.0f ), m_cam.m_pos ) );
-        m_cam.m_up = p.m_up;
+        // It stands in the left half, beside the menu (drawGarage()).
+        const Vector3 to = Vector3Normalize( relativeTo( poseLocal( p, 0.0f, bike ? 0.75f : 0.9f, 0.0f ), m_cam.m_pos ) );
+        const Vector3 right = Vector3Normalize( Vector3CrossProduct( to, p.m_up ) );
+        const float   wide = static_cast<float>( GetScreenWidth() ) / std::max( 1.0f, static_cast<float>( GetScreenHeight() ) );
         m_cam.m_fovY = 50.0f;
+        m_cam.m_forward = Vector3Normalize(
+            Vector3Add( to, Vector3Scale( right, 0.5f * wide * std::tan( 0.5f * m_cam.m_fovY * DEG2RAD ) ) ) );
+        m_cam.m_up = p.m_up;
         m_blur = 0.0f;
         return;
     }
@@ -4231,7 +4269,8 @@ void Game::updateCamera( float dt )
 void Game::updateAudio()
 {
     EngineState s;
-    s.m_active = !m_demo && m_state != StateE::PAUSED && m_state != StateE::SETTINGS && m_state != StateE::CROSSING;
+    s.m_active = !m_demo && m_state != StateE::PAUSED && m_state != StateE::SETTINGS && m_state != StateE::CROSSING &&
+                 !garageInDrive();
     s.m_rpm = m_car.m_rpm;
     s.m_throttle = m_car.m_throttle;
     s.m_speed = s.m_active ? m_car.m_speed : 0.0f;

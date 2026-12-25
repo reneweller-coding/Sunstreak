@@ -23,6 +23,8 @@ places of the game have got as much of their own as the newest.
   start. They lean into the bends, lift the front
   wheel, and are thrown by a crash that a car would shrug off; the rider gets up and rides on. A hitchhiker sits on the
   pillion. The same kinds ride in the traffic, each where it belongs.
+- **Change the vehicle on the way:** GARAGE in the pause menu of an endless run or of TRAVEL. You go on at the same place,
+  with the same clock and score. The garage no longer hides the vehicle behind its menu.
 - **28 motorcycle clubs, all invented:** choppers in a staggered double file, their riders with beards, bandanas and the
   club's patch on the back of the waistcoat, each club in its part of the world. Keep with them on a motorcycle for twelve
   seconds and you ride along: the clock stands for a while, every kilometre together scores, and the patch is yours to

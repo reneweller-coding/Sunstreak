@@ -358,6 +358,8 @@ In AUTO, the station follows the place: the countryside plays its region, cities
 
 [shot garage] The garage.
 
+The garage is on the title, and in an endless run or in TRAVEL in the pause menu too: change the vehicle in the middle of the drive and go on at the same place, with the same clock and score.
+
 [table cars]
 
 The **motorcycles** ride otherwise than the cars. They are light and quick on the handlebar and lean into the bends, the front wheel lifts under full throttle in the low gears, and rain costs them more grip. The enduros keep theirs off the road, the supermoto drifts the farthest. What a car shrugs off throws the rider: the machine slides away sparking, and after two seconds you are back in the saddle on a free lane, blinking for a moment while nothing can hit you. A hitchhiker rides on the pillion. In a race the field holds back for a slower machine, and a slower one gets a little more time to the checkpoints. The cockpit view is the one from the saddle.

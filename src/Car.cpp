@@ -285,6 +285,26 @@ void PlayerCar::reset( const CarSpec &spec, double s, float x, const Track &trac
     m_farthest = s;
 }
 
+void PlayerCar::change( const CarSpec &spec, const Track &track )
+{
+    const PlayerCar old = *this;
+    reset( spec, old.m_s, old.m_x, track );
+    m_speed = std::min( old.m_speed, spec.m_topSpeed );
+    m_gear = old.m_gear;
+    m_rpm = old.m_rpm;
+    m_boostTank = old.m_boostTank;
+    m_driftMode = old.m_driftMode;
+    m_wetGrip = old.m_wetGrip;
+    m_weatherGrip = old.m_weatherGrip;
+    m_rain = old.m_rain;
+    m_monsoon = old.m_monsoon;
+    m_unpaved = old.m_unpaved;
+    m_lastPothole = old.m_lastPothole;
+    m_frozen = old.m_frozen;
+    m_reverse = old.m_reverse;
+    m_farthest = old.m_farthest;
+}
+
 void PlayerCar::crash( float keep, float push )
 {
     if ( m_crashTimer > 0.0f || m_grace > 0.0f ) return;   // (the grace is a motorcycle's)

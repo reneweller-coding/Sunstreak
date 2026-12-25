@@ -161,6 +161,14 @@ public:
     void update( const CarInput &in, const Track &track, float dt, bool manual );
 
     /**
+     * @brief Another vehicle in the same place, in the middle of a drive: it goes on where this one was and as fast, if
+     *        it can go that fast.
+     * @param[in] spec   which vehicle
+     * @param[in] track  the road
+     */
+    void change( const CarSpec &spec, const Track &track );
+
+    /**
      * @brief A heavy hit: the car spins and loses most of its speed.
      * @param[in] keep  share of the speed kept
      * @param[in] push  lateral shove (m)

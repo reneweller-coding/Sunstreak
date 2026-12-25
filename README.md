@@ -242,6 +242,8 @@ VIBRATION; on the Deck through Steam Input).
 - **Endless run**: the clock, the checkpoints and the stages, on a fresh random track each time. On the world tour it
   continues where the last endless run stopped (left and right on the title: NEW TOUR). SAVE AND QUIT in the pause menu
   keeps the run as it stands, the place on the road, the clock and the score; RESUME on the title drives on from there.
+  GARAGE in the pause menu, here and in TRAVEL, changes the vehicle in the middle of a drive: out of the car and on with
+  the chopper, at the same place on the road.
 - **Achievements** (PASSPORT > AWARDS, in sheets of 32): 69 of them, from the first stamp to every country of Africa,
   Europe, the Americas, Asia, the steppe or the islands, every place of the tour, the random tour to every country,
   getting away from the police of every livery, hitchhikers from 50 countries, the festivals, 10000 overtakes, a
@@ -597,7 +599,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --rally N                     start rally N (1..10)
     --journey N                   start journey N (1..)
     --daily                       start the daily challenge
-    --action replay|photo|reload|save|siren|oncoming|overtaker|garage|records|fall|pillion T   testing: the replay, the photo mode, reading the
+    --action replay|photo|reload|save|siren|oncoming|overtaker|garage|records|swap|fall|pillion T   testing: the replay, the photo mode, reading the
                                   data again, saving the run, an ambulance or fire engine close by, three vehicles
                                   coming the other way close by, or further off with the last overtaking the others
                                   (ONCOMING TRAFFIC on, DENSE), after T seconds
