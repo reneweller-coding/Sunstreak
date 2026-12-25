@@ -255,8 +255,7 @@ shape RG_KERIANG
     blob 0 4 0 32 30 70 46723A 0.45 leafy
     blob 0 16 -20 22 28 34 3E6A34 0.55 leafy
     blob 4 10 28 20 24 28 4A7A3E 0.55 leafy
-    blob 16 8 -12 16 20 16 9A968A 0.6
-    blob 18 6 12 12 14 12 A8A496 0.6
+    cliff 23 0 -2 18 21 44 9A968A c2 A8A496 top 4A7A3E rough 1.6 seed 6
     blob -2 38 -22 10 9 16 46723A 0.7 leafy
 
 shape RG_NGADHU

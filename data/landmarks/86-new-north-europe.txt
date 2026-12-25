@@ -1571,12 +1571,9 @@ shape DUBLIN_NEEDLE
 
 shape EDINBURGH_CASTLE
     # Edinburgh Castle: a dark basalt crag, on it curtain walls, the half moon battery, grey halls with crow stepped gables and a flag.
-    blob -6 6 0 18 18 34 4A463E 0.35
-    blob -3 8 -24 15 17 18 56503F 0.35
-    blob -8 6 26 15 14 20 45423A 0.35
+    rock -5 0 -1 40 28 80 4A463E top 4C5236 table 0.95 rough 0.95 seed 9
     blob 2 2 8 14 11 22 58603E 0.35
     blob 4 0 -16 13 9 18 5C6844 0.35
-    blob -4 16 6 12 10 18 524C44 0.35
     box -6 25 0 10 4 30 7A7266
     merlons 4 29 -30 4 29 30 0.8 7A7266
     cyl -1 18 -26 10 9.6 14 14 847C6E

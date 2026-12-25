@@ -340,10 +340,7 @@ shape TABLE_MOUNTAIN
     # The flat mountain behind the town: a long sheer face of sandstone above its green slopes, Devil's Peak beside
     # it, and the cloth of cloud lying over the edge. Far behind everything.
     tbox -10 0 0 55 112 -15 32 0 36 92 3E5434
-    tbox -15 32 0 34 86 -18 68 0 24 76 5E5866
-    tbox -18 68 0 24 76 -19 72 0 22 74 4C5040
-    repeat 9 0 0 17
-    tbox 14 30 -68 7 4 8 66 -68 3 3 6C6470
+    cliff -20 30 0 48 43 180 6E6670 strata 4 c2 5E5662 top 4C5040 rough 1.5 seed 5
     tbox -12 0 -112 28 34 -16 62 -108 4 6 4A5642
     tbox -12 0 112 24 30 -16 46 108 6 9 465A38
     blob -12 73 -40 26 5 30 F4F6F8 0.3

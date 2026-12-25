@@ -181,8 +181,7 @@ shape RI_HARAZ_HOUSE
 shape RI_HARAZ_PINNACLE
     home place:HARAZ | 0.0015 80 190 | country
     # A walled village on a rock pinnacle: tower houses shoulder to shoulder on the very edge.
-    blob 0 4 0 14 12 17 7A6448 0.7 plain
-    blob 1 12 2 9 8 11 8A7050 0.6 plain
+    rock 0 0 0 28 19 32 7A6448 c2 8A7050 strata 3 table 0.92 rough 1.2 seed 6
     box 0 22 -6 2.6 4.5 2.8 9A744C
     box 1.5 23.5 0 2.4 6 2.6 A8825A
     box -0.5 21.5 5.8 2.8 4 3.0 94704A

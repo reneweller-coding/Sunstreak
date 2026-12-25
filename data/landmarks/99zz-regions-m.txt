@@ -240,17 +240,14 @@ shape RG_CHIN_MEMORIAL
 
 shape RG_ZWEGABIN
     # Mount Zwegabin at Hpa-An: a long sheer limestone block over the paddies, green on its ledges, a gilded pagoda on top.
-    blob 0 30 -14 34 58 40 4E544A 0.55
-    blob -8 46 20 30 62 34 444A40 0.6
-    blob 4 20 48 24 36 28 525648 0.55
-    blob 10 14 -52 22 30 24 4A4E42 0.55
+    rock 0 0 4 66 104 150 747868 top 2E5220 table 0.66 rough 1.6 strata 3 c2 686C5E seed 7
+    rock 8 0 -66 44 56 52 6A6E60 top 2E5220 table 0.4 rough 1.5 seed 2
     blob 6 4 0 46 20 80 1E5218 0.5 leafy
-    blob -6 92 10 22 14 30 265E1C 0.6 leafy
-    blob 20 52 -26 9 7 14 265E1C 0.7 leafy
-    blob 18 70 22 8 6 12 1E5218 0.7 leafy
-    cyl -8 104 16 4.5 3.6 2.4 10 ECE8DC
-    cyl -8 106.4 16 3.4 1.0 5.0 10 E0B030 shiny
-    spire -8 111.4 16 1.0 5.0 8 E8C040 shiny
+    blob 20 20.45 -26 9 7 14 265E1C 0.7 leafy
+    blob 18 33.66 22 8 6 12 1E5218 0.7 leafy
+    cyl -8 99.04 16 4.5 3.6 2.4 10 ECE8DC
+    cyl -8 101.44 16 3.4 1.0 5.0 10 E0B030 shiny
+    spire -8 106.44 16 1.0 5.0 8 E8C040 shiny
 
 shape RG_KYAUK_KALAT
     # Kyauk Ka Lat: a rock needle, thin at the foot and swollen at the head, with a golden pagoda on it, in a lotus lake.
@@ -347,19 +344,31 @@ shape RG_CHAIYA_STUPA
 
 shape RG_TAD_FANE
     # Tad Fane: two narrow falls side by side over a forested cliff of the Bolaven's edge.
-    blob 0 14 -20 18 42 22 4A5A3A 0.5
-    blob -4 16 20 18 46 20 46563A 0.55
-    blob -12 20 0 12 40 14 5A5248 0.4
-    quad -0.5 52 -6 -0.5 52 -2.5 3.5 2 -2 3.5 2 -7 E8F0F4 water
-    quad -0.5 56 4 -0.5 56 7 3.5 2 8.5 3.5 2 3 F0F6F8 water
+    cliff -10 0 0 26 58 72 5A5248 c2 4A5A3A strata 4 top 2E5E2C rough 0.9 seed 3
     blob 4 2 1 6 3 12 E4ECF0 0.6 plain
-    blob 0 58 -18 14 9 17 2E5E2C 0.6 leafy
-    blob -4 64 20 14 9 16 36682E 0.6 leafy
-    blob -12 62 1 10 6 9 2E5E2C 0.6 leafy
-    blob 8 10 -24 12 12 14 36682E 0.7 leafy
-    blob 8 12 24 12 14 14 2E5E2C 0.7 leafy
-    blob 9 4 -9 6 6 6 3A6E30 0.7 leafy
-    blob 9 4 13 6 6 6 3A6E30 0.7 leafy
+    blob 0 2.96 -18 14 9 17 2E5E2C 0.6 leafy
+    blob -4 38.81 20 14 9 16 36682E 0.6 leafy
+    blob -12 52.98 1 10 6 9 2E5E2C 0.6 leafy
+    blob 6.23 10 -24 12 12 14 36682E 0.7 leafy
+    blob 7.34 12 24 12 14 14 2E5E2C 0.7 leafy
+    blob 0.59 4 -9 6 6 6 3A6E30 0.7 leafy
+    blob 5.56 4 13 6 6 6 3A6E30 0.7 leafy
+    quad -2.06 2 -7.3625 -0.57 2 -2.6375 -1.62 8.5 -2.71406 -1.17 8.5 -7.28594 E8F0F4 water
+    quad -1.17 8.5 -7.28594 -1.62 8.5 -2.71406 -2.41 15 -2.79062 -1.07 15 -7.20937 D8ECF0 water
+    quad -1.07 15 -7.20937 -2.41 15 -2.79062 -2.75 21.5 -2.86719 -1.32 21.5 -7.13281 E8F0F4 water
+    quad -1.32 21.5 -7.13281 -2.75 21.5 -2.86719 -1.88 28 -2.94375 -1.28 28 -7.05625 D8ECF0 water
+    quad -1.28 28 -7.05625 -1.88 28 -2.94375 -1.33 34.5 -3.02031 -1.27 34.5 -6.97969 E8F0F4 water
+    quad -1.27 34.5 -6.97969 -1.33 34.5 -3.02031 -1.38 41 -3.09688 -1.5 41 -6.90312 D8ECF0 water
+    quad -1.5 41 -6.90312 -1.38 41 -3.09688 -2.69 47.5 -3.17344 -1.7 47.5 -6.82656 E8F0F4 water
+    quad -1.7 47.5 -6.82656 -2.69 47.5 -3.17344 -3.65 54 -3.25 -2.42 54 -6.75 D8ECF0 water
+    quad 0.33 2 3.975 0.15 2 8.025 0.09 8.5 7.95937 0.38 8.5 4.04063 F0F6F8 water
+    quad 0.38 8.5 4.04063 0.09 8.5 7.95937 0.17 15 7.89375 0.39 15 4.10625 D8ECF0 water
+    quad 0.39 15 4.10625 0.17 15 7.89375 -0.55 21.5 7.82812 -1.19 21.5 4.17188 F0F6F8 water
+    quad -1.19 21.5 4.17188 -0.55 21.5 7.82812 -1.31 28 7.7625 -1.96 28 4.2375 D8ECF0 water
+    quad -1.96 28 4.2375 -1.31 28 7.7625 -2.2 34.5 7.69688 -2.41 34.5 4.30312 F0F6F8 water
+    quad -2.41 34.5 4.30312 -2.2 34.5 7.69688 -1.52 41 7.63125 -1.63 41 4.36875 D8ECF0 water
+    quad -1.63 41 4.36875 -1.52 41 7.63125 -1.38 47.5 7.56562 -1.32 47.5 4.43438 F0F6F8 water
+    quad -1.32 47.5 4.43438 -1.38 47.5 7.56562 -1.84 54 7.5 -1.48 54 4.5 D8ECF0 water
 
 shape RG_JARS
     # The Plain of Jars: great stone vessels one to three metres high, wider at the foot, leaning on a bare knoll.

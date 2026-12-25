@@ -293,15 +293,14 @@ shape OW_QUILOMBO_ADOBE_HOUSE
 shape OW_PEDRA_AZUL_PEAK
     # Pedra Azul: the great blue-grey granite peak with the stone lizard climbing its flank.
     tbox 0 0 0 26 30 0 16 0 18 21 3E6A34
-    tbox 0 16 0 16 19 -1 46 -2 11 12 6A7C90
-    blob -1 46 -2 11 14 12 74869A 0.12 plain
-    blob -5 28 14 12 16 11 5E7086 0.2 plain
-    blob 14 24 -8 2.6 6 2.4 8A8E88 0.25 plain
-    blob 15.4 30 -9 2.2 4 2.0 949890 0.25 plain
-    blob 15.8 35 -9.6 1.9 2.2 1.7 8A8E88 0.2 plain
-    tube 14 22 -8 13 15 -3 1.0 5 82867E
-    tube 15 29 -9 17 30 -5 0.6 5 82867E
-    tube 14 22 -8 17 21 -11 0.6 5 82867E
+    rock -1 13 -2 32 48 30 6A7C90 table 0.4 rough 0.7 seed 4
+    rock -5 13 13 22 30 24 5E7086 table 0.2 rough 0.8 seed 9
+    blob 13.74 24 -8 2.6 6 2.4 8A8E88 0.25 plain
+    blob 15.14 30 -9 2.2 4 2.0 949890 0.25 plain
+    blob 15.54 35 -9.6 1.9 2.2 1.7 8A8E88 0.2 plain
+    tube 13.74 22 -8 12.74 15 -3 1.0 5 82867E
+    tube 14.74 29 -9 16.74 30 -5 0.6 5 82867E
+    tube 13.74 22 -8 16.74 21 -11 0.6 5 82867E
     blob 18 3 -20 8 6 10 35602A 0.5 leafy
     blob 18 3 18 8 7 12 2E5824 0.5 leafy
 

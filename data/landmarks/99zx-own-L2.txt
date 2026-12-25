@@ -1037,9 +1037,7 @@ shape OW_IRON_GOLUBAC
 
 shape OW_IRON_DECEBALUS
     # The king's face cut from the living rock over the water.
-    blob -6 12 0 8 22 17 7A8070 0.45
-    blob -3 5 11 5 9 6 727868 0.5
-    blob -3 4 -11 5 8 6 6E7466 0.5
+    cliff -9 0 0 18 35 42 7A8070 c2 6E7466 rough 0.6 top 4E6440 seed 5
     blob 0.2 15.5 0 3.0 7.2 5.6 A8A494 0.12
     blob 0.4 6.4 0 3.0 6.4 5.0 948E7C 0.3
     blob 1.9 3.2 0 1.7 4.0 2.8 8A8472 0.3

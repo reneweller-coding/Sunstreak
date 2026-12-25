@@ -226,11 +226,9 @@ shape RG_CANAL_BRIDGE
 
 shape RG_KAROONJHAR
     # The Karoonjhar hills: bare rounded domes of pink granite rising from the sand.
-    blob 0 2 -22 14 15 18 A86A58 0.3 plain
-    blob -5 3 0 18 22 17 B07260 0.28 plain
-    blob 3 1 21 13 13 16 9C6050 0.35 plain
-    blob 8 0 -6 8 7 10 B87C68 0.4 plain
-    blob -8 1 38 9 9 12 A46656 0.4 plain
+    rock -1 0 -20 30 19 34 A86A58 table 0 rough 0.55 seed 7
+    rock -5 0 4 36 28 34 B07260 table 0.05 rough 0.55 seed 3
+    rock 2 0 27 28 17 34 9C6050 table 0 rough 0.7 seed 11
 
 shape RG_ZIARAT_RESIDENCY
     # The Ziarat Residency: a two-storey house of stone and juniper wood with verandas on both floors all along the

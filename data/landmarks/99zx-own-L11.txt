@@ -1678,11 +1678,11 @@ shape OW_SEA_GRAPE
 
 shape OW_SIGATOKA_DUNES
     # The great sand dunes at the mouth of the Sigatoka, grass on their landward side, walkers on the crest.
-    blob 0 -4 -10 12 13 16 D8C29A 0.15 plain
-    blob -5 -4 10 14 10 16 C8B088 0.15 plain
+    dune -3 0 -10 34 14 46 D8C29A c2 B8A078 seed 4
+    dune -7 0 14 30 11 40 C8B088 c2 AC9470 seed 9
     blob -12 -3 -2 8 9 12 7A8A4A 0.3 plain
-    person 0.5 8.9 -10 90 walk man top tshirt D83428
-    person 0.4 8.9 -8 90 walk woman top tshirt F4F2EA
+    person 0.5 9.28 -10 90 walk man top tshirt D83428
+    person 0.4 10.2 -8 90 walk woman top tshirt F4F2EA
     repeat 6 0 0 5
     blob 10 0.4 -14 1.2 0.8 1.4 8A9A52 0.8 plain
 

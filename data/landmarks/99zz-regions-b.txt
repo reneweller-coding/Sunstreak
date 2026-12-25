@@ -178,14 +178,11 @@ shape RG_HOTEL_THERMES
 
 shape RG_GRANITE_BETSILEO
     # A great bare granite head of the southern highlands, dark streaks down its flanks, woods at its foot.
-    blob 0 4 0 14 22 17 9A8E86 0.14 plain
-    blob -3 2 11 10 13 9 8A7E76 0.2 plain
-    blob 4 1 -12 9 10 9 A49890 0.2 plain
-    tube 12.6 2 -4 7.5 20 -3 0.8 4 6A605A
-    tube 12.4 2 3 8.5 18 2 0.6 4 6A605A
-    blob 14 1.5 -7 3 2.6 3 4E7A34 0.5
-    blob 13 1.5 7 3.4 3 3.4 3E6A30 0.5
-    blob 15 1 1 2.4 2 2.4 5A8A3A 0.5
+    rock 0 0 -1 30 27 34 9A8E86 table 0.05 rough 0.55 seed 5
+    rock -3 0 13 22 17 20 8A7E76 table 0 rough 0.65 seed 9
+    blob 13.7 1.5 -7 3 2.6 3 4E7A34 0.5
+    blob 13.35 1.5 7 3.4 3 3.4 3E6A30 0.5
+    blob 13.81 1 1 2.4 2 2.4 5A8A3A 0.5
 
 shape RG_TANDROY_TOMB
     # A Tandroy tomb: a broad square of dressed stone, painted on its sides, the horns of many zebu set along its top.

@@ -1330,16 +1330,14 @@ shape CAP_ABV_CENTRE
 
 shape CAP_ABV_ROCK
     # The great rock behind the city: a bare rounded dome of grey granite with green bush at its foot.
-    blob 0 6 0 32 34 52 7A6A5A 0.28 plain
-    blob -3 24 -14 22 24 26 857462 0.3 plain
-    blob 2 16 28 20 20 24 6E6052 0.35 plain
-    blob 0 2 -48 18 12 20 746454 0.45 plain
-    blob 26 2 -34 7 5.25 9.1 4A7034 0.6
-    blob 30 2 -12 6 4.5 7.8 4A7034 0.6
-    blob 29 2 10 7 5.25 9.1 4A7034 0.6
-    blob 24 2 34 8 6 10.4 4A7034 0.6
+    rock 0 0 4 68 60 108 7E7266 top 857A6C table 0.2 rough 0.8 seed 12
+    rock -8 0 -44 40 30 44 746656 table 0 rough 1 seed 6
+    blob 14.14 2 -34 7 5.25 9.1 4A7034 0.6
+    blob 27.92 2 -12 6 4.5 7.8 4A7034 0.6
+    blob 31.53 2 10 7 5.25 9.1 4A7034 0.6
+    blob 27.51 2 34 8 6 10.4 4A7034 0.6
     blob 16 2 52 6 4.5 7.8 4A7034 0.6
-    blob 20 2 -52 6 4.5 7.8 4A7034 0.6
+    blob 8.28 2 -52 6 4.5 7.8 4A7034 0.6
 
 shape CAP_KNO_GATE
     # An old gate of the city wall: thick earth towers either side of a pointed passage, crowned with horns, the wall running on.

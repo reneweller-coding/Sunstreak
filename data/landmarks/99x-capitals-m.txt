@@ -1142,13 +1142,9 @@ shape SEY_GRANITE_PEAK
     cyl 0 0 0 50 18 36 10 2E6432
     cyl -6 0 30 32 9 28 8 38703A
     cyl -4 0 -34 34 8 26 8 356A36
-    blob 0 38 0 19 17 21 9A8E86 0.45
-    blob 5 33 -14 11 15 9 A89A90 0.4
-    blob 3 26 18 12 11 11 8E847C 0.45
-    blob -6 52 4 12 6 13 356A36 0.6
-    blob 8 14 6 9 11 7 A2968C 0.4
-    tube 18.6 40 -8 16 28 -7 0.9 4 6E665E
-    tube 18.6 40 3 16 28 4 0.9 4 6E665E
+    rock 4 22 0 36 33 42 9A8E86 table 0 rough 0.6 seed 12
+    rock 10 15 -16 24 24 22 A89A90 table 0 rough 0.6 seed 2
+    rock 9 11 15 24 22 22 8E847C table 0 rough 0.6 seed 9
 
 shape VIC_ISLAND_TAXI
     drives 14 city

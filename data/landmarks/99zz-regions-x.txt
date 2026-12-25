@@ -651,8 +651,8 @@ shape RG_ATACAMA_GIANT
     tube 7 21 -1.6 5.2 24 -2.4 0.3 3 E8D4AC
     tube 7 21 0 4.8 24.6 0 0.3 3 E8D4AC
     tube 7 21 1.6 5.2 24 2.4 0.3 3 E8D4AC
-    blob -6 2 28 12 8 14 8E6846 0.4 plain
-    blob -4 2 -30 14 9 16 A27A56 0.4 plain
+    rock -6 0 28 24 10 28 8E6846 table 0 rough 1.2 seed 3
+    rock -4 0 -30 28 11 32 A27A56 table 0 rough 1.2 seed 7
 
 shape RG_TAMARUGO
     # A tamarugo, the tree that lives on water deep under the salt.
