@@ -1,0 +1,996 @@
+# Natural and historic landmarks and the small things of the parks of data/places/91-parks-j-south-asia.txt. All original designs.
+
+shape CTW_RHINO_RIVER
+    # Greater one-horned rhinos bathing in the Rapti, gharials on the sand mounds.
+    box 0 -0.12 0 11 0.16 30 CDBB92
+    box -1 0.02 0 7.5 0.05 30 6A8A82 water
+    animal rhino -2 -0.5 -7 50 stand coat 7A7470
+    animal rhino 0 -0.55 1 120 drink coat 7A7470
+    blob 8.5 -0.2 -3 2 0.5 3 D8C8A0 0.2
+    animal gharial 8.5 0.28 -3 25 lie scale 1.4
+    animal gharial 9 0.06 8 160 lie scale 1.2
+    animal stork 8 0 14 30 stand scale 1.5
+    spire -13.28 0 -19.64 0.14 3.14 3 B8A468
+    spire -11.31 0 20.79 0.14 4.58 3 B8A468
+    spire -12.49 0 -13.2 0.14 2.96 3 B8A468
+    spire -11.28 0 3.49 0.14 3.68 3 B8A468
+    spire -11.27 0 -3.15 0.14 4.91 3 B8A468
+    spire -10.83 0 -14.08 0.14 4.84 3 B8A468
+    spire -14.28 0 1.77 0.14 3.79 3 B8A468
+    spire -13.31 0 -24.73 0.14 4.58 3 B8A468
+    spire -14.44 0 2.85 0.14 4.92 3 B8A468
+    spire -13.79 0 -16.83 0.14 4.22 3 B8A468
+    spire -11.97 0 7.93 0.14 4.65 3 B8A468
+    spire -13.63 0 -10.67 0.14 3.57 3 B8A468
+    spire -14.26 0 21.8 0.14 4.58 3 B8A468
+    spire -10.92 0 -27.64 0.14 4.71 3 B8A468
+    spire -10.77 0 -1.95 0.14 4.5 3 B8A468
+    spire -12.24 0 -15.35 0.14 3.16 3 B8A468
+    spire -13.34 0 -25.83 0.14 3.64 3 B8A468
+    spire -10.75 0 10.93 0.14 4.72 3 B8A468
+    spire -10.94 0 -13.1 0.14 4.1 3 B8A468
+    spire -12.32 0 16.15 0.14 4.04 3 B8A468
+    spire -13.17 0 7.95 0.14 4.97 3 B8A468
+    spire -13.42 0 21.28 0.14 2.97 3 B8A468
+    spire -13.2 0 -14.78 0.14 4.5 3 B8A468
+    spire -9.78 0 13.78 0.14 3.63 3 B8A468
+    spire -10.1 0 -9.6 0.14 3.44 3 B8A468
+    spire -9.96 0 7.32 0.14 4.39 3 B8A468
+    spire -11.17 0 26.82 0.14 3.93 3 B8A468
+    spire -10.3 0 11.07 0.14 4.74 3 B8A468
+    spire -12.31 0 12.58 0.14 4.14 3 B8A468
+    spire -12.96 0 -16.13 0.14 4.25 3 B8A468
+    spire -14.11 0 23 0.14 3.24 3 B8A468
+    spire -14.37 0 -22.03 0.14 4.89 3 B8A468
+    spire -12.78 0 -20.06 0.14 3 3 B8A468
+    spire -14.29 0 10.79 0.14 4.27 3 B8A468
+    spire -11.01 0 13.26 0.14 3.08 3 B8A468
+    spire -11.55 0 -7.65 0.14 4.66 3 B8A468
+    spire -10.4 0 21.91 0.14 3.08 3 B8A468
+    spire -10.16 0 23.21 0.14 4.92 3 B8A468
+    spire -13.96 0 -16.48 0.14 3.18 3 B8A468
+    spire -14.33 0 19.47 0.14 4.65 3 B8A468
+    spire -11.33 0 18.2 0.14 4.27 3 B8A468
+    spire -13.06 0 -22.41 0.14 3.15 3 B8A468
+    spire -10.71 0 -16.52 0.14 3.61 3 B8A468
+    spire -12.38 0 -26.83 0.14 3.48 3 B8A468
+    spire -13.09 0 12.08 0.14 3.71 3 B8A468
+    spire -12.9 0 25.98 0.14 4 3 B8A468
+    spire -10.24 0 6.62 0.14 3.01 3 B8A468
+    spire -12.44 0 -3.56 0.14 4.56 3 B8A468
+    spire -12.77 0 11.46 0.14 4.07 3 B8A468
+    spire -13.42 0 20.29 0.14 3.13 3 B8A468
+    spire -10.4 0 -18.46 0.14 2.94 3 B8A468
+    spire -13.49 0 14.68 0.14 4.99 3 B8A468
+    spire -14.48 0 -0.51 0.14 3.97 3 B8A468
+    spire -10.52 0 -17.67 0.14 3.98 3 B8A468
+    spire -12.76 0 18.58 0.14 3.49 3 B8A468
+    spire -9.78 0 -12.11 0.14 3.39 3 B8A468
+    spire -11 0 -0.09 0.14 3.17 3 B8A468
+    spire -11.32 0 -23.47 0.14 4.59 3 B8A468
+    spire -11.01 0 16.07 0.14 4.26 3 B8A468
+    spire -12.72 0 -5.53 0.14 3.77 3 B8A468
+    spire -10.05 0 -23.17 0.14 4.81 3 B8A468
+    spire -14.37 0 -16.46 0.14 3.49 3 B8A468
+    spire -9.99 0 0.07 0.14 3.74 3 B8A468
+    spire -10.08 0 -14.92 0.14 3.91 3 B8A468
+    spire -11.84 0 14.25 0.14 4.52 3 B8A468
+    spire -11.27 0 -8.48 0.14 3.63 3 B8A468
+    spire -13.72 0 19.21 0.14 4.33 3 B8A468
+    spire -10.79 0 -18.51 0.14 3.86 3 B8A468
+    spire -10.63 0 4.43 0.14 3.2 3 B8A468
+    spire -12.19 0 21.57 0.14 3.44 3 B8A468
+
+shape CTW_DUGOUT
+    home place:CHITWAN | 0.004 12 30 1 1
+    # A long dugout poled down the river.
+    box 0 0 0 4.5 0.06 9 6A8A82 water
+    hull 0 0.05 0 0.35 4.2 0 0.55 0 0.45 4.6 5A3E28
+    person 0 0.35 -3.6 90 stand man top shirt 3A5A8A skin A87048 carry stick
+    person 0 0.15 -1 90 squat woman top jacket B8402A skin C89068
+    person 0 0.15 1 90 squat man top tshirt E8E0C8 skin F0C8A8 carry camera
+
+shape CTW_ELEPHANT_SAFARI
+    home place:CHITWAN | 0.003 12 26 1 1
+    # A mahout on a working elephant in the tall grass.
+    animal elephant 0 0 0 20 walk back 2.6
+    person 0 1.3 1.1 90 ride man seat 1.35 top shirt 8A3A2A skin A87048
+    spire 2.26 0 -1.98 0.14 1.89 3 B0A050
+    spire 3.82 0 -3.45 0.14 1.4 3 B0A050
+    spire 2.39 0 -1.73 0.14 1.73 3 B0A050
+    spire 2.19 0 -1.72 0.14 1.43 3 B0A050
+    spire 4.14 0 2.29 0.14 1.35 3 B0A050
+    spire 4.11 0 -3.98 0.14 1.61 3 B0A050
+    spire 4.16 0 2.95 0.14 1.92 3 B0A050
+    spire 2.84 0 -3.04 0.14 1.83 3 B0A050
+    spire 2.06 0 -2.94 0.14 1.61 3 B0A050
+    spire 1.88 0 -1.01 0.14 1.97 3 B0A050
+    spire 3.46 0 0 0.14 1.83 3 B0A050
+    spire 2.91 0 -3.58 0.14 1.8 3 B0A050
+    spire 2.77 0 2.41 0.14 2.08 3 B0A050
+    spire 2.83 0 0.74 0.14 1.93 3 B0A050
+    spire 2.81 0 -2.71 0.14 1.91 3 B0A050
+    spire 3.91 0 2.74 0.14 1.89 3 B0A050
+    spire 3.85 0 1.8 0.14 1.84 3 B0A050
+    spire 2.89 0 -1.87 0.14 1.83 3 B0A050
+    spire 2.03 0 -0.8 0.14 1.96 3 B0A050
+    spire 3.51 0 1.3 0.14 1.49 3 B0A050
+
+shape RTB_FORT
+    # Ranthambore fort: long sandstone walls and round bastions along the edge of a flat-topped hill, pavilions above.
+    tbox -8 -3 0 34 85 -12 28 0 22 70 7A7040
+    tbox -12 28 0 22 70 -13 40 0 20 66 A86A42
+    box 6.5 43.5 0 1.2 4 64 BC8A58
+    merlons 6.8 47.5 -64 6.8 47.5 64 0.5 BC8A58
+    cyl 7 37 -64 5 4.4 13 10 B07E50
+    merlons 11.3 50 -67 11.3 50 -61 0.5 B07E50
+    cyl 7 37 -34 5 4.4 13 10 B07E50
+    merlons 11.3 50 -37 11.3 50 -31 0.5 B07E50
+    cyl 7 37 -2 5 4.4 13 10 B07E50
+    merlons 11.3 50 -5 11.3 50 1 0.5 B07E50
+    cyl 7 37 32 5 4.4 13 10 B07E50
+    merlons 11.3 50 29 11.3 50 35 0.5 B07E50
+    cyl 7 37 64 5 4.4 13 10 B07E50
+    merlons 11.3 50 61 11.3 50 67 0.5 B07E50
+    box -8 44 -30 9 5 14 C89864
+    casements 1.03 41 -43 0 1 26 6 6 1 1.4 2.6 7A5030
+    box -6 43.3 10 4 3 4 CCA070
+    dome -6 46.3 10 3.4 3.4 D8B488
+    spire -6 49.5 10 0.4 2 5 8A6A40
+    box -6 43.3 40 4 3 4 CCA070
+    dome -6 46.3 40 3.4 3.4 D8B488
+    spire -6 49.5 40 0.4 2 5 8A6A40
+    box -16 47 24 6 8 8 BC8A58
+    merlons -10 55 16 -10 55 32 0.5 BC8A58
+    blob 19.08 8.01 -72 7 5 8 7A7A38 0.35 leafy
+    blob 20.22 10.27 -56 7 5 8 6A7A34 0.35 leafy
+    blob 24.73 6.61 -40 7 5 8 6A7A34 0.35 leafy
+    blob 18.66 8.39 -24 7 5 8 6A7A34 0.35 leafy
+    blob 14.46 8.98 -8 7 5 8 6A7A34 0.35 leafy
+    blob 22.59 13.46 8 7 5 8 6A7A34 0.35 leafy
+    blob 20.23 4.11 24 7 5 8 7A7A38 0.35 leafy
+    blob 20.49 10.89 40 7 5 8 6A7A34 0.35 leafy
+    blob 21.67 12.12 56 7 5 8 7A7A38 0.35 leafy
+    blob 18.92 13.43 72 7 5 8 6A7A34 0.35 leafy
+
+shape RTB_LAKE_PAVILION
+    # A sandstone pavilion by the lake under a great banyan, sambar wading and a crocodile on the bank.
+    cyl 2 -0.3 0 14.2 14.1 0.34 14 B8A068
+    cyl 2 0 0 13 13 0.07 14 5A7A6A water
+    box -9 0.8 -4 4 1.4 4 B07850
+    cyl -12 2.2 -7 0.3 0.3 3.2 7 C89060
+    cyl -12 2.2 -4 0.3 0.3 3.2 7 C89060
+    cyl -12 2.2 -1 0.3 0.3 3.2 7 C89060
+    cyl -6 2.2 -7 0.3 0.3 3.2 7 C89060
+    cyl -6 2.2 -4 0.3 0.3 3.2 7 C89060
+    cyl -6 2.2 -1 0.3 0.3 3.2 7 C89060
+    box -9 5.6 -4 4 0.25 4 B07850
+    dome -9 5.85 -4 2.8 2.8 C89060
+    spire -9 8.6 -4 0.25 1.4 5 8A5A38
+    cyl -12 -0.3 8 1.6 1 5.5 8 7A6A54
+    tube -9 -0.2 10 -9.9 5.5 9.4 0.18 4 8A7A60
+    tube -14 -0.2 11 -13.4 5.5 10.1 0.18 4 8A7A60
+    tube -10 -0.2 5 -10.6 5.5 5.9 0.18 4 8A7A60
+    tube -8 -0.2 7 -9.2 5.5 7.3 0.18 4 8A7A60
+    blob -12 7.5 8 7 3.4 7 3E6A28 0.35 leafy
+    blob -9 6.5 11 4 2.4 4 4A762C 0.35 leafy
+    animal stag 4 -0.6 4 60 drink scale 1.2 coat 6A4A32
+    animal deer 8 -0.4 7 110 stand scale 1.15 coat 7A5A3A
+    animal crocodile 12 0.05 -6 20 lie scale 1.4
+    animal heron 9 0 -10 40 stand scale 1.4
+
+shape RTB_TIGRESS
+    home place:RANTHAMBORE | 0.006 11 24 1 1.2
+    # A tigress and her cubs at rest under the stones of an old gateway.
+    box -3 1.8 -3 0.8 2 0.8 B08058
+    box -3 1.8 3 0.8 2 0.8 B08058
+    box -3 4.2 0 0.9 0.45 4.4 C09068
+    blob -1 0.1 5.5 1.4 0.8 1.6 A87850 0.4
+    animal tiger 1 0 -1 20 lie scale 1.3
+    animal tiger 0 0 2.5 -40 sit scale 0.6
+    animal tiger 2 0 3.2 50 lie scale 0.55
+
+shape KZR_RHINOS
+    # One-horned rhinos head and shoulders above the grass, egrets on their backs.
+    animal rhino 1 0 -6 40 graze scale 1.3 coat 77716C
+    animal rhino -1 0 1 110 stand scale 1.25 coat 7E7872
+    animal rhino 2 0 5.5 60 stand scale 0.7 coat 7E7872
+    animal egret -1 2.05 1 40 stand scale 1.2
+    animal egret 3.5 0 -2 -30 graze scale 1.3
+    spire -3.55 0 -8.85 0.14 3.83 3 B4A05C
+    spire -3.84 0 6.41 0.14 4.03 3 B4A05C
+    spire -5.31 0 -6.93 0.14 3.56 3 B4A05C
+    spire -8.19 0 -11.89 0.14 4.63 3 B4A05C
+    spire -5.36 0 4.9 0.14 3.96 3 B4A05C
+    spire -7.95 0 -5.5 0.14 3.6 3 B4A05C
+    spire -3.73 0 13.2 0.14 4.79 3 B4A05C
+    spire -3.7 0 -1.06 0.14 3.13 3 B4A05C
+    spire -3.85 0 -12.07 0.14 4.4 3 B4A05C
+    spire -7.53 0 3.98 0.14 4.24 3 B4A05C
+    spire -4.43 0 -9.9 0.14 4.13 3 B4A05C
+    spire -4.35 0 8.27 0.14 3.63 3 B4A05C
+    spire -3.52 0 7.28 0.14 4.1 3 B4A05C
+    spire -4.6 0 -0.86 0.14 4.37 3 B4A05C
+    spire -7.35 0 5.72 0.14 4.17 3 B4A05C
+    spire -3.59 0 5.01 0.14 3.76 3 B4A05C
+    spire -4.47 0 8.37 0.14 3.52 3 B4A05C
+    spire -5.23 0 -5.03 0.14 3.77 3 B4A05C
+    spire -5.38 0 -11.61 0.14 4.59 3 B4A05C
+    spire -7.74 0 -5.51 0.14 3.57 3 B4A05C
+    spire -8.07 0 1.81 0.14 3.45 3 B4A05C
+    spire -3.79 0 0.86 0.14 3.49 3 B4A05C
+    spire -5.59 0 4.4 0.14 3.22 3 B4A05C
+    spire -8.14 0 -5.8 0.14 4.02 3 B4A05C
+    spire -5.61 0 9.92 0.14 3.17 3 B4A05C
+    spire -6.24 0 7.98 0.14 3.22 3 B4A05C
+    spire -6.49 0 0.97 0.14 4.02 3 B4A05C
+    spire -5.06 0 13.36 0.14 2.98 3 B4A05C
+    spire -3.99 0 1.36 0.14 4.07 3 B4A05C
+    spire -7.01 0 -0.16 0.14 3.23 3 B4A05C
+    spire -8.11 0 9.5 0.14 4.14 3 B4A05C
+    spire -7.92 0 -10.68 0.14 3.64 3 B4A05C
+    spire -4.36 0 -0.75 0.14 3.91 3 B4A05C
+    spire -6.08 0 11.35 0.14 4.2 3 B4A05C
+    spire -7.27 0 -9.39 0.14 4 3 B4A05C
+    spire -4.83 0 -9.51 0.14 3.44 3 B4A05C
+    spire -5.02 0 -0.07 0.14 3.39 3 B4A05C
+    spire -6.17 0 -2.08 0.14 4.8 3 B4A05C
+    spire -5.12 0 -8.95 0.14 3.52 3 B4A05C
+    spire -5.27 0 -13.42 0.14 2.89 3 B4A05C
+    spire -4.82 0 13.97 0.14 4.42 3 B4A05C
+    spire -8.03 0 -0.44 0.14 4.31 3 B4A05C
+    spire -7.78 0 -8.03 0.14 3.63 3 B4A05C
+    spire -7.87 0 -11.35 0.14 4.12 3 B4A05C
+    spire -6.79 0 7.8 0.14 3.91 3 B4A05C
+    spire -3.94 0 -6.04 0.14 3.48 3 B4A05C
+    spire -7.24 0 -12.52 0.14 3.38 3 B4A05C
+    spire -6.72 0 -0.18 0.14 3.47 3 B4A05C
+    spire -3.58 0 10.44 0.14 3.49 3 B4A05C
+    spire -7.48 0 -0.22 0.14 3.04 3 B4A05C
+    spire -7.54 0 5.97 0.14 3.06 3 B4A05C
+    spire -3.64 0 -11.55 0.14 4.79 3 B4A05C
+    spire -6.51 0 1.52 0.14 3.61 3 B4A05C
+    spire -5.63 0 -2.84 0.14 3.02 3 B4A05C
+    spire -8.27 0 9.01 0.14 3.75 3 B4A05C
+    spire -4.67 0 -12.32 0.14 3.8 3 B4A05C
+    spire -5.78 0 -3.47 0.14 3.09 3 B4A05C
+    spire -5.13 0 5.3 0.14 4.55 3 B4A05C
+    spire -8.08 0 -12.89 0.14 4.07 3 B4A05C
+    spire -5.37 0 -9.13 0.14 4.13 3 B4A05C
+    spire -4.15 0 -2.2 0.14 3 3 B4A05C
+    spire -3.85 0 -13.62 0.14 4.54 3 B4A05C
+    spire -7.81 0 -5.34 0.14 4.22 3 B4A05C
+    spire -4.19 0 -8.83 0.14 2.87 3 B4A05C
+    spire -8.4 0 1.86 0.14 3.96 3 B4A05C
+    spire -3.93 0 -0.06 0.14 3.84 3 B4A05C
+    spire -4.38 0 7.67 0.14 3.64 3 B4A05C
+    spire -5.02 0 -2.67 0.14 2.93 3 B4A05C
+    spire -5.1 0 2.63 0.14 4.79 3 B4A05C
+    spire -5.2 0 -9.65 0.14 4.34 3 B4A05C
+    spire -5.76 0 -11.68 0.14 3.74 3 B4A05C
+    spire -4.02 0 3.55 0.14 3.65 3 B4A05C
+    spire -8.45 0 4.74 0.14 4.77 3 B4A05C
+    spire -4.21 0 -7.89 0.14 3.04 3 B4A05C
+    spire -6.14 0 -6.29 0.14 3.94 3 B4A05C
+    spire -6.25 0 6.84 0.14 4.65 3 B4A05C
+    spire -6.67 0 6.92 0.14 4.19 3 B4A05C
+    spire -7.78 0 7.26 0.14 3.39 3 B4A05C
+    spire -5.71 0 -0.05 0.14 4.14 3 B4A05C
+    spire -4.05 0 11.58 0.14 2.91 3 B4A05C
+    spire -8.34 0 -12.3 0.14 4.57 3 B4A05C
+    spire -5.07 0 3.31 0.14 3.58 3 B4A05C
+    spire -6.94 0 2.8 0.14 4.72 3 B4A05C
+    spire -4.33 0 3.05 0.14 3.43 3 B4A05C
+    spire -3.76 0 6.38 0.14 3.74 3 B4A05C
+    spire -7.67 0 13.06 0.14 3.03 3 B4A05C
+    spire -3.73 0 -9.41 0.14 4.4 3 B4A05C
+    spire -6.12 0 7.79 0.14 3.71 3 B4A05C
+    spire -7.14 0 7.13 0.14 3.47 3 B4A05C
+    spire -7.1 0 3.41 0.14 4.1 3 B4A05C
+    spire 6.21 0 10.6 0.14 2.5 3 A8A050
+    spire 5.9 0 7.09 0.14 1.71 3 A8A050
+    spire 6.33 0 10.51 0.14 2.61 3 A8A050
+    spire 3.98 0 9.32 0.14 1.95 3 A8A050
+    spire 6.09 0 8.41 0.14 2.04 3 A8A050
+    spire 5.75 0 8.93 0.14 1.83 3 A8A050
+    spire 3.63 0 12.52 0.14 2.38 3 A8A050
+    spire 6.13 0 8.73 0.14 1.69 3 A8A050
+    spire 6.56 0 12.96 0.14 1.7 3 A8A050
+    spire 6.9 0 11.78 0.14 2.14 3 A8A050
+    spire 6.11 0 10 0.14 2.13 3 A8A050
+    spire 5.16 0 9.91 0.14 1.96 3 A8A050
+    spire 6.15 0 11.33 0.14 2.62 3 A8A050
+    spire 4.24 0 7.35 0.14 1.98 3 A8A050
+    spire 5.83 0 12.56 0.14 2.19 3 A8A050
+    spire 3.04 0 9.31 0.14 2.13 3 A8A050
+
+shape KZR_WATCHTOWER
+    home place:KAZIRANGA | 0.004 14 32 1 1
+    # A watch tower of timber and thatch over the grass.
+    tube -2.4 0 -2.4 -1.8 7 -1.8 0.16 5 6A4A2E
+    tube -2.4 0 2.4 -1.8 7 1.8 0.16 5 6A4A2E
+    tube 2.4 0 -2.4 1.8 7 -1.8 0.16 5 6A4A2E
+    tube 2.4 0 2.4 1.8 7 1.8 0.16 5 6A4A2E
+    box 0 7.1 0 2.4 0.12 2.4 8A6A44
+    railing 2.38 7.2 -2.4 0 1 4.8 1 6A4A2E
+    cyl -2 7.2 -2 0.1 0.1 2.6 4 6A4A2E
+    cyl -2 7.2 2 0.1 0.1 2.6 4 6A4A2E
+    cyl 2 7.2 -2 0.1 0.1 2.6 4 6A4A2E
+    cyl 2 7.2 2 0.1 0.1 2.6 4 6A4A2E
+    hip 0 9.8 0 2.2 2.2 1.6 0.6 A8904A
+    tube 3.6 0 3 2.3 7 1.6 0.1 4 6A4A2E
+    person 1.6 7.2 -0.8 0 watch man top shirt 4A5A32 skin A87048 carry camera
+
+shape KZR_BEEL
+    # A beel, the shallow lake of the floodplain: wild buffalo, storks and pelicans.
+    cyl 0 -0.3 0 15.2 15.1 0.34 14 6E9040
+    cyl 0 0 0 14 14 0.07 14 7A98A0 water
+    animal buffalo -3 -0.5 -6 50 stand coat 2E2826
+    animal buffalo 2 -0.55 -2 100 drink coat 2E2826
+    animal pelican -2 0.05 5 60 swim scale 1.4
+    animal pelican 1 0.05 8 80 swim scale 1.4
+    animal stork 9 0 3 20 stand scale 1.6
+    animal stork 8 0 6 -30 graze scale 1.6
+    spire -12.86 0 -3.19 0.14 2.63 3 B4A05C
+    spire -13.41 0 0.46 0.14 2.99 3 B4A05C
+    spire -11.67 0 -3.94 0.14 3.43 3 B4A05C
+    spire -14.19 0 -6.32 0.14 2.69 3 B4A05C
+    spire -11.78 0 -4.62 0.14 3.56 3 B4A05C
+    spire -13.56 0 6.15 0.14 4.06 3 B4A05C
+    spire -14.01 0 9.3 0.14 3.41 3 B4A05C
+    spire -11.53 0 -2.82 0.14 3.35 3 B4A05C
+    spire -14.67 0 -4.05 0.14 2.57 3 B4A05C
+    spire -13.88 0 2.36 0.14 2.69 3 B4A05C
+    spire -14.18 0 8.16 0.14 3.54 3 B4A05C
+    spire -12.65 0 -6.3 0.14 4.19 3 B4A05C
+    spire -13.88 0 -8.86 0.14 3.32 3 B4A05C
+    spire -12.63 0 2.39 0.14 2.76 3 B4A05C
+    spire -11.63 0 -3.55 0.14 4.31 3 B4A05C
+    spire -13.49 0 -10.39 0.14 2.58 3 B4A05C
+    spire -13.52 0 4.52 0.14 3.4 3 B4A05C
+    spire -11.62 0 8.69 0.14 4.07 3 B4A05C
+    spire -12.44 0 9.29 0.14 3.79 3 B4A05C
+    spire -14.64 0 -3.99 0.14 2.94 3 B4A05C
+    spire -14.64 0 9.26 0.14 3.43 3 B4A05C
+    spire -14.27 0 7.69 0.14 3.19 3 B4A05C
+    spire -14.06 0 4.86 0.14 2.83 3 B4A05C
+    spire -11.23 0 9.71 0.14 2.63 3 B4A05C
+    spire -12.79 0 -10.39 0.14 4.17 3 B4A05C
+    spire -13.97 0 0.29 0.14 3.85 3 B4A05C
+    spire -11.95 0 -0.36 0.14 2.7 3 B4A05C
+    spire -13.73 0 -10.87 0.14 2.88 3 B4A05C
+    spire -12.01 0 1.98 0.14 3.31 3 B4A05C
+    spire -12.39 0 -0.64 0.14 3.19 3 B4A05C
+    spire -13.44 0 -2.75 0.14 3.2 3 B4A05C
+    spire -13.23 0 6.77 0.14 4.17 3 B4A05C
+    spire -11.43 0 -0.71 0.14 4.16 3 B4A05C
+    spire -11.8 0 -7.55 0.14 4.02 3 B4A05C
+    spire -14.69 0 2.61 0.14 3.19 3 B4A05C
+    spire -12 0 6.12 0.14 4.24 3 B4A05C
+    spire -11.3 0 -2.53 0.14 2.56 3 B4A05C
+    spire -14.7 0 10.39 0.14 3.1 3 B4A05C
+    spire -14.06 0 -8.46 0.14 3.18 3 B4A05C
+    spire -13.67 0 5.19 0.14 2.84 3 B4A05C
+
+shape KZR_TALL_GRASS
+    home place:KAZIRANGA, CHITWAN, MANAS | 0.09 6 40 0.8 1.3
+    # A stand of elephant grass, higher than a car, with feathery heads.
+    spire -0.21 0 3.11 0.14 3.31 3 B4A860
+    spire -1.54 0 -0.65 0.14 2.96 3 B4A860
+    spire -2.09 0 0.57 0.14 3.05 3 B4A860
+    spire 1.34 0 -1.91 0.14 2.72 3 B4A860
+    spire -0.19 0 -0.14 0.14 2.8 3 B4A860
+    spire 0.06 0 1.05 0.14 3.94 3 B4A860
+    spire 1.87 0 0.48 0.14 4.02 3 B4A860
+    spire -1.68 0 2.04 0.14 4.27 3 B4A860
+    spire -0.3 0 -1.91 0.14 2.95 3 B4A860
+    spire -1.15 0 -0.88 0.14 3.27 3 B4A860
+    spire -1.49 0 2.66 0.14 4.28 3 B4A860
+    spire -1.56 0 1.12 0.14 3.32 3 B4A860
+    spire 0.03 0 0.09 0.14 3.32 3 B4A860
+    spire 1.27 0 3.55 0.14 3.04 3 B4A860
+    spire -0.62 0 -3.68 0.14 3.26 3 B4A860
+    spire -0.98 0 -2.55 0.14 4.04 3 B4A860
+    spire 0.1 0 -2.16 0.14 2.84 3 B4A860
+    spire 0.44 0 2.63 0.14 4.12 3 B4A860
+    spire 1.02 0 2.09 0.14 2.84 3 B4A860
+    spire -1.6 0 1.36 0.14 3.65 3 B4A860
+    spire -1.35 0 -1.54 0.14 2.54 3 B4A860
+    spire 0.85 0 0.16 0.14 4.03 3 B4A860
+    spire 1.83 0 0.15 0.14 3.15 3 B4A860
+    spire -0.96 0 1.11 0.14 4.22 3 B4A860
+    spire -1.8 0 -0.72 0.14 3.89 3 B4A860
+    spire -1.61 0 1.32 0.14 2.97 3 B4A860
+    spire 0.28 0 3.89 0.14 2.59 3 B4A860
+    spire 0.89 0 0.6 0.14 4.06 3 B4A860
+    spire -0.63 0 3.46 0.14 4.26 3 B4A860
+    spire -1.89 0 -1.15 0.14 2.96 3 B4A860
+    spire 1.45 0 3.3 0.14 3.92 3 B4A860
+    spire 1.62 0 0.61 0.14 4.14 3 B4A860
+    spire -0.92 0 -3.14 0.14 3.84 3 B4A860
+    spire -0.24 0 -3.79 0.14 3.97 3 B4A860
+    spire -1.61 0 -2.05 0.14 2.68 3 B4A860
+    spire 0.52 0 -2.66 0.14 3.08 3 B4A860
+    spire 0.24 0 3.64 0.14 2.56 3 B4A860
+    spire 1.88 0 1.91 0.14 2.99 3 B4A860
+    spire 1.48 0 1.09 0.14 3.36 3 B4A860
+    spire -1.15 0 -0.45 0.14 3.15 3 B4A860
+    spire -1.79 0 -2.57 0.14 3.01 3 B4A860
+    spire -0.15 0 0.69 0.14 3.89 3 B4A860
+    spire -1.72 0 -3.03 0.14 4.11 3 B4A860
+    spire 0.18 0 -2.18 0.14 2.93 3 B4A860
+    blob 0.68 3.42 -0.83 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob 1.79 3.02 1.08 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob 0.78 3.54 0.82 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob -1.86 3.87 -3.58 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob -0.55 3.36 2.71 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob 0.86 3.76 0.52 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob 1.94 3.29 -0.8 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob 0.24 3.29 -2.83 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob 0.72 3.32 2.96 0.22 0.5 0.22 E8E0C0 0.3 plain
+    blob 0.65 3.01 -3.13 0.22 0.5 0.22 E8E0C0 0.3 plain
+
+shape CBT_RAMGANGA
+    # The Ramganga over white boulders, gharials and an elephant family crossing.
+    box 0 -0.12 0 12 0.16 36 D8D2C0
+    box 0 0.02 0 6 0.05 36 3A9A8A water
+    blob -6.81 0 -33 1.3 0.8 1.6 E4E0D4 0.45
+    blob 7.4 0 -28 1.3 0.8 1.6 E4E0D4 0.45
+    blob -7.51 0 -23 1.3 0.8 1.6 E4E0D4 0.45
+    blob 10.86 0 -18 1.3 0.8 1.6 E4E0D4 0.45
+    blob 9.35 0 -13 1.3 0.8 1.6 E4E0D4 0.45
+    blob -6.65 0 -8 1.3 0.8 1.6 E4E0D4 0.45
+    blob 10.63 0 -3 1.3 0.8 1.6 E4E0D4 0.45
+    blob 9.33 0 2 1.3 0.8 1.6 E4E0D4 0.45
+    blob -9.3 0 7 1.3 0.8 1.6 E4E0D4 0.45
+    blob 7.05 0 12 1.3 0.8 1.6 E4E0D4 0.45
+    blob -8.45 0 17 1.3 0.8 1.6 E4E0D4 0.45
+    blob -7.79 0 22 1.3 0.8 1.6 E4E0D4 0.45
+    blob 8.06 0 27 1.3 0.8 1.6 E4E0D4 0.45
+    blob -7.04 0 32 1.3 0.8 1.6 E4E0D4 0.45
+    animal elephant 1.82 0 -6.75 -73 walk scale 0.97
+    animal elephant -1.66 0 -2.25 -68 walk scale 1.05
+    animal elephant -1.41 0 2.25 -98 walk scale 0.96
+    animal elephant 0.05 0 6.75 -87 walk scale 0.55
+    animal gharial 8 0.06 18 30 lie scale 1.3
+    cyl -15.42 0 -33 0.55 0.35 15.46 5 7A6A50
+    blob -15.42 15.46 -33 3.91 2.15 3.91 4A7A28 0.35 leafy
+    cyl -16.3 0 -25 0.59 0.38 13.72 5 7A6A50
+    blob -16.3 13.72 -25 4.18 2.3 4.18 4A7A28 0.35 leafy
+    cyl -16.75 0 -17 0.64 0.41 13.21 5 7A6A50
+    blob -16.75 13.21 -17 4.57 2.51 4.57 3E6E26 0.35 leafy
+    cyl -15.54 0 -9 0.59 0.38 13.82 5 7A6A50
+    blob -15.54 13.82 -9 4.22 2.32 4.22 3E6E26 0.35 leafy
+    cyl -19.85 0 -1 0.53 0.34 14 5 7A6A50
+    blob -19.85 14 -1 3.78 2.08 3.78 3E6E26 0.35 leafy
+    cyl -15.15 0 7 0.68 0.44 14.38 5 7A6A50
+    blob -15.15 14.38 7 4.89 2.69 4.89 4A7A28 0.35 leafy
+    cyl -15.69 0 15 0.61 0.39 13.43 5 7A6A50
+    blob -15.69 13.43 15 4.33 2.38 4.33 3E6E26 0.35 leafy
+    cyl -18.65 0 23 0.54 0.34 17.27 5 7A6A50
+    blob -18.65 17.27 23 3.82 2.1 3.82 4A7A28 0.35 leafy
+    cyl -16.14 0 31 0.5 0.32 12.95 5 7A6A50
+    blob -16.14 12.95 31 3.6 1.98 3.6 3E6E26 0.35 leafy
+
+shape CBT_FOREST_BUNGALOW
+    home place:CORBETT | 0.003 16 30 1 1
+    # The old forest rest house with a deep veranda, as at Dhikala.
+    box -3 0.5 0 4.4 0.6 7 8A8478
+    box -4 2.7 0 3 1.6 6 E8DCC0
+    hip -3 4.3 0 4.4 7 2.4 0.4 9A4A32
+    cyl 0.9 1.1 -6 0.16 0.16 3.2 6 F0ECE0
+    cyl 0.9 1.1 -3 0.16 0.16 3.2 6 F0ECE0
+    cyl 0.9 1.1 0 0.16 0.16 3.2 6 F0ECE0
+    cyl 0.9 1.1 3 0.16 0.16 3.2 6 F0ECE0
+    cyl 0.9 1.1 6 0.16 0.16 3.2 6 F0ECE0
+    casements -0.97 1.8 -5.6 0 1 11.2 2 4 1 1 1.4 3A5A3A
+    railing 1.3 1.1 -6.8 0 1 5 0.9 5A3A24
+
+shape CBT_SAL_STAND
+    home place:CORBETT | 0.035 9 30 0.9 1.2
+    # Tall straight sal trunks close together, chital grazing below.
+    cyl -0.8 0 -6 0.42 0.27 13.31 5 6E5A44
+    blob -0.8 13.31 -6 2.99 1.64 2.99 4A7A28 0.35 leafy
+    cyl -1.23 0 -2.5 0.44 0.28 16.81 5 6E5A44
+    blob -1.23 16.81 -2.5 3.12 1.72 3.12 5A8A2C 0.35 leafy
+    cyl -0.92 0 1 0.38 0.25 16.34 5 6E5A44
+    blob -0.92 16.34 1 2.74 1.51 2.74 5A8A2C 0.35 leafy
+    cyl 0.08 0 5 0.48 0.31 17.25 5 6E5A44
+    blob 0.08 17.25 5 3.42 1.88 3.42 5A8A2C 0.35 leafy
+    animal sika 4 0 -1 40 graze coat A8683A
+    animal sika 3.5 0 3 -60 stand coat B07040
+
+shape YALA_AKASA_ROCK
+    # Elephant Rock: an outcrop in the shape of a standing elephant seen across the tank, an old dagoba on its back.
+    blob -3 6 2 9 11 17 8E867C 0.12
+    blob -2 3 13 8 9 6 888076 0.18
+    blob -2 2 -6 7 7 5 888076 0.18
+    blob -1 10 -16 6 8 7 968E84 0.12
+    blob 0 7 -23 3.4 7 3.6 928A80 0.18
+    blob 1 2 -25 2.6 5 2.8 8E867C 0.25
+    blob 2 0.5 -28 2.4 2 3 8A8278 0.3
+    blob 2 9 -13 2.5 6 4.5 A09890 0.15
+    cyl -3 16.4 3 2.6 2.5 0.8 12 A86A48
+    dome -3 17.2 3 2.1 2.2 B87A54
+    spire -3 19.2 3 0.4 1.8 6 9A6A40
+    cyl 14 -0.3 0 10.2 10.1 0.34 14 A89058
+    cyl 14 0 0 9 9 0.07 14 4A7A80 water
+    blob 5.22 1 -30 2.6 2 3 5A7A2E 0.35 leafy
+    blob 5.23 1 -12 2.6 2 3 5A7A2E 0.35 leafy
+    blob 5.28 1 8 2.6 2 3 5A7A2E 0.35 leafy
+    blob 4.43 1 22 2.6 2 3 5A7A2E 0.35 leafy
+
+shape YALA_ROCK_TEMPLE
+    # The old rock temple of the Sithulpawwa kind: a white dagoba on a bare granite outcrop.
+    blob 0 0.5 0 13 6 15 8A8076 0.2
+    cyl 0 5.8 0 6.6 6.4 1.4 14 D8D0C0
+    dome 0 7.2 0 5.4 5.6 ECE8DC
+    box 0 13.4 0 1.3 0.8 1.3 D8D0C0
+    spire 0 14.2 0 1 4.4 8 C8A860
+    blob 9 2 9 3 2.4 3 4E702A 0.35 leafy
+
+shape YALA_WATER_TANK
+    # An old water tank with lotus: elephants bathing, painted storks and a peacock.
+    cyl 0 -0.3 0 12.2 12.1 0.34 14 B0905C
+    cyl 0 0 0 11 11 0.07 14 6A8078 water
+    animal elephant -2 -0.8 -3 50 drink
+    animal elephant 1 -0.9 2 110 stand scale 0.9
+    animal elephant 4 -0.4 4 140 stand scale 0.5
+    animal stork 9 0 -6 30 stand scale 1.5
+    animal peacock 10 0 7 10 stand scale 1.6
+    animal crocodile 10 0.05 2 170 lie scale 1.3
+    cyl 4.56 0.08 3.34 0.5 0.5 0.02 7 4A8A3A
+    cyl 6.64 0.08 -5.96 0.5 0.5 0.02 7 4A8A3A
+    cyl 5.93 0.08 -7.93 0.5 0.5 0.02 7 4A8A3A
+    cyl 4.25 0.08 1.37 0.5 0.5 0.02 7 4A8A3A
+    cyl -0.03 0.08 7.4 0.5 0.5 0.02 7 4A8A3A
+    cyl 1.15 0.08 -1.31 0.5 0.5 0.02 7 4A8A3A
+    cyl 4.54 0.08 5.96 0.5 0.5 0.02 7 4A8A3A
+    cyl 1.72 0.08 -1.93 0.5 0.5 0.02 7 4A8A3A
+    cyl -0.76 0.08 -0.67 0.5 0.5 0.02 7 4A8A3A
+    cyl 3.57 0.08 -3.31 0.5 0.5 0.02 7 4A8A3A
+    cyl -1.75 0.08 0.89 0.5 0.5 0.02 7 4A8A3A
+    cyl -1.85 0.08 -2.85 0.5 0.5 0.02 7 4A8A3A
+    cyl 4.59 0.08 5.59 0.5 0.5 0.02 7 4A8A3A
+    cyl -0.01 0.08 -0.9 0.5 0.5 0.02 7 4A8A3A
+    blob -4.42 0.25 -3.14 0.16 0.16 0.16 F0A8C0 0.2 plain
+    blob -4.97 0.25 1.21 0.16 0.16 0.16 F0A8C0 0.2 plain
+    blob 1.14 0.25 -6.59 0.16 0.16 0.16 F0A8C0 0.2 plain
+    blob 5.88 0.25 -2.82 0.16 0.16 0.16 F0A8C0 0.2 plain
+    blob 4.81 0.25 5.41 0.16 0.16 0.16 F0A8C0 0.2 plain
+    blob 6.42 0.25 -4.73 0.16 0.16 0.16 F0A8C0 0.2 plain
+    blob -1.03 0.25 6.57 0.16 0.16 0.16 F0A8C0 0.2 plain
+    blob -6.85 0.25 -7.24 0.16 0.16 0.16 F0A8C0 0.2 plain
+
+shape YALA_LEOPARD_BOULDERS
+    home place:YALA | 0.005 10 26 1 1.3
+    # Warm granite boulders with a leopard stretched out on the top one.
+    blob 0 0.8 0 3 2.6 4 94897C 0.2
+    blob -0.5 0.2 -4 2 1.6 2.2 8A8074 0.3
+    animal leopard 0.2 3.35 0 10 lie scale 1.3
+    blob -1 1 4.5 2 1.6 2 5A7A2E 0.35 leafy
+
+shape MNS_RIVER
+    # The Manas river, clear and fast out of the Bhutan hills, over shingle banks.
+    box 0 -0.12 0 15 0.16 40 C4BEB0
+    box -3 0.02 0 7 0.05 40 38A8A0 water
+    box 8 0.02 -6 2.5 0.05 30 50B4AC water
+    blob 3.56 0 -38 1.2 0.7 1.4 D4D0C6 0.45
+    blob 12.09 0 -34 1.53 0.7 1.4 D4D0C6 0.45
+    blob 2.92 0 -30 1.8 0.7 1.4 D4D0C6 0.45
+    blob 2.42 0 -26 1.22 0.7 1.4 D4D0C6 0.45
+    blob 6.45 0 -22 1.07 0.7 1.4 D4D0C6 0.45
+    blob -1.41 0 -18 1.31 0.7 1.4 D4D0C6 0.45
+    blob -1.57 0 -14 1.74 0.7 1.4 D4D0C6 0.45
+    blob 6.24 0 -10 1.23 0.7 1.4 D4D0C6 0.45
+    blob -7.62 0 -6 1.05 0.7 1.4 D4D0C6 0.45
+    blob -0.38 0 -2 1.27 0.7 1.4 D4D0C6 0.45
+    blob 3.78 0 2 1.66 0.7 1.4 D4D0C6 0.45
+    blob 13.15 0 6 1.18 0.7 1.4 D4D0C6 0.45
+    blob 0.56 0 10 1.35 0.7 1.4 D4D0C6 0.45
+    blob 13.91 0 14 1.01 0.7 1.4 D4D0C6 0.45
+    blob 2.72 0 18 1.58 0.7 1.4 D4D0C6 0.45
+    blob -5.9 0 22 0.98 0.7 1.4 D4D0C6 0.45
+    blob 13.48 0 26 1.59 0.7 1.4 D4D0C6 0.45
+    blob 2.3 0 30 0.73 0.7 1.4 D4D0C6 0.45
+    blob 11.47 0 34 1.43 0.7 1.4 D4D0C6 0.45
+    blob 9.69 0 38 1.79 0.7 1.4 D4D0C6 0.45
+    animal buffalo 4 0 -5 60 walk scale 1.15 coat 2E2826
+    animal buffalo 4.5 0 0 80 stand scale 1.1 coat 2E2826
+    hull -3 0.05 14 0.5 2.6 -3 0.6 14 0.8 3 E8A030
+    person -3 0.3 13 90 sit man helmet D83A2A top jacket 2A5AA8 skin C89068 carry stick
+
+shape MNS_GOLDEN_LANGURS
+    home place:MANAS | 0.012 9 20 1 1.2
+    # The golden langurs of Manas on a fallen limb and below it.
+    cyl -1 0 0 0.63 0.4 7 5 6A5038
+    blob -1 7 0 4.5 2.48 4.5 3E7228 0.35 leafy
+    tube -1 3.4 0 3 3.6 3.5 0.25 5 6A5038
+    animal goldenmonkey 1.6 3.75 2.2 0 sit scale 1.7 coat E8C070
+    animal goldenmonkey 2.7 3.85 3.2 -30 sit scale 1.3 coat F0D088
+    animal goldenmonkey 2.5 0 -1.5 30 sit scale 1.6 coat E0B060
+
+shape MNS_PYGMY_HOGS
+    home place:MANAS | 0.006 9 15 1 1
+    # The tiny pygmy hogs trotting at the grass edge.
+    animal boar 0 0 -2 4 walk scale 0.5 coat 3A2E28
+    animal boar 0 0 0 20 walk scale 0.42 coat 3A2E28
+    animal boar 0 0 1.6 32.8 walk scale 0.45 coat 3A2E28
+    animal boar 0 0 3 44 walk scale 0.28 coat 3A2E28
+    spire -1.72 0 -0.63 0.14 1.56 3 A8984A
+    spire -2.92 0 0.09 0.14 1.9 3 A8984A
+    spire -3.12 0 -2.54 0.14 2.03 3 A8984A
+    spire -2.29 0 -1.17 0.14 2.39 3 A8984A
+    spire -2.23 0 -3.66 0.14 1.81 3 A8984A
+    spire -1.92 0 -1.55 0.14 2.09 3 A8984A
+    spire -3.49 0 -1.56 0.14 2.24 3 A8984A
+    spire -2.33 0 1.34 0.14 1.6 3 A8984A
+    spire -2.5 0 0.43 0.14 1.67 3 A8984A
+    spire -2.21 0 0.25 0.14 2.4 3 A8984A
+    spire -2.35 0 -0.71 0.14 1.52 3 A8984A
+    spire -3.19 0 2.08 0.14 1.51 3 A8984A
+    spire -3.3 0 -2.64 0.14 1.92 3 A8984A
+    spire -1.85 0 0.9 0.14 2.21 3 A8984A
+    spire -3.38 0 -3.9 0.14 2.17 3 A8984A
+    spire -2.85 0 1.72 0.14 1.75 3 A8984A
+    spire -3.16 0 -1.87 0.14 1.5 3 A8984A
+    spire -1.69 0 0.66 0.14 1.75 3 A8984A
+    spire -2.6 0 -0.91 0.14 1.45 3 A8984A
+    spire -1.72 0 0.66 0.14 2.36 3 A8984A
+    spire -2.62 0 0.96 0.14 1.65 3 A8984A
+    spire -3.41 0 3.45 0.14 2.25 3 A8984A
+    spire -2.87 0 3.19 0.14 2.22 3 A8984A
+    spire -2.89 0 0.82 0.14 2.36 3 A8984A
+    spire -2.51 0 3.6 0.14 1.64 3 A8984A
+    spire -2.72 0 1.75 0.14 1.62 3 A8984A
+    spire -2.88 0 3 0.14 1.88 3 A8984A
+    spire -1.91 0 -2.05 0.14 1.57 3 A8984A
+    spire -2.78 0 -2.51 0.14 2.37 3 A8984A
+    spire -2.92 0 0.49 0.14 1.51 3 A8984A
+
+shape MNS_FOOTHILLS
+    # The forested foothills of Bhutan rising straight from the river, a whitewashed watch house on a spur.
+    tbox -20 -3 -20 34 60 -26 52 -26 3 12 2E5A38
+    tbox -16 -3 45 28 48 -22 38 50 4 10 386240
+    blob 6.41 6.63 -70 8 6 9 346428 0.35 leafy
+    blob 7.82 13.53 -56 8 6 9 346428 0.35 leafy
+    blob 9.91 6.21 -42 8 6 9 285624 0.35 leafy
+    blob 4.65 7.6 -28 8 6 9 346428 0.35 leafy
+    blob 2.85 2.42 -14 8 6 9 285624 0.35 leafy
+    blob 4.1 3.87 0 8 6 9 285624 0.35 leafy
+    blob 1.11 5.24 14 8 6 9 285624 0.35 leafy
+    blob 6.66 7.6 28 8 6 9 285624 0.35 leafy
+    blob 1.91 6.24 42 8 6 9 346428 0.35 leafy
+    blob 4.52 13.5 56 8 6 9 285624 0.35 leafy
+    blob 3.57 7.71 70 8 6 9 285624 0.35 leafy
+    box 2 20 -30 4 3 6 F0ECE0
+    box 2 22.2 -30 4.05 0.5 6.05 8A2A22
+    hip 2 23 -30 4.6 6.6 2 0.8 9A3A2A
+
+shape HGL_PRINCESS_OF_HOPE
+    # The Princess of Hope: the wind has carved a standing figure with head and gown out of the rock.
+    tbox 0 -3 0 15 22 0 9 0 9 13 B89068
+    tbox 0 9 0 5.5 6.5 0.5 22 0 2.6 3 C8A078
+    tbox 0.5 22 0 2.6 3 0.5 30 0.6 1.8 2.4 BC946C
+    blob 0.6 33.2 0.8 2.6 3.4 2.6 CCA87E 0.2
+    blob 0.4 36.4 1.2 2.2 1.4 2.4 A88260 0.25
+    blob 0.4 27 -1.4 2 4.5 2 B48C66 0.3
+    tbox -4 -3 -26 9 12 -5 17 -27 2 4 B08660
+    tbox -3 -3 24 8 9 -4 22 25 1.5 2.5 C09870
+    tbox -6 -3 38 7 7 -6 11 38 3 3 A88058
+
+shape HGL_SPHINX
+    # The sphinx of Balochistan: a long lying rock with a head held high, on a fluted ridge.
+    tbox -4 -3 0 16 40 -5 14 0 11 34 B08860
+    tbox 7 -1 -30 3 2.2 5.5 13 -30 0.6 1.2 A47C56
+    tbox 7 -1 -21 3 2.2 5.5 13 -21 0.6 1.2 A47C56
+    tbox 7 -1 -12 3 2.2 5.5 13 -12 0.6 1.2 A47C56
+    tbox 7 -1 -3 3 2.2 5.5 13 -3 0.6 1.2 A47C56
+    tbox 7 -1 6 3 2.2 5.5 13 6 0.6 1.2 A47C56
+    tbox 7 -1 15 3 2.2 5.5 13 15 0.6 1.2 A47C56
+    tbox 7 -1 24 3 2.2 5.5 13 24 0.6 1.2 A47C56
+    tbox -4 14 -4 8 18 -4 21 -4 6 14 C49C70
+    tbox -2 14 17 5 6 -2 30 19 3.6 4 C8A074
+    box -2 33 20 3.8 3.2 3.6 CCA478
+    tbox -2 24 17 5.2 1.2 -2 37 19 4.2 1.2 B89068
+    tbox 3 14 25 2.5 9 3 18 25 2 8 C49C70
+
+shape HGL_MUD_VOLCANO
+    # Chandragup: a bare, almost perfect cone of dried grey mud, its crater bubbling.
+    cyl 0 -3 0 48 9 39 18 B0A696
+    cyl 0 36 0 9 8 1.6 18 968E82
+    cyl 0 37.4 0 7 7 0.4 14 6A625A water
+    blob 1.5 37.8 -2 1.6 0.9 1.6 7A7268
+    blob -2 37.8 2.5 1.1 0.7 1.1 7A7268
+    cyl 30 -2 42 14 3 10 12 BAB0A0
+    cyl 30 8 42 3 2.6 0.5 10 6A625A
+
+shape HGL_HOODOOS
+    home place:HINGOL | 0.02 10 50 0.8 1.6
+    # A cluster of wind-carved clay pillars with hard caps.
+    tbox 0 -0.5 -3 2.4 2.4 0 5.58 -3 1.08 1.2 B89068
+    tbox 0 5.58 -3 1.08 1.2 0 7.2 -3 0.72 0.72 A88058
+    blob 0 7.92 -3 1.44 1.08 1.56 C49C74 0.35
+    tbox -1 -0.5 1.5 1.8 1.8 -1 4.03 1.5 0.81 0.9 B89068
+    tbox -1 4.03 1.5 0.81 0.9 -1 5.2 1.5 0.54 0.54 A88058
+    blob -1 5.72 1.5 1.08 0.78 1.17 C49C74 0.35
+    tbox 1 -0.5 5 1.4 1.4 1 2.48 5 0.63 0.7 B89068
+    tbox 1 2.48 5 0.63 0.7 1 3.2 5 0.42 0.42 A88058
+    blob 1 3.52 5 0.84 0.48 0.91 C49C74 0.35
+    blob -1 0 0 3 1.4 7 B08862 0.4
+
+shape HGL_IBEX_LEDGE
+    home place:HINGOL | 0.006 12 28 1 1.2
+    # Sindh ibex with sweeping horns on a rock ledge.
+    tbox -1 -0.5 0 3 6 -1.5 4 0 2.2 4.5 A88260
+    tbox -2.5 4 -1 1.2 2.6 -2.8 6.5 -1 0.8 1.8 B89068
+    animal ibex -0.8 4 1.8 30 stand scale 1.3 coat B0906A 3A2A1E
+    animal ibex -0.5 4 -2.5 -20 stand coat A8865E
+    animal ibex 3.5 0 0 40 graze scale 0.9 coat B0906A
+
+shape AND_INDRI_TREE
+    home place:ANDASIBE | 0.015 9 18 1 1.15
+    # Indris, black and white and tailless, clinging high in a tree and singing.
+    cyl 0 -0.5 0 0.6 0.3 13 6 8A8270
+    tube 0 7 0 3.4 8.4 1.5 0.2 5 8A8270
+    tube 0 5.2 0 3 5.6 -2.5 0.2 5 8A8270
+    blob -0.5 14 0 4.2 2.4 4.2 2E6A34 0.35 leafy
+    blob -2 10 -3 2.6 1.6 2.6 38743C 0.35 leafy
+    animal lemur 2.6 8.25 1.1 0 sit scale 2.2 coat 161414 F0ECE4
+    animal lemur 2.3 5.55 -2 -20 sit scale 2 coat 161414 F0ECE4
+    animal lemur 0.7 7.4 0.3 30 sit scale 1.2 coat 161414 F0ECE4
+
+shape AND_SIFAKAS
+    home place:ANDASIBE | 0.008 9 16 1 1.1
+    # Diademed sifakas, golden and grey with white faces, among the upright stems.
+    cyl 0 -0.3 -1.5 0.18 0.12 7 5 8A8270
+    cyl -0.5 -0.3 1.5 0.18 0.12 7 5 8A8270
+    blob -0.5 7.5 0 2.6 1.6 3 2E6A34 0.35 leafy
+    animal lemur 0.45 3.6 -1.5 0 sit scale 1.8 coat D89830 9A9A9A
+    animal lemur -0.1 2.6 1.5 20 sit scale 1.7 coat D89830 9A9A9A
+
+shape AND_CHAMELEON
+    home place:ANDASIBE | 0.006 7 10 1 1.3
+    # A great green Parson's chameleon on a bare branch at the roadside, drawn large.
+    cyl -0.6 -0.3 0 0.14 0.1 1.8 5 6A5038
+    tube -0.6 1.3 -1.4 0.2 1.6 1.6 0.08 5 7A6048
+    blob 0 1.95 0 0.2 0.34 0.62 4AB040 0.1 plain
+    blob 0.05 2.12 0.66 0.15 0.24 0.26 56BC44 0.1 plain
+    spire 0.02 2.26 0.55 0.1 0.3 4 3A9A38
+    blob 0.2 2.14 0.74 0.06 0.06 0.06 E8C830 plain
+    tube 0 1.8 -0.55 0.05 1.45 -0.95 0.08 5 3A9A38
+    hoop 0.05 1.28 -0.95 0.18 0.05 10 3A9A38
+    tube 0.05 1.75 0.3 0.1 1.48 0.45 0.06 4 3A9A38
+    tube 0.05 1.75 -0.3 0.1 1.38 -0.4 0.06 4 3A9A38
+
+shape AND_TREE_FERNS
+    home place:ANDASIBE | 0.06 7 34 0.8 1.25
+    # A grove of tree ferns in the wet forest.
+    cyl 0 -0.3 -3 0.22 0.16 5.5 5 5A4432
+    fronds 0 5.5 -3 10 2.75 0.35 3E8A32
+    cyl -2 -0.3 0.5 0.22 0.16 7.5 5 5A4432
+    fronds -2 7.5 0.5 10 3.75 0.35 3E8A32
+    cyl 1 -0.3 3.5 0.22 0.16 4 5 5A4432
+    fronds 1 4 3.5 10 2 0.35 3E8A32
+
+shape AND_GREEN_LAKE
+    # A green forest pond like the Lac Vert, arching giant bamboo and a heron.
+    cyl 2 -0.3 0 8.2 8.1 0.34 14 4A5A30
+    cyl 2 0 0 7 7 0.07 14 3A6A44 water
+    tube -7 -0.3 -8 -5 7 -7.4 0.16 4 8AA040
+    tube -5 7 -7.4 -1 10.5 -6.4 0.11 4 8AA040
+    blob -0.6 10.3 -6.4 1.8 0.8 1.2 5A9A34 0.35 leafy
+    tube -7 -0.3 -5 -5 7 -4.4 0.16 4 8AA040
+    tube -5 7 -4.4 -1 10.5 -3.4 0.11 4 8AA040
+    blob -0.6 10.3 -3.4 1.8 0.8 1.2 5A9A34 0.35 leafy
+    tube -7 -0.3 -2 -5 7 -1.4 0.16 4 8AA040
+    tube -5 7 -1.4 -1 10.5 -0.4 0.11 4 8AA040
+    blob -0.6 10.3 -0.4 1.8 0.8 1.2 5A9A34 0.35 leafy
+    tube -7 -0.3 1 -5 7 1.6 0.16 4 8AA040
+    tube -5 7 1.6 -1 10.5 2.6 0.11 4 8AA040
+    blob -0.6 10.3 2.6 1.8 0.8 1.2 5A9A34 0.35 leafy
+    tube -7 -0.3 4 -5 7 4.6 0.16 4 8AA040
+    tube -5 7 4.6 -1 10.5 5.6 0.11 4 8AA040
+    blob -0.6 10.3 5.6 1.8 0.8 1.2 5A9A34 0.35 leafy
+    tube -7 -0.3 7 -5 7 7.6 0.16 4 8AA040
+    tube -5 7 7.6 -1 10.5 8.6 0.11 4 8AA040
+    blob -0.6 10.3 8.6 1.8 0.8 1.2 5A9A34 0.35 leafy
+    animal heron 7 0 3 30 stand scale 1.3 coat 3A3A42
+    cyl 1 0.08 -2 0.7 0.7 0.02 7 4A8A3A
+    cyl 3 0.08 2 0.5 0.5 0.02 7 4A8A3A
+
+shape AND_FOREST_RIDGE
+    # The steep forest ridge across the valley, mist in its hollows.
+    tbox -16 -3 0 30 90 -22 30 -10 6 40 24503A
+    tbox -20 -3 50 24 40 -24 40 55 4 10 2C5A44
+    blob 1.18 8.88 -80 7 6 8 1E4A28 0.35 leafy
+    blob 11.19 15.97 -67 7 6 8 36663A 0.35 leafy
+    blob 10.59 10.64 -54 7 6 8 2A5A32 0.35 leafy
+    blob 5.49 8.25 -41 7 6 8 36663A 0.35 leafy
+    blob 0.98 14.34 -28 7 6 8 1E4A28 0.35 leafy
+    blob 7.49 4.19 -15 7 6 8 2A5A32 0.35 leafy
+    blob 8.3 12.94 -2 7 6 8 1E4A28 0.35 leafy
+    blob 7.21 10.38 11 7 6 8 2A5A32 0.35 leafy
+    blob -1.79 12.24 24 7 6 8 36663A 0.35 leafy
+    blob 0.48 14.06 37 7 6 8 2A5A32 0.35 leafy
+    blob 0.64 14.59 50 7 6 8 1E4A28 0.35 leafy
+    blob 5.87 7.7 63 7 6 8 36663A 0.35 leafy
+    blob 8.62 5.51 76 7 6 8 36663A 0.35 leafy
+    blob 2.36 5.94 89 7 6 8 1E4A28 0.35 leafy
+
+shape ISL_MASSIF
+    # The ruin-like sandstone massif: rounded towers and clefts in ochre and grey-green lichen.
+    tbox -6 -3 -30 17.5 23 -6 7.92 -30 14 20 A88A54
+    tbox -6 7.92 -30 14 20 -6 21.6 -30 12.6 18.8 C07A48
+    tbox -6 21.6 -30 12.6 18.8 -6 23.76 -30 13.16 19.2 8A5236
+    tbox -6 23.76 -30 12.04 18 -6 36 -30 9.8 16 D89A62
+    tbox -10 -3 6 15 14.95 -10 10.12 6 12 13 A88A54
+    tbox -10 10.12 6 12 13 -10 27.6 6 10.8 12.22 B86E40
+    tbox -10 27.6 6 10.8 12.22 -10 30.36 6 11.28 12.48 8A5236
+    tbox -10 30.36 6 10.32 11.7 -10 46 6 8.4 10.4 CC8C58
+    tbox -4 -3 34 18.75 12.65 -4 6.16 34 15 11 A88A54
+    tbox -4 6.16 34 15 11 -4 16.8 34 13.5 10.34 C48450
+    tbox -4 16.8 34 13.5 10.34 -4 18.48 34 14.1 10.56 8A5236
+    tbox -4 18.48 34 12.9 9.9 -4 28 34 10.5 8.8 D8A470
+    blob -4.2 36 -42 5 4.5 5.5 A89A68 0.3
+    blob -10.61 37 -24 5 4.5 5.5 A89A68 0.3
+    blob -3.87 47 2 5 4.5 5.5 A89A68 0.3
+    blob -4.7 46 13 5 4.5 5.5 B87A4C 0.3
+    blob -3.66 29 30 5 4.5 5.5 C8905C 0.3
+    blob -2.76 28 40 5 4.5 5.5 C8905C 0.3
+    blob -13.65 36 -32 5 4.5 5.5 B87A4C 0.3
+    blob 14.4 1 -46 4 3 4 7A8450 0.35 leafy
+    blob 13.53 1 -31 4 3 4 7A8450 0.35 leafy
+    blob 15.18 1 -16 4 3 4 7A8450 0.35 leafy
+    blob 8.2 1 -1 4 3 4 7A8450 0.35 leafy
+    blob 13.63 1 14 4 3 4 7A8450 0.35 leafy
+    blob 11.7 1 29 4 3 4 7A8450 0.35 leafy
+    blob 16 1 44 4 3 4 7A8450 0.35 leafy
+
+shape ISL_WINDOW
+    # The Window of Isalo: a weathered sandstone arch that the evening sun shines through.
+    tbox 0 -2 -5.2 2.6 3 0 7 -5 1.8 2.2 B87248
+    tbox 0 -2 4.6 2.4 2.6 0 7 4.2 1.8 2 B06A42
+    tbox 0 7 -0.4 1.8 6.8 0 11 -0.6 1.4 5.4 C4804E
+    blob 0 11 -2.5 1.6 1.6 3 A8905C 0.4
+    blob 0.2 11 2.8 1.4 1.2 2 CC8C58 0.4
+    blob 0 0 -8 2.6 2 2.6 A86A44 0.45
+    blob 1 0 8 2 1.6 2.4 B87A4C 0.45
+
+shape ISL_QUEEN_ROCK
+    # La Reine de l'Isalo: a seated figure of sandstone on its plinth, seen from the road.
+    tbox 0 -2 0 4 5 0 5 0 2.6 3.4 B06A42
+    tbox 0 5 -0.6 2 2.6 0 8 -0.8 1.6 1.8 C4804E
+    tbox -0.4 8 -1.4 1.4 1.4 -0.4 12.5 -1.4 0.8 0.9 C88A56
+    blob -0.3 13.4 -1.3 1.1 1.3 1.1 CC9460 0.2
+    blob 0.2 8 1.8 1.2 1 1.4 B87248 0.35
+    blob 1 0 5 2.4 1.8 2.6 A86A44 0.45
+
+shape ISL_NATURAL_POOL
+    # The natural pool: green water in a rock bowl with a thin fall, palms and pandans, a bather.
+    blob -5.2 1 -9 3.4 5.77 3.6 B8744A 0.35
+    blob -5.64 1 -4 3.4 3.79 3.6 B8744A 0.35
+    blob -4.57 1 1 3.4 3.6 3.6 B8744A 0.35
+    blob -4.78 1 6 3.4 4.58 3.6 C88A58 0.35
+    blob -5.69 1 10 3.4 5.35 3.6 C88A58 0.35
+    cyl 2 -0.3 0 7 7 0.34 14 D8B080
+    cyl 1.5 0 0 5 5 0.08 14 2A9A78 water
+    quad -2.6 0 0.4 -2.6 0 1.6 -3.4 4.5 1.4 -3.4 4.5 0.6 E8F4F8 glow
+    tube -1 0 -6 0 7 -5.4 0.22 5 8A6A48
+    fronds 0 7 -5.4 9 3.2 0.5 4A8A2E
+    tube -1 0 6.5 0.4 5.5 6 0.2 5 8A6A48
+    fronds 0.4 5.5 6 8 2.6 0.5 3E7A28
+    person 1.5 -0.75 1 0 swim man skin E0B090
+
+shape ISL_PACHYPODIUM
+    home place:ISALO | 0.035 7 28 0.9 1.4
+    # The elephant's foot plants of Isalo: fat silver stems with yellow flowers on a rock.
+    blob 0 0 0 2.2 0.7 2.6 B47048 0.4
+    cyl 0.4 0 -0.8 0.55 0.75 0.6 8 C0BCAC
+    cyl 0.4 0.6 -0.8 0.75 0.3 0.7 8 BAB6A6
+    tube 0.4 1 -0.8 0.95 1.6 -0.55 0.14 5 B4B0A0
+    tube 0.4 1 -0.8 -0.1 1.8 -1.15 0.13 5 B4B0A0
+    spire 0.95 1.6 -0.55 0.17 0.22 5 F4CC20
+    spire -0.1 1.8 -1.15 0.17 0.22 5 F4CC20
+    spire 0.4 1.3 -0.8 0.17 0.22 5 F4CC20
+    cyl -0.3 0 1 0.41 0.56 0.45 8 C0BCAC
+    cyl -0.3 0.45 1 0.56 0.22 0.52 8 BAB6A6
+    tube -0.3 0.75 1 0.11 1.2 1.19 0.11 5 B4B0A0
+    tube -0.3 0.75 1 -0.68 1.35 0.74 0.1 5 B4B0A0
+    spire 0.11 1.2 1.19 0.13 0.17 5 F4CC20
+    spire -0.68 1.35 0.74 0.13 0.17 5 F4CC20
+    spire -0.3 0.98 1 0.13 0.17 5 F4CC20
+
+shape ISL_BISMARCKIA
+    home place:ISALO | 0.03 9 90 0.8 1.3
+    # A Bismarck palm with stiff silver-blue fans, alone or in twos on the savanna.
+    cyl 0 -0.3 0 0.45 0.3 6.5 6 8A7A68
+    fronds 0 6.6 0 14 3.4 0.2 8AAEB0
+    fronds 0 7.1 0 9 2.2 -0.2 9ABCBC
+    blob 0 6.7 0 0.8 0.8 0.8 7A9A9A 0.3 plain
+
+shape ISL_TAPIA
+    home place:ISALO | 0.05 7 45 0.8 1.4
+    # Gnarled little tapia trees with corky trunks.
+    tube 0 -0.2 0 0.3 1.4 0.2 0.2 5 4A3E34
+    tube 0.3 1.4 0.2 -0.3 2.6 -0.6 0.13 4 4A3E34
+    tube 0.3 1.4 0.2 0.7 2.4 1 0.13 4 4A3E34
+    blob -0.3 2.9 -0.7 1.4 0.8 1.4 6A7A40 0.35 leafy
+    blob 0.8 2.7 1.1 1.3 0.75 1.3 5E703A 0.35 leafy
+
+shape ISL_RINGTAILS
+    home place:ISALO | 0.007 9 20 1 1.2
+    # Ring-tailed lemurs sunning on the sandstone.
+    blob 0 0.3 0 2.4 1.8 3.4 B87248 0.35
+    animal lemur 0.5 2.05 -1.2 10 sit scale 1.7
+    animal lemur 0.3 2 1 -30 walk scale 1.6
+    animal lemur 3 0 0.5 20 sit scale 1.6
+    animal lemur 2.6 0 2.6 60 walk scale 0.9
+
+shape BRG_PITON
+    # The Black River Peak: a steep green mountain with a bare basalt point.
+    tbox 0 -3 0 44 80 -4 30 -6 20 36 2E5E2A
+    tbox -4 30 -6 20 36 -6 52 -10 7 12 3A662E
+    tbox -6 52 -10 7 12 -6 66 -12 1.5 3 5A5654
+    tbox 2 26 30 12 18 0 46 34 2 4 4A5A38
+    blob 27.33 17.06 -64 7 6 8 42722E 0.35 leafy
+    blob 31.11 11.12 -51 7 6 8 42722E 0.35 leafy
+    blob 25.37 16.81 -38 7 6 8 42722E 0.35 leafy
+    blob 28.32 7.58 -25 7 6 8 245220 0.35 leafy
+    blob 18.01 14.22 -12 7 6 8 42722E 0.35 leafy
+    blob 21.15 2.69 1 7 6 8 42722E 0.35 leafy
+    blob 26.93 2.76 14 7 6 8 245220 0.35 leafy
+    blob 28.26 2.59 27 7 6 8 346428 0.35 leafy
+    blob 19.78 16.63 40 7 6 8 42722E 0.35 leafy
+    blob 32.45 8.68 53 7 6 8 42722E 0.35 leafy
+    blob 23.09 13.96 66 7 6 8 245220 0.35 leafy
+
+shape BRG_WATERFALL
+    # A tall white fall over a black basalt wall into a green pool.
+    blob -9 6 -20 5 12 6 55504A 0.35
+    blob -9 26 -17 5 10 6 4A4642 0.35
+    blob -9 37 -10 5 7 6 5E5850 0.35
+    blob -9 8 20 5 14 6 4E4A44 0.35
+    blob -9 30 18 5 11 6 5A544C 0.35
+    blob -9 38 8 5 6 6 4A4642 0.35
+    blob -9 4 -8 5 7 6 3E3A36 0.35
+    blob -9 5 9 5 8 6 46423E 0.35
+    tbox -8 -3 0 6 26 -9 40 0 4 22 4A4642
+    box -9 40.6 0 4.4 0.7 22.4 3A6A2A
+    quad -1.6 0 -2.6 -1.6 0 2.6 -4.8 40 1.4 -4.8 40 -1.4 E8F4F8 glow
+    tube -0.8 0.5 -1.4 -4.3 38 -0.6 0.35 4 FFFFFF
+    cyl 3 -0.3 0 8 8 0.34 14 5A5A48
+    cyl 3 0 0 6.5 6.5 0.1 14 3A9A8A water
+    blob -0.6 0.8 0 2.4 1.6 3.6 F4FAFC 0.4 plain
+    blob -6.16 2 -10 3.6 4 4 2A5A24 0.35 leafy
+    blob -5.95 3 11 3.6 4 4 3A6E2C 0.35 leafy
+    blob -5.67 12 -14 3.6 4 4 3A6E2C 0.35 leafy
+    blob -4.93 16 13 3.6 4 4 3A6E2C 0.35 leafy
+    blob -5.47 27 -9 3.6 4 4 2A5A24 0.35 leafy
+    blob -5.71 30 10 3.6 4 4 2A5A24 0.35 leafy
+    blob -5.53 42 -17 3.6 4 4 2A5A24 0.35 leafy
+    blob -6.87 42 17 3.6 4 4 3A6E2C 0.35 leafy
+    blob -6.48 2 -20 3.6 4 4 2A5A24 0.35 leafy
+    blob -4.09 2 21 3.6 4 4 2A5A24 0.35 leafy
+
+shape BRG_VIEWPOINT
+    home place:BLACK_RIVER_GORGES | 0.004 8 12 1 1
+    # The gorge viewpoint: stone wall, two visitors, white tropicbirds sailing beyond.
+    box 0 0.5 0 0.35 0.55 6 6A6660
+    box 2 0.04 0 1.8 0.05 6 A8825E
+    person 1.2 0.08 -1.5 180 watch man top tshirt E86A30 skin A87048 carry backpack
+    person 1.2 0.08 0.2 180 watch woman hat hat F0E8D0 top shirt 2A8AB8 skin 7A4A30 carry camera
+    animal gull -10 7 2 20 fly scale 2 coat F8F8F4 1A1A1A
+    animal gull -18 10 -6 -10 fly scale 2 coat F8F8F4 1A1A1A
+
+shape BRG_PINK_PIGEONS
+    home place:BLACK_RIVER_GORGES | 0.008 8 16 1 1.2
+    # Pink pigeons, an echo parakeet and the little Mauritius kestrel on a low ebony branch.
+    cyl -1.5 0 0 0.45 0.29 5 5 2E241E
+    blob -1.5 5 0 3.2 1.76 3.2 2E5E26 0.35 leafy
+    tube -1.5 2.2 0 2 2.4 2.5 0.14 4 2E241E
+    animal pigeon 0.6 2.55 1.5 0 perch scale 2.4 coat F0B0B8 8A5A40
+    animal pigeon 1.6 2.6 2.2 30 perch scale 2.2 coat F0B0B8 8A5A40
+    animal greenmacaw 0 2.45 0.8 -20 perch scale 0.8
+    animal falcon -0.6 5.9 0 10 perch scale 1.3 coat A8602A F0E8D8
+    animal pigeon 2.5 0 -1 40 stand scale 2.2 coat F0B0B8 8A5A40
