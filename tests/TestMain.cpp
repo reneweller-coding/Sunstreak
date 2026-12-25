@@ -4633,7 +4633,9 @@ int main( int argc, char **argv )
                     ++walled;
                     const float left = face.m_left, right = left + static_cast<float>( face.m_columns ) * EndCell;
                     const float height = static_cast<float>( face.m_rows ) * EndCell;
-                    for ( size_t t = static_cast<size_t>( end ); t < towns.size(); t += 3 )
+                    // Two dozen towns for each end, others for the next: together the houses meet every town.
+                    const size_t step = std::max<size_t>( 3, towns.size() / 24 );
+                    for ( size_t t = ends % step; t < towns.size(); t += step )
                     {
                         EndSite site;
                         site.m_origin = Vector3{ 0.0f, 0.0f, face.m_side * face.m_plane };

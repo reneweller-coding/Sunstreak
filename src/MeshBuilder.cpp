@@ -992,27 +992,26 @@ bool MeshBuilder::blocked( float x, float z, float radius, float y0, float y1 ) 
 namespace
 {
 
-constexpr float GridSquare = 6.0f;   ///< the side of a BlockGrid's squares (m)
 constexpr int   GridMax = 512;       ///< squares along one axis at most
 constexpr int   GridWide = 64;       ///< a triangle over more squares than this is asked every time instead
 
 }   // namespace
 
-void BlockGrid::span( float lo, float hi, float from, int n, int &a, int &b )
+void BlockGrid::span( float lo, float hi, float from, int n, int &a, int &b ) const
 {
-    a = std::clamp( static_cast<int>( std::floor( ( lo - from ) / GridSquare ) ), 0, n - 1 );
-    b = std::clamp( static_cast<int>( std::floor( ( hi - from ) / GridSquare ) ), 0, n - 1 );
+    a = std::clamp( static_cast<int>( std::floor( ( lo - from ) / m_square ) ), 0, n - 1 );
+    b = std::clamp( static_cast<int>( std::floor( ( hi - from ) / m_square ) ), 0, n - 1 );
 }
 
-BlockGrid::BlockGrid( const MeshBuilder &mesh ) : m_mesh( mesh )
+BlockGrid::BlockGrid( const MeshBuilder &mesh, float square ) : m_mesh( mesh ), m_square( square )
 {
     const size_t count = mesh.triangleCount();
     if ( !count ) return;
     const Bounds box = mesh.bounds();
     m_x0 = box.m_min.x;
     m_z0 = box.m_min.z;
-    m_nx = std::clamp( static_cast<int>( ( box.m_max.x - m_x0 ) / GridSquare ) + 1, 1, GridMax );
-    m_nz = std::clamp( static_cast<int>( ( box.m_max.z - m_z0 ) / GridSquare ) + 1, 1, GridMax );
+    m_nx = std::clamp( static_cast<int>( ( box.m_max.x - m_x0 ) / m_square ) + 1, 1, GridMax );
+    m_nz = std::clamp( static_cast<int>( ( box.m_max.z - m_z0 ) / m_square ) + 1, 1, GridMax );
     const float *pos = mesh.positions().data();
     auto         squares = [&]( size_t t, int &ax, int &bx, int &az, int &bz )
     {

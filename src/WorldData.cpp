@@ -1932,7 +1932,7 @@ std::string landmarkTitle( const std::string &name )
     // The shapes of a town (FL_) and of a landscape (OW_) name it by a code first: FL_JAX_TREATY_OAK is the treaty oak.
     static const char *const codes[] = { "ALA",  "ALB",  "ALEX", "ALG", "AST", "AUR", "AZUR",  "BAV", "BLR", "BOH", "BSK",
                                          "CAM",  "CASA", "CHAMP", "CHIS", "DALM", "DAM", "DAR", "DOL", "DYU", "ESS", "FIN",
-                                         "GLOCK", "ISF", "JOK",  "JUT", "KHB", "KRU", "KUW",   "LAV", "LI",  "MET", "MOS",
+                                         "GLOCK", "IRON", "ISF", "JOK",  "JUT", "KHB", "KRU", "KUW",   "LAV", "LI",  "MET", "MOS",
                                          "MSH",  "NCAPE", "NSK", "PEL", "RAM", "RING", "SALZ", "SAM", "SPB", "STEL", "TAS",
                                          "TYN",  "UB",   "VGG",  "VLA" };
     const size_t after = title.find( '_' );
@@ -1941,7 +1941,7 @@ std::string landmarkTitle( const std::string &name )
         const std::string first = title.substr( 0, after );
         if ( ( name.compare( 0, 3, "FL_" ) == 0 && after <= 5 ) ||
              ( name.compare( 0, 3, "OW_" ) == 0 &&
-               ( ( after == 2 && first != "ST" && first != "EL" && first != "LA" && first != "TV" && first != "OX" ) ||
+               ( ( after == 2 && first != "ST" && first != "EL" && first != "LA" && first != "TV" && first != "OX" && first != "KO" && first != "SA" ) ||
                  std::find( std::begin( codes ), std::end( codes ), first ) != std::end( codes ) ) ) )
             title.erase( 0, after + 1 );
     }

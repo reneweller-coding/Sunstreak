@@ -3111,18 +3111,19 @@ bool lifeSellerSpot( const MeshBuilder &shape, float &x, float &z, bool &behind 
     constexpr float CounterLo = 0.7f, CounterHi = 1.3f; // a counter's height
     Vector3         lo{}, hi{};
     if ( !shape.bounds( lo, hi ) ) return false;
+    const BlockGrid solid( shape, 0.5f );   // (thousands of spots are asked)
     // The counter: the solid at table height, and where along the shape it reaches.
     float zLo = 1e9f, zHi = -1e9f;
     for ( float u = lo.x; u <= hi.x; u += 0.1f )
         for ( float w = lo.z; w <= hi.z; w += 0.1f )
-            if ( shape.blocked( u, w, 0.05f, CounterLo, CounterHi ) )
+            if ( solid.blocked( u, w, 0.05f, CounterLo, CounterHi ) )
             {
                 zLo = std::min( zLo, w );
                 zHi = std::max( zHi, w );
             }
     const bool  counter = zHi >= zLo;
     const float zc = counter ? 0.5f * ( zLo + zHi ) : 0.5f * ( lo.z + hi.z );
-    auto        free = [&]( float u, float w ) { return !shape.blocked( u, w, Body, FeetY, HeadY ); };
+    auto        free = [&]( float u, float w ) { return !solid.blocked( u, w, Body, FeetY, HeadY ); };
     if ( counter )
     {
         // Behind the counter: the nearest free spot to its middle that has a broad counter right in front of it (a post
@@ -3138,9 +3139,9 @@ bool lifeSellerSpot( const MeshBuilder &shape, float &x, float &z, bool &behind 
                     if ( !free( u, w ) ) continue;
                     bool ahead = false;
                     for ( float d = 0.25f; d <= 1.0f && !ahead; d += 0.15f )
-                        ahead = shape.blocked( u + d, w - 0.3f, 0.05f, CounterLo, CounterHi ) &&
-                                shape.blocked( u + d, w, 0.05f, CounterLo, CounterHi ) &&
-                                shape.blocked( u + d, w + 0.3f, 0.05f, CounterLo, CounterHi );
+                        ahead = solid.blocked( u + d, w - 0.3f, 0.05f, CounterLo, CounterHi ) &&
+                                solid.blocked( u + d, w, 0.05f, CounterLo, CounterHi ) &&
+                                solid.blocked( u + d, w + 0.3f, 0.05f, CounterLo, CounterHi );
                     if ( !ahead ) continue;
                     x = u;
                     z = w;

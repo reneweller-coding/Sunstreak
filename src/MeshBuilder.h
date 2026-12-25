@@ -35,7 +35,7 @@ namespace sunstreak
  */
 inline Color keyA( float k = 1.0f )
 {
-    const auto v = static_cast<unsigned char>( 2.0f + 248.0f * k );
+    const auto v = static_cast<unsigned char>( k < 1.02f ? 2.0f + 248.0f * k : 254.9f );
     return Color{ v, 1, v, 255 };
 }
 
@@ -46,7 +46,7 @@ inline Color keyA( float k = 1.0f )
  */
 inline Color keyB( float k = 1.0f )
 {
-    const auto v = static_cast<unsigned char>( 2.0f + 248.0f * k );
+    const auto v = static_cast<unsigned char>( k < 1.02f ? 2.0f + 248.0f * k : 254.9f );
     return Color{ 1, v, v, 255 };
 }
 
@@ -57,7 +57,7 @@ inline Color keyB( float k = 1.0f )
  */
 inline Color keyC( float k = 1.0f )
 {
-    const auto v = static_cast<unsigned char>( 2.0f + 248.0f * k );
+    const auto v = static_cast<unsigned char>( k < 1.02f ? 2.0f + 248.0f * k : 254.9f );
     return Color{ v, v, 1, 255 };
 }
 
@@ -90,9 +90,10 @@ class BlockGrid
 public:
     /**
      * @brief Sorts a mesh's triangles.
-     * @param[in] mesh  the mesh (must outlive this)
+     * @param[in] mesh    the mesh (must outlive this)
+     * @param[in] square  the side of its squares (m): a chunk's scenery wants wide ones, a market stand small ones
      */
-    explicit BlockGrid( const MeshBuilder &mesh );
+    explicit BlockGrid( const MeshBuilder &mesh, float square = 6.0f );
 
     /**
      * @brief As MeshBuilder::blocked().
@@ -111,9 +112,10 @@ private:
      * @param[in]  n      how many squares it has on it
      * @param[out] a,b    first and last square (clamped into the grid)
      */
-    static void span( float lo, float hi, float from, int n, int &a, int &b );
+    void span( float lo, float hi, float from, int n, int &a, int &b ) const;
 
     const MeshBuilder    &m_mesh;         ///< the triangles
+    float                 m_square;       ///< the side of a square (m)
     float                 m_x0 = 0.0f;    ///< the grid's least x
     float                 m_z0 = 0.0f;    ///< and z
     int                   m_nx = 0;       ///< squares along x
