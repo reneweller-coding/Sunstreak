@@ -1049,3 +1049,7 @@ p | FLOWER_BUSH | place:SANTA_CATARINA | hydrangea | 0.7
 p | FLOWER_BUSH | place:SANTA_CATARINA | azalea | 0.3
 p | BROADLEAF | place:PAMPA_GAUCHO | willow | 0.3
 p | BROADLEAF | place:PAMPA_GAUCHO | ceibo | 0.7
+# --- Fill R25
+p | BROADLEAF | place:NEW_BRUNSWICK | sugar maple | 0.4
+p | BROADLEAF | place:NEW_BRUNSWICK | red maple | 0.3
+p | BROADLEAF | place:NEW_BRUNSWICK | birch | 0.3

@@ -594,3 +594,10 @@ seagulls | place:KITAKYUSHU, place:NAHA, place:ULSAN | town | dawn,day,dusk | 0.
 ship_horn | place:KITAKYUSHU, place:ULSAN | town | any | 0.10 | 0.45 | 900
 market | place:KITAKYUSHU, place:NAHA, place:GWANGJU, place:TAINAN | town | day,dusk | 0.25 | 0.45 | 200
 scooters | place:TAINAN, place:TAICHUNG | town | dawn,day,dusk,night | 0.55 | 0.45 | 180
+# --- Fill R25
+desert_wind    | place:PILBARA, place:GOLDFIELDS, place:FLINDERS | field | day,dusk,night | 0.45 | 0.45 | 500
+parrots        | place:PILBARA, place:RIVERINA, place:HUNTER, place:FLINDERS, place:ARNHEM_LAND, place:GOLDFIELDS | village,field | dawn,day,dusk | 0.35 | 0.45 | 220
+frogs          | place:ARNHEM_LAND, place:RIVERINA | village,field | dusk,night | 0.45 | 0.45 | 300
+sheep_bells    | place:RIVERINA | field | dawn,day | 0.15 | 0.35 | 200
+seagulls       | place:LABRADOR, place:NEW_BRUNSWICK | coast | dawn,day,dusk | 0.5 | 0.45 | 300
+dogs           | place:NORTHWEST_TERRITORIES | village | dawn,day,dusk | 0.3 | 0.45 | 250

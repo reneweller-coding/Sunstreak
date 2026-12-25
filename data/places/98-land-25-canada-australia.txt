@@ -1,85 +1,259 @@
 # Regions of countries that had too few, skeletons of the tenth round.
 
 place LABRADOR | LABRADOR | CANADA | OVERCAST | NEWFOUNDLAND AND LABRADOR
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    sea 1 0 -6
+    water 27465A
+    land 868A5E 7A8054 928E6C
+    verge A8A488
+    hills 22 8 4
+    ranges 48525C 8A949C 9
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0
+    p SPRUCE 0.24 6 110 0.35 0.6
+    p BIRCH 0.03 8 90 0.4 0.7
+    p SHRUB 0.14 3 90 0.3 0.6
+    c 6E7A3E
+    p ICEBERG 0.003 90 300
+    floating
+    p HUT 0.014 10 60
+    scatter FL_LAB_CARIBOU_MOSS 0.0085 9 22
+    scatter FL_LAB_BARE_ROCK 0.0075 11 22
+    scatter FL_LAB_FISHING_STAGE 0.0053 10 20
+    scatter FL_LAB_CLOUDBERRIES 0.0053 8 16
+    scatter FL_LAB_CARIBOU 0.0042 12 22
+    scatter FL_LAB_SLED_YARD 0.0042 9 16
+    scatter FL_LAB_ICEBERG 0.0064 60 180
+    floating
+    landmark FL_LAB_HEADLAND 30 70
+    once 5
+    landmark FL_LAB_STAGE_ROW 14 24
+    once 3
+    landmark FL_LAB_MISSION_HOUSE 20 40
+    landmark FL_LAB_BARE_ROCK 12 18
+    once 3
 
 place NEW_BRUNSWICK | NEW BRUNSWICK | CANADA | MORNING | NEW BRUNSWICK
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    sea 1 0 -6
+    water 6A3C26 0.9
+    land 588A3C 4E7E36 669246
+    verge 8E5E44
+    hills 18 7 4
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    fields 0.55 8AA848 4E7A34 A86848
+    bridges 0.2 COVERED 9A3A28
+    p BROADLEAF 0.3 7 120
+    p SPRUCE 0.18 9 130 0.5 0.8
+    p HUT 0.016 10 60
+    scatter FL_NB_MAPLES 0.0087 11 22
+    scatter FL_NB_RAIL_FENCE 0.0077 8 14
+    scatter FL_NB_POTATO_STAND 0.0043 8 11
+    scatter FL_NB_LOBSTER_GEAR 0.0055 9 18
+    scatter FL_NB_FLOWERPOT 0.0055 14 22
+    scatter FL_NB_POTATO_BARN 0.0032 18 22
+    scatter FL_NB_LOBSTER_BOAT 0.0065 40 130
+    floating
+    landmark FL_NB_COVERED_BRIDGE 20 30
+    once 4
+    landmark FL_NB_POTATO_BARN 18 30
+    once 4
+    landmark FL_NB_TIDE_FLATS 18 36
+    once 3
 
 place NORTHWEST_TERRITORIES | GREAT SLAVE LAKE | CANADA | MORNING | NORTHWEST TERRITORIES
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    sea 1 0 -5
+    fresh
+    water 24485E
+    land 78844E 6C7A46 888C5C
+    verge AC9C94
+    hills 8 3 -2
+    drive 2 0.2 0.95 5
+    bends 0.35 0.3 0.2
+    fields 0
+    p SPRUCE 0.55 7 110 0.4 0.75
+    p BIRCH 0.07 8 100 0.4 0.7
+    p SHRUB 0.06 3 60 0.3 0.6
+    c 7A8244
+    p HUT 0.012 10 60
+    scatter FL_GSL_SPRUCE_ROCK 0.0085 9 22
+    scatter FL_GSL_ROCK_SHELF 0.0075 10 22
+    scatter FL_GSL_FISH_RACK 0.0053 9 18
+    scatter FL_GSL_BISON 0.0042 11 22
+    scatter FL_GSL_DOG_YARD 0.0032 9 16
+    scatter FL_GSL_HOUSEBOAT 0.0075 30 100
+    floating
+    scatter FL_GSL_FLOATPLANE 0.0053 25 90
+    floating
+    landmark FL_GSL_OUTCROP 24 60
+    once 5
+    landmark FL_GSL_PLANE_BASE 16 26
+    once 2
+    landmark FL_GSL_HOUSEBOATS 22 40
+    once 3
+    landmark FL_GSL_FISH_RACK 12 18
+    once 3
 
 place PILBARA | PILBARA | AUSTRALIA | DESERT | WESTERN AUSTRALIA
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    peak table -15 26 6 7A2E1C FFFFFF 1
+    land A24C28 964422 AE5830
+    verge A44620
+    hills 16 6 3
+    ranges 5E261C 96462E 10
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    fields 0
+    p SHRUB 0.18 3 90 0.4 0.8
+    c 8A8A52
+    p GRASS_TUFT 0.35 1 60
+    c C0AC60
+    p HUT 0.009 10 60
+    scatter FL_PIL_SNAPPY_GUMS 0.0090 9 22
+    scatter FL_PIL_SPINIFEX 0.0101 8 20
+    scatter FL_PIL_IRON_BOULDERS 0.0079 10 22
+    scatter FL_PIL_DESERT_PEA 0.0045 8 12
+    scatter FL_PIL_EUROS 0.0045 10 22
+    scatter FL_PIL_TERMITES 0.0056 10 22
+    landmark FL_PIL_RED_RANGE 45 90
+    once 6
+    landmark FL_PIL_TOR 24 50
+    once 4
+    landmark FL_PIL_ORE_HEAPS 60 120
+    landmark FL_PIL_IRON_BOULDERS 11 18
+    once 4
 
 place RIVERINA | RIVERINA | AUSTRALIA | GOLDEN | NEW SOUTH WALES
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land ACA05C A09452 B8AA68
+    verge A87450
+    hills 1 0 0
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    fields 0.85 7CA03C C8B45A E0C428
+    p EUCALYPTUS 0.11 9 120
+    p GRASS_TUFT 0.08 2 40
+    c C0AC68
+    p HUT 0.011 10 60
+    scatter FL_RIV_RED_GUM 0.0095 11 22
+    scatter FL_RIV_SHEEP 0.0071 10 22
+    scatter FL_RIV_EMUS 0.0059 10 22
+    scatter FL_RIV_WATER_WHEEL 0.0071 8 12
+    scatter FL_RIV_WATER_BIRDS 0.0071 9 18
+    scatter FL_RIV_HAY_STACK 0.0047 10 20
+    landmark FL_RIV_CHANNEL 13 20
+    once 4
+    landmark FL_RIV_GUM_BEND 16 30
+    once 4
+    landmark FL_RIV_SHEARING_SHED 18 36
+    once 3
+    landmark FL_RIV_RICE_SILOS 40 80
+    once 2
 
 place HUNTER | HUNTER VALLEY | AUSTRALIA | MORNING | NEW SOUTH WALES
-    land 9A9E5A 8C924E A8A468
+    peak ridge 16 30 6 4E6472 FFFFFF 1
+    land 8E9A50 829048 9CA45E
+    verge A88458
     hills 22 8 5
+    ranges 46605E 7A8E9A 9
     drive 2 0.25 0.96 6
     bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    fields 0.7 8A7A48 5E8A34 A89A50
+    p EUCALYPTUS 0.14 9 120
+    p HUT 0.012 10 60
+    scatter FL_HUN_PADDOCK 0.0092 9 18
+    scatter FL_HUN_VINE_ROWS 0.0092 8 14
+    scatter FL_HUN_GUM_CLUMP 0.0081 11 22
+    scatter FL_HUN_BARRELS 0.0046 8 12
+    scatter FL_HUN_YEARLINGS 0.0046 8 14
+    scatter FL_HUN_KANGAROOS 0.0058 12 22
+    landmark FL_HUN_ESCARPMENT 90 150
+    once 5
+    landmark FL_HUN_STUD_STABLES 18 30
+    once 3
+    landmark FL_HUN_HOMESTEAD 20 36
+    once 3
+    landmark FL_HUN_WINERY 14 24
+    once 3
 
 place FLINDERS | FLINDERS RANGES | AUSTRALIA | GOLDEN | SOUTH AUSTRALIA
-    land B09A68 A48E5E 9C9460
+    peak massif -14 26 8 6E4266 FFFFFF 1
+    land AE6A44 A2603C BA764C
+    verge AA5C38
     hills 30 12 10
+    ranges 523456 8A5A70 13
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
-    fields 0.35
-    p SHRUB 0.2 2 80 0.5 1
-    c 7E8452
-    p ROCK 0.06 3 80
+    fields 0.1 A8905A 8A7A48 B8A060
+    p SHRUB 0.32 3 90 0.4 0.9
+    c 848A5A
+    p EUCALYPTUS 0.06 10 100
+    p HUT 0.007 10 60
+    scatter FL_FLI_NATIVE_PINES 0.0104 9 22
+    scatter FL_FLI_RED_SLABS 0.0092 10 22
+    scatter FL_FLI_ROCK_WALLABIES 0.0046 10 20
+    scatter FL_FLI_EMUS 0.0046 9 20
+    scatter FL_FLI_OLD_YARD 0.0069 8 14
+    scatter FL_FLI_SHEEP 0.0058 11 22
+    landmark FL_FLI_SAWTOOTH 55 100
+    once 6
+    landmark FL_FLI_RUIN 16 30
+    once 3
+    landmark FL_FLI_CREEK_GUM 13 22
+    once 4
+    landmark FL_FLI_WINDMILL 16 30
+    once 2
 
 place ARNHEM_LAND | ARNHEM LAND | AUSTRALIA | HAZE | NORTHERN TERRITORY
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    sea 1 0 -3
+    fresh
+    water 43604E
+    land 98964A 8C8A42 A6A258
+    verge B4784A
+    hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0
+    p EUCALYPTUS 0.4 8 110
+    p PALM 0.04 9 80 0.6 0.9
+    p GRASS_TUFT 0.22 1 50
+    c C4B058
+    p HUT 0.012 10 60
+    scatter FL_ARN_PANDANUS 0.0092 9 22
+    scatter FL_ARN_PAPERBARKS 0.0081 10 22
+    scatter FL_ARN_TERMITES 0.0081 10 22
+    scatter FL_ARN_MAGPIE_GEESE 0.0069 9 20
+    scatter FL_ARN_WEAVERS 0.0046 8 13
+    scatter FL_ARN_FISHERS 0.0046 9 16
+    landmark FL_ARN_STONE_COUNTRY 40 90
+    once 6
+    landmark FL_ARN_CATHEDRALS 16 30
+    once 5
+    landmark FL_ARN_BILLABONG 18 30
+    once 3
+    landmark FL_ARN_ART_CENTRE 16 26
+    once 2
 
 place GOLDFIELDS | GOLDFIELDS | AUSTRALIA | GOLDEN | WESTERN AUSTRALIA
-    land AE9E5C A09250 B8A868
-    hills 10 3 2
+    land A8522C 9E4A26 B45E32
+    verge AE4C24
+    hills 6 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
-    fields 0.3
-    p ACACIA 0.06 8 160
-    p GRASS_TUFT 0.25 1 50
+    fields 0
+    p SHRUB 0.34 3 100 0.35 0.7
+    c 8A9478
+    p EUCALYPTUS 0.08 11 110
+    p HUT 0.015 10 60
+    scatter FL_GLF_SALMON_GUMS 0.0116 10 22
+    scatter FL_GLF_EVERLASTINGS 0.0069 8 14
+    scatter FL_GLF_OLD_WORKINGS 0.0058 10 20
+    scatter FL_GLF_RED_HEAPS 0.0081 10 22
+    scatter FL_GLF_PROSPECTOR 0.0034 9 16
+    scatter FL_GLF_GOATS 0.0058 9 20
+    landmark FL_GLF_HEADFRAME 26 50
+    once 4
+    landmark FL_GLF_HOTEL 14 20
+    once 3
+    landmark FL_GLF_SALT_PAN 24 45
+    once 3
+    landmark FL_GLF_SPOIL_MESA 70 130
+    once 2

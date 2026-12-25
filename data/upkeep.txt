@@ -357,3 +357,9 @@ walls dust 0.3 | place:DATONG
 walls dust 0.25 | place:CHANGZHI
 walls dust 0.18 | place:TAIYUAN
 walls damp 0.35 | place:ZUNYI
+# --- Fill R25
+cars 85 0.5 | place:PILBARA, place:GOLDFIELDS
+cars 60 0.35 | place:FLINDERS, place:ARNHEM_LAND
+walls dust 0.8 | place:PILBARA, place:GOLDFIELDS
+walls damp 0.3 | place:ARNHEM_LAND
+fresh 85 | place:NEW_BRUNSWICK, place:HUNTER

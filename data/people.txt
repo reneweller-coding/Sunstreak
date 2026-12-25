@@ -1449,3 +1449,7 @@ outfit region:SOUTH AFRICA/KWAZULU-NATAL | traditional | 12 | f | sleeveless wra
 # --- Fill M38
 outfit region:CHINA/GUIZHOU | traditional | 6 | f | tunic midiskirt | turban:0.8 | basket:0.15 | top=232A5A,2A2450,1E2450 bottom=2A2450,1E1E2A accent=D82868,E8A020,2AA070 head=232A5A,2A2450
 outfit region:CHINA/SHANXI | traditional | 4 | m | jacket trousers | flatcap:0.5 | bag:0.1 | top=2A3A5A,3A3A40,4A4A3A bottom=2A2A30
+# --- Fill R25
+outfit region:CANADA/NORTHWEST TERRITORIES | worker | 12 | any | jacket trousers | cap:0.5 beanie:0.3 | bag:0.2 | top=A8382A,3A5A3A,2A4A7A,E8A020 bottom=2A2E36,4A4438 head=8A2A22,2A2A2E
+outfit region:CANADA/NEW BRUNSWICK | farmer | 10 | any | shirt trousers | cap:0.6 straw:0.2 | basket:0.2 | top=A83A2A,3A5A8A,4A6A4A,C8A048 bottom=3A4A6A,5A5040 head=2A4A3A,8A2A22
+outfit region:AUSTRALIA/WESTERN AUSTRALIA | worker | 10 | any | shirt trousers | hardhat:0.5 cap:0.3 | - | top=E8D010,F08018 bottom=2A3A5A,3A3A3E head=F4F2EC,E8D010

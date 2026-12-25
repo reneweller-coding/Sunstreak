@@ -552,3 +552,11 @@ anglers | place:HAMAMATSU, place:NAHA, place:ULSAN | water | any | 0.07
 anglers | place:CHANGWON | water | any | 0.04
 boat_launch | place:HAMAMATSU | water | any | 0.05
 street_food | place:NAHA, place:GWANGJU | town | any | 0.14
+# --- Fill R25
+anglers | place:LABRADOR, place:NORTHWEST_TERRITORIES, place:ARNHEM_LAND | water | warm | 0.08
+boat_launch | place:LABRADOR, place:NORTHWEST_TERRITORIES | water | warm | 0.07
+hay_making | place:NEW_BRUNSWICK | field | summer | 0.07
+grape_harvest | place:HUNTER | field | summer | 0.10
+shepherd | place:RIVERINA | field | any | 0.10 | animal=sheep
+washing_line | place:LABRADOR, place:ARNHEM_LAND | village | warm | 0.08
+dogs | place:NORTHWEST_TERRITORIES, place:ARNHEM_LAND | village | any | 0.08

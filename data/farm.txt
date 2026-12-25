@@ -377,3 +377,6 @@ HERD_MERINO | place:PAMPA_GAUCHO | all | meadow | 0.08 | edge
 HERD_HEREFORD | place:PAMPA_GAUCHO | all | meadow | 0.10 | edge
 HERD_HORSES | place:PAMPA_GAUCHO | all | meadow | 0.04 | edge
 FL_COF_DRYING_YARD | place:MINAS_COFFEE | all | coffee_bushes | 0.03 | yard
+# --- Fill R25
+HERD_STUD_HORSES | place:HUNTER | all | meadow | 0.30 | edge
+HERD_WHITE_ZEBU | place:PILBARA, place:ARNHEM_LAND | all | any | 0.03 | edge

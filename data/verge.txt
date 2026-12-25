@@ -391,3 +391,13 @@ garden edge | place:SANTA_CATARINA | all | flowers_pink | 0.1
 valley lilies | place:SANTA_CATARINA | all | flowers_white | 0.08
 campo grass | place:PAMPA_GAUCHO | all | grass_green | 0.5
 campo flowers | place:PAMPA_GAUCHO | all | flowers_yellow | 0.05
+# --- Fill R25
+lupins of the valley | place:NEW_BRUNSWICK | 6-7 | lupin_blue | 0.35
+low heath | place:LABRADOR | 6-9 | grass_brown | 0.3
+tundra flowers | place:LABRADOR | 7-8 | flowers_white | 0.2
+fireweed of the lake | place:NORTHWEST_TERRITORIES | 7-8 | flowers_pink | 0.3
+pilbara spinifex | place:PILBARA, place:FLINDERS | all | spinifex | 0.2
+rice country reeds | place:RIVERINA | all | reeds | 0.3
+billabong lilies | place:ARNHEM_LAND | all | lilies_pink | 0.5
+billabong reeds | place:ARNHEM_LAND, place:NORTHWEST_TERRITORIES | all | reeds | 0.3
+everlastings | place:GOLDFIELDS | 8-10 | flowers_white | 0.2
