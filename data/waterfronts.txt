@@ -319,3 +319,13 @@ place:CAPE_CORAL | canal | rail=seawall tree=palm canal=26
 place:SURAT   | riverside | tree=palm boats=NOUKA_BOAT
 place:BHOPAL  | promenade | rail=balustrade boats=LAKE_ROWBOAT,LAKE_ROWBOAT
 place:KANPUR  | riverside | boats=NOUKA_BOAT,NOUKA_BOAT
+
+# --- Fill M35
+place:PINGDINGSHAN | riverside | rail=iron tree=linden
+place:SHANGQIU | riverside | rail=parapet tree=cypress
+place:XINYANG | riverside | rail=balustrade tree=maple
+place:JINAN | promenade | rail=balustrade tree=cherry
+place:LINYI | riverside | rail=iron tree=ginkgo
+place:YANTAI | promenade | rail=iron tree=plane
+place:WEIFANG | riverside | rail=iron tree=plane
+place:JINING | riverside | rail=balustrade tree=linden

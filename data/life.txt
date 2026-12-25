@@ -79,6 +79,7 @@ baseball | country:VENEZUELA, country:PANAMA, country:NICARAGUA, country:MEXICO,
 basketball | country:USA, country:PHILIPPINES | village | warm | 0.05
 basketball | country:LITHUANIA, country:LATVIA, country:ESTONIA, country:SERBIA, country:CROATIA, country:BOSNIA, country:SLOVENIA | village | warm | 0.05
 basketball | country:MONTENEGRO, country:NORTH MACEDONIA, country:KOSOVO, country:ALBANIA, country:GREECE, country:CHINA | village | warm | 0.04
+kites | place:WEIFANG | town | any | 0.06
 kites | country:AFGHANISTAN, country:INDIA, country:PAKISTAN, country:BANGLADESH, country:NEPAL | village | warm | 0.04
 kites | country:CHINA, country:INDONESIA | village | warm | 0.03
 kites | country:AFGHANISTAN, country:INDIA, country:PAKISTAN, country:CHINA, country:INDONESIA | field | warm | 0.02
@@ -343,3 +344,7 @@ tea_house   | place:ERBIL, place:MOSUL, place:BASRA | town | any | 0.10
 anglers | place:BHOPAL, place:SURAT | water | any | 0.08
 boat_launch | place:KANPUR | water | any | 0.08
 bathing | place:KANPUR | water | any | 0.08
+
+# --- Fill M35
+anglers | place:SHANGQIU, place:XINYANG, place:JINAN, place:LINYI, place:JINING, place:YANTAI | water | any | 0.07
+tea_picking | place:XINYANG | field | spring, summer | 0.2
