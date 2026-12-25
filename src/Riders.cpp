@@ -1451,7 +1451,10 @@ Ride makeRide( TwoE kind, FleetE fleet, int variant )
         { { 190, 30, 34, 255 }, { 36, 74, 160, 255 }, { 232, 232, 228, 255 }, { 58, 160, 66, 255 } },
         { { 214, 212, 204, 255 }, { 150, 154, 160, 255 }, { 196, 60, 40, 255 }, { 96, 104, 84, 255 } },
         { { 232, 104, 28, 255 }, { 236, 236, 232, 255 }, { 34, 36, 42, 255 }, { 232, 196, 40, 255 } },
-        { { 46, 110, 190, 255 }, { 206, 46, 44, 255 }, { 236, 236, 232, 255 }, { 40, 42, 48, 255 } } };
+        { { 46, 110, 190, 255 }, { 206, 46, 44, 255 }, { 236, 236, 232, 255 }, { 40, 42, 48, 255 } },
+        { { 24, 24, 28, 255 }, { 176, 36, 30, 255 }, { 226, 120, 24, 255 }, { 60, 32, 96, 255 } },
+        { { 40, 42, 44, 255 }, { 88, 96, 74, 255 }, { 214, 208, 190, 255 }, { 120, 30, 28, 255 } },
+        { { 26, 32, 52, 255 }, { 24, 24, 28, 255 }, { 116, 24, 30, 255 }, { 196, 190, 176, 255 } } };
     static const Color helmets[RideVariants] = {
         { 232, 232, 228, 255 }, { 190, 44, 44, 255 }, { 32, 34, 40, 255 }, { 46, 90, 160, 255 } };
     Ride ride;
@@ -1502,6 +1505,20 @@ Ride makeRide( TwoE kind, FleetE fleet, int variant )
         look.m_key = hash64( look.m_key * 31 + hash64( seed + 1000000u ) );
         ride.m_look[seat] = look;
     }
+    return ride;
+}
+
+Look rockerLook( FleetE fleet, uint64_t seed )
+{
+    return makeRide( TwoE::CHOPPER, fleet, static_cast<int>( seed % RideVariants ) ).m_look[0];
+}
+
+Ride makeClubRide( int club, FleetE fleet, int variant )
+{
+    static constexpr TwoE kinds[ClubVariants] = { TwoE::LONGFORK, TwoE::CHOPPER, TwoE::BAGGER,   TwoE::BOBBER,
+                                                  TwoE::CHOPPER,  TwoE::BAGGER,  TwoE::LONGFORK, TwoE::BOBBER };
+    Ride ride = makeRide( kinds[variant % ClubVariants], fleet, variant % RideVariants );
+    ride.m_club = club;
     return ride;
 }
 
