@@ -1661,3 +1661,14 @@ code place:NUREMBERG | N:760 FÜ:80 ER:60 LAU:40
 code place:LEIPZIG | L:880 HAL:40 MTL:20 B:20
 code place:LILLE | 59:800 62:120 75:30
 code place:TOULOUSE | 31:820 81:40 82:40 32:30 75:30
+
+# --- Fill M43
+code place:LUZHOU | 川E:940 川A:30 川Q:30
+code place:YIBIN | 川Q:940 川A:30 川E:30
+code place:ZIGONG | 川C:940 川A:30 川K:30
+code place:ZHUZHOU | 湘B:940 湘A:30 湘C:30
+code place:HENGYANG | 湘D:940 湘A:30 湘L:30
+code place:YUEYANG | 湘F:940 湘A:30 湘J:30
+code place:CHANGDE | 湘J:940 湘A:30 湘F:30
+code place:BAOJI | 陕C:940 陕A:30 陕D:30
+code place:WANZHOU | 渝F:940 渝A:30 渝B:30

@@ -1500,3 +1500,24 @@ tree | place:TOULOUSE | PLANE
 wires | place:STUTTGART, place:MANNHEIM, place:HANNOVER, place:NUREMBERG, place:LEIPZIG | tram
 lamp | place:AACHEN, place:NUREMBERG | LAMP_WALL_LANTERN | reach=0.6
 lamp | place:LEIPZIG, place:MANNHEIM | LAMP_CANDELABRA | reach=0
+
+# --- Fill M43
+tree | place:LUZHOU | NEEM
+tree | place:YIBIN | GINKGO
+tree | place:ZIGONG | BANYAN
+tree | place:ZHUZHOU | MAPLE LINDEN
+tree | place:HENGYANG | PLANE LINDEN
+tree | place:YUEYANG | WILLOW
+tree | place:CHANGDE | ORANGE*2 PLANE
+tree | place:BAOJI | PLANE POPLAR
+tree | place:WANZHOU | BANYAN
+lamp | place:LUZHOU | LAMP_GLOBES | reach=0
+lamp | place:YIBIN | LAMP_SOLAR | reach=1.35
+lamp | place:ZHUZHOU | LAMP_EAST_TWIN
+lamp | place:HENGYANG | LAMP_LOTUS | reach=0
+lamp | place:YUEYANG | LAMP_WALL_LANTERN | reach=0
+lamp | place:CHANGDE | LAMP_CANDELABRA | reach=0
+lamp | place:BAOJI | LAMP_CROWN_NL | reach=0
+lamp | place:WANZHOU | LAMP_BRITISH | reach=0
+furniture | place:LUZHOU, place:ZIGONG | BENCH_STONE BIKE_HOOPS PARKED_SCOOTERS PLANTER_FLOWERS BINS_SORTED
+furniture | place:BAOJI, place:ZHUZHOU | BIKE_HOOPS*2 BINS_SORTED PARKED_SCOOTERS BENCH_WOOD

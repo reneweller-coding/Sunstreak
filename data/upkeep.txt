@@ -298,3 +298,9 @@ fresh 78 | place:DEHRADUN, place:JODHPUR
 # --- Fill M13
 fresh 85 | place:AACHEN, STUTTGART, MANNHEIM, HANNOVER, NUREMBERG, LEIPZIG
 cars 8 0.15 | place:AACHEN, STUTTGART, MANNHEIM, HANNOVER, NUREMBERG, LEIPZIG
+
+# --- Fill M43
+walls damp 0.25 | place:LUZHOU, place:YIBIN, place:ZIGONG, place:WANZHOU
+walls soot 0.15 | place:ZHUZHOU
+walls dust 0.2 | place:BAOJI
+fresh 75 | place:YIBIN, place:HENGYANG, place:YUEYANG, place:CHANGDE, place:WANZHOU

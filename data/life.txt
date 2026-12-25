@@ -474,3 +474,7 @@ bathing | place:KOTA | water | any | 0.10
 football | place:KOZHIKODE, place:SILIGURI | town | any | 0.04
 cricket | place:HUBBALLI, place:KOTA | town | any | 0.04
 kites | place:JODHPUR | town | any | 0.08
+
+# --- Fill M43
+anglers | place:YIBIN, place:ZHUZHOU, place:HENGYANG, place:CHANGDE, place:WANZHOU, place:LUZHOU | water | any | 0.07
+boat_launch | place:YUEYANG | water | any | 0.08
