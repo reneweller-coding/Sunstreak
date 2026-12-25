@@ -357,6 +357,25 @@ private:
      */
     void step( float h, const CarInput &in );
 
+    /**
+     * @brief One step of the level crossing ahead (LevelCrossing.h): its train, barriers, bell, what the player and the
+     *        others do there.
+     * @param[in] h  seconds
+     */
+    void levelStep( float h );
+
+    /**
+     * @brief The demo driver stops before a closed crossing.
+     * @param[in,out] in  its controls
+     */
+    void levelPilot( CarInput &in ) const;
+
+    /**
+     * @brief Puts a level crossing's barrier arms, lamps and train into the scene.
+     * @param[in,out] in  the scene
+     */
+    void levelDraw( SceneInput &in );
+
     /** @brief Off the motorcycle: the figures fly; back in the saddle: they are gone and the machine takes a lane. */
     void riderEvents();
 
@@ -931,6 +950,7 @@ private:
     LocalHero              m_thief;                ///< the car thief of a police officer's job
     TrainRace              m_train;                ///< the race against a fast train
     RailTraffic            m_rail;                 ///< the trains that pass on a ground line
+    GateRun                m_gateRun;              ///< the level crossing ahead
     Spectacle              m_sky;                  ///< the spectacle over the road
     int                    m_delivered = 0;        ///< hitchhikers taken where they wanted to go this run
     Race                   m_race;                 ///< rivals and the championship

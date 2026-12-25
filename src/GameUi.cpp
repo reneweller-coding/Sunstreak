@@ -1433,6 +1433,7 @@ void Game::draw()
             in.m_cars.push_back( ghost );
         }
     }
+    levelDraw( in );
     CameraView view = m_cam;
     if ( m_state == StateE::VIEWER ) viewerScene( in, view );
     if ( m_state == StateE::CROSSING ) crossingScene( in, view );

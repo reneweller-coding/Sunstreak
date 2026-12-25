@@ -693,6 +693,12 @@ struct Synth
             y = ( v.m_f.band( v.m_n.next() ) * 1.6f + std::sin( Pi2 * 48.0f * t ) * 0.25f ) * env;
             break;
         }
+        case SfxE::BELL:
+            // One stroke: a bright partial and one that does not quite agree with it.
+            dur = 0.5f;
+            y = ( std::sin( Pi2 * 1180.0f * t ) + 0.6f * std::sin( Pi2 * 2710.0f * t ) ) * std::exp( -t * 8.0f ) *
+                std::min( 1.0f, t * 400.0f ) * 0.14f;
+            break;
         case SfxE::JINGLE:
         {
             // Three sung notes, an "ah" through two formants with a little vibrato, a bell on the last.

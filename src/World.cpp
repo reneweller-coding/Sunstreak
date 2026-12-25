@@ -40,6 +40,7 @@
 #include "Flora.h"
 
 #include "Noise.h"
+#include "LevelCrossingBake.h"
 #include "RailBake.h"
 #include "Train.h"
 #include "PlateDraw.h"
@@ -1222,9 +1223,17 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         groundLines.emplace_back( stage, has ? std::optional<RailStretch>( line ) : std::nullopt );
         return has ? &*groundLines.back().second : nullptr;
     };
+    // Whether something with its middle at a lateral offset would stand on a level crossing's track or hide it.
+    auto onCrossing = [&]( long j, float lateral, float reach )
+    {
+        const double               s = static_cast<double>( j ) * SegmentLength;
+        const LevelCrossing *const at = track.levelNear( s, 260.0 );
+        return at && gateTakes( *at, s, lateral, reach );
+    };
     // Whether something with its middle at a lateral offset would stand on a ground line.
     auto onRails = [&]( long j, float lateral, float reach )
     {
+        if ( onCrossing( j, lateral, reach ) ) return true;
         const RailStretch *line = railOf( j );
         return line && railTakes( track, *line, static_cast<double>( j ) * SegmentLength, lateral, reach );
     };
@@ -1286,6 +1295,16 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 frontLand( look, X.m_edge, level, s == 0 ? -1.0f : 1.0f, w.m_lateral[s], w.m_height[s], LandRows );
             }
         }
+        // A level crossing: the land its track runs over is as flat as the road.
+        const double atS = static_cast<double>( X.m_index ) * SegmentLength;
+        if ( const LevelCrossing *gate = track.levelNear( atS, 260.0 ) )
+            for ( int s = 0; s < 2; ++s )
+                for ( int k = 0; k < LandRows; ++k )
+                {
+                    const float f = gateLevel( *gate, atS, w.m_lateral[s][std::max( 0, k - 1 )],
+                                               w.m_lateral[s][std::min( LandRows - 1, k + 1 )] );
+                    w.m_height[s][k] = lerpf( w.m_height[s][k], -0.08f, f );
+                }
         // A ground line: the land under and beside it is levelled to its height. Two of the rows run along its edges.
         if ( const RailStretch *line = railOf( X.m_index ) )
         {
@@ -1442,6 +1461,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
     {
         const Cross &X = landRow( j ).m_cross;
         return X.m_terrain.m_ponds > 0.0f && k >= 1 && k <= 4 && !railSide( j, s == 0 ? -1.0f : 1.0f ) &&
+               !track.levelNear( static_cast<double>( j ) * SegmentLength, 200.0 ) &&
                !reliefTakes( track, j, s == 0 ? -( X.m_edge + LandOffsets[k + 1] ) : X.m_edge + LandOffsets[k + 1], X.m_edge ) &&
                hashFloat( seed + 99 + static_cast<uint64_t>( k + s * 7 ), static_cast<uint64_t>( j / 2 ) ) <
                    X.m_terrain.m_ponds * 0.3f;
@@ -1961,7 +1981,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 return p;
         }
         const double sj0 = static_cast<double>( j ) * SegmentLength;
-        if ( track.crossingAt( sj0 ).m_type != CrossingE::NONE ) return p;
+        if ( track.crossingAt( sj0 ).m_type != CrossingE::NONE || track.levelNear( sj0, 150.0 ) ) return p;
         TrainStretch rails;
         // (Not beside a fast train's viaduct.)
         if ( stageTrain( track, track.stageAt( sj0 ), rails ) && rails.m_side == static_cast<float>( side ) &&
@@ -2144,6 +2164,19 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     sceneryFar.append( house, pos, yaw, 1.0f );
                 }
             }
+        }
+        if ( const LevelCrossing *gate = track.levelNear( sj, 4.0 );
+             gate && gate->m_s >= sj && gate->m_s < sj + SegmentLength )
+        {
+            GateBakeSite site;
+            site.m_track = &track;
+            site.m_crossing = gate;
+            site.m_origin = c.m_origin;
+            site.m_props = &props;
+            site.m_near = &scenery;
+            site.m_colliders = &c.m_colliders;
+            site.m_green = lerpColor( sf.m_groundA, sf.m_groundFar, 0.4f );
+            bakeLevelCrossing( site );
         }
         const Crossing xc = track.crossingAt( sj );
         if ( xc.m_type != CrossingE::NONE && sj >= xc.m_board && sj < xc.m_land )
@@ -3992,7 +4025,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 spot.m_season.m_winter = std::max( { A.m_season.m_winter, 0.85f * landRow( j ).m_snowCover,
                                                      snowAt( j, static_cast<float>( c.m_origin.m_y ) + A.m_center.y ) } );
                 spot.m_pave = street ? landRow( j ).m_pave[side < 0.0f ? 0 : 1] : 0.0f;
-                spot.m_reserved = !lifePlans.empty() && lifeReserved( side < 0.0f ? -1 : 1, sj + 2.5, 0.8f );
+                spot.m_reserved = ( !lifePlans.empty() && lifeReserved( side < 0.0f ? -1 : 1, sj + 2.5, 0.8f ) ) ||
+                                  track.levelNear( sj, 60.0 ) != nullptr;
                 // A town's scene stands against the houses; a deep one (a cafe, a stall) reaches to the kerb.
                 for ( const LifePlan &p : lifePlans )
                 {
@@ -4044,7 +4078,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                 };
                 buildWaterfront( spot, FrontOut{ ground, scenery, sceneryFar, c.m_colliders, models, frontLife } );
             }
-            if ( street && pave.m_crossing && !railSide( j, side ) )
+            if ( street && pave.m_crossing && !railSide( j, side ) && !track.levelNear( sj, 120.0 ) )
             {
                 {
                     // The side street itself, with its houses and its life (SideStreet.h).

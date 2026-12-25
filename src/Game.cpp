@@ -1005,6 +1005,7 @@ void Game::finishCrossing()
     m_thief.reset();
     m_train.reset();
     m_rail.reset();
+    m_gateRun.reset();
     m_sky.reset();
     m_delivered = 0;
     m_particles.clear();
@@ -1362,6 +1363,7 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_thief.reset();
     m_train.reset();
     m_rail.reset();
+    m_gateRun.reset();
     m_sky.reset();
     m_delivered = 0;
     m_race.m_rivals.clear();
@@ -1485,6 +1487,21 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
                 startS += static_cast<double>( m_options.m_findBefore );
                 break;
             }
+        m_options.m_find = 0;
+    }
+    if ( m_options.m_find == 29 )
+    {
+        // Testing: start a little before the first level crossing.
+        Track probe( setup.m_seed, params, m_options.m_startBiome );
+        for ( double s = 2000.0; s < 600000.0 && !probe.levelNear( 0.0, 1e12 ); s += 1000.0 )
+        {
+            probe.generateTo( s );
+            probe.discardBefore( s - 2000.0 );
+        }
+        if ( const LevelCrossing *c = probe.levelNear( 0.0, 1e12 ) )
+            startS = std::max( params.m_startLine - 9.0, c->m_s - static_cast<double>( m_options.m_findBefore ) );
+        else
+            std::fprintf( stderr, "--find: no level crossing within 600 km of this seed\n" );
         m_options.m_find = 0;
     }
     if ( m_options.m_find == 13 )
@@ -2294,6 +2311,7 @@ void Game::simulate( float dt, bool autopilotOn )
     m_shifted = false;
     m_backfire = false;
     CarInput in = autopilotOn ? autopilot() : m_input.car();
+    if ( autopilotOn ) levelPilot( in );
     if ( !autopilotOn && !m_demo && m_state == StateE::RACE &&
          ( m_settings.m_steerAssist > 0 || m_settings.m_brakeAssist ) )
     {
@@ -2527,6 +2545,7 @@ void Game::step( float h, const CarInput &in )
         m_landed = true;
         m_landImpact = std::max( m_landImpact, m_car.m_landImpact );
     }
+    levelStep( h );
     // (A race has the whole road to itself: the rivals know of nothing that comes the other way.)
     m_traffic.m_oncoming = m_setup.m_race && !m_demo ? 0
                            : m_options.m_oncoming >= 0 ? m_options.m_oncoming

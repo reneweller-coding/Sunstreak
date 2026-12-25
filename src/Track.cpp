@@ -917,6 +917,7 @@ void Track::appendSegment()
     m_genPos.m_z += static_cast<double>( f.z ) * SegmentLength;
     m_genPos.m_y += static_cast<double>( seg.m_grade ) * SegmentLength;
     m_genHeading += seg.m_curve * SegmentLength;
+    noteLevelCrossing( *this, m_levels );
 }
 
 void Track::generateTo( double s )
@@ -933,6 +934,13 @@ void Track::discardBefore( double s )
     }
     while ( !m_serpentines.empty() && m_serpentines.front().m_last < m_first )
         m_serpentines.erase( m_serpentines.begin() );
+}
+
+const LevelCrossing *Track::levelNear( double s, double reach ) const
+{
+    for ( const LevelCrossing &c : m_levels )
+        if ( std::abs( c.m_s - s ) <= reach ) return &c;
+    return nullptr;
 }
 
 const Serpentine *Track::serpentineAt( long index ) const

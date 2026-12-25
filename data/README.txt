@@ -40,6 +40,9 @@ the unit tests want no errors.
 
 A few files have words of their own beside these: festivals.txt "north N" (every place at least that far north).
 
+crossings.txt (what stands at a level crossing: barriers, signs, deck) takes the most particular line, of equals the
+later one.
+
 A mountain on the horizon (a step of a place block in data/places)
 ------------------------------------------------------------------
 

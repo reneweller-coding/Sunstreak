@@ -49,6 +49,7 @@ enum class SfxE : uint8_t
     JINGLE,       ///< a station's ident (the strength picks its tune)
     HORN,         ///< a car's horn, a little different each time
     JET,          ///< jet engines coming over and away
+    BELL,         ///< a level crossing's bell, one stroke
     COUNT         ///< number of effects
 };
 
