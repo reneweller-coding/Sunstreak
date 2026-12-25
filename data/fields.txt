@@ -514,3 +514,7 @@ place:JAMUNA_CHARS                | patchwork | 30-70   | 40-90   | 0.45 | none
 place:BARISAL_DELTA               | paddies   | 20-45   | 25-50   | 0.45 | trees
 place:GADKHALI                    | strips    | 15-30   | 60-140  | 0.90 | bund
 place:RANGPUR_PLAIN               | patchwork | 30-60   | 40-80   | 0.90 | bund
+# --- Fill R02
+place:TURKISTAN | patchwork | 60-140 | 80-180 | 0.60 | ditch
+place:ZHETYSU | open | 100-200 | 100-220 | 0.45 | trees
+wild | place:ARAL_COAST, place:BALKHASH, place:ATYRAU_DELTA, place:USTYURT, place:ORKHON, place:BURABAY

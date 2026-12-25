@@ -1244,3 +1244,7 @@ outfit region:IRAQ/ERBIL | traditional | 28 | m | jacket trousers sash | turban:
 outfit region:IRAQ/ERBIL | traditional | 18 | f | longdress vest | headscarf:0.4 | bag:0.1 | top=C83A6A,2A8AA8,7A3AA8,D89030,2A8A5A accent=1E1E3A,8A1A3A,D8B040 head=1E1E24,D8B040,E8E4D8
 outfit region:IRAQ/ERBIL | everyday | 20 | m | shirt trousers | - | bag:0.05 | top=F2F0E8,8AA8C8,C8B890,3A3A44 bottom=1E1E24,3A4A6A,8A7A5A
 outfit region:IRAQ/ERBIL | everyday | 18 | f | longdress | headscarf:0.6 | bag:0.2 | top=5A3A6A,2A5A6A,8A2A3A,3A3A44,2A6A4A head=1E1E24,E8E4D8,6A3A4A
+# --- Fill R02
+outfit region:KAZAKHSTAN/TURKISTAN | traditional | 22 | m | shirt trousers vest | kufi:0.85 | - | top=ECE8E0,8A9AAA,3A4A5A bottom=2A2A30 accent=1E2A22 head=1E2A22,161618
+outfit region:KAZAKHSTAN/TURKISTAN | traditional | 45 | f | longdress | headscarf:0.8 | bag:0.1 shopping:0.1 | top=C8302A,2A6A8A,8A2A6A,2E8A5A,E8A030 head=E8E4D8,E8C040,C83A6A
+outfit region:MONGOLIA/OVORKHANGAI | traditional | 45 | any | robe sash | hat:0.3 flatcap:0.2 | - | top=2A5A8A,6A2A2A,3A4A2A,4A3A5A,7A4A2A accent=E8B830,E86A20,3A8A5A head=2A2A30,6A4A2A
