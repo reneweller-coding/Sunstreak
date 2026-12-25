@@ -556,7 +556,7 @@ shape ROYAL_PALMS
     fronds 0 15 -5 12 3 0.5 4A8A3A
 
 shape JHANDI_FLAGS
-    home TRINIDAD AND TOBAGO, GUYANA, SURINAME | 0.006 3 30 | country
+    home TRINIDAD AND TOBAGO, GUYANA, SURINAME, -place:RUPUNUNI | 0.006 3 30 | country
     # Prayer flags in a Hindu yard: tall bamboo poles each flying a triangular flag of red, yellow, white, pink or orange.
     repeat 6 0 0 1.2
     tube 0 0 -3 0 6 -3 0.05 3 C8B070

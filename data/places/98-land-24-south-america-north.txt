@@ -71,7 +71,7 @@ place SANTANDER | SANTANDER CANYONS | COLOMBIA | GOLDEN | SANTANDER
 
 place CONCEPCION_PARAGUAY | CONCEPCION PLAINS | PARAGUAY | GOLDEN | CONCEPCION
     land A2A04C 949442 B0A856
-    verge B4482A
+    verge A4684A
     hills 5 2 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
@@ -107,11 +107,11 @@ place ALTO_PARANA | ALTO PARANA | PARAGUAY | HAZE | ALTO PARANA
     fresh
     water 8A6244 0.6
     land 4A8432 528C38 3E7A2C
-    verge 7E4230
+    verge 80543F
     hills 18 7 5
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.35
-    fields 0.75 569438 844030 6EA23C
+    fields 0.75 569438 82553F 6EA23C
     p BROADLEAF 0.13 14 170
     c 2E6A2A
     p JUNGLE_TREE 0.03 60 180
@@ -235,7 +235,7 @@ place LOJA | LOJA | ECUADOR | MORNING | LOJA
 
 place RUPUNUNI | RUPUNUNI | GUYANA | GOLDEN | UPPER TAKUTU
     land AC9A52 9E8C46 B8A660
-    verge AC4626
+    verge A46A4C
     hills 4 1 1
     ranges 3C6474 8CAAC8 10
     drive 2 0.2 0.95 5
