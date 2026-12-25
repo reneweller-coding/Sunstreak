@@ -16,7 +16,8 @@ place KEDAH | KEDAH RICE BOWL | MALAYSIA | HAZE | ALOR SETAR
     p MOSQUE 0.001 50 160
     scatter RG_KEDAH_BARN 0.008 10 24
     scatter RG_NANAS_STALL 0.008 4 8
-    landmark RG_KERIANG 170 230
+    landmark RG_KERIANG 250 450
+    once 3
     landmark RG_KEDAH_BARN 10 22
     once 4
     landmark RG_KEDAH_HOUSE 15 28
@@ -43,8 +44,8 @@ place SARAWAK | SARAWAK | MALAYSIA | MIST | SIBU
     scatter RG_PEPPER_POSTS 0.012 8 20
     scatter RG_PEPPER_MATS 0.01 5 10
     scatter RG_LONGHOUSE 0.004 18 40
-    landmark RG_LONGHOUSE 20 36
-    once 4
+    landmark RG_LONGHOUSE 25 45
+    once 3
     landmark RG_PEPPER_POSTS 9 18
     once 4
     landmark RG_PEPPER_MATS 5 9
@@ -121,10 +122,10 @@ place MADURA | MADURA | INDONESIA | HAZE | EAST JAVA
     p MOSQUE 0.001 45 120
     scatter RG_MADURA_SALT 0.006 8 60
     scatter RG_TOBACCO_RACK 0.012 6 14
-    scatter RG_BULL_RACE 0.003 9 24
+    scatter RG_BULL_RACE 0.012 10 28
     landmark RG_SUMENEP 35 60
-    landmark RG_BULL_RACE 12 22
-    once 3
+    landmark RG_BULL_RACE 10 30
+    once 4
     landmark RG_MADURA_SALT 10 28
     once 4
     landmark RG_TOBACCO_RACK 6 12
@@ -150,7 +151,7 @@ place ILOCOS | ILOCOS | PHILIPPINES | GOLDEN | ILOCOS
     scatter RG_TOBACCO_RACK 0.012 6 14
     scatter RG_GARLIC_STALL 0.008 4 8
     scatter RG_KALESA 0.004 5 9
-    landmark RG_ILOCOS_CHURCH 30 50
+    landmark RG_ILOCOS_CHURCH 30 60
     once 3
     landmark RG_PAOAY_TOWER 26 44
     landmark RG_TOBACCO_RACK 6 12
@@ -203,8 +204,8 @@ place BATANES | BATANES | PHILIPPINES | OVERCAST | BASCO
     p ROCK 0.02 10 120
     scatter RG_IVATAN_WALL 0.04 6 30
     scatter RG_BATANES_CATTLE 0.008 9 30
-    landmark RG_NAIDI_LIGHT 55 90
-    once 2
+    landmark RG_NAIDI_LIGHT 60 150
+    once 3
     landmark RG_IVATAN_HOUSE 14 30
     once 3
     landmark RG_IVATAN_WALL 6 12
@@ -240,6 +241,9 @@ place SIARGAO | SIARGAO | PHILIPPINES | TROPICAL | SURIGAO
     once 3
     landmark RG_COCONUT_PILE 5 11
     once 4
+    landmark RG_SURF_TOWER 20 50
+    once 3
+
 
 place SEPIK | SEPIK RIVER | PAPUA NEW GUINEA | HAZE | WEWAK
     sea 0 1 -6
@@ -260,7 +264,8 @@ place SEPIK | SEPIK RIVER | PAPUA NEW GUINEA | HAZE | WEWAK
     p HUT 0.035 8 50
     scatter RG_SAGO 0.012 5 12
     scatter RG_BILUM_STALL 0.008 4 8
-    landmark RG_HAUS_TAMBARAN 30 55
+    scatter RG_HAUS_TAMBARAN 0.004 25 45
+    landmark RG_HAUS_TAMBARAN 25 45
     once 3
     landmark RG_SAGO 5 11
     once 4

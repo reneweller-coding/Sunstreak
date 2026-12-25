@@ -345,7 +345,7 @@ shape RG_NAIDI_LIGHT
     hip 0 5.8 4.6 2.4 2.2 1.0 0.3 B8302A
 
 shape RG_SURF_TOWER
-    home place:SIARGAO | 0.011 2 60 | shore
+    home place:SIARGAO | 0.040 2 60 | shore
     # Cloud 9 on Siargao: a wooden boardwalk out over the water to a three-storey thatched viewing tower.
     repeat 9 4.5 0 0
     box 0 1.3 0 2.3 0.1 1.0 A8845A
@@ -497,7 +497,7 @@ shape RG_CANDLENUT
     box -1.7 0.35 -0.6 0.3 0.35 0.26 D8D0B0
 
 shape RG_BULL_RACE
-    home place:MADURA | 0.005 8 40 | country
+    home place:MADURA | 0.018 10 30 | country
     # Karapan sapi: a pair of decked-out bulls under a yoke, a light wooden sled behind with its rider.
     animal browncow -0.75 0 1.2 90 run scale 1.05 coat A8683A
     animal browncow 0.75 0 1.2 90 run scale 1.05 coat B87848
@@ -694,3 +694,19 @@ shape RG_SUMENEP
     box 7.5 2.6 6.6 0.7 2.0 1.6 F0ECE0
     mirror
     hip 7.5 4.6 6.6 0.7 1.6 0.9 0.3 A8503A
+
+shape RG_SURF_PAVILION
+    home place:SIARGAO | 0.040 20 50 | water
+    # The surf boardwalk's thatched pavilion standing out in the sea, its plank walk running alongside the shore.
+    repeat 8 0 0 3.0
+    box 0 1.5 -22 1.0 0.12 1.5 B08A58
+    repeat 8 0 0 3.0
+    mirrorx
+    tube 0.85 -1.5 -22 0.85 2.5 -22 0.14 4 6A4A30
+    mirrorx
+    mirror
+    tube 2.8 -1.5 4.8 2.5 7.6 4.6 0.2 5 7A5434
+    box 0 1.5 3.0 3.2 0.14 3.2 B08A58
+    box 0 4.4 3.0 3.0 0.14 3.0 B08A58
+    hip 0 7.6 3.0 3.4 3.4 2.8 0.8 A88A48
+    person 0.8 4.55 3.4 0 watch man top tshirt D84830 bottom shorts 2A4A6A

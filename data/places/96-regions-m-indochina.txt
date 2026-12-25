@@ -12,7 +12,7 @@ place IRRAWADDY_DELTA | IRRAWADDY DELTA | MYANMAR | HAZE | PATHEIN
     bends 0.25 0.2 0.05
     fields 0.65
     p REEDS 0.2 2 60
-    p PALM 0.08 5 90
+    p PALM 0.25 6 100
     p BANANA 0.05 5 50
     p BAMBOO 0.04 8 80
     p BROADLEAF 0.04 10 140
@@ -21,11 +21,14 @@ place IRRAWADDY_DELTA | IRRAWADDY DELTA | MYANMAR | HAZE | PATHEIN
     p STUPA 0.002 40 140
     c F4F2EA D8A84A
     v 1
-    p BOAT 0.01 20 100
+    p BOAT 0.03 14 80
     c 6A4A30 C8B890
     floating
     scatter RG_THATCH_STACK 0.012 7 16
     scatter RG_PARASOL_STALL 0.008 4 7
+    scatter RG_DELTA_DIKE 0.02 8 30
+    scatter RG_DUCKS 0.012 7 22
+    scatter RG_DELTA_CREEK 0.01 10 36
     landmark RG_RICE_MILL 55 90
     once 3
     landmark VE_GOLD_STUPA 35 70
@@ -34,6 +37,11 @@ place IRRAWADDY_DELTA | IRRAWADDY DELTA | MYANMAR | HAZE | PATHEIN
     once 3
     landmark RG_THATCH_STACK 6 12
     once 4
+    landmark RG_DELTA_DIKE 8 25
+    once 4
+    landmark RG_DUCKS 7 20
+    once 4
+
 
 place CHIN_HILLS | CHIN HILLS | MYANMAR | MIST | MINDAT
     land 5E8A44 6E8E48 9A7A52
@@ -81,7 +89,8 @@ place KAYIN | KAYIN KARST | MYANMAR | MORNING | HPA-AN
     v 0
     scatter RG_BETEL_STALL 0.01 4 8
     scatter HERD_BUFFALO 0.004 10 30
-    landmark RG_ZWEGABIN 170 220
+    landmark RG_ZWEGABIN 350 600
+    once 4
     landmark RG_KYAUK_KALAT 60 90
     landmark VE_GOLD_STUPA 35 70
     once 2
@@ -106,7 +115,8 @@ place ISAN | ISAN | THAILAND | GOLDEN | BURIRAM
     p WAT 0.0015 40 140
     scatter RG_SILK_LOOM 0.01 7 14
     scatter RG_WATER_JARS_ISAN 0.012 7 16
-    landmark RG_PHANOM_PRANG 55 85
+    landmark RG_PHANOM_PRANG 30 60
+    once 3
     landmark VE_THAI_WAT 35 70
     once 2
     landmark THAI_RICE_BARN 16 32
@@ -132,8 +142,9 @@ place CENTRAL_PLAINS | CENTRAL PLAINS | THAILAND | HAZE | SUPHAN BURI
     p HOUSE 0.012 8 45
     p WAT 0.0025 35 130
     scatter RG_RICE_DRYING 0.012 4 10
+    scatter RG_PADDLE_BOAT 0.035 8 22
     landmark RG_DON_CHEDI 60 100
-    landmark RG_PADDLE_BOAT 9 20
+    landmark RG_PADDLE_BOAT 8 25
     once 4
     landmark VE_THAI_WAT 35 70
     once 3
@@ -212,9 +223,11 @@ place PLAIN_OF_JARS | PLAIN OF JARS | LAOS | MORNING | XIENGKHOUANG
     p GRASS_TUFT 0.3 1 40
     p HUT 0.02 9 60
     p HILLOCK 0.004 90 250
-    scatter RG_JARS_FEW 0.02 8 26
     scatter RG_PLAIN_CATTLE 0.006 9 30
-    landmark RG_JARS 28 55
+    scatter RG_JARS_FEW 0.03 7 26
+    scatter RG_JARS_GROUP 0.025 8 30
+    scatter RG_JAR_LID 0.015 7 24
+    landmark RG_JARS 12 30
     once 4
     landmark RG_HMONG_GRANARY 10 22
     once 4
@@ -272,10 +285,11 @@ place KAMPOT | KAMPOT | CAMBODIA | TROPICAL | KAMPOT
     p HUT 0.022 8 55
     p HOUSE 0.012 8 55
     p WAT 0.001 40 140
-    scatter RG_PEPPER_GARDEN 0.006 12 60
     scatter RG_SALT_CARRIERS 0.008 8 20
     scatter RG_PEPPER_STALL 0.008 4 8
-    landmark RG_PEPPER_GARDEN 22 40
+    scatter RG_PEPPER_GARDEN 0.025 11 36
+    scatter RG_SALT_PAN 0.02 10 36
+    landmark RG_PEPPER_GARDEN 10 40
     once 4
     landmark RG_SALT_STORE 25 50
     once 3
@@ -283,3 +297,6 @@ place KAMPOT | KAMPOT | CAMBODIA | TROPICAL | KAMPOT
     once 3
     landmark RG_PEPPER_STALL 4 7
     once 3
+    landmark RG_SALT_PAN 10 40
+    once 4
+
