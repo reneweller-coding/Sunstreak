@@ -1,0 +1,15 @@
+# Motorways beside the route (data/motorways.txt), first part.
+
+place MW_DE_A8 | AUTOBAHN A8 | GERMANY | MORNING | BADEN-WURTTEMBERG
+    like AUTOBAHN
+    hills 30 20 0
+    drive 4 1.6 1.0 1
+    bends 0.3 0.2 0.45
+    gantries 900
+    bridges 0.12 BEAM
+
+place MW_US_I80 | INTERSTATE 80 | USA | GOLDEN | NEBRASKA
+    like CORN_BELT
+    drive 4 1.1 1.0 0
+    bends 0.15 0.12 0.15
+    gantries 2400

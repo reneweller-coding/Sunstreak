@@ -42,6 +42,10 @@ struct RoadCustoms
     int     m_carriage = 0;                  ///< the lanes of each of its carriageways
     MedianE m_barrier = MedianE::STEEL;      ///< what parts the country's motorways
     MedianE m_island = MedianE::KERB;        ///< and its avenues
+    SoundWallE m_soundWall = SoundWallE::NONE;   ///< its motorways' noise barriers
+    float      m_soundShare = 0.0f;              ///< 0..1 of their length has one, either side for itself
+    OverpassE  m_overpass = OverpassE::BEAM;     ///< the bridges over its motorways
+    float      m_overpassEvery = 1800.0f;        ///< and how far apart they are (m)
 };
 
 // Delineator posts: a reflector scheme (the colours a post shows to the traffic of its own side and to the traffic

@@ -150,6 +150,13 @@ void forkNames( BiomeE left, BiomeE right, BiomeE from, std::string &a, std::str
 {
     a = borderName( left, from );
     b = borderName( right, from );
+    // A motorway is signed with its own name, and the road past it with the next place's.
+    if ( besideRoute( left ) || besideRoute( right ) )
+    {
+        a = biomeDef( left ).m_name ? biomeDef( left ).m_name : a;
+        b = biomeDef( right ).m_name ? biomeDef( right ).m_name : b;
+        return;
+    }
     if ( a != b ) return;
     const BiomeDef &l = biomeDef( left ), &r = biomeDef( right );
     if ( l.m_region && r.m_region && std::strcmp( l.m_region, r.m_region ) != 0 )

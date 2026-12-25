@@ -898,6 +898,7 @@ void Game::startJourney( int index )
     s.m_seed = ( hash64( 0x70A9ull + static_cast<uint64_t>( index ) * 1013 ) & 0x1FFFFFFFull ) | 1ull;
     s.m_params.m_biome = SceneryWorld;
     s.m_startBiome = static_cast<int>( list[static_cast<size_t>( index )].m_from );
+    s.m_params.m_goal = static_cast<int>( list[static_cast<size_t>( index )].m_to );
     startTrack( s, ModeE::RALLY );
     m_journey = index;
     m_code = "JOURNEY-" + std::to_string( index + 1 );
@@ -3031,7 +3032,7 @@ void Game::timeAttackRules( float h )
             if ( m_mode == ModeE::RALLY && m_journey >= 0 && m_journey < static_cast<int>( journeys().size() ) )
             {
                 const Journey &j = journeys()[static_cast<size_t>( m_journey )];
-                const int      left = routeStages( side < 0 ? fork.m_left : fork.m_right, j.m_to );
+                const int      left = routeStagesFrom( side < 0 ? fork.m_leftPos : fork.m_rightPos, j.m_to );
                 if ( left > 0 )
                     popup( format( "%d %s TO %s", left, left == 1 ? "STAGE" : "STAGES", biomeDef( j.m_to ).m_name ), "",
                            Gold, 0.7f, 3.0f, true );

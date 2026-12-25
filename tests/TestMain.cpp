@@ -520,7 +520,8 @@ int main( int argc, char **argv )
         bool once = true;
         for ( int b = 0; b < biomeCount(); ++b )
         {
-            const bool placed = biomeDef( static_cast<BiomeE>( b ) ).m_country != nullptr;
+            const bool placed = biomeDef( static_cast<BiomeE>( b ) ).m_country != nullptr &&
+                                !besideRoute( static_cast<BiomeE>( b ) );
             int        n = 0;
             for ( BiomeE r : worldRoute() ) n += static_cast<int>( r ) == b ? 1 : 0;
             once = once && n == ( placed ? 1 : 0 );
@@ -618,6 +619,61 @@ int main( int argc, char **argv )
             split = split && named == total;
             std::printf( "      %d forks in the first 40 stages from the white cliffs\n", forks );
             check( forks >= 3 && split && next, "forks at the borders" );
+        }
+        {   // The motorways run beside the route: a fork offers one instead of the next place, and it comes out where that
+            // place's road does. None comes unasked, none twice, and a journey's goal is not passed by.
+            bool whole = !motorways().empty();
+            for ( BiomeE way : motorways() )
+            {
+                const BiomeDef &d = biomeDef( way );
+                GeoPoint        g;
+                const int       pos = MotorwayPos + static_cast<int>( &way - motorways().data() );
+                bool            near = false;
+                for ( int p = 0; p < static_cast<int>( worldRoute().size() ) && !near; ++p )
+                    for ( int w : motorwaysAt( p ) ) near = near || w == pos;
+                const bool good = d.m_country && d.m_road == RoadE::MOTORWAY && d.m_carriage >= 2 && placeLocation( way, g ) &&
+                                  routeIndex( way ) < 0 && routePlace( pos ) == way && near;
+                if ( !good ) std::printf( "      motorway %s is not whole\n", biomeKey( way ).c_str() );
+                whole = whole && good;
+            }
+            check( whole, "every motorway has its country, its road, its place on the map and a place beside it" );
+            TrackParams tour;
+            tour.m_biome = SceneryWorld;
+            const int de = biomeId( "RHINE_VALLEY" );
+            int       offered = 0, taken = 0;
+            bool      unasked = false, comesOut = true, once = true, goal = true;
+            for ( uint64_t seed = 1; seed <= 12; ++seed )
+            {
+                Track            world( seed, tour, de );
+                std::vector<int> driven;
+                for ( int st = 0; st < 40; ++st )
+                {
+                    const Fork f = world.fork( st );
+                    const bool left = f.m_exists && besideRoute( f.m_left ), right = f.m_exists && besideRoute( f.m_right );
+                    if ( !left && !right ) continue;
+                    ++offered;
+                    unasked = unasked || besideRoute( world.stageBiome( st + 1 ) );   // no choice yet: on along the route
+                    const BiomeE main = left ? f.m_right : f.m_left, way = left ? f.m_left : f.m_right;
+                    world.choose( st, left ? -1 : 1 );
+                    ++taken;
+                    once = once && std::find( driven.begin(), driven.end(), static_cast<int>( way ) ) == driven.end();
+                    driven.push_back( static_cast<int>( way ) );
+                    comesOut = comesOut && world.stageBiome( st + 1 ) == way && f.m_leftPos == f.m_rightPos;
+                    // After it the place that follows the one it passed by (over the sea there is a stage between).
+                    const BiomeE out = world.stageBiome( st + 2 );
+                    if ( !biomeDef( out ).m_underwater && biomeDef( out ).m_crossing == CrossingE::NONE )
+                        comesOut = comesOut && out == routePlace( routeIndex( main ) + 1 );
+                    // A journey to the place it passes by is not offered the motorway.
+                    TrackParams trip = tour;
+                    trip.m_goal = static_cast<int>( main );
+                    Track to( seed, trip, de );
+                    to.setTourChoices( [&] { auto c = world.tourChoices(); c.resize( static_cast<size_t>( st ) ); return c; }() );
+                    const Fork g = to.fork( st );
+                    goal = goal && !( g.m_exists && ( besideRoute( g.m_left ) || besideRoute( g.m_right ) ) );
+                }
+            }
+            std::printf( "      motorways offered %d times in 12 tours of 40 stages from the Rhine\n", offered );
+            check( offered >= 6 && !unasked && comesOut && once && goal, "forks to the motorways beside the route" );
         }
         {   // Between landmasses the tour drives a stage on the sea floor: the white cliffs to Brittany under the Channel.
             const auto &route = worldRoute();
