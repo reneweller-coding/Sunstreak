@@ -358,6 +358,9 @@ place BASHKORTOSTAN | BASHKIR URALS | RUSSIA | MORNING | VOLGA
     c 5A8A78 5A5E60
     scatter LOG_BEEHIVES 0.006 8 40 1 1
     scatter RG_WOODPILE 0.004 8 30 1 1
+    # --- Own L17
+    landmark OW_BK_SHIHAN 160 220
+    once 1
 
 place TOMSK | TOMSK | RUSSIA | WINTER | SIBERIA
     town

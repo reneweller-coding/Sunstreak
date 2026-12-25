@@ -60,6 +60,9 @@ place GUILIN | GUILIN | CHINA | MIST | GUANGXI
     c 6A5A3A D8C8A0
     floating
     p COTTAGE 0.01 8 60
+    # --- Own L17
+    landmark OW_GL_DRAGON_BRIDGE 30 60
+    once 1
 
 place ZHANGJIAJIE | ZHANGJIAJIE | CHINA | MIST | HUNAN
 park forest

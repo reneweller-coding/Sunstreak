@@ -25,6 +25,11 @@ place BASQUE_COAST | BASQUE COAST | SPAIN | MORNING | BASQUE COUNTRY
     pastel
     floating
     p PINE 0.08 10 100
+    # --- Own L17
+    landmark OW_BS_GAZTELUGATXE 80 150
+    once 1
+    landmark OW_BS_FLYSCH 40 90
+    once 2
 
 place RIOJA | RIOJA | SPAIN | GOLDEN | LA RIOJA
     land A88A5A 9C7E52 9A8A68

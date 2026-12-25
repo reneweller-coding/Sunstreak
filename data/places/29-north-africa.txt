@@ -170,6 +170,9 @@ place MEROE | MEROE | SUDAN | DESERT | RIVER NILE
     p ROCK 0.08 3 60
     p RUIN 0.004 30 150
     p ADOBE 0.01 8 60
+    # --- Own L17
+    landmark OW_MR_PYRAMID_FIELD 60 120
+    once 2
 
 place LUXOR | LUXOR | EGYPT | NOON | LUXOR
     local الأقصر
