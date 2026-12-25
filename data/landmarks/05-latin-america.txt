@@ -56,17 +56,19 @@ shape SUN_PYRAMID
     box 40 0.5 0 3 0.5 70 B8A08A
 
 shape CERRO_DE_LA_SILLA
-    # Monterrey's saddle mountain.
-    rock 0 0 -115 320 150 320 62664E top 455A2E table 0 rough 1.5 seed 11
-    rock -14 70 -140 150 150 150 767466 top 505C38 table 0 rough 2 seed 3
-    rock 0 0 115 290 132 290 69684F top 48592F table 0 rough 1.5 seed 8
-    rock 6 62 135 130 112 130 7E7A6A top 525E3A table 0 rough 2 seed 5
+    # Monterrey's saddle mountain: two bare summits, the dip of the saddle between them, green flanks below.
+    rock 0 0 0 300 104 420 56643C table -0.15 rough 1.3 seed 11
+    rock -4 0 -112 320 216 340 666A50 table -0.6 rough 1.5 seed 3
+    rock 0 0 118 300 170 320 6A6C52 table -0.55 rough 1.5 seed 5
+    rock 40 0 -20 260 70 520 4E6238 table -0.2 rough 1.2 seed 7
 
 shape EL_ARCO
     # Land's End at Cabo San Lucas: the rock arch in the sea.
-    rock 0 0 -20 26 44 32 B8A890 top CCC0A8 table 0.35 rough 1.4 seed 6
-    rock 0 0 18 24 36 27 AEA088 top C4B89E table 0.25 rough 1.5 seed 11
-    tbox 0 15 -10 5 3 0 26 -5 5 8 B4A48C
-    tbox 0 15 9 4 3 0 26 4 5 8 AA9C84
-    tbox 0 25.5 -1 6 12 0 31 -2 4 9 BCAC92
+    rock -1 0 -25 28 46 36 B8A890 top CCC0A8 table 0.35 rough 1.4 seed 6
+    rock 0 0 22 25 35 30 AEA088 top C4B89E table 0.4 rough 1.5 seed 11
+    rock 0 18.5 0 19 17 52 B4A48C top CCC0A8 table 0.55 rough 0.7 seed 3
+    tbox 0 12 -11.5 4.4 2 0 20.5 -8 5 5.5 A3957C
+    tbox 0 12 11.5 4.4 2 0 20.5 8 5 5.5 9C8E76
+    box 0 19.6 0 4.6 0.8 13 8E816A
+    rock 6 0 46 13 12 14 A89A82 table 0.2 rough 1.6 seed 4
     box 0 0.2 0 30 0.2 50 2A7AA8 water

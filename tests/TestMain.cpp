@@ -883,6 +883,7 @@ int main( int argc, char **argv )
                 { "rock 5 1 -3 20 30 40 A08060", 250, 500 },
                 { "rock 5 1 -3 20 30 40 A08060 strata 7 c2 806040 top 507030 table 1 rough 1.5 seed 4", 250, 500 },
                 { "rock 5 1 -3 20 30 40 A08060 strata 2 table 0.5", 250, 500 },
+                { "rock 5 1 -3 20 30 40 A08060 top 507030 table -1 rough 1.5", 150, 500 },
                 { "cliff 5 1 -3 20 30 40 A08060", 300, 700 },
                 { "cliff 5 1 -3 20 30 40 A08060 strata 8 top 507030 notch 4 6 9", 300, 700 },
                 { "cliff 5 1 -3 20 30 40 A08060 strata 3 notch -5 3 40", 300, 700 },

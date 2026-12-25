@@ -273,7 +273,7 @@ Color colourOf( const RockSpec &spec, int layer )
 
 /**
  * @brief The share of its half width a rock has at a height, by its form.
- * @param[in] table  0 dome, 0.5 steep with a round top, 1 table mountain with a scree foot
+ * @param[in] table  -1 a mountain's peak, 0 dome, 0.5 steep with a round top, 1 table mountain with a scree foot
  * @param[in] t      0 foot .. 1 top
  * @return 0..1
  */
@@ -283,7 +283,12 @@ float profile( float table, float t )
     const float over = std::max( 0.0f, ( t - 0.62f ) / 0.38f );
     const float steep = ( 1.0f - 0.16f * t ) * std::sqrt( 1.0f - 0.72f * over * over );
     const float flat = t < 0.26f ? 1.0f - 0.23f * std::pow( t / 0.26f, 0.7f ) : 0.77f - 0.07f * ( t - 0.26f );
-    const float u = clampf( table, 0.0f, 1.0f ) * 2.0f;
+    if ( table < 0.0f )
+    {   // Flanks that steepen towards a small summit.
+        const float peak = 0.05f + 0.95f * std::pow( 1.0f - t, 1.25f );
+        return lerpf( dome, peak, std::min( 1.0f, -table ) );
+    }
+    const float u = std::min( table, 1.0f ) * 2.0f;
     return u < 1.0f ? lerpf( dome, steep, u ) : lerpf( steep, flat, u - 1.0f );
 }
 
@@ -293,7 +298,7 @@ void buildRock( MeshBuilder &m, const RockSpec &spec )
 {
     const float hw = spec.m_size.x * 0.5f, hd = spec.m_size.z * 0.5f, high = spec.m_size.y;
     const float amp = clampf( spec.m_rough * 0.18f, 0.0f, 0.4f );
-    const float table = clampf( spec.m_table, 0.0f, 1.0f );
+    const float table = clampf( spec.m_table, -1.0f, 1.0f );
 
     const std::vector<Level> cuts = levels( spec, 10, 8 );
     // Corners: more round a large rock, fewer where it narrows towards the top (no meridians run up a dome).
@@ -314,7 +319,7 @@ void buildRock( MeshBuilder &m, const RockSpec &spec )
     }
 
     const float dip = dice( spec, 1 ) * Tau;   // the way the layers tilt
-    const float power = lerpf( 2.15f, 3.4f, table );
+    const float power = lerpf( 2.15f, 3.4f, std::max( 0.0f, table ) );
     const float stretch = clampf( large / std::max( 6.0f, high ), 1.0f, 2.2f );   // a long rock has more ribs
     std::vector<Line>  rings;
     std::vector<float> heights;

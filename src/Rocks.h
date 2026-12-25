@@ -30,7 +30,7 @@ struct RockSpec
     Color    m_second = { 132, 123, 114, 255 };   ///< c2: every other layer, or a dune's lee side
     Color    m_top = { 0, 0, 0, 0 };   ///< top: what faces up in the upper third; alpha 0: none
     int      m_strata = 0;           ///< how many layers it shows, 0: none
-    float    m_table = 0.0f;         ///< 0 a rounded dome, 0.5 steep sides with a round top, 1 a table mountain
+    float    m_table = 0.0f;         ///< -1 a peak, 0 a rounded dome, 0.5 steep with a round top, 1 a table mountain
     float    m_rough = 1.0f;         ///< how deep its ribs and gullies are
     uint64_t m_seed = 1;             ///< the same seed gives the same rock
     float    m_notchAt = 0.0f;       ///< a cliff's niche: where along z, from its middle

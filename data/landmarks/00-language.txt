@@ -46,9 +46,10 @@
 #   dome x y z r [height] COLOUR                       a half sphere standing on its rim
 #   rock x y z W H D COLOUR [strata N] [c2 C] [top C]  a grown rock: W along x, H high, D along z, x y z the middle of
 #        [table T] [rough R] [seed K]                  its foot. strata N broken beds, every second one in c2; top:
-#                                                      the colour of what faces up in the upper third; table 0 a
-#                                                      rounded dome, 0.5 steep sides and a round head, 1 a table
-#                                                      mountain on its scree; rough 0..2 how ribbed (1)
+#                                                      the colour of what faces up in the upper third; table -1
+#                                                      a mountain's peak, 0 a rounded dome, 0.5 steep sides and
+#                                                      a round head, 1 a table mountain on its scree;
+#                                                      rough 0..2 how ribbed (1)
 #   cliff x y z W H D COLOUR [strata N] [c2 C] [top C]  a rock wall facing the road, W deep, D long, its ends falling
 #        [rough R] [seed K] [notch X WN HN]            back in steps. notch: a niche or cleft X along z from the
 #                                                      middle, WN wide, HN high (above 0.8 H: open to the sky)
