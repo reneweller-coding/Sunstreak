@@ -1367,7 +1367,7 @@ const RouteData &routeData()
 
 constexpr float HomeBudget = 0.05f;   ///< the most a place strews of the shapes at home there, per segment and side
 constexpr float HomeShared = 0.018f;  ///< how much of it is left at least for its country's shapes, beside its own
-constexpr float TownOwn = 0.042f;     ///< how much of its own a town strews: something of it every 60 m of street
+constexpr float TownOwn = 0.024f;     ///< how much of its own a town strews: something of it every 100 m of street
 
 /** @brief A shape at home somewhere: how its places strew it (a "home" line of data/landmarks). */
 struct Home
@@ -1662,6 +1662,7 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
             r.m_free = h->m_free;
             r.m_away = h->m_away;
             r.m_coast = h->m_coast > 0;
+            r.m_own = n < own && builtUp( d ) && !h->m_stand && !h->m_water && !h->m_shore && !h->m_climb && h->m_coast <= 0;
             r.m_variant = static_cast<int16_t>( h->m_variant );
             d.m_props.push_back( r );
             strewn[static_cast<size_t>( h->m_variant - compiledLandmarks() )] = true;

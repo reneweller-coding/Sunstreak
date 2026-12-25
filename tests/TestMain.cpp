@@ -4481,6 +4481,7 @@ int main( int argc, char **argv )
         }
         size_t heaviest = 0, farthest = 0, walled = 0, ends = 0;
         float  out = 0.0f, past = 0.0f;
+        std::string        worst;
         std::set<EndKindE> kinds;
         std::set<const DataShape *> seen;
         for ( const BuildingStyle *style : buildingStyles() )
@@ -4520,13 +4521,18 @@ int main( int argc, char **argv )
                             {
                                 const float x = m->positions()[i], y = m->positions()[i + 1], z = m->positions()[i + 2];
                                 out = std::max( out, face.m_side * z - face.m_plane );
-                                past = std::max( { past, left - x, x - right, y - height, -y - 0.45f } );   // (a plinth goes into the ground)
+                                const float over = std::max( { left - x, x - right, y - height, -y - 0.45f } );   // (a plinth goes into the ground)
+                                if ( over > past )
+                                {
+                                    past = over;
+                                    worst = shape->m_name + " in " + towns[t]->m_name + ", wall " + std::to_string( static_cast<int>( kind ) );
+                                }
                             }
                     }
                 }
             }
-        std::printf( "      end walls: %zu of %zu ends, near %zu triangles at most, far %zu; out %.2f m, past the face %.2f, %zu kinds\n",
-                     walled, ends, heaviest, farthest, out, past, kinds.size() );
+        std::printf( "      end walls: %zu of %zu ends, near %zu triangles at most, far %zu; out %.2f m, past the face %.2f (%s), %zu kinds\n",
+                     walled, ends, heaviest, farthest, out, past, worst.c_str(), kinds.size() );
         check( everywhere, "every place has a wall line" );
         check( walled > ends / 2 && kinds.size() >= 10, "house ends are found and dressed in many ways" );
         check( heaviest <= EndNearBudget && farthest <= EndFarBudget, "end walls keep to their triangle budgets" );

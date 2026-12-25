@@ -716,6 +716,7 @@ struct PropRule
     bool      m_free = false;      ///< turns as it will (the places' other shapes face the road with their fronts, +x)
     bool      m_away = false;      ///< turned half round, its back to the road (its own water lies on its +x side)
     bool      m_coast = false;     ///< stands on the sea side as far as the land goes (a lighthouse, a tower)
+    bool      m_own = false;       ///< what a town alone has: comes at a steady beat along its streets, not by chance
 };
 
 /** @brief How a bridge is built. */

@@ -693,6 +693,21 @@ SellerSpot sellerSpotOf( const std::string &name, const MeshBuilder &shape )
     return spots.emplace( name, spot ).first->second;
 }
 
+/**
+ * @brief Whether a segment of a town lies where a cross street goes off (every fourth plot, SideStreet.h).
+ * @param[in] j         segment
+ * @param[in] plotSegs  segments per plot
+ * @return true: what stands at the road is dropped there
+ */
+bool nearCrossStreet( long j, long plotSegs )
+{
+    const long  round = 4 * plotSegs, in = ( ( j % round ) + round ) % round;
+    const float middle = ( static_cast<float>( plotSegs / 2 ) + 0.5f ) * SegmentLength;
+    float       off = std::abs( ( static_cast<float>( in ) + 0.5f ) * SegmentLength - middle );
+    off = std::min( off, static_cast<float>( round ) * SegmentLength - off );
+    return off < SideHalfTaken + 0.5f * SegmentLength;
+}
+
 }   // namespace
 
 bool townPlace( const BiomeDef &rule )
@@ -5097,6 +5112,22 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                         spot = !tunnel && local == where && right == ( side > 0 );
                     }
                     if ( !spot ) continue;
+                }
+                else if ( pr.m_own && plots.m_city )
+                {
+                    // What a town alone has comes at a steady beat, clear of the cross streets, and twice as often where
+                    // the other side is water, which has none of it.
+                    const bool otherWet = ( side < 0.0f ? A.m_terrain.m_waterRight : A.m_terrain.m_waterLeft ) > 0.5f;
+                    const long every = std::max( 4L, std::lround( ( otherWet ? 0.5f : 1.0f ) / std::max( 0.001f, pr.m_chance ) ) );
+                    bool       turn = false;
+                    for ( long beat = j / every; beat >= std::max( 0L, j / every - 1 ) && !turn; --beat )
+                    {
+                        long spot = beat * every +
+                                    static_cast<long>( hashFloat( key + 31, static_cast<uint64_t>( beat ) ) * static_cast<float>( every ) );
+                        for ( int step = 0; step < 6 && nearCrossStreet( spot, plotSegs ); ++step ) ++spot;
+                        turn = spot == j;
+                    }
+                    if ( !turn ) continue;
                 }
                 else if ( h0 >= pr.m_chance )
                 {

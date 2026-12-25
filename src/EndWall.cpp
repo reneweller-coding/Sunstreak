@@ -797,10 +797,11 @@ void stairs( Painter &p, const EndRect &r )
     {
         const float wide = w * 0.11f;
         const float run = w * 0.28f;
-        const float a = ( fromLeft ? u1 - run : u0 ) + 0.1f + static_cast<float>( i ) * ( wide + 0.2f );
+        const float eave = std::min( 0.05f, w * 0.01f );
+        const float a = ( fromLeft ? u1 - run : u0 ) + w * 0.02f + static_cast<float>( i ) * ( wide + w * 0.03f );
         const float v = v0 + rise * static_cast<float>( n ), top = std::min( r.m_y1 - 0.25f, v + h * ( 0.08f + 0.03f * static_cast<float>( i ) ) );
         p.rect( a, a + wide, v, top, 1, Steps[( first + 3 + static_cast<size_t>( i ) * 2 ) % 7] );
-        p.tri( { a - 0.05f, top }, { a + wide + 0.05f, top }, { a + wide * 0.5f, top + 0.22f }, 2, Color{ 150, 66, 50, 255 } );
+        p.tri( { a - eave, top }, { a + wide + eave, top }, { a + wide * 0.5f, top + 0.22f }, 2, Color{ 150, 66, 50, 255 } );
         p.rect( a + wide * 0.3f, a + wide * 0.7f, v + ( top - v ) * 0.35f, v + ( top - v ) * 0.7f, 2, Shadow );
     }
     p.farRect( u0, u1, v0, r.m_y1, 0, sky );
