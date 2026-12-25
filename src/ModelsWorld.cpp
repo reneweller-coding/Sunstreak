@@ -1856,18 +1856,28 @@ void Models::buildWorldProps()
                     Vector3{ 1.0f, 1.9f - 0.4f * ( i % 2 ), 1.0f }, keyB( 0.8f + 0.08f * i ), 991 + i + 3 * v, 0.5f );
     }
     for ( int v = 0; v < 2; ++v )
-    {   // Natural arch.
+    {   // Natural arch: a bow of weathered rock, thick at its feet and thin at the crown, on a heap of its own rubble.
         MeshBuilder &m = keyed( PropKindE::ARCH, 0.0f, FacingE::FREE, rgb( 200, 112, 70 ) );
-        const float  span = 22.0f + 8.0f * v, h = 18.0f + 4.0f * v;
-        m.taperedBox( Vector3{ -span * 0.5f, 0, 0 }, Vector2{ 5.0f, 4.0f }, Vector3{ -span * 0.45f, h, 0 },
-                      Vector2{ 3.6f, 3.0f }, keyA( 0.9f ) );
-        m.taperedBox( Vector3{ span * 0.5f, 0, 0 }, Vector2{ 4.6f, 4.0f }, Vector3{ span * 0.45f, h, 0 },
-                      Vector2{ 3.4f, 3.0f }, keyA( 0.85f ) );
-        for ( int i = 0; i < 6; ++i )
+        const float  span = 22.0f + 8.0f * v, h = 21.0f + 4.0f * v;
+        constexpr int Stones = 13;
+        for ( int i = 0; i < Stones; ++i )
         {
-            const float t = static_cast<float>( i ) / 5.0f, x = lerpf( -span * 0.45f, span * 0.45f, t );
-            const float y = h + 3.0f * std::sin( t * 3.14159f );
-            m.box( Vector3{ x, y + 1.5f, 0 }, Vector3{ span * 0.11f, 2.6f, 2.6f }, keyA( 0.95f ) );
+            const float t = static_cast<float>( i ) / static_cast<float>( Stones - 1 );
+            const float a = t * 3.14159f, foot = std::fabs( std::cos( a ) );
+            const float x = -span * 0.5f * std::cos( a ) * ( i * 2 < Stones ? 1.08f : 0.94f );
+            const float thick = 2.3f + 2.6f * foot * foot + 0.35f * std::sin( 2.7f * i + v );
+            m.blob( Vector3{ x, h * std::pow( std::sin( a ), 0.7f ), 0.5f * std::sin( 1.9f * i ) },
+                    Vector3{ thick * 1.15f, thick * 1.1f, thick }, keyA( 0.9f + 0.09f * std::sin( 3.3f * i + v ) ),
+                    1071 + i + 20 * v, 0.28f );
+        }
+        for ( int side = -1; side <= 1; side += 2 )
+        {   // The feet stand in stacked layers.
+            const float x = side * span * 0.52f;
+            m.cylinder( Vector3{ x, -2.0f, 0 }, 6.4f, 5.4f, 5.0f, 8, keyA( 0.8f ), {}, 0.4f * v );
+            m.cylinder( Vector3{ x, 3.0f, 0.3f }, 5.6f, 4.4f, 5.0f, 8, keyA( 0.94f ), {}, 0.7f );
+            m.cylinder( Vector3{ x, 2.7f, 0.2f }, 5.5f, 5.5f, 0.6f, 8, keyA( 0.66f ), {}, 0.5f );
+            m.blob( Vector3{ x * 1.25f, -0.4f, side * 3.5f }, Vector3{ 5.2f, 2.0f, 4.2f }, keyA( 0.78f ), 1111 + side + 5 * v,
+                    0.45f );
         }
     }
     for ( int v = 0; v < 3; ++v )
@@ -1927,16 +1937,35 @@ void Models::buildWorldProps()
         m.blob( Vector3{ 20.0f, 0.0f, 10.0f }, Vector3{ 30.0f, 18.0f, 18.0f }, keyA( 0.85f ), 1041 + v, 0.2f );
     }
     for ( int v = 0; v < 2; ++v )
-    {   // Tepui: sheer cliffs, a green top, a waterfall.
+    {   // Table mountain: a wall of uneven buttresses with dark courses, scree at its foot, bushes on the flat top; one of
+        // the two has a waterfall.
         MeshBuilder &m = keyed( PropKindE::TEPUI, 0.0f, FacingE::FREE, rgb( 120, 96, 86 ), rgb( 76, 108, 60 ) );
         const float  w = 70.0f + 20.0f * v, h = 70.0f;
-        m.taperedBox( Vector3{ 0, -5.0f, 0 }, Vector2{ w, w * 0.6f }, Vector3{ 0, h, 0 },
-                      Vector2{ w * 0.92f, w * 0.55f }, keyA( 0.9f ) );
-        m.taperedBox( Vector3{ 0, -5.0f, 0 }, Vector2{ w * 1.25f, w * 0.8f }, Vector3{ 0, h * 0.35f, 0 },
-                      Vector2{ w * 1.0f, w * 0.62f }, keyB( 0.7f ) );
-        m.blob( Vector3{ 0, h + 1.0f, 0 }, Vector3{ w * 0.9f, 3.0f, w * 0.52f }, keyB( 1.0f ), 1051 + v, 0.3f );
-        m.quad( Vector3{ w * 0.93f, h, -3 }, Vector3{ w * 0.93f, h, 3 }, Vector3{ w * 1.05f, h * 0.35f, 4 },
-                Vector3{ w * 1.05f, h * 0.35f, -4 }, rgb( 236, 240, 244 ), Mat{ 0.25f, 0.3f } );
+        const auto   wave = [ v ]( int i, float f ) { return std::sin( f * static_cast<float>( i + 1 ) + 2.1f * v ); };
+        m.taperedBox( Vector3{ 0, -5.0f, 0 }, Vector2{ w * 0.86f, w * 0.5f }, Vector3{ 0, h * 0.97f, 0 },
+                      Vector2{ w * 0.8f, w * 0.45f }, keyA( 0.8f ) );
+        constexpr int Walls = 17;
+        for ( int i = 0; i < Walls; ++i )
+        {
+            const float a = Tau * i / Walls + 0.1f * wave( i, 1.7f );
+            const float r = w * ( 0.17f + 0.045f * wave( i, 2.9f ) );
+            const float x = std::cos( a ) * w * 0.8f, z = std::sin( a ) * w * 0.45f;
+            const float top = h * ( 0.97f + 0.05f * wave( i, 4.3f ) );
+            const Color rock = keyA( 0.93f + 0.1f * wave( i, 3.7f ) );
+            m.cylinder( Vector3{ x, -5.0f, z }, r * 1.16f, r, top * 0.6f + 5.0f, 6, rock, {}, 0.9f * i );
+            m.cylinder( Vector3{ x, top * 0.6f, z }, r * 1.03f, r * 1.03f, h * 0.025f, 6, keyA( 0.62f ), {}, 0.9f * i );
+            m.cylinder( Vector3{ x, top * 0.625f, z }, r * 0.96f, r * 0.86f, top * 0.375f, 6, rock, {}, 0.9f * i + 0.3f );
+            m.blob( Vector3{ x * 0.97f, top, z * 0.97f }, Vector3{ r * 0.95f, 2.2f, r * 0.95f }, keyB( 0.86f ), 1151 + i + 20 * v,
+                    0.45f );
+            if ( i % 2 == 0 )   // Scree, overgrown.
+                m.blob( Vector3{ x * 1.16f, 0.0f, z * 1.25f }, Vector3{ r * 1.9f, h * ( 0.24f + 0.05f * wave( i, 5.1f ) ), r * 1.7f },
+                        keyB( 0.72f + 0.06f * wave( i, 1.3f ) ), 1191 + i + 20 * v, 0.35f );
+        }
+        m.blob( Vector3{ 0, h * 0.98f, 0 }, Vector3{ w * 0.86f, 4.5f, w * 0.5f }, keyB( 1.0f ), 1051 + v, 0.3f );
+        if ( v == 0 )
+            m.quad( Vector3{ w * 1.0f, h * 0.96f, -2.4f }, Vector3{ w * 1.0f, h * 0.96f, 2.4f },
+                    Vector3{ w * 1.09f, h * 0.2f, 3.4f }, Vector3{ w * 1.09f, h * 0.2f, -3.4f }, rgb( 236, 240, 244 ),
+                    Mat{ 0.25f, 0.3f } );
     }
     for ( int v = 0; v < 2; ++v )
     {   // Volcano: a wide cone, a snow cap, a crater.
