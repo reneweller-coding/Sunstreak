@@ -137,3 +137,8 @@ fresh 80 | place:MECCA, place:MEDINA, place:ERBIL
 fresh 72 | place:DAMMAM, place:KHAMIS_MUSHAIT, place:MOSUL
 cars 30 0.25 | place:MECCA, place:MEDINA, place:DAMMAM
 walls dust 0.3 | place:NAJAF, place:KARBALA
+
+# --- Fill M03
+fresh 90 | place:CAPE_CORAL, place:PALM_BAY
+walls damp 0.25 | place:TAMPA, place:JACKSONVILLE
+walls damp 0.15 | place:ORLANDO

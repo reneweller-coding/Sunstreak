@@ -1217,3 +1217,14 @@ tree       | place:KHAMIS_MUSHAIT | none
 furniture  | place:MECCA, place:MEDINA | DT_GULF_COOLER*3 WATER_JARS BOLLARDS_STONE*2 BINS_SORTED BENCH_STONE
 furniture  | place:NAJAF, place:KARBALA | WATER_JARS*3 DT_TEA_URN*2 BENCH_WOOD*2 BIN_IRON
 furniture  | place:ERBIL, place:MOSUL | BENCH_WOOD*2 PLANTER_FLOWERS*2 DT_TEA_URN BIN_IRON
+
+# --- Fill M03
+tree | place:ATLANTA | MAPLE*2 CHERRY
+tree | place:TAMPA, place:PALM_BAY, place:CAPE_CORAL | PALM
+tree | place:ORLANDO, place:JACKSONVILLE | PLANE*2 PALM
+tree | place:CHARLOTTE | PLANE*3 LINDEN
+tree | place:RALEIGH | LINDEN*2 MAPLE
+lamp | place:TAMPA | LAMP_GLOBES | reach=0
+lamp | place:ORLANDO | LAMP_CANDELABRA | reach=0
+wires | place:ATLANTA, place:PALM_BAY | loose
+wires | place:CAPE_CORAL | none

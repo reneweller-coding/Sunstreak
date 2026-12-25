@@ -492,3 +492,10 @@ CONCRETE | place:KHAMIS_MUSHAIT | B4A890 8C806C | size=1.4
 TILES    | place:BASRA | C0A880 8A6A50 | size=0.35
 SLABS    | place:MOSUL | D4CCB8 8A9094 | size=0.55
 BRICK    | place:ERBIL | C89C68 9A6A44 | size=0.3
+
+# --- Fill M03
+HEX | place:ATLANTA | A8A49C 6E6A64 | size=0.5
+BRICK | place:TAMPA | B06A4C 7A4434 | size=0.5
+BRICK | place:ORLANDO | A8543C 744030 | size=0.6
+BRICK | place:RALEIGH | 9A4C3A 6A342A | size=0.5
+SLABS | place:CHARLOTTE | B8A898 8A7868 | size=0.8
