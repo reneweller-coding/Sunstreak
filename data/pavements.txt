@@ -654,3 +654,12 @@ SLABS    | place:BENGBU | C0AE90 8E8068 | size=0.5
 SETTS    | place:LUAN | 7C8886 56605E | size=0.35
 TILES    | place:NANNING | D0B8A0 A87860 | size=0.4
 TILES    | place:LIUZHOU | C8B4BC 9A8890 | size=0.4
+# --- Fill M28
+SLABS    | place:JODHPUR | C88C6A A46A4C | size=0.7
+SLABS    | place:KOTA | 8C988C 6A766C | size=0.8
+SETTS    | place:KOCHI | A89C8C 7C7264 | size=0.4
+TILES    | place:KOZHIKODE | B86A4A 94503A | size=0.3
+CONCRETE | place:GUWAHATI, place:SILIGURI | A8A498 86827A | size=0.8
+BRICK    | place:HUBBALLI | A45A3C 7C3E2A | size=0.25
+CHECKER  | place:MYSURU | D8C8A8 B8705A | size=0.4
+HEX      | place:DEHRADUN | B08878 8A6458 | size=0.3

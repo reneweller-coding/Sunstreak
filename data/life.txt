@@ -467,3 +467,10 @@ anglers | place:HEFEI, place:WUHU, place:BENGBU, place:LUAN, place:LIUZHOU | wat
 tea_picking | place:LUAN | field | spring, summer | 0.2
 washing_line | place:HUAINAN | town | warm | 0.06
 kites | place:ZHANGJIAKOU | town | any | 0.03
+# --- Fill M28
+anglers | place:KOCHI, place:KOZHIKODE, place:GUWAHATI | water | any | 0.12
+boat_launch | place:KOCHI, place:GUWAHATI, place:HUBBALLI | water | any | 0.10
+bathing | place:KOTA | water | any | 0.10
+football | place:KOZHIKODE, place:SILIGURI | town | any | 0.04
+cricket | place:HUBBALLI, place:KOTA | town | any | 0.04
+kites | place:JODHPUR | town | any | 0.08

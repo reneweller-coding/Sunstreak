@@ -1474,3 +1474,16 @@ tree | place:LUAN | MAPLE CYPRESS
 tree | place:NANNING | FLAMETREE*2 BANYAN PALM
 tree | place:LIUZHOU | CHERRY*3 BANYAN
 lamp | place:NANNING, place:WUHU | LAMP_GLOBES | reach=0
+# --- Fill M28
+wires     | place:JODHPUR, place:SILIGURI, place:HUBBALLI, place:GUWAHATI | tangle
+wires     | place:KOTA, place:KOCHI, place:KOZHIKODE, place:DEHRADUN | loose
+wires     | place:MYSURU | tidy
+tree      | place:JODHPUR | NEEM
+tree      | place:KOTA | NEEM*2 BANYAN
+tree      | place:KOCHI | PALM*3 BANYAN
+tree      | place:KOZHIKODE | PALM*4 MANGO
+tree      | place:GUWAHATI | PALM*3 MANGO BANYAN
+tree      | place:SILIGURI | BANYAN PALM FLAMETREE
+tree      | place:HUBBALLI | NEEM*3 FLAMETREE
+tree      | place:MYSURU | FLAMETREE*2 JACARANDA*2 BANYAN
+tree      | place:DEHRADUN | MANGO*3 NEEM

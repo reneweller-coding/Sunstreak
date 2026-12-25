@@ -289,3 +289,8 @@ walls dust 0.4 | place:SAOURA, place:ACACUS
 walls dust 0.25 | place:AURES
 cars 50 0.35 | place:SAOURA, place:ACACUS
 fresh 85 | place:GREEN_MOUNTAIN, place:ORANIE
+# --- Fill M28
+walls dust 0.35 | place:JODHPUR, place:HUBBALLI, place:KOTA
+walls damp 0.3 | place:KOCHI, place:KOZHIKODE, place:GUWAHATI
+fresh 88 | place:MYSURU
+fresh 78 | place:DEHRADUN, place:JODHPUR

@@ -1641,3 +1641,13 @@ code place:BENGBU | 皖C:940 皖A:30 皖M:30
 code place:LUAN | 皖N:940 皖A:30 皖K:30
 code place:NANNING | 桂A:940 桂F:30 桂B:30
 code place:LIUZHOU | 桂B:940 桂A:30 桂C:30
+# --- Fill M28
+code place:SILIGURI | WB73:700 WB74:300
+code place:JODHPUR | RJ19:950 RJ14:50
+code place:KOTA | RJ20:950 RJ14:50
+code place:KOCHI | KL07:700 KL39:150 KL43:150
+code place:KOZHIKODE | KL11:800 KL57:200
+code place:GUWAHATI | AS01:850 AS25:150
+code place:HUBBALLI | KA25:850 KA63:150
+code place:MYSURU | KA09:700 KA55:300
+code place:DEHRADUN | UK07:950 UK14:50

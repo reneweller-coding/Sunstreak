@@ -541,3 +541,6 @@ brass_bells    | place:GAZIANTEP | town | day | 0.20 | 0.40 | 160
 ship_horn      | place:WUHU, place:BENGBU | town | any | 0.10 | 0.45 | 900
 wind_chimes    | place:WUHU, place:FUYANG | town | day,dusk | 0.12 | 0.40 | 130
 frogs          | place:NANNING, place:LIUZHOU | town | dusk,night | 0.30 | 0.40 | 200
+# --- Fill M28
+temple_bell    | place:MYSURU, place:GUWAHATI | town | dawn,day,dusk | 0.20 | 0.55 | 450
+tropical_birds | place:KOCHI, place:KOZHIKODE, place:DEHRADUN | town | dawn,day | 0.25 | 0.45 | 200

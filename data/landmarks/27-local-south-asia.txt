@@ -76,7 +76,7 @@ shape KERALA_HOUSE
     fronds 7.4 9 3.3 9 3.8 0.6 3E7A2E
 
 shape CHINESE_FISHING_NETS
-    home region:INDIA/KERALA | 0.004 10 60 | shore
+    home region:INDIA/KERALA, -place:KOZHIKODE | 0.004 10 60 | shore
     # The Chinese fishing nets of Kochi: great cantilevered arms of teak poles lowering their nets into the water.
     # (placement: turned 90 degrees: its water side is +x)
     box 3 0.02 0 4 0.02 4 3A6A7A water

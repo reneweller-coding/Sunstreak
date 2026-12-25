@@ -419,3 +419,9 @@ place:BENGBU  | riverside | rail=parapet tree=plane
 place:LUAN    | riverside | rail=balustrade tree=maple
 place:NANNING | promenade | rail=iron tree=palm
 place:LIUZHOU | riverside | rail=painted paint=2E6A58 tree=cherry
+# --- Fill M28
+place:KOTA      | riverside | wall=C2A078 coping=E8CCA0 tree=neem boats=LAKE_ROWBOAT
+place:KOCHI     | harbour   | wall=8A8478 coping=C8C0B0 tree=palm boats=FL_KOC_FISHING_NETS,HARBOUR_SAMPAN
+place:KOZHIKODE | promenade | rail=painted paint=E8E4D8 tree=palm beach
+place:GUWAHATI  | riverside | wall=A89880 coping=D0C4AC tree=palm boats=NOUKA_BOAT,NOUKA_BOAT
+place:HUBBALLI  | riverside | wall=9A6A50 coping=C8A888 tree=neem boats=LAKE_ROWBOAT
