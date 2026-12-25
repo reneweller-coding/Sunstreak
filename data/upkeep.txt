@@ -261,3 +261,7 @@ walls damp 0.5 | place:MARITIME_GUINEA
 fresh 75 | place:DAMAGARAM, place:KAYES
 fresh 70 | place:TAGANT
 cars 85 0.5 | place:TIBESTI, place:IFOGHAS
+# --- Fill M30
+walls damp 0.25 | place:PALEMBANG, place:MAKASSAR
+walls dust 0.3 | place:ANGELES
+fresh 80 | place:BATAM, place:PEKANBARU, place:DENPASAR, place:MALANG

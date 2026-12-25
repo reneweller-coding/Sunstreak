@@ -385,3 +385,9 @@ place:TIRUCHIRAPPALLI | riverside | wall=A89478 coping=C8B89C tree=palm boats=no
 place:PATNA           | riverside | wall=B49C7C coping=D4C0A0 tree=neem boats=NOUKA_BOAT,NOUKA_BOAT
 place:VISAKHAPATNAM   | promenade | rail=painted paint=2A78B8 tree=palm beach
 place:VIJAYAWADA      | riverside | wall=9A9084 coping=C8C0B0 tree=palm boats=NOUKA_BOAT
+# --- Fill M30
+place:MAKASSAR        | promenade | rail=painted paint=C8382A tree=palm boats=FL_MKS_PHINISI
+place:PALEMBANG       | riverside | wall=8A5A48 coping=C8B098 rail=painted paint=C8261E tree=none boats=FL_PLB_FLOATING_SHOP
+place:BANDAR_LAMPUNG  | harbour   | wall=8E8678 coping=B8B0A0 tree=palm boats=HARBOUR_SAMPAN,PANGA_BOAT
+place:PEKANBARU       | riverside | wall=9A9A72 coping=D8C860 rail=painted paint=1E7A48 tree=palm boats=LAKE_ROWBOAT
+place:BATAM           | harbour   | wall=A8705A coping=C89880 rail=iron paint=E8E8E4 tree=none boats=HARBOUR_SAMPAN,LONGTAIL_BOAT

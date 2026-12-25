@@ -1398,3 +1398,16 @@ lamp      | place:VORONEZH, place:OMSK | LAMP_GLOBES | reach=0
 furniture | place:ROSTOV_ON_DON, place:VORONEZH | RUSSIAN_POST_BOX*0.5 BENCH_IRON*2 BIN_IRON STREET_CLOCK*0.5 BUS_SHELTER_GLASS*0.5
 furniture | place:OMSK | BENCH_IRON*2 PLANTER_FLOWERS*3 ADVERTISING_COLUMN BIN_IRON
 furniture | place:NAMANGAN | PLANTER_FLOWERS*4 DT_CA_TAPCHAN BENCH_WOOD BIN_IRON
+# --- Fill M30
+tree      | place:MALANG | PALM*2 CYPRESS
+tree      | place:MAKASSAR | PALM*3 none
+tree      | place:PALEMBANG | BANYAN PALM
+tree      | place:BANDAR_LAMPUNG | BANYAN*2 PALM FLAMETREE
+tree      | place:PEKANBARU | PALM
+tree      | place:BATAM | FLAMETREE none
+tree      | place:DENPASAR | BANYAN ORANGE PALM
+tree      | place:ANGELES | FLAMETREE none
+tree      | place:DAVAO | BANYAN*2 PALM
+wires     | place:MAKASSAR, place:PALEMBANG, place:ANGELES | tangle
+wires     | place:MALANG, place:BANDAR_LAMPUNG, place:DENPASAR, place:DAVAO | loose
+wires     | place:PEKANBARU, place:BATAM | tidy

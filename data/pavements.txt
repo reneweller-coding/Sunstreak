@@ -610,3 +610,13 @@ TILES    | place:OMSK | B8ACA0 988A80 | size=0.35
 SLABS    | place:VORONEZH | B4B0A8 8E8A84 | size=0.5
 TILES    | place:SHYMKENT | CCB896 A8906C | size=0.5
 BRICK    | place:NAMANGAN | C8A878 A08058 | size=0.3
+# --- Fill M30
+TILES    | place:MALANG | B8B0A0 8A8478 | size=0.4
+WAVES    | place:MAKASSAR | D8CCB0 A85A48 | size=1.2
+SLABS    | place:PALEMBANG | A87A6A 845A4C | size=0.5
+CHECKER  | place:BANDAR_LAMPUNG | C8A050 8A3A2C | size=0.5
+TILES    | place:PEKANBARU | C8B050 5A7A50 | size=0.45
+CONCRETE | place:BATAM | BCB8B0 9A968E | size=1.2
+BRICK    | place:DENPASAR | A85A44 80402E | size=0.25
+CONCRETE | place:ANGELES | B4AEA0 928C7E | size=1.3
+HEX      | place:DAVAO | 9A9A8A 6E7A62 | size=0.35

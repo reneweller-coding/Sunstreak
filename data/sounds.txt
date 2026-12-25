@@ -44,7 +44,7 @@ brass_bells    | country:BHUTAN, place:LADAKH, place:TIBET, place:SPITI, country
 gamelan        | place:BALI, place:BOROBUDUR, place:BROMO, place:JAKARTA | town,village,field | dawn,day,dusk,night | 0.45 | 0.70 | 350
 gongs_chimes   | country:THAILAND, country:MYANMAR, country:LAOS, country:CAMBODIA | town,village,shape:WAT,shape:STUPA,shape:PAGODA | any | 0.35 | 0.70 | 400
 call           | fleet:ARABIA, country:TURKEY, country:PAKISTAN, country:BANGLADESH, country:AFGHANISTAN, country:UZBEKISTAN, country:TAJIKISTAN, country:TURKMENISTAN, country:KYRGYZSTAN, country:AZERBAIJAN, country:KAZAKHSTAN, -country:ISRAEL | town,shape:MOSQUE | prayer | 0.35 | 0.45 | 700
-call           | country:INDONESIA, country:MALAYSIA, country:BRUNEI, country:MALDIVES, -place:BALI | town,shape:MOSQUE | prayer | 0.30 | 0.45 | 700
+call           | country:INDONESIA, country:MALAYSIA, country:BRUNEI, country:MALDIVES, -place:BALI, -place:DENPASAR | town,shape:MOSQUE | prayer | 0.30 | 0.45 | 700
 call           | country:SENEGAL, country:GAMBIA, country:MALI, country:NIGER, country:GUINEA, country:SOMALIA, country:DJIBOUTI, country:COMOROS, country:CHAD, country:ALBANIA, country:KOSOVO, place:ZANZIBAR, place:MOSTAR | town,shape:MOSQUE | prayer | 0.30 | 0.45 | 700
 
 # People.
@@ -517,3 +517,11 @@ kora           | place:KAYES, place:UPPER_GUINEA | village | dusk,night | 0.25 |
 frogs          | place:MARITIME_GUINEA | village,field | dusk,night | 0.6 | 0.45 | 300
 tropical_birds | place:MARITIME_GUINEA | village,field | dawn,day | 0.5 | 0.45 | 250
 rooster        | place:DAMAGARAM, place:OUADDAI, place:UPPER_GUINEA | village | dawn | 0.4 | 0.5 | 300
+# --- Fill M30
+gamelan        | place:DENPASAR | town | dawn,day,dusk,night | 0.40 | 0.65 | 350
+ship_horn      | place:MAKASSAR, place:BATAM, place:BANDAR_LAMPUNG | town | any | 0.08 | 0.40 | 900
+seagulls       | place:MAKASSAR, place:BATAM | town | dawn,day | 0.20 | 0.40 | 300
+market         | place:PALEMBANG, place:DAVAO, place:ANGELES | town | day | 0.20 | 0.40 | 200
+elephants      | place:BANDAR_LAMPUNG | shape:FL_BDL_ELEPHANT_PARK | dawn,day,dusk | 1.0 | 0.50 | 200
+tropical_birds | place:DAVAO | town | dawn,day | 0.25 | 0.40 | 200
+church_bells   | place:ANGELES | shape:FL_ANG_HOLY_ROSARY | dawn,day,dusk | 1.0 | 0.55 | 450
