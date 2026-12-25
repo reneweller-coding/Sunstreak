@@ -1,7 +1,7 @@
 /**
  * @file Riders.h
  * @brief The everyday two-wheelers of the traffic with their riders: how many there are (data/traffic.txt, "two"), who
- *        rides them in which part of the world, and the four machines.
+ *        rides them in which part of the world, and the machines.
  * @author Rene Weller
  */
 #pragma once
@@ -62,6 +62,13 @@ struct Ride
  * @return them
  */
 const TwoShape &twoShape( TwoE kind );
+
+/**
+ * @brief Where a rider's right hand is on a motorcycle (the left one mirrors it): on the grip of its handlebar.
+ * @param[in] kind  the machine
+ * @return the point
+ */
+Vector3 rideGrip( TwoE kind );
 
 /**
  * @brief The share of the vehicles that are everyday two-wheelers.

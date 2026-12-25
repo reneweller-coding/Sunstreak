@@ -478,6 +478,12 @@ public:
     const std::vector<float> &materials() const { return m_uv; }
 
     /**
+     * @brief The vertices' second coordinates: shade, and sway or the code of what the shader moves (tagWheels()).
+     * @return two per vertex
+     */
+    const std::vector<float> &seconds() const { return m_uv2; }
+
+    /**
      * @brief Number of triangles so far.
      * @return the count
      */

@@ -2190,6 +2190,116 @@ int main( int argc, char **argv )
             check( adults, "only grown-ups ride" );
             check( stands && nearMost <= 9000 && farMost <= 2500, "every two-wheeler stands on two wheels, in triangles" );
         }
+        {   // The motorcycles: their shapes keep to their sizes, the pieces put together are the same machine, only the
+            // wheels spin, and the rider holds the grips.
+            auto box = []( std::initializer_list<const MeshBuilder *> meshes, Vector3 &lo, Vector3 &hi )
+            {
+                lo = { 1e9f, 1e9f, 1e9f };
+                hi = { -1e9f, -1e9f, -1e9f };
+                for ( const MeshBuilder *m : meshes )
+                    for ( size_t i = 0; i + 2 < m->positions().size(); i += 3 )
+                    {
+                        const Vector3 p{ m->positions()[i], m->positions()[i + 1], m->positions()[i + 2] };
+                        lo = Vector3Min( lo, p );
+                        hi = Vector3Max( hi, p );
+                    }
+            };
+            auto near3 = []( const MeshBuilder &m, Vector3 at )
+            {
+                float best = 1e9f;
+                for ( size_t i = 0; i + 2 < m.positions().size(); i += 3 )
+                    best = std::min( best, Vector3Distance( { m.positions()[i], m.positions()[i + 1], m.positions()[i + 2] }, at ) );
+                return best;
+            };
+            bool sized = true, finite = true, same = true, centred = true, spin = true, held = true;
+            for ( TwoE kind : { TwoE::MOTO, TwoE::TOURER, TwoE::CHOPPER, TwoE::ENDURO, TwoE::NAKED, TwoE::SPORT,
+                                TwoE::ADVENTURE, TwoE::SUPERMOTO, TwoE::LIGHT } )
+            {
+                const TwoShape &s = twoShape( kind );
+                const bool      own = kind >= TwoE::CHOPPER;
+                for ( int v = 0; v < RideVariants; ++v )
+                {
+                    const Ride ride = makeRide( kind, v == 2 ? FleetE::NORTH_AMERICA : FleetE::EUROPE, v );
+                    for ( CarDetailE detail : { CarDetailE::NEAR, CarDetailE::FAR } )
+                    {
+                        MeshBuilder alone, ridden;
+                        buildRide( alone, ride, detail, false );
+                        buildRide( ridden, ride, detail, true );
+                        for ( float f : ridden.positions() ) finite = finite && std::isfinite( f );
+                        Vector3 lo, hi;
+                        box( { &alone }, lo, hi );
+                        const bool fits = std::abs( hi.z - lo.z - s.m_length ) <= 0.06f &&
+                                          std::abs( hi.x - lo.x - s.m_width ) <= 0.06f && std::abs( lo.y ) <= 0.03f;
+                        if ( own && !fits && v == 0 )
+                            std::printf( "      kind %d detail %d: length %.3f (%.2f) width %.3f (%.2f) low %.3f\n",
+                                         static_cast<int>( kind ), static_cast<int>( detail ),
+                                         static_cast<double>( hi.z - lo.z ), static_cast<double>( s.m_length ),
+                                         static_cast<double>( hi.x - lo.x ), static_cast<double>( s.m_width ),
+                                         static_cast<double>( lo.y ) );
+                        sized = sized && ( !own || fits );
+                        if ( v == 0 )
+                            std::printf( "      kind %d detail %d: %zu triangles, %zu ridden\n", static_cast<int>( kind ),
+                                         static_cast<int>( detail ), alone.triangleCount(), ridden.triangleCount() );
+                    }
+                    RideParts parts;
+                    buildRideParts( parts, ride, CarDetailE::NEAR );
+                    MeshBuilder one;
+                    buildRide( one, ride, CarDetailE::NEAR, false );
+                    Vector3     lo, hi, a, b;
+                    box( { &one }, lo, hi );
+                    MeshBuilder put;
+                    put.append( parts.m_frame, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                    put.append( parts.m_front, { 0.0f, 0.0f, 0.0f }, 0.0f, 1.0f );
+                    const size_t body = put.vertexCount();
+                    for ( int i = 0; i < 2; ++i )
+                    {
+                        put.append( parts.m_wheel[i], parts.m_axle[i], 0.0f, 1.0f );
+                        box( { &parts.m_wheel[i] }, a, b );
+                        centred = centred && std::abs( a.y + b.y ) < 0.03f && std::abs( a.z + b.z ) < 0.03f;
+                    }
+                    box( { &put }, a, b );
+                    same = same && Vector3Distance( a, lo ) < 0.01f && Vector3Distance( b, hi ) < 0.01f;
+                    // Only what is part of a wheel may turn with it: whatever else the shader's code catches would orbit
+                    // the axle.
+                    const size_t wheels = put.vertexCount();
+                    put.tagWheels();
+                    const std::vector<float> &uv = put.seconds();
+                    size_t                    caught = 0;
+                    for ( size_t i = 0; i < body && i < wheels; ++i )
+                    {   // A cap right on the axle turns about itself: nobody sees that.
+                        if ( uv[i * 2 + 1] > -100.0f ) continue;
+                        float off = 1e9f;
+                        for ( const Vector3 &axle : parts.m_axle )
+                            off = std::min( off, std::hypot( put.positions()[i * 3 + 1] - axle.y,
+                                                             put.positions()[i * 3 + 2] - axle.z ) );
+                        caught += off > 0.085f ? 1 : 0;
+                    }
+                    if ( caught > 0 && v == 0 )
+                        std::printf( "      kind %d: %zu vertices of the body would turn\n", static_cast<int>( kind ), caught );
+                    spin = spin && ( !own || caught == 0 );
+                    if ( !own ) continue;
+                    const Vector3 grip = rideGrip( kind );
+                    for ( float side : { -1.0f, 1.0f } )
+                    {
+                        const Vector3 at{ side * grip.x, grip.y, grip.z };
+                        held = held && near3( parts.m_front, at ) < 0.06f && near3( parts.m_rider, at ) < 0.08f;
+                    }
+                }
+            }
+            check( finite && sized, "every motorcycle stands on the road, as long and wide as its shape says" );
+            check( same, "a motorcycle's pieces put together are the machine as it drives" );
+            check( centred, "a motorcycle's wheels turn about their own middles" );
+            check( spin, "only a motorcycle's wheels spin" );
+            check( held, "a motorcycle's rider holds the grips of its handlebar" );
+            bool every = true;
+            for ( int k = 0; k < static_cast<int>( TwoE::COUNT ); ++k )
+            {
+                bool found = false;
+                for ( const auto &[kind, fleet] : rideCombos( everydayData() ) ) found = found || kind == static_cast<TwoE>( k );
+                every = every && found;
+            }
+            check( every, "every kind of two-wheeler rides somewhere in the world" );
+        }
         {   // Parked cars show the region, and the same spot the same car.
             const EverydayData &data = everydayData();
             auto street = [&]( const char *country, FleetE fleet )
