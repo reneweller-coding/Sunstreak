@@ -2569,6 +2569,7 @@ void buildRideParts( RideParts &out, const Ride &ride, CarDetailE detail )
     mount( out.m_rider, ride, 0, lvl );
     mount( out.m_pillion, ride, 1, lvl );
     out.m_eyes = seated( { 0.0f, 1.66f, 0.09f }, poseOf( layoutOf( ride.m_kind ), false ) );
+    if ( ride.m_kind == TwoE::BAGGER ) out.m_eyes.y += 0.09f;   // well over the fairing's screen
 }
 
 Ride playerRide( TwoE kind, Color paint, Color leathers )
@@ -2578,14 +2579,18 @@ Ride playerRide( TwoE kind, Color paint, Color leathers )
     ride.m_look[0].m_topColor = leathers;
     ride.m_look[0].m_bottomColor = leathers;
     if ( ride.m_look[0].m_rocker.m_on )
-    {   // On a chopper in a leather jacket; a club's waistcoat goes over it (m_club).
-        ride.m_look[0].m_top = TopE::JACKET;
-        ride.m_look[0].m_rocker.m_top = RockTopE::LEATHER;
-        ride.m_look[0].m_rocker.m_vest = false;
+    {   // On a chopper in jeans and a black waistcoat over a shirt in the leathers' colour; the club's patch goes on the
+        // waistcoat (m_club).
+        ride.m_look[0].m_top = TopE::TSHIRT;
+        ride.m_look[0].m_bottomColor = { 52, 70, 104, 255 };
+        ride.m_look[0].m_accent = { 28, 26, 27, 255 };
+        ride.m_look[0].m_rocker.m_top = RockTopE::TEE;
+        ride.m_look[0].m_rocker.m_vest = true;
         ride.m_look[0].m_rocker.m_chaps = false;
+        ride.m_helmet[0] = { 32, 32, 36, 255 };
         rockerRekey( ride.m_look[0] );
     }
-    ride.m_helmet[0] = ColorBrightness( paint, 0.1f );
+    else ride.m_helmet[0] = ColorBrightness( paint, 0.1f );
     // Whoever rides along is dressed for every day, not in the kind's gear: the plain motorcycle's pillion.
     const Ride plain = makeRide( TwoE::MOTO, FleetE::EUROPE, 3 );
     ride.m_look[1] = plain.m_look[1];
