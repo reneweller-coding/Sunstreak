@@ -7432,7 +7432,8 @@ int main( int argc, char **argv )
             { "LION_DANCE", "a costume" },                      { "ASADO_CROSS", "meat on the fire" },
             { "METAL_ART_STALL", "flat metal work" },           { "KINDERGARTEN_BUS", "a bus with a face" },
             { "TRAIN_SHINKANSEN", "a train" },                  { "STAND_SMOKED_FISH", "smoked fish" },
-            { "STAND_SPIT_ROAST", "meat on the spit" },         { "STAND_PACIFIC", "fish on a string" } };
+            { "STAND_SPIT_ROAST", "meat on the spit" },         { "STAND_PACIFIC", "fish on a string" },
+            { "RH_BRASS_LIZARD", "a neon sign; its blobs are cactus tips and lamps" } };
         std::string left;
         for ( const DataShape &sh : dataShapes() )
         {

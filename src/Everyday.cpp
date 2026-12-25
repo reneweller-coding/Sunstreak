@@ -504,6 +504,15 @@ EverydayData parseEveryday( const std::string &text )
     return out;
 }
 
+bool twoNamed( const std::string &name, TwoE &kind )
+{
+    const auto at = std::find_if( std::begin( TwoNames ), std::end( TwoNames ),
+                                  [&]( const char *n ) { return name == n; } );
+    if ( at == std::end( TwoNames ) ) return false;
+    kind = static_cast<TwoE>( at - std::begin( TwoNames ) );
+    return true;
+}
+
 const EverydayData &everydayData()
 {
     static DataCache<EverydayData> cache;

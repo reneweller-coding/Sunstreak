@@ -111,6 +111,7 @@ parkname TRIBAL PARK
     scatter MV_EAST_MITTEN 0.005 130 280 0.8 1.2
     scatter MV_MERRICK_BUTTE 0.003 180 300 0.9 1.2
     scatter MV_THREE_SISTERS 0.004 70 160 0.8 1.1
+    landmark RH_BRASS_LIZARD 18 30
 
 place CANYONLANDS | CANYONLANDS | USA | GOLDEN | UTAH
 park canyon
@@ -179,6 +180,7 @@ parkname NATIONAL PARK
     once 2
     landmark SEQ_MORO_ROCK 90 180
     once 2
+    landmark RH_CANYON_DINER 17 30
 
 place OLYMPIC | OLYMPIC | USA | RAIN | WASHINGTON
     peak massif -12 26 10 56607A F6F8FC 0.56
@@ -251,6 +253,7 @@ parkname NATIONAL PARK
     scatter BB_SANTA_ELENA 0.003 130 240 1 1.3
     scatter BB_BALANCED_ROCK 0.004 30 80 0.8 1.2
     scatter BB_YUCCA 0.02 6 60 1 1.7
+    landmark RH_BRASS_LIZARD 18 30
 
 place EVERGLADES | EVERGLADES | USA | TROPICAL | FLORIDA
 park wetland
@@ -288,6 +291,7 @@ parkname NATIONAL PARK
     scatter WK_KNEES 0.036 10 35 0.85 1.2
     scatter WK_AIRBOAT 0.006 9 18 1 1.1
     scatter EVG_BOARDWALK 0.018 9 16 1 1
+    landmark RH_BAYOU_BAR 17 28
 
 place ACADIA | ACADIA | USA | MORNING | MAINE
 park coast

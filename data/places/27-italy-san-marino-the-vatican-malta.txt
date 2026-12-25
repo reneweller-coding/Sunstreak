@@ -30,6 +30,7 @@ place STELVIO | STELVIO PASS | ITALY | ALPINE | LOMBARDY
     landmark OW_STEL_CANTONIERA 20 45
     once 2
     landmark OW_STEL_FORT 90 170
+    landmark RH_ALPINE_HOTEL 20 34
 
 place VENICE | VENICE | ITALY | HAZE | VENETO
     town
