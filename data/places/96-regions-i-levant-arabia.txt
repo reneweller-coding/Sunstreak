@@ -9,7 +9,7 @@ place JEBEL_NAFUSA | JEBEL NAFUSA | LIBYA | GOLDEN | NALUT
     verge 9C7E54
     cliffs left 70 80 strata 9A7650 BC9C6C gap 0.45
     fields 0.3
-    p TERRACES 0.012 25 140
+    p TERRACES 0.012 14 140
     p OLIVE 0.1 6 110
     p SHRUB 0.1 2 60 0.4 0.8
     c 7A7C4E
@@ -18,6 +18,13 @@ place JEBEL_NAFUSA | JEBEL NAFUSA | LIBYA | GOLDEN | NALUT
     p ADOBE 0.022 10 90
     p MOSQUE 0.002 30 120
     landmark RI_NAFUSA_QASR 75 120
+    once 2
+    landmark RI_NAFUSA_HOUSE_UP 28 70
+    once 4
+    landmark RI_NAFUSA_GOATS 11 40
+    once 4
+    landmark RI_NAFUSA_JARS 9 14
+    once 3
 
 place NILE_DELTA | NILE DELTA | EGYPT | HAZE | TANTA
     local دلتا النيل
@@ -34,7 +41,14 @@ place NILE_DELTA | NILE DELTA | EGYPT | HAZE | TANTA
     p REEDS 0.05 4 30
     p COTTAGE 0.028 10 90
     p MOSQUE 0.003 30 140
-    landmark RI_DELTA_PIGEON_TOWERS 60 100
+    landmark RI_DELTA_PIGEON_TOWERS 50 100
+    once 4
+    landmark RI_DELTA_MUD_HOUSE 18 60
+    once 4
+    landmark RI_DELTA_SAKIA 10 35
+    once 3
+    landmark RI_DELTA_STRAW 9 30
+    once 3
 
 place HARAZ | HARAZ MOUNTAINS | YEMEN | GOLDEN | MANAKHAH
     local حراز
@@ -46,13 +60,20 @@ place HARAZ | HARAZ MOUNTAINS | YEMEN | GOLDEN | MANAKHAH
     ranges 7A6E60 A89C8C 12
     cliffs right 90 150 granite 8A7058 5A4838 gap 0.45
     fields 0.6
-    p TERRACES 0.03 18 170
+    p TERRACES 0.03 13 170
     p SHRUB 0.1 2 60 0.4 0.8
     c 6E7A40
     p ROCK 0.05 3 80
     p ADOBE 0.018 14 100
     p MOSQUE 0.0015 30 120
     landmark RI_HARAZ_PINNACLE 100 170
+    once 3
+    landmark RI_HARAZ_TOWER 35 100
+    once 4
+    landmark RI_HARAZ_CISTERN 14 40
+    once 2
+    landmark RI_HARAZ_COFFEE 9 16
+    once 4
 
 place HADHRAMAUT | HADHRAMAUT | YEMEN | GOLDEN | SEIYUN
     local حضرموت
@@ -69,6 +90,15 @@ place HADHRAMAUT | HADHRAMAUT | YEMEN | GOLDEN | SEIYUN
     p ADOBE 0.022 12 100
     p MOSQUE 0.002 30 120
     landmark RI_SHIBAM_BLOCK 100 160
+    once 2
+    landmark RI_HADHRAMI_PALACE 60 120
+    once 2
+    landmark RI_HADHRAMI_HOUSE 28 70
+    once 4
+    landmark RI_HADHRAMI_HIVES 10 25
+    once 3
+    landmark RI_HADHRAMI_BRICKS 10 22
+    once 2
 
 place DHOFAR | DHOFAR | OMAN | MIST | SALALAH
     local ظفار
@@ -88,6 +118,14 @@ place DHOFAR | DHOFAR | OMAN | MIST | SALALAH
     p CAMEL 0.012 6 90
     p HOUSE 0.007 14 100
     p MOSQUE 0.001 40 140
+    landmark RI_DHOFAR_HOUSE 24 70
+    once 3
+    landmark RI_DHOFAR_BYRE 16 60
+    once 4
+    landmark RI_DHOFAR_CATTLE 10 40
+    once 4
+    landmark RI_DHOFAR_COCONUTS 9 14
+    once 3
 
 place WAHIBA_SANDS | WAHIBA SANDS | OMAN | GOLDEN | SHARQIYAH
     local رمال وهيبة
@@ -97,7 +135,7 @@ place WAHIBA_SANDS | WAHIBA SANDS | OMAN | GOLDEN | SHARQIYAH
     bends 0.3 0.3 0.35
     verge B47A44
     fields 0.02
-    p DUNE 0.03 25 220
+    p DUNE 0.03 14 220
     c C08046
     p ACACIA 0.025 10 120
     c 6E7A44
@@ -105,6 +143,14 @@ place WAHIBA_SANDS | WAHIBA SANDS | OMAN | GOLDEN | SHARQIYAH
     c 8A8456
     p CAMEL 0.012 10 90
     p HUT 0.008 16 110
+    landmark RI_WAHIBA_CAMP 45 130
+    once 3
+    landmark RI_BEDOUIN_HOUSE 28 90
+    once 2
+    landmark RI_CAMEL_PEN 14 60
+    once 4
+    landmark RI_WAHIBA_FENCE 9 16
+    once 4
 
 place MUSANDAM | MUSANDAM | OMAN | NOON | KHASAB
     local مسندم
@@ -123,6 +169,12 @@ place MUSANDAM | MUSANDAM | OMAN | NOON | KHASAB
     p DATE_PALM 0.015 6 60
     p HOUSE 0.012 10 80
     p MOSQUE 0.0012 25 90
+    landmark RI_BAIT_QUFL 20 60
+    once 3
+    landmark RI_MUSANDAM_HOUSE 18 50
+    once 3
+    landmark RI_QARGOOR 9 16
+    once 4
 
 place NAJD | NAJD | SAUDI ARABIA | GOLDEN | QASSIM
     local نجد
@@ -137,7 +189,11 @@ place NAJD | NAJD | SAUDI ARABIA | GOLDEN | QASSIM
     c 8A8A58
     p ADOBE 0.02 10 90
     p MOSQUE 0.002 25 110
-    landmark RI_NAJD_TOWER 70 130
+    landmark RI_NAJD_TOWER 60 130
+    once 3
+    landmark RI_NAJD_MOSQUE 35 100
+    landmark RI_NAJD_DATES 9 14
+    once 3
 
 place BEKAA | BEKAA VALLEY | LEBANON | GOLDEN | ZAHLE
     local البقاع
@@ -157,6 +213,12 @@ place BEKAA | BEKAA VALLEY | LEBANON | GOLDEN | ZAHLE
     p CHURCH 0.0012 40 160
     p MOSQUE 0.001 40 160
     landmark RI_BAALBEK_COLUMNS 100 170
+    landmark RI_BEKAA_HOUSE 24 70
+    once 3
+    landmark RI_BEKAA_GRAPES 9 14
+    once 4
+    landmark RI_BEKAA_POTATOES 10 30
+    once 3
 
 place IRAQI_KURDISTAN | IRAQI KURDISTAN | IRAQ | MORNING | RAWANDUZ
     local کوردستان
@@ -175,3 +237,10 @@ place IRAQI_KURDISTAN | IRAQI KURDISTAN | IRAQ | MORNING | RAWANDUZ
     p ROCK 0.05 3 80
     p HOUSE 0.016 12 90
     p MOSQUE 0.0012 30 120
+    landmark RI_KURD_BRIDGE_FALLS 60 120
+    landmark RI_KURD_HOUSE_UP 28 80
+    once 3
+    landmark RI_KURD_TAKHT 10 25
+    once 3
+    landmark RI_KURD_POMEGRANATES 9 14
+    once 4
