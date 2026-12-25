@@ -517,3 +517,10 @@ kora           | place:KAYES, place:UPPER_GUINEA | village | dusk,night | 0.25 |
 frogs          | place:MARITIME_GUINEA | village,field | dusk,night | 0.6 | 0.45 | 300
 tropical_birds | place:MARITIME_GUINEA | village,field | dawn,day | 0.5 | 0.45 | 250
 rooster        | place:DAMAGARAM, place:OUADDAI, place:UPPER_GUINEA | village | dawn | 0.4 | 0.5 | 300
+
+# --- Fill M10
+accordion      | place:PORTO_ALEGRE | town | day,dusk | 0.12 | 0.35 | 160
+seagulls       | place:FORTALEZA, place:SANTOS | town,coast | dawn,day | 0.15 | 0.35 | 300
+ship_horn      | place:SANTOS, place:BELEM | town | any | 0.10 | 0.45 | 900
+market         | place:BELEM, place:PORTO_ALEGRE | town | day | 0.25 | 0.45 | 200
+church_bells   | place:CAMPINAS, place:PORTO_ALEGRE | town | day,dusk | 0.15 | 0.45 | 500

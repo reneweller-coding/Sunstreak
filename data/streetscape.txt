@@ -1411,3 +1411,13 @@ tree      | place:PORT_HARCOURT | PALM*2 FLAMETREE*2
 tree      | place:KADUNA | NEEM
 tree      | place:ZARIA | NEEM*4 PALM
 tree      | place:BENIN_CITY | PALM FLAMETREE NEEM
+# --- Fill M10
+tree | place:PORTO_ALEGRE | JACARANDA*2 YELLOW_IPE PLANE
+tree | place:FORTALEZA | PALM
+tree | place:LONDRINA | YELLOW_IPE*2 JACARANDA FLAMETREE
+tree | place:CAMPINAS | PALM*2 FLAMETREE
+tree | place:SANTOS | PALM*2 FLAMETREE
+tree | place:SAO_JOSE_DOS_CAMPOS | YELLOW_IPE PALM
+tree | place:GOIANIA | YELLOW_IPE*2 FLAMETREE MANGO
+tree | place:BELEM | MANGO
+wires | place:BELEM | tangle

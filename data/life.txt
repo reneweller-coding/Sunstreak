@@ -453,3 +453,6 @@ swimmers | place:AGADIR, place:SOUSSE | water | warm | 0.08
 boat_launch | place:PORT_HARCOURT | water | any | 0.12
 anglers | place:KADUNA | water | any | 0.08
 cafe | place:ORAN, place:SOUSSE | town | any | 0.04
+# --- Fill M10
+anglers | place:PORTO_ALEGRE, place:SANTOS, place:BELEM, place:LONDRINA | water | any | 0.07
+boat_launch | place:FORTALEZA | water | any | 0.08

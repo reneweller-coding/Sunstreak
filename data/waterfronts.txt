@@ -391,3 +391,10 @@ place:ORAN          | promenade | rail=balustrade tree=palm
 place:SOUSSE        | promenade | rail=painted paint=1E5FA8 tree=palm beach
 place:PORT_HARCOURT | harbour   | boats=PANGA_BOAT,PANGA_BOAT
 place:KADUNA        | riverside | tree=neem rail=none
+
+# --- Fill M10
+place:PORTO_ALEGRE | riverside | rail=iron paint=2E3A40 width=8 boats=CANAL_SLOOP
+place:FORTALEZA | promenade | rail=none width=9 tree=palm beach boats=JANGADA
+place:LONDRINA | riverside | rail=painted paint=E8E4D8 tree=maple
+place:SANTOS | promenade | rail=none width=9 tree=palm beach
+place:BELEM | harbour | wall=8A7A68 boats=AMAZON_RIVER_BOAT,PANGA_BOAT
