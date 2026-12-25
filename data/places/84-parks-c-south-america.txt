@@ -3,112 +3,316 @@
 place SEMUC_CHAMPEY | SEMUC CHAMPEY | GUATEMALA | MORNING
 park jungle
 parkname NATURAL MONUMENT
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam howler 2 5 16 45 walk 2
+roam toucan 1 3 12 40 walk 1
+roam tapir 1 2 18 40 walk 0.5
+roam iguana 1 2 9 20 walk 1
+    land 35702E 2E6428 3C6236
+    hills 30 14 14
+    water 2AB0A8
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
+    p JUNGLE_TREE 0.42 6 150
     p FERN 0.2 1 20
+    p BANANA 0.03 7 25
+    cliffs both 34 110 jungle 2E5A2A A8A490 gap 0.3 falls 0.6
+    landmark SEMUC_POOLS 30 33 1
+    landmark SEMUC_POOLS 26 30 0.9
+    scatter SEMUC_POOLS 0.004 17 24 0.7 0.9
+    scatter WL_MINERAL_SPRING 0.004 10 24 1 1.2
+    scatter WL_TAPIRS 0.008 10 26
+    scatter WL_MACAW_CLAY 0.006 12 28
+    p JUNGLE_TREE 0.3 7 34 0.7 1.1
+    p BROADLEAF 0.35 9 80 0.9 1.5
+    c 2E5E2A
+    p PALM 0.05 7 30
 
 place CORCOVADO | CORCOVADO | COSTA RICA | TROPICAL
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam tapir 1 2 16 40 walk 2
+roam monkey 3 7 14 40 walk 2
+roam capuchin 3 7 12 40 walk 2
+roam parrot 2 6 14 45 walk 2
+    sea 1 0 -5
+    water 1E8AA8
+    land 357A2C 2E6C28 3E6A3A
+    hills 16 4 6
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
+    p JUNGLE_TREE 0.38 6 130
+    p PALM 0.09 5 30
     p FERN 0.2 1 20
+    landmark CORCOVADO_SIRENA 34 46 1
+    landmark CORCOVADO_STRANGLER 14 20 1.2
+    scatter WL_TAPIRS 0.01 10 28 1.1 1.3
+    scatter WL_CROCODILES 0.008 10 22
+    scatter WL_ANTEATER 0.008 10 30 1.1 1.3
+    scatter MACAWS_TREE 0.012 9 30
+    scatter CORCOVADO_STRANGLER 0.006 10 40
+    p JUNGLE_TREE 0.3 7 34 0.7 1.1
+    p BROADLEAF 0.35 9 80 0.9 1.5
+    c 2E5E2A
+    p PALM 0.05 7 30
 
 place SOBERANIA | SOBERANIA | PANAMA | HAZE
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam howler 2 5 14 45 walk 3
+roam toucan 1 3 12 40 walk 2
+roam iguana 1 2 9 20 walk 1
+roam sloth 1 1 9 20 walk 1
+    sea 0 1 -5
+    fresh
+    water 4A7A6A
+    land 3A7A2E 326C2A 40683A
+    hills 18 8 8
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.4 6 150
+    p FERN 0.22 1 20
+    landmark SOBERANIA_TOWER 45 60 1.1
+    landmark SOBERANIA_SHIP 140 190 1
+    floating
+    scatter SOBERANIA_SHIP 0.004 130 240 0.9 1
+    floating
+    scatter AMAZON_FAR_BANK 0.035 260 300 1 1.2
+    floating
+    scatter SLOTH_TREE 0.008 9 25
+    scatter WL_ANTEATER 0.008 10 30 1.1 1.3
+    scatter WL_CAIMANS 0.007 9 12
+    scatter CAPUCHIN_MONKEYS 0.008 9 30
+    p JUNGLE_TREE 0.3 7 34 0.7 1.1
+    p BROADLEAF 0.35 9 80 0.9 1.5
+    c 2E5E2A
+    p PALM 0.05 7 30
 
-place YASUNI | YASUNI | ECUADOR | MIST | ORELLANA
+place YASUNI | YASUNI | ECUADOR | TROPICAL | ORELLANA
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam capybara 2 6 10 28 graze 2
+roam monkey 2 6 14 45 walk 3
+roam howler 2 4 16 45 walk 1
+roam parrot 2 5 14 45 walk 2
+    sea 0 1 -4
+    fresh
+    silt 0.6
+    water 7A6238
+    land 347028 2C6224 3A6234
+    hills 12 3 5
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.44 6 150
+    p FERN 0.22 1 20
+    p PALM 0.05 6 40
+    landmark YASUNI_CANOPY_TOWER 40 52 1.1
+    landmark AMAZON_CANOE 45 55 1.2
+    floating
+    scatter AMAZON_CANOE 0.006 40 90 1 1.2
+    floating
+    scatter AMAZON_FAR_BANK 0.04 150 200 0.9 1.2
+    floating
+    scatter CEIBA_TREE 0.006 18 70 1.1 1.5
+    scatter WL_CAIMANS 0.008 9 12
+    scatter WL_CAPYBARAS 0.008 9 14
+    scatter WL_MACAW_CLAY 0.006 12 30
+    scatter WL_JAGUAR_LOG 0.005 12 30 1.1 1.3
+    p JUNGLE_TREE 0.3 7 34 0.7 1.1
+    p BROADLEAF 0.35 9 80 0.9 1.5
+    c 2E5E2A
+    p PALM 0.05 7 30
 
 place MANU | MANU | PERU | MIST | MADRE DE DIOS
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam capybara 2 6 10 28 graze 2
+roam monkey 2 6 14 45 walk 3
+roam bluemacaw 2 4 14 45 walk 2
+roam tapir 1 2 18 40 walk 1
+    sea 0 1 -5
+    fresh
+    silt 0.4
+    water 6A6A48
+    land 3A6E34 32622E 46664A
+    hills 34 18 16
+    fog 0.0009 B8C8C4
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
-    p FERN 0.2 1 20
+    p JUNGLE_TREE 0.4 6 150
+    p TREE_FERN 0.08 5 40
+    p BAMBOO 0.04 5 30
+    p FERN 0.22 1 20
+    cliffs left 38 130 jungle 2E5A2E 8A7A68 gap 0.35 falls 0.5
+    landmark MANU_COLLPA 65 80 1.3
+    floating
+    landmark AMAZON_CANOE 42 50 1.2
+    floating
+    scatter MANU_COLLPA 0.004 60 120 0.9 1.2
+    floating
+    scatter AMAZON_FAR_BANK 0.04 150 200 0.9 1.2
+    floating
+    scatter WL_CAPYBARAS 0.008 9 14
+    scatter WL_TAPIRS 0.007 10 30
+    scatter WL_CAIMANS 0.006 9 12
+    scatter WL_JAGUAR_LOG 0.006 12 30 1.1 1.3
+    p JUNGLE_TREE 0.3 7 34 0.7 1.1
+    p BROADLEAF 0.35 9 80 0.9 1.5
+    c 2E5E2A
+    p PALM 0.05 7 30
 
 place HUASCARAN | HUASCARAN | PERU | ALPINE | ANCASH
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam vicuna 3 8 14 55 graze 3
+roam alpaca 3 7 12 45 graze 2
+roam deer 1 3 18 55 walk 1
+    sea 0 1 -5
+    fresh
+    water 1CB4B8
+    land 8A8A54 7E804C 827C6A
+    hills 34 18 -3
+    ranges 5C5A66 F0F4FA 17
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
+    p GRASS_TUFT 0.4 1 50
     p ROCK 0.08 3 60
+    cliffs left 32 210 granite 8A8078 564E4A gap 0.25 falls 0.6
+    landmark HUASCARAN_SUMMITS 230 260 1.1
+    floating
+    scatter HUASCARAN_SUMMITS 0.005 230 290 1.0 1.15
+    floating
+    scatter WL_CONDORS_ROCK 0.008 11 14
+    scatter VICUNAS 0.008 9 14
+    scatter HERD_LLAMAS 0.007 9 14
 
 place MADIDI | MADIDI | BOLIVIA | TROPICAL | LA PAZ
 park jungle
 parkname NATIONAL PARK
-    land 3E7A32 38702C 3E6A3A
-    hills 22 8 8
+roam monkey 2 6 14 45 walk 3
+roam greenmacaw 2 5 14 45 walk 2
+roam capybara 2 5 10 30 graze 1
+roam boar 3 7 12 40 walk 1
+    land 3A7230 326428 44642E
+    hills 30 12 12
     drive 2 0.2 0.92 6
     bends 0.5 0.45 0.4
     posts 0
-    p JUNGLE_TREE 0.4 5 150
+    p JUNGLE_TREE 0.42 6 150
     p FERN 0.2 1 20
+    p PALM 0.05 6 40
+    p JUNGLE_TREE 0.3 7 34 0.7 1.1
+    p BROADLEAF 0.35 9 80 0.9 1.5
+    c 2E5E2A
+    fog 0.0004 C8D4C8
+    gorge right 8 170 260 3 3A6030 8A5A40 2E5228 6E4A34 river 8A7048
+    landmark MADIDI_LODGE 16 24 1
+    landmark MANU_COLLPA 30 40 0.8
+    scatter WL_MACAW_CLAY 0.008 12 30
+    scatter WL_TAPIRS 0.008 10 26
+    scatter WL_JAGUAR_LOG 0.007 11 28 1.1 1.3
+    scatter WL_ANTEATER 0.007 10 30
+    scatter CEIBA_TREE 0.006 14 50 1 1.3
 
 place LAUCA | LAUCA | CHILE | ALPINE | ARICA
 park steppe
 parkname NATIONAL PARK
-    land A8A06A 9C9462 B0A878
-    hills 18 4 4
-    ranges 7A7A80 E0E4EA 12
+roam vicuna 4 10 13 55 graze 4
+roam alpaca 4 9 12 45 graze 2
+roam llama 3 7 12 40 walk 2
+roam rhea 2 4 18 60 run 1
+    sea 0 1 -3
+    fresh
+    water 2A5A92
+    land B0985E A48C56 9A8660
+    hills 16 3 -2
+    ranges 6E5650 EEF2FA 9
     drive 2 0.12 0.95 6
     bends 0.3 0.3 0.3
     posts 0
-    p GRASS_TUFT 0.35 1 60
+    p GRASS_TUFT 0.55 1 60
+    c C8AA58
+    p ROCK 0.04 3 60
+    p VOLCANO_CONE 0.003 450 650 0.9 1.3
+    c 6A5448 F4F6FA
+    landmark LAUCA_PARINACOTA 240 260 1.15
+    floating
+    scatter LAUCA_PARINACOTA 0.005 240 290 1.05 1.2
+    floating
+    landmark LAUCA_POMERAPE 480 560 1.2
+    floating
+    landmark LAUCA_CHAPEL 24 32 1
+    scatter WL_FLAMINGOS 0.01 36 90 1 1.2
+    floating
+    scatter VICUNAS 0.008 9 14
+    scatter HERD_LLAMAS 0.006 9 14
 
 place LAPATAIA | LAPATAIA BAY | ARGENTINA | OVERCAST | TIERRA DEL FUEGO
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+roam guanaco 3 7 16 55 graze 2
+roam fox 1 1 12 35 walk 1
+roam goose 3 8 9 30 graze 2
+roam duck 2 6 9 25 walk 1
+    sea 0 1 -4
+    water 3A6478
+    land 66783C 5A6C36 746A48
+    hills 30 14 4
+    ranges 4A525E EAEEF4 15
     drive 2 0.3 0.97 7
     bends 0.5 0.45 0.4
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.2 6 120 0.6 0.9
+    c 3E6432
+    p BROADLEAF 0.06 7 90 0.6 0.9
+    c 9A6428
+    p SPRUCE 0.1 10 100 0.6 0.9
+    p FERN 0.12 1 20
+    p GRASS_TUFT 0.25 1 30
+    p DEAD_TREE 0.05 6 50
+    landmark TDF_END_OF_ROAD 9 11 1
+    landmark TDF_STEAM_TRAIN 13 18 1
+    landmark TDF_MOUNTAINS 330 420 1.1
+    floating
+    scatter TDF_MOUNTAINS 0.004 340 480 0.8 1.2
+    floating
+    scatter BEAVER_POND 0.008 10 14
+    scatter GUANACOS 0.006 10 40
+    scatter MAGELLANIC_PENGUINS 0.006 8 12
+    scatter WL_CONDORS_ROCK 0.005 14 35
+    scatter WIND_BENT_TREES 0.008 8 30
 
 place CABO_POLONIO | CABO POLONIO | URUGUAY | MORNING
 park coast
 parkname NATIONAL PARK
-    land 7A9A58 6E8E50 8A9A68
-    hills 14 4 4
+roam horse 2 5 14 45 graze 2
+roam browncow 3 6 18 55 graze 1
+roam rhea 2 4 18 55 walk 1
+    sea 0 1 -5
+    water 2A7A9A
+    land D8C088 CCB47C A8A468
+    hills 9 3 2
     drive 2 0.2 0.95 7
     bends 0.45 0.4 0.35
     posts 0
-    p SHRUB 0.2 2 80 0.5 1
+    p DUNE 0.02 30 160 0.5 0.9
+    c E0C88E
+    p GRASS_TUFT 0.35 1 45
+    c 8A9A50
+    p SHRUB 0.1 4 70 0.5 1
     c 5E7E48
-    p ROCK 0.08 3 60
+    p ROCK 0.05 3 60
+    landmark POLONIO_LIGHTHOUSE 70 90 1.2
+    floating
+    landmark POLONIO_SHACKS 24 34 1
+    landmark POLONIO_SEALIONS 14 18 1.2
+    scatter POLONIO_SHACKS 0.006 30 90
+    scatter SEALS_ON_SANDBANK 0.008 40 70
+    floating
+    scatter POLONIO_LIGHTHOUSE 0.002 110 200 1 1.2
+    floating
