@@ -176,6 +176,9 @@ place MALDIVES | MALDIVES | MALDIVES | TROPICAL
     p PALM 0.3 1 10
     p WATER_VILLA 0.02 40 150
     floating
+    p HOUSE 0.014 8 16
+    c F4EEE0 B8503A
+    scatter UNDHOLI_SWINGS 0.003 6 12 1 1
 
 place DARJEELING | DARJEELING | INDIA | MIST | WEST BENGAL
     local দার্জিলিং
