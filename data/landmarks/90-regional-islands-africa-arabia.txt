@@ -214,7 +214,7 @@ person 0.5 0 2.4 90 walk woman full longdress F2F2EE shawl C83A2A hat scarf 2A5A
     tube 0.5 1.0 1.6 0.5 1.6 2.4 0.22 7 8A6A48
 
 shape PLANTAIN_STALL
-    home CAMEROON, GABON, CONGO, DR CONGO, CENTRAL AFRICAN REPUBLIC, EQUATORIAL GUINEA, SAO TOME AND PRINCIPE, IVORY COAST, GHANA, LIBERIA, SIERRA LEONE, GUINEA, UGANDA | 0.004 2 7 | country stand
+    home CAMEROON, GABON, CONGO, DR CONGO, CENTRAL AFRICAN REPUBLIC, EQUATORIAL GUINEA, SAO TOME AND PRINCIPE, IVORY COAST, GHANA, LIBERIA, SIERRA LEONE, GUINEA, UGANDA, -place:ADAMAWA, -place:MANDARA, -place:MOLE, -place:NORTHERN_GHANA, -place:SENOUFO, -place:WAZA | 0.004 2 7 | country stand
     # A forest road stall: great green bunches of plantain hung from a pole frame, tubers laid out on a plank, the seller on a stool.
     repeat 2 0 0 2.8
     tube -0.5 0 -1.4 -0.5 2.1 -1.4 0.07 6 6A4A2A
@@ -304,7 +304,7 @@ person 0.3 0 1.4 90 walk woman child top shirt F2F2F2 bottom skirt 1E5A3A carry 
     tube 0.3 0.6 2.4 0.3 0.8 1.6 0.012 3 6A4A2A
 
 shape COFFEE_DRYING_BEDS
-    home ETHIOPIA, KENYA, RWANDA, BURUNDI, UGANDA, TANZANIA | 0.004 4 40 | country
+    home ETHIOPIA, KENYA, RWANDA, BURUNDI, UGANDA, TANZANIA, -place:AMBOSELI, -place:DODOMA, -place:MAASAI_MARA, -place:MAASAI_STEPPE, -place:SAMBURU, -place:TSAVO, -place:TURKANA | 0.004 4 40 | country
     # Raised drying tables of the coffee highlands, the red and brown cherries spread thin and women raking them by hand.
     repeat 3 -2 0 0
     box 1 0.85 0 0.7 0.03 4 D8CCA8

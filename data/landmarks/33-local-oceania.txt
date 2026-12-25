@@ -251,7 +251,7 @@ shape WAR_CANOE
     blob 0.51 0.4 -5.4 0.02 0.05 0.08 F2F2E8
 
 shape HAUS_TAMBARAN
-    home PAPUA NEW GUINEA | 0.012 8 60
+    home PAPUA NEW GUINEA, -place:PNG_HIGHLANDS, -place:TROBRIAND | 0.012 8 60
     # A haus tambaran: a spirit house with a towering front gable leaning out over the road, painted with great faces.
     box 0 1.5 0 4 1.5 3 8A6A48
     quad -4.2 7 0 5.5 12 0 4.2 3 3.2 -4.2 3 3.2 9A8A50

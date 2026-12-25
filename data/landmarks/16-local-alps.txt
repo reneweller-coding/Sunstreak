@@ -1,7 +1,7 @@
 # Local things of Austria, Switzerland and Liechtenstein (and the Bavarian Alps).
 
 shape TYROLEAN_FARMHOUSE
-    home AUSTRIA, LIECHTENSTEIN, region:GERMANY/BAVARIA, region:ITALY/TRENTINO | 0.005 12 90 | country
+    home AUSTRIA, LIECHTENSTEIN, region:GERMANY/BAVARIA, region:ITALY/TRENTINO, -place:BURGENLAND, -place:WACHAU | 0.005 12 90 | country
     # A Tyrolean farmhouse: two wooden balconies heavy with geraniums, a bell turret on the ridge.
     box 0 2.5 0 6 2.5 7 F2EEE4
     box 0 6.2 0 6 1.2 7 7A4A28
@@ -21,7 +21,7 @@ shape TYROLEAN_FARMHOUSE
     blob 3 8.8 -5.2 0.3 0.2 0.3 8A8478 0.4
 
 shape ALM_HUT
-    home AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:GERMANY/BAVARIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY | 0.004 15 100 | country
+    home AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:GERMANY/BAVARIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, -place:BURGENLAND, -place:WACHAU | 0.004 15 100 | country
     # An alpine hut: a stone foot, a dark log house, a shingle roof weighted with stones, a trough and a bench.
     box 0 0.8 0 4 0.8 5 8A8478
     box 0 2.6 0 4 1.0 5 5A3E26
@@ -51,7 +51,7 @@ shape MARTERL
     blob 0.25 0.15 0.2 0.2 0.15 0.2 D8302A 0.4
 
 shape HEURIGER_TAVERN
-    home AUSTRIA | 0.003 8 50
+    home AUSTRIA, -place:GROSSGLOCKNER, -place:SALZKAMMERGUT, -place:TYROL | 0.003 8 50
     # A Heuriger: a low vintner's tavern with a bunch of pine twigs hung out over the gate, tables in the yard.
     box 0 2 0 4 2 7 F0E6C8
     windows 4.02 0.5 -6 0 1 12 3 0.5 2.4
@@ -94,7 +94,7 @@ shape BAROQUE_VILLAGE_CHURCH
     hoop 2.65 15.5 -12.6 0.9 0.06 14 2A2A2A
 
 shape CHAIRLIFT_LINE
-    home AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY | 0.001 25 120 | country climb
+    home AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, -place:BURGENLAND, -place:WACHAU | 0.001 25 120 | country climb
     # A chairlift climbing away from the road: steel masts, the cable, chairs hanging from it.
     # (placement: flattened for the climb shear; the slope comes from the hillside)
     repeat 3 -12 0 0
@@ -132,14 +132,14 @@ shape FIAKER_CARRIAGE
     animal horse 0.45 0 2.3 90 walk back 1.7 coat 3A2A1E
 
 shape BELL_COW
-    home SWITZERLAND, AUSTRIA, LIECHTENSTEIN, region:GERMANY/BAVARIA | 0.004 8 70 | country free
+    home SWITZERLAND, AUSTRIA, LIECHTENSTEIN, region:GERMANY/BAVARIA, -place:BURGENLAND, -place:WACHAU | 0.004 8 70 | country free
     # A brown alpine cow with a great bell on a leather strap.
     animal browncow 0 0 0 90 stand scale 1.15 coat 7A5A44
     cyl 0 0.75 1.25 0.12 0.18 0.3 8 C8A040 shiny
     tube 0 1.05 1.25 0 1.25 1.15 0.04 3 3A2A1E
 
 shape AVALANCHE_BARRIERS
-    home SWITZERLAND, AUSTRIA, LIECHTENSTEIN | 0.002 40 120 | country climb
+    home SWITZERLAND, AUSTRIA, LIECHTENSTEIN, -place:BURGENLAND, -place:WACHAU | 0.002 40 120 | country climb
     # Rows of steel snow bridges up the slope, against avalanches.
     repeat 3 -6 0 0
     quad 0 0 -10 0 0 10 -1.2 3.2 10 -1.2 3.2 -10 4A4A4E
@@ -151,7 +151,7 @@ shape AVALANCHE_BARRIERS
     tube -1.2 3.2 9 0.8 0 9 0.06 4 3A3A3E
 
 shape VALAIS_GRANARY
-    home SWITZERLAND, region:ITALY/AOSTA VALLEY | 0.004 10 80 | country
+    home SWITZERLAND, region:ITALY/AOSTA VALLEY, -place:EMMENTAL, -place:ENGADIN, -place:TICINO | 0.004 10 80 | country
     # A Valais granary: a dark larch log store raised on posts capped with round stone slabs against mice.
     mirror
     mirrorx
@@ -168,7 +168,7 @@ shape VALAIS_GRANARY
     box 2.6 0.5 0 0.6 0.05 0.3 8A8478
 
 shape ENGADIN_HOUSE
-    home SWITZERLAND | 0.004 10 80 | country
+    home SWITZERLAND, -place:EMMENTAL, -place:TICINO | 0.004 10 80 | country
     # An Engadin house: thick white walls with grey sgraffito, small deep windows, a great round-arched barn door.
     box 0 4 0 5 4 6 F2EEE6
     windows 5.02 1 -4.5 0 1 9 6 0.3 3
@@ -232,7 +232,7 @@ shape COG_RAILWAY_CAR
     box 0 0.75 4 1 0.3 1 2A2A2A
 
 shape TICINO_STONE_HOUSE
-    home SWITZERLAND | 0.003 10 80 | country
+    home SWITZERLAND, -place:EMMENTAL, -place:ENGADIN | 0.003 10 80 | country
     # A rustico of the Ticino: walls of rough grey stone, a roof of heavy stone slabs, a wooden balcony, a vine.
     box 0 2.8 0 3.5 2.8 4 8A8478
     repeat 5 0 0 1.6
@@ -248,7 +248,7 @@ shape TICINO_STONE_HOUSE
     blob 4.4 2.5 2 0.8 0.25 0.8 4A7A2E 0.4
 
 shape APPENZELL_HOUSE
-    home SWITZERLAND | 0.004 10 80 | country
+    home SWITZERLAND, -place:EMMENTAL, -place:ENGADIN, -place:TICINO | 0.004 10 80 | country
     # An Appenzell house, its gable to the road: a cream wooden front with rows of small windows, flower boxes, a curved gable board.
     box 0 3.5 0 4 3.5 3.5 E8DCC0
     windows 4.02 0.4 -3.3 0 1 6.6 6.4 0.4 1.6
@@ -270,7 +270,7 @@ shape SWISS_FLAG_POLE
     box 0.025 9 0.95 0.01 0.55 0.18 F2F2F2
 
 shape BERNESE_FARMHOUSE
-    home SWITZERLAND | 0.004 15 100 | country
+    home SWITZERLAND, -place:ENGADIN, -place:TICINO | 0.004 15 100 | country
     # An Emmental farmhouse, its gable to the road: a vast roof sweeping low, the round wooden arch (Ruendi) under the gable.
     box 0 2.6 0 9 2.6 7 C89A68
     windows 9.02 0.5 -6 0 1 12 4.5 0.4 2.4
@@ -295,7 +295,7 @@ shape TROUGH_FOUNTAIN
     blob 0.5 0.95 1.2 0.2 0.15 0.25 D8302A 0.4
 
 shape SUMMIT_CROSS
-    home AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:GERMANY/BAVARIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY | 0.001 60 120 | country
+    home AUSTRIA, SWITZERLAND, LIECHTENSTEIN, region:GERMANY/BAVARIA, region:ITALY/TRENTINO, region:ITALY/AOSTA VALLEY, -place:BURGENLAND, -place:WACHAU | 0.001 60 120 | country
     # A summit cross on a rocky knoll above the road.
     blob 0 1 0 6 4 6 8A8478 0.4
     tube 0 4 0 0 10 0 0.15 4 6A4A2A

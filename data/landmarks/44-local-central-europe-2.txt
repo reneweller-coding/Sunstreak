@@ -125,7 +125,7 @@ shape GLASSHOUSE_FARM
     cyl -10 0 -14 0.6 0.4 14 8 B8B0A0
 
 shape DIKE_WITH_SHEEP
-    home NETHERLANDS, region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/LOWER SAXONY, country:DENMARK, BELGIUM | 0.006 10 50 | country
+    home NETHERLANDS, region:GERMANY/SCHLESWIG-HOLSTEIN, region:GERMANY/LOWER SAXONY, country:DENMARK, BELGIUM, -place:DUTCH_LIMBURG | 0.006 10 50 | country
     # A grass dike along the coast: a long green bank with a fence along its top and sheep grazing on its slope.
     tbox 0 0 0 5 20 0 4 0 0.8 20 6A9A4A
     repeat 9 0 0 5
@@ -137,7 +137,7 @@ shape DIKE_WITH_SHEEP
     animal sheep -2.4 2.3 -7 -90 stand scale 0.82
 
 shape TULIP_FIELD_STRIPES
-    home NETHERLANDS, BELGIUM | 0.008 6 60 | country
+    home NETHERLANDS, BELGIUM, -place:DUTCH_LIMBURG | 0.008 6 60 | country
     # Bulb fields in spring: long flat stripes of tulips in red, yellow, pink and purple running away to the horizon.
     box -6 0.02 0 7 0.02 8 7A6A50
     box -6 0.2 -6.5 6.8 0.2 1 C82A2A
@@ -149,7 +149,7 @@ shape TULIP_FIELD_STRIPES
     box -6 0.2 7.2 6.8 0.2 0.7 C82A2A
 
 shape DECORATED_ALPINE_COWS
-    home AUSTRIA, SWITZERLAND, region:GERMANY/BAVARIA, region:ITALY/TRENTINO | 0.004 4 30 | country
+    home AUSTRIA, SWITZERLAND, region:GERMANY/BAVARIA, region:ITALY/TRENTINO, -place:BURGENLAND, -place:WACHAU | 0.004 4 30 | country
     # Cows coming down from the high pastures in autumn: brown cattle with big bells and tall headdresses of flowers and ribbons.
     repeat 3 0 0 2.6
     animal browncow 0 0 -2.6 90 walk back 1.73 coat 8A5A3A
@@ -161,7 +161,7 @@ shape DECORATED_ALPINE_COWS
     blob 0 1.75 -1.55 0.2 0.15 0.2 F2C21E 0.5
 
 shape ALPHORN_PLAYER
-    home SWITZERLAND, AUSTRIA, region:GERMANY/BAVARIA | 0.002 4 30 | country
+    home SWITZERLAND, AUSTRIA, region:GERMANY/BAVARIA, -place:BURGENLAND, -place:WACHAU | 0.002 4 30 | country
     # An alphorn player on the meadow: a man in a white shirt and red waistcoat blowing a long wooden horn resting on the grass.
 person 0 0 0 90 flute man top shirt F2F2F2 bottom trousers 3A3A3A vest C82A2A hat hat 3A3A3A hand 0.03 1.45 0.28 hand -0.03 1.2 0.75
     tube 0 1.55 0.12 0 0.6 2.5 0.04 6 8A6A48
@@ -218,13 +218,13 @@ shape WILD_BOAR_FAMILY
     animal piglet 0.6 0 -0.6 90 walk scale 0.75 coat 8A6A48
 
 shape ROE_DEER
-    home GERMANY, AUSTRIA, SWITZERLAND, FRANCE, POLAND, CZECHIA, DENMARK, ENGLAND, SCOTLAND, SWEDEN, NORWAY, BELGIUM, NETHERLANDS, HUNGARY, SLOVAKIA, SLOVENIA, ITALY | 0.004 6 60 | country free park
+    home GERMANY, AUSTRIA, SWITZERLAND, FRANCE, POLAND, CZECHIA, DENMARK, ENGLAND, SCOTLAND, SWEDEN, NORWAY, BELGIUM, NETHERLANDS, HUNGARY, SLOVAKIA, SLOVENIA, ITALY, -place:ORKNEY | 0.004 6 60 | country free park
     # Roe deer at the edge of a field at dusk: small and delicate, reddish-brown with white rumps, the buck with short forked antlers.
     animal roedeer 0 0 0 90 stand scale 1.14 coat 9A5A38
     animal roedeer 1.2 0 1.5 90 graze coat A8683A
 
 shape MARMOTS
-    home SWITZERLAND, AUSTRIA, region:ITALY/AOSTA VALLEY, region:ITALY/TRENTINO, region:FRANCE/AUVERGNE-RHONE-ALPES, region:GERMANY/BAVARIA | 0.006 2 25 | country free park
+    home SWITZERLAND, AUSTRIA, region:ITALY/AOSTA VALLEY, region:ITALY/TRENTINO, region:FRANCE/AUVERGNE-RHONE-ALPES, region:GERMANY/BAVARIA, -place:BURGENLAND, -place:WACHAU | 0.006 2 25 | country free park
     # Marmots by their burrow among the alpine rocks: plump grey-brown rodents, one sitting up straight on watch.
     blob -1 0.4 0 1.2 0.6 1 8A8680 0.5
     dome 0.5 0 0.8 0.5 0.12 8A7A60
@@ -232,7 +232,7 @@ shape MARMOTS
     animal marmot 1.2 0 -0.3 90 lie scale 1.3 coat 8A6A48
 
 shape ALPINE_IBEX
-    home SWITZERLAND, AUSTRIA, region:ITALY/AOSTA VALLEY, region:ITALY/TRENTINO, region:FRANCE/AUVERGNE-RHONE-ALPES, region:GERMANY/BAVARIA, country:SLOVENIA | 0.004 6 50 | country free park
+    home SWITZERLAND, AUSTRIA, region:ITALY/AOSTA VALLEY, region:ITALY/TRENTINO, region:FRANCE/AUVERGNE-RHONE-ALPES, region:GERMANY/BAVARIA, country:SLOVENIA, -place:BURGENLAND, -place:WACHAU | 0.004 6 50 | country free park
     # An ibex on a rocky ledge above the pass: a stocky grey-brown wild goat with huge ridged horns sweeping back over its shoulders.
     blob 0 1.2 0 2 1.2 2 8A8680 0.5
     animal ibex 0 2.15 0 90 stand scale 0.92 coat 7A6A58

@@ -430,7 +430,7 @@ shape TINGATINGA_STALL
 person 0.4 0 2.5 0 stand man top shirt 3AA83A bottom trousers 3A3A3A skin 3A2A1E
 
 shape ZANZIBAR_CARVED_DOOR
-    home TANZANIA, KENYA, OMAN | 0.004 0.5 6 | town
+    home TANZANIA, KENYA, OMAN, -place:AMBOSELI, -place:DODOMA, -place:KAGERA, -place:KERICHO, -place:KILIMANJARO, -place:LAKE_NAKURU, -place:MAASAI_MARA, -place:MAASAI_STEPPE, -place:MBEYA_HIGHLANDS, -place:MOUNT_KENYA, -place:NAIROBI, -place:NAIVASHA, -place:NGORONGORO, -place:SAMBURU, -place:SAVANNA, -place:SERENGETI, -place:SUKUMALAND, -place:TARANGIRE, -place:TSAVO, -place:TURKANA, -place:USAMBARA | 0.004 0.5 6 | town
     # A great carved wooden door in a white coral-stone wall: heavy teak leaves studded with brass spikes, a carved frame and lintel.
     box -0.5 2 0 0.4 2 3 E8E0D0
     box -0.08 1.4 0 0.02 1.4 0.9 6A4020

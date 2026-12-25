@@ -177,7 +177,7 @@ shape DUNG_CAKE_STACK
     halo -2 0.6 3 1.1 0.05 10 C83A2A
 
 shape TUBEWELL
-    home region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, country:PAKISTAN | 0.006 4 40 | country
+    home region:INDIA/PUNJAB, region:INDIA/HARYANA, region:INDIA/UTTAR PRADESH, country:PAKISTAN, -place:BALOCHISTAN, -place:KARAKORAM, -place:SWAT, -place:THARPARKAR | 0.006 4 40 | country
     # A tube well pump house in the fields: a small brick room, the fat pipe pouring water into a concrete tank and down the channel.
     box 0 1.2 0 1.5 1.2 1.5 A8503A
     box 1.52 0.9 0.6 0.02 0.9 0.4 3A6A8A
@@ -274,7 +274,7 @@ shape MOUNTAIN_TOY_TRAIN
     tube 0.45 0.25 -3.7 0.55 0.25 -3.7 0.25 8 2A2A2A
 
 shape LADAKHI_HOUSE
-    home region:INDIA/LADAKH, region:INDIA/HIMACHAL PRADESH, region:INDIA/JAMMU AND KASHMIR, country:NEPAL | 0.006 4 40 | country
+    home region:INDIA/LADAKH, region:INDIA/HIMACHAL PRADESH, region:INDIA/JAMMU AND KASHMIR, country:NEPAL, -place:CHITWAN, -place:TERAI | 0.006 4 40 | country
     # A Ladakhi house: thick whitewashed walls with black-framed windows, a flat roof stacked with firewood and fodder, a prayer flag pole.
     box 0 2.5 0 3.5 2.5 4 F2EEE2
     repeat 3 0 0 2.6
@@ -293,7 +293,7 @@ shape LADAKHI_HOUSE
     box 1.7 6.66 1.93 0.02 0.12 0.15 2A6AC8
 
 shape HILLTOP_GOMPA
-    home region:INDIA/LADAKH, region:INDIA/SIKKIM, region:INDIA/ARUNACHAL PRADESH, region:INDIA/HIMACHAL PRADESH, country:NEPAL, BHUTAN | 0.002 18 100
+    home region:INDIA/LADAKH, region:INDIA/SIKKIM, region:INDIA/ARUNACHAL PRADESH, region:INDIA/HIMACHAL PRADESH, country:NEPAL, BHUTAN, -place:CHITWAN, -place:TERAI | 0.002 18 100
     # A monastery on its hill: white buildings stacked up the rock, a red-walled main temple on top with golden roof ornaments.
     blob 0 0 0 8 7 8 9A8A70 0.4
     box 3 3 -2 2.5 1.5 2 F2EEE2
@@ -501,7 +501,7 @@ shape MARIGOLD_FIELD
     blob -3 0.62 -2 3.4 0.14 0.35 F2C21E 0.5
 
 shape PADDY_WITH_EGRETS
-    home region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/ANDHRA PRADESH, region:INDIA/WEST BENGAL, region:INDIA/ODISHA, region:INDIA/ASSAM, region:INDIA/KARNATAKA, region:INDIA/GOA, country:BANGLADESH, SRI LANKA, NEPAL, THAILAND, VIETNAM, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, MALAYSIA, region:CHINA/GUANGXI, region:CHINA/HUNAN, region:CHINA/JIANGXI, region:CHINA/ZHEJIANG, region:CHINA/YUNNAN, region:CHINA/GUANGDONG, country:JAPAN, SOUTH KOREA, TAIWAN, region:SPAIN/VALENCIA, region:ITALY/PIEDMONT, region:ITALY/LOMBARDY | 0.008 6 60 | country free
+    home region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/ANDHRA PRADESH, region:INDIA/WEST BENGAL, region:INDIA/ODISHA, region:INDIA/ASSAM, region:INDIA/KARNATAKA, region:INDIA/GOA, country:BANGLADESH, SRI LANKA, NEPAL, THAILAND, VIETNAM, CAMBODIA, LAOS, MYANMAR, PHILIPPINES, INDONESIA, MALAYSIA, region:CHINA/GUANGXI, region:CHINA/HUNAN, region:CHINA/JIANGXI, region:CHINA/ZHEJIANG, region:CHINA/YUNNAN, region:CHINA/GUANGDONG, country:JAPAN, SOUTH KOREA, TAIWAN, region:SPAIN/VALENCIA, region:ITALY/PIEDMONT, region:ITALY/LOMBARDY, -place:HIMALAYA, -place:MUSTANG | 0.008 6 60 | country free
     # A flooded rice paddy with the young green rice in rows, a low earth bund around it, white egrets stalking the shallows.
     box 0 0.02 0 5 0.02 6 5A7A6A water
     mirror

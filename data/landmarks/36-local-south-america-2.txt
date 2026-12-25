@@ -108,7 +108,7 @@ shape ACARAJE_STALL
 person -0.9 0 0 0 stand woman full longdress F2F2EE hat scarf F2F2EE hand -0.45 1.0 0.1
 
 shape SUGAR_CANE_FIELD
-    home region:BRAZIL/SAO PAULO, region:BRAZIL/PERNAMBUCO, region:BRAZIL/ALAGOAS, region:BRAZIL/GOIAS, region:BRAZIL/MINAS GERAIS, country:CUBA, JAMAICA, DOMINICAN REPUBLIC, GUATEMALA, COLOMBIA, MAURITIUS, FIJI, region:INDIA/UTTAR PRADESH, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, region:INDIA/TAMIL NADU, country:PAKISTAN, PHILIPPINES, THAILAND, EGYPT, region:SOUTH AFRICA/KWAZULU-NATAL, country:ESWATINI, MALAWI | 0.008 6 60 | country
+    home region:BRAZIL/SAO PAULO, region:BRAZIL/PERNAMBUCO, region:BRAZIL/ALAGOAS, region:BRAZIL/GOIAS, region:BRAZIL/MINAS GERAIS, country:CUBA, JAMAICA, DOMINICAN REPUBLIC, GUATEMALA, COLOMBIA, MAURITIUS, FIJI, region:INDIA/UTTAR PRADESH, region:INDIA/MAHARASHTRA, region:INDIA/KARNATAKA, region:INDIA/TAMIL NADU, country:PAKISTAN, PHILIPPINES, THAILAND, EGYPT, region:SOUTH AFRICA/KWAZULU-NATAL, country:ESWATINI, MALAWI, -place:BALOCHISTAN, -place:BATANES, -place:KARAKORAM, -place:SWAT, -place:THARPARKAR | 0.008 6 60 | country
     # Sugar cane taller than a man, row on row of green stalks with ragged leaf tops, a cart of cut cane at the edge.
     repeat 7 0 0 1.2
     box -3 1.6 -3.6 4 1.6 0.25 6A9A3A
@@ -120,7 +120,7 @@ shape SUGAR_CANE_FIELD
     wheel 2.15 0.45 2 0.45 3A3A3A
 
 shape GIANT_WATER_LILIES
-    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/AMAPA, region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, country:GUYANA, BOLIVIA, PARAGUAY | 0.006 6 40 | country free
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/AMAPA, region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, country:GUYANA, BOLIVIA, PARAGUAY, -place:ALTIPLANO, -place:LA_PAZ, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA | 0.006 6 40 | country free
     # A backwater with giant water lilies: great round green pads with upturned red rims, one pale flower open.
     box 0 0.02 0 4 0.02 6 3A5A4A water
     cyl 0 0.03 -3 1.2 1.2 0.06 16 4A8A3A
@@ -134,7 +134,7 @@ shape GIANT_WATER_LILIES
     blob 2.2 0.2 2.2 0.25 0.15 0.25 F2E8F0
 
 shape TOUCANS
-    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/MINAS GERAIS, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:COSTA RICA, PANAMA, BELIZE, GUATEMALA, HONDURAS | 0.004 4 30 | country free park
+    home region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/MINAS GERAIS, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:COSTA RICA, PANAMA, BELIZE, GUATEMALA, HONDURAS, -place:ALTIPLANO, -place:AYACUCHO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:COLCA, -place:CUSCO, -place:HUACACHINA, -place:HUASCARAN, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_LIBERTAD, -place:LA_PAZ, -place:LIMA, -place:NAZCA, -place:RAINBOW_MOUNTAIN, -place:SACRED_VALLEY, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:TITICACA, -place:VENEZUELAN_ANDES | 0.004 4 30 | country free park
     # Toucans on a bare branch: black birds with yellow throats and huge orange bills.
     tube -0.5 0 0 -0.5 4 0 0.15 5 6A5040
     tube -0.5 2.8 -1.8 -0.5 2.8 1.8 0.06 4 6A5040
@@ -143,19 +143,19 @@ shape TOUCANS
     animal toucan -0.5 2.86 -1.1 90 perch scale 1.3
 
 shape JAGUAR_ON_BANK
-    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BELIZE, GUATEMALA | 0.003 8 50 | country free park
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, region:PERU/AMAZONAS, country:COLOMBIA, VENEZUELA, BELIZE, GUATEMALA, -place:ALTIPLANO, -place:AYACUCHO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:COLCA, -place:CUSCO, -place:HUACACHINA, -place:HUASCARAN, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_LIBERTAD, -place:LA_PAZ, -place:LIMA, -place:NAZCA, -place:RAINBOW_MOUNTAIN, -place:SACRED_VALLEY, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:TITICACA, -place:VENEZUELAN_ANDES | 0.003 8 50 | country free park
     # A jaguar resting on a fallen log at the river bank: golden coat with dark rosettes, its paws stretched out.
     box 3 0.02 0 2 0.02 5 3A5A4A water
     tube -1 0.3 -2.5 -1 0.3 2.5 0.35 8 6A5040
     animal jaguar -1 0.65 0 90 lie scale 1.3
 
 shape GIANT_ANTEATER
-    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/GOIAS, region:BRAZIL/TOCANTINS, region:BRAZIL/MINAS GERAIS, region:BRAZIL/FEDERAL DISTRICT, country:PARAGUAY, BOLIVIA, region:ARGENTINA/CHACO, region:ARGENTINA/FORMOSA | 0.003 6 40 | country free park
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/GOIAS, region:BRAZIL/TOCANTINS, region:BRAZIL/MINAS GERAIS, region:BRAZIL/FEDERAL DISTRICT, country:PARAGUAY, BOLIVIA, region:ARGENTINA/CHACO, region:ARGENTINA/FORMOSA, -place:ALTIPLANO, -place:LA_PAZ, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA | 0.003 6 40 | country free park
     # A giant anteater crossing the savanna: a long tube of a snout, a black and white stripe over the shoulder, a great bushy tail.
     animal anteater 0 0 0 90 walk scale 1.3 coat 6A5A4A
 
 shape CAIMANS_ON_BANK
-    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, VENEZUELA, COLOMBIA, GUYANA, SURINAME, region:ARGENTINA/CORRIENTES, country:KENYA, TANZANIA, ZAMBIA, ZIMBABWE, BOTSWANA, UGANDA, region:EGYPT/ASWAN, country:SOUTH SUDAN, MALAWI, MOZAMBIQUE, region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/QUEENSLAND | 0.006 6 40 | country free away park
+    home region:BRAZIL/MATO GROSSO, region:BRAZIL/MATO GROSSO DO SUL, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, VENEZUELA, COLOMBIA, GUYANA, SURINAME, region:ARGENTINA/CORRIENTES, country:KENYA, TANZANIA, ZAMBIA, ZIMBABWE, BOTSWANA, UGANDA, region:EGYPT/ASWAN, country:SOUTH SUDAN, MALAWI, MOZAMBIQUE, region:AUSTRALIA/NORTHERN TERRITORY, region:AUSTRALIA/QUEENSLAND, -place:ALTIPLANO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_PAZ, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:VENEZUELAN_ANDES | 0.006 6 40 | country free away park
     # Caimans basking on a sandbar: three of them side by side with their jaws a little open, the water at their tails.
     box 2.5 0.02 0 2 0.02 4 3A5A4A water
     repeat 3 0.6 0 1.5
@@ -312,7 +312,7 @@ person 0 0 0.3 90 ride man seat 0.83 top shirt 6A5040 bottom trousers 3A3A4A hel
     wheel 0.62 0.3 -0.5 0.3 2A2A2A
 
 shape QUINOA_FIELD
-    home BOLIVIA, region:PERU/PUNO, region:PERU/CUSCO, region:PERU/AREQUIPA, region:ECUADOR/COTOPAXI, region:CHILE/ANTOFAGASTA | 0.008 6 60 | country
+    home BOLIVIA, region:PERU/PUNO, region:PERU/CUSCO, region:PERU/AREQUIPA, region:ECUADOR/COTOPAXI, region:CHILE/ANTOFAGASTA, -place:CHIQUITOS, -place:HUACACHINA, -place:LA_LIBERTAD, -place:LIMA, -place:MADIDI, -place:MANU, -place:NAZCA, -place:PERUVIAN_AMAZON, -place:YUNGAS | 0.008 6 60 | country
     # A quinoa field on the high plain: rows of plants whose seed heads glow red, orange, yellow and purple.
     repeat 8 0 0 0.9
     box -3 0.4 -3.6 3.5 0.4 0.15 5A7A3A
@@ -338,7 +338,7 @@ shape ALTIPLANO_MARKET_STALL
 person -1 0 0 0 ground woman full longdress 8A2A6A shawl 2A6A4A hat bowler 3A3A3A
 
 shape VICUNAS
-    home region:PERU/PUNO, region:PERU/AREQUIPA, region:PERU/CUSCO, country:BOLIVIA, region:CHILE/ANTOFAGASTA, region:ARGENTINA/JUJUY, region:ARGENTINA/SALTA, region:ARGENTINA/CATAMARCA | 0.006 8 60 | country free park
+    home region:PERU/PUNO, region:PERU/AREQUIPA, region:PERU/CUSCO, country:BOLIVIA, region:CHILE/ANTOFAGASTA, region:ARGENTINA/JUJUY, region:ARGENTINA/SALTA, region:ARGENTINA/CATAMARCA, -place:CHIQUITOS, -place:HUACACHINA, -place:LA_LIBERTAD, -place:LIMA, -place:MADIDI, -place:MANU, -place:NAZCA, -place:PERUVIAN_AMAZON, -place:YUNGAS | 0.006 8 60 | country free park
     # Wild vicunas on the puna: slender and long-necked, golden tan with pale bellies, grazing the tussock grass.
     repeat 3 1.2 0 1.6
     animal vicuna -1 0 -2 90 graze scale 1.2 coat C8925A
@@ -384,7 +384,7 @@ shape BLUE_FOOTED_BOOBIES
     animal booby -0.5 0.75 -1.2 0 stand scale 0.75
 
 shape BANANA_PLANTATION
-    home ECUADOR, COLOMBIA, COSTA RICA, PANAMA, HONDURAS, GUATEMALA, NICARAGUA, BELIZE, DOMINICAN REPUBLIC, JAMAICA, PHILIPPINES, region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/MAHARASHTRA, country:UGANDA, RWANDA, TANZANIA, KENYA, BURUNDI, DR CONGO, CAMEROON, IVORY COAST, GHANA | 0.008 6 60 | country
+    home ECUADOR, COLOMBIA, COSTA RICA, PANAMA, HONDURAS, GUATEMALA, NICARAGUA, BELIZE, DOMINICAN REPUBLIC, JAMAICA, PHILIPPINES, region:INDIA/KERALA, region:INDIA/TAMIL NADU, region:INDIA/MAHARASHTRA, country:UGANDA, RWANDA, TANZANIA, KENYA, BURUNDI, DR CONGO, CAMEROON, IVORY COAST, GHANA, -place:ADAMAWA, -place:AMBOSELI, -place:BOGOTA, -place:BOYACA, -place:DODOMA, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:MAASAI_MARA, -place:MAASAI_STEPPE, -place:MANDARA, -place:MOLE, -place:NORTHERN_GHANA, -place:QUITO, -place:SAMBURU, -place:SENOUFO, -place:TSAVO, -place:TURKANA, -place:VOLCANO_AVENUE, -place:WAZA | 0.008 6 60 | country
     # A banana plantation: rows of big-leafed plants, each fruit bunch wrapped in a blue plastic bag, a cable line to carry them out.
     repeat 5 0 0 3
     tube 0 0 -6 0 3 -6 0.15 5 6A8A4A
@@ -428,7 +428,7 @@ shape PAINTED_SCHOOL_BUS
     car 0 0 0 0 chickenbus 2A6AC8
 
 shape COFFEE_DRYING_PATIO
-    home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, COLOMBIA, region:BRAZIL/MINAS GERAIS, country:ETHIOPIA, KENYA, RWANDA, region:INDIA/KARNATAKA, region:INDIA/KERALA, country:VIETNAM, INDONESIA | 0.006 4 40 | country
+    home GUATEMALA, HONDURAS, EL SALVADOR, NICARAGUA, COSTA RICA, COLOMBIA, region:BRAZIL/MINAS GERAIS, country:ETHIOPIA, KENYA, RWANDA, region:INDIA/KARNATAKA, region:INDIA/KERALA, country:VIETNAM, INDONESIA, -place:AMBOSELI, -place:MAASAI_MARA, -place:SAMBURU, -place:TSAVO, -place:TURKANA | 0.006 4 40 | country
     # A coffee drying patio: red cherries and brown beans spread in raked ridges on the concrete, a tin-roofed shed beside it.
     box 0 0.05 0 4 0.05 6 C8C0B0
     box 0 0.11 -3 3.6 0.01 2.6 8A2A1E
@@ -440,7 +440,7 @@ shape COFFEE_DRYING_PATIO
     tube 1 0 4.5 1 1.6 4.5 0.03 3 8A6A48
 
 shape HOWLER_MONKEYS
-    home BELIZE, GUATEMALA, HONDURAS, NICARAGUA, COSTA RICA, PANAMA, region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/CHIAPAS, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:COLOMBIA, VENEZUELA | 0.004 4 30 | country free park
+    home BELIZE, GUATEMALA, HONDURAS, NICARAGUA, COSTA RICA, PANAMA, region:MEXICO/YUCATAN, region:MEXICO/QUINTANA ROO, region:MEXICO/CHIAPAS, region:BRAZIL/AMAZONAS, region:BRAZIL/PARA, country:BOLIVIA, PARAGUAY, region:ARGENTINA/MISIONES, country:COLOMBIA, VENEZUELA, -place:ALTIPLANO, -place:BOGOTA, -place:BOYACA, -place:COCORA_VALLEY, -place:LAS_LAJAS, -place:LA_GUAJIRA, -place:LA_PAZ, -place:SALT_FLATS, -place:SUCRE, -place:TARIJA, -place:VENEZUELAN_ANDES | 0.004 4 30 | country free park
     # Howler monkeys in a big tree by the road: dark shaggy shapes sprawled along the branches, tails curled round them.
     tube 0 0 0 0 6 0 0.4 6 6A5A48
     tube 0 5 0 2.5 6.5 1 0.18 5 6A5A48

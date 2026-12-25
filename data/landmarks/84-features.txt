@@ -87,7 +87,7 @@ shape HILL_OF_CROSSES
 
 shape SVAN_TOWERS
     # The towers of Svaneti: square stone defence towers above a village of stone houses, slate roofs.
-    home GEORGIA | 0.0030 30 220 0.9 1.1 | country
+    home place:SVANETI, place:CAUCASUS | 0.0030 30 220 0.9 1.1 | country
     tbox -4 0 -8 2.4 2.4 -4 22 -8 1.9 1.9 8A8478
     box -2.08 19.5 -8 0.05 0.5 0.25 2A2622
     box -4 19.5 -6.08 0.25 0.5 0.05 2A2622

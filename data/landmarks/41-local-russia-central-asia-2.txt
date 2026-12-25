@@ -177,7 +177,7 @@ shape KUMIS_STAND
     tube 1.85 0.9 4.5 1.85 0 4.5 0.06 4 8A6A48
 
 shape STRANDED_SHIPS
-    home UZBEKISTAN, KAZAKHSTAN | 0.004 15 90 | country free
+    home place:KARAKALPAKSTAN, region:KAZAKHSTAN/KYZYLORDA | 0.004 15 90 | country free
     # Rusting fishing ships stranded in the desert where the sea used to be, sitting upright on the sand far from any water.
     tbox 0 0 0 1 6 0 2.2 0 2.4 8 7A3A22
     box 0 2.8 -2 1.8 0.6 2 8A4A2A

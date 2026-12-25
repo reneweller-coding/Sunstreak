@@ -369,7 +369,7 @@ shape PHINISI_SCHOONER
     quad 0 2 -2.8 0 11 -2.8 0 10 1 0 2 1 F2EEE2
 
 shape HONAI_HUT
-    home region:INDONESIA/HIGHLAND PAPUA, region:INDONESIA/WEST PAPUA, country:PAPUA NEW GUINEA | 0.008 6 60 | country free
+    home region:INDONESIA/HIGHLAND PAPUA, region:INDONESIA/WEST PAPUA, country:PAPUA NEW GUINEA, -place:PORT_MORESBY, -place:SEPIK, -place:TROBRIAND | 0.008 6 60 | country free
     # A honai: the round hut of the Dani in the Baliem valley, wooden walls under a domed roof of thatch.
     cyl 0 0 0 2.4 2.4 1.5 12 6A5A48
     dome 0 1.5 0 2.6 2.2 8A7A50
@@ -383,7 +383,7 @@ shape KOMODO_DRAGON
     animal monitor 0 0 0 -90 stand scale 1.3 coat 6A6250
 
 shape INDONESIAN_MOSQUE
-    home INDONESIA, MALAYSIA, BRUNEI | 0.004 8 70
+    home INDONESIA, MALAYSIA, BRUNEI, -place:BALI, -place:BALIEM, -place:FLORES | 0.004 8 70
     # A village mosque of the archipelago: a square hall under a stacked tiered roof, a slim minaret with a green cap.
     box 0 2 0 4 2 4 F2EEE2
     hip 0 4 0 4.6 4.6 1.4 0.4 2E8A4A
