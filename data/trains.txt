@@ -5,16 +5,16 @@
 # The race: at the start of the viaduct the train is just ahead, it speeds up to its top speed (at most 93 % of the
 # car's); pass its nose before the stretch ends. Its shapes are TRAIN_NAME and TRAIN_NAME_COACH (data/landmarks).
 
-SHINKANSEN | JAPAN, -place:MIYAJIMA, -place:NAGANO, -place:BEPPU, -place:NAGASAKI, -place:SHIRAKAWA_GO, -place:FURANO, -place:HAKONE, -place:IROHAZAKA, -place:OKINAWA, -place:SAKURAJIMA, -place:ASO, -place:SHIMANAMI, -place:MATSUSHIMA, -place:CHUREITO, -place:NACHI, -place:IZUMO, -place:TOTTORI_DUNES, -place:SHIMANTO, -place:TAKACHIHO, -place:OUCHI_JUKU, -place:HITACHI_SEASIDE | 300 | 8 | towns
+SHINKANSEN | JAPAN, -place:MIYAJIMA, -place:NAGANO, -place:BEPPU, -place:NAGASAKI, -place:SHIRAKAWA_GO, -place:FURANO, -place:HAKONE, -place:IROHAZAKA, -place:OKINAWA, -place:SAKURAJIMA, -place:ASO, -place:SHIMANAMI, -place:MATSUSHIMA, -place:CHUREITO, -place:NACHI, -place:IZUMO, -place:TOTTORI_DUNES, -place:SHIMANTO, -place:TAKACHIHO, -place:OUCHI_JUKU, -place:HITACHI_SEASIDE, -place:SHIRETOKO | 300 | 8 | towns
 TGV | FRANCE, BELGIUM, LUXEMBOURG, MONACO, -place:ARDENNES, -place:LAVENDER, -place:BRITTANY, -place:NORMANDY, -place:COTE_D_AZUR, -place:CAMARGUE, -place:MONT_SAINT_MICHEL, -place:DUNE_OF_PILAT, -place:ALPE_D_HUEZ, -place:VERDON, -place:COL_DE_TURINI, -place:CORSICA | 320 | 8
 ICE | GERMANY, AUSTRIA, NETHERLANDS, SWITZERLAND, DENMARK, -place:ZEELAND, -place:GIETHOORN, -place:DUTCH_LIMBURG, -place:ENGADIN, -place:EMMENTAL, -place:TICINO, -place:SKAGEN, -place:BORNHOLM, -place:TYROL, -place:WACHAU, -place:BURGENLAND, -place:STYRIA, -place:FOREST, -place:BLACK_FOREST, -place:SWISS_ALPS, -place:LAVAUX, -place:SALZKAMMERGUT, -place:JUTLAND, -place:NORDSCHLEIFE, -place:FURKA_PASS, -place:GROSSGLOCKNER, -place:SAAR_LOOP, -place:LUNEBURG_HEATH, -place:NORTH_FRISIA, -place:RUGEN, -place:SPREEWALD, -place:SAXON_SWITZERLAND, -place:HARZ, -place:NECKAR_VALLEY | 300 | 7
 AVE | SPAIN, -place:BASQUE_COAST, -place:RIOJA, -place:COSTA_DEL_SOL, -place:LANZAROTE, -place:SA_CALOBRA, -place:PICOS, -place:NAVARRA, -place:CANTABRIA, -place:EXTREMADURA | 300 | 7
-FRECCIAROSSA | ITALY, SAN MARINO, VATICAN, -place:DOLOMITES, -place:LAKE_COMO, -place:VIA_APPIA, -place:AMALFI, -place:SICILY, -place:STELVIO, -place:CINQUE_TERRE, -place:SARDINIA, -place:AOSTA, -place:MARCHE, -place:ABRUZZO, -place:MOLISE | 300 | 7
+FRECCIAROSSA | ITALY, SAN MARINO, VATICAN, -place:DOLOMITES, -place:LAKE_COMO, -place:VIA_APPIA, -place:AMALFI, -place:SICILY, -place:STELVIO, -place:CINQUE_TERRE, -place:SARDINIA, -place:AOSTA, -place:MARCHE, -place:ABRUZZO, -place:MOLISE, -place:ETNA | 300 | 7
 KTX | SOUTH KOREA, -place:HANOK_VILLAGE, -place:BOSEONG, -place:JEJU | 305 | 8 | towns
-FUXING | CHINA, -place:BAMBOO_SEA, -place:TIBET, -place:ANHUI_VILLAGES, -place:GREAT_WALL, -place:TIANMEN, -place:GUOLIANG, -place:HUANGSHAN, -place:QINGHAI, -place:XINJIANG, -place:INNER_MONGOLIA | 350 | 8 | towns
+FUXING | CHINA, -place:BAMBOO_SEA, -place:TIBET, -place:ANHUI_VILLAGES, -place:GREAT_WALL, -place:TIANMEN, -place:GUOLIANG, -place:HUANGSHAN, -place:QINGHAI, -place:XINJIANG, -place:MACAU, -place:LHASA, -place:HONG_KONG, -place:JIUZHAIGOU, -place:INNER_MONGOLIA | 350 | 8 | towns
 THSR | TAIWAN, -place:KENTING, -place:EAST_RIFT_VALLEY, -place:SUN_MOON_LAKE | 300 | 8 | towns
 EUROSTAR | ENGLAND, -place:LAKE_DISTRICT, -place:COTSWOLDS, -place:STONEHENGE, -place:CORNWALL, -place:HADRIANS_WALL, -place:YORKSHIRE_DALES, -place:PEAK_DISTRICT, -place:IRONBRIDGE, -place:NORFOLK_BROADS | 300 | 8
-ACELA | USA, -place:DESERT, -place:COAST, -place:AUTUMN, -place:VOLCANO, -place:MESA_SUNSET, -place:BAYOU, -place:WHEAT, -place:NORTH_SHORE, -place:ROUTE_66, -place:BIG_SUR, -place:CASCADES, -place:WEST_TEXAS, -place:FLORIDA_KEYS, -place:MAINE_COAST, -place:NAPA, -place:OREGON_COAST, -place:BONNEVILLE, -place:SEDONA, -place:PIKES_PEAK, -place:MILLION_DOLLAR, -place:MOUNT_RUSHMORE, -place:NEW_ORLEANS, -place:TAIL_OF_THE_DRAGON, -place:BLUE_RIDGE, -place:HANA, -place:DALTON, -place:SAWTOOTH, -place:BLACK_CANYON, -place:PLATTE_RIVER, -place:ENCHANTED_HIGHWAY, -place:NORTH_WOODS, -place:DAIRYLAND, -place:MACKINAC, -place:PARKE_COUNTY, -place:OKLAHOMA_PLAINS, -place:HILL_COUNTRY, -place:OZARKS, -place:MS_DELTA, -place:ROCKET_CITY, -place:OUTER_BANKS, -place:BLUEGRASS, -place:CAPE_COD, -place:WHITE_MOUNTAINS | 240 | 6
+ACELA | place:NEW_YORK, PHILADELPHIA, BOSTON, WASHINGTON_DC, DELAWARE_COAST, MYSTIC, CHESAPEAKE, JERSEY_SHORE | 240 | 6
 INDIAN_PACIFIC | AUSTRALIA, -place:CANE_COAST, -place:MARGARET_RIVER, -place:GIPPSLAND, -place:CAPE_YORK, -place:DARLING_DOWNS, -place:GREAT_OCEAN_ROAD, -place:BAROSSA | 115 | 10
 VANDE_BHARAT | INDIA, -place:LADAKH, -place:DARJEELING, -place:SPITI, -place:MANALI, -place:HAMPI, -place:MEGHALAYA, -place:SIKKIM, -place:ARUNACHAL, -place:NAGALAND, -place:MANIPUR, -place:MIZORAM, -place:ANDAMAN | 180 | 8
 SAPSAN | RUSSIA, -place:KAMCHATKA, -place:LAKE_BAIKAL, -place:SIBERIA, -place:CHUYSKY, -place:ROAD_OF_BONES, -place:CHUKOTKA, -place:YAKUTIA, -place:TUVA, -place:URAL, -place:KARELIA, -place:MURMANSK, -place:KALININGRAD, -place:DAGESTAN, -place:ARKHANGELSK, -place:VOLGA_DELTA, -place:BASHKORTOSTAN, -place:SAKHALIN | 250 | 8
@@ -22,3 +22,129 @@ AL_BORAQ | MOROCCO, -place:RIF, -place:DRAA_VALLEY, -place:MIDDLE_ATLAS, -place:
 HARAMAIN | SAUDI ARABIA, -place:NAJD, -place:EMPTY_QUARTER, -place:ALULA, -place:ASIR, -place:RIYADH | 300 | 8 | towns
 PENDOLINO | POLAND, CZECHIA, FINLAND, PORTUGAL, SLOVAKIA, -place:BESKIDS, -place:PODLASIE, -place:KRKONOSE, -place:ORAVA, -place:TURKU_ARCHIPELAGO, -place:MINHO, -place:SERRA_DA_ESTRELA, -place:MADEIRA, -place:AZORES, -place:POMERANIA, -place:MORAVIA, -place:AURORA, -place:DOURO_VALLEY, -place:TATRA, -place:MASURIA, -place:FINNISH_LAKELAND, -place:SPIS | 220 | 6
 X2000 | SWEDEN, NORWAY, -place:DALARNA, -place:GOTLAND, -place:FJORD, -place:LOFOTEN, -place:NORTH_CAPE, -place:TROLLSTIGEN, -place:ATLANTIC_ROAD, -place:PULPIT_ROCK, -place:SVALBARD_ARCTIC | 200 | 6
+YHT | place:ANKARA, KONYA, ISTANBUL | 250 | 6 | towns
+AFROSIYOB | place:SAMARKAND, BUKHARA, TASHKENT | 230 | 7 | towns
+JAKARTA_BANDUNG | place:JAKARTA | 350 | 8 | towns
+
+# ---- The trains on the ground beside the road (option ground): no race, one passes now and then. ----
+# Options after the coaches, separated by spaces: ground, towns, wires (overhead line), single (one track),
+# narrow (narrow gauge), freight (a goods train, few of all), engine (only the first car is TRAIN_NAME), halt:SHAPE
+# (the station building at the line). Of the lines that fit a place the most particular counts. A country without
+# a line here has no railway; the -place: words are the parts no line reaches.
+
+JP_RAILCAR | JAPAN, -place:MIYAJIMA, -place:OKINAWA, -place:SAKURAJIMA, -place:SHIRAKAWA_GO, -place:IROHAZAKA, -place:SHIMANAMI, -place:SHIRETOKO, -place:TOTTORI_DUNES, -place:TAKACHIHO, -place:OUCHI_JUKU | 65 | 0 | ground single narrow halt:HALT_JAPAN
+JP_COMMUTER | JAPAN, -place:MIYAJIMA, -place:OKINAWA, -place:SAKURAJIMA, -place:SHIRAKAWA_GO, -place:IROHAZAKA, -place:SHIMANAMI, -place:SHIRETOKO, -place:TOTTORI_DUNES, -place:TAKACHIHO, -place:OUCHI_JUKU | 100 | 5 | ground towns wires narrow halt:HALT_JAPAN
+JP_FREIGHT | JAPAN, -place:MIYAJIMA, -place:OKINAWA, -place:SAKURAJIMA, -place:SHIRAKAWA_GO, -place:IROHAZAKA, -place:SHIMANAMI, -place:SHIRETOKO, -place:TOTTORI_DUNES, -place:TAKACHIHO, -place:OUCHI_JUKU | 90 | 12 | ground wires narrow freight engine halt:HALT_JAPAN
+KR_COMMUTER | SOUTH KOREA, -place:JEJU | 100 | 5 | ground towns wires halt:HALT_JAPAN
+KR_REGIONAL | SOUTH KOREA, -place:JEJU | 110 | 6 | ground wires engine halt:HALT_CHINA
+CN_GREEN | CHINA, NORTH KOREA, -place:MACAU, -place:BAMBOO_SEA, -place:TIANMEN, -place:GUOLIANG, -place:HUANGSHAN, -place:JIUZHAIGOU | 100 | 12 | ground wires engine halt:HALT_CHINA
+CN_COAL | CHINA, -place:MACAU, -place:BAMBOO_SEA, -place:TIANMEN, -place:GUOLIANG, -place:HUANGSHAN, -place:JIUZHAIGOU | 75 | 16 | ground wires freight engine halt:HALT_CHINA
+CN_PLATEAU | place:TIBET, LHASA, QINGHAI | 90 | 10 | ground single engine halt:HALT_STEPPE
+NK_GREEN | NORTH KOREA | 60 | 7 | ground single wires engine halt:HALT_CHINA
+TW_LOCAL | TAIWAN, -place:KENTING | 100 | 4 | ground towns wires narrow halt:HALT_JAPAN
+MN_STEPPE | MONGOLIA, -place:KHOVSGOL, -place:MONGOLIAN_ALTAI, -place:KHUSTAIN | 80 | 10 | ground single engine halt:HALT_STEPPE
+RU_NIGHT | RUSSIA, BELARUS, -place:KAMCHATKA, -place:CHUKOTKA, -place:ROAD_OF_BONES, -place:TUVA, -place:CHUYSKY, -place:MANPUPUNER, -place:ELBRUS, -place:YAKUTIA | 110 | 14 | ground wires engine halt:WOODEN_RAIL_HALT
+RU_ELEKTRICHKA | RUSSIA, BELARUS, UKRAINE, LATVIA, -place:KAMCHATKA, -place:CHUKOTKA, -place:ROAD_OF_BONES, -place:TUVA, -place:CHUYSKY, -place:MANPUPUNER, -place:ELBRUS, -place:YAKUTIA | 90 | 5 | ground towns wires halt:WOODEN_RAIL_HALT
+RU_ELEKTRICHKA | ESTONIA, LITHUANIA, GEORGIA, ARMENIA, AZERBAIJAN, MOLDOVA, -place:SVANETI, -place:CAUCASUS, -place:DILIJAN, -place:SYUNIK, -place:CURONIAN_SPIT, -place:SAAREMAA | 80 | 3 | ground wires halt:HALT_EAST_EUROPE
+RU_FREIGHT | RUSSIA, BELARUS, UKRAINE, LATVIA, ESTONIA, LITHUANIA, AZERBAIJAN, GEORGIA, -place:KAMCHATKA, -place:CHUKOTKA, -place:ROAD_OF_BONES, -place:TUVA, -place:CHUYSKY, -place:MANPUPUNER, -place:ELBRUS, -place:YAKUTIA, -place:SVANETI, -place:CAUCASUS, -place:CURONIAN_SPIT, -place:SAAREMAA | 70 | 16 | ground wires freight engine halt:WOODEN_RAIL_HALT
+UA_NIGHT | UKRAINE, MOLDOVA | 100 | 12 | ground wires engine halt:HALT_EAST_EUROPE
+KZ_NIGHT | KAZAKHSTAN, UZBEKISTAN, KYRGYZSTAN, TAJIKISTAN, TURKMENISTAN, -place:CHARYN, -place:KAZAKH_ALTAI, -place:TIAN_SHAN, -place:ALA_ARCHA, -place:SONG_KUL, -place:PAMIR_HIGHWAY, -place:FANN_MOUNTAINS, -place:ZAAMIN | 90 | 12 | ground single engine halt:HALT_STEPPE
+KZ_GRAIN | KAZAKHSTAN, UZBEKISTAN, TURKMENISTAN, MONGOLIA, -place:KHOVSGOL, -place:MONGOLIAN_ALTAI, -place:KHUSTAIN, -place:CHARYN, -place:KAZAKH_ALTAI, -place:ZAAMIN | 70 | 16 | ground single freight engine halt:HALT_STEPPE
+IN_BLUE | INDIA, -place:LADAKH, -place:SPITI, -place:MANALI, -place:SIKKIM, -place:ARUNACHAL, -place:MEGHALAYA, -place:ANDAMAN, -place:NAGALAND, -place:MIZORAM, -place:MANIPUR | 100 | 14 | ground wires engine halt:SMALL_RAILWAY_STATION_IN
+IN_RED | INDIA, -place:LADAKH, -place:SPITI, -place:MANALI, -place:SIKKIM, -place:ARUNACHAL, -place:MEGHALAYA, -place:ANDAMAN, -place:NAGALAND, -place:MIZORAM, -place:MANIPUR | 110 | 12 | ground wires engine halt:SMALL_RAILWAY_STATION_IN
+IN_SUBURBAN | place:MUMBAI, KOLKATA, CHENNAI, DELHI, PUNE | 80 | 9 | ground towns wires halt:SMALL_RAILWAY_STATION_IN
+IN_GOODS | INDIA, -place:LADAKH, -place:SPITI, -place:MANALI, -place:SIKKIM, -place:ARUNACHAL, -place:MEGHALAYA, -place:ANDAMAN, -place:NAGALAND, -place:MIZORAM, -place:MANIPUR | 70 | 16 | ground wires freight engine halt:SMALL_RAILWAY_STATION_IN
+DARJEELING_TOY | place:DARJEELING | 30 | 2 | ground towns single narrow engine halt:SMALL_RAILWAY_STATION_IN
+IN_BLUE | place:TERAI | 60 | 4 | ground single engine halt:SMALL_RAILWAY_STATION_IN
+BD_INTERCITY | BANGLADESH, -place:SUNDARBANS, -place:CHITTAGONG_HILLS | 80 | 10 | ground towns single narrow engine halt:SMALL_RAILWAY_STATION_IN
+PK_MAIL | PAKISTAN, -place:KARAKORAM, -place:SWAT, -place:HINGOL, -place:THARPARKAR | 90 | 11 | ground towns engine halt:SMALL_RAILWAY_STATION_IN
+LK_HILL | SRI LANKA, -place:SIGIRIYA, -place:YALA | 45 | 6 | ground towns single engine halt:SMALL_RAILWAY_STATION_IN
+TH_LOCAL | THAILAND, -place:ANDAMAN_COAST, -place:CHIANG_RAI | 80 | 7 | ground single narrow engine halt:HALT_SOUTHEAST_ASIA
+VN_REUNIFICATION | VIETNAM, -place:SAPA, -place:HA_LONG_BAY, -place:HA_GIANG, -place:BA_NA_HILLS, -place:MEKONG_DELTA, -place:PHONG_NHA, -place:HOI_AN | 70 | 10 | ground towns single narrow engine halt:HALT_SOUTHEAST_ASIA
+MM_OLD | MYANMAR, CAMBODIA, -place:CHIN_HILLS, -place:ANGKOR, -place:CARDAMOMS | 40 | 6 | ground single narrow engine halt:HALT_SOUTHEAST_ASIA
+ID_COMMUTER | place:JAKARTA, YOGYAKARTA, SURABAYA | 80 | 7 | ground towns wires narrow halt:HALT_SOUTHEAST_ASIA
+ID_EKSPRES | INDONESIA, -place:BALI, -place:LOMBOK, -place:KOMODO, -place:RAJA_AMPAT, -place:KALIMANTAN, -place:BALIEM, -place:BANDA, -place:FLORES, -place:MADURA, -place:GUNUNG_LEUSER, -place:SULAWESI | 90 | 8 | ground single narrow engine halt:HALT_SOUTHEAST_ASIA
+MY_COMMUTER | MALAYSIA, -place:BORNEO, -place:SARAWAK, -place:KINABALU, -place:CAMERON_HIGHLANDS | 100 | 5 | ground towns wires narrow halt:HALT_SOUTHEAST_ASIA
+PH_BICOL | place:MAYON | 50 | 2 | ground single narrow halt:HALT_SOUTHEAST_ASIA
+LA_EMU | LAOS, -place:BOLAVEN, -place:PLAIN_OF_JARS | 140 | 8 | ground single wires halt:HALT_SOUTHEAST_ASIA
+IR_NIGHT | IRAN, -place:LUT_DESERT, -place:URAMAN, -place:QESHM | 100 | 10 | ground single engine halt:HALT_ARABIA
+TR_REGIONAL | TURKEY, -place:LYCIAN_COAST, -place:NEMRUT, -place:SUMELA | 100 | 6 | ground single wires engine halt:HALT_MEDITERRANEAN
+IL_DOUBLEDECK | ISRAEL | 120 | 6 | ground towns engine halt:HALT_MEDITERRANEAN
+JO_PHOSPHATE | place:WADI_RUM, AMMAN | 50 | 14 | ground single narrow freight engine halt:HALT_ARABIA
+GULF_FREIGHT | place:ABU_DHABI, DUBAI, NAJD, RIYADH | 90 | 16 | ground single freight engine halt:HALT_ARABIA
+AR_EXPRESS | EGYPT, IRAQ, SYRIA, SAUDI ARABIA, -place:IRAQI_KURDISTAN, -place:EMPTY_QUARTER, -place:ALULA, -place:ASIR, -place:WHITE_DESERT, -place:ABU_SIMBEL, -place:SINAI, -place:SIWA | 90 | 10 | ground towns engine halt:HALT_ARABIA
+MAGHREB_DMU | ALGERIA, TUNISIA, -place:TASSILI, -place:HOGGAR, -place:MZAB | 100 | 3 | ground towns single halt:HALT_ARABIA
+MA_DOUBLEDECK | MOROCCO, -place:RIF, -place:DRAA_VALLEY, -place:MIDDLE_ATLAS, -place:SOUSS, -place:HIGH_ATLAS, -place:SAHARA_DUNES, -place:CHEFCHAOUEN, -place:ESSAOUIRA | 130 | 5 | ground towns wires halt:HALT_ARABIA
+MAURITANIA_ORE | place:ADRAR | 50 | 16 | ground single freight engine halt:HALT_ARABIA
+DAKAR_TER | place:DAKAR, PINK_LAKE | 110 | 4 | ground towns halt:HALT_AFRICA
+AF_METRE | IVORY COAST, BURKINA FASO, CAMEROON, CONGO, DR CONGO, MADAGASCAR, -place:TIEBELE, -place:TAI, -place:YAMOUSSOUKRO, -place:MOUNT_CAMEROON, -place:WAZA, -place:BAMILEKE, -place:MANDARA, -place:ODZALA, -place:CONGO_BASIN, -place:NYIRAGONGO, -place:KIVU, -place:TSINGY, -place:ISALO, -place:ANDROY, -place:VANILLA_COAST, -place:NOSY_BE, -place:BAOBAB_AVENUE | 50 | 7 | ground towns single narrow engine halt:HALT_AFRICA
+AF_METRE | UGANDA, MALAWI, MOZAMBIQUE, ANGOLA, SUDAN, -place:MOON_VIEWPOINT, -place:KALANDULA, -place:KISSAMA, -place:MURCHISON, -place:QUEEN_ELIZABETH, -place:BWINDI, -place:KIGEZI, -place:KARAMOJA, -place:WEST_NILE, -place:BAZARUTO, -place:ILHA_DE_MOCAMBIQUE, -place:GORONGOSA, -place:QUIRIMBAS, -place:GURUE | 50 | 7 | ground towns single narrow engine halt:HALT_AFRICA
+WA_STANDARD | NIGERIA, -place:OBUDU, -place:YANKARI | 120 | 7 | ground engine halt:HALT_AFRICA
+WA_STANDARD | place:ACCRA | 90 | 5 | ground towns single engine halt:HALT_AFRICA
+SGR_EA | KENYA, TANZANIA, ETHIOPIA, DJIBOUTI, -place:DANAKIL, -place:LALIBELA, -place:SIMIEN, -place:BALE_MOUNTAINS, -place:OMO_VALLEY, -place:TIGRAY, -place:LAKE_TANA, -place:SIDAMA, -place:LAMU, -place:MAASAI_MARA, -place:AMBOSELI, -place:SAMBURU, -place:TURKANA, -place:KERICHO, -place:MOUNT_KENYA, -place:KILIFI_COAST, -place:ZANZIBAR, -place:NGORONGORO, -place:SERENGETI, -place:TARANGIRE, -place:KAGERA, -place:MAASAI_STEPPE, -place:KILWA_COAST | 120 | 10 | ground single engine halt:HALT_AFRICA
+GUINEA_BAUXITE | place:CONAKRY, GUINEA_FOREST, LIBERIAN_COAST | 60 | 16 | ground single freight engine halt:HALT_AFRICA
+GABON_TIMBER | GABON, -place:LOANGO | 70 | 14 | ground single freight engine halt:HALT_AFRICA
+SAF_MIXED | ZAMBIA, ZIMBABWE, BOTSWANA, NAMIBIA, -place:SOUTH_LUANGWA, -place:BAROTSELAND, -place:GREAT_ZIMBABWE, -place:OKAVANGO, -place:KALAHARI, -place:CHOBE, -place:SKELETON_COAST, -place:ETOSHA, -place:FISH_RIVER, -place:CAPRIVI, -place:KAOKOLAND, -place:DAMARALAND | 70 | 9 | ground towns single narrow engine halt:HALT_AFRICA
+SAF_MIXED | SOUTH AFRICA, ESWATINI, -place:SUN_CITY, -place:WILD_COAST, -place:GOLDEN_GATE_HIGHLANDS, -place:KGALAGADI, -place:HLUHLUWE, -place:CHAPMANS_PEAK, -place:DRAKENSBERG | 90 | 9 | ground single narrow engine halt:HALT_AFRICA
+ZA_METRO | place:JOHANNESBURG, PRETORIA, CAPE_TOWN, DURBAN, CAPE_PENINSULA | 80 | 6 | ground towns wires narrow halt:HALT_AFRICA
+ZA_ORE | SOUTH AFRICA, ESWATINI, -place:SUN_CITY, -place:WILD_COAST, -place:GOLDEN_GATE_HIGHLANDS, -place:KGALAGADI, -place:HLUHLUWE, -place:CHAPMANS_PEAK, -place:DRAKENSBERG | 70 | 16 | ground single wires narrow freight engine halt:HALT_AFRICA
+ERITREA_STEAM | place:ERITREAN_HIGHLANDS, ASMARA | 25 | 2 | ground towns single narrow engine halt:HALT_MEDITERRANEAN
+DE_REGIONAL | GERMANY, AUSTRIA | 130 | 3 | ground towns wires halt:SMALL_TRAIN_STATION_DE
+DE_BRANCH | GERMANY, AUSTRIA | 80 | 0 | ground single halt:SMALL_TRAIN_STATION_DE
+EU_FREIGHT | GERMANY, AUSTRIA, SWITZERLAND, NETHERLANDS, BELGIUM, FRANCE, ITALY, -place:CORSICA, -place:STELVIO, -place:DOLOMITES, -place:AMALFI, -place:MOLISE | 90 | 14 | ground wires freight engine halt:SMALL_TRAIN_STATION_DE
+EU_FREIGHT | POLAND, CZECHIA, SLOVAKIA, HUNGARY, SLOVENIA, ROMANIA, SPAIN, DENMARK, -place:LANZAROTE, -place:TEIDE, -place:SA_CALOBRA, -place:BORNHOLM, -place:TRANSFAGARASAN, -place:DANUBE_DELTA | 90 | 14 | ground wires freight engine halt:HALT_EAST_EUROPE
+EU_DOUBLEDECK | SWITZERLAND, NETHERLANDS, LUXEMBOURG, LIECHTENSTEIN | 130 | 4 | ground towns wires halt:SMALL_TRAIN_STATION_DE
+EU_DOUBLEDECK | GERMANY, AUSTRIA, FRANCE, DENMARK, -place:CORSICA, -place:BORNHOLM | 140 | 4 | ground towns wires halt:SMALL_TRAIN_STATION_DE
+CH_NARROW | place:SWISS_ALPS, ENGADIN, FURKA_PASS, SWISS_PARK, CHAMONIX | 50 | 4 | ground towns single narrow wires halt:SMALL_TRAIN_STATION_DE
+MOUNTAIN_COG | place:BERCHTESGADEN, TYROL, FOREST, SWISS_ALPS | 30 | 1 | ground single narrow wires halt:SMALL_TRAIN_STATION_DE
+UK_UNIT | ENGLAND, SCOTLAND, WALES, NORTHERN IRELAND, -place:ISLE_OF_SKYE, -place:APPLECROSS, -place:ORKNEY, -place:MOURNE | 110 | 3 | ground towns halt:HALT_BRITAIN
+UK_STEAM | place:COTSWOLDS, YORKSHIRE_DALES, CAIRNGORMS, IRONBRIDGE, NORFOLK_BROADS | 45 | 5 | ground single engine halt:HALT_BRITAIN
+WELSH_STEAM | place:SNOWDONIA | 30 | 2 | ground single narrow engine halt:HALT_BRITAIN
+IE_UNIT | IRELAND, -place:CONNEMARA, -place:WILD_ATLANTIC | 100 | 3 | ground towns single halt:HALT_BRITAIN
+HARZ_STEAM | place:HARZ, RUGEN | 40 | 3 | ground towns single narrow engine halt:SMALL_TRAIN_STATION_DE
+FR_TER | FRANCE, BELGIUM, LUXEMBOURG, -place:CORSICA | 130 | 3 | ground towns wires halt:HALT_MEDITERRANEAN
+IT_REGIONAL | ITALY, -place:STELVIO, -place:DOLOMITES, -place:AMALFI, -place:MOLISE | 130 | 4 | ground towns wires halt:HALT_MEDITERRANEAN
+IBERIA_CERCANIAS | SPAIN, PORTUGAL, -place:LANZAROTE, -place:TEIDE, -place:SA_CALOBRA, -place:MADEIRA, -place:AZORES, -place:PENEDA_GERES | 110 | 4 | ground towns wires halt:HALT_MEDITERRANEAN
+CE_RAILCAR | CZECHIA, SLOVAKIA, HUNGARY, ROMANIA, SLOVENIA, CROATIA, POLAND, -place:TRANSFAGARASAN, -place:DANUBE_DELTA | 80 | 1 | ground towns single halt:HALT_EAST_EUROPE
+BALKAN_LOCAL | SERBIA, CROATIA, BOSNIA, BULGARIA, MONTENEGRO, -place:DURMITOR, -place:KOTOR, -place:SUTJESKA | 100 | 6 | ground towns single wires engine halt:HALT_EAST_EUROPE
+BALKAN_LOCAL | NORTH MACEDONIA, KOSOVO, GREECE, ROMANIA, -place:SANTORINI, -place:CYCLADES, -place:CRETE, -place:CORFU, -place:HALKIDIKI, -place:VIKOS, -place:LAKE_OHRID, -place:TRANSFAGARASAN, -place:DANUBE_DELTA | 90 | 5 | ground towns single engine halt:HALT_EAST_EUROPE
+NORDIC_UNIT | SWEDEN, NORWAY, DENMARK, FINLAND, -place:BORNHOLM, -place:GOTLAND, -place:SAREK, -place:NORTH_CAPE, -place:LOFOTEN, -place:SVALBARD_ARCTIC, -place:ATLANTIC_ROAD, -place:PULPIT_ROCK, -place:TROLLSTIGEN, -place:JOTUNHEIMEN, -place:OULANKA, -place:TURKU_ARCHIPELAGO | 130 | 3 | ground towns wires halt:HALT_NORDIC
+NORDIC_TIMBER | SWEDEN, NORWAY, FINLAND, LATVIA, ESTONIA, -place:GOTLAND, -place:SAREK, -place:NORTH_CAPE, -place:LOFOTEN, -place:SVALBARD_ARCTIC, -place:ATLANTIC_ROAD, -place:PULPIT_ROCK, -place:TROLLSTIGEN, -place:JOTUNHEIMEN, -place:OULANKA, -place:TURKU_ARCHIPELAGO, -place:SAAREMAA | 80 | 14 | ground single wires freight engine halt:HALT_NORDIC
+US_FREIGHT | USA, CANADA, MEXICO, -place:HANA, -place:DALTON, -place:HAWAII_VOLCANOES, -place:FLORIDA_KEYS, -place:OUTER_BANKS, -place:ARCHES, -place:ZION, -place:BRYCE_CANYON, -place:MONUMENT_VALLEY, -place:YOSEMITE, -place:SEQUOIA, -place:BIG_SUR, -place:DEATH_VALLEY, -place:BIG_BEND, -place:OLYMPIC, -place:EVERGLADES, -place:CRATER_LAKE, -place:BLUE_RIDGE, -place:TAIL_OF_THE_DRAGON, -place:SMOKY_MOUNTAINS, -place:YELLOWSTONE, -place:TETONS, -place:REDWOODS, -place:SAWTOOTH, -place:JOSHUA_TREE, -place:SNOW, -place:NUNAVUT_TUNDRA, -place:NEWFOUNDLAND, -place:GROS_MORNE, -place:PEI_SHORE, -place:HAIDA_GWAII, -place:YUKON, -place:CABOT_TRAIL, -place:ICEFIELDS, -place:BAJA, -place:BAJA_SUR | 80 | 16 | ground towns single freight engine halt:HALT_AMERICA
+US_GRAIN | CANADA, USA, -place:HANA, -place:DALTON, -place:HAWAII_VOLCANOES, -place:FLORIDA_KEYS, -place:OUTER_BANKS, -place:ARCHES, -place:ZION, -place:BRYCE_CANYON, -place:MONUMENT_VALLEY, -place:YOSEMITE, -place:SEQUOIA, -place:BIG_SUR, -place:DEATH_VALLEY, -place:BIG_BEND, -place:OLYMPIC, -place:EVERGLADES, -place:CRATER_LAKE, -place:BLUE_RIDGE, -place:TAIL_OF_THE_DRAGON, -place:SMOKY_MOUNTAINS, -place:YELLOWSTONE, -place:TETONS, -place:REDWOODS, -place:SAWTOOTH, -place:JOSHUA_TREE, -place:SNOW, -place:NUNAVUT_TUNDRA, -place:NEWFOUNDLAND, -place:GROS_MORNE, -place:PEI_SHORE, -place:HAIDA_GWAII, -place:YUKON, -place:CABOT_TRAIL, -place:ICEFIELDS | 70 | 16 | ground single freight engine halt:PRAIRIE_STATION
+US_LONGHAUL | USA, CANADA, -place:HANA, -place:DALTON, -place:HAWAII_VOLCANOES, -place:FLORIDA_KEYS, -place:OUTER_BANKS, -place:ARCHES, -place:ZION, -place:BRYCE_CANYON, -place:MONUMENT_VALLEY, -place:YOSEMITE, -place:SEQUOIA, -place:BIG_SUR, -place:DEATH_VALLEY, -place:BIG_BEND, -place:OLYMPIC, -place:EVERGLADES, -place:CRATER_LAKE, -place:BLUE_RIDGE, -place:TAIL_OF_THE_DRAGON, -place:SMOKY_MOUNTAINS, -place:YELLOWSTONE, -place:TETONS, -place:REDWOODS, -place:SAWTOOTH, -place:JOSHUA_TREE, -place:SNOW, -place:NUNAVUT_TUNDRA, -place:NEWFOUNDLAND, -place:GROS_MORNE, -place:PEI_SHORE, -place:HAIDA_GWAII, -place:YUKON, -place:CABOT_TRAIL, -place:ICEFIELDS | 110 | 8 | ground single engine halt:HALT_AMERICA
+US_COMMUTER | place:NEW_YORK, PHILADELPHIA, BOSTON, WASHINGTON_DC, CHICAGO, SAN_FRANCISCO, LA_FREEWAY, SAN_DIEGO, SEATTLE, MIAMI, TORONTO, MONTREAL, VANCOUVER | 110 | 5 | ground towns engine halt:HALT_AMERICA
+MX_FREIGHT | MEXICO, -place:BAJA, -place:BAJA_SUR | 70 | 16 | ground single freight engine halt:HALT_LATIN
+MAYA_UNIT | place:YUCATAN, CAMPECHE, TABASCO, CHIAPAS, RIVIERA_MAYA | 120 | 3 | ground single halt:HALT_LATIN
+CUBA_LOCAL | CUBA, -place:SIERRA_MAESTRA | 50 | 5 | ground towns single engine halt:HALT_LATIN
+TROPIC_CANE | place:VALLE_DE_LOS_INGENIOS, ZAPATA, PUNTA_CANA, BRIMSTONE_HILL | 25 | 5 | ground single narrow freight engine halt:HALT_LATIN
+TROPIC_CANE | place:CORAL_COAST, VANUA_LEVU | 20 | 5 | ground single narrow freight engine halt:HALT_SOUTHEAST_ASIA
+TICO_UNIT | place:SAN_JOSE, CARACAS | 60 | 2 | ground towns single narrow halt:HALT_LATIN
+PANAMA_CANAL | PANAMA | 90 | 6 | ground towns single engine halt:HALT_LATIN
+COLOMBIA_COAL | place:LA_GUAJIRA | 60 | 16 | ground single freight engine halt:HALT_LATIN
+ANDES_VALLEY | PERU, BOLIVIA | 50 | 4 | ground towns single narrow engine halt:HALT_LATIN
+ANDES_ORE | PERU, BOLIVIA, CHILE, -place:EASTER_ISLAND, -place:CARRETERA_AUSTRAL, -place:TORRES_DEL_PAINE, -place:CARACOLES, -place:CHILOE, -place:ELQUI, -place:LAUCA | 45 | 14 | ground single narrow freight engine halt:HALT_LATIN
+LATAM_COMMUTER | place:SAO_PAULO, RIO, BUENOS_AIRES, SANTIAGO_CL, VALPARAISO, MEXICO_CITY, LIMA, MEDELLIN | 90 | 5 | ground towns wires halt:HALT_LATIN
+BR_ORE | BRAZIL, -place:JUNGLE, -place:AMAZON_RIVER, -place:PANTANAL, -place:LENCOIS, -place:RIO_DO_RASTRO, -place:TRANSAMAZONICA, -place:RORAIMA, -place:RONDONIA, -place:AMAPA, -place:MARAGOGI, -place:JALAPAO, -place:VEADEIROS, -place:JERICOACOARA, -place:CAPIVARA, -place:MANAUS | 70 | 16 | ground single freight engine halt:HALT_LATIN
+PAMPA | ARGENTINA, URUGUAY, -place:PERITO_MORENO, -place:RUTA_40, -place:IGUAZU, -place:TALAMPAYA, -place:HUMAHUACA | 70 | 8 | ground towns single engine halt:HALT_LATIN
+US_GRAIN | ARGENTINA, URUGUAY, BRAZIL, -place:PERITO_MORENO, -place:RUTA_40, -place:IGUAZU, -place:TALAMPAYA, -place:HUMAHUACA, -place:JUNGLE, -place:AMAZON_RIVER, -place:PANTANAL, -place:LENCOIS, -place:RIO_DO_RASTRO, -place:TRANSAMAZONICA, -place:RORAIMA, -place:RONDONIA, -place:AMAPA, -place:MARAGOGI, -place:JALAPAO, -place:VEADEIROS, -place:JERICOACOARA, -place:CAPIVARA, -place:MANAUS | 60 | 16 | ground single freight engine halt:HALT_LATIN
+FUEGO_STEAM | place:TIERRA_DEL_FUEGO, LAPATAIA | 25 | 2 | ground single narrow engine halt:HALT_LATIN
+AU_ORE | AUSTRALIA, -place:DAINTREE, -place:CAPE_YORK, -place:KAKADU, -place:KIMBERLEY, -place:FREYCINET, -place:KOSCIUSZKO, -place:MARGARET_RIVER | 80 | 16 | ground single freight engine halt:HALT_OUTBACK
+AU_GRAIN | AUSTRALIA, -place:DAINTREE, -place:CAPE_YORK, -place:KAKADU, -place:KIMBERLEY, -place:FREYCINET, -place:KOSCIUSZKO, -place:MARGARET_RIVER | 70 | 16 | ground single freight engine halt:HALT_OUTBACK
+AU_CANE | place:CANE_COAST | 25 | 6 | ground single narrow freight engine halt:HALT_OUTBACK
+AU_SUBURBAN | place:SYDNEY, MELBOURNE, BRISBANE, PERTH, ADELAIDE | 100 | 5 | ground towns wires halt:HALT_OUTBACK
+NZ_COMMUTER | place:AUCKLAND, WELLINGTON | 90 | 3 | ground towns wires narrow halt:HALT_OUTBACK
+NZ_LOGS | NEW ZEALAND, -place:FIORDLAND, -place:CROWN_RANGE, -place:ABEL_TASMAN, -place:NORTHLAND, -place:MACKENZIE_BASIN | 70 | 14 | ground single narrow freight engine halt:HALT_OUTBACK
+AR_EXPRESS | place:RIYADH, NAJD | 90 | 10 | ground towns engine halt:HALT_ARABIA
+IN_RED | place:MUMBAI, KOLKATA, CHENNAI, DELHI, PUNE | 110 | 12 | ground wires engine halt:SMALL_RAILWAY_STATION_IN
+ID_EKSPRES | place:JAKARTA, YOGYAKARTA, SURABAYA | 90 | 8 | ground single narrow engine halt:HALT_SOUTHEAST_ASIA
+DE_REGIONAL | place:BERCHTESGADEN, TYROL, HARZ, RUGEN | 130 | 3 | ground towns wires halt:SMALL_TRAIN_STATION_DE
+EU_DOUBLEDECK | place:FOREST | 130 | 4 | ground towns wires halt:SMALL_TRAIN_STATION_DE
+SAF_MIXED | place:JOHANNESBURG, PRETORIA, CAPE_TOWN, DURBAN, CAPE_PENINSULA | 70 | 9 | ground towns single narrow engine halt:HALT_AFRICA
+US_FREIGHT | place:NEW_YORK, PHILADELPHIA, BOSTON, WASHINGTON_DC, CHICAGO, SAN_FRANCISCO, LA_FREEWAY, SAN_DIEGO, SEATTLE, MIAMI, TORONTO, MONTREAL, VANCOUVER | 80 | 16 | ground towns single freight engine halt:HALT_AMERICA
+MX_FREIGHT | place:MEXICO_CITY | 70 | 16 | ground single freight engine halt:HALT_LATIN
+BR_ORE | place:SAO_PAULO, RIO | 70 | 16 | ground single freight engine halt:HALT_LATIN
+PAMPA | place:BUENOS_AIRES | 70 | 8 | ground towns single engine halt:HALT_LATIN
+AU_GRAIN | place:SYDNEY, MELBOURNE, BRISBANE, PERTH, ADELAIDE | 70 | 16 | ground single freight engine halt:HALT_OUTBACK
+NZ_LOGS | place:AUCKLAND, WELLINGTON | 70 | 14 | ground single narrow freight engine halt:HALT_OUTBACK
+UK_UNIT | place:COTSWOLDS, YORKSHIRE_DALES, CAIRNGORMS, IRONBRIDGE, NORFOLK_BROADS, SNOWDONIA | 110 | 3 | ground towns halt:HALT_BRITAIN
