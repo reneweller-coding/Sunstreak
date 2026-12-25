@@ -2,7 +2,7 @@
 
 place SERTAO | SERTAO | BRAZIL | DESERT | PERNAMBUCO
     land B8986A AA8658 9C9068
-    verge B0764C
+    verge B07B54
     hills 30 12 10
     drive 2 0.2 0.95 5
     bends 0.55 0.5 0.5
@@ -29,7 +29,7 @@ place SERTAO | SERTAO | BRAZIL | DESERT | PERNAMBUCO
 
 place MINAS_COFFEE | COFFEE HILLS | BRAZIL | MORNING | MINAS GERAIS
     land 6A9448 5E883E 9A6A40
-    verge 9A6038
+    verge 9A6845
     hills 40 18 12
     ranges 7A9A6A 8AA8B0
     drive 2 0.2 0.95 6
@@ -113,7 +113,7 @@ place RECONCAVO | RECONCAVO | BRAZIL | TROPICAL | BAHIA
 
 place ACRE | ACRE | BRAZIL | HAZE | ACRE
     land 5E8E34 4A7C2E A8603A
-    verge 9A5A3C
+    verge 9A6147
     road 8A5A44 8A5A44
     hills 16 6 4
     drive 2 0.2 0.95 5
@@ -168,7 +168,7 @@ place MARAJO | MARAJO ISLAND | BRAZIL | TROPICAL | PARA
 
 place GOIAS | GOIAS | BRAZIL | GOLDEN | GOIAS
     land B8A260 A89452 B06C3E
-    verge A86E46
+    verge A8734F
     hills 10 3 2
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.2
