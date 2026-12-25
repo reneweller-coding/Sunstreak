@@ -171,6 +171,7 @@ place CARMELO | CARMELO | URUGUAY | MORNING | COLONIA
     once 2
 
 place COLCHAGUA | COLCHAGUA | CHILE | GOLDEN | O'HIGGINS
+    peak ridge 14 38 9 6C6880 F4F6FA 0.55
     land A89A5C 9C8E52 8E9A50
     verge B09266
     hills 26 14 8
@@ -194,6 +195,7 @@ place COLCHAGUA | COLCHAGUA | CHILE | GOLDEN | O'HIGGINS
     once 3
 
 place ARAUCANIA | ARAUCANIA | CHILE | MORNING | VILLARRICA
+    peak cone 10 18 13 54586A F8FAFF 0.42 smoke
     land 4E8E3C 5A9A44 44803A
     verge 4A4038
     hills 18 7 4
@@ -209,7 +211,6 @@ place ARAUCANIA | ARAUCANIA | CHILE | MORNING | VILLARRICA
     scatter RG_ARAUCARIA 0.08 10 45
     scatter RG_POST_FENCE 0.154 8 8.8
     scatter RG_WOODPILE 0.018 9 18
-    landmark RG_VILLARRICA 140 180
     landmark RG_SOUTH_LAKE 30 60
     once 3
     landmark RG_RUKA 22 40
@@ -220,6 +221,7 @@ place ARAUCANIA | ARAUCANIA | CHILE | MORNING | VILLARRICA
     once 4
 
 place TARAPACA | TARAPACA | CHILE | GOLDEN | IQUIQUE
+    peak twin 12 24 8 80645C F4F6FA 0.84
     land B89468 AC8860 C4A278
     verge B49268
     hills 6 2 1

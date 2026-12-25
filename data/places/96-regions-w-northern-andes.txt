@@ -1,6 +1,7 @@
 # Regions of countries that had too few: each with its own land, crops, villages and landmark (landmarks/99zz-regions-w.txt).
 
 place LA_GUAJIRA | LA GUAJIRA | COLOMBIA | GOLDEN | LA GUAJIRA
+    peak massif -14 26 7 72707E F4F6FA 0.78
     sea 1 0 -2
     land B8955C AC8A52 C4A26C
     verge B48E5E
@@ -99,6 +100,7 @@ place CHOCO | CHOCO | COLOMBIA | RAIN | CHOCO
     once 3
 
 place VENEZUELAN_ANDES | VENEZUELAN ANDES | VENEZUELA | ALPINE | MERIDA
+    peak massif 10 28 13 5E6478 F4F6FA 0.86
     land 8A8A52 7C7E48 9A9460
     verge 8A7458
     hills 42 19 13
