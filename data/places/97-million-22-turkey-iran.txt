@@ -2,7 +2,11 @@
 
 place ADANA | ADANA | TURKEY | GOLDEN | MEDITERRANEAN
     town
-    land 7E9258 748850 88946A
+    land 6E8E48 7A704A 84A058
+    sea 0 1 -1.5
+    fresh
+    water 4A7C80 0.9
+    ranges 5A7468 92A8BC 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -10,12 +14,31 @@ place ADANA | ADANA | TURKEY | GOLDEN | MEDITERRANEAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.035 40 180
+    c D0C8B8
+    p PALM 0.02 3 40
+    c 4A7A34
+    p BROADLEAF 0.03 3 40
+    c 3E7230
+    p CYPRESS 0.008 3 40
+    c 2E5232
+    scatter ORANGE_TREE_ROW 0.003 5 25
+    scatter FL_ADA_KEBAB_CART 0.002 1.8 7
+    landmark FL_ADA_TASKOPRU 34 50
+    once 3
+    landmark FL_ADA_SABANCI_MOSQUE 50 80
+    once 3
+    landmark FL_ADA_GREAT_CLOCK 22 34
 
 place MERSIN | MERSIN | TURKEY | NIGHT | MEDITERRANEAN
     town
-    land 7E9258 748850 88946A
+    land 768C50 847A54 8A9C60
+    sea 0 1 -3
+    water 1E6A9A 0.95
+    hills 10 6 8
+    ranges 4E6E60 86A0BC 10
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -23,12 +46,27 @@ place MERSIN | MERSIN | TURKEY | NIGHT | MEDITERRANEAN
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.02 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.045 40 180
+    c D0C8B8
+    p PALM 0.07 3 40
+    c 3E7A34
+    p BROADLEAF 0.015 3 40
+    c 4A7A38
+    scatter ORANGE_TREE_ROW 0.0015 8 30
+    scatter FL_MRS_TANTUNI_CART 0.002 1.5 7
+    landmark FL_MRS_MERTIM_TOWER 45 75
+    once 3
+    landmark FL_MRS_MARINA 30 45
+    once 4
+    landmark FL_MRS_STONE_MANSION 24 36
 
 place GAZIANTEP | GAZIANTEP | TURKEY | MORNING | SOUTHEASTERN ANATOLIA
     town
-    land 7E9258 748850 88946A
+    land A89460 9A7A50 B4A070
+    hills 14 6 8
+    ranges 9A8660 A8B0BC 5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -36,12 +74,29 @@ place GAZIANTEP | GAZIANTEP | TURKEY | MORNING | SOUTHEASTERN ANATOLIA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.008 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.025 40 180
+    c D0C8B8
+    p OLIVE 0.03 3 40
+    c 6E8450
+    p BROADLEAF 0.025 3 40
+    c 5A7C36
+    p CYPRESS 0.006 3 40
+    c 2E5232
+    scatter PISTACHIO_ORCHARD 0.0015 10 40
+    scatter FL_GZT_COPPER_STAND 0.002 1.5 6
+    landmark FL_GZT_CASTLE 60 85
+    once 4
+    landmark FL_GZT_ZINCIRLI_BEDESTEN 22 34
+    once 3
+    landmark FL_GZT_GUMRUK_HAN 22 34
+    once 3
 
 place DIYARBAKIR | DIYARBAKIR | TURKEY | GOLDEN | SOUTHEASTERN ANATOLIA
     town
-    land 7E9258 748850 88946A
+    land A49458 8A6A48 B0A066
+    hills 8 6 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -49,13 +104,29 @@ place DIYARBAKIR | DIYARBAKIR | TURKEY | GOLDEN | SOUTHEASTERN ANATOLIA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.006 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.02 40 180
+    c D0C8B8
+    p POPLAR 0.02 3 40
+    c 5E8A38
+    p BROADLEAF 0.02 3 40
+    c 547A34
+    p CYPRESS 0.006 3 40
+    c 2E5232
+    scatter FL_DYB_GIANT_MELONS 0.003 2 9
+    landmark FL_DYB_CITY_WALLS 26 40
+    once 4
+    landmark FL_DYB_FOUR_LEG_MINARET 16 26
+    once 3
+    landmark FL_DYB_HASAN_PASHA_HAN 22 34
+    once 3
 
 place KAYSERI | KAYSERI | TURKEY | HAZE | CENTRAL ANATOLIA
-    peak cone 8 20 12 6C6880 F4F6FA 0.45
     town
-    land 7E9258 748850 88946A
+    peak cone 8 24 14 6C6880 F4F6FA 0.32
+    land 968E5C 8A7C56 A29A68
+    ranges 7A7268 B8C0D0 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
@@ -63,5 +134,20 @@ place KAYSERI | KAYSERI | TURKEY | HAZE | CENTRAL ANATOLIA
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.01 30 180
+    c 6A8AA8
+    p PANEL_BLOCK 0.035 40 180
+    c D0C8B8
+    p POPLAR 0.02 3 40
+    c 648A3C
+    p BROADLEAF 0.018 3 40
+    c 5E803A
+    p CYPRESS 0.006 3 40
+    c 2E5232
+    scatter FL_KYS_PASTIRMA_RACK 0.002 1.8 7
+    landmark FL_KYS_DONER_KUMBET 16 26
+    once 3
+    landmark FL_KYS_BLACK_CASTLE 30 44
+    once 4
+    landmark FL_KYS_HUNAT_HATUN 26 38
+    once 3

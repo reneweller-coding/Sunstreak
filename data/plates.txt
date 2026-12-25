@@ -1617,3 +1617,15 @@ code place:PERM | 59:400 159:260 66:40 43:30 77:20 777:7 799:7 99:7 78:7 50:7 75
 code place:SARATOV | 64:420 164:220 63:40 34:40 77:20 777:7 799:7 99:7 78:7 50:7 750:7
 code place:CHELYABINSK | 74:300 174:260 774:100 66:50 02:30 77:20 777:7 799:7 99:7 78:7 50:7 750:7
 code place:KRASNODAR | 23:220 93:200 123:200 193:60 61:30 26:30 77:20 777:7 799:7 99:7 78:7 50:7 750:7
+
+# --- Fill M21
+code place:TABRIZ | ۱۵:600 ۲۵:250 ۳۵:120 ۱۱:30
+code place:AHVAZ | ۱۴:600 ۲۴:280 ۳۴:90 ۱۱:30
+code place:QOM | ۱۶:940 ۱۱:60
+code place:KERMANSHAH | ۱۹:700 ۲۹:260 ۱۱:40
+code place:KIRKUK | 25:920 11:40 22:40
+code place:ADANA | 01:920 33:40 34:40
+code place:MERSIN | 33:900 01:60 34:40
+code place:GAZIANTEP | 27:920 34:40 63:40
+code place:DIYARBAKIR | 21:920 34:40 72:40
+code place:KAYSERI | 38:920 06:40 34:40

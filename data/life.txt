@@ -456,3 +456,8 @@ cafe | place:ORAN, place:SOUSSE | town | any | 0.04
 # --- Fill M10
 anglers | place:PORTO_ALEGRE, place:SANTOS, place:BELEM, place:LONDRINA | water | any | 0.07
 boat_launch | place:FORTALEZA | water | any | 0.08
+
+# --- Fill M21
+anglers | place:AHVAZ, place:ADANA, place:MERSIN | water | any | 0.08
+boat_launch | place:AHVAZ, place:MERSIN | water | any | 0.06
+cafe | place:IRBID | town | any | 0.10

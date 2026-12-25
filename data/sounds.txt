@@ -531,3 +531,9 @@ ship_horn | place:NIZHNY_NOVGOROD, place:SAMARA, place:SARATOV, place:PERM | tow
 market         | place:ABA, place:ONITSHA, place:MAIDUGURI, place:SOKOTO, place:BOBO_DIOULASSO | town | day,dusk | 0.30 | 0.45 | 200
 church_bells   | place:ABA, place:ONITSHA, place:ENUGU | town | dawn,day | 0.10 | 0.40 | 500
 tuktuks        | place:ABA, place:MAIDUGURI, place:ILORIN | town | dawn,day,dusk,night | 0.45 | 0.45 | 150
+
+# --- Fill M21
+market         | place:TABRIZ, place:GAZIANTEP, place:KIRKUK | town | day,dusk | 0.40 | 0.60 | 260
+seagulls       | place:MERSIN | town,coast | dawn,day,dusk | 0.45 | 0.55 | 350
+ship_horn      | place:MERSIN | town | any | 0.10 | 0.45 | 900
+brass_bells    | place:GAZIANTEP | town | day | 0.20 | 0.40 | 160

@@ -629,3 +629,16 @@ EARTH    | place:BOBO_DIOULASSO | B86A3C 9A522E | size=1.0
 CONCRETE | place:ONITSHA   | B4B0A6 8E8A82 | size=1.4
 BRICK    | place:ENUGU     | A8604A 844430 | size=0.25
 SLABS    | place:JOS       | 9C988E 706C64 | size=0.6
+
+# --- Fill M21
+BRICK    | place:TABRIZ | B07658 86584A | size=0.3
+SLABS    | place:AHVAZ | D0B88C A88E6A | size=0.6
+BRICK    | place:QOM | CCAC82 9E8260 | size=0.3
+HEX      | place:KERMANSHAH | A8A49A 7C7870 | size=0.35
+SLABS    | place:KIRKUK | C8AC80 9A8260 | size=0.6
+TILES    | place:IRBID | C8BC9C 5A5656 | size=0.35
+BRICK    | place:ADANA | C08860 9A6A50 | size=0.3
+WAVES    | place:MERSIN | E8E0D0 8AA8B8 | size=1.2
+SETTS    | place:GAZIANTEP | C8AC7C 8A7458 | size=0.35
+SETTS    | place:DIYARBAKIR | 5A585A 3A383A | size=0.35
+SETTS    | place:KAYSERI | 9A9084 6A625A | size=0.35

@@ -406,3 +406,8 @@ place:PERM           | riverside | rail=iron tree=linden boats=HYDROFOIL_BOAT
 place:SARATOV        | riverside | rail=parapet tree=linden boats=CANAL_SLOOP,HYDROFOIL_BOAT
 # --- Fill M18
 place:ONITSHA | riverside | rail=parapet tree=palm boats=PANGA_BOAT
+
+# --- Fill M21
+place:AHVAZ      | riverside | rail=balustrade tree=palm boats=PANGA_BOAT
+place:ADANA      | riverside | rail=iron tree=palm
+place:MERSIN     | promenade | rail=painted paint=F0F0E8 tree=palm width=9 boats=PANGA_BOAT,FISHING_GOZZO
