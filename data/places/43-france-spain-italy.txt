@@ -58,6 +58,9 @@ place PONT_DU_GARD | PONT DU GARD | FRANCE | NOON | OCCITANIE
     p COTTAGE 0.01 10 80
     c E0D0B0 B0603A
     landmark PONT_DU_GARD 70 110 0.9
+    # --- Own L17
+    landmark OW_PG_MAZET 18 45
+    once 2
 
 place CARCASSONNE | CARCASSONNE | FRANCE | GOLDEN | OCCITANIE
     town

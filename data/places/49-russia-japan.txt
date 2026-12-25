@@ -127,6 +127,13 @@ place URAL | URAL MOUNTAINS | RUSSIA | MORNING | URALS
     c 6A8A6A 4A4A50
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
+    # --- Own L17
+    landmark OW_UR_BORDER_PILLAR 14 24
+    once 1
+    landmark OW_UR_CHUSOVAYA_CLIFF 80 150
+    once 2
+    landmark OW_UR_LEANING_TOWER 45 90
+    once 1
 
 place KAZAN | KAZAN | RUSSIA | MORNING | VOLGA
     town
@@ -143,6 +150,8 @@ place KAZAN | KAZAN | RUSSIA | MORNING | VOLGA
     c E8D8C0 4A6A5A
     pastel
     landmark KAZAN_KREMLIN 60 100
+    landmark OW_KZN_EPIPHANY 26 44
+    landmark OW_KZN_MARJANI 28 42
     scatter IZBA 0.03 8 80
     c 7A5A3A 4A6A5A
 

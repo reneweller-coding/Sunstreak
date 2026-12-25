@@ -60,6 +60,8 @@ place DHAKA | DHAKA | BANGLADESH | HAZE
     scatter PAAN_KIOSK 0.005 2 8
     landmark DAC_PINK_PALACE 22 28
     landmark DAC_ASSEMBLY 55 65
+    landmark OW_DAC_PARIBIBI 26 40
+    landmark OW_DAC_CURZON 45 60
 
 place BANGALORE | BANGALORE | INDIA | MORNING | KARNATAKA
     local ಬೆಂಗಳೂರು
@@ -217,6 +219,8 @@ place SHENZHEN | SHENZHEN | CHINA | NIGHT | GUANGDONG
     scatter SCOOTER_ROW 0.01 1 5
     landmark SZ_PINNACLE_TOWER 105 128 0.6
     landmark SZ_BAMBOO_TOWER 100 125 0.6
+    landmark OW_SZX_DAPENG_GATE 22 34
+    landmark OW_SZX_TIANHOU 32 48
 
 place BUSAN | BUSAN | SOUTH KOREA | MORNING
     local 부산

@@ -29,6 +29,8 @@ place CHENNAI | CHENNAI | INDIA | TROPICAL | TAMIL NADU
     scatter FAN_PALM_ROW 0.005 6 40
     landmark CHN_CENTRAL_STATION 34 40
     landmark CHN_LIGHTHOUSE 30 40
+    landmark OW_CHE_RIPON 44 66
+    landmark OW_CHE_SANTHOME 40 60
 
 place AHMEDABAD | AHMEDABAD | INDIA | HAZE | GUJARAT
     local અમદાવાદ
@@ -84,6 +86,7 @@ place PUNE | PUNE | INDIA | GOLDEN | MAHARASHTRA
     scatter MARKET_STALL 0.004 3 12
     landmark PNQ_SHANIWAR_GATE 30 36
     landmark PNQ_STONE_MARKET 34 42
+    landmark OW_PNQ_AGA_KHAN 36 54
 
 place LUCKNOW | LUCKNOW | INDIA | HAZE | UTTAR PRADESH
     local लखनऊ

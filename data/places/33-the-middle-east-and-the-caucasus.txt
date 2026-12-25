@@ -96,6 +96,11 @@ place MESOPOTAMIA | MESOPOTAMIAN MARSHES | IRAQ | HAZE | DHI QAR
     p COW 0.03 3 11
     v 0
     p DATE_PALM 0.04 3 11
+    # --- Own L17
+    landmark OW_ME_MUDHIF 30 60
+    once 2
+    landmark OW_ME_ZIGGURAT 140 220
+    once 1
 
 place NEGEV | NEGEV | ISRAEL | DESERT
     local הנגב

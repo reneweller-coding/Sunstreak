@@ -128,6 +128,8 @@ place XIAMEN | XIAMEN | CHINA | TROPICAL | FUJIAN
     scatter MARKET_STALL 0.004 3 12
     landmark XM_DOME_VILLA 40 50
     landmark XM_SAIL_TOWERS 100 125 0.4
+    landmark OW_XM_NANPUTUO 34 50
+    landmark OW_XM_JIAGENG 52 76
 
 place KUNMING | KUNMING | CHINA | MORNING | YUNNAN
     local 昆明
@@ -187,6 +189,8 @@ place DALIAN | DALIAN | CHINA | MORNING | LIAONING
     scatter SQUID_DRYING_LINE 0.003 4 12
     landmark DL_HARBOUR_HALL 34 40
     landmark DL_BAY_BRIDGE 90 110 0.8
+    landmark OW_DL_YAMATO 30 46
+    landmark OW_DL_HUABIAO 20 34
 
 place CHANGSHA | CHANGSHA | CHINA | NIGHT | HUNAN
     local 长沙

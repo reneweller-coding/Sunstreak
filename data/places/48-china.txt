@@ -115,6 +115,9 @@ place GUIZHOU | HUANGGUOSHU | CHINA | MIST | GUIZHOU
     p FERN 0.07 1 20
     p STONE_WALL 0.025 4 25 1 1
     scatter CO_GUIZHOU_ROCKS 0.008 6 40 1 1
+    # --- Own L17
+    landmark OW_GZ_WIND_RAIN_BRIDGE 35 70
+    once 2
 
 place YUNNAN | STONE FOREST | CHINA | GOLDEN | YUNNAN
     peak massif -14 22 11 586078 F4F6FA 0.55
@@ -367,6 +370,8 @@ place TIANJIN | TIANJIN | CHINA | DUSK | TIANJIN
     landmark TJ_BRIDGE_WHEEL 60 80 0.9
     c E06AB0
     landmark THIN_TIANJIN_TV_TOWER 60 90 1.5
+    landmark OW_TJ_DRUM_TOWER 30 48
+    landmark OW_TJ_XIKAI 48 70
 
 place INNER_MONGOLIA | HULUNBUIR | CHINA | MORNING | INNER MONGOLIA
     local 呼伦贝尔
@@ -387,6 +392,9 @@ place INNER_MONGOLIA | HULUNBUIR | CHINA | MORNING | INNER MONGOLIA
     p BIRCH 0.025 30 200 0.7 1.0
     p FLOWER_BUSH 0.04 3 50 0.4 0.7
     p RANCH_FENCE 0.02 6 40 1 1
+    # --- Own L17
+    landmark OW_HL_OVOO 25 55
+    once 2
 
 place JILIN | CHANGBAI SHAN | CHINA | WINTER | JILIN
     local 长白山

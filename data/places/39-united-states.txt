@@ -195,6 +195,11 @@ place NORTH_WOODS | NORTH WOODS | USA | MORNING | MINNESOTA
     floating
     p MOOSE 0.004 15 100
     landmark PAUL_BUNYAN 20 30
+    # --- Own L17
+    landmark OW_NW_FIRE_TOWER 50 100
+    once 1
+    landmark OW_NW_BIG_WALLEYE 14 24
+    once 1
 
 place DAIRYLAND | DAIRYLAND | USA | MORNING | WISCONSIN
     land 6AA048 609440 6E9658
@@ -237,6 +242,11 @@ place MACKINAC | STRAITS OF MACKINAC | USA | MORNING | MICHIGAN
     landmark SUSPENSION_BRIDGE 150 230 0.9
     c E2DCC0
     p COTTAGE 0.01 8 60
+    # --- Own L17
+    landmark OW_MK_POINT_LIGHT 35 70
+    once 1
+    landmark OW_MK_FORT_STOCKADE 40 80
+    once 1
 
 place PARKE_COUNTY | COVERED BRIDGES | USA | GOLDEN | INDIANA
     land 7AAA4E 70A048 82A05A
@@ -441,6 +451,11 @@ place SPACE_COAST | SPACE COAST | USA | TROPICAL | FLORIDA
     p REEDS 0.1 3 40
     landmark ROCKET 200 300 1.2
     p COTTAGE 0.01 8 60
+    # --- Own L17
+    landmark OW_SC_ASSEMBLY_HALL 180 280
+    once 1
+    landmark OW_SC_COUNTDOWN_CLOCK 18 35
+    once 1
 
 place SAVANNAH | SAVANNAH | USA | HAZE | GEORGIA
     town
@@ -529,6 +544,11 @@ place BLUEGRASS | BLUEGRASS COUNTRY | USA | MORNING | KENTUCKY
     p BUSH 0.012 8 60 1.0 2
     scatter CO_BLUEGRASS_MARE_FOAL 0.005 9 25 1 1
     # --- end of country
+    # --- Own L17
+    landmark OW_BG_HORSE_BARN 40 90
+    once 2
+    landmark OW_BG_RICKHOUSE 55 110
+    once 1
 
 place AMISH_COUNTRY | AMISH COUNTRY | USA | MORNING | OHIO
     land 7AA84E 70A048 82A05A
@@ -576,6 +596,11 @@ roam turkey 2 6 10 30 walk 2
     gorge right 8 160 260 3 4E6E38 7A6C52 3E6030 5A7A40 river 4A6A68
     scatter WL_FALLEN_GIANT 0.014 10 30 1.1 1.3
     scatter WL_BEARS_STREAM 0.012 11 35 1.1 1.3
+    # --- Own L17
+    landmark OW_NR_COAL_TIPPLE 60 120
+    once 1
+    landmark OW_NR_ENDLESS_WALL 120 220
+    once 2
 
 place CHESAPEAKE | CHESAPEAKE BAY | USA | MORNING | MARYLAND
     sea 1 0 -2
@@ -650,6 +675,8 @@ place PHILADELPHIA | PHILADELPHIA | USA | MORNING | PENNSYLVANIA
     p BROADLEAF 0.08 2 20
     c 5A8A40
     landmark INDEPENDENCE_HALL 40 70
+    landmark OW_PHL_CITY_HALL 96 140 0.8
+    landmark OW_PHL_ART_MUSEUM 80 120 0.8
 
 place JERSEY_SHORE | JERSEY SHORE | USA | MORNING | NEW JERSEY
     town

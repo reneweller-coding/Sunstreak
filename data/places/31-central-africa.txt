@@ -29,6 +29,9 @@ roam bongo 2 4 15 40 walk 1
     scatter WL_BUFFALO_BIRDS 0.008 13 40 1.1 1.3
     scatter WL_FALLEN_GIANT 0.008 10 30 1.1 1.3
     scatter WL_NEST_TREE 0.006 11 35 1.1 1.3
+    # --- Own L17
+    landmark OW_DZ_BAI_PLATFORM 22 45
+    once 2
 
 place LOANGO | LOANGO | GABON | TROPICAL | OGOOUE-MARITIME
 park coast
@@ -56,6 +59,9 @@ roam forestbuffalo 3 7 18 55 graze 2
     scatter WL_CROCODILES 0.008 10 30 1.1 1.3
     scatter WL_BUFFALO_BIRDS 0.008 11 35 1.1 1.3
     scatter WL_FALLEN_GIANT 0.006 13 40 1.1 1.3
+    # --- Own L17
+    landmark OW_LG_LAGOON_DECK 25 50
+    once 2
 
 place CONGO_RAPIDS | CONGO RAPIDS | CONGO | HAZE | BRAZZAVILLE
     sea 0 1 -6
