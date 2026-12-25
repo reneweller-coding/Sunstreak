@@ -62,6 +62,9 @@ place PRISTINA | PRISTINA | KOSOVO | OVERCAST
     town
     landmark PRIS_LIBRARY 38 56
     landmark PRIS_CLOCK_TOWER 22 32
+    landmark OW_PRISTINA_LETTERS 16 24
+    landmark OW_PRISTINA_CATHEDRAL 40 60
+    landmark OW_PRISTINA_JASHAR 24 36
     land 709048 668642 A49C90
     road 5E6064
     drive 3 1.1 0.97 0
@@ -86,6 +89,9 @@ place TIRANA | TIRANA | ALBANIA | NOON
     town
     landmark TIRANA_PYRAMID 44 64
     landmark TIRANA_CLOCK_MOSQUE 28 42
+    landmark OW_TIRANA_HORSEMAN 20 30
+    landmark OW_TIRANA_MUSEUM 50 75
+    landmark OW_TIRANA_TANNERS_BRIDGE 24 36
     land 78944A 6E8A42 BCB4A4
     road 66646A
     drive 3 1.1 0.97 0
@@ -111,6 +117,9 @@ place PODGORICA | PODGORICA | MONTENEGRO | GOLDEN
     town
     landmark PODG_MILLENNIUM 40 58
     landmark PODG_CLOCK 20 30
+    landmark OW_PODGORICA_CATHEDRAL 50 80
+    landmark OW_PODGORICA_RIBNICA 24 36
+    landmark OW_PODGORICA_KING 20 30
     land 848C4C 7A8244 B4A890
     road 6C6862
     drive 3 1.1 0.97 0

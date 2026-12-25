@@ -37,6 +37,9 @@ place REYKJAVIK | REYKJAVIK | ICELAND | ARCTIC
     town
     landmark REYK_HALLGRIMSKIRKJA 40 70
     landmark REYK_HARPA 36 60
+    landmark OW_REYKJAVIK_SHIP 18 28
+    landmark OW_REYKJAVIK_PEARL 90 140
+    landmark OW_REYKJAVIK_POND_CHURCH 24 38
     land 6E7E48 647442 6E6A64
     road 5A5E64
     drive 3 1.1 0.97 0
