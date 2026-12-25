@@ -411,3 +411,16 @@ bathing | place:PATNA, place:TIRUCHIRAPPALLI, place:VIJAYAWADA | water | any | 0
 anglers | place:RAIPUR, place:VISAKHAPATNAM | water | any | 0.10
 boat_launch | place:VISAKHAPATNAM, place:PATNA | water | any | 0.10
 kites | place:PATNA, place:RAIPUR | town | any | 0.08
+
+# --- Fill R11
+anglers | place:EUPHRATES_PALMS | water | any | 0.10
+boat_launch | place:EUPHRATES_PALMS | water | any | 0.08
+anglers | place:FARASAN, place:BATINAH | water | any | 0.10 | sea
+boat_launch | place:FARASAN, place:BATINAH | water | any | 0.12 | sea
+cotton_picking | place:JAZIRA | field | any | 0.14
+hay_making | place:NINEVEH_PLAIN, place:HAURAN | field | summer | 0.08
+shepherd | place:JAZIRA, place:WESTERN_DESERT_IRAQ, place:NINEVEH_PLAIN, place:HAURAN, place:TABUK | field | any | 0.08 | animal=sheep
+shepherd | place:HEJAZ | field | any | 0.08 | animal=goat
+grape_harvest | place:HAURAN | field | warm | 0.12
+paddy | place:AL_AHSA | field | warm | 0.10
+chickens | place:JAZIRA, place:TIHAMA, place:SYRIAN_COAST_MOUNTAINS | village | any | 0.06

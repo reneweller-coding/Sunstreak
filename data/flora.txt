@@ -950,3 +950,16 @@ p | BROADLEAF | place:NURISTAN | walnut | 0.6
 p | BROADLEAF | place:NURISTAN | holm oak | 0.4
 p | BROADLEAF | place:BALKH | balkh almond | 0.7
 p | BROADLEAF | place:BALKH | mulberry | 0.3
+
+# --- Fill R11
+p | PINE | place:SYRIAN_COAST_MOUNTAINS | aleppo pine | 0.7
+p | PINE | place:SYRIAN_COAST_MOUNTAINS | cypress | 0.2
+p | BROADLEAF | place:SYRIAN_COAST_MOUNTAINS | holm oak | 0.6
+p | BROADLEAF | place:SYRIAN_COAST_MOUNTAINS | carob | 0.3
+p | BROADLEAF | place:JAZIRA | poplar | 0.7
+p | PALM | place:TIHAMA | doum palm | 0.7
+p | PALM | place:TIHAMA | date palm | 0.3
+p | ACACIA | place:TIHAMA, place:HEJAZ | umbrella thorn | 0.8
+p | ACACIA | place:HAIL | sidr | 0.6
+p | PALM | place:BATINAH | coconut palm | 0.3
+p | PALM | place:BATINAH | date palm | 0.7

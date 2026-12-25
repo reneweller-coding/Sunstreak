@@ -310,3 +310,13 @@ valley clover | place:OSH | 5-9 | flowers_pink | 0.20
 canal reed | place:VAKHSH | all | reeds | 0.12
 forest fern | place:NURISTAN | 5-9 | fern | 0.25
 steppe poppies of spring | place:BALKH | 4-5 | flowers_yellow | 0.20
+# --- Fill R11
+spring poppies of the plain | place:NINEVEH_PLAIN, place:HAURAN | 3-5 | flowers_red | 0.3
+dry thistles | place:JAZIRA, place:HAURAN, place:NINEVEH_PLAIN | 6-11 | tuft_dry | 0.3
+river reeds | place:EUPHRATES_PALMS, place:AL_AHSA | all | reeds | 0.3
+desert bloom | place:WESTERN_DESERT_IRAQ | 3-4 | desert_yellow | 0.15
+broom and cyclamen | place:SYRIAN_COAST_MOUNTAINS | 2-6 | broom | 0.3
+mountain ferns | place:SYRIAN_COAST_MOUNTAINS | all | fern | 0.2
+roadside grass tufts | place:HEJAZ, place:TIHAMA | all | tuft_dry | 0.25
+oleander | place:HEJAZ, place:TABUK | 4-9 | flowers_pink | 0.1
+salt bush | place:FARASAN, place:BATINAH | all | scrub | 0.2
