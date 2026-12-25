@@ -577,3 +577,7 @@ SETTS    | place:YANTAI | A89A90 766A62 | size=0.3
 BRICK    | place:WEIFANG | 7E90A0 5A6A78 | size=0.3
 SETTS    | place:JINING | 8A8A80 62625A | size=0.4
 SLABS    | place:TAIAN | B8AC98 8E8474 | size=1.0
+
+# --- Fill M08
+SLABS    | place:MORELIA | C29C8E 9A766A | size=0.8
+TILES    | place:CUCUTA | B89478 94705A | size=0.4

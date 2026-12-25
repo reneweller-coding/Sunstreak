@@ -360,3 +360,8 @@ place:LINYI | riverside | rail=iron tree=ginkgo
 place:YANTAI | promenade | rail=iron tree=plane
 place:WEIFANG | riverside | rail=iron tree=plane
 place:JINING | riverside | rail=balustrade tree=linden
+
+# --- Fill M08
+place:CULIACAN | riverside | rail=iron tree=palm
+place:BARRANQUILLA | riverside | rail=painted paint=F0F0EC tree=palm width=8 boats=FL_BAQ_PUSHBOAT,PANGA_BOAT
+place:MARACAIBO | promenade | rail=painted paint=2878C0 tree=palm boats=PANGA_BOAT

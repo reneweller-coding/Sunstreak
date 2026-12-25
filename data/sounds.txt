@@ -460,3 +460,9 @@ frogs          | place:LANKARAN, place:KHUZESTAN | village,field | dusk,night | 
 # --- Fill M35
 seagulls       | place:YANTAI | town,coast | dawn,day,dusk | 0.45 | 0.55 | 350
 ship_horn      | place:YANTAI | town | any | 0.10 | 0.45 | 900
+
+# --- Fill M08
+church_bells | place:MORELIA | town | day | 0.14 | 0.40 | 500
+seagulls | place:MARACAIBO | town | dawn,day,dusk | 0.15 | 0.35 | 250
+ship_horn | place:BARRANQUILLA | town | any | 0.08 | 0.45 | 900
+parrots | place:CUCUTA, place:BUCARAMANGA | town | dawn,day | 0.12 | 0.35 | 200

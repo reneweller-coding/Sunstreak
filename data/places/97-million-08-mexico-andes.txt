@@ -2,104 +2,173 @@
 
 place MORELIA | MORELIA | MEXICO | MORNING | MICHOACAN
     town
-    land 7E9258 748850 88946A
+    cobbles
+    land 80884E 7C7648 929A62
+    peak broad -22 14 6 5C6A5C F4F6FA 1
+    ranges 56685C 8A9A98 6
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c E0C0B0 9A5A3A
+    p BROADLEAF 0.03 4 40
+    c 3E7A34
+    landmark FL_MLM_CATHEDRAL 30 45
+    once 3
+    landmark FL_MLM_AQUEDUCT 30 40
+    once 3
+    landmark FL_MLM_CLAVIJERO 20 30
+    once 2
 
 place CULIACAN | CULIACAN | MEXICO | GOLDEN | SINALOA
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -3
+    fresh
+    water 6A7A5C 0.85
+    bridges 0.08 ARCH B8B4AA
+    land 7E8A48 9A8650 A09460
+    ranges 6A6A64 98A0A8 5
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p PALM 0.04 3 30
+    p BROADLEAF 0.03 4 40
+    c 5A8A38
+    scatter FL_CUL_AMAPA 0.008 4 18
+    landmark FL_CUL_LOMITA 50 80
+    once 3
+    landmark FL_CUL_CATHEDRAL 28 40
+    once 3
+    landmark FL_CUL_TOMATO_SHED 25 45
+    once 2
 
 place SAN_PEDRO_SULA | SAN PEDRO SULA | HONDURAS | TROPICAL
     town
-    land 7E9258 748850 88946A
+    land 5E9440 7A8A44 6E9A50
+    peak ridge -24 36 9 3E6444 F4F6FA 1
+    ranges 3A5A40 6A8A7A 9
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 3A8A34
+    p PALM 0.025 4 40
+    p BANANA 0.02 6 40
+    landmark FL_SPS_CATHEDRAL 28 40
+    once 3
+    landmark FL_SPS_GUAMILITO 14 24
+    once 3
+    landmark FL_SPS_MUSEUM 22 34
+    once 2
 
 place BARRANQUILLA | BARRANQUILLA | COLOMBIA | HAZE | ATLANTICO
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -3
+    fresh
+    water 8A6E4C 0.95
+    land 7E9250 9A8A58 8A9A5A
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.045 3 40
+    c 4A8A34
+    p PALM 0.03 4 40
+    p FLOWER_BUSH 0.02 2 12
+    landmark FL_BAQ_METRO_CATHEDRAL 35 55
+    once 3
+    landmark FL_BAQ_ADUANA 24 36
+    once 2
+    landmark FL_BAQ_SAN_NICOLAS 30 42
+    once 3
 
 place BUCARAMANGA | BUCARAMANGA | COLOMBIA | MORNING | SANTANDER
     town
-    land 7E9258 748850 88946A
+    land 5E9440 8A7A48 7A9A50
+    ranges 3E5A48 7A90A0 10
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.4 0.4 0.25
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 4A8A38
+    p PALM 0.02 4 30
+    scatter FL_BGA_CEIBA 0.006 5 20
+    landmark FL_BGA_CATHEDRAL 30 45
+    once 3
+    landmark FL_BGA_SAN_LAUREANO 28 40
+    once 3
+    landmark FL_BGA_DOLORES 16 26
+    once 2
 
 place CUCUTA | CUCUTA | COLOMBIA | TROPICAL | NORTE DE SANTANDER
     town
-    land 7E9258 748850 88946A
+    land 8A8A4C A89058 9A9A60
+    ranges 6E6A50 8E98A0 8
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 30
+    c 5A8A38
+    p PALM 0.012 4 30
+    scatter FL_CUC_CUJI 0.012 3 14
+    landmark FL_CUC_CLOCK_TOWER 24 36
+    once 3
+    landmark FL_CUC_CATHEDRAL 28 40
+    once 3
+    landmark FL_CUC_LIBRARY 18 30
+    once 2
 
 place MARACAIBO | MARACAIBO | VENEZUELA | GOLDEN | ZULIA
     town
-    land 7E9258 748850 88946A
+    sea 0 1 -3
+    fresh
+    water 4E7A78 0.95
+    land 98905C B09A68 A8A070
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
-    c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    c E8B840 9A5A3A
+    p PALM 0.05 3 30
+    p BROADLEAF 0.02 4 30
+    c 6A8A3A
+    landmark FL_MCB_BASILICA 30 45
+    once 3
+    landmark FL_MCB_BARALT 18 30
+    once 3
 
 place VALENCIA_VENEZUELA | NUEVA VALENCIA | VENEZUELA | TROPICAL | CARABOBO
     town
-    land 7E9258 748850 88946A
+    land 6E9444 8A8448 7E9A54
+    ranges 40604A 7894A0 10
     drive 3 1.1 0.97 0
     bends 0.35 0.35 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
-    pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p BROADLEAF 0.04 3 40
+    c 4A8A34
+    p PALM 0.02 4 30
+    landmark FL_VLN_CATHEDRAL 28 40
+    once 3
+    landmark FL_VLN_MONOLITH 20 30
+    once 3
+    landmark FL_VLN_THEATRE 18 30
+    once 2
