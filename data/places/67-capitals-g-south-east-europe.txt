@@ -27,6 +27,8 @@ place SOFIA | SOFIA | BULGARIA | MORNING
     scatter CITY_KIOSK 0.006 2 4
     scatter STREET_CLOCK 0.004 1.5 3
     scatter FLOWER_GARLAND_TABLE 0.004 2 4
+    landmark OW_SOFIA_THEATRE 34 55
+    landmark OW_SOFIA_MINERAL_BATHS 30 48
 
 place SKOPJE | SKOPJE | NORTH MACEDONIA | HAZE
     local Скопје
@@ -157,6 +159,8 @@ place CHISINAU | CHISINAU | MOLDOVA | MORNING
     scatter CITY_KIOSK 0.006 2 4
     scatter BENCH_WOOD 0.008 2 4
     scatter TROLLEYBUS 0.003 2 3
+    landmark OW_CHIS_CATHEDRAL 38 60
+    landmark OW_CHIS_WATER_TOWER 24 40
 
 place MINSK | MINSK | BELARUS | WINTER
     local Мінск
