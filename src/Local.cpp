@@ -938,7 +938,7 @@ bool potholeAt( const Track &track, long j, float &x, float &r )
     x = ( hashFloat( seed * 17 + 5, static_cast<uint64_t>( j ) ) * 2.0f - 1.0f ) * ( seg.m_halfWidth - 0.9f );
     if ( seg.m_median != MedianE::NONE && std::abs( x ) < seg.medianClear( 0.9f ) ) return false;
     r = 0.35f + 0.4f * hashFloat( seed * 31 + 7, static_cast<uint64_t>( j ) );
-    return true;
+    return !( seg.m_wide > 0.0f && std::abs( x ) < seg.m_medianHalf + r );   // none in the strip between carriageways
 }
 
 }   // namespace sunstreak
