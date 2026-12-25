@@ -210,3 +210,15 @@ wild | place:RAINBOW_MOUNTAIN, NAZCA, HUACACHINA, GALAPAGOS, CANO_CRISTALES, TAY
 wild | place:MAYAN_JUNGLE, COPPER_CANYON, BAJA, BAJA_SUR, RIVIERA_MAYA, EXUMA, BLUE_HOLE, BAND_E_AMIR, DARVAZA, NEGEV
 wild | place:KAMCHATKA, ROAD_OF_BONES, CHUKOTKA, MURMANSK, KARELIA, MANPUPUNER, ELBRUS, SIBERIA, LAPLAND_SE, JOKULSARLON
 wild | place:TASSILI, ADRAR, RICHAT, MEROE, TENERE, ENNEDI, DZANGA_SANGHA, LOANGO, CONGO_RAPIDS, MOON_VIEWPOINT, SANI_PASS, KARTHALA, YASUR
+
+# --- Regions O
+place:BOSEONG                     | terraces  | 30-80   | 25-60   | 0.60 | none
+place:ANDONG                      | paddies   | 30-70   | 30-60   | 0.55 | bund
+place:GANGWON                     | patchwork | 40-100  | 50-110  | 0.55 | none
+place:PAEKTU                      | open      | 80-200  | 60-160  | 0.35 | track
+place:KENTING                     | patchwork | 20-50   | 25-60   | 0.35 | trees
+place:EAST_RIFT_VALLEY            | paddies   | 50-110  | 40-80   | 0.80 | bund
+place:CANE_COAST                  | giant     | 200-400 | 200-350 | 0.85 | track
+place:WHEATBELT                   | giant     | 700-1100 | 500-800 | 0.75 | fence
+place:MARGARET_RIVER              | patchwork | 80-160  | 70-140  | 0.60 | fence
+wild | place:BROKEN_HILL

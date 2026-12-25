@@ -154,3 +154,10 @@ desert in bloom | place:ATACAMA | 9-10 | desert_purple | 1.00
 desert gold | region:USA/CALIFORNIA | 3 | desert_yellow | 0.15 | dry
 
 water hyacinth | country:INDIA, country:BANGLADESH, country:THAILAND, country:VIETNAM, country:CAMBODIA, country:MYANMAR | all | hyacinth | 0.20
+
+# --- Regions O
+daylilies | place:EAST_RIFT_VALLEY | 8-10 | flowers_orange | 0.20
+silver grass | place:PAEKTU, place:GANGWON | 9-11 | pampas | 0.15
+summer flowers of the plateau | place:PAEKTU | 6-8 | flowers_purple | 0.25
+red earth grass | place:BROKEN_HILL | all | spinifex | 0.20
+silver grass of the cape | place:KENTING | 9-1 | pampas | 0.20

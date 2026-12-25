@@ -151,3 +151,9 @@ riders | fleet:AFRICA, fleet:SOUTH_ASIA, fleet:SOUTHEAST_ASIA | field | any | 0.
 riders | fleet:EUROPE, fleet:EASTERN | field | any | 0.12 | option=bicycle
 # New towns of Asia
 shepherd | place:LHASA | field | any | 0.10 | animal=yak
+
+# --- Regions O
+tea_picking | place:BOSEONG | field | spring, summer | 0.12
+anglers | place:ANDONG, KENTING | water | any | 0.06
+cane_cutting | place:CANE_COAST | field | any | 0.01
+shepherd | place:WHEATBELT | field | any | 0.03 | animal=sheep

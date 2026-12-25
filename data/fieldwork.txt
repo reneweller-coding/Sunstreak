@@ -114,3 +114,6 @@ crop duster | region:USA/KANSAS, NEBRASKA, TEXAS, CALIFORNIA, country:ARGENTINA,
 field work | fleet:LATIN, fleet:ARABIA, fleet:AFRICA, fleet:ISLANDS | 2-5,9-11 | ploughed | 0.25 | old_tractor+plough
 field work | fleet:SOUTH_ASIA | 4-5,10-12 | ploughed, stubble | 0.3 | old_tractor+plough
 fetching | all | all | stubble, meadow, ploughed, pasture | 0.06 | old_tractor+trailer
+
+# --- Regions O
+cutting cane | place:CANE_COAST | 6-12 | sugar_cane | 0.35 | cane

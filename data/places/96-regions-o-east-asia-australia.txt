@@ -2,103 +2,256 @@
 
 place BOSEONG | BOSEONG TEA HILLS | SOUTH KOREA | MORNING | JEONNAM
     local 보성
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
-    drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
+    land 4E8838 457C32 5A9442
+    verge 9A6840
+    road 6A6A70
+    hills 30 12 8
+    ranges 5A7A68 9AAEB0 9
+    fog 0.0006
+    drive 2 0.2 0.95 6
+    bends 0.55 0.5 0.45
+    fields 0.6 3E7A2E 4A8A34 8A6040
+    p CEDAR 0.05 6 90
+    p PINE 0.05 12 160
+    p BROADLEAF 0.04 10 150
     c 4E8440
+    p TEA_ROW 0.08 5 70
+    p COTTAGE 0.02 10 60
+    p TEA_ROW 0.2 9 60
+    scatter RG_TEA_BANK 0.07 9 40
+    scatter RG_TEA_PICKERS_CART 0.008 8 14
+    scatter RG_TEA_SHOP_STALL 0.008 8 10
+    landmark RG_BOSEONG_SLOPE 40 90
+    once 4
+    landmark RG_CEDAR_ROW 12 20
+    once 3
+    landmark RG_TEA_FACTORY 30 55
+    once 2
+    landmark JEONGJA_PAVILION 25 50
+    once 2
 
 place ANDONG | ANDONG | SOUTH KOREA | GOLDEN | GYEONGBUK
     local 안동
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    sea 1 0 -3
+    fresh
+    water 4E7270 0.6
+    land 8A9A48 7C8E40 9AA452
+    verge A08458
+    hills 14 5 3
+    ranges 6A7A68 A0AEB0 7
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.5 0.45 0.35
+    fields 0.55 C8B458 8AA040 9A7048
+    p PINE 0.1 6 90
+    p BROADLEAF 0.05 8 150
+    c 6A8A38
+    p REEDS 0.04 3 30
+    p COTTAGE 0.035 9 55
+    scatter RG_PERSIMMON_WALL 0.035 8 14
+    scatter RG_HAHOE_THATCH 0.02 12 40
+    scatter RG_JANGSEUNG_YAMS 0.008 8 10
+    landmark RG_MANDAE_PAVILION 40 70
+    landmark RG_BUYONGDAE_CLIFF 150 220
+    landmark RG_HAHOE_TILE 16 30
+    once 4
+    landmark JEONGJA_PAVILION 20 40
+    once 2
 
 place GANGWON | GANGWON | SOUTH KOREA | MORNING | PYEONGCHANG
     local 강원도
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 547E44 4A723C 608A4C
+    verge 7A6A50
+    hills 48 24 16
+    ranges 5A6A78 E4E8EE 18
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.65 0.6 0.55
+    fields 0.4 7AA858 5E8E48 8A6A48
+    p SPRUCE 0.18 10 150
+    p PINE 0.08 8 130
+    p BIRCH 0.03 8 100
+    p ROCK 0.05 4 70
+    p COTTAGE 0.022 10 60
+    scatter RG_CABBAGE_PATCH 0.06 9 40
+    scatter RG_POLLACK_RACK 0.015 9 30
+    scatter RG_CABBAGE_SACKS 0.012 8 14
+    landmark RG_WOLJEONG_PAGODA 45 75
+    landmark RG_CABBAGE_SLOPE 45 100
+    once 4
+    landmark WIND_TURBINE 90 180
+    once 4
+    landmark RG_POLLACK_RACK 14 28
+    once 3
 
 place PAEKTU | MOUNT PAEKTU | NORTH KOREA | ALPINE | RYANGGANG
     local 백두산
-    land 6A9C4C 5E9042 78A456
-    hills 44 22 14
-    ranges 7A8088 E4E8EE 14
+    land 76885A 6A7C50 869464
+    verge 9A9284
+    hills 16 6 4
+    ranges 6A7488 ECEEF4 20
     drive 2 0.25 0.96 6
-    bends 0.6 0.55 0.55
-    fields 0.35
-    p SPRUCE 0.18 8 150
-    p ROCK 0.04 4 70
+    bends 0.45 0.4 0.35
+    fields 0.25 6A8A40 8A9A50 7A5E44
+    p SPRUCE 0.16 14 170
+    c 7A9048
+    p BIRCH 0.09 9 130
+    p ROCK 0.06 4 80
+    p COTTAGE 0.018 10 60
+    scatter RG_PAEKTU_LARCHES 0.07 9 80
+    scatter RG_POTATO_SACKS 0.012 8 18
+    scatter RG_OX_CART 0.006 8 16
+    landmark RG_PAEKTU_CRATER 100 160
+    landmark RG_SAMJIYON_HOUSE 18 36
+    once 4
+    landmark RG_OX_CART 9 14
+    once 3
 
 place KENTING | KENTING | TAIWAN | TROPICAL | PINGTUNG
     local 墾丁
     sea 1 0 -4
-    land 66A048 5A9240 7AAA54
-    hills 12 4 2
+    land 6E9040 62843A 8A9450
+    verge B89C6C
+    hills 14 6 3
     drive 2 0.25 0.95 5
     bends 0.45 0.4 0.3
-    fields 0.45
-    p BROADLEAF 0.05 8 140
-    c 4E8440
-    p SHRUB 0.1 2 60 0.5 1
-    c 5E7E48
+    fields 0.35 8A9A48 B8A058 A87C50
+    p SHRUB 0.16 2 70 0.5 1.1
+    c 4E7438
+    p PALM 0.02 6 80
+    p BOULDER 0.02 5 60
+    p BROADLEAF 0.04 8 140
+    c 4E7A40
+    p COTTAGE 0.022 10 55
+    scatter RG_WIND_FENCE 0.025 9 30
+    scatter RG_ONION_HEAPS 0.02 9 25
+    scatter RG_SAIL_ROCK 0.002 60 140
+    landmark RG_ELUANBI_LIGHTHOUSE 35 70
+    landmark RG_SAIL_ROCK 40 90
+    once 3
+    landmark RG_HENGCHUN_GATE 14 24
+    once 2
+    landmark RG_ONION_HEAPS 9 16
+    once 4
 
 place EAST_RIFT_VALLEY | EAST RIFT VALLEY | TAIWAN | MORNING | HUALIEN
     local 花東縱谷
-    land 82A44E 769844 94AC58
+    land 6E9E3E 628E36 82AC48
+    verge 7A6A4A
     hills 2 0 0
+    ranges 2E5A4A 7A9AA0 24
     drive 2 0.25 0.96 5
     bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    fields 0.8 5A9A38 C8B848 6A8A40
+    p BROADLEAF 0.04 10 150
+    c 3E7434
+    p PALM 0.015 8 90
+    p BANANA 0.01 6 50
+    p COTTAGE 0.02 10 60
+    scatter RG_BETEL_PALMS 0.03 9 40
+    scatter RG_DAYLILY_RACKS 0.012 9 22
+    scatter RG_RICE_SACK_CART 0.006 8 12
+    landmark RG_DAYLILY_HILL 45 100
+    once 4
+    landmark RG_TROPIC_MARKER 12 22
+    landmark RG_IMMIGRANT_HOUSE 16 34
+    once 4
 
 place CANE_COAST | QUEENSLAND CANE COAST | AUSTRALIA | TROPICAL | QUEENSLAND
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    land 4E7E30 44702A 5C8C38
+    verge 8A4A34
+    hills 6 2 1
+    ranges 4A6A6A 90AAB8 8
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.3 0.3 0.2
+    fields 0.7 6A9A34 8AAA3C 8A4A30
+    p PALM 0.025 8 110
+    p JUNGLE_TREE 0.03 14 160
+    p BANANA 0.01 6 50
+    p COTTAGE 0.018 10 60
+    scatter SUGAR_CANE_FIELD 0.04 10 50
+    scatter RG_CANE_BIN_SIDING 0.01 8 20
+    scatter RG_CANE_HAULOUT 0.008 9 25
+    scatter RG_QLD_MANGO_STALL 0.006 8 10
+    landmark RG_SUGAR_MILL 90 170
+    once 2
+    landmark RG_CANE_BIN_SIDING 9 14
+    once 4
+    landmark RG_QLD_HIGHSET 16 40
+    once 4
+    landmark RG_CANE_HAULOUT 10 20
+    once 3
 
 place WHEATBELT | WHEATBELT | AUSTRALIA | GOLDEN | WESTERN AUSTRALIA
-    land 82A44E 769844 94AC58
+    land B8964E AA8844 C4A258
+    verge A8683C
+    road 5A4A48 E8E8E8
     hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    drive 2 0.25 0.97 4
+    bends 0.15 0.12 0.02
+    fields 0.85 C8A848 D8BC5C A85E38
+    p EUCALYPTUS 0.06 8 90
+    p SHRUB 0.04 3 40 0.5 1
+    c 7A8450
+    p SHEEP 0.008 12 90
+    p WIND_PUMP 0.0015 30 140
+    p COTTAGE 0.008 12 70
+    scatter RG_FIELD_BIN 0.015 10 40
+    scatter RG_GRAIN_BUNKER 0.004 20 70
+    landmark RG_WB_SILOS_PAINTED 40 80
+    once 3
+    landmark RG_WAVE_ROCK 55 100
+    landmark RG_GRAIN_BUNKER 18 40
+    once 3
+    landmark RG_WB_COTTAGE 16 30
+    once 3
 
 place BROKEN_HILL | SILVERTON OUTBACK | AUSTRALIA | GOLDEN | NEW SOUTH WALES
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    land A8603A 9A5432 B87046
+    verge 9A4A2C
+    road 5A4442 E8E0D8
+    hills 6 3 2
+    ranges 8A5A4A B89080 5
+    drive 2 0.2 0.96 5
+    bends 0.3 0.3 0.2
+    fields 0
+    p SHRUB 0.1 3 90 0.4 0.8
+    c 8A8A68
+    p ROCK 0.07 3 90
+    p KANGAROO 0.004 9 90
+    p DEAD_TREE 0.006 8 120
+    p COTTAGE 0.014 10 60
+    scatter RG_SALTBUSH 0.14 8 70
+    scatter RG_RED_GUM 0.045 9 45
+    scatter RG_IRON_COTTAGE 0.006 14 50
+    scatter RG_RUSTY_RELIC 0.006 9 30
+    landmark RG_BH_HEADFRAME 40 90
+    once 4
+    landmark RG_SILVERTON_HOTEL 16 30
+    landmark RG_IRON_COTTAGE 14 34
+    once 4
+    landmark RG_RUSTY_RELIC 9 16
+    once 3
 
 place MARGARET_RIVER | MARGARET RIVER | AUSTRALIA | NOON | WESTERN AUSTRALIA
-    land 9A9E5A 8C924E A8A468
-    hills 22 8 5
+    land 7E8E40 728238 909A4E
+    verge 8A5A3A
+    hills 14 6 4
     drive 2 0.25 0.96 6
-    bends 0.5 0.45 0.4
-    fields 0.6
-    p BROADLEAF 0.06 8 140
-    c 5E8444
-    p OLIVE 0.06 5 90
+    bends 0.55 0.5 0.4
+    fields 0.6 5E8A38 9AA048 8A6040
+    p EUCALYPTUS 0.08 12 160
+    p BROADLEAF 0.04 10 140
+    c 4E7040
+    p VINE_ROW 0.08 5 60
+    p SHRUB 0.06 3 40 0.5 1
+    c 5E7A48
+    p COTTAGE 0.012 12 60
+    scatter RG_KARRI 0.05 10 60
+    scatter RG_GRASS_TREE 0.04 8 40
+    scatter RG_HONESTY_AVOCADOS 0.008 8 10
+    landmark RG_LEEUWIN_LIGHTHOUSE 60 120
+    landmark RG_WINERY_GATE 9 14
+    once 3
+    landmark RG_RAMMED_EARTH_HOUSE 20 45
+    once 4
+    landmark RG_KARRI 12 24
+    once 4

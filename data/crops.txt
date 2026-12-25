@@ -537,3 +537,26 @@ rice | country:SURINAME | 1-3,7-9 | rice | 0.40
 ripe rice | country:SURINAME | 4,10 | rice_gold | 0.45
 bananas | country:SURINAME | all | bananas | 0.15
 cassava | country:SURINAME | all | cassava | 0.12
+
+# --- Regions O
+tea | place:BOSEONG | all | tea | 0.75
+early rice | place:BOSEONG | 5-8 | rice | 0.20
+spring potatoes | place:BOSEONG | 3-6 | potatoes | 0.15
+apples | place:ANDONG | 9-11 | apples | 0.30
+apple orchard | place:ANDONG | 3-8 | orchard_green | 0.25
+red peppers | place:ANDONG | 7-10 | chillies | 0.20
+yams | place:ANDONG | 5-10 | yams | 0.15
+highland cabbage | place:GANGWON | 6-9 | cabbages | 0.70
+potatoes | place:GANGWON | 5-9 | potatoes | 0.25
+ploughed slopes | place:GANGWON | 10-4 | ploughed | 0.60
+potatoes | place:PAEKTU | 5-9 | potatoes | 0.70
+onions | place:KENTING | 11-4 | onions | 0.50
+daylilies | place:EAST_RIFT_VALLEY | 8-9 | meadow | 0.10
+sugar cane | place:CANE_COAST | all | sugar_cane | 0.85
+wheat | place:WHEATBELT | 10-12 | wheat | 0.55
+young wheat | place:WHEATBELT | 5-9 | wheat_green | 0.55
+canola | place:WHEATBELT | 7-9 | rapeseed | 0.30
+stubble | place:WHEATBELT | 1-4 | stubble | 0.50
+vineyard | place:MARGARET_RIVER | 11-3 | vines | 0.70
+autumn vines | place:MARGARET_RIVER | 4-5 | vines_autumn | 0.70
+bare vines | place:MARGARET_RIVER | 6-10 | vines_bare | 0.70
