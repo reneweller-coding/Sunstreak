@@ -1,0 +1,748 @@
+# Regions E: Hausaland, the Jos Plateau, the Niger Delta, the Omo Valley, Tigray, Lake Tana, Sidama, Nubia, Kassala and the
+# Gezira (data/places/96-regions-e-nigeria-ethiopia-sudan.txt). Colour A: walls, B: roofs.
+
+# ---- Hausaland -----------------------------------------------------------------------------------------------------
+
+shape RG_HAUSA_HOUSE
+    # A flat-roofed house of banco: horn-like pinnacles on the parapet, a raised white pattern round the door.
+    box 0 0.03 0 3.4 0.03 4.4 B89058
+    box 0 1.75 0 2.7 1.75 3.6 A
+    box 0 3.62 0 2.78 0.14 3.68 A:0.92
+    repeat 3 0 0 3.5
+    spire 2.6 3.7 -3.5 0.28 1.1 5 A
+    repeat 3 0 0 3.5
+    spire -2.6 3.7 -3.5 0.28 1.1 5 A
+    box 2.71 1.75 0 0.02 1.55 1.35 A:1.15
+    box 2.74 1.15 0 0.02 1.15 0.55 5A3A22
+    box 2.75 2.55 0 0.02 0.08 1.05 E8DCC0
+    hoop 2.76 2.95 0 0.3 0.05 8 E8DCC0
+    mirror
+    hoop 2.76 2.9 0.95 0.22 0.04 8 E8DCC0
+    mirror
+    box 2.75 1.2 0.95 0.02 1.2 0.07 E8DCC0
+    mirror
+    box 2.72 2.2 2.7 0.015 0.3 0.25 2A2018
+    mirror
+    tube 2.7 3.3 2.2 3.3 3.2 2.2 0.07 4 8A6A48
+
+shape RG_HAUSA_COMPOUND
+    # A compound: a round entrance hut under thatch in the wall that closes the yard, a room behind it.
+    box -0.1 0.03 0 4.3 0.03 4.6 B89058
+    box 3.65 1.05 -3 0.15 1.05 1.5 A:0.9
+    box 3.65 1.05 3 0.15 1.05 1.5 A:0.9
+    cyl 2.0 0 0 1.6 1.55 2.4 10 A
+    spire 2.0 2.3 0 2.1 1.9 10 B
+    box 3.56 0.95 0 0.04 0.95 0.45 3A2A1C
+    box -2.6 1.4 1.2 1.6 1.4 2.8 A
+    box -2.6 2.9 1.2 1.68 0.1 2.88 A:0.9
+    spire -1.05 2.95 -1.5 0.2 0.8 5 A
+    spire -1.05 2.95 3.9 0.2 0.8 5 A
+    box -0.98 0.85 1.2 0.02 0.85 0.45 3A2A1C
+    box -4.2 0.9 -1.4 0.15 0.9 3 A:0.85
+
+shape RG_HAUSA_MOSQUE
+    # A village mosque of earth: a low flat hall, buttresses ending in pinnacles and a square tapering tower.
+    box 0 0.03 0 5 0.03 6.5 B89058
+    box -0.6 2 0 3.6 2 5 C09058
+    box -0.6 4.1 0 3.68 0.12 5.08 A87C48
+    repeat 5 0 0 2.45
+    tbox 3.05 0 -4.9 0.35 0.3 3.05 4.6 -4.9 0.18 0.18 C89A62
+    repeat 5 0 0 2.45
+    spire 3.05 4.5 -4.9 0.2 0.8 5 C89A62
+    box 3.02 1.2 0 0.02 1.2 0.65 4A3020
+    box 3.03 2.6 0 0.02 0.1 1 E8DCC0
+    tbox -1 4.2 0 1.6 1.6 -1 9.5 0 1.0 1.0 C09058
+    repeat 2 0 1.7 0
+    tube 0.1 6.0 -1 0.1 6.0 1 0.07 4 6A4A2E
+    box -1 9.6 0 1.1 0.12 1.1 A87C48
+    mirror
+    spire 0 9.7 1 0.18 0.9 5 C89A62
+    mirror
+    spire -2 9.7 1 0.18 0.9 5 C89A62
+    spire -1 9.7 0 0.55 1.3 6 C89A62
+
+shape RG_GOBARAU_MINARET
+    # The Gobarau minaret of Katsina, about 15 m: a tapering tower of earth with a stair round it, palm beams
+    # standing out, a little gallery on top.
+    cyl 0 -3 0 4.6 4.6 3.05 12 A87C48
+    cyl 0 0 0 4.2 2.9 5 12 C09058
+    cyl 0 5 0 2.9 2.1 5 12 C49660
+    cyl 0 10 0 2.1 1.5 3.4 10 C89A62
+    ring 12 0
+    tube 4.3 0.6 0 3.0 5 1.6 0.22 4 A87C48
+    ring 10 0
+    tube 3.3 4.8 0 2.2 9.6 1.4 0.18 4 A87C48
+    ring 8 0
+    tube 2.2 8 0 3.5 8 0 0.07 3 6A4A2E
+    cyl 0 13.4 0 2 2 0.25 10 A87C48
+    ring 8 1.8
+    spire 0 13.6 0 0.22 1.0 4 C89A62
+    cyl 0 13.6 0 1.0 0.8 1.2 8 C89A62
+    spire 0 14.8 0 0.9 1.0 8 B8864E
+    box 4.15 1.0 0 0.1 1.0 0.55 3A2A1C
+    repeat 3 0 3.6 0
+    box 3.45 3.0 0 0.02 0.25 0.18 2A2018
+    box 0 0.5 -7 0.25 0.5 4 B08450
+    box 0 0.5 7 0.25 0.5 4 B08450
+    repeat 2 0 0 14
+    spire 0 1 -11 0.3 0.9 5 B08450
+    repeat 2 0 0 14
+    spire 0 1 -3 0.3 0.9 5 B08450
+
+shape RG_HAUSA_GRANARIES
+    home place:HAUSALAND | 0.006 7 40 | country free
+    # Grain stores of a compound: fat clay jars on stones, each under a pointed cap of straw.
+    repeat 2 0 0 2.6
+    cyl 0 0 -1.3 0.55 0.55 0.3 6 7A6A58
+    repeat 2 0 0 2.6
+    cyl 0 0.3 -1.3 0.65 1.05 0.8 9 C09460
+    repeat 2 0 0 2.6
+    cyl 0 1.1 -1.3 1.05 0.6 0.9 9 C09460
+    repeat 2 0 0 2.6
+    spire 0 1.9 -1.3 0.95 1.1 9 C8AA5C
+
+shape RG_DYE_PITS
+    home place:HAUSALAND | 0.006 6 30 | country free
+    # Indigo dye pits with their round rims, a dyer at work and blue cloth hung to dry.
+    repeat 3 0 0 2.2
+    cyl 0 0 -2.2 0.85 0.8 0.35 10 A89068
+    repeat 3 0 0 2.2
+    cyl 0 0.3 -2.2 0.65 0.65 0.07 10 1A2450
+    person 1.2 0 -1 -90 bend man full robe 2A3A7A hat kufi E8E4D8
+    tube -2 0 -3 -2 2 -3 0.05 4 6A4A2E
+    tube -2 0 3 -2 2 3 0.05 4 6A4A2E
+    tube -2 2 -3 -2 2 3 0.02 3 4A3A2A
+    box -2 1.45 -1.7 0.02 0.55 1 1E2E66
+    box -2 1.35 0.6 0.02 0.65 0.9 2A4A8A
+    box -2 1.5 2.3 0.02 0.5 0.5 3A5AA0
+
+shape RG_OX_CART
+    home place:HAUSALAND
+    drives 4 country pace 0.3
+    # An ox cart on two old car wheels: two humped cattle under the yoke, sacks of groundnuts, the driver on the bed.
+    vehicle
+    box 0 0.85 -1 0.75 0.06 1.1 8A6A48
+    box -0.35 1.15 -1.4 0.35 0.25 0.5 C8B078
+    box 0.35 1.15 -1.4 0.35 0.25 0.5 BCA068
+    box 0 1.55 -1.35 0.35 0.18 0.5 C8B078
+    tube 0 0.85 0.1 0 1.0 1.6 0.05 4 6A4A2E
+    tube -0.65 1.25 1.6 0.65 1.25 1.6 0.05 4 6A4A2E
+    animal cow -0.45 0 1.4 90 walk scale 0.95 coat C8BCA8
+    animal cow 0.45 0 1.4 90 walk scale 0.95 coat 9A6A48
+    tyre -0.9 0.4 -1 0.4 0.14
+    tyre 0.9 0.4 -1 0.4 0.14
+    person 0 0 -0.2 90 sit man full widerobe E8E4D8 hat kufi 2A5A8A seat 0.9
+
+# ---- The Jos Plateau -----------------------------------------------------------------------------------------------
+
+shape RG_PLATEAU_ROUND_HOUSE
+    # A round house of earth under a steep thatch, a second smaller one tied to it by a yard wall.
+    box 0 0.03 0 3.4 0.03 4.8 8A6A48
+    cyl 0 0 -1.8 2 2 2 10 A
+    spire 0 1.85 -1.8 2.5 2.4 10 B
+    spire 0 3.7 -1.8 0.6 0.8 6 B:0.8
+    cyl -0.4 0 2.8 1.45 1.45 1.7 9 A:0.9
+    spire -0.4 1.6 2.8 1.9 1.9 9 B:0.92
+    box 2.0 0.8 -1.8 0.02 0.8 0.4 3A2A1C
+    box 1.05 0.7 2.8 0.02 0.7 0.35 3A2A1C
+    box 1.4 0.6 0.6 0.18 0.6 1 A:0.8
+
+shape RG_EUPHORBIA_HEDGE
+    home place:JOS_PLATEAU | 0.02 4 30 | country free
+    # A cactus hedge of the Plateau: a close row of dark green finger stems, grown as the fence of a field.
+    repeat 8 0 0 0.8
+    cyl 0 0 -2.8 0.14 0.1 1.5 5 3E6A34
+    repeat 8 0 0 0.8
+    cyl 0.25 0 -2.5 0.1 0.08 1.1 4 4A7A3A
+    repeat 6 0 0 1.05
+    tube 0 0.6 -2.6 -0.3 1.6 -2.4 0.07 4 4A7A3A
+    repeat 5 0 0 1.3
+    tube 0 0.9 -2.4 0.3 1.9 -2.6 0.06 4 3E6A34
+
+shape RG_TIN_POND
+    home place:JOS_PLATEAU | 0.006 14 110 | country free
+    # An old tin working: a still pond in the pit, the pale heaps of sand and gravel beside it.
+    box 0 0.05 0 6 0.04 8 4A7A70 water
+    blob -5.5 0.2 -5 3 1.6 3.5 C8B088 0.4 plain
+    blob -6 0.2 2 3.5 2.4 4 BCA07A 0.4 plain
+    blob -3 0.1 8 2.5 1.2 3 C8B088 0.4 plain
+    blob 5.5 0.1 -8 1.8 0.8 2.2 BCA07A 0.4 plain
+
+shape RG_POTATO_STALL
+    home place:JOS_PLATEAU | 0.006 2 9 | stand
+    # Potatoes and vegetables for sale: white sacks bulging at the top, baskets of cabbages and carrots, the seller.
+    repeat 4 0 0 0.75
+    cyl 0 0 -1.2 0.33 0.28 0.8 7 E4E0D4
+    repeat 4 0 0 0.75
+    blob 0 0.85 -1.2 0.28 0.18 0.28 B89058 0.6
+    box 0.8 0.15 -0.6 0.35 0.15 0.35 8A6A48
+    blob 0.8 0.4 -0.6 0.3 0.2 0.3 6A9A4A 0.4 plain
+    box 0.8 0.15 0.5 0.35 0.15 0.35 8A6A48
+    blob 0.8 0.4 0.5 0.3 0.16 0.3 D8701A 0.6
+    person -0.9 0 1.2 0 stand woman top shirt 8A3A6A bottom wrap 2A5A8A hat scarf D8A030
+
+shape RG_RIYOM_ROCK
+    # Riyom rock: great rounded granite boulders balanced one on another, as high as a three-storey house.
+    blob 0 0 0 9 3 11 8A7A68 0.35
+    blob -1 3.4 -2.5 4.2 3 4.6 9A8874 0.25
+    blob -0.5 7.6 -2 3 2.4 3.2 A0907A 0.2
+    blob 0 11 -2.4 2.4 1.9 2.2 94826C 0.2
+    blob 0.5 3.6 4.5 3.2 3.4 3 A0907A 0.25
+    blob 0.8 8.4 4.2 2 2 2.2 8A7A68 0.2
+    blob 4 1.4 -7 2.4 2 2.6 94826C 0.35
+    blob -4 1.2 7.5 2.6 1.8 2.4 8A7A68 0.35
+    blob 5.5 0.6 3 1.3 0.9 1.5 9A8874 0.4
+    box 0 -1.5 0 6 1.5 8 6A5E4E
+
+# ---- The Niger Delta ---------------------------------------------------------------------------------------------
+
+shape RG_DELTA_STILT_HOUSE
+    # A plank house on stilts over the wet ground: a gallery with a rail in front, a stair, a roof of rusting iron.
+    repeat 4 0 0 2.4
+    tube 2.4 0 -3.6 2.4 1.5 -3.6 0.09 4 5A4432
+    repeat 4 0 0 2.4
+    tube -2.4 0 -3.6 -2.4 1.5 -3.6 0.09 4 5A4432
+    box 0 1.55 0 3 0.08 4 7A5E42
+    box -0.6 2.8 0 2.2 1.2 3.6 A
+    gable -0.6 4 0 2.2 3.6 1.3 0.5 B A
+    box 1.62 2.5 0 0.02 0.9 0.45 3A4A5A
+    box 1.62 2.9 -2.2 0.02 0.4 0.5 2A2018
+    box 1.62 2.9 2.2 0.02 0.4 0.5 2A2018
+    railing 2.95 1.6 -4 0 1 8 0.8 6A5238
+    tube 4.2 0 1.6 3 1.55 1.6 0.05 4 6A5238
+    tube 4.2 0 2.4 3 1.55 2.4 0.05 4 6A5238
+    repeat 4 -0.3 0.38 0
+    box 4.05 0.2 2 0.14 0.03 0.45 7A5E42
+
+shape RG_DELTA_CANOES
+    home place:NIGER_DELTA | 0.008 2 40 | shore
+    # Dugout canoes drawn up at the water's edge, paddles and a net, one man bailing.
+    box 2.5 0.02 0 2.5 0.02 5 5A5A3A water
+    hull 1 0.05 -1.5 0.35 2.2 1 0.45 -1.5 0.55 2.4 5A3E28
+    hull 2.4 0.05 1.6 0.35 2.4 2.4 0.45 1.6 0.55 2.6 6A4A30
+    hull -0.6 0.05 1 0.3 1.8 -0.6 0.4 1 0.5 2.0 4A3422
+    tube 0.6 0.45 -2 1.6 0.6 0 0.03 4 8A6A48
+    blob -1.4 0.15 -1.8 0.5 0.18 0.7 3A5A5A 0.5 plain
+    person -1.4 0 0.4 0 bend man top sleeveless E8E0D0 bottom shorts 2A3A5A
+
+shape RG_DELTA_LANDING
+    home place:NIGER_DELTA | 0.006 2 30 | shore
+    # A wooden landing stage with a roofed waiting shed and open outboard boats alongside, life jackets hung up.
+    box 0 -1.5 0 2 1.5 7 5A5238
+    box 6 0.02 0 4 0.02 12 4A5A40 water
+    box 1.5 0.9 0 3.5 0.08 5 7A5E42
+    repeat 6 0 0 2
+    tube 4.8 -1 -5 4.8 0.9 -5 0.1 4 4A3828
+    repeat 3 0 0 3
+    tube -1.6 0.9 -3 -1.6 3.4 -3 0.08 4 5A4432
+    repeat 3 0 0 3
+    tube 1.2 0.9 -3 1.2 3.4 -3 0.08 4 5A4432
+    gable -0.2 3.4 0 1.8 3.4 0.9 0.3 8A8E90 6A5238
+    repeat 4 0 0 1.4
+    box -1.5 2.2 -2.1 0.08 0.35 0.25 E88A1A
+    hull 6 0.05 -3 0.7 2.8 6 0.65 -3 1.0 3.1 E8E4D8
+    hull 8.5 0.05 3 0.7 2.8 8.5 0.65 3 1.0 3.1 2A6AA8
+    box 6 0.5 -5.6 0.2 0.35 0.25 2A2A2E
+    box 8.5 0.5 0.4 0.2 0.35 0.25 2A2A2E
+    person 3.4 0.98 -1 0 stand woman top shirt D8402A bottom wrap 2A5A8A hat scarf E8A030 carry basket
+    person 3 0.98 2 0 stand man full robe E8E4D8 hat bowler 1E1E22 carry stick
+    person 2 0.98 4 90 walk man top shirt 3A8A5A bottom trousers 2A2A30 carry bag
+
+shape RG_PALM_OIL_PRESS
+    home place:NIGER_DELTA | 0.006 8 35 | country free
+    # Red palm fruit in heaps and a drum on the fire under a little thatched shelter.
+    repeat 2 0 0 2.8
+    tube -1.2 0 -1.4 -1.2 2.2 -1.4 0.06 4 6A4A2E
+    repeat 2 0 0 2.8
+    tube 1.2 0 -1.4 1.2 2.2 -1.4 0.06 4 6A4A2E
+    hip 0 2.2 0 1.5 1.7 0.8 0.3 8A7440
+    cyl -0.4 0.3 -0.6 0.45 0.45 0.8 9 3A3A3E
+    blob -0.4 0.15 -0.6 0.35 0.18 0.35 E8701A glow
+    blob 0.6 0.2 0.7 0.6 0.4 0.6 A83A18 0.6
+    blob -0.7 0.15 1 0.45 0.3 0.45 8A2A12 0.6
+    person 0.4 0 -0.6 -90 stoop woman top tshirt 2A8AC8 bottom wrap 8A3A2A
+
+# ---- The Omo Valley ----------------------------------------------------------------------------------------------
+
+shape RG_OMO_HUT
+    # A low round hut of upright sticks under a broad dome of grass, a small door to stoop through.
+    cyl 0 0 0 3 3 0.05 10 9A6A48
+    cyl 0 0 0 2.2 2.2 1.1 12 A
+    ring 14 0
+    tube 2.23 0 0 2.23 1.15 0 0.06 3 5A3E26
+    dome 0 1.05 0 2.7 1.9 B
+    spire 0 2.75 0 0.7 0.7 8 B:0.85
+    box 2.26 0.55 0 0.03 0.55 0.35 241A12
+
+shape RG_ARI_HOUSE
+    # An Ari house: a round wall and a tall, neatly layered cone of grass, a pot capping its tip.
+    cyl 0 0 0 3.2 3.2 0.05 10 8A5E3E
+    cyl 0 0 0 2.4 2.4 1.8 12 A
+    cyl 0 1.6 0 3.2 2.2 1.3 12 B
+    cyl 0 2.9 0 2.4 1.3 1.3 12 B:0.92
+    spire 0 4.2 0 1.55 1.8 12 B:0.85
+    cyl 0 5.75 0 0.2 0.14 0.4 6 7A4A30
+    box 2.42 0.8 0 0.03 0.8 0.45 2A1C12
+    box 2.45 1.65 0 0.03 0.07 0.65 E8DCC0
+
+shape RG_OMO_GRANARY
+    home place:OMO_VALLEY | 0.006 7 40 | country free
+    # A raised granary: a woven bin on stilts under a cap of grass, out of reach of goats and termites.
+    repeat 2 0 0 1.5
+    tube 0.75 0 -0.75 0.75 1.2 -0.75 0.09 4 5A3E26
+    repeat 2 0 0 1.5
+    tube -0.75 0 -0.75 -0.75 1.2 -0.75 0.09 4 5A3E26
+    box 0 1.22 0 0.95 0.06 0.95 6A4A2E
+    cyl 0 1.28 0 0.75 0.85 1.2 10 A8824E
+    spire 0 2.4 0 1.15 1.2 10 B09850
+    person 1.6 0 1.2 -120 stand woman bottom skirt 6A3A22 top sleeveless 8A5A30 carry basket
+
+shape RG_THORN_KRAAL
+    home place:OMO_VALLEY | 0.006 9 60 | country free
+    # A cattle kraal: a ring of cut thorn branches, a few humped cattle and goats inside, a herder with a stick.
+    ring 22 4.6
+    blob 0 0.5 0 0.45 0.65 0.75 7A6248 0.8 plain
+    animal cow -1.5 0 -1 40 stand coat C8B89A
+    animal cow 1 0 0.6 150 graze coat 6A3A22
+    animal goat 0.5 0 -2.2 280 stand coat E8E0D0
+    animal goat -1 0 2 20 stand coat 2A2420
+    person 5.6 0 1.5 0 stand man top sleeveless 6A2A2A bottom skirt D8C8A0 carry stick
+
+shape RG_TERMITE_SPIRES
+    # Tall red towers of termites beside an acacia, higher than a man twice over.
+    cyl 0 -3 0 2 2 3.05 10 9A5A36
+    spire 0 0 0 1.8 6.5 8 A8603A
+    spire 0.9 0 0.6 0.9 4.2 7 9A5432
+    spire -0.8 0 -0.9 1.0 3.6 7 B06A40
+    spire 0.3 0 -1.6 0.6 2.4 6 A8603A
+    spire -1.2 0 1.1 0.5 1.8 6 9A5432
+    tube -3 0 4 -2.6 4.5 4.6 0.3 6 5A4430
+    tube -2.6 4.5 4.6 -4 6.2 3.4 0.15 4 5A4430
+    tube -2.6 4.5 4.6 -1.4 6.4 6 0.15 4 5A4430
+    blob -3 6.6 4.6 3.4 0.9 3.4 6A8A3A 0.3
+    blob -1.6 7.2 5.6 1.8 0.6 1.8 5E7E34 0.3
+
+# ---- Tigray ------------------------------------------------------------------------------------------------------
+
+shape RG_HIDMO_HOUSE
+    # A hidmo of Tigray: thick walls of dressed stone, a flat roof of earth on beams whose ends stand out, a
+    # walled yard with a gate.
+    box 0 0.03 0 3.8 0.03 5 9A8260
+    box -0.9 1.6 0 2.4 1.6 4.2 A
+    box -0.9 3.32 0 2.55 0.14 4.35 B
+    box -0.9 3.55 0 2.45 0.1 4.25 A:0.85
+    repeat 8 0 0 1.05
+    tube 1.4 3.0 -3.7 1.9 3.0 -3.7 0.08 4 4A3424
+    repeat 3 0 0.95 0
+    box 1.52 0.6 0 0.01 0.03 4.2 A:0.75
+    box 1.54 1.05 -0.6 0.02 1.05 0.55 5A3A22
+    box 1.54 2.3 -0.6 0.02 0.12 0.75 4A3424
+    box 1.53 1.9 2.2 0.02 0.4 0.35 2A2018
+    box 1.53 1.9 -2.8 0.02 0.4 0.35 2A2018
+    box 3.4 0.75 -3.2 0.25 0.75 1.8 A:0.92
+    box 3.4 0.75 2.6 0.25 0.75 2.4 A:0.92
+    box 3.4 1.9 -1.2 0.35 0.15 0.35 A:0.8
+    box 3.4 1.9 0.1 0.35 0.15 0.35 A:0.8
+
+shape RG_TIGRAY_CHURCH
+    # A village church of Tigray: a square hall of squared stone under a flat roof, a porch, a small bell frame.
+    box 0 0.03 0 5 0.03 6 9A8260
+    box -0.8 2.2 0 3 2.2 4.4 B89A70
+    box -0.8 4.5 0 3.15 0.12 4.55 8A7050
+    box -0.8 4.95 0 1.6 0.35 1.6 B89A70
+    hip -0.8 5.3 0 1.6 1.6 0.8 0.3 8A9AA8
+    tube -0.8 6.0 0 -0.8 6.9 0 0.05 3 D8B030
+    hoop -0.8 6.8 0 0.28 0.04 8 D8B030
+    repeat 4 0 0 2.2
+    box 3.1 1.5 -3.3 0.18 1.5 0.18 A88A62
+    box 2.7 3.1 0 0.7 0.1 3.7 8A7050
+    box 2.22 1.2 0 0.03 1.2 0.7 4A6A4A
+    box 2.22 1.1 2.6 0.03 0.9 0.5 8A3A2A
+    mirror
+    tube 4.4 0 5 4.4 2.6 5 0.08 4 5A4432
+
+shape RG_GHERALTA_PINNACLE
+    # The red sandstone of the Gheralta: sheer towers rising from a skirt of scree, high up a dark doorway cut
+    # into the rock with a ledge before it.
+    box 0 -1.5 0 14 1.5 22 765B3D
+    tbox 0 0 0 16 24 0 5 0 11 18 896E4B 
+    tbox -1 5 -5 8 8 -1 26 -5 6.5 6 975B37
+    tbox -1 26 -5 6.5 6 -1.5 34 -5 4 4.5 A1653D
+    tbox 0 5 6 7 5 0 22 6.5 5 4 905431
+    tbox 0 22 6.5 5 4 0 27 7 2.8 2.5 9E603C
+    tbox -2 5 14 6 4 -2 17 14 4 3 975B37
+    tbox 2 5 -15 6 4 2 14 -15 3.5 2.5 905431
+    tbox 6.2 5 -4 1.6 2 5.6 19 -4 1 1.4 9E603C
+    box 6.0 16.5 0.5 1.4 0.2 1.6 844D2E
+    box 6.55 17.4 0.5 0.3 0.75 0.45 241A12
+    person 7.1 16.7 -0.5 0 stand man full robe F0ECE0 hat scarf F0ECE0
+    blob 11 3 -12 3 2.4 3.4 845B3C 0.5
+    blob 12 3 9 2.5 2 2.8 906543 0.5
+    blob 13 1 0 1.8 1.4 2 845B3C 0.5
+
+shape RG_STONE_TERRACE
+    home place:TIGRAY | 0.012 8 70 | country free
+    # A terrace wall of piled stones holding a strip of soil with its crop.
+    box 0 0.35 0 0.35 0.35 5 8A7860
+    repeat 10 0 0 1
+    blob 0.05 0.72 -4.5 0.32 0.16 0.45 9A8870 0.5 plain
+    box -1.4 0.3 0 1.1 0.3 5 A8884E
+    box -1.4 0.72 0 1.0 0.12 4.9 C0A850
+
+shape RG_SALT_CAMELS
+    home place:TIGRAY | 0.006 3 14 | country
+    # A salt caravan on its way up to Mekele: camels in a line, grey slabs of salt roped to their flanks.
+    repeat 3 0 0 3.2
+    animal camel 0 0 -3.2 90 walk coat B89060
+    repeat 3 0 0 3.2
+    box -0.55 1.55 -3.4 0.09 0.35 0.45 C8C4BC
+    repeat 3 0 0 3.2
+    box 0.55 1.55 -3.4 0.09 0.35 0.45 C8C4BC
+    person 0.3 0 5 90 walk man top shirt E8E4D8 bottom shorts 6A5A44 carry stick
+
+# ---- Lake Tana ---------------------------------------------------------------------------------------------------
+
+shape RG_TANA_HOUSE
+    # A round house of mud and straw plaster under a deep thatch, a rail fence of eucalyptus poles beside it.
+    cyl 0 0 0 3.2 3.2 0.05 10 8A7A52
+    cyl 0 0 0 2.5 2.5 2.3 12 A
+    cyl 0 0 0 2.53 2.53 0.5 12 A:0.75
+    spire 0 2.05 0 3.3 2.7 14 B
+    cyl 0 4.6 0 0.12 0.12 0.5 6 7A4A30
+    box 2.5 1.0 0 0.03 1.0 0.5 3A6A9A
+    box 2.3 1.4 1.3 0.03 0.3 0.25 2A2018
+    repeat 8 0 0 0.45
+    tube 2.6 0 2.4 2.6 1.3 2.4 0.05 3 8A7A60
+    box 2.6 1.0 4 0.03 0.04 1.7 8A7A60
+
+shape RG_TANA_CHURCH
+    # A round monastery church of the lake: an open gallery on posts round a painted drum, a wide thatch in two
+    # tiers and a cross finial above it.
+    cyl 0 0 0 7.5 7.5 0.25 16 A89878
+    cyl 0 0.2 0 4.6 4.6 3.8 16 C8A878
+    ring 16 6.4
+    cyl 0 0 0 0.14 0.14 3.1 6 6A4A2E
+    cyl 0 3 0 7.4 5 1.5 18 A8904E
+    cyl 0 4.4 0 3.2 3.2 1.2 14 C8A878
+    spire 0 5.4 0 5 3.2 16 B89C56
+    tube 0 8.4 0 0 9.9 0 0.07 4 D8B030
+    hoop 0 9.7 0 0.45 0.05 10 D8B030
+    ring 4 0.45
+    blob 0 9.2 0 0.14 0.18 0.14 F2F2E8
+    box 4.62 1.4 0 0.04 1.4 0.75 8A3A2A
+    box 4.62 2.2 2.0 0.04 0.55 0.4 2A6A8A
+    box 4.5 2.2 -2.0 0.04 0.55 0.4 D8A030
+
+shape RG_TANA_ISLAND_CHURCH
+    # A wooded islet of the lake with the thatched church among its trees, a tankwa at its landing.
+    box 0 -1.5 0 10 1.5 14 4A5A34
+    cyl 0 0 0 11 9 0.8 14 5E7A3A
+    cyl 0 0.7 0 3.6 3.6 2.6 14 C8A878
+    ring 10 4.6
+    cyl 0 0.7 0 0.12 0.12 2.2 5 6A4A2E
+    cyl 0 2.9 0 5.4 3 1.6 16 A8904E
+    spire 0 4.3 0 3.4 2.6 14 B89C56
+    tube 0 6.8 0 0 8.2 0 0.07 4 D8B030
+    hoop 0 8.0 0 0.4 0.05 10 D8B030
+    tube -6 0.7 -6 -6.2 5 -6 0.3 5 5A4430
+    tube -5 0.7 7 -5 5.5 7.2 0.3 5 5A4430
+    tube 4 0.7 -9 4.2 4 -9 0.22 5 5A4430
+    tube 3 0.7 9 3 4.2 9 0.22 5 5A4430
+    blob -6 6 -6 3 2.6 3.4 3E6A30 0.3
+    blob -5 6.6 7 3.4 3 3 46703A 0.3
+    blob 4 4.8 -9 2.4 2 2.4 3E6A30 0.3
+    blob 3 5 9 2.6 2.2 2.6 527A36 0.3
+    blob -8 3 0 2.4 2.2 3 46703A 0.3
+    tube 11 0.3 -1.6 11 0.3 1.6 0.28 6 B8A060
+    tube 11 0.3 1.6 11 0.8 2.4 0.16 5 B8A060
+
+shape RG_TANKWA_SHORE
+    home place:LAKE_TANA | 0.006 2 30 | shore
+    # Tankwas stood up to dry and one laden with firewood at the water, its boatman with a long pole.
+    box 3 0.02 0 3 0.02 5 5A7A80 water
+    tube 0 0 -3.5 -0.8 2.8 -3.5 0.28 6 B8A060
+    tube 0 0 -2.3 -0.8 2.6 -2.3 0.26 6 A89050
+    repeat 3 0.28 0 0
+    tube 2.4 0.22 -0.8 2.4 0.22 2.2 0.2 5 B8A060
+    repeat 3 0.28 0 0
+    tube 2.4 0.22 2.2 2.4 0.75 3.1 0.12 4 B8A060
+    repeat 4 0 0 0.5
+    tube 2.2 0.55 -0.3 3.2 0.55 -0.3 0.12 4 6A4A2E
+    repeat 3 0 0 0.5
+    tube 2.2 0.75 -0.1 3.2 0.75 -0.1 0.11 4 7A5A38
+    person 2.7 0.3 1.8 180 stand man top shirt D8D0C0 bottom shorts 3A4A5A carry stick
+
+# ---- Sidama ------------------------------------------------------------------------------------------------------
+
+shape RG_SIDAMA_HOUSE
+    # A Sidama house: woven bamboo drawn up from the ground in one tall beehive, a porch hood over the door.
+    cyl 0 0 0 3.4 3.4 0.05 10 7A5A3A
+    cyl 0 0 0 2.7 2.9 1.6 14 A
+    cyl 0 1.6 0 2.9 2.4 1.5 14 A
+    dome 0 3.1 0 2.4 2.4 B
+    spire 0 5.3 0 0.5 0.8 8 B:0.7
+    halo 0 1.6 0 2.93 0.05 14 A:0.7
+    halo 0 3.1 0 2.43 0.06 14 B:0.75
+    tbox 2.9 0 0 0.45 0.9 2.9 2.1 0 0.4 0.55 A:0.9
+    box 3.35 0.8 0 0.03 0.8 0.4 2A1C12
+
+shape RG_ENSET_GARDEN
+    home place:SIDAMA | 0.02 6 60 | country free
+    # Enset, the false banana: thick stems and huge upright paddle leaves with red midribs.
+    repeat 2 0 0 3.2
+    cyl 0 0 -1.6 0.32 0.22 1.4 7 8A6A4A
+    repeat 2 0 0 3.2
+    tube 0 1.3 -1.6 0.9 3.8 -1.6 0.05 3 8A3A2A
+    repeat 2 0 0 3.2
+    quad 0 1.3 -1.6 0.4 2.6 -2.2 1.1 3.9 -1.6 0.4 2.6 -1.0 4E9A38
+    repeat 2 0 0 3.2
+    quad 0 1.3 -1.6 -0.6 2.8 -2.1 -1.1 3.6 -1.8 -0.3 2.4 -1.1 46902E
+    repeat 2 0 0 3.2
+    quad 0 1.3 -1.6 -0.2 2.6 -0.9 0.1 3.7 -0.4 0.6 2.5 -1.1 5AA63E
+    repeat 2 0 0 3.2
+    quad 0 1.3 -1.6 -0.2 2.6 -2.3 0.1 3.5 -2.9 0.6 2.4 -2.2 54A03A
+
+shape RG_SIDAMA_GARI
+    home place:SIDAMA
+    drives 7 pace 0.35
+    # A gari, the horse cart taxi of the Rift towns: two wheels, a bench under a hood, the driver with his switch.
+    vehicle
+    box 0 0.75 -0.9 0.7 0.06 0.8 8A6A48
+    box 0 1.05 -1.25 0.6 0.06 0.25 2A5AA8
+    repeat 2 0 0 1.3
+    tube -0.65 0.8 -1.65 -0.65 1.9 -1.65 0.025 3 3A3A3A
+    repeat 2 0 0 1.3
+    tube 0.65 0.8 -1.65 0.65 1.9 -1.65 0.025 3 3A3A3A
+    box 0 1.93 -1 0.75 0.04 0.75 2A6A4A
+    mirrorx
+    tube 0.35 0.75 -0.2 0.3 0.95 1.9 0.035 4 6A4A2E
+    animal horse 0 0 1.5 90 walk scale 0.82 coat 7A4A2A
+    tyre -0.85 0.5 -1 0.5 0.12
+    tyre 0.85 0.5 -1 0.5 0.12
+    person 0.25 0 -0.4 90 sit man top jacket 3A3A44 bottom trousers 2A2A30 seat 0.85
+    person -0.2 0 -1.25 90 sit woman full dress C83A5A hat scarf E8E4D8 seat 1.05
+
+shape RG_GREAT_SIDAMA_HOUSE
+    # The great house of an elder: the woven beehive drawn much larger, a bamboo fence before it.
+    box 0 -1.5 0 6 1.5 8 6A4A30
+    cyl 0 0 0 4.6 5 2.6 18 B89458
+    cyl 0 2.6 0 5 4.2 2.6 18 BC985C
+    dome 0 5.2 0 4.2 4 A88A4E
+    spire 0 9 0 0.8 1.4 8 7A6036
+    halo 0 2.6 0 5.05 0.08 18 7A5E36
+    halo 0 5.2 0 4.25 0.09 18 7A5E36
+    halo 0 7.4 0 3.4 0.07 16 7A5E36
+    tbox 5 0 0 0.8 1.6 5 3.4 0 0.7 1.0 A8884E
+    box 5.82 1.4 0 0.03 1.4 0.7 2A1C12
+    repeat 16 0 0 0.45
+    tube 8 0 -9 8 1.4 -9 0.06 4 A89A4A
+    repeat 16 0 0 0.45
+    tube 8 0 2.2 8 1.4 2.2 0.06 4 A89A4A
+    box 8 1.0 -5.6 0.03 0.04 3.5 8A7A38
+    box 8 1.0 5.6 0.03 0.04 3.5 8A7A38
+    person 6.8 0 1.6 0 stand man top shirt E8E4D8 bottom trousers 3A3A40 carry stick
+
+# ---- Nubia -------------------------------------------------------------------------------------------------------
+
+shape RG_NUBIAN_HOUSE
+    # A Nubian house: a long smooth wall round the yard, a tall painted gateway with stepped crest and ornaments,
+    # the flat-roofed rooms behind.
+    box 0 0.03 0 3.6 0.03 5.2 C8A870
+    box -1.6 1.6 0 1.8 1.6 4.8 A
+    box -1.6 3.25 0 1.85 0.06 4.85 A:0.85
+    box 2.6 1.25 -3.3 0.2 1.25 1.9 A
+    box 2.6 1.25 3.3 0.2 1.25 1.9 A
+    box 2.65 1.85 0 0.3 1.85 1.4 F0E8D4
+    box 2.65 3.85 0 0.3 0.15 1.1 F0E8D4
+    box 2.65 4.15 0 0.3 0.15 0.65 F0E8D4
+    repeat 3 0 0 0.85
+    spire 2.65 4.3 -0.85 0.14 0.4 4 B
+    box 2.97 1.2 0 0.02 1.2 0.6 B
+    box 2.98 2.65 0 0.02 0.12 1.15 B
+    box 2.98 3.05 0 0.02 0.1 1.15 C85A2A
+    hoop 3 3.5 0 0.26 0.06 8 B
+    mirror
+    box 2.98 1.5 1.0 0.02 1.3 0.1 C85A2A
+    mirror
+    blob 3 3.45 0.8 0.03 0.18 0.18 E0A030
+    box 2.82 2.3 3.3 0.015 0.04 1.7 B
+    box 2.82 2.3 -3.3 0.015 0.04 1.7 B
+    mirror
+    box 2.82 1.6 3.2 0.02 0.35 0.3 B
+
+shape RG_DEFFUFA
+    # The Western Deffufa at Kerma: a massive block of mud brick some 18 m high and 50 m long, eaten by wind,
+    # a stair cut into its side.
+    box 0 -1.5 0 13 1.5 25 846844
+    tbox 0 0 0 12.5 25 0 7 0 11 23 97764B
+    tbox -0.5 7 1 10 19 -0.8 13 1.5 8.5 16 9E7D50
+    tbox -0.8 13 3 8 12 -1 18 4 6.5 9 906F44
+    tbox 0 7 -20 6 2.5 0 9.5 -20.5 4 1.5 906F44
+    box 11.6 3 -6 0.6 3 2.4 5B442C
+    repeat 6 -0.5 1.1 0
+    box 12.2 0.8 2 0.8 0.2 1.6 A58457
+    repeat 5 0 0 7
+    box 11.9 4.5 -15 0.15 0.12 2.6 765B38
+    blob 12 1 14 2.5 1.6 4 9E7D50 0.6 plain
+    blob 11 1 -23 3 2 3 906F44 0.6 plain
+    blob -3 18 8 3 1 4 97764B 0.6 plain
+
+shape RG_PUMP_CANAL
+    home place:NUBIA | 0.006 8 45 | country free
+    # A diesel pump lifting the Nile into an earth channel between the plots, a farmer with his hoe.
+    box 0 0.06 0 0.6 0.05 6 4A7A80 water
+    mirrorx
+    box 0.85 0.2 0 0.25 0.2 6 9A7A50
+    box -2 0.5 -4 0.6 0.5 0.8 3A6A4A
+    cyl -2 1 -4 0.25 0.25 0.4 8 8A3A2A
+    tube -2 0.9 -4 -0.3 0.6 -4 0.12 6 4A4A4E
+    tube -2.3 1 -4.4 -2.3 2 -4.4 0.05 4 2A2A2E
+    person 1.6 0 1 -90 bend man full robe E8E4D8 hat turban F0ECE0
+
+shape RG_DATE_SACKS
+    home place:NUBIA | 0.006 2 10 | stand
+    # Dates for sale under a palm-leaf shade: open sacks heaped brown and amber, the seller in white.
+    repeat 2 0 0 2.4
+    tube -0.7 0 -1.2 -0.7 2.2 -1.2 0.05 4 6A4A2E
+    repeat 2 0 0 2.4
+    tube 0.9 0 -1.2 0.9 2.0 -1.2 0.05 4 6A4A2E
+    quad -0.8 2.25 -1.4 1 2.05 -1.4 1 2.05 1.4 -0.8 2.25 1.4 8A8A40
+    repeat 3 0 0 0.8
+    cyl 0.3 0 -0.8 0.32 0.36 0.55 8 C8B078
+    repeat 3 0 0 0.8
+    blob 0.3 0.58 -0.8 0.3 0.14 0.3 6A3414 0.6
+    person -0.5 0 1 0 sit man full robe F0ECE0 hat turban F0ECE0 seat 0.3
+
+# ---- Kassala -----------------------------------------------------------------------------------------------------
+
+shape RG_BEJA_TENT
+    # A tent of the Beja: woven palm mats bent over arched poles, low and rounded, open on one side.
+    box 0 0.03 0 3 0.03 4.2 B89868
+    blob 0 0.3 -1.8 2.1 1.7 1.9 A 0.08 plain
+    blob 0 0.3 1.8 2 1.55 1.8 A:0.9 0.08 plain
+    repeat 3 0 0 1.8
+    arch 2.1 0 -2.9 2.2 1.2 0.04 8 6A4A2E
+    box 1.98 0.6 0 0.05 0.6 0.55 2A1C12
+    cyl 2.5 0 2.8 0.22 0.3 0.45 7 8A4A2A
+    box 2.3 0.12 -3 0.4 0.12 0.5 7A5A3A
+
+shape RG_KASSALA_HOUSE
+    # A town-edge house of earth with a flat roof, a walled yard with a painted iron door, a shade of straw mats.
+    box 0 0.03 0 3.6 0.03 4.6 C0A070
+    box -1 1.5 0 2.2 1.5 4 A
+    box -1 3.08 0 2.28 0.08 4.08 B
+    box 2.8 0.95 -3 0.18 0.95 1.6 A:0.9
+    box 2.8 0.95 2.2 0.18 0.95 2.4 A:0.9
+    box 2.8 0.95 -0.8 0.08 0.95 0.6 2A8A8A
+    repeat 2 0 0 2.4
+    tube 2.4 0 1.4 2.4 2.2 1.4 0.05 4 6A4A2E
+    box 1.8 2.25 2.6 0.65 0.05 1.4 B89C5C
+    box 1.22 1.1 2.6 0.02 1.1 0.45 5A3A22
+    box 1.22 1.9 -1.8 0.02 0.35 0.35 2A2018
+
+shape RG_TAKA_PEAKS
+    # The Taka mountains above Kassala: bare rounded towers of granite standing straight up out of the plain.
+    box 0 -1.5 0 16 1.5 45 846E4F
+    cyl 0 0 -8 13 10 30 10 906F4F
+    dome 0 30 -8 10 14 977654
+    cyl -3 0 12 11 8.5 22 10 87684B
+    dome -3 22 12 8.5 11 906F4F
+    cyl 2 0 26 8 5.5 36 9 977654
+    dome 2 36 26 5.5 9 9E7D59
+    cyl 4 0 -28 9 7.5 14 9 87684B
+    dome 4 14 -28 7.5 8 906F4F
+    cyl -4 0 -38 6 4 20 8 906F4F
+    dome -4 20 -38 4 6 977654
+    cyl 3 0 39 6 5 8 8 7F634D
+    dome 3 8 39 5 5 87684B
+    blob 12 1 2 4 3 5 765E44 0.5
+    blob 11 1 -20 3 2.4 3.5 7F634D 0.5
+    blob 12 1 18 3.5 2.6 4 765E44 0.5
+
+shape RG_JEBENA_STALL
+    home place:KASSALA | 0.006 2 9 | stand
+    # Coffee by the road: a low table with the round clay pots and little cups, stools, a woman pouring.
+    repeat 2 0 0 2
+    tube -0.8 0 -1 -0.8 2 -1 0.04 4 6A4A2E
+    box -0.3 2.05 0 0.8 0.04 1.3 B89C5C
+    box 0.2 0.4 -0.3 0.35 0.04 0.55 6A4A2E
+    repeat 3 0 0 0.3
+    blob 0.2 0.57 -0.6 0.11 0.13 0.11 4A2A1A
+    cyl 0.5 0 0.6 0.18 0.2 0.25 7 3A3A3E
+    blob 0.5 0.27 0.6 0.14 0.06 0.14 E8601A glow
+    cyl 1.1 0 -0.8 0.2 0.2 0.3 7 2A6A8A
+    cyl 1.1 0 0.1 0.2 0.2 0.3 7 A83A2A
+    person -0.45 0 0.3 0 sit woman full sari D8402A hat scarf D8402A seat 0.3
+
+shape RG_FRUIT_CART
+    home place:KASSALA | 0.006 1.5 8 | stand
+    # A handcart of fruit from the gardens on the Gash: grapefruit, guavas and hands of bananas.
+    box 0 0.75 0 0.55 0.07 1.3 2A6A9A
+    wheel -0.65 0.35 0 0.35 2A2A2A
+    wheel 0.65 0.35 0 0.35 2A2A2A
+    mirrorx
+    tube 0.3 0.75 -1.3 0.3 0.95 -2 0.03 4 6A4A2E
+    repeat 3 0 0 0.35
+    blob 0.15 0.95 -0.9 0.3 0.15 0.18 E8D040 0.6
+    repeat 3 0 0 0.35
+    blob -0.05 0.95 0.2 0.3 0.14 0.18 9AB83A 0.6 plain
+    blob 0 0.92 0.9 0.4 0.12 0.28 E8C020 0.7
+    person -0.9 0 0.6 0 stand man full robe F0ECE0 vest 1E1E22 hat turban F0ECE0
+
+# ---- The Gezira --------------------------------------------------------------------------------------------------
+
+shape RG_GEZIRA_HOUSE
+    # A house of the plain: a wall of brown clay round a yard, two flat-roofed rooms, a green iron door.
+    box 0 0.03 0 3.6 0.03 4.8 A88E62
+    box -1.4 1.4 -1.8 1.8 1.4 2.4 A
+    box -1.4 2.86 -1.8 1.86 0.07 2.46 B
+    box -1.8 1.25 2.4 1.4 1.25 1.8 A:0.93
+    box -1.8 2.56 2.4 1.46 0.07 1.86 B
+    box 2.8 0.9 -2.7 0.16 0.9 1.9 A:0.88
+    box 2.8 0.9 2.6 0.16 0.9 2 A:0.88
+    box -3.3 0.9 0 0.15 0.9 4.6 A:0.85
+    box 2.8 1 -0.1 0.07 1 0.65 2A7A5A
+    box 2.8 2.15 -0.1 0.2 0.12 0.85 B
+    box 0.42 0.95 -1.8 0.02 0.95 0.4 3A2A1C
+    box 0.42 1.7 -3.3 0.02 0.3 0.3 2A2018
+
+shape RG_GEZIRA_CANAL
+    home place:GEZIRA | 0.012 7 60 | country free
+    # A reach of the irrigation canals: brown water between two high earth banks, a footpath on top.
+    box 0 0.25 0 1.6 0.02 5 7A7A52 water
+    mirrorx
+    tbox 2.4 0 0 0.85 5 2.4 0.6 0 0.35 5 9A8060
+    repeat 4 0 0 2.6
+    blob 1.55 0.35 -3.9 0.2 0.35 0.5 5A8A34 0.6
+
+shape RG_GEZIRA_REGULATOR
+    # A canal head regulator: a brick bridge with piers and iron gates on screw spindles, water on both sides.
+    box 0 -1.5 0 8 1.5 8 6A5A40
+    box 0 0.15 -5 6 0.04 3 7A7A52 water
+    box 0 0.15 5 6 0.04 3 6A6A48 water
+    repeat 5 2.6 0 0
+    box -5.2 1.4 0 0.35 1.4 1.3 A8603E
+    box 0 3 0 5.7 0.2 1.4 C8B89A
+    repeat 4 2.6 0 0
+    box -3.9 1.1 -0.6 0.95 1.1 0.07 3A5A4A
+    repeat 4 2.6 0 0
+    tube -3.9 2.2 -0.6 -3.9 4.4 -0.6 0.05 4 2A2A2E
+    repeat 4 2.6 0 0
+    hoop -3.9 4.4 -0.6 0.3 0.04 8 2A2A2E
+    railing -5.6 3.2 1.35 1 0 11.2 0.9 D8D4C8
+    mirrorx
+    box 6.6 0.9 0 1 0.9 2.2 9A8060
+    box -7 2 -6.5 1.4 2 1.6 C89868
+    box -7 4.1 -6.5 1.55 0.1 1.75 8A6A48
+    person 1 3.2 0.3 0 stand man full robe F0ECE0 hat turban F0ECE0
+
+shape RG_COTTON_SACKS
+    home place:GEZIRA | 0.006 4 25 | country free
+    # The picked cotton: fat sacks and a white heap on a cloth, a woman bringing more on her head.
+    box 0 0.03 0 1.8 0.02 2.4 8A7A5A
+    blob -0.4 0.35 -0.9 1 0.6 1 F4F2EA 0.4 plain
+    repeat 3 0 0 0.8
+    cyl 0.8 0 0 0.38 0.3 1.1 7 C8B890
+    repeat 3 0 0 0.8
+    blob 0.8 1.15 0 0.3 0.18 0.3 F4F2EA 0.5 plain
+    person 1.8 0 -1.4 0 walk woman full sari 2A8AC8 hat scarf 2A8AC8 carry bundle

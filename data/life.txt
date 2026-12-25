@@ -175,3 +175,18 @@ washing | place:PANGALANES | water | any | 0.14 | fresh
 anglers | place:PANGALANES, place:NOSY_BE | water | any | 0.10
 boat_launch | place:NOSY_BE, place:VANILLA_COAST | water | any | 0.06
 riders | place:MULANJE, place:WEST_NILE | field | any | 0.5 | option=bicycle
+# --- Regions E
+anglers | place:NIGER_DELTA, LAKE_TANA, NUBIA | water | any | 0.08
+boat_launch | place:NIGER_DELTA, LAKE_TANA | water | any | 0.06
+paddy | place:LAKE_TANA | field | summer,autumn | 0.08
+cotton_picking | place:GEZIRA | field | any | 0.08
+shepherd | place:TIGRAY, OMO_VALLEY, KASSALA | field | any | 0.06 | animal=goat
+
+# --- Regions F
+anglers | place:INNER_NIGER_DELTA, NIGER_RIVER, BANC_D_ARGUIN | water | any | 0.08
+boat_launch | place:INNER_NIGER_DELTA, NIGER_RIVER, BANC_D_ARGUIN | water | any | 0.06
+washing | place:INNER_NIGER_DELTA, NIGER_RIVER | water | any | 0.05
+paddy | place:INNER_NIGER_DELTA, NIGER_RIVER | field | summer,autumn | 0.07
+cotton_picking | place:SIKASSO, MAYO_KEBBI | field | any | 0.07
+cane_cutting | place:BANFORA | field | any | 0.09
+shepherd | place:DOGON, AIR_MOUNTAINS, GUERA | field | any | 0.05 | animal=goat

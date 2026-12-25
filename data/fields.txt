@@ -301,3 +301,26 @@ place:KARAMOJA                     | open      | 40-90   | 50-120  | 0.12 | none
 place:BUGANDA                      | patchwork | 20-40   | 25-50   | 0.35 | trees
 place:WEST_NILE                    | patchwork | 30-60   | 40-80   | 0.55 | none
 place:MULANJE                      | open      | 80-160  | 100-220 | 0.80 | track
+# --- Regions E
+place:HAUSALAND                   | patchwork | 40-100  | 50-120  | 0.65 | none
+place:JOS_PLATEAU                 | patchwork | 14-35   | 20-45   | 0.55 | hedge
+place:NIGER_DELTA                 | patchwork | 12-30   | 14-30   | 0.20 | none
+place:OMO_VALLEY                  | patchwork | 20-60   | 25-60   | 0.20 | none
+place:TIGRAY                      | terraces  | 30-80   | 40-100  | 0.55 | wall
+place:LAKE_TANA                   | paddies   | 25-60   | 25-60   | 0.55 | bund
+place:SIDAMA                      | patchwork | 10-26   | 14-30   | 0.35 | fence
+place:NUBIA                       | oasis     | 20-50   | 20-50   | 0.35 | ditch
+place:KASSALA                     | oasis     | 30-70   | 30-70   | 0.35 | bund
+place:GEZIRA                      | giant     | 200-350 | 250-400 | 0.95 | ditch
+
+# --- Regions F
+place:DOGON                       | patchwork | 10-30   | 14-35   | 0.40 | wall
+place:INNER_NIGER_DELTA           | paddies   | 60-150  | 60-150  | 0.60 | bund
+place:SIKASSO                     | patchwork | 25-70   | 30-80   | 0.55 | trees
+place:MOSSI_PLATEAU               | patchwork | 25-60   | 30-70   | 0.50 | none
+place:BANFORA                     | giant     | 120-250 | 140-300 | 0.75 | track
+place:AIR_MOUNTAINS               | oasis     | 20-40   | 20-40   | 0.12 | fence
+place:NIGER_RIVER                 | paddies   | 20-45   | 20-45   | 0.50 | bund
+place:GUERA                       | patchwork | 30-70   | 40-80   | 0.40 | none
+place:MAYO_KEBBI                  | patchwork | 25-60   | 30-70   | 0.65 | bund
+wild | place:BANC_D_ARGUIN

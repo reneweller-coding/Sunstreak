@@ -737,3 +737,58 @@ millet | place:WEST_NILE | 7-10 | millet | 0.6
 simsim | place:WEST_NILE | 9-11 | flax | 0.4
 tea | place:MULANJE | all | tea | 1.0
 pineapples | place:MULANJE | all | pineapples | 0.2
+# --- Regions E
+groundnuts | place:HAUSALAND | 7-10 | peanuts | 0.30
+cowpeas | place:HAUSALAND | 8-10 | peas | 0.12
+irish potatoes | place:JOS_PLATEAU | all | potatoes | 0.45
+vegetables | place:JOS_PLATEAU | all | cabbages | 0.20
+maize | place:JOS_PLATEAU | 6-9 | maize | 0.25
+cassava | place:NIGER_DELTA | all | cassava | 0.45
+sorghum | place:OMO_VALLEY | 6-10 | sorghum | 0.45
+maize | place:OMO_VALLEY | 6-8 | maize | 0.20
+wheat | place:TIGRAY | 7-9 | wheat_green | 0.25
+ripe wheat | place:TIGRAY | 10-11 | wheat | 0.30
+barley | place:TIGRAY | 10-11 | barley | 0.30
+flooded rice | place:LAKE_TANA | 6-7 | rice_flooded | 0.50
+rice | place:LAKE_TANA | 8-9 | rice | 0.50
+ripe rice | place:LAKE_TANA | 10-11 | rice_gold | 0.50
+rice stubble | place:LAKE_TANA | 12-5 | rice_stubble | 0.50
+coffee | place:SIDAMA | all | coffee_bushes | 0.35
+enset | place:SIDAMA | all | bananas | 0.30
+maize | place:SIDAMA | 5-9 | maize | 0.20
+winter wheat | place:NUBIA | 12-2 | wheat_green | 0.40
+ripe wheat | place:NUBIA | 3-4 | wheat | 0.40
+fodder | place:NUBIA | all | alfalfa | 0.20
+young sorghum | place:GEZIRA | 7-8 | maize_young | 0.35
+sorghum | place:GEZIRA | 9-10 | sorghum | 0.35
+cotton | place:GEZIRA | 10-11 | cotton | 0.45
+groundnuts | place:GEZIRA | 7-10 | peanuts | 0.20
+winter wheat | place:GEZIRA | 12-2 | wheat_green | 0.40
+ripe wheat | place:GEZIRA | 3-4 | wheat | 0.40
+
+# --- Regions F
+onions | place:DOGON | 12-4 | onions | 0.70
+young millet | place:DOGON | 7-8 | maize_young | 0.50
+millet | place:DOGON | 9-10 | millet | 0.50
+flooded rice | place:INNER_NIGER_DELTA | 7-9 | rice_flooded | 0.60
+rice | place:INNER_NIGER_DELTA | 10 | rice | 0.60
+ripe rice | place:INNER_NIGER_DELTA | 11-12 | rice_gold | 0.60
+rice stubble | place:INNER_NIGER_DELTA | 1-6 | rice_stubble | 0.60
+maize | place:SIKASSO | 6-9 | maize | 0.35
+cotton | place:SIKASSO | 10-12 | cotton | 0.40
+young millet | place:MOSSI_PLATEAU | 7-8 | maize_young | 0.70
+millet | place:MOSSI_PLATEAU | 9-10 | millet | 0.50
+sorghum | place:MOSSI_PLATEAU | 9-11 | sorghum | 0.40
+sugar cane | place:BANFORA | all | sugar_cane | 0.75
+onions | place:AIR_MOUNTAINS | 10-4 | onions | 0.50
+wheat | place:AIR_MOUNTAINS | 12-2 | wheat_green | 0.30
+flooded rice | place:NIGER_RIVER | 7-9 | rice_flooded | 0.60
+ripe rice | place:NIGER_RIVER | 10-11 | rice_gold | 0.60
+rice | place:NIGER_RIVER | 12-2 | rice | 0.60
+rice stubble | place:NIGER_RIVER | 3-6 | rice_stubble | 0.60
+groundnuts | place:GUERA | 7-10 | peanuts | 0.40
+young sorghum | place:GUERA | 7-8 | maize_young | 0.30
+sorghum | place:GUERA | 9-10 | sorghum | 0.30
+rice | place:MAYO_KEBBI | 7-9 | rice | 0.45
+ripe rice | place:MAYO_KEBBI | 10-11 | rice_gold | 0.45
+cotton | place:MAYO_KEBBI | 10-12 | cotton | 0.35
