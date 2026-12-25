@@ -1253,3 +1253,13 @@ lamp | place:SHENYANG, place:ANSHAN, place:ZHENGZHOU | PLAIN
 lamp | place:FUSHUN, place:JINZHOU | LAMP_SOLAR | reach=1.35
 wires | place:FUSHUN, place:JINZHOU, place:ANYANG | loose
 wires | place:ANSHAN | tangle
+
+# --- Fill M08
+tree | place:MORELIA | JACARANDA PLANE*2
+tree | place:CULIACAN | PALM*2 JACARANDA FLAMETREE
+tree | place:SAN_PEDRO_SULA | MANGO*2 PALM FLAMETREE
+tree | place:BARRANQUILLA | PALM FLAMETREE MANGO
+tree | place:BUCARAMANGA | RAIN_TREE PALM FLAMETREE
+tree | place:CUCUTA | RAIN_TREE*3 NEEM*2
+tree | place:MARACAIBO | PALM*3 NEEM
+tree | place:VALENCIA_VENEZUELA | ORANGE*2 RAIN_TREE PALM

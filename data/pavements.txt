@@ -521,3 +521,7 @@ BRICK    | place:ANYANG | 9A9086 6E665E | size=0.35
 # The lanes of the old tea house quarter and the storehouse quarter are paved with stone.
 SETTS    | place:KANAZAWA   | 9C9890 6A665E | size=0.5
 SLABS    | place:KURASHIKI  | A8A49A 7C786E | size=0.7
+
+# --- Fill M08
+SLABS    | place:MORELIA | C29C8E 9A766A | size=0.8
+TILES    | place:CUCUTA | B89478 94705A | size=0.4

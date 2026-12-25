@@ -327,3 +327,8 @@ place:JINZHOU | riverside | rail=parapet tree=linden
 place:LUOYANG | riverside | rail=balustrade tree=cherry
 place:NANYANG | riverside | rail=balustrade tree=maple
 place:KAIFENG | promenade | rail=balustrade tree=maple
+
+# --- Fill M08
+place:CULIACAN | riverside | rail=iron tree=palm
+place:BARRANQUILLA | riverside | rail=painted paint=F0F0EC tree=palm width=8 boats=FL_BAQ_PUSHBOAT,PANGA_BOAT
+place:MARACAIBO | promenade | rail=painted paint=2878C0 tree=palm boats=PANGA_BOAT
