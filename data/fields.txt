@@ -505,3 +505,8 @@ place:NEGROS                       | open      | 100-250 | 150-350 | 0.92 | trac
 place:BATANES                      | hedged    | 30-60   | 30-70   | 0.30 | hedge
 place:SIARGAO                      | paddies   | 30-60   | 40-80   | 0.10 | trees
 place:SEPIK                        | patchwork | 25-50   | 30-60   | 0.15 | trees
+
+# --- Fill R02
+place:TURKISTAN | patchwork | 60-140 | 80-180 | 0.60 | ditch
+place:ZHETYSU | open | 100-200 | 100-220 | 0.45 | trees
+wild | place:ARAL_COAST, place:BALKHASH, place:ATYRAU_DELTA, place:USTYURT, place:ORKHON, place:BURABAY

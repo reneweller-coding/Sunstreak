@@ -1182,3 +1182,15 @@ yams | place:SEPIK | all | yams | 0.4
 cassava | country:CONGO, SOUTH SUDAN | all | cassava | 0.25
 maize | country:CONGO, SOUTH SUDAN | 4-6,10-12 | maize | 0.25
 groundnuts | country:CONGO, SOUTH SUDAN | 3-6,9-11 | peanuts | 0.15
+
+# --- Fill R02
+cotton | place:TURKISTAN | 7-10 | cotton | 0.55
+melons | place:TURKISTAN | 6-9 | melons | 0.35
+vines | place:TURKISTAN | 5-9 | vines | 0.12
+apple blossom | place:ZHETYSU | 4-5 | apple_blossom | 0.45
+apple orchards | place:ZHETYSU | 6-7 | orchard_green | 0.40
+apples | place:ZHETYSU | 8-10 | apples | 0.45
+sugar beet | place:ZHETYSU | 6-10 | sugar_beet | 0.20
+wheat | place:KOSTANAY | 7-8 | wheat | 0.55
+flax in flower | place:KOSTANAY | 7 | flax | 0.12
+sunflowers | place:KOSTANAY | 8 | sunflowers | 0.08

@@ -2,108 +2,269 @@
 
 place ARAL_COAST | ARAL COAST | KAZAKHSTAN | HAZE | KYZYLORDA
     local АРАЛ
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
+    sea 0 1 -3
+    fresh
+    water 4C8C8C
+    land C2BAA2 B6AE96 CCC6B0
+    verge A89C80
+    hills 4 1 1
     drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    bends 0.3 0.3 0.15
+    fields 0
+    p SHRUB 0.07 2 80 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 90
+    p REEDS 0.03 6 50
+    p HOUSE 0.012 12 80
+    c E4E0D4 8A8478
+    p CAMEL 0.008 15 120
+    landmark FL_ARAL_CRANE 45 90
+    landmark FL_ARAL_LANDING 14 30
+    once 3
+    landmark STRANDED_SHIPS 30 90
+    once 3
+    landmark STEPPE_MAUSOLEUM 60 160
+    once 2
+    scatter FL_SALT_CRUST 0.04 8 60 0.8 1.4
+    scatter FL_NET_RACK 0.012 8 25 1 1
+    scatter FL_CAMEL_YARD 0.008 11 40 1 1
+    scatter FL_ARAL_LANDING 0.004 10 25 1 1
 
 place TURKISTAN | TURKISTAN | KAZAKHSTAN | GOLDEN | TURKISTAN
     local ТҮРКІСТАН
-    land C0A06A B49460 CAAE78
-    hills 14 4 3
-    drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.2
-    fields 0.3
-    p PALM 0.14 4 90
-    p SHRUB 0.08 2 60 0.4 0.8
+    land B0945C A48850 BCA26A
+    verge A8905E
+    hills 8 2 2
+    ranges 8A7262 B8A08C 5
+    drive 2 0.2 0.96 5
+    bends 0.3 0.25 0.1
+    fields 0.55
+    p POPLAR 0.07 9 70
+    p BROADLEAF 0.03 10 90
+    c 5A8034
+    p SHRUB 0.05 2 60 0.4 0.8
     c 8A8A58
+    p HOUSE 0.014 12 80
+    c E8DCC0 9A4A3A
+    landmark FL_YASAWI 70 140
+    landmark FL_ARYSTAN_BAB 25 70
+    once 2
+    landmark FL_SAURAN 35 100
+    once 2
+    scatter FL_TOPCHAN 0.012 9 24 1 1
+    scatter FL_MELON_CART 0.012 8 18 1 1
+    scatter FL_COTTON_TRAILER 0.007 8 25 1 1
+    scatter FL_SLUICE 0.012 8 30 1 1
 
 place ZHETYSU | ZHETYSU SEVEN RIVERS | KAZAKHSTAN | MORNING | ZHETYSU
     local ЖЕТІСУ
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land 8AA24A 7E9642 98AE56
+    verge 7E8A48
+    hills 24 9 6
+    ranges 5A6E80 F0F4F8 22
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    bends 0.45 0.4 0.4
+    fields 0.4
+    p GRASS_TUFT 0.2 1 60
+    p POPLAR 0.04 10 90
+    p BROADLEAF 0.07 9 110
+    c 4E8434
+    p SPRUCE 0.02 60 220
+    p HOUSE 0.012 12 80
+    c EEEAE0 2E7A5A
+    p SHEEP 0.008 18 120
+    landmark FL_ZHARKENT_MOSQUE 30 70
+    landmark FL_SIEVERS_APPLE 10 30
+    once 5
+    landmark FL_APIARY_WAGON 14 40
+    once 4
+    scatter FL_APPLE_TABLE 0.01 7 11 1 1
+    scatter FL_BLUE_GATE_FENCE 0.014 9 16 1 1
+    scatter FL_SIEVERS_APPLE 0.006 12 40 0.6 0.8
+    scatter FL_APIARY_WAGON 0.005 10 30 1 1
 
 place BURABAY | BURABAY | KAZAKHSTAN | MORNING | AKMOLA
     local БУРАБАЙ
-    land 5E9A42 6AA44C 548A3A
-    hills 18 6 4
+    sea 1 0 -2
+    fresh
+    water 2A6A8C
+    land 4E7A36 446E30 5A8840
+    verge 5A6A3A
+    hills 22 8 5
+    peak massif -18 16 6 5A6A5C 8A948A 1
     drive 2 0.25 0.95 5
-    bends 0.45 0.4 0.35
-    fields 0.55
-    p BROADLEAF 0.14 6 150
-    c 4E8440
+    bends 0.5 0.45 0.4
+    fields 0.08
+    p PINE 0.3 7 140 0.9 1.4
+    p BIRCH 0.12 6 90
+    p BOULDER 0.02 10 80 0.8 1.6
+    c 7A7068
+    p HOUSE 0.009 12 60
+    c 6A4A32 3A6A4A
+    landmark FL_OKZHETPES 70 130
+    once 2
+    landmark FL_ZHUMBAKTAS 30 60
+    landmark FL_GRANITE_STACK 10 50 2.4
+    once 4
+    landmark FL_BENT_BIRCH 7 18
+    once 5
+    landmark FL_LAKE_CATAMARAN 12 30
+    once 3
+    scatter FL_GRANITE_STACK 0.016 8 50 0.7 1.6
+    scatter FL_BENT_BIRCH 0.012 8 24 1 1.2
+    scatter FL_BERRY_TABLE 0.008 7 10 1 1
 
 place BALKHASH | LAKE BALKHASH | KAZAKHSTAN | NOON | KARAGANDA
     local БАЛҚАШ
     sea 1 0 -2
-    land C8A874 BC9C68 D2B684
-    hills 8 2 2
+    fresh
+    water 2AA8AC
+    land B89474 AC886A C4A082
+    verge A08468
+    hills 5 2 1
+    peak dome 20 9 4 9A7468 A8847A 1
     drive 2 0.2 0.95 5
     bends 0.3 0.3 0.15
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
+    fields 0
+    p SHRUB 0.07 2 80 0.4 0.8
     c 8A8A58
-    p ROCK 0.08 3 90
+    p REEDS 0.08 5 40
+    p HOUSE 0.01 12 70
+    c D8D4C8 6A7078
+    landmark FL_BEKTAU_ROCKS 40 100
+    once 2
+    landmark FL_BALKHASH_WORKS 150 220
+    landmark FL_BALKHASH_BOATS 9 22
+    once 4
+    landmark FL_FISH_KZ_STALL 7 10
+    once 3
+    scatter FL_PINK_BOULDERS 0.025 8 60 0.7 1.6
+    scatter FL_FISH_KZ_STALL 0.008 7 10 1 1
+    scatter FL_BALKHASH_BOATS 0.008 9 30 1 1
+    scatter FL_NET_RACK 0.008 9 30 1 1
 
 place ATYRAU_DELTA | ATYRAU DELTA | KAZAKHSTAN | HAZE | ATYRAU
     local АТЫРАУ
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
-    drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    sea 0 1 -3
+    fresh
+    water 627E68
+    land 828A5A 767E50 909868
+    verge 6E7848
+    hills 0 0 0
+    drive 2 0.2 0.96 5
+    bends 0.4 0.35 0
+    fields 0
+    p REEDS 0.3 4 80
+    p BROADLEAF 0.03 9 100
+    c 7A9248
+    p SHRUB 0.03 3 60
+    c 8A9068
+    p HOUSE 0.012 12 70
+    c 4A7A8A 9A9EA0
+    landmark FL_SARAISHYK 40 90
+    landmark FL_PELICANS 11 30
+    once 5
+    landmark RG_PUMPJACK_PAIR 25 80
+    once 3
+    scatter FL_REED_WALL 0.05 8 50 0.8 1.3
+    scatter FL_REED_BOAT 0.012 9 30 1 1
+    scatter FL_FYKE_NETS 0.01 8 20 1 1
+    scatter FL_PELICANS 0.006 12 40 1 1
 
 place USTYURT | USTYURT PLATEAU | KAZAKHSTAN | DESERT | MANGYSTAU
     local ҮСТІРТ
-    land C8A874 BC9C68 D2B684
-    hills 12 3 3
-    drive 2 0.2 0.95 5
-    bends 0.3 0.3 0.25
-    fields 0.05
-    p SHRUB 0.1 2 80 0.4 0.8
-    c 8A8A58
-    p ROCK 0.08 3 90
+    land C4B498 B8A88C D0C2A8
+    verge B09E80
+    hills 3 1 1
+    peak table -16 26 4 C8BEA8 C8BEA8 1
+    drive 2 0.2 0.96 5
+    bends 0.25 0.2 0.1
+    fields 0
+    p SHRUB 0.045 2 90 0.3 0.6
+    c 8C8A68
+    p ROCK 0.02 4 90
+    c C4BAA4
+    p HOUSE 0.004 14 80
+    c C8B48C 9A8A6A
+    p CAMEL 0.004 18 150
+    landmark FL_CHINK_CLIFF 70 150
+    once 4
+    landmark FL_BEKET_MOSQUE 25 60
+    landmark FL_KULPYTAS 12 40
+    once 3
+    landmark SAIGA_ANTELOPES 25 90
+    once 3
+    scatter FL_TAKYR 0.03 8 50 0.9 1.5
+    scatter FL_CHALK_KNOB 0.02 9 70 0.8 1.8
+    scatter FL_STEPPE_WELL 0.005 9 30 1 1
+    scatter FL_KULPYTAS 0.004 10 40 1 1
 
 place KOSTANAY | KOSTANAY WHEAT | KAZAKHSTAN | GOLDEN | KOSTANAY
     local ҚОСТАНАЙ
-    land 82A44E 769844 94AC58
-    hills 2 0 0
-    drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    land AC9C48 A0903E BAAA56
+    verge 8A8E46
+    hills 0 0 0
+    drive 2 0.25 0.97 5
+    bends 0.2 0.15 0
+    fields 0.85
+    p BIRCH 0.012 14 130
+    p HOUSE 0.011 12 60
+    c EAE6DA 6A7278
+    landmark FL_ELEVATOR_KZ 70 150
+    once 2
+    landmark FL_WHEAT_YARD 16 40
+    once 3
+    landmark FL_ROZHNOVSKY_TOWER 18 50
+    once 3
+    scatter FL_BIRCH_KOLOK 0.02 14 90 0.9 1.5
+    scatter FL_SEEDER_ROW 0.006 9 25 1 1
+    scatter FL_GEESE 0.008 8 16 1 1
+    scatter RG_BALE_STACK 0.006 10 40 1 1
 
 place ORKHON | ORKHON VALLEY | MONGOLIA | MORNING | OVORKHANGAI
     local ОРХОН
-    land A6A266 9A965C B2AC74
-    hills 20 6 5
-    ranges 7A7A80 E4E8EE 14
+    land 6E9440 628838 7CA24C
+    verge 6A8440
+    hills 22 8 5
+    ranges 5A6E4C 8A9A70 10
     drive 2 0.2 0.95 5
-    bends 0.35 0.3 0.3
-    fields 0.1
-    p GRASS_TUFT 0.3 1 60
-    p ROCK 0.03 4 80
+    bends 0.45 0.4 0.35
+    fields 0
+    p GRASS_TUFT 0.3 1 70
+    c 7A9E48
+    p SHEEP 0.014 16 130
+    p HORSE 0.012 14 130
+    p YAK 0.006 20 140
+    landmark FL_ERDENE_ZUU 70 110
+    landmark FL_STONE_TURTLE 9 18
+    once 3
+    landmark FL_ORKHON_FALL 30 60
+    landmark FL_FOAL_LINE 10 26
+    once 4
+    scatter FL_ORKHON_GER 0.016 13 55 1 1
+    scatter FL_FOAL_LINE 0.006 10 40 1 1
+    scatter FL_AIRAG_STALL 0.007 7 10 1 1
+    scatter FL_BASALT_EDGE 0.014 9 60 0.8 1.6
 
 place HWANGHAE | HWANGHAE RICE PLAIN | NORTH KOREA | MORNING | HWANGHAE
     local 황해
-    land 82A44E 769844 94AC58
-    hills 2 0 0
+    land 6E9C46 62903E 7CAA52
+    verge 5E8A3C
+    hills 1 0 0
+    peak ridge 17 22 6 4E6E5C 4E6E5C 1
     drive 2 0.25 0.96 5
-    bends 0.25 0.2 0.05
-    fields 0.8
-    p BROADLEAF 0.05 8 150
-    c 4E8440
+    bends 0.25 0.2 0
+    fields 0.85
+    p POPLAR 0.035 7 30
+    p BROADLEAF 0.015 20 120
+    c 4A7C38
+    p HOUSE 0.016 14 70
+    c ECE8DC 4A525A
+    landmark FL_ANAK_TOMB 30 70
+    landmark FL_WOLJONG 35 80
+    once 2
+    landmark FL_PUMP_STATION 14 40
+    once 3
+    scatter FL_OX_CART 0.007 7 10 1 1
+    scatter FL_SHEAF_STACKS 0.014 8 24 1 1
+    scatter FL_PADDY_DUCKS 0.009 8 24 1 1
+    scatter FL_CORN_CRIB 0.008 9 25 1 1

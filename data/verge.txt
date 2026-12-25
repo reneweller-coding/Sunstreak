@@ -254,3 +254,11 @@ cogon grass | place:BATANES | all | grass_green | 0.5
 wind-blown marram | place:BATANES, place:SIARGAO | all | marram | 0.15
 hibiscus by the road | place:SIARGAO, place:KEDAH | all | flowers_red | 0.12
 river grass | place:SEPIK | all | reeds | 0.25
+
+# --- Fill R02
+salt bush | place:ARAL_COAST | all | scrub | 0.15
+meadow flowers | place:ZHETYSU | 5-7 | flowers_red | 0.25
+forest fern | place:BURABAY | 6-9 | fern | 0.25
+feather grass | place:KOSTANAY | 6-9 | pampas | 0.08
+valley flowers | place:ORKHON | 6-8 | flowers_blue | 0.20
+edelweiss meadow | place:ORKHON | 6-8 | flowers_white | 0.20
