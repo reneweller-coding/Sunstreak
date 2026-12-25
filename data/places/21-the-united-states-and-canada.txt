@@ -265,6 +265,14 @@ place WEST_TEXAS | WEST TEXAS | USA | GOLDEN | TEXAS
     p WATER_TOWER 0.002 40 150
     c D8D8D8
     p ADOBE 0.01 8 60
+    # --- Own L13
+    landmark OW_TX_OBSERVATORY 120 220
+    once 2
+    landmark OW_TX_COURTHOUSE 50 100
+    once 2
+    scatter OW_TX_TANK_BATTERY 0.003 25 70 1 1
+    scatter OW_TX_JAVELINA 0.006 3 14 1 1
+    scatter OW_TX_YUCCA 0.016 3 30 1 1
 
 place FLORIDA_KEYS | FLORIDA KEYS | USA | TROPICAL | FLORIDA
     sea 1 1 -2
@@ -367,6 +375,13 @@ place MAINE_COAST | MAINE COAST | USA | MORNING | MAINE
     floating
     scatter CLAPBOARD_HOUSE 0.03 8 80
     c F2F2EE 3A3A40
+    # --- Own L13
+    landmark OW_MAINE_HEADLIGHT 60 130
+    once 3
+    landmark OW_MAINE_LOBSTER_POUND 8 18
+    once 2
+    scatter OW_MAINE_TRAP_STACK 0.012 3 12 1 1
+    scatter OW_MAINE_BUOY_SHED 0.006 9 28 1 1
 
 place NEWFOUNDLAND | NEWFOUNDLAND | CANADA | OVERCAST | NEWFOUNDLAND AND LABRADOR
     island NEWFOUNDLAND
@@ -644,6 +659,15 @@ place SEDONA | SEDONA | USA | GOLDEN | ARIZONA
     p AGAVE 0.05 3 40
     p ADOBE 0.01 10 60
     c C8806A 8A5A44
+    # --- Own L13
+    landmark OW_SED_CHAPEL 60 110
+    once 3
+    landmark OW_SED_CATHEDRAL 180 240
+    once 2
+    landmark OW_SED_ARCADES 22 45
+    once 2
+    scatter OW_SED_JEEP 0.005 4 14 1 1
+    scatter OW_SED_JUNIPER 0.012 6 30 1 1
 
 place WHITE_SANDS | WHITE SANDS | USA | NOON | NEW MEXICO
 park desert
@@ -685,6 +709,13 @@ place PIKES_PEAK | PIKES PEAK | USA | ALPINE | COLORADO
     c A87A5A
     p BOULDER 0.04 6 80
     p SNOWBANK 0.05 1 6
+    # --- Own L13
+    landmark OW_PIKE_SUMMIT_HOUSE 60 110
+    landmark OW_PIKE_LODGE 24 50
+    once 2
+    scatter OW_PIKE_BRISTLECONE 0.014 4 25 1 1
+    scatter OW_PIKE_MARMOTS 0.007 3 12 1 1
+    scatter OW_PIKE_TOR 0.006 14 60 1 1
 
 place MILLION_DOLLAR | MILLION DOLLAR HIGHWAY | USA | ALPINE | COLORADO
     serpentine 8
@@ -702,6 +733,13 @@ place MILLION_DOLLAR | MILLION DOLLAR HIGHWAY | USA | ALPINE | COLORADO
     p SPRUCE 0.3 6 150
     p BARN 0.003 20 100
     p ROCK 0.1 3 50
+    # --- Own L13
+    landmark OW_MD_HEADFRAME 40 90
+    once 3
+    landmark OW_MD_ORE_HOUSE 60 120
+    once 2
+    scatter OW_MD_ADIT 0.006 8 26 1 1
+    scatter OW_MD_RUIN_CABIN 0.008 8 35 1 1
 
 place MOUNT_RUSHMORE | BLACK HILLS | USA | MORNING | SOUTH DAKOTA
     land 7A9A50 709048 6A8458
@@ -718,6 +756,14 @@ place MOUNT_RUSHMORE | BLACK HILLS | USA | MORNING | SOUTH DAKOTA
     p BISON 0.02 10 120
     landmark RUSHMORE 200 280
     p COTTAGE 0.01 8 60
+    # --- Own L13
+    landmark OW_BH_NEEDLES 90 200
+    once 3
+    landmark OW_BH_LOOKOUT 110 200
+    once 2
+    scatter OW_BH_BURROS 0.006 2 10 1 1
+    scatter OW_BH_GOATS 0.005 6 20 1 1
+    scatter OW_BH_RAIL_FENCE 0.014 4 6 1 1
 
 place CHICAGO | CHICAGO | USA | OVERCAST | ILLINOIS
     town
@@ -773,6 +819,14 @@ place TAIL_OF_THE_DRAGON | TAIL OF THE DRAGON | USA | MORNING | NORTH CAROLINA
     p SPRUCE 0.1 6 150
     p BILLBOARD 0.004 4 10
     p CABIN 0.004 10 60
+    # --- Own L13
+    landmark OW_DRAG_IRON_DRAGON 12 22
+    once 2
+    landmark OW_DRAG_LODGE 28 55
+    once 2
+    scatter OW_DRAG_RIDERS 0.006 3 9 1 1
+    scatter OW_DRAG_PHOTOGRAPHER 0.006 2 5 1 1
+    scatter OW_DRAG_CURVE_BOARD 0.004 4 8 1 1
 
 place BLUE_RIDGE | BLUE RIDGE PARKWAY | USA | HAZE | VIRGINIA
     fog 0.0024 9AB0D0
@@ -790,6 +844,14 @@ place BLUE_RIDGE | BLUE RIDGE PARKWAY | USA | HAZE | VIRGINIA
     p RANCH_FENCE 0.15 6 6 1 1
     p FLOWER_BUSH 0.05 2 30
     c E88AB0
+    # --- Own L13
+    landmark OW_BLUE_MABRY_MILL 22 45
+    once 3
+    landmark OW_BLUE_PUCKETT_CABIN 20 40
+    once 2
+    scatter OW_BLUE_SNAKE_FENCE 0.016 4 8 1 1
+    scatter OW_BLUE_PICKERS 0.004 3 8 1 1
+    scatter OW_BLUE_OVERLOOK 0.006 2 4 1 1
 
 place WASHINGTON_DC | WASHINGTON | USA | MORNING | DISTRICT OF COLUMBIA
     town

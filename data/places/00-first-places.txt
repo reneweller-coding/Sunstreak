@@ -63,6 +63,14 @@ place DESERT | RED CANYON | USA | MORNING | ARIZONA
     p MESA 0.0120000001 70 260 1 2.20000005
     p BOULDER 0.0199999996 15 100 0.800000012 1.79999995
     cliffs both 45 100 strata B8583A DC9860 gap 0.5
+    # --- Own L13
+    landmark OW_RED_ARCH 80 160
+    once 2
+    landmark OW_RED_BALANCED 40 100
+    once 3
+    scatter OW_RED_HOGAN 0.004 18 50 1 1
+    scatter OW_RED_STALL 0.006 2 6 1 1
+    scatter OW_RED_CONDOR 0.004 12 35 1 1
 
 place SNOW | FROZEN PEAKS | CANADA | MORNING | NORTHWEST TERRITORIES
     nohomes
@@ -128,6 +136,14 @@ place AUTUMN | AMBER WOODS | USA | MORNING | VERMONT
     p COTTAGE 0.012 10 60
     p CHURCH 0.001 25 120
     p BARN 0.002 20 100
+    # --- Own L13
+    landmark OW_VT_SUGAR_HOUSE 14 40
+    once 3
+    landmark OW_VT_ROUND_BARN 40 90
+    once 2
+    landmark OW_VT_BATTLE_MONUMENT 90 180
+    scatter OW_VT_PUMPKIN_STAND 0.006 2 6 1 1
+    scatter OW_VT_SAP_MAPLES 0.014 6 22 1 1
 
 place SAKURA | SAKURA HILLS | JAPAN | MORNING | KANSAI
     nohomes
@@ -511,6 +527,14 @@ place WHEAT | WHEAT PLAINS | USA | MORNING | KANSAS
     p POLE 0.0500000007 6 6 1 1
     p FENCE 0.150000006 4 4 1 1
     p WINDMILL 0.00300000003 80 250 1 1.29999995
+    # --- Own L13
+    landmark OW_KS_STONE_SCHOOL 24 55
+    once 2
+    landmark OW_KS_CHALK_PILLARS 80 180
+    once 2
+    scatter OW_KS_POST_ROCK_FENCE 0.014 4 6 1 1
+    scatter OW_KS_STORM_CELLAR 0.007 9 30 1 1
+    scatter OW_KS_HARVEST_CART 0.006 8 30 1 1
 
 place CLIFFS | CHALK CLIFFS | ENGLAND | MORNING | SOUTH EAST
     nohomes
