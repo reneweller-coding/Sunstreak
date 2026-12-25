@@ -75,7 +75,7 @@ poppies | place:FURANO | 6-8 | poppies | 0.15
 lavender | region:SPAIN/CASTILE-LA MANCHA | 7-8 | lavender | 0.10
 lavender | country:BULGARIA | 6-7 | lavender | 0.15
 tulips | country:NETHERLANDS | 4-5 | tulips | 0.60
-olive groves | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:TURKEY, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CROATIA, country:CYPRUS, country:ISRAEL, country:PALESTINE, country:JORDAN, country:LEBANON, country:SYRIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:LIBYA | all | olives | 0.30
+olive groves | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:TURKEY, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CROATIA, country:CYPRUS, country:ISRAEL, country:PALESTINE, country:JORDAN, country:LEBANON, country:SYRIA, country:ALBANIA, country:MONTENEGRO, country:MALTA, country:LIBYA, -place:SLAVONIA | all | olives | 0.30
 wheat | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CYPRUS, country:ISRAEL, country:SYRIA, country:LEBANON, country:JORDAN, country:PALESTINE, country:LIBYA, country:MALTA, country:ALBANIA, country:CROATIA, country:MONTENEGRO | 5-6 | wheat | 0.30
 green wheat | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CYPRUS, country:ISRAEL, country:SYRIA, country:LEBANON, country:JORDAN, country:PALESTINE, country:LIBYA, country:MALTA, country:ALBANIA, country:CROATIA, country:MONTENEGRO | 1-4 | wheat_green | 0.35
 stubble | country:SPAIN, country:PORTUGAL, country:ITALY, country:GREECE, country:MOROCCO, country:TUNISIA, country:ALGERIA, country:CYPRUS, country:ISRAEL, country:SYRIA, country:LEBANON, country:JORDAN, country:PALESTINE, country:LIBYA, country:MALTA, country:ALBANIA, country:CROATIA, country:MONTENEGRO | 7-9 | stubble_round | 0.25
@@ -845,3 +845,27 @@ tobacco | place:JAFFNA | 11-4 | tobacco | 0.25
 banana gardens | place:JAFFNA | all | bananas | 0.08
 pineapple slopes | place:CHITTAGONG_HILLS | all | pineapples | 0.4
 hill rice | place:CHITTAGONG_HILLS | 6-10 | rice_gold | 0.4
+# --- Regions S
+mountain potatoes | place:RHODOPE | 5-9 | potatoes | 0.40
+Rhodope tobacco | place:RHODOPE | 6-8 | tobacco | 0.25
+wheat of the granary | place:DOBRUJA | 6-7 | wheat | 0.45
+young wheat | place:DOBRUJA | 3-5 | wheat_green | 0.45
+sunflower plain | place:DOBRUJA, place:VOJVODINA | 7-8 | sunflowers | 0.30
+plain maize | place:VOJVODINA | 7-9 | maize | 0.30
+vines | place:ISTRIA, place:HERZEGOVINA, place:SLAVONIA | 4-9 | vines | 0.30
+vines in autumn | place:ISTRIA, place:HERZEGOVINA, place:SLAVONIA | 10 | vines_autumn | 0.30
+olive groves | place:ISTRIA | all | olives | 0.20
+olive groves | place:CRETE, place:CORFU | all | olives | 0.60
+Herzegovina tobacco | place:HERZEGOVINA | 6-8 | tobacco | 0.20
+island potatoes | place:CYCLADES | 3-5 | potatoes | 0.30
+
+# --- Regions T
+Alpine hay meadow | place:ENGADIN | 5-9 | alpine | 0.60
+hay meadow | place:EMMENTAL | 4-10 | meadow | 0.50
+oil pumpkins | place:STYRIA | 8-10 | pumpkins | 0.40
+vineyard | place:STYRIA | 4-9 | vines | 0.35
+vineyard in autumn | place:STYRIA | 10 | vines_autumn | 0.35
+polder wheat | place:ZEELAND | 6-7 | wheat | 0.30
+Zeeland onions | place:ZEELAND | 6-8 | onions | 0.20
+standard orchard | place:DUTCH_LIMBURG | 6-7 | cherries | 0.20
+apple orchard | place:DUTCH_LIMBURG | 8-10 | apples | 0.25

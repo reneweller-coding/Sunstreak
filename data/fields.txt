@@ -344,3 +344,25 @@ place:TERAI                        | paddies   | 30-60   | 35-80   | 0.85 | bund
 place:MUSTANG                      | patchwork | 20-40   | 25-50   | 0.20 | wall
 place:JAFFNA                       | patchwork | 20-40   | 25-60   | 0.55 | fence
 place:CHITTAGONG_HILLS             | patchwork | 25-60   | 30-70   | 0.15 | none
+# --- Regions S
+place:RHODOPE                     | terraces  | 20-50   | 30-60   | 0.40 | none
+place:DOBRUJA                     | open      | 500-900 | 400-700 | 0.85 | trees
+place:VOJVODINA                   | open      | 250-500 | 250-600 | 0.85 | track
+place:ISTRIA                      | patchwork | 30-70   | 40-90   | 0.60 | wall
+place:SLAVONIA                    | patchwork | 60-140  | 80-220  | 0.65 | trees
+place:HERZEGOVINA                 | patchwork | 30-70   | 40-80   | 0.35 | wall
+place:CYCLADES                    | terraces  | 25-60   | 20-40   | 0.40 | wall
+place:CRETE                       | patchwork | 50-120  | 60-160  | 0.60 | none
+place:CORFU                       | patchwork | 30-70   | 40-80   | 0.30 | wall
+place:HALKIDIKI                   | patchwork | 60-140  | 80-200  | 0.35 | track
+
+# --- Regions T
+place:ENGADIN                     | alpine    | 80-160  | 80-200  | 0.60 | fence
+place:EMMENTAL                    | hedged    | 70-140  | 80-160  | 0.75 | fence
+place:TICINO                      | terraces  | 25-60   | 25-50   | 0.35 | wall
+place:STYRIA                      | patchwork | 40-100  | 60-140  | 0.75 | trees
+place:ARDENNES                    | hedged    | 80-160  | 90-180  | 0.40 | fence
+place:ZEELAND                     | polder    | 150-300 | 200-420 | 0.85 | ditch
+place:GIETHOORN                   | polder    | 30-70   | 60-160  | 0.50 | ditch
+place:DUTCH_LIMBURG               | patchwork | 80-160  | 100-220 | 0.65 | hedge
+wild | place:SKAGEN

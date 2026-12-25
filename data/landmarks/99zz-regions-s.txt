@@ -1,0 +1,1075 @@
+# Regions of the Balkans and Greece (data/places/96-regions-s-balkans-greece.txt).
+
+# --- Rhodope
+
+shape RG_RHODOPE_HOUSE
+    # A house of the Rhodope: a stone ground floor, a whitewashed timber upper floor that juts out on braces, a roof of stone slabs, capped chimneys.
+    box 0.35 0.03 0 3.15 0.03 4.2 8A8478
+    box 0 1.45 0 2.8 1.45 4.0 9A9284
+    box 0.35 4.2 0 3.15 1.3 4.2 A
+    box 0.35 2.95 0 3.2 0.08 4.25 5A3E28
+    box 2.82 1.05 -1.2 0.03 1.05 0.65 4A3020
+    casements 2.8 1.0 0.2 0 1 3.4 1.0 2 1 0.7 0.9 5A3E28
+    casements 3.5 3.3 -3.9 0 1 7.8 1.9 4 1 0.9 1.3 5A3E28 lit 0.35
+    repeat 4 0 0 2.6
+    tube 2.8 2.0 -3.9 3.45 2.9 -3.9 0.09 4 5A3E28
+    hip 0.35 5.5 0 3.15 4.2 1.7 0.55 B
+    box -0.8 6.8 -1.8 0.28 0.6 0.28 9A9284
+    box -0.8 7.5 -1.8 0.45 0.08 0.45 66645E
+    box -0.4 6.8 1.9 0.28 0.6 0.28 9A9284
+    box -0.4 7.5 1.9 0.45 0.08 0.45 66645E
+
+shape RG_RHODOPE_HOUSE_LOW
+    # The lower sister: one stone storey and a half, a wooden gallery under the slab roof.
+    box 0.3 0.03 0 2.9 0.03 3.5 8A8478
+    box 0 1.6 0 2.6 1.6 3.4 9A9284
+    box 2.62 2.3 0 0.04 0.9 3.4 A
+    box 2.66 0.95 -0.9 0.03 0.95 0.55 4A3020
+    casements 2.66 1.8 0.2 0 1 2.9 1.1 2 1 0.7 0.9 5A3E28 lit 0.3
+    casements 2.66 1.8 -3.2 0 1 1.6 1.1 1 1 0.7 0.9 5A3E28
+    hip 0 3.2 0 2.7 3.5 1.5 0.5 B
+    box -0.6 4.6 1.2 0.26 0.55 0.26 9A9284
+    box -0.6 5.25 1.2 0.42 0.07 0.42 66645E
+
+shape RG_BALKAN_MOSQUE
+    # A village mosque of the Balkans: stone walls, a tiled hip roof, a porch on posts and a slim minaret.
+    box 0 2.4 -1 3.6 2.4 4.2 C8BCA4
+    hip 0 4.8 -1 3.6 4.2 2.2 0.45 9A4C34
+    casements 3.6 1.4 -4.8 0 1 7.6 1.8 3 1 0.7 1.4 E8E0CC lit 0.4
+    box 4.6 2.6 -1 1.0 0.08 3.6 9A4C34
+    repeat 4 0 0 2.2
+    box 5.5 1.3 -4.3 0.1 1.3 0.1 7A5A3A
+    cyl 0 0 4.6 1.15 1.0 5 8 C8BCA4
+    cyl 0 5 4.6 0.7 0.62 10 8 D8D0BC
+    cyl 0 13 4.6 1.05 1.05 0.35 8 C8BCA4
+    halo 0 14.1 4.6 1.0 0.05 8 5A5A5E
+    cyl 0 15 4.6 0.55 0.55 2.2 8 D8D0BC
+    spire 0 17.2 4.6 0.68 3.4 8 66645E
+
+shape RG_RHODOPE_BRIDGE
+    home place:RHODOPE | 0.002 40 120 | country
+    # An old humpbacked stone bridge with one great arch over a mountain stream.
+    box 0 0.04 0 6 0.06 4.2 4A7A8A water
+    box 0 -0.28 -10.31 1.7 2.72 0.71 948C7C
+    box -1.6 2.69 -10.31 0.15 0.25 0.71 B0A896
+    box 1.6 2.69 -10.31 0.15 0.25 0.71 B0A896
+    box 0 0.11 -8.94 1.7 3.11 0.71 9C9484
+    box -1.6 3.47 -8.94 0.15 0.25 0.71 B0A896
+    box 1.6 3.47 -8.94 0.15 0.25 0.71 B0A896
+    box 0 0.45 -7.56 1.7 3.45 0.71 948C7C
+    box -1.6 4.15 -7.56 0.15 0.25 0.71 B0A896
+    box 1.6 4.15 -7.56 0.15 0.25 0.71 B0A896
+    box 0 0.73 -6.19 1.7 3.73 0.71 9C9484
+    box -1.6 4.71 -6.19 0.15 0.25 0.71 B0A896
+    box 1.6 4.71 -6.19 0.15 0.25 0.71 B0A896
+    box 0 3.24 -4.81 1.7 1.67 0.71 948C7C
+    box -1.6 5.16 -4.81 0.15 0.25 0.71 B0A896
+    box 1.6 5.16 -4.81 0.15 0.25 0.71 B0A896
+    box 0 4.1 -3.44 1.7 1.15 0.71 9C9484
+    box -1.6 5.5 -3.44 0.15 0.25 0.71 B0A896
+    box 1.6 5.5 -3.44 0.15 0.25 0.71 B0A896
+    box 0 4.68 -2.06 1.7 0.8 0.71 948C7C
+    box -1.6 5.72 -2.06 0.15 0.25 0.71 B0A896
+    box 1.6 5.72 -2.06 0.15 0.25 0.71 B0A896
+    box 0 4.96 -0.69 1.7 0.62 0.71 9C9484
+    box -1.6 5.84 -0.69 0.15 0.25 0.71 B0A896
+    box 1.6 5.84 -0.69 0.15 0.25 0.71 B0A896
+    box 0 4.96 0.69 1.7 0.62 0.71 948C7C
+    box -1.6 5.84 0.69 0.15 0.25 0.71 B0A896
+    box 1.6 5.84 0.69 0.15 0.25 0.71 B0A896
+    box 0 4.68 2.06 1.7 0.8 0.71 9C9484
+    box -1.6 5.72 2.06 0.15 0.25 0.71 B0A896
+    box 1.6 5.72 2.06 0.15 0.25 0.71 B0A896
+    box 0 4.1 3.44 1.7 1.15 0.71 948C7C
+    box -1.6 5.5 3.44 0.15 0.25 0.71 B0A896
+    box 1.6 5.5 3.44 0.15 0.25 0.71 B0A896
+    box 0 3.24 4.81 1.7 1.67 0.71 9C9484
+    box -1.6 5.16 4.81 0.15 0.25 0.71 B0A896
+    box 1.6 5.16 4.81 0.15 0.25 0.71 B0A896
+    box 0 0.73 6.19 1.7 3.73 0.71 948C7C
+    box -1.6 4.71 6.19 0.15 0.25 0.71 B0A896
+    box 1.6 4.71 6.19 0.15 0.25 0.71 B0A896
+    box 0 0.45 7.56 1.7 3.45 0.71 9C9484
+    box -1.6 4.15 7.56 0.15 0.25 0.71 B0A896
+    box 1.6 4.15 7.56 0.15 0.25 0.71 B0A896
+    box 0 0.11 8.94 1.7 3.11 0.71 948C7C
+    box -1.6 3.47 8.94 0.15 0.25 0.71 B0A896
+    box 1.6 3.47 8.94 0.15 0.25 0.71 B0A896
+    box 0 -0.28 10.31 1.7 2.72 0.71 9C9484
+    box -1.6 2.69 10.31 0.15 0.25 0.71 B0A896
+    box 1.6 2.69 10.31 0.15 0.25 0.71 B0A896
+
+shape RG_POTATO_STALL
+    home place:RHODOPE | 0.0121 2 14 | country stand
+    # Sacks of mountain potatoes and jars of honey for sale by the road.
+    box 0 0.45 0 0.55 0.45 1.2 7A5A3A
+    repeat 5 0 0 0.45
+    cyl 0.1 0.9 -0.9 0.14 0.12 0.28 6 D8981E
+    repeat 4 0 0 0.7
+    blob 0.9 0.4 -1.1 0.32 0.45 0.3 B89A68 plain
+    repeat 4 0 0 0.7
+    blob 0.9 0.85 -1.1 0.18 0.1 0.18 C8A060 plain
+    person -0.8 0 0.2 0 sit elder woman full dress 3A3A48 hat scarf E8E4D8
+
+shape RG_RHODOPE_WOODPILE
+    home place:RHODOPE | 0.0194 4 16 | country
+    # Split firewood stacked high under a few stone slabs, ready for the mountain winter.
+    box 0 0.18 -1.6 0.5 0.16 0.18 9A7448
+    box 0 0.18 -1.2 0.5 0.16 0.18 8A643C
+    box 0 0.18 -0.8 0.5 0.16 0.18 AC845A
+    box 0 0.18 -0.4 0.5 0.16 0.18 9A7448
+    box 0 0.18 0 0.5 0.16 0.18 8A643C
+    box 0 0.18 0.4 0.5 0.16 0.18 AC845A
+    box 0 0.18 0.8 0.5 0.16 0.18 9A7448
+    box 0 0.18 1.2 0.5 0.16 0.18 8A643C
+    box 0 0.18 1.6 0.5 0.16 0.18 AC845A
+    box 0 0.52 -1.5 0.5 0.16 0.18 8A643C
+    box 0 0.52 -1.1 0.5 0.16 0.18 AC845A
+    box 0 0.52 -0.7 0.5 0.16 0.18 9A7448
+    box 0 0.52 -0.3 0.5 0.16 0.18 8A643C
+    box 0 0.52 0.1 0.5 0.16 0.18 AC845A
+    box 0 0.52 0.5 0.5 0.16 0.18 9A7448
+    box 0 0.52 0.9 0.5 0.16 0.18 8A643C
+    box 0 0.52 1.3 0.5 0.16 0.18 AC845A
+    box 0 0.52 1.7 0.5 0.16 0.18 9A7448
+    box 0 0.86 -1.6 0.5 0.16 0.18 AC845A
+    box 0 0.86 -1.2 0.5 0.16 0.18 9A7448
+    box 0 0.86 -0.8 0.5 0.16 0.18 8A643C
+    box 0 0.86 -0.4 0.5 0.16 0.18 AC845A
+    box 0 0.86 0 0.5 0.16 0.18 9A7448
+    box 0 0.86 0.4 0.5 0.16 0.18 8A643C
+    box 0 0.86 0.8 0.5 0.16 0.18 AC845A
+    box 0 0.86 1.2 0.5 0.16 0.18 9A7448
+    box 0 0.86 1.6 0.5 0.16 0.18 8A643C
+    box 0 1.2 -1.5 0.5 0.16 0.18 9A7448
+    box 0 1.2 -1.1 0.5 0.16 0.18 8A643C
+    box 0 1.2 -0.7 0.5 0.16 0.18 AC845A
+    box 0 1.2 -0.3 0.5 0.16 0.18 9A7448
+    box 0 1.2 0.1 0.5 0.16 0.18 8A643C
+    box 0 1.2 0.5 0.5 0.16 0.18 AC845A
+    box 0 1.2 0.9 0.5 0.16 0.18 9A7448
+    box 0 1.2 1.3 0.5 0.16 0.18 8A643C
+    box 0 1.2 1.7 0.5 0.16 0.18 AC845A
+    box 0 1.5 0 0.65 0.05 2.0 66645E
+    box -0.55 0.75 -1.95 0.07 0.75 0.07 5A3E28
+    box -0.55 0.75 1.95 0.07 0.75 0.07 5A3E28
+
+shape RG_RHODOPE_SHEEP
+    home place:RHODOPE, place:DOBRUJA | 0.0145 8 50 | country free
+    # A shepherd with a small flock and a dog on the mountain meadow.
+    animal sheep 0 0 0 30 graze
+    animal sheep 1.6 0 1.2 150 graze
+    animal sheep -1.4 0 1.8 -70 stand
+    animal brownsheep 0.8 0 -1.8 90 graze
+    animal dog -2 0 -1.5 20 sit coat 3A2C20
+    person -2.6 0 0 0 stand man top jacket 4A4A38 bottom trousers 3A342C hat flatcap 3A3A3E carry stick
+
+# --- Dobruja
+
+shape RG_DOBRUJA_HOUSE
+    # A long low house of the Dobruja: whitewashed limestone, a porch on wooden posts along the front, red tiles.
+    box 0.55 0.03 0 2.85 0.03 5.4 B8B0A0
+    box -0.3 1.5 0 2.4 1.5 5.2 A
+    box -0.3 0.3 0 2.44 0.3 5.24 6A8AA8
+    hip -0.3 3.0 0 2.4 5.2 1.5 0.45 B
+    quad 3.4 2.45 5.4 3.4 2.45 -5.4 2.1 2.9 -5.4 2.1 2.9 5.4 B
+    repeat 5 0 0 2.5
+    box 3.2 1.25 -5.0 0.08 1.25 0.08 6A4A2C
+    box 2.12 1.05 0 0.03 1.05 0.55 5A7A9A
+    casements 2.1 0.9 -4.9 0 1 4.0 1.2 2 1 0.8 1.0 5A7A9A lit 0.3
+    casements 2.1 0.9 0.9 0 1 4.0 1.2 2 1 0.8 1.0 5A7A9A lit 0.3
+    box -0.9 4.3 2.4 0.3 0.5 0.3 E8E4D8
+
+shape RG_DOBRUJA_HOUSE_SHORT
+    # A smaller house of the same kind, a low stone wall before its yard.
+    box -0.8 1.5 0 2.2 1.5 3.4 A
+    hip -0.8 3.0 0 2.2 3.4 1.4 0.4 B
+    box 1.42 1.05 -1.2 0.03 1.05 0.5 5A7A9A
+    casements 1.4 0.9 -0.2 0 1 3.4 1.2 2 1 0.75 1.0 5A7A9A lit 0.3
+    box 3.4 0.45 -2.2 0.22 0.45 1.6 CCC4AC
+    box 3.4 0.45 2.4 0.22 0.45 1.4 CCC4AC
+
+shape RG_DOBRUJA_OVEN
+    home place:DOBRUJA | 0.0169 6 30 | country
+    # The bread oven in the yard: a whitewashed clay dome under a little tiled roof.
+    box 0 0.4 0 0.9 0.4 0.9 C4BCA4
+    dome 0 0.8 0 0.8 0.75 E8E2D4
+    box 0.75 1.0 0 0.06 0.22 0.25 3A2A20
+    cyl -0.5 1.2 0 0.14 0.12 0.8 6 B0A890
+    mirror
+    box 1.0 1.2 1.1 0.07 1.2 0.07 6A4A2C
+    mirror
+    box -1.0 1.2 1.1 0.07 1.2 0.07 6A4A2C
+    gable 0 2.4 0 1.15 1.25 0.6 0.15 A85438 A85438
+
+shape RG_SWEEP_WELL
+    home place:DOBRUJA, place:VOJVODINA | 0.0141 6 50 | country
+    # A counterpoise well of the plains: a forked post, a long beam with its weight, the bucket on a pole, a trough beside it.
+    cyl 0 0 -2.6 0.75 0.75 0.9 10 C8C0AC
+    cyl 0 0.9 -2.6 0.6 0.6 0.05 10 2A4A58
+    box 1.6 0.3 -2.6 0.35 0.3 1.3 7A5A3A
+    box 0 2.4 2.0 0.16 2.4 0.16 5A4228
+    part nod 0 4.8 2.0 1 0 0 7 9
+    tube 0 6.6 -2.6 0 3.5 5.0 0.09 5 6A4E30
+    tube 0 6.6 -2.6 0 1.8 -2.6 0.03 4 4A3A2A
+    cyl 0 1.4 -2.6 0.22 0.26 0.4 8 6A6A70
+    box 0 3.45 4.9 0.22 0.28 0.35 8A8478
+    end
+
+# --- Vojvodina
+
+shape RG_VOJVODINA_HOUSE
+    # A house of the Vojvodina plain: its gable to the street with two windows below and two in the gable, the yard gate beside it.
+    box 0 1.75 0 3.6 1.75 3 A
+    quad -3.75 3.5 3.15 3.75 3.5 3.15 3.75 5.9 0 -3.75 5.9 0 B
+    quad 3.75 3.5 -3.15 -3.75 3.5 -3.15 -3.75 5.9 0 3.75 5.9 0 B
+    tri 3.6 3.5 3 3.6 3.5 -3 3.6 5.9 0 A
+    tri -3.6 3.5 -3 -3.6 3.5 3 -3.6 5.9 0 A
+    box 3.64 3.5 0 0.04 0.08 3.00 F2EEE2
+    casements 3.6 1.1 -2.70 0 1 5.40 1.7 2 1 0.85 1.3 F2EEE2 lit 0.35 shutters 5A6A4A head F2EEE2
+    box 3.66 4.3 -0.5 0.03 0.35 0.25 3A4A58 glass
+    box 3.66 4.3 0.5 0.03 0.35 0.25 3A4A58 glass
+    box 3.66 5.35 0 0.02 0.2 0.2 F2EEE2
+    box 3.45 1.15 4.30 0.18 1.15 1.3 E8E0CC
+    box 3.66 1.0 4.30 0.03 1.0 0.9 4A5A3A
+    box -1.5 5.3 0 0.25 0.6 0.25 9A5A44
+
+shape RG_VOJVODINA_HOUSE_WIDE
+    # A broader gable house of a richer farmer.
+    box 0 1.75 0 3.6 1.75 3.8 A
+    quad -3.75 3.5 3.95 3.75 3.5 3.95 3.75 5.9 0 -3.75 5.9 0 B
+    quad 3.75 3.5 -3.95 -3.75 3.5 -3.95 -3.75 5.9 0 3.75 5.9 0 B
+    tri 3.6 3.5 3.8 3.6 3.5 -3.8 3.6 5.9 0 A
+    tri -3.6 3.5 -3.8 -3.6 3.5 3.8 -3.6 5.9 0 A
+    box 3.64 3.5 0 0.04 0.08 3.80 F2EEE2
+    casements 3.6 1.1 -3.50 0 1 7.00 1.7 2 1 0.85 1.3 F2EEE2 lit 0.35 shutters 5A6A4A head F2EEE2
+    box 3.66 4.3 -0.5 0.03 0.35 0.25 3A4A58 glass
+    box 3.66 4.3 0.5 0.03 0.35 0.25 3A4A58 glass
+    box 3.66 5.35 0 0.02 0.2 0.2 F2EEE2
+    box 3.45 1.15 5.10 0.18 1.15 1.3 E8E0CC
+    box 3.66 1.0 5.10 0.03 1.0 0.9 4A5A3A
+    box -1.5 5.3 0 0.25 0.6 0.25 9A5A44
+
+shape RG_MAIZE_CRIB
+    home place:VOJVODINA, place:SLAVONIA | 0.0176 6 40 | country
+    # The maize crib on stilts: slatted walls, the yellow cobs seen through them, a tiled roof.
+    mirror
+    box 0.55 0.4 2.0 0.1 0.4 0.1 5A4228
+    mirror
+    box -0.55 0.4 2.0 0.1 0.4 0.1 5A4228
+    box 0 1.7 0 0.6 0.9 2.2 D8A828
+    repeat 12 0 0 0.39
+    box 0.63 1.7 -2.15 0.03 0.95 0.05 7A5A38
+    box 0 0.82 0 0.72 0.06 2.35 6A4A2C
+    box 0 2.65 0 0.72 0.06 2.35 6A4A2C
+    gable 0 2.7 0 0.75 2.35 0.6 0.2 9A4A32 8A6A48
+
+shape RG_SALAS
+    home place:VOJVODINA | 0.0028 50 140 | country
+    # A salas, the lone farm of the plain: a long whitewashed house, a barn, the sweep well and straw.
+    box 0 1.6 -6 2.6 1.6 5 EEE8D8
+    gable 0 3.2 -6 2.6 5 1.7 0.35 9A4C34 EEE8D8
+    casements 2.6 1.0 -10.5 0 1 9 1.2 4 1 0.8 1.0 4A6A4A lit 0.3
+    box -1 1.9 6 3.0 1.9 4 A89878
+    gable -1 3.8 6 3.0 4 2.0 0.35 7A5A40 8A6A48
+    box 2.02 1.4 6 0.03 1.4 1.4 4A3828
+    blob 3.5 0.9 12.5 2.0 1.5 2.0 C8A850 0.2 plain
+    dome 3.5 1.6 12.5 1.6 1.4 C0A048
+    box 6 2.2 1 0.14 2.2 0.14 5A4228
+    tube 6 6.0 -1.8 6 3.0 4.0 0.08 5 6A4E30
+    tube 6 6.0 -1.8 6 1.0 -1.8 0.03 4 4A3A2A
+    cyl 6 0 -1.8 0.6 0.6 0.9 8 C8C0AC
+
+# --- Istria
+
+shape RG_ISTRIA_HOUSE
+    # A stone house of Istria: pale limestone, green shutters, an outside stair to the upper door, red tiles.
+    box -0.4 2.8 0 2.6 2.8 3.6 A
+    hip -0.4 5.6 0 2.6 3.6 1.3 0.25 B
+    casements 2.2 3.4 -3.4 0 1 4.6 1.2 2 1 0.75 1.1 D8D0BC shutters 3E6A3A lit 0.3
+    box 2.23 4.05 2.2 0.03 1.05 0.55 5A3A28
+    box 3.0 1.45 2.2 0.8 1.45 0.9 A:0.9
+    box 2.23 1.0 -2.0 0.03 1.0 0.55 3E6A3A
+    casements 2.2 1.0 -1.0 0 1 1.6 1.0 1 1 0.6 0.8 D8D0BC
+    box 3 1.45 1.2 0.8 1.45 0.18 A:0.9
+    box 3 1.27 0.84 0.8 1.27 0.18 A:0.9
+    box 3 1.09 0.48 0.8 1.09 0.18 A:0.9
+    box 3 0.91 0.12 0.8 0.91 0.18 A:0.9
+    box 3 0.73 -0.24 0.8 0.73 0.18 A:0.9
+    box 3 0.55 -0.6 0.8 0.55 0.18 A:0.9
+    box 3 0.37 -0.96 0.8 0.37 0.18 A:0.9
+    box 3 0.19 -1.32 0.8 0.19 0.18 A:0.9
+
+shape RG_ISTRIA_HOUSE_LOW
+    # A low stone house with a round-arched cellar door.
+    box -0.04 0.03 0 2.4 0.03 3.2 A89C88
+    box -0.3 1.9 0 2.5 1.9 3.0 A
+    gable -0.3 3.8 0 2.5 3.0 1.3 0.2 B A
+    tube 2.18 1.4 -0.9 2.28 1.4 -0.9 0.75 10 3A2A20
+    box 2.23 0.7 -0.9 0.05 0.7 0.75 3A2A20
+    casements 2.2 2.2 -2.6 0 1 5.2 1.1 2 1 0.7 0.9 D8D0BC shutters 6A3A2A lit 0.3
+    box 2.23 1.0 1.6 0.03 1.0 0.5 3E6A3A
+
+shape RG_ISTRIA_CHURCH
+    # An Istrian village church of stone with its tall free-standing bell tower and pyramid spire.
+    box -0.5 3.0 -2.5 3.2 3.0 5.5 C8BEA8
+    gable -0.5 6.0 -2.5 3.2 5.5 1.9 0.2 A85A3C C8BEA8
+    box 2.73 1.4 -2.5 0.03 1.4 0.75 4A3020
+    tube 2.68 4.6 -2.5 2.8 4.6 -2.5 0.55 10 3A4A58
+    box 0 8 5.2 1.6 8 1.6 D0C6B0
+    box 0 16.2 5.2 1.8 0.2 1.8 B8AE98
+    box 0 17.8 5.2 1.45 1.4 1.45 D0C6B0
+    box 1.47 17.8 5.2 0.03 0.9 0.6 2A2A2A
+    box 0 17.8 6.67 0.6 0.9 0.03 2A2A2A
+    box 0 19.35 5.2 1.7 0.15 1.7 B8AE98
+    spire 0 19.5 5.2 1.5 4.6 4 B8AE98
+
+shape RG_KAZUN_SQUARE
+    home place:ISTRIA | 0.0288 6 50 | country free
+    # A square dry-stone field hut of middle Istria with a stepped stone roof.
+    box 0 0.9 0 1.5 0.9 1.5 B4AC98
+    box 1.52 0.6 0 0.02 0.6 0.35 201C18
+    tbox 0 1.8 0 1.75 1.75 0 2.6 0 1.1 1.1 8A8478
+    tbox 0 2.6 0 1.15 1.15 0 3.3 0 0.5 0.5 98927F
+    blob 0 3.4 0 0.25 0.2 0.25 C8C0AC 0.5 plain
+    box 0.2 0.35 2.6 0.25 0.35 1.0 ACA490
+    box 0.2 0.3 -2.6 0.25 0.3 1.0 A49C88
+
+shape RG_ISTRIA_OIL_STALL
+    home place:ISTRIA | 0.0192 2 16 | country stand
+    # Bottles of oil and wine on a table under a vine arbour.
+    box 0 0.75 0 0.4 0.04 1.1 8A6A44
+    box 0 0.37 -0.9 0.3 0.37 0.06 6A4A2C
+    box 0 0.37 0.9 0.3 0.37 0.06 6A4A2C
+    repeat 6 0 0 0.3
+    cyl 0.1 0.79 -0.8 0.07 0.07 0.34 6 7A8A28 glass
+    repeat 5 0 0 0.34
+    cyl -0.15 0.79 -0.7 0.08 0.08 0.3 6 5A1420 glass
+    mirror
+    box -0.7 1.2 1.4 0.05 1.2 0.05 5A4228
+    box -0.3 2.4 0 0.7 0.04 1.5 6A4A2C
+    blob -0.3 2.55 -0.5 0.7 0.25 0.8 4A7A34
+    blob -0.3 2.55 0.7 0.6 0.22 0.7 568838
+    person -0.8 0 0 0 stand woman top shirt 8A3A3A bottom trousers 2A2A30
+
+shape RG_MOTOVUN
+    # A hill town of Istria: a wooded hill, ring walls, stone houses close together and the tall bell tower on top.
+    tbox 0 -3 0 34 40 0 9 0 20 26 5A7A38
+    tbox 0 9 0 20 26 0 15 0 14 19 66803E
+    blob 26.0 6.2 0.0 4.0 3.4 4.0 46682E 0.3
+    blob 24.9 6.5 8.7 4.0 3.4 4.0 46682E 0.3
+    blob 21.9 6.6 16.8 4.0 3.4 4.0 46682E 0.3
+    blob 17.0 6.9 23.4 4.0 3.4 4.0 46682E 0.3
+    blob 10.8 6.5 28.2 4.0 3.4 4.0 46682E 0.3
+    blob 3.7 6.8 30.7 4.0 3.4 4.0 46682E 0.3
+    blob -3.7 5.1 30.7 4.0 3.4 4.0 46682E 0.3
+    blob -10.8 5.9 28.2 4.0 3.4 4.0 46682E 0.3
+    blob -17.0 6.9 23.4 4.0 3.4 4.0 46682E 0.3
+    blob -21.9 6.3 16.8 4.0 3.4 4.0 46682E 0.3
+    blob -24.9 6.8 8.7 4.0 3.4 4.0 46682E 0.3
+    blob -26.0 5.2 0.0 4.0 3.4 4.0 46682E 0.3
+    blob -24.9 5.9 -8.7 4.0 3.4 4.0 46682E 0.3
+    blob -21.9 5.5 -16.8 4.0 3.4 4.0 46682E 0.3
+    blob -17.0 6.1 -23.4 4.0 3.4 4.0 46682E 0.3
+    blob -10.8 6.1 -28.2 4.0 3.4 4.0 46682E 0.3
+    blob -3.7 5.0 -30.7 4.0 3.4 4.0 46682E 0.3
+    blob 3.7 5.4 -30.7 4.0 3.4 4.0 46682E 0.3
+    blob 10.8 5.6 -28.2 4.0 3.4 4.0 46682E 0.3
+    blob 17.0 6.8 -23.4 4.0 3.4 4.0 46682E 0.3
+    blob 21.9 6.5 -16.8 4.0 3.4 4.0 46682E 0.3
+    blob 24.9 5.3 -8.7 4.0 3.4 4.0 46682E 0.3
+    box 13.4 15.6 0 0.8 1.6 3.6 B8AE94
+    box 12.38 15.6 6.96 0.8 1.6 3.6 B8AE94
+    box 9.48 15.6 12.87 2.8 1.6 0.8 B8AE94
+    box 5.13 15.6 16.81 2.8 1.6 0.8 B8AE94
+    box 0 15.6 18.2 2.8 1.6 0.8 B8AE94
+    box -5.13 15.6 16.81 2.8 1.6 0.8 B8AE94
+    box -9.48 15.6 12.87 2.8 1.6 0.8 B8AE94
+    box -12.38 15.6 6.96 0.8 1.6 3.6 B8AE94
+    box -13.4 15.6 0 0.8 1.6 3.6 B8AE94
+    box -12.38 15.6 -6.96 0.8 1.6 3.6 B8AE94
+    box -9.48 15.6 -12.87 2.8 1.6 0.8 B8AE94
+    box -5.13 15.6 -16.81 2.8 1.6 0.8 B8AE94
+    box -0 15.6 -18.2 2.8 1.6 0.8 B8AE94
+    box 5.13 15.6 -16.81 2.8 1.6 0.8 B8AE94
+    box 9.48 15.6 -12.87 2.8 1.6 0.8 B8AE94
+    box 12.38 15.6 -6.96 0.8 1.6 3.6 B8AE94
+    box 8 19.19 -9 2.4 4.19 2.6 D0C4A8
+    hip 8 23.39 -9 2.4 2.6 1.3 0.2 A8543A
+    windows 10.42 16.2 -10.80 0 1 3.6 1.0 lit
+    box 9 17.88 0 2.4 2.88 2.6 C4B89C
+    hip 9 20.76 0 2.4 2.6 1.3 0.2 9A4A34
+    windows 11.42 16.2 -1.80 0 1 3.6 1.0 lit
+    box 7 18.83 9 2.4 3.83 2.6 DCD0B0
+    hip 7 22.67 9 2.4 2.6 1.3 0.2 B46040
+    windows 9.42 16.2 7.20 0 1 3.6 1.0 lit
+    box 2 17.85 -13 2.4 2.85 2.6 C8B090
+    hip 2 20.71 -13 2.4 2.6 1.3 0.2 A8543A
+    windows 4.42 16.2 -14.80 0 1 3.6 1.0 lit
+    box 1 17.6 13 2.4 2.6 2.6 D0C4A8
+    hip 1 20.21 13 2.4 2.6 1.3 0.2 9A4A34
+    windows 3.42 16.2 11.20 0 1 3.6 1.0 lit
+    box -7 19.34 -8 2.4 4.34 2.6 C4B89C
+    hip -7 23.69 -8 2.4 2.6 1.3 0.2 B46040
+    windows -4.58 16.2 -9.80 0 1 3.6 1.0 lit
+    box -8 18.02 6 2.4 3.02 2.6 DCD0B0
+    hip -8 21.04 6 2.4 2.6 1.3 0.2 A8543A
+    windows -5.58 16.2 4.20 0 1 3.6 1.0 lit
+    box -2 18.03 -5 2.4 3.03 2.6 C8B090
+    hip -2 21.06 -5 2.4 2.6 1.3 0.2 9A4A34
+    windows 0.42 16.2 -6.80 0 1 3.6 1.0 lit
+    box 2 19.56 4 2.4 4.56 2.6 D0C4A8
+    hip 2 24.13 4 2.4 2.6 1.3 0.2 B46040
+    windows 4.42 16.2 2.20 0 1 3.6 1.0 lit
+    box -4 19.34 14 2.4 4.34 2.6 C4B89C
+    hip -4 23.69 14 2.4 2.6 1.3 0.2 A8543A
+    windows -1.58 16.2 12.20 0 1 3.6 1.0 lit
+    box 5 18.18 -3 2.4 3.18 2.6 DCD0B0
+    hip 5 21.36 -3 2.4 2.6 1.3 0.2 9A4A34
+    windows 7.42 16.2 -4.80 0 1 3.6 1.0 lit
+    box -1 27 -1 2.0 12 2.0 CCC2A8
+    box 1.02 36.5 -1 0.03 1.0 0.8 2A2A2A
+    box -1 39.3 -1 2.3 0.3 2.3 B8AE98
+    merlons -3 39.6 -3 1 39.6 -3 0.35 CCC2A8
+    merlons 1 39.6 -3 1 39.6 1 0.35 CCC2A8
+    spire -1 39.6 -1 1.7 3.6 4 A85A3C
+
+# --- Slavonia
+
+shape RG_SLAVONIA_HOUSE
+    # A long Slavonian house: gable to the street, a wooden gallery on posts down the side toward the yard.
+    box 0 0.03 0.2 4.45 0.03 3.6 8A7A62
+    box 0 1.6 -0.8 4.2 1.6 2.4 A
+    quad -4.45 3.2 1.85 4.45 3.2 1.85 4.45 5.1 -0.8 -4.45 5.1 -0.8 B
+    quad 4.45 3.2 -3.45 -4.45 3.2 -3.45 -4.45 5.1 -0.8 4.45 5.1 -0.8 B
+    tri 4.2 3.2 1.6 4.2 3.2 -3.2 4.2 5.1 -0.8 A
+    tri -4.2 3.2 -3.2 -4.2 3.2 1.6 -4.2 5.1 -0.8 A
+    box 4.22 0.35 -0.8 0.02 0.35 2.4 7A5A48
+    casements 4.2 1.1 -2.9 0 1 4.2 1.4 2 1 0.85 1.2 5A3A28 lit 0.35 sill F0ECE0
+    quad 4.2 2.6 3.0 -4.2 2.6 3.0 -4.2 3.25 1.5 4.2 3.25 1.5 B
+    repeat 5 -2.05 0 0
+    box 4.1 1.3 2.9 0.09 1.3 0.09 6A4A2C
+    box 0 0.95 2.9 4.1 0.05 0.04 6A4A2C
+    casements 3.4 0.9 1.62 -1 0 6.8 1.3 3 1 0.7 1.1 5A3A28
+    box 4.15 0.9 3.6 0.08 0.9 0.6 5A4228
+    box -1.6 4.9 -0.8 0.25 0.5 0.25 9A5A44
+
+shape RG_SLAVONIA_HOUSE_BRICK
+    # The same house of bare red brick with its gallery.
+    box 0 0.03 0.3 3.85 0.03 3.3 8A7A62
+    box 0 1.55 -0.6 3.6 1.55 2.3 9A5440
+    quad -3.85 3.1 1.95 3.85 3.1 1.95 3.85 4.9 -0.6 -3.85 4.9 -0.6 B
+    quad 3.85 3.1 -3.15 -3.85 3.1 -3.15 -3.85 4.9 -0.6 3.85 4.9 -0.6 B
+    tri 3.6 3.1 1.7 3.6 3.1 -2.9 3.6 4.9 -0.6 9A5440
+    tri -3.6 3.1 -2.9 -3.6 3.1 1.7 -3.6 4.9 -0.6 9A5440
+    casements 3.6 1.1 -2.6 0 1 4.0 1.4 2 1 0.8 1.2 E8E0CC lit 0.3 head E8E0CC
+    quad 3.6 2.55 3.0 -3.6 2.55 3.0 -3.6 3.15 1.6 3.6 3.15 1.6 B
+    repeat 4 -2.35 0 0
+    box 3.5 1.27 2.9 0.09 1.27 0.09 6A4A2C
+    box 3.55 0.9 2.4 0.04 0.9 0.6 5A4228
+
+shape RG_CARDAK
+    home place:SLAVONIA | 0.0013 40 120 | country
+    # A wooden watch hut on tall legs, rebuilt as a lookout among the oaks.
+    tube -2.2 -1 -2.2 -1.6 6.2 -1.6 0.18 5 6A4E30
+    tube -2.2 -1 2.2 -1.6 6.2 1.6 0.18 5 6A4E30
+    tube 2.2 -1 -2.2 1.6 6.2 -1.6 0.18 5 6A4E30
+    tube 2.2 -1 2.2 1.6 6.2 1.6 0.18 5 6A4E30
+    tube 2.0 1 -2.0 1.7 5.8 1.7 0.08 4 6A4E30
+    tube 2.0 1 2.0 1.7 5.8 -1.7 0.08 4 6A4E30
+    box 0 6.3 0 2.3 0.12 2.3 5A4228
+    box 0 7.4 0 1.6 1.0 1.6 8A6A44
+    casements 1.6 6.9 -1.5 0 1 3.0 1.0 2 1 0.6 0.7 4A3420
+    railing 2.25 6.45 -2.25 0 1 4.5 0.95 5A4228
+    hip 0 8.4 0 1.9 1.9 2.2 0.5 6A5238
+    tube 2.1 0 3.4 2.0 6.3 2.1 0.07 4 5A4228
+    tube 1.2 0 3.4 1.1 6.3 2.1 0.07 4 5A4228
+    repeat 12 0 0.5 -0.1
+    box 1.66 0.4 3.35 0.45 0.04 0.04 5A4228
+
+shape RG_SLAVONIA_OAK
+    home place:SLAVONIA | 0.0132 12 50 | country free
+    # A great pedunculate oak standing alone in the meadow.
+    cyl 0 -0.5 0 1.0 0.6 5.5 8 5A4A36
+    tube 0 4 0 3.2 8.5 1.4 0.3 5 5A4A36
+    tube 0 4 0 -3.0 8.2 -1.8 0.3 5 5A4A36
+    tube 0 5 0 -0.6 10 2.6 0.25 5 5A4A36
+    blob 0 10.5 0 5.0 3.6 5.0 40682A 0.35
+    blob 3.4 9.0 1.8 3.2 2.4 3.2 4A7430 0.35
+    blob -3.4 8.8 -2.2 3.4 2.4 3.2 3A6026 0.35
+    blob -0.6 9.4 4.0 2.8 2.2 2.8 4A7430 0.35
+
+shape RG_SLAVONIA_PIGS
+    home place:SLAVONIA | 0.011 8 50 | country free
+    # Black pigs rooting under the oaks.
+    animal pig 0 0 0 30 graze coat 2A2624
+    animal pig 1.5 0 1.4 130 stand coat 34302C
+    animal pig -1.3 0 1.0 -50 graze coat 221E1C
+    animal piglet 0.6 0 -1.2 90 walk coat 3A3430
+    animal piglet -0.5 0 -1.6 60 graze coat 2A2624
+
+shape RG_WINE_CELLAR
+    home place:SLAVONIA | 0.0132 8 50 | country
+    # A little wine cellar house at the foot of the vineyard: a brick front, an arched door, barrels before it.
+    box -0.5 1.3 0 2.0 1.3 2.2 A89070
+    gable -0.5 2.6 0 2.0 2.2 1.6 0.3 8A4A32 9A5A44
+    tube 1.48 1.1 0 1.58 1.1 0 0.8 10 4A3020
+    box 1.53 0.55 0 0.05 0.55 0.8 4A3020
+    mirror
+    cyl 2.2 0 1.6 0.42 0.42 0.95 10 7A5430
+    box 2.2 0.8 -1.7 0.04 0.3 0.3 2A2A30
+
+# --- Herzegovina
+
+shape RG_HERCEG_HOUSE
+    # A Herzegovinian house of precisely laid karst stone: two storeys, small windows with stone frames, red tiles.
+    box -0.4 2.6 0 2.5 2.6 3.8 A
+    hip -0.4 5.2 0 2.5 3.8 1.5 0.2 B
+    casements 2.1 3.0 -3.6 0 1 7.2 1.2 3 1 0.65 0.95 E4DCC8 lit 0.3 head E4DCC8 sill E4DCC8
+    casements 2.1 0.9 -3.6 0 1 3.0 0.9 2 1 0.5 0.6 E4DCC8
+    box 2.13 1.1 1.4 0.03 1.1 0.6 5A3A28
+    box 2.14 2.3 1.4 0.05 0.12 0.8 E4DCC8
+    box 3.6 0.55 -3.4 0.2 0.55 1.2 B8B0A0
+    box 3.6 0.55 3.4 0.2 0.55 1.2 B0A898
+    box -0.4 6.3 -2.2 0.25 0.55 0.25 B8B0A0
+
+shape RG_HERCEG_HOUSE_LOW
+    # A low stone house with a vine pergola over its door.
+    box -0.8 1.6 0 2.3 1.6 3.4 A
+    gable -0.8 3.2 0 2.3 3.4 1.3 0.15 B A
+    box 1.53 1.05 0 0.03 1.05 0.55 5A3A28
+    casements 1.5 1.0 -3.2 0 1 2.4 1.1 1 1 0.65 0.9 E4DCC8 lit 0.3
+    casements 1.5 1.0 0.9 0 1 2.4 1.1 1 1 0.65 0.9 E4DCC8 lit 0.3
+    mirror
+    box 3.4 1.2 1.8 0.05 1.2 0.05 6A4A2C
+    box 2.5 2.45 0 1.0 0.04 2.0 6A4A2C
+    blob 2.5 2.62 -0.8 0.9 0.2 1.0 4E7E30
+    blob 2.5 2.62 0.9 0.9 0.2 1.0 5A8A36
+
+shape RG_HERCEG_MILL
+    home place:HERZEGOVINA | 0.0022 30 110 | country
+    # A watermill on a karst river: a long stone mill house and its row of wooden wheels in the white water.
+    box 3.2 0.05 0 2.4 0.08 8 3A8A8A water
+    box -1 2.0 0 2.2 2.0 6.5 B4AC98
+    gable -1 4.0 0 2.2 6.5 1.6 0.3 A85A3C B4AC98
+    casements 1.2 2.4 -6 0 1 12 1.0 5 1 0.6 0.8 E4DCC8
+    tube 1.2 1.2 -4.5 2.6 1.2 -4.5 0.14 5 5A4228
+    part turn 2.3 1.2 -4.5 1 0 0 14
+    at 0 0 0
+    tube 2.3 1.20 -3.25 2.3 1.82 -3.42 0.09 4 6A4A2C
+    tube 2.3 1.82 -3.42 2.3 2.28 -3.88 0.09 4 6A4A2C
+    tube 2.3 2.28 -3.88 2.3 2.45 -4.50 0.09 4 6A4A2C
+    tube 2.3 2.45 -4.50 2.3 2.28 -5.12 0.09 4 6A4A2C
+    tube 2.3 2.28 -5.12 2.3 1.83 -5.58 0.09 4 6A4A2C
+    tube 2.3 1.82 -5.58 2.3 1.20 -5.75 0.09 4 6A4A2C
+    tube 2.3 1.20 -5.75 2.3 0.58 -5.58 0.09 4 6A4A2C
+    tube 2.3 0.58 -5.58 2.3 0.12 -5.13 0.09 4 6A4A2C
+    tube 2.3 0.12 -5.13 2.3 -0.05 -4.50 0.09 4 6A4A2C
+    tube 2.3 -0.05 -4.50 2.3 0.12 -3.88 0.09 4 6A4A2C
+    tube 2.3 0.12 -3.88 2.3 0.58 -3.42 0.09 4 6A4A2C
+    tube 2.3 0.57 -3.42 2.3 1.20 -3.25 0.09 4 6A4A2C
+    tube 2.3 1.20 -3.25 2.3 1.20 -5.75 0.07 4 7A5A38
+    tube 2.3 2.08 -3.62 2.3 0.32 -5.38 0.07 4 7A5A38
+    tube 2.3 2.45 -4.50 2.3 -0.05 -4.50 0.07 4 7A5A38
+    tube 2.3 2.08 -5.38 2.3 0.32 -3.62 0.07 4 7A5A38
+    end
+    blob 2.8 0.15 -3.9 0.6 0.2 0.8 E8F0F0 0.3 plain
+    tube 1.2 1.2 -1.5 2.6 1.2 -1.5 0.14 5 5A4228
+    part turn 2.3 1.2 -1.5 1 0 0 14
+    at 0 0 0
+    tube 2.3 1.20 -0.25 2.3 1.82 -0.42 0.09 4 6A4A2C
+    tube 2.3 1.82 -0.42 2.3 2.28 -0.87 0.09 4 6A4A2C
+    tube 2.3 2.28 -0.87 2.3 2.45 -1.50 0.09 4 6A4A2C
+    tube 2.3 2.45 -1.50 2.3 2.28 -2.12 0.09 4 6A4A2C
+    tube 2.3 2.28 -2.12 2.3 1.83 -2.58 0.09 4 6A4A2C
+    tube 2.3 1.82 -2.58 2.3 1.20 -2.75 0.09 4 6A4A2C
+    tube 2.3 1.20 -2.75 2.3 0.58 -2.58 0.09 4 6A4A2C
+    tube 2.3 0.58 -2.58 2.3 0.12 -2.13 0.09 4 6A4A2C
+    tube 2.3 0.12 -2.13 2.3 -0.05 -1.50 0.09 4 6A4A2C
+    tube 2.3 -0.05 -1.50 2.3 0.12 -0.87 0.09 4 6A4A2C
+    tube 2.3 0.12 -0.87 2.3 0.58 -0.42 0.09 4 6A4A2C
+    tube 2.3 0.57 -0.42 2.3 1.20 -0.25 0.09 4 6A4A2C
+    tube 2.3 1.20 -0.25 2.3 1.20 -2.75 0.07 4 7A5A38
+    tube 2.3 2.08 -0.62 2.3 0.32 -2.38 0.07 4 7A5A38
+    tube 2.3 2.45 -1.50 2.3 -0.05 -1.50 0.07 4 7A5A38
+    tube 2.3 2.08 -2.38 2.3 0.32 -0.62 0.07 4 7A5A38
+    end
+    blob 2.8 0.15 -0.9 0.6 0.2 0.8 E8F0F0 0.3 plain
+    tube 1.2 1.2 1.5 2.6 1.2 1.5 0.14 5 5A4228
+    part turn 2.3 1.2 1.5 1 0 0 14
+    at 0 0 0
+    tube 2.3 1.20 2.75 2.3 1.82 2.58 0.09 4 6A4A2C
+    tube 2.3 1.82 2.58 2.3 2.28 2.12 0.09 4 6A4A2C
+    tube 2.3 2.28 2.12 2.3 2.45 1.50 0.09 4 6A4A2C
+    tube 2.3 2.45 1.50 2.3 2.28 0.88 0.09 4 6A4A2C
+    tube 2.3 2.28 0.88 2.3 1.83 0.42 0.09 4 6A4A2C
+    tube 2.3 1.82 0.42 2.3 1.20 0.25 0.09 4 6A4A2C
+    tube 2.3 1.20 0.25 2.3 0.58 0.42 0.09 4 6A4A2C
+    tube 2.3 0.58 0.42 2.3 0.12 0.87 0.09 4 6A4A2C
+    tube 2.3 0.12 0.87 2.3 -0.05 1.50 0.09 4 6A4A2C
+    tube 2.3 -0.05 1.50 2.3 0.12 2.12 0.09 4 6A4A2C
+    tube 2.3 0.12 2.12 2.3 0.58 2.58 0.09 4 6A4A2C
+    tube 2.3 0.57 2.58 2.3 1.20 2.75 0.09 4 6A4A2C
+    tube 2.3 1.20 2.75 2.3 1.20 0.25 0.07 4 7A5A38
+    tube 2.3 2.08 2.38 2.3 0.32 0.62 0.07 4 7A5A38
+    tube 2.3 2.45 1.50 2.3 -0.05 1.50 0.07 4 7A5A38
+    tube 2.3 2.08 0.62 2.3 0.32 2.38 0.07 4 7A5A38
+    end
+    blob 2.8 0.15 2.1 0.6 0.2 0.8 E8F0F0 0.3 plain
+    tube 1.2 1.2 4.5 2.6 1.2 4.5 0.14 5 5A4228
+    part turn 2.3 1.2 4.5 1 0 0 14
+    at 0 0 0
+    tube 2.3 1.20 5.75 2.3 1.82 5.58 0.09 4 6A4A2C
+    tube 2.3 1.82 5.58 2.3 2.28 5.12 0.09 4 6A4A2C
+    tube 2.3 2.28 5.12 2.3 2.45 4.50 0.09 4 6A4A2C
+    tube 2.3 2.45 4.50 2.3 2.28 3.88 0.09 4 6A4A2C
+    tube 2.3 2.28 3.88 2.3 1.83 3.42 0.09 4 6A4A2C
+    tube 2.3 1.82 3.42 2.3 1.20 3.25 0.09 4 6A4A2C
+    tube 2.3 1.20 3.25 2.3 0.58 3.42 0.09 4 6A4A2C
+    tube 2.3 0.58 3.42 2.3 0.12 3.87 0.09 4 6A4A2C
+    tube 2.3 0.12 3.87 2.3 -0.05 4.50 0.09 4 6A4A2C
+    tube 2.3 -0.05 4.50 2.3 0.12 5.12 0.09 4 6A4A2C
+    tube 2.3 0.12 5.12 2.3 0.58 5.58 0.09 4 6A4A2C
+    tube 2.3 0.57 5.58 2.3 1.20 5.75 0.09 4 6A4A2C
+    tube 2.3 1.20 5.75 2.3 1.20 3.25 0.07 4 7A5A38
+    tube 2.3 2.08 5.38 2.3 0.32 3.62 0.07 4 7A5A38
+    tube 2.3 2.45 4.50 2.3 -0.05 4.50 0.07 4 7A5A38
+    tube 2.3 2.08 3.62 2.3 0.32 5.38 0.07 4 7A5A38
+    end
+    blob 2.8 0.15 5.1 0.6 0.2 0.8 E8F0F0 0.3 plain
+
+shape RG_HERCEG_STALL
+    home place:HERZEGOVINA | 0.0135 2 16 | country stand
+    # Pomegranates, figs and bottles of wine for sale under a sunshade.
+    box 0 0.7 0 0.45 0.05 1.3 8A6A44
+    box 0 0.35 -1.1 0.35 0.35 0.06 6A4A2C
+    box 0 0.35 1.1 0.35 0.35 0.06 6A4A2C
+    repeat 4 0 0 0.3
+    blob 0.1 0.86 -1.0 0.14 0.13 0.14 B02830 plain
+    repeat 4 0 0 0.26
+    blob -0.15 0.84 0.1 0.09 0.11 0.09 5A2A4A plain
+    repeat 4 0 0 0.3
+    cyl 0.2 0.75 0.2 0.07 0.07 0.34 6 5A1420 glass
+    tube -0.6 0 0.3 -0.6 2.3 0.3 0.04 4 C8C8C8
+    dome -0.6 2.15 0.3 1.3 0.45 C8402C
+    person -0.9 0 -0.4 0 stand man top shirt D8D4C8 bottom trousers 3A342C
+
+shape RG_HERCEG_TOBACCO
+    home place:HERZEGOVINA | 0.0135 6 40 | country
+    # Strings of tobacco leaves drying on a frame by the house.
+    mirror
+    box 0 1.0 2.2 0.07 1.0 0.07 6A4A2C
+    box 0 2.0 0 0.05 0.05 2.3 6A4A2C
+    box 0 1.2 0 0.04 0.04 2.3 6A4A2C
+    repeat 9 0 0 0.48
+    box 0 1.6 -1.9 0.04 0.38 0.16 B89A38
+    repeat 9 0 0 0.48
+    box 0 0.8 -1.9 0.04 0.36 0.16 9A8A30
+    gable 0 2.15 0 0.55 2.4 0.35 0.1 8A8478 8A8478
+
+shape RG_KARST_PEN
+    home place:HERZEGOVINA | 0.0189 8 50 | country free
+    # A sheep pen of dry stone on bare karst, white rocks all about.
+    blob 3.20 0.35 0.00 0.75 0.55 0.75 A8A498 0.6 plain
+    blob 2.83 0.35 1.49 0.75 0.55 0.75 A8A498 0.6 plain
+    blob 1.82 0.35 2.63 0.75 0.55 0.75 A8A498 0.6 plain
+    blob 0.39 0.35 3.18 0.75 0.55 0.75 A8A498 0.6 plain
+    blob -1.13 0.35 2.99 0.75 0.55 0.75 A8A498 0.6 plain
+    blob -2.40 0.35 2.12 0.75 0.55 0.75 A8A498 0.6 plain
+    blob -3.11 0.35 0.77 0.75 0.55 0.75 A8A498 0.6 plain
+    blob -3.11 0.35 -0.77 0.75 0.55 0.75 A8A498 0.6 plain
+    blob -2.40 0.35 -2.12 0.75 0.55 0.75 A8A498 0.6 plain
+    blob -1.13 0.35 -2.99 0.75 0.55 0.75 A8A498 0.6 plain
+    blob 0.39 0.35 -3.18 0.75 0.55 0.75 A8A498 0.6 plain
+    blob 1.82 0.35 -2.63 0.75 0.55 0.75 A8A498 0.6 plain
+    animal sheep 0 0 0 40 stand
+    animal sheep -1 0 1 150 graze
+    blob 4.6 0.2 1.4 0.9 0.5 1.1 ACA89C 0.8 plain
+
+# --- Cyclades
+
+shape RG_NAXOS_HOUSE
+    # Whitewashed cubes stepped one on another, a blue door and shutters, bougainvillea at the corner.
+    box -0.05 0.03 0 2.4 0.03 3.8 D8D4C8
+    box -0.3 1.5 0 2.4 1.5 3.6 F0EEE6
+    box -0.9 4.2 -1.2 1.8 1.2 2.0 F4F2EA
+    box -0.3 3.1 0 2.46 0.1 3.66 E8E4D8
+    box -0.9 5.45 -1.2 1.86 0.08 2.06 E8E4D8
+    box 2.13 1.05 0.4 0.03 1.05 0.5 B
+    casements 2.1 1.0 -3.2 0 1 2.4 1.0 1 1 0.7 0.9 B lit 0.3
+    casements 2.1 1.0 1.4 0 1 2.0 1.0 1 1 0.7 0.9 B lit 0.3
+    casements 0.9 3.6 -2.8 0 1 3.2 0.9 2 1 0.55 0.75 B
+    blob 2.08 2.6 3.2 0.35 0.7 0.7 C8288A leafy
+    tube 2.2 0 3.4 2.2 2.4 3.3 0.06 4 5A4228
+
+shape RG_NAXOS_MILL
+    home place:CYCLADES | 0.0031 30 110 | country
+    # A Cycladic windmill: a round white tower, a thatched cone and the wheel of little sails.
+    cyl 0 -1 0 3.1 2.8 8 14 F0EEE6
+    spire 0 7 0 3.2 2.4 14 8A7A50
+    box 2.95 1.0 0 0.08 1.0 0.55 3A5A8A
+    box 2.75 4.6 1.4 0.06 0.4 0.3 3A5A8A
+    tube 2.6 6.4 0 4.0 6.4 0 0.18 6 5A4228
+    part turn 3.9 6.4 0 1 0 0 6 wind
+    tube 3.9 6.4 0 3.9 6.40 4.40 0.05 3 6A4E30
+    tri 3.9 6.40 1.40 3.9 6.40 4.40 3.9 7.67 4.11 E8E2D0
+    tube 3.9 6.4 0 3.9 8.60 3.81 0.05 3 6A4E30
+    tri 3.9 7.10 1.21 3.9 8.60 3.81 3.9 9.55 2.92 E8E2D0
+    tube 3.9 6.4 0 3.9 10.21 2.20 0.05 3 6A4E30
+    tri 3.9 7.61 0.70 3.9 10.21 2.20 3.9 10.59 0.95 E8E2D0
+    tube 3.9 6.4 0 3.9 10.80 0.00 0.05 3 6A4E30
+    tri 3.9 7.80 0.00 3.9 10.80 0.00 3.9 10.51 -1.27 E8E2D0
+    tube 3.9 6.4 0 3.9 10.21 -2.20 0.05 3 6A4E30
+    tri 3.9 7.61 -0.70 3.9 10.21 -2.20 3.9 9.32 -3.15 E8E2D0
+    tube 3.9 6.4 0 3.9 8.60 -3.81 0.05 3 6A4E30
+    tri 3.9 7.10 -1.21 3.9 8.60 -3.81 3.9 7.35 -4.19 E8E2D0
+    tube 3.9 6.4 0 3.9 6.40 -4.40 0.05 3 6A4E30
+    tri 3.9 6.40 -1.40 3.9 6.40 -4.40 3.9 5.13 -4.11 E8E2D0
+    tube 3.9 6.4 0 3.9 4.20 -3.81 0.05 3 6A4E30
+    tri 3.9 5.70 -1.21 3.9 4.20 -3.81 3.9 3.25 -2.92 E8E2D0
+    tube 3.9 6.4 0 3.9 2.59 -2.20 0.05 3 6A4E30
+    tri 3.9 5.19 -0.70 3.9 2.59 -2.20 3.9 2.21 -0.95 E8E2D0
+    tube 3.9 6.4 0 3.9 2.00 -0.00 0.05 3 6A4E30
+    tri 3.9 5.00 -0.00 3.9 2.00 -0.00 3.9 2.29 1.27 E8E2D0
+    tube 3.9 6.4 0 3.9 2.59 2.20 0.05 3 6A4E30
+    tri 3.9 5.19 0.70 3.9 2.59 2.20 3.9 3.48 3.15 E8E2D0
+    tube 3.9 6.4 0 3.9 4.20 3.81 0.05 3 6A4E30
+    tri 3.9 5.70 1.21 3.9 4.20 3.81 3.9 5.45 4.19 E8E2D0
+    end
+
+shape RG_PORTARA
+    home place:CYCLADES | 0.0013 70 130 | country
+    # The great marble gate of Naxos: two jambs and a lintel of an unfinished temple on a low rock.
+    blob 0 0 0 9 2.2 11 9A8E74 0.5 plain
+    box 0 2.0 0 3.5 0.4 4.5 B0A488
+    box 0 5.4 -2.35 0.65 3.1 0.6 E4DECC
+    box 0 5.4 2.35 0.65 3.1 0.6 E4DECC
+    box 0 9.1 0 0.75 0.65 3.2 E8E2D0
+    box 0 2.6 0 0.75 0.28 3.0 D8D0BC
+    box 0.7 5.4 -1.85 0.08 3.1 0.12 D0C8B4
+    box 0.7 5.4 1.85 0.08 3.1 0.12 D0C8B4
+    box 2.4 2.6 -3.2 0.5 0.3 0.9 D4CCB8
+    box -2.2 2.6 3.4 0.8 0.25 0.5 DCD4C0
+    box 2.6 2.55 2.0 0.4 0.22 0.4 D4CCB8
+
+shape RG_DOVECOTE
+    home place:CYCLADES | 0.0093 10 50 | country
+    # A Cycladic dovecote: a white two-storey tower with rows of triangles set in its upper wall and little turrets on the roof.
+    box 0 2.8 0 1.8 2.8 2.0 F0EEE6
+    box 0 5.7 0 1.95 0.12 2.15 E4E0D4
+    box 1.83 1.0 0 0.03 1.0 0.45 3A5A8A
+    tri 1.82 3.10 -1.25 1.82 3.10 -1.75 1.82 3.55 -1.50 4A4438
+    tri 1.82 3.10 -0.65 1.82 3.10 -1.15 1.82 3.55 -0.90 4A4438
+    tri 1.82 3.10 -0.05 1.82 3.10 -0.55 1.82 3.55 -0.30 4A4438
+    tri 1.82 3.10 0.55 1.82 3.10 0.05 1.82 3.55 0.30 4A4438
+    tri 1.82 3.10 1.15 1.82 3.10 0.65 1.82 3.55 0.90 4A4438
+    tri 1.82 3.10 1.75 1.82 3.10 1.25 1.82 3.55 1.50 4A4438
+    tri 1.82 3.80 -1.25 1.82 3.80 -1.75 1.82 4.25 -1.50 4A4438
+    tri 1.82 3.80 -0.65 1.82 3.80 -1.15 1.82 4.25 -0.90 4A4438
+    tri 1.82 3.80 -0.05 1.82 3.80 -0.55 1.82 4.25 -0.30 4A4438
+    tri 1.82 3.80 0.55 1.82 3.80 0.05 1.82 4.25 0.30 4A4438
+    tri 1.82 3.80 1.15 1.82 3.80 0.65 1.82 4.25 0.90 4A4438
+    tri 1.82 3.80 1.75 1.82 3.80 1.25 1.82 4.25 1.50 4A4438
+    tri 1.82 4.50 -1.25 1.82 4.50 -1.75 1.82 4.95 -1.50 4A4438
+    tri 1.82 4.50 -0.65 1.82 4.50 -1.15 1.82 4.95 -0.90 4A4438
+    tri 1.82 4.50 -0.05 1.82 4.50 -0.55 1.82 4.95 -0.30 4A4438
+    tri 1.82 4.50 0.55 1.82 4.50 0.05 1.82 4.95 0.30 4A4438
+    tri 1.82 4.50 1.15 1.82 4.50 0.65 1.82 4.95 0.90 4A4438
+    tri 1.82 4.50 1.75 1.82 4.50 1.25 1.82 4.95 1.50 4A4438
+    spire -1.7 5.8 -1.9 0.25 0.7 4 F0EEE6
+    spire -1.7 5.8 1.9 0.25 0.7 4 F0EEE6
+    spire 1.7 5.8 -1.9 0.25 0.7 4 F0EEE6
+    spire 1.7 5.8 1.9 0.25 0.7 4 F0EEE6
+    spire 0 5.8 0 0.3 0.9 4 F0EEE6
+    animal pigeon 0.8 5.82 0.6 40 perch
+    animal pigeon 1.4 5.82 -0.8 -60 perch
+
+shape RG_DONKEY_PANNIERS
+    home place:CYCLADES, place:CRETE | 0.0093 4 20 | country
+    # A donkey with baskets on its saddle and its owner walking beside it.
+    animal donkey 0 0 0 -90 walk
+    box 0.45 1.0 0 0.25 0.28 0.35 A88A50
+    box -0.45 1.0 0 0.25 0.28 0.35 A88A50
+    box 0 1.25 0 0.4 0.06 0.4 8A3A2A
+    person 0.2 0 -1.6 -90 walk elder man top shirt D8D4C8 bottom trousers 3A3A40 hat straw D8C080 carry stick
+
+shape RG_NAXOS_WALLS
+    home place:CYCLADES | 0.0249 6 50 | country
+    # Terraced dry-stone walls with a small white gate and grazing goats.
+    box 0 0.45 -3.2 0.3 0.45 2.4 A49880
+    box 0 0.45 3.2 0.3 0.45 2.4 9C9078
+    box -2.6 0.9 0 0.3 0.9 5 A09478
+    mirror
+    box 0 0.7 0.75 0.3 0.7 0.18 F0EEE6
+    box 0 0.6 0 0.05 0.5 0.55 3A5A8A
+    animal goat -1.3 0 2 30 graze
+    animal goat -1.4 0 -2 150 stand coat E8E0D0
+
+# --- Crete
+
+shape RG_CRETE_HOUSE
+    # A Cretan village house: cream render, an arched door, a flat roof with a second room above, a vine and blue chairs.
+    box -0.4 1.7 0 2.5 1.7 3.8 A
+    box -1.0 4.5 1.2 1.9 1.1 2.2 A
+    box -0.4 3.45 0 2.56 0.1 3.86 A:0.85
+    hip -1.0 5.6 1.2 1.9 2.2 0.8 0.2 B
+    tube 2.08 2.1 -1.0 2.16 2.1 -1.0 0.65 10 6A4A30
+    box 2.13 1.05 -1.0 0.03 1.05 0.65 6A4A30
+    casements 2.1 1.0 0.6 0 1 2.8 1.2 2 1 0.65 0.9 3A6A9A lit 0.3
+    box 3.0 2.6 -2.6 0.9 0.04 1.2 6A4A2C
+    box 3.8 1.3 -3.7 0.05 1.3 0.05 6A4A2C
+    blob 3.0 2.75 -2.6 1.0 0.2 1.3 4E7E30
+    box 3.0 0.45 -2.6 0.22 0.03 0.22 3A7AC0
+    box 3.0 0.22 -2.6 0.18 0.22 0.02 3A7AC0
+    box 2.8 0.7 -2.6 0.02 0.25 0.22 3A7AC0
+
+shape RG_CRETE_HOUSE_STONE
+    # A stone house of the Cretan hills with a flat roof.
+    box -0.3 2.5 0 2.4 2.5 3.0 B89C74
+    box -0.3 5.1 0 2.55 0.12 3.15 D8CCB0
+    box 2.12 1.05 0.8 0.03 1.05 0.55 3A6A9A
+    casements 2.1 2.9 -2.8 0 1 5.6 1.2 2 1 0.7 1.0 E8E0CC lit 0.3 shutters 3A6A9A
+    casements 2.1 0.9 -2.6 0 1 2.2 1.0 1 1 0.6 0.8 E8E0CC
+    box -1.4 5.5 1.6 0.4 0.3 0.6 E8E0CC
+
+shape RG_CRETE_PHAROS
+    # The old Venetian lighthouse at the end of a harbour mole: an eight-sided stone base, a tapering tower, the lantern.
+    box 0 0.2 0 5 1.2 9 A89878
+    box 0 0.9 -13 2.0 0.7 5 A09070
+    cyl 0 1.4 0 3.6 3.4 4 8 C4AA80
+    cyl 0 5.4 0 3.8 3.8 0.4 8 B09870
+    cyl 0 5.8 0 2.4 2.0 6 8 C8AE84
+    cyl 0 11.8 0 2.6 2.6 0.35 8 B09870
+    cyl 0 12.1 0 1.6 1.4 2.8 10 CCB690
+    halo 0 12.9 0 2.4 0.06 12 3A3A3A
+    cyl 0 14.9 0 1.2 1.2 1.3 8 F0E0A0 glass
+    dome 0 16.2 0 1.35 1.0 6A7A70
+    box 3.3 2.4 0 0.2 1.0 0.6 3A2A20
+
+shape RG_RAKI_STILL
+    home place:CRETE | 0.0131 6 30 | country
+    # The village still in November: a copper kettle over a wood fire, barrels and men around it.
+    box 0 0.4 0 0.8 0.4 0.8 9A8468
+    box 0.82 0.3 0 0.02 0.22 0.3 E86A20 glow
+    dome 0 1.35 0 0.65 0.6 B8703A shiny
+    cyl 0 0.8 0 0.62 0.65 0.55 12 B8703A shiny
+    tube 0 1.9 0 0 2.2 0.9 0.08 6 B8703A shiny
+    tube 0 2.2 0.9 0 1.1 1.9 0.08 6 B8703A shiny
+    cyl 0 0 1.9 0.45 0.45 0.9 10 7A5430
+    cyl 0.3 0 -1.7 0.35 0.3 0.75 10 6A4828
+    person 1.1 0 -1.2 140 stand elder man top shirt 1E1E22 bottom trousers 2A2A2E hat turban 1A1A1E
+    person -0.3 0 -2.6 90 sit man top shirt 2A2A30 bottom trousers 3A342C
+
+shape RG_CRETE_PICKUP
+    drives 8 country pace 0.8 in place:CRETE
+    home place:CRETE
+    # A farmer pickup loaded with olive sacks.
+    carbody pickup E8E4DC
+    box 0 1.0 -1.55 0.7 0.3 0.7 8A7A50
+    box 0.22 1.48 -1.2 0.4 0.18 0.32 9A8A60
+    box -0.25 1.52 -1.95 0.36 0.22 0.28 7A6A44
+
+shape RG_CRETE_HIVES_ROCK
+    home place:CRETE | 0.0218 8 50 | country
+    # Painted beehives on a stony slope above the olives.
+    box 0 0.55 -3 0.35 0.28 0.35 3A78B8
+    box 0 0.88 -3 0.42 0.05 0.42 B8B4AC
+    box 0 0.14 -3 0.25 0.14 0.3 8A8478
+    box 0 0.55 -1.8 0.35 0.28 0.35 E8E4D8
+    box 0 0.88 -1.8 0.42 0.05 0.42 B8B4AC
+    box 0 0.14 -1.8 0.25 0.14 0.3 8A8478
+    box 0 0.55 -0.6 0.35 0.28 0.35 D8A828
+    box 0 0.88 -0.6 0.42 0.05 0.42 B8B4AC
+    box 0 0.14 -0.6 0.25 0.14 0.3 8A8478
+    box 0 0.55 0.6 0.35 0.28 0.35 3A78B8
+    box 0 0.88 0.6 0.42 0.05 0.42 B8B4AC
+    box 0 0.14 0.6 0.25 0.14 0.3 8A8478
+    box 0 0.55 1.8 0.35 0.28 0.35 E8E4D8
+    box 0 0.88 1.8 0.42 0.05 0.42 B8B4AC
+    box 0 0.14 1.8 0.25 0.14 0.3 8A8478
+    box 0 0.55 3 0.35 0.28 0.35 D8A828
+    box 0 0.88 3 0.42 0.05 0.42 B8B4AC
+    box 0 0.14 3 0.25 0.14 0.3 8A8478
+    blob -1.2 0.2 0 1.0 0.7 1.3 A89880 0.8 plain
+
+# --- Corfu
+
+shape RG_CORFU_HOUSE
+    # A tall Corfiot house in ochre or old rose with green shutters and a tiled hip roof.
+    box -0.4 3.6 0 2.6 3.6 3.4 A
+    hip -0.4 7.20 0 2.6 3.40 1.3 0.3 B
+    box -0.4 7.20 0 2.66 0.08 3.46 F0EAD8
+    casements 2.2 3.4 -3.20 0 1 6.40 3.20 3 2 0.75 1.3 F0EAD8 shutters 2E5A44 lit 0.3
+    box 2.23 1.1 0 0.03 1.1 0.6 2E5A44
+    casements 2.2 0.8 -3.10 0 1 2.20 1.4 1 1 0.8 1.3 F0EAD8 shutters 2E5A44
+    casements 2.2 0.8 0.9 0 1 2.20 1.4 1 1 0.8 1.3 F0EAD8 shutters 2E5A44
+
+shape RG_CORFU_HOUSE_LOW
+    # The two-storey house of the same villages.
+    box -0.4 2.7 0 2.6 2.7 3 A
+    hip -0.4 5.40 0 2.6 3.00 1.3 0.3 B
+    box -0.4 5.40 0 2.66 0.08 3.06 F0EAD8
+    casements 2.2 3.4 -2.80 0 1 5.60 1.40 3 1 0.75 1.3 F0EAD8 shutters 2E5A44 lit 0.3
+    box 2.23 1.1 0 0.03 1.1 0.6 2E5A44
+    casements 2.2 0.8 -2.70 0 1 1.80 1.4 1 1 0.8 1.3 F0EAD8 shutters 2E5A44
+    casements 2.2 0.8 0.9 0 1 1.80 1.4 1 1 0.8 1.3 F0EAD8 shutters 2E5A44
+
+shape RG_CORFU_CHURCH
+    # A Corfiot village church with its free-standing Venetian bell tower under a red dome.
+    box -0.5 2.8 -2.5 3.0 2.8 5.0 E8D4A8
+    gable -0.5 5.6 -2.5 3.0 5.0 1.7 0.2 B05A3C E8D4A8
+    box 2.53 1.3 -2.5 0.03 1.3 0.7 4A3020
+    box 2.55 2.75 -2.5 0.05 0.12 0.95 F4EEDC
+    casements 2.5 2.4 -6.8 0 1 2.4 1.4 1 1 0.7 1.2 F4EEDC lit 0.3
+    box 0 5.5 4.8 1.5 5.5 1.5 E4CC98
+    box 0 11.1 4.8 1.7 0.15 1.7 F4EEDC
+    box 0 12.6 4.8 1.35 1.35 1.35 E4CC98
+    tube 1.3 12.9 4.8 1.4 12.9 4.8 0.5 8 2A2420
+    box 1.37 12.3 4.8 0.03 0.6 0.5 2A2420
+    box 0 14.1 4.8 1.55 0.15 1.55 F4EEDC
+    cyl 0 14.2 4.8 1.0 1.0 1.2 8 E4CC98
+    dome 0 15.4 4.8 1.15 1.3 B0442E
+    tube 0 16.6 4.8 0 17.5 4.8 0.05 4 4A4A4A
+
+shape RG_CORFU_OLIVE
+    home place:CORFU | 0.036 8 50 | country free
+    # An ancient Corfiot olive: a tall hollow twisted trunk, a high silver crown, the black nets spread beneath.
+    box 0 0.04 0 3.2 0.03 3.2 3A3A34
+    tube -0.5 0 -0.3 0.1 2.6 0.2 0.5 6 6A5C48
+    tube 0.6 0 0.4 -0.1 2.6 -0.2 0.45 6 74664E
+    tube 0.1 0 0.7 0.3 3.0 0.1 0.35 5 62543F
+    tube 0 2.6 0 2.0 5.6 1.2 0.28 5 6A5C48
+    tube 0 2.6 0 -1.8 5.8 -1.0 0.28 5 6A5C48
+    tube 0 2.8 0 -0.4 6.4 1.6 0.22 5 6A5C48
+    blob 1.8 6.4 1.0 2.4 1.7 2.4 748464 0.4
+    blob -1.8 6.6 -1.2 2.6 1.8 2.4 6A7A5C 0.4
+    blob -0.2 7.4 1.2 2.6 1.8 2.6 7E8C6C 0.4
+
+shape RG_KUMQUAT_STALL
+    home place:CORFU | 0.0103 2 16 | country stand
+    # Baskets of little oval kumquats, jars of jam and bottles of orange liqueur.
+    box 0 0.75 0 0.45 0.05 1.2 3A6A8A
+    box 0 0.37 -1.0 0.35 0.37 0.06 2E5A74
+    box 0 0.37 1.0 0.35 0.37 0.06 2E5A74
+    repeat 3 0 0 0.45
+    cyl 0.1 0.8 -0.9 0.18 0.22 0.16 8 A88A50
+    repeat 3 0 0 0.45
+    dome 0.1 0.94 -0.9 0.2 0.14 F09A18
+    repeat 4 0 0 0.24
+    cyl -0.15 0.8 0.3 0.07 0.07 0.34 6 E87818 glass
+    repeat 4 0 0 0.24
+    cyl 0.25 0.8 0.35 0.09 0.09 0.18 6 D8781E
+    tube -0.7 0 0 -0.7 2.3 0 0.04 4 C8C8C8
+    dome -0.7 2.1 0 1.3 0.45 E8E4D8
+    person -0.9 0 0.5 0 stand woman top shirt E8E4D8 bottom midiskirt 3A4A6A
+
+shape RG_CORFU_KNOLL
+    home place:CORFU | 0.0018 70 160 | country
+    # A green knoll with tall cypresses round a little white convent with its bell gable.
+    tbox 0 -3 0 15 18 0 5 0 8 10 5A7040
+    box 0 6.6 0 2.8 1.6 4.2 F0ECE0
+    gable 0 8.2 0 2.8 4.2 1.4 0.3 B05A3C F0ECE0
+    box 2.6 9.3 3.2 0.3 1.6 0.9 F0ECE0
+    tube 2.85 9.8 3.2 2.95 9.8 3.2 0.35 8 2A2420
+    casements 2.8 5.8 -3.8 0 1 7 1.4 4 1 0.6 0.9 D8D0BC lit 0.3
+    spire -4 4.0 -6 1.3 9 6 24402A
+    spire 3 4.0 -7 1.2 7 6 2A4A30
+    spire -5 4.0 0 1.3 10 6 1E3824
+    spire -3 4.0 6 1.2 8 6 24402A
+    spire 2 4.0 8 1.3 9 6 2A4A30
+    spire 6 3.0 6 1.2 6 6 1E3824
+    spire 7 4.0 -3 1.2 7 6 24402A
+    spire -7 4.0 4 1.2 7 6 2A4A30
+    spire -8 3.0 -4 1.2 6 6 1E3824
+    spire 5 4.0 2 1.1 5 6 24402A
+    spire -1 4.0 -9 1.2 8 6 2A4A30
+
+# --- Halkidiki
+
+shape RG_ARNAIA_HOUSE
+    # A house of the Halkidiki hills: a stone ground floor, a plastered upper floor with its covered wooden balcony, a tiled roof.
+    box 0.3 0.03 0 2.8 0.03 3.80 9A9078
+    box -0.6 1.45 0 2.4 1.45 3.80 A89880
+    box -0.35 4.2 0 2.65 1.3 3.80 A
+    hip -0.2 5.5 0 2.9 3.80 1.5 0.4 B
+    box 2.6 2.95 0 0.45 0.08 3.80 6A4A2C
+    repeat 3 0 0 3.70
+    box 2.95 4.2 -3.70 0.08 1.3 0.08 6A4A2C
+    railing 3.0 3.0 -3.80 0 1 7.60 0.95 6A4A2C
+    casements 2.3 3.2 -3.60 0 1 7.20 1.7 3 1 0.8 1.3 6A4A2C lit 0.3
+    box 1.83 1.05 -0.8 0.03 1.05 0.6 5A3A24
+    casements 1.8 1.0 0.2 0 1 3.40 1.0 2 1 0.6 0.8 E4DCC8
+
+shape RG_ARNAIA_HOUSE_SMALL
+    # The smaller house of the same make.
+    box 0.3 0.03 0 2.8 0.03 2.80 9A9078
+    box -0.6 1.45 0 2.4 1.45 2.80 A89880
+    box -0.35 4.2 0 2.65 1.3 2.80 A
+    hip -0.2 5.5 0 2.9 2.80 1.5 0.4 B
+    box 2.6 2.95 0 0.45 0.08 2.80 6A4A2C
+    repeat 3 0 0 2.70
+    box 2.95 4.2 -2.70 0.08 1.3 0.08 6A4A2C
+    railing 3.0 3.0 -2.80 0 1 5.60 0.95 6A4A2C
+    casements 2.3 3.2 -2.60 0 1 5.20 1.7 3 1 0.8 1.3 6A4A2C lit 0.3
+    box 1.83 1.05 -0.8 0.03 1.05 0.6 5A3A24
+    casements 1.8 1.0 0.2 0 1 2.40 1.0 2 1 0.6 0.8 E4DCC8
+
+shape RG_PROSPHORION_TOWER
+    home place:HALKIDIKI | 0.0019 60 140 | country
+    # The stone tower by the sea at Ouranoupolis: four storeys and more, small windows, a tiled pyramid roof.
+    box 0 1 0 5.4 4 5.4 9A8C70
+    box 0 9.5 0 4.4 8 4.4 B0A080
+    box 0 17.6 0 4.7 0.2 4.7 8A7A60
+    box 0 19.0 0 4.2 1.2 4.2 BCAC8C
+    hip 0 20.2 0 4.2 4.2 2.6 0.55 A85438
+    casements 4.4 7 -3.8 0 1 7.6 9 3 3 0.6 1.0 8A7A60
+    casements 4.2 18.3 -3.8 0 1 7.6 1.6 4 1 0.7 1.0 6A5A44
+    box 5.45 2.4 0 0.03 1.4 0.8 3A2A20
+    box -1 3 7.5 3 3 2 A89878
+    merlons -4 6 9.4 2 6 9.4 0.3 A89878
+
+shape RG_HONEY_STALL
+    home place:HALKIDIKI | 0.0192 2 16 | country stand
+    # Jars of pine honey on a shelf beside two hives.
+    box 0 0.75 0 0.4 0.04 1.1 8A6A44
+    box -0.3 1.25 0 0.12 0.03 1.1 8A6A44
+    box -0.3 0.65 -1.05 0.05 0.65 0.05 6A4A2C
+    box -0.3 0.65 1.05 0.05 0.65 0.05 6A4A2C
+    box 0.3 0.37 -1.05 0.05 0.37 0.05 6A4A2C
+    box 0.3 0.37 1.05 0.05 0.37 0.05 6A4A2C
+    repeat 7 0 0 0.3
+    cyl 0.1 0.79 -0.9 0.11 0.11 0.24 8 B8700E glass
+    repeat 8 0 0 0.26
+    cyl -0.3 1.28 -0.9 0.09 0.09 0.2 8 C8881C glass
+    box 0.2 0.45 1.9 0.35 0.3 0.35 3A78B8
+    box 0.2 0.8 1.9 0.42 0.05 0.42 D8D4CC
+    person -0.8 0 0 0 sit elder man top shirt 8AA8C8 bottom trousers 3A342C hat flatcap 4A4438
+
+shape RG_PINE_HIVES
+    home place:HALKIDIKI | 0.0269 8 50 | country
+    # A long row of blue hives set out under the pines for the honey flow.
+    box 0 0.5 -4 0.32 0.26 0.34 E8E4D8
+    box 0 0.8 -4 0.38 0.04 0.4 C8C4BC
+    box 0 0.12 -4 0.2 0.12 0.25 7A6A50
+    box 0 0.5 -2.85 0.32 0.26 0.34 2E6AB0
+    box 0 0.8 -2.85 0.38 0.04 0.4 C8C4BC
+    box 0 0.12 -2.85 0.2 0.12 0.25 7A6A50
+    box 0 0.5 -1.7 0.32 0.26 0.34 2E6AB0
+    box 0 0.8 -1.7 0.38 0.04 0.4 C8C4BC
+    box 0 0.12 -1.7 0.2 0.12 0.25 7A6A50
+    box 0 0.5 -0.55 0.32 0.26 0.34 E8E4D8
+    box 0 0.8 -0.55 0.38 0.04 0.4 C8C4BC
+    box 0 0.12 -0.55 0.2 0.12 0.25 7A6A50
+    box 0 0.5 0.6 0.32 0.26 0.34 2E6AB0
+    box 0 0.8 0.6 0.38 0.04 0.4 C8C4BC
+    box 0 0.12 0.6 0.2 0.12 0.25 7A6A50
+    box 0 0.5 1.75 0.32 0.26 0.34 2E6AB0
+    box 0 0.8 1.75 0.38 0.04 0.4 C8C4BC
+    box 0 0.12 1.75 0.2 0.12 0.25 7A6A50
+    box 0 0.5 2.9 0.32 0.26 0.34 E8E4D8
+    box 0 0.8 2.9 0.38 0.04 0.4 C8C4BC
+    box 0 0.12 2.9 0.2 0.12 0.25 7A6A50
+    box 0 0.5 4.05 0.32 0.26 0.34 2E6AB0
+    box 0 0.8 4.05 0.38 0.04 0.4 C8C4BC
+    box 0 0.12 4.05 0.2 0.12 0.25 7A6A50
+    person -1.4 0 1 -20 bend man full robe E8E4D8 hat hat E8E4D8

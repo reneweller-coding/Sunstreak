@@ -142,6 +142,7 @@ cotton_picking | country:AUSTRALIA, country:BRAZIL, country:MALI, country:BURKIN
 # --- Who rides along the verge ---
 riders | place:JAFFNA | field | any | 0.7 | option=bicycle
 riders | place:TERAI | field | any | 0.6 | option=rickshaw
+riders | place:VOJVODINA, place:SLAVONIA | field | any | 0.5 | option=bicycle
 riders | country:NETHERLANDS, country:DENMARK | field | any | 1.0 | option=bicycle
 riders | country:GERMANY, country:BELGIUM, country:SWEDEN, country:FINLAND, country:SWITZERLAND, country:AUSTRIA | field | any | 0.5 | option=bicycle
 riders | country:CHINA, country:VIETNAM, country:TAIWAN | field | any | 0.8 | option=bicycle
@@ -212,3 +213,10 @@ shepherd | place:BALOCHISTAN, place:THARPARKAR | field | any | 0.12 | animal=goa
 shepherd | place:MUSTANG | field | any | 0.1 | animal=goat
 washing | place:TERAI | water | any | 0.1 | fresh
 chickens | place:CHITTAGONG_HILLS, place:JAFFNA, place:TERAI | village | any | 0.06
+# --- Regions S
+shepherd | place:RHODOPE, place:HERZEGOVINA | field | warm | 0.04 | animal=sheep
+chickens | place:VOJVODINA, place:SLAVONIA, place:DOBRUJA | village | any | 0.05
+
+# --- Regions T
+shepherd | place:ZEELAND | field | warm | 0.03 | animal=sheep
+washing_line | place:GIETHOORN | village | warm | 0.05
