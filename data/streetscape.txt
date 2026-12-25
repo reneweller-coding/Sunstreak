@@ -1330,3 +1330,17 @@ tree      | place:CANCUN | PALM
 wires     | place:CHIHUAHUA, place:TORREON, place:MERIDA | loose
 wires     | place:SAN_LUIS_POTOSI, place:CUERNAVACA | tangle
 wires     | place:CANCUN | tidy
+# --- Fill M16
+tree      | place:ROSTOV_ON_DON | PLANE*2 POPLAR
+tree      | place:KRASNOYARSK | POPLAR LINDEN
+tree      | place:OMSK | POPLAR*2 LINDEN
+tree      | place:VORONEZH | LINDEN*2 none
+tree      | place:SHYMKENT | POPLAR*2 PLANE
+tree      | place:NAMANGAN | PLANE*2 WILLOW
+wires     | place:ROSTOV_ON_DON, place:OMSK | tram
+wires     | place:KRASNOYARSK, place:VORONEZH, place:NAMANGAN | loose
+wires     | place:SHYMKENT | tidy
+lamp      | place:VORONEZH, place:OMSK | LAMP_GLOBES | reach=0
+furniture | place:ROSTOV_ON_DON, place:VORONEZH | RUSSIAN_POST_BOX*0.5 BENCH_IRON*2 BIN_IRON STREET_CLOCK*0.5 BUS_SHELTER_GLASS*0.5
+furniture | place:OMSK | BENCH_IRON*2 PLANTER_FLOWERS*3 ADVERTISING_COLUMN BIN_IRON
+furniture | place:NAMANGAN | PLANTER_FLOWERS*4 DT_CA_TAPCHAN BENCH_WOOD BIN_IRON
