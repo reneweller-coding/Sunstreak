@@ -18,6 +18,9 @@
   of the United States, a pump by the door of a village house in France, a mushroom roof in Germany, round concrete roofs
   and striped tanks in Siberia, a grass roof in Iceland, hoses that hang from the ceiling in Japan, a mosque beside the
   pumps in Arabia, petrol in bottles in Benin.
+- **Guard rails, bridge railings and tunnel mouths by country:** wire ropes in New Zealand, timber beams in Canada, brown
+  steel in Japan's hills, painted posts on the bends of the Andes, low walls in Italy, balustrades on Chinese bridges. One
+  drives into a masonry arch in France, into bare rock in Norway, through a painted gate in Mexico.
 - **By the side of country roads:** kilometre stones, bus shelters from Finnish logs to coral stone, wayside crosses,
   shrines and fountains, and warning signs for the animals of the land: 73 new things in all.
 - **Working vehicles:** 46 of them in the traffic by country: post vans, refuse lorries (with the crew on the step in
