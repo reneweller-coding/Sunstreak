@@ -823,3 +823,15 @@ p | PALM | place:VALLE_DE_LOS_INGENIOS, SIERRA_MAESTRA, CIBAO, ARTIBONITE | roya
 p | PALM | place:SAMANA, GUNA_YALA | coconut palm | 1
 p | ACACIA | place:GUANACASTE | rain tree | 0.7
 p | ACACIA | place:GUANACASTE | ceiba | 0.1
+
+# --- Regions Z
+p | PINE | place:OKANAGAN | ponderosa | 1
+p | SHRUB | place:OKANAGAN, DRUMHELLER | sagebrush | 1
+p | SPRUCE | place:GASPE, CHARLEVOIX | norway spruce | 0.6
+p | SPRUCE | place:GASPE, CHARLEVOIX | silver fir | 0.4
+p | BROADLEAF | place:CHARLEVOIX, MUSKOKA | sugar maple | 0.5
+p | BROADLEAF | place:CHARLEVOIX, MUSKOKA | red maple | 0.2
+p | BROADLEAF | place:CHARLEVOIX, MUSKOKA | birch | 0.3
+p | SPRUCE | place:HAIDA_GWAII | douglas fir | 1
+p | PALM | place:BAY_ISLANDS, COCKPIT_COUNTRY, MOSQUITO_COAST | coconut palm | 1
+p | PINE | place:MOSQUITO_COAST | aleppo pine | 1
