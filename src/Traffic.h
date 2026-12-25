@@ -366,6 +366,11 @@ public:
      * @param[out] pitch     its Doppler shift
      */
     void packHeard( const PlayerCar &player, float &strength, float &pan, float &pitch ) const;
+    /**
+     * @brief Testing (--pack CLUB:ride): the pace the autopilot keeps to stay in the formation.
+     * @return m/s, 0 without such a pack
+     */
+    float ridePace() const;
 
     /**
      * @brief The pack the player is about to ride with, or rides with.

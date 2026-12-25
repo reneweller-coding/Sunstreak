@@ -215,6 +215,7 @@ void Traffic::packSpawn( float dt, const Track &track, PlayerCar &player, const 
         {
             const Segment &here = track.segment( static_cast<long>( player.m_s / SegmentLength ) );
             player.m_x = here.laneX( packLane( track, here, false, m_packs.back().m_fromKerb ) );
+            player.m_speed = m_packs.back().m_cruise;   // under way with them
         }
         m_forced.m_on = false;
         return;
@@ -396,8 +397,9 @@ void Traffic::packsStep( float dt, const Track &track, const PlayerCar &player, 
         pack.m_speed = approach( pack.m_speed, std::max( 0.0f, want ), want < pack.m_speed ? braking : rising, dt );
         if ( pack.m_ride )
         {
+            // At its own pace: glued to the speed of a player who brakes for the machine ahead, all of it would stop.
             pack.m_s = player.m_s + PackRide;
-            pack.m_speed = std::max( 0.0f, player.m_speed );
+            pack.m_speed = pack.m_cruise;
         }
         else
             pack.m_s += dir * static_cast<double>( pack.m_speed ) * dt;
@@ -423,6 +425,13 @@ void Traffic::packsStep( float dt, const Track &track, const PlayerCar &player, 
                        return p.m_size == 0 || std::none_of( m_cars.begin(), m_cars.end(),
                                                              [&]( const TrafficCar &c ) { return c.m_pack == p.m_id; } );
                    } );
+}
+
+float Traffic::ridePace() const
+{
+    for ( const Pack &pack : m_packs )
+        if ( pack.m_ride ) return pack.m_cruise;
+    return 0.0f;
 }
 
 void Traffic::packTouched( const TrafficCar &c, TrafficEvents &ev )
