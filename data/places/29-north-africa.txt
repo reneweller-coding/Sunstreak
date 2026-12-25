@@ -121,6 +121,8 @@ place GHADAMES | GHADAMES | LIBYA | DESERT | NALUT
     p ROW_HOUSES 0.3 4 28
     c F6F4EC C8A070
     landmark OF_GHADAMES_LANE 11 15
+    landmark OW_GHD_ATIQ_MOSQUE 22 34
+    landmark OW_GHD_AIN_FARAS 14 24
 
 place ADRAR | ADRAR | MAURITANIA | DESERT | ADRAR
     local أدرار

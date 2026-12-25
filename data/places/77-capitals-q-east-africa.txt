@@ -72,6 +72,7 @@ place MOGADISHU | MOGADISHU | SOMALIA | NOON | BANAADIR
     scatter AUTO_RICKSHAW 0.01 1 6
     landmark MGQ_ARCH 20 26
     landmark MGQ_MINARET 22 30
+    landmark OW_MGQ_LIGHTHOUSE 26 42
 
 place KAMPALA | KAMPALA | UGANDA | GOLDEN
     town
