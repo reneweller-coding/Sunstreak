@@ -350,3 +350,10 @@ fresh 80 | place:BATAM, place:PEKANBARU, place:DENPASAR, place:MALANG
 walls dust 0.7 | place:SERTAO
 walls damp 0.4 | place:MARAJO, place:ACRE
 fresh 85 | place:SANTA_CATARINA
+# --- Fill M38
+fresh 85 | place:GUILIN_CITY
+fresh 80 | place:WUXI
+walls dust 0.3 | place:DATONG
+walls dust 0.25 | place:CHANGZHI
+walls dust 0.18 | place:TAIYUAN
+walls damp 0.35 | place:ZUNYI

@@ -545,3 +545,5 @@ washing | place:RECONCAVO, place:MARAJO | water | any | 0.08 | fresh
 anglers | place:RECONCAVO, place:MARAJO | water | any | 0.1
 washing_line | place:SERTAO, place:ACRE | village | any | 0.08
 chickens | place:ACRE, place:SERTAO, place:RECONCAVO | village | any | 0.15
+# --- Fill M38
+anglers | place:GUILIN_CITY, place:JILIN_CITY, place:TAIYUAN, place:GUIYANG, place:ZUNYI, place:WUXI, place:CHANGZHOU | water | any | 0.07 | fresh

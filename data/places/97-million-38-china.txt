@@ -3,139 +3,332 @@
 place GUILIN_CITY | GUILIN CITY | CHINA | GOLDEN | GUANGXI
     local 桂林
     town
-    land 7E9258 748850 88946A
+    land 5E8C46 8A7A58 74985A
+    sea 0 1 -1.5
+    fresh
+    water 4A8A70 0.9
+    hills 9 6 8
+    ranges 4E6E50 8AA49C 6
+    peak dome -20 8 9 6E7E64 6E7E64 1
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.4 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.006 30 90
+    c 7AA0A8
+    p PANEL_BLOCK 0.012 40 160
+    c E0DCC8
+    p BROADLEAF 0.07 3 40
+    c 3A6A2C
+    p BAMBOO 0.012 8 45
+    p BROADLEAF 0.02 30 90
+    c 4E7A34
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter BAMBOO_RAFT 0.002 6 30
+    scatter LOTUS_POND 0.001 8 30
+    scatter TAI_CHI_GROUP 0.001 3 20
+    landmark FL_GL_TWIN_PAGODAS 30 46
+    once 3
+    landmark FL_GL_XIANGBI_HILL 45 65
+    once 3
+    landmark FL_GL_SOLITARY_BEAUTY_PEAK 38 55
+    once 3
+    landmark FL_GL_KARST_TOWER 26 80
+    once 9
 
-place CHANGCHUN | CHANGCHUN | CHINA | NIGHT | JILIN
+place CHANGCHUN | CHANGCHUN | CHINA | NOON | JILIN
     local 长春
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 648040 3E3024 78904A
+    drive 4 1.6 1.0 1
+    bends 0.15 0.15 0.1
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p GLASS_TOWER 0.02 40 180
+    c 5A7A98
+    p PANEL_BLOCK 0.035 40 180
+    c C8B49C
+    p PINE 0.02 6 40
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 6A9A40
+    p BIRCH 0.015 8 60
+    scatter TAI_CHI_GROUP 0.001 4 20
+    scatter CHESS_PLAYERS 0.001 1 8
+    scatter OUTDOOR_FITNESS_GEAR 0.001 3 15
+    landmark FL_CC_STATE_HALL 36 55
+    once 4
+    landmark FL_CC_FILM_STUDIO 32 48
+    once 3
+    landmark FL_CC_BANRUO_TEMPLE 32 50
+    once 3
 
 place JILIN_CITY | JILIN CITY | CHINA | MORNING | JILIN
     local 吉林
     town
-    land 7E9258 748850 88946A
+    land 4E7440 5E5644 648648
+    sea 0 -1 -1.5
+    fresh
+    water 4A6A78 0.9
+    hills 12 6 8
+    ranges 46624E 90A2AC 7
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.55 0.45 0.2
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.012 30 140
+    c 88A8C0
+    p PANEL_BLOCK 0.025 40 160
+    c E4E8EC
+    p PINE 0.04 5 70
+    p BROADLEAF 0.03 3 40
+    c 5E8A44
+    p BIRCH 0.012 8 60
+    scatter CHESS_PLAYERS 0.001 1 8
+    scatter TAI_CHI_GROUP 0.001 3 20
+    scatter LAKE_ROWBOAT 0.0005 8 30
+    landmark FL_JL_GREEN_SPIRE_CHURCH 26 40
+    once 4
+    landmark FL_JL_BEISHAN_TEMPLE 32 55
+    once 3
 
 place TAIYUAN | TAIYUAN | CHINA | GOLDEN | SHANXI
     local 太原
     town
-    land 7E9258 748850 88946A
-    drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    land 8A8450 A8905E 8E8E54
+    sea 0 1 -1.5
+    fresh
+    water 6A7E68 0.9
+    hills 6 3 7
+    ranges 7A7456 A8A49C 6
+    drive 4 1.3 1.0 1
+    bends 0.25 0.25 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p GLASS_TOWER 0.02 30 170
+    c 587890
+    p PANEL_BLOCK 0.03 40 170
+    c D4C0A0
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 5A8038
+    p POPLAR 0.015 10 60
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter CHESS_PLAYERS 0.001 1 8
+    scatter SKEWER_GRILL 0.001 0.8 4
+    landmark FL_TY_TWIN_PAGODAS 48 70
+    once 3
+    landmark FL_TY_JIN_TEMPLE_HALL 30 44
+    once 3
+    landmark FL_TY_VINEGAR_YARD 22 34
+    once 3
 
 place DATONG | DATONG | CHINA | HAZE | SHANXI
     local 大同
     town
-    land 7E9258 748850 88946A
+    land A49464 B89C6C 98905A
+    hills 7 3 8
+    ranges 8A7A5A B0A8A0 6
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.2 0.2 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.004 30 90
+    c 6A8090
+    p PANEL_BLOCK 0.012 60 200
+    c B8AC98
+    p POPLAR 0.03 5 60
+    p BROADLEAF 0.02 3 30
+    c 6E8A40
+    scatter CHESS_PLAYERS 0.001 1 8
+    scatter HONEYCOMB_COAL_STACK 0.001 1 5
+    scatter OUTDOOR_FITNESS_GEAR 0.0008 3 15
+    landmark FL_DT_CITY_WALL 24 36
+    once 3
+    landmark FL_DT_NINE_DRAGON_WALL 12 18
+    once 3
+    landmark FL_DT_CAVE_CLIFF 30 46
+    once 3
+    landmark FL_DT_WOODEN_PAGODA 55 80
+    once 4
 
 place CHANGZHI | CHANGZHI | CHINA | NOON | SHANXI
     local 长治
     town
-    land 7E9258 748850 88946A
+    land 7E8A48 9A7A4E 8A9450
+    hills 16 6 7
+    ranges 8A6A50 9C948C 9
+    peak table 22 14 7 9A6448 9A6448 1
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.5 0.45 0.25
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.008 30 110
+    c 6A8AA0
+    p PANEL_BLOCK 0.025 35 150
+    c C8A484
+    p BROADLEAF 0.06 3 45
+    c 4E7A34
+    p PINE 0.015 15 80
+    p POPLAR 0.012 10 60
+    scatter MAIZE_CRIB_FARM 0.0008 8 30
+    scatter CHESS_PLAYERS 0.001 1 8
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    landmark FL_CZH_SHANGDANG_GATE 30 44
+    once 3
+    landmark FL_CZH_CITY_GOD_HALL 26 40
+    once 3
+    landmark FL_CZH_TAIHANG_CLIFF 48 90
+    once 6
 
 place GUIYANG | GUIYANG | CHINA | DUSK | GUIZHOU
     local 贵阳
     town
-    land 7E9258 748850 88946A
+    land 4A7A40 8A5A40 5E8A48
+    sea 0 -1 -1.5
+    fresh
+    water 3E7060 0.9
+    hills 18 9 7
+    ranges 3E5E46 7A94A0 9
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.6 0.5 0.3
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.035 40 190
+    c 5A8098
+    p PANEL_BLOCK 0.045 30 150
+    c E0D4B8
+    p BROADLEAF 0.08 3 45
+    c 3A6A34
+    p BAMBOO 0.008 10 45
+    p BROADLEAF 0.03 25 90
+    c 2E5830
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter SKEWER_GRILL 0.002 0.8 4
+    scatter STREET_MAHJONG 0.001 1 8
+    landmark FL_GY_JIAXIU_TOWER 30 44
+    once 3
+    landmark FL_GY_WENCHANG_PAVILION 22 34
+    once 3
+    landmark FL_GY_QIANLING_HILL 45 75
+    once 4
 
 place ZUNYI | ZUNYI | CHINA | MORNING | GUIZHOU
     local 遵义
     town
-    land 7E9258 748850 88946A
+    land 568046 8E4E36 6A9050
+    sea 0 1 -1.5
+    fresh
+    water 587A60 0.85
+    hills 14 6 8
+    ranges 466648 86A09A 8
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.55 0.45 0.25
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
-    p BROADLEAF 0.05 3 40
-    c 5E9440
+    p GLASS_TOWER 0.006 30 100
+    c 6A8898
+    p PANEL_BLOCK 0.02 35 140
+    c D8D0C4
+    p BROADLEAF 0.06 3 45
+    c 467430
+    p BAMBOO 0.015 8 50
+    p PINE 0.01 20 80
+    scatter STREET_MAHJONG 0.001 1 8
+    scatter CHILI_DRYING_YARD 0.001 6 20
+    scatter PARKED_SCOOTERS 0.003 0.8 3
+    landmark FL_ZY_XIANGSHAN_TEMPLE 32 50
+    once 3
+    landmark FL_ZY_JAR_CELLAR 20 32
+    once 3
+    landmark FL_ZY_CHILLI_FLOOR 14 24
+    once 4
 
 place WUXI | WUXI | CHINA | GOLDEN | JIANGSU
     local 无锡
     town
-    land 7E9258 748850 88946A
+    land 5E8A4E 6E7A50 74985A
+    sea 0 -1 -1.5
+    fresh
+    water 6E8E84 0.9
+    hills 5 3 9
+    ranges 5E7E62 A0B8C0 3
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.45 0.4 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p GLASS_TOWER 0.02 40 180
+    c 6A94B0
+    p PANEL_BLOCK 0.025 40 160
+    c E4E0D4
     p BROADLEAF 0.05 3 40
-    c 5E9440
+    c 4A8038
+    p FLOWER_BUSH 0.012 3 20
+    p BAMBOO 0.006 10 40
+    scatter FISHING_GOZZO 0.0004 10 30
+    scatter TAIHU_ROCK 0.001 3 15
+    scatter TAI_CHI_GROUP 0.001 3 20
+    scatter LOTUS_POND 0.001 8 30
+    landmark FL_WX_QINGMING_BRIDGE 18 28
+    once 3
+    landmark FL_WX_DRAGON_LIGHT_PAGODA 45 70
+    once 4
+    landmark FL_WX_PLUM_GARDEN 24 38
+    once 3
 
 place CHANGZHOU | CHANGZHOU | CHINA | NIGHT | JIANGSU
     local 常州
     town
-    land 7E9258 748850 88946A
+    land 648848 7A6A48 7A965A
+    sea 0 1 -1.5
+    fresh
+    water 5A7260 0.85
     drive 3 1.1 0.97 0
-    bends 0.35 0.35 0.2
+    bends 0.3 0.3 0.15
     lamps 30
     posts 0
     p ROW_HOUSES 0.2 4 40
     c E0C8A0 9A5A3A
     pastel
+    p GLASS_TOWER 0.025 40 170
+    c 486888
+    p PANEL_BLOCK 0.025 40 160
+    c D8D4CC
     p BROADLEAF 0.05 3 40
     c 5E9440
+    p BAMBOO 0.008 8 40
+    p PINE 0.006 20 60
+    scatter TAIHU_ROCK 0.0008 3 15
+    scatter PARKED_SCOOTERS 0.004 0.8 3
+    scatter STREET_MAHJONG 0.001 1 8
+    landmark FL_CZ_TIANNING_PAGODA 70 100
+    once 5
+    landmark FL_CZ_WENBI_TOWER 30 46
+    once 3
+    landmark FL_CZ_MOORING_PAVILION 18 28
+    once 3

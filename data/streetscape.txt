@@ -1562,3 +1562,22 @@ tree      | place:DAVAO | BANYAN*2 PALM
 wires     | place:MAKASSAR, place:PALEMBANG, place:ANGELES | tangle
 wires     | place:MALANG, place:BANDAR_LAMPUNG, place:DENPASAR, place:DAVAO | loose
 wires     | place:PEKANBARU, place:BATAM | tidy
+
+# --- Fill M38
+tree | place:GUILIN_CITY | BANYAN*2 MAPLE
+tree | place:CHANGCHUN | LINDEN*2 POPLAR
+tree | place:JILIN_CITY | WILLOW
+tree | place:TAIYUAN | PLANE*2 WILLOW
+tree | place:DATONG | POPLAR
+tree | place:CHANGZHI | LINDEN*2 POPLAR
+tree | place:GUIYANG | PLANE BANYAN
+tree | place:ZUNYI | PLANE*2 GINKGO
+tree | place:WUXI | CHERRY*2 WILLOW
+tree | place:CHANGZHOU | GINKGO*2 PLANE
+lamp | place:CHANGCHUN | LAMP_GLOBES | reach=0
+lamp | place:TAIYUAN, place:CHANGZHOU | PLAIN
+lamp | place:GUILIN_CITY, place:WUXI | LAMP_LOTUS | reach=0
+lamp | place:GUIYANG, place:JILIN_CITY | LAMP_SOLAR | reach=1.35
+wires | place:CHANGCHUN, place:WUXI, place:CHANGZHOU | none
+wires | place:CHANGZHI, place:ZUNYI | loose
+wires | place:DATONG | tidy

@@ -581,3 +581,11 @@ frogs          | place:MARAJO | village,field | dusk,night | 0.6 | 0.45 | 300
 tropical_birds | place:ACRE, place:MARAJO, place:RECONCAVO | village,field | dawn,day | 0.5 | 0.45 | 250
 rooster        | place:SERTAO, place:MINAS_COFFEE, place:SANTA_CATARINA | village | dawn | 0.35 | 0.5 | 300
 desert_wind    | place:PAMPA_GAUCHO | field | day,dusk | 0.25 | 0.4 | 500
+
+# --- Fill M38
+temple_bell | place:TAIYUAN, place:DATONG, place:CHANGZHOU | town | dawn,day,dusk | 0.15 | 0.45 | 400
+wind_chimes | place:DATONG, place:WUXI | town | day,dusk | 0.15 | 0.40 | 130
+church_bells | place:JILIN_CITY | town | dawn,day,dusk | 0.20 | 0.55 | 500
+market | place:CHANGZHI, place:ZUNYI | town | day,dusk | 0.25 | 0.45 | 200
+frogs | place:GUILIN_CITY, place:GUIYANG | lake | dusk,night | 0.40 | 0.40 | 180
+ship_horn | place:WUXI, place:CHANGZHOU | town | any | 0.08 | 0.45 | 900

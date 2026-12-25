@@ -455,3 +455,12 @@ place:PALEMBANG       | riverside | wall=8A5A48 coping=C8B098 rail=painted paint
 place:BANDAR_LAMPUNG  | harbour   | wall=8E8678 coping=B8B0A0 tree=palm boats=HARBOUR_SAMPAN,PANGA_BOAT
 place:PEKANBARU       | riverside | wall=9A9A72 coping=D8C860 rail=painted paint=1E7A48 tree=palm boats=LAKE_ROWBOAT
 place:BATAM           | harbour   | wall=A8705A coping=C89880 rail=iron paint=E8E8E4 tree=none boats=HARBOUR_SAMPAN,LONGTAIL_BOAT
+
+# --- Fill M38
+place:GUILIN_CITY | riverside | rail=balustrade tree=banyan boats=BAMBOO_RAFT
+place:JILIN_CITY | riverside | rail=painted paint=3A6A8A tree=none boats=LAKE_ROWBOAT
+place:TAIYUAN | promenade | rail=iron tree=linden width=8
+place:GUIYANG | riverside | rail=balustrade tree=banyan
+place:ZUNYI | riverside | rail=parapet tree=maple
+place:WUXI | promenade | rail=balustrade tree=cherry boats=FL_WX_TAIHU_SAILBOAT
+place:CHANGZHOU | canal | wall=8E8C86 coping=C0BCB0 canal=24 tree=plane boats=HARBOUR_SAMPAN

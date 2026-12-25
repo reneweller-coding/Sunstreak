@@ -1689,3 +1689,14 @@ code place:BANDAR_LAMPUNG | BE:1000
 code place:PEKANBARU | BM:1000
 code place:BATAM | BP:1000
 code place:DENPASAR | DK:1000
+# --- Fill M38
+code place:GUILIN_CITY | 桂C:940 桂A:30 桂B:30
+code place:CHANGCHUN | 吉A:940 吉B:30 吉C:30
+code place:JILIN_CITY | 吉B:940 吉A:30 吉C:30
+code place:TAIYUAN | 晋A:940 晋K:30 晋H:30
+code place:DATONG | 晋B:940 晋A:30 晋F:30
+code place:CHANGZHI | 晋D:940 晋A:30 晋E:30
+code place:GUIYANG | 贵A:940 贵C:30 贵G:30
+code place:ZUNYI | 贵C:940 贵A:30 贵B:30
+code place:WUXI | 苏B:940 苏A:30 苏E:30
+code place:CHANGZHOU | 苏D:940 苏A:30 苏B:30
