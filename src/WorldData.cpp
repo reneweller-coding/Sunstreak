@@ -1366,6 +1366,8 @@ const RouteData &routeData()
 }
 
 constexpr float HomeBudget = 0.05f;   ///< the most a place strews of the shapes at home there, per segment and side
+constexpr float HomeShared = 0.018f;  ///< how much of it is left at least for its country's shapes, beside its own
+constexpr float TownOwn = 0.042f;     ///< how much of its own a town strews: something of it every 60 m of street
 
 /** @brief A shape at home somewhere: how its places strew it (a "home" line of data/landmarks). */
 struct Home
@@ -1420,7 +1422,7 @@ bool homeFits( const Home &h, const BiomeDef &d, bool named )
 /**
  * @brief Strews the data shapes in the places they call home ("home WHERE, WHERE | chance nearest farthest [smin smax]
  *        | tags"): a place takes the shapes of its country, its "COUNTRY:REGION", its "fleet:NAME" and its "place:ID",
- *        their chances scaled down together where more than HomeBudget would come.
+ *        their chances scaled down where more than HomeBudget would come, its own ones less than its country's.
  * @param[in,out] table   the biomes, the places among them
  * @param[in]     places  the places' headers
  * @param[in]     ids     their biome numbers
@@ -1616,6 +1618,8 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
         if ( keysOf[i].empty() ) continue;
         BiomeDef                 &d = table[static_cast<size_t>( ids[i] )];
         std::vector<const Home *> mine;
+        size_t                    own = 0;   // the first so many name this place or its region
+        float                     ownSum = 0.0f, sharedSum = 0.0f;
         for ( const std::string &key : keysOf[i] )
         {
             const auto it = homes.find( key );
@@ -1623,13 +1627,25 @@ void addHomes( std::vector<BiomeDef> &table, const std::vector<Header> &places, 
             for ( const Home &h : it->second )
                 if ( homeFits( h, d, key.rfind( "place:", 0 ) == 0 ) && whereFits( h.m_barred, d.m_is ) && std::none_of( mine.begin(), mine.end(),
                                                        [&]( const Home *m ) { return m->m_variant == h.m_variant; } ) )
+                {
+                    // (The keys come in the order place, region, country, part of the world, all.)
+                    const bool particular = key.rfind( "place:", 0 ) == 0 ||
+                                            ( key.rfind( "fleet:", 0 ) != 0 && key.find( ':' ) != std::string::npos );
                     mine.push_back( &h );
+                    if ( particular ) own = mine.size();
+                    ( particular ? ownSum : sharedSum ) += h.m_stand ? 0.0f : h.m_chance;
+                }
         }
-        float sum = 0.0f;
-        for ( const Home *h : mine ) sum += h->m_stand ? 0.0f : h->m_chance;
-        const float k = sum > HomeBudget ? HomeBudget / sum : 1.0f;
-        for ( const Home *h : mine )
+        // What is a place's own comes first; its country's shapes share what is left. A town shows its own often.
+        const float ownMost = HomeBudget - HomeShared;
+        float       kOwn = ownSum > ownMost ? ownMost / ownSum : 1.0f;
+        if ( builtUp( d ) && ownSum > 0.0f ) kOwn = std::min( TownOwn / ownSum, 2.5f );
+        const float left = std::max( HomeBudget - ownSum * kOwn, HomeShared );
+        const float kShared = sharedSum > left ? left / sharedSum : 1.0f;
+        for ( size_t n = 0; n < mine.size(); ++n )
         {
+            const Home *h = mine[n];
+            const float k = n < own ? kOwn : kShared;
             PropRule r{};
             r.m_kind = PropKindE::LANDMARK;
             r.m_chance = h->m_stand ? h->m_chance : h->m_chance * k;
