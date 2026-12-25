@@ -1152,13 +1152,13 @@ void fieldCropAppend( MeshBuilder &near, MeshBuilder &far, const Field &field, c
 {
     const CropLook *look = lookOf( field );
     const bool      tall = look && look->m_form == CropFormE::ROWS && look->m_height > 3.0f;
-    if ( q.m_band > ( tall ? FieldEdgeBands : FieldBodyBands ) ) return;
+    if ( q.m_band > ( field.m_behindLine ? FieldBehindLine : tall ? FieldEdgeBands : FieldBodyBands ) ) return;
     body( near, far, field, q );
 }
 
 void fieldEdgeAppend( MeshBuilder &near, MeshBuilder &far, const Field &field, const FieldQuad &q )
 {
-    if ( q.m_band > FieldEdgeBands || field.m_edge == FieldEdgeE::NONE ) return;
+    if ( q.m_band > ( field.m_behindLine ? FieldBehindLine : FieldEdgeBands ) || field.m_edge == FieldEdgeE::NONE ) return;
     const bool along = q.m_band == field.m_band0, acrossIt = q.m_segment == field.m_first;
     if ( !along && !acrossIt ) return;
     // The two lines it may run along: the field's road side and its first segment's end.

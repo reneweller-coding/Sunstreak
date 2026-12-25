@@ -31,6 +31,9 @@ constexpr float LandOffsets[] = { 0.0f, 6.0f, 15.0f, 28.0f, 44.0f, 64.0f, 95.0f,
 constexpr float HopRowAt = 0.5f;      ///< where along its segment a row stands (0..1)
 constexpr int   FieldFirstBand = 1;   ///< band k lies between LandOffsets[k] and [k + 1]; the first is the verge's
 constexpr int   FieldLastBand = 9;    ///< the last band a field may reach (its far side is LandOffsets[10])
+constexpr int   FieldBehindLine = 6;  ///< the first band behind a ground line (the land's rows lie closer there: LineField)
+constexpr int   FieldBehindViaduct = 3;   ///< and behind a fast train's viaduct
+constexpr float LineField = 45.0f;    ///< how deep that first band behind a ground line is (m)
 
 /** @brief How the fields of a place lie. */
 enum class FieldLayoutE : uint8_t
@@ -79,6 +82,7 @@ struct Field
     long             m_last = 0;                     ///< and its last
     int              m_band0 = 1;                    ///< its first band
     int              m_band1 = 1;                    ///< and its last
+    int              m_front = 1;                    ///< the band its road side lies on here (behind a railway not m_band0)
     FieldLayoutE     m_layout = FieldLayoutE::OPEN;  ///< how the fields lie here
     FieldEdgeE       m_edge = FieldEdgeE::NONE;      ///< what bounds it
     const PlantLine *m_crop = nullptr;               ///< what grows on it (nullptr: none of the table's crops)
@@ -88,6 +92,7 @@ struct Field
     const FarmLine  *m_farm = nullptr;               ///< what takes it (data/farm.txt: greenhouses, a yard, hop poles)
     int              m_side = 1;                     ///< -1 left of the road, 1 right
     bool             m_wildHedge = false;            ///< its hedges grow wild and blossom (fieldWildHedges())
+    bool             m_behindLine = false;           ///< it begins behind a ground line: its crop stands on FieldBehindLine
 };
 
 /**

@@ -172,6 +172,27 @@ Span cellAt( long pos, long n, float a, float b, uint64_t key )
 }
 
 /**
+ * @brief The first band a field may take: behind a railway where one runs on that side.
+ * @param[in] track  the road
+ * @param[in] stage  the stage
+ * @param[in] side   -1 left, 1 right
+ * @param[in] s      where along the road
+ * @return FieldFirstBand, FieldBehindViaduct or FieldBehindLine
+ */
+int firstFreeBand( const Track &track, int stage, int side, double s )
+{
+    RailStretch line;   // a ground line and its levelled land
+    if ( stageRail( track, stage, line ) && line.m_side == static_cast<float>( side ) && s > line.m_from - LineMound - 130.0 &&
+         s < line.m_to + LineMound + 130.0 )
+        return FieldBehindLine;
+    TrainStretch rails;
+    if ( stageTrain( track, stage, rails ) && rails.m_side == static_cast<float>( side ) &&
+         s >= rails.m_from - RailBefore - PortalLength && s < rails.m_to + RailAfter + PortalLength )
+        return FieldBehindViaduct;
+    return FieldFirstBand;
+}
+
+/**
  * @brief Whether the road or what stands beside it leaves no room for a field there.
  * @param[in] track    the road
  * @param[in] seed     the world's seed
@@ -196,14 +217,8 @@ bool blocked( const Track &track, uint64_t seed, long j, int side, int band, con
     const Fork   fork = track.fork( seg.m_stage );
     const double along = s - fork.m_at;
     if ( fork.m_exists && along > ForkMedian - 60.0 && along < ForkMedian + ForkPeel + 40.0 ) return true;
-    TrainStretch rails;
-    if ( band < 5 && stageTrain( track, stage, rails ) && rails.m_side == static_cast<float>( side ) &&
-         s >= rails.m_from - RailBefore - PortalLength && s < rails.m_to + RailAfter + PortalLength )
-        return true;
-    RailStretch line;
-    if ( band < 7 && stageRail( track, stage, line ) && line.m_side == static_cast<float>( side ) &&
-         s > line.m_from - LineMound - 130.0 && s < line.m_to + LineMound + 130.0 )
-        return true;   // a ground line and its levelled land
+    const int freeFrom = band <= FieldBehindLine ? firstFreeBand( track, stage, side, s ) : FieldFirstBand;
+    if ( band < freeFrom ) return true;
     // A wood stands there.
     if ( woodClose( d, seed, j, side ) > 0.0f ) return true;
     // A village's plots reach some 100 m back.
@@ -215,12 +230,14 @@ bool blocked( const Track &track, uint64_t seed, long j, int side, int band, con
     if ( water > 0.3f && band > 1 ) return true;
     if ( terrain.m_ponds > 0.4f && rule.m_layout != FieldLayoutE::PADDIES && rule.m_layout != FieldLayoutE::POLDER ) return true;
     const float edge = seg.m_halfWidth + RumbleWidth + ShoulderWidth;
-    const float l0 = static_cast<float>( side ) * ( edge + LandOffsets[band] ),
-                l1 = static_cast<float>( side ) * ( edge + LandOffsets[band + 1] );
+    // (Behind a ground line the band lies nearer the road.)
+    const bool  behind = freeFrom == FieldBehindLine;
+    const float out0 = behind ? 40.0f : LandOffsets[band], out1 = behind ? out0 + LineField : LandOffsets[band + 1];
+    const float l0 = static_cast<float>( side ) * ( edge + out0 ), l1 = static_cast<float>( side ) * ( edge + out1 );
     if ( reliefTakes( track, j, l1, edge ) ) return true;   // a canyon or a rock wall
     const float h0 = World::terrainHeight( track, j, l0, terrain, edge ),
                 h1 = World::terrainHeight( track, j, l1, terrain, edge );
-    const float slope = std::abs( h1 - h0 ) / ( LandOffsets[band + 1] - LandOffsets[band] );
+    const float slope = std::abs( h1 - h0 ) / ( out1 - out0 );
     const bool  steps = rule.m_layout == FieldLayoutE::TERRACES;
     if ( slope > ( steps ? 0.55f : rule.m_layout == FieldLayoutE::ALPINE ? 0.55f : 0.35f ) ) return true;
     if ( water > 0.0f && std::min( h0, h1 ) < terrain.m_seaLevel + 0.5f ) return true;
@@ -442,8 +459,12 @@ bool fieldAt( const Track &track, const SeasonClock &seasons, uint64_t seed, lon
     out = Field{};
     out.m_first = first + blockFrom + cell.m_from;
     out.m_last = first + blockFrom + cell.m_to - 1;
+    const int freeFrom = band <= FieldBehindLine ? firstFreeBand( track, stage, side, static_cast<double>( segment ) * SegmentLength )
+                                                 : FieldFirstBand;
     out.m_band0 = band0;
     out.m_band1 = band1;
+    out.m_front = std::max( band0, freeFrom );
+    out.m_behindLine = freeFrom == FieldBehindLine;
     out.m_layout = rule->m_layout;
     out.m_edge = rule->m_edge;
     out.m_hash = own64;

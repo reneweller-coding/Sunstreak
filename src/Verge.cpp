@@ -111,7 +111,7 @@ const std::vector<CropLook> CropTable = {
     { "oil_palms", { 96, 140, 60, 255 }, { 80, 110, 50, 255 }, { 120, 90, 60, 255 }, 0.1f, 0.0f, CropEdgeE::NONE, CropExtraE::OIL_PALMS, false, CropFormE::BARE },
     { "bananas", { 108, 156, 64, 255 }, { 84, 124, 54, 255 }, { 120, 90, 60, 255 }, 0.1f, 0.0f, CropEdgeE::NONE, CropExtraE::BANANAS, false, CropFormE::BARE },
     { "millet", { 208, 180, 102, 255 }, { 176, 148, 80, 255 }, { 226, 196, 110, 255 }, 1.7f, 0.0f, CropEdgeE::STALKS, CropExtraE::NONE, false },
-    { "sorghum", { 176, 92, 52, 255 }, { 146, 74, 44, 255 }, { 150, 66, 40, 255 }, 1.9f, 0.0f, CropEdgeE::STALKS, CropExtraE::NONE, false },
+    { "sorghum", { 158, 92, 56, 255 }, { 126, 124, 62, 255 }, { 142, 66, 42, 255 }, 1.6f, 0.0f, CropEdgeE::STALKS, CropExtraE::NONE, false },
     { "soya", { 112, 156, 62, 255 }, { 88, 128, 50, 255 }, { 128, 176, 74, 255 }, 0.65f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
     { "soya_ripe", { 196, 164, 74, 255 }, { 164, 132, 60, 255 }, { 120, 90, 60, 255 }, 0.65f, 0.0f, CropEdgeE::NONE, CropExtraE::NONE, false },
     { "potatoes", { 84, 126, 58, 255 }, { 62, 98, 46, 255 }, { 100, 76, 54, 255 }, 0.4f, 1.0f, CropEdgeE::NONE, CropExtraE::NONE, false, CropFormE::ROWS },

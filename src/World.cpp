@@ -1299,7 +1299,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                                   std::abs( sx - ( line->m_from + line->m_to ) * 0.5 ) < 70.0;
                 const float inner = std::max( 4.0f, middle - half - 1.4f ), outer = middle + half + ( halt ? 16.0f : 1.4f );
                 float       rows[LandRows] = { 0.0f, inner * 0.22f, inner * 0.46f, inner * 0.72f, inner, outer, outer + 14.0f };
-                for ( int k = 7; k < LandRows; ++k )
+                rows[FieldBehindLine + 1] = rows[FieldBehindLine] + LineField;   // (a field with its crop lies there)
+                for ( int k = FieldBehindLine + 2; k < LandRows; ++k )
                     rows[k] = std::max( LandOffsets[k], rows[k - 1] + 12.0f );
                 // Not in the valley under a road bridge (the line has its own girder there) nor under a tunnel's hill.
                 const float level = xs.m_flags & SEG_TUNNEL ? 0.0f : f * ( 1.0f - valleyDepth( track, X.m_index ) );
@@ -6080,10 +6081,10 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     }
                 }
                 // What stands on the fields near the road (FieldDraw.h): the crop, its edges, groves and bales.
-                for ( int k = FieldFirstBand; k <= FieldEdgeBands && !wet; ++k )
+                for ( int k = FieldFirstBand; k <= FieldBehindLine && !wet; ++k )
                 {
                     const Field &field = fieldOfChunk( j, si, k );
-                    if ( !field.m_rule ) continue;
+                    if ( !field.m_rule || ( k > FieldEdgeBands && !field.m_behindLine ) ) continue;
                     // The life scenes of this stretch keep their own crop.
                     if ( reservedAt( 1.0f, LandOffsets[k] + 1.0f ) || reservedAt( 4.0f, LandOffsets[k + 1] - 1.0f ) ||
                          reservedAt( 2.5f, 0.5f * ( LandOffsets[k] + LandOffsets[k + 1] ) ) )
@@ -6099,7 +6100,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
                     const bool terraced = fieldTerraced( field, q );
                     if ( !terraced ) fieldCropAppend( verge, vergeFar, field, q );
                     fieldEdgeAppend( verge, vergeFar, field, q );
-                    if ( terraced || !field.m_crop || k > FieldBodyBands ) continue;
+                    if ( terraced || !field.m_crop || ( k > FieldBodyBands && !field.m_behindLine ) ) continue;
                     const CropLook &look = cropLooks()[static_cast<size_t>( field.m_crop->m_look )];
                     const float     la0 = ra.m_lateral[si][k], la1 = ra.m_lateral[si][k + 1];
                     const float     nominal = LandOffsets[k + 1] - LandOffsets[k];
