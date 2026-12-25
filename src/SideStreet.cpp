@@ -521,6 +521,7 @@ private:
         ctx.m_fleet = m_fleet;
         ctx.m_country = m_site.m_rule->m_country;
         ctx.m_region = m_site.m_rule->m_region;
+        ctx.m_place = m_site.m_rule->m_is.m_key;
         ctx.m_winter = m_site.m_season.m_winter > 0.4f;
         const int n = 2 + static_cast<int>( hashFloat( m_site.m_seed, 8 ) * 2.0f );
         for ( int i = 0; i < n; ++i )

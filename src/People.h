@@ -226,6 +226,7 @@ struct LookContext
     FleetE      m_fleet = FleetE::EUROPE;   ///< the region of the world
     const char *m_country = nullptr;        ///< the country (BiomeDef::m_country)
     const char *m_region = nullptr;         ///< the state or province (BiomeDef::m_region)
+    int         m_place = -1;               ///< the place itself (PlaceIs::m_key; -1: not a certain one)
     bool        m_winter = false;           ///< cold: snow lies or falls
     bool        m_rain = false;             ///< it rains: an umbrella is up
     bool        m_rural = false;            ///< on a country road (loads are carried more often)
@@ -337,9 +338,10 @@ struct Look
  * @brief How particular the most particular scope of data/people.txt is that a place has.
  * @param[in] country  the place's country
  * @param[in] region   its region (may be nullptr)
- * @return 4 its region, 3 its country, 2 its part of the world, 0 none
+ * @param[in] place    its number (PlaceIs::m_key; -1: none)
+ * @return 5 the place, 4 its region, 3 its country, 2 its part of the world, 0 none
  */
-int peopleRank( const char *country, const char *region );
+int peopleRank( const char *country, const char *region, int place );
 
 /**
  * @brief How many lines of data/people.txt were wrong (a line that does not parse, a country or a region that is none).

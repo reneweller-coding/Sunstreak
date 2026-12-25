@@ -1,16 +1,16 @@
 # What people wear. The pedestrians of the towns and the country roads (src/Pedestrians.cpp) are dressed from this file:
 # the everyday clothes of every region of the world, the traditional dress of its countries and of some of their
-# regions, and the skin and hair tones of the people who live there.
+# regions and places, and the skin and hair tones of the people who live there.
 #
 #   outfit SCOPE | KIND | SHARE | WHO | GARMENTS | HEAD | CARRY | COLOURS [| WHEN]
 #   skin SCOPE | RRGGBB RRGGBB ...
 #   hair SCOPE | RRGGBB RRGGBB ...
 #   style SCOPE | WHO | word:chance ...
 #
-# SCOPE says where it holds: parts of the world, countries or regions, written as data/README.txt says. Several names
+# SCOPE says where it holds: parts of the world, countries, regions or places, written as data/README.txt says. Several names
 # make several scopes with the same line.
-# A person is dressed from the most particular scope that has something that suits them: the region, else the country,
-# else the region of the world. Skin and hair tones come the same way.
+# A person is dressed from the most particular scope that has something that suits them: the place, else its region, else
+# the country, else the region of the world. Skin and hair tones come the same way.
 #
 # KIND is everyday or traditional, or one of school worker tourist jogger nurse monk farmer office: people of that
 # kind come only where the street sends one (children in school uniform on pavements, workers, farmers on country
@@ -1535,3 +1535,7 @@ outfit region:ROMANIA/SUCEAVA | traditional | 7 | f | shirt midiskirt apron vest
 outfit region:ROMANIA/SUCEAVA | traditional | 5 | m | shirt trousers vest | hat:0.8 | stick:0.1 | top=F2F0E8 bottom=F2F0E8,2A2A30 accent=D8C8A8,3A2A20 head=2A2420
 outfit region:SERBIA/SUMADIJA | traditional | 6 | m | shirt trousers vest | flatcap:1.0 | - | top=F2F0E8,E8E4D8 bottom=4A4A38,3A3020 accent=2A2420,4A2A20 head=5A5A3A
 outfit region:SERBIA/PIROT | traditional | 9 | f | shirt longskirt apron vest | headscarf:0.95 | basket:0.2 stick:0.1 | top=E8E4D8,6A2A2A bottom=2A2A30,3A2A3A accent=A8241E,D89028 head=F2F0E8,8A1E2A
+
+# SINGLE PLACES. Where a town or a valley dresses unlike the rest of its region.
+outfit place:KALASH | traditional | 88 | f | longdress sash | headscarf:0.9 | basket:0.12 bundle:0.08 | top=1E1A1E,2A2024 accent=E87820,D8203A,E8C020,3AA860 head=C8202A,E87820,D83A7A
+outfit place:KALASH | traditional | 70 | m | tunic trousers vest | flatcap:0.75 | stick:0.12 | top=E8E4D8,C8B890,8A9A8A bottom=E8E4D8,C8B890 accent=3A3A3A,6A4A30 head=D8CCB0,8A6A48,5A4A38

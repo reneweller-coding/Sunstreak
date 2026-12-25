@@ -764,15 +764,25 @@ ModelSheet buildModelSheet( const std::string &name )
         return layout( items, 4, 11.5f, 14.0f );
     }
     if ( name.rfind( "crowd:", 0 ) == 0 )
-    {   // crowd:COUNTRY,COUNTRY ... (underscores for spaces): a row of people for each country, nine passers-by, then
-        // those in traditional dress (up to three different ones), a school child and a farmer.
+    {   // crowd:COUNTRY,COUNTRY ... (underscores for spaces; a place's ID stands for that place): a row of people for each,
+        // nine passers-by, then those in traditional dress (up to three different ones), a school child and a farmer.
         const int cols = 14;
         for ( std::string country : splitLine( name.substr( 6 ), ',' ) )
         {
-            std::replace( country.begin(), country.end(), '_', ' ' );
             LookContext ctx;
-            ctx.m_country = country.c_str();
-            ctx.m_fleet = countryInfo( country.c_str() ).m_fleet;
+            if ( const int id = biomeId( country ); id >= 0 )
+            {
+                const BiomeDef &place = biomeDef( static_cast<BiomeE>( id ) );
+                ctx.m_country = place.m_country;
+                ctx.m_region = place.m_region;
+                ctx.m_place = id;
+            }
+            else
+            {
+                std::replace( country.begin(), country.end(), '_', ' ' );
+                ctx.m_country = country.c_str();
+            }
+            ctx.m_fleet = countryInfo( ctx.m_country ).m_fleet;
             std::vector<Look> row, dressed;
             std::set<int>     seen;
             for ( uint64_t i = 1; i < 4000 && dressed.size() < 3; ++i )

@@ -4273,6 +4273,37 @@ int main( int argc, char **argv )
         check( dirndl > 15 && dirndlElsewhere == 0 && hose > 10 && kimono > 12 && sari > 60 && shuka > 150 && shukaKenya < 40 &&
                    ushanka > 100 && monks > 3 && cowboys > 120 && cowboysNY == 0,
                "dress by country and region: Bavaria, Japan, India, the Maasai, a Russian winter, Thailand, Texas" );
+        {   // A place that has lines of its own dresses its people by them, and nobody else's.
+            check( peopleLineErrors( "outfit place:KYOTO | everyday | 1 | any | shirt trousers | - | - | top=FFFFFF bottom=000000" ) == 0 &&
+                       peopleLineErrors( "outfit place:NOWHERE_AT_ALL | everyday | 1 | any | shirt trousers | - | - | top=FFFFFF bottom=000000" ) == 1,
+                   "data/people.txt: a line may name a place, but only one there is" );
+            int                      dressed = 0;
+            std::vector<std::string> alike;
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef &d = biomeDef( static_cast<BiomeE>( b ) );
+                if ( peopleRank( d.m_country, d.m_region, d.m_is.m_key ) != 5 ) continue;
+                ++dressed;
+                std::set<int> here, around;
+                for ( int winter = 0; winter < 2; ++winter )
+                    for ( uint64_t i = 0; i < 400; ++i )
+                    {
+                        LookContext ctx;
+                        ctx.m_country = d.m_country;
+                        ctx.m_region = d.m_region;
+                        ctx.m_fleet = countryInfo( d.m_country ).m_fleet;
+                        ctx.m_winter = winter > 0;
+                        around.insert( pickLook( ctx, hash64( i + 5000 ) ).m_outfit );
+                        ctx.m_place = d.m_is.m_key;
+                        here.insert( pickLook( ctx, hash64( i + 5000 ) ).m_outfit );
+                    }
+                if ( std::includes( around.begin(), around.end(), here.begin(), here.end() ) )
+                    alike.push_back( biomeKey( static_cast<BiomeE>( b ) ) );
+            }
+            for ( const std::string &key : alike ) std::printf( "      its own clothes are never worn: %s\n", key.c_str() );
+            std::printf( "      %d places dress their people by lines of their own\n", dressed );
+            check( dressed > 0 && alike.empty(), "a place with clothes of its own shows them, its neighbours do not" );
+        }
         {   // The people of each land: skin, hair and what is plausible on its streets.
             auto bright = []( Color c ) { return ( 30 * c.r + 59 * c.g + 11 * c.b ) / 100; };
             auto fair = [bright]( const Look &l ) { return !l.m_old && bright( l.m_hair ) > 90; };

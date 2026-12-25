@@ -1006,6 +1006,7 @@ bool Stage::person( float u, float v, float theta, const Who &w, bool play )
     lc.m_fleet = m_site.m_ctx.m_fleet;
     lc.m_country = m_site.m_ctx.m_country;
     lc.m_region = m_site.m_ctx.m_region;
+    lc.m_place = m_site.m_ctx.m_is.m_key;
     lc.m_winter = m_site.m_ctx.m_winter;
     lc.m_rural = true;
     Look look = pickLook( lc, id );
@@ -2531,6 +2532,7 @@ void hangLine( Stage &s, Vector3 a, Vector3 b, float sag, int most )
     lc.m_fleet = fleet;
     lc.m_country = s.m_site.m_ctx.m_country;
     lc.m_region = s.m_site.m_ctx.m_region;
+    lc.m_place = s.m_site.m_ctx.m_is.m_key;
     lc.m_rural = true;
     float x = 0.15f + 0.25f * s.rnd();
     for ( int i = 0; i < most && s.m_out.m_clothCount < s.m_out.m_clothCap; ++i )
@@ -3056,6 +3058,7 @@ void lifeSeller( LifeOut &out, const LifeContext &ctx, uint64_t seed, Vector3 po
     lc.m_fleet = ctx.m_fleet;
     lc.m_country = ctx.m_country;
     lc.m_region = ctx.m_region;
+    lc.m_place = ctx.m_is.m_key;
     lc.m_winter = ctx.m_winter;
     lc.m_rural = true;
     Look look = pickLook( lc, hash64( seed ) );

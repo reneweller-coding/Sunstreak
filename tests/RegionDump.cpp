@@ -454,6 +454,7 @@ void dumpPeople( Out &out, const BiomeDef &d, BiomeE b )
     LookContext ctx;
     ctx.m_country = d.m_country;
     ctx.m_region = d.m_region;
+    ctx.m_place = d.m_is.m_key;
     ctx.m_fleet = countryInfo( d.m_country ).m_fleet;
     auto look = [&]( const char *what, uint64_t seed )
     {

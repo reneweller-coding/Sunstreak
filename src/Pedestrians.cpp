@@ -236,6 +236,7 @@ Walker *Pedestrians::add( const Track &track, double s, int side, float frac, Wa
     LookContext     ctx;
     ctx.m_country = place.m_country;
     ctx.m_region = place.m_region;
+    ctx.m_place = place.m_is.m_key;
     ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
     ctx.m_winter = world.m_winter > 0.4f || world.m_snow > 0.2f;
     ctx.m_rain = world.m_rain > 0.25f;

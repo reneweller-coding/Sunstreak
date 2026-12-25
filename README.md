@@ -621,8 +621,8 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --model-sheet NAME            testing: a sheet of models up close instead of the game: cars, bodies, bikes,
                                   drives1.., traffic1|2, police, scooters, trucks, people1..3, heads, seated, hitch,
                                   scenes1.., regions1..4, towns1.., roadside1.., boats1.., trains, animals1..,
-                                  ornaments, plates1.. (the number plates), crowd:COUNTRY,COUNTRY (a row of
-                                  people for each country, _ for a space)
+                                  ornaments, plates1.. (the number plates), crowd:COUNTRY,PLACE (a row of
+                                  people for each, _ for a space in a country's name)
     --sound-test NAME FILE.wav    testing: write a sound of the places to a file and end; the names mix (several at
                                   once) and list (print the names, no file) are special
     --own-traffic                 testing: every vehicle is one of the place's own, where it has any

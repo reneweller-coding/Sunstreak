@@ -401,6 +401,7 @@ void Traffic::fall( TrafficCar &c, const CrashBody &after, float dvs, float dvx,
     LookContext     ctx;
     ctx.m_country = place.m_country;
     ctx.m_region = place.m_region;
+    ctx.m_place = place.m_is.m_key;
     if ( place.m_country ) ctx.m_fleet = countryInfo( place.m_country ).m_fleet;
     // A rider is a grown-up, whatever the place's clothes are picked from.
     auto rider = [&]()

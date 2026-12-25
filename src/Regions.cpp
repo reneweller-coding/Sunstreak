@@ -123,7 +123,7 @@ std::array<int, TopicCount> ranksOf( BiomeE b )
     set( TopicE::PLATES, plateRank( plateContext( b ) ) );
     set( TopicE::LANGUAGE, shopLanguageRank( d ) );
     set( TopicE::PHRASES, phraseRank( d.m_country ) );
-    set( TopicE::PEOPLE, peopleRank( d.m_country, d.m_region ) );
+    set( TopicE::PEOPLE, peopleRank( d.m_country, d.m_region, d.m_is.m_key ) );
     set( TopicE::HOUSES, houseRank( d ) );
     const StreetRanks street = streetRanks( d );
     set( TopicE::LAMPS, street.m_lamp );

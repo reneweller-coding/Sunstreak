@@ -30,7 +30,7 @@ namespace
 
 int g_peopleErrors = 0;   ///< lines of data/people.txt that did not parse
 
-/** @brief The outfits, skin and hair tones of one scope (a region of the world, a country, a part of a country). */
+/** @brief The outfits, skin and hair tones of one scope (a region of the world, a country, a part of a country, a place). */
 struct PeopleScope
 {
     std::vector<int>   m_outfits;   ///< indices into PeopleData::m_outfits
@@ -45,7 +45,7 @@ struct PeopleScope
 struct PeopleData
 {
     std::vector<Outfit>               m_outfits;   ///< every outfit
-    std::map<std::string, PeopleScope> m_scopes;    ///< by "fleet:NAME", "country:NAME" or "region:COUNTRY/REGION"
+    std::map<std::string, PeopleScope> m_scopes;    ///< by "fleet:NAME", "country:NAME", "region:COUNTRY/REGION" or "place:NUMBER"
 };
 
 /**
@@ -86,10 +86,10 @@ bool parseColors( const std::string &text, std::vector<Color> &out )
 }
 
 /**
- * @brief The scopes a scope word names: parts of the world, countries and regions (data/README.txt).
+ * @brief The scopes a scope word names: parts of the world, countries, regions and places (data/README.txt).
  * @param[in]  word  the word
  * @param[out] keys  the scopes' keys
- * @return false if it is wrong (an unknown fleet, country or region, or a kind people are not dressed by)
+ * @return false if it is wrong (an unknown fleet, country, region or place, or a kind people are not dressed by)
  */
 bool parseScope( const std::string &word, std::vector<std::string> &keys )
 {
@@ -104,6 +104,8 @@ bool parseScope( const std::string &word, std::vector<std::string> &keys )
             keys.push_back( "country:" + w.m_name );
         else if ( w.m_kind == WhereKindE::REGION && parseWhere( "region:" + w.m_name, one ) )
             keys.push_back( "region:" + w.m_name );
+        else if ( w.m_kind == WhereKindE::PLACE && parseWhere( "place:" + w.m_name, one ) )
+            keys.push_back( "place:" + std::to_string( one.m_in.m_places.front() ) );
         else
             return false;
     }
@@ -379,22 +381,27 @@ const PeopleData &people()
         } );
 }
 
+/** @brief How many scopes a place has: itself, its part of the country, the country, the region of the world. */
+constexpr int ScopeCount = 4;
+
 /**
  * @brief The scopes of a place, from the most particular to the region of the world.
  * @param[in]  d       the data
  * @param[in]  ctx     where
- * @param[out] scopes  the part of the country, the country, the region of the world (nullptr where nothing is said)
+ * @param[out] scopes  the place, the part of the country, the country, the region of the world (nullptr where nothing
+ *                     is said)
  */
-void scopesOf( const PeopleData &d, const LookContext &ctx, const PeopleScope *scopes[3] )
+void scopesOf( const PeopleData &d, const LookContext &ctx, const PeopleScope *scopes[ScopeCount] )
 {
     auto find = [&]( const std::string &key ) -> const PeopleScope *
     {
         const auto it = d.m_scopes.find( key );
         return it == d.m_scopes.end() ? nullptr : &it->second;
     };
-    scopes[0] = ctx.m_country && ctx.m_region ? find( std::string( "region:" ) + ctx.m_country + "/" + ctx.m_region ) : nullptr;
-    scopes[1] = ctx.m_country ? find( std::string( "country:" ) + ctx.m_country ) : nullptr;
-    scopes[2] = find( std::string( "fleet:" ) + fleetName( ctx.m_fleet ) );
+    scopes[0] = ctx.m_place >= 0 ? find( "place:" + std::to_string( ctx.m_place ) ) : nullptr;
+    scopes[1] = ctx.m_country && ctx.m_region ? find( std::string( "region:" ) + ctx.m_country + "/" + ctx.m_region ) : nullptr;
+    scopes[2] = ctx.m_country ? find( std::string( "country:" ) + ctx.m_country ) : nullptr;
+    scopes[3] = find( std::string( "fleet:" ) + fleetName( ctx.m_fleet ) );
 }
 
 /**
@@ -460,16 +467,17 @@ int peopleErrors()
     return ( people(), g_peopleErrors );
 }
 
-int peopleRank( const char *country, const char *region )
+int peopleRank( const char *country, const char *region, int place )
 {
     LookContext ctx;
     ctx.m_country = country;
     ctx.m_region = region;
+    ctx.m_place = place;
     ctx.m_fleet = countryInfo( country ).m_fleet;
-    const PeopleScope *scopes[3];
+    const PeopleScope *scopes[ScopeCount];
     scopesOf( people(), ctx, scopes );
-    for ( int k = 0; k < 3; ++k )
-        if ( scopes[k] ) return 4 - k;
+    for ( int k = 0; k < ScopeCount; ++k )
+        if ( scopes[k] ) return 5 - k;
     return 0;
 }
 
@@ -507,7 +515,7 @@ int peopleLineErrors( const std::string &text )
 
 float styleChance( const LookContext &ctx, bool female, StyleE style )
 {
-    const PeopleScope *scopes[3];
+    const PeopleScope *scopes[ScopeCount];
     scopesOf( people(), ctx, scopes );
     const size_t s = female ? 1 : 0;
     for ( const PeopleScope *sc : scopes )
@@ -559,7 +567,7 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
 {
     const PeopleData &d = people();
     // The scopes from the most particular to the region of the world.
-    const PeopleScope *scopes[3];
+    const PeopleScope *scopes[ScopeCount];
     scopesOf( d, ctx, scopes );
     const uint64_t person = seed >> 3, variant = seed & 7;
     auto           roll = [&]( uint64_t k ) { return hashFloat( person * 0x9E3779B1ull + 17, k ); };
@@ -664,12 +672,12 @@ Look pickLook( const LookContext &ctx, uint64_t seed )
     const uint64_t vh = hash64( static_cast<uint64_t>( chosen + 2 ) * 977 + variant * 31 + ( look.m_female ? 7 : 0 ) +
                                 ( ctx.m_winter ? 4001 : 0 ) + ( ctx.m_rain ? 9001 : 0 ) + ( ctx.m_rural ? 1301 : 0 ) );
     auto           vroll = [&]( uint64_t k ) { return hashFloat( vh, k ); };
-    const PeopleScope *skins = scopes[0] && !scopes[0]->m_skin.empty()   ? scopes[0]
-                               : scopes[1] && !scopes[1]->m_skin.empty() ? scopes[1]
-                                                                         : scopes[2];
-    const PeopleScope *hairs = scopes[0] && !scopes[0]->m_hair.empty()   ? scopes[0]
-                               : scopes[1] && !scopes[1]->m_hair.empty() ? scopes[1]
-                                                                         : scopes[2];
+    const PeopleScope *skins = nullptr, *hairs = nullptr;
+    for ( const PeopleScope *sc : scopes )
+    {
+        if ( sc && !skins && !sc->m_skin.empty() ) skins = sc;
+        if ( sc && !hairs && !sc->m_hair.empty() ) hairs = sc;
+    }
     look.m_skin = pickColor( skins ? skins->m_skin : std::vector<Color>(), vroll( 1 ), Color{ 214, 170, 140, 255 } );
     look.m_hair = pickColor( hairs ? hairs->m_hair : std::vector<Color>(), vroll( 2 ), Color{ 52, 38, 28, 255 } );
     // In a mixed land skin and hair are drawn apart: dark skin takes dark hair, not the fair of the same list.
