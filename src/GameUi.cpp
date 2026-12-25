@@ -1952,9 +1952,9 @@ void Game::drawRecords()
     for ( int p = 0; p < PaintCount; ++p ) paints += m_records.paintUnlocked( p ) ? 1 : 0;
     for ( int r = 0; r < RimCount; ++r ) rims += m_records.rimsUnlocked( r ) ? 1 : 0;
     for ( int d = 0; d < DecalCount; ++d ) decals += m_records.decalUnlocked( d ) ? 1 : 0;
-    drawText( format( "PAINTS %d/%d    RIMS %d/%d    DECALS %d/%d", paints, PaintCount, rims, RimCount, decals,
+    drawText( format( "PAINTS %d/%d  RIMS %d/%d  DECALS %d/%d", paints, PaintCount, rims, RimCount, decals,
                       DecalCount ),
-              x + 430.0f * u, uy + 6.0f * u, 10.5f * u, Ink );
+              x + 430.0f * u, uy + 6.0f * u, 9.5f * u, Ink );
     drawText( "CAREER POINTS", x + 430.0f * u, uy + 32.0f * u, 11.0f * u, Dim );
     drawText( Records::pointsText( m_records.m_points ), x + 430.0f * u, uy + 48.0f * u, 14.0f * u, Gold );
     drawText( "BACK", W * 0.5f, y + h - 34.0f * u, 14.0f * u, Accent, AlignE::CENTER );

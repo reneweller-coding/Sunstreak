@@ -1987,6 +1987,17 @@ void Game::frame( float dt )
             if ( m_options.m_action == "siren" ) m_traffic.sirenNow();
             if ( m_options.m_action == "oncoming" ) m_traffic.oncomingNow();
             if ( m_options.m_action == "overtaker" ) m_traffic.oncomingNow( 900.0 );
+            if ( m_options.m_action == "garage" ) m_state = StateE::GARAGE;
+            if ( m_options.m_action == "records" ) m_state = StateE::RECORDS;
+            if ( m_options.m_action == "fall" ) m_car.impact( -25.0f, 3.0f, 1.0f, true );
+            if ( m_options.m_action == "pillion" )
+            {
+                m_passenger.m_state = PassengerStateE::ABOARD;
+                m_passenger.m_job = JobE::HITCHHIKER;
+                m_passenger.m_destS = m_car.m_s + 5000.0;
+                m_passenger.m_to = m_track->stageBiome( m_track->stageAt( m_passenger.m_destS ) );
+                m_passenger.m_timeLeft = 300.0f;
+            }
             {
                 static const char *crashes[] = { "crash_scooters", "crash_car", "crash_truck", "crash_oncoming",
                                                  "crash_rest",     "crash_own", "crash_own_big" };
@@ -3582,7 +3593,7 @@ void Game::handleEvents()
         for ( int i = 0; i < 6; ++i )
         {
             Particle p;
-            p.m_pos = poseLocal( pose, r.range( -0.4f, 0.4f ), 0.35f, -m_car.m_spec.m_length * 0.5f - 0.1f );
+            p.m_pos = poseLocal( pose, m_car.m_spec.m_bike ? -0.16f : r.range( -0.4f, 0.4f ), 0.35f, -m_car.m_spec.m_length * 0.5f - 0.1f );
             p.m_vel = Vector3Add( Vector3Scale( pose.m_forward, m_car.m_speed - r.range( 3.0f, 8.0f ) ),
                                   Vector3{ 0, r.range( 0, 1 ), 0 } );
             p.m_maxLife = r.range( 0.06f, 0.14f );
@@ -3984,14 +3995,15 @@ void Game::emitParticles( float dt )
     }
     if ( m_car.m_boosting )
     {
-        for ( int i = emitCount( 90.0f, dt, r ); i > 0; --i )
+        // A motorcycle has one exhaust, on its right, and a small flame.
+        for ( int i = emitCount( bike ? 45.0f : 90.0f, dt, r ); i > 0; --i )
         {
             Particle p;
-            p.m_pos = poseLocal( pose, ( i % 2 ? 0.35f : -0.35f ), 0.32f, -m_car.m_spec.m_length * 0.5f - 0.05f );
+            p.m_pos = poseLocal( pose, bike ? -0.16f : i % 2 ? 0.35f : -0.35f, 0.32f, -m_car.m_spec.m_length * 0.5f - 0.05f );
             p.m_vel = Vector3Add( Vector3Scale( pose.m_forward, m_car.m_speed - 7.0f ),
                                   Vector3{ r.range( -0.4f, 0.4f ), r.range( -0.2f, 0.4f ), 0.0f } );
             p.m_maxLife = r.range( 0.07f, 0.13f );
-            p.m_size = r.range( 0.12f, 0.22f );
+            p.m_size = r.range( 0.12f, 0.22f ) * ( bike ? 0.4f : 1.0f );
             p.m_color = Color{ 110, 170, 255, 255 };
             p.m_glow = 2.5f;
             m_particles.emit( p );

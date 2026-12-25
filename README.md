@@ -569,7 +569,7 @@ Settings and records: `%APPDATA%\Sunstreak\settings.ini` (Windows), `~/.config/s
     --rally N                     start rally N (1..10)
     --journey N                   start journey N (1..)
     --daily                       start the daily challenge
-    --action replay|photo|reload|save|siren|oncoming|overtaker T   testing: the replay, the photo mode, reading the
+    --action replay|photo|reload|save|siren|oncoming|overtaker|garage|records|fall|pillion T   testing: the replay, the photo mode, reading the
                                   data again, saving the run, an ambulance or fire engine close by, three vehicles
                                   coming the other way close by, or further off with the last overtaking the others
                                   (ONCOMING TRAFFIC on, DENSE), after T seconds

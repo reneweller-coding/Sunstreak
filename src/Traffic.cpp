@@ -447,7 +447,7 @@ void Traffic::throwRider( const Look &look, Color helmet, double s, float x, flo
     r.m_helmet = helmet;
     r.m_s = s;
     r.m_x = x;
-    r.m_vs = std::min( vs, RiderSpeed );
+    r.m_vs = std::min( vs, 1.8f * RiderSpeed );   // slides about as far as the machine: both stay in sight
     r.m_vx = clampf( vx, -3.0f, 3.0f );
     r.m_vh = 1.5f;
     r.m_air = r.m_h;
