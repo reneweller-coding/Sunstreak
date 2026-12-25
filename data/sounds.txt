@@ -401,3 +401,8 @@ seagulls | place:COXS_BAZAR | coast | dawn,day,dusk | 0.35 | 0.50 | 350
 # --- Own C6
 scooters       | place:FREETOWN, place:KIGALI | town | dawn,day,dusk,night | 0.60 | 0.45 | 180
 market         | place:FREETOWN | town | day,dusk | 0.20 | 0.45 | 200
+# --- Fill M01
+market   | place:MECCA, place:MEDINA, place:NAJAF, place:KARBALA | town | dawn,day,dusk,night | 0.30 | 0.50 | 220
+seagulls | place:DAMMAM | town,coast | dawn,day | 0.15 | 0.40 | 300
+ship_horn | place:BASRA, place:DAMMAM | town | any | 0.08 | 0.40 | 900
+brass_bells | place:NAJAF, place:KARBALA, place:MOSUL | town | day | 0.10 | 0.35 | 120

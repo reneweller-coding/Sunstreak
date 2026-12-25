@@ -132,3 +132,8 @@ walls dust 0.35 | place:BARIND, place:JAMUNA_CHARS
 # Kigali is swept: plastic bags banned, a monthly day of common cleaning.
 fresh 90 | place:KIGALI
 cars 6 0.12 | place:KIGALI
+# --- Fill M01
+fresh 80 | place:MECCA, place:MEDINA, place:ERBIL
+fresh 72 | place:DAMMAM, place:KHAMIS_MUSHAIT, place:MOSUL
+cars 30 0.25 | place:MECCA, place:MEDINA, place:DAMMAM
+walls dust 0.3 | place:NAJAF, place:KARBALA

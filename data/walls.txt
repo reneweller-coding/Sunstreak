@@ -274,3 +274,8 @@ wall | place:ODESA | WINDOWS=5 PLAIN=4 IVY=3
 
 # --- Fill M44
 wall | place:DONETSK | WINDOWS=4 FLOWERS=3 FIGURES=2 PLAIN=2
+# --- Fill M01
+wall | place:MECCA, place:MEDINA | WINDOWS=7 PLAIN=3
+wall | place:HOFUF, place:KHAMIS_MUSHAIT | PLAIN=5 WINDOWS=4 FIGURES=1
+wall | place:MOSUL | PLAIN=5 WINDOWS=5
+wall | place:NAJAF, place:KARBALA | PLAIN=4 WINDOWS=5 TILES=1
