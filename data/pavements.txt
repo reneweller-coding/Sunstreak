@@ -438,3 +438,18 @@ CONCRETE | country:PHILIPPINES, country:EAST TIMOR | BAB4A6 9A9284 | size=1.3
 CONCRETE | country:CAMBODIA, country:MYANMAR | B4A894 948468 | size=0.6
 CONCRETE | country:INDIA, country:PAKISTAN, country:BANGLADESH, country:SRI LANKA | B4A48C 8A765E | size=0.6
 EARTH    | country:AFGHANISTAN | B0906C 927254 | size=1.0
+# --- Detail 4
+CONCRETE | country:USA, country:CANADA | BCB8AE 8A867C | size=1.6
+SETTS    | country:BRAZIL | CAC4B6 6E6A64 | kerb=D8D6CC,C8C6BC | size=0.6
+TILES    | country:ARGENTINA, country:URUGUAY | C6B49A 8E7866 | size=0.2
+CONCRETE | country:CHILE, country:PARAGUAY, country:VENEZUELA | B6B0A4 8C867A | size=1.0
+CONCRETE | country:PERU, country:MEXICO | B4ACA0 8C8478 | kerb=DCB428,CCA620 | size=1.2
+HEX      | country:BOLIVIA, country:ECUADOR | A8A298 827C72 | size=0.35
+BRICK    | country:COLOMBIA | AC6A50 8A4E3A | size=0.25
+CONCRETE | country:COSTA RICA, country:PANAMA, country:BELIZE, country:GUATEMALA, country:HONDURAS, country:EL SALVADOR, country:NICARAGUA | ACA698 827C70 | size=1.3
+CONCRETE | country:JAMAICA, country:BAHAMAS, country:BARBADOS, country:GRENADA, country:SAINT VINCENT, country:SAINT LUCIA, country:DOMINICA, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:TRINIDAD AND TOBAGO, country:DOMINICAN REPUBLIC, country:HAITI, country:GUYANA, country:SURINAME | C2BAA6 968C78 | size=1.8
+CONCRETE | country:AUSTRALIA | BEB6A6 989082 | kerb=9C9A96,8E8C88 | size=1.4
+CONCRETE | country:NEW ZEALAND | 74726E 62605C | kerb=B8B4AC,ACA8A0 | size=1.5
+EARTH    | country:KIRIBATI, country:TUVALU, country:MARSHALL ISLANDS, country:NAURU, country:MICRONESIA | D6CAAE B6A88C | size=0.8
+EARTH    | country:PAPUA NEW GUINEA, country:SOLOMON ISLANDS, country:VANUATU | 9C7C5C 7C6046 | size=1.0
+CONCRETE | country:FIJI, country:SAMOA, country:TONGA, country:PALAU | BCB6A8 8E887A | size=1.6

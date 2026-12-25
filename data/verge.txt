@@ -234,3 +234,11 @@ tall wild cane | country:PHILIPPINES | all | pampas | 0.10
 dry season grass | country:EAST TIMOR | 6-11 | grass_gold | 0.25
 cosmos | country:SOUTH KOREA, country:NORTH KOREA | 9-10 | flowers_pink | 0.25
 wild ginger | country:BRUNEI | all | ginger | 0.10
+
+# --- Detail 4
+black-eyed susans | country:USA | 6-9 | flowers_yellow | 0.06
+chicory | country:USA | 6-9 | flowers_blue | 0.04
+hibiscus | country:JAMAICA, country:BAHAMAS, country:BARBADOS, country:GRENADA, country:SAINT VINCENT, country:SAINT LUCIA, country:DOMINICA, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:TRINIDAD AND TOBAGO, country:CUBA, country:DOMINICAN REPUBLIC, country:HAITI, country:SAMOA, country:TONGA, country:FRENCH POLYNESIA, country:TUVALU, country:KIRIBATI, country:MARSHALL ISLANDS, country:MICRONESIA, country:PALAU, country:NAURU | all | flowers_red | 0.04
+guinea grass | country:JAMAICA, country:BAHAMAS, country:BARBADOS, country:GRENADA, country:SAINT VINCENT, country:SAINT LUCIA, country:DOMINICA, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:TRINIDAD AND TOBAGO, country:CUBA, country:DOMINICAN REPUBLIC, country:HAITI, country:EL SALVADOR | all | grass_lush | 0.15
+allamanda | country:BAHAMAS, country:BARBADOS, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:FRENCH POLYNESIA | all | flowers_yellow | 0.04
+broad leaves | country:JAMAICA, country:DOMINICA, country:SAINT LUCIA, country:SAINT VINCENT, country:GRENADA, country:TRINIDAD AND TOBAGO, country:PALAU, country:MICRONESIA, country:SAMOA | all | broadleaf | 0.10

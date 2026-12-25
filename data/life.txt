@@ -271,3 +271,10 @@ boat_launch | place:NORTHLAND, TROBRIAND | water | any | 0.05
 # --- Detail 3
 bench | country:RUSSIA | town | warm | 0.05
 boat_launch | country:MALDIVES, country:EAST TIMOR | water | any | 0.06 | sea
+
+# --- Detail 4
+cricket | country:SAMOA, country:TUVALU | village | any | 0.07
+baseball | country:PALAU | village | any | 0.06
+basketball | country:MARSHALL ISLANDS, country:MICRONESIA | village | any | 0.05
+petanque | country:FRENCH POLYNESIA, country:VANUATU | village | any | 0.06
+street_food | country:EL SALVADOR, country:HONDURAS, country:PARAGUAY, country:HAITI | town | any | 0.05
