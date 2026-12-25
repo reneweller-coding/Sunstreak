@@ -394,3 +394,6 @@ market         | place:PADUA | town | day | 0.25 | 0.45 | 200
 tram_bell      | place:DONETSK | town | dawn,day,dusk,night | 0.35 | 0.55 | 250
 seagulls       | place:GAZA | town | dawn,day,dusk | 0.20 | 0.45 | 300
 market         | place:GAZA | town | day,dusk | 0.30 | 0.45 | 200
+# --- Own C8
+market         | place:HOI_AN | town | day,dusk | 0.35 | 0.50 | 220
+ship_horn      | place:CHONGQING | town | any | 0.10 | 0.45 | 900

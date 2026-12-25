@@ -481,3 +481,7 @@ TERRAZZO | place:HUIZHOU  | B8B4A8 8A8A84 | size=0.8
 BRICK    | place:ZHANJIANG | A86A4A 7A4A34 | size=0.3
 SLABS    | place:ZHONGSHAN | B4A89C 887C72 | size=0.6
 SLABS    | place:SHANTOU | A8A8A4 7A7A78 | size=0.8
+# --- Own C8
+SLABS    | place:LHASA     | A8A49C 807C74 | size=0.6
+SETTS    | place:HARBIN    | A49C94 706862 | size=0.2
+SLABS    | place:CHONGQING | 8A8A86 6A6A66 | size=0.6

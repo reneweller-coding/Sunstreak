@@ -195,7 +195,7 @@ tree | place:KOLKATA | BANYAN*2 NEEM
 tree | place:JAIPUR | NEEM
 tree | place:COLOMBO | PALM*3 BANYAN
 tree | place:BUKHARA | PLANE
-tree | place:LHASA | LINDEN
+tree | place:LHASA | WILLOW*2 POPLAR*2
 wires | place:HANOI, place:SAIGON, place:PHNOM_PENH, place:MANILA | tangle
 wires | place:KOLKATA | tangle tram
 wires | place:JAIPUR, place:BUKHARA, place:LHASA | loose
@@ -1203,3 +1203,9 @@ tree | place:HUIZHOU | BANYAN WILLOW
 tree | place:ZHAOQING | WILLOW BANYAN
 lamp | place:ZHANJIANG | LAMP_SOLAR | reach=1.35
 lamp | place:DONGGUAN | PLAIN
+# --- Own C8
+lamp      | place:HOI_AN | LAMP_RED_LANTERN | reach=0.7
+lamp      | place:HARBIN | LAMP_CANDELABRA | reach=0
+tree      | place:CHONGQING | BANYAN
+tree      | place:HARBIN | LINDEN*2 POPLAR
+tree      | place:BEIJING | LINDEN*2 GINKGO CYPRESS

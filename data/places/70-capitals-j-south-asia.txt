@@ -283,3 +283,5 @@ place HUE | HUE | VIETNAM | MIST | THUA THIEN HUE
     scatter BASKET_BOAT 0.004 10 40
     landmark HUE_NOON_GATE 34 42
     landmark HUE_SEVEN_TOWER 22 28
+    landmark OW_HUE_FLAG_TOWER 60 90
+    landmark OW_HUE_QUOC_HOC 26 40

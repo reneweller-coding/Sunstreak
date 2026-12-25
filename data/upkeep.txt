@@ -125,3 +125,8 @@ fresh 85 | place:DONGGUAN
 fresh 85 | place:ZHONGSHAN
 walls damp 0.45 | place:SHANTOU
 walls peel 0.3 | place:SHANTOU
+# --- Own C8
+fresh 85 | place:SHANGHAI, place:BEIJING, place:GUANGDONG, place:HANGZHOU, place:NANJING, place:QINGDAO, place:CHENGDU, place:CHANGSHA, place:HAINAN
+cars 8 0.12 | place:SHANGHAI, place:BEIJING, place:GUANGDONG, place:HANGZHOU, place:NANJING, place:QINGDAO, place:CHENGDU, place:CHANGSHA, place:HAINAN
+walls damp 0.6 | place:HOI_AN, place:HUE
+walls peel 0.3 | place:HOI_AN, place:HUE
