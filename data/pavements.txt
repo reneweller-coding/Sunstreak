@@ -375,3 +375,8 @@ SLABS    | place:FLORENCE       | 8E8C84 66645E | size=0.9
 SLABS    | place:BERLIN         | B4AEA2 7A766E | size=0.9
 BRICK    | place:HAMBURG, place:BREMEN | A0604C 764638 | size=0.25
 SLABS    | place:ATHENS         | D8D2C4 ACA698 | size=0.6
+
+# --- Detail 6
+WAVES    | place:LISBON | E8E4D8 3A3A3E | size=0.9
+TILES    | place:BARCELONA | B8B4AC A8A49C | size=0.6
+SETTS    | place:MADRID, place:SANTIAGO | C0B8A8 A89E8C | size=0.5
