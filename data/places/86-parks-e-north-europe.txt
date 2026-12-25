@@ -3,120 +3,297 @@
 place HOGE_VELUWE | HOGE VELUWE | NETHERLANDS | GOLDEN
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+roam deer 3 8 18 55 graze 3
+roam roedeer 1 3 9 35 walk 2
+roam boar 2 6 10 35 walk 2
+roam fox 1 1 9 30 run 1
+    land B8A868 8A7A50 C8B078
+    verge C0A870
+    water 3A5A6A
+    hills 6 0 0 0.3
+    drive 2 0.25 0.98 7
+    bends 0.45 0.4 0.3
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p SHRUB 0.6 2 45 0.35 0.6
+    c 8A4E86
+    p PINE 0.2 6 150 0.7 1.1
+    p BIRCH 0.09 8 120 0.7 1.0
+    p GRASS_TUFT 0.2 2 40
+    c C8B060
+    p DEAD_TREE 0.012 6 60 0.5 0.8
+    p DUNE 0.008 60 220 0.4 0.7
+    c E0C890
+    landmark EU_SAND_DRIFT 45 90 1.2
+    landmark EU_HUNTING_LODGE 80 130 1.2
+    scatter EU_RED_DEER 0.009 14 40 1.1 1.3
+    scatter EU_MOUFLON 0.009 10 35 1.1 1.3
+    scatter EU_BOAR 0.008 10 30 1.1 1.3
+    scatter EU_FOX 0.008 9 25 1.1 1.3
+    scatter EU_SAND_DRIFT 0.006 40 120 0.6 0.9
 
-place MULLERTHAL | MULLERTHAL | LUXEMBOURG | MIST
+place MULLERTHAL | MULLERTHAL | LUXEMBOURG | MORNING
 park forest
 parkname NATURE PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
-    bends 0.5 0.45 0.4
+roam roedeer 1 3 9 35 graze 3
+roam deer 2 4 16 45 walk 2
+roam boar 2 5 12 35 walk 1
+roam fox 1 1 9 30 run 1
+    land 5A8A3E 4E7A36 6A8448
+    water 4A7A6A
+    hills 24 10 10
+    drive 2 0.3 0.97 6
+    bends 0.65 0.45 0.45
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    fog 0.0007
+    cliffs both 34 60 strata C4A468 8A7448 gap 0.45
+    p BROADLEAF 0.45 4 150 0.9 1.3
+    c 4A8034
+    p OAK 0.08 7 90
+    p BROADLEAF 0.3 8 40 0.8 1.2
+    c 447A30
+    p FERN 0.3 1 30
+    p BOULDER 0.03 6 50 0.5 1.0
+    c B89C64
+    landmark EU_SANDSTONE_TOWERS 60 90 1.3
+    landmark EU_SCHIESSENTUEMPEL 60 80
+    scatter EU_SANDSTONE_TOWERS 0.008 24 55 0.5 0.8
+    scatter EU_ROE_DEER 0.01 10 28 1.1 1.3
+    scatter EU_BOAR 0.008 10 30 1.1 1.3
+    scatter EU_FOX 0.008 9 25 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.009 10 30 1.1 1.3
 
-place HIGH_FENS | HIGH FENS | BELGIUM | MIST
+place HIGH_FENS | HIGH FENS | BELGIUM | OVERCAST
 park wetland
 parkname NATURE RESERVE
-    land 7A9A50 6E8E48 8A9A58
+roam roedeer 1 3 14 50 graze 3
+roam deer 2 5 25 60 graze 2
+roam crane 2 5 14 50 walk 2
+roam boar 2 4 14 40 walk 1
+    land B0A050 8A8440 A89050
+    verge 908448
+    water 342A1C
     hills 3 0 0 0.3
-    drive 2 0.2 0.95 4
+    drive 2 0.2 0.95 6
     bends 0.3 0.3 0.1
     posts 0
-    p REEDS 0.25 2 60
-    p BROADLEAF 0.06 10 150
-    c 5E8A44
+    p GRASS_TUFT 0.6 2 60
+    c C8A84C
+    p REEDS 0.12 4 60
+    c B09A58
+    p SHRUB 0.22 3 90 0.3 0.6
+    c 8A5478
+    p BIRCH 0.045 10 130 0.5 0.8
+    p SPRUCE 0.035 60 200 0.7 1.1
+    p DEAD_TREE 0.015 8 70 0.5 0.8
+    landmark EU_SIGNAL_TOWER 60 100 1.2
+    landmark EU_FEN_BOARDWALK 9 14 1.2
+    scatter EU_CRANES 0.009 14 40 1.1 1.3
+    scatter EU_ROE_DEER 0.008 12 35 1.1 1.3
+    scatter EU_BOAR 0.008 12 35 1.1 1.3
+    scatter EU_RED_DEER 0.007 18 45 1.1 1.3
 
 place MAJJISTRAL | MAJJISTRAL | MALTA | NOON
 park coast
 parkname NATURE PARK
-    land 7A9A58 6E8E50 8A9A68
+roam rabbit 1 4 9 30 run 3
+roam sheep 4 9 18 55 walk 1
+roam gull 2 5 12 40 walk 2
+roam falcon 1 1 20 50 walk 1
+    land A89058 8E7C44 B89C64
+    verge B89A68
+    water 14709A 0.95
     hills 14 4 4
-    drive 2 0.2 0.95 7
-    bends 0.45 0.4 0.35
+    drive 2 0.2 0.97 6
+    bends 0.5 0.4 0.35
+    sea 1 0 -14
     posts 0
-    p SHRUB 0.2 2 80 0.5 1
-    c 5E7E48
-    p ROCK 0.08 3 60
+    p SHRUB 0.3 2 80 0.3 0.6
+    c 6A7A40
+    p FLOWER_BUSH 0.08 3 50 0.3 0.6
+    c D8C030
+    p PRICKLY_PEAR 0.03 6 60
+    p ROCK 0.16 3 60
+    c D0B480
+    p BOULDER 0.025 8 70 0.5 1.0
+    c D8BC84
+    landmark EU_COAST_TOWER 30 50 1.2
+    landmark EU_LIMESTONE_CLIFF 60 120
+    scatter EU_GOAT_HERD 0.008 11 35 1.1 1.3
+    scatter EU_SHEEP_FLOCK 0.009 14 40 1.1 1.3
+    scatter EU_RUBBLE_WALL 0.006 12 40 1.0 1.2
 
 place THY | THY | DENMARK | MORNING
 park coast
 parkname NATIONAL PARK
-    land 7A9A58 6E8E50 8A9A68
-    hills 14 4 4
+roam deer 3 7 20 60 graze 3
+roam roedeer 1 3 9 35 walk 2
+roam crane 2 4 18 55 walk 1
+roam fox 1 1 9 30 run 1
+    land B4A864 98945A D0BC84
+    verge C0AC78
+    water 3A6A7A
+    hills 10 3 3
     drive 2 0.2 0.95 7
-    bends 0.45 0.4 0.35
+    bends 0.45 0.35 0.3
+    sea 1 0 -7
     posts 0
-    p SHRUB 0.2 2 80 0.5 1
-    c 5E7E48
-    p ROCK 0.08 3 60
+    p GRASS_TUFT 0.65 2 70
+    c C4C078
+    p SHRUB 0.2 3 80 0.3 0.6
+    c 6E6A40
+    p PINE 0.08 15 140 0.4 0.7
+    p DUNE 0.012 45 180 0.3 0.6
+    c DCC894
+    landmark EU_DUNE_LIGHTHOUSE 60 100
+    landmark EU_BEACH_CUTTERS 30 60
+    scatter EU_RED_DEER 0.011 16 40 1.1 1.3
+    scatter EU_ROE_DEER 0.008 10 30 1.1 1.3
+    scatter EU_CRANES 0.009 14 40 1.1 1.3
+    scatter EU_FOX 0.008 9 25 1.1 1.3
 
 place JOTUNHEIMEN | JOTUNHEIMEN | NORWAY | ALPINE | INNLANDET
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+roam reindeer 5 14 18 70 walk 3
+roam moose 1 2 25 60 graze 1
+roam fox 1 1 9 30 run 1
+roam sheep 3 7 12 45 graze 1
+    land 7A8250 6A7244 8A8874
+    verge 807E60
+    water 2A9A80 0.95
+    hills 30 14 14 0.1
+    ranges 4E545C C8D4E0 15
+    drive 2 0.25 0.95 6
+    bends 0.65 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p ROCK 0.2 3 90
+    c 6E706C
+    p BOULDER 0.035 8 90 0.6 1.2
+    c 62645E
+    p SHRUB 0.15 3 60 0.3 0.5
+    c 6A6A34
+    p BIRCH 0.06 8 90 0.4 0.6
+    p SNOWBANK 0.03 15 90 0.6 1.0
+    p PEAK 0.006 160 400
+    c 50545C
+    landmark EU_JOTUN_PEAKS 190 230
+    landmark EU_BESSEGGEN 70 120
+    scatter WL_REINDEER 0.011 12 40 1.1 1.3
+    scatter WL_MOOSE_POND 0.008 14 40 1.1 1.3
+    scatter EU_FOX 0.008 9 25 1.1 1.3
+    scatter EU_EAGLE_ROCK 0.008 12 35 1.1 1.3
 
 place SAREK | SAREK | SWEDEN | ARCTIC | NORRBOTTEN
 park tundra
 parkname NATIONAL PARK
-    land 8A8A58 7E8250 94905E
-    hills 24 8 8
-    ranges 6A7078 E8ECF2 12
-    drive 2 0.12 0.95 6
-    bends 0.4 0.35 0.35
+roam reindeer 6 16 14 70 walk 3
+roam moose 1 2 20 60 graze 2
+roam bear 1 1 35 70 walk 1
+    land 9A8A44 8A7A3C A89454
+    verge 8A8050
+    water 6AA498
+    hills 22 8 8
+    ranges 4A525C D8E0EA 14
+    drive 2 0.1 0.95 6
+    bends 0.45 0.35 0.35
     posts 0
-    p SHRUB 0.25 2 80 0.4 0.7
-    c 8A6A40
-    p ROCK 0.08 3 60
+    p SHRUB 0.4 2 90 0.4 0.8
+    c A8642A
+    p BIRCH 0.14 5 120 0.4 0.7
+    c C89A30
+    p GRASS_TUFT 0.3 2 50
+    c C0A448
+    p ROCK 0.07 3 60
+    p PEAK 0.006 180 420
+    c 585E66
+    landmark EU_SKIERFE 150 200
+    scatter WL_REINDEER 0.011 11 40 1.1 1.3
+    scatter WL_MOOSE_POND 0.009 12 35 1.1 1.3
+    scatter WL_BEARS_STREAM 0.008 14 40 1.1 1.3
+    scatter EU_EAGLE_ROCK 0.008 14 40 1.1 1.3
 
 place OULANKA | OULANKA | FINLAND | MORNING | NORTH OSTROBOTHNIA
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
+roam reindeer 3 8 10 40 walk 3
+roam moose 1 2 18 50 graze 1
+roam bear 1 1 30 60 walk 1
+roam squirrel 1 2 9 20 run 1
+    land 6A8A40 5E7A38 8A8A50
+    verge 8A7A50
+    water 2E4650
+    hills 14 5 5
+    drive 2 0.25 0.95 6
     bends 0.5 0.45 0.4
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p SPRUCE 0.4 4 150 0.7 1.2
+    p PINE 0.18 5 150
+    p BIRCH 0.1 6 90
+    p SHRUB 0.3 2 30 0.25 0.4
+    c 8A5A2A
+    p ROCK 0.04 4 50
+    c 9A7064
+    landmark EU_HANGING_BRIDGE 60 80
+    landmark EU_DOLOMITE_RAPIDS 60 90
+    scatter WL_REINDEER 0.01 11 30 1.1 1.3
+    scatter WL_BEARS_STREAM 0.009 12 30 1.1 1.3
+    scatter EU_SWANS 0.009 14 35 1.1 1.3
+    scatter WL_MOOSE_POND 0.008 14 35 1.1 1.3
 
 place SKAFTAFELL | SKAFTAFELL | ICELAND | OVERCAST
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
-    drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+roam sheep 2 5 12 45 graze 3
+roam fox 1 1 9 30 run 1
+roam puffin 3 8 10 25 walk 1
+    land 7A8040 6A7038 4A4844
+    verge 3E3C3A
+    water 5A7A84
+    hills 8 2 2
+    ranges 3A3E46 E8F0F6 15
+    drive 2 0.15 0.97 6
+    bends 0.35 0.35 0.3
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p ROCK 0.18 3 90
+    c 34322F
+    p SHRUB 0.3 3 90 0.3 0.6
+    c 6A7A34
+    p LUPIN 0.14 3 50
+    p BIRCH 0.1 8 90 0.35 0.6
+    p GRASS_TUFT 0.25 2 40
+    c A09A50
+    p PEAK 0.005 200 420
+    c 3C3C40
+    landmark EU_GLACIER_TONGUE 90 130
+    landmark EU_SVARTIFOSS 45 65 1.2
+    scatter EU_SHEEP_FLOCK 0.011 12 40 1.1 1.3
+    scatter EU_FOX 0.008 9 25 1.1 1.3
+    scatter EU_SWANS 0.008 14 40 1.1 1.3
 
-place SUMAVA | SUMAVA | CZECHIA | MIST
+place SUMAVA | SUMAVA | CZECHIA | MORNING
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
-    drive 2 0.3 0.97 7
+roam deer 2 5 14 45 graze 3
+roam roedeer 1 3 9 35 walk 2
+roam moose 1 1 25 55 graze 1
+roam boar 2 5 12 35 walk 1
+    land 5E8440 527A38 7A7A48
+    water 1C2A2E
+    hills 24 10 10
+    drive 2 0.3 0.97 6
     bends 0.5 0.45 0.4
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    fog 0.0009
+    p SPRUCE 0.48 4 150 0.8 1.3
+    p BROADLEAF 0.06 8 90
+    p DEAD_TREE 0.04 6 80 0.7 1.1
+    c A8A49C
+    p FERN 0.2 1 25
+    p ROCK 0.05 3 40
+    p BOULDER 0.02 7 50 0.5 0.9
+    landmark EU_POLEDNIK_TOWER 70 110
+    landmark EU_BLACK_LAKE 60 90
+    scatter EU_LYNX 0.008 10 25 1.1 1.3
+    scatter WL_MOOSE_POND 0.008 14 35 1.1 1.3
+    scatter EU_RED_DEER 0.009 12 35 1.1 1.3
+    scatter WL_FALLEN_GIANT 0.01 10 30 1.1 1.3
