@@ -48,6 +48,10 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 
 | | |
 |:---:|:---:|
+| ![On the Autobahn A8, the other direction behind the barrier](docs/screenshots/autobahn-a8.jpg) | ![Riding with a club on Route 66](docs/screenshots/club-route-66.jpg) |
+| On the Autobahn A8, the other direction behind the barrier | Riding with a club on Route 66 |
+| ![A roadhouse in Arizona](docs/screenshots/roadhouse-arizona.jpg) | ![The bagger in the garage, with a club's patch](docs/screenshots/garage-bagger.jpg) |
+| A roadhouse in Arizona | The bagger in the garage, with a club's patch |
 | ![Elephants in Amboseli below Kilimanjaro](docs/screenshots/amboseli-kilimanjaro.jpg) | ![Between the granite walls of Yosemite](docs/screenshots/yosemite.jpg) |
 | Elephants in Amboseli below Kilimanjaro | Between the granite walls of Yosemite |
 | ![Racing the Shinkansen below Mount Fuji](docs/screenshots/mount-fuji.jpg) | ![A village below the Annapurna range](docs/screenshots/annapurna-village.jpg) |
