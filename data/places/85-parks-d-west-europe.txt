@@ -3,119 +3,281 @@
 place CAIRNGORMS | CAIRNGORMS | SCOTLAND | OVERCAST
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam reindeer 3 8 14 50 graze 3
+roam stag 2 5 18 65 graze 2
+roam rabbit 1 3 9 25 run 1
+roam highland 2 4 14 40 graze 1
+    sea 0 0.7 -5
+    fresh
+    water 3A5A6E
+    land 76704A 6A6844 6E5A5E
+    verge 6A7440
+    hills 34 16 -2
+    ranges 565868 E4E8EE 11
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
+    p PINE 0.14 8 110
+    p BIRCH 0.04 8 60
+    p GRASS_TUFT 0.3 1 40
+    c 9A8A50
     p ROCK 0.08 3 60
+    landmark CAIRNGORM_CASTLE 55 70 1
+    floating
+    landmark CAIRNGORM_TOR 40 70 1.4
+    scatter CAIRNGORM_TOR 0.005 60 200 0.8 1.3
+    scatter RED_DEER_STAGS 0.008 10 30 1.1 1.3
+    scatter WL_REINDEER 0.008 10 30 1.1 1.3
 
 place KILLARNEY | KILLARNEY | IRELAND | RAIN
 park forest
 parkname NATIONAL PARK
-    land 6A9A50 608E48 7A9060
-    hills 26 8 8
+roam stag 1 4 16 50 graze 3
+roam sika 2 5 14 45 walk 2
+roam cow 2 4 14 40 graze 1
+    sea 0 1 -5
+    fresh
+    water 46606A
+    land 4E8A3A 447E34 56784A
+    hills 28 12 8
+    ranges 4A5A56 8A9A98 11
     drive 2 0.3 0.97 7
     bends 0.5 0.45 0.4
     posts 0
-    p BROADLEAF 0.3 5 150
-    c 4E8440
-    p FERN 0.15 1 20
+    p BROADLEAF 0.34 6 150
+    c 447A34
+    p OAK 0.08 7 80
+    p FERN 0.25 1 25
+    p STONE_WALL 0.05 3 4
+    landmark KILLARNEY_ROSS_CASTLE 55 70 1
+    floating
+    landmark KILLARNEY_TORC_FALL 18 26 1
+    scatter RED_DEER_STAGS 0.008 10 30
+    scatter ROE_DEER 0.004 10 30
+    scatter WL_FALLEN_GIANT 0.008 10 26
 
 place TEIDE | TEIDE | SPAIN | DESERT | CANARY ISLANDS
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam rabbit 1 3 9 25 run 2
+roam brownsheep 2 4 18 55 walk 1
+roam falcon 1 1 14 45 walk 0.5
+    land B08A5A A47E52 8A5E46
+    verge 9A7A54
+    hills 16 5 3
+    ranges 8A5A44 A87C5C 9
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p LAVA_ROCK 0.1 3 80
+    p ROCK 0.1 3 70
+    c 9A7050
+    p SHRUB 0.14 2 60 0.4 0.8
+    c 8A8A62
+    p PINE 0.006 40 160 0.6 0.9
+    landmark TEIDE_PEAK 420 460 1.5
+    landmark ROQUE_CINCHADO 50 70 1.1
+    scatter TEIDE_PEAK 0.004 420 600 1.3 1.7
+    scatter ROQUE_CINCHADO 0.003 90 200 0.6 1
 
 place DONANA | DONANA | SPAIN | GOLDEN | ANDALUSIA
 park wetland
 parkname NATIONAL PARK
-    land 7A9A50 6E8E48 8A9A58
+roam horse 3 7 14 55 graze 2
+roam deer 3 8 16 60 walk 3
+roam boar 2 5 12 40 walk 1
+roam lynx 1 1 12 30 walk 1
+roam redcow 2 5 18 55 graze 1
+    sea 0 1 -2
+    fresh
+    water 6A8A8A
+    land 9A9A54 8E8E4C A89A66
+    verge A89058
     hills 3 0 0 0.3
     drive 2 0.2 0.95 4
     bends 0.3 0.3 0.1
     posts 0
-    p REEDS 0.25 2 60
-    p BROADLEAF 0.06 10 150
-    c 5E8A44
+    p REEDS 0.4 2 60
+    p GRASS_TUFT 0.3 1 40
+    c A8A048
+    p UMBRELLA_PINE 0.07 10 150
+    p SHRUB 0.08 3 60
+    c 6A8244
+    landmark DONANA_FLAMINGOS 40 48 1.2
+    floating
+    scatter DONANA_FLAMINGOS 0.014 36 90 1 1.3
+    floating
+    scatter WL_FLAMINGOS 0.007 9 12 1 1.2
+    scatter WL_NEST_TREE 0.006 12 30
+    scatter BIRD_HIDE 0.004 10 25
+    scatter CAMARGUE_HORSE 0.01 10 30
 
 place MADRIU | MADRIU VALLEY | ANDORRA | ALPINE
 park mountain
 parkname WORLD HERITAGE VALLEY
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam horse 2 6 14 40 graze 3
+roam browncow 2 5 14 40 graze 2
+roam ibex 2 5 18 45 walk 1
+roam marmot 1 3 9 22 run 1
+    sea 0 0.4 -5
+    fresh
+    water 2A8A96
+    land 6E8E48 648442 7E8070
+    hills 36 18 14
+    ranges 6A707C E8ECF2 15
     drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    bends 0.65 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p PINE 0.2 6 120
+    p SPRUCE 0.06 8 100
+    p ROCK 0.1 3 60
+    p STONE_WALL 0.08 3 4
+    cliffs both 40 150 granite 8E8880 5A544E gap 0.35 falls 0.5
+    landmark MADRIU_BORDA 14 22 1
+    landmark MADRIU_FARGA 14 24 1
+    scatter MADRIU_BORDA 0.004 14 28
+    scatter MARMOTS 0.01 8 20
+    scatter ALPINE_IBEX 0.008 9 24
 
 place PENEDA_GERES | PENEDA GERES | PORTUGAL | MORNING
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam pony 3 7 14 50 graze 3
+roam longhorn 2 4 14 40 walk 2
+roam wolf 1 2 30 60 walk 0.5
+roam ibex 2 4 18 45 walk 1
+    sea 0 0.4 -5
+    fresh
+    water 2A8A7A
+    land 6E8A44 62803C 8A8272
+    hills 34 16 8
+    ranges 6A7070 A8A8A0 11
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p OAK 0.14 6 100
+    p PINE 0.07 10 120
+    p FERN 0.16 1 20
+    p ROCK 0.1 3 60
+    c A09A90
+    p BOULDER 0.03 12 100
+    c 9A948A
+    p STONE_WALL 0.07 3 4
+    landmark GERES_ESPIGUEIROS 24 34 1
+    landmark GERES_FALL 16 26 1.2
+    scatter GERES_ESPIGUEIROS 0.003 26 60
+    scatter GERES_FALL 0.003 16 30 0.8 1
 
-place ECRINS | ECRINS | FRANCE | ALPINE | PROVENCE
+place ECRINS | ECRINS | FRANCE | ALPINE | AUVERGNE-RHONE-ALPES
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam ibex 2 6 16 50 walk 3
+roam sheep 6 12 12 45 graze 2
+roam marmot 1 3 9 22 run 1
+roam vulture 1 1 20 50 walk 0.3
+    land 6E9048 628642 8A8A78
+    hills 34 18 16
+    ranges 626878 EEF2F8 18
+    water 6AC0CC
     drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    bends 0.65 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    tunnels 0.04
+    p PINE 0.12 6 110
+    p SPRUCE 0.08 8 110
+    p ROCK 0.1 3 60
+    cliffs left 30 180 granite 8A847E 5A5450 gap 0.35 falls 0.6
+    landmark ECRINS_BARRE 360 420 1.5
+    scatter ECRINS_BARRE 0.004 380 560 1.3 1.7
+    scatter ALPINE_IBEX 0.01 9 24
+    scatter MARMOTS 0.01 8 20
+    scatter WL_FALLEN_GIANT 0.003 12 30
 
 place BERCHTESGADEN | BERCHTESGADEN | GERMANY | ALPINE | BAVARIA
 park mountain
 parkname NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam deer 2 6 16 50 graze 3
+roam ibex 2 4 18 45 walk 1
+roam marmot 1 3 9 20 run 1
+roam browncow 2 5 12 30 graze 1
+    sea 0 1 -6
+    fresh
+    water 146E62
+    land 4E8A3C 447E36 8A8A7A
+    hills 32 14 4
+    ranges 767C86 F0F4FA 17
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p SPRUCE 0.26 6 120
+    p BROADLEAF 0.08 6 90
+    c 4A7E34
+    p ROCK 0.07 3 50
+    cliffs left 26 260 limestone A8A49A 6E6A62 gap 0.2 falls 0.5
+    landmark WATZMANN 240 270 1.2
+    floating
+    scatter WATZMANN 0.005 240 300 1.1 1.3
+    floating
+    landmark BARTHOLOMA 55 64 1.1
+    floating
+    landmark KOENIGSSEE_BOAT 42 55 1.2
+    floating
+    scatter KOENIGSSEE_BOAT 0.004 45 110
+    floating
+    scatter ALPINE_IBEX 0.006 9 24
+    scatter MARMOTS 0.006 8 14
 
 place SWISS_PARK | IL FUORN | SWITZERLAND | MORNING
 park mountain
 parkname SWISS NATIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam deer 3 8 16 60 graze 3
+roam ibex 2 6 18 50 walk 2
+roam roedeer 1 3 14 40 walk 1
+roam marmot 1 3 9 22 run 1
+roam vulture 1 1 18 45 walk 0.3
+    land 6E884A 627C42 9A968A
+    hills 32 18 12
+    ranges 7A7A76 ECF0F6 14
+    water 5AB0BC
     drive 2 0.25 0.95 7
-    bends 0.6 0.55 0.6
+    bends 0.65 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
+    p PINE 0.26 6 120
+    p SPRUCE 0.1 7 120
     p ROCK 0.08 3 60
+    c B0AA9C
+    p DEAD_TREE 0.05 6 60
+    cliffs left 46 110 limestone C0B8A4 7A7264 gap 0.5
+    landmark SWISS_PIZ 380 440 1.4
+    landmark SWISS_FUORN 14 18 1
+    scatter SWISS_PIZ 0.004 400 560 1.1 1.5
+    scatter ALPINE_IBEX 0.008 9 24
+    scatter RED_DEER_STAGS 0.008 10 30
+    scatter MARMOTS 0.008 8 20
 
 place ETNA | MOUNT ETNA | ITALY | GOLDEN | SICILY
 park mountain
 parkname REGIONAL PARK
-    land 7A9660 6E8A58 8A8A78
-    hills 40 20 20
-    ranges 7A8088 E0E4EA 14
+roam fox 1 1 12 35 walk 1
+roam rabbit 1 3 9 25 run 2
+roam goat 3 8 12 40 walk 2
+roam falcon 1 1 14 45 walk 0.5
+    land 36302E 2E2828 433630
+    verge 3A3230
+    hills 18 7 3
+    ranges 3A3234 5A4E4C 8
     drive 2 0.25 0.95 7
     bends 0.6 0.55 0.6
     posts 0
-    p SPRUCE 0.15 6 150
-    p ROCK 0.08 3 60
+    p LAVA_ROCK 0.18 2 90
+    p BOULDER 0.03 12 100
+    c 2A2426
+    p BIRCH 0.04 6 80 0.6 0.9
+    p PINE 0.05 10 130 0.6 1
+    p SHRUB 0.06 2 50 0.4 0.8
+    c 6A7A30
+    p GEYSER 0.004 90 300 0.5 0.8
+    landmark ETNA_SUMMIT 400 440 1.6
+    landmark ETNA_BURIED_HOUSE 14 24 1.2
+    scatter ETNA_SUMMIT 0.004 420 580 1.3 1.7
+    scatter ETNA_BURIED_HOUSE 0.004 12 40
