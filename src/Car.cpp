@@ -217,7 +217,7 @@ Pose PlayerCar::pose( const Track &track, bool body ) const
     const TrackFrame f = track.frameAt( m_s );
     Pose             p;
     p.m_pos = track.pointAt( m_s, m_x, 0.0f );
-    p.m_pos.m_y = m_y;
+    p.m_pos.m_y = m_y + static_cast<double>( habitPoseLift( m_habit ) );
     const float yaw = m_yawVisual + m_spin;
     Vector3     fwd =
         Vector3Add( Vector3Scale( f.m_forward, std::cos( yaw ) ), Vector3Scale( f.m_right, std::sin( yaw ) ) );
@@ -493,6 +493,8 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     }
     if ( bike ) grip *= 1.0f - BikeWetLoss * std::max( 0.0f, 1.0f - m_weatherGrip );
     m_wetGrip = grip;
+    if ( m_habit.m_gripLost > 0.0f ) grip *= 0.55f;   // a hard landing from a speed bump
+    if ( m_habit.m_inFord && m_speed > 15.0f ) m_speed *= 1.0f - 0.18f * dt;   // the ford holds the car back a little
     grip *= m_spec.m_grip * tuning().m_grip * ( 1.0f - ( bike ? trait.m_rough : 0.35f ) * m_offroad );
 
     // Reverse: the brake held at a standstill engages it; then the brake drives backwards and the throttle brakes,
@@ -688,6 +690,7 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
     }
 
     // Advance and follow the road's height; leave it where it falls away faster than gravity.
+    const double was = m_s;
     if ( !m_frozen ) m_s += static_cast<double>( m_reverse ? -m_speed : m_speed ) * dt;
     m_farthest = std::max( m_farthest, m_s );
     if ( m_reverse && m_s < m_farthest - ReverseReach )
@@ -695,6 +698,9 @@ void PlayerCar::update( const CarInput &rawIn, const Track &track, float dt, boo
         m_s = m_farthest - ReverseReach;   // the road behind is gone after a while
         m_speed = 0.0f;
     }
+    habitDrive( track, was, m_s, m_speed, m_airborne, dt, m_habit );
+    if ( m_habit.m_squeak > 0.0f ) m_slip = std::max( m_slip, 0.5f );
+    if ( m_habit.m_rock > 0.0f ) m_rumble = std::max( m_rumble, 0.7f );
     follow( track, dt, g );
 
     float shake = 0.0f;
@@ -734,6 +740,14 @@ void PlayerCar::follow( const Track &track, float dt, float g )
     const double roadY = track.surfaceHeight( m_s, m_x );
     // How fast the road rises under it; over next to no time that cannot be told.
     const float vRoad = dt > 1e-4f ? static_cast<float>( ( roadY - m_prevRoadY ) / dt ) : m_vy;
+    if ( !m_airborne && m_habit.m_hop > 0.0f )
+    {
+        // Thrown off a speed bump.
+        m_airborne = true;
+        m_airTime = 0.0f;
+        m_vy = vRoad + m_habit.m_hop;
+        m_habit.m_hop = 0.0f;
+    }
     if ( !m_airborne )
     {
         if ( vRoad < m_vy - g * dt * 1.15f && m_speed > 25.0f )
@@ -760,6 +774,12 @@ void PlayerCar::follow( const Track &track, float dt, float g )
             m_y = roadY;
             m_vy = vRoad;
             if ( m_landImpact > 6.0f ) m_speed *= 0.985f;
+            if ( m_habit.m_hard )
+            {   // Too fast over a speed bump: little grip for a moment.
+                m_habit.m_hard = false;
+                m_habit.m_gripLost = 0.45f;
+                m_shake = std::max( m_shake, 0.6f );
+            }
             m_shake = std::max( m_shake, std::min( 1.0f, m_landImpact / 14.0f ) );
         }
     }

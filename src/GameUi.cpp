@@ -152,7 +152,7 @@ const char *Game::settingLabel( SettingE item ) const
 {
     static const char *labels[] = { "PROFILE",        "DISPLAY",    "3D RESOLUTION", "SHADOWS",      "VSYNC",
                                     "FRAME LIMIT",    "DIFFICULTY", "SCENERY",       "TIME OF DAY",  "WEATHER",
-                                    "SEASONS",        "POLICE",     "STEER ASSIST",  "BRAKE ASSIST", "DRIFT",
+                                    "SEASONS",        "POLICE",     "SPEED BUMPS", "STEER ASSIST",  "BRAKE ASSIST", "DRIFT",
                                     "ONCOMING TRAFFIC", "PEDESTRIANS", "COLOUR BLIND",
                                     "TEXT SIZE",      "GEARS",      "SPEEDOMETER",   "CAMERA",       "SPEED BLUR",
                                     "VIBRATION",      "MUSIC",      "EFFECTS",       "RADIO",        "RESET SETTINGS",
@@ -199,6 +199,7 @@ std::string Game::settingValue( SettingE item ) const
         return seasons[std::clamp( m_settings.m_seasons, 0, 2 )];
     }
     case SettingE::POLICE: return m_settings.m_police ? "ON" : "OFF";
+    case SettingE::BUMPS: return m_settings.m_bumps ? "ON" : "OFF";
     case SettingE::STEER_ASSIST:
     {
         static const char *levels3[] = { "OFF", "LIGHT", "STRONG" };
@@ -318,6 +319,13 @@ void Game::changeSetting( SettingE item, int dir )
         m_world.m_seasons = seasonClock();
         break;
     case SettingE::POLICE: m_settings.m_police = !m_settings.m_police; break;
+    case SettingE::BUMPS:
+        // The chunks carry the humps and their signs: build them again.
+        m_settings.m_bumps = !m_settings.m_bumps;
+        if ( m_track ) m_track->setBumps( m_settings.m_bumps );
+        m_world.clear();
+        m_world.m_seasons = seasonClock();
+        break;
     case SettingE::STEER_ASSIST: m_settings.m_steerAssist = ( m_settings.m_steerAssist + 3 + dir ) % 3; break;
     case SettingE::BRAKE_ASSIST: m_settings.m_brakeAssist = !m_settings.m_brakeAssist; break;
     case SettingE::DRIFT: m_settings.m_drift = ( m_settings.m_drift + 3 + dir ) % 3; break;
@@ -1405,6 +1413,7 @@ void Game::draw()
             const float dz = f.m_forward.z * std::cos( t.m_turn ) + f.m_right.z * std::sin( t.m_turn );
             in.m_pieces.push_back( { &mesh, p, std::atan2( dx, dz ) } );
         }
+    m_habits.draw( *m_track, m_models, m_time, in.m_pieces );
     if ( m_thief.m_state != HeroStateE::NONE )
         in.m_cars.push_back( { m_thief.m_s, m_thief.m_x, m_thief.m_yaw, m_thief.m_car, m_thief.m_paint, 1.0f } );
     if ( m_hero.m_state != HeroStateE::NONE )

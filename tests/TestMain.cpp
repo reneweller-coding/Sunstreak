@@ -45,6 +45,7 @@
 #include "Relief.h"
 #include "Regions.h"
 #include "Riders.h"
+#include "RoadHabits.h"
 #include "Rockers.h"
 #include "Rocks.h"
 #include "ScriptNames.h"
@@ -2067,6 +2068,67 @@ int main( int argc, char **argv )
             std::printf( "      road works: %d looked at (as before: %d), %d machines\n", zones, asBefore ? 1 : 0, sites );
             check( zones >= 5 && asBefore, "the cones and boards of a road work stand where they always did" );
             check( clear && sites > 0, "road works have machines and people, never on an open lane" );
+        }
+        {   // Roads with habits (data/surface.txt): the table, a road unchanged, a car over a bump, the bridge in time.
+            std::set<std::string> humped;
+            int                   draws = 0, fords = 0;
+            BiomeE                topes = BiomeE::MEADOW;
+            bool                  found = false;
+            for ( int b = 0; b < biomeCount(); ++b )
+            {
+                const BiomeDef    &def = biomeDef( static_cast<BiomeE>( b ) );
+                const PlaceHabits &h = placeHabits( static_cast<BiomeE>( b ) );
+                if ( h.m_bump != BumpE::NONE && def.m_country ) humped.insert( def.m_country );
+                draws += h.m_draw != DrawE::NONE ? 1 : 0;
+                fords += h.m_ford ? 1 : 0;
+                if ( !found && h.m_bump == BumpE::TOPE && !def.m_town && def.m_park == ParkE::NONE && placeHasHouses( def ) )
+                    topes = static_cast<BiomeE>( b ), found = true;
+            }
+            check( habitErrors() == 0, "data/surface.txt is well formed" );
+            std::printf( "      habits: bumps in %d countries, fords in %d places, opening bridges in %d\n",
+                         static_cast<int>( humped.size() ), fords, draws );
+            check( humped.size() >= 45 && draws >= 20 && fords >= 10, "bumps, bridges and fords where the world has them" );
+            TrackParams with, without;
+            with.m_biome = without.m_biome = static_cast<int>( topes );
+            with.m_habits = 2;
+            Track a( 5, with ), b( 5, without );
+            a.generateTo( 14000.0 );
+            b.generateTo( 14000.0 );
+            bool same = true;
+            for ( long j = 0; j < 2700; ++j )
+                same = same && a.segment( j ).m_pos.m_y == b.segment( j ).m_pos.m_y &&
+                       a.segment( j ).m_curve == b.segment( j ).m_curve && a.segment( j ).m_flags == b.segment( j ).m_flags;
+            check( same, "habits leave the road as it is" );
+            Bump bump, none;
+            bool got = false, clean = true;
+            for ( long j = 0; j < 2700 && !got; ++j ) got = bumpAt( a, j, bump );
+            for ( long j = 0; j < 2700; ++j ) clean = clean && !bumpAt( b, j, none );
+            check( got && clean, "villages have speed bumps, a race's road has none" );
+            if ( got )
+            {
+                PlayerCar car;
+                car.reset( carSpec( 0 ), bump.m_s - 60.0, a.segment( bump.m_segment ).laneX( 0 ), a );
+                car.m_speed = 55.6f;
+                bool     flew = false, landed = false;
+                CarInput in;
+                in.m_throttle = 1.0f;
+                for ( int i = 0; i < 360; ++i )
+                {
+                    car.update( in, a, 1.0f / 120.0f, false );
+                    flew = flew || car.m_airborne;
+                    landed = landed || ( flew && !car.m_airborne );
+                }
+                check( flew && landed && car.m_crashTimer <= 0.0f && car.m_s > bump.m_s + 30.0 &&
+                           std::abs( car.m_x ) < a.frameAt( car.m_s ).m_halfWidth,
+                       "a car at 200 km/h hops over a bump and stays on the road" );
+                check( habitTrafficSpeed( a, bump.m_s - 80.0, 1.0, 30.0f, -1.0 ) < 29.0f &&
+                           habitTrafficSpeed( a, bump.m_s - 4.0, 1.0, 30.0f, -1.0 ) < 10.0f &&
+                           habitTrafficSpeed( b, bump.m_s - 4.0, 1.0, 30.0f, -1.0 ) == 30.0f,
+                       "the traffic slows before a bump" );
+            }
+            check( bridgeOpenAhead( 120.0 ) == 0.0f && bridgeOpenAhead( 30.0 ) == 0.0f && bridgeOpenAhead( -5.0 ) == 0.0f &&
+                       bridgeOpenAhead( 420.0 ) == 1.0f,
+                   "an opening bridge is down 120 m before the car at any speed" );
         }
         {   // Number plates (data/plates.txt): the lines read, every sign can be drawn, the codes fit the place, no
             // forbidden letters, the same car the same plate, budgets.

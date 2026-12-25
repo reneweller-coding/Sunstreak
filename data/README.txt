@@ -78,6 +78,11 @@ of its traffic are the vehicles with a "drives ... park" line. A gate stands whe
 a view every 600 to 900 m (data/landmarks/99z-park.txt).
 
 
+Roads with habits (surface.txt)
+-------------------------------
+
+Speed bumps at the ends of villages, fords and opening bridges, each by WHERE; described at the top of the file.
+
 ROCKS, CLIFFS AND DUNES (data/landmarks)
 ----------------------------------------
 Three words of the shape language build grown stone and sand (all their words: data/landmarks/00-language.txt).

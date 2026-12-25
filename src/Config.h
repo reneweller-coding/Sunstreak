@@ -55,6 +55,7 @@ struct Settings
     int          m_weather = 0;       ///< 0 weather fronts pass, 1 as the place
     int          m_seasons = 0;       ///< 0 as today, 1 as the tour goes on, 2 off
     bool         m_police = true;     ///< patrol cars wait at the roadside and chase the car too fast past them
+    bool         m_bumps = true;      ///< speed bumps at the ends of villages
     int          m_steerAssist = 0;   ///< 0 off, 1 light, 2 strong: helps keep the road and miss the traffic
     bool         m_brakeAssist = false;    ///< brakes for bends and obstacles taken too fast
     int          m_drift = 2;              ///< 0 no drift, 1 only its look, 2 its look and its feel

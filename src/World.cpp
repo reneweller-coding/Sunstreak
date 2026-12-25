@@ -5,6 +5,8 @@
  */
 #include "World.h"
 
+#include "RoadHabits.h"
+
 #include "Upkeep.h"
 
 #include "Architecture.h"
@@ -2084,6 +2086,25 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
         const bool runwayHere = hasRunway && static_cast<long>( runwayS / SegmentLength ) == j;
         ground.setShade( tunnel ? 0.12f : seg.m_gallery != 0 ? 0.5f : 1.0f );
 
+        // Speed bumps, fords and the canals of opening bridges (RoadHabits.h).
+        if ( track.params().m_habits > 0 && !tunnel && !bridge )
+        {
+            track.generateTo( static_cast<double>( j + 120 ) * SegmentLength );
+            const BiomeDef    &here = biomeDef( track.stageBiome( track.stageAt( static_cast<double>( j ) * SegmentLength ) ) );
+            const CountryInfo &nation = countryInfo( here.m_country );
+            HabitSite          site;
+            site.m_track = &track;
+            site.m_j = j;
+            site.m_hw = A.m_hw;
+            site.m_heading = A.m_heading;
+            site.m_side = nation.m_left ? -1.0f : 1.0f;
+            site.m_water = A.m_inland.m_color;
+            site.m_warn = nation.m_warn;
+            site.m_road = [&]( float t, float x, float y ) { return Vector3Lerp( at( A, x, y ), at( B, x, y ), t ); };
+            site.m_land = [&]( float t, float x, float lift ) { return onGround( j, t, x, 0.0f, lift ); };
+            bakeHabits( site, props );
+        }
+
         // A ferry or a car train over the sea: from where the car drives aboard to where it drives off, the vessels'
         // decks, open water to the horizon (or the bank the train goes into) and the vessels themselves.
         const double sj = static_cast<double>( j ) * SegmentLength;
@@ -3875,6 +3896,8 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             const bool  forkLand = fork.m_exists && u > ForkMedian - 60.0 && u < ForkMedian + ForkPeel + 40.0;
             const bool  green = sf.m_groundA.g > sf.m_groundA.r + 10;
 
+            const bool cleared = habitKeepsClear( track, j );   // a ford's stream or a bridge's canal
+
             // A landmark on a town's land stands on an open square: the closed rows would hide it, so the plots before it
             // stay free as far as the driver looks at it past the houses, more on the side the car comes from. In a village
             // only the broad ones close to the road (an inn, a roadhouse, a market hall) get theirs, and a smaller one.
@@ -5494,7 +5517,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             for ( size_t r = 0; r < rule.m_props.size(); ++r )
             {
                 const PropRule &pr = rule.m_props[r];
-                if ( built && plots.has( r ) ) continue;
+                if ( cleared || ( built && plots.has( r ) ) ) continue;
                 const uint64_t key = seed ^ ( sideKey * 31 + r * 7919 );
                 // (Walls and hedges are drawn for by runs of eight segments, so that they stand unbroken.)
                 const bool     run = pr.m_kind == PropKindE::STONE_WALL || pr.m_kind == PropKindE::HEDGE;
@@ -5557,7 +5580,7 @@ void World::buildChunk( Track &track, BakedChunk &c ) const
             // towards its back.
             // Where the country has buildings of its own (data/architecture.txt), a town's first row stands at the pavement,
             // houses side by side in a closed row.
-            if ( built && !wet && !( plots.m_city && plot % 4 == 0 ) )
+            if ( built && !wet && !cleared && !( plots.m_city && plot % 4 == 0 ) )
                 for ( int row = 0; row < plots.m_rows; ++row )
                 {
                     const uint64_t key = seed ^ ( sideKey * 37 + static_cast<uint64_t>( row ) * 104729 + 0x9107ull );

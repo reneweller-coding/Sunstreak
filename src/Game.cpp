@@ -1329,7 +1329,12 @@ void Game::setupTrack( uint64_t seed, double startS, const TrackParams &params, 
     m_models.nextStage();
     m_dropRound = m_world.rounds();
     m_world.m_seasons = seasonClock();
-    m_track = std::make_unique<Track>( seed, params,
+    // Speed bumps, fords and opening bridges only where no time is compared: the endless run and the free tour.
+    TrackParams road = params;
+    road.m_habits = !m_setup.m_race && ( m_mode == ModeE::ENDLESS || m_mode == ModeE::TRAVEL ) ? ( m_habitTest ? 2 : 1 ) : 0;
+    road.m_bumps = m_settings.m_bumps;
+    m_habits.reset();
+    m_track = std::make_unique<Track>( seed, road,
                                        m_setup.m_startBiome >= 0 ? m_setup.m_startBiome : m_options.m_startBiome );
     if ( choices ) m_track->setTourChoices( *choices );
     m_track->generateTo( startS + ViewDistance + 600.0 );
@@ -1593,6 +1598,33 @@ void Game::startTrack( const TrackSetup &setup, ModeE mode )
             foundMark = true;
         }
         if ( !foundMark ) std::fprintf( stderr, "--find: no landmark %s at this place\n", m_options.m_findName.c_str() );
+        m_options.m_find = 0;
+    }
+    if ( m_options.m_find >= 30 )
+    {
+        // Testing: start before the first speed bump, ford or opening bridge (every stage gets those of its place).
+        TrackParams road = params;
+        road.m_habits = 2;
+        m_habitTest = true;
+        Track probe( setup.m_seed, road, m_options.m_startBiome );
+        bool  got = false;
+        for ( int st = 0; st < 30 && !got; ++st )
+        {
+            probe.generateTo( probe.stageStart( st + 1 ) + 300.0 );
+            double     at = 0.0;
+            Ford       ford;
+            Drawbridge bridge;
+            Bump       bump;
+            if ( m_options.m_find == 31 && stageFord( probe, st, ford ) )
+                at = ford.m_from, got = true;
+            else if ( m_options.m_find == 32 && stageDrawbridge( probe, st, bridge ) )
+                at = bridge.m_s, got = true;
+            else if ( m_options.m_find == 30 )
+                for ( long j = probe.stageSegment( st ); j < probe.stageSegment( st + 1 ) && !got; ++j )
+                    if ( bumpAt( probe, j, bump ) ) at = bump.m_s, got = true;
+            if ( got ) startS = std::max( params.m_startLine - 9.0, at - static_cast<double>( m_options.m_findBefore ) );
+        }
+        if ( !got ) std::fprintf( stderr, "--find: no such thing on this seed's road\n" );
         m_options.m_find = 0;
     }
     if ( m_options.m_find != 0 )
@@ -2304,6 +2336,7 @@ void Game::simulate( float dt, bool autopilotOn )
     m_scraping = false;
     m_landed = false;
     m_landImpact = 0.0f;
+    m_bumpEvent = 0;
     m_shifted = false;
     m_backfire = false;
     CarInput in = autopilotOn ? autopilot() : m_input.car();
@@ -2524,6 +2557,14 @@ void Game::step( float h, const CarInput &in )
         if ( m_car.m_draft > 0.5f ) m_lastDraft = m_time;
     }
     m_car.update( in, track, h, manual );
+    m_bumpEvent = std::max( m_bumpEvent, m_car.m_habit.m_event );
+    if ( m_habits.jumped( m_car ) && !m_demo && m_state == StateE::RACE && !m_timeUp )
+    {
+        m_score += 300.0;
+        popup( "CLEAN JUMPS", "+300", Gold, 0.8f, 2.0f );
+    }
+    if ( m_car.m_habit.m_inFord && !m_wasInFord && !m_demo ) m_audio.play( SfxE::WHOOSH, 0.9f, 0.0f, 0.6f );
+    m_wasInFord = m_car.m_habit.m_inFord;
     riderEvents();
     if ( m_car.m_driftAmount > 0.5f && m_car.m_crashTimer <= 0.0f )
     {
@@ -2568,6 +2609,8 @@ void Game::step( float h, const CarInput &in )
                              : m_lastEnv.m_sunElevation < -4.0f                 ? 0.33f
                                                                                 : 1.0f;
     m_traffic.update( h, track, m_car, m_models, m_ev );
+    if ( const HabitWatch::Events bell = m_habits.update( track, m_car, m_traffic, h ); bell.m_bell && !m_demo )
+        m_audio.play( SfxE::BELL, bell.m_near );
     for ( int model : m_traffic.m_wanted ) m_models.wantModel( model );
     m_traffic.m_wanted.clear();
     for ( TrafficCar &c : m_traffic.m_cars )
@@ -3663,6 +3706,11 @@ void Game::handleEvents()
         m_audio.play( SfxE::LAND, std::min( 1.0f, m_landImpact / 12.0f ) );
         m_haptics.pulse( std::min( 1.0f, m_landImpact / 12.0f ) * 0.8f, 0.2f, 0.25f );
     }
+    if ( m_bumpEvent != 0 && !m_demo )
+    {
+        m_audio.play( SfxE::BUMP, m_bumpEvent == 2 ? 0.55f : 0.3f );
+        m_haptics.pulse( m_bumpEvent == 2 ? 0.5f : 0.25f, 0.1f, 0.18f );
+    }
     if ( m_shifted && !m_demo )
     {
         m_audio.play( SfxE::SHIFT, 0.5f );
@@ -3819,7 +3867,7 @@ void Game::emitParticles( float dt )
             }
         }
         if ( gather > 0.0f ) m_dirtColor = lerpColor( m_dirtColor, with, std::min( 1.0f, dt * 0.8f ) );
-        const float wash = ( env.m_rain > 0.2f ? 0.1f * env.m_rain : 0.0f ) + ( m_car.m_inFlood ? 0.5f : 0.0f );
+        const float wash = ( env.m_rain > 0.2f ? 0.1f * env.m_rain : 0.0f ) + ( m_car.m_inFlood || m_car.m_habit.m_inFord ? 0.5f : 0.0f );
         m_dirt = clampf( m_dirt + ( gather - wash ) * dt, 0.0f, 1.0f );
     }
     if ( !m_demo && m_state == StateE::RACE )
@@ -3932,6 +3980,25 @@ void Game::emitParticles( float dt )
                 p.m_gravity = -0.5f;
                 m_particles.emit( p );
             }
+        }
+    }
+    if ( m_car.m_habit.m_inFord && m_car.m_speed > 4.0f )
+    {
+        // Through a ford: a fountain thrown out to both sides.
+        for ( int i = emitCount( std::min( 60.0f, m_car.m_speed ) * 2.6f, dt, r ); i > 0; --i )
+        {
+            const float side = i % 2 ? 1.0f : -1.0f;
+            Particle    p;
+            p.m_pos = poseLocal( pose, side * ( wheelX + 0.15f ), 0.2f, r.range( rearZ - 0.3f, rearZ + 2.0f ) );
+            p.m_vel = Vector3Add( Vector3Scale( carVel, 0.6f ),
+                                  Vector3Add( Vector3Scale( m_track->frameAt( m_car.m_s ).m_right, side * r.range( 3.0f, 8.0f ) ),
+                                              Vector3{ 0.0f, r.range( 1.5f, 4.5f ), 0.0f } ) );
+            p.m_maxLife = r.range( 0.4f, 0.75f );
+            p.m_size = 0.3f;
+            p.m_grow = 2.4f;
+            p.m_color = Color{ 208, 220, 226, 110 };
+            p.m_drag = 1.5f;
+            m_particles.emit( p );
         }
     }
     const float slushy = smoothstepf( 0.05f, 0.4f, env.m_snow );
@@ -4288,6 +4355,7 @@ void Game::updateAudio()
     s.m_throttle = m_car.m_throttle;
     s.m_speed = s.m_active ? m_car.m_speed : 0.0f;
     s.m_slip = s.m_active ? m_car.m_slip : 0.0f;
+    s.m_dull = s.m_active && m_car.m_habit.m_inFord ? 1.0f : 0.0f;
     s.m_draft = s.m_active ? m_car.m_draft : 0.0f;
     s.m_offroad = s.m_active ? std::max( m_car.m_offroad, m_car.m_unpaved ? 0.5f : 0.0f ) : 0.0f;
     s.m_rumble = s.m_active ? m_car.m_rumble : 0.0f;
