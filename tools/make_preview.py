@@ -2,7 +2,7 @@
 
     python tools/make_preview.py
 
-Tokyo at night as the ground (docs/screenshots/tokyo-photo.jpg, from the game's photo mode, no HUD), darkened towards the left for the
+Tokyo at night as the ground (docs/screenshots/tokyo-photo.jpg, cut out of a picture between its instruments), darkened towards the left for the
 logo, the name and what the game is; along the bottom three more places. GitHub takes it by hand: Settings, Social
 preview. After the synthesizers' make_preview.py.
 
@@ -48,7 +48,7 @@ img.paste(logo, (56, 50), logo)
 d.text((52, 168), 'SUNSTREAK', font=font('seguibli.ttf', 74), fill=(255, 128, 40))
 d.text((58, 266), 'An arcade racer round the whole world', font=font('segoeuib.ttf', 30), fill=(244, 238, 230))
 y = 318
-for line in ('781 places in 202 countries, each driving its own way,',
+for line in ('2,010 places in 202 countries, each driving its own way,',
              'real heights from the Dead Sea to the Himalaya,',
              '28 legendary roads, seasons, festivals and weather,',
              '31 radio stations composed as you drive.'):

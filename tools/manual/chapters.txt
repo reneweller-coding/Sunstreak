@@ -163,7 +163,7 @@ Each place greets you with its name on a sign in the national style. Where the c
 
 At most borders the road forks. Almost two kilometres ahead, two boards on the screen show where each side goes (the place, its region and country, the distance counting down) and light the side you are on. Gantries announce it on the road, the road widens into two carriageways, and a barrier with a crash cushion divides them: the side you are on at its nose decides. The next stage is the place you chose.
 
-[shot fork] Keep left for Mexico City, right for Morelos.
+[shot fork] Keep left for Toluca, right for Morelos.
 
 ## Across the seas
 

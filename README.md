@@ -50,10 +50,14 @@ code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway").
 |:---:|:---:|
 | ![Elephants in Amboseli below Kilimanjaro](docs/screenshots/amboseli-kilimanjaro.jpg) | ![Between the granite walls of Yosemite](docs/screenshots/yosemite.jpg) |
 | Elephants in Amboseli below Kilimanjaro | Between the granite walls of Yosemite |
-| ![Mount Fuji in April](docs/screenshots/mount-fuji.jpg) | ![A village below the Annapurna range](docs/screenshots/annapurna-village.jpg) |
-| Mount Fuji in April | A village below the Annapurna range |
+| ![Racing the Shinkansen below Mount Fuji](docs/screenshots/mount-fuji.jpg) | ![A village below the Annapurna range](docs/screenshots/annapurna-village.jpg) |
+| Racing the Shinkansen below Mount Fuji | A village below the Annapurna range |
+| ![The steam train of the Harz in October](docs/screenshots/harz-steam.jpg) | ![A freight train on the plains of Kansas](docs/screenshots/kansas-freight.jpg) |
+| The steam train of the Harz in October | A freight train on the plains of Kansas |
 | ![Along a canal in Amsterdam](docs/screenshots/amsterdam-canal.jpg) | ![New York by day](docs/screenshots/new-york.jpg) |
 | Along a canal in Amsterdam | New York by day |
+| ![The rose-red streets of Jaipur](docs/screenshots/jaipur.jpg) | ![Pittsburgh at dusk](docs/screenshots/pittsburgh-dusk.jpg) |
+| The rose-red streets of Jaipur | Pittsburgh at dusk |
 | ![The blue old town of Chefchaouen](docs/screenshots/chefchaouen.jpg) | ![Kyoto in cherry blossom](docs/screenshots/kyoto-blossom.jpg) |
 | The blue old town of Chefchaouen | Kyoto in cherry blossom |
 | ![Flower fields at Furano in July](docs/screenshots/furano-july.jpg) | ![Vermont in October](docs/screenshots/vermont-october.jpg) |

@@ -2236,7 +2236,7 @@ void Models::buildWorldProps()
         // it, gullies between them; snow lies where it is high and not too steep.
         MeshBuilder  &m = keyed( PropKindE::PEAK, 0.0f, FacingE::FREE, rgb( 120, 118, 120 ), rgb( 244, 246, 250 ) );
         constexpr int Sides = 24, Rings = 9;
-        const float   h = 130.0f + 30.0f * v, r = 66.0f;
+        const float   h = 98.0f + 24.0f * v, r = 80.0f;   // as steep as a mountain, not as a needle
         auto          chance = [v]( int i, int k )
         {
             const float x = std::sin( static_cast<float>( i ) * 127.1f + static_cast<float>( k ) * 311.7f + static_cast<float>( v ) * 74.7f ) * 4375.85f;
