@@ -6,7 +6,7 @@ place UBANGI | UBANGI | CENTRAL AFRICAN REPUBLIC | HAZE | BASSE-KOTTO
     fresh
     water 56705C
     land 4A8432 3E762A 5A923C
-    verge B25628
+    verge B26A46
     hills 8 3 2
     drive 2 0.2 0.95 5
     bends 0.35 0.3 0.2
@@ -51,7 +51,7 @@ place VAKAGA | VAKAGA | CENTRAL AFRICAN REPUBLIC | GOLDEN | VAKAGA
 
 place ITURI | ITURI | DR CONGO | MORNING | ITURI
     land 68A440 5A9436 84B052
-    verge 9C4A28
+    verge 9C5B3F
     hills 42 18 13
     ranges 40606E 7896A4 10
     peak massif 16 28 9 4C625E 6A8070 1
@@ -80,7 +80,7 @@ place EQUATEUR | EQUATEUR | DR CONGO | HAZE | EQUATEUR
     fresh
     water 46361E
     land 3A7430 30662A 468038
-    verge 7A4626
+    verge 7A4F34
     hills 1 0 0 0.4
     drive 2 0.2 0.95 5
     bends 0.25 0.2 0.05
@@ -122,7 +122,7 @@ place KWILU | KWILU | DR CONGO | GOLDEN | KWILU
 
 place LUALABA | LUALABA | DR CONGO | GOLDEN | LUALABA
     land AA9A3C 9E8E36 B8A846
-    verge BA4216
+    verge BA6241
     hills 16 6 4
     ranges 2E6A5C 62A294 8
     drive 2 0.2 0.95 5

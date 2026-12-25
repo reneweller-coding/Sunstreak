@@ -2,7 +2,7 @@
 
 place GRASSFIELDS | BAMENDA GRASSFIELDS | CAMEROON | MORNING | NORTH-WEST
     land 5C9438 4E8630 78A044
-    verge 9A4626
+    verge 9A573E
     hills 42 18 13
     ranges 3A584C 688A82 9
     drive 2 0.2 0.95 6
@@ -49,7 +49,7 @@ place KRIBI | KRIBI COAST | CAMEROON | TROPICAL | SOUTH
 place WOLEU_NTEM | WOLEU NTEM | GABON | MIST | WOLEU-NTEM
     fog 0.0012
     land 2C6426 245A20 36722C
-    verge A0522C
+    verge A06142
     hills 20 8 5
     drive 2 0.2 0.95 5
     bends 0.5 0.45 0.35
@@ -95,7 +95,7 @@ place LOPE | LOPE SAVANNA | GABON | MORNING | OGOOUE-IVINDO
 place NIARI | NIARI VALLEY | CONGO | HAZE | NIARI
     fog 0.0009
     land 5E9A40 70A848 528636
-    verge AC3418
+    verge AC533E
     hills 20 7 5
     ranges 3A5A4C 70908A 7
     drive 2 0.25 0.95 5
