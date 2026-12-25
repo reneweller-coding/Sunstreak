@@ -66,7 +66,7 @@ mbira          | country:ZIMBABWE, country:ZAMBIA, country:MALAWI, country:MOZAM
 steelpan       | country:TRINIDAD AND TOBAGO, country:BARBADOS, country:GRENADA, country:SAINT LUCIA, country:SAINT VINCENT, country:ANTIGUA AND BARBUDA, country:SAINT KITTS AND NEVIS, country:JAMAICA, country:BAHAMAS, country:DOMINICA | town,village,coast | day,dusk | 0.30 | 0.60 | 280
 bagpipe        | country:SCOTLAND, country:IRELAND | village,field,town | day,dusk | 0.14 | 0.55 | 500
 balalaika      | country:RUSSIA | town,village | day,dusk | 0.20 | 0.55 | 200
-andean_flute   | country:PERU, country:BOLIVIA, country:ECUADOR, -place:SANTA_CRUZ_DE_LA_SIERRA | town,village,field | day,dusk | 0.25 | 0.55 | 280
+andean_flute   | country:PERU, country:BOLIVIA, country:ECUADOR, -place:SANTA_CRUZ_DE_LA_SIERRA, -place:PIURA | town,village,field | day,dusk | 0.25 | 0.55 | 280
 didgeridoo     | region:AUSTRALIA/NORTHERN TERRITORY, place:CAPE_YORK | village,field | dawn,day,dusk | 0.10 | 0.55 | 250
 
 # Vehicles and signals.

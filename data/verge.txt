@@ -326,3 +326,13 @@ dry grass | place:IFOGHAS, place:TAGANT | all | tuft_dry | 0.15
 river reeds | place:KAYES, place:UPPER_GUINEA | all | reeds | 0.4 | wet
 pond lilies | place:LIPTAKO | all | lilies | 0.4
 elephant grass | place:UPPER_GUINEA | 8-2 | pampas | 0.15
+
+# --- Fill R24
+forest ferns | place:PARIA | all | fern | 0.4
+red ginger | place:PARIA | all | ginger | 0.2
+dry scrub | place:SANTANDER | all | tuft_dry | 0.2
+red earth grass | place:CONCEPCION_PARAGUAY | all | grass_gold | 0.45
+valley flowers | place:CAJAMARCA | all | flowers_yellow | 0.2
+sand tufts | place:PIURA | all | tuft_dry | 0.12
+hill flowers | place:LOJA | all | flowers_orange | 0.12
+savanna grass | place:RUPUNUNI | all | grass_gold | 0.45

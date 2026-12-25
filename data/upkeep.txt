@@ -261,3 +261,10 @@ walls damp 0.5 | place:MARITIME_GUINEA
 fresh 75 | place:DAMAGARAM, place:KAYES
 fresh 70 | place:TAGANT
 cars 85 0.5 | place:TIBESTI, place:IFOGHAS
+
+# --- Fill R24
+walls dust 0.35 | place:CONCEPCION_PARAGUAY, place:RUPUNUNI, place:ALTO_PARANA
+walls dust 0.3 | place:PIURA
+walls damp 0.3 | place:PARIA
+fresh 85 | place:SANTANDER
+cars 60 0.35 | place:ALTO_PARANA, place:RUPUNUNI, place:CONCEPCION_PARAGUAY
